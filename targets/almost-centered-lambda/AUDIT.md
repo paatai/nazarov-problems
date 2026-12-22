@@ -1,8 +1,57 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `almost-centered-lambda` (N029, question (b): the dependence on λ; 22 December 2026, PT)
+# AUDIT — target `almost-centered-lambda` (N029; 22 December 2026, PT)
 
-## Verdict (22 December 2026, 03:10 PT): VERIFIED — partial result for N029
+Part 3 (question (a), fixed λ) stands first; Parts 1 and 2 (question (b), the dependence on λ) follow as recorded at 03:10 PT.
+
+## Part 3 (22 December 2026, 05:02 PT), question (a) for every fixed λ: VERIFIED — N029 is recorded as solved
+
+M_λ is the almost centred maximal operator of a centrally symmetric convex body K ⊂ ℝⁿ, ε*(n,p,λ) the best constant in ‖M_λf‖_p ≥ (1+ε)‖f‖_p, f ≥ 0. c_p > 0 depends only on p.
+
+| Statement (all n ≥ 1, all K, all λ ∈ (0,1], f ≥ 0) | Hostile audit | Blind reconstruction (level 1) | Sheet |
+|---|---|---|---|
+| **Theorem 1.** ‖M_λf‖_p^p ≥ (1 + c_pλ^{2max(p,4)})‖f‖_p^p, 1 < p < ∞ | VALID, no fix in the proof | VALID, own proof | (xiv) |
+| **Theorem 2.** ‖M_λf − f‖_p ≥ c_pλ²‖f‖_p, p ≥ 4 | VALID, no fix in the proof | VALID, own proof | (xiv) |
+| The same with 3 in place of 4: exponent 2max(p,3), and p ≥ 3 in Theorem 2 | checked line by line in the blind reconstruction, after the verdict | proved | (xiv), this form |
+
+*Consequence.* For fixed λ and p the gain lies between two positive constants that depend neither on n nor on K (upper bound (p/(p−1))^{1/p} − 1: item (ix), `targets/uncentered-balls-sharp/`). No decay in the dimension. This is the question that the source leaves open in words ("we do not know what the true dependence should be", on n).
+
+**Why "solved".** The source asks about n only; on λ it says that ε must in general tend to 0 and that its own argument is qualitative. The first point is answered for all λ, p, K. The second one is quantitative on the sheet (item (xii)), with the exact order for balls and every p ≠ n/(n−2). What is left are refinements, listed below.
+
+### Files
+
+| File | md5 | Role |
+|---|---|---|
+| `constructor_A3.md` | audited 7cc8df6bdaf0d8855328c33da5640236; now d60b0017c9ba31b3e5611780227d19e7 (errata appended) | constructor |
+| `blind_statements_A3.md` | 1e7e5d3dc6c18f9e87b5fd43e2959bc5 | statements for the blind reader |
+| `audit_hostile_A3.md` | 3332d546ac3d842d29ce327a501e6e81 (verdict 04:57 PT) | hostile audit |
+| `blind_reconstruction_A3.md` | f072f0deea86882e6c51880692c18ef5 (proofs complete 04:44 PT, final 04:56 PT) | blind reconstruction, level 1 |
+
+`code_audit_A3/`, `code_blind_A3/`: tests only (dimensions 1 and 2, cubes up to dimension 500).
+
+### Checks
+
+- **Hostile audit.** Every inequality derived again. No dimension-free maximal theorem for dilates of K is used, so the restriction p > 3/2 of those theorems plays no role; the quoted theorems are Stein's maximal theorem for the heat semigroup and Borell's lemma.
+- **Blind reconstruction (level 1).** Complete own proofs from the statements. The route is the same (gain by a shift of the centre against the weight |∇u|^{p−1}; otherwise small oscillation and a continuous martingale); other proofs of the tools, and the wider range p ≥ 3. The reader disclosed that the statements file names the tools, and that he had seen the name of one program of the constructor.
+- **Recorder.** He is the hostile auditor. He opened the blind reconstruction after his own verdict was saved, and read it line by line; no error. The proof on the sheet follows it.
+
+### Fixes
+
+None in the proofs. Credits, and the numbering of the item on the sheet (done; `constructor_A3.md`, errata).
+
+### Known and new
+
+Known: a gain for each n, by a compactness argument (source, Theorem 1 and Lemma 1); no decay for λ = 1 (item (vii), through Bourgain's theorem) and, for fixed λ < 1, for balls and cross-polytopes (item (viii)); the tools. New as far as we can tell: Theorems 1 and 2.
+
+### Not on the sheet (one check only)
+
+`audit_hostile_A3.md`, Section 8: if K contains the ball of radius ϱ in the normalization Cov = I, then λ can be replaced by min(1,λϱ). For balls this gives min(1,nλ²) as the exact joint order of inf‖M_λf − f‖_p/‖f‖_p, n ≥ 3, p ≥ 4. A second reader is needed.
+
+### Open refinements
+
+Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 for balls and p = n/(n−2), and for bodies that are not ellipsoids if n ≥ 3 and p is large; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
+
+## Parts 1 and 2 (22 December 2026, 03:10 PT), question (b): VERIFIED
 
 M_λ is the almost centred maximal operator of a centrally symmetric convex body K, ε*(n,p,λ) the best constant in ‖M_λf‖_p ≥ (1+ε)‖f‖_p, f ≥ 0.
 
@@ -53,7 +102,7 @@ Known: a constant larger than 1 for every λ > 0, by a compactness argument (sou
 The dependence of the constants on n and p; the exact order at p = n/(n−2); sharpness of λ² for bodies that are not ellipsoids. Theorem S has no consequence for the order at p = n/(n−2).
 Additions of the auditor (`audit_hostile_A.md`, Section 5: an explicit constant for λ → 0; other bodies; heuristics for the endpoint) were not checked by a second reader and are not on the sheet.
 
-## Open (N029 after this pass)
+## Open (N029 as of 03:10 PT; for question (a) see Part 3)
 
 Question (b): balls, n ≥ 3, p = n/(n−2), between λ² and λ (heuristics and numerics of three readers suggest λ); bodies that are not ellipsoids, n ≥ 3, large p; the joint dependence on n and λ. Question (a): see `targets/uncentered-balls-sharp/AUDIT.md`.
 

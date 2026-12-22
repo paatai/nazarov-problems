@@ -1,10 +1,10 @@
 Curated by Paata Ivanisvili
 
-# Small codimension and large order: d−s ≤ 12 for s ≤ 100, d−s ≤ 10 for s ≤ 200, and more
+# Small codimension and large order: d−s ≤ 12 for s ≤ 100, d−s ≤ 10 for s ≤ 200, d−s ≤ 8 for s ≤ 400
 
 Constructor A. Tuesday 22 December 2026. DRAFT, not frozen (rows for larger s are being computed). New results after `constructor_A.md` ([A]) and `constructor_A2.md`. Notation of [A]. [I] = `targets/riesz-square-function/constructor_A.md`.
 
-**Status of the rows of Table 4 marked "verified": PROVED** (to be audited), by Proposition 2.6 and Theorem 3 of [A] and an exact finite computation, `code_A3/verify_strip.py` (standard library; about one second for s = 101).
+**Status of the rows of Table 4 marked "verified": PROVED** (to be audited), by Proposition 2.6 and Theorem 3 of [A] and an exact finite computation, `code_A3/verify_strip.py` (standard library; about 2.5 minutes for the three rows on a loaded machine).
 
 ---
 
@@ -20,8 +20,9 @@ Constructor A. Tuesday 22 December 2026. DRAFT, not frozen (rows for larger s ar
 |---|---|---|---|---|---|---|
 | 101 | 113 | 12 | 6 | 30 | verified | 1 < s ≤ 100, d−s ≤ 12 |
 | 201 | 211 | 10 | 6 | 42 | verified | 1 < s ≤ 200, d−s ≤ 10 |
+| 401 | 409 | 8 | 7 | 50 | verified | 1 < s ≤ 400, d−s ≤ 8 |
 
-**For the problems.** For integers n: if E ⊂ ℝ^d is n-AD-regular (N046), or 0 < H^n(E) < ∞ (N050), or more generally for the criteria of N037, the statements of [A], Theorem 2(iii), hold for all n ≤ 200 with d−n ≤ 10 (and n ≤ 100 with d−n ≤ 12). For non-integer s: N041 and N045 for s ≤ 200, d−s ≤ 10. Before, for d ≥ 51 this was known only for d−n ≤ 3, for s ≤ 13, and in the rectangles of Table 2 of [A] (s ≤ 49).
+**For the problems.** For integers n: if E ⊂ ℝ^d is n-AD-regular (N046), or 0 < H^n(E) < ∞ (N050), or more generally for the criteria of N037, the statements of [A], Theorem 2(iii), hold for all n ≤ 400 with d−n ≤ 8, all n ≤ 200 with d−n ≤ 10, and all n ≤ 100 with d−n ≤ 12. For non-integer s: N041 and N045 in the same ranges. Before, for d ≥ 51 this was known only for d−n ≤ 3, for s ≤ 13, and in the rectangles of Table 2 of [A] (s ≤ 49).
 
 ---
 
@@ -40,7 +41,7 @@ The triples have p ≤ 3 and q in a sparse set that grows geometrically (ratio a
 # 3. Checks, and what the numerics say about larger s
 
 1. The verifier recomputes the known pair (49,57) of Table 2 of [A] with 22 null forms.
-2. [numerical] With this family and this criterion (linear programming), the largest codimension that works decreases slowly with s: 12 at s = 101 (14 fails), 10 at s = 201 (12 fails), at s = 401 10 fails. It is not known whether the true width of the strip of positive pairs tends to a positive limit as s → ∞. The dual certificates of `constructor_A2.md` show that it is at most 35 for s ≥ 62; numerically the width is below 30 for s = 10001.
+2. [numerical] With this family and this criterion (linear programming), the largest codimension that works decreases slowly with s: 12 at s = 101 (14 fails), 10 at s = 201 (12 fails), at least 8 at s = 401 (10 fails). It is not known whether the true width of the strip of positive pairs tends to a positive limit as s → ∞. The dual certificates of `constructor_A2.md` show that it is at most 35 for s ≥ 62; numerically the width is below 30 for s = 10001.
 3. [numerical] Forms with a fixed finite set of null-form indices (independent of s) appear to fail for d−s = 4, 5 when s → ∞; for d−s = 5 the largest index that is needed roughly doubled when s was multiplied by 4 (growth like s^{1/2}). A proof for all s at a fixed codimension therefore seems to need an asymptotic analysis, not one more certificate.
 4. [numerical] For all dimensions at once the largest order is between 13 and 15: for s = 15 the best margin of linear programming in the class (K1), (K2) with K ≤ 7 tends to about −4·10⁻⁴ (−4.0·10⁻⁴ for K = 6, −3.8·10⁻⁴ for K = 7).
 

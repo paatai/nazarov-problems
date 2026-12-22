@@ -8,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem{theorem}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -26,7 +27,7 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: end of \S4, p.~17, and \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \emph{for the BGK model} of the Boltzmann equation, $\xi_1\partial_xf=\nu(\rho,u,T)(\mathcal M[f]-f)$ on $\R\times\R^d$, $d\ge1$, positive shock profiles exist at every Mach number $M>1$. For finite velocity models with the BGK collision term they exist at every amplitude if exactly two Maxwellians have the given fluxes and one of them is nondegenerate, and for the discrete Boltzmann equation under one more explicit condition. For the Boltzmann equation itself (hard spheres, hard cutoff potentials) the problem remains open for strong shocks.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -50,16 +51,99 @@ In the framework of \cite{NZ,PZ1}, the profile equation is a degenerate evolutio
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Small amplitude.} Existence of shock profiles for weak shocks: Caflisch--Nicolaenko \cite{CN} (hard cutoff potentials); positivity of profiles, Liu--Yu \cite{LY}; existence and sharp localization in velocity, M\'etivier--Zumbrun \cite{MZ}; existence via center manifolds for degenerate evolution equations, Pogan--Zumbrun \cite{PZ2}.
+\item \emph{Small amplitude.} Existence of shock profiles for weak shocks: Caflisch--Nicolaenko \cite{CN} (hard cutoff potentials); positivity of profiles, Liu--Yu \cite{LY}; existence and sharp localization in velocity, M\'etivier--Zumbrun \cite{MZ}; existence via center manifolds for degenerate evolution equations, Pogan--Zumbrun \cite{PZ2}. For general discrete velocity models: Bose--Illner--Ukai \cite{BIU}, Bernhoff--Bobylev \cite{BB}. For BGK models: Cuesta--Hittmeir--Schmeiser \cite[\S4]{CHS} (gas dynamics) and \cite{CHS2} (isentropic gas dynamics).
 \item \emph{Extensions, still small amplitude:} non-cutoff hard potentials (Wynter \cite{W}); binary gas mixtures (Duan--Li--Zhang \cite{DLZ}); the Landau equation (Albritton--Bedrossian--Novack \cite{ABN}). Hydrodynamic-limit results toward Riemann solutions with shocks (Choe--Kang--Kim \cite{CKK}) also require small wave strength.
-\item \emph{Model equations, any amplitude.} For shocks of arbitrary strength we know existence proofs only for simpler kinetic models: the Broadwell model with finitely many velocities (Caflisch \cite{Caf}), where the profiles are explicit hyperbolic tangents, and kinetic models whose fluid limit is a \emph{scalar} conservation law (Golse \cite{Gol} for the Perthame--Tadmor model, Cuesta--Schmeiser \cite{CS} for BGK models; see the review \cite[\S6]{CHS}). The scalar proofs use a comparison principle, which the Boltzmann equation does not have. For the Boltzmann equation itself Pomeau and Tran \cite{PT} give a formal analysis in the limit of infinite Mach number, not an existence proof.
+\item \emph{Model equations, any amplitude.} In the literature we know existence proofs for shocks of arbitrary strength only for simpler kinetic models: some models with few velocities, for which the system can be integrated (Broadwell \cite{Bro}, Gatignol \cite{Gat}, Caflisch \cite{Caf}; in the Broadwell model the profiles are explicit hyperbolic tangents), and kinetic models whose fluid limit is a \emph{scalar} conservation law (Golse \cite{Gol} for the Perthame--Tadmor model, Cuesta--Schmeiser \cite{CS} for BGK models; see the review \cite[\S6]{CHS}). The scalar proofs use a comparison principle, which the Boltzmann equation does not have. The review states: ``For systems of nonlinear conservation laws only results for small amplitude shock waves are available.'' For the Boltzmann equation itself Pomeau and Tran \cite{PT} give a formal analysis in the limit of infinite Mach number, not an existence proof.
+\item \emph{BGK model of gas dynamics.} Shock profiles have been computed numerically since Liepmann, Narasimha and Chahine \cite{LNC}. Existence is proved for weak shocks \cite[\S4]{CHS}; we found no earlier existence proof for strong shocks. Holway's paper \cite{Hol} on the ``existence of kinetic theory solutions'' concerns the convergence of moment expansions. Khachatryan and Khachatryan \cite{KhKh} study the integral equations of the BGK shock and construct an approximate solution from decoupled scalar equations. Ukai \cite{Uk} solves the stationary BGK equation on a finite interval with large boundary data.
 \item \emph{Tails of profiles} \cite[\S4]{NZ}: combined with \cite{PZ1}, the tail of any (small- or large-amplitude) Boltzmann shock or boundary layer is $C^\infty$ and lies in the $H^1$ stable manifold of \cite{PZ1}. This settles the regularity part highlighted in the first quote, but says nothing about existence at large amplitude; related problems from \S5 of \cite{NZ} are N180 and N181. Both have been answered in this collection (N181 in the negative, for $C^\infty$ nonlinearities), but both remain open for the bilinear model with solutions that are not small, which is the case of large amplitude.
 \item \emph{Difficulty.} Large amplitude requires global analysis far from the fluid regime, with no small parameter.
 \item \emph{Most recent confirmation of openness.} An online open-problem database lists ``Hard-sphere Boltzmann shock profiles at arbitrary Mach number'' as open (2026); the 2026 works \cite{DLZ,CKK} treat only small amplitude.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- partial: existence at every Mach number for the BGK model, and at every amplitude for finite velocity models under explicit conditions. Nothing is proved here about the Boltzmann equation itself, and the problem of this sheet remains open.
+
+\subsection*{The BGK model}
+Let $d\ge1$, $\xi=(\xi_1,\xi')\in\R\times\R^{d-1}$ and $e_1=(1,0)$. For $f=f(\xi)\ge0$ with $0<\int f<\infty$ and finite energy let
+\[
+\rho=\int f\,d\xi,\quad \rho u=\int\xi_1f\,d\xi,\quad d\rho T=\int|\xi-ue_1|^2f\,d\xi,\quad \mathcal M[f](\xi)=\frac{\rho}{(2\pi T)^{d/2}}\,e^{-|\xi-ue_1|^2/2T}.
+\]
+The BGK model \cite{BGK} has the collision term $\nu(\rho,u,T)(\mathcal M[f]-f)$ in place of $Q(f,f)$. It has the same conservation laws, the same Maxwellians, the same Rankine--Hugoniot relations and an $H$-theorem.
+
+\begin{theorem}\label{thm:bgk}
+Let $\nu:(0,\infty)\times\R\times(0,\infty)\to(0,\infty)$ be continuous. Let $\rho_-,u_-,T_->0$ and $u_-^2>\frac{d+2}dT_-$ (Mach number larger than $1$), let $(\rho_+,u_+,T_+)$ be the other solution of
+\[
+\rho_+u_+=\rho_-u_-,\quad \rho_+(u_+^2+T_+)=\rho_-(u_-^2+T_-),\quad u_+^2+(d+2)T_+=u_-^2+(d+2)T_-,
+\]
+and let $\mathcal M_\pm$ be the Maxwellians with the parameters $(\rho_\pm,u_\pm,T_\pm)$. Then the equation
+\begin{equation}\label{eq:bgk}
+\xi_1\,\partial_xf=\nu(\rho,u,T)\,\bigl(\mathcal M[f]-f\bigr),\qquad x\in\R,\ \xi\in\R^d,
+\end{equation}
+has a solution $f>0$ with $f(x,\cdot)\to\mathcal M_-$ as $x\to-\infty$ and $f(x,\cdot)\to\mathcal M_+$ as $x\to+\infty$. More precisely:
+\begin{itemize}
+\item[\textup{(a)}] there are $c,C>0$ with $\sup_\xi e^{c|\xi|^2}|f(x,\xi)-\mathcal M_\pm(\xi)|\to0$ as $x\to\pm\infty$ and $C^{-1}e^{-C|\xi|^2}\le f\le Ce^{-c|\xi|^2}$; $f$ depends on $\xi'$ only through $|\xi'|$; if $\nu$ is constant, then $f\in C^\infty(\R\times\R^d)$;
+\item[\textup{(b)}] the entropy flux $\int\xi_1f\log f\,d\xi$ is nonincreasing in $x$ and not constant;
+\item[\textup{(c)}] with $a=u_-+T_-/u_-$ we have $\rho(x)\ge\rho_-u_-/a$, $0<u(x)\le a$ and $0<T(x)\le a^2/4$ for all $x$.
+\end{itemize}
+\end{theorem}
+\noindent There is no smallness assumption. For $d=3$ we have $T_+=u_+(a-u_+)$ with $\frac a4<u_+<\frac{5a}8$, so $a^2/4<\frac43T_+$. Hence $T(x)<\frac43T_+$ for all $x$ and at every Mach number.
+
+\subsection*{Finite systems and finite velocity models}
+\begin{theorem}\label{thm:fin}
+Let $K$ be a finite set, let $\xi_k\ne0$ $(k\in K)$ be real numbers, not all positive, let $\varphi_k\in\R^m$ span $\R^m$, and let $J=\sum_kg_k\varphi_k$ with positive numbers $g_k$. Suppose that $\mathcal K=\{f\in[0,\infty)^K:\sum_k\xi_kf_k\varphi_k=J\}$ is bounded, and consider
+\begin{equation}\label{eq:fin}
+\xi_kf_k'=\mathcal N_k(f)\qquad(k\in K),
+\end{equation}
+where $\mathcal N$ is $C^1$ near $\mathcal K$, $\sum_k\mathcal N_k\varphi_k=0$, and $\mathcal N_k(f)>0$ if $f\in\mathcal K$ and $f_k=0$. Suppose that there are only finitely many rest points in $\mathcal K$, and that some $C^1$ function $h$ on $\mathcal K^\circ=\{f\in\mathcal K:f_k>0\text{ for all }k\}$ is strictly decreasing along \eqref{eq:fin} except at rest points. Then every hyperbolic rest point in $\mathcal K$ is joined to another rest point by an orbit in $\mathcal K^\circ$.
+\end{theorem}
+\begin{proof}
+On the facet $f_k=0$ the flow enters $\mathcal K$ if $\xi_k>0$ and leaves it if $\xi_k<0$. Let $\mathcal K^-$ be the union of the facets with $\xi_k<0$. The point $y=(g_k/\xi_k)_k$ satisfies the flux equations, and $y_k$ has the sign of $\xi_k$. Move a point $z\in\mathcal K$ along the segment towards $y$ until it reaches $\mathcal K^-$. The coordinates with $\xi_k>0$ stay nonnegative, one of those with $\xi_k<0$ becomes zero before $y$ is reached, and points of $\mathcal K^-$ do not move. So $\mathcal K^-$ is a strong deformation retract of $\mathcal K$, and $H_*(\mathcal K,\mathcal K^-)=0$. The pair $(\mathcal K,\mathcal K^-)$ is an index pair in the sense of Conley \cite{Con} for the set $I$ of all orbits that stay in $\mathcal K$; $I$ is a compact subset of $\mathcal K^\circ$. As $h$ decreases, every orbit in $I$ converges to a rest point at each end. Suppose that a hyperbolic rest point $M$ is joined to no other rest point. Then $I\setminus\{M\}$ is closed: a sequence of its points that tends to $M$ would give a nonconstant orbit in $I$ that tends to $M$ at one end. So $I$ is the disjoint union of the isolated invariant sets $\{M\}$ and $I\setminus\{M\}$, and its index is the wedge of their indices. But the index of $M$ is a sphere, which has nonzero reduced homology. This is a contradiction.
+\end{proof}
+In particular, if there are exactly two rest points and one of them is hyperbolic, then they are joined. No continuation from weak shocks is used.
+
+\emph{Finite velocity sets.} Let $V=\{v_1,\dots,v_n\}\subset\R^d$, let $\xi_i\ne0$ be the first coordinate of $v_i$, let both signs occur, and let $\varphi:V\to\R^m$ have linearly independent components whose span contains $1$ and $\xi_1$ (for instance a basis of the span of $1,v,|v|^2$). Maxwellians are the vectors $\mathcal M=(e^{\alpha\cdot\varphi_i})_i$, $\alpha\in\R^m$. Such an $\mathcal M$ has the flux $J$ if $\sum_i\xi_i\mathcal M_i\varphi_i=J$, and it is nondegenerate if the matrix $\sum_i\xi_i\mathcal M_i\varphi_i\otimes\varphi_i$ is invertible. Let $h(f)=\sum_i\xi_i(f_i\log f_i-f_i)$, and let $\mathcal M[f]$ be the Maxwellian with $\sum_i\mathcal M_i[f]\varphi_i=\sum_if_i\varphi_i$.
+
+\begin{theorem}\label{thm:dvm}
+Let $J=\sum_ig_i\varphi_i$ with positive numbers $g_i$. Let exactly two Maxwellians $\mathcal M_-,\mathcal M_+$ have the flux $J$, one of them nondegenerate, and $h(\mathcal M_-)\ge h(\mathcal M_+)$. Then $h(\mathcal M_-)>h(\mathcal M_+)$, and the following holds.
+\begin{itemize}
+\item[\textup{(a)}] The system $\xi_if_i'=\mathcal M_i[f]-f_i$ has a solution $f>0$ on $\R$ with $f(\mp\infty)=\mathcal M_\mp$.
+\item[\textup{(b)}] Let $Q_i(f)=\sum_{j,k,l}\Gamma_{ij}^{kl}(f_kf_l-f_if_j)$ with $\Gamma_{ij}^{kl}=\Gamma_{ji}^{kl}=\Gamma_{kl}^{ij}\ge0$, such that the collision invariants are exactly the functions $\alpha\cdot\varphi$. If there is no $f\in[0,\infty)^V$ with flux $J$, $Q(f)=0$, at least one zero component and $h(\mathcal M_+)\le h(f)\le h(\mathcal M_-)$, then $\xi_if_i'=Q_i(f)$ has a solution $f>0$ on $\R$ with $f(\mp\infty)=\mathcal M_\mp$. The condition holds for all $J$ outside finitely many hyperplanes, if for every proper subset $A\subset V$ that is closed under collisions the vectors $\varphi_i$, $v_i\in A$, do not span $\R^m$.
+\end{itemize}
+\end{theorem}
+\noindent Part (a) is Theorem~\ref{thm:fin} for $\mathcal N=\mathcal M[f]-f$. Here $\mathcal K$ is bounded because $\sum_i\xi_i^2f_i$ is determined by $J$; $\mathcal M[f]$ exists for every $f\in\mathcal K$ because $J$ is a positive combination of the $\varphi_i$; its components are never zero; $h$ decreases by the $H$-theorem; and a nondegenerate Maxwellian is hyperbolic. For (b) one applies Theorem~\ref{thm:fin} to $Q(f)+\kappa(\mathcal M[f]-f)$ and lets $\kappa\to0$; the condition excludes that the limit ends at an equilibrium with a zero component.
+
+\subsection*{Main steps of the proof of Theorem~\ref{thm:bgk}}
+\emph{Reduction.} A change of the variable $x$ reduces the claim to $\nu\equiv1$. The functions $F=\int f\,d\xi'$ and $G=\int|\xi'|^2f\,d\xi'$ satisfy a closed system,
+\[
+\xi_1\partial_xF=M-F,\qquad \xi_1\partial_xG=(d-1)TM-G,\qquad M=\tfrac{\rho}{\sqrt{2\pi T}}\,e^{-(\xi_1-u)^2/2T},
+\]
+and $f$ can be recovered from $\rho,u,T$. Let $j,P,E$ be the fluxes of mass, momentum and energy, so $a=P/j$ and $c_0:=E-P^2/j>0$.
+
+\emph{Discretization.} Let $\xi_1$ take only the values of a fine symmetric grid in $[-N,N]$, and replace the Gaussians by discrete ones with exactly the right moments; so the three fluxes are still constant. Put $\Theta=a^2/2$. The states with the given fluxes and $0\le G\le(d-1)\Theta F$ form a compact polytope. The longitudinal part of the temperature is $\frac1\rho\int(\xi_1-u)^2F=u(a-u)\le\frac{a^2}4$; so $dT\le\frac{a^2}4+(d-1)\Theta<d\,\Theta$ on the whole polytope. Therefore the facets $G=(d-1)\Theta F$ and $G=0$ are of the kind that Theorem~\ref{thm:fin} allows. The bounds below, applied to constant orbits, show that for a fine grid the polytope contains exactly two Maxwellians, that they are hyperbolic, and that they converge to $\mathcal M_\pm$. By Theorem~\ref{thm:fin} they are joined by an orbit.
+
+\emph{Bounds that do not depend on the grid.} (i) As $T<\Theta$, the momentum flux $\int\xi_1^2F=P$ controls the energy flux of fast particles. (ii) For every $x$,
+\[
+\int\xi_1\bigl((\xi_1-u)^2F+G\bigr)\,d\xi_1=c_0+j(u-a)^2\ge c_0 .
+\]
+Fast particles cannot carry this flux, so $\rho T\ge c>0$, and hence $M\le C\rho^{3/2}$. (iii) Let $R=\sup\rho$, and let $\rho(x_0)\ge R/2$. By (ii), $F\le\sup M\le CR^{3/2}$, so at most a quarter of the particles at $x_0$ are slower than $cR^{-1/2}$. So $\rho\ge cR$ on an interval of length $cR^{-1/2}$ next to $x_0$. The total entropy production is the difference of the entropy fluxes of the two Maxwellians. So at some point of this interval the entropy production per particle is at most $CR^{-1/2}$. There the gas is close to a Maxwellian with $u\le C/R$ and $T\le C/R$, which cannot carry the energy flux $c_0$ if $R$ is large. So $\rho\le C$.
+
+\emph{Limit.} By (i)--(iii) the functions $\rho,u,T$ are bounded in $C^{1/2}(\R)$ and stay in a compact set, uniformly in the grid. We shift the orbits so that $\rho(0)=\frac12(\rho_-+\rho_+)$ and pass to the limit. The limit solves the system with the same fluxes. Its translates converge, as $x\to\pm\infty$, to solutions with constant entropy flux; these are Maxwellians with the fluxes $j,P,E$, that is $\mathcal M_-$ or $\mathcal M_+$. As the entropy flux is monotone and the solution is not constant, it goes from $\mathcal M_-$ to $\mathcal M_+$.
+
+\emph{The bound for $T$ in \textup{(c)}.} The transverse energy per particle at $x$ is an average of $(d-1)T$ along backward free flights. So $dT(x)\le\frac{a^2}4+(d-1)\sup T$, and $\sup T\le\frac{a^2}4$.
+
+An independent second proof replaces $\xi_1$ by $\xi_1+\sigma\operatorname{sgn}\xi_1$, $\sigma\to0$, and bounds the density with the identity $\int\xi_1f\log f=\int\xi_1M\,\ell(f/M)+\alpha\cdot J$, where $M=\mathcal M[f]=e^{\alpha\cdot(1,\xi_1,|\xi|^2)}$, $J=\int\xi_1(1,\xi_1,|\xi|^2)f\,d\xi$ and $\ell(r)=r\log r-r+1$: at a cold point the last term is very negative, so the entropy production there must be large.
+
+\subsection*{Novelty and what remains open}
+Theorems \ref{thm:bgk} and \ref{thm:dvm} are new as far as we can tell (searches of 22~December 2026: arXiv, zbMATH, OpenAlex, web). The index argument in Theorem~\ref{thm:fin} is standard; the Conley index was used for a kinetic model with four velocities by Ka\'zmierczak and Piech\'or \cite{KP}. We did not find the computation of the exit set by visibility from the point $y$ in the literature.
+
+\emph{Open.}
+\begin{itemize}
+\item The problem itself: existence for the Boltzmann equation (hard spheres, hard cutoff potentials) at large Mach number. For finite velocity sets the index argument works for both collision terms (Theorem~\ref{thm:dvm}). For continuous velocities and the Boltzmann collision operator we do not have bounds for the transverse energy $\int|\xi'|^2f\,d\xi$ and for the density of the particles with small $|\xi_1|$ in terms of the fluxes and of the total entropy production. The maximum principle for the temperature and the bound $M\le C\rho^{3/2}$ are special to the BGK model.
+\item For the BGK model: uniqueness, monotonicity and stability of the profiles, and collision frequencies that depend on $\xi$.
+\end{itemize}
+Audit records: \texttt{targets/boltzmann-shock-profiles/AUDIT.md}.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -77,7 +161,19 @@ No progress yet.
 \bibitem{PT} Y.~Pomeau, M.-B.~Tran, \emph{Shock waves from the inhomogeneous Boltzmann equation}, Phys.\ Rev.\ E \textbf{100} (2019), 062120; arXiv:1910.01604.
 \bibitem{W} D.~Wynter, \emph{Shock profiles for the non-cutoff Boltzmann equation with hard potentials}, arXiv:2411.00971 (2024).
 \bibitem{DLZ} R.~Duan, Z.~Li, Z.~Zhang, \emph{Shock profiles for the cutoff Boltzmann equation of a binary gas mixture}, arXiv:2608.23056 (2026).
-\bibitem{ABN} D.~Albritton, J.~Bedrossian, M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, arXiv:2402.01581 (2024).
+\bibitem{ABN} D.~Albritton, J.~Bedrossian, M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, Ars Inven.\ Anal.\ (2026), Paper No.~1; arXiv:2402.01581.
 \bibitem{CKK} M.~Choe, M.-J.~Kang, C.~Kim, \emph{Hydrodynamic limit of the Boltzmann equation toward generic Riemann solutions with shocks}, arXiv:2605.24392 (2026).
+\bibitem{BGK} P.~L.~Bhatnagar, E.~P.~Gross, M.~Krook, \emph{A model for collision processes in gases. I.\ Small amplitude processes in charged and neutral one-component systems}, Phys.\ Rev.\ \textbf{94} (1954), 511--525.
+\bibitem{Bro} J.~E.~Broadwell, \emph{Shock structure in a simple discrete velocity gas}, Phys.\ Fluids \textbf{7} (1964), 1243--1247.
+\bibitem{Gat} R.~Gatignol, \emph{Kinetic theory for a discrete velocity gas and application to the shock structure}, Phys.\ Fluids \textbf{18} (1975), 153--161.
+\bibitem{BIU} C.~Bose, R.~Illner, S.~Ukai, \emph{On shock wave solutions for discrete velocity models of the Boltzmann equation}, Transport Theory Statist.\ Phys.\ \textbf{27} (1998), 35--66.
+\bibitem{BB} N.~Bernhoff, A.~Bobylev, \emph{Weak shock waves for the general discrete velocity model of the Boltzmann equation}, Commun.\ Math.\ Sci.\ \textbf{5} (2007), 815--832.
+\bibitem{CHS2} C.~M.~Cuesta, S.~Hittmeir, C.~Schmeiser, \emph{Weak shocks of a BGK kinetic model for isentropic gas dynamics}, Kinet.\ Relat.\ Models \textbf{3} (2010), 255--279.
+\bibitem{LNC} H.~W.~Liepmann, R.~Narasimha, M.~T.~Chahine, \emph{Structure of a plane shock layer}, Phys.\ Fluids \textbf{5} (1962), 1313--1324.
+\bibitem{Hol} L.~H.~Holway, \emph{Existence of kinetic theory solutions to the shock structure problem}, Phys.\ Fluids \textbf{7} (1964), 911--913; see W.~Weiss, Phys.\ Fluids \textbf{8} (1996), 1689--1690, and Z.~Cai, M.~Torrilhon, arXiv:1909.06157.
+\bibitem{KhKh} A.~Kh.~Khachatryan, Kh.~A.~Khachatryan, \emph{Solvability of a nonlinear model Boltzmann equation in the problem of a plane shock wave}, Theoret.\ and Math.\ Phys.\ \textbf{189} (2016), 1609--1623.
+\bibitem{Uk} S.~Ukai, \emph{Stationary solutions of the BGK model equation on a finite interval with large boundary data}, Transport Theory Statist.\ Phys.\ \textbf{21} (1992), 487--500.
+\bibitem{Con} C.~Conley, \emph{Isolated invariant sets and the Morse index}, CBMS Regional Conference Series in Mathematics \textbf{38}, American Mathematical Society, Providence, RI, 1978.
+\bibitem{KP} B.~Ka\'zmierczak, K.~Piech\'or, \emph{Phase boundary solutions to model kinetic equations via the Conley index theory}, Part I, Math.\ Comput.\ Modelling \textbf{31} (2000), no.~13, 77--92; Part II, \textbf{36} (2002), 1393--1408.
 \end{thebibliography}
 \end{document}

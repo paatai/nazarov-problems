@@ -110,7 +110,7 @@ and, if $s=1$,
 For $s<1$ the inequality \eqref{eq:mainR} is also true, with $M=1$, but it is known; see the end of Section~\ref{s:small}. We have not tried to find a small number $M$ for $s=1$.
 
 \subsection{In which sense the proofs are direct}\label{ss:direct}
-The proofs use Plancherel's theorem in the variable $\log|x-y|$ and symmetrization over triples of points. No plane, curve or graph that approximates the measure occurs, and there is no stopping time, no corona decomposition and no compactness argument. Only for part (c) we use a theorem from outside, the $T1$ theorem for non-doubling measures.
+The proofs use Plancherel's theorem in the variable $\log|x-y|$ and symmetrization over triples of points. No plane, curve or graph that approximates the measure occurs, and there is no stopping time, no corona decomposition and no compactness argument. Only for Theorem~\ref{thm:main}(c) and Theorem~\ref{thm:riesz} we use a theorem from outside, the $T1$ theorem for non-doubling measures.
 
 For $s=1$ the only intermediate quantity is $\int|T_{\Kf,\delta}\nu|^2\,d\nu$. We use it in its symmetrized form, as the triple integral of the square of the Menger curvature. For $d=2$ and up to multiples of $\nu(\R^d)$ this integral is comparable with the Jones energy by a theorem of Azzam and Tolsa \cite[Theorem~1.4]{AT15}, but this is not used.
 
@@ -176,7 +176,7 @@ Let $\nu$ be a finite measure with growth $\Lambda$, and let $F$ be a form with 
 \end{lemma}
 
 \begin{proof}
-As $F$ is bounded on $\{p,q>\delta\}$ and $\nu$ is finite, all integrals converge absolutely. The set $U_\delta$ is invariant under permutations of $x,y,z$. It remains to consider the triples with $p,q>\delta\ge r$. For them $p\le q+r\le2q$, so $(pq)^{-s}\le2^sp^{-2s}$. The integral of this over $z$ with $r\le\delta$ is at most $Cp^{-2s}\Lambda\delta^s$, and by \eqref{eq:growth} the integral over $y$ with $p>\delta$ gives at most $C\Lambda^2$.
+As $F$ is bounded on $\{p,q>\delta\}$ and $\nu$ is finite, all integrals converge absolutely. The set $U_\delta$ is invariant under permutations of $x,y,z$. It remains to consider the triples with $p,q>\delta\ge r$. For them $p\le q+r\le2q$, so $(pq)^{-s}\le2^sp^{-2s}$. The integral of this over the $z$ with $r\le\delta$ is at most $Cp^{-2s}\Lambda\delta^s$, and by \eqref{eq:growth} the integral of the result over the $y$ with $p>\delta$ is at most $C\Lambda^2$.
 \end{proof}
 
 In particular, for $K\in\cK(s,0)$ and for $K=\Kf$ (with the scalar product)
@@ -206,7 +206,7 @@ Suppose that $D>(2C_1)^{1/2}N$. By \eqref{eq:conc} the ball $B_1=B(y_0,4\rho/A)$
 \subsection{Theorems \ref{thm:main} and \ref{thm:riesz} follow from Theorem \ref{thm:ineq}}\label{ss:reduction}
 Let $\mu$ be as in Theorem~\ref{thm:main}. Part (a) is Lemma~\ref{lem:growth}. For a cube $Q$ the measure $\nu=\one_Q\mu$ is finite and has growth $CN$, and $\int S_\nu^2\,d\nu=\int_Q|\cS_\mu\one_Q|^2\,d\mu\le N^2\mu(Q)$. So \eqref{eq:main} gives (b).
 
-(c) We use the $T1$ theorem of Nazarov, Treil and Volberg \cite{NTV97,NTV03} for measures with growth, without a doubling condition. In the form that is needed here (growth, an antisymmetric kernel with the standard estimates, and the testing condition (b)) it is stated in \cite[Theorem~4]{Tol05}. We show that the hypotheses of \cite[Theorem~1.3]{Tol01}, which holds for every real growth exponent in $(0,d]$, are also satisfied. If $N=0$, then $\mu=0$ by (a). Otherwise we divide $\mu$ by $N$; this divides the norms of $\cS_\mu$ and of all singular integrals by $N$, so we may assume $N=1$. As $K$ is odd, $\int_QT_{K,\delta}(\one_Q\mu)\,d\mu=0$ for every cube $Q$; this is the weak boundedness. The second hypothesis is that $T_{K,\delta}1$ belongs to $\mathrm{BMO}$ uniformly in $\delta$, that is, for every cube $Q$ there is a number $a_Q$ with $\int_Q|T_{K,\delta}1-a_Q|\,d\mu\le C\mu(2Q)$. By (b) for the cube $2Q$ we have $\int_Q|T_{K,\delta}(\one_{2Q}\mu)|^2\,d\mu\le C\mu(2Q)$. If $x,x'\in Q$, then $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x)$ and $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x')$ differ by at most $C$. If $\delta\le\frac12\ell(Q)$, where $\ell(Q)$ is the side length, then this follows from $|\nabla K(u)|\le C|u|^{-s-1}$ and \eqref{eq:growth}. If $\delta>\frac12\ell(Q)$, then in addition the points $y$ for which only one of the numbers $|x-y|$, $|x'-y|$ is larger than $\delta$ contribute at most $\delta^{-s}\mu(B(x,C\delta))\le C$. This proves (c).
+(c) We use the $T1$ theorem of Nazarov, Treil and Volberg \cite{NTV97,NTV03} for measures with growth, without a doubling condition. In the form that is needed here (growth, an antisymmetric kernel with the standard estimates, and the testing condition (b)) it is stated in \cite[Theorem~4]{Tol05}. We show that the hypotheses of \cite[Theorem~1.3]{Tol01}, which holds for every real growth exponent in $(0,d]$, are also satisfied. If $N=0$, then $\mu=0$ by (a). Otherwise we divide $\mu$ by $N$; this divides the norms of $\cS_\mu$ and of all singular integrals by $N$, so we may assume $N=1$. We may also assume that $\mu$ is finite. Indeed, for every cube $Q_0$ the operator $\cS_{\one_{Q_0}\mu}$ is bounded on $L^2(\one_{Q_0}\mu)$ with norm at most $1$, and the norm of a singular integral for $\mu$ is the supremum of its norms for the measures $\one_{Q_0}\mu$. Now $T_{K,\delta}1=T_{K,\delta}\mu$ is given by an absolutely convergent integral. As $K$ is odd, $\int_QT_{K,\delta}(\one_Q\mu)\,d\mu=0$ for every cube $Q$; this is the weak boundedness. The second hypothesis is that $T_{K,\delta}1$ belongs to $\mathrm{BMO}$ uniformly in $\delta$, that is, for every cube $Q$ there is a number $a_Q$ with $\int_Q|T_{K,\delta}1-a_Q|\,d\mu\le C\mu(2Q)$. By (b) for the cube $2Q$ we have $\int_Q|T_{K,\delta}(\one_{2Q}\mu)|^2\,d\mu\le C\mu(2Q)$. If $x,x'\in Q$, then $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x)$ and $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x')$ differ by at most $C$. If $\delta\le\frac12\ell(Q)$, where $\ell(Q)$ is the side length, then this follows from $|\nabla K(u)|\le C|u|^{-s-1}$ and \eqref{eq:growth}. If $\delta>\frac12\ell(Q)$, then in addition the points $y$ for which only one of the numbers $|x-y|$, $|x'-y|$ is larger than $\delta$ contribute at most $\delta^{-s}\mu(B(x,C\delta))\le C$. Since the bound in the $T1$ theorem depends only on $d$, $s$ and the constants in its hypotheses, this proves (c).
 
 If $\mu$ is as in Theorem~\ref{thm:riesz}, then $\mu$ has growth by Lemma~\ref{lem:growth}, \eqref{eq:mainR} for $\nu=\one_Q\mu$ gives (b), and the $T1$ theorem applies as before. It remains to prove Theorem~\ref{thm:ineq}.
 
@@ -241,7 +241,7 @@ and the last integral is at most $Ct^{-s-1}\,b\rho\,\Lambda(b\rho)^s=C(b)\Lambda
 
 \section{The case \texorpdfstring{$0<s<1$}{0<s<1}}\label{s:small}
 
-In this section $0<s<1$, and $L$ denotes the longest side of the triangle $xyz$, which may be degenerate. The first lemma is due to Prat \cite{Pra04}; we give a proof for completeness.
+In this section $0<s<1$, and $L$ denotes the longest side of the triangle $xyz$, which may be degenerate. The first lemma is due to Prat \cite{Pra04}, with the better constant $2-2^s$ (see \cite{MPV05}); we give a proof for completeness.
 
 \begin{lemma}[Prat]\label{lem:prat}
 $\Sym\bigl[\Kf(y-x)\cdot\Kf(z-x)\bigr]\ge\frac12(2-2^s)L^{-2s}$.
@@ -366,7 +366,7 @@ the series $\sum\lambda^n\cos^n\theta\,\beta_n(t)$ converges uniformly. Let $\la
 
 \emph{The lower bound.} Let $\sigma$ be the normalized surface measure on the unit sphere $S^{d-1}$. For even $n$ let $c_n=\int(\xi\cdot e)^n\,d\sigma(\xi)$, $|e|=1$, and $T=\int\xi^{\otimes n}\,d\sigma(\xi)$. Then $\langle\omega^{\otimes n},T\rangle=c_n$ for all $\omega\in S^{d-1}$, and $|T|^2=c_n$. Hence $|A_n|^2\ge|\langle A_n,T\rangle|^2/|T|^2=c_n|A_0|^2$. For odd $n$ let $T_i=\int\xi^{\otimes n}\xi_i\,d\sigma(\xi)$, $1\le i\le d$. By symmetry $\langle\omega^{\otimes n},T_i\rangle=c_{n+1}\omega_i$ and $\langle T_i,T_j\rangle=\frac1dc_{n+1}\delta_{ij}$, so $|A_n|^2\ge d\,c_{n+1}|A_1|^2$. Moreover $c_n\ge C^{-1}n^{-(d-1)/2}$ for even $n\ge2$.
 
-If $|\tau|\le1$, we use the terms with $n=2$ and $n=1$: by \eqref{eq:betahat} and \eqref{eq:Gamma} we have $\hat\beta_2(\tau)\ge C^{-1}\tau^2$ and $\hat\beta_1(\tau)\ge C^{-1}$. If $|\tau|\ge1$, we use one even and one odd $n$ in the interval $[\tau^2+1,\tau^2+3]$. For these $n$ we have $\hat\beta_n(\tau)\ge C^{-1}\tau^2\,n^{-2}\,n^{-1/2}\ge C^{-1}|\tau|^{-3}$, and $c_n$ (or $c_{n+1}$) is at least $C^{-1}|\tau|^{-(d-1)}$. This gives the weights $w_0$ and $w_1$.
+If $|\tau|\le1$, we use the terms with $n=2$ and $n=1$: by \eqref{eq:betahat} and \eqref{eq:Gamma} we have $\hat\beta_2(\tau)\ge C^{-1}\tau^2$ and $\hat\beta_1(\tau)\ge C^{-1}$. If $|\tau|\ge1$, we use one even and one odd $n$ in the interval $[\tau^2+1,\tau^2+3]$. As $n-1\ge\tau^2$ for these $n$, \eqref{eq:Gamma} gives $\hat\beta_n(\tau)\ge C^{-1}\tau^2\,n^{-2}\,n^{-1/2}\ge C^{-1}|\tau|^{-3}$, and $c_n$ (or $c_{n+1}$) is at least $C^{-1}|\tau|^{-(d-1)}$. This gives the weights $w_0$ and $w_1$.
 
 \emph{Proof of \eqref{eq:intB}.} On $U_\delta$ all terms of $\cB$ are bounded, since $|\log\frac qr|\le\frac{|q-r|}{\min(q,r)}\le\frac p\delta$. So \eqref{eq:SymB} and the invariance of $U_\delta$ give $\iiint_{U_\delta}\cB\,d\nu^3=\frac13\cC_\delta$. If $p,q>\delta\ge r$, then $\frac12\le\frac pq\le2$. By Lemma~\ref{lem:Bbound} and growth the integral of $|\cB|$ over the $z$ with $r\le\delta$ is at most $Cp^{-2}\Lambda\delta(1+\log\frac p\delta)$, and the integral of this over $p>\delta$ is at most $C\Lambda^2$.
 \end{proof}
@@ -560,7 +560,7 @@ Let $k=j+m$ and omit the index $j$ of $\chi$ and $\chi'$. Let $\gamma=\cos\theta
 
 Let $m\ge4$.
 
-\emph{Step 1: antisymmetry.} We write $P_n(\cos\theta)$ by means of \eqref{eq:addition}. As $n$ is odd, the function $\frac1{t_k}\chi'(\frac q{t_k})Y_l(\omega_z)$ changes its sign if $x$ and $z$ are exchanged. So we may replace the other factor by half of its difference, and after summation over $l$ we get
+\emph{Step 1: antisymmetry.} We write $P_n(\cos\theta)$ by means of \eqref{eq:addition}. As $n$ is odd, the function $\frac1{t_k}\chi'(\frac q{t_k})Y_l(\omega_z)$ changes its sign if $x$ and $z$ are exchanged. So in the integral the other factor $\frac1{t_j}\chi(\frac p{t_j})Y_l(\omega_y)$ may be replaced by half of the difference of its values for $(x,y)$ and for $(z,y)$. After summation over $l$ we get
 \[
 W^{(n)}_{jk}=\iiint\Psi\,\frac1{t_k}\chi'\Bigl(\frac q{t_k}\Bigr)d\nu^3,\qquad\Psi=\frac1{2t_j}\Bigl[\chi\Bigl(\frac p{t_j}\Bigr)P_n(\gamma)-\chi\Bigl(\frac r{t_j}\Bigr)P_n\Bigl(\frac{p\gamma-q}r\Bigr)\Bigr],
 \]
@@ -644,7 +644,7 @@ Let $K\in\cK(1,M)$. As $K$ is odd, by \eqref{eq:smooth} it suffices to estimate 
 \[
 \psi_{nl}(\rho)=\int\rho K(\rho\omega)\,Y_{nl}(\omega)\,d\sigma(\omega)\qquad(\rho>0).
 \]
-Since $K$ is odd, $\rho K(\rho\omega)=\sum_{n\text{ odd}}\sum_l\psi_{nl}(\rho)Y_{nl}(\omega)$. The functions $Y_{nl}$ are eigenfunctions of the Laplace operator of the sphere with the eigenvalue $-n(n+d-2)$. We integrate by parts $2A$ times and get
+Since $K$ is odd, $\rho K(\rho\omega)=\sum_{n\text{ odd}}\sum_l\psi_{nl}(\rho)Y_{nl}(\omega)$. The functions $Y_{nl}$ are eigenfunctions of the Laplace operator of the sphere with the eigenvalue $-n(n+d-2)$. Green's formula, applied $A$ times, gives
 \[
 \bigl|(\rho\partial_\rho)^k\psi_{nl}(\rho)\bigr|\le Cn^{-2A}\qquad(0\le k\le N_3),\quad\text{if }M=N_3+2A .
 \]

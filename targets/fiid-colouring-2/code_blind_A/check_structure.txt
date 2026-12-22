@@ -1,0 +1,44 @@
+Curated by Paata Ivanisvili
+d=7 thresholds [7.4, 6.3, 5.2, 4.3], 24 independent graphs with N=50000
+  P(F)       simulation 0.966655 +- 0.000138   formula 0.966787
+  root       simulation 0.000727 +- 0.000003   formula 0.000727
+  ('a', 1)   simulation 0.006579 +- 0.000045   formula 0.006588
+  ('b', 1)   simulation 0.000003 +- 0.000000   formula 0.000003
+  ('c', 1)   simulation 0.000006 +- 0.000000   formula 0.000006
+  ('d', 1)   simulation 0.002409 +- 0.000011   formula 0.002411
+  ('a', 2)   simulation 0.000548 +- 0.000068   formula 0.000610
+  ('b', 2)   simulation 0.002691 +- 0.000018   formula 0.002680
+  ('c', 2)   simulation 0.004069 +- 0.000021   formula 0.004074
+  ('d', 2)   simulation 0.000042 +- 0.000003   formula 0.000038
+  ('c', 3)   simulation 0.000017 +- 0.000002   formula 0.000016
+  31 comparisons (3 vectors y): root mean square deviation 1.14 standard errors, largest 4.54
+d=4 thresholds [4.3, 3.2, 2.5, 1.7, 2.2], 24 independent graphs with N=80000
+  P(F)       simulation 0.793632 +- 0.000291   formula 0.793955
+  root       simulation 0.180610 +- 0.000334   formula 0.180662
+  ('a', 1)   simulation 0.498519 +- 0.000695   formula 0.498798
+  ('b', 1)   simulation 0.070212 +- 0.000154   formula 0.070184
+  ('c', 1)   simulation 0.176100 +- 0.000661   formula 0.175735
+  ('d', 1)   simulation 0.267729 +- 0.000635   formula 0.267771
+  ('a', 2)   simulation 0.368960 +- 0.000857   formula 0.368472
+  ('b', 2)   simulation 0.140961 +- 0.000532   formula 0.140904
+  ('c', 2)   simulation 0.111124 +- 0.000405   formula 0.111304
+  ('d', 2)   simulation 0.241828 +- 0.000695   formula 0.242365
+  ('a', 3)   simulation 0.308410 +- 0.002665   formula 0.309401
+  ('c', 3)   simulation 0.182923 +- 0.000764   formula 0.182136
+  34 comparisons (3 vectors y): root mean square deviation 0.99 standard errors, largest 1.97
+d=7 q=4 thresholds [7.4, 6.3, 5.2, 4.3], colouring process on one graph with N=200000
+  t=0.01 uncoloured part of F: simulation 0.75362, formula 0.75862
+  t=0.03 uncoloured part of F: simulation 0.06036, formula 0.05973
+  t=0.10 uncoloured part of F: simulation 0.00777, formula 0.00765
+  t=0.20 uncoloured part of F: simulation 0.00071, formula 0.00067
+  t=0.40 uncoloured part of F: simulation 0.00001, formula 0.00000
+  t=0.70 uncoloured part of F: simulation 0.00000, formula 0.00000
+  monochromatic edges at the end: 211 (caused by cycles of the finite graph), uncoloured 0
+d=4 q=3 thresholds [4.3, 3.2, 2.5, 1.7, 2.2], colouring process on one graph with N=300000
+  t=0.01 uncoloured part of F: simulation 0.89402, formula 0.89316
+  t=0.03 uncoloured part of F: simulation 0.65686, formula 0.65530
+  t=0.10 uncoloured part of F: simulation 0.19311, formula 0.19455
+  t=0.20 uncoloured part of F: simulation 0.06738, formula 0.06860
+  t=0.40 uncoloured part of F: simulation 0.01616, formula 0.01649
+  t=0.70 uncoloured part of F: simulation 0.00279, formula 0.00285
+  monochromatic edges at the end: 1 (caused by cycles of the finite graph), uncoloured 0

@@ -6,7 +6,7 @@ Problem N162 (Lebesgue constants of Leja points in the complex plane). Source: V
 Constructor A2. Started 02:35 PT, Tuesday 22 December 2026. Sketch and rejected ideas: `SKETCH_A2.md`.
 
 **STATUS: PARTIAL. PROVED (constructor's proof, not yet audited): Theorems A and B below.**
-Theorem A is a Key Lemma in the sense of [AN, Lemma 2] for complex points: the comparison product I_τ is at most a power of D/Δ for all points on a *flat convex arc*, i.e. an arc of the graph of a convex function whose total turning is at most θ_0 = arctan(1/6) (about 9.4°). Corners are allowed, in any number, even a dense set of them; the points need not be ordered or structured in any way.
+Theorem A is a Key Lemma in the sense of [AN, Lemma 2] for complex points: the comparison product I_τ is at most a power of D/Δ for all points on a *flat convex arc*, i.e. an arc of the graph of a convex function whose total turning is at most θ_0 = arctan(1/6) (about 9.46°). Corners are allowed, in any number, even a dense set of them; the points need not be ordered or structured in any way.
 Theorem B follows: every τ-Leja sequence (any 0 < τ ≤ 1, any starting point) of a compact set K on such an arc satisfies the bound of [AN] with other exponents; if K is uniformly perfect, Λ_n ≤ C n^C and |w_n'(x_k)| ≥ C^{-1}n^{-C}‖w_n‖_K. Examples: the bent segment [e^{iβ},0] ∪ [0,1] with π − β ≤ θ_0; the union of two middle-third Cantor sets on its two sides; every uniformly perfect compact subset of a polygonal convex arc of turning ≤ θ_0.
 **Not claimed:** arcs of larger turning, closed curves with corners (e.g. the boundary of a square), cusps, general uniformly perfect sets. No explicit constants are optimized.
 
@@ -49,7 +49,7 @@ Theorem B follows: every τ-Leja sequence (any 0 < τ ≤ 1, any starting point)
 | Theorem A | [proved]; checked numerically by exact minimization over switching sequences (`code_A2/check_key_lemma.py`) |
 | Theorem B, Corollary | [proved] (Hölder continuity of g for uniformly perfect K is quoted) |
 | Lemma 2(i) for chord slopes up to about 0.7 | [numerical] |
-| Failure of Lemma 2(i) for turning > π/4 | [proved] (Section 7.1, far-field computation) |
+| Failure of Lemma 2(i), for every κ, when a chord from an interior point of a segment of Γ makes an angle in (π/4, π/2) with it | [proved] (Section 7.1, far-field computation) |
 
 **Constants.** κ := 1/5, T := tan θ_0 = 1/6. C_0, C_1, C_2, C_3 are absolute constants. log is the natural logarithm; log 0 = −∞.
 
@@ -57,7 +57,8 @@ Theorem B follows: every τ-Leja sequence (any 0 < τ ≤ 1, any starting point)
 
 ## 1. Reductions from [AN]
 
-### Lemma 0. Let (x_j) be τ-Leja for K, n ≥ 1, 0 ≤ k < n, x ∈ K, x ≠ x_k. Then the nodes are distinct and |L_{k,n}(x)| ≤ I_τ(x_k, x_{k+1}, …, x_{n−1}, x).
+**Lemma 0.** Let (x_j) be τ-Leja for K, n ≥ 1, 0 ≤ k < n, x ∈ K, x ≠ x_k. Then the nodes are distinct and |L_{k,n}(x)| ≤ I_τ(x_k, x_{k+1}, …, x_{n−1}, x).
+
 *Proof* ([AN, Section 3]; the argument is algebraic). For j ≥ 1, ‖w_j‖_K > 0 because K is infinite, so |w_j(x_j)| > 0 and x_j ∉ {x_0,…,x_{j−1}}. Let y_0 = x_k, y_i = x_{k+i} for 1 ≤ i < q := n−k, y_q = x, and let 0 = n_0 < … < n_m = q. For 1 ≤ i and y ∈ K, |w_{k+i}(y)| ≤ τ^{−1}|w_{k+i}(x_{k+i})| (τ-Leja at x_{k+i}, k+i ≥ 1), and for i = 0 the same holds if k ≥ 1, while w_0 = 1 if k = 0. Starting with ∏_{j<n}|x − x_j| = |w_{k+n_{m−1}}(x)|·∏_{n_{m−1}≤i<q}|x − y_i| and applying this at y_{n_{m−1}}, then at y_{n_{m−2}}, …, y_{n_0} = x_k, we get
  ∏_{j<n}|x − x_j| ≤ τ^{−m} ∏_{j<k}|x_k − x_j| ∏_{l=0}^{m−1}∏_{n_l≤i<n_{l+1}}|y_{n_{l+1}} − y_i|.
 Divide by |x − x_k|·|w_n′(x_k)| = ∏_{i=1}^{q}|y_0 − y_i|·∏_{j<k}|x_k − x_j| and minimize over the switching sequences. ∎
@@ -102,7 +103,7 @@ So (ii) holds with C_2 := κ^{−1}(log 4+κ) + T²/(2κ).
  s_+ − s_0 = b(s_+ − η_+)/t, 0 ≤ s_+ − η_+ ≤ T. (3.3)
 From (3.2), (3.3), and ts_0 = bη_+ + (t−b)s_+,
  α(s_−−s_0) + β(s_+−s_0) = (ab/(a+b))·[(s_+−η_+)(t+a) − (η_−+s_0)t]/(t(t+a)) = (ab/(a+b))·[(a+b)(s_+−η_+) − t(η_++η_−)]/(t(t+a)) ≤ abT/(t(t+a)).
-As 0 ≤ f′(s_0) ≤ s_0 ≤ T, the first-order part of Ψ is ≤ T²ab/(t(t+a)). By (3.2), α(s_−−s_0)² ≤ (b/(a+b))·4T²a²/(t+a)² ≤ 4T²ab/(t+a)²; by (3.3), β(s_+−s_0)² ≤ T²ab²/((a+b)t²). With x := a/t > 0 and y := b/t ∈ (0,1):
+As 0 ≤ f′(s_0) ≤ s_0 ≤ T, the first-order part of Ψ is ≤ T²ab/(t(t+a)). By (3.2), α(s_−−s_0)² ≤ (b/(a+b))·4T²a²/(t+a)² ≤ 4T²ab/(t+a)²; by (3.3), β(s_+−s_0)² ≤ T²ab²/((a+b)t²). With x := a/t > 0 and y := b/t ∈ (0,1), and the factor ½ of the second-order terms:
  Ψ ≤ T²xy·[1/(1+x) + 2/(1+x)² + y/(2(x+y))]. (3.4)
 On the other hand Φ_0 = α log(1+x) + β log(1−y) with α = y/(x+y), β = x/(x+y). Use log(1+x) ≤ x − x²/(2(1+x)) for x ≥ 0 (the difference of the two sides vanishes at 0 and has derivative x²/(2(1+x)²) ≥ 0) and log(1−y) ≤ −y − y²/2:
  Φ_0 ≤ −xy·[x/(1+x) + y]/(2(x+y)). (3.5)
@@ -179,6 +180,7 @@ If g(z) ≤ A dist(z,K)^b for dist(z,K) ≤ δ_1, take δ := min(δ_1/2, n^{−1
 ## 6. Numerics (evidence only, single process)
 
 - `code_A2/check_convex_inequality.py` (output `check_convex_inequality.out`): for random convex configurations (2·10^6 for each T outside, 10^6 inside the interval; extreme slopes with positive probability), max Φ outside the switching interval is ≤ 4·10^{−15} (rounding) for chord slopes T ≤ 0.7, and positive (10^{−4}, 5·10^{−3}) for T = 0.9 and T = 1. Inside the interval, Φ/[log(b/t)+log(min(a,b)/min(a,t))] ≤ 0.95. So Lemma 2 is not close to failing at T = 1/6.
+- `code_A2/check_strategy.py` (output `check_strategy.out`): the random switching rule of Section 4 on 600 random configurations (turning ≤ θ_0, up to 7 corners, 2 ≤ q ≤ 500, evaluation points as close as 10^{−6} to x_0), with 𝔼 log Π_N computed exactly: log I_1 ≤ 𝔼 log Π_N, all no-change costs ≤ 2·10^{−15}, and the bounds of the Conclusion hold (𝔼 log Π_N ≤ 0.67(1+𝓛), 𝔼|N| ≤ 0.82(1+𝓛)).
 - `code_A2/check_key_lemma.py` (output `check_key_lemma.out`): the exact minimum over all switching sequences (dynamic programming) on random polygonal convex arcs of turning ≤ arctan(1/7), for random, alternating, van der Corput and nearest-first orders with 10 ≤ q ≤ 630: max log I_1/log(D/Δ) = 0.22. For the Leja sequence of the bent segment with π−β = arctan(1/7) and for the union of two Cantor sets on its sides: Λ_n between 10 and 46 for 32 ≤ n ≤ 256 (log Λ_n/log n between 0.5 and 0.77), and max_k log(‖w_n‖/|w_n′(x_k)|) ≤ 0.13 log n.
 
 ---
@@ -192,7 +194,7 @@ From the list of smallest open cases in `NOTE.md`, Section 4, one case is settle
 
 **Turning larger than π/4.** Let the arc contain a segment S with x_0 in its interior. Use coordinates with x_0 = 0 and S ⊂ ℝ. For references at −a and b on S with weights α = b/(a+b), β = a/(a+b), and a point ζ with |ζ| ≥ 2(a+b),
  Φ = α log|1 + a/ζ| + β log|1 − b/ζ| = −(ab/2) Re ζ^{−2} + O(ab(a+b)|ζ|^{−3}),
-because αa − βb = 0 and αa² + βb² = ab. If the angle ψ between ζ and S lies in (π/4, 3π/4), then Re ζ^{−2} = cos(2ψ)/|ζ|² < 0, so Φ ≈ ab|cos 2ψ|/(2|ζ|²) > 0 for |ζ| large compared with a+b. Hence for convex arcs whose turning exceeds π/4 (and that contain a segment) Lemma 2(i) fails for every κ. The same formula applies to the boundary of a square: for x_0 in the middle part of a side, all nodes on the opposite side are in the bad position, and each costs ≈ ab|cos 2ψ|/2. Processing m such nodes with references at distances ≈ ρ costs ≈ mρ². This is O(1) per dyadic range of indices if, after processing m nodes, there are nodes among them within ≈ m^{−1/2} of x_0 on both sides, i.e. if any m consecutive nodes of the sequence come within ≈ m^{−1/2} of every point of the side. For Leja sequences on polygons no such density property is known; it is a weak form of the corner local law below. (Heuristic.)
+because αa − βb = 0 and αa² + βb² = ab. If the angle ψ between ζ and S lies in (π/4, 3π/4), then Re ζ^{−2} = cos(2ψ)/|ζ|² < 0, so Φ ≈ ab|cos 2ψ|/(2|ζ|²) > 0 for |ζ| large compared with a+b. Since a and b can be taken arbitrarily small, Lemma 2(i) fails for every κ as soon as a chord from an interior point x_0 of a segment S ⊂ Γ makes an angle in (π/4, π/2) with S; e.g. for the bent segment [e^{iβ},0] ∪ [0,1] with β < 3π/4 (x_0 near the vertex, the other end far). The same formula applies to the boundary of a square: for x_0 in the middle part of a side, all nodes on the opposite side are in the bad position, and each costs ≈ ab|cos 2ψ|/2. Processing m such nodes with references at distances ≈ ρ costs ≈ mρ². This is O(1) per dyadic range of indices if, after processing m nodes, there are nodes among them within ≈ m^{−1/2} of x_0 on both sides, i.e. if any m consecutive nodes of the sequence come within ≈ m^{−1/2} of every point of the side. For Leja sequences on polygons no such density property is known; it is a weak form of the corner local law below. (Heuristic.)
 
 **Corners in the smooth-curve method.** Let Γ be a piecewise smooth Jordan curve without cusps, θ the parameter with uniform equilibrium measure, θ_c a corner with exterior angle απ ≠ π, and D_m(s) := #{j < m: |θ_j − θ_c| < s} − ms/π. Near the corner the exterior map behaves like w ↦ w^α, so the kernel log|z(x)−z(y)| − log cap K of `targets/leja-smooth-curves` acquires the term (α−1) log max(|x−θ_c|,|y−θ_c|) plus a bounded term homogeneous of degree 0; the corner contribution to the potential of the first m nodes at distance t from the corner is −(α−1)∫_t^π D_m(s) ds/s. The smooth statistics, the balanced comparison and the averages in that proof (Lemmas 4, 6, 8, 9 there) then need a bound for D_m at all scales. The natural missing statement is
  **(LL)** |D_m(s)| ≤ C log m for all m ≥ 2 and 0 < s ≤ π, at every corner.
@@ -232,4 +234,4 @@ $I_\tau(x_0,\dots,x_q)\le C_0\tau^{-3}(D/\Delta)^{C_0+15\log(1/\tau)}$ with an a
 $\Lambda_n\le C_0n\tau^{-3}\bigl[\operatorname{diam}(K)e^{nG(\delta)}/(\tau\delta)\bigr]^{C_0+15\log(1/\tau)}$ for every $\delta>0$ with $\tau\delta\le\operatorname{diam}(K)e^{nG(\delta)}$, and $\Lambda_n\le Cn^C$, $|w_n'(x_k)|\ge C^{-1}n^{-C}\|w_n\|_K$ if $K$ is uniformly perfect. Examples: $[e^{i\beta},0]\cup[0,1]$ with $\pi-\beta\le\arctan(1/6)$, and Cantor subsets of it.
 \emph{Proof in brief.} For the base point $x_0$ choose a supporting line of $\Gamma$ at $x_0$ as real axis. Two reference points at distances $a$, $b$ along this line on the two sides of $x_0$ get the weights $b/(a+b)$ and $a/(a+b)$ of \cite{AN}. Convexity makes the first-order term of the logarithmic comparison $\le0$ for every point of $\Gamma$; since the turning is small, the second-order term is $\le0$ too, and the comparison inequality of \cite{AN} holds outside the interval $(-e^{-1/5}a,e^{-1/5}b)$. The switching strategy of \cite{AN}, written as a random choice of the reference point with these weights, then gives the lemma, and the argument of \cite{AN} gives the bound for $\Lambda_n$.
 \emph{Credit.} The scheme is that of \cite{AN}; new as far as we can tell: the inequality for convex position and the sets with corners.
-\emph{Still open:} larger turning, in particular closed curves with corners (the boundary of a square), cusps, general uniformly perfect $K$. For arcs turning by more than $\pi/4$ the two-reference inequality fails.
+\emph{Still open:} larger turning, in particular closed curves with corners (the boundary of a square), cusps, general uniformly perfect $K$. For bent segments $[e^{i\beta},0]\cup[0,1]$ with $\beta<3\pi/4$ the two-reference inequality fails for far points.

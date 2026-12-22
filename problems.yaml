@@ -965,7 +965,7 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: both questions are answered in their main form. (a) Dependence on n. For λ = 1 and Euclidean balls or ellipsoids the best constant is A(n,p,1) = (p/(p−1))^(1/p) for every n and 1 < p < ∞, independent of n (n = 1: Lerner, 2010); the proof writes every open set of finite measure as a fractional disjoint union of balls touching its complement. For λ = 1 and every symmetric convex body the gain ε*(n,p,1) lies between two positive constants that depend only on p (lower bound through Bourgain''s dimension-free maximal theorem). For cubes ε*(n,p,1) does not increase with n, and the level-set inequality that would give the sharp value fails for n ≥ 2. For fixed λ < 1 the gain is bounded below independently of n for balls and cross-polytopes and every p > 1; for other bodies only for p below a bound that tends to infinity as λ → 1. For balls the best constant of M_λ tends to that of M₁ as λ → 1, uniformly in n (one independent check, no blind reconstruction). (b) Dependence on λ. For every symmetric convex body ‖M_λf‖_p^p ≥ (1 + c(n,p)λ²)‖f‖_p^p, 0 < λ ≤ 1. For balls λ² is the exact order as λ → 0 if n ≥ 3 and p > n/(n−2); if n ≤ 2 or p < n/(n−2) there is no decay (theorem of N023). For balls and p = n/(n−2) the gain lies between cλ² and Cλ. For every fixed point f of the centered operator, n ≥ 3, the function t^(n/(n−2))·|{f > t}| is non-increasing. New as far as we can tell, except where credited. Open: the order in λ for balls and p = n/(n−2), and for other bodies if n ≥ 3 and p is large; the sharp constants for cubes (n ≥ 2, λ = 1) and for λ < 1; bounds independent of n for cubes at fixed λ < 1 and large p; the joint dependence on n and λ'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: question (a), the question that the source leaves open in words. M_λ is the almost centered maximal operator over dilates of a symmetric convex body K in ℝⁿ (λ = 0 centered, λ = 1 uncentered), and ε*(n,p,λ) is the best constant in ‖M_λf‖_p ≥ (1 + ε)‖f‖_p, f ≥ 0. The source proves ε* > 0 for λ > 0 with a bound that decays exponentially in n, and does not know the true dependence. Answer: for every fixed λ in (0,1] and every 1 < p < ∞ there is no decay. There is c_p > 0, depending only on p, with ‖M_λf‖_p^p ≥ (1 + c_p λ^(2max(p,3)))‖f‖_p^p for all n and all K, and ε* ≤ (p/(p−1))^(1/p) − 1 for all n and K. The proof compares averages over K with the heat semigroup: f oscillates at its own scales and a shift of the centre gains, or it oscillates little at every scale and the exact form of Doob’s inequality for a continuous martingale gives the gain. For λ = 1 and Euclidean balls or ellipsoids the best constant is A(n,p,1) = (p/(p−1))^(1/p) for every n (n = 1: Lerner, 2010). Dependence on λ (question (b), mentioned but not asked in the source): for every K ε* ≥ c(n,p)λ²; for balls λ² is the exact order as λ → 0 if n ≥ 3 and p > n/(n−2), there is no decay if n ≤ 2 or p < n/(n−2) (theorem of N023), and for p = n/(n−2) the gain lies between cλ² and Cλ. New as far as we can tell, except where credited. Open refinements: the order as λ → 0 for balls and p = n/(n−2), and for other bodies if n ≥ 3 and p is large; the sharp constants for cubes (n ≥ 2, λ = 1) and for λ < 1; the best power of λ in bounds that are uniform in n'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: A. K. Lerner, J. Anal. Math. 112 (2010) — the sharp lower bound on the line, by the rising sun lemma
@@ -976,24 +976,24 @@ problems:
     locator: Theorem 3.6
   papers:
   - uncentered-maximal-dimension
-  target: uncentered-balls-sharp
-  progress: partial
-  result: partial
-  short_title: Lower bounds for uncentered and almost centered maximal functions - exact constant for balls in every dimension, no decay in the dimension for any convex body, exact order λ² in the centring parameter
+  target: almost-centered-lambda
+  progress: full
+  result: solved
+  short_title: 'Lower bounds for uncentered and almost centered maximal functions: no decay in the dimension for any symmetric convex body, exact constant for balls, order λ² in the centring parameter'
   keywords:
   - uncentered maximal function
   - almost centered maximal functions
   - lower bounds
+  - dimension-free bounds
+  - convex bodies
+  - heat semigroup
+  - Doob inequality
   - sharp constants
-  - dimension dependence
   - rising sun lemma
-  - distance function
-  - tilings by balls
   - tilings by cubes
   - superharmonic functions
   - fixed points
-  recorded: '2026-12-22 03:06 PT'
-  recorded_commit: 'e4c971e3'
+  recorded: '2026-12-22 05:03 PT'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))

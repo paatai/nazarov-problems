@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # The small-ball lemma for dense random subsets of the cube (N127; second choice N233): obstruction report
 
-Constructor A, 22 December 2026, 04:20–06:10 PT. Ideas and their history: `SKETCH.md`.
+Constructor A, 22 December 2026, 04:20–05:01 PT. Ideas and their history: `SKETCH.md`.
 
 **Status: OBSTRUCTION.** I can neither prove nor refute the small-ball lemma of the third pass on N127 (`targets/lambda-p-log-integrability-3/NOTE.md`, Section 3). What is proved here (Section 1, complete proofs) are tools and limits, not an answer:
 
@@ -10,7 +10,7 @@ Constructor A, 22 December 2026, 04:20–06:10 PT. Ideas and their history: `SKE
 - its finite-group analogue is false, so the geometry of the torus must enter;
 - the qualitative lemma is equivalent to a uniform Zygmund inequality for the random cube, the analogue of the open core of N233;
 - the constant G(ε) in the Mahler form must grow at least like ½ log 2 · (log₂(1/ε) − 1);
-- every sparse mechanism reduces to bounded cubes;
+- for sparse spectra the loss log(‖f‖₂/M(f)) is at most ½ log of the size and at most (d/2) log 2 for a d-dimensional spectrum (Proposition 5). That every sparse mechanism found reduces to bounded cubes is a heuristic, recorded in `SKETCH.md`;
 - the one-coordinate recursion is exactly critical at the Gaussian law;
 - **a reduction**: for separated sets with a bounded Λ(q₀) constant, the lemma (even with a power rate) follows from one statement on the low-degree Fourier content of the peaks of |f|² (Proposition 7).
 
@@ -26,9 +26,9 @@ F = F_r ⊂ {0,1}^r contains each point independently with probability ρ = 2^{�
 
 ## 1. Facts with proofs
 
-**Proposition 1 (weak form; known ingredients).** Let 0 < ε < 1 and 2 < p < 2/(1−ε). There are C(p) and r₀ such that for r ≥ r₀, with probability ≥ ½, every f ∈ L²_{F_r} satisfies P(|f| > ½‖f‖₂) ≥ ((3/4)/C(p)²)^{p/(p−2)}.
+**Proposition 1 (weak form; known ingredients).** Let 0 < ε < ½ and 2 < p < 2/(1−ε); then p < 4. For every η ∈ (0,1) there is C = C(p,η) such that for all large r, with probability ≥ 1−η, every f ∈ L²_{F_r} satisfies P(|f| > ½‖f‖₂) ≥ (3/(4C²))^{p/(p−2)}.
 
-*Proof.* Bourgain's theorem (Acta Math. 162 (1989), Theorem 1; for complex systems take real and imaginary parts): for a uniformly bounded orthonormal system of N functions and p > 2, a uniformly random subset S of size ⌊N^{2/p}⌋ satisfies λ_p(S) ≤ C(p) with probability ≥ ¾ (for N ≥ N₀(p); the theorem gives this for generic S). Here N = 2^r and the system is (z^m)_{m∈{0,1}^r}. Given |F_r| = s, F_r is a uniform s-subset. A uniform s-subset is contained in a uniform s′-subset for s ≤ s′ (coupling). |F_r| ≤ 2^{(1−ε)r+1} ≤ ⌊2^{2r/p}⌋ with probability → 1, since 2/p > 1−ε. Also λ_p is monotone under inclusion. So λ_p(F_r) ≤ C(p) with probability ≥ ½ for large r. Then for A = {|f|² > ¼‖f‖²}: ¾‖f‖₂² ≤ E[|f|²1_A] ≤ ‖f‖_p² P(A)^{1−2/p} (Hölder), which gives the claim. ∎
+*Proof.* Bourgain's theorem (Acta Math. 162 (1989), 227–245), in the form with independent selectors: let (φ_i)_{i≤N} be orthogonal and bounded by 1, let 2 < p < 4, and let S contain each i independently with probability N^{2/p−1}. Then E K(S)^p ≤ C(p) for a quantity K(S) that bounds the Λ(p) constant of the real system (φ_i)_{i∈S}, for all large N. (This is the form in the expository article arXiv:2504.18533, inequality (3.16) and Theorem 3.9, for real systems.) For characters, apply it separately to the cosine system (cos⟨m,x⟩)_{m∈{0,1}^r} and to the sine system (sin⟨m,x⟩)_{0≠m∈{0,1}^r}. Each is orthogonal and bounded by 1 (m ± m′ ≠ 0 for m ≠ m′ in {0,1}^r), and the same selectors give independent selections from each. Then split f into real and imaginary parts; this gives λ_p(S) ≤ 2(K_cos(S) + K_sin(S)). Here N = 2^r and ρ = N^{−ε} ≤ N^{2/p−1}, so F_r is a thinning of such an S, and λ_p(F_r) ≤ λ_p(S), since λ_p is monotone under inclusion. Markov's inequality gives λ_p(F_r) ≤ C with probability ≥ 1−η, where C depends only on p and η. Then for A = {|f|² > ¼‖f‖²}: ¾‖f‖₂² ≤ E[|f|²1_A] ≤ ‖f‖_p² P(A)^{1−2/p} ≤ C²‖f‖₂² P(A)^{1−2/p} (Hölder). ∎
 
 The decay of φ_ε(δ) is the open point.
 
@@ -36,7 +36,7 @@ The decay of φ_ε(δ) is the open point.
 
 *Proof.* The expected number of pairs {m, m+e₁} ⊂ F_r is 2^{r−1}ρ² → ∞. These events are independent for disjoint pairs, so such a pair exists with probability → 1. Then f = χ_m − χ_{m+e₁} = χ_m(1 − χ_{e₁}) vanishes on {x₁ = 0}. For a k-face a + span{e_c : c ∈ K} ⊂ F (with a_c = 0 on K), take f = χ_a Π_{c∈K}(1 + χ_{e_c}); it vanishes unless x_c = 0 for all c ∈ K. ∎
 
-So the "code" view (a function with few points of support and spectrum in F is a code word) has small-weight code words. On T^r the same functions are z^m(1−z₁) and z^aΠ(1+z_c), which have Mahler measure 1 and small-ball probabilities ≈ δ. Any proof of the lemma must use the continuous geometry, not only counting.
+So the "code" view (a function with few points of support and spectrum in F is a code word) has small-weight code words. On T^r the same functions are z^m(1−z₁) and z^aΠ(1+z_c). They have Mahler measure 1, and P(|f| ≤ δ) is of order δ up to powers of log(1/δ). Any proof of the lemma must use the continuous geometry, not only counting.
 
 **Proposition 3 (small ball ⟺ uniform Zygmund inequality).** Let 𝒱 be a closed subspace of L²(P) and put
 - φ(δ) = sup{P(|f| ≤ δ‖f‖₂) : 0 ≠ f ∈ 𝒱};
@@ -101,9 +101,9 @@ P(V_J ≤ ¼) ≤ 4Var(E_{z_J}H) = 4Σ_{h≠0, supp h∩J=∅}|Ĥ(h)|².
 - *Low degree.* If 0 < |supp h| < κr, then Ĝ(h) = Σ_{m−m′=h} c_m c̄_{m′} = 0, since distinct points of F differ in at least κr coordinates (and h ∉ {−1,0,1}^r gives no pair at all). So Ĥ(h) = −((G−T)_+)^(h), and these h contribute at most η_f(T)².
 Hence some J with |J| = k has P(V_J ≤ ¼) ≤ 4(1−κ)^kT + 4η_f(T)².
 (iii) *Conditional small ball.* For scalars a, b, ∫|a+bz|^{−1/2} ≤ 3(|a|²+|b|²)^{−1/4}. This is the case n = 2 of the bound in item (6b) of the sheet; the exact constant is 2^{−1/4}Γ(½)Γ(¼)/(πΓ(¾)) = 1.4037 at |a| = |b|. For vectors U, W one has ‖U + zW‖² = |α + zβ|² for scalars with |α|² + |β|² = ‖U‖² + ‖W‖² and |αβ| = |⟨U,W⟩|, so the same bound holds for vector-valued linear polynomials. Integrating the variables of J one at a time (Fubini), with the partial coefficient vectors as in (6b), gives E_{z_J}|f|^{−1/2} ≤ 3^k V_J^{−1/4}. So on {V_J > ¼}, P_{z_J}(|f| ≤ δ) ≤ δ^{1/2}3^k·4^{1/4}.
-(iv) *Combination.* Add (ii) and (iii). For the rate: take 3^k ≤ δ^{−1/4} < 3^{k+1} and T = max(T₀, (1−κ)^{−k/2}). Then every term is at most a constant times a positive power of δ. Finally, P(|f| ≤ e^{−u}) ≤ Ce^{−cu} gives K_p < ∞ for all p. ∎
+(iv) *Combination.* Add (ii) and (iii). For the rate, let k be the largest integer with 3^k ≤ δ^{−1/4}. If k ≥ r, take J = [r]: then V_J = 1, only the term from (iii) remains, and P(|f| ≤ δ) ≤ √2·3^rδ^{1/2} ≤ √2δ^{1/4}. Otherwise put T = max(T₀, (1−κ)^{−k/2}), where T₀ is the lower bound for T above. Then every term is at most a constant times a positive power of δ. Finally, P(|f| ≤ e^{−u}) ≤ Ce^{−cu} gives K_p < ∞ for all p. ∎
 
-This is item (6b) of the sheet with λ₄ replaced by the truncation level T. The price is the low-degree Fourier content of the peak (G − T)_+. The previous pass noted that truncation creates such content (`lambda-p-log-integrability-3/NOTE.md`, 3.2) and stopped there. Proposition 7 shows that this content is the *only* obstacle.
+This is item (6b) of the sheet with λ₄ replaced by the truncation level T. The price is the low-degree Fourier content of the peak (G − T)_+. The previous pass noted that truncation creates such content (`lambda-p-log-integrability-3/NOTE.md`, 3.2) and stopped there. Proposition 7 shows that, for this method, the low-degree content is the only missing input. (LD) below is sufficient for the lemma; I do not know whether it is necessary.
 
 ## 2. Where each route stops
 
@@ -120,9 +120,9 @@ This is item (6b) of the sheet with λ₄ replaced by the truncation level T. Th
 
 ## 3. The smallest missing lemma
 
-**(LD_ε).** Let F′_r be F_r with one point removed from each pair at Hamming distance < κr, where H(κ) < ε (H the binary entropy, in bits). Then F′_r is κ-separated and |F_r \ F′_r| = o(|F_r|) with probability → 1, since the expected number of close pairs is at most 2^{r(1+H(κ)−2ε)} = o(2^{(1−ε)r}). The lemma: there are a, A > 0 such that, with probability ≥ ½ for large r, η_f(T) ≤ AT^{−a} for all f ∈ L²_{F′_r} with ‖f‖₂ = 1 and all T ≥ 1.
+**(LD_ε).** Let F′_r be F_r with one point removed from each pair at Hamming distance < κr, where H(κ) < ε (H the binary entropy, in bits). Then F′_r is κ-separated and |F_r \ F′_r| = o(|F_r|) with probability → 1, since the expected number of close pairs is at most 2^{r(1+H(κ)−2ε)} = o(2^{(1−ε)r}). The lemma: there are a, A > 0 such that, with probability ≥ ¾ for large r, η_f(T) ≤ AT^{−a} for all f ∈ L²_{F′_r} with ‖f‖₂ = 1 and all T ≥ 1.
 
-By Propositions 1 and 7, (LD_ε) implies a power small-ball bound and K_p(F′_r) ≤ C for all p > 2. Then, as in the third pass (flat function, gluing), direction (ii) of N127 fails for p(ε) < q ≤ 4. Removing o(|F|) points does not affect the lower bound for λ_q; this is the test function argument of item (6d) of the sheet.
+By Proposition 1 (with η = 1/8, applied to F_r ⊃ F′_r) and Proposition 7, (LD_ε) implies, with probability > ½ for large r, a power small-ball bound and K_p(F′_r) ≤ C for all p > 2. Then, as in the third pass (flat function, gluing), direction (ii) of N127 fails for p(ε) < q ≤ 4. Removing o(|F|) points does not affect the lower bound for λ_q. The test function φ = Π_j|1+z_j|^{q−2}(1+z_j) of item (6d) of the sheet has φ̂(m) = (½E|1+z|^q)^r for every m ∈ {0,1}^r, and duality gives λ_q(F′) ≥ |F′|^{1/2}2^{−r}‖1+z‖_q^r. This depends only on |F′| and equals √ρ(‖1+z‖_q/√2)^r when |F′| = ρ2^r.
 
 *Evidence for (heuristic, not proved).*
 - Cube functions Π(1 + z^{d_i}) with long directions: every function of |f|² lives on the lattice generated by the d_i, so η_f ≡ 0.
@@ -142,7 +142,7 @@ arXiv interface, 11 queries (small ball and random subsets of characters; Mahler
 
 Closest:
 - F. Nazarov, A. Nishry, M. Sodin, *Log-integrability of Rademacher Fourier series, with applications to random analytic functions*, Algebra i Analiz 25 (2013), no. 3, 147–184; arXiv:1301.0529. This is uniform over a random-sign system, which is Λ(q) for all q.
-- The restricted isometry results for random Fourier subsets (Candès–Tao; Rudelson–Vershynin). These control sparse vectors only; see the remark of T. Tao on MathOverflow, question 108661 (2012), that constant-factor versions are beyond the technology.
-- J. Bourgain, Acta Math. 162 (1989), 227–245 (used in Proposition 1).
+- The restricted isometry results for random Fourier subsets (Candès–Tao; Rudelson–Vershynin). These control sparse vectors only, with logarithmic losses in the size of the group.
+- J. Bourgain, *Bounded orthogonal systems and the Λ(p)-set problem*, Acta Math. 162 (1989), 227–245 (used in Proposition 1; the selector form is in the expository article arXiv:2504.18533).
 
-Propositions 1–3 and 5(a),(b) use standard arguments. Propositions 4, 6 and 7 are new as far as I can tell, and small. Proposition 7 is an adaptation of item (6b) of the sheet.
+Propositions 1–3, 4(a),(b) and 5(a),(b) use standard arguments (first and second moments; push-forward of Haar measure; the coefficient bound |c_m| ≤ M(f)). The consequence 4(c), Proposition 6 and Proposition 7 are new as far as I can tell, and small. Proposition 7 is an adaptation of item (6b) of the sheet.

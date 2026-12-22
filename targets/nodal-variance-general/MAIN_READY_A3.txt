@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+Target: supplement constructor_A3.md of the folder nodal-variance-general (sheet N225, Question 2 of Sodin's lecture notes; one consequence for N094).
+Files: constructor_A3.md (Theorem 13, Corollary 14, complete proofs); blind_statements_A3.md (hypotheses, claims, facts that may be used; self-contained). The entries for constructor_A3.md in MAIN_READY.txt and Group III in blind_statements_A_v2.md are superseded by this file and by blind_statements_A3.md.
+
+Claims
+Theorem 13: F stationary Gaussian on R^m, m >= 2, C^3 paths, finite Bessel constant (for instance: bounded spectral density with compact support), spectral density bounded below on some open set. For every level and for both counts (level sets, excursion sets), in cubes of side R: Var N_R = c^2 Var(int F) + sigma_o^2 R^m + o(R^m), of exact order R^m, and the central limit theorem. For the nodal set c = 0, and R^(-m) Var N_R -> sigma^2 > 0; the same at every level if the spectral density has a limit at the frequency 0. The covariance need not be integrable.
+Corollary 14: the constants sigma^2(F_p) in Theorem 2 of constructor_A_v2.md are the limiting variances per unit volume of the nodal components of F_p in cubes.
+
+What the proof uses
+(1) under check now: from constructor_A_v2.md = [I]: Theorem 3 AND ITS PROOF (Sections 11.2, 11.3: Proposition 3 of the supplement is the same statement at every level and is obtained by going through that proof), Lemmas 5.1, 5.3, 6.1(b), 6.1(c), 7.1(a), 8.1, 8.3, 9.2, Step 1 of Proposition 10.1, Section 11.1. From constructor_A2_v2.md = [II]: Theorem 12(a), with the bound for the derivative Psi(t) in its proof.
+(2) in print: Beliaev-McAuley-Muirhead, Ann. Inst. H. Poincare 61 (2025): Lemmas 1, 2, Theorem 2, Propositions 2, 3.
+(3) verified: Theorem B of sheet N225 (lower bound), targets/nodal-variance-lower/AUDIT.md, part F.
+If a check finds a gap in an item under (1), Theorem 13 is affected.
+
+Not claimed: balls in place of cubes; rates; unbounded spectral densities; singular spectral measures; that -c is the derivative of the mean density of components (stated as an expectation only).
+Changes in constructor_A3.md since 04:46 PT (md5 then f063636eb2ce2803e9f22a1bc3f596b5): Lemma 4 (non-degeneracy on the faces stated for all faces of higher dimension), Proposition 3 (one sentence on the variable zeta in Step 2; a remark that is not used). The file is frozen now.
+Time: Tuesday 22 December 2026, 04:56 PT
+md5 constructor_A3.md: 8b9fb5b21f0bfe981418fbf254b2911a
+md5 blind_statements_A3.md: 66d3802d8baf58ba4ec2e7c8ef63e3c4

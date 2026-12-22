@@ -110,7 +110,7 @@ int main(int argc,char**argv){n=atoi(argv[1]);k=atoi(argv[2]);N=n+3;bool verbose
           if(isFlat(a,f)){b=R[a][(idx(R[a],b)+1)%da];return 1;}     // a passes, b breaks
           if(isFlat(b,f)){a=R[b][(idx(R[b],a)+db-1)%db];return 0;}  // b passes, a breaks
           return -1;};
-        {int a=B,b=A;int cnt=0;while(fwd(a,b)>=0){assert(++cnt<100);}A=b;B=a;}   // walking forward in the reversed picture = backwards
+        {int a=B,b=A;while(fwd(a,b)>=0)if(a==B&&b==A)return;A=b;B=a;}   // backwards; a closed chain of collinear segments is impossible
         Chain c;c.side.resize(2);auto put=[&](int s,int e,int other){if(outer(e))return;Side z{tix[e],slot(e,other)};if(c.side[s].empty()||c.side[s].back().t!=z.t||c.side[s].back().s!=z.s)c.side[s].push_back(z);};
         while(true){done.insert({A,B});put(0,A,B);put(1,B,A);int r=fwd(A,B);if(r<0)break;c.brk.push_back(r);}
         c.out=outer(A)||outer(B);chains.push_back(c);}

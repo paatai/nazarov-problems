@@ -1,0 +1,16 @@
+log(1/eta)=10: K=8, k_e=10, k_o=9, e=5.5, o=5, Y/o=2.100
+   3<Phi>: directly -107.6+-0.7, from (6.1) -107.6+-0.4; leading order 6o^2-3Y^2 = -180.8; bound max p = 8.2
+   Sigma: mean 21.00 (2Y=21), variance 41.9 (4Y=42);  mean |a_ke|^2, |a_(ko-2)|^2, |a_ko|^2 = 0.963, 0.414, 0.989;  sum over pinned |a_k|/|a_0|: mean 0.030, max 0.065
+   P(sum of odd |a_k|^2 <= r), sampled / Gamma law: r=1: 0.438/0.019, r=2: 0.780/0.143, r=3: 0.918/0.353, r=5: 0.988/0.735, r=8: 1.000/0.958
+log(1/eta)=20: K=12, k_e=14, k_o=13, e=7.5, o=7, Y/o=2.071
+   3<Phi>: directly -237.7+-0.8, from (6.1) -238.5+-0.7; leading order 6o^2-3Y^2 = -336.8; bound max p = 23.7
+   Sigma: mean 28.99 (2Y=29), variance 57.9 (4Y=58);  mean |a_ke|^2, |a_(ko-2)|^2, |a_ko|^2 = 0.844, 1.002, 1.005;  sum over pinned |a_k|/|a_0|: mean 0.044, max 0.125
+   P(sum of odd |a_k|^2 <= r), sampled / Gamma law: r=1: 0.246/0.001, r=2: 0.579/0.017, r=3: 0.794/0.084, r=5: 0.958/0.384, r=8: 0.997/0.809
+log(1/eta)=50: K=23, k_e=24, k_o=19, e=12.5, o=10, Y/o=2.250
+   3<Phi>: directly -842.2+-2.1, from (6.1) -842.4+-2.0; leading order 6o^2-3Y^2 = -918.8; bound max p = -50.9
+   Sigma: mean 45.06 (2Y=45), variance 89.8 (4Y=90);  mean |a_ke|^2, |a_(ko-2)|^2, |a_ko|^2 = 0.052, 0.979, 0.985;  sum over pinned |a_k|/|a_0|: mean 0.006, max 0.020
+   P(sum of odd |a_k|^2 <= r), sampled / Gamma law: r=1: 0.266/0.000, r=2: 0.604/0.000, r=3: 0.810/0.004, r=5: 0.964/0.068, r=8: 0.997/0.407
+log(1/eta)=100: K=39, k_e=40, k_o=27, e=20.5, o=14, Y/o=2.464
+   3<Phi>: directly -2121.1+-10.0, from (6.1) -2111.9+-5.5; leading order 6o^2-3Y^2 = -2394.8; bound max p = -354.3
+   Sigma: mean 69.02 (2Y=69), variance 139.9 (4Y=138);  mean |a_ke|^2, |a_(ko-2)|^2, |a_ko|^2 = 0.902, 0.321, 0.996;  sum over pinned |a_k|/|a_0|: mean 0.001, max 0.002
+   P(sum of odd |a_k|^2 <= r), sampled / Gamma law: r=1: 0.485/0.000, r=2: 0.802/0.000, r=3: 0.928/0.000, r=5: 0.990/0.002, r=8: 0.999/0.064

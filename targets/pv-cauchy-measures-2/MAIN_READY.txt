@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+N054, slug pv-cauchy-measures-2. Main proofs complete and re-read as a referee: 04:57 PT, 22 December 2026.
+constructor_A.md md5 d82e5553463f90e923d39fe1827f0c04
+
+Claims (nu finite complex Borel measure on C, C(nu) = principal value of the Cauchy transform, solution = C(nu)=0 |nu|-a.e.):
+1. At |nu|-almost every point where the maximal Cauchy transform of nu is finite, nu has an atom or finite upper linear density. (First open point of the sheet: density hypothesis in (2') removed.)
+2. So |nu| restricted to {C_* nu<infinity} = atoms + absolutely continuous on countably many rectifiable curves + part of zero linear density (Tolsa's theorem, now for complex measures; different proof).
+3. Every complex solution is a sum of atoms and of a measure g H^1 on countably many rectifiable curves.
+4. nu without atoms is a solution iff nu=g H^1|_E, E countably rectifiable, and (Cnu)^2 has approximate limits H^1-a.e. on E.
+5. A Borel set carries a non-zero complex solution without atoms iff it is not purely unrectifiable. Explicit: Cnu=2 sinh((1/2) int_E dw/(z-w)); positive for every bounded E in R of positive length.
+6. For E in R compact, positive length, no interior, this positive measure is not critical with respect to any compact polar set.
+Status: first open point settled; the full characterization (all weights g for given E; carriers of positive solutions) stays open.

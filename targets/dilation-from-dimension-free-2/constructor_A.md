@@ -1,25 +1,35 @@
 Curated by Paata Ivanisvili
 
-# N104: the dimension-free dilation inequality, with all its consequences, gives nothing better in a fixed dimension
+# N104: from the dimension-free dilation inequality to the sharp one in a fixed dimension: which property of the core decides
 
 Problem: N104 (Bobkov--Nazarov 2007, §1, pp. 54--55: "Although it is not clear whether one can go in the opposit direction, the difference between (1.1) and (1.3) seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant"). Role: constructor A, second target on N104. Started 02:14 PT, 22 December 2026; finishing time at the end.
 
-**Status: PROVED (constructor's claim; not yet audited): the answer is NO, for a precise meaning of "derive" that covers every use, linear or not, of the dimension-free inequality.** Let (LC) be the dimension-free inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave measures $\nu$ in all dimensions. We prove:
+**Status: PROVED (constructor's claim; not yet audited).** Let (LC) be the dimension-free inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave measures $\nu$ in all dimensions. Since (1.3) is itself a theorem, the question whether it can be derived from (LC) has a content only if one says what may be used about the operation $A\mapsto A_\delta$. We prove that one property decides, the *extension property* (E): points of the core of a set in an interval stay in the core if the interval and the set are prolonged beyond a core point from which on everything belongs to the set (precise form in `blind_statements_A.md`).
 
-1. If about a set $D\subset A$ (in the role of $A_\delta$) one knows only that $\nu(A)\ge\nu(D)^\delta$ for *every* log-concave probability measure $\nu$ on $K$, then the best lower bound for the volume of $A$ is $|A|\ge|D|^\delta|K|^{1-\delta}$, that is (1.1) itself, in *every* dimension $n$. In particular (1.3) does not follow. For every convex body $K$ there are such sets with $|D|>0$ and $|A|/|K|$ as small as we wish, while (1.3) would give $|A|\ge(1-\delta)^n|K|$.
-2. There is an operation $A\mapsto A^\sharp$, with $A_\delta\subset A^\sharp\subset A$, that has the formal properties of $A\mapsto A_\delta$ (affine invariance, monotonicity, restriction to convex subsets, liftings to arbitrary dimension) and satisfies (LC) for all log-concave measures in all dimensions, but for which again nothing better than (1.1) holds in any dimension.
+**A. Without (E): no.**
+1. If about a set $D\subset A$ (in the role of $A_\delta$) one knows only that $\nu(A)\ge\nu(D)^\delta$ for *every* log-concave probability measure $\nu$ on $K$, then the best lower bound for the volume of $A$ is $|A|\ge|D|^\delta|K|^{1-\delta}$, that is (1.1) itself, in *every* dimension $n$. For every convex body $K$ there are such sets with $|D|>0$ and $|A|/|K|$ as small as we wish, while (1.3) would give $|A|\ge(1-\delta)^n|K|$.
+2. There is an operation $A\mapsto A^\sharp$, with $A_\delta\subset A^\sharp\subset A$, that has the other formal properties of $A\mapsto A_\delta$ (affine invariance, monotonicity, restriction to convex subsets, liftings to arbitrary dimension) and satisfies (LC) for all log-concave measures in all dimensions, but for which again nothing better than (1.1) holds in any dimension.
 
-So no argument can give (1.3) if it uses about $A_\delta$ only the properties in 2. This covers arguments that apply (1.1) or (LC) to $A$ or to other sets, in any dimension and for any log-concave measures, and that combine the resulting inequalities in any way. *Not claimed:* anything about arguments that go back to the definition of $A_\delta$. In §7 we show which property is missing (the condition at $x$ does not see $K$ beyond $x$); together with (1.1) for intervals this property gives back the definition of $A_\delta$.
+So no argument can give (1.3) if it uses about $A\mapsto A_\delta$ only (LC) and the properties in 2. It may apply (LC) to other sets, in any dimension and for any log-concave measures, and combine the inequalities in any way, linear or not; but it may use only the properties in 2 to show that a point belongs to the core of such a set.
+
+**B. With (E): yes.**
+
+3. The inequality (1.1) for intervals, the formal properties and (E) give back the definition of $A_\delta$ (Proposition 3), hence (1.3) in all dimensions (Corollary 5).
+4. For $n=1$ there is a direct derivation of (1.3) from (1.1) in a few lines, by a change of scale: insert a long interval at a core point (§7). For $n\ge2$ we know no direct derivation; Corollary 5 goes through the definition of $A_\delta$ and the known proof of (1.3).
+
+A plain "no" to the question would therefore be wrong, and a plain "yes" as well.
 
 ## 1. Claims (self-contained)
 
-The definitions and the statements are those of `blind_statements_A.md`: **Theorem 1** (a), (b); **Theorem 2**, 1--7; **Proposition 3**. In short:
+The definitions and the statements are those of `blind_statements_A.md`: **Theorem 1** (a), (b); **Theorem 2**, 1--7; **Proposition 3**; **Corollary 5**. In short:
 
 > **Theorem 1.** Let $\delta\in(0,1)$, $n\ge1$. (a) For all $u\in(0,1)$, $\varepsilon>0$ there are Borel sets $D\subset A\subset(0,1)^n$, $|D|=u$, $|A|\le u^\delta+\varepsilon$, with $\nu(A)\ge\nu(D)^\delta$ for every log-concave probability measure $\nu$ on $(0,1)^n$. (b) For every bounded open convex $K\subset\mathbb R^n$ and $\eta>0$ there are Borel sets $D\subset A\subset K$, $|D|>0$, $|A|\le\eta|K|$, with the same property on $K$.
 
 > **Theorem 2.** The operation $A\mapsto A^\sharp$ defined in §6 has the properties 1--7 listed there.
 
-> **Proposition 3.** An operation with the extension property (E) that satisfies (1.1) on intervals is contained in $A\mapsto A_\delta$.
+> **Proposition 3.** An operation on intervals that is monotone, compatible with restrictions, has the extension property (E) and satisfies (1.1) is contained in $A\mapsto A_\delta$.
+
+> **Corollary 5.** If an operation in all dimensions has the properties 3, 4, 5 of Theorem 2, and if on intervals it has the property (E) and satisfies (1.1), then it satisfies (LC) and (1.3) in all dimensions.
 
 ## 2. Claim ledger
 
@@ -28,18 +38,18 @@ The definitions and the statements are those of `blind_statements_A.md`: **Theor
 | C1 | Lemma 1 (an identity for the geometric mean), Lemma 2 ($x/\int_0^xf$ is convex), Proposition 4 (the extremal density) | [proved], §4 |
 | C2 | Theorem 1 | [proved], §5; uses (FG) |
 | C3 | Theorem 2 | [proved], §6; item 1 uses (LC), item 6 uses (FG) |
-| C4 | Proposition 3; (1.3) for $n=1$ from (1.1) by inserting a long interval | [proved], §7 |
+| C4 | Proposition 3; Corollary 5; (1.3) for $n=1$ from (1.1) by inserting a long interval | [proved], §7; Corollary 5 uses the known theorem (1.3) |
 | C5 | Linear program and tests of the explicit sets | [numerical], §8, evidence only |
 
 **The idea.** On $(0,1)$ with $D=(0,u)$ we look for a density $\alpha$ (instead of a set $A$), $\alpha=1$ on $D$, with $\int\alpha f\ge(\int_0^uf)^\delta(\int_0^1f)^{1-\delta}$ for all log-concave $f$ and equality for $f=1$. Such a density exists because of two facts. The weighted geometric mean of two numbers is the harmonic mean averaged over the law Beta$(\delta,1-\delta)$ of the weight: $a^{-\delta}b^{-(1-\delta)}=E[1/(Ta+(1-T)b)]$. And for a log-concave $f$ the function $x/\int_0^xf$ is convex. The density is the law of the random interval $(0,X)$, $X=Tu+1-T$, with a suitable weight. A set is obtained by cutting $(u,1)$ into cells that accumulate at $u$.
 
 ## 3. What "derive" means here
 
-Fix $K$, $A$. The information that (LC) gives about the pair $(A,A_\delta)$ is the family of inequalities $\nu(A)\ge\nu(A_\delta)^\delta$, $\nu$ log-concave on $K$. Liftings give nothing more: if $\tilde K\subset\mathbb R^N$ is convex, $P$ affine, $P(\tilde K)\subset K$, then (LC) for $\tilde K\cap P^{-1}(A)$ and a log-concave $\tilde\nu$ on $\tilde K$ is the inequality for the log-concave measure $P_\#\tilde\nu$ on $K$; restrictions of $A$ to convex subsets of $K$ correspond to $\nu$ living on these subsets. Let $\mathcal C_\delta$ be the class of all triples $(K,A,D)$, $D\subset A\subset K$ Borel, with
+Fix $K$, $A$. The information that (LC) gives about the pair $(A,A_\delta)$ is the family of inequalities $\nu(A)\ge\nu(A_\delta)^\delta$, $\nu$ log-concave on $K$. Liftings give nothing more: if $\tilde K\subset\mathbb R^N$ is convex, $P$ affine, $P(\tilde K)\subset K$, then (LC) for $\tilde K\cap P^{-1}(A)$ and a log-concave $\tilde\nu$ on $\tilde K$ is the inequality for the log-concave measure $P_\#\tilde\nu$ on $K$; restrictions of $A$ to convex subsets of $K$ correspond to $\nu$ living on these subsets. Let $\mathcal C_\delta$ be the class of all triples $(K,A,D)$, $D\subset A\subset K$, $A$ Borel, $D$ universally measurable (as $A_\delta$ is), with
 $$\nu(A)\ge\nu(D)^\delta\quad\text{for every log-concave probability measure }\nu\text{ on }K.\tag{3.1}$$
 It contains all $(K,A,A_\delta)$, and it is stable under affine maps, restriction to convex subsets, liftings, enlarging $A$ and shrinking $D$. A lower bound for $|A|$ that follows from the inequalities (3.1), by whatever argument, holds for all triples of $\mathcal C_\delta$. Theorem 1 says that in every dimension the best such bound is (1.1). The earlier passes excluded only averages of the inequalities (3.1) (Jensen's inequality); here every combination is excluded.
 
-One may object that $D$ need not be determined by $A$, and that (LC) can also be applied to other sets constructed from $A$. Theorem 2 answers this: $A^\sharp$ is determined by $A$, and for it (LC) holds for all sets in all dimensions.
+One may object that $D$ need not be determined by $A$, and that (LC) can also be applied to other sets constructed from $A$. Theorem 2 answers this as far as the formal properties go: $A^\sharp$ is determined by $A$, even by the sections of $A$ with lines, and for it (LC) holds for all sets in all dimensions. What Theorem 2 does *not* cover is an argument that applies (LC) to another set $A'$ and shows *by the definition of the core* that certain points belong to $A'_\delta$. The insertion argument of §7 is of this kind, and for $n=1$ it succeeds. The property that it uses is (E).
 
 ## 4. The extremal density
 
@@ -126,13 +136,21 @@ In the same way $\mu(B\cap(a,t])\le\frac ps(1-s^\delta)$. The sum is $1-s^\delta
 
 **Item 7.** Let $A_1\subset(0,1)$ be the set of §5 and $D_1=(0,u)$. We show $D_1\subset A_1^\sharp$. Let $x\in(0,u)$, $x\in[y,z]\subset(0,1)$ and $\nu$ on $[y,z]$ (with the natural order of $y,z$). $B_1\cap[y,x)=\emptyset$, so (6.1) holds in this direction. In the other direction we need $\nu(B_1\cap(x,z])+\nu([y,x])^\delta\le1$. This holds, since $\nu([y,x])\le\nu(D_1)$ and $\nu(B_1)\le1-\nu(D_1)^\delta$ by Theorem 1. So $|A_1^\sharp|\ge u$. For $(0,1)^n$ and for general $K$ take the sets of 5.4 and use item 5 with the maps $x\mapsto x_1$ and $P$. ∎
 
-## 7. What is missing: the extension property
+## 7. The property (E): Proposition 3, Corollary 5, and the case $n=1$
 
 **Proof of Proposition 3.** Let $K=(y_0,z_0)$, $x\in A^\flat$, $y\in(y_0,x)$. By 4, $x\in(A\cap(y,z_0))^\flat$, computed in $(y,z_0)$. By 3, $x\in A_1^\flat$ for $A_1=(A\cap(y,x))\cup[x,z_0)$. By (E), for $z'>z_0$ the set $[x,z')$ is contained in $(A_1\cup[z_0,z'))^\flat$, computed in $(y,z')$. With $\ell=z'-y$, the assumed inequality gives
 $$|(y,x)\setminus A|\le\ell-(\ell-(x-y))^\delta\ell^{1-\delta}=\ell\Bigl(1-\Bigl(1-\frac{x-y}\ell\Bigr)^\delta\Bigr)\longrightarrow\delta(x-y)\qquad(z'\to\infty).$$
 The same holds on the other side of $x$. Since it suffices to consider segments with the end point $x$, $x\in A_\delta$. That $A\mapsto A_\delta$ satisfies (E) is seen as in the proof of item 1. ∎
 
-*Comments.* (1) $A\mapsto A^\sharp$ has the property (E) only for $z'=z$. (2) In dimension one the δ-core has (E), and this gives (1.3) from (1.1) at once: let $K$ be a bounded interval and $x_0\in A_\delta$. Cut $K$ at $x_0$ and insert an interval of length $R$ that belongs to the new set $A^R$. The points of $A_\delta$ (shifted) and the inserted interval belong to $(A^R)_\delta$, so (1.1) gives $|K\setminus A|\le(|K|+R)\bigl(1-(1-\frac{|K\setminus A_\delta|}{|K|+R})^\delta\bigr)$, and $R\to\infty$ gives $|K\setminus A|\le\delta|K\setminus A_\delta|$, which is (1.3) for $n=1$. This is a change of scale like the one in the proof of the Brunn--Minkowski inequality. But by Proposition 3 it uses a property that, together with (1.1) for intervals, contains the full definition of $A_\delta$; and the inequality $|K\setminus A|\le\delta|K\setminus A_\delta|$ follows more easily from this definition. We do not know an analogous construction for $n\ge2$.
+**Proof of Corollary 5.** Let $x\in A^\flat$, computed in $K\subset\mathbb R^n$, and let $\Delta\subset K$ be a segment containing $x$. As $K$ is open, there are a bounded open interval $I$ and an injective affine map $P:\mathbb R\to\mathbb R^n$ with $\Delta\subset P(I)\subset K$. By 5 and Proposition 3, $P^{-1}(x)\in(I\cap P^{-1}(A))^\flat\subset(I\cap P^{-1}(A))_\delta$, so $A$ has density at least $1-\delta$ on $\Delta$. Hence $A^\flat\subset A_\delta$, and (LC) and (1.3) for $A_\delta$ (theorems of Nazarov--Sodin--Volberg and Bobkov--Nazarov) imply the same inequalities for $A^\flat$. ∎
+
+So with (E) the inequality (1.1) for intervals already contains the full definition of $A_\delta$. In this sense every proof of (1.3) is a derivation from (1.1), the formal properties and (E).
+
+**The case $n=1$: (1.3) from (1.1) by a change of scale.** Let $K$ be a bounded interval and $x_0\in A_\delta$. Cut $K$ at $x_0$ and insert an interval of length $R$ that belongs to the new set $A^R$. The points of $A_\delta$ (shifted, if they lie to the right of $x_0$) and the points of the inserted interval belong to $(A^R)_\delta$. Indeed, if a segment $\Delta$ of the new interval contains such a point, then its part outside $A^R$ is, in the old coordinates, the part outside $A$ of a segment of $K$ that contains a point of $A_\delta$ (the given point or $x_0$) and is not longer than $\Delta$. So (1.1) for $A^R$ gives
+$$|K\setminus A|\le(|K|+R)\Bigl(1-\Bigl(1-\frac{|K\setminus A_\delta|}{|K|+R}\Bigr)^\delta\Bigr)\longrightarrow\delta\,|K\setminus A_\delta|\qquad(R\to\infty),$$
+which is (1.3) for $n=1$. This is a change of scale like the one that leads from the multiplicative to the additive Brunn--Minkowski inequality.
+
+*Comments.* (1) If $x\in A^\sharp$ and $[x,z)\subset A$, then $[x,z)\subset A^\sharp$; so $\sharp$ has (E) with $z'=z$. For $z'>z$ it fails for some sets: otherwise Proposition 3 would give $A^\sharp\subset A_\delta$ on intervals, and item 7 would contradict (1.3). (2) For $n\ge2$ the insertion has no direct analogue known to us. In polar coordinates at a point $x_0\in A_\delta$ one gets on every ray the inequality with $\kappa=\frac1n$ for the weight $r^{n-1}$, but the integration over the rays loses (Minkowski's inequality has the wrong direction), unless the core takes the same proportion of all rays. Localization repairs this, but that is the known proof.
 
 ## 8. Numerical evidence (not used in the proofs)
 
@@ -149,9 +167,12 @@ No violation of $\nu(A)\ge\nu(D)^\delta$ was found.
 
 ## 9. Match with the question, and what stays open
 
-*The question* is methodological: can (1.3) be deduced from (1.1), as the Brunn--Minkowski inequality is deduced from its log-concave variant? In the Brunn--Minkowski case one applies the multiplicative inequality to other sets (dilates) and combines the results; the argument uses only the inequality for all sets and the behaviour under dilations. The analogue here would apply (1.1), or (LC), to other bodies, sets and measures, in any dimension, and would use only the formal behaviour of $A\mapsto A_\delta$. Theorem 2 shows that no such argument exists: it would apply to $A\mapsto A^\sharp$, for which (1.3) is false in every dimension. The same example shows more: for every $\kappa\in(0,1]$ the inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave measures cannot be obtained in this way, because the uniform measure on $(0,1)$ is $\kappa$-concave for all $\kappa\le1$ and $u^\delta<(\delta u^\kappa+1-\delta)^{1/\kappa}$.
+*The question* is methodological: can (1.3) be deduced from (1.1), as the Brunn--Minkowski inequality is deduced from its log-concave variant? There one applies the multiplicative inequality to other sets (dilates) and combines the results; the argument uses only the inequality for all sets and the behaviour of the volume under dilations. An analogue would apply (1.1), or (LC), to other bodies, sets and measures, in any dimension. Our answer has two parts.
 
-*What stays open:* nothing in the sense just described. One can of course prove (1.3) from the definition of $A_\delta$ (Bobkov--Nazarov, Fradelizi), and by Proposition 3 the definition is recovered from (1.1) and (E). The case $\kappa<0$ (whether (LC) gives the inequality for $\kappa$-concave measures with $\kappa<0$, conjecture in item (v) of the sheet) is a different question and is not treated here.
+- If the analogue uses only the formal behaviour of $A\mapsto A_\delta$ (properties 2--5 of Theorem 2), then it does not exist: it would apply to $A\mapsto A^\sharp$, for which (1.3) is false in every dimension. The same example shows more: for every $\kappa\in(0,1]$ the inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave measures cannot be obtained in this way, because the uniform measure on $(0,1)$ is $\kappa$-concave for all $\kappa\le1$ and $u^\delta<(\delta u^\kappa+1-\delta)^{1/\kappa}$.
+- If it may also use (E), then (1.3) follows from (1.1) (Corollary 5), and for $n=1$ by a direct change of scale. But (1.1) and (E) contain the definition of $A_\delta$, and for $n\ge2$ we get (1.3) only through its known proof.
+
+*What stays open.* (a) For $n\ge2$: a direct derivation of (1.3) from (1.1) with the help of (E), that is, one that does not repeat the known proof (localization and the one-dimensional argument). This is again a question about a method, without a precise yes or no. (b) Arguments that use relations between the cores for different values of $\delta$, for example $A_{\delta_1}\cap A'_{\delta_2}\subset(A\cap A')_{\delta_1+\delta_2}$. We do not claim such relations for $\sharp$, and Theorem 2 says nothing about them. (c) The case $\kappa<0$ (whether (LC) gives the inequality for $\kappa$-concave measures with $\kappa<0$, conjecture in item (v) of the sheet) is a different question and is not treated here.
 
 *Relation to the earlier passes.* They proved that averages of instances of (LC) (linear certificates) do not give (1.3). Theorem 1 contains this for the pair formulation and removes the restriction to averages. The earlier results on gap certificates concern a different class (certificates that work for all sets with the δ-property at a gap); they are not needed here.
 
@@ -159,7 +180,7 @@ No violation of $\nu(A)\ge\nu(D)^\delta$ was found.
 
 *Read:* the sheet N104 with its audit record and note; the statements of (LC), (1.3) and (FG) as quoted there (the form of (FG) was compared with the published text in an earlier paper audit of the project). *Searched on 22 December 2026:* arXiv ("dilation inequality", "dilation-type inequalities", "geometric Kannan--Lovász--Simonovits", "generalized arcsine" with "concave"); the citation searches for Bobkov--Nazarov, Fradelizi and Tsuji of the literature sweep of 21 December. No paper discusses the derivation of (1.3) from (1.1).
 
-*Verdict:* Theorems 1 and 2 and Proposition 4: NEW AS FAR AS WE CAN TELL. Known: Lemma 1 (a classical beta integral; the law Beta$(\delta,1-\delta)$ is the generalized arcsine law); the reduction to gaps, the superadditivity of $\chi$ and the splitting of a gap in 6(iii) (Nazarov--Sodin--Volberg, Bobkov--Nazarov; the splitting at the transport centre is from this project's work on N105); (FG). We did not find Lemma 2 in the literature, but it is elementary and may be known.
+*Verdict:* Theorems 1 and 2 and Proposition 4: NEW AS FAR AS WE CAN TELL. Proposition 3, Corollary 5 and the insertion argument are elementary; we did not find them in the literature that we read. Known: Lemma 1 (a classical beta integral; the law Beta$(\delta,1-\delta)$ is the generalized arcsine law); the reduction to gaps, the superadditivity of $\chi$ and the splitting of a gap in 6(iii) (Nazarov--Sodin--Volberg, Bobkov--Nazarov; the splitting at the transport centre is from this project's work on N105); (FG). We did not find Lemma 2 in the literature, but it is elementary and may be known.
 
 ## 11. The steps an auditor should attack hardest
 
@@ -167,7 +188,8 @@ No violation of $\nu(A)\ge\nu(D)^\delta$ was found.
 2. Case 3 of 5.2: very steep increasing exponentials, right end point $z$ close to $u$ or inside a gap of $A$; the polynomial lower bound for $c_M$.
 3. 5.3 and item 6 for $n\ge2$: the use of (FG) (semicontinuity, open and compact sets).
 4. 6(iii): the normalized restrictions, and the case that a component has mass $0$ on one side.
-5. §3 and §9: is the formal meaning of "derive" fair? Which natural argument escapes it?
+5. The status paragraph, §3, §7 and §9: is the division into "without (E)" and "with (E)" fair and complete? Which natural argument, besides those in "What stays open", escapes it?
+6. The insertion argument in §7: do the shifted points of $A_\delta$ on both sides of $x_0$ stay in the core?
 
 ## 12. Proposed sheet text (LaTeX), to be placed first in "Our progress"
 

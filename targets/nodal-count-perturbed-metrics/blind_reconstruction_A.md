@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Read: the common rules and, in the repository, only `blind_statements_A.md` (md5 8874dcb0e9b0b6bec55b9613664c3ae7). The hints were **not** opened. The statements file allows the lemmas of a paper on small potentials; the task forbids that paper, so nothing from it is used. The record is in Section 11.
 
+**STATUS 04:58 PT, 22 December 2026: INCOMPLETE, DO NOT RECORD.** Sections 1–7 are written. Section 8 (the count of nodal domains, i.e. the proof of Theorem A (i), on which Theorems 1, 2 and 3 depend), Section 9 (Theorem 2 (b)) and Sections 10–11 are not written yet, and Sections 1–7 have not been proofread. The verdicts in the table are the expected ones; they are final only when this line is removed.
+
 ## 0. Verdicts
 
 | Claim | Verdict | Proof |
@@ -250,3 +252,44 @@ In the same way, if 𝖪^d is the set of κ with c(T_κ) ∈ 𝒞_d, then 2#𝖪
 **7.4 Proof of Theorem A (ii).** Let 𝖬 be the set of all j whose eigenvalue lies in a 𝒥_κ with a clean κ ∈ 𝖪_{n,i}, n ≥ n_0(t), t ∈ Q_{n,i}. Let φ_j, j ∈ 𝖬, be real normalized eigenfunctions, and let a subsequence have the semiclassical measure μ. For its members we have tori T_j = T_{κ(j)} ∈ {T_r^{t(j)}}, t(j) → t. After passing to a subsequence the labels converge in the compact set 𝓡_l and the embeddings, which are bounded in C^p, converge in C^{p−1} to an embedding of a torus T that is invariant for g_t, with a linear flow of a frequency proportional to (ω_1^r,ω_2^r/N), r ∈ 𝓡_l. So the frequency is Diophantine, and the conjugation is C^∞ by [Sal, Theorem 4]. T is close to a T_c⁰, so T∩(−T) = ∅. By (7.4) and (F1), for B ∈ C_c^∞(T*S), with u = u_{κ(j)}, |c|² → 2,
 ⟨Op_h(B)φ_j,φ_j⟩ = ¼|c|²(⟨Op_h(B)u,u⟩+⟨Op_h(B)ū,ū⟩)+O(h) → ½(∫B dμ_T+∫B dμ_{−T}).
 (h_κ and λ_j^{−1/2} differ by a factor 1+O(h), which does not change the limit.) So μ = ½(μ_T+μ_{−T}). ∎
+
+## 8. Nodal domains: proof of Theorem A (i)
+
+**8.1 The tori over good points.** Let c ∈ 𝒞_d. T_c⁰ is the circle bundle {(x,ξ) : ζ ∈ Γ_c} over Γ_c; its points over x are given by ζ ∈ Γ_c∩C_x. Its invariant measure is dτds/(2π𝒯_c), where s is the arc length on C_ζ, dτ = dℓ/|∇F| on Γ_c and 𝒯_c = ∫_{Γ_c}dτ, because it is invariant under Φ_s and under the flow of A·a(F(ζ)), which moves ζ along Γ_c with a speed proportional to |∇F|. If ζ moves on Γ_c with unit speed and tangent v, then C_ζ moves at x ∈ C_ζ with the normal speed |v·x|. Let e be the unit tangent of C_x at ζ; x, e is an orthonormal basis of ζ^⊥, and v ⊥ ∇F. So |∂_sF(ζ)| = |∇F·e| = |∇F||v·x|. Hence the sheet of T_c⁰ belonging to ζ has at x the density
+
+(8.1) ϱ = 1/(2π𝒯_c|∂_sF(ζ)|).
+
+So for x_0 ∈ X_c(η,τ_0) there are exactly two sheets, both transversal, and the densities satisfy ϱ_1 ≥ (1+η)²ϱ_2 for one numbering. Also ζ_1 ≠ ±ζ_2, since Γ_c∩(−Γ_c) = ∅; so ξ_1 ≠ ±ξ_2. The set of the pairs (x_0,c) with c ∈ 𝒞_d, x_0 ∈ X_c(η,τ_0) is compact (the condition |F−c|+|∂_sF| ≥ τ_0 on C_x keeps the number of zeros locally constant). By 4.5 the embeddings of T_r^t converge in C¹ to those of T_c⁰. So there are ρ_0, c_2, C_2 > 0, depending only on F, 𝒞_d, η, τ_0, such that for small ε, all T = T_r^t with label c ∈ 𝒞_d and all x_0 ∈ X_c(η,τ_0):
+*over B(x_0,ρ_0), T is the union of the graphs of dS_1, dS_2 with ‖S_b‖_{C²} ≤ C_2, c_2 ≤ ϱ_b ≤ C_2, ϱ_1 ≥ (1+η/2)²ϱ_2, |dS_1±dS_2| ≥ c_2.*
+
+**8.2 Good points of an eigenfunction.** Let κ ∈ 𝖪^d be clean, T = T_κ, c = c(T), h = h_κ, λ ∈ 𝒥_κ, and φ as in (7.4). X_c is covered by finitely many (a number independent of κ) discs of radius ρ_0/2. By (7.4), (6.3) and (F2), on their union
+φ = 2^{1/2}Σ_{b=1,2}ϱ_b^{1/2}cos(S_b/h+β_b)+e, ‖e‖_{L²} ≤ Ch,
+with functions β_b that are bounded in C¹ (up to constants). Let 𝖱 ≥ 1. For x_0 ∈ X_c let φ̂(z) = φ(exp_{x_0}(hz)), |z| ≤ 2𝖱, and
+
+ψ(z) = A_1cos(ξ_1·z+α_1)+A_2cos(ξ_2·z+α_2), A_b = (2ϱ_b(x_0))^{1/2}, ξ_b = dS_b(x_0), |ξ_b| = 1, α_b constants.
+
+Then φ̂−ψ = O(𝖱²h)+e(exp_{x_0}(hz)). By Fubini's theorem ∫_{X_c}∫_{|z|<2𝖱}|e(exp_{x_0}(hz))|²dzdx_0 ≤ C𝖱²‖e‖² ≤ C𝖱²h². So ‖e(exp_{x_0}(h·))‖²_{L²(|z|<2𝖱)} ≤ h for all x_0 in a set 𝒢 ⊂ X_c with |X_c∖𝒢| ≤ C𝖱²h. In the metric ĝ = h^{−2}exp_{x_0}^*g_t, which is O_𝖱(h)-close to the flat metric given by g_{t_0}(x_0), we have (Δ_ĝ+λh²)φ̂ = 0, λh² = 1+O(h), and (Δ_ĝ+λh²)ψ = O_𝖱(h). Interior elliptic estimates give for x_0 ∈ 𝒢
+
+(8.2) ‖φ̂−ψ‖_{C¹(|z|≤𝖱)} ≤ C(𝖱)h^{1/2}.
+
+**8.3 Few components near a good point.** Let x_0 ∈ 𝒢. A_1 ≥ (1+η/2)A_2, A_2 ≥ c, and ξ_1, ξ_2 are linearly independent with a uniform bound; so t_b = ξ_b·z+α_b (b = 1, 2) are linear coordinates. For 𝖱 ≥ C there is a parallelogram P = {πm_1 ≤ t_1 ≤ πm_2, |t_2−α_2| ≤ L} with m_i ∈ ℤ, B(0,c_3𝖱) ⊂ P ⊂ B(0,𝖱), m_2−m_1 ≤ C𝖱. We have ∂_{t_1}ψ = −A_1sin t_1. On the lines t_1 = πm, |ψ| ≥ A_1−A_2 ≥ c, and the sign of ψ is (−1)^m. Fix t_2 and consider the segment πm ≤ t_1 ≤ π(m+1). There is σ_0 > 0 (uniform) such that |ψ| ≥ c at distance ≤ σ_0 from its ends, and |∂_{t_1}ψ| ≥ A_1sin σ_0 on the rest. By (8.2), for small h (depending on 𝖱), φ̂ has the sign (−1)^m near the first end, the sign (−1)^{m+1} near the second one, and it is monotone in between. So φ̂ has exactly one zero on the segment. Therefore every point of P∩{φ̂ ≠ 0} can be joined inside this set, along the segment t_2 = const, to one of the lines t_1 = πm, m_1 ≤ m ≤ m_2. On P∩{t_1 = πm}, a connected set, φ̂ ≠ 0. So P∩{φ̂ ≠ 0} has at most m_2−m_1+1 components, and
+
+(8.3) at most C_3𝖱 nodal domains of φ meet B(x_0,c_3𝖱h), for every x_0 ∈ 𝒢;
+
+c_3 and C_3 do not depend on 𝖱.
+
+**8.4 End of the proof.** Take a maximal subset of 𝒢 with mutual distances ≥ c_3𝖱h. It has ≤ C(𝖱h)^{−2} points, and the discs of radius c_3𝖱h around them cover 𝒢. By (8.3) at most C_4/(𝖱h²) nodal domains of φ meet 𝒢. The other ones are contained in S∖𝒢, and |S∖𝒢| ≤ δ_2+C𝖱²h. There is an absolute constant c_FK > 0 such that every nodal domain Ω for an eigenvalue λ ≥ 1 of −Δ_{g_t} satisfies |Ω| ≥ c_FK/λ: if |Ω| ≥ 2π this is trivial; otherwise λ is the first Dirichlet eigenvalue of Ω, it is ≥ ½ times the first Dirichlet eigenvalue for g_0 (the metrics are close), and this is ≥ c/|Ω| by the Faber–Krahn inequality on the round sphere (comparison with the cap of the same area). So
+
+D(φ) ≤ C_4/(𝖱h²)+(δ_2+C𝖱²h)λ/c_FK, h^{−2} = λ(1+O(h)).
+
+Choose first 𝖱 with C_4/𝖱 ≤ δ_2/c_FK, then n large. We get D(φ) ≤ C_*δ_2λ with C_* = 3/c_FK. This holds for every real eigenfunction φ of every eigenvalue in 𝒥_κ, κ ∈ 𝖪^d clean, n ≥ n_1(t). So these eigenvalues are C_*δ_2-poor, and 7.3 gives Theorem A (i). ∎
+
+## 9. Theorem 2 (b)
+
+Call λ_j(g) > 0 *strictly δ-poor* if D(φ) < δλ_j(g) for all real eigenfunctions φ of this eigenvalue. Let 𝒪_n be the set of all g ∈ 𝒲 for which there is X ≥ n, not an eigenvalue of −Δ_g, such that the proportion of the strictly δ-poor ones among the j with λ_j(g) ≤ X is > 1−δ−1/n.
+
+*𝒪_n is open.* The eigenvalues depend continuously on g, so #{j : λ_j ≤ X} is constant near g. It is enough to show: if λ_j(g) is strictly δ-poor and g_i → g, then λ_j(g_i) is strictly δ-poor for large i. Otherwise there are, for a subsequence, normalized eigenfunctions φ_i with D(φ_i) ≥ δλ_j(g_i), and φ_i → φ in C¹, an eigenfunction for λ_j(g). We claim limsup D(φ_i) ≤ D(φ). The numbers D(φ_i) are bounded; let D(φ_i) = M for a subsequence, with nodal domains Ω_i^1,…,Ω_i^M, |Ω_i^a| ≥ c > 0. The functions φ_i1_{Ω_i^a} are bounded in H¹; let them converge weakly in H¹ and almost everywhere to v_a. Then v_a ∈ {0,φ} and v_av_b = 0 (a ≠ b) almost everywhere, and v_a/φ is on every nodal domain of φ a function in H¹_loc with values in {0,1}, hence constant. v_a ≠ 0, because ∫_{Ω_i^a}φ_i² is bounded below (|Ω_i^a| ≥ c, φ_i → φ uniformly, |{φ = 0}| = 0). So every v_a equals φ on at least one nodal domain of φ, and these domains are different for different a: M ≤ D(φ). Hence δλ_j(g) ≤ D(φ) < δλ_j(g), a contradiction.
+
+*𝒪_n is dense in 𝒲.* Let g ∈ 𝒲. By (a) in the form of 1.4 (δ/2 instead of δ), for almost every small t the metric e^{2tf}g ∈ 𝒲 satisfies liminf 𝔭_{δ/2} ≥ 1−δ/2. A δ/2-poor eigenvalue is strictly δ-poor. So e^{2tf}g ∈ 𝒪_n, and e^{2tf}g → g.
+
+ℳ is an open subset of a Fréchet space, so 𝒲 is a Baire space and ∩_n𝒪_n is a dense G_δ subset of 𝒲. For g in this set there are X_n ≥ n with 𝔭_δ(g;X_n) > 1−δ−1/n. So limsup_{X→∞}𝔭_δ(g;X) ≥ 1−δ. ∎

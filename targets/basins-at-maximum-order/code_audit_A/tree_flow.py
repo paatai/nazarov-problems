@@ -259,6 +259,8 @@ def crest_fraction(R, tr, off=0.15):
 
 
 TREES = {
+    "D: one bar of half-length 3": ([(3, .06, [])], 7, 5),
+    "E: root 5, 2 children of half-length 3 at +-3": ([(5, .06, [-3, 3]), (3, .06, [])], 9, 7),
     "A: root 9, 2 children of half-length 5": ([(9, .06, [-5, 5]), (5, .06, [])], 13, 9),
     "B: root 16, 4 children of half-length 5": ([(16, .06, [-12, -4, 4, 12]), (5, .06, [])], 19, 9),
     "C: root 12, 2 children (8), 4 grandchildren (4)": ([(12, .06, [-8, 8]), (8, .06, [-4, 4]), (4, .06, [])], 15, 12),

@@ -4,19 +4,19 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** A negative answer to Bonnesen's uniqueness question for maximal sections and projections. **Pages:** 26, 24 references, one figure, `amsart`. **Date:** 22 December 2026, 04:58 PT.
+- **Title:** A negative answer to Bonnesen's uniqueness question for maximal sections and projections. **Pages:** 26, 24 references, one figure, `amsart`. **Date:** 22 December 2026, 04:59 PT.
 - **Problem:** N109 (Bonnesen 1929; Problem 2 of the survey of Alfonseca, Nazarov, Ryabogin and Yaskin, 2023), disproved.
 - **Targets:** `targets/constant-sections-projections/` (Theorems 1 and 2), `targets/bonnesen-complements/` (Theorems 3–5, Corollary 2); see `AUDIT.md` in both.
-- **Paper audits:** `AUDIT_paper_1.md` b119233adcdd61ccd8e4338393ae6c9c (0 fatal, 0 major, 9 minor); `AUDIT_paper_2.md` c85005e5da0bf18d865480e982b61b5c (0 fatal, 0 major, 11 minor). Both read draft 1 (19 pages, `main.tex` md5 0b28e9a02698fd707e4c5ccc960ee24e) line by line and found all proofs complete and correct. Audit 1 also computed a pair of bodies in ℝ³ independently.
-- **Added after the audits:** Section 1.5 and Section 9 (the complements). **The two paper auditors did not read them.** The statements passed a hostile audit and a blind reconstruction; the printed text was checked line by line only by its writer: `SECOND_CHECK_optional.md`.
+- **Paper audits:** `AUDIT_paper_1.md` b119233adcdd61ccd8e4338393ae6c9c (0 fatal, 0 major, 9 minor); `AUDIT_paper_2.md` c85005e5da0bf18d865480e982b61b5c (0 fatal, 0 major, 11 minor). Both read draft 1 (19 pages, `main.tex` md5 0b28e9a02698fd707e4c5ccc960ee24e) line by line. Both found no gap; all statements and proofs are correct up to the minor points. Audit 1 also computed a pair of bodies in ℝ³ independently.
+- **Added after the audits:** Section 1.5 and Section 9 (the complements). **The two paper auditors did not read them.** The statements passed a hostile audit and a blind reconstruction; the printed text was checked line by line only by its writer: `SECOND_CHECK_optional.md`. **Open: an independent reading of these two sections**, which audit 2 (finding 11) asks for.
 - **Changes against draft 1:** `REVISIONS.md`.
 
 ## Files
 
 | file | md5 |
 |---|---|
-| `main.tex` (1180 lines) | 34458fec2e547b1c84d571ff58e568d5 |
-| `main.pdf` (26 pages) | 657e5cf1a4b13984eb2d7d3989498dc1 |
+| `main.tex` (1180 lines) | cc2110650223f7510a40534371220230 |
+| `main.pdf` (26 pages) | 21c2b82187ecd1add5b5d0521a21b641 |
 | `code_second_check/check_equator.py`, `.txt` | 064d8abbf2575edd6b8725fda48d3552, 5a41730f654282951c13c9506cd7ce1c |
 | `code_second_check/check_complements.py`, `.txt` | 2492919c07891fd2394225833583cd36, 9dbb71e5718ad18b57266d6fcfe2eda1 |
 
@@ -24,7 +24,10 @@ Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonsto
 
 ## Deviations from the audits
 
-None in substance. (1) Where both audits repair the same place, one text is used (`REVISIONS.md`). (2) Audit 2 calls the change of the letter ϰ optional; it is done, the kernel is now 𝒦. (3) Title: the text of `code_audit1/optional_title.diff`; the report of audit 1 has a shorter variant without "A negative answer to".
+1. Audit 2, finding 11: if the complements are added, their proofs need a new reading. They are added, but so far only the writer has read them again.
+2. Where both audits repair the same place, one text is used (`REVISIONS.md`).
+
+The two optional points are done as well: the title (`code_audit1/optional_title.diff`) and the letter for the kernels in Section 4 (ϰ is now 𝒦).
 
 ## Statements and checks
 
@@ -54,8 +57,8 @@ Companion papers: `paper/bonnesen-klee-uniqueness/main.tex` ([Iv], version 1.1) 
 
 ## Not seen in the original
 
-The text of 1929; page 51 of the book of Bonnesen and Fenchel (for the date the paper quotes Nazarov, Ryabogin and Zvavitch and says so); Bonnesen's Danish paper of 1926; the two papers of Klee; Gardner's book; Makai–Martini 1996 (audit 2 read the abstract, which contains the quoted statement); Makai–Martini–Ódor 2000.
+The text of 1929; page 51 of the book of Bonnesen and Fenchel (for the date the paper quotes Nazarov, Ryabogin and Zvavitch and says so); Bonnesen's Danish paper of 1926; the two papers of Klee; Gardner's book; Makai–Martini 1996 (audit 2 saw the abstract, which contains the quoted statement); Makai–Martini–Ódor 2000.
 
 ## Before an announcement
 
-The report of the workshop 26w5574 (2026) says that harmonic analysis "has led to the resolution of" problems including "the Klee and Bonnesen problems", without a reference. The paper reads this as the even dimensions and says so. A hostile audit and both paper audits recommend to ask one of the authors of that report before the result is announced as new. This has not been done.
+The report of the workshop 26w5574 (2026) says that harmonic analysis "has led to the resolution of" problems including "the Klee and Bonnesen problems", without a reference. The paper reads this as the even dimensions and says so. Hostile audit B of the target and both paper audits recommend to ask one of the authors of that report before the result is announced as new. This has not been done.

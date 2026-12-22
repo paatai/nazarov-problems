@@ -430,3 +430,22 @@ of the entropy production.
 ```
 
 Bibliography for the sheet: the entries of Section 11 (Caflisch 1979; Caflisch–Nicolaenko 1982; Cuesta–Hittmeir–Schmeiser; Bose–Illner–Ukai 1998; Bernhoff–Bobylev 2007; Kaźmierczak–Piechór 2000; Ukai 1992; Khachatryan–Khachatryan 2016).
+
+---
+
+## Errata after the audit
+
+*Added on 22 December 2026, 04:58 PT. The version that was audited and is quoted in the reports has the md5 b511e44d9949eb1b91339e7752fcdb05; nothing above this line was changed.*
+
+The hostile audit (`audit_hostile_A.md`, 04:55 PT) and the blind reconstruction of level 1 (`blind_reconstruction_A.md`, 04:45 PT; another proof of Theorem 1) confirm Theorems 1–4. No step of a proof changes. The status line at the top ("audit and blind reconstruction pending") is superseded: the results are **verified**. F1–F6 are the numbers of the audit.
+
+1. **F1 (8.6, last sentence; proof of Theorem 1(b)).** (8.2) is the inequality for the entropy $\eta$ of the reduced pair $(F,G)$, which is not the entropy of $f$. The proof of (b) is the direct computation: by 8.5 all integrals converge and one may differentiate under the integral sign; $\log M[f]$ is a combination of $1,\xi,|v|^2$, so
+$$\frac d{dx}\int\xi f\log f\,dv=\int(M[f]-f)\log f\,dv=-\int(M[f]-f)\log\frac{M[f]}f\,dv\le0 .$$
+If the entropy flux were constant, then $f=M[f]$ for all $x$, hence $\partial_xf=0$, a contradiction. For general $\nu$ multiply by $\nu$.
+2. **F2 (Theorem 3, last sentence).** "Velocities with $\xi_i=0$ may be added without any change" holds if the vectors $\varphi_i$ with $\xi_i\ne0$ span $\mathbb R^m$ and satisfy the other hypotheses by themselves (as said in 9.2).
+3. **F3 (header; `MAIN_READY.txt`).** Read "under an explicit sufficient condition on boundary equilibria" instead of "under an exact condition on boundary equilibria". It is not proved that (E) is necessary.
+4. **F4 (Section 11, "Every amplitude, before this note"; `MAIN_READY.txt`).** Shock structures of every strength were known not only for the Broadwell model but for some models with few velocities, for which the system can be integrated: J. E. Broadwell, Phys. Fluids 7 (1964) 1243–1247 (infinite Mach number); R. Gatignol, Phys. Fluids 18 (1975) 153–161 (six coplanar velocities); R. Caflisch 1979; N. Bernhoff, Int. J. Differ. Equ. 2016, 5801728.
+5. **F5 (Section 13).** Read "the existence question has a positive answer for the BGK model" instead of "the question has a positive answer". The sheet uses the wording of Section 6 of the audit.
+6. **F6 (5.1).** $N$ is an integer (used for the reflection $\xi\mapsto2w_0-\xi$ in Lemma 5.2).
+
+*Remark 2 in 9.4 (lattices)* is only sketched; a short direct argument is in Section 3 of the audit. It is not on the sheet.

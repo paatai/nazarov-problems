@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 constant Phi: min S = -4.163e-17
 delta=0.010: min S/delta = -0.000, min S for diam>3: -4.163e-17
 delta=0.003: min S/delta = -0.000, min S for diam>3: -4.163e-17

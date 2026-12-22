@@ -150,11 +150,12 @@ $$V(t)^2=\mathbb E\int_{D(R+L)}|\Pi_xU_t|^2dx,\qquad\|V\|^2=\int_0^1V^2dt\le4(2m
 $$\mathbb E\varphi_{t_1}(\Pi_xX_{t_1})-\mathbb E\varphi(\Pi_0F)=\mathbb E\int_0^{t_1}\langle\nabla\varphi_t(\Pi_xX_t),\Pi_xU_t\rangle dt .$$
 $\varphi$ is even, so $\nabla\varphi_0(0)=0$, and Itô's formula for $\nabla\varphi_r(\Pi_xX_r)$ gives
 $$\nabla\varphi_t(\Pi_xX_t)=\int_0^t\nabla^2\varphi_r(\Pi_xX_r)\,\Pi_xU_r\,dr+\int_0^t\nabla^2\varphi_r(\Pi_xX_r)\,d\Pi_xB_r .$$
-Integrate over $x\in D$: $\pi R^2\big(⨍_D\mathbb E\varphi_{t_1}(\Pi_xX_{t_1})dx-\mathbb E\varphi(\Pi_0F)\big)=T_2+T_1$, where $T_2$ comes from the $dr$-integral and $T_1$ from the stochastic integral.
+Integrate over $x\in D$: $\pi R^2\big(⨍_D\mathbb E\varphi_{t_1}(\Pi_xX_{t_1})dx-\mathbb E\varphi(\Pi_0F)\big)=T_2+T_1$ with
+$$T_2=\int_0^{t_1}\mathbb E\int_D\Big\langle\int_0^t\nabla^2\varphi_r(\Pi_xX_r)\Pi_xU_rdr,\Pi_xU_t\Big\rangle dx\,dt,\qquad T_1=\int_0^{t_1}\mathbb E\int_D\Big\langle\int_0^t\nabla^2\varphi_r(\Pi_xX_r)d\Pi_xB_r,\Pi_xU_t\Big\rangle dx\,dt .$$
 
 *Step 3.* By (4.5), Cauchy–Schwarz in $(x,\text{probability})$ and (4.6): $|T_2|\le\sqrt2\int_0^1\int_0^t(1-r)^{-1}V(r)V(t)drdt\le2\sqrt2\,\|V\|^2$.
 
-*Step 4 (splitting $T_1$).* Let $g_r(x)=1_D(x)\nabla^2\varphi_r(\Pi_xX_r)$, a symmetric matrix on $E_m$, and $M_r=\chi_L*g_r$, $G_r=g_r-M_r$. Then $T_1=T_{1a}+T_{1b}$,
+*Step 4 (splitting $T_1$).* Let $g_r(x)=1_D(x)\nabla^2\varphi_r(\Pi_xX_r)$, a symmetric matrix on $E_m$, and $M_r=\chi_L*g_r$ (local means on the scale $L$, $1\ll L\ll R$), $G_r=g_r-M_r$. The fluctuating part $G_r$ will not contribute, because $U_t(x)$ has all its frequencies on the unit circle; the local mean $M_r$ starts from $\nabla^2\varphi_0(0)$, which does not contribute because of the invariances, and changes only through the drift. We have $T_1=T_{1a}+T_{1b}$,
 $$T_{1a}=\int_0^{t_1}\mathbb E\int\Big\langle\int_0^tG_r(x)d\Pi_xB_r,\Pi_xU_t\Big\rangle dx\,dt,\qquad T_{1b}=\int_0^{t_1}\mathbb E\int\Big\langle\int_0^tM_r(x)d\Pi_xB_r,\Pi_xU_t\Big\rangle dx\,dt .$$
 
 *Step 5 ($T_{1a}=o(R^2)$).* For a bounded matrix function $g$ with compact support let $\mathcal G[g]=\int\Pi_x^*g(x)\Pi_x\,dx:H\to H$. Then $T_{1a}=\int_0^{t_1}\mathbb E\langle\int_0^t\mathcal G[G_r]dB_r,U_t\rangle_Hdt$ (stochastic Fubini; $G_r$ is bounded for $r\le t_1$ and has compact support). On the complexification $L^2(\sigma)$ the operator $\mathcal G[g]$ has the kernel $\sum_{n,n'}\omega^{-n}\omega'^{n'}\hat g_{nn'}(\omega-\omega')$, $\hat g(\xi)=\int g(x)e^{-i\xi\cdot x}dx$, so
@@ -237,7 +238,7 @@ Now let $\rho=c\,\varepsilon/\log(1/\varepsilon)$, $R\ge R_2(\rho)$, and let $A$
 
 1. The two sources of the logarithm are the range $\ell_0\sim\log(1/\rho)$ of the basic window and the number of dyadic scales of diameters between $1$ and $1/\rho$. Together with Theorem 2 the exact order of the exponent is between $\varepsilon R/\log(1/\varepsilon)$ and $\varepsilon R$ (for $R\ge R_0(\varepsilon)$).
 2. $R_0(\varepsilon)$ is not effective here because of Step 1 of Proposition 4.3 (martingale convergence for a discontinuous $\varphi$); it could be made effective with the instability estimate.
-3. Numerical checks (evidence only, not used): `code_blind_A/inequality_checks.py` (constants in (4.2), (4.5), (4.6), (4.8)); `code_blind_A/variance_check.py` (VARTEXT).
+3. Numerical checks (evidence only, not used): `code_blind_A/inequality_checks.py` (constants in (4.2), (4.5), (4.6), (4.8)); `code_blind_A/variance_check.py` (number of closed components in a square of side $S=25,50,100$, two independent runs with 6000, 4000, 1500 samples each: $\mathrm{Var}N/S^2\approx0.0020,\ 0.0030,\ 0.0037$, that is $\mathrm{Var}N/S^3$ decreases from $8\cdot10^{-5}$ to $4\cdot10^{-5}$, while for the non-homogeneous functional $\int(F^2-1)$ the ratio $\mathrm{Var}/S^3\approx2.0$–$2.1$ is constant; this agrees with the cancellation, but the sizes are too small to tell $S^2$ from $S^2\log S$). An earlier check, the density of components for the spectral measure $(1+\eta\cos2\theta)d\sigma$, was dropped before it was finished: its linear term in $\eta$ vanishes by rotation invariance alone, so it does not test the homogeneity.
 
 ## 5. Special cases and consistency
 
@@ -246,7 +247,7 @@ Now let $\rho=c\,\varepsilon/\log(1/\varepsilon)$, $R\ge R_2(\rho)$, and let $A$
 * *Theorem 1 against Theorem 2.* $c\varepsilon/\log^{5/2}(1/\varepsilon)\le C\varepsilon$: no contradiction, and Theorem 1' is still compatible with Theorem 2.
 * *Range of $\varepsilon$ in Theorem 2.* $\varepsilon_0<\kappa$ is needed (the event is empty for $\varepsilon\ge\kappa$); this is covered by "there are absolute constants".
 
-## 6. Literature (searched after the proofs were written, 04:53–05:00 PT)
+## 6. Literature (searched after the proofs were written, 04:52–04:53 PT; short search, five queries)
 
 * F. Nazarov, M. Sodin, *On the number of nodal domains of random spherical harmonics*, Amer. J. Math. 131 (2009), arXiv:0706.2409: exponential concentration for spherical harmonics with $c(\varepsilon)\gtrsim\varepsilon^{15}$, and $\mathbb P\{N<\kappa' n^2\}\ge e^{-C(\kappa')n}$ for small $\kappa'$; they ask to reduce the power 15.
 * Y. Rozenshein, IMRN 2017, arXiv:1604.00638: arithmetic random waves, power $(d+2)^2-1$, i.e. 15 for $d=2$.

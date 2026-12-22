@@ -2,16 +2,16 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction C: local Tb theorem without buffer, negative part
 
-**State of this file: first version with verdicts, 22 December 2026, 04:55 PT; final version to follow.**
+**State of this file: verdicts on file, 22 December 2026; final reading in progress.**
 
 | claim | verdict | where |
 |---|---|---|
 | **A** (p, q in (1,2), d >= 3, 1/p+1/q > d/(d-1)) | **VALID**, complete proof | Sections 3, 4, 5 |
 | **B** (all p, q in (1,infty), d >= 3, 1/p+1/q > d/(d-1)) | **VALID**, complete proof (for d = 3 it is Claim A; the case p < 2 <= q needs a modified walk with two companions and a horizontal transport inside Q) | Sections 6--9 |
-| C (all cubes, not only dyadic ones) | not decided yet | Section 10 |
-| D (truncations) | not decided yet | Section 11 |
+| C (all cubes, not only dyadic ones) | **NOT RECONSTRUCTED** (step 1 and single levels work; obstruction for comparable cubes of consecutive levels, Section 10) | Section 10 |
+| D (truncations) | **YES for 1/p+1/q <= 1** (complete proof from the source's Theorem 2.10); **not decided** for 1/p+1/q > 1 | Section 11 |
 
-Level: own attempt 02:40--03:37 PT without hints (Section 1); then `blind_hints_B.md` (03:38 PT) and `blind_hints_B2.md` (04:06 PT). From the hints: the walk and its two companions, scales, averaging kernels, finite rank kernels, chains leaving Q, the exit condition,
+Level 2 (hints used): own attempt 02:40--03:37 PT without hints (Section 1); then `blind_hints_B.md` (03:38 PT) and `blind_hints_B2.md` (04:06 PT). From the hints: the walk and its two companions, scales, averaging kernels, finite rank kernels, chains leaving Q, the exit condition,
 and for Claim B the remark on extra steps and on the difference hA - gB. Own: all proofs; the absorption at the last exit (no chain leaves Q_0); the type II rule (drift without noise from a paraproduct kernel) and Lemma 3; the exit kernel with an extra ball and the cancellation of the horizontal fluxes.
 
 ## 0. What was read, and when
@@ -179,7 +179,7 @@ This proves **Claim A**. QED
 ## 6. Claim B: plan (04:55 PT; proof in the next sections)
 
 *Reduction.* By symmetry (T <-> T^*, p <-> q) let p <= q. If q < 2, this is Claim A. If q >= 2, then 1/p > d/(d-1) - 1/q gives p < 2, and 1 > 1/p gives q < d-1; so **for d = 3 Claim B is Claim A**, and the case p < 2 <= q occurs only for d >= 4.
-*Two companions.* b^2 must now be in L^q with q >= 2; for the symmetric walk operator a pair (h,B) in L^2 cannot exist (it would make T_0 bounded). So extra steps are added at the beginning of every phase (length D): M steps of size eta with M eta^2 = tau^2 D^2, tau = pi^theta,
+*Two companions.* b^2 must now be in L^q with q >= 2; for the symmetric walk operator one cannot expect pairs (h,B) in L^2 for all cubes: for perfect dyadic operators, test functions in L^2 for T and T^* imply boundedness (known; only motivation, not used). So extra steps are added at the beginning of every phase (length D): M steps of size eta with M eta^2 = tau^2 D^2, tau = pi^theta,
 1/p' < theta < 1/q (possible because 1/p+1/q > 1), realized by smooth *paraproduct* kernels eta rho(x) phi(x-y): on b^1 they act as noise A += g eta zeta, on b^2 (through T_0^*) as pure drift B += eta beta if h += beta zeta. So b^2 can steer B to 0 at the start of every phase at a cost |h|/tau in L^q, while the noise is small enough for b^1 in L^p.
 *Exits.* T_1 b_Q^1 = -alpha_Q and T_1^* b_Q^2 = -alpha'_Q on P; at the exit of Q the compatibility condition is violated by the flux D_Q(P)|P|, D_Q = h_Q alpha_Q - g_Q alpha'_Q. Its sum over P in Q is zero, because <T_0 b_Q^1, b_Q^2> = <b_Q^1, T_0^* b_Q^2>, so it can be carried along horizontal necklaces inside Q between the exit points of different P.
 
@@ -206,7 +206,7 @@ Starts: in the first run, at the beginning or inside the block of a phase, |w| a
 (b) After every block of a phase that began after the start of the pair, B = 0 at W = a, so the pair is aligned for the rest of that phase. Let h_1, h_2, ... be the values of h after the blocks of the successive later phases with D > 1. Then h_{i+1} = h_i (1 + 2 sigma_i Z_i/tau) with Z_i independent of the past, and a further phase follows
 with conditional probability at most pi + 4pi^2 <= 2pi. Since E|1 + 2Z/tau|^q <= C'_q tau^{-q}, E|h_end|^q <= E|h_1|^q sum_i (2 C'_q pi tau^{-q})^i <= 2 E|h_1|^q for pi small, **because pi tau^{-q} = pi^{1-q theta} -> 0 (theta < 1/q)**.
 If a phase with D <= 1 follows an exit of an aligned pair, it has no block and stops after one run: h_end = h, |B_end| <= 3|h|. So E|B_end|^q <= 3^q E|h_end|^q in all cases of (b).
-(c) *First phase of the pair* (beta = 0 in its block). As in Lemma 1 (4), (5), |h| and |B/(W-a)| at the branchings stay below a constant G = G(pi) until the pair is aligned, the walk stops or it exits. A stop costs at most (G+1)^q. An aligned pair has |h| <= G. An exit gives a new phase with |h'|, |w'| <= G/pi + 2G;
+(c) *First phase of the pair* (beta = 0 in its block). As in Lemma 1 (4), (5), |h| and |B/(W-a)| at the branchings stay below a constant G = G(pi) until the pair is aligned, the walk stops or it exits. A stop costs at most (G+1)^q. An aligned pair has |h| <= G. An exit gives a new phase with |h'|, |w'| <= C(pi) (Lemma 1 (5): w' = 2h_-, h' = h_+, |h_+| <= G + 2G/pi);
 if it has a block, then h_1 = h' +- (w'/tau) Z has E|h_1|^q <= C(pi, tau, q) and (b) applies; if not, the cost is at most C(pi,q). QED
 
 *Check.* `code_blind_C/two_companions.py` (exact recursion in the depth, Gauss quadrature for Z): for (p,q) = (1.1, 2.2), theta = 0.25 or 0.35, and (1.2, 2.5), theta = 0.3, both quantities are independent of N (N = 40, 120, 240) for pi = 2^{-nu} with nu = 20, 40, 60; for nu = 10 the L^q side of (1.2, 2.5) grows with N.
@@ -235,7 +235,7 @@ alpha_Q(P), alpha'_Q(P) the *means* over P. Put D_Q(P) = h_Q(P) alpha_Q(P) - g_Q
 **Flux identity.** int_Q alpha_Q h_Q = <T_0 b_Q^{0,1}, b_Q^{0,2}> = <b_Q^{0,1}, T_0^* b_Q^{0,2}> = int_Q g_Q alpha'_Q, since both functions live in Q. As g_Q and h_Q are constant on P, **sum_{P c Q} D_Q(P)|P| = 0 exactly**.
 
 **Horizontal structure.** For every Q in the family and P c Q there is one *exit event*: the pair (B,B') where Gamma_P leaves Q (Q != Q_0), or the last ball B of the chain (Q = Q_0). Next to B, inside Q and away from the face, add a ball C_{Q,P} of radius rho_*.
-Order the P c Q as P_1,...,P_m and join C_{Q,P_i} to C_{Q,P_{i+1}} by a necklace of balls of radius rho_* along a curve in int Q; for d >= 3 all these curves can be chosen disjoint from each other, from the curves Gamma_P, from the balls S_P and from the faces of Q (finitely many curves, general position).
+(P at distance < 2^{-m_1}/4 from the boundary of Q_0 have alpha_Q(P) = alpha'_Q(P) = 0 for all Q, so D_Q(P) = 0; they need no chain, no exit event and no ball C_{Q,P}.) Order the other P c Q as P_1,...,P_m and join C_{Q,P_i} to C_{Q,P_{i+1}} by a necklace of balls of radius rho_* along a curve in int Q; for d >= 3 all these curves can be chosen disjoint from each other, from the curves Gamma_P, from the balls S_P and from the faces of Q (finitely many curves, general position).
 On all these balls G ("horizontal balls of Q") put b_Q^1 = E_h u_G, b_Q^2 = E'_h u_G with u_G = 1_{G^1} - 1_{G^2} (mean zero), and b_{Q'} = 0 there for Q' != Q. Amplitudes E_h = kappa (ell/rho_*)^{(d-1)/p-eps}, E'_h = kappa (ell/rho_*)^{(d-1)/q-eps},
 so E_h E'_h rho_*^d >= kappa^2 ell^d. kappa = kappa(N, ell) is chosen large below, then rho_* small: the cost int |b_Q^1|^p, int |b_Q^2|^q of all horizontal balls is <= C(N,ell,kappa) rho_*^{eps min(p,q)} -> 0.
 The functions b_Q^1, b_Q^2 on P and on the chains are as in Section 5 with coefficients (g_Q(P), alpha_Q(P)) for b_Q^1 and (h_Q(P), alpha'_Q(P)) for b_Q^2. As before avg_Q b_Q^i = 1, ||b_Q^1||_p <= C|Q|^{1/p}, ||b_Q^2||_q <= C|Q|^{1/q} (Section 8).
@@ -262,10 +262,26 @@ Therefore T b_Q^1 = O(1), T^* b_Q^2 = O(1) on Q outside the ell-collar of the bo
 Small cubes (side <= 2^{-n_K}): b_Q^i = 1_Q (Sections 5, 8). Cubes disjoint from Q_0 or containing it properly: as in Section 5 (d). Norm: ||T|| >= ||T_0|| - C >= L/3 - C >= Lambda for N large.
 This proves **Claim B** for p < 2 <= q; for p >= 2 > q replace T by T^* (b^1 <-> b^2, p <-> q); for p, q < 2 it is Claim A. **Claim B is VALID for all p, q in (1,infty) with 1/p+1/q > d/(d-1), d >= 3** (for d = 3 it is Claim A). QED
 
-## 10. Claim C (all cubes with sides parallel to the axes): plan, not a proof (05:00 PT)
+## 10. Claim C (all cubes with sides parallel to the axes): NOT RECONSTRUCTED
 
-For a cube Q that is not dyadic, the pair (g,A) can still be started on the dyadic cubes of D_{n_k}(Q), k = k(Q), and step 1 works (collars of the boundary of Q contribute errors on tiny sets). The difficulty is the exit: the curve of P is now cut at arbitrary places and by cubes of all sizes >= dist(P, cut),
-and an exit kernel tolerates only one combination (g,a) (compatibility (3,3)): for two levels k != k' one would need a_k g_{k'} = a_{k'} g_k. Plan:
- 1. Put b_Q = 0 in the layer of width eps side(Q) near the boundary of Q (there T_0 b_Q = O(1)). Then P c Q with b_Q != 0 on P has dist(P, boundary) >= eps side(Q), so a cut at distance s from P comes only from cubes of side between s/C and s/eps.
- 2. Let the levels be separated by gaps larger than C/eps and use two chains per P, one for even and one for odd levels (two halves of P): on each chain the cut positions of different levels are disjoint, so every pair of balls sees only one combination.
- 3. Curves with directions transversal to all coordinate hyperplanes, balls far apart, so that a face of Q meets at most one ball of the chain; exit kernels for a cut before this ball, with output beyond it, which is orthogonal to the combination (as h in Section 5).
+*What works.* Step 1 works for every box Q in Q_0 with bounded aspect ratio (cubes meeting Q_0 partly reduce to this case, since b = c 1_{Q\Q_0} works when |Q\Q_0| >= |Q|/2). Put b_Q^0 = 0 in the layer of width eps side(Q) at the boundary and start the pairs on the cubes R of D_{n_k}(Q), k = k(Q), that meet the rest:
+then T_0 b_Q^0 = c_Q A_R + O(1) + (small error) on Q, and b_Q^0 lives at distance >= (eps/2) side(Q) from the boundary. A straight chain from P with direction transversal to all coordinate hyperplanes is cut by Q at most once, at distance between c eps side(Q) and C side(Q), and with balls far apart at most one ball meets the boundary of Q.
+A chain can be made "cut-robust" for one combination (g,a): add to the kernels (K2) kernels X_i on three consecutive balls that map the cut combination on B_i to -r_i + h on B_{i+2} (r_i the residual left by (K2) on B_i u B_{i+1}, h as in (K3)) and all other occurring functions to 0; the compatibility conditions again reduce to a g Phi = g a Phi.
+So all cubes of one level could be treated, and also cubes of different levels whose sizes are not comparable (the smaller cube is left inside the larger one).
+*The obstruction.* Two cubes Q, Q' of comparable size may use pairs started at consecutive levels k and k+1, and at a common P their combinations are in general not proportional; if both chains are cut at the same place, (3,3) needs a_k g_{k+1} = a_{k+1} g_k. Two chains (even/odd levels) do not help: the kernel M^P must then map the mass of e_1 of one parity to 0
+for both chains, which contradicts <T_1 b_Q^1, b_{Q'}^2> = <b_Q^1, T_1^* b_{Q'}^2>.
+*A fact that may help.* The evolution of (g,A) from level k+1 to the end is linear, with determinant 0 as soon as one "toward" move occurs and pi^{-m} if there are only m "away"/"exit" moves. If step k+1 is a run step c, then a_k g_{k+1} - a_{k+1} g_k = c pi^{-m} on the one path without "toward" moves and 0 elsewhere: a function on R_{k+1} with mean exactly c, |c| <= 1.
+(If step k+1 is a branching, the two combinations are proportional or one of them is 0.) So the mismatch is O(1) plus a mean-zero part inside the small cubes R_{k+1}, which one would like to carry by a horizontal transport inside R_{k+1}; I did not find a kernel that does this for all cut positions.
+
+## 11. Side question D (truncations): YES for 1/p+1/q <= 1; otherwise NOT DECIDED
+
+**Proposition.** Let 1/p+1/q <= 1, p, q in (1,infty), and let K be a standard kernel (as in the source, (2.2)). If the sharp truncations T_delta have (p,q')-accretive systems and T_delta^* have (q,p')-accretive systems (not buffered) with constants independent of delta, then ||T_delta||_{2->2} <= C, C independent of delta.
+*Proof.* Let Psi be smooth, Psi(z) = 0 for |z| <= 1, Psi(z) = 1 for |z| >= 2, and let T~_delta have the kernel K(x,y) Psi((x-y)/delta). It satisfies (2.2) with constants independent of delta and is bounded by C delta^{-d}. The difference V_delta = T_delta - T~_delta has a kernel <= C delta^{-d} supported in |x-y| <= 2 delta,
+so by Schur ||V_delta||_{r->r} <= C for every r in [1,infty]. Now 1/p+1/q <= 1 means q' <= p and p' <= q. Hence
+ ||1_Q T~_delta b_Q^1||_{q'} <= ||1_Q T_delta b_Q^1||_{q'} + |Q|^{1/q'-1/p} ||V_delta b_Q^1||_p <= C|Q|^{1/q'},
+and the same for T~_delta^* and b_Q^2 with p' <= q. For x in 2Q\Q the kernel bound gives |T~_delta b_Q^1(x)| <= C int_Q |b_Q^1(y)| |x-y|^{-d} dy; by the Hardy inequality quoted in the source (Remark 2.11, with u = q'), ||1_{2Q\Q} T~_delta b_Q^1||_{q'} <= C||b_Q^1||_{q'} <= C|Q|^{1/q'}. So both systems are buffered, and
+Theorem 2.10 of the source ("Let p, q in (1,infty). Suppose that there is a buffered (p,q')-accretive system for T, and a buffered (q,p')-accretive system for T^*. Then ||T|| is bounded by a constant depending only on the implied constants in (2.2), (2.6) and (2.9)") gives ||T~_delta|| <= C. Finally ||T_delta|| <= ||T~_delta|| + ||V_delta|| <= C. QED
+*Remark.* The step from T_delta to T~_delta needs q' <= p: V_delta b_Q^1 is in L^p only.
+*The remaining range* (1/p+1/q > 1, and <= d/(d-1) if d >= 3): the source's Theorem 2.13 needs no buffer, only that for some u sup_{eps >= delta} |T_eps b_Q^1| is bounded in L^u-average on Q (and the same for T^*, b_Q^2). The source proves this for buffered systems by a Cotlar inequality (Lemma 3.2), where the pairing of f with T^* b_Q^2 on 2Q\Q uses the buffer.
+I found neither a proof that uniform testing of all truncations replaces it, nor a counterexample.
+

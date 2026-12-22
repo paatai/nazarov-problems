@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): FIID colourings of the 7-regular and the 10-regular tree
 
 Statements file: `targets/fiid-colouring-2/blind_statements_A.md` (read at 04:21 PT, Tuesday 22 December 2026). No other file of the folder was opened, and no hints were used: **level 1**. The lower bound k(1−1/k)^{d/2} ≥ 1 is taken from the statements file, where it is given as known.
-FIRST VERSION; the numbers of Section 8 will be updated.
+Started 04:21 PT; first version 04:52 PT; final version 04:58 PT.
 
 ## Verdict table
 
@@ -160,4 +160,54 @@ Giving the colour q+1 to the independent set I yields an FIID (q+1)-colouring of
 
 ## 8. Proposition 3
 
-(to be completed)
+**8.1 The certificate.** Let 0 = t_0 < t_1 < … < t_N = 1. For every i let hi_i, lo_{i+1}, v_i be vectors in ℝ^K with hi_0 = (1,…,1), 0 ≤ lo_{i+1} ≤ hi_{i+1} ≤ hi_i ≤ 1, v_i ≥ 1, such that
+(1) lo_{i+1} ≤ G(lo_{i+1},t_{i+1}) for i+1 < N, and lo_N = 0;
+(2) G(hi_{i+1},t_{i+1}) ≤ hi_{i+1} for i+1 < N;
+(3) DG(z,t)v_i < v_i for all z with lo_{i+1} ≤ z ≤ hi_i and all t ∈ [t_i,t_{i+1}] (t < 1 if i+1 = N).
+
+**Lemma 8.1.** Then (C) holds for all t ∈ [0,1).
+*Proof.* We show x(t_i) ≤ hi_i for i < N by induction. For i = 0 this is trivial. Assume it for i, let i+1 < N, t' = t_{i+1}, x' = x(t') ≤ x(t_i) ≤ hi_i and z = hi_{i+1}. By (1) and monotonicity, lo_{i+1} ≤ G^n(lo_{i+1},t') ≤ G^n(1,t'), so lo_{i+1} ≤ x'. Suppose x' ≤ z is false. Let u = max(x',z) (componentwise), so z ≤ u ≤ hi_i, and let p = max_κ(u−z)_κ/(v_i)_κ > 0, attained at κ. By (3), used on the segment from z to u, G(u,t')−G(z,t') ≤ ∫_0^1DG(z+s(u−z),t')(p v_i)ds < p v_i in every component. With (2), x'−z ≤ G(x',t')−G(z,t') ≤ G(u,t')−G(z,t') < p v_i. But (u−z)_κ > 0, so u_κ = x'_κ and x'_κ−z_κ = p(v_i)_κ, a contradiction. So x(t_{i+1}) ≤ hi_{i+1}.
+For t ∈ [t_i,t_{i+1}] (t < 1), x(t) ≤ x(t_i) ≤ hi_i, and x(t) ≥ x(t_{i+1}) ≥ lo_{i+1} (for i+1 = N: x(t) ≥ 0). So (3) gives (C) at t with v = v_i. ∎
+
+**8.2 The computation** (`code_blind_A/verify.cpp`, `criterion.hpp`, `constants.py`).
+– *Constants.* α_n, γ_n, β_n, σ_n, δ_n, P_n are computed with 400-digit interval arithmetic (`mpmath.iv`) and rounded outwards to doubles. (In double intervals this is impossible: the normalization by P_{n−1} enlarges the widths in every round.) All σ_n are certified positive.
+– *Evaluation.* The polynomials are evaluated with an own interval class. The whole program runs in the rounding mode "upward". All coefficients are ≥ 0, and the differences (s+γ)^i−s^i are written as γΣ_k(s+γ)^ks^{i−1−k}, so on a box the enclosure of Φ_κ and of its directional derivatives is sharp up to rounding. The relative widths of H_κ(1) are ≤ 2·10^{−13}.
+– (3) is checked through DG(z,t)v = (1−t)r·Σ_j(−1)^j(j−1)binom(q,j)(j/q)·(DΦ_κ(y^{(j)})v) with z and t in the box. The sum is ≥ 0 by (4.1), so (1−t)r may be replaced by its largest value.
+– lo, hi and v are proposed by a floating-point computation (v ≈ (I−M(t))^{−1}(1,…,1)^T), and then (1)–(3) are verified rigorously. In (3) the program demands DG v ≤ 0.995 v.
+
+| case | removed classes | cells N | smallest step | largest certified (DG v)/v | smallest slack in (1), (2) | last cell |
+|---|---|---|---|---|---|---|
+| d = 7, q = 3 | 11 (b_n for the 11 thresholds < 2) | 135 | 2.6·10^{−5} | 0.99489 | 9.8·10^{−11} | [0.0323,1), DG(1,…,1)^T ≤ 0.967 |
+| d = 10, q = 4 | 8 (b_n for the 8 thresholds < 2) | 312 | 1.85·10^{−6} | 0.99484 | 9.6·10^{−11} | [0.0333,1), DG(1,…,1)^T ≤ 0.958 |
+
+So (C) holds for all t ∈ [0,1) in both cases. The values 0.995 come from the size of the cells. In floating point the largest spectral radius of M(t) is about 0.944 for d = 7 (at t ≈ 0.0140) and about 0.976 for d = 10 (at t ≈ 0.0139). Logs: `verify_7_3.txt`, `verify_10_4.txt`; the running times are a few seconds.
+
+**8.3 Second check** (`code_blind_A/check_certificate.py`). A separate Python program reads the thresholds from the statements file, uses the formulas of the statement literally (constants with 1500 bits, evaluation with 200 bits), and computes the derivatives by difference quotients with step 10^{−20}. It confirmed (1), (2), (3) in all 135+312 cells, and that the cells cover [0,1) without gaps. It is not an interval computation, but its rounding errors are far below the slack. A deliberately corrupted certificate (one vector lo raised by 0.001) is rejected.
+
+By Theorem 2, Proposition 3 gives the FIID 4-colouring of T_7 and the FIID 5-colouring of T_10. P(o ∈ F) = 0.70138… and 0.75040…, so the last colour has density 0.29861… and 0.24959….
+
+## 9. Tests (evidence only)
+
+`code_blind_A/check_structure.py` runs the rounds on random regular graphs, for d = 7 with thresholds (7.4, 6.3, 5.2, 4.3) and for d = 4 with (4.3, 3.2, 2.5, 1.7, 2.2). It compares P(o ∈ F), the root law B_0(d)(y)/B_0(d)(1) and all sufficiently frequent offspring laws Φ_κ(y) with the simulation, for three random vectors y. With 24 independent graphs the root mean square deviation is 1.14 and 0.99 standard errors. One of the 65 comparisons deviated by 4.5 standard errors (a quantity of size 10^{−6} with a skew distribution, or a rare class); with two fresh seeds no deviation above 3 occurred. The uncoloured fraction of F during the colouring process agrees with (1−t)Σ_j(−1)^j(j−1)binom(q,j)B_0(d)(y^{(j)})/B_0(d)(1) within the fluctuations.
+The thresholds of Proposition 3 themselves cannot be tested in this way: the trajectory of the rounds is unstable. For d = 7, a change of c_1 by h changes P(o ∈ A_15) by about 3000h, so the fluctuations of a graph with 10^6 vertices are amplified to order 1. My first simulation, with these thresholds, therefore disagreed with the formulas. On the infinite tree there are no such fluctuations.
+`code_blind_A/explore.cpp` is the floating-point exploration of x(t) and of the spectral radius.
+
+## 10. Literature and disclosures (searched after the proofs were written, 04:56–04:57 PT)
+
+| Claim | Verdict |
+|---|---|
+| Theorem 1 | NEW AS FAR AS I CAN TELL. Known: T_d has an FIID d-colouring for d ≥ 3 (measurable Brooks theorem; for Bernoulli shifts in the note *Brooks' theorem for Bernoulli shifts*, Theorem 1.1 and Corollary 3.1); T_6 has an FIID 5-colouring and T_4 has approximate 3-colourings (arXiv:2402.02575, 2024, computer-assisted, following an argument of Achlioptas and Moore). For random d-regular graphs, Shi and Wormald (*Colouring random regular graphs*, 2007) have the chromatic number in {4,5} for d = 7 and in {5,6} for d = 10. |
+| Theorem 2, Proposition 3 | I found no such criterion for trees. The method (choose a vertex, then carry out the forced moves; subcritical avalanches) is close to the analysis of list-colouring algorithms on random graphs in the work of Achlioptas–Moore and Shi–Wormald. |
+
+Seen in part (search results and extracts): arXiv:2402.02575, the introduction of Shi–Wormald, and the note on Brooks' theorem.
+*Disclosures.* Nothing in the folder was opened except the statements file (the existence of my own two output names was tested before I wrote). No search result came from a copy of this repository. The lower bound k(1−1/k)^{d/2} ≥ 1 and the statement on Bernoulli shifts were used as given and not checked.
+*Remarks on the statements.* They are correct as they stand. c_n ∈ [1,d+1] is not needed for the proof. The exponent 3 in r = (1−t)³ is a choice (three clocks per edge); it only influences whether (C) holds.
+
+## 11. Steps to attack hardest
+
+1. Lemma 2.2(2): the record of a child determines its class and depends only on its own branch; class c_n (u is activated and has no activated child, but is not in I because v is activated); class d_n (the rounds after n run without v).
+2. Lemma 3.2: before u is coloured, the branches of its neighbours evolve independently of u; at the ring of an edge both ends choose, and this is why r stands with every child in G.
+3. Claim (6.1), case (B1): given badness and the time, the colour is uniform and independent of the other children. This gives exactly the matrix DG(x^{(n+j)}(t),t) and not a multiple of it.
+4. Claim (6.1), case (A): the lists of the children matter only when an edge rings, which gives the term with D̄^{n−1}.
+5. Lemma 5.1 (continuity of the largest solution), which uses (C) at every single t.
+6. Lemma 8.1: hi_{i+1} is only a super-solution; that it bounds the largest solution needs (3) on the whole box.

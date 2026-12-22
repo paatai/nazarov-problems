@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 ## Final version (22 December 2026): paper audits 1 and 2 merged, complements added
 
-Before (draft 1, the audited text): `main.tex` md5 0b28e9a02698fd707e4c5ccc960ee24e, 19 pages, 23 references. After: `main.tex` md5 34458fec2e547b1c84d571ff58e568d5, 26 pages, 24 references.
+Before (draft 1, the audited text): `main.tex` md5 0b28e9a02698fd707e4c5ccc960ee24e, 19 pages, 23 references. After: `main.tex` md5 cc2110650223f7510a40534371220230, 26 pages, 24 references.
 Audit 1: ACCEPT WITH FIXES, fatal 0, major 0, minor 9 (m1–m9). Audit 2: ACCEPT WITH FIXES, fatal 0, major 0, minor 11 (1–11). All 20 points are applied, also the optional title and the optional remark on notation. No theorem and no proof of draft 1 changed in substance. The numbers of Theorems 1 and 2, of Corollary 1 and of everything in Sections 2–8 are the same; Section 1.5 is new, so the old Sections 1.5–1.7 are now 1.6–1.8.
 
 **Fixes** ("1-m1" is point m1 of audit 1, "2-1" is point 1 of audit 2)
@@ -41,6 +41,6 @@ The facts in 2-2, 2-3 and 2-4 were read again in [NRZ13] (Section 4 with (8), (9
 | Section 1.5, Sections 9.4, 9.5 | Theorem 5, Corollary 2: equal central sections in addition, odd d, near the ball |
 | abstract, after Theorem 1, Section 1.8, references | one sentence each; new entry [Gro96] |
 
-These sections were not in the draft that the two paper auditors read.
+These sections were not in the draft that the two paper auditors read. Audit 2 (finding 11) says that their proofs need a new reading if they are added; so far only the writer has read them again.
 
 **Files.** `complements/` (the draft of these sections, 04:27 PT) is removed, because its text is now in `main.tex`; its test program is in `code_second_check/`.

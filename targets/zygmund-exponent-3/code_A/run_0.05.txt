@@ -1,0 +1,1 @@
+Mian-Chowla 24: span 774, mu=0.05: arc -log lam = 28.798 (mu*log C = 1.440); descent from arc -> 28.798, 1 components

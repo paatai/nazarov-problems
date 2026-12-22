@@ -1,0 +1,22 @@
+h = 2; no correction: main crest max|U_x| = 0.1074
+n = 1.5, ideal max|U_x| of T_h: 0.0339
+   reg=1e-02  N= 8.616e-01   main 0.0260   side outward 0.0079
+   reg=1e-04  N= 5.842e+00   main 0.0270   side outward 0.0068
+   reg=1e-06  N= 4.440e+01   main 0.0279   side outward 0.0058
+   reg=1e-08  N= 3.558e+02   main 0.0285   side outward 0.0051
+   reg=1e-10  N= 3.014e+03   main 0.0291   side outward 0.0044
+   reg=1e-12  N= 2.534e+04   main 0.0296   side outward 0.0039
+n = 2.0, ideal max|U_x| of T_h: 0.0110
+   reg=1e-02  N= 2.041e+00   main 0.0318   side outward 0.0207
+   reg=1e-04  N= 1.486e+01   main 0.0285   side outward 0.0189
+   reg=1e-06  N= 1.184e+02   main 0.0260   side outward 0.0174
+   reg=1e-08  N= 9.848e+02   main 0.0240   side outward 0.0162
+   reg=1e-10  N= 8.593e+03   main 0.0225   side outward 0.0152
+   reg=1e-12  N= 7.443e+04   main 0.0213   side outward 0.0143
+n = 3.0, ideal max|U_x| of T_h: 0.0012
+   reg=1e-02  N= 3.970e+00   main 0.0648   side outward 0.1209
+   reg=1e-04  N= 3.057e+01   main 0.0608   side outward 0.1077
+   reg=1e-06  N= 2.539e+02   main 0.0574   side outward 0.0980
+   reg=1e-08  N= 2.183e+03   main 0.0546   side outward 0.0904
+   reg=1e-10  N= 1.953e+04   main 0.0522   side outward 0.0839
+   reg=1e-12  N= 1.742e+05   main 0.0501   side outward 0.0786

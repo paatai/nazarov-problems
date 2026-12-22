@@ -1,8 +1,0 @@
-Curated by Paata Ivanisvili
-Claims (N104). The answer is NO: the sharp dimensional inequality (1.3) cannot be derived from the dimension-free one.
-Theorem 1: if D is a subset of A and nu(A) >= nu(D)^delta for EVERY log-concave probability measure nu on K (all instances of the dimension-free inequality, liftings and restrictions included), then the best lower bound for |A| in terms of |D| and |K| is |D|^delta |K|^(1-delta), in every dimension n; for every convex body K the quotient |A|/|K| can be arbitrarily small with |D|>0.
-Theorem 2: there is an operation A -> A^# containing A_delta, with the formal properties of A -> A_delta (affine invariance, monotone, restrictions, liftings), that satisfies nu(A) >= nu(A^#)^delta for all log-concave measures in all dimensions, but again no better volume bound in any dimension.
-Proposition 3: the missing property (the condition at x does not see K beyond x), together with (1.1) for intervals, gives back the definition of A_delta.
-Time: Tue Dec 22 04:53:20 AM PST 2026
-md5 of constructor_A.md: ce5930ca87949d252201eaaf8b75d1e6
-md5 of blind_statements_A.md: 8e763472e08d0b1132e1edf64224da5b

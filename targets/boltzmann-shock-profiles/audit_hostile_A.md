@@ -70,7 +70,7 @@ Searches: arXiv API (25 queries: BGK, kinetic shock profiles, Boltzmann shock, l
 
 | Source | What it says | Bearing |
 |---|---|---|
-| C. Cuesta, S. Hittmeir, C. Schmeiser, review 2009 (read) | includes the gas dynamics BGK model (Section 2.3); "For systems of nonlinear conservation laws only results for small amplitude shock waves are available"; large amplitude only for scalar laws (Theorems 6.2, 6.6), by a comparison principle | supports novelty of Theorem 1; the quotation is verbatim |
+| C. Cuesta, S. Hittmeir, C. Schmeiser, review 2009 (read) | includes the gas dynamics BGK model (Section 2.3); "For systems of nonlinear conservation laws only results for small amplitude shock waves are available"; large amplitude only for scalar laws (Theorems 6.2, 6.6), by a comparison principle | supports novelty of Theorem 1; the quotation is verbatim. Section 4 (Theorem 4.3 and the example "gas dynamics") proves *weak* shock profiles for the full BGK model; this has to be credited |
 | C. Cuesta, S. Hittmeir, C. Schmeiser, Kinet. Relat. Models 3 (2010) 255–279 | isentropic BGK model, weak shocks | same |
 | A. Pogan, K. Zumbrun 2018/2019, K. Zumbrun 2018 (read) | treat steady Boltzmann and BGK equations; "we do not here establish existence of large-amplitude profiles"; "one of the fundamental open problems in the theory" | same |
 | D. Wynter, dissertation 2024, and arXiv:2411.00971; arXiv:2402.01581; arXiv:2608.23056 | small amplitude | same |
@@ -95,3 +95,11 @@ Searches: arXiv API (25 queries: BGK, kinetic shock profiles, Boltzmann shock, l
 > *Not proved:* uniqueness, monotonicity, stability of the profiles; anything for the Boltzmann collision operator with continuous velocities at large amplitude.
 
 "Solved" or "positive answer to the question" must not be used without the words "for the BGK model".
+
+## 7. Added after the verdict: comparison with the blind reconstruction
+
+`blind_reconstruction_A.md` (md5 c8678e6638b5522f4fbabbc526375a02, final 04:45 PT) was opened at 04:56 PT, after the verdict above had been saved. I read it completely as the third reader.
+- *Theorem 2:* the same point y = (g_k/ξ_k) and the same retraction; the conclusion once with the Conley index and once with homology only. Both correct.
+- *Theorem 1:* a different proof. It replaces ξ by ω = ξ+σ sgn ξ and v by a bounded set. Recomputed: Step 2 (β ≥ (log 2)/36a², with P(|ξ| > 2a) ≥ 1/3 against 1/4), Step 3, (5.1), (5.2), the identity H = ∫ωMℓ(f/M)+α·J with α·J = j[S−β((c−a)²+g_0)], the estimate (5.3) of β by the entropy production, (5.6), (5.7), Lemma 4 with the three cases (A), (B), (C) and the numbers e^{-3}, e^{-s_1}, Step 7 (κ_* ≤ C(log(2+κ_*))^{3/2}), the upper bound β ≤ C/g_0 in Lemma 5, the compactness principle (∗), Proposition 6, (7.1), Lemma 7. No gap.
+- *Theorems 3, 4:* the same route, details different (zero sets on intervals instead of analyticity). Correct. The Broadwell example in its Section 8 is right (flux (1.595, 2.3025, 0), density ratio 2.3).
+- Its statement file agrees with Section 1 of the audited file. It reads "with some g_i > 0" as "with positive numbers g_i"; the sheet uses this wording.

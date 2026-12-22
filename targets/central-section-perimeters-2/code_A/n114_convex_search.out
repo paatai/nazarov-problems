@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+class D4 degree 14 unknowns 19 0s
+  start 0.40 s=+0.288 rms osc of log per: start 0.0671, minimum 0.06109 (ratio to |s| 0.212)  radial range 2.776 min curvature 6.2e-09 |other coeffs| 0.081  1s
+  start 0.50 s=+0.221 rms osc of log per: start 0.0617, minimum 0.04572 (ratio to |s| 0.207)  radial range 1.925 min curvature 7.8e-10 |other coeffs| 0.054  7s
+  start 0.60 s=+0.163 rms osc of log per: start 0.0527, minimum 0.03475 (ratio to |s| 0.214)  radial range 1.714 min curvature 2.6e-09 |other coeffs| 0.064  16s
+  start 0.70 s=+0.112 rms osc of log per: start 0.0412, minimum 0.02519 (ratio to |s| 0.224)  radial range 1.561 min curvature 3.8e-09 |other coeffs| 0.069  21s
+  start 0.85 s=+0.050 rms osc of log per: start 0.0214, minimum 0.01409 (ratio to |s| 0.283)  radial range 1.336 min curvature 2.0e-08 |other coeffs| 0.051  32s
+  start 1.20 s=-0.051 rms osc of log per: start 0.0293, minimum 0.01782 (ratio to |s| 0.346)  radial range 1.281 min curvature 8.5e-09 |other coeffs| 0.057  39s
+  start 1.50 s=-0.106 rms osc of log per: start 0.0722, minimum 0.04707 (ratio to |s| 0.443)  radial range 1.515 min curvature 1.0e-09 |other coeffs| 0.068  53s
+  start 2.00 s=-0.162 rms osc of log per: start 0.1373, minimum 0.09376 (ratio to |s| 0.577)  radial range 1.828 min curvature 3.8e-10 |other coeffs| 0.073  63s
+  start 2.50 s=-0.195 rms osc of log per: start 0.1932, minimum 0.13318 (ratio to |s| 0.683)  radial range 2.114 min curvature 1.7e-10 |other coeffs| 0.073  68s
+class O degree 18 unknowns 11 0s
+  start 1.50 s=-0.039 rms osc of log per: start 0.0173, minimum 0.01013 (ratio to |s| 0.257)  radial range 1.169 min curvature 1.5e-08 |other coeffs| 0.027  6s
+  start 1.70 s=-0.022 rms osc of log per: start 0.0089, minimum 0.00655 (ratio to |s| 0.298)  radial range 1.119 min curvature 2.2e-07 |other coeffs| 0.022  10s
+  start 2.30 s=+0.018 rms osc of log per: start 0.0064, minimum 0.00439 (ratio to |s| 0.248)  radial range 1.091 min curvature 2.0e-07 |other coeffs| 0.013  13s
+  start 2.70 s=+0.036 rms osc of log per: start 0.0125, minimum 0.00840 (ratio to |s| 0.232)  radial range 1.140 min curvature 2.3e-08 |other coeffs| 0.014  17s
+  start 3.50 s=+0.061 rms osc of log per: start 0.0204, minimum 0.01338 (ratio to |s| 0.219)  radial range 1.224 min curvature 1.6e-08 |other coeffs| 0.016  19s

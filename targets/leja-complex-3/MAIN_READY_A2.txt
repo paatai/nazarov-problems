@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+
+Target: leja-complex-3 (N162), second attack, constructor A2. Written 04:59 PT, Tuesday 22 December 2026.
+Report: constructor_A2.md, md5 a069774fa8d819722de7a6246a197673 (re-read line by line as a hostile referee after writing; not yet audited).
+Statements for a blind reconstructor: blind_statements_A2.md.
+
+Status: PARTIAL (new class of sets, with corners; the full question stays open).
+
+Theorem A [proved]. Key Lemma for complex points on flat convex arcs: for points x_0,...,x_q on the graph of a convex function
+(up to a rigid motion) whose chord directions turn by at most theta_0 = arctan(1/6), with |x_j - x_0| <= D, and >= Delta for j < q,
+I_tau(x_0,...,x_q) <= C_0 tau^{-3} (D/Delta)^{C_0 + 15 log(1/tau)}, C_0 absolute. Corners (even dense) are allowed.
+
+Theorem B [proved]. For every regular compact K on such an arc and every tau-Leja sequence of K (0 < tau <= 1, any starting point):
+Lambda_n <= n B_n, |w_n'(x_k)| >= ||w_n||_K/(diam K * B_n), B_n = C_0 tau^{-3} (diam K e^{n G(delta)}/(tau delta))^{C_0 + 15 log(1/tau)}
+for every delta > 0; polynomial in n if K is uniformly perfect. Examples: [e^{i beta},0] u [0,1] with pi - beta <= theta_0, Cantor
+subsets of it, uniformly perfect subsets of convex polygonal arcs of turning <= theta_0 (Corollary).
+
+Main idea: take the supporting line at the base point as axis and the two references of Andrievskii-Nazarov with the same weights;
+convexity makes the first-order term of the comparison <= 0, small turning makes the second-order term <= 0.
+Weakest step (audit first): Lemma 2(i), case A, comparison of (3.4) and (3.5) when the left reference is much farther than the point.

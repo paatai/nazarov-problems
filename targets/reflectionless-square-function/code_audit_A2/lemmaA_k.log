@@ -1,0 +1,5 @@
+k=2 d=3: identity error 5.4e-16; plane integrals against the formulas 1.1e-14; largest value of the two plane integrals -8.0e-34 (must be <= 0); q_t(0) <= iint k dT dT: True
+k=3 d=4: identity error 4.8e-16; plane integrals against the formulas 1.2e-13; largest value of the two plane integrals -4.5e-26 (must be <= 0); q_t(0) <= iint k dT dT: True
+k=3 d=5: identity error 6.6e-16; plane integrals against the formulas 1.4e-13; largest value of the two plane integrals -2.9e-64 (must be <= 0); q_t(0) <= iint k dT dT: True
+k=4 d=5: identity error 5.9e-16; plane integrals against the formulas 0.0e+00; largest value of the two plane integrals -4.9e-90 (must be <= 0); q_t(0) <= iint k dT dT: True
+k=4 d=6: identity error 6.7e-16; plane integrals against the formulas 0.0e+00; largest value of the two plane integrals -8.2e-65 (must be <= 0); q_t(0) <= iint k dT dT: True

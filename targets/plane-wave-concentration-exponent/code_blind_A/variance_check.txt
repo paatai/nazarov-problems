@@ -1,0 +1,8 @@
+run 1
+S   25  samples  6000  mean/S^2 0.00226  Var(N)/S^2 0.00201  Var(int F^2-1)/S^3 2.0417
+S   50  samples  4000  mean/S^2 0.00324  Var(N)/S^2 0.00299  Var(int F^2-1)/S^3 2.0945
+S  100  samples  1500  mean/S^2 0.00391  Var(N)/S^2 0.00382  Var(int F^2-1)/S^3 2.0103
+run 2
+S   25  samples  6000  mean/S^2 0.00231  Var(N)/S^2 0.00203  Var(int F^2-1)/S^3 2.0856
+S   50  samples  4000  mean/S^2 0.00325  Var(N)/S^2 0.00307  Var(int F^2-1)/S^3 2.0300
+S  100  samples  1500  mean/S^2 0.00391  Var(N)/S^2 0.00366  Var(int F^2-1)/S^3 2.1055

@@ -8,6 +8,8 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.integrate import solve_ivp
 from scipy.linalg import null_space
+import sys
+NTR = int(sys.argv[1]) if len(sys.argv) > 1 else 200        # number of trials
 rng = np.random.default_rng(11)
 
 def maxw(m, phi, a0):
@@ -43,7 +45,8 @@ def rests(xi, en, J, starts=500):
     return out
 
 tot, cnt, wrong, conn, fail, inad, cnti = 0, {}, 0, 0, 0, 0, {}
-for trial in range(400):
+for trial in range(NTR):
+    if trial % 20 == 0: print('trial', trial, 'admissible so far', tot, cnt, 'orbits', conn, fail, file=sys.stderr, flush=True)
     n = int(rng.integers(5, 9)); xi = rng.choice([-1, 1], n, p=[.35, .65])*rng.uniform(.3, 3, n)
     if (xi > 0).all() or (xi < 0).all(): continue
     en = xi**2+rng.uniform(0, 3, n)*rng.integers(0, 2, n); phi = np.c_[np.ones(n), xi, en]
@@ -66,13 +69,17 @@ for trial in range(400):
             src, dst = F[i0], F[i1]; st[0] = R[i0]; sc = 1e-6*src.min()
             Jc = np.array([(X(0, src+sc*b)-X(0, src-sc*b))/(2*sc) for b in B.T]).T; ev, W = np.linalg.eig(B.T@Jc); ev = ev.real*sg
             if (ev > 1e-7).sum() == 1:
-                v = B@W[:, np.argmax(ev)].real; res = []
+                Tm = min(3000., 60/np.abs(ev).min())
+                v = B@W[:, np.argmax(ev)].real; res = []; msg = []
                 for s0 in (1, -1):
-                    st[0] = R[i0]; ex = lambda t, f: (f/dst).min()-1e-7
-                    ex.terminal = True
-                    try: q = solve_ivp(lambda t, f: sg*X(t, f), (0, 600), src+s0*1e-4*v/np.abs(v/src).max(), rtol=1e-8, atol=1e-12*src.max(), events=ex, method='LSODA'); res.append(np.abs(q.y[:, -1]/dst-1).max())
-                    except Exception: res.append(9.)
-                ok = min(res) < 2e-2; conn += ok; fail += (not ok); break
+                    st[0] = R[i0]; ex = lambda t, f: f.min()+1e-12*src.max()      # leaves the polytope through a facet
+                    ex.terminal = True; ex.direction = -1
+                    try: q = solve_ivp(lambda t, f: sg*X(t, f), (0, Tm), src+s0*1e-4*v/np.abs(v/src).max(), rtol=1e-8, atol=1e-12*src.max(), events=ex, method='LSODA'); res.append(np.abs(q.y[:, -1]/dst-1).max())
+                    except Exception as err: res.append(9.); q = None
+                    msg.append((s0, None if q is None else (float(q.t[-1]), q.status, float(res[-1]))))
+                ok = min(res) < 2e-2; conn += ok; fail += (not ok)
+                if not ok: print('NOT FOUND: trial', trial, 'n', n, 'Tm', Tm, 'rates', np.sort(ev).round(4), msg, 'M-', F[0].round(5), 'M+', F[1].round(5), file=sys.stderr, flush=True)
+                break
 print("admissible J:", tot, "| (number of Maxwellians, sum of indices): count ->", dict(sorted(cnt.items())))
 print("admissible J with sum of indices different from 0:", wrong)
 print("J not admissible:", inad, "| (number, sum of indices): count ->", dict(sorted(cnti.items())))

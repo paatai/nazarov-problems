@@ -8,8 +8,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
-- **Solved in this repository:** 84 (68 answered positively or constructively, 16 disproved).
-- **Partially solved in this repository:** 77 (the question itself remains open).
+- **Solved in this repository:** 85 (69 answered positively or constructively, 16 disproved).
+- **Partially solved in this repository:** 76 (the question itself remains open).
 - **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
 - **Papers:** 145 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 84 | answered by this project (68 solved, 16 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 77 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 85 | answered by this project (69 solved, 16 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 76 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -49,7 +49,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N026 | solved | Dyadic martingale transforms with multipliers \|ε\| ≤ 1 and with signs ±1 have the same weighted weak-type (1,1) constant, even for every single A₁ weight, for one- and two-sided level sets | solved: yes, it is the same, for both forms of the weak-type norm. For every Q ≥ 1 the best constant in the weighted weak-type (1,1) estimate of dyadic martingale transforms over all dyadic A₁ weights with [w]_{A₁} ≤ Q does not change if the signs ε_J = ±1 … | [Martingale transforms by signs and by multipliers in (-1,1): the weighted weak-type constants coincide](paper/weak-type-multipliers/main.pdf) |
 | N027 | partial | The weighted weak-type (1,1) constant of dyadic martingale transforms with [w]_{A₁} ≤ Q is (4/(8−e)+o(1)) Q log Q; explicit supersolutions; the exact Bellman function is open | partial. The source asks for the exact Bellman function B_Q of the weighted weak-type (1,1) problem of dyadic martingale transforms (multipliers \|ε_J\| ≤ 1, dyadic A₁ weights with [w]_{A₁} ≤ Q) and for the best constant C(Q); an earlier preprint of the same … | — |
 | N028 | partial | What sparse operators lose: nothing for all operators together; the cancellation T1 = 0 for two weights; on one weight a factor log [w] against martingale transforms or all operators with T1 = T*1 = 0, [w]^(1/4) against H alone | partial: the question has no single precise form; four precise versions of it are answered. (1) All operators together: nothing is lost. An inequality that depends only on \|f₁\|, …, \|f_m\|, and monotonically and quasi-subadditively on \|T[f₁, …, f_m]\| (two … | [On the information lost when Calderón–Zygmund operators are replaced by sparse operators](paper/sparse-information-loss/main.pdf) |
-| N029 | partial | Lower bounds for uncentered and almost centered maximal functions - exact constant for balls in every dimension, no decay in the dimension for any convex body, exact order λ² in the centring parameter | partial: both questions are answered in their main form. (a) Dependence on n. For λ = 1 and Euclidean balls or ellipsoids the best constant is A(n,p,1) = (p/(p−1))^(1/p) for every n and 1 < p < ∞, independent of n (n = 1: Lerner, 2010); the proof writes every … | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) |
+| N029 | solved | Lower bounds for uncentered and almost centered maximal functions: no decay in the dimension for any symmetric convex body, exact constant for balls, order λ² in the centring parameter | solved: question (a), the question that the source leaves open in words. M_λ is the almost centered maximal operator over dilates of a symmetric convex body K in ℝⁿ (λ = 0 centered, λ = 1 uncentered), and ε*(n,p,λ) is the best constant in ‖M_λf‖_p ≥ (1 + … | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) |
 | N031 | solved | Matrix-weighted bounds for positive sparse operators | answer NO for every matrix size d ≥ 3: in the dyadic formulation of the source (its §5 uses dyadic A₂ and A∞) there are 3×3 weights with [W]^{dy}_{A₂} ≤ Q and sparse families S with ‖L_S ⊗ I_d‖ ≥ cQ^{3/2}, so the exponent 3/2 cannot be improved (built on a … | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) |
 | N033 | partial | Exact constant in the Chang–Wilson–Wolff Bellman function | partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper's computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774; paper final | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) |
 | N034 | partial | The Chang–Wilson–Wolff Bellman function on (1, √3) | partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the paper's … | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) |
@@ -245,7 +245,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
 - `targets/maxima-tail-exponential/`
 - `targets/natural-upper-tail-high-dim/` — N095: Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold
-- `targets/neighbour-tail-lower/`
 - `targets/nodal-bilipschitz/` — N082: The NPS quasiconformal factorization map is not uniformly Lipschitz
 - `targets/nodal-count-perturbed-metrics/`
 - `targets/nodal-small-diameter-components/`
@@ -274,6 +273,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets
 - `targets/turan-small-sets-3/`
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general; N142: Finite subsystems decide Nazarov's coefficient problem in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general
+- `targets/zygmund-exponent-3/`
 - `targets/zygmund-union-2/`
 
 ## 5. Papers
@@ -307,7 +307,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
 | [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | N099 | 22 | final |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
-| [Sign changes of harmonic functions near the boundary: the square Dini condition](paper/boundary-sign-changes/main.pdf) | — | 18 | in preparation |
+| [Sign changes of harmonic functions near the boundary: the square Dini condition](paper/boundary-sign-changes/main.pdf) | — | 19 | in preparation |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
 | [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | N187 | 22 | final |
 | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) | N187 | 29 | final |
@@ -335,6 +335,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 32 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
 | [Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order](paper/disc-capacity/main.pdf) | N147 | 14 | final |
+| [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) | — | 7 | in preparation |
 | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
 | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 25 | final |

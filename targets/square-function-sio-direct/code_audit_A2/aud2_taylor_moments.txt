@@ -1,0 +1,12 @@
+d=3 s=2.0 n=3   relative to the integral of the absolute value:
+   k=1  Phi_0: coarse 7.8e-5, fine 3.4e-12    Phi_1: coarse 0.00016, fine 9.1e-12
+   k=2  Phi_0: coarse 5.3e-23, fine 5.7e-23    Phi_1: coarse 7.8e-23, fine 1.2e-22
+   k=3  Phi_0: coarse 0.00021, fine 3.5e-11    Phi_1: coarse 0.00047, fine 1.0e-10
+   k=4  Phi_0: coarse 3.3e-24, fine 3.1e-23    Phi_1: coarse 2.9e-23, fine 7.6e-23
+   k=5  Phi_0: coarse 3.8e-7, fine 7.3e-22    Phi_1: coarse 0.0001, fine 6.3e-11
+d=2 s=1.7 n=1   relative to the integral of the absolute value:
+   k=1  Phi_0: coarse 1.1e-7, fine 2.7e-15    Phi_1: coarse 1.5e-6, fine 9.0e-15
+   k=2  Phi_0: coarse 1.5e-22, fine 1.3e-22    Phi_1: coarse 3.1e-23, fine 3.1e-22
+   k=3  Phi_0: coarse 1.5e-6, fine 6.4e-15    Phi_1: coarse 9.9e-6, fine 4.4e-16
+   k=4  Phi_0: coarse 6.7e-25, fine 2.8e-23    Phi_1: coarse 5.7e-24, fine 6.6e-23
+   k=5  Phi_0: coarse 1.4e-5, fine 2.7e-14    Phi_1: coarse 4.2e-5, fine 1.8e-14

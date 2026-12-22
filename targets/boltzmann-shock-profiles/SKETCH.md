@@ -2,46 +2,46 @@ Curated by Paata Ivanisvili
 
 # N183: shock profiles for the Boltzmann equation at every Mach number. SKETCH
 
-Started 02:44 PT, file created 03:25 PT, December 22, 2026. Main problem of this folder: N183 only.
+Started 02:44 PT, file created 03:25 PT, last change 05:10 PT, December 22, 2026. Main problem of this folder: N183 only.
 
-## 0. What is known (first searches; to be completed)
+## 0. What was known
 
 * Boltzmann equation, hard spheres or hard cut-off potentials: only weak shocks (Caflisch-Nicolaenko 1982, Liu-Yu 2004,
   Metivier-Zumbrun 2009, Pogan-Zumbrun 2018, ...). Every amplitude: only the Broadwell model (Caflisch 1979) and kinetic
   models of scalar conservation laws (Golse, Cuesta-Schmeiser).
-* General discrete velocity models: weak shocks (Bose-Illner-Ukai 1998; Bernhoff-Bobylev 2007, with the count of the
-  dimensions of stable and unstable manifolds at a Maxwellian). No theorem at every amplitude found so far.
-* Conley index for a four-velocity model of a van der Waals gas (Kazmierczak-Piechor 2000, 2002): phase boundaries, not
-  the general model. To be credited for the use of the index.
+* General discrete velocity models: weak shocks (Bose-Illner-Ukai 1998; Bernhoff-Bobylev 2007). No theorem at every amplitude found.
+* BGK shock: only approximate, decoupled equations (Khachatryan-Khachatryan 2016). Slab with large data: Ukai 1992 (BGK),
+  Arkeryd-Nouri 2000 (Boltzmann).
 
 ## 1. Critical check of the proposed plan
 
-* "Global nonnegative nontrivial solutions are strictly positive (irreducibility)": FALSE in general for the Boltzmann
-  collision term. Proper sets A of velocities that are closed under collisions always exist (one velocity, a pair that has no
-  collision partner), so boundary equilibria exist for some fluxes J, and a path in J may hit them. True for the BGK term.
-* "Index by continuation to the weak-shock limit": not needed. The index can be computed directly (idea 1).
+* "Global nonnegative nontrivial solutions are strictly positive": FALSE in general for the discrete Boltzmann equation
+  (proper closed sets of velocities, boundary equilibria). True for the BGK term, and true for hard spheres in R^3 (A2, Lemma 6.6).
+* "Index by continuation to the weak-shock limit": not needed. The exit set of the flux polytope is what one sees from a point
+  of the flux leaf, so the index is trivial for every J.
 
-## 2. Ideas
+## 2. Ideas and their fate
 
-1. INDEX WITHOUT CONTINUATION (discrete velocities, BGK collision term). Flux polytope P_J = {f >= 0, sum xi_i f_i phi_i = J}
-   is compact. On the facet f_i = 0 the flow enters if xi_i > 0 and leaves if xi_i < 0. If J lies in the open moment cone
-   (J = sum g_i phi_i, all g_i > 0; for a gas u^2 > T/d, always true for a shock) then y_i = g_i/xi_i lies in the flux leaf and
-   sees exactly the exit facets. So the exit set is a deformation retract of P_J and the index is trivial. Hence every
-   nondegenerate Maxwellian is joined to another one. Two Maxwellians: a shock profile of any amplitude.
-2. Boltzmann collision term with discrete velocities: add eps*(M[f]-f), use 1, let eps -> 0. Works if no boundary equilibrium
-   has an entropy flux between the two Maxwellians.
-3. CONTINUOUS VELOCITIES, genuine BGK equation on R^d at every Mach number: pass to the limit from discrete xi. A priori bounds
-   needed for (rho,u,T). Candidates found: (a) maximum principle for the transverse temperature: T <= P^2/(4 j^2);
-   (b) int xi |v-u|^2 f >= q - P^2/j > 0 at every x gives rho T >= p_min; (c) rho <= R_max from the entropy production and a
-   blow-up at the maximum of rho. If (a)-(c) survive a hostile reading this is the main theorem.
-4. Opposite direction: a discrete model where the two Maxwellians satisfy all jump and entropy conditions but the profile breaks
-   into a chain through a boundary equilibrium.
-5. Boltzmann equation for hard spheres: list exactly which of (a)-(c) fails.
+1. Index without continuation: SURVIVED. `constructor_A.md`, Section 3 (Theorem 2).
+2. Discrete Boltzmann equation by a small BGK term: SURVIVED with the exact condition (E) on boundary equilibria (Theorem 4).
+3. BGK equation with continuous velocities at every Mach number: SURVIVED (Theorem 1). Maximum principle for the transverse
+   temperature, pressure bound from the energy flux, density bound from the entropy production.
+4. Hard spheres: first believed out of reach (table in `constructor_A.md`, Section 10). The missing estimate was found:
+   particles with |v_1| < r|v| are created close to their position, and a hard-sphere collision spreads v_1 uniformly
+   (Archimedes), so int |v|^2 f <= C int v_1^2 f. With it: Theorem 5 in `constructor_A2.md`.
+   Failed attempts on the way: pointwise bounds by comparison of hot and cold spots within one mean free path (cold spots cannot be
+   excluded that way); lattice approximations of the collision operator (number theory of points on spheres is needed; replaced by
+   step functions in v with a correction of the fluxes in a small Maxwellian term); a uniform bound for the density (not needed:
+   dense cold spots cost infinite entropy, because fast particles cross them).
+5. Opposite direction (non-existence): a chain M_- -> E -> M_+ through a boundary equilibrium E is conceivable for the discrete
+   Boltzmann equation for exceptional fluxes J; no example was worked out. For BGK and for hard spheres it is excluded.
 
 ## 3. Kill tests
 
-* K1: literature: is there already a theorem for BGK or for discrete models at every amplitude?
-* K2: idea 1 on the smallest model by hand (one-dimensional polytope).
-* K3: (a): is sup T finite for the approximations? (b): uniform smallness of the tail of the energy flux without using rho <= C.
-* K4: (c): can the density blow up on a scale smaller than the entropy production sees?
-* K5: spurious Maxwellians of the truncated velocity sets.
+* K1 literature: no earlier theorem found for BGK, for discrete models at every amplitude, or for hard spheres.
+* K2 index argument on a one-dimensional polytope: consistent (source and sink between entrance and exit point).
+* K3-K5 (BGK): finiteness of sup T, tail of the energy flux without a density bound, density on small scales, spurious
+  Maxwellians: all settled in `constructor_A.md`, Sections 5-7. Numerical sanity check at Mach 3 and 8 in `code_A/`.
+* K6 (hard spheres) "frozen" states of the truncated equation, all speeds near the cut-off n: excluded by the energy flux (A2, Lemma 4.1).
+* K7 (hard spheres) loss of energy flux or concentration at v_1 = 0 in the limit: excluded (A2, Lemmas 5.1, 6.1, 6.2, Prop. 6.3).
+* K8 (hard spheres) the limit could be constant or homoclinic: excluded by counting pieces (A2, 8.2-8.3).

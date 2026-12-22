@@ -45,5 +45,5 @@ For every w in A_p and every Lambda-Carleson family S:
 ## Statement 4 (the characteristic against the norm, p = 2)
 
 * (a) If (ND) holds, then [w]_{A_2} <= C N_2(w)^4 for every w in A_2.
-* (b) Let n >= 2. If there is a unit vector u with Omega_j(u) = Omega_j(-u) = 0 for all j, then there are weights w_i in A_2 with N_2(w_i) -> infinity and
+* (b) Let n >= 2 and let (ND) hold. If there is a unit vector u with Omega_j(u) = Omega_j(-u) = 0 for all j, then there are weights w_i in A_2 with N_2(w_i) -> infinity and
   [w_i]_{A_2} >= c N_2(w_i)^4 / (log N_2(w_i))^2. In particular [w]_{A_2} <= C ||R_1||_{L^2(w)}^2 is false for one Riesz transform R_1 in dimension n >= 2.

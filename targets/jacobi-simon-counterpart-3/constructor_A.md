@@ -67,18 +67,23 @@ So (LJ) fails in both directions already for an interior zero of multiplicity 4,
 
 ### 1.3 The right statement
 
-For w_1, w_2, w_3 ∈ 𝕋 (unit circle) put c(w_1,w_2,w_3) = w_1w_2/((1 − w_2w_3)(1 − w_1w_2)). For sequences β = (β^{(k)}), with β^{(k')} = \overline{β^{(k)}} if θ_{k'} = −θ_k (so β^{(k)} is real at 0 and π), let
+For w_1, w_2, w_3 on the unit circle put c(w_1,w_2,w_3) = w_1w_2/((1 − w_2w_3)(1 − w_1w_2)). For sequences β = (β^{(k)}), with β^{(k')} = \overline{β^{(k)}} if θ_{k'} = −θ_k (so β^{(k)} is real at 0 and π), let
 
   𝒩_3(β)_n = Σ c(e^{−iθ_{k_1}}, e^{−iθ_{k_2}}, e^{−iθ_{k_3}}) β^{(k_1)}_n β^{(k_2)}_n β^{(k_3)}_n,  (1.4)
 
 where the sum is over all ordered triples of critical points for which θ_{k_1}+θ_{k_2}+θ_{k_3} is not critical. (Then no denominator vanishes: w_1w_2 = 1 would give w_1w_2w_3 = w_3.)
 
-**Conjecture C.** Let all m_k ≤ 3, that is, interior zeros of A of multiplicity at most 6 and μ(±2) ≤ 2. Then for J = J(α), α_n → 0: Λ_A(J) < ∞ if and only if
+**The corrected criterion (C).** α = Σ_kβ^{(k)} + 𝒩_3(β) + ρ with β^{(k)} as in (1.2) and ρ ∈ ℓ².
 
-  α = Σ_kβ^{(k)} + 𝒩_3(β) + ρ with β^{(k)} as in (1.2) and ρ ∈ ℓ².
+**Theorem 3.** Let A ≥ 0 be a polynomial with m_k ≤ 3 for all critical points (interior zeros of multiplicity at most 6 and μ(±2) ≤ 2). Let α be real, |α_n| < 1, α_n → 0, and Σ_n|α_{n+P} − α_n| < ∞ for some P ≥ 1. Then Λ_A(J(α)) < ∞ if and only if (C) holds.
+Equivalently, for even P = 2N and the local Fourier coefficients a_h(k) = P^{−1}Σ_{n=Pk}^{Pk+P−1}α_ne^{iπhn/N} (h mod P): Σ_k|a_h(k)|^{2m_h+2} < ∞ for all h with πh/N critical (m_h the m of that point), and Σ_k|a_h(k) − T_h(a(k))|² < ∞ for all other h, where T_h(a) = Σ c(w_{j_1},w_{j_2},w_{j_3})a_{j_1}a_{j_2}a_{j_3}, w_j = e^{−iπj/N}, over the ordered triples of critical indices with j_1+j_2+j_3 ≡ h mod P.
 
-*Remarks.* (i) In Theorem 1, with β^{(±)}_n = c_0r_ne^{∓iπn/4}, one gets 𝒩_3(β)_n = −c_0³r_n³cos(3πn/4); in Theorem 2, with β^{(0)}_n = b_n, β^{(±)}_n = c_ne^{∓iπn/3}, 𝒩_3(β)_n = −4b_nc_n²cos(2πn/3). These are exactly the corrections that make the functional finite.
-(ii) If Σ_{i=1}^3 1/(m_{k_i}+1) ≥ 1 for every triple in (1.4), then 𝒩_3(β) ∈ ℓ² by Hölder, and Conjecture C reduces to (LJ). This is the case if all interior multiplicities are at most 4 and A(±2) ≠ 0; so for these A (LJ) stays the conjectured criterion (it is consistent with the recorded Theorems 8 and 9 of the sheet). For an interior zero x_0 = 2cos θ_0 of multiplicity 6, 𝒩_3(β) is in general not in ℓ² if 3θ_0 is noncritical, that is, if x_0 ∉ {0, 1, −1} and A(2cos 3θ_0) ≠ 0; for x_0 = 0 or ±1 all third-order combinations of ±θ_0 are critical.
+**Corollary.** If in addition Σ_{i=1}^3 1/(m_{k_i}+1) ≥ 1 for every triple in (1.4), in particular if all interior zeros of A have multiplicity at most 4 and A(±2) ≠ 0, then for these α the natural criterion holds: Λ_A(J(α)) < ∞ ⟺ (1.2).
+
+**Conjecture C.** Let m_k ≤ 3 for all k. Then for every J = J(α), α_n → 0: Λ_A(J) < ∞ if and only if (C) holds.
+
+*Remarks.* (i) In Theorem 1, with β^{(±)}_n = c_0r_ne^{∓iπn/4}, one gets 𝒩_3(β)_n = −c_0³r_n³cos(3πn/4); in Theorem 2, with β^{(0)}_n = b_n, β^{(±)}_n = c_ne^{∓iπn/3}, 𝒩_3(β)_n = −4b_nc_n²cos(2πn/3). These are exactly the corrections of Theorems 1 and 2.
+(ii) The Corollary follows from Theorem 3, because then 𝒩_3(β) ∈ ℓ² by Hölder (1/p = Σ1/(2m_{k_i}+2) ≥ ½). For an interior zero x_0 = 2cos θ_0 of multiplicity 6, 𝒩_3(β) is in general not in ℓ² if 3θ_0 is noncritical, that is, if x_0 ∉ {0, 1, −1} and A(2cos 3θ_0) ≠ 0; for x_0 = 0 or ±1 all third-order combinations of ±θ_0 are critical.
 (iii) For larger multiplicities the normal form must be continued to the odd orders ≤ max m_k, with terms that contain the variations (S − e^{−iθ_k})^jβ^{(k)}; we do not write it down.
 (iv) For general J ∈ 𝒥 (no Szegő preimage) the same statement should hold locally, with dj replaced by the third-order Taylor polynomial of the map (1.1) applied to Σβ^{(k)} + 𝒩_3(β); we have not tested this form.
 
@@ -230,7 +235,7 @@ So H = BC²K_0(B,C) with K_0 real-analytic, K_0(0,0) = 72, hence H ≥ 36b²c⁴
   E_+ − 2 = −4b² + 16b²c² + 16b⁴c² + 16b⁴c²(b²−6c²) + 16b⁴c²(b⁴−16b²c²+10c⁴) + O(11),
   E_- + 2 = (16/9)c⁶ − (16/27)c⁶(39b²−10c²) + (16/81)c⁶(270b⁴−420b²c²+91c⁴) + O(11),
 
-where O(11) denotes a function bounded by a constant times (|b|+|c|)^{11}. (Without the substitution, H = 18(2bc²+e)² + 6(2bc²+e)(8b³c² − 2b²e + 6bc⁴ + 3c²e) + … in weights b, c ~ t, e ~ t³: the value e = −2bc² removes the leading term, and it is the value given by 𝒩_3, see 6.1.) With (5.1) this gives (ii). ∎
+where O(11) denotes a function bounded by a constant times (|b|+|c|)^{11}. (Without the substitution, H = 18(2bc²+e)² + 6(2bc²+e)(8b³c² − 2b²e + 6bc⁴ + 3c²e) + … in weights b, c ~ t, e ~ t³: the value e = −2bc² removes the leading term, and it is the value given by 𝒩_3, see 7.1.) With (5.1) this gives (ii). ∎
 
 ### 5.2 End of the proof
 
@@ -249,27 +254,27 @@ P_A(S)α'' ∉ ℓ²: P_A(S)α ∈ ℓ² as in (a). The frequencies ±2π/3 are 
 
 ---
 
-## 6. The corrected criterion: where it comes from, and what was tried
+## 7. The corrected criterion: where it comes from, and what was tried
 
-### 6.1 The three-wave normal form
+### 7.1 The three-wave normal form
 
 A sum of waves α_n = Σ_ka_kw_k^n (w_k = e^{−iθ_k} critical) has an image J with a gap at every energy 2cos t for which e^{−it} is a product w_1w_2w_3 (the second order does not occur, because the circle functional is invariant under α ↦ e^{iγ}α). Its length at third order is 8|sin t| times the absolute value of T = Σc(w_1,w_2,w_3)a_1a_2a_3 (N2). If e^{−it} is critical, this is part of the critical component; otherwise it is a gap at a point where A need not vanish, of size a³, and it is square-summable only if the product of the three pieces is in ℓ². Adding 𝒩_3(β) to α cancels these gaps at third order (N2); the remaining gaps are of fifth order, and for m_k ≤ 3 the products of five pieces are in ℓ².
 
 Exact instances: for one real harmonic at ±θ_0, only w³ and w̄³ are noncritical, with coefficient w²/(1−w²)² = −1/(4sin²θ_0), so 𝒩_3 = −c³cos(3θ_0n+3τ)/(2sin²θ_0); for θ_0 = π/4 this is α' − α of Theorem 1. For b at 0 and c at ±π/3 the noncritical combinations are ±2π/3, from the orderings of (1,w,w), w = e^{iπ/3}: w/((1−w²)(1−w)) + w/(1−w)² + w²/((1−w)(1−w²)) = −2, so 𝒩_3 = −2bc²·2cos(2πn/3), which is α'' − α of Theorem 2 and the exact zero of the leading term of H in 5.1 (ii).
 
-### 6.2 The three suggested approaches
+### 7.2 The three suggested approaches
 
 - **(iii) Direct computation (resolvent/Floquet).** This is what works here: Theorem 6 reduces the question, for coefficients of bounded variation modulo a period, to the gaps of the local periodic matrices, and the natural criterion controls only the gaps at the critical energies. It gives the counterexamples and predicts the correction.
 - **(i) Inductive renormalisation (removing one zero at a time).** Folding with the Chebyshev polynomial T_N(J) moves the zeros 2cos(πl/N) to the edges ±2; for x⁴ the proof of Theorem 8 in the sheet uses the folded matrix 2−J². For multiplicity 6 it does not remove the obstruction (heuristically): the folded matrix is a block Jacobi matrix, and the third-order gap at 2cos 3θ_0 becomes a gap of the folded matrix at a noncritical energy. We did not find a renormalisation that avoids the normal form.
 - **(ii) Large deviations and gems.** In the sum rules of Breuer–Simon–Zeitouni and Yan the sextic coefficient of a mixed resonance is the value of the weight at the three-wave point (Yan, Lemma 4.1). This is the same obstruction as in 6.1, seen from the coefficient side; we used it only as a cross-check.
 
-### 6.3 What is not proved
+### 7.3 What is not proved
 
 Conjecture C is open even for coefficients of bounded variation modulo a period (there we expect it to follow from Theorem 6 and a third-order perturbation theory of all gaps, which we have checked only numerically), and certainly for general J: the necessity part needs a positivity argument for the full functional, like those in the proofs of Theorem 8.
 
 ---
 
-## 7. Bearing on N149, and what remains open
+## 8. Bearing on N149, and what remains open
 
 1. For A with a zero of multiplicity ≥ 6 at √2 and A(−√2) ≠ 0 (for example A = (x−√2)⁶), the criterion cannot be a decomposition of the coefficients into pieces that oscillate at the zeros of A with the conditions of Lukic: such a decomposition is neither sufficient nor necessary. The same holds for multiplicity 4 at 1 if A(2) = 0, A(−1) ≠ 0. By the numerics (N1), (N2) the same obstruction occurs for a zero of multiplicity 6 at 2cos θ_0 for all θ_0 = πl/N that we tested with 3θ_0 noncritical.
 2. The right criterion must contain the third-order normal form 𝒩_3 (Conjecture C), and for multiplicities > 6 higher-order terms. Theorems 1 and 2 show in particular that the condition on the coefficients is genuinely nonlinear at third order; the quadratic correction of Theorem 8 is not enough.
@@ -277,7 +282,7 @@ Conjecture C is open even for coefficients of bounded variation modulo a period 
 
 ---
 
-## 8. Literature
+## 9. Literature
 
 Searches on 22 December 2026 (arXiv, August to December 2026, and works citing Lukic 2013, Breuer–Simon–Zeitouni 2018 and Yan 2026): only J. Yan, arXiv:2607.26419, and B. Missaoui, *Killip–Simon sum rules at infinite spectral multiplicity*, arXiv:2612.15714 (A ≡ 1 only) are relevant.
 
@@ -287,7 +292,7 @@ Searches on 22 December 2026 (arXiv, August to December 2026, and works citing L
 
 ---
 
-## 9. Steps an auditor should attack hardest
+## 10. Steps an auditor should attack hardest
 
 1. **(B1)**, used as a black box: that the condition in (B1) is an equivalence for these J and that the term at a noncritical gap is g² (A ≠ 0 there).
 2. **Lemma 1**: the coefficients (1.1) for the pattern (index offsets), the splitting under the reflection, and that the gap near −√2 is the difference of *one* root of Q_1 and *one* root of Q_2 (not two roots of the same factor). An independent check: numerical eigenvalues of the 4×4 Floquet matrices (`local_gaps_check.py` does this for the actual sequences).
@@ -298,7 +303,7 @@ Searches on 22 December 2026 (arXiv, August to December 2026, and works citing L
 
 ---
 
-## 10. Proposed sheet text (LaTeX)
+## 11. Proposed sheet text (LaTeX)
 
 Status line (``Our progress''), replace the last sentence ``Open: general $J$ for all other $A$ with a zero of multiplicity at least $4$ in $[-2,2]$.'' by:
 
@@ -378,6 +383,6 @@ New bibliography entry:
 
 ---
 
-## 11. Disclosure
+## 12. Disclosure
 
 While looking for recorded material I opened `targets/jacobi-higher-order-criterion/blind_statements_A.md` by mistake (the statements file of another target, on the edge weight (2−x)⁴: a criterion under a differences condition in ℓ⁶ and an energy of KdV type). Nothing from it is used here.

@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 T=0.143  outside: max Phi =  3.55e-15 (a=8.2e+02 b=0.0019 t=-6.41e+07)   inside: max Phi/[...] = 0.680 (a=0.28 b=0.61 t=0.284)
 T=0.300  outside: max Phi =  3.55e-15 (a=7.7e+02 b=0.0022 t=-2.73e+07)   inside: max Phi/[...] = 0.701 (a=2.1e+02 b=4.6e+02 t=205)
 T=0.500  outside: max Phi =  0.00e+00 (a=0.011 b=8.7e+02 t=3.46e+07)   inside: max Phi/[...] = 0.748 (a=42 b=85 t=41.7)

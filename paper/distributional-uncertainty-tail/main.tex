@@ -35,7 +35,7 @@
 \keywords{Uncertainty principle, Fourier transform, one-sided decay, decay in distribution, Hardy space, harmonic measure, Baire category}
 
 \begin{abstract}
-For $f\in L^2(\mathbb R)$ and $a,b>0$ let $\alpha_f(a)$ be the infimum of $\int_{(-\infty,0)\setminus E}|f|^2$ over all sets $E$ of measure at most $a$, and let $\sigma_f(b)=\int_{-\infty}^{-b}|\hat f|^2$. We prove that for every $f\not\equiv0$ and every $K$ the inequality $\alpha_f(a)+\sigma_f(b)\ge\exp(-4\pi^2ab+K(a+b))$ holds for all sufficiently large $a$ and $b$. This is sharp: if $K(a,b)\to\infty$, then for generic $f$ the opposite inequality with $K(a,b)$ in place of $K$ holds for infinitely many pairs of any given sequence of pairs $(a,b)$, $a,b\to\infty$. If the sets $E$ may lie on the whole line, the same is true with $\exp(-\pi^2ab+K(a+b/a))$. A question of Nazarov asks for uniqueness theorems for functions that are small in distribution, together with their Fourier transforms, on a half-line only. In its quantitative form with the factor $e^{Cab}$, the critical constants are exactly $4\pi^2$ and $\pi^2$, and they are admissible, if one of the two conditions is replaced by a condition on the tail. If both conditions are in distribution, the question stays open; we show that admissible constants must be at least $4\pi^2$ and $\pi^2$. The proof uses Jensen's inequality, estimates of harmonic measure and a comparison of two different scales.
+For $f\in L^2(\mathbb R)$ and $a,b>0$ let $\alpha_f(a)$ be the infimum of $\int_{(-\infty,0)\setminus E}|f|^2$ over all sets $E$ of measure at most $a$, and let $\sigma_f(b)=\int_{-\infty}^{-b}|\hat f|^2$. We prove that for every $f\not\equiv0$ and every $K$ the inequality $\alpha_f(a)+\sigma_f(b)\ge\exp(-4\pi^2ab+K(a+b))$ holds for all sufficiently large $a$ and $b$. This is sharp: for generic $f$ and any given sequence of pairs $(a,b)$ with $a,b\to\infty$ the opposite inequality holds for infinitely many pairs of the sequence, if $K$ is replaced by numbers that tend to infinity. If the sets $E$ may lie anywhere on the line, the same is true with $\exp(-\pi^2ab+K(a+b/a))$. The results concern a question of Nazarov on functions that are small in distribution on a half-line together with their Fourier transforms. In a quantitative form one asks for the constants $C$ such that $f\equiv0$ if the lower limit of $e^{Cab}(\alpha_f(a)+\beta_f(b))$ is $0$ as $a,b\to\infty$, where $\beta_f=\alpha_{\hat f}$. If $\beta_f$ is replaced by the tail $\sigma_f$, the answer is $C\ge4\pi^2$, and it is $C\ge\pi^2$ if in addition $E$ may lie anywhere on the line. For $\beta_f$ itself the question remains open; we show that $C\ge4\pi^2$ and $C\ge\pi^2$ are necessary. The proof uses Jensen's inequality, estimates of harmonic measure and a comparison of two different scales.
 \end{abstract}
 
 \maketitle
@@ -62,7 +62,7 @@ These conditions can be written without majorants. For $f\in L^2(\R)$ and $a,b>0
 \alpha_f(a)=\inf\Bigl\{\int_{\Rm\setminus E}|f|^2\,dx:E\subset\Rm,\ |E|\le a\Bigr\},\qquad A_f(a)=\inf\Bigl\{\int_{\R\setminus E}|f|^2\,dx:E\subset\R,\ |E|\le a\Bigr\},\\
 \beta_f(b)=\alpha_{\hat f}(b).
 \end{gather*}
-If $\Phi$ majorizes $|f|$ in distribution on $\Rm$, then $\alpha_f(a)\le\int_a^\infty\Phi^2dt$, and there is equality if $\Phi$ is the decreasing rearrangement of $f\one_{\Rm}$. The same holds for $A_f$ and $\R$. So the quantitative forms of the question are the following. Here and below $a$ and $b$ tend to infinity independently of each other.
+If $\Phi$ majorizes $|f|$ in distribution on $\Rm$, then $\alpha_f(a)\le\int_a^\infty\Phi^2dt$, and there is equality if $\Phi$ is the decreasing rearrangement of $f\one_{\Rm}$. The same holds for $A_f$ and $\R$. In view of \eqref{eq:twosided} and \eqref{eq:N24} the following quantitative forms of the question are natural. Here and below $a$ and $b$ tend to infinity independently of each other.
 
 \begin{question}
 Is there a constant $C$ such that, for every $f\in L^2(\R)$,
@@ -72,11 +72,11 @@ Is there a constant $C$ such that, for every $f\in L^2(\R)$,
 Is there a constant $C$ with this property for $A_f(a)+\beta_f(b)$?
 \end{question}
 
-Both questions are open, and we do not answer them. We find the exact constants if one of the two conditions is replaced by a condition on a tail. Let
+Both questions are open, and we do not answer them. We find the exact constants if the condition on $\hat f$ is replaced by a condition on its tail. Let
 \[
 \tau_f(a)=\int_{-\infty}^{-a}|f|^2\,dx,\qquad T_f(a)=\int_{|x|>a/2}|f|^2\,dx,\qquad\sigma_f(b)=\tau_{\hat f}(b)=\int_{-\infty}^{-b}|\hat f|^2\,d\xi .
 \]
-Then $\alpha_f\le\tau_f$, $A_f\le T_f$ and $\beta_f\le\sigma_f$.
+Then $\alpha_f\le\tau_f$, $A_f\le T_f$ and $\beta_f\le\sigma_f$. We also consider the infimum $\widetilde T_f(a)$ of $\int_{\R\setminus I}|f|^2\,dx$ over all intervals $I$ of length at most $a$, so that $A_f\le\widetilde T_f\le T_f$.
 
 \subsection{Results}
 
@@ -96,22 +96,25 @@ T_f(a_k)+\sigma_f(b_k)&\le\exp\Bigl(-\pi^2a_kb_k+K_k\Bigl(a_k+\frac{b_k}{a_k}\Bi
 \end{align}
 \end{theorem}
 
-So the constants $4\pi^2$ and $\pi^2$ are exact, and for generic $f$ also the orders $a+b$ and $a+b/a$ of the second terms, along every given sequence of pairs $(a_k,b_k)$. The number $N$ in Theorem~\ref{thm:lower} depends on $f$, also if $f$ has norm $1$: let $g$ vanish on $\Rm$ and $f_m(x)=e^{2\pi imx}g(x)$; then $\alpha_{f_m}\equiv0$, and $\sigma_{f_m}(b)=\sigma_g(b+m)$ tends to $0$ as $m\to\infty$ for fixed $b$.
+So the constants $4\pi^2$ and $\pi^2$ are exact, and for generic $f$, that is, for all $f$ in a dense $G_\delta$ set, also the orders $a+b$ and $a+b/a$ of the second terms, along every given sequence of pairs $(a_k,b_k)$. In the first case this order is natural, because the function $e^{2\pi imx}f(x-c)$ with fixed real $c$ and $m$ has the tails $\tau_f(a+c)$ and $\sigma_f(b+m)$. The number $N$ in Theorem~\ref{thm:lower} depends on $f$, also if $f$ has norm $1$. For instance, let $g\in L^2(\R)$ vanish off $(0,1)$ and let $f_m(x)=e^{2\pi imx}g(x)$. Then $\alpha_{f_m}(a)=A_{f_m}(a)=0$ for $a\ge1$, and $\sigma_{f_m}(b)=\sigma_g(b+m)$ tends to $0$ as $m\to\infty$ for fixed $b$.
 
 Let $\mathcal D_f(a,b)$ be one of the sums above, for example $\alpha_f(a)+\sigma_f(b)$. We call a real number $C$ \emph{admissible} for this sum if, for every $f\in L^2(\R)$, $\liminf_{a,b\to\infty}e^{Cab}\mathcal D_f(a,b)=0$ implies $f\equiv0$.
 
-\begin{corollary}\label{cor:admissible}
+\begin{corollary}\label{cor:admissible}\leavevmode
 \begin{enumerate}
 \item[(i)] A constant $C$ is admissible for $\alpha_f(a)+\sigma_f(b)$ if and only if $C\ge4\pi^2$. The same is true for $\tau_f(a)+\beta_f(b)$ and for $\tau_f(a)+\sigma_f(b)$.
-\item[(ii)] A constant $C$ is admissible for $A_f(a)+\sigma_f(b)$ if and only if $C\ge\pi^2$. The same is true for $T_f(a)+\sigma_f(b)$.
+\item[(ii)] A constant $C$ is admissible for $A_f(a)+\sigma_f(b)$ if and only if $C\ge\pi^2$. The same is true for $\widetilde T_f(a)+\sigma_f(b)$ and for $T_f(a)+\sigma_f(b)$.
 \item[(iii)] If $C$ is admissible for $\alpha_f(a)+\beta_f(b)$, then $C\ge4\pi^2$. If $C$ is admissible for $A_f(a)+\beta_f(b)$, then $C\ge\pi^2$.
+\item[(iv)] For $\widetilde T_f(a)+\beta_f(b)$ all constants $C\ge2\pi^2$ are admissible, and constants $C<\pi^2$ are not.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
 Let $C\ge4\pi^2$ and $f\not\equiv0$. By \eqref{eq:lower1} with $K=1$ we have $e^{Cab}(\alpha_f(a)+\sigma_f(b))\ge e^{a+b}$ for all large $a$ and $b$. So $C$ is admissible for $\alpha_f(a)+\sigma_f(b)$, and then also for the larger sum $\tau_f(a)+\sigma_f(b)$. Let $g$ be the complex conjugate of $\hat f$. Then $\hat g$ is the complex conjugate of $f$, so $\alpha_g=\beta_f$ and $\sigma_g=\tau_f$, and $C$ is admissible for $\tau_f(a)+\beta_f(b)$ as well.
 
-Let $C<4\pi^2$. We apply Theorem~\ref{thm:sharp} with $a_k=b_k=k$ and $K_k=\sqrt k$ and take $f\in\cG$, $f\not\equiv0$. By \eqref{eq:sharp1} the lower limit of $e^{Cab}(\tau_f(a)+\sigma_f(b))$ is $0$. So $C$ is not admissible for $\tau_f(a)+\sigma_f(b)$, and then not for the smaller sums $\alpha_f(a)+\sigma_f(b)$, $\tau_f(a)+\beta_f(b)$ and $\alpha_f(a)+\beta_f(b)$. The statements on $A_f$ and $T_f$ follow in the same way from \eqref{eq:lower2} and \eqref{eq:sharp2}.
+Let $C<4\pi^2$. We apply Theorem~\ref{thm:sharp} with $a_k=b_k=k$ and $K_k=\sqrt k$ and take $f\in\cG$, $f\not\equiv0$. By \eqref{eq:sharp1} the lower limit of $e^{Cab}(\tau_f(a)+\sigma_f(b))$ is $0$. So $C$ is not admissible for $\tau_f(a)+\sigma_f(b)$, and then not for the smaller sums $\alpha_f(a)+\sigma_f(b)$, $\tau_f(a)+\beta_f(b)$ and $\alpha_f(a)+\beta_f(b)$. The statements on $A_f$, $\widetilde T_f$ and $T_f$ in (ii)--(iv) follow in the same way from \eqref{eq:lower2} and \eqref{eq:sharp2}, except for the first statement in (iv).
+
+To prove this statement, let $C\ge2\pi^2$ and let $e^{Ca_kb_k}(\int_{\R\setminus I_k}|f|^2dx+\beta_f(b_k))\to0$ with $a_k,b_k\to\infty$ and intervals $I_k$ of length at most $a_k$. Let $g(x)=\overline{f(-x)}$. Then $\hat g=\overline{\hat f}$, so $\beta_g=\beta_f$. The integral over $\R\setminus I_k$ is at least $\tau_f(\frac{a_k}2)$ if the centre of $I_k$ is not negative, and at least $\int_{a_k/2}^\infty|f|^2dx=\tau_g(\frac{a_k}2)$ otherwise. One of the two cases occurs for infinitely many $k$. Since $Ca_kb_k\ge4\pi^2\cdot\frac{a_k}2\cdot b_k$, it follows from (i) that $f\equiv0$ or $g\equiv0$.
 \end{proof}
 
 In particular, $\limsup_{a,b\to\infty}\frac1{ab}\log\frac1{\alpha_f(a)+\sigma_f(b)}\le4\pi^2$ for every $f\not\equiv0$, with equality for generic $f$. The tail of $\hat f$ can be replaced by the integral over the complement of any set that stays in an interval next to $0$ of length comparable with $b$.
@@ -125,19 +128,19 @@ The integral is at least $\sigma_f(Lb_k)$. If $f\not\equiv0$, then \eqref{eq:low
 \end{proof}
 
 \subsection{What was known}
-Theorem~\ref{thm:lower} requires that $f$ and $\hat f$ are small for one sequence of pairs $(a,b)$ only. There are many results in which a one-sided decay is required at all large distances. The oldest one is the one-sided form of Morgan's theorem \cite{Mor}, see \cite[Section~2.3]{N93} and \cite[Section~1.6]{Dem}; for versions in which one of the two conditions is in distribution see \cite{OSM}. They lead to other constants. For instance, if $\tau_f(a)+\sigma_f(a)\le e^{-Ca^2}$ for all large $a$ and $C>2\pi$, then $f\equiv0$ by \cite[Theorem~M]{OSM}, and the Gaussian $e^{-\pi x^2}$ shows that $2\pi$ is the critical constant here; if the inequality is required for a sequence of values of $a$ only, the critical constant is $4\pi^2$ by Corollary~\ref{cor:admissible}. One-sided decay of $f$ alone, faster than $e^{-c\sqrt{|x|}}$, implies that $\log|\hat f|$ is integrable near almost every point where $\hat f\ne0$; this is a theorem of Malman \cite{Mal}. For general background we refer to the book of Havin and J\"oricke \cite{HJ}.
+Theorem~\ref{thm:lower} requires that $f$ and $\hat f$ are small for one sequence of pairs $(a,b)$ only. There are many results in which a one-sided decay is required at all large distances. The best known one is the one-sided form of Morgan's theorem \cite{Mor}; see \cite[Section~2.3]{N93}, \cite[Section~1.6]{Dem} and, for versions in which one of the two conditions is in distribution, \cite{OSM}. The critical constants are different there. For instance, let $\tau_f(a)+\sigma_f(a)\le e^{-Ca^2}$ for all large $a$. If $C>2\pi$, then $f\equiv0$. This follows from \cite[Theorem~M]{OSM} with $p=2$, because such bounds for the tails give a bound for $\int_{-\infty}^{-a}|f|\,dx$ and a majorant of $|\hat f|$ in distribution on $\Rm$, with every smaller constant. The Gaussian $e^{-\pi x^2}$ shows that $2\pi$ is the critical constant here. If the inequality is required for a sequence $a_k\to\infty$ only, the critical constant is $4\pi^2$ by Theorems~\ref{thm:lower} and~\ref{thm:sharp}. If one requires only that $\int_{-\infty}^{-a}|f|\,dx=O(e^{-c\sqrt a})$ for some $c>0$, and nothing about $\hat f$, then $\log|\hat f|$ is integrable near almost every point at which $\hat f\ne0$; this is a theorem of Malman \cite[Theorem~A]{Mal}. For general background we refer to the book of Havin and J\"oricke \cite{HJ}.
 
-For $A_f(a)+\sigma_f(b)$ it was known that every constant $C>32$ is admissible and that admissible constants are larger than $\pi$ \cite[Propositions~1.1 and~4.3]{SOS}; the exact value was posed there as an open problem. For $\alpha_f(a)+\beta_f(b)$ the lower bound $2\pi$ was known \cite[Proposition~3.1]{OSM}. Both lower bounds come from the Gaussian. Theorems~\ref{thm:lower} and~\ref{thm:sharp} are new as far as we know. The tools are classical.
+For $A_f(a)+\sigma_f(b)$ it was known that every constant $C>32$ is admissible and that admissible constants are larger than $\pi$ \cite[Propositions~1.1 and~4.3]{SOS}; for $\widetilde T_f(a)+\beta_f(b)$ the same was known with $512/\pi^2$ in place of $32$ \cite[Proposition~9.5]{SOS}. The exact values were posed there as an open problem. For $\alpha_f(a)+\beta_f(b)$ it was known that admissible constants are larger than $2\pi$ \cite[Proposition~3.1]{OSM}. These lower bounds come from the Gaussian. Theorems~\ref{thm:lower} and~\ref{thm:sharp} are new as far as we know. The tools are classical.
 
 \subsection{On the proofs}
-Let $f$ and $\hat f$ be of size $e^{-M}$ on $G=\Rm\setminus E$ and on $(-\infty,-b)$, in the sense of $L^2$. We remove the frequencies below $-b$ from $f$. The result is a function $h$ that is close to $f$ and has an analytic extension to the upper half-plane with $|h(x+iy)|\lesssim e^{2\pi by}$. By Jensen's inequality the smallness of $h$ on $G$ improves this bound by the factor $e^{-M\omega}$, where $\omega$ is the harmonic measure of $G$ at $x+iy$. Since $|E|\le a$, we have $\omega\ge(1+o(1))\frac y{\pi a}$, with equality for $E=(-a,0)$. If $M=(1+\eps)2\pi^2ab$, then $h$ is exponentially small near the real line, so $f\equiv0$. For the exact constant, $M=2\pi^2ab$, the two factors compensate each other, and we only get that $h$ stays bounded. At this point we use the hypothesis for two pairs $(a_i,b_i)$ and $(a_k,b_k)$ at the same time, where $i$ is fixed and $k\to\infty$. The smallness of $f$ at the scale of the first pair gives another factor, which is about $e^{-2\pi b_iy}$, and $i$ is arbitrary. For $\R$ in place of $\Rm$ the set $E$ with the smallest $\omega$ is the interval of length $a$ with the centre $x$. It gives $\omega\approx\frac{4y}{\pi a}$, hence the constant $\pi^2$. Since this set depends on $x$, we compare two points $x$.
+Let $f$ and $\hat f$ be of size $e^{-M}$ on $G=\Rm\setminus E$ and on $(-\infty,-b)$, in the sense of $L^2$. We remove the frequencies below $-b$ from $f$. The result is a function $h$ that is close to $f$ and has an analytic extension to the upper half-plane with $|h(x+iy)|\lesssim e^{2\pi by}$. By Jensen's inequality the smallness of $h$ on $G$ improves this bound by the factor $e^{-M\omega}$, where $\omega$ is the harmonic measure of $G$ at $x+iy$. Since $|E|\le a$, we have $\omega\ge(1+o(1))\frac y{\pi a}$ for large $a$, and $E=(-a,0)$ is the extremal set. If $M=(1+\eps)2\pi^2ab$, then $h$ is exponentially small near the real line, so $f\equiv0$. For the exact constant, $M=2\pi^2ab$, the two factors compensate each other, and we only get that $h$ stays bounded. At this point we use the hypothesis for two pairs $(a_i,b_i)$ and $(a_k,b_k)$ at the same time, where $i$ is fixed and $k\to\infty$. The smallness of $f$ at the scale of the first pair gives another factor, which is about $e^{-2\pi b_iy}$, and $i$ is arbitrary. For $\R$ in place of $\Rm$ the set $E$ with the smallest $\omega$ is the interval of length $a$ with the centre $x$. It gives $\omega\approx\frac{4y}{\pi a}$, hence the constant $\pi^2$. Since this set depends on $x$, we compare two points $x$.
 
-For Theorem~\ref{thm:sharp} we multiply a given function by a bounded analytic function $H$ with $|H|=1$ on the interval $I=(-a,\infty)$, or $I=(-\frac a2,\frac a2)$, and $|H|=e^{-M}$ on the rest of the line. Near $0$ the phase of $H$ is almost linear, and $M$ is chosen such that it is compensated by the factor $e^{-2\pi ibx}$.
+For Theorem~\ref{thm:sharp} let $H$ be a bounded analytic function in the upper half-plane with $|H|=1$ on the interval $I=(-a,\infty)$, or $I=(-\frac a2,\frac a2)$, and $|H|=e^{-M}$ on the rest of the line. Near $0$ the phase of $H$ is almost linear, and we choose $M$ such that it is compensated by the factor $e^{-2\pi ib'x}$, where $b'$ is slightly smaller than $b$. Let $E=He^{-2\pi ib'x}$ and let $F$ be smooth with compact support. We remove the frequencies below $-(b-b')$ from $\overline EF$ and multiply the result by $E$. The function that we obtain is close to $F$, small off $I$, and has no frequencies below $-b$.
 
 \subsection{What stays open}
-We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$; if there are, the critical values could still be $4\pi^2$ and $\pi^2$. Our proof needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$.
+We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. If there are, it is possible that the critical values are $4\pi^2$ and $\pi^2$ again. Our proof needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$.
 
-For the sum $T_f(a)+\beta_f(b)$ all constants $C\ge2\pi^2$ are admissible, because $T_f(a)\ge\tau_f(\frac a2)$, and constants $C<\pi^2$ are not, because $\beta_f\le\sigma_f$. We do not know the critical value.
+We also do not know the critical value for $\widetilde T_f(a)+\beta_f(b)$. By Corollary~\ref{cor:admissible} it lies between $\pi^2$ and $2\pi^2$.
 
 \section{The basic estimates}
 
@@ -146,7 +149,7 @@ Let $\Cp=\{x+iy:y>0\}$. For $z=x+iy\in\Cp$ let
 \[
 P_z(t)=\frac1\pi\,\frac y{(x-t)^2+y^2},\qquad\omega_z(G)=\int_GP_z(t)\,dt\qquad(G\subset\R).
 \]
-So $\omega_z(G)$ is the harmonic measure of $G$ at $z$, $\omega_z(\R)=1$ and $P_z\le\frac1{\pi y}$. Let $H^2$ be the space of all functions $g(z)=\int_0^\infty\varphi(\xi)e^{2\pi iz\xi}\,d\xi$ on $\Cp$ with $\varphi\in L^2(0,\infty)$. The boundary function of $g$ is the function in $L^2(\R)$ whose Fourier transform is $\varphi$ on $(0,\infty)$ and $0$ on $\Rm$; we denote it by $g$, too. We write $\|\cdot\|$ for the norm of $L^2(\R)$. We use the following facts, see \cite[Chapter~II]{Ga}. If $g\in H^2$ and $g\not\equiv0$, then
+So $\omega_z(G)$ is the harmonic measure of $G$ at $z$, $\omega_z(\R)=1$ and $P_z\le\frac1{\pi y}$. Let $H^2$ be the space of all functions $g(z)=\int_0^\infty\varphi(\xi)e^{2\pi iz\xi}\,d\xi$ on $\Cp$ with $\varphi\in L^2(0,\infty)$. The boundary function of $g$ is the function in $L^2(\R)$ whose Fourier transform is $\varphi$ on $(0,\infty)$ and $0$ on $\Rm$; we denote it by $g$, too. We write $\|\cdot\|$ for the norm of $L^2(\R)$. By the Paley--Wiener theorem \cite[Theorem~19.2]{Ru}, $H^2$ is the usual Hardy space of $\Cp$. We use the following facts, see \cite[Chapter~II]{Ga}. If $g\in H^2$ and $g\not\equiv0$, then
 \begin{equation}\label{eq:jensen}
 \log|g(z)|\le\int_\R P_z(t)\log|g(t)|\,dt\qquad(z\in\Cp).
 \end{equation}
@@ -177,7 +180,7 @@ Let $h_k\in L^2(\R)$ be the function with $\hat h_k=\hat f\,\one_{(-b_k,\infty)}
 v_k(z)=2\pi b_ky-M_k\,\omega_z(G_k)\qquad(z=x+iy\in\Cp).
 \]
 
-\begin{lemma}\label{lem:two}
+\begin{lemma}\label{lem:two}\leavevmode
 \begin{enumerate}
 \item[(i)] $|h_k(z)|\le y^{-1/2}e^{v_k(z)}$ for all $z\in\Cp$ and all $k$.
 \item[(ii)] If $z\in\Cp$ and $\sup_kv_k(z)<\infty$, then $h_k(z)\to0$ as $k\to\infty$.
@@ -185,9 +188,9 @@ v_k(z)=2\pi b_ky-M_k\,\omega_z(G_k)\qquad(z=x+iy\in\Cp).
 \end{lemma}
 
 \begin{proof}
-(i) The norm of $h_k$ in $L^2(G_k)$ is at most $\frac12e^{-M_k}+\|f-h_k\|\le e^{-M_k}$. We apply Lemma~\ref{lem:basic} with $m=1$ to $e^{2\pi ib_kz}h_k(z)$ and use $\frac2\pi\le1$.
+(i) The norm of $h_k$ in $L^2(G_k)$ is at most $\frac12e^{-M_k}+\|f-h_k\|\le e^{-M_k}$. We apply Lemma~\ref{lem:basic} with $m=1$ to $e^{2\pi ib_kz}h_k(z)$ and use that $\frac2\pi\le1$.
 
-(ii) Let $S=\sup_kv_k(z)$. We fix $i$. If $k$ is so large that $M_k\ge M_i$, then the norm of $h_k$ in $L^2(G_i)$ is at most $\frac12e^{-M_i}+\frac12e^{-M_k}\le e^{-M_i}$. Lemma~\ref{lem:basic}, applied to the disjoint sets $G_k$ and $G_i\setminus G_k$, gives
+(ii) Let $S=\sup_kv_k(z)$. We fix $i$. If $k$ is so large that $M_k\ge M_i$, then the norm of $h_k$ in $L^2(G_i)$ is at most $\frac12e^{-M_i}+\frac12e^{-M_k}\le e^{-M_i}$. Since $\frac3\pi\le1$, Lemma~\ref{lem:basic} for the disjoint sets $G_k$ and $G_i\setminus G_k$ gives
 \begin{equation}\label{eq:twoscale}
 |h_k(z)|\le y^{-1/2}\exp\bigl(v_k(z)-M_i\,\omega_z(G_i\setminus G_k)\bigr)\le y^{-1/2}\exp\bigl(S-M_i\,\omega_z(G_i)+M_i\,\omega_z(G_k)\bigr).
 \end{equation}
@@ -215,12 +218,12 @@ We may assume that $\|f\|=1$. Let $g$ be the complex conjugate of $e^{-2\pi is\x
 \[
 |g(z_0)|\le y_0^{-1/2}\exp\bigl(-M\,\omega_{z_0}((-\infty,-b))\bigr),\qquad\omega_{z_0}((-\infty,-b))=\frac1\pi\arctan\frac{y_0}{b+x_0}\quad(b>|x_0|).
 \]
-The harmonic measure is at least $c/b$ for large $b$, where $c>0$ does not depend on $b$. Hence $M\le Cb$.
+The harmonic measure is at least $c/b$ for large $b$, where $c>0$ does not depend on $b$. Hence $M\le C'b$ for large $b$, with $C'$ independent of $b$ and $M$, and the assertion follows with $C=2C'$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:lower}}
 
-\begin{lemma}\label{lem:harmonic}
+\begin{lemma}\label{lem:harmonic}\leavevmode
 \begin{enumerate}
 \item[(i)] Let $z=x+iy\in\Cp$, $a>0$ and $a\ge2|x|$. If $E\subset\Rm$ and $|E|\le a$, then
 \[
@@ -315,7 +318,7 @@ It remains to choose $\beta$ and to estimate $\Gamma_2$. On $I$ we have $E=e^{i\
 &\text{(case 1)}\quad\Phi'(x)=-2\pi(b-\beta)\frac x{a+x},\qquad\Phi''(x)=-2\pi(b-\beta)\frac a{(a+x)^2},\qquad|\Phi'|,|\Phi''|\le\frac{9bR}a;\\
 &\text{(case 2)}\quad\Phi'(x)=2\pi(b-\beta)\frac{4x^2}{a^2-4x^2},\qquad\Phi''(x)=2\pi(b-\beta)\frac{8a^2x}{(a^2-4x^2)^2},\qquad|\Phi'|,|\Phi''|\le\frac{58bR^2}{a^2}.
 \end{align*}
-Let $\beta=\beta_0+\frac{9bR}a$ in case~1 and $\beta=\beta_0+\frac{58bR^2}{a^2}$ in case~2, with a number $\beta_0>0$ that will be chosen below. Then $|\Phi'|\le\beta$ and $|\Phi''|\le\beta$ on $[-R,R]$, and we have $\beta<b$ if $b>2\beta_0$. For $\xi<-\beta$ the function $\vartheta(x)=2\pi|\xi|x-\Phi(x)$ satisfies $\vartheta'\ge2\pi|\xi|-\beta\ge|\xi|$ and $|\vartheta''|\le\beta\le|\xi|$ on $[-R,R]$. We integrate by parts and get
+Let $\beta=\beta_0+\frac{9bR}a$ in case~1 and $\beta=\beta_0+\frac{58bR^2}{a^2}$ in case~2, with a number $\beta_0>0$ that will be chosen below. Then $|\Phi'|\le\beta$ and $|\Phi''|\le\beta$ on $[-R,R]$. Since $a\ge18R$, we have $\beta\le\beta_0+\frac b2$, so that $\beta<b$ if $b>2\beta_0$. For $\xi<-\beta$ the function $\vartheta(x)=2\pi|\xi|x-\Phi(x)$ satisfies $\vartheta'\ge2\pi|\xi|-\beta\ge|\xi|$ and $|\vartheta''|\le\beta\le|\xi|$ on $[-R,R]$. We integrate by parts and get
 \[
 |\hat\Gamma(\xi)|=\Bigl|\int F\,e^{i\vartheta}\,dx\Bigr|\le\int\Bigl(\frac{|F'|}{\vartheta'}+\frac{|F|\,|\vartheta''|}{\vartheta'^2}\Bigr)dx\le\frac{C_F}{|\xi|},\qquad C_F=\int(|F'|+|F|)\,dx .
 \]
@@ -324,7 +327,7 @@ So $\|\Gamma_2\|^2\le\int_\beta^\infty C_F^2\xi^{-2}\,d\xi\le C_F^2/\beta_0$. We
 &\text{(case 1)}\quad-4\pi^2a(b-\beta)=-4\pi^2ab+4\pi^2\beta_0a+36\pi^2Rb,\\
 &\text{(case 2)}\quad-\pi^2a(b-\beta)=-\pi^2ab+\pi^2\beta_0a+58\pi^2R^2\frac ba .
 \end{align*}
-The integral in \eqref{eq:off} is $\tau_f(a)$ in case~1 and $T_f(a)$ in case~2. This proves the proposition.
+The integral in \eqref{eq:off} is $\tau_f(a)$ in case~1 and $T_f(a)$ in case~2. So the proposition holds with $K=\max(18R,3\beta_0,4\pi^2\beta_0,58\pi^2R^2)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp}]
@@ -361,6 +364,9 @@ F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their appli
 
 \bibitem[OSM]{OSM}
 Curated by Paata Ivanisvili, \emph{A sharp one-sided Morgan theorem with one condition in distribution}, companion preprint, 2026.
+
+\bibitem[Ru]{Ru}
+W.~Rudin, \emph{Real and Complex Analysis}, 3rd edition, McGraw-Hill, New York, 1987.
 
 \bibitem[SOS]{SOS}
 Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, companion preprint, 2026.

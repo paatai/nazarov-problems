@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A for N094 (variance of the number of nodal components on closed manifolds)
 
-**Status: first version, 22 December 2026, 04:52 PT (version 1 finished 04:47 PT; version 2 from 04:35 PT)**
+**Status: FINAL, 22 December 2026, 04:57 PT (version 1: 04:03–04:47 PT; version 2: from 04:35 PT)**
 
 **Objects.**
 - **Version 2, main object: `constructor_A_v2.md`** ([I], Theorems 1–3, Corollaries 4–6), md5 c9cd59019449adf068093af74401e22b as assigned; the present file has md5 0201ecd6298b003a51612aaa080c7412. I compared the two: only three remarks differ (end of Theorem 2, remark (2) after Section 11.3, list of searches); no statement and no proof. The verdicts below hold for both. Part A of this report.
@@ -122,14 +122,14 @@ The decay from $R=24$ to $96$ is like $R^{-1.0}$ to $R^{-1.2}$ in all three case
 
 *A.5.3 Sharp cut-offs* (`sharp_cutoff.py`): number of nodal domains; $T^2$ normalised by the number of eigenfunctions. If Corollary 5 is right, the variance per unit volume must be the same for the sphere $\mathbb S^2$ (all degrees $\le L$) and for the torus with the ball cut-off.
 
-| $10^3\operatorname{Var}/(\operatorname{vol}\cdot T^2)$ | $L=10$ | $L=20$ |
-|---|---|---|
-| sphere $\mathbb S^2$, degrees $\le L$ | 2.42(4) | 2.52(5) |
-| torus, $\lvert k\rvert\le L$ | 2.45(4) | 2.47(4) |
-| torus, $\lvert k\rvert_\infty\le L$ | 3.63(6) | — |
-| the same with even $k_1$ | 7.47(12) | — |
+| $10^3\operatorname{Var}/(\operatorname{vol}\cdot T^2)$ | $L=10$ | $L=20$ | $L=40$ |
+|---|---|---|---|
+| sphere $\mathbb S^2$, degrees $\le L$ | 2.42(4) | 2.52(5) | 2.40(7) |
+| torus, $\lvert k\rvert\le L$ | 2.45(4) | 2.47(4) | 2.30(7) |
+| torus, $\lvert k\rvert_\infty\le L$ | 3.63(6) | 3.43(6) | — |
+| the same with even $k_1$ | 7.47(12) | 6.88(13) | — |
 
-Ratio sphere : ball $=0.99(2), 1.02(3)$ (expected 1). Ratio (even $k_1$) : cube $=2.06(5)$ (expected 2, remark after Corollary 6). There is no growth with $L$. Skewness $\le0.26$, excess kurtosis $\le0.09$ in modulus. Sample sizes: ball 10: 8000, ball 20: 6000, cube 10: 8000, cube2 10: 8000, sphere 10: 8000, sphere 20: 6000. All geodesics of $\mathbb S^2$ focus at the antipode; the constant is nevertheless that of the flat torus.
+Ratio sphere : ball $=0.99(2), 1.02(3), 1.05(4)$ (expected 1). Ratio (even $k_1$) : cube $=2.06(5), 2.00(5)$ (expected 2, remark after Corollary 6). There is no growth with $L$. Skewness $\le0.26$, excess kurtosis $\le0.09$ in modulus. Sample sizes: ball 10: 8000, ball 20: 6000, ball 40: 2000, cube 10: 8000, cube 20: 6000, cube2 10: 8000, cube2 20: 6000, sphere 10: 8000, sphere 20: 6000, sphere 40: 2500. All geodesics of $\mathbb S^2$ focus at the antipode; the constant is nevertheless that of the flat torus.
 
 ---
 

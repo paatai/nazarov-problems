@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+lowest eigenvalue of the mode-4 block (degree <= 90) at a=.12,.15,.2,.25: [-0.013383, -0.00207, 0.017168, 0.036308]
+a_0 = 0.15542059 ; two smallest singular values 4.8e-15, 0.091
+setup 12s, unknowns 72, directions 224
+eps 0.00100 a 0.155564 max|h| 0.0010 min curvature numerator 0.0435 sign -1 residual at nodes 2.5e-07
+eps 0.00250 a 0.155655 max|h| 0.0026 min curvature numerator 0.0370 sign -1 residual at nodes 6.3e-07
+eps 0.00475 a 0.155942 max|h| 0.0051 min curvature numerator 0.0199 sign -1 residual at nodes 1.2e-06
+eps 0.00813 a 0.156753 max|h| 0.0094 min curvature numerator -0.0229 sign -1 residual at nodes 2.0e-06
+eps 0.01319 a 0.159518 max|h| 0.0182 min curvature numerator -0.1714 sign -1 residual at nodes 2.0e-05
+eps 0.01366 a 0.161431 max|h| 0.0228 min curvature numerator -0.5226 sign -1 residual at nodes 5.7e-05
+eps 0.01384 a 0.161344 max|h| 0.0224 min curvature numerator -0.4401 sign -1 residual at nodes 5.2e-05
+eps 0.01391 a 0.161243 max|h| 0.0221 min curvature numerator -0.3967 sign -1 residual at nodes 4.8e-05
+eps 0.01393 a 0.161169 max|h| 0.0220 min curvature numerator -0.3743 sign -1 residual at nodes 4.6e-05
+eps 0.01395 a 0.161036 max|h| 0.0217 min curvature numerator -0.3419 sign -1 residual at nodes 4.3e-05
+stopped

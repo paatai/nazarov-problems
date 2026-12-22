@@ -1,34 +1,62 @@
-Y trunk: max V_x*(x^2+400) <0                               -9.9859e-01 ok
-Y trunk side y=1: max s*V_y <0                              -1.3926e+00 ok
-Y trunk side y=-1: max s*V_y <0                             -1.3926e+00 ok
-Y child   60 side eta=0.75: max                             -4.1327e-01 ok
-Y child   60 side eta=-0.75: max                            -6.4315e-01 ok
-Y child   60: no critical point                              0.0000e+00 ok
-Y child   60: max V_xi*(xi^2+400), xi>=50                   -4.9950e-01 ok
-Y child   60: start xi=0 covered                             0.0000e+00 ok
-Y child  -60 side eta=0.75: max                             -6.4315e-01 ok
-Y child  -60 side eta=-0.75: max                            -4.1327e-01 ok
-Y child  -60: no critical point                              0.0000e+00 ok
-Y child  -60: max V_xi*(xi^2+400), xi>=50                   -4.9950e-01 ok
-Y child  -60: start xi=0 covered                             0.0000e+00 ok
-bend+ trunk: max V_x*(x^2+400) <0                           -9.9859e-01 ok
-bend+ trunk side y=1: max s*V_y <0                          -1.3926e+00 ok
-bend+ trunk side y=-1: max s*V_y <0                         -1.3926e+00 ok
-bend+ child   30 side eta=0.75: max                         -7.4746e-01 ok
-bend+ child   30 side eta=-0.75: max                        -7.3361e-01 ok
-bend+ child   30: no critical point                          0.0000e+00 ok
-bend+ child   30: max V_xi*(xi^2+400), xi>=50               -8.6574e-01 ok
-bend+ child   30: start xi=0 covered                         0.0000e+00 ok
-bend- trunk: max V_x*(x^2+400) <0                           -9.9859e-01 ok
-bend- trunk side y=1: max s*V_y <0                          -1.3926e+00 ok
-bend- trunk side y=-1: max s*V_y <0                         -1.3926e+00 ok
-bend- child  -30 side eta=0.75: max                         -7.3361e-01 ok
-bend- child  -30 side eta=-0.75: max                        -7.4746e-01 ok
-bend- child  -30: no critical point                          0.0000e+00 ok
-bend- child  -30: max V_xi*(xi^2+400), xi>=50               -8.6574e-01 ok
-bend- child  -30: start xi=0 covered                         0.0000e+00 ok
-root: V_xi<0 for xi>=0.1                                    -9.9992e-01 ok
-root side eta=0.75                                          -7.5000e-01 ok
-root side eta=-0.75                                         -7.5000e-01 ok
-root circle: outward derivative                             -7.4750e-01 ok
+Y (1) trunk: max of V_x(x^2+400), must be <= -1/4                   -9.9859e-01 ok
+Y (1) trunk: max of V_y sgn y+|y|, must be <= 0.01                   0.0000e+00 ok
+Y child   60: (2) side eta=0.75: max, must be <= -0.1               -4.1327e-01 ok
+Y child   60: (2) side eta=-0.75: max, must be <= -0.1              -6.4315e-01 ok
+Y child   60: (2) start line covered                                 0.0000e+00 ok
+Y child   60: (3) xi<=50: max of min(V_x+0.1,V_xi+1), must be <= 0  -3.0681e-01 ok
+Y child   60: (3) axis: V_xi<0                                      -1.3920e-06 ok
+Y child  -60: (2) side eta=0.75: max, must be <= -0.1               -6.4315e-01 ok
+Y child  -60: (2) side eta=-0.75: max, must be <= -0.1              -4.1327e-01 ok
+Y child  -60: (2) start line covered                                 0.0000e+00 ok
+Y child  -60: (3) xi<=50: max of min(V_x+0.1,V_xi+1), must be <= 0  -3.0681e-01 ok
+Y child  -60: (3) axis: V_xi<0                                      -1.3920e-06 ok
+bend+ (1) trunk: max of V_x(x^2+400), must be <= -1/4               -9.9859e-01 ok
+bend+ (1) trunk: max of V_y sgn y+|y|, must be <= 0.01               0.0000e+00 ok
+bend+ child   30: (2) side eta=0.75: max, must be <= -0.1           -7.4746e-01 ok
+bend+ child   30: (2) side eta=-0.75: max, must be <= -0.1          -7.3361e-01 ok
+bend+ child   30: (2) start line covered                             0.0000e+00 ok
+bend+ child   30: (3) xi<=50: max of min(V_x+0.1,V_xi+1), must be <= 0  -3.7388e-01 ok
+bend+ child   30: (3) axis: V_xi<0                                  -2.4056e-06 ok
+bend- (1) trunk: max of V_x(x^2+400), must be <= -1/4               -9.9859e-01 ok
+bend- (1) trunk: max of V_y sgn y+|y|, must be <= 0.01               0.0000e+00 ok
+bend- child  -30: (2) side eta=0.75: max, must be <= -0.1           -7.3361e-01 ok
+bend- child  -30: (2) side eta=-0.75: max, must be <= -0.1          -7.4746e-01 ok
+bend- child  -30: (2) start line covered                             0.0000e+00 ok
+bend- child  -30: (3) xi<=50: max of min(V_x+0.1,V_xi+1), must be <= 0  -3.7388e-01 ok
+bend- child  -30: (3) axis: V_xi<0                                  -2.4056e-06 ok
+leaf (1) trunk: max of V_x(x^2+400), must be <= -1/4                -9.9859e-01 ok
+leaf (1) trunk: max of V_y sgn y+|y|, must be <= 0.01                0.0000e+00 ok
+Y child   60: (3) xi>=50: max of V_xi(xi^2+400), must be <= -1/10   -4.9875e-01 ok
+Y child   60: (3) xi>=50: max of V_eta sgn eta+|eta|, <= 0.01        3.3356e-04 ok
+Y child  -60: (3) xi>=50: max of V_xi(xi^2+400), must be <= -1/10   -4.9875e-01 ok
+Y child  -60: (3) xi>=50: max of V_eta sgn eta+|eta|, <= 0.01        3.3356e-04 ok
+bend+ child   30: (3) xi>=50: max of V_xi(xi^2+400), must be <= -1/10  -8.6530e-01 ok
+bend+ child   30: (3) xi>=50: max of V_eta sgn eta+|eta|, <= 0.01    1.3911e-04 ok
+bend- child  -30: (3) xi>=50: max of V_xi(xi^2+400), must be <= -1/10  -8.6530e-01 ok
+bend- child  -30: (3) xi>=50: max of V_eta sgn eta+|eta|, <= 0.01    1.3911e-04 ok
+root child    0: (3) xi>=50: max of V_xi(xi^2+400), must be <= -1/10  -9.9986e-01 ok
+root child    0: (3) xi>=50: max of V_eta sgn eta+|eta|, <= 0.01     0.0000e+00 ok
+root (4) |grad V+z| on the strip, xi<=50                             2.5035e-03 ok
+root (4) |grad V+z| on |z|<=1                                        2.5063e-03 ok
+Y child   60: Lemma 2, max |R||zeta|^2 on the wide domain            1.0057e+00 ok
+Y child  -60: Lemma 2, max |R||zeta|^2 on the wide domain            1.0057e+00 ok
+bend+ child   30: Lemma 2, max |R||zeta|^2 on the wide domain        1.0000e+00 ok
+bend- child  -30: Lemma 2, max |R||zeta|^2 on the wide domain        1.0000e+00 ok
+root child    0: Lemma 2, max |R||zeta|^2 on the wide domain         1.0000e+00 ok
+Y: Lemma 2, max |Q||z|^2 on the wide domain                          1.0000e+00 ok
+bend+: Lemma 2, max |Q||z|^2 on the wide domain                      1.0000e+00 ok
+bend-: Lemma 2, max |Q||z|^2 on the wide domain                      1.0000e+00 ok
+leaf: Lemma 2, max |Q||z|^2 on the wide domain                       1.0000e+00 ok
+edge Y->Y: (2.1) max V_xi(1+d)^2; second bound  0.00e+00            -5.0240e-01 ok
+edge Y->bend+: (2.1) max V_xi(1+d)^2; second bound  0.00e+00        -5.0240e-01 ok
+edge Y->leaf: (2.1) max V_xi(1+d)^2; second bound  0.00e+00         -5.0240e-01 ok
+edge bend+->Y: (2.1) max V_xi(1+d)^2; second bound  0.00e+00        -8.6941e-01 ok
+edge bend+->bend+: (2.1) max V_xi(1+d)^2; second bound  0.00e+00    -8.6941e-01 ok
+edge bend+->leaf: (2.1) max V_xi(1+d)^2; second bound  0.00e+00     -8.6941e-01 ok
+edge bend-->Y: (2.1) max V_xi(1+d)^2; second bound  0.00e+00        -8.6941e-01 ok
+edge bend-->bend+: (2.1) max V_xi(1+d)^2; second bound  0.00e+00    -8.6941e-01 ok
+edge bend-->leaf: (2.1) max V_xi(1+d)^2; second bound  0.00e+00     -8.6941e-01 ok
+edge root->Y: (2.1) max V_xi(1+d)^2; second bound  0.00e+00         -9.9978e-01 ok
+edge root->bend+: (2.1) max V_xi(1+d)^2; second bound  0.00e+00     -9.9978e-01 ok
+edge root->leaf: (2.1) max V_xi(1+d)^2; second bound  0.00e+00      -9.9978e-01 ok
 ALL OK

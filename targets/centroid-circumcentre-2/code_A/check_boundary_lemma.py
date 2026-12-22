@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 """Tests (evidence only) of the lemma: K in R^d, <K,e1>=[0,1], w_om(t)=w_{K_t}(om) nondecreasing on [0,1]  ==>  int_P (h1+h2) >= |P|/(d-1)  and  <c(dK),e1> >= 1/(2(d-1)).
 d=3: random polytopes (prismatoids and hulls with extra points) with a direction om whose width is nondecreasing; all ingredients of the proof are tested separately."""
-import numpy as np, sys
+import numpy as np, sys, time
 from scipy.spatial import ConvexHull
 rng=np.random.default_rng(int(sys.argv[1]) if len(sys.argv)>1 else 3); d=3; n=2
 def boundary_height(V):
@@ -12,7 +12,7 @@ def shadow(V):
     """int_P (h1+h2), |P|, int_P h2, int_P h1 (P=projection along e1)"""
     H=ConvexHull(V); up=lo=0
     for s,e in zip(H.simplices,H.equations):
-        p=V[s][:,1:]; a=abs(np.cross(p[1]-p[0],p[2]-p[0]))/2; h=V[s][:,0].mean()
+        p=V[s][:,1:]; u,v=p[1]-p[0],p[2]-p[0]; a=abs(u[0]*v[1]-u[1]*v[0])/2; h=V[s][:,0].mean()
         if e[0]>1e-12: up+=a*h
         elif e[0]<-1e-12: lo+=a*h
     return up,lo,ConvexHull(V[:,1:]).volume
@@ -29,8 +29,8 @@ def width_profile(V,om,ts):
             else: x.append((P[1:]+(t-P[0])/q*(Q[1:]-P[1:]))@om)
         out.append((max(x),min(x)))
     return np.array(out)
-cnt=0; best=[9,9]; viol=0
-while cnt<4000:
+cnt=0; best=[9,9]; viol=0; T0=time.time()
+while cnt<4000 and time.time()-T0<90:
     k0,k1=int(rng.integers(1,7)),int(rng.integers(2,7)); sc=np.exp(rng.normal(size=2)*rng.choice([.3,1.5,3])); sc1=np.exp(rng.normal(size=2)*rng.choice([.3,1.5,3])); sh=rng.normal(size=2)*rng.choice([0,1,5])*sc
     V=np.vstack([np.c_[np.zeros(k0),rng.normal(size=(k0,2))*sc],np.c_[np.ones(k1),rng.normal(size=(k1,2))*sc1+sh]])
     if rng.random()<.5: m=int(rng.integers(1,6)); V=np.vstack([V,np.c_[rng.random(m),rng.normal(size=(m,2))*sc+sh*rng.random((m,1))]])

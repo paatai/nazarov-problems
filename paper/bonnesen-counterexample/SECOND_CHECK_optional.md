@@ -2,11 +2,11 @@ Curated by Paata Ivanisvili
 
 # Second check of the optional additions, paper/bonnesen-counterexample
 
-22 December 2026, 04:40–04:58 PT. Object: Section 1.5 (Theorems 3, 4, 5, Corollary 2) and Section 9 (their proofs) of the final `main.tex` (md5 34458fec2e547b1c84d571ff58e568d5). Before the merge this text was `complements/preview.tex` (04:27 PT, md5 60415b7826079ed91599e687b98e2b39).
+22 December 2026, 04:40–04:59 PT. Object: Section 1.5 (Theorems 3, 4, 5, Corollary 2) and Section 9 (their proofs) of the final `main.tex` (md5 cc2110650223f7510a40534371220230). Before the merge this text was `complements/preview.tex` (04:27 PT, md5 60415b7826079ed91599e687b98e2b39).
 
 **What this check is, and what it is not.**
 - The *statements* have two independent checks, the hostile audit and the blind reconstruction of `targets/bonnesen-complements` (both final at 03:28 PT, all claims VALID), and a third reading when they were recorded.
-- The *printed text* was written after these checks. It was read line by line only here, by its writer, who also made the merge. So this is not an independent reading. The two paper auditors read draft 1, which did not contain these sections.
+- The *printed text* was written after these checks. It was read line by line only here, by its writer, who also made the merge: once in the draft and once more in the final PDF. So this is not an independent reading. The two paper auditors read draft 1, which did not contain these sections, and audit 2 (finding 11) says that the added proofs need a new reading. An independent reading is still missing.
 
 | Addition | In the paper | Checks of the statement | Verdict on the printed proof |
 |---|---|---|---|

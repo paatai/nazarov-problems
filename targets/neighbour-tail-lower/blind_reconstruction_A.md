@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A of `targets/neighbour-tail-lower` (problem N066), level 1
 
-Statements file: `blind_statements_A.md`, md5 2995fa9e8d9c4dd9f46fe11bcbbe12d8. Tuesday 22 December 2026, start 04:10 PT, this version 04:50 PT. Of this folder I opened only that file. Programs: `code_blind_A/`.
+Statements file: `blind_statements_A.md`, md5 2995fa9e8d9c4dd9f46fe11bcbbe12d8. Tuesday 22 December 2026, start 04:10 PT, final version 04:58 PT (first complete version 04:49 PT). Of this folder I opened only that file. Programs: `code_blind_A/`.
 *Disclosure.* Before this task I had read, for problem N069, the audit records of the planar targets `skeleton-topology-2` and `skeleton-configurations` and a few lines of `catalog/openness/C1_random_zeros.md` (questions on the skeleton; the conjecture E N_z = 8/3). They contain nothing on the tail of N_z. For N069 I had worked with finite sums of coherent states, with saddle connections and with "angles at a cluster"; this experience is used below.
 
 ## 0. Verdicts
@@ -280,8 +280,10 @@ Let a channel of the tree with m leaves above it have the speed κ(m) = m^x and 
 1. *Degenerate cases.* n = 1: one vertex, four cells. The statement is not trivial: b_1,…,b_N have disjoint basins of area π, so the b_k reach distances ≥ c√N from a, while B(a) has area π. The streams are therefore extremely thin; this is where T comes from.
 2. *Numerics (evidence only), `code_blind_A/tree.cpp`.* The construction with K = 8, phases found by successive steering, extended precision, all separatrices followed for the complete function F: for N = 3 (30 cells) and N = 7 (64 cells) all N saddles have one descending separatrix that ends at x_a and the other one at a different zero b_k. The Jacobian of the offsets at a vertex with respect to (α,β) is −0.4812, 0.5188; 0.5188, −0.4812; Lemma 2 predicts −(1+E)/(1+2E)+… , that is −0.4814, 0.5186. The amplification per hop is 4.0, as in Lemma 4. For N = 15 the offsets are below the machine precision.
 3. *`code_blind_A/prop3.py`:* the identities in 3(d) (error 10^{−15}), the numbers for r = 0.9, 0.95, 1, y'(0) by differences.
-4. *What is used of f.* Only |f−F| on ∪S_j; nothing about generic position. Fact 1 is used only in Section 2.
+4. *`code_blind_A/layout.py`:* the lay-out of Section 5 built literally (Γ = 300, m_* = 16, n = 2 and 4; up to 26000 cells) and Lemma 5 tested for up to 2·10⁸ pairs (sample point of a cell, other cell). Smallest values: 0.485 in (a) (claimed 0.4), 0.99 in (b) (claimed 0.3), 1.98 for the distant cells (claimed 1).
+5. *What is used of f.* Only |f−F| on ∪S_j; nothing about generic position. Fact 1 is used only in Section 2.
 
 ## 11. The question on the sheet
 
-Question 12.4 asks for the order of decay of P{N_z > N}. Together with the known upper bound Theorem 1 gives exp(−CN^{7/5}) ≤ P{N_z ≥ N} ≤ Ce^{−cN}: log(1/P) lies between N and N^{7/5}. Before, the exponent was only known to be between 1 and 2 (up to a logarithm). The order itself remains open. (Literature: search to follow, after the proofs are on file.)
+Question 12.4 asks for the order of decay of P{N_z > N}. Together with the known upper bound Theorem 1 gives exp(−CN^{7/5}) ≤ P{N_z ≥ N} ≤ Ce^{−cN}: log(1/P) lies between N and N^{7/5}. Before, the exponent was only known to be between 1 and 2 (up to a logarithm). The order itself remains open. 
+*Literature.* A short search after the proofs were on file (04:56 PT, eight arXiv queries: gradient flow, basins, gravitational and stable allocation, number of neighbours, Gaussian entire function) showed only the source, Sodin–Tsirelson and work on allocations for Poisson points; no lower bound for the tail of N_z. This is not a complete search.

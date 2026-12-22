@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A3 — N029, question (a): a gain of the almost centred maximal operators that does not depend on the dimension
 
-22 December 2026; first version 04:44 PT, final version 05:00 PT. Audited: `constructor_A3.md` (md5 7cc8df6bdaf0d8855328c33da5640236), with `blind_statements_A3.md` (md5 1e7e5d3dc6c18f9e87b5fd43e2959bc5) and `MAIN_READY_A3.txt`. No `blind_reconstruction_*` file was opened before this verdict. Tests: `code_audit_A3/`.
+22 December 2026; first version 04:45 PT, verdict 04:57 PT, credits in Section 5 corrected 05:00 PT. Audited: `constructor_A3.md` (md5 7cc8df6bdaf0d8855328c33da5640236), with `blind_statements_A3.md` (md5 1e7e5d3dc6c18f9e87b5fd43e2959bc5) and `MAIN_READY_A3.txt`. No `blind_reconstruction_*` file was opened before this verdict. Tests: `code_audit_A3/`.
 
 Notation of the file: M_λ is the almost centred maximal operator of a symmetric convex body K ⊂ ℝⁿ, f ≥ 0, g = M_λf − f, P_τ = e^{τΔ/2}, u = P_τf, b = √τ∇u, 𝔇_p(f) = ∫∫|b|^p dx dτ/τ, K normalized so that the uniform law μ on K has covariance I.
 
@@ -78,7 +78,7 @@ I looked for a way to break the theorem with functions that are nearly invariant
 
 1. The proposed item is called (xi); this number is taken. Use (xiv), and change the head line, "Still open", and the remarks in (viii) that call other bodies open.
 2. Say that the upper bound for the gain comes from (ix) (functions with ‖M₁f‖_p^p close to (p/(p−1))‖f‖_p^p exist for every K).
-3. *Credits to add.* The alternative "a gain at one scale, or the averages change little from scale to scale and then the constant is that of a martingale maximal function" is in the source: its Lemma 1 (compactness) is the first half, and its Theorem 2 (families for which the averages change by factors close to 1 have the constant (p/(p−1))^{1/p}) is the second half in a geometric form. Dimension-free square functions for the heat semigroup: E. M. Stein, Bull. Amer. Math. Soc. 9 (1983), 71–73. The estimates of μ̂: Bourgain, Amer. J. Math. 108 (1986). The identity behind the reversed Doob inequality is classical.
+3. *Credits to add.* The alternative "a gain at one scale, or the averages change little from scale to scale and then the constant is that of a martingale maximal function" is in the source: its Lemma 1 (compactness) is the first half, and its Theorem 2 (families for which the averages change by factors close to 1 have the constant (p/(p−1))^{1/p}) is the second half in a geometric form. Maximal functions of symmetric semigroups with constants that depend on the exponent only: E. M. Stein, *Topics in harmonic analysis related to the Littlewood–Paley theory* (1970), Chapter III. Dimension-free estimates for maximal functions: Stein, Bull. Amer. Math. Soc. 9 (1983), 71–73 (bibliographic data checked, text not accessible to me). The decay of μ̂ for isotropic bodies: Bourgain, Amer. J. Math. 108 (1986), 1467–1476. The identity behind the reversed Doob inequality is classical.
 4. The numerical remark 4 in §7 of the file names ε = 0.05 and 0.15; the program in `code_A/` uses ε = 0.1. Irrelevant for the proof.
 
 ## 6. Novelty

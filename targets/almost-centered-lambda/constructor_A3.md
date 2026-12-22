@@ -160,3 +160,12 @@ $(\frac p{p-1})^{1/p}\|f\|_p$, and it differs from the averages of $f$ over bodi
 (A) and (B) contradict each other. For $p<4$ apply the result for $p=4$ to $f^{p/4}$.
 ```
 In "Still open" *delete* "dimension-free bounds for fixed $\lambda<1$ and large $p$ for cubes and other bodies whose cone measure has flat caps (for balls and cross-polytopes see (viii))".
+
+## Errata after the audit (22 December 2026, 05:02 PT; the text above is unchanged, md5 7cc8df6bdaf0d8855328c33da5640236)
+
+No mathematical correction. Additions and credits:
+
+1. *Range.* Propositions A and B and Theorem 2 hold for $p\ge3$, and Theorem 1 with $\lambda^{2\max(p,3)}$. The condition $p\ge3$ is needed only on the right side of (4.4), and (T5) holds for all $q\ge2$: by the Burkholder--Davis--Gundy inequality for the martingale $u_{T-s}(X_s)$ and Jensen's inequality (`blind_reconstruction_A3.md`, (T6)). The sheet has this form.
+2. *(T6) is elementary:* $\sqrt\sigma\,|\nabla P_\sigma\varphi|\le C_q(P_\sigma|\varphi|^q)^{1/q}$ for $1<q\le2$, by Hölder's inequality for the Gaussian measure (same file, (T2)).
+3. *Credits.* The alternative "a gain at one scale, or averages that change little from scale to scale" is in the source for fixed $n$ (Lemma 1 and Theorem 2 there). Stein's maximal theorem: *Topics in harmonic analysis related to the Littlewood–Paley theory* (1970), Chapter III.
+4. *§11:* the item on the sheet is (xiv); (xi) was taken. *§7.4:* the program in `code_A/` uses $\epsilon=0.1$.

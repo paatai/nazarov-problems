@@ -48,6 +48,14 @@ On the group (Z/2)^r, functions with Walsh spectrum in F form a linear code. The
 
 The adaptive-set core is the same as in Section 4. No new idea yet.
 
-## 7. Plan
+## 7. Outcome (05:01 PT)
 
-Literature search (small ball and Mahler measure for random spectra; Hilbert cubes in random subsets of the cube). Then decide between: (a) a proof of a sharp partial statement (exact cube threshold and the matching lower bound for G(ε); sparse functions; the equivalence of Section 4); (b) an obstruction report with the smallest missing lemma (decorrelation of log-moduli for independent random spectra).
+OBSTRUCTION, written up in `NOTE.md`. Neither a proof nor a refutation of the lemma. New since the first version of this sketch:
+
+- **Reduction (NOTE, Proposition 7).** Item (6b) of the sheet works with λ₄ replaced by a truncation level T, provided the peak (|f|² − T)_+ has small Fourier content at frequencies with fewer than κr nonzero coordinates. For this method this low-degree content is the only missing input. The missing lemma (LD_ε) is stated in NOTE, Section 3, with evidence: zero for cube functions, exponentially small for the flat function.
+- Rigorous lower bound G(ε) ≥ ½ log 2 · (log₂(1/ε) − 1) via faces (second moment).
+- Equivalence of the qualitative lemma with the cube analogue of N233.
+- The finite-group analogue is false.
+- Criticality of the Gaussian law in the one-coordinate recursion.
+
+No `constructor_A.md`, blind files or `MAIN_READY.txt`: no main theorem is claimed. The literature search (arXiv, web) found no uniform small-ball or Mahler bound for spans of random sets of characters. The closest result is Nazarov–Nishry–Sodin 2013 (Rademacher series, a Λ(4) system).

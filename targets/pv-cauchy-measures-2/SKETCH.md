@@ -16,5 +16,7 @@ Notation: nu complex, mu=|nu|, nu=f mu, Theta(x,r)=mu(B(x,r))/r, C_r nu(x) = tru
 4. *Rectifiability at points of positive finite density*: same L^2 bound, then Menger curvature and the theorem of Leger. With the earlier theorem on points of zero density, every complex solution is a sum of atoms and of a measure g H^1 on countably many rectifiable curves.
 5. *Which sets carry solutions?* s = exp( (1/2) int_E dw/(z-w) ) changes sign across E. So 2 sinh( (1/2) int_E dw/(z-w) ) is the Cauchy transform of a solution carried by E. On the line it is positive and explicit for every E of positive length. So the sets of uniqueness are exactly the purely unrectifiable sets.
 
-## State
-All steps thought through once; the full text goes to constructor_A.md.
+## State (04:58 PT)
+All steps written out in constructor_A.md and re-read line by line as a referee. Changes against the plan above: the statements cover all points at which C_r nu is bounded up to o(Theta) (tame points), and the criterion with the square (Cnu)^2 was added.
+Numerical checks (code_A): positivity of the symmetrized kernel on 4 million random triples; the explicit solutions for four intervals on the line and on a curve (error 4e-7).
+What is still open in N054: all weights g for a given rectifiable set E, and the sets that carry positive solutions.
