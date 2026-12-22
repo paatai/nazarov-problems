@@ -149,6 +149,40 @@ For 3/2 ≤ λ ≤ 16 this is checked in exact rational arithmetic on cells of l
 
 *Small d.* Theorem B gives exactly the values of k_A for d ≤ 11; for larger d it is sometimes one larger. The one-phase rule is not the best possible of its kind: (13,6), (16,7) and (20,8) have certificates with type-dependent phases (Section 2), while k_A(13) = 7, k_A(16) = 8 and k_A(20) = 9.
 
+## 7. Limits of the method: Theorem C
+
+In one step of the constructor's scheme every type t may be activated with its own probability εp_t (Lemma 6 of `constructor_A.md`). In the time s of its Section 8 this gives, for the types with a_t ≥ 1 (activating vertices without uncoloured neighbours changes neither S, h nor B),
+
+(7.1)  z′ = Ez − h(z)·Σ_t w_t e_t/a_t, w_t = p_t a_t z_t / Σ_r p_r a_r z_r ≥ 0, Σ_t w_t = 1.
+
+Condition (H) of Proposition 7 is the case where w is concentrated on one type in each phase; the one-phase rule of Theorem A is the case p ≡ 1 (w_t = a_t z_t/S). In every case S(z(s)) = d·e^{−2s}, because S(Ez) = −2S(z) + h(z) and Σ_t w_t S(e_t)/a_t = 1.
+
+**Theorem C.** Let (d,k) be a pair of the table below. Let w_t(s) ≥ 0 be measurable with Σ_t w_t(s) = 1, and let z solve (7.1) with z(0) = e_{(d,k)}. If h(z(r)) ≥ 0 for 0 ≤ r ≤ s, then s < s₁(d,k) and B(z(s)) ≥ c(d,k)·S(z(s)) > 0. In particular (H) fails for (d,k) for every list of phases, also when several types are activated in the same step with any type-dependent probabilities; and the one-phase condition of Theorem A fails.
+
+| (d,k) | (5,3) | (7,4) | (8,4) | (9,4) | (10,5) | (11,5) | (12,5) | (13,5) | (14,5) |
+|---|---|---|---|---|---|---|---|---|---|
+| s₁ | 0.247 | 0.733 | 0.398 | 0.274 | 0.918 | 0.555 | 0.419 | 0.336 | 0.279 |
+| c | 2.280 | 1.617 | 3.468 | 4.886 | 1.001 | 3.301 | 4.995 | 6.481 | 7.851 |
+
+| (d,k) | (14,6) | (15,6) | (16,6) | (17,6) | (18,6) | (19,6) | (19,7) |
+|---|---|---|---|---|---|---|---|
+| s₁ | 0.765 | 0.580 | 0.476 | 0.404 | @S18 | @S19 | 0.648 |
+| c | 1.313 | 3.474 | 5.281 | 6.909 | @C18 | @C19 | 2.084 |
+
+*Proof.* Let G(τ) = h^T e^{Eτ} and L(τ) = B^T e^{Eτ} (row vectors with components G_t, L_t), K(τ) = max_t max(−G_t(τ)/a_t, 0) and Λ(τ) = max_t max(L_t(τ)/a_t, 0). Write η(r) = h(z(r)) and suppose η ≥ 0 on [0,s]. By the variation of constants formula
+
+  η(s) = G_{(d,k)}(s) − ∫_0^s η(r) Σ_t w_t(r) G_t(s−r)/a_t dr ≤ G_{(d,k)}(s) + ∫_0^s η(r) K(s−r) dr.
+
+Let φ be the continuous solution of the linear Volterra equation φ = G_{(d,k)} + K∗φ. For ψ = (η − φ)^+ this gives ψ ≤ K∗ψ on [0,s], since K ≥ 0. Iterating, ψ ≤ K^{∗n}∗ψ → 0, so ψ = 0 and η ≤ φ on [0,s]. If φ(s₁) < 0, then η ≥ 0 is impossible on [0,s₁]; so s < s₁. In the same way
+
+  B(z(s)) = L_{(d,k)}(s) − ∫_0^s η(r) Σ_t w_t(r) L_t(s−r)/a_t dr ≥ L_{(d,k)}(s) − ∫_0^s φ^+(r) Λ(s−r) dr =: b(s).
+
+`limits.py` proves φ < 0 at s₁ and b(s) ≥ c·S(s) on [0,s₁]. G_t and L_t are polynomials in x = e^{−τ} with rational coefficients (E lowers a and is diagonal otherwise), computed exactly; on intervals of length 1/1000 (1/2000 for (5,3)) their suprema are bounded by Bernstein coefficients in exact arithmetic, and the Volterra equation and the integral for b by sums of these suprema, rounded outwards. A floating-point test with random controls (`t5_notes/control_test.py`) found no violation of η ≤ φ or B ≥ b. ∎
+
+**Consequence: the exact range of the method.** By the certificates for (4,3), (6,4), (9,5), (13,6), by Theorem C, and by Theorem 2 (no k-colourings at all for d ≥ 6, 10, 15, 20 and k = 3, 4, 5, 6), the largest d for which (H) holds for (d,k) is exactly 4, 6, 9, 13 for k = 3, 4, 5, 6. So Proposition 7, with any number of phases and any type-dependent activation, gives FIID k-colourings of T_d exactly for d ≤ 4, 6, 9, 13 (k = 3, 4, 5, 6). It cannot decide χ_IID(T_5), χ_IID(T_7), χ_IID(T_10) or χ_IID(T_14).
+
+What Theorem C does not cover: activation or colour choices that depend on the neighbours of the activated vertex, or colours that are not used symmetrically.
+
 ## 6. Files and limits
 
 `code_extension_B/`: `check_phases.py` (Section 2), `closed_bound.py` (4.3), `closed_bound_large_k.py` (4.4 (c)), `table.py` (Section 5), `cross_check.py` (exact checks of the reformulation 4.1 against g − xg′ computed as a polynomial, of (∗) at the points j/400 for 3 ≤ k ≤ 40, and of Lemma 4.1 on grids), with outputs `*.out`. Theorem B is new in this file and has been checked only by its author; it should be read by a second person before use. Theorem B depends on Theorem A of `blind_reconstruction_A.md`, which has not been audited by anyone else yet (the audit of Theorem 1 concerns `constructor_A.md`).

@@ -8,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,81 +25,129 @@
 \maketitle
 
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
-\textbf{Source:} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), no.~3, 445--453; arXiv:math/0604185, DOI 10.1007/s00222-006-0020-3 \cite{KNV}. Location: \S1, remark immediately after the Theorem and estimate (1.2), p.~2 of arXiv v1.\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $G(M)>1$ for $M>32/3$ (explicit, exact rate);
-$G(M)\to\infty$ on $\mathbb T^2$, without a rate (two independent routes: a corrected 2026 theorem on inviscid gradient growth, and the preprint solution of N169, whose proof was checked twice by this project) --- see the section \emph{Our progress} below.
+\textbf{Source:} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), no.~3, 445--453; arXiv:math/0604185, DOI 10.1007/s00222-006-0020-3 \cite{KNV}. Location: \S1, remark immediately after the Theorem and estimate (1), p.~2 of arXiv v1.\\
+\textbf{Literature status:} PARTIALLY SOLVED: the double exponential in (1) is not sharp. One has $G(M)\le Ce^{CM}$ on $\R^2$ (Miao--Xue \cite[Theorem~1.1]{MX}, 2012) and on $\T^2$ (from Dabkowski--Kiselev--Silvestre--Vicol \cite[Section~3]{DKSV}, 2014, where it is not stated); see Section~\ref{sec:prev}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $G(M)\ge c\,(M/\log M)^{1/2}$ for all large $M$, on $\T^2$ and on $\R^2$. With the known upper bound, $c\,(M/\log M)^{1/2}\le G(M)\le Ce^{CM}$; so $G$ grows at least like a power of $M$. Open: the true growth of $G$, in particular whether $G$ is bounded by a power of $M$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
 \begin{quote}
 \textbf{Theorem.} The quasi-geostrophic equation with periodic smooth initial data $\theta_0(x)$ has a unique global smooth solution. Moreover, the following estimate holds:
-\begin{equation}\tag{1.2}
+\begin{equation}\tag{1}
 \|\nabla\theta\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\exp\{C\|\theta_0\|_\infty\}.
 \end{equation}
-At this moment we do not know how sharp the upper bound (1.2) is. On the other hand, any a-priori bound for $\|\nabla\theta\|_\infty$ is sufficient for the proof of well-posedness.
+At this moment we do not know how sharp the upper bound (1) is. On the other hand, any a-priori bound for $\|\nabla\theta\|_\infty$ is sufficient for the proof of well-posedness.
 \end{quote}
 \hfill --- \cite[\S1, p.~2]{KNV}
 
 \subsection*{Precise restatement}
 Consider the critical dissipative SQG equation $\theta_t+u\cdot\nabla\theta+(-\Delta)^{1/2}\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, with smooth periodic data $\theta_0$ (on $\T^2$; the same question makes sense on $\R^2$). Under the scaling $\theta(x,t)\mapsto\theta(\lambda x,\lambda t)$ both $\|\theta_0\|_\infty$ and the ratio $\sup_{t\ge0}\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty$ are invariant. Let
 \[
-G(M)=\sup\Bigl\{\sup_{t\ge0}\frac{\|\nabla\theta(t)\|_\infty}{\|\nabla\theta_0\|_\infty}:\ \|\theta_0\|_\infty\le M\Bigr\}.
+G(M)=\sup\Bigl\{\sup_{t\ge0}\frac{\|\nabla\theta(t)\|_\infty}{\|\nabla\theta_0\|_\infty}:\ \|\theta_0\|_\infty\le M\Bigr\},
 \]
+the supremum being over all non-constant smooth periodic data (we write $G_\T$) or, on the plane, over all non-zero Schwartz data ($G_\R$).
 \begin{question*}
 What is the true growth of $G(M)$ as $M\to\infty$? In particular, is the bound $G(M)\le C\exp\exp(CM)$ of \cite{KNV} sharp, or can it be improved (e.g.\ to a single exponential or a polynomial in $M$), and what lower bounds hold?
 \end{question*}
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{The source} \cite{KNV}: $G(M)\le C\exp\exp(CM)$ on $\T^2$. The double exponential comes from the preserved modulus of continuity $\omega(\xi)=\xi-\xi^{3/2}$ for $\xi\le\delta$, $\omega'(\xi)=\gamma/(\xi(4+\log(\xi/\delta)))$ for $\xi>\delta$, which grows like $\gamma\log\log\xi$. No lower-bound example is given.
-\item \emph{The double exponential is not sharp on $\R^2$.} H.~Choi \cite{Ch} (Main Theorem~2: critical SQG on $\R^2$, Schwartz data): for every $\gamma>1$,
+\item \emph{The source} \cite{KNV}: $G_\T(M)\le C\exp\exp(CM)$. The double exponential comes from the preserved modulus of continuity $\omega(\xi)=\xi-\xi^{3/2}$ for $\xi\le\delta$, $\omega'(\xi)=\gamma/(\xi(4+\log(\xi/\delta)))$ for $\xi>\delta$, which grows like $\gamma\log\log\xi$. No lower-bound example is given.
+\item \emph{A single exponential.} Miao and Xue \cite[Theorem~1.1]{MX}: for data in $H^m(\R^2)$, $m>2$,
 \[
-\|\nabla\theta\|_{L^\infty_{t,x}}\le C_\gamma\|\nabla\theta_0\|_{L^\infty}\exp\bigl(C_\gamma\|\theta_0\|_{L^\infty}^{\gamma}\bigr),
+\sup_{t\ge0}\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\{C\|\theta_0\|_\infty\}.
 \]
-i.e.\ $G(M)\le\exp(C_\gamma M^\gamma)$. Choi remarks: ``Since there is no control for constants as $\beta^{-1}\to0$, we do not know how to improve it to $C\exp(C\|\theta_0\|_{L^\infty})$.'' The periodic case of his argument is not written out.
-\item \emph{Lower bounds.} None beyond the trivial $G(M)\ge1$ was found; the $H^1$ norm-inflation results of Guo--Luo \cite{GL} are not lower bounds for $G(M)$.
-\item \emph{What remains.} The true order of growth of $G(M)$; any nontrivial lower bound; the single-exponential bound $\exp(CM)$ (removing $\gamma>1$); and the periodic version of Choi's improvement.
-\item \emph{Most recent confirmation of openness.} Choi's remark above; his paper has two citing works, neither of which touches the bound (openness check of 2026-12-06).
+Their equation contains a parameter $\alpha\in(0,2)$; the critical SQG equation is the case $\alpha=1$, as their Remark~1.1 points out. So $G_\R(M)\le Ce^{CM}$, and the double exponential is not sharp. On $\T^2$ the same bound follows from the moduli of continuity in \cite[Section~3]{DKSV} (take $m(r)=c/r$ there; the bound is not stated), or from the plane, since $G_\T(M)\le G_\R(2M)$ by step~(vi) below. Later Choi \cite[Main Theorem~2]{Ch} obtained $\exp(C_\gamma M^\gamma)$ for every $\gamma>1$ on $\R^2$ by another method.
+\item \emph{Growth for the inviscid equation} $\theta_t+u\cdot\nabla\theta=0$. Kiselev and Nazarov \cite{KN}: arbitrarily large finite growth of high Sobolev norms. He and Kiselev \cite{HK}: solutions that blow up or satisfy $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$. Drivas, Elgindi and Jeong \cite{DEJ}: for some smooth data near a shear flow the solution blows up or satisfies $\|\nabla\theta(t)\|_{L^1}\ge ct$ for all $t$.
+\item \emph{Lower bounds for the critical equation.} We found no lower bound for $G$ in the literature. But $G(M)\to\infty$ on both domains, without a rate, follows from published estimates: from the proof of the $H^1$ norm inflation theorem of Guo and Luo \cite{GL} (their (3.28) with $q=\infty$ and (4.12), for $\beta=1$), and also, by a limiting argument, from the ill-posedness of the inviscid equation in $W^{1,\infty}$ (\cite[Remark~4.3]{JK}, sketched there). Neither paper states it.
+\item \emph{Open in the literature:} a lower bound with a rate (given below); the true order of growth of $G$.
 \end{itemize}
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial
 
-\begin{quote}
-Let $G(M)=\sup\{\sup_t\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty:\|\theta_0\|_\infty\le M\}$ for the critical SQG equation.
+\begin{theorem*}
+There are absolute constants $c,M_0>0$ such that
+\[
+G_\T(M)\ge c\Bigl(\frac M{\log M}\Bigr)^{1/2}\qquad\text{and}\qquad G_\R(M)\ge c\Bigl(\frac M{\log M}\Bigr)^{1/2}\qquad(M\ge M_0).
+\]
+\end{theorem*}
+\noindent With the known upper bound, $c\,(M/\log M)^{1/2}\le G(M)\le Ce^{CM}$ for $M\ge M_0$ on both domains. The lower bound is new as far as we can tell.
 
-\textbf{First nontrivial lower bound.} For $\theta_0=\frac M2(f(x_1)-f(x_2))$ with $f(x)=\sin x+\frac14\cos2x$ (so $\|\theta_0\|_\infty=M$), the right derivative of
-$\log\|\nabla\theta(t)\|_\infty$ at $t=0$ equals $\frac M8-\frac43$ exactly. Hence $G(M)>1$ for $M>\frac{32}3$, on $\mathbb T^2$ and (with an adapted cut-off) on
-$\mathbb R^2$. As far as we can tell, no lower bound $G>1$ was known.
+\emph{Mechanism and credit.} The mechanism is that of Drivas, Elgindi and Jeong for the inviscid equation (\cite[Theorem~3.10]{DEJ}; the authors replaced the proof in the correction appended to version~3 on the arXiv, which is unrefereed, Theorems A.8 and A.9 there): a datum close to a stable shear flow that vanishes on two vertical slits, points that are fixed by symmetry, the total winding around such a point computed from the stream function, and a segment that is crossed alternately by the images of a slit and of a region where the datum is large. They trace the mechanism to Nadirashvili \cite{Na} for the Euler equations. Two quadratic functionals near a shear flow are also used in \cite{KN}. The proof below does not depend on these papers. New as far as we can tell are the treatment of the critical dissipation (steps (ii) and (v)), the identity (c) without boundary terms, the count in (iv), and the transfer to the plane (vi).
 
-\textbf{Small data.} If $\frac12\operatorname{osc}\theta_0\le0.060839$, then $t\mapsto\|\nabla\theta(t)\|_\infty$ is non-increasing, so $G(M)=1$ for $M\le0.060839$
-(known in substance; the constant can be improved to $0.112$).
+\emph{Proof.} Let $\Lambda=(-\Delta)^{1/2}$ and $\T=\R/2\pi\Z$; $c,C>0$ are absolute constants that may change from line to line.
 
-\textbf{Unbounded growth on the torus (two independent routes).} $G_{\mathbb T}(M)\to\infty$ as $M\to\infty$, without a rate: the rescaling $\theta(x,t)=M\Theta(x,Mt)$ turns
-the critical equation into SQG with viscosity $1/M$, and gradient growth of inviscid solutions passes to the limit. In the first route the inviscid input is the theorem
-of Drivas--Elgindi--Jeong on unbounded gradient growth; its published proof relied on statements that its authors' corrected version (arXiv v3,
-December 2026, unrefereed, with the final topological step sketched) declares false, and the conclusion used here is re-proved there. So this route is
-conditional on that correction. A Type-I blow-up of the inviscid equation would give polynomial growth of $G$.
+(i) \emph{Small viscosity.} Let $\kappa=1/M$ and $\Theta(x,s)=\kappa\,\theta(x,\kappa s)$. Then
+\begin{equation}\tag{a}
+\Theta_s+u\cdot\nabla\Theta+\kappa\Lambda\Theta=0,\qquad u=\nabla^\perp\psi,\quad\psi=\Lambda^{-1}\Theta,
+\end{equation}
+and the growth ratio is unchanged. So we look for $\Theta_0$ with $|\Theta_0|\le1$ and $\|\nabla\Theta_0\|_\infty\le C$ whose solution reaches a gradient of size $cT$ up to the time $T$, where $\kappa=c_2/(T^2\log T)$.
 
-\emph{Second route.} By Silvestre \cite[Theorem~1.1]{Sil26} (preprint, proof checked twice by this project, see N169) there is a smooth inviscid
-solution $\Theta^0$ on $\mathbb T^2$ with maximal time $T_*<\infty$ and $\int_0^{T_*}\|\nabla\Theta^0\|_\infty dt=\infty$; by scaling, $\|\Theta^0(0)\|_\infty=1$. Given $K$, let
-$t_K<T_*$ satisfy $\|\nabla\Theta^0(t_K)\|_\infty\ge2K\|\nabla\Theta^0(0)\|_\infty$. On $[0,t_K]$ the solution with the same datum and viscosity $1/M$ is $O_K(1/M)$-close
-to $\Theta^0$ in $C^1$ ($H^3$ energy estimate for the difference). So $G_{\mathbb T}(M)\ge K$ for $M\ge M_K$. No rate follows, as the growth before $T_*$ is unknown.
+(ii) \emph{Datum and stability.} Let $0<\rho\le\frac1{20}$ and $\Theta_0(x)=\cos x_2\,(1-q(x_1))$, where $q$ is smooth, even and $\pi$-periodic, $0\le q\le1$, $q=1$ on $[0,\rho/2]$, $q=0$ on $[\rho,\pi/2]$. So $\Theta_0=0$ on two thin vertical slits around $x_1=0$ and $x_1=\pi$. The symmetries
+\[
+f(-x)=f(x),\qquad f(x_1+\pi,x_2)=f(x),\qquad f(x_1,\pi-x_2)=-f(x)
+\]
+are preserved by (a), because $u\cdot\nabla\Theta$ is the Poisson bracket of $\psi$ and $\Theta$. A function with these symmetries has mean zero, and its part in the Fourier modes with $|k|=1$ is a multiple of $\cos x_2$. Write $\Theta=A(s)\cos x_2+\Theta^\perp$, where $\Theta^\perp$ contains the modes with $|k|\ge2$. The functional $E=\|\Theta\|_2^2-\langle\Theta,\Lambda^{-1}\Theta\rangle$ satisfies
+\[
+\tfrac12\|\Theta^\perp\|_2^2\le E\le\|\Theta^\perp\|_2^2,\qquad E'=-2\kappa\langle\Theta,(\Lambda-1)\Theta\rangle\le0,
+\]
+so $\|\Theta^\perp(s)\|_2^2\le2\|\cos x_2-\Theta_0\|_2^2\le8\pi\rho$ for all $s\ge0$. Moreover $\frac{d}{ds}\langle\Theta,\Lambda^{-1}\Theta\rangle=-2\kappa\|\Theta\|_2^2\ge-4\pi^2\kappa$; this gives $A(s)\ge0.89$ for $\kappa s\le\frac1{20}$. Finally $\|\Lambda^{-1}\Theta^\perp\|_\infty\le C\|\Theta^\perp\|_4\le C\rho^{1/4}$ by interpolation with $\|\Theta^\perp\|_\infty\le2$. Hence, if $\rho$ is small,
+\begin{equation}\tag{b}
+\psi(0,s)\ge0.8\qquad\text{for }0\le s\le1/(20\kappa).
+\end{equation}
 
-\noindent\emph{Still open:} the true growth of $G(M)$. Neither route gives a rate or covers $\mathbb R^2$; there the second one would apply to the data of two manuscripts named on the sheet of N169, which are not checked.
-\end{quote}
+(iii) \emph{Winding.} By the third symmetry $\psi=0$ on the lines $x_2=\pm\frac\pi2$. So the flow $\Phi_s$ of $u$ maps the strip $S=\{|x_2|\le\frac\pi2\}\subset\T^2$ onto itself. As $u$ is odd, and $\pi$-periodic in $x_1$, the points $0$, $(\frac\pi2,0)$ and $(\frac{3\pi}2,0)$ are fixed. Let $z=x_1+ix_2$ and $\alpha=\arg\sin(z/2)$; this is defined modulo $\pi$ on $S\setminus\{0\}$. Let $\Delta\alpha(x)$ be the change of $\alpha$ along the trajectory $\Phi_s(x)$, $0\le s\le T$. Let $\kappa T\le\frac1{20}$. The function $g=\log|2\sin(z/2)|$ is harmonic on $S\setminus\{0\}$, $g(x)-\log|x|$ is smooth at $0$, and $\nabla\alpha=\nabla^\perp g$. As $\Phi_s$ preserves the measure and $\psi=0$ on $\partial S$,
+\begin{equation}\tag{c}
+-\int_S\Delta\alpha\,dx=-\int_0^T\!\!\int_S\nabla\psi\cdot\nabla g\,dx\,ds=2\pi\int_0^T\psi(0,s)\,ds\ge1.6\,\pi T .
+\end{equation}
+Let $N_1=[\rho,\pi-\rho]\times[-\frac\pi2+\rho,\frac\pi2-\rho]$ and $N_2=N_1+(\pi,0)$. The set $S\setminus(N_1\cup N_2)$ and its images under $\Phi_s$ have measure at most $8\pi\rho$. By H\"older's inequality with the exponents $4,\frac32,12$, applied to $|u|\,|\nabla g|$, this set contributes at most $C\rho^{1/12}T$ to (c). Fix $\rho$ so small that (b) holds and this is at most $0.6\,\pi T$. Then one of $N_1,N_2$, called $N$ from now on, contains a point with $\Delta\alpha\le-T/(2\pi)$. At the centre of $N$, which is a fixed point, $\Delta\alpha=0$.
 
+(iv) \emph{Crossings.} Let $L=\{x_1=0,\ 0<|x_2|\le\frac\pi2\}$. Since $\operatorname{Re}\sin(z/2)=\sin\frac{x_1}2\cosh\frac{x_2}2$, we have $\alpha\equiv\frac\pi2$ modulo $\pi$ exactly on $L$, and $N\cap L=\emptyset$. Pass to the covering of $S\setminus\{0\}$ on which $\alpha$ is a single-valued function; the flow lifts to it. For $m\in\Z$ let $N^{(m)}$ be the lift of $N$ on which $|\alpha-\pi m|<\frac\pi2$. Its image under the lifted flow at time $T$ is connected and contains a point with $\alpha=\pi m$ and a point with $\alpha\le\pi m+\frac\pi2-\frac T{2\pi}$. So it meets the lift $\{\alpha=\frac\pi2\}$ of $L$ if $1\le m\le J:=\lfloor T/(2\pi^2)\rfloor$. This gives $J$ different points $z_1,\dots,z_J\in L\cap\Phi_T(N)$. Let $m<m'$ and let $z_m,z_{m'}$ lie on the same half of $L$ ($x_2>0$ or $x_2<0$). The function $\alpha$ composed with the inverse of the lifted flow is continuous along $\{\alpha=\frac\pi2\}$; it is less than $\pi m+\frac\pi2$ at $z_m$ and greater than $\pi m+\frac\pi2$ at $z_{m'}$. Where it equals $\pi m+\frac\pi2$ the point comes from $L$. So between $z_m$ and $z_{m'}$ there is a point of $\Phi_T(L)$.
+
+(v) \emph{Conclusion on the torus.} Put $2v=\sin\rho$; then $\Theta_0\ge2v$ on $N$ and $\Theta_0=0$ on $L$. Let $\kappa=c_2/(T^2\log T)$; then $\kappa T\le\frac1{20}$ for large $T$. If $\|\nabla\Theta(s)\|_\infty>T$ for some $s\le T$, there is nothing to prove. Otherwise let $\Theta_\delta$ be a mollification of $\Theta$ at the scale $\delta=T^{-10}$. Then $\|\Lambda\Theta_\delta\|_\infty\le CT\log(1/\delta)$, and the commutator of the mollification with $u\cdot\nabla$ is at most $CT^2\delta^{1/2}$, by Morrey's inequality and $\|\nabla u\|_4\le C\|\nabla\Theta\|_4\le CT$. Integration along the trajectories gives
+\[
+|\Theta(\Phi_T(x),T)-\Theta_0(x)|\le C(\kappa T^2\log T+T^{-2})\le\tfrac v2\qquad\text{for all }x,
+\]
+if $c_2$ is small and $T$ is large. So $\Theta(\cdot,T)\ge\frac{3v}2$ at the points $z_m$, and between two of them on the same half of $L$ there is a point with $\Theta(\cdot,T)\le\frac v2$. One half of $L$, a segment of length $\frac\pi2$, contains at least $J/2$ of the points; hence $\|\nabla\Theta(T)\|_\infty\ge cT$. In both cases the gradient has grown at least by the factor $cT$. In the original variables the datum is $M\Theta_0$, where $M=1/\kappa=c_2^{-1}T^2\log T$ and the function $\Theta_0$ does not depend on $M$; and $T\ge c\,(M/\log M)^{1/2}$. Every large $M$ is of this form.
+
+(vi) \emph{The plane.} We show: if $\theta$ is a periodic solution whose datum has mean zero and $\|\theta_0\|_\infty\le M$, then $\sup_t\|\nabla\theta(t)\|_\infty\le G_\R(M)\|\nabla\theta_0\|_\infty$. (So $G_\T(M)\le G_\R(2M)$; subtract the mean.) Fix a bounded time interval; $C'$ may depend on it and on $\theta_0$. For $\sigma\in[0,1]$ let $\theta^\sigma$ be the periodic solution with the datum $\sigma\theta_0$; it is Lipschitz in $\sigma$ with values in every $H^n(\T^2)$, and $\theta^0=0$. Let $\chi_R(x)=\eta(\log|x|/\log R)$ with a smooth function $\eta$, $\eta=1$ on $(-\infty,1]$, $\eta=0$ on $[2,\infty)$, $0\le\eta\le1$; then $\|\nabla\chi_R\|_2^2\le C/\log R$. Consider $a(x,t)=\theta^{\chi_R(x)}(x,t)$ on $\R^2$. It is a sum of terms $b_k(x,t)e^{ik\cdot x}$, $k\in\Z^2\setminus\{0\}$, with $\|\nabla b_k\|_2\le C'(1+|k|)^{-4}\|\nabla\chi_R\|_2$. The symbols $m(\xi)=|\xi|$ and $m(\xi)=i\xi^\perp/|\xi|$ satisfy $|m(\xi+k)-m(k)|\le2|\xi|$ for $|k|\ge1$. So, by Plancherel's formula, $a$ solves the equation on $\R^2$ up to an error of norm at most $C'\|\nabla\chi_R\|_2$ in $L^2(\R^2)$. The energy estimate gives the same bound for the $L^2$ distance of $a$ to the solution $\theta_R$ on $\R^2$ with the datum $\chi_R\theta_0\in C_c^\infty(\R^2)$. Let $R\to\infty$. On the disc $|x|<10$, which contains a period cell, $a=\theta$, and $\theta_R(\cdot,t)$ has the Lipschitz constant $G_\R(M)(\|\nabla\theta_0\|_\infty+M\|\nabla\chi_R\|_\infty)$. Hence $\theta(\cdot,t)$ has the Lipschitz constant $G_\R(M)\|\nabla\theta_0\|_\infty$. \qed
+
+\emph{Remarks.} (1) The exponent $\frac12$ is what linear winding gives: at time $T$ the filaments have width of order $1/T$ and are dissipated at the rate $\kappa T$, so $\kappa T^2$ has to be small. We do not suggest that this is the true growth of $G$.
+
+(2) There is a second, independent proof (complete text in the audit records), with the datum $M\,m(x_1)\sin x_1\sin x_2$, where $m$ vanishes on the lines $x_1=\pm\frac\pi2$ and equals $1$ away from them. The flow of $\sin x_1\sin x_2$, also considered in \cite{DEJ}, rotates around the centre of the cell $(0,\pi)^2$ with an angular velocity that depends monotonically on the streamline, and winds up the slit through the centre.
+
+\subsection*{Earlier results}
+\emph{An explicit datum with an exact rate.} For $\theta_0=\frac M2(f(x_1)-f(x_2))$ with $f(x)=\sin x+\frac14\cos2x$ (so $\|\theta_0\|_\infty=M$), the right derivative of $\log\|\nabla\theta(t)\|_\infty$ at $t=0$ equals $\frac M8-\frac43$ exactly. Hence $G(M)>1$ for every $M>\frac{32}3$, on $\T^2$ and (with a cut-off) on $\R^2$.
+
+\emph{Small data.} If $\frac12\operatorname{osc}\theta_0\le0.112$, then $t\mapsto\|\nabla\theta(t)\|_\infty$ is non-increasing; so $G(M)=1$ for $M\le0.112$. (Known in substance: Constantin and Vicol \cite{CV}.)
+
+\emph{Unboundedness on the torus from the inviscid equation.} As long as the inviscid solution is smooth, the solutions of (a) with small $\kappa$ converge to it in $C^1$. So $G_\T(M)\to\infty$, without a rate, follows from the growth theorem of \cite{DEJ} (corrected version), and also from the finite-time singularity of Silvestre \cite[Theorem~1.1]{Sil26} (preprint; proof checked twice by this project, see N169). Both are contained in the theorem above.
+
+\subsection*{What remains open}
+The true growth of $G(M)$ as $M\to\infty$, between $c\,(M/\log M)^{1/2}$ and $Ce^{CM}$. In particular: is $G$ bounded by a power of $M$? Can the exponent $\frac12$ be improved? Also open is the threshold $\inf\{M:G(M)>1\}\in[0.112,\frac{32}3]$.
+
+\medskip
+\noindent Audit records: \texttt{targets/sqg-gradient-growth-2/AUDIT.md} (the theorem);\\
+\texttt{targets/sqg-gradient-growth/AUDIT.md} (earlier results).\\
+Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in the critical surface quasi-geostrophic equation} (\texttt{paper/sqg-gradient-growth/main.pdf}, version~1.1, 15~pp.; paper final, passed two independent paper audits; version~1.1 only adds the consequence of N169). Three questions listed there as open (a lower bound with a rate, unboundedness on the plane, the upper bound $e^{CM}$) are answered above.
+
+\medskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
-
-\noindent Audit record: \texttt{targets/sqg-gradient-growth/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in the critical surface quasi-geostrophic equation} (\texttt{paper/sqg-gradient-growth/main.pdf}, version~1.1, 15~pp.; paper final, passed two independent paper audits; version~1.1 only adds the second route).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{KNV} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), 445--453; arXiv:math/0604185.
 \bibitem{Ch} H.~Choi, \emph{Global well-posedness of slightly supercritical SQG equations and gradient estimate}, Nonlinearity \textbf{36} (2023), 2166--2192; arXiv:2112.06416.
-\bibitem{GL} D.~Guo, X.~Luo, \emph{Norm inflation for the critical SQG equation}, Int.\ Math.\ Res.\ Not.\ IMRN (2026); arXiv:2512.08816.
+\bibitem{CV} P.~Constantin, V.~Vicol, \emph{Nonlinear maximum principles for dissipative linear nonlocal operators and applications}, Geom.\ Funct.\ Anal.\ \textbf{22} (2012), 1289--1321; arXiv:1110.0179.
+\bibitem{DKSV} M.~Dabkowski, A.~Kiselev, L.~Silvestre, V.~Vicol, \emph{Global well-posedness of slightly supercritical active scalar equations}, Anal.\ PDE \textbf{7} (2014), 43--72; arXiv:1203.6302.
+\bibitem{DEJ} T.~D.~Drivas, T.~M.~Elgindi, I.-J.~Jeong, \emph{Twisting in Hamiltonian flows and perfect fluids}, Invent.\ Math.\ \textbf{238} (2024), 331--370; arXiv:2305.09582 (version~3, 2~December 2026, with an appendix ``Correction'').
+\bibitem{GL} D.~Guo, X.~Luo, \emph{Norm inflation for the critical SQG equation}, Int.\ Math.\ Res.\ Not.\ IMRN (2026), no.~11, rnag108; arXiv:2512.08816.
+\bibitem{HK} S.~He, A.~Kiselev, \emph{Small-scale creation for solutions of the SQG equation}, Duke Math.\ J.\ \textbf{170} (2021), 1027--1041; arXiv:1903.07485.
+\bibitem{JK} I.-J.~Jeong, J.~Kim, \emph{Strong ill-posedness for SQG in critical Sobolev spaces}, Anal.\ PDE \textbf{17} (2024), 133--170.
+\bibitem{KN} A.~Kiselev, F.~Nazarov, \emph{A simple energy pump for the surface quasi-geostrophic equation}, in: Nonlinear Partial Differential Equations, Abel Symp.\ \textbf{7}, Springer, 2012, 175--179; arXiv:1106.4591.
+\bibitem{MX} C.~Miao, L.~Xue, \emph{Global well-posedness for a modified critical dissipative quasi-geostrophic equation}, J.\ Differential Equations \textbf{252} (2012), 792--818; arXiv:0901.1368.
 \bibitem{Sil26} L.~Silvestre, \emph{Formation of singularities for the surface quasi-geostrophic equation}, preliminary version, December 2026, \url{https://math.uchicago.edu/~luis/sqg.pdf}; also Hexagon preprint 2612.02082v1 (14 Dec 2026). Unrefereed; automated assistance disclosed by the author.
+\bibitem{Na} N.~S.~Nadirashvili, \emph{Wandering solutions of Euler's D-2 equation}, Funct.\ Anal.\ Appl.\ \textbf{25} (1991), 220--221.
 \end{thebibliography}
 \end{document}

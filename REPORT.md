@@ -8,10 +8,10 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 63 (citations in the README).
-- **Solved in this repository:** 74 (60 answered positively or constructively, 14 disproved).
-- **Partially solved in this repository:** 80 (the question itself remains open).
-- **Open, with no verified result of this project:** 20 (5 still open in the literature, 8 partially solved by others, 7 of unclear status).
-- **Papers:** 118 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Solved in this repository:** 76 (62 answered positively or constructively, 14 disproved).
+- **Partially solved in this repository:** 79 (the question itself remains open).
+- **Open, with no verified result of this project:** 19 (5 still open in the literature, 7 partially solved by others, 7 of unclear status).
+- **Papers:** 121 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -20,10 +20,10 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 63 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 74 | answered by this project (60 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 80 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 76 | answered by this project (62 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 79 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 5 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status PARTIALLY SOLVED | 8 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 7 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 7 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
@@ -43,8 +43,8 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N017 | partial | Two-weight L² bounds for singular integrals: characterization by A₂ and tests for all elliptic kernels on the line and for doubling measures (conditional on a preprint of 2026) | partial, only for p = 2. Conditional on Theorem 3.1 of the unrefereed preprint of Li, Shen, Volberg and Wick (arXiv:2612.32079, December 2026), whose proof was checked twice here: (a) for every smooth kernel on ℝⁿ with \|k(x,y)\| ≥ c\|x−y\|^(−n), for example the … | — |
 | N018 | disproved | Bumping only one weight in two-weight inequalities | the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N019 | solved | Bumping general measures: the A_2 condition with a power 1+ε of a logarithm of the averages gives L²(μ) → L²(ν) bounds for all Calderón–Zygmund operators; a variant contains the Orlicz bumps | solved in the form of the precise restatement, by a short combination of published results; the source fixes no notion of bump. Write ⟨σ⟩_Q = σ(Q)/\|Q\|. For arbitrary locally finite measures μ, ν on R^n every operator T_μ: L²(μ) → L²(ν) that comes from a … | — |
-| N020 | solved | Separated bump theorem: two one-sided Orlicz bump conditions imply the two-weight bound for every Calderón–Zygmund operator, for all Young functions Φ with ∫^∞ dt/Φ(t) < ∞ | solved: the one-sided (separated) bump conjecture is true for every convex increasing Φ with ∫^∞ dt/Φ(t) < ∞, in every dimension; no doubling condition and no other regularity of Φ is needed. The theorem belongs to Y. Zhou (arXiv:2610.35949v2, unrefereed … | — |
-| N021 | solved | The ε-condition in the one-sided bump theorem of Nazarov, Reznikov and Volberg can be removed: convexity of Φ and ∫^∞ dt/Φ(t) < ∞ suffice | solved: the restriction ∫^∞ ε(t) dt/t < ∞ in Theorem 3.1 of Nazarov, Reznikov and Volberg can be removed. Theorem 3.1 remains true if this condition is deleted and all other hypotheses are kept; the auxiliary functions Φ₀ and ε and the regularity of Φ can be … | — |
+| N020 | solved | Separated bump theorem: two one-sided Orlicz bump conditions imply the two-weight bound for every Calderón–Zygmund operator, for all Young functions Φ with ∫^∞ dt/Φ(t) < ∞ | solved: the one-sided (separated) bump conjecture is true for every convex increasing Φ with ∫^∞ dt/Φ(t) < ∞, in every dimension; no doubling condition and no other regularity of Φ is needed. The theorem belongs to Y. Zhou (arXiv:2610.35949v2, unrefereed … | [Separated bump conditions for Calderón–Zygmund operators](paper/separated-bumps/main.pdf) (in preparation) |
+| N021 | solved | The ε-condition in the one-sided bump theorem of Nazarov, Reznikov and Volberg can be removed: convexity of Φ and ∫^∞ dt/Φ(t) < ∞ suffice | solved: the restriction ∫^∞ ε(t) dt/t < ∞ in Theorem 3.1 of Nazarov, Reznikov and Volberg can be removed. Theorem 3.1 remains true if this condition is deleted and all other hypotheses are kept; the auxiliary functions Φ₀ and ε and the regularity of Φ can be … | [Separated bump conditions for Calderón–Zygmund operators](paper/separated-bumps/main.pdf) (in preparation) |
 | N022 | solved | Nonexistence of the Bellman function (27) for one-sided bumps | answer NO: the function B(u, v, L, A) with the properties (27) of the source, whose existence would prove the one-sided bump conjecture (N020), does not exist, even in the weakest (locally concave, integrated) reading of (27), for any δ, P, c > 0 and δ₁ < 2c, … | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) |
 | N023 | solved | Centered maximal function: the lower bound ‖Mf‖_p ≥ (1+ε)‖f‖_p (Lerner's inequality) holds in ℝⁿ, n ≥ 3, for all 1 < p < n/(n−2), and for balls for no larger p | solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally … | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf); [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) |
 | N024 | solved | Sharpness of (p/(p−1))^{1/p} for the uncentered maximal function | answer: YES, the constant in the lower bound ‖Mf‖_p ≥ (p/(p−1))^{1/p} ‖f‖_p for the uncentered maximal function M is the best possible, on the line and, in every dimension n, for parallelepipeds with sides parallel to n fixed vectors; paper final | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) |
@@ -70,7 +70,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N061 | solved | Coarse equidistribution of the argument for entire functions of small order | answer YES: let κ*(ρ) be the supremum of all κ such that for every entire function f of order ρ there are arbitrarily large r for which, for every sector S with vertex 0 and opening α, the values of f lie in S on at least the fraction κα/(2π) of the disc \|z\| … | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) |
 | N062 | solved | Bergman functions with f(0) = 0: every sector with vertex 0 carries a fixed part of ∫\|f\|dA, without univalence; the Ortel–Smith conjecture on extremal dilatations | solved: yes, for every sector. For every ε in (0, π) there is δ(ε) > 0 such that ∫_{f⁻¹(Σ_ε)} \|f\| dA ≥ δ(ε) ∫_𝔻 \|f\| dA for every holomorphic f in the unit disc 𝔻 with f(0) = 0, where Σ_ε = {\|arg w\| < ε}; univalence is not needed. More generally, for p > 0 and … | [The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors](paper/bergman-angular-mass/main.pdf) |
 | N063 | solved | Matching and transport to the GEF zeros and to the Ginibre process with tails exp(−cR⁴) | solved: yes in all three parts. There are a translation-invariant matching between the lattice √π Z² and the zeros of the Gaussian entire function, and a transportation of the measure m/π to the zeros, with tails C exp(−cR⁴), and the same holds for the … | [Zeros of the Gaussian entire function as a weakly correlated perturbation of the lattice](paper/gef-zeros-weakly-correlated-lattice/main.pdf) |
-| N064 | partial | Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−R^(3/2+o(1))) | partial: the exponent is settled, P(ℓ_z > R) = exp(−R^(3/2+o(1))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. More precisely, Λ(R) = −log P(ℓ_z > R) satisfies c R^(3/2)/log R ≤ Λ(R) ≤ 26 R^(3/2) (log … | [Tails of the length of the gradient curve to the sink for the Gaussian entire function potential](paper/gradient-curve-tail/main.pdf) |
+| N064 | solved | Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−Θ(R^(3/2) (log R)^(1/4))) | solved: the order of decay is exp(−Θ(R^(3/2) (log R)^(1/4))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. With φ(R) = R^(3/2) (log(R+1))^(1/4) there are absolute constants C, c > 0 such that c exp(−Cφ(R)) ≤ … | [Tails of the length of the gradient curve to the sink for the Gaussian entire function potential](paper/gradient-curve-tail/main.pdf) |
 | N065 | disproved | Mean number of neighbouring basins (is it 8/3?) | answer: NO, the mean number of basins that are neighbours of a given basin is less than 8/3; the value 8/3 is the exact mean number of gradient curves from saddle points to the zero in the basin, counted with multiplicity. Open: the exact mean number of … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
 | N066 | partial | Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail is at most C exp(−cN) | partial: exp(−½N² log N − 4N²) ≤ P(N_z ≥ N) ≤ C exp(−cN) for N ≥ 100, with absolute constants C, c > 0. The upper bound is new (December 2026; two independent proofs; before: C exp(−c √N (log N)^(3/2))): the gradient curves from the N boundary saddles to the … | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) |
 | N067 | partial | Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exp(−m^(1+o(1))) | partial: (a) the expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 (paper final). (b) The exponent of the … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
@@ -90,7 +90,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N084 | partial | The positivity set of harmonic functions and eigenfunctions in dimension n ≥ 3 - the sharp bound (log)^(1−n), for real-analytic metrics | partial: part (a) is answered, and part (b) for real-analytic metrics. (a) For a harmonic function u in a ball of R^n, n ≥ 3, with u(0) = 0 and doubling exponent β the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. … | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) |
 | N087 | partial | Exponential concentration of the number of nodal domains of random spherical harmonics | partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (the power 15 reduced to 3 + γ; first step ε⁹/log²); the optimal exponent remains open; paper final | [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) |
 | N089 | partial | Nodal components of spherical harmonics - more than n²/4, Leydold's nonsingular conjecture fails | partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that … | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) |
-| N092 | partial | Nodal components on a perturbed sphere — for an open cone of small potentials a positive proportion of eigenfunctions violates the random-wave count; for random combinations the count holds | partial: reading (ii) (individual eigenfunctions) has a negative answer for an open cone of small smooth potentials; perturbations of the metric are open, and the version “at least some portion of them” of 2020 is not decided. Theorem: let d₁ < d₂ < d₃ and … | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) (in preparation) |
+| N092 | partial | Nodal components on a perturbed sphere — for an open cone of small potentials a positive proportion of eigenfunctions violates the random-wave count; for random combinations the count holds | partial: reading (ii) (individual eigenfunctions) has a negative answer for an open cone of small smooth potentials; perturbations of the metric are open, and the version “at least some portion of them” of 2020 is not decided. Theorem: let d₁ < d₂ < d₃ and … | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) |
 | N094 | partial | Variance of the number of nodal components — asymptotic formula for Kostlan's ensemble and on every real projective manifold; lower bound of volume order for the trigonometric ensembles, sharp up to logarithms for the cube cutoff; power-saving upper bound for band-limited ensembles | partial: for Kostlan's ensemble on S^m, lim n^{−m/2} Var N(f_n) = 2\|S^m\| σ²_BF(m) for every m ≥ 2, where σ²_BF(m) > 0 is the Bargmann–Fock constant of Beliaev–McAuley–Muirhead and McAuley, so Var N ≍ L^m (the natural guess) with an asymptotic formula; the … | — |
 | N095 | partial | Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold | partial: exponential concentration at the natural speed for the main examples in dimension two; in dimension m >= 3 the lower tail is at the natural speed and the upper tail at speed R^2; for fields with C^2 paths and a power-law spectral density both tails … | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf); [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf); [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) |
 | N096 | partial | Variance of the number of nodal domains of random spherical harmonics | partial: Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 (via the concentration bound of N087; earlier n^{7/2}, both improving n^{4−2/15}). Also a conditional remark on the lower half of the conjecture (verified): let P_n be the Legendre polynomial and D_n(s) = … | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) |
@@ -140,6 +140,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N152 | solved | Respectable matrix functions have empty interior in L^p | answer NO: call a matrix function in L^p respectable if the norm of its Hankel operator is equal to its distance to H^p, and weird otherwise; then the weird functions are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2 (a Möbius-concentrated copy of a … | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) |
 | N155 | solved | Structure of the extremal entire function in Bernstein's problem for \|x\|^p | answer YES, with a corrected right-hand side: Conjecture 7.1 holds for every p > 0 that is not an even integer if the equation of the boundary curve is read as L sin v(x) sinh u(x) = sgn(x)\|x\|^p. For p = 1, the approximation of \|x\|, this is the printed … | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) |
 | N156 | partial | The Bernstein constant μ(p) as a function of p - no algebraic expression in Gamma, zeta, sine and power functions on any interval of exponents | partial: no closed form is found, and nothing is proved about a single value such as μ(1). Proved: (1) μ(p) = 1/2 − (p/4) log(e/(2p)) + O(p² log²(1/p)) as p → 0. (2) R(p) = π μ(p)/(Γ(p)\|sin(πp/2)\|) extends to a positive real-analytic function on (0, ∞), also … | — |
+| N157 | solved | Radial L^p multipliers on ℝ^d are characterized by testing on dilates of one Schwartz function, for all d ≥ 2 and 1 < p < 2d/(d+1); for an annulus: iff the kernel is in L^p | solved: yes to both questions, for every d ≥ 2 and every 1 < p < 2d/(d + 1). For every bounded radial m on ℝ^d and every fixed Schwartz function η ≠ 0 the norm of T_m on L^p is comparable to sup_t t^{d/p}‖T_m[η(t·)]‖_p; for m supported in an annulus it is … | — |
 | N161 | partial | Sparse spectra excluded for functions supported on sets of finite measure | partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open. Verified: no indicator function of a set of finite positive measure has its spectrum in Lambda + [-W, W] when … | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) |
 | N162 | partial | Polynomial Lebesgue constants for τ-Leja sequences of the disc and of uniformly perfect subsets of circles; exp(C√n log n) for uniformly perfect plane sets; a separated Key Lemma fails in the plane | partial: let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, … | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) |
 | N163 | solved | Schwartz-convergent Fourier interpolation for supercritical pairs | verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 … | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) |
@@ -161,7 +162,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N189 | partial | Convolutions of two Cantor measures of total dimension above 1: a computable contraction ratio for which absolute continuity is proved, for example with the middle-thirds Cantor measure | partial: a computable pair. There is an algorithm that computes a real number a* between 0.4608 and 0.4832 outside the exceptional set E of Shmerkin's theorem (Geom. Funct. Anal. 24 (2014)). So for every λ ≠ 0 the convolution of μ_{a*} with the λ-dilate of … | — |
 | N190 | partial | Null sums C_a + λC_b for infinitely many non-integer Pisot pairs | partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If … | — |
 | N191 | partial | Positive packing measure of C_a + C_b for almost every pair | partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, … | [Packing measure of sums of Cantor sets: almost every pair, and the critical line](paper/packing-cantor-sums/main.pdf) |
-| N193 | partial | Factor-of-i.i.d. colourings of regular trees: exactly 3 colours for degree 4 (so the free group F₂ has a measurable 3-colouring), exactly 4 for degree 6, and k colours for all degrees ≤ 1 + k ln k | partial: exact values for d = 4 and d = 6, and an explicit upper bound for all d. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift … | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) (in preparation) |
+| N193 | partial | Factor-of-i.i.d. colourings of regular trees: exactly 3 colours for degree 4 (so the free group F₂ has a measurable 3-colouring), exactly 4 for degree 6, and k colours for all degrees ≤ 1 + k ln k | partial: exact values for d = 4 and d = 6, and an explicit upper bound for all d. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift … | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) |
 | N194 | disproved | Invariant random colourings of Cayley graphs - on the free group every pair 3 ≤ χ ≤ χ_inv occurs | answer NO, in a strong form: on the free group F₂ the pairs (chromatic number, least number of colours of an invariant random proper colouring) of the finite symmetric generating sets are exactly (2, 2) and all (k, K) with 3 ≤ k ≤ K. So the gap is unbounded, … | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) |
 | N196 | solved | A Cayley graph of an infinite group Γ has a factor-of-iid perfect matching if and only if Γ is not ℤ ⋉ (finite group of odd order) | solved: for an infinite finitely generated group Γ and every finite symmetric generating set S, the Cayley graph Cay(Γ,S) has an FIID perfect matching (a perfect matching that is an equivariant function of i.i.d. labels) if and only if Γ is not of the form ℤ … | — |
 | N204 | solved | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) | answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,\|∇f\|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2); paper final | [Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2](paper/beckner-cube/main.pdf) |
@@ -190,10 +191,10 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-5 problems are still open in the literature as of December 2026 and have no verified result here; 8 are partially solved by others; 7 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+5 problems are still open in the literature as of December 2026 and have no verified result here; 7 are partially solved by others; 7 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N027, N088, N091, N164, N183
-- **Partially solved:** N026, N093, N157, N159, N160, N197, N203, N219
+- **Partially solved:** N026, N093, N159, N160, N197, N203, N219
 - **Unclear:** N028, N038, N058, N101, N122, N150, N153
 
 ## 4. What failed, or remains open after an attack
@@ -208,9 +209,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/` — N118: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
 - `targets/cantor-convolution-integers/`
-- `targets/cantor-sums-2/`
-- `targets/cantor-sums-measure/` — N190: Null sums C_a + λC_b for infinitely many non-integer Pisot pairs
 - `targets/cantor-sums-pisot-2/`
+- `targets/centroid-circumcentre/`
 - `targets/coefficient-problem-u/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
@@ -218,20 +218,22 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/endotactic-planar/`
 - `targets/hadamard-log-power/`
 - `targets/halasz-gap-inequality/`
+- `targets/hciz-stable-nonvanishing/` — N125: Zeros of exponential sums in discs of radius δl
 - `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
 - `targets/jacobi-higher-order-criterion/`
 - `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra
 - `targets/landis-split-potentials/`
-- `targets/leja-complex-3/`
+- `targets/leja-complex-3/` — N162: Polynomial Lebesgue constants for τ-Leja sequences of the disc and of uniformly perfect subsets of circles; exp(C√n log n) for uniformly perfect plane sets; a separated Key Lemma fails in the plane
 - `targets/leja-smooth-curves/`
 - `targets/lipschitz-cone-nodal-count/`
 - `targets/mps-critical-length/`
 - `targets/nodal-domain-bounded/`
 - `targets/nodal-domain-tail/`
 - `targets/nodal-large-components/`
+- `targets/nodal-small-components-clt/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
+- `targets/packing-cantor-sums-2/`
 - `targets/poincare-cube-lp-2/`
-- `targets/radial-multipliers-decoupling/`
 - `targets/reflectionless-higher-codimension/`
 - `targets/reflectionless-square-function/`
 - `targets/riesz-null-forms-integer/`
@@ -240,11 +242,10 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/scalar-to-convex-body/`
 - `targets/skeleton-configurations/`
 - `targets/skeleton-sphere-pendant/`
+- `targets/skeleton-sphere-three/`
 - `targets/sparse-information-loss/`
 - `targets/sqg-dissipative-blowup/`
-- `targets/sqg-gradient-growth-2/`
 - `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
-- `targets/tiling-square-classes/`
 - `targets/u-large-bessel/` — N139: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Duality characterisation of large subspaces (Banach-space version); N142: Is largeness determined by finite subsystems?
 - `targets/uncentered-balls-order-p/`
 - `targets/weak-type-multipliers/`
@@ -252,7 +253,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-118 final papers (each passed two independent paper audits), 2515 pages in total.
+121 final papers (each passed two independent paper audits), 2551 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -268,7 +269,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) | N022 | 13 | final |
 | [The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense](paper/bellman-equation-viscosity/main.pdf) | N012 | 17 | final |
 | [The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors](paper/bergman-angular-mass/main.pdf) | N062 | 11 | final |
-| [The Marshall–Smith inequality for Bergman functions without univalence](paper/bergman-angular-mass-sectors/main.pdf) | — | 8 | in preparation |
+| [The Marshall–Smith inequality for Bergman functions without univalence](paper/bergman-angular-mass-sectors/main.pdf) | — | 8 | final |
 | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) | N185 | 14 | final |
 | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) | N155 | 18 | final |
 | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) | N148 | 15 | final |
@@ -276,8 +277,10 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | — | 14 | final |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 15 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
+| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 13 | in preparation |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
+| [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | — | 16 | in preparation |
 | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) | N187 | 29 | final |
 | [On a question of Kiselev, Nazarov and Shterenberg: continuity in H^r, 0<r<1/2, for the critical fractal Burgers equation](paper/burgers-continuity/main.pdf) | N171 | 14 | final |
 | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) | N118 | 20 | final |
@@ -302,8 +305,9 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
 | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 21 | in preparation |
 | [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) | — | 21 | in preparation |
-| [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) | N193 | 12 | in preparation |
+| [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) | N193 | 13 | final |
 | [The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent](paper/five-conditions/main.pdf) | N005 | 15 | final |
+| [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf) | — | 15 | in preparation |
 | [A continuous family of pairwise affinely non-equivalent planar bodies homothetic to their convex bodies of flotation](paper/flotation-continuum/main.pdf) | N124 | 12 | final |
 | [Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in C3 and C2 limits as the density tends to one half](paper/flotation-homothety/main.pdf) | N123 | 46 | final |
 | [The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution](paper/flotation-homothety-symmetric/main.pdf) | N123 | 16 | final |
@@ -334,7 +338,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) | N237 | 19 | final |
 | [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) | N087 | 19 | final |
 | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf) | N095 | 15 | final |
-| [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) | N092 | 18 | in preparation |
+| [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) | N092 | 18 | final |
 | [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) | N095 | 23 | final |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
 | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | N096 | 12 | final |
@@ -351,19 +355,20 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Fixed points of the projection body operator in ℝ^3: finitely many atoms, bodies of revolution and a scalar equation](paper/projection-body-fixed-points/main.pdf) | N108 | 41 | final |
 | [Logarithmic sign asymmetry of spherical harmonics at the wavelength scale](paper/quasisymmetry-scale/main.pdf) | N083 | 28 | final |
 | [An improved exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-exponent/main.pdf) | N080 | 48 | final |
-| [The sharp exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-fourier-exponent-two/main.pdf) | — | 13 | final |
+| [The sharp exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-fourier-exponent-two/main.pdf) | — | 10 | final |
 | [On Nazarov's question about polynomials with random sparse spectrum](paper/random-sparse-zygmund/main.pdf) | N233 | 26 | final |
 | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) | N055 | 25 | final |
 | [Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres](paper/reflectionless-products/main.pdf) | N060 | 154 | final |
 | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) | N152 | 16 | final |
 | [A supermartingale proof of the reverse Jensen inequality for the conditional gauge](paper/reverse-jensen-gauge/main.pdf) | N174 | 13 | final |
 | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) | N047 | 16 | final |
-| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | N037, N041, N045, N050, N056 | 21 | in preparation |
+| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | N037, N041, N045, N050, N056 | 22 | in preparation |
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 24 | final |
+| [Separated bump conditions for Calderón–Zygmund operators](paper/separated-bumps/main.pdf) | N020, N021 | 13 | in preparation |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 33 | final |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |
 | [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) | N181 | 20 | in preparation |

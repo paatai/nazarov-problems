@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+
+Output of mahler_min.py (seed 1, 22 December 2026, 6.7 minutes on one core of a loaded machine):
+control: full cube {0,1}^k, expected min about -(k/2) log 2
+  k=4: min E log|f| = -1.376   -(k/2)log2 = -1.386   lam4>=1.550
+  k=6: min E log|f| = -2.007   -(k/2)log2 = -2.079   lam4>=1.989
+  k=8: min E log|f| = -2.444   -(k/2)log2 = -2.773   lam4>=2.653
+random F in {0,1}^r, |F| = 2^(r/2)
+  r=8 |F|=16: min E log|f| = [-0.287, -0.695]  lam4>=[1.23, 1.262]  min Hamming dist (last) 1
+  r=10 |F|=32: min E log|f| = [-0.678, -0.284]  lam4>=[1.268, 1.279]  min Hamming dist (last) 1
+  r=12 |F|=64: min E log|f| = [-0.288, -0.293]  lam4>=[1.308, 1.319]  min Hamming dist (last) 1
+  r=14 |F|=128: min E log|f| = [-0.29, -0.295]  lam4>=[1.486, 1.49]  min Hamming dist (last) 1
+  r=16 |F|=256: min E log|f| = [-0.287, -0.291]  lam4>=[1.901, 1.903]  min Hamming dist (last) 1
+Reading: the minimizers found are a pair at Hamming distance 1 (value about -0.29; exact minimum of E log|a+bz|,
+|a|^2+|b|^2 = 1, is -(1/2) log 2 = -0.347) or a 2-dimensional subcube (about -0.69); nothing deeper. The optimizer
+underestimates the depth for the full cube at k = 8, so the values are upper bounds for the minimum. The lam4 column is a
+crude sampled lower bound.

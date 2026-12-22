@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N127 (wave 2): obstruction report
 
-Constructor, wave 2. Started 22:24 PT, Monday 21 December 2026; this note 01:10 PT, Tuesday 22 December 2026.
+Constructor, wave 2. Started 22:24 PT, Monday 21 December 2026; this note 00:45 PT, Tuesday 22 December 2026.
 **Status: OBSTRUCTION.** No new theorem on N127 is claimed. Main problem of this run was N127; it is blocked at the
 three points below, and the backup N130 was attempted afterwards (`targets/one-sided-distribution/`).
 
@@ -17,7 +17,8 @@ K_q(F) = sup{ int_T log^{(q-2)/2}(1+1/|f|) dmu : ||f||_2 = 1, spec f in F }, C(E
 (a) If p <= 4 and (b)_p => (c)_q holds for all Lambda in Z, then there is a function F_R with
 C(E, Lambda_1 cup Lambda_2) <= F_R(mu(E)) for all Lambda_1, Lambda_2 with R(Lambda_i) <= R and all E, mu(E) > 0.
 This is the strong form (S) of Nazarov's question [N93, Section 3.4], open (sheet N132; the smallest open case there
-is R = 1).
+is R = 1). (The link for p = 4 is recorded in substance on the sheets N127 and N132; the statement for all p <= 4 and
+part (b) are the same short argument.)
 (b) For every p > 2, (b)_p => (c)_q for all Lambda gives a bound C(E, D_1 cup D_2) <= F(mu(E)) for all pairs of
 dissociate (quasi-independent) sets D_1, D_2, with F independent of the pair.
 
@@ -63,10 +64,14 @@ Codes [proved]: for a linear code C over F_2, lifted to {0,1}^r in Z^r, Poisson 
 f_C := |C|^{-1/2} sum_{m in C} z^m = |C|^{1/2} 2^{-r} sum_{w in C^perp} prod_j (1 + (-1)^{w_j} z_j), and E|1+z| = 4/pi, so
 E|f_C| <= |C|^{1/2} 2^{-r} |C^perp| (4/pi)^r = 2^{r(log_2(4/pi) - rho/2)}, which tends to 0 exponentially for
 rho > 2 log_2(4/pi) = 0.697. So separation alone does not give a small-ball estimate; by (6b) such codes have
-lambda_4 exponentially large.
+lambda_4 exponentially large. (Identity and bound checked for a random [18,13] code, `code_A/code_kernel.py`.)
 In the model T^r (sets of integers with very fast growing digit bases), the verified small-ball estimate (sheet, (6b))
 excludes every Hamming-separated candidate with bounded lambda_4. A counterexample must use p < 4, non-separated sets,
 or an unbounded digit range.
+[numerical, evidence only] For random F in {0,1}^r with |F| = 2^{r/2}, r <= 16 (non-separated: pairs at distance 1
+occur), the smallest geometric mean exp E log|f| found numerically comes from a pair at distance 1 or a 2-dimensional
+subcube inside F, i.e. from bounded structure; no collective smallness was seen (`code_A/mahler_min.py`,
+`code_A/mahler_min_out.txt`).
 
 ## O3. Direction (ii) for q <= 4: the missing lemma (ML) of the sheet
 

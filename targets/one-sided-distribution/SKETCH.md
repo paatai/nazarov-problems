@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # N130 (wave 2): one-sided uncertainty in distribution — sketch of the attempts
 
-Backup problem of this run; the main problem N127 was declared blocked at 23:10 PT, Monday 21 December 2026
-(`targets/lambda-p-log-integrability-2/SKETCH.md` and `NOTE.md`). This file 00:45 PT, Tuesday 22 December 2026.
+Backup problem of this run; the main problem N127 was declared blocked at about 23:30 PT, Monday 21 December 2026
+(`targets/lambda-p-log-integrability-2/SKETCH.md` and `NOTE.md`). This file 00:30 PT, Tuesday 22 December 2026.
 
 Setting: f in L^2(R), f not 0. On R_- = (-infinity, 0) only: |f| has distribution majorant C e^{-eps t^p}, |f^| has
 distribution majorant C e^{-eps t^q}, 1/p + 1/q < 1 (order-level question (c); it is implied by (b), which is implied

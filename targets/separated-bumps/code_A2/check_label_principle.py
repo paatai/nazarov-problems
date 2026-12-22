@@ -191,7 +191,7 @@ def check(t, u, Phi, p, st):
 if __name__ == '__main__':
     ntr = int(sys.argv[1]) if len(sys.argv) > 1 else 40
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 1
-    for p in (1.5, 2.0, 3.0):
+    for p in ((float(sys.argv[3]),) if len(sys.argv) > 3 else (1.5, 2.0, 3.0)):
         e = 1 / (p - 1)
         funcs = {
             'loglog': phi_loglog(1.0) if p == 2 else None,

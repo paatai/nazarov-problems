@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Object:** `constructor_A.md`, md5 b2d8467c4b6ea5c035b554d7821a1a6d (checked before and after reading). Not opened: every `blind_*` file, `audit_hostile_A.md`, `code_audit_A/`.
 **Time:** started 21 December 2026, 22:47 PT. **Code:** `code_audit_B/` (own code, ball arithmetic rounded to midpoints, one process at low priority).
 
-STATUS: INTERIM SAVE 3 (00:25 PT, 22 December). All sections are present; the final reading is still to come.
+STATUS: INTERIM SAVE 4 (00:45 PT, 22 December). All sections are present; the final reading is still to come.
 
 ## 0. Verdicts
 
@@ -160,6 +160,8 @@ The mean frequency grows like j² and the factor like a power of j, exactly as t
 
 (256 and 96 nodes; the last entries are values on the grid, harmonics beyond the grid are not corrected.) The factors for δ = 0.08 are 0.060, 0.016, 0.0095, 0.0049, 0.0021 for L and 0.059, 0.017, 0.0088, 0.0048, 0.0018 for U: both loops improve at the same time, faster and faster. Above the corrections the departing branches agree with the unperturbed unstable curves to a relative error 2·10⁻⁹⁷, although they are changed by a relative amount of 10⁻¹⁶ to 10⁻¹⁹ inside.
 
+*The same test in the parameter range of the proof itself:* δ = 0.015, ζ₀ = 1.14·10⁻¹¹ ≈ δ⁶, windows 10 units apart, 900 bits, 512 nodes at stage 1. Here e₀ = 2.4·10⁻¹³⁹ < δ⁶⁶ = 4·10⁻¹²¹, as Lemma 8 with p = 7 requires. L: 2.4·10⁻¹³⁹ → 9.7·10⁻¹⁵⁰ → 3.2·10⁻¹⁶⁰; U: 5.3·10⁻¹⁴⁴ → 2.1·10⁻¹⁵⁴ → 6.7·10⁻¹⁶⁵. The first factor is 4.0·10⁻¹¹ = 4.1ζ_b, as (9) predicts, and the quadratic terms are invisible, as (11) predicts. The zero mode is 10⁻¹⁶⁹ after stage 1.
+
 ---
 
 ## 4. Task (d): Lemmas 9–11
@@ -176,7 +178,7 @@ The mean frequency grows like j² and the factor like a power of j, exactly as t
 * (3.6) follows from 𝒴₋(ζ) = −𝒴₊(−ζ): m₋^{-1}(y) = −m₊^{-1}(−y), so w⁰₋(y) = K₋(y − m₋^{-1}(y)) = −K₊(−y − m₊^{-1}(−y)) = −w⁰₊(−y). My series give 0 difference to 90 digits.
 * The two computations in 9.3 are correct: at u = 0 both sides are arriving branches (U from the right, L from the left), at u = π/2 both are departing branches.
 * *Shorter argument, independent of (3.6).* f ∈ C^∞ by (9.1), so F_f is a C^∞ diffeomorphism and P is a hyperbolic fixed point with multipliers λ^{±1} (the corrections are flat at P). Near u = 0 (mod π) the graph of R consists of orbits that converge to P in the future, so it lies in the local stable manifold of P. Near u = π/2 it consists of orbits that converge to (π/2,1) in the past, so it lies in the local unstable manifold. Both are C^∞ curves, and they are graphs over the u-axis. So R is C^∞. I recommend to add this remark, because it shows that the smoothness at the fixed points cannot fail once f is C^∞ and both loops are closed.
-* At the joints the slopes are R'(0) = λ^{-1} − 1 > 0 and R'(π/2) = λ − 1 < 0.
+* Slopes, computed twice (from w⁰₊ and from the eigenvectors of DF_f(P) = [[1+4δ², −1], [−4δ², 1]]): R'(0) = λ^{-1} − 1 > 0 and R'(π/2) = λ − 1 < 0. The two computations agree.
 
 ---
 
@@ -189,7 +191,7 @@ The mean frequency grows like j² and the factor like a power of j, exactly as t
 5. *Multipliers at the common Poncelet square.* The chord map T of ℓ has two transversal invariant curves ∂K, ∂Rot K through a 4-cycle; along ∂K the multiplier of T⁴ is λ^{-1}·λ·λ^{-1}·λ = 1, and the same along ∂Rot K. So DT⁴ must be the identity, which forces ℓ'(kπ/2) = 0. I checked that this holds: ℓ'(π/2) = R'(0) + R'(π/2) + f'(0) = (λ^{-1} − 1) + (λ − 1) − 4δ² = 0. This was the most promising way to a contradiction, and it is satisfied exactly.
 6. *Barker–Larman's uniqueness for all lines at distance in (1−ε, 1), Yaskin–Zhang's theorem for two discs, and their Corollary 3.5 for origin-symmetric bodies.* No conflict: we control one centred disc only; the corollary needs D and −D to be different discs neither of which contains the other.
 7. *Does the method prove too much?* For discs sec(πp/q)B with q odd a counterexample of this simple type cannot exist (N must be even). The chord map (v,S) ↦ (…, ℓ(v) − S) reverses orientation. For N = 4 the symmetry R(u+π) = R(u) replaces it by the orientation-preserving map F_f with S ↦ S + f(u). For odd N the N-th iterate of the chord map reverses orientation and exchanges the two sides of ∂K, and there is no such reduction. For odd kinetic functions K the stage is impossible by (5). So the argument does not prove a false statement in the neighbouring cases that I know.
-8. *Direct construction of the body* (`body_check.py`): R is computed from the orbits of F_f with the corrections of four stages on both sides, δ = 0.08, and the chords of {(1+iR(u))e^{iu}} are found by intersecting tangent lines with the curve, without using Theorem 2. For five random v and for eight v inside the corrections (each stage, each side) |ℓ_K(v+π/2) − ℓ_K(v)| ≤ 7·10⁻⁸¹ (working precision and stopping rule), while R(v) − R(v+π/2) is up to 0.15. The only remaining defect is where the last window is glued to the stable curve (10⁻³⁰ at v = 4.2·10⁻⁵). Its size is the deviation |r| = |rY'|/|Y'| at the last window, which by the table in Section 3 falls in five stages from 1.0·10⁻²¹ to 2.8·10⁻²⁸ for L and from 7.2·10⁻²⁵ to 1.7·10⁻³¹ for U. Hence no obstruction shows up down to this size, far below the splitting that one starts with.
+8. *Direct construction of the body* (`body_check.py`): R is computed from the orbits of F_f with the corrections of four stages on both sides, δ = 0.08, and the chords of {(1+iR(u))e^{iu}} are found by intersecting tangent lines with the curve, without using Theorem 2. For five random v and for eight v inside the corrections (each stage, each side) |ℓ_K(v+π/2) − ℓ_K(v)| ≤ 8·10⁻⁸¹ (working precision and stopping rule), while R(v) − R(v+π/2) is up to 0.15. The only remaining defect is where the last window is glued to the stable curve (10⁻³⁰ at v = 4.2·10⁻⁵). Its size is the deviation |r| = |rY'|/|Y'| at the last window, which by the table in Section 3 falls in five stages from 1.0·10⁻²¹ to 2.8·10⁻²⁸ for L and from 7.2·10⁻²⁵ to 1.7·10⁻³¹ for U. Hence no obstruction shows up down to this size, far below the splitting that one starts with.
 9. *The splitting scale.* The certified near-counterexample of the sheet with c₂ = 0.08 has R − 1 of size about 0.11, so its natural splitting scale is e^{−π²/0.23} ≈ 10⁻¹⁹; its defect 2.4·10⁻⁹⁰ is far below this. This also speaks for exact solutions near it.
 10. *Aubry–Mather theory.* F_f is an exact twist map of the cylinder, and the graphs of R and R* are two essential invariant curves with the same rational rotation number. All orbits on such curves are action-minimising (for the sign of the action adapted to the twist), so every common periodic point must be minimising. Here the common points are exactly the copies of the hyperbolic fixed point P, which is the minimising one; the elliptic point (π/4, 1) lies between the curves. No conflict.
 

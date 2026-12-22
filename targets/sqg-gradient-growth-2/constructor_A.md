@@ -298,3 +298,16 @@ that the gradient is still at least $\frac12cN^a$; hence $M=e^{CN}$ gives the cl
 \bibitem{DKSV} M.~Dabkowski, A.~Kiselev, L.~Silvestre, V.~Vicol, \emph{Global well-posedness of slightly supercritical active scalar equations}, Anal.\ PDE \textbf{7} (2014), 43--72.
 \bibitem{JK} I.-J.~Jeong, J.~Kim, \emph{Strong ill-posedness for SQG in critical Sobolev spaces}, Anal.\ PDE \textbf{17} (2024), 133--170.
 ```
+
+---
+
+## Errata after the audit (22 December 2026, 00:49 PT)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) confirm Theorems A and B. The text above is unchanged; the following corrections apply.
+
+1. **Theorem B is superseded.** The blind reader proved Theorem B⁺: G_𝕋(M), G_ℝ(M) ≥ c(M/log M)^{1/2} for M ≥ M₀ (`blind_reconstruction_A.md`, Sections 1, 3, 4). It contains Theorem B for every exponent a. It has passed its own hostile audit (`audit_hostile_B.md`) and its own blind reconstruction (`blind_reconstruction_B.md`, with a different proof). The sheet N165 uses Theorem B⁺; the sheet text in Section 10 above is not used. Proposition 3′ remains as a quantitative statement on the inviscid equation: growth of the gradient by a power of N within the short time C/K.
+2. **Credit (Section 6, "Known before").** That G(M) → ∞ on 𝕋² and on ℝ², without a rate and unconditionally, already follows from the estimates in the proof of D. Guo, X. Luo, IMRN 2026, no. 11, rnag108 (β = 1; (3.28) with q = ∞, and (4.12)), although it is not stated there. See also Remark 5 of D. Córdoba, L. Martínez-Zoroa, Adv. Math. 407 (2022), 108570, and Remark 4.3 of Jeong–Kim, on ill-posedness of the inviscid equation in W^{1,∞}.
+3. **Table in Section 6.** Row "Claim III": the criticism is wrong. The relation Φ(t,Ω_n) ⊂ B(4^{−n}(1/4,1/16), 4^{−n}/4) of Jeong–Kim does give I_n(t) ≥ cI_n(0), because Φ_t preserves area. Read instead: "we use the stronger relation Φ_{t,k}(x)/x_k ∈ [½,2], which is what the Gronwall argument gives". Row "contradiction, qualitative": Proposition 5.1 of Jeong–Kim is a quantitative version for the H² norm; Proposition 3′ is its analogue for the Lipschitz norm, with a power of N.
+4. **Proposition 3′, Step 2.** "On [0,t*] all points X satisfy |X| ≤ 1.12/8 < 1/2" is circular as written. Read: "Let t′ ≤ t* be maximal such that |X| ≤ 1/2 for all points of all bubbles on [0,t′]. On [0,t′] Step 1 applies and |X| ≤ 1.12X₁ ≤ 1.12S₃ < 1/2, so t′ = t* by continuity."
+5. **Size of a.** With the constants of the written proof a < 10^{−5}. It was not optimized, and it is not a limit of known methods (see 1).
+6. **Numbering.** In arXiv version 1 of Kiselev–Nazarov–Volberg the double exponential bound has the number (1), not (1.2).

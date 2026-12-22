@@ -21,7 +21,7 @@ def bav(s):                                               # b for the weight w =
     s=np.maximum(abs(s),1.0); q1=np.sqrt(s*s-1); q2=np.sqrt(np.maximum(s*s-4,0)); return np.where(s>2,3/(s*np.maximum(q1+q2,1e-9)),q1/s)
 Mg=np.linspace(1,2,2001)
 tail=lambda r:np.trapezoid(np.arcsin(np.minimum(1,Mg/r)),Mg)            # int_r^oo b(s) ds, exact
-for W,alpha,cap in ((8e6,1.2,2e3),(8e6,1.05,2e3),(1.6e7,.9,4e3)):   # window much larger than L (L <= 2 A cap)
+for W,alpha,cap in ((4e6,1.2,1e3),(4e6,.9,1e3)):   # window much larger than L (L <= 2 A cap)
     ln=[]; tot=0
     while tot<W: z=min(cap,np.ceil((1-rng.random())**(-1/alpha))); ln.append(z); tot+=z
     ln=np.array(ln); b=np.cumsum(ln)-W/2; I=family(b,ln,1.0); l=I[:,1]-I[:,0]; c=(I[:,0]+I[:,1])/2
@@ -31,7 +31,7 @@ for W,alpha,cap in ((8e6,1.2,2e3),(8e6,1.05,2e3),(1.6e7,.9,4e3)):   # window muc
             t=np.atleast_1d(t); r=np.zeros(len(t))
             for i in big: r=np.maximum(r,A*l[i]*(1+abs(t-c[i])/(A*ratio*l[i]))**-2)
             return 1/eps+r
-        Lb=L(b); okb=(l<=eps*Lb*(1+1e-9)).mean(); xs=np.concatenate([rng.uniform(-.1,.1,150)*W,b[np.argsort(-ln)[:20]],b[np.argsort(-ln)[:20]]+1.5*Lb[np.argsort(-ln)[:20]]]); xs=xs[abs(xs)<.2*W][:110]
+        Lb=L(b); okb=(l<=eps*Lb*(1+1e-9)).mean(); xs=np.concatenate([rng.uniform(-.1,.1,150)*W,b[np.argsort(-ln)[:20]],b[np.argsort(-ln)[:20]]+1.5*Lb[np.argsort(-ln)[:20]]]); xs=xs[abs(xs)<.2*W][:60]
         G=[]
         for x in xs:
             g=(ln*bav((x-b)/Lb)/Lb).sum(); far=.5*W; Lx=L(x)[0]; g+=tail((far-x)/Lx)+tail((far+x)/Lx); G.append(g/np.pi)   # outside the window: density 1

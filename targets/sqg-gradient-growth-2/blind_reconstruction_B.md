@@ -9,7 +9,7 @@ Read: `blind_statements_B.md` and the common rules. No other file of the project
 | G_𝕋(M) ≥ c (M/log M)^{1/2} | **VALID**, complete proof | Sections 1–6 |
 | G_ℝ(M) ≥ c (M/log M)^{1/2} | **VALID**, complete proof (from the torus example; in fact G_ℝ ≥ the torus ratio of every smooth mean-zero datum) | Section 7 |
 
-The datum on the torus is M times one fixed function: θ₀ = M f(x₁) sin x₂. The large gradient occurs at a time t ≤ (M log M)^{-1/2}.
+No correction to the statement is needed. The datum on the torus is M times one fixed function: θ₀ = M f(x₁) sin x₂. The large gradient occurs at a time t ≤ (M log M)^{-1/2}. Literature verdict: Section 9 (new as far as I can tell; the inviscid mechanism is due to Drivas–Elgindi–Jeong).
 
 ## 0. Idea
 
@@ -66,7 +66,7 @@ In Sections 2–5 let T > 0, 1 ≤ K ≤ M, and assume
     ½Y' + κZ = −⟨Δ²(U·∇Θ) − U·∇Δ²Θ, Δ²Θ⟩,
 
 and the right side is a sum of integrals ∫∂^βU·∇∂^γΘ Δ²Θ, |β|+|γ| = 4, |β| ≥ 1. Let F := ∇Θ, |F| ≤ K. We use: Riesz transforms are bounded on L^p(𝕋²), 1 < p < ∞; the Gagliardo–Nirenberg inequalities ‖∇^jF‖_{6/j} ≤ C‖F‖_∞^{1−j/3}‖∇³F‖_2^{j/3}, j = 1,2,3,
-for periodic F with mean zero; the Sobolev inequality ‖h‖_{8/3} ≤ C‖Λ^{1/4}h‖_2 for periodic h with mean zero.
+for periodic F (they follow from Hölder's inequality and integration by parts); the Sobolev inequality ‖h‖_{8/3} ≤ C‖Λ^{1/4}h‖_2 for periodic h with mean zero.
 If |β| ≥ 2, then ∂^βU is a Riesz transform of ∇^{|β|−1}F, and by Hölder's inequality with the exponents 6/(|β|−1), 6/|γ|, 2 the integral is at most CK‖∇³F‖_2‖Δ²Θ‖_2 ≤ CKY.
 If |β| = 1, it is at most ‖∇U‖_4‖∇⁴Θ‖_{8/3}² ≤ CK‖Λ^{17/4}Θ‖_2². All frequencies are ≥ 1, so Y ≤ ‖Λ^{17/4}Θ‖_2², and by interpolation ‖Λ^{17/4}Θ‖_2² ≤ ‖ΛΘ‖_2^{1/7}Z^{13/14} ≤ (CK)^{1/7}Z^{13/14}. Hence
 
@@ -221,3 +221,31 @@ So I' ≤ C_ΘI with C_Θ independent of R, and
     |Θ̃(x,t₀)−Θ̃(y,t₀)| = lim_n |Θ̃^{R_n}(x,t₀)−Θ̃^{R_n}(y,t₀)| ≤ liminf_n ‖∇Θ^{R_n}(t₀)‖_∞ |x−y|.
 
 So the Lipschitz constant of Θ(t₀) is at most the lower limit. ∎ **The claim for ℝ² is proved.**
+
+## 8. Remarks and checks
+
+**8.1. What the proof uses.** Global existence, uniqueness and smoothness (Kiselev–Nazarov–Volberg on 𝕋², Choi on ℝ²), the maximum principle and the pointwise inequality of Córdoba–Córdoba, Riesz transforms on L^p, Sobolev and Gagliardo–Nirenberg inequalities on 𝕋². No theorem about mixing, twisting or stability of flow maps is quoted.
+
+**8.2. Why e = sin x₁ sin x₂ and not the shear flow sin x₂.** For sin x₂ the lines x₂ = y and x₂ = π−y carry the same value and move in opposite directions. So L²-stability alone does not prevent that typical particles change from one line to the other, and the displacement of a typical particle is not controlled.
+In the square Q the value of e determines the streamline, and the central symmetry fixes the centre p_*, so that the winding about p_* is a homotopy invariant. Both facts are used.
+
+**8.3. Where the logarithm comes from.** Only from ‖ΛΘ‖_∞ ≤ CK log M in Lemma 2; the pointwise control (2.1) is needed on the curves c_0 and Γ_0, which are null sets. On average there is no loss (‖ΛΘ‖_2 = ‖∇Θ‖_2). I did not find a way to remove the logarithm.
+The exponent 1/2 comes from the linear growth of the winding together with κTK ≲ 1, K ≈ T. I have no proof of a larger exponent.
+
+**8.4. Special cases.** (a) η → 0, i.e. g = e: then Θ = e^{−√2κt}e and there is no growth; the proof breaks down because c_0 is no longer a zero set. (b) One-dimensional data θ₀ = f(x₂) and radial data solve the linear equation, and ‖∇θ(t)‖_∞ ≤ ‖∇θ₀‖_∞; so the claim is not trivial.
+(c) The scaling θ(λx,λt) does not change the quotient, so the growth cannot be produced by scaling. (d) The hypothesis M ≥ M₀ is needed only for the constants.
+
+**8.5. Numerical checks (evidence only).** The formula P(q) = 4√2𝐊(√(1−q²)) agrees with the integrated orbits to 10 digits (q = 0.1, 0.25, 0.5, 0.75, 0.95). A pseudo-spectral solution of (0.1) with the datum of Section 1 (η = 1/2) shows that Φ decreases, and that ‖∇Θ(t)‖_∞ first grows and then decays.
+Its maximum, reached at t ≈ 12–14, is about 4.6 for M = 100 (256² points), 15 for M = 200 (384² points) and 25 for M = 400 (512² points), from the initial value 3.7–3.8. (Moderate resolution, small M; this illustrates the mechanism and does not test the exponent.)
+
+## 9. Literature (searched after the proof was on file, from 00:37 PT on 22 December 2026)
+
+No search result came from a copy of this repository.
+
+* **Upper bounds.** Kiselev–Nazarov–Volberg (Invent. Math. 167 (2007)): ‖∇θ‖_∞ ≤ C‖∇θ₀‖_∞ exp exp(C‖θ₀‖_∞), with the remark that the sharpness is not known. Choi (Nonlinearity 36 (2023) 2166–2192, arXiv:2112.06416, Main Theorem 2): ‖∇θ‖_∞ ≤ C_γ‖∇θ₀‖_∞ exp(C_γ‖θ₀‖_∞^{1+γ}) on ℝ² for every γ > 0.
+* **Inviscid equation.** Kiselev–Nazarov (Abel Symposium 2010, arXiv:1106.4591): arbitrarily large finite growth of H^s norms, s ≥ 11, near a shear flow. He–Kiselev (Duke Math. J. 170 (2021) 1027–1041): exponential growth of ∇²θ in the odd–odd class, unless the solution blows up in finite time.
+  Drivas–Elgindi–Jeong (Invent. Math. 238 (2024) 331–370, arXiv:2305.09582), Theorem 3.10: ‖∇θ(t)‖_{L¹} ≥ ct near sin x₂ (or finite-time blow-up), by L²-stability and winding. **So the inviscid mechanism of Sections 3–5 is known and must be credited to them.**
+* **Warning.** The current arXiv version of that paper (v3, 2 December 2026) contains a correction: the general theorems on the stability of twisting (Theorem 1.1 and Theorem 2.5) are *false as published*, with a counterexample; for Theorem 2.2 the authors do not know whether it is true as stated, and they give a replacement. Their application to SQG survives with a new argument. For this they use, in A.3.4, the state sin x sin y in the odd–odd class
+  with central symmetry about (π/2,π/2), which is also the choice made here (independently; I saw it only after Sections 1–7 were written). Any proof of Theorem B⁺ that quotes the published Theorem 1.1, 2.2 or 2.5 has to be repaired; the proof above does not quote them.
+* **Dissipative equation.** Guo–Luo (arXiv:2512.08816, 2025–26): for every ε there are smooth solutions of the critical equation whose H¹ norm (also H^s, s > 1) grows by a factor ≥ 1/ε; the mechanism is mixing by a radial flow during a time in which the flow map stays controlled. The theorems contain no rate in terms of ‖θ₀‖_∞ and no statement on ‖∇θ‖_∞.
+* **Verdict.** I found no lower bound for G(M) of the form M^a, a > 0. As far as I can tell Theorem B⁺ is new; the new part compared with Drivas–Elgindi–Jeong is the quantitative treatment of the dissipation (Lemmas 1 and 2, estimate (2.1)) and the passage to the plane.

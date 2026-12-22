@@ -26,8 +26,8 @@
 
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), no.~1, 55--92; arXiv:0902.0943, DOI 10.1007/s11511-011-0059-x \cite{HNS}. Location: \S1 ``Statement of results'', the paragraph after Theorem~1.1 (p.~2) and the remark after Theorem~1.2 (p.~3) of arXiv v2.\\
-\textbf{Literature status:} PARTIALLY SOLVED: for $d=2$ the answer is yes in the whole range $1<p<\frac43$ (Lai \cite{Lai}, preprint of December 2026; proof checked independently twice by this project); for $d\ge3$ the question is open in the ranges listed in Section~\ref{sec:prev}.\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED (preprints of 2026; the proofs were checked independently twice by this project). For $d=2$ the answer to both questions below is yes in the whole range $1<p<\frac43$ (Lai \cite{Lai}). For $d\ge3$ the answer to the second question (multipliers supported in an annulus) is yes in the whole range $1<p<\frac{2d}{d+1}$ (Lai \cite{Lai2}, with \cite{LS26,Te}). General radial multipliers in dimension $d\ge3$ are treated in the literature only for $d\ge4$, $p<\frac{2d-2}{d+1}$ \cite{HNS}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: for all $d\ge3$ and all $1<p<\frac{2d}{d+1}$ the characterization holds for every bounded radial $m$. With \cite{Lai} for $d=2$ the answer to both questions is \emph{yes}, in the whole range. For $p<\frac{2(d+1)}{d+3}$ our proof uses refereed theorems only. For $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ the result rests on the manuscripts \cite{LS26} (see N158) and \cite{Te}, which are not refereed.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -49,7 +49,7 @@ equivalently $T_m$ is bounded on $L^p$ iff $\sup_{t>0}\|\cF^{-1}[m(t\cdot)\wideh
 \begin{question*}
 Does the same characterization hold for every $d\ge2$ and every $1<p<\frac{2d}{d+1}$? In particular, for radial $m$ supported in $\{1/2<|\xi|<2\}$, is $T_m$ bounded on $L^p(\R^d)$ iff $\widehat m\in L^p(\R^d)$, for all $d\ge2$ and $1<p<\frac{2d}{d+1}$?
 \end{question*}
-\noindent The condition $p<\frac{2d}{d+1}$ is necessary. The two questions are Conjectures~IV and~III of Seeger's lecture notes \cite{Se}.
+\noindent\textbf{Answer:} yes to both questions (Section~\ref{sec:prev} for $d=2$, Section~\ref{sec:ours} for $d\ge3$). The condition $p<\frac{2d}{d+1}$ is necessary. The two questions are Conjectures~IV and~III of Seeger's lecture notes \cite{Se}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -60,26 +60,77 @@ Does the same characterization hold for every $d\ge2$ and every $1<p<\frac{2d}{d
 \|T_m\|_{L^p\to L^p}\asymp\sup_{t>0}t^{2/p}\,\|T_m[\eta(t\cdot)]\|_{L^p},
 \]
 with constants that depend only on $p$ and $\eta$. Theorem~A: $\|K*f\|_p\le C\|K\|_p\|f\|_p$ for all radial $K\in L^p(\R^2)$ with $\widehat K$ supported in a fixed annulus, $1<p<\frac43$; this fails at $p=\frac43$. Both follow from an inequality for sums of translates of circular measures with arbitrary coefficients (Theorem~C; see N160). In the proof, the square function theorem for the cone of Guth--Wang--Zhang \cite{GWZ}, which loses an arbitrarily small power, is used only on cubes whose side is a power of the density of the parameters and of the level in the distribution function. The passage to all larger radii is made without loss, by a new count of pairs (circle, direction of tangency) that is based on cone decoupling \cite{BD}. The preprint is not refereed (automated assistance disclosed by the author). Its proof was checked independently twice by this project, line by line, and no gap was found. It does not use the preprint of N158.
-\item \emph{$d\ge3$, fixed annulus: a conditional result.} X.~Lai \cite[Theorem~A]{Lai2} (preprint of 19~December 2026, not refereed; automated assistance disclosed by the author): for $d\ge3$, $1<p<\frac{2d}{d+1}$ and radial $m$ supported in a fixed annulus, $\|T_m\|_{L^p\to L^p}\asymp\|\widehat m\|_p$. The proof takes two estimates from other unrefereed manuscripts of 2026: the critical local smoothing estimate in $\R^d$ (the claim discussed in N158), and a reverse square function estimate for the cone in $\R^{d+1}$, which Temur \cite{Te} deduces from that manuscript. So this result is conditional on both and is not counted here. General bounded radial $m$ are not treated in \cite{Lai2}.
+\item \emph{$d\ge3$, fixed annulus (second question solved).} X.~Lai \cite[Theorem~A]{Lai2} (preprint of 19~December 2026, not refereed; automated assistance disclosed by the author): for $d\ge3$, $1<p<\frac{2d}{d+1}$ and radial $m$ supported in a fixed annulus, $\|T_m\|_{L^p\to L^p}\asymp\|\widehat m\|_p$. The proof uses two estimates from other manuscripts of 2026: the critical local smoothing estimate in $\R^d$ \cite[Theorem~1.2]{LS26} (see N158), and a reverse square function estimate for the cone in $\R^{d+1}$ at the exponent $\frac{2d}{d-1}$, which Temur \cite[Theorem~1]{Te} deduces from \cite{LS26}. None of these three texts is refereed. Each of the three proofs was read completely by at least two readers of this project, independently, and no gap was found. General bounded radial $m$ are not treated in \cite{Lai2}.
+\item \emph{Weaker results for $1<p<\frac{2(d+1)}{d+3}$.} Lee--Rogers--Seeger \cite[Theorem~1.4]{LRS}: for $d\ge2$, $\alpha=d(\frac1p-\frac12)$, $p\le\nu\le\infty$ and $\phi\in C_c^\infty((1,2))$, $\phi\not\equiv0$, the condition $\sup_{t>0}\|\phi\,m(t\cdot)\|_{B^2_{\alpha,\nu}}<\infty$ implies that $T_m$ maps $L^p$ to $L^{p,\nu}$. This condition is sufficient, but not necessary. The authors call it ``an interesting open problem'' to extend the range of the characterization of \cite{HNS}, ``in particular to prove such a result for some $p>1$ in dimensions two and three''.
 \item \emph{Related versions in the HNS range:} J.~Kim \cite{Ki1,Ki2,Ki3} (quasiradial multipliers, maximal operators, spectral multipliers on compact manifolds); Denson \cite{De} (multipliers for spherical harmonic expansions on $S^d$, range $\frac1{d-1}<|\frac1p-\frac12|<\frac12$).
-\item An unrefereed 2026 preprint claiming Sogge's local smoothing conjecture in all dimensions (see problem N158) claims the Bochner--Riesz conjecture as a consequence; that is only a special case of the present question, and the preprint cites \cite{HNS} as the only lossless result.
-\item \emph{What remains} (apart from the conditional result above). $d=3$ (only Cladek's restricted strong type for $p<\frac{13}{12}$); for $d\ge5$ the range $\frac{2d-2}{d+1}\le p<\frac{2d}{d+1}$; for $d=4$ the range $\frac{36}{29}\le p<\frac85$ for compactly supported $m$ (and $\frac65\le p<\frac85$ in general).
-\item \emph{Confirmations of openness before \cite{Lai}.} Seeger's Problem~10 in \cite{GOPSS} (2017): the key inequality ``holds in dimensions $d>(p+2)/(2-p)$. This gives a known nontrivial range of $p$ in dimensions $d>3$.'' Gan--He--Li--Wu \cite{GHLW} (2025): ``It is open whether there are local smoothing estimates at the endpoint $\sigma=\frac1p$ for dimensions $n=2,3$.''
+\item The manuscript \cite{LS26}, which proves Sogge's local smoothing conjecture in all dimensions (N158), deduces the Bochner--Riesz conjecture; this is only a special case of the present question.
+\item \emph{What the literature leaves open.} The first question (all bounded radial $m$) for $d=3$ and all $p>1$, and for $d\ge4$ and $\frac{2d-2}{d+1}\le p<\frac{2d}{d+1}$. It is answered in Section~\ref{sec:ours}.
+\item \emph{Confirmations of openness before the preprints of 2026.} Seeger's Problem~10 in \cite{GOPSS} (2017): the key inequality ``holds in dimensions $d>(p+2)/(2-p)$. This gives a known nontrivial range of $p$ in dimensions $d>3$.'' Gan--He--Li--Wu \cite{GHLW} (2025): ``It is open whether there are local smoothing estimates at the endpoint $\sigma=\frac1p$ for dimensions $n=2,3$.''
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:ours}
+verified (passed hostile audit and blind reconstruction) --- solved: the characterization holds for all bounded radial multipliers, for all $d\ge3$ and $1<p<\frac{2d}{d+1}$. Together with the case $d=2$ of \cite{Lai} both questions have the answer \emph{yes}, in the whole range.
+
+\begin{quote}
+\textbf{Theorem 1.} Let $d\ge3$, $1<p<\frac{2d}{d+1}$, and let $\eta\not\equiv0$ be a Schwartz function on $\R^d$. For all bounded measurable radial $m$ on $\R^d$,
+\[
+\|T_m\|_{L^p\to L^p}\asymp\sup_{t>0}t^{d/p}\,\|T_m[\eta(t\cdot)]\|_{L^p},
+\]
+with constants that depend only on $d$, $p$ and $\eta$.
+
+\textbf{Theorem 2} (from one annulus and one exponent to all radial multipliers). Let $d\ge2$ and $1<p_2<\frac{2d}{d+1}$. Suppose that for one annulus $\{a\le|\xi|\le b\}$, $0<a<b<\infty$, there is a constant $A$ such that
+\begin{equation}\label{eq:ann}
+\|K*f\|_{p_2}\le A\,\|K\|_{p_2}\|f\|_{p_2}
+\end{equation}
+for all Schwartz functions $f$ and all radial $K\in L^{p_2}(\R^d)$ with $\widehat K$ supported in the annulus. Then the equivalence in Theorem~1 holds for all bounded measurable radial $m$ on $\R^d$ and every $1<p<p_2$.
+
+\textbf{Theorem 3} (the range of decoupling). For $d\ge3$ and $1<p_2<\frac{2(d+1)}{d+3}$, \eqref{eq:ann} holds for every annulus.
+\end{quote}
+
+\noindent\emph{On what Theorem~1 rests.} It follows from Theorem~2, if \eqref{eq:ann} is known for some $p_2>p$. (a) For $1<p<\frac{2(d+1)}{d+3}$ we use Theorem~3. Its only deep input is the $\ell^2$ decoupling theorem for the cone \cite[Theorem~1.2]{BD}, so that in this range nothing depends on an unrefereed text. For $d=3$ this is the range $p<\frac43$, for $d=4$ the range $p<\frac{10}7$. (b) For $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ we use Lai's theorem \cite[Theorem~A]{Lai2}. \emph{This part rests on the manuscript \cite{LS26} of 2026} (critical local smoothing estimate, see N158) and on the square function estimate that Temur \cite{Te} deduced from it. These texts are not refereed; the checks made by this project are described in Section~\ref{sec:prev}.
+
+\smallskip\noindent\emph{Proof of Theorem~2.} Let $1<p<p_2$. The lower bound for $\|T_m\|$ is the test on the functions $\eta(t\cdot)$. For the upper bound we use the function $\psi=\psi_\circ*\psi_\circ$ of \cite{HNS}, where $\psi_\circ\in C_c^\infty(\R^d)$ is radial, $\widehat{\psi_\circ}$ vanishes to high order at $0$, and $\widehat{\psi_\circ}\ne0$ on $\{\frac14\le|\xi|\le4\}$. For $\mu=0,1,2,\dots$ let $\mathcal W^\mu$ be the set of the dyadic cubes of side $2^\mu$. The key is an estimate with a gain: there is $\varepsilon>0$ such that for all $\mu\ge0$, all radial $H\in L^p$ supported in $\{|x|\ge2^\mu\}$ and all bounded $g$ with compact support
+\begin{equation}\label{eq:gain}
+\|\psi*H*g\|_p\le C\,2^{-\varepsilon\mu}\,\|H\|_p\Bigl(\sum_{W\in\mathcal W^\mu}|W|\,\|g\mathbf 1_W\|_\infty^p\Bigr)^{1/p}.
+\end{equation}
+We interpolate the bilinear map $(H,g)\mapsto\psi*H*g$ between two estimates.
+
+\emph{Exponent $p_2$, without gain.} Decompose $\psi*H$ smoothly into the frequency annuli $|\xi|\sim2^k$, $k\in\Z$. By dilation of \eqref{eq:ann}, and after a finite decomposition of the annuli, the $k$-th piece convolved with $g$ has $L^{p_2}$ norm at most $C\gamma_k2^{-kd/p_2'}\|H\|_{p_2}\|g\|_{p_2}$. Here $\gamma_k$ is the $L^1$ norm of the kernel of $\psi$ localized to this annulus, so $\gamma_k\le C2^{-10d|k|}$. The sum over $k$ converges, and $\|\psi*H*g\|_{p_2}\le C\|H\|_{p_2}\|g\|_{p_2}$.
+
+\emph{Exponent $1$, with the gain $2^{-\mu(d-1)/2}$.} By Minkowski's inequality we may replace $H$ by the surface measure $\sigma_r$ of $\{|x|=r\}$, $r\ge2^\mu$, and assume that $g$ is supported in one cube $W\in\mathcal W^\mu$. Then $\psi*\sigma_r*g$ is supported in a shell of measure at most $Cr^{d-1}2^\mu$, and $|\widehat\psi\,\widehat{\sigma_r}|\le Cr^{(d-1)/2}$. By the Cauchy--Schwarz inequality and Plancherel's theorem
+\[
+\|\psi*\sigma_r*g\|_1\le C\,(r^{d-1}2^\mu)^{1/2}\,r^{(d-1)/2}\,2^{\mu d/2}\,\|g\|_\infty=C\,r^{d-1}\,2^{-\mu(d-1)/2}\,|W|\,\|g\|_\infty .
+\]
+
+\noindent Complex interpolation with the families $|H|^{p/p(z)}\operatorname{sgn}H$ and $\sum_W\|g\mathbf 1_W\|_\infty^{p/p(z)-1}g\mathbf 1_W$, $\frac1{p(z)}=1-z+\frac z{p_2}$, gives \eqref{eq:gain}; the kernels stay radial and keep their supports. For $p<\frac{2d-2}{d+1}$, \eqref{eq:gain} is \cite[Proposition~6.1]{HNS}. The rest of the proof is that of \cite[Sections~7 and~8]{HNS}: an atomic decomposition with respect to a square function, where the parts of the kernels in $\{|x|\le2^\mu\}$ are estimated in $L^2$ and the parts in $\{|x|>2^\mu\}$ by \eqref{eq:gain}. The restriction $p<\frac{2d-2}{d+1}$ is used there only for \cite[Proposition~6.1]{HNS}; all other steps hold for $p<\frac{2d}{d+1}$. \hfill$\square$
+
+\smallskip\noindent\emph{Ideas of the proof of Theorem~3.} Put $s=\frac{d-1}2$ and $p_*=\frac{2(d+1)}{d+3}$. For $P=(y,r)\in\R^d\times[1,\infty)$ let $F_P$ be the function with Fourier transform $r^s|\xi|^{-s}\chi(|\xi|)e^{-2\pi i(\langle y,\xi\rangle+r|\xi|)}$, where $\chi\in C_c^\infty((0,\infty))$; it is concentrated near the sphere with centre $y$ and radius $r$. One proves, for $1<p<p_*$ and finite $1$-separated sets of parameters $P$,
+\begin{equation}\label{eq:disc}
+\Bigl\|\sum_{P}c_PF_P\Bigr\|_p^p\le C\sum_{P=(y,r)}|c_P|^p\,r^{d-1},
+\end{equation}
+for arbitrary coefficients if $d\ge4$, and for coefficients dominated by a product $g(y)h(r)$ on a product set if $d=3$ (then with $g(y)h(r)$ in place of $|c_P|$ on the right). As in \cite{HNS} the parameters are sorted by the size of $c_P$, by the dyadic size of $r$, and by their density, the largest ratio of the number of parameters in a ball $B\subset\R^{d+1}$ to the radius of $B$. Very dense families are controlled by the measure of the support of the sum. For the others we follow, at each level $\lambda$ of the distribution function, the scheme of \cite{Lai2}: on cubes whose side is a power of $\lambda$ the sum is split step by step, with smooth cutoffs adapted to finer and finer angular caps, into a part that is small in $L^1$ and parts that are small in $L^2$. This needs a bound for localized sums with several such cutoffs, at one critical exponent and with a loss of at most $\lambda^\varepsilon$. In \cite{Lai2} it comes from \cite{LS26} and \cite{Te}, at the exponent $\frac{2d}{d+1}$. Here it comes from decoupling at the exponent $p_*'=\frac{2(d+1)}{d-1}$, applied successively at the scales of the caps; this is possible because the cutoffs keep the frequencies in the corresponding sectors of the cone. The loss is absorbed because $p<p_*$. Distant parameters are almost orthogonal, by stationary phase; for $d\ge4$ this is enough. For $d=3$ one uses the product structure, bounds for triple intersections of thin spherical shells in the spirit of \cite{Cl}, and an induction on the scales of the radii, as in \cite{Lai2}.
+
+\smallskip\noindent\emph{Credits and novelty.} The case $d=2$, and for $d\ge3$ the second question in the whole range, are due to Lai \cite{Lai,Lai2}. The use of the density and the reduction of general multipliers to \eqref{eq:gain} are due to \cite{HNS}. Under the stronger Hypothesis Sph$(p_2,d)$ of problem N160 the conclusion of Theorem~2 is \cite[Corollary~1.4]{HNS2}, and Seeger \cite{Se} expected that a proof of the annulus statement would lead to the general one. New as far as we can tell are Theorem~2 in this form, hence Theorem~1 for general $m$ (outside the range of \cite{HNS}), and Theorem~3, which gives a part of the range without the manuscripts of 2026.
+
+\smallskip\noindent\emph{What remains open.} Nothing of the two questions; at $p=\frac{2d}{d+1}$ the statements fail. We do not know a proof for $d\ge3$ and $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$ that is independent of \cite{LS26}. The inequality \eqref{eq:disc} for arbitrary coefficients in dimension $d=3$ is a different problem (N160).
+
+Audit records: \texttt{targets/radial-multipliers-decoupling/AUDIT.md}.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{HNS} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), 55--92; arXiv:0902.0943.
+\bibitem{HNS2} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), 96--117; arXiv:1001.2789.
+\bibitem{LRS} S.~Lee, K.~M.~Rogers, A.~Seeger, \emph{Square functions and maximal operators associated with radial Fourier multipliers}, in: Advances in Analysis: The Legacy of Elias M.\ Stein, Princeton Univ.\ Press, 2014, 273--302; arXiv:1207.6582.
 \bibitem{GS} G.~Garrig\'os, A.~Seeger, \emph{Characterizations of Hankel multipliers}, Math.\ Ann.\ \textbf{342} (2008), 31--68.
 \bibitem{Cl} L.~Cladek, \emph{Radial Fourier multipliers in $\R^3$ and $\R^4$}, Anal.\ PDE \textbf{11} (2018), 467--498; arXiv:1610.03201.
 \bibitem{Lai} X.~Lai, \emph{Radial Fourier multipliers in the plane}, Hexagon preprint 2612.04146v2 (19~December 2026), 48~pp., \url{https://hexagonmath.org/2612.04146v2}.
 \bibitem{Lai2} X.~Lai, \emph{Radial Fourier multipliers on a fixed annulus}, Hexagon preprint 2612.04130v2 (19~December 2026), 37~pp., \url{https://hexagonmath.org/2612.04130v2}.
 \bibitem{GWZ} L.~Guth, H.~Wang, R.~Zhang, \emph{A sharp square function estimate for the cone in $\R^3$}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~2, 551--581; arXiv:1909.10693.
 \bibitem{BD} J.~Bourgain, C.~Demeter, \emph{The proof of the $\ell^2$ decoupling conjecture}, Ann.\ of Math.\ (2) \textbf{182} (2015), no.~1, 351--389; arXiv:1403.5335.
-\bibitem{Te} F.~Temur, \emph{The square function estimates for cones in arbitrary dimensions and elliptic quadrics}, arXiv:2611.07085 (2026).
+\bibitem{LS26} \emph{Local smoothing for the Euclidean wave equation}, manuscript without named human authors, 59~pp., dated October 25, 2026 (one version; not refereed; automated generation disclosed by the authors); a link is in the bibliography of X.~Wang, arXiv:2611.30274 (2026).
+\bibitem{Te} F.~Temur, \emph{The square function estimates for cones in arbitrary dimensions and elliptic quadrics}, arXiv:2611.07085 (2026), preprint; automated assistance disclosed by the author.
 \bibitem{Se} A.~Seeger, \emph{Notes on radial and quasiradial Fourier multipliers}, lecture notes, version of July~1, 2018, \url{https://people.math.wisc.edu/~aseeger/papers/trest-padova.pdf}.
 \bibitem{Ki1} J.~Kim, \emph{Endpoint bounds for quasiradial Fourier multipliers}, Ann.\ Mat.\ Pura Appl.\ (2017); arXiv:1511.00019.
 \bibitem{Ki2} J.~Kim, \emph{A characterization of maximal operators associated with radial Fourier multipliers}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{145} (2017), 1077--1085; arXiv:1501.07669.

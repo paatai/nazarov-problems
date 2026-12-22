@@ -2,7 +2,9 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): tilings by straight polyiamonds with an odd number of cells
 
-Written from `blind_statements_A.md` alone. No other file of the target folder was opened. Proofs written on 21–22 December 2026 (Pacific time), before any search of the literature.
+Written from `blind_statements_A.md` alone. No other file of the target folder was opened. Proofs written on 21–22 December 2026 (finished 00:30 PT), before any search of the literature. Report finished on 22 December 2026, 00:34 PT.
+
+**Read Section 10 before calling the statements new:** Theorems 2 and 3 are a conjecture of M. Reid, and a proof of a part of it by T. Chow (2026) is announced on a public web page. I did not find its text.
 
 ## 0. Verdicts
 
@@ -231,3 +233,87 @@ In all cases we get exactly n j² pairwise congruent convex polygons with at mos
 * **Uniform thresholds.** Lemma 1 alone gives a bound for L that depends on R. The cutting argument in Section 6 is necessary for the statement "for all R ≥ R_0 and L ≥ L_0".
 * **Theorems 1–3 do not assume that the tiles lie on the lattice** in the direction "only if", and none of the constructed tilings leaves the lattice.
 
+## 9. Computer checks
+
+They are not used in the proofs. At most two processes at low priority.
+
+* **Search in the word model** (all words that can be reached from 0…0, for moves with indices 0 ≤ j ≤ R−k−1). By Lemma 1 a path gives tilings.
+
+| m | R | classes L mod m for which the word of Lemma 1 is reached |
+|---|---|---|
+| 3 | 2,…,12 | exactly those with 3 dividing R(R+2L) |
+| 5 | 3,…,7 | none |
+| 5 | 8,…,11 | exactly those with 5 dividing R(R+2L) (R = 12: also) |
+| 7 | 6,…,14 | none |
+| 7 | 15, 16, 17 | all with 7 dividing R(R+2L) |
+| 9 | 15,…,27 | none (complete list of reachable words; 71,273,718 words for R = 27) |
+
+  So R_0(5) ≥ 8, R_0(7) ≥ 15 and R_0(9) ≥ 28 in Proposition 8. For m = 9 I have no computed positive example; there the claim rests on the proof.
+* **Explicit tilings**, built from paths by the recipe of Lemma 1 and checked cell by cell: for m = 5 of D(8,51), D(9,43), D(10,25), D(10,26), D(10,27), D(10,33), D(10,29), D(11,27); for m = 3 of D(3,0), D(4,1), D(5,2). A program is in the appendix.
+* **Exact cover by a SAT solver**, independent of the word model (lattice tilings). m = 3: T_N is tiled for N = 3, 6, …, 18. m = 5: no tiling of T_N for N = 5, 10, 15, 20, 25; a tiling of T_30 by 180 tiles exists. m = 5: no tiling of D(8,L) for L = 1, 6, 11, 16, of D(9,L) for L = 3, 8, 13, of D(10,L) for L = 3, 5, 8, 10, 12. So a lower bound on L is really needed.
+* **Coset enumeration.** The abstract group with generators g_q, the relations g_q^m = 1, (1) and Lemma 5 has the order m² for m = 3, 5, 7, 9, 11, as in Proposition 6. For m = 5 with only one half of Lemma 5 the order is 275.
+* **Words inside an interval.** m = 3, up to 12 interior positions: every word with sum 0 and first moment 0 can be created from zeros. m = 5, 9 to 11 interior positions: the block of m letters 2 can be created at every place, and the words that cannot be created become rare when the number of free zeros at the end grows.
+* **Bookkeeping.** Lemma 2, the mirror rule, the two conserved numbers, the congruences of Step 1 and the moves of Step 2 of Proposition 8 were checked mechanically for m = 3, 5, 7, 9, 11, 13, 15, 21, 25, 27, 45 and many R, L.
+
+## 10. Literature (searched after the proofs were written, 22 December 2026, 00:32–00:34 PT)
+
+* **The statements are known as a conjecture.** T. Chow reports on MathOverflow (question 267095, answer of 2017) a talk of M. Reid (Duluth, July 2007). Reid showed that P_5 tiles T_N for all N ≥ 30 divisible by 5, and that λP_5 is tiled by copies of P_5 if and only if λ ≥ 11. He conjectured for all odd m that P_m tiles all sufficiently large equilateral triangles whose area is a multiple of the area of P_m, and all sufficiently large scaled copies of itself. These are Theorems 2 and 3. The answer says that Reid has not published these results.
+* **A proof of a part is announced.** G. Sicherman's page "Tiling a Triangle with a Polyiamond" (sicherman.net/mtriangle, last revised 17 December 2026) says: in 2026 T. Chow used an artificial intelligence to prove that every straight polyiamond with an odd number of cells can tile a triangle. I found no text of this proof: not in the MathOverflow thread (version of 15 December 2026), not on arXiv (listings by author and by key words), not on Chow's home page. So I cannot say whether it covers all large N, scaled copies or trapezoids. As announced, it covers at least the existence of one tiled triangle for every odd m; this should be credited to Chow, with the page as the source. Theorems 2 and 3 should be credited to Reid as a conjecture. The source of the announcement should be found before the results are called new.
+* **The word model is not new.** T. Sirgedas (Mathematics Stack Exchange, question 2215781) used the same states for m = 7: the number of covered cells in each row modulo 7, filled from left to right. He found by a search that 15 rows are the minimum for a tiled trapezoid; this agrees with the table in Section 9. I did not find the moves on difference words, the group of Section 3 or the interface argument.
+* **m = 7.** According to Sicherman's page, C. Cain (November 2026) tiled all triangles T_N with 7 | N and N ≥ 252.
+* **Fixed height.** Z. He, "Odd trapezoid tiles: triangular counts and entropy, hexagon tests, and fixed-height thresholds" (Zenodo 25121320, preprint): for fixed R the tiled L in a residue class are all L from some bound on, or none, and the bound can be found by a finite search. Existence for general m is explicitly left open there.
+* **Congruent dissections (the set S).** Known before: 5j² and 10j² for all j (M. Patrakeev, Amer. Math. Monthly 124 (2017), with pieces that are not connected), 15 and 30 pieces (P. Guzenko), the dissections into congruent triangles of M. Laczkovich and M. Beeson, and 5j² convex quadrilaterals for j ≥ 6 (from T_N for m = 5). Corollary 4 for general n follows from Reid's conjecture as in Section 7. I did not find it stated.
+* No page of this project was opened or shown in the search results.
+
+## Appendix: program (Python, standard library only, about 10 seconds)
+
+It searches a path of words, builds the tiling of Lemma 1 and checks that every cell is covered exactly once. Output:
+
+    3 3 0 D(3,0): 3 tiles
+    3 4 1 D(4,1): 8 tiles
+    5 7 4 no word path
+    5 8 1 D(8,51): 176 tiles
+    5 9 3 D(9,43): 171 tiles
+    5 10 0 D(10,25): 120 tiles
+
+```python
+def moves(d, m, k):                       # all moves of Section 1 on the word d (a tuple)
+    for j in range(len(d)-k-1):
+        x, w, y = d[j], d[j+1:j+k+1], d[j+k+1]
+        for t, old, a, new, b in (("A", (0,)*k, 1, (1,)+(0,)*(k-1), 2), ("B", (0,)*(k-1)+(1,), 2, (0,)*k, 1),
+                                  ("A'", (1,)+(2,)*(k-1), 1, (2,)*k, 2), ("B'", (2,)*k, 2, (2,)*(k-1)+(1,), 1)):
+            if w == old: yield t, j, d[:j]+((x+a)%m,)+new+((y-b)%m,)+d[j+k+2:]
+
+def path(m, R, L):                        # breadth-first search from 0...0 to the target word
+    k, s = (m-1)//2, (0,)*(R+1); e = ((2*L+1)%m,)+(2,)*(R-1)+((1-2*L-2*R)%m,); par = {s: None}; q = [s]
+    for d in q:
+        if d == e: break
+        for t, j, n in moves(d, m, k):
+            if n not in par: par[n] = (d, t, j); q.append(n)
+    else: return None
+    r = []
+    while par[e]: e, t, j = par[e]; r.append((t, j))
+    return r[::-1]
+
+def tiling(m, R, L, mv):                  # Lemma 1: from the moves to a tiling of D(R,L)
+    k, f, T = (m-1)//2, [0]*R, []
+    def fill(i, p):
+        assert p >= f[i] and (p-f[i]) % m == 0
+        T.extend([(i, q) for q in range(a, a+m)] for a in range(f[i], p, m)); f[i] = p
+    for t, j in mv:
+        h = range(k+1)
+        rows = {"A": [(0, 1-(i == 0)) for i in h], "B": [(int(i == k), 1) for i in h],
+                "A'": [(2*i-(i > 0), 2*i) for i in h], "B'": [(2*i, 2*i+1-(i == k)) for i in h]}[t]   # first and last cell minus P
+        P = max(0, *(f[j+i]-a for i, (a, b) in enumerate(rows)))
+        while P % 2 != (t == "B'") or any((P+a-f[j+i]) % m for i, (a, b) in enumerate(rows)): P += 1
+        for i, (a, b) in enumerate(rows): fill(j+i, P+a); f[j+i] = P+b+1
+        T.append([(j+i, P+c) for i, (a, b) in enumerate(rows) for c in range(a, b+1)])
+    while any(2*L+2*i+1 < f[i] for i in range(R)): L += m
+    for i in range(R): fill(i, 2*L+2*i+1)
+    cells = sorted(c for t in T for c in t)
+    assert cells == [(i, p) for i in range(R) for p in range(2*L+2*i+1)] and all(len(t) == m for t in T)
+    return L, len(T)
+
+for m, R, L in ((3, 3, 0), (3, 4, 1), (5, 7, 4), (5, 8, 1), (5, 9, 3), (5, 10, 0)):
+    mv = path(m, R, L); print(m, R, L % m, "no word path" if mv is None else "D(%d,%d): %d tiles" % ((R,)+tiling(m, R, L, mv)))
+```

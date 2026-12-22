@@ -16,6 +16,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -35,10 +36,10 @@
 \textbf{Source:} (two sources, the same problem)\\
 (a) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710 [math.AP]. Location: \S4 ``Bellman function and the estimate of weighted weak norm from above in $A_1$ case'', end of the section, p.~17 (arXiv PDF).\\
 (b) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958. Location: \S3.2 ``The goal and the idea of the proof'', p.~16; also \S1.3 ``Plan of the paper'', p.~4 (arXiv PDF).\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} STILL OPEN in the literature (see Section~\ref{sec:prev}); question (a) is settled in \emph{Our progress} below.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an explicit supersolution of the sharp size $Q\log Q$, for all
+multipliers $|\varepsilon_J|\le1$ (question (a) below, and the weak form of the Problem). The exact function $\mathbf B_Q$ and the constant $C(Q)$ (question (b)) remain open.
 
-\fussy
 \section{Statement}
 \subsection*{Verbatim statement}
 \begin{quote}
@@ -59,7 +60,14 @@ Dyadic martingale transforms $T_\varepsilon\varphi=\sum_J\varepsilon_J(\varphi,h
 \[
 \frac1{|I|}\sup_\varepsilon w\Big\{t\in I:\sum_{J\in\mathcal D(I)}\varepsilon_J(\varphi,h_J)h_J(t)\ge\lambda\Big\}\le C(Q)\frac{\langle|\varphi|w\rangle_I}{\lambda}.
 \]
-\emph{(a) Supersolution (source (a)).} With $V=(F,f,\lambda,w,m)$, $F=\langle|\varphi|w\rangle_I$, $f=\langle\varphi\rangle_I$, $\lambda$ the level, $w=\langle w\rangle_I$, $m=\inf_Iw$, find $B(V)\ge0$ that dominates the one-step quantity $N_0$, satisfies $B(V)\ge\frac12(B(V_+)+B(V_-))$ whenever $V=\frac12(V_++V_-)$ and $|y_{1+}-y_{1-}|=|y_{2+}-y_{2-}|$ for $y_1=\lambda+f$, $y_2=\lambda-f$ (``bi-concavity''), and has the sharp size $B\lesssim Q\log Q\cdot F/\lambda$. By the induction scheme of \cite{NRVV15}, \S4, this would give a Bellman-function proof of $C(Q)\lesssim Q\log Q$. The point is an explicit $B$: the supremum that $B$ has to dominate is itself of size $Q\log Q\cdot F/\lambda$, by \cite{LOP}. A proof of the sharp order that uses other explicit Bellman functions was given by Os\k{e}kowski \cite{Os17}; see Section~\ref{sec:prev}.
+\emph{(a) Supersolution (source (a)).} With $V=(F,f,\lambda,w,m)$, $F=\langle|\varphi|w\rangle_I$, $f=\langle\varphi\rangle_I$, $\lambda$ the level, $w=\langle w\rangle_I$, $m=\inf_Iw$, find $B(V)\ge0$ on the domain $F\ge|f|m$, $0<m\le w\le Qm$ with three properties. It dominates the one-step quantity $N_0(V)$, the supremum of $\frac1{|I|}w\{\varepsilon_I(\varphi,h_I)h_I>\lambda\}$ over weights that are
+constant on the halves of $I$ and the data $V$. It satisfies
+\begin{equation}\label{step}
+B(V)\ge\tfrac12\bigl(B(V_+)+B(V_-)\bigr)
+\end{equation}
+whenever $F,f,\lambda,w$ are the means of the corresponding coordinates of $V_\pm$, $m=\min(m_+,m_-)$ and $|\lambda_+-\lambda_-|\le|f_+-f_-|$. It has the sharp size $B\lesssim Q\log Q\cdot F/\lambda$. (For multipliers $\pm1$ the
+condition is $|\lambda_+-\lambda_-|=|f_+-f_-|$: one of $y_1=\lambda+f$, $y_2=\lambda-f$ does not move, ``bi-concavity''. In \cite{NRVV15}, (4.1), the condition is printed as $|y_{1+}-y_{1-}|=|y_{2+}-y_{2-}|$ and $V=\frac12(V_++V_-)$ in
+all coordinates; this is a misprint, see Theorem~3.1 there and Theorem~2.7 of the published version of \cite{NRVV18}.) By the induction scheme of \cite{NRVV15}, \S4, such a function gives a Bellman-function proof of $C(Q)\lesssim Q\log Q$. The point is an explicit $B$: the supremum that $B$ has to dominate is itself of size $Q\log Q\cdot F/\lambda$, by \cite{LOP}. A proof of the sharp order that uses other explicit Bellman functions was given by Os\k{e}kowski \cite{Os17}; see Section~\ref{sec:prev}.
 
 \emph{(b) Exact function (source (b)).} On $\Omega=\{x\in\R^5: x_3\ge|x_1|x_5,\ 0<x_5\le x_4\le Qx_5\}$ let
 \[
@@ -71,21 +79,89 @@ Find $\mathbf B_Q$ explicitly (e.g.\ by solving the associated homogeneous Monge
 \end{problem*}
 
 \section{Previous results}\label{sec:prev}
+Numbers of statements of \cite{NRVV18} are those of the arXiv version unless the published version is mentioned.
 \begin{itemize}
-\item \emph{Size of $C(Q)$.} $C(Q)\le cQ\log Q$ (Lerner, Ombrosi and P\'erez \cite{LOP}, by extrapolation and maximal functions; quoted as \cite{NRVV18}, Theorem~1.2). Lower bounds: $C(Q)\ge\frac1{515}Q(\log Q)^{1/3}$ (\cite{NRVV18}, Theorem~1.1), and $C(Q)\gtrsim Q\log Q$ with constant $1/432$ for $\pm1$ transforms (Os\k{e}kowski \cite{Os21}). So $C(Q)\asymp Q\log Q$; what is open is the Bellman function.
+\item \emph{Size of $C(Q)$.} $C(Q)\le cQ\log Q$ (Lerner, Ombrosi and P\'erez \cite{LOP}, by extrapolation and maximal functions; quoted as \cite{NRVV18}, Theorem~1.2). Lower bounds: $C(Q)\ge\frac1{515}Q(\log Q)^{1/3}$ (\cite{NRVV18}, Theorem~1.1), $C(Q)\gtrsim Q\log Q$ (\cite{IV17}, preprint; one of its authors is the curator of this collection), and, for $\pm1$
+transforms and with the constant $1/432$, Os\k{e}kowski \cite{Os21}. So $C(Q)\asymp Q\log Q$; the question is about the Bellman function.
 \item \emph{The upper bound by explicit Bellman functions.} Os\k{e}kowski \cite[Theorem~5.3]{Os17} treats martingale transforms by predictable multipliers with values in $[-1,1]$ on regular trees, in particular the operators $T_\varepsilon$ above, and $A_1$ weights of the tree. He proves $\|T_\varepsilon\varphi\|_{L^p(w)}\le C\frac{p^2}{p-1}[w]_{A_1}\|\varphi\|_{L^p(w)}$ for $1<p<\infty$ and $\|T_\varepsilon\varphi\|_{L^{1,\infty}(w)}\le C[w]_{A_1}(1+\log[w]_{A_1})\|\varphi\|_{L^1(w)}$. The $L^p$ bound (in the form of an inequality of Fefferman--Stein type, for martingales with continuous paths) is deduced by duality from explicit special functions of four variables, the two martingales, the weight and its maximal function; the weak-type bound follows from it by stopping times and an extrapolation argument with $p=1+1/\log(1+[w]_{A_1})$. So a proof of the sharp order by Bellman functions exists, but not in the form (a): it does not give one function $B(F,f,\lambda,w,m)$ for the weak-type problem. The author remarks that he could not identify the optimal Bellman functions of his problem.
 \item \emph{Known about $\mathbf B_Q$.} \cite{NRVV18}, \S3.1: seven properties (boundary conditions, homogeneity, a special form of concavity, monotonicity in $x_5$, monotonicity of $t\mapsto\frac1t\mathcal B(x_1,tx_3,tx_4)$, concavity of the reduced function $\mathcal B$, symmetry); with Aleksandrov's theorem they give the $(\log Q)^{1/3}$ bound. In the unweighted case the exact Bellman function is found (\S2.5, Theorem~2.4; found independently by Os\k{e}kowski, Remark~2.5); it is a boundary value for $\mathbf B_Q$.
-\item \emph{Related Bellman functions with other targets.} Os\k{e}kowski \cite{Os18} (a dual Fefferman--Stein-type weighted weak-type bound for Haar multipliers); Holmes Fay, Rey and \v{S}kreb \cite{HRS} and Holmes Fay, Pence, Small and Zhou \cite{HPSZ} (level sets of sparse operators, unweighted); the monograph of Vasyunin and Volberg \cite{VV}. None constructs either object above.
-\item \emph{Most recent confirmation of openness:} the source \cite{NRVV18} (2018): ``for now this task is too difficult for us''. No 2023--2026 statement and no construction were found (openness check, 2026-12-06).
+\item \emph{Related Bellman functions with other targets.} Os\k{e}kowski \cite{Os18} (a dual Fefferman--Stein-type weighted weak-type bound for Haar multipliers); Holmes Fay, Rey and \v{S}kreb \cite{HRS} and Holmes Fay, Pence, Small and Zhou \cite{HPSZ} (level sets of sparse operators, unweighted); the monograph of Vasyunin and Volberg \cite{VV}. Brzozowski \cite[Ch.~3]{Brz21}: an explicit special function
+for the weighted weak-type $(p,p)$ inequality with $A_p$ weights, $1<p<2$; the case $p=1$ is not treated there. None constructs either object above.
+\item \emph{Most recent confirmation of openness:} the source \cite{NRVV18} (2018): ``for now this task is too difficult for us''. No 2023--2026 statement and no construction were found (openness check, 2026-12-06; repeated 2026-12-21).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial: question (a), and with it the weak form of the Problem, is solved by an explicit function; question (b) is open.
+
+\begin{theorem*}
+Let $Q\ge1$, $S=2Q$ and $K=84(Q+1)\log(1+Q)+4Q$. For $V=(F,f,\lambda,w,m)$ with $F\ge|f|m$, $0<m\le w\le Qm$ put
+\[
+G(V)=KF+(1-\lambda)^2\Bigl(3w-\frac{(1+S|f|)\,w^2}{S^2m}-m\Bigr)-42\,m(1+S|f|)\log(1+S|f|),
+\]
+$B_1(V)=\min\{w,G(V)\}$ if $|f|\le\frac12$, $B_1(V)=w$ if $|f|>\frac12$, and
+\[
+B(V)=\inf_{t>0}B_1(tF,tf,t\lambda,w,m).
+\]
+Then
+\begin{enumerate}
+\item[(i)] $0\le B\le w$, and $B=w$ for $\lambda\le0$;
+\item[(ii)] $B$ satisfies \eqref{step} for all splittings described there (all three points in the domain); hence $N_0\le B$;
+\item[(iii)] $B(V)\le K\,F/\lambda\le174\,Q\log(1+Q)\,F/\lambda$ for $\lambda>0$.
+\end{enumerate}
+The function $B_1$, which is given in closed form, also satisfies \eqref{step} and $N_0\le B_1$, and $B_1(V)\le KF$ if $\lambda=1$.
+\end{theorem*}
+
+\noindent Hence $\mathbf B_Q\le B$ (with $x_1=f$, $x_2=-\lambda$, $x_3=F$, $x_4=w$, $x_5=m$), and for $[w]_{A_1}\le Q$, $|\varepsilon_J|\le1$, $\lambda>0$
+\[
+w\Bigl\{t\in I:\Bigl|\sum_{J\in\mathcal D(I)}\varepsilon_J(\varphi,h_J)h_J(t)\Bigr|\ge\lambda\Bigr\}\le\frac K\lambda\int_I|\varphi|\,w .
+\]
+So the scheme of \cite{NRVV15}, \S4, gives the sharp order $C(Q)\lesssim Q\log Q$ with one Bellman function and without extrapolation. The order cannot be improved, by the lower bounds in Section~\ref{sec:prev}.
+
+\begin{proof}
+Put $y=1-\lambda$, $\rho=1+S|f|$ and $A=3w-\rho w^2/(S^2m)-m$, so that $G=KF+y^2A-42m\rho\log\rho$. We work on the larger domain $D$: $F\ge|f|m$, $0<m\le w\le Sm$.
+
+\emph{Step 1: the region where $B_1<w$.} Let $|f|\le\frac12$. Then $\rho w^2/(S^2m)\le\rho w/S\le w$, so $w\le A\le3w$. The function $r\mapsto(1+r)\log(1+r)$ is convex and vanishes at $0$, and $S|f|\le Q$; so
+$42m\rho\log\rho\le84(Q+1)\log(1+Q)|f|m\le(K-4Q)F$. Hence $G\ge4QF+y^2w\ge0$. It follows that $B_1=w$ if $|y|\ge1$, and also if $|f|=\frac12$, because then $4QF\ge2Qm=Sm\ge w$. So $B_1$ is continuous on $D$, $0\le B_1\le w$, and
+$B_1<w$ only if $|f|<\frac12$ and $|y|<1$.
+
+\emph{Step 2: monotonicity in $m$.} For $|f|<\frac12$, $|y|<1$ we have $\partial_mG=y^2(\rho w^2/(S^2m^2)-1)-42\rho\log\rho\le(\rho-1)-42\rho\log\rho\le0$. So $B_1$ does not increase in $m$ on $D$.
+
+\emph{Step 3: concavity for fixed $m$.} By homogeneity let $m=1$, and write $w=S\sigma$, $\sigma\le1$. Consider a segment with $|f|<\frac12$, $|y|<1$ along which $|dy|\le|df|$; let $e$, $\gamma$ be the derivatives of $\rho$ and $\sigma$ along
+it, and $z=|y\gamma|$. As long as $f$ does not change its sign, $|dy|\le|e|/S$, and since $0\le A\le3S$, $1\le\rho\le1+Q\le S$,
+\begin{align*}
+G''&=2(y')^2A+4yy'\bigl(3S\gamma-e\sigma^2-2\rho\sigma\gamma\bigr)-y^2\bigl(4e\sigma\gamma+2\rho\gamma^2\bigr)-\frac{42e^2}\rho\\
+&\le\frac{6e^2}S+\Bigl(12z|e|+\frac{4e^2}S\Bigr)+4z|e|-2\rho z^2-\frac{42e^2}\rho\ \le\ \frac{10e^2}\rho+\frac{32e^2}\rho-\frac{42e^2}\rho=0,
+\end{align*}
+where we used $16z|e|\le2\rho z^2+32e^2/\rho$. At $f=0$ the function $G$ has a concave kink: its derivative in $|f|$ there is $-S(y^2\sigma^2+42)<0$. So $G$ is concave on the segment. Now take any segment in $D$ with fixed $m$ and
+$|dy|\le|df|$. The function $h=w-B_1\ge0$ is continuous on it and convex on every interval where $h>0$; hence it is convex, and $B_1=w-h$ is concave on the segment.
+
+\emph{Step 4: the one-step inequality.} Let $V,V_+,V_-$ be as in \eqref{step}, and let $V_\pm'$ be $V_\pm$ with $m_\pm$ replaced by $m=\min(m_+,m_-)$. Since $w_\pm\le w_++w_-=2w\le2Qm=Sm$, the points $V'_\pm$ are in $D$. By Steps 2 and 3,
+$\frac12(B_1(V_+)+B_1(V_-))\le\frac12(B_1(V_+')+B_1(V_-'))\le B_1(V)$. The dilations $(F,f,\lambda)\mapsto(tF,tf,t\lambda)$ preserve the domain and the splittings, so the infimum $B$ satisfies \eqref{step} too.
+
+\emph{Step 5: the rest.} If $\lambda\le0$, then $1-t\lambda\ge1$ for all $t>0$ and $B(V)=w$ by Step~1. If $\varphi$ has the means $f\pm d$ over $I_\pm$, then the set in the definition of $N_0$ is the union of those halves $I_\pm$ on which $\lambda_\pm=\lambda\mp\varepsilon_Id<0$; there
+$B(V_\pm)=B_1(V_\pm)=w_\pm$ for the data $V_\pm$ of the halves, and \eqref{step} gives $N_0\le B$ and $N_0\le B_1$. For (iii) take $t=1/\lambda$: if $|f|\le\lambda/2$, then $B(V)\le G(F/\lambda,f/\lambda,1,w,m)\le KF/\lambda$; if $|f|>\lambda/2$, then $B(V)\le w\le Qm<2QF/\lambda$. The weak-type bound follows by iterating
+\eqref{step} for $B_1$ along the dyadic tree, starting at $\lambda=1$ (after scaling), because $B_1=w$ where the transform has absolute value at least $1$; for infinite sums use the a.e.\ convergence of the partial sums and Fatou's lemma.
+\end{proof}
+
+\noindent\textbf{Idea behind the formula.} Without weights the exact function for $\lambda>F$ is $\inf_{t>0}\bigl[(1-t\lambda)^2-t^2f^2+2tF\bigr]$, with Burkholder's function in brackets. Here $(1-\lambda)^2$ is multiplied by a quantity comparable to
+$w$, and $f^2$ is replaced by the entropy term $m(1+S|f|)\log(1+S|f|)$. The dangerous product $y\,dy\,dw$ is absorbed by the concavity in $w$, which grows linearly in $|f|$, together with the convexity of the entropy term; the entropy term also
+pays for the wrong monotonicity in $m$ that the first correction causes. This is where the logarithm comes from.
+
+\smallskip\noindent\textbf{Credit and novelty.} The bound $C(Q)\lesssim Q\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP}; Os\k{e}kowski \cite{Os17} proved it with explicit special functions for the dual $L^p$ estimate and extrapolation. The
+supersolution above is new as far as we can tell.
+
+\smallskip\noindent\textbf{What remains open.} The exact Bellman function $\mathbf B_Q$, the associated Monge--Amp\`ere boundary value problem, and the exact value of $C(Q)$. The constants $84$ and $42$ are not optimized.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit records: \texttt{targets/weak-type-supersolution/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NRVV15} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
 \bibitem{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958.
 \bibitem{LOP} A.~K. Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math.\ Res.\ Lett.\ \textbf{16} (2009), no.~1, 149--156.
+\bibitem{IV17} P.~Ivanisvili and A.~Volberg, \emph{Martingale transform and square function: some weak and restricted weak sharp weighted estimates}, preprint (2017), arXiv:1711.10578.
+\bibitem{Brz21} M.~Brzozowski, \emph{Sharp weighted inequalities for martingales}, PhD thesis, University of Warsaw, 2020.
 \bibitem{Os21} A.~Os\k{e}kowski, \emph{Explicit counterexamples to the weak Muckenhoupt--Wheeden conjecture}, Math.\ Z. \textbf{298} (2021), 1727--1734; DOI 10.1007/s00209-020-02656-9.
 \bibitem{Os17} A.~Os\k{e}kowski, \emph{Weighted inequalities for martingale transforms and stochastic integrals}, Mathematika \textbf{63} (2017), no.~2, 433--450; DOI 10.1112/S0025579316000322.
 \bibitem{Os18} A.~Os\k{e}kowski, \emph{A weighted weak-type bound for Haar multipliers}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{148} (2018), no.~3, 643--658; DOI 10.1017/S0308210517000415.

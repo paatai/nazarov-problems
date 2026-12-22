@@ -2,47 +2,37 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/fiid-three-colouring
 
-**Status: draft 1, before the paper audits.** The results of the target passed their checks (`targets/fiid-three-colouring/AUDIT.md`, verdicts VERIFIED for the main results and for the extension).
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 - Title: *Factor of i.i.d. colourings of regular trees and the measurable chromatic number of F₂*. Problem N193.
-- 12 pages, 17 references. Draft finished 23:27 PT, 21 December 2026.
+- 13 pages, 19 references. Final version of 00:40 PT, 22 December 2026.
 
 | file | md5 |
 |---|---|
-| `main.tex` | 8fd20217b7ea4d0ccdc6e99b76ad5ce5 |
-| `main.pdf` | f403fef61e1f428ac6abfd99b1fb519c |
-| `code/check.py` (integers and fractions of the standard library only; runs in a few seconds; output `code/check.out`) | 1a2b28e86ab46945a17234615fb1c7a0 |
+| `main.tex` | 04aaae7dd6634bfa250ea3216bee0326 |
+| `main.pdf` | 8efa1ef9d3da751edddadbb0c78fe617 |
+| `code/check.py` (unchanged; exact arithmetic, a few seconds; output `code/check.out`) | 1a2b28e86ab46945a17234615fb1c7a0 |
+| `AUDIT_paper_1.md` (0 fatal, 2 major, 8 minor) | bcc99b05cfe4ab3f26223e0177194637 |
+| `AUDIT_paper_2.md` (0 fatal, 0 major, 7 minor) | 1f434b44d502b0d11dfa5a18ff48e075 |
 
-Sources: `constructor_A.md` (0c404de87c9f95dfb927f045b95a6f54), `audit_hostile_A.md` (232145102756582d598dd95752ac890f), `blind_reconstruction_A.md` (bbc3b04b8f8caa24325821209e79f0cc), `audit_extension_B.md` (4a60b2a0b2443a6e114f49eb592381b1).
+Audited version: `main.tex` 8fd20217b7ea4d0ccdc6e99b76ad5ce5. The changes are listed in `REVISIONS.md`. No theorem, proof or number of a statement has changed, except that a missing half-line was added in the proof of Proposition 3.5 and hypotheses were written out in Theorem 1.5 and Remark 2.6.
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull boxes; auxiliary files removed. The PDF contains a time stamp, so its md5 changes with every build.
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. The PDF contains a time stamp, so its md5 changes with every build.
 
-## Main statements
-1. Theorem 1.1: if x g′(x) < g(x) on (0,1] for the explicit polynomial g = g_(d,k), then T_d has an Aut(T_d)-FIID proper k-colouring.
-2. Theorem 1.2: this gives k colours for all k ≥ 3 and 3 ≤ d ≤ 1 + k log k.
-3. Theorem 1.3: least number of colours 3 for d = 3, 4; 3 or 4 for d = 5; 4 for d = 6; 4 or 5 for d = 7, 8, 9; 5 or 6 for d = 10, 11, 12.
-4. Corollary 1.4: measurable chromatic number of the Bernoulli shifts of F_n (3 for n = 2, 4 for n = 3), exact and approximate.
-5. Theorem 1.5: k(1−1/k)^(d/2) ≥ 1 is necessary, also for approximate colourings and for all simply transitive groups.
+Sources: `constructor_A.md` (0c404de87c9f95dfb927f045b95a6f54), `audit_hostile_A.md` (232145102756582d598dd95752ac890f), `blind_reconstruction_A.md` (bbc3b04b8f8caa24325821209e79f0cc), `audit_extension_B.md` (version of 23:27 PT, 21 December, 4a60b2a0b2443a6e114f49eb592381b1) in `targets/fiid-three-colouring`.
 
-## Which proofs are used
-- *Theorem 1.1:* the proof of the blind reconstruction (one uniformly random order of all vertices). It is shorter than the proof in `constructor_A.md` (small time steps, differential equations, finite certificate). So the lemma on finite influence and the certificates of `constructor_A.md` are not needed in the paper.
-- *Theorem 1.2:* a new, shorter proof by the writer (Lemma 3.4, Proposition 3.5). The statement is Theorem B of `audit_extension_B.md`, which has a different proof; the writer has read that proof line by line.
-- *Theorem 1.5:* the first moment count of the blind reconstruction.
+## What is known and what is new
+- **Known:** χ_FIID(T_d) = (1+o(1)) d/log d, also for the full group Aut(T_d) (upper bound: Bernshteyn, Invent. Math. 233 (2023), Theorem 3.9; lower bound: Rahman and Virág). The greedy algorithm with forced colours and its range k log k on random graphs (Achlioptas and Molloy, FOCS 1997, Theorem 2). The lower bound of Theorem 1.5 in substance (Molloy and Reed; Aronesty).
+- **New as far as we know:** exact 3-colourings of T_4, 4-colourings of T_5 and T_6, and the other upper bounds in Theorem 1.3; the explicit condition d − 1 ≤ k log k for every d; the criterion of Theorem 1.1.
 
-## What was checked by whom
-- **By at least two readers:** Theorem 1.3 for d ≤ 6; Theorem 1.5; Corollary 1.4 for n = 2, 3 and base [0,1]; the statement of Theorem 1.2 (two proofs); condition (1.2) for (9,5) and (12,6) (Sturm chains, exact root counts, Bernstein coefficients).
-- **Theorem 1.1:** proved in the blind reconstruction and read line by line by the writer, who is also the author of the hostile audit. The hostile audit itself concerns the other proof of the upper bounds.
-- **Checked only by the writer; the paper auditors should read them carefully:** Lemma 3.4 and Proposition 3.5 (the new proof), Remark 2.5 (condition (1.2) is almost necessary for the rule), Corollary 1.4 for the approximate number and for general base spaces. Remark 2.6 (the colouring is not finitary) is a sketch in the blind reconstruction; the full proof is by the writer.
+## Who checked what
+Every statement of the paper was checked by both paper auditors, in addition to the writer. This includes the statements that only the writer had checked before (Lemma 3.4, Proposition 3.5, Remarks 2.5 and 2.6, Corollary 1.4 for the approximate number and for general base spaces).
 
-## Deviations from the reports
-- Not in the paper: 6 colours for d = 13 (on the sheet N193). It needs type-dependent activation and the certificate for (13,6) with Proposition 7 of `constructor_A.md`. Theorem 1.2 gives 7 colours for d = 13.
-- Corrections of the hostile audit: F1 (the asymptotic constant is known) and F2 (credits) are in Sections 1.2, 1.3 and Remark 4.1; F3 and F4 concern the other proof.
-- Added credit: Problem 6.61 of the survey of Kechris and Marks.
+Not in the paper, because only one reader checked it or because it needs another method: 6 colours for d = 13 (on the sheet N193, two checks, other method); the exponential speed of convergence and the lead for a finitary 3-colouring of T_4 (`AUDIT_paper_2.md`, Sections 7 and 8; one reader); the limits of the method for other pairs (d,k) (`audit_extension_B.md`, Section 7, added later; one reader).
 
-## Points that a referee should check first
-1. Lemma 2.3, Step 1, Case 1: the event Q_i, the case distinction after it, and the factor (1−r)g′(x_(n−1)(r))/(d−1); then Step 2 (small steps in t).
-2. The proof of Theorem 1.1: the two applications of (R2).
-3. Lemma 3.4 (the convex combination) and Proposition 3.5 (inequality (3.4), the constants 0.51 and 0.45, the integer check for 6 ≤ k ≤ 99).
-4. Lemma 3.3: the Bernstein coefficients (`code/check.out`).
-5. Theorem 1.5, Step 2 (vertices that are not good) and Step 3 (inequality (4.3)).
-6. Credits in Section 1.2. The search for earlier exact colourings is described in `audit_hostile_A.md`, Section 3, point 11.
+## Deviations from the audits
+1. Where both audits treat the same point (credit to Bernshteyn, credit to Achlioptas and Molloy, Problem 6.61, questions of Thornton, Proposition 3.5), one merged text is used. Bernshteyn's result is cited as Theorem 3.9; his Theorem 1.2 is the same statement.
+2. Achlioptas and Moore: both proposed texts say more or less than the source. According to its abstract, random graphs of average degree at most 4.03 are almost surely 3-colourable, and only a constant fraction of the 4-regular graphs. The paper now says this.
+3. Remark 2.5 quotes the simulations of both auditors (10⁵ to 4·10⁶ vertices, eight runs, 71.9 % to 74.1 %).
+4. Small additions that no audit asked for: two half-sentences in the abstract and one in Section 1.4 with the same credits; two unused macros removed.
+5. The optional patch of audit 2 (`code_audit2/optional.diff`) is not applied.

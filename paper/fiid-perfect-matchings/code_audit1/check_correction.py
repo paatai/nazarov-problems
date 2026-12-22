@@ -1,20 +1,25 @@
 # Curated by Paata Ivanisvili
-# Propositions 4.1 and 6.1 on large tori: the function z is built exactly as in the
-# proofs and (i), (ii), (iii) are tested. (ii) is tested over ALL odd sets by the
-# Padberg-Rao reduction to a minimum odd cut (Gomory-Hu tree).
+# Propositions 4.1 and 6.1 on tori: the function z is built exactly as in the proofs, and
+# (i), (ii), (iii) are tested. (ii) is tested over ALL odd sets A (all pairs (A,I) for k>=2)
+# by the Padberg-Rao reduction to a minimum odd cut in a Gomory-Hu cut tree.
 # For k>=2 every edge e=(u,v) is split by a middle point m_e with the capacities
-# 1-z(e) on {u,m_e} and z(e) on {m_e,v}; odd cuts then correspond to the pairs (A,I)
-# with k|A|+|I| odd, and their capacity is Psi_{A,I}(z) (or at least 1).
-# The radius R is much smaller than in the paper; this tests the construction, not the constants.
+# 1-z(e) on {u,m_e} and z(e) on {m_e,v}; the odd cuts then correspond to the pairs (A,I)
+# with k|A|+|I| odd, and the capacity is Psi_{A,I}(z) (or at least 1).
+# R is much smaller than in (4.3), but so large that z is positive (and 1-z for k>=2).
+# The last lines show what happens if R is too small.
 import random, sys
 from collections import deque
+import numpy as np
 import networkx as nx
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import maximum_flow, breadth_first_order
 
 random.seed(7)
+SCALE = 10**7
 
 
 def kagome(n):
-    # d=4, not bipartite, one-ended lattice; |dA|>=d+1 for |A|>=2
+    # d=4, not bipartite, one-ended, |dA|>=d+1 for |A|>=2
     G = nx.Graph()
     for i in range(n):
         for j in range(n):
@@ -25,8 +30,7 @@ def kagome(n):
     return G
 
 
-def snub(n):
-    # square lattice with one diagonal (triangular lattice), d=6
+def triang(n):
     G = nx.Graph()
     for i in range(n):
         for j in range(n):
@@ -45,7 +49,6 @@ def dist_to(G, U):
 
 
 def odd_cycle(G, x):
-    # a shortest odd cycle through x: the shortest closed walk of odd length from x is a cycle here
     par = {(x, 0): None}; q = deque([(x, 0)])
     while q:
         s = q.popleft()
@@ -67,89 +70,97 @@ def build_z(G, F, k, delta, R):
     degF = {x: 0 for x in G}
     for a, b in F: degF[a] += 1; degF[b] += 1
     U = [x for x in G if degF[x] < k]
-    D = dist_to(G, U) if U else {x: 10**9 for x in G}
-    z, t = {}, {}
+    D = dist_to(G, U)
+    z = {}
     for a, b in G.edges():
         e = key(a, b)
-        t[e] = max(delta, 1 - min(D[a], D[b]) / R)
-        z[e] = (1 - t[e]) * (e in F) + t[e] * k / d
+        t = max(delta, 1 - min(D[a], D[b]) / R)
+        z[e] = (1 - t) * (e in F) + t * k / d
     eta = {x: k - sum(z[key(x, y)] for y in G[x]) for x in G}
     assert all(abs(eta[x]) < 1e-12 for x in U)
     assert max(abs(v) for v in eta.values()) <= (1 if k == 1 else d) / R + 1e-12
     for x in G:
-        if abs(eta[x]) > 0:
+        if abs(eta[x]) > 1e-15:
             c = odd_cycle(G, x)
             for i in range(len(c) - 1):
                 z[key(c[i], c[i + 1])] += eta[x] * 0.5 * (-1) ** i
     return z, U, D
 
 
-def min_odd_cut_matching(G, z):
-    H = nx.Graph()
-    for (a, b), v in z.items(): H.add_edge(a, b, capacity=v)
-    T = nx.gomory_hu_tree(H, flow_func=nx.algorithms.flow.preflow_push)
-    best = 9.0
-    for a, b, w in list(T.edges(data='weight')):
-        T.remove_edge(a, b)
-        s = len(nx.node_connected_component(T, a))
-        if s % 2: best = min(best, w)
-        T.add_edge(a, b, weight=w)
+def min_odd_cut(edges, lab):
+    # edges: list (u,v,capacity); lab: parity labels. Gusfield's version of the cut tree.
+    names = list(lab); idx = {x: i for i, x in enumerate(names)}; n = len(names)
+    r, c, w = [], [], []
+    for u, v, cap in edges:
+        q = int(round(cap * SCALE)); i, j = idx[u], idx[v]
+        r += [i, j]; c += [j, i]; w += [q, q]
+    C = csr_matrix((np.array(w, dtype=np.int32), (r, c)), shape=(n, n)); C.sort_indices()
+    p = np.zeros(n, int); fl = np.zeros(n)
+    for s in range(1, n):
+        t = p[s]
+        f = maximum_flow(C, s, t)
+        res = C - f.flow; res.data = np.maximum(res.data, 0); res.eliminate_zeros()
+        X = np.zeros(n, bool); X[breadth_first_order(res, s, return_predecessors=False)] = True
+        assert not X[t]
+        fl[s] = f.flow_value
+        for i in range(n):
+            if i != s and X[i] and p[i] == t: p[i] = s
+        if X[p[t]]:
+            p[s] = p[t]; p[t] = s; fl[s] = fl[t]; fl[t] = f.flow_value
+    T = nx.Graph(); T.add_nodes_from(range(n))
+    for i in range(1, n): T.add_edge(i, int(p[i]), weight=fl[i] / SCALE)
+    # parities of the subtrees
+    order = list(nx.dfs_postorder_nodes(T, 0)); par = dict(nx.dfs_predecessors(T, 0))
+    S = {i: lab[names[i]] % 2 for i in range(n)}; best = float('inf')
+    for i in order:
+        if i == 0: continue
+        if S[i] % 2: best = min(best, T[i][par[i]]['weight'])
+        S[par[i]] += S[i]
     return best
 
 
-def min_odd_cut_k(G, z, k):
-    H = nx.Graph(); lab = {x: k for x in G}
-    for (a, b), v in z.items():
-        m = ('m', a, b)
-        H.add_edge(a, m, capacity=1 - v); H.add_edge(m, b, capacity=v)
-        lab[m] = 1; lab[a] += 1
-    T = nx.gomory_hu_tree(H, flow_func=nx.algorithms.flow.preflow_push)
-    best = 9.0
-    for a, b, w in list(T.edges(data='weight')):
-        T.remove_edge(a, b)
-        s = sum(lab[x] for x in nx.node_connected_component(T, a))
-        if s % 2: best = min(best, w)
-        T.add_edge(a, b, weight=w)
-    return best
-
-
-def random_k_matching(G, k, defects):
-    # maximal degree-constrained set by random greedy, then improvement by a maximum matching for k=1
-    if k == 1:
-        for a, b in G.edges(): G[a][b]['w'] = random.random()
-        M = {key(a, b) for a, b in nx.max_weight_matching(G, maxcardinality=True, weight='w')}
-        for e in random.sample(sorted(M), defects): M.discard(e)
-        return M
-    F, used = set(), nx.Graph(G)
+def k_matching(G, k, defects):
+    F, H = set(), nx.Graph(G)
     for _ in range(k):
-        for a, b in used.edges(): used[a][b]['w'] = random.random()
-        M = {key(a, b) for a, b in nx.max_weight_matching(used, maxcardinality=True, weight='w')}
-        F |= M; used.remove_edges_from(M)
+        W = nx.Graph(H)
+        for a, b in W.edges(): W[a][b]['weight'] = random.randint(1, 5)
+        M = {key(a, b) for a, b in nx.max_weight_matching(W, maxcardinality=True)}
+        F |= M; H.remove_edges_from(M)
     for e in random.sample(sorted(F), defects): F.discard(e)
     return F
 
 
 def run(name, G, k, delta, R, defects):
     d = G.degree(next(iter(G)))
-    F = random_k_matching(G, k, defects)
+    F = k_matching(G, k, defects)
     z, U, D = build_z(G, F, k, delta, R)
     s = max(abs(sum(z[key(x, y)] for y in G[x]) - k) for x in G)
     far = [x for x in G if D[x] > R]
     dev = max([sum(abs(z[key(x, y)] - (key(x, y) in F)) for y in G[x]) for x in far], default=float('nan'))
-    cut = min_odd_cut_matching(G, z) if k == 1 else min_odd_cut_k(G, z, k)
-    print(f"{name:8s} n={len(G):4d} d={d} k={k} delta={delta} R={R:2d} unmatched={len(U):2d}  "
-          f"(i) max|z(E_x)-k|={s:.1e}  range of z=[{min(z.values()):.4f},{max(z.values()):.4f}]  "
-          f"(ii) min over odd sets={cut:.6f}  (iii) far points={len(far)}, max dev={dev:.3f} (bound {4*k*delta:.2f})")
+    if k == 1:
+        cut = min_odd_cut([(a, b, max(v, 0)) for (a, b), v in z.items()], {x: 1 for x in G})
+    else:
+        lab = {x: k for x in G}; E = []
+        for (a, b), v in z.items():
+            v = min(max(v, 0), 1); m = ('m', a, b)
+            E += [(a, m, 1 - v), (m, b, v)]; lab[m] = 1; lab[a] += 1
+        cut = min_odd_cut(E, lab)
+    print(f"{name:7s} |V|={len(G):4d} d={d} k={k} delta={delta} R={R:2d} unmatched={len(U):2d} | (i) error {s:.0e} | "
+          f"z in [{min(z.values()):.4f},{max(z.values()):.4f}] | (ii) min over odd sets {cut:.5f} | "
+          f"(iii) {len(far)} far points, max {dev:.3f} <= {2*k*delta + delta/2:.2f}")
     sys.stdout.flush()
-    return cut
+    return cut, min(z.values()), max(z.values())
 
 
-ok = True
-for G, name in ((kagome(10), 'kagome'), (snub(16), 'triang')):
-    for defects in (1, 2, 4):
-        ok &= run(name, G, 1, 0.2, 6, defects) > 1 - 1e-7
-for G, name, ks in ((kagome(8), 'kagome', (2,)), (snub(10), 'triang', (2, 3))):
-    for k in ks:
-        for defects in (1, 3):
-            ok &= run(name, G, k, 0.1, 5, defects) > 1 - 1e-7
-print("all minima over odd sets are at least 1:", ok)
+if __name__ == '__main__':
+    good = True
+    for name, G, k, delta, R, de in (
+            ('kagome', kagome(16), 1, 0.4, 16, 1), ('kagome', kagome(16), 1, 0.4, 16, 3),
+            ('triang', triang(24), 1, 0.4, 16, 1), ('triang', triang(24), 1, 0.4, 16, 3),
+            ('kagome', kagome(14), 2, 0.4, 16, 1), ('kagome', kagome(14), 2, 0.4, 16, 3),
+            ('triang', triang(18), 2, 0.4, 12, 1), ('triang', triang(18), 3, 0.4, 12, 2)):
+        c, lo, hi = run(name, G, k, delta, R, de)
+        good &= c > 1 - 1e-4 and lo > 0 and (k == 1 or hi < 1)
+    print("all minima over odd sets are at least 1 (up to rounding of the capacities):", good)
+    print("R too small (the hypothesis on R is needed):")
+    run('kagome', kagome(10), 1, 0.2, 6, 1)

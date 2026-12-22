@@ -6,7 +6,7 @@ whose mean over great circles is b_p = (w1^2 - w3^2)(1 + w2^2 + ... + w2^(2p-2))
 Method: polar axis e2, V = sin(theta)^2 h_p(cos theta) cos(2 phi); Pi_n V Pi_n splits into four tridiagonal blocks (cos/sin, m even/odd).
 The function is sampled on a grid with ppw points per wavelength 2 pi/n; grid points of equal sign are joined; at a grid cell with alternating
 signs the sign of the bilinear interpolation at its saddle point decides (exact crossings, which occur by symmetry, are not joined).
-Regions with |f| <= 1e-10 max|f| are not counted.
+Regions with |f| <= 1e-10 max|f| are not counted; their share of the area of the sphere is printed.
 
 usage: count_nodal_domains.py n p ppw step            every step-th eigenfunction, ordered by the eigenvalue of Pi_n V Pi_n
        count_nodal_domains.py n 0 ppw samples random  Gaussian random spherical harmonics"""
@@ -95,6 +95,7 @@ class Counter:
         self.Nt, self.Np = n*ppw//2, n*ppw
         th = (np.arange(self.Nt)+.5)*np.pi/self.Nt
         self.T = legendre(n, np.cos(th))
+        self.w = np.sin(th)/np.sin(th).sum()  # area weights of the rows
         ph = (np.arange(self.Np)+.5)*2*np.pi/self.Np
         m = np.arange(n+1)[:, None]
         self.C, self.S = np.cos(m*ph)/np.sqrt(np.pi), np.sin(m*ph)/np.sqrt(np.pi)
@@ -128,7 +129,7 @@ class Counter:
         e = np.concatenate(e, 1)
         _, comp = connected_components(coo_matrix((np.ones(e.shape[1], np.int8), (e[0], e[1])), shape=(K, K)), directed=False)
         big = np.bincount(lab[a > 1e-10*M].ravel(), minlength=K) > 0
-        return len(np.unique(comp[big])), float(np.mean(a <= 1e-10*M))
+        return len(np.unique(comp[big])), float(np.mean(a <= 1e-10*M, axis=1)@self.w)
 
 
 if __name__ == "__main__":
@@ -155,7 +156,7 @@ if __name__ == "__main__":
     d = r[:, 1]/n**2
     print(f"V_p, p={p}, n={n}, {ppw} points per wavelength, {len(r)} of {len(ev)} eigenfunctions, shifts in [{ev[0][0]:.3f},{ev[-1][0]:.3f}]: D/n^2 mean {d.mean():.4f}, "
           f"median {np.median(d):.4f}, 75% {np.quantile(d,.75):.4f}, 90% {np.quantile(d,.9):.4f}, max {d.max():.4f}; share with D/n^2 < 0.03: {np.mean(d<.03):.2f}; "
-          f"mean unresolved area {r[:,2].mean():.3f} [{time.time()-t0:.0f}s]", flush=True)
+          f"share of the sphere (by area) not counted: mean {r[:,2].mean():.4f}, max {r[:,2].max():.4f} [{time.time()-t0:.0f}s]", flush=True)
     for a, b in ((-1.1, -.9), (-.9, -.5), (-.5, -.1), (-.1, .1), (.1, .5), (.5, .9), (.9, 1.1)):
         m = (r[:, 0] >= a) & (r[:, 0] < b)
         if m.any():

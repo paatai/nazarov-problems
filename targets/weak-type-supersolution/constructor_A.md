@@ -181,3 +181,15 @@ Mathematika \textbf{63} (2017), no.~2, 433--450; DOI 10.1112/S0025579316000322.
 ```
 
 Also for the sheet: the published title of \cite{NRVV18} is *On weak weighted estimates of the martingale transform and a dyadic shift*; and the condition "|y_{1+}−y_{1−}| = |y_{2+}−y_{2−}|" quoted in the precise restatement (a) should be replaced by |λ_+−λ_−| = |f_+−f_−|, with m = min(m_+,m_−) (see the end of §3).
+
+---
+
+## Errata after the audit (22 December 2026)
+
+Required by `audit_hostile_A.md` (F1–F5). No change in the mathematics of §§1–3.
+
+* **E1 (F1).** §7, "For w ≡ 1 the construction reduces to the homogenization … of Burkholder's function" is wrong: for Q = 1, w = m = 1 one has G = KF+y²(3−(1+2|f|)/4−1)−42(1+2|f|)log(1+2|f|). Read "the construction is modelled on".
+* **E2 (F2).** (2.8), Lemma 3.1, §3.2 are numbers of arXiv:1612.03958v1. In the published version (Anal. PDE 11 (2018), 2089–2109) the exact unweighted function is Theorem 2.14, (2-19), credited there to Reznikov, Vasyunin and Volberg (2013), and the one-step inequality is Theorem 2.7; it is stated there for f_± = f±a, λ_± = λ±ta or λ∓ta, 0 ≤ t ≤ 1, m = min(m_+,m_−), i.e. for the admissible splittings of §1. The remark in §5 that the sheet has the arXiv title of source (b) is wrong.
+* **E3 (F4).** §4: arXiv:1711.10578 uses multipliers with values −1 and 0 ((3.2) there), not ±1; as a lower bound for the class |ε_J| ≤ 1 it is what is needed here. For signs: Osękowski 2021.
+* **E4 (F5).** B_1 itself, which is given in closed form, dominates N_0: in the proof of Lemma 4, λ_± < 0 gives 1−λ_± > 1, hence B_1(V_±) = w_±. With the one-step inequality and B_1(F,f,1,w,m) ≤ KF this already proves the weak-type estimate; the infimum over t only makes the function homogeneous.
+* Lemma 4 holds with the same proof if φ is not constant on the two halves of I.

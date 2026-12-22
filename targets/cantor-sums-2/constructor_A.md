@@ -181,3 +181,16 @@ give $\mathrm{Leb}(C_{1/3}+\lambda C_{1/4})=0$ for a dense $G_\delta$ set of $\l
 \bibitem{Pou15} M.~Pourbarat, \emph{Stable intersection of middle-$\alpha$ Cantor sets}, Commun.\ Contemp.\ Math.\ \textbf{17} (2015), no.~5, 1550030; DOI 10.1142/S0219199715500303, arXiv:1306.5879.
 \bibitem{Tso26} G.~Tsoukalas et al., Science \textbf{394} (2026), no.~6820, 234--239; DOI 10.1126/science.aej2213; statement and proof in Appendix B.4 of arXiv:2605.22763v2.
 ```
+
+---
+
+## Errata after the audit (22 December 2026)
+
+No step of a proof changes. The points below come from `audit_hostile_A.md` (F1–F5) and from `blind_reconstruction_A.md`.
+
+1. **Credits (F1; Section 9 and sheet text (iii)).** To be added: P. Mendes, F. Oliveira, Nonlinearity 7 (1994), 329–343, Theorem D, and M. Pourbarat, Discrete Contin. Dyn. Syst. 38 (2018), 4259–4278, Theorem 2. For rational log b/log a the sum C_a+C_b can be the full interval [0,2] below the thickness line; for irrational log b/log a it never is, so C_a+C_b ≠ [0,2] for the pair of Theorem 1. M. Pourbarat, Ergodic Theory Dynam. Systems 43 (2023), 1712–1736, Example 2, has an explicit pair of homogeneous Cantor sets with irrational ratio and thickness product 2/3, but one of these sets has eight pieces. So the word "new" in Theorem 1 refers to an explicit pair of *central* Cantor sets C_a, C_b with irrational log b/log a.
+2. **Sheet text (iv) (F2)** was not used: the derivation of Theorem 2 from the published density theorem was already on the sheet, among the previous results.
+3. **Section 8 (F3)** quotes an older version of the sheet.
+4. **Section 7, item 7 (F4).** The failure of the search proves nothing about pairs of Pisot numbers.
+5. **Theorem 1 (ii) can be strengthened:** C_a+C_b ⊃ [0.0002, 1.9998]. This is proved in `blind_reconstruction_A.md`, Section 4, with another set, and was checked again by `code_audit_A/check_blind_R.py`. The sheet has this version.
+6. **Earlier work in this project (F5).** Theorem 1 was already proved, for the same pair, in `targets/cantor-sums-measure` (9 December 2026, both checks positive), with C_a+C_b ⊃ [0.01, 1.98997], together with the pair (0.283, 0.375) and a box of half-width 10^{−7}. It was judged known in kind (Pourbarat 2015) and not a partial answer to question (a). This judgement stands; Sections 8 and 9 above must be read with it.

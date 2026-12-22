@@ -1,0 +1,32 @@
+Curated by Paata Ivanisvili
+Outputs of the programs of hostile audit A (targets/cantor-sums-2)
+
+=== third_verifier.py ../code_A/certificate.txt.xz   (about 5 s CPU)
+pair a = 1413/5000, b = 751/2000; cells of L: 3275104, covered: 3275104; boxes: 28146; digits used: at most 8 of C_a, 10 of C_b; quarterings inside a cell: at most 5; nodes 817410; candidates rejected by the exact check: 0
+smallest number of cells of L in a row: 616; row(s) with s = 1: [1948], complete; S_N/S_0 = 9.8555 > max(1/a, 1/b) = 3.5386
+PROPOSITION 3 VERIFIED (closed form, exact rational arithmetic)
+
+=== negative control: the same with the pair (1/4,1/3)
+NOT COVERED: cell 24 252
+=== negative control: the same with an empty list of deleted cells
+NOT COVERED: cell 0 308
+
+=== end_to_end.py
+a=1413/5000, b=751/2000: digits to depth 40 found for 400 of 400 random z in [0.68,1.32]; largest |x+y-z| = 9.5e-23
+a=1/4, b=1/3: digits to depth 40 found for 109 of 400 random z in [0.68,1.32]; largest |x+y-z| = 6.4e-25
+random (s,t) in L: digits to depth 30 found for 400 of 400
+
+=== gaps_check.py   (about 45 s)
+number of gaps of this kind with x > 1e-150: 4
+first ones (family, index, r, x, 1-r/x):
+   ('a', 97, 4.156926804833745e-54, 4.163519960386894e-54, 0.001583553247223167)
+   ('a', 128, 4.017317747224497e-71, 4.0345725923141255e-71, 0.004276746717235664)
+   ('b', 205, 3.88241592390675e-88, 3.89556466112885e-88, 0.0033753097088343245)
+   ('b', 245, 3.752062017555329e-105, 3.758097740724938e-105, 0.0016060580607584443)
+
+=== check_blind_R.py   (first four lines: program of the blind reconstruction; last line: own check)
+slabs 9602 mu range 0.30119421 3.32057938 rounds 22 intervals 16907
+check 1 of (P): True  [-0.3,0.3] in the slabs of mu=1: True [[(-0.99982323, 0.99982323)]]
+every slab has a nondegenerate interval, range covers a factor 1/b: True
+check 2 of (P): boxes 136397 boxes without an image inside R: 0
+property (P) holds for all 9602 slabs and 16907 intervals (exact rational arithmetic); mu = 1: c in [-0.99982323, 0.99982323], so C_a+C_b contains [0.00017677, 1.99982323]; M_K b >= M_0: True

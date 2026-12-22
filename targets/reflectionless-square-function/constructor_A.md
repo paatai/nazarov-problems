@@ -6,7 +6,7 @@ Constructor A. Started Monday 21 December 2026, 21:04 PT.
 
 **Status: PARTIAL (complete proofs for the ranges stated).**
 Proved: for 1<s<4/3 and every d>=3 the only nice reflectionless measure for the s-Riesz transform in R^d is 0. This answers Question 1.2(a) of Jaye–Nazarov 2019 (N052(a)) for these s, answers Question 10.4 (N055) for them, and gives the
-maximum principle of Eiderman–Nazarov (N047) for these s. For other non-integer s in (1,d-1) with s<=3, or s>=d-3, or d<=11, a power lower bound for the growth of non-zero reflectionless measures is proved; it answers Question 10.4 also for s in [4/3,8/5), (2,12/5) and (3,16/5) (d<=11 in the last case).
+maximum principle of Eiderman–Nazarov (N047) for these s. For other non-integer s in (1,d-1) with s<=3, or s>=d-3, or d<=11, power lower bounds for the growth of non-zero reflectionless measures μ are proved: along a sequence of radii with every exponent below 2⌈s⌉/3, which is larger than s/2; and for all large radii with an exponent that is larger than s/2 for s in [4/3,1.808), (2,2.561) and (3,3.288). So Question 10.4 (N055) is answered also for the latter s. Moreover μ vanishes on sets of dimension less than ⌈s⌉.
 **Not claimed:** N052(a) for non-integer s in [4/3,d-1); anything for integer s. The precise obstruction is described in Section 10.
 **Dependence:** the proofs do not use the results of `targets/riesz-square-function`. The technique is the same (a quadratic form about each point, diagonalized by the Mellin transform and spherical harmonics), but the identity is new.
 From the literature we use only the general theory of reflectionless measures in Jaye–Nazarov 2018 (Lemma 7.1, formulas (3.16), (3.18), (4.1), Lemma 5.2, Lemma 8.4), and for N047 two lemmas of Eiderman–Nazarov 2018.
@@ -22,11 +22,14 @@ A nice measure μ is *reflectionless* for the s-Riesz transform if <R(fμ),1>_μ
 
 **Theorem 1 (N052(a) for 1<s<4/3).** Let d>=3 and 1<s<4/3. Every nice measure on R^d that is reflectionless for the s-Riesz transform is the zero measure.
 
-**Theorem 2 (growth, N055).** Let d>=3 and let s in (1,d-1) be not an integer. Suppose that (P): s<=3, or s>=d-3, or d<=11 (so there is no restriction on s if d<=11). Let ⌈s⌉ be the smallest integer >= s and κ*=min{2, 2(⌈s⌉-s)}. If μ is a non-zero nice reflectionless measure for the s-Riesz transform, then for every κ in (0,κ*)
+**Theorem 2 (growth and dimension, N055).** Let d>=3 and let s in (1,d-1) be not an integer, k=⌈s⌉. Suppose that (P): s<=3, or s>=d-3, or d<=11 (so there is no restriction on s if d<=11). Let μ be a non-zero nice reflectionless measure for the s-Riesz transform (so s>=4/3 by Theorem 1).
 
-    liminf_{R->∞} R^{-κ} μ(B(0,R)) > 0.
+(a) For every g<2k/(3s+3-2k): liminf_{R->∞} R^{-g}μ(B(0,R)) = ∞.
+(b) For every g<2k/3: limsup_{R->∞} R^{-g}μ(B(0,R)) = ∞.
+(c) For μ-almost every x and every t<k: μ(B(x,r))=o(r^t) as r->0. In particular μ(E)=0 if H^t(E)<∞ for some t<k.
 
-In particular Question 10.4 of [JN19] (is μ(B(0,R))>=R^{s/2+ε} for large R, with some ε>0?) has a positive answer for s in (1,8/5), for s in (2,12/5), and for s in (3,16/5) if d<=11 (for s in (1,4/3) because there is no such μ).
+By (a), Question 10.4 of [JN19] (is μ(B(0,R))>=R^{s/2+ε} for all large R, with some ε>0?) has a positive answer for 1<s<(1+√97)/6=1.808..., for 2<s<(1+√17)/2=2.561..., and for 3<s<(5+√217)/6=3.288... if d<=11 (for s in (1,4/3) because there is no such μ).
+By (b), for every non-integer s with (P) the lower bound holds with an exponent larger than s/2 along a sequence of radii. (For example, if d=3 and 4/3<=s<2, the exponents are 4/(3s-1) for all large R and 4/3 along a sequence.)
 
 **Theorem 3 (maximum principle, N047, for 1<s<4/3).** Let d>=3 and 1<s<4/3. There is C=C(d,s) such that for every ρ>=0, continuous with compact support, and μ=ρdx: sup_{R^d}|R^sμ| <= C sup_{supp μ}|R^sμ|.
 
@@ -48,10 +51,10 @@ For κ=0 this is the identity of `targets/riesz-square-function`. There the posi
 | Claim | Tag | Uses from the literature |
 |---|---|---|
 | Theorem 4 | [proved] | Funk–Hecke formula, one classical integral |
-| Proposition 4.1 (upper bound for reflectionless measures) | [proved] | [JN18, (3.16), (3.18), (4.1), Lemmas 5.2, 7.1] |
+| Proposition 4.1 (upper bounds for reflectionless measures) | [proved] | [JN18, (3.16), (3.18), (4.1), Lemmas 5.2, 7.1] |
 | Proposition 5.4 (lower bound by compactness) | [proved] | nothing |
-| Proposition 6.1 (main estimate) | [proved] | the above |
-| Theorem 1, Theorem 2 | [proved] | Proposition 6.1 |
+| Lemmas 6.1, 6.2, Proposition 6.3 (main estimate) | [proved] | the above |
+| Theorem 1, Theorem 2 | [proved] | Proposition 6.3 |
 | Theorem 3 | [proved] | Theorem 1, [EN18, Lemma 2.2], a Cotlar type inequality, [JN18, Lemma 8.4] |
 | Proposition 5.4 fails at κ_c=2(k-s) for an integer k in (s,s+1) (10.1); k-planes are reflectionless in the sense of [JN18] (10.2) | [proved] | [JN18, Section 4] (definition) |
 | The plane lemma (10.2), hence N052(a) for s in [4/3,2) | [conditional on the plane lemma, which is open] | – |
@@ -167,9 +170,17 @@ Fix χ in C_c^∞(B(0,2)), 0<=χ<=1, χ=1 on B(0,1), χ_R=χ(./R), and a radial 
 
 If μ is 1-nice, then θ_ν<=min(1,m r^{-s}), Φ<=m, H_κ(ε)<∞, m<=(2R)^s. J_κ(ρ):=∫R^sρ.R^{s'}ρ dρ, s'=s+κ.
 
-**Proposition 4.1.** Let μ be a 1-nice reflectionless measure, 0<κ<=κ_1, 0<ε<=R. Then
+**Proposition 4.1.** Let μ be a 1-nice reflectionless measure, 0<κ<=κ_1, 0<ε<=R, and let J^0=J^0(κ,ε,R) be the number defined in 4.2. Then
 
-    J_κ(ν_ε) <= C { ε^{-κ}∫_0^∞Φ(r)ω_κ(r/ε)dr/r + ( H_κ(ε) m R^{-κ} )^{1/2} }.
+(a) |J_κ(ν_ε)-J^0| <= Cε^{-κ}∫_0^∞Φ(r)ω_κ(r/ε)dr/r;
+(b) for every η in (0,1], with ℓ=1+log(1/η): |J^0| <= C{ (H_κ(ε)·mR^{-κ}η^{2-κ}ℓ^2)^{1/2} + mR^{-κ}·(mR^{-s})η^{-(s+κ-1)}ℓ };
+(c) if 0<g<s, C_1>=1, μ(B(0,t))<=C_1t^g for all t>=1, and R>=1, then for every η in (0,1]
+
+    |J^0| <= C_κ{ H_κ(ε)·[η^2h_κ(4R)+C_1^3η^{-2s}R^{3g-2s-κ}] }^{1/2},    h_κ(R'):=∫∫_0^∞θ_{ν'}(x,r)^2r^{-κ}(dr/r)dν'(x), ν'=χ_{R'}μ,
+
+where C_κ depends on d,s,κ_1 and also on κ.
+
+For η=1, (b) says |J^0| <= C{(H_κ(ε)mR^{-κ})^{1/2}+mR^{-κ}}, because mR^{-s}<=2^s. (b) uses only this for Theorem 1; the parameter η and (c) are needed for the exponents of Theorem 2.
 
 **4.1. Facts from [JN18].** Let μ be a non-trivial 1-nice reflectionless measure (if μ=0 there is nothing to prove). Here K=K_s, α=1. For δ>0 let K_δ(v)=K_s(v)(|v|/max(|v|,δ))^{s+1}; so |K_δ(v)|<=min(|v|^{-s},δ^{-s}), K_δ is odd, and
 |K_δ(u)-K_δ(v)|<=C|u-v||u|^{-s-1} if |u-v|<=|u|/2. Let S_δ=-T̄_{μ,δ}(1) with the function T̄_{μ,δ}(1) of [JN18, Definition 3.4]. Then S_δ is a continuous R^d-valued function on R^d and
@@ -215,30 +226,44 @@ Cε^{-κ}θ_{4ε}∫_ε^∞θ_r(ε/r)^{1+κ}dr/r<=Cε^{-κ}∫_ε^∞θ_r^2(ε/r
 (iii) *The region ϱ<4ε, the part with K_s.* This is (1/2)K_s(a-b).[F(a)-F(b)], at most ϱ^{1-s}sup_{B(a,4ε)}|∇F|<=Cϱ^{1-s}ε^{-κ-1}∫_ε^∞θ_r(ε/r)^{1+κ}dr/r. Since s>1, ∫_{ϱ<4ε}ϱ^{1-s}dν(b)<=C∫_0^{8ε}θ_r r dr/r. So the contribution is at most
 Cε^{-κ}[∫_0^{8ε}θ_r(r/ε)dr/r][∫_ε^∞θ_r(ε/r)^{1+κ}dr/r]<=Cε^{-κ}∫_0^∞θ_r^2ω_κ(r/ε)dr/r. Integrate over a. QED (4.3)
 
-**4.3. The second step: the reflectionless property.** *Claim:*
+This is 4.1(a).
 
-    (4.4)   |J^0| <= C ( H_κ(ε) m R^{-κ} )^{1/2}.
+**4.3. The second step: the reflectionless property.** By dominated convergence (|K_δ|<=|K_s|) and the oddness of K_δ, J^0=lim_{δ->0}∫F(x).R^s_δν(x)dν(x) with R^s_δν(x)=∫K_δ(x-y)χ_R(y)dμ(y). Let V_δ(x)=R^s_δν(x)-χ_R(x)S_δ(x). By (F3) for the components of χ_R^2F in Lip_0, ∫F.χ_RS_δdν=∫χ_R^2F.S_δdμ->0. So
 
-*Proof.* By dominated convergence (|K_δ|<=|K_s|) and the oddness of K_δ, J^0=lim_{δ->0}∫F(x).R^s_δν(x)dν(x) with R^s_δν(x)=∫K_δ(x-y)χ_R(y)dμ(y). Let V_δ(x)=R^s_δν(x)-χ_R(x)S_δ(x). By (F3) for the components of χ_R^2F in Lip_0, ∫F.χ_RS_δdν=∫χ_R^2F.S_δdμ->0. So
+    (4.4)   J^0=lim_{δ->0}∫F.V_δdν=lim_{δ->0}(1/2)∬K^{εε}(x-z).[V_δ(x)-V_δ(z)]dν(x)dν(z),    K^{εε}=K_{s'}*φ_ε*φ_ε (odd).
 
-    J^0=lim_{δ->0}∫F.V_δdν=lim_{δ->0}(1/2)∬K^{εε}(x-z).[V_δ(x)-V_δ(z)]dν(x)dν(z),    K^{εε}=K_{s'}*φ_ε*φ_ε (odd).
+For x in R^d and ϱ>0 put N(x,ϱ)=∫_ϱ^∞θ_μ(x,t)min(1,R/t)dt/t+ϱ^{-1}∫_0^{6ϱ}θ_μ(x,t)dt. *Let x,z in B(0,2R), ϱ=|x-z|>=δ. Then*
 
-*Let x,z in B(0,2R), ϱ=|x-z|>=δ. Then*
+    (4.5)   |V_δ(x)-V_δ(z)| <= C(ϱ/R)[ N(x,ϱ)+N(z,ϱ)+|S_ϱ(z)| ].
 
-    (4.5)   |V_δ(x)-V_δ(z)| <= C(ϱ/R)L(ϱ),    L(ϱ)=1+log^+(R/ϱ).
+Indeed, by (F2), V_δ(x)-V_δ(z)=∫[K_δ(x-y)-K_δ(z-y)](χ_R(y)-χ_R(x))dμ(y)-(χ_R(x)-χ_R(z))S_δ(z). In the integral:
+- over |y-x|>=2ϱ it is at most C∫_{|y-x|>=2ϱ}ϱ|x-y|^{-s-1}min(1,|x-y|/R)dμ(y)<=C(ϱ/R)∫_ϱ^∞θ_μ(x,t)min(1,R/t)dt/t;
+- over |y-x|<2ϱ the part with K_δ(x-y) is at most (C/R)∫_{|y-x|<2ϱ}|x-y|^{1-s}dμ(y)<=(C/R)∫_0^{4ϱ}θ_μ(x,t)dt;
+- over |y-x|<2ϱ, K_δ(z-y)(χ_R(y)-χ_R(x))=K_δ(z-y)(χ_R(y)-χ_R(z))+K_δ(z-y)(χ_R(z)-χ_R(x)). The first part is treated as before, with z in place of x (|y-z|<3ϱ). For the second part,
+  ∫_{|y-x|<2ϱ}K_δ(z-y)dμ(y)=∫[K_δ-K_ϱ](z-y)dμ(y)+∫_{|y-x|<2ϱ}K_ϱ(z-y)dμ(y), because K_δ-K_ϱ vanishes outside B(0,ϱ) and B(z,ϱ) is contained in {|y-x|<2ϱ}. The first integral is S_δ(z)-S_ϱ(z) by (F2); the second is at most ϱ^{-s}μ(B(z,3ϱ))<=CN(z,ϱ).
 
-Indeed, by (F2), V_δ(x)-V_δ(z)=∫[K_δ(x-y)-K_δ(z-y)](χ_R(y)-χ_R(x))dμ(y)-(χ_R(x)-χ_R(z))S_δ(z). The last term is <=Cϱ/R by (F1). In the integral:
-- over |y-x|>=2ϱ it is at most C∫_{|y-x|>=2ϱ}ϱ|x-y|^{-s-1}min(1,|x-y|/R)dμ(y)<=C(ϱ/R)L(ϱ);
-- over |y-x|<2ϱ the part with K_δ(x-y) is at most (C/R)∫_{|y-x|<2ϱ}|x-y|^{1-s}dμ(y)<=Cϱ/R;
-- over |y-x|<2ϱ, K_δ(z-y)(χ_R(y)-χ_R(x))=K_δ(z-y)(χ_R(y)-χ_R(z))+K_δ(z-y)(χ_R(z)-χ_R(x)). The first part is treated as before (|y-z|<3ϱ). In the second part |χ_R(z)-χ_R(x)|<=Cϱ/R, and
-  ∫_{|y-x|<2ϱ}K_δ(z-y)dμ(y)=∫[K_δ-K_ϱ](z-y)dμ(y)+∫_{|y-x|<2ϱ}K_ϱ(z-y)dμ(y), because K_δ-K_ϱ vanishes outside B(0,ϱ) and B(z,ϱ) is contained in {|y-x|<2ϱ}. The first integral is S_δ(z)-S_ϱ(z)=O(1) by (F2), (F1); the second is at most ϱ^{-s}μ(B(x,2ϱ))<=C.
-This proves (4.5). The pairs with |x-z|<δ contribute nothing in the limit: |V_δ|<=C(1+log^+(R/δ)) on B(0,2R), |K^{εε}|<=Cε^{-s'}, and (ν×ν){|x-z|<δ}<=mδ^s. By (4.1) and (4.5), and since |x-z|<4R on supp ν×supp ν,
+So the second part contributes -(χ_R(z)-χ_R(x))[S_δ(z)-S_ϱ(z)+O(N(z,ϱ))]. The two terms with S_δ(z) cancel, and |χ_R(z)-χ_R(x)|<=Cϱ/R. This proves (4.5).
+The pairs with |x-z|<δ contribute nothing in the limit in (4.4): |V_δ|<=C(1+log^+(R/δ)) on B(0,2R), |K^{εε}|<=Cε^{-s'}, and (ν×ν){|x-z|<δ}<=mδ^s. Recall |K^{εε}(u)|<=C(ε+|u|)^{-s'} and |x-z|<4R on supp ν×supp ν.
+
+**4.4. Proof of (b).** By θ_μ<=1 and (F1), N(x,ϱ)+|S_ϱ(z)|<=CL(ϱ) with L(ϱ)=1+log^+(R/ϱ). As ϱL(ϱ)<=CεL(ε) for ϱ<=ε<=R, (4.4) and (4.5) give
 
     |J^0| <= (C/R)∬(ε+|x-z|)^{-s'}|x-z|L(|x-z|)dν(x)dν(z) <= (C/R)∫dν(x)∫_ε^{16R}θ_ν(x,r)r^{1-κ}L(r)dr/r.
 
-By the Cauchy–Schwarz inequality this is at most (C/R)H_κ(ε)^{1/2}(m∫_0^{16R}r^{2-κ}L(r)^2dr/r)^{1/2}<=CH_κ(ε)^{1/2}(mR^{-κ})^{1/2}, because 2-κ>=2-κ_1>0. QED (4.4)
+The part r<ηR is, by the Cauchy–Schwarz inequality, at most (C/R)H_κ(ε)^{1/2}(m∫_0^{ηR}r^{2-κ}L(r)^2dr/r)^{1/2}<=CH_κ(ε)^{1/2}(mR^{-κ}η^{2-κ}ℓ^2)^{1/2}, because 2-κ>=2-κ_1>0.
+In the part r>=ηR use θ_ν(x,r)<=mr^{-s} and L(r)<=ℓ: it is at most (C/R)m^2ℓ∫_{ηR}^∞r^{1-κ-s}dr/r<=Cm^2R^{-κ-s}η^{-(s+κ-1)}ℓ, because s+κ-1>=s-1>0. QED (b)
 
-(4.3) and (4.4) prove Proposition 4.1.
+**4.5. Proof of (c).** (i) *S_T(z)->0 as T->∞ for every z, and |S_ϱ(z)|<=2s∫_ϱ^∞θ_μ(z,t)dt/t for all z and ϱ>0.*
+For T>=1 and |z|<=3T, (F2) gives |S_T(z)-S_T(0)|<=C|z|∫max(|y|,T)^{-s-1}dμ(y)<=CC_1T^{g-s}. There are arbitrarily large T with μ(B(0,3T))<=3^{s+1}μ(B(0,T)) and μ(B(0,T))>0; otherwise μ(B(0,3^jT_0))>=3^{(s+1)j}μ(B(0,T_0)) for some T_0 and all j, and μ is not nice.
+For such T let ψ in Lip_0 with 1_{B(0,T)}<=ψ<=1_{B(0,2T)}, ||ψ||_{Lip}<=1/T. By (F3), (F2) and the oddness of the kernels ∫S_Tψdμ=lim_{δ->0}(1/2)∬[K_T-K_δ](x-y)(ψ(x)-ψ(y))dμ(x)dμ(y). As |K_T-K_δ|<=2|.|^{-s} and K_T-K_δ=0 outside B(0,T),
+|∫S_Tψdμ|<=T^{-1}∫_{B(0,3T)}∫_{|x-y|<T}|x-y|^{1-s}dμ(y)dμ(x)<=CT^{-1}∫_{B(0,3T)}∫_0^{2T}θ_μ(x,t)dtdμ(x). Let 0<η<1. For t<=ηT use θ_μ<=1, for ηT<=t<=2T use θ_μ(x,t)<=(ηT)^{-s}μ(B(0,5T))<=CC_1η^{-s}T^{g-s}. So |∫S_Tψdμ|<=C(η+C_1η^{-s}T^{g-s})μ(B(0,3T)), and with the first estimate |S_T(0)|<=C(η+C_1η^{-s}T^{g-s}) for these T. Letting T->∞ along a sequence T_j of such radii and then η->0 we get S_{T_j}(0)->0, hence S_{T_j}(z)->0 for every z.
+For all z and ϱ<T, |S_ϱ(z)-S_T(z)|<=2∫min(|z-y|^{-s},ϱ^{-s})dμ(y)=2s∫_ϱ^∞θ_μ(z,t)dt/t by (F2); this is finite and tends to 0 as ϱ->∞ since g<s. With T=T_j->∞ both statements follow.
+(ii) For x in B(0,2R) and t>=R the ball B(x,t) is contained in B(0,3t), so θ_μ(x,t)<=CC_1t^{g-s} and ∫_R^∞θ_μ(x,t)dt/t<=CC_1R^{g-s}. By (4.5) and (i), |V_δ(x)-V_δ(z)|<=C(ϱ/R)[N_0(x,ϱ)+N_0(z,ϱ)] with N_0(x,ϱ)=∫_ϱ^∞θ_μ(x,t)dt/t+ϱ^{-1}∫_0^{6ϱ}θ_μ(x,t)dt.
+Let N_1(x,r)=∫_{r/4}^∞θ_μ(x,t)dt/t+r^{-1}∫_0^{6r}θ_μ(x,t)dt. Then N_0(x,ϱ)<=4N_1(x,r) for r/4<=ϱ<=r, and (ϱ/ε)N_0(x,ϱ)<=CN_1(x,r) for ϱ<=ε<=r<=2ε (note ϱ∫_ϱ^εθ_μdt/t<=∫_0^εθ_μdt). Summing over dyadic shells in (4.4), and using the symmetry between x and z,
+
+    |J^0| <= (C/R)∫dν(x)∫_ε^{16R}θ_ν(x,r)r^{1-κ}N_1(x,r)dr/r <= (C/R)H_κ(ε)^{1/2}( ∫dν(x)∫_0^{16R}r^{2-κ}N_1(x,r)^2dr/r )^{1/2}.
+
+By Hardy's inequalities (with constants depending on κ>0 and on 2-κ>=2-κ_1) and the bound for the tail, ∫_0^{16R}r^{2-κ}N_1(x,r)^2dr/r<=C_κ{∫_0^{100R}θ_μ(x,t)^2t^{2-κ}dt/t+C_1^2R^{2-κ+2(g-s)}}.
+Divide by R^2. For t<=ηR we have R^{-2}t^{2-κ}<=η^2t^{-κ}, and θ_μ(x,t)=θ_{ν'}(x,t), ν'=χ_{4R}μ>=ν, because x in B(0,2R), t<=R; this part gives at most η^2h_κ(4R) after integration against ν. For ηR<=t<=100R we have θ_μ(x,t)<=(ηR)^{-s}μ(B(0,102R))<=CC_1η^{-s}R^{g-s}. Since m<=μ(B(0,2R))<=CC_1R^g, the remaining terms give at most CC_1^3η^{-2s}R^{g-κ+2(g-s)}. QED (c)
 
 ---
 
@@ -304,25 +329,40 @@ Finally the pairs with ε<=r<=Nε contribute at most ε^{-κ}∫_ε^{Nε}Φ(r)dr
 
 # 6. The main estimate: removal of the small scales by induction on κ
 
-**Proposition 6.1.** Let 1<s<d, 0<κ_1<2, s+κ_1<d, and assume (P) and (NI). There is C, depending only on d,s,κ_1, such that for every 1-nice reflectionless measure μ and every R>0, with ν=χ_Rμ,
+In this section 1<s<d, 0<κ_1<2, s+κ_1<d, and (P) and (NI) hold; μ is a 1-nice reflectionless measure, R>0, ν=χ_Rμ, m=ν(R^d), and 0<κ<=κ_1. H_κ(0+)=∫_0^∞Φ(r)r^{-κ}dr/r=∫∫_0^∞θ_ν(x,r)^2r^{-κ}(dr/r)dν(x)=h_κ(R).
 
-    ∫∫_0^∞ θ_ν(x,r)^2 r^{-κ_1}(dr/r)dν(x) <= C R^{-κ_1}ν(R^d) <= C R^{-κ_1}μ(B(0,2R)).
+**Lemma 6.1.** *Let 𝔅>0 and A_1>=1 be such that |J^0(κ,ε,R)|<=A_1{(H_κ(ε)𝔅)^{1/2}+𝔅} for all 0<ε<=R. Then, with a constant C_0>=1 depending only on d,s,κ_1,A_1,*
 
-*Step 1: a two-ended inequality.* Let 0<κ<=κ_1, 0<ε<=R. By 5.4, (3.8) for ρ=ν_ε>=0 and ψ_1^κ,...,ψ_N^κ (the constants C(ψ_i^κ) are bounded for κ in [0,κ_1]), and 4.1,
-H_κ(ε)<=C{J_κ(ν_ε)+ε^{-κ}∫Φω_κ(r/ε)dr/r}<=C{ε^{-κ}∫_0^∞Φ(r)ω_κ(r/ε)dr/r+(H_κ(ε)mR^{-κ})^{1/2}}. Since H_κ(ε)<∞, the last term is absorbed: there is C_0=C_0(d,s,κ_1)>=1 with
+    (6.1)   H_κ(ε) <= C_0{ ε^{-κ}∫_0^∞Φ(r)ω_κ(r/ε)dr/r + 𝔅 }     for 0<ε<=R;
 
-    (6.1)   H_κ(ε) <= C_0{ ε^{-κ}∫_0^∞Φ(r)ω_κ(r/ε)dr/r + mR^{-κ} }     for all κ in (0,κ_1], 0<ε<=R.
+*and if H_κ(0+)<∞, then H_κ(0+)<=C_0𝔅.*
+Proof. By 5.4, (3.8) for ρ=ν_ε>=0 and ψ_1^κ,...,ψ_N^κ (the constants C(ψ_i^κ) are bounded for κ in [0,κ_1]), and 4.1(a),
+H_κ(ε)<=C{J_κ(ν_ε)+ε^{-κ}∫Φω_κ(r/ε)dr/r}<=C{|J^0|+ε^{-κ}∫Φω_κ(r/ε)dr/r}. Since H_κ(ε)<∞, the term (H_κ(ε)𝔅)^{1/2} is absorbed. This is (6.1).
+Let H_κ(0+)<∞. With t=r/ε, ∫_0^∞ε^{-κ}ω_κ(r/ε)dε/ε=r^{-κ}∫_0^∞t^κω_κ(t)dt/t<=(1+1/(2λ))r^{-κ}, because a_κ-κ>=2λ. So the function ε->ε^{-κ}∫Φω_κ(r/ε)dr/r is integrable on (0,∞) with respect to dε/ε, and it tends to 0 along some sequence ε_j->0. Use (6.1) for ε=ε_j. QED
 
-*Step 2: the induction step.* Put γ_0=[4C_0(2+1/(2λ))]^{-1}<=1/8. *If κ in (0,κ_1], 0<γ<=γ_0 and ∫_0^RΦ(r)r^{γ-κ}dr/r<∞, then H_κ(0+)=∫_0^∞Φ(r)r^{-κ}dr/r<=2C_0mR^{-κ}.*
-Proof. Suppose H_κ(0+)>2C_0mR^{-κ}. H_κ is non-increasing and continuous, so there is ε_2 in (0,R] with H_κ(ε)>2C_0mR^{-κ} for 0<ε<=ε_2. For these ε, (6.1) gives H_κ(ε)<=2C_0ε^{-κ}∫_0^∞Φ(r)ω_κ(r/ε)dr/r. Multiply by ε^γ and integrate over (0,ε_2) with respect to dε/ε. With X=∫_0^{ε_2}Φ(r)r^{γ-κ}dr/r<∞ the left side is
+**Lemma 6.2 (finiteness).** *H_κ(0+)<∞ for all κ in (0,κ_1].*
+Proof. By 4.1(b) with η=1 the hypothesis of Lemma 6.1 holds for every κ in (0,κ_1] with 𝔅=mR^{-κ} and one constant A_1=A_1(d,s,κ_1). So (6.1) holds for all κ in (0,κ_1] with one constant C_0=C_0(d,s,κ_1) and 𝔅=mR^{-κ}.
+*Step 1.* Put γ_0=[4C_0(2+1/(2λ))]^{-1}<=1/8. *If κ in (0,κ_1], 0<γ<=γ_0 and ∫_0^RΦ(r)r^{γ-κ}dr/r<∞, then H_κ(0+)<∞.*
+Suppose H_κ(0+)=∞. H_κ is non-increasing and continuous, so there is ε_2 in (0,R] with H_κ(ε)>2C_0mR^{-κ} for 0<ε<=ε_2. For these ε, (6.1) gives H_κ(ε)<=2C_0ε^{-κ}∫_0^∞Φ(r)ω_κ(r/ε)dr/r. Multiply by ε^γ and integrate over (0,ε_2) with respect to dε/ε. With X=∫_0^{ε_2}Φ(r)r^{γ-κ}dr/r<∞ the left side is
 
     γ^{-1}∫_0^∞Φ(r)r^{-κ}min(r,ε_2)^γdr/r = γ^{-1}[X+ε_2^γH_κ(ε_2)].
 
 On the right side, for r<ε_2: ∫_0^∞ε^{γ-κ}ω_κ(r/ε)dε/ε=r^{γ-κ}[1/(a_κ-κ+γ)+1/(1+κ-γ)]<=r^{γ-κ}[1/(2λ)+2]. For r>=ε_2: ∫_0^{ε_2}ε^{γ-κ}(ε/r)^{a_κ}dε/ε=ε_2^{γ-κ}(ε_2/r)^{a_κ}/(a_κ-κ+γ)<=(1/(2λ))ε_2^γr^{-κ}, because a_κ>κ.
-So the right side is at most 2C_0(2+1/(2λ))[X+ε_2^γH_κ(ε_2)]. As γ^{-1}>=4C_0(2+1/(2λ)) and 0<X+ε_2^γH_κ(ε_2)<∞ (note H_κ(ε_2)>0), this is a contradiction. QED
-*Step 3: the induction.* Φ<=m. So the hypothesis of Step 2 holds for κ=γ_0/2 (or κ=κ_1, if κ_1<γ_0/2) and γ=γ_0, and H_κ(0+)<∞ for this κ. If H_κ(0+)<∞ for some κ<κ_1, then for κ'=min(κ+γ_0,κ_1) the hypothesis of Step 2 holds with γ=κ'-κ<=γ_0, hence H_{κ'}(0+)<∞. After finitely many steps κ_1 is reached, and Step 2 gives H_{κ_1}(0+)<=2C_0mR^{-κ_1}. QED
+So the right side is at most 2C_0(2+1/(2λ))[X+ε_2^γH_κ(ε_2)]. As γ^{-1}>=4C_0(2+1/(2λ)) and 0<X+ε_2^γH_κ(ε_2)<∞ (note H_κ(ε_2)>0), this is a contradiction.
+*Step 2: the induction.* Φ<=m. So the hypothesis of Step 1 holds for κ=min(γ_0/2,κ_1) and γ=γ_0, and H_κ(0+)<∞ for this κ. If H_κ(0+)<∞ for some κ<κ_1, then for κ'=min(κ+γ_0,κ_1) the hypothesis of Step 1 holds with γ=κ'-κ<=γ_0, hence H_{κ'}(0+)<∞. After finitely many steps κ_1 is reached. For κ<κ_1, H_κ(0+)<=H_κ(R)+R^{κ_1-κ}H_{κ_1}(0+)<∞. QED
 
-*Remark.* No a priori information at small scales is used: the induction starts with the trivial bound Φ<=m. The constants are uniform as κ->0 because (3.6), 4.1 and 5.4 are.
+*Remark.* No a priori information at small scales is used: the induction starts with the trivial bound Φ<=m. The constant C_0 of Lemma 6.2 is uniform as κ->0 because (3.6), 4.1(a), 4.1(b) and 5.4 are.
+
+**Proposition 6.3.** (a) *Let a_*=min(1,mR^{-s}) and p=(2-κ)/(s+1). Then, with C depending only on d,s,κ_1,*
+
+    ∫∫_0^∞θ_ν(x,r)^2r^{-κ}(dr/r)dν(x) <= CmR^{-κ}a_*^p(1+log(1/a_*))^2 <= C'mR^{-κ},     m<=μ(B(0,2R)).
+
+(b) *Suppose that 0<g<s, C_1>=1 and μ(B(0,t))<=C_1t^g for all t>=1. Then for all R>=1 and η in (0,1], with C_κ' depending on d,s,κ_1,κ,*
+
+    h_κ(R) <= C_κ'{ η^2h_κ(4R)+C_1^3η^{-2s}R^{3g-2s-κ} }.
+
+Proof. By Lemma 6.2 all the quantities are finite. (a) By 4.1(b) the hypothesis of Lemma 6.1 holds with 𝔅=mR^{-κ}[η^{2-κ}ℓ^2+(mR^{-s})η^{-(s+κ-1)}ℓ]. Take η=a_*^{1/(s+1)}. If mR^{-s}<=1, then η^{2-κ}=a_*^p and (mR^{-s})η^{-(s+κ-1)}=a_*^{1-(s+κ-1)/(s+1)}=a_*^p. If mR^{-s}>1, then η=1 and mR^{-s}<=2^s.
+(b) By 4.1(c) the hypothesis of Lemma 6.1 holds with 𝔅 equal to the bracket and A_1=C_κ. QED
 
 ---
 
@@ -330,15 +370,24 @@ So the right side is at most 2C_0(2+1/(2λ))[X+ε_2^γH_κ(ε_2)]. As γ^{-1}>=4
 
 Let μ be a non-zero nice reflectionless measure; after multiplication by a constant it is 1-nice. Choose R_0>0 with μ(B(0,R_0))>0. For R>=R_0 and ν=χ_Rμ: if x in B(0,R_0) and 2R_0<=r<=4R_0, then B(x,r) contains B(0,R_0), where χ_R=1; so θ_ν(x,r)>=(4R_0)^{-s}μ(B(0,R_0)). Therefore
 
-    (7.1)   ∫∫_0^∞θ_ν(x,r)^2r^{-κ_1}(dr/r)dν(x) >= c(μ,R_0,s,κ_1) > 0     for all R>=R_0.
+    (7.1)   h_κ(R)=∫∫_0^∞θ_ν(x,r)^2r^{-κ}(dr/r)dν(x) >= c(μ,R_0,s,κ) > 0     for all R>=R_0.
 
-**7.1. Theorem 2.** Let s in (1,d-1) be not an integer with (P), and 0<κ<κ*=min{2,2(⌈s⌉-s)}. Take κ_1=κ. Then κ_1<2; s<=s+t/2<⌈s⌉ for 0<=t<=κ_1, so (NI) holds; and ⌈s⌉<=d-1 (as s<d-1), so s+κ_1<2⌈s⌉-s<⌈s⌉+1<=d.
-By (7.1) and Proposition 6.1, c<=CR^{-κ}μ(B(0,2R)) for R>=R_0. This is Theorem 2.
-Question 10.4 asks for an exponent larger than s/2. κ*>s/2 means s<4 and ⌈s⌉-s>s/4, that is s<(4/5)⌈s⌉: s in (1,8/5), (2,12/5), (3,16/5). In the last case s<=3 fails and s>=d-3 means d<=6, so (P) means d<=11 (and d>s+1 gives d>=5).
+**7.1. Theorem 1.** Let d>=3, 1<s<4/3. Then s<2(2-s), and we can choose κ_1 with s<κ_1<2(2-s)<2. As ⌈s⌉=2<=d-1, we have s+κ_1<4-s<3<=d; (P) holds since s<=3; and s<=s+t/2<2 for 0<=t<=κ_1, so (NI) holds. Since μ is 1-nice, (7.1) and Proposition 6.3(a) with κ=κ_1 give 0<c<=CR^{-κ_1}(2R)^s for all R>=R_0. For R->∞ the right side tends to 0, a contradiction. So μ=0. QED
 
-**7.2. Theorem 1.** Let d>=3, 1<s<4/3. Then s<2(2-s), and we can choose κ_1 with s<κ_1<2(2-s)<2. As in 7.1 (⌈s⌉=2<=d-1), the hypotheses of Proposition 6.1 hold. Since μ is 1-nice, (7.1) and Proposition 6.1 give 0<c<=CR^{-κ_1}(2R)^s for all R>=R_0. For R->∞ the right side tends to 0, a contradiction. So μ=0. QED
+**7.2. Theorem 2.** Let s in (1,d-1) be not an integer with (P), k=⌈s⌉, and 0<κ<2(k-s). Take κ_1=κ. Then κ_1<2; s<=s+t/2<k for 0<=t<=κ_1, so (NI) holds; and k<=d-1 (as s<d-1), so s+κ_1<2k-s<k+1<=d. So Section 6 applies for every κ<2(k-s).
+*(a)* Let s>=4/3. Then 2(k-s)<=s (for k=2 because s>=4/3, for k>=3 because 2(k-s)<2<s). Put g(κ)=(κ+2s)/(s+3-κ). It is increasing in κ, g(κ)<g(2(k-s))=2k/(3s+3-2k), and g(κ)<s for κ<s. Let g<2k/(3s+3-2k) and choose κ<2(k-s) with g<g(κ).
+Suppose that μ(B(0,2R_j))<=C_2R_j^g for a sequence R_j->∞. The function m->ma_*^p(1+log(1/a_*))^2, a_*=min(1,mR^{-s}), is increasing up to a constant factor. So by (7.1) and Proposition 6.3(a), 0<c<=CR_j^{-κ}·R_j^g·R_j^{(g-s)p}(1+log R_j)^2 with p=(2-κ)/(s+1) and C independent of j.
+The exponent g(1+p)-κ-sp is negative, because (κ+sp)/(1+p)=(κ+2s)/(s+3-κ)=g(κ)>g. This is a contradiction. So liminf_{R->∞}R^{-g}μ(B(0,R))=∞.
+*(b)* Let s>=4/3 and 0<g<2k/3. Then g<s (for k=2 because s>=4/3, for k>=3 because 2k/3<=k-1<s). Suppose that R^{-g}μ(B(0,R)) is bounded for R>=1, say by C_1. Choose κ<2(k-s) with 3g<2s+κ, and η in (0,1] with C_κ'η^2<=4^{-s-1}. Iterating Proposition 6.3(b), with e=3g-2s-κ<0,
 
-**7.3. Remark (what was used).** In 7.2 only the upper bound μ(B(0,R))=O(R^s) at infinity enters at the end: a nice reflectionless measure with μ(B(0,R_j))=o(R_j^κ) for some R_j->∞ and some κ<κ* is zero. For 1<s<4/3 this contains the case κ=s.
+    h_κ(R) <= 4^{-(s+1)J}h_κ(4^JR)+C_κ'C_1^3η^{-2s}Σ_{0<=j<J}4^{-(s+1)j}(4^jR)^e     for all J>=1, R>=1.
+
+By Proposition 6.3(a), h_κ(4^JR)<=C(4^JR)^{s-κ}, so the first term tends to 0 as J->∞, and h_κ(R)<=C''R^e. For R->∞ this contradicts (7.1). So limsup_{R->∞}R^{-g}μ(B(0,R))=∞.
+*(c)* By Proposition 6.3(a), for each κ<2(k-s) and R>0, ∫_0^∞θ_ν(x,r)^2r^{-κ}dr/r<∞ for ν-almost every x. As θ_ν(x,r)<=2^sθ_ν(x,r') for r<=r'<=2r, it follows that θ_ν(x,r)^2r^{-κ}->0, that is ν(B(x,r))=o(r^{s+κ/2}), as r->0. Since ν=μ on B(0,R) and R is arbitrary, and s+κ/2->k as κ->2(k-s), (c) follows. If H^t(E)<∞ for some t<k, then μ(E)=0 by the usual comparison of μ with H^t on sets where the upper t-density of μ vanishes. QED
+
+**7.3. Question 10.4.** For 1<s<4/3 there is no non-zero μ. For s>=4/3, (a) gives an exponent larger than s/2 if and only if 4k>s(3s+3-2k), that is 3s^2+(3-2k)s-4k<0. For k=2 this is s<(1+√97)/6; for k=3, s<(1+√17)/2; for k=4, s<(5+√217)/6; for k>=5 there is no such s in (k-1,k), because at s=k-1 the left side is k^2-5k>=0 and it is increasing in s there. (b) gives an exponent larger than s/2 along a sequence of radii for every s, because 2k/3>s/2.
+
+**7.4. Remark (what was used).** In 7.1 only the upper bound μ(B(0,R))=O(R^s) at infinity enters at the end. For 1<s<4/3 a stronger statement is true: a nice measure with μ(B(0,R_j))=o(R_j^κ) for some R_j->∞ and some κ<2(⌈s⌉-s), reflectionless, is zero, for all non-integer s with (P).
 
 ---
 

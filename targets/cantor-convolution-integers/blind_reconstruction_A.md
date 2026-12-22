@@ -2,19 +2,22 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): convolutions of Cantor measures with integer ratios (N189, N190)
 
-First version, 22 December 2026, 00:25 PT (proofs complete; tests and literature check follow).
+Final version, 22 December 2026, 00:41 PT (first version with all proofs: 00:20 PT; literature searched after that).
 
-**Input.** Only `blind_statements_A.md` (md5 0cb72856c2aea1b3aa650ff51f88300c). No other file of the target folder, no sheet of N189 or N190, and nothing of `targets/cantor-convolution-explicit-pair` was opened. Disclosure: earlier in the night, during a different task, I had seen cut-off one-line notes on N189/N190 in a literature log and in another target (singularity at special λ, a digit problem at λ = 1). They contain none of the statements or proofs below.
+**Input.** Only `blind_statements_A.md` (md5 0cb72856c2aea1b3aa650ff51f88300c). No other file of the target folder, no sheet of N189 or N190, and nothing in `targets/cantor-convolution-explicit-pair` was opened.
+**Disclosure.** In an earlier task (21 December, before 23:45 PT) a repository-wide search for other problems printed three lines about N189/N190, cut off after about 250 characters: two lines of `catalog/recheck/LOG.md` (new preprints on the sheet, among them arXiv:2604.18875; "the method of our theorem cannot reach algebraic λ") and one line of another target ("the case λ = 1 for Pisot pairs needs a new idea (the resonance method fails for fixed λ by Baker's theorem)"). The names of some files of the two targets on Cantor measures were visible in a file listing; the files were not opened. They contain none of the statements or proofs below. No search result came from a copy of this repository.
 
 ## 0. Verdicts
 
-| claim | verdict | route |
-|---|---|---|
-| Theorem C | **VALID** | mean of ‖ν^λ‖₂² over λ with an explicit tail bound, then nested rational intervals. Multiplicative independence is not needed, p, q ≥ 2 suffice (Section 2) |
-| Proposition 1 | **VALID** | Fourier series on ℝ/2ℤ (Section 3) |
-| Proposition 2 | **VALID** | test frequencies p^n/(1 − 1/p) (Section 4) |
-| Proposition 2′ | **VALID** | split off every 9th digit; 2⁸ > 3⁵ (Section 5); proved with the black boxes and, independently, without them |
-| Proposition 4 | **VALID** | 3^kC₃ = A_k + C₃, 4^mC₄ = B_m + C₄, and C₃ + C₄ ⊂ [0, 5/6] (Section 6) |
+| claim | verdict | route | literature |
+|---|---|---|---|
+| **Theorem C** | **VALID** | mean of ‖ν^λ‖₂² over λ with an explicit tail bound, then nested rational intervals. Multiplicative independence is not needed; p, q ≥ 2 suffice (Section 2) | effective form of the projection theorem; by a known principle (Section 8). Not found in print |
+| **Proposition 1** | **VALID** | Fourier series on ℝ/2ℤ (Section 3) | standard |
+| **Proposition 2** | **VALID** | test frequencies p^n/(1 − 1/p) (Section 4). p ≥ 3 is needed | standard device |
+| **Proposition 2′** | **VALID** | split off every 9th digit; 2⁸ > 3⁵ (Section 5). Proved with the black boxes and, independently, without them | method of Shmerkin 2014 |
+| **Proposition 4** | **VALID** | 3^kC₃ = A_k + C₃, 4^mC₄ = B_m + C₄, C₃ + C₄ ⊂ [0, 5/6] (Section 6) | known: web article of September 2026, same proof |
+
+No correction of the statements is necessary. The black boxes were compared with the source: both are quoted correctly (Section 8).
 
 ## 1. Notation and the basic lemma
 
@@ -28,7 +31,7 @@ e(x) = e^{2πix}, ℕ₀ = {0, 1, 2, …}, S_cμ = μ∘S_c^{−1} (image measur
 
 *Proof.* Keep only the factors with j ∈ S, j < n in (1.1), and substitute γ_bξ = b^{n−1}t; then |ξ| ≤ b^n/(b−1) means |t| ≤ 1. The remaining product is Q(t) = Π_{j∈S, j<n}cos²(πb^{n−1−j}t) = |2^{−N}Σ_ε e(tΣ_jε_jb^{n−1−j})|², where N = #(S∩[0,n)) and ε runs through {0,1}^{S∩[0,n)}. The 2^N integers Σ_jε_jb^{n−1−j} are different (expansion in base b ≥ 2). So ∫_0^1Q = 2^{−N} by Parseval, and Q has period 1. Hence the integral is at most (b^{n−1}/γ_b)·2·2^{−N} = (2b^n/(b−1))2^{−N}.
 
-For (1.2) let n ≥ 1 be the smallest integer ≥ 1 with b^n ≥ (b−1)R. Then b^n ≤ b(b−1)R (if n = 1 because (b−1)R ≥ 1). With S = ℕ₀ and 2^n = (b^n)^{d_b}: G_b(R) ≤ (2/(b−1))(b^n)^{1−d_b} ≤ (2/(b−1))(b(b−1))^{1−d_b}R^{1−d_b} ≤ 2bR^{1−d_b}. ∎
+For (1.2) let n ≥ 1 be the smallest integer ≥ 1 with b^n ≥ (b−1)R. Then b^n ≤ b(b−1)R (if n = 1, because (b−1)R ≥ 1). With S = ℕ₀ and 2^n = (b^n)^{d_b}: G_b(R) ≤ (2/(b−1))(b^n)^{1−d_b} ≤ (2/(b−1))(b(b−1))^{1−d_b}R^{1−d_b} ≤ 2bR^{1−d_b}. ∎
 
 ## 2. Theorem C
 
@@ -44,13 +47,13 @@ By Plancherel, if I(λ) < ∞, then ν^λ has a density in L², with squared nor
 
 By Tonelli and the substitution η = λξ (dη = |ξ|dλ for fixed ξ ≠ 0) the left side is ∫_{|ξ|>N}|μ̂_{1/p}(ξ)|²|ξ|^{−1}∫_{η∈ξ[λ₀,λ₁]}|μ̂_{1/q}(η)|²dη dξ. In the shell 2^kN < |ξ| ≤ 2^{k+1}N we have |η| ≤ 2^{k+1}NΛ. By (1.2) the shell contributes at most
 
-(2^kN)^{−1}·2p(2^{k+1}N)^{1−d_p}·2q(2^{k+1}NΛ)^{1−d_q} ≤ 16pqΛ(2^kN)^{−δ}.
+(2^kN)^{−1}·2p(2^{k+1}N)^{1−d_p}·2q(2^{k+1}NΛ)^{1−d_q} = 2^{3−δ}pqΛ^{1−d_q}(2^kN)^{−δ} ≤ 16pqΛ(2^kN)^{−δ}.
 
 Sum over k ≥ 0. ∎
 
 Let δ₀ be a rational number with 0 < δ₀ ≤ min(1, δ); it is found by computing δ with increasing precision, which ends because δ > 0. As 1 − 2^{−x} ≥ x/2 on [0,1] (concavity), the bound of Step 1 is at most C₀N^{−δ₀} with the rational number C₀ = 32pqΛ/δ₀.
 
-**Step 2 (I_N varies slowly).** μ_{1/q} is a probability measure on [0,1] with mean ½ (symmetry x ↦ 1 − x). So |μ̂′_{1/q}| ≤ 2π∫x dμ_{1/q} = π, | (|μ̂_{1/q}|²)′ | ≤ 2π, and |I_N(λ) − I_N(λ′)| ≤ |λ − λ′|∫_{−N}^{N}2π|ξ|dξ = 2πN²|λ − λ′|.
+**Step 2 (I_N varies slowly).** μ_{1/q} is a probability measure on [0,1] with mean ½ (symmetry x ↦ 1 − x). So |μ̂′_{1/q}| ≤ 2π∫x dμ_{1/q} = π, |(|μ̂_{1/q}|²)′| ≤ 2π, and |I_N(λ) − I_N(λ′)| ≤ |λ − λ′|∫_{−N}^{N}2π|ξ|dξ = 2πN²|λ − λ′|.
 
 **Step 3 (algorithm).** Write ⟨f⟩_J for the mean of f over an interval J, and |J| for its length.
 
@@ -74,10 +77,10 @@ Let n → ∞: I(λ\*) ≤ M := M₀ + 2 < ∞. So ν^{λ\*} has a density f ∈
 
 **Remarks.**
 1. *Hypotheses.* Multiplicative independence is not used: for p = q = 3 the statement is true as well (while ν^1 is singular there). With it, and p, q ≥ 3, the hypothesis d_p + d_q > 1 leaves exactly the pairs {3,4}, {3,5}, {3,6}: d₃ + d₆ = 1.0178, d₃ + d₇ = 0.9871, d₄ + d₅ = 0.9307.
-2. *λ\* can avoid any given computable sequence (α_n) of real numbers, for example all algebraic numbers;* so λ\* can be taken transcendental and different from λ₀ and λ₁. In stage n take K ≥ 2 + 2^{n+4}(M₀ + 1) in addition, compute α_n up to an error ℓ/4, and discard the at most two intervals J that meet the closed interval of radius ℓ/4 about the computed value. The mean of ⟨I⟩_J over the remaining ones is at most M_nK/(K − 2) ≤ M_n + 2^{−n−3}. So the algorithm works with slightly larger M_n (sum of the increments still ≤ 1).
-3. *Smoothness.* The proof works with the weight w(ξ) = (1 + |ξ|)^δ/log²(3 + |ξ|) in the integrals I_N and I: the shell 2^kN contributes O(1/log²(2^kN)) to the mean, so the tail is O(1/log N), again explicit. So one computable λ\* has ν^{λ\*} in the Sobolev space H^s for all s < δ/2.
-4. *Running time.* With intervals of length about 4^{−n} in stage n and I_{2^n} in place of I_{n+1}, all of K, N′ and the number of grid points are 2^{O(n)}. So m binary digits of λ\* can be computed in time 2^{O(m)}, with a constant that depends on p, q, λ₀, λ₁.
-5. *What is behind it.* The function λ ↦ I(λ) is the supremum of an increasing sequence of computable functions, and its integral is computable because of the explicit tail. For every such function there is a computable point at which it is finite. So Theorem C is the effective form of the classical projection theorem (almost every λ), and the same proof works for any two computable, compactly supported measures with explicit bounds μ(B(x,r)) ≤ Cr^s, μ′(B(x,r)) ≤ Cr^{s′}, s + s′ > 1.
+2. *A choice of λ is necessary.* Leb(C_{1/3} + λC_{1/4}) = 0 for a dense G_δ set of λ (Section 8), so Theorem C cannot hold for all λ. The number λ\* above lies outside this set, because I(λ\*) ≤ M.
+3. *λ\* can avoid any given computable sequence (α_n) of real numbers, for example all algebraic numbers;* so λ\* can be taken transcendental and different from λ₀ and λ₁. In stage n take K ≥ 2 + 2^{n+4}(M₀ + 1) in addition, compute α_n up to an error ℓ/4, and discard the at most two intervals J that meet the closed interval of radius ℓ/4 about the computed value. The mean of ⟨I⟩_J over the remaining ones is at most M_nK/(K − 2) ≤ M_n + 2^{−n−3}. So the algorithm works with M_{n+1} = M_n + 2^{−n−1} (sum of the increments 1).
+4. *Smoothness.* The proof works with the weight w(ξ) = (1 + |ξ|)^δ/log²(3 + |ξ|) in the integrals I_N and I: the shell 2^kN contributes O(1/log²(2^kN)) to the mean, so the tail is O(1/log N), again explicit. So one computable λ\* has ν^{λ\*} in the Sobolev space H^s for all s < δ/2.
+5. *Running time.* With intervals of length about 4^{−n} in stage n and I_{2^n} in place of I_{n+1}, all of K, N′ and the number of grid points are 2^{O(n)}. So m binary digits of λ\* can be computed in time 2^{O(m)}, with a constant that depends on p, q, λ₀, λ₁.
 
 ## 3. Proposition 1
 
@@ -93,13 +96,13 @@ Conversely, if the series converges, there is g ∈ L²(𝕋) with the same Four
 
 ## 4. Proposition 2
 
-Let ξ_n = p^n/γ_p, γ_p = 1 − 1/p, and suppose |ρ̂_S(ξ)ρ̂′_T(λξ)| ≤ C|ξ|^{−σ} for ξ ≠ 0. In (1.1) with b = p and ξ = ξ_n the factors are |cos(πp^{n−j})|. For j ≤ n this is 1, since p^{n−j} is an integer. For j > n it is cos(πp^{−(j−n)}) ≥ cos(π/3) > 0 (here p ≥ 3 is used). So
+Let ξ_n = p^n/γ_p and suppose |ρ̂_S(ξ)ρ̂′_T(λξ)| ≤ C|ξ|^{−σ} for ξ ≠ 0. In (1.1) with b = p and ξ = ξ_n the factors are |cos(πp^{n−j})|. For j ≤ n this is 1, since p^{n−j} is an integer. For j > n it is cos(πp^{−(j−n)}) ≥ cos(π/3) > 0 (here p ≥ 3 is used). So
 
 |ρ̂_S(ξ_n)| ≥ c_p := Π_{i≥1}cos(πp^{−i}) > 0 for all n ≥ 0 and all S;
 
 the product is positive because its factors are positive and Σ_i(1 − cos(πp^{−i})) < ∞. Hence |ρ̂′_T(λξ_n)| ≤ (C/c_p)ξ_n^{−σ} ≤ (C/c_p)p^{−σn}. Since μ_{1/q} = ρ′_T ∗ ρ′_{ℕ₀∖T}, |μ̂_{1/q}(λξ_n)| ≤ |ρ̂′_T(λξ_n)| ≤ (C/c_p)p^{−σn}. This is the claim, with α = σ. ∎
 
-(For p = 2 the argument fails at the factor j = n + 1, which is cos(π/2) = 0, and μ_{1/2} itself is in 𝒟.)
+*The hypothesis p ≥ 3 is needed.* Take p = 2, q = 4, λ = 4/3, S = ℕ₀, T = ∅. Then ρ_S = μ_{1/2} is Lebesgue measure on [0,1] and lies in 𝒟, but for odd n, λ2^n/(1 − ½) = 4^{(n+1)/2}/γ₄, and |μ̂_{1/4}| at this point is c₄ = 0.6926… (the same computation with base 4).
 
 ## 5. Proposition 2′
 
@@ -113,7 +116,7 @@ s + s′ > 1 ⟺ log 2/log 3 > 5/8 ⟺ 2⁸ > 3⁵ ⟺ 256 > 243.
 
 By Theorem 3.2 (r = 1) the lower correlation dimension of ρ₁ ∗ ρ′₁ is 1. As ρ₂ ∗ ρ′₂ ∈ 𝒟, Lemma 2.1 and (5.1) give a density in L². ∎ (The period 9 is the smallest one for which this works: with period 8 the sum of the dimensions is (7/8)(d₃ + ½) = 0.9896.)
 
-**5.2. Independent proof without the black boxes.** Put a = 3^{−9}, α = log(1/a) = 9 log 3, β = 9 log 4, and for 0 ≤ t < β let ν_t = ρ₁ ∗ S_{e^t}ρ′₁. All ν_t live on [0, L], L = 1 + e^β. We show: *for every ε > 0 there is C_ε with*
+**5.2. Independent proof without the black boxes.** This is the method of Nazarov–Peres–Shmerkin (a subadditive cocycle over an irrational rotation), with elementary uniform bounds in place of the ergodic theorem. Put a = 3^{−9}, α = log(1/a) = 9 log 3, β = 9 log 4, and for 0 ≤ t < β let ν_t = ρ₁ ∗ S_{e^t}ρ′₁. All ν_t live on [0, L], L = 1 + e^β. We show: *for every ε > 0 there is C_ε with*
 
 (5.2) ∫_{|ξ|≤R}|ν̂_0(ξ)|²dξ ≤ C_εR^ε for all R ≥ 1.
 
@@ -139,7 +142,7 @@ By Jensen's inequality β^{−1}∫_0^βlog w_n ≤ log(C₂/β) − nα.
 
 For t = 0 and every ε > 0 this gives w_n(0) ≤ C_εa^{n(1−ε)} for all n ≥ 0. Since sinc² ≥ 4/π² on [−½,½], (5.3) yields ∫_{|ξ|≤a^{−n}/2}|ν̂_0|² ≤ (π²/4)a^{−n}w_n(0) ≤ 3C_εa^{−nε}, which is (5.2). ∎
 
-*Remark.* The proof gives more: for multiplicatively independent p, q ≥ 3, every λ > 0 and every period k with (1 − 1/k)(d_p + d_q) > 1, if ρ_{p,kℕ₀} ∗ S_λρ_{q,kℕ₀} ∈ 𝒟, then ν^λ has an L² density. For {3,5} and {3,6} one can take k = 18 and k = 58.
+*Remark.* The same proof gives: for multiplicatively independent p, q ≥ 2, every λ > 0 and every period k with (1 − 1/k)(d_p + d_q) > 1, if ρ_{p,kℕ₀} ∗ S_λρ_{q,kℕ₀} ∈ 𝒟, then ν^λ has an L² density. (Write ρ_{p,ℕ₀∖kℕ₀} ∗ S_λρ_{q,ℕ₀∖kℕ₀} = Q ∗ S_{p^{−ki}}ν_t with finitely supported Q and t ∈ [0, k log q); by (5.3) convolution with Q does not increase W_r, and the bound in (iv) is uniform in t.) For {3,5} and {3,6} one can take k = 18 and k = 58.
 
 ## 6. Proposition 4
 
@@ -148,3 +151,21 @@ Splitting off the first k digits, 3^kC₃ = A_k + C₃, and 4^mC₄ = B_m + C₄
 3^k(C₃ + (4^m/3^k)C₄) = 3^kC₃ + 4^mC₄ = (A_k + B_m) + (C₃ + C₄).
 
 A_k + B_m is a finite set of integers, and C₃ + C₄ ⊂ [0, ½] + [0, ⅓] = [0, 5/6]. So the translates of C₃ + C₄ by different elements of A_k + B_m are disjoint, and the measure of the right side is #(A_k + B_m)·Leb(C₃ + C₄). Divide by 3^k. ∎
+
+## 7. Tests (none is used in a proof)
+
+- Formula for F_b and the constant in Proposition 1: |μ̂_{1/b}(n/2)|², computed from the 2¹² points of level 12, agrees with the finite product to 5·10^{−16} (b = 2, …, 6, five values of n); Σ_{n≤4000}F₂(n)² = 0.16666667.
+- Lemma 1: the finite products integrate to exactly (2b^n/(b−1))2^{−n} (b = 3, 4, 5, n ≤ 4). G_b(R)/(2bR^{1−d_b}) ≤ 0.25 for b = 2, …, 7 and R ∈ {1, 1.5, 10, 10², 10³, 10⁴}.
+- Step 1 of Theorem C, [λ₀, λ₁] = [1, 2], pairs (3,4), (3,5), (3,6), (3,3): the mean over λ of the shell 2^k < |ξ| ≤ 2^{k+1}, multiplied by 2^{δk}, lies in [0.005, 0.11] for k ≤ 12 (the bound used in the proof is 16pqΛ).
+- Proposition 2 for p = 2: the counterexample above, |μ̂_{1/4}(2^{n+1}·4/3)| = 0.692629 for odd n ≤ 15.
+- Proposition 4 with exact rational numbers: for 0 ≤ k, m ≤ 3 the measure of the level-(4+k, 3+m) approximation of C₃ + (4^m/3^k)C₄ equals 3^{−k}#(A_k + B_m) times the measure of the level-(4,3) approximation of C₃ + C₄ (0.8110).
+- (5.2)(i): 3000 random finitely supported examples, the quotient of the two sides is at most 0.24.
+- Illustration of the nested intervals (sampled means, no error control): for (3,4) and [1, 2] they led to λ ≈ 1.8877, where I_{65536} ≈ 0.55 (I_{65536}(1) ≈ 0.95).
+
+## 8. Black boxes and literature (searched 22 December, 00:24–00:36 PT, after the proofs were written)
+
+**Black boxes.** Compared with P. Shmerkin, arXiv:1303.3992v2 (Geom. Funct. Anal. 24 (2014)): Lemma 2.1(1) and Theorem 3.2 are quoted correctly (dim₂ is the lower correlation dimension). Theorem 3.2 is taken there from F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850 (Theorem 1.1, systems of two maps), with the remark that the proof extends to homogeneous systems with "very minor changes". Section 5.2 does not depend on this.
+
+**Theorem C.** For almost every λ this is the classical projection theorem. For {3,4}, {3,5}, {3,6} the exceptional λ even form a set of Hausdorff dimension 0 (P. Shmerkin, B. Solomyak, arXiv:1406.0204, Theorem D(ii), q = 2), but they contain a dense G_δ set (Nazarov–Peres–Shmerkin, Theorem 4.1). On a dense G_δ set of λ even Leb(C₃ + λC₄) = 0 (equivalently Leb(C_{1/3} + λ′C_{1/4}) = 0 for λ′ = 2λ/3): anonymous preprint of 7 December 2026 (https://aixiv.online/pdf/2612.02339; it credits a preprint of J. Branch of 1 December 2026, which I did not see). Its short argument was checked: if |λ3^n − 4^m| → 0 along a sequence, then 3^n(C₃ + λC₄) ⊂ C₃ + C₄ + ℤ + o(1) misses a fixed interval modulo 1, so C₃ + λC₄ has measure zero. The step from "almost every" to a computable number is a known principle: a Schnorr null set misses a computable point (Schnorr 1970/71; J. Rute, arXiv:1812.03375, Proposition 4), and because of Step 1 λ ↦ I(λ) is an integral test for Schnorr randomness (K. Miyabe, *An integral test for Schnorr randomness and its applications*, 2012). I did not find Theorem C in print, nor any explicit λ for independent bases. For equal bases explicit λ are known: for p = q = 3 every algebraic irrational λ > 0 works (K. Jiang, L. Xi, arXiv:2612.30267, Theorem 1.2). The Diophantine projection theorem of X. Jin and T. Sahlsten (arXiv:2611.12607) does not apply to two homogeneous systems (their Remark 1.4).
+
+**Propositions.** Proposition 1 is standard. The device of Proposition 2 (testing at powers of the base) is standard, for example in Nazarov–Peres–Shmerkin, Theorem 4.1, and in Jiang–Xi before their Proposition 3.5. Related: for multiplicatively independent p, q ≥ 3 and algebraic λ > 0, ν̂^λ(ξ) → 0 as |ξ| → ∞ (K. D. Nguyen, arXiv:2604.18875, Theorem 1.6), without a rate; Proposition 2 asks for a power rate along one sequence. Proposition 2′ is the splitting method of Shmerkin's Theorem 1.3 with an explicit period. **Proposition 4 is not new:** it is Theorem 3.7(ii) of the web article *A Moving Target for Erdős Problem 125* (first published 23 September 2026, https://mrly.net/research/papers/erdos-125-upper-density/), with the same proof. That article also has an averaged energy bound, ∫_1^4‖dρ_τ/dx‖₂²dτ ≤ 190 for the law ρ_τ of a + τb, where a ∈ C₃ and b ∈ C₄ are random points with independent fair digits (Theorems 3.5 and 3.7(i)), but no computable τ.

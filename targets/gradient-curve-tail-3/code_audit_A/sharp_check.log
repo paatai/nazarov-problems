@@ -1,0 +1,19 @@
+run started 2026-12-22 00:35:47 PT
+(1) n=2: most solutions found 5 (bound 5), most attracting 2 (bound 2)
+(1) n=3: most solutions found 8 (bound 10), most attracting 3 (bound 4)
+(1) n=4: most solutions found 9 (bound 15), most attracting 3 (bound 6)
+(2) largest error of (3.5): 9.9e-10
+(3) b=1.5: max |grad U| on the ridge = 6.465e-01, 4b exp(-b^2) = 6.324e-01
+(3) b=2.0: max |grad U| on the ridge = 1.466e-01, 4b exp(-b^2) = 1.465e-01
+(3) b=2.5: max |grad U| on the ridge = 1.930e-02, 4b exp(-b^2) = 1.930e-02
+(3) b=3.0: max |grad U| on the ridge = 1.481e-03, 4b exp(-b^2) = 1.481e-03
+(4) q=16, z*=3is: predicted at least 2 solutions near the ridge, found 4 distinct ones
+(4) q=16, z*=3s e^{i pi/4}: predicted at least 0 solutions near the ridge, found 4 distinct ones
+(4) q=32, z*=3is: predicted at least 6 solutions near the ridge, found 6 distinct ones
+(4) q=32, z*=3s e^{i pi/4}: predicted at least 0 solutions near the ridge, found 7 distinct ones
+(4) q=64, z*=3is: predicted at least 2 solutions near the ridge, found 14 distinct ones
+(4) q=64, z*=3s e^{i pi/4}: predicted at least 0 solutions near the ridge, found 7 distinct ones
+(5) local maxima on a ridge of length 12: 11; k*length/(2 pi) = 11.5
+(6) min over pairs of max(change of angle)/|difference| (s=1): 0.1506, needed 1/11 = 0.0909
+exit code 0
+run ended 2026-12-22 00:37:33 PT

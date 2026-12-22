@@ -1,0 +1,657 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Separated bump conditions for Calderon-Zygmund operators},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ave}[1]{\langle #1\rangle}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cT}{\mathfrak{T}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Dini}{\mathrm{Dini}}
+
+\begin{document}
+
+\title[Separated bump conditions]{Separated bump conditions\\ for Calder\'on--Zygmund operators}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 46E30}
+\keywords{Two-weight inequalities, separated bump conjecture, one-sided bumps, Orlicz norms, entropy bumps, Calder\'on--Zygmund operators, sparse operators, weak type inequalities}
+
+\begin{abstract}
+Let $1<p<\infty$. We prove that every Calder\'on--Zygmund operator $T$ satisfies the two-weight inequality $\|T(fu)\|_{L^p(v)}\le C\|f\|_{L^p(u)}$ if two separated bump conditions hold: $\sup_Q\|u\|_{\Phi_1,Q}^{p-1}\ave v_Q<\infty$ and $\sup_Q\ave u_Q\|v\|_{\Phi_2,Q}^{p'-1}<\infty$, where $\Phi_1$ and $\Phi_2$ are arbitrary nondecreasing functions for which the integrals $\int^\infty(t/\Phi_1(t))^{p-1}\frac{dt}t$ and $\int^\infty(t/\Phi_2(t))^{p'-1}\frac{dt}t$ converge. The second condition alone gives the weak type $(p,p)$ inequality. This proves two conjectures of Cruz-Uribe, Reznikov and Volberg. For $p=2$ and Young functions this is the one-sided bump conjecture; recently Zhou proved it for a class of doubling Young functions and outlined a proof for all Young functions. In particular, the additional condition in the one-sided bump theorems of Nazarov, Reznikov and Volberg can be removed. The constants depend linearly on the integrals, and this is optimal. The proof rests on a general principle for sparse sums. The principle also gives separated entropy bounds with the first power of the penalty function for all $p$, and it proves a conjecture of Lerner on bumps that depend only on the averages of the weights.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+A \emph{weight} is a nonnegative locally integrable function on $\R^n$. Let $1<p<\infty$ and $p'=p/(p-1)$. For which pairs of weights $u,v$ does every Calder\'on--Zygmund operator $T$ satisfy
+\begin{equation}\label{eq:strong}
+\|T(fu)\|_{L^p(v)}\le C\|f\|_{L^p(u)}\,?
+\end{equation}
+With $u=w^{1-p'}$ this is the boundedness of $T$ from $L^p(w)$ to $L^p(v)$. Let $\ave u_Q=|Q|^{-1}\int_Qu$. The joint $A_p$ condition $\sup_Q\ave u_Q^{p-1}\ave v_Q<\infty$, where $Q$ runs through all cubes, is necessary for the Hilbert transform, but it is not sufficient. One therefore replaces averages by larger quantities, for instance by
+\begin{equation}\label{eq:norm}
+\|u\|_{\Phi,Q}=\inf\Bigl\{\lambda>0\colon\frac1{|Q|}\int_Q\Phi\Bigl(\frac u\lambda\Bigr)\,dx\le1\Bigr\}.
+\end{equation}
+For a Young function $\Phi$ this is the Luxemburg norm. If both weights are ``bumped'' in the same product, the corresponding theorem was proved by Nazarov, Reznikov, Treil and Volberg \cite{NRTV} for $p=2$ and by Lerner \cite{Le13} for all $p$. It is a natural question whether one can bump one weight at a time. Let $\bar A$ denote the complementary function of a Young function $A$, and recall that $A$ satisfies the condition $B_p$ of P\'erez \cite{Pe} if $\int^\infty A(t)t^{-p-1}\,dt<\infty$. Cruz-Uribe, Reznikov and Volberg \cite[Conjectures~1 and~2]{CURV} conjectured, in our notation, the following. Let $A_1$, $A_2$ be Young functions with $\bar A_1\in B_p$ and $\bar A_2\in B_{p'}$. If
+\begin{equation}\label{eq:CURV}
+\sup_Q\|u^{1/p'}\|_{A_1,Q}\ave v_Q^{1/p}<\infty\qquad\text{and}\qquad\sup_Q\ave u_Q^{1/p'}\|v^{1/p}\|_{A_2,Q}<\infty,
+\end{equation}
+then \eqref{eq:strong} holds for every Calder\'on--Zygmund operator $T$, and the second condition alone implies the weak type inequality
+\begin{equation}\label{eq:weak}
+\lambda^p\,v\bigl(\{|T(fu)|>\lambda\}\bigr)\le C\int|f|^pu\,dx,\qquad\lambda>0 .
+\end{equation}
+(Here $v(E)=\int_Ev$; the weights called $u,v$ in \cite{CURV} are our $v$, $u^{1-p}$.) For $p=2$ and $A_i(t)=\Phi(t^2)$ with a convex function $\Phi$ the conditions are
+\begin{equation}\label{eq:NRV}
+\sup_Q\|u\|_{\Phi,Q}\ave v_Q<\infty,\qquad\sup_Q\ave u_Q\|v\|_{\Phi,Q}<\infty,\qquad\int_1^\infty\frac{dt}{\Phi(t)}<\infty .
+\end{equation}
+In this form the question is called the \emph{one-sided bump conjecture} by Nazarov, Reznikov and Volberg \cite[\S1.2]{NRV}, who write that the conjecture ``in full generality (for all $\Phi$ \dots) might be actually wrong''. Lerner \cite[\S6.3]{Le22} wrote in 2022 that the conjecture is still open.
+
+\subsection{Results}\label{ss:results}
+We do not need convexity. A \emph{growth function} is a nondecreasing function $\Phi\colon[0,\infty)\to[0,\infty]$ with $\Phi(t)\ge t$ for $t\ge1$; no continuity and no doubling condition is assumed, and $\Phi(t)/t$ need not be monotone. For such $\Phi$ we define $\|u\|_{\Phi,Q}$ by \eqref{eq:norm}. The inequality $\Phi(t)\ge t$ is only a normalization: if $\Phi$ is nondecreasing and $t/\Phi(t)\to0$ as $t\to\infty$, then $t\mapsto\Phi(ct)$ is a growth function for some $c\ge1$, and it defines $c\,\|u\|_{\Phi,Q}$.
+
+Calder\'on--Zygmund operators are bounded operators on $L^2(\R^n)$ with a kernel that satisfies the usual size condition and has a modulus of continuity $\omega$ with $\int_0^1\omega(t)\frac{dt}t<\infty$; on $L^1$ they are defined by their weak type $(1,1)$ bound. We put $\infty\cdot0=0$.
+
+\begin{theorem}\label{thm:main}
+Let $1<p<\infty$, and let $\Phi_1$, $\Phi_2$ be growth functions with
+\begin{equation}\label{eq:I}
+I_1=\int_1^\infty\Bigl(\frac t{\Phi_1(t)}\Bigr)^{p-1}\frac{dt}t<\infty,\qquad I_2=\int_1^\infty\Bigl(\frac t{\Phi_2(t)}\Bigr)^{p'-1}\frac{dt}t<\infty .
+\end{equation}
+Let $u$, $v$ be weights on $\R^n$, let $K_1=\sup_Q\|u\|_{\Phi_1,Q}^{p-1}\ave v_Q$ and $K_2=\sup_Q\ave u_Q\|v\|_{\Phi_2,Q}^{p'-1}$, and let $T$ be a Calder\'on--Zygmund operator. There is a constant $C$ that depends only on $n$, $p$ and $T$ such that the following holds for all bounded $f$ with compact support.
+\begin{enumerate}
+\item[(a)] If $K_1$ and $K_2$ are finite, then
+\[
+\|T(fu)\|_{L^p(v)}\le C\Bigl(\bigl((1+I_1)K_1\bigr)^{1/p}+\bigl((1+I_2)K_2\bigr)^{1/p'}\Bigr)\|f\|_{L^p(u)} .
+\]
+\item[(b)] If $K_2$ is finite, then $\lambda^p\,v\bigl(\{|T(fu)|>\lambda\}\bigr)\le C\bigl((1+I_2)K_2\bigr)^{p-1}\int|f|^pu\,dx$ for all $\lambda>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:CURV}
+The conjectures of Cruz-Uribe, Reznikov and Volberg stated in Section~\textup{\ref{ss:question}} are true for all Young functions $A_1$ and $A_2$ with $\bar A_1\in B_p$ and $\bar A_2\in B_{p'}$.
+\end{corollary}
+
+Here $\Phi_1(t)=A_1(t^{1/p'})$ and $\Phi_2(t)=A_2(t^{1/p})$ up to dilations. These functions need not be equivalent to convex functions; for instance, $\Phi_1(t)/t$ decreases on every interval on which $A_1(\tau)/\tau^{p'}$ decreases, and such intervals can be very long.
+
+For $p=2$ the condition \eqref{eq:I} is $\int^\infty dt/\Phi_i(t)<\infty$. So Theorem~\ref{thm:main} contains the one-sided bump conjecture in the form \eqref{eq:NRV}, for all convex increasing $\Phi$. It also answers a question from \cite{NRV}. Theorems~3.1 and~3.2 of that paper give \eqref{eq:strong} for $p=2$ under the conditions \eqref{eq:NRV}, and \eqref{eq:weak} under the second of these conditions, if $\Phi$ satisfies additional hypotheses. These involve a second function $\Phi_0$, regularity conditions, and a function $\eps$ that measures the size of $\Phi_0$ relative to $\Phi$; the essential hypothesis is
+\begin{equation}\label{eq:eps}
+\int^\infty\frac{\eps(t)}t\,dt<\infty .
+\end{equation}
+The authors write about \eqref{eq:eps}: ``This is the restriction one would wish to get rid of. Or to prove that it is actually needed. Lately we believe that one cannot get rid of it.''
+
+\begin{corollary}\label{cor:NRV}
+The conclusions of Theorems~\textup{3.1} and~\textup{3.2} of \cite{NRV} hold for every convex increasing function $\Phi$ with $\int_1^\infty dt/\Phi(t)<\infty$. In particular, both theorems remain true if \eqref{eq:eps} is deleted from their hypotheses.
+\end{corollary}
+
+The conditions \eqref{eq:I} and the dependence on $I_1$ and $I_2$ are optimal in the following sense. We consider the class of growth functions that contains, after normalization, all Young functions and all functions that come from \eqref{eq:CURV}.
+
+\begin{theorem}\label{thm:sharp}
+Let $1<p<\infty$, $0<\theta\le1$, and let $\Phi$ be a growth function with $\Phi(1)=1$ for which $\Phi(t)/t^\theta$ is nondecreasing. For every $N<\sup_t\Phi(t)$ there are bounded weights $u,v$ with compact support in $\R$ such that $\int u=1$,
+\[
+\sup_I\|u\|_{\Phi,I}^{p-1}\ave v_I\le C(p,\theta),\qquad\int|Hu|^p\,v\,dx\ge c(p)\Bigl(1+\int_{\{t\ge1\colon\Phi(t)\le N\}}\Bigl(\frac t{\Phi(t)}\Bigr)^{p-1}\frac{dt}t\Bigr),
+\]
+where $H$ is the Hilbert transform and $I$ runs through all intervals, and such that $\sup_I\ave u_I\|v\|_{\Psi,I}^{p'-1}\le C(p,\Psi)$ for every growth function $\Psi$ with $\lim_{t\to0}\Psi(t)=0$.
+\end{theorem}
+
+So if $I_1=\infty$, there is no bound in Theorem~\ref{thm:main}(a) that depends only on $K_1$ and $K_2$, and the factor $(1+I_1)^{1/p}$ has the right order. By duality the same is true for $I_2$, in (a) and in (b); see Section~\ref{s:sharp}. The necessity of \eqref{eq:I} is due to Treil and Volberg \cite[Section~9]{TV} (for $p\ne2$ see Remark~9.2 there), who construct a single pair of weights for each $\Phi$, also for conditions in which both weights are bumped.
+
+\subsection{Two further conditions}\label{ss:further}
+Theorem~\ref{thm:main} follows from a principle for sparse sums (Proposition~\ref{prop:principle}). We mention two more applications. Let $M$ be the Hardy--Littlewood maximal operator and
+\[
+\rho_Q(u)=\frac1{u(Q)}\int_QM(u\one_Q)\,dx\ \ge1\qquad(u(Q)>0).
+\]
+Conditions with $\rho_Q$ are called entropy bumps. They were introduced by Treil and Volberg \cite{TV}.
+
+\begin{theorem}\label{thm:entropy}
+Let $1<p<\infty$, and let $\alpha\colon[1,\infty)\to(0,\infty)$ be such that $t\alpha(t)$ is nondecreasing and
+\[
+C_\alpha=\frac1{\alpha(1)}+\int_1^\infty\frac{dt}{t\,\alpha(t)}<\infty ;
+\]
+we put $t\alpha(t)=\infty$ for $t=\infty$. Let
+\[
+L_1=\sup_Q\ave u_Q^{p-1}\ave v_Q\,\rho_Q(u)\,\alpha(\rho_Q(u)),\qquad L_2=\sup_Q\ave v_Q^{p'-1}\ave u_Q\,\rho_Q(v)\,\alpha(\rho_Q(v)).
+\]
+Then Theorem~\textup{\ref{thm:main}} holds with $C_\alpha L_1$ and $C_\alpha L_2$ in place of $(1+I_1)K_1$ and $(1+I_2)K_2$.
+\end{theorem}
+
+For $p=2$ part (a) is due to Zhou \cite[Theorem~2.6 and Remark~7.2]{Zh}. Before, separated conditions were known to suffice with $\alpha^2$ in place of $\alpha$ for $p=2$ \cite[Theorem~2.6]{TV}, and under the stronger assumption $\int_1^\infty\alpha(t)^{-1/p}\frac{dt}t<\infty$ (with the exponent $1/p'$ in the second condition) for all $p$ \cite[Theorem~1.6]{LS}. Lacey and Spencer remark that it is not known whether their integrability condition is sharp. Theorem~\ref{thm:entropy} shows that it is not.
+
+\begin{theorem}\label{thm:averages}
+Let $1<p<\infty$, and let $\psi\colon(0,\infty)\to(0,\infty)$ be nonincreasing on $(0,1)$ and nondecreasing on $(1,\infty)$, with $\inf\psi>0$ and
+\[
+D_\psi=\frac1{\inf\psi}+\int_0^\infty\frac{dt}{t\,\psi(t)}<\infty .
+\]
+Let $L_1=\sup_Q\ave u_Q^{p-1}\ave v_Q\,\psi(\ave u_Q)$ and $L_2=\sup_Q\ave v_Q^{p'-1}\ave u_Q\,\psi(\ave v_Q)$. Then Theorem~\textup{\ref{thm:main}} holds with $D_\psi L_1$ and $D_\psi L_2$ in place of $(1+I_1)K_1$ and $(1+I_2)K_2$.
+\end{theorem}
+
+Conditions of this kind were introduced by Rahm and Spencer \cite{RS}. The testing inequality behind Theorem~\ref{thm:averages} was conjectured by Lerner \cite[(6.4)]{Le22}, who proved it for the cubes with $\ave u_Q\ge1$ under a mild growth condition on $\psi$, and for the other cubes with an additional factor. (That $\inf\psi>0$ is understood there; compare \cite[Proposition~3.1]{Le22}.)
+
+\subsection{Earlier results and credit}\label{ss:history}
+\emph{Zhou's theorem.} For Young functions, Theorem~\ref{thm:main}(a) is due to Zhou \cite{Zh} (unrefereed preprint). He proves it for $p=2$ and for doubling Young functions for which $\Phi_i(t)/(t\log t)$ is increasing for large $t$ \cite[Theorem~2.5 and Remark~7.2]{Zh}. In \cite[Section~8]{Zh} he states it for all Young functions with \eqref{eq:I} and all $1<p<\infty$, and he outlines the proof. We do not know of a complete proof of the general case in the literature. His proof is based on a good-$\lambda$ inequality. An essential point is that the ratio $\|u\|_{\Phi,Q}/\ave u_Q$ is, up to constants, a supermartingale with respect to the measure $u\,dx$. This property fails for general growth functions. In Section~\ref{s:young} we use it to give a short proof of the testing inequality for all Young functions.
+
+\emph{Partial results.} Under the second condition in \eqref{eq:CURV} the weak type inequality was proved for log bumps, $A_2(t)=t^p\log(e+t)^{p-1+\delta}$ with $\delta>0$, by Cruz-Uribe and P\'erez \cite{CUP}. The strong type inequality for log bumps, and both inequalities for loglog bumps with a sufficiently large exponent, are due to Cruz-Uribe, Reznikov and Volberg \cite[Theorems~1.2--1.5]{CURV}; for spaces of homogeneous type see Anderson, Cruz-Uribe and Moen \cite{ACM}. For $p=2$ the loglog bumps are $\Phi(t)=t\log t\,(\log\log t)^{1+\sigma}$ with $\sigma>1$; they are also covered by \cite{NRV}. Bounds for general Orlicz bumps with an additional factor were proved by Lacey \cite{La}, Li \cite{Li} and Lerner \cite{Le22}.
+
+\emph{A negative result.} Let $A\in B_p$. By H\"older's inequality the first quantity in \eqref{eq:CURV} with $A_1=\bar A$ is not smaller than one half of $\ave v_Q^{1/p}\ave u_Q/\|u^{1/p}\|_{A,Q}$. Li \cite[Conjecture~5.1]{Li} conjectured that this smaller quantity can be used. Wu \cite{Wu} (unrefereed preprint) shows that this is false. We explain in Remark~\ref{rem:Li} why our proof does not apply.
+
+\emph{What is new.} As far as we know, the following results are new: Theorem~\ref{thm:main}(a), except for the cases proved in \cite{Zh}, and Theorem~\ref{thm:main}(b), except for the partial results just mentioned; the dependence on $I_1$ and $I_2$; Theorem~\ref{thm:entropy}, except for part (a) with $p=2$; and Theorem~\ref{thm:averages}.
+
+\emph{One weight.} The dependence on $I_1$ and $I_2$ in Theorem~\ref{thm:main} is consistent with the known sharp bounds. Let $[w]_{A_p}=\sup_Q\ave w_Q\ave{w^{1-p'}}_Q^{p-1}$ and $[w]_{A_\infty}=\sup_Q\rho_Q(w)$. For $w\in A_p$ let $u=w^{1-p'}$ and $v=w$, and let $\Phi_1(t)=t^{1+\eps_1}$ and $\Phi_2(t)=t^{1+\eps_2}$, where $\eps_1$ and $\eps_2$ are small multiples of $1/[u]_{A_\infty}$ and $1/[w]_{A_\infty}$. By the reverse H\"older inequality of \cite{HP}, $K_1\le C[w]_{A_p}$ and $K_2\le C[w]_{A_p}^{p'-1}$, while $I_1=1/((p-1)\eps_1)$ and $I_2=1/((p'-1)\eps_2)$. So Theorem~\ref{thm:main} gives
+\[
+\|T\|_{L^p(w)\to L^p(w)}\le C\,[w]_{A_p}^{1/p}\bigl([w]_{A_\infty}^{1/p'}+[w^{1-p'}]_{A_\infty}^{1/p}\bigr),
+\]
+which is the theorem of Hyt\"onen and P\'erez \cite{HP} ($p=2$) and Hyt\"onen and Lacey \cite{HL}.
+
+\subsection{The idea of the proof}\label{ss:idea}
+By sparse domination and two-weight testing, Theorem~\ref{thm:main} follows from
+\begin{equation}\label{eq:testintro}
+\int_R\Bigl(\sum_{Q\in\cS,\,Q\subset R}\ave u_Q\one_Q\Bigr)^pv\,dx\le C\,u(R)
+\end{equation}
+for sparse families $\cS$ of dyadic cubes. Let $\kappa_Q=\|u\|_{\Phi,Q}/\ave u_Q$. The bump condition says that $\ave u_Q^{p-1}\ave v_Q\le C\kappa_Q^{-(p-1)}$, and the convergence of the integral gives the packing inequality $\sum_F\kappa_F^{-(p-1)}u(F)\le C\,u(R)$ for the principal cubes $F$ of $u$. The part of the sum in \eqref{eq:testintro} with $\kappa_Q\approx2^k$ is easy to estimate for each fixed $k$; the problem is to add these estimates without a loss. The loss would occur if $\kappa$ could fall along many chains of cubes from large values to small ones, with comparable averages $\ave u_Q$, and if the mass could then return to cubes with large $\kappa$. We call $Q$ a crossing cube if $\ave u_Q^{p-1}\ave v_Q$ is much larger than one expects from the principal cube $F$ that contains $Q$. We show that the crossing cubes with $\ave u_Q^{p-1}\ave v_Q\approx2^{-(p-1)l}$ satisfy a Carleson condition with a constant $O(l+1)$ (Lemma~\ref{lem:crossing}). So the factor $2^{-(p-1)l}$ is a gain.
+
+The reason is the following. If $\kappa_Q\approx2^r$, then most of the mass $u(Q)$ sits at points $x$ for which the integer part of $\log_2u(x)$ belongs to a certain set of at most $C2^{(p-1)r}$ integers. This set is determined by $r$ and the size of $\ave u_Q$. If $Q$ is a crossing cube, then only a small part of the mass of $F$ sits at such points. So, if a point of $F$ is chosen at random with respect to $u\,dx$ and it falls into $Q$, we obtain a fixed amount of information about this integer. The information that is available is at most the logarithm of the number of possible values, which is $O(l+1)$. For Young functions there is a simpler reason. By the supermartingale property, mass on which $\kappa$ has become small cannot return to large values of $\kappa$, except for a small part, and the Carleson constant is absolute.
+
+\subsection{Notation}
+Cubes have sides parallel to the axes. We write $u_Q=\ave u_Q$ and $u(E)=\int_Eu$, $\log_2$ for the logarithm with base $2$ and $\log$ for the natural one, and $\#$ for the number of elements. $C$, $c$ denote positive constants that may change from line to line. They depend only on $p$ if nothing else is said; $C_n$ depends on $p$ and $n$.
+
+\section{Reduction to sparse sums}\label{s:reduction}
+A \emph{dyadic lattice} $\cD$ is a family of cubes as in \cite[Definition~2.1]{LN}. Its cubes are half-open, two of them are nested or disjoint, and with every cube $\cD$ contains the $2^n$ cubes into which it is divided by bisecting its sides. Throughout, $\cS\subset\cD$ is a finite family such that
+\begin{equation}\label{eq:sparse}
+\Bigl|\bigcup\{Q'\in\cS\colon Q'\subsetneq Q\}\Bigr|\le\tfrac12|Q|\qquad\text{for every }Q\in\cS .
+\end{equation}
+We consider the testing inequalities
+\begin{align}
+\int_R\Bigl(\sum_{Q\in\cS,\,Q\subset R}u_Q\one_Q\Bigr)^pv\,dx&\le X_1\,u(R)\qquad\text{for all }R\in\cD,\label{eq:T1}\\
+\int_R\Bigl(\sum_{Q\in\cS,\,Q\subset R}v_Q\one_Q\Bigr)^{p'}u\,dx&\le X_2\,v(R)\qquad\text{for all }R\in\cD.\label{eq:T2}
+\end{align}
+
+\begin{proposition}\label{prop:reduction}
+Let $X_1$ and $X_2$ be finite.
+\begin{enumerate}
+\item[(a)] If \eqref{eq:T1} and \eqref{eq:T2} hold for all $\cD$ and all finite $\cS\subset\cD$ with \eqref{eq:sparse}, then $\|T(fu)\|_{L^p(v)}\le C(X_1^{1/p}+X_2^{1/p'})\|f\|_{L^p(u)}$.
+\item[(b)] If \eqref{eq:T2} holds for all these $\cD$ and $\cS$, then $\lambda^p\,v(\{|T(fu)|>\lambda\})\le CX_2^{p-1}\int|f|^pu\,dx$ for all $\lambda>0$.
+\end{enumerate}
+Here $T$ is a Calder\'on--Zygmund operator, $f$ is bounded and has compact support, and $C$ depends only on $n$, $p$ and $T$.
+\end{proposition}
+
+This is well known. For the convenience of the reader we give the proof, starting with the two testing theorems. For $g\ge0$ let $A_\cS g=\sum_{Q\in\cS}g_Q\one_Q$.
+
+\begin{lemma}\label{lem:testing}
+Let $f\ge0$ be in $L^p(u)$.
+\begin{enumerate}
+\item[(a)] \eqref{eq:T1} and \eqref{eq:T2} imply $\|A_\cS(fu)\|_{L^p(v)}\le C(X_1^{1/p}+X_2^{1/p'})\|f\|_{L^p(u)}$.
+\item[(b)] \eqref{eq:T2} implies $\lambda^p\,v(\{A_\cS(fu)>\lambda\})\le CX_2^{p-1}\int f^pu\,dx$ for all $\lambda>0$.
+\end{enumerate}
+\end{lemma}
+
+These are special cases of theorems of Lacey, Sawyer and Uriarte-Tuero \cite[Theorems~1.11 and~1.8]{LSU}; for (a) see also Treil \cite{Tr}.
+
+\begin{proof}
+(a) By duality it suffices to estimate $B=\sum_{Q\in\cS}(fu)_Q(gv)_Q|Q|=\int A_\cS(fu)\,g\,v\,dx$ for $0\le g\in L^{p'}(v)$. Only cubes with $u(Q)v(Q)>0$ contribute, and we may assume that $\cS$ contains no others. Let $f_Q=u(Q)^{-1}\int_Qfu$ and $g_Q=v(Q)^{-1}\int_Qgv$. Let $\cA\subset\cS$ consist of the maximal cubes of $\cS$ and, with each $A\in\cA$, of the maximal cubes $A'\in\cS$ with $A'\subsetneq A$ and $f_{A'}>2f_A$. Define $\cB$ in the same way with $g$ in place of $f$. Let $\alpha(Q)$ and $\beta(Q)$ be the smallest cubes of $\cA$ and $\cB$ that contain $Q$; then $f_Q\le2f_{\alpha(Q)}$ and $g_Q\le2g_{\beta(Q)}$. The cubes $\alpha(Q)$ and $\beta(Q)$ are nested. We consider the part $B_1$ of the sum in which $\beta(Q)\subset\alpha(Q)$. For $A\in\cA$ let $\cB(A)=\{D\in\cB\colon\alpha(D)=A\}$ and $g_{(A)}=\sup_{D\in\cB(A)}g_D\one_D$. If $\alpha(Q)=A$ and $D=\beta(Q)\subset A$, then $Q\subset D\subset A$, so $D\in\cB(A)$, and $\int_Qgv=g_Qv(Q)\le2g_Dv(Q)\le2\int_Qg_{(A)}v$. Hence, by H\"older's inequality and \eqref{eq:T1},
+\begin{align*}
+B_1&\le4\sum_{A\in\cA}f_A\int_A\Bigl(\sum_{Q\in\cS,\,Q\subset A}u_Q\one_Q\Bigr)g_{(A)}v\,dx\le4X_1^{1/p}\sum_{A\in\cA}f_Au(A)^{1/p}\|g_{(A)}\|_{L^{p'}(v)}\\
+&\le4X_1^{1/p}\Bigl(\sum_{A\in\cA}f_A^pu(A)\Bigr)^{1/p}\Bigl(\sum_{D\in\cB}g_D^{p'}v(D)\Bigr)^{1/p'} .
+\end{align*}
+For fixed $x$ the numbers $f_A$ with $x\in A\in\cA$ more than double from one cube to the next smaller one. So $\sum_{A\in\cA}f_A^p\one_A\le2(M_uf)^p$ with the dyadic maximal function $M_uf=\sup_{Q\in\cD}\one_Qu(Q)^{-1}\int_Qfu$, which is bounded on $L^p(u)$. The same holds for $g$. This gives $B_1\le CX_1^{1/p}\|f\|_{L^p(u)}\|g\|_{L^{p'}(v)}$. The part with $\alpha(Q)\subsetneq\beta(Q)$ is estimated in the same way with \eqref{eq:T2}.
+
+(b) Let $\Omega_\lambda=\{A_\cS(fu)>\lambda\}$. For $x\in\Omega_\lambda$ let $R(x)$ be the largest cube $R\in\cS$ with $x\in R$ and $\sum_{Q\in\cS,\,Q\supset R}(fu)_Q>\lambda$. The different cubes $R(x)$ are disjoint, and their union is $\Omega_\lambda$. If $x\in R=R(x)$ and $x\in\Omega_{2\lambda}$, then the cubes $Q\supsetneq R$ contribute at most $\lambda$ to $A_\cS(fu)(x)$, so $\sum_{Q\in\cS,\,Q\subset R}(fu)_Q\one_Q(x)>\lambda$. Hence
+\[
+\lambda\,v(R\cap\Omega_{2\lambda})\le\int_R\sum_{Q\in\cS,\,Q\subset R}(fu)_Q\one_Q\,v\,dx=\int_Rf\Bigl(\sum_{Q\in\cS,\,Q\subset R}v_Q\one_Q\Bigr)u\,dx\le\Bigl(\int_Rf^pu\Bigr)^{1/p}X_2^{1/p'}v(R)^{1/p'} .
+\]
+Let $\eta=2^{-p-1}$. If $v(R\cap\Omega_{2\lambda})>\eta\,v(R)$, it follows that $v(R)\le X_2^{p-1}(\eta\lambda)^{-p}\int_Rf^pu$. Summing over the cubes $R$ we get $v(\Omega_{2\lambda})\le\eta\,v(\Omega_\lambda)+X_2^{p-1}(\eta\lambda)^{-p}\int f^pu$. We multiply by $(2\lambda)^p$ and take the supremum over $\lambda$. Since $\sup_\lambda\lambda^pv(\Omega_\lambda)$ is finite, because $A_\cS(fu)$ is bounded and vanishes outside a finite union of cubes, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:reduction}}]
+The function $fu$ is integrable and has compact support. By Lerner's theorem \cite[Theorem~3.1]{Le16} there are a family $\cS_0$ of cubes and pairwise disjoint sets $E_Q\subset Q$, $Q\in\cS_0$, with $|E_Q|\ge c_n|Q|$ and $|T(fu)|\le C\sum_{Q\in\cS_0}(|f|u)_Q\one_Q$ almost everywhere. There are $3^n$ dyadic lattices such that every cube $Q$ is contained in a cube $\widetilde Q$ of one of them with $|\widetilde Q|\le C_n|Q|$ \cite[Theorem~3.1 and Remark~3.2]{LN}. A cube $P$ is equal to $\widetilde Q$ for at most $C_n$ cubes $Q\in\cS_0$, since the corresponding sets $E_Q$ are disjoint subsets of $P$ of measure at least $c_n|P|$. So
+\[
+|T(fu)|\le C\sum_{i=1}^{3^n}\sum_{P\in\cS_i}(|f|u)_P\one_P\qquad\text{almost everywhere,}
+\]
+where $\cS_i$ is contained in the $i$-th lattice and $\sum_{P'\in\cS_i,\,P'\subset P}|P'|\le\Lambda|P|$ for all cubes $P$ of this lattice, with $\Lambda$ depending only on $n$. By \cite[Lemma~6.6]{LN} each $\cS_i$ is a union of at most $C_n$ families that satisfy the last inequality with $\frac32$ in place of $\Lambda$, and hence satisfy \eqref{eq:sparse}. By monotone convergence it is enough to consider finite subfamilies. Now Lemma~\ref{lem:testing}, applied to $|f|$, proves both claims.
+\end{proof}
+
+\section{A principle for sparse sums}\label{s:principle}
+Let $\cD$, $\cS$ be as in Section~\ref{s:reduction}. We fix $R\in\cD$ and put
+\[
+\cS_R=\{Q\in\cS\colon Q\subset R,\ u(Q)v(Q)>0\},\qquad i(Q)=\lfloor\log_2u_Q\rfloor\in\Z\quad(Q\in\cS_R).
+\]
+The other cubes of $\cS$ do not contribute to \eqref{eq:T1}.
+
+\begin{proposition}\label{prop:principle}
+For $Q\in\cS_R$ let $\kappa_Q\ge1$ be a number such that
+\begin{equation}\label{eq:kappa}
+u_Q^{p-1}v_Q\le\kappa_Q^{-(p-1)},
+\end{equation}
+and let $r(Q)=\lfloor\log_2\kappa_Q\rfloor\ge0$. Suppose that there are a countable set $\Lambda$, a measurable map $h\colon R\to\Lambda$, sets $W(i,r)\subset\Lambda$ for $i\in\Z$, $r\in\{0,1,2,\dots\}$, and a number $P\ge1$ with the following properties.
+\begin{enumerate}
+\item[(A)] $u(\{x\in Q\colon h(x)\notin W(i(Q),r(Q))\})\le\frac18u(Q)$ for every $Q\in\cS_R$.
+\item[(B)] $\sum_{r\ge0}2^{-(p-1)r}\,\#\{i\in\Z\colon\lambda\in W(i,r)\}\le P$ for every $\lambda\in\Lambda$.
+\item[(C)] $\#W(i,r)\le P\,2^{(p-1)r}$ for all $i$ and $r$.
+\end{enumerate}
+Then
+\[
+\int_R\Bigl(\sum_{Q\in\cS_R}u_Q\one_Q\Bigr)^pv\,dx\le CP\,u(R).
+\]
+\end{proposition}
+
+We call $h(x)$ the \emph{label} of $x$. Property (A) says that the numbers $u_Q$ and $\kappa_Q$, up to factors of $2$, restrict the labels of most points of $Q$ to a small set. In Theorem~\ref{thm:main} the label of $x$ is the integer part of $\log_2u(x)$. The proof takes the rest of this section.
+
+\subsection{Principal cubes and parameters}
+Let $\cF\subset\cS_R$ consist of the maximal cubes of $\cS_R$ and, with each $F\in\cF$, of the maximal cubes $Q\in\cS_R$ with $Q\subsetneq F$ and $u_Q>2u_F$. For $Q\in\cS_R$ let $\pi(Q)$ be the smallest cube of $\cF$ that contains $Q$. Then $u_Q\le2u_{\pi(Q)}$. If $F'\subsetneq F$ are in $\cF$, then $u_{F'}>2u_F$, so $i(F')\ge i(F)+1$. In particular,
+\begin{equation}\label{eq:distinct}
+\text{for every $x$ the numbers $i(F)$ with $x\in F\in\cF$ are distinct.}
+\end{equation}
+For $Q\in\cS_R$ and $F=\pi(Q)$ let $j(Q)=i(F)-i(Q)$. Then $j(Q)\ge-1$, and with $j=j(Q)$
+\begin{equation}\label{eq:j}
+2^{-j-1}u_F<u_Q<2^{1-j}u_F .
+\end{equation}
+Let $a_Q=(u_Q^{p-1}v_Q)^{1/(p-1)}>0$. By \eqref{eq:kappa},
+\begin{equation}\label{eq:a}
+a_Q\le\frac1{\kappa_Q}\le1,\qquad u_Q^p\,v(Q)=a_Q^{p-1}u(Q),\qquad v_Q=\Bigl(\frac{a_Q}{u_Q}\Bigr)^{p-1} .
+\end{equation}
+Let $l(Q)\ge0$ be the integer with $2^{-l(Q)-1}<a_Q\le2^{-l(Q)}$. Since $a_Q\le1/\kappa_Q\le2^{-r(Q)}$, we have
+\begin{equation}\label{eq:rl}
+r(Q)\le l(Q).
+\end{equation}
+
+\subsection{One class}
+For $\cC\subset\cS_R$ and $F\in\cF$ let $\cC_F=\{Q\in\cC\colon\pi(Q)=F\}$, let $\max\cC_F$ be the set of the maximal cubes of $\cC_F$, and let
+\[
+E(\cC)=\sum_{F\in\cF}\ \sum_{Q\in\max\cC_F}u_Q^p\,v(Q).
+\]
+
+\begin{lemma}\label{lem:class}
+If the function $j$ is constant on $\cC$ and the function $l$ is constant on each set $\cC_F$, $F\in\cF$, then
+\[
+\int_R\Bigl(\sum_{Q\in\cC}u_Q\one_Q\Bigr)^pv\,dx\le C\,E(\cC).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N_F=\sum_{Q\in\cC_F}\one_Q$. Fix $x$, and let $F_0\supsetneq F_1\supsetneq\dots\supsetneq F_m$ be the cubes $F\in\cF$ with $N_F(x)\ge1$. Let $\tau_i=2^{-(m-i)/2}$. Then $u_{F_i}\le\tau_i^2u_{F_m}$, and
+\[
+u_{F_i}N_{F_i}\le\tau_i\bigl(u_{F_m}+u_{F_i}N_{F_i}^2\bigr)\qquad\text{at }x;
+\]
+to see this, distinguish the cases $N_{F_i}\le1/\tau_i$ and $N_{F_i}>1/\tau_i$. Since $N_{F_m}(x)\ge1$, H\"older's inequality gives
+\begin{equation}\label{eq:hoelder}
+\Bigl(\sum_{F\in\cF}u_FN_F\Bigr)^p\le C\sum_{F\in\cF}u_F^pN_F^{2p} .
+\end{equation}
+Now fix $F$. On $\cC_F$ the functions $i$ and $l$ are constant. So $u_Q$ and $a_Q$ vary by factors less than $2$, and by \eqref{eq:a} $v_Q$ varies by a factor less than $4^{p-1}$. By \eqref{eq:sparse} the cubes of $\cC_F$ of generation $q\ge1$ inside $Q_0\in\max\cC_F$ (where $Q_0$ has generation $1$) cover a set of measure at most $2^{1-q}|Q_0|$. Hence
+\[
+v(\{N_F\ge q\})\le4^{p-1}2^{1-q}\sum_{Q\in\max\cC_F}v(Q)\qquad\text{and}\qquad\int N_F^{2p}\,v\,dx\le C\sum_{Q\in\max\cC_F}v(Q).
+\]
+By \eqref{eq:j}, $\sum_{Q\in\cC}u_Q\one_Q\le2^{1-j}\sum_Fu_FN_F$, and $2^{1-j}u_F<4u_Q$ for $Q\in\cC_F$. The claim follows from \eqref{eq:hoelder}.
+\end{proof}
+
+\subsection{Rich cubes}
+Let $\delta=\frac1{32}$. For $j\ge-1$ and $r\ge0$ we call a cube $F\in\cF$ \emph{$(j,r)$-rich} if
+\[
+u(\{x\in F\colon h(x)\in W(i(F)-j,r)\})\ge\delta\,u(F).
+\]
+Let $r_*(F,j)$ be the smallest $r\ge0$ for which $F$ is $(j,r)$-rich, and $r_*(F,j)=\infty$ if there is no such $r$. Note that $i(F)-j$ is the value of $i(Q)$ for the cubes with $\pi(Q)=F$ and $j(Q)=j$.
+
+\begin{lemma}\label{lem:rich}
+For every $j\ge-1$ we have $\sum_{F\in\cF}2^{-(p-1)r_*(F,j)}u(F)\le32P\,u(R)$. Moreover, $r_*(F,0)\le r(F)$ for all $F\in\cF$, and
+\begin{equation}\label{eq:packing}
+\sum_{F\in\cF}\kappa_F^{-(p-1)}u(F)\le32P\,u(R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first sum is at most
+\[
+\frac1\delta\int_R\ \sum_{r\ge0}2^{-(p-1)r}\,\#\{F\in\cF\colon x\in F,\ h(x)\in W(i(F)-j,r)\}\,u(x)\,dx .
+\]
+By \eqref{eq:distinct} and (B) the sum under the integral is at most $P$. By (A) every $F\in\cF$ is $(0,r(F))$-rich, which gives $r_*(F,0)\le r(F)$. Since $\kappa_F\ge2^{r(F)}$, \eqref{eq:packing} is a consequence of the first claim with $j=0$.
+\end{proof}
+
+\subsection{The classes}\label{ss:classes}
+For $j\ge-1$ and $s,l\ge0$ let
+\begin{align*}
+\cR_{j,s}&=\{Q\in\cS_R\colon j(Q)=j,\ l(Q)=r_*(\pi(Q),j)+s\},\\
+\cX_{j,l}&=\{Q\in\cS_R\colon j(Q)=j,\ l(Q)=l<r_*(\pi(Q),j)\}.
+\end{align*}
+These classes form a partition of $\cS_R$, and Lemma~\ref{lem:class} applies to each of them. The cubes in the classes $\cX_{j,l}$ are the \emph{crossing cubes}.
+
+\emph{The classes $\cR_{j,s}$.} By \eqref{eq:j} we have $\sum_{Q\in\max\cC_F}u(Q)\le2^{1-j}u(F)$ for every class. So \eqref{eq:a}, $a_Q\le2^{-l(Q)}$ and Lemma~\ref{lem:rich} give
+\begin{equation}\label{eq:regular}
+E(\cR_{j,s})\le\sum_{F\in\cF}2^{-(p-1)(r_*(F,j)+s)}\,2^{1-j}u(F)\le C\,2^{-j-(p-1)s}P\,u(R).
+\end{equation}
+
+\emph{The classes $\cX_{j,l}$, first bound.} By \eqref{eq:j}, \eqref{eq:a} for $Q=F$, and \eqref{eq:packing},
+\begin{equation}\label{eq:cross1}
+E(\cX_{j,l})\le\sum_{F\in\cF}(2^{1-j}u_F)^p\,v(F)=2^{(1-j)p}\sum_{F\in\cF}a_F^{p-1}u(F)\le C\,2^{-jp}P\,u(R).
+\end{equation}
+
+\emph{The classes $\cX_{j,l}$, second bound.} For fixed $j$ and $l$ let $\cG=\bigcup_{F\in\cF}\max(\cX_{j,l})_F$.
+
+\begin{lemma}\label{lem:crossing}
+$\sum_{Q\in\cG}u(Q)\le C(l+1+\log P)\,u(R)$.
+\end{lemma}
+
+We prove Lemma~\ref{lem:crossing} in Section~\ref{ss:crossing}. Since $a_Q\le2^{-l}$ on $\cG$, \eqref{eq:a} and Lemma~\ref{lem:crossing} give
+\begin{equation}\label{eq:cross2}
+E(\cX_{j,l})\le C\,2^{-(p-1)l}(l+1+\log P)\,u(R).
+\end{equation}
+We take the geometric mean of \eqref{eq:cross1} and \eqref{eq:cross2}. As $P(l+1+\log P)\le(l+1)P^2$,
+\[
+E(\cX_{j,l})\le C\,2^{-jp/2-(p-1)l/2}(l+1)^{1/2}P\,u(R).
+\]
+By Minkowski's inequality in $L^p(v)$, Lemma~\ref{lem:class} and \eqref{eq:regular},
+\begin{multline*}
+\Bigl\|\sum_{Q\in\cS_R}u_Q\one_Q\Bigr\|_{L^p(v)}\le C\,(P\,u(R))^{1/p}\Bigl(\sum_{j\ge-1}\sum_{s\ge0}2^{-(j+(p-1)s)/p}\\
++\sum_{j\ge-1}\sum_{l\ge0}2^{-j/2-(p-1)l/(2p)}(l+1)^{1/(2p)}\Bigr)\le C\,(P\,u(R))^{1/p} .
+\end{multline*}
+This proves Proposition~\ref{prop:principle}, except for Lemma~\ref{lem:crossing}.
+
+\subsection{Crossing cubes}\label{ss:crossing}
+In this section $j$ and $l$ are fixed. For $Q\in\cG$ let $W_Q=W(i(Q),r(Q))$. For $V\subset\Lambda$ and a measurable set $E\subset R$ with $u(E)>0$ let $f_V(E)=u(\{x\in E\colon h(x)\in V\})/u(E)$.
+
+\begin{lemma}\label{lem:facts}
+Let $Q\in\cG$.
+\begin{enumerate}
+\item[(i)] $f_{W_Q}(Q)\ge\frac78$ and $f_{W_Q}(\pi(Q))<\delta=\frac1{32}$. In particular $Q\ne\pi(Q)$.
+\item[(ii)] $1\le\#W_Q\le P\,2^{(p-1)l}$.
+\item[(iii)] If $Q'\in\cG$ and $Q'\subsetneq Q$, then $\pi(Q')\subsetneq Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The first inequality is (A). Let $F=\pi(Q)$. Then $W_Q=W(i(F)-j,r(Q))$, and $r(Q)\le l(Q)=l<r_*(F,j)$ by \eqref{eq:rl}. So $F$ is not $(j,r(Q))$-rich.
+
+(ii) follows from (i), (C) and \eqref{eq:rl}.
+
+(iii) Let $F=\pi(Q)$ and $F'=\pi(Q')$. Since $Q'\subset F$, we have $F'\subset F$. If $F'=F$, then $Q$ and $Q'$ are two different maximal cubes of $(\cX_{j,l})_F$, so they are disjoint, a contradiction. If $F'$ is not strictly contained in $Q$, then $Q\subset F'\subsetneq F$, which contradicts $F=\pi(Q)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\textup{\ref{lem:crossing}}]
+Let $M$ be the maximum of the numbers $u(Q_0)^{-1}\sum_{Q\in\cG,\,Q\subset Q_0}u(Q)$ for $Q_0\in\cG$. We fix $Q_0\in\cG$ for which the maximum is attained, and let $V=W_{Q_0}$ and $N=\#V$.
+
+\emph{Bad cubes.} Let $\cB$ be the set of the maximal cubes among all $B\in\cG$ with $B\subsetneq Q_0$ and $f_V(B)\le\frac34$. By Lemma~\ref{lem:facts}(i) for $Q_0$,
+\[
+\sum_{B\in\cB}u(B)\le4\,u(\{x\in Q_0\colon h(x)\notin V\})\le\tfrac12u(Q_0).
+\]
+So the cubes of $\cG$ that are contained in cubes of $\cB$ contribute at most $\frac12M\,u(Q_0)$ to $\sum_{Q\in\cG,\,Q\subset Q_0}u(Q)$.
+
+\emph{Good cubes.} Let $\cG'$ be the set of all $Q\in\cG$ with $Q\subsetneq Q_0$ that are not contained in a cube of $\cB$. We claim that
+\begin{equation}\label{eq:good}
+\sum_{Q\in\cG'}u(Q)\le u(Q_0)\log(N+1).
+\end{equation}
+For $Q\in\cG'$ we have $f_V(Q)>\frac34$. With Lemma~\ref{lem:facts}(i) this gives
+\begin{equation}\label{eq:jump}
+f_{V\cap W_Q}(Q)>\tfrac58,\qquad f_{V\cap W_Q}(\pi(Q))<\tfrac1{32} .
+\end{equation}
+Let $h_V(x)=h(x)$ if $h(x)\in V$, and $h_V(x)=*$ otherwise, where $*\notin\Lambda$. For $E\subset Q_0$ with $u(E)>0$ let $\mu_E$ be the distribution of $h_V$ under the probability measure $u(E)^{-1}\one_Eu\,dx$. This is a probability measure on the set $V\cup\{*\}$ with $N+1$ elements. Let $\mathrm H(E)=-\sum_\lambda\mu_E(\lambda)\log\mu_E(\lambda)$ be its entropy, so that $0\le\mathrm H(E)\le\log(N+1)$. If $E$ is, up to a set of $u$-measure zero, the disjoint union of sets $E_1,E_2,\dots$ with $u(E_i)>0$, then $u(E)\mu_E=\sum_iu(E_i)\mu_{E_i}$, and therefore
+\begin{equation}\label{eq:chain}
+u(E)\,\mathrm H(E)-\sum_iu(E_i)\,\mathrm H(E_i)=\sum_iu(E_i)\,D(\mu_{E_i}\|\mu_E)\ge0,\qquad D(\mu\|\nu)=\sum_\lambda\mu(\lambda)\log\frac{\mu(\lambda)}{\nu(\lambda)} .
+\end{equation}
+
+Let $\cP=\{Q_0\}\cup\cG'\cup\{\pi(Q)\colon Q\in\cG'\}$. By Lemma~\ref{lem:facts}(iii) all cubes of $\cP$ are contained in $Q_0$. Every $E\in\cP$ is the disjoint union of the maximal cubes of $\cP$ that are strictly contained in $E$, and of the remaining set. We apply \eqref{eq:chain} to this partition of $E$ and sum over $E\in\cP$. Every cube of $\cP$ except $Q_0$ occurs exactly once as a part, so the sum of the left sides is at most $u(Q_0)\mathrm H(Q_0)\le u(Q_0)\log(N+1)$.
+
+Let $Q\in\cG'$ and $F=\pi(Q)$. We show that $Q$ is one of the parts of $F$. By Lemma~\ref{lem:facts}(i), $Q\ne F$. Suppose that $Q\subsetneq E\subsetneq F$ with $E\in\cP$. Then $E\notin\cF$, since $F=\pi(Q)$. So $E\in\cG$, and $F=\pi(Q)\subsetneq E$ by Lemma~\ref{lem:facts}(iii), a contradiction. Now let $a=f_{V\cap W_Q}(Q)$ and $b=f_{V\cap W_Q}(F)$. Then $0<b<\frac1{32}$ and $a>\frac58$ by \eqref{eq:jump}. The relative entropy does not increase if the elements of $V\cap W_Q$ are identified with each other and the other elements of $V\cup\{*\}$ are identified with each other. Hence
+\[
+D(\mu_Q\|\mu_F)\ge a\log\frac ab+(1-a)\log\frac{1-a}{1-b}\ge\frac12\log\frac1{4b(1-b)}>\frac12\log8>1 ;
+\]
+here we used that the second expression increases with $a$ for $a>b$, and we inserted $a=\frac12$. So $\sum_{Q\in\cG'}u(Q)$ is at most the sum of the right sides of \eqref{eq:chain} over $E\in\{\pi(Q)\colon Q\in\cG'\}$. This proves \eqref{eq:good}.
+
+\emph{Conclusion.} We have $M\le1+\frac12M+\log(N+1)$, so $M\le2+2\log(N+1)\le C(l+1+\log P)$ by Lemma~\ref{lem:facts}(ii). The maximal cubes of $\cG$ are disjoint subsets of $R$. Hence $\sum_{Q\in\cG}u(Q)\le M\,u(R)$.
+\end{proof}
+
+\section{Proofs of Theorems \ref{thm:main}, \ref{thm:entropy} and \ref{thm:averages}}\label{s:proofs}
+By Proposition~\ref{prop:reduction} it is enough to prove \eqref{eq:T1} with $X_1$ equal to a constant times $(1+I_1)K_1$, $C_\alpha L_1$ and $D_\psi L_1$, respectively. The inequality \eqref{eq:T2} is \eqref{eq:T1} with $p'$, $v$, $u$ in place of $p$, $u$, $v$. We fix $\cD$, $\cS$ and $R$, and we may assume that $K_1$ and $L_1$ are finite and that $\cS_R$ is not empty; then they are positive.
+
+\subsection{Orlicz bumps}
+We write $\Phi$, $I$, $K$ for $\Phi_1$, $I_1$, $K_1$. If we replace $\Phi(t)$ by $\lim_{s\uparrow t}\Phi(s)$ for $t>0$, then the numbers $\|u\|_{\Phi,Q}$ do not change. So we may assume that $\Phi$ is left-continuous; we keep $\Phi(t)\ge t$ for $t>1$. For $Q\in\cS_R$ let $\lambda_Q=\|u\|_{\Phi,Q}$. It is finite because $v(Q)>0$ and $K<\infty$. By monotone convergence
+\begin{equation}\label{eq:lux}
+\frac1{|Q|}\int_Q\Phi\Bigl(\frac u{\lambda_Q}\Bigr)dx\le1 .
+\end{equation}
+Since $s\le1+\Phi(s)$ for all $s\ge0$, we have $u_Q\le2\lambda_Q$; in particular $\lambda_Q>0$. We put $\kappa_Q=2\lambda_Q/u_Q\ge1$. Then \eqref{eq:kappa} holds with $v/(2^{p-1}K)$ in place of $v$. Let $g(s)=s/\Phi(s)$ for $s>0$, with $g(s)=\infty$ if $\Phi(s)=0$. Since $\Phi$ is nondecreasing,
+\begin{equation}\label{eq:g}
+g(s')\ge\frac{s'}s\,g(s)\qquad(0<s'\le s).
+\end{equation}
+
+The label of a point $x$ with $0<u(x)<\infty$ is $h(x)=\lfloor\log_2u(x)\rfloor\in\Z$. At the other points, which form a set of $u$-measure zero, we put $h(x)=0$. For $i\in\Z$ and $r\ge0$ let
+\[
+W(i,r)=\{h\in\Z\colon h-i-r-1\in\cN_r\},\qquad\cN_r=\{m\in\Z\colon m\ge-r-5,\ g(2^m)\ge2^{-r-7}\} .
+\]
+
+\emph{Property} (A). Let $i=i(Q)$, $r=r(Q)$. By \eqref{eq:lux} the $u$-mass of the set of all $x\in Q$ with $u(x)>0$ and $g(u(x)/\lambda_Q)<u_Q/(16\lambda_Q)$ is at most
+\[
+\lambda_Q\cdot\frac{u_Q}{16\lambda_Q}\int_Q\Phi\Bigl(\frac u{\lambda_Q}\Bigr)dx\le\frac1{16}u(Q),
+\]
+because $u=\lambda_Q\,g(u/\lambda_Q)\,\Phi(u/\lambda_Q)$ on this set. The set where $u<u_Q/16$ has mass at most $u(Q)/16$. At almost every other point $x\in Q$ with $u(x)>0$ let $s=u(x)/\lambda_Q$ and $m=h(x)-i-r-1$. As $\lambda_Q=\frac12\kappa_Qu_Q\in[2^{i+r-1},2^{i+r+1})$, we have $s/8<2^m<s$. So \eqref{eq:g} gives
+\[
+g(2^m)\ge\frac{g(s)}8\ge\frac{u_Q}{128\lambda_Q}=\frac1{64\kappa_Q}>2^{-r-7}.
+\]
+Moreover $u(x)\ge u_Q/16\ge2^{i-4}$, so $h(x)\ge i-4$ and $m\ge-r-5$. Hence $h(x)\in W(i,r)$.
+
+\emph{Properties} (B) \emph{and} (C). We have $\#W(i,r)=\#\cN_r$ for all $i$, and $\#\{i\colon h\in W(i,r)\}=\#\cN_r$ for all $h$. The set $\cN_r$ contains at most $r+6$ integers $m\le0$. For $m\ge1$ we have $g(2^m)\le1$, and
+\[
+\sum_{r\ge0,\ 2^{-r}\le2^7g(2^m)}2^{-(p-1)r}\le C\,g(2^m)^{p-1}\le C\int_{2^{m-1}}^{2^m}g(t)^{p-1}\frac{dt}t
+\]
+by \eqref{eq:g}. Hence $\sum_{r\ge0}2^{-(p-1)r}\,\#\cN_r\le C(1+I)$, and (B) and (C) hold with $P=C(1+I)$.
+
+Proposition~\ref{prop:principle}, applied to $u$ and $v/(2^{p-1}K)$, gives \eqref{eq:T1} with $X_1=C(1+I)K$. This proves Theorem~\ref{thm:main}.\qed
+
+\subsection{Proof of the corollaries}
+\emph{Corollary~\textup{\ref{cor:CURV}}.} Let $A=A_1$ and $\Phi(t)=A(t^{1/p'})$. By the definition of the norms $\|u^{1/p'}\|_{A,Q}^{p'}=\|u\|_{\Phi,Q}$, so the $p$-th power of the first quantity in \eqref{eq:CURV} is $\|u\|_{\Phi,Q}^{p-1}\ave v_Q$. Let $b(\tau)=A(\tau)/\tau$. This function is nondecreasing, and it tends to $\infty$, since otherwise $\bar A(s)=\infty$ for large $s$. If $b(\tau)<s$, then $\bar A(2s)\ge2s\tau-A(\tau)\ge s\tau$. So $|\{\tau\colon b(\tau)<s\}|\le\bar A(2s)/s$, and for $\tau_0>0$ with $b(\tau_0)>0$
+\[
+\int_{\tau_0}^\infty b(\tau)^{-(p-1)}d\tau=(p-1)\int_{b(\tau_0)}^\infty s^{-p}\,|\{\tau>\tau_0\colon b(\tau)<s\}|\,ds\le(p-1)\int_{b(\tau_0)}^\infty\bar A(2s)\,s^{-p-1}ds<\infty .
+\]
+With $t=\tau^{p'}$ we get $\int^\infty(t/\Phi(t))^{p-1}\frac{dt}t=p'\int^\infty(\tau/A(\tau))^{p-1}d\tau<\infty$. Since $\Phi$ is nondecreasing, the convergence of this integral implies $t/\Phi(t)\to0$; see \eqref{eq:g}. So $\Phi(ct)$ is a growth function for a suitable $c$. In the same way $A_2$ gives a growth function for the second condition, with $p'$ and $v$ in place of $p$ and $u$. Theorem~\ref{thm:main} applies.\qed
+
+\emph{Corollary~\textup{\ref{cor:NRV}}.} If $\Phi(0)\ge0$, then $t\mapsto\Phi(ct)$ is a growth function for a suitable $c$, and Theorem~\ref{thm:main} applies with $p=2$ and $\Phi_1(t)=\Phi_2(t)=\Phi(ct)$. If $\Phi(0)<0$, we first replace $\Phi$ by $(\Phi-\Phi(0))/(1-\Phi(0))$. This function is nonnegative, and it gives the same numbers in \eqref{eq:norm}.\qed
+
+\subsection{Entropy bumps}
+Let $\beta(t)=t\alpha(t)/\alpha(1)$. This function is nondecreasing, $\beta(1)=1$, and $\alpha(1)C_\alpha=1+\int_1^\infty dt/\beta(t)$; in particular $\beta(t)\to\infty$. For $Q\in\cS_R$ we have $\rho_Q=\rho_Q(u)<\infty$, because $v(Q)>0$ and $L_1<\infty$. We put $\kappa_Q=\beta(\rho_Q)^{1/(p-1)}\ge1$. Then \eqref{eq:kappa} holds with $\alpha(1)v/L_1$ in place of $v$. We need the inequality
+\begin{equation}\label{eq:LlogL}
+\int_Qu\,\log^+\frac u{u_Q}\,dx\le2^n\int_QM(u\one_Q)\,dx=2^n\rho_Q\,u(Q).
+\end{equation}
+It is well known: for $\lambda>u_Q$ the maximal dyadic subcubes $Q'$ of $Q$ with $u_{Q'}>\lambda$ satisfy $u_{Q'}\le2^n\lambda$ and cover almost all of $\{x\in Q\colon u(x)>\lambda\}$, so $|\{x\in Q\colon M(u\one_Q)>\lambda\}|\ge2^{-n}\lambda^{-1}\int_{Q\cap\{u>\lambda\}}u$, and \eqref{eq:LlogL} follows by integration over $\lambda>u_Q$.
+
+Let $t_r=\sup\{t\ge1\colon\beta(t)<2^{(p-1)(r+1)}\}\in[1,\infty)$. If $r(Q)=r$, then $\rho_Q\le t_r$. The labels are the same as before, and
+\[
+W(i,r)=\{h\in\Z\colon i-4\le h\le i+1+2^{n+5}t_r\}.
+\]
+
+\emph{Property} (A). Let $i=i(Q)$, $r=r(Q)$. The set of all $x\in Q$ with $u(x)<u_Q/16$ has mass at most $u(Q)/16$, and by \eqref{eq:LlogL} so has the set where $\log^+(u/u_Q)>2^{n+4}\rho_Q$. At the other points $2^{i-4}\le u(x)\le e^{2^{n+4}t_r}\,2^{i+1}$, and $h(x)\in W(i,r)$, since $1/\log2<2$.
+
+\emph{Properties} (B) \emph{and} (C). The numbers $\#W(i,r)$ and $\#\{i\colon h\in W(i,r)\}$ are at most $C_nt_r$. We show that
+\begin{equation}\label{eq:tr}
+\sum_{r\ge0}2^{-(p-1)r}t_r\le C\Bigl(1+\int_1^\infty\frac{dt}{\beta(t)}\Bigr)=C\,\alpha(1)C_\alpha .
+\end{equation}
+For $k\ge0$ let $r_k$ be the smallest $r$ with $2^k\le t_r<2^{k+1}$, if there is one. The numbers $r$ with $2^k\le t_r<2^{k+1}$ contribute at most $C2^k2^{-(p-1)r_k}$ to the sum. This is at most $C$ for $k=0$. If $k\ge1$, then $\beta(t)<2^{(p-1)(r_k+1)}$ for all $t<2^k$, and so $2^k2^{-(p-1)r_k}\le C\int_{2^{k-1}}^{2^k}dt/\beta(t)$. This proves \eqref{eq:tr}. So (B) and (C) hold with $P=C_n\alpha(1)C_\alpha$.
+
+Proposition~\ref{prop:principle}, applied to $u$ and $\alpha(1)v/L_1$, gives \eqref{eq:T1} with $X_1=C_nC_\alpha L_1$. This proves Theorem~\ref{thm:entropy}.\qed
+
+\subsection{Bumps that depend on the averages}
+We may assume that $\inf\psi=1$. For $Q\in\cS_R$ let $\kappa_Q=\psi(u_Q)^{1/(p-1)}\ge1$. Then \eqref{eq:kappa} holds with $v/L_1$ in place of $v$. All points get the same label: $\Lambda=\{0\}$ and $h=0$. Let $W(i,r)=\{0\}$ if there is a $t\in[2^i,2^{i+1})$ with $2^{(p-1)r}\le\psi(t)<2^{(p-1)(r+1)}$, and $W(i,r)=\emptyset$ otherwise. Properties (A) and (C) are obvious if $P\ge1$. For fixed $i$ the sum of $2^{-(p-1)r}$ over all $r$ with $W(i,r)\ne\emptyset$ is at most $Cm_i$, where $m_i=\sup\{1/\psi(t)\colon2^i\le t<2^{i+1}\}\le1$. By the monotonicity of $\psi$,
+\[
+m_i\le C\int_{2^{i-1}}^{2^i}\frac{dt}{t\psi(t)}\quad(i\ge1),\qquad m_i\le C\int_{2^{i+1}}^{2^{i+2}}\frac{dt}{t\psi(t)}\quad(i\le-2).
+\]
+So (B) holds with $P=C(1+\int_0^\infty\frac{dt}{t\psi(t)})=CD_\psi$. Proposition~\ref{prop:principle} gives \eqref{eq:T1} with $X_1=CD_\psi L_1$. This proves Theorem~\ref{thm:averages}.\qed
+
+In this case there are no crossing cubes, and Section~\ref{ss:crossing} is not needed: if $\pi(Q)=F$ and $j(Q)=j$, then $F$ is $(j,r(Q))$-rich, because $h=0\in W(i(Q),r(Q))$ on $F$. So $r_*(F,j)\le r(Q)\le l(Q)$.
+
+\begin{remark}\label{rem:Li}
+The property (A) fails for the quantity $\ave v_Q^{1/p}\ave u_Q/\|u^{1/p}\|_{A,Q}$ mentioned in Section~\ref{ss:history}. In this case $\kappa_Q$ is, up to a power, the quotient $\ave u_Q/\|u^{1/p}\|_{A,Q}^p$. If a fraction $\tau$ of the mass $u(Q)$ is distributed evenly over $Q$, then $\|u^{1/p}\|_{A,Q}^p\ge c\,\tau\ave u_Q$. So a small part of the mass is enough to make $\kappa_Q$ small, and nothing can be said about the heights of most of the mass. The packing inequality \eqref{eq:packing} is true for this quantity \cite{Li}, \cite{Le22}.
+\end{remark}
+
+\section{Optimality: proof of Theorem \ref{thm:sharp}}\label{s:sharp}
+Let $\Phi^{-1}(y)=\sup\{t\colon\Phi(t)\le y\}$ for $y\ge1$. Then $1\le\Phi^{-1}(y)\le y$ and $\Phi^{-1}(1)=1$, because $\Phi(1)=1$ and $\Phi(t)\ge t$ for $t\ge1$. Since $\Phi(t)/t^\theta$ is nondecreasing,
+\begin{equation}\label{eq:doubling}
+\Phi^{-1}(4y)\le4^{1/\theta}\,\Phi^{-1}(y)\qquad(y\ge1).
+\end{equation}
+Let $m\ge1$ be an integer with $2^m\ge N$, and let $Q_k=[0,2^{-k})$ for $0\le k\le m$. We put
+\[
+u=2^m\one_{Q_m},\qquad v=\sum_{k=0}^{m-1}\beta_k\one_{Q_k\setminus Q_{k+1}}+\beta_m\one_{Q_m},\qquad\beta_k=\bigl(2^{-m}\Phi^{-1}(2^{m-k})\bigr)^{p-1}.
+\]
+The numbers $\beta_k$ are nonincreasing in $k$, so $v$ is nondecreasing on $[0,1)$. Let $I$ be an interval. If $|I\cap Q_m|=0$, then $\ave u_I=\|u\|_{\Phi,I}=0$. Otherwise
+\[
+\|u\|_{\Phi,I}=\frac{2^m}{\Phi^{-1}(|I|/|I\cap Q_m|)} .
+\]
+
+\emph{The first condition.} If $|I|\le2^{-m}$, then $I\cap[0,1)\subset Q_{m-1}$, so $v\le\beta_{m-1}\le2^{(1-m)(p-1)}$ on $I$, and $\|u\|_{\Phi,I}\le2^m$. If $2^{-k-1}<|I|\le2^{-k}$ with $0\le k<m$, then $I\cap[0,1)\subset Q_{\max(k-1,0)}$, so $v\le(2^{-m}\Phi^{-1}(2^{m-k+1}))^{p-1}$ on $I$, and $\|u\|_{\Phi,I}\le2^m/\Phi^{-1}(2^{m-k-1})$; by \eqref{eq:doubling} $\|u\|_{\Phi,I}^{p-1}\ave v_I\le4^{(p-1)/\theta}$. If $|I|>1$, then $\ave v_I\le\beta_0$ and $\|u\|_{\Phi,I}\le2^m/\Phi^{-1}(2^m)$, so the product is at most $1$.
+
+\emph{The second condition.} Let $c=\sup\{t\colon\Psi(t)\le1\}>0$. Then $\|v\|_{\Psi,I}\le c^{-1}\|v\|_{L^\infty(I)}$. In the three cases above $\ave u_I$ is at most $2^m$, $2^{k+1}$ and $1$, and $\|v\|_{L^\infty(I)}^{p'-1}$ is at most $2^{1-m}$, $2^{-m}\Phi^{-1}(2^{m-k+1})\le2^{1-k}$ and $2^{-m}\Phi^{-1}(2^m)\le1$. So $\ave u_I\|v\|_{\Psi,I}^{p'-1}\le4c^{-(p'-1)}$.
+
+\emph{The lower bound.} For $x\in Q_k\setminus Q_{k+1}$, $0\le k<m$, $x\ne2^{-m}$, we have $|Hu(x)|=\frac1\pi\int\frac{u(y)}{x-y}dy\ge\frac1{\pi x}>\frac{2^k}\pi$. Let $t_q=\Phi^{-1}(2^q)$, so that $t_0=1$. Then
+\[
+\int|Hu|^pv\,dx\ge c\sum_{k=0}^{m-1}2^{kp}\,\beta_k\,2^{-k-1}=c\sum_{q=1}^m\bigl(2^{-q}t_q\bigr)^{p-1}.
+\]
+Since $\Phi(t)>2^{q-1}$ for $t>t_{q-1}$, we have $\int_{t_{q-1}}^{t_q}(t/\Phi(t))^{p-1}\frac{dt}t\le C(2^{-q}t_q)^{p-1}$. The term with $q=1$ is at least $2^{1-p}$, because $t_1\ge1$. So the sum is at least $c\,(1+\int_1^{t_m}(t/\Phi(t))^{p-1}\frac{dt}t)$, and $t_m\ge t$ whenever $\Phi(t)\le N$. This proves Theorem~\ref{thm:sharp}.\qed
+
+\emph{Duality.} In the example $\int u=1$ and $Hu=H(fu)$ with $f=\one_{Q_m}$. So the $p$-th power of the best constant in \eqref{eq:strong} is at least $c\,(1+\int_1^{t_m}(t/\Phi(t))^{p-1}\frac{dt}t)$. For $I_2$ we interchange the roles of $p,u,v$ and $p',v,u$: let $\int v=1$, and let $\int|Hv|^{p'}u\,dx$ be large. If the weak type inequality \eqref{eq:weak} holds with a constant $C=C_w^p$, then
+\[
+\Bigl|\int f\,u\,Hv\,dx\Bigr|=\Bigl|\int H(fu)\,v\,dx\Bigr|\le p'\,C_w\,\|f\|_{L^p(u)}\Bigl(\int v\Bigr)^{1/p'}
+\]
+for bounded $f$ with compact support, and so $\|Hv\|_{L^{p'}(u)}\le p'C_w$. Hence the power $p-1$ of $1+I_2$ in Theorem~\ref{thm:main}(b), and the power $1/p'$ in (a), cannot be improved.
+
+\section{Young functions: a shorter argument}\label{s:young}
+For Young functions the packing inequality \eqref{eq:packing} and a supermartingale property replace the properties (A)--(C), and Section~\ref{ss:crossing} is not needed. The supermartingale property is also an essential point in \cite{Zh}.
+
+\begin{proposition}\label{prop:super}
+Let $\cD$, $\cS$, $R$ be as in Section~\textup{\ref{s:principle}}. For $Q\in\cS_R$ let $\kappa_Q\ge1$ be numbers that satisfy \eqref{eq:kappa}, \eqref{eq:packing} with some $P\ge1$, and
+\begin{equation}\label{eq:super}
+\sum_iu(Q_i)\,\kappa_{Q_i}\le u(Q)\,\kappa_Q\qquad\text{for disjoint cubes $Q_1,Q_2,\ldots\in\cS_R$ contained in $Q\in\cS_R$.}
+\end{equation}
+Then $\int_R(\sum_{Q\in\cS_R}u_Q\one_Q)^pv\,dx\le CP\,u(R)$.
+\end{proposition}
+
+\begin{proof}
+We use the notation of Section~\ref{s:principle}, except that the classes are
+\begin{align*}
+\cR_{j,s}&=\{Q\in\cS_R\colon j(Q)=j,\ l(Q)=r(\pi(Q))+s\},&&s\ge-1,\\
+\cX_{j,l}&=\{Q\in\cS_R\colon j(Q)=j,\ l(Q)=l,\ r(\pi(Q))\ge l+2\},&&l\ge0 .
+\end{align*}
+Lemma~\ref{lem:class} applies to these classes. As $2^{-r(F)}<2/\kappa_F$, \eqref{eq:packing} gives \eqref{eq:regular} for all $s\ge-1$ as before, and \eqref{eq:cross1} holds with the same proof. We show that
+\begin{equation}\label{eq:noreturn}
+\sum_{Q\in\cG}u(Q)\le2u(R),\qquad\cG=\bigcup_{F\in\cF}\max(\cX_{j,l})_F .
+\end{equation}
+Let $Q\in\cG$, and let $F_1,F_2,\dots$ be the maximal cubes among all $\pi(Q')$ with $Q'\in\cG$, $Q'\subsetneq Q$. The proof of Lemma~\ref{lem:facts}(iii) shows that $F_i\subsetneq Q$. By definition $\kappa_{F_i}\ge2^{l+2}$, while $\kappa_Q\le1/a_Q<2^{l+1}$. So \eqref{eq:super} gives
+\[
+\sum_iu(F_i)\le2^{-l-2}\sum_iu(F_i)\kappa_{F_i}\le2^{-l-2}u(Q)\kappa_Q\le\tfrac12u(Q).
+\]
+Hence the cubes of $\cG$ that are strictly contained in $Q$ cover a set of mass at most $\frac12u(Q)$. Summing over the generations of $\cG$ we get \eqref{eq:noreturn}. Therefore \eqref{eq:cross2} holds without the factor $l+1+\log P$. The end of the proof is the same as in Section~\ref{ss:classes}.
+\end{proof}
+
+Let $\Phi$ be a Young function that is a growth function, with $I=\int_1^\infty(t/\Phi(t))^{p-1}\frac{dt}t<\infty$ and $K=\sup_Q\|u\|_{\Phi,Q}^{p-1}\ave v_Q<\infty$. For $Q\in\cS_R$ let
+\[
+\nu_Q=\inf_{\lambda>0}\lambda\Bigl(1+\frac1{|Q|}\int_Q\Phi\Bigl(\frac u\lambda\Bigr)dx\Bigr),\qquad\kappa_Q=\frac{\nu_Q}{u_Q}.
+\]
+Since $\Phi$ is convex and $\Phi(0)=0$, $\|u\|_{\Phi,Q}\le\nu_Q\le2\|u\|_{\Phi,Q}$, and $\kappa_Q\ge1$ because $s\le1+\Phi(s)$. So \eqref{eq:kappa} holds with $v/(2^{p-1}K)$ in place of $v$. To see \eqref{eq:super} we use the same $\lambda$ in all cubes: for every $\lambda>0$
+\[
+\sum_iu(Q_i)\kappa_{Q_i}=\sum_i|Q_i|\nu_{Q_i}\le\sum_i\lambda\Bigl(|Q_i|+\int_{Q_i}\Phi\Bigl(\frac u\lambda\Bigr)dx\Bigr)\le\lambda\Bigl(|Q|+\int_Q\Phi\Bigl(\frac u\lambda\Bigr)dx\Bigr).
+\]
+In Section~\ref{s:proofs} we verified (A) and (B) for $\kappa'_Q=2\|u\|_{\Phi,Q}/u_Q$ in place of $\kappa_Q$, with $P=C(1+I)$. So Lemma~\ref{lem:rich}, which does not use (C), gives \eqref{eq:packing} for $\kappa'_F$, and hence also for $\kappa_F\ge\frac12\kappa'_F$ with another constant. Now Proposition~\ref{prop:super} gives \eqref{eq:T1} with $X_1=C(1+I)K$. With Proposition~\ref{prop:reduction} this is a second proof of Theorem~\ref{thm:main} for Young functions.
+
+\section{Remarks}\label{s:remarks}
+
+\subsection{The hypotheses in \texorpdfstring{\cite{NRV}}{[NRV]}}
+Without \eqref{eq:eps} the hypotheses of \cite[Theorem~3.1]{NRV} say only that $\Phi$ is a ``regular bump'' with $\int^\infty dt/\Phi(t)<\infty$, because one can take $\Phi_0=\Phi$ and $\eps=1$. With \eqref{eq:eps} they are a real restriction. For $\Phi(t)=t\log t\,(\log\log t)^{1+\sigma}$ they are satisfied if $\sigma>1$ \cite[\S4]{NRV}, but for $0<\sigma\le1$ there are no functions $\Phi_0$ and $\eps$ that satisfy them. To see this, let $\Psi$, $\Psi_0$ be the functions that belong to $\Phi$, $\Phi_0$ in \cite[\S2]{NRV}, so that $\Psi_0\le C\,\Psi\,\eps(\Psi)$ is assumed. With $L=\log(1/s)$ we have $\Psi(s)\approx L(\log L)^{1+\sigma}$ and $|d\Psi|/\Psi\approx dL/L$ as $s\to0$. So \eqref{eq:eps} says that $\int^\infty\eps(\Psi)\,dL/L<\infty$. The condition $\int^\infty dt/\Phi_0(t)<\infty$ implies $\int_0ds/(s\Psi_0(s))<\infty$ \cite[\S2]{NRV}, hence $\int^\infty dL/(\Psi\,\eps(\Psi))<\infty$. By the Cauchy--Schwarz inequality $\int^\infty dL/\sqrt{L\Psi}<\infty$, that is, $\int^\infty L^{-1}(\log L)^{-(1+\sigma)/2}dL<\infty$, and so $\sigma>1$.
+
+The proof in \cite{NRV} uses a Bellman function of four variables. The authors describe a function whose existence would remove \eqref{eq:eps} from their argument \cite[\S9, (27)]{NRV}. Such a function does not exist \cite{Bel}.
+
+\subsection{Other operators}
+The operator $T$ enters only through the pointwise bound by sparse sums at the beginning of the proof of Proposition~\ref{prop:reduction}. So Theorems~\ref{thm:main}, \ref{thm:entropy} and~\ref{thm:averages} hold for every operator with such a bound. The constants depend on $T$ only through the constant in this bound.
+
+\subsection{Open points}
+For growth functions that do not satisfy the hypothesis of Theorem~\ref{thm:sharp} for any $\theta>0$ we do not know whether the convergence of the integrals \eqref{eq:I} is necessary. We have not considered matrix weights, or estimates from $L^p(u)$ to $L^q(v)$ with $p\ne q$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACM}
+T.~C.~Anderson, D.~Cruz-Uribe, and K.~Moen, \emph{Logarithmic bump conditions for Calder\'on--Zygmund operators on spaces of homogeneous type}, Publ. Mat. \textbf{59} (2015), no.~1, 17--43, \href{https://doi.org/10.5565/PUBLMAT_59115_02}{doi:10.5565/PUBLMAT\_59115\_02}.
+
+\bibitem{CUP}
+D.~Cruz-Uribe and C.~P\'erez, \emph{Sharp two-weight, weak-type norm inequalities for singular integral operators}, Math. Res. Lett. \textbf{6} (1999), no.~4, 417--427, \href{https://doi.org/10.4310/MRL.1999.v6.n4.a4}{doi:10.4310/MRL.1999.v6.n4.a4}.
+
+\bibitem{CURV}
+D.~Cruz-Uribe, A.~Reznikov, and A.~Volberg, \emph{Logarithmic bump conditions and the two-weight boundedness of Calder\'on--Zygmund operators}, Adv. Math. \textbf{255} (2014), 706--729, \href{https://doi.org/10.1016/j.aim.2014.01.016}{doi:10.1016/j.aim.2014.01.016}; arXiv:1112.0676. The numbers of statements refer to the arXiv version.
+
+\bibitem{Bel}
+Curated by Paata Ivanisvili, \emph{Nonexistence of a Bellman function for one-sided bumps}, companion preprint, 2026.
+
+\bibitem{HL}
+T.~P.~Hyt\"onen and M.~T.~Lacey, \emph{The $A_p$--$A_\infty$ inequality for general Calder\'on--Zygmund operators}, Indiana Univ. Math. J. \textbf{61} (2012), no.~6, 2041--2052, \href{https://doi.org/10.1512/iumj.2012.61.4777}{doi:10.1512/iumj.2012.61.4777}.
+
+\bibitem{HP}
+T.~Hyt\"onen and C.~P\'erez, \emph{Sharp weighted bounds involving $A_\infty$}, Anal. PDE \textbf{6} (2013), no.~4, 777--818, \href{https://doi.org/10.2140/apde.2013.6.777}{doi:10.2140/apde.2013.6.777}.
+
+\bibitem{La}
+M.~T.~Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math. J. \textbf{45} (2016), no.~2, 223--242, \href{https://doi.org/10.14492/hokmj/1470139402}{doi:10.14492/hokmj/1470139402}; arXiv:1310.3507.
+
+\bibitem{LSU}
+M.~T.~Lacey, E.~T.~Sawyer, and I.~Uriarte-Tuero, \emph{Two weight inequalities for discrete positive operators}, preprint (2009), arXiv:0911.3437.
+
+\bibitem{LS}
+M.~T.~Lacey and S.~Spencer, \emph{On entropy bumps for Calder\'on--Zygmund operators}, Concr. Oper. \textbf{2} (2015), no.~1, 47--52, \href{https://doi.org/10.1515/conop-2015-0003}{doi:10.1515/conop-2015-0003}; arXiv:1504.02888.
+
+\bibitem{Le13}
+A.~K.~Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J. Anal. Math. \textbf{121} (2013), 141--161, \href{https://doi.org/10.1007/s11854-013-0030-1}{doi:10.1007/s11854-013-0030-1}.
+
+\bibitem{Le16}
+A.~K.~Lerner, \emph{On pointwise estimates involving sparse operators}, New York J. Math. \textbf{22} (2016), 341--349; arXiv:1512.07247.
+
+\bibitem{Le22}
+A.~K.~Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc. Amer. Math. Soc. \textbf{150} (2022), no.~3, 1197--1208, \href{https://doi.org/10.1090/proc/15712}{doi:10.1090/proc/15712}; arXiv:2008.05866. The numbers of formulas and sections refer to the arXiv version.
+
+\bibitem{LN}
+A.~K.~Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo. Math. \textbf{37} (2019), no.~3, 225--265, \href{https://doi.org/10.1016/j.exmath.2018.01.001}{doi:10.1016/j.exmath.2018.01.001}; arXiv:1508.05639.
+
+\bibitem{Li}
+K.~Li, \emph{Two weight inequalities for bilinear forms}, Collect. Math. \textbf{68} (2017), no.~1, 129--144, \href{https://doi.org/10.1007/s13348-016-0182-2}{doi:10.1007/s13348-016-0182-2}; arXiv:1511.07250.
+
+\bibitem{NRTV}
+F.~Nazarov, A.~Reznikov, S.~Treil, and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal. Math. \textbf{121} (2013), 255--277, \href{https://doi.org/10.1007/s11854-013-0035-9}{doi:10.1007/s11854-013-0035-9}; arXiv:1202.2406.
+
+\bibitem{NRV}
+F.~Nazarov, A.~Reznikov, and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653. Numbers of sections and statements refer to the fourth arXiv version (18 January 2014).
+
+\bibitem{Pe}
+C.~P\'erez, \emph{On sufficient conditions for the boundedness of the Hardy--Littlewood maximal operator between weighted $L^p$-spaces with different weights}, Proc. London Math. Soc. (3) \textbf{71} (1995), no.~1, 135--157, \href{https://doi.org/10.1112/plms/s3-71.1.135}{doi:10.1112/plms/s3-71.1.135}.
+
+\bibitem{RS}
+R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for the two-weight boundedness of sparse operators}, Israel J. Math. \textbf{223} (2018), no.~1, 197--204, \href{https://doi.org/10.1007/s11856-017-1613-9}{doi:10.1007/s11856-017-1613-9}.
+
+\bibitem{Tr}
+S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, Operator-related function theory and time-frequency analysis, Abel Symp., vol.~9, Springer, Cham, 2015, pp.~185--195, \href{https://doi.org/10.1007/978-3-319-08557-9_8}{doi:10.1007/978-3-319-08557-9\_8}; arXiv:1201.1455.
+
+\bibitem{TV}
+S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv. Math. \textbf{301} (2016), 499--548, \href{https://doi.org/10.1016/j.aim.2016.06.021}{doi:10.1016/j.aim.2016.06.021}; arXiv:1408.0385. The numbers of statements refer to the arXiv version.
+
+\bibitem{Wu}
+Y.~Wu, \emph{Sharp logarithmic thresholds in two-weight quotient estimates}, unrefereed preprint (2026), arXiv:2612.24322.
+
+\bibitem{Zh}
+Y.~Zhou, \emph{The separated {O}rlicz bump theorem in {$L^2$}}, unrefereed preprint (2026), arXiv:2610.35949. Numbers of statements refer to the second version (8 November 2026).
+
+\end{thebibliography}
+
+\end{document}

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N130 (wave 2): obstruction report for the doubly distributional problem
 
-Constructor, wave 2; 00:50 PT, Tuesday 22 December 2026. Backup problem, attempted after N127 was blocked
+Constructor, wave 2; 00:48 PT, Tuesday 22 December 2026. Backup problem, attempted after N127 was blocked
 (`targets/lambda-p-log-integrability-2/NOTE.md`).
 **Status: OBSTRUCTION.** Questions (a)-(c) stay open; no new theorem is claimed. The verified results of
 `targets/one-sided-distribution-uncertainty/` (Theorem M, localized versions) are not repeated here.
@@ -24,13 +24,36 @@ centres, for any K.
 
 (F2) No linear localization in phase space preserves the hypotheses of (c). Precisely: let 1/p + 1/q < 1, p, q > 1.
 There is no function phi with |phi| <= C e^{-eps x^p} for x > 0, |phi - 1| <= C e^{-eps |x|^p} for x < 0 and
-|phi^(xi)| <= C e^{-eps |xi|^q} for |xi| >= 1. Proof: phi is entire and bounded on |Im z| <= 1 (its Fourier transform
-decays super-exponentially away from 0, and phi is bounded on R). By the two-constants theorem in discs around real
-points the decay in x persists on |Im z| <= 1/2 with a smaller eps, so by Cauchy's estimates |phi'(x)| <= C' e^{-eps' |x|^p};
+|phi^(xi)| <= C e^{-eps |xi|^q} for |xi| >= 1. Proof: phi^ is a distribution of compact support in [-1,1] plus a function
+decaying super-exponentially, so phi is entire, of at most polynomial growth on |Im z| <= 1 (Paley-Wiener-Schwartz).
+By the two-constants theorem in the upper and lower half-discs of radius 1 around a real point x (the diameter carries
+the bound C e^{-eps (|x|-1)^p} for phi, resp. for phi - 1 when x < 0) the decay persists, with a smaller eps, on the disc of
+radius 1/4 around x, so by Cauchy's estimates |phi'(x)| <= C' e^{-eps' |x|^p};
 and phi'^(xi) = 2 pi i xi phi^(xi) is O(e^{-eps' |xi|^q}) for |xi| >= 1 and bounded for |xi| <= 1. By Morgan's theorem
 (two-sided orders p, q with 1/p + 1/q < 1, any constants) phi' = 0; but phi'^(0) = int phi' = -1. []
 In particular one cannot cut f near a far exceptional piece and apply the semi-one-sided theorem (N93, Theorem 2.4):
 compactly supported cut-offs leak f^ from R_+ to R_- with sub-exponential tails, Gaussian ones with tails of order 2.
+
+(F3) The case p = 1 of the mixed theorem, sharp; so p > 1 cannot be dropped in (c). Let eta > 0 and let psi >= 0 be
+nondecreasing on (0,infinity).
+(i) If int_{R_-} |f(x)| e^{2 pi eta |x|} dx < infinity, |f^| has distribution majorant e^{-psi} on R_- and
+int_0^infinity psi(t) e^{-pi t/eta} dt = infinity, then f = 0.
+(ii) If int_0^infinity psi(t) e^{-pi t/eta} dt < infinity, there is f not 0 in L^2(R) with |f^(-t)| <= C e^{-psi(t)} for
+a.e. t > 0 and |f(x)| <= C_{eta'} e^{-2 pi eta' |x|} for x < 0 and every eta' < eta.
+So with exponential decay of f on R_-, every order q of f^ on R_- is possible, even e^{-c exp(pi t/w)} for w > eta.
+Proof. (i) As in Theorem M, G(zeta) = int conj(f(x)) e^{2 pi i x zeta} dx is analytic in the strip 0 < Im zeta < eta,
+|G| <= A + C (Im zeta)^{-1/2} there (A the integral in (i)), and G = conj(f^) a.e. on R. If f is not 0, then G is not
+identically 0 and G(ib) is not 0 for some 0 < b < eta. The harmonic measure of the strip at ib has on R the density
+P(xi) = (1/2 eta) sin(pi b/eta) / (cosh(pi xi/eta) - cos(pi b/eta)), which decreases in |xi| and is comparable to
+e^{-pi |xi|/eta}. By Jensen's inequality log|G(ib)| <= int log^+|G| - int_{R_-} log^-|f^| P dxi. The first integral is
+finite (log^+|f^| <= |f^|^2 on R, |G| bounded on Im zeta = eta), and by the rearrangement lemma the second is
+>= int_0^infinity psi(t) P(t) dt - C = infinity. Contradiction. (ii) Let H be the outer function of the strip with
+|H| = e^{-psi(|xi|)} on R_- and |H| = 1 on R_+ and on Im zeta = eta; it exists because psi P is integrable, and |H| <= 1.
+Put f^(xi) = conj(H(xi) (xi + 2 i eta)^{-2}). Then f^ is in L^2, not 0, and |f^(-t)| <= (2 eta)^{-2} e^{-psi(t)}. The
+function conj(H(conj zeta) (conj zeta + 2 i eta)^{-2}) is analytic in -eta < Im zeta < 0, bounded by |conj zeta + 2 i eta|^{-2},
+with boundary values f^; moving the line of integration of f(x) = int f^ e^{2 pi i x xi} dxi to Im zeta = -eta' gives
+|f(x)| <= C_{eta'} e^{-2 pi eta' |x|} for x < 0. [] [proved; log-integrals in a strip are classical, so (F3) is new at
+most in form]
 
 ## Where each approach stops
 

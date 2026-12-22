@@ -204,3 +204,11 @@ $b=2\log R$. The function $\varrho$ is $1$-Lipschitz, a disc $D(w,\varrho(w))$ c
 slow part of the curve with the weight $\sqrt{\log R}$, gives $\int_G\varrho^2\ge cMR\sqrt{\log R}$ for the deep region $G$ around the curve. A union bound over
 lattice animals shows that this has probability at most $\exp(-cMR\sqrt{\log R})=\exp(-cR^{3/2}(\log R)^{1/4})$.
 ```
+
+## Errata after the audit
+(Appended by the recorder on 22 December 2026, 00:41 PT. The text above is the audited version, md5 56709cb0397b53fc9f67c06cf9056f55; it is not changed. Numbering as in `audit_hostile_A_sharp.md`.)
+- **F1 (Lemmas 2, 8, 9 and "A bound for L", domain).** State them for centres in D(0,3R²) instead of D(0,R²+2) and D(0,R²+1); they are used for centres in D(0,2R²) in Lemma 9 (iteration), Lemma 10 (third line) and Lemma 13. The proofs use only (E3) and (E4) on D(0,R³) and do not change.
+- **F2 (Lemma 11).** Instead of the lemma of another target quote (F5) of [A].
+- **F3 (Lemma 8, Step 3).** Before (KN) is applied, replace r by r−c with a small c for which r−c is regular, i.e. has no solution with |r'| = 1 (almost every c). The solutions found have index ±1 and persist. So only the regular case of the theorem of Khavinson and Neumann is used.
+- **F4 (header).** The proof uses all lemmas of [A], Lemmas 3, 5, 6, 7 and 10 indirectly.
+- **F5 (Beurling's projection theorem).** For points z ≠ 0 it follows from g(−|z|,|ζ|) ≤ g(z,ζ) ≤ g(|z|,|ζ|) for the Green function of the disc; see also D. Betsakos, Rocky Mountain J. Math. 31 (2001), Theorem 2.1.

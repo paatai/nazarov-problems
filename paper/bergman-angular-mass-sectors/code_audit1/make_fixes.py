@@ -5,8 +5,8 @@
 import sys
 
 FIXES = [
-    ("m1", r"""explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}.
-""", r"""explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}. For $p=1$ and every $\beta>-1$ P\'erez-Gonz\'alez and Ramos Fern\'andez proved the inequality of Theorem~\ref{t:weights}(a) for some $\eps<\pi/2$, which depends on $\beta$, and all $f\in A^1_\beta$ with $f(0)=0$ (\cite{PR3}, as quoted in \cite{CR}).
+    ("m1", r"""For functions that are not univalent, \eqref{e:MS} was known only for wide sectors. Marshall and Smith noted that the theorem of Ortel and Smith gives it for some $\eps<\pi/2$; explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}.
+""", r"""For functions that are not univalent, the inequality was known in two cases. The first is that of wide sectors. Marshall and Smith noted that the theorem of Ortel and Smith gives \eqref{e:MS} for some $\eps<\pi/2$ \cite[p.~96]{MS}; explicit constants for $\eps>83.70^\circ$ are in \cite{Iva}. For $p=1$ and every $\beta>-1$ P\'erez-Gonz\'alez and Ramos Fern\'andez proved the inequality of Theorem~\ref{t:weights}(a) for some $\eps<\pi/2$, which depends on $\beta$ (\cite{PR3}, as quoted in \cite[Theorem~5]{CR}). The second case is that of the functions with $f(0)=0$ and $|f'(0)|\ge c\,m(f;\D)^{1/p}$ for a fixed $c>0$. For $p\ge1$ and $\beta>-1$ the inequality holds for them for every $\eps$, with a constant that depends also on $c$ \cite[Observaci\'on~3.2]{PR1}.
 """),
     ("m1", r"""As far as we know, Theorem~\ref{t:main}, Theorem~\ref{t:weights}(a) for functions that are not univalent, and Corollary~\ref{c:extremal} are new.
 """, r"""As far as we know, Theorem~\ref{t:main}, Theorem~\ref{t:weights}(a) and Corollary~\ref{c:extremal} are new, except for the special cases of Theorem~\ref{t:main} and Theorem~\ref{t:weights}(a) listed above.

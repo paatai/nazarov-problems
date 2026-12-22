@@ -27,3 +27,5 @@ W1 (credit: D'Acunto–Kurdyka, Ann. Polon. Math. 127 (2021), 13–50), W2–W4 
 
 ## What is still of interest here
 Part I of the blind reconstruction is a proof of about one and a half pages of Λ(R)/R → ∞, without Theorem 1.4 of Nazarov–Sodin–Volberg.
+
+**Update 22 December 2026, 00:45 PT.** The problem is solved: −log P{ℓ_z > R} is of exact order R^{3/2}(log R)^{1/4}; see `../gradient-curve-tail-3/AUDIT.md`.

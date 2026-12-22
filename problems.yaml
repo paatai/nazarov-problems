@@ -1878,18 +1878,21 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the exponent is settled, P(ℓ_z > R) = exp(−R^(3/2+o(1))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. More precisely, Λ(R) = −log P(ℓ_z > R) satisfies c R^(3/2)/log R ≤ Λ(R) ≤ 26 R^(3/2) (log R)^(1/4) for large R. The lower bound for Λ is new (third pass, December 2026) and has two independent proofs: in a unit disc the length of a gradient curve is bounded, up to logarithms, by the number of zeros nearby, so a long curve at depth M forces a connected region of area about R at this depth, which costs R·M, while a long travel time costs R²/M. The upper bound for Λ comes from a pinned crest of the potential along an Archimedean spiral (second pass). So long gradient curves are much more likely than long displacements, whose tail is exp(−Θ(R^(8/5))). Also proved: P(ℓ_z > R) ≤ C R⁴ e^(−4R) for all R ≥ 1; the travel time, whose law Exp(2) was known, is independent of the environment seen from the sink; the mean length is π/4. New as far as we can tell, with credits to the length and area estimate of the source and to the method of D''Acunto and Kurdyka for lengths of gradient curves. Open: the power of log R, and with it the order of Λ up to constants'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the order of decay is exp(−Θ(R^(3/2) (log R)^(1/4))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. With φ(R) = R^(3/2) (log(R+1))^(1/4) there are absolute constants C, c > 0 such that c exp(−Cφ(R)) ≤ P(ℓ_z > R) ≤ C exp(−cφ(R)) for all R ≥ 1. This answers Question 12.2 of Nazarov, Sodin and Volberg as printed, in the form in which they state their own results. The upper bound is new (December 2026) and has two independent proofs: where the curve is slow, f''/f is close to a rational function of degree O(log R) in discs of radius √(log R), and by complex dynamics (Fatou; Khavinson and Neumann) such a function has only O(log R) attracting fixed points; so the area plus the number of zeros near the curve is at least a constant times the length times √(log R), which makes depth expensive, while a long travel time is unlikely by its exponential law. The lower bound comes from a gradient curve that follows an Archimedean spiral with turns about 2√(log R) apart (Theorem D of the paper: exp(−26 R^(3/2) (log R)^(1/4)) for R ≥ 5·10^11). So long gradient curves are much more likely than long displacements, whose tail is exp(−Θ(R^(8/5))). New as far as we can tell. Not determined, and not asked in the source: the asymptotic constant'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: D. D'Acunto, K. Kurdyka, Ann. Polon. Math. 127 (2021), 13–50; lengths of gradient curves of polynomials (method)
     url: https://doi.org/10.4064/ap200527-3-6
     locator: abstract (bound for polynomials of degree d in a ball)
+  - label: D. Khavinson, G. Neumann, Proc. Amer. Math. Soc. 134 (2006), 1077–1085; number of solutions of conj(r(z)) = z for rational r (tool)
+    url: https://doi.org/10.1090/S0002-9939-05-08058-5
+    locator: Theorem 1; Proposition 1
   papers:
   - gradient-curve-tail
   target: gradient-curve-tail-3
-  progress: partial
-  result: partial
-  short_title: 'Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−R^(3/2+o(1)))'
+  progress: full
+  result: solved
+  short_title: 'Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−Θ(R^(3/2) (log R)^(1/4)))'
   keywords:
   - Gaussian entire function
   - random zeros
@@ -1898,8 +1901,9 @@ problems:
   - tail estimates
   - curve length
   - small-ball estimates
-  recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '6cd191ba'
+  - complex dynamics
+  - attracting fixed points
+  recorded: '2026-12-22 00:51 PT'
 - id: N065
   slug: en-z-8-3
   title: $\mathbb EN_z=8/3$
@@ -4704,18 +4708,44 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'No progress by this project yet. Literature: solved for d = 2. For every bounded radial m on ℝ² and every 1 < p < 4/3 the norm of T_m on L^p is comparable to sup_t t^{2/p}‖T_m[η(t·)]‖_p, for any fixed Schwartz function η ≠ 0; for m supported in a fixed annulus it is comparable to the L^p norm of the kernel (Lai, preprint of 19 Dec 2026, Theorems A and B; not refereed, automated assistance disclosed by the author; proof checked independently twice by this project). For d ≥ 4 the characterization is known for p < (2d − 2)/(d + 1) (Heo–Nazarov–Seeger), for d = 4 and compactly supported m for p < 36/29 (Cladek). A second preprint of Lai has the full range p < 2d/(d + 1) for d ≥ 3 and m supported in a fixed annulus, but it is conditional on two estimates from other unrefereed manuscripts of 2026 and is not counted. Open: d = 3, and the rest of the range for d ≥ 4'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes to both questions, for every d ≥ 2 and every 1 < p < 2d/(d + 1). For every bounded radial m on ℝ^d and every fixed Schwartz function η ≠ 0 the norm of T_m on L^p is comparable to sup_t t^{d/p}‖T_m[η(t·)]‖_p; for m supported in an annulus it is comparable to the L^p norm of the kernel. The case d = 2, and for d ≥ 3 the case of a fixed annulus, are due to Lai (preprints of 19 Dec 2026, proofs checked twice by this project). New here for d ≥ 3: the passage to all bounded radial m. In every dimension the inequality for one annulus and one exponent p₂ implies the characterization for all bounded radial m and all p < p₂. Also new: a proof for d ≥ 3 and p < 2(d + 1)/(d + 3) (p < 4/3 for d = 3, p < 10/7 for d = 4) whose only deep input is the ℓ² decoupling theorem of Bourgain and Demeter. In the rest of the range this rests on the 2026 manuscript of N158 (local smoothing) and on a square function estimate for the cone that Temur deduced from it; both are not refereed, both proofs were checked at least twice by this project. Known before: d ≥ 4 and p < (2d − 2)/(d + 1) (Heo–Nazarov–Seeger). Nothing of the question remains open; the condition p < 2d/(d + 1) is necessary'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
-  - label: 'X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): d = 2, the full range 1 < p < 4/3, all bounded radial m'
+  - label: X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project)
     url: https://hexagonmath.org/2612.04146v2
     locator: Theorems A and B, (1.3)
-  - label: 'L. Cladek, Anal. PDE 11 (2018) — d = 4: p < 36/29; d = 3: restricted strong type for p < 13/12'
-    url: https://doi.org/10.2140/apde.2018.11.467
-    locator: Thms 1.2, 1.4
-  - label: 'X. Lai, Radial Fourier multipliers on a fixed annulus, Hexagon preprint 2612.04130v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author): d ≥ 3, m supported in a fixed annulus, 1 < p < 2d/(d + 1); conditional on two estimates from other unrefereed manuscripts of 2026'
+  - label: 'X. Lai, Radial Fourier multipliers on a fixed annulus, Hexagon preprint 2612.04130v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): d ≥ 3, m supported in a fixed annulus, 1 < p < 2d/(d + 1); uses the manuscript of N158 and the estimate of Temur'
     url: https://hexagonmath.org/2612.04130v2
     locator: Theorem A
+  - label: Local smoothing for the Euclidean wave equation, manuscript without named human authors, 25 October 2026 (not refereed; complete proof checked twice by this project, see N158); the link leads to the exposition by X. Wang (2026), which refers to the manuscript
+    url: https://arxiv.org/abs/2611.30274
+    locator: Theorems 1.1 and 1.2 of the manuscript
+  - label: 'F. Temur, arXiv preprint (2026; automated assistance disclosed by the author; proof at the exponent 2d/(d − 1) checked twice by this project): reverse square function estimate for the cone, deduced from the manuscript of N158'
+    url: https://arxiv.org/abs/2611.07085
+    locator: Theorem 1
+  - label: 'J. Bourgain, C. Demeter, Ann. of Math. 182 (2015): ℓ² decoupling for the cone, the only deep input for p < 2(d + 1)/(d + 3)'
+    url: https://doi.org/10.4007/annals.2015.182.1.9
+    locator: Thm 1.2
+  - label: 'Y. Heo, F. Nazarov, A. Seeger, Acta Math. 206 (2011): d ≥ 4 and p < 2(d − 1)/(d + 1); the reduction of general multipliers and of endpoint local smoothing'
+    url: https://doi.org/10.1007/s11511-011-0059-x
+  - label: 'L. Cladek, Anal. PDE 11 (2018) — d = 4: p < 36/29, m supported in an annulus; d = 3: restricted strong type for p < 13/12'
+    url: https://doi.org/10.2140/apde.2018.11.467
+    locator: Thms 1.2, 1.4
+  target: radial-multipliers-decoupling
+  progress: full
+  result: solved
+  short_title: 'Radial L^p multipliers on ℝ^d are characterized by testing on dilates of one Schwartz function, for all d ≥ 2 and 1 < p < 2d/(d+1); for an annulus: iff the kernel is in L^p'
+  keywords:
+  - radial Fourier multipliers
+  - Bochner–Riesz means
+  - spherical means
+  - ℓ² decoupling
+  - light cone
+  - local smoothing
+  - atomic decomposition
+  - bilinear interpolation
+  - density decomposition
+  recorded: '2026-12-22 00:51 PT'
 - id: N158
   slug: sogge-s-local-smoothing-conjecture
   title: Sogge's local smoothing conjecture

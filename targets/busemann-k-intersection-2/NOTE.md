@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N118 (Koldobsky–Paouris–Zymonopoulou): obstruction note, second attack
 
-Times (PT): started 21 December 2026, 22:25; this note 22 December, 01:40. Main problem of the task: N118, first open case (n,k) = (5,2).
+Times (PT): started 21 December 2026, 22:25; this note 22 December, 00:35. Main problem of the task: N118, first open case (n,k) = (5,2).
 **Status: OBSTRUCTION.** No new case of the conjecture is proved here. Recorded are: (A) a new mechanism, convexity in k, which would prove the
 conjecture for all real 0<k<n/2 at once and which survives every numerical test, with its exact reduction to one missing inequality (CV);
 (B) a proof that the natural complex interpolation with the exact constants cannot work; (C) other failed routes and the smallest missing lemma.

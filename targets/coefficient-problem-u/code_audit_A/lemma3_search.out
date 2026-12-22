@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+hypotheses of the lemma: n=1 functions, 3 atoms, 1 penalties: smallest ratio |(F*,psi_j)|/a_j = 2.2714
+hypotheses of the lemma: n=2 functions, 4 atoms, 1 penalties: smallest ratio |(F*,psi_j)|/a_j = 2.7562
+hypotheses of the lemma: n=2 functions, 6 atoms, 2 penalties: smallest ratio |(F*,psi_j)|/a_j = 3.3200
+hypotheses of the lemma: n=3 functions, 5 atoms, 2 penalties: smallest ratio |(F*,psi_j)|/a_j = 6.2509
+hypotheses of the lemma: n=4 functions, 7 atoms, 3 penalties: smallest ratio |(F*,psi_j)|/a_j = 5.8458
+hypotheses of the lemma: n=5 functions, 8 atoms, 2 penalties: smallest ratio |(F*,psi_j)|/a_j = 8.5062
+hypotheses of the lemma: n=6 functions, 9 atoms, 3 penalties: smallest ratio |(F*,psi_j)|/a_j = 7.8355
+no violation of the lemma (all ratios >= 1): True
+control, penalties up to 4 beta^2 instead of beta^2/16: smallest ratio 0.1201
+control, bad set of measure up to 4 beta^2 instead of beta^2/4: smallest ratio 0.0000
+control, a_j up to 4 beta rho instead of beta rho/8: smallest ratio 4.7060
+time 58 s

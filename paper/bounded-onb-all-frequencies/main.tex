@@ -1,0 +1,738 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bounded orthonormal bases for exponential sums with arbitrary frequencies},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincor}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\sgn}{sgn}
+
+\begin{document}
+
+\title[Bounded orthonormal bases for exponential sums]{Bounded orthonormal bases for exponential sums\\ with arbitrary frequencies}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05, 42C05; Secondary 31A05, 30D15, 46B15, 60G15}
+\keywords{exponential sums, uniformly bounded orthonormal bases, Nikolskii-type inequality, frequency groups, obstacle problem, largest subharmonic minorant, entire functions of exponential type, flat vectors}
+
+\begin{abstract}
+Let $H$ be the span of the exponentials $e^{i\xi_jx}$, $1\le j\le N$, with real frequencies $\xi_1<\dots<\xi_N$, let $I$ be an interval of length one, and let $3I$ be the concentric interval of length three. Nazarov, Oberlin and Thiele asked for a perturbation of the inner product of $H$ that permits an orthonormal basis of functions with a uniform bound independent of $N$, and they mentioned that they could construct such a basis if the frequencies are well separated or well localized. We prove that such a perturbation always exists: there are an absolute constant $C$, an inner product on $H$ that lies between $C^{-1}\|\cdot\|^2_{L^2(I)}$ and $C\|\cdot\|^2_{L^2(3I)}$, and an orthonormal basis for it that is bounded by $C$ on $I$. Frequencies with multiplicities are allowed. The proof has two parts. First, every set of $N$ frequencies can be cut into consecutive groups of total diameter $O(N)$ such that the $L^2$ norm of an exponential sum on an interval and the $L^2$ norms of its components in the groups control each other, after a small enlargement of the interval, with absolute constants. The cuts are made on the contact set of an obstacle problem for subharmonic functions. Second, every $N$-dimensional subspace of $\C^n$ has an orthonormal basis of vectors all of whose coordinates are $O(N^{-1/2})$. If the frequencies lie in $k$ intervals of total length at most $KN$, $K\ge1$, then the inner product of $L^2(3I)$ itself has an orthonormal basis that is bounded on $I$ by an absolute constant times $(Kk)^{1/2}$. This contains the case of two polynomial clusters of any sizes at any distance. The proofs give the existence of the bases, not explicit formulas.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\xi_1<\dots<\xi_N$ be real numbers and let $H$ be the span of the functions $e^{i\xi_jx}$. For a bounded interval $I$ let $3I$ be the interval with the same centre and three times the length. In their work on a Calder\'on--Zygmund decomposition for several frequencies, Nazarov, Oberlin and Thiele \cite{NOT} used the inequality
+\begin{equation}\label{eq:nikolskii}
+\|v\|_{L^\infty(I)}\le C\,N^{1/2}\,|I|^{-1/2}\,\|v\|_{L^2(3I)}\qquad(v\in H),
+\end{equation}
+where $C$ does not depend on $N$ and the frequencies. It is due to Borwein and Erd\'elyi \cite{BE}. A second approach is described in \cite[p.~530]{NOT} as follows.
+\begin{quote}
+A different approach to proving these bounds is to find an (almost) orthonormal basis of the Hilbert space -- or an appropriate perturbation of the Hilbert space -- which consists of functions with universally bounded $L^\infty$ norm, independent of $N$. It is easy to construct such a basis in the well separated case, $\xi_j-\xi_{j-1}>|I|^{-1}$ for all $j$, [\,\dots] We can also construct such a basis in the well localized case when $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}|I|^{-1}$. However, we do not know a construction for such a basis in general [\,\dots]
+\end{quote}
+In the first arXiv version (arXiv:0912.3010v1, p.~2) the wording is ``to find a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$''. By translation and dilation we may take $I=[0,1]$ and $3I=[-1,2]$, and we do so from now on.
+
+The authors of \cite{NOT} do not say which perturbations are allowed. For their purpose it is enough to have an inner product with $\ip vv_*\le C\|v\|_{L^2(3I)}^2$ and an orthonormal basis $u_1,\dots,u_N$ for it that is bounded by $C$ on $I$. Then the Cauchy--Schwarz inequality gives $|v(x)|\le(\sum_j|u_j(x)|^2)^{1/2}\ip vv_*^{1/2}\le C^{3/2}N^{1/2}\|v\|_{L^2(3I)}$ for $x\in I$, which is \eqref{eq:nikolskii}. We also require the lower bound $C^{-1}\|v\|_{L^2(I)}^2\le\ip vv_*$. So the new norm lies between the two norms that occur in the problem.
+
+\subsection{Results}\label{ss:results}
+We allow multiple frequencies. A \emph{frequency set} is a finite nonempty multiset $\Xi$ of real numbers. Let $m(\xi)$ be the multiplicity of $\xi\in\Xi$, let $\#\Xi=\sum_\xi m(\xi)$ and $\diam\Xi=\max\Xi-\min\Xi$, and let
+\[
+H(\Xi)=\spn\{x^re^{i\xi x}:\xi\in\Xi,\ 0\le r<m(\xi)\}.
+\]
+This is a space of entire functions of dimension $\#\Xi$, and the restriction of its elements to an interval of positive length is injective. If all multiplicities are $1$, it is the space $H$ above. If $\Xi$ is a single point with multiplicity $n$, it consists of the products of $e^{i\xi x}$ and polynomials of degree less than $n$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ with the following property. For every $N\ge1$ and every multiset $\Xi$ of $N$ real numbers there are an inner product $\ip\cdot\cdot_*$ on $H(\Xi)$ with
+\begin{equation}\label{eq:between}
+C^{-1}\int_I|v|^2\,dx\ \le\ \ip vv_*\ \le\ C\int_{3I}|v|^2\,dx\qquad(v\in H(\Xi))
+\end{equation}
+and a basis $u_1,\dots,u_N$ of $H(\Xi)$ that is orthonormal for $\ip\cdot\cdot_*$ and satisfies $\sup_{x\in I}|u_j(x)|\le C$ for $1\le j\le N$.
+\end{theorem}
+
+So the question has a positive answer. For an interval $I$ of arbitrary length a change of variables gives the bound $C|I|^{-1/2}$ for the basis. The inner product in our proof is explicit up to the choice of a partition: $\Xi$ is cut into consecutive groups $\Xi_1,\dots,\Xi_r$, and $\ip vu_*=\sum_i\int_{-1/2}^{3/2}v_i\bar u_i\,dx$, where $v=\sum_iv_i$ with $v_i\in H(\Xi_i)$. This is the inner product of $L^2(-\frac12,\frac32)$ without the cross terms between different groups. The groups are provided by the next theorem. A \emph{partition into consecutive groups} is a representation $\Xi=\Xi_1\cup\dots\cup\Xi_r$ with $\max\Xi_i<\min\Xi_{i+1}$ for $1\le i<r$. Then $H(\Xi)=\bigoplus_iH(\Xi_i)$, and $v_i$ always denotes the component of $v\in H(\Xi)$ in $H(\Xi_i)$. For $J\subset\R$ and $\eps>0$ let $J^\eps=J+[-\eps,\eps]$.
+
+\begin{theorem}\label{thm:cut}
+There is an absolute constant $C$ such that for every $\eps>0$ every multiset $\Xi$ of $N\ge1$ real numbers has a partition into consecutive groups $\Xi_1,\dots,\Xi_r$ with
+\begin{equation}\label{eq:sumdiam}
+\sum_{i=1}^r\diam\Xi_i\le\frac{10N}\eps
+\end{equation}
+and
+\begin{equation}\label{eq:decoupling}
+\sum_{i=1}^r\int_J|v_i|^2\,dx\le C\int_{J^\eps}|v|^2\,dx,\qquad\int_J|v|^2\,dx\le C\sum_{i=1}^r\int_{J^\eps}|v_i|^2\,dx
+\end{equation}
+for all $v\in H(\Xi)$ and all Borel sets $J\subset\R$.
+\end{theorem}
+
+The constant in \eqref{eq:decoupling} depends neither on the multiplicities nor on the number of the groups nor on the gaps between them, and \eqref{eq:sumdiam} is linear in $N$. Both facts are used in the proof of Theorem~\ref{thm:main}. The integrals on the right may be infinite. We show in Section~\ref{ss:tworemarks} that $J^\eps$ cannot be replaced by $J$, and that it is not enough to cut $\Xi$ at all gaps that are long compared with the number of the points around them.
+
+The second ingredient is a theorem on finite-dimensional Hilbert spaces. Let $\F$ be $\R$ or $\C$.
+
+\begin{theorem}\label{thm:flat}
+There is an absolute constant $C$ with the following two properties.
+\begin{enumerate}
+\item[(a)] Every $N$-dimensional subspace of $\F^n$, $1\le N\le n$, has an orthonormal basis $w_1,\dots,w_N$ with $|w_j(k)|\le CN^{-1/2}$ for $1\le j\le N$ and $1\le k\le n$.
+\item[(b)] Let $\cH$ be a Hilbert space over $\F$ of dimension $N\ge1$, let $B\ge1$, and let $(a_y)_{y\in Y}$ be a finite family of vectors in $\cH$ such that $|a_y|\le1$ for all $y\in Y$ and
+\begin{equation}\label{eq:bessel}
+\sum_{y\in Y}|\ip v{a_y}|^2\le B|v|^2\qquad(v\in\cH).
+\end{equation}
+Then $\cH$ has an orthonormal basis $v_1,\dots,v_N$ with
+\[
+|\ip{v_j}{a_y}|\le C\Bigl(\frac{1+\log B}N\Bigr)^{1/2}\qquad(1\le j\le N,\ y\in Y).
+\]
+\end{enumerate}
+\end{theorem}
+
+Part (a) is the case $B=1$ of (b): if $W\subset\F^n$ is the subspace and $a_k$ is the orthogonal projection of the $k$-th unit vector to $W$, then $|a_k|\le1$, $w(k)=\ip w{a_k}$ for $w\in W$, and $\sum_k|\ip w{a_k}|^2=|w|^2$. The order $(1+\log B)^{1/2}$ in (b) is best possible (Remark~\ref{rem:sharpB}). We shall use Theorem~\ref{thm:flat} mostly in the following form, in which $|a_y|\le1$ is not assumed. If \eqref{eq:bessel} holds, then $|a_y|^4\le B|a_y|^2$, so $|a_y|\le B^{1/2}$, and (b) with $1$ in place of $B$, applied to the vectors $B^{-1/2}a_y$, gives an orthonormal basis with
+\begin{equation}\label{eq:flatB}
+|\ip{v_j}{a_y}|\le C\,(B/N)^{1/2}\qquad(1\le j\le N,\ y\in Y).
+\end{equation}
+
+For the inner product of $L^2(3I)$ itself we obtain the following.
+
+\begin{theorem}\label{thm:3I}
+There is an absolute constant $C$ such that the following holds for every multiset $\Xi$ of $N\ge1$ real numbers.
+\begin{enumerate}
+\item[(a)] If $\Xi$ is contained in the union of $k\ge1$ intervals of total length at most $KN$, $K\ge1$, then $H(\Xi)$ has a basis $u_1,\dots,u_N$, orthonormal in $L^2(3I)$, with $\sup_I|u_j|\le C\,(Kk)^{1/2}$ for all $j$.
+\item[(b)] $H(\Xi)$ has a basis $u_1,\dots,u_N$, orthonormal in $L^2(3I)$, with $\sup_I|u_j|\le C\,\bigl(1+\log^+(\diam\Xi/N)\bigr)^{1/2}$ for all $j$.
+\end{enumerate}
+\end{theorem}
+
+Here $\log^+t=\max(\log t,0)$. The well localized case of \cite{NOT} is contained in (b). Let $\cP_d$ be the space of polynomials of degree at most $d$.
+
+\begin{maincor}\label{cor:two}
+There is an absolute constant $C$ such that for all integers $n,m\ge1$ and all real $D\ne0$ the space $\cP_{n-1}\oplus e^{iDx}\cP_{m-1}$ has a basis that is orthonormal in $L^2(3I)$ and bounded by $C$ on $I$.
+\end{maincor}
+
+This is Theorem~\ref{thm:3I}(a) for $k=2$, $K=1$, $N=n+m$ and the intervals $\{0\}$ and $\{D\}$ of length zero.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{Theorem~\ref{thm:cut}.} Let $a=\eps/2$ and $\Psi(z)=a|\im z|-\sum_{\xi\in\Xi}m(\xi)\log|z-\xi|$, and let $s$ be the largest subharmonic minorant of $\Psi$. The set $E\subset\R$ on which $s$ touches $\Psi$ consists of good places for a cut. Its complement has length at most $\pi N/a$, and $\Psi-s\le a|\im z|$ on the vertical lines through the points of $E$. The Riesz measure of $s+a|\im z|$ is carried by $\R$ and has there a density between $a/\pi$ and $2a/\pi$. We replace it by point masses and obtain an entire function $\Theta$ of exponential type $2a=\eps$ that vanishes on $\Xi$ with the right multiplicities, is bounded on $\R$, and is at least $ce^{a|\im z|}$ on most of the vertical lines over $E$. If a gap of $\Xi$ contains enough points of $E$, then a correction of a cut-off function by means of the $\dbar$-equation and division by $\Theta$ gives an entire function of exponential type $\eps$ that is equal to $1$ on the part of $\Xi$ to the left of the gap and to $0$ on the part to the right of it, with multiplicities. Differences of two such functions are Fourier multipliers that map $v$ to its components $v_i$. Their kernels are supported in $[-\eps,\eps]$, and the sum of their squares is bounded on $\R$. So \eqref{eq:decoupling} follows from Plancherel's theorem.
+
+\emph{Theorem~\ref{thm:flat}.} We choose the basis vectors one after the other. In a $k$-dimensional subspace $G$ of $\cH$ we multiply the Gaussian measure by smooth cut-off functions that force the inner products with all vectors $a_y$ to be small. The logarithmic derivative of the density is still bounded in the mean square, and by the Cram\'er--Rao inequality the variance of the new measure is bounded from below in every direction. So the vectors can be chosen in such a way that $\max_y|P_Ga_y|$, where $P_G$ is the orthogonal projection to $G$, decreases by a fixed factor whenever the dimension of the remaining space $G$ is halved. This makes the sum of $\max_y|\ip{v_j}{a_y}|^2$ over the basis bounded. A direct sum of Haar matrices, a device of Olevskii, turns this bound for the average into a bound for every basis vector.
+
+\emph{Theorem~\ref{thm:main}.} We apply Theorem~\ref{thm:cut} with $\eps=\frac14$. For a group of $n$ frequencies in an interval of length $\ell$, normalized Taylor coefficients at the points of a net of spacing comparable to $1/\max(n,\ell)$ satisfy a Bessel inequality, and \eqref{eq:flatB} gives an orthonormal basis of the group whose elements are bounded on $I$ by $C(1+\ell/n)^{1/2}$. Single groups may be very sparse, that is, $\ell/n$ may be large. But by \eqref{eq:sumdiam} the average of the squares of the bounds over all $N$ functions is bounded, and Haar matrices finish the proof.
+
+\subsection{Earlier work}\label{ss:earlier}
+We found no paper that answers the question of \cite{NOT} or takes it up again, except the following. In \cite{P} explicit weights $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and explicit bases, orthonormal in $L^2(w)$ and bounded on $I$, are given for arithmetic progressions, for well separated frequencies, and for polynomial clusters that are far from each other or of which all but one have bounded size. For the well separated case see also Demeter \cite{De}.
+
+Two-sided $L^2$ inequalities on intervals for exponential sums with groups of close frequencies are classical in nonharmonic Fourier analysis and in control theory; see Avdonin and Moran \cite{AM}, Baiocchi, Komornik and Loreti \cite{BKL} and Avdonin and Ivanov \cite{AI}. In these results the number of the frequencies in a group is bounded, and the constants depend on this number or on the set. For arbitrary sets of $N$ frequencies, a partition into almost orthogonal clusters occurs in an unrefereed preprint by Cai, Chen, Shao and Wang \cite{CCSW} (Theorem~5.2 and Claim~5.4 there). The diameters of these clusters are bounded by powers of $N$ only, while Theorem~\ref{thm:main} needs the linear bound \eqref{eq:sumdiam}.
+
+Theorem~\ref{thm:flat} is related to a problem of Olevskii \cite[p.~58]{Ol}, which in the form of \cite[Remark~3.7]{Pi} asks whether every positive semidefinite matrix $G\le\mathrm{Id}$ is the Gram matrix of functions on $(0,1)$ that are bounded by an absolute constant. The problem was repeated as open by Kashin and Szarek \cite{KS1,KS2} and by Kashin \cite{Ka}. An unrefereed preprint by Liehr, Taylor and Yu \cite{LTY} solves it, with the constant $1$, by means of a theorem of Ball and Prodromou \cite{BP}. Theorem~\ref{thm:flat} contains a finite form of this statement with some absolute constant (Remark~\ref{rem:olevskii}): if $G$ has rank $N$, then the functions can be taken constant on $N$ intervals of equal length. We do not see how to derive Theorem~\ref{thm:flat} from \cite{BP} or \cite{LTY}. For one vector in place of a basis, (a) follows from \cite[Theorem~3]{BP} with the constant $1$: every $N$-dimensional subspace of $\R^n$ contains a unit vector with coordinates of modulus at most $N^{-1/2}$. For $N$ vectors of norm at most $1$ in $\R^N$ without the hypothesis \eqref{eq:bessel}, the best general bound in (b) is of the order $(\log(N+1)/N)^{1/2}$; see \cite{KS2}.
+
+The use of Haar matrices in Section~\ref{ss:absorption} is due to Olevskii; see also Ovsepian and Pe\l czy\'nski \cite{OP}. Least superharmonic majorants were used by Koosis \cite{Ko} for the construction of entire functions of small exponential type with a prescribed majorant on the real line. The $\dbar$-method for the construction of entire functions with prescribed values is standard in interpolation theory. As far as we know, Theorems~\ref{thm:main}--\ref{thm:3I}, Corollary~\ref{cor:two}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
+
+\subsection{What stays open}\label{ss:open}
+Theorem~\ref{thm:main} gives the existence of a basis. The authors of \cite{NOT} wrote about a construction, and we do not have an explicit basis for general frequencies: the choices in the proof of Theorem~\ref{thm:flat} are not explicit.
+
+A second question is whether the perturbed inner product can be given by a weight. \emph{Is there an absolute constant $C$ such that for every frequency set $\Xi$ there are a measurable function $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and a basis of $H(\Xi)$, orthonormal in $L^2(w)$ and bounded by $C$ on $I$?} The answer is positive for the sets treated in \cite{P} and, with $w=\one_{3I}$, for the sets in Theorem~\ref{thm:3I}(a) if $K$ and $k$ are bounded. For general $\Xi$ we have only the bound in Theorem~\ref{thm:3I}(b), which grows with $\diam\Xi/N$. The difficulty is that different groups of frequencies are not orthogonal in $L^2(w)$: near the end points of the support of $w$ large groups interact over long distances.
+
+\section{Flat orthonormal bases: proof of Theorem~\ref{thm:flat}}\label{s:flat}
+
+In this section $g$ is a standard normal random variable. We use $\PP(|g|\ge t)\le e^{-t^2/2}$ for $t\ge0$. The letters $c$, $C$ and $C_0,C_1,\dots$ denote absolute positive constants; $c$ and $C$ may change from line to line. If $G$ is a subspace of a Hilbert space, $P_G$ is the orthogonal projection to $G$.
+
+\subsection{Absorption}\label{ss:absorption}
+The following lemma goes back to Olevskii.
+
+\begin{lemma}\label{lem:haar}
+Let $D\ge1$ be an integer, let $M_1,\dots,M_D\ge0$ and $A\ge0$ with $\sum_jM_j^2\le DA^2$. There is a real orthogonal matrix $O=(o_{ij})$ of order $D$ with $\sum_{j=1}^D|o_{ij}|M_j\le8A$ for $1\le i\le D$.
+\end{lemma}
+
+\begin{proof}
+\emph{Haar matrices.} Let $q=2^\mu$ with an integer $\mu\ge0$. We number the rows of a matrix of order $q$ by $0\le i<q$. Its first column is constant, equal to $q^{-1/2}$. The other columns are numbered by the pairs $(s,l)$ with $0\le s<\mu$ and $0\le l<2^s$; the column $(s,l)$ is equal to $(2^s/q)^{1/2}$ for $lq2^{-s}\le i<(l+\frac12)q2^{-s}$, to $-(2^s/q)^{1/2}$ for $(l+\frac12)q2^{-s}\le i<(l+1)q2^{-s}$, and to $0$ for the other $i$. These are $q$ columns of norm $1$. They are pairwise orthogonal, because of two different supports either both are disjoint or one is contained in a half of the other. So the matrix is orthogonal. In each row there is for every $s$ exactly one $l$ with a nonzero entry. Hence the absolute values of the entries of a row outside the first column have the sum $\sum_{s<\mu}2^{(s-\mu)/2}<\sqrt2+1$.
+
+\emph{The matrix $O$.} If $A=0$, let $O$ be the identity. Let $A>0$. We call $j$ large if $M_j>2A$. For large $j$ let $x_j=M_j^2/(4A^2)>1$, and let $q_j$ be the power of $2$ with $x_j/2\le q_j<x_j$; so $q_j\ge1$. Then $\sum_{j\text{ large}}q_j\le\sum_jx_j\le D/4$. So at most $D/4$ indices are large, and there are at least $3D/4\ge\sum_{j\text{ large}}(q_j-1)$ other indices. We choose pairwise disjoint sets $T_j$, $j$ large, of indices that are not large, with $\#T_j=q_j-1$. On $\{j\}\cup T_j$ let $O$ be the Haar matrix of order $q_j$ with the first column at $j$, and on the remaining indices let $O$ be the identity. For a row in the block of $j$ the sum in question is at most
+\[
+q_j^{-1/2}M_j+(\sqrt2+1)\cdot2A\le2\sqrt2A+(2\sqrt2+2)A<8A,
+\]
+since $q_j\ge M_j^2/(8A^2)$. For the other rows it is at most $2A$.
+\end{proof}
+
+\begin{lemma}\label{lem:absorption}
+Let $V$ be a $D$-dimensional space over $\F$ of bounded functions on a set $X$, with some inner product, and let $f_1,\dots,f_D$ be an orthonormal basis of $V$ with $\sum_j\sup_X|f_j|^2\le DA^2$. Then $V$ has an orthonormal basis $g_1,\dots,g_D$ with $\sup_X|g_i|\le8A$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:haar} to $M_j=\sup_X|f_j|$ and put $g_i=\sum_jo_{ij}f_j$. As $O$ is real and orthogonal, $(g_i)$ is an orthonormal basis, and $|g_i|\le\sum_j|o_{ij}|M_j$.
+\end{proof}
+
+\subsection{A Gaussian measure with smooth cut-offs}\label{ss:gauss}
+Let $\theta(t)=1$ for $|t|\le1$, $\theta(t)=(1-(|t|-1)^2)^3$ for $1\le|t|\le2$ and $\theta(t)=0$ for $|t|\ge2$. This function is even and non-increasing in $|t|$, $0\le\theta\le1$, and $\theta'$ is Lipschitz continuous. On $(-2,2)$ let $\psi=-\log\theta$. For $1<|t|<2$ and $r=|t|-1$,
+\begin{equation}\label{eq:psi}
+\psi'(t)=\sgn(t)\,\frac{6r}{1-r^2},\qquad\psi''(t)=\frac{6(1+r^2)}{(1-r^2)^2},\qquad\psi''(t)\,\theta(t)=6(1+r^2)(1-r^2)\le6,
+\end{equation}
+and $\psi=0$ on $[-1,1]$. So $\psi'$ is non-decreasing, $\psi$ is convex, and $\theta$ is log-concave on $\R$.
+
+Let $G$ be a \emph{real} Euclidean space of dimension $n\ge1$, let $0<\tau\le1\le B$, and let $(b_z)_{z\in Z}$ be a finite family in $G$ with
+\begin{equation}\label{eq:setting}
+|b_z|^2\le\tau\quad(z\in Z),\qquad\sum_{z\in Z}\ip v{b_z}^2\le B|v|^2\quad(v\in G).
+\end{equation}
+Summing the second inequality over an orthonormal basis we get $\sum_z|b_z|^2\le Bn$. Let
+\begin{equation}\label{eq:T}
+T=\bigl(2\tau\log(28B/\tau)\bigr)^{1/2}.
+\end{equation}
+Then $T^2\ge2\tau\log28>6\tau$. The function $x\mapsto x^{-1}e^{-T^2/(2x)}$ is increasing on $(0,T^2/2]$, and $|b_z|^2\le\tau<T^2/2$. So, if $b_z\ne0$,
+\begin{equation}\label{eq:pz}
+\PP\bigl(|g|\ge T/|b_z|\bigr)\le e^{-T^2/(2|b_z|^2)}\le\frac{|b_z|^2}\tau\,e^{-T^2/(2\tau)}=\frac{|b_z|^2}{28B}\le\frac\tau{28B}\le\frac1{28}.
+\end{equation}
+Let $\gamma$ be the standard Gaussian measure on $G$, let $\Theta(v)=\prod_{z\in Z}\theta(\ip v{b_z}/T)$, and let $d\mu=\cZ^{-1}\Theta\,d\gamma$ with $\cZ=\int\Theta\,d\gamma$. On the support of $\mu$ we have $|\ip v{b_z}|\le2T$ for all $z$.
+
+\begin{lemma}\label{lem:gauss}
+In this situation the following holds for the probability measure $\mu$.
+\begin{enumerate}
+\item[(a)] $\int\ip v\ell^2d\mu(v)\le|\ell|^2$ and $\int\ip v\ell^4d\mu(v)\le3|\ell|^4$ for all $\ell\in G$.
+\item[(b)] $\mu(\{|v|^2>4n\})\le e^{-n/2}$ and $\mu(\{|v|^2<n/4\})\le e^{-n/4}$.
+\item[(c)] $\int\ip v\ell^2d\mu(v)\ge\frac12|\ell|^2$ for all $\ell\in G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Sections.} Let $\ell\in G$ with $|\ell|=1$, let $Z'\subset Z$, and for $t\in\R$ let $h(t)$ be the integral of $w\mapsto\prod_{z\in Z'}\theta(\ip{t\ell+w}{b_z}/T)$ over the orthogonal complement of $\ell$ with respect to its standard Gaussian measure. The integrand is log-concave in $(t,w)$, so $h$ is log-concave by Pr\'ekopa's theorem \cite{Pr} (see also \cite[Section~9]{Ga}). The substitution $w\to-w$ shows that $h$ is even. Hence $h$ is non-increasing on $[0,\infty)$.
+
+(a) Let $|\ell|=1$ and take $Z'=Z$. The variable $t=\ip v\ell$ has under $\mu$ a density proportional to $e^{-t^2/2}h(t)$. For $t_0>0$ the integral of this function over $\{|t|\ge t_0\}$ is at most $h(t_0)\int_{|t|\ge t_0}e^{-t^2/2}dt$, and the integral over $\{|t|<t_0\}$ is at least $h(t_0)\int_{|t|<t_0}e^{-t^2/2}dt$. So $\mu(\{|\ip v\ell|\ge t_0\})\le\PP(|g|\ge t_0)$, and integration gives $\int|\ip v\ell|^pd\mu\le\E|g|^p$ for $p=2,4$.
+
+(b) First we show that $\cZ\ge e^{-n/20}$. Two non-increasing functions of $|t|$ have a non-negative covariance with respect to every probability measure on $\R$. Condition $\gamma$ on $\ip v{b_z}$. By the remark on sections, $\int\prod_{z'\in Z'\cup\{z\}}\theta(\ip v{b_{z'}}/T)\,d\gamma$ is at least the product of $\int\theta(\ip v{b_z}/T)\,d\gamma$ and $\int\prod_{z'\in Z'}\theta(\ip v{b_{z'}}/T)\,d\gamma$, if $z\notin Z'$. By induction, and since $\theta\ge\one_{[-1,1]}$, we get $\cZ\ge\prod_z(1-p_z)$ with $p_z=\PP(|g|\ge T/|b_z|)$, the product being taken over the $z$ with $b_z\ne0$. By \eqref{eq:pz}, $-\log(1-p_z)\le\frac{28}{27}p_z\le|b_z|^2/(27B)$. As $\sum_z|b_z|^2\le Bn$, we get $-\log\cZ\le n/27\le n/20$.
+
+Since $\theta$ is non-increasing in $|t|$, $\Theta(\sqrt2w)\le\Theta(w)$. The substitution $v=\sqrt2w$ gives $\int e^{|v|^2/4}\Theta\,d\gamma\le2^{n/2}\cZ$. So $\mu(\{|v|^2>4n\})\le e^{-n}2^{n/2}\le e^{-n/2}$. Moreover, $\int e^{-3|v|^2/2}\,d\mu\le\cZ^{-1}\int e^{-3|v|^2/2}\,d\gamma=\cZ^{-1}2^{-n}$. So $\mu(\{|v|^2<n/4\})\le e^{3n/8+n/20}2^{-n}\le e^{-n/4}$.
+
+(c) Let $\ell\ne0$ and let $\partial$ be the derivative in the direction $\ell$, that is, $\partial f(v)=\frac d{dt}f(v+t\ell)|_{t=0}$. Let $\rho(v)=e^{-|v|^2/2}\Theta(v)$. This is a $C^1$ function whose gradient is locally Lipschitz continuous, and $\rho$ and its derivatives of the first and second order (the latter exist almost everywhere) are bounded by polynomials times $e^{-|v|^2/2}$. In the open set $\Omega=\{|\ip v{b_z}|<2T\text{ for all }z\}$ we have $\rho=e^{-W}$ with $W(v)=\frac12|v|^2+\sum_z\psi(\ip v{b_z}/T)$. Outside $\Omega$ we have $\rho=0$ and $\partial\rho=0$, and hence $\partial^2\rho=0$ almost everywhere. We integrate by parts twice. First, $-\int\ip v\ell\,\partial\rho\,dv=|\ell|^2\int\rho\,dv$, that is,
+\begin{equation}\label{eq:CR1}
+\int\ip v\ell\,\partial W\,d\mu=|\ell|^2.
+\end{equation}
+Secondly, $\int\partial^2\rho\,dv=0$, and in $\Omega$ we have $\partial^2\rho=((\partial W)^2-\partial^2W)\rho$ almost everywhere. By \eqref{eq:psi}, $\rho\,\partial^2W\le(|\ell|^2+6T^{-2}\sum_z\ip\ell{b_z}^2)e^{-|v|^2/2}$ is integrable. So
+\begin{equation}\label{eq:CR2}
+\int(\partial W)^2\,d\mu=\int\partial^2W\,d\mu=|\ell|^2+\frac1{T^2}\sum_{z\in Z}\ip\ell{b_z}^2\int\psi''\Bigl(\frac{\ip v{b_z}}T\Bigr)d\mu(v).
+\end{equation}
+Let $b_z\ne0$ and $t_z=T/|b_z|$. By the remark on sections for $Z'=Z\setminus\{z\}$, the density of $t=\ip v{b_z}/|b_z|$ under $\mu$ is proportional to $e^{-t^2/2}\theta(t/t_z)h(t)$ with an even function $h$ that is non-increasing on $[0,\infty)$. As $\psi''\theta\le6$ on $1<|t|<2$, $\psi''=0$ on $(-1,1)$, and $\theta=1$ on $[-1,1]$, the last integral in \eqref{eq:CR2} is at most
+\[
+\frac{6\int_{|t|\ge t_z}e^{-t^2/2}h(t)\,dt}{\int_{|t|<t_z}e^{-t^2/2}h(t)\,dt}\le\frac{6\,\PP(|g|\ge t_z)}{\PP(|g|<t_z)}\le6\cdot\frac{28}{27}\cdot\frac\tau{28B}=\frac{2\tau}{9B},
+\]
+by \eqref{eq:pz}. With $T^2>6\tau$ and \eqref{eq:setting}, the right side of \eqref{eq:CR2} is at most $(1+\frac1{27})|\ell|^2\le2|\ell|^2$. By \eqref{eq:CR1} and the Cauchy--Schwarz inequality $|\ell|^4\le\int\ip v\ell^2d\mu\cdot2|\ell|^2$.
+\end{proof}
+
+The bound (c) is the point of the smooth cut-offs. With the indicator function of $[-1,1]$ in place of $\theta$ the integral of $(\partial W)^2$ would be infinite.
+
+\subsection{One vector and one block}\label{ss:block}
+From now on the spaces are over $\F$.
+
+\begin{lemma}\label{lem:one}
+Let $G$ be a Hilbert space over $\F$ of dimension $k\ge20$, let $0<\tau\le1\le B$, and let $(b_y)_{y\in Y}$ be a finite family in $G$ with $|b_y|^2\le\tau$ for $y\in Y$ and $\sum_y|\ip v{b_y}|^2\le B|v|^2$ for $v\in G$. There is a Borel probability measure $\nu$ on the unit sphere of $G$ such that
+\begin{equation}\label{eq:one1}
+|\ip u{b_y}|^2\le\frac{32\,\tau\log(28B/\tau)}k\qquad\text{for all }y\in Y\text{ and }\nu\text{-almost all }u,
+\end{equation}
+\begin{equation}\label{eq:one2}
+\int|\ip u\ell|^2\,d\nu(u)\ge\frac{|\ell|^2}{16k},\qquad\int|\ip u\ell|^4\,d\nu(u)\le\frac{96|\ell|^4}{k^2}\qquad(\ell\in G).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\kappa=1$, $\mathcal W=\{1\}$ if $\F=\R$, and $\kappa=2$, $\mathcal W=\{1,i\}$ if $\F=\C$. Let $n=\kappa k\ge20$, and regard $G$ as a real space of dimension $n$ with the inner product $\re\ip\cdot\cdot$. Then $|\ip v\ell|^2=\sum_{\omega\in\mathcal W}(\re\ip v{\omega\ell})^2$. So the family $(\omega b_y)_{y\in Y,\omega\in\mathcal W}$ satisfies \eqref{eq:setting}. Let $\mu$ be the measure of Section~\ref{ss:gauss} for this family, let $S=\{n/4\le|v|^2\le4n\}$, and let $\nu$ be the image of the normalized restriction of $\mu$ to $S$ under $v\mapsto v/|v|$. By Lemma~\ref{lem:gauss}(b), $\mu(S^c)\le2e^{-n/4}\le2e^{-5}<0.0135$.
+
+For $\nu$-almost all $u$ we have $(\re\ip u{\omega b_y})^2\le(2T)^2\cdot4/n=32\tau\log(28B/\tau)/n$, and summation over $\omega$ gives \eqref{eq:one1}. By Lemma~\ref{lem:gauss} and the Cauchy--Schwarz inequality,
+\[
+\int_S(\re\ip v{\omega\ell})^2\,d\mu(v)\ge\tfrac12|\ell|^2-(3|\ell|^4)^{1/2}\mu(S^c)^{1/2}\ge\tfrac14|\ell|^2 .
+\]
+So $\int(\re\ip u{\omega\ell})^2d\nu\ge|\ell|^2/(16n)$. In the same way $\int(\re\ip u{\omega\ell})^4d\nu\le(4/n)^2\cdot3|\ell|^4/\mu(S)\le96|\ell|^4/n^2$. Summation over $\omega$ gives \eqref{eq:one2}; for the fourth moment we use $(\sum_{\omega}x_\omega^2)^2\le\kappa\sum_\omega x_\omega^4$.
+\end{proof}
+
+Let
+\[
+q=e^{-1/192},\qquad C_0=3072\cdot192 .
+\]
+
+\begin{lemma}\label{lem:block}
+Let $G$, $k$, $(b_y)$, $\tau$ and $B$ be as in Lemma~\ref{lem:one}, let $k\ge C_0\log(2Bk/\tau)$, and let $m=\lfloor k/2\rfloor$. There are orthonormal vectors $u_1,\dots,u_m\in G$ such that
+\begin{equation}\label{eq:block1}
+|\ip{u_j}{b_y}|^2\le\frac{64\,\tau\log(28B/\tau)}k\qquad(1\le j\le m,\ y\in Y)
+\end{equation}
+and $|P_{G'}b_y|^2\le q\tau$ for all $y\in Y$, where $G'$ is the orthogonal complement of $u_1,\dots,u_m$ in $G$.
+\end{lemma}
+
+\begin{proof}
+Note that $k\ge C_0\log2>40$. Let $Y_0=\{y\in Y:|b_y|^2>q\tau\}$. As $\sum_y|b_y|^2\le Bk$ and $q>\frac12$, we have $\#Y_0\le2Bk/\tau$. Put $p=k/3072$. For orthonormal vectors $u_1,\dots,u_j$ let $G_j$ be their orthogonal complement in $G$, $G_0=G$, and
+\[
+\Phi_j=\sum_{y\in Y_0}\Bigl(\frac{|P_{G_j}b_y|^2}{|b_y|^2}\Bigr)^p ,\qquad\Phi_0=\#Y_0 .
+\]
+We choose $u_1,\dots,u_m$ successively such that \eqref{eq:block1} holds and $\Phi_{j+1}\le e^{-p/(32k)}\Phi_j$ for $0\le j<m$. Suppose that $u_1,\dots,u_j$ are chosen and $j<m$. Then $k_j=\dim G_j=k-j$ satisfies $k/2<k_j\le k$, in particular $k_j\ge20$. The family $(P_{G_j}b_y)_y$ in $G_j$ satisfies the hypotheses of Lemma~\ref{lem:one} with the same $\tau$ and $B$. Let $\nu$ be the measure of this lemma for $G_j$. If we choose the unit vector $u\in G_j$ as $u_{j+1}$, then $|P_{G_{j+1}}b_y|^2=|P_{G_j}b_y|^2-|\ip u{b_y}|^2$. Let $y\in Y_0$ and $\ell=P_{G_j}b_y$. If $\ell=0$, then the terms of $\Phi_j$ and $\Phi_{j+1}$ that belong to $y$ vanish. Otherwise the second one is the product of the first one and $(1-\delta(u))^p$ with $\delta(u)=|\ip u\ell|^2/|\ell|^2\in[0,1]$. Since $(1-\delta)^p\le e^{-p\delta}\le1-p\delta+\frac12p^2\delta^2$, \eqref{eq:one2} gives
+\[
+\int(1-\delta(u))^p\,d\nu(u)\le1-\frac p{16k_j}+\frac{48p^2}{k_j^2}\le1-\frac p{32k_j}\le e^{-p/(32k)},
+\]
+because $48p/k_j<96/3072=1/32$. So the $\nu$-mean of $\Phi_{j+1}$, as a function of $u$, is at most $e^{-p/(32k)}\Phi_j$. Hence there is a $u$ that satisfies \eqref{eq:one1} for $G_j$ and for which $\Phi_{j+1}\le e^{-p/(32k)}\Phi_j$. This is our $u_{j+1}$, and \eqref{eq:block1} follows from $k_j>k/2$.
+
+As $m\ge k/3$, we get $\Phi_m\le e^{-p/96}\#Y_0$. For $y\in Y_0$ therefore
+\[
+\frac{|P_{G'}b_y|^2}{|b_y|^2}\le\Phi_m^{1/p}\le e^{-1/96}\exp\Bigl(\frac{3072}k\log\frac{2Bk}\tau\Bigr)\le e^{-1/96+3072/C_0}=q ,
+\]
+and $|P_{G'}b_y|^2\le q|b_y|^2\le q\tau$. For $y\notin Y_0$ this bound is trivial.
+\end{proof}
+
+\subsection{End of the proof}\label{ss:endflat}
+\begin{proposition}\label{prop:sum}
+Under the hypotheses of Theorem~\ref{thm:flat}\textup{(b)} there is an orthonormal basis $u_1,\dots,u_N$ of $\cH$ with $\sum_{j=1}^N\max_{y\in Y}|\ip{u_j}{a_y}|^2\le C(1+\log B)$.
+\end{proposition}
+
+\begin{proof}
+Let $k_0=N$ and $k_{i+1}=k_i-\lfloor k_i/2\rfloor$, and let $\tau_i=q^i$. By induction $N2^{-i}\le k_i<N2^{-i}+1$. Let $\sigma$ be the smallest $i\ge0$ with $k_i<C_0\log(2Bk_i/\tau_i)$; it exists, because $k_i=1$ for large $i$. We put $G^{(0)}=\cH$. For $i<\sigma$ we apply Lemma~\ref{lem:block} to $G^{(i)}$, $\dim G^{(i)}=k_i$, to the vectors $P_{G^{(i)}}a_y$ and to $\tau=\tau_i$, and call the remaining space $G^{(i+1)}$. Then $|P_{G^{(i)}}a_y|^2\le\tau_i$ for all $y$ and $0\le i\le\sigma$, and the Bessel inequality for the projected vectors holds with the same $B$. This gives $N-k_\sigma$ orthonormal vectors in the orthogonal complement of $G^{(\sigma)}$. We complete them by an arbitrary orthonormal basis of $G^{(\sigma)}$.
+
+For a vector $u$ of the $i$-th block $\ip u{a_y}=\ip u{P_{G^{(i)}}a_y}$. So by \eqref{eq:block1} the $i$-th block contributes at most
+\[
+\frac{k_i}2\cdot\frac{64\,\tau_i\log(28B/\tau_i)}{k_i}=32\,q^i\Bigl(\log(28B)+\frac i{192}\Bigr)
+\]
+to the sum in question, and all blocks together contribute at most $C(1+\log B)$.
+
+Each of the last $k_\sigma$ vectors contributes at most $\tau_\sigma=q^\sigma$. Write $q=2^{-\alpha}$; so $\alpha\in(0,1)$ is an absolute constant. As $2^{-\sigma}\le k_\sigma/N$, we have $q^\sigma\le(k_\sigma/N)^\alpha$. Moreover, $2^\sigma\le N$. This is clear for $\sigma=0$; if $\sigma\ge1$, then $40<k_{\sigma-1}<N2^{-(\sigma-1)}+1$. So $1/\tau_\sigma\le N$, and the choice of $\sigma$ gives
+\[
+k_\sigma\le C_0\log(2BN^2)\le2C_0(\log(2B)+\log N).
+\]
+If $N\le2B$, the last vectors contribute at most $k_\sigma\le4C_0\log(2B)$. If $N>2B$, then $k_\sigma\le4C_0\log N$, and they contribute at most $k_\sigma q^\sigma\le k_\sigma^{1+\alpha}N^{-\alpha}\le(4C_0\log N)^{1+\alpha}N^{-\alpha}\le C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+(b) Let $(u_j)$ be the basis of Proposition~\ref{prop:sum}, and apply Lemma~\ref{lem:haar} with $D=N$, $M_j=\max_y|\ip{u_j}{a_y}|$ and $A^2=C(1+\log B)/N$. The vectors $v_i=\sum_jo_{ij}u_j$ form an orthonormal basis, and $|\ip{v_i}{a_y}|\le\sum_j|o_{ij}|M_j\le8A$ for all $i$ and $y$. We have seen after the theorem that (b) implies (a).
+\end{proof}
+
+The control of $\max_y|P_{G}a_y|$ along the selection is essential. If the vectors $u_j$ are chosen only such that $\max_y|\ip{u_j}{a_y}|$ is small, then one can end with a last vector that is a multiple of some $a_y$. With the bound $C(1+\log B)/k$ for the square of this maximum in dimension $k$ one would only get the sum $\sum_k1/k$.
+
+\subsection{Remarks}
+
+\begin{remark}\label{rem:sharpB}
+\emph{The order in $B$.} Let $B\ge5$ and let $N\ge1$ be the integer with $5^N\le B<5^{N+1}$. Let $(a_y)$ be a maximal subset of the unit sphere of $\R^N$ in which any two points have distance at least $\frac12$. It has at most $5^N\le B$ elements, because the balls of radius $\frac14$ about its points are disjoint and lie in a ball of radius $\frac54$. Since these are unit vectors, the hypotheses of Theorem~\ref{thm:flat}(b) hold with this $B$. For every unit vector $v$ there is a $y$ with $|v-a_y|\le\frac12$, and then $\ip v{a_y}=1-\frac12|v-a_y|^2\ge\frac78$. Since $N>\log_5B-1$ and $N\ge1$, we have $N\ge c(1+\log B)$. So the factor $(1+\log B)^{1/2}$ in (b) cannot be replaced by a factor of smaller order.
+\end{remark}
+
+\begin{remark}\label{rem:olevskii}
+\emph{Gram matrices of bounded functions.} Let $G$ be a positive semidefinite matrix over $\F$ with $G\le\mathrm{Id}$, of rank $N\ge1$. Write $G=(\ip{a_y}{a_{y'}})$ with vectors $a_y$ in a space $\cH$ of dimension $N$. The inequality $G\le\mathrm{Id}$ means that \eqref{eq:bessel} holds with $B=1$. Let $(v_j)$ be the basis of Theorem~\ref{thm:flat}, and let $f_y=N^{1/2}\ip{a_y}{v_j}$ on $[(j-1)/N,j/N)$, $1\le j\le N$. Then $\int_0^1f_y\overline{f_{y'}}\,dx=\ip{a_y}{a_{y'}}$ and $|f_y|\le C$ on $[0,1)$.
+\end{remark}
+
+\section{Where a frequency set can be cut}\label{s:obstacle}
+
+In this section $\Xi$ is a frequency set, $N=\#\Xi$, and $a>0$. We write $z=x+iy$ and
+\[
+P(z)=\prod_{\xi\in\Xi}(z-\xi)^{m(\xi)},\qquad\Psi(z)=a|\im z|-\log|P(z)|\in(-\infty,\infty]\qquad(z\in\C).
+\]
+The function $\Psi$ is continuous with values in $(-\infty,\infty]$, and $\Psi=\infty$ exactly on $\Xi$. The length of a measurable set $A\subset\R$ is denoted by $|A|$. We use the following facts; see \cite{Ra} for the first three and \cite[Section~I.3]{Gar} for the fourth. For a subharmonic function $s\not\equiv-\infty$ on $\C$ let $\sigma_s=\frac1{2\pi}\Delta s$ be its Riesz measure.
+\begin{enumerate}
+\item[(S1)] If a nonempty family of subharmonic functions is locally uniformly bounded above, then the upper semicontinuous regularization of its supremum is subharmonic.
+\item[(S2)] Let $s\not\equiv-\infty$ be subharmonic on $\C$ and let $D$ be an open disc. The function that is equal to $s$ outside $D$ and to the Poisson integral of $s|_{\partial D}$ in $D$ is subharmonic, is harmonic in $D$, and is at least $s$.
+\item[(S3)] Let $\mathcal M_s(z,r)$ be the mean of $s$ over the circle $|\zeta-z|=r$. For $0<r_1<r_2$,
+\[
+\mathcal M_s(z,r_2)-\mathcal M_s(z,r_1)=\int_{r_1}^{r_2}\sigma_s(\{|\zeta-z|\le t\})\,\frac{dt}t .
+\]
+If $s(z)>-\infty$, this also holds for $r_1=0$ with $\mathcal M_s(z,0)=s(z)$.
+\item[(S4)] A non-negative harmonic function $h$ in $\{\im z>0\}$ has the form $h(x+iy)=\alpha y+\frac y\pi\int_\R\frac{d\nu(t)}{(x-t)^2+y^2}$ with $\alpha\ge0$ and a positive measure $\nu$ on $\R$.
+\end{enumerate}
+
+\subsection{The obstacle problem}
+\begin{proposition}\label{prop:obstacle}
+There are a subharmonic function $s$ on $\C$ and a closed set $E\subset\R\setminus\Xi$ such that the function $V=\Psi-s$ has the following properties.
+\begin{enumerate}
+\item[(a)] $V\ge0$ on $\C$, $V(\bar z)=V(z)$, $V=0$ on $E$, and $s$ is harmonic in $\C\setminus E$.
+\item[(b)] $V(b+iy)\le a|y|$ for all $b\in E$ and $y\in\R$.
+\item[(c)] The Riesz measure of $s$ is $\varrho(t)\,dt$ on $\R$ with a measurable function $\varrho$, $0\le\varrho\le a/\pi$, and $\varrho=0$ almost everywhere on $\R\setminus E$.
+\item[(d)] $|\R\setminus E|\le\pi N/a$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the largest minorant.} Let $\cS$ be the set of the subharmonic functions $s'\not\equiv-\infty$ on $\C$ with $s'\le\Psi$. Let $\beta=a/N$ and $F(z)=\prod_{\xi\in\Xi}\sin^{m(\xi)}(\beta(z-\xi))$. The function $F/P$ is entire, and $|\sin w|\le e^{|\im w|}$ gives $\log|F(z)|\le N\beta|y|=a|y|$. So
+\[
+s_0=\log|F/P|
+\]
+belongs to $\cS$. The family $\cS$ is locally uniformly bounded above: outside $\Xi$ this follows from $s'\le\Psi$, and near a point $\xi\in\Xi$ from the maximum principle in a small disc about $\xi$ whose boundary does not meet $\Xi$. Let $s$ be the upper semicontinuous regularization of $\sup\cS$. It is subharmonic by (S1), and $s\le\Psi$, because $\Psi$ is continuous outside $\Xi$ and infinite on $\Xi$. So $s$ is the largest element of $\cS$. As $\Psi(\bar z)=\Psi(z)$, the function $s(\bar z)$ is in $\cS$ too. So $s(\bar z)\le s(z)$ for all $z$, that is, $s(\bar z)=s(z)$. Let $V=\Psi-s\ge0$, with $V(z)=\infty$ if $\Psi(z)=\infty$ or $s(z)=-\infty$. Since $s$ is upper semicontinuous, $\{V>0\}$ is open.
+
+\emph{Step 2: $s$ is harmonic in $\{V>0\}$.} Let $V(z_0)>0$. By semicontinuity there are a real number $c_0$ and an open disc $D$ with centre $z_0$ such that $s<c_0<\Psi$ on the closure of $D$. The function $s_D$ that (S2) gives for $s$ and $D$ is at least $s$, it is equal to $s$ outside $D$, and it is at most $c_0<\Psi$ in $D$. So $s_D\in\cS$, hence $s_D\le s$, and $s=s_D$ is harmonic in $D$.
+
+\emph{Step 3: the contact set.} In $\{y>0\}$ the function $\Psi$ is harmonic, so $V\ge0$ is superharmonic there. If $V$ vanished at a point of this half-plane, then $V\equiv0$ and $s=\Psi$ in $\{y>0\}$ by the minimum principle. This is impossible, because $\Psi\to\infty$ at the points of $\Xi$ and $s$ is locally bounded above. So $V>0$ for $y>0$, and by symmetry for $y<0$. Let $E=\{t\in\R:V(t)=0\}$. This set is closed, it does not meet $\Xi$, and by Step~2 $s$ is harmonic in $\C\setminus E$. This proves (a). In particular, $V$ is harmonic in $\{y\ne0\}$.
+
+\emph{Step 4: proof of \textup{(b)}.} Let $b\in E$ and $r>0$. Then $s(b)=\Psi(b)=-\log|P(b)|$ is finite. By the sub-mean value property of $s$ and of $\log|P|$,
+\begin{equation}\label{eq:meanV}
+\frac1{2\pi}\int_0^{2\pi}V(b+re^{i\varphi})\,d\varphi\le\frac{ar}{2\pi}\int_0^{2\pi}|\sin\varphi|\,d\varphi-\log|P(b)|-s(b)=\frac{2ar}\pi .
+\end{equation}
+Let $\alpha$ and $\nu$ be as in (S4) for $h=V$. For $0<\varphi<\pi$ and $t\in\R$ we have $|b+re^{i\varphi}-t|\le r+|t-b|$. So
+\[
+V(b+re^{i\varphi})\ge r\sin\varphi\,Q(r),\qquad Q(r)=\alpha+\frac1\pi\int_\R\frac{d\nu(t)}{(r+|t-b|)^2}.
+\]
+By symmetry the left side of \eqref{eq:meanV} is at least $\frac{2r}\pi Q(r)$. Hence $Q(r)\le a$ for all $r>0$. Let $r\to0$. By monotone convergence $\alpha+\frac1\pi\int(t-b)^{-2}d\nu(t)\le a$. For $y>0$ this implies $V(b+iy)=y\bigl(\alpha+\frac1\pi\int((t-b)^2+y^2)^{-1}d\nu(t)\bigr)\le ay$. For $y<0$ we use the symmetry, and $V(b)=0$.
+
+\emph{Step 5: proof of \textup{(c)}.} Let $\sigma=\sigma_s$. By (a), $\sigma(\C\setminus E)=0$. If $E=\emptyset$, there is nothing to prove. Otherwise let $d_0=\dist(E,\Xi)>0$, and let $b\in E$ and $0<r<d_0$. As $\log|P|$ is harmonic in $\{|z-b|<d_0\}$, the mean of $\Psi$ over the circle $|z-b|=r$ is $\frac{2ar}\pi+\Psi(b)$. By (S3), $s\le\Psi$ and $s(b)=\Psi(b)$,
+\begin{equation}\label{eq:sigma}
+\int_0^r\sigma([b-t,b+t])\,\frac{dt}t\le\frac{2ar}\pi .
+\end{equation}
+In particular $\sigma([b-t,b+t])\le\int_t^{et}\sigma([b-t',b+t'])\frac{dt'}{t'}\le\frac{2eat}\pi\le2at$ if $et<d_0$. Let $A\subset E$ be a set of length zero and $\eta>0$. We cover $A$ by countably many intervals $A_j$ with $|A_j|<d_0/3$ and $\sum_j|A_j|<\eta$, each of which contains a point $b_j\in A$. Then $\sigma(A)\le\sum_j\sigma([b_j-|A_j|,b_j+|A_j|])\le2a\eta$. So $\sigma(A)=0$. Hence $\sigma=\varrho\,dt$ with $\varrho\ge0$ and $\varrho=0$ almost everywhere outside $E$. For almost every $b\in E$ we have $\sigma([b-t,b+t])=2t\varrho(b)+o(t)$ as $t\to0$. We insert this into \eqref{eq:sigma}, divide by $r$ and let $r\to0$. This gives $2\varrho(b)\le2a/\pi$.
+
+\emph{Step 6: proof of \textup{(d)}.} Let $\eta=a/\pi-\varrho$. Then $0\le\eta\le a/\pi$, and $\eta=a/\pi$ almost everywhere on $\R\setminus E$. So it suffices to show that $\int_\R\eta\,dt\le N$. Let $\mathcal M(r)$ be the mean of $V$ over the circle $|z|=r$. The Riesz measures of $a|\im z|$ and of $\log|P|$ are $\frac a\pi dt$ on $\R$ and $\sum_{\xi}m(\xi)\delta_\xi$. By (S3) for $a|\im z|$, $\log|P|$ and $s$, for $0<r_1<r_2$,
+\begin{equation}\label{eq:meandiff}
+\mathcal M(r_2)-\mathcal M(r_1)=\int_{r_1}^{r_2}\Bigl(\int_{-t}^t\eta\,dt'-\#(\Xi\cap[-t,t])\Bigr)\frac{dt}t .
+\end{equation}
+We estimate $\mathcal M(r)$ from above. By $s\ge s_0$ we have $V\le\Psi-s_0=a|y|-\log|F|$. Since $|\sin(x'+iy')|^2=\sin^2x'+\sinh^2y'\ge\sinh^2y'$, we get
+\[
+V(z)\le N\,\mathfrak h(\beta|y|)\quad(y\ne0),\qquad\mathfrak h(t)=t-\log\sinh t .
+\]
+The function $\mathfrak h$ is positive and decreasing on $(0,\infty)$, and $\mathfrak h(t)=\log\frac1t+O(1)$ as $t\to0$. So for $r\ge1/\beta$ the number $\mathcal M(r)$ is at most the finite number $\mathcal M_1=\frac N{2\pi}\int_0^{2\pi}\mathfrak h(|\sin\varphi|)\,d\varphi$. As $\mathcal M\ge0$, the right side of \eqref{eq:meandiff} with $r_1=1/\beta$ is at most $\mathcal M_1$ for all $r_2$. If $\int\eta\,dt>N$, the bracket in \eqref{eq:meandiff} would be larger than a positive constant for all large $t$, and the right side would tend to infinity as $r_2\to\infty$. So $\int\eta\,dt\le N$.
+\end{proof}
+
+For the point $0$ with multiplicity $N$ one finds $\R\setminus E=(-\frac Na,\frac Na)$, $\varrho(t)=\frac a\pi(1-\frac{N^2}{a^2t^2})^{1/2}$ for $|t|>\frac Na$, and $\int\eta\,dt=N$.
+
+\subsection{An entire function}
+\begin{proposition}\label{prop:theta}
+Let $E$ be the set of Proposition~\ref{prop:obstacle}. There are an entire function $\Theta$ and real numbers $\lambda_k$, $k\in\Z$, with $\lambda_{k+1}-\lambda_k\ge\frac\pi{2a}$ such that, with an absolute constant $C_1\ge1$,
+\begin{enumerate}
+\item[(a)] $\Theta$ vanishes at every $\xi\in\Xi$ at least to the order $m(\xi)$;
+\item[(b)] $|\Theta(z)|\le C_1e^{2a|\im z|}$ for all $z\in\C$;
+\item[(c)] $|\Theta(b+iy)|\ge C_1^{-1}e^{a|y|}$ for all $y\in\R$ if $b\in E$ and $|b-\lambda_k|\ge\frac1{8a}$ for all $k\in\Z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $s$, $V$ and $\varrho$ be as in Proposition~\ref{prop:obstacle}. The function $s+a|\im z|$ is subharmonic, and its Riesz measure is $\omega=(\varrho+\frac a\pi)dt$ on $\R$. The density of $\omega$ lies between $\frac a\pi$ and $\frac{2a}\pi$.
+
+\emph{Atomization.} Let $t_0=0$, and let $(t_k)_{k\in\Z}$ be the increasing sequence with $\omega([t_k,t_{k+1}])=1$. Let $T_k=[t_k,t_{k+1})$. Then $\frac\pi{2a}\le|T_k|\le\frac\pi a$. Let $\lambda_k=\int_{T_k}t\,d\omega(t)$ be the centre of mass. As the density of $\omega$ is at most $\frac{2a}\pi$ and $\omega(T_k)=1$,
+\[
+\lambda_k-t_k=\int_{T_k}(t-t_k)\,d\omega(t)\ge\int_0^{\pi/(2a)}\frac{2a}\pi\,t\,dt=\frac\pi{4a},
+\]
+and similarly $t_{k+1}-\lambda_k\ge\frac\pi{4a}$. So $\lambda_{k+1}-\lambda_k\ge\frac\pi{2a}$. Let
+\[
+L_k(z)=\log|z-\lambda_k|-\int_{T_k}\log|z-t|\,d\omega(t),\qquad L=\sum_{k\in\Z}L_k .
+\]
+
+\emph{Far cells.} Let $|z-\lambda_k|\ge2\pi/a$. For $t\in T_k$ the number $w=(t-\lambda_k)/(z-\lambda_k)$ satisfies $|w|\le\frac12$, so $\log|z-t|-\log|z-\lambda_k|=\log|1-w|=-\re w+O(|w|^2)$ with the constant $1$ in $O(\cdot)$. As $\int_{T_k}(t-\lambda_k)\,d\omega(t)=0$, we get $|L_k(z)|\le(\pi/a)^2|z-\lambda_k|^{-2}$.
+
+\emph{Near cells.} Let $|z-\lambda_k|<2\pi/a$. As $\omega(T_k)=1$, $L_k(z)=\log(a|z-\lambda_k|)-\int_{T_k}\log(a|z-t|)\,d\omega(t)$. For $t\in T_k$ we have $a|z-t|\le3\pi$. Moreover, with $x=\re z$,
+\[
+\int_{T_k}\log(a|z-t|)\,d\omega(t)\ge-\frac{2a}\pi\int_{|t-x|<1/a}\log\frac1{a|t-x|}\,dt=-\frac4\pi .
+\]
+So $\log(a|z-\lambda_k|)-\log(3\pi)\le L_k(z)\le\log(2\pi)+\frac4\pi$.
+
+Because of the separation of the $\lambda_k$, for given $z$ there are at most $9$ near cells, and the bounds for the far cells have a sum of at most $C$. So the series $L$ converges, uniformly on bounded sets after the omission of finitely many terms, and with an absolute constant $C$
+\begin{equation}\label{eq:L}
+L\le C\ \text{ on }\C,\qquad L(z)\ge-C\ \text{ if }|z-\lambda_k|\ge\tfrac1{8a}\text{ for all }k .
+\end{equation}
+In the sense of distributions $\frac1{2\pi}\Delta L=\sum_k\delta_{\lambda_k}-\omega$.
+
+\emph{Definition of $\Theta$.} Let $\Pi$ be an entire function whose zeros are the points $\lambda_k$, all simple. The function $s+a|\im z|+L-\log|\Pi|$ is locally integrable, and its distributional Laplacian is zero. So it is equal almost everywhere to the real part of an entire function $g$. Let $\Theta=P\,\Pi\,e^g$. Then (a) is clear. Since $V=a|\im z|-\log|P|-s$,
+\begin{equation}\label{eq:logtheta}
+\log|\Theta|=\log|P|+s+a|\im z|+L=2a|\im z|-V+L
+\end{equation}
+almost everywhere, and therefore at every point of $\C\setminus\R$, where all these functions are continuous. As $V\ge0$, \eqref{eq:L} gives (b) for $z\notin\R$, and for $z\in\R$ by continuity. If $b$ is as in (c) and $y\ne0$, then \eqref{eq:logtheta}, Proposition~\ref{prop:obstacle}(b) and \eqref{eq:L} give $\log|\Theta(b+iy)|\ge2a|y|-a|y|-C$. For $y=0$ let $y\to0$.
+\end{proof}
+
+\section{Groups of frequencies: proof of Theorem~\ref{thm:cut}}\label{s:groups}
+
+Let $\eps>0$, let $\Xi$ be a multiset of $N\ge1$ real numbers, and let $a=\eps/2$. We use the set $E$, the function $\Theta$ and the numbers $\lambda_k$ of Section~\ref{s:obstacle}, and put
+\[
+E'=E\setminus\bigcup_{k\in\Z}\Bigl(\lambda_k-\frac1{8a},\lambda_k+\frac1{8a}\Bigr).
+\]
+This is a closed set, and $|\Theta(z)|\ge C_1^{-1}e^{a|\im z|}$ if $\re z\in E'$. An interval $Q$ meets at most $\frac{2a}\pi(|Q|+\frac1{4a})+1$ of the removed intervals, whose length is $\frac1{4a}$. So for every bounded interval $Q$
+\begin{equation}\label{eq:removed}
+|Q\setminus E'|\le|Q\setminus E|+\frac{|Q|}6+\frac1{3a}.
+\end{equation}
+
+\subsection{The groups}
+Let $\zeta_1<\dots<\zeta_p$ be the different points of $\Xi$; so $p\le N$. We call the gap $(\zeta_i,\zeta_{i+1})$ \emph{open} if $|E'\cap(\zeta_i,\zeta_{i+1})|>\frac1a$. We cut $\Xi$ at the open gaps: two consecutive points $\zeta_i$, $\zeta_{i+1}$ belong to the same group if and only if the gap between them is not open. Let $\Xi_1,\dots,\Xi_r$ be the groups, numbered from left to right.
+
+Let $Q_j=[\min\Xi_j,\max\Xi_j]$ and let $p_j$ be the number of the different points of $\Xi_j$. In $Q_j$ there are $p_j-1$ gaps and none of them is open. So $|Q_j\cap E'|\le(p_j-1)/a$, and \eqref{eq:removed} gives $\frac56|Q_j|\le\frac{p_j-1}a+\frac1{3a}+|Q_j\setminus E|\le\frac{p_j}a+|Q_j\setminus E|$. The intervals $Q_j$ are disjoint. By Proposition~\ref{prop:obstacle}(d)
+\[
+\sum_{j=1}^r\diam\Xi_j\le\frac65\Bigl(\frac Na+\frac{\pi N}a\Bigr)\le\frac{5N}a=\frac{10N}\eps .
+\]
+This is \eqref{eq:sumdiam}.
+
+\subsection{The multipliers}
+For $1\le j\le r-1$ the gap between $\Xi_j$ and $\Xi_{j+1}$ is open, and we choose a compact set $A_j\subset E'\cap(\max\Xi_j,\min\Xi_{j+1})$ with $|A_j|=\frac1a$. By \eqref{eq:removed} and $|\R\setminus E|<\infty$ the set $E'$ has infinite length on every half-line. So we can also choose compact sets $A_0\subset E'\cap(-\infty,\min\Xi_1)$ and $A_r\subset E'\cap(\max\Xi_r,\infty)$ of length $\frac1a$. For $0\le j\le r$ let
+\[
+\chi_j(x)=a\,|A_j\cap(x,\infty)|\quad(x\in\R),\qquad\chi_j(z)=\chi_j(\re z)\quad(z\in\C).
+\]
+These functions are Lipschitz continuous and non-increasing in $\re z$, with values in $[0,1]$. We have $\dbar\chi_j(z)=\frac12\chi_j'(\re z)=-\frac a2\one_{A_j}(\re z)$ almost everywhere, $\chi_j=1$ in a neighbourhood of $\Xi_1\cup\dots\cup\Xi_j$, and $\chi_j=0$ in a neighbourhood of $\Xi_{j+1}\cup\dots\cup\Xi_r$. Let $dA$ be the area measure and
+\[
+h_j(z)=\frac1\pi\int_\C\frac{\dbar\chi_j(w)}{\Theta(w)(z-w)}\,dA(w),\qquad M_j=\chi_j-\Theta h_j .
+\]
+By the lower bound for $\Theta$ over $E'$,
+\begin{equation}\label{eq:dbarbound}
+\Bigl|\frac{\dbar\chi_j(w)}{\Theta(w)}\Bigr|\le\frac{C_1a}2\,\one_{A_j}(\re w)\,e^{-a|\im w|}.
+\end{equation}
+The right side is a bounded integrable function. So $h_j$ is continuous and $\dbar h_j=\dbar\chi_j/\Theta$ in the sense of distributions. Hence $M_j$ is continuous and $\dbar M_j=\dbar\chi_j-\Theta\,\dbar h_j=0$. By Weyl's lemma $M_j$ is an entire function.
+
+\emph{Values on $\Xi$.} Let $\xi\in\Xi_l$. Near $\xi$ we have $\dbar\chi_j=0$, so $h_j$ is holomorphic there and $M_j=\one_{\{l\le j\}}-\Theta h_j$. So $M_j-\one_{\{l\le j\}}$ vanishes at $\xi$ at least to the order $m(\xi)$. For
+\[
+m_j=M_j-M_{j-1}\qquad(1\le j\le r)
+\]
+it follows that
+\begin{equation}\label{eq:jets}
+m_j-\one_{\{l=j\}}\text{ vanishes at every }\xi\in\Xi_l\text{ at least to the order }m(\xi)\qquad(1\le j,l\le r).
+\end{equation}
+
+\emph{Growth.} In the integral for $h_j$ we use \eqref{eq:dbarbound} and $|z-w|^{-1}\le a$ for $|z-w|\ge1/a$. Since $\int_{|z-w|<1/a}|z-w|^{-1}dA(w)=2\pi/a$ and $\int_{A_j\times\R}e^{-a|\im w|}dA(w)=2/a^2$, we get $|h_j(z)|\le\frac{C_1a}{2\pi}(\frac{2\pi}a+a\cdot\frac2{a^2})\le2C_1$ for all $z\in\C$. So $|M_j(z)|\le1+2C_1^2e^{2a|\im z|}$, and a similar bound holds for $m_j$.
+
+\emph{Bounds on the real line.} Let $\varphi(t)=\int_\R e^{-|y|}(t^2+y^2)^{-1/2}dy$. We have $\varphi(t)\le2/|t|$, and $\varphi(t)\le4+2\log\frac1{|t|}$ for $|t|\le1$. So $\varphi\in L^2(\R)$. For $x\in\R$, \eqref{eq:dbarbound} and Proposition~\ref{prop:theta}(b) give, after the substitution $y\to y/a$,
+\begin{equation}\label{eq:ej}
+|M_j(x)-\chi_j(x)|=|\Theta(x)h_j(x)|\le e_j(x):=\frac{C_1^2a}{2\pi}\int_{A_j}\varphi(a(x-t))\,dt .
+\end{equation}
+By the Cauchy--Schwarz inequality and $|A_j|=\frac1a$ we have $e_j(x)^2\le\frac{C_1^4a}{4\pi^2}\int_{A_j}\varphi(a(x-t))^2dt$. The sets $A_0,\dots,A_r$ are pairwise disjoint and have the same length. So
+\[
+\sum_{j=0}^re_j(x)^2\le\frac{C_1^4a}{4\pi^2}\int_\R\varphi(a(x-t))^2\,dt=\frac{C_1^4}{4\pi^2}\,\|\varphi\|_{L^2(\R)}^2 .
+\]
+Moreover, $\chi_{j-1}\le\chi_j$ on $\R$: if $\chi_{j-1}(x)>0$, then $x<\max A_{j-1}<\min A_j$ and $\chi_j(x)=1$. The functions $\chi_j-\chi_{j-1}\ge0$, $1\le j\le r$, have the sum $\chi_r-\chi_0\le1$. So the sum of their squares is at most $1$. As $|m_j|\le(\chi_j-\chi_{j-1})+e_j+e_{j-1}$ on $\R$, we obtain
+\begin{equation}\label{eq:squares}
+\sum_{j=1}^r|m_j(x)|^2\le C_2\qquad(x\in\R)
+\end{equation}
+with an absolute constant $C_2$. Since $\chi_j-\chi_{j-1}$ has compact support and $e_j(x)=O(1/|x|)$ as $|x|\to\infty$, $m_j\in L^2(\R)$.
+
+\subsection{The components}
+By the Paley--Wiener theorem \cite[Theorem~19.3]{Ru} there are $\kappa_j\in L^2(\R)$, equal to $0$ outside $[-2a,2a]=[-\eps,\eps]$, with $m_j(z)=\int\kappa_j(t)e^{-izt}dt$. We claim that
+\begin{equation}\label{eq:components}
+(\kappa_j*v)(x)=\int_{-\eps}^{\eps}\kappa_j(t)\,v(x-t)\,dt=v_j(x)\qquad(x\in\R,\ v\in H(\Xi),\ 1\le j\le r).
+\end{equation}
+It suffices to consider $v(x)=x^qe^{i\xi x}$ with $\xi\in\Xi_l$ and $0\le q<m(\xi)$. We apply $(-i\frac d{d\zeta})^q$ at $\zeta=\xi$ to the identity $\int\kappa_j(t)e^{i\zeta(x-t)}dt=m_j(\zeta)e^{i\zeta x}$. The left side becomes $(\kappa_j*v)(x)$. By \eqref{eq:jets} the right side becomes $\one_{\{l=j\}}v(x)$.
+
+Now let $J$ be a Borel set and $v\in H(\Xi)$. The set $J^\eps$ is Borel, because it is the union of the open set $J+(-\eps,\eps)$ and of a set of end points of components of this open set. Let $\hat f(t)=\int f(x)e^{-itx}dx$; then $\widehat{\kappa_j*f}=m_j\hat f$ for $f\in L^2(\R)$. For the first inequality in \eqref{eq:decoupling} we may assume that $f=v\one_{J^\eps}$ is in $L^2(\R)$. For $x\in J$ only the values of $v$ on $J^\eps$ enter in \eqref{eq:components}. So $v_j=\kappa_j*f$ on $J$, and by Plancherel's theorem and \eqref{eq:squares}
+\[
+\sum_{j=1}^r\int_J|v_j|^2\,dx\le\frac1{2\pi}\int_\R\sum_{j=1}^r|m_j|^2|\hat f|^2\,dt\le C_2\int_{J^\eps}|v|^2\,dx .
+\]
+For the second inequality we may assume that the functions $f_j=v_j\one_{J^\eps}$ are in $L^2(\R)$. By \eqref{eq:components} for $v_j$ in place of $v$ we have $\kappa_j*v_j=v_j$. So $v=\sum_jv_j=\sum_j\kappa_j*f_j$ on $J$, and
+\[
+\int_J|v|^2\,dx\le\frac1{2\pi}\int_\R\Bigl|\sum_{j=1}^rm_j\hat f_j\Bigr|^2dt\le\frac1{2\pi}\int_\R\Bigl(\sum_{j=1}^r|m_j|^2\Bigr)\Bigl(\sum_{j=1}^r|\hat f_j|^2\Bigr)dt\le C_2\sum_{j=1}^r\int_{J^\eps}|v_j|^2\,dx .
+\]
+This completes the proof of Theorem~\ref{thm:cut}.\qed
+
+\subsection{Two remarks on Theorem~\ref{thm:cut}}\label{ss:tworemarks}
+\begin{remark}\label{rem:loss}
+\emph{The enlargement of $J$ is necessary.} Let $K\ge1$ be fixed. We show that for $n\to\infty$ there are unit vectors $f_n\in\cP_{n-1}\subset L^2(3I)$ with $\|f_n-e^{iKn(x-2)}f_n\|_{L^2(3I)}\to0$. So for the set $\Xi$ that consists of $0$ and $Kn$ with multiplicities $n$, the cosine of the angle between the two summands of $H(\Xi)=\cP_{n-1}\oplus e^{iKnx}\cP_{n-1}$ in $L^2(3I)$ tends to $1$. On the other hand, for $\eps=1$ and for $K$ larger than an absolute constant the partition of Theorem~\ref{thm:cut} separates the two points by \eqref{eq:sumdiam}. So \eqref{eq:decoupling} fails with $J=3I$ if $J^\eps$ is replaced by $J$. For the proof let $x=\frac12+\frac32\cos\vartheta$, $0\le\vartheta\le\pi$. The function $F_n=(\sin(n\vartheta/2)/\sin(\vartheta/2))^2$ is a polynomial of degree $n-1$ in $\cos\vartheta$. We have $cn^2\le\int_{3I}F_n^2dx$, by the contribution of $\vartheta<1/n$, and
+\[
+\int_{\{\vartheta\ge A/n\}}F_n^2\,dx\le\frac32\int_{A/n}^\pi\Bigl(\frac\pi\vartheta\Bigr)^4\vartheta\,d\vartheta\le\frac{C\,n^2}{A^2}\qquad(A\ge1).
+\]
+For $\vartheta<A/n$ we have $|e^{iKn(x-2)}-1|\le Kn\cdot\frac34\vartheta^2\le KA^2/n$. Let $f_n$ be the normalized function $F_n$. Then $\limsup_n\|f_n-e^{iKn(x-2)}f_n\|_{L^2(3I)}\le C/A$ for every $A\ge1$.
+\end{remark}
+
+\begin{remark}\label{rem:naive}
+\emph{Long gaps are not enough.} Let $K\ge1$ and $2^{j_0}\ge20K$. For $M>j_0$ let $\Xi_M$ consist of the point $0$ and of the points $2^j$, $j_0\le j\le M$, with multiplicities $m_j=\lfloor2^j/K\rfloor$. Every interval about $0$ of length $R\ge2^{j_0}$ contains at most $CR/K$ points of $\Xi_M$. So, if $K$ is large, the gap to the right of $0$ is long compared with the number of the points around it, at every scale. Let $\delta_M$ be the distance in $L^2(3I)$ from the constant function $1$ to the span of the functions $x^qe^{i2^jx}$, $q<m_j$, $j_0\le j\le M$. We show that $\delta_M\to0$ as $M\to\infty$. So the component of $v$ in $H(\{0\})$ is not controlled by $v$ uniformly in $M$, and one must not cut $\Xi_M$ at this gap. In fact one has to look at all scales at the same time, and this is what the obstacle problem does.
+
+There is an $h\in L^2(3I)$ with $\|h\|=1/\delta_M$ that is orthogonal to these functions and satisfies $\int_{3I}h\,dx=1$. Let $F(z)=\int_{-1}^2\overline{h(x)}\,e^{izx}dx$ and $A=\sqrt3/\delta_M$. Then $F(0)=1$, $F$ vanishes at $2^j$ to the order $m_j$, and $|F(z)|\le Ae^{2|\im z|}$. By Bernstein's inequality and Taylor's formula $|F(t)|\le A(2|t-2^j|)^{m_j}/m_j!\le A2^{-m_j}$ for real $t$ with $|t-2^j|\le m_j/(4e)$. We insert this into the inequality $\log|F(x+iy)|\le2y+\frac y\pi\int_\R\frac{\log|F(t)|}{(x-t)^2+y^2}dt$ for $y>0$. In the disc $D'=\{|z-i|<\frac12\}$ it gives
+\[
+\log|F(z)|\le3+\log A-c\sum_{j=j_0}^M\frac{m_j^2}{4^j}\le3+\log A-\frac{c'(M-j_0)}{K^2}.
+\]
+Since $\log|F|$ is subharmonic, $0=\log|F(0)|$ is at most the mean of $\log|F|$ over $\{|z|<2\}$. This mean is at most $4+\log A-c''(M-j_0)/K^2$, because $D'\subset\{|z|<2\}$. So $A\to\infty$, that is, $\delta_M\to0$.
+\end{remark}
+
+\section{Functionals on one group}\label{s:functionals}
+
+Let $I_1=[-\frac12,\frac32]$. In this section $\Lambda$ is a frequency set, $n=\#\Lambda$, $\Lambda$ is contained in an interval of length $\ell\ge0$, and $T=\max(n,\ell)$. We use two known inequalities. \emph{Tur\'an's lemma} \cite{Tu}, \cite[Section~1.1]{Na}: for bounded intervals $J\subset J'$ with $|J|>0$,
+\begin{equation}\label{eq:turan}
+\sup_{J'}|f|\le\Bigl(\frac{C|J'|}{|J|}\Bigr)^{n-1}\sup_J|f|\qquad(f\in H(\Lambda)).
+\end{equation}
+It is usually stated for simple frequencies. The general case follows by approximation, because $x^qe^{i\lambda x}$ is a limit of linear combinations of the functions $e^{i(\lambda+\eta l)x}$, $0\le l\le q$, as $\eta\to0$, uniformly on bounded sets. The second one is the inequality of Borwein and Erd\'elyi \cite{BE}:
+\begin{equation}\label{eq:BE}
+|f(x)|^2\le\frac n\delta\int_{x-\delta}^{x+\delta}|f|^2\,dt\qquad(f\in H(\Lambda),\ x\in\R,\ \delta>0).
+\end{equation}
+\emph{Proof of \eqref{eq:BE}.} Let $(u_j)$ be an orthonormal basis of $H(\Lambda)$ in $L^2(0,\delta)$. As $\int_0^\delta\sum_j|u_j|^2=n$, there is $t_0\in[0,\delta]$ with $\sum_j|u_j(t_0)|^2\le n/\delta$, and then $|f(t_0)|^2\le\frac n\delta\int_0^\delta|f|^2$ for $f\in H(\Lambda)$. Apply this to $f(\,\cdot+x-t_0)$, which is also in $H(\Lambda)$.\qed
+
+\begin{lemma}\label{lem:growth}
+Let $I_2=[-\frac38,\frac{11}8]$. There is an absolute constant $C_3\ge3$ such that, if $\Lambda\subset[-\frac T2,\frac T2]$, then for all $f\in H(\Lambda)$ and all $t\in\R$
+\[
+\int_{-1/4}^{5/4}|f(x+it)|^2\,dx\le e^{2C_3T|t|}\int_{I_1}|f|^2\,dx,\qquad\sup_{-1/4\le x\le5/4}|f(x+it)|\le e^{C_3T|t|}\sup_{I_2}|f| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\phi\in H(\Lambda)$, $M>0$, and suppose that $|\phi|\le M$ on $[-\frac18,\frac18]$. We claim that $|\phi(it)|\le Me^{C_3T|t|}$. By \eqref{eq:turan}, $|\phi(t')|\le(C(1+|t'|))^{n-1}M$ for all real $t'$. Let $t>0$. In the closed upper half-plane the function $e^{iTz/2}\phi(z)$ is a sum of products of polynomials and bounded exponentials. So for large $m$ and every $\eta>0$ the function $\phi_\eta(z)=e^{iTz/2}\phi(z)(1-i\eta z)^{-m}$ is bounded and continuous there, it is holomorphic in the interior, and $|\phi_\eta|\le|\phi|$ on $\R$. Hence
+\[
+\log|\phi_\eta(it)|\le\frac t\pi\int_\R\frac{\log|\phi(t')|}{t^2+t'^2}\,dt'\le\log M+\frac{nt}\pi\int_{|t'|>1/8}\frac{\log^+(C(1+|t'|))}{t'^2}\,dt'\le\log M+CTt .
+\]
+Let $\eta\to0$. As $|e^{iTz/2}|=e^{-Tt/2}$ at $z=it$, the claim follows for $t>0$. For $t<0$ consider $\overline{\phi(\bar z)}$, whose frequencies are $-\lambda$, $\lambda\in\Lambda$.
+
+For the second inequality let $\phi(z)=f(x+z)$ with $x\in[-\frac14,\frac54]$ and $M=\sup_{I_2}|f|$. For the first one let $\phi(z)=\int_{-1/4}^{5/4}f(x+z)\,\overline{g(x)}\,dx$ with $g\in L^2(-\frac14,\frac54)$, $\|g\|=1$, and $M=\|f\|_{L^2(I_1)}$, and take the supremum over $g$. Both functions $\phi$ belong to $H(\Lambda)$.
+\end{proof}
+
+\begin{lemma}\label{lem:functionals}
+There are an absolute constant $C_4$ and, for every $\Lambda$ as above, a finite set $\Psi$ of linear functionals on $H(\Lambda)$ such that for all $f\in H(\Lambda)$
+\[
+\sum_{\psi\in\Psi}|\psi(f)|^2\le C_4T\int_{I_1}|f|^2\,dx,\qquad\sup_I|f|\le4\max_{\psi\in\Psi}|\psi(f)|,\qquad\max_{\psi\in\Psi}|\psi(f)|^2\le C_4\,n\int_{I_1}|f|^2\,dx .
+\]
+\end{lemma}
+
+\begin{proof}
+Multiplication by $e^{-i\lambda_0x}$ with real $\lambda_0$ does not change $|f|$ on $\R$. So we may assume that $\Lambda\subset[-\frac T2,\frac T2]$. Let $\rho=(2C_3T)^{-1}$; so $\rho\le\frac16$. Let $\mathcal N$ be the set of the points $j\rho/2$, $j\in\Z$, with $0\le j\rho/2\le1+\rho/2$, and let
+\[
+\psi_{p,k}(f)=\Bigl(\frac\rho2\Bigr)^k\frac{f^{(k)}(p)}{k!}\qquad(p\in\mathcal N,\ k\ge0).
+\]
+The powers of $z-p$ are orthogonal in the disc $D(p,\rho)=\{|z-p|<\rho\}$, and $(k+1)4^{-k}\le1$. So
+\[
+\sum_{k\ge0}|\psi_{p,k}(f)|^2=\sum_{k\ge0}4^{-k}\Bigl|\frac{f^{(k)}(p)}{k!}\Bigr|^2\rho^{2k}\le\frac1{\pi\rho^2}\int_{D(p,\rho)}|f|^2\,dA .
+\]
+The discs $D(p,\rho)$ are contained in $\{-\frac14\le x\le\frac54,\ |y|<\rho\}$, and every point is in at most $4$ of them. By Lemma~\ref{lem:growth}
+\[
+\sum_{p\in\mathcal N}\sum_{k\ge0}|\psi_{p,k}(f)|^2\le\frac4{\pi\rho^2}\int_{-\rho}^\rho\int_{-1/4}^{5/4}|f(x+iy)|^2\,dx\,dy\le\frac{8e}{\pi\rho}\int_{I_1}|f|^2\,dx=\frac{16eC_3T}\pi\int_{I_1}|f|^2\,dx .
+\]
+By the same lemma and \eqref{eq:BE} with $\delta=\frac18$, $|\psi_{p,k}(f)|\le\sup_{D(p,\rho)}|f|\le e^{1/2}\sup_{I_2}|f|\le e^{1/2}(8n)^{1/2}\|f\|_{L^2(I_1)}$. So the first and the third inequality hold for every finite set of these functionals.
+
+For $x\in I$ there is a $p\in\mathcal N$ with $|x-p|\le\rho/4$, and Taylor's formula gives $|f(x)|\le\sum_k2^{-k}|\psi_{p,k}(f)|$. Since $H(\Lambda)$ is finite-dimensional, there is a number $C_\Lambda$ with $|f|\le C_\Lambda\sup_I|f|$ on all discs $D(p,\rho)$, $f\in H(\Lambda)$. By Cauchy's estimates $|\psi_{p,k}(f)|\le2^{-k}C_\Lambda\sup_I|f|$. Choose $k_0$ such that $\sum_{k>k_0}4^{-k}C_\Lambda\le\frac12$. Then $\sup_I|f|\le2\max_p\sum_{k\le k_0}2^{-k}|\psi_{p,k}(f)|\le4\max_{p,\,k\le k_0}|\psi_{p,k}(f)|$. So $\Psi=\{\psi_{p,k}:p\in\mathcal N,\ k\le k_0\}$ has all the properties. The number of the functionals depends on $\Lambda$, but the constants do not.
+\end{proof}
+
+\section{All frequency sets: proof of Theorem~\ref{thm:main}}\label{s:main}
+
+Let $\Xi$ be a multiset of $N\ge1$ real numbers. We apply Theorem~\ref{thm:cut} with $\eps=\frac14$ and get the groups $\Xi_1,\dots,\Xi_r$. Let $n_i=\#\Xi_i$ and $T_i=\max(n_i,\diam\Xi_i)$. By \eqref{eq:sumdiam}
+\begin{equation}\label{eq:sumT}
+\sum_{i=1}^rT_i\le\sum_{i=1}^r(n_i+\diam\Xi_i)\le41N .
+\end{equation}
+Let again $I_1=[-\frac12,\frac32]$ and
+\[
+\ip vu_*=\sum_{i=1}^r\int_{I_1}v_i\,\overline{u_i}\,dx\qquad(v,u\in H(\Xi)).
+\]
+This is an inner product on $H(\Xi)$, and the subspaces $H(\Xi_i)$ are pairwise orthogonal for it. As $I^{1/4}\subset I_1$ and $I_1^{1/4}\subset3I$, \eqref{eq:decoupling} for $J=I$ and for $J=I_1$ gives
+\[
+\int_I|v|^2dx\le C\sum_{i=1}^r\int_{I_1}|v_i|^2dx=C\,\ip vv_*,\qquad\ip vv_*\le C\int_{3I}|v|^2dx .
+\]
+This is \eqref{eq:between}.
+
+\emph{Bases of the groups.} Fix $i$ and let $\Psi_i$ be the set of functionals of Lemma~\ref{lem:functionals} for $\Lambda=\Xi_i$ and $T=T_i$. Let $\cH$ be the space $H(\Xi_i)$ with the inner product of $L^2(I_1)$. We write $\psi(f)=\ip f{a_\psi}$ with $a_\psi\in\cH$ for $\psi\in\Psi_i$. By the first inequality in Lemma~\ref{lem:functionals}, \eqref{eq:bessel} holds with $B=C_4T_i$. So by \eqref{eq:flatB} there is an orthonormal basis $f_{i,1},\dots,f_{i,n_i}$ of $\cH$ with $|\psi(f_{i,l})|^2\le CT_i/n_i$ for all $l$ and $\psi$. By the second inequality in the lemma
+\[
+\sup_I|f_{i,l}|^2\le\frac{C\,T_i}{n_i}\qquad(1\le l\le n_i).
+\]
+
+\emph{Conclusion.} The $N$ functions $f_{i,l}$, $1\le i\le r$, $1\le l\le n_i$, form an orthonormal basis of $H(\Xi)$ for $\ip\cdot\cdot_*$, and by \eqref{eq:sumT}
+\[
+\sum_{i=1}^r\sum_{l=1}^{n_i}\sup_I|f_{i,l}|^2\le C\sum_{i=1}^rT_i\le41\,C\,N .
+\]
+The restriction of the functions in $H(\Xi)$ to $I$ is injective. So Lemma~\ref{lem:absorption}, applied to $H(\Xi)$ with the inner product $\ip\cdot\cdot_*$ and to $X=I$, gives an orthonormal basis $u_1,\dots,u_N$ of $H(\Xi)$ for $\ip\cdot\cdot_*$ with $\sup_I|u_j|\le C$ for all $j$. All constants are absolute. This proves Theorem~\ref{thm:main}.\qed
+
+\smallskip
+The proof uses the bound of the single groups only in the form $\sup_I|f_{i,l}|^2\le C(1+\diam\Xi_i/n_i)$. This may be large for some groups, but the sum over all groups is under control because \eqref{eq:sumdiam} is linear in $N$.
+
+\section{The inner product of \texorpdfstring{$L^2(3I)$}{L2(3I)}: proof of Theorem~\ref{thm:3I}}\label{s:3I}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3I}\textup{(a)}]
+\emph{Merging.} Let $\Xi$ be contained in the union of $k$ intervals of total length at most $KN$. We replace overlapping intervals by their union, omit intervals without points of $\Xi$, and replace each of the remaining intervals by the convex hull of the points of $\Xi$ in it. So we may assume that $\Xi\subset Q_1\cup\dots\cup Q_{k'}$, $k'\le k$, with compact intervals $Q_1,\dots,Q_{k'}$ that are numbered from left to right, are pairwise disjoint, have their end points in $\Xi$, and satisfy $\sum_j|Q_j|\le KN$. Let $\Xi_1,\dots,\Xi_r$ be the groups of Theorem~\ref{thm:cut} for $\eps=\frac14$. We say that the gap between $Q_j$ and $Q_{j+1}$ is \emph{bridged} if $\max Q_j$ and $\min Q_{j+1}$ belong to the same group. These two numbers are consecutive points of $\Xi$. So a bridged gap is contained in the convex hull of a group, and these convex hulls are pairwise disjoint. Hence the total length of the bridged gaps is at most $\sum_i\diam\Xi_i\le40N$. If a group contains points on both sides of a gap, then it contains the two end points of the gap, because it consists of consecutive points; so the gap is bridged. We join the intervals $Q_j$ along the bridged gaps. This gives a partition of $\Xi$ into consecutive groups $\Lambda_1,\dots,\Lambda_{k''}$, $k''\le k$, such that every $\Xi_i$ is contained in one of them, and
+\begin{equation}\label{eq:merged}
+\sum_{l=1}^{k''}\diam\Lambda_l\le(K+40)N .
+\end{equation}
+Let $v_{(l)}$ be the component of $v\in H(\Xi)$ in $H(\Lambda_l)$; it is the sum of the $v_i$ with $\Xi_i\subset\Lambda_l$. We use the second inequality in \eqref{eq:decoupling} for $v_{(l)}$ and then the first one for $v$. Since $I_1^{1/2}=[-1,2]=3I$,
+\begin{equation}\label{eq:mergedL2}
+\sum_{l=1}^{k''}\int_{I_1}|v_{(l)}|^2dx\le C\sum_{i=1}^r\int_{I_1^{1/4}}|v_i|^2dx\le C\int_{3I}|v|^2dx .
+\end{equation}
+
+\emph{The basis.} Let $n_l=\#\Lambda_l$ and $T_l=\max(n_l,\diam\Lambda_l)$. By \eqref{eq:merged}, $\sum_lT_l\le(K+41)N$. Let $\Psi_l$ be the set of functionals of Lemma~\ref{lem:functionals} for $\Lambda_l$ and $T_l$, and let $\cH$ be $H(\Xi)$ with the inner product of $L^2(3I)$. We consider all functionals $v\mapsto T_l^{-1/2}\psi(v_{(l)})$ with $1\le l\le k''$ and $\psi\in\Psi_l$. By Lemma~\ref{lem:functionals} and \eqref{eq:mergedL2}
+\[
+\sum_{l=1}^{k''}\sum_{\psi\in\Psi_l}\frac{|\psi(v_{(l)})|^2}{T_l}\le C\sum_{l=1}^{k''}\int_{I_1}|v_{(l)}|^2dx\le C\int_{3I}|v|^2dx\qquad(v\in H(\Xi)).
+\]
+So \eqref{eq:flatB}, with an absolute constant in place of $B$, gives an orthonormal basis $u_1,\dots,u_N$ of $\cH$ with $|\psi((u_j)_{(l)})|\le C(T_l/N)^{1/2}$ for all $j$, $l$ and $\psi\in\Psi_l$. By Lemma~\ref{lem:functionals}, $\sup_I|(u_j)_{(l)}|\le C(T_l/N)^{1/2}$. Since $u_j=\sum_l(u_j)_{(l)}$, the Cauchy--Schwarz inequality gives
+\[
+\sup_I|u_j|\le C\sum_{l=1}^{k''}\Bigl(\frac{T_l}N\Bigr)^{1/2}\le C\Bigl(\frac{k''}N\sum_{l=1}^{k''}T_l\Bigr)^{1/2}\le C\,\bigl(k(K+41)\bigr)^{1/2}\le C\,(Kk)^{1/2}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3I}\textup{(b)}]
+Let $T=\max(N,\diam\Xi)$, let $\Psi$ be the set of functionals of Lemma~\ref{lem:functionals} for $\Lambda=\Xi$, and let $\cH$ be $H(\Xi)$ with the inner product of $L^2(3I)$. We write $(C_4N)^{-1/2}\psi(f)=\ip f{a_\psi}$ with $a_\psi\in\cH$. By the third inequality in the lemma $|a_\psi|\le1$, and by the first one \eqref{eq:bessel} holds with $B=T/N\ge1$. Theorem~\ref{thm:flat}(b) gives an orthonormal basis $u_1,\dots,u_N$ of $\cH$ with
+\[
+|\psi(u_j)|\le(C_4N)^{1/2}\cdot C\Bigl(\frac{1+\log(T/N)}N\Bigr)^{1/2}\le C\Bigl(1+\log^+\frac{\diam\Xi}N\Bigr)^{1/2}
+\]
+for all $j$ and all $\psi\in\Psi$, and the second inequality in the lemma finishes the proof.
+\end{proof}
+
+The proof of (a) shows where many groups cause a loss: a basis function may have components of comparable size in all groups. For the inner product $\ip\cdot\cdot_*$ this does not happen, because different groups are orthogonal and one can choose the basis group by group before the absorption.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AI}
+S.~A.~Avdonin and S.~A.~Ivanov, \emph{Exponential Riesz bases of subspaces and divided differences}, St. Petersburg Math. J. \textbf{13} (2002), no.~3, 339--351; arXiv:math/0103160.
+
+\bibitem{AM}
+S.~Avdonin and W.~Moran, \emph{Ingham-type inequalities and Riesz bases of divided differences}, Int. J. Appl. Math. Comput. Sci. \textbf{11} (2001), no.~4, 803--820.
+
+\bibitem{BKL}
+C.~Baiocchi, V.~Komornik and P.~Loreti, \emph{Ingham--Beurling type theorems with weakened gap conditions}, Acta Math. Hungar. \textbf{97} (2002), no.~1--2, 55--95.
+
+\bibitem{BP}
+K.~Ball and M.~Prodromou, \emph{A sharp combinatorial version of Vaaler's theorem}, Bull. Lond. Math. Soc. \textbf{41} (2009), no.~5, 853--858.
+
+\bibitem{BE}
+P.~Borwein and T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invariant function spaces}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~11, 3243--3246.
+
+\bibitem{CCSW}
+D.~Cai, X.~Chen, X.~Shao and Y.~Wang, \emph{Improved algorithms for learning Fourier-sparse signals}, unrefereed preprint, arXiv:2608.06385 (2026).
+
+\bibitem{De}
+C.~Demeter, \emph{On some maximal multipliers in $L^p$}, Rev. Mat. Iberoam. \textbf{26} (2010), no.~3, 947--964.
+
+\bibitem{Ga}
+R.~J.~Gardner, \emph{The Brunn--Minkowski inequality}, Bull. Amer. Math. Soc. (N.S.) \textbf{39} (2002), no.~3, 355--405.
+
+\bibitem{Gar}
+J.~B.~Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007.
+
+\bibitem{Ka}
+B.~S.~Kashin, \emph{An observation on the Gram matrices of systems of uniformly bounded functions and a problem of Olevskii}, Russian Math. Surveys \textbf{77} (2022), no.~1, 171--173.
+
+\bibitem{KS1}
+B.~S.~Kashin and S.~J.~Szarek, \emph{The Knaster problem and the geometry of high-dimensional cubes}, C. R. Math. Acad. Sci. Paris \textbf{336} (2003), no.~11, 931--936.
+
+\bibitem{KS2}
+B.~S.~Kashin and S.~J.~Szarek, \emph{On the Gram matrices of systems of uniformly bounded functions}, Proc. Steklov Inst. Math. \textbf{243} (2003), 227--233.
+
+\bibitem{Ko}
+P.~Koosis, \emph{La plus petite majorante surharmonique et son rapport avec l'existence des fonctions enti\`eres de type exponentiel jouant le r\^ole de multiplicateurs}, Ann. Inst. Fourier (Grenoble) \textbf{33} (1983), no.~1, 67--107.
+
+\bibitem{LTY}
+L.~Liehr, M.~A.~Taylor and P.~Yu, \emph{Grothendieck's theorem for Bessel sequences}, unrefereed preprint, arXiv:2608.12280 (2026).
+
+\bibitem{Na}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem{NOT}
+F.~Nazarov, R.~Oberlin and C.~Thiele, \emph{A Calder\'on Zygmund decomposition for multiple frequencies and an application to an extension of a lemma of Bourgain}, Math. Res. Lett. \textbf{17} (2010), no.~3, 529--545; arXiv:0912.3010.
+
+\bibitem{Ol}
+A.~M.~Olevski\u\i, \emph{Fourier Series with Respect to General Orthogonal Systems}, Ergebnisse der Mathematik und ihrer Grenzgebiete \textbf{86}, Springer, New York--Heidelberg, 1975.
+
+\bibitem{OP}
+R.~I.~Ovsepian and A.~Pe\l czy\'nski, \emph{On the existence of a fundamental total and bounded biorthogonal sequence in every separable Banach space, and related constructions of uniformly bounded orthonormal systems in $L^2$}, Studia Math. \textbf{54} (1975), no.~2, 149--159.
+
+\bibitem{P}
+Curated by Paata Ivanisvili, \emph{Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions}, companion preprint, 2026.
+
+\bibitem{Pi}
+G.~Pisier, \emph{Grothendieck's theorem, past and present}, Bull. Amer. Math. Soc. (N.S.) \textbf{49} (2012), no.~2, 237--323; arXiv:1101.4195.
+
+\bibitem{Pr}
+A.~Pr\'ekopa, \emph{On logarithmic concave measures and functions}, Acta Sci. Math. (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Ra}
+T.~Ransford, \emph{Potential Theory in the Complex Plane}, London Mathematical Society Student Texts \textbf{28}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{Ru}
+W.~Rudin, \emph{Real and Complex Analysis}, third edition, McGraw-Hill, New York, 1987.
+
+\bibitem{Tu}
+P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+
+\end{thebibliography}
+
+\end{document}

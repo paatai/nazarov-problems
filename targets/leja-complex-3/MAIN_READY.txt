@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims (22 December 2026): Theorem D (for every K with Hoelder continuous Green function, e.g. every uniformly perfect K in C, and every tau-Leja sequence: the geometric mean over k<n of ||L_{k,n}||_K is <= exp(C log^2 n) for all n, sum_{n<=N} of its logarithm is <= C N log N, and ||L_{k,n}||_K <= N^{C/eps} for all but eps N^2 pairs k<n<=N); Theorem E (log|w_n| = n(g_K + log cap K) + O(log^2 n) off K, power sums of the nodes with error O(log^2 n)); Proposition F (criterion |w_n'(x_k)| >= n^{-C}||w_n|| for polynomial growth, and polynomial norms are necessary). Status PARTIAL: N162 (ii) stays open; exact obstruction and list of open cases in NOTE.md.
+Time: Tue Dec 22 12:42:36 AM PST 2026
+md5 of constructor_A.md: 0d591730c0c7c94a93d67f59f37d445b

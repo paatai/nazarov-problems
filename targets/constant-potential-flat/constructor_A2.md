@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Constructor A. Written 22 December 2026, from 00:20 PT. Notation, classes `R(n,c_0,C_0)`, `E(x,r)`, `K`, `G = supp mu`, closed balls `B(x,r)`, `B_r = B(0,r)`, and all lemmas quoted as "A.2.1", "A.3.2", ... are those of `constructor_A.md` (frozen). Nothing in that file is changed.
 
-**Status.** The case `2 <= n <= d-2` is **not** settled. Proved here: Theorems A, B, C (all pairs `n < d`) and Theorem D (good pairs; it uses the positivity theorem of `targets/riesz-square-function/constructor_A.md`, Theorem 2' and formula (5.5), and is **conditional** on that file while it is under audit). Not audited.
+**Status.** The case `2 <= n <= d-2` is **not** settled. Proved here: Theorems A, B, C (all pairs `n < d`) and Theorem D (good pairs; it uses the positivity theorem of `targets/riesz-square-function/constructor_A.md`, Theorem 2' and formula (5.5); that file was verified on 22 December 2026, 00:08 PT, see its `AUDIT.md`). This file is **not audited**.
 
 **The new idea.** The substitute for the subharmonicity of `|grad u|^2` is this: the potential `u` is subharmonic on *every* `(n+1)`-dimensional plane, hence on every `(n+1)`-dimensional minimal surface. If a piece `Z` of the support is a closed `n`-dimensional cycle on which `u = c`, span it by an area-minimizing surface; the maximum principle gives `u <= c` there, but `u > c` near `Z` off the support. So bounded smooth pieces do not exist, and unbounded ones have area at least `kappa r^n`. In good pairs this and the monotonicity identity leave only one possible obstruction: a very large singular set.
 
@@ -27,7 +27,7 @@ Constructor A. Written 22 December 2026, from 00:20 PT. Notation, classes `R(n,c
 
 So in good pairs a non-flat example must have a singular set `S`, `mu(S) = 0`, with `H^{n-1}(S cap B) = infty` for some ball `B`; `G minus S` is not a cycle mod 2; and `u|_G` is not bounded from below by any affine function.
 
-**Claim ledger.** A: [proved] (from Theorem 1 of `constructor_A.md`). B: [proved], with the theorem of Kirchheim and Preiss on supports of uniform measures as a black box. C: [proved], with the solution of the Plateau problem for flat chains mod 2. D: [proved, conditional on the positivity theorem in good pairs]; also uses Plateau mod 2, compactness of flat chains, the monotonicity formula for stationary varifolds. Section 10: [heuristic], no claim.
+**Claim ledger.** A: [proved] (from Theorem 1 of `constructor_A.md`). B: [proved], with the theorem of Kirchheim and Preiss on supports of uniform measures as a black box. C: [proved], with the solution of the Plateau problem for flat chains mod 2. D: [proved], with the positivity theorem for good pairs (`targets/riesz-square-function`, verified) as an input; also uses Plateau mod 2, compactness of flat chains, the monotonicity formula for stationary varifolds. Section 10: [heuristic], no claim.
 
 ## 2. Potentials and regular points for every n
 
@@ -82,7 +82,7 @@ Let `s -> 0`. By Lemma 2.1(iii), `grad_xU(x_0,s)` is the gradient at `(0,1)` of 
 
 From here on `2 <= n < d`. Put `p = |x|`, `q = |z|`, `r = |x-z|`, `t_x = log|x|`, and
 `A(x,z) = |x|^{-n-1}(|x-z|^{1-n}-|z|^{1-n}) + (n-1)K(x).K(x-z)`, `B(x,z) = A(x,z)+A(z,x)`, `b(x,z) = A(x,z)-A(z,x)`.
-`B` is the kernel `B_0(x,z)` of `targets/riesz-square-function/constructor_A.md` (`s = n`), and `A` is the half kernel of 4.4 there. Bounds proved there ((5.2) and 4.4), with `t = t_x-t_z`:
+(`t_x = log|x|` is used throughout; `p,q,r` only here.) `B` is the kernel `B_0(x,z)` of `targets/riesz-square-function/constructor_A.md` (`s = n`), and `A` is the half kernel of 4.4 there. Bounds proved there ((5.2) and 4.4), with `t = t_x-t_z`:
 (6.0) `|B| <= C|x|^{-n-1}|x-z|^{1-n}` and `|b| <= C|x|^{-n}|x-z|^{-n}` if `|t| <= 1`; `|B|+|b| <= C(|x||z|)^{-n}e^{-|t|}` if `|t| >= 1`.
 If `mu` has growth `n` then `int_{e^j<=|x|<=e^{j+1}}|x|^{-n}dmu <= C` and `int_{|x-z|<=C|x|}|x-z|^{1-n}dmu(z) <= C|x|`. For a Lipschitz function `F` on `R` whose derivative has compact support let `|F'|_* = sum_{j in Z} sup_{[j,j+1]}|F'|` and
 `E_F(mu) = (1/2) iint (F(t_z)-F(t_x)) b(x,z) dmu(x)dmu(z)`.
@@ -163,7 +163,7 @@ In this section `(n,d)` is good (only D(a),(c) are used). `B°_K` is the open ba
 
 1. *Good pairs.* Left is the case that `H^{n-1}(S cap B) = infty` for some ball. By Lemma 9.2, for every `y in S` there are, at arbitrarily small scales `q`, levels `c < u(y)` with `H^{n-1}_infty(S_c cap B(y,q)) > eta q^{n-1}`. The only place where the size of `S` enters is the boundary `beta_c = d[[Z_c]]`, an `(n-1)`-dimensional cycle mod 2 supported in `S_c`. If all `beta_c` vanish, the proof works without any assumption on `S`; this is D(e). (The same argument works for integral chains if `G minus S` can be oriented so that it is a cycle, and mod `p`.) So a non-flat example must have infinitely many pieces `Z_c` with boundary near every point of `S`, at all scales, each at a constant level that the pieces near its boundary undercut. I do not know whether such a tree of pieces can exist.
 2. *Why the maximal slope has no direct substitute.* `|grad u|` can have interior maxima off `G` in codimension `>= 2` (already for finitely many parallel `n`-planes with a small curvature). The density `mu(B(x,r))/r^n` has its supremum at large scales. The quantity `Q_y` of Section 6 controls only points `y` from which `u|_G` does not go down. At a pair `x_0 in R^d`, `z_0 in G` at which `(u(x)-u(z))/|x-z|` is maximal, `z_0` is regular in good pairs (D(c)), and the second variation gives `H.(x_0-z_0) < 0` for the mean curvature vector `H` of `G` at `z_0` unless `G` lies in an `(n+1)`-plane; in codimension one this contradicts the conservation of flux, in higher codimension it does not.
-3. *Pairs that are not good* (`d >= 12`): only Theorems A, B, C.
+3. *Pairs that are not good* (`d >= 12`): only Theorems A, B, C. (There `mu(S) = 0` still holds, by the solution of the David–Semmes problem for all pairs, see N046: the truncated Riesz transforms of a reflectionless AD-regular measure are bounded, so `mu` is uniformly rectifiable. What is missing is the regularity of the points where `u|_G` has a local minimum.)
 4. *Numerical evidence* (not used). For the unions `U_j lambda^j T`, `T` the product of `k` spheres `S^p` with equal radii in `R^{k(p+1)}`, the radial component of the force on `T` was positive for all computed `(p,k,lambda)`, `1.05 <= lambda <= 20`; also for the cones over such `T`. This agrees with Theorem C and with D(a).
 
 ## 11. Steps an auditor should attack

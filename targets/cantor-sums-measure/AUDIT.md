@@ -31,3 +31,5 @@ progress claim:** the phenomenon is known in kind from Pourbarat (stable interse
 a partial answer to question (a) (positive measure for every non-resonant pair in the mysterious region) or to (b). **N190 status unchanged: STILL OPEN, no
 progress claimed;** no paper. Recorded for the record: the verifier must reject the move (0,0) (hostile's assertions); the smallest missing step for the
 test pair is a recurrent family for (1/4, 1/3).
+
+**Addition, 22 December 2026, 00:40 PT.** The theorem on the pair (1413/5000, 751/2000) was proved again in `targets/cantor-sums-2` (both checks positive) and is now on the sheet N190 as an explicit example for part (a), with the credit to Pourbarat. The verdict above (known in kind; no progress on (a)) is unchanged. See `targets/cantor-sums-2/AUDIT.md`.

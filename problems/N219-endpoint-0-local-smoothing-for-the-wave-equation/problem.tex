@@ -34,8 +34,8 @@
 \textbf{Source:} Origin: Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), no.~1, 55--92, DOI~10.1007/s11511-011-0059-x; arXiv:0902.0943; \S1, Theorem~1.2 and the preceding discussion, pp.~2--3 \cite{HNS11}. Attributing texts:
 (1) L.~Guth, H.~Wang, R.~Zhang, \emph{A sharp square function estimate for the cone in $\R^3$}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~2, 551--581; arXiv:1909.10693; \S1, footnote \cite{GWZ20}.
 (2) J.~Roos, A.~Seeger, \emph{Problems on spherical maximal functions}, arXiv:2511.11283 (v2, 10 May 2026); section ``A fractal local smoothing conjecture'' \cite{RS26}.\\
-\textbf{Literature status:} PARTIALLY SOLVED: the conjecture holds for $d=2$ and all $4<p<\infty$, by a theorem of Lai \cite{Lai} (preprint of December 2026; proof checked independently twice by this project) and the method of \cite{HNS11}; open for $d=3$ and for part of the range if $d\ge4$ (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED: the conjecture holds for $d=2$ and all $4<p<\infty$, by a theorem of Lai \cite{Lai} (preprint of December 2026; proof checked independently twice by this project) and the method of \cite{HNS11}; for $d\ge4$ the literature has $p>\frac{2(d-1)}{d-3}$ \cite{HNS11}, for $d=3$ nothing (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for $d\ge4$ the conjecture holds in the whole range $p>\frac{2d}{d-1}$. For $p>\frac{2(d+1)}{d-1}$ the proof uses refereed theorems only. For $\frac{2d}{d-1}<p\le\frac{2(d+1)}{d-1}$ it rests on the manuscripts \cite{LS26} (see N158) and \cite{Te}, which are not refereed. Open: only $d=3$, $3<p<\infty$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,14 +64,44 @@ Sogge's local smoothing conjecture \cite{Sog91} asks for the same inequality wit
 which is stated in \cite{Lai}; on $2^k\le r\le2^{k+1}$ and after rescaling this is the endpoint estimate for functions with frequencies $|\xi|\sim2^k$, uniformly in $k$. The sum over $k$ is not carried out in \cite{Lai}. It follows from \cite[\S10]{HNS11}: the proof of Theorem~10.1 there uses the hypothesis $d\ge4$ only through Lemma~6.2, the inequality for spherical measures of radius at least $L$ with a gain $L^{-\delta}$ for coefficients controlled at scale $L$; for $d=2$ and all exponents $1<p'<\frac43$ this lemma is the first half of the proof of \cite[Lemma~13.1]{Lai}. The result, with Littlewood--Paley projections $P_k$, is
 \[\Bigl(\int_1^2\Bigl\|\sum_{k\ge0}\bigl|P_ke^{it\sqrt{-\Delta}}f\bigr|\Bigr\|_p^p\,dt\Bigr)^{1/p}\le C\Bigl(\sum_{k\ge0}2^{kp\sigma_p}\|P_kf\|_p^p\Bigr)^{1/p}\le C'\|f\|_{L^p_{\sigma_p}(\R^2)} .\]
 The preprint is not refereed (automated assistance disclosed by the author). Its proof was checked independently twice by this project, line by line, and no gap was found; the passage to all frequencies is written out in \texttt{catalog/recheck/second\_check\_N157\_plane\_A.md}, Section~6.5, and in \texttt{second\_check\_N157\_plane\_B.md}, Section~4.4.
-\item \emph{Endpoint, $d=3$, and $d\ge4$ with $\frac{2d}{d-1}<p\le\frac{2(d-1)}{d-3}$:} no $\varepsilon$-free bound is known.
-\item \emph{Sogge's $\varepsilon$-loss conjecture:} Wolff \cite{Wol00} ($d=2$, $p>74$); Bourgain--Demeter decoupling \cite{BD15} ($p\ge\frac{2(d+1)}{d-1}$, all $d$); Guth--Wang--Zhang \cite{GWZ20} (full range $p>4$ when $d=2$); further ranges by Gan--He--Li--Wu \cite{GHLW25}. The analogue for the $L^p_{\mathrm{rad}}(L^2_{\mathrm{sph}})$ scale was settled by M\"uller--Seeger \cite{MS01}.
-\item \emph{Unrefereed claim (does not affect this problem):} an unrefereed October 2026 preprint claims Sogge's $\varepsilon$-loss conjecture in all dimensions (see N158). Its main theorem keeps the $\varepsilon$-loss, and its endpoint discussion only shows that the endpoint estimate fails for $p\le\frac{2d}{d-1}$, outside the conjectured range.
-\item \emph{Most recent confirmation of openness (before \cite{Lai}; now outdated for $d=2$):} Roos--Seeger, arXiv:2511.11283 v2 (10 May 2026), quoted above: ``no such endpoint bound is currently available in dimensions two and three''.
+\item \emph{Endpoint, $d=3$, and $d\ge4$ with $\frac{2d}{d-1}<p\le\frac{2(d-1)}{d-3}$:} no $\varepsilon$-free bound for general $f$ is known in the literature. (For $d\ge4$ see Section~\ref{sec:ours}.)
+\item \emph{Endpoint for radial functions:} Beltran--Garrig\'os--Seeger \cite{BGS} (note of 20~December 2026) prove the endpoint estimate for radial $f$, all $d\ge2$ and all $\frac{2d}{d-1}<p<\infty$. For general functions they quote only the range of \cite{HNS11}.
+\item \emph{Sogge's $\varepsilon$-loss conjecture} (results before October 2026)\emph{:} Wolff \cite{Wol00} ($d=2$, $p>74$); Bourgain--Demeter decoupling \cite{BD15} ($p\ge\frac{2(d+1)}{d-1}$, all $d$); Guth--Wang--Zhang \cite{GWZ20} (full range $p>4$ when $d=2$); further ranges by Gan--He--Li--Wu \cite{GHLW25}. The analogue for the $L^p_{\mathrm{rad}}(L^2_{\mathrm{sph}})$ scale was settled by M\"uller--Seeger \cite{MS01}.
+\item \emph{The $\varepsilon$-loss conjecture in all dimensions:} it is proved in the manuscript \cite{LS26} of October 2026 (not refereed; complete proof checked independently twice by this project, see N158). The endpoint is not contained there: the main theorem keeps the $\varepsilon$-loss, and the endpoint discussion only shows that the endpoint estimate fails for $p\le\frac{2d}{d-1}$, outside the conjectured range.
+\item \emph{Most recent confirmation of openness} (before \cite{Lai}; now outdated for $d=2$)\emph{:} Roos--Seeger, arXiv:2511.11283 v2 (10 May 2026), quoted above: ``no such endpoint bound is currently available in dimensions two and three''.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:ours}
+verified (passed hostile audit and blind reconstruction) --- partial result: the conjecture holds for all $d\ge4$. With \cite{Lai} for $d=2$, only $d=3$ remains open.
+
+\begin{quote}
+\textbf{Theorem.} Let $d\ge4$, $\frac{2d}{d-1}<p<\infty$ and $\sigma_p=\frac{d-1}2-\frac dp$. Then
+\[
+\Bigl(\int_1^2\bigl\|e^{it\sqrt{-\Delta}}f\bigr\|_{L^p(\R^d)}^p\,dt\Bigr)^{1/p}\le C\,\|f\|_{L^p_{\sigma_p}(\R^d)} .
+\]
+More precisely, with the Littlewood--Paley projections $P_k$ ($k\ge0$) of \cite[\S10]{HNS11},
+\[
+\Bigl(\int_1^2\Bigl\|\sum_{k\ge0}\bigl|P_ke^{it\sqrt{-\Delta}}f\bigr|\Bigr\|_{L^p(\R^d)}^p\,dt\Bigr)^{1/p}\le C\Bigl(\sum_{k\ge0}2^{kp\sigma_p}\|P_kf\|_{L^p(\R^d)}^p\Bigr)^{1/p}.
+\]
+\end{quote}
+
+\noindent By scaling, as in \cite[\S10]{HNS11}, the first estimate gives the scale-invariant form of \cite[Theorem~1.2]{HNS11} in the same range of $p$.
+
+\smallskip\noindent\emph{On what the theorem rests.} (a) For $\frac{2(d+1)}{d-1}<p<\infty$ the only deep input is the $\ell^2$ decoupling theorem for the cone \cite[Theorem~1.2]{BD15}; nothing depends on an unrefereed text. In this range the estimate with a loss of $\varepsilon$ derivatives was known by \cite{BD15}, and the theorem removes the loss. For $d=4$ this is $p>\frac{10}3$ (before: $p>6$). (b) For $\frac{2d}{d-1}<p\le\frac{2(d+1)}{d-1}$ the result rests on the manuscript \cite{LS26} of 2026 (\cite[Theorem~1.2]{LS26}, see N158) and on the reverse square function estimate for the cone that Temur \cite[Theorem~1]{Te} deduced from it. These two texts are not refereed. Their proofs were each read completely by at least two readers of this project, independently, and no gap was found. As for N160, the proof is the same in both cases except for the local estimates that are used there; for case (b) it was checked by two readers.
+
+\smallskip\noindent\emph{Proof (outline).} Let $q=p'$, so $1<q<\frac{2d}{d+1}$. By the theorem on the sheet N160 (section \emph{Our progress}) sums and integrals of translates of smoothed spherical measures $\psi*\sigma_r$ with arbitrary coefficients $h(y,r)$ satisfy the inequality of Hypothesis Sph$(q_1,d)$ for every $q_1<\frac{2d}{d+1}$. For the exponent $1$ and radii $r\ge2^\mu$ there is an elementary inequality with the gain $2^{-\mu(d-1)/2}$, if $|h(\cdot,r)|$ is replaced by its supremum over each dyadic cube $W$ of side $2^\mu$. Interpolation gives, with some $\varepsilon_0=\varepsilon_0(q,d)>0$,
+\[
+\Bigl\|\int_{2^\mu}^\infty\!\!\int_{\R^d}h(y,r)\,(\psi*\sigma_r)(\cdot-y)\,dy\,dr\Bigr\|_q\le C2^{-\mu\varepsilon_0}\Bigl(\sum_W|W|\int_{2^\mu}^\infty\sup_{y\in W}|h(y,r)|^q\,r^{d-1}dr\Bigr)^{1/q}\quad(\mu\ge0).
+\]
+For $1<q<\frac{2(d-1)}{d+1}$ this is \cite[Lemma~6.2]{HNS11}, and this lemma is the only place in the proof of \cite[Theorem~10.1]{HNS11} where the restriction on the exponent is used. The rest of that proof (duality, representation of $e^{it\sqrt{-\Delta}}P_k$ by spherical means, atomic decomposition for each $t$) applies without change. \hfill$\square$
+
+\smallskip\noindent\emph{Credits and novelty.} The reduction is due to Heo, Nazarov and Seeger \cite[\S10]{HNS11}. The inequality of N160 is new as far as we can tell; for its proof and the credits (in particular to X.~Lai) see N160 and N157.
+
+\smallskip\noindent\emph{What remains open.} $d=3$ and $3<p<\infty$. Our proof of the inequality of N160 needs $d\ge4$.
+
+Audit records: \texttt{targets/radial-multipliers-decoupling/AUDIT.md}.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{HNS11} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), no.~1, 55--92; arXiv:0902.0943.
@@ -82,6 +112,9 @@ No progress yet.
 \bibitem{Wol00} T.~Wolff, \emph{Local smoothing type estimates on $L^p$ for large $p$}, Geom.\ Funct.\ Anal.\ \textbf{10} (2000), no.~5, 1237--1288.
 \bibitem{BD15} J.~Bourgain, C.~Demeter, \emph{The proof of the $\ell^2$ decoupling conjecture}, Ann.\ of Math.\ (2) \textbf{182} (2015), no.~1, 351--389.
 \bibitem{GHLW25} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025).
+\bibitem{LS26} \emph{Local smoothing for the Euclidean wave equation}, manuscript without named human authors, 59~pp., dated October 25, 2026 (one version; not refereed; automated generation disclosed by the authors); a link is in the bibliography of X.~Wang, arXiv:2611.30274 (2026).
+\bibitem{Te} F.~Temur, \emph{The square function estimates for cones in arbitrary dimensions and elliptic quadrics}, arXiv:2611.07085 (2026), preprint; automated assistance disclosed by the author.
+\bibitem{BGS} D.~Beltran, G.~Garrig\'os, A.~Seeger, \emph{Endpoint space-time regularity for radial solutions to the wave equation}, note, version of 20~December 2026, \url{https://people.math.wisc.edu/~aseeger/papers/Endpoint_LS_for_radial_functions.pdf}.
 \bibitem{MS01} D.~M\"uller, A.~Seeger, \emph{Regularity properties of wave propagation on conic manifolds and applications to spectral multipliers}, Adv.\ Math.\ \textbf{161} (2001), no.~1, 41--130.
 \end{thebibliography}
 \end{document}

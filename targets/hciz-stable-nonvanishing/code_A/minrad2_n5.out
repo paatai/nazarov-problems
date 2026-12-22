@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+  start 0: smallest radius 2.6050
+  start 1: smallest radius 2.9121
+  start 2: smallest radius 3.5189
+  start 3: smallest radius inf
+  start 4: smallest radius inf
+  start 5: smallest radius 3.6398
+n=5 best=2.6050 (n!)^(1/n)=2.6052 n/4=1.250
+done

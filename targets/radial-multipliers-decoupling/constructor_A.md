@@ -721,3 +721,15 @@ With Lemma 12.1 in place of [HNS, Lemma 6.2] the proof in [HNS, §10] applies ve
 **N159(b).** "For d ≥ 4 the weak type endpoint holds for 1 < p < 2(d+1)/(d+3), by [HNS2, Cor. 1.3] and N160."
 **N219.** "For d ≥ 4 the endpoint estimate holds for p > 2(d+1)/(d−1), by N160 and the method of [HNS, §10]."
 Bibliography entries: see the references in Section 13.
+
+---
+
+## Errata after the audit (22 December 2026)
+
+No argument changes. (F1–F4: `audit_hostile_A1.md`, Section 5.)
+
+* **F1 (Section 1.2, quotation of [BD, Theorem 1.2]).** In arXiv:1403.5335 the truncated cone is {(ξ,|ξ|): 1 ≤ |ξ| ≤ 2}, not 1 ≤ |ξ|² ≤ 2. In Case 1 of Lemma 1.1 the functions live over 1.1 ≤ |ξ| ≤ 1.32, which is contained in both sets.
+* **F2 (Theorem S).** Add: the double integral converges absolutely at every point. Since |ψ∗σ_r(x)| ≤ C_N(1+||x|−r|)^{−N}, Hölder's inequality reduces this to ∫₁^∞ r^{(d−1)(2−p′)}dr < ∞, and p′ > 2d/(d−1) > 2+1/(d−1). For general h with finite right side the inequality follows from the case of bounded h with compact support by dominated convergence and Fatou's lemma.
+* **F3 (Section 13, literature).** Add: S. Lee, K. M. Rogers, A. Seeger, *Square functions and maximal operators associated with radial Fourier multipliers* (arXiv:1207.6582), Theorem 1.4: a sufficient condition with Besov norms B²_{α,q} for 1 < p < 2(d+1)/(d+3), d ≥ 2; they call the extension of the characterization of [HNS] "an interesting open problem". A. Seeger, Problem 10 in arXiv:1701.06637: with the weight r^{d−1+ε} the inequality of Theorem S follows from decoupling for p ≤ 2(d+1)/(d+3); new in Theorem S is the removal of the loss for p < 2(d+1)/(d+3). J. Kim (arXiv:1511.00019, 1501.07669, 1602.05978): quasiradial multipliers and maximal operators in the range of [HNS], and sufficient Besov conditions in the range of Lee, Rogers and Seeger.
+* **F4 (Section 15).** The proposed texts for the sheets are superseded by the texts on the sheets N157, N159, N160, N219.
+* **Remark on the exponents.** In Sections 4–9 and 12 the exponent q enters only through Lemmas 3.2 and 3.3 and the relations κ = 1/(q−2), p_* = q′, (2−p_*)κ = p_*−1. So the results hold for every exponent q ≥ 2d/(d−1) for which the assertions of Lemmas 3.2 and 3.3 are known (with an arbitrarily small loss), with q′ in place of 2(d+1)/(d+3). For q = 2d/(d−1) see `constructor_B.md`, Proposition 4.2.

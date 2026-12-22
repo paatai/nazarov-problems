@@ -24,8 +24,8 @@ Curated by Paata Ivanisvili
 | `audit_hostile_A2.md` | 81a8e375c38c6d1ea6d1e35aef0faf44 |
 | `blind_statements_A.md` | dbcdeac84346d286d93166d97962df0b |
 | `blind_statements_A2.md` | 07d21fbd9fb4996a3e91fb941b20512c |
-| `blind_reconstruction_A.md` | 43382c52b039bd324fedcf712af0980c |
-| `blind_reconstruction_A2.md` | 586d31501165280b927ef77551743abf |
+| `blind_reconstruction_A.md` | 4be7938d3d20c39ba715589f192e0d68 |
+| `blind_reconstruction_A2.md` | d4c5d405a2b23c9b59562ab314dca09a |
 
 `code_A/`, `code_audit_A/` and `code_blind_A/` are evidence. Only Theorem C and the constant 1.3 in E use exact rational arithmetic; each of these computations was done by two independent programs, and the values in C also by hand.
 
@@ -34,9 +34,10 @@ Curated by Paata Ivanisvili
 | Check | Time (PT) | A | B | C | D | E |
 |---|---|---|---|---|---|---|
 | Hostile audit (`audit_hostile_A.md`, `audit_hostile_A2.md`) | 00:18; 00:24 | VALID WITH FIXES (credit) | VALID | VALID WITH FIXES (references) | VALID | VALID (credit for √6) |
-| Blind reconstruction, level 1 (bc-5715312b; `blind_reconstruction_A.md`, `blind_reconstruction_A2.md`) | 00:17; 00:27 | VALID, own proof | VALID, own proof | VALID, own proof and program | VALID, own proof | VALID, own proof |
+| Blind reconstruction, level 1 (bc-5715312b; `blind_reconstruction_A.md`, `blind_reconstruction_A2.md`) | 00:17; 00:27 (final versions about 00:32) | VALID, own proof | VALID, own proof | VALID, own proof and program | VALID, own proof | VALID, own proof |
 
-- The hostile auditor opened the blind reports only after both audit reports were finished.
+- The hostile auditor opened the blind reports only after both audit reports were finished. The recorder read the versions with md5 b3db8de4d90c4fe88db1aa2be56a44e1 and e8d281591245e456ec493d198a91d3b2; the final versions (table above) add sources, literature and one more numerical test and make some wording clearer. No verdict and no proof step changed (compared by the recorder).
+- Fei's own proof of (F) was checked by the constructor (Section 3 of `constructor_A.md` follows it) and by the hostile auditor. The blind reader could not open the deposit; the proof in the blind report is independent of it.
 - The blind reconstruction gives two additions that are used on the sheet: a second proof of (F), with an exact formula for 1 − ∫_Kh_{Π(IK)°} as an integral of squares (Section 6 of the first report), and the weaker condition θ² < n/(n−1) in (D3) (Section 4 of the second report). Both were checked line by line by the recorder, who is the hostile auditor: no gap.
 
 ## Fixes
@@ -61,6 +62,10 @@ Curated by Paata Ivanisvili
 
 The fifth Busemann–Petty problem for bodies without the symmetries of item (viii); in ℝ³ it is equivalent to C ≤ ¾|K| for all solutions. Mustafaev's question for d ≥ 4. The largest value of min_uh_K(u)|K∩u^⊥|/|K| in ℝ³.
 
-## Verdict (22 December 2026, 00:30 PT): VERIFIED
+## Earlier papers
+
+Items (ix) and (x) make no statement in `paper/busemann-petty-5` or `paper/busemann-petty-revolution` outdated. Independently of this target: `paper/busemann-petty-5/main.tex` (version 5), Section "Open problems" (lines 1339, 1343, 1349) and line 594, still calls bodies of revolution in ℝ³ and in odd dimensions n ≥ 5 open; this was settled by item (viii), see `paper/busemann-petty-revolution`.
+
+## Verdict (22 December 2026, 00:35 PT): VERIFIED
 
 Recorded on the sheet N112 (partial result) as items (ix) and (x). Not contained in a paper.

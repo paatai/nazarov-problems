@@ -13,6 +13,11 @@ $|f(0)|\le Cn\sup_{[-1,1]\setminus E}|f|$ for every measurable $E$ with $|E|\le1
 condition on the holes, and two related results (Nazarov's interpolation Turán lemma, Proposition 4.4 of the 1993 paper; a two-sided
 power-sum theorem of Halász quoted in the Encyclopedia of Mathematics) that do not affect novelty.
 
+**N125 (01:20 PT).** The stable non-vanishing hypothesis (H) for HCIZ integrals was examined in `targets/hciz-stable-nonvanishing/NOTE.md`:
+the methods of this target do not give it (they control sizes on real sets; the exact zero count $n-1$ needs an argument of another
+nature), no counterexample was found (numerics for $n\le5$ give minimal radii $\approx(n!)^{1/n}$), and the smallest missing lemma is a
+uniform cumulant bound for $\operatorname{Tr}(XU\Lambda U^*)$ beyond the stable range, i.e. Novak's unproved range $N<d\le tN^2$.
+
 **Next step for other workers.** Hostile audit and blind reconstruction of this target.
 
 **Where it stops (relevant for N234).** The multiplier $|\Phi|^2$ that carries the $n$ prescribed zeros has spectral width about $8n$, and the

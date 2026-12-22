@@ -18,6 +18,12 @@ Notation as on the sheet: C_a = {(1−a)Σω_ja^j}, θ = 1/a Pisot, Λ(θ), crit
 
 **Idea C (null λ for (1+√2, q) by a multi-scale mechanism).** At aligned scales the picture mod 1 is G + H = T, so a proof would have to use the window-by-window content (integer parts), which is the original problem at a smaller scale. No concrete handle; recorded as the obstruction.
 
+## Results of the kill tests (01:00 PT)
+- K1: killed (structural). Evidence in addition (`code_A/sum_structure.py`): outer approximations of C_{1/3} + C_{1/4} at levels (6,5) … (13,10) have measure 1.70 → 1.64 (slowly decreasing) but the longest gap-free component shrinks 0.28 → 0.11 → 0.058 → 0.012 → 0.0094: the sum looks nowhere dense (possibly a fat Cantor set). So "(1/3,1/4) contains an interval" is probably false, independently of K1.
+- K3: killed numerically. For θ = (3+√13)/2, q = 3, the set G is a genuine Cantor set (54/486/4374 components at levels 4/6/8) but G + H covers ℝ/ℤ at every level tested (L ≤ 8, M ≤ 11), for all unit multipliers θ^k, k = −2…3, both signs. With d_a + d_b > 1, G + H has dimension > 1 and fills the circle; Idea A gives nothing new in practice.
+- K2: holds as expected (G_{1+√2} is an interval for every unit multiplier; to be written as a lemma).
+- **Idea B revived for (1+√2, 5).** `code_A/survey.py`: for 65 values of λ log-spaced in [1, 5] (a fundamental range), the longest component of the outer approximation of C_{√2−1} + λC_{1/5} at level (15,8) is ≥ 0.146 and the measure changes by < 0.01 from level (11,6). For q = 6 and q = 7 the longest component drops to 0.0097 and 0.0035 (λ ≈ 2.11 and 1.63) with tens of thousands of components. **New main target:** a recurrent-set certificate (method of `cantor-sums-2`, Theorem 1) proving that C_{√2−1} + λC_{1/5} contains an interval for every λ ≠ 0 — so the answer to (b) is "no" for this pair, which is covered by neither criterion. q = 6, 7: open (evidence of fragmentation).
+
 ## Plan and times
 1. 00:30–01:15: K3 computation (one process, a few minutes); K2 statement and proof.
 2. 01:15–03:30: if K3 succeeds, Theorem (refined criterion) + certificate + exact statement for the new pair(s); search a few further uncovered pairs with the same program.

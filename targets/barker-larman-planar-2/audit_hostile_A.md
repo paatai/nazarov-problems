@@ -80,7 +80,18 @@ It converges as δ → 0. A hidden factor κ^{−1} would make it grow by the fa
 
 **4.6 Nonlinear stages for the true separatrix** (`d1_stages.cpp`; all orbits start on the leaving curve of (π/2,0), the splitting is measured on these orbits). ½·osc(E):
 
-STAGETABLE
+| δ, type; support at distance, window distance, cut-off width | start | 1 | 2 | 3 | 4 | 5 | 6 | 7 stages |
+|---|---|---|---|---|---|---|---|---|
+| 0.15, −; 3, 6, 0.4 | 3.3e−15 | 1.9e−16 | 2.0e−18 | 3.9e−21 | 1.9e−24 | 3.4e−28 | 2.2e−32 | 6.7e−37 |
+| 0.15, +; 3, 6, 0.4 | 1.2e−12 | 6.5e−14 | 6.0e−16 | 1.8e−18 | 1.0e−20 | 2.8e−22 | 1.5e−22 | diverges |
+| 0.12, +; 3, 6, 0.4 | 4.2e−16 | 1.8e−17 | 1.9e−19 | 5.1e−22 | 4.1e−25 | 2.4e−28 | 5.6e−32 | 6.8e−36 |
+| 0.12, −; 3, 6, 0.4 | 7.1e−19 | 3.9e−20 | 5.3e−22 | 1.8e−24 | 2.1e−27 | 1.5e−30 | 4.4e−34 | rounding |
+| 0.12, +; **5, 10, 0.2** (Lemma 7) | 4.2e−16 | 1.1e−17 | 3.3e−20 | 1.9e−23 | 7.3e−27 | | | |
+| 0.12, −; **5, 10, 0.2** | 7.1e−19 | 2.3e−20 | 9.3e−23 | 4.8e−26 | 9.0e−30 | | | |
+| 0.1, +; **5, 10, 0.2** | 1.4e−19 | 3.1e−21 | 1.2e−23 | 7.9e−27 | 3.2e−30 | | | |
+| 0.1, −; **5, 10, 0.2** | 1.6e−22 | 4.5e−24 | 2.0e−26 | 1.7e−29 | 8.5e−33 | | | |
+
+In the first stages the factor is 4.6 to 5.7 times ζ_b (ζ_b = e^{−κx} at the correction). The relative zero mode of E is 10⁻⁷ to 10⁻¹⁵ as long as rounding does not matter. In the second row the relative displacement ν of (6.3) stays near 10⁻³ and the quadratic term takes over; at δ = 0.15 this datum is not small enough for the hypothesis e ≤ cΛ^{−p}. At δ = 0.12 the same loop goes through. This is the threshold behaviour that Lemma 8 excludes for small δ.
 
 At first the fourth stage stalled; this was the resolution of my interpolation (`d1_resolution.txt`): with 60 and with 120 panels the same reduction is obtained.
 
@@ -110,7 +121,7 @@ I read the original paper [BL01] (the full text is available; see Fix 2).
 
 *Source.* I compared the quotation with the authors' preprint of [ANRY23], p. 22: Problem 5 and the sentence after it are quoted correctly. Theorem 1 answers the question asked: such bodies exist. The last sentence ("even in a small neighborhood of the unit ball") is not covered by Theorem 1, since its bodies are near √2B. It would be covered by the extension in Section 8. In [BL01] the statement is Conjecture 2 (all n ≥ 2, any inner body L). Theorem 1 disproves it for n = 2, already for L a disc.
 
-*Searches (22 December 2026):* arXiv API ("Barker" and "Larman": 8 papers, none on two planar bodies; non-central sections; tangent chords; all titles of 12–22 December 2026 in five categories, in part of two of them only the latest 200); OpenAlex: all 25 papers citing [BL01]; Crossref and Zenodo; web searches with the features of the construction (a body and its rotation, radius √2, invariant curves of the chord map); the December 2026 list of the server that carries the manuscript on dimension three. Nothing on the plane was found. The two counterexamples of 2026 (n = 3, n = 4) compare a body with a ball, which is impossible in the plane. In October 2026 Fish, Ryabogin, Sun and Yaskin call the problem open "even in the plane".
+*Searches (22 December 2026):* arXiv API ("Barker" and "Larman": 8 papers, none on two planar bodies; non-central sections; tangent chords; all titles of 12–22 December 2026 in five categories, in three of them only the latest 200); OpenAlex: all 25 papers citing [BL01]; Crossref and Zenodo; web searches with the features of the construction (a body and its rotation, radius √2, invariant curves of the chord map); the December 2026 list of the server that carries the manuscript on dimension three. Nothing on the plane was found. The two counterexamples of 2026 (n = 3, n = 4) compare a body with a ball, which is impossible in the plane. In October 2026 Fish, Ryabogin, Sun and Yaskin call the problem open "even in the plane".
  Related, not overlapping: arXiv:2611.16616 (invariant circles near a non-splitting separatrix) and A. Katok, R. Krikorian, Ergodic Theory Dynam. Systems 42 (2022), 1057–1097, assume that separatrices do not split; they do not construct such maps in the class F_f.
 
 *Verdict:* **NEW AS FAR AS WE CAN TELL.** The DOIs of Fontich–Simó, Marco–Sauzin, [ANRY23] and [BL01] are right.

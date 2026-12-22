@@ -269,3 +269,13 @@ large $R$. A long run of zeros is created with the tiles of one direction only.
 
 \emph{Open:} the set $S$ itself, in particular whether $7\in S$; explicit bounds for $N_0(m)$.
 ```
+
+## Errata after the audit (22 December 2026, 00:36 PT)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found no mathematical error. The following additions concern the literature and the wording; the text above is otherwise unchanged.
+
+1. **Reptiles (Sections 9, 10).** J. Heo and M. Laczkovich (*Reptile trapezoids*, Beitr. Algebra Geom. 66 (2025), 871–889) write in the abstract: "it is not known, e.g. if there are infinitely many nonsimilar reptile trapezoids other than the parallelograms". Theorem 3 answers this: every P_m with m ≥ 3 odd is a reptile. It also disproves Conjecture 3.8 of the preprint version (J. Heo, arXiv:2404.01411v2) for every m ≥ 5. If P_m tiles one triangle, then it is a reptile (audit, end of Section 5); so the result reported for 2026 would give the same answer.
+2. **M. Reid's proven cases (Section 10)**, as reported on MathOverflow 267095: P_5 tiles T_N for all N ≥ 30 divisible by 5, and λP_5 for λ ≥ 2 exactly if λ ≥ 11. Unpublished.
+3. **Earlier use of the row model (Section 10).** T. Sirgedas (Mathematics Stack Exchange, question 2215781, 2021) used the number of covered cells in each row modulo 7 as the state of a computer search for m = 7, and found that a tiled trapezoid needs at least 15 rows. The moves on differences, the group of Section 6 and the proof for all m were not found in the literature.
+4. **Lemma 6 has a shorter proof** (audit, Section 3): by (6.1), Q·x_{a−1} = x_{a+2}·T′, so x_a commutes with (x_{a+2}T′)(x_{a+1}T′)^{−1} = x_{a+2}x_{a+1}^{−1} = x_a^{−1}x_{a+1}. Formulas (6.3) and (6.4) are not needed. The sheet uses this proof.
+5. **Section 12 (sheet text)** is replaced by the wording accepted in Section 8 of the audit.

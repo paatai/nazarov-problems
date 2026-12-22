@@ -77,7 +77,7 @@ What I checked:
 
 **Status: BLOCKED** at (ML).
 
-## Decision (23:10 PT)
+## Decision (about 23:30 PT)
 
 N127 is blocked at three precise points: (i) positive needs N132-type counting for unions of two dissociate sets;
 (i) negative has no mechanism (all known smallness mechanisms have lambda_p growing with u); (ii) for q <= 4 needs

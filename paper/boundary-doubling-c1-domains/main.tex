@@ -1,0 +1,613 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The doubling index at the boundary of C1 domains},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\sM}{\mathsf{M}}
+\newcommand{\sB}{\mathsf{B}}
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cc}{\mathrm{c}}
+\newcommand{\ssn}{\mathrm{s}}
+\newcommand{\lin}{\mathrm{lin}}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[The doubling index at the boundary of $C^1$ domains]{The doubling index at the boundary of $C^1$ domains}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Draft 1, 22 December 2026}
+
+\subjclass[2020]{Primary 31B05, 35B60; Secondary 31B25, 35J05, 35J25}
+\keywords{Harmonic function, doubling index, unique continuation at the boundary, $C^1$ domain, Lipschitz domain, Dini condition, frequency function}
+
+\begin{abstract}
+Let $h$ be a nonzero harmonic function in a domain $\Omega\subset\mathbb R^d$ that vanishes continuously on an open piece of the boundary. If the boundary is of class $C^{1,\mathrm{Dini}}$, the doubling index of $h$ over balls centred on this piece is uniformly bounded. Logunov, Malinnikova, Nadirashvili and Nazarov asked whether this is still true for Lipschitz domains. We show that it is not, in any dimension $d\ge3$: there are $C^1$ domains, with arbitrarily small Lipschitz constant, and harmonic functions vanishing on the boundary whose doubling index at a boundary point tends to infinity at small scales. For $d=3$ the boundary can be smooth except at this point. The function vanishes to infinite order there, so strong unique continuation at boundary points fails for $C^1$ domains. On the other hand, the Dini condition is not necessary. In a $C^1$ domain whose normal has modulus of continuity $\omega$, the doubling index at a boundary point is either bounded or larger than $c/\omega(Cr)-C$ at all small scales $r$, and it is uniformly bounded if $\omega(r)\log(1/r)$ is smaller than an absolute constant for small $r$. The examples use two families of homogeneous harmonic functions in circular cones whose degrees react differently to a change of the aperture.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $d\ge2$, let $B(x,r)$ be the open ball in $\R^d$ and $B_r=B(0,r)$. We write $y=(y',y_d)$ with $y'\in\R^{d-1}$. Let $\Omega\subset\R^d$ be a domain and let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$. For $x\in\overline\Omega$ and $r>0$ put
+\[
+H_h(x,r)=\int_{B(x,r)\cap\Omega}h^2\,dy,\qquad N_h(x,r)=\log\frac{H_h(x,2r)}{H_h(x,r)} .
+\]
+The number $N_h(x,r)$ is the \emph{doubling index} of $h$ in $B(x,r)$. If $h$ vanishes on $\partial\Omega\cap B$ for a ball $B$ centred on $\partial\Omega$, the behaviour of $N_h(x_0,r)$ for $x_0\in\partial\Omega\cap\frac14B$ and $r\to0$ is the main tool in the study of unique continuation at the boundary and of nodal sets near the boundary. In their work on the nodal sets of Dirichlet eigenfunctions, Logunov, Malinnikova, Nadirashvili and Nazarov proved that $N_h(x_0,r)\le(1+\eps)N_h(x_0,2r)$ if the Lipschitz constant of $\partial\Omega\cap B$ is small enough, depending on $\eps$ \cite[Lemma~4]{LMNN}, and they remarked:
+\begin{quote}
+Thus for $C^{1,Dini}$ domains, we know that the doubling index over balls centered on $\partial\Omega\cap B$ stays uniformly bounded. We do not know if this is still true for Lipschitz domains. For the case of the domains with small Lipschitz constant, we can conclude only that the doubling index $N_h(x_0,r)$ does not grow faster than $r^{-a}$ with some small positive $a$ as $r\to0$, which is sufficient for our purposes.
+\end{quote}
+
+\subsection{Results}
+For a Lipschitz function $f:\R^{d-1}\to\R$ with $f(0)=0$ let
+\[
+\Omega_f=\{y\in\R^d:|y|<1,\ y_d>f(y')\},\qquad S_f=\{y\in\R^d:|y|<1,\ y_d=f(y')\}.
+\]
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$ and $\eps>0$. There are a function $f\in C^1(\R^{d-1})$ with $f(0)=0$, $\nabla f(0)=0$ and $|\nabla f|\le\eps$, and a function $h\in C(\overline{\Omega_f})$, $h\not\equiv0$, harmonic in $\Omega_f$, with $h=0$ on $\overline{S_f}$, such that
+\[
+\lim_{r\to0}N_h(0,r)=\infty .
+\]
+Moreover, $\sup_{\Omega_f\cap B_r}|h|=O(r^K)$ as $r\to0$ for every $K$. If $d=3$, then $f$ can be chosen in $C^\infty(\R^2\setminus\{0\})$ and equal to $0$ for $|y'|\ge\frac12$.
+\end{theorem}
+
+So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. In the plane the doubling index is bounded for every Lipschitz domain, by a conformal map and reflection; compare \cite{Vi}.
+
+The next results show that the Dini condition, which is known to be sufficient, is not necessary. In this part $\Omega\subset\R^d$, $d\ge2$, is a domain with
+\begin{equation}\label{eq:omega}
+\begin{gathered}
+\Omega\cap B_1=\{y\in B_1:\ y_d>f(y')\},\qquad f\in C^1(\{|y'|<1\}),\quad f(0)=0,\\
+|\nabla f|\le L,\qquad |\nabla f(x')-\nabla f(y')|\le\omega(|x'-y'|),
+\end{gathered}
+\end{equation}
+where $\omega:(0,2]\to(0,\infty)$ is nondecreasing and $\omega(0+)=0$, and $h\in C(\overline\Omega)$, $h\not\equiv0$, is harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B_1$.
+
+\begin{theorem}\label{thm:dich}
+There are $c_2>0$ and $C_2<\infty$ depending only on $d$, and $\rho_0\in(0,\frac1{256}]$ depending only on $L$ and $\omega$, such that for every $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$ the following holds. If $N_h(p,r)\le\frac{c_2}{\omega(128r)}-C_2$, then $N_h(p,\rho)\le2N_h(p,r)+C_2$ for all $0<\rho\le r$.
+\end{theorem}
+
+Hence at each boundary point $p\in\partial\Omega\cap B_{1/4}$ either $N_h(p,\cdot)$ is bounded, or $N_h(p,r)>\frac{c_2}{\omega(128r)}-C_2$ for all $0<r\le\rho_0$, so that $N_h(p,r)\to\infty$ with a definite rate. Combined with the growth bound of \cite{LMNN} this gives a condition for uniform boundedness.
+
+\begin{theorem}\label{thm:bdd}
+There is an absolute constant $C$ such that, if
+\begin{equation}\label{eq:cond}
+\lim_{r\to0}\omega(r)\exp\Bigl(C\int_r^1\omega(t)\,\frac{dt}t\Bigr)=0,
+\end{equation}
+then $\sup\{N_h(p,r):p\in\partial\Omega\cap B_{1/4},\ 0<r<\frac1{16}\}\le\Phi(M(h))<\infty$, where $M(h)$ is the supremum of $N_h(p,r)$ over $p\in\partial\Omega\cap B_{1/4}$ and $\frac{\rho_0}2\le r<\frac1{16}$, and the function $\Phi$ depends only on $d$, $L$ and $\omega$.
+\end{theorem}
+
+\begin{corollary}\label{cor:log}
+The conclusion of Theorem~\textup{\ref{thm:bdd}} holds if $\limsup_{r\to0}\omega(r)\log\frac1r<\frac1C$. Then $h$ vanishes to finite order at every point of $\partial\Omega\cap B_{1/4}$.
+\end{corollary}
+
+For example, $\omega(r)=c/\log(1/r)$ with small $c>0$ and $\omega(r)=1/(\log(1/r)\log\log(1/r))$, for small $r$, are admissible, although $\int_0\omega(t)\,dt/t=\infty$. As far as we know, Theorems~\ref{thm:main}--\ref{thm:bdd} are new.
+
+\subsection{What was known}
+Bounded doubling at the boundary is known for $C^{1,\mathrm{Dini}}$ domains (Adolfsson and Escauriaza \cite{AE}, Kukavica and Nystr\"om \cite{KN}) and for convex domains (Adolfsson, Escauriaza and Kenig \cite{AEK}). For quasiconvex Lipschitz domains Zhu and Zhuge \cite{ZZ} proved almost monotonicity. Kriventsov and Li \cite[Theorem~1.3]{KL} proved that at a conical boundary point the doubling index has a limit, which is either one of the values of homogeneous solutions in the tangent cone or $+\infty$, and they noted that their theorem does not exclude the second case. Theorem~\ref{thm:main} shows that it occurs, with a half-space as the tangent cone.
+
+Theorem~\ref{thm:main} is not in conflict with the theorem of Tolsa \cite{To}: if $h$ vanishes on an open piece of the boundary of a $C^1$ domain, or of a Lipschitz domain with small constant, and the normal derivative of $h$ vanishes on a subset of positive surface measure, then $h\equiv0$. The set of bad points in our examples has surface measure zero. Kenig and Zhao \cite{KZ} showed that the Dini condition is sharp for another quantity, the $(d-2)$-dimensional measure of the singular set. The known failures of unique continuation at the boundary in $C^{1,\alpha}$ or smooth domains (Bourgain and Wolff \cite{BW} and later work) concern harmonic functions that do not vanish on an open piece of the boundary.
+
+\subsection{The idea}
+For $d=3$ let $K_\gamma$ be the circular cone $\{\theta<\gamma\}$, where $\theta$ is the angle with the $y_3$-axis. The homogeneous harmonic functions in $K_\gamma$ with zero boundary values contain two families that react differently to a change of $\gamma$. The degree of the \emph{zonal} functions, which depend only on $|y|$ and $\theta$, is about $\pi j/\gamma$. The \emph{sectoral} functions, which contain the factor $\cos m\varphi$ and have no other zeros, have degree about $m/\sin\gamma$ if $\gamma<\frac\pi2$ and larger than $m$ for all $\gamma$. In the half-space, $\gamma=\frac\pi2$, take a zonal function $X$ of degree $N$ and a sectoral function $X'$ of degree $N+1$. In the cone $K_{\pi/2-\delta}$ their degrees are in the opposite order, for every fixed $\delta>0$ if $N$ is large; for a sectoral $X$ and a zonal $X'$ this happens in $K_{\pi/2+\delta}$.
+
+Suppose that near $0$, at small scales, the domain is a half-space and $h$ is close to $X$. We close the cone from $\frac\pi2$ to $\frac\pi2-\delta$ in many small steps at well separated scales. Each step creates other homogeneous components; the finitely many ones that could dominate $h$ later are cancelled exactly by a small smooth change of the boundary. This is possible because the linearized problem, given by Hadamard's formula, is onto. In the narrow cone we create a small multiple of $X'$. As $X'$ now has the smaller degree, it dominates $h$ at smaller scales. Then we return to the half-space and cancel $X$ and all other components of low degree. The result is a half-space near $0$ with $h$ close to $X'$: the degree has increased by one. We repeat this for ever, with $\delta\to0$. The data on the unit sphere are never changed, so we obtain one domain and one function. This is a boundary version of the examples of Pli\'s \cite{Pl} and Miller \cite{Mi} for elliptic operators with H\"older continuous coefficients.
+
+In the plane, or for rotationally symmetric domains and one Fourier mode, the degrees are always ordered in the same way, and there is no such mechanism.
+
+For Theorems~\ref{thm:dich} and~\ref{thm:bdd} we show that the doubling index cannot pass the value that corresponds to the degree $k+\frac12$, $k\in\Z$, at scales where the boundary deviates from a plane by less than a small fraction of the wavelength $r/k$. The estimate is uniform in $k$.
+
+\subsection{Open questions}
+What is the optimal condition on $\omega$? By Corollary~\ref{cor:log} the order $1/\log(1/r)$ is safe; the proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$. How large can the set of boundary points with unbounded doubling index be in a $C^1$ domain? For $d\ge4$ it can have dimension $d-3$ (Remark~\ref{rem:set}).
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\section{Circular cones}\label{s:cones}
+
+In Sections~\ref{s:cones}--\ref{s:proof}, $d=3$ until the end of Section~\ref{s:proof}. Let $\theta\in[0,\pi]$ be the angle between $y$ and $e_3$ and $\varphi$ the azimuth. For $0<\gamma<\pi$ let
+\[
+K_\gamma=\{y\ne0:\theta(y)<\gamma\}=\{y_3>\cot\gamma\,|y'|\},\qquad\Sigma_\gamma=K_\gamma\cap\Sph^2 ,
+\]
+and let $J_0=[\frac\pi2-\frac15,\frac\pi2+\frac15]$. For $\gamma\in J_0$ we have $|\cot\gamma|\le\tan\frac15<0.21$.
+
+\subsection{Homogeneous solutions}
+For an integer $m\ge0$ and $\nu\ge0$ let $p_{m,\nu}$ be the solution of
+\begin{equation}\label{eq:leg}
+(\sin\theta\,p')'+\Bigl(\nu(\nu+1)\sin\theta-\frac{m^2}{\sin\theta}\Bigr)p=0\quad\text{on }(0,\pi),\qquad p(\theta)\theta^{-m}\to1\quad(\theta\to0).
+\end{equation}
+Explicitly, $p_{m,\nu}(\theta)=(\sin\theta)^m\,{}_2F_1(m-\nu,m+\nu+1;m+1;\sin^2\frac\theta2)$. So $p_{m,\nu}(\theta)$ is continuous on $[0,\pi)$ and real-analytic in $(\nu,\theta)$ for $0<\theta<\pi$. By separation of variables the Dirichlet eigenfunctions of $-\Delta_{\Sph^2}$ on $\Sigma_\gamma$ are $p_{m,\nu}(\theta)\cos m\varphi$ and $p_{m,\nu}(\theta)\sin m\varphi$ with $p_{m,\nu}(\gamma)=0$, and the eigenvalue is $\nu(\nu+1)$. Let $\nu_{m,0}(\gamma)<\nu_{m,1}(\gamma)<\cdots$ be the positive roots $\nu$ of $p_{m,\nu}(\gamma)=0$.
+
+The set of \emph{labels} is $\cM=\{(m,j,\cc):m,j\ge0\}\cup\{(m,j,\ssn):m\ge1,j\ge0\}$. For $Y=(m,j,\sigma)\in\cM$ let $\nu_Y(\gamma)=\nu_{m,j}(\gamma)$, let $t_Y(\varphi)=\cos m\varphi$ if $\sigma=\cc$ and $t_Y(\varphi)=\sin m\varphi$ if $\sigma=\ssn$, and let
+\[
+\Phi_Y^\gamma=P_Y^\gamma(\theta)\,t_Y(\varphi),\qquad P_Y^\gamma=a_Y(\gamma)\,p_{m,\nu_Y(\gamma)},\quad a_Y(\gamma)>0,\quad\int_{\Sigma_\gamma}|\Phi_Y^\gamma|^2=1 .
+\]
+We use the following facts.
+\begin{itemize}
+\item[(C1)] The functions $\Phi_Y^\gamma$, $Y\in\cM$, form an orthonormal basis of $L^2(\Sigma_\gamma)$. Each function $\nu_Y$ is continuous, positive and strictly decreasing on $(0,\pi)$; $p_{m,\nu_{m,j}(\gamma)}$ has exactly $j$ zeros in $(0,\gamma)$; $\nu_{m,j}(\frac\pi2)=m+2j+1$.
+\item[(C2)] $P_Y^\gamma(\theta)$ is continuous in $(\gamma,\theta)$ for $0\le\theta\le\gamma$, and so is $\partial_\theta P_Y^\gamma(\theta)$ for $0<\theta\le\gamma$; $|\nabla_{\Sph^2}\Phi_Y^\gamma|$ is bounded on $\Sigma_\gamma$ uniformly for $\gamma\in J_0$; $\partial_\theta P_Y^\gamma(\gamma)\ne0$.
+\item[(C3)] For every $\Lambda$ the set $\{Y\in\cM:\nu_Y(\gamma)\le\Lambda\text{ for some }\gamma\in J_0\}$ is finite.
+\end{itemize}
+\begin{proof}
+The basis property and the number of zeros are Sturm--Liouville theory for \eqref{eq:leg}; the condition at $\theta=0$ selects the solutions of finite energy. If $p=p_{m,\nu}$ and $p(\gamma)=0$, differentiate \eqref{eq:leg} in $\nu$, multiply by $p$ and integrate by parts. This gives
+\[
+\sin\gamma\;\partial_\nu p_{m,\nu}(\gamma)\,p_{m,\nu}'(\gamma)=(2\nu+1)\int_0^\gamma p_{m,\nu}^2\sin\theta\,d\theta>0 .
+\]
+So the roots are simple, they depend analytically on $\gamma$, and
+\[
+\nu_{m,j}'(\gamma)=-\sin\gamma\,p'(\gamma)^2\Big/\Bigl((2\nu+1)\int_0^\gamma p^2\sin\theta\,d\theta\Bigr)<0.
+\]
+The Dirichlet eigenfunctions of the hemisphere are the spherical harmonics that are odd in $y_3$, i.e.\ $P^m_N(\cos\theta)\cos m\varphi$ and $P^m_N(\cos\theta)\sin m\varphi$ with $N-m$ odd, and $P^m_N$ has $(N-m-1)/2$ zeros in $(0,1)$. So $\nu_{m,j}(\frac\pi2)=m+2j+1$. (C2) follows from the analyticity of $p_{m,\nu}(\theta)$, the explicit formula near $\theta=0$ and the uniqueness theorem for \eqref{eq:leg}. For (C3) note that $\nu_Y(\gamma)\ge\nu_Y(\frac\pi2+\frac15)$ for $\gamma\in J_0$, and that the spectrum of $\Sigma_{\pi/2+1/5}$ is discrete.
+\end{proof}
+
+For $y\in K_\gamma$ put
+\[
+u_Y^\gamma(y)=|y|^{\nu_Y(\gamma)}\,\Phi_Y^\gamma\Bigl(\frac y{|y|}\Bigr),\qquad u_Y^{\gamma,*}(y)=|y|^{-1-\nu_Y(\gamma)}\,\Phi_Y^\gamma\Bigl(\frac y{|y|}\Bigr).
+\]
+Both functions are harmonic in $K_\gamma$, vanish on $\partial K_\gamma\setminus\{0\}$ and are smooth up to $\partial K_\gamma\setminus\{0\}$.
+
+\begin{lemma}\label{l:exp}
+Let $\varrho>0$ and let $F\in H^1(K_\gamma\cap B_\varrho)$ be harmonic in $K_\gamma\cap B_\varrho$ with zero trace on $\partial K_\gamma\cap B_\varrho$. There are unique numbers $c_Y=c_Y^\gamma(F)$ such that $F=\sum_Yc_Yu_Y^\gamma$ in $L^2(K_\gamma\cap B_\varrho)$, and
+\begin{equation}\label{eq:pars}
+\int_{K_\gamma\cap B_r}F^2=\sum_{Y\in\cM}\frac{c_Y^2\,r^{2\nu_Y(\gamma)+3}}{2\nu_Y(\gamma)+3}\qquad(0<r\le\varrho).
+\end{equation}
+In particular, $\int_{K_\gamma\cap B_r}F^2\ge(r/r')^3\int_{K_\gamma\cap B_{r'}}F^2$ for $r'\le r\le\varrho$. If $c_Y=0$ whenever $\nu_Y(\gamma)<\mu$, then $\int_{K_\gamma\cap B_{2r}}F^2\ge2^{2\mu+3}\int_{K_\gamma\cap B_r}F^2$ for $2r\le\varrho$.
+\end{lemma}
+\begin{proof}
+Let $a_Y(r)=\int_{\Sigma_\gamma}F(r\omega)\Phi_Y^\gamma(\omega)\,d\omega$. We test the equation with $k(|y|)\Phi_Y^\gamma(y/|y|)$, $k\in C_c^\infty((0,\varrho))$, and obtain $(r^2a_Y')'=\nu_Y(\nu_Y+1)a_Y$. So $a_Y=c\,r^{\nu_Y}+c'r^{-1-\nu_Y}$. Since $\int_0^\varrho a_Y'(r)^2r^2\,dr\le\int|\nabla F|^2<\infty$, we have $c'=0$. Parseval's identity on $\Sigma_\gamma$ and integration in $r$ give \eqref{eq:pars}; the rest follows from \eqref{eq:pars}.
+\end{proof}
+
+\subsection{Two families of exponents}
+Let $Z_j=(0,j,\cc)$ and $S_j=(2j+1,0,\cc)$; we call these labels \emph{zonal} and \emph{sectoral}. By (C1), $\nu_{Z_j}(\frac\pi2)=2j+1$ and $\nu_{S_j}(\frac\pi2)=2j+2$.
+
+\begin{lemma}\label{l:swap}
+For every $\delta\in(0,\frac15]$ there is $j(\delta)$ such that for all $j\ge j(\delta)$
+\[
+\textup{(a)}\ \ \nu_{Z_j}(\tfrac\pi2-\delta)>\nu_{S_j}(\tfrac\pi2-\delta),\qquad\textup{(b)}\ \ \nu_{S_j}(\tfrac\pi2+\delta)>\nu_{Z_{j+1}}(\tfrac\pi2+\delta).
+\]
+\end{lemma}
+\begin{proof}
+(i) \emph{$\nu_{m,0}(\gamma)>m$ for $m\ge1$ and $0<\gamma<\pi$.} Let $\nu=\nu_{m,0}(\gamma)$, let $p=p_{m,\nu}>0$ on $(0,\gamma)$ and $q=\sin^m\theta$. As $\re(y_1+iy_2)^m$ is harmonic, $q$ solves \eqref{eq:leg} with $\nu=m$. So $[\sin\theta(p'q-pq')]'=(m(m+1)-\nu(\nu+1))\sin\theta\,pq$, and integration gives $\sin\gamma\,p'(\gamma)q(\gamma)=(m(m+1)-\nu(\nu+1))\int_0^\gamma\sin\theta\,pq\,d\theta$. The left side is negative.
+
+(ii) \emph{$\limsup_{m\to\infty}\nu_{m,0}(\gamma)/m\le1/\sin\gamma$ for $0<\gamma<\frac\pi2$.} The number $\nu_{m,0}(\nu_{m,0}+1)$ is the infimum of $\int_0^\gamma(k'^2\sin\theta+m^2k^2/\sin\theta)\,d\theta\big/\int_0^\gamma k^2\sin\theta\,d\theta$ over $0\ne k\in C_c^\infty((0,\gamma))$. For a fixed $k$ supported in $(\gamma-\eta,\gamma)$ the quotient is at most $C_\eta+m^2/\sin^2(\gamma-\eta)$. Let $m\to\infty$ and then $\eta\to0$.
+
+(iii) \emph{$\liminf_{j\to\infty}\nu_{0,j}(\gamma)/j\ge\pi/\gamma$ for $0<\gamma<\pi$.} Let $\nu=\nu_{0,j}(\gamma)$ and $p=p_{0,\nu}$. The function $v=(\sin\theta)^{1/2}p$ satisfies $v''+Qv=0$ with $Q=(\nu+\frac12)^2+\frac1{4\sin^2\theta}$, and it has $j+1$ zeros in $(0,\gamma]$. Fix $0<\eta<\min(1,\gamma)$. On $[\eta,\gamma]$ we have $Q\le(\nu+\frac12)^2+C_\eta$. By Sturm's comparison theorem there are at most $1+\frac{\gamma-\eta}\pi((\nu+\frac12)^2+C_\eta)^{1/2}$ zeros in $[\eta,\gamma]$. Let $\theta_1$ be the first zero of $p$. On $(0,\theta_1)$ we have $\sin\theta\,p'=-\nu(\nu+1)\int_0^\theta p\sin<0$, so $0<p\le1$ and $|p'|\le\nu(\nu+1)\tan\frac\theta2\le\nu(\nu+1)\theta$ for $\theta\le1$. Hence $p\ge1-\nu(\nu+1)\theta^2/2$ and $\theta_1\ge\frac1{\nu+1}$. For $\frac1{\nu+1}\le\theta\le1$ we have $Q\le2(\nu+1)^2$, so there are at most $1+\eta(\nu+1)$ zeros in $(0,\eta)$. Altogether
+\[
+j+1\le2+\eta(\nu+1)+\tfrac{\gamma-\eta}\pi\bigl((\nu+\tfrac12)^2+C_\eta\bigr)^{1/2}.
+\]
+As $\nu_{0,j}(\gamma)\to\infty$ for $j\to\infty$, this gives $\limsup j/\nu_{0,j}(\gamma)\le\eta+\frac{\gamma-\eta}\pi$. Let $\eta\to0$.
+
+(iv) \emph{$\nu_{0,j}(\gamma)+\frac12\le\pi(j+2)/\gamma$ for $0<\gamma<\pi$.} Since $Q\ge(\nu+\frac12)^2$, every closed interval of length $\pi/(\nu+\frac12)$ in $(0,\gamma)$ contains a zero of $v$. So $v$ has at least $\gamma(\nu+\frac12)/\pi-2$ zeros in $(0,\gamma)$, and it has exactly $j$.
+
+For (a) let $\gamma=\frac\pi2-\delta$. By (iii) and (ii), $\liminf\nu_{Z_j}(\gamma)/(2j)\ge\frac\pi{2\gamma}$ and $\limsup\nu_{S_j}(\gamma)/(2j)\le\frac1{\sin\gamma}$, and $\sin\gamma>\frac{2\gamma}\pi$ by Jordan's inequality. For (b) let $\gamma=\frac\pi2+\delta$. By (iv) and (i), $\nu_{Z_{j+1}}(\gamma)\le\frac{\pi(j+3)}\gamma-\frac12$ and $\nu_{S_j}(\gamma)>2j+1$. As $\pi/\gamma<2$, the first number is smaller than $2j+1$ for large $j$.
+\end{proof}
+
+\section{Changing the boundary at one scale}\label{s:step}
+
+\subsection{The class of domains and the data}
+For $\gamma\in J_0$ and $0<r_0\le\frac12$ let $\cF(\gamma,r_0)$ be the set of Lipschitz functions $f:\R^2\to\R$ with $f\in C^\infty(\R^2\setminus\{0\})$, $|\nabla f|\le\frac12$ on $\R^2\setminus\{0\}$, $f(y')=0$ for $|y'|\ge\frac12$ and
+\[
+f(y')=\cot\gamma\,|y'|\qquad\text{for }|y'|\le r_0 .
+\]
+Then $\Omega_f\cap B_{r_0}=K_\gamma\cap B_{r_0}$, and $\Omega_f$ is a bounded Lipschitz domain.
+
+Fix a label $X_1$; it will be chosen in Section~\ref{s:proof}. The function $u_{X_1}^{\pi/2}$ is a homogeneous harmonic polynomial, odd in $y_3$. Let $G(y)=\xi(|y|)\,u_{X_1}^{\pi/2}(y)$, where $\xi\in C^\infty([0,\infty))$, $\xi=0$ on $[0,0.6]$ and $\xi=1$ on $[0.9,\infty)$. If $y\in\overline{S_f}$ and $|y|\ge0.6$, then $|y'|\ge|y|/\sqrt{5/4}>\frac12$, so $y_3=f(y')=0$ and $G(y)=0$. Thus $G=0$ on $\overline{S_f}$ for all $f$ in our classes. Let $h_f\in G+H_0^1(\Omega_f)$ be the harmonic function in $\Omega_f$ with these boundary values. It is continuous on $\overline{\Omega_f}$, $h_f=0$ on $\overline{S_f}$, $h_f=u_{X_1}^{\pi/2}$ on $\partial\Omega_f\cap\{|y|=1\}$ and $|h_f|\le G_\infty:=\max_{|y|=1}|u_{X_1}^{\pi/2}|$. The data on the unit sphere are the same for all $f$. We extend $h_f$ by $0$ to $B_1\setminus\Omega_f$; then $h_f\in H^1(B_1)$. If $f\in\cF(\gamma,r_0)$, Lemma~\ref{l:exp} applies to $h_f$ with $\varrho=r_0$, and we write $c_Y^\gamma(h_f)$ for the coefficients.
+
+\subsection{The step lemma}
+\begin{lemma}\label{l:step}
+Let $\Gamma\subset J_0$ be a compact interval, $\cL\subset\cM$ finite, $X\in\cL$ and $0<\eps\le\frac1{10}$. There is $\vartheta\in(0,\frac1{100})$, depending only on $\Gamma,\cL,X,\eps$, with the following property. Let $\gamma,\gamma'\in\Gamma$, $|\gamma-\gamma'|\le\vartheta$, $f\in\cF(\gamma,r_0)$, $h=h_f$, $0<s\le\vartheta r_0^3$, $\beta\in\R\setminus\{0\}$,
+\begin{equation}\label{eq:close}
+\bigl\|\beta^{-1}h(s\,\cdot)-u_X^\gamma\bigr\|_{L^2(K_\gamma\cap B_{16})}\le\vartheta,
+\end{equation}
+and let $\tau_Y$, $Y\in\cL\setminus\{X\}$, be real numbers with $|\tau|\le\vartheta$. Then there is $\hat f\in\cF(\gamma',\frac s2)$ such that, with $\hat h=h_{\hat f}$,
+\begin{gather}
+\hat f(y')=f(y')\ \text{ for }|y'|\ge2s,\qquad|\nabla(\hat f-f)|\le\eps\ \text{ on }\R^2\setminus\{0\},\label{eq:st1}\\
+c_Y^{\gamma'}(\hat h)=\beta s^{-\nu_Y(\gamma')}\tau_Y\quad(Y\in\cL\setminus\{X\}),\qquad c_X^{\gamma'}(\hat h)\ne0,\label{eq:st2}\\
+\begin{aligned}
+\|\hat h-h\|_{L^2(B_r)}&\le\eps\|h\|_{L^2(B_r)}&&\text{for }\tfrac s4\le r\le1,\\
+\|\hat h-h\|_{L^2(B_r)}&\le(s/r_0^3)^{1/2}\|h\|_{L^2(B_r)}&&\text{for }\tfrac{r_0}2\le r\le1.
+\end{aligned}\label{eq:st3}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+By $C\ge1$ and $c>0$ we denote constants that depend only on $\Gamma,\cL,X$; they may change from line to line. Let $\cS=\cL\setminus\{X\}$ and $M=\#\cS$. We may assume that $\vartheta\le c_0:=\frac12\min_{\gamma\in\Gamma}\|u_X^\gamma\|_{L^2(K_\gamma\cap B_{1/4})}$.
+
+\emph{Step 0: scaling.} Let $z=y/s$, $\Omega^s=s^{-1}\Omega_f$, $f_s(z')=s^{-1}f(sz')$, $H(z)=\beta^{-1}h(sz)$ and $\rho=r_0/s$. Then $\rho\ge\vartheta^{-1}r_0^{-2}\ge400$ and $\Omega^s\cap B_\rho=K_\gamma\cap B_\rho$. By Caccioppoli's inequality for $H$ and for $H-u_X^\gamma$,
+\begin{equation}\label{eq:cacc}
+\|H\|_{L^2(B_{16})}+\|\nabla H\|_{L^2(B_9)}\le C,\qquad\|\nabla(H-u_X^\gamma)\|_{L^2(K_\gamma\cap B_8)}\le C\vartheta .
+\end{equation}
+
+\emph{Step 1: the perturbations.} Let $\cA=\{z'\in\R^2:1<|z'|<2\}$. For $\psi\in C_c^\infty(\cA)$ and $Y\in\cS$ let
+\begin{equation}\label{eq:M}
+\begin{aligned}
+\sM_Y^\gamma[\psi]={}&-\frac{\sin^2\gamma}{2\nu_Y(\gamma)+1}\,\partial_\theta P_X^\gamma(\gamma)\,\partial_\theta P_Y^\gamma(\gamma)\\
+&\times\int_0^{2\pi}\!\!\int_0^\infty\psi(r\sin\gamma\cos\varphi,r\sin\gamma\sin\varphi)\,r^{\nu_X(\gamma)-\nu_Y(\gamma)-2}\,t_X(\varphi)\,t_Y(\varphi)\,dr\,d\varphi .
+\end{aligned}
+\end{equation}
+For fixed $\gamma$ the functionals $\sM_Y^\gamma$, $Y\in\cS$, are linearly independent on $C_c^\infty(\cA)$. Indeed, let $\sum_Yc_Y\sM_Y^\gamma=0$. The factors $\partial_\theta P^\gamma_X(\gamma)\,\partial_\theta P^\gamma_Y(\gamma)$ are not zero and $t_X\ne0$ almost everywhere. So $\sum_Yc_Y'r^{-\nu_Y(\gamma)}t_Y(\varphi)=0$ for all $\varphi$ and all $r$ in an interval, where $c_Y'$ is a nonzero multiple of $c_Y$. By the orthogonality of the functions $\cos m\varphi$, $\sin m\varphi$ this splits into relations $\sum_jc'_{(m,j,\sigma)}r^{-\nu_{m,j}(\gamma)}=0$, and the exponents $\nu_{m,j}(\gamma)$, $j=0,1,\dots$, are distinct. Hence $c'=0$. So for each $\gamma_0\in\Gamma$ there are $\psi_1,\dots,\psi_M\in C_c^\infty(\cA)$ with $\det(\sM_Y^{\gamma_0}[\psi_i])\ne0$. By (C1) and (C2) these determinants are continuous in $\gamma$. By compactness finitely many $M$-tuples suffice: for each $\gamma\in\Gamma$ we fix one of them such that the matrix $\sM^\gamma=(\sM_Y^\gamma[\psi_i])_{Y,i}$ satisfies $\|(\sM^\gamma)^{-1}\|\le C$, and $\|\psi_i\|_{C^2}\le C$.
+
+\emph{Step 2: transport to a fixed domain.} Let $\chi\in C^\infty([0,\infty))$ with $0\le\chi\le1$, $\chi=1$ on $[0,\frac12]$ and $\chi=0$ on $[1,\infty)$. Let $\eta\in C_c^\infty(B_8)$ with $0\le\eta\le1$ and $\eta=1$ on $B_4$. For $q=(\kappa,p)\in\R\times\R^M$, $|q|=|\kappa|+|p|$, put
+\[
+\zeta_q(z')=\kappa|z'|\chi(|z'|)+\sum_{i=1}^Mp_i\psi_i(z'),\qquad T_q(z)=z+\zeta_q(z')\,\eta(z)\,e_3 .
+\]
+There is $q_0>0$, depending only on $\Gamma,\cL,X$, such that for $|q|\le q_0$ we have $\|DT_q-I\|_\infty+\sup|T_q-\mathrm{id}|\le C|q|\le\frac14$, and $T_q$ is a bi-Lipschitz homeomorphism of $\R^3$, equal to the identity off $B_8$, which maps each vertical line increasingly onto itself. We claim that
+\begin{equation}\label{eq:Tq}
+T_q(\Omega^s)=\Omega_q^s:=\{|z|<\tfrac1s,\ z_3>f_s(z')+\zeta_q(z')\}.
+\end{equation}
+On a vertical line with $\zeta_q(z')=0$ the map $T_q$ is the identity. If $\zeta_q(z')\ne0$, then $|z'|<2$, so $f_s(z')=\cot\gamma|z'|$ and the point $(z',f_s(z'))$ lies in $B_4$, where $\eta=1$. So $T_q$ maps it to $(z',f_s(z')+\zeta_q(z'))$. Since $T_q$ is increasing on vertical lines and maps $B_8$ onto itself, \eqref{eq:Tq} follows. Hence $\Omega_q^s=s^{-1}\Omega_{f_q}$ with $f_q(y')=f(y')+s\,\zeta_q(y'/s)$.
+
+From now on $\kappa=\cot\gamma'-\cot\gamma$, so $|\kappa|\le C\vartheta$. Then $f_q=f$ for $|y'|\ge2s$, $f_q=\cot\gamma'|y'|$ for $|y'|\le\frac s2$ and $|\nabla(f_q-f)|\le C|q|$. Since $f=\cot\gamma|y'|$ where $f_q\ne f$, we have $|\nabla f_q|\le0.21+C|q|\le\frac12$ there. So $f_q\in\cF(\gamma',\frac s2)$.
+
+Let $\hat H_q(z)=\beta^{-1}h_{f_q}(sz)$ and $\tilde H_q=\hat H_q\circ T_q$. As $T_q$ is the identity on the support of $G(s\,\cdot)$, $w_q:=\tilde H_q-H\in H_0^1(\Omega^s)$. A change of variables gives, for all $\phi\in H_0^1(\Omega^s)$,
+\begin{equation}\label{eq:wq}
+\int_{\Omega^s}A_q\nabla w_q\cdot\nabla\phi=-\int_{\Omega^s}(A_q-I)\nabla H\cdot\nabla\phi,\qquad A_q=\det(DT_q)\,(DT_q)^{-1}(DT_q)^{-\top}.
+\end{equation}
+Here $A_q=I$ off $B_8$, $\|A_q-I\|_\infty\le C|q|\le\frac12$ (decrease $q_0$) and $\|A_q-A_{q'}\|_\infty\le C|q-q'|$. Testing \eqref{eq:wq}, and the difference of \eqref{eq:wq} for $q$ and $q'$, with the solutions, and using \eqref{eq:cacc}, we get
+\begin{equation}\label{eq:wq2}
+\|\nabla w_q\|_{L^2}\le C|q|,\qquad\|\nabla(w_q-w_{q'})\|_{L^2}\le C|q-q'| .
+\end{equation}
+We extend functions in $H_0^1(\Omega^s)$ by $0$. By Sobolev's inequality in $\R^3$,
+\begin{equation}\label{eq:sob}
+\|w_q\|_{L^2(B_\varrho)}\le C\varrho\,\|w_q\|_{L^6}\le C\varrho\,|q|\qquad(\varrho>0).
+\end{equation}
+For $q=(0,p)$ let $V=V_p=\sum_ip_i\psi_i(z')\eta(z)e_3$ and $\sB[p]=(\dv V)I-DV-DV^\top$. Then $|A_{(0,p)}-I-\sB[p]|\le C|p|^2$. Let $w_p^\lin\in H_0^1(\Omega^s)$ be the solution of $\int\nabla w_p^\lin\cdot\nabla\phi=-\int\sB[p]\nabla H\cdot\nabla\phi$. By \eqref{eq:wq} and \eqref{eq:wq2},
+\begin{equation}\label{eq:wlin}
+\|\nabla(w_{(0,p)}-w_p^\lin)\|_{L^2}\le C|p|^2 .
+\end{equation}
+
+\emph{Step 3: the coefficients as integrals.} For $\gamma\in\Gamma$ and $Y\in\cL$ let $m_Y^\gamma(z)=a_0|z|^{-\nu_Y(\gamma)}\Phi_Y^\gamma(z/|z|)$ for $z\in K_\gamma$, $\frac18<|z|<\frac14$, and $m_Y^\gamma=0$ elsewhere, where $a_0^{-1}=\int_{1/8}^{1/4}r^2dr$. By Lemma~\ref{l:exp}, $c_Y^\gamma(F)=\int Fm_Y^\gamma\,dz$ if $F$ is as in Lemma~\ref{l:exp} with $\varrho\ge\frac14$. By (C1) and (C2) the map $\gamma\mapsto m_Y^\gamma\in L^2(\R^3)$ is continuous. In $B_{1/2}$ we have $T_q(z)=\sS_\kappa(z):=z+\kappa|z'|e_3$. The map $\sS_\kappa$ preserves volume and maps $K_\gamma$ onto $K_{\gamma'}$, and $\sS_\kappa^{-1}(B_{1/4})\subset B_{1/2}$ for $|\kappa|\le\frac12$. The operators $g\mapsto g\circ\sS_\kappa$ are isometries of $L^2(\R^3)$ and converge strongly to the identity as $\kappa\to0$, hence uniformly on the compact set $\{m_Y^\gamma:\gamma\in\Gamma\}$. Therefore
+\[
+\varpi(\vartheta):=\max_{Y\in\cL}\,\sup\bigl\{\|m_Y^{\gamma'}\circ\sS_\kappa-m_Y^\gamma\|_{L^2}:\ \gamma,\gamma'\in\Gamma,\ |\gamma-\gamma'|\le\vartheta,\ \kappa=\cot\gamma'-\cot\gamma\bigr\}\to0
+\]
+as $\vartheta\to0$. In $B_{1/2}$ the set $\Omega_q^s$ coincides with $K_{\gamma'}$. So for $Y\in\cL$ we can define
+\[
+E_Y(p):=c_Y^{\gamma'}(\hat H_{(\kappa,p)})=\int\hat H_{(\kappa,p)}\,m_Y^{\gamma'}\,dz=\int\tilde H_{(\kappa,p)}\,(m_Y^{\gamma'}\circ\sS_\kappa)\,dz .
+\]
+By \eqref{eq:wq2} and \eqref{eq:sob} this is a continuous function of $p$. As $\|\tilde H_q\|_{L^2(B_{1/2})}\le C$, the estimates \eqref{eq:wq2}--\eqref{eq:wlin} give
+\begin{equation}\label{eq:EY}
+E_Y(p)=\int\tilde H_{(0,p)}\,m_Y^\gamma\,dz+O(|\kappa|+\varpi(\vartheta))=c_Y^\gamma(H)+c_Y^\gamma(w_p^\lin)+O(|p|^2+|\kappa|+\varpi(\vartheta));
+\end{equation}
+note that $w_p^\lin$ is harmonic in $K_\gamma\cap B_1$, because $\sB[p]=0$ for $|z'|\le1$. By \eqref{eq:close}, $|c_Y^\gamma(H)-\delta_{XY}|=|\int(H-u_X^\gamma)m_Y^\gamma|\le C\vartheta$.
+
+\emph{Step 4: the linear part.} We claim that for $Y\in\cS$
+\begin{equation}\label{eq:lin}
+c_Y^\gamma(w_p^\lin)=\sum_ip_i\,\sM_Y^\gamma[\psi_i]+O\bigl(|p|(\vartheta+\rho^{-1/2})\bigr).
+\end{equation}
+Let $\chi_\rho(z)=\chi(|z|/\rho)$ and $W=\chi_\rho u_Y^{\gamma,*}+W_1$, where $W_1\in H_0^1(\Omega^s)$ solves $-\Delta W_1=g:=\Delta(\chi_\rho u_Y^{\gamma,*})$. The function $g$ is supported in $\{\frac\rho2\le|z|\le\rho\}$ and $|g|\le C\rho^{-3}$. So $\|\nabla W_1\|_{L^2}\le C\|g\|_{L^{6/5}}\le C\rho^{-1/2}$. The function $W$ is harmonic in $\Omega^s$, and near $0$ it equals $u_Y^{\gamma,*}+\sum_Ld_Lu_L^\gamma$ by Lemma~\ref{l:exp}. Let $k=k(|z|)$ be a smooth function with $k=0$ for $|z|\le\frac18$ and $k=1$ for $|z|\ge\frac14$. Then $kW\in H_0^1(\Omega^s)$. Write $w=w_p^\lin$. We test the equation of $w$ with $kW$ and the equation of $W$ with $kw$; since $k=1$ on $\supp\sB[p]$,
+\[
+\int\nabla w\cdot\nabla(kW)=-\int\sB[p]\nabla H\cdot\nabla W,\qquad\int\nabla W\cdot\nabla(kw)=0 .
+\]
+The difference of the left sides is $\int\nabla k\cdot(W\nabla w-w\nabla W)=\int_{1/8}^{1/4}k'(r)\,r^2\int_{\Sigma_\gamma}(W\partial_rw-w\partial_rW)(r\omega)\,d\omega\,dr$. With $w=\sum_Lc_Lu_L^\gamma$ the factor of $k'(r)$ equals $c_Y(\nu_Y+(1+\nu_Y))$; the products of regular terms cancel. As $\int k'=1$,
+\[
+(2\nu_Y(\gamma)+1)\,c_Y^\gamma(w_p^\lin)=-\int_{\Omega^s}\sB[p]\nabla H\cdot\nabla W\,dz .
+\]
+On $\supp\sB[p]\subset B_8\cap\{|z'|\ge1\}$ we have $W=u_Y^{\gamma,*}+W_1$ and $|\nabla u_Y^{\gamma,*}|\le C$. So by \eqref{eq:cacc} the right side is $-\int_{K_\gamma}\sB[p]\nabla u_X^\gamma\cdot\nabla u_Y^{\gamma,*}+O(|p|(\vartheta+\rho^{-1/2}))$. For harmonic $a,b$ a direct computation gives
+\[
+\dv\bigl[(V\cdot\nabla a)\nabla b+(V\cdot\nabla b)\nabla a-(\nabla a\cdot\nabla b)V\bigr]=\nabla a\cdot\bigl(DV+DV^\top-(\dv V)I\bigr)\nabla b=-\sB[p]\nabla a\cdot\nabla b .
+\]
+If $a=b=0$ on $\partial K_\gamma$, the flux of the bracket through $\partial K_\gamma$ has the density $(V\cdot n)\,\partial_na\,\partial_nb$, where $n$ is the outer normal. So
+\[
+-\int_{K_\gamma}\sB[p]\nabla u_X^\gamma\cdot\nabla u_Y^{\gamma,*}=\int_{\partial K_\gamma}(V\cdot n)\,\partial_nu_X^\gamma\,\partial_nu_Y^{\gamma,*}\,dS .
+\]
+On $\partial K_\gamma$ we have $e_3\cdot n=-\sin\gamma$, $\partial_n=\frac1r\partial_\theta$, $dS=r\sin\gamma\,dr\,d\varphi$, $\partial_nu_X^\gamma=r^{\nu_X-1}\partial_\theta P_X^\gamma(\gamma)t_X(\varphi)$ and $\partial_nu_Y^{\gamma,*}=r^{-\nu_Y-2}\partial_\theta P_Y^\gamma(\gamma)t_Y(\varphi)$, and $\eta=1$ at the points of $\partial K_\gamma$ with $|z'|\le2$. By \eqref{eq:M} the last integral equals $(2\nu_Y+1)\sum_ip_i\sM_Y^\gamma[\psi_i]$. This proves \eqref{eq:lin}.
+
+\emph{Step 5: solving for $p$.} By \eqref{eq:EY} and \eqref{eq:lin}, for $|p|,|\kappa|\le\frac{q_0}2$ and $Y\in\cS$ we have $E_Y(p)=(\sM^\gamma p)_Y+e_Y(p)$ with a continuous $e$ and
+\[
+|e(p)|\le C\bigl(|p|^2+|p|\,\vartheta^{1/2}+\vartheta+\varpi(\vartheta)\bigr).
+\]
+The map $p\mapsto(\sM^\gamma)^{-1}(\tau-e(p))$ is bounded by $C(p_*^2+p_*\vartheta^{1/2}+\vartheta+\varpi(\vartheta))$ on $\{|p|\le p_*\}$. First we fix $p_*\le\frac{q_0}2$, depending only on $\Gamma,\cL,X,\eps$, with $Cp_*\le\frac\eps4$. Then we fix $\vartheta$ so small, depending on $p_*$, that $C\vartheta\le\frac{q_0}2$, $C^2\vartheta\le\frac\eps4$ and $C(p_*\vartheta^{1/2}+\vartheta+\varpi(\vartheta))\le\frac34p_*$. Then the map sends the ball $\{|p|\le p_*\}$ into itself, and by Brouwer's theorem it has a fixed point $p$, i.e.\ $E_Y(p)=\tau_Y$ for $Y\in\cS$. Let $\hat f=f_{(\kappa,p)}$. Since $\hat H(z)=\beta^{-1}\hat h(sz)$, we have $c_Y^{\gamma'}(\hat H)=\beta^{-1}s^{\nu_Y(\gamma')}c_Y^{\gamma'}(\hat h)$; this is the first part of \eqref{eq:st2}. Moreover, $E_X(p)=\int(H+w_q)(m_X^{\gamma'}\circ\sS_\kappa)=1+O(\vartheta+|q|+\varpi(\vartheta))\ge\frac12$, after decreasing $p_*$ and $\vartheta$ if necessary. Also $|\nabla(\hat f-f)|\le C|q|\le C(p_*+C\vartheta)\le\eps$, which is \eqref{eq:st1}.
+
+\emph{Step 6: the change of $h$.} We have $\hat H_q-H=w_q\circ T_q^{-1}+(H\circ T_q^{-1}-H)$. By \eqref{eq:sob} the $L^2(B_\varrho)$ norm of the first term is at most $C(1+\varrho)|q|$. The second term is supported in $B_8$. It equals $\int_0^1\nabla H(z+t\xi_q(z))\cdot\xi_q(z)\,dt$ with $\xi_q=T_q^{-1}-\mathrm{id}$, $|\xi_q|+|D\xi_q|\le C|q|\le\frac12$, so its $L^2$ norm is at most $C|q|\,\|\nabla H\|_{L^2(B_9)}\le C|q|$. Hence
+\[
+\|\hat H_q-H\|_{L^2(B_\varrho)}\le C(1+\varrho)|q|\qquad(0<\varrho\le\tfrac1s).
+\]
+On the other hand, $\|H\|_{L^2(B_\varrho)}\ge\|u_X^\gamma\|_{L^2(K_\gamma\cap B_{1/4})}-\vartheta\ge c_0$ for $\frac14\le\varrho\le1$. By Lemma~\ref{l:exp}, $\|H\|_{L^2(B_\varrho)}\ge c_0\varrho^{3/2}$ for $1\le\varrho\le\rho$. For $\rho\le\varrho\le\frac1s$, $\|H\|_{L^2(B_\varrho)}\ge c_0\rho^{3/2}=c_0(r_0/s)^{3/2}$, while $1+\varrho\le\frac2s$. So the quotient $\|\hat H_q-H\|_{L^2(B_\varrho)}/\|H\|_{L^2(B_\varrho)}$ is at most $C|q|$ for $\frac14\le\varrho\le1$, at most $C|q|\varrho^{-1/2}$ for $1\le\varrho\le\rho$, and at most $C|q|s^{1/2}r_0^{-3/2}\le C|q|$ for $\varrho\ge\rho$, since $s\le r_0^3$. As $C|q|\le\frac\eps2$, this is \eqref{eq:st3} with $r=s\varrho$.
+\end{proof}
+
+\section{Raising the degree by one}\label{s:stage}
+
+\begin{definition}
+Let $f\in\cF(\gamma,r_0)$ and $X\in\cM$. The function $h_f$ is \emph{dominated by $X$} if $c_X^\gamma(h_f)\ne0$ and $c_Y^\gamma(h_f)=0$ for every $Y\ne X$ with $\nu_Y(\gamma)\le\nu_X(\gamma)$.
+\end{definition}
+
+\begin{lemma}\label{l:wait}
+If $h_f$ is dominated by $X$ and $\beta_s=c_X^\gamma(h_f)\,s^{\nu_X(\gamma)}$, then $\|\beta_s^{-1}h_f(s\,\cdot)-u_X^\gamma\|_{L^2(K_\gamma\cap B_{16})}\to0$ as $s\to0$.
+\end{lemma}
+\begin{proof}
+Write $c_Y$, $\nu_Y$ for $c_Y^\gamma(h_f)$, $\nu_Y(\gamma)$ and let $\nu_+$ be the smallest number $\nu_Y$ larger than $\nu_X$; it exists by (C3). By Lemma~\ref{l:exp}, for $16s\le r_0$ the square of the norm is
+\[
+c_X^{-2}s^{-2\nu_X-3}\sum_{\nu_Y\ge\nu_+}\frac{c_Y^2\,(16s)^{2\nu_Y+3}}{2\nu_Y+3}\le c_X^{-2}s^{-2\nu_X-3}\Bigl(\frac{16s}{r_0}\Bigr)^{2\nu_++3}\int_{B_{r_0}}h_f^2\longrightarrow0 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{l:stage}
+Let $X\ne X'$ be labels and let $\gamma_*\in J_0$ satisfy $\nu_X(\gamma_*)>\nu_{X'}(\gamma_*)$. Let $\Gamma$ be the closed interval with end points $\frac\pi2$ and $\gamma_*$, $\mu=\min_{\gamma\in\Gamma}\min(\nu_X(\gamma),\nu_{X'}(\gamma))$ and $0<\eps\le\frac1{10}$. Let $f_0\in\cF(\frac\pi2,r_0)$ be such that $h_{f_0}$ is dominated by $X$, and let $\epsilon_1,\epsilon_2,\dots>0$. Then there are $k\ge1$ and $f_i\in\cF(\gamma_i,r_i)$ with $\gamma_i\in\Gamma$, $1\le i\le k$, such that $\gamma_k=\frac\pi2$, $r_i\le\frac18r_{i-1}$ and, with $h_i=h_{f_i}$,
+\begin{enumerate}
+\item[(a)] $f_i=f_{i-1}$ for $|y'|\ge4r_i$, and $|\nabla(f_i-f_{i-1})|\le\eps$;
+\item[(b)] $\|h_i-h_{i-1}\|_{L^2(B_r)}\le\eps\|h_{i-1}\|_{L^2(B_r)}$ for $\frac{r_i}2\le r\le1$, and $\|h_i-h_{i-1}\|_{L^2(B_r)}\le\epsilon_i\|h_{i-1}\|_{L^2(B_r)}$ for $\frac{r_{i-1}}2\le r\le1$;
+\item[(c)] $c_Y^{\gamma_i}(h_i)=0$ whenever $\nu_Y(\gamma_i)<\mu$;
+\item[(d)] $h_k$ is dominated by $X'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\cL$ be the set of all $Y\in\cM$ with $\nu_Y(\gamma)\le\max(\nu_X(\gamma),\nu_{X'}(\gamma))$ for some $\gamma\in\Gamma$. By (C3) it is finite, and $X,X'\in\cL$. Let $\vartheta$ be the smaller one of the two numbers that Lemma~\ref{l:step} gives for $\Gamma,\cL,\eps$ and $X$, respectively $X'$. Choose points $\frac\pi2=g_0,g_1,\dots,g_J=\gamma_*$ of $\Gamma$, $J\ge1$, with $|g_i-g_{i-1}|\le\vartheta$.
+
+All steps have the same form. Let $f_{i-1}\in\cF(\gamma_{i-1},r_{i-1})$ be such that $h_{i-1}$ is dominated by $L\in\{X,X'\}$. By Lemma~\ref{l:wait} we can choose $s_i>0$ with $s_i\le\vartheta r_{i-1}^3$ and $(s_i/r_{i-1}^3)^{1/2}\le\epsilon_i$ such that \eqref{eq:close} holds for $h_{i-1}$ and $s=s_i$, $\beta=\beta_{s_i}$, with $L$ in place of $X$. We apply Lemma~\ref{l:step} with $L$ in place of $X$, with some $\gamma'=\gamma_i$ and some $\tau$, and we put $f_i=\hat f$ and $r_i=\frac{s_i}2$. Then (a) and (b) are \eqref{eq:st1} and \eqref{eq:st3}, and $r_i\le\frac18r_{i-1}$.
+
+\emph{First phase: $J$ steps with $L=X$, $\gamma_i=g_i$ and $\tau=0$, $1\le i\le J$.} After step $i$ we have $c_Y^{g_i}(h_i)=0$ for all $Y\in\cL\setminus\{X\}$ and $c_X^{g_i}(h_i)\ne0$. If $Y\ne X$ and $\nu_Y(g_i)\le\nu_X(g_i)$, then $Y\in\cL$. So $h_i$ is dominated by $X$, and the next step is possible.
+
+\emph{Second phase: one step with $L=X$, $\gamma_{J+1}=\gamma_J=\gamma_*$, $\tau_{X'}=\vartheta$ and $\tau_Y=0$ for $Y\in\cL\setminus\{X,X'\}$.} Now $c_{X'}^{\gamma_*}(h_{J+1})\ne0$ and $c_Y^{\gamma_*}(h_{J+1})=0$ for $Y\in\cL\setminus\{X,X'\}$. Let $Y\ne X'$ with $\nu_Y(\gamma_*)\le\nu_{X'}(\gamma_*)$. Then $Y\in\cL$, and $Y\ne X$ because $\nu_X(\gamma_*)>\nu_{X'}(\gamma_*)$; so $c_Y^{\gamma_*}(h_{J+1})=0$. Hence $h_{J+1}$ is dominated by $X'$.
+
+\emph{Third phase: $J$ steps with $L=X'$, $\gamma_{J+1+i}=g_{J-i}$ and $\tau=0$, $1\le i\le J$.} After each step $c_Y=0$ for all $Y\in\cL\setminus\{X'\}$, in particular for $Y=X$, and $c_{X'}\ne0$. So $h_{J+1+i}$ is dominated by $X'$. After the last step the angle is $g_0=\frac\pi2$. This proves (d) with $k=2J+1$.
+
+After every step the labels $Y$ with $c_Y^{\gamma_i}(h_i)\ne0$ are $X$, $X'$ or not in $\cL$. In the last case $\nu_Y(\gamma_i)>\max(\nu_X(\gamma_i),\nu_{X'}(\gamma_i))\ge\mu$. This proves (c).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{s:proof}
+
+\subsection{Three dimensions: the construction}
+We may assume $\eps\le1$. Let $\delta_1=\min(\frac\eps4,\frac1{10})$. Let $j(\delta_1/l)$, $l\ge1$, be the numbers of Lemma~\ref{l:swap}; we may assume that they are nondecreasing in $l$. Let $j_1=j(\delta_1)$ and
+\[
+X_{2i-1}=Z_{j_1+i-1},\qquad X_{2i}=S_{j_1+i-1}\qquad(i\ge1).
+\]
+Stage $n\ge1$ will lead from $X_n$ to $X_{n+1}$. Let $\delta_n=\delta_1/l_n$, where $l_n$ is the largest $l\le n$ with $j(\delta_1/l)\le j_1+\lfloor\frac{n-1}2\rfloor$. Then $\delta_n$ is nonincreasing and $\delta_n\to0$. In stage $n$ we take $\gamma_*=\gamma_*^{(n)}=\frac\pi2-\delta_n$ if $n$ is odd and $\gamma_*^{(n)}=\frac\pi2+\delta_n$ if $n$ is even. By Lemma~\ref{l:swap}, $\nu_{X_n}(\gamma_*^{(n)})>\nu_{X_{n+1}}(\gamma_*^{(n)})$. Let $\Gamma_n$ be the interval between $\frac\pi2$ and $\gamma_*^{(n)}$ and $\mu_n=\min_{\Gamma_n}\min(\nu_{X_n},\nu_{X_{n+1}})$. Since the labels $X_n$ are distinct, $\mu_n\to\infty$ by (C3).
+
+The data on the unit sphere are those of Section~\ref{s:step} with $X_1=Z_{j_1}$. Let $f_0=0\in\cF(\frac\pi2,\frac12)$. Then $h_{f_0}=u_{X_1}^{\pi/2}$ is dominated by $X_1$. We apply Lemma~\ref{l:stage} for $n=1,2,\dots$ with $X=X_n$, $X'=X_{n+1}$, $\gamma_*=\gamma_*^{(n)}$ and $\delta_n$ in place of $\eps$. Each stage starts from the last function of the preceding one, and $\epsilon_i=2^{-i-10}$, where $i$ counts the steps of all stages. We obtain $f_i\in\cF(\gamma_i,r_i)$ and $h_i=h_{f_i}$ for $i\ge0$. Let $n(i)$ be the stage of step $i\ge1$. Then $r_i\le\frac18r_{i-1}$ and
+\begin{gather}
+f_i=f_{i-1}\ \text{ for }|y'|\ge4r_i,\qquad|\nabla(f_i-f_{i-1})|\le\delta_{n(i)},\qquad|\gamma_i-\tfrac\pi2|\le\delta_{n(i)},\label{eq:A1}\\
+\begin{aligned}
+\|h_i-h_{i-1}\|_{L^2(B_r)}&\le\tfrac1{10}\|h_{i-1}\|_{L^2(B_r)}&&\text{for }\tfrac{r_i}2\le r\le1,\\
+\|h_i-h_{i-1}\|_{L^2(B_r)}&\le2^{-i-10}\|h_{i-1}\|_{L^2(B_r)}&&\text{for }\tfrac{r_{i-1}}2\le r\le1,
+\end{aligned}\label{eq:A2}\\
+c_Y^{\gamma_i}(h_i)=0\quad\text{whenever }\nu_Y(\gamma_i)<\mu_{n(i)}.\label{eq:A3}
+\end{gather}
+
+\subsection{The domain}
+By \eqref{eq:A1}, $f_l=f_i$ for $|y'|\ge4r_{i+1}$ and $l\ge i$. So $f=\lim f_i$ exists, $f=f_i$ for $|y'|\ge4r_{i+1}$, $f(0)=0$, $f\in C^\infty(\R^2\setminus\{0\})$ and $f=0$ for $|y'|\ge\frac12$. Let $i\ge1$. On $\{4r_{i+1}\le|y'|\le4r_i\}$ we have $f=f_i$ and $f_{i-1}=\cot\gamma_{i-1}|y'|$, because $4r_i\le r_{i-1}$, and $|\gamma_{i-1}-\frac\pi2|\le\delta_{n(i)}$; if step $i$ is the first one of its stage, then $\gamma_{i-1}=\frac\pi2$. So $|\nabla f|\le\tan\delta_{n(i)}+\delta_{n(i)}\le3\delta_{n(i)}$ there. Hence $|\nabla f|\le3\delta_1\le\eps$ and $\nabla f(y')\to0$ as $y'\to0$. So $f\in C^1(\R^2)$ and $\nabla f(0)=0$.
+
+\subsection{The function}
+Let $i<l$ and $\varrho=8r_{i+1}$. Outside $B_\varrho$ the domains $\Omega_{f_i}$, $\Omega_{f_l}$ and $\Omega_f$ coincide. Indeed, the three functions agree for $|y'|\ge4r_{i+1}$, and for $|y'|<4r_{i+1}$ they are bounded by $2r_{i+1}$, while $|y_3|>6r_{i+1}$ if also $|y|\ge\varrho$. The function $h_i-h_l$ is harmonic in $\Omega_f\setminus\overline{B_\varrho}$, continuous up to the boundary, zero on $\partial\Omega_f\setminus B_\varrho$ and bounded by $2G_\infty$. By the maximum principle $|h_i-h_l|\le2G_\infty\varrho/|y|$. So $h_i$ converges to a function $h$, uniformly on $\overline{\Omega_f}\setminus B_t$ for every $t>0$. The function $h$ is harmonic in $\Omega_f$, continuous on $\overline{\Omega_f}\setminus\{0\}$, bounded by $G_\infty$, zero on $\overline{S_f}\setminus\{0\}$ and equal to $u_{X_1}^{\pi/2}$ on $\partial\Omega_f\cap\{|y|=1\}$. In particular, $h\not\equiv0$. Also $h_i\to h$ in $L^2(B_1)$, with all functions extended by $0$.
+
+\subsection{The doubling index}
+Let $i\ge1$ and $\frac{r_{i+1}}2\le r\le1$. For $l\ge i+1$ we have $r\ge\frac{r_l}2$. So by \eqref{eq:A2}, $\|h_{l+1}-h_l\|_{L^2(B_r)}\le2^{-l-11}\|h_l\|_{L^2(B_r)}$ for $l\ge i+1$ and $\|h_{i+1}-h_i\|_{L^2(B_r)}\le\frac1{10}\|h_i\|_{L^2(B_r)}$. Hence
+\[
+\|h-h_i\|_{L^2(B_r)}\le\Bigl(\tfrac{11}{10}\prod_{l>i}(1+2^{-l-11})-1\Bigr)\|h_i\|_{L^2(B_r)}\le\tfrac18\|h_i\|_{L^2(B_r)} .
+\]
+Now let $\frac{r_{i+1}}2\le r\le\frac{r_i}2$. We can use this estimate for $r$ and for $2r$, and so
+\[
+N_h(0,r)\ge N_{h_i}(0,r)-2\log\frac{9/8}{7/8}\ge N_{h_i}(0,r)-1 .
+\]
+Since $2r\le r_i$ and $\Omega_{f_i}\cap B_{r_i}=K_{\gamma_i}\cap B_{r_i}$, Lemma~\ref{l:exp} and \eqref{eq:A3} give $N_{h_i}(0,r)\ge(2\mu_{n(i)}+3)\log2$. Therefore
+\[
+N_h(0,r)\ge(2\mu_{n(i)}+3)\log2-1\qquad\bigl(\tfrac{r_{i+1}}2\le r\le\tfrac{r_i}2,\ i\ge1\bigr).
+\]
+These intervals cover $(0,\frac{r_1}2]$. Every stage has finitely many steps, so $n(i)\to\infty$ and $\mu_{n(i)}\to\infty$ as $i\to\infty$. Hence $N_h(0,r)\to\infty$ as $r\to0$.
+
+\subsection{Continuity at the origin and infinite order}\label{ss:inf}
+Let $K\ge1$ and let $t_K\in(0,\frac14)$ be such that $N_h(0,r)\ge2K+3$ for $r\le t_K$. Then $H_h(0,2^{-l}t_K)\le e^{-(2K+3)l}H_h(0,t_K)$ for $l\ge0$, so $H_h(0,r)\le C_Kr^{2K+3}$ for $r\le t_K$. The function $|h|$, extended by $0$, is subharmonic in $B_1\setminus\{0\}$. So for $y\in\Omega_f$ with $|y|\le\frac{t_K}2$ the mean value inequality in $B(y,\frac{|y|}2)$ gives $|h(y)|^2\le C|y|^{-3}H_h(0,2|y|)\le C_K'|y|^{2K}$. In particular $h(y)\to0$ as $y\to0$, so $h\in C(\overline{\Omega_f})$ with $h(0)=0$. This proves Theorem~\ref{thm:main} for $d=3$.
+
+\subsection{Higher dimensions}\label{ss:high}
+Let $d\ge4$, $k=d-3$, and let $f$, $h$ be as constructed for $d=3$. We write the points of $\R^d$ as $(y_1,y_2,x,y_d)$ with $x\in\R^k$ and put $\tilde f(y_1,y_2,x)=f(y_1,y_2)$ and $\tilde h(y_1,y_2,x,y_d)=h(y_1,y_2,y_d)$. If $(y_1,y_2,x,y_d)\in\Omega_{\tilde f}$, then $(y_1,y_2,y_d)\in\Omega_f$. So $\tilde h$ is defined and harmonic in $\Omega_{\tilde f}$, continuous on the closure, zero on $\overline{S_{\tilde f}}$ and not identically zero, and $\tilde f$ has the required properties. Let $F(t)=H_h(0,t)$ and let $b_k$ be the volume of the unit ball of $\R^k$. As $(r^2-|z|^2)^{k/2}=\int_{|z|}^rkt(r^2-t^2)^{k/2-1}dt$,
+\[
+H_{\tilde h}(0,r)=b_k\int_{B_r\cap\Omega_f}h(z)^2(r^2-|z|^2)^{k/2}\,dz=b_kk\,r^k\int_0^1F(r\sigma)\,\sigma(1-\sigma^2)^{k/2-1}\,d\sigma .
+\]
+If $F(2t)\ge e^KF(t)$ for $t\le t_K$, then $H_{\tilde h}(0,2r)\ge2^ke^KH_{\tilde h}(0,r)$ for $r\le t_K$, i.e.\ $N_{\tilde h}(0,r)\ge K$. So $N_{\tilde h}(0,r)\to\infty$. The bound $|\tilde h(y)|=O(|y|^K)$ follows from the case $d=3$. The proof of Theorem~\ref{thm:main} is complete. \qed
+
+\section{Proof of Theorems~\ref{thm:dich} and~\ref{thm:bdd}}\label{s:dich}
+
+In this section $d\ge2$. A domain $D$ is \emph{$\tau$-flat} in $B(p,s)$, $p\in\partial D$, if in some orthonormal frame centred at $p$ we have $D\cap B(p,s)=\{y\in B(p,s):y_d>g(y')\}$ with a function $g:\{|y'|<s\}\to\R$ such that $g(0)=0$ and $\Lip g\le\tau$.
+
+\begin{lemma}\label{l:flat}
+Let \eqref{eq:omega} hold, $p\in\partial\Omega\cap B_{1/4}$, $0<s\le\frac14$ and $\omega(2s)\le\frac1{4(1+L)}$. Then $\Omega$ is $2\omega(2s)$-flat in $B(p,s)$.
+\end{lemma}
+\begin{proof}
+Let $v=\nabla f(p')$, $e=(-v,1)/\sqrt{1+|v|^2}$ and $F(y)=y_d-f(y')$ for $|y'|<1$. Then $F(p)=0$, $\nabla F(p)=\sqrt{1+|v|^2}\,e$, and $|\nabla F(y)-\nabla F(p)|\le\omega(2s)$ if $|y-p|\le\sqrt2s$. Let $z\perp e$, $|z|<s$ and $|\lambda|<s$. The point $p+z+\lambda e$ lies in $\{|y'|<1\}$, and
+\begin{gather*}
+F(p+z+\lambda e)=\lambda\sqrt{1+|v|^2}+E,\qquad|E|\le\omega(2s)|z+\lambda e|,\\
+\partial_\lambda F(p+z+\lambda e)=\frac{1+\nabla f\cdot v}{\sqrt{1+|v|^2}}\ge\sqrt{1+|v|^2}-L\,\omega(2s)\ge\tfrac34 .
+\end{gather*}
+As $\omega(2s)\le\frac14$, the number $F(p+z\pm|z|e)$ has the sign $\pm$ if $z\ne0$. So for each $|z|<s$ there is exactly one $\lambda=g(z)\in(-s,s)$ with $F(p+z+\lambda e)=0$, we have $|g(z)|\le|z|$, and $F(p+z+\lambda e)>0$ if and only if $\lambda>g(z)$. Since $\Omega\cap B_1=\{F>0\}\cap B_1$, this is the required representation. Let $q_i=p+z_i+g(z_i)e$, $i=1,2$. Integrating $\nabla F$ along the segment $[q_2,q_1]$ we get $0=F(q_1)-F(q_2)=\sqrt{1+|v|^2}\,(g(z_1)-g(z_2))+E'$ with $|E'|\le\omega(2s)(|z_1-z_2|+|g(z_1)-g(z_2)|)$. Hence $\Lip g\le\frac{\omega(2s)}{1-\omega(2s)}\le2\omega(2s)$.
+\end{proof}
+
+We fix $\rho_0=\rho_0(L,\omega)\le\frac1{256}$ with $\omega(128\rho_0)\le\min(\frac1{4(1+L)},\frac1{256})$ and put $\bar\tau(\rho)=2\omega(128\rho)$. By Lemma~\ref{l:flat}, $\Omega$ is $\bar\tau(\rho)$-flat in $B(p,64\rho)$ for $p\in\partial\Omega\cap B_{1/4}$ and $0<\rho\le\rho_0$, and $\bar\tau(\rho)\le\frac1{128}$.
+
+\subsection{Convexity}
+\begin{quoted}[Kukavica and Nystr\"om \cite{KN}; see {\cite[Lemma~2]{LMNN}}]\label{thm:KN}
+Let $D'$ be a domain, $B$ a ball centred on $\partial D'$ such that $\partial D'\cap B$ is of class $C^3$, $u'\in C(\overline{D'})$ harmonic in $D'$, $u'\not\equiv0$, $u'=0$ on $\partial D'\cap B$, $x\in D'$, $B(x,R)\subset B$, and let $D'\cap B(x,R)$ be star-shaped with respect to $x$. Then for $0<r_1<r_2<r_3<R$
+\[
+\log\frac{H_{u'}(x,r_2)}{H_{u'}(x,r_1)}\le\frac{\log(r_2/r_1)}{\log(r_3/r_2)}\,\log\frac{H_{u'}(x,r_3)}{H_{u'}(x,r_2)} .
+\]
+\end{quoted}
+
+\begin{lemma}\label{l:conv}
+Let $0<\tau\le\frac1{64}$ and $R_1>0$, let $D$ be $\tau$-flat in $B(p,4R_1)$, and let $u\in C(\overline D)$, $u\not\equiv0$, be harmonic in $D$ with $u=0$ on $\partial D\cap B(p,4R_1)$. Let $x_1=p+4\tau R_1e_d$ in the frame of the flatness. Then $t\mapsto\log H_u(x_1,e^t)$ is convex on $(-\infty,\log R_1)$.
+\end{lemma}
+\begin{proof}
+Let $p=0$. (i) Let $\Lip g_1\le\tau$, $E=\{y_d>g_1(y')\}$ and $x=(a',g_1(a')+\alpha)$ with $\alpha>2\tau R$. If $y\in E\cap B(x,R)$, then the segment $[x,y]$ lies in $E$. Indeed, let $z_t=x+t(y-x)$. The function $k(t)=g_1(a'+t(y'-a'))-(1-t)g_1(a')-tg_1(y')$ vanishes at $t=0,1$ and has Lipschitz constant at most $2\tau|y'-a'|$. So $k(t)\le2\tau R(1-t)$ and $(z_t)_d-g_1(z_t')=(1-t)\alpha+t(y_d-g_1(y'))-k(t)>0$ for $0\le t\le1$.
+
+(ii) For small $\sigma>0$ let $g_\sigma=g*\varphi_\sigma+2\tau\sigma$ on $\{|y'|<3.5R_1\}$, where $\varphi_\sigma$ is a standard mollifier supported in $\{|y'|\le\sigma\}$. Then $g_\sigma\in C^\infty$, $\Lip g_\sigma\le\tau$ and $g<g_\sigma\le g+3\tau\sigma$. Let $D_\sigma=\{y\in B_{3R_1}:y_d>g_\sigma(y')\}\subset D$. As in (i), $D_\sigma$ is star-shaped with respect to $(0,g_\sigma(0)+R_1)$, so it is a Lipschitz domain. Let $\epsilon_\sigma$ be the maximum of $|u|$ over the points $y\in\overline D\cap\overline{B_{3R_1}}$ with $y_d\le g(y')+3\tau\sigma$. As $u$ is uniformly continuous there and vanishes on the graph of $g$, $\epsilon_\sigma\to0$ as $\sigma\to0$. Let $u_\sigma\in C(\overline{D_\sigma})$ be harmonic in $D_\sigma$ with boundary values $0$ on the graph of $g_\sigma$ and $\sgn(u)(|u|-\epsilon_\sigma)_+$ on $\partial B_{3R_1}\cap\partial D_\sigma$. These boundary values are continuous, and $|u-u_\sigma|\le\epsilon_\sigma$ on $\partial D_\sigma$, hence in $D_\sigma$.
+
+(iii) Let $z_\sigma=(0,g_\sigma(0))\in\partial D_\sigma$. For small $\sigma$ we have $B(x_1,R_1)\subset B(z_\sigma,2R_1)\subset B_{3R_1}$, and by (i) with $\alpha=4\tau R_1-g_\sigma(0)>2\tau R_1$ the set $D_\sigma\cap B(x_1,R_1)$ is star-shaped with respect to $x_1$. Theorem~\ref{thm:KN} applies to $D_\sigma$, $u_\sigma$, $B(z_\sigma,2R_1)$, $x_1$ and $R_1$. As $\sigma\to0$, $H_{u_\sigma}(x_1,r)\to H_u(x_1,r)$, and this limit is positive because $D$ is connected. So the three radii inequality holds for $u$ and $x_1$. This is the claim.
+\end{proof}
+
+\begin{lemma}[cf.\ {\cite[Lemma~4]{LMNN}}]\label{l:one}
+Let $D$ be $\tau$-flat in $B(p,64\rho)$ with $\tau\le\frac1{128}$, and let $u\in C(\overline D)$, $u\not\equiv0$, be harmonic in $D$ with $u=0$ on $\partial D\cap B(p,64\rho)$. Then $N_u(p,\rho)\le(1+C_1\tau)N_u(p,2\rho)$ with an absolute constant $C_1$.
+\end{lemma}
+\begin{proof}
+We may assume $\tau>0$. Take $R_1=8\rho$ in Lemma~\ref{l:conv} and let $G(t)=\log H_u(x_1,e^t)$, $a=|x_1-p|=v\rho$, $v=32\tau\le\frac14$. We have $B(x_1,\rho-a)\subset B(p,\rho)$, $B(p,2\rho)\subset B(x_1,2\rho+a)$ and $B(x_1,4\rho-a)\subset B(p,4\rho)$. So by convexity
+\[
+N_u(p,\rho)\le G(\log(2\rho+a))-G(\log(\rho-a))\le\frac{\log\frac{2+v}{1-v}}{\log\frac{4-v}{2+v}}\,\bigl[G(\log(4\rho-a))-G(\log(2\rho+a))\bigr]\le\frac{\log2+2v}{\log2-v}\,N_u(p,2\rho),
+\]
+and $\frac{\log2+2v}{\log2-v}\le1+7v$.
+\end{proof}
+
+\subsection{The index does not pass half-integers}
+A function that is homogeneous of degree $n$ in a half-space has the doubling index $(2n+d)\log2$. For $k\ge1$ let $\mu_k=(2k+1+d)\log2$, the value for the degree $k+\frac12$.
+
+\begin{lemma}\label{l:nocross}
+There is $c_1=c_1(d)\in(0,1)$ with the following property. Let $r_0>0$, let $D$ be $\tau$-flat in $B(p,64r_0)$ and let $u\in C(\overline D)$, $u\not\equiv0$, be harmonic in $D$ with $u=0$ on $\partial D\cap B(p,64r_0)$. If $k\ge1$ is an integer, $\tau(1+\mu_k)\le c_1$ and $N_u(p,r_0)\le\mu_k-1$, then $N_u(p,2^{-i}r_0)\le\mu_k$ for all integers $i\ge0$.
+\end{lemma}
+\begin{proof}
+Let $\ell_0\ge3$ be an integer, to be chosen depending only on $d$; then $c_1$ will be chosen small, depending on $d$ and $\ell_0$. By $C$ we denote constants depending only on $d$, and by $C'$ constants depending on $d$ and $\ell_0$. We may assume $\tau>0$. Write $\mu=\mu_k$, $\kappa=k+\frac12$, $\lambda=\mu/\log2=2\kappa+d$, $N(r)=N_u(p,r)$ and $H(r)=H_u(p,r)$. Suppose that the lemma fails and let $i\ge1$ be minimal with $N(2^{-i}r_0)>\mu$. By Lemma~\ref{l:one}, $N(2^{-j}r_0)\le(1+C_1\tau)N(2^{-j+1}r_0)$ for $j\ge1$.
+
+\emph{Step 1: many scales.} If $i\le\ell_0+3$, then $N(2^{-i}r_0)\le e^{C_1(\ell_0+3)\tau}(\mu-1)\le\mu-1+2C_1(\ell_0+3)\tau\mu\le\mu$ for small $c_1$. So $i\ge\ell_0+4$. Let $\rho=2^{-i}r_0$. For $1\le l\le\ell_0+3$ we have $N(2^l\rho)\le\mu$, because $i$ is minimal, and $N(2^l\rho)\ge(1+C_1\tau)^{-l}N(\rho)\ge\mu-C'c_1$. Also $\mu<N(\rho)\le(1+C_1\tau)\mu$. Hence
+\begin{equation}\label{eq:near}
+|N(2^l\rho)-\mu|\le C'c_1\qquad(0\le l\le\ell_0+3).
+\end{equation}
+We rescale so that $\rho=1$ and $p=0$. Then $D$ is $\tau$-flat in $B_{2^{\ell_0+7}}$.
+
+\emph{Step 2: $H$ is nearly a power.} We apply Lemma~\ref{l:conv} with $R_1=2^{\ell_0+5}$. Let $G(t)=\log H_u(x_1,e^t)$ and $a=|x_1|=2^{\ell_0+7}\tau$. Then $a\mu\le C'c_1$ and $B(x_1,r-a)\subset B_r\subset B(x_1,r+a)$ for $r>a$. By \eqref{eq:near},
+\[
+G(\log(2^{\ell_0+4}-a))-G(\log(2^{\ell_0+3}+a))\le N(2^{\ell_0+3})\le\mu+C'c_1,\qquad G(\log(2+a))-G(\log(1-a))\ge N(1)\ge\mu .
+\]
+The lengths of the two intervals of $t$ differ from $\log2$ by at most $3a$. So the mean slope of $G$ is at most $\lambda+C'c_1$ on the first one and at least $\lambda-C'c_1$ on the second one. By convexity all one-sided derivatives of $G$ on $[\log3,\log2^{\ell_0+3}]$ differ from $\lambda$ by at most $C'c_1$. Put $g_0=G(\log4)-\lambda\log4$. For $4\le r\le2^{\ell_0+2}$ the number $H(r)$ lies between $H_u(x_1,r-a)$ and $H_u(x_1,r+a)$. So
+\begin{equation}\label{eq:pow}
+|\log H(r)-g_0-\lambda\log r|\le C'c_1\qquad(4\le r\le2^{\ell_0+2}).
+\end{equation}
+Let $\HH=\{y_d>0\}$, let $g$ be the function in the definition of flatness, $T(y)=(y',y_d-g(y'))$ and $\tilde u=u\circ T^{-1}$ on $\HH\cap B_{2^{\ell_0+4}}$. Then $\det DT=1$ and $|T(y)-y|,|T^{-1}(y)-y|\le\tau|y|$. Moreover, $\tilde u\in H^1$, $\tilde u=0$ on $\partial\HH$ and
+\begin{equation}\label{eq:flateq}
+\dv(A\nabla\tilde u)=0,\qquad A=(DT\,DT^\top)\circ T^{-1},\qquad|A-I|\le3\tau .
+\end{equation}
+Let $\tilde H(r)=\int_{\HH\cap B_r}\tilde u^2$. Since $H(r/(1+\tau))\le\tilde H(r)\le H((1+\tau)r)$, \eqref{eq:pow} gives
+\begin{equation}\label{eq:pow2}
+\tilde H(r)=e^{g_0}r^\lambda(1+\varepsilon(r)),\qquad|\varepsilon(r)|\le C'c_1\qquad(5\le r\le2^{\ell_0+1}).
+\end{equation}
+
+\emph{Step 3: an estimate uniform in $k$.} Let $\Sph_+=\Sph^{d-1}\cap\HH$ and $U(t,\omega)=e^{-\kappa t}\tilde u(e^t\omega)$. All norms in this step are norms in $L^2(\R\times\Sph_+,dt\,d\omega)$. Let $\phi\in C_c^\infty((\log5,\log2^{\ell_0+1}))$. We claim that for $c_1\le c(d)$
+\begin{equation}\label{eq:res}
+\|\phi U\|^2\le400\bigl(\|\phi'U\|^2+\|\phi''U\|^2\bigr).
+\end{equation}
+By \eqref{eq:flateq}, $\Delta\tilde u=\dv F$ with $F=-(A-I)\nabla\tilde u$. Write $F(e^t\omega)=e^{(\kappa-1)t}(\Phi_r(t,\omega)\omega+\Phi_\omega(t,\omega))$ with $\Phi_\omega\perp\omega$. Then
+\begin{equation}\label{eq:Phi}
+|\Phi|:=(\Phi_r^2+|\Phi_\omega|^2)^{1/2}\le3\tau\,e^{(1-\kappa)t}|\nabla\tilde u(e^t\omega)| .
+\end{equation}
+In polar coordinates the equation reads $\cL U=(\partial_t+\kappa+d-2)\Phi_r+\dv_\omega\Phi_\omega$ with $\cL=(\partial_t+\kappa)^2+(d-2)(\partial_t+\kappa)+\Delta_\omega$. Since $2\phi'U_t=\partial_t(2\phi'U)-2\phi''U$,
+\begin{equation}\label{eq:LphiU}
+\begin{aligned}
+\cL(\phi U)={}&(\partial_t+\kappa+d-2)(\phi\Phi_r)-\phi'\Phi_r+\dv_\omega(\phi\Phi_\omega)\\
+&+\partial_t(2\phi'U)-\phi''U+(2\kappa+d-2)\phi'U .
+\end{aligned}
+\end{equation}
+Let $(Y_j)$ be an orthonormal basis of $L^2(\Sph_+)$ consisting of Dirichlet eigenfunctions. These are spherical harmonics odd in $y_d$, of degree $n=n_j\in\{1,2,\dots\}$, and $-\Delta_\omega Y_j=n(n+d-2)Y_j$. We take the Fourier transform in $t$ and the component along $Y_j$. Then $\cL$ becomes the multiplication by
+\[
+(i\xi+\kappa)^2+(d-2)(i\xi+\kappa)-n(n+d-2)=(i\xi+\kappa-n)(i\xi+\kappa+n+d-2).
+\]
+As $\kappa\in\frac12+\Z$, the modulus $K$ of this number satisfies $K\ge\max(\frac12,|\xi|)\max(q,|\xi|)$ with $q=\kappa+n+d-2\ge\frac52$. It follows that
+\[
+\frac{|i\xi+\kappa+d-2|}K\le4,\quad\frac{\sqrt{n(n+d-2)}}K\le2,\quad\frac{|\xi|}K\le\frac1q<\frac12,\quad\frac1K\le\frac2q<1,\quad\frac{2\kappa+d-2}K\le4 .
+\]
+The vector fields $\nabla_\omega Y_j/\sqrt{n_j(n_j+d-2)}$ are orthonormal. So the components of $\dv_\omega(\phi\Phi_\omega)$, divided by $\sqrt{n_j(n_j+d-2)}$, have square sum at most $\int|\phi\Phi_\omega|^2d\omega$. By Plancherel's theorem \eqref{eq:LphiU} gives
+\begin{equation}\label{eq:sum}
+\|\phi U\|\le4\|\phi\Phi_r\|+2\|\phi\Phi_\omega\|+\|\phi'\Phi_r\|+6\|\phi'U\|+\|\phi''U\| .
+\end{equation}
+Let $\eta$ be a Lipschitz function with compact support in $(\log5,\log2^{\ell_0+1})$. We test \eqref{eq:flateq} with $\psi^2\tilde u$, where $\psi(y)=\eta(\log|y|)\,|y|^{(2-d)/2-\kappa}$. As $\frac12I\le A\le\frac32I$, we get $\int\psi^2|\nabla\tilde u|^2\le36\int\tilde u^2|\nabla\psi|^2$, and $|\nabla\psi|\le|y|^{-d/2-\kappa}(|\eta'|+(\kappa+\frac d2)|\eta|)$. In the variables $t$, $\omega$ this says that
+\[
+\|\eta\,e^{(1-\kappa)t}\nabla\tilde u\|\le6(\kappa+d)\bigl(\|\eta U\|+\|\eta'U\|\bigr).
+\]
+By \eqref{eq:Phi}, $\|\eta\Phi\|\le18\tau(\kappa+d)(\|\eta U\|+\|\eta'U\|)$, and $\tau(\kappa+d)\le d\,\tau(1+\mu)\le d\,c_1$. We use this for $\eta=\phi$ and $\eta=\phi'$ in \eqref{eq:sum}. If $18d\,c_1\le\frac1{12}$, the terms with $\Phi$ can be absorbed and $\|\phi U\|\le14\|\phi'U\|+3\|\phi''U\|$. This implies \eqref{eq:res}.
+
+\emph{Step 4: contradiction.} Let $q\ge0$ be a $C^1$ function with compact support in $(\log5,\log2^{\ell_0+1})$. As $U^2\,dt\,d\omega=\tilde u^2|y|^{-\lambda}\,dy$, \eqref{eq:pow2} and an integration by parts give
+\[
+\int q\int_{\Sph_+}U^2\,d\omega\,dt=\int(\lambda q-q')\,e^{-\lambda t}\tilde H(e^t)\,dt=e^{g_0}\Bigl[\lambda\int q\,dt+\int(\lambda q-q')\,\varepsilon(e^t)\,dt\Bigr].
+\]
+Fix $0\ne\phi_0\in C_c^\infty((0,1))$ and let $\phi(t)=\phi_0((t-\log5)/\ell)$ with $\ell=\log(2^{\ell_0+1}/5)$. If $c_1$ is small, depending on $\ell_0$ and $\phi_0$, then, since $\lambda\ge1$,
+\begin{gather*}
+\|\phi U\|^2\ge\tfrac12e^{g_0}\lambda\,\ell\int\phi_0^2,\\
+\|\phi'U\|^2+\|\phi''U\|^2\le2e^{g_0}\lambda\Bigl[\frac{\int\phi_0'^2}\ell+\frac{\int|(\phi_0'^2)'|}{\ell^2}+\frac{\int\phi_0''^2}{\ell^3}+\frac{\int|(\phi_0''^2)'|}{\ell^4}\Bigr].
+\end{gather*}
+Together with \eqref{eq:res} this is false if $\ell$ is larger than an absolute constant. So we fix such an $\ell_0$ and then $c_1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:dich}}
+Let $c_1$ be the constant of Lemma~\ref{l:nocross}, decreased so that $C_1c_1\le1$. Put $c_2=\frac{c_1}4$ and $C_2=d+7$. Let $N=N_h(p,r)\le\frac{c_2}{\omega(128r)}-C_2$, i.e.\ $2\bar\tau(r)(N+d+7)\le c_1$. Let $\frac r2<\rho'\le r$. By the monotonicity of $H_h(p,\cdot)$ and Lemma~\ref{l:one},
+\[
+N_h(p,\rho')\le\log\frac{H_h(p,2r)}{H_h(p,r/2)}=N_h(p,r)+N_h(p,\tfrac r2)\le(2+C_1\bar\tau(r))N\le2N+1 .
+\]
+Let $k\ge1$ be the smallest integer with $\mu_k\ge2N+2$. As $\mu_{k+1}-\mu_k=2\log2$ and $\mu_1<d+3$, we have $\mu_k\le2N+d+4$. So $\bar\tau(\rho')(1+\mu_k)\le\bar\tau(r)(2N+d+5)\le c_1$ and $N_h(p,\rho')\le\mu_k-1$. By Lemma~\ref{l:nocross} with $r_0=\rho'$, $N_h(p,2^{-i}\rho')\le\mu_k\le2N+C_2$ for all $i\ge0$. Every $\rho\in(0,r]$ has the form $2^{-i}\rho'$ with $\frac r2<\rho'\le r$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:bdd} and Corollary~\ref{cor:log}}
+Let $C=2C_1/\log2$ and $M=M(h)$. As $N_h$ is continuous on the compact set $\overline{\partial\Omega\cap B_{1/4}}\times[\frac{\rho_0}2,\frac1{16}]$, $M<\infty$. For $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$ let $J\ge0$ be the integer with $2^Jr\in(\frac{\rho_0}2,\rho_0]$. We use Lemma~\ref{l:one} at the scales $2^jr$, $0\le j<J$. Since $\bar\tau(2^jr)\log2\le\int_{2^jr}^{2^{j+1}r}\bar\tau(t)\frac{dt}t$,
+\begin{equation}\label{eq:growth}
+N_h(p,r)\le M\exp\Bigl(C_1\sum_{j<J}\bar\tau(2^jr)\Bigr)\le M\,\cE(r),\qquad\cE(r)=\exp\Bigl(C\int_{128r}^1\omega(t)\frac{dt}t\Bigr).
+\end{equation}
+By \eqref{eq:cond} there is $r_1\in(0,\rho_0]$, depending only on $d,L,\omega$ and $M$, with $\omega(128r_1)(M\cE(r_1)+C_2)\le c_2$. By \eqref{eq:growth}, $N_h(p,r_1)\le\frac{c_2}{\omega(128r_1)}-C_2$ for all $p\in\partial\Omega\cap B_{1/4}$. So Theorem~\ref{thm:dich} gives $N_h(p,\rho)\le2M\cE(r_1)+C_2$ for $\rho\le r_1$. For $r_1\le\rho\le\rho_0$ we use \eqref{eq:growth} and for $\frac{\rho_0}2\le\rho<\frac1{16}$ the definition of $M$. This proves Theorem~\ref{thm:bdd}.
+
+If $\omega(r)\le\frac{c'}{\log(1/r)}$ for small $r$ with $Cc'<1$, then $\int_r^1\omega(t)\frac{dt}t\le K+c'\log\log\frac1r$, so $\omega(r)\exp(C\int_r^1\omega\frac{dt}t)\le c'e^{CK}(\log\frac1r)^{Cc'-1}\to0$. If $N_h(p,\cdot)\le S$, then $H_h(p,2^{-j}r)\ge e^{-jS}H_h(p,r)$, so $h$ vanishes to finite order at $p$. This proves Corollary~\ref{cor:log}. \qed
+
+\section{Remarks}
+
+\begin{remark}
+In the proof of Theorem~\ref{thm:main} the angle has to change in stage $n$ by at least $c/\nu_{X_n}(\frac\pi2)$, because $|\nu_Y'(\gamma)|\le C\nu_Y(\gamma)$ for $\gamma\in J_0$, by the formula in the proof of (C1) and the identity $\sin^2\gamma\,p'(\gamma)^2=2\nu(\nu+1)\int_0^\gamma p^2\sin\theta\cos\theta\,d\theta$, which follows from \eqref{eq:leg}. As $\nu_{X_n}(\frac\pi2)=n+\mathrm{const}$, the sum of these changes diverges. This is consistent with the boundedness of the doubling index in $C^{1,\mathrm{Dini}}$ domains. The lower bound $c/\omega(Cr)-C$ in Theorem~\ref{thm:dich} is consistent with the relation between slope and degree in each stage.
+\end{remark}
+
+\begin{remark}\label{rem:set}
+The function $\tilde h$ of Section~\ref{ss:high} does not depend on $x\in\R^{d-3}$. So $N_{\tilde h}(p,r)\to\infty$ as $r\to0$ at every point $p=(0,0,x_0,0)$ with $|x_0|<1$. Thus for $d\ge4$ the set of boundary points at which the doubling index is unbounded can have dimension $d-3$.
+\end{remark}
+
+\begin{remark}
+For $d=3$ the function $f$ vanishes for $|y'|\ge\frac14$. So one can round off the edge of $\Omega_f$ on the unit sphere and obtain a bounded domain $\Omega'\subset\Omega_f$ with boundary of class $C^1$, smooth off the origin, and with $\Omega'\cap B_{1/2}=\Omega_f\cap B_{1/2}$. The restriction of $h$ to $\Omega'$ is an example for this domain.
+\end{remark}
+
+\begin{remark}
+By the maximum principle the closure of every nodal domain of the function $h$ constructed in Section~\ref{s:proof} meets the unit sphere. So $h$ has at most as many nodal domains as $u_{X_1}^{\pi/2}$ has on the hemisphere, namely $j_1+1$, although it vanishes to infinite order at the origin. In the plane a bound for the number of nodal domains gives a bound for the order of vanishing.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{AE} V.~Adolfsson and L.~Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm.\ Pure Appl.\ Math.\ \textbf{50} (1997), no.~10, 935--969.
+
+\bibitem{AEK} V.~Adolfsson, L.~Escauriaza and C.~Kenig, \emph{Convex domains and unique continuation at the boundary}, Rev.\ Mat.\ Iberoam.\ \textbf{11} (1995), no.~3, 513--525.
+
+\bibitem{BW} J.~Bourgain and T.~Wolff, \emph{A remark on gradients of harmonic functions in dimension $\ge3$}, Colloq.\ Math.\ \textbf{60/61} (1990), no.~1, 253--260.
+
+\bibitem{KZ} C.~Kenig and Z.~Zhao, \emph{Examples of non-Dini domains with large singular sets}, Adv.\ Nonlinear Stud.\ \textbf{23} (2023), no.~1, Paper No.~20220058.
+
+\bibitem{KL} D.~Kriventsov and Z.~Li, \emph{Asymptotic expansions for harmonic functions at conical boundary points}, Rev.\ Mat.\ Iberoam.\ \textbf{41} (2025), no.~3, 837--866.
+
+\bibitem{KN} I.~Kukavica and K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{126} (1998), no.~2, 441--446.
+
+\bibitem{LMNN} A.~Logunov, E.~Malinnikova, N.~Nadirashvili and F.~Nazarov, \emph{The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244.
+
+\bibitem{Mi} K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch.\ Rational Mech.\ Anal.\ \textbf{54} (1974), no.~2, 105--117.
+
+\bibitem{Pl} A.~Pli\'s, \emph{On non-uniqueness in Cauchy problem for an elliptic second order differential equation}, Bull.\ Acad.\ Polon.\ Sci.\ S\'er.\ Sci.\ Math.\ Astronom.\ Phys.\ \textbf{11} (1963), 95--100.
+
+\bibitem{To} X.~Tolsa, \emph{Unique continuation at the boundary for harmonic functions in $C^1$ domains and Lipschitz domains with small constant}, Comm.\ Pure Appl.\ Math.\ \textbf{76} (2023), no.~2, 305--336.
+
+\bibitem{Vi} S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~5, DOI 10.1112/blms.70356.
+
+\bibitem{ZZ} J.~Zhu and J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv.\ Math.\ \textbf{502} (2026), Paper No.~111150.
+
+\end{thebibliography}
+
+\end{document}

@@ -35,7 +35,7 @@
 conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, DOI
 10.33044/revuma.5089; no arXiv version; \S1 (Introduction), p.~94 \cite{ANRSY26}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): for a single $D$ only local results were known (near ellipses, or $D$ small
-depending on $K$).\\
+depending on $K$) until December 2026; a preprint of 18 December 2026 treats bodies of revolution and planar symmetric bodies with an axis of symmetry \cite{Sta26}.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: if $K\subset\R^2$ is an origin-symmetric convex body
 and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is assumed.
 For the body of buoyancy in place of the body of flotation the same is proved for every planar convex body, symmetric or not, for one density in $(0,1)$,
@@ -92,6 +92,12 @@ only for $p=2$.
 with $0\in\mathrm{int}\,K$ and $K_\delta=\lambda(\delta)K$ for every $\delta$ in a non-empty open interval is an ellipse (no
 symmetry assumed); for $n\ge3$, an origin-symmetric infinitely smooth $K$ with $K_\delta$ homothetic to $K$ for every
 $\delta\in(\delta_0,\mathrm{vol}_n(K)/2)$ is an ellipsoid.
+\item \textbf{One $\delta$, bodies of revolution (December 2026).} Stancu \cite[Theorem~1]{Sta26} (preprint, unrefereed; automated
+assistance disclosed by the author): let $K$ be a centrally symmetric convex body of revolution in $\R^n$, $n\ge3$, or a centrally
+symmetric planar convex body with an axis of symmetry. If $K_\delta$ is a positive homothetic copy of $K$ for one
+$\delta\in(0,\frac12\mathrm{vol}_n(K))$, then $K$ is an ellipsoid; no regularity and no closeness to a ball is assumed. These cases are
+also contained in the theorems of the section \emph{Our progress}. Not contained in \cite{Sta26}: planar symmetric bodies without an axis of symmetry,
+and in $\R^n$ the bodies that are invariant under $O(p)\times O(q)$ with $p,q\ge2$.
 \item \textbf{The limit $D\to\frac12$.} Zawalski \cite[\S3.3]{Zaw25}: for origin-symmetric $K$ and
 $\delta=\frac12\mathrm{vol}_n(K)-\varepsilon$, $\varepsilon^{-1}K_\delta\to(IK)^\circ$ in the Hausdorff metric as
 $\varepsilon\to0^+$, where $IK$ is the intersection body. So the limiting equation is $(IK)^\circ=cK$, i.e.\
@@ -112,7 +118,7 @@ claims the general case. For planar bodies close to the disc and every fixed $\d
 homothety conjecture, proposed by Sch\"utt and Werner [21], says that if a convex body in $\mathbb R^n$ is homothetic to one
 of its convex bodies of flotation, then it is an ellipsoid. For partial results, the reader is referred to [4], [23],
 [24].'' (There [21], [4], [23], [24] are \cite{SW94}, \cite{ANRSY26}, \cite{Sta06}, \cite{WY11}.) They treat only
-intervals of $\delta$; the openness check (December 2026) found no global result for a single $D$ and symmetric $K$.
+intervals of $\delta$; the openness check (6 December 2026) found no global result for a single $D$ and symmetric $K$; the first one that we know is \cite{Sta26}, of 18 December 2026.
 \end{itemize}
 
 \section{Our progress}
@@ -163,7 +169,7 @@ the mean $m$ of its largest and smallest value, defines a continuous map from th
 $Q$ and $-Q$. This contradicts the Borsuk--Ulam theorem.
 
 \emph{What was known.} For one density: bodies close to an ellipse, for $D$ in a compact subset of $(0,\frac12)$ \cite[Theorem~1.1]{ANRSY26}; every $K$, if $D$ is small depending on $K$
-\cite{Sta06,Sta09,WY11}. For all $D$ in an interval: \cite[Theorem~5.2]{FRSY26}. A 2026 manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} still calls the conjecture open for centrally symmetric bodies.
+\cite{Sta06,Sta09,WY11}; bodies with an axis of symmetry \cite[Theorem~1]{Sta26} (three days before our proof, which was found independently and by a different method). For all $D$ in an interval: \cite[Theorem~5.2]{FRSY26}. A 2026 manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} still calls the conjecture open for centrally symmetric bodies.
 
 \emph{Credit.} The first step is Dupin's theorem and the theorem of Meyer and Reisner \cite{MR91} (convexity was also proved by K.~Ball, see the remark there). The minimal position in the fifth step is Green's
 \cite{Gre53}, and the count of sign changes is the classical argument behind the Sturm--Hurwitz theorem. The main step and the connectedness argument are new as far as we can tell (searches: arXiv, the works citing
@@ -242,7 +248,8 @@ equation, there with $|\langle x,u\rangle|$ in place of $(\langle x,u\rangle-t(u
 \cite[Lemma~9.2, Theorem~10.1]{Che26}. There the kernel of the squared operator is positive, and $f/g$ is constant by the Krein--Rutman theorem. For small $\delta$ this
 positivity fails; the argument with the maximum of $f/g$ and the set $Z$ replaces it. For planar $K$ close to the disc, symmetric or not,
 and every fixed density the statement for $B_\delta(K)$ was announced by Shaw \cite{Sha26} (lecture; stated without proof in the report of the workshop). In the class of part (a),
-the unit balls of $\ell_r^2$ were treated in \cite{WY11} for every density. Apart from this, part (a), and part (b) for $\delta\ne\frac12\mathrm{vol}_n(K)$, are
+the unit balls of $\ell_r^2$ were treated in \cite{WY11} for every density, and the bodies of revolution ($q=1$) and, for $n=2$, all bodies in
+\cite[Theorem~1]{Sta26} (preprint of 18 December 2026; by an integral equation for the centroids of the caps and a maximum principle for a quotient; our proof, of 21 December 2026, is independent of it). Apart from this, part (a), and part (b) for $\delta\ne\frac12\mathrm{vol}_n(K)$, are
 new as far as we can tell. Alfonseca, Ryabogin, Stancu and Yaskin (Acta Math.\ Sci.\ Ser.\ B \textbf{45} (2025), 280--290) characterize balls and ellipsoids by homothety
 conditions of infinitesimal type; we have seen the abstract only.
 
@@ -424,6 +431,8 @@ surfaces}, Geom. Dedicata \textbf{37} (1991), 327--337, DOI 10.1007/BF00181409.
 DOI 10.1112/S0024609306018728.
 \bibitem[Sta09]{Sta09} A.~Stancu, \emph{Two volume product inequalities and their applications}, Canad. Math. Bull.
 \textbf{52} (2009), 464--472, DOI 10.4153/CMB-2009-049-0.
+\bibitem[Sta26]{Sta26} A.~Stancu, \emph{The homothety conjecture for centrally symmetric bodies of revolution}, arXiv:2612.31613v1
+(18~December 2026).
 \bibitem[SW94]{SW94} C.~Sch\"utt, E.~Werner, \emph{Homothetic floating bodies}, Geom. Dedicata \textbf{49} (1994), 335--348,
 DOI 10.1007/BF01264033.
 \bibitem[WY11]{WY11} E.~M.~Werner, D.~Ye, \emph{On the homothety conjecture}, Indiana Univ. Math. J. \textbf{60} (2011),

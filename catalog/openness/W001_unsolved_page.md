@@ -106,6 +106,7 @@
   - Crossref author "Patrakeev" + "equilateral triangle congruent" → 1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no invariant is known that excludes disconnected polygonal pieces, and computer searches (Damásdi's SAT solver) have found nothing for 7;
   suggested angle=exhaustive search for 7 pieces made of cells of a fine triangular grid, imposing the symmetry types allowed by a 7-fold count of corner angles.
+- 2026-12-22 (00:36 PT): the question stays STILL OPEN; partial result of this project (sheet N230, `targets/tiling-square-classes/AUDIT.md`; hostile audit and blind reconstruction VALID): for every $n$ all but finitely many $nj^2$ are in $S$, with convex pieces, because every straight polyiamond with an odd number $m$ of cells tiles all large triangles of side $N$ with $m\mid N^2$ (conjecture of M. Reid, 2007). Added to the literature: J. Heo, M. Laczkovich, "Reptile trapezoids", Beitr. Algebra Geom. 66 (2025), 871–889 ("it is not known, e.g. if there are infinitely many nonsimilar reptile trapezoids other than the parallelograms"; now answered: yes); T. Sirgedas, Math.SE 2215781 (2021), row lengths modulo 7 as states of a search. Beeson, arXiv:2607.19572, was withdrawn on 24 September 2026.
 
 ### W001-Q3: Almost periodicity at the centre from almost periodicity on the circle
 - Statement: If $f_k\in A(\mathbb D)$ ($k\in\mathbb Z$) and $(f_k(z))_k$ is Bohr almost periodic for every $z\in\mathbb T$, must $(f_k(0))_k$ be almost periodic? The natural version adds $\sup_k\|f_k\|_\infty<\infty$.
@@ -236,6 +237,7 @@
   - Also the P004-Q5 and P017 searches in `openness/E1_uncertainty.md`.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Nazarov's induction on the number of frequencies loses a constant factor per frequency, whatever the size of $E$;
   suggested angle=first prove $B(x)=O(\sqrt x)$ when $E$ is an end interval, then transfer the periodic bound $B(x)=Ax$ to the interval by local approximate periodization.
+- **Update 2026-12-22 (00:40 PT):** yes also for exceptional sets that are unions of at most m intervals, m fixed: sup_I|P| ≤ 30n²e^(6√η·n) sup_(I∖E)|P| with η = 3(4|E|)^(1/m) ≤ 1/4 (an elementary deduction from Theorem 1 of Halász 1983; second check in `targets/halasz-gap-inequality/audit_hostile_A.md`, Section 8). Halász's theorem, applied at every point, also covers any number of equally spaced intervals; so "many short intervals spread over I" is not an open case as such. Better exponent for one interval, in print since 1988: L. Lorch, D. Russell (Varna 1987), 3.3·n√a in place of 6·n√a. General E stays open. Status unchanged: PARTIALLY SOLVED.
 
 ### W001-Q7: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
 - Statement: For $0\le f(t)\le1$ and $0\le u_j(0)\le1$, do the solutions of $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$) satisfy $\sup_{j,t}u_j(t)\le C$ for an absolute constant $C$ (e.g. 100)?

@@ -1,0 +1,5 @@
+s=6.00 d=12 l=0 tau=0.50 quadrature=6.077356e+03 closed form=6.964444e-01 ratio=8726.261844
+s=6.00 d=12 l=1 tau=1.50 quadrature=8.449086e+00 closed form=7.569573e+00 ratio=1.116191
+s=4.50 d=9 l=2 tau=0.80 quadrature=3.379871e+00 closed form=3.569457e+00 ratio=0.946887
+s=7.30 d=16 l=0 tau=1.20 quadrature=-1.826899e+03 closed form=-6.486110e-01 ratio=2816.632466
+s=5.00 d=11 l=3 tau=2.00 quadrature=9.125833e-01 closed form=9.287055e-01 ratio=0.982640

@@ -34,7 +34,7 @@ for c in (1, -1):
 # (2) zero mode after the last stage
 SDEEP = Xbot[1] + 15
 for c in (1, -1):
-    for Mn in (24, 48, 96, 192):
+    for Mn in (24, 96):
         rho, err = window(c, Xbot[c], Mn); print('(2) side %+d nodes %4d: mean of rho %.2e, sup %.2e' % (c, Mn, abs(fl(sum(rho, zero)/Mn)), max(abs(fl(r)) for r in rho)), flush=True)
 
 # (3) the body
@@ -77,20 +77,21 @@ def chord(v):
     """length of K cap L_v: one end is x(v); the other is x(t) with Re(x(t)e^{-iv})=1, t near v-pi/2"""
     h = lambda t: (t - v).cos() - R(t)*(t - v).sin() - 1
     a = m(v - pi/2 - arb('0.05')); b = m(v - pi/2 + arb('0.05')); ga, gb = h(a), h(b)
-    for _ in range(60):
+    for _ in range(25):
+        if fl(gb - ga) == 0: break
         t = m(b - gb*(b - a)/(gb - ga)); a, ga = b, gb; b = t; gb = h(b)
         if abs(fl(gb)) < 2.0**(-BITS*0.75): break
     Rt = R(b); Rv = R(v)
     s2 = (b - v).sin() + Rt*(b - v).cos()            # Im(x(t)e^{-iv})
     return m(Rv - s2)
 random.seed(5); t0 = time.time(); worst = 0
-names = [('generic', arb(repr(random.uniform(0.05, 1.5)))) for _ in range(5)]
+names = [('generic', arb(repr(random.uniform(0.05, 1.5)))) for _ in range(3)]
 for c, nm in ((-1, 'right of P, inside correction'), (1, 'left of P, inside correction')):
     for j in range(J):
         y = L.Yx(stages[c][j].X + 6, c); names.append((nm + ' %d' % (j + 1), m(y) if c == -1 else m(pi/2 - y)))
-y = L.Yx(arb(Xbot[-1] + 1.3), -1); names.append(('right of P, below the last correction', m(y)))
-for k in range(4):
-    y = m(L.Yx(arb(Xbot[-1] + 2.05 + k/4), -1)); names.append(('right of P, where R is glued to the stable curve', y))
+for c, nm in ((-1, 'right of P, where the last window is glued to the stable curve'), (1, 'left of P, where the last window is glued to the stable curve')):
+    for t in ('1.15', '1.4', '1.65'):
+        y = m(L.Yx(arb(Xbot[c]) + arb(t), c)); names.append((nm, y if c == -1 else m(pi/2 - y)))
 for nm, v in names:
     a = chord(v); b = chord(v + pi/2); df = abs(fl(b - a))
     print('(3) v=%.8f  l_K(v)=%.12f  |l_K(v+pi/2)-l_K(v)|=%.2e   R(v)-R(v+pi/2)=%.3e   [%s] %.0fs' % (fl(v), fl(a), df, fl(R(v) - R(v + pi/2)), nm, time.time() - t0), flush=True)

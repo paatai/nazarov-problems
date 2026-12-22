@@ -1,3 +1,14 @@
+Curated by Paata Ivanisvili
+
+## Version 3.1 (00:51 PT, 22 December 2026): the question has been answered in a companion paper
+
+The question of Nazarov, Oberlin and Thiele (N187) has a positive answer for all finite multisets of frequencies if a general perturbed inner product is admitted; for frequencies in boundedly many intervals of total length O(N), in particular for the localized case and for two polynomial clusters of any sizes at any distance, the inner product of L²(3I) itself works (`paper/bounded-onb-all-frequencies`, Theorems 1 and 4, Corollary 5; target `targets/flat-orthonormal-bases`). This paper now says so in the abstract, in Section 1.2 (new comment (d)), Section 1.3, Section 1.4 and Section 8 (new title "Two large clusters"); all sentences that called these cases open, and the passages on a "missing lemma", are removed or rewritten. What stays open: Problem 1 (a weight) for general sets, and explicit bases where only existence is known.
+
+No theorem, lemma, proof, constant, table entry or script changed; the explicit weights, bases and constants of Theorems A–H are not contained in the companion paper. The acknowledgment is the sentence prescribed for new versions; the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 3.1".
+29 pages. `main.tex` md5 `2749e3437128f8776eb0e3e5b551539a`, `main.pdf` md5 `7c6cd540e6834179322d705d4739d9b1`; clean log (no overfull boxes).
+The companion paper is a draft that waits for its two paper audits. **If the numbers of its Theorems 1, 3, 4 or Corollary 5 change, the citations here must be changed.**
+Version 3, the audited text: `main.tex` md5 `65bc3400fdda55a6ec4150aed4f8e71e`, `main.pdf` md5 `ae906f60d5a5ea67629b70db9efb15ad`; its record follows. Statements in this record on what is open describe the state of 9 December 2026.
+
 # Status — paper/bounded-onb-exponentials
 
 ## Version 3: FINAL (2026-12-09 12:09 PT; both version-3 paper audits passed with fixes and both confirmed version 3, revision 1 with PASS: `AUDIT_paper_1_v3.md` and `AUDIT_paper_2_v3.md`, sections "Confirmation round (version 3, revision 1)"; `main.tex` md5 `65bc3400fdda55a6ec4150aed4f8e71e`, `main.pdf` md5 `ae906f60d5a5ea67629b70db9efb15ad`, 29 pp.)

@@ -2,18 +2,19 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — target `leja-smooth-curves` (problem N162), level 1
 
-Version 2, 22 December 2026 (Pacific time). First version saved at 00:12 PT.
+Version 3, 22 December 2026 (Pacific time). First version saved at 00:12 PT. §§1–6 were on disk at 00:28 PT (md5 70322a2d686cf4584dd0c143b0875265), before any literature search. §7 and the literature section were added after it: the source paper then turned out to contain the Key Lemma used in §7.
 
 ## 0. Result
 
 | Claim (Theorem 1) | Verdict | What is proved here |
 |---|---|---|
 | The points x_j are pairwise distinct | **VALID** | §1 |
-| Item 1, ‖w_n‖_K ≤ C n^C cap(K)^n | **NOT RECONSTRUCTED** | weaker, for all n: ‖w_n‖_K ≤ e^{C√n log n} cap(K)^n (Theorem W, §2). Polynomial for all n < N outside a set of size ≤ ηN (§3) |
-| Item 2, \|w_n′(x_k)\| ≥ C⁻¹n^{−C} cap(K)^n | **NOT RECONSTRUCTED** | weaker, for all n and k: \|w_n′(x_k)\| ≥ e^{−C√n log n} cap(K)^n (Theorem W). Polynomial for most pairs (n,k) (§3) |
-| Item 3, Λ_n ≤ C n^C | **NOT RECONSTRUCTED** | weaker, for all n: Λ_n ≤ e^{C√n log n} (Theorem W); equivalent to items 1 and 2 together (§4) |
+| **Theorem 1 when Γ lies on a line or on a circle** (discs, annuli, finite unions of intervals, arcs of one circle, …) | **VALID** | §7, from the Key Lemma of the source paper and a Möbius map |
+| Item 1, ‖w_n‖_K ≤ C n^C cap(K)^n, for general sets with (S) | **NOT RECONSTRUCTED** | weaker, for all n: ‖w_n‖_K ≤ e^{C√n log n} cap(K)^n (Theorem W, §2). Polynomial for all n < N outside a set of size ≤ ηN (§3) |
+| Item 2, \|w_n′(x_k)\| ≥ C⁻¹n^{−C} cap(K)^n, general (S) | **NOT RECONSTRUCTED** | weaker, for all n and k: \|w_n′(x_k)\| ≥ e^{−C√n log n} cap(K)^n (Theorem W). Polynomial for most pairs (n,k) (§3) |
+| Item 3, Λ_n ≤ C n^C, general (S) | **NOT RECONSTRUCTED** | weaker, for all n: Λ_n ≤ e^{C√n log n} (Theorem W); equivalent to items 1 and 2 together (§4) |
 
-Nothing I found contradicts Theorem 1. The numerical experiments (§6), including adversarial choices for τ < 1, show growth like a small power of n. The missing step is a decoupling between neighbouring arcs of the set. In a dyadic model of the problem, where neighbouring arcs do not interact, the polynomial bound has a short proof (§5). That proof shows precisely which lemma is missing for Theorem 1.
+Nothing I found contradicts Theorem 1. The numerical experiments (§6), including adversarial choices for τ < 1, show growth like a small power of n. For general smooth curves and arcs the missing step is a decoupling between different parts of the set. In a dyadic model of the problem, where neighbouring parts do not interact, the polynomial bound has a short proof (§5). It shows precisely which lemma is missing. When Γ lies on a line or on a circle, a Möbius map replaces the decoupling, and the Key Lemma of the source paper gives the theorem (§7).
 
 **Theorem W.** *Let K ⊂ ℂ be compact, and suppose that every connected component of its polynomial hull K̂ has diameter at least d_0 > 0. (Every set satisfying (S) has this property.) Let 0 < τ ≤ 1, and let (x_j) be a τ-Leja sequence of K; no condition on the position of the x_j is needed. Then there is C = C(K,τ) such that for all n ≥ 2 and 0 ≤ k ≤ n−1*
  ‖w_n‖_K ≤ e^{C√n log n} cap(K)^n, |w_n′(x_k)| ≥ e^{−C√n log n} cap(K)^n, Λ_n ≤ e^{C√n log n}.
@@ -125,6 +126,29 @@ I could neither prove nor disprove it. A second attack uses the exact formula fo
 
 ---
 
-## 7. Literature
+## 7. Theorem 1 when Γ lies on a line or on a circle
 
-[after the proofs above were written down]
+**Theorem C.** *Theorem 1 is true for every set K with (S) whose outer boundary Γ is contained in a line or in a circle.*
+
+**Key Lemma (Andrievskii–Nazarov, arXiv:2111.04607, Lemma 2).** *Let x_0,…,x_q ∈ ℝ, q ≥ 1, |x_0−x_j| ≤ D for 1 ≤ j ≤ q and |x_0−x_j| ≥ Δ for 1 ≤ j ≤ q−1, with D ≥ Δ > 0. Put*
+ I_τ(x_0,…,x_q) = min τ^{−m} Π_{l=0}^{m−1}Π_{n_l≤j<n_{l+1}}|x_{n_{l+1}}−x_j| / Π_{j=1}^q|x_0−x_j|,
+*the minimum over all 0 = n_0 < n_1 < … < n_m = q. Then I_τ(x_0,…,x_q) ≤ (2/τ²)(D/Δ)^{9/8+2λ⁻¹log(1/τ)}, where λ = 0.2456… is an absolute constant.*
+
+*A line.* Then K̂ has no interior, so K = K̂ = Γ, a finite union of disjoint segments; by an affine map K ⊂ ℝ. Theorem 2 of the source paper (a consequence of the Key Lemma) says Λ_n ≤ (2/τ²)n[diam(K)e^{nG(δ)}/(τδ)]^{9/8+2λ⁻¹log(1/τ)} for every δ > 0. With δ = n^{−2} and Lemma 1, nG(δ) ≤ C, so Λ_n ≤ Cn^C. This is item 3; items 1 and 2 follow by §4.
+
+*A circle.* By an affine map the circle is 𝕋. Either Γ = 𝕋 and K̂ is the closed unit disc, or Γ ≠ 𝕋, ℂ∖Γ is connected and K = K̂ = Γ is a finite union of disjoint arcs. Let 1 ≤ k < n and x ∈ Γ∖{x_0,…,x_{n−1}}, and put x_n := x. By the choice rule at the times n_1,…,n_{m−1} and k (these are ≥ 1), as in §3 of the source paper, for all k = n_0 < … < n_m = n
+ |L_{k,n}(x)| ≤ τ^{−m} (|X_k−x_k|/|x−x_k|) Π_{j=k+1}^{n−1}|X_j−x_j|/|x_k−x_j|, X_j := x_{n_{l+1}} for n_l ≤ j < n_{l+1}. (3)
+All points here are on 𝕋, since k ≥ 1. By Lemma 2 the points x_k,…,x_{n−1} have mutual distances ≥ 2c_1n^{−2}. So the arc {w ∈ 𝕋 : |w+x_k| ≤ 1/n} contains a point p with |p−x_j| ≥ cn^{−2} for k ≤ j ≤ n, because the excluded points cover an arc length ≤ Cn·cn^{−2} < 1/n for small c. Then |x_k−p|² = 4−|x_k+p|² ≥ 4−n^{−2}, so |x_k−p| ≥ 2−n^{−2}.
+Let T(w) = κ(w−x_k)/(w−p), |κ| = 1. Since (w−x_k)/(w−p) − (v−x_k)/(v−p) = (x_k−p)(w−v)/((w−p)(v−p)), T maps 𝕋 to a line through T(x_k) = 0, and for a suitable κ this line is ℝ. Put y_j = T(x_j). Then |x_j−x_k| = |y_j||x_j−p| and |X−x_j| = |Y−y_j||X−p||x_j−p|/|x_k−p| for Y = T(X), so
+ |X−x_j|/|x_j−x_k| = (|Y−y_j|/|y_j|)·|X−p|/|x_k−p| ≤ (1+n^{−2})|Y−y_j|/|y_j|, (4)
+because |X−p| ≤ 2. In the same way |X_k−x_k|/|x−x_k| = (|Y_k|/|y_n|)|X_k−p|/|x−p| ≤ Cn²|Y_k|/|y_n|. Hence the right side of (3) is at most Cn²(1+n^{−2})^n times the same expression for the real numbers 0, y_{k+1},…,y_n, and minimising over n_1,…,n_{m−1}
+ |L_{k,n}(x)| ≤ Cn² I_τ(0,y_{k+1},…,y_n).
+Here c_1n^{−2} ≤ |x_j−x_k|/2 ≤ |y_j| for k < j < n and |y_j| ≤ 2/|x_j−p| ≤ Cn² for k < j ≤ n. The Key Lemma gives |L_{k,n}(x)| ≤ Cn^C for 1 ≤ k < n and x ∈ Γ (for x = x_j the value is 0 or 1). For k = 0 use Σ_{k<n}L_{k,n} = 1: |L_{0,n}| ≤ 1+Σ_{1≤k<n}|L_{k,n}| ≤ Cn^C on Γ, also if x_0 is an interior point of the disc. Finally Σ_k|L_{k,n}| is subharmonic, so its maximum over K ⊂ K̂ is its maximum over Γ. This is item 3. Items 1 and 2 follow by §4; for Γ = 𝕋 the polynomials T_n(z) = z^n satisfy ‖T_n‖_K = 1 = cap(K)^n. ∎
+
+**Why this does not extend directly to other curves.** (4) is the point: on a line or a circle a suitable Möbius map makes *every* ratio |X−x_j|/|x_j−x_k| essentially at most the corresponding ratio of real numbers. On a general smooth Jordan curve Γ, with the exterior conformal map Φ, |z−ζ| = cap(K)|Φ(z)−Φ(ζ)|e^{h(z,ζ)} with h ∈ C^∞(Γ×Γ), symmetric and ∫h(z,ζ)dμ(ζ) = 0. So (3) acquires the factor exp Σ_j[h(X_j,x_j)−h(x_k,x_j)]. It is under control if the points of every index block are equidistributed up to O(log n) with respect to smooth test functions. This is again a decoupling statement between far parts of Γ, of the kind of the Missing Lemma in §5.
+
+---
+
+## 8. Literature
+
+(filled in below)

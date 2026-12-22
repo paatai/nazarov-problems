@@ -161,6 +161,7 @@
   - Text of 1710.10066 grepped.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no method handles a fixed linear pair in the region between dim > 1 and thickness ≥ 1;
   suggested angle=for (b), compute covering numbers of C_{1/4} + λC_{1/3} at scales 12^{−k} for λ near the NPS singular set, looking for digit-collision structure.
+- 2026-12-22 (00:40 PT): sheet N190 revised (`targets/cantor-sums-2/AUDIT.md`). Literature status unchanged: PARTIALLY SOLVED. Own results: part (b) partial (null sums for a dense G_δ set of λ for infinitely many pairs of Pisot numbers that are not both integers, `targets/cantor-sums-pisot/AUDIT.md`); part (a) only an explicit example, known in kind from Pourbarat (Commun. Contemp. Math. 17 (2015)): a = 0.2826, b = 0.3755, all C_a + λC_b contain intervals. Added to the literature: Mendes–Oliveira, Nonlinearity 7 (1994), Theorem D; Pourbarat, Discrete Contin. Dyn. Syst. 38 (2018), Theorem 2, and Ergodic Theory Dynam. Systems 43 (2023), Example 2. Open: (a) for a, b ∈ E with (1/a − 2)(1/b − 2) > 1, for example (1/4, 1/3); (b) for the Pisot pairs covered by neither criterion on the sheet, for example (1 + √2, q), q = 5, 6, 7.
 
 ### P058-Q4: Packing measure of C_a + C_b in the subcritical case
 - Statement: For 0 < a, b < 1/2 with s = d_a + d_b ≤ 1 and log b/log a ∉ ℚ, is the s-dimensional packing measure P^s(C_a + C_b) positive?

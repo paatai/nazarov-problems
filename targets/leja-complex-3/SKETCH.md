@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sketch: the full problem N162 (polynomial Lebesgue constants for tau-Leja points on all uniformly perfect K in C)
 
-Written 22 December 2026, from 00:55 PT. Main problem: **N162, part (ii)** (polynomial growth for every K satisfying (H): cap K > 0 and g_K(z) <= A dist(z,K)^b).
+Written 22 December 2026, about 00:25 PT. Main problem: **N162, part (ii)** (polynomial growth for every K satisfying (H): cap K > 0 and g_K(z) <= A dist(z,K)^b).
 Notation: c = cap K, mu = equilibrium measure, w_n = prod_{j<n}(z-x_j), M_n = log(||w_n||_K / c^n) >= 0, sigma_n = sum_{j<n} delta_{x_j} - n mu, and
 U^{sigma_n}(z) = log|w_n(z)| - n log c - n g_K(z). A_{n,k} = log(||w_n||_K/|w_n'(x_k)|).
 Known inputs: Theorem C of `targets/leja-complex-2` (M_n <= C log^2 n for every K with (H); audited), separation |x_i-x_j| >= Delta_n = c' n^{-1/b}.

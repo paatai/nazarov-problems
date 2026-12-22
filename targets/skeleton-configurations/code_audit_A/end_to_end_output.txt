@@ -1,0 +1,43 @@
+Curated by Paata Ivanisvili
+
+N = 40000
+edge lengths [2.8   5.255 5.255 3.442 2.014 2.014]  heights of the saddles in u_0 [-0.238 -0.385 -0.385 -0.276 -0.191 -0.191]
+u_0 solved, 77600 unknowns, 9 s; Laplacian of u_0 between -28.18 and 25.60 (largest modulus at -0.51-1.16i)
+hypothesis of Section 4: min(2 + eps*Laplacian u_0) = 0.73 > 0;  on A: max|2 + Laplacian u_1| = 0.65
+grid nodes with negative mass: 3, all in A at its edge, total mass -3.5e-07 (dropped)
+width of A: max distance to the graph 0.0360, zero-free core contains all points at distance < 0.0184
+components of the complement of A: 6  total mass 6.2496 (R1^2 = 6.2500)
+zeros: 249981 (N = 39999.7), per component [146828, 43902, 3833, 3834, 41577, 10007], lost rounding mass 98.12/N
+smallest distance of a zero to the graph 0.0186 = 3.7 / sqrt(N)   (27 s)
+vertex 0, degree 3: maximum at distance 0.0004, eigenvalues -0.973, -1.027, residual 5e-16
+vertex 1, degree 3: maximum at distance 0.0003, eigenvalues -0.962, -1.038, residual 1e-15
+vertex 2, degree 2: maximum at distance 0.0020, eigenvalues -0.121, -1.879, residual 3e-16
+vertex 3, degree 4: maximum at distance 0.0007, eigenvalues -0.991, -1.009, residual 1e-16
+edge 0 (0-1): saddle at distance 0.0019, eigenvalues 0.050, -2.050; ascending branches end at [1, 0]; max distance to the graph 0.0012; as required
+edge 1 (0-1): saddle at distance 0.0052, eigenvalues 0.053, -2.053; ascending branches end at [1, 0]; max distance to the graph 0.0014; as required
+edge 2 (0-1): saddle at distance 0.0084, eigenvalues 0.045, -2.045; ascending branches end at [1, 0]; max distance to the graph 0.0017; as required
+edge 3 (2-2): saddle at distance 0.0016, eigenvalues 0.073, -2.073; ascending branches end at [2, 2]; max distance to the graph 0.0017; as required
+edge 4 (3-3): saddle at distance 0.0386, eigenvalues 0.044, -2.044; ascending branches end at [3, 3]; max distance to the graph 0.0017; as required
+edge 5 (3-3): saddle at distance 0.0267, eigenvalues 0.048, -2.048; ascending branches end at [3, 3]; max distance to the graph 0.0018; as required
+RESULT: the graph is realised as claimed  (50 s)
+
+N = 20000
+edge lengths [2.8   5.255 5.255 3.442 2.014 2.014]  heights of the saddles in u_0 [-0.238 -0.385 -0.385 -0.276 -0.191 -0.191]
+u_0 solved, 77600 unknowns, 6 s; Laplacian of u_0 between -28.18 and 25.60 (largest modulus at -0.51-1.16i)
+hypothesis of Section 4: min(2 + eps*Laplacian u_0) = 0.73 > 0;  on A: max|2 + Laplacian u_1| = 0.65
+grid nodes with negative mass: 3, all in A at its edge, total mass -3.5e-07 (dropped)
+width of A: max distance to the graph 0.0360, zero-free core contains all points at distance < 0.0184
+components of the complement of A: 6  total mass 6.2496 (R1^2 = 6.2500)
+zeros: 124975 (N = 19997.4), per component [73401, 21953, 1917, 1917, 20786, 5001], lost rounding mass 98.96/N
+smallest distance of a zero to the graph 0.0189 = 2.7 / sqrt(N)   (20 s)
+vertex 0, degree 3: maximum at distance 0.0005, eigenvalues -0.910, -1.090, residual 3e-16
+vertex 1, degree 3: maximum at distance 0.0006, eigenvalues -0.922, -1.078, residual 5e-16
+vertex 2, degree 2: maximum at distance 0.0034, eigenvalues -0.119, -1.881, residual 4e-16
+vertex 3, degree 4: maximum at distance 0.0001, eigenvalues -0.984, -1.016, residual 3e-17
+edge 0 (0-1): saddle at distance 0.0022, eigenvalues 0.041, -2.041; ascending branches end at [1, 0]; max distance to the graph 0.0034; as required
+edge 1 (0-1): saddle at distance 0.0028, eigenvalues 0.051, -2.051; ascending branches end at [1, 0]; max distance to the graph 0.0032; as required
+edge 2 (0-1): saddle at distance 0.0023, eigenvalues 0.062, -2.062; ascending branches end at [1, 0]; max distance to the graph 0.0029; as required
+edge 3 (2-2): saddle at distance 0.0038, eigenvalues 0.071, -2.071; ascending branches end at [2, 2]; max distance to the graph 0.0033; as required
+edge 4 (3-3): saddle at distance 0.0032, eigenvalues 0.002, -2.002; ascending branches end at [3, 3]; max distance to the graph 0.0032; as required
+edge 5 (3-3): saddle at distance 0.0401, eigenvalues 0.035, -2.035; ascending branches end at [3, 3]; max distance to the graph 0.0030; as required
+RESULT: the graph is realised as claimed  (32 s)

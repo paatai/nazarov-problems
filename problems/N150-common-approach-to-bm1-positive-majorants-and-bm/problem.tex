@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} J.~Mashreghi, F.~L.~Nazarov, V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; English transl.\ St.\ Petersburg Math.\ J.\ \textbf{17} (2006), no.~5, 699--744; DOI 10.1090/S1061-0022-06-00926-5 (no arXiv version) \cite{MNH}. Location: \S3.3 ``On the second theorem of Beurling and Malliavin'', last paragraph, p.~729 of the English translation.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes. One explicit formula treats both classes of majorants and their products $e^{-\Omega}\chi_{\R\setminus\Lambda}$: if $\Omega\ge0$ is Lipschitz with finite logarithmic integral and $\sigma$ is larger than the exterior Beurling--Malliavin density $D^*(\Lambda)$, there is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$ and satisfies $|f|\le e^{-\Omega}$. For $\Lambda=\varnothing$ this is Theorem BM1, for $\Omega=0$ the hard half of Theorem BM2; the proof uses neither BM1 nor the multiplier theorem. In addition there is a criterion, directly in terms of $\Omega$, for the full admissibility of smoothed positive majorants --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -40,7 +40,7 @@ In essence, in the second part of the proof of Theorem BM2, we again encounter a
 
 \emph{Theorem BM1} \cite{BM1}, \cite[\S0.2]{MNH}. If $\omega$ is continuous, $0<\omega\le1$, $L(\omega)>-\infty$, and $\log\omega$ is Lipschitz, then for every $\sigma>0$ there is a nonzero $f\in L^2(\R)$ with $\operatorname{spec}f$ in a segment of length $\sigma$ and $|f|\le\omega$ on $\R$. (BM1 is equivalent to the Beurling--Malliavin multiplier theorem.)
 
-\emph{Theorem BM2} \cite{BM2}. For a discrete $\Lambda\subset\R$ let $R(\Lambda)=\sup\{r>0:(e^{2\pi i\lambda x})_{\lambda\in\Lambda}\text{ is dense in }L^2(-r,r)\}$. Then $R(\Lambda)=\mathrm{BM}(\Lambda)$, the Beurling--Malliavin density of $\Lambda$. The hard half: for $r>\mathrm{BM}(\Lambda)$ one must produce a nonzero entire function $\psi$ of exponential type $2\pi r$, square integrable on $\R$ (the Fourier transform of a function in $L^2(-r,r)$), with $\psi|_\Lambda=0$; this is the admissibility of $\omega=\chi_{\R\setminus\Lambda}$ in the sense of the quote. In all known proofs one first finds a Cartwright-class function of type $<2\pi r$ vanishing on $\Lambda$ and then applies the multiplier theorem.
+\emph{Theorem BM2} \cite{BM2}. For a discrete $\Lambda\subset\R$ let $R(\Lambda)=\sup\{r>0:(e^{2\pi i\lambda x})_{\lambda\in\Lambda}\text{ is dense in }L^2(-r,r)\}$. Then $R(\Lambda)=\mathrm{BM}(\Lambda)$, the Beurling--Malliavin density of $\Lambda$. The hard half: for $r>\mathrm{BM}(\Lambda)$ one must produce a nonzero entire function $\psi$ of exponential type $2\pi r$, square integrable on $\R$ (the Fourier transform of a function in $L^2(-r,r)$), with $\psi|_\Lambda=0$; this is the admissibility of $\omega=\chi_{\R\setminus\Lambda}$ in the sense of the quote. In all proofs in the literature that we found one first finds a Cartwright-class function of type $<2\pi r$ vanishing on $\Lambda$ and then applies the multiplier theorem.
 
 \begin{problem*}
 Find a single method for the admissibility problem that treats both classes of majorants: positive majorants $\omega$ as in Theorem BM1, and majorants $\omega=\chi_{\R\setminus\Lambda}$ with $\Lambda\subset\R$ discrete, where admissibility for every $r>\mathrm{BM}(\Lambda)$ is the hard half of BM2. In particular, find a proof of the hard half of BM2 that does not pass through BM1 or the multiplier theorem (for instance by extending the real-variable, Hilbert-transform method of \cite{MNH}).
@@ -48,20 +48,122 @@ Find a single method for the admissibility problem that treats both classes of m
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Proofs of BM1.} At least seven proofs are known: the original one \cite{BM1}, the expositions and proofs of Koosis \cite{Koo} and Havin--J\"oricke \cite{HJ}, proofs via the ``fundamental lemma'' (Kargaev, Sj\"ogren, Nazarov), and the real-variable proof of \cite{MNH}, which uses only the Hilbert transform. None of them applies to majorants that vanish.
-\item \emph{BM2.} Makarov and Poltoratski \cite{MP} reformulated BM2 in terms of Toeplitz kernels and meromorphic inner functions; in their approach too BM1 is ``(so far) a necessary step in the proof of BM2''. Every proof of BM2 that we found uses BM1 or the multiplier theorem. This includes the later proofs of Krasichkov-Ternovski\u\i{} \cite[Introduction, \S3.5]{KT} (``the remaining analytic part of the proof bears an elementary character, except for the multiplier theorem'') and Khabibullin \cite[Introduction, \S2]{Kh} (``a new nonconstructive (except for the multiplier theorem) proof'').
+\item \emph{Proofs of BM1.} At least seven proofs are known: the original one \cite{BM1}, the expositions and proofs of Koosis \cite{Koo} and Havin--J\"oricke \cite{HJ}, proofs via the ``fundamental lemma'' (Kargaev, Sj\"ogren, Nazarov), and the real-variable proof of \cite{MNH}, which uses only the Hilbert transform. None of them applies to majorants that vanish. For Lipschitz weights Koosis \cite{Koo94b} later constructed a superharmonic majorant with the Green function of a strip whose width varies from place to place.
+\item \emph{BM2.} The first step of the proofs in the literature, sometimes called the little multiplier theorem, gives for $r>\mathrm{BM}(\Lambda)$ a function of the Cartwright class, of type less than $2\pi r$, that vanishes on $\Lambda$ (Kahane \cite[\S5]{Kah}, Makarov and Poltoratski \cite[\S4]{MP}, \cite[p.~99]{Po15}). The multiplier theorem then makes it bounded. In the approach of \cite{MP} by Toeplitz kernels and meromorphic inner functions, too, BM1 is ``(so far) a necessary step in the proof of BM2''. The same holds for the later proofs of Krasichkov-Ternovski\u\i{} \cite[Introduction, \S3.5]{KT} (``the remaining analytic part of the proof bears an elementary character, except for the multiplier theorem'') and Khabibullin \cite[Introduction, \S2]{Kh} (``a new nonconstructive (except for the multiplier theorem) proof'').
+\item \emph{The question of a direct proof is older.} Redheffer \cite{Red} called the multiplier theorem ``indispensable for final determination of the completeness interval''. After his Theorem~78, which is equivalent to BM2, he wrote that an elementary proof of it ``would solve the completeness problem with no advanced analysis at all. This makes it appear doubtful that an elementary proof of Theorem~78 will be found.'' According to Khabibullin's monograph \cite[pp.~40--41]{Kh11} all proofs of BM2 known in 2011 use the multiplier theorem, which can in turn be derived from BM2, and Redheffer had posed the problem of an elementary direct proof.
+\item \emph{Dual criteria.} Khabibullin \cite{Kh1104} and Khabibullin, Talipova and F.~Khabibullin \cite{KTK} describe by duality, with a supremum over a class of test functions, the zero sets of the functions of exponential type at most $\sigma$ that are bounded on $\R$; \cite{KK} has such a criterion for a majorant and zeros together. So an abstract common criterion is known. The authors of \cite[\S6]{KTK} announce that BM2 follows from theirs, by a proof ``neither shorter nor simpler'' than an earlier one; the proof is not given, and it is not said whether it needs the multiplier theorem.
 \item \emph{A common criterion on the lattice $\Z$.} If the majorant is prescribed only at the integers, one criterion covers both classes of majorants. It follows from Poltoratski's solution of the type problem \cite[Theorem~4]{Po13}. For $\omega:\Z\to[0,1]$ let $D(\omega)$ be the supremum of the interior Beurling--Malliavin densities $D_*(\Lambda')$ over all $\Lambda'\subset\{\omega>0\}$ with $\sum_{n\in\Lambda'}\frac{\log\omega(n)}{1+n^2}>-\infty$. For $0<\sigma<2\pi$ the following are equivalent: (i) for every $\varepsilon>0$ there is a nonzero $f\in L^2(\R)$ with $\operatorname{spec}f$ in an interval of length $\sigma+\varepsilon$ and $|f(n)|\le\omega(n)$ for all $n\in\Z$; (ii) $D(\omega)\ge1-\frac{\sigma}{2\pi}$.
 
 Derivation: by the theorem, applied with $p=\infty$ to $\mu=\sum_n\frac{\omega(n)}{1+n^2}\delta_n$, the number $2\pi D(\omega)$ is the supremum of all $a$ for which some $\varphi\in L^\infty(\mu)$, $\varphi\ne0$, satisfies $F(\lambda)=\sum_n\varphi(n)\frac{\omega(n)}{1+n^2}e^{i\lambda n}=0$ on $[0,a]$. Given $\varphi$ with $|\varphi|\le1$, the function $f(x)=\frac1{2\pi}\int_a^{2\pi}F(\lambda)e^{-i\lambda x}\,d\lambda$ has $f(n)=\varphi(n)\frac{\omega(n)}{1+n^2}$ and spectrum in an interval of length $2\pi-a$. Conversely, multiply $f$ from (i) by a Fej\'er kernel of small spectral width and use Poisson summation.
 
 If $\omega>0$ and $\sum_n\frac{\log\omega(n)}{1+n^2}>-\infty$, then $D(\omega)=1$, and (i) holds for every $\sigma>0$: a discrete form of BM1 that needs no regularity of $\omega$. If $\omega$ is the indicator function of $\Z\setminus\Lambda$, then $D(\omega)=1-D^*(\Lambda)$ with the exterior density $D^*$, and the equivalence is BM2 for sets $\Lambda$ of integers. So a common \emph{statement} exists on $\Z$. It does not give the common \emph{method} asked for, because the proof in \cite{Po13} uses versions of the Beurling--Malliavin theorems (\S5.5 and \S6 there). A passage from $\Z$ to $\R$ on the side of BM1 is due to Koosis \cite{Koo94}, who deduced the multiplier theorem from his estimate for logarithmic sums over the integers.
-\item \emph{Related work that does not address the question.} Vasilyev's generalization of the BM majorant theorem \cite{Va24} and his several-dimensional version \cite{Va25}; Bergman's results on inner approximations of doubling weights and on several variables \cite{Be1,Be2}; Wei's characterization of radial BM multipliers \cite{Wei}. These concern positive majorants only.
-\item \emph{Why UNCLEAR.} The question is programmatic (``it would be interesting to find an approach''), so it has no sharp solved/unsolved criterion. On the lattice a common criterion is known (see above), but we found no common method, and no proof of the hard half of BM2 that avoids both BM1 and the multiplier theorem.
+\item \emph{Related work that does not address the question.} Vasilyev's generalization of the BM majorant theorem \cite{Va24} and his several-dimensional version \cite{Va25}; Bergman's results on inner approximations of doubling weights and on several variables \cite{Be1,Be2}; Wei's characterization of radial BM multipliers \cite{Wei}. These concern positive majorants, except that \cite[Theorem~2]{Be1} also constructs functions with prescribed zeros directly; it assumes that $\Lambda$ is separated and uses the uniform upper density in place of the Beurling--Malliavin density.
+\item \emph{Full admissibility of positive majorants.} For even weights $W=1/\omega$ with a local regularity condition Koosis \cite[\S3]{Koo83} proved a necessary and sufficient condition: for a suitable smooth majorant of $\log W$ with finite logarithmic integral, the derivative of the Hilbert transform is bounded above outside a family of intervals that is short in the sense defined below, and its excess has a small mean on each of these intervals. He asked for a condition ``qui se rapporterait directement au comportement de $W$''. In \cite[\S3.4]{MNH} a description of full admissibility by the ``level behavior'' of $\omega$ is said to seem hardly possible.
+\item \emph{Why UNCLEAR.} The question is programmatic (``it would be interesting to find an approach''), so it has no sharp solved/unsolved criterion. In the literature we found no common method, and no proof of the hard half of BM2 that avoids both BM1 and the multiplier theorem. The next section gives both.
 \item \emph{Most recent confirmation of openness.} Poltoratski's 2026 survey \cite{Po26}: ``The non-triviality half of the theory passes through a generalization of the famous Beurling--Malliavin multiplier theorem.'' Limani's 2026 lecture notes \cite{Li26} also say that the proof of BM2 hinges on the BM multiplier theorem.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- solved: yes.
+
+\emph{Notation.} $dP(x)=\frac{dx}{\pi(1+x^2)}$, $P_\varepsilon(s)=\frac{\varepsilon}{\pi(s^2+\varepsilon^2)}$, and $hu(x)=\frac1\pi\,\mathrm{p.v.}\!\int_\R u(t)\bigl(\frac1{x-t}+\frac t{1+t^2}\bigr)dt$ is the Hilbert transform of \cite{MNH}. $\Lambda\subset\R$ is locally finite, points may be repeated, and ``$f$ vanishes on $\Lambda$'' is meant with multiplicities. A family of pairwise disjoint bounded intervals $I$ is \emph{short} if $\sum_I|I|^2/(1+\operatorname{dist}(0,I)^2)<\infty$, otherwise \emph{long}. $D^*(\Lambda)$ is the supremum of all $d\ge0$ for which there is a long family with $\#(\Lambda\cap I)\ge d|I|$ for all its members. This is the exterior Beurling--Malliavin density with $D^*(\Z)=1$. In Theorem BM2 above $\mathrm{BM}(\Lambda)=\frac12D^*(\Lambda)$, and the interval $(-r,r)$ corresponds to spectra in intervals of length $\sigma=2r$.
+
+\begin{quote}
+\textbf{Theorem 1 (both classes at once).} Let $\Omega\ge0$ be a Lipschitz function with $\int\Omega\,dP<\infty$, and let $D^*(\Lambda)<\sigma<\infty$, $M\ge1$. There is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$ and satisfies $|f(x)|\le(1+|x|)^{-M}e^{-\Omega(x)}$ for all $x\in\R$.
+
+\textbf{Theorem 2 (finite energy and prescribed zeros).} Let $\Omega\ge0$ be measurable, $\int\Omega\,dP<\infty$, and $\iint_{\R^2}\bigl(\frac{\kappa(x)-\kappa(y)}{x-y}\bigr)^2dx\,dy<\infty$ for $\kappa(x)=\Omega(x)/x$. Let $D^*(\Lambda)<\sigma<\infty$, $1\le q<\infty$. There is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$, such that $\int|f|^pe^{p\Omega}dx<\infty$ for $1\le p\le q$ and $|f|\le C_\varepsilon e^{-P_\varepsilon*\Omega}$ a.e.\ for every $\varepsilon>0$.
+
+\textbf{Theorem 3 (criterion for smoothed positive majorants).} Let $\Omega\ge0$, $\int\Omega\,dP<\infty$, and let $\Omega^\flat$ be the function equal to $\int_n^{n+1}\Omega$ on $[n,n+1)$, $n\in\Z$. \emph{Cells} are the intervals $[2^j,2^{j+1})$, $[-2^{j+1},-2^j)$, $j\ge0$, and all intervals obtained from them by repeated halving. For a cell $c$ with $|c|\ge1$ let $m_c$ be the infimum of the masses of the positive measures $\mu$ on $\bar c$ with $\int\log\frac{4|c|}{|x-t|}\,d\mu(t)\ge\Omega^\flat(x)$ for a.e.\ $x\in c$. The following are equivalent:
+\begin{itemize}
+\item[(1)] $e^{-P_\varepsilon*\Omega}$ is fully admissible for some $\varepsilon>0$;
+\item[(2)] $e^{-P_\varepsilon*\Omega}$ is fully admissible for every $\varepsilon>0$;
+\item[(3)] for every $\delta>0$ the maximal ones among the cells with $|c|\ge1$ and $m_c\ge\delta|c|$ form a short family.
+\end{itemize}
+Suppose in addition that there are $\alpha\ge1$, $b\ge0$, $l>0$ such that every $x\in\R$ lies in an interval $J_x$ of length $l$ with $\Omega(x)\le\alpha\Omega(y)+b$ for a.e.\ $y\in J_x$ (the local regularity condition of Koosis \cite[(0.2)]{Koo83}). Then \textup{(1)--(3)} are also equivalent to \textup{(4)}: $e^{-\Omega}$ is fully admissible.
+\end{quote}
+
+For $\Lambda=\varnothing$ Theorem~1 is BM1, for $\Omega=0$ it is the hard half of BM2. The condition on $\sigma$ is sharp: for $\sigma<D^*(\Lambda)$ no nonzero $f\in L^2(\R)$ with spectrum in an interval of length $\sigma$ vanishes on $\Lambda$ (the easy half of BM2).
+
+\medskip\noindent\textbf{Proof of Theorem 1.} Fix $D^*(\Lambda)<\rho<\sigma'<\sigma$. $C$ denotes constants that do not depend on $x$.
+
+\emph{Step 1: the kernel.} For $M>0$ let $G_M(s)=\log\frac{M+\sqrt{M^2-s^2}}{|s|}$ for $0<|s|<M$ and $G_M(s)=0$ for $|s|\ge M$; this is the Green function of $\C\setminus\{x\in\R:|x|\ge M\}$ with pole $0$, restricted to $\R$. Let $k$ be an average of $G_M$ over $1<M<2$ with a smooth weight. Then $k\ge0$, $k=0$ off $[-2,2]$, $k(s)\ge\log\frac1{|s|}$, and for $t\in\R$, $L>0$
+\begin{equation}\label{eq:kernel}
+\Bigl(h\,k\bigl(\tfrac{\cdot-t}L\bigr)\Bigr)'=\pi\delta_t-\tfrac1L\,b\bigl(\tfrac{\cdot-t}L\bigr),\quad b\ge0,\ \int_\R b=\pi,\ b(s)+(1+|s|)|b'(s)|\le C\min(1,s^{-2}).
+\end{equation}
+So a zero at $t$ is compensated exactly, by a smooth density at distance about $L$ from $t$.
+
+\emph{Step 2: two short families.} Let $H(y)-H(x)=\#(\Lambda\cap(x,y])-\rho(y-x)$. The set of all $x$ with $H(y)>H(x)$ for some $y>x$ is open. Since $\rho>D^*(\Lambda)$, its components $(a_j,b_j)$ are bounded. By the rising sun lemma the intervals $I_j=(a_j,b_j]$ contain all points of $\Lambda$, and $\#(\Lambda\cap I_j)=\rho|I_j|$; so they form a short family. For $\Omega$ let $J_i$ be the maximal ones among the dyadic intervals $J$ with $\sup_J\Omega\ge\frac12|J|$. Then $\Omega\le|J_i|$ on $J_i$, and $\Omega=0$ off $\bigcup J_i$. As $\Omega$ is Lipschitz, $\int_{J}\Omega\,dx\ge c|J|^2$ with $c>0$ for all $J$ of this kind; because of $\int\Omega\,dP<\infty$ the maximal ones exist and form a short family.
+
+\emph{Step 3: the scale function.} \emph{Lemma.} Let $I_j$ be the intervals of finitely many short families, $l_j=|I_j|$, $c_j$ the centre of $I_j$, and $0<\varepsilon\le\frac1{16}$. If a suitable finite set of indices is omitted, $A=2/\varepsilon$, and $A'=A'(\varepsilon)$ is large, then the function
+\[
+L(x)=\frac1\varepsilon+\sup_{j:\,l_j>1}A\,l_j\Bigl(1+\frac{|x-c_j|}{A'l_j}\Bigr)^{-2}\min\Bigl(1,\frac{|x|}{|c_j|}\Bigr)^2
+\]
+satisfies $|L'|\le\varepsilon$ a.e., $l_j\le\varepsilon L$ on $I_j$ for all remaining $j$, $\int L\,dP<\infty$, and, for all $x\in\R$ and all Borel functions $\beta$ with $0\le\beta(s)\le C_\beta\min(1,s^{-2})$,
+\begin{equation}\label{eq:scale}
+\int_\R\beta\Bigl(\frac{x-t}{L(t)}\Bigr)\frac{dt}{L(t)}\le\int_\R\beta\,ds+\varepsilon C_\beta .
+\end{equation}
+\emph{Proof.} Let $\vartheta^2$ be the sum of $l_j^2/c_j^2$ over the remaining $j$ with $l_j>1$. It can be made as small as we like by omitting finitely many $j$. A direct computation gives the first two properties, a Lipschitz constant $\le\frac{2A}{A'}+2A\vartheta$, and $\int(L-\frac1\varepsilon)\,dP\le4AA'^2\vartheta^2$. The main point is slow growth: for $|s|\le\frac12|x|$
+\begin{equation}\label{eq:slow}
+L(x+s)\le9L(x)+6(A/A')^{2/3}\,|s|^{2/3}L(x)^{1/3}.
+\end{equation}
+It suffices to check this for every single term of the supremum: if the term at $x+s$ is much larger than at $x$, then $A'l_j<2|s|$ and $|x-c_j|<2|s|$, so the term at $x$ is at least a constant times $AA'^2l_j^3/s^2$, up to the factor $\min(1,|x|/|c_j|)^2$, while at $x+s$ it is at most $Al_j$ times a similar factor; eliminating $l_j$ one gets the second summand. To prove \eqref{eq:scale}, split the integral at $|x-t|=BL(x)$ and at $|x-t|=\frac12|x|$ with a large constant $B$. In the first part $L(t)$ is nearly equal to $L(x)$, and the substitution $s=(x-t)/L(t)$ gives at most $(1+CB(\frac A{A'}+A\vartheta))\int\beta$. In the second part $\beta(\frac{x-t}{L(t)})\frac1{L(t)}\le C_\beta\frac{L(t)}{(x-t)^2}$, and by \eqref{eq:slow} the integral is at most $CC_\beta B^{-1/3}$; here it matters that $\frac23<1$, since for a function that is only Lipschitz this integral need not be bounded uniformly in $x$. The third part is at most $CC_\beta\bigl(\frac1B+\int(L-\frac1\varepsilon)\,dP\bigr)$. Choose $B$, then $A'$, then $\vartheta$. \hfill$\square$
+
+\emph{Step 4: the majorant.} Apply the lemma to the families $\{I_j\}$ and $\{J_i\}$ together, with a small $\varepsilon$, and put
+\begin{equation}\label{eq:u}
+u(x)=\int_\R k\Bigl(\frac{x-t}{L(t)}\Bigr)\Bigl(\sum_{\lambda\in\Lambda}\delta_\lambda+dt\Bigr);
+\end{equation}
+for the finitely many $\lambda$ in omitted intervals $L(\lambda)$ is replaced by a large constant $L_*$. Then $u\ge0$, and $\int u\,dP<\infty$ because $\int L\,dP<\infty$. By \eqref{eq:kernel}
+\[
+(hu)'\ge\pi\sum_{\lambda\in\Lambda}\delta_\lambda+\pi-g-\frac C{L_*},\qquad g(x)=\sum_{\lambda}Q(\lambda)+\int_\R Q\,dt,\quad Q(t)=\frac1{L(t)}\,b\Bigl(\frac{x-t}{L(t)}\Bigr),
+\]
+where the sum runs over the remaining $\lambda$. Since $L|Q'|\le\frac CL\min(1,(\frac{x-t}L)^{-2})$ and $|I_j|\le\varepsilon L$ on $I_j$,
+\[
+\sum_{\lambda\in I_j}Q(\lambda)\le\rho|I_j|\sup_{I_j}Q\le\rho\int_{I_j}Q\,dt+\rho\varepsilon\int_{I_j}L|Q'|\,dt .
+\]
+Summing over $j$, we get $g\le(\rho+1)(\pi+C\varepsilon)$ from \eqref{eq:scale}, first with $\beta=b$ and then with a multiple of $\min(1,s^{-2})$. Hence, if $\varepsilon$ is small and $L_*$ is large,
+\begin{equation}\label{eq:onesided}
+(hu)'\ge\pi\sum_{\lambda\in\Lambda}\delta_\lambda-\pi\sigma' ,
+\end{equation}
+that is, $hu(x)+\pi\sigma'x-\pi n_\Lambda(x)$ is a.e.\ equal to a nondecreasing function, where $n_\Lambda$ is the integer-valued counting function of $\Lambda$. Moreover $u\ge\frac12L$ (from the term $dt$, since $k(s)\ge\log3$ for $|s|\le\frac13$), and $L\ge16\,\Omega-C$, since $\Omega\le|J_i|\le\varepsilon L$ on $J_i$ for all but finitely many $i$.
+
+\emph{Step 5: the function $f$.} Let $\pi R(x)=hu(x)+\pi\sigma'x-\pi n_\Lambda(x)$, $N(x)=R(x)+\frac12(\sigma-\sigma')x$, let $[N]$ be the integer part of $N$, $s=N-[N]-\frac12\in[-\frac12,\frac12)$ and $w=u+\pi hs$. Let $O$ be the outer function in the upper half-plane with boundary values $e^{-w-ihw}$. Since $h(hs)=-s+\mathrm{const}$, $hw=\pi(n_\Lambda+[N])-\frac\pi2(\sigma+\sigma')x+\mathrm{const}$ with an integer-valued $n_\Lambda+[N]$. So $O=c\,e^{\pi i(\sigma+\sigma')x}\,\overline O$ a.e.\ on $\R$, $|c|=1$. Put
+\[
+f(x)=O(x)\Bigl(\frac{e^{2\pi iax}-1}{2\pi iax}\Bigr)^K,\qquad Ka=\tfrac12(\sigma-\sigma'),\quad K\in\N\text{ large}.
+\]
+Then $f=c'e^{2\pi i\sigma x}\bar f$ a.e., $|c'|=1$. Once $f\in L^2(\R)$ is known, $f$ is in the Hardy space $H^2$ of the upper half-plane, so its spectrum is in $[0,\infty)$, and by this symmetry it is in $[0,\sigma]$.
+
+It remains to estimate $|f|$. Write \eqref{eq:onesided} as $(hu)'=\pi\mu-\pi\sigma'$ with $\mu=\sum_\Lambda\delta_\lambda+\mu_0$, $\mu_0\ge0$. Since $\frac{\partial}{\partial y}P_y*u=\pi\sigma'-\pi P_y*\mu$, for a.e.\ $x$
+\[
+u(x)=P_1*u(x)-\pi\sigma'+\frac12\int\log\Bigl(1+\frac1{(x-t)^2}\Bigr)d\mu(t)\ge P_1*u(x)-\pi\sigma'+\int_0^1\mu\bigl((x-\tau,x+\tau)\bigr)\frac{d\tau}\tau .
+\]
+Since $[N]$ is nondecreasing and $|s|\le\frac12$, the difference $s(x+\tau)-s(x-\tau)$ is at most $1$ and at most $\mu_0((x-\tau,x+\tau))+(\sigma-\sigma')\tau$ for almost all $\tau$. Hence
+\[
+-\pi hs(x)\le\int_0^1\min\bigl(1,\mu_0((x-\tau,x+\tau))\bigr)\frac{d\tau}\tau+C\log(2+|x|) .
+\]
+So the last integral in the identity for $u$ pays for $-\pi hs$, and it still contains the zeros in $\Lambda$:
+\[
+-w(x)\le-P_1*u(x)-\sum_{\lambda\in\Lambda,\,|x-\lambda|<1}\log\frac1{|x-\lambda|}+C\log(2+|x|)\qquad\text{for a.e.\ }x .
+\]
+If $K$ is large, it follows that $|f(x)|\le C(1+|x|)^{-M}e^{-P_1*u(x)}\prod_{|x-\lambda|<1}|x-\lambda|$. So $f\in L^2(\R)$, and as an entire function $f$ vanishes on $\Lambda$ with multiplicities. Finally $P_1*u\ge\frac12P_1*L\ge\frac14(L-1)\ge4\Omega-C$, because $P_1$ has mass $\frac12$ on $[-1,1]$ and $L$ has Lipschitz constant at most $1$. Divide $f$ by a constant.\hspace*{\fill}\nolinebreak\hspace*{\fill}$\square$
+
+If $\Omega=0$, the term $dt$ in \eqref{eq:u} can be omitted; then $u$ consists of the prescribed zeros and their compensation.
+
+\medskip\noindent\textbf{Theorems 2 and 3 in brief.} Both use the same formula. Let $G$ be $(q+1)\Omega$ in Theorem~2 and a multiple of $\Omega^\flat$ in Theorem~3, (3)$\Rightarrow$(2), and let $\mathcal A$ be the family of the maximal cells $c$ (of any size in Theorem~2, with $|c|\ge1$ in Theorem~3) for which the infimum of Theorem~3, formed with $G$ in place of $\Omega^\flat$, is at least $\delta|c|$. For all but finitely many $c\in\mathcal A$ add to the measure in \eqref{eq:u} a nearly optimal measure for the cell of twice the length that contains $c$. Its mass is at most $2\delta|c|$, because by the maximality of $c$ the larger cell does not satisfy the condition. This makes $u\ge G$ on $c$ and costs only $O(\delta)$ in \eqref{eq:onesided}. The finitely many other cells and $(-1,1)$ are treated with finite measures at a large constant scale, and elsewhere $G\le1\le u$ a.e. Step~5 does the rest; for the integrals in Theorem~2 one uses $e^{p\Omega}\le e^{pu/(q+1)}$ and Zygmund's exponential estimate for $hs$. So only the shortness of $\mathcal A$ is needed. In Theorem~3 it is condition~(3). In Theorem~2 it follows from the finite energy, since the infimum for $c$ is at most a constant times the mean value of $G$ over $c$ plus the square root of the energy of $G$ on $c\times c$ (duality and the Cauchy--Schwarz inequality).
+
+For (1)$\Rightarrow$(3) let $f\ne0$ have spectrum in $[0,\sigma]$ and $|f|\le e^{-P_\varepsilon*\Omega}$, and let $u=-\log|f|$. Then $(hu)'\ge-\pi\sigma$. The identity in Step~5, with $|c|$ in place of $1$, gives $m_c\le C_\varepsilon\bigl(P_{|c|}*u(x_c)+\sigma|c|\bigr)$, $x_c$ the centre of $c$. If $\sigma$ is small and $m_c\ge\delta|c|$, then $P_{|c|}*u(x_c)\ge c_{\delta,\varepsilon}|c|$; and since $\int u\,dP<\infty$, disjoint intervals with this property form a short family. For (4)$\Rightarrow$(1) consider $f(x+i)$. The regularity condition gives $\Omega\le C\,P_1*\Omega+b$; since (3) for $\Omega$ implies (3) for $C\Omega$, (3)$\Rightarrow$(4) follows from (3)$\Rightarrow$(2).
+
+\medskip\noindent\textbf{In what sense this answers the question.} \cite{MNH} asks for an approach that is suitable for both classes of majorants. In the proof above positive majorants and prescribed zeros enter in the same way, through one measure and one scale function in \eqref{eq:u}; products $e^{-\Omega}\chi_{\R\setminus\Lambda}$ are covered as well, with the sharp condition $\sigma>D^*(\Lambda)$. Neither BM1 nor the multiplier theorem is used. The usual route first constructs a function of the Cartwright class that vanishes on $\Lambda$, which may be very large near the intervals where $\Lambda$ is dense, and then needs the multiplier theorem to make it bounded. Here $u\ge0$ from the start, because every zero is compensated at a distance much larger than the length of the interval $I_j$ that contains it. The only factor of small type is the explicit one in Step~5, and it gives only polynomial decay. The question asks for a method and not for a statement, so that it is answered is a judgement; we regard it as answered.
+
+\emph{What is used.} The $L^2$ theory of the Hilbert transform with Zygmund's exponential estimate, outer functions and the Hardy space $H^2$, a covering lemma and elementary estimates.
+
+\emph{Credit.} As a statement Theorem~1 is known: it follows from BM1 and BM2 by multiplying two functions. Both theorems are due to Beurling and Malliavin \cite{BM1,BM2}, and so is Theorem~2 for $\Lambda=\varnothing$ (their energy theorem; see problem N151). Step~5 is the method of \cite[Theorem~1]{MNH}, with integer jumps prescribed at the points of $\Lambda$ and with control of $(hu)'$ from below only, as in the solution of problem N151. Short families of cells, regularized so that neighbours are comparable, are used in \cite{MNH} and \cite{Va24} for $\Lambda=\varnothing$. The family $\{I_j\}$ goes back to Beurling and Malliavin and to Kahane \cite{Kah}; see also \cite{MP}. A variable scale together with the auxiliary term $dt$ occurs for $\Lambda=\varnothing$ in Koosis \cite{Koo94b}; prescribed zeros are not considered there. The predecessor of Theorem~3 is the criterion of Koosis \cite{Koo83} described in Section~\ref{sec:prev}. New as far as we can tell are the common proof, in particular a direct proof of the hard half of BM2, and Theorem~3.
+
+\emph{What remains open} (not part of the question): the critical value $\sigma=D^*(\Lambda)$; a criterion in terms of $\omega$ for arbitrary majorants, without smoothing or a regularity condition; analogues for model spaces and for several variables.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright
+Audit records: \texttt{targets/bm-common-approach/AUDIT.md} (the proof above; complete proofs in \texttt{constructor\_A.md} there), \texttt{targets/beurling-malliavin-common-method/AUDIT.md} (an independent proof of the same three theorems with regularized cells instead of a scale function).\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -70,11 +172,20 @@ No progress yet.
 \bibitem{BM2} A.~Beurling, P.~Malliavin, \emph{On the closure of characters and the zeros of entire functions}, Acta Math.\ \textbf{118} (1967), 79--93.
 \bibitem{Koo} P.~Koosis, \emph{The Logarithmic Integral}, Vols.\ I and II, Cambridge Univ.\ Press, 1988 and 1992.
 \bibitem{Koo94} P.~Koosis, \emph{A relation between two results about entire functions of exponential type}, Ukra\"\i n.\ Mat.\ Zh.\ \textbf{46} (1994), no.~3; Ukrainian Math.\ J.\ \textbf{46} (1994), no.~3, 240--250; DOI 10.1007/BF01062238.
+\bibitem{Koo83} P.~Koosis, \emph{Fonctions enti\`eres de type exponentiel comme multiplicateurs. Un exemple et une condition n\'ecessaire et suffisante}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{16} (1983), no.~3, 375--407; DOI 10.24033/asens.1453.
+\bibitem{Koo94b} P.~Koosis, \emph{Construction of a certain superharmonic majorant}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{44} (1994), no.~3, 729--766; DOI 10.5802/aif.1416.
+\bibitem{Kah} J.-P.~Kahane, \emph{Travaux de Beurling et Malliavin}, S\'eminaire Bourbaki, vol.~7 (1961/62), exp.\ no.~225, 27--39.
+\bibitem{Red} R.~M.~Redheffer, \emph{Completeness of sets of complex exponentials}, Adv.\ Math.\ \textbf{24} (1977), no.~1, 1--62; DOI 10.1016/S0001-8708(77)80002-9.
 \bibitem{KT} I.~F.~Krasichkov-Ternovski\u\i, \emph{An interpretation of the Beurling--Malliavin theorem on the radius of completeness}, Mat.\ Sb.\ \textbf{180} (1989), 397--423 (Russian); Math.\ USSR-Sb.\ \textbf{66} (1990), no.~2, 405--429; DOI 10.1070/SM1990v066n02ABEH001178.
 \bibitem{Kh} B.~N.~Khabibullin, \emph{Nonconstructive proofs of the Beurling--Malliavin theorem on the radius of completeness, and nonuniqueness theorems for entire functions}, Izv.\ RAN Ser.\ Mat.\ \textbf{58} (1994), no.~4, 125--148 (Russian); Russian Acad.\ Sci.\ Izv.\ Math.\ \textbf{45} (1995), no.~1, 125--149; DOI 10.1070/IM1995v045n01ABEH001622.
+\bibitem{Kh11} B.~N.~Khabibullin, \emph{Completeness of systems of exponentials and uniqueness sets} (Russian), 3rd ed., RITs BashGU, Ufa, 2011, xvi+176~pp.
+\bibitem{Kh1104} B.~N.~Khabibullin, \emph{Distribution of zero subsequences for Bernstein space and criteria of completeness for exponential system on a segment}, arXiv:1104.2683 (2011).
+\bibitem{KTK} B.~N.~Khabibullin, G.~R.~Talipova, F.~B.~Khabibullin, \emph{Subsequences of zeros for Bernstein spaces and the completeness of systems of exponentials in spaces of functions on an interval}, Algebra i Analiz \textbf{26} (2014), no.~2, 185--215; St.\ Petersburg Math.\ J.\ \textbf{26} (2015), no.~2, 319--340; DOI 10.1090/S1061-0022-2015-01340-X.
+\bibitem{KK} B.~N.~Khabibullin, F.~B.~Khabibullin, \emph{Necessary and sufficient conditions for zero subsets of holomorphic functions with upper constraints in planar domains}, Lobachevskii J.\ Math.\ \textbf{42} (2021), no.~4, 800--810; DOI 10.1134/S1995080221040120; arXiv:2012.12660.
 \bibitem{HJ} V.~Havin, B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Springer, Berlin, 1994.
 \bibitem{MP} N.~Makarov, A.~Poltoratski, \emph{Beurling--Malliavin theory for Toeplitz kernels}, Invent.\ Math.\ \textbf{180} (2010); arXiv:math/0702497.
 \bibitem{Po13} A.~Poltoratski, \emph{A problem on completeness of exponentials}, Ann.\ of Math.\ (2) \textbf{178} (2013), 983--1016; DOI 10.4007/annals.2013.178.3.4; arXiv:1006.1840 (numbering of the arXiv version).
+\bibitem{Po15} A.~Poltoratski, \emph{Toeplitz approach to problems of the uncertainty principle}, CBMS Regional Conf.\ Ser.\ in Math.\ \textbf{121}, Amer.\ Math.\ Soc., Providence, RI, 2015; DOI 10.1090/cbms/121.
 \bibitem{Va24} I.~Vasilyev, \emph{A generalization of the Beurling--Malliavin majorant theorem}, Anal.\ PDE \textbf{17} (2024), no.~9, 3355--3369; arXiv:2203.16674.
 \bibitem{Va25} I.~Vasilyev, \emph{The Beurling and Malliavin theorem in several dimensions}, Math.\ Ann.\ \textbf{391} (2025), 6057--6072; arXiv:2306.12397.
 \bibitem{Be1} A.~Bergman, \emph{Inner approximations of doubling weights with applications to Beurling--Malliavin theory in Toeplitz kernels}, arXiv:2509.21229 (2025).

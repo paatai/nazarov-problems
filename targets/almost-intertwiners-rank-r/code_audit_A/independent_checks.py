@@ -96,4 +96,36 @@ def T6():
             z = disc()*.95; F = F0+2*z*a.conj().T@np.linalg.solve(W1-z*E, a); Phi = (F-I)@inv(F+I); q, s, _ = np.linalg.svd(DT); D = q[:, :r]; q, s, _ = np.linalg.svd(DS); Ds = q[:, :r]
             Th = Ds.conj().T@(-T+z*DS@inv(E-z*T.conj().T)@DT)@D; e = max(e, np.abs(np.linalg.svd(Th, compute_uv=False)-np.linalg.svd(Phi, compute_uv=False)).max())
     print('T6  40 random F: W1 - T, W2 - T have rank r; max difference of the singular values of Theta_T(z) and Phi(z): %.1e' % e)
-for f in (T1, T2, T3, T4, T5, T6): f()
+def T7():
+    # Dictionary with the embeddings of model spaces (audit, novelty of Theorem 2).  M_A singular (atoms), H_A(z) = int (zeta+z)/(zeta-z) dM_A, Theta = (H_A-I)(H_A+I)^{-1} inner,
+    # phi a Schur function, F = H_A + (I+phi)(I-phi)^{-1}.  Claims:  F^{-1} = (I-Theta)(I-phi Theta)^{-1}(I-phi)/2,  4 Re F^{-1} = P[(I-Theta)* sigma (I-Theta)],
+    # where P[sigma] = Re (I+Theta phi)(I-Theta phi)^{-1}  (sigma is absolutely continuous here, since |phi| < 1).
+    e1 = e2 = 0; N = 4096; zt = np.exp(2j*np.pi*(np.arange(N)+.5)/N)
+    for _ in range(12):
+        r = rng.integers(1, 4); n = rng.integers(2, 5); x = np.exp(2j*np.pi*(np.arange(n)+.6*rng.uniform(size=n))/n); I = np.eye(r)
+        A = [(lambda c: c@c.conj().T)(cn(r, r)/2)+.3*I for _ in range(n)]  # + .3 I: no narrow peaks, so that the quadrature is exact
+        q1 = np.linalg.qr(cn(r, r))[0]; q2 = np.linalg.qr(cn(r, r))[0]; al = [disc()*.6 for _ in range(r)]
+        phi = lambda z: .6*q1@np.diag([(z-a)/(1-np.conj(a)*z) for a in al])@q2
+        HA = lambda z: sum((xk+z)/(xk-z)*Ak for xk, Ak in zip(x, A)); Th = lambda z: np.eye(r)-2*inv(HA(z)+I)
+        F = lambda z: HA(z)+(I+phi(z))@inv(I-phi(z)); dens = []
+        for t in zt:
+            T, p = Th(t), phi(t); assert nrm(T@T.conj().T-I) < 1e-6; D = H((I+T@p)@inv(I-T@p)); dens.append((I-T).conj().T@D@(I-T))
+        dens = np.array(dens)
+        for _ in range(4):
+            z = disc()*.8; Fi = inv(F(z)); e1 = max(e1, nrm(Fi-(I-Th(z))@inv(I-phi(z)@Th(z))@(I-phi(z))/2)); Pz = (1-abs(z)**2)/abs(zt-z)**2; e2 = max(e2, nrm(4*H(Fi)-(Pz[:, None, None]*dens).mean(0)))
+    print('T7  dictionary F <-> (Theta, phi), r = 1, 2, 3: error of the formula for F^{-1} %.1e, of 4 Re F^{-1} = P[(I-Theta)* sigma (I-Theta)] %.1e' % (e1, e2))
+def T8():
+    # The norm of X equals the norm of the embedding of K_Theta (columns) into L2((I-Theta)^{-*} M_B (I-Theta)^{-1}), Theta the inner function with Clark measure M_A; r = 1, 2, 3.
+    e = 0
+    for _ in range(60):
+        r = rng.integers(1, 4); n, m = rng.integers(r, r+5, size=2); I = np.eye(r); t = np.sort(rng.uniform(size=n+m))
+        while np.min(np.diff(t)) < 5e-3: t = np.sort(rng.uniform(size=n+m))
+        t = np.exp(2j*np.pi*rng.permutation(t)); x, w = t[:n], t[n:]; a, b = cn(n, r), cn(m, r); X = (b@a.conj().T)/(x[None, :]-w[:, None])
+        Th = [I-2*inv((a.conj().T*((x+s)/(x-s)))@a+I) for s in w]; be = [b[j][None, :]@inv(I-Th[j]) for j in range(m)]; G = np.zeros((m, m), complex)
+        for i in range(m):
+            for j in range(m):
+                K = (I-Th[i]@Th[j].conj().T)/(1-np.conj(w[j])*w[i]) if i != j else (I-Th[i])@((a.conj().T/np.abs(x-w[i])**2)@a)@(I-Th[i]).conj().T
+                G[i, j] = (be[i]@K@be[j].conj().T)[0, 0]
+        e = max(e, abs(nrm(X)**2/nrm(G)-1))
+    print('T8  60 random cases, r = 1, 2, 3: ||X||^2 = ||embedding of K_Theta||^2, relative error %.1e' % e)
+for f in (T1, T2, T3, T4, T5, T6, T7, T8): f()

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N069, target skeleton-sphere-three. Claims: (1) for three points on the sphere with different mutual distances, not on a great circle, with nondegenerate critical points, the two descending separatrices of every saddle end at the two points nearest to the saddle, one at each; so there is no saddle connection and no loop saddle; (2) the skeletons of three points are exactly the figure-eight (one local maximum) and the theta graph (two local maxima); the digon with a loop does not occur. Complete answer to Question 12.6 of Nazarov-Sodin-Volberg for N = 3 (proves Conjecture 10.1 and statements (B), (B') of paper/sphere-skeletons).
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Tue Dec 22 12:36:24 AM PST 2026
+md5 constructor_A.md: a56c0b9b976a8549686a8533915d2cb6
+md5 blind_statements_A.md: 7605fd364c68458003086bc96182fa49

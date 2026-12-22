@@ -1,0 +1,10 @@
+(R1) sup q sqrt(1+sig t) = 0.851; (R2) sup |error| sig t = 0.118; (R3) sup ratio with exponent min(j^2/8sig t,|j|/2) = 0.851; lower bound at |j|<=sqrt(sig t): 0.197
+(R4) G_lambda for d=3: [((0, 0, 0), 0.75819), ((0.5, 0, 0), 0.72802), ((1, 1, 1), 0.49135), ((3, 0, 0), 0.29354), ((3, 3, 3), 0.07531)]  beta_{L2} = 1/sqrt(G) = 1.1484  (Watson/2 = 0.75819 )
+(R5) largest violation: 0.0e+00
+(4.2) t=0, t'=1, y=2: sup over T, v of the log of (left side/right side without constant) = 0.000
+(4.2) t=-1, t'=0.5, y=-3: sup over T, v of the log of (left side/right side without constant) = 0.000
+(4.2) t=1, t'=4, y=1: sup over T, v of the log of (left side/right side without constant) = 0.000
+T=1e+03: (4.3) sup |error|/claimed order = 0.52;  Lemma B7 sup |log ratio|/claimed order = 2.62
+T=1e+04: (4.3) sup |error|/claimed order = 0.22;  Lemma B7 sup |log ratio|/claimed order = 2.48
+T=1e+05: (4.3) sup |error|/claimed order = 0.08;  Lemma B7 sup |log ratio|/claimed order = 2.54
+(R6) sup P(bridge at x)/p^lambda = 1.44  (1D factor)

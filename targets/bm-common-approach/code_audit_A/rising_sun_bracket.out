@@ -1,1 +1,7 @@
 Lemma 4.1: 80000 membership tests against the definition, disagreements 0
+W=4e+06 tail 1.20: 754411 points, multiplicity up to 1e+03, eps=1/16, A'/A=  30: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.977, 1.028]  (window/L_max = 125)
+W=4e+06 tail 1.20: 754411 points, multiplicity up to 1e+03, eps=1/16, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.998, 1.002]  (window/L_max = 125)
+W=4e+06 tail 1.20: 754411 points, multiplicity up to 1e+03, eps=1/32, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.999, 1.001]  (window/L_max = 62)
+W=4e+06 tail 0.90: 345896 points, multiplicity up to 1e+03, eps=1/16, A'/A=  30: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.994, 1.011]  (window/L_max = 125)
+W=4e+06 tail 0.90: 345896 points, multiplicity up to 1e+03, eps=1/16, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.998, 1.002]  (window/L_max = 125)
+W=4e+06 tail 0.90: 345896 points, multiplicity up to 1e+03, eps=1/32, A'/A= 300: |I_j|<=eps L for 1.0000 of the intervals; g/pi in [0.999, 1.001]  (window/L_max = 62)

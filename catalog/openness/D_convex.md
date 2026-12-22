@@ -255,6 +255,7 @@ New findings that change catalogue assessments:
   - MathOverflow "Busemann-Petty fifth problem" (0), "Busemann-Petty" (10, none relevant); MSE (0/6).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=h_K and ρ_K are coupled nonlinearly, and the planar counterexamples show that any proof must use n ≥ 3;
   suggested angle=MSY-type continuous Steiner symmetrization applied to (IK)* = cK; MSY say they do not see how.
+- 2026-12-22 (N112): still open. Added to the evidence: IK ⊂ ΠK for every origin-symmetric convex body, with equality only for ellipsoids if n ≥ 3 (H. Martini, Arch. Math. 52 (1989), 402–406, DOI 10.1007/BF01194418), so a solution K, with constant C, is an ellipsoid if and only if ΠK = C·K°. In ℝ³ the problem is equivalent to C ≤ ¾·vol(K) for all solutions (F. D. Fei, DOI 10.5281/zenodo.25217521, unrefereed; proof checked). The inequality min_u h_K(u)·vol_2(K ∩ u^⊥) ≤ ¾·vol(K), which would settle ℝ³, is false for general origin-symmetric convex bodies: an explicit polytope answers for d = 3 a question of Mustafaev (J. Inequal. Pure Appl. Math. 7 (2006), Art. 19, Problem 5.2 a)) and of Martini–Mustafaev (J. Inequal. Appl. 2010, 697954, Problem 5), against Theorem 4 of their paper in Colloq. Math. 123 (2011). See the sheet N112 and `targets/busemann-petty-5-reductions/AUDIT.md`.
 
 ### P130-Q2: the eighth Busemann–Petty problem
 - Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n has curvature function f_K(θ) = C·vol_{n−1}(K ∩ θ^⊥)^{n+1} on S^{n−1}, must K be an ellipsoid?

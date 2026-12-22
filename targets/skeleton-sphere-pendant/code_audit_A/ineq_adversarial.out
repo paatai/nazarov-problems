@@ -1,3 +1,34 @@
 Lemma 1: max |quadrature - coefficient formula| over 40 random psi: 5.34321864568505e-15
 lambda=0.25  max |M|/(2 pi lambda) = 0.987014  P=0.0499  2 lambda-|M|/pi=0.006493  delta(P)=0.000002
 lambda=0.50  max |M|/(2 pi lambda) = 0.999993  P=0.0023  2 lambda-|M|/pi=0.000007  delta(P)=0.000000
+lambda=0.60  max |M|/(2 pi lambda) = 0.999997  P=0.0032  2 lambda-|M|/pi=0.000003  delta(P)=0.000000
+lambda=0.70  max |M|/(2 pi lambda) = 1.000006  P=0.0252  2 lambda-|M|/pi=-0.000009  delta(P)=0.000000
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/skeleton-sphere-pendant/code_audit_A/ineq_adversarial.py", line 30, in <module>
+    res = minimize(obj, v0, method="Nelder-Mead", options=dict(maxfev=900, xatol=1e-5, fatol=1e-9))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 772, in minimize
+    res = _minimize_neldermead(fun, x0, args, callback, bounds=bounds,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 877, in _minimize_neldermead
+    fxr = func(xr)
+          ^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 561, in function_wrapper
+    fx = function(np.copy(x), *(wrapper_args + args))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/skeleton-sphere-pendant/code_audit_A/ineq_adversarial.py", line 25, in obj
+    g1 = np.concatenate([[v[0]], v[1:]]).astype(complex); c = scaled(one, g1, lam)
+                                                              ^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/skeleton-sphere-pendant/code_audit_A/ineq_direct.py", line 25, in scaled
+    ts = np.linspace(-9, 4, 53); v = [f(t) for t in ts]
+                                      ^^^^
+  File "/agent/repos/nazarov-problems/targets/skeleton-sphere-pendant/code_audit_A/ineq_direct.py", line 24, in <lambda>
+    f = lambda t: boundary_lambda(g0, np.exp(t)*g1)-target
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/skeleton-sphere-pendant/code_audit_A/ineq_direct.py", line 17, in boundary_lambda
+    a, b = Po.polyval(E, g0), Po.polyval(E, g1); da, db = Po.polyval(E, Po.polyder(g0)), Po.polyval(E, Po.polyder(g1))
+                              ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/numpy/polynomial/polynomial.py", line 758, in polyval
+    c0 = c[-i] + c0 * x
+    ^^
+KeyboardInterrupt

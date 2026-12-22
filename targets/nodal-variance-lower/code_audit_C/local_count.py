@@ -151,8 +151,32 @@ def plane(k, seed, Ts, rhos=(6, 8, 12)):
             r, R[:, q, i].mean(), R[:, q, i].std() / np.sqrt(k), d[:, i].mean(), d[:, i].std() / np.sqrt(k)) for i, r in enumerate(rhos)), flush=True)
 
 
+def fit(k, seed, Ts=(0, 0.6, 0.75, 0.9, 1.0, 1.1, 1.2), rhos=(6, 8, 12, 20)):
+    """[T^4] nu_rho from differences with common random numbers: least squares a T^4 + b T^6 + c T^8; b_4 = 64 a"""
+    Q = Plane(side=130.0); rng = np.random.default_rng(seed); t0 = time.time()
+    R = np.zeros((k, len(Ts), len(rhos)))
+    for s in range(k):
+        g = Q.field(rng); ph = 2 * np.pi * rng.random(); a = 2 * np.pi * rng.random()
+        c = np.cos(np.add.outer(np.cos(a) * Q.x, np.sin(a) * Q.x) + ph)
+        for q, T in enumerate(Ts):
+            R[s, q] = Q.count(g + T * c, rhos, max(rhos))
+    d = R[:, 1:] - R[:, :1]
+    t = np.array(Ts[1:]); X = np.stack([t ** 4, t ** 6, t ** 8], 1)
+    sd = d.std(0)
+    print("fit: %d boxes, %.0f s" % (k, time.time() - t0))
+    for i, r in enumerate(rhos):
+        W = 1 / sd[:, i] ** 2
+        H = np.linalg.solve((X.T * W) @ X, X.T * W)
+        est = d[:, :, i] @ H.T
+        a, e = est.mean(0), est.std(0) / np.sqrt(k)
+        print("  rho=%d: nu(0)=%.5f, differences %s; [T^4]nu = %.5f +- %.5f, b_4 = %.4f +- %.4f, b_4^2 = %.5f" % (
+            r, R[:, 0, i].mean(), np.round(d[:, :, i].mean(0), 5), a[0], e[0], 64 * a[0], 64 * e[0], (64 * a[0]) ** 2), flush=True)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "sphere":
+    if sys.argv[1] == "fit":
+        fit(int(sys.argv[2]), int(sys.argv[3]))
+    elif sys.argv[1] == "sphere":
         sphere(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), ppw=int(sys.argv[5]) if len(sys.argv) > 5 else 20)
     else:
         plane(int(sys.argv[2]), int(sys.argv[3]), [0, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0])

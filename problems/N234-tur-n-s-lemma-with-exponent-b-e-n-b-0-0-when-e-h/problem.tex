@@ -39,8 +39,8 @@ $\Lambda\le K(n-1)$, the inequality holds with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}
 with $\kappa\to0$ the optimal rate is $\log\frac{1+\sqrt x}{1-\sqrt x}$; the answer is also yes for any fixed number of polynomial-like
 clusters of frequencies at arbitrary positions and for any number of clusters of bounded size on a lattice; the sup form is equivalent to an
 $L^2$ concentration form; second pass: yes for progressions of clusters of size $s=o(n)$ at every spacing, including about $\sqrt n$ clusters of
-about $\sqrt n$ terms (the configuration left open in the paper), and for groups at arbitrary positions with gaps of order their size; the question
-remains open in general; paper version~2 final (passed two independent paper audits; version~2 contains the second pass) --- see the section \emph{Our progress} below.
+about $\sqrt n$ terms (the configuration left open in the paper), and for groups at arbitrary positions with gaps of order their size; yes also
+when $E$ is a union of at most $m$ intervals, $m$ fixed (by a theorem of Hal\'asz); the question remains open in general; paper version~2 final (passed two independent paper audits; version~2 contains the second pass) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -109,8 +109,14 @@ if necessary, a reflection (the exponents stay purely imaginary) reduce the situ
 For intervals $E$ one can therefore take $B(x)=6\sqrt{2x/(1-x)}$, the order of the lower bound above, and $\epsilon_n=\log(30n^2)$. The
 same case was settled again, with another proof and a similar exponent, by R.~Zhang \cite[Theorem~1.1]{Zha26} (accepted at SODA~2027;
 automated assistance disclosed by the author): $|g(1+\delta)|\lesssim k\,e^{4k\sqrt\delta}\,\|g\|_{L^2[-1,1]}$, $0\le\delta\le1$, for every
-$g(t)=\sum_{j=1}^kv_je^{i\lambda_jt}$ with $\lambda_j\in\R$. Sets $E$ spread over $I$, such as unions of many short intervals with short gaps,
-are not covered.
+$g(t)=\sum_{j=1}^kv_je^{i\lambda_jt}$ with $\lambda_j\in\R$. The best exponent we found in print is that of L.~Lorch and D.~Russell
+\cite[Corollary~2.1]{LR88}: for real frequencies it gives $|f(0)|\le Cn\,e^{3.3n\sqrt a}\max_{a\le x\le a+1}|f(x)|$, $0<a\le1$.
+
+These inequalities can be used at every scale. If every $t\in E$ has an interval $J\subset I\setminus E$ with
+$\operatorname{dist}(t,J)\le\varrho|J|$, where $\varrho\le1$, then the theorem of Hal\'asz gives
+$\sup_I|P|\le30\,n^2e^{6n\sqrt\varrho}\sup_{I\setminus E}|P|$. This covers, for example, any number of equally spaced intervals of total length
+$x\le\frac12$, with $\varrho=x/(1-x)$. It does not cover sets $E$ for which all intervals of $I\setminus E$ are short compared with their
+distance from a maximum point of $|P|$, such as sets with structure at many scales.
 \item \emph{A gap in the middle.} Hal\'asz \cite[p.~260]{Hal83} also discusses the estimate of $|f(0)|$ by values on both sides,
 $\max_{a\le|x|\le a+1}|f(x)|$: ``For small $a$ nothing better than Theorem~1 is known whereas $\sqrt a$ can probably be replaced by $a$ in this
 case which, if true, would be sharp.'' So for intervals $E$ in the middle of $I$ he expects a bound that is linear in $|E|$. For integer
@@ -152,10 +158,17 @@ concentration bound $\int_I|P|^2\le e^{2B(|F|)n+o(n)}\int_{I\setminus F}|P|^2$ f
 with $B$ replaced by $x\mapsto\sup_{0<y\le2x}B(y)$). The proof uses a known whole-interval Nikolskii inequality,
 $\sup_I|P|\le\frac{\pi n}2\|P\|_{L^2(I)}$ for $n$-term sums.
 \item[(v)] \emph{Progressions of clusters} (second pass). Let $P=\sum_{j<m}e^{ijDt}h_j$ with $h_j$ an $s$-term sum with frequencies in $[0,\kappa s]$, $n\ge c\,ms$ (dense clusters) and $s=o(n)$. Then the problem has a positive answer for every spacing $D>0$, with $B(x)=O(x^{1/3})$ and $\epsilon_n=O(s+\log n)$; in particular for $s\asymp m\asymp\sqrt n$, the configuration left open in the first version of the paper. The same holds for groups $P=\sum_ge^{i\omega_gt}h_g$ at arbitrary positions with gaps $\omega_{g+1}-\omega_g\ge C(s+w+1)$ ($w$ the width of the groups) and spread at most $\kappa''(n-1)\gamma$. The key new tool is a vector form of the zero-counting lemma: for $h=(h_j)$, the number of periods of length $\theta/K$ on which $\|h'\|>K\|h\|$ somewhere is at most $C(s+\Lambda+1)/\theta$, independently of the number $m$ of components (proved with random Gaussian combinations, Jensen's formula and Harnack's inequality, and independently by polynomial approximation). One good period then suffices, at the affordable cost $e^{O(s)}=e^{o(n)}$.
+\item[(vi)] \emph{Few intervals.} Let $E$ be a union of at most $m$ intervals, $|E|\le x$, and let $\eta=3(4x)^{1/m}\le\frac14$. Then
+$\sup_I|P|\le30\,n^2e^{6\sqrt\eta\,n}\sup_{I\setminus E}|P|$. So for every fixed $m$ the problem has a positive answer for these sets, with
+$B(x)=6\sqrt3\,(4x)^{1/(2m)}$ and $\epsilon_n=\log(30n^2)$. This is an elementary deduction from the theorem of Hal\'asz
+\cite[Theorem~1]{Hal83} quoted in Section~\ref{sec:prev}. If $|P(t_*)|=\sup_I|P|$ and $t_*\in E$, some component $G$ of $I\setminus E$ has
+$\operatorname{dist}(t_*,G)\le\eta|G|$; otherwise the components of $I\setminus E$ on the longer side of $t_*$ would be too short to cover this
+side. Then the theorem is applied to $t_*$ and $G$. (In the paper this is Proposition~10.3, stated there under the hypothesis that an inequality
+from \cite{Zha26} holds; the theorem of Hal\'asz makes the hypothesis unnecessary.)
 \end{itemize}
 
-\noindent\emph{Open:} the question in general. By (i), (iii) and (v), a counterexample needs spread of order at least $n/|E|$, a number of
-clusters that tends to infinity as $|E|\to0$, and no scale separation of progression or well-separated-group type: for instance quadratic or
+\noindent\emph{Open:} the question in general. By (i), (iii), (v) and (vi), a counterexample needs spread of order at least $n/|E|$, a
+number of clusters and a number of components of $E$ that tend to infinity as $|E|\to0$, and no scale separation of progression or well-separated-group type: for instance quadratic or
 Cantor-type frequency sets, or sparse clusters at intermediate spacing.
 \end{quote}
 Mechanism: around a point where $|P|$ is maximal, on a window of length $h>x$, factor $P=Ce^{\beta z}QR$, where the polynomial $Q$ collects
@@ -167,7 +180,7 @@ freezing lemma, and, on a lattice, with an estimate over the periods of $e^{iDt}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/turan-small-sets/AUDIT.md} (first and second pass).\\
+Audit record: \texttt{targets/turan-small-sets/AUDIT.md} (first and second pass; for item (vi) the last section).\\
 Paper: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}
 (\texttt{paper/turan-small-sets/main.pdf}, version~2, 30~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass, item (v)).
 
@@ -186,6 +199,9 @@ closing remark (i).
 \bibitem{Hal83} G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure
 Mathematics. To the Memory of Paul Tur\'an (P.~Erd\H{o}s et al., eds.), Birkh\"auser, Basel, 1983, 259--269;
 DOI~10.1007/978-3-0348-5438-2\_24.
+\bibitem{LR88} L.~Lorch, D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an power-sum theory, II}, in: Constructive Theory of
+Functions (Varna, 1987), Sofia, 1988, 297--304,
+\url{https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-1987/files_CTF-1987/CTF-1987-297-304.pdf}.
 \bibitem{Zha26} R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, arXiv:2607.10501v2 (13 October 2026);
 accepted at the 38th ACM--SIAM Symposium on Discrete Algorithms (SODA 2027).
 \bibitem{Fri} O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov

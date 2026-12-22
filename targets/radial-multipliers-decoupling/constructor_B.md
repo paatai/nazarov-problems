@@ -706,3 +706,14 @@ since $t^2\#\mathcal Z\le M_t$. Sum over $w$ and $\epsilon$: $t\,I_t(\mathcal A_
 ---
 
 **End.** Finished 23:38 PT, Monday 21 December 2026. When the text above was complete (23:32 PT) I saw the list of claims of constructor A in `MAIN_READY.txt` (statements only); nothing was changed because of it. `constructor_A.md` was opened only after this file was closed.
+
+---
+
+## Errata after the audit (22 December 2026)
+
+No argument changes. (F1, F2: `audit_hostile_B.md`, Section 3.)
+
+* **F1 (Proposition 4.1, Step 1).** The passage from the cited theorem to (4.3), written out. Choose finitely many radial cutoffs so that all supports lie over {λ ≤ |ξ| ≤ 1.2λ}, and dilate so that they lie over {1 ≤ |ξ| ≤ 1.2}. There are O(1) partitions of S^{d−1} into caps of diameter comparable to δ^{1/2} such that every cap {|ω−θ| ≤ C₀δ^{1/2}} is contained in a cell of one of them (shifted grids in charts). Split Θ accordingly. For each family the Fourier restriction of ΣF_θ to the piece over a cell is the sum of the O(1) functions F_θ assigned to this cell. Apply the theorem with C(C₀)δ in place of δ, and the triangle inequality. (In arXiv:1403.5335 the truncated cone is 1 ≤ |ξ| ≤ 2.)
+* **F2 (Section 14, "Optimality").** Read "without stronger local estimates (L_q) and (S_q)" in place of "without a stronger local estimate (L_q)".
+* **Literature.** Add S. Lee, A. Seeger, *Lebesgue space estimates for a class of Fourier integral operators associated with wave propagation*, Math. Nachr. 286 (2013), 743–755 (variable coefficients, range q > 2(d−1)/(d−3)); D. Beltran, G. Garrigós, A. Seeger, *Endpoint space-time regularity for radial solutions to the wave equation* (note, 20 December 2026). For N159(a): D. Goel, Hexagon preprint 2612.02023v1 (14 December 2026), Theorem 1.1, claims the statement of Theorem 6 for all d on the basis of the manuscript of N158; it was not used here.
+* **What the hypotheses rest on now.** (LS)_d is Theorem 1.2 of the manuscript of 25 October 2026 (problem N158, recorded as solved in the literature). (RS)_d is Theorem 1 of F. Temur, arXiv:2611.07085, at the exponent 2d/(d−1), deduced there from that manuscript. For the checks see `AUDIT.md`.

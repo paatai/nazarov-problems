@@ -171,6 +171,7 @@ Also used:
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=upper bounds must control winding and long thin tentacles, and the Cauchy–Schwarz route seems to lose the $8/5$;
   suggested angle=first make the $e^{-cR}$ upper bound rigorous via the travel-time law plus Palm small-derivative tails. Then test whether long curves need long basins: compare with the diameter tail $e^{-R(\log R)^{3/2}}$ and the NSV length–area machinery.
 - **Update 2026-12-21 (23:08 PT):** still open in the literature (searches repeated; no later work on $\ell_z$). Own results: $\Lambda(R)=-\log\mathbb P(\ell_z>R)$ satisfies $cR^{3/2}/\log R\le\Lambda(R)\le26R^{3/2}(\log R)^{1/4}$ for large $R$, so $\Lambda(R)=R^{3/2+o(1)}$ (`targets/gradient-curve-tail/AUDIT.md`, `targets/gradient-curve-tail-3/AUDIT.md`; sheet N064). Open: the power of $\log R$.
+- **Update 2026-12-22 (00:45 PT):** still open in the literature (searches repeated). **Solved by this project** (sheet N064; two independent proofs of the upper bound, both audited, `targets/gradient-curve-tail-3/AUDIT.md`): $ce^{-C\phi(R)}\le\mathbb P(\ell_z>R)\le Ce^{-c\phi(R)}$ for $R\ge1$, $\phi(R)=R^{3/2}(\log(R+1))^{1/4}$. Not determined: the asymptotic constant.
 
 ### P037-Q3 / P067-Q11 (first part): $\mathbb EN_z=8/3$
 - Statement: Prove that the expected number of basins neighbouring $B_z$ (sharing a boundary gradient curve) equals $8/3$.

@@ -127,3 +127,12 @@ So, with f = 1_{Q_m}: the best constant in (a) has p-th power ≥ c_p(1+∫_1^{t
 
 ## 5. Where the argument differs from the first part
 For convex Φ (more generally, if Φ(t)/t is comparable with a nondecreasing function) the ratio κ_Q has a superadditive version, and Lemma 3 holds with an absolute constant ("no return", sheet N020, Step 5). For general Φ this fails: κ can fall and rise again along nested cubes that carry the same mass. But for this the mass must change its heights, and every crossing gives a fixed amount of information about the height; the information that is available is at most log#W(i,r) ≲ r. For the quotient of K. Li (Wu's counterexample, arXiv:2612.24322) property (A) fails: a small part of the mass can make this quotient small.
+
+## 6. Numerical evidence and proposed text for the sheet
+
+*Evidence* (`code_A2/`, results in `code_A2/results.txt`; no part of a proof). `check_label_principle.py`: true ‖·‖_{Φ,Q} for staircase functions Φ (Φ(t)/t far from monotone), random trees, worst admissible v; (A), (6) and the partition into classes are asserted. No crossing cubes occur there, because the constants 2^{−7}, 1/32 are generous. `crossing_test.py`: prescribed label sets with (B), (C), κ_Q defined by (A); crossing cubes occur (about 0.3 %), no violation of Lemma 3. Nested crossing cubes are rare in random trees. The order of the bound in Lemma 3 is right: if every crossing cube takes 1/1000 of the mass of its principal cube and one label set out of 1000, then G generations of crossing cubes with total mass ≈ G·u(R) need 1000^G labels.
+
+*Only if both checks of this file are positive*, change on the sheet N020:
+- in the theorem: "let Φ_1, Φ_2: [0,∞) → [0,∞] be nondecreasing with (I)" (no convexity; ‖·‖_{Φ,Q} by the same formula), and the bound with (1+I_i)K_i after the normalization Φ_i(t) ≥ t for t ≥ 1;
+- under "What remains open": delete (i) and (ii). Text: "Conjectures 1 and 2 of [CURV] are true for all Young functions. The constant is C(n,p,T)·((1+I_1)K_1)^{1/p} + …, and the dependence on I_1, I_2 is optimal."
+- in the remark on earlier proofs: "For general Φ the supermartingale property fails; it is replaced by an entropy estimate."

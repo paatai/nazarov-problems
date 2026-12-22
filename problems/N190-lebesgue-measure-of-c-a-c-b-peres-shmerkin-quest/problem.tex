@@ -25,10 +25,12 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; arithmetic sums of Cantor sets).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``The measure of $C_a+\lambda C_b$'' (p.~19 of arXiv v1). Part (a) was first asked by Y.~Peres and P.~Shmerkin \cite{PS}.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result on part (b) --- for infinitely many pairs of Pisot numbers that are not both integers,
-$\mathrm{Leb}(C_a+\lambda C_b)=0$ for a dense $G_\delta$ set of $\lambda$, while for other Pisot pairs a known theorem shows that
-$C_a+\lambda C_b$ contains an interval for every $\lambda\neq0$. Part (a), and part (b) for the remaining Pisot pairs, are open; see
-Section~\ref{sec:own}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result on part (b): the answer depends on the pair. For infinitely
+many pairs of Pisot numbers that are not both integers, $\mathrm{Leb}(C_a+\lambda C_b)=0$ for a dense $G_\delta$ set of $\lambda$, while for other Pisot pairs a
+known theorem shows that $C_a+\lambda C_b$ contains an interval for every $\lambda\neq0$. For part (a) there is only an explicit example, of a kind that is known
+from a theorem of Pourbarat: if $a=0.2826$ and $b=0.3755$, then $\log b/\log a\notin\mathbb Q$, $d_a+d_b>1$ and Newhouse's thickness condition fails, but
+$C_a+C_b\supset[0.0002,1.9998]$, and $C_a+\lambda C_b$ contains an interval for every $\lambda\neq0$ (computer-assisted, exact arithmetic). Both parts are open; the
+exact remaining questions are at the end of Section~\ref{sec:own}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -53,23 +55,78 @@ Let $0<a,b<1/2$ with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$.
 \item \textbf{Dimension.} Peres--Shmerkin \cite{PS}: $\dim_H(C_a+\lambda C_b)=\min(1,d_a+d_b)$ for all $\lambda\neq0$ when $\log b/\log a\notin\mathbb Q$; \cite[Theorem~1.1]{NPS} gives the same for the correlation dimension of the natural measure $\nu^\lambda_{a,b}=\mu_a*(\mu_b\circ S_\lambda^{-1})$ on $C_a+\lambda C_b$.
 \item \textbf{Singular natural measures (in the source).} \cite[Theorem~4.1]{NPS}: if $0<a<b<1/2$, $\log b/\log a\notin\mathbb Q$ and $1/a,1/b$ are Pisot, then $\nu^\lambda_{a,b}$ is singular for $\lambda$ in a dense $G_\delta$ set $B\subset(0,\infty)$. This motivates (b), but singularity of $\nu^\lambda_{a,b}$ does not imply $\mathrm{Leb}(C_a+\lambda C_b)=0$.
 \item \textbf{Thickness.} By Newhouse's gap lemma ($C_a$ has thickness $a/(1-2a)$), $C_a+C_b$ contains an interval when $ab/((1-2a)(1-2b))\ge1$.
-\item \textbf{Part (a) beyond the thickness range (refereed).} B.~Solomyak \cite{Sol97}: $\mathrm{Leb}(C_a+C_b)>0$ for Lebesgue-almost every pair $(a,b)$ with $d_a+d_b>1$ (as quoted in \cite{Tak}). M.~Pourbarat \cite[Theorem~2, Proposition~3]{Pou15}: for $a_0=1.0321^{-40}\approx0.2826$ and $b_0=1.0321^{-31}\approx0.3755$ the sets $C_{a_0}$, $C_{b_0}$ have stable intersection, although the product of their thicknesses is $0.980<1$, and $C_{a_0}-\lambda C_{b_0}$ contains an interval for every $\lambda\ne0$. The ratio $\log b_0/\log a_0=\frac{31}{40}$ is rational, but stable intersection persists under small changes of $(a,b)$. So there is a neighbourhood $U$ of $(a_0,b_0)$ such that $C_a+C_b$ contains an interval for all $(a,b)\in U$; and if $\log b/\log a\notin\mathbb Q$ as well, then $C_a+\lambda C_b$ contains an interval for every $\lambda\ne0$ (by self-similarity one may assume that $|\lambda|$ is close to $1$). This answers (a) for all pairs in $U$, also in $U\cap(E\times E)$ with the exceptional set $E$ below. The size of $U$ is not given.
+\item \textbf{When is the sum a full interval?} P.~Mendes and F.~Oliveira \cite[Theorem~D]{MO94} and M.~Pourbarat \cite[Theorem~2, Corollary~3]{Pou18}: let the product of the thicknesses be less than $1$. If $\log b/\log a\notin\mathbb Q$, then $C_a+\lambda C_b\neq[0,1+\lambda]$ for every $\lambda>0$. For every rational value of $\log b/\log a$ there are pairs with $C_a+C_b=[0,2]$, for example $a=b^2$ with $b=\sqrt2-1$. In general $C_a+C_b$ is a Cantor set, or $[0,2]$, or a set with intervals and with infinitely many gaps, which accumulate at $0$ and at $2$ \cite[Theorem~A, Corollary~B]{MO94}.
+\item \textbf{Part (a) beyond the thickness range (refereed).} B.~Solomyak \cite{Sol97}: $\mathrm{Leb}(C_a+C_b)>0$ for Lebesgue-almost every pair $(a,b)$ with $d_a+d_b>1$ (as quoted in \cite{Tak}). M.~Pourbarat \cite[Theorem~2, Proposition~3]{Pou15}: for $a_0=1.0321^{-40}\approx0.2826$ and $b_0=1.0321^{-31}\approx0.3755$ the sets $C_{a_0}$, $C_{b_0}$ have stable intersection, although the product of their thicknesses is $0.980<1$, and $C_{a_0}-\lambda C_{b_0}$ contains an interval for every $\lambda\ne0$. The ratio $\log b_0/\log a_0=\frac{31}{40}$ is rational, but stable intersection persists under small changes of $(a,b)$. So there is a neighbourhood $U$ of $(a_0,b_0)$ such that $C_a+C_b$ contains an interval for all $(a,b)\in U$; and if $\log b/\log a\notin\mathbb Q$ as well, then $C_a+\lambda C_b$ contains an interval for every $\lambda\ne0$ (by self-similarity one may assume that $|\lambda|$ is close to $1$). This answers (a) for all pairs in $U$, also in $U\cap(E\times E)$ with the exceptional set $E$ below. The size of $U$ is not given. For homogeneous Cantor sets with more than two pieces an explicit pair with an irrational ratio is known: in \cite[Example~2]{Pou23} the middle-thirds Cantor set is combined with a set of eight pieces of length $\frac6{97}$, and the product of the thicknesses is $\frac23$.
 \item \textbf{Perturbations and almost every parameter.} Y.~Takahashi \cite{Tak}: arbitrarily small perturbations within the class of homogeneous Cantor sets create an interval in the sum; the ``mysterious region'' between $d_a+d_b>1$ and the thickness condition remains. For Lebesgue-almost every $\lambda$ the sum $C_a+\lambda C_b$ has positive measure (projection theorems), and Shmerkin--Solomyak \cite{ShSo} obtain absolute continuity of $\nu^\lambda_{a,b}$ outside an exceptional set of parameters.
 \item \textbf{Part (a) outside an exceptional set (2014).} P.~Shmerkin \cite[Theorem~1.3]{Shm14}: there is a set $E\subset(0,1)$ of Hausdorff dimension zero such that, for homogeneous self-similar systems with the strong separation condition, contraction ratios $\lambda_1\notin E$ and $\lambda_2$ with $\log\lambda_2/\log\lambda_1\notin\mathbb Q$, and similarity dimensions summing to more than $1$, the convolution of the uniform self-similar measures with any nonzero rescaling of the second is absolutely continuous; ``in particular, $A(F_1)+rA(F_2)$ has positive Lebesgue measure'' for every $r\neq0$. Applied to $C_a$ (the attractor of $\{ax,\,ax+1-a\}$, strongly separated for $a<\frac12$) and $C_b$: \emph{if $a\notin E$ or $b\notin E$, then $\mathrm{Leb}(C_a+\lambda C_b)>0$ for every $\lambda\neq0$}, which answers (a) for all pairs outside $E\times E$. The set $E$ is not explicit; it contains the reciprocals of all Pisot and Salem numbers \cite[after Proposition~2.3]{Shm14}, so (b) is untouched.
 \item \textbf{Part (b) for integers (unrefereed preprints, December 2026).} J.~Branch \cite[Theorem~1]{Bra26}: if $p,q\ge3$ are multiplicatively independent integers, then $\mathrm{Leb}(C_{1/p}+\lambda C_{1/q})=0$ for a dense $G_\delta$ set of $\lambda>0$. In particular the answer to (b) is positive for $a=1/4$, $b=1/3$. More generally, let $p,q\ge2$ be independent integers, $1\le d<p$, $1\le e<q$, and let $K_{p,d}=\{\sum_{i\ge1}\varepsilon_ip^{-i}:\varepsilon_i\in\{0,1,\dots,d\}\}$; if $\frac d{p-1}+\frac e{q-1}<1$, then $K_{p,d}+\lambda K_{q,e}$ is a null set for a dense $G_\delta$ set of $\lambda>0$, and otherwise it is a finite union of intervals for every $\lambda>0$. The anonymous preprint \cite{An26} gives a self-contained proof for the pair $(3,4)$ and extends the argument \cite[Theorem~3.2]{An26} to all compact sets $A,B$ with $pA\subset A+\Z$ and $qB\subset B+\Z$ for which $A+B$ does not cover $\R/\Z$. This contains the case of arbitrary finite digit sets $D_1,D_2\subset\Z$: the sum $\{\sum_{j\ge0}d_jp^{-j}:d_j\in D_1\}+\lambda\{\sum_{j\ge0}d_jq^{-j}:d_j\in D_2\}$ is a null set for a dense $G_\delta$ set of $\lambda>0$ if $\frac{\max D_1-\min D_1}{p-1}+\frac{\max D_2-\min D_2}{q-1}<1$. We checked the proofs; the argument is short. Put $A=\{\sum_{i\ge1}\varepsilon_ip^{-i}\}$ and $B=\{\sum_{i\ge1}\varepsilon_iq^{-i}\}$, $\varepsilon_i\in\{0,1\}$, so that $C_{1/p}=(p-1)A$ and $C_{1/q}=(q-1)B$. For a dense $G_\delta$ set of $t>0$ there are $n_j,m_j\to\infty$ with $\delta_j=tp^{n_j}-q^{m_j}\to0$. Since $p^nA\subset A+\Z$ and $q^mB\subset B+\Z$, we get $p^{n_j}(A+tB)\subset A+B+\Z+\delta_jB$. As $A+B\subset[0,\frac1{p-1}+\frac1{q-1}]\subset[0,\frac56]$, the sets $p^{n_j}(A+tB)$ avoid a fixed interval modulo $1$ for all large $j$, and this is possible only if $\mathrm{Leb}(A+tB)=0$.
 \item \textbf{Part (b) for the example of the source, from a refereed theorem.} G.~Tsoukalas et al.\ \cite{Tso26} (statement and a short proof, which we checked, in Appendix~B.4 of the arXiv version~2): let $A$ and $B$ be the sets of nonnegative integers that have only the digits $0,1$ in base $3$ and in base $4$, respectively; then $A+B$ has lower density $0$ (an answer to Erd\H{o}s problem~125). This implies $\mathrm{Leb}(C_{1/3}+\lambda C_{1/4})=0$ for a dense $G_\delta$ set of $\lambda\ne0$. Derivation: let $C_3=\{\sum_{i\ge1}\varepsilon_i3^{-i}\}$, $C_4=\{\sum_{i\ge1}\varepsilon_i4^{-i}\}$, $\varepsilon_i\in\{0,1\}$, and $g(\tau)=\mathrm{Leb}(C_3+\tau C_4)$; so $\mathrm{Leb}(C_{1/3}+\lambda C_{1/4})=2g(3\lambda/2)$ for $\lambda>0$. If $3^k\le N<3^{k+1}$, $4^m\le N<4^{m+1}$ and $\tau=4^m/3^k$, then $3^k(C_3+\tau C_4)\subset\bigl((A+B)\cap[0,N)\bigr)+[0,\frac56]$, and so $g(\tau)\le\frac52\,\#\bigl((A+B)\cap[0,N)\bigr)/N$; hence $\inf_{(1/4,3)}g=0$. Since $g(3\sigma)\le3g(\sigma)$, $g(\sigma/4)\le g(\sigma)\le2g(\sigma/4)$ and $\log3/\log4\notin\mathbb Q$, the infimum of $g$ over every open interval is $0$; as $g$ is upper semicontinuous, Baire's theorem gives the claim. For $\lambda<0$ use $C_{1/4}=1-C_{1/4}$.
 \item \textbf{Nonlinear factors (2026 preprint).} Algom--Rodriguez Hertz--Wang \cite{ARW} prove $\mathrm{Leb}(\operatorname{supp}\mu+t\operatorname{supp}\nu)>0$ for every $t\neq0$ when the dimensions sum to more than $1$, but only when one factor comes from a $C^2$ IFS that is not $C^2$-conjugate to a linear one; affine pairs $C_a,C_b$ are not covered.
-\item \textbf{Most recent confirmation of openness.} For (a): Gorodetski, Luna and Wood \cite{GLW} (October 2026), on the conjecture of Palis (the sum of two dynamically defined Cantor sets generically has measure zero or contains an interval), a theorem of Moreira and Yoccoz: ``An analogous conjecture for affine Cantor sets is still open''. Jin--Sahlsten \cite{JS26} (unrefereed, Nov 2026) state Shmerkin's theorem, with its zero-dimensional exceptional set, as the current result for homogeneous systems. Takahashi \cite{Tak} (2019): ``The problem is still open for affine Cantor sets. Even for the case of middle-$\alpha$ Cantor sets this question has not yet completely settled.'' Apart from \cite{Pou15} no result for a fixed pair outside the thickness range was found (December 2026); the 2026 results need nonlinearity.
-\item \textbf{What remains open.} Part (a) for pairs with both $a,b\in E$ for which the thickness condition fails and which do not lie in Pourbarat's open set $U$ (in particular for pairs of Pisot numbers $1/a$, $1/b$ with $(\frac1a-2)(\frac1b-2)>1$, such as the pair $(3,4)$ of the source). No explicit pair with $\log b/\log a\notin\mathbb Q$ in the region between $d_a+d_b>1$ and the thickness condition is in the literature, since neither the size of $U$ nor an explicit point of $(0,1)\setminus E$ is known. (The number $a^*$ constructed in the sheet of problem N189 is a computable point of $(0,1)\setminus E$, not a number in closed form. For $17\le M\le722$ the pairs $(a^*,\frac1M)$ lie in this region, $\log M/\log a^*\notin\mathbb Q$, and $\mathrm{Leb}(C_{a^*}+\lambda C_{1/M})>0$ for every $\lambda\neq0$.) Part (b) for the pairs of Pisot numbers $1/a$, $1/b$ that are not covered by the theorem and Remark~(1) of Section~\ref{sec:own}.
+\item \textbf{Most recent confirmation of openness.} For (a): Gorodetski, Luna and Wood \cite{GLW} (October 2026), on the conjecture of Palis (the sum of two dynamically defined Cantor sets generically has measure zero or contains an interval), a theorem of Moreira and Yoccoz: ``An analogous conjecture for affine Cantor sets is still open''. Jin--Sahlsten \cite{JS26} (unrefereed, Nov 2026) state Shmerkin's theorem, with its zero-dimensional exceptional set, as the current result for homogeneous systems. Takahashi \cite{Tak} (2019): ``The problem is still open for affine Cantor sets. Even for the case of middle-$\alpha$ Cantor sets this question has not yet completely settled.'' For central Cantor sets with $\log b/\log a\notin\mathbb Q$ outside the thickness range nothing was found beyond \cite{Pou15} and the results with exceptional sets quoted above (December 2026); the 2026 results need nonlinearity.
+\item \textbf{What was open before the work below.} Part (a) for pairs with both $a,b\in E$ for which the thickness condition fails and which do not lie in Pourbarat's open set $U$, such as the pair $(3,4)$ of the source. No explicit pair of central Cantor sets $C_a$, $C_b$ with $\log b/\log a\notin\mathbb Q$ in the region between $d_a+d_b>1$ and the thickness condition was in the literature, since neither the size of $U$ nor an explicit point of $(0,1)\setminus E$ is known. (The number $a^*$ constructed in the sheet of problem N189 is a computable point of $(0,1)\setminus E$, not a number in closed form. For $17\le M\le722$ the pairs $(a^*,\frac1M)$ lie in this region, $\log M/\log a^*\notin\mathbb Q$, and $\mathrm{Leb}(C_{a^*}+\lambda C_{1/M})>0$ for every $\lambda\neq0$.) Part (b) for all pairs of Pisot numbers $1/a$, $1/b$ that are not both integers and for which the thickness condition fails.
 \end{itemize}
 
 \section{Our progress}\label{sec:own}
-\textbf{Partial result on part (b): the answer depends on the pair of Pisot numbers.} For a Pisot number $\theta$ with minimal
+Theorem~A is an explicit example for part (a); it does not answer the general question in part. Theorem~B is a partial answer to part (b). What remains open is
+stated at the end of the section.
+
+\subsection*{A. An explicit example for part (a)}
+We say that a pair $(a,b)$ lies \emph{below the thickness line} if $\frac{ab}{(1-2a)(1-2b)}<1$, that is, if $(\frac1a-2)(\frac1b-2)>1$, so that Newhouse's gap
+lemma gives nothing.
+
+\begin{quote}
+\textbf{Theorem A.} Let $a=0.2826$ and $b=0.3755$. Then $d_a+d_b>1$, $\log b/\log a\notin\mathbb Q$ and
+$\frac{ab}{(1-2a)(1-2b)}=0.980\ldots<1$. Nevertheless
+\[
+C_a+C_b\supset[0.0002,\,1.9998],
+\]
+and $C_a+\lambda C_b$ contains a non-degenerate interval for every real $\lambda\neq0$. In particular $\mathrm{Leb}(C_a+\lambda C_b)>0$ for every
+$\lambda\ne0$.
+\end{quote}
+
+\noindent\emph{Proof} (computer-assisted, in exact arithmetic). We have $b=751/2000$ and $a=1413/5000$, and the prime number $751$ divides none of $1413$, $2000$,
+$5000$. So $a^m\neq b^n$ for all integers $m,n\ge1$, and $\log b/\log a$ is irrational. Moreover $d_a,d_b>\frac12$ because $a,b>\frac14$, and the product of the
+thicknesses is $353721/360884$. Put $K_a=C_a-\frac12$, $K_b=C_b-\frac12$, $\alpha=\frac{1-a}2$ and $\beta=\frac{1-b}2$. Then $K_a=\{\sum_{j\ge0}\pm\alpha a^j\}$, $K_b=\{\sum_{j\ge0}\pm\beta b^j\}$ and
+$C_a+\mu C_b=\frac{1+\mu}2+K_a+\mu K_b$. For $\mu>0$ and $c\in\R$ consider the four maps
+\[
+A_\pm(\mu,c)=\Bigl(\frac\mu a,\ \frac{c\mp\alpha}a\Bigr),\qquad B_\pm(\mu,c)=\bigl(b\mu,\ c\mp\beta\mu\bigr);
+\]
+they correspond to the choice of the first sign in $K_a$ and in $K_b$. Let $\mathcal R$ be a bounded set of pairs $(\mu,c)$ on which $\mu$ is bounded away
+from $0$, and suppose that every point of $\mathcal R$ is mapped into $\mathcal R$ by at least one of the four maps. \emph{Then $c\in K_a+\mu K_b$ for every
+$(\mu,c)\in\mathcal R$.} Indeed, if we follow the maps inside $\mathcal R$, then after $n$ maps of type $A$ and $m$ maps of type $B$ we have a point
+$(\mu',c')\in\mathcal R$ with
+\[
+c=\sum_{j<n}\pm\alpha a^j+\mu\sum_{j<m}\pm\beta b^j+a^nc',\qquad \mu'=\mu\,b^ma^{-n}.
+\]
+Since $\mu'$ stays between two positive constants, $n$ and $m$ both tend to infinity, and $a^nc'\to0$.
+
+A set $\mathcal R$ of this kind was found by computer. The interval $[M_0,M_K]=[0.30119421,\,3.32057938]$ is divided into $K=9602$ intervals
+$[M_k,M_{k+1}]$, and over each of them $\mathcal R$ is a product $[M_k,M_{k+1}]\times R_k$, where $R_k$ is a finite union of closed intervals with rational end
+points ($16\,907$ intervals altogether). (One starts with all $|c|\le\frac{1+\mu}2$ and removes again and again the points for which the following check
+fails; after $22$ rounds nothing more is removed.) If $c\in\pm\alpha+a\bigcap_jR_j$, where $j$ runs over all indices for which $[M_j,M_{j+1}]$ meets $[M_k/a,M_{k+1}/a]$, then
+$A_\pm(\mu,c)\in\mathcal R$ for all $\mu\in[M_k,M_{k+1}]$; for $B_\pm$ there is a similar set of points $c$. The check consists of finitely many comparisons
+of rational numbers, which show that every $R_k$ is covered by these four sets. Over $\mu=1$ the set $\mathcal R$ contains all $c$ with
+$|c|\le0.9998$, and this gives $C_a+C_b\supset[0.0002,1.9998]$. Over every $\mu\in[M_0,M_K]$ it contains an interval. If $\lambda>0$, then there are
+$n,m\ge0$ with $\mu=\lambda b^ma^{-n}\in[M_0,M_K]$, because $M_K/M_0>1/b$; and $C_a+\lambda C_b\supset a^nC_a+\lambda b^mC_b=a^n(C_a+\mu C_b)$. For
+$\lambda<0$ use $C_b=1-C_b$. \hfill$\square$
+
+\smallskip The properties of $\mathcal R$ were checked by independently written programs. Two other sets of this kind, found in different ways, also give the
+statement on all $\lambda$, with the smaller intervals $[0.01,1.98]$ and $[0.68,1.32]$ for $\lambda=1$. Each of them was checked by independently written programs as well.
+
+\smallskip\noindent\emph{Credit and novelty.} The existence of such pairs is known: almost every pair in Pourbarat's open set $U$ has the properties in Theorem~A,
+apart from the explicit interval. New as far as we can tell (searches of December 2026) is only that a pair is named and that the interval is explicit. The method is
+that of the recurrent compact sets of Moreira and Yoccoz \cite{MY}. Pourbarat \cite{Pou15} applied it to the pair $(a_0,b_0)$ of Section~\ref{sec:prev}, for which
+$\log b_0/\log a_0$ is rational; the pair of Theorem~A is his pair rounded to four decimals, and it was not known whether it belongs to $U$. By
+\cite[Theorem~D]{MO94} we have $C_a+C_b\ne[0,2]$ for this pair. So $C_a+C_b$ has infinitely many gaps, all of them in $[0,0.0002]\cup[1.9998,2]$, and they accumulate
+at $0$ and at $2$ \cite[Lemma~1.1]{MO94}. It is not known whether $a$ or $b$ belongs to the exceptional set $E$ of \cite{Shm14}.
+
+\subsection*{B. Part (b): the answer depends on the pair of Pisot numbers}
+For a Pisot number $\theta$ with minimal
 polynomial $P$ write $1/P(z)=\sum_{n\in\Z}p_nz^n$ for $|z|=1$. The series converges absolutely, because $P$ has no zero on the unit
 circle. Put $\Lambda(\theta)=\sum_{n\in\Z}|p_n|$.
 
 \begin{quote}
-\textbf{Theorem.} Let $0<a,b<\frac12$.
+\textbf{Theorem B.} Let $0<a,b<\frac12$.
 \begin{itemize}
 \item[(i)] Let $1/a$ and $1/b$ be Pisot numbers with $\log b/\log a\notin\mathbb Q$ and $\Lambda(1/a)+\Lambda(1/b)<1$. Then
 $\{\lambda\neq0:\mathrm{Leb}(C_a+\lambda C_b)=0\}$ is a dense $G_\delta$ subset of $\R\setminus\{0\}$.
@@ -134,21 +191,46 @@ hence that $C_a$ is a set of uniqueness; for $T=1$ his condition is $\Lambda(1/a
 December 2026) is the combination of these ingredients for two different Pisot numbers: part (i) for pairs that are not both integers, the examples, and
 the observation that both answers occur in (b).
 
-\smallskip\noindent\emph{What remains open.} Part (b) for the pairs of Pisot numbers to which neither (i), also in the form of Remark~(1), nor (ii)
-applies; for all of them $(\frac1a-2)(\frac1b-2)>1$. For two integers the conditions in (i) and (ii) are complementary; for other Pisot numbers they are not. For example, let
-$1/a=1+\sqrt2$ and let $q=1/b\ge3$ be an integer. Then $\Lambda(1/a)+\Lambda(1/b)=\frac{2+\sqrt2}4+\frac1{q-1}$, and $d_a+d_b>1$ if and only if $q\le25$. For $q=3,4$ all sums
-$C_a+\lambda C_b$, $\lambda\neq0$, contain intervals by (ii); for $8\le q\le25$ they are null sets for a dense $G_\delta$ set of $\lambda$ by (i); for
-$q=5,6,7$ neither (i) nor (ii) applies. Part (a) is not touched.
+% ----- further results: insert a new \subsection*{C. ...} here -----
+
+\subsection*{What remains open}
+\begin{itemize}
+\item \emph{Part (a).} The answer is yes if $a\notin E$ or $b\notin E$ \cite{Shm14}, and if $(\frac1a-2)(\frac1b-2)\le1$ (gap lemma). So the remaining question is:
+\begin{quote}
+\emph{Let $a,b\in E$, $d_a+d_b>1$, $\log b/\log a\notin\mathbb Q$ and $(\frac1a-2)(\frac1b-2)>1$. Is $\mathrm{Leb}(C_a+C_b)>0$?}
+\end{quote}
+For individual pairs below the thickness line a positive answer that does not refer to $E$ is known only near Pourbarat's pair: in his open set $U$ and for the pair of
+Theorem~A. The answer is not known for
+$a=\frac14$, $b=\frac13$, the example of the source, nor for any of the pairs with $d_a+d_b>1$ in Theorem~B(i). For the latter $C_a+\lambda C_b$ is a null set for a dense
+set of $\lambda$, but $\lambda=1$ is out of reach of that proof (Remark~(4)).
+\item \emph{Part (b).} Let $1/a$ and $1/b$ be Pisot numbers with $\log b/\log a\notin\mathbb Q$ and $d_a+d_b>1$. The answer is yes for the pairs in Theorem~B(i),
+also in the form of Remark~(1), and no for the pairs in Theorem~B(ii). The remaining question is:
+\begin{quote}
+\emph{Let $(\frac1a-2)(\frac1b-2)>1$ and $\Lambda^*(1/a)+\Lambda^*(1/b)\ge1$, where $\Lambda^*(\theta)=\inf_{c>0}\sum_{n\in\Z}\|c\theta^n\|$. Is there
+$\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$?}
+\end{quote}
+For two integers this case does not occur, because then the conditions in (i) and (ii) are complementary. For other Pisot numbers it does. For example, let
+$1/a=1+\sqrt2$ and let $q=1/b\ge3$ be an integer. Then $\Lambda(1/a)+\Lambda(1/b)=\frac{2+\sqrt2}4+\frac1{q-1}$, and $d_a+d_b>1$ if and only if $q\le25$. For
+$q=3,4$ all sums $C_a+\lambda C_b$, $\lambda\neq0$, contain intervals by (ii); for $8\le q\le25$ they are null sets for a dense $G_\delta$ set of $\lambda$ by (i);
+for $q=5,6,7$ neither (i) nor (ii) applies, and according to a numerical computation Remark~(1) does not help.
+\end{itemize}
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\smallskip\noindent Audit record: \texttt{targets/cantor-sums-pisot/AUDIT.md}.
+\smallskip\noindent Audit records:\\
+\texttt{targets/cantor-sums-2/AUDIT.md} (Theorem~A; the derivation from \cite{Tso26} in Section~\ref{sec:prev}),\\
+\texttt{targets/cantor-sums-measure/AUDIT.md} (Theorem~A, first proof),\\
+\texttt{targets/cantor-sums-pisot/AUDIT.md} (Theorem~B).
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
 \bibitem{PS} Y.~Peres, P.~Shmerkin, \emph{Resonance between Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{29} (2009), no.~1, 201--221.
 \bibitem{Sol97} B.~Solomyak, \emph{On the measure of arithmetic sums of Cantor sets}, Indag.\ Math.\ (N.S.) \textbf{8} (1997), no.~1, 133--141.
 \bibitem{Pou15} M.~Pourbarat, \emph{Stable intersection of middle-$\alpha$ Cantor sets}, Commun.\ Contemp.\ Math.\ \textbf{17} (2015), no.~5, 1550030; arXiv:1306.5879.
+\bibitem{Pou18} M.~Pourbarat, \emph{On the arithmetic difference of middle Cantor sets}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{38} (2018), no.~9, 4259--4278; DOI 10.3934/dcds.2018186.
+\bibitem{Pou23} M.~Pourbarat, \emph{Topological structure of the sum of two homogeneous Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{43} (2023), no.~5, 1712--1736; DOI 10.1017/etds.2021.156.
+\bibitem{MO94} P.~Mendes, F.~Oliveira, \emph{On the topological structure of the arithmetic sum of two Cantor sets}, Nonlinearity \textbf{7} (1994), no.~2, 329--343; DOI 10.1088/0951-7715/7/2/002.
+\bibitem{MY} C.~G.~Moreira, J.-C.~Yoccoz, \emph{Stable intersections of regular Cantor sets with large Hausdorff dimensions}, Ann.\ of Math.\ (2) \textbf{154} (2001), no.~1, 45--96.
 \bibitem{GLW} A.~Gorodetski, A.~Luna, W.~Wood, \emph{On sums of ``small'' Cantor sets}, arXiv:2610.17005 (12 Oct 2026).
 \bibitem{Tso26} G.~Tsoukalas et al., \emph{Advancing mathematics research with AI-driven formal proof search}, Science \textbf{394} (2026), no.~6820, 234--239, DOI 10.1126/science.aej2213; arXiv:2605.22763.
 \bibitem{Ngu} K.~D.~Nguyen, \emph{Algebraic numbers and Fourier analysis: Salem's third problem}, arXiv:2604.18875 (20 Apr 2026).

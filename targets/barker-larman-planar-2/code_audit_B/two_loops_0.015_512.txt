@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+delta=0.015 kappa=0.0300  zeta0=1.13e-11 X0=840.00 stages=2 gap=10 nodes=[32, 512, 12] bits=900
+side +1 stage 0 X=840.00 zeta=1.14e-11 sup|rho|=2.4171e-139 mean=2.5e-253 tail=1.3e-254 quad=e/(kap zeta)^4=1.8e-89 [12s]
+side -1 stage 0 X=840.00 zeta=1.14e-11 sup|rho|=5.3077e-144 mean=1.2e-262 tail=2.2e-264 quad=e/(kap zeta)^4=3.9e-94 [22s]
+side +1 stage 1 X=850.00 zeta=8.43e-12 sup|rho|=9.7359e-150 mean=1.6e-169 tail=1.1e-161 quad=e/(kap zeta)^4=2.4e-99 [388s]
+side -1 stage 1 X=850.00 zeta=8.43e-12 sup|rho|=2.1332e-154 mean=3.4e-174 tail=2.4e-166 quad=e/(kap zeta)^4=5.2e-104 [761s]
+side +1 stage 2 X=860.00 zeta=6.25e-12 sup|rho|=3.2187e-160 mean=3.1e-163 tail=1.1e-161 quad=e/(kap zeta)^4=2.6e-109 [774s]
+side -1 stage 2 X=860.00 zeta=6.25e-12 sup|rho|=6.6825e-165 mean=4.6e-168 tail=2.4e-166 quad=e/(kap zeta)^4=5.4e-114 [787s]
+total time 787s

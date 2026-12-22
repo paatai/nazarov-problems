@@ -53,5 +53,10 @@ Nothing in N020 and N021. Related: (i) bumps ‖u^{1/p′}‖_{A,Q} with a Young
 - `paper/mini-observations/main.tex`: lines 232–240 ("It is open in the refereed literature …", "we have not checked it").
 - Generated or older lists: `OPEN_STATUS.md`, `REPORT.md` (line 189), `README.md`, `catalog/papers/P087.md` (P087-Q1, Q2: assessments of 6 December).
 
+## Extension, NOT YET VERIFIED (22 December 2026, 00:25 PT)
+`constructor_A2.md` (md5 30f3b097226ca25be29c3d98ad9ca34f), statements for a blind reconstruction in `blind_statements_A2.md` (md5 0002c6036851663700709e9e8c68ca33). It claims: (1) the theorem for every nondecreasing function Φ with the same integral condition, hence Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg for all Young functions (point (i) above); (2) constants that are linear in the integral, and this is optimal (point (ii) above); (3) separated entropy bumps with the first power of the penalty for all 1 < p < ∞; (4) Lerner's conjecture (6.4) on bumps that depend on the averages. All of this follows from one principle for sparse sums, whose new part is an entropy estimate (Lemma 3 there). **Read only by its author, who is the recorder.** It is not on the sheets and not in the index. It needs a hostile audit and a blind reconstruction.
+
+The paper draft `paper/separated-bumps/main.tex` contains this extension with complete proofs, and in its Section 6 the verified proof for Young functions. See its STATUS.md.
+
 ## Recorded
 Sheets N020 and N021 (solved), 22 December 2026, 00:02 PT. A paper is in preparation: `paper/separated-bumps/`.

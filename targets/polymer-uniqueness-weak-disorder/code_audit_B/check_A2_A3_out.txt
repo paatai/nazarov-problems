@@ -1,0 +1,9 @@
+largest errors of the explicit formulas: {'4.1': '4.3e-14', 'B7': '4.4e-13', 'cons': '0.0e+00', 'vi': '3.4e-13', 'dens': '8.2e-15'}
+
+A2 Section 4.2: constants (d=3, m=2d+5)
+  p=2 theta=0.125 alpha=1 C'=1: M=5120 n=74240 N=380113920; all inequalities hold: True
+  p=2 theta=0.125 alpha=0.25 C'=200: M=208896 n=243712 N=50910670848; all inequalities hold: True
+  p=1.7 theta=0.02 alpha=0.5 C'=60: M=497372 n=963658 N=479297004148; all inequalities hold: True
+
+A3 Lemma 9 / (T3), 40 random mixtures: rel. error of G'=g E O: 3.2e-08; max Var/(g^2 E O) = 1.000 (<=1); min ||F_b'||_p/||F_b||_q = 1.0000 (>=1); max ratio of E F^-3 = 0.991 (<=1)
+A3 Proposition 6: violated choices of exponents: 0
