@@ -23,7 +23,7 @@ Read: `constructor_A.md` completely (twice, the second time after my own derivat
 | Remark 3.2 and Section 4 (what is sharp) | VALID |
 | Hypothesis (H): at most n−1 zeros for r ≤ εn | not claimed; correctly described as stronger and open |
 
-**Required fixes: none.** Section 7 has four optional remarks (one sentence each).
+**Required fixes: none.** Section 7 has four optional remarks.
 **Novelty: new as far as we can tell** (Section 5).
 **Status that follows for the sheet: solved (positive answer).** Wording in Section 8.
 
@@ -95,7 +95,7 @@ Every line below was derived again on paper; the numbers were recomputed.
 | Hayman 1973 (Pacific J. Math. 44) | n−1 for ΩR < max(0.025, 0.15n^{−1/2}) | original |
 | Voorhoeve 1976 (Math. Z. 151, 277–294) | rectangles: 2(n−1) + (sides × spreads)/2π; intervals: (n−1) + (b−a)Δ/2π | original: these are the results announced in the introduction |
 | van der Poorten 1977 (Enseign. Math. 23, 19–38), survey, received 20 October 1976 | quotes the bounds above, "2(σ−1) + (4/π)ΩR" of Voorhoeve as the best one, and Voorhoeve's σ−1 for R < 1/(8Ω), σ > 4 | Section 4 and the list of references |
-| Voorhoeve 1979 (report ZW 133/79) | Laplace transforms of measures on arcs: 3n+4TΛ, "it may be possible to improve the constant" | original |
+| Voorhoeve 1979 (report ZW 133/79) | a related class, Laplace transforms of measures on arcs of length Λ: 3n+4TΛ in discs of radius T, n a number defined by the variation of the measure, "by standard techniques (see e.g. Tijdeman)" | original |
 | Khovanskii–Yakovenko 1996 | n−1 + (1/π)·ℓ(Λ)·diam U ≤ n−1 + (2/π)(√n+1)·diam Λ·diam U | original |
 | Novikov–Shapiro 2016 (arXiv:1503.04026, Theorem 15) | quote the bound of 1996 as the known one, and the papers of the 1970s as the essential progress | original |
 | Novikov–Yakovenko 2023 (survey, arXiv:2302.03513, §3.5.1) | describe the same Rolle-type method; no better bound | original |
@@ -103,8 +103,8 @@ Every line below was derived again on paper; the numbers were recomputed.
 | Friedland 2026 (arXiv:2606.24823) | C(n+ΩR) | original |
 
 - For frequencies on a segment, or on a curve of bounded length, the bound (n−1)+O(ΩR) was known (1996). For general complex frequencies the known bounds have a factor 2 (or 1+ε) in front of n−1, or √n in front of r.
-- **Voorhoeve's thesis** (*Zeros of exponential polynomials*, Leiden 1977, 72 pp.) is not available to us. One automatic summary of a web search attributed to it, and to an alleged note in Indag. Math. 38 (1976), 46–49, a bound "n−1+CRΔ". I checked this: pages 46–49 are van der Poorten's paper on *p-adic* exponential polynomials, and no source supports the attribution. Against it: the survey of 1977 by his co-author calls 2(σ−1)+(4/π)ΩR what "one can do better"; his own report of 1979 still has the coefficient 3; Khovanskii and Yakovenko (1996), who start from his work, give his bound with 2(d−1) and call the growth of the excess unclear.
-- Searches of today: arXiv (33 queries), zbMATH Open (24, with the reviews), Crossref, OpenAlex (all works citing Tijdeman 1971, Voorhoeve 1976, Khovanskii–Yakovenko 1996, Hayman 1973, the translation of Nazarov 1992, and Claeys–Wielonsky 2013), Zenodo (15 queries), web (10). No bound (n−1)+O(Δr) for general frequencies, and no text on Problem 1.
+- **Voorhoeve's thesis** (*Zeros of exponential polynomials*, Leiden 1977, 72 pp.) is not available to us. One automatic summary of a web search attributed to it, and to an alleged note in Indag. Math. 38 (1976), 46–49, a bound "n−1+CRΔ". I checked this: pages 46–49 are van der Poorten's paper on *p-adic* exponential polynomials, and no source supports the attribution. Against it: the survey of 1977 by his co-author calls 2(σ−1)+(4/π)ΩR what "one can do better"; his own report of 1979 on a related class has the coefficient 3 and refers to the thesis only for a version of Jensen's formula; Khovanskii and Yakovenko (1996), who start from his work, give his bound with 2(d−1) and call the growth of the excess unclear.
+- Searches of today: arXiv (33 queries), zbMATH Open (24, with the reviews), Crossref, OpenAlex (titles of all works citing Tijdeman 1971, Voorhoeve 1976, Khovanskii–Yakovenko 1996, Hayman 1973, the translation of Nazarov 1992, and Claeys–Wielonsky 2013), Zenodo (15 queries), web (10). No bound (n−1)+O(Δr) for general frequencies, and no text on Problem 1.
 
 **Novelty verdict: new as far as we can tell** (Theorem 1 and Corollaries 2–4). The tools are classical. I did not find the use of two radii, one for the frequencies and one for the zeros, in the sources above; they use one large circle for the zeros and Jensen's formula, or Rolle-type arguments.
 
@@ -114,7 +114,7 @@ Every line below was derived again on paper; the numbers were recomputed.
 
 All programs are mine and were written from the statement (or, for the first item, from the formulas of the lemmas). None of this is used in the verdict.
 
-1. **`code_audit_A/identity.py`** (output `identity_output.txt`). For random frequencies and zeros, simple and multiple, n = 1, 2, 3, 6, 12, 30, 60 and q = 0,…,3, 120 digits: both sides of (2.1), with p[z_1,…,z_N,w] on the left, agree up to a relative error 2·10^{−121}. The estimates for Q⁺/Q⁻, B⁺/ρ^N, Φ and the sum hold in every case. The true norm of the operator is between 10^{−10} and 10^{−5}, far below S.
+1. **`code_audit_A/identity.py`** (output `identity_output.txt`). For random frequencies and zeros, simple and multiple, n = 1, 2, 3, 6, 12, 30, 60 and q = 0,…,3, 120 digits: both sides of (2.1), with p[z_1,…,z_N,w] on the left, agree up to a relative error 2·10^{−121}. The estimates for Q⁺/Q⁻, B⁺/ρ^N, Φ and the sum hold in every case. The true norm of the operator is at most 1.3·10^{−5} in all cases, far below S (S itself need not be < 1 in these tests, because q was taken smaller than 190r).
 2. **`code_audit_A/extremal.py`** (output `extremal.txt`). Smallest radius r of a disc that contains n−1+q zeros of some sum of n exponentials with frequencies in the closed unit disc. Unknowns: all frequencies and all zeros; local optimization from random starts and from the example of item 4, multiple points allowed. The values are upper bounds for the true minimum. For n = 2 the exact values qπ/2 are found.
 
    | n | q = 1 | q = 2 | q = 3 | q = n (item 4) |
@@ -127,7 +127,7 @@ All programs are mine and were written from the statement (or, for the first ite
    | 8 | 3.5073 | 4.7136 | – | 11.285 |
 ROW10
 
-   Theorem 1 says that q/r ≤ C. The largest quotient in the table is 0.72. For q = 1 the radius grows by about 0.3 when n grows by 1; so the numbers do not contradict (H), and they show that the interesting range of Theorem 1 is r comparable to n or larger.
+   Theorem 1 says that q/r ≤ C. The largest quotient in the table is 0.72. For q = 1 the radius grows by about 0.3 when n grows by 1; so the numbers do not contradict (H). For q ≥ 3 and n ≥ 6 only few runs converge, and no value is given.
 3. **`code_audit_A/many_frequencies.py`** (output `many_frequencies.txt`). n = 3, 6, 12, 24, 40; n−1 zeros prescribed (concentrated at a point, at two or three points, on a circle, on a grid, at random; at the scales 0.12n, 0.3n, 0.6n, n), frequencies on a circle, on a grid, on a segment, near two or three points, at random. The coefficients come from linear algebra with up to several thousand bits; all other zeros in |z| ≤ R (R between 1.2n and 3n) from certified root isolation; then all discs with centre 0 or at a zero are counted. The largest value of (number of zeros − (n−1))/r is 0.763, 0.819, 0.712, 0.690, 0.500 for n = 3, 6, 12, 24, 40 (168, 119, 167, 166, 61 configurations); it always occurs for the frequencies on the circle, near the example of item 4.
 4. **`code_audit_A/roots_of_unity.py`** (output `roots_of_unity.txt`). Σ_k ω^k e^{ω^k z}, ω = e^{2πi/n}: a zero of order n−1 at 0 and n zeros on each of a sequence of circles, the first one of radius 4.233, 5.553, 6.949, 8.379, 11.285, 17.153, 34.808 for n = 3, 4, 5, 6, 8, 12, 24. The excess divided by r is 0.69–0.72 at the first circle and increases to (n/π)·sin(π/n) as r → ∞ (0.975 reached for n = 12, r = 357). So C ≥ 1; no example with excess/r > 1 was found.
 

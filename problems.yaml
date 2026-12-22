@@ -2224,6 +2224,7 @@ problems:
   - large deviations
   - lattice animals
   recorded: '2026-12-22 05:36 PT'
+  recorded_commit: '585e34d3'
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -8043,6 +8044,7 @@ problems:
   - entropy conditions
   - Hamilton–Jacobi equations
   recorded: '2026-12-22 05:36 PT'
+  recorded_commit: '585e34d3'
 - id: N236
   slug: is-every-f-subset-of-the-circle-a-set-of-converg
   title: Is every F_σδ subset of the circle a set of convergence of a power series?

@@ -73,10 +73,10 @@ The first diff applies after `code_audit1/fixes.diff`, the second one after `cod
 
 ## References
 
-- Not seen in the original by any auditor: Sinai, Finner, Betz–Spohn, Birkner–Sun, Berger–Toninelli, Ioffe–Velenik, Mukherjee 2022. Finner's inequality is proved in the paper; what is said about the others agrees with later papers that were opened.
+- Not seen in the original by any auditor: Sinai, Finner, Betz–Spohn, Birkner–Sun, Berger–Toninelli, Ioffe–Velenik, Mukherjee 2022. Finner's inequality is proved in the paper. The abstracts of Betz–Spohn, Ioffe–Velenik and Mukherjee 2022 were read during the merge; what the paper says about the others agrees with later papers that were opened.
 - Kifer 1997: the theorem number and the diffusive scale are quoted through Hurth–Khanin–Navarro Lameda–Nazarov. The abstract on the publisher's page (opened today) says that the potential is a white noise with spatial parameters; so the noise is independent on disjoint time intervals, as the paper says.
 - Boldrighini–Minlos–Pellegrinotti 2002: only the abstract is known; the paper says so.
-- [Sh26] and [Che24] are unrefereed preprints; the paper reports what they state.
+- [Sh26] (Theorems 1.3 and 1.5) and [Che24] (Theorems 2.4 and 2.5) are unrefereed preprints; their statements were read, their proofs were not checked. The paper only reports what they state.
 
 ## Corrections elsewhere (tested on copies, not applied)
 

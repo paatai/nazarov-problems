@@ -51,7 +51,7 @@ combination of Nazarov's count with this standard inequality.
 
 **F3 (precision, end of Section 7 and of the sheet text).** "a family of counterexamples … built from digit sets in {0,…,n−1}^r": this is proved for
 the cube model on 𝕋^r, and for digit maps Σ_j k_jN_j whose N_j grow fast enough, depending on the set. For a fixed base (N_j = b^j) Proposition 4
-gives nothing. Say "in the cube model, for fixed n and R" (a family of unions with C(E,·) → ∞ and μ(E) bounded below).
+does not apply directly. Say "in the cube model, for fixed n and R" (a family of unions with C(E,·) → ∞ and μ(E) bounded below).
 
 **F4 (notation on the sheet).** The letter F_{R,J} is already used on the sheet for the function of item (ii) (translates), and G_{R,K}, H_{q_0},
 F^{arc}_{R,k} are used too. Use another letter, for example M_{R,J}.

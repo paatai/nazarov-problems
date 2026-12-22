@@ -38,7 +38,7 @@ Audit 1: ACCEPT WITH FIXES, fatal 0, major 1, minor 15 (points 1–16). Audit 2:
 | Section 10, before the proof of Theorem 4 | the argument that the set of these β is an interval is credited to the proof of Corollary 2.3 of Mukherjee, Shamov and Zeitouni | it is the same argument |
 | reference [MV20] | the corrigendum and addendum (75 (2022), no. 7, 1642–1653) is added | Crossref |
 
-**What was checked during the merge.** Each changed passage was compared with its source: the theorems named in 1-1 to 1-9 and 2-m3 were read in the arXiv or preprint versions, the new bibliographic data were compared with Crossref. The two changed sentences in the proof of Proposition 7.1 and the new sentence of 1-15 were derived again. The final PDF was read once from beginning to end.
+**What was checked during the merge.** Each changed passage was compared with its source: the statements named in 1-1, 1-2, 1-4 to 1-9 and 2-m3 were read in the arXiv or preprint versions; for 1-3 the introduction of Polzer's paper and the abstracts of the other two. The data of the new journal articles were compared with Crossref. The two changed sentences in the proof of Proposition 7.1 and the new sentence of 1-15 were derived again. The final PDF was read once from beginning to end.
 
 ## Draft 1 (22 December 2026, 04:49 PT)
 
