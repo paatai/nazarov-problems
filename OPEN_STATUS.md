@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 46, SOLVED: 53 (total 256).
+Counts: STILL OPEN: 112, PARTIALLY SOLVED: 46, UNCLEAR: 39, SOLVED: 59 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogued problems have one. Details are in the problem sheets.
@@ -162,6 +162,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED | N095: partial |
 | P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED | — |
 | P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED | N207: partial |
+| P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | PARTIALLY SOLVED | N213: partial |
 | P129-Q1 | Lebesgue constants of Leja points in the complex plane | PARTIALLY SOLVED | N162: partial |
 | P131-Q1 | Uniqueness of global solutions (one force, one solution) in weak disorder | PARTIALLY SOLVED | N214: partial |
 | P131-Q2 | Factorization formula in the fully continuous setting | PARTIALLY SOLVED | N215: partial |
@@ -184,8 +185,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P026-Q2 | Disc version with capacity | UNCLEAR | N147: partial |
 | P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR | N148: answered |
 | P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | UNCLEAR | N149: partial |
-| P032-Q1 | the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform | UNCLEAR | — |
-| P032-Q2 | how to use Burkholder's function without subordination | UNCLEAR | — |
 | P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR | N084: partial |
 | P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | UNCLEAR | — |
 | P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | — |
@@ -210,11 +209,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | UNCLEAR | — |
 | P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | — |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
-| P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR | — |
-| P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR | — |
-| P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | UNCLEAR | N213: partial |
-| P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR | — |
-| P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR | — |
 | P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | UNCLEAR | — |
 | W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR | N227: answered |
 | ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | SOLVED | — |
@@ -240,6 +234,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P025-Q1 | Milman's question on ψ₂-directions | SOLVED | — |
 | P027-Q1 | (1.3) without unconditionality | SOLVED | — |
 | P030-Q1 | Principal values for general CZOs on nonhomogeneous spaces | SOLVED | — |
+| P032-Q1 | the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform | SOLVED | — |
+| P032-Q2 | how to use Burkholder's function without subordination | SOLVED | — |
 | P034-Q5 | Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound | SOLVED | — |
 | P044-Q3 | Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$? | SOLVED | — |
 | P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED | — |
@@ -264,8 +260,12 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P114-Q1 | the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\)) | SOLVED | — |
 | P114-Q3 | does scalar sparse domination imply convex body domination? | SOLVED | — |
 | P116-Q1 | Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question) | SOLVED | — |
+| P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | SOLVED | — |
 | P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | SOLVED | — |
 | P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | SOLVED | — |
+| P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | SOLVED | — |
+| P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | SOLVED | — |
+| P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | SOLVED | — |
 | P137-Q6 | Lutwak's question IK = cK | SOLVED | — |
 | P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED | — |
 | W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | SOLVED | — |
@@ -1656,7 +1656,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 
 ### P032-Q1: the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform
 - Statement: For 1 < p < ∞, the Beurling–Ahlfors transform has L^p(ℂ) norm exactly p* − 1, where p* = max(p, p').
-- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint by established authors, arXiv:2609.28311, also supported by a machine-checked formalization).
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint by established authors, arXiv:2609.28311, also supported by a machine-checked formalization).
 - Evidence:
   - The claim: A. Agazzi, K. Astala, R. Bañuelos, G. Bruno, G. Cassese, D. Faraco, A. Guerra, M. Hormozi, B. Kirchheim, A. Koski, V. Kovač, J. Kristensen, F. Pasqualotto, I. Prause, E. Saksman, V. Šverák, L. Székelyhidi, R. Tione, A. Volberg and H. Yang, "Sharp Higher Integrability Theory, Part I: The L^p-norm of the Beurling–Ahlfors transform", arXiv:2609.28311 (v2 2026-10-08, unrefereed). Abstract: "We confirm a conjecture posed by T. Iwaniec in 1982".
   - Its structure: Theorem 1 proves quasiconvexity of an explicit Burkholder–Šverák-type integrand on 2×2 matrices. Corollary 2 gives ‖B‖_p = p* − 1 through the known reduction (Baernstein–Montgomery-Smith 1999; compare A. Guerra, arXiv:2608.23388, which proves quasiconvexity on symmetric matrices only).
@@ -1673,15 +1673,17 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - WebSearch on the 2026 status (5 results; exact string not retained, see the shared log);
   - sources of 2609.28311, 2608.23388, 2611.23073, 2610.31888, 2610.32444 and 2610.19410 grepped; repository cloned. 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=refereeing a long proof, not solving; suggested angle=none.
+- 2026-12-21: **SOLVED (preprint).** Agazzi–Astala–Bañuelos and 17 coauthors, "Sharp Higher Integrability Theory, Part I: The L^p-norm of the Beurling–Ahlfors transform", arXiv:2609.28311v2 (8 Oct 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1 (quasiconvexity of the Burkholder–Šverák integrand on 2×2 matrices) and Corollary 2: ‖B‖_p = p* − 1 for every 1 < p < ∞. Complete proof (two pages) checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_A.md`, block N015; `catalog/recheck/second_check_N015_N016.md`); the public formalization was rebuilt in the second check, but the status does not rest on it. No objection found. Nothing of the question stays open.
 
 ### P032-Q2: how to use Burkholder's function without subordination
 - Statement: Find a way to compose Burkholder's function (or an exact Bellman function) with heat extensions of second-order Riesz transforms, where only ∂_t(R_1²φ) = ∂²_{x1}φ holds rather than subordination, in order to remove the factor 2.
-- Status: UNCLEAR (methodological).
+- Status: SOLVED (preprint) as to its aim, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (methodological).
 - Evidence: the aim (sharp norm) is claimed achieved by arXiv:2609.28311 through quasiconvexity, a route that avoids this question. Space-time Brownian motion approaches (Bañuelos–Méndez-Hernández 2003; Bañuelos–Janakiraman 2008) give 1.575(p−1). Guerra (arXiv:2608.23388) gives quasiconvexity on symmetric matrices.
 - Most recent confirmation of openness: none (the question is not posed in later work).
 - Best known results now: see P032-Q1.
 - Searches done: citing works of P032 (77); as for P032-Q1. 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=no fixed target now that the main goal is claimed; suggested angle=none.
+- 2026-12-21: **SOLVED (preprint) as to its aim.** Corollary 2 of arXiv:2609.28311v2 (see P032-Q1) composes Burkholder's function b with the pair (Bφ, φ) without subordination and without heat extensions: ∫ b(Bφ, φ) ≤ 0 for p ≥ 2 and every φ ∈ L^p(ℂ); this gives ‖B‖_p = p − 1. Proof checked independently twice (same files as for P032-Q1). Not answered: a composition with heat extensions. Remark of this project (short proof on the sheet N016; one check only): t ↦ ∫ b(Bφ_t, φ_t) is in general not monotone along the heat flow.
 
 ### P034-Q1: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces
 - Statement: On a closed smooth surface $(S,g)$, is there $a=a(g)>0$ such that for all $\lambda\ge3$, every eigenfunction $f_\lambda$ and every metric disc $D$ with $\{f_\lambda>0\}\cap\frac12D\ne\varnothing$, $\operatorname{Area}(\{f_\lambda>0\}\cap D)\ge a\operatorname{Area}(D)/\log\lambda$? (Equivalently, $\operatorname{Area}\{F>0\}\ge c/\log\beta^*(F)$ for $\Delta F+qF=0$ in $\mathbb D$ with $\|q\|_\infty<\varepsilon_0$ and $F(0)=0$.)
@@ -4104,7 +4106,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 
 ### P120-Q1: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
 - Statement: For every n and every f : {−1,1}^n → ℝ, is √(2/π) · E|f − Ef| ≤ E|∇f|, with |∇f| = (Σ_j ((f(x) − f(S_j x))/2)²)^{1/2}?
-- Status: UNCLEAR (claimed solved by a self-archived Oct 2026 preprint whose main theorems are machine-checked in Lean 4, and independently by an unrefereed AI-assisted Nov 2026 preprint). There is no refereed human-readable proof yet.
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by a self-archived Oct 2026 preprint whose main theorems are machine-checked in Lean 4, and independently by an unrefereed AI-assisted Nov 2026 preprint). There is no refereed human-readable proof yet.
 - Evidence:
   - Tomar, "The L1 Poincaré constant of the Hamming cube", preprint DOI 10.5281/zenodo.23524863 (21 Oct 2026). Proves that the optimal constant is √(π/2), i.e. the inequality above with sharp constant.
     - It comes with a public Lean 4 development (tag v3). Its README states that the main theorems use only the standard axioms and contain no `sorry`.
@@ -4119,6 +4121,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - Texts of 1811.05584, 2602.20462 and 2611.09620 read; README and theorem files of the Lean repository checked.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (verification); key difficulty=refereeing;
   suggested angle=not a research target.
+- 2026-12-21: **SOLVED (preprint).** First public proof: T. S. Tomar (October 2026, DOI 10.5281/zenodo.23524863), Theorem 1.1; independent proof of a stronger inequality: Han–Wang, arXiv:2611.09620v1 (6 Nov 2026), Corollary 6.1 with q = 2. Both unrefereed; automated assistance disclosed by the authors. E|f − Ef| ≤ √(π/2) E|∇f| for all n and all real f, sharp. Complete proof checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_G.md`, block N206; `catalog/recheck/second_check_N206.md`); the status does not rest on the public formalization, which was rebuilt in the second check. Condensed proof on the sheet N206. Not part of the question, and open: complex-valued f.
 
 ### P120-Q2: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
 - Statement: For 1 ≤ p < 2, what are the optimal dimension-free constants c_p and T_p in c_p (E|f|^p − |Ef|^p) ≤ E|∇f|^p and T_p E|f − Ef|^p ≤ E|∇f|^p, over all n and all real f on {−1,1}^n?
@@ -4211,7 +4214,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 
 ### P125-Q1: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
 - Statement: For 1 ≤ p ≤ q < ∞ and z ∈ ℂ, is T_z (multiplying the degree-k Walsh part by z^k) a contraction L^p → L^q on {−1,1}^n for all n iff |p − 2 − z²(q − 2)| ≤ p − |z|²q? The open cases were 2 < p < q < 3 and 3/2 < p < q < 2.
-- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted 2026 preprint of Yi C. Huang and Paata Ivanisvili, a co-author of the paper). The authors state: "All mathematical arguments and proofs in the final manuscript were checked and written by the authors."
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted 2026 preprint of Yi C. Huang and Paata Ivanisvili, a co-author of the paper). The authors state: "All mathematical arguments and proofs in the final manuscript were checked and written by the authors."
 - Evidence: Yi C. Huang and Paata Ivanisvili, "The missing two-point inequality in Weissler's conjecture", arXiv:2607.19769 (v1 22 Jul 2026, v2 18 Sep 2026; AI tools acknowledged). From the abstract: "We prove the remaining strict off-diagonal cases through the corresponding two-point inequality. Our argument gives a self-contained proof for every 2 < p ≤ q < ∞ and, by duality, for every 1 < p ≤ q < 2". The proof is a flow argument. Related: Wu, arXiv:2611.00835 (the case p > q); Paata Ivanisvili–Kalantzopoulos (Proc. Amer. Math. Soc. 2026, Gaussian setting).
 - Most recent confirmation of openness (before the claim): the paper (IMRN 2022) and the 2026 abstract: "remained open in the ranges 2 < p ≤ q < 3 and 3/2 < p ≤ q < 2".
 - Best known results now: claimed complete. Refereed: everything except the two open ranges (Bonami, Beckner, Weissler 1979; the diagonal p = q in the paper).
@@ -4221,10 +4224,11 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - arXiv abstract page of 2607.19769 (versions; no journal reference).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (checking the short flow argument would be quick); key difficulty=refereeing;
   suggested angle=not a research target.
+- 2026-12-21: **SOLVED (preprint).** Huang–Ivanisvili, "The missing two-point inequality in Weissler's conjecture", arXiv:2607.19769v2 (18 Sep 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1.1 (2 < p ≤ q < ∞) and Step 5 (1 < p ≤ q < 2); with Weissler 1979, Theorem 2′ (p ≤ 2 ≤ q), and the trivial case p = 1 this is the full conjecture. Complete proof checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_G.md`, block N212; `catalog/recheck/second_check_N212.md`). Conflict of interest recorded: the curator is a co-author of the preprint; both checks were made by other readers.
 
 ### P125-Q2: Heat smoothing conjecture (Mendel–Naor), real-valued case
 - Statement: For each p ∈ (1,∞), are there c, C > 0 such that ‖e^{−tΔ}f‖_p ≤ C e^{−cdt}‖f‖_p for all t ≥ 0, all n ≥ d and all real f on {−1,1}^n with Walsh spectrum in {|S| ≥ d}?
-- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN: only weaker versions are known).
+- Status: PARTIALLY SOLVED (preprints), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20), STILL OPEN (2026-12-06).
 - Re-check of 2026-12-20 (`catalog/recheck/H2.md`): S. Heilman, P. Ivanisvili, "Markov–Bernstein inequalities and heat smoothing below L²" (note of 18 Nov 2026; its abstract states that the proofs were produced by AI; no arXiv version or DOI) claims failure for 1 < p < 2 in Gauss space and on the cube. A Hexagon preprint, 2612.03357v2 (17 Dec 2026; primarily AI-generated, no part checked by a human; machine-checked formalization), claims ‖e^{−tΔ}f‖_p ≤ e^{−λt}‖f‖_p with λ = (p−1)d/(256p²L(d)²), L(d) = 1 + ⌊log₂ d⌋, for 2 ≤ p < ∞. Both are unrefereed, so the problem is UNCLEAR and is not attacked further.
 - Evidence:
   - K. Domelevo, P. Durcik, V. Fragkiadaki, O. Klein, D. Oliveira e Silva, L. Slavíková, B. Wróbel, "Dimension-free estimates for low degree functions on the Hamming cube", Studia Math. (2025), arXiv:2401.07699v2, Proposition 1.8.
@@ -4244,6 +4248,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - Texts of 2401.07699 and 2208.00472 read.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=dimension-free L^p control of the heat semigroup on tail spaces, i.e. a d-linear Bernstein–Markov inequality for scalar functions; the paper's diagonal complex-hypercontractivity route only gives exponent 2 − α_p;
   suggested angle=take the claimed off-diagonal Weissler region (P125-Q1, p < q) as a working hypothesis, feed it into the paper's sector argument, and see how much the exponent improves.
+- 2026-12-21: **PARTIALLY SOLVED (preprints).** For 1 < p < 2 the conjecture is false, also in its weak form: Heilman–Ivanisvili, "Markov–Bernstein inequalities and heat smoothing below L²" (note of 18 Nov 2026, no arXiv version; unrefereed; automated assistance disclosed by the authors), Theorems 1 and 2: the supremum of ‖e^{−(u/d)Δ}f‖_p/‖f‖_p over all n ≥ d ≥ 1 and real f in the d-tail is 1 for every u > 0, and inf ‖Δf‖_p/(d‖f‖_p) = 0. For p ≥ 2: ‖e^{−tΔ}f‖_p ≤ e^{−λt}‖f‖_p with λ = ((p−1)/(256p²))·d/(1+⌊log₂ d⌋)² (Cortooms, Hexagon preprint 2612.03357v2, Theorem 1; unrefereed; automated assistance disclosed by the author). Both proofs checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_G.md`, block N213; `catalog/recheck/second_check_N213.md`). Conflict of interest recorded: the curator is a co-author of the note. Still open: the conjecture for every p > 2 (the factor (log d)²); for 1 < p < 2 the best power of d and the levels d ≥ θn. For each fixed p the weak form, the form with C = 1 and the conjecture are equivalent (tensor powers).
 - Our progress (verified, from `problems.yaml`): N213 — partial; see [sheet](problems/N213-heat-smoothing-conjecture-mendel-naor-real-value/problem.pdf), `targets/heat-smoothing-real/AUDIT.md`.
 
 ### P126-Q1: Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$
@@ -4305,23 +4310,25 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 
 ### P128-Q1: Landis' conjecture (sharp exponential form) for real potentials in the plane
 - Statement: For real measurable $V$ on $\mathbb R^2$ with $|V|\le1$ and real $u$ solving $\Delta u+Vu=0$, does $|u(x)|\le e^{-C|x|}$ (with $C$ a large absolute constant) force $u\equiv0$? Equivalently, can the $\sqrt{\log}$ loss in LMNN be removed?
-- Status: UNCLEAR (claimed disproved in an unrefereed preprint of 25 Nov 2026)
+- Status: SOLVED (preprint), negative answer, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed disproved in an unrefereed preprint of 25 Nov 2026)
 - Evidence: Kukavica & Xu, "The sharp logarithmic loss in vanishing order for real planar Schrödinger equations", arXiv:2611.33801 v1 (25 Nov 2026). Their acknowledgments state: "The authors have used AI tools to assist with the proofs and writing." Theorem (Decay at infinity), verified in the source: "There exist real u,V∈C^∞(R²) satisfying Δu=Vu on R², with u(0)=‖u‖_∞=1 and ‖V‖_∞≤1, such that for some c>0 and r_0>2, sup_{|x|=r}|u(x)|≤exp(−cr√(log r)), r≥r_0"; and "Thus the exponential form of the Landis conjecture fails in the plane even for real potentials." The paper also claims that the local LMNN bound $e^{-CR\log^{3/2}R}$ is sharp, and that the vanishing order for $|V|\le M$ is $\asymp\sqrt{M\log M}$, answering Kukavica's question in 2D. If correct, LMNN's Theorem 1.1 (Invent. Math. 241 (2025) 465–508, DOI 10.1007/s00222-025-01340-1: decay $e^{-C|x|\sqrt{\log|x|}}$ implies $u\equiv0$) is sharp up to constants, and the answer to Q1 is negative. Context: Le Balc'h–Souza (Anal. PDE 19 (2026) 1061–1106) extend the LMNN-type estimates to bounded real drifts; survey by Fernández-Bertolin–Stan–Roncal (2026). The preprint is 11 days old, with no citations or independent check.
 - Most recent confirmation of openness: as of 25 Nov 2026, from Kukavica–Xu themselves: "Whether the factor √(log|x|) can be removed, that is, whether the conjecture holds in its original exponential form for real planar potentials, remained open."
 - Best known results now: positive, $e^{-C|x|\sqrt{\log|x|}}$ decay forces $u\equiv0$ (LMNN 2025); claimed negative, nonzero solutions decaying like $e^{-c|x|\sqrt{\log|x|}}$ (Kukavica–Xu 2026).
 - Searches done: arXiv `all:"Landis conjecture"` 30 (sorted by date, newest scanned); zbMATH "Landis conjecture" 41 and "Landis conjecture counterexample" 1; OpenAlex full-text "Landis conjecture" 78; P128 citing works (61); WebSearch "Landis conjecture plane real potential counterexample sqrt log decay sharp 2026" (5), "mathoverflow Landis conjecture …" (5), "Kalai OR Tao blog 2026 Landis conjecture counterexample Frank Ivanisvili" (5); TeX source of 2611.33801 read. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (as verification); key difficulty=checking a long AI-assisted one-pole construction (sign pattern near the pole, potential bound $\|V_k\|\asymp k^2/\log k$);
   suggested angle=verify Kukavica–Xu's planar construction theorem and its decay-at-infinity corollary.
+- 2026-12-21: **SOLVED (preprint), negative answer.** Kukavica–Xu, "The sharp logarithmic loss in vanishing order for real planar Schrödinger equations", arXiv:2611.33801v1 (25 Nov 2026; unrefereed; automated assistance disclosed by the authors), Theorem 4: real $u,V\in C^\infty(\mathbb R^2)$, $\Delta u=Vu$, $|V|\le1$, $u\not\equiv0$, $|u(x)|\le e^{-c|x|\sqrt{\log|x|}}$ for large $|x|$. So the exponential form is false for every $C$; the weak form ($e^{-|x|^{1+\varepsilon}}$) is true by LMNN, Theorem 1.1. Complete proof checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_C2.md`, block N097; `catalog/recheck/second_check_N097.md`). An unpublished example of Logunov and Nazarov (2024) with the same rate is reported in the survey arXiv:2412.00788v2. Nothing of the question remains open.
 
 ### P128-Q2: Landis' conjecture for real potentials in dimensions $n\ge3$
 - Statement: For $n\ge3$, real $V$ with $|V|\le1$ and real $u$ solving $\Delta u+Vu=0$ on $\mathbb R^n$: does $|u|\le e^{-C|x|}$ (strong form) or $|u|\le e^{-|x|^{1+\varepsilon}}$ (weak form) imply $u\equiv0$?
-- Status: UNCLEAR (claimed disproved in an unrefereed preprint of 1 Aug 2026; already cited as settled by others)
+- Status: SOLVED (preprint), negative answer, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed disproved in an unrefereed preprint of 1 Aug 2026; already cited as settled by others)
 - Evidence: Frank & Ivanisvili, "Counterexamples to the Landis conjecture in dimensions three and higher", arXiv:2608.00802 v1 (1 Aug 2026). zbMATH (903121810) lists it as a preprint; an aggregator quotes its AI disclosure: "The authors acknowledge the use of AI tools". Theorem 1, verified in the source: for $n\ge3$ there are a nonzero real $u\in C^\infty(\mathbb R^n)$ and a real $V\in C^\infty\cap L^\infty$ with $-\Delta u+Vu=0$ and $|u(x)|\le C_n\exp(-c_n|x|^{4/3})$. This disproves the strong form, and the weak form for $\varepsilon<1/3$. Meshkov's theorem (valid even for complex $V$) shows $4/3$ is optimal, so faster decay is impossible. The authors write: "our construction does not work in dimension n=2". Others already treat it as settled: Ueberschaer, arXiv:2608.07276 ("In dimension n≥3, the conjecture was recently shown to be false by Frank and Ivanisvili"); Kukavica–Xu 2026 ("For real potentials, Frank and Ivanisvili [FI] recently obtained the same rate of decay in all dimensions n≥3"). Related: Filonov–Krymskii, arXiv:2311.14491 (cylinder $\mathbb R\times\mathbb T^d$, real: fastest decay $e^{-c|t|}$ for $d=1,2$ and $e^{-c|t|^{4/3}}$ for $d\ge3$); Feng–Gan–Jiang–Lin, arXiv:2610.01615 (3D real potentials with vanishing order $k$ and $\|V_k\|_\infty\lesssim k^{3/2}$).
 - Most recent confirmation of openness: before the claim, Frank–Ivanisvili (Aug 2026): "These real-valued versions of his questions have remained open so far."
 - Best known results now: claimed, decay $e^{-c|x|^{4/3}}$ is attainable for real potentials in $n\ge3$, which is optimal by Meshkov.
 - Searches done: as in P128-Q1; zbMATH "Landis conjecture counterexample" 1 (= Frank–Ivanisvili); TeX source of 2608.00802 read. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (as verification); key difficulty=verifying a 34-page construction;
   suggested angle=verify Theorem 1, in particular the patching of tangential frequency pairs, which is where $n\ge3$ enters.
+- 2026-12-21: **SOLVED (preprint), negative answer.** Frank–Ivanisvili, "Counterexamples to the Landis conjecture in dimensions three and higher", arXiv:2608.00802v1 (1 Aug 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1: for every $n\ge3$ real $u,V\in C^\infty(\mathbb R^n)$, $V$ bounded, $u\not\equiv0$, $-\Delta u+Vu=0$, $|u(x)|\le C_ne^{-c_n|x|^{4/3}}$. So the strong form is false for every $C$ and the weak form for every $\varepsilon<1/3$; for $\varepsilon>1/3$ it is true (Meshkov). Complete proof checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_C2.md`, block N098; `catalog/recheck/second_check_N098.md`). Conflict of interest recorded: the curator is a co-author of the preprint. Nothing of the question remains open, apart from the borderline constant at $\varepsilon=1/3$.
 
 ### P129-Q1: Lebesgue constants of Leja points in the complex plane
 - Statement: Extend Andrievskii–Nazarov to compact K ⊂ ℂ: for Leja (and τ-Leja) sequences, prove subexponential growth of the Lebesgue constants on regular K. For uniformly perfect K, prove polynomial growth, for example Λ_n ≤ Cn[diam K · e^{nG(δ)}/δ]^C. This could come from a complex substitute for the Key Lemma.

@@ -21,7 +21,7 @@ WG = 0.5 * WG
 
 def phi_integral(R, r, p, beta, eps, psi_lo, psi_hi, psi_min, m):
     """int over psi in (psi_lo, psi_hi) of |f|^p (1-|z|^2)^beta dA-density, vectorised over R."""
-    # graded towards psi_min:  psi = psi_min + s,  s = s_lo + ... ; use s = s_hi*y^m on [y_lo,1]
+    # psi = psi_min + s, s in (s_lo, s_hi)
     s_lo = np.maximum(psi_lo - psi_min, 0.0)
     s_hi = np.maximum(psi_hi - psi_min, 0.0)
     ok = s_hi > s_lo
@@ -67,14 +67,13 @@ def phi_integral(R, r, p, beta, eps, psi_lo, psi_hi, psi_min, m):
     return out
 
 
-def masses(one_minus_r, p, beta, eps, nR=4000):
+def masses(one_minus_r, p, beta, eps):
     r = 1 - one_minus_r
     al = 2 - 2 * eps / np.pi
     q0 = one_minus_r * (2 - one_minus_r) / (1 + r * r)      # (1-r^2)/(1+r^2)
     Rmax = np.log((1 + np.sqrt(1 - q0 * q0)) / q0)          # arccosh(1/q0)
     m = max(2, int(np.ceil(4 / (1 + beta))))
     # composite Gauss in R, panels of length <= 0.25, graded at the ends +-Rmax
-    edges = [0.0]
     n = max(8, int(np.ceil((Rmax - 1e-9) / 0.25)))
     base = np.linspace(0, Rmax, n + 1)
     fine = Rmax - (base[-1] - base[-2]) * 0.5 ** np.arange(1, 14)
@@ -96,8 +95,6 @@ def masses(one_minus_r, p, beta, eps, nR=4000):
         # first branch (only if R<0): alpha*Phi+eps < arcsin(c)  <=> Phi < (asin c - eps)/alpha
         phi_1 = np.where(c >= 1, 0.0, np.maximum((asc - eps) / al, 0.0))
         psi_2 = np.maximum(half - phi_1, psi_1)
-        if beta == 0 and False:
-            pass
         a = phi_integral(R, r, p, beta, eps, psi_min, np.maximum(psi_1, psi_min), psi_min, m)
         b = phi_integral(R, r, p, beta, eps, np.maximum(psi_1, psi_min), np.maximum(psi_2, psi_min), psi_min, m)
         d = phi_integral(R, r, p, beta, eps, np.maximum(psi_2, psi_min), half, psi_min, m)
@@ -142,6 +139,7 @@ if __name__ == "__main__":
         (1.5, 0.0, 1 / 2), (1.5, 0.0, 1 / 3), (1.5, 0.0, 1 / 4),                   # below / at / above
         (3, 4.0, 1 / 16), (0.5, -0.9, 1 / 16),                                     # always below
         (3, 1.0, 3 / 4), (3, 1.0, 1 / 2), (3, 1.0, 1 / 4),                         # below / at / above
+        (3, 0.0, 3 / 4), (4, 0.0, 3 / 4), (6, 0.0, 3 / 4),                         # below / at / above, eps > pi/2
     ]
     ds = [1e-1, 1e-2, 1e-3, 1e-4, 1e-6, 1e-8, 1e-10, 1e-12]
     print("\nratio m(f_r; f_r in Sigma_eps)/m(f_r; D)")

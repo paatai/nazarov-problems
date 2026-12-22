@@ -25,7 +25,7 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: $L^1$ Poincar\'e inequality on the discrete cube).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: Duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930, DOI 10.19086/da.3113 \cite{INV}. Section~1, after Corollary~1.2, around eq.~(3), p.~2; repeated in Section~3.5.1, p.~12.\\
-\textbf{Literature status:} SOLVED (preprints): yes, $\sqrt{2/\pi}$ is the sharp constant for real-valued functions; first proof by Tomar \cite{Tom}, independent proof of a stronger inequality by Han and Wang \cite{HW}, Corollary~6.1 (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} SOLVED (preprints): yes, $\sqrt{2/\pi}$ is the sharp constant for real-valued functions; first public proof by Tomar \cite{Tom}, independent proof of a stronger inequality by Han and Wang \cite{HW}, Corollary~6.1 (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} found already solved in the literature \cite{Tom,HW}; the proof was checked independently twice by this project.
 
 \section{Statement}
@@ -68,7 +68,7 @@ For every $n\ge1$ and every $f:\{-1,1\}^n\to\R$,
 \E|f-\E f|\le\sqrt{\pi/2}\;\E|\nabla f| .
 \]
 \end{theorem*}
-\noindent In \cite{HW} the statement is: for $1\le q\le2$ the inequality $\|g-\mu(g)\|_{L^1(\mu)}\le2^{2/q-1}C_q\,\mathsf B_q(g)$ holds for all $g:\{-1,1\}^N\to\R$, and the constant is optimal uniformly over $N$. Here $\mu$ is the uniform measure, $C_2=\sqrt{\pi/2}$, and $\mathsf B_2(g)$ is the infimum of $\E|v|$ over all fields $v$ on the edges with the same divergence as the gradient of $g$; so $\mathsf B_2(g)\le\E|\nabla g|$. Han and Wang report that they found the argument independently and learned of an earlier online preprint later. The two proofs have the same main steps, which are combined here.
+\noindent In \cite{HW} the statement is: for $1\le q\le2$ the inequality $\|g-\mu(g)\|_{L^1(\mu)}\le2^{2/q-1}C_q\,\mathsf B_q(g)$ holds for all $g:\{-1,1\}^N\to\R$, and the constant is optimal uniformly over $N$. Here $\mu$ is the uniform measure, $C_2=\sqrt{\pi/2}$, and $\mathsf B_2(g)$ is the infimum of $\E|v|$ over all fields $v$ on the edges with the same divergence as the gradient of $g$; so $\mathsf B_2(g)\le\E|\nabla g|$. The first public proof is Tomar's. Han and Wang report that they had a first draft in August 2026 and learned of an online preprint on the same inequality later. The two proofs have the same main steps, which are combined here.
 
 \begin{proof}[Proof \textup{(condensed from \cite{HW} and \cite{Tom})}]
 Let $\Delta=\sum_j\partial_j$ and $P_t=e^{-t\Delta}$. Let $\beta_1(s),\dots,\beta_n(s)$ be independent, equal to $1$ with probability $s$ and to $0$ with probability $1-s$. For $u\in\R^n$ put

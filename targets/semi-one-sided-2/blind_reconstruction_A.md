@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): semi-one-sided uniqueness, sparse initial segments of Taylor series (problem N134)
 
-Work started 21 December 2026, 21:47 PT; first version saved about 21:56 PT; this version 21 December 2026, PT evening. Written from `blind_statements_A.md` alone. Code: `code_blind_A/check_extremal.py`.
+Work started 21 December 2026, 21:47 PT; first version saved 21:54 PT. Written from `blind_statements_A.md` alone. Code: `code_blind_A/check_extremal.py`.
 
 ## 0. Verdict table
 

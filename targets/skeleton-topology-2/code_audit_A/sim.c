@@ -21,12 +21,14 @@ typedef double complex cd;
 #define J 32
 #define MC 48
 #define RHO 1.2
+#ifndef RG
 #define RG 16            /* lattice centres with |w| <= RG+1.2 */
+#endif
 #define KMAX 640
 #define RS 15.0          /* saddles traced in |z| < RS */
 #define RM 10.5          /* maxima counted in |z| < RM */
 #define RZ 10.5
-static double RSV = RS;
+static double RSV = RS, RGV = RG + 1.2;
 
 /* ---------- random numbers (xoshiro256++, Box-Muller) ---------- */
 static uint64_t S[4];
@@ -58,15 +60,16 @@ static cd fw(cd z) {
   for (int k = k0 + 1; k <= k1; k++) { t = t * z * isq[k]; s += xi[k] * t; }
   return s;
 }
+static cd (*FW)(cd) = NULL;      /* other functions f(z) exp(-|z|^2/2) for deterministic tests (models.c) */
 static void build(void) {
   memset(have, 0, sizeof have);
   for (int a = -RG - 2; a <= RG + 2; a++) for (int b = -RG - 2; b <= RG + 2; b++) {
-    if (a * a + b * b > (RG + 1.2) * (RG + 1.2)) continue;
+    if (a * a + b * b > RGV * RGV) continue;
     cd w = a + I * b, v[MC];
     for (int m = 0; m < MC; m++) {
       double th = 2 * M_PI * m / MC; cd u = RHO * (cos(th) + I * sin(th));
       double im = cimag(u * conj(w));
-      v[m] = fw(w + u) * exp(RHO * RHO / 2) * (cos(im) - I * sin(im));
+      v[m] = (FW ? FW(w + u) : fw(w + u)) * exp(RHO * RHO / 2) * (cos(im) - I * sin(im));
     }
     double p = 1;
     for (int j = 0; j < J; j++) { cd s = 0; for (int m = 0; m < MC; m++) s += v[m] * tw[j][m]; co[a + RG + 2][b + RG + 2][j] = s / (MC * p); p *= RHO; }

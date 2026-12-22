@@ -121,7 +121,9 @@ Read after Sections 1–6 were written: `sweep2_C2.md`, block N098.
 - *Added there:* one more citing paper, S. Campagne, arXiv:2611.21874; I opened it ("the conjecture proved to be false in dimension ≥ 3. In recent work of Frank and Ivanisvili (2026), a counterexemple …").
 - *Added here:* the cosmetic fix in Lemma 10, the rebuild of the formal proof, the numerical test with its control, the relation to Davey–Jeznach.
 
-## 8. Proposed text for the sheet
+## 8. Text for the sheet
+
+Entered in `problems/N098-*/problem.tex` on 2026-12-21, 22:17 PT, in a longer form (with an outline of the construction). The short version proposed first:
 
 Literature status: **SOLVED (negative answer)**, unrefereed source, checked twice by this project and machine-checked.
 
@@ -130,7 +132,7 @@ Literature status: **SOLVED (negative answer)**, unrefereed source, checked twic
 
 Bibliography entry to add: \bibitem{FILean} P.~Ivanisvili, \emph{LandisCounterexamples}, Lean~4/Mathlib formalization of Theorem~1 of \cite{FI26}, public code repository (December 2026). In \cite{FK23} add: Russ.\ J.\ Math.\ Phys.\ \textbf{31} (2024), 645--665.
 
-Further changes on the sheet: the bullet "Most recent confirmation of openness" should go; in "Our progress" replace "if that claim is correct, the potentials constructed there do not have this form" by "the potentials constructed there do not have this form"; "What remains" should say that the conjecture is false for general real potentials.
+Further changes, also entered: the bullet "Most recent confirmation of openness" is gone; in "Our progress" the condition "if that claim is correct" is dropped; "What remains" is updated.
 
 ## 9. Open doubts
 

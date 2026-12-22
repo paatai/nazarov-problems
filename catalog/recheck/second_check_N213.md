@@ -22,7 +22,7 @@ For 1 < p < 2 even more is true: the exponent of d is smaller than one. For ever
 
 ## 2. Sources
 
-- S. Heilman, P. Ivanisvili (curators), *Markov–Bernstein inequalities and heat smoothing below L²*, 4 pages, posted 18 November 2026 on the web page of the second author (paatai.github.io/ai-proofs, item 28). No arXiv version, no DOI. File read: SHA-256 `e1ecae5f3965e451746a3f9755da773c853f49467cea90a6697d95c47ad86efb`. Not refereed by a journal; the word "refereed" on that web page means an automated report. Automated assistance disclosed by the authors ("The proofs in this paper were produced by AI").
+- S. Heilman, P. Ivanisvili (curators), *Markov–Bernstein inequalities and heat smoothing below L²*, 4 pages, posted 18 November 2026 on the web page of the second author (list of notes, no. 28). No arXiv version, no DOI. File read: SHA-256 `e1ecae5f3965e451746a3f9755da773c853f49467cea90a6697d95c47ad86efb`. Not refereed by a journal; the word "refereed" on that web page means an automated report. Automated assistance disclosed by the authors ("The proofs in this paper were produced by AI").
 - B. Cortooms, *Almost linear heat smoothing on the Hamming cube for exponents at least two*, Hexagon preprint 2612.03357, version 2, 17 December 2026, 11 pages, with a formalization in a public code repository. Unrefereed; automated assistance disclosed by the author; the record says that no human has checked it.
 
 ## 3. Match with the question
@@ -100,7 +100,7 @@ So the level is counted with b r² although the number operator only costs r²: 
 | Theorem 1 | VALID | 4(p−1)/p² · 1/1024; Gaussian averaging for Hilbert values; differentiation of ‖f_t‖_p^p. |
 | Upper bound: no rate better than (2/p + o(1))d with constant one | VALID | exponentials e^{τx} on the Gaussian line, corrected by the first d Hermite functions of variance p/(2(p−1)); generating function with nonnegative coefficients; transfer by S_n = n^{−1/2}Σx_i. |
 
-So for p > 2 the best rate r with ‖e^{−tΔ}f‖_p ≤ e^{−rt}‖f‖_p on tails of level d satisfies ((p−1)/(256p²))·d/L(d)² ≤ r ≤ (2/p + o(1))d. Before, the best exponents of d were max{2−α_p, 1/2} < 1. The second proof in the preprint (maximum principle) was read but not checked in detail. LEANLINE
+So for p > 2 the best rate r with ‖e^{−tΔ}f‖_p ≤ e^{−rt}‖f‖_p on tails of level d satisfies ((p−1)/(256p²))·d/L(d)² ≤ r ≤ (2/p + o(1))d. Before, the best exponents of d were max{2−α_p, 1/2} < 1. The second proof in the preprint (maximum principle) was read but not checked in detail. In addition I rebuilt the author's formal proof from source (Lean 4.37.0, pinned Mathlib): the heat bound, the generator bound and the pairing bound compile and depend only on `propext`, `Classical.choice`, `Quot.sound`; the formal heat bound is the statement above. My verdict rests on the written proof.
 
 I found no other work on tails with p > 2 (web, arXiv, Hexagon; 21 Dec 2026), no proof of the full rate and no counterexample.
 
@@ -124,7 +124,9 @@ Read after Sections 1–7 were written: `sweep2_G.md`, block N213.
 - *Only here:* the appendix of the note (power saving, one reading), the upper bound 2/p in Cortooms' preprint (one reading), the remark that Mendel and Naor state their scalar question for p ≥ 2, the numerical tests.
 - *Only there, not rechecked:* the warning that Theorem 1.1 of D. Li, arXiv:1212.0183, should not be cited for this question.
 
-## 9. Proposed text for the sheet
+## 9. Text for the sheet
+
+Entered in `problems/N213-*/problem.tex` on 2026-12-21, 22:17 PT, in a longer form (outline of both arguments, equivalence of the three forms, vector-valued consequence). The short version proposed first:
 
 Literature status: **PARTIALLY SOLVED**: false for 1 < p < 2, open for p > 2.
 

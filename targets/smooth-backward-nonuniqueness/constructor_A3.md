@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # N181: corrections to `constructor_A.md` and `constructor_A2.md`, and one addition (constructor A)
 
-`constructor_A.md` (md5 769964ca6d30b30b8730394df3e73fcc) and `constructor_A2.md` (md5 cbceb124242ed976702f5b1aacc2eca1) are kept exactly as they were audited. This file contains (1) the corrections asked for by the hostile audit and by two internal proof checks, and (2) Part VII, written after the audit:
-the explicit parabolic system of Part VI in every non-quasi-analytic class. **Part VII has not been audited.** Its statement about classes for the linear and the nonlinear equation is Theorem 5(a), which was audited with a different proof; new is only that the explicit system (VI.1) can be used for all these classes.
+`constructor_A.md` (md5 769964ca6d30b30b8730394df3e73fcc) and `constructor_A2.md` (md5 cbceb124242ed976702f5b1aacc2eca1) are kept exactly as they were audited. This file contains (1) the corrections asked for by the hostile audit and by two internal proof checks, (2) Part VII, written after the audit:
+the explicit parabolic system of Part VI in every non-quasi-analytic class, and (3) Part VIII: the same with ONE scalar equation instead of a system. **Parts VII and VIII have not been audited.** Its statement about classes for the linear and the nonlinear equation is Theorem 5(a), which was audited with a different proof; new is only that the explicit system (VI.1) can be used for all these classes.
 
 ## 1. Corrections
 
@@ -96,3 +96,22 @@ $e^{-\frac\kappa8\sqrt{r_0}}$ beats all powers of $\frac1{t_*}$.
 *The solution.* By Cauchy's estimate on discs of radius $r^{-1/2}$ and Lemma 12.1(c) all derivatives of $W(\tau,\mathsf y(x))$ tend to $0$ uniformly in $|x|\le\pi$ as $\tau\to0+$; so $u,v$ are $C^\infty$ up to and across $t_*$, and $u(t,0)=W(t_*-t,0)\ne0$ for $0\le t<t_*$. $\square$
 
 *Remark.* So the explicit system (VI.1), with $\kappa$ and all norms of $q$ as small as one likes, already gives: the negative answer to the question of Nazarov and Zumbrun, all non-quasi-analytic classes of Theorem 5, and the negative answer to Problem 3.4 of Lions and Malgrange. For a paper this may be the shortest way; the block construction of the main text and Part II explain which operators $A$ admit such examples.
+
+*Numerical check of Lemma 12.1* (`code_A/check_general_measure.py`, $dn=du/\log^2u$, discretized; $r_0=10^4,10^5,10^6$): $\sup_s\operatorname{Re}D(s)/\min(s^2,|s|)\le-0.56$ (the proof needs a negative number); the left side of (VII.2) divided by $\sqrt{r_0}$, for three pairs $y,y'$ and three values of $\xi$, is at most $0.71,\ 0.34,\ 0.075$; $W$ vanishes for
+$\tau<0$ up to $10^{-44}$ (relative).
+
+---
+
+# Part VIII. One scalar equation instead of a system (not audited)
+
+> **Theorem 13.** In Theorems 10 and 12 the system (VI.1) can be replaced by the single equation $u_t=(b\partial_x)^2u+q(t,x)u$ on $\mathbb T$, $b=(1+\mathrm i\kappa\sin x)^{-1}$, with $q$ as there and $u\in C^\infty([0,\infty)\times\mathbb T;\mathbb C)$, $u(t,\cdot)\not\equiv0$ for $t<t_*$, $u=0$ for $t\ge t_*$.
+
+*Proof.* Use the reflection $x\mapsto\pi-x$ instead of the translation by $\pi$: $b(\pi-x)=b(x)$, so $(b\partial_x)^2$ commutes with it. Let $U(t,x)=\zeta(x)W(t_*-t,\mathsf y(x))$ for $|x|\le\pi$, $2\pi$-periodic (this is $u$ of VI.2), $F=U_t-(b\partial_x)^2U$, supported in $\mathsf S=\{\frac{2\pi}3\le|x|\le\frac{5\pi}6\}$, and $u(t,x)=U(t,x)+U(t,\pi-x)$. Then
+$u_t-(b\partial_x)^2u=F(t,x)+F(t,\pi-x)$, and the two terms have disjoint supports $\mathsf S$ and $\pi-\mathsf S=\{\frac\pi6\le|x|\le\frac\pi3\}$. For $x\in\mathsf S$ let $x^\flat\in[-\pi,\pi]$, $x^\flat\equiv\pi-x$ (mod $2\pi$); $|x^\flat|=\pi-|x|$, so $\zeta(x^\flat)=1$ and
+$$u(t,x)=W(\tau,\mathsf y(x^\flat))\Bigl(1+\zeta(x)\frac{W(\tau,\mathsf y(x))}{W(\tau,\mathsf y(x^\flat))}\Bigr)\qquad(x\in\mathsf S).$$
+As before $\operatorname{Im}(\mathsf y(x)-\mathsf y(x^\flat))=-2\kappa\cos x\ge\kappa$, so the quotient is at most $e^{C-\frac{3\kappa}4\sqrt{r_0}}\le\frac12$, also for the complex $\tau$ used in Cauchy's estimate. So $q=F/u$ on $\mathsf S$, $q(t,x)=q(t,\pi-x)$ on $\pi-\mathsf S$, $q=0$ elsewhere is smooth and satisfies the estimates of VI.2, VII.2 with the same proof, and
+$u_t=(b\partial_x)^2u+qu$. $u(t,0)=W(t_*-t,0)\ne0$ for $t<t_*$. $\square$
+
+*Numerical check* (`code_A/check_scalar_equation.py`, $\theta=\frac34$, $\kappa=0.3$, 60 digits): relative residual of the equation at ten points, among them points of $\mathsf S$ and $\pi-\mathsf S$ with $|qu|$ up to $1.1\,|(b\partial_x)^2u|$: at most $10^{-31}$; $\max_x|q|=1.3\cdot10^{-4},\ 1.4\cdot10^{-16},\ 2.2\cdot10^{-31}$ at $\tau=0.07,0.05,0.04$.
+
+*Remark.* This settles item 4 of the list V.2 of `constructor_A2.md` (a single scalar equation with complex coefficients): backward uniqueness can fail there too.

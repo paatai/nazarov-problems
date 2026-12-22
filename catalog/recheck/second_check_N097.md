@@ -110,7 +110,9 @@ Read after Sections 1–6 were written: `sweep2_C2.md`, block N097.
 - *Added here:* the test on the zeros of Re F, the lower bound in Lemma 5, the numerical decay of the product, the exterior-domain and "for every C" versions of the question, the table of related work.
 - *Added there:* nothing that changes this report.
 
-## 8. Proposed text for the sheet
+## 8. Text for the sheet
+
+Entered in `problems/N097-*/problem.tex` on 2026-12-21, 22:17 PT, in a longer form (with an outline of the construction). The short version proposed first:
 
 Literature status: **SOLVED (negative answer)**, unrefereed source, checked twice by this project.
 
@@ -119,7 +121,7 @@ Literature status: **SOLVED (negative answer)**, unrefereed source, checked twic
 
 Bibliography: keep `KX26` and `FSR26`; in `KX26` write "arXiv:2611.33801v1 (25 Nov 2026), unrefereed preprint".
 
-Further changes on the sheet: the bullets "Why not counted as solved" and "Most recent confirmation of openness" should go; in Section "Our progress" replace "if that claim is correct, the potential constructed there does not have …" by "the potential constructed there does not have …", and "What remains" by a note that the conjecture is false for general real potentials.
+Further changes, also entered: the bullets "Why not counted as solved" and "Most recent confirmation of openness" are gone; in Section "Our progress" the sheet no longer says "if that claim is correct, the potential constructed there does not have …" but "the potential constructed there does not have …", and "What remains" is updated.
 
 ## 9. Open doubts
 
