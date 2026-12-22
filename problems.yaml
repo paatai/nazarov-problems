@@ -4240,6 +4240,7 @@ problems:
     locator: Section 6
   papers:
   - central-section-perimeters
+  - constant-section-perimeters-r3
   target: central-section-perimeters-3
   progress: full
   result: solved
