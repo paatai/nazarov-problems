@@ -50,3 +50,6 @@ start 47 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -7.86e-
 start 48 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -7.48e-02, end log(R/R_ell)=+4.001e-06 after 2796 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [160s]
 start 49 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.31e-01, end log(R/R_ell)=+3.871e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [163s]
 start 50 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.17e-01, end log(R/R_ell)=+3.802e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [166s]
+start 51 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.08e-01, end log(R/R_ell)=+4.001e-06 after 2735 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [168s]
+start 52 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.98e-01, end log(R/R_ell)=+3.877e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [171s]
+start 53 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.93e-01, end log(R/R_ell)=+3.867e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [174s]

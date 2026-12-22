@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Output of return_set.py (Proposition 4.2 of the paper), exact arithmetic
+
+python3 return_set.py 2826 2826 3755 3755 10000
