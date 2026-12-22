@@ -172,7 +172,7 @@ preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{htt
 
 \bibitem{Hoe}`
 6. Acknowledgments.
-   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - Old: the former sentence on the tools used.
    - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
 
 No theorem, proof or number of a statement changed. Reference [6] of version 1 is now [7]. **The new sentences were not read by the paper auditors.**

@@ -2,10 +2,11 @@ Curated by Paata Ivanisvili
 
 # AD-regular reflectionless measures for the n-Riesz transform in codimension at least two (N051, N052(b)): partial results
 
-Constructor A. Started Tuesday 22 December 2026, 00:07 PT. This version: 03:06 PT, 22 December 2026.
+Constructor A. Started Tuesday 22 December 2026, 00:07 PT. This version: 03:12 PT, 22 December 2026.
 
 **Status: PARTIAL.** The question (is every n-AD-regular reflectionless measure in R^d, 2<=n<=d-2, a multiple of H^n on an n-plane?) is **not** settled here. Proved for all 2<=n<=d-1: a convexity property of the potential with a sharp case of equality, a quasi-minimality property of the support modulo 2, a flatness criterion of Alt–Caffarelli–Friedman type, and for d=n+2 a half-space theorem.
-Proved for *good pairs* (n,d) (min(n,d-n)<=3, or d<=11, see 1.2): flatness if the potential has an affine minorant on the support that touches it (in particular if the potential is constant on the support, for all cones, and for measures with nearly equal regularity constants c_0, C_0), and a dichotomy for the singular set: **either μ is flat, or every blow-down of μ has a singular set S that contains 0 and has infinite H^{n-1} measure in every ball centred on S.**
+Proved for *good pairs* (n,d) (min(n,d-n)<=3, or d<=11, see 1.2): **μ is flat as soon as the boundary modulo 2 of its support has locally finite mass** — for instance if the support is a Lipschitz graph, a bi-Lipschitz image of R^n or a properly embedded Lipschitz submanifold, or if the set S of its singular points is empty or satisfies H^{n-1}(S∩B)<∞ for all balls B. So a non-flat example must have a non-empty singular set with H^{n-1}(S∩B)=∞ for every ball B centred on S.
+Also for good pairs: flatness if the potential has an affine minorant on the support that touches it (in particular if the potential is constant on the support, for all cones, and for measures with nearly equal regularity constants c_0, C_0), and connectedness properties of the support.
 What is missing for the full answer is stated as one precise lemma in Section 10. *Not claimed:* flatness in general; existence of non-flat examples; anything about measures that are not AD-regular.
 
 The results for good pairs use the positivity of a quadratic form proved in `targets/riesz-square-function/constructor_A.md` (audited in this project, not refereed). The codimension one case n=d-1 (Theorem 1 of `targets/constant-potential-flat`, also audited here and not refereed) is used in the equality case of Theorem 1 and in Theorems 3 and 4. Uniform rectifiability (N046) is not used.
@@ -42,13 +43,16 @@ If the left side is 0 for one X and one E, then μ is flat.
 **Theorem 5 (good pairs).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0). If there are x in Σ and ℓ in R^d with u(y)>=u(x)+ℓ.(y-x) for all y in Σ, then μ is flat. In particular μ is flat
 (i) if u is constant on Σ; (ii) if μ is n-homogeneous about a point of Σ (a cone); (iii) if C_0<=(1+ε)c_0, where ε=ε(n,d)>0.
 
-**Theorem 6 (good pairs).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0).
-(a) Every connected component of Σ is unbounded, and so is every component of {x in Σ: u(x)<=c}, c in R.
-(b) S is porous in Σ and μ(S)=0. There are K,c>0, depending on d,n,c_0,C_0, such that for x in S and r>0 there is y in S with r<=|y-x|<=Kr and u(y)<=u(x)-c|y-x|. Every component of S is unbounded, and H^1(S∩B(x,r))>=cr for x in S, r>0.
-(c) If x in S and r>0, then the boundary modulo 2 of Σ has infinite mass in B(x,r), and H^{n-1}(S∩B(x,r))=∞.
-(d) If μ is not flat, then every blow-down μ_∞ of μ has 0 in S(μ_∞). So *μ is flat if it has one blow-down μ_∞ with H^{n-1}(S(μ_∞)∩B(0,1))<∞.*
+**Theorem 6 (good pairs; boundary modulo 2).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0). Then μ(S)=0 and S is porous in Σ; let ∂[Σ] be the boundary of the n-chain modulo 2 defined by Σ, a flat (n-1)-chain supported in S.
+(a) If x in S and r>0, then ∂[Σ] has infinite mass in B(x,r), and H^{n-1}(S∩B(x,r))=∞.
+(b) If ∂[Σ] has finite mass in every ball, then μ is flat. In particular μ is flat if S=∅; if H^{n-1}(S∩B)<∞ for every ball B; if Σ=f(R^n) with a bi-Lipschitz map f: R^n->R^d (for example a Lipschitz graph, with any constant); or if Σ is a properly embedded n-dimensional Lipschitz submanifold of R^d.
+(c) Consequently, if μ is not flat, then S != ∅ and H^{n-1}(S∩B(x,r))=∞ for all x in S, r>0.
 
-(For flat μ and for S=∅ the statements about S are void.)
+**Theorem 7 (good pairs; connectedness and descent).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0).
+(a) Every connected component of Σ is unbounded, and so is every component of {x in Σ: u(x)<=c}, c in R.
+(b) There are K,c>0, depending on d,n,c_0,C_0, such that for x in S and r>0 there is y in S with r<=|y-x|<=Kr and u(y)<=u(x)-c|y-x|. Every component of S is unbounded, and H^1(S∩B(x,r))>=cr for x in S, r>0.
+
+
 
 ---
 
@@ -64,6 +68,7 @@ If the left side is 0 for one X and one E, then μ is flat.
 | Theorem 4 | [proved, given codimension one] | [CF], [BR, Theorem 2] |
 | Theorem 5 | [conditional on the positivity theorem of [RSF] for good pairs] | [RSF, Theorem 2', (5.5), Lemma 6.1], [BR, Theorem 2] |
 | Theorem 6 | [conditional on the same] | Theorems 2, 5; Fleming's rectifiability theorem |
+| Theorem 7 | [conditional on the same] | Theorems 2, 5 |
 | Flatness of all measures in 𝓡(d,n,c_0,C_0), 2<=n<=d-2 | [open] | Section 10 |
 | Search for reflectionless unions of T^2-orbits in R^4, n=2 | [numerical], negative, no claim | `code_A/` |
 | Other approaches | [failed], see 10.3 | |
@@ -222,7 +227,7 @@ By (3.3) and Φ=-|.|^{1-n}/(n-1) the bracket is -(n-1)(u(y)-u(x)). ∎
 
 (7.5) |I_x(f)|<=C, C independent of a,b,T.
 
-*Proof.* If |log(p/q)|<=1, |f(z)-f(y)|<=C G(log p)|y-z|/p with G(t)=sup_{|t'-t|<=1}|F'(t')|; so this part is <=C∫G(log p)p^{-n-1}∫_{|z-y|<=Cp}|y-z|^{1-n}dμ(z)dμ(y)<=C∫G(log p)p^{-n}dμ(y)<=C. If |log(p/q)|>=1, use (7.1) and |F(t)-F(t')|<=min(1,|t-t'|/T): the part is <=C∬_{R^2}e^{-|t-t'|}|t-t'|G_2(t)dt dt'+C with G_2 supported in intervals of total length <=CT and bounded by C/T, up to pairs with |t-t'|>=T, which contribute <=Ce^{-T/2}(T+1). ∎
+*Proof.* If |log(p/q)|<=1, |f(z)-f(y)|<=C G(log p)|y-z|/p with G(t)=sup_{|t'-t|<=1}|F'(t')|; so this part is <=C∫G(log p)p^{-n-1}∫_{|z-y|<=Cp}|y-z|^{1-n}dμ(z)dμ(y)<=C∫G(log p)p^{-n}dμ(y)<=C. If |log(p/q)|>=1, use (7.1), |F(t+τ)-F(t)|<=min(1,|τ|/T), and the fact that this difference vanishes unless one of the two ramps meets the interval between t and t+τ, that is, except for a set of t of measure <=2(T+|τ|). As μ({e^t<=|y-x|<e^{t+1}})<=Ce^{nt}, this part is <=C∫_{|τ|>=1/2}e^{-|τ|}((|τ|+1)/T)(T+|τ|+1)dτ<=C, because T>=1. ∎
 
 If ψ is supported in {α<=|w|<=β}, then V^ψ_r(fμ)(x)=V^ψ_rμ(x) for e^a/α<=r<=e^b/β. So by (7.2)
 
@@ -274,43 +279,48 @@ and, F being Lipschitz with constant 1/T, |I_x(f)|<=C(sup_{t>=b}|η_x(t)|+sup_{t
 *Claim: u is affine on Σ.* Let 0,x in Σ. For R>2|x| the measures of B(0,R) and B(x,R) agree and their symmetric difference is contained in {R-|x|<=|z|<=R+|x|}, of measure <=CR^{n-1}|x|; on it Φ(x-z)=Φ(Re_1)+O(|x|R^{-n}). So ∫_{B(0,R)}Φ(x-z)dμ(z)=∫_{B(x,R)}Φ(x-z)dμ(z)+O(|x|^2/R)=∫_{B(0,R)}Φ(-z)dμ(z)+O(|x|^2/R), because the integral of a radial function over B(x,R) depends only on the function r->μ(B(x,r)). Insert this into (3.3):
 u(x)-u(0)=-x.(∫_{B(0,R)}c dμ+A)+O(|x|^2/R). Letting R->∞ (for R in a sequence along which the bounded vectors ∫_{B(0,R)}c dμ converge, see [BR 1.2]) we get u(x)-u(0)=x.ℓ with ℓ independent of x. This proves the claim. By Theorem 5 μ is flat, a contradiction. ∎
 
-# 9. Theorem 6 (connectedness, and size of the singular set)
+# 9. Theorems 6 and 7 (singular set, boundary modulo 2, connectedness)
 
 **9.1. Proposition (descent).** Let (n,d) be good. For every M>=0 there are K>=2, c>0, depending on d,n,c_0,C_0,M, such that for μ in 𝓡, x in S(μ), ℓ in R^d with |ℓ|<=M and r>0 there is y in Σ with r<=|y-x|<=Kr and u(y)-u(x)-ℓ.(y-x)<=-c|y-x|.
-*Proof.* Otherwise, after translation and scaling, there are μ_j in 𝓡, 0 in S(μ_j), ℓ_j->ℓ with u_j(y)>=ℓ_j.y-|y|/j for y in Σ_j, 1<=|y|<=j, u_j(0)=0. Let μ_j->μ along a subsequence. Then 0 in S(μ) by 3.5(a), u(y)>=ℓ.y for y in Σ, |y|>1. In particular μ is not flat. A blow-down μ_∞ of μ at 0 satisfies u_∞(y)>=ℓ.y on Σ_∞ and u_∞(0)=0. By Theorem 5 it is flat, so μ is flat, a contradiction. ∎
+*Proof.* Otherwise, after translation and scaling, there are μ_j in 𝓡, 0 in S(μ_j), ℓ_j->ℓ with u_j(0)=0 and u_j(y)>=ℓ_j.y-|y|/j for y in Σ_j, 1<=|y|<=j. Let μ_j->μ along a subsequence. Then 0 in S(μ) by 3.5(a), so μ is not flat, and u(y)>=ℓ.y for y in Σ, |y|>1. A blow-down μ_∞ of μ at 0 satisfies u_∞(y)>=ℓ.y on Σ_∞ and u_∞(0)=0. By Theorem 5 it is flat, so μ is flat, a contradiction. ∎
 
-Consequences: (9.1) *a point of Σ at which u|_Σ has a local minimum is regular.* (Take M=0, r->0.)
+Two consequences (take ℓ=0 and small r):
 
-**9.2. Proof of Theorem 6(a).** It is enough to prove: *for c in R∪{+∞} the closed set Σ_c={x in Σ: u(x)<=c} has no non-empty compact relatively open subset.* [If a component of x in Σ_c were bounded, contained in a ball B, then in the compact space Σ_c∩B̄ the component of x is the intersection of the relatively clopen sets that contain it; so one of them does not meet ∂B, and it is a compact relatively open subset of Σ_c.]
-Let K be such a subset, m=min_Ku, K_0={x in K: u(x)=m}. If m<c, a neighbourhood of K_0 in Σ is contained in K, so every x in K_0 is a local minimum of u|_Σ. If m=c, then K_0=K and for x in K every point y of Σ near x satisfies u(y)>c or y in K; again x is a local minimum. By (9.1) K_0 ⊂ Reg. Near a point x of K_0, u=m on Σ, so these points belong to K_0. Hence K_0 is compact, relatively open in Σ and contained in Reg, which contradicts Corollary 5.3(a). ∎
+(9.1) *a point of Σ at which u|_Σ has a local minimum is regular;*
+(9.2) *if x in S, there are y_j in Σ, y_j->x, such that the numbers u(y_j)<u(x) are pairwise distinct.*
 
-**9.3. Lemma (few complete sheets).** Let μ in 𝓡, B(y,2s) ∩ S(μ)=∅, y in Σ. Then u takes at most C values on Σ∩B(y,s).
-*Proof.* For each value t let A_t={z in Σ∩B(y,2s): u(z)=t}. A_t ⊂ Reg is relatively open in Σ and closed in B(y,2s). If A_t meets B(y,s), then H^n(A_t)>=cs^n by 5.3(b). The sets A_t are disjoint and H^n(Σ∩B(y,2s))<=Cs^n. ∎
+**9.2. Lemma.** u|_S has no local minimum.
+*Proof.* Suppose x in S and u>=u(x) on S∩B(x,2r). Take y_j from (9.2) with |y_j-x|<r and A_j={z in Σ∩B(x,2r): u(z)=u(y_j)}. A_j does not meet S; so A_j ⊂ Reg is relatively open in Σ (3.4(ii)) and closed in B(x,2r). By 5.3(b), H^n(A_j)>=cr^n. The A_j are disjoint subsets of Σ∩B(x,2r), a set of finite H^n measure, a contradiction. ∎
 
-**9.4. Lemma (lower semicontinuity of S).** If μ_j->μ in 𝓡 and y in S(μ), then there are y_j in S(μ_j) with y_j->y.
-*Proof.* Otherwise there is s>0 with B(y,2s)∩S(μ_j)=∅ for infinitely many j. By 9.3 u_j takes at most C values on Σ_j∩B(y,s) (apply it to balls B(y_j,2s') with y_j in Σ_j, y_j->y, and s' slightly smaller than s). Since u_j->u uniformly on compact sets (after adding constants) and points of Σ are limits of points of Σ_j, u takes at most C values on Σ∩B(y,s/2). So u is constant on Σ near y, and y is regular by (9.1), a contradiction. ∎
+**9.3. The boundary modulo 2.** By 7.6 H^n(S)=0; so for every ball B the set Σ∩B is, up to a null set, a bounded subset of Reg and defines a rectifiable n-chain modulo 2. Its boundary ∂[Σ] is a well defined flat (n-1)-chain on every ball, supported in S. For a ball B let ||∂[Σ]||(B) in [0,∞] be its mass in B.
 
-**9.5. Proposition (descent inside S).** (a) u|_S has no local minimum. (b) There are K,c>0 (depending on d,n,c_0,C_0) such that for x in S, r>0 there is y in S with r<=|y-x|<=Kr and u(y)<=u(x)-c|y-x|. (c) S has no non-empty compact relatively open subset. (d) For x in S, r>0: [u(x)-cr,u(x)] ⊂ u(S∩B̄(x,r)); so H^1(S∩B̄(x,r))>=cr/L.
-*Proof.* (a) Suppose u>=u(x)=:m on S∩B(x,2r), x in S. By 9.1 with ℓ=0 there are y_j in Σ, y_j->x, u(y_j)<m, and we may assume that the numbers u(y_j) are distinct. A_j={z in Σ∩B(x,2r): u(z)=u(y_j)} does not meet S; so it is relatively open in Σ, closed in B(x,2r) and contained in Reg. By 5.3(b) H^n(A_j)>=cr^n for large j. The A_j are disjoint subsets of Σ∩B(x,2r), which has finite measure, a contradiction.
-(b) Otherwise there are μ_j in 𝓡, 0 in S(μ_j), u_j(0)=0 and u_j(y)>=-|y|/j for y in S(μ_j), 1<=|y|<=j. A limit μ satisfies 0 in S(μ) and, by 9.4, u>=0 on S(μ)\B̄(0,1). A blow-down μ_∞ of μ at 0 satisfies 0 in S(μ_∞) by 3.5(b) (μ is not flat), and u_∞>=0=u_∞(0) on S(μ_∞) by 9.4. This contradicts (a).
-(c) On such a subset u|_S would have a local minimum. (d) Let c' be half of the constant c in (b), t in (u(x)-c'r/2,u(x)), and suppose that t is not a value of u on the compact set S_1=S∩B̄(x,r). Let y_0 minimize u(y)+c'|y-x| on the compact set {y in S_1: u(y)>=t} (it contains x). Then c'|y_0-x|<=u(x)-t<c'r/2, and u(y_0)>t. By (b) with a small radius there is y in S near y_0, y != y_0, with u(y)<=u(y_0)-2c'|y-y_0|, y in S_1 and u(y)>t. But u(y)+c'|y-x|<=u(y_0)+c'|y_0-x|-c'|y-y_0|, a contradiction. ∎
+*Lemma.* (a) If H^{n-1}(S∩B(x,r))<∞, then ||∂[Σ]||(B(x,r'))<∞ for r'<r. (b) Suppose ||∂[Σ]||(B)<∞, B a ball. For a.e. c in R the set Σ^{<c}={y in Σ: u(y)<c} satisfies ∂[Σ^{<c}]=(∂[Σ])⌞{u<c} in B. (c) If μ_j->μ in 𝓡, then [Σ_j]->[Σ] and ∂[Σ_j]->∂[Σ] in the flat topology on compact sets.
+*Proof.* (a) Let θ>0. Cover S∩B̄(x,r') by finitely many balls B(y_i,r_i), y_i in S, r_i<=θ, B(y_i,2r_i) ⊂ B(x,r), Σr_i^{n-1}<=C(H^{n-1}(S∩B(x,r))+1). By (F3) and H^n(Σ∩B(y_i,2r_i))<=Cr_i^n choose r_i' in (r_i,2r_i) such that the slice of Σ by ∂B(y_i,r_i') has mass <=Cr_i^{n-1}. Let W=∪B(y_i,r_i'). In B(x,r') the chain [Σ\W] has boundary only on ∂W, of mass <=CΣr_i^{n-1}, because Σ\W stays away from S. As θ->0, M([Σ∩W])<=CΣr_i^n->0, so ∂[Σ\W]->∂[Σ] as flat chains in B(x,r'). The mass is lower semicontinuous.
+(b) For a.e. c, ∂([Σ]⌞{u<c})=(∂[Σ])⌞{u<c}+⟨[Σ],u,c⟩, and the slices satisfy ∫M(⟨[Σ],u,c⟩)dc<=∫|∇^Σu|dH^n=0, because u is locally constant on Reg.
+(c) Near a point z of Reg(μ), (2.2) of [BR] and Lemma 3.4 show that for large j Σ_j is, in a fixed ball B(z,s), a C^1 graph over a part of T_z with small Lipschitz constant, and these graphs converge uniformly to the graph Σ; so [Σ_j]->[Σ] near z. The masses of [Σ_j] and [Σ] in the θ-neighbourhood of S(μ) in a fixed ball are arbitrarily small for small θ and large j, because μ(S(μ))=0 and μ_j->μ weakly. ∂ is continuous in the flat topology. ∎
 
-**9.6. Boundary modulo 2.** By 7.6 H^n(S)=0; so Σ∩B is, up to a null set, a bounded subset of Reg for every ball B, and it defines a rectifiable n-chain [Σ∩B]. The boundary ∂[Σ] is a well defined flat (n-1)-chain modulo 2 on every ball, supported in S. For a ball B=B(x,r) let ||∂[Σ]||(B) in [0,∞] be its mass in B.
-*Lemma.* (a) If H^{n-1}(S∩B(x,r))<∞, then ||∂[Σ]||(B(x,r'))<∞ for r'<r. (b) Suppose ||∂[Σ]||(B(x,r))<∞. Then for a.e. c in R the set Σ^{<c}={y in Σ: u(y)<c} satisfies ∂[Σ^{<c}]=(∂[Σ])⌞{u<c} in B(x,r).
-*Proof.* (a) Let θ>0. Cover S∩B̄(x,r') by finitely many balls B(y_i,r_i), y_i in S, r_i<=θ, B(y_i,2r_i) ⊂ B(x,r), Σr_i^{n-1}<=C(H^{n-1}(S∩B(x,r))+1). By (F3) and H^n(Σ∩B(y_i,2r_i))<=Cr_i^n choose r_i' in (r_i,2r_i) such that the slice of Σ by ∂B(y_i,r_i') has mass <=Cr_i^{n-1}. Let W=∪B(y_i,r_i'). Then [Σ\W] has in B(x,r') no boundary except on ∂W, of mass <=CΣr_i^{n-1}. As θ->0, M([Σ∩W])<=CΣr_i^n->0, so ∂[Σ\W]->∂[Σ] as flat chains in B(x,r'), and the mass is lower semicontinuous.
-(b) For a.e. c, ∂([Σ]⌞{u<c})=(∂[Σ])⌞{u<c}+⟨[Σ],u,c⟩, where the slices satisfy ∫M(⟨[Σ],u,c⟩)dc<=∫|∇^Σu|dH^n=0, because u is locally constant on Reg. ∎
+**9.4. Lemma.** If ∂[Σ]=0 in a ball B, then S∩B=∅.
+*Proof.* Let x in S∩B, B(x,r) ⊂ B. By (9.2) there are infinitely many disjoint open intervals J_i, whose end points are generic in the sense of 9.3(b), and points y_i in Σ∩B(x,r/2) with u(y_i) in J_i. Let A_i={y in Σ∩B(x,r): u(y) in J_i}. By 9.3(b) ∂[A_i]=0 in B(x,r). Let a_i(s)=H^n(A_i∩B(y_i,s)), 0<s<r/2; it is positive, since a neighbourhood of y_i in Σ is contained in A_i. For a.e. s ∂[A_i∩B(y_i,s)] is a slice of mass <=a_i'(s).
+By Theorem 2 (applied to A_i∩B(y_i,s)∩Reg) and (F4), a_i(s)<=Ca_i'(s)^{n/(n-1)}, hence a_i(r/2)>=cr^n, as in 5.3. The A_i are disjoint, a contradiction. ∎
 
-**9.7. Lemma.** If x in S and r>0, then ∂[Σ] is not zero in B(x,r).
-*Proof.* Suppose that it is zero. By 9.5(d) u(S∩B(x,r/2)) contains an interval. So there are infinitely many disjoint intervals J_i=(c_i,c_i'), whose end points are generic in the sense of 9.6(b), and points y_i in Σ∩B(x,r/2) with u(y_i) in J_i. Let A_i={y in Σ∩B(x,r): u(y) in J_i}. By 9.6(b) ∂[A_i]=0 in B(x,r). Let a_i(s)=H^n(A_i∩B(y_i,s)), 0<s<r/2; it is positive, since a neighbourhood of y_i in Σ is contained in A_i. For a.e. s ∂[A_i∩B(y_i,s)] is a slice of mass <=a_i'(s). By Theorem 2 (applied to A_i∩B(y_i,s)∩Reg) and (F4), a_i(s)<=Ca_i'(s)^{n/(n-1)}, hence a_i(r/2)>=cr^n.
-The A_i are disjoint, a contradiction. ∎
+**9.5. Lemma.** If ||∂[Σ]||(B)<∞ for a ball B, then S∩B=∅.
+*Proof.* By 9.4 we may suppose that T:=∂[Σ]⌞B != 0. A flat chain modulo 2 of finite mass is rectifiable ([Fle66, Theorem 10.1]). So there are a point y in S∩B (||T||-a.e. point has the property) and an (n-1)-dimensional subspace V such that (T-y)/ρ->[V] as flat chains on compact sets, as ρ->0. Let μ_∞ be a blow-up of μ at y, Σ_∞ its support, u_∞ its potential. By 9.3(c) ∂[Σ_∞]=[V]. So V ⊂ S(μ_∞), since ∂[Σ_∞]=0 near regular points; and by 9.4 for μ_∞, S(μ_∞) has no point outside of V. Hence S(μ_∞)=V.
+By 9.3(b) for μ_∞, for a.e. c, ∂([V]⌞{u_∞<c})=∂∂[Σ_∞^{<c}]=0, and by the constancy theorem in V the set V∩{u_∞<c} is null or of full measure in V. As u_∞ is continuous, it is constant on V=S(μ_∞). This contradicts Lemma 9.2 for μ_∞. ∎
 
-**9.8. Proof of Theorem 6(c).** Let x in S and suppose ||∂[Σ]||(B(x,r))<∞ for some r>0. By 9.7 T:=∂[Σ]⌞B(x,r) != 0. A flat chain modulo 2 of finite mass is rectifiable ([Fle66, Theorem 10.1]). So there is a point y in S∩B(x,r) (||T||-a.e. point has this property) and an (n-1)-dimensional subspace V such that (T-y)/ρ->[V] as flat chains on compact sets, as ρ->0. Let μ_{y,ρ_j}->μ_∞, Σ_j=(Σ-y)/ρ_j.
+**9.6. Proof of Theorem 6.** (a) Let x in S, r>0. By 9.5 ||∂[Σ]||(B(x,r))=∞, and then H^{n-1}(S∩B(x,r))=∞ by 9.3(a) (with r/2 in place of r'). (b) If ||∂[Σ]||(B)<∞ for all balls, then S=∅ by 9.5. *If S=∅, then μ is flat:* now ∂[Σ]=0. Let μ_∞ be a blow-down of μ. By 9.3(c) ∂[Σ_∞]=0, and by 9.4 S(μ_∞)=∅. By 3.5(b) μ is flat. (c) If μ is not flat, then S != ∅ by (b), and (a) applies.
+*The examples in (b).* If Σ=f(R^n) with f bi-Lipschitz (or f locally Lipschitz, injective and proper), then [Σ]=f_#[R^n], so ∂[Σ]=f_#∂[R^n]=0. The same holds locally if Σ is a closed set that is locally the image of an open subset of R^n under a bi-Lipschitz map (a properly embedded Lipschitz submanifold). ∎
 
-*[Σ_j]->[Σ_∞] in the flat topology on compact sets.* Near a point z of Reg(μ_∞), (2.2) of [BR] and 3.4 show that for large j Σ_j is, in a fixed ball B(z,s), a C^1 graph over a part of T_z with small Lipschitz constant, and these graphs converge uniformly to the graph Σ_∞; so [Σ_j]->[Σ_∞] near z. The masses of [Σ_j] and [Σ_∞] in the θ-neighbourhood of S(μ_∞) in a fixed ball are small for small θ and large j, because μ_∞(S(μ_∞))=0 and μ_j->μ_∞ weakly.
-So ∂[Σ_∞]=lim∂[Σ_j]=[V]. Therefore V ⊂ S(μ_∞), since ∂[Σ_∞]=0 near regular points. By 9.7 for μ_∞, S(μ_∞) has no point outside of V; so S(μ_∞)=V. By 9.6(b) for μ_∞, for a.e. c ∂([V]⌞{u_∞<c})=∂∂[Σ_∞^{<c}]=0, and by the constancy theorem V∩{u_∞<c} is null or of full measure in V. Since u_∞ is continuous, it is constant on V=S(μ_∞). This contradicts 9.5(a).
-Hence ||∂[Σ]||(B(x,r))=∞ for every r>0, and H^{n-1}(S∩B(x,r))=∞ for every r>0 by 9.6(a). ∎
+*Remark 9.7 (other coefficients).* Let G be a finite abelian group with the norm |g|=1 for g != 0. The proofs of Theorem 2 and of 9.3–9.6 work with chains with coefficients in G (Fleming; White) if one replaces [Σ] by g[Σ] with a locally constant function g: Reg->G\{0}; for limits one uses that G is finite. So μ is flat if Σ carries such a G-cycle. For example, a set in which exactly three sheets meet along each edge of locally finite measure is covered with G=Z/3 whenever the sheets can be oriented consistently. (I use this remark nowhere.)
 
-**9.9. Proof of Theorem 6(d).** 3.5(b) gives 0 in S(μ_∞) for every blow-down of a non-flat μ, and (c) applies to μ_∞. ∎
+**9.8. Proof of Theorem 7(a) (components of Σ).** It is enough to prove: *for c in R∪{+∞} the closed set Σ_c={x in Σ: u(x)<=c} has no non-empty compact relatively open subset.* [If a component of Σ_c were contained in an open ball B, then in the compact space Σ_c∩B̄ the component of one of its points x would be the intersection of the relatively clopen sets that contain x; so one of these sets would not meet ∂B, and it would be a compact relatively open subset of Σ_c.]
+Let K be such a subset, m=min_Ku, K_0={x in K: u(x)=m}. If m<c, a neighbourhood of K_0 in Σ is contained in K, so every x in K_0 is a local minimum of u|_Σ. If m=c, then K_0=K, and every y in Σ near a point x of K satisfies u(y)>c or y in K; again x is a local minimum of u|_Σ. By (9.1) K_0 ⊂ Reg. Near a point of K_0, u=m on Σ, and these points of Σ belong to K_0. Hence K_0 is compact, relatively open in Σ and contained in Reg. This contradicts Corollary 5.3(a). ∎
+
+**9.9. Lemma (S depends continuously on μ).** If μ_j->μ in 𝓡 and y in S(μ), then there are y_j in S(μ_j) with y_j->y.
+*Proof.* Otherwise there are s>0 and infinitely many j with S(μ_j)∩B(y,4s)=∅. Choose y_j in Σ_j, y_j->y. For every value t the set {z in Σ_j∩B(y_j,2s): u_j(z)=t} is contained in Reg(μ_j), relatively open in Σ_j and closed in B(y_j,2s); if it meets B(y_j,s), its H^n measure is >=cs^n by 5.3(b). So u_j takes at most C values on Σ_j∩B(y_j,s). As u_j->u locally uniformly (after adding constants) and points of Σ are limits of points of Σ_j, u takes at most C values on Σ∩B(y,s/2). So u is constant on Σ near y, and y is regular by (9.1), a contradiction. ∎
+
+**9.10. Proof of Theorem 7(b) (descent inside S).** *There are K,c>0, depending on d,n,c_0,C_0, such that for x in S, r>0 there is y in S with r<=|y-x|<=Kr and u(y)<=u(x)-c|y-x|.* Otherwise there are μ_j in 𝓡, 0 in S(μ_j), u_j(0)=0 and u_j(y)>=-|y|/j for y in S(μ_j), 1<=|y|<=j. A limit μ satisfies 0 in S(μ) (3.5(a)), so it is not flat, and u>=0 on S(μ)\B̄(0,1) by 9.9. A blow-down μ_∞ of μ at 0 satisfies 0 in S(μ_∞) by 3.5(b), and u_∞>=0=u_∞(0) on S(μ_∞) by 9.9. This contradicts Lemma 9.2.
+*Components of S.* By 9.2 S has no non-empty compact relatively open subset; as in 9.8 all components of S are unbounded.
+*[u(x)-cr,u(x)] ⊂ u(S∩B̄(x,r)) for x in S, r>0, with a smaller constant c; hence H^1(S∩B̄(x,r))>=cr/L.* Let 2c' be the constant c above, t in (u(x)-c'r/2,u(x)), and suppose that t is not a value of u on the compact set S_1=S∩B̄(x,r). Let y_0 minimize u(y)+c'|y-x| on the compact set {y in S_1: u(y)>=t}, which contains x. Then c'|y_0-x|<=u(x)-t<c'r/2 and u(y_0)>t. By the first part with a small radius there is y in S close to y_0, y != y_0, with u(y)<=u(y_0)-2c'|y-y_0|, y in S_1 and u(y)>t. But then u(y)+c'|y-x|<=u(y_0)+c'|y_0-x|-c'|y-y_0|, a contradiction. ∎
 
 # 10. Bearing on the question, and what stays open
 

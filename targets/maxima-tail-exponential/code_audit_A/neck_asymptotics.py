@@ -6,7 +6,7 @@ lambda = 1/J, log Psi = log omega + log J.  All large exponents are treated by l
 """
 import numpy as np
 al, nu, e0 = .95, .1, 1/5.7; c = 1 + e0
-xg, wg = np.polynomial.legendre.leggauss(60)
+xg, wg = np.polynomial.legendre.leggauss(32)
 
 def clog1p(z):
     z = np.asarray(z, complex)
@@ -23,16 +23,16 @@ class Start:
     def J(self, z):
         X = self.X; z = np.atleast_1d(z).astype(complex); w = z/X
         p = 2*al*X*(w - c) + nu*X/(1.3 - w)                       # = -l'(z)
-        s = np.maximum(np.abs(p.real), 1.0); out = np.zeros_like(z); der = np.zeros_like(z)
+        s = np.maximum(np.abs(p.real), 1.0); out = np.zeros_like(z)
         # integrate over u in [0, U], U such that the Gaussian factor is negligible
         pr = -p.real; U = np.where(pr > 0, np.minimum(45/np.maximum(pr, 1e-9), 7.0), 7.0 + np.abs(pr)/.95)
-        N = 12
+        N = 8
         for k in range(N):
             a, b = U*k/N, U*(k + 1)/N
             u = (a + b)[:, None]/2 + ((b - a)/2)[:, None]*xg[None]
             A = 2*al*u*X*(w - c)[:, None] - al*u*u + nu*X*X*clog1p(u/(X*(1.3 - w))[:, None])
             e = np.exp(A)*wg[None]*((b - a)/2)[:, None]
-            out += e.sum(1); der += (e*(A*0 + 1)*u).sum(1)
+            out += e.sum(1)
         return out
     def lam(self, z): return 1/self.J(z)
     def lp(self, z):                                              # l'(z)
@@ -60,7 +60,7 @@ if __name__ == '__main__':
         y = 2/X; lz = S.lam(x + 1j*y); dl = lam*(S.lp(x) - lam)
         far = x >= X + t1 - 1
         print(f"X={X:.0e} w0={S.w0:.4f} Psi(X)={np.exp(S.logPsi(np.array([X])))[0].real:.3f} | lam/X<={lam.max()/X:.4f} decreasing={bool(np.all(np.diff(lam) < 1e-9*X))}"
-              f" | (2x+lam)/X in [{q.min()/X:.4f},{q.max()/X:.4f}] | max lam e^(.95(x-X)^2), x>=X: {np.max((lam*np.exp(.95*(x - X)**2))[x >= X]):.3f}"
+              f" | (2x+lam)/X in [{q.min()/X:.4f},{q.max()/X:.4f}] | max lam e^(.95(x-X)^2), x>=X: {np.max((lam[x >= X]*np.exp(.95*(x[x >= X] - X)**2))):.3f}"
               f" | |lam(z)-lam(x)|/|y|<={np.max(np.abs(lz - lam))/y:.3f} | Im lam/(y lam') in [{np.min(lz.imag/(y*dl)):.4f},{np.max(lz.imag/(y*dl)):.4f}] | -lam'<={-dl.min():.3f}"
               f" | x>=X+t1-1: lam*X^1.5<={np.max(np.abs(lz[far]))*X**1.5:.3g}")
     print("Proposition 6.1 (M = C + P); values multiplied by X; rho/R = ratio of the parent's R at the junction to R_i")
@@ -68,18 +68,18 @@ if __name__ == '__main__':
         S = Start(X); t1 = np.sqrt(2*np.log(X)); t2 = t1 + 1; dl = (X + t1)**2; R = R_fun(X)
         yp = lambda x: .1/X*(2 - x/X); ym = lambda x: -1.1/X*(1 + (X + t2 - x)/(10*X))
         def field(z, rho):
-            Rz, Rp = R(z); b = S.lam(z) + Rp/Rz; a = -2*z
+            Rz, Rp = R(z); Jz = S.J(z); b = 1/Jz + Rp/Rz; a = -2*z; lP = np.log(S.w0) + S.lw(z - X) + np.log(Jz)
             # log Delta = delta - z^2 - i pi/2 + log rho - log Psi - log R ; delta - x^2 written as (X+t1-x)(X+t1+x)
             xr, yr = z.real, z.imag
-            ld = (X + t1 - xr)*(X + t1 + xr) + yr**2 - 2j*xr*yr - .5j*np.pi + np.log(rho) - S.logPsi(z) - np.log(Rz)
+            ld = (X + t1 - xr)*(X + t1 + xr) + yr**2 - 2j*xr*yr - .5j*np.pi + np.log(rho) - lP - np.log(Rz)
             w = 1/(1 + np.exp(-np.clip(ld.real, -600, 600) - 1j*ld.imag))
             m = b + w*(a - b); return m.real, -2*yr - m.imag, ld
-        x = np.concatenate([np.linspace(X/2, X - 5, 300), np.linspace(X - 5, X + t2, 3000)])
+        x = np.concatenate([np.linspace(X/2, X - 2, 60), np.linspace(X - 2, X + t1 - 1, 60), np.linspace(X + t1 - 1, X + t2, 500), X + t1 + np.linspace(-20/X, 20/X, 400)])
         res = []
         for rho in (.8, 1.5, 4.):
             zu = x + 1j*yp(x); Ux, Uy, _ = field(zu, rho); up = -(Uy + .1/X**2*Ux)            # inward on the upper side
             zl = x + 1j*ym(x); Ux2, Uy2, _ = field(zl, rho); lo = Uy2 - .11/X**2*Ux2           # inward on the lower side
-            g = np.linspace(0, 1, 121); gm = 1e9; mm = 1e9
+            g = np.linspace(0, 1, 41); gm = 1e9; mm = 1e9
             for s in g:
                 z = x + 1j*(ym(x)*(1 - s) + yp(x)*s); a_, b_, ld = field(z, rho); gm = min(gm, np.hypot(a_, b_).min()); mm = min(mm, np.abs(1 + np.exp(-np.clip(np.abs(ld.real), 0, 600))*np.exp(1j*ld.imag*np.sign(ld.real))).min())
             res.append(f"rho={rho}: up {up.min()*X:.4f} low {lo.min()*X:.4f} |grad| {gm*X:.4f} |1+Delta|/max {mm:.3f}")

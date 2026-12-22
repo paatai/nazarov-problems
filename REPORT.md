@@ -238,6 +238,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-domain-tail/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/p-harmonic-relaxation-2/`
+- `targets/random-sparse-zygmund-3/`
 - `targets/reflectionless-higher-codimension/`
 - `targets/reflectionless-square-function/`
 - `targets/riesz-forms-higher-degree/`
@@ -286,6 +287,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
 | [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | — | 20 | in preparation |
 | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) | N187 | 29 | final |
+| [Bump conditions for arbitrary measures in the two-weight problem](paper/bumps-for-measures/main.pdf) | N019 | 18 | in preparation |
 | [On a question of Kiselev, Nazarov and Shterenberg: continuity in H^r, 0<r<1/2, for the critical fractal Burgers equation](paper/burgers-continuity/main.pdf) | N171 | 14 | final |
 | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) | N118 | 20 | final |
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |

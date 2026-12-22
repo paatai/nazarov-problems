@@ -4070,6 +4070,12 @@ problems:
     locator: §1, Thm 4.2
   - label: 'A. Arman, A. Bondarenko, F. Nazarov, A. Prymak, D. Radchenko, IMRN 2025, rnaf020: bodies of small volume for large n, r_n ≤ 0.89071… asymptotically'
     url: https://doi.org/10.1093/imrn/rnaf020
+  - label: H. Wang, preprint (2026, unrefereed; automated assistance disclosed by the author; not checked by this project); the simplex-symmetric body U₄, and by a theorem of A. Prymak in the appendix every U_n with n ≥ 4, is not a local minimizer
+    url: https://hexagonmath.org/2610.00650
+    locator: Theorems 1.1, A.1
+  - label: Local volume minimality of Meissner’s bodies, note curated by A. Prymak (28 November 2026, unrefereed; automated generation disclosed; not checked by this project); a sharp stability estimate near each Meissner tetrahedron
+    url: https://hexagonmath.org/2611.01235
+    locator: Theorems 1.1, 1.2
 - id: N123
   slug: restricted-versions-of-the-homothety-conjecture
   title: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
@@ -6094,6 +6100,15 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final'
+  openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-in-p tails O(n^{−α/2}) in the integer case, not the endpoint envelope Δ_n^α
+    url: https://arxiv.org/abs/2610.38964
+    locator: Thm 1.1
+  - label: Z. He, manuscript (10 December 2026, unrefereed, not checked by this project); states Conjecture 34 for every integer order, later than the proof of this project (6 December 2026)
+    url: https://worldresearchstate.com/research/papers/WRS-P005917/v/1/
+    locator: Theorem 1
+  target: bernoulli-factory
   progress: full
   result: solved
   short_title: Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case)
@@ -6104,14 +6119,8 @@ problems:
   - Zygmund class
   - approximation theory
   - Holtz–Nazarov–Peres conjecture
-  openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-in-p tails O(n^{−α/2}) in the integer case, not the endpoint envelope Δ_n^α
-    url: https://arxiv.org/abs/2610.38964
-    locator: Thm 1.1
-  target: bernoulli-factory
-  recorded: 2026-12-06 16:49 PT
-  recorded_commit: 6f119e9
+  recorded: '2026-12-06 16:49 PT'
+  recorded_commit: '6f119e9'
 - id: N186
   slug: bernoulli-factories-with-a-finite-th-moment-of-t
   title: Bernoulli factories with a finite α-th moment of the number of tosses
@@ -6221,6 +6230,9 @@ problems:
   - label: M. Hochman, P. Shmerkin, Ann. of Math. 175 (2012); Hausdorff-dimension version under separation
     url: https://doi.org/10.4007/annals.2012.175.3.1
     locator: Thm 1.4
+  - label: X. Jin, T. Sahlsten, arXiv:2611.12607 (2026 preprint, unrefereed); absolute continuity of μ ∗ μ′ under a joint Diophantine condition on the ratios; no statement on the correlation dimension
+    url: https://arxiv.org/abs/2611.12607
+    locator: Cor. 1.8
   papers:
   - correlation-dimension-nonhomogeneous
   target: correlation-dimension-nonhomogeneous
@@ -6269,6 +6281,9 @@ problems:
   - label: P. Shmerkin, B. Solomyak, Trans. Amer. Math. Soc. 368 (2016), 5125–5151; for every pair with d_a + d_b > 1 absolute continuity of the convolution of μ_a with the λ-dilate of μ_b for all λ outside a set of Hausdorff dimension 0 (no information about λ = 1)
     url: https://doi.org/10.1090/tran6696
     locator: Theorem D (arXiv:1406.0204)
+  - label: T. A. Salem, manuscript (30 November 2026, unrefereed; automated assistance disclosed by the author); an explicit rate for the decay of the Fourier transform of μ_a ∗ (λ-dilate of μ_b) for Pisot 1/a, 1/b with log b/log a irrational and algebraic λ ≠ 0; no absolute continuity
+    url: https://doi.org/10.5281/zenodo.24685731
+    locator: Theorem 1
   target: cantor-convolution-explicit-pair
   progress: partial
   result: partial
@@ -6319,6 +6334,9 @@ problems:
   - label: 'D. Glasscock, J. Moreira, F. K. Richter, J. London Math. Soc. (2) 109 (2024), e12902; the open questions behind this identity: a question of Hochman on the measure of sums of invariant sets, and the positive upper density of sums of integer Cantor sets'
     url: https://doi.org/10.1112/jlms.12902
     locator: Section 5.1, Question 5.1
+  - label: Y. Yu, note (1 December 2026, unrefereed; automated generation disclosed by the author); the number of integers below N that are sums of an integer with digits 0, 1 in base 3 and one with digits 0, 1 in base 4 is at least N·exp(−C log N/log log N); positive density remains open
+    url: https://doi.org/10.5281/zenodo.24704535
+    locator: Theorem 1
   target: cantor-sums-pisot
   progress: partial
   result: partial
@@ -7577,6 +7595,11 @@ problems:
     url: https://doi.org/10.1007/s13366-024-00771-w
   - label: 'A. Ferudun, OEIS A397706 (29 September 2026) — tilings of the triangle of side n by n congruent polyiamonds: none for n = 7 and n = 11'
     url: https://oeis.org/A397706
+  - label: Z. He, manuscript (10 December 2026, unrefereed) — an equilateral triangle cannot be cut into 5 congruent convex pieces; the finite computation was repeated by this project
+    url: https://worldresearchstate.com/research/papers/WRS-P006018/v/1/
+    locator: Theorem 1
+  - label: 'M. Beeson, G. Roşu, arXiv:2607.23453 (2026 preprint) — prime numbers of congruent triangles into which some triangle can be cut: 2, 3 and p ≡ 1 mod 4 (first public proof: D. Paliy, 29 September 2026)'
+    url: https://arxiv.org/abs/2607.23453
   target: tiling-square-classes
   progress: partial
   result: partial

@@ -44,7 +44,7 @@ So the two statements that had fewer than two complete checks (Brenier map on th
 7. *Section 1.5.* It claims no more than is proved: (I_T) for the two classical maps, κ ≤ 1/n, C ⊄ A_δ; other information and other maps are excluded explicitly. In agreement with sheet N105.
 
 **Numerical evidence** (`check_section9.py`, written independently of `code/h7_plane_check.py`): exact rational arithmetic for the Knothe map (N = 8, 25, 400) and for the gradient of Φ (N = 8, P = 10⁶; N = 40, P = 10¹¹), with the disc near its highest point, all kinds of
-lines, and monotonicity of the gradient for close pairs of points; all inequalities of Section 9 hold (distance to the model ≤ 2.44η and ≤ 2.61η, allowed 5η and 7η). A set B₀ whose area really exceeds δ+3cϑ was tested along perturbed segments for δ = 0.2, 0.5, 0.8: no violation.
+lines, and monotonicity of the gradient for close pairs of points; all inequalities of Section 9 that were tested hold (distance to the model ≤ 2.44η and ≤ 2.61η, allowed 5η and 7η). A set B₀ whose area really exceeds δ+3cϑ was tested along perturbed segments for δ = 0.2, 0.5, 0.8: no violation.
 
 ## 3. The rest of the paper
 
@@ -71,11 +71,11 @@ p is nearly constant. Let B consist of the part (1−ε′)min{1−s,δ}/N of ev
 uniform measure and in floating point for seven other laws. Bobkov's bound (1.5) fits: its right side is at most 1−δ, so it is weaker than μ(F) ≥ μ(F_δ) if μ(F_δ) ≥ 1−δ.
 
 **(c) One gap, in the sense of Theorem 1.4** (not in the diff). For κ = 1 one gap is never enough: (H_T) at its endpoints gives |J∖A| ≤ δ|J| (two lines, in the diff). For every κ < 1 one gap is enough: let μ be the reflection of ν_κ, K = (−c_κ,0), F(x) = (1+κx)^{1/κ} (eˣ for κ = 0), C = [x₀,0), F(x₀) = m.
-If F(T(x)) = mt, then F(x) = m(1+(1−m)t), so y = x₀−T(x) = m^κ(1−t^κ)/κ and h(y)−y = m^κ((1+(1−m)t)^κ−1)/κ with h(y) = x−T(x). For κ < 1, y and h decrease in t and h−y increases, so h(0) > 0 and 0 < h′ < 1; Steps 2, 4 and 5 of Section 7.2 use nothing else. As τ → 0 the masses of the combs tend to
+If F(T(x)) = mt, then F(x) = m(1+(1−m)t), so y = x₀−T(x) = m^κ(1−t^κ)/κ and h(y)−y = m^κ((1+(1−m)t)^κ−1)/κ with h(y) = x−T(x). For κ < 1, y and h decrease in t and h−y increases, so h(0) > 0 and 0 < h′ < 1; Steps 2, 4 and 5 of Section 7.2 use nothing else (for 0 < κ < 1 the gap is bounded, and δh(y)−y is negative at its far end, so the zero y₀ exists). As τ → 0 the masses of the combs tend to
 ∫M′(z)F′(x₀−z)dz with M(z) = min{z,δh(z)}, and since F′ = F^{1−κ} decreases to 0 away from x₀, integration by parts gives
 μ(B)/m → δ+∫₀¹ min{(1−δ)(1−t^κ)/κ, δ((1+(1−m)t)^κ−1)/κ}(1−κ)t^{−κ}dt. The integral is positive and increases as m ↓ 0, while 1−φ_{κ,δ}(1−m) = δm+O(m²). So the sharp bound fails for small m. (Tested for κ = −3, …, 0.9.)
 
-**(d) Remark for the writer.** With (b), Theorem 1.4 with Sections 7.2, 7.3(b), (c), Remark 7.1 and `p7_check.py` could be dropped, and the paper would be about two pages shorter and stronger. The diff keeps them, because this is the smaller change.
+**(d) Remark for the writer.** With (b), the old Theorem 1.4 with its proof (Section 7.2), Remark 7.1, Section 7.3(b), (c) and `p7_check.py` could be dropped; this would save about two pages. Corollary 7.2, Proposition 8.7(b) and Remark 8.11(a) would then have to be adapted. The diff keeps the old theorem, because this is the smaller change.
 
 ## 6. Issues (all MINOR), corrected in `fixes.diff` except no. 6
 

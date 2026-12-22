@@ -18,13 +18,11 @@ Only definitions, hypotheses and claims. Please prove or refute from this file a
 
 r_{kn} ≤ (8n)^{1/n} r_n, and r_∞ ≤ (8n)^{1/n} r_n.
 
-**Theorem 2 (the limit is larger than √3 − 1).** Let α > 0 and 0 ≤ β < 1 be real numbers with
-
-α² + 2αβ + 2α + β + β² < 2.
-
-Then r_∞ ≥ √(α² + 2αβ). In particular r_∞ > 0.763 > √3 − 1 = 0.7320….
+**Theorem 2 (the limit is larger than √3 − 1).** r_∞ ≥ 14√2/25 = 0.7919… . In particular r_∞ > √3 − 1 = 0.7320… .
 
 **Theorem 3 (the sphere).** For every w ∈ (0, π) the limit lim_{N→∞} V_N(w)^{1/N} exists. (Equivalently: if σ_n(w) is the infimum of (ν_{n+1}(K)/ν_{n+1}(cap of radius w/2))^{1/n} over all spherical bodies K ⊂ S^n of constant width w, then lim_n σ_n(w) exists.)
+
+**Proposition 4 (a formula for the limit).** For a body K ⊂ R^n of constant width 2 let F_K(y) = max_{q∈K} |y−q| and Θ(K) = (n/(2πe))^{1/2} · inf_{t>0} ( ∫_{R^n} exp(t(4 − F_K(y)²)) dy )^{1/n}. Then r_∞ = inf over all n ≥ 1 and all such K of Θ(K).
 
 ## Black boxes
 
@@ -35,7 +33,7 @@ Then r_∞ ≥ √(α² + 2αβ). In particular r_∞ > 0.763 > √3 − 1 = 0.7
 
 ## Known, and not to be proved here
 
-* Schramm (1988): r_n ≥ √(3 + 2/(n+1)) − 1. Arman, Bondarenko, Nazarov, Prymak, Radchenko (2025): limsup r_n ≤ 0.89072. So with Theorems 1 and 2: 0.763 < r_∞ < 0.8908.
+* Schramm (1988): r_n ≥ √(3 + 2/(n+1)) − 1. Arman, Bondarenko, Nazarov, Prymak, Radchenko (2025): limsup r_n ≤ 0.89072. So with Theorems 1 and 2: 0.7919 < r_∞ < 0.8908.
 
 ## Not claimed
 

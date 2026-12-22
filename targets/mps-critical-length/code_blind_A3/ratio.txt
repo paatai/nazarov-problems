@@ -1,0 +1,11 @@
+N = 1: 1.0000
+clusters (length 1): two points at distance d: 1: 0.8338 0.5: 0.4954 0.1: 0.1045 0.02: 0.0209
+                     three points 0, d, 2d:    1: 0.75766 0.5: 0.25333 0.1: 0.01056
+N =  8: integers 0.6256  gap 1.02 0.6153  gap 1+1/N 0.5704  2 of 3 0.6574  7 of 8 0.6378  random in [1,1.1] 0.6059  random in [1,2] 0.5457
+N = 16: integers 0.5644  gap 1.02 0.5548  gap 1+1/N 0.5364  2 of 3 0.6028  7 of 8 0.5993  random in [1,1.1] 0.5435  random in [1,2] 0.4695
+N = 32: integers 0.5201  gap 1.02 0.5112  gap 1+1/N 0.5064  2 of 3 0.5626  7 of 8 0.5692  random in [1,1.1] 0.4912  random in [1,2] 0.5291
+N = 64: integers 0.4874  gap 1.02 0.4788  gap 1+1/N 0.4806  2 of 3 0.5324  7 of 8 0.5471  random in [1,1.1] 0.4693  random in [1,2] 0.4754
+S with 0 runs, N = 5: 0.5144
+S with 1 runs, N = 15: 0.4404
+S with 2 runs, N = 25: 0.4242
+S with 4 runs, N = 45: 0.4008

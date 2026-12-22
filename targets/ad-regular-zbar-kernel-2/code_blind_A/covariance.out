@@ -1,0 +1,12 @@
+random compact measure: |int u_r C_r d mu_r| / int |u_r C_r| d mu_r = 1.0e+00 (quadrature error)
+segment, density 1.7, angle 0.6: h_Q near the centre = (-107461.1234-1.8893j), D^2 e^{-4ia} = (-2.1311-1.9521j)
+4-corner Cantor set            levels 2: sup_Q |h_Q| = 8369456.315, Var(C_r) = 165141911299.580, Var(u_r) = 4587.363
+4-corner Cantor set            levels 3: sup_Q |h_Q| = 8369459.461, Var(C_r) = 165141911300.085, Var(u_r) = 4587.377
+4-corner Cantor set            levels 4: sup_Q |h_Q| = 8369459.637, Var(C_r) = 165141911300.589, Var(u_r) = 4587.382
+4-corner Cantor set            levels 5: sup_Q |h_Q| = 8369459.648, Var(C_r) = 165141911301.093, Var(u_r) = 4587.385
+4-corner Cantor set            levels 6: sup_Q |h_Q| = 8369459.648, Var(C_r) = 165141911301.597, Var(u_r) = 4587.387
+perpendicular segments, N = 4  levels 2: sup_Q |h_Q| = 8372249.517, Var(C_r) = 165141911302.668, Var(u_r) = 4588.433
+perpendicular segments, N = 4  levels 3: sup_Q |h_Q| = 8379365.116, Var(C_r) = 165141911305.163, Var(u_r) = 4588.750
+perpendicular segments, N = 4  levels 4: sup_Q |h_Q| = 8372023.658, Var(C_r) = 165141911307.636, Var(u_r) = 4588.883
+perpendicular segments, N = 4  levels 5: sup_Q |h_Q| = 8379352.592, Var(C_r) = 165141911310.115, Var(u_r) = 4588.955
+perpendicular segments, N = 4  levels 6: sup_Q |h_Q| = 8372022.878, Var(C_r) = 165141911312.593, Var(u_r) = 4589.015
