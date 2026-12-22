@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+d=3: smallest slack (>= 0 up to rounding) and number of tests: contact lemma -2.11e-08 (867), ellipse lemma -1.58e-14 (1216), trapezoid bound 5.65e-04 (1202), V/4-|g| 7.24e-03 (1202), tilt bound 3.15e-01 (90)
+eta in [.055,.12]: min of f(eta/(1+eta)), f(1): 0.21155 (>= 4/19 = 0.21053)
+half perimeter at eta=.12: 2.12621 (> 2+2/19 = 2.10526)
+min of f(eta/(1+eta))/sqrt(eta) on (0,.055]: 0.90203 (>= .9)
+case (iii), d = 20,...,1000: min of (trapezoid bound - 2G)/t: 0.2013 (> 0)
+(*) d=4: min of left/right on (0,y_max]: 1.706 (> 1); (*) d=5: min of left/right on (0,y_max]: 3.163 (> 1); (*) d=6: min of left/right on (0,y_max]: 5.036 (> 1); (*) d=7: min of left/right on (0,y_max]: 7.307 (> 1); (*) d=10: min of left/right on (0,y_max]: 16.407 (> 1); (*) d=20: min of left/right on (0,y_max]: 69.655 (> 1); (*) d=50: min of left/right on (0,y_max]: 420.949 (> 1); 
+constants of the text (ball arithmetic): {'16-gon': True, 'phi(.055)': True, 'phi(.12)': True, 'f1(.12)': True, 'f1(.055)': True, 'phi/sqrt': True, "phi'(.055)>0": True, 'psi': True, '.2115/2': True, '.45*.234': True, 'a': True, 'iv': True, 'd=5': True, 'd>=6': True, 'd=4': True}
+all true: True

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS: "The coefficient problem in general Banach spaces", version 2
 
-**Status: draft 1 of version 2, before the paper audits** (22 December 2026, 09:40 PT).
+**Status: draft 1 of version 2, before the paper audits** (22 December 2026, 09:40 PT; only this file was changed at 10:10 PT: table of origins).
 
 - 17 pages (16 and part of the references), 18 references. Problems N141 (duality conjecture) and N142 (finite subfamilies); both stay open, and the paper says so.
 - **The last checked version is version 1:** `main_v1.tex`, `main_v1.pdf` (11 pages, both paper audits passed), record in `STATUS_v1.md`. Until the audits of version 2 are done, links to the checked paper should point to `main_v1.pdf`.
@@ -23,7 +23,28 @@ Three of the four results that were asked for (the theorem with γ > 2+4 log₂(
 
 ## Sources
 
-The task named the folder `targets/large-spaces-3/` together with the md5 d276c163…. This md5 belongs to `targets/large-spaces-4/constructor_A.md`, the later pass with the statements for d(K) ≥ 1−ε. Both folders were used.
+The order first named `targets/large-spaces-3/` together with the md5 d276c163…; the coordinator corrected this at 10:05 PT: the main source is `targets/large-spaces-4/` (hostile audit bc-5715312b, blind reconstruction bc-d1ee2fda). Both folders were used from the beginning, so the text did not change. **Both are needed:** the theorem with the logarithm and the bound C(ln(em))^{γ/2} are proved in `large-spaces-3`; `large-spaces-4/constructor_A.md`, Section 1, quotes this bound as known ("large-spaces-3, Corollary 3") and proves the items (x)–(xii) of the sheet N141.
+
+### Which theorem comes from where
+
+| Paper | Target | Statement there |
+|---|---|---|
+| Theorem 1 (conjecture up to a power of the logarithm) | `large-spaces-3` | constructor, Theorem 1; proof and the range γ > 2+4 log₂(1/c): blind reconstruction, Sections 1–3 and Remark 3.3, checked in the hostile audit, Section 10. Form (a): written for version 1 |
+| Theorem 2 (exceptional set) | `large-spaces-3` | first bound: blind reconstruction, Lemma 3 with F = 0; second bound: its inequality (i)_s, and hostile audit, Section 7 |
+| Corollary 3 (L(V) ≤ C(ln(em))^{γ/2}) | `large-spaces-3` | constructor, Corollary 3 |
+| Corollary 4 (cotype 2) | `large-spaces-3` | constructor, Corollary 4 |
+| Corollary 5 (finite subfamilies) | `large-spaces-3` | constructor, Corollary 2 |
+| Section 3.1(b) | `large-spaces-3` | `ADDENDUM_A.md`, Corollary 2′ |
+| Theorem 6 (operators) | `large-spaces-3` | constructor, Theorem 5 (complex scalars; real scalars: version 1) |
+| Proposition 7 (Bessel inequality) | `large-spaces-3` | constructor, Proposition 6 |
+| **Theorem 8** (dual constant 1−ε; marked) | `large-spaces-4` | hostile audit, Section 3, (S1) and (S2); the lemmas: constructor, Lemmas 3.1–3.3 |
+| Corollary 9 (d(V) ≥ 1−ε) | `large-spaces-4` | constructor, Theorem 1 (a), (b); sheet N141, (x) |
+| Proposition 10 (signs) | `large-spaces-4` | constructor, Theorem 2; sheet N141, (xi) |
+| Proposition 11 (martingale) | `large-spaces-4` | constructor, Proposition 3; sheet N141, (xii) |
+
+Everything from `large-spaces-3` is in version 1 (both paper audits passed) and is unchanged; everything from `large-spaces-4` is new in version 2.
+
+### Files
 
 | File | md5 |
 |---|---|

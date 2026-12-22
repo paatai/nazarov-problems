@@ -192,3 +192,37 @@ Search (22 December 2026): arXiv abstracts "local testing" with "Muckenhoupt"/"t
 7. Lemma 5: that x ∈ X_ξ∩X lies in *all* cubes R_θ, and that E vanishes near Q.
 8. Theorem 2, (iii) ⟹ (i): Schur's test and the size of k between different clusters.
 9. Corollary 3: the definitions of N and the tests (one or two truncations).
+
+## 10. Proposed text for the sheet
+
+```latex
+\begin{theorem}[local tests and the Muckenhoupt conditions]\label{t:locA}
+Let $1<p<\infty$, $s>0$, $n\ge1$, and let $k$ be a kernel with $|k(x,y)|\le C_0|x-y|^{-s}$,
+$|k(x,y)-k(x',y)|+|k(y,x)-k(y,x')|\le C_0\,\omega\bigl(\tfrac{|x-x'|}{|x-y|}\bigr)|x-y|^{-s}$ for $|x-x'|\le\frac12|x-y|$, where $\omega(t)\to0$ as $t\to0$, and
+$|k(x,y)|\ge c_0|x-y|^{-s}$. Let $T_a$ be the operator with the kernel $\chi(|x-y|/a)k(x,y)$ and the measure $\sigma$, and let $\mathcal T$, $\mathcal T^t$ be the local tests on indicators of cubes for $L^p(\sigma)\to L^p(w)$,
+\[
+\mathcal T=\sup_{a,R}\frac{\|\mathbf 1_RT_a\mathbf 1_R\|_{L^p(w)}}{\sigma(R)^{1/p}},\qquad
+\mathcal T^t=\sup_{a,R}\frac{\|\mathbf 1_RT_a^t\mathbf 1_R\|_{L^{p'}(\sigma)}}{w(R)^{1/p'}} .
+\]
+Then for all positive locally finite measures $\sigma,w$ on $\R^n$
+\begin{multline*}
+\sup_Q\sigma(Q)^{1/p'}\Bigl(\int_{\R^n\setminus Q}\frac{dw(x)}{(\ell(Q)+|x-c_Q|)^{sp}}\Bigr)^{1/p}\\
++\sup_Qw(Q)^{1/p}\Bigl(\int_{\R^n\setminus Q}\frac{d\sigma(y)}{(\ell(Q)+|y-c_Q|)^{sp'}}\Bigr)^{1/p'}\le C(\mathcal T+\mathcal T^t).
+\end{multline*}
+For a homogeneous kernel $\Omega(\frac{x-y}{|x-y|})|x-y|^{-s}$ with continuous $\Omega$ such a bound holds if and only if $\Omega$ has no zero; if $\Omega(\theta_0)=0$ for some $\theta_0$, there are $\sigma,w$ for which $T_a$ is bounded uniformly in $a$, but the left side is infinite.
+\end{theorem}
+
+\noindent For $p=2$, $s=n$ this answers the question whether, for $n\ge2$, the local tests on cubes imply the $A_2$ conditions: yes for all non-degenerate kernels, and for homogeneous kernels only for these. No smoothness beyond continuity (in a scale invariant sense) is needed. \emph{Consequence (conditional on (H)):} for doubling measures and non-degenerate smooth kernels, $N\sim\mathcal T+\mathcal T^t$; the $A_2$ condition in Theorem~\ref{t:cond}(c) is superfluous.
+
+\medskip\noindent\emph{Proof in brief.} \emph{One point.} For $\varepsilon>0$ there are finitely many cubes $R_j\subset[-1,1]^n$ with $0$ in the interior and numbers $a_j$ such that for all $\sigma$, $x_0$, $r$ and all $x$ near $x_0$
+\[
+\sigma(Q(x_0,r)\setminus Q(x_0,\varepsilon r))\le\varepsilon\,\sigma(Q(x_0,r))+Kr^s\sum_j|T_{a_jr}\mathbf 1_{x_0+rR_j}(x)|,\qquad Q(x_0,r)=\{|y-x_0|_\infty\le r\}.
+\]
+If not, a compactness argument gives a kernel $k$ and a measure $\nu\ne0$ on $[-1,1]^n\setminus\{0\}$ with $\int_R\chi(|y|/a)k(0,y)\,d\nu(y)=0$ for all cubes $R\ni0$ in $[-1,1]^n$ and all $a>0$. Linear combinations of the functions $\chi(|y|/a)$ approximate every function of $|y|$, so $|y|$ can be localized. The $2^n$ cubes $\prod_i[v_i^\pm-h,v_i^\pm]$ with alternating signs give the sum of the indicators of small boxes near the points with coordinates $v_i$ or $v_i-h$. For almost every $h$ the point $v$ is the only one of these points with its distance to $0$. So the measure $k(0,\cdot)\nu$ vanishes near every point $v$ (points on the coordinate planes by induction on the number of zero coordinates), and since $k\ne0$, $\nu=0$, a contradiction.
+\emph{One cube.} If $\sigma$ is not concentrated near $x_0$, that is, if $\sigma(Q(x_0,r)\setminus Q(x_0,\varepsilon r))>2\varepsilon\,\sigma(Q(x_0,r))$, then integration over $x$ and the tests give $\sigma(Q(x_0,r))^{p-1}w(Q(x_0,\eta r))\le C\mathcal T^pr^{sp}$ for some $\eta=\eta(\varepsilon)$. The exceptional points lie in one cube of half the size, and iteration gives $\sigma(E)^{1/p'}w(F)^{1/p}\le C(\mathcal T+\mathcal T^t)\ell(Q)^s$ for disjoint $E,F\subset Q$.
+\emph{Tails.} If $\sigma(2^mQ)\le2\sigma(Q)$, then $\mathbf 1_Q$ is, up to a function supported far from $Q$, a combination of $3^n$ cubes of side $2^{m-2}\ell(Q)$ that all contain a given point $x\notin Q$ (choose, for each coordinate, intervals to the left or to the right of $x_i$, or around it). So the tests bound $\sigma(Q)^{p-1}\int|x|^{-sp}dw$ over this range uniformly in $m$; then group the cubes $2^iQ$ by the growth of $\sigma$, as in \cite[Lemma~2.1]{LSVW}.
+\emph{Zeros.} If $\Omega(\theta_0)=0$, take unit masses at very small balls near points $P_j$ and $P_j+2^{-j}\theta_0$, $P_j\to\infty$. $\square$
+
+\noindent\emph{Credit.} Known: the Hilbert transform (Sawyer \cite{S26}), and the vector of Riesz transforms in every dimension \cite[Lemma~2.1]{LSVW}, whose proof uses the oddness of the kernel; for kernels that are elliptic in the sense of Stein, tests with output in the tripled cube imply a condition for pairs of nearby cubes \cite[Theorem~1(1)]{SW}. New as far as we can tell: the theorem for general non-degenerate kernels ($n\ge2$), and its converse.
+\emph{Open:} whether the two local tests on indicators characterize boundedness for non-degenerate kernels when $n\ge2$ (for the vector of Riesz transforms they do \cite{LSVW}).
+```

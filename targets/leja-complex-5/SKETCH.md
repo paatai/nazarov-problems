@@ -33,5 +33,5 @@ Refinements of the plan: the bound of Lambda directly bounds |w_n'(x_k)| (subhar
 ## Opposite direction
 No mechanism for large deficits found; for tau = 1 the numerics are flat.
 
-## Result (10:08 PT)
+## Result (10:06 PT)
 `constructor_A.md`: Theorem A (quasi-polynomial bounds and a local law for K with uniformly perfect outer boundary and doubling equilibrium measure) and Corollary B (all K whose outer boundary is a Jordan polygon). Statements for a blind check: `blind_statements_A.md`. Polynomial growth for the square stays open; the loss is explained in Section 9 of the report.

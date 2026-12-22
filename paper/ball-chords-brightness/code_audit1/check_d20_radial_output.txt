@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+n= 6  eta=0.3: exact 0.40488 (finite volumes 0.40488), bound 0.44516
+n= 7  eta=0.3: exact 0.40840 (finite volumes 0.40840), bound 0.44385
+n= 8  eta=0.3: exact 0.41123 (finite volumes 0.41123), bound 0.44288
+n= 9  eta=0.3: exact 0.41353 (finite volumes 0.41353), bound 0.44214
+n=10  eta=0.3: exact 0.41546 (finite volumes 0.41546), bound 0.44154
+n=11  eta=0.3: exact 0.41708 (finite volumes 0.41708), bound 0.44106
+n=12  eta=0.3: exact 0.41847 (finite volumes 0.41847), bound 0.44065
+n=13  eta=0.3: exact 0.41968 (finite volumes 0.41968), bound 0.44032
+n=14  eta=0.3: exact 0.42073 (finite volumes 0.42073), bound 0.44003
+n=15  eta=0.3: exact 0.42166 (finite volumes 0.42166), bound 0.43978
+n=16  eta=0.3: exact 0.42249 (finite volumes 0.42248), bound 0.43956
+n=17  eta=0.3: exact 0.42322 (finite volumes 0.42322), bound 0.43936
+n=18  eta=0.3: exact 0.42389 (finite volumes 0.42388), bound 0.43919
+n=19  eta=0.3: exact 0.42449 (finite volumes 0.42448), bound 0.43904
+largest difference of the two computations 1.4e-05; least quotient bound/exact 1.0292 (must be >= 1)

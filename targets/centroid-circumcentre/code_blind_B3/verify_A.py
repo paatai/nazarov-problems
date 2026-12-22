@@ -145,6 +145,7 @@ def run(name, fun, chart, box, skip=None, n0=32, depth=9, budget=600.):
             if ok.any(): worst = min(worst, float(np.min(np.where(ok & (v[3] > 0), v[3], 9))))
             tot += len(u1); f = ~ok; fail.append((u1[f], u2[f], s1[f], s2[f]))
         F = [np.concatenate(q) for q in zip(*fail)]
+        if os.environ.get("PROGRESS"): print("   ", name, "level", lev, "boxes", len(c1), "failed", len(F[0]), "%.0fs" % (time.time()-t0), [(round(float(a), 3), round(float(b), 3)) for a, b in list(zip(F[0], F[1]))[::max(1, len(F[0])//5)]], flush=True)
         if len(F[0]) == 0: print("%-4s VERIFIED: %d boxes, %d outside the domain, depth %d, smallest lower bound of det %.1e (%.0fs)" % (name, tot, disc, lev, worst, time.time()-t0), flush=True); return True
         if lev == depth or time.time()-t0 > budget: break
         h1, h2 = F[2]/2, F[3]/2; c1 = np.concatenate([F[0]+a*h1 for a in (1, 1, -1, -1)]); c2 = np.concatenate([F[1]+a*h2 for a in (1, -1, 1, -1)]); r1 = np.tile(h1, 4); r2 = np.tile(h2, 4)
