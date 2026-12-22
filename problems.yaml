@@ -5460,14 +5460,27 @@ problems:
   source: Ivanisvili–Nazarov, On Weissler's conjecture on the Hamming cube I, IMRN. International Mathematics Research Notices 2022, no. 9, 6991-7020 (2022), arXiv:1907.11359
   source_short: Ivanisvili–Nazarov
   year: 2019
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Yi C. Huang, P. Ivanisvili, "The missing two-point inequality in Weissler''s conjecture", arXiv:2607.19769v2 (18 Sep 2026; v1 22 Jul 2026; preprint, unrefereed; automated assistance disclosed by the authors), Theorem 1.1: for 2 < p ≤ q < ∞ and |p − 2 − z²(q − 2)| ≤ p − q|z|² the two-point inequality with multiplier z holds; Step 5: the same for 1 < p ≤ q < 2 by duality. With Weissler 1979 (Theorem 2′; case 1 < p ≤ 2 ≤ q < ∞) and the trivial case p = 1 this is the full conjecture for 1 ≤ p ≤ q < ∞. Conflict of interest: the curator of this collection is a co-author of the paper and of the source; both checks were made by other readers. The complete proof was checked independently twice by this project, line by line (2026-12-21; catalog/recheck/sweep2_G.md and catalog/recheck/second_check_N212.md); no gap found. The proof has no computer-assisted step.'
+  our_status: found already solved in the literature (Huang–Ivanisvili 2026 preprint, version 2, Theorem 1.1 and Step 5; the curator of this collection is a co-author; proof checked independently twice by this project, by other readers). For 1 ≤ p ≤ q < ∞ and complex z the operators T_z on {−1,1}ⁿ are bounded from L^p to L^q uniformly in n if and only if |p − 2 − z²(q − 2)| ≤ p − |z|²q, and then they are contractions. The last open cases were 2 < p < q < 3 and 3/2 < p < q < 2. No result of our own
   openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: Y. C. Huang, P. Ivanisvili, arXiv:2607.19769 (unrefereed 2026 preprint); claims the remaining cases
+  solution_refs:
+  - label: Yi C. Huang, P. Ivanisvili, The missing two-point inequality in Weissler's conjecture, arXiv:2607.19769 (2026; preprint, version 2)
     url: https://arxiv.org/abs/2607.19769
-    locator: Thm 1.1, with duality for 1 < p ≤ q < 2
+    locator: Theorem 1.1; Step 5 for 1 < p ≤ q < 2
+  - label: F. B. Weissler, J. Funct. Anal. 32 (1979), 102–121; the other ranges
+    url: https://doi.org/10.1016/0022-1236%2879%2990080-6
+    locator: Theorem 2′
+  short_title: Weissler's conjecture on complex hypercontractivity on the Hamming cube holds for all 1 ≤ p ≤ q < ∞
+  keywords:
+  - complex hypercontractivity
+  - Weissler's conjecture
+  - Hamming cube
+  - two-point inequality
+  - noise operator
+  - Hermite semigroup
+  - flow method
+  - Bonami–Beckner inequality
 - id: N213
   slug: heat-smoothing-conjecture-mendel-naor-real-value
   title: Heat smoothing conjecture (Mendel–Naor), real-valued case
