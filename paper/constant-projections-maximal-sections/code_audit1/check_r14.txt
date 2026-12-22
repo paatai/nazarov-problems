@@ -29,3 +29,4 @@ ok   second moment |u|^2|x|^2/14
 ok   fourth moment 3|u|^4|x|^4/(14 16)
 ok   (9.7) for the unit ball []
 ok   P_K(q) for the unit ball
+3000 random polygons: (9.13) error 1e-11; maxima of B/(972 (P-A)(q)) = 0.382, (3/320) D/(P-A)(q) = 0.778, B/(35/4 D) = 0.532, 64 int z^4 eta^4/xi^2 / Z = 0.635 (all have to be <= 1)

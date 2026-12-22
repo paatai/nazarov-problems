@@ -112,3 +112,18 @@ rhs = k13*(1 - Q(13, 2)*tt**2 + Q(143, 8)*tt**4)
 D = expand(lhs - rhs); bad = [c for (i, j), c in Poly(D, S, tt).terms() if i + j <= 4 and simplify(c) != 0]
 print("ok   (9.7) for the unit ball" if not bad else "FAIL (9.7) for the unit ball", bad)
 X2 = 1 - eta**2; ok("P_K(q) for the unit ball", k14/8*integrate(expand(zz**4*(139*X2**2 + 66*eta**2*X2 - 9*eta**4)/640), (eta, -Q(1, 2), Q(1, 2))) - k13)
+# the inequalities of the last proof for random polygons xi(eta) = min(a_i + s_i eta), |s_i| <= 1/sqrt3 (numerical, a test), k = 1
+import numpy as np
+f0 = np.polynomial.Polynomial([139/640, 0, 66/640, 0, -9/640]); d0 = f0.deriv(); gx, gw = np.polynomial.legendre.leggauss(30); rng = np.random.default_rng(1); r3 = 1/np.sqrt(3); W1 = W2 = W3 = W4 = 0; err = 0
+for trial in range(3000):
+    m = rng.integers(1, 6); sl = rng.uniform(-r3, r3, m)*.9999; ai = rng.uniform(1, 1 + rng.choice([.05, .3, 1.5]), m)
+    ends = [max(-A/(s + np.sqrt(3)) for A, s in zip(ai, sl)), min(A/(np.sqrt(3) - s) for A, s in zip(ai, sl))]
+    br = [*ends] + [(ai[j] - ai[i])/(sl[i] - sl[j]) for i in range(m) for j in range(i)]; br = np.array(sorted(c for c in br if ends[0] <= c <= ends[1]))
+    e = np.concatenate([(p0 + p1)/2 + (p1 - p0)/2*gx for p0, p1 in zip(br, br[1:])]); w = np.concatenate([(p1 - p0)/2*gw for p0, p1 in zip(br, br[1:])])
+    T0 = ai[:, None] + sl[:, None]*e; x = T0.min(axis=0); dx = sl[T0.argmin(axis=0)]; zz = x*x - 3*e*e; om = x*dx + e; J1 = lambda g: float(np.sum(w*g))
+    Z = J1(zz**5); hh = J1(e*zz**5)/Z; JJ = J1(zz**4*((2*e - hh)**4 - 16*e**4)); B = 56*hh**2*Z - 15*JJ; D0 = J1(x**2*zz**4*om**2); sg, ta = e/x, -dx
+    PA = J1(x**4*zz**4*(f0(ta) - f0(sg) - (ta - sg)*d0(sg)))/8
+    B2 = 80*hh**2*Z + 120*hh*J1(zz**4*om*e**2) - 15*hh**2*J1(zz**4*((hh - 4*e)**2 + 8*e**2)); err = max(err, abs(B - B2)/(abs(B) + 1e-9*Z))
+    W1 = max(W1, B/972/PA); W2 = max(W2, 3/320*D0/PA); W3 = max(W3, B/(35/4*D0)); W4 = max(W4, 64*J1(zz**4*e**4/x**2)/Z)
+print(f"3000 random polygons: (9.13) error {err:.0e}; maxima of B/(972 (P-A)(q)) = {W1:.3f}, (3/320) D/(P-A)(q) = {W2:.3f}, B/(35/4 D) = {W3:.3f}, 64 int z^4 eta^4/xi^2 / Z = {W4:.3f} (all have to be <= 1)")
+assert max(W1, W2, W3, W4) <= 1
