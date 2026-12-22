@@ -29,7 +29,7 @@ The exact power of $\log n$ was left open by the constructor. It can be settled 
 *Cosmetic (no result is affected):*
 **G3.** Lemma 4.1(a): for $k=0$ the bound $C^k/k!$ equals $1$; write $C^{k+1}/k!$.
 **G4.** Section 9, condition (5): $\|\cdot\|_{C^2}$ is a supremum of components, so $|\partial_t(v-v')|\le\sqrt2\,\varepsilon$; write $\le2\varepsilon$ twice in (5). The probability estimate is unchanged.
-**G5.** Section 11, table: the values for $\rho=6$ are $15$–$20$ per cent too high. My computation with interpolated zero crossings gives for $\operatorname{Var}N_\rho/n^2$, $\rho=6,8,12,20$: $n=20$ (2000 samples): $0.081,0.109,0.112,0.120$ (standard error $3$ per cent); $n=40$ (800 samples): $0.075,0.108,0.111,0.123$ ($5$ per cent); $n=80$ (300 samples): $0.074,0.107,0.109,0.119$ ($8$ per cent). Diameters measured on grid points are too small, which explains the difference. The conclusion "no visible growth" is the same. These numbers should not go on a sheet.
+**G5.** Section 11, table: the values for $\rho=6$ are $15$–$20$ per cent too high. My computation with interpolated zero crossings gives for $\operatorname{Var}N_\rho/n^2$, $\rho=6,8,12,20$: $n=20$ (2000 samples): $0.081,0.109,0.112,0.120$ (standard error $3$ per cent); $n=40$ (800 samples): $0.075,0.108,0.111,0.123$ ($5$ per cent); $n=80$ (300 samples): $0.074,0.107,0.109,0.119$ ($8$ per cent). Diameters measured on grid points are too small, which probably explains the difference. The conclusion "no visible growth" is the same. These numbers should not go on a sheet.
 **G6.** Section 13: add F. Grotto, *The missing central limit theorems for local functionals of Berry's random wave model*, arXiv:2606.06489 (2026): orders of the variances and limit theorems for all chaos components of $\int f(F(x))dx$, functions $f$ of the value at one point. It does not touch the novelty.
 
 ## 2. What was checked
@@ -93,6 +93,8 @@ where $p$ is the proportion of the even modes ($p\approx\frac23$). This is negat
 | `local_count.py sphere` | $\operatorname{Var}N_\rho(f_n)/n^2$ | see G5 |
 | `local_count.py plane` | $\nu_\rho(T)$ for the random plane wave plus $T\cos(y_1+\phi)$, $\rho=6,8,12$ (150 boxes of side $110$) | decreasing in $T$; for $\rho=8$: $\nu_\rho(0)=0.0031$, $\nu_\rho(1)=0.0024$, $\nu_\rho(2)=0.0004$, $\nu_\rho(3)=10^{-5}$, as in Step 2 of Lemma 7.3; no quadratic term visible |
 | `local_count.py fit` | $b_4(\rho)=64\,[T^4]\nu_\rho$ by a fit with common random numbers (700 boxes of side $130$) | $b_4=-0.062(14),\,-0.099(17),\,-0.107(18),\,-0.128(19)$ for $\rho=6,8,12,20$. So $b_4(\rho)\ne0$ in the simulation, and the coefficient $b_4^2$ of $n^2\log n$ is between $0.004$ and $0.016$: too small to be seen in $\operatorname{Var}N_\rho/n^2\approx0.1$ for $n\le80$ |
+
+All outputs are in `code_audit_C/outputs.txt`.
 
 ## 5. Novelty
 
