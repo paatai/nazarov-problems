@@ -1175,20 +1175,21 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N052: for n = d−1, a good (d−1)-AD-regular reflectionless measure whose support bounds a UR domain (e.g. a Lipschitz graph, the boundary of a two-sided chord-arc or NTA domain with AR boundary) is c·H^{d−1} on a hyperplane; for every n with 1 ≤ n ≤ d−1, an n-AD-regular reflectionless measure whose support stays within bounded distance of an n-plane and projects onto it is c·H^n on an n-plane. Open for other supports'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N052: for n = d−1, a good (d−1)-AD-regular reflectionless measure whose support bounds a UR domain (e.g. a Lipschitz graph, the boundary of a two-sided chord-arc or NTA domain with AR boundary) is c·H^{d−1} on a hyperplane; for every n with 1 ≤ n ≤ d−1, the closed convex hull of the support of an n-AD-regular reflectionless measure is an affine subspace V, and either dim V = n and the measure is c·H^n on V, or dim V ≥ n+1. So it is flat if n = d−1 and the support lies in a half-space, and for every n if the support stays within bounded distance of an n-plane. Open: for n = d−1 supports that neither lie in a half-space nor bound a UR domain; for 2 ≤ n ≤ d−2 supports whose convex hull has dimension at least n+1'
+  openness_file: catalog/openness/B_riesz.md
+  target: reflectionless-liouville
   progress: partial
   result: partial
-  target: reflectionless-codim-one
-  short_title: Flatness of AD-regular reflectionless measures (n-Riesz transform)
+  short_title: 'Flatness of AD-regular reflectionless measures (n-Riesz transform)'
   keywords:
   - reflectionless measures
   - Riesz transform
+  - half-space theorem
   - uniform rectifiability
   - UR domains
   - two-phase gluing
-  recorded: '2026-12-21 17:14 PT'
-  recorded_commit: '5a0c1dbd'
-  openness_file: catalog/openness/B_riesz.md
+  recorded: '2026-12-21 17:45 PT'
+  recorded_commit: 'd23d73c6'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1202,20 +1203,7 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (b) in codimension one when the support bounds a UR domain (μ = hσ with 0 < h ≤ C reflectionless ⇒ half-space, h constant; Lipschitz graphs, two-sided chord-arc and NTA domains with AR boundary); supports near a plane, in every codimension: an s-AD-regular reflectionless measure whose support lies in a slab lies in a hyperplane, so for integer s = n a support within bounded distance of an n-plane that projects onto it (for example the graph of a bounded continuous function) is an n-plane with constant density; every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero (new for 1 ≤ s ≤ d−1). For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: other supports in (b); (a) for measures without a lower mass bound, s ∈ (1, d−1)'
-  progress: partial
-  result: partial
-  target: reflectionless-codim-one
-  short_title: Rigidity of reflectionless measures for the s-Riesz transform
-  keywords:
-  - reflectionless measures
-  - Riesz transform
-  - UR domains
-  - two-phase gluing
-  - rotation-invariant measures
-  - Newton's shell theorem
-  recorded: '2026-12-21 17:14 PT'
-  recorded_commit: '5a0c1dbd'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (b) in codimension one when the support bounds a UR domain (μ = hσ with 0 < h ≤ C reflectionless ⇒ half-space, h constant; Lipschitz graphs, two-sided chord-arc and NTA domains with AR boundary). A half-space theorem in every codimension: if a linear function is bounded below on the support of an n-AD-regular reflectionless measure, n an integer, then it is constant there; so the closed convex hull of the support is an affine subspace V, and either dim V = n and the measure is a constant multiple of H^n on V, or dim V ≥ n+1. In particular the measure is flat if n = d−1 and the support lies in a half-space, and for every n if the support stays within bounded distance of an n-plane; new for n ≥ 2 as far as we can tell. Every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero (new for 1 ≤ s ≤ d−1). For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: in (b), codimension-one supports that neither lie in a half-space nor bound a UR domain, and higher codimension when the convex hull has dimension at least n+1; (a) for measures without a lower mass bound, s ∈ (1, d−1)'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015); (a) for 0 < s < 1
@@ -1227,6 +1215,20 @@ problems:
   - label: L. Chen, H. Liu, H. Liu, arXiv preprint (2026); (b) in two special classes
     url: https://arxiv.org/abs/2609.32179
     locator: Thms 1.2–1.3
+  target: reflectionless-liouville
+  progress: partial
+  result: partial
+  short_title: 'Rigidity of reflectionless measures for the s-Riesz transform'
+  keywords:
+  - reflectionless measures
+  - Riesz transform
+  - half-space theorem
+  - UR domains
+  - two-phase gluing
+  - rotation-invariant measures
+  - 'Newton''s shell theorem'
+  recorded: '2026-12-21 17:45 PT'
+  recorded_commit: 'd23d73c6'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
