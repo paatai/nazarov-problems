@@ -1,0 +1,5 @@
+n=8 r=2: commutator 1e-14, V=Phi M Phi* 9e-16, (D2) 9e-16, (D3) 4e-14, (D1) 2e-13, trace in D0 9e-16, converse: s_(r+1)=1.0e+00 s_(r+2)=4e-16, JUJ-U* 5e-16, JVJ-V* 5e-16, Ja(V)J-a(V)* 1e-15
+n=15 r=3: commutator 1e-15, V=Phi M Phi* 3e-15, (D2) 3e-15, (D3) 1e-14, (D1) 1e-14, trace in D0 5e-16, converse: s_(r+1)=1.3e+00 s_(r+2)=9e-16, JUJ-U* 5e-16, JVJ-V* 7e-16, Ja(V)J-a(V)* 5e-15
+n=25 r=4: commutator 6e-16, V=Phi M Phi* 8e-16, (D2) 2e-15, (D3) 3e-15, (D1) 2e-14, trace in D0 1e-16, converse: s_(r+1)=2.0e+00 s_(r+2)=1e-15, JUJ-U* 9e-16, JVJ-V* 7e-16, Ja(V)J-a(V)* 3e-15
+n=25 r=5: commutator 4e-15, V=Phi M Phi* 1e-15, (D2) 2e-15, (D3) 7e-15, (D1) 4e-14, trace in D0 2e-16, converse: s_(r+1)=8.1e-01 s_(r+2)=1e-15, JUJ-U* 4e-16, JVJ-V* 9e-16, Ja(V)J-a(V)* 2e-15
+truncated Toeplitz case: alpha_1 constant: [-0.5-0.j -0.5-0.j -0.5+0.j -0.5-0.j]  spread 2e-14

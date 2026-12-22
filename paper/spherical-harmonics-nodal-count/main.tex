@@ -55,13 +55,13 @@ Let $N(f)$ be the number of connected components of the nodal set of a real sphe
 \section{Introduction}
 
 \subsection{The question}
-Let $\Hn$ be the space of real spherical harmonics of degree $n\ge1$ on the unit sphere $\Sph\subset\R^3$. For $0\ne f\in\Hn$ let $Z(f)=\{f=0\}$ be the nodal set, $N(f)$ the number of connected components of $Z(f)$, and $D(f)$ the number of nodal domains, that is, of connected components of $\Sph\setminus Z(f)$. We call $f$ \emph{nonsingular} if $\nabla f\ne0$ on $Z(f)$. In their lecture at the ICM 2010, Nazarov and Sodin \cite[Section~5.2]{NS10} wrote:
+Let $\Hn$ be the space of real spherical harmonics of degree $n\ge1$ on the unit sphere $\Sph\subset\R^3$. For $0\ne f\in\Hn$ let $Z(f)=\{f=0\}$ be the nodal set, $N(f)$ the number of connected components of $Z(f)$, and $D(f)$ the number of nodal domains, that is, of connected components of $\Sph\setminus Z(f)$. We call $f$ \emph{nonsingular} if $\nabla f\ne0$ on $Z(f)$, and \emph{singular} otherwise. In their lecture at the ICM 2010, Nazarov and Sodin \cite[Section~5.2]{NS10} wrote:
 \begin{quote}
 There are few classical facts about the number of components $N(g)$. The celebrated Courant nodal domain theorem yields
 
 \textbf{Theorem 5.6.} \emph{For every $g\in\mathcal H_n$, $N(g)\le n^2$.}
 
-For large $n$, this upper bound was improved by Pleijel to $0.69n^2$. Apparently, the sharp asymptotic upper bound is not known yet. Simple examples show that it cannot be less than $(\frac12+o(1))n^2$.
+For large $n$, this upper bound was improved by Pleijel [41] to $0.69n^2$. Apparently, the sharp asymptotic upper bound is not known yet. Simple examples show that it cannot be less than $(\frac12+o(1))n^2$.
 \end{quote}
 So the question is to find
 \[
@@ -172,7 +172,7 @@ The largest value of $m(n-m+1)$ is the integral part of $\frac14(n+1)^2$, and fo
 
 \emph{Nodal domains.} How many domains the zeros of a spherical harmonic can cut out of the sphere is a question of Arnold \cite[Problem~1]{Arn89}. Leydold \cite{Ley96} proved $\max_{\Hn}D=M_n$ for $n\le6$ and conjectured it for all $n$. The asymptotic form $\kD=\frac12$ is also open; see \cite{BH16,BJ26}. The equality in \eqref{e:euler} is \cite[Lemma~8]{Ley96}, and the existence of a unique nodal component that is invariant under the antipodal map, for odd $n$, is stated in \cite[Section~2]{Ley96}; see also \cite[Introduction]{EJN07}. Harnack's bound implies the first statement in Theorem~\ref{t:domains}(b) for $n\le6$ and the values in (c) for $n\le3$. A harmonic of degree $4$ with six nodal components is in \cite{Ley93}.
 
-As far as we know, all other statements in Theorems~\ref{t:length}--\ref{t:local} are new. The ingredients of the proof of Theorem~\ref{t:length} are classical.
+As far as we know, all other statements in Theorems~\ref{t:length}--\ref{t:local} are new. The ingredients of the proof of Theorem~\ref{t:length} are classical. A computer is used only for the numerical value of $c_0$ in Theorem~\ref{t:lower}.
 
 \subsection{Ideas of the proofs}
 \emph{Length.} Pleijel's method counts area: by the Faber--Krahn inequality every nodal domain has at least the area of a disc of radius $\theta_n$. If one counts the length of the nodal set instead, then every nodal arc is used by the two nodal domains on its sides, and the result is worse. But the arc belongs to only one nodal component. This is why length is the right quantity for components.
@@ -293,7 +293,7 @@ The components of $Z(f)$ are disjoint. So $N(f)\,2\pi\sin\theta_n\le\len(Z(f))\l
 \begin{proof}
 (a) Let $\iota(x)=-x$. Then $f\circ\iota=-f$. So $\iota$ maps $Z(f)$ to itself and acts on the tree $\Gamma(f)$ by an automorphism that preserves the two types of vertices. The centre of a finite tree is a vertex or an edge, and it is mapped to itself. The two ends of an edge have different types. So $\iota$ fixes a vertex in both cases. It fixes no nodal domain, since $f$ and $f\circ\iota$ have different signs there. Hence it fixes a component $K_0$ of $Z(f)$. If it fixed two components, it would fix all vertices of the path between them, and one of these is a nodal domain. So $K_0$ is unique, the other components form pairs $\{K,-K\}$, and $N(f)$ is odd.
 
-(b) Let $C$ be a great circle and let $x\in K_0\setminus C$. Then $-x\in K_0$ lies on the other side of $C$. Since $K_0$ is connected, it meets $C$. The set $K_0\cap C$ is symmetric, so it has at least two points. Now use (F1).
+(b) Let $C$ be a great circle. If $K_0$ contains a point $x\notin C$, then $-x\in K_0$ lies on the other side of $C$. Since $K_0$ is connected, it meets $C$ in any case. The set $K_0\cap C$ is symmetric, so it has at least two points. Now use (F1).
 \end{proof}
 
 \begin{proof}[End of the proof of Theorem~\ref{t:length}]
@@ -378,7 +378,7 @@ Let $M=\max_{\overline{B(p,1/n)}}|f|$. In the following, $C$ denotes numbers tha
 \[
 f(x)=\sum_{|k|\le k_0}c_ku_{|k|}(\theta_1)e^{ik\varphi_0}+\frac1{2\pi}\int_0^{2\pi}F(\varphi)G(\varphi)\,d\varphi,\qquad G(\varphi)=\sum_{k_0<|k|\le n}r_ke^{ik(\varphi_0-\varphi)},\quad r_k=\frac{u_{|k|}(\theta_1)}{u_{|k|}(\theta_2)} .
 \]
-The first sum is at most $CM$. Since $\theta_1/\theta_2\le\frac23$, (iv) gives $0<r_k\le(\frac23)^{|k|/2}$. So there is an absolute constant $h>0$ such that $G$, as a function of $w=e^{i\varphi}$, is analytic in the annulus $e^{-2h}<|w|<e^{2h}$ and bounded there by an absolute constant. Let
+The first sum is at most $CM$. Since $\theta_1/\theta_2\le\frac23$, (iv) gives $0<r_k\le(\frac23)^{|k|/2}$. So with $h=\frac1{20}$ the function $G$, as a function of $w=e^{i\varphi}$, is analytic in the annulus $e^{-2h}<|w|<e^{2h}$ and bounded there by an absolute constant, because $e^{2h}(\frac23)^{1/2}<1$. Let
 \[
 w_j=e^{i\varphi_j},\qquad\Pi(w)=\prod_{j=1}^{2m}(w-w_j),\qquad H(w)=w^mG(w),\qquad E(w)=\frac1{2\pi i}\oint\frac{H(\zeta)}{\Pi(\zeta)(\zeta-w)}\,d\zeta,
 \]
@@ -422,9 +422,9 @@ We denote the images of $K_k^i$ and $U_{K_k^i}$ in the $y$-plane by $K_k^i$ and 
 \section{Other manifolds: proof of Theorem \ref{t:other}}\label{s:other}
 
 \subsection{Spheres of higher dimension}
-Let $d\ge2$, let $\Hm^{d-1}$ be the Hausdorff measure and $\sigma_{d-1}=\Hm^{d-1}(\mathbb S^{d-1})$. The facts of Section~\ref{ss:facts} hold on $\mathbb S^d$ in the following form. If $\Sigma\subset\mathbb S^d$ is rectifiable of dimension $d-1$ and has finite measure, then the mean number of points of $\Sigma$ on a random great circle is $2\Hm^{d-1}(\Sigma)/\sigma_{d-1}$. If $U$ has finite perimeter and $|B(t)|\le|U|\le|\mathbb S^d|-|B(t)|$ with $t\le\frac\pi2$, then $P(U)\ge\sigma_{d-1}\sin^{d-1}t$. Geodesic balls have the smallest first Dirichlet eigenvalue among open sets of the same volume.
+Let $d\ge2$, let $\Hm^{d-1}$ be the Hausdorff measure and $\sigma_{d-1}=\Hm^{d-1}(\mathbb S^{d-1})$. The facts of Section~\ref{ss:facts} hold on $\mathbb S^d$ in the following form. If $\Sigma\subset\mathbb S^d$ is rectifiable of dimension $d-1$, then the mean number of points of $\Sigma$ on a random great circle is $2\Hm^{d-1}(\Sigma)/\sigma_{d-1}$. If $U$ has finite perimeter and $|B(t)|\le|U|\le|\mathbb S^d|-|B(t)|$ with $t\le\frac\pi2$, then $P(U)\ge\sigma_{d-1}\sin^{d-1}t$. Geodesic balls have the smallest first Dirichlet eigenvalue among open sets of the same volume.
 
-Let $f\ne0$ be a real spherical harmonic of degree $n$ on $\mathbb S^d$; its eigenvalue is $n(n+d-1)$. On a great circle that is not contained in $Z(f)$ it has at most $2n$ zeros, and the great circles contained in $Z(f)$ have measure zero, because otherwise $Z(f)$ would have positive volume. So $\Hm^{d-1}(Z(f))\le n\sigma_{d-1}$; this is \cite[Theorem~3]{Gic09}. A hemisphere has the first Dirichlet eigenvalue $d\le n(n+d-1)$; so $\theta_{n,d}\le\frac\pi2$. Lemma~\ref{l:area} holds with $|B(\theta_{n,d})|$ in place of $A_n$, and Lemma~\ref{l:sep} holds because $H_1(\mathbb S^d)=0$. So, as in Lemma~\ref{l:one}, every component $K$ of $Z(f)$ satisfies $\Hm^{d-1}(K)\ge\sigma_{d-1}(\sin\theta_{n,d})^{d-1}$. Division gives the bound in (a). The number $\theta_{n,d}$ is the smallest zero of the Gegenbauer polynomial $C_n^{((d-1)/2)}(\cos\theta)$, and $n\theta_{n,d}\to j_{\frac d2-1,1}$ by \cite[Theorem~8.1.2]{Sze75}.
+Let $f\ne0$ be a real spherical harmonic of degree $n$ on $\mathbb S^d$; its eigenvalue is $n(n+d-1)$. By \cite{Whi57}, $Z(f)$ is a finite union of real-analytic submanifolds, so it is rectifiable. On a great circle that is not contained in $Z(f)$ the function $f$ has at most $2n$ zeros, and the great circles contained in $Z(f)$ have measure zero, because otherwise $Z(f)$ would have positive volume. So $\Hm^{d-1}(Z(f))\le n\sigma_{d-1}$; this is \cite[Theorem~3]{Gic09}. A hemisphere has the first Dirichlet eigenvalue $d\le n(n+d-1)$; so $\theta_{n,d}\le\frac\pi2$. Lemma~\ref{l:area} holds with $|B(\theta_{n,d})|$ in place of $A_n$, and Lemma~\ref{l:sep} holds because $H_1(\mathbb S^d)=0$. So, as in Lemma~\ref{l:one}, every component $K$ of $Z(f)$ satisfies $\Hm^{d-1}(K)\ge\sigma_{d-1}(\sin\theta_{n,d})^{d-1}$. Division gives the bound in (a). The number $\theta_{n,d}$ is the smallest zero of the Gegenbauer polynomial $C_n^{((d-1)/2)}(\cos\theta)$, and $n\theta_{n,d}\to j_{\frac d2-1,1}$ by \cite[Theorem~8.1.2]{Sze75}.
 
 \subsection{Flat tori: the length of the nodal set}
 Let $f(x)=\sum_{\xi\in\Xi}a_\xi e^{i\xi\cdot x}$ with a finite set $\Xi$ of vectors of length $\lambda$, and let $A=\sum|a_\xi|$. Let $\omega\in\R^2$ be a unit vector. For $x\in\T$ the function $F_x(z)=f(x+z\omega)$ is entire, and $|F_x(z)|\le Ae^{\lambda|\im z|}$. Let $z_x(\sigma)$ be the number of zeros of $t\mapsto f(x+t\omega)$ in $(-\sigma,\sigma)$. If $f(x)\ne0$, Jensen's formula gives for all $\tau>0$
@@ -465,7 +465,7 @@ For real $s$ the pair $(a\cos s+b\sin s,\,-a\sin s+b\cos s)$ has the same distri
 \E\log|T(it)|\le\tfrac12\log\E|T(it)|^2,\qquad T(it)=f(w),\quad w=a\cosh t+ib\sinh t .
 \end{equation}
 
-\emph{The mean of $|f(w)|^2$.} Let $Y_1,\dots,Y_{2n+1}$ be a basis of $\Hn$ that is orthonormal with respect to $\frac{dx}{4\pi}$, let $Y=(Y_1,\dots,Y_{2n+1})$, and write $f=\sum c_kY_k$. The matrix $G=\E\,(Y_k(w)\overline{Y_l(w)})_{k,l}$ commutes with the representation of the rotation group on $\Hn\otimes\C$, because $(\mathcal Ra,\mathcal Rb)$ has the same distribution as $(a,b)$ for every rotation $\mathcal R$. This representation is irreducible. So $G$ is a multiple $\gamma$ of the identity matrix, by Schur's lemma. The addition theorem $\sum_kY_k(x)Y_k(y)=(2n+1)P_n(x\cdot y)$, $x,y\in\Sph$, is the restriction of an identity between polynomials on $\C^3\times\C^3$, in which the terms of $P_n(x\cdot y)$ are multiplied by powers of $x\cdot x$ and $y\cdot y$. So it holds for all $x,y\in\C^3$ with $x\cdot x=y\cdot y=1$, where $x\cdot y=\sum x_jy_j$. We have $w\cdot w=\cosh^2t-\sinh^2t=1$ and $w\cdot\bar w=\cosh^2t+\sinh^2t=\cosh2t$. Therefore
+\emph{The mean of $|f(w)|^2$.} Let $Y_1,\dots,Y_{2n+1}$ be a basis of $\Hn$ that is orthonormal with respect to $\frac{dx}{4\pi}$, and write $f=\sum c_kY_k$. The matrix $G=\E\,(Y_k(w)\overline{Y_l(w)})_{k,l}$ commutes with the representation of the rotation group on $\Hn\otimes\C$, because $(\mathcal Ra,\mathcal Rb)$ has the same distribution as $(a,b)$ for every rotation $\mathcal R$. This representation is irreducible. So $G$ is a multiple $\gamma$ of the identity matrix, by Schur's lemma. The addition theorem $\sum_kY_k(x)Y_k(y)=(2n+1)P_n(x\cdot y)$, $x,y\in\Sph$, is the restriction of an identity between polynomials on $\C^3\times\C^3$, in which the terms of $P_n(x\cdot y)$ are multiplied by powers of $x\cdot x$ and $y\cdot y$. So it holds for all $x,y\in\C^3$ with $x\cdot x=y\cdot y=1$, where $x\cdot y=\sum x_jy_j$. We have $w\cdot w=\cosh^2t-\sinh^2t=1$ and $w\cdot\bar w=\cosh^2t+\sinh^2t=\cosh2t$. Therefore
 \[
 (2n+1)\gamma=\E\sum_k|Y_k(w)|^2=\E\sum_kY_k(w)Y_k(\bar w)=(2n+1)P_n(\cosh2t),
 \]
@@ -533,7 +533,7 @@ In the interior of a cell $\mathcal C$ the function
 \[
 \chi=\sin\psi\cos p\varphi
 \]
-has a constant sign, which we denote by $\sgn\mathcal C$. The rectangle $[i\pi-\frac\pi4,(i+1)\pi+\frac\pi4]\times[\varphi_l-b,\varphi_{l+1}+b]$ contains $\mathcal C$. At each corner $c$ of $\mathcal C$ we cut off a triangle from this rectangle, along the segment with the midpoint $c$ that joins two of the four points $c+(\pm\frac\pi4,\pm b)$ and lies in the two cells which share a side with $\mathcal C$ at $c$. The remaining set is a convex octagon $\mathcal O(\mathcal C)$; see Figure~\ref{f:oct}. Its width in $\varphi$ is $\frac\pi p+2b<2\pi$. So it is a closed Jordan domain on $\Sph$. Its boundary consists of the four cuts and of four sides parallel to the axes.
+has a constant sign, which we denote by $\sgn\mathcal C$. The rectangle $[i\pi-\frac\pi4,(i+1)\pi+\frac\pi4]\times[\varphi_l-b,\varphi_{l+1}+b]$ contains $\mathcal C$. At each corner $v$ of $\mathcal C$ we cut off a triangle from this rectangle, along the segment with the midpoint $v$ that joins two of the four points $v+(\pm\frac\pi4,\pm b)$ and lies in the two neighbours of $\mathcal C$ that share a side with $\mathcal C$ at $v$. The remaining set is a convex octagon $\mathcal O(\mathcal C)$; see Figure~\ref{f:oct}. Its width in $\varphi$ is $\frac\pi p+2b<2\pi$. So it is a closed Jordan domain on $\Sph$. Its boundary consists of the four cuts and of four sides parallel to the axes.
 
 \begin{figure}[ht]
 \centering
@@ -562,7 +562,7 @@ has a constant sign, which we denote by $\sgn\mathcal C$. The rectangle $[i\pi-\
 \end{lemma}
 
 \begin{proof}
-(a) These sides lie in the four cells (or parts of cells) that have a common side with $\mathcal C$, and $|\sin\psi|\ge\sin\frac\pi4$, $|\cos p\varphi|\ge\sin pb$ on them. (b) The cut at $c$ lies in the two neighbours of $\mathcal C$ at $c$, and it meets the lines $\psi\in\pi\Z$ and $\varphi=\varphi_{l'}$ only at $c$, because $b<\frac\pi p$. (c) is clear. (d) Let $(i,l)$ and $(i',l')$ be the indices of the two cells. If $|i-i'|\ge2$ or if $l-l'\ne0,\pm1$, then the two rectangles are disjoint. Otherwise $|i-i'|=1$ and $l-l'=\pm1$, because the signs are equal. Then the two cells have a common corner $c$, and the two rectangles meet only in the rectangle with the centre $c$ and the side lengths $\frac\pi2$ and $2b$. The octagons are cut along the same diagonal of this small rectangle, and they lie on different sides of it.
+(a) These sides lie in the four cells (or parts of cells) that have a common side with $\mathcal C$, and $|\sin\psi|\ge\sin\frac\pi4$, $|\cos p\varphi|\ge\sin pb$ on them. (b) The cut at $v$ lies in the two neighbours of $\mathcal C$ at $v$, and it meets the lines $\psi\in\pi\Z$ and $\varphi=\varphi_{l'}$ only at $v$, because $b<\frac\pi p$. (c) is clear. (d) Let $(i,l)$ and $(i',l')$ be the indices of the two cells. If $|i-i'|\ge2$ or if $l-l'\ne0,\pm1$, then the two rectangles are disjoint. Otherwise $|i-i'|=1$ and $l-l'=\pm1$, because the signs are equal. Then the two cells have a common corner $v$, and the two rectangles meet only in the rectangle with the centre $v$ and the side lengths $\frac\pi2$ and $2b$. The octagons are cut along the same diagonal of this small rectangle, and they lie on different sides of it.
 \end{proof}
 
 \begin{lemma}\label{l:count}
@@ -658,7 +658,7 @@ By Theorem~\ref{t:lower}, $\max_{\Hn}N\ge(\frac14+\frac{c_0}2)n^2>\frac{n^2}4+\f
 \end{proof}
 
 \begin{remark}\label{r:U}
-By \eqref{e:g}, $|g-Y_m|\le\delta+\eps\le C/n$ on $\Sph$, and $N(g)>m^2+m$ for large $n$ if $\eta$, $\theta_a$ and $\theta_b$ are chosen such that the right side of \eqref{e:final} is larger than $\frac14$. So for $n=2m$ the neighbourhood $U$ in Theorem~\ref{t:local} does not contain all $f\in\Hn$ with $\max|f-Y_m|\le C/n$.
+By \eqref{e:g}, $|g-Y_m|\le\delta+\eps\le C/n$ on $\Sph$, and $N(g)>m^2+m$ for large $n$ if $\eta$, $\theta_a$ and $\theta_b$ are chosen such that the right side of \eqref{e:final} is larger than $\frac14$. So for these $n=2m$ a neighbourhood $U$ of $Y_m$ as in Theorem~\ref{t:local} does not contain all $f\in\Hn$ with $\max|f-Y_m|\le C/n$.
 \end{remark}
 
 \subsection{The constant}\label{ss:constant}
@@ -694,7 +694,7 @@ Their interiors are disjoint, and $Z(Y)$ is contained in the interior of their u
 $U$ is open and contains $Y$.
 
 \subsection{The structure of the nodal set}
-Let $g\in U$. For fixed $\varphi$, the function $g(\cdot,\varphi)$ has exactly one zero on the segment $|\theta-\alpha_i|\le\delta$ of $S_{ij}$. So $Z(g)\cap S_{ij}$ is an arc, a graph over $\varphi$, which joins the two short sides of $S_{ij}$. We call it a \emph{parallel arc}. In the same way $Z(g)\cap T_{ij}$ is an arc that joins the two short sides of $T_{ij}$, a \emph{meridian arc}. There are $2m(n-m)$ parallel arcs and $2m(n-m+1)$ meridian arcs. The $4m$ meridian arcs with $i=0$ or $i=n-m$ have an end on the boundary of a cap; we call them \emph{polar}. The boundary of a box contains exactly four points of $Z(g)$, one on each side, namely ends of two parallel arcs and of two meridian arcs. The boundary of a cap contains exactly $2m$ points of $Z(g)$, the ends of the polar arcs at this cap. $Z(g)$ crosses these boundaries transversally.
+Let $g\in U$. For fixed $\varphi$, the function $g(\cdot,\varphi)$ has exactly one zero on the segment $|\theta-\alpha_i|\le\delta$ of $S_{ij}$. So $Z(g)\cap S_{ij}$ is an arc, a graph over $\varphi$, which joins the two short sides of $S_{ij}$. We call it a \emph{parallel arc}. In the same way $Z(g)\cap T_{ij}$ is an arc that joins the two short sides of $T_{ij}$, a \emph{meridian arc}. There are $2m(n-m)$ parallel arcs and $2m(n-m+1)$ meridian arcs. If $m<n$, then the $4m$ meridian arcs with $i=0$ or $i=n-m$ have one end on the boundary of a cap; we call them \emph{polar}. The boundary of a box contains exactly four points of $Z(g)$, one on each side, namely ends of two parallel arcs and of two meridian arcs. The boundary of a cap contains exactly $2m$ points of $Z(g)$, the ends of the meridian arcs at this cap. $Z(g)$ crosses these boundaries transversally.
 
 Now let $g\in U$ be nonsingular. Then $Z(g)$ is a union of disjoint smooth Jordan curves. No such curve $\gamma$ is contained in the interior of a box or a cap: otherwise one of the two components of $\Sph\setminus\gamma$ would be contained in this box or cap, and by Lemma~\ref{l:area} its area would be at least $A_n$. So in each box and each cap $Z(g)$ consists of disjoint arcs that join the points on the boundary in pairs. In a box there are two such arcs. They cannot join opposite sides of the box, because then they would intersect \cite{Mae84}. Hence:
 \begin{equation}\label{e:turn}
@@ -705,9 +705,9 @@ Every component $\gamma$ of $Z(g)$ is a closed chain in which parallel or meridi
 \subsection{The count}
 Let $g\in U$ be nonsingular and let $m<n$. For a component $\gamma$ of $Z(g)$ let $\lambda(\gamma)$ be the number of parallel arcs on $\gamma$. Then $\sum_\gamma\lambda(\gamma)=2m(n-m)$.
 
-(1) \emph{$\lambda(\gamma)\ge1$ for every $\gamma$.} If $\gamma$ contains a meridian arc, then one of its ends lies on a box, because $n-m\ge1$, and by \eqref{e:turn} $\gamma$ also contains a parallel arc.
+(1) \emph{$\lambda(\gamma)\ge1$ for every $\gamma$.} The curve $\gamma$ contains a parallel or a meridian arc. At least one end of a meridian arc lies on a box, because $n-m\ge1$, and by \eqref{e:turn} $\gamma$ continues there with a parallel arc.
 
-(2) \emph{If $\lambda(\gamma)=1$, then $\gamma$ contains at least two polar arcs.} Let the parallel arc of $\gamma$ lie in $S_{ij}$. Its ends lie on the boxes $B_{ij}$ and $B_{i,j+1}$. By \eqref{e:turn}, $\gamma$ continues after these boxes with meridian arcs in strips along $\varphi=\varphi_j$ and $\varphi=\varphi_{j+1}$. If one of them were not polar, its other end would lie on a box $B_{i\pm1,j}$ or $B_{i\pm1,j+1}$, and by \eqref{e:turn} $\gamma$ would contain a second parallel arc. So both are polar, and they are different because $\varphi_j\ne\varphi_{j+1}$.
+(2) \emph{If $\lambda(\gamma)=1$, then $\gamma$ contains at least two polar arcs.} Let the parallel arc of $\gamma$ lie in $S_{ij}$. Its ends lie on the boxes $B_{ij}$ and $B_{i,j+1}$. By \eqref{e:turn}, $\gamma$ continues after these boxes with meridian arcs in strips along $\varphi=\varphi_j$ and $\varphi=\varphi_{j+1}$. If one of them were not polar, its other end would lie on a box of another parallel $\{\theta=\alpha_{i\pm1}\}$, and by \eqref{e:turn} $\gamma$ would contain a second parallel arc. So both are polar, and they are different because $\varphi_j\ne\varphi_{j+1}$.
 
 Each of the $4m$ polar arcs lies on one component. So by (2) the number $N_1$ of the components with $\lambda(\gamma)=1$ is at most $2m$. By (1)
 \[

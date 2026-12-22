@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/boltzmann-shock-profiles
 
-## Draft 2 (22 December 2026, 07:30 PT)
+## Draft 2 (22 December 2026, 07:26 PT)
 
 Basis: draft 1, `main.tex` md5 eaa968fa52acedb366a12fa7c5580f9f (26 pages; it is the committed version in git). Reasons: `AUDIT_paper_1.md` (ACCEPT WITH FIXES: 0 fatal, 1 major, 7 minor), `AUDIT_paper_2.md` (ACCEPT WITH FIXES: 12 minor), part A5 of the target (`constructor_A5.md`, hostile audit VALID, blind reconstruction VALID).
 

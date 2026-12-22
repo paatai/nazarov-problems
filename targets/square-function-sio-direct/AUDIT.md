@@ -4,14 +4,14 @@ Curated by Paata Ivanisvili
 
 Problem: N058, the question after Theorem 1.3 of B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112 (arXiv:1612.04754, Section 1.4): a proof of (iii) => (ii), or of (ii) => (i), that does not go through the energy conditions (iv). Here (i) = all singular integrals with smooth odd s-dimensional kernels are bounded in L^2(mu); (ii) = those with kernels x|x|^{-s-1} psi(|x|); (iii) = the square function S_mu is bounded; (iv) = Wolff energy (s not an integer), growth and Jones energy (s an integer).
 
-## Verdict (22 December 2026, updated 07:30 PT): VERIFIED — partial
+## Verdict (22 December 2026, updated 07:27 PT): VERIFIED — partial
 There are direct proofs of (iii) => (i), hence of (iii) => (ii), and of (ii) => (i),
 - for 0 < s <= 1 in every dimension d >= 2 (Part 1),
 - for 1 < s < d if the pair (s,d) is *positive* in the sense of `targets/riesz-null-forms-integer/AUDIT.md` (Part 2): every real 1 < s <= 13 and every d > s; every s in (1,d) if d <= 50; d-s <= 3; the 14 further families in Theorem 1(d) of that file. By the duality s <-> d-s (Part 3) also: every real s > 1 with d-s <= 13; every s in (1,d) if d = 51; the families of the 14 dual pairs.
 
 Together: every s in (0,d) if d <= 51 (every integer s if d <= 53); in every dimension s <= 13 and s >= d-13. In (ii) => (i) the s-Riesz transform alone suffices. Open: the other pairs with d >= 52, s > 13, d-s > 13. The source fixes an arbitrary s in (0,d), so N058 stays partial.
 
-Part 4 (07:30 PT) adds a new proof of a known theorem: for every s that is not an integer, in every dimension, (iii) => (iv) without compactness. It goes through the Wolff energy, that is, through (iv). So it is not a direct proof in the sense of the question, and neither the status nor the open range changes.
+Part 4 (07:27 PT) adds a new proof of a known theorem: for every s that is not an integer, in every dimension, (iii) => (iv) without compactness. It goes through the Wolff energy, that is, through (iv). So it is not a direct proof in the sense of the question, and neither the status nor the open range changes.
 
 Part 3 has the same consequences for N037, N041, N045, N050, N056: `targets/riesz-null-forms-integer/AUDIT.md` records what holds for every positive pair, and Part 3 adds the new pairs.
 
@@ -210,7 +210,7 @@ Recorded on 22 December 2026, 06:50 PT: sheets N037, N041, N045, N050, N056, N05
 
 ---
 
-# Part 4: s not an integer, every dimension: (iii) => (iv) without compactness (verified 22 December 2026, 07:30 PT)
+# Part 4: s not an integer, every dimension: (iii) => (iv) without compactness (verified 22 December 2026, 07:27 PT)
 
 A known theorem with a new proof. No change of the status of N058 and none of the open range.
 
@@ -279,4 +279,4 @@ Read: the source, Sections 1-8; arXiv:0812.2421, 0906.2666, 1604.02014 (structur
 As in Part 3.
 
 ## Record of Part 4
-Recorded on 22 December 2026, 07:30 PT: sheet N058 (Theorem 4 with two ideas of proof and credits; one new reference; status, literature status and the macros for the range unchanged), one line in `catalog/openness/B_riesz.md` (block P110-Q3).
+Recorded on 22 December 2026, 07:27 PT: sheet N058 (Theorem 4 with two ideas of proof and credits; one new reference; status, literature status and the macros for the range unchanged), one line in `catalog/openness/B_riesz.md` (block P110-Q3).

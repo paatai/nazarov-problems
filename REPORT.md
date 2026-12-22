@@ -7,9 +7,9 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 ## Summary
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
-- **Solved before this project:** 73 (citations in the README).
+- **Solved before this project:** 74 (citations in the README).
 - **Solved in this repository:** 95 (76 answered positively or constructively, 19 disproved).
-- **Partially solved in this repository:** 68 (the question itself remains open).
+- **Partially solved in this repository:** 67 (the question itself remains open).
 - **Open, with no verified result of this project:** 1 (0 still open in the literature, 1 partially solved by others, 0 of unclear status).
 - **Papers:** 165 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
@@ -19,9 +19,9 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
-| SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| SOLVED IN THE LITERATURE | 74 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 95 | answered by this project (76 solved, 19 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 68 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| PARTIALLY SOLVED IN THIS REPO | 67 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -54,7 +54,6 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N033 | partial | Exact constant in the Chang–Wilson–Wolff Bellman function | partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper's computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774; paper final | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) |
 | N034 | partial | The Chang–Wilson–Wolff Bellman function on (1, √3) | partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the paper's … | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) |
 | N036 | solved | Mutual non-implications between four weak-boundedness conditions | answer: none of the twelve non-trivial implications holds in general between the conditions (W1) \|⟨T1_Q, 1_Q⟩\| ≤ Cμ(AQ) for all cubes Q, (W2) the same bound for the pairs 1_Q, 1_{aQ} with a fixed a > 1, and (W3), (W4) the same with balls in place of cubes: in … | [The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent](paper/weak-boundedness/main.pdf) |
-| N037 | partial | Criteria with β-numbers and of Menger curvature type for the L²-boundedness of the m-dimensional Riesz transform of a measure in ℝⁿ, if n ≤ 53, and in every dimension if m ≤ 13 or n−m ≤ 13 | partial: for the m-dimensional Riesz transform in ℝⁿ, 1 < m < n, two criteria are proved if n ≤ 53, and in every dimension if m ≤ 13 or n − m ≤ 13 (and for some further pairs). (1) The Riesz transform is bounded on L²(μ), μ non-atomic, if and only if μ has … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
 | N041 | partial | The Mateu–Prat–Verdera conjecture (a bounded s-Riesz transform implies finite Wolff energy, s not an integer) is true in ℝ^d for d ≤ 51, and in every dimension for s ≤ 13 and for d−s ≤ 13 | partial: the conjecture is proved in ℝ^d for all non-integer s ∈ (1, d) if d ≤ 51, and in every dimension if s ≤ 13 or d − s ≤ 13 (and for some further pairs). For these pairs the boundedness of the s-Riesz transform in L²(μ), μ non-atomic, implies the Wolff … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
 | N045 | partial | For non-integer s the s-Riesz transform of a nonzero s-dimensional measure in ℝ^d is unbounded, if d ≤ 51, and in every dimension if s ≤ 13 or d−s ≤ 13 | partial: proved in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 51, and in every dimension if s ≤ 13 or d − s ≤ 13 (and for some further pairs). For these pairs a finite measure μ with ℋ^s(supp μ) < ∞ is zero if it has growth μ(B(x, r)) ≤ Λr^s and a bounded … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
 | N047 | partial | Maximum principle for the s-Riesz transform for 1 < s < 4/3 in every dimension d ≥ 3; sharp constants on planes, lower bounds for all s | partial: the maximum principle sup_{ℝᵈ}\|Rˢμ\| ≤ C(d, s) sup_{supp μ}\|Rˢμ\|, for all μ ≥ 0 with continuous compactly supported density, holds for 1 < s < 4/3 in every dimension d ≥ 3, and for 4/3 ≤ s < 4/3 + η_d with some η_d > 0 that is not explicit. This is … | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) |
@@ -237,6 +236,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/large-spaces-4/`
 - `targets/lattice-lebesgue-general-2/`
 - `targets/leja-complex-4/`
+- `targets/leja-complex-5/`
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
 - `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
 - `targets/natural-upper-tail-high-dim/` — N095: Number of nodal components: exponential concentration at the natural speed, in every dimension, for Kostlan, trigonometric and band-limited ensembles and for Bargmann–Fock and other stationary fields
@@ -248,6 +248,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/operator-carleson-embedding-2/`
 - `targets/p-harmonic-relaxation-2/`
+- `targets/projection-fixed-points-petty/`
 - `targets/pv-cauchy-measures-3/`
 - `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/random-sparse-zygmund-4/`
@@ -389,7 +390,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The upper tail of the number of nodal components of analytic Gaussian fields in every dimension](paper/nodal-upper-tail-every-dimension/main.pdf) | — | 24 | in preparation |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
 | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | N096 | 13 | final |
-| [The variance of the number of nodal components of Gaussian ensembles on closed manifolds](paper/nodal-variance-manifolds/main.pdf) | — | 31 | in preparation |
+| [The variance of the number of nodal components of Gaussian ensembles on closed manifolds](paper/nodal-variance-manifolds/main.pdf) | — | 32 | in preparation |
 | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf) | N180 | 25 | final |
 | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) | N120 | 14 | final |
 | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf) | N130 | 20 | final |
@@ -431,6 +432,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) | N031 | 23 | final |
 | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 44 | final |
 | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) | — | 23 | final |
+| [The number of nodal components of spherical harmonics](paper/spherical-harmonics-nodal-count/main.pdf) | — | 18 | in preparation |
 | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 11 | final |
 | [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf) | N058 | 15 | final |
 | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) | N146 | 12 | final |

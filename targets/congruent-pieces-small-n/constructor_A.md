@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N230 — An equilateral triangle cannot be cut into $p$ congruent convex polygons when $p\ge5$ is prime
 
-Problem N230 (catalog id W001-Q2), constructor A. Started 04:34 PT, this version 06:45 PT, 22 December 2026.
+Problem N230 (catalog id W001-Q2), constructor A. Started 04:34 PT, this version 07:29 PT, 22 December 2026.
 
 **Status: PROVED.** For every prime $p\ge5$ there is no dissection of an equilateral triangle into $p$ pairwise congruent convex polygons (reflected copies allowed, pieces need not meet
 edge to edge). In particular $7,11,13,17,19$ are not possible with convex pieces, and infinitely many numbers are not possible with convex pieces. The proof is by hand except for three finite
@@ -572,12 +572,13 @@ for triangular pieces (Beeson). The result does not decide $7\in S$ for non-conv
 ## 11. Literature
 
 Read: the sheet N230 and its audit records; Beeson, arXiv:1812.07014v4 (abstract, Sections 1–3, statement of the theorems); Laczkovich, *Tilings of convex polygons with congruent triangles*, Discrete Comput. Geom. 48 (2012), 330–372 (introduction, Section 2); the abstract of He's manuscript (10 December 2026) and the question 3922559 on Mathematics Stack Exchange; the sweeps of 21 December in `catalog/recheck/`. Searched (22 December 2026): combinations of
-"equilateral triangle", "congruent convex", "prime number of pieces", "quadrilaterals", "pentagons", "7 pieces" on the web and arXiv.
+"equilateral triangle", "congruent convex", "prime number of pieces", "quadrilaterals", "pentagons", "7 pieces", "square into an odd number of congruent" on the web and arXiv.
 
 * Claim 1 for triangles: KNOWN (Beeson 2018/2026, formalized). Our proof is different in the angle classification, but the sign argument in (T1) is close to Beeson's: his "coloring number" $M$ is our $N_{-1}$, and his coloring equation is (2.3) for $Z=-1$.
 * Claim 1 for $k\ge4$: NEW AS FAR AS WE CAN TELL. For $n=5$ it is He's result (unrefereed; repeated by us in Section 9).
 * Claim 2: for $k=3$ the possible triangles are known by Laczkovich (1995, 2012), who gets a sharper list by using conjugate tilings; that the counting of angles alone leaves only three sporadic sets seems not to be stated there. For $k=4,5$ NEW AS FAR AS WE CAN TELL.
 * Claim 3: NEW AS FAR AS WE CAN TELL; the method (dual graphs, exact linear algebra) is the one used for $n=5$ by He and in `catalog/recheck/code_N230_five/`; the enumeration by edge deletion with the degree condition makes $n=7$ easy.
+* The analogous question for the square (is every dissection into an odd number of congruent convex pieces one into rectangles?) is a conjecture of Yuan, Zamfirescu and Zamfirescu (2016, prime numbers) and of Rao, Ren and Wang (arXiv:2001.03289); Maldonado and Roldán-Pensado (arXiv:2104.04940) proved it for $7$ and $9$ pieces by an enumeration of graphs similar to Section 9. These papers do not treat triangles. Nandakumar's question 488829 on MathOverflow asks which triangles can be divided into congruent quadrilaterals at all.
 * Credit for tools: Minkowski's inequality for mixed areas (equality case); Wagner's theorem on flips; homomorphisms of the group of directions as invariants of tilings are classical (Dehn, Hadwiger, Conway–Lagarias).
 
 ## 12. Steps to attack

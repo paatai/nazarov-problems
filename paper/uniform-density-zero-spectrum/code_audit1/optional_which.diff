@@ -1,5 +1,5 @@
---- a/main.tex	2026-12-22 15:24:49.188505868 +0000
-+++ b/main.tex	2026-12-22 15:24:49.204505878 +0000
+--- a/main.tex	2026-12-22 15:27:48.220324760 +0000
++++ b/main.tex	2026-12-22 15:27:48.240324713 +0000
 @@ -782,6 +782,12 @@
  Let $\omega(R)\to\infty$ as $R\to\infty$. Which continuous functions $f$ with compact support can be changed on a set of arbitrarily small measure so that \eqref{eq:omega} holds?
  \end{problem}

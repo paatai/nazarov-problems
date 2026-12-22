@@ -47,13 +47,17 @@ def fit(d, gamma, s1sq, s2sq, D, rounds=6):
         al = V @ a; L1 = V @ l1; L2 = V @ l2 if two else np.zeros(len(t)); E = cp.multiply(t, Vt @ a) + cp.multiply(2 * w, Vw @ a)
         base = -d * al - E - t + gamma + s1sq * L1 - s2sq * L2; P = Vt @ b1 - L1 + L2; X = cp.multiply(R, 2 * Vw @ b1 + Vt @ bb); W = V @ bb; Y = W + cp.multiply(2 * w, Vw @ bb)
         con = [cp.SOC(al - dl, cp.vstack([V @ b1, cp.multiply(R, W)]), axis=0), W + base >= dl, cp.SOC(P + Y + 2 * base - 2 * dl, cp.vstack([P - Y, X]), axis=0), L1 >= dl] + ([L2 >= dl] if two else [])
-        cp.Problem(cp.Maximize(dl), con).solve(solver=cp.CLARABEL); c = [a.value, b1.value, bb.value, l1.value, l2.value if two else np.zeros(n)]
+        if rd == 0:
+            cp.Problem(cp.Maximize(dl), con).solve(solver=cp.CLARABEL); top = float(dl.value); print('     largest margin on the first sample %.5f' % top, flush=True)
+            if top <= 0: return top, ms, None
+            wt = np.array([(1 + i + 2 * j) ** 2 for i, j in ms])
+        cp.Problem(cp.Minimize(sum(cp.sum_squares(cp.multiply(wt, x)) for x in ((a, b1, bb, l1, l2) if two else (a, b1, bb, l1)))), con + [dl >= .6 * top]).solve(solver=cp.CLARABEL); c = [a.value, b1.value, bb.value, l1.value, l2.value if two else np.zeros(n)]
         v = fields(d, gamma, s1sq, s2sq, tf, wf, ms, c); v = v if two else v[:4]; m = min(x.min() for x in v); print('     round', rd, 'points', len(t), 'margin on the sample %.5f, on the fine grid %.5f' % (dl.value, m), flush=True)
         if m > best[0]: best = (m, c)
-        if m > .4 * dl.value or dl.value < 0: break
+        if m > .5 * dl.value: break
         add = set()
         for x in v:
-            g = x.reshape(121, 361); G = np.pad(g, 1, constant_values=np.inf); loc = np.all([g <= G[1 + i:122 + i, 1 + j:362 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0) & (g < .7 * dl.value); add |= set(np.nonzero(loc.ravel())[0][:120])
+            g = x.reshape(121, 361); G = np.pad(g, 1, constant_values=np.inf); loc = np.all([g <= G[1 + i:122 + i, 1 + j:362 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0) & (g < .9 * dl.value); add |= set(np.nonzero(loc.ravel())[0][:120])
         k = np.array(sorted(add)); t = np.concatenate([t, tf[k]]); w = np.concatenate([w, wf[k]])
     return best[0], ms, best[1]
 

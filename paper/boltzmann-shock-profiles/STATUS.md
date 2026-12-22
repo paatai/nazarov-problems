@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/boltzmann-shock-profiles
 
-**Status: draft 2. Both paper audits of draft 1 (ACCEPT WITH FIXES) are applied, part A5 is added. The paper waits for the blinds of the existence theorem and for the audits of the new parts.** Written 22 December 2026, 07:27 PT.
+**Status: draft 2. Both paper audits of draft 1 (ACCEPT WITH FIXES) are applied, part A5 is added. The paper waits for the blinds of the existence theorem and for the audits of the new parts.** Written 22 December 2026, 07:26 PT.
 
 - Title: "Shock profiles of the Boltzmann equation at every Mach number". 33 pages, `amsart`.
 - Problem N183. Targets: `targets/boltzmann-shock-profiles` and `targets/boltzmann-shock-profiles-2`.
@@ -26,7 +26,7 @@ Curated by Paata Ivanisvili
 
 The paper contains **one** complete proof of Theorem 1: Sections 2–8, the proof with a lattice of `targets/boltzmann-shock-profiles-2/constructor_A.md`. It was so in draft 1, and both paper audits checked this text. The other proof (part A2, two limits, no lattice) is only described in Section 12.1, with the sentence that no details are given and that nothing depends on it.
 
-Consequence for the open checks: the blinds of part A2 confirm the existence statement by the other route. They do not cover Theorem 1(b) for all s, and they do not cover Theorem 2. For these the blind of `targets/boltzmann-shock-profiles-2/blind_statements_A.md` is the relevant one; at 07:28 PT it was running (there is a folder `code_blind_A`, but no report yet).
+Consequence for the open checks: the blinds of part A2 confirm the existence statement by the other route. They do not cover Theorem 1(b) for all s, and they do not cover Theorem 2. For these the blind of `targets/boltzmann-shock-profiles-2/blind_statements_A.md` is the relevant one; at 07:26 PT it was running (there is a folder `code_blind_A`, but no report yet).
 
 ## Checks so far
 

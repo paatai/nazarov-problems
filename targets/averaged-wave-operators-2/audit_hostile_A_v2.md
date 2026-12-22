@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of the final version: averaged wave operators (N013)
 
-Audited: `constructor_A_v2.md`, md5 6923084c56540f50c7b9ebb6c7a4045c, and, as a separate item, `supplement_C.md`, md5 0441c7c6ac48d8b44fe140616ff4dd23. 22 December 2026, 07:07–07:22 PT. This report continues `audit_hostile_A.md` (md5 19737a73…), which stays valid for the unchanged parts. It also covers `supplement_A3.md` (md5 1e78f4b8…), whose text is Section 6 of the final version; there is no separate report on it. No `blind_*` file was opened except the statements files. Code: `code_audit_A/check_A3.py`.
+Audited: `constructor_A_v2.md`, md5 6923084c56540f50c7b9ebb6c7a4045c, and, as a separate item, `supplement_C.md`, md5 0441c7c6ac48d8b44fe140616ff4dd23. 22 December 2026, 07:07–07:22 PT. This report continues `audit_hostile_A.md` (md5 19737a73…), which stays valid for the unchanged parts. It also covers `supplement_A3.md` (md5 1e78f4b8…), whose text is Section 6 of the final version; there is no separate report on it. No `blind_*` file was opened except the statements files. Code: `code_audit_A/check_A3.py`. Section 10 (added 07:30 PT) is the audit of `supplement_D.md`, md5 f12e81962403884347aa277c76257f33; code: `code_audit_A/check_D.py`.
 
 ## 1. Verdicts
 
@@ -13,6 +13,7 @@ Audited: `constructor_A_v2.md`, md5 6923084c56540f50c7b9ebb6c7a4045c, and, as a 
 | **Theorem B**, every rank $r\ge3$ | **VALID** |
 | Assembly of the final version | **correct**; all labels resolve |
 | **Supplement C**: Theorem C and Corollary C′ (separate item) | **VALID** |
+| **Supplement D**: Theorem D, Corollaries D1, D2, Proposition D3 (separate item, Section 10) | **VALID** |
 
 No proof needs a change. Required are the two text corrections F1 and F2 of my first report, which are still in the file (Section 6). Three is optimal in both theorems by Bessonov's theorem.
 
@@ -136,3 +137,53 @@ In the bracket on functions of $V$ add the reference to Kapustin 2013 (see R3).
 *"Open"* (new list): "(a) Testing conditions, or other conditions on the spectral measures, for the existence of a bounded $X$ with $XU_1-U_2X=\sum_{j=1}^r(\cdot,a_j)b_j$, for singular $U_1,U_2$ and $r\ge2$. (b) A question of Bessonov and Kapustin \cite{BK15}: do the commutators whose kernels are symmetric up to a multiplier span all commutators for which the averaged wave operators exist?" If Theorem C is recorded, add: "(c) For which $\mu$ is there a bounded $X$ for which both averaged wave operators exist and differ?", and after the last statement of Part C the text C6 of `supplement_C.md`.
 
 Do not write that the question of the source is answered completely, or that the examples of Part C can be taken with $X=I$ (the coupling in Part A gives only compressions of the averages).
+
+## 10. Supplement D: the form of the operators with a commutator of finite rank
+
+| Claim | Verdict |
+|---|---|
+| Lemma D0 ($\sum_j\bar a_jb_j=0$ $\mu$-almost everywhere) | **VALID**; known (Kapustin 2010, Theorem 6.1, for trace class commutators) |
+| Theorem D, formula (D1) and the converse (rank $\le r+1$) | **VALID** |
+| Corollary D1 (existence) | **VALID**; a reformulation, not a test |
+| Corollary D2 (bounded symbols) | **VALID**; own proof below, also for non-singular $\mu$ |
+| Proposition D3 (rank two) | **VALID**, complete, also with atoms and for rank one; known (Bessonov 2012); own proof below |
+
+**The points that I was asked to check.**
+- *$RKR$ in Lemma D0.* With $R=(I-\bar\zeta U)^{-1}$ and $\theta=(U-\zeta)R$ all operators except $X$ commute, so $R^{-1}(X\theta-\theta X)R^{-1}=(I-\bar\zeta U)X(U-\zeta)-(U-\zeta)X(I-\bar\zeta U)$. The terms $\zeta X$ and $\bar\zeta UXU$ cancel, and $(1-|\zeta|^2)K$ remains, exactly. The multiplication by the unimodular $\omega$ changes neither rank nor norm, and $\omega(1-\bar\zeta e^{ix})^{-2}=|1-\bar\zeta e^{ix}|^{-2}$; so the trace is exactly the Poisson integral of $q\mu$, bounded by $2r\|X\|$. Only here is the singularity of $\mu$ used.
+- *Domains.* $\Phi^*$ maps $\mathcal P$ into bounded functions, so $\mathcal P$ and $V\mathcal P\subset\mathcal P$ lie in the domain of $\alpha_j(V)$ for every $\alpha_j\in L^2(\nu)$, and $\alpha_j(V)Vp=V\alpha_j(V)p$. The single terms $b_j\cdot\alpha_j(V)p$ are only in $L^1(\mu)$; their sum is in $L^2(\mu)$, because $Xp$ and $(X1)p$ are. The operator $\Delta$ is well defined on $\mathcal P\subset L^2(\mu)$, also if $\mu$ has finite support.
+- *(D2), (D3).* I derived signs and constants again. In terms of kernels (D3) says: $\alpha_j(V)U-U\alpha_j(V)$ has the kernel $\overline{a_j(y)}-e^{i(y-x)}\overline{a_j(x)}$. By Lemma D0 the sum over $j$ with the factors $b_j(x)$ is $k(x,y)$; this is the whole proof of (D1).
+- *Converse.* The range of the commutator on $\mathcal P$ is contained in the span of $b_1,\dots,b_r$ and $\sum_jb_j\Phi\alpha_j$, so the rank is at most $r+1$.
+- *Reduction in D3.* The entries of the infinite matrix have commutators of rank at most two, and $D_N$ acts entrywise. Points outside $S$ do not matter, because $KU^nf=0$ for $f$ supported in $\{a=0\}$, and $K^*U^{-n}g=0$ for $g$ supported in $\{b=0\}$. On atoms the integrand vanishes.
+
+**Own proof of D2** (no Proposition D3, no singularity). Let $Jf=e_{-1}\bar f$. This is an antiunitary involution with $JUJ=U^*$ and $J(\cdot,1)1J=(\cdot,e_{-1})e_{-1}$; hence $JVJ=(I-2(\cdot,e_{-1})e_{-1})U^*=U^*(I-2(\cdot,1)1)=V^*$, and $J\alpha(V)J=\alpha(V)^*$ for $\alpha\in L^\infty(\nu)$. For $T=\alpha(V)$ we get $J(U^nTU^{-n})J=(U^{-n}TU^n)^*$, that is $W_N^+(T)=(JW_N^-(T)J)^*$. Let $W_{N_\nu}^-(T)\to Y$ weakly. Then $Y=y(U)$ and $(Jy(U)J)^*=\bar y(U)^*=Y$. So $W_{N_\nu}^+(T)\to Y$, and $D_N(T)\to0$. As $m(U)$, $b_j(U)$ commute with $U$, $D_N(X)=\sum_jb_j(U)D_N(\alpha_j(V))\to0$. ∎
+
+**Own proof of D3** (no estimate of kernels; after the reduction and with $S$, $\gamma$, $\kappa$, $\eta$ as in the supplement). Let $E\subset S$ be a Borel set on which $1/\gamma$ is bounded, and $T=\mathbf 1_E\gamma^{-1}(U)\,X\,\mathbf 1_E$. $TU-UT$ has the antisymmetric kernel $\mathbf 1_E(x)\kappa(x,y)\mathbf 1_E(y)$. For the transposed operator $T^{\mathsf t}U-UT^{\mathsf t}=-(TU-UT)^{\mathsf t}=TU-UT$. So $T-T^{\mathsf t}$ commutes with $U$; it is a multiplication operator, equal to its transpose and to minus its transpose, hence $0$. From $T=T^{\mathsf t}$ we get $W_N^+(T)=W_N^-(T)^{\mathsf t}$, and all weak limit points are multiplication operators; so $D_N(T)\to0$. Since $D_N(T)=\mathbf 1_E\gamma^{-1}(U)D_N(X)\mathbf 1_E$, $\eta=0$ on $E$, and $S$ is a countable union of such sets. ∎ (This is the method of Bessonov and Kapustin 2015.)
+
+**Numerical check** (`check_D.py`, random discrete measures with up to 25 atoms, $r\le5$): (D1), (D2), (D3), the trace formula, $JVJ=V^*$ and $J\alpha(V)J=\alpha(V)^*$ hold up to $2\cdot10^{-13}$; in the converse the rank is exactly $r+1$ for random data.
+
+**Credits (required for the sheet).**
+- *Truncated Toeplitz operators.* For $a_1=e_{-1}$, $b_1=f$, $a_2=e_{-1}\bar f$, $b_2=-1$ the function $\alpha_1$ is constant, and (D1) reads $X=g(U)+h(V)$. For finite-dimensional model spaces this is known: J. A. Cima, W. T. Ross and W. R. Wogen, *Truncated Toeplitz operators on finite dimensional spaces*, Oper. Matrices 2 (2008), 357–369, Theorem 1.18 (every truncated Toeplitz operator is $p(U_{\alpha_1})+q(U_{\alpha_2})$ for two Clark operators; text opened). They refer to Section 12 and Theorem 7.1 of D. Sarason, *Algebraic properties of truncated Toeplitz operators*, Oper. Matrices 1 (2007), 491–526, for the origin.
+- *D2.* The commutator of $\alpha(V)$ is antisymmetric up to the multiplier $e_1$, so D2 for one term is also contained in Bessonov–Kapustin 2015, Theorem, part 1; bounded functions of a perturbation of rank one were used by Kapustin (R3 above).
+- Theorem D for arbitrary finite rank and arbitrary singular $\mu$ is **new as far as I can tell**; it is elementary.
+
+**Wording.** Replace "the counterexamples come only from sums in which singularities of the single terms cancel" by the exact statement: "for every counterexample at least one of the functions $m,b_j,\alpha_j$ in (D1) is unbounded". (In the example of Theorem B the functions $a_j$, $b_j$ of the commutator are bounded.)
+
+**Effect on Section 8.** Question 1 gets a second, explicit answer for finite rank and simple spectrum. Corollary D1 asks for the existence of a function $m$, so it is no testing condition; question 4 stays open for $r\ge2$, and I still recommend "partial".
+
+**Accepted wording for the sheet** (as (iv) in Part A or at the end of Part C):
+
+```latex
+\textbf{A formula for commutators of finite rank.} Let $\mu$ be a singular probability measure on $\mathbb T$, let $U$ be the
+multiplication by $z$ on $L^2(\mu)$, $V=U-2(\cdot,\bar z)1$, and let $\nu$ be the spectral measure of the unitary operator $V$ and of the
+vector $1$. Let $\Phi:L^2(\nu)\to L^2(\mu)$ be the unitary operator that maps $1$ to $1$ and the multiplication by the variable to $V$, and
+$\alpha(V)=\Phi\alpha\Phi^*$ for a function $\alpha$. If $X$ is bounded and $XU-UX=\sum_{j=1}^r(\cdot,a_j)b_j$, then
+\[
+Xp=(X1)\,p+\sum_{j=1}^rb_j\cdot\alpha_j(V)p\qquad\text{for all trigonometric polynomials }p,
+\]
+where $\alpha_j=\overline{\Phi^*A_j}\in L^2(\nu)$ and $A_j=\tfrac12za_j-(za_j,1)1$. Conversely, if a bounded $X$ has on trigonometric polynomials the form $m(U)+\sum_{j=1}^rb_j(U)\alpha_j(V)$ with $m,b_j\in L^2(\mu)$ and
+$\alpha_j\in L^2(\nu)$, then $\operatorname{rank}(XU-UX)\le r+1$. So the bounded operators that commute with $U$ up to an operator of finite rank
+are exactly the bounded finite sums of products of a function of $U$ and a function of $V$. If the functions $m$, $b_j$, $\alpha_j$ are all bounded, then $W_N^--W_N^+\to0$ weakly; hence for every
+counterexample to Kapustin's conjecture at least one of them is unbounded. For truncated Toeplitz operators on finite-dimensional model
+spaces such a decomposition is due to Cima, Ross and Wogen.
+```
+

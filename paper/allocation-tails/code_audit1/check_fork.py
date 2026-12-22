@@ -39,10 +39,9 @@ for l in (-l0, -l0/2, 0, l0/2, l0):
     for sg in (1, -1):
         e = unst*np.sign(unst[1])*sg; T = solve_ivp(field, (0, 80), s+1e-6*e, args=(l,), events=top, rtol=1e-11, atol=1e-13); ex.append(T.y[:, -1])
     print("   %+.4f   %+.6f   %s   Re = %.3f (Im %+.1f), Re = %.3f (Im %+.1f)" % (l, yt, "%.3f" % (-yt/l) if l else "  -  ", ex[0][0], ex[0][1], ex[1][0], ex[1][1]))
-    if abs(yt) <= l0/4 or True:
-        rows = []
-        for dist in (1e-2, 1e-4, 1e-6, 1e-8):
-            for sg in (1, -1):
-                T = solve_ivp(field, (0, 80), [-X1, yt+sg*dist], args=(l,), events=top, rtol=1e-12, atol=1e-14); z = T.y[:, -1]
-                assert np.sign(z[1]) == sg and xs-.1 <= z[0]; rows.append(T.t[-1]-np.log(1/dist)/6)
-        print("        time in the box minus (1/6) log(1/|y-y~|): between %.2f and %.2f" % (min(rows), max(rows)))
+    rows = []
+    for dist in (1e-2, 1e-4, 1e-6, 1e-8):
+        for sg in (1, -1):
+            T = solve_ivp(field, (0, 80), [-X1, yt+sg*dist], args=(l,), events=top, rtol=1e-12, atol=1e-14); z = T.y[:, -1]
+            assert np.sign(z[1]) == sg and xs-.1 <= z[0]; rows.append(T.t[-1]-np.log(1/dist)/6)
+    print("        time in the box minus (1/6) log(1/|y-y~|): between %.2f and %.2f" % (min(rows), max(rows)))

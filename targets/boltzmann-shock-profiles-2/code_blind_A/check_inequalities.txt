@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+(A) 3.1: min over pairs of [mean(Psi'+Psi'_*) - (8/7)Psi(S)]/Psi(S), Psi truncated at N (must be >= 0)
+    N=  1.0: +1.06e-10
+    N= 30.0: +9.69e-11
+(B) (3.2): min of J - [Lam/3 - 4 z z_*/(1+z)] relative to Lam + 4 z z_*/(1+z) (must be >= 0)
+    min +3.364e-04
+    min of J/Lam for z_* <= min(z,1)/100: 0.3204  (claimed >= 1/6 = 0.1667)
+(C) (3.5): max relative error of chi - (2/z^2) int_0^z y chi = z^{3/2}/(1+z); chi and z|chi'| over z^{3/2}/(1+z)
+    3.2e-12
+    max chi/h 4.994,  max z|chi'|/h 3.500
+(D) (3.6): |w|E[psi'+psi'_*-psi-psi_*] + xi phi(z), psi = xi chi(|v|^2):
+    v_*=0: max |sum|/(|v| phi) = 7.8e-08 (must be 0);  general: max |R|/(|v_*| phi) = 3.87 (bounded)
+(E) sharp Povzner: max of mean(|v'|^2k+|v'_*|^2k)(k+1)/(2 S^k) (must be <= 1)
+    k= 2: 1.000000    k= 3: 1.000000    k= 5: 1.000000    k=10: 1.000000    k=20: 1.000000
+(F) 5.2 for random axisymmetric discrete densities, scaled to j = P = 1
+    identity for E: max rel. error 7.3e-16;  12982 densities with E>1: min (q2+q3)/(E-1) = 1.000 (>=1), min nu/(q1/2) = 1.108 (>=1)
+(G) ranges over all Mach numbers (th = T_-/u_-^2 in (0,3/5)), units a=P=j=1
+    E in (1.0000,1.5625), max|E_- - E_+| 4.4e-16, u_- in (0.6250,1.0000), u_+ in (0.2500,0.6250), max T 0.2500

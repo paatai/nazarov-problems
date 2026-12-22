@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N171
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -22,6 +23,7 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}. Location: Remark~1 after Theorem~5.3, end of \S5, p.~31 of arXiv v1.\\
@@ -51,7 +53,7 @@ Is it true that $\|u(\cdot,t)-u_0\|_{H^r}\to0$ as $t\to0^+$, i.e.\ $u\in C([0,T]
 \item \emph{Critical spaces.} Global well-posedness for data in $H^{1/2}$ (Dong--Du--Li \cite{DDL}) and in $\dot B^{1/p}_{p,1}$ (Miao--Wu \cite{MW}), with continuity at $t=0$ in these spaces.
 \item The study of local well-posedness and ill-posedness of fractal Burgers equations in homogeneous Sobolev spaces by X.~Xu \cite{Xu} does not cover this question.
 \item \emph{The obstruction.} $H^r$ with $r<\frac12$ is below the scaling-critical space $H^{1/2}$. The natural $H^r$ energy estimate bounds the trilinear term by $\|u\|_{L^\infty}\|u\|_{\dot H^{r+1/2}}^2$, while only $\|u(t)\|_\infty\le Ct^{-1/p}$ is available near $t=0$; so the estimates do not close.
-\item No $H^r$ ($r<\frac12$) continuity result and no norm-inflation result for this equation is known.
+\item No $H^r$ ($r<\frac12$) continuity result and no norm-inflation result for this equation was found in the literature.
 \item \emph{Most recent confirmation of openness.} Only \cite{KNS} itself; no later statement was found (openness check of 2026-12-06).
 \end{itemize}
 
@@ -65,11 +67,13 @@ verified (passed hostile audit and blind reconstruction)
 \]
 Data with non-zero mean are reduced to mean zero by a Galilean transformation.
 
-\noindent\emph{Still open:} the uniqueness of rough-data solutions (problem N170: answered negatively by this project for distributional solutions in $C([0,T];L^p)$, open for solutions bounded for $t>0$), which the result does not need, and the optimal constant $K_r$ (numerical experiments, evidence only, indicate that $[u(t)]_r$ can exceed $[u_0]_r$, so some constant larger than $1$ is needed).
+\noindent\emph{Still open:} the uniqueness of rough-data solutions (problem N170: true among solutions that are classical for $t>0$, false for distributional solutions in $C([0,T];L^p)$, open for distributional solutions that are bounded for $t>0$), which the result does not need, and the optimal constant $K_r$ (numerical experiments, evidence only, indicate that $[u(t)]_r$ can exceed $[u_0]_r$, so some constant larger than $1$ is needed).
 \end{quote}
 Mechanism: no energy estimate in $H^r$ is used. The proof combines three scalar properties of the equation: the $L^1$-comparison principle, Galilean invariance and the one-sided Oleinik bound. A layer-cake formula splits $[u(t)]_r^2$ into a rarefaction part, which never increases, and a compression part, whose increase tends to $0$ as $t\to0$; the latter follows from comparison with a Galilean boost of the solution and a subdivision inequality based on the Oleinik bound.
 
-Audit record: \texttt{targets/burgers-continuity/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{On a question of Kiselev, Nazarov and Shterenberg: continuity in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation} (\texttt{paper/burgers-continuity/main.pdf}, 14~pp.; paper final, passed two independent paper audits).
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit record: \texttt{targets/burgers-continuity/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{On a question of Kiselev, Nazarov and Shterenberg: continuity in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation} (\texttt{paper/burgers-continuity/main.pdf}, 14~pp.; paper final, passed two independent paper audits).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

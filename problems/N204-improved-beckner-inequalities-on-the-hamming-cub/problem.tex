@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -55,10 +56,10 @@ For $p\in(1,2)\setminus\{3/2\}$, does the improved Beckner inequality $\E_nM_p(f
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{On the cube only $p=3/2$ is known.} \cite[Theorem~1.2]{INV}, via the cubic $U(p,q)=-\frac{4}{27}(p^3-3pq^2)$, for which the Bellman inequality is an identity. The first proof was a computer-assisted verification of (8), by Ivanisvili--Volberg \cite{IV32}.
+\item \textbf{On the cube only $p=3/2$ was known.} \cite[Theorem~1.2]{INV}, via the cubic $U(p,q)=-\frac{4}{27}(p^3-3pq^2)$, for which the Bellman inequality is an identity. The first proof was a computer-assisted verification of (8), by Ivanisvili--Volberg \cite{IV32}.
 \item \textbf{Gauss space.} All $p\in(1,2)$ \cite{IV17}. Y.~Hariya \cite{Har} (Apr 2026) gives a different, stochastic improvement of Beckner's inequality for $4/3\le p<2$, again only in Gauss space and with no discrete statement.
 \item \textbf{Most recent confirmation of openness.} No later paper restates the cube question. Among the works citing \cite{INV}, \cite{INV18}, \cite{IV17} and \cite{IV32} (checked December 2026), none treats another exponent on the cube.
-\item \textbf{What remains open.} Every $p\in(1,2)\setminus\{3/2\}$ on the cube. The difficulty is a two-point inequality for a transcendental special function: at $p=3/2$ the dual Bellman function is a harmonic cubic polynomial, and nothing analogous is available for other $p$.
+\item \textbf{What the literature leaves open.} Every $p\in(1,2)\setminus\{3/2\}$ on the cube; all these $p$ are settled in the section \emph{Our progress}. The difficulty is a two-point inequality for a transcendental special function: at $p=3/2$ the dual Bellman function is a harmonic cubic polynomial, and nothing analogous is available for other $p$.
 \end{itemize}
 
 \section{Our progress}
@@ -81,8 +82,8 @@ the exact cube analogue of the Gaussian theorem of \cite{IV17}.
 \item[(iii)] (Corollary~4) For $f>0$, $\E_nf^p-(\E_nf)^p\le\E_n\bigl[f^p\bigl(1-F_k(|\nabla f|/f)\bigr)\bigr]\le\frac{p(p-1)}2\,\E_n\bigl(f^{p-2}|\nabla f|^2\bigr)$;
 the last, weakest inequality is not new.
 \end{itemize}
-\textbf{Open:} nothing remains of the question as stated; it is settled for every $p\in(1,2)$. Nothing is claimed for $p>2$, which lies
-outside the question.
+\textbf{Open:} nothing remains of the question as stated; it is settled for every $p\in(1,2)$. Exponents $p>2$ lie
+outside the question; for $2<p<\frac94$ the paper sketches a computation by which the inequality fails already for $n=1$.
 \end{quote}
 Mechanism: a Barthe--Maurey-type stopping-time argument \cite{BM}, run directly on $M$ (not on a dual Bellman function) with the process
 $\bigl(x+B_t,\sqrt{(y+\beta B_t)^2+t}\bigr)$, $\beta=b/a$, shows that (8) follows from three local conditions: a Gaussian matrix inequality,
@@ -90,7 +91,9 @@ $\partial_yM\le0$, and convexity of $\tau\mapsto M(x,\sqrt\tau)$ (Lemma~2; the c
 two follow from an explicit parametrisation by Hermite functions, and the third is a Tur\'an-type inequality: $H_k^{1-1/k}/H_{k-1}$ is
 increasing on $(R_k,\infty)$.
 
-\noindent Audit record: \texttt{targets/beckner-cube/AUDIT.md}.\\
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit record: \texttt{targets/beckner-cube/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Improved Beckner inequalities on the Hamming cube for all exponents between $1$ and $2$}
 (\texttt{paper/beckner-cube/main.pdf}, 13~pp.; paper final, passed two independent paper audits).
 

@@ -1,5 +1,5 @@
 # Paper audit 1, numerical sanity checks (not used in any proof). Usage: python3 check_steps.py
-# (1) partition of unity (2.2) and expansion (2.5) for u_T; (2) Lemma 2.4; (3) identity (3.2) and the bounds (3.3) of Lemma 3.1;
+# (1) partition of unity (2.2) and expansion (2.4) for u_T; (2) Lemma 2.4; (3) identity (3.2) and the bounds (3.3) of Lemma 3.1;
 # (4) identity (4.10) for a small finite tree with random coefficients is algebra and is not tested; (5) the splitting f_{n,l} before (5.9).
 import numpy as np
 k = np.arange(1, 401)[:, None]; a = 1/(4.*k**2); TAIL = np.pi**4/90/16-np.sum(a**2)   # sum of a_k^2 over k>400
@@ -23,7 +23,7 @@ Gn, Hn = np.fft.fft(v*th)/n, np.fft.fft(v*(1-th))/n; fr = np.fft.fftfreq(n, 1/n)
 t = np.arange(-260, 260, .02); u = psi(t)*(1-zeta(t/T)); J, Mm = np.arange(-120, 121), np.arange(-14, 15)
 c = np.array([[np.sum(u*kj*np.exp(-1j*m*t))*.02 for m in Mm] for kj in (kchk(j-t) for j in J)])
 tt = np.array([.0, .21, 1.3, 2.9, 3.4, 5.2, 7.7, -4.6]); rec = sum(c[i, l]*np.exp(1j*m*tt)*psi(tt-j) for i, j in enumerate(J) for l, m in enumerate(Mm))
-print('(2.5) for u_T: max error =', np.abs(rec-psi(tt)*(1-zeta(tt/T))).max(), '  max |u_T| =', np.abs(u).max())
+print('(2.4) for u_T: max error =', np.abs(rec-psi(tt)*(1-zeta(tt/T))).max(), '  max |u_T| =', np.abs(u).max())
 for lam in (1., 3.7, 41.):
     vt = np.array([V(np.array([(lam*q+np.pi) % (2*np.pi)-np.pi]), L, M)[0] for q in tt])/np.mean(V(y, L, M)); ph = (lam*tt+np.pi) % (2*np.pi)-np.pi
     b = psi(tt)*zeta(tt/T)*vt*zeta(ph/eps)*(np.abs(ph) < 2*eps)

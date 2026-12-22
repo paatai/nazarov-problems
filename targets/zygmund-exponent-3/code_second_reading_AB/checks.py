@@ -5,7 +5,8 @@ Numerical checks for second_reading_AB.md (nothing here is part of a proof).
     extreme points x in holes, for parameters that satisfy the hypotheses with c0 = 2^-13, and for relaxed ones.
  2. log C(E,Lambda) for periodic sets with many levels: smallest eigenvalue of (hat 1_E(l-l')) for a Sidon set, L up to 60 levels.
  3. Section 2.1 of the reading: tail of the Gram eigenvalues against (n+1)^2 kappa^2 s for random families.
- 4. Proposition B: D_eta F for an arc F and eta close to 1; the inclusion [x,x+r/2] in D_eta F; the gain claim for random arc-sets.
+ 4. Section 1 of the reading: D_eta F for an arc F and eta close to 1; the inclusion [x,x+r/2] in D_eta F; the gain claim (exact measures).
+ 5. Growth step in the auditor's proof of Proposition B: max(|H-F|/|F|, |U-H|/|H|) against gamma = eta/288 for sets of cells on a circle.
 """
 import math
 import random
@@ -56,9 +57,9 @@ def sidon(p):
 
 def part2():
     mp.dps = 60
-    lam = sidon(7)
-    diffs = sorted(set(a - b for a in lam for b in lam))
-    for M, invd1, Q, r in ((8, 16, 40, 1), (8, 16, 80, 2)):
+    for p, M, invd1, Q, r in ((7, 8, 16, 40, 1), (7, 8, 16, 80, 2), (11, 8, 128, 40, 1), (11, 8, 128, 80, 2)):
+        lam = sidon(p)
+        diffs = sorted(set(a - b for a in lam for b in lam))
         d1 = mpf(1) / invd1
         rows = []
         for L in (0, 1, 2, 5, 10, 20, 40, 60):
@@ -82,7 +83,7 @@ def part2():
                     A[i, k] = h.real; A[i + q, k + q] = h.real; A[i, k + q] = h.imag; A[i + q, k] = -h.imag
             ev = min(eigsy(A, eigvals_only=True))
             rows.append((L, float(hat[0].real), float(-log(ev))))
-        print(f"   |I|={M}/{invd1}, Q={Q}, r={r}, Sidon set of 7 elements: (L, mu, log C) = " + "  ".join(f"({L},{mu:.3f},{c:.2f})" for L, mu, c in rows))
+        print(f"   |I|={M}/{invd1}, Q={Q}, r={r}, Sidon set of {p} elements: (L, mu, log C, log C - log(1/mu)) = " + "  ".join(f"({L},{mu:.4f},{c:.2f},{c + math.log(mu):.2f})" for L, mu, c in rows))
 
 
 def part3():
@@ -128,12 +129,9 @@ def part4():
             if r < 0.5:                                              # step (3): some arc of length r/16 gains, or everything is covered
                 hole = missing(x, x + r, F)
                 bad2 += abs(hole - eta / 2 * r) > 1e-12
-                q = gain(x, r, F) / (min(eta / 2, 1 / 32) * r)
-                if q < 1.03:                                     # one cell of the grid is 2 % of the bound: refine
-                    q = gain(x, r, F, 160000) / (min(eta / 2, 1 / 32) * r)
-                least = min(least, q)
+                least = min(least, gain(x, r, F) / (min(eta / 2, 1 / 32) * r))
     print(f"   inclusion [x,x+r/2] in D_eta F, r(x) computed exactly: {checked} points checked, {bad} failures")
-    print(f"   |[x,x+r] minus F| = (eta/2) r: {bad2} failures; |(U cap [x,x+r]) minus F| / (min(eta/2,1/32) r): smallest value {least:.5f} (must be >= 1 up to 2e-4)")
+    print(f"   |[x,x+r] minus F| = (eta/2) r: {bad2} failures; |(U cap [x,x+r]) minus F| / (min(eta/2,1/32) r): smallest value {least:.7f} (must be >= 1 up to rounding; equality occurs)")
 
 
 def missing(p, q, F):
@@ -155,24 +153,84 @@ def exact_r(x, F, eta):
     return 0.5
 
 
-def gain(x, r, F, n=1600):
-    """|(U cap [x,x+r]) minus F|, U = union of the arcs of length r/16 in [x,x+r] with at least half of their measure in F"""
-    h = r / n
-    mid = x + (np.arange(n) + 0.5) * h
-    inF = np.zeros(n, bool)
-    for k in (0, 1):
-        for a, b in F:
-            inF |= (mid >= a + k) & (mid < b + k)
-    w = n // 16
-    c = np.concatenate([[0], np.cumsum(inF)])
-    U = np.zeros(n + 1)
-    hit = np.nonzero(c[w:] - c[:-w] >= w / 2)[0]
-    np.add.at(U, hit, 1); np.add.at(U, hit + w, -1)
-    return float(np.sum((np.cumsum(U)[:n] > 0) & ~inF)) * h
+def gain(x, r, F):
+    """|(U cap [x,x+r]) minus F|, U = union of the arcs of length w = r/16 in [x,x+r] with at least half of their measure in F;
+    no grid: u -> |[u,u+w] cap F| is piecewise linear with known break points"""
+    w = r / 16
+    per = [(a + k, b + k) for k in (0, 1) for a, b in F]
+    m = lambda u: sum(max(0.0, min(b, u + w) - max(a, u)) for a, b in per) - w / 2
+    end = x + r - w
+    br = sorted({x, end} | {q for ab in per for z in ab for q in (z, z - w) if x < q < end})
+    arcs = []
+    for u, v in zip(br, br[1:]):
+        fu, fv = m(u), m(v)
+        if fu >= -1e-13 and fv >= -1e-13: arcs.append((u, v + w))
+        elif fu >= -1e-13: arcs.append((u, u + (v - u) * max(fu, 0) / (max(fu, 0) - fv) + w))
+        elif fv >= -1e-13: arcs.append((v - (v - u) * max(fv, 0) / (max(fv, 0) - fu), v + w))
+    return sum(missing(u, v, F) for u, v in union(arcs))
+
+
+def union(arcs):
+    U = []
+    for u, v in sorted(arcs):
+        if U and u <= U[-1][1]: U[-1][1] = max(U[-1][1], v)
+        else: U.append([u, v])
+    return U
+
+
+def random_cells(rng, M):
+    """a set of cells (True = in F) of one of four types"""
+    kind = rng.integers(4)
+    F = np.zeros(M, bool)
+    if kind == 0:                                                    # arcs and gaps with log-uniform lengths
+        x, inside = 0, True
+        while x < M:
+            l = int(2 ** rng.uniform(2, 8)) if inside else max(1, int(2 ** rng.uniform(0, 8)))
+            if inside: F[x:x + l] = True
+            x += l; inside = not inside
+    else:                                                            # holes at one, two or three scales removed from an arc or from everything
+        F[:int(M * rng.choice([1, 0.5, 0.25]))] = True
+        for _ in range(kind):
+            per = int(2 ** rng.uniform(4, 9)); hole = max(1, int(per * 2 ** rng.uniform(-5, -0.5)))
+            for y in range(0, M, per):
+                z = y + (int(rng.integers(0, per - hole + 1)) if rng.random() < 0.5 else (per - hole) // 2)
+                F[z:min(M, z + hole)] = False
+    F[M - 1] = False
+    return F
+
+
+def part5():
+    rng = np.random.default_rng(3)
+    M = 4096
+    for eta in (0.9, 0.5, 0.25, 0.1):
+        gamma, least, done, full = eta / 288, 1e9, 0, 0
+        for _ in range(250):
+            F = random_cells(rng, M)
+            if not F.any(): continue
+            miss = np.concatenate([[0], np.cumsum(np.tile(~F, 3))])
+            x = np.arange(M, 2 * M)
+            D = np.zeros(M, bool)
+            for s in range(1, M // 2 + 1):
+                D |= (miss[x] - miss[x - s] <= eta * s) & (miss[x + s] - miss[x] <= eta * s)
+            H = F | (D & np.roll(D, -1))                             # a cell belongs to H if both end points belong to D_eta F
+            if F.mean() >= 1 - eta / 2 or H.all():
+                full += 1; continue
+            k = int(np.nonzero(~H)[0][0]) + 1                        # start after a cell outside H
+            G = np.roll(H, -k)
+            d = np.diff(np.concatenate([[0], G.astype(int), [0]]))
+            comp = list(zip(np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]))
+            ls = sorted((b - a for a, b in comp), reverse=True)
+            med = next(l for i, l in enumerate(ls) if 2 * sum(ls[:i + 1]) >= G.sum())      # 8 delta* : components of length >= med carry half
+            ext = union([(a - (b - a) / 16, b + (b - a) / 16) for a, b in comp if b - a <= med] + [(float(a), float(b)) for a, b in comp])
+            size = min(float(M), sum(v - u for u, v in ext) - max(0.0, ext[-1][1] - M - ext[0][0]) * (len(ext) > 1))
+            least = min(least, max((H.sum() - F.sum()) / F.sum(), (size - H.sum()) / H.sum()) / gamma)
+            done += 1
+        print(f"   eta = {eta}: {done} sets ({full} more with F_1 = circle at once), smallest max(|H-F|/|F|, |U-H|/|H|) = {least:.1f} gamma (must be >= 1)")
 
 
 if __name__ == "__main__":
     print("1. counting step of Proposition A"); part1()
     print("2. periodic sets with many levels"); part2()
     print("3. Gram tail"); part3()
-    print("4. Proposition B"); part4()
+    print("4. Proposition B, own proof"); part4()
+    print("5. Proposition B, growth step of the auditor"); part5()

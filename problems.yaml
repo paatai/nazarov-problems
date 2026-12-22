@@ -1195,17 +1195,18 @@ problems:
   source: Nazarov–Volberg, On analytic capacity of portions of continuum and a question of T.\,Murai, Mitrea, Dorina (ed.) et al., Perspectives in partial differential equations, harmonic analysis and applications. A volume in honor of Vladimir G. Maz'
   source_short: Nazarov–Volberg
   year: 2008
-  literature_status: PARTIALLY SOLVED
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the m-dimensional Riesz transform in ℝⁿ, 1 < m < n, two criteria are proved if n ≤ 53, and in every dimension if m ≤ 13 or n − m ≤ 13 (and for some further pairs). (1) The Riesz transform is bounded on L²(μ), μ non-atomic, if and only if μ has growth of degree m and the Jones energy condition (β-numbers) holds for all cubes; new is the necessity for 1 < m < n − 1 and measures that are not AD-regular. (2) The same with an explicit form in place of the Jones energy that plays the role of the total Menger curvature: for each fixed point it is a sum of squares, although no non-negative function of three points exists for m ≥ 2 (Farag). Open: the necessity in (1) for n ≥ 54, m ≥ 14 and n − m ≥ 14 (some of these pairs are also settled; the first open ones are n = 54, 20 ≤ m ≤ 34), and there, by the solution of N046, only for measures that are not AD-regular. The method cannot cover all pairs: if m ≥ 62 and n − m ≥ 36, or m ≥ 32 and n − m ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); adding a non-negative function of three points to the identity never helps; and for these pairs the symmetry, the positivity and the growth of the pair and triple correlations of a measure alone do not bound the oscillation of the density'
+  literature_status: SOLVED
+  solution_citation: 'In codimension one, the setting of the source: D. Dąbrowski, X. Tolsa, "The measures with L²-bounded Riesz transform and the Painlevé problem", Mem. Amer. Math. Soc. 321 (2026), no. 1634, DOI 10.1090/memo/1634 (refereed; arXiv:2402.08615v2; it merges arXiv:2106.00303 and X. Tolsa, arXiv:2106.00680), Theorem 1.2: let μ be a Radon measure on ℝ^(n+1) without point masses; the n-dimensional Riesz transform is bounded on L²(μ) if and only if, for some C, μ(B(x,r)) ≤ Crⁿ for all x ∈ supp μ, r > 0, and ∫_B ∫_0^{r(B)} β_{2,μ}(x,r)² θ_μ(x,r) dr/r dμ(x) ≤ C²μ(B) for every ball B, where θ_μ(x,r) = μ(B(x,r))/rⁿ; the optimal C is comparable with the norm. The sufficiency is due to D. Girela-Sarrión, J. Anal. Math. 137 (2019), 339–372. The statements were read in the arXiv version; the proof (136 pages, refereed) was not checked by this project. Setting: the remark in the source names no dimension, but its own multidimensional theorem (Section 6, Theorem 6.2) is about the (n−1)-dimensional Riesz transform in ℝⁿ; the first lines of Section 6 could not be seen. Three independent readers of this project agreed on the label (22 December 2026; catalog/recheck/panel_1.md, panel_2.md, panel_3.md). Not covered: the m-dimensional Riesz transform with 1 < m < n−1. The curator is not an author.'
+  our_status: 'found already solved in the literature in codimension one, the setting of the source (Dąbrowski–Tolsa, Mem. Amer. Math. Soc. 2026, Theorem 1.2; sufficiency Girela-Sarrión 2019; refereed): the (n−1)-dimensional Riesz transform in ℝⁿ is bounded on L²(μ), μ without atoms, if and only if μ has growth of degree n−1 and its Jones energy (β-numbers) on every ball is at most a multiple of the mass. Extension by this project, verified (passed hostile audit and blind reconstruction): the same criterion holds for the m-dimensional Riesz transform, 1 < m < n−1, if n ≤ 53, and in every dimension if m ≤ 13 or n−m ≤ 13 (and for some further pairs), and it is open for n ≥ 54, m ≥ 14 and n−m ≥ 14 (some of these pairs are also settled; the first open ones are n = 54, 20 ≤ m ≤ 34), there, by the solution of N046, only for measures that are not AD-regular. New as far as we can tell: the necessity for 1 < m < n−1 and measures that are not AD-regular. For the settled pairs, and also for m = n−1, there is a second criterion with an explicit form in place of the Jones energy that plays the role of the total Menger curvature: for each fixed point it is a sum of squares, although no non-negative function of three points exists for m ≥ 2 (Farag). For m = n−1 the proof is also a second, short proof of the theorem of Dąbrowski and Tolsa. The method cannot cover all pairs: if m ≥ 62 and n−m ≥ 36, or m ≥ 32 and n−m ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); this is no evidence against the criterion'
   openness_file: catalog/openness/B_riesz.md
-  status_refs:
-  - label: D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634; codimension 1 solved
+  solution_refs:
+  - label: D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634 (refereed; arXiv:2402.08615) — geometric criterion for the Riesz transform of codimension one
     url: https://doi.org/10.1090/memo/1634
-    locator: 'main result: ‖Rμ‖² + ‖μ‖ ≈ β₂-energy + ‖μ‖'
-  - label: D. Girela-Sarrión, J. Anal. Math. 137 (2019); upper bound by the β₂-energy for all m
+    locator: Thm 1.2
+  - label: D. Girela-Sarrión, J. Anal. Math. 137 (2019), 339–372 — sufficiency of the condition, for every dimension m
     url: https://doi.org/10.1007/s11854-018-0075-2
     locator: Thm 1
+  status_refs:
   - label: 'B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018); all m: bounded Mattila–Preiss kernels imply finite energy'
     url: https://doi.org/10.1016/j.aim.2018.09.025
     locator: Thm 1.3
@@ -1215,9 +1216,7 @@ problems:
   papers:
   - riesz-square-function
   target: riesz-null-forms-integer
-  progress: partial
-  result: partial
-  short_title: Criteria with β-numbers and of Menger curvature type for the L²-boundedness of the m-dimensional Riesz transform of a measure in ℝⁿ, if n ≤ 53, and in every dimension if m ≤ 13 or n−m ≤ 13
+  short_title: Riesz transforms of codimension one are bounded on L²(μ) iff μ has growth and a local β-number energy bound (Dąbrowski–Tolsa); here also dimension m in ℝⁿ if n ≤ 53 or min(m, n−m) ≤ 13
   keywords:
   - Riesz transforms
   - Menger curvature

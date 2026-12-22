@@ -2,11 +2,11 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: "The variance of the number of nodal components of Gaussian ensembles on closed manifolds" (N094)
 
-Final version, Tuesday 22 December 2026, 07:23 PT (start 06:58 PT, first version 07:20 PT). Audited file: `main.tex`, md5 e56711e62a6feaad9b203b918933a06c at the start and at the end (31 pages, compiles without warnings). The other paper audit was not opened.
+Final version, Tuesday 22 December 2026, 07:28 PT (start 06:58 PT, first version 07:20 PT). Audited file: `main.tex`, md5 e56711e62a6feaad9b203b918933a06c at the start and at the end (31 pages, compiles without warnings). The other paper audit was opened only after this verdict had been written down (07:23 PT); Section 5 and the credit point F11 were added afterwards.
 
 ## 1. Verdict: ACCEPT WITH FIXES
 
-FATAL 0, MAJOR 0, MINOR 10. Theorems 1–6 and Proposition 7 are correct as printed. Every printed proof was derived again line by line, also the parts that `STATUS.md` marks as new write-up or as checked by the writer only. No step fails. The minor points are small gaps in the wording of three auxiliary statements (F1, F3, F5), a remark on measurability (F4), one wrong section number (F2), one sentence of the abstract (F10), and credit or trivial corrections (F6–F9). `code_audit2/fixes.diff` applies with `patch -p1` and compiles without warnings (32 pages; the text grows by a few lines over the page break).
+FATAL 0, MAJOR 0, MINOR 11. Theorems 1–6 and Proposition 7 are correct as printed. Every printed proof was derived again line by line, also the parts that `STATUS.md` marks as new write-up or as checked by the writer only. No step fails. The minor points are small gaps in the wording of three auxiliary statements (F1, F3, F5), a remark on measurability (F4), one wrong section number (F2), one sentence of the abstract (F10), and credit or trivial corrections (F6–F9, F11). `code_audit2/fixes.diff` applies with `patch -p1` and compiles without warnings (32 pages; the text grows by a few lines over the page break).
 
 ## 2. The parts that were combined or written for the paper
 
@@ -40,7 +40,15 @@ FATAL 0, MAJOR 0, MINOR 10. Theorems 1–6 and Proposition 7 are correct as prin
 - Lemma 9.3: the first factor has derivatives O(ε^i) because 2i−2j ≥ i for j ≤ i/2; the second one O(γ²ⁱ); in Ψ_{p′} each derivative in u costs γ/θ. The powers of θ cancel: θ^{2J}(ε/θ)^{2J}θ^{−m−1}·θ^{m+1}. The covariance of (U_p,U_{p′}) under P^q is bounded below by (ii) if δ₁ is small.
 - Lemma 9.4: the number 𝒥_q does not depend on p; Fubini and Kac–Rice give (9.10); after the integration over p the Cauchy–Schwarz inequality gives (θA_L)^{1/2} + θA_L. The choice θ = c₃/A_L is admissible, because A_L ≥ c.
 
-## 5. Issues (all MINOR; exact replacements in Section 7 and in `code_audit2/fixes.diff`)
+## 5. Lemma 5.3 and Section 7.6: second independent reading
+
+The auditor is not an author of the reports on which the paper is based (he took part in the third reading for the sheet). For these two passages the earlier checks were fewer, so the derivation is written down here.
+
+*Lemma 5.3.* Write Θ_g(p) = p_L·E′[j_R(H_L)|det D²H_L(0)|], where H_L = √t g^{⊥p} + √(1−t) f′^{⊥p} in the chart E_p and p_L is the density of U_p(√t g + √(1−t) f′) at 0 under P′. For fixed p (outside a null set) the laws of g and f′ in the chart converge in C³ on compact sets, so one may couple them (each on its own factor of a product space) such that the convergence is almost sure. The regression coefficients converge in C³, because the kernels converge in C^{3,3}. So H_L → H_∞ almost surely in C³(B̄_R), and H_∞ has the law of F̂_p, which is almost surely regular on B̄_R. All H_L have a singular zero at 0; so by Lemma 2.1(c) the numbers a^±, b^± of H_L and H_∞ agree for large L, and j_R(H_L) → j_R(H_∞), also if H_∞ is not good. All moments are bounded; so the product converges in L²(P⊗P′), and the mean over P′ converges in L²(P). The factor p_L is bounded by C_t and converges. Hence E|Θ_g(p) − h(g(E_p(v_1)),…)|² → E|Θ^{F_p}(0) − h(F_p(v_1),…)|² for every h in the countable family. This gives the measurability of i(p), and ≤ ε′² on X_i. On the rest of X, of measure ≤ 2ε′, E|Θ_g|² ≤ C_t. The odd part of h is at least as good an approximation as h, because g ↦ −g preserves the law and Θ is odd. With ∫E(ϱ^bad)² ≤ C_tε′ (Hölder's inequality and Lemma 5.2(c)) and Lemmas 5.1, 3.3 the bound (a) follows with a constant that does not depend on ε′; (b) is clear. The proof is complete and correct.
+
+*Section 7.6.* For odd L the lattice {k : k₁ even}, scaled by 1/L, has cells of volume 2L^{−m}; the factor √2 gives the kernel 2L^{−m}Σ cos(k·z), so the local limit is ∫_{[−1,1]^m} cos(ξ·v)dξ for both parities. f_L is invariant under x ↦ x+πe₁ and comes from f′_L on X′ = T^m/⟨πe₁⟩. There ∫_{X′}K′² dV_L = 4L^{−m}·½(2π)^m·Σ_{k₁ even} w(k/L)² → (2π)^m∫w² = ∫k², so (H3) holds on X′. By Theorem 2 L^{−m}Var N_π(f′_L) → 4·∫_{X′}σ²(F)dvol = 4·½σ² = 2σ², and N(f_L) = N_π(f′_L). On T^m itself K_L(x,x+πe₁) = K_L(x,x), so the second part of (H3) fails. Correct.
+
+## 6. Issues (all MINOR; exact replacements in Section 8 and in `code_audit2/fixes.diff`)
 
 | No. | Place | Issue | Replacement |
 |---|---|---|---|
@@ -54,12 +62,13 @@ FATAL 0, MAJOR 0, MINOR 10. Theorems 1–6 and Proposition 7 are correct as prin
 | F8 | Section 1.4, "Stationary fields" | The functional central limit theorem of Hirsch and Lachièze-Rey (Ann. Appl. Probab. 2026) is not mentioned; the companion paper [IvL] cites it. | one sentence, one reference |
 | F9 | Section 1.4, "Closed manifolds" | The bound n^{4−2/15} is stated in [NS20]. | "see [NS20]" |
 | F10 | Abstract | "For the class of all tame ensembles … nothing better than o(L^{2m}) is true" can be read as if o(L^{2m}) held for all of them. By Theorem 4(c) this is false for m ≥ 4, and it is open for m = 2, 3. | "with sufficiently smooth kernels the variance is o(L^{2m}), and in this generality nothing better is true" |
+| F11 | Section 1.4, "Unbounded components" | That the change of the number of components in a cube is local is known in R^m ([McA26, Lemma 4.4]); the sheet N094 gives this credit, the paper does not. The sentence also explains why Proposition 7 is needed on a closed manifold. | two sentences |
 
-## 6. Sources, credit, house style
+## 7. Sources, credit, house style
 
 Opened (arXiv versions): [NS16] (Definitions 1–6, Theorems 1–3, Section 1.5.2: the quotation is exact), [NS20], [NS09], [BMM24], [BMM25], [McA26] v2, [Sev24] v2, [Roz17], [CH18] ((4), (5)), [MM15] (Theorem 0.1), [DLM06] (Theorem 3.18′), and the companion paper [IvL] (md5 44aec3703c3846aab39f7dd8218ed8f2). The statements quoted in the paper agree with the sources. Bibliographic data of all published entries compared with Crossref: correct. Search for competing work (arXiv, web, 07:13–07:20 PT): nothing that contains Theorems 1–6. Author line, pdfauthor and Acknowledgments as prescribed; no internal words; "As far as we know" stands before the claim of novelty; no sentence goes beyond the theorems.
 
-## 7. Exact replacements
+## 8. Exact replacements
 
 Each old text occurs exactly once in the audited file. `code_audit2/fixes.diff` contains all of them.
 
@@ -220,4 +229,16 @@ new:
 
 ```latex
 For tame ensembles in the sense of Nazarov and Sodin with sufficiently smooth kernels the variance is $o(L^{2m})$, and in this generality nothing better is true.
+```
+
+**F11**, old:
+
+```latex
+\emph{Unbounded components.} Proposition~\ref{p:LU} is related to the uniqueness of the unbounded component.
+```
+
+new:
+
+```latex
+\emph{Unbounded components.} For the number of components contained in a cube in $\R^m$ the change at a critical point is the same for all large cubes \cite[Lemma~4.4]{McA26}. On a closed manifold all components are counted, and for a local change one needs in addition that a saddle does not join two long components. Proposition~\ref{p:LU} is related to the uniqueness of the unbounded component.
 ```

@@ -4,7 +4,7 @@
 import math, numpy as np
 from flint import arb, fmpq
 import verify_ineq as V
-print('Curated by Paata Ivanisvili\n')
+if __name__ == '__main__': print('Curated by Paata Ivanisvili\n')
 eta = lambda Q: 1-Q**-.5 if Q <= 9 else .5+Q/54
 def m(Q):
     b = 4**-eta(Q)

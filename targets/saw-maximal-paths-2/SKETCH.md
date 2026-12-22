@@ -57,3 +57,16 @@ Same functional (X = number of boxes with a second filling, M_n^h, concentration
 Clearing lemma in d = 2: ports on the boundary ring in cyclic order, neighbours linked along ring 1 (around the corners as well), components merged by
 2-opt moves along ring 2. In d >= 3 the edges of the cube need more care (inward neighbours of ports next to an edge collide).
 Decision: write d = 2 completely first (all finite laws with P(top value) < p_c^site(Z^2), e.g. the fair coin); then d >= 3.
+
+## d = 2: all steps found (to be written in constructor_A.md)
+- Re-linking lemma (deterministic): Q square of side K, 0 not in Q, D = sites of Q at distance >= 6 from the complement. If a SAW s from 0 visits D,
+  there are neighbours e1, e2 on the boundary ring of D such that for EVERY SAW z inside D from e1 to e2 there is a SAW s^z from 0 with
+  s^z \ Q = s \ Q and s^z cap D = z. (Ports on ring 1 in cyclic order; neighbours linked on ring 1; components merged by 2-opt along ring 2; strands
+  inside the corner sets {c,p,q,d}, {c,p,a}, {c,q,b} are kept; a corner conflict a,p,q,b all ports is impossible. The routing in the 6x6 corner blocks
+  is a finite check.)
+- Gadget: long path H of ones in D, zeros elsewhere in Q, H runs through J ~ K^2/100 full 5x5 blocks from the middle of the left side to the middle of the
+  right side. A maximiser of W - Lambda - hX that visits D misses at most C K / l0 ones of H and wastes at most C K / l0 zeros (compare with s^z,
+  z = H plus O(K) sites). So one 5x5 block is crossed cleanly; its mirror image is a second path of the same length and weight.
+- X counts ALL translates of the box (weight h = eps/(100 K^2)), so no path can hide in the corridors between boxes of one partition.
+- Boxes that force a visit: W_Q(s) - mu |s cap Q| <= beta K^2 and s visits D; there are >= c n of them by averaging.
+- d >= 3: only the re-linking lemma is missing (convex edges of the cube).

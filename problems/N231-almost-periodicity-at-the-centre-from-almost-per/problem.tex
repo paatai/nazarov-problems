@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection, problem N231 (catalog id W001-Q3).
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
 %   verified (passed hostile audit and blind reconstruction)
@@ -74,8 +75,8 @@ in the catalog.
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Literature.} Nothing was found (searches of 6~Dec 2026 in MathOverflow, OpenAlex full text and
-arXiv). Items (a)--(c) below are remarks of this project's openness check; they are not in the literature, and the
-construction (b) is recorded as project observation O5 (verified; see Section~\ref{sec:ours}).
+arXiv). Items (a)--(c) below are remarks of this project; they are not in the literature. The construction (b) has passed
+the same checks as the results of Section~\ref{sec:ours}.
 \item[(a)] \emph{One-sided index: no.} $f_k(z)=z^k$, $k\ge0$: for $|z|=1$ the sequence $(z^k)_{k\ge0}$ is almost periodic,
 while $f_k(0)=\delta_{k0}$ is not.
 \item[(b)] \emph{Two-sided index without a uniform bound: no.} Take pairwise disjoint closed arcs $J_m\subset\mathbb T$
@@ -170,8 +171,8 @@ Jensen's inequality with Fatou's lemma replaces dominated convergence; the examp
 $\int_{\mathbb T}\Phi(\log^+\sup_k|f_k|)\,d\sigma<\infty$. (5): the squared Weyl (resp.\ Besicovitch) distance from the average to a trigonometric
 polynomial with frequencies in a finite part of the countable set $\Lambda_0$ of frequencies charged with positive probability is a double integral
 over two independent sample points; by Parseval's identity for means of products the frequencies outside $\Lambda_0$ drop out for almost every pair,
-and what remains is the tail of a convergent series. For $k\ge0$ an extension lemma identifies the two one-sided definitions. The blind
-reconstruction proved (2) and (3) by a different route, without the theorem of de Leeuw and Glicksberg: the correlation of the boundary sequences at
+and what remains is the tail of a convergent series. For $k\ge0$ an extension lemma identifies the two one-sided definitions. A second
+proof of (2) and (3), found independently in the verification, does not use the theorem of de Leeuw and Glicksberg: the correlation of the boundary sequences at
 two independent points sees only a fixed countable set of frequencies for almost every pair, and analyticity transfers this to the diagonal.
 
 \emph{Credit.} (1) is elementary. Among the ingredients of (2)--(5), the following are known: Parseval's identity and the uniqueness theorem for almost
@@ -189,10 +190,12 @@ sequence and a sequence tending to $0$ (by (5) it is always Weyl almost periodic
 (2) without any bound.
 \end{quote}
 
-{\raggedright
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright\smallskip\noindent
 Audit record: \texttt{targets/mini-observations/AUDIT.md} (first pass, and ``Second pass on N231'').\\
 Paper: for the first pass (item (1)), Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and coauthors}
-(\texttt{paper/mini-observations/main.pdf}, version~2.2, 10~pp.; final, passed two independent paper audits; version~2 of it (a correction) points to the second-pass paper below for these versions); for the second pass (items (2)--(5)): Curated by Paata
+(\texttt{paper/mini-observations/main.pdf}, version~2.2, 10~pp.; final, passed two independent paper audits; for the bounded versions it refers to the paper on the second pass); for the second pass (items (2)--(5)): Curated by Paata
 Ivanisvili, \emph{Almost periodicity at the centre from almost periodicity on the circle} (\texttt{paper/almost-periodic-centre/main.pdf}, 16~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}\raggedright
