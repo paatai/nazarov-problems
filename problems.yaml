@@ -3757,6 +3757,7 @@ problems:
   - two-constants theorem
   - level sets
   recorded: '2026-12-21 17:21 PT'
+  recorded_commit: 'be49d52e'
 - id: N149
   slug: jacobi-counterpart-of-simon-s-higher-order-szeg
   title: Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩
