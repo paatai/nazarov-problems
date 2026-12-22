@@ -198,3 +198,19 @@ perturbations, and the Gaussian entire function approximates every entire functi
 
 \emph{Still open:} which configurations of basins (patches with marked faces) occur; for example, whether there is a loop saddle whose bulb contains exactly one zero.
 ```
+
+## 15. Errata after the audit (22 December 2026, 01:10 PT)
+
+From `audit_hostile_A.md`, Section 3 (F1–F7), and `constructor_A2.md`. Only item 1 concerns the proof; Sections 1–14 above are unchanged.
+
+1. *(F1; Section 4, "Inner potential": definition of the cuts.)* Replace "Let C_v be the set of z with ξ ∈ C_d" by
+ **C_v = {z ∈ D(v,2r) : ξ ∈ C_d}, ξ = e^{−iα_v}(z−v)/δ, d = d_v.**
+ As printed, C_v consists of half-lines that run to infinity and may cross other edges and other discs. Then G would not contain |Γ|, and "T_e has positive distance from C_v" (proof of Lemma 4(a)) would be false. With the correction C_v∩N_0 ⊂ D(v,r), because T_e∩D(v,2r) lies at angle < π/(2d_v) from the rays and C_v lies on their bisectors. So C_v∩N_0 is closed in N_0, G = N_0∖⋃C_v is open and contains |Γ|, and (4.2)–(4.7), Lemma 4, Lemma 5 and everything after them hold as written.
+2. *(F7; Section 8: order of the choices.)* Choose the discs O′ with Ō′ ⊂ O first; they depend only on Γ. Then choose R_1, then δ so small that the discs O′ do not meet {dist(z,|Γ|) ≤ Cδ}. After that only their radii are decreased slightly, first (for the fixed δ) so that μ(∂O′) = 0, then (for the fixed j) so that G_j has no zero on ∂O′.
+3. *(F2; status paragraph, Sections 10 and 14: which question is answered.)* The "Precise restatement" quoted in Section 10 was the project's own text. On 22 December, 00:13 PT, it was replaced on the sheet: a finite part is now a finite set of basins, marked, with the graph formed by their boundaries. The former text is kept there as a weaker version of the question. So: Theorem 1 and Corollary 2 answer completely the version for *finite subgraphs without marked faces*, and only this version.
+4. *(F2; Section 10, reading 1.)* `skeleton-topology-2` is verified, not "under review": almost surely every vertex of K has degree at least two. If one records for some vertices that all their edges are shown, there is a restriction.
+5. *(F3; status paragraph.)* "Any number of zeros in every bounded face" means: at least M zeros, for any given M. Exact numbers are not prescribed.
+6. *(F4.)* The subgraph is not claimed to be induced: K_f may have further edges, also loops, between its vertices.
+7. *(F5; Section 12: literature to be cited.)* (i) H. Th. Jongen, P. Jonker, F. Twilt, J. Combin. Theory Ser. B 51 (1991), 256–270, Theorems A and B: the graphs that occur for the flow of log|h|, h rational, without the term −½|z|²; for polynomials M. Shub, D. Tischler, R. F. Williams, SIAM J. Math. Anal. 19 (1988), 246–256; for elliptic functions G. F. Helminck, F. Twilt, Eur. J. Math. 3 (2017), 691–727. (ii) D. Auroux, D. Gayet, J.-P. Mohsen, Math. Ann. 321 (2001), 739–754, Section 3.5, Proposition 2: the skeleton of a holomorphic section can be forced into a small neighbourhood of a given isotropic submanifold; no graphs, no random sections. (iii) The same statement as Theorem 1 was proved separately, by another method, in `skeleton-topology-2/audit_hostile_A.md`, §7.
+8. *(F6; Section 10, reading 2.)* The sentence on Newtonian graphs is a heuristic remark (see `constructor_A2.md`); the references for that flow are those of item 7(i). The "smallest missing statement", a loop saddle whose bulb contains exactly one zero, is claimed to be settled by an explicit example in `skeleton-topology-2/audit_hostile_A.md`, §6.3; a second reading of that example is pending.
+9. *(Section 14.)* The proposed text was not used. The sheet has Theorem D, "finite subgraphs without marked faces".

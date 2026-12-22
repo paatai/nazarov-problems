@@ -12,11 +12,12 @@ $\log b/\log a\notin\mathbb Q$) is **not** settled, and no explicit pair is deci
 
 - **Theorem 1 and Corollary 2** (every pair, every dilation $\lambda$, no condition on the ratio): the packing measure of
   $C_a+\lambda C_b$ is absolutely continuous with respect to the natural measure $\nu^\lambda$, with density exactly
-  $1/\Theta^s_*(\nu^\lambda,\cdot)$, at most $4^{1+s}\lambda^{d_b}$. Hence the question is equivalent to a statement about
-  $\nu$-**typical** points only: $P^s(C_a+C_b)=0$ if and only if the lower $s$-density of $\mu_a*\mu_b$ is infinite at almost every
-  point, i.e. the overlap multiplicity tends to infinity at almost every point. (This is the analogue, for sums, of a theorem of
-  Peres–Simon–Solomyak on self-similar sets; it is the step that makes an Orponen-type construction, which controls only typical
-  points, conceivable for $C_a+C_b$.)
+  $1/\Theta^s_*(\nu^\lambda,\cdot)$, at most $4^{1+s}\lambda^{d_b}$. Hence $P^s(C_a+C_b)=0$ if and only if the lower $s$-density of
+  $\mu_a*\mu_b$ is infinite at almost every point, i.e. the overlap multiplicity tends to infinity at almost every point: the
+  question is decided by $\nu$-typical points alone. The proof is short (uniform lower density on the support plus both halves
+  of the density theorem); its point for N191 is the necessity, which the sheet does not record and which an Orponen-type
+  construction (controlling typical points only) needs. A sharper inequality, $P^s\llcorner K_\lambda\le\lambda^{d_b}F_\infty\nu^\lambda$ with the
+  limit $F_\infty$ of normalised packing measures of deep pieces (Proposition 3.1), is what the next theorem uses.
 - **Theorem 3** (irrational ratio, $s<1$): for Lebesgue-a.e. $\lambda>0$, $P^s(C_a+\lambda C_b)=F^*\lambda^{d_b}$ with one constant
   $F^*=F^*(a,b)>0$, and the lower density of $\nu^\lambda$ is almost everywhere **constant**, equal to $\lambda^{-d_b}/F^*$.
 - **Theorem 4** (Baire category): for every $a$, the set of $b$ with $P^{d_a+d_b}(C_a+C_b)>0$ is comeager in
@@ -156,23 +157,14 @@ $y_{v1}=y_v+(1-b)b^m$, $y_{v0}=y_v$. Hence applying the corresponding inequality
 $\mathcal T_N\rho\le\mathcal T_{N+1}\rho$ (push-forwards and sums preserve $\le$); the case $N=0$ ($\mathcal T_0\rho=\rho_\lambda$) is the first
 inequality. The equalities for $\nu^\lambda$ are the same with equality. Masses: $2^{-n-m}\cdot2^{n+m}F(\lambda_N)$. The bound is (2.1). ∎
 
-## 3. Proof of Theorem 1
+## 3. Proof of Theorem 1, and the sharp comparison
 
-**Step 1: $\rho_\lambda\le F_\infty\,\nu^\lambda$ with $F_\infty:=\lim_NF(\lambda_N)\le4^{1+s}$.**
-By Lemma 2.2 the measures $\mathcal T_N\rho$ increase and have masses $\le4^{1+s}$; so $\sigma(B):=\lim_N\mathcal T_N\rho(B)$ defines a finite
-Borel measure (monotone convergence for the countable additivity), and $\|\sigma-\mathcal T_N\rho\|=\sigma(\mathbb R)-\mathcal T_N\rho(\mathbb R)\to0$
-in total variation. On the other hand, let $h:\mathbb R\to\mathbb R$ be bounded and $1$-Lipschitz. The signed measure
-$\kappa=\rho_{\lambda_N}-F(\lambda_N)\nu^{\lambda_N}$ has total mass $0$, is supported on $K_{\lambda_N}\subset[0,1+\lambda_N]$, and $\kappa=\kappa^+-\kappa^-$ with
-$\kappa^\pm(\mathbb R)\le F(\lambda_N)$; for an $\ell$-Lipschitz $g$ on $[0,1+\lambda_N]$ therefore
-$|\int g\,d\kappa|\le F(\lambda_N)\,\ell\,(1+\lambda_N)$. Applying this with $g=h\circ\phi_{u,v}$, which is $a^n$-Lipschitz, and summing,
-$$\Bigl|\int h\,d\mathcal T_N\rho-F(\lambda_N)\int h\,d\nu^\lambda\Bigr|
-\le F(\lambda_N)\,a^n(1+\lambda_N)\le4^{1+s}\,(a^n+\lambda b^m)\longrightarrow0,$$
-where we used $\nu^\lambda=\mathcal T_N\nu$ and $a^n\lambda_N=\lambda b^m$. So $\mathcal T_N\rho\to F_\infty\nu^\lambda$ weakly, while $\mathcal T_N\rho\to\sigma$ in
-total variation. Hence $\sigma=F_\infty\nu^\lambda$ and
-$$\rho_\lambda\le\mathcal T_N\rho\le\sigma=F_\infty\nu^\lambda .\tag{3.1}$$
-So $\pi_\lambda=\lambda^{d_b}\rho_\lambda\ll\nu^\lambda$, with a density $f\le\lambda^{d_b}F_\infty\le4^{1+s}\lambda^{d_b}$.
+**Proof of Theorem 1.** *Absolute continuity.* By the proof of Lemma 1.1, $\nu^\lambda(B(z,r))\ge r^s/(4\cdot2^s\lambda^{d_b})$ for every
+$z\in K_\lambda$ and $0<r\le\min(1,2\lambda)$; so $\Theta^s_*(\nu^\lambda,z)\ge L_0:=4^{-1-s}\lambda^{-d_b}$ for **every** $z\in K_\lambda$. For a Borel set
+$G\subset K_\lambda$ and every $L<L_0$, (D2) gives $\nu^\lambda(G)\ge L\,P^s(G)$. Hence $\pi_\lambda:=P^s\llcorner K_\lambda$ satisfies
+$\pi_\lambda\le L_0^{-1}\nu^\lambda=4^{1+s}\lambda^{d_b}\nu^\lambda$; in particular $\pi_\lambda=f\nu^\lambda$ with a Borel density $0\le f\le4^{1+s}\lambda^{d_b}$.
 
-**Step 2: $f=1/\Theta^s_*(\nu^\lambda,\cdot)$ $\nu^\lambda$-a.e.** Let $\pi=\pi_\lambda=f\nu^\lambda$. Note $P^s(G)=\pi(G)$ for Borel $G\subset K_\lambda$.
+*Identification of the density.* Let $\pi=\pi_\lambda=f\nu^\lambda$. Note $P^s(G)=\pi(G)$ for Borel $G\subset K_\lambda$.
 (a) $\Theta^s_*(\pi,z)=1$ for $\pi$-a.e. $z$: for $L<1$ the Borel set $G=\{z\in K_\lambda:\Theta^s_*(\pi,z)<L\}$ satisfies
 $\pi(G)\le L\,P^s(G)=L\,\pi(G)$ by (D1), so $\pi(G)=0$; for $L>1$, $G=\{z\in K_\lambda:\Theta^s_*(\pi,z)>L\}$ satisfies
 $\pi(G)\ge L\pi(G)$ by (D2), so $\pi(G)=0$. (b) By (D3), for $\nu^\lambda$-a.e. $z$ with $f(z)>0$,
@@ -180,10 +172,30 @@ $\Theta^s_*(\pi,z)=\liminf_r\frac{\pi(B(z,r))}{\nu^\lambda(B(z,r))}\cdot\frac{\n
 (a product of a convergent factor with positive limit and a second factor; both sides may be $\infty$). By (a),
 $f(z)\Theta^s_*(\nu^\lambda,z)=1$ for $\nu^\lambda$-a.e. $z\in\{f>0\}$. (c) For $L<\infty$ let $G=\{z\in K_\lambda:f(z)=0,\Theta^s_*(\nu^\lambda,z)<L\}$. By
 (D1), $\nu^\lambda(G)\le L\,P^s(G)=L\int_Gf\,d\nu^\lambda=0$. So $\Theta^s_*(\nu^\lambda,\cdot)=\infty$ $\nu^\lambda$-a.e. on $\{f=0\}$. Hence
-$f=1/\Theta^s_*(\nu^\lambda,\cdot)$ $\nu^\lambda$-a.e., which is Theorem 1. The bound on $1/\Theta^s_*$ is $f\le4^{1+s}\lambda^{d_b}$. ∎
+$f=1/\Theta^s_*(\nu^\lambda,\cdot)$ $\nu^\lambda$-a.e., which is Theorem 1. ∎
 
 (When $P^s(K_\lambda)=0$, e.g. for rational ratios, the formula says $\Theta^s_*(\nu^\lambda,\cdot)=\infty$ $\nu^\lambda$-a.e.; this also
 follows from (D1) alone.)
+
+**Proposition 3.1 (sharp comparison).** Let $w$ be a word as in §2 and $F_\infty:=\lim_NF(\lambda_N)$ (a nondecreasing limit, by
+Lemma 2.2). Then
+$$\rho_\lambda\le\mathcal T_N\rho\le F_\infty\,\nu^\lambda\quad\text{for every }N,\qquad\text{i.e.}\qquad P^s\llcorner K_\lambda\le\lambda^{d_b}F_\infty\,\nu^\lambda .\tag{3.1}$$
+
+*Proof.* By Lemma 2.2 the measures $\mathcal T_N\rho$ increase and have masses $\le4^{1+s}$; so $\sigma(B):=\lim_N\mathcal T_N\rho(B)$ defines a finite
+Borel measure (monotone convergence for the countable additivity), and $\|\sigma-\mathcal T_N\rho\|=\sigma(\mathbb R)-\mathcal T_N\rho(\mathbb R)\to0$
+in total variation. On the other hand, let $h:\mathbb R\to\mathbb R$ be bounded and $1$-Lipschitz. The signed measure
+$\kappa=\rho_{\lambda_N}-F(\lambda_N)\nu^{\lambda_N}$ has total mass $0$, is supported on $K_{\lambda_N}\subset[0,1+\lambda_N]$, and $\kappa=\kappa^+-\kappa^-$ with
+$\kappa^+(\mathbb R)=\kappa^-(\mathbb R)\le F(\lambda_N)$; for an $\ell$-Lipschitz $g$ on $[0,1+\lambda_N]$ therefore
+$|\int g\,d\kappa|\le F(\lambda_N)\,\ell\,(1+\lambda_N)$. Applying this with $g=h\circ\phi_{u,v}$, which is $a^n$-Lipschitz, and averaging over $(u,v)$,
+$$\Bigl|\int h\,d\mathcal T_N\rho-F(\lambda_N)\int h\,d\nu^\lambda\Bigr|
+\le F(\lambda_N)\,a^n(1+\lambda_N)\le4^{1+s}\,(a^n+\lambda b^m)\longrightarrow0,$$
+where we used $\nu^\lambda=\mathcal T_N\nu$ and $a^n\lambda_N=\lambda b^m$. So $\mathcal T_N\rho\to F_\infty\nu^\lambda$ weakly, while $\mathcal T_N\rho\to\sigma$ in
+total variation. Hence $\sigma=F_\infty\nu^\lambda$, and $\rho_\lambda\le\mathcal T_N\rho\le\sigma$. ∎
+
+The point of (3.1), compared with the bound $4^{1+s}\lambda^{d_b}$ of Theorem 1, is the sharp constant: if $F(\lambda)=F_\infty$, then both
+sides of (3.1) have the same mass and (3.1) is an equality. This is used in Theorem 3. (The monotone comparison with the family of
+all dilations plays the role of the uniqueness of the self-similar measure in the argument of Peres–Simon–Solomyak for
+self-similar sets, where the family is a single set.)
 
 **Corollary 2.** By Theorem 1 with $\lambda=1$, $P^s(C_a+C_b)=0$ iff $\Theta^s_*(\nu,z)=\infty$ for $\nu$-a.e. $z$, i.e. iff
 $\Theta^s_*(\nu,\Pi p)=\infty$ for $\eta$-a.e. $p$. So it suffices to show that for every $p$:
@@ -325,20 +337,24 @@ Proposition 6.4 of the paper (verified; it needs $\alpha\notin\mathbb Q$) gives 
   `catalog/recheck/sweep2_G.md` for N191; Falconer-type continuity results for packing measure (arXiv:1207.4843, SSC case),
   packing measure with overlaps under finite type (arXiv:1207.4844), slices (arXiv:1309.3896, 1502.05248), generic continuous
   images (arXiv:1209.3168). None treats the packing measure of sums or projections in this range.
-- Verdict: Theorem 1/Corollary 2: NEW AS FAR AS WE CAN TELL for sums of Cantor sets; the method (monotone comparison plus
-  uniqueness of the natural measure, and the density theorem) is a variant of the Peres–Simon–Solomyak argument for self-similar
-  sets. Theorem 3: NEW AS FAR AS WE CAN TELL (the a.e. positivity in it is PSS); routine once Theorem 1 is known. Theorem 4 and
-  Corollary 5: NEW AS FAR AS WE CAN TELL; short consequences of the transversality method (Peres–Solomyak 1998, PSS 2000)
-  localised as in constructor C, plus upper semicontinuity and Baire's theorem.
+- Verdict: Theorem 1/Corollary 2: the absolute continuity is a short consequence of the density theorem for packing measures
+  (Taylor–Tricot; Mattila Thm 6.11) and the uniform lower bound on $\nu(B(z,r))$ on the support (behind the "easy" finiteness noted
+  in the source); the identification of the density is standard. We found no statement of it for sums of Cantor sets, and the
+  sheet records only the sufficiency of finite lower densities: KNOWN IN SPIRIT, NEW AS STATED, routine. Proposition 3.1 and
+  Theorem 3: NEW AS FAR AS WE CAN TELL; the monotone comparison is a variant of the Peres–Simon–Solomyak argument for
+  self-similar sets, and the almost-everywhere positivity in Theorem 3 is PSS. Theorem 4 and Corollary 5: NEW AS FAR AS WE CAN TELL;
+  short consequences of the transversality method (Peres–Solomyak 1998, PSS 2000) localised as in constructor C of the first
+  target, plus upper semicontinuity and Baire's theorem.
 
 ## 8. Steps an auditor should attack hardest
 
-1. Step 1 of Theorem 1: the measures $\mathcal T_N\rho$ increase (Lemma 2.2: the pieces of $K_\lambda$ after a letter $\mathsf A$ or
+1. Theorem 1: the uniform lower bound $\nu^\lambda(B(z,r))\ge r^s/(4\cdot2^s\lambda^{d_b})$ at every point of $K_\lambda$ (Lemma 1.1), and (D2)
+   (proved in §1 for Borel sets); the use of $P^s(G)=\pi(G)$ for Borel $G\subset K_\lambda$.
+2. Proposition 3.1: the measures $\mathcal T_N\rho$ increase (Lemma 2.2: the pieces of $K_\lambda$ after a letter $\mathsf A$ or
    $\mathsf B$ are the compositions $\phi_{ui,v}$, $\phi_{u,vi}$), and their weak limit is $F_\infty\nu^\lambda$ (the test-function estimate uses
-   only total masses and diameters, not closeness of $\rho_{\lambda_N}$ and $\nu^{\lambda_N}$).
-2. Lemma 1.1 for all $\lambda>0$ (the bound $4^{1+s}\lambda^{d_b}$ is what keeps $F(\lambda_N)$ bounded although $\lambda_N$ may tend to $0$ or
-   $\infty$).
-3. Step 2 of Theorem 1: (D2) (proved in §1 for Borel sets) and the use of $P^s(G)=\pi(G)$ for $G\subset K_\lambda$ Borel.
+   only total masses and diameters, not closeness of $\rho_{\lambda_N}$ and $\nu^{\lambda_N}$); Lemma 1.1 for all $\lambda>0$ keeps $F(\lambda_N)$
+   bounded although $\lambda_N$ may tend to $0$ or $\infty$.
+3. Theorem 3, Step 4: equality in (3.1) when the forward orbit of $\lambda$ stays in the set $\{F=F^*\}$.
 4. Theorem 3, Step 2: the density-point argument uses only one-sided invariance ($A+t\subset A$ for $t$ in the dense semigroup $S$).
 5. Lemma 5.1: the count of admissible $k$ in $J$, and the smallness of case (α) as $r\to0$ for fixed $J$; and the upper
    semicontinuity of $G_r$ in $b$.
@@ -363,17 +379,20 @@ $\nu^\lambda$ is almost everywhere equal to $\lambda^{-d_b}/F^*$.
 which the correlation ratio of (6) is unbounded and nevertheless $\mathcal P^{d_a+d_b}(C_a+C_b)>0$; so a pair with zero packing
 measure, if one exists, is exceptional in both senses.
 \end{itemize}
-\emph{Proof in brief.} For (8), subadditivity and scaling of packing measure give
-$\mathcal P^s|_{C_a+\lambda C_b}\le2^{-n-m}\sum(\text{affine copies of }\lambda_N^{-d_b}\mathcal P^s|_{C_a+\lambda_NC_b})$ for all levels, with
-increasing total masses bounded by $4^{1+s}$; the right-hand sides converge to a multiple of $\nu^\lambda$, so the packing
-measure is absolutely continuous with respect to $\nu^\lambda$, and the density theorem identifies the density. (9) follows because
-$\lambda\mapsto\lambda^{-d_b}\mathcal P^s(C_a+\lambda C_b)$ is nondecreasing along the dense semigroup generated by $1/a$ and $b$, hence
-almost everywhere constant, and positive by the projection theorem of Peres, Simon and Solomyak. (10) uses that the integrated
+\emph{Proof in brief.} For (8): every ball centred in $C_a+\lambda C_b$ of radius $r\le\min(1,2\lambda)$ has $\nu^\lambda$-measure at least
+$r^s/(4\cdot2^s\lambda^{d_b})$ (the argument of (3)), so the density theorem for packing measures gives
+$\mathcal P^s|_{C_a+\lambda C_b}\le4^{1+s}\lambda^{d_b}\nu^\lambda$, and both halves of the density theorem identify the density. For (9):
+subadditivity and scaling of packing measure give, for all levels, $\mathcal P^s|_{C_a+\lambda C_b}\le\lambda^{d_b}2^{-n-m}\sum(\text{affine copies
+of }\lambda_N^{-d_b}\mathcal P^s|_{C_a+\lambda_NC_b})$ with $\lambda_N=\lambda b^m/a^n$, with nondecreasing total masses, and the right-hand
+sides converge to a multiple of $\nu^\lambda$. The function $\lambda\mapsto\lambda^{-d_b}\mathcal P^s(C_a+\lambda C_b)$ is nondecreasing along the
+dense semigroup generated by $1/a$ and $b$, hence almost everywhere constant, and positive by the projection theorem of Peres,
+Simon and Solomyak; at almost every $\lambda$ the comparison is therefore an equality. (10) uses that the integrated
 correlation bound of (1) holds on every small interval of $b$ once $r$ is small, together with upper semicontinuity in $b$ and
 Baire's theorem.
 
-\emph{Credit.} (8) is the analogue for sums of a theorem of Peres, Simon and Solomyak for self-similar sets \cite{PSS}, used by
-Orponen \cite{Orp}; (9) and (10) are new as far as we can tell, and short consequences of (8) and of the method of (1).
+\emph{Credit.} (8) is a direct consequence of the density theorem for packing measures \cite{TT}; for self-similar sets the
+corresponding step, used by Orponen \cite{Orp}, is due to Peres, Simon and Solomyak \cite{PSS}. (9) and (10) are new as far as
+we can tell, and short consequences of a monotone comparison in the spirit of \cite{PSS} and of the method of (1).
 
 \noindent\emph{Still open:} positivity for any explicitly given irrational pair with $s<1$, and whether an irrational pair with
 $\mathcal P^{d_a+d_b}(C_a+C_b)=0$ exists; by (8) the latter means infinite overlap multiplicity at almost every point at every scale.

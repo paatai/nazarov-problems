@@ -8,11 +8,13 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
+\newcommand{\T}{\mathbb{T}}
 \renewcommand{\P}{\mathbb{P}}
 
 \title{N153. The Erd\H{o}s--Herzog--Piranian lemniscate conjecture}
@@ -24,8 +26,8 @@
 
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} A.~Fryntov, F.~Nazarov, \emph{New estimates for the length of the Erd\H{o}s--Herzog--Piranian lemniscate}, in: \emph{Linear and Complex Analysis} (dedicated to V.~P.~Havin), Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{226}, Amer.\ Math.\ Soc., Providence, RI, 2009, 49--60; arXiv:0808.0717, DOI 10.1090/trans2/226/05 \cite{FN}. Location: Abstract and \S1 ``Introduction'', pp.~1--2 of arXiv v1. The conjecture is Problem~12 of Erd\H{o}s--Herzog--Piranian (1958) \cite{EHP}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): the conjecture is true in every degree, with equality exactly for $p(z)=(z-z_0)^n-e^{i\theta}$; Zhang \cite[Theorem~1.3]{Zh}, version~1 of 9~November 2026, unrefereed, automated assistance disclosed by the author. Degree~$3$ rests on a second unrefereed preprint \cite{Dah} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature (preprint; proof checked independently twice by this project).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,30 +56,73 @@ For every $n\ge1$ and every monic polynomial $p$ of degree $n$,
 \]
 where $|\cdot|$ denotes length and $B$ is Euler's beta function.
 \end{conjecture*}
+\noindent The conjecture is true; see Section~\ref{sec:prev}.
 
 \section{Previous results}\label{sec:prev}
-\begin{itemize}
-\item \emph{Upper bounds before 2008} (as listed in \cite{FN}): $4\pi n$ (Dolzhenko, 1960/1963), $74n^2$ (Pommerenke, 1961), $8e\pi n$ (Borwein, 1995), $9.173n$ together with the case $n=2$ and the fact that all critical points of an extremal polynomial lie on the lemniscate (Eremenko--Hayman \cite{EH}, 1999), and $2\pi n$ (Danchenko \cite{Da}, 2007).
+\subsection*{Before the solution}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Upper bounds before 2008} (as listed in \cite{FN}): $4\pi n$ (Dolzhenko, 1960/1963), $74n^2$ (Pommerenke, 1961), $8e\pi n$ (Borwein, 1995), $9.173n$ (Eremenko--Hayman \cite[Theorem~1]{EH}, 1999), and $2\pi n$ (Danchenko \cite{Da}, 2007).
+\item \emph{A special extremal polynomial} (Eremenko--Hayman \cite[Lemma~5]{EH}): in every degree, among the monic polynomials whose curve $L_p$ has the maximal length there is one with all its critical points on $L_p$.
 \item \emph{Fryntov--Nazarov} \cite{FN}: $|L_p|$ has a local maximum at $p=p_0$; the simple bound $|L|\le2\pi(2n-1)$, improved to $|L|\le2\pi(n-1+\sqrt n)$; and $|L|\le2n+O(n^{7/8})$.
-\item \emph{Tao} \cite{Tao} (arXiv 2025; J.\ Anal.\ Math., to appear): in all degrees $|L_p|\le2n+O(\sqrt n)$, $|L_p|\le2n+O(1)$ and $|L_p|\le2n+4\log2+o(1)$ (the last is sharp); and (Theorem~1.1(iv)) for all sufficiently large $n$, $|L_p|\le|L_{p_0}|$, with equality iff $p=(z-z_0)^n-e^{i\theta}$. Tao notes that all implied constants are effectively computable, so the conjecture is reduced to an explicitly bounded number of degrees, but the bound is not computed.
-\item \emph{Small degrees.} $n=1$ is trivial and $n=2$ is due to Eremenko--Hayman \cite{EH}; $n=3$ is treated in a 2026 preprint of Dahlke \cite{Dah}.
-\item \emph{Claimed full solution.} Teng Zhang \cite{Zh} (arXiv, 9 November 2026, 63 pp., unrefereed) claims the conjecture in every degree, with equality iff $p=(z-z_0)^n-e^{i\theta}$. The method uses M\"obius variations of the critical values and estimates for inverse branches of $p$; uniform estimates for $n\ge256$, rigorous interval arithmetic for $4\le n\le255$, and Dahlke's preprint for $n=3$.
-\item \emph{Why UNCLEAR.} Rigorously (refereed or accepted) the conjecture is known for $n\le2$ and for all $n\ge n_0$ with $n_0$ effective but not computed. The all-degree proof is a recent unrefereed claim that relies on computer-assisted verification in the middle range of degrees and on an unrefereed $n=3$ preprint.
-\item \emph{Most recent confirmation of openness.} The Erd\H{o}s problems website, problem~114 \cite{EP114} (fetched 2026-12-06), still credits only Tao's large-$n$ theorem and lists one unreviewed proof claim; an unreviewed independent audit reports a computer formalization of Zhang's argument, and no expert assessment has been recorded.
+\item \emph{Small degrees and special polynomials.} $n=1$ is trivial. The conjecture was proved for $n=2$ by Wang \cite{Wa} (1998) and by Eremenko--Hayman \cite{EH} (1999), for the polynomials $z^n+c$ of every degree by Wang--Peng \cite{WP} (2006), and for $n=3$ by Dahlke \cite{Dah} (preprint of May 2026).
+\item \emph{Tao} \cite{Tao} (arXiv 2025; J.\ Anal.\ Math., to appear): in all degrees $|L_p|\le2n+O(\sqrt n)$, $|L_p|\le2n+O(1)$ and $|L_p|\le2n+4\log2+o(1)$ (the last is sharp; this also settles the question of \cite{FN} about the order of the error term, N154); and (Theorem~1.1(iv)) for all sufficiently large $n$, $|L_p|\le|L_{p_0}|$, with equality iff $p=(z-z_0)^n-e^{i\theta}$. All implied constants are effectively computable, but an explicit bound for $n$ is not given.
+\end{itemize}
+So in refereed or accepted papers the conjecture is known for $n\le2$ and for all sufficiently large~$n$.
+
+\subsection*{The solution}
+\begin{theorem*}[Zhang {\cite[Theorem~1.3]{Zh}}, version~1 of 9~November 2026]
+Let $p$ be a monic polynomial of degree $n\ge1$, and let $p_0(z)=z^n-1$. Then $|L_p|\le|L_{p_0}|$. Equality holds if and only if $p(z)=(z-z_0)^n-e^{i\theta}$ for some $z_0\in\C$ and $\theta\in\R$.
+\end{theorem*}
+\noindent This is the conjecture in all degrees, together with all cases of equality. Nothing of the question stays open.
+
+\smallskip
+\noindent\emph{Outline of the proof} (in our words). Let $n\ge2$, let $\T$ be the unit circle, and call the values of $p$ at the zeros of $p'$ its critical values.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item[(1)] \emph{Reduction.} If $p$ has only one critical value $v$, then $p(z)=(z-z_0)^n+v$. By \cite[Lemmas~4 and~5]{EH} there is a polynomial $p$ of degree $n$ for which $|L_p|$ is maximal and all critical values lie on $\T$. So it is enough to show that such a $p$ cannot have two different critical values. For $n=2$ nothing remains to be shown.
+\item[(2)] \emph{From the circle to lines.} Let $M_\beta(w)=w/(1-\beta w)$, $|\beta|<1$. The motion $v\mapsto M_\beta(v)$ of the critical values can be lifted: there are monic polynomials $F_\beta$ of degree $n$ and conformal maps $\Phi_\beta$ near $L_p$ with $F_\beta\circ\Phi_\beta=M_\beta\circ p$. So $F_\beta^{-1}(M_\beta(\T))=\Phi_\beta(L_p)$, and the length of this set is $\int_{L_p}|\Phi_\beta'|\,|dz|$. Its mean over $|\beta|=r$ is a power series in $r^2$ with nonnegative coefficients. As $r\to1$, the circles $M_\beta(\T)$ tend to lines, and one obtains
+\[
+|L_p|+\sum_{k\ge1}\mathcal E_k+\bigl\langle\Delta(F_\xi,\Lambda_\xi)\bigr\rangle_{\xi\in\T}\ \le\ 2\pi-\frac{2\pi\,\Gamma(-1/n)}{\Gamma(\frac{n-1}{2n})^2}\ <\ |L_{p_0}|+2\pi-8\log2 .
+\]
+Here $2\pi-8\log2=0.738\ldots$, $\langle\cdot\rangle$ is the mean over $\T$, and the numbers $\mathcal E_k\ge0$ come from the power series. For all but finitely many $\xi\in\T$, $F_\xi=\lim_{r\to1}F_{r\xi}$ is a monic polynomial with all critical values on the line $\Lambda_\xi=\{\operatorname{Re}(\xi w)=-\frac12\}$. For a line $\Lambda=w_0+e^{i\psi}\R$ the \emph{deficit} is
+\[
+\Delta(F,\Lambda)=\lim_{R\to\infty}\Bigl(2nR-\bigl|F^{-1}\bigl(w_0+e^{i\psi}[-R^n,R^n]\bigr)\bigr|\Bigr)\ \ge\ 0;
+\]
+it is $0$ for $F=z^n$, $\Lambda=\R$. The passage to the limit uses that $p_0$ is a local maximum \cite{FN}.
+\item[(3)] \emph{Lower bounds for the deficit} (the main part of \cite{Zh}). By Crofton's formula
+\[
+\Delta(F,\R)=\frac12\int_0^\pi\!\!\int_{\R}\bigl(n-N(\theta,h)\bigr)\,dh\,d\theta,
+\]
+where $N(\theta,h)$ is the number of different real zeros of the real polynomial $x\mapsto\operatorname{Im}F(e^{i\theta}(x+ih))$. So one has to find many $(\theta,h)$ for which this polynomial has nonreal zeros. Fryntov and Nazarov \cite[Section~5]{FN} did this with derivatives: if all zeros of a real polynomial are real, then so are those of its derivatives. The preprint makes this quantitative: if $n\ge4$ and all critical values of $F$ lie on $\Lambda$ and have diameter $d>0$, then $\Delta(F,\Lambda)>c_n(d/2)^{1/n}$ with explicit constants $c_n\ge0.73$; for example $c_n=\frac45$ for $n\ge28$. For $n\ge256$ this is proved by hand: the zeros of the derivative of $F$ of order about $2\sqrt n$ are controlled by the deficit, and if the deficit were too small, interpolation on parallel lines would put all critical values into a disc of radius less than $d/2$. For $4\le n\le255$ the estimates are adapted to the degree. They end in finitely many strict inequalities on closed boxes, with explicit error terms, which are verified by computer.
+\item[(4)] \emph{Back to the circle.} Let $p$ be as in (1), with at least two critical values. If they are not close together, (2) and (3) give $|L_p|<|L_{p_0}|$, at intermediate distances with the help of lower bounds for the numbers $\mathcal E_k$. If they are close together, they lie on a short arc of $\T$ whose end points are critical values. This arc is almost a segment, and a direct comparison gives
+\[
+|L_{p_0}|-|L_p|\ \ge\ (2\tau)^{1/n}\bigl(\Delta(F,\R)-\varepsilon_n(\tau)\bigr),
+\]
+where $4\arctan\tau$ is the length of the arc, $F$ is a monic polynomial of degree $n$ whose critical values lie in $[-1,1]$ and include $\pm1$, and the explicit error $\varepsilon_n(\tau)$ is less than $c_n$ for small~$\tau$. In both cases $p$ is not maximal. For $4\le n\le27$ this step also uses verified computations.
+\item[(5)] \emph{All maximizers.} Suppose that a polynomial of maximal length has a critical value that is not on $\T$. This value can be moved, while the critical values on $\T$ stay fixed, in such a way that the length has a positive Laplacian as a function of a complex parameter. This is impossible at a maximum. So all critical values of every maximizer lie on $\T$. By (1)--(4) there is only one, and this gives the cases of equality.
+\item[(6)] \emph{Degree~$3$} is taken from Dahlke \cite[Theorem~1.1]{Dah}. By (1) it is enough to consider $p(z)=z^3-3c^2z-\cos\varphi$ with $2c^3=i\sin\varphi$, $0\le\varphi\le\frac\pi2$. If $\varphi>0$ and $z=c(u+u^{-1})$, then $p(z)=-\cos\varphi+\frac i2(u^3+u^{-3})\sin\varphi$, and $|p(z)|=1$ means that $\frac{u^3-1}{u^3+1}$ lies on one of two perpendicular lines through~$0$. This gives an explicit integral for the length, and an elementary estimate shows that the length is maximal only for $\varphi=0$, that is, for $p=p_0$.
 \end{itemize}
 
+\smallskip
+\noindent\emph{What was checked, and why this counts as solved.} The manuscript \cite{Zh} is an unrefereed preprint (9~November 2026, 63~pages; version~1 is the only version; automated assistance disclosed by the author). In degree~$3$ it rests on a second unrefereed preprint, \cite{Dah} (21~May 2026, 9~pages). Both contain complete human-readable proofs. Two readers of this project read the complete proof of the theorem, including the case $n=3$, line by line and independently of each other, and derived the statements again. They found no gap, and nothing had to be repaired (\texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N153.md} and \texttt{deep\_check\_N153\_B.md}, 21 and 22~December 2026). Both readers also redid the finite computations, for all degrees $4\le n\le255$, with their own programs, written from the text of the preprint (interval arithmetic, or floating-point arithmetic with bounds for the rounding errors); every inequality was confirmed. A machine-checked formal proof of the theorem is public \cite{ZhF}. It was not used for these checks, and the status does not rest on it.
+
+No objection or erratum was found (22~December 2026), but we know of no specialist who has publicly reported a check of the proof. Eremenko's list of open problems \cite{Er} calls the problem completely solved by \cite{Zh}; the text of the page on the Erd\H{o}s problems site \cite{EP114} still ends with Tao's theorem. The status should be revisited if a critique appears. The curator of this collection is not an author of these manuscripts.
+
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{Zh}; the contribution of this project is the two independent checks of the complete proof and of the finite computations.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{FN} A.~Fryntov, F.~Nazarov, \emph{New estimates for the length of the Erd\H{o}s--Herzog--Piranian lemniscate}, in: Linear and Complex Analysis, Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{226} (2009), 49--60; arXiv:0808.0717.
 \bibitem{EHP} P.~Erd\H{o}s, F.~Herzog, G.~Piranian, \emph{Metric properties of polynomials}, J.\ Analyse Math.\ \textbf{6} (1958), 125--148.
-\bibitem{EH} A.~Eremenko, W.~Hayman, \emph{On the length of lemniscates}, Michigan Math.\ J.\ \textbf{46} (1999), no.~2, 409--415.
+\bibitem{EH} A.~Eremenko, W.~Hayman, \emph{On the length of lemniscates}, Michigan Math.\ J.\ \textbf{46} (1999), no.~2, 409--415, DOI 10.1307/mmj/1030132418; corrected version arXiv:0805.2295v2 (numbers of the statements as there).
 \bibitem{Da} V.~I.~Danchenko, \emph{The lengths of lemniscates. Variations of rational functions}, Mat.\ Sb.\ \textbf{198} (2007), no.~8, 51--58; Sb.\ Math.\ \textbf{198} (2007), 1111--1117.
 \bibitem{Tao} T.~Tao, \emph{The maximal length of the Erd\H{o}s--Herzog--Piranian lemniscate in high degree}, arXiv:2512.12455 (2025); J.\ Anal.\ Math., to appear.
-\bibitem{Dah} B.~E.~Dahlke, \emph{The cubic Erd\H{o}s--Herzog--Piranian lemniscate inequality}, preprint, Zenodo (2026), doi:10.5281/zenodo.20318611.
-\bibitem{Zh} T.~Zhang, \emph{A proof of the Erd\H{o}s--Herzog--Piranian lemniscate conjecture}, arXiv:2611.12830 (2026).
-\bibitem{EP114} T.~F.~Bloom, \emph{Erd\H{o}s problems}, problem~114, \url{https://www.erdosproblems.com/114} (accessed 2026-12-06).
+\bibitem{Wa} C.~Wang, \emph{The arc length of the lemniscate $|w^2+c|=1$}, Acta Math.\ Sci.\ Ser.~A (Chin.\ Ed.) \textbf{18} (1998), no.~3, 297--301 (in Chinese).
+\bibitem{WP} C.~Wang, L.~Peng, \emph{The arc length of the lemniscate $|w^n+c|=1$}, Rocky Mountain J.\ Math.\ \textbf{36} (2006), no.~1, 337--347, DOI 10.1216/rmjm/1181069502.
+\bibitem{Dah} B.~E.~Dahlke, \emph{The cubic Erd\H{o}s--Herzog--Piranian lemniscate inequality}, preprint, Zenodo, 21~May 2026, DOI 10.5281/zenodo.20318611 (unrefereed).
+\bibitem{Zh} T.~Zhang, \emph{A proof of the Erd\H{o}s--Herzog--Piranian lemniscate conjecture}, arXiv:2611.12830v1, 9~November 2026 (preprint, unrefereed).
+\bibitem{ZhF} T.~Zhang, programs for the finite estimates of \cite{Zh} and a machine-checked formal proof of the theorem, public code repository \texttt{zhangteng2000/ehp-lemniscate-verification-20261108}, commits \texttt{ca8c451b} (9~November 2026) and \texttt{f40d41fa} (24~November 2026).
+\bibitem{Er} A.~Eremenko, \emph{Unsolved problems in function theory}, web page, \url{https://www.math.purdue.edu/~eremenko/uns1.html} (accessed 22~December 2026).
+\bibitem{EP114} T.~F.~Bloom, \emph{Erd\H{o}s problems}, problem~114, \url{https://www.erdosproblems.com/114} (last edited 21~December 2026; accessed 22~December 2026).
 \end{thebibliography}
 \end{document}

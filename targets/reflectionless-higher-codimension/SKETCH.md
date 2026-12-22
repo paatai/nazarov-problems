@@ -23,6 +23,14 @@ T3. (ACF lemma, all n,d) If for some level c and some (n+1)-plane E the set {X i
 T4. (good pairs) S = singular set (non-flat at all small scales). At x in S, U takes values above U(x) at all scales (R5). With T2: S has no compact relatively open subset; if H^{n-1}(S)=0 (or the (n-1)-boundary mod 2 of Sigma has locally finite mass), then S is empty for every measure of the class, every blow-down is regular at its centre, and mu is flat.
 Open point: exclude "edges" (an (n-1)-dimensional boundary mod 2 of infinite mass inside S).
 
+## Structure of S for a hypothetical non-flat measure (good pairs; to be written out)
+S1. S_nu depends continuously on nu (upper semicontinuity by eps-regularity; lower semicontinuity because away from lim S_j there are at most C complete smooth sheets, so U takes finitely many values and R5 gives regularity).
+S2. (ascent inside S) there is eps>0: for x in S and every scale r there is y in S, |y-x| ~ r, U(y)-U(x) >= eps |y-x|. (Few complete sheets + R5.) So every x in S starts a curve in S, to infinity, along which U grows at rate >= eps.
+S3. min over the class of the best slope is attained; the extremal measures contain a line l in S with U linear on l (slope lambda_0 > 0) and U <= lambda_0 x.e on S.
+S4. If S is invariant along e and U(x+te)=U(x)+lambda t on S, then every level set S_c has H^{n-1}(S_c)=0 (coarea + mu(S)=0), so there are no edges, every level network is a cycle, only finitely many levels occur near a point: contradiction.
+S5. If descent inside S also holds at all points and scales, a flow without births exists; aim: reduce to S4. Descent can fail only near a singular point where U is minimal on Sigma (Case A).
+Remaining obstruction: Case A (0 in S and U >= U(0) on Sigma).
+
 ## Direction 1 (counterexample): symmetric configurations
 In R^4 with n = 2 the orbits of the torus T^2 (|z_1|=a, |z_2|=b) are 2-dimensional. A union of orbits p_i=(a_i,b_i), geometric in scale, is 2-AD-regular, and the density on each orbit is constant. Reflectionless = two scalar equations per orbit; unknowns: two radii and one density per orbit. So the count of parameters allows solutions. To be tested.
 

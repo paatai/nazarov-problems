@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A3 — N187: `constructor_A3.md` (weighted form up to a double logarithm)
 
-Audited file: `constructor_A3.md`, md5 `7a198a087fa26c591d9c6aeedb9b3358` (as in `MAIN_READY_3.txt`), with the results it uses from `constructor_A.md` and `constructor_A2.md` (both audited). I did not read `blind_statements_C.md` or a reconstruction of A3. I had read `blind_reconstruction_A.md` and `blind_reconstruction_B.md` before, when I recorded parts A and A2; remark R1 uses one theorem of the former. Work: 22 December 2026, 00:22–01:01 PT.
+Audited file: `constructor_A3.md`, md5 `7a198a087fa26c591d9c6aeedb9b3358` (as in `MAIN_READY_3.txt`), with the results it uses from `constructor_A.md` and `constructor_A2.md` (both audited). I did not read `blind_statements_C.md` or a reconstruction of A3. I had read `blind_reconstruction_A.md` and `blind_reconstruction_B.md` before, when I recorded parts A and A2; remark R1 uses one theorem of the former. Work: 22 December 2026, 00:22–01:11 PT.
 
 ## 0. Verdicts
 
@@ -53,7 +53,7 @@ None of them touches the statement or the proof.
 
 *Cross terms* (`weight_check.py`). $s(D)=\sup|\int_{3I}v\bar uw_N|$ over unit vectors of $L^2(I)$, ball arithmetic. For two clusters $1+1$, $3+3$, $6+2$, $8+8$ and for random sets $5+5$ the decay in $D$ is at least as fast as $e^{-\pi D/(6A)}$, and the prefactor grows geometrically with $n'+n''$, as in Lemma 2.2. Example ($8+8$, $N=64$, $A=6.24$): $s=2.6\cdot10^6$, $2.3\cdot10^5$, $1.3\cdot10^3$, $1.3\cdot10^{-2}$, $7\cdot10^{-12}$ for $D=22,44,89,178,356$. The large values for small $D$ show that a distance of order $A(n'+n'')$ is needed with this weight.
 
-*Angles* (constructor's §6). For $\mathcal P_{n-1}$ and $e^{8inx}\mathcal P_{n-1}$ I get in $L^2(3I)$ the cosines $0.203,0.350,0.629,0.912$ for $n=4,8,16,32$, and in $L^2(w_{2n})$ with $A=\log8n$: $5.9\cdot10^{-3},2.0\cdot10^{-3},2.1\cdot10^{-4},1.1\cdot10^{-5}$. This confirms the constructor's values.
+*Angles* (constructor's §6). For $\mathcal P_{n-1}$ and $e^{8inx}\mathcal P_{n-1}$ I get in $L^2(3I)$ the cosines $0.203,0.350,0.629,0.912,0.9989$ for $n=4,8,16,32,64$, and in $L^2(w_{2n})$ with $A=\log8n$: $5.9\cdot10^{-3},2.0\cdot10^{-3},2.1\cdot10^{-4},1.1\cdot10^{-5},7.5\cdot10^{-8}$. This confirms the constructor's values.
 
 *Bases* (`weighted_basis.py`). For 12 sets with $N=12$–$32$ (the sets of `code_audit_A2/hard_examples_sets.py`), smallest $\max_j\sup_I|u_j|$ found by descent for orthonormal bases of $H(\Xi)$:
 
@@ -98,7 +98,7 @@ What remains is the interaction of functions of one group that reach the end poi
 
 ## 6. Match with the sheet, and accepted wording
 
-Theorem 9 concerns the weighted form on the sheet ("our refinement; the source does not mention weights"). Accepted text, to be inserted before "What remains open" (exponent $\frac12$ if the reconstruction confirms it, otherwise $4$):
+Theorem 9 concerns the weighted form on the sheet ("our refinement; the source does not mention weights"). Accepted text, to be inserted before "What remains open" (exponent $\frac12$ if the reconstruction confirms it, otherwise $4$; test-compiled in a copy of the sheet, no overfull boxes):
 
 ```latex
 \smallskip\noindent\textbf{Theorem E (weighted form up to a double logarithm).} \emph{For every $N\ge1$ there is a weight $w_N$, depending only on $N$, with

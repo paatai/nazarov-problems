@@ -5841,7 +5841,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a computable pair. There is an algorithm that computes a real number a* between 0.4608 and 0.4832 outside the exceptional set E of Shmerkin''s theorem (Geom. Funct. Anal. 24 (2014)). So for every λ ≠ 0 the convolution of μ_{a*} with the λ-dilate of μ_b has a density in L², whenever b < 1/2, log b/log a* is irrational and d_{a*} + d_b > 1; this holds for b = 1/M with every integer M from 3 to 722, for example b = 1/3 and b = 1/4. The source asks about all pairs with d_a + d_b > 1 and log b/log a irrational, not for an explicit pair, so no single pair answers the question. Known before: absolute continuity for all pairs with a outside E (Shmerkin), without a specific number outside E. New as far as we can tell is only that a computable number is proved to lie outside E; the proof combines the counting argument of Erdős and Kahane with a principle of Schnorr on effective null sets. There is no formula for a*, and none of its non-trivial digits is known. Open: all pairs with a and b in E, which include all pairs of reciprocals of Pisot numbers such as (1/4, 1/3); and any pair in closed form'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: two computable examples. (A) There is an algorithm that computes a real number a* between 0.4608 and 0.4832 outside the exceptional set E of Shmerkin''s theorem (Geom. Funct. Anal. 24 (2014)). So for every λ ≠ 0 the convolution of μ_{a*} with the λ-dilate of μ_b has a density in L², whenever b < 1/2, log b/log a* is irrational and d_{a*} + d_b > 1; this holds for b = 1/M with every integer M from 3 to 722, for example b = 1/3 and b = 1/4. (B) For the pairs (a, b) = (1/3, 1/4), (1/3, 1/5), (1/3, 1/6), which have a and b in E, there is an algorithm that computes in every interval with positive rational end points a number λ* for which the convolution of μ_a with the λ*-dilate of μ_b has a density in L²; in particular C_a + λ*C_b has positive measure. This gives no information about λ = 1. The source asks about all pairs with d_a + d_b > 1 and log b/log a irrational, and about λ = 1, so neither example answers the question. Known before: absolute continuity for all pairs with a outside E (Shmerkin), without a specific number outside E; for every pair with d_a + d_b > 1, absolute continuity for all λ outside a set of Hausdorff dimension 0 (Shmerkin and Solomyak 2016), but singularity for a dense set of λ if 1/a and 1/b are Pisot numbers and log b/log a is irrational (Nazarov, Peres and Shmerkin). New as far as we can tell is only that a number outside E, and a good λ for the pairs in (B), can be computed; both proofs use a principle of Schnorr on effective null sets, the first one with the counting argument of Erdős and Kahane. There is no formula for a* or λ*, and none of their non-trivial digits is known. Open: all pairs with a and b in E, which include all pairs of reciprocals of Pisot numbers such as (1/4, 1/3); any pair in closed form; and for the pairs in (B) any λ in closed form'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); absolute continuity of the convolution for every pair with a or b outside a zero-dimensional, non-explicit exceptional set containing all Pisot reciprocals
@@ -5856,6 +5856,9 @@ problems:
   - label: K. Jiang, L. Xi, arXiv:2612.30267 (2026 preprint); L² densities at every real algebraic irrational λ when both factors have the same integer base (two different bases remain open)
     url: https://arxiv.org/abs/2612.30267
     locator: Theorem 1.2
+  - label: P. Shmerkin, B. Solomyak, Trans. Amer. Math. Soc. 368 (2016), 5125–5151; for every pair with d_a + d_b > 1 absolute continuity of the convolution of μ_a with the λ-dilate of μ_b for all λ outside a set of Hausdorff dimension 0 (no information about λ = 1)
+    url: https://doi.org/10.1090/tran6696
+    locator: Theorem D (arXiv:1406.0204)
   target: cantor-convolution-explicit-pair
   progress: partial
   result: partial
@@ -5869,8 +5872,7 @@ problems:
   - Erdős–Kahane argument
   - computable numbers
   - Pisot numbers
-  recorded: '2026-12-22 00:15 PT'
-  recorded_commit: 'ef60b151'
+  recorded: '2026-12-22 01:11 PT'
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
@@ -5882,7 +5884,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If 1/a and 1/b are Pisot numbers, log b/log a is irrational and Λ(1/a) + Λ(1/b) < 1, then C_a + λC_b has measure zero for a dense G_δ set of λ; this gives infinitely many pairs that are not both integers, also pairs without an integer, with d_a + d_b > 1, for example (3, α) with α the root > 1 of x^D − 5x^(D−1) ± 1, and ((3 + √13)/2, 2 + √5) (new as far as we can tell; for integers known from unrefereed preprints). If (1/a − 2)(1/b − 2) ≤ 1, then C_a + λC_b contains an interval for every λ ≠ 0 (Newhouse, Astels), for example for 1 + √2 and (3 + √5)/2, so the answer to (b) is negative for such pairs. For part (a) only an explicit example, of a kind known from a theorem of Pourbarat (2015): for a = 0.2826 and b = 0.3755 the ratio log b/log a is irrational, d_a + d_b > 1 and Newhouse''s thickness condition fails, but C_a + C_b contains [0.0002, 1.9998], and C_a + λC_b contains an interval for every λ ≠ 0 (computer-assisted, exact arithmetic). Open: part (a) for pairs with a and b in Shmerkin''s exceptional set for which the thickness condition fails, for example (1/4, 1/3); part (b) for the Pisot pairs covered by neither criterion, for example (1 + √2, q) with q = 5, 6, 7'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If 1/a and 1/b are Pisot numbers, log b/log a is irrational and Λ(1/a) + Λ(1/b) < 1, then C_a + λC_b has measure zero for a dense G_δ set of λ; this gives infinitely many pairs that are not both integers, also pairs without an integer, with d_a + d_b > 1, for example (3, α) with α the root > 1 of x^D − 5x^(D−1) ± 1, and ((3 + √13)/2, 2 + √5) (new as far as we can tell; for integers known from unrefereed preprints). If (1/a − 2)(1/b − 2) ≤ 1, then C_a + λC_b contains an interval for every λ ≠ 0 (Newhouse, Astels), for example for 1 + √2 and (3 + √5)/2, so the answer to (b) is negative for such pairs. For part (a) only an explicit example, of a kind known from a theorem of Pourbarat (2015): for a = 0.2826 and b = 0.3755 the ratio log b/log a is irrational, d_a + d_b > 1 and Newhouse''s thickness condition fails, but C_a + C_b contains [0.0002, 1.9998], and C_a + λC_b contains an interval for every λ ≠ 0 (computer-assisted, exact arithmetic). For (a, b) = (1/3, 1/4), (1/3, 1/5), (1/3, 1/6) an algorithm computes in every interval with positive rational end points a number λ* for which C_a + λ*C_b has positive measure (proof under N189); this gives no information about λ = 1, that is, about part (a). Open: part (a) for pairs with a and b in Shmerkin''s exceptional set for which the thickness condition fails, for example (1/4, 1/3); part (b) for the Pisot pairs covered by neither criterion, for example (1 + √2, q) with q = 5, 6, 7'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); positive measure of C_a + λC_b for every λ ≠ 0 when a or b lies outside a zero-dimensional, non-explicit exceptional set; part (b) untouched
@@ -5900,6 +5902,12 @@ problems:
   - label: 'Anonymous, unrefereed preprint (7 Dec 2026; automated assistance disclosed), after J. Branch (preprint, 1 Dec 2026); part (b) for multiplicatively independent integers 1/a, 1/b ≥ 3, in particular a = 1/4, b = 1/3: the sum has measure zero for a dense G_δ set of λ (short proof, checked here)'
     url: https://aixiv.online/pdf/2612.02339
     locator: Thms 1.1 and 3.2
+  - label: Web article "A moving target for Erdős problem 125" (23 Sept 2026, unrefereed); identity which shows for a = 1/3, b = 1/4 that C_a + λC_b has positive measure for all λ = (2/3)·4^m/3^k with k, m ≥ 0 or for none of them (it is open which)
+    url: https://mrly.net/raw/research/papers/erdos-125-upper-density.md
+    locator: Theorem 3.7(ii)
+  - label: 'D. Glasscock, J. Moreira, F. K. Richter, J. London Math. Soc. (2) 109 (2024), e12902; the open questions behind this identity: a question of Hochman on the measure of sums of invariant sets, and the positive upper density of sums of integer Cantor sets'
+    url: https://doi.org/10.1112/jlms.12902
+    locator: Section 5.1, Question 5.1
   target: cantor-sums-pisot
   progress: partial
   result: partial
@@ -5916,8 +5924,7 @@ problems:
   - recurrent compact sets
   - stable intersection
   - Palis conjecture
-  recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '2348306b'
+  recorded: '2026-12-22 01:11 PT'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case

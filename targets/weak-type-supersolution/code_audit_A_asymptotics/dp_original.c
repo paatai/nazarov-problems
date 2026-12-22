@@ -14,7 +14,8 @@ Every value is attained by a strategy, so v is a lower bound of the exact functi
 By homogeneity the level can be varied instead of K: if v(0,p,S) > 0 exactly for p < p*, then K is the critical constant for the level p* h = 1,
 so C(Q)/Q >= k = c p*, with the lattice width h = 1/p*.
 
-usage: ./dp_original Q S P c jumps [maxit]      Q = 0 means Q = infinity: w_s = s Q/S, the lattice width h plays the role of 1/Q
+usage: ./dp_original Q S P c J [maxit]          Q = 0 means Q = infinity: w_s = s Q/S, the lattice width h plays the role of 1/Q
+       J = largest overshoot s+D-S allowed in the second move: J = S (or more) is the dyadic problem, J = 1 allows only small steps over w = Qm
 output: p* (mean of the values for even and odd p), k, and the number of iterations
 */
 #include <stdio.h>
@@ -48,7 +49,7 @@ int main(int argc, char **argv)
         for (int s = (Q > 0 ? 0 : 1); s <= S; s++) for (int x = P - 1; x >= 0; x--) {
             for (int p = x + 1; p <= P; p++) { best[p] = vf[IDX(s, x, p)]; arg[p] = 0; }
             for (int D = 0; D <= s; D++) {
-                if (s + D > S && !jumps) break;
+                if (s + D > S + jumps) break;
                 float fac = s + D > S ? (float)sig[s + D] : 1.0f; int sp = s + D > S ? S : s + D;
                 for (int X = -(x + EX); X <= x + EX; X++) {
                     if (D == 0 && X <= 0) continue;
@@ -96,7 +97,7 @@ int main(int argc, char **argv)
         if (gain < 2e-6 && fabs(ps - lastp) < 1e-3) { lastp = ps; break; }
         lastp = ps;
     }
-    printf("Q %g S %d P %d c %.6f jumps %d : p* = %.3f  k = %.5f  (log p* = %.4f, %d iterations%s)\n", Q, S, P, c, jumps, lastp, c * lastp, log(lastp), it,
+    printf("Q %g S %d P %d c %.6f J %d : p* = %.3f  k = %.5f  (log p* = %.4f, %d iterations%s)\n", Q, S, P, c, jumps, lastp, c * lastp, log(lastp), it,
            lastp > 0.85 * P ? ", P TOO SMALL" : "");
     if (getenv("ALPHA")) for (int i = 0; i <= 10; i++) { double y = i / 10.0, p = lastp * (1 - y); int q = (int)p; double t = p - q;
         printf("   alpha(%.1f) = %.4f\n", y, q < 0 ? 1.0 : (1 - t) * v[IDX(S, 0, q)] + t * v[IDX(S, 0, q + 1)]); }

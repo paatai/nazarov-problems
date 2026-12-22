@@ -1,4 +1,4 @@
-"""Blind reconstruction A, tests of Theorem 1.
+r"""Blind reconstruction A, tests of Theorem 1.
 
 Notation: F = R^n \ U, d = dist(., F), u = d^(2-n)/(n-2) (n>=3), -log d (n=2), -d (n=1), nu = Laplacian of u >= 0 on U.
 Claim: nu({a : |a-y| < d(a)}) = |S^(n-1)| for almost every y in U.

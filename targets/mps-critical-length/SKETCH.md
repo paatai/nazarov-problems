@@ -12,8 +12,49 @@ Notation as in `paper/mps-inequality/main.tex`: I = [-1/2, 1/2], e_x(t) = e(xt),
 ## Time log (Pacific time)
 - 22:24 start; read WAVE2.md, brief, roles, sheets N138/N132/N133, sweep blocks, AUDIT.md and constructor files A–D of
   mps-inequality, the paper's questions section.
-- 23:38 first round of ideas written below.
+- 23:38–01:10 ideas 1–6 below; one numerical check (code_A/parity_dual.py).
 
-## Ideas of the first hour
+## Ideas tried on N138 and how they fail or survive
 
-(the entries are filled in below as they are tested)
+**Idea 1 (negative; far fields of many coarse blocks).** For the global MPS dual with cutoffs at z = -1 of scale δ_j = ε² 2^{-j},
+the pieces of coarser dyadic blocks lying in the other coset leak onto a block k with relative size about (log 2/π) per block
+and per intermediate scale; with 'parity' phases (u_λ = φ e(λ/2), φ = 1 on integer blocks, i on half-integer blocks) all of them
+have the same sign on one parity class, and the total is about (2/π) log(1/ε) + O(1): no choice of ε makes it small. So that dual
+fails for these phases. Is this a real obstruction? Test: the exact dual constant ν(Λ, u) for the dyadic jump-½ chains, block
+phases 'parity', 'parity2', 'flip4' (code_A/parity_dual.py, Lawson brackets):
+| m (N) | parity | parity2 | flip4 |
+|---|---|---|---|
+| 4 (26) | 1.491–1.497 | 1.483–1.488 | 1.520–1.525 |
+| 5 (57) | 1.487–1.493 | 1.551–1.556 | 1.551–1.556 |
+| 6 (120) | 1.512–1.519 | 1.553–1.557 | 1.564–1.569 |
+| 7 (247) | 1.508–1.513 | 1.580–1.585 | 1.574–1.581 |
+All bounded and below the 'worst' phases of constructor D (1.83–1.84). So the far-field accumulation is an artefact of the MPS +
+cutoff form, not of the problem. **Fails as a counterexample.**
+
+**Idea 2 (negative; random / multi-scale perturbations of the integers with separation exactly 1).** Every known mechanism
+(dilation, junctions, log-twists, interleaving, Sturmian, and Idea 1) gives exact dual constants comparable with the integer case.
+Below Δ = 1 the inequality fails because Λ = ΔZ lets f put its mass in the periodic gap outside I; at Δ = 1 that gap closes. I
+found no way to open it with a multi-scale perturbation of separation exactly 1. **No candidate.**
+
+**Idea 3 (positive; windows of length tending to the critical length, frequency by frequency).** The cutoffs v_{δ_j} = (1+z)/(1+z+δ_j)
+of the paper are such windows. The remaining obstruction at a jump ½ is not a window effect: the pairing ∫_I e_x for x ∈ ½+Z is a
+boundary term at t = ±½ at the long time scale 1/|x|, so near a junction the cross pairings are a Hilbert transform with a
+logarithm (relative size (1/π) log(r/d) at rank distance d), and a window that is ≈ 1 at the scales needed for the own pairings
+cannot remove it. (A cosine window kills all half-integer pairings but also kills the alternating targets on a run, since it
+vanishes at t = ±½; margin exactly 0.) **Fails alone; needs the 'copy' mechanism of constructor D, which collides in chains.**
+
+**Idea 4 (positive; A₁ weights).** On I, e_θ = (1+z)^θ (1+z̄)^{-θ}, so for Λ ⊂ Z ∪ (Z+½), |P + e_{1/2}Q| = |1+z|^{-1/2}
+|(1+z̄)^{1/2}P + (1+z)^{1/2}Q|, and the coefficients of (1+z)^{±1/2} are summable. The weight |1+z|^{-1/2} is in A₁ for every
+jump θ < 1 (L² would need |1+z|^{-1} ∈ A₂, which fails exactly at θ = ½: Ingham/Kadec). This explains why L¹ can be subcritical
+where L² is critical, but the weighted dual is the original one in other words, and I did not find a weighted Hardy-type proof.
+**Survives as a heuristic, no proof.**
+
+**Idea 5 (positive; Stein interpolation in the twist).** Λ_s = A ∪ (B + s), 0 ≤ s ≤ 1, is an integer set at s = 0 and s = 1
+(if A ∩ B = A ∩ (B+1) = ∅), and the target case is interior. But the L¹ norm is log-subharmonic in s, so boundary information
+gives upper, not lower, bounds inside; one would need an analytic family of bounded interpolation operators, and the MPS dual is
+not analytic in s because of the moduli |f_l| in its damping factor. **Fails.**
+
+**Idea 6 (positive; collective absorption).** Theorem A/D absorb the leakage of each run's dual by Ingham at a cost O(1) per
+junction. Near a junction the leakage is relatively unbounded (log), so it cannot be absorbed by the MPS weight itself, and
+Ingham absorption of the part within distance r/M of the junction costs (1+log M)/M per junction, while the rest needs
+log M ≤ π(1-ρ₀). So every absorption scheme is linear in the number of junctions. **Fails for unboundedly many junctions.**

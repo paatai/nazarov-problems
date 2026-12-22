@@ -12,3 +12,4 @@ clusters n+n, D=8n, n= 8: cos(angle) in L2(3I) 0.3496, in L2(w_2n), A=log 8n: 2.
 clusters n+n, D=8n, n=16: cos(angle) in L2(3I) 0.6294, in L2(w_2n), A=log 8n: 2.1e-04
 clusters n+n, D=8n, n=32: cos(angle) in L2(3I) 0.9118, in L2(w_2n), A=log 8n: 1.1e-05
 time 126 s
+clusters n+n, D=8n, n=64: cos(angle) in L2(3I) 0.99893, in L2(w_2n), A=log 8n: 7.5e-08  (466 s)
