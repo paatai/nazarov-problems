@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Note of 22 December 2026, 15:11 PT (version 1.1):** the case in which one of the two bodies is a ball is answered in `paper/constant-section-perimeters-r3` (Theorem 1; computer-assisted). The sentences of this paper that called it open are replaced: abstract, Section 1.4, last sentence of Section 11.3; one new entry [P3] in the bibliography. Old and new text at the end of this file. No theorem, proof or number changed, still 22 pages. The text before this note had `main.tex` md5 `46c0d7c8d6fda1a68afaa78f1942a8ba`, `main.pdf` md5 `88b090a452d8f8735d4a66ee8fdce697`; it is version 1 (`main.tex` md5 `f5decf588d876648fbaec4827eb679f0`) with one change of 15:08 PT that is not part of this note: in Section 1.3, "Comparison", the credit to [Eri26] and its entry in the bibliography.
+
 Version 1, 22 December 2026, 07:18 PT (draft 1: 05:20 to 06:53 PT). The target is VERIFIED (`targets/central-section-perimeters-2/AUDIT.md`).
 
 Title: *Origin-symmetric convex bodies are not determined by the perimeters of their central sections* (amsart, 22 pages).
@@ -11,8 +13,8 @@ Target: `targets/central-section-perimeters-2`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | `f5decf588d876648fbaec4827eb679f0` |
-| `main.pdf` | `c0ec3eab0fd36400e5083653e20e2bfb` |
+| `main.tex` | `e8127e4ab5c623460f1a755f6c4ac0bc` |
+| `main.pdf` | `374ed940f0bd38f8d66d286ff23ace3c` |
 | `AUDIT_paper_1.md` | `50879eb700fb4e23b0215ac658afbbc3` |
 | `AUDIT_paper_2.md` (with an addendum) | `aac5ab5b95ad474ab1a008f020a57df2` |
 | `code/check_formulas.out` | `29ea395be98ba18a45d912bdbf81b690` |
@@ -68,3 +70,63 @@ Checked on 22 December 2026: Crossref data of the cited articles and books; the 
 `paper/central-section-perimeters` has a dated note (version 1.1; exact changes in its `REVISIONS.md`). It cites Theorem 1, Theorem 2 and Lemma 2.3 of this paper. If a check fails, restore its version 1, revision 1.
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no warnings, no undefined references, no overfull or underfull boxes. Acknowledgments: the prescribed sentence, once. No git command that writes was run.
+
+## Version 1.1 (22 December 2026, 15:11 PT): old and new text
+
+1. Abstract
+   - Old:
+```
+The case in which one of the two bodies is a ball remains open.
+```
+   - New:
+```
+In contrast, a ball is determined, among all origin-symmetric convex bodies, by the perimeters of its central sections; this is proved in a companion paper.
+```
+2. Section 1.4
+   - Old:
+```
+It remains open, and Theorem~\ref{t:main} gives no direct information about it. The answer is positive if $K$ is a body of revolution
+```
+   - New:
+```
+When this paper was written, it was open. In the meantime it has been answered positively, with a computer-assisted proof \cite[Theorem~1]{P3} (note added on 22 December 2026). Theorem~\ref{t:main} gives no direct information about it. A positive answer was known before if $K$ is a body of revolution
+```
+3. Section 1.4
+   - Old:
+```
+is that a positive answer cannot be obtained as a special case
+```
+   - New:
+```
+is that the positive answer cannot be obtained as a special case
+```
+4. Section 1.4, last sentence
+   - Old:
+```
+describes a numerical experiment that points to a positive answer.
+```
+   - New:
+```
+describes a numerical experiment that pointed to this answer.
+```
+5. Section 11.3, last sentence
+   - Old:
+```
+So this points to a positive answer to the question in Section~\ref{ss:constant}.
+```
+   - New:
+```
+This agrees with the positive answer to the question in Section~\ref{ss:constant}, which was not known when the experiment was made.
+```
+6. Bibliography, new entry
+   - Old:
+```
+\bibitem[Qui80]{Qui80}
+```
+   - New:
+```
+\bibitem[P3]{P3}
+Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies with constant perimeters of central sections are balls}, companion paper, 2026.
+
+\bibitem[Qui80]{Qui80}
+```

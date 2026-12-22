@@ -7807,6 +7807,7 @@ problems:
     locator: abstract
   papers:
   - saw-maximal-paths
+  - saw-maximal-paths-plane
   target: saw-maximal-paths-2
   progress: partial
   result: partial

@@ -33,6 +33,9 @@ I know the problem from a proof of my own (`targets/central-section-perimeters-3
 3. *Inequalities (6.3).* Own code that uses only the definitions (3.3), (3.4), (3.7)–(3.10), (4.1)–(4.3), Lemma 5.1 and the table. At 60 random points the values lie above the certified bounds of the program by at least 4·10⁻⁵ and are close to them. After a local search the smallest left sides are 0.0109 (needed: 2⁻⁹), 0.0154 and 0.0199.
 4. *Table of Proposition 5.3.* The best bound that Lemma 5.2 can give was computed on a fine grid for 381 values of ρ₀. It exceeds the table everywhere, by at least 0.0086. Negative control: if the table is raised by 0.012 on the intervals 113–115, the program answers NOT VERIFIED. In 2740 local searches over admissible polygons (all conditions of Lemma 2.1 in the plane) the smallest value of 𝒜 minus the table is 0.009, and the smallest value of A⁺ − 𝒜 is 0.016.
 5. *Interval arithmetic* (`iv.h`): products, quotients, squares, roots, the widening of log, sin, cos, and the monotonicity used in `sini`, `cosi` are correct.
+6. *Second proof of the table on 114 of the 127 intervals* (added 15:11 PT, after the verdict; interval arithmetic, reduction of `blind_reconstruction_A4.md`). For the intervals 0–78 and 119–124 the table follows from the verified lower bound of that proof (`own_table_compare.py`). For the intervals 79–106 and 125 my program with this table as the target accepts it (`own_table.cpp`, output `own_table.txt`). So ρ₀ ≤ 1.112 and 1.172 ≤ ρ₀ ≤ 1.207 are covered; the other intervals were not run to the end.
+
+My programs are in `code_audit2/` (`own_*`); they use the files of `anc/` and of `targets/central-section-perimeters-3/code_blind_A4/`.
 
 ## 4. Citations and claims
 
