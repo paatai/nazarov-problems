@@ -230,3 +230,15 @@ By the Chapman--Robbins inequality the variance is at least a constant times $\d
 due to Nazarov and Sodin \cite{NS20}, who obtain $n^\sigma$ with an unquantified $\sigma>0$. New as far as we can tell: the local construction,
 which gives a positive proportion of such saddles, and the comparison of laws, which needs no independence or separation of the saddles.
 ```
+
+## Errata after the audit
+
+Added on 22 December 2026, 02:36 PT, when parts D and E were recorded. The text above is unchanged (md5 e6388307ba8e09618153bb1ac33b9f7d). No theorem, lemma or proof is affected. F1–F6 are the fixes of `audit_hostile_E.md`.
+
+1. (F1; Section 12.) Beliaev, McAuley and Muirhead (Probab. Math. Phys. 3 (2022), 105–144, Section 2.3) do not use the Chapman–Robbins inequality. The scheme (compare the count with its value under a second law that is close to the first one) is theirs; they use the total variation distance and a lemma of S. Chatterjee (Ann. Probab. 47 (2019), 2140–2171).
+2. (F2; Section 14.) The count of all other changes of the topology along a path by the Kac–Rice formula is the method of Section 4 of the same paper. This credit belongs into the sheet text. New here are the exact count with signs in Lemma 5.1, the sign rule at a loop, and a second law that depends on $f_1$.
+3. (F3; Section 14.) "Since the values $f_2(p)$ are almost uncorrelated on average, the new law is at bounded $\chi^2$-distance from the old one" gives the wrong reason. The distance is bounded for arbitrary correlations, because $\|G\|_{HS}^2\le3k$ (Lemma 6.2). The small correlations are needed for the change of the variances ($\sum|e_p|$) and for the bound of the change of $f_2$ away from the marked saddles.
+4. (F4; Sections 2 and 14.) The *variances* of the values at the marked saddles change by the relative amount $\pm2\tau$ to first order, the *standard deviations* by $\pm\tau$.
+5. (F5; status line and Section 11.) The exponent $\sigma=1$ is reached for the spherical harmonics; general regular ensembles are not treated in this file.
+6. (F6; Section 10, item 4.) The value $\operatorname{Var}N(f_n)\approx0.12\,n^2$ is a Monte Carlo result; source: `targets/nodal-variance/constructor_A.md`.
+7. The proposed text of Section 14 is replaced by the text on the sheets N096 and N225.

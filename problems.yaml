@@ -2375,7 +2375,7 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the limit is known for every α in [1/2, 2] except α = 1. Let n(r) be the number of zeros of the Gaussian entire function in the disc of radius r and L(α,δ) = lim r^(−φ(α)) log P{|n(r) − r²| > δr^α}, where φ(α) = 2α − 1 for 1/2 ≤ α ≤ 1 and φ(α) = 3α − 2 for 1 ≤ α ≤ 2. For 1 < α < 2 and every δ > 0, L(α,δ) = −(2/3)δ³, and the excess and the deficiency of zeros have the same limit (second pass, December 2026). This is new as far as we can tell for 1 < α ≤ 4/3, where only the order r^(3α−2) was known (Krishnapur; Nazarov, Sodin and Volberg); for 4/3 < α < 2 the constant is due to Ghosh and Nishry, who stated it without a written proof for the probabilities P{n(r) = m}. For 1/2 < α < 1, L(α,δ) = −δ²/(2c₁) with c₁ = ζ(3/2)/(4√π) (first pass; paper final). For α = 2, L(2,δ) = −Z_(1+δ) for every δ > 0, where Z_p = ∫(ψ(p) − ψ(x))₊ dx, ψ(x) = x log x − x + 1, are the constants of Ghosh and Nishry; this is contained in their paper of 2019, whose upper bound is proved for the events n(r) ≤ pr² and n(r) ≥ pr²; here is a second proof. For α = 1/2 the limit is given by the central limit theorem. Method for 1 < α ≤ 2: Jensen''s formula; a negative moment of the values at only about r^α equidistant points of the circle (a variant of the method of Buckley, Nishry, Peled and Sodin); one dominant Taylor coefficient for the lower bound. It covers all deviations t with t/(r√(log r)) → ∞ and t = O(r²). Open: α = 1, the case of a classical large deviations principle: existence and value of the limit. For the Ginibre ensemble the rate function at α = 1 is explicit'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the limit exists for every α in [1/2, 2], the whole range of the question, and every δ > 0, and at the critical scale α = 1 the answer is a large deviation principle, whose rate function is given by a limit and by a variational formula; no closed formula for it is known. Let n(r) be the number of zeros of the Gaussian entire function in the disc of radius r and L(α,δ) = lim r^(−φ(α)) log P{|n(r) − r²| > δr^α}, where φ(α) = 2α − 1 for 1/2 ≤ α ≤ 1 and φ(α) = 3α − 2 for 1 ≤ α ≤ 2. For α = 1 (third pass, December 2026): (n(r) − r²)/r satisfies the large deviation principle with speed r and a finite, convex, even rate function J, so L(1,δ) = −J(δ), for the excess and for the deficiency of zeros. J is the Legendre transform of 2πp, where p(θ) = lim T^(−1) log E exp(θν_T) and ν_T is the number of turns around 0 on [0,T] of the stationary complex Gaussian process with covariance exp(−(x−y)²/2); equivalently, a minimum of the specific relative entropy with respect to white noise. p can be computed with an error bound, J(δ) ~ δ²/(2c₁) as δ → 0 with c₁ = ζ(3/2)/(4√π), and J(δ) = (2/3)δ³ + O(δ log δ) as δ → ∞, in agreement with the neighbouring ranges. For 1/2 < α < 1, L(α,δ) = −δ²/(2c₁) (first pass; paper final). For 1 < α < 2, L(α,δ) = −(2/3)δ³ (second pass); this is new as far as we can tell for 1 < α ≤ 4/3, and for 4/3 < α < 2 the constant is due to Ghosh and Nishry, who stated it without a written proof for the probabilities P{n(r) = m}. The endpoints were known: α = 1/2 by the central limit theorem, and α = 2, where L(2,δ) = −Z_(1+δ) with the constants Z_p of Ghosh and Nishry (contained in their paper of 2019; second proof here). The case α = 1 is new as far as we can tell; the splitting of the Gaussian entire function by cutting a white noise, on which the proof is based, is due to Tsirelson, who used it for moderate deviations of smooth statistics. Not known: a closed formula for J, and whether p is differentiable'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019); case α = 2 (constants Z_p; the upper bound is proved for the tail events)
@@ -2390,7 +2390,20 @@ problems:
   - label: M. Krishnapur, J. Stat. Phys. 124 (2006); lower bound of the order r^(3α−2) for 1 < α < 2, and the constant for α > 2
     url: https://doi.org/10.1007/s10955-006-9159-y
     locator: Thms 3 and 4
-  - label: M. Fenzl, G. Lambert, Int. Math. Res. Not. IMRN 2022, no. 10; the rate function at α = 1 for the Ginibre ensemble (not for the zeros of the Gaussian entire function)
+  - label: B. Tsirelson, preprint (2008); the Gaussian entire function split by cutting a white noise, used for moderate deviations of smooth statistics
+    url: https://arxiv.org/abs/0801.1050
+    locator: Sections 4, 6, 7
+  - label: B. Tsirelson, preprint (2019); the same splitting in general form
+    url: https://arxiv.org/abs/1909.03238
+    locator: Thm 5.25
+  - label: J. Buckley, M. Sodin, J. Stat. Phys. 168 (2017); variance and asymptotic normality of the increments of the argument along curves
+    url: https://doi.org/10.1007/s10955-017-1813-z
+    locator: Thm 1
+  - label: M. Sodin, A. Wennman, O. Yakir, J. Stat. Phys. 190 (2023); the same quantity as electric flux through rectifiable curves
+    url: https://doi.org/10.1007/s10955-023-03170-y
+  - label: P. Le Doussal, Y. Etzioni, B. Horovitz, J. Stat. Mech. (2009) P07012; variance of the winding number of planar Gaussian processes
+    url: https://doi.org/10.1088/1742-5468/2009/07/P07012
+  - label: M. Fenzl, G. Lambert, Int. Math. Res. Not. IMRN 2022, no. 10; the large deviation principle at α = 1 for the Ginibre ensemble, with an explicit pressure (not for the zeros of the Gaussian entire function)
     url: https://doi.org/10.1093/imrn/rnaa341
     locator: Prop. 1.2
   - label: J. Buckley, A. Nishry, R. Peled, M. Sodin, Probab. Theory Related Fields 171 (2018); method of the negative moment at equidistant points
@@ -2398,23 +2411,24 @@ problems:
     locator: Section 2.1, Lemmas 10 and 15
   papers:
   - jlm-constants
-  target: jlm-constants-2
-  progress: partial
-  result: partial
-  short_title: 'Exact constants in the Jancovici–Lebowitz–Manificat law for zeros of the Gaussian entire function: known for all α in [1/2, 2] except α = 1 (new: −(2/3)δ³ for 1 < α ≤ 4/3)'
+  target: jlm-critical-scale
+  progress: full
+  result: solved
+  short_title: Exact constants in the Jancovici–Lebowitz–Manificat law for zeros of the Gaussian entire function (solved for all α in [1/2, 2]; at α = 1 a large deviation principle, no closed formula)
   keywords:
   - Gaussian entire function
   - random zeros
   - Jancovici–Lebowitz–Manificat law
-  - large deviations
+  - large deviation principle
   - moderate deviations
   - charge fluctuations
   - exact constants
+  - winding number
+  - stationary Gaussian process
+  - white noise
+  - specific relative entropy
   - overcrowding
-  - negative moments
-  - circulant covariance matrix
-  recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  recorded: '2026-12-22 02:36 PT'
 - id: N077
   slug: tsirelson-s-moderate-deviations-under-the-natura
   title: Tsirelson's moderate deviations under the natural condition $t/r\to0$

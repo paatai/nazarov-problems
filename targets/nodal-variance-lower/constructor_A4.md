@@ -266,3 +266,14 @@ $a_s$ and not constant; at a point $s$ with $\nu'\ne0$ the mean changes by at le
 dilation by the factor $1+2/R$ increases the mean count by at least $cR$. The dilated field is modified at the frequencies at which its law is
 too far from the original one; by a Kac--Rice estimate this changes the mean count by a small multiple of $R$ only.
 ```
+
+## Errata after the audit
+
+Added on 22 December 2026, 02:36 PT, when parts D and E were recorded. The text above is unchanged (md5 829282203fb0a0a31396692008af3cd4). No theorem, lemma or proof is affected. F1–F5 are the fixes of `audit_hostile_D.md`.
+
+1. (F1; Section 12.) Theorem D (i), and the fact that $\nu$ is not constant, are known: P. Kurlberg and I. Wigman (Adv. Math. 330 (2018), 516–552, arXiv:1707.00766) prove that the constant depends continuously on the spectral measure (Theorem 1.3) and that it is $0$ for a measure on two antipodal points (Lemma 3.5). New as far as we can tell are Theorem D (ii), Theorem E and Theorem F.
+2. (F2; Section 12, first sentence of "Known".) Beliaev, McAuley and Muirhead (Probab. Math. Phys. 3 (2022), 105–144, Theorems 2.7 and 2.15) do not use the Chapman–Robbins inequality. Their scheme is the one used here: change a parameter on which the mean count depends, and bound the distance of the two laws. Their parameter is the level (for the plane wave a level $\ell\ne0$, changed by multiplying the field by a constant); the distance is the total variation, with a lemma of Chatterjee.
+3. (F3; Section 8, Remark 2.) "while $q$ decays only like $|x|^{-1}$ along the coordinate axes" is to be replaced by "while $q$ decays only like $|x|^{-1}$ in strips along the coordinate axes".
+4. (F4; Section 8, Remark 3.) "So the argument for Theorem D cannot give more than $R^2$ for $a=1$" is to be replaced by "So the argument for Theorem D cannot give $R^3$ for $a=1$ if $\nu$ is differentiable there, and not more than $R^2$ if $\nu(1+\varepsilon b)-\nu(1)=O(\varepsilon^2)$".
+5. (F5; Section 14.) The proposed sheet text is replaced by items (13)–(15) of the sheet N225. There the hypothesis of Theorem F contains that the distribution $\xi\cdot\nabla\sqrt\rho$ is a function, and the remark on the isotropic wave is marked as conditional.
+6. Remarks (from Section 5 of the audit and from `blind_reconstruction_D.md`). Theorem D (ii) holds at every $s$ at which $s\mapsto\nu(a_s)$ has a non-zero one-sided lower derivative. Theorem F holds for the components of $\{F\ge\ell\}$ as well. In Theorem E the factor $e^{CR\varepsilon^2}$ may be replaced by $(e^{CR\varepsilon^2}-1)^{1/2}$. The hypothesis of Theorem F is satisfied, for instance, if the covariance function is a Schwartz function.

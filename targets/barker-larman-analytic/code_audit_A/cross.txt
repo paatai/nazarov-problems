@@ -1,0 +1,36 @@
+(4,1) tau_*=0.05 delta=0.10000 block (-,+): diag 0.944 0.810 0.675, l1 norm 0.972, off-diagonal part 0.306 | block (+,-): diag 0.937 0.893 0.850, l1 norm 0.956, off-diagonal part 0.098 | exp(-2 pi m) = 0.979
+(4,1) tau_*=0.05 delta=0.05000 block (-,+): diag 0.925 0.822 0.725, l1 norm 0.943, off-diagonal part 0.122 | block (+,-): diag 0.945 0.901 0.858, l1 norm 0.953, off-diagonal part 0.037 | exp(-2 pi m) = 0.979
+(4,1) tau_*=0.05 delta=0.02500 block (-,+): diag 0.913 0.819 0.733, l1 norm 0.924, off-diagonal part 0.042 | block (+,-): diag 0.949 0.904 0.861, l1 norm 0.953, off-diagonal part 0.017 | exp(-2 pi m) = 0.979
+(4,1) tau_*=0.05 delta=0.01250 block (-,+): diag 0.907 0.815 0.733, l1 norm 0.913, off-diagonal part 0.018 | block (+,-): diag 0.950 0.905 0.862, l1 norm 0.952, off-diagonal part 0.008 | exp(-2 pi m) = 0.979
+(4,1) tau_*=0.05 delta=0.00625 block (-,+): diag 0.904 0.813 0.731, l1 norm 0.907, off-diagonal part 0.009 | block (+,-): diag 0.951 0.906 0.863, l1 norm 0.952, off-diagonal part 0.004 | exp(-2 pi m) = 0.979
+
+(4,1) tau_*=0.10 delta=0.10000 block (-,+): diag 0.843 0.645 0.479, l1 norm 0.862, off-diagonal part 0.131 | block (+,-): diag 0.896 0.815 0.741, l1 norm 0.911, off-diagonal part 0.062 | exp(-2 pi m) = 0.959
+(4,1) tau_*=0.10 delta=0.05000 block (-,+): diag 0.828 0.659 0.520, l1 norm 0.841, off-diagonal part 0.049 | block (+,-): diag 0.901 0.819 0.744, l1 norm 0.908, off-diagonal part 0.024 | exp(-2 pi m) = 0.959
+(4,1) tau_*=0.10 delta=0.02500 block (-,+): diag 0.819 0.659 0.529, l1 norm 0.827, off-diagonal part 0.018 | block (+,-): diag 0.904 0.820 0.744, l1 norm 0.907, off-diagonal part 0.011 | exp(-2 pi m) = 0.959
+(4,1) tau_*=0.10 delta=0.01250 block (-,+): diag 0.814 0.657 0.530, l1 norm 0.818, off-diagonal part 0.009 | block (+,-): diag 0.905 0.820 0.744, l1 norm 0.906, off-diagonal part 0.005 | exp(-2 pi m) = 0.959
+(4,1) tau_*=0.10 delta=0.00625 block (-,+): diag 0.811 0.656 0.530, l1 norm 0.814, off-diagonal part 0.004 | block (+,-): diag 0.905 0.821 0.744, l1 norm 0.906, off-diagonal part 0.003 | exp(-2 pi m) = 0.959
+
+(6,1) tau_*=0.10 delta=0.10000 block (-,+): diag 0.943 0.862 0.785, l1 norm 0.959, off-diagonal part 0.104 | block (+,-): diag 0.957 0.922 0.888, l1 norm 0.964, off-diagonal part 0.031 | exp(-2 pi m) = 0.984
+(6,1) tau_*=0.10 delta=0.05000 block (-,+): diag 0.932 0.857 0.787, l1 norm 0.942, off-diagonal part 0.036 | block (+,-): diag 0.960 0.925 0.890, l1 norm 0.963, off-diagonal part 0.015 | exp(-2 pi m) = 0.984
+(6,1) tau_*=0.10 delta=0.02500 block (-,+): diag 0.927 0.854 0.786, l1 norm 0.932, off-diagonal part 0.017 | block (+,-): diag 0.961 0.926 0.891, l1 norm 0.963, off-diagonal part 0.007 | exp(-2 pi m) = 0.984
+(6,1) tau_*=0.10 delta=0.01250 block (-,+): diag 0.924 0.852 0.784, l1 norm 0.927, off-diagonal part 0.009 | block (+,-): diag 0.962 0.926 0.892, l1 norm 0.963, off-diagonal part 0.003 | exp(-2 pi m) = 0.984
+(6,1) tau_*=0.10 delta=0.00625 block (-,+): diag 0.923 0.850 0.784, l1 norm 0.924, off-diagonal part 0.004 | block (+,-): diag 0.962 0.927 0.892, l1 norm 0.963, off-diagonal part 0.002 | exp(-2 pi m) = 0.984
+
+(8,3) tau_*=0.05 delta=0.10000 block (-,+): diag 0.927 0.761 0.598, l1 norm 0.958, off-diagonal part 0.307 | block (+,-): diag 0.925 0.873 0.822, l1 norm 0.947, off-diagonal part 0.119 | exp(-2 pi m) = 0.975
+(8,3) tau_*=0.05 delta=0.05000 block (-,+): diag 0.908 0.785 0.671, l1 norm 0.927, off-diagonal part 0.129 | block (+,-): diag 0.934 0.882 0.832, l1 norm 0.944, off-diagonal part 0.042 | exp(-2 pi m) = 0.975
+(8,3) tau_*=0.05 delta=0.02500 block (-,+): diag 0.896 0.784 0.685, l1 norm 0.907, off-diagonal part 0.046 | block (+,-): diag 0.939 0.885 0.835, l1 norm 0.943, off-diagonal part 0.019 | exp(-2 pi m) = 0.975
+(8,3) tau_*=0.05 delta=0.01250 block (-,+): diag 0.888 0.781 0.686, l1 norm 0.895, off-diagonal part 0.018 | block (+,-): diag 0.940 0.887 0.836, l1 norm 0.943, off-diagonal part 0.009 | exp(-2 pi m) = 0.975
+(8,3) tau_*=0.05 delta=0.00625 block (-,+): diag 0.885 0.779 0.685, l1 norm 0.888, off-diagonal part 0.009 | block (+,-): diag 0.941 0.888 0.837, l1 norm 0.943, off-diagonal part 0.005 | exp(-2 pi m) = 0.975
+
+(8,3) tau_*=0.10 delta=0.10000 block (-,+): diag 0.807 0.575 0.392, l1 norm 0.827, off-diagonal part 0.130 | block (+,-): diag 0.877 0.783 0.698, l1 norm 0.895, off-diagonal part 0.069 | exp(-2 pi m) = 0.951
+(8,3) tau_*=0.10 delta=0.05000 block (-,+): diag 0.795 0.600 0.448, l1 norm 0.806, off-diagonal part 0.048 | block (+,-): diag 0.883 0.787 0.701, l1 norm 0.891, off-diagonal part 0.025 | exp(-2 pi m) = 0.951
+(8,3) tau_*=0.10 delta=0.02500 block (-,+): diag 0.785 0.602 0.461, l1 norm 0.793, off-diagonal part 0.018 | block (+,-): diag 0.885 0.788 0.701, l1 norm 0.889, off-diagonal part 0.011 | exp(-2 pi m) = 0.951
+(8,3) tau_*=0.10 delta=0.01250 block (-,+): diag 0.780 0.601 0.464, l1 norm 0.784, off-diagonal part 0.008 | block (+,-): diag 0.886 0.788 0.700, l1 norm 0.888, off-diagonal part 0.005 | exp(-2 pi m) = 0.951
+(8,3) tau_*=0.10 delta=0.00625 block (-,+): diag 0.777 0.600 0.464, l1 norm 0.779, off-diagonal part 0.004 | block (+,-): diag 0.887 0.788 0.700, l1 norm 0.888, off-diagonal part 0.003 | exp(-2 pi m) = 0.951
+
+(12,5) tau_*=0.10 delta=0.10000 block (-,+): diag 0.801 0.563 0.377, l1 norm 0.821, off-diagonal part 0.130 | block (+,-): diag 0.873 0.778 0.691, l1 norm 0.892, off-diagonal part 0.070 | exp(-2 pi m) = 0.949
+(12,5) tau_*=0.10 delta=0.05000 block (-,+): diag 0.789 0.590 0.436, l1 norm 0.800, off-diagonal part 0.048 | block (+,-): diag 0.879 0.781 0.694, l1 norm 0.888, off-diagonal part 0.025 | exp(-2 pi m) = 0.949
+(12,5) tau_*=0.10 delta=0.02500 block (-,+): diag 0.779 0.593 0.450, l1 norm 0.787, off-diagonal part 0.018 | block (+,-): diag 0.882 0.782 0.693, l1 norm 0.886, off-diagonal part 0.011 | exp(-2 pi m) = 0.949
+(12,5) tau_*=0.10 delta=0.01250 block (-,+): diag 0.774 0.592 0.453, l1 norm 0.778, off-diagonal part 0.008 | block (+,-): diag 0.883 0.782 0.693, l1 norm 0.885, off-diagonal part 0.005 | exp(-2 pi m) = 0.949
+(12,5) tau_*=0.10 delta=0.00625 block (-,+): diag 0.771 0.591 0.453, l1 norm 0.773, off-diagonal part 0.004 | block (+,-): diag 0.884 0.782 0.692, l1 norm 0.885, off-diagonal part 0.003 | exp(-2 pi m) = 0.949
+

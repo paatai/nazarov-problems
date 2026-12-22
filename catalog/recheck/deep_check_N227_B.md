@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N227 and N084(a): independent complete reading of arXiv:2609.11444v2, Theorem 1.6 (reading B)
 
-Started Tuesday 22 December 2026, 02:04 PT. First version saved 02:24 PT. Verdict and all sections up to Section 11 final at 02:32 PT; Section 12 was added afterwards.
+Started Tuesday 22 December 2026, 02:04 PT. First version saved 02:24 PT. Verdict and all sections up to Section 11 final at 02:32 PT; Section 12 was added at 02:37 PT.
 
 ## 0. Answers
 
@@ -178,6 +178,18 @@ On 22 December 2026 I found no later version, erratum, withdrawal, objection or 
 
 Bibliography: Z. Wang, *Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions*, arXiv:2609.11444v2 (22 September 2026), Theorem 1.6 and Proposition 6.6. H. Donnelly, C. Fefferman, *Nodal sets of eigenfunctions on Riemannian manifolds*, Invent. Math. 93 (1988), 161–183, Proposition 5.11. A. Logunov, L. Priya, A. Sartori, *Almost sharp lower bound for the nodal volume of harmonic functions*, Comm. Pure Appl. Math. 77 (2024), no. 12, 4328–4389.
 
-## 12. Comparison with the other reading
+## 12. Comparison with the other reading (written 02:37 PT, after the verdict)
 
-(Not yet written: the other report has not been opened.)
+I opened `deep_check_N227_A.md` (md5 7080e3557340f596b4eb01437fdaa6a5, saved 02:35 PT) after my verdict was on file (02:32 PT; md5 of that version 474a706be4306b2b03ba881922723666). Sections 0–11 above were not changed afterwards.
+
+- **Same verdict on every statement and on all three questions.** Both readers found, independently, the same single discrepancy (Proposition 6.3) and the same first repair (change of the base points; Repair A here, Section 5 there).
+- Reader A also notes that in [DF] the threshold for d may depend on ε, while Proposition 6.3 says "depending on n". This is harmless, because T₀ in Lemma 6.4 may depend on δ. R4 needs no threshold at all (D ≥ 1).
+- *Different second proofs of Lemma 6.4.* Here: the small cube estimate for arbitrary cubes (R1–R5). There (6.5): bounded doubling on almost all lines through a point, then in all directions by Cauchy's estimate and a Remez inequality. I checked 6.5 of A step by step and found it correct.
+- *Large gradient without nodal volumes.* Here R6 (lines in coordinate directions), there 6.4 (radii). Both are correct; the version of A is shorter.
+- *Remez inequality.* A proves in 6.2 a version with the exponent 3m√s, which is enough for Lemma 4.4. I checked it: the even part about a maximum point is an algebraic polynomial in cos θ, (2+s)/(2−s) ≤ 1+4s/3 and arccosh(1+δ) ≤ √(2δ). So the last import disappears: **with R4–R7 and 6.2 of A, Theorem 1.6 rests on textbook facts only.**
+- *Volume in the whole ball (N084).* A shows that u_R itself is negative in 𝔹 outside the tube, because for t < 0 all points t+iy·ω lie outside Π₊. This is simpler than my dilation and gives the same order.
+- *Theorem 1.4 (nodal volume; Conjecture 1.3 of [LPS]).* It was not part of my task, but I read Section 5 of the paper completely, because the layers are defined there. I agree with A that the proof is correct: the terms 10^j w_jⁿ and Hölder's inequality with Σ10^{−j/(n−1)} avoid a loss from the number of layers. It depends on Logunov's theorem.
+- *Remarks on A, without influence on the result:* the bound for H_n has the number (6.26) in v2, not (6.13); the time "first version saved 02:50" in the head does not agree with the time of the file.
+- *Earlier remark.* The audit of the project's own proof (`targets/positivity-volume-analytic/audit_hostile_A.md`, Section 5, 21 December) had already noticed the words "a suitable cube" and suggested a change of base points, without pursuing it. The own proof does not use the preprint and gives the same bounds.
+
+**Conclusion: two independent complete readings, both positive. N227: SOLVED (preprint). N084: part (a) SOLVED (preprint), part (b) not treated.**

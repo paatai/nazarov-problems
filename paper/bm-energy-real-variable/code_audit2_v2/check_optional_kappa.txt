@@ -1,0 +1,9 @@
+min of the regular part of A' =0.222 (must be >=0)
+zeros used: 1631, multiplicities at the spikes: [3, 1]
+sup|f|=28.9, |f| at |x| about 10, 20, 25: [16.0, 0.43, 0.078]
+mass of f^ on xi<0: 2.73e-07, on xi<-0.5: 2.47e-08, on (0,2): 0.500, on xi>2: 0.500 (fractions of the L2 norm squared)
+sup of |f^| on (-20,-0.1): 4.07e-02, on (0,20): 1.25e+02
+kappa=0: largest weighted sum/(1+|x|)^kappa = 1.414
+kappa=1: largest weighted sum/(1+|x|)^kappa = 1.000
+kappa=2: largest weighted sum/(1+|x|)^kappa = 0.994
+kappa=3: largest weighted sum/(1+|x|)^kappa = 0.946
