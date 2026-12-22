@@ -29,13 +29,13 @@ def common(R1,R2,nx):
     r1=np.sqrt(R1); x=np.linspace(r1,np.sqrt(5*R2),nx); y=x**3-1; X=x**6-1; W=om(x,r1)-om(1.0,r1); a=np.sqrt(r1/(1+r1)); Q=a/3*y-W
     G=np.c_[x**6-2*R2*x**4,2*R1*x**4-x**6]; return r1,x,y,X,W,a,Q,G
 def cell(R1,R2,nx=400,slopes=9,first=False):
-    r1,x,y,X,W,a,Q,G=common(R1,R2,nx); up=lambda z:z+1e-5*(1+abs(z))*(.02 if first else .1)
-    m=sup_lin(x**4,y,G); m[0]=up(m[0]); q=sup_lin(Q,y,G); q[0]=up(q[0]); v=supquad(y,X,G); v[0]=up(v[0])
+    r1,x,y,X,W,a,Q,G=common(R1,R2,2500); m=sup_lin(x**4,y,G); m[0]+=4e-5; q=sup_lin(Q,y,G); q[0]+=2e-5
+    r1,x,y,X,W,a,Q,G=common(R1,R2,nx); v=supquad(y,X,G); v[0]+=6e-5          # small inflation: room for the rigorous check
     th=min(1.0,m[0]/np.sqrt(2*R1)); zm=B*th+1e-6
     vv,JJ=J2(zm)
     if first: Ac,Cc=0.0,jj(zm-1)+1e-6
     else: Ac,Cc=tangent(vv,JJ,v[0],1e-6)
-    LV=.75*np.log(m[0])+Ac+Cc*v[0]; Dm=np.expm1(LV)*(1+1e-6); ka=np.log1p(Dm)/Dm*(1-1e-6)
+    LV=.75*np.log(m[0])+Ac+Cc*v[0]; Dm=np.expm1(LV)*(1+2e-5)+1e-7; ka=np.log1p(Dm)/Dm*(1-2e-6)
     out=dict(R1=R1,R2=R2,first=first,M=[f6(t) for t in m],Q=[f6(t) for t in q],V=[f6(t) for t in v],Jcap=[f6(Ac),f6(Cc)],zm=f6(zm),Dm=f6(Dm),ka=f6(ka))
     if first:
         s=x-1; ok=abs(s)>1e-3; x,y,X,W,Q,s=[u[ok] for u in (x,y,X,W,Q,s)]; S=W/s; qq=Q/s**2; P=X/s; Y=y/s

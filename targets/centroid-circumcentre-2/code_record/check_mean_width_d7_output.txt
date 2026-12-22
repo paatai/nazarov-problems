@@ -1,0 +1,5 @@
+(1) Lemma 1, 200000 random data: smallest relative difference 1.7e-10 (>= 0)
+(2) closed formula for J against numerical integration: largest error 5e-13
+(3) J >= 1+0.17 sin^2 chi for cos(chi/2) in [.01,.9999]: verified with 315 boxes
+    infimum of (J-1)/sin^2 chi (floating point): 0.18841 at chi = 2.023; the proof needs a constant > 1/(d-1), so it cannot give d = 6
+    the three coefficients at the end of Section 4 are positive for d = 7,...,2000

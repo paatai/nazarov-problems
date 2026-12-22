@@ -1,0 +1,93 @@
+Lemma 6: n, M=(p,a): D_K, n log E_mu e^w, log E_mu e^{-nw}, sum, D_M, check of V1 = |K| e^{-gbar}/E_mu e^w against V1^n >= |K|^{n-1}|M|
+n=  3 p= 2.00 a=1.0 | D_K -0.00000  0.00000  0.00000  sum 0.00000 <= D_M -0.00000 | volume formula error 3e-10 | Lemma 7(iii): |K-B| 0.0000 <= 0.0000
+n=  3 p= 2.00 a=1.7 | D_K -0.00000  -0.00000  0.00000  sum -0.00000 <= D_M -0.00000 | volume formula error 7e-11 | Lemma 7(iii): |K-B| 0.2058 <= 0.7121
+n=  3 p= 3.00 a=1.0 | D_K 0.00129  0.00111  0.00340  sum 0.00580 <= D_M 0.02555 | volume formula error 2e-10 | Lemma 7(iii): |K-B| 0.0538 <= 0.1696
+n=  3 p= 1.30 a=1.0 | D_K 0.00251  0.00240  0.00689  sum 0.01181 <= D_M 0.06933 | volume formula error 3e-10 | Lemma 7(iii): |K-B| 0.0957 <= 0.2988
+n=  3 p= 1.05 a=2.0 | D_K 0.00629  0.00637  0.01765  sum 0.03031 <= D_M 0.22340 | volume formula error 9e-09 | Lemma 7(iii): |K-B| 0.6230 <= 7.3684
+n=  3 p= 6.00 a=0.5 | D_K 0.00543  0.00478  0.01457  sum 0.02478 <= D_M 0.11015 | volume formula error 9e-11 | Lemma 7(iii): |K-B| 0.1787 <= 0.6540
+n=  3 p=20.00 a=3.0 | D_K 0.00900  0.00854  0.02531  sum 0.04285 <= D_M 0.22052 | volume formula error 1e-11 | Lemma 7(iii): |K-B| 0.0975 <= 0.3176
+n=  4 p= 2.00 a=1.0 | D_K -0.00000  0.00000  0.00000  sum 0.00000 <= D_M 0.00000 | volume formula error 1e-10 | Lemma 7(iii): |K-B| 0.0000 <= 0.0000
+n=  4 p= 2.00 a=1.7 | D_K -0.00000  0.00000  0.00000  sum -0.00000 <= D_M 0.00000 | volume formula error 1e-10 | Lemma 7(iii): |K-B| 0.2236 <= 0.7922
+n=  4 p= 3.00 a=1.0 | D_K 0.00162  0.00101  0.00417  sum 0.00680 <= D_M 0.02770 | volume formula error 7e-11 | Lemma 7(iii): |K-B| 0.0936 <= 0.3041
+n=  4 p= 1.30 a=1.0 | D_K 0.00298  0.00215  0.00808  sum 0.01321 <= D_M 0.07564 | volume formula error 8e-11 | Lemma 7(iii): |K-B| 0.1744 <= 0.5761
+n=  4 p= 1.05 a=2.0 | D_K 0.00736  0.00569  0.02051  sum 0.03357 <= D_M 0.25074 | volume formula error 2e-08 | Lemma 7(iii): |K-B| 0.7523 <= inf
+n=  4 p= 6.00 a=0.5 | D_K 0.00713  0.00447  0.01865  sum 0.03024 <= D_M 0.12097 | volume formula error 1e-10 | Lemma 7(iii): |K-B| 0.2499 <= 1.0252
+n=  4 p=20.00 a=3.0 | D_K 0.01233  0.00836  0.03396  sum 0.05465 <= D_M 0.24736 | volume formula error 3e-10 | Lemma 7(iii): |K-B| 0.1732 <= 0.6367
+n=  6 p= 2.00 a=1.0 | D_K 0.00000  0.00000  -0.00000  sum 0.00000 <= D_M -0.00000 | volume formula error 1e-10 | Lemma 7(iii): |K-B| 0.0000 <= 0.0000
+n=  6 p= 2.00 a=1.7 | D_K -0.00000  0.00000  0.00000  sum -0.00000 <= D_M 0.00000 | volume formula error 3e-10 | Lemma 7(iii): |K-B| 0.2411 <= 0.8781
+n=  6 p= 3.00 a=1.0 | D_K 0.00201  0.00079  0.00498  sum 0.00778 <= D_M 0.02930 | volume formula error 3e-11 | Lemma 7(iii): |K-B| 0.1527 <= 0.5236
+n=  6 p= 1.30 a=1.0 | D_K 0.00348  0.00168  0.00930  sum 0.01446 <= D_M 0.08051 | volume formula error 7e-10 | Lemma 7(iii): |K-B| 0.2924 <= 1.1098
+n=  6 p= 1.05 a=2.0 | D_K 0.00848  0.00449  0.02347  sum 0.03644 <= D_M 0.27580 | volume formula error 8e-08 | Lemma 7(iii): |K-B| 0.8857 <= inf
+n=  6 p= 6.00 a=0.5 | D_K 0.00938  0.00357  0.02327  sum 0.03623 <= D_M 0.12963 | volume formula error 3e-10 | Lemma 7(iii): |K-B| 0.3444 <= 1.8003
+n=  6 p=20.00 a=3.0 | D_K 0.01730  0.00707  0.04521  sum 0.06959 <= D_M 0.27186 | volume formula error 8e-10 | Lemma 7(iii): |K-B| 0.2901 <= 1.3554
+n= 10 p= 2.00 a=1.0 | D_K -0.00000  0.00000  0.00000  sum 0.00000 <= D_M -0.00000 | volume formula error 1e-10 | Lemma 7(iii): |K-B| 0.0000 <= 0.0000
+n= 10 p= 2.00 a=1.7 | D_K -0.00000  0.00000  -0.00000  sum -0.00000 <= D_M -0.00000 | volume formula error 9e-10 | Lemma 7(iii): |K-B| 0.2555 <= 0.9557
+n= 10 p= 3.00 a=1.0 | D_K 0.00237  0.00052  0.00560  sum 0.00849 <= D_M 0.03013 | volume formula error 1e-11 | Lemma 7(iii): |K-B| 0.2242 <= 0.8452
+n= 10 p= 1.30 a=1.0 | D_K 0.00388  0.00114  0.01028  sum 0.01531 <= D_M 0.08311 | volume formula error 4e-09 | Lemma 7(iii): |K-B| 0.4427 <= 2.3327
+n= 10 p= 1.05 a=2.0 | D_K 0.00938  0.00307  0.02591  sum 0.03836 <= D_M 0.29259 | volume formula error 4e-07 | Lemma 7(iii): |K-B| 0.9749 <= inf
+n= 10 p= 6.00 a=0.5 | D_K 0.01174  0.00237  0.02689  sum 0.04100 <= D_M 0.13444 | volume formula error 6e-10 | Lemma 7(iii): |K-B| 0.4469 <= 4.0062
+n= 10 p=20.00 a=3.0 | D_K 0.02344  0.00491  0.05573  sum 0.08407 <= D_M 0.28816 | volume formula error 2e-09 | Lemma 7(iii): |K-B| 0.4270 <= 3.6555
+n= 30 p= 2.00 a=1.0 | D_K -0.00000  0.00000  0.00000  sum 0.00000 <= D_M -0.00000 | volume formula error 1e-10 | Lemma 7(iii): |K-B| 0.0000 <= 0.0000
+n= 30 p= 2.00 a=1.7 | D_K -0.00000  -0.00000  0.00000  sum -0.00000 <= D_M -0.00000 | volume formula error 4e-09 | Lemma 7(iii): |K-B| 0.2710 <= 1.0497
+n= 30 p= 3.00 a=1.0 | D_K 0.00277  0.00019  0.00609  sum 0.00905 <= D_M 0.03053 | volume formula error 2e-10 | Lemma 7(iii): |K-B| 0.3551 <= 1.8362
+n= 30 p= 1.30 a=1.0 | D_K 0.00428  0.00043  0.01126  sum 0.01597 <= D_M 0.08440 | volume formula error 6e-08 | Lemma 7(iii): |K-B| 0.7285 <= inf
+n= 30 p= 1.05 a=2.0 | D_K 0.01021  0.00118  0.02845  sum 0.03985 <= D_M 0.30355 | volume formula error 9e-06 | Lemma 7(iii): |K-B| 1.0033 <= inf
+n= 30 p= 6.00 a=0.5 | D_K 0.01475  0.00082  0.02934  sum 0.04491 <= D_M 0.13692 | volume formula error 1e-09 | Lemma 7(iii): |K-B| 0.6153 <= inf
+n= 30 p=20.00 a=3.0 | D_K 0.03382  0.00173  0.06350  sum 0.09905 <= D_M 0.29869 | volume formula error 5e-09 | Lemma 7(iii): |K-B| 0.6496 <= inf
+n=100 p= 2.00 a=1.0 | D_K -0.00000  0.00000  0.00000  sum -0.00000 <= D_M -0.00000 | volume formula error 1e-10 | Lemma 7(iii): |K-B| 0.0000 <= 0.0000
+n=100 p= 2.00 a=1.7 | D_K -0.00000  0.00000  0.00000  sum -0.00000 <= D_M 0.00000 | volume formula error 1e-08 | Lemma 7(iii): |K-B| 0.2770 <= 1.0898
+n=100 p= 3.00 a=1.0 | D_K 0.00291  0.00006  0.00622  sum 0.00918 <= D_M 0.03057 | volume formula error 1e-09 | Lemma 7(iii): |K-B| 0.4696 <= 4.5296
+n=100 p= 1.30 a=1.0 | D_K 0.00440  0.00013  0.01161  sum 0.01614 <= D_M 0.08454 | volume formula error 9e-07 | Lemma 7(iii): |K-B| 0.9222 <= inf
+n=100 p= 1.05 a=2.0 | D_K 0.01022  0.00037  0.02939  sum 0.03999 <= D_M 0.30504 | volume formula error 3e-04 | Lemma 7(iii): |K-B| 1.0000 <= inf
+n=100 p= 6.00 a=0.5 | D_K 0.01601  0.00025  0.02958  sum 0.04584 <= D_M 0.13720 | volume formula error 1e-09 | Lemma 7(iii): |K-B| 0.7422 <= inf
+n=100 p=20.00 a=3.0 | D_K 0.04013  0.00051  0.06217  sum 0.10281 <= D_M 0.30010 | volume formula error 9e-09 | Lemma 7(iii): |K-B| 0.7973 <= inf
+n=300 p= 2.00 a=1.0 | D_K -0.00000  -0.00000  0.00000  sum -0.00000 <= D_M -0.00000 | volume formula error 1e-10 | Lemma 7(iii): |K-B| 0.0000 <= 0.0000
+n=300 p= 2.00 a=1.7 | D_K -0.00000  -0.00000  0.00000  sum -0.00000 <= D_M 0.00000 | volume formula error 5e-08 | Lemma 7(iii): |K-B| 0.2788 <= 1.1023
+n=300 p= 3.00 a=1.0 | D_K 0.00295  0.00002  0.00625  sum 0.00922 <= D_M 0.03057 | volume formula error 3e-09 | Lemma 7(iii): |K-B| 0.5559 <= 30.1720
+n=300 p= 1.30 a=1.0 | D_K 0.00443  0.00005  0.01170  sum 0.01618 <= D_M 0.08455 | volume formula error 9e-06 | Lemma 7(iii): |K-B| 0.9875 <= inf
+n=300 p= 1.05 a=2.0 | D_K 0.00431  0.00013  0.02967  sum 0.03410 <= D_M 0.30518 | volume formula error 6e-03 | Lemma 7(iii): |K-B| 1.0000 <= inf
+n=300 p= 6.00 a=0.5 | D_K 0.01641  0.00008  0.02956  sum 0.04605 <= D_M 0.13722 | volume formula error 2e-09 | Lemma 7(iii): |K-B| 0.8212 <= inf
+n=300 p=20.00 a=3.0 | D_K 0.04277  0.00017  0.06059  sum 0.10353 <= D_M 0.30023 | volume formula error 1e-08 | Lemma 7(iii): |K-B| 0.8766 <= inf
+smallest margin in Lemma 6 and of its non-negative terms: -3.3e-14
+Lemma 8: f >= 1-eps, even, otherwise arbitrary (bumps at the poles, at the equator, oscillating); max h, and the inequality h(u)-(1-eps) <= R n/(n+1) max(EQ,0) + (kappa_{n-1}/(kappa_n R)) h(u) for all u, R >= 1
+n=  3 pole       eps=0.030 max h-1 = -0.01393  (eps sqrt n)^(1/2) = 0.2280  EQ = 0.01549 <= 4 eps True | margin 1.7e-01
+n=  3 pole       eps=0.001 max h-1 = -0.00046  (eps sqrt n)^(1/2) = 0.0416  EQ = 0.00052 <= 4 eps True | margin 3.6e-02
+n=  3 equator    eps=0.030 max h-1 = +0.00941  (eps sqrt n)^(1/2) = 0.2280  EQ = 0.02915 <= 4 eps True | margin 2.3e-01
+n=  3 equator    eps=0.001 max h-1 = +0.00031  (eps sqrt n)^(1/2) = 0.0416  EQ = 0.00097 <= 4 eps True | margin 5.7e-02
+n=  3 osc        eps=0.030 max h-1 = +0.00050  (eps sqrt n)^(1/2) = 0.2280  EQ = 0.02990 <= 4 eps True | margin 2.4e-01
+n=  3 osc        eps=0.001 max h-1 = +0.00002  (eps sqrt n)^(1/2) = 0.0416  EQ = 0.00100 <= 4 eps True | margin 5.8e-02
+n=  3 minus pole eps=0.030 max h-1 = +0.01784  (eps sqrt n)^(1/2) = 0.2280  EQ = 0.04358 <= 4 eps True | margin 2.7e-01
+n=  3 minus pole eps=0.001 max h-1 = +0.00060  (eps sqrt n)^(1/2) = 0.0416  EQ = 0.00146 <= 4 eps True | margin 6.3e-02
+n=  4 pole       eps=0.030 max h-1 = -0.00990  (eps sqrt n)^(1/2) = 0.2449  EQ = 0.01999 <= 4 eps True | margin 2.1e-01
+n=  4 pole       eps=0.001 max h-1 = -0.00033  (eps sqrt n)^(1/2) = 0.0447  EQ = 0.00067 <= 4 eps True | margin 4.7e-02
+n=  4 equator    eps=0.030 max h-1 = +0.01021  (eps sqrt n)^(1/2) = 0.2449  EQ = 0.03006 <= 4 eps True | margin 2.6e-01
+n=  4 equator    eps=0.001 max h-1 = +0.00034  (eps sqrt n)^(1/2) = 0.0447  EQ = 0.00100 <= 4 eps True | margin 6.3e-02
+n=  4 osc        eps=0.030 max h-1 = +0.00030  (eps sqrt n)^(1/2) = 0.2449  EQ = 0.03000 <= 4 eps True | margin 2.7e-01
+n=  4 osc        eps=0.001 max h-1 = +0.00001  (eps sqrt n)^(1/2) = 0.0447  EQ = 0.00100 <= 4 eps True | margin 6.3e-02
+n=  4 minus pole eps=0.030 max h-1 = +0.01209  (eps sqrt n)^(1/2) = 0.2449  EQ = 0.03962 <= 4 eps True | margin 3.0e-01
+n=  4 minus pole eps=0.001 max h-1 = +0.00041  (eps sqrt n)^(1/2) = 0.0447  EQ = 0.00132 <= 4 eps True | margin 6.9e-02
+n= 10 pole       eps=0.030 max h-1 = -0.00338  (eps sqrt n)^(1/2) = 0.3080  EQ = 0.02662 <= 4 eps True | margin 3.3e-01
+n= 10 pole       eps=0.001 max h-1 = -0.00011  (eps sqrt n)^(1/2) = 0.0562  EQ = 0.00089 <= 4 eps True | margin 7.1e-02
+n= 10 equator    eps=0.030 max h-1 = +0.00855  (eps sqrt n)^(1/2) = 0.3080  EQ = 0.03035 <= 4 eps True | margin 3.5e-01
+n= 10 equator    eps=0.001 max h-1 = +0.00028  (eps sqrt n)^(1/2) = 0.0562  EQ = 0.00101 <= 4 eps True | margin 7.8e-02
+n= 10 osc        eps=0.030 max h-1 = +0.00026  (eps sqrt n)^(1/2) = 0.3080  EQ = 0.03000 <= 4 eps True | margin 3.5e-01
+n= 10 osc        eps=0.001 max h-1 = +0.00001  (eps sqrt n)^(1/2) = 0.0562  EQ = 0.00100 <= 4 eps True | margin 7.7e-02
+n= 10 minus pole eps=0.030 max h-1 = +0.00374  (eps sqrt n)^(1/2) = 0.3080  EQ = 0.03329 <= 4 eps True | margin 3.7e-01
+n= 10 minus pole eps=0.001 max h-1 = +0.00013  (eps sqrt n)^(1/2) = 0.0562  EQ = 0.00111 <= 4 eps True | margin 8.4e-02
+n= 30 pole       eps=0.030 max h-1 = -0.00105  (eps sqrt n)^(1/2) = 0.4054  EQ = 0.02895 <= 4 eps True | margin 4.7e-01
+n= 30 pole       eps=0.001 max h-1 = -0.00003  (eps sqrt n)^(1/2) = 0.0740  EQ = 0.00097 <= 4 eps True | margin 9.3e-02
+n= 30 equator    eps=0.030 max h-1 = +0.00563  (eps sqrt n)^(1/2) = 0.4054  EQ = 0.03015 <= 4 eps True | margin 4.7e-01
+n= 30 equator    eps=0.001 max h-1 = +0.00018  (eps sqrt n)^(1/2) = 0.0740  EQ = 0.00100 <= 4 eps True | margin 9.5e-02
+n= 30 osc        eps=0.030 max h-1 = +0.00167  (eps sqrt n)^(1/2) = 0.4054  EQ = 0.03008 <= 4 eps True | margin 4.8e-01
+n= 30 osc        eps=0.001 max h-1 = +0.00005  (eps sqrt n)^(1/2) = 0.0740  EQ = 0.00100 <= 4 eps True | margin 9.5e-02
+n= 30 minus pole eps=0.030 max h-1 = +0.00113  (eps sqrt n)^(1/2) = 0.4054  EQ = 0.03102 <= 4 eps True | margin 4.8e-01
+n= 30 minus pole eps=0.001 max h-1 = +0.00004  (eps sqrt n)^(1/2) = 0.0740  EQ = 0.00103 <= 4 eps True | margin 9.7e-02
+n=100 pole       eps=0.030 max h-1 = -0.00031  (eps sqrt n)^(1/2) = 0.5477  EQ = 0.02969 <= 4 eps True | margin 6.9e-01
+n=100 pole       eps=0.001 max h-1 = -0.00001  (eps sqrt n)^(1/2) = 0.1000  EQ = 0.00099 <= 4 eps True | margin 1.2e-01
+n=100 equator    eps=0.030 max h-1 = +0.00331  (eps sqrt n)^(1/2) = 0.5477  EQ = 0.03005 <= 4 eps True | margin 6.9e-01
+n=100 equator    eps=0.001 max h-1 = +0.00011  (eps sqrt n)^(1/2) = 0.1000  EQ = 0.00100 <= 4 eps True | margin 1.2e-01
+n=100 osc        eps=0.030 max h-1 = +0.00278  (eps sqrt n)^(1/2) = 0.5477  EQ = 0.03015 <= 4 eps True | margin 7.0e-01
+n=100 osc        eps=0.001 max h-1 = +0.00009  (eps sqrt n)^(1/2) = 0.1000  EQ = 0.00100 <= 4 eps True | margin 1.3e-01
+n=100 minus pole eps=0.030 max h-1 = +0.00032  (eps sqrt n)^(1/2) = 0.5477  EQ = 0.03030 <= 4 eps True | margin 7.0e-01
+n=100 minus pole eps=0.001 max h-1 = +0.00001  (eps sqrt n)^(1/2) = 0.1000  EQ = 0.00101 <= 4 eps True | margin 1.3e-01
+smallest margin in Lemma 8: 3.6e-02

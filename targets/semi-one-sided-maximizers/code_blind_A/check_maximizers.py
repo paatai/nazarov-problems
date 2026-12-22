@@ -65,16 +65,33 @@ def report(K, M):
     z = np.exp(1j * tk); groups = []
     for zz, ww in zip(z, mk):
         for g in groups:
-            if abs(g[0] - zz) < 1e-3: g[1] += ww; break
+            if abs(g[0] - zz) < 1e-3:
+                g[0] = (g[0] * g[1] + zz * ww) / (g[1] + ww); g[0] /= abs(g[0]); g[1] += ww; break
         else: groups.append([zz, ww])
     at = [abs(np.polyval(v[::-1], g[0])) ** 2 / V2 for g in groups]
     fq = float(np.sum(np.arange(N + 1) * abs(v) ** 2)) / c
     dlog = (lm[1] - lm[0]) / (2 * h)
-    W = sum(g[1] / (2 * np.sin((grid + np.pi / 20000 - np.angle(g[0])) / 2) ** 2) for g in groups)
-    val2 = abs(np.exp(1j * np.outer(grid + np.pi / 20000, np.arange(N + 1))) @ v) ** 2
-    ci = np.mean((V2 - val2) * W)
+    # integral in Corollary 5(i): symmetrized around each atom (a plain grid sum is unstable if an atom is very close to a node)
+    sg = (np.arange(100000) + 0.5) * np.pi / 100000; e = np.arange(N + 1)
+    F = lambda th: abs(np.exp(1j * np.outer(th, e)) @ v) ** 2
+    ci = 0.0
+    for z0, w0 in groups:
+        a0 = np.angle(z0)
+        ci += w0 * np.mean((F(np.array([a0]))[0] - 0.5 * (F(a0 + sg) + F(a0 - sg))) / (2 * np.sin(sg / 2) ** 2))
     print(f"K={K} M={M}: cost^2={c:.6f} (>= {1+4*M*M:.4f}) atoms={len(groups)} (N={N}) min|v|^2/V^2 on supp={min(at):.6f}  "
           f"d/dM log m={dlog:.5f} 2U={2*U:.5f}  | (i) {ci/c:.5f} f={fq:.5f} | U={U:.4f} <= 1+2f/M={1+2*fq/M:.3f}, max(2,sqrt(2pi f/M))={max(2,np.sqrt(2*np.pi*fq/M)):.3f}, "
           f"(6.2): {M*U/np.pi/np.tan(np.pi/2/U):.4f} <= f | log cost^2={np.log(c):.3f} <= {2*M+4*np.sqrt(2*np.pi*N*M):.2f}", flush=True)
 for K in ([2], [2, 3], [1, 3], [3, 4], [2, 5]):
     for M in (0.5, 1.5, 3.0): report(K, M)
+
+# K = {2,5}: two branches of critical measures cross; there V is not constant on the set of maximizers.
+# Branch B: two antipodal atoms, cost^2 = 1+4M^2, U = (1+2M)^2/(1+4M^2). Branch A: followed from the maximizer at M = 0.5.
+K = [2, 5]; t, m, r = best(0.5, K, [], 12); x = r.x; prev = None
+for M in np.arange(0.50, 1.21, 0.05):
+    n = max(K) + 1
+    def unpack(x):
+        t = np.concatenate([[0.0], x[:n - 1]]); y = x[n - 1:]; p = y * y
+        return t, M * p / p.sum()
+    r = minimize(lambda x: -np.log(minimizer(*unpack(x), K)[1]), x, method="BFGS", options=dict(gtol=1e-9)); x = r.x
+    v, c = minimizer(*unpack(x), K); V2 = (abs(np.exp(1j * np.outer(grid, np.arange(6))) @ v) ** 2).max()
+    print(f"branch A, M={M:.2f}: cost^2-(1+4M^2)={c-1-4*M*M:+.5f}  V_A={np.sqrt(V2):.4f}  V_B={1+2*M:.4f}")

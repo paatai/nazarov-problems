@@ -1,0 +1,1 @@
+n=  10: n^2 e = 0.0960, n^2 <|grad a|^2>/2 = 1.8070, n^3 Var a = 0.6702, n D = -0.6522 (direct exponentials -0.7098), min(b-a) = -2.4e-01

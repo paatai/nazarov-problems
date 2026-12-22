@@ -114,3 +114,14 @@ L = Re(e^{i phi}C), t = r e^{i phi}, s = -t + O(1), D_l = U cut {L < l}, l below
 - (Z2) with gamma(N-s)/gamma(N) -> rho_-(s), rho_-(x) -> 0 along the ray: the two unknowns int z^2 dPhi_N and R_2(N) have a non-degenerate 2x2 system, so j = 2 works for every gamma of positive type in the direction phi, not only for exact exponentials.
 - Products Phi_{s1}Phi_{s2}: N dev = (1-kappa_0) gamma(N) u, u/((r1-1)(r2-1)) = (1/2)(sigma_1-sigma_2)(sigma_1-sigma_2+s1-s2), sigma = s/(r-1), r = e^{-bs} (found numerically, exact to 8 digits). So l(phi_1 phi_2) = theta_1 + theta_2 + C [T_1T_2 - s1 s2/4], T = (s/2) coth(bs/2): a rank two form is left undetermined.
 - Counting argument (Euler formula, girth >= 8 in the bipartite graph) fails for infinite supports.
+
+## 15. Sharper form of the plan (12:05 PT), for a next attempt. Nothing here is proved.
+Set-up: special axis t = ir, G = gamma - b, v = u - b, n_0(y), n_2(y) = push-forwards under y = Re C of dA and |v|^2 dA (cut off at a level of Im C). Both are POSITIVE. Identity (J): the Fourier transforms satisfy  n_2^(2r) = -G(ir) conj(G(-ir)) n_0^(2r) + small, for all large r.
+G(ir) conj(G(-ir)) = F(ir) e^{2i beta r}, F(t) = G(t) conj(G(conj t)) e^{-2 beta t}, F >= 0 on (0,oo), F analytic, slowly varying in the right half plane, |F(ir)| ~ r^{2 kappa}, -1 < kappa <= 0, arg F(ir) ~ pi kappa.
+So n_2 = -(one-sided fractional integral of order 2|kappa| of n_0, shifted by beta) + smooth. The fractional integral has a POSITIVE kernel. n_0 has a singularity |y-y_p|^{2 tau_* - 1} at the zeros of highest multiplicity, tau_* = 1/(m_*+1).
+ (1) If tau_* + |kappa| <= 1/2, the right side tends to -infinity somewhere, but n_2 >= 0: contradiction. No information on nearly coinciding zeros is needed.
+ (2) Otherwise n_2^ is integrable, n_2 is bounded and continuous, so v(p) = 0 at every zero p of C' with (l+1)/(m+1) <= 1/2 (m multiplicity, l order of vanishing of g'+b at p). In particular u = b at ALL SIMPLE zeros of C'.
+ So S_b = zbar + (u-b)/C' has poles only at multiple zeros of C'. If there are none: S_b is entire, contradiction.
+ (3) A pole of S_b at a multiple zero cannot disappear in nearby blow-up limits (its residue would jump), so such a zero never splits into simple ones.
+ Left: S_b with poles at multiple zeros only, of order < (m+1)/2, which may come close to each other. This is a much smaller gap than the one named in constructor_A2.md, 5.3.
+ To be written first: (J) with its boundary term (items 7, 8 above), and the regularity of F.

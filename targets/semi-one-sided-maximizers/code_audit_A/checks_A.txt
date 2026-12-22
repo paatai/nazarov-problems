@@ -1,0 +1,5 @@
+(1) derivative of e^{2 mu(T)} cost^2 in real directions: rel. error 1.82e-23 ; (2) int |D||v|^2 dmu = sum q|v(q)|^2: rel. error 1.66e-36
+(3) |D| as an integral at a maximum: rel. error 3.6e-12; int (V^2-g)w dm / ((V^2/pi) cot(pi eta/2)) >= 1.3438 (must be >= 1)
+(4) U = Lambda^2/D^2 for M = 5, n = 400: 12.6957 , (2n/M)^(1/2) = 12.6491 ; D(1.0275,4) = 16.240017
+    cost of the measure of [S5b, Section 5, item 3]: 13.293203
+(5) Corollary 3: violations of the displayed inequalities in 300 random parameter sets: 0
