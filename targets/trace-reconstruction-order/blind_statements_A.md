@@ -32,6 +32,16 @@ for every function f : {0,1,⊥}^n -> [-1,1] of size at most k.
 (The words may depend on n and k.) Moreover, for k = 1 the bound can be taken as exp(-c_q n^{1/3} (log n)^{-2/3}) with
 c_q > 0 depending only on q.
 
+## Theorem 1' (bounded statistics of low degree)
+
+Say that f : {0,1,⊥}^n -> R has *degree at most k* if f is a finite sum of functions each of which depends on at most k
+coordinates of Y. With n_0(q), c_0 and the words x, y of Theorem 1 (for the same n and k; n_0 may have to be enlarged):
+
+    |E f(Y(x)) - E f(Y(y))| <= exp(-n^{1/(8k)})
+
+for every f : {0,1,⊥}^n -> [-1,1] of degree at most k. (Example: every polynomial of degree at most k in the letters of the
+zero-padded trace whose values on {0,1}^n lie in [-1,1].)
+
 ## Corollary 2 (size of the queries against the tolerance)
 
 Let q in (0,1) be fixed, n >= n_0(q) and 1 <= k <= c_0 log n / log log n. Every size-k statistical-query algorithm for
@@ -39,7 +49,10 @@ worst-case trace reconstruction on {0,1}^n must use tolerance tau < exp(-n^{1/(7
 (a) for queries of size 2 (two arbitrary, not necessarily consecutive, positions of the trace) the tolerance must be at most
     exp(-n^{1/14}), which is smaller than every negative power of n;
 (b) if an algorithm of this kind works with tolerance exp(-(log n)^A) for some A >= 1, then
-    k > min( log n / (7 A log log n), c_0 log n / log log n ).
+    k > min( log n / (7 A log log n), c_0 log n / log log n );
+(c) if a [-1,1]-valued function f of degree at most k of the padded trace satisfies |E f(Y(x)) - E f(Y(y))| >= exp(-(log n)^A)
+    for every pair of different words x, y in {0,1}^n (f may depend on the pair), then
+    k >= min( log n / (8 A log log n), c_0 log n / log log n ).
 
 ## Proposition 3 (pair statistics of two different 0/1 sequences)
 

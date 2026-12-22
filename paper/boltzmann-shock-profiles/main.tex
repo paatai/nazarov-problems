@@ -1,0 +1,1135 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Shock profiles of the Boltzmann equation at every Mach number},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ax}{\mathbf{e}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cD}{\mathfrak{D}}
+\newcommand{\Par}{\mathcal{C}}
+\newcommand{\jj}{\mathsf{j}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\pe}{\perp}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[Boltzmann shock profiles at every Mach number]{Shock profiles of the Boltzmann equation\\ at every Mach number}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 82C40, 76P05; Secondary 35Q20, 76L05, 35C07}
+\keywords{Boltzmann equation, shock profile, travelling wave, hard spheres, cut-off potentials, entropy production, Rankine--Hugoniot conditions, discrete velocity models}
+
+\begin{abstract}
+We prove that the Boltzmann equation for hard spheres has a shock profile at every Mach number larger than one. That is, for every pair of Maxwellians that satisfies the Rankine--Hugoniot relations and the entropy condition there is a positive travelling wave that joins them. So far this was known only for weak shocks. The profile has constant fluxes, finite entropy production and moments of every order, and the bounds of the moments, in natural units, do not depend on the Mach number. We also show that its density is bounded, that it has Gaussian tails in velocity, and that it is continuous in space and converges to the two Maxwellians in $L^1$ with a Gaussian weight. The existence result extends to the kernels $|v-v_*|^\gamma\,b(\cos\theta)$ with $0\le\gamma\le1$ and bounded $b\ge0$, $b\not\equiv0$, that is, to hard potentials with angular cut-off and to Maxwell molecules with cut-off. The proof does not continue from weak shocks. We approximate the equation by finite systems with exact collisions, for which a topological argument gives an orbit between the two equilibria; we prove bounds for these orbits that depend only on the fluxes; and we pass to the limit by means of the entropy production.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+A planar shock wave in a rarefied gas is a travelling wave $F(t,x,v)=f(x\cdot\ax-st,v)$ of the Boltzmann equation, $\ax\in\Sph$, that tends to two different Maxwellians far away from the front. By a Galilean transformation one may assume $s=0$. We write $v=(\xi,v_\pe)\in\R\times\R^2$, where $\xi=v\cdot\ax$ is the component of the velocity in the direction of the wave. Then $f=f(x,v)$, $x\in\R$, solves the stationary equation
+\begin{equation}\label{eq:B}
+\xi\,\partial_xf=Q(f,f),\qquad x\in\R,\ v\in\R^3 .
+\end{equation}
+For hard spheres
+\begin{gather}\label{eq:Q}
+Q(f,f)(v)=\int_{\R^3}\int_{\Sph}|v-v_*|\,\bigl(f(v')f(v_*')-f(v)f(v_*)\bigr)\,d\sigma\,dv_*,\\
+\label{eq:post}
+v'=\frac{v+v_*}2+\frac{|v-v_*|}2\,\sigma,\qquad v_*'=\frac{v+v_*}2-\frac{|v-v_*|}2\,\sigma ,
+\end{gather}
+where $d\sigma$ is the normalized surface measure on the unit sphere $\Sph$; a constant factor in front of $Q$ can be absorbed in $x$. The end states are Maxwellians
+\begin{equation}\label{eq:M}
+M_\pm(v)=\frac{\rho_\pm}{(2\pi T_\pm)^{3/2}}\,\exp\Bigl(-\frac{|v-u_\pm\ax|^2}{2T_\pm}\Bigr),\qquad\rho_\pm,T_\pm>0 .
+\end{equation}
+Mass, momentum and energy are conserved in collisions, so the three fluxes $\int\xi(1,\xi,|v|^2)f\,dv$ do not depend on $x$. This gives the Rankine--Hugoniot conditions
+\begin{equation}\label{eq:RH}
+\rho_+u_+=\rho_-u_-,\qquad\rho_+(u_+^2+T_+)=\rho_-(u_-^2+T_-),\qquad u_+^2+5T_+=u_-^2+5T_- .
+\end{equation}
+(For a nonzero mass flux the mean velocities orthogonal to $\ax$ are equal, and a Galilean transformation removes them. This is why they do not appear in \eqref{eq:M}.) We assume $u_->0$ and
+\begin{equation}\label{eq:Lax}
+u_-^2>\tfrac53T_- ,
+\end{equation}
+which means that the Mach number $\mathcal M=u_-(\frac53T_-)^{-1/2}$ of the state in front of the shock is larger than one. For given $\rho_-,u_-,T_-$ the conditions \eqref{eq:RH} have then exactly one other solution $(\rho_+,u_+,T_+)$ with $\rho_+,T_+>0$. The question is whether \eqref{eq:B} has a solution $f\ge0$ with $f(x,\cdot)\to M_-$ as $x\to-\infty$ and $f(x,\cdot)\to M_+$ as $x\to+\infty$. Such a solution is called a \emph{shock profile}.
+
+Up to now the answer was known for weak shocks only, that is, for $\mathcal M$ close to $1$. Pogan and Zumbrun \cite[Section~1.3]{PZ1} call the existence and structure of shocks of large amplitude ``one of the fundamental open problems in the theory'', and Nazarov and Zumbrun \cite[Section~5]{NZ} write that the ``existence of large Boltzmann shocks [\dots] is a major open problem''. For hard spheres the question is entry~378 of the recent list \cite{AIM}.
+
+\subsection{Results}\label{ss:results}
+A \emph{mild solution} of \eqref{eq:B} is a measurable function $f\ge0$ on $\R\times\R^3$ such that, for almost every $v$, the gain term and the loss term of $Q(f,f)(\cdot,v)$ are in $L^1_{\loc}(\R)$, the function $f(\cdot,v)$ is, after a change on a null set, locally absolutely continuous, and \eqref{eq:B} holds for almost every $x$. We call a function or a measure on $\R^3$ \emph{symmetric} if it is invariant under rotations about the axis $\R\ax$. Put
+\begin{equation}\label{eq:J}
+j=\rho_-u_-,\quad P=\rho_-(u_-^2+T_-),\quad E=\rho_-u_-(u_-^2+5T_-),\qquad a=\frac Pj=u_-+\frac{T_-}{u_-} .
+\end{equation}
+These are the fluxes $\int\xi(1,\xi,|v|^2)M_-\,dv=(j,P,E)$ of $M_-$ and, by \eqref{eq:RH}, of $M_+$. The number $a$ is a velocity; it satisfies $a^2\le\frac{64}{25}u_-^2$, and $u_\pm^2+3T_\pm\le3a^2$. For a density $f$ let
+\begin{equation}\label{eq:D}
+D(f)=\frac14\iiint|v-v_*|\,\bigl(f'f_*'-ff_*\bigr)\log\frac{f'f_*'}{ff_*}\,d\sigma\,dv\,dv_*\in[0,\infty]
+\end{equation}
+be the entropy production, with the usual notation $f'=f(v')$, $f_*=f(v_*)$, $f_*'=f(v_*')$.
+
+\begin{theorem}\label{thm:main}
+Let $\rho_-,u_-,T_->0$ with $u_-^2>\frac53T_-$, let $(\rho_+,u_+,T_+)$ be the other solution of \eqref{eq:RH} and let $M_\pm$ be the Maxwellians \eqref{eq:M}. Then the Boltzmann equation \eqref{eq:B} for hard spheres has a mild solution $f$ on $\R\times\R^3$ with $f>0$ almost everywhere and with the following properties. Let $\rho(x)=\int f(x,v)\,dv$.
+\begin{enumerate}
+\item[(a)] For almost every $x$, $f(x,\cdot)$ is symmetric and $\int\xi\,(1,\xi,|v|^2)f(x,v)\,dv=(j,P,E)$.
+\item[(b)] For every $s\ge2$ there is a constant $C_s$, depending only on $s$, such that $\int|v|^sf(x,v)\,dv\le C_sPa^{s-2}$ for almost every $x$.
+\item[(c)] $j^2/P\le\rho(x)<\infty$ for almost every $x$, $\rho\in L^1_{\loc}(\R)$, and $\int_\R D(f(x,\cdot))\,dx<\infty$.
+\item[(d)] $f$ tends to $M_-$ as $x\to-\infty$ and to $M_+$ as $x\to+\infty$ in the following sense: $\int\psi f(x,v)\,dv\to\int\psi M_\pm\,dv$ for every continuous $\psi$ with compact support in $\{\xi\ne0\}$, and for every $\eps>0$ the measure of $\{x\in[y,y+1]:\|f(x,\cdot)-M_\pm\|_{L^1(\R^3)}>\eps\}$ tends to $0$ as $y\to\pm\infty$.
+\end{enumerate}
+\end{theorem}
+
+There is no smallness condition, and the constants in (b) do not depend on the Mach number. By (b), (c) and $P=a^2j^2/P$ the mean of $|v|^2$ per particle is at most $C_2a^2$ at every point of the profile. The next theorem says that the convergence takes place for every $x\to\pm\infty$ in a strong norm, and that the density is bounded.
+
+\begin{theorem}\label{thm:structure}
+The solution $f$ in Theorem~\ref{thm:main} has, after a change on a null set, the following additional properties. Here $R$, $c$ and $C'$ are positive constants that depend only on $(j,P,E)$, and $c_0$ and $C$ are absolute positive constants.
+\begin{enumerate}
+\item[(a)] For all $x\in\R$: $\ \rho(x)\le R$; $\ \int_{\R^2}f(x,\xi,v_\pe)\,dv_\pe\le R$ for almost every $\xi$; and $\int|v-v_*|f(x,v_*)\,dv_*\ge c(1+|v|)$ for all $v$.
+\item[(b)] With $b_0=c_0/a^2$ we have $\int\bigl(e^{b_0|v|^2}-1\bigr)f(x,v)\,dv\le Cj^2/P$ for all $x\in\R$.
+\item[(c)] $\|f(x,\cdot)-f(x',\cdot)\|_{L^1(\R^3)}\le C'|x-x'|^{1/2}$ for $|x-x'|\le1$, and for every $b<b_0$
+\[
+\int e^{b|v|^2}\,|f(x,v)-M_\pm(v)|\,dv\longrightarrow0\qquad(x\to\pm\infty).
+\]
+\item[(d)] $\int_I\int f|\log f|\,dv\,dx\le C'(1+|I|)$ for every interval $I$, the gain and the loss term of $Q(f,f)$ are in $L^\infty(\R;L^1(\R^3))$, and \eqref{eq:B} holds in the sense of distributions on $\R\times\R^3$.
+\end{enumerate}
+\end{theorem}
+
+In particular $f$ is continuous in $x$ with values in $L^1((1+|v|^2)\,dv)$, has locally finite entropy, solves \eqref{eq:B} in the sense of distributions and converges to $M_\pm$ in $L^1((1+|v|^2)\,dv)$. This is the form in which the question is stated in \cite{AIM}.
+
+The existence theorem is not restricted to hard spheres. Let $0\le\gamma\le1$, let $b:[-1,1]\to[0,\infty)$ be bounded and measurable and not equal to $0$ almost everywhere, and replace $|v-v_*|\,d\sigma$ in \eqref{eq:Q} and \eqref{eq:D} by
+\begin{equation}\label{eq:kernel}
+|v-v_*|^\gamma\,b(\cos\theta)\,d\sigma,\qquad\cos\theta=\sigma\cdot\frac{v-v_*}{|v-v_*|} .
+\end{equation}
+For $0<\gamma\le1$ these are hard potentials with angular cut-off, for $\gamma=0$ Maxwell molecules with cut-off.
+
+\begin{theorem}\label{thm:kernels}
+Let $M_\pm$ be as in Theorem~\ref{thm:main}. The Boltzmann equation \eqref{eq:B} with the kernel \eqref{eq:kernel} has a mild solution $f$ with $f>0$ almost everywhere that satisfies {\rm(a)}, {\rm(c)} and {\rm(d)} of Theorem~\ref{thm:main} and, instead of {\rm(b)}, the following bounds. There are constants $C_s$ that depend only on $s$, $\gamma$ and $b$ such that for almost every $x$
+\[
+\int|v|^2f(x,v)\,dv\le C_2a^2\rho(x)\qquad\text{and}\qquad\int|v|^sf(x,v)\,dv\le C_sPa^{s-2}\quad\text{for every }s>2 .
+\]
+\end{theorem}
+
+\subsection{What was known}\label{ss:known}
+The structure of shock waves is one of the first problems of kinetic theory in which the gas is far from equilibrium. Mott-Smith \cite{MS} proposed to approximate the profile by a combination of the two Maxwellians. Grad \cite{Gr} studied it with his system for thirteen moments, which has continuous profiles only up to a Mach number of about $1.65$; for general hyperbolic systems of balance laws such a restriction is a theorem of Boillat and Ruggeri \cite{BR}. Strong shocks were computed for the Boltzmann equation, for instance by Ohwada \cite{Oh} for hard spheres, and the limit of infinite Mach number was studied in \cite{CFG}.
+
+For the Boltzmann equation itself existence was known for weak shocks. Nicolaenko and Thurber \cite{NT} proved it for hard spheres, by bifurcation from the constant state, and Caflisch and Nicolaenko \cite{CN} for hard potentials with cut-off. Liu and Yu \cite{LY1} proved that weak profiles are positive, and constructed invariant manifolds for the stationary equation in \cite{LY2}. M\'etivier and Zumbrun \cite{MZ} gave another construction with sharp localization in velocity; Pogan and Zumbrun \cite{PZ2} obtained weak profiles from a centre manifold. More recent papers treat weak shocks for the Landau equation \cite{ABN}, for kernels without cut-off \cite{Wy}, and for cut-off kernels with $-3<\gamma\le1$, also for mixtures \cite{DLZ}. In \cite{PZ1,NZ} it is shown for hard spheres that solutions on a half-line that stay close to a Maxwellian in a weighted $L^2$ space decay exponentially and are smooth; no smallness of the shock is needed there, but the existence of the profile and the bounds in this space are assumed.
+
+Profiles of every amplitude were known for simpler models: for the Broadwell model, where they are explicit \cite{Br,Ca}, and for kinetic models of scalar conservation laws \cite{Go,CS}. For general discrete velocity models the known results are for weak shocks, by Bose, Illner and Ukai \cite{BIU} and by Bernhoff and Bobylev \cite{BB}; shock waves in a model with coplanar velocities were studied by Gatignol \cite{Ga}.
+
+For large data the stationary Boltzmann equation has been solved in a bounded slab. Arkeryd, Cercignani and Illner \cite{ACI} found measure solutions. Arkeryd and Nouri \cite{AN1,AN2} proved the existence of $L^1$ solutions for Maxwellian, hard and soft forces, with given ingoing data or diffuse reflection and a prescribed weighted mass. In \cite{AN2} they use the space variable $y$ with $dy=\rho\,dx$, which goes back to Krook \cite{Kr}, and they obtain compactness from the entropy production. We use both of these tools. On the whole line there are no boundary data; the bounds have to be derived from the fluxes, and one has to exclude that the transition between the two states is lost in the limit.
+
+As far as we know, Theorems~\ref{thm:main}--\ref{thm:kernels} are new.
+
+\subsection{Idea of the proof}\label{ss:idea}
+\emph{Finite systems.} In the variables $(\xi,|v|^2)$ all conservation laws of a symmetric gas are linear. So a lattice in these variables has collisions that conserve mass, momentum and energy exactly, and the Boltzmann equation can be approximated by finite systems of the form $\xi_iF_i'=Q_i(F)+\kappa(M_i[F]-F_i)$, which have the correct invariants, an $H$-theorem and, for the given fluxes, exactly two equilibria (Sections~\ref{s:systems} and~\ref{ss:rest}). The set $\cK$ of nonnegative states with the given fluxes is a compact convex polytope. Orbits leave $\cK$ through the faces $F_i=0$ with $\xi_i<0$. This exit set is a deformation retract of $\cK$, and a topological argument in the spirit of Wa\.zewski and Conley \cite{Wa,Co} shows that the two equilibria are joined by an orbit in $\cK$ (Section~\ref{s:orbit}). Here no smallness is used, and nothing is continued from weak shocks.
+
+\emph{Energy.} For hard spheres the first component $\xi'$ of the velocity after a collision is uniformly distributed on an interval of length $|v-v_*|$. This has two consequences. The factor $|v-v_*|$ of the kernel cancels, so the rate at which particles with $\xi'$ near a given value are produced is bounded, also at $\xi'=0$. And a collision increases $|\xi|+|\xi_*|$ in the mean by at least $\frac12|v-v_*|-|\xi|-|\xi_*|$. The flux of $|\xi|$ is $\int\xi|\xi|f\,dv\in[-P,P]$; so its production is bounded, and this controls $\int|v|^2f\,dv$ in the mean over a mean free path. With the first property we get the bound $\int|v|^2f\,dv\le C_2P$ at every point. For $s>2$ the dissipation of $\int|v|^sf\,dv$ controls its flux, and this bounds all moments (Section~\ref{s:apriori}).
+
+\emph{Compactness.} The fixed energy flux has to be carried through every point by particles whose speed is not small. In a dense gas with bounded energy density they would be fast particles in a cold gas, and this costs an entropy production of order $\rho\log\rho$. Since the total entropy production is fixed by the fluxes, the density is bounded in $L\log L$ (Section~\ref{s:dense}). A weak limit of velocity distributions with bounded entropy production is a Dirac mass or has a density; the first case is excluded by the fluxes. Therefore no mass concentrates on the plane $\xi=0$, and one can pass to the limit in the equation (Section~\ref{s:compact}). The approximating profiles could break into several pieces that move apart. Every piece costs a fixed amount of entropy, and all intermediate states are $M_-$ or $M_+$; so there are finitely many pieces, and one of them goes from $M_-$ to $M_+$ (Section~\ref{s:proof}).
+
+\emph{Other kernels.} For $\gamma<1$ fast particles have long free paths, and the argument for the energy and for the moments breaks down. In Section~\ref{s:kernels} we give different a priori bounds. They are proved separately for each dyadic shell $\{4^l\le|v|<4^{l+1}\}$ of speeds, on windows whose length is the free path of the shell, and then summed over all fast shells.
+
+\subsection{What remains open}\label{ss:open}
+We do not know whether the profile is unique up to translations, whether it is stable, whether $\rho$, $u$ and $T$ are monotone or how wide it is. We do not prove pointwise bounds, smoothness or a rate of convergence as $x\to\pm\infty$ for strong shocks. In particular we do not know whether the Gaussian tails in Theorem~\ref{thm:structure} are good enough for the weighted $L^2$ spaces in \cite{PZ1,NZ}. Kernels without angular cut-off, soft potentials and the limit $\mathcal M\to\infty$ are not treated.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\section{Collisions of hard spheres}\label{s:coll}
+
+\subsection*{Conventions}
+$C$ and $c$ denote positive absolute constants, $C_s,c_s$ positive constants that depend only on $s$; they may change from line to line. Constants that depend also on $J:=(j,P,E)$ are announced. We write $\log_+t=\max(\log t,0)$ and $\log_+0=0$. In a sum over pairs, or in connection with a collision of $v$ and $v_*$ with parameter $\sigma\in\Sph$, we use
+\[
+g=|v-v_*|,\qquad r=\frac g2,\qquad V=\frac{v+v_*}2,\qquad m=\frac{\xi+\xi_*}2,\qquad S=|v|^2+|v_*|^2=|v'|^2+|v_*'|^2 .
+\]
+$\Ex_\sigma$ and $\Pb_\sigma$ are expectation and probability for $\sigma$ uniformly distributed on $\Sph$.
+
+\begin{lemma}\label{l:coll}
+Let $v\ne v_*$ and let $\sigma$ be uniformly distributed on $\Sph$.
+\begin{enumerate}
+\item[(i)] $\xi'$ is uniformly distributed on $[m-r,m+r]$, and $\xi_*'=2m-\xi'$. Moreover $|v'|^2=\frac S2+2r|V|\mu$ and $|v_*'|^2=\frac S2-2r|V|\mu$ with $\mu$ uniformly distributed on $[-1,1]$, and $2r|V|\le\frac S2$.
+\item[(ii)] $\Ex_\sigma(|\xi'|+|\xi_*'|)\ge r$.
+\item[(iii)] For every measurable $\psi\ge0$, $\displaystyle g\,\Ex_\sigma\psi(v')\le\int_{|t|\le\sqrt S}\sup\{\psi(w):w=(t,w_\pe),\ |w|\le\sqrt S\}\,dt$.
+\item[(iv)] For $\delta>0$: $\Pb_\sigma(|\xi'|<\delta)\le\delta/r$, $\Pb_\sigma(|v_\pe'|<\delta)\le\delta/r$, $\Pb_\sigma(|v'|<\delta)\le4\delta^2/r^2$. The same holds for $v_*'$.
+\item[(v)] For $s\ge2$: $\Ex_\sigma(|v'|^s+|v_*'|^s)\le\frac4{s+2}\,S^{s/2}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $\ax'$ is a unit vector, then $\sigma\cdot\ax'$ is uniformly distributed on $[-1,1]$ by Archimedes' theorem. With $\ax'=\ax$ and $\ax'=V/|V|$ this gives (i); $r^2+|V|^2=\frac S2$ implies $2r|V|\le\frac S2$. (ii) $|\xi'|+|\xi_*'|\ge|\xi'-\xi_*'|=2r|\sigma\cdot\ax|$, whose mean is $r$. (iii) The density of $\xi'$ is $\frac1{2r}=\frac1g$ on its interval, and $|v'|\le\sqrt S$. (iv) The first two inequalities follow from the law of $\xi'$ and of $v'\cdot\ax'$ for $\ax'\perp\ax$. If $|V|\le\frac r2$, then $|v'|\ge\frac r2$ and the third one is trivial. If $|V|>\frac r2$, then by (i) the probability is at most $\delta^2/(4r|V|)\le\delta^2/(2r^2)$. (v) By (i) the left side is twice the mean of $z^{s/2}$ over an interval with centre $\frac S2$ that is contained in $[0,S]$. As $z^{s/2}$ is convex, this is at most twice the mean over $[0,S]$.
+\end{proof}
+
+\begin{lemma}\label{l:K}
+Let $K(\tau)=\bigl(1+\log_+\frac1\tau\bigr)e^{-\tau/4}$ for $\tau>0$. There is an absolute constant $C$ such that for all $s\ge2$ and $S,\tau>0$
+\[
+\int_{|t|\le\sqrt S}\frac1{|t|}\,\sup_{|t|\le w\le\sqrt S}\Bigl(w^s\,e^{-\tau w/(2|t|)}\Bigr)\,dt\le C\,S^{s/2}K(\tau).
+\]
+\end{lemma}
+\begin{proof}
+Since $w^s\le S^{(s-2)/2}w^2$ we may take $s=2$, and by scaling $S=1$. For $0<t\le\min(\tau,1)$ and $w\ge t$ we have $w^2e^{-\tau w/(2t)}\le e^{-\tau/4}w^2e^{-\tau w/(4t)}\le Ce^{-\tau/4}(t/\tau)^2$, and $\int_0^\tau(t/\tau)^2\frac{dt}t=\frac12$. If $\tau<1$, the supremum is at most $1$ for $\tau<t\le1$, and $\int_\tau^1\frac{dt}t=\log\frac1\tau$.
+\end{proof}
+
+For $A,B>0$ and $L\ge2$
+\begin{equation}\label{eq:AB}
+(A-B)\log\frac AB\ge\tfrac12\log L\,(A-LB).
+\end{equation}
+Indeed, if $A>LB$, then $A-B\ge\frac12A$ and $\log\frac AB\ge\log L$; otherwise the right side is not positive.
+
+\section{Finite systems with exact collisions}\label{s:systems}
+
+\subsection{Reduced variables}\label{ss:reduced}
+For $v\in\R^3$ let $z(v)=(\xi,|v|^2)\in\Par:=\{(\xi,e)\in\R^2:e\ge\xi^2\}$. For $z=(\xi,e)\in\Par$ let $\varkappa_z$ be the uniform probability measure on the ring $\{v:v\cdot\ax=\xi,\ |v|^2=e\}$. A symmetric function $f$ is a function of $z(v)$. Since $dv=\frac12\,d\xi\,d(|v_\pe|^2)\,d\phi$ with the angle $\phi$ of $v_\pe$, the image of $f\,dv$ under $z$ is $\pi f\,d\xi\,de$. In a collision all conservation laws are linear in $z$:
+\begin{equation}\label{eq:cons}
+z(v)+z(v_*)=z(v')+z(v_*') .
+\end{equation}
+For $Z,w\in\R^2$ with $\frac12(Z\pm w)\in\Par$ let $v$, $v_*$ and $\sigma$ be independent, distributed according to $\varkappa_{(Z+w)/2}$, $\varkappa_{(Z-w)/2}$ and $d\sigma$, and let $w'=z(v')-z(v_*')$. Let $\cW_Z$ be the measure on $\R^2\times\R^2$ given by
+\[
+\cW_Z(dw,dw')=dw\,\Ex\bigl[g\,\one_{\{w'\in dw'\}}\bigr]
+\]
+on the set of these $w$, and by $0$ on its complement.
+
+\begin{lemma}\label{l:sym}
+For every $Z\in\R^2$ the measure $\cW_Z$ is invariant under $(w,w')\mapsto(w',w)$, $(w,w')\mapsto(-w,w')$ and $(w,w')\mapsto(w,-w')$. It does not charge $\ell\times\R^2$ and $\R^2\times\ell$ for any line $\ell\subset\R^2$.
+\end{lemma}
+\begin{proof}
+The measure $g\,dv\,dv_*\,d\sigma$ is invariant under the involution $(v,v_*,\sigma)\mapsto(v',v_*',(v-v_*)/g)$. In the variables $(Z,w,w')$, after integration over the angles, it is a constant times $dZ\,\cW_Z(dw,dw')$. This proves the first symmetry for almost every $Z$. For $\varphi,\psi\in C_c(\R^2)$ the function $Z\mapsto\iint\varphi(w)\psi(w')\,\cW_Z(dw,dw')$ is continuous, because the law of $w'$, weighted with $g$, depends continuously on $(Z,w)$ as long as $\frac12(Z\pm w)\in\Par$, and $\{w:\frac12(Z+w)\in\partial\Par\text{ or }\frac12(Z-w)\in\partial\Par\}$ is a null set. So the first symmetry holds for every $Z$. The other two follow from the exchange of $v$ and $v_*$ and from $\sigma\mapsto-\sigma$. Since $\ell$ is a null set, $\cW_Z(\ell\times\R^2)=0$; then $\cW_Z(\R^2\times\ell)=0$ by the first symmetry.
+\end{proof}
+
+\subsection{The lattice}\label{ss:lattice}
+Let $n$ be a large integer and
+\[
+N=n,\qquad\eta=\frac1n,\qquad h=e^{-n^3},\qquad\kappa=e^{-2n^3}.
+\]
+Let $\mathcal D_n=\{(\xi,e):|\xi|\ge\eta,\ e\ge\xi^2+\eta^2,\ e\le N^2\}$, and let $\cV=\cV_n$ be the set of all $i\in h(\Z+\frac12)\times h\Z$ with $i+[-2h,2h]^2\subset\mathcal D_n$. This is a finite set, symmetric under $\xi\mapsto-\xi$. For $i\in\cV$ we write
+\[
+i=(\xi_i,e_i),\qquad|v_i|=\sqrt{e_i},\qquad|v_{i\pe}|=\sqrt{e_i-\xi_i^2},\qquad\varphi_i=(1,\xi_i,e_i)\in\R^3 .
+\]
+Let $\square=[-h,h)^2$. For $i,i_*,k,k_*\in\cV$ with $i+i_*=k+k_*=:Z$ put
+\begin{equation}\label{eq:rates}
+\Gamma_{ii_*}^{kk_*}=(2h)^{-2}\,\cW_Z\bigl((i-i_*+\square)\times(k-k_*+\square)\bigr),
+\end{equation}
+and $\Gamma_{ii_*}^{kk_*}=0$ if $i+i_*\ne k+k_*$. By Lemma~\ref{l:sym}
+\begin{equation}\label{eq:Gsym}
+\Gamma_{ii_*}^{kk_*}=\Gamma_{kk_*}^{ii_*}=\Gamma_{i_*i}^{kk_*}=\Gamma_{ii_*}^{k_*k}\ge0 .
+\end{equation}
+
+These rates have the following meaning. Given $i,i_*\in\cV$, choose $\zeta\in\square$ uniformly, then $v$, $v_*$, $\sigma$ independently according to $\varkappa_{i+\zeta/2}$, $\varkappa_{i_*-\zeta/2}$ and $d\sigma$. Let $\Ex_{ii_*}$ be the expectation in this experiment. The rings lie in $\mathcal D_n$, and
+\begin{equation}\label{eq:Sexact}
+S=|v|^2+|v_*|^2=e_i+e_{i_*} .
+\end{equation}
+For $Z=i+i_*$ the cells $k-k_*+\square$, where $k$ runs through $h(\Z+\frac12)\times h\Z$ and $k_*=Z-k$, form a partition of $\R^2$. So the outcome $w'$ determines $k$ and $k_*$ with $k+k_*=i+i_*$, and the components of $z(v')-k$ and $z(v_*')-k_*$ are at most $\frac h2$ in absolute value. The collision is \emph{allowed} if $k,k_*\in\cV$; let $\cA$ be this event. Then for every function $\psi$ on $\cV$
+\begin{equation}\label{eq:mean}
+\sum_{k,k_*}\Gamma_{ii_*}^{kk_*}\,(\psi_k+\psi_{k_*}-\psi_i-\psi_{i_*})=\Ex_{ii_*}\bigl[g\,\one_\cA(\psi_k+\psi_{k_*}-\psi_i-\psi_{i_*})\bigr].
+\end{equation}
+
+\begin{lemma}\label{l:allowed}
+There is an absolute $n_0$ such that for $n\ge n_0$, $\lambda\in(0,1]$ and all $v,v_*$ with $z(v),z(v_*)\in\mathcal D_n$: if $\min(|v|,|v_*|)\le\lambda N$ or $\min(|v|,|v_*|)\le\lambda\max(|v|,|v_*|)$, then
+\[
+\Pb_\sigma(\cA^c)\le\frac{8\eta}r+\frac2{N^2}+2\lambda^2 .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\lambda^2\le\frac12$. For $n\ge n_0$ the event $\cA$ contains the event that $|\xi'|,|\xi_*'|,|v_\pe'|,|v_{*\pe}'|\ge2\eta$ and $|v'|^2,|v_*'|^2\le N^2-1$. By Lemma~\ref{l:coll}(iv) the first four conditions fail with probability at most $8\eta/r$. In both cases $S\le(1+\lambda^2)N^2$. By Lemma~\ref{l:coll}(i) $\Pb_\sigma(|v'|^2>N^2-1)=\frac12(1-H)_+$ with $H=(N^2-1-\frac S2)/(2r|V|)\ge2(N^2-1)/S-1\ge2(1-N^{-2})(1-\lambda^2)-1\ge1-2\lambda^2-2N^{-2}$, and the same holds for $v_*'$.
+\end{proof}
+
+\subsection{The system}\label{ss:system}
+For $F=(F_i)\in[0,\infty)^\cV$ put $\rho=\sum_iF_i$ and $m_s=\sum_iF_i|v_i|^s$, $s>0$. Let
+\begin{equation}\label{eq:K}
+\cK=\cK_n=\Bigl\{F\in[0,\infty)^\cV:\ \sum_i\xi_iF_i\varphi_i=J\Bigr\},\qquad J=(j,P,E).
+\end{equation}
+For $F\in\cK$ we have $\sum\xi_i^2F_i=P$ and $|\xi_i|\ge\eta$. So $\rho\le n^2P$, and $\cK$ is a compact convex polytope. A \emph{Maxwellian} on $\cV$ is a vector $M=(e^{\alpha\cdot\varphi_i})_{i\in\cV}$, $\alpha\in\R^3$. We consider the system
+\begin{equation}\label{eq:sys}
+\xi_i\,F_i'=\cN_i(F):=Q_i(F)+\beta(F)\,(M_i[F]-F_i),\qquad Q_i(F)=\sum_{i_*,k,k_*}\Gamma_{ii_*}^{kk_*}(F_kF_{k_*}-F_iF_{i_*}),
+\end{equation}
+where $F'=dF/dx$, $M[F]$ is the Maxwellian with $\sum M_i[F]\varphi_i=\sum F_i\varphi_i$, and
+\begin{equation}\label{eq:beta}
+\beta(F)=\kappa+N\rho\,\chi\Bigl(\frac{m_2}{\rho N^2}\Bigr),
+\end{equation}
+where $\chi\in C^\infty(\R;[0,1])$, $\chi=0$ on $(-\infty,\theta_0]$, $\chi=1$ on $[2\theta_0,\infty)$ and $\theta_0=10^{-6}$. The second part of $\beta$ acts only on very hot states; it will turn out that such states do not occur. By \eqref{eq:Gsym} and \eqref{eq:mean}, for every function $\psi$ on $\cV$
+\begin{equation}\label{eq:weak}
+\sum_iQ_i(F)\psi_i=\frac12\sum_{i,i_*}F_iF_{i_*}\,\Ex_{ii_*}\bigl[g\,\one_\cA(\psi_k+\psi_{k_*}-\psi_i-\psi_{i_*})\bigr].
+\end{equation}
+Since $i+i_*=k+k_*$, this gives $\sum_iQ_i(F)\varphi_i=0$.
+
+\begin{lemma}\label{l:sys}
+There is $n_0(J)$ such that for $n\ge n_0(J)$ the following holds.
+\begin{enumerate}
+\item[(i)] $J=\sum_ig_i\varphi_i$ with suitable numbers $g_i>0$, $i\in\cV$.
+\item[(ii)] $M[F]$ exists, is unique, and is a smooth function of $F$ in a neighbourhood of $\cK$ in the affine space $\Lambda=\{F\in\R^\cV:\sum\xi_iF_i\varphi_i=J\}$.
+\item[(iii)] If $F\in\cK$ and $F_i=0$, then $\cN_i(F)>0$.
+\item[(iv)] For $\cH(F)=\sum_i\xi_i(F_i\log F_i-F_i)$ we have $\cH'=-\cD(F)$ along solutions of \eqref{eq:sys} in $\cK\cap\{F>0\}$, where
+\[
+\cD(F)=\frac14\sum_{i,i_*,k,k_*}\Gamma_{ii_*}^{kk_*}(F_kF_{k_*}-F_iF_{i_*})\log\frac{F_kF_{k_*}}{F_iF_{i_*}}+\beta(F)\sum_i(M_i[F]-F_i)\log\frac{M_i[F]}{F_i}\ge0 .
+\]
+$\cD(F)=0$ if and only if $F$ is a Maxwellian. The Maxwellians in $\cK$ are the rest points of \eqref{eq:sys} in $\cK$.
+\item[(v)] A Maxwellian $M\in\cK$ for which the matrix $\sum_i\xi_iM_i\,\varphi_i\otimes\varphi_i$ is invertible is a hyperbolic rest point of \eqref{eq:sys} in $\Lambda$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) We have $J=j(1,a,E/j)$ and
+\begin{equation}\label{eq:c0}
+\Delta:=E-\frac{P^2}j=j\Bigl(\frac Ej-a^2\Bigr)=jT_-\Bigl(3-\frac{T_-}{u_-^2}\Bigr)>0 .
+\end{equation}
+So $(a,E/j)$ is an interior point of $\Par$, hence for large $n$ an interior point of the convex hull of $\cV$, and therefore a combination of all points of $\cV$ with positive weights whose sum is $1$.
+
+(ii) Let $\mathbf m=\sum F_i\varphi_i$, $F\in\cK$. If $\mathbf m$ is not in the open cone $\{\sum g_i\varphi_i:g_i>0\}$, there is $q\in\R^3\setminus\{0\}$ with $q\cdot\mathbf m\le0\le q\cdot\varphi_i$ for all $i$, and not all $q\cdot\varphi_i$ are $0$. Then $F_i=0$ if $q\cdot\varphi_i>0$, so $q\cdot J=\sum\xi_iF_i\,q\cdot\varphi_i=0$; but $q\cdot J>0$ by (i). For $\mathbf m$ in the open cone the function $\alpha\mapsto\sum_ie^{\alpha\cdot\varphi_i}-\alpha\cdot\mathbf m$ is strictly convex and tends to $\infty$ at infinity. Its critical point gives $M[F]$, and the implicit function theorem gives the smoothness.
+
+(iii) The gain terms in $Q_i$ are nonnegative, the loss terms vanish for $F_i=0$, and $\beta M_i>0$.
+
+(iv) $\cH'=\sum_i\cN_i(F)\log F_i$. For $Q$ use \eqref{eq:Gsym}. For the second part note that $\sum_i(M_i-F_i)\log M_i=0$. If $\cD(F)=0$, then $F=M[F]$, because $\beta>0$. If $F$ is a Maxwellian, then $F_iF_{i_*}=F_kF_{k_*}$ whenever $i+i_*=k+k_*$, so $\cN(F)=0$. A rest point $F\in\cK$ is positive by (iii), and $\cD(F)=0$.
+
+(v) Let $\langle Y,Y'\rangle=\sum_iY_i\overline{Y_i'}/M_i$ and $\mathcal T=\{(M_i\,q\cdot\varphi_i)_i:q\in\mathbb C^3\}$. The derivative of $\cN$ at $M$ is $\mathsf L=\mathsf L_Q+\beta(M)(\Pi-1)$, where $\mathsf L_Q$ is symmetric and nonpositive with $\mathsf L_Q\mathcal T=0$, and $\Pi$, the derivative of $F\mapsto M[F]$, is the orthogonal projection onto $\mathcal T$. Let $\mathrm i\omega\,\xi Y=\mathsf LY$ with $\mathrm i=\sqrt{-1}$, $\omega\in\R$, $Y\ne0$ and $\sum\xi_iY_i\varphi_i=0$. Then $\mathrm i\omega\langle\xi Y,Y\rangle=\langle\mathsf LY,Y\rangle\le-\beta\|Y-\Pi Y\|^2$. The left side is imaginary, so $Y=\Pi Y\in\mathcal T$, $\mathsf LY=0$ and $\omega Y=0$. Hence $\omega=0$ and $Y=(M_i\,q\cdot\varphi_i)$ with $\sum\xi_iM_i(q\cdot\varphi_i)\varphi_i=0$, that is, $q=0$. This is a contradiction.
+\end{proof}
+
+An \emph{orbit} is a solution $F:\R\to\cK$ of \eqref{eq:sys}; constant orbits are allowed. On an orbit $F_i>0$ for all $i$: if $F_i(x_0)=0$, then by Lemma~\ref{l:sys}(iii) $F_i<0$ immediately before $x_0$ if $\xi_i>0$, and immediately after $x_0$ if $\xi_i<0$.
+
+\section{An orbit between two equilibria}\label{s:orbit}
+
+\begin{proposition}\label{p:orbit}
+Let $n$ be as in Lemma~\ref{l:sys}. Suppose that \eqref{eq:sys} has exactly two rest points $\mathsf M_-$ and $\mathsf M_+$ in $\cK$, that $\cH(\mathsf M_-)>\cH(\mathsf M_+)$, and that $\mathsf M_-$ is hyperbolic. Then there is an orbit $F$ with $F(x)\to\mathsf M_-$ as $x\to-\infty$ and $F(x)\to\mathsf M_+$ as $x\to+\infty$.
+\end{proposition}
+
+The proof is an application of Wa\.zewski's principle and of the idea of the Conley index \cite{Wa,Co}. The vector field $(\cN_i(F)/\xi_i)_i$ is smooth in a neighbourhood of $\cK$ in $\Lambda$. We multiply it by a cut-off function and get a smooth complete flow $\Phi^t$ on $\Lambda$; it is the flow of \eqref{eq:sys} as long as the orbit stays in $\cK$. Let $\cK^\circ=\cK\cap\{F>0\}$. Homology is singular homology with coefficients in $\Z/2$.
+
+\begin{proof}
+\emph{Step 1: the boundary.} Let $\cK^-$ be the set of all $F\in\cK$ with $F_i=0$ for some $i$ with $\xi_i<0$. By Lemma~\ref{l:sys}(iii) $F_i'=\cN_i/\xi_i$ has the sign of $\xi_i$ where $F_i=0$. So the points of $\cK^-$ leave $\cK$ immediately, points of $\cK\setminus\cK^-$ are mapped into $\cK^\circ$ by $\Phi^t$ for small $t>0$, and a complete orbit in $\cK$ lies in $\cK^\circ$.
+
+\emph{Step 2: $\cK^-$ is a strong deformation retract of $\cK$.} Let $y_i=g_i/\xi_i$ with the numbers $g_i>0$ of Lemma~\ref{l:sys}(i). Then $\sum\xi_iy_i\varphi_i=J$, so $y\in\Lambda$, and $y_i$ has the sign of $\xi_i$. For $F\in\cK$ put
+\[
+t(F)=\max_{\xi_i<0}\frac{|y_i|}{F_i+|y_i|}\in(0,1],\qquad\mathsf r(F)=y+t(F)(F-y)\in\Lambda .
+\]
+If $\xi_i>0$, then $\mathsf r(F)_i=(1-t)y_i+tF_i\ge0$. If $\xi_i<0$, then $\mathsf r(F)_i=t(F_i+|y_i|)-|y_i|\ge0$, with equality where the maximum is attained. So $\mathsf r$ is a continuous map from $\cK$ to $\cK^-$. It is the identity on $\cK^-$, since $t(F)=1$ there. As $\cK$ is convex, $\mathsf r$ is homotopic to the identity of $\cK$ relative to $\cK^-$.
+
+\emph{Step 3.} Let $\mathsf Z=\{F\in\cK:\Phi^t(F)\in\cK\text{ for all }t\ge0\}$. This is a compact set, disjoint from $\cK^-$. By Step 1 the exit time from $\cK$ is finite and continuous on $\cK\setminus\mathsf Z$, and the exit takes place in $\cK^-$. So $\cK^-$ is a strong deformation retract of $\cK\setminus\mathsf Z$. With Step 2
+\begin{equation}\label{eq:HKZ}
+H_*(\cK,\cK\setminus\mathsf Z)=0 .
+\end{equation}
+
+\emph{Step 4: two parts of $\mathsf Z$.} Suppose that there is no orbit from $\mathsf M_-$ to $\mathsf M_+$. For $F\in\mathsf Z$ the $\omega$-limit set is connected and consists of orbits in $\cK$ on which $\cH$ is constant, that is, of rest points, by Lemma~\ref{l:sys}(iv). So $\mathsf Z$ is the disjoint union of $A_-$ and $A_+$, where $A_\pm=\{F\in\mathsf Z:\Phi^t(F)\to\mathsf M_\pm\ (t\to\infty)\}$. We claim that $A_-$ and $A_+$ are closed. Otherwise there are $\{\alpha,\beta\}=\{+,-\}$ and $z_k\in A_\alpha$ with $z_k\to z\in A_\beta$. Let $\mathsf B\subset\Lambda$ be a small closed ball around $\mathsf M_\beta$ with $\mathsf M_\alpha\notin\mathsf B$. For suitable $t_k\to\infty$ we have $\Phi^{t_k}(z_k)\to\mathsf M_\beta$. The forward orbits of these points leave $\mathsf B$, at first exit times $s_k\to\infty$. Along a subsequence $\Phi^{t_k+s_k}(z_k)\to w\in\partial\mathsf B\cap\mathsf Z$, and $\Phi^{-t}(w)\in\mathsf B\cap\cK$ for all $t\ge0$. So the orbit of $w$ lies in $\cK$, is not constant, and tends to $\mathsf M_\beta$ as $t\to-\infty$. Since $\cH$ is strictly decreasing on it, it tends to the other rest point $\mathsf M_\alpha$ as $t\to\infty$, and $\cH(\mathsf M_\beta)>\cH(\mathsf M_\alpha)$. So $\beta=-$, $\alpha=+$, and we have an orbit from $\mathsf M_-$ to $\mathsf M_+$. This is a contradiction.
+
+By excision and \eqref{eq:HKZ}, for disjoint open neighbourhoods $O$ of $A_-$ and $O'$ of $A_+$ in $\cK$
+\begin{equation}\label{eq:HO}
+0=H_*(\cK,\cK\setminus\mathsf Z)\cong H_*(O,O\setminus A_-)\oplus H_*(O',O'\setminus A_+) .
+\end{equation}
+
+\emph{Step 5: the contradiction.} Let $T=T^s\oplus T^u$ be the splitting of the tangent space of $\Lambda$ at $\mathsf M_-$ into the stable and the unstable subspace, and $d=\dim T^u$. By the local stable manifold theorem there are an open neighbourhood $\mathsf U\subset\cK^\circ$ of $\mathsf M_-$ and a $C^1$ map $\pi:\mathsf U\to T^u$, whose derivative at $\mathsf M_-$ is the projection along $T^s$, such that for $z\in\mathsf U$: $\pi(z)=0$ if and only if $\Phi^t(z)\in\mathsf U$ for all $t\ge0$, and then $\Phi^t(z)\to\mathsf M_-$. There is $t_0$ with $\Phi^{t_0}(A_-)\subset\mathsf U\cap\{\pi=0\}$. Otherwise there are $z_k\in A_-$ and times $\tau_k\to\infty$ with $z_k\to z\in A_-$ and $\Phi^{\tau_k}(z_k)\notin\mathsf U$; as in Step 4 we get a nonconstant orbit in $\cK$ that tends to $\mathsf M_-$ as $t\to-\infty$ and therefore to $\mathsf M_+$ as $t\to\infty$, a contradiction. Since $A_-\cap\cK^-=\emptyset$, there is an open neighbourhood $O$ of $A_-$ in $\cK$ with $O\cap A_+=\emptyset$, $\Phi^t(O)\subset\cK$ for $0\le t\le t_0$, and $\Phi^{t_0}(O)\subset\mathsf U$. Let $\Theta=\pi\circ\Phi^{t_0}:O\to T^u$. Then $\Theta^{-1}(0)=A_-$. For a small ball $\mathsf B\subset T^u$ around $0$ consider $\iota:\mathsf B\to O$, $\iota(q)=\mathsf M_-+q$. The map $\Theta\circ\iota$ vanishes at $0$ and has there the derivative $e^{t_0L}|_{T^u}$, where $L$ is the linearization of the flow; this derivative is invertible. So $\Theta\circ\iota:(\mathsf B,\mathsf B\setminus\{0\})\to(T^u,T^u\setminus\{0\})$ induces an isomorphism of $H_d\cong\Z/2$. It factors through $H_d(O,O\setminus A_-)$, which is $0$ by \eqref{eq:HO}. This is a contradiction.
+\end{proof}
+
+\section{A priori estimates for orbits}\label{s:apriori}
+
+In this section $n_0$ denotes a large integer that depends on $J$, and $n_0(s)$ one that depends on $J$ and $s$; they may change from line to line. Let $\rho_*=j^2/P$. For $F\in\cK$ put $u=j/\rho$. By the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:el}
+\rho\ge\rho_*,\quad0<u\le a,\quad\rho u^2=ju\le P,\quad\sum_iF_i|\xi_i|\le(\rho P)^{1/2},\quad m_2\ge P,\quad\frac P\rho\le a^2,\quad\rho\le n^2P .
+\end{equation}
+For an orbit $F$ we often use the variable
+\begin{equation}\label{eq:y}
+y=\int_0^x\rho(x')\,dx' ,\qquad dy=\rho\,dx .
+\end{equation}
+Since $\rho_*\le\rho\le n^2P$, this is a bi-Lipschitz bijection of $\R$. In this variable
+\begin{equation}\label{eq:sysy}
+\xi_i\frac{dF_i}{dy}=\frac1\rho(\cG_i-L_iF_i),\qquad\cG_i=\sum_{i_*,k,k_*}\Gamma_{ii_*}^{kk_*}F_kF_{k_*}+\beta M_i[F],\quad L_i=\sum_{i_*,k,k_*}\Gamma_{ii_*}^{kk_*}F_{i_*}+\beta .
+\end{equation}
+Let $\cV_f=\{i\in\cV:|v_i|>N/51\}$ be the set of fast points and $\cV_s=\cV\setminus\cV_f$. If $m_2\le2\theta_0\rho N^2$, then
+\begin{equation}\label{eq:fast}
+\sum_{i\in\cV_f}F_i\le\frac{51^2m_2}{N^2}\le\frac\rho{100} .
+\end{equation}
+
+\subsection{Hot Maxwellians}
+
+\begin{lemma}\label{l:hot}
+Let $n\ge n_0$, $F\in\cK$ with $m_2\ge\theta_0\rho N^2$, and $M=M[F]$. Then $\sum_iM_i|\xi_i|\ge c\,\rho N$, and $\sum_{i:\,\xi_i=t}M_i\le C\rho h/N$ for every $t\in\R$.
+\end{lemma}
+\begin{proof}
+Let $p_i=M_i/\rho=\exp(\alpha_0+\alpha_1\xi_i+\alpha_2e_i)$. This is a probability on $\cV$ with $\sum p_i\xi_i=u\in(0,a]$ and $\sum p_ie_i=m_2/\rho\ge\theta_0N^2$. Put $N_1=\theta_0^{1/2}N/4$ and $H=\{i:e_i\ge\frac12\theta_0N^2\}$. Since $e_i\le N^2$, $p(H)\ge\frac12\theta_0$. If $i\in H$, $\xi'\in h(\Z+\frac12)$ and $\eta+2h\le|\xi'|\le2N_1$, then $(\xi',e_i)\in\cV$, because $\xi'^2\le\frac14\theta_0N^2$. All shifts below are by multiples of $h$.
+
+(1) \emph{$p(|\xi|\ge N_1/5)\ge\theta_0/4$.} This is clear if $p(H\cap\{|\xi|>N_1/4\})\ge\frac12p(H)$. Otherwise shift the points of $H\cap\{|\xi|\le N_1/4\}$ by $(\pm\delta,0)$, $\delta\approx N_1/2$, where the sign is that of $\alpha_1$. This is injective and does not decrease $p$. So (1) holds, and it gives the first claim.
+
+(2) \emph{$0<\alpha_1\le1/N$.} By the symmetry $\xi\mapsto-\xi$ of $\cV$ we have $u=\sum_{\xi_i>0}\xi_ip_i(1-e^{-2\alpha_1\xi_i})$. So $\alpha_1>0$, hence $p(\xi\ge N_1/5)\ge\theta_0/8$ by (1), and $a\ge u\ge\frac{N_1}5\cdot\frac{\theta_0}8\,(1-e^{-2\alpha_1N_1/5})$. Therefore $\alpha_1N_1\to0$ as $n\to\infty$.
+
+(3) \emph{$\alpha_2\ge-C/N^2$.} Let $\alpha_2=-A/N^2$ with $A>0$. Moving the points of $H\cap\{|\xi|\le2N_1\}$ by $(0,-\delta)$, $\delta\approx\theta_0N^2/8$, multiplies $p$ by at least $e^{A\theta_0/9}$; so $p(H\cap\{|\xi|\le2N_1\})\le e^{-A\theta_0/9}$. A point $(\xi,e)$ with $|\xi|>2N_1$ is mapped to a point of $\cV$ next to $(\xi/2,e-\xi^2/2)$. This map is at most $6$ to $1$, and it multiplies $p$ by at least $e^{-\alpha_1N}\exp\bigl(A(2N_1^2-h)/N^2\bigr)\ge e^{-1}e^{A\theta_0/9}$, since $2N_1^2=\theta_0N^2/8$. So $\frac12\theta_0\le p(H)\le(1+6e)e^{-A\theta_0/9}$ and $A\le C$.
+
+(4) \emph{Columns.} Let $|t|\le N_1$. If we shift the points $(t,e)\in H$ to all $(\xi',e)$ with $|\xi'|\le2N_1$, then $p$ changes at most by a factor $e$, by (2). So the part of the column $\{\xi=t\}$ in $H$ has probability at most $Ch/N_1$. Moving the points $(t,e)$ with $e<\frac12\theta_0N^2$ by $(0,\delta)$, $\delta\approx\frac12\theta_0N^2$, multiplies $p$ by at least $e^{-C}$, by (3). So $p(\xi=t)\le Ch/N$. If $|t|>N_1$, compare the column $\{\xi=t\}$ with the columns $\{\xi=\xi'\}$, where $\xi'$ has the sign of $t$ and $N_1/2\le|\xi'|\le|t|$; they contain the same values $e$, and again $p$ changes at most by a factor $e$.
+\end{proof}
+
+\subsection{\texorpdfstring{Production of $|\xi|$}{Production of |xi|} and the energy bound}
+
+\begin{lemma}\label{l:xi}
+For $n\ge n_0$ and $F\in\cK$, $\ \sum_i\cN_i(F)|\xi_i|\ge c\,\rho m_2-C\rho P$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf p=\Ex_\sigma[g\one_\cA(|\xi'|+|\xi_*'|-|\xi|-|\xi_*|)]$ for $v,v_*$ with $z(v),z(v_*)\in\mathcal D_n$.
+
+(i) \emph{If $\min(|v|,|v_*|)\le N/50$, then $\mathsf p\ge\frac14g^2-C(\xi^2+\xi_*^2)$.} Let first $r\ge256\eta$. By Lemma~\ref{l:allowed} $\Pb_\sigma(\cA^c)\le\frac1{16}$. As $|\xi'|+|\xi_*'|\le2|m|+2r\le|\xi|+|\xi_*|+2r$, Lemma~\ref{l:coll}(ii) gives
+\[
+\mathsf p\ge2r\Bigl[r-\tfrac1{16}(|\xi|+|\xi_*|+2r)-|\xi|-|\xi_*|\Bigr]\ge r^2-C(\xi^2+\xi_*^2).
+\]
+If $r<256\eta$, then $g\le512|\xi|$, and the claim follows from $\mathsf p\ge-g(|\xi|+|\xi_*|)$.
+
+(ii) \emph{Always $\mathsf p\ge-g(|\xi|+|\xi_*|)\ge-\delta g^2-\delta^{-1}(\xi^2+\xi_*^2)$ for $0<\delta\le1$.}
+
+We use \eqref{eq:weak} with $\psi_i=|\xi_i|$. If we replace the values at lattice points by those at $v,v_*,v',v_*'$, the error is at most $8hN$ for each pair, in total at most $8hN\rho^2\le\rho P$. By the symmetry in the angles
+\[
+\sum_{i,i_*}F_iF_{i_*}\Ex_{ii_*}g^2=2\rho m_2-2j^2+O(hN\rho^2),\qquad\sum_{i,i_*}F_iF_{i_*}\Ex_{ii_*}(\xi^2+\xi_*^2)=2\rho P+O(hN\rho^2),
+\]
+and $j^2\le\rho P$.
+
+\emph{Case $m_2\le2\theta_0\rho N^2$.} (i) applies to all pairs outside $\cV_f\times\cV_f$. For the pairs in $\cV_f\times\cV_f$ use (ii) with $\delta=1$; by \eqref{eq:fast} their contribution to $\sum F_iF_{i_*}\Ex_{ii_*}g^2$ is at most $4\cdot\frac\rho{100}m_2$. So
+\[
+\sum_iQ_i|\xi_i|\ge\tfrac12\Bigl[\tfrac14\cdot2\rho m_2-\tfrac54\cdot\tfrac1{25}\rho m_2-C\rho P\Bigr]\ge\tfrac15\rho m_2-C\rho P .
+\]
+The part of $\cN$ with $\kappa$ contributes at least $-\kappa(\rho P)^{1/2}\ge-\rho P$. The second part of $\beta$ vanishes unless $m_2\ge\theta_0\rho N^2$. In this case $\sum M_i|\xi_i|\ge c\rho N\ge(\rho P)^{1/2}\ge\sum F_i|\xi_i|$ by Lemma~\ref{l:hot}, for $n\ge n_0$; so it contributes a nonnegative number.
+
+\emph{Case $m_2\ge2\theta_0\rho N^2$.} By (ii) $\sum Q_i|\xi_i|\ge-\delta\rho m_2-C\delta^{-1}\rho P$. Now the second part of $\beta$ is $N\rho$, and it contributes $N\rho\sum(M_i-F_i)|\xi_i|\ge c'\rho^2N^2\ge c'\rho m_2$ by Lemma~\ref{l:hot}, for $n\ge n_0$, with an absolute $c'>0$. Take $\delta=\frac12c'$.
+\end{proof}
+
+\begin{proposition}\label{p:energy}
+Let $n\ge n_0$. For every orbit $F$ of \eqref{eq:sys}:
+\begin{enumerate}
+\item[(i)] $\int_Ym_2\,dy\le CP(1+|Y|)$ for every interval $Y$ of the variable $y$;
+\item[(ii)] $m_2\le CP$ for all $x$. In particular $m_2<\theta_0\rho N^2$ and $\beta(F)=\kappa$ on every orbit.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) We have $\frac d{dx}\sum\xi_i|\xi_i|F_i=\sum\cN_i(F)|\xi_i|$ and $|\sum\xi_i|\xi_i|F_i|\le\sum\xi_i^2F_i=P$. Integrate Lemma~\ref{l:xi} over the interval in $x$ that corresponds to $Y$, and use $\rho\,dx=dy$.
+
+(ii) \emph{Damping.} Let $\cT=\{i\in\cV:|v_{i\pe}|\ge\max(|\xi_i|,1100\eta)\}$. We claim that
+\begin{equation}\label{eq:damp}
+L_i\ge c\,\rho|v_i|\qquad(i\in\cT,\ F\in\cK).
+\end{equation}
+If $m_2\ge2\theta_0\rho N^2$, then $\beta\ge N\rho\ge\rho|v_i|$. Let $m_2\le2\theta_0\rho N^2$, so $\sum_{\cV_s}F_{i_*}\ge0.99\rho$. For $i_*\in\cV_s$ Lemma~\ref{l:allowed} with $\lambda=\frac1{50}$ gives
+\begin{equation}\label{eq:loss}
+\sum_{k,k_*}\Gamma_{ii_*}^{kk_*}=\Ex_{ii_*}[g\one_\cA]\ge\tfrac12\Ex_{ii_*}\bigl[g\one_{\{g\ge512\eta\}}\bigr]\ge\tfrac12\bigl(\Ex_{ii_*}g-512\eta\bigr),
+\end{equation}
+and $\Ex_{ii_*}g\ge\Ex_{ii_*}|v_\pe-v_{*\pe}|\ge\Ex_{ii_*}|v_\pe|\ge|v_{i\pe}|-\eta$ by Jensen's inequality for the angle of $v_{*\pe}$. So $L_i\ge0.99\rho\cdot\frac12(|v_{i\pe}|-513\eta)\ge c\rho|v_i|$.
+
+\emph{Gain.} For $\tau>0$ let $\psi_\tau(i)=\frac{e_i}{|\xi_i|}e^{-\tau|v_i|/|\xi_i|}$. We claim that
+\begin{equation}\label{eq:gain}
+\sum_i\psi_\tau(i)\,\cG_i\le C\,K(\tau)\,\rho m_2\qquad(F\in\cK),
+\end{equation}
+with the function $K$ of Lemma~\ref{l:K}. By \eqref{eq:Gsym} and \eqref{eq:mean} the collisions contribute $\sum_{k,k_*}F_kF_{k_*}\Ex_{kk_*}[g\one_\cA\psi_\tau(i)]$, where $i$ is the lattice point that belongs to $z(v')$. Since $|\xi_i|\ge\eta$ and $h$ is small, $\psi_\tau(i)\le2\frac{|v'|^2}{|\xi'|}e^{-\tau|v'|/(2|\xi'|)}$ on $\cA$. So by Lemma~\ref{l:coll}(iii) and Lemma~\ref{l:K} with $s=2$ this part is at most $C K(\tau)\sum F_kF_{k_*}(e_k+e_{k_*})=2CK(\tau)\rho m_2$. The part with $\kappa$ is at most $\kappa\frac{N^2}\eta e^{-\tau}\rho\le K(\tau)\rho P$. The second part of $\beta$ is zero unless $m_2\ge\theta_0\rho N^2$; then it is at most $N\rho$, and by Lemma~\ref{l:hot}
+\[
+N\rho\sum_i\psi_\tau(i)M_i\le N\rho\cdot\frac{C\rho}N\sum_t\frac h{|t|}\sup_{|t|\le w\le N}w^2e^{-\tau w/|t|}\le C\rho^2N^2K(\tau)\le CK(\tau)\rho m_2 ,
+\]
+where $t$ runs through the points of $h(\Z+\frac12)$ with $\eta\le|t|\le N$, and the sum is compared with the integral in Lemma~\ref{l:K}.
+
+\emph{Conclusion.} If $i\notin\cT$, then $e_i\le C\xi_i^2$, because $|\xi_i|\ge\eta$. So these points contribute at most $CP$ to $m_2$. If $i\in\cT$, then by \eqref{eq:sysy}, \eqref{eq:damp} and the boundedness of $F_i$
+\[
+F_i(y)\le\int_\R\frac1{|\xi_i|}\,e^{-c|v_i||y-y'|/|\xi_i|}\,\frac{\cG_i}\rho(y')\,dy'
+\]
+(only $y'<y$ is needed if $\xi_i>0$, and only $y'>y$ if $\xi_i<0$). Multiply by $e_i$, sum over $\cT$ and use \eqref{eq:gain} with $\tau=c|y-y'|$:
+\begin{equation}\label{eq:m2}
+m_2(y)\le CP+C\int_\R K(c|y-y'|)\,m_2(y')\,dy' .
+\end{equation}
+The function $\widetilde K(y)=K(c|y|)$ has only a logarithmic singularity and decays exponentially. So the sum of its $L^2$ norms over the intervals $[q,q+1]$, $q\in\Z$, is at most $C$. By (i) the $L^1$ norm of $m_2$ on each interval of length $1$ is at most $CP$. So by \eqref{eq:m2} and Young's inequality its $L^2$ norm on each interval of length $1$ is at most $CP$, and then \eqref{eq:m2} and the Cauchy--Schwarz inequality give $m_2\le CP$ everywhere. Finally $m_2/\rho\le CP/\rho_*=Ca^2<\theta_0N^2$ for $n\ge n_0$.
+\end{proof}
+
+\subsection{Moments of higher order}
+
+\begin{proposition}\label{p:moments}
+Let $s\ge2$ and $n\ge n_0(s)$. For every orbit $m_s\le C_sPa^{s-2}$ for all $x$. If $s>2$ and $\Psi_s=\sum_i\xi_i|v_i|^sF_i$, then
+\begin{equation}\label{eq:Psi}
+\frac{d\Psi_s}{dy}\le-c_sm_{s+1}+C_sPa^{s-1} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $s=2$ the bound is Proposition~\ref{p:energy}. Let $s>2$.
+
+\emph{Step 1: \eqref{eq:Psi}.} Let $|v_*|\le|v|$ with $z(v),z(v_*)\in\mathcal D_n$, and $\mathsf p_s=\Ex_\sigma[g\one_\cA(|v'|^s+|v_*'|^s-|v|^s-|v_*|^s)]$. \emph{There is $A=A_s\ge2$ such that $\mathsf p_s\le-c_s|v|^{s+1}$ if $|v_*|\le|v|/A$ and $|v|\ge A\eta$.} Indeed, then $g\ge\frac12|v|$, $r\ge\frac14|v|$, $\Pb_\sigma(\cA^c)\le\frac{32}A+\frac2{N^2}+\frac2{A^2}$ by Lemma~\ref{l:allowed}, and by Lemma~\ref{l:coll}(v)
+\[
+\mathsf p_s\le g|v|^s\Bigl[\frac4{s+2}\bigl(1+A^{-2}\bigr)^{s/2}-1+\Pb_\sigma(\cA^c)\Bigr],\qquad\frac4{s+2}<1 .
+\]
+In all other cases $\mathsf p_s\le2gS^{s/2}\le C_s|v|^{s+1}$.
+By \eqref{eq:weak} $\sum_iQ_i|v_i|^s$ is a sum over unordered pairs. Fix $v_i$ and sum over the partners with $|v_*|\le|v|$. By Proposition~\ref{p:energy} the partners with $|v_*|>|v|/A$ have mass at most $CA^2P/|v|^2$. So there is $B=B_s$ such that for $|v|\ge\max(B(P/\rho)^{1/2},A\eta)$ the good partners have mass at least $\frac12\rho$, and the others have mass at most $\delta_s\rho$ with $\delta_s$ as small as we like; then the sum over the partners is at most $-c_s\rho|v|^{s+1}$. If $|v|<B(P/\rho)^{1/2}$ it is at most $C_s\rho|v|^{s+1}\le C_s\rho a^{s-1}|v|^2$, and if $|v|<A\eta$ it is at most $C_s\rho\eta^{s-1}|v|^2$. Sum over $i$ with the weights $F_i$, use $m_2\le CP$ and divide by $\rho$. The term with $\eta$, the contribution $\kappa N^s$ of $\beta$, and the error that comes from the replacement of lattice values, which is at most $C_shN^{s+1}\rho\le C_shN^{s+3}P$, tend to $0$ as $n\to\infty$. This gives \eqref{eq:Psi} for $n\ge n_0(s)$.
+
+\emph{Step 2.} Since $|\Psi_s|\le m_{s+1}$, \eqref{eq:Psi} gives $\frac{d\Psi_s}{dy}\le-c_s(|\Psi_s|-B')$ with $B'=C_sPa^{s-1}$. If $\Psi_s(y_0)>B'$ for some $y_0$, then $\Psi_s$ grows exponentially as $y\to-\infty$; if $\Psi_s(y_0)<-B'$, then $-\Psi_s$ grows exponentially as $y\to+\infty$. Both contradict the boundedness of the orbit. So $|\Psi_s|\le B'$, and by integration of \eqref{eq:Psi} $\int_Ym_{s+1}\,dy\le C_sPa^{s-1}(1+|Y|)$ for every interval $Y$. With Hölder's inequality and $m_2\le CP$ we get
+\begin{equation}\label{eq:msmean}
+\int_Ym_s\,dy\le C_sPa^{s-2}(1+|Y|).
+\end{equation}
+
+\emph{Step 3: pointwise bound.} \emph{If $|v_i|\ge4a$, then $L_i\ge c\rho|v_i|$.} Indeed, the mean velocity of the gas in $\cV_s$ is $u_s\ax$ with $|u_s|\le(\rho P)^{1/2}/(0.99\rho)\le1.02a$ by \eqref{eq:el} and \eqref{eq:fast}; so $\sum_{i_*\in\cV_s}F_{i_*}\Ex_{ii_*}g\ge0.99\rho(|v_i|-1.1a)$ by Jensen's inequality, and we use \eqref{eq:loss}. As for \eqref{eq:gain}, now with Lemma~\ref{l:K} for the exponent $s$ and $S^{s/2}\le C_s(|v_k|^s+|v_{k_*}|^s)$,
+\[
+\sum_i\frac{|v_i|^s}{|\xi_i|}e^{-\tau|v_i|/|\xi_i|}\cG_i\le C_sK(\tau)\rho m_s .
+\]
+Here $\beta=\kappa$, and its part is at most $\kappa\frac{N^s}\eta e^{-\tau}\rho\le K(\tau)\rho m_s$ for $n\ge n_0(s)$, since $m_s\ge\rho(m_2/\rho)^{s/2}\ge Pn^{2-s}$. The points with $|v_i|<4a$ contribute at most $(4a)^{s-2}CP$ to $m_s$. So as in \eqref{eq:m2}
+\[
+m_s(y)\le C_sPa^{s-2}+C_s\int_\R K(c|y-y'|)\,m_s(y')\,dy' ,
+\]
+and with \eqref{eq:msmean} the bound follows as in the proof of Proposition~\ref{p:energy}.
+\end{proof}
+
+\section{Dense gas, rest points and approximating orbits}\label{s:dense}
+
+In Sections~\ref{s:dense}--\ref{s:proof} the constants $c_1,c_2,\dots$, $R_1$, $\delta_1$ and $C_J$ depend only on $J=(j,P,E)$.
+
+\subsection{Dense gas produces entropy}\label{ss:dense}
+
+\begin{lemma}\label{l:carry}
+There are $\delta_1,c_1>0$ such that for $n\ge n_0$ every orbit satisfies $\sum_{|v_i|>\delta_1}|v_i|^3F_i\ge c_1$ for all $x$.
+\end{lemma}
+\begin{proof}
+With $\Delta$ from \eqref{eq:c0} we have for every $x$
+\[
+\sum_i\xi_i\bigl|v_i-u\ax\bigr|^2F_i=\sum_i\xi_i(e_i-2u\xi_i+u^2)F_i=E-2uP+u^2j=\Delta+j(u-a)^2\ge\Delta .
+\]
+For $\delta\le a$ the terms with $|v_i|\le\delta$ contribute at most $2\delta(m_2+\rho u^2)\le C\delta P$, and those with $|v_i|>\delta$ at most $2(1+a^2/\delta^2)\sum_{|v_i|>\delta}|v_i|^3F_i$. Take $\delta=\delta_1=c\Delta/P$ with a small $c$ (and $\delta_1\le a$).
+\end{proof}
+
+\begin{proposition}\label{p:dense}
+There are $c_2,R_1>0$ such that for $n\ge n_0$ every orbit satisfies
+\[
+\cD(F(x))\ge c_2\,\rho(x)\log\frac{\rho(x)}{R_1}\qquad\text{for all }x\in\R .
+\]
+\end{proposition}
+\begin{proof}
+In this proof $C,c$ may depend on $J$. We may assume that $\rho$ is large. Let $\ell=\sum_{|v_i|>\delta_1}|v_i|F_i$. By Lemma~\ref{l:carry} and H\"older's inequality $c_1\le\ell^{1/3}m_4^{2/3}$, so $\ell\ge c$ by Proposition~\ref{p:moments}. Let $\lambda=2(m_2/\rho)^{1/2}\le C\rho^{-1/2}$. Then $\sum_{|v_i|\le\lambda}F_i\ge\frac34\rho$, and $\lambda\le\delta_1/800$ if $\rho$ is large. Put $\kappa_0=\delta_1/100$, and let $\mathcal Q$ be the set of all $(i,i_*,k,k_*)$ with $|v_i|>\delta_1$, $|v_{i_*}|\le\lambda$ and $|v_k|,|v_{k_*}|\ge\kappa_0$. All terms in $\cD$ are nonnegative; so by \eqref{eq:AB}, for every $L\ge2$,
+\[
+\cD(F)\ge\tfrac18\log L\sum_{\mathcal Q}\Gamma_{ii_*}^{kk_*}\bigl(F_iF_{i_*}-L\,F_kF_{k_*}\bigr).
+\]
+\emph{First sum.} If $v,v_*$ belong to $i,i_*$ as in the definition of $\mathcal Q$, then $g\ge\frac12|v_i|$ and $r\ge\delta_1/5$. By Lemma~\ref{l:coll}(iv) and Lemma~\ref{l:allowed} the probability that the collision is allowed and $|v'|,|v_*'|\ge2\kappa_0$ is at least $\frac12$. So $\sum_{\mathcal Q}\Gamma_{ii_*}^{kk_*}F_iF_{i_*}\ge\frac14\cdot\frac34\rho\ell\ge c\rho$.
+
+\emph{Second sum.} By \eqref{eq:Gsym} it is at most the sum of $F_kF_{k_*}\Ex_{kk_*}[g\,\Pb_\sigma(|v_*'|\le2\lambda)]$ over all $k,k_*$ with $|v_k|,|v_{k_*}|\ge\kappa_0$. By Lemma~\ref{l:coll}(iv) $g\,\Pb_\sigma(|v_*'|\le2\lambda)\le g\min(1,16\lambda^2/r^2)\le8\lambda$. So $\sum_{\mathcal Q}\Gamma_{ii_*}^{kk_*}F_kF_{k_*}\le8\lambda(m_2/\kappa_0^2)^2\le C\rho^{-1/2}$.
+
+Hence $\cD(F)\ge\frac18\log L\,(c\rho-LC\rho^{-1/2})$. With $L=\frac c{2C}\rho^{3/2}$ this is at least $c_2\rho\log\rho$ if $\rho\ge R_1$ and $R_1$ is large. If $\rho\le R_1$, the assertion is trivial.
+\end{proof}
+
+\subsection{The rest points}\label{ss:rest}
+For $F\in[0,\infty)^\cV$ let $f_F(dv)=\sum_iF_i\,\varkappa_i(dv)$, a symmetric measure on $\R^3$. Let
+\begin{equation}\label{eq:Hinf}
+H_\infty=\int\xi M_-\log M_-\,dv-\int\xi M_+\log M_+\,dv .
+\end{equation}
+
+\begin{proposition}\label{p:rest}
+For $n\ge n_0$ the system \eqref{eq:sys} has exactly two rest points $M_-^n$ and $M_+^n$ in $\cK_n$. They are hyperbolic, $f_{M_\pm^n}\to M_\pm\,dv$ narrowly and with all moments, and $\cH(M_-^n)-\cH(M_+^n)\to H_\infty>0$ as $n\to\infty$.
+\end{proposition}
+\begin{proof}
+\emph{The jump conditions.} The fluxes of the Maxwellian density with the parameters $(\rho,u,T)$ are $(\rho u,\rho(u^2+T),\rho u(u^2+5T))$. They are equal to $J$ if and only if $\rho=j/u$, $T=T(u):=u(a-u)$, $0<u<a$, and $5au-4u^2=E/j$. The last equation has the roots $u_-$ and $\frac54a-u_-$. Let $u_0=\frac58a$. The condition \eqref{eq:Lax} means $u_->u_0$, and $T_->0$ means $u_-<a$. So $u_+=\frac54a-u_-\in(\frac a4,u_0)$, and there are exactly two solutions. In the coordinates $(j,P,u)$ the map $(\rho,u,T)\mapsto(j,P,E)$ is given by $E=5Pu-4ju^2$, and $\partial_uE=8j(u_0-u)\ne0$ at $u_\pm$; so its derivative is invertible at the two solutions.
+
+Up to a constant times $j$, $\int\xi M\log M\,dv=j(\log\rho-\frac32\log T)$. On the curve $\rho=j/u$, $T=T(u)$ we have $\log\rho-\frac32\log T=\log j+G(u)$ with $G(u)=-\log u-\frac32\log T(u)$ and $G'(u_0+t)=4t/T(u_0+t)$. With $q=u_--u_0=u_0-u_+$
+\[
+\frac{H_\infty}j=G(u_-)-G(u_+)=\int_0^q4t\Bigl(\frac1{T(u_0+t)}-\frac1{T(u_0-t)}\Bigr)dt>0,
+\]
+because $T(u_0-t)-T(u_0+t)=2t(2u_0-a)=\frac12ta>0$.
+
+\emph{Rest points.} By Lemma~\ref{l:sys}(iv) the rest points are the Maxwellians in $\cK_n$. We write them as $M_i=\pi h^2e^{\alpha\cdot\varphi_i}$; then $e^{\alpha\cdot\varphi}$, $\varphi=(1,\xi,|v|^2)$, is the corresponding density with respect to $dv$ (Section~\ref{ss:reduced}). Let $M^{(n)}\in\cK_n$ be Maxwellians with parameters $\alpha^{(n)}$, for a sequence $n\to\infty$. They are constant orbits. So by Proposition~\ref{p:dense} and $\cD=0$ their densities $\rho$ are at most $R_1$, and by Proposition~\ref{p:moments} all their moments are bounded.
+
+\emph{$\alpha^{(n)}$ is bounded.} Suppose that $|\alpha^{(n)}|\to\infty$ and $\alpha^{(n)}/|\alpha^{(n)}|\to q$ along a subsequence. If $q\cdot\varphi>0$ at some interior point of $\Par$, then $M_i/h^2\to\infty$ uniformly on a square, which contradicts $\rho\le R_1$. So $q\cdot\varphi\le0$ on $\Par$. Hence $q\cdot\varphi$ is a negative constant, or $q\cdot\varphi=-q'((\xi-w)^2+|v_\pe|^2)-q''$ with $q'>0$, $q''\ge0$ and $w\in\R$. In both cases, for every neighbourhood $\mathsf U$ of the point $(w,w^2)\in\Par$ (in the first case for $\mathsf U=\emptyset$), the mass of $M^{(n)}$ outside of $\mathsf U$ tends to $0$: for $|v_i|\le R$ the exponents tend to $-\infty$ uniformly outside of $\mathsf U$, and the mass of $\{|v_i|>R\}$ is at most $CP/R^2$. Since $\rho\ge\rho_*$, only the second case is possible, and a subsequence of $f_{M^{(n)}}$ converges narrowly to $\rho_0\delta_{w\ax}$ with $\rho_0>0$. All moments are bounded, so the fluxes converge: $j=\rho_0w$, $P=\rho_0w^2$, $E=\rho_0w^3$. Then $E=P^2/j$, which contradicts \eqref{eq:c0}.
+
+\emph{Limit points.} Every limit point $\alpha$ of $(\alpha^{(n)})$ satisfies $\int e^{\alpha\cdot\varphi}dv\le R_1$, so its last component is negative, and $f_{M^{(n)}}\to e^{\alpha\cdot\varphi}dv$ with all moments along the subsequence. So $e^{\alpha\cdot\varphi}$ is a Maxwellian with the fluxes $J$, i.e.\ $\alpha\in\{\alpha_-,\alpha_+\}$, where $M_\pm=e^{\alpha_\pm\cdot\varphi}$. Near $\alpha_\pm$ the functions $\alpha\mapsto\sum_i\xi_i\pi h^2e^{\alpha\cdot\varphi_i}\varphi_i$ converge in $C^1$ to $\alpha\mapsto\int\xi e^{\alpha\cdot\varphi}\varphi\,dv$, whose derivative is invertible at $\alpha_\pm$ by the first part of the proof. So for $n\ge n_0$ there is exactly one Maxwellian in $\cK_n$ near $\alpha_-$, exactly one near $\alpha_+$, and no other one, and the matrices $\sum\xi_iM_i\varphi_i\otimes\varphi_i$ are invertible. By Lemma~\ref{l:sys}(v) the rest points are hyperbolic. Finally $\cH(M)=\sum\xi_iM_i(\log M_i-1)=\alpha\cdot J+j(\log(\pi h^2)-1)$, so $\cH(M_-^n)-\cH(M_+^n)\to(\alpha_--\alpha_+)\cdot J=H_\infty$.
+\end{proof}
+
+\subsection{The approximating orbits}\label{ss:approx}
+By Propositions~\ref{p:rest} and~\ref{p:orbit}, for every $n\ge n_0$ there is an orbit $F^n$ of \eqref{eq:sys} with $F^n(x)\to M_\mp^n$ as $x\to\mp\infty$. By Lemma~\ref{l:sys}(iv), for $n\ge n_0$,
+\begin{equation}\label{eq:totalD}
+\int_\R\cD(F^n(x))\,dx=\cH(M_-^n)-\cH(M_+^n)\le H:=H_\infty+1 .
+\end{equation}
+We write $f^n(x,dv)=f_{F^n(x)}(dv)$ and $\rho_n(x)$ for its mass. By Proposition~\ref{p:dense} and \eqref{eq:totalD}
+\begin{equation}\label{eq:rlogr}
+\int_\R\rho_n\log_+\frac{\rho_n}{R_1}\,dx\le\frac H{c_2}.
+\end{equation}
+
+\section{Compactness}\label{s:compact}
+
+Let $\cO=\{v\in\R^3:\xi\ne0\}$. For $A,B\ge0$ let $\jj(A,B)=(A-B)\log\frac AB$, with $\jj(0,0)=0$ and $\jj(A,0)=\jj(0,A)=\infty$ for $A>0$. This is a nonnegative, convex, lower semicontinuous function, homogeneous of degree $1$. For finite measures $\nu,\nu'$ on a locally compact space let
+\begin{equation}\label{eq:Jdef}
+\cJ(\nu,\nu')=\int\jj\Bigl(\frac{d\nu}{d\lambda},\frac{d\nu'}{d\lambda}\Bigr)d\lambda,\qquad\lambda=\nu+\nu' .
+\end{equation}
+By the homogeneity one may take here any $\lambda$ with $\nu,\nu'\ll\lambda$. As a supremum of functionals $(\nu,\nu')\mapsto\int p\,d\nu+\int p'\,d\nu'$ with $p,p'\in C_c$, $\cJ$ is lower semicontinuous with respect to weak-$*$ convergence \cite{Re}. For a finite symmetric measure $\mu$ on $\R^3$ with $\int|v|\,d\mu<\infty$ let $\Pi_\mu$ be the image of $g\,\mu(dv)\mu(dv_*)d\sigma$ under the map $(v,v_*,\sigma)\mapsto(z(v),z(v_*),z(v'),z(v_*'))\in(\R^2)^4$, and let $\Pi_\mu'$ be its image under the exchange of the first two arguments with the last two. If $\mu=f\,dv$, then $\Pi_\mu$ and $\Pi_\mu'$ have the densities $ff_*$ and $f'f_*'$ with respect to the image of $g\,dv\,dv_*\,d\sigma$. So
+\begin{equation}\label{eq:JD}
+\tfrac14\,\cJ(\Pi_\mu,\Pi_\mu')=D(f).
+\end{equation}
+
+\begin{lemma}\label{l:dirac}
+If $\cJ(\Pi_\mu,\Pi_\mu')<\infty$, then $\mu$ is a multiple of a Dirac measure or absolutely continuous with respect to $dv$.
+\end{lemma}
+\begin{proof}
+Let $\mu$ not be a multiple of a Dirac measure. Then $\nu_0(v)=\int|v-v_*|\,\mu(dv_*)>0$ for every $v$. Since $\cJ<\infty$, $\Pi_\mu$ and $\Pi_\mu'$ are mutually absolutely continuous. So are the laws of their first argument, which are the images under $z$ of $\nu_0\mu$ and of $Q^+(\mu,\mu)$, the law of $v'$ under $g\,\mu(dv)\mu(dv_*)d\sigma$. These two measures are symmetric; hence $\mu\ll Q^+(\mu,\mu)$. By Lemma~\ref{l:coll}(iv) $\Pb_\sigma(v_\pe'=0)=0$ if $g>0$. So $Q^+(\mu,\mu)$, and therefore $\mu$, does not charge the axis $\{v_\pe=0\}$. By symmetry the directions of $v_\pe$ and $v_{*\pe}$ are then independent and uniformly distributed under $\mu\otimes\mu$, up to normalization. So $g>0$ and $V_\pe\ne0$ almost everywhere. For such $v,v_*$ the vectors $\ax$ and $V$ are linearly independent, and
+\begin{equation}\label{eq:law}
+(\xi',|v'|^2)=\bigl(m+r\,\sigma\cdot\ax,\ \tfrac S2+2r\,\sigma\cdot V\bigr)
+\end{equation}
+has an absolutely continuous law in $\R^2$, because the orthogonal projection of $\sigma$ to a plane has the density $(2\pi)^{-1}(1-|p|^2)^{-1/2}$ on the unit disc. So the image of $Q^+(\mu,\mu)$ under $z$ is absolutely continuous, and since $Q^+(\mu,\mu)$ is symmetric, it is absolutely continuous in $\R^3$.
+\end{proof}
+
+\begin{lemma}\label{l:maxw}
+\begin{enumerate}
+\item[(i)] Let $0\le G\in L^1(\R^3)$, $G\ne0$, $\int|v|G\,dv<\infty$ and $GG_*=G'G_*'$ for almost all $(v,v_*,\sigma)$. Then $G(v)=Ae^{-b|v-w|^2}$ with $A,b>0$ and $w\in\R^3$.
+\item[(ii)] If $0\le f\in L^1(\R^3)$, $f\ne0$ and $D(f)<\infty$, then $f>0$ almost everywhere.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) This is classical; here is a short proof for integrable functions. Since $GG_*$ is almost everywhere equal to its mean over $\sigma$, the function $(v,v_*)\mapsto G(v)G(v_*)$ on $\R^6$ is invariant under all maps $(V,v-v_*)\mapsto(V,\mathcal R(v-v_*))$, $\mathcal R\in SO(3)$. These are orthogonal maps of $\R^6$. So the Fourier transform $\widehat G$ satisfies $\widehat G(\zeta)\widehat G(\zeta_*)=\widehat G(\zeta')\widehat G(\zeta_*')$ for \emph{all} $\zeta,\zeta_*,\zeta',\zeta_*'\in\R^3$ with $\zeta+\zeta_*=\zeta'+\zeta_*'$ and $|\zeta-\zeta_*|=|\zeta'-\zeta_*'|$. The function $\widehat G$ is $C^1$, and $\widehat G(0)>0$. On a ball around $0$ on which $\widehat G\ne0$ let $\ell=\log\widehat G$. Differentiation at $\zeta'=\zeta$ gives $(\nabla\ell(\zeta)-\nabla\ell(\zeta_*))\cdot\tau=0$ for all $\tau\perp\zeta-\zeta_*$. With $\zeta_*=0$ we see that $\nabla\ell(\zeta)-\nabla\ell(0)=\omega(\zeta)\zeta$ with a scalar $\omega(\zeta)$. For linearly independent $\zeta,\zeta_*$ the vector $\omega(\zeta)\zeta-\omega(\zeta_*)\zeta_*$ is parallel to $\zeta-\zeta_*$, so $\omega(\zeta)=\omega(\zeta_*)$. Hence $\omega$ is constant, and $\widehat G$ is the exponential of a polynomial $\alpha+\beta\cdot\zeta+\frac12\omega|\zeta|^2$ on the ball. This formula shows that $\widehat G\ne0$ on the closed ball; so the largest such ball is $\R^3$. As $G$ is real and $\widehat G\to0$ at infinity, $\alpha$ and $i\beta$ are real and $\omega<0$.
+
+(ii) Let $X=\{f>0\}$. Since $\jj(A,0)=\infty$ for $A>0$, $\one_X(v)\one_X(v_*)=\one_X(v')\one_X(v_*')$ almost everywhere. Apply (i) to $G=\one_Xe^{-|v|^2}$.
+\end{proof}
+
+We extend \eqref{eq:D} to the approximating systems: $\cD(F)$ is given in Lemma~\ref{l:sys}(iv).
+
+\begin{proposition}\label{p:compact}
+Let $n$ run through a sequence that tends to $\infty$, let $x_n\in\R$, and put $G^n(x)=F^n(x_n+x)$, $g^n(x,\cdot)=f^n(x_n+x,\cdot)$. There are a subsequence, again denoted by $n$, and a mild solution $f$ of \eqref{eq:B} with the properties {\rm(a)}, {\rm(b)}, {\rm(c)} of Theorem~\ref{thm:main} and $f>0$ almost everywhere, such that:
+\begin{enumerate}
+\item[(i)] for every $x\in\R$ there is a symmetric measure $f(x,dv)$ on $\cO$ with $\int\psi\,g^n(x,dv)\to\int\psi f(x,dv)$, locally uniformly in $x$, for every symmetric $\psi\in C_c(\cO)$, and $f(x,dv)=f(x,v)\,dv$ for almost every $x$;
+\item[(ii)] for almost every $x$, $g^n(x,\cdot)\to f(x,v)\,dv$ narrowly on $\R^3$ and with all moments;
+\item[(iii)] $\int_ID(f(x,\cdot))\,dx\le\liminf_n\int_I\cD(G^n)\,dx$ for every interval $I$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$C_\psi$ denotes constants that depend on $J$ and on the function $\psi$. By Proposition~\ref{p:moments} all moments $m_s$, $s\ge2$, are bounded, uniformly in $x$ and $n\ge n_0(s)$. By \eqref{eq:rlogr} the functions $\rho_n(x_n+\cdot)$ are uniformly integrable on bounded intervals.
+
+\emph{Step 1: equicontinuity.} Let $\psi\in C_c^1(\cO)$ be symmetric and $\omega=\psi/\xi$, $\supp\omega\subset\{|\xi|\ge2\eta_0,\ |v|\le R\}$. By \eqref{eq:weak}
+\[
+\frac d{dx}\sum_i\psi_iG_i^n=\sum_i\omega_i\cN_i(G^n)=\frac12\sum_{i,i_*}G_i^nG_{i_*}^n\,\Ex_{ii_*}\bigl[g\one_\cA(\omega_k+\omega_{k_*}-\omega_i-\omega_{i_*})\bigr]+\kappa\sum_i\omega_i(M_i-G_i^n).
+\]
+If the bracket is not zero, one of the four velocities has $|\xi|\ge2\eta_0$; so $e_i+e_{i_*}\ge4\eta_0^2$ and $\max(|v_i|,|v_{i_*}|)\ge\eta_0$. Moreover $\sum_{|v_i|\ge\eta_0}G_i^n\le m_2/\eta_0^2\le C_\psi$. The terms with $\omega_i,\omega_{i_*}$ are at most $C_\psi\sum_{i_*}G_{i_*}^n(1+|v_{i_*}|)\le C_\psi\rho_n$. For the terms with $\omega_k,\omega_{k_*}$ we use $\Ex_{ii_*}[g\one_{\{|\xi'|\le R+1\}}]\le2(R+1)$, which follows from Lemma~\ref{l:coll}(i); so they are at most $C_\psi\sum G_i^nG_{i_*}^n$ over the pairs with $\max(|v_i|,|v_{i_*}|)\ge\eta_0$, i.e.\ at most $C_\psi\rho_n$. Together
+\begin{equation}\label{eq:equi}
+\Bigl|\frac d{dx}\int\psi\,g^n(x,dv)\Bigr|\le C_\psi\,\rho_n(x_n+x).
+\end{equation}
+Hence these functions are bounded and equicontinuous. A diagonal procedure over a countable dense set of functions $\psi$ gives a subsequence and the measures $f(x,dv)$ in (i).
+
+\emph{Step 2.} \emph{Claim. Let $x\in\R$ and let $\cD(G^n(x))$ be bounded along a subsequence. Then $f(x,dv)$ has a density $f(x,v)$, along this subsequence $g^n(x,\cdot)\to f(x,v)\,dv$ narrowly on $\R^3$ and with all moments, and $D(f(x,\cdot))\le\liminf\cD(G^n(x))$.} By Proposition~\ref{p:dense} $\rho_n(x_n+x)$ is bounded. So every subsequence has a further subsequence along which $g^n(x,\cdot)$ converges narrowly and with all moments to a symmetric measure $\mu$ on $\R^3$. Then $\mu=f(x,\cdot)$ on $\cO$, and $\mu$ has the fluxes $J$. Let $\Pi^n$ be the measure on $(\R^2)^4$ with the mass $G_i^nG_{i_*}^n\Gamma_{ii_*}^{kk_*}$ at $(i,i_*,k,k_*)$, and let $\Pi'^n$ be its image under the exchange of $(i,i_*)$ and $(k,k_*)$; by \eqref{eq:Gsym} $\Pi'^n$ has the mass $G_k^nG_{k_*}^n\Gamma_{ii_*}^{kk_*}$ at this point. For $\Phi\in C_c((\R^2)^4)$
+\[
+\int\Phi\,d\Pi^n=\sum_{i,i_*}G_i^nG_{i_*}^n\,\Ex_{ii_*}\bigl[g\one_\cA\,\Phi(i,i_*,k,k_*)\bigr].
+\]
+On bounded sets of pairs $g\,\Pb_\sigma(\cA^c)\to0$ uniformly by Lemma~\ref{l:allowed}, and the lattice points differ from $z(v),z(v_*),z(v'),z(v_*')$ by at most $h$ in each component. The mean of $g\,\Phi(z(v),z(v_*),z(v'),z(v_*'))$ over $\sigma$ and over the angles of $v_\pe,v_{*\pe}$ is a continuous function of $(z(v),z(v_*))$ with compact support. So $\int\Phi\,d\Pi^n\to\int\Phi\,d\Pi_\mu$, and in the same way $\Pi'^n\to\Pi_\mu'$. By the lower semicontinuity of $\cJ$
+\[
+\tfrac14\cJ(\Pi_\mu,\Pi_\mu')\le\liminf\tfrac14\cJ(\Pi^n,\Pi'^n)\le\liminf\cD(G^n(x))<\infty .
+\]
+By Lemma~\ref{l:dirac} $\mu$ is absolutely continuous or a multiple of a Dirac measure. In the second case $\mu=\rho_0\delta_{w\ax}$ by symmetry, and the fluxes would give $E=P^2/j$, in contradiction to \eqref{eq:c0}. So $\mu(\{\xi=0\})=0$, and $\mu=f(x,\cdot)$ does not depend on the subsequence. The last assertion follows from \eqref{eq:JD}.
+
+\emph{Step 3: convergence for almost every $x$.} By Fatou's lemma and \eqref{eq:totalD} $\liminf\cD(G^n(x))<\infty$ for almost every $x$. With Step 2 we get (iii), $D(f(x,\cdot))<\infty$ and the existence of the density for almost every $x$. Let $d_n(x)$ be the distance of $g^n(x,\cdot)$ and $f(x,v)\,dv$ in a metric for the narrow convergence of finite measures on $\R^3$. For $A,\delta>0$ and a bounded interval $I$ the measure of $\{x\in I:\cD(G^n(x))\le A,\ d_n(x)>\delta\}$ tends to $0$. Otherwise there is a set of positive measure of points $x$ that belong to infinitely many of these sets, which contradicts Step 2. The set $\{\cD(G^n)>A\}$ has measure at most $H/A$. So $d_n\to0$ in measure on $I$, and after passing to a subsequence $d_n\to0$ almost everywhere. This and the bounds of the moments give (ii). In particular $\rho_n(x_n+x)\to\rho(x)=\int f(x,v)\,dv$ for almost every $x$, and by uniform integrability also in $L^1_{\loc}(\R)$.
+
+\emph{Step 4: the equation.} Let $\omega\in C_c^1(\R\times\cO)$ be symmetric in $v$. By \eqref{eq:sys} and \eqref{eq:weak}
+\[
+0=\int_\R\Bigl(\sum_i\xi_iG_i^n\partial_x\omega(x,i)+\frac12\sum_{i,i_*}G_i^nG_{i_*}^n\Ex_{ii_*}\bigl[g\one_\cA(\omega_k+\omega_{k_*}-\omega_i-\omega_{i_*})\bigr]+\kappa\sum_i\omega_i(M_i-G_i^n)\Bigr)dx .
+\]
+By (i) the first term converges to $\iint\xi f\,\partial_x\omega\,dv\,dx$, and the last one tends to $0$. By (ii) and Lemma~\ref{l:allowed} the second term converges for almost every $x$ to $\frac12\iint ff_*\,\Ex_\sigma[g(\omega'+\omega_*'-\omega-\omega_*)]\,dv\,dv_*$. By Step 1 it is bounded by $C_\omega\rho_n(x_n+x)$, which converges in $L^1_{\loc}$; so its integral converges, too. The estimates of Step 1 for $f$ instead of $g^n$ show that $Q^+(f,f)=\int\!\!\int gf'f_*'\,d\sigma dv_*$ and $f\int gf_*\,dv_*$ are in $L^1_{\loc}(\R\times\cO)$. Hence $\iint(\xi f\,\partial_x\omega+Q(f,f)\,\omega)\,dv\,dx=0$ for all symmetric $\omega$, and since $f$ and $Q(f,f)$ are symmetric, for all $\omega\in C_c^1(\R\times\cO)$. So $\partial_xf=\xi^{-1}Q(f,f)\in L^1_{\loc}(\R\times\cO)$ in the sense of distributions, and by Fubini's theorem $f$ is a mild solution.
+
+\emph{Step 5: the bounds.} (a) and (b) follow from (ii), \eqref{eq:K} and Proposition~\ref{p:moments}. $\rho\ge j^2/P$ holds by the Cauchy--Schwarz inequality, $\rho\in L^1_{\loc}$ by Step 3, and $\int_\R D(f)\,dx\le H$ by (iii) and \eqref{eq:totalD}. $f>0$ almost everywhere by Lemma~\ref{l:maxw}(ii).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{s:proof}
+
+Let $(\psi_q)_{q\ge1}$ be a sequence of symmetric functions in $C_c(\cO)$ that is dense in the space of these functions, and for symmetric measures $\mu,\mu'$ on $\cO$ let $d(\mu,\mu')=\sum_q2^{-q}\min\bigl(1,|\int\psi_q\,d\mu-\int\psi_q\,d\mu'|\bigr)$. We write $M_\pm$ also for the measure $M_\pm\,dv$. For every $n$ the map $x\mapsto f^n(x,\cdot)$ is continuous with respect to $d$. Let $\vartheta=\frac14d(M_-,M_+)>0$.
+
+\subsection{Bad positions cost entropy}
+
+\begin{lemma}\label{l:bad}
+For every $\vartheta'>0$ there are $n(\vartheta')$ and $\epsilon(\vartheta')>0$ such that for $n\ge n(\vartheta')$ and $x_0\in\R$: if $d(f^n(x_0,\cdot),M_-)\ge\vartheta'$ and $d(f^n(x_0,\cdot),M_+)\ge\vartheta'$, then $\int_{x_0-1}^{x_0+1}\cD(F^n)\,dx\ge\epsilon(\vartheta')$.
+\end{lemma}
+\begin{proof}
+Otherwise there are, for a sequence $n\to\infty$, points $x_n$ with $d(f^n(x_n,\cdot),M_\pm)\ge\vartheta'$ for both signs and $\int_{x_n-1}^{x_n+1}\cD(F^n)\,dx\to0$. Apply Proposition~\ref{p:compact}. By (iii) $D(f(x,\cdot))=0$ for almost every $x\in(-1,1)$. So $ff_*=f'f_*'$ almost everywhere, and by Lemma~\ref{l:maxw}(i) $f(x,\cdot)$ is a Maxwellian for almost every $x\in(-1,1)$. Hence $Q(f,f)=0$ and $\partial_xf=0$ on $(-1,1)\times\cO$. So $f(x,\cdot)$ does not depend on $x\in(-1,1)$, and it is a symmetric Maxwellian with the fluxes $J$, i.e.\ $M_-$ or $M_+$. But $d(f(0,\cdot),M_\pm)\ge\vartheta'$ by (i). This is a contradiction.
+\end{proof}
+
+\subsection{Choice of the piece}\label{ss:piece}
+Let $n$ be large and let $B^n$ be the closed set of all $x$ with $d(f^n(x,\cdot),M_-)\ge\vartheta$ and $d(f^n(x,\cdot),M_+)\ge\vartheta$. Take a maximal set of points $x_1,\dots,x_q\in B^n$ with mutual distances at least $2$. By Lemma~\ref{l:bad} and \eqref{eq:totalD} $q\le H/\epsilon(\vartheta)$. The set $B^n$ is contained in the union of the intervals $[x_i-2,x_i+2]$, and the complement of this union consists of at most $q+1$ open intervals. On each of them $f^n(x,\cdot)$ has distance less than $\vartheta$ from exactly one of $M_-$ and $M_+$, and by continuity it is always the same one; we say that the interval has type $-$ or $+$. By Proposition~\ref{p:rest} the interval that reaches to $-\infty$ has type $-$ and the one that reaches to $+\infty$ has type $+$, if $n$ is large.
+
+Pass to a subsequence for which the number of these intervals is constant and the length of each of them converges in $[0,\infty]$. Consider only those whose length tends to $\infty$, in their order on the line. The first one has type $-$ and the last one has type $+$. So there are two consecutive ones among them, $I_n'$ of type $-$ and $I_n''$ of type $+$. The distance between the right end $b_n$ of $I_n'$ and the left end of $I_n''$ is bounded, say by $L_1$, because between them there are only finitely many intervals of bounded length. Apply Proposition~\ref{p:compact} with $x_n=b_n$. By (i) the limit $f$ satisfies
+\begin{equation}\label{eq:sides}
+d(f(x,\cdot),M_-)\le\vartheta\quad\text{for all }x<0,\qquad d(f(x,\cdot),M_+)\le\vartheta\quad\text{for all }x>L_1 .
+\end{equation}
+This $f$ is the solution in Theorem~\ref{thm:main}. By Proposition~\ref{p:compact} it is a mild solution with the properties (a), (b), (c), and $f>0$ almost everywhere. It remains to prove (d).
+
+\subsection{The limits, first part}\label{ss:limits1}
+\emph{$d(f(x,\cdot),M_-)\to0$ as $x\to-\infty$ and $d(f(x,\cdot),M_+)\to0$ as $x\to+\infty$.} If the first statement is false, there are $0<\vartheta_1<\vartheta$ and points $y_k\to-\infty$ with mutual distances at least $2$ and $d(f(y_k,\cdot),M_-)\ge\vartheta_1$. Let $q\in\mathbb N$. For $n$ large we have for $k=1,\dots,q$, by Proposition~\ref{p:compact}(i) and \eqref{eq:sides}, $d(f^n(b_n+y_k,\cdot),M_-)\ge\frac12\vartheta_1$ and $d(f^n(b_n+y_k,\cdot),M_+)\ge4\vartheta-2\vartheta\ge\frac12\vartheta_1$. By Lemma~\ref{l:bad} $\int_\R\cD(F^n)\,dx\ge q\,\epsilon(\vartheta_1/2)$. For large $q$ this contradicts \eqref{eq:totalD}. The proof of the second statement is the same.
+
+Since $\int_{|\xi|\ge\eta_0}f(x,dv)\le P/\eta_0^2$, it follows that $\int\psi f(x,dv)\to\int\psi M_\pm\,dv$ for all symmetric $\psi\in C_c(\cO)$, and for all $\psi\in C_c(\cO)$ by averaging over the rotations about $\R\ax$. This is the first part of (d).
+
+\subsection{The limits, second part}\label{ss:limits2}
+Consider $x\to+\infty$; the other case is the same. If the assertion is false, there are $\eps,\eps_1>0$ and $y_k\to\infty$ such that $\|f(x,\cdot)-M_+\|_{L^1}>\eps$ for all $x$ in a set $X_k\subset[y_k,y_k+1]$ of measure at least $\eps_1$. We have $\int_{y_k}^{y_k+1}D(f(x,\cdot))\,dx\to0$, and $\int_{y_k}^{y_k+1}\rho\,dx$ is bounded, by \eqref{eq:rlogr} and Fatou's lemma. So there are points $x_k\in X_k$ such that $G_k=f(x_k,\cdot)$ satisfies $D(G_k)\to0$ and $\int G_k\,dv\le C$ and has the fluxes $J$ and the moment bounds of Theorem~\ref{thm:main}(b).
+
+\emph{$G_k\,dv\to M_+\,dv$ narrowly.} Let $\mu$ be a narrow limit of a subsequence. By the first part $\mu=M_+\,dv$ on $\cO$. As in Step 2 of the proof of Proposition~\ref{p:compact} $\cJ(\Pi_\mu,\Pi_\mu')\le\liminf4D(G_k)=0$, so by Lemma~\ref{l:dirac} $\mu$ is absolutely continuous. Hence $\mu=M_+\,dv$.
+
+\emph{$Q^+(G_k,G_k)-\nu(G_k)G_k\to0$ in $L^1(\R^3)$}, where $\nu(G)(v)=\int|v-v_*|G(v_*)\,dv_*$. From $(\sqrt A-\sqrt B)^2\le\frac14\jj(A,B)$ we get $|A-B|\le\jj(A,B)^{1/2}(A+B)^{1/2}$. So by the Cauchy--Schwarz inequality the $L^1$ norm is at most $(4D(G_k))^{1/2}\bigl(2\iint gG_kG_{k*}\,dv\,dv_*\bigr)^{1/2}\to0$.
+
+\emph{$Q^+(G_k,G_k)\to Q^+(M_+,M_+)$ in $L^1(\R^3)$.} For $z_1,z_2\in\Par$ that are not both on the curve $\{e=\xi^2\}$ let $W(z_1,z_2;\cdot)\in L^1(\R^2)$ be the density of the law of $z(v')$, weighted with $g$, where $v$, $v_*$, $\sigma$ are independent with the laws $\varkappa_{z_1}$, $\varkappa_{z_2}$, $d\sigma$; it exists by the proof of Lemma~\ref{l:dirac}. The map $(z_1,z_2)\mapsto W(z_1,z_2;\cdot)\in L^1(\R^2)$ is continuous. Indeed, for fixed angles of $v_\pe,v_{*\pe}$ with $g>0$ and $V_\pe\ne0$ the conditional density is by \eqref{eq:law} the image of a fixed integrable function on the disc under an affine map that depends continuously on $(z_1,z_2)$; the total mass is $g$, which is bounded on bounded sets, and the exceptional angles form a null set. Let $\omega_\tau(z_1,z_2)\in[0,1]$ be continuous functions with compact support in this set of pairs that increase to $1$ as $\tau\to0$. Then $\iint G_kG_{k*}\,\omega_\tau W\,dv\,dv_*\to\iint M_+M_{+*}\,\omega_\tau W\,dv\,dv_*$ in $L^1(\R^2)$ as $k\to\infty$, because $\omega_\tau W$ is a continuous function with compact support and values in $L^1(\R^2)$. The remainder has the $L^1$ norm $\iint G_kG_{k*}(1-\omega_\tau)g\,dv\,dv_*$. It converges to $\iint M_+M_{+*}(1-\omega_\tau)g\,dv\,dv_*$ as $k\to\infty$, and this tends to $0$ as $\tau\to0$.
+
+\emph{Conclusion.} Since $Q^+(M_+,M_+)=\nu(M_+)M_+$, we get $\nu(G_k)G_k\to\nu(M_+)M_+$ in $L^1(\R^3)$. Moreover $\nu(G_k)\to\nu(M_+)>0$ locally uniformly. So $G_k\to M_+$ in $L^1_{\loc}(\R^3)$, and in $L^1(\R^3)$ by the bound of the second moments. This contradicts $\|G_k-M_+\|_{L^1}>\eps$. The proof of Theorem~\ref{thm:main} is complete. \qed
+
+\section{Structure of the profile: proof of Theorem~\ref{thm:structure}}\label{s:structure}
+
+In Sections~\ref{ss:damp}--\ref{ss:marginal} $F=F^n$ is one of the orbits of Section~\ref{ss:approx}, $n\ge n_0$, the constants $C,c$ and $R$ depend on $J$ only, and $o(1)$ denotes quantities that tend to $0$ as $n\to\infty$, uniformly in $x$. We use $\delta_1$ from Lemma~\ref{l:carry} and $\eta=1/n$.
+
+\subsection{Damping of all velocities}\label{ss:damp}
+
+\begin{lemma}\label{l:damp}
+There are $c_3,c_4>0$, depending on $J$, such that for $n\ge n_0$ and all $x$: {\rm(i)} $L_i\ge c_3$ for all $i\in\cV$; {\rm(ii)} $L_i\ge c_4\,\rho|v_i|$ if $|v_i|\ge2400\eta$.
+\end{lemma}
+\begin{proof}
+First we show that
+\begin{equation}\label{eq:notcold}
+\sum_iF_i\int|v-w|\,\varkappa_i(dv)\ge2c_5>0\qquad\text{for all }w\in\R^3 .
+\end{equation}
+On the ring $i$ the number $|v-u\ax|$ is constant; we denote it by $|v_i-u\ax|$. By the first formula in the proof of Lemma~\ref{l:carry} and the Cauchy--Schwarz inequality
+\[
+\Delta\le\sum_i\xi_i|v_i-u\ax|^2F_i\le\Bigl(\sum_i|v_i-u\ax|F_i\Bigr)^{1/2}\Bigl(\sum_i|v_i|^2|v_i-u\ax|^3F_i\Bigr)^{1/2},
+\]
+and the last factor is bounded by Proposition~\ref{p:moments}. So $\sum|v_i-u\ax|F_i\ge4c_5$. Since $\rho\,|w-u\ax|=|\sum F_i\int(w-v)\varkappa_i(dv)|$, the left side of \eqref{eq:notcold} is at least $\frac12\sum|v_i-u\ax|F_i$.
+
+($\alpha$) \emph{Let $|v_i|<\frac12\delta_1$.} Consider only the partners with $\delta_1<|v_{i_*}|\le N/51$. For them $g\ge\frac12|v_{i_*}|-h$, $r\ge\frac15\delta_1$ and $\Pb_\sigma(\cA)\ge\frac12$. So $L_i\ge\frac14\sum_{|v_{i_*}|>\delta_1}|v_{i_*}|F_{i_*}-o(1)\ge c$, as in the proof of Proposition~\ref{p:dense}.
+
+($\beta$) \emph{Let $i\in\cV$.} By \eqref{eq:loss}, and because $\sum_{\cV_f}F_{i_*}(N+|v_{i_*}|)=o(1)$ by the bounds of the moments,
+\[
+L_i\ge\tfrac12\sum_{i_*}F_{i_*}\Ex_{ii_*}g-256\eta\rho-o(1)\ge\tfrac12\rho|v_i-u\ax|-256\eta\rho-o(1).
+\]
+
+($\gamma$) \emph{Let $|v_i|\ge\frac12\delta_1$.} The partners for which $g<512\eta$ is possible have $|v_{i_*}|\ge\frac14\delta_1$, so their mass is bounded. Hence the term $256\eta\rho$ in ($\beta$) can be replaced by $o(1)$, and by \eqref{eq:notcold} $L_i\ge\frac12\max(\rho|v_i-u\ax|,2c_5)-o(1)$.
+
+($\alpha$) and ($\gamma$) imply (i). For (ii) let first $|v_i-u\ax|\ge\frac12|v_i|$. If $|v_i|\ge\frac12\delta_1$, then ($\gamma$) gives $L_i\ge\frac14\rho|v_i|-o(1)\ge\frac18\rho|v_i|$. If $2400\eta\le|v_i|<\frac12\delta_1$, then ($\beta$) gives $L_i\ge(\frac14-\frac{256}{2400})\rho|v_i|-o(1)$; together with $L_i\ge c$ from ($\alpha$) this implies $L_i\ge c\rho|v_i|$. Finally let $|v_i-u\ax|<\frac12|v_i|$. Then $|v_i|\le2u=2j/\rho$, so $\rho|v_i|\le2j$ and $L_i\ge c_3\ge\frac{c_3}{2j}\rho|v_i|$.
+\end{proof}
+
+\subsection{The density}\label{ss:density}
+
+\begin{lemma}\label{l:K0}
+For all $v\ne v_*$ and $\tau>0$, with an absolute constant $C$,
+\[
+g\,\Ex_\sigma\Bigl[\frac1{|\xi'|}\,e^{-\tau|v'|/(2|\xi'|)}\Bigr]\le C\,K_0(\tau),\qquad K_0(\tau)=(1+\tau^{-1/2})\,e^{-\tau/4}.
+\]
+\end{lemma}
+\begin{proof}
+Given $\xi'=t$, the vector $v_\pe'$ is uniformly distributed on a circle of radius $r_t=(r^2-(t-m)^2)^{1/2}$. So $\Pb_\sigma(|v_\pe'|\le w\,|\,\xi'=t)\le Cw/r_t$, and $\Ex_\sigma[e^{-\tau|v_\pe'|/(4|t|)}\,|\,\xi'=t]\le\min\bigl(1,C|t|/(\tau r_t)\bigr)$. Since $|v'|\ge\frac12(|\xi'|+|v_\pe'|)$, the left side is at most
+\[
+e^{-\tau/4}\int_{m-r}^{m+r}\frac1{|t|}\min\Bigl(1,\frac{C|t|}{\tau r_t}\Bigr)dt .
+\]
+We have $r_t^2\ge r\,\dist(t,\{m-r,m+r\})$. So the part $|t|\le\tau r$ of the integral is at most $\frac C\tau\int_{|t|\le\tau r}\frac{dt}{r_t}\le C(1+\tau^{-1/2})$. If $|m|\le2r$, the part $|t|>\tau r$ is at most $\int_{\tau r<|t|\le3r}\frac{dt}{|t|}\le C(1+\tau^{-1/2})$. If $|m|>2r$, then $|t|\ge r$ on the interval, and this part is at most $2$.
+\end{proof}
+
+\begin{proposition}\label{p:density}
+There is $R$, depending only on $J$, such that $\rho_n(x)\le R$ for all $n\ge n_0$ and $x\in\R$.
+\end{proposition}
+\begin{proof}
+Let $\bar\rho=\sup_x\rho_n(x)\le n^2P$, and use the variable $y$ of \eqref{eq:y}. In Duhamel's formula for \eqref{eq:sysy} we use Lemma~\ref{l:damp}(ii) for $|v_i|\ge2400\eta$, and for $|v_i|<2400\eta$ the bound $L_i/(\rho|\xi_i|)\ge c_3/(2400\eta\bar\rho)$, which follows from Lemma~\ref{l:damp}(i). As for \eqref{eq:gain}, Lemma~\ref{l:K0} gives $\sum_i|\xi_i|^{-1}e^{-\tau|v_i|/|\xi_i|}\cG_i\le CK_0(\tau)\rho^2$. Moreover $\sum_{|v_i|<2400\eta}|\xi_i|^{-1}\cG_i\le C\rho^2$, because $g\,\Ex_\sigma[\eta^{-1}\one_{\{|v'|\le2401\eta\}}]\le\eta^{-1}g\min(1,C\eta^2/g^2)\le C$ by Lemma~\ref{l:coll}(iv). (The part of $\cG_i$ with $\kappa$ is negligible.) So
+\begin{equation}\label{eq:rho}
+\rho(y)\le C\int_\R K_0(c_4|y-y'|)\,\rho(y')\,dy'+C\int_\R e^{-c|y-y'|/(\eta\bar\rho)}\rho(y')\,dy' .
+\end{equation}
+In the variable $y$ \eqref{eq:rlogr} reads $\int_\R\log_+(\rho/R_1)\,dy\le H/c_2$. So for $X>R_1$ the set $\{y:\rho(y)>X\}$ has measure at most $\Lambda_X=H/(c_2\log(X/R_1))$. Choose $y_0$ with $\rho(y_0)\ge\frac12\bar\rho$ and split the integrals in \eqref{eq:rho} into the parts with $\rho(y')\le X$ and $\rho(y')>X$:
+\[
+\tfrac12\bar\rho\le CX\|K_0(c_4|\cdot|)\|_{L^1(\R)}+C\bar\rho\sup_{|Y|\le\Lambda_X}\int_YK_0(c_4|y|)\,dy+CX\eta\bar\rho+C\bar\rho\Lambda_X ,
+\]
+where the supremum is over measurable sets $Y\subset\R$. Choose $X$, depending only on $J$, so large that the second and the fourth term are at most $\frac1{16}\bar\rho$ each. For $n\ge n_0$ the third one is at most $\frac1{16}\bar\rho$, too. So $\bar\rho\le CX$.
+\end{proof}
+
+\subsection{\texorpdfstring{The marginal in $\xi$}{The marginal in xi}}\label{ss:marginal}
+
+\begin{lemma}\label{l:marg}
+There is a constant $C$, depending only on $J$, such that $\sum_{\xi_i\in I}F_i(x)\le C|I|$ for all $n\ge n_0$, $x\in\R$ and all intervals $I$ of length at least $h$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:sys} and Lemma~\ref{l:damp}(i) $F_i(x)\le\int_0^\infty e^{-c_3t}\cG_i(x-t\xi_i)\,dt$. If $k$ is the lattice point that belongs to $z(v')$, then $\xi_k=t_0$ means that $\xi'$ lies in a certain interval of length $h$. So by Lemma~\ref{l:coll}(i) $\sum_{\xi_i=t_0}\cG_i\le h\rho^2+\kappa\rho\le2hR^2$ for every $t_0$ (we may assume $R\ge1$). Hence $\sum_{\xi_i=t_0}F_i\le2hR^2/c_3$. Sum over the at most $2|I|/h$ values $t_0\in I$.
+\end{proof}
+
+\subsection{Gaussian tails}\label{ss:gauss}
+The summation of moments in the next proof is due to Bobylev \cite{Bo} and to Bobylev, Gamba and Panferov \cite{BGP} for the spatially homogeneous equation. Here it is used along the stationary flow, where the flux of a moment is bounded by its dissipation.
+
+\begin{proposition}\label{p:gauss}
+There are absolute constants $c_0,C>0$ such that, with $b_0=c_0/a^2$, for $n\ge n_0$, every orbit $F$ of \eqref{eq:sys} and all $x$
+\[
+\sum_iF_i\,(e^{b_0e_i}-1)\le C\,b_0P .
+\]
+\end{proposition}
+\begin{proof}
+In this proof $C,c$ are absolute constants, and all constants and $n_0$ are independent of the following two parameters: an integer $q\ge2$ and $b\in(0,b_0]$. Let
+\begin{gather*}
+\mathsf e_q(t)=\sum_{p=1}^q\frac{(bt)^p}{p!},\qquad\widehat{\mathsf e}_q(t)=\sum_{p=2}^q\frac{(bt)^p}{p!},\\
+\mathsf E=\sum_iF_i\mathsf e_q(e_i),\qquad\mathsf I=\sum_iF_i|v_i|\mathsf e_q(e_i),\qquad\mathsf K=\sum_iF_i\xi_i\widehat{\mathsf e}_q(e_i).
+\end{gather*}
+We assume first that $\mathsf E(y)\le\frac1{16}\rho(y)$ for all $y$, and show that this implies
+\begin{equation}\label{eq:boot}
+\mathsf E(y)\le C_1bP\qquad\text{for all }y,
+\end{equation}
+with an absolute constant $C_1$. As $P=a^2\rho_*\le a^2\rho$, the right side is at most $C_1c_0\rho\le\frac1{32}\rho$ if $c_0\le\frac1{32C_1}$. The assumption holds for small $b$, because $F$ is bounded, and $\sup_y\mathsf E/\rho$ is a continuous function of $b$. So by continuity \eqref{eq:boot} holds for $b=b_0$ and all $q$, and $q\to\infty$ proves the proposition.
+
+\emph{Step 1: bounds in the mean.} Write $z=|v|^2$, $z_*=|v_*|^2$. By Lemma~\ref{l:coll}(v) with $s=2p$
+\[
+\Ex_\sigma\bigl[\widehat{\mathsf e}_q(|v'|^2)+\widehat{\mathsf e}_q(|v_*'|^2)\bigr]\le\sum_{p=2}^q\frac2{p+1}\,\frac{b^p(z+z_*)^p}{p!} .
+\]
+Expand $(z+z_*)^p$. Since $1-\frac2{p+1}\ge\frac13$ and $\frac2{p+1}\le\frac23$ for $p\ge2$,
+\[
+\Ex_\sigma\bigl[\widehat{\mathsf e}_q(|v'|^2)+\widehat{\mathsf e}_q(|v_*'|^2)\bigr]-\widehat{\mathsf e}_q(z)-\widehat{\mathsf e}_q(z_*)\le-\tfrac13\bigl(\widehat{\mathsf e}_q(z)+\widehat{\mathsf e}_q(z_*)\bigr)+\tfrac23\mathsf e_q(z)\mathsf e_q(z_*).
+\]
+We use \eqref{eq:weak} with $\psi_i=\widehat{\mathsf e}_q(e_i)$. As $g\le|v|+|v_*|$, the last term contributes at most $\frac23\mathsf I\,\mathsf E\le\frac1{24}\rho\mathsf I$. By Jensen's inequality $\sum_{i_*}F_{i_*}\Ex_{ii_*}g\ge\rho(|v_i|-a)-h\rho\ge\rho(\frac12|v_i|-a\one_{\{|v_i|<2a\}})-h\rho$. The event $\cA^c$ contributes at most $\sum_iF_i\widehat{\mathsf e}_q(e_i)\sum_{i_*}F_{i_*}\Ex_{ii_*}[g\Pb_\sigma(\cA^c)]$, and by Lemma~\ref{l:allowed} with $\lambda=\min(|v|,|v_*|)/N$ we have $g\,\Pb_\sigma(\cA^c)\le16\eta+C(1+\min(z,z_*))/N$; so this is at most $o(1)\rho\mathsf E$. The errors from the replacement of lattice values and from $\kappa$ are negligible, because $\widehat{\mathsf e}_q$ and $\widehat{\mathsf e}_q'$ are bounded by $b(1+N^2)e^{b_0N^2}$ on $[0,N^2]$ and $h,\kappa\le e^{-n^3}$; we include them in the term $o(1)bPa\rho$. Finally $\widehat{\mathsf e}_q(t)\le Cbt$ for $t\le4a^2$, $|v|\widehat{\mathsf e}_q(z)=|v|\mathsf e_q(z)-b|v|^3$, $m_3\le CPa$, and $\mathsf E\le\mathsf I/a+CbP$. If we divide by $\rho$, we get
+\[
+\frac{d\mathsf K}{dy}\le-\tfrac1{12}\,\mathsf I+CbPa .
+\]
+As $|\mathsf K|\le\mathsf I$, the argument of Step 2 in the proof of Proposition~\ref{p:moments} gives $|\mathsf K|\le CbPa$ and $\int_Y\mathsf I\,dy\le CbPa(1+|Y|)$. Hence $\int_Y\mathsf E\,dy\le CbP(1+|Y|)$ for every interval $Y$.
+
+\emph{Step 2: pointwise bound.} For $|v_i|\ge4a$ we have $L_i\ge c\rho|v_i|$ by Step 3 of the proof of Proposition~\ref{p:moments}. The constant in Lemma~\ref{l:K} does not depend on $s$. We apply it with Lemma~\ref{l:coll}(iii) to every power in $\mathsf e_q$ and get
+\[
+g\,\Ex_\sigma\Bigl[\frac{\mathsf e_q(|v'|^2)}{|\xi'|}e^{-\tau|v'|/(2|\xi'|)}\Bigr]\le CK(\tau)\,\mathsf e_q(S),\qquad \mathsf e_q(z+z_*)\le(1+\mathsf e_q(z))(1+\mathsf e_q(z_*))-1 .
+\]
+So, as for \eqref{eq:gain}, $\sum_i\mathsf e_q(e_i)|\xi_i|^{-1}e^{-\tau|v_i|/|\xi_i|}\cG_i\le CK(\tau)(2\rho\mathsf E+\mathsf E^2+bP\rho)\le CK(\tau)\rho(\mathsf E+bP)$. The points with $|v_i|<4a$ contribute at most $CbP$ to $\mathsf E$. With Duhamel's formula
+\[
+\mathsf E(y)\le CbP+C\int_\R K(c|y-y'|)\,\mathsf E(y')\,dy' ,
+\]
+and \eqref{eq:boot} follows from Step 1 as in the proof of Proposition~\ref{p:energy}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:structure}}\label{ss:pstructure}
+Let $f$ be the solution found in Section~\ref{ss:piece}; it is the limit of $f^n(b_n+\cdot)$ in the sense of Proposition~\ref{p:compact}. By Proposition~\ref{p:compact}(ii), Proposition~\ref{p:density}, Lemma~\ref{l:marg} and Proposition~\ref{p:gauss} the first two bounds in (a) and the bound (b) hold for almost every $x$; note that $b_0P=c_0P/a^2=c_0j^2/P$. For $\nu(f)(x,v)=\int|v-v_*|f(x,v_*)\,dv_*$ we have $\nu(f)\ge\rho|v-u\ax|\ge\rho_*(|v|-a)$ by Jensen's inequality, and $\nu(f)(x,v)\ge c$ by \eqref{eq:notcold} for $f(x,\cdot)$; the proof of \eqref{eq:notcold} uses only the fluxes and the moments. This gives the third bound in (a).
+
+(c) By (a) and (b) the $L^1(\R^3)$ norms of $Q^+(f,f)(x,\cdot)$ and $\nu(f)f(x,\cdot)$ are bounded for almost every $x$. As $\partial_xf=\xi^{-1}Q(f,f)$, for almost all $x,x'$ with $|x-x'|\le1$ and all $\delta\in(0,1]$
+\[
+\|f(x,\cdot)-f(x',\cdot)\|_{L^1(\R^3)}\le\frac C\delta|x-x'|+4\delta R ,
+\]
+where the second term comes from $\{|\xi|\le\delta\}$. Take $\delta=|x-x'|^{1/2}$. So after a change on a null set of $x$ the function $x\mapsto f(x,\cdot)\in L^1(\R^3)$ is H\"older continuous with exponent $\frac12$, and all bounds hold for every $x$. If $\|f(x_k,\cdot)-M_+\|_{L^1}\ge\eps$ for some $x_k\to\infty$ and $\eps>0$, then $\|f(x,\cdot)-M_+\|_{L^1}\ge\frac12\eps$ on intervals of a fixed length around $x_k$, in contradiction to Theorem~\ref{thm:main}(d). So $f(x,\cdot)\to M_\pm$ in $L^1(\R^3)$ as $x\to\pm\infty$. By (b) and Fatou's lemma also $\int(e^{b_0|v|^2}-1)M_\pm\,dv<\infty$, and for $b<b_0$ and $B>0$
+\[
+\int e^{b|v|^2}|f-M_\pm|\,dv\le e^{bB^2}\|f-M_\pm\|_{L^1}+e^{-(b_0-b)B^2}\int_{|v|>B}e^{b_0|v|^2}(f+M_\pm)\,dv ,
+\]
+where the last integral is bounded for $B\ge b_0^{-1/2}$, uniformly in $x$. This proves (c).
+
+(d) The gain and the loss term are bounded in $L^1(\R^3)$, as we have seen. Let $\Psi\in C_c^\infty(\R\times\R^3)$ and $\chi_\eps(\xi)=\chi_0(\xi/\eps)$ with a smooth function $\chi_0$ that vanishes near $0$ and is $1$ for $|\xi|\ge1$. No derivative in $\xi$ occurs in \eqref{eq:B}; so $\iint(\xi f\,\partial_x\Psi+Q(f,f)\Psi)\chi_\eps\,dv\,dx=0$, and $\eps\to0$ gives the equation on $\R\times\R^3$.
+
+For the entropy note that by (c) $\{f(x,\cdot):x\in\R\}$ is relatively compact in $L^1(\R^3)$, and all elements of its closure have mass at least $\rho_*$. Hence there are $\lambda,c,B>0$ such that $|\{v_*:|v_*|\le B,\ f(x,v_*)\ge\lambda\}|\ge c$ for all $x$. For $\Lambda\ge1$ let $X_\Lambda=\{v:f(x,v)>\Lambda\}$, so $|X_\Lambda|\le R/\Lambda$. For fixed $v$ and $\sigma$ the maps $v_*\mapsto v'$ and $v_*\mapsto v_*'$ are injective up to null sets and have the Jacobians $\frac18(1-\sigma\cdot\frac{v-v_*}g)$ and $\frac18(1+\sigma\cdot\frac{v-v_*}g)$. So for $\eps\in(0,1)$ the set of all $(v_*,\sigma)$ with $|\sigma\cdot\frac{v-v_*}g|\le1-\eps$ and ($v'\in X_\Lambda$ or $v_*'\in X_\Lambda$) has measure at most $\frac{16}\eps|X_\Lambda|$. Therefore we can choose first $\eps$ and $\eps_1$ and then $\Lambda$, independent of $x$ and $v$, such that for all $x$ and $v$ the set
+\[
+\mathcal S=\bigl\{(v_*,\sigma):|v_*|\le B,\ f(x,v_*)\ge\lambda,\ |v-v_*|\ge\eps_1,\ f(x,v')\le\Lambda,\ f(x,v_*')\le\Lambda\bigr\}
+\]
+has measure at least $\frac c2$. If $f(x,v)\ge\Lambda_1$ and $\Lambda_1$ is large, then on $\mathcal S$ we have $ff_*\ge2f'f_*'$ and $\log\frac{ff_*}{f'f_*'}\ge\log\frac{\lambda f}{\Lambda^2}\ge\frac12\log f$. Hence
+\[
+4D(f(x,\cdot))\ge\int_{\{f\ge\Lambda_1\}}\int_{\mathcal S}g\,\frac{ff_*}2\cdot\frac{\log f}2\,d\sigma\,dv_*\,dv\ge\frac{\eps_1\lambda c}8\int_{\{f(x,\cdot)\ge\Lambda_1\}}f\log f\,dv .
+\]
+With $\int_\R D(f)\,dx<\infty$ we get $\int_I\int f\log_+f\,dv\,dx\le C(1+|I|)$. Finally
+\[
+\int_{\{f<1\}}f\log\frac1f\,dv\le\int|v|^2f\,dv+\int_{\{f<e^{-|v|^2}\}}f\log\frac1f\,dv\le C .
+\]
+This completes the proof of Theorem~\ref{thm:structure}. \qed
+
+\section{Other kernels: proof of Theorem~\ref{thm:kernels}}\label{s:kernels}
+
+\subsection{Setting}\label{ss:ksetting}
+Let $0\le\gamma\le1$ and let $b$ be as in Theorem~\ref{thm:kernels}. $Q$ and $D$ do not change if $b(t)$ is replaced by $\frac12(b(t)+b(-t))$, and a constant factor can be absorbed in $x$. So we assume that $b$ is even and that $\int_{\Sph}b(\sigma\cdot\ax)\,d\sigma=\frac12\int_{-1}^1b(t)\,dt=1$; let $b_1=\sup b$. In this section $C,c$ denote positive constants that depend only on $\gamma$ and $b$ (\emph{structural constants}), and $C_q$ depends also on $q$; the integers $n_0$ may depend on $\gamma$ and $b$, too. For $v\ne v_*$ let $\omega=(v-v_*)/g$, and let $\Ex_\sigma^b$ and $\Pb_\sigma^b$ be expectation and probability for a random $\sigma$ with the density $b(\sigma\cdot\omega)$ with respect to $d\sigma$. Then $\Pb_\sigma^b\le b_1\Pb_\sigma$, and by Lemma~\ref{l:coll}(i)
+\begin{equation}\label{eq:dens}
+\text{the density of }\xi'\text{ under }\Pb_\sigma^b\text{ is at most }\frac{b_1}g .
+\end{equation}
+
+\emph{The finite systems.} We replace $g$ by $g^\gamma b(\sigma\cdot\omega)$ in the definition of $\cW_Z$ in Section~\ref{ss:reduced}. The measure $g^\gamma b(\sigma\cdot\omega)\,dv\,dv_*\,d\sigma$ is invariant under the involution in the proof of Lemma~\ref{l:sym}, which preserves $g$ and $\sigma\cdot\omega$, and $b$ is even. If $\psi$ is a bounded continuous function, then $\int\psi(v,v_*,\sigma)\,b(\sigma\cdot\omega)\,d\sigma$ is a continuous function of $(v,v_*)$ on $\{v\ne v_*\}$, as one sees by a rotation that maps $\ax$ to $\omega$. So Lemma~\ref{l:sym} holds, and all formulas in Sections~\ref{ss:lattice} and~\ref{ss:system} hold with $g^\gamma b(\sigma\cdot\omega)$ instead of $g$. The bound in Lemma~\ref{l:allowed} holds for $\Pb_\sigma^b$ with an additional factor $b_1$. Let $\lambda_0\in(0,\frac1{50}]$ be a structural constant that will be fixed in Lemma~\ref{l:kdamp}. We change the definition of $\theta_0$, $\beta$ and $\cV_f$ to
+\begin{equation}\label{eq:kbeta}
+\theta_0=\frac{\lambda_0^2}{200},\qquad\beta(F)=\kappa+N^\gamma\rho\,\chi\Bigl(\frac{m_2}{\rho N^2}\Bigr),\qquad\cV_f=\{i\in\cV:|v_i|>\lambda_0N\}.
+\end{equation}
+Then \eqref{eq:fast} holds again if $m_2\le2\theta_0\rho N^2$. Lemma~\ref{l:sys} and Proposition~\ref{p:orbit} are unchanged, and so is Lemma~\ref{l:hot} with constants that depend on $\theta_0$, because it does not involve the kernel.
+
+\begin{lemma}\label{l:kdamp}
+There are structural constants $\alpha_0\in(0,\frac1{16}]$, $\lambda_0$ and $c_6>0$ such that for $n\ge n_0$, $F\in\cK$ and all $i\in\cV$ with $|\xi_i|<\alpha_0|v_i|$ we have $L_i\ge c_6\,\rho|v_i|^\gamma$.
+\end{lemma}
+\begin{proof}
+Fix $\alpha_0$ and $\lambda_0$ such that $b_1(20\alpha_0+4\lambda_0^2)\le\frac14$. If $m_2\ge2\theta_0\rho N^2$, then $L_i\ge\beta\ge N^\gamma\rho\ge\rho|v_i|^\gamma$. Let $m_2\le2\theta_0\rho N^2$ and $i_*\in\cV_s$. With probability $\frac12$ the angle between $v_\pe$ and $v_{*\pe}$ is at least $\frac\pi2$. Then $g\ge|v_\pe|\ge0.9|v_i|$, and $|v_i|\ge|\xi_i|/\alpha_0\ge\eta/\alpha_0$ implies $8\eta/r\le18\alpha_0$. So $\Pb_\sigma^b(\cA^c)\le b_1(18\alpha_0+2N^{-2}+3\lambda_0^2)\le\frac12$ for $n\ge n_0$. Hence $L_i\ge0.99\rho\cdot\frac12\cdot\frac12(0.9|v_i|)^\gamma$.
+\end{proof}
+
+\subsection{The energy in dyadic shells}\label{ss:shells}
+For an orbit $F$, in the variable $y$ of \eqref{eq:y}, and $l\in\Z$ let
+\begin{gather*}
+\cS_l=\{i\in\cV:4^l\le|v_i|<4^{l+1}\},\qquad w_l(y)=\sum_{i\in\cS_l}e_iF_i(y),\qquad X_l=\sup_yw_l(y),\qquad X=\sup_lX_l,\\
+\ell_l=4^{l(1-\gamma)},\qquad\bar a_l=\sup_y\int_y^{y+\ell_l}w_l\,dy',\qquad\Lambda=\max\Bigl(a^2,\ \sup_y\frac{m_2(y)}{\rho(y)}\Bigr).
+\end{gather*}
+All these numbers are finite. $\ell_l$ is the order of the free path of the particles in $\cS_l$ in the variable $y$.
+
+\begin{lemma}\label{l:shell}
+There is a structural constant $C$ such that for $\alpha\in(0,\alpha_0]$, $n\ge n_0(J,\alpha)$, every orbit and every $l\in\Z$
+\begin{equation}\label{eq:shell1}
+X_l\le\frac P{\alpha^2}+C\alpha\log\tfrac1\alpha\,X+e^{-n}P .
+\end{equation}
+Consequently $X\le CP$, and $\beta(F)=\kappa$ on every orbit, for $n\ge n_0(J)$. Moreover, for $\alpha\in(0,\alpha_0]$ and $n\ge n_0(J,\alpha)$
+\begin{equation}\label{eq:shell2}
+X_l\le\mathcal R_l+C\alpha\log\tfrac1\alpha\sum_{m\ge l-1}(2+m-l)\,4^{-2(m-l)}X_m+e^{-n}P
+\end{equation}
+with $\mathcal R_l=P/\alpha^2$, and also with $\mathcal R_l=\frac{C\,\bar a_l}{\alpha\,\ell_l}$ if $4^{2l}\ge\Lambda$.
+\end{lemma}
+\begin{proof}
+Fix $l$ and $y$. The points of $\cS_l$ with $|\xi_i|\ge \alpha|v_i|$ contribute at most $\alpha^{-2}\sum\xi_i^2F_i=P/\alpha^2$ to $w_l(y)$. For $|\xi_i|<\alpha|v_i|$ Lemma~\ref{l:kdamp}, \eqref{eq:sysy} and the boundedness of $F_i$ give
+\begin{equation}\label{eq:kduh}
+F_i(y)\le\int_0^\infty\frac1{|\xi_i|}\,e^{-c_6|v_i|^\gamma t/|\xi_i|}\,\frac{\cG_i}\rho(y\mp t)\,dt ,
+\end{equation}
+with the sign $-$ for $\xi_i>0$. We multiply by $e_i$ and sum over the points $i\in\cS_l$ with $|\xi_i|<\alpha|v_i|$. For them $|\xi_i|<h_l:=4\alpha4^l$, $e_i\le16\cdot4^{2l}$ and $|v_i|^\gamma\ge4^{l\gamma}$. Put $A=c_64^{l\gamma}$ and $\tau=At/(4h_l)$. There are three contributions.
+
+\emph{(1) Collisions.} As in \eqref{eq:gain}, $\sum_ie_i|\xi_i|^{-1}e^{-At/|\xi_i|}\cG_i$ is, up to the terms with $\beta$, at most $\sum_{k,k_*}F_kF_{k_*}\Ex_{kk_*}\mathsf K(t)$ with
+\[
+\mathsf K(t)=32\cdot4^{2l}g^\gamma\,\Ex_\sigma^b\Bigl[\one_\cA\one_{\{i\in\cS_l,\,|\xi'|<2h_l\}}\frac1{|\xi'|}\,e^{-At/(2|\xi'|)}\Bigr],
+\]
+where $i$ is the lattice point that belongs to $z(v')$. By \eqref{eq:Sexact} and the conservation of energy on the lattice, $\mathsf K(t)=0$ unless $S=e_k+e_{k_*}\ge e_i\ge4^{2l}$. Let $4^{2m}\le S<4^{2m+2}$ with $m\ge l$. With $E_1(\tau)=\int_\tau^\infty e^{-w}\frac{dw}w$ we have
+\[
+\int_{|t'|<2h_l}\frac{e^{-At/(2|t'|)}}{|t'|}\,dt'=2E_1(\tau),\qquad\sup_{|t'|<2h_l}\frac{e^{-At/(2|t'|)}}{|t'|}\le\frac{(1+\tau)e^{-\tau}}{2h_l\tau} .
+\]
+So by \eqref{eq:dens}
+\begin{equation}\label{eq:Kt}
+\mathsf K(t)\le32\cdot4^{2l}g^\gamma\min\Bigl(\frac{2b_1E_1(\tau)}g,\ \frac{(1+\tau)e^{-\tau}}{2h_l\tau}\Bigr),\qquad g\le2\sqrt S\le4^{m+2}.
+\end{equation}
+We claim that the mean of $\mathsf K(t)$ over the angle $\phi\in(-\pi,\pi]$ between $v_\pe$ and $v_{*\pe}$ satisfies
+\begin{equation}\label{eq:Kmean}
+\langle\mathsf K(t)\rangle\le C\,4^{2l}\,4^{-m(1-\gamma)}E_1(\tau)\Bigl(1+|\log\tau|+\log\frac{4^{m-l}}\alpha\Bigr).
+\end{equation}
+Let $\mathsf m=\max(|v_\pe|,|v_{*\pe}|)\le4^{m+1}$. If $\mathsf m\ge\frac1{10}4^m$, then $g\ge|v_\pe-v_{*\pe}|\ge\mathsf m|\phi|/\pi$, and for $A_1,A_2>0$ the mean of $\min(A_1/g,A_2)$ is at most $\frac{A_1}{\mathsf m}(1+\log_+\frac{\mathsf mA_2}{A_1})$. With the two terms in \eqref{eq:Kt} and $E_1(\tau)\ge e^{-\tau}/(\tau+2)$ the argument of the logarithm is at most $C\,\frac{4^{m-l}}\alpha\,\frac{(1+\tau)(2+\tau)}\tau$, and \eqref{eq:Kmean} follows. If $\mathsf m<\frac1{10}4^m$ and $g\ge\frac1{10}4^m$, \eqref{eq:Kmean} is clear. If $\mathsf m<\frac1{10}4^m$ and $g<\frac1{10}4^m$, then $\max(|\xi|,|\xi_*|)\ge0.7\cdot4^m$, so $|\xi'|\ge\frac12|\xi+\xi_*|-\frac12g\ge0.6\cdot4^m$; since $2h_l\le\frac12\cdot4^l$, $\mathsf K(t)=0$. This proves \eqref{eq:Kmean}.
+
+We have $dt=\frac{4h_l}A\,d\tau$ and $\frac{4h_l}A=\frac{16}{c_6}\,\alpha\,4^{l(1-\gamma)}$, and $E_1(\tau)(1+|\log\tau|)$ is integrable. So the integral over $t$ of the supremum of $\langle\mathsf K(t)\rangle$ over all pairs with $4^{2m}\le S<4^{2m+2}$ is at most $C\,4^{2l}\,\alpha\log\frac1\alpha\,(1+m-l)$. For these pairs $\frac1{\sqrt2}4^m\le\max(|v_k|,|v_{k_*}|)<4^{m+1}$; so at every $y'$ the sum of $\rho^{-1}F_kF_{k_*}$ over them is at most $4\cdot4^{-2m}(w_{m-1}+w_m)$. Hence the contribution of the collisions to $w_l(y)$ is at most
+\begin{equation}\label{eq:kcoll}
+C\alpha\log\tfrac1\alpha\sum_{m\ge l}(1+m-l)4^{-2(m-l)}(X_{m-1}+X_m)\le C\alpha\log\tfrac1\alpha\sum_{m\ge l-1}(2+m-l)4^{-2(m-l)}X_m .
+\end{equation}
+
+\emph{(2) The term $\kappa M_i$.} Since $|v_i|^\gamma/|\xi_i|\ge|v_i|^{\gamma-1}\ge\frac1n$ and $|\xi_i|\ge\frac1n$, its contribution is at most $\kappa n^3\int_0^\infty e^{-c_6t/n}dt\le e^{-n}P$ for $n\ge n_0(J)$.
+
+\emph{(3) Hot states.} The second part of $\beta$ is zero unless $m_2\ge\theta_0\rho N^2$. Then by Lemma~\ref{l:hot} the points $i$ with a given $\xi_i$ carry at most $C\rho h/N$ of $M[F]$, and by comparison of a sum with an integral
+\[
+\sum_{i\in\cS_l,\,|\xi_i|<h_l}\frac{e_i}{|\xi_i|}\,e^{-At/|\xi_i|}N^\gamma M_i\le C\,4^{2l}N^{\gamma-1}\rho\,E_1(\tau).
+\]
+So, after integration over $t$, the contribution of (3) is at most $C\alpha\,4^{(3-\gamma)l}N^{\gamma-1}\sup\rho\le C\alpha N^2\sup\rho$, where the supremum is over the hot states on the orbit. The shells with $4^{m+1}\le(\theta_0/2)^{1/2}N$ contribute at most $\frac12m_2$ to $m_2$, and the number of the other nonempty shells is bounded. So in a hot state
+\begin{equation}\label{eq:hotX}
+\theta_0\rho N^2\le m_2\le CX ,
+\end{equation}
+and the contribution of (3) is at most $C\alpha X$.
+
+(1)--(3) prove \eqref{eq:shell1}. Take a structural $\alpha$ with $C\alpha\log\frac1\alpha\le\frac12$; then $X\le CP$. By \eqref{eq:hotX} a hot state would satisfy $\theta_0\rho_*N^2\le CP$, which is impossible for $n\ge n_0(J)$. So $\beta(F)=\kappa$ on every orbit, the contribution (3) is absent, and we get \eqref{eq:shell2} with $\mathcal R_l=P/\alpha^2$.
+
+Let $4^{2l}\ge\Lambda$. For $i\in\cS_l$ we have $L_i/\rho\le\rho^{-1}\sum F_{i_*}\Ex_{ii_*}g^\gamma+\kappa/\rho\le C4^{l\gamma}$, since $g^\gamma\le|v|^\gamma+|v_*|^\gamma$ and $\rho^{-1}\sum F_{i_*}|v_{i_*}|^\gamma\le(m_2/\rho)^{\gamma/2}\le4^{l\gamma}$. Let $\xi_i\ge \alpha|v_i|$ and $0\le t\le\alpha\ell_l$. By \eqref{eq:sysy} $F_i(y+t)\ge\exp(-C4^{l\gamma}t/(\alpha4^l))F_i(y)\ge e^{-C}F_i(y)$. Multiply by $e_i$, sum over these $i\in\cS_l$ and integrate over $t\in[0,\alpha\ell_l]$: they contribute at most $\frac{e^C}{\alpha\ell_l}\bar a_l$ to $w_l(y)$. For $\xi_i\le-\alpha|v_i|$ use $F_i(y-t)$. This replaces the bound $P/\alpha^2$.
+\end{proof}
+
+\subsection{Fast shells are almost empty}\label{ss:fastshells}
+
+\begin{lemma}\label{l:fastshell}
+Let $\delta_l=\Lambda4^{-2l}$. There are structural constants $C$ and $q_0\ge3$, and for every $q\ge q_0$ a number $c_q\in(0,1]$ that depends only on $q$, $\gamma$ and $b$, such that for $n\ge n_0(J,q)$, every orbit and every $l$ with $\delta_l\le c_q$
+\begin{equation}\label{eq:fastsum}
+\sum_{m\ge l+1}4^{q(m-l-1)}\,\bar a_m\le C\,\delta_l\,\bar a_l+e^{-n}P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: a test function.} Let $\delta_l\le c_*$ with a structural constant $c_*\in(0,1]$ that will be fixed. We may assume $4^{l+1}\le N$, since otherwise the left side is $0$. Then $4^l\ge\Lambda^{1/2}\ge a$. Put
+\[
+B=\frac{4^{l+1}}{\sqrt2},\qquad\Phi(t)=(t-B^2)_+^{5/4},\qquad\Psi=\sum_i\xi_i\,\Phi(e_i)\,F_i .
+\]
+Consider a pair with $|v_{i_*}|\le|v_i|$ and an allowed collision; so $e_k+e_{k_*}=S=e_i+e_{i_*}$. For $\vartheta\in[0,1]$ we have $(\vartheta S-B^2)_+\le\vartheta(S-B^2)_+$ and hence $\Phi(\vartheta S)\le\vartheta^{5/4}\Phi(S)$. By Lemma~\ref{l:coll}(i) $e_k$ and $e_{k_*}$ are $\frac12(1\pm\mu')S$ with $|\mu'|\le|\mu|+2h/S$. The function $\mu'\mapsto(\frac{1+\mu'}2)^{5/4}+(\frac{1-\mu'}2)^{5/4}$ is convex, equal to $1$ at $\mu'=\pm1$ and smaller than $0.85$ at $0$. So
+\begin{equation}\label{eq:pov}
+\Phi(e_k)+\Phi(e_{k_*})\le\bigl(1-0.15(1-|\mu'|)\bigr)\Phi(S).
+\end{equation}
+Moreover $\Phi(S)-\Phi(e_i)\le\frac54e_{i_*}(S-B^2)_+^{1/4}\le2|v_{i_*}|^2|v_i|^{1/2}\one_{\{|v_i|\ge B/\sqrt2\}}$, because $S\le2e_i$. So for all pairs with $|v_{i_*}|\le|v_i|$
+\[
+\Ex_\sigma^b\bigl[\one_\cA(\Phi(e_k)+\Phi(e_{k_*})-\Phi(e_i)-\Phi(e_{i_*}))\bigr]\le2|v_{i_*}|^2|v_i|^{1/2}\one_{\{|v_i|\ge B/\sqrt2\}}-0.15\,\Phi(S)\,\Ex_\sigma^b\bigl[\one_\cA(1-|\mu'|)\bigr].
+\]
+\emph{If $|v_{i_*}|\le\eps_1|v_i|$ and $|v_i|\ge B$, the last expectation is at least a positive structural constant, provided that the structural constant $\eps_1$ is small and $n\ge n_0(J)$.} Indeed, $V/|V|$ and $\omega$ differ by at most $5\eps_1$; so $\Ex_\sigma^b(1-|\mu|)\ge\frac12\int_{-1}^1b(t)(1-|t|)\,dt-5\eps_1$, and by Lemma~\ref{l:allowed} $\Pb_\sigma^b(\cA^c)\le b_1(8\eta/r+2N^{-2}+3\eps_1^2)$ with $r\ge\frac14B\ge ca$. We have $g^\gamma\le3|v_i|^\gamma$ if $|v_{i_*}|\le|v_i|$, and $g^\gamma\ge\frac12|v_i|^\gamma$ if $|v_{i_*}|\le\eps_1|v_i|$. For $|v_i|\ge B$ the partners with $|v_{i_*}|>\eps_1|v_i|$ have mass at most $\frac{m_2}{\eps_1^2B^2}\le\frac{\delta_l}{8\eps_1^2}\rho\le\frac12\rho$, if $c_*\le4\eps_1^2$. Since $\Phi(S)\ge\Phi(e_i)$ and $m_2\le\Lambda\rho$, we get from \eqref{eq:weak}, where $\beta=\kappa$, with
+\[
+\mathsf F=\sum_i|v_i|^\gamma\Phi(e_i)F_i,\qquad\mathsf G=\Lambda\sum_{|v_i|\ge B/\sqrt2}|v_i|^{\gamma+\frac12}F_i ,
+\]
+that
+\begin{equation}\label{eq:kPsi}
+\frac{d\Psi}{dy}\le-c\,\mathsf F+C\,\mathsf G+\kappa N^{5/2} .
+\end{equation}
+
+\emph{Step 2: windows of length $K\ell_l$.} Let $K\ge4$ be an integer, and for a function $f_0\ge0$ of $y$ let $[f_0]=\sup_y\int_y^{y+K\ell_l}f_0\,dy'$. For $|v_i|<4^{l+2}$ we have $|v_i|\le16\,\ell_l|v_i|^\gamma$; so $|\Psi|\le16\,\ell_l\mathsf F+\mathsf Y$ with $\mathsf Y=\sum_{|v_i|\ge4^{l+2}}|v_i|\Phi(e_i)F_i$. Integrate \eqref{eq:kPsi} from $y'$ to $y''$ and average over $y'\in[y_1-K\ell_l,y_1]$ and $y''\in[y_1+K\ell_l,y_1+2K\ell_l]$:
+\[
+c\int_{y_1}^{y_1+K\ell_l}\mathsf F\,dy\le\frac2{K\ell_l}[|\Psi|]+3C[\mathsf G]+3K\ell_l\kappa N^{5/2}\le\frac{32}K[\mathsf F]+\frac2{K\ell_l}[\mathsf Y]+3C[\mathsf G]+3K\ell_l\kappa N^{5/2} .
+\]
+$[\mathsf F]$ is finite. Fix a structural $K$ with $\frac{32}K\le\frac c2$; then $[\mathsf F]\le\frac C{\ell_l}[\mathsf Y]+C[\mathsf G]+C\ell_l\kappa N^{5/2}$. For $m\ge l$ an interval of length $K\ell_l$ is covered by $K$ intervals of length $\ell_m$; so $[w_m]\le K\bar a_m$. Since $\Phi(e_i)\le|v_i|^{5/2}$ and $B/\sqrt2=2\cdot4^l$,
+\[
+[\mathsf Y]\le C\sum_{m\ge l+2}4^{\frac32m}\,\bar a_m,\qquad[\mathsf G]\le C\Lambda\sum_{m\ge l}4^{(\gamma-\frac32)m}\,\bar a_m .
+\]
+On $\cS_{l+1}$ we have $e_i-B^2\ge\frac12e_i$, hence $|v_i|^\gamma\Phi(e_i)\ge c\,4^{l(\gamma+\frac12)}e_i$, and $K\ell_l\ge\ell_{l+1}$; so $[\mathsf F]\ge c\,4^{l(\gamma+\frac12)}\bar a_{l+1}$. Divide by $4^{l(\gamma+\frac12)}$. Since $4^{(\gamma-\frac32)m-l(\gamma+\frac12)}=4^{-2l}4^{(\gamma-\frac32)(m-l)}$ and $4^l\ge a$, we get with a structural constant $C_2$, for $n\ge n_0(J)$,
+\begin{equation}\label{eq:rec}
+\bar a_{l+1}\le C_2\Bigl[\sum_{m\ge l+2}4^{\frac32(m-l)}\bar a_m+\delta_l\sum_{m\ge l}4^{-\frac12(m-l)}\bar a_m\Bigr]+e^{-2n}P\qquad\text{whenever }\delta_l\le c_* .
+\end{equation}
+
+\emph{Step 3: summation.} Let $q\ge3$ and $\delta_l\le c_*$. Then $\delta_{l'}=\delta_l4^{-2(l'-l)}\le c_*$ for $l'\ge l$. Multiply \eqref{eq:rec}, written for $l'$, by $4^{q(l'-l)}$ and add over all $l'\ge l$ with $4^{l'+1}\le N$. On the left side we get $\mathsf S=\sum_{m\ge l+1}4^{q(m-l-1)}\bar a_m<\infty$. In the first double sum on the right the coefficient of $\bar a_m$, $m\ge l+2$, is
+\[
+\sum_{l'=l}^{m-2}4^{q(l'-l)+\frac32(m-l')}=4^{q(m-l-1)}\sum_{p=1}^{m-l-1}4^{\frac32-(q-\frac32)p}\le2\cdot4^{3-q}\,4^{q(m-l-1)} .
+\]
+In the second one the coefficient of $\bar a_m$, $m\ge l$, is $\delta_l\sum_{l'=l}^m4^{(q-2)(l'-l)-\frac12(m-l')}\le2\delta_l4^{(q-2)(m-l)}$, which is at most $2\delta_l$ for $m=l$ and at most $2\cdot4^q\delta_l4^{q(m-l-1)}$ for $m\ge l+1$. So
+\[
+\mathsf S\le C_2(2\cdot4^{3-q}+2\cdot4^q\delta_l)\,\mathsf S+2C_2\delta_l\bar a_l+2\Bigl(\frac na\Bigr)^qe^{-2n}P .
+\]
+Take $q_0$ with $2C_24^{3-q_0}\le\frac14$ and $c_q=\min(c_*,4^{-q}/(8C_2))$. For $q\ge q_0$ and $\delta_l\le c_q$ the first term on the right is at most $\frac12\mathsf S$, and \eqref{eq:fastsum} follows for $n\ge n_0(J,q)$.
+\end{proof}
+
+\begin{proposition}\label{p:kbounds}
+For every $q\ge0$ there is a constant $C_q$, depending only on $q$, $\gamma$ and $b$, such that for $n\ge n_0(J,q)$ every orbit satisfies for all $y$ and all $l\in\Z$
+\begin{equation}\label{eq:kbounds}
+w_l\le CP,\qquad m_2\le Ca^2\rho,\qquad w_l\le C_q\Bigl(\frac a{4^l}\Bigr)^qP .
+\end{equation}
+Consequently $m_s\le C_sPa^{s-2}$ for $s>2$ and $n\ge n_0(J,s)$, with $C_s$ depending only on $s$, $\gamma$ and $b$.
+\end{proposition}
+\begin{proof}
+The first bound is Lemma~\ref{l:shell}.
+
+\emph{Decay.} Let $q\ge q_0$, and let $l_0=l_0(q)$ be the least integer with $\delta_{l_0}\le c_q$; so $\frac{c_q}{16}<\Lambda4^{-2l_0}\le c_q$. By Lemma~\ref{l:fastshell} for $l=l_0$ and $\bar a_{l_0}\le\ell_{l_0}X_{l_0}\le C\ell_{l_0}P$ we have, for $m\ge l_0+1$ and $n\ge n_0(J,q)$,
+\[
+\frac{\bar a_m}{\ell_m}\le4^{-q(m-l_0-1)}\Bigl(CP+\frac{e^{-n}P}{\ell_{l_0}}\Bigr)\le C_q4^{-q(m-l_0)}P ,
+\]
+because $\ell_m\ge\ell_{l_0}\ge a^{1-\gamma}$. Let $W=\sup_{m\ge l_0}4^{q(m-l_0)}X_m<\infty$. For $m\ge l_0+1$ we have $4^{2m}\ge\Lambda$, and \eqref{eq:shell2} with the second choice of $\mathcal R_m$ gives for $\alpha\le\alpha_0$
+\[
+4^{q(m-l_0)}X_m\le\frac{C_q}\alpha P+C\alpha\log\tfrac1\alpha\sum_{m'\ge m-1}(2+m'-m)\,4^{-(2+q)(m'-m)}\,W+4^{q(m-l_0)}e^{-n}P .
+\]
+The sum is at most $C4^q$, and $4^{q(m-l_0)}\le(n/a)^q$ if $\cS_m\ne\emptyset$. Choose $\alpha=\alpha(q)$ so small that the coefficient of $W$ is at most $\frac12$. With $X_{l_0}\le CP$ we get $W\le C_qP$, i.e.
+\begin{equation}\label{eq:kdecay}
+X_m\le C_q4^{-q(m-l_0(q))}P\qquad(m\ge l_0(q)).
+\end{equation}
+
+\emph{Energy per particle.} We show that $\Lambda\le Ca^2$. Let $\Lambda>a^2$. Then there is $y_0$ with $m_2(y_0)\ge\frac12\Lambda\rho(y_0)$. The points with $|v_i|\le\frac12\Lambda^{1/2}$ contribute at most $\frac14\Lambda\rho(y_0)$ to $m_2(y_0)$. So with $q=q_0$ and $l_0=l_0(q_0)$
+\[
+\tfrac14\Lambda\rho(y_0)\le\#\bigl\{m\le l_0:4^m>\tfrac18\Lambda^{1/2}\bigr\}\,CP+\sum_{m>l_0}C4^{-q_0(m-l_0)}P\le CP,
+\]
+because $4^{l_0}\le4(\Lambda/c_{q_0})^{1/2}$. Since $\rho(y_0)\ge\rho_*=P/a^2$, $\Lambda\le Ca^2$.
+
+\emph{Third bound.} Let $q\ge q_0$. Now $4^{l_0(q)}\le C_qa$. For $l\ge l_0(q)$ use \eqref{eq:kdecay}, for $l<l_0(q)$ the first bound. For $q<q_0$ the third bound follows from the one for $q_0$ if $4^l\ge a$, and from the first one if $4^l<a$. The bound for $m_s$ follows by summation over the shells: use the first bound for $4^l\le a$ and the third one with $q=s-1$ for $4^l>a$.
+\end{proof}
+
+\subsection{The remaining steps}\label{ss:krest}
+We go through Sections~\ref{s:dense}--\ref{s:proof} and list the changes. Constants depend on $J$, $\gamma$ and $b$.
+
+\emph{Lemma~\ref{l:carry}.} The terms with $|v_i|\le\delta$ contribute at most $2\sum_{|v_i|\le\delta}|v_i|(e_i+u^2)F_i\le C\delta P$, because $\sum_{|v_i|\le\delta}|v_i|^3F_i\le\sum_{4^m\le\delta}4^{m+1}X_m\le C\delta P$ and $\rho u^2\le P$.
+
+\emph{Proposition~\ref{p:dense}.} By \eqref{eq:kbounds} $m_2\le C(1+\log_+\rho)$, since the points with $e_i\le1/\rho$ contribute at most $1$ and there are at most $C(1+\log_+\rho)$ shells between $\rho^{-1/2}$ and $a$. So $\lambda=2(m_2/\rho)^{1/2}\le C\rho^{-1/4}$ for large $\rho$. Let $\ell=\sum_{|v_i|>\delta_1}|v_i|^\gamma F_i$; again $\ell\ge c$ by H\"older's inequality. Take $\kappa_0=c'\delta_1$ with a structural constant $c'$ so small that $\Pb_\sigma^b(|v'|<2\kappa_0)\le16b_1\kappa_0^2/r^2\le\frac18$ for $r\ge\frac15\delta_1$, and the same for $v_*'$. The first sum is at least $c\rho$ as before. In the second sum, $|v_*'|\ge|v_*|-g$; so for $g\le\frac12\kappa_0$ and large $\rho$ the event $|v_*'|\le2\lambda$ does not occur, and for $g>\frac12\kappa_0$ we have $g^\gamma\Pb_\sigma^b(|v_*'|\le2\lambda)\le16b_1\lambda^2g^\gamma/r^2\le C\lambda^2$. So the second sum is at most $C\lambda^2(m_3/\kappa_0^3)^2\le C\rho^{-1/2}$, and the rest of the proof is unchanged.
+
+\emph{Proposition~\ref{p:rest}} is unchanged; the mass of $\{|v_i|>R\}$ is at most $m_3/R^3$.
+
+\emph{Zeros of $b$.} In Lemma~\ref{l:maxw} we need the following fact.
+
+\begin{lemma}\label{l:zonal}
+Let $G_0\in L^1(\Sph)$ and $G_0(\omega)=G_0(\sigma)$ for almost all $(\omega,\sigma)$ with $b(\omega\cdot\sigma)>0$. Then $G_0$ is constant almost everywhere.
+\end{lemma}
+\begin{proof}
+Multiply by $b(\omega\cdot\sigma)$ and integrate over $\sigma$: $G_0(\omega)=\int b(\omega\cdot\sigma)G_0(\sigma)\,d\sigma$. By the Funk--Hecke formula the projection $Y_k$ of $G_0$ to the spherical harmonics of degree $k$ satisfies $Y_k=\lambda_kY_k$ with $\lambda_k=\frac12\int_{-1}^1b(t)P_k(t)\,dt$, where $P_k$ is the Legendre polynomial. For $k\ge1$ we have $|P_k|<1$ on $(-1,1)$, so $|\lambda_k|<1$ and $Y_k=0$.
+\end{proof}
+
+Let $D(f)=0$. For almost all $(V,g)$ apply Lemma~\ref{l:zonal} to $G_0(\omega)=f(V+\frac g2\omega)f(V-\frac g2\omega)$, which is in $L^1(\Sph)$: we get $ff_*=f'f_*'$ for almost all $(v,v_*,\sigma)$, and Lemma~\ref{l:maxw}(i) applies. If $D(f)<\infty$ and $X=\{f>0\}$, apply it to the indicator function of $\{G_0>0\}$; so $\one_X(v)\one_X(v_*)=\one_X(v')\one_X(v_*')$ almost everywhere, and Lemma~\ref{l:maxw}(ii) follows.
+
+\emph{Section~\ref{s:compact}.} For $\gamma=0$ the kernel is not continuous at $v=v_*$. Let $\chi_\delta(g)\in[0,1]$, $\delta>0$, be continuous functions that vanish for $g\le\delta$ and increase to $1$ on $(0,\infty)$ as $\delta\to0$. Let $\Pi_\mu^\delta$ be defined with the kernel $\chi_\delta(g)g^\gamma b(\sigma\cdot\omega)$, and $\Pi_\mu'^\delta$ as before. Since this kernel has the same symmetries, $\frac14\cJ(\Pi_\mu^\delta,\Pi_\mu'^\delta)$ increases to $D(f)$ as $\delta\to0$ if $\mu=f\,dv$. Lemma~\ref{l:dirac} holds in the following form: \emph{if $\cJ(\Pi_\mu^\delta,\Pi_\mu'^\delta)<\infty$ for all $\delta>0$, then $\mu$ is a multiple of a Dirac measure or absolutely continuous.} Indeed, let $\nu_\delta(v)=\int\chi_\delta(g)g^\gamma\mu(dv_*)$, and let $Q_\delta^+(\mu,\mu)$ be the law of $v'$ under $\chi_\delta(g)g^\gamma b(\sigma\cdot\omega)\mu(dv)\mu(dv_*)d\sigma$. As before $\nu_\delta\mu$ and $Q_\delta^+(\mu,\mu)$ are mutually absolutely continuous. If $\mu$ is not a multiple of a Dirac measure, then for every $v$ we have $\nu_\delta(v)>0$ for small $\delta$; so $\mu$ is absolutely continuous with respect to the law of $v'$ under $\one_{\{g>0\}}\mu(dv)\mu(dv_*)d\sigma$, and the proof of Lemma~\ref{l:dirac} applies to this law.
+
+In Step 1 of the proof of Proposition~\ref{p:compact} use $\sum_{|v_i|\ge\eta_0}G_i^n\le m_3/\eta_0^3$, $g^\gamma\le1+g$, and $g^\gamma\Pb_\sigma^b(|\xi'|\le R+1)\le g^\gamma\min(1,2b_1(R+1)/g)\le C_R$, which follows from \eqref{eq:dens}. In Step 2 let $\Gamma^\delta$ be the rates that belong to the kernel $\chi_\delta(g)g^\gamma b(\sigma\cdot\omega)$. They have the symmetries \eqref{eq:Gsym} and satisfy $0\le\Gamma^\delta\le\Gamma$. So the measures with the masses $G_i^nG_{i_*}^n\Gamma^{\delta}{}_{ii_*}^{kk_*}$ and $G_k^nG_{k_*}^n\Gamma^{\delta}{}_{ii_*}^{kk_*}$ converge weakly-$*$ to $\Pi_\mu^\delta$ and $\Pi_\mu'^\delta$, because $\Pb_\sigma^b(\cA^c)\to0$ uniformly on bounded sets of pairs with $g\ge\delta$, and we get $\frac14\cJ(\Pi_\mu^\delta,\Pi_\mu'^\delta)\le\liminf\cD(G^n(x))$ for every $\delta>0$. Let $\delta\to0$. In Step 4 note that for almost every $x$ the limit $f(x,v)\,dv$ has a density; so $\iint_{\{g\le\delta\}}g^n(x,dv)g^n(x,dv_*)$ is small, uniformly for large $n$, if $\delta$ is small, and on $\{g\ge\delta\}$ one argues as before.
+
+\emph{Section~\ref{s:proof}.} With $\nu(G)(v)=\int|v-v_*|^\gamma G(v_*)\,dv_*$ the only point that needs a comment is the continuity of $(z_1,z_2)\mapsto W(z_1,z_2;\cdot)\in L^1(\R^2)$. It holds for continuous $b$ as before. If $b$ is replaced by $\tilde b$, then $W$ changes in $L^1(\R^2)$ at most by $\frac12\sup g^\gamma\|b-\tilde b\|_{L^1(-1,1)}$; so the continuity on bounded sets of pairs follows for bounded measurable $b$ by approximation. The bounds in Theorem~\ref{thm:kernels} follow from Proposition~\ref{p:kbounds} and Proposition~\ref{p:compact}(ii). This completes the proof of Theorem~\ref{thm:kernels}. \qed
+
+\section{Remarks}\label{s:remarks}
+
+\subsection{Two proofs of the energy bound}
+For hard spheres the energy bound can be proved without Lemma~\ref{l:xi}, by a supremum argument as in Section~\ref{ss:shells}. Let $m_2=\int|v|^2f\,dv$. Particles with $|\xi|\ge\alpha|v|$ have energy at most $P/\alpha^2$. Particles with $|\xi|<\alpha|v|$ are absorbed in the variable $y$ after a distance of order $|\xi|/|v|<\alpha$, so they were created near their position; by Lemma~\ref{l:coll}(iii) they receive at most the part $C\alpha$ of the energy of the colliding particles. Hence $\sup m_2\le P/\alpha^2+C\alpha\sup m_2$, which gives $\sup m_2\le CP$ for small $\alpha$, if the supremum is finite. For the approximating systems the proof in Section~\ref{s:apriori} is shorter. The supremum argument is the one that extends to $\gamma<1$.
+
+One can also work without a lattice. Let the Boltzmann equation be restricted to the velocities with $|v|\le n$ and $|\xi|\ge\frac1n$, with the collisions that lead out of this set removed, and add a small relaxation term $\kappa_n(M[f]-f)$. For fixed $n$ this equation can be approximated by finite systems, in which the conservation laws hold only after a small correction of the relaxation term, and the argument of Section~\ref{s:orbit} applies. One has to show that the restriction $|v|\le n$ does not switch off the absorption of fast particles; this follows from the fluxes of momentum and energy. The limit $n\to\infty$ is then carried out as in Sections~\ref{s:compact} and~\ref{s:proof}. In this way one gets a second proof of Theorem~\ref{thm:main}. It needs two limits instead of one, but no collision rule on a lattice.
+
+\subsection{Dependence on the Mach number}
+The constants $C_s$ in Theorem~\ref{thm:main}(b) and the constants $c_0$ and $C$ in Theorem~\ref{thm:structure}(b) do not depend on the Mach number. The bounds of the density and the compactness do: if $\rho_-$ and $u_-$ are fixed and $T_-\to0$, then the number $\Delta$ in \eqref{eq:c0} tends to $0$ and the total entropy production $H_\infty$ in \eqref{eq:Hinf} tends to $\infty$. In this limit $M_-$ becomes a Dirac measure. Grad's question about the profile at infinite Mach number, see \cite{CFG}, is not covered.
+
+\subsection{What the proof uses of the kernel}
+For hard spheres in $\R^3$ the density of $\xi'$ after a collision is exactly $1/|v-v_*|$ on an interval. For the kernels \eqref{eq:kernel} we need only the upper bound \eqref{eq:dens}, the lower bound of the collision frequency in Lemma~\ref{l:kdamp}, and the gain of moments \eqref{eq:pov}. The product form of the kernel is not essential. For soft potentials slow particles in a hot gas are absorbed too slowly for the proof of Lemma~\ref{l:shell}, and without angular cut-off the gain and the loss term cannot be separated.
+
+\begin{thebibliography}{99}
+
+\bibitem{AIM}
+S.~Brunton, M.~Colbrook, M.~de~Hoop, G.~Stepaniants, A.~Townsend and R.~Ward, \emph{AIM --- Open Applied Problems}, online problem collection, 2026, entry~378 (version of 15 October 2026).
+
+\bibitem{ABN}
+D.~Albritton, J.~Bedrossian and M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, preprint, 2024, arXiv:\allowbreak2402.01581.
+
+\bibitem{ACI}
+L.~Arkeryd, C.~Cercignani and R.~Illner, \emph{Measure solutions of the steady Boltzmann equation in a slab}, Comm. Math. Phys. \textbf{142} (1991), no.~2, 285--296.
+
+\bibitem{AN1}
+L.~Arkeryd and A.~Nouri, \emph{The stationary Boltzmann equation in the slab with given weighted mass for hard and soft forces}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{27} (1998), no.~3--4, 533--556.
+
+\bibitem{AN2}
+L.~Arkeryd and A.~Nouri, \emph{$L^1$ solutions to the stationary Boltzmann equation in a slab}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{9} (2000), no.~3, 375--413.
+
+\bibitem{BB}
+N.~Bernhoff and A.~Bobylev, \emph{Weak shock waves for the general discrete velocity model of the Boltzmann equation}, Commun. Math. Sci. \textbf{5} (2007), no.~4, 815--832.
+
+\bibitem{Bo}
+A.~V. Bobylev, \emph{Moment inequalities for the Boltzmann equation and applications to spatially homogeneous problems}, J. Statist. Phys. \textbf{88} (1997), no.~5--6, 1183--1214.
+
+\bibitem{BGP}
+A.~V. Bobylev, I.~M. Gamba and V.~A. Panferov, \emph{Moment inequalities and high-energy tails for Boltzmann equations with inelastic interactions}, J. Statist. Phys. \textbf{116} (2004), no.~5--6, 1651--1682.
+
+\bibitem{BR}
+G.~Boillat and T.~Ruggeri, \emph{On the shock structure problem for hyperbolic system of balance laws and convex entropy}, Contin. Mech. Thermodyn. \textbf{10} (1998), no.~5, 285--292.
+
+\bibitem{BIU}
+C.~Bose, R.~Illner and S.~Ukai, \emph{On shock wave solutions for discrete velocity models of the Boltzmann equation}, Transport Theory Statist. Phys. \textbf{27} (1998), no.~1, 35--66.
+
+\bibitem{Br}
+J.~E. Broadwell, \emph{Shock structure in a simple discrete velocity gas}, Phys. Fluids \textbf{7} (1964), no.~8, 1243--1247.
+
+\bibitem{Ca}
+R.~E. Caflisch, \emph{Navier--Stokes and Boltzmann shock profiles for a model of gas dynamics}, Comm. Pure Appl. Math. \textbf{32} (1979), no.~4, 521--554.
+
+\bibitem{CN}
+R.~E. Caflisch and B.~Nicolaenko, \emph{Shock profile solutions of the Boltzmann equation}, Comm. Math. Phys. \textbf{86} (1982), no.~2, 161--194.
+
+\bibitem{CFG}
+C.~Cercignani, A.~Frezzotti and P.~Grosfils, \emph{The structure of an infinitely strong shock wave}, Phys. Fluids \textbf{11} (1999), no.~9, 2757--2764.
+
+\bibitem{Co}
+C.~Conley, \emph{Isolated Invariant Sets and the Morse Index}, CBMS Regional Conference Series in Mathematics \textbf{38}, Amer. Math. Soc., Providence, RI, 1978.
+
+\bibitem{CS}
+C.~M. Cuesta and C.~Schmeiser, \emph{Kinetic profiles for shock waves of scalar conservation laws}, Bull. Inst. Math. Acad. Sin. (N.S.) \textbf{2} (2007), no.~2, 391--408.
+
+\bibitem{DLZ}
+R.~Duan, Z.~Li and Z.~Zhang, \emph{Shock profiles for the cutoff Boltzmann equation of a binary gas mixture}, preprint, 2026, arXiv:2608.23056.
+
+\bibitem{Ga}
+R.~Gatignol, \emph{Kinetic theory for a discrete velocity gas and application to the shock structure}, Phys. Fluids \textbf{18} (1975), no.~2, 153--161.
+
+\bibitem{Go}
+F.~Golse, \emph{Shock profiles for the Perthame--Tadmor kinetic model}, Comm. Partial Differential Equations \textbf{23} (1998), no.~11--12, 1857--1874.
+
+\bibitem{Gr}
+H.~Grad, \emph{The profile of a steady plane shock wave}, Comm. Pure Appl. Math. \textbf{5} (1952), no.~3, 257--300.
+
+\bibitem{Kr}
+M.~Krook, \emph{Continuum equations in the dynamics of rarefied gases}, J. Fluid Mech. \textbf{6} (1959), no.~4, 523--541.
+
+\bibitem{LY1}
+T.-P. Liu and S.-H. Yu, \emph{Boltzmann equation: micro-macro decompositions and positivity of shock profiles}, Comm. Math. Phys. \textbf{246} (2004), no.~1, 133--179.
+
+\bibitem{LY2}
+T.-P. Liu and S.-H. Yu, \emph{Invariant manifolds for steady Boltzmann flows and applications}, Arch. Ration. Mech. Anal. \textbf{209} (2013), no.~3, 869--997.
+
+\bibitem{MZ}
+G.~M\'etivier and K.~Zumbrun, \emph{Existence and sharp localization in velocity of small-amplitude Boltzmann shocks}, Kinet. Relat. Models \textbf{2} (2009), no.~4, 667--705.
+
+\bibitem{MS}
+H.~M. Mott-Smith, \emph{The solution of the Boltzmann equation for a shock wave}, Phys. Rev. \textbf{82} (1951), no.~6, 885--892.
+
+\bibitem{NZ}
+F.~Nazarov and K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet. Relat. Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862.
+
+\bibitem{NT}
+B.~Nicolaenko and J.~K. Thurber, \emph{Weak shock and bifurcating solutions of the non-linear Boltzmann equation}, J. M\'ecanique \textbf{14} (1975), no.~2, 305--338.
+
+\bibitem{Oh}
+T.~Ohwada, \emph{Structure of normal shock waves: direct numerical analysis of the Boltzmann equation for hard-sphere molecules}, Phys. Fluids A \textbf{5} (1993), no.~1, 217--234.
+
+\bibitem{PZ1}
+A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), no.~1, 1--36; arXiv:1607.03028.
+
+\bibitem{PZ2}
+A.~Pogan and K.~Zumbrun, \emph{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks}, J. Differential Equations \textbf{264} (2018), no.~11, 6752--6808.
+
+\bibitem{Re}
+Yu.~G. Reshetnyak, \emph{Weak convergence of completely additive vector functions on a set}, Siberian Math. J. \textbf{9} (1968), no.~6, 1039--1045.
+
+\bibitem{Wa}
+T.~Wa\.zewski, \emph{Sur un principe topologique de l'examen de l'allure asymptotique des int\'egrales des \'equations diff\'erentielles ordinaires}, Ann. Soc. Polon. Math. \textbf{20} (1947), 279--313.
+
+\bibitem{Wy}
+D.~Wynter, \emph{Shock profiles for the non-cutoff Boltzmann equation with hard potentials}, preprint, 2024, arXiv:2411.00971.
+
+\end{thebibliography}
+
+\end{document}

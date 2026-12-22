@@ -90,7 +90,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 | P108-Q2 | Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound? | STILL OPEN | N056: partial |
 | P110-Q4 | Structure of \(\varphi\)-symmetric measures | STILL OPEN | N059: answered (disproved) |
 | P111-Q2 | Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition | STILL OPEN | N060: partial |
-| P113-Q1 | Spectrum of uniform density zero for a function supported on a set of finite measure | STILL OPEN | N161: partial |
+| P113-Q1 | Spectrum of uniform density zero for a function supported on a set of finite measure | STILL OPEN | N161: answered |
 | P114-Q2 | better matrix-weighted estimates for (positive) sparse operators | STILL OPEN | N031: answered |
 | P117-Q1 | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2} | STILL OPEN | N204: answered |
 | P117-Q2 | Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2 | STILL OPEN | N205: answered |
@@ -4196,7 +4196,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - WebSearch `function supported on set of finite measure spectrum "uniform density" zero Nazarov Olevskii open question solved` (5): no resolution.
   - MathOverflow via WebSearch: nothing.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium–low; key difficulty=the Nazarov–Olevskii iteration F_n = F_{n−1} + F_{n−1}(1−F_{n−1}) cos(k_n t) doubles spectral intervals, and a negative answer would need an uncertainty principle for thick sets ℝ∖Q with S unbounded (no Logvinenko–Sereda-type inequality is available for such S); suggested angle=for a positive answer, replace cos(k_n t) by sparse multi-frequency (Riesz-product-like) modulations whose spectra are spread at all scales; for a negative answer, use uniform density to manufacture "almost periodic" gaps of S and adapt Amit–Olevskii.
-- Our progress (verified, from `problems.yaml`): N161 — partial; see [sheet](problems/N161-spectrum-of-uniform-density-zero-for-a-function/problem.pdf), `targets/density-zero-spectrum/AUDIT.md`.
+- 2026-12-22 (06:10 PT): **answered by this project: yes** (`targets/density-zero-spectrum-3/AUDIT.md`; two hostile audits, two blind reconstructions). For every ω(R) → ∞ there is a real F ∈ L¹(ℝ) ∩ C₀(ℝ), F ≢ 0, that vanishes off a set of finite measure, with |spec F ∩ (x−R, x+R)| ≤ ω(R) for all x ∈ ℝ and all R ≥ R₀; ω cannot be bounded (Benedicks). F is not an indicator function; for F = 1_S uniform density zero, and even D* < 1, stays open. The lines above are older. The literature status stays STILL OPEN: the 7 citing works were checked again, and no other paper treats uniform density. Related, added on the sheet: correction theorems with sparse spectrum, where the prescribed set contains arbitrarily long intervals (Olevskii, Russian Math. Surveys 40 (1985); Arutyunyan 1984; Ivanisvili–Kislyakov 2010; Kislyakov 2019); Kozma–Olevskii, J. Anal. Math. 84 (2001); Aleksandrov, St. Petersburg Math. J. 19 (2008), Theorem 5.12 (L^p, p < 1).
+- Our progress (verified, from `problems.yaml`): N161 — answered; see [sheet](problems/N161-spectrum-of-uniform-density-zero-for-a-function/problem.pdf), `targets/density-zero-spectrum-3/AUDIT.md`.
 
 ### P114-Q1: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
 - Statement: is \(\|T\|_{L^2(W)\to L^2(W)}\lesssim[W]_{\mathbf A_2}\) for the Hilbert transform (and other CZOs) and \(d\times d\) matrix weights \(W\), \(d\ge2\)?
@@ -4930,6 +4931,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=it is a reverse-type volume bound for an implicitly defined body L, and only k = 1 has a symmetrization proof;
   suggested angle=an absolute-constant isomorphic bound, removing the logarithm, would already be new; try MSY-type continuous Steiner symmetrization for the functional vol(I_kK)^k / vol(K)^{n−k}.
 - 2026-12-22 (05:56 PT): **own partial results extended; the question stays open for k ∤ n** (sheet N118; `targets/busemann-k-intersection-2/AUDIT.md`; hostile audits and blind reconstructions VALID). For every k < n/2 the inequality holds for all star bodies K with small inf |K △ E|/|K| over centred ellipsoids E, and for all K with isotropic constant close to that of the ball; for n = 2k + 1 there is a sharp inequality between |I_kK| and the polar centroid body for all K. First open case (n, k) = (5, 2).
+- 2026-12-22 (06:12 PT): **the version with a real parameter k (Yaskin, Question 1): true for all star bodies if k is close to n/m, m ≥ 4 even** (sheet N118, item (9); `targets/busemann-k-intersection-2/AUDIT.md`, part 3; hostile audit and blind reconstruction VALID). Not explicit, no new pair of integers (n, k); the first open case stays (5, 2).
 - Our progress (verified, from `problems.yaml`): N118 — partial; see [sheet](problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.pdf), `targets/busemann-k-intersection-2/AUDIT.md`.
 
 ### P138-Q1: Schwartz-convergent interpolation formula for supercritical pairs

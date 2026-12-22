@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 """For greedy B_2-sets (Mian-Chowla prefixes, and greedy sets from a random start), compare the arc with the best
 set found by alternating descent from random starts.  Output: mu * (-log lambda_min) for the arc and for the best
 other local minimum.  Evidence only."""

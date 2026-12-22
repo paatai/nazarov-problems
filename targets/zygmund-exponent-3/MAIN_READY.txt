@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-zygmund-exponent-3 (N133), constructor A. First version ready: 22 December 2026, 06:06 PT.
+zygmund-exponent-3 (N133), constructor A. First version ready: 22 December 2026, 06:03 PT.
 Status: OBSTRUCTION with a complete reduction (PARTIAL). beta* is not determined; no claim beta* < 2, = 1 or > 1.
 
 Claims:
@@ -10,5 +10,5 @@ Claims:
 4. Corollary: the thin-gap inequality holds with exponent 2, and with exponent 1 and a factor log 2K for K arcs.
 Heuristics and small numerics (not claims) favour beta* = 1.
 
-Files: constructor_A.md (report), blind_statements_A.md, blind_hints_A.md, SKETCH.md, code_A/ (numerics and a combinatorial check of claims 1-3).
+Files: constructor_A.md (report), blind_statements_A.md, blind_hints_A.md, SKETCH.md, code_A/ (numerics on small B_2 sets; a combinatorial check of the closure and of the growth step on random arc-sets).
 md5 constructor_A.md: 349401d7b67ba886fe673ddf8fb2ceb6

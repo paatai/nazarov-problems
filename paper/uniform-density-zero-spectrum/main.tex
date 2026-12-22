@@ -1,0 +1,599 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A function with support of finite measure and spectrum of uniform density zero},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}{\widehat}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Dstar}{D^{*}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\providecommand{\doi}[1]{doi:\href{https://doi.org/#1}{#1}}
+
+\begin{document}
+
+\title[Finite support and spectrum of uniform density zero]{A function with support of finite measure\\ and spectrum of uniform density zero}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{22 December 2026}
+
+\subjclass[2020]{Primary 42A38; Secondary 42A63, 42A65}
+\keywords{uncertainty principle, support of finite measure, spectrum, uniform density, thin sets, indicator function}
+
+\begin{abstract}
+Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. For every function $\omega(R)\to\infty$ there is a nonzero continuous integrable function $F$ that vanishes off a set of finite measure and satisfies $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$. By a theorem of Benedicks, $\omega$ cannot be bounded. For every $\eps>0$ there is a Schwartz function with these properties and $\omega(R)=CR^\eps$. In the construction the error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. For indicator functions the question remains open. We show that this construction cannot produce indicator functions, and that the spectrum $Q$ of the indicator function of a set of finite measure is rigid: a map of $Q$ that respects sums and is close to the identity, in a sense that involves the Fourier transform of the indicator function, is the identity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+For $F\in L^1(\R)$ let $\wh F(x)=\int_\R F(t)e^{-ixt}\dd t$; as usual, $\wh F$ is defined for $F\in L^2(\R)$ by continuity. The \emph{spectrum} $\spec F$ of a function $F\in L^2(\R)$ is the closed support of $\wh F$, that is, the smallest closed set off which $\wh F$ vanishes almost everywhere. We write $|E|$ for the Lebesgue measure of a set $E\subset\R$, and we say that $F$ \emph{vanishes off} $S$ if $F=0$ almost everywhere on $\R\setminus S$. If $F\in L^2(\R)$ vanishes off a set of finite measure, then $F\in L^1(\R)$, so $\wh F$ is continuous and $\spec F$ is the closure of $\{\wh F\ne0\}$.
+
+A theorem of Benedicks \cite{Be}, proved in a quantitative form by Amrein and Berthier \cite{AB}, says that a function $F\in L^2(\R)$ that vanishes off a set of finite measure and has a spectrum of finite measure is zero. How large must the spectrum be? Nazarov and Olevskii \cite{NO} showed that it can have density zero: there is a set $S\subset\R$ of finite measure such that the spectrum $Q$ of its indicator function $\one_S$ satisfies $|Q\cap(-R,R)|=o(R)$ as $R\to\infty$. They wrote \cite[Remark at the end of \S2]{NO}:
+\begin{quote}
+It remains an open question, however, if $Q$ can have {\em uniform} density $0$, i.e., if it is possible that $\lim_{R\to\infty}\sup_{x\in\R}\frac 1{2R}|Q \cap (x-R,x+R)|=0$.
+\end{quote}
+Here $Q$ is the spectrum of a nonzero function in $L^2(\R)$ that vanishes off a set of finite measure. For a closed set $Q$ we put
+\[
+\Dstar(Q)=\lim_{R\to\infty}\ \sup_{x\in\R}\frac{|Q\cap(x-R,x+R)|}{2R}.
+\]
+The limit exists, since the supremum of $|Q\cap(x-R,x+R)|$ over $x$ is a subadditive function of $R$. We call $\Dstar(Q)$ the \emph{uniform density} of $Q$.
+
+\subsection{Results}\label{ss:results}
+The answer to the question is positive, and the spectrum can be much smaller than required. Let $C_0(\R)$ be the space of the continuous functions on $\R$ that tend to $0$ at infinity.
+
+\begin{theorem}\label{thm:main}
+Let $\omega:(0,\infty)\to(0,\infty)$ be a function with $\omega(R)\to\infty$ as $R\to\infty$, and let $\delta>0$ and $a>0$. There are a nonzero real-valued function $F\in C_0(\R)\cap L^1(\R)$ and a number $R_0$ such that
+\begin{enumerate}
+\item[(i)] $|\{t:F(t)\ne0\}|\le\delta$;
+\item[(ii)] $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all $x\in\R$ and all $R\ge R_0$;
+\item[(iii)] $\spec F\cap(-a,a)=\emptyset$.
+\end{enumerate}
+\end{theorem}
+
+With $\omega(R)=\sqrt R$ we get $\Dstar(\spec F)=0$, which answers the question of Nazarov and Olevskii. The set $\{F\ne0\}$ is open, since $F$ is continuous. The function $\omega$ in (ii) cannot be bounded, because $|\spec F|=\infty$ by the theorem of Benedicks. So the order of growth in Theorem~\ref{thm:main} is the best possible.
+
+The function in Theorem~\ref{thm:main} decreases rapidly (Remark~\ref{rem:decay}), but it need not be smooth. If we ask for smoothness, we obtain a slightly larger spectrum.
+
+\begin{theorem}\label{thm:schwartz}
+Let $\eps>0$, $\delta>0$ and $a>0$. There are a nonzero real-valued Schwartz function $F$ that satisfies \textup{(i)} and \textup{(iii)} of Theorem~\textup{\ref{thm:main}} and a constant $C$ such that
+\[
+|\spec F\cap(x-R,x+R)|\le CR^\eps\qquad\text{for all }x\in\R\text{ and all }R\ge1 .
+\]
+\end{theorem}
+
+So a nonzero Schwartz function can vanish off a set of finite measure and have a spectrum of uniform density zero. A nonzero function with compact support has the spectrum $\R$, because its Fourier transform is analytic.
+
+\subsection{Earlier work}\label{ss:earlier}
+Kargaev \cite{Ka} constructed sets $S$ with $0<|S|<\infty$ such that $\wh{\one_S}$ vanishes on an interval. Kargaev and Volberg \cite{KV} constructed a nonzero function $F$ that vanishes off a set of finite measure and satisfies $|\R\setminus\spec F|=\infty$; this answered a question of Benedicks. In the construction of Nazarov and Olevskii \cite{NO} the function is the limit of
+\begin{equation}\label{eq:NO}
+F_n=F_{n-1}+F_{n-1}(1-F_{n-1})\cos(k_nt),
+\end{equation}
+where $k_n$ grows fast. The spectrum of $F_n$ is contained in the union of $\spec F_{n-1}$ and of the translates by $\pm k_n$ of an interval that contains $\spec F_{n-1}+\spec F_{n-1}$. The lengths of these intervals tend to infinity. So the set in which the spectrum is placed has density zero, but it has uniform density one. The same is true for the results of Kislyakov \cite{Ki} and of Kislyakov and Perstneva \cite{KP}: they change a given set of finite measure on a set of small measure, and place the spectrum of the new indicator function in $K\cup\bigcup_k(I_k\cup(-I_k))$, where $K$ is compact and $I_k$ are given disjoint intervals with $|I_k|\to\infty$.
+
+In the other direction, several conditions are known under which a function $F\in L^2(\R)$ with $\spec F\subset Q$ that vanishes off a set $S$ of finite measure must be zero. Amit and Olevskii \cite[Theorem~1]{AO} proved this when $Q$ has density zero and $S$ has periodic gaps, that is, $S\cap(J+p\Z)=\emptyset$ for an interval $J$ and some $p>0$. So the set $\{F\ne0\}$ in Theorem~\ref{thm:main} meets $J+p\Z$ for every interval $J$ and every $p>0$. Nazarov \cite[\S3.5]{Na} proved it for every $S$ of finite measure when $Q$ is lacunary in the following sense: the numbers $|Q\cap I_k|$, $k\in\Z$, are bounded, where $I_0=[-1,1)$, $I_k=[2^{k-1},2^k)$ and $I_{-k}=[-2^k,-2^{k-1})$ for $k\ge1$. Hence $\sup_k|\spec F\cap I_k|=\infty$ in Theorem~\ref{thm:main}, no matter how slowly $\omega$ grows. In our construction the spectrum lies in a neighbourhood of fixed width of a union of finite arithmetic progressions, and the numbers of their terms are unbounded. Bourgain and Dyatlov \cite{BD} and Jaye and Mitkovski \cite{JM} studied spectra that are small at all scales, and showed that functions with such spectra cannot vanish on intervals of a fixed length whose distances are bounded.
+
+Spectra contained in $\Lambda+[-W,W]$, where $\Lambda$ satisfies a separation condition, are studied in \cite{Iv}. The question of Nazarov and Olevskii was left open there. Theorem~\ref{thm:main} answers it, but it gives no information on the particular sets $\Lambda$ considered in \cite{Iv}. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:schwartz} are new.
+
+\subsection{Indicator functions}\label{ss:indicator}
+The function of Nazarov and Olevskii is an indicator function. Our functions are not, and the following problem remains open.
+
+\begin{problem}\label{prob:ind}
+Is there a set $S\subset\R$ with $0<|S|<\infty$ such that $\Dstar(\spec\one_S)=0$?
+\end{problem}
+
+We do not even know a set $S$ with $0<|S|<\infty$ and $\Dstar(\spec\one_S)<1$; see \cite[Problem~3]{Iv}. In Section~\ref{s:indicator} we prove two results in the negative direction. The first one, Proposition~\ref{prop:free}, says that a construction with the two main features of the proof of Theorem~\ref{thm:main} cannot produce an indicator function, even if we ask only for convergence in $L^2(\R)$. These features are that the function is a sum of pieces of bounded bandwidth, and that the frequencies of the pieces can be chosen freely after all other data. The second result is a rigidity property of the spectrum.
+
+\begin{theorem}\label{thm:rigid}
+Let $S\subset\R$ be a set with $0<|S|<\infty$, and let $Q=\{x\in\R:\wh{\one_S}(x)\ne0\}$. Let $\alpha:Q\to\R$ be a measurable function such that $\alpha(0)=0$ and
+\begin{equation}\label{eq:additive}
+\alpha(x)+\alpha(y)=\alpha(x')+\alpha(y')\quad\text{whenever }x,y,x',y'\in Q\text{ and }x+y=x'+y' .
+\end{equation}
+If
+\begin{equation}\label{eq:halfnorm}
+\int_Q|x-\alpha(x)|\,|\wh{\one_S}(x)|^2\dd x<\infty ,
+\end{equation}
+then $\alpha(x)=x$ for almost every $x\in Q$.
+\end{theorem}
+
+The set $Q$ is open and contains $0$, since $\wh{\one_S}$ is continuous and $\wh{\one_S}(0)=|S|$. For $\alpha=0$ the theorem says that $\int|x|\,|\wh{\one_S}(x)|^2\dd x=\infty$; this case is well known. An immediate consequence (Corollary~\ref{cor:skeleton}) is that $\one_S$ cannot have its spectrum in $\Lambda+[-W,W]$ if any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. This was proved in \cite[Theorem~1]{Iv}, by another method, under the assumption that the elements of the larger set $\Lambda\cup(\Lambda+\Lambda)$ have these distances.
+
+\subsection{The idea of the construction}\label{ss:idea}
+Let $g$ be a function whose spectrum lies in an interval of length $2\pi$, and let $V\ge0$ be a trigonometric polynomial with mean value $1$ that is concentrated near $0$ modulo $2\pi$. For large $\lambda$ the function $g(t)V(\lambda t)$ is tiny off a set that has small measure in every bounded interval, and
+\[
+g(t)V(\lambda t)=g(t)+\sum_{k\ne0}v_k\,g(t)e^{ik\lambda t}.
+\]
+So we can make $g$ small off a small set, and the price is a finite number of additional intervals of length $2\pi$ in the spectrum, whose distances are as large as we like.
+
+Off the small set a tiny remainder $u$ is left, and it has to be removed in the next steps. Its spectrum is very long. If we treat $u$ in the same way as $g$, then translates of this long spectrum appear at high frequencies, and the uniform density is not small. This is what happens in the constructions quoted above. The remedy is to write $u$ as a sum of infinitely many pieces $c\,e^{i\mu t}\psi(t-j)$, $j\in\Z$, where $\psi$ is a fixed function with spectrum in $[-\pi,\pi]$, and to treat each piece separately, with its own polynomial $V$ and its own frequency $\lambda$. Every piece leaves a remainder, which is again divided into infinitely many pieces of the same form, and so on. The pieces are indexed by the vertices of an infinite tree.
+
+The point is the order of the choices. The sizes $|c|$ of all pieces and the polynomials $V$ do not depend on the frequencies. So we can first arrange that the sum of all exceptional sets has finite measure and that all series converge. After that the frequencies are chosen one after the other, and each of them can be as large as we like. The number of intervals that a piece adds to the spectrum is known before its frequency is chosen, and therefore the counting function of the spectrum can grow as slowly as we like.
+
+Section~\ref{s:prep} contains the preparations, Section~\ref{s:step} one step of the construction, and Section~\ref{s:proof} the proof of Theorem~\ref{thm:main}. In Section~\ref{s:schwartz} we choose the frequencies more economically and prove Theorem~\ref{thm:schwartz}. Section~\ref{s:indicator} deals with indicator functions. Section~\ref{s:remarks} contains remarks and open problems.
+
+\section{Preparations}\label{s:prep}
+
+We fix functions $\kappa,\zeta\in C_c^\infty(\R)$ and a Schwartz function $\psi$ with the following properties:
+\begin{itemize}
+\item $\kappa=0$ off $[-1,1]$ and $\sum_{m\in\Z}\kappa(x-m)=1$ for all $x\in\R$;
+\item $\wh\psi=1$ on $[-1,1]$ and $\wh\psi=0$ off $[-3,3]$;
+\item $0\le\zeta\le1$, $\zeta=1$ on $[-1,1]$ and $\zeta=0$ off $[-2,2]$.
+\end{itemize}
+The letter $C$ denotes positive constants that depend only on $\kappa$, $\psi$ and $\zeta$, and $C_a$, $C_{a,A}$ and so on denote constants that depend also on the indices. Their values may change from one occurrence to the next. For $\mu\in\R$ and $j\in\Z$ the Fourier transform of $e^{i\mu t}\psi(t-j)$ is
+\begin{equation}\label{eq:piece}
+e^{-ij(x-\mu)}\,\wh\psi(x-\mu),\qquad\text{and it vanishes off }[\mu-\pi,\mu+\pi].
+\end{equation}
+
+\begin{lemma}\label{lem:expansion}
+For a Schwartz function $u$ and $j,m\in\Z$ let
+\[
+c_{j,m}(u)=\frac1{2\pi}\int_\R\wh u(x)\,\kappa(x-m)\,e^{ij(x-m)}\dd x .
+\]
+Then
+\begin{equation}\label{eq:expansion}
+u(t)=\sum_{j,m\in\Z}c_{j,m}(u)\,e^{imt}\,\psi(t-j),\qquad t\in\R,
+\end{equation}
+where the series converges absolutely in $L^1(\R)$ and in $L^\infty(\R)$. For every integer $a\ge0$
+\begin{equation}\label{eq:coeff}
+|c_{j,m}(u)|\le C_a(1+|j|)^{-a}(1+|m|)^{-a}N_a(u),\qquad N_a(u)=\max_{0\le b,d\le a}\int_\R|t|^b|u^{(d)}(t)|\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $x\mapsto\wh u(x)\kappa(x-m)$ is smooth and vanishes off $[m-1,m+1]$. For $|x-m|<\pi$ it is the sum of its Fourier series $\sum_jc_{j,m}(u)e^{-ij(x-m)}$. We multiply by $\wh\psi(x-m)$, which is $1$ on $[m-1,m+1]$ and $0$ for $|x-m|\ge\pi$, and obtain
+\begin{equation}\label{eq:local}
+\wh u(x)\kappa(x-m)=\sum_{j\in\Z}c_{j,m}(u)\,e^{-ij(x-m)}\,\wh\psi(x-m),\qquad x\in\R .
+\end{equation}
+Integration by parts gives $(1+|j|)^a|c_{j,m}(u)|\le C_a\max_{b\le a}\sup_{|x-m|\le1}|\wh u^{(b)}(x)|$. For $|x-m|\le1$ we have $1+|m|\le2(1+|x|)$, and
+\[
+(1+|x|)^a|\wh u^{(b)}(x)|\le C_a\Bigl(\int_\R|t^bu(t)|\dd t+\int_\R\Bigl|\frac{d^a}{dt^a}\bigl(t^bu(t)\bigr)\Bigr|\dd t\Bigr)\le C_aN_a(u)\qquad(b\le a).
+\]
+This proves \eqref{eq:coeff}. By \eqref{eq:coeff} with $a=2$ the series in \eqref{eq:expansion} converges absolutely in $L^1(\R)$ and in $L^\infty(\R)$. By \eqref{eq:piece} and \eqref{eq:local} the Fourier transform of its sum is $\sum_m\wh u(x)\kappa(x-m)=\wh u(x)$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For $T\ge1$ let $u_T(t)=\psi(t)(1-\zeta(t/T))$. For all integers $a,A\ge0$ we have $N_a(u_T)\le C_{a,A}T^{-A}$.
+\end{lemma}
+
+\begin{proof}
+We have $|u_T^{(d)}|\le C_d\sum_{e\le d}|\psi^{(e)}|$, and $u_T(t)=0$ for $|t|<T$. Hence
+\[
+\int_\R|t|^b\,|u_T^{(d)}(t)|\dd t\le C_d\,T^{-A}\sum_{e\le d}\int_\R|t|^{b+A}\,|\psi^{(e)}(t)|\dd t .\qedhere
+\]
+\end{proof}
+
+For integers $L,M\ge1$ let
+\[
+D(x)=\frac1L\sum_{l=0}^{L-1}e^{i(l-(L-1)/2)x}=\frac{\sin(Lx/2)}{L\sin(x/2)},\qquad\beta=\frac1{2\pi}\int_{-\pi}^\pi D(x)^{2M}\dd x,\qquad V_{L,M}=\frac{D^{2M}}\beta .
+\]
+The function $D^2$ is a trigonometric polynomial of degree $L-1$. So $V=V_{L,M}\ge0$ is a trigonometric polynomial of degree $(L-1)M$ with mean value $1$.
+
+\begin{lemma}\label{lem:kernel}
+For all $d\ge0$ and $x\in\R$
+\begin{equation}\label{eq:Vall}
+|V^{(d)}(x)|\le2\pi L\sqrt M\,(ML)^d .
+\end{equation}
+If $0<\eps\le1$, $L\ge2\pi/\eps$, $0\le d\le2M$ and $\eps\le|x|\le\pi$, then
+\begin{equation}\label{eq:Vfar}
+|V^{(d)}(x)|\le2\pi L\sqrt M\,(ML)^d\,2^{d-2M}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $|D|\le1$. For $0<|x|\le1/(L\sqrt M)$
+\[
+|D(x)|\ge\frac{|\sin(Lx/2)|}{L|x|/2}\ge1-\frac{L^2x^2}{24}\ge1-\frac1{24M},\qquad\text{so}\qquad D(x)^{2M}\ge1-\frac1{12}\ge\frac12 .
+\]
+Hence $\beta\ge\frac1{2\pi}\cdot\frac2{L\sqrt M}\cdot\frac12=1/(2\pi L\sqrt M)$. The frequencies of $D$ are at most $L/2$ in modulus, so $|D^{(e)}|\le(L/2)^e$. By the Leibniz rule $(D^{2M})^{(d)}$ is a sum of $(2M)^d$ products of $2M$ derivatives of $D$ of total order $d$. This gives \eqref{eq:Vall}. If $\eps\le|x|\le\pi$, then $|\sin(x/2)|\ge|x|/\pi\ge\eps/\pi$ and $|D(x)|\le\pi/(L\eps)\le1/2$. In each of the products at least $2M-d$ factors are equal to $D(x)$, and this gives \eqref{eq:Vfar}.
+\end{proof}
+
+\section{One step}\label{s:step}
+
+For $q=(j,m,n)\in\Z^3$ let
+\[
+w(q)=\frac1{25}\bigl((1+|j|)(1+|m|)(1+|n|)\bigr)^{-2}.
+\]
+Since $\sum_{n\in\Z}(1+|n|)^{-2}=\pi^2/3-1<2.3$ and $2.3^3<12.5$, we have
+\begin{equation}\label{eq:wsum}
+\sum_{q\in\Z^3}w(q)\le\frac12 .
+\end{equation}
+
+\begin{lemma}\label{lem:step}
+There is a constant $C_0$ with the following property. For every $\eta\in(0,1]$ there are a trigonometric polynomial $V_\eta$ with mean value $1$ and of degree $K(\eta)\le C_0\eta^{-3/2}$, and complex numbers $\gamma_q(\eta)$, $q\in\Z^3$, such that
+\begin{equation}\label{eq:gammasum}
+\sum_{q\in\Z^3}|\gamma_q(\eta)|\,w(q)^{-2}\le\frac12
+\end{equation}
+and such that for \emph{every} $\lambda\ge1$ there is a function $b=b_{\eta,\lambda}\in C_c^\infty(\R)$ with
+\begin{equation}\label{eq:step}
+\psi(t)V_\eta(\lambda t)=b(t)+\sum_{(j,m,n)\in\Z^3}\gamma_{(j,m,n)}(\eta)\,e^{i(m+n\lambda)t}\,\psi(t-j),\qquad t\in\R,
+\end{equation}
+\begin{equation}\label{eq:b}
+|\{t:b(t)\ne0\}|\le\eta,\qquad|b(t)|\le C_0\eta^{-2}|\psi(t)|\quad(t\in\R).
+\end{equation}
+Moreover, for all integers $A,d\ge0$, all $q\in\Z^3$ and all $t\in\R$,
+\begin{equation}\label{eq:fast}
+|\gamma_q(\eta)|\le C_A\,\eta^Aw(q)^A,\qquad|b_{\eta,\lambda}^{(d)}(t)|\le C_{d,A}\,\lambda^d\eta^{-2(d+1)}(1+|t|)^{-A}.
+\end{equation}
+\end{lemma}
+
+The polynomial $V_\eta$, its degree and the numbers $\gamma_q(\eta)$ do not depend on $\lambda$. This is the main point of the lemma. The estimates \eqref{eq:fast} are needed only for Theorem~\ref{thm:schwartz}.
+
+\begin{proof}
+Let $T_0\ge3$ be a constant that will be chosen at the end of the proof; it will depend only on $\kappa$, $\psi$ and $\zeta$. Constants denoted by $C'$, $C'_a$ and so on do not depend on $T_0$. Let
+\[
+T=T_0\eta^{-1/4},\qquad\eps=\frac\eta{8T},\qquad L=\lceil2\pi/\eps\rceil,\qquad M=\lceil T\rceil,\qquad V_\eta=V_{L,M}.
+\]
+As $1/\eta=(T/T_0)^4\le T^4$, we have $M\le2T$, $L\le52T/\eta$ and
+\begin{equation}\label{eq:ML}
+ML\le104\,T^2/\eta\le104\,T^6 .
+\end{equation}
+So the degree of $V_\eta$ is at most $ML\le104\,T_0^2\eta^{-3/2}$, and by \eqref{eq:Vall} $\|V_\eta\|_\infty\le2\pi L\sqrt M\le C'T^{3/2}/\eta\le C'T_0^{3/2}\eta^{-2}$.
+
+Let $\theta$ be the $2\pi$-periodic smooth function with $\theta(x)=\zeta(x/\eps)$ for $|x|\le\pi$, and let $G=V_\eta\theta$ and $H=V_\eta(1-\theta)$. We have $|\theta^{(d)}|\le C'_d\eps^{-d}\le C'_dL^d$, and $H(x)=0$ for $|x|\le\eps$. So \eqref{eq:Vall} and \eqref{eq:Vfar} give
+\begin{equation}\label{eq:GH}
+|G^{(d)}|\le C'_d(ML)^{d+1},\qquad|H^{(d)}|\le C'_d(ML)^{d+1}4^{-M}\qquad(d\ge0).
+\end{equation}
+For $H$ and $d>2M$ this follows from \eqref{eq:Vall} alone, because then $4^M\le2^d$. For the Fourier coefficients $G_n$ and $H_n$ of $G$ and $H$ we obtain, for every $a\ge0$,
+\begin{equation}\label{eq:GHn}
+|G_n|\le C'_a(1+|n|)^{-a}(ML)^{a+1},\qquad|H_n|\le C'_a(1+|n|)^{-a}(ML)^{a+1}4^{-M}.
+\end{equation}
+
+Now let $\lambda\ge1$. Since $V_\eta=G+H$ and $\psi=\psi\,\zeta(\cdot/T)+u_T$,
+\[
+\psi(t)V_\eta(\lambda t)=b(t)+u_T(t)G(\lambda t)+\psi(t)H(\lambda t),\qquad b(t)=\psi(t)\,\zeta(t/T)\,G(\lambda t).
+\]
+
+\emph{The function $b$.} We have $b\in C_c^\infty(\R)$ and $|b|\le\|V_\eta\|_\infty|\psi|$. If $b(t)\ne0$, then $|t|\le2T$ and $|\lambda t-2\pi k|\le2\eps$ for some $k\in\Z$, so $|2\pi k/\lambda|\le2T+2\eps/\lambda\le3T$. There are at most $3T\lambda/\pi+1\le2T\lambda$ such integers $k$, and for each of them the points $t$ with $|\lambda t-2\pi k|\le2\eps$ form an interval of length $4\eps/\lambda$. So $b$ vanishes off a set of measure at most $8T\eps=\eta$. This proves \eqref{eq:b} with a constant $C_0$ that depends on $T_0$. By \eqref{eq:GH} and \eqref{eq:ML} the derivatives satisfy
+\[
+|b^{(d)}(t)|\le C_{d,A}(1+|t|)^{-A}\lambda^d(ML)^{d+1}\le C_{d,A}(1+|t|)^{-A}\lambda^d\eta^{-3(d+1)/2},
+\]
+which is the second estimate in \eqref{eq:fast}.
+
+\emph{The remainder.} We insert the expansion \eqref{eq:expansion} of $u_T$ and the absolutely convergent Fourier series of $G$ and $H$. This gives \eqref{eq:step} with
+\[
+\gamma_{(j,m,n)}(\eta)=c_{j,m}(u_T)\,G_n+H_n\,\one_{\{j=m=0\}} ,
+\]
+and these numbers do not depend on $\lambda$. By Lemmas~\ref{lem:expansion} and~\ref{lem:tail}, for all $a,B\ge0$,
+\begin{equation}\label{eq:gamma}
+|\gamma_{(j,m,n)}(\eta)|\le C'_{a,B}\bigl((1+|j|)(1+|m|)(1+|n|)\bigr)^{-a}\,(ML)^{a+1}\bigl(T^{-B}+4^{-M}\bigr).
+\end{equation}
+By \eqref{eq:ML} the last two factors are at most $C'_{a,B}\,T^{6a+6}(T^{-B}+4^{-T})$. Since $w(q)^{-2}=625\,((1+|j|)(1+|m|)(1+|n|))^4$, the choice $a=6$, $B=43$ gives
+\[
+\sum_{q\in\Z^3}|\gamma_q(\eta)|\,w(q)^{-2}\le C'\,T^{42}\bigl(T^{-43}+4^{-T}\bigr)\le\frac{C'_1}T\le\frac{C'_1}{T_0},
+\]
+where $C'_1$ does not depend on $T_0$. We choose $T_0=\max(3,2C'_1)$ and obtain \eqref{eq:gammasum}. Finally, let $A\ge0$. The choice $a=2A$, $B=6a+6+4A$ in \eqref{eq:gamma} gives
+\[
+|\gamma_q(\eta)|\le C_A\bigl((1+|j|)(1+|m|)(1+|n|)\bigr)^{-2A}T^{-4A}\le C_A\,w(q)^A\eta^A ,
+\]
+because $T^{-4}\le\eta$. This is the first estimate in \eqref{eq:fast}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{s:proof}
+
+\subsection{The sizes}\label{ss:sizes}
+Let $\cP$ be the set of all finite sequences $p=(q_1,\dots,q_s)$, $s\ge0$, with $q_l\in\Z^3$. The empty sequence is denoted by $\emptyset$. For $p\in\cP$ and $q\in\Z^3$ we write $pq$ for the sequence $p$ followed by $q$, and we call $pq$ a \emph{child} of $p$. We put $\eta_\emptyset=1$, $\alpha_\emptyset=1$ and, recursively,
+\[
+\eta_{pq}=\eta_p\,w(q),\qquad\alpha_{pq}=\alpha_p\,|\gamma_{p,q}|,\qquad\text{where}\quad\gamma_{p,q}=\gamma_q(\eta_p).
+\]
+We also write $V_p=V_{\eta_p}$ and $K_p=K(\eta_p)$. By \eqref{eq:wsum} the sum of $\eta_p$ over all sequences of length $s$ is at most $2^{-s}$. By \eqref{eq:gammasum}
+\[
+\sum_{q\in\Z^3}\alpha_{pq}\,\eta_{pq}^{-2}=\alpha_p\eta_p^{-2}\sum_{q\in\Z^3}|\gamma_{p,q}|\,w(q)^{-2}\le\tfrac12\,\alpha_p\eta_p^{-2},
+\]
+so the sum of $\alpha_p\eta_p^{-2}$ over all sequences of length $s$ is at most $2^{-s}$ as well. Hence
+\begin{equation}\label{eq:sums}
+\sum_{p\in\cP}\eta_p\le2,\qquad\sum_{p\in\cP}\alpha_p\,\eta_p^{-2}\le2 .
+\end{equation}
+By the first inequality, for every $u>0$ at most $2/u$ elements $p$ of $\cP$ satisfy $\eta_p\ge u$. So we can enumerate $\cP=\{p_1,p_2,\dots\}$ in such a way that $\eta_{p_1}\ge\eta_{p_2}\ge\cdots$. Since $\eta_{pq}\le\eta_p/25$, every $p$ stands before its children, and $p_1=\emptyset$.
+
+All these objects are now fixed. No frequency has been chosen yet.
+
+\subsection{The frequencies}\label{ss:freq}
+Let $0<\rho_1\le\rho_2\le\cdots$ be a sequence of numbers. We define numbers $c_p\in\C$, $j_p\in\Z$, $\mu_p\in\R$, $\lambda_p\ge1$ and finite sets $X_0,X_1,\dots\subset\R$. We start with
+\[
+c_\emptyset=1,\qquad j_\emptyset=0,\qquad\mu_\emptyset=2\pi,\qquad X_0=\{2\pi\}.
+\]
+Let $i\ge1$, let $p=p_i$, and suppose that $\lambda_{p_l}$ is chosen for all $l<i$. Then $c_p,j_p,\mu_p$ are defined, because $p=\emptyset$ or $p$ is a child of one of the $p_l$ with $l<i$. We choose $\lambda_p\ge1$ such that the set
+\[
+X_i=\{\mu_p+k\lambda_p:\ k\in\Z,\ 0<|k|\le K_p\}
+\]
+satisfies
+\begin{equation}\label{eq:sep}
+|x|\ge2\pi\quad\text{and}\quad|x-y|\ge2\pi+\rho_i\qquad\text{for all }x\in X_i\text{ and all }y\in X_0\cup\dots\cup X_i\text{ with }y\ne x .
+\end{equation}
+This holds for every $\lambda_p\ge|\mu_p|+2\pi+\rho_i+\max\{|y|:y\in X_0\cup\dots\cup X_{i-1}\}$. Then we define for all $q=(j,m,n)\in\Z^3$
+\begin{equation}\label{eq:children}
+j_{pq}=j_p+j,\qquad\mu_{pq}=\mu_p+m+n\lambda_p,\qquad c_{pq}=c_p\,\gamma_{p,q}\,e^{-i(m+n\lambda_p)j_p}.
+\end{equation}
+In this way all numbers are defined, and $|c_p|=\alpha_p$ for all $p\in\cP$. Let $b_p=b_{\eta_p,\lambda_p}$ and
+\[
+g_p(t)=c_p\,e^{i\mu_pt}\,\psi(t-j_p),\qquad B_p(t)=c_p\,e^{i\mu_pt}\,b_p(t-j_p).
+\]
+We write \eqref{eq:step} for $\eta=\eta_p$ and $\lambda=\lambda_p$ with $t-j_p$ in the place of $t$, and multiply by $c_pe^{i\mu_pt}$. By \eqref{eq:children} the result is
+\begin{equation}\label{eq:node}
+g_p(t)\,V_p(\lambda_p(t-j_p))=B_p(t)+\sum_{q\in\Z^3}g_{pq}(t).
+\end{equation}
+
+\subsection{The function}\label{ss:function}
+For $f\in L^1(\R)\cap L^\infty(\R)$ let $\|f\|=\|f\|_{L^1}+\|f\|_{L^\infty}$. By \eqref{eq:b} we have $\|g_p\|=\alpha_p\|\psi\|$ and $\|B_p\|\le C_0\alpha_p\eta_p^{-2}\|\psi\|$. So \eqref{eq:sums} shows that $\sum_p\|g_p\|$ and $\sum_p\|B_p\|$ are finite. We define
+\begin{equation}\label{eq:F}
+F=\sum_{p\in\cP}B_p .
+\end{equation}
+Since the $B_p$ belong to $C_c^\infty(\R)$, we have $F\in C_0(\R)\cap L^1(\R)$. By \eqref{eq:b} the function $B_p$ vanishes off a set of measure at most $\eta_p$. So $|\{F\ne0\}|\le\sum_p\eta_p\le2$.
+
+Next we represent $F$ as a limit of functions with sparse spectra. Let
+\[
+h_p(t)=g_p(t)\bigl(V_p(\lambda_p(t-j_p))-1\bigr),\qquad F_N=g_\emptyset+\sum_{i=1}^Nh_{p_i}\qquad(N\ge0).
+\]
+Let $A_0=\{\emptyset\}$, and for $N\ge1$ let $A_N$ be the set of all children of $p_1,\dots,p_N$ that are not among $p_1,\dots,p_N$. Then
+\begin{equation}\label{eq:FN}
+F_N=\sum_{i=1}^NB_{p_i}+\sum_{p\in A_N}g_p .
+\end{equation}
+This is clear for $N=0$. Suppose that it holds for $N-1$, where $N\ge1$. The element $p_N$ belongs to $A_{N-1}$, since it is $\emptyset$ or a child of an element that stands before it. By \eqref{eq:node} $g_{p_N}+h_{p_N}=B_{p_N}+\sum_qg_{p_Nq}$. As $A_N$ is the disjoint union of $A_{N-1}\setminus\{p_N\}$ and $\{p_Nq:q\in\Z^3\}$, we obtain \eqref{eq:FN} for $N$. From \eqref{eq:F} and \eqref{eq:FN} we get
+\[
+\|F-F_N\|\le\sum_{i>N}\bigl(\|B_{p_i}\|+\|g_{p_i}\|\bigr)\longrightarrow0\qquad(N\to\infty).
+\]
+In particular $\wh{F_N}\to\wh F$ uniformly on $\R$.
+
+\subsection{The spectrum}\label{ss:spectrum}
+The mean value of $V_p$ is $1$, so $V_p-1$ is a trigonometric polynomial of degree at most $K_p$ without constant term. Hence $h_{p_i}$ is a linear combination of the functions $e^{ixt}\psi(t-j_{p_i})$ with $x\in X_i$. By \eqref{eq:piece} all functions $\wh{F_N}$, and therefore also $\wh F$, vanish off
+\begin{equation}\label{eq:Q}
+Q=\bigcup_{x\in X}[x-\pi,x+\pi],\qquad X=\bigcup_{i\ge0}X_i .
+\end{equation}
+By \eqref{eq:sep} the distance of any two points of $X$ is at least $2\pi$. So $Q$ is closed, and $\spec F\subset Q$.
+
+\emph{The function $F$ is not zero.} By \eqref{eq:sep} we have $|x-2\pi|>2\pi$ for all $x\in X\setminus\{2\pi\}$. So $\wh{h_{p_i}}(2\pi)=0$ for all $i$, and $\wh{F_N}(2\pi)=\wh{g_\emptyset}(2\pi)=\wh\psi(0)=1$ for all $N$. Hence $\wh F(2\pi)=1$.
+
+\emph{Counting.} Let $x\in\R$ and $R>0$. If $[y-\pi,y+\pi]$ with $y\in X$ meets $(x-R,x+R)$, then $y$ lies in the interval $J=(x-R-\pi,x+R+\pi)$, whose length is $2R+2\pi$. By \eqref{eq:sep}, for every $i\ge0$, any two points of $\bigcup_{l>i}X_l$ have a distance of at least $2\pi+\rho_{i+1}$. Hence
+\begin{equation}\label{eq:count}
+|Q\cap(x-R,x+R)|\le2\pi\Bigl(n_i+1+\frac{2R+2\pi}{2\pi+\rho_{i+1}}\Bigr),\qquad n_i=\#(X_0\cup\dots\cup X_i)\le1+2\sum_{l=1}^iK_{p_l}.
+\end{equation}
+
+\subsection{End of the proof}\label{ss:end}
+Let $\omega(R)\to\infty$. The numbers $n'_i=1+2\sum_{l\le i}K_{p_l}$ do not depend on the frequencies. So we can choose, before the frequencies, an increasing sequence $\rho_i\to\infty$ such that
+\[
+\omega(R)\ge4\pi(n'_i+2)\qquad\text{for all }R\ge\rho_i/2\text{ and all }i\ge1 .
+\]
+Let $R\ge\rho_1/2$, and let $i$ be the largest index with $\rho_i\le2R$. Then $\rho_{i+1}>2R$, and \eqref{eq:count} gives
+\[
+|Q\cap(x-R,x+R)|\le2\pi(n'_i+2)\le\tfrac12\,\omega(R)\qquad\text{for all }x\in\R .
+\]
+
+The function $F$ is complex-valued. Its real and imaginary parts vanish off $\{F\ne0\}$, belong to $C_0(\R)\cap L^1(\R)$, and have their spectra in $Q\cup(-Q)$, because $\wh{\overline F}(x)=\overline{\wh F(-x)}$. At least one of them is not zero; we call it $f$. Then $|\{f\ne0\}|\le2$, and
+\begin{equation}\label{eq:real}
+|\spec f\cap(x-R,x+R)|\le\omega(R)\quad(x\in\R,\ R\ge\rho_1/2),\qquad\spec f\cap(-\pi,\pi)=\emptyset .
+\end{equation}
+The last relation holds because $|x|\ge2\pi$ for all $x\in X$.
+
+It remains to arrange (i) and (iii) for given $\delta$ and $a$. Let $\sigma\ge\max(2/\delta,a/\pi)$. We apply what we have proved to the function $R\mapsto\omega(\sigma R)/\sigma$ in the place of $\omega$, and consider $f_\sigma(t)=f(\sigma t)$. Then $|\{f_\sigma\ne0\}|\le2/\sigma\le\delta$. Since $\spec f_\sigma=\sigma\cdot\spec f$, we have $\spec f_\sigma\cap(-a,a)=\emptyset$ and
+\[
+|\spec f_\sigma\cap(x-R,x+R)|=\sigma\,\Bigl|\spec f\cap\Bigl(\frac{x-R}\sigma,\frac{x+R}\sigma\Bigr)\Bigr|\le\omega(R)
+\]
+for all $x\in\R$ and all sufficiently large $R$. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{Schwartz functions: proof of Theorem~\ref{thm:schwartz}}\label{s:schwartz}
+
+We use the construction of Section~\ref{s:proof} with the same sizes and the same enumeration of $\cP$. Only the choice of the frequencies is different: now $\lambda_p$ is bounded by a power of $1/\eta_p$. Let $s\ge1$, and let
+\[
+\rho_i=\eta_{p_i}^{-s}\qquad(i\ge1).
+\]
+This sequence is nondecreasing. The constants $C_s$, $C_{s,d,A}$ and so on below depend also on $s$.
+
+\emph{The sizes.} We first note that for all $p\in\cP$ and all integers $A\ge0$
+\begin{equation}\label{eq:alpha}
+1+|j_p|\le\eta_p^{-1/2},\qquad\alpha_p\le C_A\,\eta_p^A .
+\end{equation}
+The first inequality follows by induction from $1+|j_p+j|\le(1+|j_p|)(1+|j|)$ and $1+|j|\le w(q)^{-1/2}$ for $q=(j,m,n)$. By \eqref{eq:sums} we have $\alpha_p\le2\eta_p^2\le1$ for $p\ne\emptyset$, and $\alpha_\emptyset=1$. So \eqref{eq:fast} gives $\alpha_{pq}=\alpha_p|\gamma_q(\eta_p)|\le C_A(\eta_pw(q))^A=C_A\eta_{pq}^A$. This is the second inequality.
+
+\emph{The frequencies.} Let $i\ge1$ and $p=p_i$, and let $Y$ be the set $X_0\cup\dots\cup X_{i-1}\cup\{0\}$. For every $l<i$ we have $\eta_{p_l}\ge\eta_p$. So $i\eta_p\le2$ by \eqref{eq:sums}, $K_{p_l}\le C\eta_p^{-3/2}$, and
+\[
+\#Y\le2+2\sum_{l<i}K_{p_l}\le C\eta_p^{-5/2}.
+\]
+Let $\Lambda\ge2\pi+\rho_i$. For $0<|k|\le K_p$ and $y\in Y$ the set of all $\lambda\in[\Lambda,2\Lambda]$ with $|\mu_p+k\lambda-y|<2\pi+\rho_i$ has measure at most $2(2\pi+\rho_i)$. The union of these sets over all $k$ and $y$ has measure at most
+\[
+2K_p\cdot\#Y\cdot2(2\pi+\rho_i)\le C_s\,\eta_p^{-3/2-5/2-s}=C_s\,\eta_p^{-4-s}.
+\]
+We take $\Lambda=C'_s\eta_p^{-4-s}$ with a constant $C'_s$ so large that this bound is smaller than $\Lambda$ and that $\Lambda\ge2\pi+\rho_i$ for all $i$. Then there is a number $\lambda_p\in[\Lambda,2\Lambda]$ outside all these sets. It satisfies \eqref{eq:sep}: for $x\in X_i$ and $y\in Y$ this is clear, and the case $y=0$ gives $|x|\ge2\pi$; two different points of $X_i$ have a distance of at least $\lambda_p\ge2\pi+\rho_i$. In this way we choose all frequencies, and
+\begin{equation}\label{eq:lambda}
+1\le\lambda_p\le C_s\,\eta_p^{-4-s},\qquad|\mu_p|\le C_s\,\eta_p^{-4-s}\qquad(p\in\cP).
+\end{equation}
+The bound for $\mu_p$ follows by induction. Let $C_s$ be the constant in the bound for $\lambda_p$, let $C''_s=2\pi+2(1+C_s)$, and suppose that $|\mu_p|\le C''_s\eta_p^{-4-s}$. For $q=(j,m,n)$ we have $|m|,|n|\le w(q)^{-1/2}$, so
+\[
+|\mu_{pq}|\le|\mu_p|+|m|+|n|\lambda_p\le\eta_{pq}^{-4-s}\bigl(C''_s\,w(q)^{4+s}+(1+C_s)\,w(q)^{4+s-1/2}\bigr)\le C''_s\,\eta_{pq}^{-4-s},
+\]
+because $w(q)\le1/25$.
+
+\emph{The function.} Since \eqref{eq:sep} holds, everything in Sections~\ref{ss:function} and~\ref{ss:spectrum} remains true. In particular \eqref{eq:F} defines a nonzero function $F$ with $|\{F\ne0\}|\le2$ and $\spec F\subset Q$, and \eqref{eq:count} holds. Let $d,A\ge0$ be integers. By the second estimate in \eqref{eq:fast} and by \eqref{eq:lambda}
+\[
+|B_p^{(d)}(t)|\le C_d\,\alpha_p\sum_{e=0}^d|\mu_p|^{d-e}\,|b_p^{(e)}(t-j_p)|\le C_{s,d,A}\,\alpha_p\,\eta_p^{-(4+s)d-2(d+1)}\,(1+|t-j_p|)^{-A}.
+\]
+As $1+|t|\le(1+|t-j_p|)(1+|j_p|)$, the first inequality in \eqref{eq:alpha} gives $(1+|t-j_p|)^{-A}\le\eta_p^{-A/2}(1+|t|)^{-A}$. By the second inequality in \eqref{eq:alpha}, with a sufficiently large exponent,
+\[
+|B_p^{(d)}(t)|\le C_{s,d,A}\,\eta_p\,(1+|t|)^{-A}\qquad(t\in\R,\ p\in\cP).
+\]
+So the series $\sum_pB_p$ and all its derivatives converge uniformly, and $|F^{(d)}(t)|\le C_{s,d,A}(1+|t|)^{-A}$. Hence $F$ is a Schwartz function.
+
+\emph{Counting.} Let $R\ge1$ and $M=R^{2/(5+2s)}$, and let $i\ge0$ be the number of elements $p\in\cP$ with $\eta_p\ge1/M$. As $\eta_\emptyset=1$, we have $i\ge1$. By \eqref{eq:sums} $i\le2M$, and $K_{p_l}\le CM^{3/2}$ for $l\le i$. Hence $n_i\le CM^{5/2}$. Moreover $\eta_{p_{i+1}}<1/M$, so $\rho_{i+1}\ge M^s$. By \eqref{eq:count}
+\[
+|Q\cap(x-R,x+R)|\le2\pi\Bigl(CM^{5/2}+1+\frac{2R+2\pi}{M^s}\Bigr)\le C_s\,R^{5/(5+2s)}\qquad(x\in\R),
+\]
+because $M^{5/2}=R/M^s=R^{5/(5+2s)}$. We choose $s$ so large that $5/(5+2s)\le\eps$. Then the passage to a real-valued function and the dilation at the end of Section~\ref{ss:end} complete the proof of Theorem~\ref{thm:schwartz}.\qed
+
+\begin{remark}\label{rem:decay}
+The function $F$ in the proof of Theorem~\ref{thm:main} satisfies $|F(t)|\le C_A(1+|t|)^{-A}$ for every $A\ge0$. Indeed, \eqref{eq:alpha} does not depend on the frequencies, and by \eqref{eq:b}
+\[
+|F(t)|\le C\sum_{p\in\cP}\alpha_p\,\eta_p^{-2}\,|\psi(t-j_p)|\le C_A(1+|t|)^{-A}\sum_{p\in\cP}\alpha_p\,\eta_p^{-2-A/2}\le C_A(1+|t|)^{-A}.
+\]
+So $\wh F$ is smooth and all its derivatives are bounded. The modulus of continuity of $F$ depends on the frequencies.
+\end{remark}
+
+\section{Indicator functions}\label{s:indicator}
+
+\subsection{Free frequencies}\label{ss:free}
+The function $F$ of Section~\ref{s:proof} is not an indicator function for a trivial reason: it is a uniformly convergent sum of continuous functions. One may hope for a similar construction in which the series converges only in $L^2(\R)$. We show that this is impossible as long as the frequencies can be chosen freely.
+
+Let $\Z^{(\infty)}$ be the set of all sequences $N=(N_1,N_2,\dots)$ of integers with finitely many nonzero terms. For $N\in\Z^{(\infty)}$ and a sequence $\lambda=(\lambda_1,\lambda_2,\dots)$ of real numbers we write $N\cdot\lambda=\sum_iN_i\lambda_i$. Let $H^1(\R)$ be the space of the functions $f\in L^2(\R)$ with $f'\in L^2(\R)$, with the norm $\|f\|_{H^1}^2=\|f\|_{L^2}^2+\|f'\|_{L^2}^2=\frac1{2\pi}\int(1+x^2)|\wh f(x)|^2\dd x$. Its elements are continuous and tend to $0$ at infinity.
+
+\begin{proposition}\label{prop:free}
+Let $f_N\in H^1(\R)$, $N\in\Z^{(\infty)}$, be functions with $\sum_N\|f_N\|_{H^1}^2<\infty$. Let $\lambda^{(1)},\lambda^{(2)},\dots$ be real sequences such that
+\begin{enumerate}
+\item[(a)] $|N\cdot\lambda^{(k)}|\to\infty$ as $k\to\infty$ for every fixed $N\ne0$;
+\item[(b)] for every $k$ the numbers $N\cdot\lambda^{(k)}$, where $N$ runs over the indices with $f_N\ne0$, have mutual distances at least $1$.
+\end{enumerate}
+Then the series $F_k(t)=\sum_Nf_N(t)\,e^{i(N\cdot\lambda^{(k)})t}$ converge in $L^2(\R)$. If every $F_k$ has its values in $\{0,1\}$ almost everywhere, then $f_N=0$ for all $N$.
+\end{proposition}
+
+\begin{proof}
+Let $I$ be a finite set of indices $N$ with $f_N\ne0$, and write $x_N=N\cdot\lambda^{(k)}$. By the Cauchy--Schwarz inequality
+\[
+\Bigl\|\sum_{N\in I}f_Ne^{ix_Nt}\Bigr\|_{L^2}^2\le\frac1{2\pi}\int_\R\Bigl(\sum_{N\in I}(1+(x-x_N)^2)\,|\wh{f_N}(x-x_N)|^2\Bigr)\Bigl(\sum_{N\in I}\frac1{1+(x-x_N)^2}\Bigr)\dd x\le C\sum_{N\in I}\|f_N\|_{H^1}^2 ,
+\]
+since the numbers $x_N$ have mutual distances at least $1$. So the series $F_k$ converges in $L^2(\R)$. Let $F_{k,I}$ be its partial sum over $I$, and let $\eps(I)^2=C\sum_{N\notin I}\|f_N\|_{H^1}^2$. Then $\|F_k-F_{k,I}\|_{L^2}\le\eps(I)$ for all $k$.
+
+Let $M\in\Z^{(\infty)}$, and let $g$ be a continuous function with compact support. As $F_k^2=F_k$, we have
+\[
+\Bigl|\int_\R g(t)\,e^{-i(M\cdot\lambda^{(k)})t}\bigl(F_{k,I}(t)^2-F_{k,I}(t)\bigr)\dd t\Bigr|\le C_g\,\eps(I),
+\]
+where $C_g$ does not depend on $k$ and $I$. On the left side there are finitely many terms. If $M\in I$ or $f_M=0$, we let $k\to\infty$ and obtain from (a) and the Riemann--Lebesgue lemma
+\[
+\Bigl|\int_\R g\,\Bigl(\sum_{N,N'\in I,\ N+N'=M}f_Nf_{N'}-f_M\Bigr)\dd t\Bigr|\le C_g\,\eps(I).
+\]
+The series $\sum_{N+N'=M}f_Nf_{N'}$ converges absolutely in $L^1(\R)$. We let $I$ increase to the set of all indices with $f_N\ne0$. Since $g$ is arbitrary,
+\begin{equation}\label{eq:convol}
+f_M=\sum_{N+N'=M}f_Nf_{N'}\qquad\text{almost everywhere, for every }M\in\Z^{(\infty)}.
+\end{equation}
+
+Let $\T^\infty=(\R/2\pi\Z)^{\{1,2,\dots\}}$ with the normalized Haar measure, and let $\Phi(t,\tau)=\sum_Nf_N(t)e^{iN\cdot\tau}$ for $t\in\R$ and $\tau\in\T^\infty$. This series converges in $L^2(\R\times\T^\infty)$. For almost every $t$ the function $\Phi(t,\cdot)$ belongs to $L^2(\T^\infty)$, and by \eqref{eq:convol} the integrable function $\Phi(t,\cdot)^2$ has the same Fourier coefficients as $\Phi(t,\cdot)$. So $\Phi^2=\Phi$ almost everywhere. On the other hand $\sum_N\|f_N\|_{H^1}^2<\infty$ implies that $\Phi(\cdot,\tau)\in H^1(\R)$ for almost every $\tau$. A function in $H^1(\R)$ with values in $\{0,1\}$ almost everywhere is continuous and tends to $0$ at infinity, so it is zero. Hence $\Phi=0$, and $f_N=0$ for all $N$.
+\end{proof}
+
+In Section~\ref{s:proof} the sizes are fixed first, and then each $\lambda_p$ may be any sufficiently large number. If we take $\lambda_p\in2\pi\Z$, then the phase factors in \eqref{eq:children} are equal to $1$, and $F=\sum_Nf_N(t)e^{i(N\cdot\lambda)t}$ with $\lambda=(\lambda_{p_1},\lambda_{p_2},\dots)$, where every $f_N$ is a sum of functions $c\,e^{i(2\pi+m)t}\psi(t-j)$ with $j,m\in\Z$ and does not depend on the frequencies. If $\lambda_{p_1},\lambda_{p_2},\dots$ are chosen one after the other and sufficiently large, then (b) holds, and there are sequences of such choices with (a). So Proposition~\ref{prop:free} applies to every construction of this type, also if the sizes are only square summable: it cannot give an indicator function for all large frequencies. A free frequency for every piece is the reason why the construction of Section~\ref{s:proof} works, and it is exactly what is impossible for indicator functions. In the construction \eqref{eq:NO} the frequencies are also free, but the bandwidth of the amplitudes doubles at every step, and Proposition~\ref{prop:free} does not apply.
+
+\subsection{Rigidity: proof of Theorem~\ref{thm:rigid}}\label{ss:rigid}
+Let $F=\one_S$. The set $Q=\{\wh F\ne0\}$ is symmetric, because $F$ is real. If we take $y'=0$ in \eqref{eq:additive}, we see that
+\begin{equation}\label{eq:add2}
+\alpha(x+y)=\alpha(x)+\alpha(y)\quad\text{if }x,y,x+y\in Q ;\qquad\text{in particular}\quad\alpha(-x)=-\alpha(x)\quad(x\in Q).
+\end{equation}
+
+\emph{Step 1.} For $r\in\R$ let $F_r\in L^2(\R)$ be the function with $\wh{F_r}=e^{ir\alpha}\wh F$ on $Q$ and $\wh{F_r}=0$ off $Q$. We claim that $F_r$ has its values in $\{0,1\}$. By \eqref{eq:add2} we have $\wh{F_r}(-x)=\overline{\wh{F_r}(x)}$, so $F_r$ is real-valued. For every $z\in\R$
+\[
+\wh{F_r^2}(z)=\frac1{2\pi}\int_\R\wh{F_r}(y)\,\wh{F_r}(z-y)\dd y .
+\]
+The integrand vanishes unless $y\in Q$ and $z-y\in Q$. By \eqref{eq:additive} the sum $\alpha(y)+\alpha(z-y)$ is the same for all these $y$; we denote it by $\alpha_2(z)$. So $\wh{F_r^2}(z)=e^{ir\alpha_2(z)}\wh{F^2}(z)=e^{ir\alpha_2(z)}\wh F(z)$ if $z\in Q+Q$, and both $\wh{F_r^2}(z)$ and $\wh{F^2}(z)=\wh F(z)$ are zero if $z\notin Q+Q$. If $z\in Q$, then $z=z+0$ and $\alpha_2(z)=\alpha(z)$. If $z\notin Q$, then $\wh F(z)=0$. In all cases $\wh{F_r^2}(z)=\wh{F_r}(z)$. Hence $F_r^2=F_r$ almost everywhere.
+
+\emph{Step 2.} Let $\beta(x)=x-\alpha(x)$ for $x\in Q$, and let $G_r\in L^2(\R)$ be the function with $\wh{G_r}=e^{ir\beta}\wh F$. Since $e^{ir\beta(x)}=e^{irx}e^{-ir\alpha(x)}$, we have $G_r(t)=F_{-r}(t+r)$. So all $G_r$ have their values in $\{0,1\}$. For the difference of two such functions the $L^1$ norm is the square of the $L^2$ norm. Hence, for $r,r'\in\R$,
+\[
+\|G_r-G_{r'}\|_{L^1}=\|G_r-G_{r'}\|_{L^2}^2=v(r-r'),\qquad v(r)=\frac1{2\pi}\int_Q|e^{ir\beta(x)}-1|^2\,|\wh F(x)|^2\dd x .
+\]
+The triangle inequality in $L^1(\R)$, applied to $G_0,G_{r/n},G_{2r/n},\dots,G_r$, gives
+\begin{equation}\label{eq:subadd}
+v(r)\le n\,v(r/n)\qquad(r\in\R,\ n\ge1).
+\end{equation}
+
+\emph{Step 3.} We have $|e^{iu}-1|^2\le\min(4,u^2)\le2|u|$ for $u\in\R$. So $|r|^{-1}|e^{ir\beta}-1|^2\le\min(4/|r|,|r|\beta^2)\le2|\beta|$, and this tends to $0$ pointwise as $r\to0$. By \eqref{eq:halfnorm} and dominated convergence $v(r)/|r|\to0$ as $r\to0$. Now \eqref{eq:subadd} shows that $v(r)=0$ for every $r\in\R$: let $n\to\infty$. Hence $e^{ir\beta(x)}=1$ for almost every $x\in Q$ and every $r\in\R$. With $r=1$ and $r=\sqrt2$ we get $\beta=0$ almost everywhere on $Q$.\qed
+
+\begin{corollary}\label{cor:skeleton}
+Let $W>0$, and let $\Lambda\subset\R$ be a set such that any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. If $S\subset\R$ is measurable, $|S|<\infty$ and $\spec\one_S\subset\Lambda+[-W,W]$, then $|S|=0$.
+\end{corollary}
+
+\begin{proof}
+Suppose that $|S|>0$, and let $Q$ be as in Theorem~\ref{thm:rigid}. As $0\in Q$, there is $\lambda_0\in\Lambda$ with $|\lambda_0|\le W$. Two distinct elements $\lambda,\lambda'$ of $\Lambda$ differ by more than $4W$, since $\lambda+\lambda_0$ and $\lambda'+\lambda_0$ do. So every $x\in Q$ has a unique representation $x=\lambda(x)+r(x)$ with $\lambda(x)\in\Lambda$ and $|r(x)|\le W$, and $\lambda(0)=\lambda_0$. Let $\alpha(x)=\lambda(x)-\lambda_0$. If $x+y=x'+y'$ with $x,y,x',y'\in Q$, then $\lambda(x)+\lambda(y)$ and $\lambda(x')+\lambda(y')$ differ by at most $4W$. So they are equal, and \eqref{eq:additive} holds. Moreover $|x-\alpha(x)|=|r(x)+\lambda_0|\le2W$, and \eqref{eq:halfnorm} holds. By Theorem~\ref{thm:rigid} we have $x=\lambda(x)-\lambda_0$ for almost every $x\in Q$. The right side has at most countably many values, but $|Q|>0$. This is a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:rigid}
+(a) Suppose that $\alpha$ satisfies \eqref{eq:additive} and $\alpha(0)=0$, but is not equal to the identity almost everywhere on $Q$. Then the continuous function $v$ is not identically zero, and \eqref{eq:subadd} shows that $v(r)\ge c|r|$ for all small $r$, with some $c>0$. For $\alpha=0$ this is the inequality $|S\mathbin{\triangle}(S+r)|\ge c|r|$.
+
+(b) On an interval $J\subset Q$ a measurable function $\alpha$ with \eqref{eq:additive} is affine, and a comparison with the component of $0$ shows that the slope is the same for all components of $Q$. So $\alpha(x)=c\,x+\alpha_0(x)$, where $c$ is a constant and $\alpha_0$ is constant on every component of $Q$ and also satisfies \eqref{eq:additive}. If the components of $Q$ have bounded lengths, Theorem~\ref{thm:rigid} says the following: the centres of the components cannot be moved by bounded amounts in such a way that all coincidences $(J+J')\cap(J''+J''')\ne\emptyset$ between components turn into exact relations between the new centres. So the spectrum of an indicator function with components of bounded lengths must have many approximate additive relations that cannot be made exact.
+\end{remark}
+
+\section{Remarks and open problems}\label{s:remarks}
+
+\begin{remark}\label{rem:dim}
+Let $F$ be as in Theorem~\ref{thm:main} or Theorem~\ref{thm:schwartz} and let $d\ge2$. The function $F(t_1)\cdots F(t_d)$ on $\R^d$ is different from zero on a set of measure at most $\delta^d$, and its spectrum is contained in $(\spec F)^d$. So the measure of its spectrum in the cube $x+(-R,R)^d$ is at most $\omega(R)^d$ or $(CR^\eps)^d$, for all $x\in\R^d$ and all large $R$.
+\end{remark}
+
+\begin{remark}\label{rem:complete}
+Let $F$ be as in Theorem~\ref{thm:main}, $S=\{F\ne0\}$ and $Q=\spec F$. Then $F$ is orthogonal in $L^2(S)$ to all exponentials $e^{ixt}$ with $x\in\R\setminus Q$. So there are an open set $S$ of arbitrarily small measure and a closed set $Q$ of uniform density zero such that the exponentials with frequencies in $\R\setminus Q$ are not complete in $L^2(S)$. By the theorem of Benedicks they are complete if $|Q|<\infty$.
+\end{remark}
+
+\begin{remark}\label{rem:pulses}
+There is another way to prove that $\Dstar(\spec F)=0$ is possible, in which the remainder is not divided into infinitely many pieces. Let $u$ be a remainder whose spectrum is, up to a negligible part, contained in an interval $[-T,T]$. We write $u$ as a sum of about $2T$ functions $u_k$ with spectra in intervals of length $2$ and replace $u_k$ by a train of short pulses,
+\[
+P_k(t)=\frac{2\pi}{\lambda_k}\sum_{n\in\Z}u_k\Bigl(\frac{2\pi n}{\lambda_k}\Bigr)\,\varphi_\tau\Bigl(t-\frac{2\pi n}{\lambda_k}\Bigr),\qquad\wh{P_k}(x)=\wh\varphi(\tau x)\sum_{m\in\Z}\wh{u_k}(x-m\lambda_k),
+\]
+where $\varphi_\tau(t)=\tau^{-1}\varphi(t/\tau)$ is a smooth pulse of small width $\tau$; the second formula is the Poisson summation formula. The term with $m=0$ reproduces $u_k$, up to a small error, and the other terms give intervals of length $2$. If the rates $\lambda_k$ form an arithmetic progression with suitable parameters, then these intervals have a small uniform density for all $k$ together. This construction shows the structure of the spectrum more explicitly: it consists of blocks, one for each step, and all frequencies are given by simple formulas. The estimates are longer, and the result is weaker than Theorems~\ref{thm:main} and~\ref{thm:schwartz}, so we do not give the details.
+\end{remark}
+
+The main open question is Problem~\ref{prob:ind}. By Theorem~\ref{thm:rigid} and Remark~\ref{rem:rigid}(b), a set $S$ as in this problem must have a spectrum with many approximate additive relations that cannot be made exact. We do not know how to construct such a set, and we do not know how to exclude it. The following question concerns the difference between Theorems~\ref{thm:main} and~\ref{thm:schwartz}.
+
+\begin{problem}\label{prob:schwartz}
+Let $F$ be a nonzero Schwartz function that vanishes off a set of finite measure. How slowly can $\sup_{x\in\R}|\spec F\cap(x-R,x+R)|$ grow as $R\to\infty$?
+\end{problem}
+
+For the sets $\Lambda+[-W,W]$ studied in \cite{Iv} it is not known in general whether they can contain the spectrum of a nonzero function that vanishes off a set of finite measure; see \cite[Problem~1]{Iv}.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{KP}
+
+\bibitem[AO]{AO}
+T. Amit and A. Olevskii, \emph{On the annihilation of thin sets}, preprint (2017), \href{https://arxiv.org/abs/1711.04131}{arXiv:1711.04131}.
+
+\bibitem[AB]{AB}
+W.~O. Amrein and A.~M. Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J. Funct. Anal. \textbf{24} (1977), no.~3, 258--267. \doi{10.1016/0022-1236(77)90056-8}
+
+\bibitem[Be]{Be}
+M. Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183. \doi{10.1016/0022-247X(85)90140-4}
+
+\bibitem[BD]{BD}
+J. Bourgain and S. Dyatlov, \emph{Spectral gaps without the pressure condition}, Ann. of Math. (2) \textbf{187} (2018), no.~3, 825--867. \doi{10.4007/annals.2018.187.3.5}
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{Spectra on separated skeletons and a question of Nazarov and Olevskii}, companion preprint, 2026.
+
+\bibitem[JM]{JM}
+B. Jaye and M. Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~16, 12148--12179. \doi{10.1093/imrn/rnab075}
+
+\bibitem[Ka]{Ka}
+P.~P. Kargaev, \emph{The Fourier transform of the characteristic function of a set, vanishing on an interval}, Mat. Sb. (N.S.) \textbf{117(159)} (1982), no.~3, 397--411 (Russian); English transl., Math. USSR-Sb. \textbf{45} (1983), no.~3, 397--410. \doi{10.1070/SM1983v045n03ABEH001014}
+
+\bibitem[KV]{KV}
+P.~P. Kargaev and A.~L. Volberg, \emph{Three results concerning the support of functions and their Fourier transforms}, Indiana Univ. Math. J. \textbf{41} (1992), no.~4, 1143--1164. \doi{10.1512/iumj.1992.41.41057}
+
+\bibitem[Ki]{Ki}
+S.~V. Kislyakov, \emph{A remark on indicator functions with gaps in the spectrum}, Zap. Nauchn. Sem. POMI \textbf{467} (2018), 108--115 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{243} (2019), no.~6, 895--899. \doi{10.1007/s10958-019-04589-z}
+
+\bibitem[KP]{KP}
+S.~V. Kislyakov and P.~S. Perstneva, \emph{Indicator functions with uniformly bounded Fourier sums and large gaps in the spectrum}, J. Fourier Anal. Appl. \textbf{27} (2021), no.~2, Paper No.~33. \doi{10.1007/s00041-021-09840-3}
+
+\bibitem[Na]{Na}
+F.~L. Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[NO]{NO}
+F. Nazarov and A. Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl., vol.~261, Birkh\"auser/Springer, Cham, 2018, pp.~389--393. doi:\href{https://doi.org/10.1007/978-3-319-59078-3_19}{10.1007/978-3-319-59078-3\_19}; \href{https://arxiv.org/abs/1701.09114}{arXiv:1701.09114}.
+
+\end{thebibliography}
+
+\end{document}

@@ -8,7 +8,13 @@ Level 1. Prove or refute the statement below from this file alone. No proof and 
 
 **Theorem 7.** Each of the following pairs (s,d) is positive:
 
-TABLE
+| s | d |
+|---|---|
+| 49 | 65 |
+| 61 | 76 |
+| 101 | 115 |
+| 201 | 214 |
+| 401 | 412 |
 
 Consequently, for each pair (s₁,d₁) of the table, (s,d) is positive for every real s with 1 < s ≤ s₁−1 and every integer d with s < d ≤ s+(d₁−s₁), and for s = s₁ and every integer d with s₁ < d ≤ d₁.
 

@@ -1,0 +1,8 @@
+Lemma 2.1, largest relative error of the formula         : 6.17e-61
+Lemma 2.2, largest (sum |F_k| k! rho^-k B_+)/S, must be <=1: 0.0993246
+Lemma 2.3, largest left side/right side, must be <= 1     : 1.0
+Lemma 2.5, largest left side - right side, must be <= 0   : -0.018826
+Lemma 2.4, largest left side/right side, must be <= 1     : 0.186396
+Step 1: 480+240+1/15 = 720.06667 <= 721;  beta+beta^2 = 0.0169444 <= 0.017;  log(4e/60) = -1.70805 ;  log 60-1/4 = 3.844345
+        r=1/450, q=0: 721/450-1.69 = -0.087778 ;  3.84*190 = 729.6 > 721
+Step 2: 64e^4 = 3494.2816 ;  1/4+1/16+1/3494+1/2-3/2 = -0.687214 ;  -0.68*3+3/4 = -1.29

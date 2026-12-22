@@ -265,3 +265,14 @@ progression and the recursion.
 $0<|S|<\infty$; whether a Riesz skeleton carries an example.
 ```
 Bibliography entry `KV` is already on the sheet (P.~P.~Kargaev, A.~L.~Volberg, Indiana Univ.\ Math.\ J.\ \textbf{41} (1992), 1143--1164).
+
+## Errata after the audit (22 December 2026, PT)
+
+The text above is unchanged (its md5 was f6318f021dd425e08c7101a9f5a1877b). Items 1–4 are the fixes F1–F4 of `audit_hostile_A.md`; item 5 comes from `audit_hostile_B.md`. No statement and no proof changes. Section 10 is superseded by the sheet N161.
+
+1. (6.6, last display) A window (x−R,x+R) has length 2R. So the bound is 6η+(c(η)+64)/(2R), not 3η+(c(η)+64)/(2R). The conclusion D*(Q) = 0 is the same.
+2. (6.3, (I2)) ‖F_j‖₁ ≤ L uses K₀ ≥ 1. This is true: ‖g‖₁ ≤ ‖g′‖₁ for g ∈ C_c^∞(−1,1), so K₀ = ‖ψ^{(r)}‖₁ ≥ ‖ψ‖₁ = 1.
+3. (Scope; Sections 7 and 10) The function F is not an indicator function. The example of Nazarov and Olevskii for the density in (−R,R) is one. For F = 1_S the question of uniform density stays open.
+4. (Section 10) For fixed m the copies form an arithmetic progression with step 1+T_jm if m > 0 and T_j|m|−1 if m < 0; read "with step at least T_j−1".
+5. (Credit; Section 8) To be added: Men'shov's correction method with a separate frequency for each piece (A. M. Olevskii, Russian Math. Surveys 40 (1985), no. 3, 181–224, Section 1), the correction theorems with sparse spectrum of Arutyunyan (1984), Kislyakov and Ivanisvili–Kislyakov (2010), where the set for the spectrum contains arbitrarily long intervals, and A. B. Aleksandrov, St. Petersburg Math. J. 19 (2008), 327–374, Theorem 5.12 (L^p, p < 1).
+6. (Stronger result) Theorem 1 is contained in Theorem 1′ of `blind_reconstruction_A.md`: the measure of the spectrum in windows of length 2R can grow arbitrarily slowly.

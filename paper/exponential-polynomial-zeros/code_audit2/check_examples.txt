@@ -1,0 +1,24 @@
+A. n=2m, p(z)=z^(m-1/2) J_(m-1/2)(z), frequencies +-i of multiplicity m: zero of order n-1 at 0, next zero j.
+   The closed disc with diameter [0,j] contains n zeros. The paper: "we do not know" for r < pi(n-1)/2.
+   n=   4  radius j/2 = 2.246705   (j/2)/n = 0.56168   pi(n-1)/2 = 4.712389
+   n=   6  radius j/2 = 2.88173    (j/2)/n = 0.48029   pi(n-1)/2 = 7.853982
+   n=  10  radius j/2 = 4.091281   (j/2)/n = 0.40913   pi(n-1)/2 = 14.13717
+   n=  20  radius j/2 = 6.957911   (j/2)/n = 0.3479    pi(n-1)/2 = 29.84513
+   n=  50  radius j/2 = 15.1225    (j/2)/n = 0.30245   pi(n-1)/2 = 76.96902
+   n= 100  radius j/2 = 28.29749   (j/2)/n = 0.28297   pi(n-1)/2 = 155.5088
+   n= 400  radius j/2 = 105.2601   (j/2)/n = 0.26315   pi(n-1)/2 = 626.7477
+   n=10, argument principle, centre j/2, radius 1.02*(j/2): 10.003632 zeros
+   n=10, argument principle, centre j/2, radius 0.98*(j/2): -0.0030943158 zeros
+B. sum_{k<n} exp(w^k z), w=exp(2 pi i/n): n zeros of modulus x^(1/n), x = first zero of sum_m (-x)^m/(nm)!
+   n=  3  radius 1.849813   pi(n-1)/2 = 3.141593
+   n=  4  radius 2.221441   pi(n-1)/2 = 4.712389
+   n=  5  radius 2.607251   pi(n-1)/2 = 6.283185
+   n= 10  radius 4.528731   pi(n-1)/2 = 14.13717
+   n=100  radius 37.99269   pi(n-1)/2 = 155.5088
+C. The same function, zeros of modulus < r (n times the sign changes on the ray arg z = pi/n) against (n/pi) sin(pi/n) r
+   n=3 r= 50  count   42   main term 41.3497
+   n=3 r=200  count  165   main term 165.399
+   n=5 r= 50  count   45   main term 46.7745
+   n=5 r=200  count  185   main term 187.098
+   n=8 r= 50  count   48   main term 48.7248
+   n=8 r=200  count  192   main term 194.899

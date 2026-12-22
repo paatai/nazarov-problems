@@ -1,0 +1,5 @@
+/agent/repos/nazarov-problems/targets/riesz-forms-higher-degree/code_audit_A/aud3_missing_condition.py:22: RuntimeWarning: invalid value encountered in scalar power
+  R = R+tw*6*s1*t**(s-1)*np.exp(-((y1-L)**2/s1**2+y2**2/s2**2)/2)*np.cos(N*y2)
+(1) d=2, s=1.5 (dl=0.5): L, ratio of the forms, ratio/L^0.5
+        4  nan  nan
+        8  27.2170  9.6227

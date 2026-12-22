@@ -47,17 +47,18 @@ def ks(r,v):
     g,N,g1,rho=Gs(v)
     # G'' from the curvature of the meridian: D^2Gamma[tau,tau]=kappa|grad Gamma| for a unit tangent tau of the level curve
     gn=np.hypot(N,g1); tau=np.array([-g1,N])/gn; g2=(gn/rc)*g**-1*0+ (gn/rc)/((-v*tau[0]+tau[1])**2)*rho; return (N+r*g2)/(g*g+r*(N*N+g1*g1))**1.5
-def Lam(P,af,m=24):
+def Lam(P,dP,af,m=24):   # dP=P-vc, passed separately to avoid cancellation
     # geometric panels in v (the integrand has the two scales v~vc and v~P); the last panel ends at the root singularity v=P: v=P-(P-v0)t^2
     e=[vc]
-    while e[-1]*1.35<P: e.append(e[-1]*1.35)
+    while e[-1]*1.35*1.3<P: e.append(e[-1]*1.35)   # the last panel has at least the relative width 0.23, so no other panel comes near v=P
     x,w=leggauss(m); tot=0.; F=lambda v,r:(1+P*P)*ks(r,v)*af(v)*(8*(v/P)**4-8*(v/P)**2+1)
     for lo,hi in zip(e[:-1],e[1:]):
         n=max(1,int((hi-lo)/2.)); n=min(n,400); ed=np.linspace(lo,hi,n+1); v=(ed[:-1,None]+(ed[1:]-ed[:-1])[:,None]*(x+1)/2).ravel(); ww=((ed[1:]-ed[:-1])[:,None]*w/2).ravel(); r=P*P-v*v; tot+=(F(v,r)/np.sqrt(r)*ww).sum()
-    v0=e[-1]; n=min(400,max(1,int((P-v0)/2.))); ed=np.linspace(0,1,n+1); t=(ed[:-1,None]+(x+1)/2/n).ravel(); ww=np.tile(w/2/n,n); d=(P-v0)*t*t; v=P-d; r=d*(P+v); return tot+(F(v,r)/np.sqrt(P+v)*2*np.sqrt(P-v0)*ww).sum()
-for name,af in (("a=1",lambda v:1+0*v),("a=v",lambda v:v),("a=cos(3v)",lambda v:np.cos(3*v)),("a=|v-6|",lambda v:abs(v-6.))):
-    x,w=leggauss(120); z=(x+1)/2; xx=(b/vc)*z**2; ww=w*b/vc*z; W=lambda i:xx**(2*i)*np.sqrt(1-xx**2)*b*b/(xx**2+b*b); val=np.array([Lam(b/q,af) for q in xx])
-    print("3. Lemma 8.2, %-10s: relative moments i=0,1 (must vanish): %.1e %.1e ; i=2 (need not): %.1e"%(name,*[(W(i)*val*ww).sum()/(abs(W(i)*val)*ww).sum() for i in (0,1,2)]))
+    v0=e[-1]; D0=dP if len(e)==1 else P-v0; n=min(400,max(1,int(D0/2.))); ed=np.linspace(0,1,n+1); t=(ed[:-1,None]+(x+1)/2/n).ravel(); ww=np.tile(w/2/n,n); d=D0*t*t; v=P-d; r=d*(P+v); return tot+(F(v,r)/np.sqrt(P+v)*2*np.sqrt(D0)*ww).sum()
+for name,af in (("a=1",lambda v:1+0*v),("a=v",lambda v:v),("a=cos(3v)exp(-(v-7)^2/8)",lambda v:np.cos(3*v)*np.exp(-(v-7)**2/8)),("a=1/v",lambda v:1/v)):
+  for nx in (40,80,160):
+    x,w=leggauss(nx); z=(x+1)/2; xx=(b/vc)*np.sin(np.pi*z/2)**2; ww=w/2*b/vc*np.pi*np.sin(np.pi*z/2)*np.cos(np.pi*z/2); W=lambda i:xx**(2*i)*np.sqrt(1-xx**2)*b*b/(xx**2+b*b); val=np.array([Lam(vc/np.sin(np.pi*q/2)**2,vc/np.tan(np.pi*q/2)**2,af) for q in z])
+    print("3. Lemma 8.2, %-26s %3d nodes: relative moments i=0,1 (must vanish): %.1e %.1e ; i=2 (need not): %.1e"%(name,nx,*[(W(i)*val*ww).sum()/(abs(W(i)*val)*ww).sum() for i in (0,1,2)]))
 # 4. cylinder: a(v)=sum c_k phi_k(v), phi_k = T_k((v^2-1)/(v^2+1))/(1+v^2)^(3/2) (even, decay v^-3)
 K=110; P=np.geomspace(.03,200,700); x,w=leggauss(200); th=(x+1)*np.pi/4; w=w*np.pi/4
 M=np.zeros((len(P),K)); 

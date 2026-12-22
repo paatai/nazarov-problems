@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/mps-inequality
 
 Response to `AUDIT_paper_1.md` (R1–R6) and `AUDIT_paper_2.md` (R1–R4). Both audits returned PASS WITH MINOR REVISIONS.
@@ -167,4 +169,10 @@ No other change. Clean build, 25 pp.
 
 ## Version 4 (22 December 2026)
 
-The changes from version 3 to version 4 are listed in `STATUS.md`.
+The changes from version 3 to version 4 are listed in `STATUS.md`. Draft 1 of version 4 (`main.tex` 35b80a6d127817e308b3d769ad4b47c8, 995 lines) was read by the two paper auditors of `paper/mps-critical-length`; their reports are in that folder. A1 = `AUDIT_paper_1.md`, A2 = `AUDIT_paper_2.md`. These are all changes between draft 1 and the final version 4 (`main.tex` 619ac8a62f85a515aa32962bdaf48f16, 06:12 PT):
+
+| Place | Change | Source |
+|---|---|---|
+| Abstract; introduction, last paragraph before Section 1.1; after Question 9.2 | "if the arguments of the nonzero coefficients lie in a fixed arc of length less than π"; before: "for coefficients in a half-plane". The theorem of the second paper bounds the integral by ΣRe(ω̄a_j)/j, and for real coefficients of both signs this is 0 | A1-I1, A2-M1 |
+| After Proposition 1.1 | the example of a known bound is C(1+δ) ≥ cδ³; before: cδ^{15/2} | A2-m5 |
+| Remark 7.6 | "with a script in the directory `twisted_sets`"; before, the text gave a file name with internal jargon. The file itself keeps its name, because older records quote it | A1, Section 3 |

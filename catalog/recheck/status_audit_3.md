@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# Status audit, group 3: N029, N067, N235, N049, N181, N188, N116, N099, N109, N092
+# Status audit, group 3: N029, N067, N235, N049, N181, N188, N116, N099, N109, N092; later N161, N125, N115, N186, N095
 
-FIRST VERSION, 22 December 2026, 06:05 PT (work from 05:48 PT). The later problems N161, N125, N115, N186, N095 are still recorded as partial (06:02 PT); they are looked at again at the end.
+FIRST VERSION, 22 December 2026, 06:05 PT, corrected 06:20 PT (work from 05:48 PT). Of the later problems N161 was recorded at 06:09 PT and is included. N125, N115, N186, N095 are still recorded as partial; they are looked at again at the end.
 
 Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again.
 
@@ -14,14 +14,15 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 | N067 | **A** | Both points are answered: the mean is less than 8 (it is exactly 8 if a basin is counted once for each of its sectors), and −log P(M ≥ m) is of order m | none |
 | N235 | **B** | "u_j(t) ≤ 100, say": answered with an absolute constant; the literal number 100 is not proved | none: sheet, `our_status` and `short_title` say so |
 | N049 | **B** | Every pair (p,q) is decided for test functions on the dyadic cubes, which is the setting of the source. With test functions on every cube, as the problem is stated by Martikainen–Mourgoglou–Tolsa, the negative half is recorded only for p, q < 2 | one clause in `our_status`, "dyadic" in `short_title`; one sentence on the sheet (done) |
-| N181 | **A** | The counterexample is in the class of the question: A bounded and self-adjoint (even compact, injective, positive), 𝒢 with all conditions of (1.2) | none |
+| N181 | **A** | The counterexample is in the class of the question: A bounded and self-adjoint (even compact, injective, positive), 𝒢 with all conditions of (1.2), bounded and even small solutions (the question for Lipschitz 𝒢 is a separate problem, N182) | none |
 | N188 | **B** | The source does not say which condition replaces "log b/log a irrational" for several ratios. Disproved under two readings (irrational for some pair; for all pairs), open under a third one (no exact relation between products of ratios) | `short_title` should name the open case; sheet and `our_status` are right |
 | N116 | **A** | The question asks for K₁ ≠ K₂ with equal chords, also near the unit disc; both are answered. K₂ is a rotation of K₁, which the question allows | none (optional: say in `short_title` that K₂ is a rotation of K₁) |
 | N099 | **A** | No for every d ≥ 3, for arbitrary and for small Lipschitz constant, even for C¹ domains; yes for d = 2 | none |
 | N109 | **A** | The printed question (Problem 2 of the survey, ℝ³, also near the ball) is answered, and so is the case of every odd dimension | none |
 | N092 | **B** | The question is vague. Disproved for individual eigenfunctions; for random combinations of eigenfunctions the expected law holds (windows of growing width; clusters on the round sphere) | `short_title` should say "individual eigenfunctions"; sheet and `our_status` are right |
+| N161 | **B** | The question asks for a function F ∈ L²(ℝ), F ≠ 0, on a set of finite measure with a spectrum of uniform density zero; the answer is yes, with arbitrarily slow growth. If one reads it for indicator functions (the source has them in its theorem as an additional property), it is open | none: sheet, `our_status` and `short_title` say so |
 
-No C. No earlier complete solution was found for any of the ten problems.
+No C. No earlier complete solution was found for any of these problems.
 
 ## Details for B, with replacement texts
 
@@ -58,22 +59,35 @@ The `short_title` does not say that a case is open.
 ### N092
 *Source* (arXiv:1003.4237, p. 30): "It is tempting to expect that Theorem 5.7 models what is happening when M is the two-dimensional sphere S² endowed with a generic Riemannian metric g that is sufficiently close (with several derivatives) to the constant one." Exact. The source speaks of a "'randomly chosen' high-energy Laplace eigenfunction".
 *Reading used for "disproved":* individual eigenfunctions, reading (ii). The later texts of M. Sodin (2016, 2020) support this reading. Every neighbourhood of the round metric contains an open set in which the law fails for generic metrics; so "generic and sufficiently close" is refuted. Open there: generic metrics outside this open set; whether some portion of the eigenfunctions follows the law.
-*Other reading:* random combinations, reading (i). There the expectation is right for windows of growing width on every metric (law of large numbers known, exponential lower tail new) and for single clusters on the round sphere; open are windows of bounded width on perturbed metrics and the upper tail. Sheet and `our_status` say all this.
+*Other reading:* random combinations, reading (i). There the expectation is right for windows of growing width, for every metric (law of large numbers known, exponential lower tail new), and for single clusters of −Δ + V on the round sphere. Not settled: windows of bounded width on perturbed metrics (the law of large numbers is known in substance for clusters of Zoll metrics and indicated in the literature for unit windows and generic metrics; no bound with a rate), and the upper tail. Sheet and `our_status` say all this.
 *Replacement for `short_title`* (198 characters):
 > Perturbed sphere: most individual eigenfunctions violate the random-wave count of nodal components, for generic metrics in open sets that reach the round one and for an open cone of small potentials
+
+### N161
+*Source* (arXiv:1701.09114v1, Remark at the end of Section 2, p. 4): "It remains an open question, however, if Q can have uniform density 0". Exact. The remark starts with "In the conditions of the Theorem"; the Theorem is about F ∈ L²(ℝ) supported by a set of finite measure, and adds: "In addition, F can be chosen as the indicator function of S."
+*Reading used:* F ∈ L²(ℝ). Completely answered; the bound ω(R) → ∞ is best possible.
+*Other reading:* F = 1_S. Open, even whether the uniform density of spec 1_S can be less than 1. All three texts say this. No change.
+*Extra check.* `AUDIT.md` says that the arrangement of the proof on the sheet had not been read by a second person. I read it line by line (steps (1)–(6) and Remark (c)): correct. In step (1) the coefficient c_jl contains the factor e^{−ijl} of modulus 1; only |c_jl| is used later, so nothing changes.
 
 ## Remarks on A
 
 - **N067.** Source (arXiv:math/0510654v3, p. 52 of the PDF; ICM text, p. 14): "we expect that its average equals 8. It is also interesting to look at the decay of the tails of M." Exact. "Order of decay" is answered in the sense of the theorems of the source (different constants in the exponent of the two bounds).
 - **N181.** Source, p. 18: exact. (1.1)–(1.2) is the general class; the motivating case 𝒢(x) = B(x,x) (Boltzmann equation) is positive for small solutions and open for large ones. This is named on the sheet and in `our_status`.
-- **N116.** Source (preprint of the survey, p. 22): exact. The question is "do there exist …", so the answer is "yes"; "disproved" refers to the conjecture of Barker and Larman, and the sheet explains this. *Optional `short_title`* (183 characters): "Two different planar convex bodies (rotations of each other) with real-analytic boundaries, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle".
+- **N116.** Source (preprint of the survey, p. 22): exact. The question is "do there exist …", so the answer is "yes"; "disproved" refers to the conjecture of Barker and Larman, and the sheet explains this. *Optional `short_title`* (184 characters): "Two different planar convex bodies (rotations of each other) with real-analytic boundaries, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle".
 - **N099.** Source (arXiv:2104.09012, p. 6): exact. The source does not say whether the Lipschitz constant is small; both cases are covered.
-- **N109.** Sources: exact (the emphasis of "every" is in the original). The version with equal central sections in addition is open for odd d and is named in all texts; the question of Bonnesen does not contain it. The remark of the first author on MathOverflow (question 70391) also describes Bonnesen's question by maximal sections and projections only.
+- **N109.** Sources: exact (the emphasis of "every" is in the original). The version with equal central sections in addition is open for odd d and is named in all texts; the question of Bonnesen does not contain it. The first author of the 2013 paper describes Bonnesen's question in the same way on MathOverflow (question 70391, answer of 4 January 2012: "the possibility to recover a convex body from the volumes of its maximal sections and projections in odd dimensions").
 
-## Literature (05:51–06:02 PT)
+## Literature (05:51–06:18 PT)
 
-For each problem: arXiv (phrase queries, and the newest papers since June 2025 on 14 topics), Crossref, zbMATH, DataCite, Hexagon; web searches for N029, N181, N188, N099, N109, N116. World Research State: its search page was not usable without the bulk files, which the site excludes for robots; a web search gave no entry on N116. No earlier complete solution was found. Looked at more closely because of their titles: arXiv:2608.01683 (harmonic functions in a half-space whose boundary jet vanishes on a set of positive measure; the function does not vanish on an open part of the boundary, so it does not concern N099); arXiv:2610.10247 (norms of maximal operators, not lower bounds for all functions; does not concern N029).
-Results that rest on unrefereed manuscripts are named as such on the sheets and in `our_status` (N049, N188, N092, N116). None of the ten main results depends on one.
+No earlier complete solution was found for any of the ten problems.
+
+- *Queries for each problem.* arXiv (phrase queries; the newest papers since June 2025 for 14 groups of words), Crossref, zbMATH, DataCite (two queries per problem, 2025–2026), Hexagon, one web search or more. OpenAlex: the works since 2025 that cite the sources; for N067 the newest twelve of 75. (Several Crossref and zbMATH queries returned errors; they were not all repeated.)
+- *World Research State.* The site has no search page, and its robots file excludes the index. I searched the copy of the index that the third sweep had saved (12,195 titles, 17,678 questions; the same size at 06:02 PT) with patterns for each problem. The only near ones are the known text on N065 and a text on maximal section perimeters (N109: other quantity), both already in `sweep3_G_he.md` and `sweep3_B.md`.
+- *Earlier sweeps.* `sweep3_C.md` to `sweep3_F.md` (last night) searched complete lists for the same ten problems, also the 734 texts with the DOI prefix 10.83295; no hit.
+- *Looked at more closely because of their titles.* arXiv:2608.01683: harmonic functions in a half-space whose boundary jet vanishes on a set of positive measure; the function does not vanish on an open part of the boundary, so it does not concern N099. arXiv:2610.10247: norms of maximal operators, not lower bounds for all functions; it does not concern N029. Z. He, DOI 10.5281/zenodo.25026503 (9 December 2026, cites the source of N067): neighbours of a basin, not basins at a maximum; it belongs to N065 and is cited there.
+- *A report that could be misread.* For N109 a workshop report and a list of solved problems (both 2026) mention Bonnesen's problem among the solved ones. The sheet discusses both: they mean the even dimensions. A new web search (06:06 PT) found no text on odd dimensions.
+
+**Unrefereed manuscripts.** None of the ten main results rests on one. Where the sheets and `our_status` use such texts for partial or neighbouring results, they are marked (N049, N188; N092 and N116 on the sheets). Optional, N116, `our_status`: "The counterexamples of 2026 in dimensions 3 and 4 compare a body with a ball" → "The counterexamples of 2026 in dimensions 3 and 4 (unrefereed manuscripts) compare a body with a ball".
 
 ## House style
 

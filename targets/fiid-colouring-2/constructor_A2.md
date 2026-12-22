@@ -1,0 +1,143 @@
+Curated by Paata Ivanisvili
+
+# N193: further degrees and infinitely many degrees (second report)
+
+Problem N193 (Lyons and Nazarov 2011, Section 5). Start 05:17 PT, this version TIME2 PT, 22 December 2026. This report continues `constructor_A.md` (exact values for $d=7$ and $d=10$), which is not changed.
+
+**Status: OBSTRUCTION.** No further value of $\chi_{\mathrm{IID}}(T_d)$ is decided. The report contains three small proved statements (Theorem 1, Propositions 2 and 3), an account of all rules that were tried, and a precise missing statement (Section 5). If that statement is true and its hypotheses hold where the numerical evidence says so, it gives $\chi_{\mathrm{IID}}(T_8)=4$, $\chi_{\mathrm{IID}}(T_d)=5$ for $10\le d\le13$ and $\chi_{\mathrm{IID}}(T_d)=6$ for $15\le d\le17$ (list in Section 6).
+
+Question of this report: can a refined rule (two classes in the first phase, thresholds with more information, a better second phase) decide $d=8,9$ or $11$, or can one prove a statement for infinitely many $d$?
+
+## Claims
+
+> $T_d$ is the $d$-regular tree with vertex set $V$ and a root $o$. A random colouring of $T_d$ is *invariant* if its law is invariant under $\mathrm{Aut}(T_d)$, or under a group $\Gamma$ that acts simply transitively on $V$ by automorphisms. FIID colourings are invariant.
+>
+> **Theorem 1.** Let $d\ge3$, $k\ge2$, and let $\varphi$ be an invariant random proper $k$-colouring of $T_d$. There are two colours $a\ne b$ with $\mathbb P(\varphi(o)\in\{a,b\})>0$ such that a vertex with a colour in $\{a,b\}$ has on average at least $d/(k-1)$ neighbours with a colour in $\{a,b\}$. If $k\le1+d/2$, then the subgraph induced by the vertices of these two colours has an infinite component with positive probability.
+>
+> **Proposition 2.** Let $(d,k)$ be one of the pairs $(5,3),(8,4),(9,4),(11,5),(12,5),(13,5)$ and let $m\in\{2,3\}$. For $s\in(0,1]$ let $D(x)=\#\{i<j:x_i\ne x_j\}$ for $x\in[k]^m$, let $\nu_s$ be the probability measure on $([k]^m)^2$ that is proportional to $s^{D(x)+D(x')}\prod_i\mathbf 1\{x_i\ne x'_i\}$, and let $\mu_s$ be its first marginal. Then
+> $$\frac d2H(\nu_s)-(d-1)H(\mu_s)\ \ge\ \frac12\Bigl(\log k+\frac d2\log\Bigl(1-\frac1k\Bigr)\Bigr)>0\qquad\text{for all }s\in(0,1].$$
+> The probability $\mu_s(x_1=x_2)$ is equal to $\frac1k$ for $s=1$, tends to $1$ for $s\to0$, and takes every value in $[\frac1k,1)$.
+>
+> **Proposition 3.** Let $d$ be one of the numbers $5,7,8,9,10,11,12,13$. An $\mathrm{Aut}(T_d)$-FIID independent set $I$ of $T_d$ has density less than $\beta_d$, and the average degree of the vertices of the forest $T_d\setminus I$ in this forest is larger than $D_d$, where
+>
+> | $d$ | 5 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+> |---|---|---|---|---|---|---|---|---|
+> | $\beta_d$ | 0.38869 | 0.33944 | 0.32002 | 0.30310 | 0.28821 | 0.27497 | 0.26311 | 0.25241 |
+> | $D_d$ | 1.820 | 3.402 | 4.234 | 5.085 | 5.950 | 6.828 | 7.715 | 8.610 |
+>
+> **Not claimed:** any value or bound of $\chi_{\mathrm{IID}}(T_d)$ beyond the earlier results; the missing statement of Section 5; anything marked numerical.
+
+## Claim ledger
+
+| claim | tag |
+|---|---|
+| Theorem 1 | [proved], elementary |
+| Proposition 2 | [proved] by a finite computation in interval arithmetic (`code_A2/entropy_curve.py`) |
+| Proposition 3 | [proved]; the numbers with interval arithmetic (`code_A2/first_class.py`); uses the entropy inequality for FIID processes |
+| failure of the rules in Section 4 for $(8,4)$, $(11,5)$, $(5,3)$ | [numerical] |
+| behaviour of the planted model in Section 5 | [numerical] |
+| values in Section 6 under statement (A) | [conditional on (A) and on the numerical hypotheses] |
+
+---
+
+## 1. Proof of Theorem 1
+
+Let $p_c=\mathbb P(\varphi(o)=c)$, and for $a\ne b$ let $e_{ab}=\mathbb E\,\#\{u\sim o:\{\varphi(o),\varphi(u)\}=\{a,b\}\}$. Adjacent vertices have different colours. So every neighbour of $o$ is counted for exactly one pair, and $\sum_{a<b}e_{ab}=d$. On the other hand $\sum_{a<b}(p_a+p_b)=(k-1)\sum_cp_c=k-1$, and $e_{ab}=0$ if $p_a+p_b=0$. So there is a pair with $p_a+p_b>0$ and $e_{ab}\ge\frac d{k-1}(p_a+p_b)$. Let $F$ be the subgraph induced by the vertices with colours $a$ and $b$. If $\varphi(o)\in\{a,b\}$, then the number of the neighbours of $o$ in $F$ is the number counted in $e_{ab}$, because no neighbour has the same colour as $o$. This proves the first claim.
+
+Now let $k\le1+\frac d2$, so that $e_{ab}\ge2(p_a+p_b)>0$. Suppose that all components of $F$ are finite almost surely. For $u\in F$ let $C(u)$ be its component. We put $M(u,v)=\deg_F(u)/|C(u)|$ if $v\in C(u)$, and $M(u,v)=0$ otherwise. The law of $F$ is invariant under a unimodular group that acts transitively on $V$, so the mass transport principle gives $\mathbb E\sum_vM(o,v)=\mathbb E\sum_uM(u,o)$. The left side is $\mathbb E[\deg_F(o);o\in F]=e_{ab}$. In the right side, $\sum_{u\in C(o)}\deg_F(u)=2(|C(o)|-1)$, because a finite tree with $n$ vertices has $n-1$ edges. So
+$$e_{ab}=\mathbb E\Bigl[2-\frac2{|C(o)|};\,o\in F\Bigr]<2\,\mathbb P(o\in F)=2(p_a+p_b),$$
+a contradiction. $\square$
+
+*Remarks.* (1) For a colouring whose law is invariant under permutations of the colours, every pair has the average $\frac d{k-1}$ exactly.
+(2) The assumption $k\le1+\frac d2$ holds for $(5,3)$, $(8,4)$, $(9,4)$, $(11,5)$, $(12,5)$, $(13,5)$, and also for the solved cases $(4,3)$, $(7,4)$, $(10,5)$. So in all these cases some two colour classes contain infinite chains of alternately coloured vertices. Consequently a method that repairs a colouring with few errors by exchanging two colours in a component of the two classes cannot be local with finite components for all pairs of colours. This is one reason why the repair rules of Section 4 do not end.
+
+## 2. Proof of Proposition 2
+
+*The meaning.* Let $\varphi$ be an FIID $k$-colouring and let $\omega^{(1)},\dots,\omega^{(m)}$ be copies of the labels that agree at each vertex with probability $p$ and are independent otherwise (for instance with one common i.i.d. field and $m$ private ones). Then $(\varphi(\omega^{(1)}),\dots,\varphi(\omega^{(m)}))$ is an FIID process with values in $[k]^m$. So the entropies of its edge law $\nu$ and its vertex law $\mu$ satisfy $\frac d2H(\nu)\ge(d-1)H(\mu)$ [Backhausz, Gerencsér and Harangi, inequality (1), for $\mathrm{Aut}(T_d)$-FIID processes with finitely many states]. The overlap $\mu(x_1=x_2)$ varies continuously from $1$ to $\sum_cp_c^2$ when $p$ goes from $1$ to $0$. This is the method of Gamarnik and Sudan; with many copies Rahman and Virág proved the sharp asymptotic bound for the density of FIID independent sets. It excludes $\varphi$ if there is an overlap that is not possible for any pair (or $m$-tuple) of colourings that satisfies the entropy inequality ("overlap gap"). Proposition 2 says that for these pairs $(d,k)$ and for $m=2,3$ every overlap in $[\frac1k,1)$ is possible, even with laws that are symmetric in the colours and in the copies. So this method with two or three copies and with this inequality cannot exclude $k$ colours. It cannot decide $\chi_{\mathrm{IID}}(T_9)=5$ or $\chi_{\mathrm{IID}}(T_{13})=6$, for example. (Inequalities for larger patterns and many copies are not covered.)
+
+*The proof.* The states $x\in[k]^m$ fall into types according to the sizes of their classes of equal coordinates. $D$ is constant on each type, and for the types $T_i,T_j$ the numbers $N_{ij}=\#\{(x,x'):x\in T_i,x'\in T_j,x_l\ne x'_l\ \forall l\}$ are integers. With $Z(s)=\sum_{ij}N_{ij}s^{D_i+D_j}$ the type probabilities of $\mu_s$ are $\mu_i=\sum_jN_{ij}s^{D_i+D_j}/Z(s)$, uniform inside a type. For the edge law, $\log\nu_s(x,x')=(D(x)+D(x'))\log s-\log Z(s)$ on its support, so
+$$H(\nu_s)=\log Z(s)-2\log s\sum_i\mu_iD_i,\qquad H(\mu_s)=\sum_i\Bigl(-\mu_i\log\mu_i+\mu_i\log|T_i|\Bigr).$$
+The program computes all $N_{ij}$ exactly and evaluates the left side of the claim with interval arithmetic for $s=e^{-u}$, $0\le u\le14$, on subintervals found by bisection. For $0<s\le e^{-14}$ it uses the following bounds. The type of equal coordinates (index $0$) has $D_0=0$, and $Z(s)\ge N_{00}=k(k-1)$ (pairs of constant tuples). For $i\ge1$ we have $\mu_i\le q_i:=\sum_jN_{ij}s_0^{D_i+D_j}/N_{00}$ with $s_0=e^{-14}$. The function $-x\log x$ is increasing on $[0,1/e]$, and $-\log(1-Q)\,(1-Q)\le Q$ for $Q=\sum_{i\ge1}\mu_i$. So $H(\mu_s)\le\log k+\sum_{i\ge1}(-q_i\log q_i+q_i\log|T_i|)+\sum_{i\ge1}q_i$. Finally $-2\log s\sum_i\mu_iD_i\ge0$. These bounds are evaluated with interval arithmetic as well. The output is `entropy_curve.out`; it reports the bound for all twelve cases.
+
+The overlap $\mu_s(x_1=x_2)$ is a continuous function of $s\in(0,1]$. For $s=1$ the law $\nu_1$ is uniform on the allowed pairs of states, and for every $x$ the number of allowed $x'$ is $(k-1)^m$; so $\mu_1$ is uniform and the overlap is $\frac1k$. For $s\to0$ the measure $\mu_s$ converges to the uniform measure on $\{x:x_1=\dots=x_m\}$. So the overlap takes all values in $[\frac1k,1)$. $\square$
+
+## 3. Proof of Proposition 3, and what it says about the first phase
+
+Let $I$ be an FIID independent set of density $x$. The process of its indicators has the edge law with the masses $x,x,1-2x$ on $(1,0),(0,1),(0,0)$. The entropy inequality says $f_d(x)\ge0$ with
+$$f_d(x)=\frac d2\bigl(-2x\log x-(1-2x)\log(1-2x)\bigr)+(d-1)\bigl(x\log x+(1-x)\log(1-x)\bigr).$$
+We have $f_d(0)=0$, $f_d'(0+)=\infty$ and $f_d''(x)=-\frac1x-\frac{2d}{1-2x}+\frac{d-1}{1-x}<0$ on $(0,\frac12)$, because $\frac{d-1}{1-x}<2(d-1)<\frac{2d}{1-2x}$. Moreover $f_d(\frac12)=(1-\frac d2)\log2<0$. So $f_d\ge0$ exactly on an interval $[0,x_d]$, and `first_class.py` verifies $f_d(\beta_d)<0$ with interval arithmetic. Hence $x<\beta_d$. For every invariant independent set of density $x$ the average degree of a vertex outside $I$ in $T_d\setminus I$ is $\frac{d(1-2x)}{1-x}$: a vertex outside $I$ has $d$ neighbours, and by the mass transport principle $\mathbb E[\#(I\text{-neighbours of }o);o\notin I]=\mathbb E[\#(\text{neighbours of }o\text{ outside }I);o\in I]=dx$. This function is decreasing in $x$, and its value at $\beta_d$ is larger than $D_d$. $\square$
+
+*Consequence for the rules of `constructor_A.md`.* There one colour class is chosen first, and the rest is coloured with $k-1$ colours by the greedy rule with forced colours. For $d=7$ the rest had average degree $4.02$ (three colours), for $d=10$ it had $6.67$ (four colours). In numerical experiments the forced greedy rule breaks down when the rest has average degree above about $4.1$ (three colours) and about $7$ (four colours). By Proposition 3 the rest has average degree at least $4.23$ for $d=8$ and at least $5.08$ for $d=9$, whatever the first phase is. With independent sets that are actually known the numbers are worse: for $d=8$ about $4.8$ (density $0.288$), for $d=11$ about $7.4$ (density $0.245$). So for $d=8,9$ no refinement of the first phase can save this approach; for $d=11$ the bound $6.83$ alone does not exclude it, but no known independent set comes close.
+
+## 4. Rules that were tried (numerical, random regular graphs with $5\cdot10^4$ to $4\cdot10^5$ vertices)
+
+"Conflicts" is the fraction of vertices without admissible colour. A rule that gives an FIID colouring has conflicts only at the rare short cycles, and its largest chain of forced colourings stays small.
+
+| rule | (8,4) | (11,5) | (5,3) |
+|---|---|---|---|
+| forced greedy, uniform times (`constructor_A`, companion paper) | 4.6 % | 3.5 % | 5.2 % |
+| one class with ideal density first, then forced greedy with priorities by list size and degree | 1.8–2.3 % | 0.7–1.5 % | – |
+| two classes at the same time (potential rule), then forced greedy with $k-2$ colours | – | 0.8–3 % | – |
+| first-fit (smallest free colour) with forced colours, also with biased preferences | 4.8–5.1 % | 3.8–4.1 % | 5.1–5.2 % |
+| forced greedy where the colour is chosen with look-ahead (belief propagation of depth 2, 3, 4 on the uncoloured part) | 4.7 / 4.0 / 3.4 % | 3.2 / 2.6 % (depth 2, 3) | 5.1 / 4.9 % (depth 2, 3) |
+| colour with the least damage to the neighbours' lists, vertices ordered by this cost | 3.5–5.4 % | 2.3–3.5 % | 5.4–5.6 % |
+| an FIID field of Potts type (negative correlation between neighbours, at the threshold $(d-1)\theta^2=1$) as first choices | 4.5–4.6 % | 3.3 % | 4.8–5.1 % |
+| 40 rounds of local improvement of a random colouring | 1.5 % of the edges still monochromatic, decreasing slowly | 0.9 % | – |
+| colourings that minimize i.i.d. random costs (messages: preferred colour and strength) | unstable: the influence of a far vertex does not decay | – | unstable |
+
+For comparison: the rule of `constructor_A.md` has essentially no conflicts for $(7,4)$ and $(10,5)$. The failure for $(8,4)$ and $(11,5)$ is not a matter of fine tuning: in all these cases a chain of forced colourings that contains a positive fraction of all vertices appears long before all vertices are coloured.
+
+## 5. The missing statement
+
+**The free colouring.** The free $q$-colouring $\sigma$ of $T_d$ is the tree-indexed Markov chain with $\sigma_o$ uniform on $[q]$ and with $\mathbb P(\sigma_w=b\mid\sigma_v=a)=\frac1{q-1}\mathbf 1\{b\ne a\}$ for neighbours $v,w$; it is invariant under $\mathrm{Aut}(T_d)$. If it is FIID, then $\chi_{\mathrm{IID}}(T_d)\le q$.
+
+**The planted erasure model.** Let $t\in[0,1)$ and let every vertex belong to a random set $R$ with probability $t$, independently of everything else. The colours in $R$ are revealed. For a directed edge $(u,v)$ and $n\ge0$ let $m^{(n)}_{v\to u}\in\Delta_q$ be the conditional law of $\sigma_v$ given the revealed colours in the branch $V(u,v)$ within distance $n$ of $v$. So $m^{(0)}$ is uniform or a point mass (if $v\in R$) and
+$$m^{(n)}_{v\to u}(a)=\frac1{Z}\,h_v(a)\prod_{w\sim v,\,w\ne u}\bigl(1-m^{(n-1)}_{w\to v}(a)\bigr),\qquad h_v(a)=\mathbf 1\{a=\sigma_v\}\text{ if }v\in R,\ h_v=1\text{ otherwise}.\tag{5.1}$$
+
+**Hypotheses.**
+
+* (N) *No reconstruction with side information.* For every $t\in[0,1)$ the messages $m^{(n)}_{v\to u}$ converge in probability as $n\to\infty$, and the limit does not change if the recursion (5.1) is started with the true colours $m^{(0)}_{w\to v}=\delta_{\sigma_w}$ at the vertices at distance $n$.
+* (C) *Contraction in mean square.* Let $y_0$ be a random unit vector (in the norm $\|y\|_m^2=\sum_ay(a)^2/m(a)$) at a vertex at distance $r$ from the root, let $y_1,\dots,y_r$ be its images under the derivatives of (5.1) along the path to the root, with all other messages at their limits in the planted model. Then $(d-1)^r\,\mathbb E\|y_r\|^2$ decays exponentially, with a rate that is bounded away from $1$ uniformly in $t\in[0,1)$.
+
+For $t=0$ all messages are uniform, each derivative multiplies $y$ by $-\frac1{q-1}$, and the factor in (C) is $\frac{d-1}{(q-1)^2}$, the Kesten–Stigum number.
+
+> **Statement (A) (open).** *If (N) and (C) hold for $(d,q)$, then the free $q$-colouring of $T_d$ is an $\mathrm{Aut}(T_d)$-FIID process.*
+
+**Why this is plausible.** The analogous statement for the Ising model is claimed in an unrefereed preprint of October 2026 (DOI 10.83295/uj5s-f2rq): the free Ising measure on $T_d$ is FIID exactly when $(d-1)\tanh^2\beta\le1$. The proof observes the spins through independent Brownian motions, shows that the innovations of this observation determine the spins, and builds the spins as a measurable function of the innovations. In the Ising model the influence of a vertex on its neighbour is at most $\tanh\beta$ in every external field, so that (N) and (C) hold automatically. For colourings, an external field can leave two possible colours at a vertex, and then the influence of one neighbour can be equal to $1$. So only averaged bounds are possible, and the two steps "no loss of energy to the boundary" and "two solutions with the same innovations are equal" would have to be proved with averaged bounds in the planted model. We did not find a way to do this. We also did not find an approach in discrete time: revealing one colour after the other, each with its conditional law, needs the conditional laws in the infinite tree, and a version with conditional laws computed in balls of radius $2,3,4$ is the look-ahead rule of Section 4, which fails.
+
+**Numerical evidence for the hypotheses** (`planted.cpp` in the scratch directory, population dynamics with $8\cdot10^4$ messages and $80$ iterations, erasures; not a proof). "Factor" is the growth factor in (C) per step, "TV" the corresponding factor for the total variation norm; a value above $1$ for TV means that a coupling argument with total variation cannot work.
+
+PLANTEDTABLE
+
+* $(8,4)$: at every $t$ the two starting points give the same limit, and the factor stays below $0.90$. The total variation factor is above $1$ for $t<0.25$.
+* $(9,4)$: for $t=0$ the recursion started from the true colours does not forget them (probability $0.86$ of the right colour after $80$ iterations, against $\frac14$). So (N) fails. This agrees with the physics literature, where the clustering transition for 4-colourings of random regular graphs is at degree $9$.
+* $(5,3)$: the factor at $t=0$ is exactly $1$. This is the critical case; the preprint on the Ising model includes its critical case, but the hypotheses (N) and (C) would have to be weakened here.
+
+## 6. What Statement (A) would give, and infinitely many degrees
+
+Zdeborová and Krząkała computed the clustering thresholds for $q$-colourings of random regular graphs with the cavity method (not rigorous). In their Table I, the smallest degree with a nontrivial solution at $m=1$ is $9,14,18,23,29,34,39$ for $q=4,\dots,10$, and $q=3$ is exactly critical at degree $5$. Below these degrees (N) should hold. Suppose that (A) is true and that (N) and (C) hold for all degrees below these thresholds. Together with the lower bound $k(1-\frac1k)^{d/2}\ge1$ (the companion paper, Theorem 1.5) this would give
+
+| $\chi_{\mathrm{IID}}(T_d)$ | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|
+| for | $6\le d\le8$ | $10\le d\le13$ | $15\le d\le17$ | $20\le d\le22$ | $26\le d\le28$ | $d=32,33$ | $d=38$ |
+
+(the cases $d=6,7,10$ are proved). For large $q$ the clustering threshold is $(1+o(1))q\log q$, and the lower bound needs $d>(2+o(1))q\log q$. So this route decides only finitely many degrees.
+
+*Infinitely many degrees.* The known bounds are $\chi_{\mathrm{IID}}(T_d)\le k$ if $k\log k\ge d-1$ (companion paper, Theorem 1.2), and $\chi_{\mathrm{IID}}(T_d)\ge(1-o(1))\frac d{\log d}$ (Rahman and Virág). The quotient of the two bounds tends to $1$, but their difference is of order $\frac{d\log\log d}{(\log d)^2}$ plus the unknown $o(1)$ term, which tends to infinity. So a statement of the form "for all large $d$ the value is one of two consecutive numbers" is out of reach of these methods; it would need the density of the largest FIID independent sets up to a relative error $O(\frac{\log d}d)$. Taking out some classes before the forced greedy rule changes the number of colours only in lower order terms.
+
+## 7. Literature
+
+Searched on 22 December 2026 (arXiv listings and Crossref, as in `constructor_A.md`): no result on FIID colourings of $T_8$, $T_9$ or $T_{11}$ to $T_{13}$ beyond the project's own papers. Read for this report: Zdeborová and Krząkała (Table I), the unrefereed preprint on the free Ising model (statement and structure of the proof), Rahman and Virág (theorem on independent sets), Gamarnik and Sudan (method of coupled copies). Theorem 1 is elementary and probably known; we did not find it stated. The proof of Proposition 2 follows the standard first moment formula for coupled copies; the statement for these small degrees was not found.
+
+## 8. Hints for the checkers
+
+1. Theorem 1: the mass transport principle for $\mathrm{Aut}(T_d)$ (unimodular) and for discrete groups; the strict inequality $\mathbb E[2-2/|C(o)|]<2\mathbb P(o\in F)$.
+2. Proposition 2: the formula for $H(\nu_s)$ (each edge law is a product of weights and the constraint), the tail bound for small $s$, the bisection in `entropy_curve.py`.
+3. Proposition 3: concavity of $f_d$, and the source of the entropy inequality (for $\mathrm{Aut}(T_d)$-FIID processes).
+4. Section 5 is a conjecture with numerical evidence. An auditor could test (N) and (C) for $(8,4)$ with an independent program and with a Gaussian channel in place of erasures.
+
+## 9. Proposed text for the sheet (only the paragraph "Still open")
+
+```latex
+\smallskip\noindent\emph{Still open:} whether $\chi_{\mathrm{IID}}(T_5)$ is $3$ or $4$, which of the two values is right for $d=8,9$ and for $d=11,12,13$, and the exact values for $d\ge14$. For $d=8$ and $d=9$ one cannot take one colour class with a local rule and colour the rest with three colours by the greedy rule with forced colours: by the entropy inequality for factors of i.i.d.\ every FIID independent set of $T_8$ has density less than $0.3201$, so the rest has average degree more than $4.23$ (for $d=9$: more than $5.08$), and that greedy rule needs about $4.1$. The overlap method with two or three coupled copies cannot exclude four colours for $d=8,9$ or five colours for $d=11,12,13$. A possible route to $\chi_{\mathrm{IID}}(T_8)=4$ would be a proof that the uniform proper $4$-colouring of $T_8$ is a factor of i.i.d.; numerical experiments indicate that it is not reconstructible from far away, also if some of the colours are revealed.
+```

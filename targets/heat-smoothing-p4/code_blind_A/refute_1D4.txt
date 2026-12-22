@@ -1,0 +1,7 @@
+(A) a = 6/25   R(f) = q2 = 8728812/2564777 = 3.4033414990854953
+(B) q1 = 341/100 = 3.41
+    A(1,w) coefficients: ['5428944/25', '85888512/5', '2669765184/5', '7878892032', '47219868864']  real roots: 0  A(1,0) > 0: True  A(0,1) > 0: True
+    B(1,w) coefficients: ['146066976/5', '1165497984', '12701354688']  discriminant < 0: True  B(1,0) > 0: True
+    C = 106535088 > 0: True
+    so E g^3 Lg - q1 E g^4 = A(u,w) + v^2 B(u,w) + C v^4 > 0 for (u,v,w) != 0: True
+q2 < q1: True   ==> (1D_4) is false: True

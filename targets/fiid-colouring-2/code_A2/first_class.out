@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+d= 5: f_d(0.38869) < 0: True   g(0.38869) > 1.820: True
+d= 7: f_d(0.33944) < 0: True   g(0.33944) > 3.402: True
+d= 8: f_d(0.32002) < 0: True   g(0.32002) > 4.234: True
+d= 9: f_d(0.30310) < 0: True   g(0.30310) > 5.085: True
+d=10: f_d(0.28821) < 0: True   g(0.28821) > 5.950: True
+d=11: f_d(0.27497) < 0: True   g(0.27497) > 6.828: True
+d=12: f_d(0.26311) < 0: True   g(0.26311) > 7.715: True
+d=13: f_d(0.25241) < 0: True   g(0.25241) > 8.610: True
+RESULT: verified

@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 """Which sets E of measure mu make lambda_min(T_E) smallest, for a fixed B_2-set Lambda?
 
 T_E = P_Lambda 1_E P_Lambda has the matrix (hat 1_E(l - l')). For fixed f the best E of measure mu is the

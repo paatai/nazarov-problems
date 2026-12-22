@@ -1,0 +1,13 @@
+(2.1): min theta_n sqrt(n^2+n+2/5)/j1 = 1.000000004  (>= 1)
+       min of theta_n (n+1/2)/j1 = 0.993125 (Szego: < 1)   n theta_n -> j1: 0.999833
+Cor 2 (b): min over even n of M_n - 1 - n/sin = 0.5505 ; stated lower bound at the same n: 0.5408
+           stated bounds below the true values: True True
+Harnack (components on the sphere) against Theorem 1, n = 2..8: [(2, 2, 2.45), (3, 3, 4.16), (4, 8, 7.87), (5, 13, 10.46), (6, 22, 16.61), (7, 31, 20.05), (8, 44, 28.67)]  Theorem 1 smaller for all n >= 4: True
+Lemma 3.1: max |{|T'/T| > lam}| lam/(8 d) = 0.500 (<= 1)
+Lemma 3.2: violations of log|T(s+zeta)/T(s)| <= Lambda(K1,K2,kappa,R): 0  largest quotient 0.270
+Theorem 4 (b), T = R^2/(2 pi Z)^2:  length/(lambda |T|/2), N, bound
+   lambda^2 = 25: 0.7302  10  64.1   shortest component / (2 pi j1/lambda) = 1.0268
+   lambda^2 = 65: 0.8359  18  135.6   shortest component / (2 pi j1/lambda) = 1.0135
+   lambda^2 = 325: 0.7127  124  537.8   shortest component / (2 pi j1/lambda) = 1.0038
+hexagonal pattern: length/(2 pi j1) = 1.00036 ; number per n^2 on the sphere = 0.2757 ; square grid 1/pi = 0.3183
+quotient in Theorem 4 (a): [0.6012, 0.6667, 0.7184, 0.9894]

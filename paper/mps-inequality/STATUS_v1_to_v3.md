@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Status — paper/mps-inequality
 
 **FINAL (version 3; 2026-12-09 09:14 PT). Version 3, revision 2 passed both paper audits: audit 1 (`AUDIT_paper_1_v3.md`) PASS WITH FIXES → revision 1 PASS → revision 2 PASS; audit 2 (`AUDIT_paper_2_v3.md`) PASS WITH FIXES → revision 1 FAIL (one point) → revision 2 PASS. `main.tex` md5 2295cd4fda7e8f4e21ef5a9d6232027d, `main.pdf` md5 ffcef49c0013d6266697cf208cc2abb1, 25 pp. Version 3, revision 1 — awaiting confirmation by both paper auditors (2026-12-09 09:05 PT, coordinator: merged both audits' required fixes and the code patch; `main.tex` md5 660a188a35c4644ea7ba749ef1f70f49, `main.pdf` md5 90f3fd73ded31c02b77b1a2d9be3afbd, 25 pp.; see REVISIONS.md). History: Version 3: draft (awaiting two paper audits)** (2026-12-09). `main.tex` md5 `bd1c0749388303e61019a762d4ab8ed1` (1004 lines);

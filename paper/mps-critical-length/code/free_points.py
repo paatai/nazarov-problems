@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Evidence for the remark on critical chains (Section 8).  Floating point; not used in any proof.
+"""Evidence for Remark 9.3.  Floating point; not used in any proof.
 
 S = {1/2, 3/2, ..., L - 1/2} lies between two runs of integers; the free integers are 0, 1, ..., L.  Psi_lambda (lambda in S) is the
 unique function sum_{0<=n<=L} x_n e(-n t) with int_I Psi_lambda(t) e(mu t) dt = delta_{lambda mu} for mu in S and Psi_lambda(+-1/2) = 0.

@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-**Superseded for $0<s\le1$ (22 December 2026, 01:38 PT):** direct proofs of all implications between (i), (ii), (iii) are in `constructor_A.md`. The obstruction below was found for methods that treat each vertex separately; it is avoided there by symmetrization and null forms. For $s>1$ see `constructor_A2.md`: for good pairs, direct proofs of (iii)⇒$R^s$ and of $R^s$⇒all odd kernels of homogeneous type (with radial factors of bounded variation); general radial factors remain open, for the reason described below.
+**Superseded for $0<s\le1$ (22 December 2026, 01:38 PT):** direct proofs of all implications between (i), (ii), (iii) are in `constructor_A.md`. The obstruction below was found for methods that treat each vertex separately; it is avoided there by symmetrization and null forms. For $s>1$ see `constructor_A3.md` and `constructor_A4.md` (06:15 PT; they rest on Theorem A′ of `constructor_A2.md`): direct proofs of (iii)⇒(i) and (ii)⇒(i) for all pairs with $\min(s,d-s)\le13$ or $d\le51$. Open: $s>13$, $d-s>13$, $d\ge52$.
 
 # N058: direct proof of (iii) ⇒ (ii) or (ii) ⇒ (i) in Theorem 1.3 of Jaye–Nazarov–Tolsa. OBSTRUCTION note (22 December 2026, 00:21 PT)
 

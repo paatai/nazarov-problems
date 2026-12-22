@@ -69,8 +69,32 @@ By hand: for the kernels of `riesz-square-function` the formula of Theorem 1 wit
 
 1. *What to attack first:* Step 1 (the removal of the terms with exponent $<1-\kappa$); the sum over $j<k$ in Step 2, where $s>1$ is used, and the $L^1_{loc}$ convergence (no measures on $u=0$, $v=0$, $u=v$ appear); the two substitutions in Step 3; the extension of (A3) to the Schwartz function $f^\natural$ in Step 4; the use of [N], Theorem 3(ii), for a kernel $D$ that is not a sum of monomials (its proof uses only (A1), (A2), (A3)).
 2. *Limits.* By [N2] (= `riesz-null-forms-integer/constructor_A2.md`), Theorem 6, no pair with $s\ge62$, $d-s\ge36$ or $s\ge32$, $d-s\ge60$ is positive. So Corollary 2 cannot be extended to all pairs. The numerical remarks of [N] (orders above $13$ to $15$ seem to fail in high dimensions) suggest, by duality, that $13$ is close to the true width of the strip.
-3. *For the square function* a weaker property would be enough in [A3] (Section 7 there). We did not find a way to use this for the remaining pairs.
+3. *For the square function a weaker property is enough, but it does not seem to reach further.* [sketch, not used] For (iii)⇒(i) it suffices to have a kernel $N$ with (A2), with vertex sum $c\,p_s$ for some real $c$ of any sign (or $0$), with $b_l$ as in (A3) for $l\ne1$, and with $b_1(\tau)\ge0$ only for $|\tau|\ge T$. Indeed, let $\mathcal Q_c$ be the sum of $\Lambda^2\nu(\mathbb R^d)$, $\int|R^s_\delta\nu|^2d\nu$ and the integrals of the squares of all averages with cancellation, with polynomial weights in $l$. Propositions 3 and 4 of [A3] hold with $\mathcal Q_c$ in place of $\mathcal Q_\delta$ for every pair $1<s<d$, without positivity. So $F(\tau)=\int|Z_\tau|^2d\nu$ ([A3], Section 5) has $|F''|\le C\mathcal Q_c$ on $[-T,T]$. The square function controls $\int_{-T}^T|m|^2F\,d\tau$ with an analytic function $m\not\equiv0$; since $F\ge0$, comparison with the values near, but not at, the finitely many zeros of $m$ gives $F\le C(\varepsilon)(\int S_\nu^2d\nu+\Lambda^2\nu(\mathbb R^d))+C\varepsilon^2\mathcal Q_c$ on $[-T,T]$. The kernel $N$ (mixed with $B^R$ as in Lemma 1 of [A3]) gives $\mathcal Q_c\le C\sup_{[-T,T]}F+C\Lambda^2\nu(\mathbb R^d)$, and one absorbs.
+ [numerical; `code_A4/lp_weaker.py`] For $s=15$ and all dimensions at once, linear programming in the class of [N] (vertex sum $c\,p_s$, $c$ free; powers of $D/(PQR)$ up to $K=3$) finds no such kernel, and not even one with $b_l\ge0$ for even $l$ and $b_l>0$ only for odd $l\ge3$, which is the least one needs for odd kernels; for $s=13$ it finds both. So also for N058 the three-point method seems to end near $\min(s,d-s)=13$ in high dimensions.
 
 ## 6. Times (PT, 22 December 2026)
 
-05:28–05:33 the duality, found while looking for pairs beyond [N]; 05:36–05:44 numerical check, coverage; 05:44–05:49 this text and a second reading of the proof.
+05:28–05:33 the duality, found while looking for pairs beyond [N]; 05:36–05:44 numerical check, coverage; 05:44–05:49 this text and a second reading of the proof; 05:48–06:13 linear programming for Remark 3; 06:11–06:15 Remark 3, Section 7.
+
+## 7. Proposed sheet text for N058, all $s$ (LaTeX; replaces Section 9 of [A3])
+
+```latex
+\textbf{Answer for most pairs $(s,d)$.} Let $0<s\le13$ and $d>s$, or $d-13\le s<d$, or $d\le51$ and $0<s<d$.
+\begin{theorem*}
+There are $M$ and $C$ such that for every finite measure $\nu$ with $\nu(B(x,r))\le\Lambda r^s$, every $\delta>0$ and every odd kernel $K$ with
+$|\partial^\alpha K(u)|\le|u|^{-s-|\alpha|}$ for $|\alpha|\le M$
+\[\int|T_{K,\delta}\nu|^2d\nu\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr),\qquad
+\int|T_{K,\delta}\nu|^2d\nu\le C\Bigl(\int|R^s_\delta\nu|^2d\nu+\Lambda^2\nu(\R^d)\Bigr).\]
+\end{theorem*}
+So for these pairs (iii) implies (i), and (ii) implies (i), already if only the Riesz transform is bounded. For $s\ge1$ the proofs use neither the energies (iv)
+nor planes nor compactness; for $s<1$ the density of the Wolff energy appears as an intermediate quantity.
+The statements are known \cite{JNT18}; the proofs are new.
+Open, as direct implications: $s>13$, $d-s>13$, $d\ge52$.
+
+\emph{Idea for $s>1$.} (1) The shapes of triangles form the hyperbolic plane. A form at one scale is, up to forms with vanishing sum over the three vertices, quadratic in averages
+of $\nu$ with cancellation if and only if it vanishes on the ``fractional $s$-planes'' $\int F\,\mathrm{Area}^{s-3}\,d|x-y|^2d|x-z|^2d|y-z|^2$ and on their derivative in $s$;
+this follows from explicit identities in $U(\mathfrak{sl}_2)$. (2) For two scales of an odd kernel one uses antisymmetry in the finer scale and Taylor's formula, and moves both averages
+to a common scale; the forms at one scale that remain vanish on fractional $s$-planes. (3) The averages with cancellation are controlled by the Riesz transform,
+because $\int|R^s\nu|^2d\nu$ is a sum of non-negative square functions (N041); this is known for $s\le13$ and for $d\le50$, and it is invariant under $s\leftrightarrow d-s$
+by the Fourier transform.
+```

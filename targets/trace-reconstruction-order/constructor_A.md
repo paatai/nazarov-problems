@@ -12,12 +12,16 @@ For unrestricted estimators nothing new is proved: the order of log T(n) for fix
 - **Theorem 1.** For fixed q and every k up to log n /(50 log log n) there are two different words of length n whose trace
   laws give values within exp(-n^{1/(7k)}) for every bounded function of at most k coordinates of the (padded) trace. The
   k coordinates may be anywhere in the trace; they need not be consecutive.
+- **Theorem 1'.** The same words satisfy |E f(Y(x)) - E f(Y(y))| <= exp(-n^{1/(8k)}) for every [-1,1]-valued f of degree at
+  most k, i.e. every bounded sum of functions of at most k coordinates each. This covers bounded polynomial test statistics
+  of degree k in the letters of one trace, the kind used by Burudgunte–Valiant–Wang and by UB1 (UB1's final test is a
+  bounded polynomial of degree (log n)^{3+o(1)}). So the least degree of a bounded test statistic that separates all pairs
+  with quasipolynomial gap lies between about log n/log log n and (log n)^{3+o(1)}.
 - **Corollary 2.** Statistical-query algorithms with queries of size k must use tolerance below exp(-n^{1/(7k)}); in
   particular size-2 queries need tolerance at most exp(-n^{1/14}). This settles, in a strong form, the "concrete first
   goal" stated as open by Chen, De, Lee and Servedio (RANDOM 2024, Section 1.3: show that size-2 queries need tolerance
   n^{-omega(1)}). Also: an algorithm of this kind with tolerance exp(-(log n)^A) needs queries of size at least about
-  log n /(7A log log n). The algorithms of Burudgunte–Valiant–Wang and of UB1 use queries of size polylog(n), with
-  exponent 3 + o(1) in UB1.
+  log n /(7A log log n). Burudgunte–Valiant–Wang state that their algorithm queries polylog(n) letters of the trace.
 - **Proposition 3** (an algebraic obstruction). Two different finite 0/1 sequences cannot have pair products with equal
   zeroth and first moments for every shift. In the hierarchical lower-bound constructions of QLB type this is the reason
   why the odd likelihood terms with two active children survive, so that the forced tree is binary and the exponent of
@@ -58,11 +62,22 @@ More precisely, with b = ceil(log_2(k+1)) and constants c_q > 0, C > 0 (c_q depe
 side is at most exp(-c_q k^{-1/3} n^{1/(3(2^b-1))} (log n)^{-2/3} + C k log(2k+2) + 2 log n + 1) for all n >= 64 for which
 the parameters of Section 4.7 are admissible (this holds for n >= n_0(q) if k <= log n /(50 log log n)). For k = 1 this is exp(-c_q n^{1/3} (log n)^{-2/3} + O(log n)).
 
+### Theorem 1' (bounded statistics of low degree) [proved]
+Say that f : {0,1,⊥}^n -> R has *degree at most k* if f is a sum of functions each of which depends on at most k coordinates
+(for instance, a polynomial of degree at most k in the letters of the zero-padded trace, as the test statistics of
+Burudgunte–Valiant–Wang and of UB1, which have degree polylog(n)). For n >= n_0(q), 1 <= k <= log n /(50 log log n) and the
+words x, y of Theorem 1:
+
+    |E f(Y(x)) - E f(Y(y))| <= exp(-n^{1/(8k)})   for every f : {0,1,⊥}^n -> [-1,1] of degree at most k.
+
 ### Corollary 2 [proved]
 Let n >= n_0(q) and 1 <= k <= log n /(50 log log n). Every size-k SQ algorithm for worst-case trace reconstruction on
 {0,1}^n uses some tolerance tau < exp(-n^{1/(7k)}). In particular:
 (a) size-2 SQ algorithms need tau < exp(-n^{1/14});
-(b) a size-k SQ algorithm with tolerance exp(-(log n)^A), A >= 1, has k > min(log n /(7A log log n), log n /(50 log log n)).
+(b) a size-k SQ algorithm with tolerance exp(-(log n)^A), A >= 1, has k > min(log n /(7A log log n), log n /(50 log log n));
+(c) if f is a [-1,1]-valued function of degree at most k of the padded trace with |E f(Y(x)) - E f(Y(y))| >= exp(-(log n)^A)
+    for the words of Theorem 1, then k >= min(log n /(8A log log n), log n /(50 log log n)). In particular, a family of bounded
+    test statistics of degree at most k that separates every pair of words of length n with gap exp(-(log n)^A) needs such k.
 
 ### Remark 2' [conditional on QLB]
 The literal goal of Chen–De–Lee–Servedio (size-2 queries need tolerance n^{-omega(1)}) also follows from the lower bound
@@ -78,6 +93,7 @@ Let f, g : Z -> {0,1} be finitely supported with f != g. Then there is D in Z wi
 | Claim | Tag | Where |
 |---|---|---|
 | Theorem 1 | [proved] | Sections 4.1–4.7 |
+| Theorem 1' | [proved] | Section 4.8 |
 | Corollary 2 | [proved] | Section 4.8 |
 | Remark 2' | [conditional on QLB] | Section 4.8 |
 | Proposition 3 | [proved] | Section 5.1 |
@@ -407,12 +423,25 @@ precise form in Theorem 1. To get exp(-n^{1/(7k)}), put N = n^{1/(42k)} >= (log 
 n^{1/(3(2^b-1))} >= n^{1/(6k)} = N^7, and c_q k^{-1/3} N^7 (log n)^{-2/3} >= N^6 * c_q N/log n >= 2N^6 for large n, while
 N^6 >= (log n)^7 >= C k log(2k+2) + 2 log n + 2. So the exponent is at most -N^6 = -n^{1/(7k)}. []
 
-### 4.8 Proof of Corollary 2 and of Remark 2'
+### 4.8 Proof of Theorem 1', Corollary 2 and Remark 2'
+
+*Theorem 1'.* Every f : {0,1,⊥}^n -> R has the unique expansion
+f(Y) = Sum_{U, w} c_{U,w} Prod_{s in U} 1[Y_s = w_s] over subsets U of {1, ..., n} and w in {1,⊥}^U, with
+c_{U,w} = Sum_{S subset of U} (-1)^{|U|-|S|} f(Y^{S, w|S}), where Y^{S,v} has the values v on S and 0 elsewhere. (Evaluate the
+expansion at Y^{U,w}: the product equals 1 exactly for the pairs (S, w|S), S subset of U; Moebius inversion over subsets gives
+c; every point of {0,1,⊥}^n is some Y^{U,w}.) So |c_{U,w}| <= 2^{|U|} sup|f|. If f is a sum of functions g_1, g_2, ... each
+depending on at most k coordinates, then each g_i expands with sets U inside its own coordinate set, so by uniqueness
+c_{U,w} = 0 for |U| > k. The number of pairs (U, w) with |U| <= k is Sum_{i <= k} C(n,i) 2^i <= 2(2n)^k, so
+Sum |c_{U,w}| <= 2^k * 2(2n)^k <= (8n)^k for |f| <= 1. Each product Prod_{s in U} 1[Y_s = w_s] is a {0,1}-valued function of at
+most k coordinates, and the term U = {} cancels in the difference. By Theorem 1,
+|E f(Y(x)) - E f(Y(y))| <= (8n)^k exp(-n^{1/(7k)}). With N = n^{1/(56k)} >= (log n)^{50/56}: n^{1/(7k)} - n^{1/(8k)} =
+N^7 (N - 1) >= (log n)^6 >= k log(8n) for large n. So the difference is at most exp(-n^{1/(8k)}). []
 
 *Corollary 2.* Let x, y be as in Theorem 1 and tau >= exp(-n^{1/(7k)}). The oracle that answers every query f with
 E f(Y(y)) is admissible for x and for y. So the algorithm behaves identically on x and y and cannot output each of them with
 probability >= 2/3. Hence tau < exp(-n^{1/(7k)}). (a) is k = 2 (admissible for n >= n_0(q)). (b): if
-k <= log n/(50 log log n) and tau = exp(-(log n)^A), then (log n)^A > n^{1/(7k)}, i.e. k > log n/(7A log log n). []
+k <= log n/(50 log log n) and tau = exp(-(log n)^A), then (log n)^A > n^{1/(7k)}, i.e. k > log n/(7A log log n).
+(c): if k <= log n/(50 log log n), Theorem 1' gives exp(-(log n)^A) <= exp(-n^{1/(8k)}), i.e. k >= log n/(8A log log n). []
 
 *Remark 2'.* (Here r denotes the size of the queries.) A size-r query g(Y_{t_1}, ..., Y_{t_r}) is the combination
 Sum_w g(w) 1[(Y_{t_1}, ..., Y_{t_r}) = w] of 3^r indicators. With N_T = ceil(9^r tau^{-2}(r log(3n) + 3)) traces,
@@ -485,22 +514,26 @@ removing the margins) changes nothing: the masks still cost 8^b = (log n)^3. An 
 copies per stage (bispectrum only, 3 copies), R_h/t_h = O(1), and a smaller growth of B; with growth lambda and m copies the
 exponent would be log_2 max(lambda, m). This is a re-engineering of the whole manuscript and was not attempted.
 
-Theorem 1 gives a lower bound in the opposite direction for this kind of algorithm: statistics of the trace that test at most
-log n /(50 log log n) letters cannot have precision better than exp(-(log n)^7) (and better than exp(-n^{1/(7k)}) for size k).
-UB1 uses statistics that test O(8^b) = (log n)^{3+o(1)} letters.
+Theorems 1 and 1' give a bound in the opposite direction for this kind of algorithm. The final test of UB1 is
+T(U) = n^{-A}(1+varsigma)^{-2K} Sum_{s_1 < ... < s_k} lambda_0^{s_1} Prod_e lambda_e^{s_{e+1}-s_e-1} Prod_e chi_e(U_{s_e}), a
+function of the trace U with |T| <= 1 that is a sum of functions of k coordinates, k = O(8^b) = (log n)^{3+o(1)} (text of UB1,
+end of the proof). By Theorem 1', a bounded test of degree k <= log n /(50 log log n) can only reach a gap
+exp(-n^{1/(8k)}) <= exp(-(log n)^6) on our pair; so a test of this kind with a quasipolynomial gap exp(-(log n)^A) needs
+degree k >= c log n /(A log log n). The degree (log n)^{3+o(1)} of UB1 and this lower bound are far apart.
 
 ## 6. Bearing on the question of the sheet, and what stays open
 
 The question asks for the growth of T(n) for all estimators, at fixed q. This report does not change the known range
 c (log n)(log log n) <= log T(n) <= C (log n)^3 (log log n)^6.
 
-Theorem 1 concerns the estimators that see the traces only through averages of bounded functions of at most k coordinates of
-the trace (size-k statistical queries; the coordinates may be far apart). Several known algorithms are of this kind: the
-mean-based ones (k = 1), and those of Burudgunte–Valiant–Wang and UB1 (k = polylog n). For them:
+Theorems 1 and 1' concern the estimators that see the traces only through averages of bounded functions of at most k
+coordinates of the trace (size-k statistical queries; the coordinates may be far apart), or of bounded functions of degree
+at most k. Several known algorithms are of this kind: the mean-based ones (k = 1), and those of Burudgunte–Valiant–Wang and
+UB1 (degree polylog n; (log n)^{3+o(1)} in UB1). For them:
 - with k fixed, the precision needed is exp(-n^{c/k}), so such estimators need exponentially many traces (in the usual
   translation tolerance tau <-> about tau^{-2} traces);
-- a quasipolynomial estimator of this kind (tolerance exp(-(log n)^A)) must test at least about log n /(7A log log n) letters
-  per statistic; UB1 tests (log n)^{3+o(1)}.
+- a quasipolynomial estimator of this kind (precision exp(-(log n)^A)) must use statistics of size or degree at least about
+  log n /(8A log log n); UB1 uses degree (log n)^{3+o(1)}.
 The hard pairs are the hierarchical words of QLB type on b = ceil(log_2(k+1)) scales, without hiding gadgets: the deletion
 channel itself hides the shifts. So the obstacle that QLB turns into n^{c log log n} for all estimators is exponentially
 strong for statistics of bounded size.
@@ -510,8 +543,10 @@ forced trees, hence log T(n) of order (log n)(log log n) only (Section 5.2). For
 exponent 3 of UB1 is built in three times; lowering it needs a new mechanism in several places at once.
 
 Open: (1) the order of log T(n) (unchanged); (2) the right tolerance for size-k statistical queries: is it exp(-n^{Theta(1/k)})?
-No size-2 algorithm better than the mean-based exp(-n^{1/3}) seems to be known; (3) the least size k(n) for which a
-quasipolynomial size-k statistical-query algorithm exists: Theorem 1 and UB1 give log n/log log n << k(n) <= (log n)^{3+o(1)}.
+No size-2 algorithm better than the mean-based exp(-n^{1/3}) seems to be known; (3) the least degree d(n) of a bounded test
+statistic of one trace that separates every pair of words with a quasipolynomial gap: Theorem 1' and UB1 give
+c log n/log log n <= d(n) <= (log n)^{3+o(1)}; the analogous least size of queries for statistical-query algorithms is at
+least c log n/log log n.
 
 ## 7. Literature
 
@@ -537,8 +572,9 @@ junta non-local 2025 2026" (only the local SQ paper and the 2026 preprints; noth
 of the 2026 manuscripts.
 
 Verdicts:
-- Theorem 1 for k >= 2 and Corollary 2: NEW AS FAR AS WE CAN TELL. They settle the goal of Chen–De–Lee–Servedio in a strong
-  form (exp(-n^{1/14}) instead of n^{-omega(1)} for size 2).
+- Theorem 1 for k >= 2, Theorem 1' and Corollary 2: NEW AS FAR AS WE CAN TELL. They settle the goal of Chen–De–Lee–Servedio
+  in a strong form (exp(-n^{1/14}) instead of n^{-omega(1)} for size 2), and they extend to bounded low-degree statistics
+  without any locality or size condition.
 - Theorem 1 for k = 1: KNOWN (Nazarov–Peres; De–O'Donnell–Servedio); the proof here is different (vanishing moments instead
   of polynomials small on an arc).
 - Remark 2': an immediate consequence of QLB; not stated there; we found it nowhere else.
@@ -578,9 +614,13 @@ tolerance $n^{-\omega(1)}$ \cite[Section~1.3]{CDLS}.
 \begin{theorem*}
 For every $q\in(0,1)$ there is $n_0(q)$ such that for all $n\ge n_0(q)$ and $1\le k\le \log n/(50\log\log n)$ there are words
 $x\ne y$ in $\{0,1\}^n$ with $|\E f(Y(x))-\E f(Y(y))|\le\exp(-n^{1/(7k)})$ for every function $f$ of size at most $k$ of the
-padded trace $Y$, with values in $[-1,1]$. Consequently, statistical-query algorithms with queries of size $k$ need tolerance
-below $\exp(-n^{1/(7k)})$; for $k=2$ below $\exp(-n^{1/14})$; and a statistical-query algorithm with tolerance
-$\exp(-(\log n)^A)$ must use queries of size at least $\min(\log n/(7A\log\log n),\log n/(50\log\log n))$.
+padded trace $Y$, with values in $[-1,1]$, and $|\E f(Y(x))-\E f(Y(y))|\le\exp(-n^{1/(8k)})$ for every $[-1,1]$-valued
+sum $f$ of functions of at most $k$ coordinates each (for instance a bounded polynomial of degree at most $k$ in the letters
+of the trace). Consequently, statistical-query algorithms with queries of size $k$ need tolerance below $\exp(-n^{1/(7k)})$;
+for $k=2$ below $\exp(-n^{1/14})$; a statistical-query algorithm with tolerance $\exp(-(\log n)^A)$ must use queries of size
+at least $\min(\log n/(7A\log\log n),\log n/(50\log\log n))$; and a bounded test statistic of one trace that separates all
+pairs with gap $\exp(-(\log n)^A)$ must have degree at least $\min(\log n/(8A\log\log n),\log n/(50\log\log n))$.
+The final test of \cite{UB1} has degree $(\log n)^{3+o(1)}$.
 \end{theorem*}
 
 \noindent\emph{Idea of the proof.} A function of $k$ coordinates of the trace is an average, over the positions in $x$ of $k$

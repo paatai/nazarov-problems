@@ -10,7 +10,7 @@ import sys
 j1=jn_zeros(0,1)[0]
 def theta_n(n):
     c=np.zeros(n+1); c[n]=1
-    return float(np.arccos(np.max(L.legroots(c))))
+    return float(np.arccos(np.max(np.real(L.legroots(c)))))
 print('n  theta_n  n*theta_n  n/sin(theta_n)  odd: 1+(n-1)/sin  lower bound j1/sqrt((n+.5)^2+.149)<=theta_n  M_n')
 ok=True
 for n in range(1,41):

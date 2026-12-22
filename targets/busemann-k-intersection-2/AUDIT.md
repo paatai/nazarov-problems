@@ -36,4 +36,21 @@ Theorem A for k ≥ 2, the moment bound as a statement on I_kK, Theorem B for k 
 
 **Numerics (evidence only).** Three independent sets of programs (`code_A2/`, `code_audit_A/`, `code_audit_A2/`, `code_blind_A/`, `code_blind_A2/`): no violation of any claim, nor of the conjecture.
 
-## Part 3 (`constructor_A3.md`): in audit, not recorded here.
+## Part 3: Theorem E and Proposition G VERIFIED (recorded 06:12 PT); Theorem H audited once
+
+| File | md5 | |
+|---|---|---|
+| `constructor_A3.md` (part 3; version of 05:46 PT) | 870a209839660632e9e9d3ac586eab38 | with errata: 54853561568a936be551e53e5c650da1 |
+| `audit_hostile_A3.md` (06:00 PT) | dc0578bd26c45043ddff39c380eb066b | VALID WITH FIXES |
+| `blind_reconstruction_A3.md` (level 1; 06:02 PT) | 8c3f7b1fc1bd45f4152a1f4bbe6745a5 | C1 (Theorem E) and C2 (Proposition G) PROVED, no correction |
+
+- *Theorem E.* For n ≥ 2 and even m ≥ 4 there are ε, c > 0 with V_k(K) ≤ exp(−c·d(K)²)·V_k(B_K) for all origin-symmetric star bodies K and all real k with |k−n/m| ≤ ε, without a condition on the sign of the transform. The constructor's text has V_k(K) ≤ V_k(B_K) with the equality cases; the
+  remainder was added by the audit and by the blind reader independently.
+  For odd m ≥ 3 the same for all K with nonnegative transform: proof by the blind reader (Section 6), checked by the recorder; for m > n, where the condition always holds, also in the audit.
+  Two proofs of the stability at k = n/m: with Christ's theorem on almost equality in Riesz's inequality (constructor); elementary for star-shaped sets, with compactness and Burchard's theorem (blind).
+- *Proposition G.* |I_k(I_kK)|/|I_kK|^{(n−k)/k} ≥ |I_kK|/|K|^{(n−k)/k}, with equality only if I_k(I_kK) is a dilate of K; the same for the iteration on functions.
+- *Theorem H* (the ellipsoids attract every K with small d(K) under K → I_kK, if all iterates exist): **audited once** (VALID with fix 1), not part of the blind reconstruction. Not on the sheet and not in the index.
+- The remark in Section 2 (Radon transform form of the conjecture) was checked by the auditor only; not on the sheet.
+
+**Fixes** (applied: `Errata after the audit` in `constructor_A3.md`): a false pointwise bound in the proof of Theorem H (the norm bound that is used is true), a sign in the same proof, two credits (Christ, arXiv:1506.00153, Theorem 2.6, for the scheme of E; class reduction of Schneider and Lutwak for G), the name of one inequality in Lemma 6.
+**New as far as two readers can tell:** Theorem E for n ≥ 3 (for n = 2 it is Lieb's inequality on the circle), Proposition G for k ≥ 2 as a statement on I_kK. **Open:** ε is not explicit; no pair of integers (n,k) with k ∤ n is reached; the first open case is still (5,2).

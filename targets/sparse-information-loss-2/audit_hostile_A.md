@@ -20,7 +20,12 @@ Own programs: `code_audit_A/`. Notation as in the audited file: N = N_p(w), σ =
 | Theorem 5: ‖A_𝒮‖ ≤ CN²log(e+N) for one Riesz transform | VALID; the logarithm can be removed (A3 below): ‖A_𝒮‖ ≤ CN², which is sharp | new |
 | Remark on the proof of [Nie, Theorem A] | CORRECT as a statement on the printed proof; use the formulation in Section 4 | – |
 
-I found no gap. No correction is needed for the validity of a proof. Three corrections concern credit and wording (Section 5: F1–F3). Three additions are mine (Section 6: A1–A3); they need a second check before they go to the sheet. The most important one is A3: for one Riesz transform the power 2 holds without a logarithm, for all p.
+I found no gap. No correction is needed for the validity of a proof. Three corrections concern credit and wording (Section 5: F1–F3).
+
+Five additions are mine (Section 6: A1–A5, with proofs). They need a second check before they go to the sheet. They close most of the open points of the file:
+- A3: for one Riesz transform ‖A_𝒮‖_{L^p(w)} ≤ CN², without logarithm, for all p (sharp).
+- A5 with A4: for real-analytic families with (J) and a common zero pair ±u of all Ω_j the exact exponents are N² and [w]^{μ_p}, μ_p = 1/(p+1) for p ≥ 2, 1/(2p−1) for p ≤ 2. So for p = 2 there are three values of the lost power of [w]: 1/4, 1/3, 1/2.
+- A2: Theorem 4(b), (c) hold without logarithms. A1: the bounds pass to Banach function spaces; for one Riesz transform the quantitative statement of [Nie, Theorem A] is true.
 
 ## 1. Line by line
 
@@ -125,7 +130,7 @@ A small point: the parenthesis after Theorem 5 ("If (ND) holds and N_p(w) < ∞,
 With Proposition 3.4 as it is stated, the printed argument gives sup_𝒮‖A_𝒮‖ ≤ C‖T‖⁴ in general, and ‖T‖² if Ω has no zeros.
 
 *What is not affected.* All equivalences in Theorem A, and the second quantitative statement there (with condition (vii)).
-*Does the quantitative statement remain true?* For one Riesz transform: yes, by another argument, for X = L^p(w) by A3 (Theorem 5 of the file gives it up to a logarithm), and for all X by A3 and A1. For other homogeneous kernels with zeros of Ω I know only the power 3 (A1), and no counterexample. So one must not write that the theorem is false; one may write that
+*Does the quantitative statement remain true?* For one Riesz transform: yes, by another argument, for X = L^p(w) by A3 (Theorem 5 of the file gives it up to a logarithm), and for all X by A3 and A1. For real-analytic kernels with the property (R) of A5 it is true as well. For other homogeneous kernels with zeros of Ω I know only the power 3 (A1), and no counterexample. So one must not write that the theorem is false; one may write that
 the proof of its quantitative part is incomplete for operators whose Ω has zeros.
 The journal version (J. Funct. Anal. 290 (2026), 111209) was not available to me; the statement should refer to the arXiv version.
 
@@ -145,7 +150,7 @@ Minor: in Section 10 the sentence "It improves it in case (a)" is right (N^{3/2}
 
 **A1 (Banach function spaces).** *Let X be an order-continuous Banach function space on ℝⁿ with the Fatou property, let 𝒯 satisfy (ND), and N_X = max_j‖T_j‖_{X→X} < ∞. Then for all sparse families ‖A_𝒮‖_{X→X} ≤ Cψ(N_X), where C depends only on n, 𝒯, Λ and*
 - *ψ(t) = t³ in general; ψ(t) = t² if (E) holds; ψ(t) = t^{3/2} if (E) and (J) hold, in particular for H (n = 1) and for all Riesz transforms together;*
-- *ψ(t) = t² also for one Riesz transform, n ≥ 2 (with A3; with Theorem 5 of the file t²log(e+t)).*
+- *ψ(t) = t² also for one Riesz transform, n ≥ 2 (with A3; with Theorem 5 of the file t²log(e+t)), and for the families of A5.*
 
 *Proof.* As in [Nie], with Theorem 1 and Theorem 5 (or A3) for p = 2 at the end. By Grothendieck's theorem each T_j extends to X[ℓ²] with norm ≤ K_GN_X. So for finitely many T_n ∈ {T_1,…,T_M} and f_n ∈ X, ‖(Σ|T_nf_n|²)^{1/2}‖_X ≤ MK_GN_X‖(Σ|f_n|²)^{1/2}‖_X. This is condition (i) of [Nie, Theorem 3.26] (Kalton–Lorist–Weis, Theorem 2.3.1)
 for Γ = {T_1,…,T_M}. The proof of [Nie, Proposition 3.4], with T_{j_+} and T_{j_−} in the two steps, gives X ∈ A, so A_𝒮f ∈ X for finite 𝒮 and f ∈ X. Let f ≥ 0. By the theorem there is a weight v with max_j‖T_j‖_{L²(v²)} ≤ CN_X, ‖f‖_{L²(v²)} ≤ C‖f‖_X, ‖A_𝒮f‖_X ≤ C‖A_𝒮f‖_{L²(v²)}. Then v² ∈ A_2 (Stein), and by the results for p = 2
@@ -154,13 +159,12 @@ So for families with (E) and (J) the bound of [Nie, Theorem A] improves from the
 
 **A2 (Theorem 4(b), (c) without logarithms).** *In (4.1) one can take B² = C/δ. Hence there are w_i ∈ A_2 with N_2(w_i) → ∞ and [w_i]_{A_2} ≥ cN_2(w_i)⁴, and single cubes with ‖A_{{R_i}}‖_{L²(w_i)} ≥ cN_2(w_i)².*
 
-*Proof.* v = min(1,δ+d)ⁿ, d the distance to a half-line, δ = 2^{−I}. By duality it is enough to treat all T of our type on L²(v). Let D_0 = {d ≤ δ}, D_i = {2^{i−1}δ < d ≤ 2^iδ}, i ≥ 1, ρ_i = 2^iδ; v ≈ min(1,ρ_i)ⁿ on D_i. Let t_{ki} be the norm of 1_{D_k}T1_{D_i} on L²(v). If |i−k| ≤ 3, or if ρ_i, ρ_k ≥ 1, the weight is comparable to one
-constant on D_i∪D_k. Let ρ_i < ρ_k/8. For x ∈ D_k, y ∈ D_i we have |x−y| ≥ cρ_k, so |K(x−y)|, |K(y−x)| ≤ C(ρ_k+|x−y|)^{−n}. As D_i lies in the ρ_i-neighbourhood of a half-line, ∫_{D_i}(ρ_k+|x−y|)^{−n}dy ≤ Cρ_i^{n−1}∫_ℝ(ρ_k+|s|)^{−n}ds ≤ C(ρ_i/ρ_k)^{n−1}, and ∫_{D_k}(ρ_k+|x−y|)^{−n}dx ≤ C. By Schur's test the norms of
-1_{D_k}T1_{D_i} and 1_{D_i}T1_{D_k} on L²(dx) are ≤ C(ρ_i/ρ_k)^{(n−1)/2}. With the weights, for ρ_i < ρ_k/8:
- ρ_k ≤ 1: t_{ki} ≤ C(ρ_k/ρ_i)^{n/2}(ρ_i/ρ_k)^{(n−1)/2} = C(ρ_k/ρ_i)^{1/2}, t_{ik} ≤ C(ρ_i/ρ_k)^{n−1/2};
- ρ_i ≤ 1 < ρ_k: t_{ki} ≤ Cρ_i^{−n/2}(ρ_i/ρ_k)^{(n−1)/2} = Cρ_i^{−1/2}ρ_k^{−(n−1)/2}, t_{ik} ≤ Cρ_i^{n−1/2}ρ_k^{−(n−1)/2}.
-The part of T from {d > 1} to {d > 1} is bounded by C. In the matrix (t_{ki}), with {d > 1} divided into shells only for the entries that connect it with {d ≤ 1}, all row sums and all column sums are ≤ Cδ^{−1/2} (geometric series; the largest entries are those with ρ_i ≈ δ, ρ_k ≈ 1). So ‖T‖_{L²(v)} ≤ Cδ^{−1/2}. The rest of the proof
-of (b) gives N_2(w)² ≤ C/δ, while [w]_{A_2} ≥ cδ^{−2} and ‖A_{{R}}‖ ≥ cδ^{−1}. ∎ (Theorem 1.3 of [HP13] is then not needed.) Test 2 in Section 7 agrees: N_2(w)²δ converges.
+**Lemma S (shells).** *Let n ≥ 2, 1 < q < ∞, let s be a half-line or a segment of length ≥ c, d = dist(·,s), 0 < δ < 1 and v = min(1,δ+d)^{−n}. Then ‖T‖_{L^q(v)} ≤ Cδ^{−1/q} for every operator T of our type.*
+Proof. Let δ = 2^{−I}, ρ_i = 2^iδ, D_0 = {d ≤ δ}, D_i = {ρ_{i−1} < d ≤ ρ_i} for i ≥ 1; v ≈ v_i := min(1,ρ_i)^{−n} on D_i. Let ρ_i < ρ_k/8. For x ∈ D_k, y ∈ D_i we have |x−y| ≥ cρ_k, so |K(x−y)|, |K(y−x)| ≤ C(ρ_k+|x−y|)^{−n}. Since D_i lies in the ρ_i-neighbourhood of s, ∫_{D_i}(ρ_k+|x−y|)^{−n}dy ≤ C(ρ_i/ρ_k)^{n−1}, and
+∫_{D_k}(ρ_k+|x−y|)^{−n}dx ≤ C. By Hölder's inequality (Schur's test) the norm of T from L^q(D_i,dx) to L^q(D_k,dx) is ≤ C(ρ_i/ρ_k)^{(n−1)/q′}, and from L^q(D_k,dx) to L^q(D_i,dx) it is ≤ C(ρ_i/ρ_k)^{(n−1)/q}. With the weight, the first norm is multiplied by (v_k/v_i)^{1/q} ≤ 1 and the second one by (v_i/v_k)^{1/q}. So the second one is
+≤ C(ρ_k/ρ_i)^{1/q} if ρ_k ≤ 1, and ≤ Cρ_i^{−1/q}ρ_k^{−(n−1)/q} if ρ_i ≤ 1 < ρ_k. If |i−k| ≤ 3, or on {d > 1}×{d > 1}, the weight is comparable to a constant and the norm is ≤ C. In the matrix of these norms ({d > 1} is divided into shells only for the entries that connect it with {d ≤ 1}) all row sums and all column sums are ≤ Cδ^{−1/q}. ∎
+
+*Proof of A2.* The weight v in (4.1) is the inverse of the one in Lemma S. Lemma S with q = 2 for T and, by duality, for T^t gives ‖T‖_{L²(v)}, ‖T‖_{L²(v^{−1})} ≤ Cδ^{−1/2}. The rest of the proof of (b) gives N_2(w)² ≤ C/δ, while [w]_{A_2} ≥ cδ^{−2} and ‖A_{{R}}‖ ≥ cδ^{−1}. ∎ (Theorem 1.3 of [HP13] is then not needed.) Test 2 in Section 7 agrees: N_2(w)²δ converges.
 
 **A3 (Theorem 5 without the logarithm).** *Let n ≥ 2, 1 < p < ∞ and N = ‖R_1‖_{L^p(w)}. For all w ∈ A_p and all Λ-Carleson 𝒮:* ‖A_𝒮‖_{L^p(w)} ≤ C(n,p,Λ)N². By (2a) the power 2 is best possible for every p.
 
@@ -199,10 +203,57 @@ The sets F(R) ⊂ P_R are pairwise disjoint. By Hölder's inequality (σ^{1/p′
  Σ_{R of type 2}a_Rb_R|R| ≤ CΣ_R∫_{F(R)}|R_1σ′||R_1g|dx ≤ C‖R_1σ′‖_{L^p(w)}‖R_1g‖_{L^{p′}(σ)} ≤ CN²‖σ′‖_{L^p(w)}‖g‖_{L^{p′}(σ)} = CN²σ(Q)^{1/p}.
 This proves (6.1). ∎ (5.4, 5.5 of the file and the bound [w]_{A_p} ≤ CN^{2p} are not needed.)
 
-*Remarks.* 1. The constant is not explicit because of the compactness argument. 2. By rotation the same holds for a_1R_1+…+a_nR_n, a ∈ ℝⁿ∖0. The proof also gives ‖A_𝒮‖_{L^p(w)} ≤ CN_p(w)² for every family 𝒯 with *real-analytic* Ω_j for which some unit vector e satisfies: (i) all common zeros of the Ω_j lie in e^⊥; (ii) m_j(e) ≠ m_j(−e) for some j.
-(Changes: x·e in place of x_1; for type 1 one uses max_j|Ω_j| ≥ c(ε) on {|u·e| ≥ cε} and sums over j. In Lemma C all functions T_jμ+V_j+κ_j vanish on P^+ or on P^−, so all T_jμ are bounded there. Convolve with a smooth bump in H: for a smooth density m on H, T_j(m)(z+se) = s^{−1}m(z)c_j+O(log(1/s)), s → 0+, with c_j = ∫_{u·e>0}Ω_j(u)du, and
-m_j(e)−m_j(−e) = −2πic_j. By (ii) the smoothed density vanishes near R, a contradiction.) For Ω that is only smooth, with Ω(x)x_1 > 0 off {x_1 = 0} (Remark 5.1), real-analyticity is missing; there 5.5 gives at least the smaller power (log(e+N))^{max(1/p,1/p′)}: with n_l(x) = #{R ∈ 𝒮_2^{[l]}: x ∈ R, g(R) < H} ≤ min(H, 2^{−lp}A(x)),
-A = Σ_{𝒮_2}a_R^p1_R, one has Σ_{g(R)<H}a_R1_R ≤ 2Σ_l2^ln_l ≤ C_pH^{1/p′}A^{1/p}, and ∫Aw ≤ CN^{2p}σ(Q) by (5.3).
+*Remarks.* 1. The constant is not explicit because of the compactness argument. 2. By rotation the same holds for a_1R_1+…+a_nR_n, a ∈ ℝⁿ∖0. For other real-analytic kernels see A5. 3. For Ω that is only smooth, with Ω(x)x_1 > 0 off {x_1 = 0} (Remark 5.1), the identity theorem is not available; there 5.5 gives at least the smaller power (log(e+N))^{max(1/p,1/p′)}: with n_l(x) = #{R ∈ 𝒮_2^{[l]}: x ∈ R, g(R) < H} ≤ min(H, 2^{−lp}A(x)), A = Σ_{𝒮_2}a_R^p1_R, one has Σ_{g(R)<H}a_R1_R ≤ 2Σ_l2^ln_l ≤ C_pH^{1/p′}A^{1/p}, and ∫Aw ≤ CN^{2p}σ(Q) by (5.3).
+
+**A4 (common zeros of Ω: a third exponent).** Put μ_p = 1/(p+1) for p ≥ 2 and μ_p = 1/(2p−1) for p ≤ 2; so λ_p < μ_p < θ_p, and μ_2 = 1/3. *Let n ≥ 2, Ω_j ∈ C^∞, and Ω_j(u) = Ω_j(−u) = 0 for all j and some unit vector u. Then for every p there are w_i ∈ A_p, [w_i]_{A_p} → ∞, and C_n-Carleson 𝒮_i with*
+ ‖A_{𝒮_i}‖_{L^p(w_i)} ≥ c[w_i]_{A_p}^{μ_p}N_p(w_i) *and* ‖A_{𝒮_i}‖_{L^p(w_i)} ≥ cN_p(w_i)².
+So for families with (J) and such a common zero both inequalities of (1c) are false, for every p.
+
+*Construction.* 𝒯^t has the same property; so by duality let p = q ≤ 2 (at the end [w^{1−q′}]_{A_p} = [w]_{A_q}^{p−1}, and (2q−1)(p−1) = p+1 for q = p′). By rotation let u = e_n (rotated cubes are replaced by comparable cubes of 3ⁿ lattices, as in 2.3). Write x = (x′,x_n), x′_0 = (1/3,…,1/3) ∈ ℝ^{n−1}, L = {x′ = x′_0}. Let N be even, 𝒞_k, I^±
+as in 3.5, and Q_I = Q′_k×I for I ∈ 𝒞_k, where Q′_k ∋ x′_0 is dyadic with side 16^{−k}. The point x′_0 has the relative position (1/3,…,1/3) in every Q′_k. So Q_{I^−}, Q_{I^+} ⊂ Q_I have distance ≥ c|I| from each other and from ∁Q_I. Put a_k = 2^{−k}16^{nk}, Z_I = Q_I∖(Q_{I^−}∪Q_{I^+}) (I ∈ 𝒞_k, k < N), and
+ σ° = a_N on ∪_{A∈𝒞_N}Q_A, σ° = a_k/N on Z_I (I ∈ 𝒞_k, k < N), σ° = 1/N off Q_{[0,1)}, w° = (σ°)^{1−q}.
+For I ∈ 𝒞_k, k < N/2, let s_I ⊂ L be the segment of length |I|/16 over the centre of the gap between I^− and I^+, d_I = 32dist(·,s_I)/|I|, B_I = {d_I < 1} ⊂ Z_I, B = ∪B_I, δ = N^{−q}, v_I = min(1,δ+d_I)^{−n}. Let w = w°v_I on B_I, w = w° off B, σ = w^{1−q′} ≤ σ°, and 𝒮 = {Q_I: I ∈ 𝒞_k, k < N/2}, an 8/7-Carleson family.
+For I ∈ 𝒞_k: 2^{−k} ≤ σ(Q_I) ≤ σ°(Q_I) ≤ 2·2^{−k}, σ(Z_I) ≤ 2^{−k}/N, and since ∫_{B_I}v_I ≈ |I|ⁿ/δ,
+ w(B_I) ≈ N^q(a_k/N)^{1−q}|I|ⁿ = N^{2q−1}2^{−k}a_k^{−q}. (6.2)
+*(i) [w]_{A_q} ≤ CN^{2q−1}.* [w°]_{A_q} ≤ CN^{q−1} as in Claim 1 of 3.5: on a cube that is much smaller than the smallest Q_A that contains it, σ° takes at most two values, with ratio ≤ C or ≤ CN. Let L∩B ≠ ∅. If L ⊂ Z_A for some A, then w = const·v_A on L, and [v_A]_{A_q} ≤ C/δ = CN^q (as in the proof of (4.1)). Otherwise let Q_A, A ∈ 𝒞_a, be the smallest one that contains L
+(A = [0,1) if there is none); then ℓ(L) ≥ c|A|, and ⟨w1_B⟩_L⟨σ⟩_L^{q−1} ≤ C|A|^{−nq}w(B∩Q_A)σ°(Q_A)^{q−1} ≤ CN^{2q−1}(|A|^{−n}2^{−a}a_a^{−1})^q = CN^{2q−1}, because (6.2) summed over I ⊂ A is dominated by the first term. On Q_{[0,1)} the product is ≥ cN^{2q−1}.
+*(ii) ‖A_𝒮‖_{L^q(w)} ≥ cN².* Let f_0 = σ1_{Q_{[0,1)}}; ∫f_0^qw = σ(Q_{[0,1)}) ≤ 2. For I ∈ 𝒞_k, ⟨f_0⟩_{Q_I} ≥ a_k, so A_𝒮f_0 ≥ a_k on B_I, and ∫(A_𝒮f_0)^qw ≥ Σ_{k<N/2}Σ_{I∈𝒞_k}a_k^qw(B_I) ≥ cN·N^{2q−1}.
+*(iii) ‖T_j‖_{L^q(w)} ≤ CN for all j.* Let T = T_j, f = Fσ, ‖F‖^q = ∫|F|^qσ = ∫|f|^qw. Off B: ∫_{∁B}|Tf|^qw ≤ ∫|Tf|^qw° ≤ C[w°]_{A_q}^{q/(q−1)}∫|f|^qw° ≤ CN^q‖F‖^q by the A_2 theorem and extrapolation. Let x ∈ B_I, I ∈ 𝒞_k.
+– *f1_{Z_I}:* on Z_I w is a constant times v_I, and ‖T‖_{L^q(v_I)} ≤ Cδ^{−1/q} = CN by Lemma S (after scaling). So ∫_{B_I}|T(f1_{Z_I})|^qw ≤ CN^q∫_{Z_I}|f|^qw.
+– *f1_{Q_{[0,1)}∖Z_I}:* let I_j ∈ 𝒞_j be the ancestors of I (j ≤ k, I_k = I), and for y ∈ Q_{[0,1)}∖Z_I let j be the largest index with y ∈ Q_{I_j}. Then |x−y| ≥ c16^{−j}. As Ω(±e_n) = 0, |K(x−y)| ≤ C|x′−y′||x−y|^{−n−1} ≤ C16^{j(n+1)}(|x′−x′_0|+|y′−x′_0|), and |y′−x′_0| ≤ C16^{−a} if y ∈ Z_A, A ∈ 𝒞_a, or y ∈ Q_A, a = N.
+Put ν_A = 2^a∫_{Z_A}|F|σ for a < N, ν_A = 2^N∫_{Q_A}|F|σ for a = N, m(A) = 2^a∫_{Q_A}|F|σ, ν^∗(A) = Σ_{i≥0}32^{−i}Σ_{A′⊂A,A′∈𝒞_{a+i}}ν_{A′}, t_I(x) = |x′−x′_0|/|I|. Since 16^{jn}2^{−j} = a_j,
+ |T(f1_{Q_{[0,1)}∖Z_I})(x)| ≤ CΣ_{j≤k}a_j(16^{−(k−j)}t_I(x)m(I_j)+ν^∗(I_j)). (6.3)
+We have ∫_{B_I}t_I^qw ≤ C(a_k/N)^{1−q}|I|ⁿ = CN^{q−1}2^{−k}a_k^{−q}, because q > 1 (∫_0^1ρ^q(δ+ρ)^{−n}ρ^{n−2}dρ ≤ C), and a_j/a_k ≤ 8^{−(k−j)}. By Jensen's inequality the two parts of (6.3) contribute to ∫_B|·|^qw at most
+ CN^{q−1}Σ_{j<N/2}Σ_{A∈𝒞_j}2^{−j}m(A)^q and CN^{2q−1}Σ_{j<N/2}Σ_{A∈𝒞_j}2^{−j}ν^∗(A)^q.
+By Hölder m(A)^q ≤ 2^{jq}σ(Q_A)^{q−1}∫_{Q_A}|F|^qσ ≤ C2^j∫_{Q_A}|F|^qσ; so the first one is ≤ CN^{q−1}·N‖F‖^q. The second one is, again by Jensen, ≤ CN^{2q−1}Σ_{A′}e_{A′}2^{−a′}ν_{A′}^q with e_{A′} ≤ C, and e_{A′} ≤ C4^{−N} if A′ ∈ 𝒞_N (since j < N/2). As 2^{−a′}ν_{A′}^q ≤ N^{1−q}∫_{Z_{A′}}|F|^qσ for a′ < N
+and ≤ ∫_{Q_{A′}}|F|^qσ for a′ = N, it is ≤ C(N^q+N^{2q−1}4^{−N})‖F‖^q ≤ CN^q‖F‖^q.
+– *f1_{∁Q_{[0,1)}}:* here σ = 1/N, |Tf(x)| ≤ CN^{−1}∫|F|(1+|y|)^{−n}dy ≤ CN^{−1}(N‖F‖^q)^{1/q}, and w(B) ≤ CN^{2q−1}. The contribution is ≤ CN^{1−q}N^{2q−1}‖F‖^q = CN^q‖F‖^q.
+By (i)–(iii) ‖A_𝒮‖ ≥ cN² ≥ cN_q(w)² and ‖A_𝒮‖ ≥ cN·N_q(w) ≥ c[w]_{A_q}^{1/(2q−1)}N_q(w). ∎
+
+**A5 (real-analytic kernels with (J)).** *Let n ≥ 2, let the Ω_j be real-analytic and let (J) hold. Then for all p, w ∈ A_p and Λ-Carleson 𝒮:* ‖A_𝒮‖_{L^p(w)} ≤ CN_p(w)² *and* ‖A_𝒮‖_{L^p(w)} ≤ C[w]_{A_p}^{μ_p}N_p(w). *By A4 both exponents are best possible if Ω_j(±u) = 0 for all j and some u.* So for real-analytic kernels with (J) and symmetric common zeros item 1 of Section 6 of the file is settled: for p = 2 the power of [w] is
+1/3 (the file has the interval [1/4, 3/8]), for instance for its example Ω_1 = x_1³, Ω_2 = x_1²x_2. For p = 2 the loss is [w]^{1/4}, [w]^{1/3} or [w]^{1/2}.
+
+**Lemma C′.** *Let n ≥ 2, Ω_j real-analytic, (J). For K_0 ≥ 1, ϱ > 0, ε_0 > 0 there are ε ∈ (0,ε_0), c_3 > 0 such that the following holds with γ = 2^{−s}, ε³/2 < γ ≤ ε³, θ = εγⁿ. Let 3R ⊂ P, ℓ = ℓ(P) ≤ 18ℓ(R), f, g ≥ 0 integrable with bounded support, a = ⟨f⟩_R > 0, b = ⟨g⟩_R > 0, ∫_{2^kP}f ≤ K_02^{k/2}a|2^kP| and ∫_{2^kP}g ≤ K_02^{k/2}b|2^kP|, k ≥ 0. Suppose that
+R is of type 2, that is, there are no q, q′ ∈ 𝒢(P) with centres x_q, x_{q′} such that ∫_qg ≥ θb|R|, ∫_{q′}f ≥ θa|R|, |x_q−x_{q′}| ≥ εℓ and max_j|Ω_j((x_q−x_{q′})/|x_q−x_{q′}|)| ≥ ε. Then the set of all y ∈ 2R with max_j|T_jf(y)| < c_3a or max_j|T_j^tg(y)| < c_3b has measure ≤ ϱ|P|.*
+Proof. *Compactness.* Let P = [0,1]ⁿ, a = b = 1, and suppose the lemma is false. As in Lemma C there are data with ε_i → 0, c_3 = 1/i, R_i → R, f_idy → μ and g_idy → ν weakly∗ on P, μ(R), ν(R) > 0, V_{i,j} → V_j real-analytic in int P (K_j is real-analytic off 0), κ_i ∈ ℂ^M, and we may assume that the exceptional sets E_i = {y ∈ 2R_i: max_j|T_jf_i(y)| < 1/i} have measure ≥ ϱ/2
+(the case of g is the same with K_j(−x) in place of K_j). Let x ∈ supp ν, y ∈ supp μ, x ≠ y. Small balls around x and y have masses ≥ c > 0 for large i, so they meet cubes q, q′ with masses ≥ cγ_i^n ≥ θ_i. As R_i is of type 2, in the limit Ω_j((x−y)/|x−y|) = 0 for all j. Let 𝒵 ⊂ S^{n−1} be the set of the common zeros and fix x_0 ∈ supp ν∩R. Then supp μ ⊂ Y := {x_0}∪{x_0−ru: r > 0, u ∈ 𝒵}, a set of measure 0.
+On a compact J ⊂ int P∖supp μ, T_jf_i−κ_{i,j} → T_jμ+V_j in measure: the mass of f_i near J tends to 0, and its contribution tends to 0 in measure by the weak type (1,1); the other contributions converge uniformly. So κ_i stays bounded, we may assume κ_i → κ, and all U_j = T_jμ+V_j+κ_j vanish on a subset of int P∖supp μ of positive measure, hence identically on a component G of int P∖supp μ.
+*Geometry.* By Łojasiewicz's theorem 𝒵 has a finite stratification into real-analytic manifolds such that the closure of a stratum consists of the stratum and of strata of smaller dimension. The cones over the strata and the vertex give such a stratification of Y, with dimensions ≤ n−1. As int P is connected and supp μ∩int P ≠ ∅, ∂G∩int P is not empty, and it is contained in supp μ. Let h be the largest dimension of a stratum that
+meets ∂G∩int P, y_1 a point of ∂G∩int P in such a stratum Y_1, dim Y_1 = h, D a small ball around y_1. The other strata that meet D have dimension > h, so ∂G∩D ⊂ Y_1. If h = n−1, then D∖Y_1 has two components, G contains at least one of them, D^+, and supp μ∩D ⊂ Y_1. If h ≤ n−2, then D∖Y_1 is connected, so it is contained in G, and again supp μ∩D ⊂ Y_1.
+In both cases all T_jμ = −V_j−κ_j are bounded on D^+ (on D∖Y_1).
+*Local analysis at y_1.* Let W_z be the normal space of Y_1 at z, dim W_z = n−h ≥ 1, and k_j^z(ω) = ∫_{T_zY_1}K_j(ω+ζ)dζ for ω ∈ W_z∖0 (k_j = K_j if h = 0). The restriction of m_j to W_z is the multiplier of the convolution operator on W_z whose kernel is k_j^z off 0. If all k_j^z vanished identically, all m_j would be constant on W_z∖0, against (J). So there are j and a unit vector
+ω_0 ∈ W_{y_1} with k_j^{y_1}(ω_0) ≠ 0; if h = n−1 we can take the normal that points to D^+, because k_j(−ω) = −k_j(ω) for dim W = 1. Extend ω_0 to a smooth field ω_z of unit normals on Y_1 near y_1, and let φ ≥ 0 be a smooth function on Y_1 with small support near y_1, φ(y_1) > 0. For small s > 0
+ C ≥ |∫_{Y_1}φ(y)T_jμ(y+sω_y)dS(y)| = |∫Ψ_sdμ|, Ψ_s(z) = ∫_{Y_1}φ(y)K_j(y+sω_y−z)dS(y).
+Off D, Ψ_s is bounded on supp μ. For z ∈ supp μ∩D ⊂ Y_1 put y = z+ζ+O(|ζ|²), ζ ∈ T_zY_1. The error in the argument of K_j is O(|ζ|²+s|ζ|), so Ψ_s(z) = s^{h−n}(φ(z)k_j^z(ω_z)+O(s log(1/s))+O(s^{n−h})), uniformly. Hence ∫φ(z)k_j^z(ω_z)dμ(z) = 0. If the support of φ is small, k_j^z(ω_z) is close to k_j^{y_1}(ω_0) ≠ 0 on it, so ∫φdμ = 0, against y_1 ∈ supp μ. ∎
+
+*Proof of A5.* (ND) holds, because Ω_j(u)Ω_j(−u) ≠ 0 for almost all u if Ω_j ≢ 0; so N ≥ c and Lemma 6 can be used. The proof of A3 is repeated with Lemma C′. For type 1 (q, q′ as in Lemma C′ exist for g and f = σ′) and for the index j with |Ω_j| ≥ ε at the direction x_q−x_{q′}, K_j varies on q×q′ by at most Cγℓ|x_q−x_{q′}|^{−n−1} ≤ Cε²|x_q−x_{q′}|^{−n}, which is less than half of its modulus if ε_0 is small. So
+|T_j(σ′1_{q′(R)})| ≥ ca_R on q(R), and one sums over j. For type 2, F(R) is 2R without the exceptional set of Lemma C′ and without the cubes P_{R′} ⊊ P_R; on F(R) Σ_j|T_jσ′| ≥ c_3a_R, Σ_j|T_j^tg| ≥ c_3b_R, and ∫|T_jσ′||T_k^tg|dx ≤ N²σ(Q)^{1/p}. This is the first inequality. For the second one let p ≥ 2. Lemma 10 needs only (J) and N ≥ c, so by Lemma 3, as in 2.11,
+‖A_𝒮‖/N ≤ C min(N, ([w]_{A_p}/N)^{1/p}) ≤ C[w]_{A_p}^{1/(p+1)}. For p ≤ 2 by duality: (p′−1)/(p′+1) = 1/(2p−1). ∎
+
+*Remarks.* 1. In Lemma C′ (J) is used only for the normal spaces of the strata. So ‖A_𝒮‖_{L^p(w)} ≤ CN_p(w)² holds for all real-analytic families with the weaker property
+(R) *for every stratum and each of its points z some m_j is not constant on W_z∖0.* One Riesz transform has (R): the strata of its cone {x_1 = 0} are the vertex and {x_1 = 0}∖0, with W = ℝe_1 and m(e_1) ≠ m(−e_1). So A5 contains A3; I keep the proof of A3 because it is shorter.
+2. (R) fails, for instance, for even kernels with zeros, such as Ω = x_1x_2 for n = 2: T of the arclength on a line {x_1 = const} vanishes off the line. For such operators the power of the norm is between 2 and 3 (p = 2) as far as I know. Also open: kernels that are only smooth; families with (J) and common zeros u for which −u is not a common zero.
+
 
 ## 7. Numerical tests (own programs, not used in the proofs)
 

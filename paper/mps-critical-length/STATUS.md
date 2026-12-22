@@ -2,20 +2,31 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/mps-critical-length
 
-**Status: draft 1, before the paper audits** (22 December 2026, 05:22 PT).
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "Biorthogonal functions and the McGehee–Pigno–Smith inequality for real frequencies". 14 pages, `amsart`.
-- Problem N138; target `targets/mps-critical-length`. N138 stays partial: the paper says in the abstract, in Section 1 and in Section 9 that the question is open in general.
+- **Date:** 22 December 2026, 06:12 PT. **Pages:** 15, `amsart`.
+- **Title:** "Biorthogonal functions and the McGehee–Pigno–Smith inequality for real frequencies".
+- **Problem:** N138; target `targets/mps-critical-length`. N138 stays partial: the paper says in the abstract, in Section 1 and in Section 9 that the question is open in general.
+- **Paper audits:** `AUDIT_paper_1.md` 69c41ade8110ce5230048da8600fff59 (ACCEPT WITH FIXES, 0 fatal, 1 major, 5 minor); `AUDIT_paper_2.md` 5566bce3be4edf60b566bd80acedbe83 (ACCEPT WITH FIXES, 0 fatal, 1 major, 5 minor). Both read all of draft 1 (`main.tex` 6d047395bc81ce169a2a550347a67da7) and the changed passages of version 4 of `paper/mps-inequality`. Both found all proofs complete and correct. The major point is the same: "if the coefficients lie in a half-plane" claimed more than Theorem 1.7 proves.
+- **Changes against draft 1:** `REVISIONS.md`. No theorem, proof or constant changed.
 - Companion of `paper/mps-inequality` (quoted as [Iv]); its outdated passages are corrected in version 4 of that paper, see `paper/mps-inequality/STATUS.md`.
 
 | File | md5 |
 |---|---|
-| `main.tex` (658 lines) | 6d047395bc81ce169a2a550347a67da7 |
-| `main.pdf` (14 pages) | 7fbbd69c15871d36467f8d482aacbaa4 |
-| `code/free_points.py`, `.txt` | b5696ae7ade59555b511135e405be411, 512f5876f47c175832d9099d51c1d4f5 |
-| `code/cleared_zones.py`, `.txt` | cc68e20779279d889e005ff8c8188015, 3f8e1dff0ab2bcf05a6d85d4266ee7c0 |
+| `main.tex` (658 lines) | ce163593cbfa70fa2cc21dce4a97a8a0 |
+| `main.pdf` (15 pages) | 6c2f2abd9ef6311d3d1f16b0289f5ea7 |
+| `code/free_points.py`, `.txt` | 519c5cf4f173c244ce54ea5a2c2a94eb, 512f5876f47c175832d9099d51c1d4f5 |
+| `code/cleared_zones.py`, `.txt` | e22acab06914a1a6d528db62364e456c, 3f8e1dff0ab2bcf05a6d85d4266ee7c0 |
 
-Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs outside the repository; no warnings, no undefined references, no overfull or underfull boxes.
+Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs outside the repository; no warnings, no undefined references, no overfull or underfull boxes. The md5 of the PDF changes with every build.
+
+## Deviations from the audits
+
+1. Abstract (A1-I1 = A2-M1). Both audits kept "intervals of every length". The final text says "on intervals of every length that are centred at 0", because the condition on the arguments is not invariant under translations. After Theorem 1.7 one sentence gives the example: for λ_j = j and a_j = 1 the integral over [¼, ¾] is less than 1 for all N, since |Σ_{j≤N}e(jt)| ≤ 1/|sin πt| ≤ √2 there. This was found while the merge was prepared; it has one reader.
+2. After Theorem 1.7 one sentence replaces the two proposals (A1-I1 (3), A2-m1).
+3. A1-I3: the explicit L² bound is quoted from [JS, Section 2.3], not from [JS, Corollary 2.6]. The corollary only states that a constant exists; the explicit constant is in the lines after its proof.
+4. Section 1.4, Bonami–Révész: the two proposals (A1-I4, A2-m2) are merged.
+5. Section 1.6, last paragraph: "For Theorem 1.7" in place of "For coefficients in a half-plane". No audit asked for it; it follows from the major point.
 
 ## Why a second paper and not a longer version of the first
 
@@ -25,9 +36,9 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 
 ## Statements, sources, checks
 
-"Audit" = hostile audit, "blind" = blind reconstruction, both in `targets/mps-critical-length/` (verdicts in `AUDIT.md`).
+"Audit" = hostile audit, "blind" = blind reconstruction, both in `targets/mps-critical-length/` (verdicts in `AUDIT.md`). In addition both paper audits checked every statement and every proof line by line.
 
-| Paper | Source | Checks before this draft | New in the paper, to be checked by the paper audits |
+| Paper | Source | Checks before the paper audits | New in the paper; checked by both paper audits |
 |---|---|---|---|
 | Thm 1.1 | A3, Thm 7 | audit A3 (F1), blind A3 (R5) | closed form (ρA)^{3/2}/L² of the constant (audited: the longer formula (2.9) of A3) |
 | Cor 1.2 | A3, Cor 8 | theorem: both; exponent 3: audit A3 only | the exponent follows from Thm 1.1; Ingham's step written out |
@@ -59,14 +70,6 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 - Not in the paper, because only one check exists or because they are side results: A2, Theorems 2–5 and Proposition 5; A, Propositions 2–4.
 - Theorem 1.7 is not one of A3–A5. It is included because it settles Question 9.6 of the first paper and makes ll. 851, 919, 939 of its version 3 outdated.
 - All corrections demanded by the audits are in the text: A3 F1 (bounds instead of suprema; the quantities no longer occur), F2 and A5 F1 (Theorems D and H instead of Corollaries E and I), F3 (any exponent larger than 7), F4 (constant through the L² constant), A5 F2 (only y_j − y_i ≥ j − i is used).
-
-## Points a referee should check first
-
-1. Lemma 2.2 with the third condition in (2.2), and its use in Section 3 (dependence on ρ, A, γ).
-2. Lemma 5.1: size of the clusters, far clusters, lower bound for Q' when λ is close to an integer.
-3. Proposition 4.1 (c): the two sums of logarithms.
-4. Proposition 6.1: the new proof, in particular the frequencies above the run (i > M and i ≤ M).
-5. Section 9: that Remark 9.3 claims nothing.
 
 ## Sources (md5)
 

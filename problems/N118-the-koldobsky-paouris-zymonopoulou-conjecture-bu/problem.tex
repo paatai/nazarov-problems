@@ -43,8 +43,8 @@ negative answer, by \cite[Theorem~5]{Yas24} and duality.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the conjecture holds for all star
 bodies when $k$ divides $n$, with equality only for centred ellipsoids. For every $k<n/2$ it holds for all star bodies that differ from an ellipsoid by a set of
 small relative volume, in particular if the isotropic constant is close to that of the ball, and it holds for all star bodies up to a factor $1+O((\log n/n)^{2/3})$ in the
-volume radius. For $n=2k+1$, for example $(n,k)=(5,2)$, a sharp inequality with the polar centroid body is proved for all star bodies; it is weaker than the conjecture
-(see Section~\ref{sec:our}).
+volume radius. For $n=2k+1$, for example $(n,k)=(5,2)$, a sharp inequality with the polar centroid body is proved for all star bodies; it is weaker than the conjecture.
+In Yaskin's version with a real parameter $k$ the conjecture holds for all star bodies if $k$ is close to $n/m$ with an even integer $m\ge4$ (see Section~\ref{sec:our}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -125,7 +125,7 @@ and they do not know whether it can hold for any $p>1$.
 
 \section{Our progress}\label{sec:our}
 verified (passed hostile audit and blind reconstruction) --- partial: the conjecture holds for all star bodies when $k$ divides $n$. The sharp
-inequality for the other $k<n/2$ remains open; for these $k$ we prove it near the ellipsoids, and three weaker inequalities for all star bodies.
+inequality for the other $k<n/2$ remains open; for these $k$ we prove it near the ellipsoids, and three weaker inequalities for all star bodies. For real parameters $k$ see (9).
 
 \smallskip\noindent
 Below, $K\subset\R^n$ is an origin-symmetric star body for which $I_kK$ exists, $1\le k<n/2$, and $B_K$ is the centred ball with
@@ -173,6 +173,18 @@ For even $n$ and $k=\frac n2-1$ the right side is $(L_K/L_{B_2^n})^2$. In this c
 $L_{B_2^n}/L_K\le(\vol(I_kK)/\vol(I_kB_K))^{1/n}\le(L_K/L_{B_2^n})^{1/k}$.
 \item[(8)] \textbf{One more step, all $1\le k<n/2$.} The body $I_{n-2k}(I_kK)$ exists, and $\vol(I_{n-2k}(I_kK))\le\vol(I_{n-2k}(I_kB_K))$, with equality only for centred
 ellipsoids. For $n=2k+1$ this means $\vol(I(I_kK))\le\vol(I(I_kB_K))$ for the usual intersection body~$I$.
+\item[(9)] \textbf{Real parameters $k$ near $n/m$: all star bodies.} Yaskin \cite[Question~1]{Yas24} states the question for real $0<k<n/2$. For every origin-symmetric star body $K$ let
+$F_K=\|\cdot\|_K^{-n+k}$ and $V_k(K)=\vol\{\xi:|\widehat{F_K}(\xi)|>1\}$; if $k$ is an integer and $I_kK$ exists, then $V_k(K)=(\frac{n-k}k)^{n/k}\vol(I_kK)$. For all $n\ge2$ and all even $m\ge4$ there are $\varepsilon,c>0$, depending only on $n$ and $m$, such that
+\[
+V_k(K)\le e^{-c\,d(K)^2}\,V_k(B_K)\qquad\text{for all $K$ and all real $k$ with }\Bigl|k-\frac nm\Bigr|\le\varepsilon .
+\]
+So equality holds only for centred ellipsoids. For odd $m\ge3$ the same is true for all $K$ with $\widehat{F_K}\ge0$, which is no restriction if $m>n$. For $n\ge3$ these are, as far as we know, the first real $k$ with
+$n/k\notin\Z$ for which the inequality is known for all star bodies; for $n=2$ it is Lieb's inequality \cite{Lie83} on the circle, for all $0<k<1$. The number $\varepsilon$ is not explicit, and (9) gives no new pair of integers $(n,k)$.
+\item[(10)] \textbf{Monotone iteration, all $1\le k<n/2$.} If $I_kK$ and $I_k(I_kK)$ exist, then
+\[
+\frac{\vol(I_k(I_kK))}{\vol(I_kK)^{(n-k)/k}}\ \ge\ \frac{\vol(I_kK)}{\vol(K)^{(n-k)/k}},
+\]
+with equality only if $I_k(I_kK)$ is a dilate of $K$.
 \end{enumerate}
 
 \noindent\textbf{Proof of (1).} Let $F=\|\cdot\|_K^{-n+k}$, $l=n/k\ge3$, and $\widehat F(\xi)=\int F(x)e^{-2\pi ix\cdot\xi}\,dx$ in the sense of
@@ -228,6 +240,14 @@ $(q-1)m_1^2=p-1$, and $|m_j|\le|m_2|<|m_1|$ for $j\ge2$. For $p<2$ the norm $\|1
 $|1+t|^p\ge1+pt+c|t|^p$ for $|t|>\kappa$; the part of $h$ with $|h|>\kappa$ gains $c\int|h|^p$ and costs only $C(\int|h|^p)^{2/p}$ on the side of $T_k$. For the consequence, let $K$ be isotropic with
 $\vol(K)=\vol(B_2^n)$; then $\vol(K\,\triangle\,B_2^n)^2\le C_n(L_K^2/L_{B_2^n}^2-1)$, because among the subsets of $B_2^n$, or of its complement, with given volume the second moment is extremal for shells.
 
+\smallskip\noindent\textbf{Methods for (9) and (10).} (9): For $w\ge0$ on $S^{n-1}$ with $\int w\,d\sigma_{n-1}=1$ let $R_k(w)=\|T_kw^{1-k/n}\|_{n/k}/T_k1$. For $w=\rho_K^n$ this is $(V_k(K)/V_k(B_K))^{k/n}$. (a) $R_k(w)$ is
+Lipschitz in $k$ with a constant that does not depend on $w$: by duality it is a supremum of functions $|H(k)|$, where $H$ is analytic and bounded near the real axis, uniformly in $w$, because the bound for $T_k$ from $L^{n/(n-k)}$ to $L^{n/k}$ does not depend
+on the imaginary part of $k$. (b) At $k=n/m$ the proof of (1) works for real $k$, and for even $m$ without a condition on the sign, since $|\widehat F|^m=\widehat F^{\,m}$; so $R_{n/m}\le1$. (c) If $R_{n/m}(\rho_{K_i}^n)\to1$, then $d(K_i)\to0$. For then Riesz's
+inequality is almost an equality for $K_i$, $tK_i$ and a third set, so most translates of $K_i$ by vectors of $tK_i$ are close to $K_i$; as $K_i$ is star-shaped, one obtains linear maps $A_i$ of determinant $1$ for which the volume of $A_iK_i$ outside a fixed ball tends to $0$, and a
+limit body is an ellipsoid by Burchard's theorem. (Alternatively, one can use Christ's theorem on almost equality in Riesz's inequality \cite{Chr15b}.) (d) Now let $k$ be close to $n/m$. If $d(K)$ is small, use (5), which holds for real $k$ with constants that are locally uniform in $k$. Otherwise
+$R_k(\rho_K^n)\le1-c$ by (c) and (a). (10): Let $f=\rho_K^{n-k}$, $p=n/(n-k)$, $q=n/k$ and $g=|T_kf|^{q-2}T_kf$. Then $\|T_kf\|_q^q=\int(T_kf)g=\int f\,T_kg\le\|f\|_p\|T_kg\|_q$ and $\|g\|_p=\|T_kf\|_q^{q-1}$, so $\|T_kf\|_q/\|f\|_p\le\|T_kg\|_q/\|g\|_p$. If $I_kK$ exists, then $g$ is a multiple
+of $\rho_{I_kK}^{n-k}$.
+
 \smallskip\noindent\textbf{What remains.} The sharp inequality for $k<n/2$, $k\nmid n$ (equivalently, the reversed inequality for $k>n/2$, $n-k\nmid n$); the first open case is $n=5$, $k=2$. By (5), a counterexample $K$ satisfies $d(K)>\delta(n,k)$. For even $n=2N$ and $k<N$ it follows from the
 affine invariant inequality
 \[
@@ -243,12 +263,14 @@ used the rearrangement step (superlevel sets are dilates, then Riesz and Burchar
 (2) for general star bodies, nor of (3) and (4) (searches in December 2026: arXiv, citation indices, works that cite \cite{KPZ11}, \cite{Yas24} or
 \cite{APPS24}). The proof of (6) is the argument of Haddad and Ludwig \cite[Theorems~12 and~14]{HL24} for the affine fractional $L^2$ energy, carried out for the Fourier transform of $\|\cdot\|_K^{-n+k}$, which is homogeneous and
 not in $L^2$; the affine energy becomes the centroid functional of $K$. The inequality for $T_k$ behind (7) follows in a few lines from \cite{Lie83,Bec93}. The scheme of (5) is that of Bianchi and Egnell \cite{BE91} and of
-Christ \cite{Chr14}, whose theorem on the Hausdorff--Young inequality has the same form of the remainder. Up to these credits (5)--(8) are new as far as we can tell for $k\ge2$; for $k=1$, $n=3$, (8) is Busemann's inequality applied twice.
+Christ \cite{Chr14}, whose theorem on the Hausdorff--Young inequality has the same form of the remainder. The scheme of (9) is that of Christ \cite[Theorem~2.6]{Chr15}, who proved for $q$ near an even integer $m\ge4$ that, for given volume of $E$, ellipsoids are the only maximizers
+of the $L^q$ norm of the Fourier transform of the indicator function of $E$. The argument for (10) is known for projection bodies as class reduction (Schneider, Lutwak; see \cite[Proposition~1.1]{OS21}). Up to these credits (5)--(8) and (10) are new as far as we can tell for
+$k\ge2$, and (9) for $n\ge3$; for $k=1$, $n=3$, (8) is Busemann's inequality applied twice.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records: for (1)--(4) \texttt{targets/busemann-k-intersection/AUDIT.md};\\
-for (5)--(8) \texttt{targets/busemann-k-intersection-2/AUDIT.md}.
+for (5)--(10) \texttt{targets/busemann-k-intersection-2/AUDIT.md}.
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
@@ -270,6 +292,8 @@ Anal. \textbf{17} (1974), no.~2, 227--237, DOI 10.1016/0022-1236(74)90013-5.
 \bibitem[Bus53]{Bus53} H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3}
 (1953), 1--12, DOI 10.2140/pjm.1953.3.1.
 \bibitem[Chr14]{Chr14} M.~Christ, \emph{A sharpened Hausdorff--Young inequality}, arXiv:1406.1210 (2014).
+\bibitem[Chr15]{Chr15} M.~Christ, \emph{On an extremization problem concerning Fourier coefficients}, arXiv:1506.00153 (2015; theorem number of version~2).
+\bibitem[Chr15b]{Chr15b} M.~Christ, \emph{Near equality in the Riesz--Sobolev inequality in higher dimensions}, arXiv:1506.00157 (2015), Theorem~1.1.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
 Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[GKS99]{GKS99} R.~J.~Gardner, A.~Koldobsky, T.~Schlumprecht, \emph{An analytic solution to the Busemann--Petty problem on sections of convex
@@ -290,6 +314,8 @@ numbers refer to the arXiv version).
 10.4310/jdg/1214460036.
 \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math.
 \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171 (theorem number of the arXiv version).
+\bibitem[OS21]{OS21} O.~Ortega-Moreno, F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math. \textbf{392} (2021), 108017, DOI
+10.1016/j.aim.2021.108017.
 \bibitem[Rog57]{Rog57} C.~A.~Rogers, \emph{A single integral inequality}, J. London Math. Soc. \textbf{32} (1957), no.~1, 102--108, DOI
 10.1112/jlms/s1-32.1.102.
 \bibitem[SW25]{SW25} C.~Saroglou, T.~Wannerer, \emph{Complex and quaternionic analogues of Busemann's random simplex and intersection inequalities},

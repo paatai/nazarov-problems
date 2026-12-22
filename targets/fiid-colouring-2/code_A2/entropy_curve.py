@@ -50,7 +50,7 @@ U0=14                                                               # s=exp(-u),
 def positive(d,n,D,N,a,b,target,depth=0):
     """True if F(exp(-u)) >= target for all u in [a,b] is verified, by bisection"""
     s=iv.exp(-iv.mpf([a,b]))
-    if F(d,n,D,N,s).a>=target: return 1
+    if F(d,n,D,N,s).a>=target: return 1       # target is a number >= half the one-copy margin
     if depth>=30: return 0
     m=(a+b)/2; r1=positive(d,n,D,N,a,m,target,depth+1)
     if not r1: return 0
@@ -59,9 +59,9 @@ def positive(d,n,D,N,a,b,target,depth=0):
 print("Curated by Paata Ivanisvili")
 ok=True
 for (d,k) in [(5,3),(8,4),(9,4),(11,5),(12,5),(13,5)]:
-    single=iv.log(iv.mpf(k))+iv.mpf(d)/2*iv.log(1-iv.mpf(1)/k); target=iv.mpf(single.a)/2
+    single=iv.log(iv.mpf(k))+iv.mpf(d)/2*iv.log(1-iv.mpf(1)/k); target=iv.mpf(single.b)/2      # upper bound of half the margin
     for m in (2,3):
-        n,D,N=types(k,m); pieces=positive(d,n,D,N,mpf(0),mpf(U0),target.a); t=tail(d,n,D,N,iv.exp(-iv.mpf(U0)))
-        good=pieces>0 and t.a>=target.a; ok&=good
-        print("d=%d k=%d m=%d: F(s) >= %.4f for all s in (0,1]: %s   (%d subintervals, tail bound %.4f, one copy %.4f)"%(d,k,m,float(target.a),good,pieces,float(t.a),float(single.a)),flush=True)
+        n,D,N=types(k,m); pieces=positive(d,n,D,N,mpf(0),mpf(U0),target.b); t=tail(d,n,D,N,iv.exp(-iv.mpf(U0)))
+        good=pieces>0 and t.a>=target.b; ok&=good
+        print("d=%d k=%d m=%d: F(s) >= %.4f for all s in (0,1]: %s   (%d subintervals, tail bound %.4f, one copy %.4f)"%(d,k,m,float(target.b),good,pieces,float(t.a),float(single.a)),flush=True)
 print("RESULT:", "verified" if ok else "NOT verified")

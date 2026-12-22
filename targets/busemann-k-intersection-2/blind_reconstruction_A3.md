@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # N118, part 3: blind reconstruction A3 (level 1)
 
 **Statements:** `blind_statements_A3.md` (md5 `2ae76dd9cf556c5a77a62abdd0cc20a3`), claims C1 and C2.
-**Files read for this part:** the statements file, `RULES_BLIND2.md`, and my own reports on parts 1 and 2 (the second one, `blind_reconstruction_A2.md`, is cited as [A2]). The hints `blind_hints_A3.md` were not opened. From parts 1 and 2 I also know the introduction and the list of statements of `paper/busemann-k-intersection/main.tex` (allowed).
+**Files read for this part:** the statements file, `RULES_BLIND2.md`, and my own reports on parts 1 and 2 (the second one, `blind_reconstruction_A2.md`, is cited as [A2]). The hints `blind_hints_A3.md` were not opened. From parts 1 and 2 I also know the introduction and the list of statements of `paper/busemann-k-intersection/main.tex` (allowed). After the proofs were on file (06:02 PT) I read more of that paper, for Section 9.
 **Not opened:** constructor files, sketches, notes, audit files, the sheet N118, other folders under `targets/`, git history.
 
 ## Verdicts
@@ -44,7 +44,7 @@ Let f ∈ L^p be real, f ≠ 0, h = T(f) = |Λf|^{q−2}Λf. All λ_j ≠ 0, so 
 
 Divide by ‖f‖_p‖h‖_p = ‖f‖_p‖Λf‖_q^{q−1}: R(f) ≤ ‖Λh‖_q/‖h‖_p = R(T(f)). Equality holds iff there is equality in Hölder's inequality in (1.1), that is f = c|Λh|^{q−2}Λh = cT(T(f)) with c > 0.
 
-*Bodies.* Let k be an integer, 1 ≤ k < n/2, and let L = I_kK exist. Then ρ_L^k = c_{n,k}T_k(ρ_K^{n−k}) with a constant c_{n,k} > 0 (Koldobsky). So Λf_K = Cρ_L^k > 0, and as k(q−1) = n−k, T(f_K) = C′ρ_L^{n−k} = C′f_L with C′ > 0. By the first part R(f_L) ≥ R(f_K). Next, V_k(K) = c|I_kK|, and V_k(B_K) = c′|K|^{(n−k)/k}, because V_k(sB) = s^{(n−k)q}V_k(B) and (n−k)q = n(n−k)/k. So by (0.4), R(f_K)^q = c″|I_kK||K|^{−(n−k)/k}, with c″ > 0 depending only on n and k, for every K such that I_kK exists. Apply this to K and to L = I_kK:
+*Bodies.* Let k be an integer, 1 ≤ k < n/2, and let L = I_kK exist. Then ρ_L^k = γT_k(ρ_K^{n−k}) with a constant γ = γ(n,k) > 0 (Koldobsky). So Λf_K = Cρ_L^k > 0 with C > 0, and as k(q−1) = n−k, T(f_K) = C′ρ_L^{n−k} = C′f_L with C′ > 0. By the first part R(f_L) ≥ R(f_K). Next, V_k(K) = c_{n,k}|I_kK|, and V_k(B_K) = c′|K|^{(n−k)/k}, because V_k(sB) = s^{(n−k)q}V_k(B) and (n−k)q = n(n−k)/k. So by (0.4), R(f_K)^q = c″|I_kK||K|^{−(n−k)/k}, with c″ > 0 depending only on n and k, for every K such that I_kK exists. Apply this to K and to L = I_kK:
 
 |I_k(I_kK)||I_kK|^{−(n−k)/k} ≥ |I_kK||K|^{−(n−k)/k}. ∎
 
@@ -178,7 +178,7 @@ By Theorem C′ and dist_k ≤ 1 it suffices to show: for every δ > 0 there are
 
 *Claim: 𝒬(e_i,…,e_i) → Q(1) and Q(|e_i|) → Q(1).* We have 𝒬(e_i,…,e_i) ≤ Q(|e_i|) ≤ Q(1) by (3.1) and Lemma 3. By (3.2), 𝒬(e_i,…,e_i)/Q(1) = ∫(Λ_{k_0}e_i)^mdσ. For even m this is R_{k_0}(e_i)^m ≥ (1−1/i−C|k_i−k_0|)^m by Lemma 1. For odd m it is at least R_{k_0}(e_i)^m − 2‖(Λ_{k_0}e_i)_−‖_m^m, and ‖(Λ_{k_0}e_i)_−‖_m ≤ C|k_i−k_0|: for bounded g = w′^{1−k_0/n} ≥ 0 with ‖g‖_p = 1, the function H of Lemma 1(b) with s′ = 1 satisfies H(k_i) = ∫Λ_{k_i}f_i·w′^{1−k_i/n}dσ ≥ 0, so ∫Λ_{k_0}e_i·g dσ = H(k_0) ≥ −C|k_i−k_0|. (For unbounded w_i approximate as in Lemma 1(c).) This proves the claim.
 
-By Proposition 4 for |e_i| there are ellipsoids E_i with |K_{|e_i|}△E_i| → 0. So |E_i| → ω_n, and after a dilation of E_i with factor tending to 1 we may assume |E_i| = ω_n, E_i = M_iB, |det M_i| = 1. Replace f_i by f_i^{M_i} (formed with k_i) and e_i by e_i^{M_i} (formed with k_0). These come from the same pair s_i(M_iθ/|M_iθ|), |M_iθ|^{−n}w_i(M_iθ/|M_iθ|), and all assumptions and the claim are preserved. Now |K_{|e_i|}△B| → 0, that is, w_i → 1 in L¹(σ).
+By Proposition 4 for |e_i| there are ellipsoids E_i with |K_{|e_i|}△E_i| → 0. So |E_i| → ω_n, and after a dilation of E_i with factor tending to 1 we may assume |E_i| = ω_n, E_i = M_iB, |det M_i| = 1. Replace f_i by f_i^{M_i} (formed with k_i) and e_i by e_i^{M_i} (formed with k_0). These come from the same pair s_i(M_iθ/|M_iθ|), |M_iθ|^{−n}w_i(M_iθ/|M_iθ|), and all assumptions and the claim are preserved (𝒬 is invariant by (3.2), since |det M_i| = 1 and ∫_Sφ(N·)dσ = |det N|^{−1}∫_Sφ dσ for φ homogeneous of degree −n). Now |K_{|e_i|}△B| → 0, that is, w_i → 1 in L¹(σ).
 
 By |a^{1/p}−1|^p ≤ |a−1|, ‖e_i−s_i‖_p^p ≤ ‖w_i−1‖_1 → 0. Pass to a subsequence with s_i ⇀ s weakly in L²(S), |s| ≤ 1. By (0.2), Λ_{k_0}s_i → Λ_{k_0}s, hence Λ_{k_0}e_i → Λ_{k_0}s, in L^m; so 𝒬(s,…,s) = lim𝒬(e_i,…,e_i) = Q(1). Compare the integrals (3.1) for s and for 1. Equality forces, with s(x) := s(x/|x|) and by homogeneity,
 
@@ -194,7 +194,8 @@ As s = ±f_B, dist_{k_i}(f_i) → 0, a contradiction. ∎
 
 1. The proofs of C1 and Theorem 5 are by contradiction and give no value of ε. It depends on n and m, and nothing is claimed for k that is not close to some n/m.
 2. The local theorem is needed: Proposition 4 and Lemma 1 alone only give V_k(K) ≤ (1+o(1))V_k(B_K) as k → n/m.
-3. Step 2 of Proposition 4 replaces the inverse theorem for the Riesz–Sobolev inequality. It uses that K is star-shaped, twice: for |tK△t′K| and for the passage from Y to the segments [−1/2,1/2]x.
+3. Step 2 of Proposition 4 replaces an inverse theorem for the Riesz–Sobolev inequality. It uses that K is star-shaped, twice: for |tK△t′K| and for the passage from Y to the segments [−1/2,1/2]x.
+   *Alternative:* Steps 2–4 can be replaced by Theorem 1.1 of Christ, arXiv:1506.00157 (Section 9). By (4.1) with t = 1, r = 1/ℓ_i it applies to the triple (K_i, K_i, ℓ_i^{−1}L_i), three sets of measure ω_n, and gives centred ellipsoids E_i and vectors v_i with |K_i△(E_i+v_i)| → 0. As K_i = −K_i, |(E_i+v_i)△(E_i−v_i)| → 0. Since |E∩(E+v)| does not increase along rays (Brunn–Minkowski), |E_i△(E_i+v_i)| ≤ |E_i△(E_i+2v_i)| → 0, so |K_i△E_i| → 0. Both routes give Proposition 4.
 4. By C2 the map T does not decrease R. So a maximizer f of R, if there is one, satisfies T(T(f)) = cf.
 
 ## 8. Numerical tests (evidence only)
@@ -205,11 +206,18 @@ As s = ±f_B, dist_{k_i}(f_i) → 0, a contradiction. ∎
 - Lemma 1: 400 pairs (w,s) in each of the dimensions 2, 4, 6, 8, with narrow high spikes: the difference quotients in k are at most 1.13, 0.55, 0.28, 0.20.
 - C2: 2500 real functions with changes of sign in dimensions 2, 3, 5, 8, 11: always R(T(f)) > R(f).
 - C1: 5000 zonal bodies in dimensions 4, 5, 6, 8, 12, |k−n/m| ≤ 0.1, m = 4, 6: always R_k < 1.
+- Theorem 5, n = 2, |k−2/m| ≤ 0.02, 120 functions for each of m = 4, 6 (half of them with changes of sign) and m = 3, 5 (with T_kf ≥ 0), distances up to 0.92: always R_k < 1; dist_k is bounded from above by minimization over a and E, and −log R_k/dist_k² ≥ 0.099, 0.023, 0.117, 0.113 for m = 4, 6, 3, 5.
 
 ## 9. Literature
 
-To be done after this version is on file.
+Searched on arXiv and on the web after 06:02 PT. I did not find C1, Theorem 5, or C2 for k ≥ 2. No result came from a copy of this repository. The closest sources:
+
+- **For C1, method:** M. Christ, *On an extremization problem concerning Fourier coefficients*, arXiv:1506.00153. For indicator functions of sets in ℝ^d he proves that ellipsoids are the only maximizers of ‖1̂_E‖_q/|E|^{1/q′} for q close to an even integer m, if m is large (Theorem 2.6), if d = 1 (Theorem 2.9), and for d = 2, m = 4 (Theorem 2.11). The scheme is the same as here: rearrangement at even exponents, precompactness (Theorem 2.2), a local theorem with a quadratic remainder, and continuity in the exponent (Proposition 2.5). A record of C1 should cite it. C1 does not follow from it, since our functions are homogeneous.
+- **Near equality:** M. Christ, *Near equality in the Riesz–Sobolev inequality in higher dimensions*, arXiv:1506.00157, Theorem 1.1 (statement read in the source): let d ≥ 1; for all τ, ε > 0 there is δ > 0 such that the following holds for all measurable E_1, E_2, E_3 ⊂ ℝ^d with positive finite measures whose radii r_j = |E_j|^{1/d} satisfy r_i+r_j ≥ r_k+τ max r for all permutations. If the Riesz–Sobolev form is ≥ (1−δ) times its value for the balls, then there are a centred ellipsoid 𝓔 and v_1+v_2+v_3 = 0 with |E_j△(r_j|𝓔|^{−1/d}𝓔+v_j)| ≤ ε|E_j|. Its proof is by induction on d from the case d = 1, which rests on an inverse theorem of additive combinatorics. Section 4 does not need it.
+- **The exponents k = n/m themselves:** `paper/busemann-k-intersection`, Theorem `thm:multi` and Remark `rem:real`, also for real n/m; equality cases for positive continuous functions. So C1 is new for k ≠ n/m. For 0 < k < 1 and n a power of 2 the inequality (without the equality cases) is in Remark `rem:small` of that paper for all real k. R. Adamczak, G. Paouris, P. Pivovarov, P. Simanjuntak, arXiv:2211.16263, Theorem 2.3: 0 < k < 1 with n/k an integer.
+- **C2, functions:** this is the monotonicity in the power method for norms of operators between L^p spaces: D. W. Boyd, *The power method for l^p norms*, Linear Algebra Appl. 9 (1974), 95–101. As Λ is self-adjoint and the exponents are dual, T is half a step of that method, with the same proof.
+- **C2, bodies:** for projection bodies the analogous inequality, |ΠK||K|^{−(n−1)} ≥ |Π²K||ΠK|^{−(n−1)} with equality iff Π²K is homothetic to K, is the *class reduction* of R. Schneider (Results Math. 11 (1987)) and E. Lutwak. I did not find the case k = 1 of C2 stated, but it is the direct dual of this known argument and should not be presented as new. E. Milman, S. Shabelman, A. Yehudayoff, arXiv:2408.08171, Theorem 1.1: for n ≥ 3, I²K = cK only for centred ellipsoids; so for k = 1, n ≥ 3 equality in C2 holds only for centred ellipsoids.
 
 ## 10. Time line (22 December 2026, Pacific time)
 
-- 05:46 statements of part 3 read. 05:58 tests. 06:02 first version with complete proofs on file (level 1, no hints, no literature search before this time).
+- 05:46 statements of part 3 read. 05:58 tests. 06:02 first version with complete proofs on file (level 1, no hints, no literature search before this time). 06:02–06:12 literature search (Section 9) and the test of Theorem 5. Then final reading; added after 06:02: the alternative in Remark 3, Section 9, one test and two short explanations. The proofs are unchanged since 06:02.

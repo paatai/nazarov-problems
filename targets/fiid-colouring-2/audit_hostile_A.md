@@ -40,6 +40,7 @@ No gap was found. The two corrections do not touch a statement or a proof.
 * Infinite chains of forced colourings are excluded by the eventual constancy of $Z_n(u,v)$, which is what (C) gives. Subcriticality of the linearisation at the *largest* solution is the right condition: $x_n(t)$ decreases to the largest solution from $x_0=1$.
 * *Properness.* For adjacent $u,v\in F$ the two final messages have different times $a<b$. By (R2) the vertex $v$ has the colour $\alpha$ of $Z(u,v)$. The time $\tau_u$ is at least $a$, so $\alpha$ is among the colours that $u$ sees at its time, and (R1) gives $\phi_u\ne\alpha$. This argument is complete and holds for every labelling in $\Omega_1$, so there are no exceptional conflicts. $\Omega_1$ is invariant and has probability one.
 * The case $J=0$ gives $x=(1-t)^{3d-2}g(x)$, the scalar equation of the sheet after a change of time.
+* *No contradiction with the known limits of the greedy method.* Theorem C of `targets/fiid-three-colouring/audit_extension_B.md` says that the greedy method with forced colours cannot give $4$ colours for $d=7$ or $5$ colours for $d=10$, for any rates that depend on the type of a vertex. I checked whether the new rule falls under this theorem. It does not: there every chosen vertex gets a uniformly random available colour, while phase 1 uses one fixed colour, and that report excludes "colours that are not used symmetrically" explicitly. So both statements are compatible, and the asymmetric use of one colour is what makes the new values possible.
 
 ### (3) From expectations to almost sure finiteness, and $t\to1$: correct
 
@@ -104,7 +105,7 @@ The number of conflicts is 3, 2, 3 ($d=7$) and 7, 3, 7 ($d=10$) for $N=10^5,10^6
 
 ## 3. Required corrections (minor)
 
-* **F1** (Section 7, after the table). The spectral radius for $(10,4)$ is about $0.976$, not $0.973$ (floating point, not used in the proof). [Final value: see Section 5.]
+* **F1** (Section 7, after the table). The largest spectral radius of $M(x(t),t)$ for $(10,4)$ is about $0.976$, not $0.973$ (floating point; not used in the proof). Two of my programs agree: $0.9764$ near $t=0.014$ by power iteration in `verify.cpp`, and $0.97636$ at $t=0.0139$ from the eigenvalues of the full matrix (`formulas_check_radius.txt`). The maximum lies between the grid points of the constructor. For $(7,3)$ the value $0.945$ is right ($0.94441$ at $t=0.0140$).
 * **F2** (Section 11, "Random regular graphs", last sentence; same remark in Section 10, "Finite graphs"). Replace "So for random $7$-regular graphs the value is open in the literature that we know" by: "So for random $7$-regular graphs we know no explicit statement that decides between $4$ and $5$. By Theorem 4.3 of Chen, Wang and Zhang (arXiv:2610.40510) the value is $4$ if $7<d_{\mathrm{RSB}}(4)$ for a threshold that is defined there by a variational problem; its value for four colours is not computed there. A sampler for uniform proper colourings in the regime of strict non-reconstruction is given by Galanis, Štefankovič and Zhang (arXiv:2612.35408, Theorem 1.6); their explicit condition does not cover four colours and $d=7$. Both papers concern finite graphs and do not give FIID colourings of $T_d$."
 
 If these preprints are cited on the sheet: both disclose automated assistance.

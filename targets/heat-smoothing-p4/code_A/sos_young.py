@@ -10,6 +10,7 @@
 import sys
 from math import comb, factorial, lgamma, exp, sqrt
 from functools import lru_cache
+from fractions import Fraction
 import numpy as np
 import cvxpy as cp
 from sos_all_dim import canon
@@ -19,7 +20,7 @@ jmax_global = None
 
 @lru_cache(None)
 def h_ratio(l, j):
-    h = [(-1) ** t * comb(l - 2 * j + t, t) / comb(j, t) for t in range(j + 1)]
+    h = [Fraction((-1) ** t * comb(l - 2 * j + t, t), comb(j, t)) for t in range(j + 1)]
     return [x / h[j] for x in h]
 
 
@@ -27,7 +28,7 @@ def h_ratio(l, j):
 def kernel(l, j, p, p2, i):
     # K(i) for |S| = p, |S'| = p2, |S cap S'| = i
     hr = h_ratio(l, j)
-    s = 0.0
+    s = Fraction(0)
     for t in range(min(i, j) + 1):
         for u in range(min(i - t, j - t) + 1):
             if j - t - u > p - i:
@@ -36,7 +37,7 @@ def kernel(l, j, p, p2, i):
                 if j - t - v > p2 - i:
                     continue
                 s += hr[t] * comb(i, t) * comb(i - t, u) * comb(p - i, j - t - u) * comb(i - t - u, v) * comb(p2 - i, j - t - v)
-    return s
+    return float(s)
 
 
 def orbit_table(d, D):
@@ -94,7 +95,7 @@ def solve(d, D, jmax=99, weight=None, verbose=True):
         lhs = cp.sum(cp.hstack(expr[o])) / orbits[o][0] if expr[o] else 0
         cons.append(lhs == wfun(orbits[o][1]) - lam)
     prob = cp.Problem(cp.Maximize(lam), cons)
-    prob.solve(solver=cp.CLARABEL)
+    prob.solve(solver=cp.CLARABEL, tol_gap_abs=1e-9, tol_gap_rel=1e-9, tol_feas=1e-9, max_iter=200)
     if verbose:
         print("d=%2d D=%2d: orbits %5d, blocks %3d, largest %3d: lambda = %.7f, lambda/d = %.6f (%s)"
               % (d, D, len(orbits), len(blocks), max(len(v) for v in blocks.values()), lam.value, lam.value / d, prob.status), flush=True)

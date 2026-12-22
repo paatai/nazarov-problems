@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 Output of verify_strip.py (exact arithmetic)
-s=101, d=113 (d-s=12): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=6, 30 null forms, 91 coefficients beta): OK
-s=201, d=211 (d-s=10): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=6, 42 null forms, 127 coefficients beta): OK
-s=401, d=409 (d-s=8): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=7, 50 null forms, 151 coefficients beta): OK
-ALL 3 CERTIFICATES VERIFIED
+s=49, d=65 (d-s=16): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=5, k=60, 25 null forms, 76 coefficients beta): OK
+s=61, d=76 (d-s=15): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=6, k=60, 35 null forms, 106 coefficients beta): OK
+s=101, d=115 (d-s=14): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=7, k=60, 50 null forms, 151 coefficients beta): OK
+s=201, d=214 (d-s=13): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=8, k=90, 87 null forms, 262 coefficients beta): OK

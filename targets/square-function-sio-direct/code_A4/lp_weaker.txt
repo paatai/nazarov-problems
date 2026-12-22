@@ -1,0 +1,8 @@
+s=13 K=1 forms=13  (I)  all n != 1 : margin 1.05e-03  (2s)
+s=13 K=1 forms=13  (II) odd n >= 3: margin 1.49e-03  (2s)
+s=15 K=1 forms=16  (I)  all n != 1 : margin -0.00e+00  (2s)
+s=15 K=1 forms=16  (II) odd n >= 3: margin -0.00e+00  (2s)
+s=15 K=2 forms=24  (I)  all n != 1 : margin -0.00e+00  (5s)
+s=15 K=2 forms=24  (II) odd n >= 3: margin -0.00e+00  (5s)
+s=15 K=3 forms=33  (I)  all n != 1 : margin -3.97e-10  (10s)
+s=15 K=3 forms=33  (II) odd n >= 3: margin -2.70e-09  (10s)

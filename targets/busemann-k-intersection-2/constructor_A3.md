@@ -105,3 +105,16 @@ C ||h_j||_p^s <= 1/2, so ||h_j||_p -> 0. Hence dist(T^jf) = dist(1+h_j) -> 0 and
 For star bodies: dist(f_K) <= d(K)^{1/p}, T(f_K) is a positive multiple of f_{I_kK} if I_kK exists, and d(K) <= C dist(f_K) for small dist (part 2, Section 3). []
 
 *Corollary.* If the orbit T^j(f) of some f enters the delta_0-neighbourhood of Theorem H, then R(f) <= 1; so the conjecture holds for every star body K whose orbit comes close to an ellipsoid in volume.
+
+## Errata after the audit (22 December 2026, 06:12 PT)
+
+The text above is unchanged (md5 without this section: 870a209839660632e9e9d3ac586eab38). Corrections required by `audit_hostile_A3.md`.
+1. Section 4 (Theorem H), step (2): the pointwise bound |r(u)| <= C|u|^{1+s} is false for large |u| if q > 3. Correct: |r(u)| <= C(|u|^{1+s} + |u|^{q-1}). The bound ||r(Lambda h)||_p <= C ||h||_p^{1+s} for ||h||_p <= 1 remains
+   true, because (1+s)p <= q, (q-1)p = q and q-1 >= 1+s; nothing else changes.
+2. Section 4, step (5): c_j has the sign of a_j. Used are only lambda_j > 0 and |a_j| |det A_j|^{1/p} = ||g_j||_p/||1+h_j||_p >= 1/(1+C delta_1).
+3. Credit for Theorem E: M. Christ, arXiv:1506.00153, Theorem 2.6 (the L^q norm of the Fourier transform of indicator functions, q near an even integer m >= 4; the same scheme).
+4. Credit for Proposition G: class reduction of Schneider and Lutwak for projection bodies (Ortega-Moreno and Schuster, Adv. Math. 392 (2021) 108017, Proposition 1.1).
+5. Lemma 6, second inequality: for m >= 6 use the Brascamp-Lieb-Luttinger inequality.
+6. Stronger form of Theorem E: V_k(K) <= exp(-c d(K)^2) V_k(B_K) for all star bodies and |k - n/m| <= eps, m >= 4 even (audit, Section 4.1; blind reconstruction, Section 6). For odd m >= 3 the same for all K whose transform is
+   nonnegative (blind reconstruction, Section 6; for m > n, where this is no restriction, also audit, Section 4.2).
+Theorem H is not covered by the blind reconstruction; it is audited once and is not on the sheet.

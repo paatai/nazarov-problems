@@ -29,3 +29,12 @@ $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-\frac1{2\pi}(\int_{C_u}\partial_u\
 * This is the second-order form of a companion question: sections (or chords) through a FIXED point constant, and projections constant. For chords in $\mathbb R^3$ this is Question 13
   (Gardner) of the survey of Ryabogin, Yaskin and Zvavitch, stated there directly after Bonnesen's question. Exact form for sections: with $\rho^{d-1}=1+y$, $y$ odd, the area vector of $K$ in
   direction $\theta$ is $(1+y)\theta-\nabla y/(d-1)$, linear in $y$. Now trying: ball characterization for both pairs, first near the ball, then globally.
+
+## State 06:20 PT: a global theorem for the companion question
+
+**Claim (to be written up).** Let $K\subset\mathbb R^3$ be a convex body with $o$ in its interior, all chords through $o$ of equal length, all projections of equal area. Then $K$ is a ball centred at $o$.
+(Question 13 of the survey of Ryabogin, Yaskin, Zvavitch, asked by Gardner.) The same for central sections of equal area instead of chords.
+
+Plan: $S_K+S_{-K}=2r^2\sigma$; $Q=\operatorname{ess\,sup}s_K/h_K^2$ ($s_K$ = product of the principal radii as a function of the normal). (A) $\Delta\log\rho\le2(1-Q^{-1/2})-(3Q^{-1/2}-1)|\nabla\log\rho|^2$;
+isoperimetry on $S^2$ gives an upper bound $r^2-1\le D(Q)$ and $\rho\ge4^{-(1-Q^{-1/2})}$ for $Q\le9$. (B) At a normal where $Q$ is attained, the relation between the curvatures at the two ends of a chord gives a lower bound for
+$r^2-1$, larger than $D(Q)$ for every $Q>1$. So $Q\le1$ and $K$ is a ball. Numerically the two bounds differ by a factor $\ge1.3$ for all $Q$.

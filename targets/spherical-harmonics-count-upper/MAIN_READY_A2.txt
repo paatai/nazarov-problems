@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Target spherical-harmonics-count-upper (N089), supplement A2 ready: 22 December 2026, 06:09 PT.
+md5 constructor_A2.md: 2b04ed213471a15aec3cc5b109db25a0      (constructor_A.md is unchanged: 3d27bee5db7983b3058d04d1ff126034)
+
+Theorem 5: length of Z(f) <= (2 pi/t) ( (1/2) log P_n(cosh 2t) + kappa(f) ) for all t > 0, kappa(f) = log of (quadratic mean / geometric mean) of |f|. So harmonics with kappa(f) <= K have at most (Theta(K)/j_{0,1} + o(1)) n^2 nodal components with an explicit Theta(K) < 1, e.g. 0.357 n^2 for K = 1/2.
+Short (one page). Independent of Theorem 3. No explicit bound below 1/j_{0,1} for all f is claimed.

@@ -1,0 +1,1 @@
+n=3, lambda=0, 24 random sums of 2-6 truncated poles: smallest (||M_0 f||^3-||f||^3)/sup(r mean)^3 = [0.02 0.03 0.03 0.04]  largest: 1.0  range of ||f||^3/sup^3: 10.4 .. 34.8

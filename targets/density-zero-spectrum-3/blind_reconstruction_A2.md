@@ -105,3 +105,40 @@ Proof. Let P = 2π/T, h_t(x) = Σ_nF̂(x+nT)e^{inTt} for |x| ≤ W, and H_t(u) =
  The first step, that phases which respect additive quadruples of the spectrum preserve indicator functions, is elementary; I did not find the theorem in the literature.
 - *Theorem 1.* Trivial as stated (Section 1.1), so no question of novelty arises. Theorem 1′ is a standard limit argument with independent frequencies.
 - *Verdict.* Theorem 2 and Corollary 3: new as far as I can tell, on the basis of five web searches (06:04–06:06); this was not a systematic review.
+
+---
+
+## 6. Addendum: Theorem 1, version 2 (added 22 December 2026, 06:15 PT, at the request of the coordinator)
+
+Source of the statement: `MAIN_READY_A2.txt` (md5 b5f9326d9787376024e643485ca34497), read at 06:10 PT; no other file was opened for it.
+
+> **Theorem 1 (version 2).** Let B_N ∈ H¹(ℝ), N ∈ ℤ^{(∞)}, Σ_N‖B_N‖²_{H¹} < ∞. Let λ^{(k)}, k = 1, 2, …, be real sequences such that (a) |N·λ^{(k)}| → ∞ as k → ∞ for every fixed N ≠ 0, and (b) for every k the numbers N·λ^{(k)}, over the N with B_N ≠ 0, have mutual distances at least 1. Then the series F_k = Σ_NB_N(t)e^{i(N·λ^{(k)})t} converge in L²(ℝ). If every F_k is {0,1}-valued almost everywhere, then all B_N = 0.
+
+**Verdict: VALID**, complete proof below. The statement is not trivial: the F_k need not be continuous, and without (a) it is false (6.5).
+
+Let 𝒩 = {N : B_N ≠ 0}, β(t) = Σ_N|B_N′(t)|² ∈ L¹(ℝ), and for finite R ⊂ 𝒩 let ε_R = Σ_{N∈𝒩∖R}‖B_N‖²_{H¹}. So ε_R → 0 along an increasing sequence of finite sets that exhausts 𝒩.
+
+**6.1. Convergence, uniformly in k.** *Let μ_N, N ∈ 𝒩′ ⊂ 𝒩, be real numbers with mutual distances ≥ 1. Then ‖Σ_{N∈𝒩′}B_Ne^{iμ_Nt}‖₂² ≤ C₀Σ_{N∈𝒩′}‖B_N‖²_{H¹} for finite 𝒩′, C₀ = 1+π coth π.* The Fourier transform of the sum is Σ_NB̂_N(x−μ_N). By the Cauchy–Schwarz inequality its square is at most
+ Σ_N|B̂_N(x−μ_N)|²(1+(x−μ_N)²) · Σ_N(1+(x−μ_N)²)^{−1}.
+For each integer n ≥ 0 at most two of the μ_N satisfy n ≤ |x−μ_N| < n+1 (one on each side). So the second factor is at most 2Σ_{n≥0}(1+n²)^{−1} = C₀. Integrate over x and use ‖B‖²_{H¹} = (1/2π)∫(1+x²)|B̂(x)|²dx. ∎
+By (b) this applies to μ_N = N·λ^{(k)}. So the series F_k converges in L² (unconditionally), and for F_k^R = Σ_{N∈R}B_Ne^{i(N·λ^{(k)})t}
+ (6.1) ‖F_k−F_k^R‖₂² ≤ C₀ε_R for every k and every finite R ⊂ 𝒩.
+
+**6.2. The limit object.** On ℝ×𝕋^ℕ, with the product of Lebesgue measure and the normalized Haar measure, let G(t,θ) = Σ_{N∈𝒩}B_N(t)e^{iN·θ} and G_R(t,θ) = Σ_{N∈R}B_N(t)e^{iN·θ}. The characters e^{iN·θ} are orthonormal, so the first series converges in L², and ‖G−G_R‖² = Σ_{N∈𝒩∖R}‖B_N‖₂² ≤ ε_R.
+*Claim: if every F_k is {0,1}-valued a.e., then G is {0,1}-valued a.e.* Let D = {0,1} and Φ(t,θ) = η(t)dist(G_R(t,θ),D)², where η ∈ C_c(ℝ), 0 ≤ η ≤ 1. Φ is continuous, depends on finitely many coordinates of θ only, and vanishes for t outside a compact interval J. Hence it is a uniform limit of functions P(t,θ) = Σ_Mψ_M(t)e^{iM·θ} (finite sums, ψ_M ∈ C_c(ℝ) with support in J), for instance of its Fejér means in θ.
+For such P, by (a) and the Riemann–Lebesgue lemma, ∫P(t,tλ^{(k)})dt = Σ_M∫ψ_M(t)e^{i(M·λ^{(k)})t}dt → ∫ψ_0dt = ∬P dθdt as k → ∞. So the same limit relation holds for Φ. As G_R(t,tλ^{(k)}) = F_k^R(t) and F_k(t) ∈ D for a.e. t, (6.1) gives
+ ∬Φ dθdt = lim_k∫η(t)dist(F_k^R(t),D)²dt ≤ sup_k‖F_k^R−F_k‖₂² ≤ C₀ε_R.
+Let η increase to 1: ∬dist(G_R,D)²dθdt ≤ C₀ε_R. Since dist(G,D) ≤ dist(G_R,D)+|G−G_R|, we get ∬dist(G,D)²dθdt ≤ 2(C₀+1)ε_R, and ε_R can be made as small as we like. ∎
+
+**6.3. Conclusion.** For s < t we have |B_N(t)−B_N(s)|² ≤ (t−s)∫_s^t|B_N′|², so by Parseval in θ
+ (6.2) ‖G(t,·)−G(s,·)‖²_{L²(𝕋^ℕ)} = Σ_N|B_N(t)−B_N(s)|² ≤ (t−s)∫_s^tβ.
+(Σ_N|B_N(t)|² < ∞ for every t, since ‖B_N‖_∞ ≤ ‖B_N‖_{H¹}.) So t ↦ G(t,·) is continuous with values in L²(𝕋^ℕ). By 6.2, G(t,·) is {0,1}-valued a.e. for a.e. t, hence, by continuity, for every t: G(t,·) = 1_{A_t}. The left side of (6.2) is therefore |A_t△A_s|, and this is a metric. Divide [a,b] into n equal intervals:
+ |A_b△A_a| ≤ Σ_{i=1}^n|A_{t_i}△A_{t_{i−1}}| ≤ ((b−a)/n)∫_a^bβ → 0 as n → ∞.
+So Σ_N|B_N(b)−B_N(a)|² = 0 for all a < b. Every B_N is constant, and B_N ∈ L²(ℝ), so B_N = 0. ∎
+
+**6.4. Remarks.** 1. (b) is used only in (6.1). It is enough that the number of N ∈ 𝒩 with N·λ^{(k)} ∈ [x,x+1] is bounded uniformly in x and k. 2. {0,1} can be replaced by any finite set D ⊂ ℂ: in 6.3 use |{θ : G(t,θ) ≠ G(s,θ)}| ≤ d^{−2}‖G(t,·)−G(s,·)‖², d the smallest distance in D. 3. H¹ can be replaced by H^σ with σ > 1/2: in 6.1 use the weight (1+x²)^σ, and replace 6.3 by Step 3 of Section 2 for
+ ω(h) = ∫_ℝ|A_{t+h}△A_t|dt = (1/2π)∫|e^{ihx}−1|²Σ_N|B̂_N(x)|²dx, which is subadditive in h and o(h), because ∫|x|Σ_N|B̂_N(x)|²dx < ∞. 4. It is enough that the F_k are {0,1}-valued for infinitely many k.
+
+**6.5. Hypothesis (a) is needed.** Let S be any set with 0 < |S| < ∞, let B_n, n ∈ ℤ, be the function with Fourier transform (1_S)^(x+n) for |x| ≤ 1/2 and 0 otherwise, and N = (n,0,0,…), λ^{(k)} = (1,0,0,…). Then Σ‖B_n‖²_{H¹} ≤ (5/4)|S|, (b) holds, and F_k = Σ_nB_n(t)e^{int} = 1_S for all k.
+
+**6.6. Relation to the rest of this report.** The case of finitely many N is contained in Theorem 1′. The new point is the replacement of absolute by square summability, which is possible because of (b). Theorem 2 and Corollary 3 are stated in `MAIN_READY_A2.txt` as before; the verdicts above stay. Numerical evidence for 6.1, 6.2 and 6.5: `code_blind_A2/checks_v2.py` (output `checks_v2.out`).

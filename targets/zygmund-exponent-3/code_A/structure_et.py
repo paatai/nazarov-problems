@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 """Structure of the best sets found for Erdos-Turan blocks: where are the components?"""
 import math, sys
 import numpy as np

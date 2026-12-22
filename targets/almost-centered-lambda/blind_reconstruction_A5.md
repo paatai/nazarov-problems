@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A5, level 1 — the endpoint p = n/(n−2) for balls (N029)
 
-22 December 2026, PT. Statements read at 05:52 (`blind_statements_A5.md`, md5 a0a30f85a8c95f56cdc641a9ac390b88). All proofs were complete on paper at about 06:00; this file was written after that and before any search of the literature. Read in the repository: only that file. Nothing else in the folder, no other target or paper on this topic, no sheet and no git history was opened.
+22 December 2026, PT. Statements read at 05:52 (`blind_statements_A5.md`, md5 a0a30f85a8c95f56cdc641a9ac390b88). All proofs were complete on paper at about 06:00; Sections 1–6 were written after that and saved at 06:04, before any search of the literature (Section 8, from 06:09 on). Read in the repository: only that file. Nothing else in the folder, no other target or paper on this topic, no sheet and no git history was opened.
 
 ## 1. Verdict
 
@@ -17,7 +17,7 @@ No correction of a statement is needed.
 
 **Route.** In the variable t = log|y−x| the weight |y|^{−(n−2)} becomes 1, the norm of L^{p₀} becomes the norm of L^{p₀}(dt), and the mean over a ball B(y,ϱ|y|) becomes a convolution with a probability measure that has a *drift*. So f+g ≥ (means of f) says that u is almost superharmonic for a random walk with drift. Theorem 1 follows from one explicit test function (a truncated exponential). For λ > 0 the ball is a dilate of a centred one, which gives a gain e^{(n−2)ℓ}, ℓ ≈ λ, per step; this gain is turned into the exponent β by an exponential change of measure. For the lower bound in Theorem 3 the gain cλ‖f‖^p is compared with a loss from convolution. The loss is bounded by the part of the deviation g that already exists for λ = 0; this is an inequality for a second order differential operator in one variable (Lemma 3).
 
-**Imported:** the Hardy–Littlewood maximal theorem and Lebesgue's differentiation theorem; the mean value property of harmonic functions and the mean value inequality for superharmonic functions.
+**Imported:** the Hardy–Littlewood maximal theorem (p > 1), Lebesgue's differentiation theorem, the mean value property of harmonic functions, the mean value inequality for superharmonic functions, and Young's inequality for convolutions.
 
 **Notation.** γ = n−2 ≥ 1, p = p₀ = n/γ, q = p−1 = 2/γ. |S| is the measure of the unit sphere, |B| = |S|/n. ⨍ is a mean value. C, c > 0 depend only on n. ϱ = 1/5 throughout, and e₁ is a unit vector.
 
@@ -141,7 +141,7 @@ In the same way (2.1) for λ gives
 
 ∫a^qz⁺ = γ∫a^qZ−∫a^qZ′ = ∫a^{q−1}(γa+qa′)Z.
 
-Let E = {a′ < −γa/(2q)}. Outside E, γa+qa′ ≥ γa/2. On E, (i) gives a < (2q/γ)(a′)⁻ ≤ CZ, so there a^{q−1}|γa+qa′|Z ≤ Ca^qZ ≤ CZ^p. Hence (γ/2)∫_{ℝ∖E}a^qZ ≤ ∫a^qz⁺+C∫Z^p, and ∫_Ea^qZ ≤ C∫Z^p. With (ii),
+Let Y = {t : a′(t) < −γa(t)/(2q)}, the set where a drops fast. Outside Y, γa+qa′ ≥ γa/2. On Y, (i) gives a < (2q/γ)(a′)⁻ ≤ CZ, so there a^{q−1}|γa+qa′|Z ≤ Ca^qZ ≤ CZ^p. Hence (γ/2)∫_{ℝ∖Y}a^qZ ≤ ∫a^qz⁺+C∫Z^p, and ∫_Ya^qZ ≤ C∫Z^p. With (ii),
 
 ∫a^qZ ≤ C∫a^qz⁺.
 
@@ -159,14 +159,29 @@ The last term of (6.4) contributes at least −C∫w(t+ℓ)^q|z(t)|dt ≥ −C�
 
 *Here monotonicity enters.* If m is non-increasing, then for t−1 ≤ s ≤ t we have u(s) = e^{γs}m(e^s) ≥ e^{−γ}u(t). So w(t) ≥ ∫_{t−1}^tφ(t−s)u(s)ds ≥ cu(t), and (6.5) gives D_λ ≥ cλ∫u^p, that is, ‖M_λf‖_p^p ≥ (1+cλ)‖f‖_p^p for 0 ≤ λ ≤ λ₁. For λ₁ < λ ≤ 1 use M_λf ≥ M_{λ₁}f and cλ₁ ≥ cλ₁λ. ∎
 
-*Remark 6.1.* (6.5) holds for every radial 0 ≤ f ∈ L^p, without monotonicity: ‖M_λf‖_p^p−‖f‖_p^p ≥ cλ‖φ∗u‖^p_{L^p(ℝ)} for 0 ≤ λ ≤ 1. The bounds of Theorem 3 show that the order λ is right in the class of radial non-increasing functions.
+*Remark 6.1.* (6.5) holds for every radial 0 ≤ f ∈ L^p, without monotonicity: ‖M_λf‖_p^p−‖f‖_p^p ≥ cλ‖φ∗u‖^p_{L^p(ℝ)} for 0 ≤ λ ≤ 1. The two parts of Theorem 3 together show that the order λ is right in the class of radial non-increasing functions: the best constant A(λ) in ‖M_λf‖_p ≥ A(λ)‖f‖_p in this class satisfies 1+cλ ≤ A(λ) ≤ (1+λ)ⁿ.
 
 ## 7. Tests and special cases
 
 *By hand.*
-- *Theorem 1, model case.* For f(y) = |y|^{−(n−2)}1_{ε<|y|<L} and x = 0, b(0,r) = 1 for eε < r < L, so for λ = 0 no decay of b(x,er)/b(x,R) can be expected, and β(0) = 0 is right. For f(y) = |y|^{−(n−2)+β′}, 0 < β′ < n−2 (cut off far away), b(0,er)/b(0,R) ≈ (er/R)^{β′}; the function satisfies M_λf ≤ f on the range in question only if λ ≤ Cβ′, which agrees with β ≈ λ.
+- *Theorem 1, model case.* For f(y) = |y|^{−(n−2)}1_{ε<|y|<L} and x = 0, b(0,r) = 1 for eε < r < L, so for λ = 0 no decay of b(0,er)/b(0,R) can be expected, and β(0) = 0 is right. For f(y) = |y|^{−(n−2)+β′}, 0 < β′ < n−2 (cut off far away), b(0,er)/b(0,R) ≈ (er/R)^{β′}; the function satisfies M_λf ≤ f on the range in question only if λ ≤ Cβ′, which agrees with β ≈ λ.
 - *R = e²r* is allowed: then [t₀,t₀+1] and [T−1,T] have one common point, and the proof works.
 - *Corollary 2.* For f = 1_{B(0,1)} both sides are comparable to 1. For f = min(1,|x|^{2−n})1_{|x|<R} the left side stays between two positive constants and D ≤ C by Section 5, while ‖f‖_p^p → ∞. So Corollary 2 cannot be improved to D ≥ c‖f‖_p^p.
 - *Theorem 3.* λ = 0: trivial. The values n = 3 (q = 2), n = 4 (q = 1) and n ≥ 5 (q < 1) are all covered; for q < 1 the power a^{q−1} is harmless, since a > 0.
 
-*Numerical* (`code_blind_A5/`, evidence only). `check_kernel.py`: Lemma 1 for n = 3, 4, 5, 8 (total mass, Λ(γ) = 0, Λ > 0, monotonicity of χ, formula (d)), errors below 10⁻¹⁴. `check_lemma3.py`: Lemma 3 for a = E_A∗E_A∗u with 400 random u for each of n = 3, 4, 5, 8: the ratio of the two integrals is at most 16.4, 5.4, 3.8, 2.6.
+*Numerical* (`code_blind_A5/`, evidence only; no proof uses it).
+- `check_kernel.py`: Lemma 1 for n = 3, 4, 5, 8 (total mass, Λ(γ) = 0, Λ > 0, monotonicity of χ, formula (d)); errors below 10⁻¹⁴.
+- `check_lemma3.py`: Lemma 3 for a = E_A∗E_A∗u with 400 random u for each of n = 3, 4, 5, 8; the ratio of the two integrals is at most 16.4, 5.4, 3.8, 2.6.
+- `check_theorems.py`: M_λf is computed directly for radial f, n = 3, 4, 6. *Theorem 3:* the smallest value of (‖M_λf‖_p^p−‖f‖_p^p)/(λ‖f‖_p^p) over 120 non-increasing f (truncated extremal functions, powers near |x|^{−(n−2)}, step functions) and λ = 0.02, 0.05, 0.2, 1 is 0.47, 1.84, 5.75. *Theorem 1:* for 60 random radial f, all r, R and λ = 0, 0.001, 0.003 the left side is at most 15.5 times the right side with C = 1, without systematic growth in R/r. *Corollary 2:* sup_r b(0,er)^p ≤ 35.1 D, 8.6 D, 3.5 D for these f.
+- An early version of the test of Lemma 3 gave wrong values because of a rounding error at the centre of the grid; it was found with the identity ∫a^qz = −q∫a^{q−1}(a′)², which now holds up to 10⁻⁶.
+
+## 8. Literature
+
+Searched after the proofs were on file. No text from an older public copy of this repository appeared.
+
+- *Source of the problem.* P. Ivanisvili, B. Jaye, F. Nazarov, *Lower bounds for uncentered maximal functions in any dimension*, Int. Math. Res. Not. IMRN 2017, no. 8, 2464–2479 (arXiv:1602.05895): ‖M_λf‖_p ≥ A(n,p,λ)‖f‖_p with A > 1 for λ ∈ (0,1] and all p ∈ (1,∞). They write that the dependence on λ in their argument is essentially qualitative (compactness).
+- *λ = 0, fixed points.* S. Korry, Collect. Math. 52 (2001), 289–294: M₀ has a non-constant fixed point in L^p if and only if n ≥ 3 and p > n/(n−2). So at p = n/(n−2) there is none; this is contained in Remark 3.2 and in Corollary 2, which are quantitative. J. Martín and J. Soria (arXiv:math/0409017) treat rearrangement invariant spaces; at the endpoint weak L^{n/(n−2)} has fixed points. S. Zbarsky (arXiv:1908.08487) proves ‖M₀f‖_p ≥ (1+ε)‖f‖_p for all p < ∞ if n ≤ 2; for n ≥ 3 he proves that there are no fixed points for p ≤ n/(n−2), without a quantitative statement.
+- *Theorem 1 for λ = 0 and g = 0* is a weak form of a classical fact: for a positive superharmonic function s^{n−2}·(mean over a sphere of radius s) is non-decreasing in s.
+- *Radial decreasing functions.* arXiv:2210.09649 determines the best weak type (1,1) constant (1+λ)ⁿ of M_λ in this class. The inequality M_λ ≤ (1+λ)ⁿM₀ behind the upper bound in Theorem 3 is elementary.
+
+**Verdict.** Theorem 1, Corollary 2 and the lower bound in Theorem 3 (the order λ at the endpoint p = n/(n−2)): new as far as I can tell. The upper bound in Theorem 3 is elementary. The tools (logarithmic variable, a test function for a random walk with drift, exponential change of measure) are standard.

@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Evidence for the remark on critical chains (Section 8).  Floating point; not used in any proof.
+"""Evidence for Remark 9.3.  Floating point; not used in any proof.
 
 S = {1/2, 3/2, ..., L - 1/2}; all integers in [-g, L + g], g = delta * L, are free.  Among all systems Psi_lambda (lambda in S) of
 functions sum_n x_n e(-n t), n in [-g, L + g], that are biorthogonal to the exponentials with frequencies in S and vanish at +-1/2,

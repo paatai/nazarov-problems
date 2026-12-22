@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 Mian-Chowla 20 (span 474), mu=0.1: arc 1.553, best multi-component 1.202 (3 comps)
 Mian-Chowla 20 (span 474), mu=0.05: arc 1.440, best multi-component 1.188 (4 comps)
 Mian-Chowla 20 (span 474), mu=0.03: arc 1.198, best multi-component 1.122 (3 comps)

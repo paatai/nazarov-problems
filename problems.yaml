@@ -5703,29 +5703,36 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open. Verified: no indicator function of a set of finite positive measure has its spectrum in Lambda + [-W, W] when Lambda together with Lambda + Lambda is 4W-separated (no growth or arithmetic hypotheses; new in this generality, although the density-zero examples of such sets known so far are already excluded, for all functions, by periodization arguments or by the 1993 inequality of Nazarov); and on Riesz skeletons with Lambda + Lambda 4W-separated the space of functions with spectrum in Lambda + [-W, W] has no zero divisors, so the support of any example is recurrent (new as far as we can tell). Spectra in fast lacunary sets and in sets of bounded total degree are excluded for all functions, by known arguments (periodic gaps; Nazarov 1993). Second pass: Riesz skeletons to which the theorem on indicators applies and which escape all known exclusions exist, e.g. k_j = W(11/2)^j (every non-Pisot ratio above 4A+1 works; Pisot and integer ratios and fast growth fail), via a density criterion of Berend (1990); on them limits of product-type functions are nonzero almost everywhere and the Zak fibres grow polynomially (the application to this setting new as far as we can tell).'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. For every function ω(R) → ∞ there is a nonzero real function F on ℝ, integrable, continuous and bounded, that vanishes off a set of finite measure and satisfies |spec F ∩ (x−R, x+R)| ≤ ω(R) for all real x and all R ≥ R₀. In particular the spectrum of F has uniform density zero, which answers the question of Nazarov and Olevskii as it is posed (F in L²(ℝ)). Best possible: ω cannot be bounded, because support and spectrum cannot both have finite measure (Benedicks 1985). F can have a spectral gap around 0 and a support of arbitrarily small measure. Idea: a high-frequency factor cuts a function down to a small set; the tiny remainder is divided into countably many pieces whose spectra are intervals of one fixed length; every piece gets its own frequency, and the frequencies are chosen after all sizes. New as far as we can tell; the single step is the basic device of Men’shov’s correction theorem. Open: the same question for INDICATOR functions F = 1_S (the example of Nazarov and Olevskii for the density in (−R, R) is one, ours is not), and even whether D*(spec 1_S) < 1 is possible, where D* is the uniform density. Earlier results of this project: no indicator function of a set of finite positive measure has its spectrum in Λ + [−W, W] if Λ ∪ (Λ+Λ) is 4W-separated; on separated Riesz skeletons functions with such spectra have no zero divisors, so their supports are recurrent.'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
+  - label: 'A. B. Aleksandrov, St. Petersburg Math. J. 19 (2008) — related: for p < 1 functions with sparse spectra are dense in L^p; one frequency for each piece of bounded bandwidth'
+    url: https://doi.org/10.1090/S1061-0022-08-01001-7
+    locator: Theorem 5.12
+  - label: 'P. Ivanisvili, S. V. Kislyakov, J. Math. Sci. 172 (2011) — related: correction on a small set to a function with sparse spectrum; the prescribed set contains arbitrarily long intervals'
+    url: https://doi.org/10.1007/s10958-010-0192-7
+    locator: Section 1.1
   - label: 'B. Jaye, M. Mitkovski, Int. Math. Res. Not. IMRN 2022 (after Bourgain–Dyatlov 2018) — uniqueness for fractal (φ-regular) spectra: a nonzero function with such a spectrum cannot vanish on intervals of a fixed length that lie at bounded distances from each other'
     url: https://doi.org/10.1093/imrn/rnab075
     locator: Thm 1.6 (numbering of arXiv:1808.02149v4)
   - label: S. Bertolini, E. Florit-Simon, L. Liehr, M. A. Taylor, arXiv preprint (2026) — explicit discrete uniqueness sets of frequencies for all supports of measure less than 1
     url: https://arxiv.org/abs/2609.20805
     locator: Thm 1.1
-  target: density-zero-spectrum
-  progress: partial
-  result: partial
-  short_title: Sparse spectra excluded for functions supported on sets of finite measure
+  target: density-zero-spectrum-3
+  progress: full
+  result: solved
+  short_title: A nonzero function that vanishes off a set of finite measure can have a spectrum of uniform density zero, with arbitrarily slow growth (open for indicator functions)
   keywords:
   - uncertainty principle
   - Fourier spectrum
   - uniform density
   - sets of finite measure
-  - Riesz products
+  - sparse spectrum
+  - correction theorems
   - indicator functions
+  - Riesz products
   - zero divisors
-  recorded: '2026-12-07 22:57 PT'
-  recorded_commit: 'aaeca029'
+  recorded: '2026-12-22 06:12 PT'
 - id: N162
   slug: lebesgue-constants-of-leja-points-in-the-complex
   title: Lebesgue constants of Leja points in the complex plane

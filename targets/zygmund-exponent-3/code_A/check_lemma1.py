@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 """Sanity check of the combinatorics of Lemma 1 and of the closure (no functions involved):
 random arc-sets F on the circle, theta-closure, thickness, median scale, disjointness of J_c^+-,
 gain |G_1| >= (1+theta/16)|G|, and |E'| >= |G|/4 for random shift tuples."""

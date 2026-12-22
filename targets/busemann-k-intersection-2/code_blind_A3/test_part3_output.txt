@@ -34,3 +34,8 @@ E. C1: max of R_k over random bodies, k near n/m
    n= 8 m=6 (k near 1.333): max R = 0.9999999973
    n=12 m=4 (k near 3.000): max R = 0.9999999974
    n=12 m=6 (k near 2.000): max R = 0.9999999998
+F. Theorem 5, n = 2: dist is bounded from above by minimization over a f_E, so the quotient is a lower bound for -log R/dist^2
+   m=4 (k near 0.500): 120 functions (58 with changes of sign), max R = 0.99992856, max dist = 0.902, min -log R/dist^2 >= 0.0994
+   m=6 (k near 0.333): 120 functions (53 with changes of sign), max R = 0.99984878, max dist = 0.917, min -log R/dist^2 >= 0.0237
+   m=3 (k near 0.667): 120 functions (56 with changes of sign), max R = 0.99996109, max dist = 0.700, min -log R/dist^2 >= 0.1175
+   m=5 (k near 0.400): 120 functions (73 with changes of sign), max R = 0.99980532, max dist = 0.709, min -log R/dist^2 >= 0.1136

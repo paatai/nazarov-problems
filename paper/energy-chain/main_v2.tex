@@ -89,7 +89,7 @@ On a finite ring the chain relaxes to a constant.
 Let $N\ge2$, let the indices be taken modulo $N$, and let $u\colon[0,\infty)\to[0,\infty)^N$ solve $u_k'=u_{k-1}^2-u_ku_{k+1}$ for $k\in\Z/N$. Then $u_k(t)\to\bigl(\frac1N\sum_iu_i(0)^2\bigr)^{1/2}$ as $t\to\infty$, for every $k$. In particular every periodic, quasi-periodic or recurrent nonnegative solution on a ring is constant.
 \end{mainproposition}
 
-A periodic Volterra lattice with at least three sites has nonconstant periodic orbits, so by Proposition~\ref{p:ring} the flow on a ring with at least three sites is not orbitally equivalent to it. The chain is a dissipative system: it has one conserved density and one entropy whose production has a sign.
+So the chain on a ring is dissipative: it has one conserved density and one entropy whose production has a sign. For comparison, the periodic Volterra lattice $a_k'=a_k(a_{k+1}-a_{k-1})$, $k\in\Z/N$, on positive states conserves $\sum_ka_k$ and $\prod_ka_k$ and preserves the volume $\prod_kda_k/a_k$. By Poincar\'e's recurrence theorem almost every orbit is recurrent in both time directions, and for $N\ge3$ almost every orbit is nonconstant. By Proposition~\ref{p:ring}, for $N\ge3$ the flow of our chain on a ring is therefore not orbitally equivalent to this lattice.
 
 \begin{remark}\label{r:more}
 (a) The proof of Theorem~\ref{t:main} also shows that long windows have bounded average energy: there is an absolute constant $C$ such that $\sum_{k=i+1}^{i+n}u_k(t)^2\le2n+Cn^{99/100}$ for all $n\ge1$, $i\ge-1$ and $t\ge0$ (Remark~\ref{r:windows}). The factor $2$ comes from the crude bound $u_0\le3/\sqrt2$ at the forced end. (b) For a fixed site there is an explicit bound with an elementary proof: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (Lemma~\ref{l:end}). So the value $100$ is correct at the sites $k\le6801$.
@@ -121,14 +121,14 @@ a discrete form of the fourth-moment inequality of De~Lellis, Otto and Westdicke
 \subsection{Relation to the literature}\label{ss:lit}
 \emph{Dyadic models.} The chain belongs to the family of dyadic (or shell) models of the energy cascade in turbulence; see the survey \cite{CDF} and, for the physics literature, \cite{Bif}. In the form used in \cite{KZ} the inviscid dyadic model reads $a_j'=\lambda^ja_{j-1}^2-\lambda^{j+1}a_ja_{j+1}$ with $\lambda>1$. Such equations go back to Desnyansky and Novikov \cite{DN}. Katz and Pavlovi\'c \cite{KP} introduced a tree version as a model of the Euler equations, Friedlander and Pavlovi\'c \cite{FP} a related vector model, and Waleffe \cite{Wal} studied the chain. For these models and their forced and viscous variants there are results on blow-up \cite{Ch,FP,JL,KP,KZ,Wal}, on uniqueness, energy dissipation, fixed points, attractors and regularizing effects \cite{BFM10,BFM,CFP1,CFP2,CZ}, and on regularity \cite{BM,BMR,KZ}. In all of them except \cite{BFM10} the coefficients grow geometrically.
 
-Nazarov's chain is the case $\lambda=1$ with a bounded forcing and bounded data, which typically have infinite energy. It is formally the case $A=1$, $\delta=0$ of the dissipative model in Nazarov's unpublished note \cite{NazK}, which assumes $A>1$ and $\delta>0$; the note remarks that ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' Tao \cite{Tao} attributes the global regularity of the dissipative Katz--Pavlovi\'c model to ``an unpublished argument of Nazarov''. For $\lambda=2^\beta$, invariant regions for pairs of neighbouring sites give sup bounds \cite{BM,BMR}. These arguments use the strict imbalance between the gain and the loss coefficients, which is absent at $\lambda=1$. The only result that we know for $\lambda=1$ is the uniqueness theorem of Barbato, Flandoli and Morandin \cite{BFM10}, which allows coefficients $0\le k_n\le C2^n$, in particular constant ones, but concerns unforced data of finite energy. As far as we know, no bound that is uniform in $j$ and $t$ for bounded data of infinite energy was known. An unrefereed preprint of Dai and Yang \cite{DY} proves global $H^1$ regularity for the inviscid Obukhov model; after a renormalization this is $u_k'=u_{k-1}u_k-au_{k+1}^2$ with $a<1$, a different chain.
+Nazarov's chain is the case $\lambda=1$ with a bounded forcing and bounded data, which typically have infinite energy. The exact balance of gain and loss at $\lambda=1$ is essential: for $\lambda>1$ the functions $v_j=\lambda^{j+2}a_j$ solve $v_j'=v_{j-1}^2-\lambda^{-2}v_jv_{j+1}$, and on $\Z$ the solution with $v_j(0)=c>0$ for all $j$ is $v_j(t)=c/(1-(1-\lambda^{-2})ct)$, which blows up. So the analogue of Corollary~\ref{c:scaling}(b) fails for every $\lambda>1$. Nazarov's chain is also formally the case $A=1$, $\delta=0$ of the dissipative model in Nazarov's unpublished note \cite{NazK}, which assumes $A>1$ and $\delta>0$; the note remarks that ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' Tao \cite{Tao} attributes the global regularity of the dissipative Katz--Pavlovi\'c model to ``an unpublished argument of Nazarov''. For $\lambda=2^\beta$, invariant regions for pairs of neighbouring sites give sup bounds \cite{BM,BMR}. These arguments use the strict imbalance between the gain and the loss coefficients, which is absent at $\lambda=1$. The only result that we know for $\lambda=1$ is the uniqueness theorem of Barbato, Flandoli and Morandin \cite{BFM10}, which allows coefficients $0\le k_n\le C2^n$, in particular constant ones, but concerns unforced data of finite energy. As far as we know, no bound that is uniform in $j$ and $t$ for bounded data of infinite energy was known. An unrefereed preprint of Dai and Yang \cite{DY} proves global $H^1$ regularity for the inviscid Obukhov model; after a renormalization this is $u_k'=u_{k-1}u_k-au_{k+1}^2$ with $a<1$, a different chain.
 
 The proof of Lemma~\ref{l:end} uses the weighted identity \eqref{e:half} with weights $\theta^k$. For $\theta=\frac12$, $c\le1$ and without the forcing term, it is an identity of Barbato, Flandoli and Morandin for the difference of two solutions, applied to $u$ and the constant solution $c$; see \cite[proof of Theorem~2.1]{BFM10}. For $\theta=1$ and $u-c\in\ell^2$ it is the constant-coefficient form of the relative-energy estimate of Cheskidov, Friedlander and Pavlovi\'c \cite{CFP2}.
 
 \emph{Conservation laws.} Panov \cite{Pan} proved that one admissible strictly convex entropy characterizes the entropy solution of a scalar conservation law with a strictly convex flux. De~Lellis, Otto and Westdickenberg \cite{DLOW} gave another proof, which uses the Hamilton--Jacobi equation for the primitive; see also \cite{KV} for a proof without Hamilton--Jacobi equations and \cite{CC} for general convex fluxes. The proof of Theorem~\ref{t:main} follows the structure of \cite[Section~4]{DLOW}: the primitive is a subsolution by convexity, and it is a supersolution because the entropy inequality, tested with a suitable function of the primitive, controls the fourth central moment. New are the version for a discrete chain that is not monotone, with exponential weights in place of the test function of \cite{DLOW}, the treatment of neighbouring sites with very different values, and explicit error exponents that are summable over dyadic scales. The chain is not a dispersive scheme in the sense of Goodman and Lax \cite{GL} (see also \cite{LL}): such schemes have a second conserved density, while here the second density has a production of one sign. The centred discretization $2\dot u_n+u_{n+1}^2-u_{n-1}^2=0$ of Burgers' equation, for which blow-up was observed numerically in \cite{SCOHKH}, conserves $\sum_nu_n$ instead of $\sum_nu_n^2$ and does not preserve positivity.
 
 \subsection{What remains open}\label{ss:open}
-It remains open to prove Theorem~\ref{t:main} with an explicit moderate constant, for instance $100$; by Lemma~\ref{l:end} this concerns only the sites $j\ge6802$. In our proof the requirement $\Lambda=\ell_0^{1/25}\ge2048$ alone forces $\ell_0\ge2^{275}$, and the bound for $u_k$ is at least of the order $\ell_0^{1/2}$. In simulations the supremum over all data and forcings is about $1.446$ (Section~\ref{s:num}), so the constant $100$ is probably very generous.
+It remains open to prove Theorem~\ref{t:main} with an explicit moderate constant, for instance with $100$. For the value $100$ only the sites $j\ge6802$ are left, by Lemma~\ref{l:end}. In our proof the requirement $\Lambda=\ell_0^{1/25}\ge2048$ alone forces $\ell_0\ge2^{275}$, and the bound for $u_k$ is at least of the order $\ell_0^{1/2}$. The largest value in our simulations is about $1.446$ (Section~\ref{s:num}), so the constant $100$ is probably very generous.
 
 \subsection*{Organization}
 Section~\ref{s:prelim} contains existence, uniqueness, scaling and the bounds at the forced end and at fixed sites. Section~\ref{s:reduction} reduces Theorem~\ref{t:main} to an estimate at one scale, Proposition~\ref{p:onescale}, which is proved in Sections~\ref{s:energy}--\ref{s:last}. Corollary~\ref{c:scaling} and Proposition~\ref{p:ring} are proved in Section~\ref{s:twosided}. Section~\ref{s:num} reports numerical evidence.
@@ -383,9 +383,9 @@ $S$ is $C^1$ and concave with $S'(v)=\min(1,2/v)$, and $q$ and $g$ are continuou
 S(v)\le v,\qquad S(v)\le\tfrac12(1+v^2),\qquad S'(v)v\le2,\qquad q(v)\le4v,\qquad|g(v)|\le\tfrac{13}3 .
 \end{equation}
 Let $\xi\in\{1,-9\}$, $\kappa>0$ and $\Lambda\ge1$. For $a,b\ge0$ put
-\begin{equation}\label{e:yeK}
+\[
 y=\frac{b^2-\xi}\kappa,\qquad e=e^{-y},\qquad\cK=\cK_\xi(b)=\kappa(1-e),
-\end{equation}
+\]
 \begin{multline}\label{e:F}
 F_\xi(a,b)=\Lambda\Bigl\{(2a^2b-2)(1-S(a))+\kappa\bigl[S'(a)ab-e\,S'(b)a^2\bigr]+\kappa\bigl[q(a)-\tfrac32\bigr]-\kappa e\bigl[q(b)-\tfrac32\bigr]\Bigr\}\\
 +2a^2b-2-3\cK+g(a)-e\,g(b).
@@ -419,9 +419,9 @@ Since $b=z+2\ge2$, $\frac{2z^2}b+xz+\frac{x^2}2\ge\frac{z^2+2xz+x^2}b=\frac{(a-b
 
 \subsection{Decomposition}
 Let $E(a,b)=S'(a)ab+q(a)-\frac32$. Then $S'(b)a^2+q(b)-\frac32=E-\cD$, and \eqref{e:F} becomes
-\begin{equation}\label{e:decomp}
+\[
 F_\xi=\Lambda\,\I+\II,\qquad\I=(2a^2b-2)(1-S(a))+\cK E+\kappa e\,\cD,\qquad\II=2a^2b-2-3\cK+g(a)-e\,g(b).
-\end{equation}
+\]
 By \eqref{e:Sbounds}, $-\frac32\le E\le2b+4a$. Since $1-e^{-y}\le y$, we have $\cK\le b^2-\xi$. Since $y\ge-1/\kappa$, $e\le e^{1/\kappa}\le1.1$, so $g(a)-e\,g(b)\le7.2$. If $b^2\ge\xi$, then $\cK\ge0$; otherwise $\xi=1$, $b<1$ and $-3\cK\le3\kappa(e^{1/\kappa}-1)\le6$. Hence
 \begin{equation}\label{e:II}
 \II\le2a^2b+12,\qquad\text{and}\quad\II\le(2a^2b-2)+8\ \text{ if }b\ge1 .
@@ -589,9 +589,9 @@ Inequality \eqref{e:large} is the reason why large values do no harm. A site who
 \section{The main stage}\label{s:main}
 
 Fix integers $i\ge-1$ and $\ell\le n\le2\ell$, and put $X=i+n\ge\ell-1$. For $-1\le k\le X$ and $0\le s\le t_0$ let
-\begin{equation}\label{e:G}
+\[
 G(k,s)=Q_k(s)-Q_X(t_0)+(X-k)-2(t_0-s).
-\end{equation}
+\]
 This is $Q_k(s)$ minus the value at $(k,s)$ of the plane solution of the constant state $1$ through $(X,t_0)$. Since $\sum_{k=i+1}^{i+n}v_k(t_0)^2=Q_X(t_0)-Q_i(t_0)=n-G(i,t_0)$, Proposition~\ref{p:onescale} is the lower bound
 \begin{equation}\label{e:goal}
 G(i,t_0)\ge-C_1\ell^{99/100}.
@@ -654,7 +654,7 @@ On every time interval on which $y_R$ is constant this is the setting of Section
 \begin{equation}\label{e:Jbound}
 J(s)\le\ell^8e^{(E_1+1)/\kappa}\qquad(s_0\le s\le s_1).
 \end{equation}
-\emph{Initial value.} As $S\ge0$ and $\Sigma(s_0)=0$, \eqref{e:start} gives $J(s_0)\le(2\ell+1)(1+\Lambda)e^{E_1/\kappa}$. \emph{Between jumps of $y_R$}, \eqref{e:Jgrowth} and \eqref{e:ends} give $J'\le\kappa^{-1}3\ell^5e^{(E_1+1)/\kappa}$; the total contribution is at most $3T\ell^5e^{(E_1+1)/\kappa}$. \emph{At a jump}, $y_R$ increases by one; this happens at most $3T+1$ times. The functions $\Sigma$ and $v_k$ are continuous. One site $k_2=y_R(s)$ is added, which contributes at most $(1+\Lambda)\vp_{k_2}$. Possibly one site $k_1-1$ (with the new $k_1$) is removed, which contributes at most $\Lambda\vp_{k_1-1}(S(v_{k_1-1})-1)\le\Lambda(2\ell)^{1/2}\vp_{k_1-1}$. By \eqref{e:ends} for the new $K(s)$, each jump adds at most $\ell^2e^{(E_1+1)/\kappa}$. For $\ell$ large the sum of these contributions is at most $\ell^8e^{(E_1+1)/\kappa}$.
+\emph{Initial value.} As $S\ge0$ and $\Sigma(s_0)=0$, \eqref{e:start} gives $J(s_0)\le(2\ell+1)(1+\Lambda)e^{E_1/\kappa}$. \emph{Between jumps of $y_R$}, \eqref{e:Jgrowth} of Lemma~\ref{l:functional} and \eqref{e:ends} give $J'\le\kappa^{-1}3\ell^5e^{(E_1+1)/\kappa}$; the total contribution is at most $3T\ell^5e^{(E_1+1)/\kappa}$. \emph{At a jump}, $y_R$ increases by one; this happens at most $3T+1$ times. The functions $\Sigma$ and $v_k$ are continuous. One site $k_2=y_R(s)$ is added, which contributes at most $(1+\Lambda)\vp_{k_2}$. Possibly one site $k_1-1$ (with the new $k_1$) is removed, which contributes at most $\Lambda\vp_{k_1-1}(S(v_{k_1-1})-1)\le\Lambda(2\ell)^{1/2}\vp_{k_1-1}$. By \eqref{e:ends} for the new $K(s)$, each jump adds at most $\ell^2e^{(E_1+1)/\kappa}$. For $\ell$ large the sum of these contributions is at most $\ell^8e^{(E_1+1)/\kappa}$.
 
 \emph{Conclusion.} By \eqref{e:Jlower}, \eqref{e:ends} and \eqref{e:Jbound}, $\Phi(s)\le J(s)+\ell^2\vp_{k_1-1}(s)\le2\ell^8e^{(E_1+1)/\kappa}$. So for every $k\in K(s)$ we have $-(G(k,s)+\Sigma(s))/\kappa\le\log\Phi(s)$, that is,
 \begin{equation}\label{e:Gmain}

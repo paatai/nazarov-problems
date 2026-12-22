@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target heat-smoothing-p4 (N213, p = 4, Gauss space), constructor A, SECOND result. Time: Tue Dec 22 06:10:33 AM PST 2026
+Status: PROVED (computer-assisted, exact rational arithmetic, two independent programs) for eight windows of Hermite degrees, in every dimension.
+Thm 1 (blind_statements_A2.md): E f^3 Lf >= lambda E f^4 for all real f with Hermite degrees in [d,D], all dimensions, lambda = .92 (1,3), .89 (1,5), 1.76 (2,4), 1.68 (2,6), 2.57 (3,5), 2.43 (3,7), 3.36 (4,6), 4.10 (5,7).
+Prop 2: each lambda is within 4% of the best constant (explicit one-variable polynomials).
+Thm 3: the criterion (finite semidefinite programs, independent of the dimension). Open: a uniform family of certificates with lambda >= c d for all d and D would prove the conjecture for p = 4 in Gauss space.
+Verification: python3 code_A/check_cert.py code_A/cert_*.json (about one minute).
+md5 of constructor_A2.md: 1347ed0afe1c5d90ca412a5f5a781bc3
+md5 of constructor_A.md (unchanged, first result): 6152e95cdb9cd64dd094e443388b18d1

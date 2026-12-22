@@ -14,6 +14,14 @@
 import numpy as np
 S0 = np.concatenate([-np.logspace(4.5, -3, 260), [0.0], np.logspace(-3, 4.5, 260)])
 
+def log1mprod(le, lb, delta):
+    """log(1-(1-eps)(1-beta)^{1/delta}) from le = log eps, lb = log beta, without underflow"""
+    le, lb = np.broadcast_arrays(np.minimum(le, 0.0), np.minimum(lb, 0.0))
+    small = np.maximum(le, lb) < -25                              # relative error below e^{-24}
+    with np.errstate(divide='ignore', invalid='ignore', over='ignore', under='ignore'):
+        big = np.log(-np.expm1(np.log1p(-np.exp(le))+np.log1p(-np.exp(lb))/delta))
+    return np.where(small, np.logaddexp(le, lb-np.log(delta)), big)
+
 def xj(s, y, Bs, e, delta):
     """x_j(s) for y = left end point, Bs = intervals of B in [y,e), vectorized in s"""
     s = np.asarray(s, float); out = np.empty_like(s)
@@ -21,19 +29,18 @@ def xj(s, y, Bs, e, delta):
     b0 = sum(q-p for p, q in Bs)
     out[z] = 1-(1-y)*(1-b0/(1-y))**(1/delta)
     n = s < 0; t = -s[n]                                   # masses divided by e^{sy}: positive sums, no cancellation
-    m = lambda a, b: np.exp(-t*(a-y))*(-np.expm1(-t*(b-a)))
+    lm = lambda a, b: -t*(a-y)+np.log(-np.expm1(-t*(b-a)))   # logarithms: no underflow for large |s|
     if t.size:
         cuts = [(q, Bs[i+1][0] if i+1 < len(Bs) else 1.0) for i, (p, q) in enumerate(Bs)]     # A-part of [y,1)
-        with np.errstate(divide='ignore'):
-            lognuA = np.log(sum(m(a, b) for a, b in cuts)) - np.log(-np.expm1(-t*(1-y)))
-            # t*V = t*int_x^1 = (1-e^{-t(1-y)}) (1-b/T)^{1/delta};  e^{-t(x-y)} = e^{-t(1-y)} + t V
-            logtV = np.log(-np.expm1(-t*(1-y))) + lognuA/delta
-            out[n] = y - np.logaddexp(-t*(1-y), logtV)/t
+        lT = np.log(-np.expm1(-t*(1-y)))
+        lA = np.logaddexp.reduce([lm(a, b) for a, b in cuts], axis=0)
+        # t*V = t*int_x^1 = T' (1-b/T)^{1/delta};  e^{-t(x-y)} = e^{-t(1-y)} + t V
+        out[n] = y - np.logaddexp(-t*(1-y), lT+(lA-lT)/delta)/t
     p_ = s > 0; t = s[p_]
     if t.size:
-        beta = sum(np.exp(-t*(1-q))*(-np.expm1(-t*(q-p))) for p, q in Bs)/(-np.expm1(-t*(1-y)))
-        with np.errstate(divide='ignore'):
-            out[p_] = 1 + np.log(-np.expm1(np.log1p(-np.exp(-t*(1-y))) + np.log1p(-beta)/delta))/t
+        lT = np.log(-np.expm1(-t*(1-y)))                       # masses divided by e^{s}
+        lb = np.logaddexp.reduce([-t*(1-q)+np.log(-np.expm1(-t*(q-p))) for p, q in Bs], axis=0)-lT
+        out[p_] = 1 + log1mprod(-t*(1-y), lb, delta)/t
     return out
 
 def left_threshold(Bl, e, delta, refine=True):

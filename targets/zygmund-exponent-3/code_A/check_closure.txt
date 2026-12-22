@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+4000 sets: one-at-a-time filling in random order always ends at the closure
+1831 stages: largest |H_(j+1) minus H_j| / (eps |H_j|) = 0.6107 (claimed <= 1)
+all assertions hold

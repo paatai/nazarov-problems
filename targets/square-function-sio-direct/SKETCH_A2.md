@@ -6,4 +6,20 @@ Curated by Paata Ivanisvili
 * Hence, at one scale: a form is a sum of forms with double cancellation at the three vertices iff Phi_0 = int F Area^{s-3} ("fractional s-plane") and its s-derivative Phi_1 vanish; for s > 1 this holds up to collinear triples (transport towards smaller triangles decays because s > 1).
 * Obstruction (Theorem B): for every s in (1,d) the Wolff energy cannot be reached by symmetrization; a non-negative measure looks like a fractional s-plane from one point.
 * 03:40–04:45 PT, good pairs (verified positive form of the Riesz energy): two scales of a homogeneous odd kernel: antisymmetry and Taylor expansion in the finer scale; every Taylor term has Phi_0 = 0; replace the finer average by one at the coarser scale (differences have cancellation; with dilation invariant profiles such linear terms are controlled at each vertex, Lemma D); what remains is one scale with Phi_0 = 0. Result: interactions O(e^{-|log(t/t')|}); so R^s controls all kernels |u|^{-s-i sigma}Y_n, and, by absorption for frequencies near 0, the square function controls R^s.
-* Open for s > 1: radial factors that are neither of bounded variation nor superpositions of powers; pairs that are not good.
+* (As of 04:45 PT) Open for s > 1: radial factors that are neither of bounded variation nor superpositions of powers; pairs that are not good.
+
+## Part 3 (`constructor_A3.md`, 05:05–05:25 PT): all odd kernels, all positive pairs
+
+* In every Taylor term move BOTH averages to a common scale (part 2 moved only the finer one). What remains is quadratic in averages with cancellation, or a form at one scale. On every form at one scale that comes from an odd kernel Phi_0 = 0 and also Phi_1 = 0, for every pair of radial profiles; so Theorem A' applies at each scale separately, and the profiles at different scales need not be related. Result: R^s, and also the square function, controls all odd kernels with |D^alpha K| <= |u|^{-s-|alpha|}.
+* Uniformity in the degree l is not needed: mix a small multiple of the Riesz kernel (positive for large l or large tau, by Stirling) with any positive kernel.
+
+## Part 4 (`constructor_A4.md`, 05:28–06:15 PT): duality s <-> d-s
+
+* The Fourier transform of a three-point kernel of order kappa is one of order d-kappa. Vertices go to frequencies with sum 0, so null forms go to null forms; multipliers change by a positive factor. Hence all pairs with d-s <= 13 are positive, and all s if d <= 51.
+
+## The remaining pairs (s > 13, d-s > 13, d >= 52): no way found, work stopped at 06:15 PT
+
+* What is missing there is only one thing: the control of the averages with cancellation by the square function (Lemma 2 of part 3 with S in place of R^s). Everything else holds for every 1 < s < d.
+* Three points do not suffice. For the Riesz transform this is proved for large s and d-s (`riesz-null-forms-integer/constructor_A2.md`, Theorem 6). For the square function the requirement is weaker (no condition for l = 1, `constructor_A4.md`, Section 5, Remark 3), but numerically it fails at the same place, s = 15 in all dimensions, even if one asks for strict positivity only in the odd degrees >= 3.
+* A reason to expect this: a symmetric function of triangles that vanishes on all forms of odd degree at every vertex is, in the hyperbolic picture, invariant under the reflections in the sides of the ideal triangle and under its symmetries, that is, an automorphic function for PGL_2(Z). The constant function is the fractional s-plane. For large s and d-s positivity at the vertices becomes a mild condition, and nothing visible excludes other automorphic functions. [heuristic]
+* Near a plane, four points suffice in every dimension: if M_t(x) is the derivative of the averages of degree 1 at the scale t and X(x) the second moment matrix at a smaller scale, then tr(M_t X M_t) is controlled by the square function and controls the oscillation of the density. Far from planes this gives only that tr X/(density) is close to an integer. To use it one has to compare the measure with planes, and that is the way through (iv). [heuristic]
