@@ -308,6 +308,7 @@ problems:
     url: https://arxiv.org/abs/1106.5203
   - label: 'R. Bessonov, V. Kapustin, Complex Anal. Oper. Theory 10 (2016); the conjecture for a symmetric class of commutators, rank 3 and higher open'
     url: https://arxiv.org/abs/1504.03820
+  papers: [almost-intertwiners-singular]
   target: singular-almost-intertwiners
   progress: partial
   result: partial

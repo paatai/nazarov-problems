@@ -2280,3 +2280,4 @@ following one (problems.yaml, README).
   - `paper/positivity-volume-analytic` (N084, N227; 17 pages): the sharp local asymmetry bound for eigenfunctions on real-analytic manifolds of dimension at least three;
   - `paper/busemann-petty-revolution` (N108, N112, N113; 14 pages): the fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution;
   - `paper/nodal-upper-tail-ensembles` (N095, part (b); 23 pages): exponential concentration for Kostlan's ensemble and for band-limited ensembles. It contains three statements that go beyond the sheet; see the next entries.
+- 2026-12-21 17:28 PT — **Paper `paper/almost-intertwiners-singular` (N013; 15 pages) is final** after two paper audits: Kapustin's conjecture on averaged wave operators of singular unitary operators fails for every rank at least three. With it, 12 papers were completed since the merge of pull request #2.
