@@ -3288,6 +3288,7 @@ problems:
   - modulus of continuity
   - counterexample
   recorded: '2026-12-22 02:49 PT'
+  recorded_commit: 'e152ea6b'
   paper: boundary-doubling-cones
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic
@@ -3989,6 +3990,7 @@ problems:
   - mixed volumes
   - contact points
   recorded: '2026-12-22 02:49 PT'
+  recorded_commit: 'e152ea6b'
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3
@@ -4538,6 +4540,7 @@ problems:
   - Ingham-type inequalities
   - sharp constants
   recorded: '2026-12-22 02:49 PT'
+  recorded_commit: 'e152ea6b'
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
@@ -6487,7 +6490,7 @@ problems:
   - two-ended groups
   - Borel matchings
   recorded: '2026-12-22 00:07 PT'
-  recorded_commit: '559d4fbb'
+  recorded_commit: 'e152ea6b'
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
   title: Limiting independence ratio of random regular graphs

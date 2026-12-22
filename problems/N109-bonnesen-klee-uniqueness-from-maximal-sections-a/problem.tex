@@ -108,7 +108,8 @@ dimensions $d\ge3$. These results concern $M_K$ alone.
 problems in the same text contains part (i), which is the present question, but this refers to the even dimensions. We understand in the same way the report of a
 workshop of 2026 \cite{BIRS26}, which mentions ``the Klee and Bonnesen problems'' among the problems resolved with the help of harmonic analysis. It gives no
 reference; three of the five organizers are authors of \cite{GRYZ12}, \cite{NRZ13} or \cite{NRZ14}, and we found no solution in odd dimensions.
-\item \textbf{Other pairs of functions.} Makai and Martini \cite{MM96} and Makai, Martini and \'Odor \cite{MMO00} study $A_K$ together with $M_K$. For the pair
+\item \textbf{Other pairs of functions.} Ryabogin and Yaskin \cite[Corollary~2.3]{RY13}: in every dimension there are non-congruent convex bodies with
+$A_{K_1}\equiv A_{K_2}$ and $P_{K_1}\equiv P_{K_2}$. So the difficulty lies in the maximal sections. Makai and Martini \cite{MM96} and Makai, Martini and \'Odor \cite{MMO00} study $A_K$ together with $M_K$. For the pair
 $(M_K,P_K)$ \cite[Theorem~4]{MM96} shows only that, for $d\ge3$ and all $K$ in a dense open set of convex bodies, the body with the radial function $M_K$ lies in the
 interior of the projection body of $K$. Neither paper treats the present question.
 \item \textbf{Why odd dimensions resisted} (catalogue remark): the construction of \cite{NRZ13} needs an even number of free
@@ -145,10 +146,10 @@ there is a family of bodies $K_2(c)$, $0<|c|<c_0$, with these properties, no two
 \noindent The new cases are the odd dimensions. For even $d\ge4$, $d=4$ included, the theorem of Nazarov, Ryabogin and Zvavitch \cite{NRZ13} gives more, namely
 $A_{K_1}\equiv A_{K_2}$ in addition.
 
-\smallskip\noindent\emph{How it was checked.} One reader checked the proof line by line. Another reader, who knew only the statement, found a complete proof independently; it uses the same reduction, but another
+\smallskip\noindent\emph{How it was checked.} Two readers checked the proof line by line, independently of each other. A third reader, who knew only the statement, found a complete proof; it uses the same reduction, but another
 argument for the linear equation in step (4) and its own version of the iteration in step (5). No computer calculation enters
-the proofs. As a test, a pair of bodies in $\R^3$ was computed numerically, with the areas of the maximal sections evaluated directly from the geometry: in all directions tested
-the two areas differ by less than $10^{-21}$, while the change of the body near one of the two poles alone would change them by up to $3\cdot10^{-10}$.
+the proofs. As a test, pairs of bodies in $\R^3$ were computed numerically, with the areas of the maximal sections evaluated directly from the geometry. In the most precise computation
+the two areas differ by less than $10^{-21}$ in all directions tested, while the change of the body near one of the two poles alone would change them by up to $3\cdot10^{-10}$.
 
 \smallskip\noindent\emph{Main ideas of the proof.} For a body of revolution write $h_K(v)=H(y)$, where $y=\langle v,e\rangle\in[-1,1]$ is the latitude of the normal $v$, and $p=H-yH'$.
 
@@ -170,7 +171,7 @@ with smooth $T$, $\nu>0$, $L_1$, $L_2$. If $u\perp e$, then the maximal section 
 T(z)-z=-2\varepsilon(1-z^2)\,(A-\bar A)(z),\qquad \nu(z)-1=-2\varepsilon(1-z^2)\Big(\frac{d-2}2A'(z)+\frac{(A-\bar A)(z)}z\Big).
 \]
 We take an even polynomial $A$ of degree $8$ such that $A-\bar A$ has a double zero at $y_0$ and is negative on $(y_0,1]$, and such that $A'(y_0)<0$. The existence of such a polynomial comes down to the
-sign of one rational number, which is $\frac{184}{25575}>0$ for our choice in $\R^3$; for $d=4$ the corresponding number is always $0$, and the method fails. A small change of two parameters of $A$ makes $T(z)-z$ vanish exactly to second
+sign of one rational number, which is $\frac{184}{25575}>0$ for our choice in $\R^3$. (For $d=4$ one has $\nu(y_0)=T'(y_0)$ whenever $T(y_0)=y_0$, so there the method fails.) A small change of two parameters of $A$ makes $T(z)-z$ vanish exactly to second
 order at $y_0$. Then $T(y_0)=y_0$, $T'(y_0)=1$ and $\nu(y_0)>1$, while $T(z)>z$ for $y_0<z<1$, $T(1)=1$ and $T'(1)<1$.
 
 (4) \emph{The linear equation.} The iterates of $T$ lead from every $z>y_0$ to the pole $z=1$. If $y_0$ is close to $1$ and $\varepsilon$ is small, then for given $f$ (vanishing to infinite order at $y_0$, and at $1$) and given $c$ there is
@@ -210,7 +211,7 @@ an odd horizontal term, the top and bottom faces of $K_2$ are planar sets of con
 linear (in particular if $K_2$ is strictly convex). If $K_1$ has a mirror hyperplane with normal $u_0$, then $M_{K_2}(u_0)=P_{K_2}(u_0)$.
 \end{itemize}
 
-\noindent\emph{What remains open.} (a) The stronger version of the problem for odd $d$: are there non-congruent bodies with $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$? (b) Pairs with real-analytic boundaries: the boundary of $K_1$ above is
+\noindent\emph{What remains open.} (a) The stronger version of the problem for odd $d$: are there non-congruent bodies with $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$? (Without the condition on $M$ this is possible in every dimension \cite{RY13}.) (b) Pairs with real-analytic boundaries: the boundary of $K_1$ above is
 real-analytic, that of $K_2$ is not. (c) The question of Bonnesen on bodies for which $M_K$ and $P_K$ are both constant (problem N110); no body of revolution other than the ball has this property.
 
 \noindent\emph{Credits.} Bodies of revolution were used for such counterexamples, with integral equations, in \cite{GRYZ12,NRZ13,NRZ14}. Cauchy's projection formula, Brunn's theorem and the Nash--Moser theorem are classical. The two
@@ -251,5 +252,7 @@ of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, D
 arXiv:1112.3976.
 \bibitem[NRZ14]{NRZ14} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of
 constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), 43--68, DOI 10.1090/S0894-0347-2013-00777-8; arXiv:1201.0393.
+\bibitem[RY13]{RY13} D.~Ryabogin, V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex
+bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), 2869--2874, DOI 10.1090/S0002-9939-2013-11539-X; arXiv:1201.0544.
 \end{thebibliography}
 \end{document}

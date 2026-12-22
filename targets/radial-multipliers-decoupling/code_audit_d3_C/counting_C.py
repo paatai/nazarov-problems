@@ -21,7 +21,7 @@ for _ in range(60000):
     sg = spread(o)
     if sg > 1e-6: w = min(w, abs(np.linalg.det(np.c_[o, np.ones(4)]))/sg**5)
 print("(1) min |det|/sigma^5 =", round(w, 4), " (Lemma 4.1: >= 0.125)")
-H = 4000.; tol = 3.; bad = 0; trials = found = 0
+H = 4000.; tol = 3.; rows = []; trials = found = 0
 for _ in range(300):
     o = unit(rng.normal(size=(4, 3)))
     if spread(o) < .25: continue
@@ -35,8 +35,11 @@ for _ in range(300):
         Jm = 2*np.concatenate([E[..., :3], -E[..., 3:]], -1); z = z - np.linalg.solve(Jm + 1e-9*np.eye(4), f[..., None])[..., 0]
     E = z[:, None, :] + D[None]; g = np.abs(np.linalg.norm(E[..., :3], axis=-1) - np.abs(E[..., 3])).max(1)
     s = z[(g < 1.5*tol) & (np.abs(z).max(1) < 2*H)]
-    if len(s): found += len(s); bad = max(bad, np.minimum(np.linalg.norm(s, axis=1), np.linalg.norm(s - c2, axis=1)).max())
-print(f"(2) {trials} quadruples, {found} common contacts found; largest distance from the two predicted points {bad:.1f} (H = {H:.0f}, tolerance {tol})")
+    if len(s): found += len(s); rows.append((abs(np.linalg.det(M)), np.minimum(np.linalg.norm(s, axis=1), np.linalg.norm(s - c2, axis=1)).max()))
+rows = np.array(rows); print(f"(2) {trials} quadruples, {found} common contacts found (H = {H:.0f}, tolerance {tol}); largest distance from the two predicted points:")
+for a, b in ((1, 9), (.5, 1), (.2, .5), (0, .2)):
+    m = (rows[:, 0] >= a) & (rows[:, 0] < b)
+    if m.any(): print(f"      {a} <= |det| < {b}: {rows[m, 1].max():7.1f}   ({m.sum()} quadruples)")
 def fib(m): i = np.arange(m) + .5; ph = np.arccos(1-2*i/m); th = np.pi*(1+5**.5)*i; return np.c_[np.cos(th)*np.sin(ph), np.sin(th)*np.sin(ph), np.cos(ph)]
 def contested(X, H, sample=60):
     A = H**.5; Th = fib(int(4*np.pi*H)); idx = rng.choice(len(X), min(sample, len(X)), replace=False); c = []
