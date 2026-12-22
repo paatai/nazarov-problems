@@ -2,61 +2,16 @@ Proposition 1.4(a), order 3, exact: True
 (3.1) exact: True
 (2.4) at a random rational point: True
 algebra in Lemma 2.3: True
-Traceback (most recent call last):
-  File "/agent/repos/nazarov-problems/paper/homogeneous-kernels-wolff-energy/code_audit1/check_a1.py", line 85, in <module>
-    a, b = Ehat(ll, dd, tt), Eform(ll, dd, tt)
-           ^^^^^^^^^^^^^^^^
-  File "/agent/repos/nazarov-problems/paper/homogeneous-kernels-wolff-energy/code_audit1/check_a1.py", line 71, in Ehat
-    I1 = mp.quad(lambda ph: mp.quad(lambda rho: g(rho, ph), [0, 1]), [0, mp.pi/2])
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 746, in quad
-    v, err = rule.summation(f, points[0], prec, epsilon, m, verbose)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 233, in summation
-    result = self.sum_next(f, nodes, degree, prec, results, verbose)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 308, in sum_next
-    S += self.ctx.fdot((w,f(x)) for (x,w) in nodes)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/ctx_mp_python.py", line 938, in fdot
-    for a, b in A:
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 308, in <genexpr>
-    S += self.ctx.fdot((w,f(x)) for (x,w) in nodes)
-                          ^^^^
-  File "/agent/repos/nazarov-problems/paper/homogeneous-kernels-wolff-energy/code_audit1/check_a1.py", line 71, in <lambda>
-    I1 = mp.quad(lambda ph: mp.quad(lambda rho: g(rho, ph), [0, 1]), [0, mp.pi/2])
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 746, in quad
-    v, err = rule.summation(f, points[0], prec, epsilon, m, verbose)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 233, in summation
-    result = self.sum_next(f, nodes, degree, prec, results, verbose)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 308, in sum_next
-    S += self.ctx.fdot((w,f(x)) for (x,w) in nodes)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/ctx_mp_python.py", line 938, in fdot
-    for a, b in A:
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 308, in <genexpr>
-    S += self.ctx.fdot((w,f(x)) for (x,w) in nodes)
-                          ^^^^
-  File "/agent/repos/nazarov-problems/paper/homogeneous-kernels-wolff-energy/code_audit1/check_a1.py", line 71, in <lambda>
-    I1 = mp.quad(lambda ph: mp.quad(lambda rho: g(rho, ph), [0, 1]), [0, mp.pi/2])
-                                                ^^^^^^^^^^
-  File "/agent/repos/nazarov-problems/paper/homogeneous-kernels-wolff-energy/code_audit1/check_a1.py", line 70, in <lambda>
-    g = lambda rho, ph: rho*f(rho*mp.sin(ph), rho*mp.cos(ph)) if rho*mp.cos(ph) < mp.pi else mp.mpf(0)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/agent/repos/nazarov-problems/paper/homogeneous-kernels-wolff-energy/code_audit1/check_a1.py", line 68, in <lambda>
-    f = lambda t, th: Elog(t, mp.cos(th))*gegen(l, d, mp.cos(th))*mp.sin(th)**(d-2)*mp.cos(tau*t)
-                      ^^^^^^^^^^^^^^^^^^^
-  File "/agent/repos/nazarov-problems/paper/homogeneous-kernels-wolff-energy/code_audit1/check_a1.py", line 59, in Elog
-    return 2*c/r2-4*(y2-c)*(c-z2)/r2**2
-           ~~~^~~
-  File "<string>", line 7, in __div__
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
-    raise ZeroDivisionError
-ZeroDivisionError
-
-real	0m0.914s
-user	0m0.633s
-sys	0m0.057s
+Lemma 2.2: d=4 l=0 tau=0.7  quadrature 35.1700824983  formula 35.1700824983
+Lemma 2.2: d=4 l=1 tau=1.3  quadrature 9.2806083928  formula 9.2806083928
+Lemma 2.2: d=5 l=2 tau=0.4  quadrature 0.3198929993  formula 0.3198929993
+Lemma 2.2: d=7 l=3 tau=2.1  quadrature 0.5582067807  formula 0.5582067807
+Lemma 5.2: sup of |Sigma_G-Sigma_Gn| n^(1/2) (pq)^s (q/p)(sin al)^(s-2) over random triangles with p shortest
+   s=3.2  n=1,4,16,64,256: 0.7966  0.8193  0.5441  0.7463  0.7612
+   s=4.5  n=1,4,16,64,256: 4.055  3.25  5.448  4.266  3.054
+   s=7.5  n=1,4,16,64,256: 4.655  6.415  10.66  7.745  14.09
+   s=15.5  n=1,4,16,64,256: 5.286  15.13  19.51  17.75  16.51
+Lemma 3.2(a): sup of |B_x| divided by the printed bounds
+   s=3.5: 29.313  9.865
+   s=5.5: 29.096  9.909
+   s=12.5: 27.809  9.988

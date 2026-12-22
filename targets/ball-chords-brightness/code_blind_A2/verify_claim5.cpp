@@ -65,7 +65,7 @@ static double tau_m_up() {                                // m * mean torsion on
 struct Cell { double q, G4, Hpu, Hmu, Hml, Amu, Bm, g2; int j; };  // see report: q upper, G4*(..) lower, H_+ upper, H_- upper/lower, A_- upper, (A_- - b_-) lower, g^2 lower
 static double ratio(double t1, double t2, double M, int N, int Ng, double taum, double*xs0) {
     std::vector<double> x(N+1); double sM = std::atanh(M); for (int i = 0; i <= N; i++) x[i] = std::tanh(sM*(2.0*i-N)/N); x[0] = -M; x[N] = M; x[N/2] = 0; /* uniform in artanh */ std::vector<Cell> C(N*(size_t)Ng); std::vector<char> use(N*(size_t)Ng, 1); I b = I(1.0)-I(M), one(1.0);
-    std::vector<double> frk(Ng+1); for (int k = 0; k <= Ng; k++) frk[k] = std::pow((double)k/Ng, 1.7);      // gradient grid; the same product gm*frk[k] ends one cell and starts the next one
+    std::vector<double> frk(Ng+1); for (int k = 0; k <= Ng; k++) frk[k] = (double)k/Ng;      // gradient grid; the same product gm*frk[k] ends one cell and starts the next one
     I c2 = frac(d, 2*m*m), c3 = frac(d*(m-1), 6*m*m*m), e2 = frac((m-1)*d*d, m*m), e3 = frac((m-1)*(2*m-1)*d*d*d, 3*m*m*m);
     for (int i = 0; i < N; i++) {
         I w(x[i], x[i+1]), ap = one+w, am = one-w; auto gmax2 = [&](double a) { I r = I(rup((I(a)/b).hi(), m)); return (I(a)*I(a)*(r*r-one)).hi(); }; double gm = std::sqrt(mx(0, std::min(gmax2(ap.hi()), gmax2(am.hi())))); 

@@ -49,30 +49,32 @@ l, d, tau = sp.symbols("l d tau")
 print("algebra in Lemma 2.3:", sp.expand((l+d-2)*((l-1)**2+tau**2)+l*((l+d-1)**2+tau**2)-(2*l+d-2)*(tau**2+l*(l+d-2)+1)) == 0)
 
 # ---------------------------------------------------------------- numerical: Lemma 2.2 by quadrature
-mp.mp.dps = 20
+from scipy.special import eval_gegenbauer
 
 
-def Elog(t, c):                                                 # E(t,c) from (2.5): pq = 1, r^2 = 2cosh t - 2c
-    r2 = 2*mp.cosh(t)-2*c
-    # y = e^{t/2} omega, z = e^{-t/2} e
-    y2, z2 = mp.e**t, mp.e**(-t)
-    return 2*c/r2-4*(y2-c)*(c-z2)/r2**2
+def E_np(t, th):                                                # E at |y|/|z| = e^t, angle th; half arguments avoid cancellation
+    u = 2*np.sin(th/2)**2                                       # 1 - cos(th)
+    r2 = 4*np.sinh(t/2)**2+2*u                                  # |y-z|^2 for |y||z| = 1
+    return 2*(1-u)/r2-4*(np.expm1(t)+u)*(-np.expm1(-t)-u)/r2**2     # y.(y-z) = e^t-cos, z.(y-z) = cos-e^{-t}
 
 
-def gegen(l, d, c):
-    return mp.gegenbauer(l, mp.mpf(d-2)/2, c)/mp.gegenbauer(l, mp.mpf(d-2)/2, 1)
+def Ehat(l, d, tau, n=160):
+    sph = float(2*mp.pi**(mp.mpf(d-1)/2)/mp.gamma(mp.mpf(d-1)/2))    # area of S^{d-2}
+    X, W = np.polynomial.legendre.leggauss(n)
+    lam = (d-2)/2
+    f = lambda t, th: E_np(t, th)*eval_gegenbauer(l, lam, np.cos(th))/eval_gegenbauer(l, lam, 1.)*np.sin(th)**(d-2)*np.cos(tau*t)
 
+    def box(a1, b1, a2, b2, F):
+        x = (b1-a1)/2*X+(a1+b1)/2; yy = (b2-a2)/2*X+(a2+b2)/2
+        A, B = np.meshgrid(x, yy, indexing="ij")
+        return (b1-a1)*(b2-a2)/4*(W[:, None]*W[None, :]*F(A, B)).sum()
 
-def Ehat(l, d, tau):
-    sph = 2*mp.pi**(mp.mpf(d-1)/2)/mp.gamma(mp.mpf(d-1)/2)       # area of S^{d-2}
-    f = lambda t, th: Elog(t, mp.cos(th))*gegen(l, d, mp.cos(th))*mp.sin(th)**(d-2)*mp.cos(tau*t)
-    # polar coordinates about (0,0) remove the singularity for |t|<=1
-    g = lambda rho, ph: rho*f(rho*mp.sin(ph), rho*mp.cos(ph)) if rho*mp.cos(ph) < mp.pi else mp.mpf(0)
-    I1 = mp.quad(lambda ph: mp.quad(lambda rho: g(rho, ph), [0, 1]), [0, mp.pi/2])
-    # rest of the strip: theta in (0,pi), t>0, outside the quarter disc
-    I2 = mp.quad(lambda t: mp.quad(lambda th: f(t, th), [mp.sqrt(max(0, 1-t*t)), 1, mp.pi]), [0, 0.5, 1])
-    I3 = mp.quad(lambda t: mp.quad(lambda th: f(t, th), [0, 1, mp.pi]), [1, 2, 4, 8, 16, 40])
-    return 2*sph*(I1+I2+I3)
+    I = box(0, 1, 0, np.pi/2, lambda rho, ph: rho*f(rho*np.sin(ph), rho*np.cos(ph)))      # quarter disc, polar coordinates
+    # rest of 0<t<1: theta from sqrt(1-t^2) to pi, with t = sin(v)
+    I += box(0, np.pi/2, 0, 1, lambda v, w: np.cos(v)*(np.pi-np.cos(v))*f(np.sin(v), np.cos(v)+w*(np.pi-np.cos(v))))
+    for a1, b1 in ((1, 3), (3, 8), (8, 20), (20, 45)):
+        I += box(a1, b1, 0, np.pi, f)
+    return 2*sph*I
 
 
 def Eform(l, d, tau):
@@ -83,7 +85,7 @@ def Eform(l, d, tau):
 mp.mp.dps = 12
 for (dd, ll, tt) in [(4, 0, 0.7), (4, 1, 1.3), (5, 2, 0.4), (7, 3, 2.1)]:
     a, b = Ehat(ll, dd, tt), Eform(ll, dd, tt)
-    print("Lemma 2.2: d=%d l=%d tau=%.1f  quadrature %s  formula %s" % (dd, ll, tt, mp.nstr(a, 9), mp.nstr(b, 9)))
+    print("Lemma 2.2: d=%d l=%d tau=%.1f  quadrature %.10f  formula %.10f" % (dd, ll, tt, a, b))
 
 # ---------------------------------------------------------------- numerical: Lemmas 5.1, 5.2, 3.2(a)
 mp.mp.dps = 40

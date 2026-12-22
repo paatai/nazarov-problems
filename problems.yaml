@@ -3890,7 +3890,7 @@ problems:
   - bodies of revolution
   - Petty projection inequality
   recorded: '2026-12-22 04:02 PT'
-  recorded_commit: '15abc3b4'
+  recorded_commit: '59076da3'
 - id: N109
   slug: bonnesen-klee-uniqueness-from-maximal-sections-a
   title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
@@ -4780,7 +4780,7 @@ problems:
   - spectra with few digits
   - graphs without 4-cycles
   recorded: '2026-12-06 17:45 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: '59076da3'
 - id: N133
   slug: optimal-exponent-in-the-quantitative-zygmund-the
   title: Optimal exponent β* in the quantitative Zygmund theorem
@@ -5926,7 +5926,7 @@ problems:
   - zero divisors
   - triple correlation
   recorded: '2026-12-22 06:12 PT'
-  recorded_commit: '0b043d5b'
+  recorded_commit: '59076da3'
 - id: N162
   slug: lebesgue-constants-of-leja-points-in-the-complex
   title: Lebesgue constants of Leja points in the complex plane
