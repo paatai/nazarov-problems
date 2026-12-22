@@ -4,9 +4,10 @@
 # Part 2 (numerical): the formulas against a direct computation in R^8 for a non-smooth body: K = {l_min >= -1} (and a truncation), whose
 #   sections and projections are integrated by Monte Carlo in R^7, and against the planar formulas for random polygons.
 # Part 3: sharpness of the constant 4.
-import math
+import math, functools
 import numpy as np
 import sympy as sp
+print = functools.partial(print, flush=True)
 
 x1, x2, n1, n2, p, q = sp.symbols('x1 x2 n1 n2 p q', real=True)
 N = x1 ** 2 - 3 * x2 ** 2
@@ -80,6 +81,16 @@ for _ in range(3000):
     top = max(top, ate ** 2 / abs(att) / w0)
 print('random polygons: max |P - A - boundary formula|/P = %.1e; max of a_te^2/(|a_tt| (P-A)(q)) = %.4f' % (worst, top))
 
+# ---- sharpness of 4: rho = 1 + delta phi, phi' = cos(psi) chi(psi), chi = 0 near the walls
+for eta in (0.1, 0.03, 0.01):
+    u = np.clip((math.pi / 6 - np.abs(PSI)) / eta, 0, 1)
+    chi = u * u * (3 - 2 * u)
+    phip = CC * chi
+    phi = np.concatenate([[0], np.cumsum((phip[1:] + phip[:-1]) / 2 * np.diff(PSI))])
+    dl = 1e-4
+    w0, A, P, att, ate = planar(1 + dl * phi, dl * phip)
+    print('near the ball, cut-off width %.2f: a_te^2/(|a_tt| (P-A)(q)) = %.5f' % (eta, ate ** 2 / abs(att) / w0))
+
 # ---- direct Monte Carlo in R^8 for K = {l_min >= -1, l_max <= c}
 def basis():
     B = [np.diag([1, 0, -1]) / math.sqrt(2) + 0j, np.diag([-1, 2, -1]) / math.sqrt(6) + 0j]
@@ -100,8 +111,8 @@ def eig(X):
     a = (X[2] + 1j * X[3]) / math.sqrt(2); b = (X[4] + 1j * X[5]) / math.sqrt(2); c = (X[6] + 1j * X[7]) / math.sqrt(2)
     n = (X ** 2).sum(0)
     det = d1 * d2 * d3 + 2 * (a * c * b.conj()).real - d1 * abs(c) ** 2 - d2 * abs(b) ** 2 - d3 * abs(a) ** 2
-    r = np.sqrt(n / 6)
-    ph = np.arccos(np.clip(det / 2 / np.maximum(r, 1e-300) ** 3, -1, 1)) / 3
+    r = np.sqrt(n / 6) + 1e-30
+    ph = np.arccos(np.clip(det / 2 / r ** 3, -1, 1)) / 3
     return 2 * r * np.cos(ph), 2 * r * np.cos(ph + 2 * math.pi / 3)
 
 
@@ -119,14 +130,17 @@ def radial(c, eps, t, W):
     return (lo + hi) / 2
 
 
-M = 400000
-W = rng.normal(size=(7, M)); W /= np.sqrt((W ** 2).sum(0))
+M = 60000
+W = rng.normal(size=(7, M // 2)); W /= np.sqrt((W ** 2).sum(0))
+# add the images under the exchange of the 1st and 3rd coordinate axis (x12, x13, x23) -> (conj x23, conj x13, conj x12), which maps
+# q to -q: then the odd terms in t cancel for eps = 0, and the noise in a_te is small
+W = np.concatenate([W, np.array([W[0], W[5], -W[6], W[3], -W[4], W[1], -W[2]])], axis=1)
 for c in (2.0, 1.5):
     forms = [(0, 1), (1 / c, 0)]
     w0, A, P, att, ate = [K0 * v for v in planar(*polygon(forms))]
     r0 = radial(c, 0, 0, W)
     sec = lambda e, t: kap7 * (radial(c, e, t, W) ** 7).mean()
-    h = 0.05
+    h = 0.04
     A_mc = sec(0, 0)
     tt = (sec(0, h) + sec(0, -h) - 2 * A_mc) / h ** 2
     te = (sec(h, h) - sec(h, -h)) / (2 * h * h)
@@ -134,18 +148,9 @@ for c in (2.0, 1.5):
           % (c, A, A_mc, att, tt, ate, te, ate ** 2 / abs(att) / w0))
     # projection along q: maximal radius over the height t for each direction
     best = r0.copy()
-    for t in np.linspace(-1.2, 1.2, 49):
+    for t in np.linspace(-0.9, 0.9, 37):
         l1, l3 = eig(t * np.eye(8)[0][:, None] + 0 * W[:1])
         if l3.min() > -1 and l1.max() < c:
             best = np.maximum(best, radial(c, 0, t, W[:, :]))
     print('     P(q) formula %.4f, Monte Carlo (grid in t, slightly too small) %.4f' % (P, kap7 * (best ** 7).mean()))
 
-# ---- sharpness of 4: rho = 1 + delta phi, phi' = cos(psi) chi(psi), chi = 0 near the walls
-for eta in (0.1, 0.03, 0.01):
-    u = np.clip((math.pi / 6 - np.abs(PSI)) / eta, 0, 1)
-    chi = u * u * (3 - 2 * u)
-    phip = CC * chi
-    phi = np.concatenate([[0], np.cumsum((phip[1:] + phip[:-1]) / 2 * np.diff(PSI))])
-    dl = 1e-4
-    w0, A, P, att, ate = planar(1 + dl * phi, dl * phip)
-    print('near the ball, cut-off width %.2f: a_te^2/(|a_tt| (P-A)(q)) = %.5f' % (eta, ate ** 2 / abs(att) / w0))

@@ -10,6 +10,7 @@ Proposition 3, certificate : left 3.3511479953 right 3.3511479953  difference -6
 Proposition 3, random 1 : left 3.2844494117 right 3.2844494117  difference -6.4e-12
 Proposition 3, random 2 : left 3.8043513066 right 3.8043513066  difference -6.0e-12
 Proposition 3, certificate_Q : left 3.2486357585 right 3.2486357585  difference -6.3e-12
+Proposition 3, certificate_56c : left 3.3626878342 right 3.3626878342  difference -7.0e-12
 
 seed 3  rho in [1.021, 1.715]  max X = 0.500  min Q11 -0.54, min det Q -0.83 (no convexity needed)
 truncation error of w at 200 points: 2.1e-14
@@ -23,3 +24,4 @@ Proposition 3, certificate : left 5.1590286965 right 5.1590286966  difference -1
 Proposition 3, random 1 : left 4.2898319198 right 4.2898319198  difference -1.3e-11
 Proposition 3, random 2 : left 5.0288332245 right 5.0288332245  difference -1.3e-11
 Proposition 3, certificate_Q : left 4.8366027512 right 4.8366027512  difference -1.3e-11
+Proposition 3, certificate_56c : left 5.1953242996 right 5.1953242996  difference -1.2e-11

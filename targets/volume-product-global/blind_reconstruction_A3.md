@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A3: one inequality that contains the fifth and the eighth Busemann–Petty problem in high dimensions
 
-**State of this file: first version in progress, 22 December 2026.** Statements: `blind_statements_A3.md`, md5 ffa4e49b02fb9f2c2a24da9a8ef7933e. Start 12:14 PT.
+**State of this file: final, 22 December 2026, 12:53 PT.** Statements: `blind_statements_A3.md`, md5 ffa4e49b02fb9f2c2a24da9a8ef7933e. Start 12:14 PT; level 1 throughout. The proofs of Sections 2–8 were on file at 12:30 PT. The addition in Section 9 was written after the literature search (12:32 PT), the tests were completed afterwards.
 
 | statement | verdict | level | where |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Curated by Paata Ivanisvili
 ## 0. What was read
 
 - For this task: the rules, `blind_statements_A3.md`, and `blind_reconstruction_A.md`, `blind_reconstruction_B.md` (md5 b34a51cd4f55963acc4465f1a1916104, 8804663e8d2ee49975f17f4512c9d51c), called [A] and [B] below. `blind_hints_A3.md` was not opened.
-- *Disclosure.* Before this task I had been the hostile auditor and the recorder of the first part of this target. So I had read `constructor_A.md`, `SKETCH.md` and `blind_hints_A.md` completely, files that are forbidden or not needed now. They contain nothing on δ(K,M) or on transport. On Problem 8 `constructor_A.md` has one remark (a lower bound for |K||K°| of solutions, from D((IK)°) ≤ C(log n)⁴/n). The computation in Section 8(b) below, Minkowski's inequality combined with Hölder's inequality, is that of the public sheet N113, item (ii), which I knew. I have not opened `constructor_A2.md`, `constructor_A3.md`, any audit by others, or `blind_reconstruction_A2.md`. From the listing made for the record I know that these files exist. The coordinator's record task told me that a file on the eighth problem in high dimensions exists.
+- *Disclosure.* Before this task I had been the hostile auditor and the recorder of the first part of this target. So I had read `constructor_A.md`, `SKETCH.md` and `blind_hints_A.md` completely, files that are forbidden or not needed now. They contain nothing on δ(K,M) or on transport. On Problem 8 `constructor_A.md` has one remark (a lower bound for |K||K°| of solutions, from D((IK)°) ≤ C(log n)⁴/n). The computation in Section 8(b) below, Minkowski's inequality combined with Hölder's inequality, is that of the public sheet N113, item (ii), which I knew. I have not opened `constructor_A2.md`, `constructor_A3.md`, any audit by others, or `blind_reconstruction_A2.md`. From the listing made for the record I know that these files exist. The coordinator's record task told me that a file on the eighth problem in high dimensions exists. At the final check (12:52 PT, after all proofs and tests) a status command showed me the names of newer files of this folder (`constructor_A4.md`, `blind_statements_A4.md`, `blind_hints_A4.md`, `MAIN_READY_A4.txt` and files in `code_A4/`); I opened none of them.
 
 ## 1. Conventions and facts from [B]
 
@@ -188,16 +188,16 @@ Use (9.1) in place of Lemma B in Sections 5 and 6. In Section 5 one gets nβ ≤
 
 *The order for δ → 0 is right up to the logarithm.* Let log ρ_K = εY, Y ∈ ℋ_k, k ≥ 4 even, ε → 0, and κ = (n−1)μ_k. Then log h_M = const−κεY+O(ε²), and to the second order
  δ(K,M) = (n/2)(E_k−n+1)(1+κ)²ε²‖Y‖₂², D(M) = (n/2)(E_k−2n)κ²ε²‖Y‖₂²
-(the first formula because the second variation of δ(K,M) depends only on log h_K−log h_M). For k = 4, κ = 3/(n+1), the quotient D(M)/δ(K,M) tends to 6/((n+3)(n+4)). The tests below suggest D(M) ≤ Cδ(K,M)/n² for all K. This is not proved.
+(the first formula because the second variation of δ(K,M) depends only on log h_K−log h_M). For k = 4, κ = 3/(n+1), the quotient D(M)/δ(K,M) tends to 6/((n+3)(n+4)). The tests below are compatible with D(M) ≤ Cδ(K,M)/n² for all K (with C ≥ 9/log 2, if the formal limit in test 3 is right). This is not proved.
 
 ## 10. Tests (evidence only; programs in `code_blind_A3/`)
 
-All bodies are invariant under O(p)×O(q), n = p+q; G, h_M, ρ_M, V₁(K,M) are one-dimensional integrals or minima. V₁(K,K) = |K| holds to 14 digits, and for ellipsoids δ and D(M) vanish up to 10^{−11}.
+All bodies are invariant under O(p)×O(q), n = p+q; G, h_M, ρ_M, V₁(K,M) are one-dimensional integrals or minima. V₁(K,K) = |K| holds to 14 digits, and for ellipsoids δ and D(M) vanish up to 3·10^{−12}.
 1. *Second order* (`check_second_order.py`): log ρ_K = ε·(zonal harmonic of degree k), n = 8, 12, 20, k = 4, 6, 8, ε → 0. The formulas of Section 9 for δ(K,M) and D(M) hold with quotients 1.000 ± 0.004, and the deviations for ε and −ε cancel.
-2. *Named bodies* (`check_ratio.py`), n = 12, 20, 50, 200, q = 1, 2, n/2: small perturbations of the ball, ℓ_{1.5}- and ℓ₄-sums, products of two balls. n²D(M)/δ(K,M) is between 0.05 and 7.9; for small perturbations of degree 4 it is 5.80 for n = 200 (6n²/((n+3)(n+4)) = 5.795).
-3. *ℓ_r-sums, 1 ≤ r ≤ 8, and random meridians* (`check_more.py`): @@MORE@@
- So D(M) ≤ n^{−1−1/40}δ(K,M) holds in all these cases, already for n = 12.
-4. *An apparent contradiction, explained.* In a first run of test 3 a double cone with n = 200 gave n²D/δ ≈ 3·10⁴. D(M) and δ(K,M) are invariant under diag(I_p,τI_q), but the program gave different values for the same body in different positions: the quadrature fails for very flat bodies. Now every body is first put into the position with (r_K)₂ = 0 and is computed in two positions; the double cone has n²D/δ = 7.50. The bodies of test 2 pass the same test within 0.3 %.
+2. *Named bodies* (`check_ratio.py`), n = 12, 20, 50, 200, q = 1, 2, n/2: small perturbations of the ball, ℓ_{1.5}- and ℓ₄-sums, products of two balls. n²D(M)/δ(K,M) is between 0.05 and 7.9; for small perturbations of degree 4 it is 5.80 to 5.85 for n = 200 (6n²/((n+3)(n+4)) = 5.795).
+3. *Further bodies* (`check_more.py`): ℓ_r-sums with r = 1, 1.1, 1.2, 1.5, 2.5, 4, 8 and random ℓ₄-combinations of such sums with random sizes, n = 12, 20, 50, 100, 200, q = 1, 2, n/2; 201 bodies. For 200 of them the two positions of item 4 agree within 2 %; for the exception (ℓ₈-sum, n = 200, q = 2) they give n²D/δ = 0.79 and 0.75. The largest value of n²D/δ is 6.24, 8.02, 10.49, 11.62, 12.27 in these five dimensions, always for the ℓ₁-sum with q = n/2. For this family the angle has a Gaussian limit: z = √(2n)(θ−π/4) has the law N(0,1) under σ and N(0,2) under r_K. A formal computation gives n²D(M) → 9/2, δ(K,M) → ½log 2, n²D/δ → 9/log 2 ≈ 12.98; the program gives 4.456, 0.3481, 12.80 for n = 800.
+ In all cases of items 2 and 3 D(M) ≤ n^{−1−1/40}δ(K,M) holds, already for n = 12.
+4. *An apparent contradiction, explained.* In a first run of test 3 a double cone with n = 200 gave n²D/δ ≈ 3·10⁴. D(M) and δ(K,M) are invariant under diag(I_p,τI_q), but the program gave different values for the same body in different positions: the quadrature fails for very flat bodies. Now every body is first put into the position with (r_K)₂ = 0 and is computed in two positions; the double cone has n²D/δ = 7.50. `check_invariance.py` does the same for the ℓ_r-sums and products of test 2, in three positions: D(M) and δ(K,M) agree within 0.4 %, for one body (ℓ_{1.5}-sum, n = 200, q = 1) within 1.1 %.
 
 ## 11. Literature (searched 12:30–12:32 PT, after the proofs of Sections 2–8 were on file at 12:30 PT; two web searches, five arXiv queries; no result came from a copy of this repository)
 

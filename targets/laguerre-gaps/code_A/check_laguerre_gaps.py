@@ -1,9 +1,9 @@
 r"""Curated by Paata Ivanisvili.  Checks for constructor_A.md (laguerre-gaps, N134); evidence only, no proof uses them.
 Vectors in l^2: c_k = (d_{k-m})_{m<=k}, d_i = L_i^{(-1)}(a) (coefficients of exp(-aw/(1-w))); value at the end point a = sum of the entries.
-(1) Theorem 1: L_m(x)^2 <= int_0^inf e^{-s} L_m(x+s)^2 ds (= sum_{i<=m} d_i(x)^2).
-(2) duality: ||r_{J,k}||^2 * dist(e_0, span{x_j : j in I})^2 = 1, I = k-([0,k)\J), x_j = (E_{j-m})_{m<=j}, E_j = L_j^{(-1)}(-a).
-(3) |theta(J,k;a)| <= 1 for initial runs J = {0..p} and for one missing index; and whenever <r,L_i>_a <= 0 for all missing i < k.
-(4) explicit matrix -G'(a): entries >= 0 and LDL^T pivots > 0 (k = 60 and k = 130)."""
+(1) Theorem 1 for J = empty set: L_m(x)^2 <= int_0^inf e^{-s} L_m(x+s)^2 ds.
+(2) duality (3.1).
+(3) |r(a)|/||r||_a <= 1 for initial runs J = {0..p}, for one missing index, and in cases with a sign condition (other families of cases).
+(4) the matrix -G'(a) of Section 3.4: entries >= 0 and LDL^T pivots > 0 (sizes 60 and 130)."""
 import random
 from mpmath import mp, mpf, sqrt, matrix, lu_solve, nstr
 def dE(a,K):

@@ -1,14 +1,26 @@
-/agent/repos/nazarov-problems/targets/mps-alternating-cosets/code_blind_A/kadec_dual.py:23: RuntimeWarning: invalid value encountered in multiply
-  E0 = tot * np.exp(s.lS - m0) * np.sin(np.pi * s.x); E = D * E0; return R, E, E0, synth(E, .5, s.Kx, G)[1]
-/agent/repos/nazarov-problems/targets/mps-alternating-cosets/code_blind_A/lib.py:44: RuntimeWarning: invalid value encountered in multiply
-  a = np.zeros(G, complex); k = np.arange(-K, K); a[k % G] = E * (-1.) ** (k % 2); t = -.5 + np.arange(G) / G
 Part 1. entries: sqrt(N)||F0||_2, ||F0||_inf | sqrt(N)||F||_2, ||F||_inf, error of (b)
-ell=0.10 random  N=  64:  0.55    0.66 |    inf    nan (nan)   N= 256:  0.55    0.62 |    inf    nan (nan)   N=1024:  0.55    0.64 |    inf    nan (nan)
-ell=0.10 step+   N=  64:  0.53    0.53 |    inf    nan (nan)   N= 256:  0.53    0.53 |    inf    nan (nan)   N=1024:  0.53    0.53 |    inf    nan (nan)
-ell=0.10 step-   N=  64:  0.64    1.03 |    inf    nan (nan)   N= 256:  0.64    1.02 |    inf    nan (nan)   N=1024:  0.64    1.02 |    inf    nan (nan)
-ell=0.10 runs    N=  64:  0.60    0.67 |    inf    nan (nan)   N= 256:  0.59    0.66 |    inf    nan (nan)   N=1024:  0.58    0.65 |    inf    nan (nan)
-ell=0.20 random  N=  64:  0.61    0.67 |    inf    nan (nan)   N= 256:  0.63    0.69 |    inf    nan (nan)   N=1024:  0.61    0.68 |    inf    nan (nan)
-ell=0.20 step+   N=  64:  0.54    0.53 |    inf    nan (nan)   N= 256:  0.53    0.53 |    inf    nan (nan)   N=1024:  0.53    0.53 |    inf    nan (nan)
-ell=0.20 step-   N=  64:  0.89    1.78 |    inf    nan (nan)   N= 256:  0.88    1.78 |    inf    nan (nan)   N=1024:  0.88    1.77 |    inf    nan (nan)
-ell=0.20 runs    N=  64:  0.82    0.79 |    inf    nan (nan)   N= 256:  0.79    0.78 |    inf    nan (nan)   N=1024:  0.78    0.74 |    inf    nan (nan)
-ell=0.24 random  N=  64:  0.62    0.67 |    inf    nan (nan)   N= 256:  0.66    0.70 |    inf    nan (nan)   N=1024:  0.64    0.69 |    inf    nan (nan)
+ell=0.10 random  N=  64:  0.55    0.66 |   2.21   3.28 (8e-05)   N= 256:  0.55    0.63 |   2.15   3.15 (7e-05)   N= 512:  0.54    0.63 |   2.15   3.14 (7e-05)
+ell=0.10 step+   N=  64:  0.53    0.53 |   1.44   2.07 (4e-05)   N= 256:  0.53    0.53 |   1.47   2.10 (4e-05)   N= 512:  0.53    0.53 |   1.47   2.10 (5e-05)
+ell=0.10 step-   N=  64:  0.64    0.98 |   3.27   4.86 (1e-04)   N= 256:  0.64    0.97 |   3.28   4.83 (1e-04)   N= 512:  0.64    0.97 |   3.28   4.82 (1e-04)
+ell=0.10 runs    N=  64:  0.53    0.59 |   1.99   2.93 (6e-05)   N= 256:  0.57    0.65 |   2.23   3.27 (7e-05)   N= 512:  0.58    0.66 |   2.25   3.27 (7e-05)
+ell=0.20 random  N=  64:  0.60    0.65 |   2.19   3.19 (7e-05)   N= 256:  0.62    0.69 |   2.34   3.39 (8e-05)   N= 512:  0.60    0.67 |   2.31   3.36 (8e-05)
+ell=0.20 step+   N=  64:  0.53    0.53 |   1.08   1.45 (3e-05)   N= 256:  0.53    0.53 |   1.09   1.46 (3e-05)   N= 512:  0.54    0.53 |   1.10   1.47 (3e-05)
+ell=0.20 step-   N=  64:  0.88    1.61 |   5.44   8.00 (1e-04)   N= 256:  0.88    1.60 |   5.48   7.98 (1e-04)   N= 512:  0.87    1.60 |   5.49   7.98 (1e-04)
+ell=0.20 runs    N=  64:  0.83    0.73 |   2.58   3.64 (7e-05)   N= 256:  0.76    0.75 |   2.61   3.70 (7e-05)   N= 512:  0.82    0.79 |   2.77   3.91 (7e-05)
+ell=0.24 random  N=  64:  0.63    0.69 |   2.31   3.36 (8e-05)   N= 256:  0.65    0.71 |   2.43   3.53 (8e-05)   N= 512:  0.65    0.71 |   2.46   3.55 (8e-05)
+ell=0.24 step+   N=  64:  0.54    0.53 |   0.98   1.26 (2e-05)   N= 256:  0.53    0.53 |   1.00   1.28 (2e-05)   N= 512:  0.54    0.53 |   1.00   1.28 (2e-05)
+ell=0.24 step-   N=  64:  1.05    2.03 |   6.89  10.07 (2e-04)   N= 256:  1.05    2.02 |   6.95  10.06 (2e-04)   N= 512:  1.05    2.02 |   6.96  10.06 (2e-04)
+ell=0.24 runs    N=  64:  1.13    0.99 |   3.52   4.95 (8e-05)   N= 256:  0.97    0.82 |   2.88   3.95 (7e-05)   N= 512:  1.01    0.95 |   3.38   4.75 (8e-05)
+Part 2. blocks 2^4..2^J: C1, linear error, then sup|T|, total relative error for eta C1 = 0.1, and the control with frequencies -k in G_j
+J= 7 ell=0.20 random  C1=   3.43 linear=0.0002 sup|T|=   4.93 err=0.102 control=0.269
+J= 7 ell=0.20 runs    C1=   4.05 linear=0.0002 sup|T|=   5.59 err=0.106 control=0.262
+J= 7 ell=0.24 runs    C1=   5.96 linear=0.0001 sup|T|=   5.82 err=0.071 control=0.269
+J= 8 ell=0.20 random  C1=   3.65 linear=0.0002 sup|T|=   4.80 err=0.109 control=0.343
+J= 8 ell=0.20 runs    C1=   4.96 linear=0.0002 sup|T|=   5.74 err=0.109 control=0.420
+J= 8 ell=0.24 runs    C1=   6.03 linear=0.0001 sup|T|=   6.47 err=0.098 control=0.349
+J= 9 ell=0.20 random  C1=   3.42 linear=0.0002 sup|T|=   4.88 err=0.136 control=0.484
+J= 9 ell=0.20 runs    C1=   4.60 linear=0.0001 sup|T|=   5.57 err=0.117 control=0.452
+J= 9 ell=0.24 runs    C1=   4.55 linear=0.0001 sup|T|=   5.98 err=0.126 control=0.505
+J=10 ell=0.20 random  C1=   3.69 linear=0.0002 sup|T|=   4.84 err=0.136 control=0.526
+J=10 ell=0.20 runs    C1=   4.71 linear=0.0001 sup|T|=   5.42 err=0.129 control=0.419
+J=10 ell=0.24 runs    C1=   4.62 linear=0.0001 sup|T|=   6.27 err=0.150 control=0.694

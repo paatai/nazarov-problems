@@ -23,8 +23,10 @@ Let R_k = cost_μ(K)²/cost_μ(K∖{k})² ≥ 1 for k ∈ K. **Removal lemma (R)
   cost ≤ e^{C(n+M)} for one atom and every head. This is my recommendation for the next step.
 
 ## 2. Paths
-- *Ray μ = Mμ̄.* Numerically U = ∫|v|²dμ̄/‖v‖² ≤ 1.36(1+(n/M)^{1/2}) for all measures, not only maximizers (M ≤ 30, n ≤ 8; M ≤ 6, n ≤ 14; one atom, dense heads, n ≤ 64;
-  `u_growth.out`, `dense_growth.out`). This would give N134, as in Corollary 3(iii) of `semi-one-sided-maximizers`. For μ = lχ_Edm, |E| = β, the trivial bound U ≤ 1/β is exactly
+- *Ray μ = Mμ̄.* Numerically U = ∫|v|²dμ̄/‖v‖² ≤ 1.36(1+(n/M)^{1/2}) for the measures searched (≤ 6 atoms; M ≤ 30, n ≤ 8; M ≤ 6, n ≤ 14; one atom, dense heads, n ≤ 64;
+  `u_growth.out`, `dense_growth.out`). *Corrected 12:46 PT:* this bound cannot hold for all measures. By Proposition B of `audit_hostile_A2.md` (one reader) ∫|v|²dμ̄ is unbounded for
+  fixed M and heads with one element, while ‖v‖ ≤ e^M; the searches did not reach the measures with about max K atoms that show this. So only special measures can be used, for
+  example the maximizers (Corollary 3(iii) of `semi-one-sided-maximizers`). For μ = lχ_Edm, |E| = β, the trivial bound U ≤ 1/β is exactly
   borderline; it would be enough that v does not concentrate on E: NC = ∫_E|v|²dm/‖v‖² ≤ 1−ε for l ≥ κn. Numerically NC ≤ 0.48 (β = 0.1, l ≥ n), NC ≤ 0.93 and 0.58
   (β = 0.3, l ≥ n and l ≥ 4n), NC ≤ 0.44 for heads with several terms in each of several scales (β = 0.1, l ≥ n) (`nonconc*.out`).
 - *Filling E in another order* ends with the same problem: the set where |v_s|² > C‖v_s‖², C < 1/β, has measure < 1/C, but may contain all of E that is still missing.

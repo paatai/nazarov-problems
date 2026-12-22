@@ -3,7 +3,7 @@
 \usepackage{tikz}
 \usepackage[margin=1in]{geometry}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Exponentially many maximal self-avoiding paths in the plane},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={On the number of maximal self-avoiding paths},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newtheorem{theorem}{Theorem}[section]
@@ -13,6 +13,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
+\renewcommand{\thepart}{\Roman{part}}
 \raggedbottom
 \emergencystretch=1.5em
 
@@ -25,24 +26,27 @@
 \newcommand{\abs}[1]{\lvert#1\rvert}
 \newcommand{\pc}{p_c}
 \newcommand{\one}{\mathbf{1}}
+\newcommand{\cC}{\mathcal{C}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cK}{\mathcal{K}}
 \newcommand{\cN}{\mathcal{N}}
-\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cQ}{\mathcal{Q}}
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\cV}{\mathcal{V}}
-\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cW}{\mathcal{W}}
 \newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\into}[1]{#1^{\circ}}
 \newcommand{\inn}{\operatorname{int}}
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\diam}{\operatorname{diam}}
 \newcommand{\dem}{\operatorname{dem}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lev}{\operatorname{lev}}
 
 \begin{document}
 
-\title[Maximal self-avoiding paths in the plane]{Exponentially many maximal self-avoiding paths in the plane}
+\title[Maximal self-avoiding paths]{On the number of maximal self-avoiding paths}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 \date{22 December 2026}
 
@@ -50,7 +54,7 @@
 \keywords{last-passage percolation, self-avoiding paths, maximal paths, site percolation, disjoint paths}
 
 \begin{abstract}
-Give the sites of $\Z^d$ independent identically distributed weights with finitely many values, and call a self-avoiding path with $n$ sites from the origin maximal if the sum of its weights is as large as possible. Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved for directed paths that the number of maximal paths is larger than $2^{\delta n}$ outside of an event of probability at most $e^{-\delta n}$, and they expected the same for self-avoiding paths. We prove this in the plane for every law with finite support for which the probability of the largest value is different from the critical probability $\pc$ of site percolation on $\Z^2$. For site percolation with a parameter $p>\pc$ the result says that, with the exception of an event of probability $e^{-\delta n}$, there is no open self-avoiding path with $n$ sites from the origin, or there are at least $2^{\delta n}$ of them, also if the open cluster of the origin is finite. The main tool is a lemma on links: the parts of an arbitrary path outside of a closed curve can be joined to one path by disjoint open paths next to the curve, if short crosscuts of the curve do not contain fewer open sites than the arcs that they cut off. In dimension $d\ge3$ the question remains open. Below $\pc$ we reduce it to a deterministic statement on single paths.
+Give the sites of $\Z^d$ independent identically distributed weights with finitely many values, and call a self-avoiding path with $n$ sites from the origin maximal if the sum of its weights is as large as possible. Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius proved for directed paths that the number of maximal paths is larger than $2^{\delta n}$ outside of an event of probability at most $e^{-\delta n}$, and they expected the same for self-avoiding paths. We prove this in the plane for all laws, and in every dimension for all laws whose largest value has a probability smaller than the critical probability $\pc$ of site percolation. For $d\ge3$ and laws whose largest value has a probability larger than $\pc$ we prove a weaker form: the number of maximal paths is larger than $2^{\delta n}$ outside of an event of probability at most $\exp(-\delta n^{(d-1)/d})$. The proofs are different below, at and above $\pc$. Below $\pc$ the main tool is a deterministic lemma: the parts of an arbitrary path outside of a ball can be joined to one path inside of the ball such that this path contains a prescribed path. Above $\pc$ in the plane we use the same idea along closed curves that contain few sites with the largest weight. At $\pc$ we use local changes of the weights that have no influence elsewhere.
 \end{abstract}
 
 \maketitle
@@ -78,42 +82,40 @@ If $\omega_0$ is constant, then $\Pi_n=\SAW_n$ and \eqref{e:main} is trivial. An
 \end{equation}
 
 \subsection{Results}\label{ss:results}
-Let $\pc(\Z^d)$ be the critical probability of site percolation on $\Z^d$.
+Let $\pc(\Z^d)$ be the critical probability of site percolation on $\Z^d$. The number $\delta$ in the following theorems depends on $d$ and on the law of $\omega_0$.
 
-\begin{theorem}\label{t:main}
-Let $d=2$ and $p\ne\pc(\Z^2)$. Then there is $\delta>0$ with \eqref{e:main}.
+\begin{theorem}[plane]\label{t:plane}
+Let $d=2$. Then there is $\delta>0$ with \eqref{e:main}.
 \end{theorem}
 
-The number $\delta$ depends on the law of $\omega_0$. Since $\pc(\Z^2)>0.556$ \cite{BE}, the theorem contains the case of a fair coin. The case $p=\pc(\Z^2)$ is open.
-
-For $p<\pc(\Z^2)$ we obtain more information on the maximal paths. A \emph{$K$-cube} is a translate $Q$ of $\{0,\dots,K-1\}^d$; for $d=2$ we call it a \emph{$K$-square}. Let $\into Q$ be the set of all sites of $Q$ whose neighbours all belong to $Q$. We say that a path $s$ \emph{can be changed in} $Q$ if there is a path $t\ne s$ with $\abs t=\abs s$, $t_1=s_1$ and $W_t=W_s$ such that $t_i=s_i$ whenever $s_i\notin\into Q$, and $t_i\in\into Q$ whenever $s_i\in\into Q$. If $s\in\Pi_n$, then also $t\in\Pi_n$.
-
-\begin{theorem}\label{t:low}
-Let $d=2$ and $p<\pc(\Z^2)$. There are $K\ge1$ and $\delta>0$ such that, for all large $n$, outside of an event of probability at most $e^{-\delta n}$ every maximal path $s\in\Pi_n$ can be changed in at least $\delta n$ pairwise disjoint $K$-squares.
+\begin{theorem}[below the critical probability]\label{t:low}
+Let $d\ge2$ and $p<\pc(\Z^d)$. Then there is $\delta>0$ with \eqref{e:main}. Moreover there are $M\ge1$ and $\delta>0$ such that, for all large $n$, outside of an event of probability at most $e^{-\delta n}$ every maximal path can be changed in at least $\delta n$ pairwise disjoint balls of radius $M$.
 \end{theorem}
 
-For $p>\pc(\Z^2)$ the theorem is a statement on percolation. Call a site $x$ \emph{open} if $\omega_x=1$ and \emph{closed} otherwise, and call a path open if all its sites are open. Let $\cN_n$ be the number of open paths in $\SAW_n$. We have $M_n\le n$, with equality if and only if $\cN_n\ge1$, and in this case $\Pi_n$ is the set of the open paths in $\SAW_n$. So Theorem~\ref{t:main} has the following consequence.
+Here the balls are the sets $B_M(v)=\{x\in\Z^d:\abs{x-v}_1\le M\}$, where $\abs x_1=\sum_k\abs{x_k}$. For a finite set $Q\subset\Z^d$ let $\into Q$ be the set of all sites of $Q$ whose neighbours all belong to $Q$. We say that a path $s$ \emph{can be changed in} $Q$ if there is a path $t\ne s$ with $\abs t=\abs s$, $t_1=s_1$ and $W_t=W_s$ such that $t_i=s_i$ whenever $s_i\notin\into Q$, and $t_i\in\into Q$ whenever $s_i\in\into Q$. If $s\in\Pi_n$, then also $t\in\Pi_n$.
 
-\begin{corollary}\label{c:open}
-Let $d=2$ and $\pc(\Z^2)<p<1$. Then there is $\delta=\delta(p)>0$ with
+\begin{theorem}[above the critical probability]\label{t:high}
+Let $d\ge3$ and $\pc(\Z^d)<p<1$. Then there is $\delta>0$ with
+\begin{equation}\label{e:weak}
+\Prob\bigl(\abs{\Pi_n}\le2^{\delta n}\bigr)\le\exp\bigl(-\delta n^{(d-1)/d}\bigr)\qquad\text{for all large }n .
+\end{equation}
+\end{theorem}
+
+For $p<\pc(\Z^2)$ Theorem~\ref{t:plane} is contained in Theorem~\ref{t:low}; the cases $p>\pc(\Z^2)$ and $p=\pc(\Z^2)$ are proved in Sections~\ref{s:high} and~\ref{s:crit}. It is known that $\pc(\Z^2)>0.556$ \cite{BE} and $\pc(\Z^d)\ge1/(2d-1)$. So Theorem~\ref{t:low} contains for example the case of a fair coin in the plane. The question \eqref{e:main} is open for $d\ge3$ and $\pc(\Z^d)\le p<1$; for $p=\pc(\Z^d)$ we have no result.
+
+For large $p$ the theorems are statements on percolation. Call a site $x$ \emph{open} if $\omega_x=1$ and \emph{closed} otherwise, and call a path open if all its sites are open. Let $\cN_n$ be the number of open paths in $\SAW_n$. We have $M_n\le n$, with equality if and only if $\cN_n\ge1$, and in this case $\Pi_n$ is the set of the open paths in $\SAW_n$. So the theorems have the following consequence.
+
+\begin{corollary}[open paths]\label{c:open}
+Let $0<p<1$. If $d=2$ or $p<\pc(\Z^d)$, then there is $\delta>0$ with
 \begin{equation}\label{e:sat}
 \Prob\bigl(1\le\cN_n\le2^{\delta n}\bigr)\le e^{-\delta n}\qquad\text{for all large }n .
 \end{equation}
+If $d\ge3$ and $p>\pc(\Z^d)$, then this holds with $\exp(-\delta n^{(d-1)/d})$ on the right side.
 \end{corollary}
 
-For $p<\pc(\Z^2)$ this is trivial, because then $\Prob(\cN_n\ge1)$ is exponentially small. In the corollary it is not assumed that $0$ lies in the infinite open cluster. An open cluster with about $n$ sites can be finite, and for $p>\pc(\Z^2)$ the probability $e^{-O(\sqrt n)}$ of this event is much larger than $e^{-\delta n}$. So \eqref{e:sat} requires many open paths also in most of these finite clusters.
+For $p<\pc(\Z^d)$ this is trivial, because then $\Prob(\cN_n\ge1)$ is exponentially small. For $p>\pc(\Z^d)$ it is not assumed that $0$ lies in the infinite open cluster. An open cluster with about $n$ sites can be finite, and the probability of this event is $\exp(-O(n^{(d-1)/d}))$. So in the plane \eqref{e:sat} requires many open paths also in most of these finite clusters. In dimension $d\ge3$ exactly this case is missing: if $0$ lies in the infinite open cluster, we get the exponential bound; see Proposition~\ref{p:geodesic}.
 
-The proofs use two results on the re-routing of paths in a square. The first one is deterministic.
-
-\begin{theorem}[re-linking in a square]\label{t:relink}
-Let $K\ge100$ and $m=\lfloor K/2\rfloor$. Let $Q=z+\{0,\dots,K-1\}^2$ be a $K$-square with $0\notin Q$, and let $D=z+\{20,\dots,K-21\}^2$. Let $s$ be a path that starts at $0$ and visits $D$. For every path $r$ in $D$ from $z+(20,m)$ to $z+(20,m+1)$ there is a path $s'$ that starts at $0$ such that
-\[
-s'\setminus Q=s\setminus Q\qquad\text{and}\qquad s'\cap D=r
-\]
-as sets of sites, and such that every step of $s$ between two sites outside of $Q$ is a step of $s'$.
-\end{theorem}
-
-We did not try to find the smallest possible distance between $D$ and the complement of $Q$. For the second result let $Q$ be a square, and let $\cT(Q)$ be the set of all paths whose first and last sites lie outside of $Q$ and whose sites in $Q$ are open. There is no condition on the other sites of these paths. Let
+For the plane and $p>\pc(\Z^2)$ the proof gives the following result, which may be of independent interest. For a $K$-square $Q$, that is, a translate of $\{0,\dots,K-1\}^2$, let $\cT(Q)$ be the set of all paths whose first and last sites lie outside of $Q$ and whose sites in $Q$ are open. There is no condition on the other sites of these paths. Let
 \begin{equation}\label{e:mQ}
 m(Q)=\max_{s\in\cT(Q)}\abs{s\cap Q}.
 \end{equation}
@@ -122,53 +124,68 @@ m(Q)=\max_{s\in\cT(Q)}\abs{s\cap Q}.
 Let $d=2$, $p>\pc(\Z^2)$ and $0<\theta<\frac1{100}$. With a probability that tends to $1$ as $K\to\infty$ a $K$-square $Q$ has the following property. For every path $s\in\cT(Q)$ that visits a site of $Q$ with distance more than $3\theta K$ from the complement of $Q$ there is a path $s'\in\cT(Q)$ with the same first and last site, with the same sites outside of $\into Q$ and the same steps between these sites, and with $\abs{s'\cap Q}\ge m(Q)-25\theta K^2$.
 \end{theorem}
 
-In dimension $d\ge3$ we have only a conditional result: for $p<\pc(\Z^d)$ the conclusion of Theorem~\ref{t:low} holds in $\Z^d$, if a deterministic statement similar to Theorem~\ref{t:relink} is true. See Theorem~\ref{t:higher}.
-
 \subsection{Comparison with directed paths}\label{ss:directed}
 For directed paths \eqref{e:main} holds in all dimensions $d\ge2$ and for all laws with finite support, and there is a version for paths between two given points \cite[Theorems~1 and~2]{DKNPS}. The proof has two steps. A turn of a path $s$ is a site $s_i$ for which $s_{i-1}$, $s_i$, $s_{i+1}$ do not lie on a line; let $s_i^*=s_{i-1}+s_{i+1}-s_i$. Outside of events of exponentially small probability the following holds. First, every maximal path has a positive density of turns. Second, some maximal path has a positive density of turns with $\omega_{s_i}=\omega_{s_i^*}$; this is shown by local modifications of the weights near the turns and a multi-valued map principle. At these turns the path can go through $s_i^*$ instead of $s_i$, and this gives exponentially many maximal paths.
 
-A directed path has exactly one site in each of the hyperplanes $x_1+\dots+x_d=k$. So the site $s_i^*$ never belongs to the path, a local change never destroys the path, and the length is fixed by the end points. For self-avoiding paths all this is different. The site $s_i^*$ may be occupied, and in the plane there are exponentially many paths for which it is occupied at every turn \cite[Section~8]{I}. After a local change of the weights the new maximal paths can be far away from the old ones, and the local modification of \cite{DKNPS} can fail \cite[Section~7]{I}. The number of sites is a constraint that does not localise. We therefore use a different method. Its basic step is that a path which visits a large square can be replaced by a path that follows a prescribed path inside of the square.
-
-The two ranges of $p$ are different in nature. Let $\mu=\lim M_n/n$. If $p<\pc(\Z^2)$, then $0<\mu<1$, and a site has a price that lies strictly between the smallest and the largest weight. If $p>\pc(\Z^2)$, then $\mu=1$, the weights that are not maximal play almost no role, and the problem is to count open paths. We need a separate argument for each range, but both use the same lemma on links and the resampling of the weights in one box, an idea of van den Berg and Kesten \cite{BK93}.
+A directed path has exactly one site in each of the hyperplanes $x_1+\dots+x_d=k$. So the site $s_i^*$ never belongs to the path, a local change never destroys the path, and the length is fixed by the end points. For self-avoiding paths all this is different. The site $s_i^*$ may be occupied, and in the plane there are exponentially many paths for which it is occupied at every turn \cite[Section~8]{I}. After a local change of the weights the new maximal paths can be far away from the old ones, and the local modification of \cite{DKNPS} can fail \cite[Section~7]{I}. The number of sites is a constraint that does not localise. Only in Part~III, where maximal paths are sparse, do we use a multi-valued map as in \cite{DKNPS}, with another local modification.
 
 \subsection{Ideas of the proofs}\label{ss:ideas}
-\emph{Links.} Let $s$ be a path and $J$ a closed curve. If we remove from $s$ what it does inside of $J$, then disjoint pieces remain, and their ends lie on $J$. We number the ends in their cyclic order and join each end with odd number to the next one. This gives a path and perhaps some cycles. Going once around $J$ we merge the cycles one after the other with the path, by exchanging two links. In the final system the links are nested at most once. We want to realise the links by disjoint open paths inside of $J$, and we also need two disjoint open paths from one pair of ends to a closed path far inside of $J$. This is possible if every crosscut of $J$ with at most five open sites cuts off an arc of $J$ that contains at most as many open sites (Proposition~\ref{p:link}). A square with cut corners has this property if all sites are open, and this gives Theorem~\ref{t:relink}. For $p>\pc$ we find curves with this property if we minimise a weighted number of open sites (Lemma~\ref{l:curve}).
+Let $\mu=\lim M_n/n$. If $p<\pc$, then $0<\mu<1$, and a site has a price that lies strictly between the smallest and the largest weight. If $p\ge\pc$ in the plane, or $p>\pc$, then $\mu=1$, and maximal paths consist almost only of open sites.
 
-\emph{The case $p<\pc$.} Let $X(s)$ be the number of $K$-squares in which $s$ can be changed. Changes in disjoint squares can be combined. So it is enough to show that $X(s)\ge cn$ for all maximal paths. By concentration of measure this follows if for some $h>0$ the mean of $\max_s(W_s-hX(s))$ is smaller than the mean of $M_n$ by a multiple of $n$. We replace the constraint $\abs s=n$ by a price: we maximise $W_s-hX(s)-\mu\abs s-\eps\,\bigl|\abs s-n\bigr|$ over the paths of all lengths. Now suppose that in a square $Q$ the weights are $1$ on a certain long path $H$ and $0$ elsewhere. The path $H$ goes through many \emph{rooms}, blocks of $3\times3$ sites which it enters at a corner and leaves at the opposite corner. By Theorem~\ref{t:relink} every path that visits the middle of $Q$ can be re-linked such that it contains $H$ and only $O(K)$ other sites of $Q$. Since a site costs strictly between $0$ and $1$, a maximiser that visits the middle of $Q$ can differ from $H$ only in $O(K)$ sites. So it crosses one of the rooms in the same way as $H$, and there it can be reflected in a diagonal of the room. Resampling the weights in one square at a time we see that $\E X\ge cn$ for the maximisers.
+\emph{Part~I: $p<\pc(\Z^d)$.} Let $X(s)$ be the number of balls of radius $M$ in which $s$ can be changed. Changes in disjoint balls can be combined. So it is enough to show that $X(s)\ge cn$ for all maximal paths. By concentration of measure this follows if for some $h>0$ the mean of $\max_s(W_s-hX(s))$ is smaller than the mean of $M_n$ by a multiple of $n$. We replace the constraint $\abs s=n$ by a price: we maximise $W_s-hX(s)-\mu\abs s-\eps\,\bigl|\abs s-n\bigr|$ over the paths of all lengths. Now suppose that in a ball $Q$ the weights are $1$ on a certain long closed path $\cZ$ and $0$ elsewhere. The path $\cZ$ goes through many \emph{rooms}, blocks of $3\times3$ sites which it enters at a corner and leaves at the opposite corner. By a deterministic lemma (Theorem~\ref{t:ball}) every path that visits $\into Q$ can be re-linked inside of $Q$ such that it contains $\cZ$ and only $O(M^{d-1}\ln M)$ other sites of $Q$. Since a site costs strictly between $0$ and $1$, a maximiser that visits $\into Q$ can differ from $\cZ$ only in few sites. So it crosses one of the rooms in the same way as $\cZ$, and there it can be reflected in a diagonal of the room. Resampling the weights in one ball at a time, an idea of van den Berg and Kesten \cite{BK93}, we see that $\E X\ge cn$ for the maximisers.
 
-\emph{The case $p>\pc$.} A maximal path $s$ has few closed sites. We consider the squares $Q$ of a large side $K$ which it visits. By Theorem~\ref{t:compare} we can re-route $s$ in $Q$ such that it contains almost all sites of a longest path in $Q$. On the other hand, a path that cannot be changed in any square of a fixed size in $Q$ has at least $\nu K^2$ sites less in $Q$ than the longest paths; this is shown by resampling as in the case $p<\pc$ (Proposition~\ref{p:strict}). So in most squares $s$ can be changed, or it can be re-routed along a longer path. We do this in an arbitrary subset of a set of $k\ge cn$ squares, and cut off the surplus at the end of the path. This gives $2^k$ maximal paths. The squares in which the argument does not work are controlled by a union bound over connected sets of squares. Therefore it does not matter whether the open cluster of $0$ is finite.
+For the re-linking we remove from $s$ what it does inside of the ball. Disjoint pieces remain, and their ends lie on the sphere. We move these ends inwards, sphere by sphere. Two ends that want to go to the same site are joined, or one of them moves aside; a flow argument shows that there is enough room for this. In every second step a fixed proportion of the ends is joined along a spanning tree. We join only ends of different pieces. So after $O(\ln M)$ spheres one path is left.
 
-Section~\ref{s:prelim} contains preliminaries. In Section~\ref{s:links} we prove the lemma on links and Theorem~\ref{t:relink}. Section~\ref{s:rooms} contains the construction of $H$. The case $p<\pc$ is treated in Section~\ref{s:low} and the case $p>\pc$ in Section~\ref{s:high}. Higher dimensions are discussed in Section~\ref{s:higher}.
+\emph{Part~II: the plane, $p>\pc(\Z^2)$.} Let $s$ be a maximal path. We consider the squares $Q$ of a large side $K$ which it visits. By Theorem~\ref{t:compare} we can re-route $s$ in $Q$ such that it contains almost all sites of a longest path in $Q$. For this we link the parts of $s$ along a closed curve $J$. We number the ends of the parts in their cyclic order and join neighbours such that the links are nested at most once. The links can be realised by disjoint open paths next to $J$ if every crosscut of $J$ with at most five open sites cuts off an arc of $J$ that contains at most as many open sites (Proposition~\ref{p:link}). We find curves with this property if we minimise a weighted number of open sites (Lemma~\ref{l:curve}). On the other hand, a path that cannot be changed in any square of a fixed size in $Q$ has at least $\nu K^2$ sites less in $Q$ than the longest paths; this is shown by resampling as in Part~I (Proposition~\ref{p:strict}). So in most squares $s$ can be changed, or it can be re-routed along a longer path. We do this in an arbitrary subset of a set of $k\ge cn$ squares, and cut off the surplus at the end of the path. This gives $2^k$ maximal paths. The squares in which the argument does not work are controlled by a union bound over connected sets of squares. Therefore it does not matter whether the open cluster of $0$ is finite.
+
+\emph{Part~III: the plane, $p=\pc(\Z^2)$.} Again we compare a maximal path $s$ in large squares with other open paths that connect the same ends. If in many squares there is another choice with at least as many sites, then there are many maximal paths, as in Part~II. Otherwise the parts of $s$ are the unique longest choice in most squares. We show that this has an exponentially small probability. At $\pc$ long open paths are sparse, so there is free space next to $s$. We replace a short segment of $s$ by a longer corridor of open sites that touches $s$ only at its two ends and contains a small symmetric room, and we close all sites around the corridor. After this change every competitor uses the corridor completely or not at all. So the longest choices are exactly the old one with the corridor inserted in one of two ways, and a multi-valued map gives the bound. The constant in this bound does not depend on the size of the squares. Therefore it beats the number of possibilities for the ends of the parts of $s$.
+
+\emph{Part~IV: $d\ge3$, $p>\pc(\Z^d)$.} Here we do not show that every maximal path has many variants. If the open cluster of $0$ is infinite, we start with a shortest open path. Large open clusters are locally unique, also if one arbitrary site is closed. So near most sites of the shortest path there is a detour that avoids this site, and we can choose the detours independently. Finite clusters with at least $n$ sites are the reason for the weaker bound in \eqref{e:weak}. In a last step we pass from open paths to maximal paths.
 
 \subsection{What was known}\label{ss:known}
 In \cite{I} the question \eqref{e:main} was studied, but it was not answered for any law with $p<1$. It is shown there that \eqref{e:main} and \eqref{e:sat} are equivalent for $p>\pc(\Z^d)$, $d\ge2$. For $d=2$ and $0.99\le p<1$ there are weaker bounds, for example $\Prob(\abs{\Pi_n}\le2^{u_n})\le e^{-3u_n}$ with $u_n=c\sqrt n/\ln n$. We do not use these results.
 
-In first-passage percolation one minimises the passage time over the paths between two points, without a constraint on the number of steps. Nakajima \cite{Nak} proved that the number of optimal paths grows exponentially if the law has an atom, with the configuration-flipping argument of van den Berg and Kesten \cite{BK93}; Zhang \cite{Zh} studied the number of optimal paths for $\Z^2$. Jacquet \cite{Jac1,Jac2} proved that outside of an event of exponentially small probability every optimal path crosses linearly many translates of a given pattern; see also Andjel and Vares \cite{AnV}. This is analogous to Theorem~\ref{t:low}. These results do not apply here: an optimal path of first-passage percolation has no prescribed number of steps, and all its subpaths are optimal, while a maximal path in $\SAW_n$ has neither of these properties. The limit $\mu$ is known from the theory of greedy lattice animals \cite{GK}. For $p>\pc(\Z^2)$ the growth rate of the number of open self-avoiding paths on the infinite cluster was studied by Lacoin \cite{Lac}, and for oriented percolation by Garet, Gou\'er\'e and Marchand \cite{GGM} and by Fukushima and Junk \cite{FJ}. We have not found a bound of the type \eqref{e:sat} in the literature.
+In first-passage percolation one minimises the passage time over the paths between two points, without a constraint on the number of steps. Nakajima \cite{Nak} proved that the number of optimal paths grows exponentially if the law has an atom, with the configuration-flipping argument of van den Berg and Kesten \cite{BK93}; Zhang \cite{Zh} studied the number of optimal paths for $\Z^2$. Jacquet \cite{Jac1,Jac2} proved that outside of an event of exponentially small probability every optimal path crosses linearly many translates of a given pattern; see also Andjel and Vares \cite{AnV}, and Kesten's pattern theorem \cite{Ke0} for the case without weights. This is analogous to the second statement in Theorem~\ref{t:low}. These results do not apply here: an optimal path of first-passage percolation has no prescribed number of steps, and all its subpaths are optimal, while a maximal path in $\SAW_n$ has neither of these properties. The limit $\mu$ is known from the theory of greedy lattice animals \cite{GK}. For $p>\pc$ the growth rate of the number of open self-avoiding paths on the infinite cluster was studied by Lacoin \cite{Lac}, and for oriented percolation by Garet, Gou\'er\'e and Marchand \cite{GGM} and by Fukushima and Junk \cite{FJ}. We have not found bounds of the type \eqref{e:sat} in the literature.
 
-The following tools have predecessors. That long curves contain many open sites (Lemma~\ref{l:long}) is the version for sites of a theorem of Kesten on first-passage percolation \cite[Proposition~5.8]{Ke2}. Closed curves with few open edges were studied by Biskup, Louidor, Procaccia and Rosenthal \cite{BLPR} in connection with isoperimetric problems. For disjoint paths with given ends on the boundary of a disc there is a criterion of Robertson and Seymour \cite[(3.6)]{RS}; the proof of Proposition~\ref{p:link} is a variant of the usual argument for it. As far as we know the theorems of this paper are new, and so are the price that replaces the constraint on the length, the application of links to an arbitrary self-avoiding path, and for $p>\pc$ the alternative between many local changes and a path that is almost as long as possible.
+The following tools have predecessors. That long curves contain many open sites (Lemma~\ref{l:long}) is the version for sites of a theorem of Kesten on first-passage percolation \cite[Proposition~5.8]{Ke2}. Closed curves with few open edges were studied by Biskup, Louidor, Procaccia and Rosenthal \cite{BLPR} in connection with isoperimetric problems. For disjoint paths with given ends on the boundary of a disc there is a criterion of Robertson and Seymour \cite[(3.6)]{RS}; the proof of Proposition~\ref{p:link} is a variant of the usual argument for it. As far as we know the theorems of this paper are new, and so are the price that replaces the constraint on the length, the re-linking of an arbitrary self-avoiding path in a ball or along a curve, and the modification of the weights in Part~III.
 
 \subsection{What remains open}\label{ss:open}
 \begin{enumerate}
-\item The plane with $p=\pc(\Z^2)$. For $p<\pc$ we use that large open clusters are exponentially unlikely, and for $p>\pc$ we use the same for large sets of closed sites that are connected by steps to the eight nearest sites. At $\pc$ there is no exponential decay of this kind.
-\item Dimension $d\ge3$, for every law that is not constant. For $p<\pc(\Z^d)$ it is enough to prove the statement $(R_d)$ in Section~\ref{s:higher}. For $p>\pc(\Z^d)$ the question is equivalent to \eqref{e:sat}. Our proof in the plane uses closed curves that separate the plane.
+\item Dimension $d\ge3$ and $\pc(\Z^d)<p<1$ with the exponential bound \eqref{e:main}. By \cite[Theorem~B]{I} it is equivalent to \eqref{e:sat}, and only the case that $0$ lies in a finite open cluster with at least $n$ sites is left.
+\item Dimension $d\ge3$ and $p=\pc(\Z^d)$.
 \item Maximal self-avoiding paths between two given points, the analogue of \cite[Theorem~2]{DKNPS}.
 \end{enumerate}
 
 \subsection*{Conventions}
-The letters $c$, $C$ denote positive constants, which can be different at each place. They may depend on $d$, on the law of $\omega_0$ and on numbers that have been fixed before, but not on $n$ or, in Section~\ref{s:high}, on the side $K$ of a large square. A \emph{step} of a path is a pair of consecutive sites; we do not distinguish between its two directions. A \emph{closed path} is a cyclic sequence of at least four different sites in which consecutive sites are neighbours. We often identify a path with the set of its sites. For $x\in\Z^d$ let $\abs x_\infty$ be the maximum norm. Distances and diameters in the plane refer to the maximum norm. Two different sites $x$, $y$ of $\Z^2$ are \emph{$*$-neighbours} if $\abs{x-y}_\infty=1$. Connected sets refer to neighbours, and $*$-connected sets to $*$-neighbours.
+The letters $c$, $C$ denote positive constants, which can be different at each place. They may depend on $d$, on the law of $\omega_0$ and on numbers that have been fixed before, but not on $n$ or on the side or radius of a large square or ball that has not been fixed. A \emph{step} of a path is a pair of consecutive sites; we do not distinguish between its two directions. A \emph{closed path} is a cyclic sequence of at least four different sites in which consecutive sites are neighbours. We often identify a path with the set of its sites. For $x\in\Z^d$ let $\abs x_\infty$ be the maximum norm and $\abs x_2$ the Euclidean norm. Two different sites $x$, $y$ are \emph{$*$-neighbours} if $\abs{x-y}_\infty=1$. Connected sets refer to neighbours, and $*$-connected sets to $*$-neighbours. The number of connected sets of $v$ sites of $\Z^2$ that contain a given site is at most $(4\mathrm e)^v\le11^v$, and we use the same bound for connected sets of squares in a partition of $\Z^2$ into equal squares. A probability \emph{tends to $1$} if this holds as the size of the square or ball in question tends to infinity.
 
 \section{Preliminaries}\label{s:prelim}
 In this section $d\ge2$ is arbitrary.
 
 \subsection{Independent changes}\label{ss:changes}
-Let $s$ be a path and $Q$ a $K$-cube. The neighbours of a site of $\into Q$ lie in $Q$. Consider the maximal blocks of consecutive sites of $s$ in $\into Q$. Whether $s$ can be changed in $Q$ depends only on the weights in $Q$ and on the following data: these blocks, as paths without orientation; for each block the sites of $s$ next to it; and the information which block contains the first or the last site of $s$. Indeed, a change replaces each block by another path in $\into Q$ with the same number of sites that can be attached to the same sites.
+Let $s$ be a path and $Q$ a finite set of sites. The neighbours of a site of $\into Q$ lie in $Q$. Consider the maximal blocks of consecutive sites of $s$ in $\into Q$. Whether $s$ can be changed in $Q$ depends only on the weights in $Q$ and on the following data: these blocks, as paths without orientation; for each block the sites of $s$ next to it; and the information which block contains the first or the last site of $s$. Indeed, a change replaces each block by another path in $\into Q$ with the same number of sites that can be attached to the same sites.
 
 \begin{lemma}\label{l:changes}
-Let $s\in\SAW_n$, and let $Q_1,\dots,Q_k$ be pairwise disjoint cubes in each of which $s$ can be changed. Then there are at least $2^k$ paths $t\in\SAW_n$ with $W_t=W_s$.
+Let $s\in\SAW_n$, and let $Q_1,\dots,Q_k$ be pairwise disjoint finite sets in each of which $s$ can be changed. Then there are at least $2^k$ paths $t\in\SAW_n$ with $W_t=W_s$.
 \end{lemma}
 
 \begin{proof}
 Let $t^j$ be a path as in the definition for $Q_j$. For $I\subset\{1,\dots,k\}$ let $s^I_i=t^j_i$ if $s_i\in\into Q_j$ for some $j\in I$, and $s^I_i=s_i$ otherwise. If $s_i\in\into Q_j$, then $s_{i\pm1}\in Q_j$, so $s_{i\pm1}$ belongs to no set $\into Q_l$ with $l\ne j$. Therefore $s^I_i$ and $s^I_{i+1}$ are consecutive sites of $s$ or of one of the paths $t^j$, and they are neighbours. The sites $s^I_i$ are different, because the indices $i$ with $s_i\in\into Q_j$, $j\in I$, are mapped injectively into $\into Q_j$, and all other $s^I_i=s_i$ lie outside of these disjoint sets. So $s^I\in\SAW_n$, and $W_{s^I}-W_s=\sum_{j\in I}(W_{t^j}-W_s)=0$. Since $t^j\ne s$, different sets $I$ give different paths.
+\end{proof}
+
+\subsection{Longer paths}\label{ss:longer}
+A site $x$ is \emph{open} if $\omega_x=1$ and \emph{closed} otherwise. Let $s$ be a path and $Q$ a finite set that contains no end of $s$. A \emph{variant} of $s$ in $Q$ is a path $s'\ne s$ with the same first and last site as $s$, with the same sites outside of $Q$ and the same steps that have an end outside of $Q$, such that all sites of $s'$ in $Q$ are open and $\abs{s'\cap Q}\ge\abs{s\cap Q}$. We say that $s$ is \emph{variable} in $Q$ if every path $s^*$ that has no end in $Q$ and has the same sites in $Q$ and the same steps with an end in $Q$ as $s$ has a variant in $Q$.
+
+\begin{lemma}\label{l:longer}
+Let $s\in\SAW_n$ be variable in each of the pairwise disjoint sets $Q_1,\dots,Q_m$, which have at most $b$ sites each. Then there are at least $2^{\lfloor m/(2b)\rfloor}$ paths $t\in\SAW_n$ with $W_t\ge W_s$.
+\end{lemma}
+
+\begin{proof}
+Let $k=\lfloor m/(2b)\rfloor$. At most $bk\le\frac m2$ of the sets $Q_j$ contain one of the last $bk$ sites of $s$. So we may assume that $Q_1,\dots,Q_k$ do not. For $I\subset\{1,\dots,k\}$ we go through the numbers $j\in I$ in increasing order and replace the current path by a variant in $Q_j$. This is possible, because the current path still has the same sites in $Q_j$ and the same steps with an end in $Q_j$ as $s$. Let $s^I$ be the last path. It has the same first and last site as $s$, and the steps between the last $bk$ sites of $s$ are not changed. So these sites are also the last $bk$ sites of $s^I$, in the same order. We have $n\le\abs{s^I}\le n+bk$. We remove the last $\abs{s^I}-n$ sites of $s^I$ and get a path $t^I\in\SAW_n$. The removed sites do not lie in $Q_1,\dots,Q_k$. The closed sites of $t^I$ are sites of $s$, because all sites of $s^I$ in the sets $Q_j$ with $j\in I$ are open. Therefore
+\[
+n-W_{t^I}=\sum_{x\in t^I}(1-\omega_x)\le\sum_{x\in s}(1-\omega_x)=n-W_s .
+\]
+In $Q_j$ the paths $t^I$ and $s$ have the same sites and steps if and only if $j\notin I$. So different sets $I$ give different paths $t^I$.
 \end{proof}
 
 \subsection{Concentration}
@@ -187,7 +204,7 @@ Let $v\in\R$, $u>0$ and $A=\{F\le v\}$. Let $\omega$ be a configuration with $F(
 
 For $M_n$ we can take $m=n$ and $b=1$.
 
-\subsection{Paths with few exceptional sites}
+\subsection{Paths with few exceptional sites}\label{ss:few}
 Let $\mathbb G$ be the graph $\Z^d$, or for $d=2$ the graph $\Z^2_*$ with the sites of $\Z^2$ in which $*$-neighbours are joined. Let each site be red with probability $p'$, independently of the others, and suppose that the connected component of $0$ in the set of the red sites of $\mathbb G$ has at least $r$ sites with a probability of at most $C_0e^{-c_0r}$, for all $r\ge0$, with $c_0,C_0>0$. This is true if $p'$ is smaller than the critical probability of site percolation on $\mathbb G$; see \cite{AV}. By a theorem of Russo \cite[Theorem~1]{Ru} the critical probability for $\Z^2_*$ is $1-\pc(\Z^2)$; see also \cite{Ke}. So the hypothesis is satisfied for the open sites in $\Z^d$ if $p<\pc(\Z^d)$, and for the closed sites in $\Z^2_*$ if $p>\pc(\Z^2)$.
 
 \begin{lemma}\label{l:few}
@@ -202,7 +219,7 @@ Let $a\in(0,\frac12)$, and suppose that a path in $\mathbb G$ as in the lemma ha
 If $a$ is small, then this is at most $Ce^{-cn}$.
 \end{proof}
 
-\subsection{The price of a site}
+\subsection{The mean weight of a site}
 
 \begin{lemma}\label{l:mu}
 \begin{enumerate}
@@ -220,159 +237,117 @@ If $a$ is small, then this is at most $Ce^{-cn}$.
 (3) Let $\theta_1<1$ be the second largest value in $\Theta$. By Lemma~\ref{l:few} for the open sites we have $M_n\le n-an(1-\theta_1)$ with a probability that tends to $1$. Hence $\mu\le1-a(1-\theta_1)<1$.
 \end{proof}
 
-\section{Links along a curve}\label{s:links}
-In this section $d=2$. Every site is open or closed. The results are deterministic.
+\part{Below the critical probability}
 
-\subsection{Curves and links}\label{ss:curves}
-We draw the lattice in the plane. A \emph{curve} is a simple arc or a simple closed curve in the plane that consists of finitely many segments and meets the edges of the lattice only in sites. So two consecutive sites on a curve are corners of a common unit square, and between them the curve runs in the interior of this square. Let $T(\gamma)$ be the number of the open sites on the curve $\gamma$. If $\gamma$ is an arc, let $\gamma^\circ$ be $\gamma$ without its two end points. We add the point $\infty$ to the plane and get a sphere.
+\section{Re-linking in a ball}\label{s:ball}
+Let $d\ge2$. For $m\ge1$ let $B_m=\{x\in\Z^d:\abs x_1\le m\}$ and $L_m=\{x\in\Z^d:\abs x_1=m\}$. Two sites of $L_m$ are never neighbours, and all neighbours of a site of $L_m$ lie in $L_{m-1}\cup L_{m+1}$.
 
-Let $J$ be a closed curve, let $E$ be one of the two components of its complement in the sphere, and let $\Omega$ be an open closed path in $E$. An arc $\gamma$ is a \emph{chord} if it has two different end points on $J$ and $\gamma^\circ\subset E\setminus\Omega$. A chord $\gamma$ divides $E$ into two parts. Let $I(\gamma)$ be the open arc of $J$ between the end points of $\gamma$ that bounds, together with $\gamma$, the part without $\Omega$. We say that $\gamma$ \emph{cuts off} $I(\gamma)$. We consider the following two conditions.
-\begin{enumerate}
-\item[(H1)] $T(I(\gamma))\le T(\gamma^\circ)$ for every chord $\gamma$ with $T(\gamma^\circ)\le5$.
-\item[(H2)] Every arc in $E\cup J$ that joins a point of $J$ with a point of $\Omega$ contains at least $10$ open sites. The same is true for every closed curve $\gamma$ in $E\cup J$ that has at most one point on $J$ and separates $J\setminus\gamma$ from $\Omega\setminus\gamma$.
-\end{enumerate}
+\subsection{Staircases}
+For $x\ne0$ let $i(x)$ be the smallest index $i$ with $\abs{x_i}=\abs x_\infty$, and let $\varphi(x)=x-\sgn(x_i)e_i$ with $i=i(x)$. So $\varphi$ maps $L_m$ to $L_{m-1}$, and $\varphi(x)$ is a neighbour of $x$. This map is not injective on $L_m$, and we need a substitute for the sites at which two maximal coordinates compete. A \emph{staircase} in $L_m\cup L_{m-1}$ is a path $x_0,y_1,x_1,y_2,\dots,y_q,x_q$ with $q\ge2$, $x_j\in L_m$ and $y_j\in L_{m-1}$.
 
-\begin{proposition}[links]\label{p:link}
-Suppose that $J$, $E$ and $\Omega$ satisfy {\rm(H1)} and {\rm(H2)}. Let a nonempty finite set of disjoint paths be given, the \emph{pieces}. They have no sites in $E$, and each of them has a site outside of $E\cup J$. All ends of pieces are open sites on $J$, with the exception of either no end or of two ends $x_0$, $x_1$ that belong to two different pieces. Then there are finitely many disjoint open paths, the \emph{links}, whose sites except for their ends lie in $E$ between $J$ and $\Omega$, such that the pieces and the links together form
-\begin{enumerate}
-\item[(i)] one path with both ends on $\Omega$, if there are no exceptional ends;
-\item[(ii)] two disjoint paths, one from $x_0$ to $\Omega$ and one from $x_1$ to $\Omega$, if there are the exceptional ends $x_0$, $x_1$.
-\end{enumerate}
-Apart from these two ends there are no sites on $\Omega$.
-\end{proposition}
-
-\subsection{Pairs}\label{ss:pairs}
-We call the ends of the pieces, except for $x_0$ and $x_1$, \emph{ports}. A piece with two ends on $J$ has at least three sites, so its ends are different. Hence every port is an end of exactly one piece. The number of ports is even and positive; let it be $2k$. For a partition $M$ of the set of ports into pairs let $G(M)$ be the graph that is formed by the pieces and by an additional edge for each pair in $M$. In the case (i) it is a disjoint union of cycles. In the case (ii) it is a disjoint union of a path from $x_0$ to $x_1$ and of cycles. Every component of $G(M)$ contains a port.
-
-We choose an orientation of $J$. Let $p_1,\dots,p_{2k}$ be the ports in their cyclic order along $J$. Let $M_0$ be the partition into the pairs $p_1p_2$, $p_3p_4$, \dots, $p_{2k-1}p_{2k}$. For $j=1,\dots,k-1$ we do the following. The pair $p_{2j+1}p_{2j+2}$ belongs to $M_{j-1}$. If $p_{2j}$ and $p_{2j+1}$ belong to the same component of $G(M_{j-1})$, let $M_j=M_{j-1}$. Otherwise let $x$ be the partner of $p_{2j}$ in $M_{j-1}$, and replace the pairs $xp_{2j}$ and $p_{2j+1}p_{2j+2}$ by $p_{2j}p_{2j+1}$ and $xp_{2j+2}$. At least one of the two components in question is a cycle, and the exchange joins the two components to one. By induction the ports $p_1,\dots,p_{2j+2}$ belong to one component of $G(M_j)$. So $G(M)$ with $M=M_{k-1}$ is connected: it is a single cycle in the case (i), and a single path from $x_0$ to $x_1$ in the case (ii).
-
-The partition $M$ has the following form. The indices $1,\dots,2k$ are divided into consecutive intervals $\{2u-1,\dots,2v\}$ with $u\le v$. If $u=v$, then $p_{2u-1}p_{2u}$ is a pair. If $u<v$, then the \emph{inner pairs} $p_{2j}p_{2j+1}$, $u\le j<v$, and the \emph{outer pair} $p_{2u-1}p_{2v}$ belong to $M$. In fact $M_0$ has this form with $u=v$ for all intervals, and an exchange in the step $j$ joins the interval that ends with $2j$ and the interval $\{2j+1,2j+2\}$.
-
-Let $\{a,b\}$ be the pair that contains $p_1$. It is not an inner pair. Let $M^-$ be the set of all other pairs. For $B=\{p_i,p_j\}\in M^-$, $i<j$, let $J_B$ be the closed arc of $J$ from $p_i$ to $p_j$ in the direction of the orientation. Then
-\begin{equation}\label{e:levels}
-\parbox{.86\textwidth}{\emph{$a,b\notin J_B$ for all $B\in M^-$; if $B\ne B'$, then $J_B$ and $J_{B'}$ are disjoint, or one of them is contained in the other one without its end points; every point of $J$ belongs to $J_B$ for at most two pairs $B\in M^-$.}}
-\end{equation}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=.8]
-\draw (0,0)--(11,0) node[right] {$J$};
-\draw (0,2.1)--(11,2.1) node[right] {$\Omega$};
-\draw[gray!70,very thick] (3,0) arc (180:360:.5);
-\draw[gray!70,very thick] (1,0) arc (180:360:2 and 1.15);
-\draw[gray!70,very thick] (6,0) arc (180:360:.5);
-\draw[gray!70,very thick] (9,0) arc (180:360:.5);
-\draw[gray!70,very thick] (2,0)--(2,-.55); \node[right] at (1.95,-.62) {$x_0$};
-\draw[gray!70,very thick] (8,0)--(8,-.55); \node[right] at (7.95,-.62) {$x_1$};
-\draw[thick] (2,0) arc (180:0:.5);
-\draw[thick] (5,0) arc (180:0:.5);
-\draw[thick] (8,0) arc (180:0:.5);
-\draw[thick] (7,0) arc (180:0:1.5 and 1.1);
-\draw[thick] (1,0)--(1,2.1); \draw[thick] (4,0)--(4,2.1);
-\draw[dotted,thick] (1,0) arc (180:0:1.5 and 1.1);
-\foreach \i in {1,...,10} \fill (\i,0) circle (.07);
-\fill (1,2.1) circle (.07); \fill (4,2.1) circle (.07);
-\node[below left] at (1.05,.02) {$p_1$}; \node[below right] at (9.95,.02) {$p_{10}$};
-\end{tikzpicture}
-\caption{Pieces (gray) below $J$ and links above $J$. There are three intervals $\{1,2,3,4\}$, $\{5,6\}$ and $\{7,8,9,10\}$. The outer pair $\{a,b\}=\{p_1,p_4\}$ is not linked (dotted); instead $p_1$ and $p_4$ are connected with $\Omega$.}\label{f:links}
-\end{figure}
-
-We shall find disjoint open paths $L_B$, $B\in M^-$, that join the two ports of $B$, and two open paths that join $a$ and $b$ with $\Omega$; see Figure~\ref{f:links}. If we add them to the pieces, we get $G(M)$ without the pair $\{a,b\}$ and with two paths from $a$ and $b$ to $\Omega$. This proves the proposition.
-
-\subsection{Proof of Proposition~\ref{p:link}}\label{ss:prooflink}
-\emph{The cut condition.} For an open arc $I$ of $J$ let $\dem(I)$ be the number of the ports in $I$ that are equal to $a$ or $b$ or belong to a pair $B\in M^-$ with $J_B\not\subset I$. We have
-\begin{equation}\label{e:cut}
-T(\gamma^\circ)\ge\dem(I(\gamma))\qquad\text{for every chord }\gamma .
-\end{equation}
-If $T(\gamma^\circ)\le5$, this follows from (H1), because all ports are open. If $T(\gamma^\circ)\ge6$, it follows from
-\begin{equation}\label{e:six}
-\dem(I)\le6\qquad\text{for every open arc $I$ of $J$.}
-\end{equation}
-To see this let $B\in M^-$ with $J_B\not\subset I$. If one port of $B$ belongs to $I$, then $J_B$ contains an end point of $I$; if both belong to $I$, then $J_B$ contains both end points of $I$. By \eqref{e:levels} each of the two end points belongs to at most two arcs $J_B$. So at most four ports in $I$ belong to such pairs, and $a$, $b$ are at most two more.
-
-\emph{Links.} Let $B_1,\dots,B_m$ be the pairs in $M^-$, in an order in which each inner pair comes before the outer pair of its interval. We construct the paths $L_i=L_{B_i}$ one after the other, together with closed discs $\Delta_0\supset\Delta_1\supset\dots\supset\Delta_m$ in the sphere. Let $\Delta_0=E\cup J$. The boundary $J_i$ of $\Delta_i$ is a closed curve that arises from the boundary $J_{i-1}$ of $\Delta_{i-1}$ if the arc between the two ports of $B_i$ that corresponds to $J_{B_i}$ is replaced by the lattice path $L_i$. We have $\Omega\subset\inn\Delta_i$. Chords of $\Delta_i$ are defined as above, with $J_i$ and $\inn\Delta_i$ in place of $J$ and $E$, and $I_i(\gamma)$ is the arc of $J_i$ that is cut off by $\gamma$. For an open arc $I$ of $J_i$ let $\dem_i(I)$ be the number of the ports in $I$ that are equal to $a$ or $b$ or belong to a pair $B\in\{B_{i+1},\dots,B_m\}$ whose arc on $J_i$ is not contained in $I$. Here the arc of $B$ on $J_i$ is the closed arc between the ports of $B$ that has replaced $J_B$. We claim that the construction can be made such that
-\begin{align}
-&T(\gamma^\circ)\ge\dem_i(I_i(\gamma))\text{ for every chord $\gamma$ of $\Delta_i$};\label{e:cuti}\\
-&\parbox{.8\textwidth}{every site of $J_i$ in $E$ is joined with $J$ by an arc in $E\cup J$ outside of $\inn\Delta_i$ that contains at most two open sites in $E$.}\label{e:foot}
-\end{align}
-As above $\dem_i\le6$. For $i=0$ this is \eqref{e:cut}. Let $1\le i\le m$, and suppose that $\Delta_{i-1}$ has been constructed. Let $B_i=\{x,y\}$. Let $f$ be the open arc of $J_{i-1}$ between $x$ and $y$ that corresponds to $J_{B_i}$, and let $f'$ be the other open arc of $J_{i-1}$ between $x$ and $y$. By the choice of the order $a$, $b$ and the ports of $B_{i+1},\dots,B_m$ lie on $f'$.
-
-Let $N$ be the set of all points of $\inn\Delta_{i-1}$ that can be joined with $f$ by an arc which lies in $\inn\Delta_{i-1}$ except for its end on $f$ and contains no open site in $\inn\Delta_{i-1}$.
-\begin{itemize}
-\item There is no chord $\gamma$ with $T(\gamma^\circ)=0$ from a point of $f$ to a point of $f'$. Otherwise $I_{i-1}(\gamma)$ would contain exactly one of the ports $x$, $y$, and $\dem_{i-1}(I_{i-1}(\gamma))\ge1$.
-\item There is no arc from $f$ to $\Omega$ without open sites between its ends. Otherwise by \eqref{e:foot} there would be an arc from $J$ to $\Omega$ with at most $4$ open sites, against (H2).
-\item The set $N\cup f$ does not separate $\Omega$ from $f'$. Otherwise there would be a closed curve in $N\cup f$ with at most one point on $f$ that separates $\Omega$ from $f'$, and this contradicts (H2); or there would be a chord $\gamma$ with $\gamma^\circ\subset N$ and both ends on $f$ that cuts off an arc containing $f'\cup\{x,y\}$, and then $\dem_{i-1}(I_{i-1}(\gamma))\ge2>T(\gamma^\circ)$.
-\end{itemize}
-Let $\cV$ be the component of $\inn\Delta_{i-1}\setminus\overline N$ that contains $\Omega$. By these three facts the boundary of $\cV$ consists of $f'$ and of a lattice path $L_i$ from $x$ to $y$ along the boundary of $N$. The sites of $L_i$ are open and, except for $x$ and $y$, lie in $\inn\Delta_{i-1}$; indeed an arc in $N$ can be continued through a closed site, and an arc can start at a site of $f$, into all unit squares at this site, so such a site is not an end of an edge that separates $N$ from $\cV$. Since $N\cup f$ and $\cV$ are connected, $L_i$ visits no site twice. Every site $v\ne x,y$ of $L_i$ is joined with a point of $f$ by an arc $\varphi_v$ that lies in $N\cup f$ except for $v$. We call it the \emph{foot} of $v$. Let $\Delta_i$ be the closure of $\cV$. It is a closed disc with the boundary $J_i=f'\cup L_i$.
-
-\emph{Proof of \eqref{e:foot}.} If the foot of $v\in L_i$ ends on $J$, then it contains only one open site in $E$. Otherwise it ends at a site $v'$ of a path $L_j$ with $j<i$, where $B_i$ is an outer pair and $B_j$ an inner pair of the same interval. Then the foot of $v'$ ends on $J$, and we combine the two feet.
-
-\emph{Proof of \eqref{e:cuti}.} Let $\gamma$ be a chord of $\Delta_i$ with the end points $v$ and $v'$, and let $I=I_i(\gamma)$. We may assume that $\dem_i(I)>0$, so $I$ contains a point of $f'$. We extend $\gamma$ to a chord $\hat\gamma$ of $\Delta_{i-1}$ by the feet of those of the points $v$, $v'$ that belong to $L_i\setminus\{x,y\}$. The arcs $I$ and $I_{i-1}(\hat\gamma)$ contain the same points of $f'$. For each of the pairs $B_{i+1},\dots,B_m$ its arc on $J_i$ is contained in $I$ if and only if its arc on $J_{i-1}$ is contained in $I_{i-1}(\hat\gamma)$; both are wrong if this arc contains $L_i$, respectively $f$, and $v$ or $v'$ belongs to $L_i\setminus\{x,y\}$.
-\begin{itemize}
-\item If $v,v'\notin L_i\setminus\{x,y\}$, then $\hat\gamma=\gamma$, and $T(\gamma^\circ)\ge\dem_{i-1}(I_{i-1}(\gamma))\ge\dem_i(I)$.
-\item Let exactly one of the two points belong to $L_i\setminus\{x,y\}$. Then $T(\hat\gamma^\circ)=T(\gamma^\circ)+1$. The arc $I_{i-1}(\hat\gamma)$ has one end on $f$ and contains points of $f'$. So it contains exactly one of the ports $x$, $y$, and $\dem_{i-1}(I_{i-1}(\hat\gamma))=\dem_i(I)+1$.
-\item Let $v,v'\in L_i\setminus\{x,y\}$. Then $f'\cup\{x,y\}\subset I$. If the feet of $v$ and $v'$ are disjoint, then $\hat\gamma$ is a chord with $T(\hat\gamma^\circ)=T(\gamma^\circ)+2$, and $\dem_{i-1}(I_{i-1}(\hat\gamma))=\dem_i(I)+2$, because $x$ and $y$ are counted in addition. If the feet are not disjoint, then their union contains an arc from $v$ to $v'$ with at most one point on $f$. Together with $\gamma$ it forms a closed curve that separates $J$, up to one point, from $\Omega$ and contains at most $T(\gamma^\circ)+3$ open sites. By (H2) $T(\gamma^\circ)\ge7>\dem_i(I)$.
-\end{itemize}
-In the first three cases \eqref{e:cuti} follows from the same inequality for $\Delta_{i-1}$.
-
-\emph{Paths to $\Omega$.} Let $\Delta=\Delta_m$. By \eqref{e:cuti} every chord $\gamma$ of $\Delta$ satisfies
-\begin{equation}\label{e:cutm}
-T(\gamma^\circ)\ge\abs{\{a,b\}\cap I_m(\gamma)}.
-\end{equation}
-Suppose that there are no two disjoint open paths from $a$ and $b$ to $\Omega$ whose sites, except for $a$ and $b$, lie in $\inn\Delta$. By Menger's theorem there is a set $Z$ of at most one site that meets all open paths of this kind from $\{a,b\}$ to $\Omega$. Let $V$ be the set of the open sites in $\inn\Delta\setminus Z$ that can be joined with $\Omega\setminus Z$ by an open path in $\inn\Delta\setminus Z$. No site of $\{a,b\}\setminus Z$ has a neighbour in $V$. By planar duality there is a closed curve $\zeta$ in $\Delta$ along the boundary of $V$ that separates $\Omega\setminus\zeta$ from $J_m\setminus\zeta$; all its sites have a neighbour in $V$ and do not belong to $V$. So the open sites of $\zeta$ in $\inn\Delta$ belong to $Z$, and no site of $\{a,b\}\setminus Z$ lies on $\zeta$. Let $r$ be the number of the common points of $\zeta$ and $J_m$, which are sites. If $r\le1$, then $\zeta$ contradicts (H2). If $r\ge2$, then these points divide $\zeta$ into arcs $\gamma_1,\dots,\gamma_r$. None of them meets $\Omega$; otherwise by \eqref{e:foot} there would be an arc from $J$ to $\Omega$ with at most $4$ open sites. So they are chords of $\Delta$. The arcs $I_m(\gamma_j)$ are disjoint and cover $J_m\setminus\zeta$, and therefore
-\[
-\sum_{j=1}^rT(\gamma_j^\circ)\le\abs{Z\setminus\{a,b\}}<2-\abs{Z\cap\{a,b\}}\le\abs{\{a,b\}\setminus\zeta}=\sum_{j=1}^r\abs{\{a,b\}\cap I_m(\gamma_j)} .
-\]
-This contradicts \eqref{e:cutm}. So the two paths exist. We follow them only up to their first sites on $\Omega$. The sites of $L_i$, except for its ports, lie in $\inn\Delta_{i-1}$ and outside of $\inn\Delta_i$. So the paths $L_1,\dots,L_m$ and the two paths to $\Omega$ are disjoint.\qed
-
-\subsection{Squares with cut corners}\label{ss:octagon}
-Let $K\ge100$, and let $Q$ be a $K$-square. By a translation we may assume that $Q=\{0,\dots,K-1\}^2$. The \emph{depth} of $(x_1,x_2)\in Q$ is $\min\{x_1,x_2,K-1-x_1,K-1-x_2\}$. Let $J_Q$ be the closed curve that passes through all sites of depth $0$ with distance at least $8$ from the corners of $Q$ and, near the corner $(0,0)$, through the sites $(0,8),(1,7),\dots,(8,0)$, and similarly near the other corners. Consecutive sites of $J_Q$ are $*$-neighbours; between two sites of depth $0$ the curve runs on the inner side of the edge. Let $O_Q$ be the set of the sites inside of $J_Q$, let $D_Q$ be the set of the sites of depth at least $20$, and let $\Omega_Q$ be the closed path of the sites of depth $19$. So $D_Q\subset O_Q\subset\into Q$. The set $O_Q\setminus D_Q$ is connected.
-
-\begin{lemma}\label{l:octagon}
-If all sites of $O_Q\setminus D_Q$ are open, then $J=J_Q$, the inside $E$ of $J_Q$, and $\Omega=\Omega_Q$ satisfy {\rm(H1)} and {\rm(H2)}.
+\begin{lemma}\label{l:stairs}
+There is $m_0=m_0(d)$ such that for every $m\ge m_0$ there is a set $\cS_m$ of pairwise disjoint staircases in $L_m\cup L_{m-1}$ with the following property. The sites $\varphi(x)$, for all $x\in L_m$ that lie on no staircase, are different from each other and lie on no staircase.
 \end{lemma}
 
 \begin{proof}
-The sites of $J_Q$ have depth at most $4$. An arc in $E\cup J_Q$ from $J_Q$ to $\Omega_Q$ contains sites of all depths $5,\dots,19$, and they are open. Let $\gamma$ be a closed curve as in (H2). It meets each of the segments from $(0,x_2)$ to $(19,x_2)$, $20\le x_2\le K-21$, in a site. At most one of these $K-40\ge60$ sites lies on $J_Q$, and the others are open. This proves (H2).
+\emph{Levels.} For $i=i(x)$ and $k\ne i$ let $u_k(x)=\abs{x_i}-\abs{x_k}-\one_{\{k<i\}}$. By the choice of $i$ we have $u_k(x)\ge0$. Let $\lev(x)=\min_{k\ne i}u_k(x)$. If $\lev(x)\ge1$, then $i(\varphi(x))=i(x)$. For $y\in L_{m-1}$ and $i=i(y)$ the site $x=y+\sgn(y_i)e_i$ satisfies $i(x)=i$, $\lev(x)\ge1$ and $\varphi(x)=y$. So $\varphi$ is a bijection from $\{x\in L_m:\lev(x)\ge1\}$ onto $L_{m-1}$. Let $D_m=\{x\in L_m:\lev(x)=0\}$.
 
-The octagon $J_Q$ has sides with at least $8$ steps, and in the maximum norm two consecutive sides form a shortest path. So if two sites of $J_Q$ have distance $j\le6$, then one of the two arcs of $J_Q$ between them has exactly $j$ steps. Let $\gamma$ be a chord with $i=T(\gamma^\circ)\le5$. It does not reach $\Omega_Q$, so all its sites in $E$ are open. We claim that one of the two open arcs of $J_Q$ between the end points of $\gamma$ contains at most $i$ sites. Suppose that this is false. Let $I$ be one of the two arcs, and let $u$ and $u'$ be the first sites of $J_Q$ that we meet if we leave $I$ at its two ends; if an end point of $\gamma$ is a site, we take this site. In the sequence that consists of $u$, the sites on $\gamma^\circ$, and $u'$ any two consecutive sites are corners of a common unit square. So $u$ and $u'$ have distance at most $i+1\le6$, and one of the arcs of $J_Q$ between them has at most $i+1$ steps. This is not the arc that contains $I$, because $I$ contains more than $i$ sites. So $I$ contains all but at most $i+2$ sites of $J_Q$. The same is true for the other one of the two arcs. This is impossible, and the claim is proved. Let $I$ be an open arc between the end points of $\gamma$ with at most $i$ sites. The closed curve formed by $\gamma$ and $I$ has a diameter of at most $14$, so it does not surround $\Omega_Q$. Hence $I=I(\gamma)$, and (H1) follows.
+\emph{Chains.} For $x\in L_m$, $i=i(x)$, and $k\ne i$ with $x_k\ne0$ let $\mu_k(x)=x+\sgn(x_i)e_i-\sgn(x_k)e_k$. This is a site of $L_m$ with $i(\mu_k(x))=i$; the number $u_k$ grows by $2$ and the other numbers $u_l$ by $1$. So the level grows by $1$ or $2$. The site $\varphi(\mu_k(x))=x-\sgn(x_k)e_k$ is a neighbour of $x$ and of $\mu_k(x)$. We call $x_0,\dots,x_q$ a \emph{chain} if $x_0\in D_m$ and $x_j=\mu_{k_j}(x_{j-1})$ for $1\le j\le q$ with some $k_j$. Then $x_0,\varphi(x_1),x_1,\dots,\varphi(x_q),x_q$ is a path. \emph{So it is enough to find pairwise disjoint chains with $q\ge2$, one for each $x_0\in D_m$.} Indeed, all sites $x_j$ with $j\ge1$ and all sites of $L_m$ on no chain have a level of at least $1$, and $\varphi$ is injective on the set of these sites.
+
+\emph{A flow.} Consider the directed graph with the vertices $x\in L_m$, $\lev(x)\le5$, and with arcs from $x$ to $\mu_k(x)$ for $\lev(x)\le3$. The sources are the sites of $D_m$, and the sinks are the sites of the levels $4$ and $5$. Every path from a source to a sink has at least two arcs. Suppose that there is a flow in which every source emits $1$ and every vertex carries at most $1+\eps$, where $\eps\abs{D_m}<1$. After a division by $1+\eps$ the value of this flow is larger than $\abs{D_m}-1$, and no vertex carries more than $1$. By the max-flow min-cut theorem with integer capacities of the vertices there are then $\abs{D_m}$ disjoint paths from the sources to the sinks. These are the chains that we need.
+
+Let $\bar d=d-1$ and $\tau=1+1/(16\bar d^2)$, and let $\psi(0)=1$ and $\psi(t)=\tau^{1-t}$ for $t\ge1$. So $\psi(t)\le\psi(t-1)\le\tau\psi(t)$ and $\psi(t+1)=\psi(t)/\tau$ for $t\ge1$. For $\lev(x)\le3$ let $t_k(x)=u_k(x)-\lev(x)$. From $x$ we send the share
+\[
+p_k(x)=\psi(t_k(x))\Big/\sum_l\psi(t_l(x))
+\]
+of what $x$ receives (of $1$, if $x$ is a source) to $\mu_k(x)$. Here $k$ and $l$ run through the indices different from $i(x)$ for which the coordinate of $x$ is not $0$.
+
+Let $w$ be a site of level $h\in\{1,\dots,5\}$ and $i=i(w)$. We first assume that $w$ has no coordinate $0$. Let $t_j=u_j(w)-h$ for $j\ne i$, let $\zeta\ge1$ be the number of the indices $j$ with $t_j=0$, let $P$ be the sum of the numbers $\psi(t_j)$ over the indices with $t_j\ge1$, and let $\varrho=P/\zeta\le\bar d-1$. If $\mu_j(x)=w$, then $x=w-\sgn(w_i)e_i+\sgn(w_j)e_j$, and $u_j(x)=u_j(w)-2$, $u_l(x)=u_l(w)-1$ for $l\ne j$.
+\begin{itemize}
+\item If $t_j\ge1$, then $\lev(x)=h-1$, $t_j(x)=t_j-1$ and $t_l(x)=t_l$ for $l\ne j$. So $p_j(x)\le\tau\psi(t_j)/(\zeta+P)$.
+\item If $t_j=0$, then $h\ge2$, $\lev(x)=h-2$, $t_j(x)=0$ and $t_l(x)=t_l+1$ for $l\ne j$. So $p_j(x)=1/(\zeta+P/\tau)$.
+\end{itemize}
+If the sites of the levels $h-1$ and $h-2$ send at most $\alpha_1$ and at most $\alpha_2$, then $w$ receives at most
+\[
+\frac{\tau\varrho}{1+\varrho}\,\alpha_1+\frac\tau{\tau+\varrho}\,\alpha_2 .
+\]
+From this we get the following bounds, one after the other. On level $1$ there is only the first term with $\alpha_1=1$, and the bound is $\tau(1-1/\bar d)\le1-1/(2\bar d)$. On the levels $2$ and $4$ the bound is $1$, because $\alpha_1\le1-1/(4\bar d^2)$ and $\alpha_2\le1$; indeed
+\[
+\frac{\tau\varrho}{1+\varrho}\Bigl(1-\frac1{4\bar d^2}\Bigr)\le\frac\varrho{\tau(1+\varrho)}\le\frac\varrho{\tau+\varrho}=1-\frac\tau{\tau+\varrho},\qquad\text{since }\tau^2\Bigl(1-\frac1{4\bar d^2}\Bigr)\le1 .
+\]
+On level $3$ we have $\alpha_1\le1$ and $\alpha_2\le1-1/(2\bar d)$, and the bound is
+\[
+\frac\tau{1+\varrho}\Bigl(\varrho+1-\frac1{2\bar d}\Bigr)\le\tau\Bigl(1-\frac1{2\bar d^2}\Bigr)\le1-\frac1{4\bar d^2}.
+\]
+On level $5$ there is only the second term with $\alpha_2\le1$, because sinks send nothing.
+
+In general some coordinates can be $0$. Since $\abs{x_{i(x)}}\ge m/d$, an index $k$ with $\abs{x_k}\le1$ and $\lev(x)\le3$ has $t_k(x)\ge m/d-6$ and $\psi(t_k(x))\le C\tau^{-m/d}$. So the shares above change at most by the factor $1+C\tau^{-m/d}$, and a site $x$ with $\mu_j(x)=w$ and $w_j=0$ sends at most the share $C\tau^{-m/d}$ to $w$. Therefore every vertex carries at most $1+\eps$ with $\eps=C\tau^{-m/d}$, and $\eps\abs{D_m}\le\eps(2m+1)^d<1$ if $m$ is large.
 \end{proof}
 
-\begin{theorem}\label{t:relink2}
-Let $Q=\{0,\dots,K-1\}^2$ with $K\ge100$, let $m=\lfloor K/2\rfloor$, $e_1=(20,m)$ and $e_2=(20,m+1)$. Let $s$ be a path whose first site lies outside of $Q$ and that visits $O_Q$. For every path $r$ in $D_Q$ from $e_1$ to $e_2$ there is a path $s'$ with the same first site and with the following properties.
+\subsection{The re-linking theorem}
+Let $N=\lfloor M/(8d)\rfloor$, $D=\{-N,\dots,N\}^d$, $g_1=(N,0,\dots,0)$ and $g_2=(N,1,0,\dots,0)$.
+
+\begin{theorem}[re-linking in a ball]\label{t:ball}
+There are constants $C_1$ and $M_1$, depending on $d$, such that the following holds for $M\ge M_1$. Let $s$ be a path whose first site lies outside of $B_M$ and that visits $B_{M-1}$, and let $r$ be a path in $D$ from $g_1$ to $g_2$. Then there is a path $s'$ with the same first site and with the following properties.
 \begin{enumerate}
-\item $s'\setminus Q=s\setminus Q$, and every step of $s$ between two sites outside of $Q$ is a step of $s'$.
-\item $s'\cap D_Q=r$, and every site of $s'$ outside of $O_Q$ belongs to $s$.
-\item If the last site of $s$ lies outside of $Q$, then it is also the last site of $s'$.
+\item $s'\setminus B_M=s\setminus B_M$, and every step of $s$ between two sites outside of $B_M$ is a step of $s'$.
+\item $s'\cap D=r$, and $s'$ contains at most $C_1M^{d-1}\ln M$ sites of $B_M\setminus D$.
+\item If the last site of $s$ lies outside of $B_M$, then it is also the last site of $s'$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In this proof we call the sites of $O_Q\setminus D_Q$ and the sites of $s$ outside of $O_Q$ open, and all other sites closed. By Lemma~\ref{l:octagon} we can apply Proposition~\ref{p:link} to $J_Q$, its inside, and $\Omega_Q$. We consider the maximal blocks of consecutive sites of $s$ outside of $O_Q$. The curve $J_Q$ meets edges only in sites. So the last site of $s$ before a visit to $O_Q$ and the first site after it lie on $J_Q$. As pieces we take those blocks that contain a site outside of $J_Q$. The first block is a piece, because it contains the first site $x_0$ of $s$.
+\emph{Pieces.} Consider the maximal blocks of consecutive sites of $s$ outside of $B_{M-1}$. The last site before a visit to $B_{M-1}$ and the first site after it lie on $L_M$. We call the blocks with at least two sites \emph{pieces}. The first block is a piece, because it starts outside of $B_M$ and ends on $L_M$. Every site of $s$ outside of $B_M$ belongs to a piece. Let $z_0$ be the first site of $s$, and let $z_1$ be the last site of $s$.
 
-Suppose first that there are at least two pieces. Let $x_1$ be the last site of the last piece. All other ends of pieces lie on $J_Q$. The proposition gives two disjoint paths from $x_0$ and $x_1$ to $\Omega_Q$ that contain all pieces and whose other sites lie in $O_Q\setminus D_Q$. Let $g_1=(19,m)$ and $g_2=(19,m+1)$. These sites are neighbours on $\Omega_Q$. So there are two disjoint arcs of the closed path $\Omega_Q$, possibly with only one site, that connect the ends of the two paths with $g_1$ and $g_2$. Together with $r$ we get a path $s'$ from $x_0$ to $x_1$. If the last site of $s$ lies outside of $Q$, then it belongs to a piece and is equal to $x_1$.
+\emph{Case E:} $z_1$ is the end of a piece. This piece is not the first one. We join $z_0$ and $z_1$ by a formal edge. \emph{Case I:} $z_1$ is not the end of a piece; then $z_1\in B_M$. The ends of pieces that are different from $z_0$ and, in Case~E, from $z_1$ are called \emph{live}. They are different sites of $L_M$. We consider the components of the graph that is formed by the pieces and the formal edge. In Case~E each of them has exactly two live ends. In Case~I the component of $z_0$ has one live end, and the other ones have two.
 
-Suppose now that the first block is the only piece. Then the last site of $s$ lies in $Q$. The path $s'$ follows the first block up to its end on $J_Q$, goes to the next site of $s$, which lies in $O_Q$, then in $O_Q\setminus D_Q$ to $g_1$, and then along $r$.
+We extend the components inwards at their live ends, and we \emph{link} two live ends by a path if they belong to different components. Such a link joins two components to one, and the statement on the number of live ends remains true. Moreover:
+\begin{equation}\label{e:valid}
+\parbox{.86\textwidth}{\emph{If $a$, $b$, $b'$ are three different live ends, then $a$ and $b$, or $a$ and $b'$, belong to different components.}}
+\end{equation}
+A \emph{state at level $m$} is a set of disjoint components of this kind whose sites lie outside of $B_{m-1}$ and whose live ends are different sites of $L_m$. The pieces are a state at level $M$.
 
-In both cases $s'$ contains all pieces, and its other sites lie in $O_Q$. A site of $s$ outside of $Q$ lies outside of $J_Q$ and of $O_Q$, so it belongs to a piece. This proves the three properties.
+\emph{A step inwards.} Let a state at level $m\ge m_0$ be given. Let $x_0,y_1,\dots,y_q,x_q$ be a staircase of the set $\cS_m$ in Lemma~\ref{l:stairs}. If all sites $x_0,\dots,x_q$ are live ends, then by \eqref{e:valid} the ends $x_0,x_1$ or $x_1,x_2$ belong to different components, say $x_{j-1}$ and $x_j$. We link them by $y_j$, and we extend the components at $x_i$ to $y_{i+1}$ for $i<j-1$ and to $y_i$ for $i>j$. If some $x_l$ is not a live end, then we make no link and extend the components at the live ends $x_i$ to $y_{i+1}$ for $i<l$ and to $y_i$ for $i>l$. At a live end $x$ that lies on no staircase we extend the component to $\varphi(x)$. By Lemma~\ref{l:stairs} all new sites are different. So we get a state at level $m-1$. If there are at most two live ends, then no link is made.
+
+\emph{Many links in two steps.} Let a state at level $m>m_0$ with $N_0\ge3$ live ends be given. We make two steps inwards, to level $m-2$. Let $k_1$ be the number of the links in these steps, and let $H=L_{m-1}\cup L_{m-2}$. Every live end $x\in L_{m-2}$ was reached from a site $c(x)\in L_{m-1}$; we call $\{c(x),x\}$ a \emph{column}. There are $N_0-2k_1$ columns. The other sites of components in $H$ are called \emph{used}. There are at most $3k_1$ used sites, because $B_{m-1}$ was free at the beginning.
+
+The set $H$ is connected. To see this let $y\in L_{m-2}$, $y_k\ne0$ and $l\ne k$. If $\sigma\in\{1,-1\}$ and $\sigma y_l\ge0$, then $y$, $y+\sigma e_l$, $y+\sigma e_l-\sgn(y_k)e_k$ is a path in $H$. By repeated moves of this kind we can go from $y$ to $(m-2)e_1$ or $-(m-2)e_1$, and from there to $(m-2)e_2$. Every site of $L_{m-1}$ has a neighbour in $L_{m-2}$.
+
+We choose a spanning tree of $H$ that contains the steps $\{c(x),x\}$ of all columns, and we contract these steps. We get a tree $T$ whose vertices have degree at most $4d-2$. The columns and the used sites are called marked vertices. We choose a root. As long as $T$ has at least three marked vertices, we choose a vertex $v$ with the largest distance from the root for which the branch $T_v$, which consists of $v$ and its descendants, contains at least three marked vertices. The branches at the children of $v$ contain at most two marked vertices each. So $T_v$ contains at most $8d-3$. If $T_v$ contains no used site, then it contains at least three columns. Since $T_v$ is connected, there is a column in $T_v$ that is connected with two other columns by paths in $T_v$ without further columns. By \eqref{e:valid} we can link its live end with the live end of one of these two columns along such a path; if the path meets a column $\{c(x),x\}$ only in $c(x)$, we first remove $x$ from its component. In any case we remove $T_v$ from $T$. So each time we get a link or remove a used site. If $k_2$ is the number of the links that we get in this way, then
+\[
+k_2\ge\frac{N_0-2k_1-2}{8d-3}-3k_1 .
+\]
+For $k=k_1+k_2$ we get $3k\ge(N_0-2k_1-2)/(8d-3)$, hence $N_0-2\le24dk$. The links are disjoint. So we have a state at level $m-2$, and the number $N_0-2k$ of its live ends satisfies
+\begin{equation}\label{e:fewer}
+N_0-2k-2\le\Bigl(1-\frac1{12d}\Bigr)(N_0-2).
+\end{equation}
+
+\emph{The end.} At the beginning there are at most $\abs{L_M}\le CM^{d-1}$ live ends. By \eqref{e:fewer} after $C\ln M$ steps there are at most two. In Case~E their number is even, so it is two, and there is only one component. If we remove the formal edge, we have two disjoint paths from $z_0$ and from $z_1$ to the live ends, which contain all pieces. In Case~I there is only one live end, and we have a path from $z_0$ to the live end that contains all pieces.
+
+Let $D^+=\{-N-2,\dots,N+2\}^d$. If $M$ is large, then $D^+$ lies inside of the ball that we have not used so far, and $B_{m_0}\subset D^+$. We make further steps inwards, now without links, but a live end that has reached $D^+$ stays there. In the end all live ends are different sites of $D^+\setminus D$. The set $D^+\setminus D$ is the union of the $2d$ boxes $\{x\in D^+:\pm x_k>N\}$. All sides of these boxes have at least two sites, so each box is a $2$-connected graph. Two boxes that do not belong to opposite faces have more than one common site. So $D^+\setminus D$ is $2$-connected. By Menger's theorem there are in Case~E two disjoint paths in $D^+\setminus D$ that connect the two live ends with $g_1+e_1$ and $g_2+e_1$. Together with $r$ we get a path $s'$ from $z_0$ to $z_1$. In Case~I we go from the live end in $D^+\setminus D$ to $g_1+e_1$ and then along $r$.
+
+The path $s'$ contains all pieces, and its other sites lie in $B_M$. This proves (1) and (3). The sites of $s'$ in $B_M\setminus D$ lie on the spheres $L_m$ with $M-C\ln M\le m\le M$, on one of at most two paths with at most $M$ sites, or in $D^+\setminus D$. This proves (2).
 \end{proof}
 
-Theorem~\ref{t:relink} is a special case, because $D_Q\subset O_Q$.\qed
-
 \section{Rooms}\label{s:rooms}
-In this section we construct a path that will be used for both ranges of $p$. Let $Q=\{0,\dots,K-1\}^2$ and $D_Q=\{20,\dots,K-21\}^2$, and let $e_1$, $e_2$ be as in Theorem~\ref{t:relink2}.
 
-\begin{lemma}\label{l:rooms}
-Let $n_1\ge1$ be an integer. If $K$ is sufficiently large, then there are a path $H$ in $D_Q$ from $e_1$ to $e_2$ and $R\ge\frac17n_1K$ pairwise disjoint $5$-squares $N_1,\dots,N_R$ in $D_Q$ with the following property. Let $B_j$ be the $3$-square in the middle of $N_j$. Then $H\cap N_j$ consists of $B_j$ and of two more sites $w_j$, $w_j'$. The site $w_j$ has exactly one neighbour $d_j$ in $B_j$, the site $w_j'$ has exactly one neighbour $d_j'$ in $B_j$, and $d_j$, $d_j'$ are opposite corners of the square $B_j$. Moreover $\abs H\ge K^2-120n_1K$.
+\begin{lemma}\label{l:rooms3}
+Let $d\ge2$. There is $\gamma_d>0$ such that the following holds for every cube $D$ whose side $K$ is sufficiently large. Let $g_1$, $g_2$ be neighbouring sites on the boundary of $D$. There are a closed path $\cZ$ in $D$ that contains the step $\{g_1,g_2\}$, and $k\ge\gamma_dK^d$ pairwise disjoint translates $N_1,\dots,N_k$ of $\{0,\dots,4\}^2\times\{0,1,2\}^{d-2}$ in $D$ with the following property. Let $R_j$ be the corresponding translate of $\{1,2,3\}^2\times\{1\}^{d-2}$. Then $\cZ\cap N_j$ consists of $R_j$ and of two more sites $w_j$, $w_j'$. The site $w_j$ has exactly one neighbour $d_j$ in $R_j$, the site $w_j'$ has exactly one neighbour $d_j'$ in $R_j$, and $d_j$, $d_j'$ are opposite corners of the planar square $R_j$.
 \end{lemma}
 
+We call the sets $R_j$ \emph{rooms}. The boundary of $D$ is the set of the sites of $D$ that have a neighbour outside of $D$.
+
 \begin{proof}
-Let $U$ be the path
+We may assume that $D=\{0,\dots,K-1\}^d$. Let $U$ be the path
 \begin{align*}
 &(0,0),(1,0),\ (2,0),(3,0),(4,0),(4,1),(3,1),(2,1),(2,2),(3,2),(4,2),\ (5,2),(6,2),(7,2),\\
 &(8,2),(9,2),(10,2),(10,1),(9,1),(8,1),(8,0),(9,0),(10,0),\ (11,0),(12,0);
 \end{align*}
-see Figure~\ref{f:rooms}. It passes the two $3$-squares $\{2,3,4\}\times\{0,1,2\}$ and $\{8,9,10\}\times\{0,1,2\}$, and its sites in the $5$-squares around them are as in the lemma, with the additional sites $(1,0),(5,2)$ and $(7,2),(11,0)$. Let $g=\lfloor(K-43)/12\rfloor$. For $0\le i<2g$ let $y_i=21+6i$. The \emph{row} $i$ is a path from $(22,y_i)$ to $(12g+22,y_i)$. For $i<n_1$ it is a chain of $g$ translates of $U$. For $i\ge n_1$ it starts with $(22,y_i)$, then it passes the $12g-2$ columns $\{x_1\}\times\{y_i,\dots,y_i+5\}$, $23\le x_1\le12g+20$, alternately upwards and downwards, and then it goes through $(12g+21,y_i)$ to $(12g+22,y_i)$. We connect the row $i$ with the row $i+1$ by a vertical segment at the right end for even $i$, and at the left end for odd $i$. This gives a path from $(22,21)$ to $(22,y_{2g-1})$. The path $H$ goes from $e_1$ down the column $x_1=20$ to the height $21$, to the right to $(22,21)$, through all rows to $(22,y_{2g-1})$, to the left to $(20,y_{2g-1})$, and down the column $x_1=20$ to $e_2$. Since $K-54\le12g\le K-43$, all these sites lie in $D_Q$, and $21\le m<m+1\le y_{2g-1}$ if $K$ is large. The $5$-squares in the first $n_1$ rows are disjoint, and they contain no other sites of $H$. Their number is $R=2gn_1\ge\frac16(K-54)n_1\ge\frac17n_1K$, and $\abs H\ge6(12g-2)(2g-n_1)\ge(K-56)(K-54-6n_1)\ge K^2-120n_1K$.
+see Figure~\ref{f:rooms}. It passes the two $3$-squares $\{2,3,4\}\times\{0,1,2\}$ and $\{8,9,10\}\times\{0,1,2\}$, and its sites in the $5$-squares around them are as in the lemma, with the additional sites $(1,0),(5,2)$ and $(7,2),(11,0)$.
+
+We write the sites of $\Z^d$ as $(x_1,x_2,y)$ with $y\in\Z^{d-2}$. Let $g=\lfloor(K-7)/12\rfloor$, and let $G$ be the set of all $y\in(3\Z)^{d-2}$ with coordinates between $4$ and $K-5$. (For $d=2$ there is only one $y$.) For $y\in G$ let $S_y$ be the following path in the plane of the sites $(x_1,x_2,y)$: it consists of $2g$ rows at the heights $x_2=4+6i$, $0\le i<2g$, each of which is a chain of $g$ translates of $U$ from $x_1=3$ to $x_1=12g+3$, and of vertical segments that connect consecutive rows alternately at the right and at the left end. Both ends of $S_y$ have $x_1=3$. We enumerate $G$ as $y^1,y^2,\dots$ such that $y^i$ and $y^{i+1}$ differ by $3$ in one coordinate and agree in the others. We pass $S_{y^1},S_{y^2},\dots$ alternately upwards and downwards, and we connect the last site of $S_{y^i}$ with the first site of $S_{y^{i+1}}$ by a straight segment with two sites between them. This gives a path $S$ from a site $h_1$ to a site $h_2$, both with $x_1=3$. The boxes $N_j$ are the products of the $5$-squares around the rooms of the paths $U$ with the cubes $y+\{-1,0,1\}^{d-2}$, $y\in G$. They are disjoint and do not meet the hyperplanes $x_1=3$ and $x_1=12g+3$, which contain the connecting segments. So they have the property in the lemma with respect to $S$. Their number is $4g^2\abs G\ge\gamma_dK^d$ if $K$ is large.
+
+Let $D''\subset D$ be the smallest box that contains $S$ and all $N_j$. Every site of $D''$ has distance at least $3$ from the complement of $D$. So $D\setminus D''$ is the union of $2d$ boxes, the sets of the sites of $D$ that lie on the outer side of one of the faces of $D''$, and as in the proof of Theorem~\ref{t:ball} it is $2$-connected. It contains $g_1$ and $g_2$, and also the sites $h_1^-$ and $h_2^-$ that we obtain from $h_1$ and $h_2$ if we replace $x_1=3$ by $x_1=2$. By Menger's theorem there are two disjoint paths in $D\setminus D''$ that connect $\{g_1,g_2\}$ with $\{h_1^-,h_2^-\}$. Together with $S$, the steps $\{h_1,h_1^-\}$ and $\{h_2,h_2^-\}$, and the step $\{g_1,g_2\}$ they form $\cZ$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -398,36 +373,34 @@ see Figure~\ref{f:rooms}. It passes the two $3$-squares $\{2,3,4\}\times\{0,1,2\
 \caption{Left: the path $U$ with its two rooms (gray) and the $5$-squares around them. Right: a room and its reflection, as in Lemma~\ref{l:reflect}.}\label{f:rooms}
 \end{figure}
 
-We call the squares $B_j$ \emph{rooms}.
-
 \begin{lemma}\label{l:reflect}
-Let $s$ be a path whose first and last sites do not belong to $B_j$ and that contains no site of $N_j\setminus H$. If $s$ contains all sites of $B_j$, then there is a path $t\ne s$ with $\abs t=\abs s$, $t_i=s_i$ whenever $s_i\notin B_j$, and $t_i\in B_j$ whenever $s_i\in B_j$.
+Let $s$ be a path whose first and last sites do not belong to $R_j$ and that contains no site of $N_j\setminus\cZ$. If $s$ contains all sites of $R_j$, then there is a path $t\ne s$ with $\abs t=\abs s$, $t_i=s_i$ whenever $s_i\notin R_j$, and $t_i\in R_j$ whenever $s_i\in R_j$.
 \end{lemma}
 
 \begin{proof}
-All neighbours of the sites of $B_j$ lie in $N_j$. So a step of $s$ between $B_j$ and the complement of $B_j$ is one of the two steps $\{w_j,d_j\}$ and $\{w_j',d_j'\}$. Every maximal block of consecutive sites of $s$ in $B_j$ lies between two such steps. Hence there is only one block, it goes from $d_j$ to $d_j'$ or from $d_j'$ to $d_j$, and it consists of all nine sites of $B_j$. The reflection in the line through $d_j$ and $d_j'$ maps $B_j$ to itself and fixes $d_j$ and $d_j'$. It exchanges the two neighbours of $d_j$ in $B_j$. So if we replace the block by its image, we obtain a path $t\ne s$.
+All neighbours of the sites of $R_j$ lie in $N_j$. So a step of $s$ between $R_j$ and the complement of $R_j$ is one of the two steps $\{w_j,d_j\}$ and $\{w_j',d_j'\}$. Every maximal block of consecutive sites of $s$ in $R_j$ lies between two such steps. Hence there is only one block, it goes from $d_j$ to $d_j'$ or from $d_j'$ to $d_j$, and it consists of all nine sites of $R_j$. The reflection of the plane of $R_j$ in the line through $d_j$ and $d_j'$ maps $R_j$ to itself and fixes $d_j$ and $d_j'$. It exchanges the two neighbours of $d_j$ in $R_j$. So if we replace the block by its image, we obtain a path $t\ne s$.
 \end{proof}
 
-\section{The largest value does not percolate}\label{s:low}
-In this section we prove Theorem~\ref{t:low}, and with it Theorem~\ref{t:main} for $p<\pc(\Z^2)$. So let $d=2$ and $p<\pc(\Z^2)$. By Lemma~\ref{l:mu} we have $0<\mu<1$. This is the only place where the condition on $p$ is used. Let
+\section{Proof of Theorem~\ref{t:low}}\label{s:low}
+Let $d\ge2$ and $p<\pc(\Z^d)$. By Lemma~\ref{l:mu} we have $0<\mu<1$. This is the only place where the condition on $p$ is used. For large $M$ let $\cZ$ and $N_j$, $R_j$ ($1\le j\le k$) be the sets of Lemma~\ref{l:rooms3} for the cube $D$ and the sites $g_1,g_2$ of Theorem~\ref{t:ball}. There is $\kappa_d\in(0,1)$ with $\abs\cZ\ge9k\ge\kappa_d\abs{B_M}$ for all large $M$. Let
 \[
-\lambda=\tfrac12\min\{\mu,1-\mu\}\in(0,\tfrac14],\qquad\beta=\tfrac18(1-\mu),\qquad\eps=\min\{\lambda,\beta\} .
+\lambda=\tfrac12\min\{\mu,1-\mu\}\in(0,\tfrac14],\qquad\beta=\tfrac14(1-\mu)\kappa_d,\qquad\eps=\min\{\lambda,\beta\} .
 \]
-Let $n_1$ be an integer with $n_1\ge600/\lambda$. We choose an integer $K\ge100$ that is sufficiently large, depending only on $\mu$ and $n_1$, and then put $h=\eps/(100K^2)$. For a path $s$ let $X(s)$ be the number of all $K$-squares in which $s$ can be changed. Each of these squares contains a site of $s$, and a site belongs to $K^2$ of them. So $X(s)\le K^2\abs s$.
+We choose an integer $M$ that is sufficiently large, depending only on $d$ and $\mu$, and then put $h=\eps/(100(4M+1)^d)$. In this section a \emph{ball} is a translate $Q=v+B_M$ of $B_M$, $v\in\Z^d$; so $\into Q=v+B_{M-1}$. For a path $s$ let $X(s)$ be the number of all balls in which $s$ can be changed. Each of these balls contains a site of $s$, and a site belongs to $\abs{B_M}$ of them. So $X(s)\le\abs{B_M}\abs s$.
 
 \subsection{Reduction to an estimate for means}
 Let $M_n^h=\max_{s\in\SAW_n}(W_s-hX(s))$.
 
 \begin{lemma}\label{l:reduction}
-Suppose that there is $\kappa>0$ with $\E M_n^h\le\E M_n-\kappa n$ for all large $n$. Then the conclusion of Theorem~{\rm\ref{t:low}} holds, and also \eqref{e:main}.
+Suppose that there is $\kappa>0$ with $\E M_n^h\le\E M_n-\kappa n$ for all large $n$. Then the conclusions of Theorem~{\rm\ref{t:low}} hold.
 \end{lemma}
 
 \begin{proof}
-The number $W_s-hX(s)$ depends only on the weights at sites whose distance from $s$ is less than $K$. These are at most $4K^2n$ sites. If one weight is changed, it changes by at most $1+hK^2\le2$. By Lemma~\ref{l:conc} there is an event of probability at most $Ce^{-cn}$ outside of which $M_n$ and $M_n^h$ differ from their means by at most $\frac14\kappa n$. Then $M_n^h\le M_n-\frac12\kappa n$, and for every $s\in\Pi_n$
+The number $W_s-hX(s)$ depends only on the weights at sites with distance at most $2M$ from $s$. These are at most $(4M+1)^dn$ sites. If one weight is changed, it changes by at most $1+h\abs{B_M}\le2$. By Lemma~\ref{l:conc} there is an event of probability at most $Ce^{-cn}$ outside of which $M_n$ and $M_n^h$ differ from their means by at most $\frac14\kappa n$. Then $M_n^h\le M_n-\frac12\kappa n$, and for every $s\in\Pi_n$
 \[
 hX(s)=M_n-(W_s-hX(s))\ge M_n-M_n^h\ge\tfrac12\kappa n .
 \]
-The $K$-squares can be divided into $K^2$ classes of pairwise disjoint squares. So $s$ can be changed in at least $\kappa n/(2hK^2)$ pairwise disjoint $K$-squares. By Lemma~\ref{l:changes} $\abs{\Pi_n}\ge2^{\kappa n/(2hK^2)}$.
+Balls whose centres are congruent modulo $2M+1$ are disjoint. So $s$ can be changed in at least $\kappa n/(2h(2M+1)^d)$ pairwise disjoint balls. By Lemma~\ref{l:changes} $\abs{\Pi_n}\ge2^{\kappa n/(2h(2M+1)^d)}$.
 \end{proof}
 
 \subsection{A price for the length}
@@ -454,72 +427,68 @@ By Lemma~\ref{l:mu}(1) the sum $\sum_k\E(M_k-(\mu+e)k)^+$ is finite, and it does
 \[
 \E M_n^h\le\mu n+\E L_0-h\,\E X(\sigma)\le\mu n-hc_1n+o(n)=\E M_n-hc_1n+o(n).
 \]
-(The random variable $L$ is integrable, because $L\ge-(\mu+hK^2)n$ by a straight path with $n$ sites.)
+(The random variable $L$ is integrable, because $L\ge-(\mu+h\abs{B_M})n$ by a straight path with $n$ sites.)
 \end{proof}
 
-So we have to find many squares in which $\sigma$ can be changed. We have replaced the constraint on the length by the function $\Lambda$, and \eqref{e:price} says that a site costs between $\lambda$ and $1-\lambda$.
+So we have to find many balls in which $\sigma$ can be changed. We have replaced the constraint on the length by the function $\Lambda$, and \eqref{e:price} says that a site costs between $\lambda$ and $1-\lambda$.
 
-\subsection{One square}\label{ss:one}
-Let $Q$ be a $K$-square with $0\notin Q$, and let $D_Q$, $H$, $N_j$, $B_j$ ($1\le j\le R$) be the sets from Sections~\ref{ss:octagon} and~\ref{s:rooms} for our number $n_1$, translated to $Q$. Let $\xi$ be the configuration on $Q$ with the weight $1$ on $H$ and the weight $0$ on $Q\setminus H$. For a path $s$ from $0$ that visits $D_Q$ let $s'$ be the path from Theorem~\ref{t:relink} for $r=H$. So
+\subsection{One ball}\label{ss:one}
+Let $Q$ be a ball with $0\notin Q$. We translate $D$, $\cZ$, $N_j$ and $R_j$ to $Q$. Let $\xi$ be the configuration on $Q$ with the weight $1$ on $\cZ$ and the weight $0$ on $Q\setminus\cZ$. For a path $s$ from $0$ that visits $\into Q$ let $s'$ be the path of Theorem~\ref{t:ball}, where $r$ is the path from $g_1$ to $g_2$ that we obtain from $\cZ$ if we remove the step $\{g_1,g_2\}$. With $\eta_M=C_1M^{d-1}\ln M$ we have
 \begin{equation}\label{e:sprime}
-s'\setminus Q=s\setminus Q,\qquad H\subset s',\qquad\abs{s'\cap(Q\setminus H)}\le\abs{Q\setminus D_Q}\le80K .
+s'\setminus Q=s\setminus Q,\qquad\cZ\subset s',\qquad\abs{s'\cap(Q\setminus\cZ)}\le\eta_M .
 \end{equation}
 If two configurations agree outside of $Q$, then the number $X(s')$ for one of them and the number $X(s)$ for the other one satisfy
 \begin{equation}\label{e:Xdiff}
-\abs{X(s')-X(s)}\le5K^2 .
+\abs{X(s')-X(s)}\le2(4M+1)^d ,
 \end{equation}
-To see this let $Q'$ be a $K$-square that does not meet $Q$ and for which the last site of $s$ is not in $\into{Q'}$. All neighbours of a site $x\in\into{Q'}\cap s$ lie outside of $Q$. So the steps of $s$ at $x$ are steps of $s'$. If $x\ne0$, then these are two steps, and $s'$ has no other step at $x$. If $x=0$, it is one step, and since $0$ is the first site of $s'$, there is no other one. So $s$ and $s'$ have the same blocks in $\into{Q'}$, with the same sites next to them, and $s$ can be changed in $Q'$ if and only if $s'$ can. There are at most $4K^2$ squares that meet $Q$, and at most $K^2$ squares $Q'$ for which $\into{Q'}$ contains the last site of $s$. In the same way we see that the numbers $X(s)$ of one path $s$ for two such configurations differ by at most $4K^2$.
+and the product of the right side with $h$ is less than $1$. To see this let $Q'$ be a ball that does not meet $Q$ and for which the last site of $s$ is not in $\into{Q'}$. All neighbours of a site $x\in\into{Q'}\cap s$ lie outside of $Q$. So the steps of $s$ at $x$ are steps of $s'$. If $x\ne0$, then these are two steps, and $s'$ has no other step at $x$. If $x=0$, it is one step, and since $0$ is the first site of $s'$, there is no other one. So $s$ and $s'$ have the same blocks in $\into{Q'}$, with the same sites next to them, and $s$ can be changed in $Q'$ if and only if $s'$ can. There are at most $(4M+1)^d$ balls that meet $Q$, and at most $\abs{B_M}$ balls $Q'$ for which $\into{Q'}$ contains the last site of $s$. In the same way we see that the numbers $X(s)$ of one path $s$ for two such configurations differ by at most $(4M+1)^d$.
 
 \begin{lemma}\label{l:flex}
-If $K$ is large, the following holds. Suppose that $\omega=\xi$ on $Q$. Then every maximiser $s$ that visits $D_Q$ can be changed in $Q$.
+If $M$ is large, the following holds. Suppose that $\omega=\xi$ on $Q$. Then every maximiser $s$ that visits $\into Q$ can be changed in $Q$.
 \end{lemma}
 
 \begin{proof}
-Let $g=\abs{H\setminus s}$, $z=\abs{s\cap(Q\setminus H)}$ and $e=\abs{s'\cap(Q\setminus H)}\le80K$. Then $W_{s'}-W_s=g$ and $\abs{s'}-\abs s=g+e-z$. If $g+e-z\ge0$, then by \eqref{e:price}
+Let $g=\abs{\cZ\setminus s}$, $z=\abs{s\cap(Q\setminus\cZ)}$ and $e=\abs{s'\cap(Q\setminus\cZ)}\le\eta_M$. Then $W_{s'}-W_s=g$ and $\abs{s'}-\abs s=g+e-z$. If $g+e-z\ge0$, then by \eqref{e:price}
 \[
 W_{s'}-\Lambda(\abs{s'})-W_s+\Lambda(\abs s)\ge g-(1-\lambda)(g+e-z)\ge\lambda(g+z)-e,
 \]
-since $1-\lambda\ge\lambda$. If $g+e-z<0$, then the left side is at least $g+\lambda(z-g-e)\ge\lambda(g+z)-e$. Since $\Phi(s')\le\Phi(s)$, we get from \eqref{e:Xdiff}
-\[
-\lambda(g+z)\le80K+5K^2h\le81K .
-\]
-Every $N_j$ that contains a site of $H\setminus s$ or of $s\cap(Q\setminus H)$ contributes to $g+z$. The number of the squares $N_j$ is $R\ge\frac17n_1K\ge85K/\lambda$. So for large $K$ there is $j$ such that $s\cap N_j=H\cap N_j$ and such that the last site of $s$ does not lie in $N_j$. By Lemma~\ref{l:reflect} there is a path $t\ne s$ that differs from $s$ only in $B_j$. All weights in $B_j\subset H$ are $1$, so $W_t=W_s$, and $B_j\subset\into Q$. So $s$ can be changed in $Q$.
+since $1-\lambda\ge\lambda$. If $g+e-z<0$, then the left side is at least $g+\lambda(z-g-e)\ge\lambda(g+z)-e$. Since $\Phi(s')\le\Phi(s)$, we get $\lambda(g+z)\le\eta_M+1$ from \eqref{e:Xdiff}. Every $N_j$ that contains a site of $\cZ\setminus s$ or of $s\cap(Q\setminus\cZ)$ contributes to $g+z$. Since $k\ge cM^d$, for large $M$ there is $j$ such that $s\cap N_j=\cZ\cap N_j$ and such that the last site of $s$ does not lie in $N_j$. By Lemma~\ref{l:reflect} there is a path $t\ne s$ that differs from $s$ only in $R_j$. All weights in $R_j\subset\cZ$ are $1$, so $W_t=W_s$, and $R_j\subset\into Q$. So $s$ can be changed in $Q$.
 \end{proof}
 
 For a path $s$ let $W_Q(s)=\sum_{x\in s\cap Q}\omega_x$.
 
 \begin{lemma}\label{l:insert}
-If $K$ is large, the following holds. Let $s$ be a maximiser for $\omega$ that visits $D_Q$ and satisfies
+If $M$ is large, the following holds. Let $s$ be a maximiser for $\omega$ that visits $\into Q$ and satisfies
 \begin{equation}\label{e:light}
-W_Q(s)-\mu\abs{s\cap Q}\le\beta K^2 .
+W_Q(s)-\mu\abs{s\cap Q}\le\beta\abs{B_M} .
 \end{equation}
-Let $\omega'=\xi$ on $Q$ and $\omega'=\omega$ outside of $Q$. Then every maximiser for $\omega'$ visits $D_Q$, and by Lemma~{\rm\ref{l:flex}} it can be changed in $Q$, with respect to $\omega'$.
+Let $\omega'=\xi$ on $Q$ and $\omega'=\omega$ outside of $Q$. Then every maximiser for $\omega'$ visits $\into Q$, and by Lemma~{\rm\ref{l:flex}} it can be changed in $Q$, with respect to $\omega'$.
 \end{lemma}
 
 \begin{proof}
-We write $\Phi$ and $\Phi'$, $L$ and $L'$ for the quantities that belong to $\omega$ and $\omega'$. By \eqref{e:sprime} the weight of $s'$ for $\omega'$ is $W_s-W_Q(s)+\abs H$, and $\abs{s'}=\abs s-\abs{s\cap Q}+\abs H+e$ with $0\le e\le80K$. The numbers $\abs{s'}$ and $\abs s$ differ by at most $K^2$. So \eqref{e:Xdiff} and \eqref{e:light} give
+We write $\Phi$ and $\Phi'$, $L$ and $L'$ for the quantities that belong to $\omega$ and $\omega'$. By \eqref{e:sprime} the weight of $s'$ for $\omega'$ is $W_s-W_Q(s)+\abs\cZ$, and $\abs{s'}=\abs s-\abs{s\cap Q}+\abs\cZ+e$ with $0\le e\le\eta_M$. The numbers $\abs{s'}$ and $\abs s$ differ by at most $\abs{B_M}$. So \eqref{e:Xdiff} and \eqref{e:light} give
 \begin{align*}
-\Phi'(s')-\Phi(s)&\ge\abs H-W_Q(s)-\mu\bigl(\abs H+e-\abs{s\cap Q}\bigr)-\eps K^2-5K^2h\\
-&\ge(1-\mu)\abs H-\beta K^2-80K-\eps K^2-1\ \ge\ \tfrac14(1-\mu)K^2-80K-1 ,
+\Phi'(s')-\Phi(s)&\ge\abs\cZ-W_Q(s)-\mu\bigl(\abs\cZ+e-\abs{s\cap Q}\bigr)-\eps\abs{B_M}-1\\
+&\ge(1-\mu)\kappa_d\abs{B_M}-\beta\abs{B_M}-\eta_M-\eps\abs{B_M}-1\ \ge\ \tfrac12(1-\mu)\kappa_d\abs{B_M}-\eta_M-1 .
 \end{align*}
-because $\abs H\ge\frac12K^2$ for large $K$ and $\beta,\eps\le\frac18(1-\mu)$. If $K$ is large, this is larger than $2$. So $L'>L+2$. If a path $t$ does not visit $D_Q$, then its weight for $\omega'$ is at most its weight for $\omega$, because $\omega'=0$ on $Q\setminus D_Q$. Hence $\Phi'(t)\le\Phi(t)+4K^2h\le L+1<L'$, and $t$ is not a maximiser for $\omega'$.
+If $M$ is large, this is larger than $2$. So $L'>L+2$. If a path $t$ does not visit $\into Q$, then its sites in $Q$ do not belong to $\cZ$. So its weight for $\omega'$ is at most its weight for $\omega$. Hence $\Phi'(t)\le\Phi(t)+1\le L+1<L'$, and $t$ is not a maximiser for $\omega'$.
 \end{proof}
 
-\subsection{Many squares}
-We fix $K$ such that Lemmas~\ref{l:flex} and~\ref{l:insert} hold and such that $80/K\le\beta/4$.
+\subsection{Many balls}
+We fix $M$ such that Lemmas~\ref{l:flex} and~\ref{l:insert} hold and such that $\abs{L_M}\le\frac14\beta\abs{B_M}$.
 
 \begin{lemma}\label{l:many}
-Let $s$ be a path with $W_s-\mu\abs s\le\frac14\beta\abs s$. Then there are at least $\frac12\beta\abs s$ $K$-squares $Q$ such that $s$ visits $D_Q$ and \eqref{e:light} holds.
+Let $s$ be a path with $W_s-\mu\abs s\le\frac14\beta\abs s$. Then there are at least $\frac12\beta\abs s$ balls $Q$ such that $s$ visits $\into Q$ and \eqref{e:light} holds.
 \end{lemma}
 
 \begin{proof}
-Let $\cV$ be the set of all $K$-squares $Q$ for which $s$ visits $D_Q$. Every site belongs to $(K-40)^2$ of the sets $D_Q$, and $\abs{s\cap D_Q}\le(K-40)^2$. So $\abs\cV\ge\abs s$. Let $\cV_1$ be the set of the $Q\in\cV$ with \eqref{e:light}, and $\cV_2=\cV\setminus\cV_1$. We have
+Let $\cV$ be the set of all balls $Q$ for which $s$ visits $\into Q$. It contains the balls whose centres lie on $s$, so $\abs\cV\ge\abs s$. Let $\cV_1$ be the set of the $Q\in\cV$ with \eqref{e:light}, and $\cV_2=\cV\setminus\cV_1$. We have
 \[
-K^2(W_s-\mu\abs s)=\sum_Q\bigl(W_Q(s)-\mu\abs{s\cap Q}\bigr).
+\abs{B_M}(W_s-\mu\abs s)=\sum_Q\bigl(W_Q(s)-\mu\abs{s\cap Q}\bigr).
 \]
-The terms with $Q\in\cV_2$ are larger than $\beta K^2$, and those with $Q\in\cV_1$ are at least $-\mu K^2$. The sum of the terms with $Q\notin\cV$ is at least $-\sum_Q\abs{s\cap(Q\setminus D_Q)}\ge-80K\abs s$. Therefore
+The terms with $Q\in\cV_2$ are larger than $\beta\abs{B_M}$, and those with $Q\in\cV_1$ are at least $-\mu\abs{B_M}$. For $Q\notin\cV$ the path $s$ visits only the boundary sphere of $Q$. So the sum of these terms is at least $-\abs{L_M}\abs s\ge-\frac14\beta\abs{B_M}\abs s$. Therefore
 \[
-\beta\abs{\cV_2}\le W_s-\mu\abs s+\mu\abs{\cV_1}+\tfrac{80}K\abs s\le\tfrac12\beta\abs s+\mu\abs{\cV_1},
+\beta\abs{\cV_2}\le W_s-\mu\abs s+\mu\abs{\cV_1}+\tfrac14\beta\abs s\le\tfrac12\beta\abs s+\mu\abs{\cV_1},
 \]
 and $\abs s\le\abs{\cV_1}+\abs{\cV_2}\le\frac12\abs s+\frac{\beta+\mu}\beta\abs{\cV_1}$. Since $\beta+\mu\le1$, the claim follows.
 \end{proof}
@@ -529,25 +498,174 @@ With a probability that tends to $1$ as $n\to\infty$ we have $\frac n2\le\abs\si
 \end{lemma}
 
 \begin{proof}
-Let $e=\min\{\frac1{20}\eps,\frac18\beta\}$, and let $E_n$ be the event that $M_n\ge(\mu-e)n$ and $M_k\le\mu k+e\max\{k,n\}$ for all $k\ge1$. By Lemma~\ref{l:mu}(1) $\Prob(E_n)\to1$. (For $k\le en$ the condition is trivial, since $M_k\le k$.) On $E_n$ we have $L\ge M_n-\mu n-hK^2n\ge-(\frac1{20}+\frac1{100})\eps n>-\frac1{10}\eps n$. Let $\abs s=k$. If $k<\frac n2$, then $\Phi(s)\le en-\frac12\eps n<-\frac1{10}\eps n$. If $k>2n$, then $\Phi(s)\le ek-\eps(k-n)\le ek-\frac12\eps k<-\frac1{10}\eps n$. So $\frac n2\le\abs\sigma\le2n$ on $E_n$, and $W_\sigma-\mu\abs\sigma\le e\max\{\abs\sigma,n\}\le2e\abs\sigma\le\frac14\beta\abs\sigma$.
+Let $e=\min\{\frac1{20}\eps,\frac18\beta\}$, and let $E_n$ be the event that $M_n\ge(\mu-e)n$ and $M_k\le\mu k+e\max\{k,n\}$ for all $k\ge1$. By Lemma~\ref{l:mu}(1) $\Prob(E_n)\to1$. (For $k\le en$ the condition is trivial, since $M_k\le k$.) On $E_n$ we have $L\ge M_n-\mu n-h\abs{B_M}n\ge-(\frac1{20}+\frac1{100})\eps n>-\frac1{10}\eps n$. Let $\abs s=k$. If $k<\frac n2$, then $\Phi(s)\le en-\frac12\eps n<-\frac1{10}\eps n$. If $k>2n$, then $\Phi(s)\le ek-\eps(k-n)\le ek-\frac12\eps k<-\frac1{10}\eps n$. So $\frac n2\le\abs\sigma\le2n$ on $E_n$, and $W_\sigma-\mu\abs\sigma\le e\max\{\abs\sigma,n\}\le2e\abs\sigma\le\frac14\beta\abs\sigma$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~{\rm\ref{t:low}} and of Theorem~{\rm\ref{t:main}} for $p<\pc(\Z^2)$]
-For a $K$-square $Q$ with $0\notin Q$ let $G_Q$ be the event that $\sigma$ visits $D_Q$ and satisfies \eqref{e:light}, and let $F_Q$ be the event that every maximiser can be changed in $Q$. Let $F'_Q$ be the event that $F_Q$ occurs after the weights in $Q$ have been replaced by $\xi$. It depends only on the weights outside of $Q$, and by Lemma~\ref{l:insert} it contains $G_Q$. Let $p_*=\min\{\Prob(\omega_0=0),\Prob(\omega_0=1)\}>0$. Then
+\begin{proof}[Proof of Theorem~{\rm\ref{t:low}}]
+For a ball $Q$ with $0\notin Q$ let $G_Q$ be the event that $\sigma$ visits $\into Q$ and satisfies \eqref{e:light}, and let $F_Q$ be the event that every maximiser can be changed in $Q$. Let $F'_Q$ be the event that $F_Q$ occurs after the weights in $Q$ have been replaced by $\xi$. It depends only on the weights outside of $Q$, and by Lemma~\ref{l:insert} it contains $G_Q$. Let $p_*=\min\{\Prob(\omega_0=0),\Prob(\omega_0=1)\}>0$. Then
 \[
-\Prob(F_Q)\ge\Prob(F_Q')\,\Prob(\omega=\xi\text{ on }Q)\ge p_*^{K^2}\,\Prob(G_Q).
+\Prob(F_Q)\ge\Prob(F_Q')\,\Prob(\omega=\xi\text{ on }Q)\ge p_*^{\abs{B_M}}\,\Prob(G_Q).
 \]
-At most $K^2$ squares contain $0$. By Lemmas~\ref{l:many} and~\ref{l:typical}
+At most $\abs{B_M}$ balls contain $0$. By Lemmas~\ref{l:many} and~\ref{l:typical}
 \[
-\E X(\sigma)\ge\sum_{Q\not\ni0}\Prob(F_Q)\ge p_*^{K^2}\sum_{Q\not\ni0}\Prob(G_Q)\ge p_*^{K^2}\Bigl(\tfrac12\beta\cdot\tfrac n2\,(1-o(1))-K^2\Bigr)\ge c_1n
+\E X(\sigma)\ge\sum_{Q\not\ni0}\Prob(F_Q)\ge p_*^{\abs{B_M}}\sum_{Q\not\ni0}\Prob(G_Q)\ge p_*^{\abs{B_M}}\Bigl(\tfrac12\beta\cdot\tfrac n2\,(1-o(1))-\abs{B_M}\Bigr)\ge c_1n
 \]
 for all large $n$, with $c_1>0$. Now Lemmas~\ref{l:lagrange} and~\ref{l:reduction} complete the proof.
 \end{proof}
+\part{The plane above the critical probability}
 
-\section{The largest value percolates}\label{s:high}
-In this section we prove Theorem~\ref{t:compare}, and Theorem~\ref{t:main} for $p>\pc(\Z^2)$. So let $d=2$ and $\pc(\Z^2)<p<1$. A site $x$ is open if $\omega_x=1$ and closed otherwise. The \emph{depth} of a site of a square $Q$ is defined as in Section~\ref{ss:octagon}; sites of depth $j$ have distance $j+1$ from the complement of $Q$. We write $\ell=\ln K$ for the side $K$ of $Q$, and $\conv(Q)$ for the convex hull of $Q$.
+\section{Links along a curve}\label{s:links}
+In this section $d=2$. Every site is open or closed. The results are deterministic.
 
-\subsection{Curves with few open sites}\label{ss:few}
+\subsection{Curves and links}\label{ss:curves}
+We draw the lattice in the plane. A \emph{curve} is a simple arc or a simple closed curve in the plane that consists of finitely many segments and meets the edges of the lattice only in sites. So two consecutive sites on a curve are corners of a common unit square, and between them the curve runs in the interior of this square. Let $T(\gamma)$ be the number of the open sites on the curve $\gamma$. If $\gamma$ is an arc, let $\gamma^\circ$ be $\gamma$ without its two end points. We add the point $\infty$ to the plane and get a sphere.
+
+Let $J$ be a closed curve, let $E$ be one of the two components of its complement in the sphere, and let $\Omega$ be an open closed path in $E$. An arc $\gamma$ is a \emph{chord} if it has two different end points on $J$ and $\gamma^\circ\subset E\setminus\Omega$. A chord $\gamma$ divides $E$ into two parts. Let $I(\gamma)$ be the open arc of $J$ between the end points of $\gamma$ that bounds, together with $\gamma$, the part without $\Omega$. We say that $\gamma$ \emph{cuts off} $I(\gamma)$. We consider the following two conditions.
+\begin{enumerate}
+\item[(H1)] $T(I(\gamma))\le T(\gamma^\circ)$ for every chord $\gamma$ with $T(\gamma^\circ)\le5$.
+\item[(H2)] Every arc in $E\cup J$ that joins a point of $J$ with a point of $\Omega$ contains at least $10$ open sites. The same is true for every closed curve $\gamma$ in $E\cup J$ that has at most one point on $J$ and separates $J\setminus\gamma$ from $\Omega\setminus\gamma$.
+\end{enumerate}
+
+\begin{proposition}[links]\label{p:link}
+Suppose that $J$, $E$ and $\Omega$ satisfy {\rm(H1)} and {\rm(H2)}. Let a nonempty finite set of disjoint paths be given, the \emph{pieces}. They have no sites in $E$, and each of them has a site outside of $E\cup J$. All ends of pieces are open sites on $J$, with the exception of either no end or of two ends $x_0$, $x_1$ that belong to two different pieces. Then there are finitely many disjoint open paths, the \emph{links}, whose sites except for their ends lie in $E$ between $J$ and $\Omega$, such that the pieces and the links together form
+\begin{enumerate}
+\item[(i)] one path with both ends on $\Omega$, if there are no exceptional ends;
+\item[(ii)] two disjoint paths, one from $x_0$ to $\Omega$ and one from $x_1$ to $\Omega$, if there are the exceptional ends $x_0$, $x_1$.
+\end{enumerate}
+Apart from these two ends there are no sites on $\Omega$.
+\end{proposition}
+
+\subsection{Pairs}\label{ss:pairs}
+We call the ends of the pieces, except for $x_0$ and $x_1$, \emph{ports}. A piece with two ends on $J$ has at least three sites, so its ends are different. In the case (ii) we join $x_0$ and $x_1$ by a formal edge. We consider the components of the graph that is formed by the pieces and the formal edge. Each of them has exactly two ports. We now form pairs of ports that belong to different components. For each pair we add an edge between its two ports to the graph. This joins two components to one, and after that still every component has exactly two ports that belong to no pair. We call such ports \emph{unpaired}. As in \eqref{e:valid}, if $a$, $b$, $b'$ are three different unpaired ports, then $a$ and $b$, or $a$ and $b'$, belong to different components.
+
+We choose an orientation of $J$, and let $p_1,p_2,\dots$ be the ports in their cyclic order along $J$. We go through the ports in this order, and there will always be at most two unpaired ports among those that we have passed. Suppose that $p_i$ and $p_{j-1}$, $i<j-1$, are unpaired and that we come to $p_j$. If $p_{j-1}$ and $p_j$ belong to different components, then we form the pair $\{p_{j-1},p_j\}$. Otherwise we form the pair $\{p_i,p_{j-1}\}$. In the end there are exactly two unpaired ports $a$, $b$, because the number of ports is even and positive. So there is only one component, and it contains all pieces.
+
+Let $M^-$ be the set of the pairs. For $B=\{p_i,p_j\}\in M^-$, $i<j$, let $J_B$ be the closed arc of $J$ from $p_i$ to $p_j$ in the direction of the orientation. If we form a pair $\{p_i,p_{j-1}\}$, then all ports between these two belong to pairs of consecutive ports, because $p_i$ was unpaired when we passed them. Therefore
+\begin{equation}\label{e:levels}
+\parbox{.86\textwidth}{\emph{$a,b\notin J_B$ for all $B\in M^-$; if $B\ne B'$, then $J_B$ and $J_{B'}$ are disjoint, or one of them is contained in the other one without its end points; every point of $J$ belongs to $J_B$ for at most two pairs $B\in M^-$.}}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.8]
+\draw (0,0)--(11,0) node[right] {$J$};
+\draw (0,2.1)--(11,2.1) node[right] {$\Omega$};
+\draw[gray!70,very thick] (3,0) arc (180:360:.5);
+\draw[gray!70,very thick] (1,0) arc (180:360:2 and 1.15);
+\draw[gray!70,very thick] (6,0) arc (180:360:.5);
+\draw[gray!70,very thick] (9,0) arc (180:360:.5);
+\draw[gray!70,very thick] (2,0)--(2,-.55); \node[right] at (1.95,-.62) {$x_0$};
+\draw[gray!70,very thick] (8,0)--(8,-.55); \node[right] at (7.95,-.62) {$x_1$};
+\draw[thick] (2,0) arc (180:0:.5);
+\draw[thick] (4,0) arc (180:0:.5);
+\draw[thick] (8,0) arc (180:0:.5);
+\draw[thick] (1,0) arc (180:0:2.5 and 1.3);
+\draw[thick] (7,0)--(7,2.1); \draw[thick] (10,0)--(10,2.1);
+\foreach \i in {1,...,10} \fill (\i,0) circle (.07);
+\fill (7,2.1) circle (.07); \fill (10,2.1) circle (.07);
+\node[below left] at (1.05,.02) {$p_1$}; \node[below right] at (9.95,.02) {$p_{10}$};
+\end{tikzpicture}
+\caption{Pieces (gray) below $J$ and links above $J$. The pairs are $\{p_2,p_3\}$, $\{p_4,p_5\}$, $\{p_1,p_6\}$ and $\{p_8,p_9\}$. The unpaired ports $a=p_7$ and $b=p_{10}$ are connected with $\Omega$.}\label{f:links}
+\end{figure}
+
+We shall find disjoint open paths $L_B$, $B\in M^-$, that join the two ports of $B$, and two open paths that join $a$ and $b$ with $\Omega$; see Figure~\ref{f:links}. If we add them to the pieces and remove the formal edge, we get the path or the two paths in the proposition.
+
+\subsection{Proof of Proposition~\ref{p:link}}\label{ss:prooflink}
+\emph{The cut condition.} For an open arc $I$ of $J$ let $\dem(I)$ be the number of the ports in $I$ that are equal to $a$ or $b$ or belong to a pair $B\in M^-$ with $J_B\not\subset I$. We have
+\begin{equation}\label{e:cut}
+T(\gamma^\circ)\ge\dem(I(\gamma))\qquad\text{for every chord }\gamma .
+\end{equation}
+If $T(\gamma^\circ)\le5$, this follows from (H1), because all ports are open. If $T(\gamma^\circ)\ge6$, it follows from
+\begin{equation}\label{e:six}
+\dem(I)\le6\qquad\text{for every open arc $I$ of $J$.}
+\end{equation}
+To see this let $B\in M^-$ with $J_B\not\subset I$. If one port of $B$ belongs to $I$, then $J_B$ contains an end point of $I$; if both belong to $I$, then $J_B$ contains both end points of $I$. By \eqref{e:levels} each of the two end points belongs to at most two arcs $J_B$. So at most four ports in $I$ belong to such pairs, and $a$, $b$ are at most two more.
+
+\emph{Links.} Let $B_1,\dots,B_m$ be the pairs in $M^-$, in an order in which $B$ comes before $B'$ if $J_B\subset J_{B'}$. We construct the paths $L_i=L_{B_i}$ one after the other, together with closed discs $\Delta_0\supset\Delta_1\supset\dots\supset\Delta_m$ in the sphere. Let $\Delta_0=E\cup J$. The boundary $J_i$ of $\Delta_i$ is a closed curve that arises from the boundary $J_{i-1}$ of $\Delta_{i-1}$ if the arc between the two ports of $B_i$ that corresponds to $J_{B_i}$ is replaced by the lattice path $L_i$. We have $\Omega\subset\inn\Delta_i$. Chords of $\Delta_i$ are defined as above, with $J_i$ and $\inn\Delta_i$ in place of $J$ and $E$, and $I_i(\gamma)$ is the arc of $J_i$ that is cut off by $\gamma$. For an open arc $I$ of $J_i$ let $\dem_i(I)$ be the number of the ports in $I$ that are equal to $a$ or $b$ or belong to a pair $B\in\{B_{i+1},\dots,B_m\}$ whose arc on $J_i$ is not contained in $I$. Here the arc of $B$ on $J_i$ is the closed arc between the ports of $B$ that has replaced $J_B$. We claim that the construction can be made such that
+\begin{align}
+&T(\gamma^\circ)\ge\dem_i(I_i(\gamma))\text{ for every chord $\gamma$ of $\Delta_i$};\label{e:cuti}\\
+&\parbox{.8\textwidth}{every site of $J_i$ in $E$ is joined with $J$ by an arc in $E\cup J$ outside of $\inn\Delta_i$ that contains at most two open sites in $E$.}\label{e:foot}
+\end{align}
+As above $\dem_i\le6$. For $i=0$ this is \eqref{e:cut}. Let $1\le i\le m$, and suppose that $\Delta_{i-1}$ has been constructed. Let $B_i=\{x,y\}$. Let $f$ be the open arc of $J_{i-1}$ between $x$ and $y$ that corresponds to $J_{B_i}$, and let $f'$ be the other open arc of $J_{i-1}$ between $x$ and $y$. By the choice of the order $a$, $b$ and the ports of $B_{i+1},\dots,B_m$ lie on $f'$.
+
+Let $N$ be the set of all points of $\inn\Delta_{i-1}$ that can be joined with $f$ by an arc which lies in $\inn\Delta_{i-1}$ except for its end on $f$ and contains no open site in $\inn\Delta_{i-1}$.
+\begin{itemize}
+\item There is no chord $\gamma$ with $T(\gamma^\circ)=0$ from a point of $f$ to a point of $f'$. Otherwise $I_{i-1}(\gamma)$ would contain exactly one of the ports $x$, $y$, and $\dem_{i-1}(I_{i-1}(\gamma))\ge1$.
+\item There is no arc from $f$ to $\Omega$ without open sites between its ends. Otherwise by \eqref{e:foot} there would be an arc from $J$ to $\Omega$ with at most $4$ open sites, against (H2).
+\item The set $N\cup f$ does not separate $\Omega$ from $f'$. Otherwise there would be a closed curve in $N\cup f$ with at most one point on $f$ that separates $\Omega$ from $f'$, and this contradicts (H2); or there would be a chord $\gamma$ with $\gamma^\circ\subset N$ and both ends on $f$ that cuts off an arc containing $f'\cup\{x,y\}$, and then $\dem_{i-1}(I_{i-1}(\gamma))\ge2>T(\gamma^\circ)$.
+\end{itemize}
+Let $\cV$ be the component of $\inn\Delta_{i-1}\setminus\overline N$ that contains $\Omega$. By these three facts the boundary of $\cV$ consists of $f'$ and of a lattice path $L_i$ from $x$ to $y$ along the boundary of $N$. The sites of $L_i$ are open and, except for $x$ and $y$, lie in $\inn\Delta_{i-1}$; indeed an arc in $N$ can be continued through a closed site, and an arc can start at a site of $f$, into all unit squares at this site, so such a site is not an end of an edge that separates $N$ from $\cV$. Since $N\cup f$ and $\cV$ are connected, $L_i$ visits no site twice. Every site $v\ne x,y$ of $L_i$ is joined with a point of $f$ by an arc $\varphi_v$ that lies in $N\cup f$ except for $v$. We call it the \emph{foot} of $v$. Let $\Delta_i$ be the closure of $\cV$. It is a closed disc with the boundary $J_i=f'\cup L_i$.
+
+\emph{Proof of \eqref{e:foot}.} If the foot of $v\in L_i$ ends on $J$, then it contains only one open site in $E$. Otherwise it ends at a site $v'$ of a path $L_j$ with $j<i$ and $J_{B_j}\subset J_{B_i}$. By \eqref{e:levels} there is no third arc inside of $J_{B_j}$, so the foot of $v'$ ends on $J$, and we combine the two feet.
+
+\emph{Proof of \eqref{e:cuti}.} Let $\gamma$ be a chord of $\Delta_i$ with the end points $v$ and $v'$, and let $I=I_i(\gamma)$. We may assume that $\dem_i(I)>0$, so $I$ contains a point of $f'$. We extend $\gamma$ to a chord $\hat\gamma$ of $\Delta_{i-1}$ by the feet of those of the points $v$, $v'$ that belong to $L_i\setminus\{x,y\}$. The arcs $I$ and $I_{i-1}(\hat\gamma)$ contain the same points of $f'$. For each of the pairs $B_{i+1},\dots,B_m$ its arc on $J_i$ is contained in $I$ if and only if its arc on $J_{i-1}$ is contained in $I_{i-1}(\hat\gamma)$; both are wrong if this arc contains $L_i$, respectively $f$, and $v$ or $v'$ belongs to $L_i\setminus\{x,y\}$.
+\begin{itemize}
+\item If $v,v'\notin L_i\setminus\{x,y\}$, then $\hat\gamma=\gamma$, and $T(\gamma^\circ)\ge\dem_{i-1}(I_{i-1}(\gamma))\ge\dem_i(I)$.
+\item Let exactly one of the two points belong to $L_i\setminus\{x,y\}$. Then $T(\hat\gamma^\circ)=T(\gamma^\circ)+1$. The arc $I_{i-1}(\hat\gamma)$ has one end on $f$ and contains points of $f'$. So it contains exactly one of the ports $x$, $y$, and $\dem_{i-1}(I_{i-1}(\hat\gamma))=\dem_i(I)+1$.
+\item Let $v,v'\in L_i\setminus\{x,y\}$. Then $f'\cup\{x,y\}\subset I$. If the feet of $v$ and $v'$ are disjoint, then $\hat\gamma$ is a chord with $T(\hat\gamma^\circ)=T(\gamma^\circ)+2$, and $\dem_{i-1}(I_{i-1}(\hat\gamma))=\dem_i(I)+2$, because $x$ and $y$ are counted in addition. If the feet are not disjoint, then their union contains an arc from $v$ to $v'$ with at most one point on $f$. Together with $\gamma$ it forms a closed curve that separates $J$, up to one point, from $\Omega$ and contains at most $T(\gamma^\circ)+3$ open sites. By (H2) $T(\gamma^\circ)\ge7>\dem_i(I)$.
+\end{itemize}
+In the first three cases \eqref{e:cuti} follows from the same inequality for $\Delta_{i-1}$.
+
+\emph{Paths to $\Omega$.} Let $\Delta=\Delta_m$. By \eqref{e:cuti} every chord $\gamma$ of $\Delta$ satisfies
+\begin{equation}\label{e:cutm}
+T(\gamma^\circ)\ge\abs{\{a,b\}\cap I_m(\gamma)}.
+\end{equation}
+Suppose that there are no two disjoint open paths from $a$ and $b$ to $\Omega$ whose sites, except for $a$ and $b$, lie in $\inn\Delta$. By Menger's theorem there is a set $Z$ of at most one site that meets all open paths of this kind from $\{a,b\}$ to $\Omega$. Let $V$ be the set of the open sites in $\inn\Delta\setminus Z$ that can be joined with $\Omega\setminus Z$ by an open path in $\inn\Delta\setminus Z$. No site of $\{a,b\}\setminus Z$ has a neighbour in $V$. By planar duality there is a closed curve $\zeta$ in $\Delta$ along the boundary of $V$ that separates $\Omega\setminus\zeta$ from $J_m\setminus\zeta$; all its sites have a neighbour in $V$ and do not belong to $V$. So the open sites of $\zeta$ in $\inn\Delta$ belong to $Z$, and no site of $\{a,b\}\setminus Z$ lies on $\zeta$. Let $r$ be the number of the common points of $\zeta$ and $J_m$, which are sites. If $r\le1$, then $\zeta$ contradicts (H2). If $r\ge2$, then these points divide $\zeta$ into arcs $\gamma_1,\dots,\gamma_r$. None of them meets $\Omega$; otherwise by \eqref{e:foot} there would be an arc from $J$ to $\Omega$ with at most $4$ open sites. So they are chords of $\Delta$. The arcs $I_m(\gamma_j)$ are disjoint and cover $J_m\setminus\zeta$, and therefore
+\[
+\sum_{j=1}^rT(\gamma_j^\circ)\le\abs{Z\setminus\{a,b\}}<2-\abs{Z\cap\{a,b\}}\le\abs{\{a,b\}\setminus\zeta}=\sum_{j=1}^r\abs{\{a,b\}\cap I_m(\gamma_j)} .
+\]
+This contradicts \eqref{e:cutm}. So the two paths exist. We follow them only up to their first sites on $\Omega$. The sites of $L_i$, except for its ports, lie in $\inn\Delta_{i-1}$ and outside of $\inn\Delta_i$. So the paths $L_1,\dots,L_m$ and the two paths to $\Omega$ are disjoint.\qed
+
+\subsection{Squares with cut corners}\label{ss:octagon}
+Let $K\ge100$, and let $Q$ be a $K$-square. By a translation we may assume that $Q=\{0,\dots,K-1\}^2$. The \emph{depth} of $(x_1,x_2)\in Q$ is $\min\{x_1,x_2,K-1-x_1,K-1-x_2\}$. Let $J_Q$ be the closed curve that passes through all sites of depth $0$ with distance at least $8$ from the corners of $Q$ and, near the corner $(0,0)$, through the sites $(0,8),(1,7),\dots,(8,0)$, and similarly near the other corners. Consecutive sites of $J_Q$ are $*$-neighbours; between two sites of depth $0$ the curve runs on the inner side of the edge. Let $O_Q$ be the set of the sites inside of $J_Q$, let $D_Q$ be the set of the sites of depth at least $20$, and let $\Omega_Q$ be the closed path of the sites of depth $19$. So $D_Q\subset O_Q\subset\into Q$. The set $O_Q\setminus D_Q$ is connected. The following theorem is similar to Theorem~\ref{t:ball}, but here $D_Q$ is almost the whole square.
+
+\begin{lemma}\label{l:octagon}
+If all sites of $O_Q\setminus D_Q$ are open, then $J=J_Q$, the inside $E$ of $J_Q$, and $\Omega=\Omega_Q$ satisfy {\rm(H1)} and {\rm(H2)}.
+\end{lemma}
+
+\begin{proof}
+The sites of $J_Q$ have depth at most $4$. An arc in $E\cup J_Q$ from $J_Q$ to $\Omega_Q$ contains sites of all depths $5,\dots,19$, and they are open. Let $\gamma$ be a closed curve as in (H2). It meets each of the segments from $(0,x_2)$ to $(19,x_2)$, $20\le x_2\le K-21$, in a site. At most one of these $K-40\ge60$ sites lies on $J_Q$, and the others are open. This proves (H2).
+
+The octagon $J_Q$ has sides with at least $8$ steps, and in the maximum norm two consecutive sides form a shortest path. So if two sites of $J_Q$ have distance $j\le6$, then one of the two arcs of $J_Q$ between them has exactly $j$ steps. Let $\gamma$ be a chord with $i=T(\gamma^\circ)\le5$. It does not reach $\Omega_Q$, so all its sites in $E$ are open. We claim that one of the two open arcs of $J_Q$ between the end points of $\gamma$ contains at most $i$ sites. Suppose that this is false. Let $I$ be one of the two arcs, and let $u$ and $u'$ be the first sites of $J_Q$ that we meet if we leave $I$ at its two ends; if an end point of $\gamma$ is a site, we take this site. In the sequence that consists of $u$, the sites on $\gamma^\circ$, and $u'$ any two consecutive sites are corners of a common unit square. So $u$ and $u'$ have distance at most $i+1\le6$, and one of the arcs of $J_Q$ between them has at most $i+1$ steps. This is not the arc that contains $I$, because $I$ contains more than $i$ sites. So $I$ contains all but at most $i+2$ sites of $J_Q$. The same is true for the other one of the two arcs. This is impossible, and the claim is proved. Let $I$ be an open arc between the end points of $\gamma$ with at most $i$ sites. The closed curve formed by $\gamma$ and $I$ has a diameter of at most $14$, so it does not surround $\Omega_Q$. Hence $I=I(\gamma)$, and (H1) follows.
+\end{proof}
+
+\begin{theorem}[re-linking in a square]\label{t:relink2}
+Let $Q=\{0,\dots,K-1\}^2$ with $K\ge100$, let $m=\lfloor K/2\rfloor$, $g_1=(20,m)$ and $g_2=(20,m+1)$. Let $s$ be a path whose first site lies outside of $Q$ and that visits $O_Q$. For every path $r$ in $D_Q$ from $g_1$ to $g_2$ there is a path $s'$ with the same first site and with the following properties.
+\begin{enumerate}
+\item $s'\setminus Q=s\setminus Q$, and every step of $s$ between two sites outside of $Q$ is a step of $s'$.
+\item $s'\cap D_Q=r$, and every site of $s'$ outside of $O_Q$ belongs to $s$.
+\item If the last site of $s$ lies outside of $Q$, then it is also the last site of $s'$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In this proof we call the sites of $O_Q\setminus D_Q$ and the sites of $s$ outside of $O_Q$ open, and all other sites closed. By Lemma~\ref{l:octagon} we can apply Proposition~\ref{p:link} to $J_Q$, its inside, and $\Omega_Q$. We consider the maximal blocks of consecutive sites of $s$ outside of $O_Q$. The curve $J_Q$ meets edges only in sites. So the last site of $s$ before a visit to $O_Q$ and the first site after it lie on $J_Q$. As pieces we take those blocks that contain a site outside of $J_Q$. The first block is a piece, because it contains the first site $x_0$ of $s$.
+
+Suppose first that there are at least two pieces. Let $x_1$ be the last site of the last piece. All other ends of pieces lie on $J_Q$. The proposition gives two disjoint paths from $x_0$ and $x_1$ to $\Omega_Q$ that contain all pieces and whose other sites lie in $O_Q\setminus D_Q$. The sites $(19,m)$ and $(19,m+1)$ are neighbours on $\Omega_Q$. So there are two disjoint arcs of the closed path $\Omega_Q$, possibly with only one site, that connect the ends of the two paths with these two sites. Together with $r$ we get a path $s'$ from $x_0$ to $x_1$. If the last site of $s$ lies outside of $Q$, then it belongs to a piece and is equal to $x_1$.
+
+Suppose now that the first block is the only piece. Then the last site of $s$ lies in $Q$. The path $s'$ follows the first block up to its end on $J_Q$, goes to the next site of $s$, which lies in $O_Q$, then in $O_Q\setminus D_Q$ to $(19,m)$, and then along $r$.
+
+In both cases $s'$ contains all pieces, and its other sites lie in $O_Q$. A site of $s$ outside of $Q$ lies outside of $J_Q$ and of $O_Q$, so it belongs to a piece. This proves the three properties.
+\end{proof}
+
+\subsection{Rooms in a square}\label{ss:rooms2}
+We also need a path in $D_Q$ that fills most of $D_Q$ and has many rooms.
+
+\begin{lemma}\label{l:rooms}
+Let $n_1\ge1$ be an integer, and let $Q=\{0,\dots,K-1\}^2$. If $K$ is sufficiently large, then there are a path $H$ in $D_Q$ from $g_1$ to $g_2$ and $k\ge\frac17n_1K$ pairwise disjoint $5$-squares $N_1,\dots,N_k$ in $D_Q$ with the property in Lemma~{\rm\ref{l:rooms3}}, for $d=2$ and with $H$ in place of $\cZ$. Moreover $\abs H\ge K^2-120n_1K$.
+\end{lemma}
+
+\begin{proof}
+Let $U$ be the path in the proof of Lemma~\ref{l:rooms3}, and let $g=\lfloor(K-43)/12\rfloor$. For $0\le i<2g$ let $y_i=21+6i$. The \emph{row} $i$ is a path from $(22,y_i)$ to $(12g+22,y_i)$. For $i<n_1$ it is a chain of $g$ translates of $U$. For $i\ge n_1$ it starts with $(22,y_i)$, then it passes the $12g-2$ columns $\{x_1\}\times\{y_i,\dots,y_i+5\}$, $23\le x_1\le12g+20$, alternately upwards and downwards, and then it goes through $(12g+21,y_i)$ to $(12g+22,y_i)$. We connect the row $i$ with the row $i+1$ by a vertical segment at the right end for even $i$, and at the left end for odd $i$. This gives a path from $(22,21)$ to $(22,y_{2g-1})$. The path $H$ goes from $g_1$ down the column $x_1=20$ to the height $21$, to the right to $(22,21)$, through all rows to $(22,y_{2g-1})$, to the left to $(20,y_{2g-1})$, and down the column $x_1=20$ to $g_2$. Since $K-54\le12g\le K-43$, all these sites lie in $D_Q$, and $21\le m<m+1\le y_{2g-1}$ if $K$ is large. The $5$-squares in the first $n_1$ rows are disjoint, and they contain no other sites of $H$. Their number is $k=2gn_1\ge\frac16(K-54)n_1\ge\frac17n_1K$, and $\abs H\ge6(12g-2)(2g-n_1)\ge(K-56)(K-54-6n_1)\ge K^2-120n_1K$.
+\end{proof}
+
+Lemma~\ref{l:reflect} holds for $H$ in place of $\cZ$, with the same proof.
+
+
+\section{Proof of Theorem~\ref{t:compare}, and of Theorem~\ref{t:plane} above the critical probability}\label{s:high}
+Let $d=2$ and $\pc(\Z^2)<p<1$. A site $x$ is open if $\omega_x=1$ and closed otherwise. The \emph{depth} of a site of a square $Q$ is defined as in Section~\ref{ss:octagon}; sites of depth $j$ have distance $j+1$ from the complement of $Q$. We write $\ell=\ln K$ for the side $K$ of $Q$, and $\conv(Q)$ for the convex hull of $Q$.
+
+\subsection{Curves with few open sites}\label{ss:fewopen}
 For a $K$-square $Q$ and constants $a\in(0,1)$, $C_1\ge1$ let $\cE(Q)$ be the event that every arc $\gamma$ in $\conv(Q)$ (in the sense of Section~\ref{ss:curves}) with $\diam\gamma\ge C_1\ell$ satisfies $T(\gamma)\ge a\diam\gamma$.
 
 \begin{lemma}\label{l:long}
@@ -616,9 +734,9 @@ m^h(Q)=\max_{s\in\cT(Q)}\bigl(\abs{s\cap Q}-hX_Q(s)\bigr).
 \end{equation}
 So it is enough to show that $\E X_Q(s_\omega)\ge cK^2$ for all large $K$, where $c>0$ does not depend on $K$.
 
-\emph{Resampling.} Let $B\subset Q$ be a $K_0$-square, and let $O_B$, $D_B$, $H$, $N_j$ and $B_j$ ($1\le j\le R$) be the sets of Sections~\ref{ss:octagon} and~\ref{s:rooms} for $n_1=600$, translated to $B$. So
+\emph{Resampling.} Let $B\subset Q$ be a $K_0$-square, and let $O_B$, $D_B$, $H$, $N_j$ and $R_j$ ($1\le j\le k$) be the sets of Sections~\ref{ss:octagon} and~\ref{ss:rooms2} for $n_1=600$, translated to $B$. So
 \begin{equation}\label{e:numbers}
-\abs{B\setminus D_B}\le80K_0,\qquad R\ge85K_0,\qquad\abs H\ge K_0^2-72000K_0 .
+\abs{B\setminus D_B}\le80K_0,\qquad k\ge85K_0,\qquad\abs H\ge K_0^2-72000K_0 .
 \end{equation}
 For a configuration $\omega$ let $\omega^B$ be the configuration that agrees with $\omega$ outside of $O_B$ and for which the open sites in $O_B$ are the sites of $(O_B\setminus D_B)\cup H$. If two paths in $\cT(Q)$, one for $\omega$ and one for $\omega$ or $\omega^B$, have the same sites outside of $B$ and the same steps between them, then their numbers $X_Q$ differ by at most $4K_0^2$; indeed at most $4K_0^2$ squares of side $K_0$ meet $B$, and for the others nothing changes. The same holds for two paths for $\omega^B$. We have $4K_0^2h=\frac15$.
 
@@ -630,9 +748,9 @@ m^h(Q)-\bigl(1-\tfrac12q\bigr)K_0^2+\abs H-\tfrac15\ge m^h(Q)+\tfrac12qK_0^2-720
 \]
 where $m^h(Q)$ refers to $\omega$. If $t$ does not visit $O_B$, then $t\in\cT(Q)$ also for $\omega$, and the maximum for $\omega^B$ is at most $m^h(Q)+\frac15$. This is a contradiction if $K_0$ is large.
 
-Suppose now that $t$ cannot be changed in $B$. The sites of $t$ in $B$ are open for $\omega^B$, so $t$ contains no site of $D_B\setminus H$. The first and the last site of $t$ lie outside of $Q$. If $t$ contained all sites of a room $B_j$, then Lemma~\ref{l:reflect} would give a change of $t$ in $B$, because $B_j\subset\into B$ and all sites of $B_j$ are open. So $t$ misses a site in each room, and
+Suppose now that $t$ cannot be changed in $B$. The sites of $t$ in $B$ are open for $\omega^B$, so $t$ contains no site of $D_B\setminus H$. The first and the last site of $t$ lie outside of $Q$. If $t$ contained all sites of a room $R_j$, then Lemma~\ref{l:reflect} would give a change of $t$ in $B$, because $R_j\subset\into B$ and all sites of $R_j$ are open. So $t$ misses a site in each room, and
 \[
-\abs{t\cap B}\le\abs{B\setminus D_B}+\abs H-R\le\abs H-5K_0 .
+\abs{t\cap B}\le\abs{B\setminus D_B}+\abs H-k\le\abs H-5K_0 .
 \]
 We apply Theorem~\ref{t:relink2} to $t$ and $r=H$ and get a path $t'\in\cT(Q)$ for $\omega^B$ with $\abs{t'\cap B}\ge\abs H$, and with the same sites outside of $B$. So $\abs{t'\cap Q}-hX_Q(t')\ge\abs{t\cap Q}-hX_Q(t)+5K_0-\frac15$. This contradicts the choice of $t$ and proves the claim.
 
@@ -650,84 +768,226 @@ Now we choose $K_0$ so large that the claim holds and $h+\pi\le\frac14\rho$. The
 \subsection{Many paths}\label{ss:end}
 We fix $K_0$ and $\nu$ as in Proposition~\ref{p:strict}, and $\theta\in(0,\frac1{100})$ with $25\theta<\nu$. For a $K$-square $Q$ we consider the following property.
 \begin{equation}\label{e:prop}
-\parbox{.86\textwidth}{\emph{For every path $s\in\cT(Q)$ that visits a site of depth at least $3\theta K$ in $Q$ and cannot be changed in any $K_0$-square contained in $Q$ there is a path $s'\in\cT(Q)$ with the same first and last site, with the same sites outside of $\into Q$ and the same steps between them, and with $\abs{s'\cap Q}>\abs{s\cap Q}$.}}
+\parbox{.86\textwidth}{\emph{Every path $s\in\cT(Q)$ that visits a site of depth at least $3\theta K$ in $Q$ has a variant in $Q$.}}
 \end{equation}
-It depends only on the open sites in $Q$. By Theorem~\ref{t:compare} and Proposition~\ref{p:strict} the probability that a $K$-square has this property tends to $1$ as $K\to\infty$, because $m(Q)-25\theta K^2>m(Q)-\nu K^2$.
+Variants were defined in Section~\ref{ss:longer}. The property \eqref{e:prop} depends only on the open sites in $Q$. \emph{The probability that a $K$-square has this property tends to $1$ as $K\to\infty$.} Indeed, if $s$ can be changed in a $K_0$-square contained in $Q$, then the changed path is a variant of $s$ in $Q$. Otherwise we may assume by Theorem~\ref{t:compare} and Proposition~\ref{p:strict} that there is $s'\in\cT(Q)$ with the same sites outside of $\into Q$ as $s$ and the same steps between them, and with $\abs{s'\cap Q}\ge m(Q)-25\theta K^2>m(Q)-\nu K^2\ge\abs{s\cap Q}$. This is a variant of $s$ in $Q$.
 
 \begin{proposition}\label{p:final}
 There are $\delta,\eps>0$ such that for all large $n$ the following holds outside of an event of probability at most $e^{-\delta n}$. For every $s\in\SAW_n$ with at most $\eps n$ closed sites there are at least $2^{\delta n}$ paths $t\in\SAW_n$ with $W_t\ge W_s$.
 \end{proposition}
 
 \begin{proof}
-Let $\pi_K$ be the probability that a $K$-square does not have the property \eqref{e:prop}. We choose a multiple $K$ of $3$ which is so large that $22\,\pi_K^{1/400}\le\frac14$ and $K\ge200$. Let $\eps=1/(240K^2)$. For $j=0,1,2$ we consider the partition of $\Z^2$ into the $K$-squares $\frac{jK}3(1,1)+Kw+\{0,\dots,K-1\}^2$, $w\in\Z^2$. We call them the squares of the $j$-th partition. For different $j$ the lines that separate the squares have distance at least $\frac K3$. Since $3\theta K<\frac K{33}$, for each of the two coordinates of a site $x$ there is at most one $j$ for which this coordinate is so close to such a line that $x$ has depth less than $3\theta K$. Hence \emph{for at least one $j$ the site $x$ has depth at least $3\theta K$ in its square of the $j$-th partition.}
+Let $\pi_K$ be the probability that a $K$-square does not have the property \eqref{e:prop}. We choose a multiple $K\ge200$ of $3$ with $22\,\pi_K^{1/400}\le\frac14$. Let $\eps=1/(240K^2)$. For $j=0,1,2$ we consider the partition of $\Z^2$ into the $K$-squares $\frac{jK}3(1,1)+Kw+\{0,\dots,K-1\}^2$, $w\in\Z^2$. We call them the squares of the $j$-th partition. For different $j$ the lines that separate the squares have distance at least $\frac K3$. Since $3\theta K<\frac K{33}$, for each of the two coordinates of a site $x$ there is at most one $j$ for which this coordinate is so close to such a line that $x$ has depth less than $3\theta K$. Hence \emph{for at least one $j$ the site $x$ has depth at least $3\theta K$ in its square of the $j$-th partition.}
 
-\emph{Few exceptional squares.} There are at most $(4\mathrm e)^v\le11^v$ connected sets of $v$ squares of the $j$-th partition that contain the square of $0$. In such a set at least $v/400$ squares do not have the property \eqref{e:prop} with a probability of at most $2^v\pi_K^{v/400}$. Since $22\,\pi_K^{1/400}\le\frac14$, there is an event of probability at most $Ce^{-cn}$ outside of which for all $j$ every connected set of $v\ge n/K^2$ squares of the $j$-th partition that contains the square of $0$ has fewer than $v/400$ squares without the property \eqref{e:prop}. We assume that this event does not occur.
+\emph{Few exceptional squares.} There are at most $11^v$ connected sets of $v$ squares of the $j$-th partition that contain the square of $0$. In such a set at least $v/400$ squares do not have the property \eqref{e:prop} with a probability of at most $2^v\pi_K^{v/400}$. Since $22\,\pi_K^{1/400}\le\frac14$, there is an event of probability at most $Ce^{-cn}$ outside of which for all $j$ every connected set of $v\ge n/K^2$ squares of the $j$-th partition that contains the square of $0$ has fewer than $v/400$ squares without the property \eqref{e:prop}. We assume that this event does not occur.
 
-\emph{Many suitable squares.} Let $s\in\SAW_n$ have at most $\eps n$ closed sites. Let $\cV_j$ be the set of the squares of the $j$-th partition that $s$ visits, and let $\cV_j'$ be the set of those in which $s$ visits a site of depth at least $3\theta K$. The set $\cV_j$ is connected, and $\abs{\cV_j}\ge n/K^2$. We choose a site of $s$ in each square of $\cV_0$. Each of these sites has depth at least $3\theta K$ in a square of some $\cV_j'$, and a square of the $j$-th partition meets at most $4$ squares of the $0$-th one. So $\sum_j\abs{\cV_j'}\ge\frac14\abs{\cV_0}$. Since also $\abs{\cV_j}\le4\abs{\cV_0}$, there is $j$ with $\abs{\cV_j'}\ge\frac1{12}\abs{\cV_0}\ge\frac1{48}\abs{\cV_j}$. We fix this $j$, and let $v=\abs{\cV_j}$. At least $\frac v{48}-\frac v{400}\ge\frac v{60}$ squares of $\cV'_j$ have the property \eqref{e:prop}. At most $\eps n\le\frac v{240}$ of them contain a closed site of $s$. At most two of them contain an end of $s$. So for large $n$ there is a set $\cQ\subset\cV_j'$ of at least $\frac v{100}\ge\frac n{100K^2}$ squares $Q$ with the property \eqref{e:prop} such that $s\in\cT(Q)$ and $s$ visits a site of depth at least $3\theta K$ in $Q$.
-
-\emph{Case 1: at least half of the squares $Q\in\cQ$ contain a $K_0$-square in which $s$ can be changed.} By Lemma~\ref{l:changes} there are at least $2^{n/(200K^2)}$ paths $t\in\SAW_n$ with $W_t=W_s$.
-
-\emph{Case 2: for at least half of the squares $Q\in\cQ$ the path $s$ cannot be changed in any $K_0$-square contained in $Q$.} Let $k=\lfloor n/(400K^4)\rfloor$. The last $kK^2$ sites of $s$ meet at most $kK^2\le\frac n{400K^2}$ squares. So we can choose $k$ of the squares in question, $Q_1,\dots,Q_k$, that do not meet the last $kK^2$ sites of $s$. Let $I\subset\{1,\dots,k\}$. We apply \eqref{e:prop} successively in the squares $Q_i$ with $i\in I$. This is possible, because a change in one square does not affect the sites of the path in the other squares and the steps at these sites. Let $s^I$ be the resulting path. It starts at $0$ and has the same last site as $s$. The steps between the last $kK^2$ sites of $s$ are not changed. Since $s^I$ ends with the last site of $s$, it follows that these sites are also the last $kK^2$ sites of $s^I$, in the same order. We have $n\le\abs{s^I}\le n+kK^2$. We remove the last $\abs{s^I}-n$ sites of $s^I$ and get a path $t^I\in\SAW_n$. The removed sites do not lie in $Q_1,\dots,Q_k$. The closed sites of $t^I$ are closed sites of $s$, because all sites of $s^I$ in the squares $Q_i$ are open. Therefore
-\[
-n-W_{t^I}=\sum_{x\in t^I}(1-\omega_x)\le\sum_{x\in s}(1-\omega_x)=n-W_s .
-\]
-For $i\in I$ we have $\abs{t^I\cap Q_i}>\abs{s\cap Q_i}$, and for $i\notin I$ we have $t^I\cap Q_i=s\cap Q_i$. So different sets $I$ give different paths $t^I$, and there are at least $2^k$ paths $t\in\SAW_n$ with $W_t\ge W_s$.
+\emph{Many suitable squares.} Let $s\in\SAW_n$ have at most $\eps n$ closed sites. Let $\cV_j$ be the set of the squares of the $j$-th partition that $s$ visits, and let $\cV_j'$ be the set of those in which $s$ visits a site of depth at least $3\theta K$. The set $\cV_j$ is connected, and $\abs{\cV_j}\ge n/K^2$. We choose a site of $s$ in each square of $\cV_0$. Each of these sites has depth at least $3\theta K$ in a square of some $\cV_j'$, and a square of the $j$-th partition meets at most $4$ squares of the $0$-th one. So $\sum_j\abs{\cV_j'}\ge\frac14\abs{\cV_0}$. Since also $\abs{\cV_j}\le4\abs{\cV_0}$, there is $j$ with $\abs{\cV_j'}\ge\frac1{12}\abs{\cV_0}\ge\frac1{48}\abs{\cV_j}$. We fix this $j$, and let $v=\abs{\cV_j}$. At least $\frac v{48}-\frac v{400}\ge\frac v{60}$ squares of $\cV'_j$ have the property \eqref{e:prop}. At most $\eps n\le\frac v{240}$ of them contain a closed site of $s$. At most two of them contain an end of $s$. So for large $n$ there are at least $\frac v{100}\ge\frac n{100K^2}$ squares $Q\in\cV_j'$ with the property \eqref{e:prop} such that $s\in\cT(Q)$. In each of them $s$ is variable, because \eqref{e:prop} can be applied to all paths $s^*$ that have the same sites and steps in $Q$ as $s$. Now the assertion follows from Lemma~\ref{l:longer} with $b=K^2$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~{\rm\ref{t:main}} for $p>\pc(\Z^2)$]
-Let $\eps$ be the number in Proposition~\ref{p:final}, let $\theta_1<1$ be the second largest value in $\Theta$, and let $g=\lfloor\frac12(1-\theta_1)\eps n\rfloor$. We show that $M_n\ge n-2g$ with the exception of an event of probability at most $Ce^{-cn}$. For $s\in\Pi_n$ we then have $(1-\theta_1)\cdot\#\{\text{closed sites of }s\}\le n-W_s\le2g$, so $s$ has at most $\eps n$ closed sites, and all paths $t\in\SAW_n$ with $W_t\ge W_s$ belong to $\Pi_n$. So the theorem follows from Proposition~\ref{p:final}.
-
-Let $\Lambda$ be the set of the sites $x$ with $\abs x_\infty<g$. Suppose that a site $x\in\Lambda$ or a neighbour $x$ of $\Lambda$ belongs to an infinite open cluster. Let $\zeta$ be an infinite open path that starts at $x$. We go from $0$ on a shortest path in $\Z^2$ towards $x$, until we meet $\zeta$ for the first time, and then we follow $\zeta$. The first $n$ sites of this path form a path in $\SAW_n$ with at most $2g$ closed sites, so $M_n\ge n-2g$. If there is no such $x$, then the union of $\Lambda$ and of all open clusters that contain a site of $\Lambda$ or a neighbour of $\Lambda$ is finite, and by planar duality it is surrounded by a closed curve without open sites. This curve contains a closed site $(i,0)$ with $i\ge g$, and its diameter is at least $i$. So $(i,0)$ belongs to a $*$-connected set of at least $i$ closed sites. By Section~\ref{s:prelim} the probability that there is such an $i$ is at most $\sum_{i\ge g}C_0e^{-c_0i}\le Ce^{-cn}$.
-\end{proof}
-
-\section{Higher dimensions}\label{s:higher}
-For $d\ge2$ consider the following statement.
-\begin{itemize}
-\item[$(R_d)$] \emph{For every $\eta>0$ there is $K_0$ such that for every $K\ge K_0$ there are an integer $t$ with $1\le t\le\eta K$ and two neighbouring sites $e_1,e_2$ on the boundary of $D=\{t,\dots,K-1-t\}^d$ with the following property. Let $Q=z+\{0,\dots,K-1\}^d$ be a $K$-cube with $0\notin Q$, and let $s$ be a path from $0$ that visits $z+D$. Then {\rm(i)} for every path $r$ in $z+D$ from $z+e_1$ to $z+e_2$ there is a path $s'$ from $0$ with $s'\setminus Q=s\setminus Q$ and $s'\cap(z+D)=r$, or {\rm(ii)} there is a site $e$ on the boundary of $z+D$ such that for every path $r$ in $z+D$ that starts at $e$ there is a path $s'$ from $0$ that ends with $r$, with $s'\setminus Q=s\setminus Q$ and $s'\cap(z+D)=r$. In both cases every step of $s$ between two sites outside of $Q$ is a step of $s'$.}
-\end{itemize}
-The boundary of $D$ is the set of the sites of $D$ that have a neighbour outside of $D$. By Theorem~\ref{t:relink} the statement $(R_2)$ is true, with $t=20$ and always with the alternative (i). We do not know whether $(R_d)$ is true for any $d\ge3$. It concerns single paths and contains no probability.
-
-\begin{theorem}\label{t:higher}
-Let $d\ge2$ and $p<\pc(\Z^d)$. If $(R_d)$ is true, then the conclusion of Theorem~{\rm\ref{t:low}} holds in $\Z^d$, with cubes in place of squares, and also \eqref{e:main}.
-\end{theorem}
-
-Let $d\ge3$, and suppose that $(R_d)$ is true. By Lemma~\ref{l:mu} we have $0<\mu<1$. The proof is the same as in Section~\ref{s:low}, with another path $H$. We construct this path and then list the changes.
-
-\begin{lemma}\label{l:rooms3}
-There is $\gamma_d>0$ such that the following holds for all large $K$. Let $1\le t\le\frac K4$ and $D=\{t,\dots,K-1-t\}^d$, and let $e_1,e_2$ be neighbouring sites on the boundary of $D$. There are a closed path $\cZ$ in $D$ that contains the step $\{e_1,e_2\}$, and $R\ge\gamma_dK^d$ pairwise disjoint translates $N_1,\dots,N_R$ of $\{0,\dots,4\}^2\times\{0,1,2\}^{d-2}$ in $D$ with the following property. Let $B_j$ be the corresponding translate of $\{1,2,3\}^2\times\{1\}^{d-2}$. Then $\cZ\cap N_j$ consists of $B_j$ and of two more sites $w_j$, $w_j'$. The site $w_j$ has exactly one neighbour $d_j$ in $B_j$, the site $w_j'$ has exactly one neighbour $d_j'$ in $B_j$, and $d_j$, $d_j'$ are opposite corners of the planar square $B_j$.
+\begin{lemma}\label{l:fewclosed}
+For every $\eps>0$ there are $c,C>0$ such that the probability that some path in $\Pi_n$ has more than $\eps n$ closed sites is at most $Ce^{-cn}$. In particular $\mu=1$.
 \end{lemma}
 
 \begin{proof}
-After a translation we have $D=\{0,\dots,K'-1\}^d$ with $K'\ge\frac K2$. We write the sites as $(x_1,x_2,y)$ with $y\in\Z^{d-2}$. Let $g=\lfloor(K'-7)/12\rfloor$, and let $G$ be the set of all $y\in(3\Z)^{d-2}$ with coordinates between $4$ and $K'-5$. For $y\in G$ let $S_y$ be the following path in the plane of the sites $(x_1,x_2,y)$: it consists of $2g$ rows at the heights $x_2=4+6i$, $0\le i<2g$, each of which is a chain of $g$ translates of the path $U$ of Lemma~\ref{l:rooms} from $x_1=3$ to $x_1=12g+3$, and of vertical segments that connect consecutive rows alternately at the right and at the left end. Both ends of $S_y$ have $x_1=3$. We enumerate $G$ as $y^1,\dots,y^M$ such that $y^i$ and $y^{i+1}$ differ by $3$ in one coordinate and agree in the others. We pass $S_{y^1},S_{y^2},\dots$ alternately upwards and downwards, and we connect the last site of $S_{y^i}$ with the first site of $S_{y^{i+1}}$ by a straight segment with two sites between them. This gives a path $S$ from a site $h_1$ to a site $h_2$, both with $x_1=3$. The boxes $N_j$ are the products of the $5$-squares around the rooms of the paths $U$ with the cubes $y+\{-1,0,1\}^{d-2}$, $y\in G$. They are disjoint and do not meet the hyperplanes $x_1=3$ and $x_1=12g+3$, which contain the connecting segments. So they have the property in the lemma with respect to $S$. Their number is $4g^2\abs G\ge\gamma_dK^d$ if $K$ is large.
+Let $\theta_1<1$ be the second largest value in $\Theta$, and let $g=\lfloor\frac12(1-\theta_1)\eps n\rfloor$. We show that $M_n\ge n-2g$ with the exception of an event of probability at most $Ce^{-cn}$. Then every $s\in\Pi_n$ satisfies $(1-\theta_1)\cdot\#\{\text{closed sites of }s\}\le n-W_s\le2g$, and the lemma follows.
 
-Let $D''\subset D$ be the smallest box that contains $S$ and all $N_j$. Every site of $D''$ has distance at least $3$ from the complement of $D$. So $D\setminus D''$ is the union of $2d$ boxes, the sets of the sites of $D$ which lie on the outer side of one of the faces of $D''$, and all sides of these boxes have at least two sites. Such a box is a $2$-connected graph. Two of these boxes that do not belong to opposite faces have more than one common site, and the union of two $2$-connected graphs with at least two common vertices is $2$-connected. So $D\setminus D''$ is $2$-connected. It contains $e_1$ and $e_2$, and also the sites $h_1^-$ and $h_2^-$ that we obtain from $h_1$ and $h_2$ if we replace $x_1=3$ by $x_1=2$. By Menger's theorem there are two disjoint paths in $D\setminus D''$ that connect $\{e_1,e_2\}$ with $\{h_1^-,h_2^-\}$. Together with $S$, the steps $\{h_1,h_1^-\}$ and $\{h_2,h_2^-\}$, and the step $\{e_1,e_2\}$ they form $\cZ$.
+Let $\Lambda$ be the set of the sites $x$ with $\abs x_\infty<g$. Suppose that a site $x\in\Lambda$ or a neighbour $x$ of $\Lambda$ belongs to an infinite open cluster. Let $\zeta$ be an infinite open path that starts at $x$. We go from $0$ on a shortest path in $\Z^2$ towards $x$, until we meet $\zeta$ for the first time, and then we follow $\zeta$. The first $n$ sites of this path form a path in $\SAW_n$ with at most $2g$ closed sites, so $M_n\ge n-2g$. If there is no such $x$, then the union of $\Lambda$ and of all open clusters that contain a site of $\Lambda$ or a neighbour of $\Lambda$ is finite, and by planar duality it is surrounded by a closed curve without open sites. This curve contains a closed site $(i,0)$ with $i\ge g$, and its diameter is at least $i$. So $(i,0)$ belongs to a $*$-connected set of at least $i$ closed sites. By Section~\ref{ss:few} the probability that there is such an $i$ is at most $\sum_{i\ge g}C_0e^{-c_0i}\le Ce^{-cn}$.
 \end{proof}
 
-Lemma~\ref{l:reflect} holds for the new sets $N_j$, $B_j$ and for $\cZ$ in place of $H$, with the same proof. The reflection acts in the plane of $B_j$.
+\begin{proof}[Proof of Theorem~{\rm\ref{t:plane}} for $p>\pc(\Z^2)$]
+By Lemma~\ref{l:fewclosed} we may assume that all $s\in\Pi_n$ have at most $\eps n$ closed sites, where $\eps$ is the number in Proposition~\ref{p:final}. All paths $t\in\SAW_n$ with $W_t\ge W_s$ belong to $\Pi_n$. So the theorem follows from Proposition~\ref{p:final}.
+\end{proof}
 
-\emph{Constants.} Let $\lambda=\frac12\min\{\mu,1-\mu\}$ as before, and let $\gamma=9\gamma_d$, $\beta=\frac14(1-\mu)\gamma$ and $\eps=\min\{\lambda,\beta\}$. Since $\gamma K^d\le9R\le\abs\cZ\le K^d$, we have $\gamma\le1$ and $\beta+\mu\le1$. We choose $\eta\in(0,\frac14)$ so small that $3d\eta$ is at most $\frac12\lambda\gamma_d$, $\frac14\beta$ and $\frac18(1-\mu)\gamma$. Then we choose $K\ge K_0(\eta)$ sufficiently large, take $t\le\eta K$ and $e_1,e_2$ from $(R_d)$ and $\cZ$ from Lemma~\ref{l:rooms3}, and put $h=\eps/(100(2K)^d)$. Let $X(s)$ be the number of all $K$-cubes in which $s$ can be changed. So $X(s)\le K^d\abs s$. Lemmas~\ref{l:reduction} and~\ref{l:lagrange} and their proofs remain valid with $K^d$ in place of $K^2$ and $(2K)^d$ in place of $4K^2$.
+\part{The plane at the critical probability}
 
-\emph{One cube.} Let $Q$ be a $K$-cube with $0\notin Q$. We translate $D$, $\cZ$, $N_j$, $B_j$ to $Q$. Let $\xi$ be the configuration on $Q$ with the weight $1$ on $\cZ$ and $0$ on $Q\setminus\cZ$. For a path $s$ from $0$ that visits $D$ we define $s'$ by $(R_d)$. In the case (i) we take for $r$ the path from $e_1$ to $e_2$ that we obtain from $\cZ$ if we remove the step $\{e_1,e_2\}$. In the case (ii) the path $r$ goes from $e$ on a shortest path in $D$ to $\cZ$ and then once around $\cZ$. In both cases $\cZ\subset s'$. Since $\abs{Q\setminus D}\le2dtK^{d-1}$ and since a shortest path in $D$ has at most $dK$ sites, we have for large $K$
-\begin{equation}\label{e:sprimed}
-s'\setminus Q=s\setminus Q,\qquad\cZ\subset s',\qquad\abs{s'\cap(Q\setminus\cZ)}\le2d\eta K^d+dK\le3d\eta K^d .
+\section{Changes without influence elsewhere}\label{s:surgery}
+In this part $d=2$ and $p=\pc(\Z^2)$. Only the distinction between open and closed sites is important.
+
+\subsection{Fillings and places}
+Let $Q$ be a square, and let $s$ be a path with both ends outside of $Q$ whose sites in $Q$ are open. The maximal blocks of consecutive sites of $s$ in $Q$ are called the \emph{strands} of $s$ in $Q$. The \emph{link set} of $s$ in $Q$ is the set of the pairs $\{\text{first site},\text{last site}\}$ of the strands; the two sites can be equal. An \emph{open filling} in $Q$ of a set of pairs is a set of disjoint open paths in $Q$ that join the pairs; for a pair $\{x,x\}$ the path is $x$. The size of a filling is the number of its sites. If there is an open filling of the link set of $s$ different from the strands of $s$ and of at least the same size, then we can replace the strands by this filling, and $s$ is variable in $Q$ in the sense of Section~\ref{ss:longer}. So \emph{if $s$ is not variable in $Q$, then the strands of $s$ are the unique longest open filling of the link set of $s$ in $Q$.}
+
+Let $r$ be a finite set of disjoint paths, and let $V(r)$ be the set of their sites. A \emph{place} of $r$ in a square $B$ consists of a path $\tau=(\tau_1,\dots,\tau_h)$ in $r$, two indices $i<j$, and a set $U$ of sites with $U\cap V(r)=\emptyset$, such that $\tau_i,\dots,\tau_j$, the set $U$ and all neighbours of $U$ lie in $B$, and
+\begin{enumerate}
+\item[(P1)] $\tau_i$ and $\tau_j$ are the only sites of $V(r)\setminus\{\tau_{i+1},\dots,\tau_{j-1}\}$ with a neighbour in $U$;
+\item[(P2)] we call the paths from $\tau_i$ to $\tau_j$ whose other sites lie in $U$ \emph{passages}; there are at least two longest passages, and they have at least $j-i$ sites in $U$.
+\end{enumerate}
+The \emph{surgery} at the place is the following change of the configuration in $B$. All sites of $U$ become open. The sites $\tau_{i+1},\dots,\tau_{j-1}$ and all sites outside of $U\cup\{\tau_i,\tau_j\}$ with a neighbour in $U$ become closed.
+
+\begin{lemma}\label{l:surgery}
+Let $r$ be the unique longest open filling of a set of pairs in $Q$, and let places of $r$ in disjoint squares $B_1,\dots,B_m\subset Q$ be given. After the surgeries at all these places the longest open fillings of the same set of pairs are exactly the fillings that we obtain from $r$ if we replace at each of the places the segment between $\tau_i$ and $\tau_j$ by a longest passage.
+\end{lemma}
+
+\begin{proof}
+By (P1) no other site of $r$ is closed by the surgeries. So the fillings in the lemma are open in the new configuration. Let $t$ be any open filling in the new configuration. We denote the data of the place in $B_a$ by $U_a$, $\tau_i$, $\tau_j$, where $\tau$, $i$ and $j$ depend on $a$. The given pairs consist of ends of paths of $r$, so they do not meet the sets $U_a$. The only open sites outside of $U_a$ with a neighbour in $U_a$ are $\tau_i$ and $\tau_j$. So $t$ visits $U_a$ at most once, and it does so in a passage from $\tau_i$ to $\tau_j$. We replace each of these passages by the segment $\tau_{i+1},\dots,\tau_{j-1}$, whose sites are closed in the new configuration and therefore do not belong to $t$. All other sites of $t$ were open before the surgeries. So we get an open filling $t'$ in the old configuration, and $\abs{t'}\le\abs r$. Let $g_a\ge1$ be the number of the sites in $U_a$ of a longest passage minus the number $j-i-1$ of the sites of the segment. Then $\abs t\le\abs{t'}+\sum g_a$, where the sum is taken over the places at which $t$ visits $U_a$. Hence $\abs t\le\abs r+g_1+\dots+g_m$. Equality holds if and only if $\abs{t'}=\abs r$, that is, $t'=r$, the filling $t$ visits all sets $U_a$, and all passages are longest passages.
+\end{proof}
+
+\subsection{Many places are unlikely}
+Let $M\ge1$, and let a partition of $\Z^2$ into $M$-squares be given. For an $M$-square $b$ of the partition let $b^*$ be the concentric square with side $9M$. The important point in the next lemma is that $c_M$ does not depend on the size of the squares $Q_a$.
+
+\begin{lemma}\label{l:map}
+There is $c_M>0$, depending only on $M$ and $p$, with the following property. Let $Q_1,\dots,Q_v$ be disjoint squares, let a finite set of pairs of sites in each $Q_a$ be given, and let $N\ge1$. Let $\Omega$ be the event that for every $a$ the pairs in $Q_a$ have a unique longest open filling $r_a$ in $Q_a$, and that there are $N$ squares $b$ of the partition with pairwise disjoint squares $b^*$, each of which is contained in some $Q_a$ and contains a place of $r_a$. Then $\Prob(\Omega)\le e^{1-c_MN}$.
+\end{lemma}
+
+\begin{proof}
+We consider the finite set of the configurations of open and closed sites in the union of the $Q_a$. For $\omega\in\Omega$ we fix $N$ squares $b$ as in the lemma and a place in each square $b^*$. For a set $S$ of $m$ of these places let $\omega^S$ be the configuration after the surgeries at the places in $S$. There are $\binom Nm\ge(N/m)^m$ sets $S$. Since $\omega$ and $\omega^S$ differ only in $m$ squares $b^*$, we have $\Prob(\omega)\le C^m\,\Prob(\omega^S)$ with $C=\min\{p,1-p\}^{-81M^2}$.
+
+\emph{A configuration $\omega'$ is of the form $\omega^S$ for at most $C'^m$ pairs $(\omega,S)$, where $C'$ depends only on $M$.} The set of the longest open fillings of the given pairs for $\omega'$ is determined by $\omega'$. By Lemma~\ref{l:surgery} the steps that belong to some but not to all of these fillings lie in the squares $b^*$ of the places in $S$, and each of these squares contains such steps. We consider the squares of the partition that contain an end of such a step. There are at most $81m$ of them, and each square $b^*$ of a place in $S$ contains at least one. We choose one of them for each place in $S$. For the set of the chosen squares there are at most $2^{81m}$ possibilities. If a chosen square is given, there are at most $81$ possibilities for the square $b$ with this square in $b^*$. So there are at most $(81\cdot2^{81})^m$ possibilities for the set of the squares $b$ that belong to $S$. If this set is given, then $\omega=\omega'$ outside of the squares $b^*$, there are at most $2^{81M^2m}$ possibilities for $\omega$ inside, and $\omega$ and the set of the squares $b$ determine $S$.
+
+Altogether $\Prob(\Omega)(N/m)^m\le(CC')^m$. We take $m=\lfloor N/(\mathrm eCC')\rfloor$; if $m=0$, there is nothing to prove. This gives $\Prob(\Omega)\le e^{-m}$.
+\end{proof}
+
+\section{Places next to sparse paths}\label{s:places}
+
+\subsection{Entrances}
+We want to connect a large region without sites of $s$ with a site of $s$ such that no other parts of $s$ are touched.
+
+\begin{lemma}\label{l:entrance}
+Let $s$ be a path, $\xi\in\Z^2$, and let $y=s_m$ be a site of $s$ with the smallest Euclidean distance $\varrho$ from $\xi$. Suppose that $\varrho\ge100$ and that no end of $s$ has a Euclidean distance of at most $3$ from $y$. Then for each of the signs $\pm$ there are a neighbour $c$ of $y$ and a path $\lambda$ from $c$ to $\xi$ with the following properties. All sites of $\lambda$ have a Euclidean distance smaller than $\varrho$ from $\xi$, so they do not belong to $s$. The site $c$ has no neighbours on $s$ except for $y$ and possibly $s_{m\pm2}$. The other sites of $\lambda$ have no neighbours on $s$.
+\end{lemma}
+
+\begin{proof}
+By symmetry we may assume that $y=0$ and $\xi=(a,b)$ with $a\ge b\ge0$. So $a\ge70$. We call a site $z$ free if its distance from $\xi$ is smaller than $\varrho$, that is, if $z_1^2+z_2^2-2az_1-2bz_2<0$. Free sites do not belong to $s$.
+
+Let $\lambda_1$ be the path from $e_1$ along the first axis to $(a,0)$ and then upwards to $\xi$. Its sites are free. The neighbours $2e_1$ and $e_1+e_2$ of $e_1$ are free, and $y'=e_1-e_2$ is free if $a-b\ge2$. The neighbours of the other sites of $\lambda_1$ are free; for example $(k,-1)$ with $2\le k\le a$ is free, because $k^2+1-2ak+2b\le4-4a+1+2b<0$. So if $y'\notin s$, then we can take $c=e_1$ and $\lambda=\lambda_1$ for both signs.
+
+Now let $y'\in s$. Then $a-b\le1$ and $b\ge69$. Let $\lambda_2$ be the path from $e_2$ along the second axis to $(0,b)$ and then to the right to $\xi$. In the same way its sites are free, and so are all neighbours of its sites, except for the neighbours $y$ and $y''=-e_1+e_2$ of $e_2$; for example $(-1,k)$ with $2\le k\le b$ is free, because $1+k^2+2a-2bk\le5+2a-4b<0$. So if $y''\notin s$, then we can take $c=e_2$ and $\lambda=\lambda_2$ for both signs.
+
+Finally let $y'\in s$ and $y''\in s$. These sites and $y$ are not ends of $s$. Since $e_1$ and $e_2$ are free, the two neighbours of $y$ on the path $s$ are $-e_1$ and $-e_2$. The neighbours $e_1$ and $2e_1-e_2$ of $y'$ are free, so the two neighbours of $y'$ on the path are $-e_2$ and $e_1-2e_2$. The neighbours $e_2$ and $-e_1+2e_2$ of $y''$ are free, so the two neighbours of $y''$ on the path are $-e_1$ and $-2e_1+e_2$. Hence $y'',-e_1,y,-e_2,y'$ are consecutive sites of $s$, and $\{y',y''\}=\{s_{m-2},s_{m+2}\}$. For the sign for which $y'=s_{m\pm2}$ we take $c=e_1$ and $\lambda=\lambda_1$, and for the other sign $c=e_2$ and $\lambda=\lambda_2$.
+\end{proof}
+
+\subsection{Existence of places}
+For $t>0$ let $A_t$ be the set of the sites that are joined by an open path with a site at distance at least $t$. At $\pc$ the probability that there is a closed curve without open sites in $\{3^k<\abs x_\infty<3^{k+1}\}$ that surrounds $0$ is at least a constant $c>0$ for all $k$; see \cite[(2.15)--(2.19)]{Ke3} and \cite{Ke,Ru}. Therefore
+\begin{equation}\label{e:onearm}
+\Prob(0\in A_t)\le Ct^{-c}\qquad\text{for all }t\ge1 .
 \end{equation}
-This replaces \eqref{e:sprime}. By the last statement in $(R_d)$ the proof of \eqref{e:Xdiff} remains valid. There are at most $(2K)^d$ cubes that meet $Q$ and at most $K^d$ cubes $Q'$ for which $\into{Q'}$ contains the last site of $s$. So $\abs{X(s')-X(s)}\le2(2K)^d$, and the product of the right side with $h$ is less than $1$.
 
-\emph{Lemma~{\rm\ref{l:flex}}.} With $g=\abs{\cZ\setminus s}$ and $z=\abs{s\cap(Q\setminus\cZ)}$ we get in the same way
+\begin{lemma}\label{l:places}
+For every $\pi>0$ there is $M$ such that an $M$-square $b$ with a probability of at least $1-\pi$ has the following property. Every path $s$ that visits $b$, has both ends outside of $b^*$, and whose sites in $b^*$ are open, has a place in $b^*$.
+\end{lemma}
+
+This property depends only on the open sites in $b^*$. If $b^*$ is contained in a square $Q$ and all sites of $s$ in $Q$ are open, then a place of $s$ in $b^*$ is also a place of the set of the strands of $s$ in $Q$.
+
+\begin{proof}
+For $x\in\Z^2$ let $B(x,r)=\{y\in\Z^2:\abs{y-x}_\infty\le r\}$. Let $R$ be large, and let $M\ge100R$ be the smallest integer with $\Prob(0\in A_M)\le R^{-3}$. By \eqref{e:onearm} $M\le R^C$. We consider the conditions
+\begin{align}
+&\abs{A_M\cap b^*}<\frac{M^2}{10R^2},\label{e:sparse1}\\
+&\abs{A_{t_0}\cap B(x,2R)}<\frac{R^2}{2000}\quad\text{for all }x\in b^*,\label{e:sparse2}
+\end{align}
+where $t_0$ is a constant with $\Prob(0\in A_{t_0})\le10^{-5}$. The mean of $\abs{A_M\cap b^*}$ is at most $81M^2R^{-3}$. So \eqref{e:sparse1} fails with a probability of at most $810/R$. The event $\{x\in A_{t_0}\}$ depends only on sites with distance at most $t_0$ from $x$. So $\abs{A_{t_0}\cap B(x,2R)}$ is a sum of $(2t_0+1)^2$ binomial random variables with means of the order $R^2$, and its mean is at most $17\cdot10^{-5}R^2$. By Chernoff's bound \eqref{e:sparse2} fails with a probability of at most $81M^2Ce^{-cR^2}$, which tends to $0$ as $R\to\infty$, because $M\le R^C$. We assume \eqref{e:sparse1} and \eqref{e:sparse2} and show that $b$ has the property in the lemma if $R$ is large.
+
+Let $s$ be a path as in the lemma, and let $z\in s\cap b$. Then $B(z,4M)\subset b^*$. All sites of $s$ in $B(z,2M)$ belong to $A_M$ and to $A_{t_0}$, because $s$ is open until it leaves $b^*$.
+
+\emph{Step 1: a long boundary.} Let $F$ be the set of the sites with a Euclidean distance of at least $100$ from all sites of $s$, and let $G=\Z^2\setminus F$. The set $G$ is connected. For a component $X$ of $F$ let $\partial X$ be the set of the sites of $X$ with a neighbour in $G$. \emph{There is a component $X$ of $F$ that meets $B(z,M)$ and for which $\partial X$ has a diameter of at least $2R$.} Suppose that this is false, and let $x\in B(z,M)$. If $x$ belongs to a component $X$ of $F$, then there is a $2R$-square $\Sigma$ that contains $\partial X$. The complement of $\Sigma$ is connected, so it is contained in $X$ or does not meet $X$. The first case is impossible, because $s$ is not contained in $\Sigma$. So $X\subset\Sigma$, and $x$ has distance at most $2R$ from a site in $\partial X$, which has distance at most $101$ from $s$. So in all cases $x$ has distance at most $3R$ from a site of $s$. Since $B(z,M)$ contains at least $M^2/(10R^2)$ disjoint squares of side $6R+1$, we get $\abs{s\cap B(z,2M)}\ge M^2/(10R^2)$. This contradicts \eqref{e:sparse1}.
+
+We fix $X$. If we go in $B(z,M)$ from a site of $X$ to $z$, we leave $X$. So there is $\xi_0\in\partial X\cap B(z,M)$. The complement of $X$ is connected, because it consists of $G$ and of the other components of $F$, which have neighbours in $G$. The set $\partial X$ consists of the sites of the connected set $X$ with a neighbour in this connected complement. So $\partial X$ is $*$-connected; see \cite[Lemma~2]{Ti}. Hence there are $\xi_1,\dots,\xi_h\in\partial X$ with $\abs{\xi_{l+1}-\xi_l}_\infty=1$ for $0\le l<h$, $\abs{\xi_h-\xi_0}_\infty=R$ and $\abs{\xi_l-\xi_0}_\infty<R$ for $l<h$. Each $\xi_l$ has a Euclidean distance between $100$ and $101$ from $s$.
+
+\emph{Step 2: two entrances that are close along $s$.} For the integers $q$ with $0\le400q\le R$ we choose $l(q)$ with $\abs{\xi_{l(q)}-\xi_0}_\infty=400q$ and a site $s_{m(q)}$ of $s$ with the smallest Euclidean distance from $\xi_{l(q)}$. The mutual distances of these sites are at least $400-202=198$. \emph{There are $q\ne q'$ with $\abs{m(q)-m(q')}\le R/4$.} Otherwise the sets $\{s_m:\abs{m-m(q)}<R/8\}$ are disjoint. There are at least $R/400$ of them, each has at least $R/5$ sites, and these sites lie in $B(\xi_0,2R)$. So $\abs{s\cap B(\xi_0,2R)}\ge R^2/2000$, which contradicts \eqref{e:sparse2}. Let $i<j$ be the two indices $m(q)$, $m(q')$, and let $\xi$, $\xi'$ be the corresponding sites $\xi_{l(q)}$, $\xi_{l(q')}$. We have $198\le j-i\le R/4$.
+
+\emph{Step 3: a corridor.} We divide $\Z^2$ into $20$-squares and call them tiles. Let $\cC$ be the set of the tiles that contain some $\xi_l$ and, whenever the tiles of $\xi_l$ and $\xi_{l+1}$ have only a corner in common, of one of the two tiles that have a side in common with both. So $\cC$ is connected by common sides. All sites of these tiles have a Euclidean distance of at most $30$ from some $\xi_l$ and therefore of at least $70$ from $s$. We choose a spanning tree of $\cC$, whose edges are pairs of tiles with a common side. Let $\cW$ be the union of the central $10$-squares of the tiles in $\cC$ and, for each edge of the tree, of the $10$-square that lies between the central squares of the two tiles. Let $\Gamma$ be the set of the sites of $\cW$ with a $*$-neighbour outside of $\cW$. This is a closed path that runs around the tree. Since all parts of $\cW$ have width $10$ and different branches have distance at least $10$, sites of $\Gamma$ that are not consecutive are not neighbours. The tree contains a path from the tile of $\xi_0$ to the tile of $\xi_h$, and each edge contributes $20$ sites to $\Gamma$. So $\Gamma$ has at least $R-20$ sites.
+
+We apply Lemma~\ref{l:entrance} to $\xi$ and $s_i$ with the sign $+$, and to $\xi'$ and $s_j$ with the sign $-$. We get $c$, $\lambda$ and $c'$, $\lambda'$. We continue $\lambda$ in the tile of $\xi$ to a site of $\Gamma$. The site $c$ has no neighbour on $\Gamma$. Let $u$ be the first site of the continued path that has a neighbour on $\Gamma$. From the sites of the path up to $u$ we choose a shortest path from $c$ to $u$. In the same way we get a path from $c'$ to a site $u'$. The sites of these two paths have a Euclidean distance of at most $101$ from $\xi$, respectively from $\xi'$. So the two paths have a distance of more than $100$ from each other. The neighbours of $u$ on $\Gamma$ lie on a piece of $\Gamma$ with at most $3$ sites, and the same is true for $u'$. So there is an arc of $\Gamma$ with at least $\frac R2-20$ sites that begins with a neighbour of $u$, ends with a neighbour of $u'$, and contains no other neighbours of $u$ and $u'$. The two paths and this arc form a path $\cK$ from $c$ to $c'$ in which sites that are not consecutive are not neighbours.
+
+If $R$ is large, then the arc contains one side, with $10$ sites, of a $10$-square that belongs to an edge of the tree and has a distance of at least $150$ from $\xi$ and $\xi'$. Let $\Sigma$ be the $3$-square whose middle row or column consists of the fifth, sixth and seventh of these $10$ sites, and let $U=\cK\cup\Sigma$.
+
+\emph{Step 4: this is a place.} The set $U$ does not meet $s$. By Lemma~\ref{l:entrance} and since the tiles are far from $s$, the only sites of $U$ with a neighbour on $s$ are $c$ and $c'$. The neighbours of $c$ on $s$ are $s_i$ and possibly $s_{i+2}$, and those of $c'$ are $s_j$ and possibly $s_{j-2}$. Since $j-i\ge198$, the sites $s_{i+2}$ and $s_{j-2}$ lie between $s_i$ and $s_j$. This proves (P1). The two ends of the middle row of $\Sigma$ are the only sites of $\Sigma$ with neighbours in $U\setminus\Sigma$, one for each of them. So a passage from $s_i$ to $s_j$ follows $\cK$ and crosses $\Sigma$ from one end of the middle row to the other one. The longest paths in $\Sigma$ between these two sites are longer than the middle row. Therefore they are not symmetric with respect to the middle row, and there are at least two of them. So there are at least two longest passages, and they have at least $\abs\cK\ge\frac R2-20>\frac R4\ge j-i$ sites in $U$. This proves (P2). All sites in this construction lie in $B(\xi_0,2R)\subset B(z,2M)\subset b^*$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:plane} at the critical probability}\label{s:crit}
+
+\begin{lemma}\label{l:fewclosed2}
+Let $p=\pc(\Z^2)$. Then $\mu=1$, and for every $\eps>0$ there are $c,C>0$ such that the probability that some path in $\Pi_n$ has more than $\eps n$ closed sites is at most $Ce^{-cn}$.
+\end{lemma}
+
+\begin{proof}
+Let $p'>p$ and $\eps'>0$. We may assume that $\omega_x=1$ if and only if $U_x\le p$, where the random variables $U_x$ are independent and uniformly distributed on $[0,1]$. We apply Lemma~\ref{l:fewclosed} to the weights $\one_{\{U_x\le p'\}}$. With a probability that tends to $1$ there is a path in $\SAW_n$ with at most $\eps'n$ sites with $U_x>p'$. We choose it as a function of the set of the sites with $U_x\le p'$. If this set is given, then each of its sites is open with probability $p/p'$. So $\mu\ge(1-\eps')p/p'$. Since $p'$ and $\eps'$ were arbitrary, we have $\mu=1$. If some $s\in\Pi_n$ has more than $\eps n$ closed sites, then $M_n\le n-(1-\theta_1)\eps n$, where $\theta_1<1$ is the second largest value in $\Theta$. By Lemma~\ref{l:mu}(1) this has a probability of at most $Ce^{-cn}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:plane}} for $p=\pc(\Z^2)$]
+\emph{Constants.} We choose $\pi>0$ with $22\,\pi^{1/648}\le\frac14$, then $M$ as in Lemma~\ref{l:places}, then a large multiple $K\ge800M$ of $M$, and we put $\eps=1/(40K^2)$. We fix a partition of $\Z^2$ into $M$-squares. In the following we neglect events with a probability of at most $Ce^{-cn}$, and $n$ is large.
+
+\emph{Most squares have places.} Let $s\in\Pi_n$, and let $\cV$ be the set of the $M$-squares of the partition that $s$ visits. This is a connected set of $v\ge n/M^2$ squares that contains the square of $0$. If at least $\frac v8$ squares in a set of $v$ squares do not have the property in Lemma~\ref{l:places}, then at least $v/648$ of them have pairwise disjoint squares $b^*$. So the probability that this happens for some connected set of $v\ge n/M^2$ squares that contains the square of $0$ is at most $\sum_{v\ge n/M^2}11^v2^v\pi^{v/648}\le Ce^{-cn}$. We assume that it does not happen. We also assume that $s$ has at most $\eps n$ closed sites; see Lemma~\ref{l:fewclosed2}.
+
+\emph{A good partition into large squares.} There are $(K/M)^2$ partitions of $\Z^2$ into $K$-squares that are unions of $M$-squares of our partition. In the mean over these partitions $s$ has at most $nM/K$ steps between different $K$-squares, and at most $16vM/K$ of the squares $b^*$, $b\in\cV$, are not contained in one of the $K$-squares. So there is one of these partitions for which the two numbers are at most $3nM/K$ and $48vM/K\le\frac v{16}$. We fix it. Let $\cQ$ be the set of its squares that $s$ visits. We have $\abs\cQ\le w$ with $w=3nM/K+1$. At most $\eps n+2$ of the squares in $\cQ$ contain a closed site or an end of $s$. The others are divided into the set $\cQ_1$ of those in which $s$ is variable and the set $\cQ_2$ of those in which $s$ is not variable. For $Q\in\cQ_2$ the strands of $s$ are the unique longest open filling of the link set of $s$ in $Q$.
+
+\emph{With the exception of an event of probability at most $Ce^{-cn}$ we have $\abs{\cQ_1}\ge\eps n$ for all $s\in\Pi_n$.} Suppose that $\abs{\cQ_1}<\eps n$. The squares in $\cQ\setminus\cQ_2$ contain at most $(K/M)^2(2\eps n+2)=n/(20M^2)+2(K/M)^2\le\frac v{16}$ squares of $\cV$. So at least $v-\frac v8-\frac v{16}-\frac v{16}=\frac34v$ of the squares $b\in\cV$ have the property in Lemma~\ref{l:places} and a square $b^*$ that is contained in some $Q\in\cQ_2$. At least $\frac34v/81$ of these have pairwise disjoint squares $b^*$. So the event $\Omega$ of Lemma~\ref{l:map} occurs for the squares in $\cQ_2$, the link sets of $s$ in these squares, and $N=\lceil n/(200M^2)\rceil$. If these data are given, then the probability is at most $\exp(1-c_Mn/(200M^2))$.
+
+It remains to count the data. There are $(K/M)^2$ partitions. The set $\cQ$ is a connected set of at most $w$ squares that contains the square of $0$, so there are at most $2\cdot11^w$ possibilities for $\cQ$ and $2^w$ for $\cQ_2$. Before each strand of $s$ in a square of $\cQ_2$ there is a step between different $K$-squares. So the total number of strands is at most $w$, and there are at most $2^{2w}$ possibilities for their numbers in the squares of $\cQ_2$. The first and the last site of a strand are two of the at most $4K$ sites of its square with a neighbour outside of the square. So there are at most $(16K^2)^w$ possibilities for the pairs. The number of possible data is therefore at most $\exp(C_2n\frac MK\ln K)$ for large $n$, with an absolute constant $C_2$. The number $c_M$ does not depend on $K$. So we can choose $K$ such that $C_2\frac MK\ln K\le c_M/(400M^2)$. Then the sum of the probabilities over all data is at most $Ce^{-cn}$.
+
+\emph{End of the proof.} If $\abs{\cQ_1}\ge\eps n$, then Lemma~\ref{l:longer} with $b=K^2$ gives at least $2^{\lfloor\eps n/(2K^2)\rfloor}$ paths $t\in\SAW_n$ with $W_t\ge W_s$. They belong to $\Pi_n$, because $s$ does.
+\end{proof}
+
+\part{Three and more dimensions above the critical probability}
+
+\section{Proof of Theorem~\ref{t:high}}\label{s:three}
+Let $d\ge3$ and $\pc(\Z^d)<p<1$. Let $C(0)$ be the open cluster of $0$. It is empty if $0$ is closed. For $x\in C(0)$ let $\Delta(x)$ be the smallest number of steps of an open path from $0$ to $x$. We use the following facts on site percolation, which hold with some $\alpha>0$ that depends on $d$ and $p$.
+\begin{enumerate}
+\item[(F1)] The probability that $0$ is joined by an open path with a site $x$, $\abs x_\infty=r$, and that $C(0)$ is finite, is at most $e^{-\alpha r}$; see \cite[Section~5(b)]{GM}.
+\item[(F2)] Let $x,y\in\Z^d$ and $K\ge1$, and let $D$ be the smallest box that contains the cubes with side $2K+1$ and the centres $x$ and $y$. The probability that $x$ and $y$ belong to infinite open clusters, but are not joined by an open path in $D$, is at most $e^{-\alpha K}$; see \cite[(5.1)]{GM}.
+\item[(F3)] $\Prob(n\le\abs{C(0)}<\infty)\le\exp(-\alpha n^{(d-1)/d})$; see \cite[Section~5(c)]{GM} and \cite[Corollary~3]{KZ}.
+\item[(F4)] There is $k\ge1$ such that the open sites in the slab $\Z^2\times\{1,\dots,k\}^{d-2}$ percolate; see \cite[Section~1, Theorem]{GM}.
+\end{enumerate}
+
+\subsection{Good cubes}
+For $K\ge8$ and $z\in\Z^d$ let $B_z=Kz+\{0,\dots,K-1\}^d$, and let $B_z'$ and $B_z''$ be the concentric cubes with the sides $3K$ and $5K$. For a configuration $\omega$ and a site $v$ let $\omega^v$ be the configuration in which $v$ is closed and all other sites are as in $\omega$. We call $z$ \emph{good} if for every $v\in B_z$ the following holds. If two sites of $B_z'$ are joined in $\omega^v$ by open paths with sites at distance at least $K/4$ from them, then they are joined by an open path in $B_z''$ that does not contain $v$. This property depends only on the sites in $B_z''$.
+
+\begin{lemma}\label{l:good}
+There are $K$ and $c,C>0$ such that for all $v_0\ge1$, outside of an event of probability at most $Ce^{-cv_0}$, every connected set $V\subset\Z^d$ with $0\in V$ and $v_0\le\abs V<\infty$ contains at least $\frac12\abs V$ good elements.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the event that some two sites of $B_z'$ are joined in $\omega$ by open paths with sites at distance at least $K/4$, but are not joined by an open path in $B_z''$. By (F1) and (F2) $\Prob(E)\le CK^{2d}e^{-cK}$. Let $E^v$ be the event that $E$ occurs for $\omega^v$. It does not depend on whether $v$ is open, and if $v$ is closed, then $\omega^v=\omega$. So $(1-p)\Prob(E^v)\le\Prob(E)$, and the probability $\pi$ that $z$ is not good is at most $K^d\Prob(E)/(1-p)$. This tends to $0$ as $K\to\infty$.
+
+The cubes $B_z''$ and $B_{z'}''$ are disjoint if $\abs{z-z'}_\infty\ge5$. So for a given set of $v$ elements the probability that more than $\frac v2$ of them are not good is at most $2^v\pi^{cv}$ with $c=1/(2\cdot5^d)$. The number of connected sets $V$ with $v$ elements and $0\in V$ is at most $(2d\mathrm e)^v$. If $\pi$ is small, the lemma follows by summation over $v\ge v_0$.
+\end{proof}
+
+\subsection{Detours along a shortest path}
+
+\begin{proposition}\label{p:geodesic}
+There is $c>0$ such that for all large $n$ the probability that $\Delta(x)\ge n-1$ for some $x\in C(0)$ and that $\cN_n<2^{cn}$ is at most $e^{-cn}$. In particular the probability that $0$ belongs to an infinite open cluster and that $\cN_n<2^{cn}$ is at most $e^{-cn}$.
+\end{proposition}
+
+\begin{proof}
+We fix $K$ as in Lemma~\ref{l:good}, and let $b=(5K)^d$ be the number of sites of $B_z''$. Let $\Delta(x)\ge n-1$, and let $\gamma=(s_1,\dots,s_n)$ be the first $n$ sites of a shortest open path from $0$ to $x$. So $\Delta(s_i)=i-1$. Let $m=\lfloor\frac n2\rfloor$, and let $V$ be the set of all $z$ for which $B_z$ contains one of the sites $s_1,\dots,s_m$. This is a connected set that contains $0$, and $\abs V\ge m/K^d$. So outside of an event of probability at most $Ce^{-cn}$ at least half of the elements of $V$ are good.
+
+Let $z\in V$ be good and such that $0\notin B_z'$. We choose $i=i(z)\le m$ with $s_i\in B_z$. If $n$ is large, then $s_{i+1},\dots,s_n$ are more than $b$ sites. So both parts $\gamma_1=\{s_1,\dots,s_{i-1}\}$ and $\gamma_2=\{s_{i+1},\dots,s_n\}$ of $\gamma$ leave $B_z'$. Hence $s_{i-1}$ and $s_{i+1}$ are joined in $\omega^{s_i}$ by open paths with sites at distance at least $K/4$. Since $z$ is good, there is an open path in $B_z''$ from $s_{i-1}$ to $s_{i+1}$ that does not contain $s_i$. Let $s_{i_2}$ be its first site in $\gamma_2$, and let $s_{i_1}$ be its last site in $\gamma_1$ before $s_{i_2}$. We call the part of the path between $s_{i_1}$ and $s_{i_2}$ a \emph{detour}. Its interior does not meet $\gamma$. We have $i_1<i<i_2$, and since $\gamma$ is a shortest path, $i_2-i_1$ is not larger than the number of steps of the detour. So $2\le i_2-i_1\le b$, and the detour has at least one site in its interior.
+
+We say that two of these elements $z$, $z'$ are in conflict if $B_z''$ and $B_{z'}''$ intersect or if the intervals $[i_1,i_2]$ of $z$ and $z'$ intersect. In the second case $\abs{i(z)-i(z')}\le2b$, and $z'$ is determined by $i(z')$. So each $z$ is in conflict with at most $9^d+4b+1$ others. Hence there is a set $Z$ of elements without conflicts with $\abs Z\ge cn$. We may also assume that $\abs Z\le\frac n{4b}$. For $I\subset Z$ let $\gamma_I$ be the path that we obtain from $\gamma$ if we replace for all $z\in I$ the part of $\gamma$ between $s_{i_1}$ and $s_{i_2}$ by the detour. This is an open path without repetitions from $0$ to $s_n$. Since $\Delta(s_n)=n-1$, it has at least $n$ sites. Its first $n$ sites form an open path in $\SAW_n$. All changes take place among the first $m+b+b\abs Z\le n$ sites. So this path contains the interior of the detour of $z$ if and only if $z\in I$, and we get $2^{\abs Z}$ different open paths in $\SAW_n$. This proves the first statement. If $C(0)$ is infinite, then $\Delta$ is unbounded on $C(0)$.
+\end{proof}
+
+If $\cN_n\ge1$, then $\abs{C(0)}\ge n$. So Proposition~\ref{p:geodesic} and (F3) give
+\begin{equation}\label{e:openweak}
+\Prob(1\le\cN_n<2^{cn})\le\exp\bigl(-cn^{(d-1)/d}\bigr)\qquad\text{for all large }n .
+\end{equation}
+
+\subsection{From open paths to maximal paths}
+Let $\theta_1<1$ be the second largest value in $\Theta$.
+
+\begin{lemma}\label{l:low}
+There are $c,C>0$ with $\Prob(M_n\le n-m)\le Ce^{-cm^2}$ for $1\le m\le n$.
+\end{lemma}
+
+\begin{proof}
+Let $T(x)$ be the smallest number of closed sites on a path from $0$ to $x$, including its ends. Suppose that $M_n\le n-m$. Then every path in $\SAW_n$ has at least $m$ closed sites. So $T(x)\ge m$ if $\abs x_1\ge n-1$. For $1\le j\le m-1$ let $A_j=\{x:T(x)\le j\}$. This set does not meet $\{\abs x_1\ge n-1\}$, and it contains $\{\abs x_1\le j-1\}$, because $T(x)\le\abs x_1+1$. The sites outside of $A_j$ with a neighbour in $A_j$ are closed and satisfy $T=j+1$. So we have $m-1$ disjoint sets of closed sites, and the $j$-th one meets every path from $\{\abs x_1\le j-1\}$ to $\{\abs x_1=n-1\}$. By the inequality of van den Berg and Kesten \cite{BK85} $\Prob(M_n\le n-m)$ is at most the product of the numbers $q_j$, $1\le j\le m-1$, where $q_j$ is the probability that no site of $\{\abs x_1\le j-1\}$ belongs to an infinite open cluster. Let $k$ be as in (F4). The sites $ike_3$, $0\le i\le(j-1)/k$, belong to $\{\abs x_1\le j-1\}$, and they lie in disjoint translates of the slab in (F4). In each of these slabs the site $ike_3$ belongs to an infinite open cluster of the slab with a probability of at least $c>0$, after a suitable choice of the translates. These events are independent. So $q_j\le Ce^{-cj}$, and the lemma follows.
+\end{proof}
+
+\begin{lemma}\label{l:raise}
+Let $t>0$, $k=t/(1-\theta_1)\le n$ and $u>1$. Then
 \[
-\lambda(g+z)\le3d\eta K^d+1\le\tfrac12\lambda\gamma_dK^d+1<\lambda(R-1),
+\Prob\bigl(M_n>n-t,\ \abs{\Pi_n}<u\bigr)\le(n+1)^kp^{-k}\,\Prob(1\le\cN_n<u).
 \]
-if $K$ is large. So there is $j$ such that $s\cap N_j=\cZ\cap N_j$ and such that the last site of $s$ does not lie in $N_j$, and $s$ can be changed in $Q$.
+\end{lemma}
 
-\emph{Lemma~{\rm\ref{l:insert}}.} The condition \eqref{e:light} is replaced by $W_Q(s)-\mu\abs{s\cap Q}\le\beta K^d$. Then
+\begin{proof}
+We fix an order of the set $\SAW_n$. For $\omega$ in the event on the left side let $\sigma$ be the first maximal path, and let $S$ be the set of the closed sites of $\sigma$. Then $(1-\theta_1)\abs S\le n-M_n<t$, so $\abs S<k$. Let $\omega'$ be the configuration in which the weights on $S$ are raised to $1$. For $\omega'$ a path $s\in\SAW_n$ has the weight $W_s+\sum_{x\in S\cap s}(1-\omega_x)\le M_n+\sum_{x\in S}(1-\omega_x)=n$, with equality if and only if $s$ is maximal for $\omega$ and contains $S$. So the open paths in $\SAW_n$ for $\omega'$ are the maximal paths for $\omega$ that contain $S$. Therefore $1\le\cN_n<u$ for $\omega'$, and $\sigma$ is the first open path for $\omega'$. So $\sigma$ is determined by $\omega'$, and $S$ is a set of less than $k$ sites of $\sigma$. There are at most $(n+1)^k$ such sets. If $S$ and $\omega'$ are given, then the configurations $\omega$ agree with $\omega'$ outside of $S$, and their probability is at most $p^{-\abs S}$ times the probability of $\omega'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:high}}]
+Let $t=An^{(d-1)/(2d)}$, where $A$ is so large that $\Prob(M_n\le n-t)\le\exp(-n^{(d-1)/d})$ for large $n$; see Lemma~\ref{l:low}. The factor $(n+1)^kp^{-k}$ in Lemma~\ref{l:raise} is at most $\exp(Cn^{(d-1)/(2d)}\ln n)$. So with $u=2^{cn}$ and \eqref{e:openweak} we get
 \[
-\Phi'(s')-\Phi(s)\ge(1-\mu)\abs\cZ-\beta K^d-3d\eta K^d-\eps K^d-1\ge\bigl(1-\tfrac12-\tfrac18\bigr)(1-\mu)\gamma K^d-1>2,
+\Prob\bigl(\abs{\Pi_n}<2^{cn}\bigr)\le\exp\bigl(Cn^{(d-1)/(2d)}\ln n-cn^{(d-1)/d}\bigr)+\exp\bigl(-n^{(d-1)/d}\bigr),
 \]
-because $\abs\cZ\ge\gamma K^d$ and $\beta,\eps\le\frac14(1-\mu)\gamma$. A path that does not visit $D$ gains at most $(2K)^dh<1$, as before.
-
-\emph{Lemma~{\rm\ref{l:many}}.} Let $\cV$ be the set of all $K$-cubes $Q$ for which $s$ visits $D_Q$. We have $\abs\cV\ge\abs s$, because every site belongs to $\abs D$ of the sets $D_Q$. The sum of the terms with $Q\notin\cV$ is at least $-\abs{Q\setminus D}\abs s\ge-2d\eta K^d\abs s$. So the number $80/K$ in the proof is replaced by $2d\eta\le\frac14\beta$, and the lemma holds with cubes.
-
-\emph{Lemma~{\rm\ref{l:typical}} and the conclusion.} In the proof of Lemma~\ref{l:typical} we have $hK^dn\le\frac1{100}\eps n$. At the end $p_*^{K^2}$ is replaced by $p_*^{K^d}$. This completes the proof of Theorem~\ref{t:higher}.\qed
+and the theorem follows.
+\end{proof}
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -764,6 +1024,9 @@ O.~Garet, J.-B.~Gou\'er\'e, and R.~Marchand, \emph{The number of open paths in o
 \bibitem[GK]{GK}
 A.~Gandolfi and H.~Kesten, \emph{Greedy lattice animals II: linear growth}, Ann.\ Appl.\ Probab.\ \textbf{4} (1994), no.~1, 76--107.
 
+\bibitem[GM]{GM}
+G.~R.~Grimmett and J.~M.~Marstrand, \emph{The supercritical phase of percolation is well behaved}, Proc.\ Roy.\ Soc.\ London Ser.~A \textbf{430} (1990), 439--457.
+
 \bibitem[I]{I}
 Curated by Paata Ivanisvili, \emph{Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count}, version 1.1, companion paper, December 2026.
 
@@ -773,11 +1036,20 @@ A.~Jacquet, \emph{Geodesics in first-passage percolation cross any pattern}, Ele
 \bibitem[Jac2]{Jac2}
 A.~Jacquet, \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}, Stochastic Process.\ Appl.\ \textbf{179} (2025), 104496; arXiv:2310.04091.
 
-\bibitem[Ke1]{Ke}
+\bibitem[Ke1]{Ke0}
+H.~Kesten, \emph{On the number of self-avoiding walks}, J.\ Math.\ Phys.\ \textbf{4} (1963), no.~7, 960--969.
+
+\bibitem[Ke2]{Ke}
 H.~Kesten, \emph{Percolation theory for mathematicians}, Progress in Probability and Statistics, vol.~2, Birkh\"auser, Boston, 1982.
 
-\bibitem[Ke2]{Ke2}
+\bibitem[Ke3]{Ke2}
 H.~Kesten, \emph{Aspects of first passage percolation}, \'Ecole d'\'et\'e de probabilit\'es de Saint-Flour XIV---1984, Lecture Notes in Math., vol.~1180, Springer, Berlin, 1986, pp.~125--264.
+
+\bibitem[Ke4]{Ke3}
+H.~Kesten, \emph{Scaling relations for $2$D-percolation}, Comm.\ Math.\ Phys.\ \textbf{109} (1987), no.~1, 109--156.
+
+\bibitem[KZ]{KZ}
+H.~Kesten and Y.~Zhang, \emph{The probability of a large finite cluster in supercritical Bernoulli percolation}, Ann.\ Probab.\ \textbf{18} (1990), no.~2, 537--555.
 
 \bibitem[Lac]{Lac}
 H.~Lacoin, \emph{Non-coincidence of quenched and annealed connective constants on the supercritical planar percolation cluster}, Probab.\ Theory Related Fields \textbf{159} (2014), no.~3--4, 777--808.
@@ -793,6 +1065,9 @@ L.~Russo, \emph{On the critical percolation probabilities}, Z.\ Wahrsch.\ Verw.\
 
 \bibitem[Ta]{Ta}
 M.~Talagrand, \emph{Concentration of measure and isoperimetric inequalities in product spaces}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{81} (1995), 73--205.
+
+\bibitem[Ti]{Ti}
+\'A.~Tim\'ar, \emph{Boundary-connectivity via graph theory}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), no.~2, 475--480; arXiv:0711.1713.
 
 \bibitem[Zh]{Zh}
 Y.~Zhang, \emph{A phase transformation for the number of optimal paths in first passage percolation}, preprint, arXiv:1905.12819 (2019).

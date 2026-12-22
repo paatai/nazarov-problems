@@ -1,0 +1,11 @@
+d=2, p=0.72: n=189, blocks in the first half 10, ears 10 (none: 0), disjoint 7, all 2^7 choices give different open paths
+d=2, p=0.72: n=194, blocks in the first half 9, ears 8 (none: 1), disjoint 6, all 2^6 choices give different open paths
+d=2, p=0.72: n=189, blocks in the first half 9, ears 9 (none: 0), disjoint 8, all 2^8 choices give different open paths
+d=2, p=0.72: n=190, blocks in the first half 11, ears 10 (none: 1), disjoint 7, all 2^7 choices give different open paths
+d=3, p=0.55: n=99, blocks in the first half 7, ears 7 (none: 0), disjoint 4, all 2^4 choices give different open paths
+d=3, p=0.55: n=98, blocks in the first half 5, ears 5 (none: 0), disjoint 4, all 2^4 choices give different open paths
+d=3, p=0.55: n=99, blocks in the first half 7, ears 7 (none: 0), disjoint 5, all 2^5 choices give different open paths
+d=3, p=0.40: n=136, blocks in the first half 7, ears 7 (none: 0), disjoint 4, all 2^4 choices give different open paths
+d=3, p=0.40: n=138, blocks in the first half 8, ears 8 (none: 0), disjoint 4, all 2^4 choices give different open paths
+d=3, p=0.4: small cluster
+ALL CHECKS PASSED

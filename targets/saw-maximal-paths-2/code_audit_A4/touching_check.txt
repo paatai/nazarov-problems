@@ -1,2 +1,0 @@
-100 <= rho < 160: 6173 positions of xi with a >= b >= 0 (a-b = 0: 43, 1: 42, >= 2: 6088), all correct; 77 of them have rho < 101
-rho < 100: the argument fails only for (a,b) in [(1, 0), (1, 1), (2, 1), (2, 2), (3, 2), (4, 3)]

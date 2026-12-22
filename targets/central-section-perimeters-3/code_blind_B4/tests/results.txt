@@ -1,0 +1,46 @@
+E2: finite differences 3.6357031892494027  formula 3.63570319210969
+Phi identity -3.225285460928262e-08  size 16.848661762176878
+Theta identity 7.939190583949873e-06  size 63.1059471983025
+pairing (P) (np.float64(-0.18345741539820823), np.float64(-0.18345741539820792))
+I6 integrand: fd 11.694716287693666  formula 11.694716290101889
+I6 total: lhs -0.9349524430926655  rhs -0.9349524431409841
+9.638619878543071 9.638619878543079
+--- check_total.py
+12 lhs, int|L| (np.float64(0.6741239048575032), np.float64(1.494713802782335))  rhs 0.6743538860888418
+16 lhs, int|L| (np.float64(0.6743780875680634), np.float64(1.486636785914434))  rhs 0.6743539388005005
+20 lhs, int|L| (np.float64(0.6743536095020867), np.float64(1.500481924661473))  rhs 0.6743539388173824
+--- check_direct.py
+direct minimum minus certified lower bound (L0, L1, L2, divided by X): smallest [4.37098146e-05 2.58277323e-04 1.45939253e-04]  largest [0.00129108 0.0040099  0.00083764]  violations with random A: 0
+--- check_planar.py 5 70
+polygons 802
+lower gap rho0=0.790 gap=0.5834 A=0.3326 (0.06,-0.79) (1.07,-0.39) (0.98,0.61)
+lower gap rho0=0.868 gap=0.4607 A=-0.0735 (-1.14,0.08) (-0.35,-0.80) (0.95,-0.71)
+lower gap rho0=0.879 gap=0.4944 A=-0.0816 (0.35,-0.80) (1.14,-0.11) (0.93,0.66)
+lower gap rho0=0.935 gap=0.3316 A=-0.4811 (0.53,-1.04) (0.82,-0.87) (0.76,0.55)
+lower gap rho0=1.016 gap=0.1175 A=-1.0847 (-1.18,-0.24) (0.34,-0.96)
+lower gap rho0=1.057 gap=0.1074 A=-1.3144 (-0.99,0.36) (-0.07,-1.18)
+lower gap rho0=1.112 gap=0.0917 A=-1.6515 (-1.11,-0.01) (-0.46,-1.06)
+lower gap rho0=1.150 gap=0.0646 A=-1.8809 (-1.11,0.30) (-0.75,-0.85)
+lower gap rho0=1.210 gap=0.0405 A=-2.1324 (-1.12,-0.45) (0.41,-0.92)
+upper gap rho0=0.623 gap=0.0698 A=0.9900 (-0.20,-1.11) (1.06,0.21) (0.82,0.76)
+upper gap rho0=0.667 gap=0.0353 A=0.9606 (-1.14,-0.15) (-0.89,-0.55) (0.65,-0.76) (1.05,-0.46)
+upper gap rho0=0.676 gap=0.0363 A=0.9461 (-1.13,0.16) (-1.06,-0.42) (-0.68,-0.78) (0.83,-0.56)
+upper gap rho0=0.728 gap=0.0419 A=0.8027 (-1.12,-0.12) (-0.72,-0.62) (0.77,-0.77) (1.04,-0.49)
+upper gap rho0=0.782 gap=0.0523 A=0.7167 (-1.05,-0.27) (-0.61,-0.91) (-0.03,-1.00) (0.96,-0.25)
+upper gap rho0=0.843 gap=0.0532 A=0.4386 (-0.89,0.03) (-0.18,-1.09) (0.25,-1.15) (0.80,-0.71)
+--- test_iv
+interval operations: 2000000 trials, 0 violations
+jets against finite differences: largest relative deviation 3.09e-07
+--- test_lower
+G: 791564 comparisons, 0 violations, largest gap 1.573
+m, D, M(h): 0 violations, largest gaps 2.1e-12 2.4e-11
+--- check_total.py with the final multipliers
+12 lhs, int|L| (np.float64(0.9534322855172941), np.float64(0.9534322855172941))  rhs 0.9534347536138519
+16 lhs, int|L| (np.float64(0.9534363938921497), np.float64(0.9534363938921497))  rhs 0.9534348065967823
+20 lhs, int|L| (np.float64(0.953434767894552), np.float64(0.953434767894552))  rhs 0.9534348066137123
+--- room.py: minima of L0/X, L1/X, L2/X on a grid (floating point)
+9525
+L0/X min 0.0098 at rho 1.1370 x 1.708
+L1/X min 0.0190 at rho 0.6220 x 0.425
+L2/X min 0.0154 at rho 1.1870 x 1.392
+shift .02: 0.008183560645187715 0.016350141360589876 0.01160916737370471

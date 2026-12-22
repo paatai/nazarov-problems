@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1) of `blind_statements_A.md` — problem N138, `mps-alternating-cosets`
 
-Tuesday 22 December 2026, times in Pacific time. Start 11:58; complete proof found 12:09; first version of this file 12:25. Statements: `blind_statements_A.md`, md5 96c1f1f88c7281dbef6b6f6762251876.
+Tuesday 22 December 2026, times in Pacific time. Start 11:58; complete proof found 12:09; first version of this file 12:14; after an interruption by other tasks read again line by line and completed 12:45–12:54. The statements and the proofs in Sections 1–5 did not change after 12:14, except for one corrected section number in a reference. Statements: `blind_statements_A.md`, md5 96c1f1f88c7281dbef6b6f6762251876.
 
-**What I read.** The statement file, the common rules, and `paper/mps-inequality/main.tex` (md5 619ac8a62f85a515aa32962bdaf48f16), called [P] below. The hints were **not** opened: everything here is level 1. No other file of the target folder and nothing in `targets/mps-critical-length` was opened, and I did not open the companion paper that [P] cites as [Iv2].
+**What I read.** The statement file, the common rules, and `paper/mps-inequality/main.tex` (md5 619ac8a62f85a515aa32962bdaf48f16), called [P] below. The hints were **not** opened: everything here is level 1. No other file of the target folder and nothing in `targets/mps-critical-length` was opened, and I did not open the companion paper that [P] cites as [Iv2]. *Disclosure:* between the first and the final version, at 12:34, I was given the statement file of the second result (`blind_statements_A2.md`); it had no influence on this report.
 
 ## Verdict
 
@@ -50,7 +50,7 @@ Let Λ_j = Λ̃∩[2^j,2^{j+1}).
 
 **Proof of Theorem 1′.** Let f = Σa_λe_λ, u_λ = ā_λ/|a_λ| (u_λ = 1 if a_λ = 0). For j ≥ j₀ with Λ_j ≠ ∅ let F_j, E_j be as in Lemma 1; for the other j let F_j = 0. All sums over j are finite. We regard functions on I as 1-periodic functions.
 
-*Outer functions.* For a bounded real ψ ≥ 0 on 𝕋 let ψ^♮ = ψ̂(0)+2Σ_{k≥1}ψ̂(k)e_k. Then Re ψ^♮ = ψ and ‖ψ^♮‖₂ ≤ √2‖ψ‖₂, and exp(−ψ^♮) ∈ H^∞(𝕋) (only frequencies k ≥ 0) with modulus e^{−ψ} (see [P], Section 5). As |1−e^{−w}| ≤ |w| for Re w ≥ 0, ‖exp(−ψ^♮)−1‖₂ ≤ √2‖ψ‖₂. Let 0 < η ≤ 1/C₁ and
+*Outer functions.* For a bounded real ψ ≥ 0 on 𝕋 let ψ^♮ = ψ̂(0)+2Σ_{k≥1}ψ̂(k)e_k. Then Re ψ^♮ = ψ and ‖ψ^♮‖₂ ≤ √2‖ψ‖₂, and exp(−ψ^♮) ∈ H^∞(𝕋) (only frequencies k ≥ 0) with modulus e^{−ψ} (see [P], Section 6.1). As |1−e^{−w}| ≤ |w| for Re w ≥ 0, ‖exp(−ψ^♮)−1‖₂ ≤ √2‖ψ‖₂. Let 0 < η ≤ 1/C₁ and
 
  G_j = exp(−η(Σ_{l>j}|F_l|)^♮), T = Σ_jF_jG_j on I.
 
@@ -188,4 +188,30 @@ This proves Lemma 1, Theorem 1′ and Theorem 1.
 
 Let Γ_i = θ_i+{2^i,…,2^{i+1}−2}, 1 ≤ i ≤ m. The gap between Γ_i and Γ_{i+1} is 2+θ_{i+1}−θ_i > 1. The set Γ_i has 2^i−1 elements, so r_i = 1+Σ_{l<i}(2^l−1) = 2^i−i, and r_{i+1} = 2^{i+1}−i−1 = 2r_i+i−1 ≥ 2r_i. If λ_j ∈ Γ_i, then j ≥ r_i and λ_j−λ_1 = θ_i−θ_1+2^i+(j−r_i)−2 < 2^i+j−r_i−1 = j+i−1 ≤ 2j, because i−1 ≤ 2^i−i ≤ j. So Theorem 1 applies with Q = 2 and κ = 1. ∎
 
-(To be completed: special cases, numerical tests, literature.)
+## 6. Special cases, sharpness, remarks
+
+1. *Not trivial.* Ingham's inequality gives only the factor 1/log N. The number of runs may be of the order log N, so the bound 1/(260.1k) for k runs in [P], Corollary E, is not better.
+2. *One or two runs.* For s ≤ 2 the lacunarity condition is empty, and the position of the single junction is arbitrary. This is in agreement with Theorem A of [P].
+3. *The gap 3/2.* For β = ½ the lower L² bound fails: near a junction α the inverse weight is |μ−α|^{−1/2}, and Σ|μ−α|^{−1} over a block diverges like log N. For bounded data only the ℓ¹ norm of the inverse weight near α and the L² norm of the weight matter, and both are harmless. So there is no contradiction with the remark at the end of the statement file.
+4. *Dependence on κ.* The constant of the proof tends to 0 for κ → 0. This cannot be avoided by this method, and I do not claim more: a bound that is uniform in κ would answer the question of Nazarov for all 1-separated sets of positive density, because the runs may be single points.
+5. *Slightly more than stated* (contained in the proof). (a) Theorem 1′: without the density condition the inequality holds with the weights 1/(λ_j−λ_1+1), if the first elements α_i of the runs satisfy α_{i+1}−λ_1+1 ≥ (1+κ)(α_i−λ_1+1) for i ≥ 2. (b) In (c) of Lemma 1 the factor ⅛ can be replaced by any ε > 0.
+6. *Relation to [P].* Corollary 2 answers Question 9.2 of [P] (dyadic twists) positively. The dual function has the form asked for in Question 9.3 there, except that its pieces F_j are not the pieces f_j of McGehee, Pigno and Smith.
+
+## 7. Numerical tests (evidence only; no proof uses them)
+
+`code_blind_A/`, one process. The parameters are much smaller than in the proof.
+1. `one_scale.py`: Lemma 1 for one block and one junction at 1.4N, β ∈ {0.05, 0.25, 0.26, 0.5, 0.75, 0.95}, N = 64, 256, 1024, 4096, four phase patterns. The interpolation is exact up to the quadrature error (≤ 10⁻⁴). The numbers N^{1/2}‖F‖₂ and ‖F‖_∞ do not grow with N; for β = ½ and the worst phases they are 11.4, 11.9, 12.2, 12.4 and 10.6, 11.0, 11.2, 11.3. With two near and four far junctions they are of the order 6·10³, again independent of N.
+2. `window_dual.py`: the whole function T for the sets of Corollary 2 with 6 to 12 blocks, F_j from the junctions in [2^{j−3},2^{j+3}) only.
+   For θ_i alternating between 0 and ½ and the worst of four phase patterns, C₁ = max_j‖F_j‖_∞ is 137, 141, 145 for 8, 10, 12 blocks, the linear leakage λ|Σ_jE_j(λ)−u_λ/λ| is at most 0.22, and for small η the total relative error of T is at most 0.21. So the errors do not grow with the number of blocks. For random θ_i the leakage is at most 0.35. There C₁ depends strongly on the shifts (up to 1.4·10⁴), but only on the window: for periodic sequences of shifts the norms ‖F_j‖_∞ repeat with the period (`local_window.py`; for the shifts 0, 0.37, 0, 0.37, … they are 7192, 7073, 7438 for j = 4, 6, 8).
+3. `all_junctions.py`: as 2, but with all junctions in every F_j; there is no linear leakage, and the error of T is proportional to η (for 9 blocks and θ_i alternating 0, ½: 0.430, 0.100, 0.026 for ηC₁ = 0.5, 0.1, 0.02).
+4. *Control.* If the outer functions G_j are built with the frequencies −k in place of k, the error grows with the number of blocks. (A first version of my test had this error; the comparison with the bound in Section 2 showed it. The proof has the right sign.)
+
+## 8. Literature (searched after the proofs were written down, 12:44–12:46)
+
+arXiv (14 queries: Littlewood problem and McGehee–Pigno–Smith inequality for real frequencies, non-harmonic series and L¹ norms, Ingham's inequality, Hardy's inequality for exponential sums, Kadec's theorem with L¹, interpolation in Paley–Wiener spaces) and one web search. No text from an older copy of this repository appeared.
+- I found no statement like Theorem 1 or Corollary 2. Jaming and Saba (arXiv:2311.17714) and Jaming, Kellay, Saba and Wang (arXiv:2409.07093) state that the case of the length 1 is open.
+- Known tools: the construction of McGehee, Pigno and Smith (1981), Ingham's inequality (1950), Lagrange interpolation with power weights in Paley–Wiener spaces. That bounded data can be interpolated across a gap 3/2 by functions with good L² and L^∞ bounds, and the combination with outer functions, I have not found; *new as far as I can tell*.
+
+## 9. Summary
+
+**Theorem 1: VALID. Corollary 2: VALID.** No correction. **Route:** (1) by density the weights are 1/λ and the junctions are lacunary; (2) for each dyadic block an explicit entire function of type π (polynomial over two Gamma functions, one additional zero in a gap 1+β with β > ¼, auxiliary zeros on the negative half-line for the decay) solves the interpolation problem for bounded data exactly on 32 neighbouring dyadic blocks, with ‖F_j‖_∞ ≤ C and ‖F_j‖₂ ≤ C2^{−j/2} and with small leakage elsewhere; (3) T = ΣF_jG_j with the outer functions of McGehee, Pigno and Smith is bounded, and its errors are at most 1/(2λ); (4) Ingham's inequality for the boundedly many small frequencies.

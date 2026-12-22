@@ -24,7 +24,7 @@ e(x) = e^{2πix}, I = [−½,½]. A *lattice run* of a finite set Λ is a non-em
 | `blind_statements_A.md` | 96c1f1f88c7281dbef6b6f6762251876 | statements for the blind reader |
 | `blind_hints_A.md` | 030a35c4346d17f968023e5ee9483f49 | hints; not opened by the blind reader |
 | `audit_hostile_A.md` | 7380ff3886089f6ab0b9d6a423d4608a (final 12:11 PT) | hostile audit |
-| `blind_reconstruction_A.md` | 5e423a3cedbed68e31b8d7ba9e8c6561 (version of 12:14 PT, read by the recorder; its proofs, Sections 0–5: md5 697b9a47ca9b0e52048d048f262fe698) | blind reconstruction, level 1; sections on tests and literature are still to come |
+| `blind_reconstruction_A.md` | cb28ff64d8485578fb874b97ac68cba1 (state of 12:54 PT, with tests and literature; its proofs, Sections 0–5: md5 bf8774e97a11e701d55b8bb751c9f52f) | blind reconstruction, level 1. The recorder read the version of 12:14 PT (md5 5e423a3cedbed68e31b8d7ba9e8c6561); in the present version the proofs are the same except for one corrected section number |
 
 `code_A/`, `code_audit_A/`, `code_blind_A/`: numerical evidence only.
 

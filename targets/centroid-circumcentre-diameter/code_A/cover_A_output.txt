@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Lemma A (0.01<=b<=0.15): boxes 19152, unsettled 0, no window 6506, criterion 4432, largest quotient P/N 1.000, time 3 s
+LEMMA A VERIFIED

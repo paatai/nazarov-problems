@@ -87,7 +87,7 @@ pk = np.array([per(u) for u in S])
 import os
 cert = certificate(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../code_A4/certificate.txt'))
 cq = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../code_A4/certificate_Q.txt')
-for nm, M in [('certificate', cert), ('random 1', randmult(rng)), ('random 2', randmult(rng))] + ([('certificate_Q', certificate_w(cq))] if os.path.exists(cq) else []):
+for nm, M in [('certificate', cert), ('random 1', randmult(rng)), ('random 2', randmult(rng))] + ([('certificate_Q', certificate_w(cq))] if os.path.exists(cq) else []) + [('certificate_56c', certificate_y(os.path.join(os.path.dirname(cq), '../code_Q2/certificate_56c.txt')))]:
     lhs = 0
     for t in range(len(S)):
         zz, ll = zl(M, y[t], X[t], ps); E = (A[t] * H(zz)).sum(1) / N

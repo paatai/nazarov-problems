@@ -37,8 +37,6 @@ static void prep(Box &q) { D r0 = q.r[0], r1 = q.r[1], R1 = q.R[1], tm = sqrt(ma
     q.toA[c].assign(n * NL, -(D)1e30L); q.fr[c] = q.toA[c]; for (int i = 0; i < n; i++) { D *o = &q.toA[c][i * NL]; for (int k = 0; k <= i; k++) { const D *b = BT(k, i), *g = &G[k * NL]; for (int l = 0; l < NL; l++) o[l] = max(o[l], g[l] + R * b[l]); } o = &q.fr[c][i * NL]; for (int k = i; k < n; k++) { const D *b = BT(i, k), *g = &H[k * NL]; for (int l = 0; l < NL; l++) o[l] = max(o[l], g[l] + R * b[l]); } } } }
 static long evals = 0; extern int ONE;                 // ONE >= 0: only this lambda (for dirmax.cpp)
 // X = radius at the angle wc of a chord between points at the angles rU <= wc <= rV
-static inline D q1(D ru, D rv, D wc) { D t = sin(rv - ru); return t > (D)1e-15L ? sin(rv - wc) / t : (D)(rv > wc ? (D)1e18L : (D)1); }
-static inline D q2(D ru, D rv, D wc) { D t = sin(rv - ru); return t > (D)1e-15L ? sin(wc - ru) / t : (D)(ru < wc ? (D)1e18L : (D)1); }
 static vector<vector<float>> TI, TS;                       // [k+1][i*(n-kw-1)+j-kw-1]: lower and upper bound (rounded outwards)
 static void crossings() { TI.resize(m); TS.resize(m); for (int k = -1; k < m - 1; k++) { int kw = k < 0 ? m : m + 1 + k, w = n - kw - 1; D wc = ph[kw]; auto &I = TI[k + 1]; auto &Q = TS[k + 1]; I.assign((size_t)kw * max(w, 0), 0); Q = I;
   for (int i = max(0, k - 1); i < kw; i++) { D a = i ? ph[i - 1] : ph[0], b = ph[i + 1]; for (int j = kw + 1; j < n; j++) { D c = ph[j - 1], d = j + 1 < n ? ph[j + 1] : ph[n - 1]; D qa = (a + c) / 2 - wc, qb = (b + d) / 2 - wc, tM = max(fabs(qa), fabs(qb)), tm = qa <= 0 && qb >= 0 ? (D)0 : min(fabs(qa), fabs(qb)), cM = cos((d - a) / 2), lo = cos(tM) / cos((c - b) / 2), hi = cM > (D)1e-12L ? cos(tm) / cM : (D)1e30L;      // R/X = cos(wc-(rU+rV)/2)/cos((rV-rU)/2)
@@ -60,8 +58,9 @@ static D cell(const Box &q, int k, const D L[2], int *bl) { evals++; D r0 = q.r[
       int w = n - kw - 1; const float *I_ = i < 0 ? 0 : &TI[k + 1][(size_t)i * w], *Q_ = i < 0 ? 0 : &TS[k + 1][(size_t)i * w]; int jmax = kw, jmin = n;
       for (int j = kw + 1; j <= n; j++) { D inf, sup; if (i >= 0 && j < n) { inf = I_[j - kw - 1] / R1; sup = Q_[j - kw - 1] / R0; }
         else { D c = j == n ? PI - b1 : ph[j - 1], d = j == n ? PI : j + 1 < n ? ph[j + 1] : ph[n - 1], Va = j == n ? r0 : R0, Vb = j == n ? r1 + (D)2.5L * b1 : R1;       // -A_0 / pole zone, or U = A_0 / pole zone
-          // 1/X = sin(rV-wc)/(|U| sin(rV-rU)) + sin(wc-rU)/(|V| sin(rV-rU)); the first term increases in rU and in rV, the second one decreases in both
-          inf = max((D)0, q1(a, c, wc)) / Ub + max((D)0, q2(b, d, wc)) / Vb; sup = q1(b, d, wc) / Ua + q2(a, c, wc) / Va; }
+          // 1/X = [ sin(rV-wc)/|U| + sin(wc-rU)/|V| ] / sin(rV-rU): numerators and denominator are bounded separately on 12 parts of the interval of rU (concavity of sin on [0,pi])
+          inf = (D)1e30L; sup = 0; for (int t = 0; t < 12; t++) { D a1 = a + (b - a) * t / 12, a2 = a + (b - a) * (t + 1) / 12, n1 = sin(c - wc), n2 = sin(d - wc), w1 = max((D)0, wc - a2), w2 = max((D)0, wc - a1), m1 = min(sin(w1), sin(w2)), m2 = w1 <= PI / 2 && w2 >= PI / 2 ? (D)1 : max(sin(w1), sin(w2)), g1 = c - a2, g2 = d - a1, sM = g1 <= PI / 2 && g2 >= PI / 2 ? (D)1 : max(sin(g1), sin(g2)), sm = min(sin(g1), sin(min(g2, PI)));
+            inf = min(inf, (max((D)0, n1) / Ub + m1 / Vb) / sM); sup = max(sup, sm > (D)1e-14L ? (n2 / Ua + m2 / Va) / sm : (D)1e30L); } }
         bool A = 1 / b0 >= inf * (1 - (D)1e-12L) - (D)1e-12L, Bq = 1 / b0 <= sup * (1 + (D)1e-12L) + (D)1e-12L;
         if (j < n) { if (A) jmax = j; if (Bq && j < jmin) jmin = j; } else { aE[id] = A; bE[id] = Bq; } } jA[id] = jmax; jB[id] = jmin;
       // line from U through P0 meets s = -rho0 - z at zeta = pz - tau (zU - pz), tau = (rho0+pz+ps)/((sU+zU)-(ps+pz)): upper bound over the box

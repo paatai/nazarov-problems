@@ -261,7 +261,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/saw-maximal-paths-3/`
 - `targets/saw-maximal-paths-4/`
 - `targets/scalar-to-convex-body/`
-- `targets/semi-one-sided-maximizers/`
 - `targets/separated-bumps/`
 - `targets/sqg-gradient-growth-3/`
 - `targets/sqg-gradient-growth-4/`
@@ -317,12 +316,14 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids](paper/busemann-k-intersection-local/main.pdf) | N118 | 12 | final |
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |
 | [The eighth Busemann–Petty problem in dimension three](paper/busemann-petty-8/main.pdf) | — | 16 | in preparation |
+| [The fifth and eighth Busemann–Petty problems in high dimensions](paper/busemann-petty-high-dimensions/main.pdf) | — | 16 | in preparation |
 | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) | N108, N112, N113 | 14 | final |
 | [Sums and convolutions of two central Cantor sets](paper/cantor-sums/main.pdf) | N189, N190 | 16 | final |
 | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) | N054 | 20 | final |
 | [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) | N023 | 13 | final |
 | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) | N121 | 19 | final |
 | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) | N114, N115 | 24 | final |
+| [Sharp bounds for the distances between five centres of a convex body](paper/centres-of-convex-bodies/main.pdf) | — | 25 | in preparation |
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
 | [The coefficient problem in general Banach spaces](paper/coefficient-problem-banach/main.pdf) | N141, N142 | 17 | final |
 | [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) | N139, N141, N142 | 17 | final |
@@ -377,6 +378,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) | N223 | 15 | final |
 | [Lower bounds for Lebesgue constants of planar sets with irregular boundary](paper/lattice-lebesgue-general/main.pdf) | N223 | 22 | final |
 | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) | N162 | 21 | final |
+| [Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure](paper/leja-doubling/main.pdf) | — | 11 | in preparation |
 | [Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets](paper/leja-plane/main.pdf) | N162 | 15 | final |
 | [The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces](paper/local-asymmetry-sharp/main.pdf) | N081, N083 | 21 | final |
 | [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) | N049 | 27 | final |
@@ -435,10 +437,11 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
-| [Exponentially many maximal self-avoiding paths in the plane](paper/saw-maximal-paths-plane/main.pdf) | — | 19 | in preparation |
+| [On the number of maximal self-avoiding paths](paper/saw-maximal-paths-plane/main.pdf) | — | 26 | in preparation |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [Origin-symmetric convex bodies are not determined by the perimeters of their central sections](paper/section-perimeters-nonuniqueness/main.pdf) | N115 | 22 | final |
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 32 | final |
+| [An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided-extremal/main.pdf) | — | 14 | in preparation |
 | [The separated bump theorem: a short proof and extensions](paper/separated-bumps/main.pdf) | N020, N021 | 15 | final |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 45 | final |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |

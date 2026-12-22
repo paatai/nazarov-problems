@@ -1,6 +1,6 @@
 """Curated by Paata Ivanisvili
 Blind reconstruction A2 (second result), Lemma 2 and the dual function T: frequencies mu_n = n + delta_n, |delta_n| <= ell < 1/4 (evidence only).
-E = (D/D_*) E0[w] at x in 1/2+Z, S_0 = sin(pi x) prod (x-mu_n)/(x-n), D from 8 auxiliary points -(1+a)N/2 on the negative axis (in the proof: points in [-4N,-2N]).
+E = (D/D_*) E0[w] at x in 1/2+Z, S_0 = sin(pi x) prod (x-mu_n)/(x-n), D (evaluated at x+1e-7, to avoid the poles of single Gamma factors) from 8 auxiliary points -(1+a)N/2 on the negative axis (in the proof: points in [-4N,-2N]).
 Part 1: one block, delta = random / step at 1.4N (both signs) / two residues with random runs.   Part 2: all blocks together, T = sum F_j G_j."""
 import numpy as np
 from lib import *
@@ -17,7 +17,7 @@ class K:
 
     def F(s, N, val, G):                                                    # val on R = {N <= mu_n < 2N}
         R = np.flatnonzero((s.mu >= N) & (s.mu < 2 * N)); nus = [-(a - 1) / 4 + np.round(-N * (1 + a) / 2) for a in range(8, 0, -1)]; f = S(nus, [.25] * 8, [])
-        lb, sb = f.logB(s.x); D = sb * np.exp(lb) * f.sine(s.x) / np.sin(np.pi * s.x); l2, s2 = f.logB(np.array([2. * N])); D *= s2[0] / np.exp(l2[0]) * np.sign(np.sin(np.pi * (2 * N - nus[-1] + .5)))
+        xe = s.x + 1e-7; lb, sb = f.logB(xe); D = sb * np.exp(lb) * f.sine(xe) / np.sin(np.pi * s.x); l2, s2 = f.logB(np.array([2. * N])); D *= s2[0] / np.exp(l2[0]) * np.sign(np.sin(np.pi * (2 * N - nus[-1] + .5)))
         lm, sm = f.logB(s.mu[R]); w = val * np.exp(l2[0] - lm); m0 = s.lSp[R].min(); c = w * (-1.) ** s.n[R] * np.exp(m0 - s.lSp[R]); tot = np.zeros(len(s.x), complex)
         for q in np.array_split(np.arange(len(s.x)), max(1, len(s.x) * len(R) // 2 ** 24)): tot[q] = (c / (s.x[q, None] - s.mu[R])).sum(1)
         E0 = tot * np.exp(s.lS - m0) * np.sin(np.pi * s.x); E = D * E0; return R, E, E0, synth(E, .5, s.Kx, G)[1]
@@ -38,8 +38,8 @@ if __name__ == '__main__':
     for ell in (.1, .2, .24):
         for name in ('random', 'step+', 'step-', 'runs'):
             out = []
-            for N in (64, 256, 1024):
-                Kx = 32 * N; k = K(pattern(name, ell, 4 * N, N), Kx); G = 4 * Kx; R = np.flatnonzero((k.mu >= N) & (k.mu < 2 * N)); best = np.zeros(5)
+            for N in (64, 256, 512):
+                Kx = 24 * N; k = K(pattern(name, ell, 3 * N, N), Kx); G = 4 * Kx; R = np.flatnonzero((k.mu >= N) & (k.mu < 2 * N)); best = np.zeros(5)
                 for pat in ('alt', 'one', 'rand'):
                     u = {'alt': (-1.) ** R, 'one': np.ones(len(R)), 'rand': np.exp(2j * np.pi * rng.random(len(R)))}[pat]; _, E, E0, F = k.F(N, u / k.mu[R], G); F0 = synth(E0, .5, Kx, G)[1]
                     t = -.5 + np.arange(G) / G; T = rng.choice(len(k.mu), 40, replace=False); v = np.zeros(len(k.mu), complex); v[R] = u / k.mu[R]
@@ -49,9 +49,9 @@ if __name__ == '__main__':
             print(f'ell={ell:4.2f} {name:7s}', '   '.join(out), flush=True)
     print('Part 2. blocks 2^4..2^J: C1, linear error, then sup|T|, total relative error for eta C1 = 0.1, and the control with frequencies -k in G_j')
     G = 2 ** 19; t = -.5 + np.arange(G) / G
-    for J in (7, 9, 11):
+    for J in (7, 8, 9, 10):
         for ell, name in ((.2, 'random'), (.2, 'runs'), (.24, 'runs')):
-            nmax = 2 ** (J + 1); k = K(pattern(name, ell, nmax, 2 ** 6), 32 * 2 ** J); u = {0: (-1.) ** k.n}[0]; Fs = [k.F(2 ** j, (u / k.mu)[(k.mu >= 2 ** j) & (k.mu < 2 ** (j + 1))], G)[3] for j in range(4, J + 1)]; C1 = max(abs(f).max() for f in Fs)
+            nmax = 2 ** (J + 1); k = K(pattern(name, ell, nmax, 2 ** 6), 24 * 2 ** J); u = {0: (-1.) ** k.n}[0]; Fs = [k.F(2 ** j, (u / k.mu)[(k.mu >= 2 ** j) & (k.mu < 2 ** (j + 1))], G)[3] for j in range(4, J + 1)]; C1 = max(abs(f).max() for f in Fs)
             I = np.flatnonzero((k.mu >= 16) & (k.mu < 2 ** (J + 1))); I = rng.choice(I, min(len(I), 150), replace=False)
 
             def err(T): return max(abs((T * np.exp(2j * np.pi * k.mu[i] * t)).mean() * k.mu[i] - u[i]) for i in I)

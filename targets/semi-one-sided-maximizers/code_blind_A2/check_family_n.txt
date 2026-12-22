@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+Output of check_family_n.py
+n=3 zero near 2: M=1e+03  |v|^2/Psi = 1.00550641, quotient of the differences = 1.5113, (|v|^2-||v||^2)/(leading term) = 1.12075
+n=3 zero near 2: M=1e+05  |v|^2/Psi = 1.0012048, quotient of the differences = 4.46221, (|v|^2-||v||^2)/(leading term) = 1.01218
+n=3 zero near 2: M=1e+08  |v|^2/Psi = 1.00004683, quotient of the differences = 24.8936, (|v|^2-||v||^2)/(leading term) = 1.00039
+n=3 zero near 2: M=1e+12  |v|^2/Psi = 1.00000049, quotient of the differences = 248.872, (|v|^2-||v||^2)/(leading term) = 1.0
+n=4 zero near 3.46: M=1e+03  |v|^2/Psi = 1.0037172, quotient of the differences = 1.17404, (|v|^2-||v||^2)/(leading term) = 1.17886
+n=4 zero near 3.46: M=1e+05  |v|^2/Psi = 1.00162927, quotient of the differences = 2.56135, (|v|^2-||v||^2)/(leading term) = 1.02389
+n=4 zero near 3.46: M=1e+08  |v|^2/Psi = 1.00007401, quotient of the differences = 8.0599, (|v|^2-||v||^2)/(leading term) = 1.00077
+n=4 zero near 3.46: M=1e+12  |v|^2/Psi = 1.00000082, quotient of the differences = 37.4041, (|v|^2-||v||^2)/(leading term) = 1.00001
+n=5 zero near 1.48: M=1e+03  |v|^2/Psi = 0.971526837, quotient of the differences = 0.310035, (|v|^2-||v||^2)/(leading term) = 1.25843
+n=5 zero near 1.48: M=1e+05  |v|^2/Psi = 0.998726069, quotient of the differences = 0.476882, (|v|^2-||v||^2)/(leading term) = 1.02497
+n=5 zero near 1.48: M=1e+08  |v|^2/Psi = 1.00000363, quotient of the differences = 1.11137, (|v|^2-||v||^2)/(leading term) = 1.00079
+n=5 zero near 1.48: M=1e+12  |v|^2/Psi = 1.00000026, quotient of the differences = 3.51245, (|v|^2-||v||^2)/(leading term) = 1.00001
+n=5 zero near 4.67: M=1e+03  |v|^2/Psi = 0.990817519, quotient of the differences = 0.694801, (|v|^2-||v||^2)/(leading term) = 0.896679
+n=5 zero near 4.67: M=1e+05  |v|^2/Psi = 1.00174546, quotient of the differences = 1.95906, (|v|^2-||v||^2)/(leading term) = 1.04284
+n=5 zero near 4.67: M=1e+08  |v|^2/Psi = 1.00008939, quotient of the differences = 4.6544, (|v|^2-||v||^2)/(leading term) = 1.00143
+n=5 zero near 4.67: M=1e+12  |v|^2/Psi = 1.00000106, quotient of the differences = 14.7181, (|v|^2-||v||^2)/(leading term) = 1.00001
+n=6 zero near 2.7: M=1e+03  |v|^2/Psi = 0.968911201, quotient of the differences = 0.394796, (|v|^2-||v||^2)/(leading term) = 1.25995
+n=6 zero near 2.7: M=1e+05  |v|^2/Psi = 0.99863091, quotient of the differences = 0.605279, (|v|^2-||v||^2)/(leading term) = 1.02997
+n=6 zero near 2.7: M=1e+08  |v|^2/Psi = 1.00001086, quotient of the differences = 1.19651, (|v|^2-||v||^2)/(leading term) = 1.00095
+n=6 zero near 2.7: M=1e+12  |v|^2/Psi = 1.00000044, quotient of the differences = 3.00453, (|v|^2-||v||^2)/(leading term) = 1.00001

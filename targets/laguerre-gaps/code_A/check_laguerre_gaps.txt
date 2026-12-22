@@ -1,11 +1,5 @@
-/agent/repos/nazarov-problems/targets/laguerre-gaps/code_A/check_laguerre_gaps.py:1: SyntaxWarning: invalid escape sequence '\J'
-  """Curated by Paata Ivanisvili.  Checks for constructor_A.md (laguerre-gaps, N134); evidence only, no proof uses them.
 (1) max of L_m(x)^2 / int e^{-s}L_m(x+s)^2 ds over m<=40 and 7 values of x: 1.0
 (2) duality, max |product - 1| over 400 random (J,k,a): 3.21e-20
 (3) max |theta|: initial runs 1.0 ; one missing index 1.0 ; sign condition held in 168 cases, violations 0
 (4) k=60: a=0.05: pivots>0 True, entries>0 True; a=0.5: pivots>0 True, entries>0 True; a=2: pivots>0 True, entries>0 True; a=10: pivots>0 True, entries>0 True; a=40: pivots>0 True, entries>0 True; a=200: pivots>0 True, entries>0 True
 (4) k=130: a=0.3: pivots>0 True, entries>0 True; a=1.5: pivots>0 True, entries>0 True; a=5: pivots>0 True, entries>0 True; a=40: pivots>0 True, entries>0 True
-
-real	0m11.867s
-user	0m6.877s
-sys	0m0.020s

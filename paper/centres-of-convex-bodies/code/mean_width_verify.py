@@ -1,5 +1,6 @@
-# Rigorous verification (ball arithmetic, python-flint) of the inequalities of Section 7.3 of the paper for d = 4, 5, 6.
-# Parts: (0) upper bounds for c_4, c_5, c_6;  (1) Case 1;  (2) Case 2.
+# Rigorous verification (ball arithmetic, python-flint) of the inequalities of Section 7.4 of the paper for 4 <= d <= 9.
+# Names: r is the number rho of the paper, bp = c = (d-1)r/d, RHO = sigma_-, SIG = sigma_+, S = s, J = J_{phi_2}, r_of_eps = f_d, eps_of_r = eps_d.
+# Parts: (0) upper bounds for c_4, ..., c_9;  (1) Case 1;  (2) Case 2.
 # Angle x = arccos tau.  J(x) = 1/4 int_{-pi/2}^{pi/2} cos t * phi(m) dt, m = cos(t-x)/cos t, phi = A + B m + C m log|m| + E m^2 on each sector.
 # With X = sin t, Y = sin(t-x), L(z) = ((1+z)log(1+z)-(1-z)log(1-z))/2 - z the four primitives are
 #   X;  Y;  L(Y) - cos x L(X) - sin x (cos t - cos t log cos t);  cos^2 x X - 2 sin x cos x cos t + sin^2 x (artanh X - X).
@@ -95,9 +96,9 @@ def case1(d, N=6000):
     print('d=%d case 1: PROVED; A_1(-.95)=%s, (r_d(.05)-1)/.05=%s, A_1\'(-.95)=%s, A_1(-.1)=%s, A_1\'(-.1)=%s; value at -.9: %.5f > %.5f' % (d, a.str(4), (R/q('0.05')).str(5), b.str(4), a0.str(4), b0.str(3), float(e[0].lower()), float(R)), flush=True)
 if __name__ == '__main__':
     t = time.time(); ctx.prec = 80
-    for d, b in ((4, '0.6897'), (5, '0.7482'), (6, '0.7885')): constant(d, b)
+    for d, b in ((4, '0.6897'), (5, '0.7482'), (6, '0.7885'), (7, '0.8179'), (8, '0.8402'), (9, '0.8578')): constant(d, b)
     ctx.prec = 60
-    for d in (4, 5, 6): case1(d)
+    for d in range(4, 10): case1(d)
     ctx.prec = 100
-    for d, rc, hr in ((4, '1.1495', .0012), (5, '1.1223', .002), (6, '1.1039', .002)): case2(d, rc, hr)
+    for d, rc, hr in ((4, '1.1495', .0012), (5, '1.1223', .002), (6, '1.1039', .002), (7, '1.09054', .002), (8, '1.08026', .002), (9, '1.07226', .002)): case2(d, rc, hr)
     print('ALL PROVED (%.0f s)' % (time.time()-t))

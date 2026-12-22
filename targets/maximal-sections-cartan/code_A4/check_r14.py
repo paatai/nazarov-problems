@@ -12,15 +12,15 @@ m, n = 4, 13; kapn = np.pi**(n/2)/np.exp(gammaln(n/2+1)); g, w = leggauss(400)
 yb = np.pi/6*g; zb = 1-4*np.sin(yb)**2; Uc = n*kapn/((zb**5*np.cos(yb)*np.pi/6*w).sum())
 r6 = np.sqrt(6)
 class Sect:                                              # section function by radial integration in u^perp + t u
-    def __init__(s, hh, h1, h2, Q=30):
-        D = 100; nd = np.cos(np.pi*(np.arange(D)+.5)/D); a = np.arccos(nd)/3; t = a.copy()
+    def __init__(s, hh, h1, h2, Q=22):
+        D = 32; nd = np.cos(np.pi*(np.arange(D)+.5)/D); a = np.arccos(nd)/3; t = a.copy()
         for _ in range(100): t = t-np.clip((t+np.arctan2(h1(t), hh(t))-a)/(1+(h2(t)*hh(t)-h1(t)**2)/(hh(t)**2+h1(t)**2)), -.05, .05)
         s.co = Ch.chebfit(nd, np.hypot(hh(t), h1(t)), D-1); s.cd = Ch.chebder(s.co); s.data = setup(m, Q)
     def A(s, e, t):
         Y, r2, prod, W = s.data; tau = np.pi/6+e; u = dirs(tau); ev = dirs(tau+np.pi/2)
         b0 = np.cos(3*tau)/r6; b1 = Y*(u*u*ev).sum(); b2 = Y**2*(u*ev*ev).sum()-(u[0]*r2[0]+u[1]*r2[1]+u[2]*r2[2])
         b3 = (Y**3*np.sin(3*tau)-c*Y*(ev[0]*r2[0]+ev[1]*r2[1]+ev[2]*r2[2])+2*c*prod)/r6; r = np.ones_like(Y)
-        for _ in range(12):
+        for _ in range(8):
             R = np.sqrt(t*t+r*r); T = t**3*b0+3*t*t*r*b1+3*t*r*r*b2+r**3*b3; z = np.clip(r6*T/R**3, -1, 1)
             Tr = 3*t*t*b1+6*t*r*b2+3*r*r*b3; zr = r6*(Tr/R**3-3*T*r/R**5); r = r-(R-Ch.chebval(z, s.co))/(r/R-Ch.chebval(z, s.cd)*zr)
         return kapn*(W*r**n).sum()
@@ -44,4 +44,4 @@ def test(A_, B_):
         NN.append((s.A(e, t)-s.A(e, 0))/e**2)
     E = np.array([.08, .12, .16])**2; cf = np.linalg.solve(np.vander(E, 3, increasing=True), NN); print('     N(e)/e^2: constant %.7f / %.7f,  e^2-coefficient n4 %.5f / %.5f' % (n2, cf[0], n4, cf[1]))
 if __name__ == '__main__':
-    print('rational coefficients of the weights: see kernel_r14.py'); test(.03, 0); test(.04, .004)
+    test(.03, 0); test(.04, .004)

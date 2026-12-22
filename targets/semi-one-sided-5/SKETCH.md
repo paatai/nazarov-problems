@@ -50,7 +50,7 @@ one atom, value 2.743 (M ≈ 0.71). The coordinator found 3.48 for K = {1,2,3,5,
 ## 6. Weaker bounds: removing one frequency, paths of measures (10:38–12:29 PT; NOTE.md)
 - *Removal lemma (R)*, some k ∈ K with cost(K)² ≤ C(1+M/n)^p cost(K∖k)²: implies N134 [proved], open; numerically the constant (p = 2) stays below 4, extremal for one
   atom and {1,…,n}. It does not follow from |δ| ≤ e^M (example with a zero of δ in the disc). The Euler multiplier gives a proved bound that is far too large.
-- *The ray:* numerically ∫|v|²dμ̄/‖v‖² ≤ 1.36(1+(n/M)^{1/2}) for all measures; this would give N134. For μ = lχ_Edm it is a statement that v does not concentrate on E.
+- *The ray:* numerically ∫|v|²dμ̄/‖v‖² ≤ 1.36(1+(n/M)^{1/2}) for the measures searched; false for general measures (corrected 12:46 PT, NOTE.md), so only maximizers can be used. For μ = lχ_Edm it is a statement that v does not concentrate on E.
 - *Other orders of filling E* end with the same non-concentration problem. *Constant mass P_r∗μ:* exact identity log cost = ∫_0^1(mean frequency of v_r)dr/r; the
   trivial bound of the mean frequency by max K gives max K in place of |K|.
 - Decision: no theorem in this step. Recommended next: (R) for one atom with k = max K (a statement on sparse Laguerre sums on [2M,∞), NOTE.md);

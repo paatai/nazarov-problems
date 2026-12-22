@@ -76,3 +76,5 @@ Sheet N149: progress partial (before and after), literature status PARTIALLY SOL
 - 02:16 PT: Theorem 8 replaced by the criterion of item 4 (it contains the old one), Theorem 9 added, outline of the proofs, credits and "What remains" adapted.
 
 Openness file `catalog/openness/E2_approx_fourier.md` (P028-Q1), index entry N149. No earlier paper of the project treats this problem.
+
+**Correction (22 December 2026, 12:44 PT).** The sufficiency in item 5 for complex α is not new: it is stated in Z. Du, arXiv:2312.01323, Corollary 4.26, without further assumptions. New as far as we can tell in item 5 remains the necessity, for real and complex α. The sheet is corrected.

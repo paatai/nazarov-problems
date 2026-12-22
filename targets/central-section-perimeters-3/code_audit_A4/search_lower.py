@@ -25,7 +25,7 @@ def rad(P, u):           # radial function of the closed polygon in the directio
     if len(i) == 0: return 0.
     i = i[0]; e = b[i] - a[i]; return (a[i, 0] * e[1] - a[i, 1] * e[0]) / (u[0] * e[1] - u[1] * e[0])
 def cons(q, k, l, r0):
-    P = poly(q, k, l, r0); re = q[0]; full = np.concatenate([P, [-P[1]]]); e = np.diff(full, axis=0); cr = -(e[:-1, 0] * e[1:, 1] - e[:-1, 1] * e[1:, 0])   # convex (clockwise)
+    P = poly(q, k, l, r0); re = q[0]; full = np.concatenate([P, [-P[1]]]); e = np.diff(full, axis=0); nn = np.maximum(np.hypot(*e.T), 1e-9); cr = -(e[:-1, 0] * e[1:, 1] - e[:-1, 1] * e[1:, 0]) / (nn[:-1] * nn[1:])   # convex (clockwise): sine of every turning angle
     ed = np.diff(P, axis=0); dist = np.abs(P[:-1, 0] * ed[:, 1] - P[:-1, 1] * ed[:, 0]) / np.maximum(np.hypot(*ed.T), 1e-12); nr = np.hypot(*P.T)
     six = []
     for v, n in zip(P[1:], nr[1:]):

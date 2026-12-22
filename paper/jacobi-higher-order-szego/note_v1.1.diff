@@ -1,0 +1,38 @@
+--- a/main.tex	2026-12-22 20:44:15.407926319 +0000
++++ b/main.tex	2026-12-22 20:44:15.411926322 +0000
+@@ -44,6 +44,7 @@
+ 
+ \title[A Jacobi counterpart of Simon's conjecture]{A Jacobi counterpart of Simon's\\ higher-order Szeg\H{o} conjecture}
+ \author{\NoCaseChange{Curated by Paata Ivanisvili}}
++\date{Version 1.1, 22 December 2026}
+ 
+ \subjclass[2020]{Primary 47B36, 42C05; Secondary 39A70, 81Q10}
+ \keywords{Jacobi matrix, sum rule, higher-order Szeg\H{o} theorem, Killip--Simon theorem, Verblunsky coefficients, critical point, normal form}
+@@ -211,6 +212,8 @@
+ \subsection{What is open}\label{ss:open}
+ The main open problem is to characterize $\Lambda_A(J)<\infty$ for all $J\in\cJ$ when $A$ has a zero of multiplicity at least $4$ in $[-2,2]$ and is not one of the weights of Theorem~\ref{thm:x4}. This is open even for one zero of multiplicity $4$ at a point $x_0\ne0$. More comments are in Section~\ref{s:open}.
+ 
++\emph{Note added in version~1.1 (22 December 2026).} For $A(\pm2)\ne0$ the problem has been solved in part since: an exact condition is known for all $J\in\cJ$ if all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$ \cite[Theorem~2]{II}, and for all $J$ with $\ddj\in\ell^6$ if these zeros have arbitrary multiplicities \cite[Section~1.7]{II}.
++
+ \section{Preliminaries}\label{s:prelim}
+ 
+ \subsection{Conventions}
+@@ -1075,6 +1078,8 @@
+ 
+ \section{Comments and open questions}\label{s:open}
+ 
++\emph{Note added in version~1.1 (22 December 2026).} Items~1 and~2 have been answered in part since, see the note in Section~\ref{ss:open}; in particular, if $A$ has only one zero in $[-2,2]$, which is in $(-2,2)$ and has multiplicity $4$, then the condition is known for all $J\in\cJ$, in terms of $p_n$ and $q_n$ \cite[Corollary~1.1]{II}.
++
+ 1. \emph{General coefficients.} The problem in Section~\ref{ss:open} remains open: to characterize $\Lambda_A(J)<\infty$ for all $J\in\cJ$ if $A$ has a zero of multiplicity at least $4$ in $[-2,2]$ and is not as in Theorem~\ref{thm:x4}. If such a zero is in $(-2,2)$, then the condition cannot consist of \eqref{eq:r2} and an $\ell^r$ condition, apart from the exceptional case in item 3. For coefficients of bounded variation modulo a period the condition is given by Theorem~\ref{thm:gaps}.
+ 
+ 2. \emph{Spectrum $[-2,2]$.} It is natural to ask whether \eqref{eq:C} characterizes $\Lambda_A(J(\alpha))<\infty$ for all real $\alpha\to0$ and all $A$ as in Theorem~\ref{thm:cubic}. This is not known even if $A$ has only one zero $x_0\ne0$ in $[-2,2]$ and $x_0$ has multiplicity $4$; then \eqref{eq:C} and \eqref{eq:lj} are the same condition. We also do not know a formulation in terms of $p_n$ and $q_n$, or a version for matrices with eigenvalues outside $[-2,2]$. For zeros of multiplicity larger than $6$ we do not have a precise conjecture. One difficulty is that the terms $q_h^2|s_h|^{2m_h}$ in \eqref{eq:qh}, which come from the shifts of the gaps at the critical energies, can no longer be estimated as in the proof of Proposition~\ref{prop:fourier}.
+@@ -1106,6 +1111,9 @@
+ \bibitem{GZ}
+ L.~Golinskii and A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on the unit circle and higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{26} (2007), no.~3, 361--382; arXiv:math/0509192.
+ 
++\bibitem{II}
++Curated by Paata Ivanisvili, \emph{A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture, II}, companion paper, 2026 (\path{paper/jacobi-higher-order-szego-2/main.pdf} in the same repository).
++
+ \bibitem{JS}
+ J.~Janas and S.~Simonov, \emph{A Weyl--Titchmarsh type formula for a discrete Schr\"odinger operator with Wigner--von Neumann potential}, Studia Math. \textbf{201} (2010), no.~2, 167--189; arXiv:1003.3319.
+ 

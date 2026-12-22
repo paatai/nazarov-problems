@@ -1,0 +1,10 @@
+part 1: all polynomial identities hold
+unit ball: P/kappa_7 = 1.000000000000, a_tt/kappa_7 = -7.000000000000 (should be 1, -7)
+random polygons: max |P - A - boundary formula|/P = 8.2e-06; max of a_te^2/(|a_tt| (P-A)(q)) = 3.7393
+near the ball, cut-off width 0.10: a_te^2/(|a_tt| (P-A)(q)) = 3.99545
+near the ball, cut-off width 0.03: a_te^2/(|a_tt| (P-A)(q)) = 3.99987
+near the ball, cut-off width 0.01: a_te^2/(|a_tt| (P-A)(q)) = 4.00000
+K = {l_min >= -1, l_max <= 2.0}: A(q) formula 98.8700, Monte Carlo 99.1864; a_tt formula -307.596, MC -305.193; a_te formula 188.363, MC 180.991; ratio 3.5000
+     P(q) formula 131.8267, Monte Carlo (grid in t, slightly too small) 131.6336
+K = {l_min >= -1, l_max <= 1.5}: A(q) formula 88.5601, Monte Carlo 88.8147; a_tt formula -269.977, MC -277.406; a_te formula 124.086, MC 129.701; ratio 3.0055
+     P(q) formula 107.5366, Monte Carlo (grid in t, slightly too small) 107.4916

@@ -1,5 +1,6 @@
 # Curated by Paata Ivanisvili
-"""Rigorous part of the proof of Theorem A (Problem 8 of Busemann and Petty), dimension n = first argument.  Notation of constructor_A2.md.
+"""Rigorous part of the proof of Theorem B_5 (Problem 8 of Busemann and Petty), dimension n = first argument (n = 5 is the proved case).
+Notation of constructor_A2.md: PC, PJ = moments of (5.2); JO = Lemma 8; TR = Lemma 6; jensen = (4.1); Cell.main = Section 5; region_one = Section 6.
 
 The law P of x = rho(w) is known to satisfy, for lam in [la, lb], N = E rho^n in [Na, Nb] (and T = E T_x in [Ta, Tb]):
    x in [r(la), R(lb)],  E(x^{n-1} - 1) = 0,  E H(x) <= 0 for the functions H of Section 5.
@@ -187,13 +188,13 @@ class Cell:
         q.la, q.lb, q.Na = arb(la), arb(lb), arb(Na); q.Nb = arb(Nb) if Nb else up(q.lb.sqrt()); q.r = lo((3 * q.la / (n + 2)).sqrt()); q.R = up((arb(n + 1) * q.lb / 2).sqrt())
         q.c0 = up(q.Nb ** (arb(1) / n)); a, b = float(q.r), float(q.R)
         q.x = np.unique(np.r_[a, np.linspace(a, b, grid), np.linspace(.9, 1.12, 441 if lb < 1.05 else 89), np.linspace(1.4, b, 1200 if lb < 1.03 else 300), 1.0, b]); q.x = q.x[(q.x >= a) & (q.x <= b)]
-        q.w1 = arb(0); q.w1 = q.om(arb(1)); xb = lambda p: q.R ** p; H = [(Xp(n + 2) + Xp(n, 1) * (-q.lb)) * (1 / xb(2)), (Xp(n, 1) * q.la + Xp(n + 2, -1)) * (1 / xb(2)), Xp(n) + one * (-q.Nb), one * q.Na + Xp(n, -1)]
+        q.rec = {"cell": [float(la), float(lb), float(Na), float(Nb) if Nb else None]}; q.w1 = arb(0); q.w1 = q.om(arb(1)); xb = lambda p: q.R ** p; H = [(Xp(n + 2) + Xp(n, 1) * (-q.lb)) * (1 / xb(2)), (Xp(n, 1) * q.la + Xp(n + 2, -1)) * (1 / xb(2)), Xp(n) + one * (-q.Nb), one * q.Na + Xp(n, -1)]
         for p in PC:
             H.append(Xp(n + p) * (1 / xb(p)) + Xp(n) * (-up(CP[p] * q.lb ** (arb(p) / 2) / xb(p))) if p > 2 else Xp(n) * lo(CP[p] * q.la ** (arb(p) / 2) / xb(p)) + Xp(n + p) * (-1 / xb(p)))
         q.sh = up(q.lb.sqrt() / q.Na); q.sl = max(1.0, float(lo(q.la.sqrt() / q.Nb)) * (1 - 1e-13))
         if q.sh < 1.4:
             for p in PJ:
-                K = JO.K(p, float(q.sh) * (1 + 1e-13))
+                K = JO.K(p, float(q.sh) * (1 + 1e-13)); q.rec.setdefault("K", []).append(float(K))
                 H.append(Xp(n + p) * (1 / xb(p)) + Xp(n) * (-up(K * q.lb ** (arb(p) / 2) / xb(p))) if p > 2 else Xp(n) * lo(K * q.la ** (arb(p) / 2) / xb(p)) + Xp(n + p) * (-1 / xb(p)))
         q.H = H; q.Hf = np.array([h.f(q.x) for h in H])
 
@@ -251,13 +252,15 @@ class Cell:
         if gam_ and q.c0 < q.R: return positive(g, q.r, q.c0) and positive(gg, q.c0, q.R)
         return positive(g, q.r, q.R)
 
-    def sup(q, poly=None, lin=None, f=None, rel=0.01, ab=1e-7, sq=None):
+    def sup(q, poly=None, lin=None, f=None, rel=0.01, ab=1e-7, sq=None, tag=None):
         """upper bound for E(poly + lin*om - sq*om^2)"""
         o = q.lp(f)
         if o is None: return None
         for k in range(8):
             m0 = o[0] + (rel * abs(o[0]) + ab) * 2 ** k
-            if q.cert(m0, o[1], o[2], q.H, poly=(poly * -1 if poly else None), lin=(lin * -1 if lin else None), sq=sq): return arb(m0)
+            if q.cert(m0, o[1], o[2], q.H, poly=(poly * -1 if poly else None), lin=(lin * -1 if lin else None), sq=sq):
+                if tag: q.rec[tag] = [m0, float(o[1]), [float(t) for t in o[2]]]
+                return arb(m0)
         return None
 
     def nolaw(q, extra=None, H=None):
@@ -266,16 +269,17 @@ class Cell:
         s = linprog(np.r_[np.zeros(K), 1.0], A_ub=np.hstack([A / sc[:, None], -np.ones((len(A), 1))]), b_ub=np.zeros(len(A)), A_eq=np.vstack([np.r_[np.ones(K), 0], np.r_[q.x ** m - 1, 0]]), b_eq=[1, 0], bounds=[(0, None)] * K + [(None, None)], method="highs")
         if s.status or s.fun <= 0: return False
         for sg in (-1, 1):
-            if q.cert(-s.fun / 2, sg * s.eqlin.marginals[1], np.maximum(-s.ineqlin.marginals, 0) / sc, H): return True
+            if q.cert(-s.fun / 2, sg * s.eqlin.marginals[1], np.maximum(-s.ineqlin.marginals, 0) / sc, H):
+                q.rec["empty"] = [-s.fun / 2, float(sg * s.eqlin.marginals[1]), [float(t) for t in np.maximum(-s.ineqlin.marginals, 0) / sc]]; return True
         return False
 
     def setup(q):
-        o = q.sup(poly=Xp(n) + one * -1, f=q.x ** n - 1)
+        o = q.sup(poly=Xp(n) + one * -1, f=q.x ** n - 1, tag="N1")
         if o is None: return False
         q.N1 = min(float(up(1 + o)), float(q.Nb)); ahi = float(up(MN)) * min(1.0, q.N1 / float(lo(q.la.sqrt()))) * (1 + 1e-12); alo = float(lo(YMIN / q.sh)) * (1 - 1e-12)
         kh = float(lo((q.la / (n + 2)).sqrt() / q.Nb ** (arb(1) / n))) * (1 - 1e-12); 
         q.kh, q.ahi, q.alo = kh, ahi, alo; q.steps = q.la > 1.35; q.table(1.0)
-        q.Bw = q.sup(lin=one * -1, f=-q.omf(q.x)); b = q.sup(lin=one, f=q.omf(q.x))
+        q.Bw = q.sup(lin=one * -1, f=-q.omf(q.x), tag="b"); b = q.sup(lin=one, f=q.omf(q.x), tag="b1")
         if q.Bw is None or b is None: return False
         b1 = arb(max(0.0, -float(up(b)))); q.Bl, q.B0 = q.Bw + b1, q.Bw * b1; return True                                      # b1 <= -E om <= Bw;  (E om)^2 <= -Bl E om - B0
 
@@ -288,7 +292,7 @@ class Cell:
 
     def tangents(q, w0):
         """log v <= (m/n)(log N0 - 1 + E x^n/N0);  log(1 + w) <= log(1 + w0) + (w - w0)/(1 + w0),  w = E(C' U - gamma)"""
-        N0 = arb((float(q.Na) + q.N1) / 2); w0 = arb(w0); q.sc = 1 / (1 + w0); q.Ce = arb(q.C) * q.sc
+        N0 = arb((float(q.Na) + q.N1) / 2); q.w0 = float(w0); w0 = arb(w0); q.sc = 1 / (1 + w0); q.Ce = arb(q.C) * q.sc
         q.LV = Xp(n, 1 / N0) * (arb(m) / n) + one * (arb(m) / n * (N0.log() - 1) + (1 + w0).log() - w0 * q.sc)
 
     def choose(q, p, clog, extra=None, iters=12, const=0.0):
@@ -311,18 +315,18 @@ class Cell:
         if b is None: return ("nolaw" if q.nolaw() else "fail"), None, p
         p = b[1]
         for rnd in range(2):
-            U = q.U(arb(p[2]), arb(p[3])) * arb(q.C); top = q.sup(poly=U, f=U.f(q.x))
+            U = q.U(arb(p[2]), arb(p[3])) * arb(q.C); top = q.sup(poly=U, f=U.f(q.x), tag="T"); q.rec["Tp"] = [float(t) for t in p]
             if top is None: return "fail", None, p
             if rnd == 0:
                 t = float(lv(top)); q.tangents(.85 * float(top)); b = q.choose(p, t / math.expm1(t))
                 if b: p = b[1]
         c, k = arb(p[0]), arb(p[1]); z = Q * c + one * k; e = z * z * (L4 - L2) + one * (-L4 * q.B0); l = one * (-L4 * q.Bl) + z * (-2 * (L4 - L2)); w = q.omf(q.x)
-        D1 = q.sup(poly=e, lin=l, f=e.f(q.x) + l.f(q.x) * w - L2 * w ** 2, sq=arb(L2)); D1 = lo(-D1) if D1 is not None and -D1 > 0 else arb(0)                          # D >= D1
+        D1 = q.sup(poly=e, lin=l, f=e.f(q.x) + l.f(q.x) * w - L2 * w ** 2, sq=arb(L2), tag="D1"); q.rec.update(D1p=[float(p[0]), float(p[1])], C=q.C, g=[q.g1, q.g2], st=[float(t) for t in q.st], steps=bool(q.steps), a=[q.alo, q.ahi], final=[]); D1 = lo(-D1) if D1 is not None and -D1 > 0 else arb(0)                          # D >= D1
         T0 = 0.0
         for i, fr in enumerate(Tsplit):
             Tb = top * fr; H = q.H + [U + one * -Tb] + ([one * T0 + U * -1] if i else []); ex = np.array([h.f(q.x) for h in H[len(q.H):]]); t = lv(Tb); Dt = up(t.exp() - 1); q.tangents((float(T0) + float(Tb)) / 2 if i else .85 * float(Tb)); T0 = Tb
             if Dt < D1:
-                small = 1.0 if small is None else small; continue
+                small = 1.0 if small is None else small; q.rec["final"].append(["D1>DT", fr]); continue
             clog = arb(float((t - (1 + D1).log()) / (Dt - D1))) if Dt > D1 * arb("1.001") else 1 / (1 + Dt); al = min(lo((1 + D1).log() - clog * D1), lo((1 + Dt).log() - clog * Dt), key=float)     # log(1+D) >= al + clog D on [D1, Dt]
             b = q.choose(p, float(clog), ex, const=float(al))
             if b is None:
@@ -333,7 +337,7 @@ class Cell:
             f = (A.f(q.x) + B.f(q.x) * w + float(clog) * L2 * w ** 2 + q.gf * F_(q.sc)); o = q.lp(-f, ex); m0 = 0.4 * (-o[0])
             if m0 <= 0: return "neg", -o[0], p
             if not q.cert(-m0, o[1], o[2], H, poly=A, lin=B, sq=clog * L2, gam_=(arb(q.g1) * q.sc, arb(q.g2))): return "fail", m0, p
-            small = m0 if small is None else min(small, m0)
+            small = m0 if small is None else min(small, m0); q.rec["final"].append(["F", fr, dict(clog=float(clog), al=float(al), sc=[(float(q.Na) + q.N1) / 2, q.w0], p=[float(t) for t in b[1]], m0=float(m0), m1=float(o[1]), eta=[float(t) for t in o[2]])])
         return ("ok" if small is not None else "nolaw"), small, p
 
 
@@ -351,7 +355,7 @@ def region_one(l1, x0, s, sj, c, cq, kappa):
     """1 <= lam <= l1: F(x) >= kappa (x-1)^2, with the energy split at the level x0 (Section 6)"""
     q = Cell(1.0, l1); assert q.setup(); x0 = arb(x0); s, sj, c, cq = arb(s), arb(sj), arb(c), arb(cq); Q0, Y0, W0 = Q(x0), Y(x0), q.om(x0); xf = float(x0)
     BQ, BY, BS = q.farsup(Q, Q0, x0), q.farsup(Y, Y0, x0), q.farsup(None, None, x0)
-    U = q.U(cq, arb(0)); v = q.sup(poly=U, f=U.f(q.x)); top = up(arb(m) / n * arb(q.N1).log() + q.C * v); clog = lo(top / (top.exp() - 1))
+    U = q.U(cq, arb(0)); v = q.sup(poly=U, f=U.f(q.x), tag="v"); v0 = float(v); top = up(arb(m) / n * arb(q.N1).log() + q.C * v); clog = lo(top / (top.exp() - 1))
     # Faber-Krahn: cap of S^{n-1} with measure >= BS
     b = 0.05
     while not SI(n - 2, arb(b)) / SI(n - 2, PI) > BS: b += 0.005
@@ -376,6 +380,7 @@ def region_one(l1, x0, s, sj, c, cq, kappa):
     for i in range(40):
         X = (a + (b1 - a) * i / 40).union(a + (b1 - a) * (i + 1) / 40); assert near(arb_series([X, 1], 3))[2] > 0
     assert positive(near, q.r, a) and positive(lambda x: near(x) + (gamma(x) if q.c0 < b1 else 0), b1, x0) and positive(farr, x0, q.R)
+    q.rec["region"] = dict(x0=float(x0), s=float(s), sj=float(sj), c=float(c), cq=float(cq), kappa=float(kappa), v=v0, C=q.C, g=[q.g1, q.g2], a=[q.alo, q.ahi]); LOG.append(q.rec)
     print("region I: lam in [1, %s]: F >= %s (x-1)^2 on [%.4f, %.4f]; x0 = %s, C' = %.4f, g = (%.3f, %.2f), c_log >= %.4f, E(Q-Q0)+ <= %.5f, E(y-y0)+ <= %.5f, sigma(rho>x0) <= %.6f, Faber-Krahn %.1f, kF %.5f"
           % (l1, kappa, float(q.r), float(q.R), xf, q.C, q.g1, q.g2, float(clog), float(BQ), float(BY), float(BS), float(LF), float(up(kF))), flush=True)
 
@@ -388,7 +393,8 @@ def farsup(q, P, P0, x0):
         for e, h in zip(o[2], q.H):
             if e > 0: B = B + h * arb(float(e))
         G = B + (P * -1 + one * P0 if P else one * -1)
-        if positive(B, q.r, x0) and positive(G, x0, q.R): return arb(m0)
+        if positive(B, q.r, x0) and positive(G, x0, q.R):
+            q.rec.setdefault("far", []).append([m0, float(o[1]), [float(t) for t in o[2]]]); return arb(m0)
     raise ValueError
 
 
@@ -402,9 +408,9 @@ def main():
     while lam < lmax - 1e-12:
         lb = min(lam + wd, lmax); base = Cell(lam, lb, 1.0)
         if base.lp(base.x) is None:
-            if base.nolaw(): print("  lam in [%.5f, %.5f]: no law" % (lam, lb), flush=True); lam = lb; wd = min(.2, wd * 2); continue
+            if base.nolaw(): print("  lam in [%.5f, %.5f]: no law" % (lam, lb), flush=True); LOG.append(base.rec); lam = lb; wd = min(.2, wd * 2); continue
             wd /= 2; continue
-        N1 = base.sup(poly=Xp(n) + one * -1, f=base.x ** n - 1); N1 = float(up(1 + N1)); Nm = -base.lp(-base.x ** n)[0]; ok, cells = True, 0; N = 1.0; step = (N1 - Nm) / (5 if lam < 1.4 else 6); pp = p; mn = 9.0
+        N1 = base.sup(poly=Xp(n) + one * -1, f=base.x ** n - 1, tag="N1"); N1 = float(up(1 + N1)); base.rec["Ntop"] = N1; Nm = -base.lp(-base.x ** n)[0]; ok, cells = True, 0; N = 1.0; recs = []; step = (N1 - Nm) / (5 if lam < 1.4 else 6); pp = p; mn = 9.0
         while N < N1 - 1e-12 and ok:
             Nb = N1 if N1 - N < 1.2 * step else (max(N + step, Nm - 1e-4) if N < Nm - step else N + step); st, dep = None, 0
             while True:
@@ -419,12 +425,13 @@ def main():
                 dep += 1
                 if dep > 3: ok = False; break
                 Nb = (N + Nb) / 2
-            cells += 1; N = Nb
+            cells += 1; N = Nb; recs.append(q.rec)
         if not ok:
             wd /= 2
             if wd < 2e-4: print("FAILED at lam = %.5f, N = %.5f: %s" % (lam, N, st)); return
             continue
-        tot += cells; small = min(small, mn); print("  lam in [%.5f, %.5f]: E rho^n in [1, %.5f], %d cells, E F >= %.5f   [%.0f s]" % (lam, lb, N1, cells, mn, time.time() - t0), flush=True); lam = lb; wd = min(wd * 1.5, .05)
+        LOG.append(base.rec); LOG.extend(recs); tot += cells; small = min(small, mn); print("  lam in [%.5f, %.5f]: E rho^n in [1, %.5f], %d cells, E F >= %.5f   [%.0f s]" % (lam, lb, N1, cells, mn, time.time() - t0), flush=True); lam = lb; wd = min(wd * 1.5, .05)
+    json.dump(LOG, open("p8_n%d_certificates.json" % n, "w"))
     print("ALL VERIFIED for n = %d: 1 <= lam <= %.4f; %d cells, smallest lower bound %.6f; %d intervals, %d Jensen tables, %.0f s" % (n, lmax, tot, small, CNT[0], len(CACHE), time.time() - t0))
 
 

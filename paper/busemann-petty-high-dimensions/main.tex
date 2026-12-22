@@ -1,0 +1,823 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The fifth and eighth Busemann-Petty problems in high dimensions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Id}{Id}
+
+\begin{document}
+
+\title[Busemann--Petty problems in high dimensions]{The fifth and eighth Busemann--Petty problems\\ in high dimensions}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20, 52A23; Secondary 52A38, 52A40, 44A12, 60D05}
+\keywords{Busemann--Petty problems, characterization of ellipsoids, central sections, intersection body, surface area measure, volume product, log-concave measures, spherical harmonics}
+
+\begin{abstract}
+Let $K\subset\R^n$ be an origin-symmetric convex body. The fifth problem of Busemann and Petty (1956) asks whether $K$ must be an ellipsoid if $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, where $h_K$ is the support function. The eighth problem asks the same if the Gauss curvature of the boundary at the points with outer normal $u$ is proportional to $|K\cap u^\perp|^{-(n+1)}$. We prove that both answers are positive if $n\ge n_0$, where $n_0$ is an absolute constant, which we do not compute. No smoothness of $K$ is assumed, and no closeness to an ellipsoid. Both results are contained in one inequality: if $n\ge n_0$, then for every origin-symmetric convex body $K\subset\R^n$ with intersection body $IK$ the logarithmic deficit of $IK$ in the Blaschke--Santal\'o inequality is at most $C(\log n)^3/n$ times the logarithmic deficit of $K$ and the polar body $(IK)^\circ$ in Minkowski's first inequality. We also prove that $|IK|\,|(IK)^\circ|\ge(1-C(\log n)^2/n)\,\kappa_n^2$ for every origin-symmetric convex body $K\subset\R^n$, where $\kappa_n$ is the volume of the Euclidean unit ball. So in high dimensions the volume product of an intersection body is always almost maximal. The proofs use Klartag's isoperimetric inequality for log-concave measures and a coupling that is given by a transport map. The fifth problem remains open for $3\le n<n_0$, and the eighth problem for $5\le n<n_0$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problems}\label{ss:problems}
+In 1956 Busemann and Petty \cite{BP56} posed ten problems on the central sections of symmetric convex bodies. The first one, on the comparison of volumes, has been solved, see \cite{Kol05}. We consider the fifth and the eighth.
+
+A \emph{convex body} is a compact convex set with nonempty interior, and $|A|$ is the volume of a set $A$ in the dimension that is clear from the context. Let $K\subset\R^n$, $n\ge3$, be an origin-symmetric convex body, that is, $K=-K$. For a unit vector $u$ let $H(u)=u^\perp$, let $A(u)=|K\cap u^\perp|$, and let $C(u)$ be the largest volume of a cone with base $K\cap u^\perp$ and apex in $K$. In this notation the two problems are \cite[pp.~91, 92]{BP56}:
+\begin{quote}
+\textsc{Problem 5.} Are the ellipsoids characterized by the property that $C(u)$ is constant (i.e.\ independent of $u$ for fixed $K$)?
+
+\smallskip\noindent
+\textsc{Problem 8.} Are the ellipsoids characterized by the fact that the Gauss curvature at a point of contact with a tangent plane parallel to $H(u)$ is proportional to $A(u)^{-(n+1)}$?
+\end{quote}
+Let $h_K(u)=\max_{x\in K}\la x,u\ra$ be the support function of $K$, let $\sph$ be the unit sphere with the Lebesgue measure $du$, and write $A_K(u)=|K\cap u^\perp|$. The apex of a largest cone lies in a supporting hyperplane parallel to $u^\perp$, so $C(u)=\frac1nh_K(u)A_K(u)$, and the condition in Problem~5 is
+\begin{equation}\label{P5}\tag{P5}
+h_K(u)\,A_K(u)=C_0\qquad\text{for all }u\in\sph,
+\end{equation}
+with a constant $C_0>0$. If the boundary of $K$ is of class $C^2$ with positive Gauss curvature, then the reciprocal of the curvature, as a function of the outer normal, is the density of the surface area measure $S_K$ with respect to $du$. So the condition in Problem~8 is
+\begin{equation}\label{P8}\tag{P8}
+dS_K(u)=C_0\,A_K(u)^{n+1}\,du
+\end{equation}
+with a constant $C_0>0$. As in \cite{ANRY21} we understand \eqref{P8} in the most general sense: $S_K$ is absolutely continuous with respect to $du$, and its density is equal to $C_0A_K^{n+1}$ almost everywhere. No other smoothness is assumed in this paper, neither for \eqref{P8} nor for \eqref{P5}. Both conditions are invariant under invertible linear maps \cite[Sections~1 and~2]{ANRY21}, and they hold for all ellipsoids with centre at the origin.
+
+\subsection{Results}
+\begin{theorem}\label{thm:p5}
+There is an absolute constant $n_0$ such that for every $n\ge n_0$ the following holds: if an origin-symmetric convex body $K\subset\R^n$ satisfies \eqref{P5}, then $K$ is an ellipsoid.
+\end{theorem}
+
+\begin{theorem}\label{thm:p8}
+There is an absolute constant $n_0$ such that for every $n\ge n_0$ the following holds: if an origin-symmetric convex body $K\subset\R^n$ satisfies \eqref{P8}, then $K$ is an ellipsoid.
+\end{theorem}
+
+We do not compute $n_0$. Our proofs give no information for a specific dimension.
+
+The \emph{intersection body} $IK$ of $K$ is the star body with the radial function $\rho_{IK}(u)=|K\cap u^\perp|$, $u\in\sph$; it was introduced by Lutwak \cite{Lut88}. By Busemann's theorem \cite{Bus49} it is convex. Let $K^\circ$ be the polar body of $K$, and let $\kappa_n$ be the volume of the Euclidean unit ball in $\R^n$. Condition \eqref{P5} says that $(IK)^\circ=C_0^{-1}K$. In this form Problem~5 is \cite[Open Problem~12.6]{Lut93}. By the Blaschke--Santal\'o inequality $|L|\,|L^\circ|\le\kappa_n^2$ for every origin-symmetric convex body $L$, with equality only for ellipsoids. The next theorem says that in high dimensions there is almost equality for all intersection bodies of convex bodies.
+
+\begin{theorem}\label{thm:vp}
+There is an absolute constant $C$ such that for all $n\ge2$ and all origin-symmetric convex bodies $K\subset\R^n$
+\[
+|IK|\,|(IK)^\circ|\ \ge\ \Bigl(1-\frac{C(\log n)^2}n\Bigr)\,\kappa_n^2 .
+\]
+\end{theorem}
+
+The power of $n$ seems to be right, see Remark~\ref{rem:sharp}(a). The inequality
+\begin{equation}\label{eq:S}
+|IK|\,|(IK)^\circ|\ge|K|\,|K^\circ|\qquad\text{for all origin-symmetric convex bodies }K\subset\R^n,\ n\ge3,
+\end{equation}
+with equality only for ellipsoids, was conjectured in \cite[Conjecture~S]{Iv1}. It would give a positive answer to both problems in every dimension, because the solutions of \eqref{P5} and of \eqref{P8} satisfy $|IK|\,|(IK)^\circ|\le|K|\,|K^\circ|$. Theorem~\ref{thm:vp} shows that \eqref{eq:S} is true for every $K$ with $|K|\,|K^\circ|\le(1-C(\log n)^2/n)\,\kappa_n^2$. We do not prove \eqref{eq:S} for the other bodies.
+
+Our last theorem contains Theorems~\ref{thm:p5} and~\ref{thm:p8}. For origin-symmetric convex bodies $K,L\subset\R^n$ let $V_1(K,L)=\frac1n\int_{\sph}h_L\,dS_K$ be the mixed volume, and let
+\begin{equation}\label{eq:deficits}
+\cD(K)=\log\frac{\kappa_n^2}{|K|\,|K^\circ|},\qquad\cD(K,L)=\log\frac{V_1(K,L)^n}{|K|^{n-1}\,|L|}.
+\end{equation}
+By the Blaschke--Santal\'o inequality $\cD(K)\ge0$, with equality only for ellipsoids. By Minkowski's first inequality $\cD(K,L)\ge0$, with equality only if $L$ is a dilate of $K$.
+
+\begin{theorem}\label{thm:ineq}
+There are absolute constants $C$ and $n_0$ such that for all $n\ge n_0$ and all origin-symmetric convex bodies $K\subset\R^n$
+\[
+\cD(IK)\ \le\ \frac{C(\log n)^3}n\;\cD\bigl(K,(IK)^\circ\bigr).
+\]
+\end{theorem}
+
+If $K$ satisfies \eqref{P5}, then $K$ is a dilate of $(IK)^\circ$, so the right side is $0$. If $K$ satisfies \eqref{P8}, then a short computation with H\"older's inequality gives $\cD(K,(IK)^\circ)\le\cD(IK)$; since the factor in Theorem~\ref{thm:ineq} is smaller than $1$ for large $n$, both sides are $0$. In both cases it follows that $K$ is an ellipsoid. The theorem also contains a stability estimate for Problem~5: if $n\ge n_0$ and $C_1\le h_KA_K\le C_2$ on $\sph$ with positive constants $C_1$ and $C_2$, then
+\begin{equation}\label{eq:stab}
+\cD(IK)\le C(\log n)^3\,\log\frac{C_2}{C_1}.
+\end{equation}
+The factor in Theorem~\ref{thm:ineq} cannot be smaller than of the order $n^{-2}$; see Remark~\ref{rem:order}.
+
+\subsection{What was known}\label{ss:known}
+\emph{The two problems.} In the plane the answer to Problem~5 is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. The answer to Problem~8 is positive in the plane; this was stated in \cite{BP56,Pet55}, and a proof is in \cite[Theorem~6.2]{BMS19}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a solution of \eqref{P5} or of \eqref{P8} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; how close it has to be depends on $n$. See also their survey \cite{ANRY23}. Solutions of \eqref{P5} or \eqref{P8} that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular bodies of revolution, are ellipsoids \cite{Iv2}.
+For $n=3$ and $n=4$ the answer to Problem~8 is positive for all bodies \cite{Iv3}; the proof for $n=4$ is computer-assisted. Unrefereed notes \cite{OMN26} contain further partial results on Problem~5, on the regularity of solutions and on solutions that are $\ell_p$-sums. We found no result on either problem for general bodies in high dimensions.
+
+\emph{Related equations and operators.} Milman, Shabelman and Yehudayoff \cite{MSY25} proved that for $n\ge3$ the equation $I^2K=cK$ is satisfied only by centred ellipsoids; for other operators of this kind see Lin and Xiong \cite{LX25} and Lin and Tang \cite{LT26}. These equations involve only the radial function. About Problem~5 they write: ``We do not see how to extend our results in this direction'' \cite[Section~9.2]{MSY25}. Fish, Nazarov, Ryabogin and Zvavitch \cite{FNRZ11} proved that the bodies $I^mK$ converge to the ball in the Banach--Mazur distance if $K$ is close to the ball. The use of a position in which certain harmonics of degree $2$ vanish is from \cite{FNRZ11} and \cite{ANRY21}. Local theorems of a similar kind are known for projection bodies (Saroglou and Zvavitch \cite{SZ17}) and for centroid bodies (Reuter \cite{Reu26}).
+
+\emph{Volume products.} That the solutions of \eqref{P8} satisfy $|IK|\,|(IK)^\circ|\le|K|\,|K^\circ|$ is known in substance: it follows from inequalities of Lutwak \cite{Lut86}, see Ivaki \cite[Section~1]{Iva20} and \cite[Section~6]{Iv2}. The inequality \eqref{eq:S} was known for bodies close to an ellipsoid \cite{Iv3}.
+
+\emph{High dimensions.} Hensley \cite{Hen80} proved that $IK$ is within an absolute constant of an ellipsoid, for every $n$ and every $K$. For convex bodies of revolution Alfonseca and Kim \cite[Theorem~2]{AK15} proved that $I^2K$ is close to an ellipsoid in the Banach--Mazur distance if $n$ is large. This is not true for $IK$ \cite[Remark~3]{AK15}. Theorem~\ref{thm:vp} does not contradict this, because it concerns only volumes. That in high dimensions most of the central sections of an isotropic convex body have almost the same volume follows from the central limit theorem for convex sets \cite{Kla07}.
+
+\emph{Transport maps.} It is well known that Minkowski's inequality and its stability can be proved with transport maps, see Figalli, Maggi and Pratelli \cite{FMP10}; for a recent sharp stability estimate see Liu, Xiong and Yang \cite{LXY26}. Eldan and Klartag \cite{EK14} combined transport maps with spectral estimates for log-concave measures in high dimensions. Lemma~\ref{lem:coupling} is in the spirit of these papers.
+
+Theorems~\ref{thm:p5}--\ref{thm:ineq} are new as far as we know.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+Let $\rho_K$ be the radial function of $K$, let $r$ be the function $\rho_K^{n-1}$ divided by its mean over the sphere, and let $G=\cR r$, where $\cR f(u)$ is the mean of $f$ over the great sphere $\sph\cap u^\perp$. So $A_K$ is a constant times $G$. On the spherical harmonics of even degree $k$ the operator $\cR$ is the multiplication by a number of the order $n^{-k/2}$. All integrals over the sphere are taken with respect to the normalized measure.
+
+\emph{The section function.} We choose a linear image of $K$ for which $r$ has no harmonic part of degree $2$; it is close to the isotropic position. The main estimate is
+\begin{equation}\label{eq:main}
+\cE:=\int_{\sph}|\nabla G|^2\ \le\ \frac{C(\log n)^2}{n^2}\qquad\text{for every }K .
+\end{equation}
+The function $r$ can be very far from a constant. But $\cE$ is a double integral of $r(u)r(v)$ against an explicit function of $\la u,v\ra$ whose Taylor coefficients of positive order are all positive. Moments of $\la u,v\ra$ with respect to $r(u)r(v)$ are moments of a log-concave vector, and this controls all harmonics of degree $\ge6$ at the same time. The part of degree $4$ is given by a quartic form with zero traces. Two applications of the Poincar\'e inequality for the uniform measure on $K$, with Klartag's bound for the constant, show that it is small.
+
+\emph{The energy inequality.} Let $M$ be the convex body with the support function $1/G$; it is a dilate of $(IK)^\circ$. Let $\psi$ and $\ph$ be the logarithms of its support function and its radial function on the sphere, and $b=\int(\psi-\ph)$. If $x$ is the boundary point of $M$ with the normal $u$ and $y$ the boundary point of $M^\circ$ with the normal $u$, then $\la x,y\ra\le1$. This gives the pointwise inequality $1-e^{-(\psi-\ph)}\le\la\nabla\psi,\nabla\ph\ra$. After an integration by parts we obtain $b\le C\cE$, up to a contribution of the harmonics of high degree, which is very small. By Jensen's inequality $|M|\,|M^\circ|\ge e^{-nb}\kappa_n^2$, and Theorem~\ref{thm:vp} follows.
+
+\emph{Problem 5.} If $K$ satisfies \eqref{P5}, then $K$ is a dilate of $M$. By the Blaschke--Santal\'o inequality for $M$ the function $\rho_M^n$ is close to a constant, with an error that is controlled by $\delta=nb$. Since $\cR$ is strongly smoothing, this gives $\cE\le Cn^{-2}\delta$. On the other hand $\delta\le Cn\,\cE$. For large $n$ this is possible only if $\delta=0$, and then $K$ is a ball.
+
+\emph{The general inequality.} For an arbitrary body $K$ we compare $r$ with the corresponding function of $M$. The transport proof of Minkowski's inequality and Klartag's theorem give a coupling of the uniform distributions on $K$ and on the dilate of $M$ with the same volume, in which the two random points are close to each other: the mean square of their distance, truncated at $1$, is at most $C\,\cD(K,M)\log n$. We insert this in the double integral for $\cE$. For the difference of the two functions it becomes a mean of second differences for two independent copies of the coupling, and so it is bounded by a small multiple of $\cD(K,M)$.
+
+\subsection{What remains open}\label{ss:open}
+Problem~5 is open for $3\le n<n_0$, and Problem~8 is open for $5\le n<n_0$, except for bodies that are close to an ellipsoid and for bodies with the symmetries mentioned above. It would be interesting to find a proof that gives a reasonable value of $n_0$. In principle all steps of our proofs are effective, but the constants are large. We do not know the right order of the factor in Theorem~\ref{thm:ineq}. The inequality \eqref{eq:S} is open for bodies whose volume product is almost maximal and which are not close to an ellipsoid in the sense of \cite{Iv3}.
+
+\subsection{Organization}
+Section~\ref{s:prel} contains notation and tools. In Section~\ref{s:pos} we choose the position, and in Section~\ref{s:sec} we prove \eqref{eq:main}. Section~\ref{s:energy} contains the energy inequality and the proof of Theorem~\ref{thm:vp}. Theorem~\ref{thm:p5} is proved in Section~\ref{s:p5}, and Theorems~\ref{thm:ineq} and~\ref{thm:p8} in Section~\ref{s:p8}. Section~\ref{s:nec} contains a necessary condition for the solutions of \eqref{P5} in every dimension $n\ge3$.
+
+\section{Notation and tools}\label{s:prel}
+
+\subsection{Conventions}\label{ss:conv}
+The letters $C$ and $c$ denote positive absolute constants, which may change from line to line; $C_p$, $C_{k,p}$ and so on depend only on the indices. A \emph{body} is an origin-symmetric convex body in $\R^n$. Except in Section~\ref{s:nec} we always assume that $n$ is larger than an absolute constant, which is increased finitely many times. In statements with parameters we write $n\ge n(p)$. In the proofs of the theorems all parameters are fixed numbers.
+
+Let $\sigma$ be the rotation invariant probability measure on $\sph$; so $du=n\kappa_n\,d\sigma$. \emph{All integrals over the sphere without a measure are with respect to $\sigma$}, and $\|f\|_p$ is the norm in $L^p(\sigma)$, $\|f\|=\|f\|_2$. By $\nabla$ and $\Delta$ we denote the gradient and the Laplacian on $\sph$. The letters $\E$ and $\Pb$ refer to random vectors in $\R^n$.
+
+For a body $K$ let $h_K$ be the support function, $\rho_K$ the radial function, $\|\cdot\|_K$ the norm with unit ball $K$, and $K^\circ$ the polar body. So $\rho_K(u)=\|u\|_K^{-1}$ and $\rho_{K^\circ}=1/h_K$ on $\sph$. We have $\rho_K\le h_K$, $\min\rho_K=\min h_K$ and $\max\rho_K=\max h_K$. Let $\cR f(u)$ be the mean of $f$ over $\sph\cap u^\perp$. In polar coordinates
+\begin{equation}\label{eq:vol}
+|K|=\kappa_n\int\rho_K^n=\frac1n\int_{\sph}h_K\,dS_K,\qquad|K^\circ|=\kappa_n\int h_K^{-n},\qquad A_K=\kappa_{n-1}\cR(\rho_K^{n-1}).
+\end{equation}
+For the facts of convex geometry that we use without a reference see \cite{Sch14}. The deficits $\cD(K)$ and $\cD(K,L)$ are defined in \eqref{eq:deficits}. We have $\cD(K)=\cD(K^\circ)$, and $\cD(K,L)$ does not change if $K$ or $L$ is replaced by a dilate.
+
+\subsection{Spherical harmonics}\label{ss:harm}
+Let $\cH_k$ be the space of the spherical harmonics of degree $k$, and let $f_k$ be the orthogonal projection of $f\in L^2(\sigma)$ to $\cH_k$. If $f$ is even, then $f_k=0$ for all odd $k$. On $\cH_k$ we have $-\Delta=\nu_k:=k(k+n-2)$. So
+\[
+\|\nabla f\|^2=\sum_k\nu_k\|f_k\|^2,\qquad\|\Delta f\|^2=\sum_k\nu_k^2\|f_k\|^2 .
+\]
+The space $\cH_2$ consists of the functions $u\mapsto\la Nu,u\ra$ with a symmetric matrix $N$ of trace $0$. On $\cH_k$ the operator $\cR$ is the multiplication by a number $\mu_k$. We have $\mu_k=0$ for odd $k$, and for even $k$
+\begin{equation}\label{eq:mu}
+\mu_k=(-1)^{k/2}\,\frac{1\cdot3\cdots(k-1)}{(n-1)(n+1)\cdots(n+k-3)}\ne0 .
+\end{equation}
+For even $k\ge2$ and $n\ge7$,
+\[
+\frac{\nu_{k+2}\,|\mu_{k+2}|}{\nu_k\,|\mu_k|}=\frac{(k+2)(k+1)(k+n)}{k(k+n-2)(k+n-1)}\le1 ,
+\]
+because the denominator minus the numerator is $(n-6)k^2+n\bigl((n-6)k-2\bigr)\ge0$. Moreover $|\mu_{k+2}|\le|\mu_k|$. Hence
+\begin{equation}\label{eq:four}
+\nu_k\,\mu_k^2\le\nu_4\,\mu_4^2\le Cn^{-3}\quad\text{for even }k\ge4,\qquad\nu_k^2\,\mu_k^2\le\nu_8^2\,\mu_8^2\le Cn^{-6}\quad\text{for even }k\ge8 .
+\end{equation}
+
+\begin{lemma}\label{lem:hyper}
+Let $k$ be even, let $P$ be a sum of spherical harmonics of even degrees at most $k$, and let $q\ge2$. Then $\|P\|_q\le(q-1)^{k/2}\|P\|_2$.
+\end{lemma}
+\begin{proof}
+We multiply the components of $P$ by powers of $|x|^2$ and get a homogeneous polynomial $\widetilde P$ of degree $k$ that coincides with $P$ on $\sph$. Let $g$ be a standard Gaussian vector in $\R^n$. As $|g|$ and $g/|g|$ are independent, $\E|\widetilde P(g)|^q=\E|g|^{kq}\,\|P\|_q^q$. By Gaussian hypercontractivity
+\[
+(\E|g|^{kq})^{1/q}\|P\|_q=(\E|\widetilde P(g)|^q)^{1/q}\le(q-1)^{k/2}(\E|\widetilde P(g)|^2)^{1/2}=(q-1)^{k/2}(\E|g|^{2k})^{1/2}\|P\|_2 ,
+\]
+and $(\E|g|^{kq})^{1/q}\ge(\E|g|^{2k})^{1/2}$.
+\end{proof}
+
+\subsection{Log-concave measures}\label{ss:lc}
+A probability measure on $\R^m$ is \emph{log-concave} if it has a density of the form $e^{-V}$ with a convex function $V:\R^m\to(-\infty,\infty]$. The uniform measure on a convex body is log-concave, and marginals of log-concave measures are log-concave. A random vector is \emph{isotropic} if it has mean $0$ and covariance matrix $\Id$. We use the following facts.
+
+(B) (Borell \cite{Bor74}.) If $\xi$ is a real random variable with a symmetric log-concave density, then $\E|\xi|^p\le C_p(\E\xi^2)^{p/2}$ for $p\ge1$.
+
+(D) If a log-concave random vector in $\R^m$ has a covariance matrix that is at least $c_1\Id$, then its density is at most $C_{m,c_1}$ \cite[Theorem~5.14]{LV07}. If a symmetric log-concave density $f$ on $\R$ has the variance $v$, then $\frac1{12}\le vf(0)^2\le\frac12$ \cite{Hen80,Fra99}.
+
+(K) (Klartag \cite[Theorem~1.2]{Kla23}.) If $X$ is an isotropic log-concave random vector in $\R^n$, $n\ge2$, $F$ is a locally Lipschitz function and $\mu$ is a median of $F(X)$, then
+\[
+\E|F(X)-\mu|\le C(\log n)^{1/2}\,\E|\nabla F(X)|,\qquad\Var F(X)\le\Lambda\,\E|\nabla F(X)|^2\quad\text{with }\Lambda=C\log n .
+\]
+In \cite{Kla23} the first inequality is stated in the equivalent form of an isoperimetric inequality; the second one follows from it by Cheeger's inequality \cite[(1.4)]{Kla23}. We take $\Lambda\ge1$. If the covariance matrix of $X$ is not $\Id$ but at most $C\Id$, then the same is true with other constants.
+
+(CW) (Carbery and Wright \cite[Theorem~8]{CW01}.) If $X$ is a log-concave random vector in $\R^n$, $Q$ is a polynomial of degree at most $k$ and $p\ge1$, then $(\E|Q(X)|^p)^{1/p}\le C_{k,p}\,\E|Q(X)|$. (In \cite{CW01} the inequality $(\E|Q(X)|^p)^{1/(kp)}\,\alpha^{-1/k}\,\Pb(|Q(X)|\le\alpha)\le Ckp$ is proved for all $\alpha>0$; we take $\alpha=2\,\E|Q(X)|$.)
+
+\begin{lemma}\label{lem:neg}
+Let $p\ge1$ be an integer and $0<c_1\le1$. Let $Z$ be a symmetric log-concave random vector in $\R^N$, and let $e_1,\dots,e_L$ be orthonormal vectors, $L\ge c_1N$, such that the covariance matrix of $(\la Z,e_i\ra)_{i\le L}$ is at least $c_1\Id$. If $N\ge n(p,c_1)$, then $\E|Z|^{-p}\le C_{p,c_1}N^{-p/2}$.
+\end{lemma}
+\begin{proof}
+We choose $m=\lfloor L/(p+1)\rfloor$ disjoint groups of $p+1$ of the vectors $e_i$, and let $Z_1,\dots,Z_m$ be the projections of $Z$ to their linear spans. By (D) the densities of the vectors $Z_j$ are at most $C_{p,c_1}$, so $\E|Z_j|^{-p}\le C_{p,c_1}$. Since $t\mapsto t^{-p/2}$ is convex, $|Z|^{-p}\le\bigl(\sum_j|Z_j|^2\bigr)^{-p/2}\le m^{-p/2}\cdot\frac1m\sum_j|Z_j|^{-p}$.
+\end{proof}
+
+\subsection{Linear maps}\label{ss:lin}
+We extend $h_K$ and $A_K$ to $\R^n\setminus\{0\}$ as homogeneous functions of the degrees $1$ and $-1$. For $T\in\GL(n)$ let $T^*$ be the transposed matrix.
+
+\begin{lemma}\label{lem:lin}
+Let $K$ be a body and $T\in\GL(n)$. Then $h_{TK}(x)=h_K(T^*x)$ and $A_{TK}(x)=|\det T|\,A_K(T^*x)$ for $x\ne0$, and $(I(TK))^\circ=|\det T|^{-1}\,T(IK)^\circ$. If $K$ satisfies \eqref{P5}, then so does $TK$. The numbers $\cD(IK)$ and $\cD(K,(IK)^\circ)$ do not change if $K$ is replaced by $TK$.
+\end{lemma}
+\begin{proof}
+The first formula is clear, and the second one follows from $A_K(x)=\lim_{\eps\to0}\frac1{2\eps}|\{y\in K:|\la x,y\ra|\le\eps\}|$. So $h_{TK}A_{TK}$ is constant if $h_KA_K$ is constant. The support function of $(IK)^\circ$ is $1/A_K$, and this gives the formula for $(I(TK))^\circ$. The volume product is invariant under linear maps, and $V_1(TK,TL)=|\det T|\,V_1(K,L)$.
+\end{proof}
+
+
+\section{The position}\label{s:pos}
+
+\begin{proposition}\label{prop:pos}
+Let $n\ge n_1$. Every body in $\R^n$ has a linear image $K$ such that a random vector $X$ that is uniformly distributed in $K$ has the following properties, where $a=\E|X|^{-1}$:
+\begin{enumerate}
+\item[(i)] $\E\,|X|^{-3}X\otimes X=\frac an\Id$;
+\item[(ii)] $c\le\E\la X,e\ra^2\le C$ for all $e\in\sph$.
+\end{enumerate}
+\end{proposition}
+
+We say that $K$ is \emph{nearly isotropic} if it has the property (ii), and that $K$ is \emph{in good position} if it has the properties (i) and (ii). The constants in the statements below depend on the constants $c$ and $C$ in (ii). We need these statements for $K$ and, in Sections~\ref{s:p5} and~\ref{s:p8}, for one more body, which has the property (ii) with other absolute constants.
+
+\begin{proof}
+Let $K_0$ be an isotropic linear image of the given body, that is, $\E X_0\otimes X_0=\Id$ for a vector $X_0$ that is uniformly distributed in $K_0$. For $T\in\SL(n)$ let
+\[
+F(T)=\E|TX_0|^{-1} .
+\]
+Let $s_1\ge\dots\ge s_n>0$ be the singular values of $T$, so $\prod_is_i=1$, and let $Y=TX_0$. In a suitable orthonormal basis the coordinates of $Y$ are $s_i\xi_i$, where $(\xi_1,\dots,\xi_n)$ is an isotropic log-concave vector. By (D) the densities of the variables $\xi_i$ and of the pairs $(\xi_i,\xi_j)$, $i\ne j$, are bounded by $C$.
+
+\emph{Step 1: the maximum of $F$.} We have
+\begin{equation}\label{eq:F}
+F(T)\le\E\,(s_1^2\xi_1^2+s_2^2\xi_2^2)^{-1/2}\le\frac C{s_1}\Bigl(1+\log\frac{s_1}{s_2}\Bigr)\le\frac C{s_1}(1+\log s_1) .
+\end{equation}
+For the second inequality we distinguish three cases. If $|\xi_1|\ge1$, then the random variable is at most $1/s_1$. The part $|\xi_1|<1\le|\xi_2|$ contributes at most $C\int_{-1}^1(s_1^2x^2+s_2^2)^{-1/2}dx\le\frac C{s_1}(1+\log\frac{s_1}{s_2})$. The part $|\xi_1|,|\xi_2|<1$ contributes at most
+\[
+C\int_{-1}^1\int_{-1}^1(s_1^2x^2+s_2^2y^2)^{-1/2}\,dx\,dy\le\frac C{s_1}\int_{-1}^1\Bigl(1+\log\frac{s_1}{s_2|y|}\Bigr)dy .
+\]
+The third inequality in \eqref{eq:F} holds because $s_2^{n-1}\ge s_2\cdots s_n=1/s_1$ and $s_1\ge1$, so $s_2\ge1/s_1$. The function $F$ is continuous on $\SL(n)$ by dominated convergence. By \eqref{eq:F}, $F(T)\to0$ for $s_1\to\infty$, and the sets $\{T\in\SL(n):s_1\le R\}$ are compact. So $F$ attains its maximum. From now on let $T$ be a point of maximum, $K=TK_0$ and $X=Y=TX_0$. If $N$ is a symmetric matrix with $\tr N=0$, then $\tau\mapsto F(e^{\tau N}T)$ has a maximum at $\tau=0$. Its derivative there is $-\E|X|^{-3}\la NX,X\ra$, so this number is $0$. Hence $\E|X|^{-3}X\otimes X$ is a multiple of $\Id$. The trace gives (i).
+
+\emph{Step 2: bounds for the numbers $s_i$.} Let $V=\E|X|^2=\sum_is_i^2$. By (i), for every $i$
+\begin{equation}\label{eq:an}
+\frac an=s_i^2\,\E\,|X|^{-3}\xi_i^2 .
+\end{equation}
+We have $a=F(T)\ge F(\Id)\ge(\E|X_0|^2)^{-1/2}=n^{-1/2}$. For $\lambda>0$, $\Pb(|X|>\lambda V^{1/2})\le\lambda^{-2}$, and $\E\xi_i^4\le C$ by (B). So for a suitable absolute constant $\lambda$ the part $|X|\le\lambda V^{1/2}$ contributes at least $\frac12$ to $\E\xi_i^2=1$, and \eqref{eq:an} gives
+\begin{equation}\label{eq:an2}
+\frac an\ge c\,s_i^2V^{-3/2} .
+\end{equation}
+
+\emph{We have $s_1^2\le V/2$.} Otherwise $\frac an\ge c/s_1$ by \eqref{eq:an2}, and \eqref{eq:F} gives $n\le C(1+\log s_1)$. But $n^{-1/2}\le a$ and \eqref{eq:F} also give $s_1\le Cn^{1/2}(1+\log s_1)$, so $s_1\le Cn$. For large $n$ this is a contradiction.
+
+\emph{We have $a\le CV^{-1/2}$.} Let $W=\sum_{j\le n/2}s_{2j}^2$. Then $2W\ge\sum_{i\ge2}s_i^2=V-s_1^2\ge V/2$. Since $|X|^2\ge\sum_{j\le n/2}s_{2j}^2(\xi_{2j-1}^2+\xi_{2j}^2)$ and $t\mapsto t^{-1/2}$ is convex,
+\[
+\E|X|^{-1}\le W^{-1/2}\sum_{j\le n/2}\frac{s_{2j}^2}W\,\E(\xi_{2j-1}^2+\xi_{2j}^2)^{-1/2}\le CW^{-1/2}.
+\]
+
+As $a\ge n^{-1/2}$, it follows that $V\le Cn$, and then \eqref{eq:an2} gives $s_i^2\le C\frac anV^{3/2}\le CV/n\le C$ for all $i$. This is the upper bound in (ii).
+
+\emph{The lower bound in \textup{(ii)}.} By the inequality between the arithmetic and the geometric mean $V\ge n$. Since $s_i^2\le C$ for all $i$, at least $cn$ of the numbers $s_i^2$ are at least $\frac12$. So Lemma~\ref{lem:neg} gives $\E|X|^{-6}\le Cn^{-3}$, and by \eqref{eq:an} and the Cauchy--Schwarz inequality
+\[
+n^{-3/2}\le\frac an\le s_i^2\,(\E|X|^{-6})^{1/2}(\E\xi_i^4)^{1/2}\le C\,s_i^2\,n^{-3/2}.
+\]
+So $s_i^2\ge c$ for all $i$.
+\end{proof}
+
+For a body $K$ let
+\begin{equation}\label{eq:rG}
+r=\frac{\rho_K^{n-1}}{\int\rho_K^{n-1}},\qquad G=\cR r,\qquad\text{so}\quad\int r=\int G=1,\quad A_K=\kappa_{n-1}\Bigl(\int\rho_K^{n-1}\Bigr)G .
+\end{equation}
+These functions do not change if $K$ is replaced by $\lambda K$, $\lambda>0$.
+
+\begin{lemma}\label{lem:basic}
+Let $K$ be nearly isotropic, let $X$ be uniformly distributed in $K$, and $a=\E|X|^{-1}$. Let $p,q\ge0$ and $k\ge1$ be integers, and let $n\ge n(p,q,k)$. For $u\in\sph$ let $P_u$ be the orthogonal projection to $u^\perp$.
+\begin{enumerate}
+\item[(a)] $\E|\la X,u\ra|^p\le C_p$, $\E|X|^p\le C_pn^{p/2}$, $\E|X|^{-p}\le C_pn^{-p/2}$, $\E|P_uX|^{-p}\le C_pn^{-p/2}$ for $u\in\sph$, and $cn^{-1/2}\le a\le Cn^{-1/2}$.
+\item[(b)] $\int rF=a^{-1}\,\E\bigl[|X|^{-1}F(X/|X|)\bigr]$ for all Borel functions $F\ge0$ on $\sph$. If $K$ is in good position, then $r_2=0$.
+\item[(c)] For all $u\in\sph$ the mean of $|\la w,u\ra|^p\,(1-\la w,u\ra^2)^{-q/2}$ is at most $C_{p,q}\,n^{-p/2}$, both for the random vector $w=X/|X|$ and with respect to $r(w)\,d\sigma(w)$.
+\item[(d)] $c\le G\le C$ on $\sph$.
+\item[(e)] $\Var F(X)\le\Lambda\,\E|\nabla F(X)|^2$ with $\Lambda=C\log n$ for all functions $F$ in the Sobolev space $W^{1,2}(K)$.
+\item[(f)] If $P\ge0$ is a polynomial of degree at most $k$ on $\R^n$ and $s$ is an integer with $|s|\le k$, then
+\[
+\E P(X)^2\le C_k\bigl(\E P(X)\bigr)^2\qquad\text{and}\qquad C_k^{-1}n^{s/2}\,\E P(X)\le\E\,|X|^sP(X)\le C_k\,n^{s/2}\,\E P(X).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The first two inequalities follow from (B), (ii) and Minkowski's inequality, the next two from Lemma~\ref{lem:neg} for $X$ and for the vector $P_uX$ in $u^\perp$. Finally $a\ge(\E|X|^2)^{-1/2}\ge cn^{-1/2}$.
+
+(b) The formula is integration in polar coordinates. For a symmetric matrix $N$ with $\tr N=0$ it gives $\int r(w)\la Nw,w\ra\,d\sigma(w)=a^{-1}\E|X|^{-3}\la NX,X\ra=0$ if (i) holds. So $r_2=0$.
+
+(c) For $w=X/|X|$ we have $1-\la w,u\ra^2=|P_uX|^2/|X|^2$. So by (b) the two means are
+\[
+\E\bigl[|\la X,u\ra|^p\,|X|^{q-p}\,|P_uX|^{-q}\bigr]\qquad\text{and}\qquad a^{-1}\,\E\bigl[|\la X,u\ra|^p\,|X|^{q-p-1}\,|P_uX|^{-q}\bigr],
+\]
+and the claim follows from (a) and H\"older's inequality with three factors.
+
+(d) $A_K(u)/|K|$ is the value at $0$ of the density of $\la X,u\ra$. By (D) and (ii) it is between $c$ and $C$. As $\int G=1$, the claim follows from \eqref{eq:rG}.
+
+(e) This is (K), because the covariance matrix of $X$ is at most $C\Id$ and the locally Lipschitz functions are dense in $W^{1,2}(K)$.
+
+(f) The first inequality is (CW). With (a) and the Cauchy--Schwarz inequality it gives $\E|X|^sP(X)\le(\E|X|^{2s})^{1/2}(\E P(X)^2)^{1/2}\le C_kn^{s/2}\,\E P(X)$. We use this for $-s$ and get
+\[
+\E P(X)\le\bigl(\E|X|^sP(X)\bigr)^{1/2}\bigl(\E|X|^{-s}P(X)\bigr)^{1/2}\le\bigl(\E|X|^sP(X)\bigr)^{1/2}\bigl(C_kn^{-s/2}\,\E P(X)\bigr)^{1/2},
+\]
+which is the lower bound.
+\end{proof}
+
+\section{The section function}\label{s:sec}
+
+For a bounded Borel function $f$ on $\sph$ let
+\begin{equation}\label{eq:N}
+\cN(f)=\sum_{k\ge4}\nu_k\,\mu_k^2\,\|f_k\|^2+\sum_{k\ge8}\nu_k^2\,\mu_k^2\,\|f_k\|^2 .
+\end{equation}
+The function $\cN^{1/2}$ is a seminorm, so $\cN(f+g)\le2\cN(f)+2\cN(g)$. If $K$ is in good position, then $r_2=0$ and
+\[
+\cE:=\int|\nabla G|^2=\sum_{k\ge4}\nu_k\,\mu_k^2\,\|r_k\|^2\le\cN(r).
+\]
+In this section we prove that $\cN(r)\le C(\log n)^2n^{-2}$. This contains \eqref{eq:main}. The second sum in \eqref{eq:N} is needed for technical reasons in Section~\ref{s:energy}.
+
+\subsection{Expansion in powers of the scalar product}\label{ss:kernel}
+\begin{lemma}\label{lem:kernel}
+Let $n\ge6$. For integers $j\ge0$ and even $k\ge0$ there are numbers $\gamma_{k,j}\ge0$, with $\gamma_{k,j}=0$ for $k>2j$, such that for every bounded Borel function $f$ on $\sph$
+\begin{equation}\label{eq:gamma}
+\iint f(u)f(v)\la u,v\ra^{2j}\,d\sigma(u)\,d\sigma(v)=\sum_k\gamma_{k,j}\|f_k\|^2 .
+\end{equation}
+There are numbers $b_j$, $j\ge1$, with $0<b_j\le Cn\sqrt j$ such that
+\begin{equation}\label{eq:bj}
+\nu_k\,\mu_k^2=\sum_{j\ge k/2}b_j\,\gamma_{k,j}\qquad\text{for all even }k\ge2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\pi$ be the distribution of $\la u,v\ra$ for independent random points $u,v\in\sph$ with the distribution $\sigma$. It has a density proportional to $(1-t^2)^{(n-3)/2}$ on $[-1,1]$. Let $p_k$ be the Legendre polynomial of degree $k$ in dimension $n$, so $p_k(1)=1$ and $|p_k|\le1$ on $[-1,1]$. By the Funk--Hecke formula, for $g\in L^1(\pi)$ the operator $f\mapsto\int g(\la u,v\ra)f(v)\,d\sigma(v)$ is the multiplication by $\lambda_k(g)=\int gp_k\,d\pi$ on $\cH_k$.
+
+Let $\gamma_{k,j}=\lambda_k(t^{2j})$; these numbers are $0$ for odd $k$. This gives \eqref{eq:gamma}. As $\la u,v\ra^{2j}=\la u^{\otimes2j},v^{\otimes2j}\ra$, the left side of \eqref{eq:gamma} is $\bigl|\int f(u)\,u^{\otimes2j}d\sigma(u)\bigr|^2\ge0$, so $\gamma_{k,j}\ge0$. The function $\la\cdot,v\ra^{2j}$ is a polynomial of degree $2j$ on $\sph$, so $\gamma_{k,j}=0$ for $k>2j$.
+
+Now we find the kernel of $\cR^2$. If $w$ is uniformly distributed in $\sph\cap u^\perp$ and then $v$ in $\sph\cap w^\perp$, then $t=\la u,v\ra$ has a density proportional to $(1-t^2)^{(n-4)/2}$, because $u$ is a unit vector in the $(n-1)$-dimensional space $w^\perp$. So $\cR^2$ has the kernel $H(\la u,v\ra)$ with $H(t)=c_n(1-t^2)^{-1/2}$ and $c_n=(\int(1-t^2)^{-1/2}d\pi)^{-1}\le1$, and $\lambda_k(H)=\mu_k^2$. For functions of $t=\la u,v\ra$ the Laplacian in $u$ is $\mathcal Lg=(1-t^2)g''-(n-1)tg'$, and $\mathcal Lp_k=-\nu_kp_k$. A computation gives
+\[
+-\mathcal LH=c_n(1-t^2)^{-3/2}\bigl((n-3)t^2-1\bigr)=:J(t).
+\]
+The operator $\mathcal L$ is symmetric with respect to $\pi$, and since $(1-t^2)^{(n-1)/2}\bigl(|H(t)|+|H'(t)|\bigr)\to0$ for $t\to\pm1$, there are no boundary terms. So $\lambda_k(J)=\nu_k\mu_k^2$. Let $(1-t^2)^{-3/2}=\sum_ja_jt^{2j}$; then $a_0=1$, $a_j/a_{j-1}=1+\frac1{2j}$ and $a_j\le C\sqrt{j+1}$. So $J(t)=-c_n+\sum_{j\ge1}b_jt^{2j}$ with $b_j=c_n\bigl((n-3)a_{j-1}-a_j\bigr)$. As $a_j\le\frac32a_{j-1}$, we have $0<b_j\le Cn\sqrt j$. Since $\int t^{2j}d\pi$ decreases like $j^{-(n-1)/2}$, the series can be integrated term by term against $p_k$. For $k\ge2$ the constant term gives $0$, and \eqref{eq:bj} follows.
+\end{proof}
+
+For integers $m\ge1$ let
+\begin{equation}\label{eq:P}
+P_1(t)=\sum_{j\ge m}b_j\,t^{2j},\qquad P_2(t)=\sum_{j\ge m}4j^2n\,b_j\,t^{2j}\qquad(|t|<1).
+\end{equation}
+
+\begin{lemma}\label{lem:sum}
+Let $m\ge1$ be an integer and $n\ge n(m)$. For every bounded Borel function $f$ on $\sph$ and $\ell\in\{1,2\}$
+\begin{equation}\label{eq:quad}
+\sum_{k\ge2m}\nu_k^\ell\,\mu_k^2\,\|f_k\|^2\le\iint f(u)f(v)\,P_\ell(\la u,v\ra)\,d\sigma(u)\,d\sigma(v).
+\end{equation}
+Moreover, $|P_\ell^{(i)}(t)|\le C_m\,n^\ell\,|t|^{2m-i}\,(1-t^2)^{-6}$ for $|t|<1$ and the derivatives of order $i\in\{0,1,2\}$.
+\end{lemma}
+\begin{proof}
+If $\gamma_{k,j}\ne0$, then $k\le2j$ and $\nu_k\le2j(2j+n-2)\le4j^2n$. So by \eqref{eq:bj} and \eqref{eq:gamma}
+\begin{align*}
+\sum_{k\ge2m}\nu_k^\ell\mu_k^2\|f_k\|^2&\le\sum_{k\ge2m}\ \sum_{j\ge k/2}(4j^2n)^{\ell-1}b_j\,\gamma_{k,j}\|f_k\|^2\\
+&\le\sum_{j\ge m}(4j^2n)^{\ell-1}b_j\sum_k\gamma_{k,j}\|f_k\|^2=\iint f(u)f(v)P_\ell(\la u,v\ra)\,d\sigma(u)\,d\sigma(v).
+\end{align*}
+The coefficients of $P_\ell$ are at most $Cn^\ell j^{5/2}$. So $|P_\ell^{(i)}(t)|\le Cn^\ell\sum_{j\ge m}(2j)^ij^{5/2}|t|^{2j-i}\le C_mn^\ell|t|^{2m-i}\sum_{h\ge0}(h+1)^{9/2}t^{2h}$, and the last sum is at most $C(1-t^2)^{-11/2}$. In particular the double integral converges absolutely.
+\end{proof}
+
+\begin{lemma}\label{lem:high}
+Let $m\ge1$ be an integer, $n\ge n(m)$, let $K$ be nearly isotropic, $\omega\subset\sph$ a Borel set and $f$ a Borel function with $0\le f\le r\one_\omega$. Then
+\[
+\sum_{k\ge2m}\nu_k^\ell\,\mu_k^2\,\|f_k\|^2\le C_m\,n^{\ell-m}\int_\omega r\qquad\text{for }\ell\in\{1,2\}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:sum} and the Cauchy--Schwarz inequality the sum is, with $t=\la u,v\ra$, at most
+\[
+C_mn^\ell\iint_{\omega\times\omega}r(u)r(v)\,t^{2m}(1-t^2)^{-6}\,d\sigma\,d\sigma\le C_mn^\ell\Bigl(\int_\omega r\Bigr)\Bigl(\iint r(u)r(v)\,t^{4m}(1-t^2)^{-12}\,d\sigma\,d\sigma\Bigr)^{1/2}.
+\]
+By Lemma~\ref{lem:basic}(c) and $\int r=1$ the last factor is at most $C_mn^{-m}$.
+\end{proof}
+
+With $m=1$, $\ell=2$ and $f=r$ we see that $\Delta G\in L^2(\sigma)$. So $G$ belongs to the Sobolev space $W^{2,2}(\sph)$ for every $K$ in good position. No smoothness of $K$ is needed for this.
+
+\subsection{The part of degree four}\label{ss:four}
+Let $Q\in\cH_4$ with $\|Q\|=1$. Then $Q$ is the restriction to $\sph$ of a harmonic form of degree $4$, which we also denote by $Q$. Let $Q(x)=q(x,x,x,x)$ with a symmetric tensor $q=(q_{ijkl})$. That $Q$ is harmonic means that $\sum_iq_{iikl}=0$ for all $k,l$. Let $\|q\|^2=\sum q_{ijkl}^2$. For a standard Gaussian vector $g$ in $\R^n$ we have $\E Q(g)^2=24\|q\|^2$, because all traces vanish, and $\E Q(g)^2=\E|g|^8\cdot\|Q\|^2=n(n+2)(n+4)(n+6)$. So
+\begin{equation}\label{eq:q}
+\|q\|\le Cn^2 .
+\end{equation}
+Let $e_1,\dots,e_n$ be the standard basis, and let
+\[
+N(x)^2=\sum_{k,l}q(x,x,e_k,e_l)^2,\qquad V(x)^2=\sum_iq(x,x,x,e_i)^2,\qquad\widehat q(x)=\sum_{i,k,l}q(x,e_i,e_k,e_l)^2 .
+\]
+
+\begin{lemma}\label{lem:quartic}
+Let $K$ be in good position and let $X$ be uniformly distributed in $K$. Then
+\[
+\E\,\widehat q(X)\le C\|q\|^2,\qquad\E N(X)^2\le C\Lambda\|q\|^2,\qquad\E V(X)^2\le C\Lambda^2\|q\|^2,\qquad\E Q(X)^2\le C\Lambda^2n\,\|q\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+The function $\widehat q$ is a nonnegative quadratic form with the trace $\|q\|^2$, so the first inequality follows from Proposition~\ref{prop:pos}(ii). If $P$ is a homogeneous polynomial of degree $p\ge2$, then by Euler's relation $\la x,\nabla P\ra=pP$
+\begin{equation}\label{eq:euler}
+\bigl|\nabla(|x|^{-3}P)\bigr|^2=|x|^{-6}|\nabla P|^2-(6p-9)\,|x|^{-8}P^2\le|x|^{-6}|\nabla P|^2 ,
+\end{equation}
+and $|x|^{-3}P\in W^{1,2}(K)$ since $n\ge5$. Let $P_{kl}(x)=q(x,x,e_k,e_l)$ and $V_i(x)=q(x,x,x,e_i)$. By Proposition~\ref{prop:pos}(i) and $\sum_iq_{iikl}=0$
+\[
+\E\,|X|^{-3}P_{kl}(X)=\sum_{i,j}q_{ijkl}\,\E\,|X|^{-3}X_iX_j=\frac an\sum_iq_{iikl}=0 .
+\]
+So we can use the Poincar\'e inequality in Lemma~\ref{lem:basic}(e) for $|x|^{-3}P_{kl}$, and sum over $k,l$. Since $\sum_{k,l}|\nabla P_{kl}|^2=4\,\widehat q$, \eqref{eq:euler} and Lemma~\ref{lem:basic}(f) give
+\[
+\E\,|X|^{-6}N(X)^2\le4\Lambda\,\E\,|X|^{-6}\,\widehat q(X)\le C\Lambda\,n^{-3}\|q\|^2 .
+\]
+The functions $|x|^{-3}V_i$ are odd, so $\E|X|^{-3}V_i(X)=0$. As $\sum_i|\nabla V_i|^2=9N^2$, we get in the same way
+\[
+\E\,|X|^{-6}V(X)^2\le9\Lambda\,\E\,|X|^{-6}N(X)^2\le C\Lambda^2n^{-3}\|q\|^2 .
+\]
+By Lemma~\ref{lem:basic}(f) these are the second and the third inequality. Finally $Q(x)=\sum_ix_iV_i(x)$, so $Q(x)^2\le|x|^2V(x)^2$, and Lemma~\ref{lem:basic}(f) gives the last one.
+\end{proof}
+
+\begin{proposition}\label{prop:energy}
+If $K$ is in good position, then $\|r_4\|\le C\Lambda\sqrt n$ and $\cN(r)\le C\Lambda^2n^{-2}\le C(\log n)^2n^{-2}$.
+\end{proposition}
+\begin{proof}
+Let $Q\in\cH_4$ with $\|Q\|=1$ and $\int rQ=\|r_4\|$. By Lemma~\ref{lem:basic}(b),(f), Lemma~\ref{lem:quartic} and \eqref{eq:q}
+\[
+\|r_4\|=a^{-1}\,\E\,|X|^{-5}Q(X)\le a^{-1}\bigl(\E\,|X|^{-10}Q(X)^2\bigr)^{1/2}\le C\sqrt n\,\bigl(n^{-5}\,\Lambda^2n\,\|q\|^2\bigr)^{1/2}\le C\Lambda\sqrt n .
+\]
+So the term with $k=4$ in \eqref{eq:N} is at most $Cn^{-3}\cdot C\Lambda^2n$ by \eqref{eq:four}. The other terms of the first sum are at most $Cn^{-2}$ by Lemma~\ref{lem:high} with $m=3$, $\ell=1$, $f=r$, and the second sum is at most $Cn^{-2}$ by Lemma~\ref{lem:high} with $m=4$, $\ell=2$, $f=r$.
+\end{proof}
+
+\section{The energy inequality and the volume product}\label{s:energy}
+
+\subsection{A pointwise inequality}
+\begin{lemma}\label{lem:point}
+Let $L\subset\R^n$, $n\ge2$, be a convex body with $0$ in its interior, and let $\psi=\log h_L$ and $\ph=\log\rho_L$ on $\sph$. Then
+\begin{equation}\label{eq:point}
+1-e^{-(\psi-\ph)}\le\la\nabla\psi,\nabla\ph\ra\qquad\text{almost everywhere on }\sph .
+\end{equation}
+Equivalently, $\la\nabla h_L,\nabla\rho_L\ra\ge\rho_L\,(h_L-\rho_L)$ almost everywhere on $\sph$.
+\end{lemma}
+\begin{proof}
+The functions $h_L$ and $\|\cdot\|_L=h_{L^\circ}$ are convex and homogeneous of degree $1$ on $\R^n$. So for almost every $u\in\sph$ both are differentiable at $u$. Let $x$ and $y$ be their gradients in $\R^n$ at $u$. Then $x\in L$, $y\in L^\circ$, and
+\[
+x=h_L(u)\,u+\nabla h_L(u)=e^{\psi}(u+\nabla\psi),\qquad y=e^{-\ph}(u-\nabla\ph)
+\]
+at the point $u$. Hence $1\ge\la x,y\ra=e^{\psi-\ph}\bigl(1-\la\nabla\psi,\nabla\ph\ra\bigr)$.
+\end{proof}
+
+\subsection{The energy inequality}
+Let $K$ be in good position. By Busemann's theorem $x\mapsto|x|/A_K(x/|x|)$ is a norm on $\R^n$, and so is $x\mapsto|x|/G(x/|x|)$. Let $M$ be the body with
+\begin{equation}\label{eq:M}
+h_M=\frac1G\quad\text{on }\sph,\qquad\psi=\log h_M=-\log G,\qquad\ph=\log\rho_M,\qquad d=\psi-\ph\ge0,\qquad b=\int d .
+\end{equation}
+Then $\rho_{M^\circ}=G$, so $M$ is a dilate of $(IK)^\circ$. By Lemma~\ref{lem:basic}(d) the body $M$ lies between two balls whose radii are bounded from above and below by absolute constants. Therefore $0\le d\le C$, and the functions $\psi$ and $\ph$ are Lipschitz. Moreover $\psi\in W^{2,2}(\sph)$, because $G\in W^{2,2}(\sph)$ and $G\ge c$, and
+\begin{equation}\label{eq:Delta}
+|\nabla\psi|=\frac{|\nabla G|}G\le C|\nabla G|,\qquad\Delta\psi=-\frac{\Delta G}G+\frac{|\nabla G|^2}{G^2}.
+\end{equation}
+
+\begin{proposition}\label{prop:b}
+If $K$ is in good position, then $b\le C\,\cN(r)$.
+\end{proposition}
+\begin{proof}
+Since $0\le d\le C$, we have $d\le C(1-e^{-d})$. By \eqref{eq:point}, $\nabla\ph=\nabla\psi-\nabla d$ and \eqref{eq:Delta}
+\begin{equation}\label{eq:b2}
+b\le C\int\la\nabla\psi,\nabla\ph\ra=C\|\nabla\psi\|^2+C\int d\,\Delta\psi\le C\cE+C\int d\,|\Delta G| .
+\end{equation}
+If $\cE=0$, then $G$ is constant, $M$ is a ball and $b=0$. If $b\le\cE$, there is nothing to prove. So let $b>\cE>0$. Let $D_1$ be the sum of the parts of $\Delta G$ of the degrees $4$ and $6$, and $D_2=\Delta G-D_1$. As $r_2=0$, we have $\|D_2\|^2=\sum_{k\ge8}\nu_k^2\mu_k^2\|r_k\|^2\le\cN(r)$, and since $0\le d\le C$
+\[
+\int d\,|D_2|\le\|d\|\,\|D_2\|\le C\,b^{1/2}\,\cN(r)^{1/2} .
+\]
+Moreover $\|D_1\|^2\le\nu_6\,\cE\le Cn\,\cE$, so $\|D_1\|_8\le C(n\,\cE)^{1/2}$ by Lemma~\ref{lem:hyper}. The norm of $d$ in the dual space is $\|d\|_{8/7}\le C\,b^{7/8}\le C\,\cE^{-1/8}\,b$. With Proposition~\ref{prop:energy} we get
+\[
+\int d\,|D_1|\le C\,n^{1/2}\,\cE^{3/8}\,b\le C\,n^{1/2}\,(\Lambda^2n^{-2})^{3/8}\,b=C\,\Lambda^{3/4}\,n^{-1/4}\,b .
+\]
+For large $n$ we can absorb this term in the left side of \eqref{eq:b2}. So $b\le C\cE+C\,b^{1/2}\,\cN(r)^{1/2}$, and the claim follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:vp}}
+By Lemma~\ref{lem:lin} we may assume that $K$ is in good position. For small $n$ the theorem is trivial if $C$ is large enough. As $M$ is a dilate of $(IK)^\circ$, $|IK|\,|(IK)^\circ|=|M|\,|M^\circ|$. By \eqref{eq:vol} and Jensen's inequality
+\begin{equation}\label{eq:jensen}
+\frac{|M|\,|M^\circ|}{\kappa_n^2}=\int e^{n\ph}\int e^{-n\psi}\ge\exp\Bigl(n\int\ph-n\int\psi\Bigr)=e^{-nb},\qquad\text{that is,}\quad\cD(IK)=\cD(M)\le nb .
+\end{equation}
+Propositions~\ref{prop:b} and~\ref{prop:energy} give
+\begin{equation}\label{eq:nb}
+nb\le Cn\,\cN(r)\le\frac{C\Lambda^2}n\le\frac{C(\log n)^2}n ,
+\end{equation}
+and $e^{-nb}\ge1-nb$.\qed
+
+\begin{remark}\label{rem:sharp}
+(a) The powers of $n$ in Proposition~\ref{prop:energy} cannot be improved. Let $K=[-\sqrt3,\sqrt3]^n$. The coordinates of $X$ are independent with $\E X_i^2=1$ and $\E X_i^4=\frac95$, and $K$ is in good position by symmetry. The form $Q(x)=\sum_ix_i^4-\frac3{n+2}|x|^4$ is harmonic. Its tensor $q$ is the orthogonal projection of $\sum_ie_i^{\otimes4}$ to the space of the tensors with vanishing traces, so $\|q\|^2\le n$, and $\|Q\|^2=24\|q\|^2/(n(n+2)(n+4)(n+6))\le24\,n^{-3}$ as in the proof of \eqref{eq:q}. By the law of large numbers $\frac1nQ(X)\to\frac95-3=-\frac65$ and $\frac1n|X|^2\to1$ in probability. As $|Q|\le Cn$ on $K$, Lemma~\ref{lem:basic}(a) allows us to pass to the limit in the means, and $\int rQ=a^{-1}\,\E|X|^{-5}Q(X)=-(\frac65+o(1))\frac1n$. So $\|r_4\|\ge c\sqrt n$ and $\cN(r)\ge\nu_4\mu_4^2\|r_4\|^2\ge cn^{-2}$. For this body a formal expansion of second order gives $|IK|\,|(IK)^\circ|\approx(1-\frac{0.54}n)\,\kappa_n^2$. So the power of $n$ in Theorem~\ref{thm:vp} seems to be right as well, but we do not prove this.
+
+(b) Recent preprints \cite{BK26,BKL26,SZ26} announce that (K) holds with absolute constants in place of $C(\log n)^{1/2}$ and $\Lambda$. Then all powers of $\log n$ in this paper could be omitted. For Theorems~\ref{thm:p5} and~\ref{thm:p8} much weaker bounds than (K) are sufficient: if $\log n$ in (K) is replaced by $n^{\eps}$ with a fixed number $\eps<\frac13$, then the proofs do not change.
+\end{remark}
+
+\section{Problem 5}\label{s:p5}
+
+\subsection{Bodies for which \texorpdfstring{$r$}{r} is close to a constant}
+\begin{lemma}\label{lem:poly}
+Let $k\ge2$ be even. There is $\eta_k>0$ with the following property. Let $n\ge n(k)$, let $K$ be nearly isotropic, and suppose that $\int|r-1|\le\eta_k$. Then $\int rQ^2\le2$ for all $Q\in\cH_k$ with $\|Q\|=1$.
+\end{lemma}
+\begin{proof}
+We extend $Q$ to a homogeneous polynomial of degree $k$ on $\R^n$, and put $A^2=\int rQ^2=a^{-1}\,\E|X|^{-2k-1}Q(X)^2$. By Lemma~\ref{lem:basic}(a),(b),(f)
+\begin{align*}
+\int rQ^4&=a^{-1}\,\E|X|^{-4k-1}Q(X)^4\le C_k\,n^{-2k}\,\E Q(X)^4\\
+&\le C_k\,n^{-2k}\bigl(\E Q(X)^2\bigr)^2\le C_k\bigl(n^{1/2}\,\E|X|^{-2k-1}Q(X)^2\bigr)^2\le C_kA^4 .
+\end{align*}
+By Lemma~\ref{lem:hyper} $\int Q^4\le C_k$. With $\eta=\int|r-1|$ we get
+\[
+|A^2-1|=\Bigl|\int(r-1)Q^2\Bigr|\le\eta^{1/2}\Bigl(\int(r+1)Q^4\Bigr)^{1/2}\le C_k\,\eta^{1/2}(A^2+1).
+\]
+If $C_k\eta^{1/2}\le\frac13$, then $A^2\le2$.
+\end{proof}
+
+\subsection{The function \texorpdfstring{$\rho_M$}{rho M}}
+\begin{proposition}\label{prop:rM}
+Let $K$ be in good position, let $M$ and $b$ be as in \eqref{eq:M}, and let $r_M=\rho_M^{n-1}/\int\rho_M^{n-1}$. Suppose that a dilate of $M$ is nearly isotropic. Then
+\[
+\int|r_M-1|\le C(nb)^{1/2}\qquad\text{and}\qquad\cN(r_M)\le Cn^{-2}\cdot nb .
+\]
+\end{proposition}
+\begin{proof}
+Let $\delta=nb$. By \eqref{eq:nb}, $\delta\le C(\log n)^2/n$. The functions $r_M$ and $d$ do not change if $M$ is replaced by a dilate. Let $L$ be the dilate of $M$ with $\int\log h_L=0$, and let $\xi=n\log\rho_L$. So $\int\xi=-n\int d=-\delta$.
+
+\emph{Step 1: $\xi$ is small.} By Jensen's inequality $\int h_L^{-n}\ge1$. So the Blaschke--Santal\'o inequality $\int\rho_L^n\int h_L^{-n}\le1$ gives $\int e^\xi\le1$, and
+\begin{equation}\label{eq:xi}
+\int\bigl(e^\xi-1-\xi\bigr)\le\delta .
+\end{equation}
+
+\emph{Step 2: decomposition of $r_M$.} Let $s=\frac{n-1}n$ and $Z=\int e^{s\xi}$. Then $\rho_L^{n-1}=e^{s\xi}$ and $r_M=e^{s\xi}/Z$. By Jensen's inequality $Z\ge e^{-s\delta}\ge1-\delta$ and $Z\le(\int e^\xi)^s\le1$. Let $\omega=\{\xi>1\}$ and
+\[
+e^{s\xi}-1=w_1+w_2,\qquad w_1=(e^{s\xi}-1)\one_{\{\xi\le1\}},\qquad w_2=(e^{s\xi}-1)\one_\omega .
+\]
+For $x\le1$ we have $(e^{sx}-1)^2\le C\min(x^2,1)\le C(e^x-1-x)$. So \eqref{eq:xi} gives $\|w_1\|^2\le C\delta$. For $x\ge1$ we have $e^x\le C(e^x-1-x)$. So
+\begin{equation}\label{eq:w2}
+0\le w_2\le e^{s\xi}\one_\omega=Zr_M\one_\omega\le r_M\one_\omega,\qquad\int_\omega r_M\le Z^{-1}\int_\omega e^\xi\le C\delta .
+\end{equation}
+In particular $\int|r_M-1|\le Z^{-1}\bigl(\int|w_1|+\int w_2+1-Z\bigr)\le C\delta^{1/2}$. For large $n$ this is at most $\min(\eta_4,\eta_6)$.
+
+\emph{Step 3: conclusion.} By \eqref{eq:four}, $\cN(w_1)\le Cn^{-3}\|w_1\|^2\le Cn^{-3}\delta$. To $w_2$ we apply Lemma~\ref{lem:high} with $m=4$, for a nearly isotropic dilate of $M$; so by \eqref{eq:w2} the terms with $k\ge8$ in both sums of $\cN(w_2)$ contribute at most $Cn^{-2}\int_\omega r_M\le Cn^{-2}\delta$. For $k\in\{4,6\}$ and $Q\in\cH_k$ with $\|Q\|=1$, Lemma~\ref{lem:poly} gives
+\[
+\int w_2Q\le\int_\omega r_M|Q|\le\Bigl(\int_\omega r_M\Bigr)^{1/2}\Bigl(\int r_MQ^2\Bigr)^{1/2}\le C\delta^{1/2},
+\]
+so $\|(w_2)_k\|^2\le C\delta$, and the terms with $k=4$ and $k=6$ are at most $Cn^{-3}\delta$ by \eqref{eq:four}. Since $Zr_M=1+w_1+w_2$ and $Z\ge\frac12$, we get $\cN(r_M)\le8\cN(w_1)+8\cN(w_2)\le Cn^{-2}\delta$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:p5}}
+Let $K$ satisfy \eqref{P5}. By Lemma~\ref{lem:lin} and Proposition~\ref{prop:pos} we may assume that $K$ is in good position. By \eqref{P5}, $h_K$ is a constant multiple of $1/A_K$, and so of $1/G=h_M$. Hence $K$ is a dilate of $M$. So $r=r_M$, and we can apply Proposition~\ref{prop:rM}. With Proposition~\ref{prop:b} we get
+\[
+nb\le Cn\,\cN(r)=Cn\,\cN(r_M)\le\frac Cn\,nb .
+\]
+For $n\ge n_0$ this is possible only if $b=0$. Then $\xi=0$ almost everywhere by \eqref{eq:xi}, so $\rho_M$ is constant and $K$ is a ball. The original body is a linear image of $K$, so it is an ellipsoid.\qed
+
+\section{One inequality that contains both problems}\label{s:p8}
+
+In this section we prove Theorem~\ref{thm:ineq} and deduce Theorem~\ref{thm:p8}. The proof follows the last section: we write $r$ as the sum of a multiple of $r_M$ and of a function $f$, and estimate $\cN(f)$ by the deficit in Minkowski's inequality for $K$ and $M$. In Problem~5 we had $f=0$.
+
+\subsection{A coupling}\label{ss:coupling}
+\begin{lemma}\label{lem:coupling}
+Let $K$ be nearly isotropic, let $L$ be a body with $|L|=|K|$, and let $\theta=\cD(K,L)\le1$.
+\begin{enumerate}
+\item[(a)] There are random vectors $X$ and $X'$ on one probability space such that $X$ is uniformly distributed in $K$, $X'$ is uniformly distributed in $L$, and
+\[
+\tau^2:=\E\min\bigl(|X-X'|,1\bigr)^2\le C\,\theta\log n .
+\]
+\item[(b)] There is an absolute constant $c_0>0$ such that, if $\theta\log n\le c_0$, then $L$ is nearly isotropic, with other absolute constants in Proposition~\textup{\ref{prop:pos}(ii)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Suppose first that the boundaries of $K$ and $L$ are smooth with positive curvature; in this case we only assume that $\theta\le2$. Let $T=\nabla\Phi$, $\Phi$ convex, be the Brenier map that transports the uniform distribution on $K$ to the uniform distribution on $L$. By a theorem of Caffarelli \cite{Caf96} it is continuously differentiable up to the boundary. The matrices $DT(x)$ are symmetric and positive definite, and $\det DT=1$. Since $x\mapsto-T(-x)$ has the same properties, $T$ is odd by uniqueness. Let $\nu(x)$ be the outer normal of $K$ at $x\in\partial K$. As $T(x)\in L$,
+\[
+\int_K\operatorname{div}T\,dx=\int_{\partial K}\la T(x),\nu(x)\ra\,dS(x)\le\int_{\sph}h_L\,dS_K=n\,V_1(K,L)=n\,|K|\,e^{\theta/n}.
+\]
+Let $X$ be uniformly distributed in $K$, $X'=T(X)$, $U(x)=T(x)-x$, and $y=\tr DT(X)-n$. If $\lambda_1,\dots,\lambda_n$ are the eigenvalues of $DT(X)$, then $y=\sum_i(\lambda_i-1-\log\lambda_i)\ge0$, and $\E y=\frac1{|K|}\int_K\operatorname{div}T\,dx-n\le n(e^{\theta/n}-1)\le2\theta$. As $\lambda-1-\log\lambda\ge c\min\bigl((\lambda-1)^2,|\lambda-1|\bigr)$, the Hilbert--Schmidt norm of $DU(X)$ is
+\begin{equation}\label{eq:DU}
+|DU(X)|=\Bigl(\sum_i(\lambda_i-1)^2\Bigr)^{1/2}\le C\bigl(y^{1/2}+y\bigr).
+\end{equation}
+
+For $e\in\R^n$ the function $\la U(\cdot),e\ra$ is odd, so $0$ is a median, and $\E|\la U(X),e\ra|\le C(\log n)^{1/2}\,\E|DU(X)e|$ by (K). We take the mean over a standard Gaussian vector $e$ and use \eqref{eq:DU}. This gives
+\[
+\E|U(X)|\le C(\log n)^{1/2}\,\E|DU(X)|\le C(\log n)^{1/2}(\theta^{1/2}+\theta)\le C(\theta\log n)^{1/2}.
+\]
+Let $F=\min(|U|,1)^2$. If $\mu$ is a median of $F(X)$, then $|U(X)|\ge\mu^{1/2}$ with probability at least $\frac12$, so $\mu\le4(\E|U(X)|)^2\le C\theta\log n$. Almost everywhere $|\nabla F|\le2|U|\one_{\{|U|<1\}}|DU|$, and therefore $|\nabla F(X)|\le C(F(X)^{1/2}y^{1/2}+y)$. By (K) and the Cauchy--Schwarz inequality
+\[
+\tau^2=\E F(X)\le\mu+C(\log n)^{1/2}\,\E|\nabla F(X)|\le C\theta\log n+C(\log n)^{1/2}\bigl(\tau\,\theta^{1/2}+\theta\bigr),
+\]
+and $\tau^2\le C\theta\log n$ follows.
+
+In the general case we approximate $K$ and $L$ in the Hausdorff metric by bodies $K_i$ and $L_i$ of this kind with $|K_i|=|L_i|$. Then $\cD(K_i,L_i)\to\theta$, and the covariance matrices converge. A subsequence of the distributions of the pairs $(X_i,X_i')$ converges weakly, and the limit has the required properties, because the function $\min(|x-x'|,1)^2$ is bounded and continuous.
+
+(b) Let $e\in\sph$. The density of $\la X,e\ra$ is bounded by an absolute constant and $\E|\la X,e\ra|\le C$. So there are absolute constants $0<s<1<S$ with $\Pb(2s\le|\la X,e\ra|\le S-1)\ge\frac34$. By (a) and Chebyshev's inequality $\Pb(|X-X'|>s)\le\tau^2/s^2\le\frac18$ if $c_0$ is small. Hence $\Pb(s\le|\la X',e\ra|\le S)\ge\frac58$. So the variance $v$ of $\la X',e\ra$ is at least $\frac58s^2$. By (D) the density of $\la X',e\ra$ is at most $v^{-1/2}$, so $\frac58\le2Sv^{-1/2}$ and $v\le16S^2$.
+\end{proof}
+
+\subsection{The difference of the radial functions}\label{ss:difference}
+\begin{proposition}\label{prop:diff}
+Let $K$ be in good position, let $L$ be nearly isotropic with $|L|=|K|$, let $X$ and $X'$ be random vectors on one probability space that are uniformly distributed in $K$ and in $L$, and $\tau^2=\E\min(|X-X'|,1)^2$. Let $r_L=\rho_L^{n-1}/\int\rho_L^{n-1}$ and suppose that $\int|r_L-1|\le\eta_4$, with $\eta_4$ from Lemma~\textup{\ref{lem:poly}}. Then
+\[
+\cN(f)\le C\Lambda^2n^{-2}\,\tau^2\qquad\text{for}\quad f=\frac{\rho_K^{n-1}-\rho_L^{n-1}}{\int\rho_K^{n-1}} .
+\]
+\end{proposition}
+\begin{proof}
+Let $a=\E|X|^{-1}$. Integration in polar coordinates and $|K|=|L|$ give, for bounded Borel functions $\Phi$ on $\sph$,
+\begin{equation}\label{eq:f}
+\int f\,\Phi=a^{-1}\,\E\Bigl[|X|^{-1}\,\Phi\Bigl(\frac X{|X|}\Bigr)-|X'|^{-1}\,\Phi\Bigl(\frac{X'}{|X'|}\Bigr)\Bigr].
+\end{equation}
+Let $\zeta=\min(|X-X'|,1)$ and $\alpha=|X|^{-1}+|X'|^{-1}$. By Lemma~\ref{lem:basic}(a) for $K$ and $L$, $\E\alpha^p\le C_pn^{-p/2}$ for $n\ge n(p)$.
+
+\emph{Step 1: degrees $k\ge2m$.} Let $m\ge1$ be an integer, $n\ge n(m)$ and $\ell\in\{1,2\}$. We show that
+\begin{equation}\label{eq:step1}
+\sum_{k\ge2m}\nu_k^\ell\,\mu_k^2\,\|f_k\|^2\le C_m\,n^{\ell-m}\,\tau^2 .
+\end{equation}
+Let $P=P_\ell$ be the function \eqref{eq:P}, and let $(Y,Y')$ be an independent copy of $(X,X')$. By \eqref{eq:quad} and \eqref{eq:f}, used in both variables, the left side of \eqref{eq:step1} is at most $a^{-2}\,\E D$, where
+\[
+D=g(X,Y)-g(X',Y)-g(X,Y')+g(X',Y'),\qquad g(x,y)=\frac1{|x|\,|y|}\,P\Bigl(\frac{\la x,y\ra}{|x|\,|y|}\Bigr).
+\]
+The function $P$ is unbounded, but all means are finite by Lemma~\ref{lem:basic}(a),(c). Let $\zeta'=\min(|Y-Y'|,1)$ and $\beta=|Y|^{-1}+|Y'|^{-1}$. Let $t_*<1$ be the largest of the numbers $|\la v,w\ra|$ with $v\in\{X/|X|,X'/|X'|\}$ and $w\in\{Y/|Y|,Y'/|Y'|\}$. We claim that
+\begin{equation}\label{eq:D}
+|D|\le C\,\zeta\,\zeta'\,W,\qquad W=\alpha\beta\bigl[P+(\alpha+\beta)(P+P')+\alpha\beta(P+P'+P'')\bigr](t_*).
+\end{equation}
+The functions $P$, $P'$, $P''$ are nonnegative and nondecreasing on $[0,1)$. For $v=X/|X|$ and $v'=X'/|X'|$ we have
+\[
+\bigl||X|^{-1}-|X'|^{-1}\bigr|\le\alpha^2|X-X'|,\qquad|v-v'|\le2\alpha\,|X-X'| .
+\]
+Let $y\in\{Y,Y'\}$. If $|X-X'|>1$, then $\zeta=1$ and $|g(X,y)-g(X',y)|\le|y|^{-1}\alpha P(t_*)$. If $|X-X'|\le1$, then the product rule for differences gives $|g(X,y)-g(X',y)|\le|y|^{-1}\zeta\,\alpha^2(P+2P')(t_*)$. In both cases
+\[
+|g(X,y)-g(X',y)|\le2\,|y|^{-1}\,\zeta\,\alpha\,\bigl[P+\alpha(P+P')\bigr](t_*).
+\]
+If $|Y-Y'|>1$, then $\zeta'=1$, and \eqref{eq:D} follows. By symmetry \eqref{eq:D} holds if $|X-X'|>1$. Now let $|X-X'|\le1$ and $|Y-Y'|\le1$. We apply the product rule for differences in both variables. Then $D$ is a sum of four terms, in which the difference in $x$ and the difference in $y$ fall on the factor $|x|^{-1}$ or $|y|^{-1}$ or on $P$. Three of them are estimated as before. For the fourth one let $v_s=v+s(v'-v)$ and $w_t=w+t(w'-w)$ with $w=Y/|Y|$, $w'=Y'/|Y'|$. The number $\la v_s,w_t\ra$ is a convex combination of the four scalar products in the definition of $t_*$, so $|\la v_s,w_t\ra|\le t_*$ for $s,t\in[0,1]$, and the second difference of $P$ is
+\[
+\Bigl|\int_0^1\!\!\int_0^1\partial_s\partial_tP(\la v_s,w_t\ra)\,ds\,dt\Bigr|\le(P'+P'')(t_*)\,|v-v'|\,|w-w'|\le4\alpha\beta\,\zeta\zeta'\,(P'+P'')(t_*).
+\]
+So $|D|\le C\alpha^2\beta^2\zeta\zeta'(P+P'+P'')(t_*)$, and \eqref{eq:D} is proved.
+
+Since $\zeta$ and $\zeta'$ are independent, $\E|D|\le C(\E\zeta^2\zeta'^2)^{1/2}(\E W^2)^{1/2}=C\tau^2(\E W^2)^{1/2}$. By Lemma~\ref{lem:sum} $P^{(i)}(t_*)\le C_mn^\ell t_*^{2m-i}(1-t_*^2)^{-6}$ for $i\le2$. The number $t_*$ is the largest of four numbers $|\la v,w\ra|$ with independent $v$ and $w$, so by Lemma~\ref{lem:basic}(c) for $K$ and $L$ the norm of $P^{(i)}(t_*)$ in $L^8$ is at most $C_mn^{\ell-m+i/2}$. With H\"older's inequality we get
+\[
+(\E W^2)^{1/2}\le C_m\bigl(n^{-1}\,n^{\ell-m}+n^{-3/2}\,n^{\ell-m+1/2}+n^{-2}\,n^{\ell-m+1}\bigr)\le C_m\,n^{\ell-m-1}.
+\]
+As $a^{-2}\le Cn$, this proves \eqref{eq:step1}.
+
+\emph{Step 2: degree $4$.} Let $Q\in\cH_4$ with $\|Q\|=1$ and $\int fQ=\|f_4\|$. We use the notation of Section~\ref{ss:four}. By \eqref{eq:f}
+\begin{equation}\label{eq:f4}
+\|f_4\|=a^{-1}\,\E\bigl[|X|^{-5}Q(X)-|X'|^{-5}Q(X')\bigr].
+\end{equation}
+By Lemma~\ref{lem:basic}(f), Lemma~\ref{lem:quartic} and \eqref{eq:q}, $\E|X|^{-10}Q(X)^2\le Cn^{-5}\cdot\Lambda^2n\,\|q\|^2\le C\Lambda^2$. By Lemma~\ref{lem:basic}(b),(f) for $L$ and Lemma~\ref{lem:poly}, $\E|X'|^{-10}Q(X')^2\le Cn^{-1/2}\,\E|X'|^{-9}Q(X')^2\le Cn^{-1}\int r_LQ^2\le C$. So the part of \eqref{eq:f4} with $|X-X'|>1$, where $\zeta=1$, is at most
+\[
+a^{-1}\,(\E\zeta^2)^{1/2}\Bigl[\bigl(\E|X|^{-10}Q(X)^2\bigr)^{1/2}+\bigl(\E|X'|^{-10}Q(X')^2\bigr)^{1/2}\Bigr]\le C\sqrt n\,\Lambda\,\tau .
+\]
+Let $|X-X'|\le1$, and expand $Q(X')=q(X',X',X',X')$ in powers of $X'-X$. Then
+\[
+|Q(X')-Q(X)|\le C\zeta\,\bigl(V+N+\widehat q^{\,1/2}+\|q\|\bigr)(X)\le C\zeta\,R(X)^{1/2},\qquad R=V^2+N^2+\widehat q+\|q\|^2 ,
+\]
+and $\bigl||X|^{-5}-|X'|^{-5}\bigr|\le5\alpha^6\zeta$. So the part of \eqref{eq:f4} with $|X-X'|\le1$ is at most
+\[
+Ca^{-1}\,\E\,\zeta\bigl(\alpha^5R(X)^{1/2}+\alpha^6|Q(X)|\bigr)\le C\sqrt n\,\tau\Bigl[(\E\alpha^{20})^{1/4}\bigl(\E R(X)^2\bigr)^{1/4}+(\E\alpha^{24})^{1/4}\bigl(\E Q(X)^4\bigr)^{1/4}\Bigr].
+\]
+$R$ and $Q^2$ are nonnegative polynomials. By Lemma~\ref{lem:basic}(f) and Lemma~\ref{lem:quartic}, $\E R(X)^2\le C(\E R(X))^2\le C\Lambda^4\|q\|^4$ and $\E Q(X)^4\le C(\E Q(X)^2)^2\le C\Lambda^4n^2\|q\|^4$. With \eqref{eq:q} the last expression is at most $C\sqrt n\,\tau\,\Lambda\,n^2\bigl(n^{-5/2}+n^{-3}n^{1/2}\bigr)\le C\Lambda\tau$. Together $\|f_4\|\le C\Lambda\sqrt n\,\tau$.
+
+\emph{Step 3: conclusion.} By Step~2 and \eqref{eq:four} the term with $k=4$ in $\cN(f)$ is at most $C\Lambda^2n^{-2}\tau^2$. The other terms are at most $Cn^{-2}\tau^2$ by \eqref{eq:step1} with $m=3$, $\ell=1$ and with $m=4$, $\ell=2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:ineq}}
+By Lemma~\ref{lem:lin} we may assume that $K$ is in good position. We use the notation \eqref{eq:rG} and \eqref{eq:M}. Since $M$ is a dilate of $(IK)^\circ$, we have $\theta:=\cD(K,(IK)^\circ)=\cD(K,M)$, and $\cD(IK)\le nb$ by \eqref{eq:jensen}. Let $c_0$ be the constant of Lemma~\ref{lem:coupling}. If $\theta\log n\ge c_0$, then by \eqref{eq:nb}
+\[
+nb\le\frac{C(\log n)^2}n\le\frac{C(\log n)^3}n\,\theta .
+\]
+Now let $\theta\log n<c_0$, and let $L$ be the dilate of $M$ with $|L|=|K|$. By Lemma~\ref{lem:coupling}, $L$ is nearly isotropic, and there are $X$ and $X'$ with $\tau^2\le C\theta\log n$. So we can apply Proposition~\ref{prop:rM}, and $r_L=r_M$ satisfies the assumption of Proposition~\ref{prop:diff} for large $n$. We have $r=f+\lambda r_M$ with $\lambda=\int\rho_L^{n-1}/\int\rho_K^{n-1}=\E|X'|^{-1}/\E|X|^{-1}\le C$. Propositions~\ref{prop:b}, \ref{prop:diff} and~\ref{prop:rM} give
+\[
+nb\le Cn\,\cN(r)\le Cn\,\cN(f)+Cn\,\cN(r_M)\le\frac{C\Lambda^2\tau^2}n+\frac Cn\,nb\le\frac{C(\log n)^3}n\,\theta+\frac Cn\,nb .
+\]
+For $n\ge n_0$ the last term can be absorbed in the left side.\qed
+
+\subsection{Proof of Theorem~\ref{thm:p8}}
+Let $K$ satisfy \eqref{P8}, and let $M=(IK)^\circ$, so $h_M=1/A_K$ and $M^\circ=IK$. Then
+\[
+V_1(K,M)=\frac{C_0}n\int_{\sph}A_K^n\,du=C_0\,|IK|,\qquad|K|=\frac{C_0}n\int_{\sph}h_KA_K^{n+1}\,du .
+\]
+By H\"older's inequality for $A_K^n=\bigl(h_KA_K^{n+1}\bigr)^{n/(n+1)}\cdot h_K^{-n/(n+1)}$ we get
+\[
+|IK|\le\Bigl(\frac{|K|}{C_0}\Bigr)^{n/(n+1)}|K^\circ|^{1/(n+1)},\qquad\text{that is,}\quad C_0^n\,|IK|^{n+1}\le|K|^n\,|K^\circ| .
+\]
+Hence
+\[
+\cD(K,M)=\log\frac{C_0^n\,|IK|^n}{|K|^{n-1}\,|M|}\le\log\frac{|K|\,|K^\circ|}{|IK|\,|M|}=\cD(IK)-\cD(K)\le\cD(IK).
+\]
+By Theorem~\ref{thm:ineq}, $\cD(IK)\le\eps_n\,\cD(K,M)\le\eps_n\,\cD(IK)$ with $\eps_n=C(\log n)^3/n$. If $n\ge n_0$, then $\eps_n<1$, so $\cD(IK)=0=\cD(K,M)$. By the equality cases of the Blaschke--Santal\'o inequality and of Minkowski's inequality $IK$ and $M$ are ellipsoids and $K$ is a dilate of $M$.\qed
+
+\begin{remark}\label{rem:order}
+(a) In the same way Theorem~\ref{thm:p5} follows from Theorem~\ref{thm:ineq}, because $\cD(K,(IK)^\circ)=0$ for the solutions of \eqref{P5}. The proof in Section~\ref{s:p5} does not need the coupling.
+
+(b) If $C_1\le h_KA_K\le C_2$ on $\sph$ and $M=(IK)^\circ$, then $C_1h_M\le h_K\le C_2h_M$. So $V_1(K,M)\le C_1^{-1}|K|$ and $|M|\ge C_2^{-n}|K|$, and $\cD(K,M)\le n\log(C_2/C_1)$. This and Theorem~\ref{thm:ineq} prove \eqref{eq:stab}.
+
+(c) Let $K_\eps$ be the body with $\log\rho_{K_\eps}=\eps Q$, where $Q\in\cH_4$, $Q\ne0$. Second-order expansions of the volume, the mixed volume and the volume product show that $\cD(IK_\eps)/\cD(K_\eps,(IK_\eps)^\circ)\to\frac6{(n+3)(n+4)}$ for $\eps\to0$. So the factor in Theorem~\ref{thm:ineq} cannot be smaller than of the order $n^{-2}$. We do not know its right order. For $n=2$ the inequality fails with every constant, because the bodies that are bounded by Radon curves satisfy \eqref{P5}.
+\end{remark}
+
+\section{A necessary condition for Problem 5 in every dimension}\label{s:nec}
+
+The pointwise inequality of Lemma~\ref{lem:point} also gives some information on the solutions of \eqref{P5} in a fixed dimension. In this section $n\ge3$ is arbitrary. By \eqref{eq:mu} the number $\mu_k$ is positive if $k$ is divisible by $4$, and negative for $k=2,6,10,\dots$
+
+\begin{proposition}\label{prop:nec}
+Let $n\ge3$, let $K\subset\R^n$ be a body that satisfies \eqref{P5}, and let $q=\rho_K^{n-1}$, so $A_K=\kappa_{n-1}\cR q$. Then
+\begin{equation}\label{eq:nec}
+\la\nabla A_K,\nabla q\ra\le-(n-1)\,A_K\,q\,\Bigl(1-\frac{\rho_K}{h_K}\Bigr)\le0\qquad\text{almost everywhere on }\sph ,
+\end{equation}
+and
+\begin{equation}\label{eq:nec2}
+\sum_{k\ge2}\nu_k\,\mu_k\,\|q_k\|^2\le-(n-1)\int q\,\cR q\,\Bigl(1-\frac{\rho_K}{h_K}\Bigr)\le0 ,
+\end{equation}
+where the series converges absolutely. Every solution of \eqref{P5} has a linear image with $q_2=0$. If $K$ is a solution with $q_2=0$ that is not a ball, then $q_k\ne0$ for some $k\in\{6,10,14,\dots\}$.
+\end{proposition}
+\begin{proof}
+By \eqref{P5}, $A_K=C_0/h_K$. So $A_K$ and $q$ are Lipschitz functions, and almost everywhere
+\[
+\nabla A_K=-\frac{A_K}{h_K}\nabla h_K,\qquad\nabla q=(n-1)\,\frac q{\rho_K}\,\nabla\rho_K .
+\]
+Now \eqref{eq:nec} follows from the second form of the inequality in Lemma~\ref{lem:point}. We integrate \eqref{eq:nec}. Since $(\cR q)_k=\mu_kq_k$, the integral of $\la\nabla A_K,\nabla q\ra$ is $\kappa_{n-1}\sum_k\nu_k\mu_k\|q_k\|^2$; the series converges absolutely, because $|\mu_k|\le1$ and $\sum_k\nu_k\|q_k\|^2=\|\nabla q\|^2<\infty$. This gives \eqref{eq:nec2}.
+
+Step~1 of the proof of Proposition~\ref{prop:pos} works in every dimension $n\ge2$. It gives a linear image with the property (i), and for this body $q_2=0$, as in the proof of Lemma~\ref{lem:basic}(b). By Lemma~\ref{lem:lin} it satisfies \eqref{P5}. Finally let $K$ be a solution with $q_k=0$ for $k=2,6,10,\dots$ Then all terms on the left side of \eqref{eq:nec2} are nonnegative, so they are $0$. Hence $q_k=0$ for all even $k\ge2$ by \eqref{eq:mu}, $\rho_K$ is constant, and $K$ is a ball.
+\end{proof}
+
+If $q_2=0$, then \eqref{eq:nec2} says that
+\[
+\sum_{k=6,10,14,\dots}\nu_k\,|\mu_k|\,\|q_k\|^2\ \ge\sum_{k=4,8,12,\dots}\nu_k\,|\mu_k|\,\|q_k\|^2+(n-1)\int q\,\cR q\,\Bigl(1-\frac{\rho_K}{h_K}\Bigr),
+\]
+although $|\mu_k|$ decreases quickly in $k$. We do not know how to exclude this in low dimensions. For $n=2$ the inequalities \eqref{eq:nec} and \eqref{eq:nec2} hold as well, with the same proof. The regular hexagon with centre $0$ satisfies \eqref{P5}, and there is equality in \eqref{eq:point} and in \eqref{eq:nec} for almost every $u$, because the vertex with the outer normal $u$ is an end point of the edge that meets the ray through $u$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{FNRZ11}
+
+\bibitem[AK15]{AK15} M.~A.~Alfonseca and J.~Kim, \emph{On the local convexity of intersection bodies of revolution}, Canad. J. Math. \textbf{67} (2015), no.~1, 3--27, \href{https://doi.org/10.4153/CJM-2013-039-4}{doi:10.4153/CJM-2013-039-4}; arXiv:1304.3359 (numbering of the arXiv version).
+
+\bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), Paper No.~107920, \href{https://doi.org/10.1016/j.aim.2021.107920}{doi:10.1016/j.aim.2021.107920}; arXiv:2101.08384 (section numbers of the arXiv version).
+
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, \href{https://doi.org/10.1515/9783110775389-011}{doi:10.1515/9783110775389-011}.
+
+\bibitem[BK26]{BK26} K.~Balasubramanian and S.~Kasiviswanathan, \emph{A dimension-free bound on the Poincar\'e constant of isotropic log-concave measures}, unrefereed preprint, arXiv:2610.07728 (2026).
+
+\bibitem[BMS19]{BMS19} V.~Balestro, H.~Martini and E.~Shonoda, \emph{Concepts of curvatures in normed planes}, Expo. Math. \textbf{37} (2019), no.~4, 347--381, \href{https://doi.org/10.1016/j.exmath.2018.04.002}{doi:10.1016/j.exmath.2018.04.002}; arXiv:1702.01449.
+
+\bibitem[BKL26]{BKL26} P.~Bizeul, B.~Klartag and J.~Lehec, \emph{Presenting a proof of the Kannan--Lov\'asz--Simonovits conjecture}, unrefereed preprint, arXiv:2610.05474 (2026).
+
+\bibitem[Bor74]{Bor74} C.~Borell, \emph{Convex measures on locally convex spaces}, Ark. Mat. \textbf{12} (1974), 239--252, \href{https://doi.org/10.1007/BF02384761}{doi:10.1007/BF02384761}.
+
+\bibitem[Bus49]{Bus49} H.~Busemann, \emph{A theorem on convex bodies of the Brunn--Minkowski type}, Proc. Nat. Acad. Sci. U.S.A. \textbf{35} (1949), no.~1, 27--31, \href{https://doi.org/10.1073/pnas.35.1.27}{doi:10.1073/pnas.35.1.27}.
+
+\bibitem[BP56]{BP56} H.~Busemann and C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+
+\bibitem[Caf96]{Caf96} L.~A.~Caffarelli, \emph{Boundary regularity of maps with convex potentials---II}, Ann. of Math. (2) \textbf{144} (1996), no.~3, 453--496, \href{https://doi.org/10.2307/2118564}{doi:10.2307/2118564}.
+
+\bibitem[CW01]{CW01} A.~Carbery and J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math. Res. Lett. \textbf{8} (2001), no.~3, 233--248, \href{https://doi.org/10.4310/MRL.2001.v8.n3.a1}{doi:10.4310/MRL.2001.v8.n3.a1}.
+
+\bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337.
+
+\bibitem[EK14]{EK14} R.~Eldan and B.~Klartag, \emph{Dimensionality and the stability of the Brunn--Minkowski inequality}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{13} (2014), 975--1007, \href{https://doi.org/10.2422/2036-2145.201111_005}{doi:10.2422/2036-2145.201111\_005}; arXiv:1110.6584.
+
+\bibitem[FMP10]{FMP10} A.~Figalli, F.~Maggi and A.~Pratelli, \emph{A mass transportation approach to quantitative isoperimetric inequalities}, Invent. Math. \textbf{182} (2010), no.~1, 167--211, \href{https://doi.org/10.1007/s00222-010-0261-z}{doi:10.1007/s00222-010-0261-z}.
+
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642, \href{https://doi.org/10.1016/j.aim.2010.07.018}{doi:10.1016/j.aim.2010.07.018}; arXiv:1003.4056.
+
+\bibitem[Fra99]{Fra99} M.~Fradelizi, \emph{Hyperplane sections of convex bodies in isotropic position}, Beitr\"age Algebra Geom. \textbf{40} (1999), 163--183.
+
+\bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc. \textbf{79} (1980), no.~4, 619--625, \href{https://doi.org/10.1090/S0002-9939-1980-0572315-5}{doi:10.1090/S0002-9939-1980-0572315-5}.
+
+\bibitem[Iva20]{Iva20} M.~N.~Ivaki, \emph{Iterations of curvature images}, Mathematika \textbf{66} (2020), no.~3, 640--648, \href{https://doi.org/10.1112/mtk.12037}{doi:10.1112/mtk.12037}; arXiv:1911.04534.
+
+\bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions}, companion preprint, 2026.
+
+\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, companion preprint, 2026.
+
+\bibitem[Iv3]{Iv3} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem in dimensions three and four}, companion preprint, 2026.
+
+\bibitem[Kla07]{Kla07} B.~Klartag, \emph{A central limit theorem for convex sets}, Invent. Math. \textbf{168} (2007), no.~1, 91--131, \href{https://doi.org/10.1007/s00222-006-0028-8}{doi:10.1007/s00222-006-0028-8}; arXiv:math/0605014.
+
+\bibitem[Kla23]{Kla23} B.~Klartag, \emph{Logarithmic bounds for isoperimetry and slices of convex sets}, Ars Inveniendi Analytica (2023), Paper No.~4, \href{https://doi.org/10.15781/jsjy-0b06}{doi:10.15781/jsjy-0b06}; arXiv:2303.14938.
+
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, RI, 2005, \href{https://doi.org/10.1090/surv/116}{doi:10.1090/surv/116}.
+
+\bibitem[LT26]{LT26} Y.~Lin and Z.~Tang, \emph{Fixed and periodic shapes of bi-dual intersection operators with integer indices}, unrefereed preprint, arXiv:2611.23812 (2026).
+
+\bibitem[LX25]{LX25} C.~Lin and G.~Xiong, \emph{Fixed and periodic points of the intersection body operators of lower orders}, unrefereed preprint, arXiv:2510.26381 (2025).
+
+\bibitem[LXY26]{LXY26} Y.-D.~Liu, G.~Xiong and K.-W.~Yang, \emph{Sharp quantitative stability for the Minkowski first inequality via a quadratic estimate for the cone-volume measure}, Adv. Math. \textbf{492} (2026), Paper No.~110886, \href{https://doi.org/10.1016/j.aim.2026.110886}{doi:10.1016/j.aim.2026.110886}.
+
+\bibitem[LV07]{LV07} L.~Lov\'asz and S.~Vempala, \emph{The geometry of logconcave functions and sampling algorithms}, Random Structures Algorithms \textbf{30} (2007), no.~3, 307--358, \href{https://doi.org/10.1002/rsa.20135}{doi:10.1002/rsa.20135}.
+
+\bibitem[Lut86]{Lut86} E.~Lutwak, \emph{On some affine isoperimetric inequalities}, J. Differential Geom. \textbf{23} (1986), no.~1, 1--13, \href{https://doi.org/10.4310/jdg/1214439900}{doi:10.4310/jdg/1214439900}.
+
+\bibitem[Lut88]{Lut88} E.~Lutwak, \emph{Intersection bodies and dual mixed volumes}, Adv. Math. \textbf{71} (1988), no.~2, 232--261, \href{https://doi.org/10.1016/0001-8708(88)90077-1}{doi:10.1016/0001-8708(88)90077-1}.
+
+\bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry, Vol.~A, North-Holland, Amsterdam, 1993, 151--176.
+
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, \href{https://doi.org/10.1007/s00222-025-01342-z}{doi:10.1007/s00222-025-01342-z}; arXiv:2408.08171 (section number of the arXiv version).
+
+\bibitem[OMN26]{OMN26} \emph{Open mathematics notes}, unrefereed notes in a public repository, December 2026, \url{https://github.com/Destopirow/open-math-notes}, folders \texttt{busemann-petty-fifth-*} and \texttt{bp5-complex-polarity-rigidity}.
+
+\bibitem[Pet55]{Pet55} C.~M.~Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
+
+\bibitem[Reu26]{Reu26} C.~Reuter, \emph{Local fixed point results for centroid body operators}, Trans. Amer. Math. Soc., published electronically 2026, \href{https://doi.org/10.1090/tran/9291}{doi:10.1090/tran/9291}; arXiv:2312.10574.
+
+\bibitem[SZ17]{SZ17} C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630, \href{https://doi.org/10.1016/j.jfa.2016.08.015}{doi:10.1016/j.jfa.2016.08.015}; arXiv:1511.03381.
+
+\bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, second expanded edition, Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+
+\bibitem[SZ26]{SZ26} Z.~Song and X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, unrefereed preprint, arXiv:2610.01447 (2026).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

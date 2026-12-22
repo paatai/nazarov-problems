@@ -2,7 +2,9 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/jacobi-higher-order-szego
 
-Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied), version 1.1: a dated note added on 22 December 2026, 12:44 PT
+
+**Version 1.1.** Sections 1.6 and 10 call open what is settled in part since, in `paper/jacobi-higher-order-szego-2`. A dated note in each of the two sections says so; one reference and the version line on the first page were added. No theorem, proof or number changed. The new sentences were not read by the paper auditors. Exact change: `note_v1.1.diff`, `REVISIONS.md`. The rest of this file describes version 1.
 
 08:21 PT, 22 December 2026.
 
@@ -12,8 +14,10 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` (1165 lines) | 46313e319d855798f3564dbb7a6d77b7 |
-| `main.pdf` (24 pages) | 59e01906d6eb45dfa09426f14efbb9ca |
+| `main.tex` (1173 lines), version 1.1 | 5ad688826e5865fda66e0f1215e7e064 |
+| `main.pdf` (24 pages), version 1.1 | 3a31bde3d6722fc857a0c41b6ee82f12 |
+| `main.tex` (1165 lines), version 1 | 46313e319d855798f3564dbb7a6d77b7 |
+| `main.pdf` (24 pages), version 1 | 59e01906d6eb45dfa09426f14efbb9ca |
 | `AUDIT_paper_1.md` (0 fatal, 0 major, 7 minor) | 10158e268541f63a8543ee639c175dc0 |
 | `AUDIT_paper_2.md` (0 fatal, 0 major, 9 minor) | cba3bbd202d6ae599e50d47b9a54014f |
 | audited version of `main.tex` (23 pages) | 155dfc95156e87b18ca1ab3b9e3814f7 |

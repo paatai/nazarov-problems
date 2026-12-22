@@ -1,0 +1,630 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sm}{\setminus}
+\newcommand{\pt}[1]{\boldsymbol{\sigma}_{#1}}
+\DeclareMathOperator{\cost}{cost}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\spann}{span}
+
+\begin{document}
+
+\title[An extremal problem for functions without zeros]{An extremal problem for functions without zeros\\ and Nazarov's semi-one-sided uniqueness theorem}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1, 22 December 2026}
+
+\subjclass[2020]{Primary 30H10, 42A38; Secondary 30C50, 33C45, 42A55, 60G25}
+\keywords{Uncertainty principle, one-sided decay, Hardy space, bounded functions without zeros, singular inner functions, Krzy\.z conjecture, prediction with missing observations, Gram determinants, Laguerre polynomials}
+
+\begin{abstract}
+Nazarov proved a uniqueness theorem for functions in $L^2(\R)$ that are small in distribution on the line and whose Fourier transforms are small in distribution on a half-line. Its hypothesis contains a factor $e^{97ab\log ab}$, and he remarked that the logarithm might be superfluous; this is open. We reduce it to one inequality for an extremal problem on the unit circle. For a finite positive measure $\mu$ on the circle let $\delta_\mu=\exp(-2\sum_{q\ge1}\hat\mu(q)z^q)$; up to positive constant factors these are the analytic functions without zeros that are bounded by $1$ in the disc. For a finite set $K$ of positive integers let $\mathrm{cost}_\mu(K)$ be the least $L^2$ norm of a function $v\in H^2$ with $v(0)=1$ such that the Taylor coefficients of $\delta_\mu v$ at the positions in $K$ vanish. The logarithm is not needed if, for one $\beta\le\frac12$ and one $A<(1-\beta)/\beta$, $\mathrm{cost}_\mu(K)\le c_0\exp(B\#K+A\mu(\mathbb T))$ for all $K$ and all measures $\mu=l\chi_E\,dm$ with $|E|=\beta$. We conjecture the sharp bound $\mathrm{cost}_\mu(K)\le D(\mu(\mathbb T),\#K)$, where $D(M,n)$ is the cost for a point mass of mass $M$ and $K=\{1,\dots,n\}$. For one-element sets $K$ this says that $|a_k|^2\le4\log^2(1/|a_0|)\sum_{i<k}|a_i|^2$ for all functions $\sum a_iz^i$ without zeros that are bounded by $1$ in the disc. We prove the conjecture for $K=\{1,\dots,n\}$ and $K=\{2\}$, and for point masses if $K=\{1,\dots,n-1,k\}$. We express the largest cost among all measures of given mass exactly as an integral over extremal measures, which are sums of at most $\max K$ point masses. If $K$ consists of clusters of bounded width at lacunary distances, we bound the cost by $e^{C\mu(\mathbb T)}$ with a constant that does not depend on the number of clusters. Examples show that several stronger inequalities, which would imply the conjecture, are false.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{sec:question}
+We write $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$, $\R_-=(-\infty,0)$, and $|\cdot|$ for the Lebesgue measure on $\R$. A decreasing function $\Phi\colon(0,\infty)\to[0,\infty]$ \emph{majorizes the distribution} of $|f|$ on $S\subset\R$ if $|\{t\in S:|f(t)|>y\}|\le|\{t>0:\Phi(t)>y\}|$ for all $y>0$. Nazarov \cite[\S2.3]{Na} proved the following uniqueness theorem and commented on it.
+\begin{quote}
+\textsc{Theorem 2.4.} Let $f\in L^2(\R)$. If $\Phi$ majorizes the distribution of $|f|$ on the whole real line $\R$ and $\Psi$ majorizes the distribution of $|\hat f|$ on the left semiaxis $\R_-$, then the condition
+\[
+\varliminf_{a,b\to+\infty}e^{97ab\log ab}\biggl(\int_a^{+\infty}\Phi^2+\int_b^{+\infty}\Psi^2\biggr)=0
+\]
+implies $f\equiv0$.
+
+The constant 97 in the exponent can be replaced by $1+\eps$, but this is of no value because even the logarithmic factor might have been superfluous.
+\end{quote}
+So the question is whether the theorem holds with $e^{Cab}$ in place of $e^{97ab\log ab}$, for some absolute constant $C$. We call this \emph{Nazarov's question}. It is open; every such constant is larger than $\pi$ \cite[Proposition~1.1]{P}. The paper \cite{P} contains partial answers, and it reduces the question to a statement about the Hardy space $H^2$ of the unit disc $\D$. We quote this reduction. Let $\T$ be the unit circle and $m$ the normalized Lebesgue measure on $\T$. We write $|F|=m(F)$ for $F\subset\T$, $\|\cdot\|$ and $\ip\cdot\cdot$ for the norm and the inner product of $L^2(\T,m)$, and $\hat f(k)$ for the Fourier coefficients of a function on $\T$ or the Taylor coefficients of an analytic function in $\D$.
+
+\begin{quoted}[{\cite[Proposition~8.1(c)]{P}}]\label{thm:A}
+Let $\frac12\le\nu<1$, $C_1\ge1$ and $\vartheta>0$. Suppose that $|\hat h(N)|\le C_1^n\rho^\vartheta$ whenever $n\ge1$ and $N\ge0$ are integers, $h\in H^2$, $\|h\|\le1$, at most $n$ of the coefficients $\hat h(k)$, $0\le k<N$, are different from $0$, $F\subset\T$ is measurable with $|F|\ge\nu$, $0<\rho\le1$ and $\int_F|h|^2\,dm\le\rho^2$. Then Nazarov's question has a positive answer, for every constant $C>\frac{4\log C_1}{(1-\nu)\vartheta}$.
+\end{quoted}
+
+The set $\{k<N:\hat h(k)\ne0\}$ is called the \emph{head} of $h$. For fixed $n$ a bound of the required kind follows from \cite[Lemma~2.5]{Na}, but with a factor $(C(1+\log\frac1\rho))^n$, and this is the origin of the logarithm. In \cite{P} the hypothesis of Theorem~\ref{thm:A} is proved for several classes of heads and of sets $F$. In the open case that matters for the question the head has many elements at each of many scales.
+
+\subsection{The extremal problem}\label{sec:extremal}
+Let $\N=\{1,2,\dots\}$, and let $\#S$ be the number of elements of a finite set $S$. For a finite positive Borel measure $\mu$ on $\T$ let
+\[
+\hat\mu(q)=\int_\T\bar\zeta^q\,d\mu(\zeta),\qquad
+\delta_\mu(z)=\exp\Bigl(-2\sum_{q=1}^\infty\hat\mu(q)z^q\Bigr)\qquad(z\in\D).
+\]
+By Lemma~\ref{lem:delta} the functions $e^{-\mu(\T)}\delta_\mu$ are exactly the analytic functions $u$ without zeros in $\D$ with $|u|\le1$ and $u(0)>0$. In particular $\delta_\mu(0)=1$ and $|\delta_\mu|\le e^{\mu(\T)}$. For a finite set $K\subset\N$ we define
+\begin{equation}\label{eq:cost}
+\cost_\mu(K)=\min\bigl\{\|v\|:\ v\in H^2,\ v(0)=1,\ \widehat{\delta_\mu v}(k)=0\text{ for all }k\in K\bigr\}.
+\end{equation}
+We call the functions $v$ that satisfy the conditions in \eqref{eq:cost} \emph{admissible}. So $\cost_\mu(\emptyset)=1$ and always $\cost_\mu(K)\ge1$. The minimizer $v_{\mu,K}$ is unique, and it is a polynomial of degree at most $\max K$ (Lemma~\ref{lem:cost}).
+
+\begin{theorem}\label{thm:reduction}
+Let $0<\beta\le\frac12$, $B\ge0$, $c_0\ge1$ and $0\le A<\frac{1-\beta}\beta$. Suppose that
+\begin{equation}\label{eq:main}
+\cost_\mu(K)\le c_0\,e^{B\#K+A\mu(\T)}
+\end{equation}
+for all finite sets $K\subset\N$ and all measures $\mu=l\chi_E\,m$ with $l>0$, $E\subset\T$ measurable and $|E|=\beta$. Then
+\[
+|\hat h(N)|\le\sqrt2\,c_0\,e^{Bn}\rho^{\,1-\beta-A\beta}
+\]
+for all $n$, $N$, $h$ and $\rho$ as in Theorem~\ref{thm:A} and all measurable $F\subset\T$ with $|F|\ge1-\beta$ and $\int_F|h|^2\,dm\le\rho^2$. Consequently, Nazarov's question has a positive answer, for every constant $C>\frac{4\log(\sqrt2\,c_0e^B)}{\beta(1-\beta-A\beta)}$.
+\end{theorem}
+
+For $\mu=l\chi_E\,m$ with $|E|=\beta$ the function $1/\delta_\mu$ is admissible in \eqref{eq:cost} for every $K$, and $|1/\delta_\mu|\le e^{l(1-\beta)}$ on $\T$ almost everywhere. So \eqref{eq:main} always holds with $c_0=1$, $B=0$ and $A=\frac{1-\beta}\beta$. This is exactly the value that Theorem~\ref{thm:reduction} excludes: any gain in the coefficient of $\mu(\T)$, at the price of a factor $e^{B\#K}$, would answer the question.
+
+To state a sharp form of \eqref{eq:main}, let $\exp\frac{2Mz}{1-z}=\sum_{q\ge0}E_q(M)z^q$ for $M\ge0$, and
+\[
+D(M,n)=\Bigl(\sum_{q=0}^nE_q(M)^2\Bigr)^{1/2},\qquad\Lambda(M,n)=\sum_{q=0}^nE_q(M).
+\]
+If $\mu$ is a point mass of mass $M$ and $K=\{1,\dots,n\}$, then $\cost_\mu(K)=D(M,n)$ and $\max_\T|v_{\mu,K}|=\Lambda(M,n)$ (see Section~\ref{sec:cases}).
+
+\begin{conjecture}\label{conj}
+$\cost_\mu(K)\le D(\mu(\T),\#K)$ for every finite positive measure $\mu$ on $\T$ and every finite set $K\subset\N$.
+\end{conjecture}
+
+By Lemma~\ref{lem:E}, $D(M,n)\le4^ne^{2M/3}$. So Conjecture~\ref{conj} implies \eqref{eq:main} with $\beta=\frac12$, $c_0=1$, $B=\log4$ and $A=\frac23$, and hence a positive answer to Nazarov's question for every constant $C>48\log(4\sqrt2)\approx83.2$.
+
+For one-element sets $K=\{k\}$ the conjecture is an inequality for bounded functions without zeros. By Lemmas~\ref{lem:delta} and \ref{lem:cost}(c) it says that
+\begin{equation}\label{eq:star}
+|a_k|^2\le4\Bigl(\log\frac1{|a_0|}\Bigr)^2\sum_{i=0}^{k-1}|a_i|^2
+\end{equation}
+for every analytic function $f(z)=\sum_{i\ge0}a_iz^i$ without zeros in $\D$ with $|f|\le1$. (If $|a_0|=1$, then $f$ is constant. Otherwise $f=a_0\delta_\mu$ with $\mu(\T)=\log\frac1{|a_0|}$, and $\cost_\mu(\{k\})^2=1+|a_k|^2/\sum_{i<k}|a_i|^2$, while $D(M,1)^2=1+4M^2$.) There is equality in \eqref{eq:star} for the functions $\exp\bigl(M\frac{z^k-1}{z^k+1}\bigr)$, $M>0$. For $M=1$ these are the extremal functions in the Krzy\.z conjecture, which says that $|a_k|\le2/e$ for the same class of functions. We know of no implication between \eqref{eq:star} and the Krzy\.z conjecture.
+
+\begin{theorem}\label{thm:cases}
+\textup{(a)} Conjecture~\ref{conj} holds for $K=\{1,\dots,n\}$, $n\ge1$, and all $\mu$. More precisely, let $b_q$ be the Taylor coefficients of $1/\delta_\mu$. Then
+\[
+\cost_\mu(\{1,\dots,n\})^2=\sum_{q=0}^n|b_q|^2\qquad\text{and}\qquad|b_q|\le E_q(\mu(\T))\quad(q\ge0),
+\]
+with equality for all $q$ if $\mu$ is a point mass.
+
+\textup{(b)} Conjecture~\ref{conj} holds for $K=\{2\}$ and all $\mu$.
+
+\textup{(c)} Let $d,n\ge1$, and let $\mu$ have equal masses at the $d$ points $\zeta$ with $\zeta^d=w$, where $|w|=1$. Then $\cost_\mu(\{d,2d,\dots,nd\})=D(\mu(\T),n)$.
+\end{theorem}
+
+We found no violation of Conjecture~\ref{conj} in numerical searches.
+
+\subsection{Extremal measures}\label{sec:maxintro}
+For a finite nonempty set $K\subset\N$ and $M>0$ let $\cM_K(M)$ be the set of the positive measures $\mu$ with $\mu(\T)=M$ for which $\cost_\mu(K)$ is as large as possible. By Lemma~\ref{lem:variation} this set is not empty. For $\mu\in\cM_K(M)$ let
+\[
+V(\mu)=\max_\T|v_{\mu,K}|,\qquad U(\mu)=\frac{V(\mu)^2}{\|v_{\mu,K}\|^2},\qquad U_K(M)=\max_{\mu\in\cM_K(M)}U(\mu).
+\]
+
+\begin{theorem}\label{thm:max}
+Let $K\subset\N$ be finite and nonempty, $N=\max K$ and $M>0$.
+
+\textup{(a)} We have
+\[
+\max_{\mu(\T)=M}\cost_\mu(K)^2=\exp\Bigl(2\int_0^M\bigl(U_K(t)-1\bigr)\,dt\Bigr).
+\]
+
+\textup{(b)} Every $\mu\in\cM_K(M)$ is a sum of at most $N$ point masses, and they lie at points where $|v_{\mu,K}|=V(\mu)$.
+
+\textup{(c)} For every finite positive measure $\mu$ on $\T$ and $v=v_{\mu,K}$,
+\begin{equation}\label{eq:virial}
+\int_\T|D|(|v|^2)\,d\mu=\sum_{q=1}^Nq\,|\hat v(q)|^2 ,
+\end{equation}
+where $|D|$ multiplies the $q$-th Fourier coefficient by $|q|$. If $\mu\in\cM_K(M)$, then
+\[
+U(\mu)\le\max\Bigl(2,\Bigl(\frac{2\pi f}M\Bigr)^{1/2}\Bigr)\qquad\text{with}\quad f=\frac1{\|v\|^2}\sum_{q=1}^Nq\,|\hat v(q)|^2\le N .
+\]
+\end{theorem}
+
+For $n\ge1$ let $\Psi_n\colon[1,\infty)\to[1,\infty)$ be the function with $\Psi_n(D(t,n)^2)=\Lambda(t,n)^2$ for all $t\ge0$. It is well defined by Lemma~\ref{lem:E}.
+
+\begin{corollary}\label{cor:suffices}
+\textup{(a)} Let $K\subset\N$ be finite and nonempty and $n=\#K$. Suppose that for every $M>0$ some $\mu\in\cM_K(M)$ satisfies $V(\mu)^2\le\Psi_n(\|v_{\mu,K}\|^2)$, or that for every $M>0$ some $\mu\in\cM_K(M)$ satisfies $V(\mu)\le\Lambda(M,n)$. Then Conjecture~\ref{conj} holds for this $K$ and all $\mu$.
+
+\textup{(b)} Suppose that there are $C\ge1$ and $0<\eps\le1$ such that $U(\mu)\le C\bigl(1+(\#K/M)^{1-\eps}\bigr)$ for all finite nonempty sets $K\subset\N$, all $M>0$ and all $\mu\in\cM_K(M)$. Then \eqref{eq:main} holds for all finite positive measures $\mu$ and all $K$, with $c_0=1$, $B=C/\eps$ and $A=2C-1$, and Nazarov's question has a positive answer.
+\end{corollary}
+
+By Theorem~\ref{thm:max}(c) the hypothesis of (b) holds with $\eps=\frac12$ if $\#K$ is replaced by $\max K$. We do not know whether the hypotheses of the corollary are satisfied. The corresponding inequalities for all measures are false; see Proposition~\ref{prop:fail}.
+
+\subsection{Clusters}\label{sec:clintro}
+For $0<\eta<1$ let $R(\eta)$ be the least $r\in\N$ with $\eta^r<1-\eta$; so $R(\eta)=1$ for $\eta<\frac12$, and $R(\frac12)=2$.
+
+\begin{theorem}\label{thm:clusters}
+Let $0<\eta<1$, and let $K_1,\dots,K_q\subset\N$ be finite nonempty sets with $\max K_{j-1}\le\eta\min K_j$ for $2\le j\le q$. Let $W$ be a finite set of nonnegative integers with $0\in W$, and let $J$ be the set of the indices $j$ for which $\{k-\min K_j:k\in K_j\}\not\subset W$. Then for every finite positive measure $\mu$ on $\T$
+\[
+\cost_\mu(K_1\cup\dots\cup K_q)\le e^{R(\eta)\#W\mu(\T)}\prod_{j\in J}2^{\max K_j-\min K_j}e^{3\mu(\T)} .
+\]
+\end{theorem}
+
+If $\max K_j-\min K_j\le w$ for all $j$, we can take $W=\{0,1,\dots,w\}$ and obtain $\cost_\mu(K_1\cup\dots\cup K_q)\le e^{R(\eta)(w+1)\mu(\T)}$. This does not depend on the number $q$ of clusters or on the number of elements.
+
+\begin{corollary}\label{cor:clusters}
+Let $K_1,\dots,K_q$, $\eta$, $W$ and $J$ be as in Theorem~\ref{thm:clusters}, let $N\ge\max K_q$ and $0<\nu<1$, let $F\subset\T$ be measurable with $|F|\ge\nu$, and let $h\in H^2$, $\|h\|\le1$, $0<\rho\le1$ and $\int_F|h|^2\,dm\le\rho^2$. If $\hat h(N-k)=0$ for all $k\in\{1,\dots,N\}\sm(K_1\cup\dots\cup K_q)$, then
+\[
+|\hat h(N)|\le\sqrt2\,\rho^{\,\nu-R(\eta)\#W(1-\nu)}\prod_{j\in J}2^{\max K_j-\min K_j}\rho^{-3(1-\nu)} .
+\]
+\end{corollary}
+
+So for heads whose distances from $N$ form clusters of width at most $w$ at lacunary positions, the inequality required in Theorem~\ref{thm:A} holds with $C_1=\sqrt2$ and $\vartheta=\nu-R(\eta)(w+1)(1-\nu)$, if $\nu$ is so close to $1$ that $\vartheta>0$. For $w=0$ this is \cite[Theorem~H]{P}. A bound that depends only on $\rho$ and tends to $0$ with $\rho$ cannot hold uniformly in $w$ \cite[Remark~12.1(c)]{P}, but bounds $C_1^n\rho^\vartheta$ with constants independent of $w$ are not excluded.
+
+\subsection{Point masses}\label{sec:atomintro}
+Let $L_j$ be the Laguerre polynomials and $\ip fg_a=\int_a^\infty f(s)g(s)e^{a-s}\,ds$. We write $L_j^{(-1)}$ for the coefficients of $z^j$ in $\exp\frac{-xz}{1-z}$, which are Laguerre polynomials with parameter $-1$.
+
+\begin{theorem}\label{thm:atom}
+Let $K=\{k_1<\dots<k_n\}\subset\N$, $M\ge0$, and let $\mu$ be a point mass of mass $M$. For $a\ge0$ let $q_0^a,q_1^a,\dots,q_n^a$ be the orthonormalization of $L_0,L_{k_1},\dots,L_{k_n}$ with respect to $\ip\cdot\cdot_a$. If $|q_i^a(a)|\le1$ for $1\le i\le n$ and $0\le a\le2M$, then $\cost_\mu(K)\le D(M,n)$. This condition is satisfied for all $M$ if $K=\{1,\dots,n-1,k\}$ with $k\ge n$. In particular, Conjecture~\ref{conj} holds for all point masses and all sets $K$ with one element, that is,
+\[
+L_k^{(-1)}(x)^2\le x^2\sum_{i=0}^{k-1}L_i^{(-1)}(x)^2\qquad(k\ge1,\ x\ge0).
+\]
+\end{theorem}
+
+\subsection{One-element sets and inequalities that fail}\label{sec:failintro}
+For $k\in\N$ and a finite positive measure $\mu$ let $p_\mu=\sum_{i=0}^{k-1}\hat\delta_\mu(i)z^i$. By Corollary~\ref{cor:suffices}(a) it is enough to compare $|p_\mu|$ with its $L^2$ norm at one point of the support.
+
+\begin{proposition}\label{prop:one}
+Let $k\in\N$. Suppose that every $\mu\in\bigcup_{M>0}\cM_{\{k\}}(M)$ has a point $\zeta$ in its support with $|p_\mu(\zeta)|^2\le\|p_\mu\|^2$. Then Conjecture~\ref{conj} holds for $K=\{k\}$. If $k\le2$, every finite positive measure $\mu\ne0$ has such a point.
+\end{proposition}
+
+We do not know whether the hypothesis is satisfied for $k\ge3$. Averages are not enough: for $k=3$ and the masses $6\pm\sqrt2$ at $\pm1$ the mean value of $|p_\mu|^2$ with respect to $\mu$ is $\frac{299}3$, which is larger than $\|p_\mu\|^2=97$, while $|p_\mu(-1)|^2=81-56\sqrt2<2$.
+
+By Corollary~\ref{cor:suffices} and its proof, Conjecture~\ref{conj} would also follow from each of the following inequalities if they held for all measures. They are all false in general. In the examples the conjecture itself holds. Example (d) shows that the analogue of Proposition~\ref{prop:one} for sets with two elements fails.
+
+\begin{proposition}\label{prop:fail}
+Let $v=v_{\mu,K}$ and $n=\#K$. There are finite positive measures $\mu$ and finite sets $K$ for which the following inequalities fail.
+
+\textup{(a)} $\int_\T|v|^2\,d\mu\le\mu(\T)\Psi_n(\|v\|^2)$, for instance if $K=\{3\}$ and $\mu$ has the masses $\frac{21}4$ at $1$ and $\frac{11}4$ at $-1$.
+
+\textup{(b)} $\int_\T|v|^2\,d\mu\le\mu(\T)\Lambda(\mu(\T),n)^2$, for instance if $K=\{600\}$ and for a measure with $588$ atoms and total mass $4$.
+
+\textup{(c)} $\max_\T|v|\le\Lambda(\mu(\T),n)$, for instance if $K=\{3,6,9,12\}$ and for a measure with six atoms and total mass $1.0275$.
+
+\textup{(d)} $|v(\zeta)|^2\le\Psi_n(\|v\|^2)$ for at least one point $\zeta\in\supp\mu$, for instance if $K=\{2,3\}$ and $\mu$ has the mass $190$ at each of the two points $\frac{1\pm i\sqrt{399}}{20}$.
+\end{proposition}
+
+In (a), (b) and (d) the measures are not extremal: in (a) and (b), $\cost_\mu(K)^2<1+4\mu(\T)^2$ (compare the proof of Theorem~\ref{thm:max}(b)), and in (d), $|v|$ is larger at $1$ than at the atoms (compare Lemma~\ref{lem:variation}(d)). So arguments of this kind have to use special measures, for example the extremal ones as in Corollary~\ref{cor:suffices}.
+
+\subsection{On the proofs}
+Theorem~\ref{thm:reduction} is a duality argument: $h$ is multiplied by $\delta_\mu v$ for the measure $\mu=\log\frac1\rho\,\chi_{\T\sm F}\,m$ and an admissible $v$, and this isolates the coefficient $\hat h(N)$. All other results use the Gram determinants of the polynomials $C_k=\sum_{i\le k}\overline{\hat\delta_\mu(k-i)}z^i$, for which $\widehat{\delta_\mu v}(k)=\ip v{C_k}$. For Theorem~\ref{thm:max} the cost is differentiated with respect to the measure; along a ray $M\lambda$ the derivative in $M$ is $2(\int|v|^2\,d\lambda-\|v\|^2)$, and at an extremal measure the first order condition makes the integral equal to $\max_\T|v|^2$. For Theorem~\ref{thm:clusters} we use that $C_{k+1}=zC_k+\overline{\hat\delta_\mu(k+1)}$. So a shift of all indices adds a positive semidefinite matrix to the Gram matrix, and the factors that the single clusters contribute to the cost telescope. For Theorem~\ref{thm:atom} we pass to Laguerre polynomials on $[a,\infty)$, $a=2M$, and differentiate their orthonormalization with respect to $a$.
+
+\subsection{Earlier work}\label{sec:credit}
+Nazarov's theorem and the partial answers to his question are discussed in \cite{P}. The duality behind Theorem~\ref{thm:reduction} is standard in the prediction theory of stationary processes with missing observations. If $\mu=\varphi\,m$ with a bounded density $\varphi$, the substitution $u=\delta_\mu v$ in \eqref{eq:cost} shows that $\cost_\mu(K)^2$ is the squared distance of $1$ from the span of the $z^j$, $j\ge1$, $j\notin K$, in $L^2(|\delta_\mu|^{-2}m)$. So it is the mean square error of the best linear prediction of $X_0$ by the $X_j$, $j\ge1$, $j\notin K$, for a stationary process $(X_j)$ with the spectral density $|\delta_\mu|^{-2}$. The determinant formula of Lemma~\ref{lem:cost}(c) is known in this context. See Nakazi \cite{Nk}, Bondon \cite{Bo} and Pourahmadi, Inoue and Kasahara \cite{PIK}, and Bondon \cite{Bo2} for bounds of the prediction error with missing values. The extremal measures of Section~\ref{sec:maxintro} are related to the least favourable spectral densities of robust prediction theory; see Franke \cite{Fr}, and Moklyachuk and Sidei \cite{MS} for missing observations. Theorem~\ref{thm:cases}(a) is an instance of the classical majorant principle, and its bound for the norm is a special case of a theorem of Rogosinski \cite{Ro} on subordinate functions. Theorem~\ref{thm:max}(a) is an application of Danskin's theorem \cite{Da} on the derivative of a maximum. That the extremal functions of a coefficient problem of this kind have finitely many atoms is known for the Krzy\.z problem; see Hummel, Scheinberg and Zalcman \cite{HSZ}. For the Krzy\.z conjecture see Mart\'in, Sawyer, Uriarte-Tuero and Vukoti\'c \cite{MSUV}. Agler and McCarthy \cite{AM} reduced it to an entropy inequality, which was proved by Lei and Zhang \cite{LZ}, and to a statement on the number of atoms of extremal functions; a proof of this statement, and so of the conjecture, is contained in the unrefereed preprint \cite{Zh}, which we have not checked. The Taylor coefficients of $\delta_\mu$ for a point mass $\mu$ are Bateman functions up to a factor; see Koepf and Schmersau \cite{KS}. Theorem~\ref{thm:clusters} for $W=\{0\}$ and $J=\emptyset$ is contained in \cite[Section~11]{P}. As far as we know, Conjecture~\ref{conj}, inequality \eqref{eq:star}, Theorems~\ref{thm:reduction}, \ref{thm:max} and \ref{thm:atom}, Proposition~\ref{prop:one}, and Theorem~\ref{thm:clusters} for clusters with more than one element are new.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{\texorpdfstring{The functions $\delta_\mu$}{The functions delta}}
+For $z\in\D$ let $P_z(\zeta)=\frac{1-|z|^2}{|\zeta-z|^2}$ be the Poisson kernel, and let $\pt\zeta$ denote the unit mass at $\zeta\in\T$.
+
+\begin{lemma}\label{lem:delta}
+Let $M\ge0$. The functions $\delta_\mu$ with $\mu(\T)=M$ are exactly the analytic functions $\delta$ without zeros in $\D$ with $\delta(0)=1$ and $|\delta|\le e^M$. If $\mu=\varphi\,m$ with $\varphi\in L^1(\T)$, then $|\delta_\mu|=e^{M-\varphi}$ almost everywhere on $\T$. For every $\mu$ with $\mu(\T)=M$ we have $|1/\delta_\mu(z)|\le e^{2M}$ if $|z|=\frac12$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu(\T)=M$ and $H_\mu(z)=\int_\T\frac{\zeta+z}{\zeta-z}\,d\mu(\zeta)=M+2\sum_{q\ge1}\hat\mu(q)z^q$. Then $\delta_\mu=e^{M-H_\mu}$ and $\re H_\mu(z)=\int P_z\,d\mu\ge0$. So $\delta_\mu$ has no zeros, $\delta_\mu(0)=1$ and $|\delta_\mu(z)|=e^{M-\int P_z\,d\mu}\le e^M$. Conversely, let $\delta$ have the stated properties, let $\log\delta$ be the branch with $\log\delta(0)=0$, and let $H=M-\log\delta$. Then $\re H=M-\log|\delta|\ge0$ and $H(0)=M$. By Herglotz's theorem $H=H_\mu$ with a positive measure $\mu$, and $\mu(\T)=H(0)=M$. So $\delta=e^{M-H}=\delta_\mu$. If $\mu=\varphi\,m$, then $\int P_z\,d\mu$ has the radial limits $\varphi$ almost everywhere. Finally, $P_z\le3$ for $|z|=\frac12$, so $|1/\delta_\mu(z)|=e^{\int P_z\,d\mu-M}\le e^{2M}$.
+\end{proof}
+
+\subsection{The cost and Gram determinants}
+Fix a finite positive measure $\mu$ and let $M=\mu(\T)$ and $\delta=\delta_\mu$. For $k\ge0$ let
+\[
+C_k=\sum_{i=0}^k\overline{\hat\delta(k-i)}\,z^i .
+\]
+For a finite set $S$ of nonnegative integers let $D(S)$ be the determinant of the Gram matrix $(\ip{C_s}{C_t})_{s,t\in S}$, and $D(\emptyset)=1$. We write $y+S=\{y+s:s\in S\}$.
+
+\begin{lemma}\label{lem:cost}
+\textup{(a)} $C_0=1$, and $C_k$ is a polynomial of degree $k$ with leading coefficient $1$. For $k\ge1$, $C_k=zC_{k-1}+\overline{\hat\delta(k)}$. For all $k$, $\|C_k\|^2=\sum_{i=0}^k|\hat\delta(i)|^2\le e^{2M}$, and $\widehat{\delta v}(k)=\ip v{C_k}$ for $v\in H^2$. For $n,t\ge0$ the orthogonal projection of $C_{n+t}$ to $z^nH^2$ is $z^nC_t$.
+
+\textup{(b)} $1\le D(S)\le\prod_{s\in S}\|C_s\|^2\le e^{2M\#S}$.
+
+\textup{(c)} Let $K\subset\N$ be finite and nonempty. There is exactly one minimizer $v_{\mu,K}$ in \eqref{eq:cost}. It is a linear combination of $C_0$ and the $C_k$, $k\in K$, and
+\[
+\cost_\mu(K)^2=\frac{D(K)}{D(K-1)},\qquad K-1=\{k-1:k\in K\}.
+\]
+In particular, $\cost_\mu(\{k\})^2=1+|\hat\delta(k)|^2\big/\sum_{i=0}^{k-1}|\hat\delta(i)|^2$.
+
+\textup{(d)} $\sum_{i\ge0}\log\cost_\mu(K+i)^2\le2M\#K$. In particular, $\cost_\mu(K)\le e^{M\#K}$. If $K'\subset K$, then $\cost_\mu(K')\le\cost_\mu(K)$.
+\end{lemma}
+
+\begin{proof}
+(a) The coefficient of $z^i$ in $C_k$ is $\overline{\hat\delta(k-i)}$ for $i\le k$, and $\widehat{\delta v}(k)=\sum_{i\le k}\hat\delta(k-i)\hat v(i)$. This gives everything except the bound of $\|C_k\|$, which follows from $\|C_k\|\le\|\delta\|\le\sup|\delta|\le e^M$.
+
+(b) $D(S)$ is the product over $s\in S$ of the squared distances of $C_s$ from the span of the $C_t$, $t\in S$, $t<s$. Each distance is at most $\|C_s\|$. It is at least the distance of $C_s$ from the polynomials of degree less than $s$, which is $1$, because the leading coefficient of $C_s$ is $1$.
+
+(c) By (a) the conditions in \eqref{eq:cost} are $\ip v{C_0}=1$ and $\ip v{C_k}=0$ for $k\in K$. Let $x$ be the component of $C_0=1$ orthogonal to $\spann\{C_k:k\in K\}$; $x\ne0$, because the $C_k$ are linearly independent. Then $x/\|x\|^2$ satisfies the conditions, lies in $\spann\{C_k:k\in K\cup\{0\}\}$, and every other function that satisfies them differs from it by a function orthogonal to this space. So $v_{\mu,K}=x/\|x\|^2$ is the only minimizer, and $\cost_\mu(K)^2=\|x\|^{-2}=D(K)/D(K\cup\{0\})$. For $k\in K$ we have $C_k-\overline{\hat\delta(k)}C_0=zC_{k-1}$ by (a). Subtracting multiples of $C_0$ does not change the Gram determinant, and $C_0=1$ is orthogonal to all $zC_{k-1}$. So $D(K\cup\{0\})=D(K-1)$. For $K=\{k\}$ the quotient is $\|C_k\|^2/\|C_{k-1}\|^2$.
+
+(d) By (c) the partial sums telescope: $\sum_{i=0}^I\log\cost_\mu(K+i)^2=\log D(K+I)-\log D(K-1)\le2M\#K$ by (b). All terms are nonnegative, because $\cost_\mu\ge|v(0)|=1$. The last statement is clear, since $K$ imposes more conditions than $K'$.
+\end{proof}
+
+\subsection{Variation of the measure}
+Let $K\subset\N$ be finite and nonempty and $N=\max K$. For $c=(c_1,\dots,c_N)\in\C^N$ let $\Phi_K(c)$ be the minimum of $\|u\|^2$ over all polynomials $u$ of degree at most $N$ with $u(0)=1$ such that the power series $\exp(-2\sum_{q=1}^Nc_qz^q)\,u$ has vanishing coefficients at the positions $k\in K$. If $c_q=\hat\mu(q)$ for $1\le q\le N$, then $\Phi_K(c)=\cost_\mu(K)^2$, because the minimizer in \eqref{eq:cost} is a polynomial of degree at most $N$ and the conditions involve only $\hat\mu(1),\dots,\hat\mu(N)$.
+
+\begin{lemma}\label{lem:variation}
+\textup{(a)} $\Phi_K$ and the coefficients of the minimizer are real-analytic functions of $c\in\C^N\cong\R^{2N}$.
+
+\textup{(b)} Let $u$ be the minimizer for $c$ and $r_q=\sum_j\hat u(j)\overline{\hat u(j+q)}$. For $w\in\C^N$ the derivative of $\Phi_K(c+\eps w)$ in $\eps\in\R$ at $\eps=0$ is $4\re\sum_{q=1}^Nw_qr_q$.
+
+\textup{(c)} If $\nu$ is a finite real measure on $\T$, $\mu$ is a finite positive measure and $v=v_{\mu,K}$, then $\Phi_K$ has at the point $(\hat\mu(1),\dots,\hat\mu(N))$ in the direction $(\hat\nu(1),\dots,\hat\nu(N))$ the derivative $2\bigl(\int_\T|v|^2\,d\nu-\nu(\T)\|v\|^2\bigr)$. In particular, if $\lambda$ is a probability measure on $\T$, then for $M\ge0$
+\begin{equation}\label{eq:ray}
+\frac{d}{dM}\cost_{M\lambda}(K)^2=2\Bigl(\int_\T|v_{M\lambda,K}|^2\,d\lambda-\cost_{M\lambda}(K)^2\Bigr).
+\end{equation}
+
+\textup{(d)} For $M>0$ the maximum of $\cost_\mu(K)$ over the positive measures $\mu$ with $\mu(\T)=M$ is attained, and $|v_{\mu,K}|=\max_\T|v_{\mu,K}|$ on $\supp\mu$ for every $\mu\in\cM_K(M)$.
+\end{lemma}
+
+\begin{proof}
+(a) The proof of Lemma~\ref{lem:cost}(a)--(c) uses only that the power series $\delta$ has the constant term $1$. So it applies to $\exp(-2\sum_{q\le N}c_qz^q)$, and $\Phi_K$ is the quotient of two determinants whose entries are polynomials in the $c_q$ and $\bar c_q$. By the argument for Lemma~\ref{lem:cost}(b) the determinants $D(K)$, $D(K\cup\{0\})$ and $D(K-1)$ are at least $1$. The minimizer is $x/\|x\|^2$, where $x$ is obtained from a linear system with the determinant $D(K)\ge1$ and $\|x\|^2=D(K\cup\{0\})/D(K)>0$.
+
+(b) Let $G=\sum_{q=1}^Nw_qz^q$. For real $\eps$ let $u_\eps$ be the Taylor polynomial of degree $N$ of $u\,e^{2\eps G}$. Since $\exp(-2\sum(c_q+\eps w_q)z^q)\,e^{2\eps G}=\exp(-2\sum c_qz^q)$, the function $u_\eps$ is admissible for $c+\eps w$. Hence
+\[
+\Phi_K(c+\eps w)\le\|u_\eps\|^2=\|u\|^2+4\eps\re\ip{Gu}u+O(\eps^2)
+\]
+for positive and negative $\eps$, with equality at $\eps=0$. As $\Phi_K$ is differentiable, its derivative is $4\re\ip{Gu}u=4\re\sum_qw_qr_q$.
+
+(c) Since $\hat\nu(-q)=\overline{\hat\nu(q)}$, we have $\int_\T|v|^2\,d\nu=\sum_{j,l}\hat v(j)\overline{\hat v(l)}\hat\nu(l-j)=\nu(\T)\|v\|^2+2\re\sum_{q\ge1}\hat\nu(q)r_q$. So the first claim follows from (b), and \eqref{eq:ray} is the case $\mu=M\lambda$, $\nu=\lambda$.
+
+(d) By (a), $\cost_\mu(K)$ is a continuous function of $\hat\mu(1),\dots,\hat\mu(N)$, and the positive measures of mass $M$ form a weak-$*$ compact set. So the maximum is attained. Let $\mu\in\cM_K(M)$ and $|v_{\mu,K}(\zeta_0)|=\max_\T|v_{\mu,K}|=V$. The measures $\mu+t(M\pt{\zeta_0}-\mu)$, $0\le t\le1$, are positive and have mass $M$. So the derivative of the cost at $t=0$ is at most $0$, and by (c) with $\nu=M\pt{\zeta_0}-\mu$ it is $2(MV^2-\int_\T|v_{\mu,K}|^2\,d\mu)$. Hence $\int_\T(V^2-|v_{\mu,K}|^2)\,d\mu\le0$, so $|v_{\mu,K}|=V$ holds $\mu$-almost everywhere, and by continuity on $\supp\mu$.
+\end{proof}
+
+\subsection{\texorpdfstring{The numbers $E_q(M)$}{The numbers Eq}}
+
+\begin{lemma}\label{lem:E}
+\textup{(a)} The functions $E_q$ are polynomials with nonnegative coefficients, $E_0=1$, $E_1(M)=2M$, and
+\begin{equation}\label{eq:Eode}
+E_q'=2\sum_{p=0}^{q-1}E_p,\qquad\frac{d}{dM}D(M,n)^2=2\bigl(\Lambda(M,n)^2-D(M,n)^2\bigr).
+\end{equation}
+For $n\ge1$ the function $M\mapsto D(M,n)^2$ increases strictly from $1$ to $\infty$ on $[0,\infty)$.
+
+\textup{(b)} For $0<r<1$, $D(M,n)\le r^{-n}\exp\frac{2Mr}{1-r}$. In particular $D(M,n)\le4^ne^{2M/3}$.
+\end{lemma}
+
+\begin{proof}
+(a) The power series of $\frac{2Mz}{1-z}$ has nonnegative coefficients, and $\partial_M\exp\frac{2Mz}{1-z}=2(z+z^2+\dots)\exp\frac{2Mz}{1-z}$. This gives the first formula in \eqref{eq:Eode}, and $(D^2)'=2\sum_qE_qE_q'=4\sum_{p<q\le n}E_pE_q=2(\Lambda^2-D^2)$. For $n\ge1$ and $M>0$ this is at least $4E_0E_1=8M>0$, and $D(M,n)^2\ge1+4M^2$. (b) We have $r^{2n}D(M,n)^2\le\sum_{q\ge0}E_q(M)^2r^{2q}\le\bigl(\sum_{q\ge0}E_q(M)r^q\bigr)^2=\exp\frac{4Mr}{1-r}$, and $r=\frac14$ gives the last claim.
+\end{proof}
+
+\section{The reduction}\label{sec:reduction}
+
+\begin{lemma}\label{lem:duality}
+Let $0<\nu<1$, $0<\rho<1$, and let $F\subset\T$ be measurable with $|F|=\nu$. Let $N\ge0$, $h\in H^2$, $\|h\|\le1$ and $\int_F|h|^2\,dm\le\rho^2$. Put $\mu=\log\frac1\rho\,\chi_{\T\sm F}\,m$ and $K=\{k\in\{1,\dots,N\}:\hat h(N-k)\ne0\}$. Then $|\hat h(N)|\le\sqrt2\,\rho^\nu\cost_\mu(K)$.
+\end{lemma}
+
+\begin{proof}
+We have $\mu(\T)=(1-\nu)\log\frac1\rho$. By Lemma~\ref{lem:delta}, almost everywhere $|\delta_\mu|=\rho^{-(1-\nu)}$ on $F$ and $|\delta_\mu|=\rho^{-(1-\nu)}\rho=\rho^\nu$ on $\T\sm F$. Hence
+\[
+\int_\T|h\delta_\mu|^2\,dm\le\rho^{-2(1-\nu)}\rho^2+\rho^{2\nu}=2\rho^{2\nu} .
+\]
+Let $v=v_{\mu,K}$. The function $h\delta_\mu v$ belongs to $H^1$, and its coefficient at $N$ is $\sum_{k=0}^N\hat h(N-k)\,\widehat{\delta_\mu v}(k)$. The term with $k=0$ is $\hat h(N)$. For $1\le k\le N$ either $k\in K$ and $\widehat{\delta_\mu v}(k)=0$, or $\hat h(N-k)=0$. So the coefficient is $\hat h(N)$, and $|\hat h(N)|\le\int_\T|h\delta_\mu||v|\,dm\le\sqrt2\,\rho^\nu\|v\|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+The hypotheses on $h$ remain true if $F$ is replaced by a subset of measure exactly $1-\beta$. If $\rho=1$, then $|\hat h(N)|\le\|h\|\le1\le\sqrt2\,c_0e^{Bn}$. Let $\rho<1$. In Lemma~\ref{lem:duality} with $\nu=1-\beta$ we have $\mu=l\chi_E\,m$ with $l=\log\frac1\rho$, $|E|=\beta$, $\mu(\T)=\beta l$ and $\#K\le n$. So
+\[
+|\hat h(N)|\le\sqrt2\,\rho^{1-\beta}c_0e^{Bn+A\beta l}=\sqrt2\,c_0e^{Bn}\rho^{1-\beta-A\beta} .
+\]
+Let $C_1=\sqrt2\,c_0e^B$ and $\vartheta=1-\beta-A\beta>0$. As $n\ge1$ and $\sqrt2\,c_0\ge1$, we have $\sqrt2\,c_0e^{Bn}\le C_1^n$. So the hypothesis of Theorem~\ref{thm:A} holds for $\nu=1-\beta$, and this gives the last claim.
+\end{proof}
+
+\section{Known cases of the conjecture}\label{sec:cases}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cases}]
+(a) For $v\in H^2$ with $v(0)=1$, the conditions $\widehat{\delta_\mu v}(k)=0$, $1\le k\le n$, say that $\delta_\mu v=1+O(z^{n+1})$, that is, $v=1/\delta_\mu+O(z^{n+1})$. So the minimizer is the Taylor polynomial of degree $n$ of $1/\delta_\mu$, and this gives the formula for the cost. Now $1/\delta_\mu=\exp(2\sum_{q\ge1}\hat\mu(q)z^q)$ and $|\hat\mu(q)|\le M:=\mu(\T)$. The coefficients of the exponential of a power series without constant term are polynomials with nonnegative coefficients in the coefficients of the series. So $|b_q|$ is at most the coefficient of $z^q$ in $\exp(2M\sum_{i\ge1}z^i)$, which is $E_q(M)$. For $\mu=M\pt\zeta$ we have $\hat\mu(q)=M\bar\zeta^q$ and $1/\delta_\mu(z)=\exp\frac{2M\bar\zeta z}{1-\bar\zeta z}$, so $b_q=E_q(M)\bar\zeta^q$. In this case the minimizer is $\sum_{q\le n}E_q(M)\bar\zeta^qz^q$; its norm is $D(M,n)$ and its maximum modulus is $\Lambda(M,n)$, attained at $\zeta$.
+
+(b) Let $M=\mu(\T)$ and $\delta_\mu=1+d_1z+d_2z^2+\dots$. Comparing coefficients in $z\delta_\mu'=-2\bigl(\sum_{q\ge1}q\hat\mu(q)z^q\bigr)\delta_\mu$ we get $d_1=-2\hat\mu(1)$ and
+\[
+d_2=-\hat\mu(1)d_1-2\hat\mu(2)=-\int_\T\bar\zeta^2(2+d_1\zeta)\,d\mu(\zeta).
+\]
+Since $\int\zeta\,d\mu=\overline{\hat\mu(1)}=-\frac12\overline{d_1}$, the Cauchy--Schwarz inequality gives
+\[
+|d_2|^2\le M\int_\T|2+d_1\zeta|^2\,d\mu(\zeta)=M^2(4+|d_1|^2)-2M|d_1|^2\le4M^2(1+|d_1|^2).
+\]
+By Lemma~\ref{lem:cost}(c), $\cost_\mu(\{2\})^2=1+\frac{|d_2|^2}{1+|d_1|^2}\le1+4M^2=D(M,1)^2$.
+
+(c) Let $M=\mu(\T)$ and $\mu'=M\pt w$. Then $\hat\mu(q)=M\bar w^{q/d}$ if $d$ divides $q$, and $\hat\mu(q)=0$ otherwise, so $\delta_\mu(z)=\delta_{\mu'}(z^d)$. Let $v$ be admissible for $\mu$ and $\{d,\dots,nd\}$. For $\omega^d=1$ the function $v(\omega z)$ is admissible, too. The mean of these $d$ functions has the form $u(z^d)$. It is admissible, and $\|u\|=\|u(z^d)\|\le\|v\|$. Since $\delta_\mu(z)u(z^d)=(\delta_{\mu'}u)(z^d)$, $u$ is admissible for $\mu'$ and $\{1,\dots,n\}$, so $\|v\|\ge\|u\|\ge D(M,n)$ by (a). Conversely, if $u$ is the minimizer for $\mu'$ and $\{1,\dots,n\}$, then $u(z^d)$ is admissible for $\mu$ and $\{d,\dots,nd\}$, and its norm is $D(M,n)$.
+\end{proof}
+
+If $w=-1$, $n=1$ and $d=k$ in (c), then $e^{-M}\delta_\mu(z)=\exp\bigl(-M+\frac{2Mz^k}{1+z^k}\bigr)=\exp\bigl(M\frac{z^k-1}{z^k+1}\bigr)$. This gives the cases of equality in \eqref{eq:star} that are mentioned in Section~\ref{sec:extremal}.
+
+\section{Extremal measures}\label{sec:max}
+
+\subsection{Proof of Theorem~\ref{thm:max}(a) and (b)}
+Let $\cP$ be the set of the Borel probability measures on $\T$ with the weak-$*$ topology, which is compact and metrizable. For $M\ge0$ and $\lambda\in\cP$ let $g(M,\lambda)=e^{2M}\cost_{M\lambda}(K)^2$. By Lemma~\ref{lem:variation}(a) and \eqref{eq:ray},
+\begin{equation}\label{eq:gderiv}
+\partial_Mg(M,\lambda)=2e^{2M}\int_\T|v_{M\lambda,K}|^2\,d\lambda ,
+\end{equation}
+and $g$ and $\partial_Mg$ are continuous on $[0,\infty)\times\cP$. Let $g_K(M)=\max_{\lambda\in\cP}g(M,\lambda)$, and let $\cP(M)$ be the set of the $\lambda$ at which this maximum is attained; it is compact and not empty. For $M>0$ we have $\cM_K(M)=\{M\lambda:\lambda\in\cP(M)\}$, and by Lemma~\ref{lem:variation}(d) the integral in \eqref{eq:gderiv} is $V(M\lambda)^2$ for $\lambda\in\cP(M)$. For $M=0$ all $v_{M\lambda,K}$ are $1$, and we put $V(0)=1$.
+
+\emph{The right derivative.} Let $0\le M<M'$, $\lambda\in\cP(M)$ and $\lambda'\in\cP(M')$. By the definition of the maxima,
+\begin{equation}\label{eq:sandwich}
+g(M',\lambda)-g(M,\lambda)\le g_K(M')-g_K(M)\le g(M',\lambda')-g(M,\lambda').
+\end{equation}
+The left side is nonnegative by \eqref{eq:gderiv}, and the right side is at most $(M'-M)\max\partial_Mg$, where the maximum is over $[0,M']\times\cP$. So $g_K$ is nondecreasing and locally Lipschitz. We divide \eqref{eq:sandwich} by $M'-M$ and let $M'\downarrow M$. The left inequality shows that the lower limit of the difference quotients of $g_K$ is at least $\partial_Mg(M,\lambda)$ for every $\lambda\in\cP(M)$. For the upper limit we choose a sequence $M'\downarrow M$ along which the quotients tend to their upper limit and the measures $\lambda'$ converge to some $\lambda_*\in\cP$. Since $g(M',\lambda')=g_K(M')\to g_K(M)$, we have $\lambda_*\in\cP(M)$. By the mean value theorem the right side of \eqref{eq:sandwich} divided by $M'-M$ is $\partial_Mg(\xi,\lambda')$ with $M<\xi<M'$, and it tends to $\partial_Mg(M,\lambda_*)$. Hence
+\begin{equation}\label{eq:mprime}
+g_K'(M+)=\max_{\lambda\in\cP(M)}\partial_Mg(M,\lambda)=2e^{2M}\max_{\mu\in\cM_K(M)}V(\mu)^2\qquad(M>0),
+\end{equation}
+and $g_K'(0+)=2$.
+
+\emph{Conclusion.} All $\mu\in\cM_K(M)$ have the same value $\|v_{\mu,K}\|^2=\cost_\mu(K)^2=e^{-2M}g_K(M)$. So for $M>0$ the right derivative of $\log g_K$ is $g_K'(M+)/g_K(M)=2U_K(M)$. As $g_K\ge1$, $\log g_K$ is locally Lipschitz, too; so it is the integral of its derivative, which exists almost everywhere and is equal to the right derivative there. (The right derivative of a continuous function is Borel measurable.) Since $g_K(0)=1$, we obtain $\log g_K(M)=2\int_0^MU_K(t)\,dt$, and (a) follows, because the left side of (a) is $e^{-2M}g_K(M)$.
+
+(b) Let $\mu\in\cM_K(M)$, $v=v_{\mu,K}$ and $V=V(\mu)$. Choose $d\in K$. By Theorem~\ref{thm:cases}(c) with $n=1$ there is a measure of mass $M$ with $\cost(\{d\})^2=1+4M^2$, and by Lemma~\ref{lem:cost}(d) its cost for $K$ is not smaller. Hence $\|v\|^2=\cost_\mu(K)^2\ge1+4M^2>1$, and $v\ne1$. Let $Q=V^2-|v|^2$, a nonnegative trigonometric polynomial of degree at most $N$. If $Q$ vanished identically, then $v(z)\cdot z^N\overline{v(1/\bar z)}=V^2z^N$ for all $z\ne0$, so $v$ would have no zeros except at $0$, that is, $v=cz^j$; since $v(0)=1$, this would give $v=1$, a contradiction. So $Q$ has at most $2N$ zeros on $\T$, counted with multiplicities, and because $Q\ge0$ all of them have even multiplicity. Hence $Q$ has at most $N$ different zeros. By Lemma~\ref{lem:variation}(d), $Q=0$ on $\supp\mu$, and (b) follows.
+
+\subsection{Proof of Theorem~\ref{thm:max}(c)}
+\emph{The identity.} For $r>0$ let $c(r)=(r\hat\mu(1),r^2\hat\mu(2),\dots,r^N\hat\mu(N))$. (For $r<1$ these are Fourier coefficients of the convolution of $\mu$ with the Poisson kernel.) A polynomial $u$ of degree at most $N$ is admissible in the definition of $\Phi_K(c(r))$ if and only if $u(z)=w(rz)$ with a polynomial $w$ of degree at most $N$ that is admissible for $\mu$. So
+\[
+\Phi_K(c(r))=\min\Bigl\{\sum_{q=0}^Nr^{2q}|\hat w(q)|^2:\ w\text{ admissible for }\mu\Bigr\}\le\sum_{q=0}^Nr^{2q}|\hat v(q)|^2 ,\qquad v=v_{\mu,K},
+\]
+with equality for $r=1$. Both sides are differentiable in $r$ near $1$, so their derivatives at $r=1$ agree. The derivative of the right side is $2\sum_qq|\hat v(q)|^2$. By Lemma~\ref{lem:variation}(b) and the chain rule the derivative of the left side is $4\re\sum_{q=1}^Nq\hat\mu(q)r_q$, where $r_q=\sum_j\hat v(j)\overline{\hat v(j+q)}$ is the complex conjugate of $\widehat{|v|^2}(q)$. As $\mu$ is a real measure, this is $2\sum_{q\in\mathbb Z}|q|\,\widehat{|v|^2}(q)\,\overline{\hat\mu(q)}=2\int_\T|D|(|v|^2)\,d\mu$. This proves \eqref{eq:virial}.
+
+\emph{A formula for $|D|$.} Let $G$ be a real trigonometric polynomial that attains its maximum over $\T$ at $e^{it}$. Then
+\begin{equation}\label{eq:Dint}
+(|D|G)(e^{it})=\frac1{2\pi}\int_{-\pi}^\pi\bigl(G(e^{it})-G(e^{i(t+s)})\bigr)\,\omega(s)\,ds,\qquad\omega(s)=\frac1{2\sin^2(s/2)} .
+\end{equation}
+Indeed, the integrand is nonnegative and bounded, because $G(e^{it})-G(e^{i(t+s)})=O(s^2)$. So we can replace $G(e^{i(t+s)})$ by its even part in $s$, and then \eqref{eq:Dint} follows from
+\[
+\frac1{2\pi}\int_{-\pi}^\pi(1-\cos qs)\,\omega(s)\,ds=\frac1{2\pi}\int_{-\pi}^\pi\frac{\sin^2(qs/2)}{\sin^2(s/2)}\,ds=\frac1{2\pi}\int_{-\pi}^\pi\Bigl|\sum_{l=0}^{|q|-1}e^{ils}\Bigr|^2ds=|q| .
+\]
+
+\emph{The bound.} Let $\mu\in\cM_K(M)$, $v=v_{\mu,K}$, $V=V(\mu)$ and $U=U(\mu)$. If $U\le2$, there is nothing to prove. Let $U>2$. By (b), $\mu=\sum_jm_j\pt{e^{it_j}}$ is a finite sum with $\sum_jm_j=M$, and $|v|=V$ at the points $e^{it_j}$. Put $G=|v|^2/\|v\|^2$, so $0\le G\le U$ and $\int_\T G\,dm=1$. By \eqref{eq:virial} and \eqref{eq:Dint},
+\[
+f=\int_\T|D|G\,d\mu=\sum_jm_jI_j,\qquad I_j=\frac1{2\pi}\int_{-\pi}^\pi J_j(s)\,\omega(s)\,ds,\qquad J_j(s)=U-G(e^{i(t_j+s)}).
+\]
+Let $\kappa=\pi/U\in(0,\pi)$, and let $J_0(s)=U$ for $|s|>\kappa$ and $J_0(s)=0$ for $|s|<\kappa$. Then $0\le J_j\le U$, and $J_j$ and $J_0$ have the same mean $U-1$. The function $\omega$ is even and decreases on $(0,\pi]$. For $|s|<\kappa$ we have $J_j-J_0\ge0$ and $\omega(s)\ge\omega(\kappa)$, and for $|s|>\kappa$ we have $J_j-J_0\le0$ and $\omega(s)\le\omega(\kappa)$. Hence $\int(J_j-J_0)(\omega-\omega(\kappa))\,ds\ge0$, and
+\[
+I_j\ge\frac1{2\pi}\int_{-\pi}^\pi J_0\,\omega\,ds=\frac U\pi\int_\kappa^\pi\frac{ds}{2\sin^2(s/2)}=\frac U\pi\cot\frac\kappa2=\frac U\pi\cot\frac\pi{2U} .
+\]
+The function $x\cot x$ decreases on $(0,\frac\pi4]$, and its value at $\frac\pi4$ is $\frac\pi4$. Since $\frac\pi{2U}<\frac\pi4$, we get $\cot\frac\pi{2U}\ge\frac\pi4\cdot\frac{2U}\pi=\frac U2$. So $f\ge\frac{MU^2}{2\pi}$, that is, $U\le(2\pi f/M)^{1/2}$. Finally $f\le N$, because $f$ is a weighted mean of the numbers $q\le N$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:suffices}}
+We use an elementary fact. \emph{Let $\varphi$ be continuous on $[0,\infty)$ and $\kappa\in\R$. If
+\[
+\limsup_{h\downarrow0}\frac{\varphi(M)-\varphi(M-h)}h\le\kappa\qquad\text{for all }M>0,
+\]
+then $\varphi(M)-\varphi(0)\le\kappa M$ for all $M\ge0$.} We call the left side the upper left derivative of $\varphi$ at $M$. Subtracting $\kappa M$, we may assume that $\kappa=0$. Suppose that $\varphi(b)>\varphi(a)$ with $a<b$. Choose $\eps>0$ such that $\psi(M)=\varphi(M)-\eps(M-a)$ satisfies $\psi(b)>\psi(a)$, and $s$ with $\psi(a)<s<\psi(b)$. Let $M_1$ be the least $M\in[a,b]$ with $\psi(M)\ge s$. Then $M_1>a$ and $\psi(M_1-h)<s\le\psi(M_1)$ for small $h>0$, so the upper left derivative of $\varphi$ at $M_1$ is at least $\eps$, a contradiction.
+
+(a) Let $c(M)$ be the maximum of $\cost_\mu(K)^2$ over the measures of mass $M$. By Theorem~\ref{thm:max}(a), $c$ is continuous on $[0,\infty)$ and $c(0)=1$, and by the proof of Theorem~\ref{thm:max}(b), $c(M)\ge1+4M^2>1$ for $M>0$. Let $M>0$, let $\mu\in\cM_K(M)$ satisfy one of the two conditions, and $\lambda=\mu/M$. For $0<h<M$ we have $c(M-h)\ge\cost_{(M-h)\lambda}(K)^2$. So by \eqref{eq:ray} and Lemma~\ref{lem:variation}(d)
+\begin{equation}\label{eq:cM}
+c(M)-c(M-h)\le2h\bigl(V(\mu)^2-c(M)\bigr)+o(h)\qquad(h\downarrow0).
+\end{equation}
+
+\emph{First condition.} Let $y(M)=D(M,n)^2$. By \eqref{eq:Eode} and the definition of $\Psi_n$, $y'=2(\Psi_n(y)-y)$, and $y'>0$ for $M>0$ by the proof of Lemma~\ref{lem:E}. So $y$ has a continuous inverse $\theta\colon[1,\infty)\to[0,\infty)$, which is continuously differentiable on $(1,\infty)$ with $\theta'(s)=\frac1{2(\Psi_n(s)-s)}$. Let $\tau=\theta\circ c$, so $\tau(0)=0$. As $c(M)>1$ and $V(\mu)^2\le\Psi_n(c(M))$, \eqref{eq:cM} shows that the upper left derivative of $\tau$ at every $M>0$ is at most $\theta'(c(M))\cdot2(\Psi_n(c(M))-c(M))=1$. By the elementary fact $\tau(M)\le M$, that is, $c(M)\le D(M,n)^2$.
+
+\emph{Second condition.} Let $w(M)=e^{2M}(c(M)-D(M,n)^2)$, so $w(0)=0$. By \eqref{eq:Eode} and \eqref{eq:cM} with $V(\mu)\le\Lambda(M,n)$ the upper left derivative of $w$ at $M>0$ is at most
+\[
+2e^{2M}\bigl(c-D^2\bigr)+2e^{2M}\bigl(\Lambda^2-c\bigr)-2e^{2M}\bigl(\Lambda^2-D^2\bigr)=0 .
+\]
+So $w\le0$, that is, $c(M)\le D(M,n)^2$.
+
+(b) For $K=\emptyset$ or $\mu=0$ the cost is $1$. Let $n=\#K\ge1$ and $M=\mu(\T)>0$. By Theorem~\ref{thm:max}(a) and the inequality between the weighted means,
+\[
+\log\cost_\mu(K)\le\int_0^M\Bigl(C-1+C\Bigl(\frac nt\Bigr)^{1-\eps}\Bigr)dt=(C-1)M+\frac C\eps\,n^{1-\eps}M^\eps\le(2C-1)M+\frac C\eps\,n .
+\]
+So \eqref{eq:main} holds with $c_0=1$, $B=C/\eps$ and $A=2C-1$. For $\beta=\frac1{4C}$ we have $A\beta<\frac12\le1-\beta$, and Theorem~\ref{thm:reduction} gives the last claim. \qed
+
+\section{Clusters}\label{sec:clusters}
+
+\subsection{Three facts on Gram determinants}
+We use the notation of Section~\ref{sec:prelim}. For vectors $u_1,\dots,u_l$ of a Hilbert space let $\Gamma(u_1,\dots,u_l)$ be the determinant of their Gram matrix, and $\Gamma(\emptyset)=1$. For Hermitian matrices $A\le B$ means that $B-A$ is positive semidefinite.
+
+(G1) If $P$ is the orthogonal projection to the span of $\mathbf u$, then $\Gamma(\mathbf u,\mathbf u')=\Gamma(\mathbf u)\,\Gamma((1-P)\mathbf u')\le\Gamma(\mathbf u)\,\Gamma(\mathbf u')$. If $Q$ is an orthogonal projection with $Q\mathbf u=0$, then $Q(1-P)=Q$ on $\mathbf u'$, so $\Gamma(\mathbf u,\mathbf u')\ge\Gamma(\mathbf u)\,\Gamma(Q\mathbf u')$.
+
+(G2) Let $0<A\le B$ and let $A_T,B_T$ be the principal submatrices for an index set $T$. Then $\det A\le\det B$ and $\det A/\det A_T\le\det B/\det B_T$. Indeed, $\det B=\det A\det(1+A^{-1/2}(B-A)A^{-1/2})$. Moreover, $\det A=\det A_T\det S_A$ with the Schur complement $S_A$, and $\xi^*S_A\xi$ is the minimum over $\eta$ of the quadratic form of $A$ at the vectors with the components $\xi$ outside $T$ and $\eta$ in $T$; so $0<S_A\le S_B$, and the first part gives $\det S_A\le\det S_B$.
+
+(G3) \emph{If $T\subset W$ are finite sets of nonnegative integers, then $D(y+T)$ and $D(y+W)/D(y+T)$ do not decrease in $y\in\{0,1,2,\dots\}$.} Let $0\le y'\le y$. By Lemma~\ref{lem:cost}(a) the vector $z^{y-y'}C_{y'+t}$ is the projection of $C_{y+t}$ to $z^{y-y'}H^2$. So the Gram matrix of the $C_{y'+t}$, $t\in W$, is at most that of the $C_{y+t}$, $t\in W$, and both are positive definite. Now use (G2).
+
+\subsection{Adding one cluster}
+For a finite set $A\subset\N$ let $\max\emptyset=0$.
+
+\begin{lemma}\label{lem:short}
+Let $A,L\subset\N$ be finite, $L\ne\emptyset$, $x=\min L>\max A$, $T=\{l-x:l\in L\}$ and $g=x-\max A-1$. Then
+\[
+\cost_\mu(A\cup L)^2\le\cost_\mu(A)^2\,\frac{D(x+T)}{D(g+T)} .
+\]
+\end{lemma}
+
+\begin{proof}
+If $A=\emptyset$, then $g+T=L-1$, and this is Lemma~\ref{lem:cost}(c). Let $A\ne\emptyset$ and $n=\max A$. By (G1), $D(A\cup L)\le D(A)D(L)$. Let $Q$ be the projection to $z^nH^2$. It annihilates the polynomials of degree less than $n$, in particular $C_{a-1}$ for $a\in A$, and it maps $C_{l-1}$, $l\in L$, to $z^nC_{l-1-n}$. So by (G1), $D((A-1)\cup(L-1))\ge D(A-1)D(g+T)$, because $\{l-1-n:l\in L\}=g+T$. By Lemma~\ref{lem:cost}(c), applied to $A\cup L$ and to $A$,
+\[
+\cost_\mu(A\cup L)^2=\frac{D(A\cup L)}{D((A-1)\cup(L-1))}\le\frac{D(A)D(L)}{D(A-1)D(g+T)}=\cost_\mu(A)^2\,\frac{D(x+T)}{D(g+T)} .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:long}
+Let $A,L\subset\N$ be finite, $L\ne\emptyset$, $x=\min L>\max A$ and $s=\max L-x+1$. Then $\cost_\mu(A\cup L)\le2^{s-1}e^{3M}\cost_\mu(A)$.
+\end{lemma}
+
+\begin{proof}
+For $g\in H^2$ let $\Lambda g$ be the Taylor polynomial of degree $s-1$ of $\frac1\delta\sum_{k\ge0}\widehat{\delta g}(x+k)z^k$. The series $f=\sum_{k\ge0}\widehat{\delta g}(x+k)z^k$ satisfies $\|f\|\le\|\delta g\|\le e^M\|g\|$. If $\gamma_k$ are the Taylor coefficients of $f/\delta$, then Parseval's identity on $|z|=\frac12$ and Lemma~\ref{lem:delta} give
+\[
+\sum_{k<s}|\gamma_k|^2\le4^{s-1}\sum_{k\ge0}4^{-k}|\gamma_k|^2=4^{s-1}\int_\T\Bigl|\frac{f(\zeta/2)}{\delta(\zeta/2)}\Bigr|^2dm(\zeta)\le4^{s-1}e^{4M}\|f\|^2 .
+\]
+So $\|\Lambda g\|\le\kappa\|g\|$ with $\kappa=2^{s-1}e^{3M}$. If $p$ is a polynomial of degree less than $s$, then $\sum_{k\ge0}\widehat{\delta z^xp}(x+k)z^k=\delta p$, and hence $\Lambda(z^xp)=p$. In particular $\Lambda(z^x)=1$, so $\kappa\ge1$.
+
+Let $v=v_{\mu,A}$ (and $v=1$ if $A=\emptyset$). This is a polynomial of degree less than $x$ with $v(0)=1$ and $\|v\|=\cost_\mu(A)$. Let $p=\Lambda v$ and $w=v-z^xp$. Then $\Lambda w=0$. So the Taylor polynomial of degree $s-1$ of $\frac1\delta\sum_k\widehat{\delta w}(x+k)z^k$ vanishes, and hence $\widehat{\delta w}(k)=0$ for $x\le k\le x+s-1$, in particular for $k\in L$. For $k<x$, $\widehat{\delta w}(k)=\widehat{\delta v}(k)$, which is $0$ for $k\in A$. Finally $w(0)=1$. So $w$ is admissible for $A\cup L$. Since $v$ is orthogonal to $z^xp$, $\cost_\mu(A\cup L)^2\le\|v\|^2+\|p\|^2$. We show that this is at most $\kappa^2\|v\|^2$. This is clear if $p=0$. Let $p\ne0$ and $\alpha=\|p\|^2/\|v\|^2$. As $\Lambda(\alpha v+z^xp)=(1+\alpha)p$,
+\[
+(1+\alpha)^2\|p\|^2\le\kappa^2\bigl(\alpha^2\|v\|^2+\|p\|^2\bigr)=\kappa^2(1+\alpha)\|p\|^2 ,
+\]
+that is, $1+\alpha\le\kappa^2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:clusters} and Corollary~\ref{cor:clusters}}
+Let $x_j=\min K_j$, $T_j=\{k-x_j:k\in K_j\}$, $A_j=K_1\cup\dots\cup K_j$ and $A_0=\emptyset$. As $\max K_{j-1}\le\eta x_j<x_j$, the sets are ordered, and $\max A_{j-1}=\max K_{j-1}$ for $j\ge2$. For $j\in J$, Lemma~\ref{lem:long} gives
+\[
+\cost_\mu(A_j)\le2^{\max K_j-\min K_j}e^{3M}\cost_\mu(A_{j-1}).
+\]
+For $j\notin J$ we have $T_j\subset W$. Let $g_j=x_j-\max A_{j-1}-1$, so $0\le g_j\le x_j$, and let $E(y)=D(y+W)$. By Lemma~\ref{lem:short} and (G3),
+\[
+\cost_\mu(A_j)^2\le\cost_\mu(A_{j-1})^2\,\frac{D(x_j+T_j)}{D(g_j+T_j)}\le\cost_\mu(A_{j-1})^2\,\frac{E(x_j)}{E(g_j)} .
+\]
+By (G3) and Lemma~\ref{lem:cost}(b), $E$ is non-decreasing and $1\le E\le e^{2M\#W}$.
+
+Let $R=R(\eta)$. If $1\le i\le j-R$, then $x_i\le\max K_i\le\eta x_{i+1}$, and inductively $x_i\le\eta^{j-i}x_j\le\eta^Rx_j<(1-\eta)x_j\le x_j-\max K_{j-1}$. These are integers, so $x_i\le g_j$. Let $j_1<\dots<j_l$ be the indices that are not in $J$. For $i>R$ we have $j_{i-R}\le j_i-R$, and so $E(g_{j_i})\ge E(x_{j_{i-R}})$. For $i\le R$ we use $E(g_{j_i})\ge1$. Hence
+\[
+\prod_{i=1}^l\frac{E(x_{j_i})}{E(g_{j_i})}\le\frac{\prod_{i=1}^lE(x_{j_i})}{\prod_{i=R+1}^lE(x_{j_{i-R}})}=\prod_{i=\max(l-R,0)+1}^lE(x_{j_i})\le e^{2RM\#W} .
+\]
+Multiplying the bounds for all $j$ proves the theorem.
+
+For the corollary we may replace $F$ by a subset of measure $\nu$. If $\rho=1$, the bound is at least $\sqrt2\ge\|h\|\ge|\hat h(N)|$. Let $\rho<1$, and let $\mu$ and $K$ be as in Lemma~\ref{lem:duality}. Then $\mu(\T)=(1-\nu)\log\frac1\rho$ and $K\subset K_1\cup\dots\cup K_q$. By Lemma~\ref{lem:cost}(d) and Theorem~\ref{thm:clusters},
+\[
+\cost_\mu(K)\le\rho^{-R(\eta)\#W(1-\nu)}\prod_{j\in J}2^{\max K_j-\min K_j}\rho^{-3(1-\nu)} ,
+\]
+and Lemma~\ref{lem:duality} gives the claim. \qed
+
+\section{Point masses}\label{sec:atom}
+
+\begin{proof}[Proof of Theorem~\ref{thm:atom}]
+A rotation of $\mu$ by $\zeta\in\T$ replaces $\delta_\mu(z)$ by $\delta_\mu(\bar\zeta z)$ and does not change the cost. So we may assume that $\mu=M\pt1$. Let $a=2M$, so $\delta_\mu(z)=\exp\frac{-az}{1-z}$, and $b_j:=\hat\delta_\mu(j)=L_j^{(-1)}(a)$ is real. Recall that $\sum_jL_j(x)z^j=\frac1{1-z}\exp\frac{-xz}{1-z}$, and that the $L_j$ form an orthonormal basis of $L^2((0,\infty),e^{-u}du)$.
+
+\emph{Laguerre form of the cost.} Let $\mathcal U$ be the unitary map of $H^2$ onto $L^2((0,\infty),e^{-u}du)$ with $\mathcal Uz^j=L_j$. Then $(\mathcal UC_k)(u)=\sum_{j\le k}b_{k-j}L_j(u)$ is the coefficient of $z^k$ in $\exp\frac{-az}{1-z}\cdot\frac1{1-z}\exp\frac{-uz}{1-z}$, that is,
+\begin{equation}\label{eq:addition}
+\sum_{j=0}^kb_{k-j}L_j(u)=L_k(a+u).
+\end{equation}
+Hence $\ip{C_k}{C_l}=\int_0^\infty L_k(a+u)L_l(a+u)e^{-u}\,du=\ip{L_k}{L_l}_a$. Let $\mathcal V=\spann\{L_0,L_{k_1},\dots,L_{k_n}\}$, and for $F\in\mathcal V$ let $\ell(F)$ be its coefficient at $L_0=1$. By Lemma~\ref{lem:cost}(c), $\cost_\mu(K)^{-2}$ is the minimum of $\|\sum_{j\in K\cup\{0\}}p_jC_j\|^2$ with $p_0=1$, that is, the minimum of $\ip FF_a$ over $F\in\mathcal V$ with $\ell(F)=1$. The $q_i=q_i^a$ (normalized so that the coefficient of $L_{k_i}$ in $q_i$ is positive) form an orthonormal basis of $\mathcal V$ for $\ip\cdot\cdot_a$. So
+\begin{equation}\label{eq:alpha}
+\cost_\mu(K)^2=\max_{0\ne F\in\mathcal V}\frac{\ell(F)^2}{\ip FF_a}=\sum_{i=0}^n\alpha_i(a)^2,\qquad\alpha_i(a)=\ell(q_i^a).
+\end{equation}
+
+\emph{A differential equation.} For fixed polynomials $F$ and $G$, $\frac{d}{da}\ip FG_a=\ip FG_a-F(a)G(a)$. The coefficients of the $q_i$ are smooth functions of $a$, because the Gram matrix of the $L_{k_j}$ for $\ip\cdot\cdot_a$ is smooth and positive definite. Since $\frac{d}{da}q_i$ lies in the span of $L_{k_0},\dots,L_{k_i}$ (with $k_0=0$), $\frac{d}{da}q_i=\sum_{l\le i}s_{il}q_l$. Differentiating $\ip{q_i}{q_l}_a$, which is constant, we get
+\[
+\ip{\tfrac{d}{da}q_i}{q_l}_a+\ip{q_i}{\tfrac{d}{da}q_l}_a+\ip{q_i}{q_l}_a-q_i(a)q_l(a)=0 .
+\]
+For $l<i$ the second term is $0$, so $s_{il}=q_i(a)q_l(a)$. For $l=i$ we get $s_{ii}=\frac12(q_i(a)^2-1)$. Applying $\ell$,
+\begin{equation}\label{eq:flow}
+\alpha_i'=\tfrac12\bigl(q_i(a)^2-1\bigr)\alpha_i+q_i(a)\sum_{l<i}q_l(a)\alpha_l\qquad(0\le i\le n).
+\end{equation}
+Moreover $q_0=1$, so $\alpha_0=1$. For $a=0$ the $q_i$ are the $L_{k_i}$, so $\alpha_i(0)=0$ for $i\ge1$.
+
+\emph{The bound.} Suppose that $|q_i^{a'}(a')|\le1$ for $0\le a'\le a$ and all $i$ (for $i=0$ this is an equality). We show by induction on $i$ that $|\alpha_i(a')|\le E_i(a'/2)$ for $0\le a'\le a$. For $i=0$ this is clear. Let $i\ge1$. Where $\alpha_i\ne0$, \eqref{eq:flow} gives $|\alpha_i|'\le\sum_{l<i}|\alpha_l|\le\sum_{l<i}E_l(a'/2)=\frac{d}{da'}E_i(a'/2)$ by \eqref{eq:Eode}. Integrating from the last zero of $\alpha_i$ before $a'$, or from $0$, where $\alpha_i$ vanishes, we obtain the claim. With \eqref{eq:alpha}, $\cost_\mu(K)^2\le\sum_{i\le n}E_i(M)^2=D(M,n)^2$.
+
+\emph{The sets $\{1,\dots,n-1,k\}$.} Let $k\ge n$ and $a\ge0$. For $i<n$ the span of $L_0,\dots,L_i$ is the space of all polynomials of degree at most $i$. Therefore $q_i^a(s)=L_i(s-a)$ and $q_i^a(a)=L_i(0)=1$. By \eqref{eq:addition}, $L_k(s)=\sum_{j\le k}b_{k-j}L_j(s-a)$, and the component of $L_k$ orthogonal to the polynomials of degree less than $n$ is $\sum_{j=n}^kb_{k-j}L_j(s-a)$. With $d=k-n$ its norm for $\ip\cdot\cdot_a$ is $\bigl(\sum_{i\le d}b_i^2\bigr)^{1/2}$, and its value at $s=a$ is $\sum_{i\le d}b_i$. By \eqref{eq:addition} with $k=d$ and $u=0$ this value is $L_d(a)$, and by \eqref{eq:addition} with $k=d$ and Parseval's identity the square of the norm is
+\[
+T(a):=\int_a^\infty L_d(s)^2e^{a-s}\,ds .
+\]
+So $|q_n^a(a)|\le1$ is equivalent to $L_d(a)^2\le T(a)$. For $d=0$ both sides are $1$. Let $d\ge1$, $L=L_d$ and $Q(a)=d\bigl(T(a)-L(a)^2\bigr)-aL'(a)^2$. Laguerre's equation is $aL''+(1-a)L'+dL=0$, and $T'=T-L^2$. Hence
+\[
+Q'=d(T-L^2)-2dLL'-L'^2+2L'\bigl((1-a)L'+dL\bigr)=d(T-L^2)+(1-2a)L'^2 ,
+\]
+and $(e^{-a}Q)'=e^{-a}(Q'-Q)=(1-a)L'(a)^2e^{-a}$. So $e^{-a}Q(a)$ increases on $[0,1]$ and decreases on $[1,\infty)$. It vanishes at $a=0$, because $T(0)=1=L(0)^2$, and it tends to $0$ as $a\to\infty$. So it is nonnegative, and $T-L^2\ge\frac adL'^2\ge0$.
+
+\emph{One-element sets.} The case $n=1$ of the previous part is Conjecture~\ref{conj} for $\mu$ and $\{k\}$, that is, $1+b_k^2/\sum_{i<k}b_i^2\le1+4M^2$ by Lemma~\ref{lem:cost}(c). With $x=a=2M$ this is the inequality at the end of the theorem.
+\end{proof}
+
+\section{One-element sets and inequalities that fail}\label{sec:fail}
+
+\begin{proof}[Proof of Proposition~\ref{prop:one}]
+Let $M>0$, $\mu\in\cM_{\{k\}}(M)$, $v=v_{\mu,\{k\}}$ and $G=\|p_\mu\|^2=\sum_{i<k}|\hat\delta_\mu(i)|^2$. By the proof of Lemma~\ref{lem:cost}(c), $v=x/\|x\|^2$ with $x=1-\frac{\ip1{C_k}}{\|C_k\|^2}C_k$, where $\ip1{C_k}=\hat\delta_\mu(k)$, $\|C_k\|^2=G+|\hat\delta_\mu(k)|^2$ and $\|x\|^2=\frac G{G+|\hat\delta_\mu(k)|^2}$. Hence
+\begin{equation}\label{eq:vk}
+v=1-\frac{\hat\delta_\mu(k)}G\sum_{i=1}^k\overline{\hat\delta_\mu(k-i)}\,z^i ,\qquad\|v\|^2=1+\frac{|\hat\delta_\mu(k)|^2}G .
+\end{equation}
+On $\T$ the sum is $z^k\overline{p_\mu}$, so $|v|\le1+\frac{|\hat\delta_\mu(k)|}G|p_\mu|$. If $|p_\mu(\zeta)|^2\le G$ for some $\zeta\in\supp\mu$, then $|v(\zeta)|\le1+|\hat\delta_\mu(k)|G^{-1/2}=1+(\|v\|^2-1)^{1/2}$. Since $D(t,1)^2=1+4t^2$ and $\Lambda(t,1)=1+2t$, we have $\Psi_1(s)=(1+\sqrt{s-1})^2$. By Lemma~\ref{lem:variation}(d), $|v|=V(\mu)$ on $\supp\mu$, so $V(\mu)^2\le\Psi_1(\|v\|^2)$, and Corollary~\ref{cor:suffices}(a) applies.
+
+For $k=1$, $p_\mu=1$. For $k=2$, $p_\mu=1-2\hat\mu(1)z$ and $|p_\mu(\zeta)|^2-\|p_\mu\|^2=-4\re(\hat\mu(1)\zeta)$. Since $\int_\T\zeta\,d\mu=\overline{\hat\mu(1)}$, the integral of this function with respect to $\mu$ is $-4|\hat\mu(1)|^2\le0$, so it is at most $0$ at some point of the support.
+\end{proof}
+
+For the masses $6\pm\sqrt2$ at $\pm1$ and $k=3$ we have $\hat\mu(1)=2\sqrt2$ and $\hat\mu(2)=12$, so $\hat\delta_\mu(1)=-4\sqrt2$, $\hat\delta_\mu(2)=2\hat\mu(1)^2-2\hat\mu(2)=-8$, $\|p_\mu\|^2=97$ and $|p_\mu(\pm1)|^2=(7\pm4\sqrt2)^2=81\pm56\sqrt2$. The mean value of $|p_\mu|^2$ with respect to $\mu$ is $81+56\sqrt2\cdot\frac{2\sqrt2}{12}=\frac{299}3$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:fail}]
+(a) Here $\hat\mu(1)=\hat\mu(3)=\frac52$ and $\hat\mu(2)=8$, so $\delta_\mu=1-5z-\frac72z^2+\frac{325}6z^3+O(z^4)$. In \eqref{eq:vk}, $G=1+25+\frac{49}4=\frac{153}4$. This gives $\|v\|^2=1+\frac{105625}{1377}=\frac{107002}{1377}$, $v(1)=\frac{1778}{153}$ and $v(-1)=\frac{2084}{459}$, so $\int_\T|v|^2\,d\mu=\frac{21}4v(1)^2+\frac{11}4v(-1)^2=765.67\dots$. On the other hand, $8\,\Psi_1(\|v\|^2)=8\bigl(1+\frac{325}{9\sqrt{17}}\bigr)^2=761.78\dots$.
+
+(b), (c) These values were computed from the definitions in ball arithmetic, so the inequalities are rigorous; the program \texttt{code/verify\_examples.py} contains the data. In (b), $\mu$ has the mass $\frac25$ at $1$, and the mass $\frac{18}5$ at $587$ points near the $600$th roots of unity: these points are $e^{it_j}$ with $600t_j+0.35\cot\frac{t_j}2=2\pi j$, with $t_j/2\pi$ rounded to seven decimals. Their masses divided by $4$ are proportional to $1/\max(600-0.175/\sin^2\frac{t_j}2,120)$ and rounded to nine decimals, and the first one is adjusted so that the total mass is exactly $4$. Here $\int_\T|v|^2\,d\mu=360.25\dots$ and $4\Lambda(4,1)^2=324$. In (c), $\mu$ has the masses $1.0275\,w_i/1.0001$ at $e^{2\pi ix_i}$, where
+\begin{align*}
+(w_i)&=(0.3513,\,0.2839,\,0.0185,\,0.0429,\,0.0106,\,0.2929),\\
+(x_i)&=(0.62066,\,0.95487,\,0.96006,\,0.96457,\,0.75003,\,0.2908),
+\end{align*}
+and $|v(e^{2\pi i\cdot0.28385})|=36.01\dots$, while $\Lambda(1.0275,4)=28.41\dots$.
+
+(d) The atoms are $e^{\pm i\psi}$ with $\cos\psi=\frac1{20}$, and $\hat\mu(q)=380\cos q\psi$ is rational for every $q$. So $\delta_\mu$ and $v$ have rational coefficients, and $|v|^2$ has the same rational value at both atoms. Exact computation gives $\|v\|^2=215217740.22\dots$, $|v(e^{\pm i\psi})|^2=221395627.36\dots$ and $|v(1)|^2=438227240.80\dots$. For $t=85.15$ we have $D(t,2)^2=215277367.19\dots>\|v\|^2$ and $\Lambda(t,2)^2=220304110.59\dots$. As $\Psi_2$ is increasing, $\Psi_2(\|v\|^2)<\Lambda(t,2)^2<|v(e^{\pm i\psi})|^2$. In all four cases $\cost_\mu(K)<D(\mu(\T),\#K)$.
+\end{proof}
+
+\section{Open questions}\label{sec:open}
+Conjecture~\ref{conj} is open already for sets $K$ with one element, that is, for inequality \eqref{eq:star} with $k\ge3$, and for point masses and general sets $K$. For Nazarov's question it is enough to prove \eqref{eq:main} for one $\beta$ and one $A<\frac{1-\beta}\beta$, with any constants $c_0$ and $B$; this is open for every $\beta$. By Corollary~\ref{cor:suffices}(b) it is enough to show that $U(\mu)\le C(1+(\#K/M)^{1-\eps})$ for extremal measures, that is, to replace $\max K$ by $\#K$ in Theorem~\ref{thm:max}(c), with any exponent less than $1$. For the sets $K$ of the distances from $N$ of heads with many elements at each of many scales, inequality \eqref{eq:main} is not known for any $\beta$. Theorem~\ref{thm:clusters} covers clusters of bounded width at lacunary distances, but the coefficient of $\mu(\T)$ in its bound grows with the width.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup\raggedright
+\begin{thebibliography}{MSUV}
+
+\bibitem[AM]{AM}
+J.~Agler and J.~E.~McCarthy, \emph{The Krzy\.z conjecture and an entropy conjecture}, J. Anal. Math. \textbf{144} (2021), no.~1, 207--226, \href{https://doi.org/10.1007/s11854-021-0178-z}{doi:10.1007/s11854-021-0178-z}; \href{https://arxiv.org/abs/1803.09718}{arXiv:1803.09718}.
+
+\bibitem[Bo1]{Bo}
+P.~Bondon, \emph{Prediction with incomplete past of a stationary process}, Stochastic Process. Appl. \textbf{98} (2002), no.~1, 67--76, \href{https://doi.org/10.1016/S0304-4149(01)00116-8}{doi:10.1016/S0304-4149(01)00116-8}.
+
+\bibitem[Bo2]{Bo2}
+P.~Bondon, \emph{Influence of missing values on the prediction of a stationary time series}, J. Time Ser. Anal. \textbf{26} (2005), no.~4, 519--525, \href{https://doi.org/10.1111/j.1467-9892.2005.00433.x}{doi:10.1111/j.1467-9892.2005.00433.x}.
+
+\bibitem[Da]{Da}
+J.~M.~Danskin, \emph{The theory of max-min, with applications}, SIAM J. Appl. Math. \textbf{14} (1966), no.~4, 641--664, \href{https://doi.org/10.1137/0114053}{doi:10.1137/0114053}.
+
+\bibitem[Fr]{Fr}
+J.~Franke, \emph{Minimax-robust prediction of discrete time series}, Z. Wahrsch. Verw. Gebiete \textbf{68} (1985), no.~3, 337--364, \href{https://doi.org/10.1007/BF00532645}{doi:10.1007/BF00532645}.
+
+\bibitem[HSZ]{HSZ}
+J.~A.~Hummel, S.~Scheinberg and L.~Zalcman, \emph{A coefficient problem for bounded nonvanishing functions}, J. Anal. Math. \textbf{31} (1977), 169--190, \href{https://doi.org/10.1007/BF02813302}{doi:10.1007/BF02813302}.
+
+\bibitem[KS]{KS}
+W.~Koepf and D.~Schmersau, \emph{Bounded nonvanishing functions and Bateman functions}, Complex Variables Theory Appl. \textbf{25} (1994), no.~3, 237--259, \href{https://doi.org/10.1080/17476939408814746}{doi:10.1080/17476939408814746}.
+
+\bibitem[LZ]{LZ}
+J.~Lei and T.~Zhang, \emph{Proof of the Agler--McCarthy entropy conjecture}, unrefereed preprint, \href{https://arxiv.org/abs/2605.03949}{arXiv:2605.03949} (2026).
+
+\bibitem[MS]{MS}
+M.~Moklyachuk and M.~Sidei, \emph{Interpolation problem for stationary sequences with missing observations}, Stat. Optim. Inf. Comput. \textbf{3} (2015), no.~3, 259--275, \href{https://doi.org/10.19139/soic.v3i3.149}{doi:10.19139/soic.v3i3.149}.
+
+\bibitem[MSUV]{MSUV}
+M.~J.~Mart\'in, E.~T.~Sawyer, I.~Uriarte-Tuero and D.~Vukoti\'c, \emph{The Krzy\.z conjecture revisited}, Adv. Math. \textbf{273} (2015), 716--745, \href{https://doi.org/10.1016/j.aim.2014.12.031}{doi:10.1016/j.aim.2014.12.031}.
+
+\bibitem[Na]{Na}
+F.~L.~Nazarov, \emph{Local estimates of exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. in St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. Quoted from the author's English file dated 28 December 1992, archived at \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}.
+
+\bibitem[Nk]{Nk}
+T.~Nakazi, \emph{Two problems in prediction theory}, Studia Math. \textbf{78} (1984), no.~1, 7--14, \href{https://doi.org/10.4064/sm-78-1-7-14}{doi:10.4064/sm-78-1-7-14}.
+
+\bibitem[P]{P}
+Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, companion paper, version~4, 2026 (\path{paper/semi-one-sided/main.pdf} in the same repository).
+
+\bibitem[PIK]{PIK}
+M.~Pourahmadi, A.~Inoue and Y.~Kasahara, \emph{A prediction problem in $L^2(w)$}, Proc. Amer. Math. Soc. \textbf{135} (2007), no.~4, 1233--1239, \href{https://doi.org/10.1090/S0002-9939-06-08575-3}{doi:10.1090/S0002-9939-06-08575-3}.
+
+\bibitem[Ro]{Ro}
+W.~Rogosinski, \emph{On the coefficients of subordinate functions}, Proc. London Math. Soc. (2) \textbf{48} (1943), 48--82, \href{https://doi.org/10.1112/plms/s2-48.1.48}{doi:10.1112/plms/s2-48.1.48}.
+
+\bibitem[Zh]{Zh}
+T.~Zhang, \emph{A quantitative full degree theorem and a proof of the Krzy\.z conjecture}, unrefereed preprint, \href{https://arxiv.org/abs/2612.21364}{arXiv:2612.21364}, version~2 (2026).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

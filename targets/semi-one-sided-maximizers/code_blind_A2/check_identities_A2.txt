@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+Output of check_identities_A2.py
+Proposition 9, identity for k = 1..14, exact: True
+Proposition 7: max |v - (3.1)| = 1.4e-14, relative error of ||v||^2 = 4.2e-15;  Remark 10: (a) 8.1e-10, (b) 2.0e-15;  Remark 8(a) violations: 0
+Family of Section 2.3, K = {2,3}, r = 0.9: quotient |v|^2/Psi_2 at the atoms; (|v|^2-||v||^2)/(Psi_2-||v||^2), the same divided by M^(1/4)
+  M =        60:    0.992314   0.906263   0.32562
+  M =       110:   0.9997233   0.994888   0.3072
+  M =       120:   1.0004652    1.00913   0.3049
+  M =       200:   1.0036032    1.10144   0.29289
+  M =       380:   1.0053957    1.24098   0.28107
+  M =       670:   1.0057687    1.38944   0.2731
+  M =      2000:   1.0050003     1.7558   0.26255
+  M =     10000:   1.0030819    2.54314   0.25431
+  M =    100000:   1.0012269    4.43987   0.24967
+  M =   1000000:   1.0004349    7.84851   0.24819
+  M = 100000000:   1.0000477    24.7574   0.24757
+  limit of the last column by Section 2.3: 0.247505

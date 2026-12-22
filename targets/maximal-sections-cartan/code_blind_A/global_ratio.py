@@ -2,7 +2,8 @@
 # Question (b), m = 1 (d = 5): numerical comparison of the two sides of the exact identity (8.1) for invariant bodies far from the ball.
 #   LHS = E(P_K - A_K) = kappa_4 E[rho^4 (sqrt(1 + |grad rho|^2/rho^2) - 1)],   RHS = E(D) - l_1(D) = int_0^1 D(s)(1 + 1/s^2) ds,  D = M_K - A_K.
 # If P_K - M_K is constant, then LHS = RHS.  K = {g <= 1}, g a gauge that depends only on the eigenvalues (l1 >= l2 >= l3) of x.
-# Sections are integrated in polar coordinates of the hyperplane around the point t u (quadrature on S^3).
+# Sections are integrated in polar coordinates of the hyperplane around the point t u (quadrature on S^3).  D is a small difference of two
+# volumes and is divided by s^2, so coarse grids are not reliable; the default grid has 20 x 20 x 40 nodes (floating point, no error bounds).
 import math, sys
 import numpy as np
 
@@ -95,7 +96,7 @@ class Body:
         return (wx / 2 * d[:, 0] * (1 + 1 / s ** 2)).sum(), s, d
 
 
-def report(name, body, ns=6):
+def report(name, body, ns=7):
     L = body.lhs()
     R, s, d = body.rhs(ns)
     print('%-34s LHS %.6f  RHS %.6f  RHS/LHS %.4f   D/A at the nodes: %s' % (name, L, R, R / L, ' '.join('%.4f' % v for v in d[:, 0] / d[:, 1])), flush=True)
@@ -103,7 +104,7 @@ def report(name, body, ns=6):
 
 
 if __name__ == '__main__':
-    k = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+    k = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     nodes = sphere3(k, k, 2 * k)
     F = lambda a, b, c: math.sqrt(6) * (a ** 3 + b ** 3 + c ** 3)
     N = lambda a, b, c: np.sqrt(a * a + b * b + c * c)
@@ -116,4 +117,4 @@ if __name__ == '__main__':
     for c0 in (2.0, 1.6, 1.25):
         g = lambda a, b, c, q=c0: np.maximum(-c, a / q)
         g2 = lambda a, b, c, q=c0: np.where(-c > a / q, 2 / 3, 2 / 3 / q ** 2)
-        report('lambda_min >= -1, lambda_max <= %.1f' % c0, Body(g, g2, nodes))
+        report('lambda_min >= -1, lambda_max <= %.2f' % c0, Body(g, g2, nodes))

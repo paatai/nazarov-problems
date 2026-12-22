@@ -22,12 +22,11 @@ class Barrier(Search):
             self.cnt[key] = 1 if abs(rest) < 1e-7 else sum(2 * self.count(rest - a) for a in self.a if a <= rest + 1e-7)
         return self.cnt[key]
 
-    def size(self, ev):
-        """about the number of branches"""
+    def big(self, ev):
         if ev[0] != 'ray':
-            return self.count(180 - self.a[ev[1][1]])
+            return self.count(180 - self.a[ev[1][1]]) > self.limit
         x, y = self.a[ev[1][1]], self.a[ev[2][1]]
-        return self.count(180 - x) + self.count(180 - y) + self.count(360 - x - y) + (10 * self.count(180 - x - y) if x + y <= 180 else 0)
+        return self.count(180 - x) + self.count(180 - y) + self.count(360 - x - y) + (10 * self.count(180 - x - y) if x + y <= 180 else 0) > self.limit
 
     def new(self):
         Barrier.counter += 1
@@ -139,10 +138,9 @@ class Barrier(Search):
         if self.alive:
             return
         best = None
-        for i in sorted(range(len(events)), key=lambda m: self.size(events[m])):       # small events first
-            ev, z = events[i], self.size(events[i])
-            if z > self.limit or (z > 300 and best is not None and len(best[1]) <= 2):
-                break
+        for i, ev in enumerate(events):
+            if self.big(ev):
+                continue
             br = []
             for b in self.expand(ev, bd):
                 if self.feasible(eqs + b[0], ins + b[1]):
@@ -185,4 +183,3 @@ if __name__ == '__main__':
         go('(30,45,120,165) with |ae| > |ec|', (30, 45, 120, 165), 8, extra=[(0, 0, -1, 1)], maxnodes=3000)
         go('(30,45,120,165) with |ae| < |ec|', (30, 45, 120, 165), 8, extra=[(0, 0, 1, -1)], maxnodes=3000)
         go('(30,45,120,165) without condition', (30, 45, 120, 165), 8, maxnodes=3000)
-        go('(30,45,165,120)', (30, 45, 165, 120), 9, maxnodes=3000)

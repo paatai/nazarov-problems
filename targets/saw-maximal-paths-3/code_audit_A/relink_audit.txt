@@ -89,3 +89,7 @@ strands: 3277 kept (one site), 13435 relevant, 2264 of these visit L_M also betw
 verified: 199 paths in Case E, 121 in Case I, 0 without relevant strand; no failure
 strands: 1000 kept (one site), 7198 relevant, 632 of these visit L_M also between their ends; last site: 165 times outside Q, 34 in a kept strand, 121 in a relevant strand
 ## relink_audit saw 3 44 2 4 1 11
+verified: 15 paths in Case E, 17 in Case I, 0 without relevant strand; no failure
+strands: 21000 kept (one site), 30222 relevant, 12168 of these visit L_M also between their ends; last site: 8 times outside Q, 7 in a kept strand, 17 in a relevant strand
+
+## mutations of the program (to see that the checks can fail): links without regard to partners -> 'piece is not on the path' / 'site outside Q lost'; no staircases -> 'new site is not free'

@@ -1,0 +1,38 @@
+# Curated by Paata Ivanisvili
+n = 5, M_n = [1.539601 +/- 2.83e-7], Y_min = [0.8146801 +/- 2.36e-8]
+region I: lam in [1, 1.01]: F >= 0.25 (x-1)^2 on [0.6547, 1.7407]; x0 = 1.5, C' = 5.5787, g = (1.300, 4.30), c_log >= 0.9962, E(Q-Q0)+ <= 0.01109, E(y-y0)+ <= 0.00148, sigma(rho>x0) <= 0.001477, Faber-Krahn 155.8, kF 0.00953
+  lam in [1.01000, 1.01060]: E rho^n in [1, 1.00441], 6 cells, E F >= 0.00001   [9 s]
+  lam in [1.01060, 1.01150]: E rho^n in [1, 1.00478], 6 cells, E F >= 0.00001   [16 s]
+  lam in [1.01150, 1.01285]: E rho^n in [1, 1.00534], 6 cells, E F >= 0.00002   [22 s]
+  lam in [1.01285, 1.01487]: E rho^n in [1, 1.00618], 6 cells, E F >= 0.00004   [29 s]
+  lam in [1.01487, 1.01791]: E rho^n in [1, 1.00743], 6 cells, E F >= 0.00006   [35 s]
+  lam in [1.01791, 1.02247]: E rho^n in [1, 1.00930], 6 cells, E F >= 0.00010   [42 s]
+  lam in [1.02247, 1.02930]: E rho^n in [1, 1.01209], 6 cells, E F >= 0.00016   [48 s]
+  lam in [1.02930, 1.03955]: E rho^n in [1, 1.01625], 6 cells, E F >= 0.00025   [53 s]
+  lam in [1.03955, 1.05493]: E rho^n in [1, 1.02241], 6 cells, E F >= 0.00039   [57 s]
+  lam in [1.05493, 1.07800]: E rho^n in [1, 1.03149], 6 cells, E F >= 0.00072   [60 s]
+  lam in [1.07800, 1.11260]: E rho^n in [1, 1.04476], 6 cells, E F >= 0.00128   [64 s]
+  lam in [1.11260, 1.16260]: E rho^n in [1, 1.06318], 6 cells, E F >= 0.00220   [67 s]
+  lam in [1.16260, 1.21260]: E rho^n in [1, 1.08038], 6 cells, E F >= 0.00452   [72 s]
+  lam in [1.21260, 1.26260]: E rho^n in [1, 1.09655], 6 cells, E F >= 0.00661   [76 s]
+  lam in [1.26260, 1.31260]: E rho^n in [1, 1.11170], 6 cells, E F >= 0.00844   [79 s]
+  lam in [1.31260, 1.36260]: E rho^n in [1, 1.12582], 6 cells, E F >= 0.00996   [82 s]
+  lam in [1.36260, 1.41260]: E rho^n in [1, 1.13890], 6 cells, E F >= 0.01156   [86 s]
+  lam in [1.41260, 1.46260]: E rho^n in [1, 1.15093], 7 cells, E F >= 0.01258   [89 s]
+  lam in [1.46260, 1.51260]: E rho^n in [1, 1.16188], 7 cells, E F >= 0.01297   [94 s]
+  lam in [1.51260, 1.56260]: E rho^n in [1, 1.17174], 7 cells, E F >= 1.00000   [98 s]
+  lam in [1.56260, 1.61260]: E rho^n in [1, 1.18046], 7 cells, E F >= 0.01302   [103 s]
+  lam in [1.61260, 1.66260]: E rho^n in [1, 1.18800], 7 cells, E F >= 0.01274   [108 s]
+  lam in [1.66260, 1.71260]: E rho^n in [1, 1.19431], 7 cells, E F >= 0.01176   [114 s]
+  lam in [1.71260, 1.76260]: E rho^n in [1, 1.19933], 7 cells, E F >= 0.01090   [118 s]
+  lam in [1.76260, 1.81260]: E rho^n in [1, 1.20297], 7 cells, E F >= 0.00944   [122 s]
+  lam in [1.81260, 1.86260]: E rho^n in [1, 1.20513], 7 cells, E F >= 0.00826   [126 s]
+  lam in [1.86260, 1.91260]: E rho^n in [1, 1.20569], 7 cells, E F >= 0.00688   [130 s]
+  lam in [1.91260, 1.96260]: E rho^n in [1, 1.20448], 7 cells, E F >= 0.00588   [133 s]
+  lam in [1.96260, 2.01260]: E rho^n in [1, 1.20129], 7 cells, E F >= 0.00590   [136 s]
+  lam in [2.01260, 2.06260]: E rho^n in [1, 1.19583], 7 cells, E F >= 1.00000   [138 s]
+  lam in [2.06260, 2.11260]: E rho^n in [1, 1.18566], 7 cells, E F >= 1.00000   [140 s]
+  lam in [2.11260, 2.16260]: no law
+  lam in [2.16260, 2.26260]: no law
+  lam in [2.26260, 2.33333]: no law
+ALL VERIFIED for n = 5: 1 <= lam <= 2.3333; 200 cells, smallest lower bound 0.000009; 280854 intervals, 135 Jensen tables, 140 s

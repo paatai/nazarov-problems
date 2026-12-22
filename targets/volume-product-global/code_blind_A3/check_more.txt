@@ -1,2 +1,8 @@
 n= 12: 45 bodies pass the invariance test, 0 do not; largest n^2 D(M)/delta = 6.24 (q=6 l_1.0-sum); l_1-sum, q=1, 2, n/2: 5.47, 5.84, 6.24; near the ball, degree 4: 3.60
 n= 20: 45 bodies pass the invariance test, 0 do not; largest n^2 D(M)/delta = 8.02 (q=10 l_1.0-sum); l_1-sum, q=1, 2, n/2: 6.03, 7.02, 8.02; near the ball, degree 4: 4.35
+n= 50: 45 bodies pass the invariance test, 0 do not; largest n^2 D(M)/delta = 10.49 (q=25 l_1.0-sum); l_1-sum, q=1, 2, n/2: 6.78, 8.42, 10.49; near the ball, degree 4: 5.24
+n=100: 33 bodies pass the invariance test, 0 do not; largest n^2 D(M)/delta = 11.62 (q=50 l_1.0-sum); l_1-sum, q=1, 2, n/2: 7.21, 9.07, 11.62; near the ball, degree 4: 5.60
+n=200: 32 bodies pass the invariance test, 1 do not; largest n^2 D(M)/delta = 12.27 (q=100 l_1.0-sum); l_1-sum, q=1, 2, n/2: 7.50, 9.47, 12.27; near the ball, degree 4: 5.80
+l_1-sum, q=n/2, n=200: n^2 D(M) = 4.3280 (limit 4.5), delta = 0.3528 (limit 0.3466), n^2 D/delta = 12.269 (limit 12.984)
+l_1-sum, q=n/2, n=400: n^2 D(M) = 4.4121 (limit 4.5), delta = 0.3497 (limit 0.3466), n^2 D/delta = 12.617 (limit 12.984)
+l_1-sum, q=n/2, n=800: n^2 D(M) = 4.4555 (limit 4.5), delta = 0.3481 (limit 0.3466), n^2 D/delta = 12.798 (limit 12.984)

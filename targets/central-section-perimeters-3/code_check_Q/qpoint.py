@@ -56,14 +56,25 @@ def read_L(fn):
     return [arb(a) for a in r], [arb(b) for b in v], [float(a) for a in r]
 
 
-def L_of(rho, Ltab, EL):
-    """linear interpolation of the table in rho (rho a ball inside one table interval)"""
+def _seg(Ltab, lo, hi):
     R, V, Rf = Ltab
-    m = float(rho.mid())
-    i = max(0, min(len(Rf) - 2, int(np.searchsorted(Rf, m) - 1)))
-    lo, hi = rho.lower(), rho.upper()
-    assert (lo >= R[i]) and (hi <= R[i + 1]) or i in (0, len(Rf) - 2), 'rho ball crosses a node of L'
-    return V[i] + (V[i + 1] - V[i]) * (rho - R[i]) / (R[i + 1] - R[i]) - EL
+    for i in range(len(Rf) - 1):
+        if Rf[i] - 1e-9 <= lo and hi <= Rf[i + 1] + 1e-9:
+            return i
+    raise AssertionError('rho ball crosses a node of L: %r %r' % (lo, hi))
+
+
+def L_of(rho, Ltab, EL):
+    """linear interpolation of the table in rho (rho a ball inside one table interval, up to 1e-12)"""
+    R, V, Rf = Ltab
+    i = _seg(Ltab, float(rho.lower()), float(rho.upper()))
+    return V[i] + (V[i + 1] - V[i]) * (rho - R[i]) / (R[i + 1] - R[i]) - EL + arb(0, 1e-7)       # 1e-9 overlap x slope < 1e-7
+
+
+def L_slope(rho, Ltab):
+    R, V, Rf = Ltab
+    i = _seg(Ltab, float(rho.lower()), float(rho.upper()))
+    return (V[i + 1] - V[i]) / (R[i + 1] - R[i])
 
 
 # ---------------------------------------------------------------- planar upper bound (Theorem U)
@@ -259,40 +270,42 @@ def multipliers(ce, rho, X):
     return dict(y=y, h=h, hp=hp, g=g, gp=gp, F=F, Fy=Fy, FX=FX, e=e, ey=ey, eX=eX)
 
 
-def samples(ce, mp, rho, X):
-    """values at theta_k of z0, z11, z22, z12, zd and of the functions whose means enter l"""
+def sample_point(ce, mp, rho, X, c2, s2, sc):
+    """the functions z0, ..., zd and the functions whose means enter l, at one value of theta (generic arithmetic)"""
     mu = ce['mu']; J = ce['J']
     h, hp, g, gp = mp['h'], mp['hp'], mp['g'], mp['gp']
+    CC = 1 + X * c2
+    C = CC.sqrt()
+    iC = 1 / C
+    iC3 = iC * iC * iC
+    opC = 1 + C
+    W0 = X * c2 / CC
+    gsum0 = 0
+    Gc = 0
+    W0p = 1                                  # W0^{j-1}
+    for j in range(1, J + 1):
+        br = (2 * j + 1) - 2 * j * W0
+        gsum0 = gsum0 + gp[j - 1] * c2 * W0p * W0 + g[j - 1] * c2 * W0p * br        # g_j' c2 W0^j + g_j gamma_j C^2
+        Gc = Gc + g[j - 1] * c2 * W0p * br * (1 - W0)                               # g_j gamma_j
+        W0p = W0p * W0
+    z0o = -rho * s2 * iC + mu * rho * c2 / opC + gsum0
+    z0 = z0o + (hp / 2 + 2 * h) * X * s2 * c2 - h / 2 * c2 * (1 + X * s2)
+    return dict(z0=z0, z0o=z0o,
+                z11=-arb(3) / 2 * h * s2 * c2 - Gc * c2,
+                z22=-2 * rho * s2 * iC3 + h * (2 * s2 * c2 + c2 * c2 / 2) - Gc * s2,
+                z12=sc * (-2 * rho * iC3 + h * (c2 - 2 * s2) - 2 * Gc),
+                zd=-rho * c2 * (1 + C + CC) * iC3 / opC,
+                mA=c2 * (C + 2) * iC / (opC * opC), mB=2 * iC / opC, mC=c2 * (2 * C + 1) * iC3 / (opC * opC),
+                mD=s2 * iC3, mE=Gc * c2, mF=Gc * s2)
+
+
+def samples(ce, mp, rho, X):
+    """values at theta_k of z0, z11, z22, z12, zd and of the functions whose means enter l"""
     out = {k: [] for k in ('z0', 'z0o', 'z11', 'z22', 'z12', 'zd', 'mA', 'mB', 'mC', 'mD', 'mE', 'mF')}
     for k in range(NS):
-        c2, s2, sc = C2[k], S2[k], SC[k]
-        CC = 1 + X * c2
-        C = CC.sqrt()
-        iC = 1 / C
-        iC3 = iC * iC * iC
-        opC = 1 + C
-        W0 = X * c2 / CC
-        gsum0 = arb(0)
-        Gc = arb(0)
-        W0p = arb(1)                         # W0^{j-1}
-        for j in range(1, J + 1):
-            br = (2 * j + 1) - 2 * j * W0
-            gsum0 += gp[j - 1] * c2 * W0p * W0 + g[j - 1] * c2 * W0p * br        # g_j' c2 W0^j + g_j gamma_j C^2
-            Gc += g[j - 1] * c2 * W0p * br * (1 - W0)                             # g_j gamma_j
-            W0p = W0p * W0
-        z0o = -rho * s2 * iC + mu * rho * c2 / opC + gsum0
-        z0 = z0o + (hp / 2 + 2 * h) * X * s2 * c2 - h / 2 * c2 * (1 + X * s2)
-        out['z0'].append(z0); out['z0o'].append(z0o)
-        out['z11'].append(-arb(3) / 2 * h * s2 * c2 - Gc * c2)
-        out['z22'].append(-2 * rho * s2 * iC3 + h * (2 * s2 * c2 + c2 * c2 / 2) - Gc * s2)
-        out['z12'].append(sc * (-2 * rho * iC3 + h * (c2 - 2 * s2) - 2 * Gc))
-        out['zd'].append(-rho * c2 * (1 + C + CC) * iC3 / opC)
-        out['mA'].append(c2 * (C + 2) * iC / (opC * opC))
-        out['mB'].append(2 * iC / opC)
-        out['mC'].append(c2 * (2 * C + 1) * iC3 / (opC * opC))
-        out['mD'].append(s2 * iC3)
-        out['mE'].append(Gc * c2)
-        out['mF'].append(Gc * s2)
+        d = sample_point(ce, mp, rho, X, C2[k], S2[k], SC[k])
+        for key in out:
+            out[key].append(d[key])
     return out
 
 
@@ -328,7 +341,15 @@ def strip_bounds(ce, mp, rho, X):
 
 # ---------------------------------------------------------------- one point
 def evaluate(ce, Ltab, rho, X, EL=arb('0.06'), nphi=512, nbeta=90, verbose=False):
-    """rigorous lower bounds of the left sides of (Q0), (Q1), (Q2) at (rho, X); returns (q0, q1, q2, info)"""
+    d = evaluate_full(ce, Ltab, rho, X, EL, nphi, nbeta)
+    return d['q0'], d['q1'], d['q2'], d['info']
+
+
+_COS2 = {}
+
+
+def evaluate_full(ce, Ltab, rho, X, EL=arb('0.06'), nphi=512, nbeta=90, lams=None):
+    """rigorous lower bounds of the left sides of (Q0), (Q1), (Q2) at (rho, X), and the data used for cells"""
     global _PH
     if _PH is None or _PH[0] != nphi:
         _PH = (nphi,) + phi_setup(nphi)
@@ -376,11 +397,14 @@ def evaluate(ce, Ltab, rho, X, EL=arb('0.06'), nphi=512, nbeta=90, verbose=False
     S1 = arb(0); S2 = arb(0)
     Wmax = arb(0)
     lam_used = []
-    tnode = [(X * ph[l].cos() ** 2) for l in range(nphi + 1)]
+    if nphi not in _COS2:
+        _COS2[nphi] = [ph[l].cos() ** 2 for l in range(nphi + 1)]
+    tnode = [(X * _COS2[nphi][l]) for l in range(nphi + 1)]
+    Wnode, eWphi = [], []
     for k in range(nphi):
         kk = k if k < nphi // 2 else nphi - 1 - k                  # mirror: same lambda on mirrored cells
         tmid = Xf * math.cos(math.pi * (kk + 0.5) / nphi) ** 2
-        lk = best_lambda(rf, tmid)
+        lk = best_lambda(rf, tmid) if lams is None else lams[k]
         if lk is None:
             raise RuntimeError('no lambda with Sigma > 2A at t=%g' % tmid)
         lam = arb(lk) / 1000
@@ -405,6 +429,7 @@ def evaluate(ce, Ltab, rho, X, EL=arb('0.06'), nphi=512, nbeta=90, verbose=False
         lt = St / slo
         ltt = Stt / slo + lt * lt
         eW = arb((hphi * hphi / 8 * 2 * rho * (ltt * X * X + 2 * X * lt)).upper())
+        Wnode.append((Wpa, Wpb)); eWphi.append(eW)
         om[k] = om[k] + hphi * (Wpa / 3 + Wpb / 6 + eW / 2)
         om[k + 1] = om[k + 1] + hphi * (Wpa / 6 + Wpb / 3 + eW / 2)
         S1 += hphi * (Wpa + Wpb) / 2
@@ -416,7 +441,8 @@ def evaluate(ce, Ltab, rho, X, EL=arb('0.06'), nphi=512, nbeta=90, verbose=False
             if b < 0:
                 s += om[l] * arb(-b)
         return -(s + e_z * (S1 + S2)) / PI
-    q0 = l0 + (1 + mu) * w * w / X + Nlow(zh['z0'], ez['z0']) if X > 0 else l0 + Nlow(zh['z0'], ez['z0'])
+    q0core = l0 + Nlow(zh['z0'], ez['z0'])
+    q0 = q0core + (1 + mu) * w * w / X if X > 0 else q0core
     q2 = ld + Nlow(zh['zd'], ez['zd'])
     # (Q1): beta nodes in [0, pi/2]
     hb = PI / 2 / nbeta
@@ -450,7 +476,8 @@ def evaluate(ce, Ltab, rho, X, EL=arb('0.06'), nphi=512, nbeta=90, verbose=False
     ib = int(np.argmin([float(v.lower()) for v in vals]))
     info = dict(l0=l0, l11=l11, l22=l22, ld=ld, beta_min_deg=ib * 90.0 / nbeta, ez=ez, lam=lam_used[:4] + lam_used[nphi // 2 - 2:nphi // 2],
                 Gam=Gam, Wmax=Wmax)
-    return q0, q1, q2, info
+    return dict(q0=q0, q1=q1, q2=q2, info=info, q0core=q0core, vals1=vals, zh=zh, ez=ez, Wnode=Wnode, eWphi=eWphi,
+                l=dict(l0=l0, l11=l11, l22=l22, ld=ld))
 
 
 _PH = None

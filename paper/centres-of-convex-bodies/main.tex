@@ -1,0 +1,1174 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp bounds for the distances between five centres of a convex body},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\wb}{\overline w}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hp}{h_+}
+\newcommand{\hm}{h_-}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\dv}{div}
+
+\begin{document}
+
+\title[Five centres of a convex body]{Sharp bounds for the distances between\\ five centres of a convex body}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A40; Secondary 52A20, 52A38, 65G30}
+\keywords{convex body, centroid, boundary centroid, Steiner point, incentre, circumcentre, width, mean width, diameter, Jung's theorem}
+
+\begin{abstract}
+We compare the distances between five centres of a convex body $K\subset\R^d$, namely the centroid, the centroid of the boundary, the Steiner point, an incentre and the circumcentre, with four sizes of $K$: the width in the direction in which the distance is measured, the diameter, the mean width and the circumradius. For the width we determine the sharp constants for all ten pairs of centres in every dimension $d\ge2$; two of the ten pairs were settled before. For the two centroids and an incentre, and for an incentre and the circumcentre, we find the sharp constants for all four sizes. The main results concern the centroid $g$ and the circumcentre $o$. We prove that $|g-o|<c_dR$ for every convex body with circumradius $R$ in dimension $d\ge3$, with an explicit sharp constant $c_d$; in the plane this is a theorem of Dutkevich and Scott. We find the sharp constant relative to the mean width for all $d\ge4$, and we show that the best constant relative to the diameter is $\frac1{\sqrt2}(1-\frac4d)+O(d^{-3/2})$ as $d\to\infty$. The last step in the proof of the first of these results, and in the proof of the second one if $d\in\{4,5,6\}$, is a rigorous computation in ball arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Croft, Falconer and Guy \cite[Problem A25]{CFG} asked how far apart the centroid of a convex body and the centroid of its boundary can be, relative to some natural linear size of the body. Nazarov, Ryabogin and Yaskin \cite{NRY} solved this problem in the plane, for the width in a given direction and for the diameter. They conclude as follows.
+\begin{quote}
+One can also consider other pairs of distinguished points and other notions of ``linear size'' of a convex body. In [E] and [S], for instance, a sharp upper bound for the distance between the center of mass and the circumcenter of a planar convex body was found in terms of the diameter and the circumradius respectively. However, as far as we know, many natural questions in this area still remain open even in dimension $2$.
+\end{quote}
+Here [E] and [S] are the papers \cite{Egg} and \cite{Sco}. We answer a part of these questions.
+
+\subsection{Notation}
+Let $d\ge2$, and let $K\subset\R^d$ be a \emph{convex body}, that is, a compact convex set with interior points. We write $h_K(u)=\max_{x\in K}\ip xu$ for its support function, $|K|$ for its volume, $S$ for the surface measure on $\partial K$ and $|\partial K|=S(\partial K)$. Let $\sigma$ be the rotation invariant probability measure on the unit sphere. We consider five centres of $K$:
+\begin{itemize}
+\item the \emph{centroid} $g=|K|^{-1}\int_Kx\dd x$ and the \emph{boundary centroid} $b=|\partial K|^{-1}\int_{\partial K}x\dd S(x)$;
+\item the \emph{Steiner point} $s=d\int h_K(\theta)\,\theta\dd\sigma(\theta)$;
+\item an \emph{incentre} $i$, the centre of a ball $B(i,r)\subset K$ of the largest possible radius $r$. It need not be unique; all statements hold for every incentre;
+\item the \emph{circumcentre} $o$, the centre of the smallest ball $B(o,R)$ that contains $K$.
+\end{itemize}
+The sizes are the width $w_K(u)=h_K(u)+h_K(-u)$ in the direction of a unit vector $u$, the diameter, the mean width $\wb(K)=\int w_K\dd\sigma$ and the circumradius $R$. Let
+\[
+\gamma_d=\int|\ip\theta e|\dd\sigma(\theta)=\frac{\Gamma(d/2)}{\sqrt\pi\,\Gamma((d+1)/2)}\qquad(|e|=1)
+\]
+be the mean width of a segment of length $1$; so $\gamma_2=\frac2\pi$ and $\gamma_3=\frac12$. Two more constants occur. The first one is
+\begin{equation}\label{e:Dd}
+D_d=\max_\ell\Bigl(\frac{I_2(\ell)}{I_1(\ell)}-\frac{I_1(\ell)}{I_0(\ell)}\Bigr),\qquad I_j(\ell)=\int_0^1t^j\ell(t)^{d-2}\dd t,
+\end{equation}
+where $\ell\not\equiv0$ runs through the nonnegative affine functions on $[0,1]$; $D_2=\frac16$ and $D_3=1-\sqrt{2/3}$. The second one is the number $\gamma=c_d\in(0,\frac d{d+1})$ that satisfies
+\begin{equation}\label{e:cd}
+\int_\eta^1(t-\gamma)\,t^{d-2}\sqrt{1-t^2}\dd t=\frac{\eta^d}{(d-1)d(d+1)},\qquad\eta=\frac{d+1}d\,\gamma .
+\end{equation}
+There is exactly one such number (Section~\ref{ss:const}); $c_2=0.42787\ldots$, $c_3=0.59708\ldots$, $c_4=0.68964\ldots$, $c_5=0.74812\ldots$, $c_{10}=0.87194\ldots$, and $c_d=1-\frac{1+o(1)}d$ as $d\to\infty$.
+
+\subsection{The table}
+\begin{theorem}\label{t:table}
+Let $X$, $Y$ be two of the five centres, and let $C$ be an entry of their row in Table~\ref{tab}. Then, according to the column, for every convex body $K\subset\R^d$ and every unit vector $u$
+\[
+|\ip{X-Y}u|\le C\,w_K(u),\qquad|X-Y|\le C\diam K,\qquad|X-Y|\le C\,\wb(K),\qquad|X-Y|\le C\,R,
+\]
+for every $d\ge2$, or for the dimensions given in the table. In none of these dimensions can $C$ be replaced by a smaller number. A dash means that we do not know the sharp constant.
+\end{theorem}
+
+\begin{table}[ht]
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+centres&width $w_K(u)$&$\diam K$&mean width $\wb(K)$&$R$&proof\\\hline
+$g$, $b$&$D_d$&$D_d$&$D_d/\gamma_d$&$2D_d$&\cite{NRY,MRTY}, \S\ref{ss:thin}\\\hline
+$g$, $i$&$\frac{d-1}d$&$\frac{d-1}d$&$\frac{d-1}{d\,\gamma_d}$&$\frac{2(d-1)}d$&\S\ref{ss:gi}\\\hline
+$b$, $i$&$\frac{d-1}d$&$\frac{d-1}d$&$\frac{d-1}{d\,\gamma_d}$&$\frac{2(d-1)}d$&\S\ref{ss:bi}\\\hline
+$i$, $o$&$\frac12$ ($d=2$), $1$ ($d\ge3$)&$\sqrt{\frac{d-1}{2d}}$&$\frac1{2\gamma_d}$&$1$&\S\ref{ss:io}, \S\ref{s:width}\\\hline
+$g$, $o$&$\frac{d-1}d$&$\frac12c_2$ ($d=2$), --&$\frac{d-1}{2(d+1)\gamma_d}$ ($d\ge4$), --&$c_d$&\S\ref{s:width}, \S\ref{s:radius}, \S\ref{s:mw}, \cite{Egg,Dut,Sco}\\\hline
+$b$, $o$&$\frac{2d-3}{2d-2}$&--&--&--&\S\ref{s:width}\\\hline
+$s$, $g$&$\frac{d-1}d$&--&--&--&\cite{Iva}\\\hline
+$s$, $b$&$\frac{2d-3}{2d-2}$&--&--&--&\S\ref{ss:sb}\\\hline
+$s$, $i$&$\frac12$ ($d=2$), $1$ ($d\ge3$)&$\frac12$ ($d=2$), --&$\frac1{2\gamma_d}$&$1$ ($d=2$), --&\S\ref{ss:every}, \S\ref{ss:si}\\\hline
+$s$, $o$&$\frac12$ ($d=2$), $1$ ($d\ge3$)&$\frac1{2\pi}$ ($d=2$), --&--&$\frac1\pi$ ($d=2$), --&\S\ref{s:width}, \S\ref{ss:so}\\\hline
+\end{tabular}
+\medskip
+\caption{Sharp constants for the distances between two centres.}\label{tab}
+\end{table}
+
+So the width in a given direction, the size in the original question, is settled for all ten pairs in every dimension. In the rows that are proved in this paper all inequalities are strict, with these exceptions: for $d=2$ equality occurs in the row $i$, $o$ for the width, and in the row $s$, $o$ for the diameter and the circumradius, there exactly for half-discs. (In the row $g$, $o$ equality occurs for $d=2$ for the diameter and for $R$ \cite{Egg,Dut,Sco}.)
+
+\subsection{The centroid and the circumcentre}
+\begin{theorem}\label{t:radius}
+Let $d\ge3$. Then $|g-o|<c_dR$ for every convex body $K\subset\R^d$. The constant $c_d$ cannot be replaced by a smaller one, not even for the bodies with $\diam K=2R$.
+\end{theorem}
+
+For $d=2$ the inequality $|g-o|\le c_2R$ is due to Dutkevich \cite{Dut} and Scott \cite{Sco}.
+
+\begin{theorem}\label{t:mw}
+Let $d\ge4$. Then
+\[
+|g-o|<\frac{d-1}{2(d+1)\gamma_d}\,\wb(K)
+\]
+for every convex body $K\subset\R^d$. The constant cannot be replaced by a smaller one, not even for the bodies with $\diam K=2R$. For $d=2$ the inequality is false for some bodies with $\diam K=2R$.
+\end{theorem}
+
+For the diameter let $\Delta_d$ be the supremum of $|g-o|/\diam K$ over all convex bodies $K\subset\R^d$. We call the points of $K$ on the sphere $\partial B(o,R)$ \emph{contact points}; $o$ is in their convex hull.
+
+\begin{theorem}\label{t:diam}
+\begin{itemize}
+\item[(a)] For every $d\ge2$ we have $\frac12c_d\le\Delta_d\le\sqrt{d/(2d+2)}\;c_d$. If $d\ge3$, then $\Delta_d>\frac1{\sqrt2}\cdot\frac{d-1}{d+3}$. If $d\ge5$, then $\Delta_d>\frac12\cdot\frac{d-2}{d-1}>\frac12c_d$.
+\item[(b)] $\displaystyle\Delta_d=\frac1{\sqrt2}\Bigl(1-\frac4d\Bigr)+O(d^{-3/2})$ as $d\to\infty$.
+\item[(c)] Let $K_d\subset\R^d$ be convex bodies, for infinitely many $d$, with $|g-o|\ge\frac1{\sqrt2}\bigl(1-\frac{4+o(1)}d\bigr)\diam K_d$ as $d\to\infty$. Then $\diam K_d=\sqrt2\,\bigl(1+\frac{1+o(1)}d\bigr)R$, and every set of contact points of $K_d$ with $o$ in its convex hull has at least $\bigl(\frac12-o(1)\bigr)d$ elements.
+\end{itemize}
+\end{theorem}
+
+The three sizes lead to three kinds of extremal bodies. For the circumradius they are thin neighbourhoods of a planar figure with two antipodal contact points, for the mean width they are thin cones, close to a segment, and for the diameter in high dimensions they have at least about $\frac d2$ contact points and $\diam K\approx\sqrt2\,R$.
+
+\subsection{Two more inequalities}
+The proofs give two statements that are more precise than the table.
+
+\begin{theorem}\label{t:more}
+Let $K\subset\R^d$, $d\ge2$, be a convex body and let $u$ be a unit vector.
+\begin{itemize}
+\item[(a)] For every $p\in K$ we have
+\[
+d\,\ip{b-p}u\le(d-1)\max_{x\in K}\ip{x-p}u+\frac{d\,|K|}{|\partial K|}-\dist(p,\partial K).
+\]
+\item[(b)] For every $x\in K$ we have $|s-x|<\frac1{2\gamma_d}\,\wb(K)$.
+\end{itemize}
+\end{theorem}
+
+\subsection{What was known}\label{ss:known}
+\emph{The two centroids.} The first row of the table is due to Nazarov, Ryabogin and Yaskin \cite{NRY} for $d=2$ and to Myroshnychenko, Ryabogin, Tatarko and Yaskin \cite[Theorem~1.1]{MRTY} (unrefereed preprint) for $d\ge3$; they treat the width and the diameter, and the other two entries are immediate consequences (Section~\ref{ss:thin}). The constant $D_d$ was found by Myroshnychenko, Tatarko and Yaskin \cite{MTY}. For $d=2,3$ Sz.-Nagy \cite{SzN} proved in 1949 that the distance of the boundary centroid from a supporting plane of $K$ is more than $\frac1{2d}$ times the distance of the two supporting planes parallel to it, and that this is sharp.
+
+\emph{The Steiner point.} The pair $s$, $g$, and the pair $s$, $b$ in the plane, are in \cite{Iva}; there the value $\frac{2d-3}{2d-2}$ for the pair $s$, $b$ was left open for $d\ge3$. Durocher and Kirkpatrick \cite{DK} proved that a planar convex body lies in the disc with centre $s$ and radius $1.1153\ldots R$, and that this is sharp.
+
+\emph{The circumcentre.} In the plane the sharp bound for $|g-o|$ relative to the diameter is due to Eggleston \cite{Egg}, and relative to $R$ to Dutkevich \cite{Dut} and, again, to Scott \cite{Sco}. For the pair $i$, $o$ the upper bounds are known in substance: $|i-o|\le R-r$ is obvious, and Dekster \cite[Lemma~1.3]{Dek} proved $r^2\ge R^2-\frac{d-1}{2d}(\diam K)^2$ (we quote this from \cite[Remark at the end of Section~3]{GMR}). The inequality $\wb(K)\ge2\gamma_dR$, with equality only for segments, is due to Linhart \cite{Lin}; see also B\"or\"oczky and Hug \cite[Theorem~1.4]{BH}, who prove a stability version.
+
+The other results are new as far as we know.
+
+\subsection{Organization}
+Section~\ref{s:tools} contains the tools. The most important ones are two inequalities that follow from the divergence theorem in $K$ and on $\partial K$, for vector fields that are built from a matrix $N$ of trace $1$ with $NK\subset K$. Such matrices come from the contact points of the inscribed or of the circumscribed ball. Section~\ref{s:in} treats the incentre, Section~\ref{s:width} the circumcentre and the directional width, and Section~\ref{s:steiner} the Steiner point. Theorems~\ref{t:radius}, \ref{t:mw} and~\ref{t:diam} are proved in Sections~\ref{s:radius}, \ref{s:mw} and~\ref{s:diam}. Section~\ref{s:open} lists open questions. The programs and their outputs are in the folder \texttt{code} that belongs to this paper.
+
+\section{Tools}\label{s:tools}
+
+\subsection{Conventions}
+A unit vector $u$ is fixed in most proofs. We write
+\[
+\hp=h_K(u),\qquad\hm=h_K(-u),\qquad\varphi(x)=\hp-\ip xu ,
+\]
+so $w_K(u)=\hp+\hm$ and $\varphi\ge0$ on $K$. At $S$-almost every point $x\in\partial K$ there is exactly one outer unit normal, $\nu=\nu(x)$, and $\ip x\nu=h_K(\nu)$. $B$ is the closed unit ball with centre $0$, $I$ is the unit matrix, and $p\otimes p$ is the matrix of $x\mapsto\ip pxp$. All centres are equivariant under similarities; so we may choose the origin, the scale and the coordinates. If we prove $\ip{X-Y}u<C\,w_K(u)$ for all $K$ and $u$, then the same holds for $|\ip{X-Y}u|$, because we may replace $u$ by $-u$.
+
+\subsection{Two inequalities for the centroid}
+
+\begin{lemma}\label{l:tool}
+\begin{itemize}
+\item[(a)] Let $N$ be a symmetric matrix with $\tr N=1$ and $NK\subset K$. Then $d\,\ip gu\le(d-1)\hp+\ip{Ng}u$. If equality holds, then $\varphi(x)\ip{x-Nx}{\nu}=0$ for almost every $x\in\partial K$.
+\item[(b)] Let $p\in K$. Then $(d+1)\ip gu\le d\,\hp+\ip pu$. The inequality is strict if only one point of $K$ satisfies $\ip xu=\hp$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+For almost every $x\in\partial K$ we have $\ip{x-Nx}\nu\ge0$ and $\ip{x-p}\nu\ge0$, because $Nx,p\in K$. So the vector fields $\varphi(x)(x-Nx)$ and $\varphi(x)(x-p)$ have a nonnegative flux through $\partial K$. Their divergences are
+\[
+(d-1)\varphi-\ip{x-Nx}u=(d-1)\hp-d\ip xu+\ip{Nx}u ,\qquad d\varphi-\ip{x-p}u=d\hp-(d+1)\ip xu+\ip pu .
+\]
+Integrate over $K$ and divide by $|K|$. If equality holds in (a), the flux is zero. If equality holds in (b) and $\varphi>0$ on $\partial K$ except for one point, then $\ip{x-p}\nu=0$ almost everywhere on $\partial K$. This contradicts $\int_{\partial K}\ip{x-p}\nu\dd S=d|K|>0$.
+\end{proof}
+
+Part (b) is the inequality of Minkowski and Radon. Equality holds in (b) for cones with apex $p$ and base in the plane $\ip xu=\hp$.
+
+\subsection{Contact points of the circumscribed ball}\label{ss:contact}
+Let $o=0$ and $R=1$. It is well known that $0$ is in the convex hull of $K\cap\partial B$. So there are finitely many contact points $p_j\in K$, $|p_j|=1$, and weights $\lambda_j>0$ with
+\begin{equation}\label{e:lam}
+\sum_j\lambda_j=1,\qquad\sum_j\lambda_jp_j=0 .
+\end{equation}
+Conversely, if a convex body $L\subset B$ contains points $p_j$ with \eqref{e:lam}, then its circumcentre is $0$ and its circumradius is $1$: for every $y\ne0$ there is $j$ with $\ip{p_j}y\le0$, and then $|p_j-y|>1$. This applies in particular if $L\subset B$ contains two antipodal points $\pm e$, $|e|=1$. Put
+\begin{equation}\label{e:N}
+N=\sum_j\lambda_j\,p_j\otimes p_j .
+\end{equation}
+\begin{lemma}\label{l:N}
+We have $\tr N=1$ and $0\le N\le I$. If $|x|\le1$, then
+\[
+Nx=\sum_j\lambda_j(1+\ip{p_j}x)\,p_j\in\conv\{p_j\}\subset K,\qquad \ip{Nx}u\le\hm|x| .
+\]
+Moreover $\ip{Nu}u\le\hp\hm$. For every unit vector $\theta$
+\begin{equation}\label{e:lin}
+w_K(\theta)\ge2\sum_j\lambda_j|\ip{p_j}\theta| ,
+\end{equation}
+and therefore $\wb(K)\ge2\gamma_d$.
+\end{lemma}
+\begin{proof}
+The first statements follow from \eqref{e:lam}, since $1+\ip{p_j}x\ge0$ and $\sum_j\lambda_j(1+\ip{p_j}x)=1$. As $-\hm\le\ip{p_j}u\le\hp$ and $\sum_j\lambda_j(\ip{p_j}u+\hm)=\hm$, we have
+\[
+\ip{Nx}u=\sum_j\lambda_j\ip{p_j}x(\ip{p_j}u+\hm)\le|x|\,\hm,\qquad
+\ip{Nu}u=\sum_j\lambda_j\ip{p_j}u(\ip{p_j}u+\hm)\le\hp\hm .
+\]
+For \eqref{e:lin} let $A=\sum_j\lambda_j|\ip{p_j}\theta|>0$, and let $\alpha$, $\beta$ be the sums of the $\lambda_j$ with $\ip{p_j}\theta>0$ and $\ip{p_j}\theta<0$. By \eqref{e:lam} the positive and the negative terms of $\sum_j\lambda_j\ip{p_j}\theta$ have the sums $\pm\frac A2$. So $\frac A2\le\alpha h_K(\theta)$ and $\frac A2\le\beta h_K(-\theta)$, and $w_K(\theta)\ge\frac A2(\frac1\alpha+\frac1\beta)\ge\frac A2\cdot\frac4{\alpha+\beta}\ge2A$. Integrate over $\theta$.
+\end{proof}
+The last statement is Linhart's inequality $\wb(K)\ge2\gamma_dR$ \cite{Lin}.
+
+\subsection{Contact points of the inscribed ball}\label{ss:in}
+Let $i=0$. There are unit vectors $n_k$ and weights $\mu_k>0$ (finitely many) with
+\begin{equation}\label{e:mu}
+\sum_k\mu_k=1,\qquad\sum_k\mu_kn_k=0,\qquad\ip x{n_k}\le r\quad\text{for all }x\in K .
+\end{equation}
+To see this let $A$ be the compact set of the unit vectors $n$ with $h_K(n)=r$; note that $h_K\ge r$ on the unit sphere. If $0\in\conv A$, we are done. Otherwise there are a unit vector $w$ and $\delta>0$ with $\ip nw\le-\delta$ on $A$. Then $\ip nw\le-\frac\delta2$ in a neighbourhood of $A$, and outside of it $h_K\ge r+\delta'$ with $\delta'>0$. So for small $\eps>0$ the support function $h_K(n)-\eps\ip wn$ of $K-\eps w$ is greater than $r$ on the whole sphere, and $K$ contains a ball of radius greater than $r$, a contradiction.
+
+The matrix $N=\sum_k\mu_k\,n_k\otimes n_k$ has trace $1$. For $x\in K$
+\begin{equation}\label{e:Nin}
+Nx=\sum_k\mu_k\Bigl(1-\frac{\ip x{n_k}}r\Bigr)(-r\,n_k)
+\end{equation}
+is a convex combination of the points $-rn_k$. So $NK\subset B(0,r)\subset K$.
+
+\subsection{Cauchy's formula}\label{ss:cauchy}
+For a unit vector $\theta$ let $K|\theta^\perp$ be the orthogonal projection of $K$ onto $\theta^\perp$, and for $z\in K|\theta^\perp$ let $x_\pm=x_\pm(z,\theta)$ be the end points of the chord $K\cap(z+\R\theta)$. For every bounded Borel function $f$ on $\partial K$
+\begin{equation}\label{e:cauchy}
+\gamma_d\int_{\partial K}f\dd S=\int\Bigl(\int_{K|\theta^\perp}\bigl(f(x_+)+f(x_-)\bigr)\dd z\Bigr)\dd\sigma(\theta).
+\end{equation}
+Indeed, by the area formula for the projection $\partial K\to\theta^\perp$ the inner integral is $\int_{\partial K}f\,|\ip\nu\theta|\dd S$, and $\int|\ip\nu\theta|\dd\sigma(\theta)=\gamma_d$. By dominated convergence \eqref{e:cauchy} shows that $\int_{\partial K}f\dd S$ depends continuously on $K$ for every continuous function $f$ on $\R^d$. In particular $|\partial K|$ and $b$ are continuous functions of $K$ in the Hausdorff metric, and $|\partial K|<|\partial L|$ if $K$ is contained in the interior of $L$.
+
+\subsection{The divergence theorem on the boundary}
+\begin{lemma}\label{l:bd}
+Let $K$ be a polytope, let $N$ be a symmetric matrix with $NK\subset K$, and let $\kappa(x)=\ip{x-Nx}{\nu(x)}$. Then $\kappa\ge0$ and
+\[
+\int_{\partial K}\Bigl(\varphi\,\bigl(d-1-\tr N+\ip{N\nu}\nu\bigr)-\ip{x-Nx}u+\kappa\ip u\nu\Bigr)\dd S\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+$\kappa\ge0$ because $Nx\in K$. Let $F$ be a facet with the normal $\nu$. The vector field $X(x)=\varphi(x)(x-Nx-\kappa(x)\nu)$ is tangent to $F$. The tangential part of the linear field $x-Nx$ has the divergence $\tr(I-N)-\ip{(I-N)\nu}\nu=d-1-\tr N+\ip{N\nu}\nu$ in $F$, and the gradient of $\varphi$ in $F$ is $-(u-\ip u\nu\nu)$. So the integrand in the lemma is the divergence of $X$ in $F$. By the divergence theorem its integral over $F$ is the sum of the integrals of $\ip X\eta$ over the $(d-2)$-dimensional faces $G$ of $F$, where $\eta\perp\nu$ is the outer unit normal of $F$ at $G$ in the hyperplane of $F$. (For $d=2$ the faces $G$ are the vertices, with the counting measure.) Every $G$ belongs to exactly two facets. Let $\nu,\nu'$ be their normals and $\vartheta\in(0,\pi)$ the angle between $\nu$ and $\nu'$. The outer normals at $G$ are
+\[
+\eta=\frac{\nu'-\nu\cos\vartheta}{\sin\vartheta},\qquad\eta'=\frac{\nu-\nu'\cos\vartheta}{\sin\vartheta},\qquad\text{and}\quad\eta+\eta'=\tan\tfrac\vartheta2\,(\nu+\nu') .
+\]
+So the sum over all facets is $\sum_G\tan\frac\vartheta2\int_G\varphi\,\ip{x-Nx}{\nu+\nu'}$. This is nonnegative, because $\ip{x-Nx}\nu\ge0$ and $\ip{x-Nx}{\nu'}\ge0$ for $x\in G$.
+\end{proof}
+
+We shall also use the divergence theorem in $K$ in the form
+\begin{equation}\label{e:div}
+\int_{\partial K}\varphi\,\ip c\nu\dd S=-\ip cu\,|K|\quad(c\in\R^d),\qquad\int_{\partial K}\kappa\dd S=(d-\tr N)\,|K| .
+\end{equation}
+
+\section{The incentre}\label{s:in}
+
+\subsection{From the width to the other sizes}\label{ss:thin}
+Let $X,Y$ be two of the centres and suppose that $|\ip{X-Y}u|\le C\,w_K(u)$ for all $K$ and $u$. If $X\ne Y$, let $u$ be the direction of $X-Y$. Then
+\[
+|X-Y|\le C\,w_K(u)\le C\diam K\le2C\,R,\qquad|X-Y|\le C\diam K<\frac C{\gamma_d}\,\wb(K) .
+\]
+For the last inequality note that $K$ contains a segment of length $\diam K$ and has interior points. If there are bodies $K_\eps$ that converge to a segment $[z,z+u]$, $|u|=1$, such that $|\ip{X-Y}u|\to C$, then all four constants are sharp, because $w_{K_\eps}(u)\to1$, $\diam K_\eps\to1$, $R\to\frac12$ and $\wb(K_\eps)\to\gamma_d$.
+
+This proves the first row of the table: the bound for the width is due to \cite{NRY} for $d=2$ and to \cite[Theorem~1.1]{MRTY} for $d\ge3$. For the sharpness let $\ell$ be a function for which the maximum in \eqref{e:Dd} is attained, and
+\[
+K_\eps=\{(t,y,z)\in\R\times\R^{d-2}\times\R:0\le t\le1,\ |y|\le\eps\,\ell(t),\ |z|\le\eps^2t\}
+\]
+(no $y$ if $d=2$). The first coordinate of $g$ is $I_2(\ell)/I_1(\ell)$. The two facets $|z|=\eps^2t$ carry all of the surface area up to a factor $1+O(\eps)$, and therefore the first coordinate of $b$ tends to $I_1(\ell)/I_0(\ell)$.
+
+\subsection{The centroid and an incentre}\label{ss:gi}
+Let $i=0$ and let $N$ be the matrix in \eqref{e:Nin}. As $g$ is an interior point of $K$, all coefficients in \eqref{e:Nin} are positive for $x=g$, and the points $-rn_k$ are not all equal; so $|Ng|<r$. By Lemma~\ref{l:tool}(a) and $r\le\hm$
+\[
+d\,\ip gu<(d-1)\hp+r\le(d-1)(\hp+\hm)=(d-1)\,w_K(u).
+\]
+This is the bound for the width; the others follow by Section~\ref{ss:thin}.
+
+\emph{Sharpness.} Write $x=(x_1,y,z)\in\R\times\R\times\R^{d-2}$ (no $z$ if $d=2$), and for $0<\eps<\frac12$ let
+\begin{equation}\label{e:E1}
+K_\eps=\conv\bigl(B(0,\eps^2)\cup\{(1,y,z):|y|\le(1-\eps)\eps^2,\ |z|\le\eps\}\bigr).
+\end{equation}
+As $K_\eps$ lies in the slab $|y|\le\eps^2$, we have $r=\eps^2$, and $0$ is an incentre. The linear map $(x_1,y,z)\mapsto(x_1,y/\eps^2,z/\eps)$ maps $K_\eps$ to bodies that converge to $\{(t,y,z):0\le t\le1,\ |y|\le1,\ |z|\le t\}$. So the first coordinate of $g$ tends to $\int_0^1t^{d-1}\dd t/\int_0^1t^{d-2}\dd t=\frac{d-1}d$, while $K_\eps$ converges to a segment of length $1$.
+
+\subsection{Proof of Theorem \ref{t:more}(a)}\label{ss:MR}
+Let $p=0$ and $\varrho=\dist(0,\partial K)$. First let $K$ be a polytope. We use Lemma~\ref{l:bd} with $N=0$. Then $\kappa(x)=\ip x\nu\ge\varrho$, $\int\kappa\dd S=d|K|$ and $\int\nu\dd S=0$. So
+\[
+\int_{\partial K}\kappa\ip u\nu\dd S=d|K|-\int_{\partial K}\kappa\,(1-\ip u\nu)\dd S\le d|K|-\varrho\,|\partial K| ,
+\]
+and the lemma gives
+\[
+0\le(d-1)\,\hp\,|\partial K|-d\int_{\partial K}\ip xu\dd S+d|K|-\varrho|\partial K| .
+\]
+Divide by $|\partial K|$. A general body $K$ is the limit of polytopes that contain $K$, and all terms are continuous by Section~\ref{ss:cauchy}.\qed
+
+Equality holds for cones with apex $p$ whose base lies in a plane $\ip{x-p}u=\mathrm{const}>0$: if the base has the area $\alpha$ and the rest of $\partial K$ the area $\beta$, then $d\,\ip{b-p}u=\hp\,\frac{d\alpha+(d-1)\beta}{\alpha+\beta}$ and $d|K|=\hp\,\alpha$ (for $p=0$).
+
+\subsection{The boundary centroid and an incentre}\label{ss:bi}
+No point of $K$ has a distance greater than $r$ from $\partial K$. For $0<t<r$ the set $K_t=\{x\in K:\dist(x,\partial K)\ge t\}$ is a convex body in the interior of $K$; so $|\partial K_t|<|\partial K|$, and by the coarea formula
+\begin{equation}\label{e:VrS}
+|K|=\int_0^r|\partial K_t|\dd t<r\,|\partial K| .
+\end{equation}
+With $p=i=0$, Theorem~\ref{t:more}(a) gives $d\,\ip bu\le(d-1)\hp+d\,|K|/|\partial K|-r<(d-1)(\hp+r)\le(d-1)\,w_K(u)$. The other sizes follow by Section~\ref{ss:thin}.
+
+\emph{Sharpness.} Let $K_\eps$ be the body \eqref{e:E1} and $Q_\eps\subset\R^{d-1}$ its projection along the $y$-axis. The part of $\partial K_\eps$ over a Borel set $A\subset Q_\eps$ has at least the area $2|A|$, and $|\partial K_\eps|\le|\partial(Q_\eps\times[-\eps^2,\eps^2])|=2|Q_\eps|+2\eps^2|\partial Q_\eps|=2|Q_\eps|(1+O(\eps))$. So the first coordinates of $b$ and of the centroid of $Q_\eps$ differ by $O(\eps)$. After the substitution $z\to\eps z$ the sets $Q_\eps$ converge to $\{(t,z):0\le t\le1,\ |z|\le t\}$. So the first coordinate of $b$ tends to $\frac{d-1}d$.
+
+\subsection{An incentre and the circumcentre}\label{ss:io}
+As $B(i,r)\subset B(o,R)$, we have $|i-o|\le R-r<R\le\wb(K)/(2\gamma_d)$ by Lemma~\ref{l:N}. For the diameter let $R_1=\sqrt{(d-1)/(2d)}\,\diam K$. If $R\le R_1$, then $|i-o|<R_1$. Let $R>R_1$, $o=0$, and let $p_j\in K$, $|p_j|=R$, $\lambda_j$ be as in \eqref{e:lam}. Let $n$ be a unit vector and $p_j'$ the projection of $p_j$ to $n^\perp$. By Jung's theorem in $n^\perp$ there is a point $z\in n^\perp$ with $|p_j'-z|\le R_1$ for all $j$. Since $\sum_j\lambda_jp_j'=0$, $\sum_j\lambda_j|p_j'|^2\le\sum_j\lambda_j|p_j'-z|^2\le R_1^2$. Hence by Lemma~\ref{l:N} (for $u=n$)
+\[
+R^2-R_1^2\le\sum_j\lambda_j\ip{p_j}n^2\le h_K(n)h_K(-n)\le R\,h_K(n).
+\]
+So $K$ contains the ball with centre $0$ and radius $(R^2-R_1^2)/R$, and $|i-o|\le R-r\le R_1^2/R<R_1$.
+
+\emph{Sharpness.} For $R$ and for the mean width let $|e|=1$ and $K_\eps=\conv(\{e,-e\}\cup B((1-2\eps)e,\eps^2))$. Then $K_\eps\subset B$, $o=0$, $R=1$ and $\wb(K_\eps)\to2\gamma_d$. The body lies in the cylinder of radius $\eps^2$ about $\R e$, so $i=(1-2\eps)e$ is an incentre. For the diameter let $q_1,\dots,q_d$ be the vertices of a regular simplex inscribed in the unit sphere of a hyperplane through $0$, and $K_\eps=\conv(\{q_1,\dots,q_d\}\cup B((1-\eps)q_1,\eps^2))$. Again $o=0$, $R=1$, and $(1-\eps)q_1$ is an incentre, because $K_\eps$ lies in a slab of width $2\eps^2$. Finally $\diam K_\eps\to|q_1-q_2|=\sqrt{2d/(d-1)}$.
+
+\section{The circumcentre and the width in a given direction}\label{s:width}
+
+In this section $o=0$ and $R=1$; $p_j$, $\lambda_j$ and $N$ are as in Section~\ref{ss:contact}. We have $0\le\hp,\hm\le1$. We prove the entries of the column $w_K(u)$ in the four rows that contain $o$.
+
+\subsection{The centroid}
+\begin{proposition}\label{p:go}
+$|\ip{g-o}u|<\frac{d-1}d\,w_K(u)$.
+\end{proposition}
+\begin{proof}
+By Lemmas~\ref{l:tool}(a) and~\ref{l:N}, $d\,\ip gu\le(d-1)\hp+\hm|g|$. As $|g|<1$, this is smaller than $(d-1)(\hp+\hm)$ if $\hm>0$. Let $\hm=0$, and suppose that $d\,\ip gu=(d-1)\hp$. We have $\ip{p_j}u\ge0$ and $\sum_j\lambda_j\ip{p_j}u=0$, so $p_j\perp u$ for all $j$. By Lemma~\ref{l:tool}(a), $\ip{Nx}\nu=\ip x\nu=h_K(\nu)$ for almost every $x\in\partial K$ with $\ip xu<\hp$. If $x$ is none of the points $-p_j$, then $Nx$ is a convex combination of the points $p_j\in K$ with positive coefficients. Hence $\ip{p_j}\nu=h_K(\nu)$ for all $j$, and by \eqref{e:lam} $h_K(\nu)=0=\ip{p_j}\nu$. A convex body is the intersection of the supporting half-spaces at almost all of its boundary points. So $K$ is the intersection of $\{\ip xu\le\hp\}$ and of half-spaces $\{\ip x\nu\le0\}$ with $\nu\perp p_1$, and $K+tp_1\subset K$ for all real $t$. This is a contradiction.
+\end{proof}
+
+\subsection{The boundary centroid in dimension \texorpdfstring{$d\ge3$}{d at least 3}}
+\begin{proposition}\label{p:bo}
+If $d\ge3$, then $|\ip{b-o}u|<\frac{2d-3}{2d-2}\,w_K(u)$.
+\end{proposition}
+\begin{proof}
+Let $\alpha=\ip u\nu$, $k=|K|/|\partial K|$, $N_{uu}=\ip{Nu}u$, and let $\E$ be the mean over $\partial K$ with respect to $S$. By \eqref{e:div} and $\tr N=1$
+\begin{equation}\label{e:three}
+\E[\varphi\alpha]=-k,\qquad\E[\varphi\ip{Nu}\nu]=-N_{uu}k,\qquad\E[\kappa]=(d-1)k .
+\end{equation}
+
+\emph{Polytopes.} Let $K$ be a polytope. Since $\kappa\alpha\le\kappa$ and $\ip bu=\hp-\E\varphi$, Lemma~\ref{l:bd} gives
+\begin{equation}\label{e:bo1}
+\hp-\ip{Nb}u\le\E\bigl[\varphi\,(d-1+\ip{N\nu}\nu)\bigr]+(d-1)k .
+\end{equation}
+From $0\le N\le I$ and $|u+\nu|^2=2(1+\alpha)$ we get
+\begin{equation}\label{e:bo2}
+\ip{N\nu}\nu=\ip{N(u+\nu)}{u+\nu}-2\ip{Nu}\nu-N_{uu}\le2(1+\alpha)-2\ip{Nu}\nu-N_{uu} .
+\end{equation}
+So $\E[\varphi\ip{N\nu}\nu]\le2\,\E\varphi-2k+2N_{uu}k$ by \eqref{e:three}. Insert this in \eqref{e:bo1} and use $k=-\E[\varphi\alpha]\le\E\varphi$ and $d\ge3$:
+\[
+\hp-\ip{Nb}u\le(d+1)\,\E\varphi+(d-3)k+2N_{uu}k\le(2d-2)\,\E\varphi+2N_{uu}k .
+\]
+As $\E\varphi=\hp-\ip bu$, this means
+\begin{equation}\label{e:bo3}
+(2d-2)\ip bu\le(2d-3)\hp+\ip{Nb}u+2N_{uu}k .
+\end{equation}
+If $\hm=0$, then $N_{uu}=0$ by Lemma~\ref{l:N}. So $Nu=0$ and $\ip{N\nu}\nu\le|\nu-\alpha u|^2=1-\alpha^2=2(1+\alpha)-(1+\alpha)^2$. Thus \eqref{e:bo2} is improved by $(1+\alpha)^2$, and the right side of \eqref{e:bo3} can be diminished by
+\[
+\E[\varphi(1+\alpha)^2]\ge\frac{(\E[\varphi(1+\alpha)])^2}{\E\varphi}=\frac{(\E\varphi-k)^2}{\E\varphi} .
+\]
+
+\emph{General bodies.} Choose polytopes $K_m\subset K$ that contain all $p_j$ and converge to $K$. They have the same $o$, $R$ and $N$, and if $\hm=0$, then $h_{K_m}(-u)=0$. All terms are continuous (Section~\ref{ss:cauchy}). So \eqref{e:bo3} holds for $K$, and for $\hm=0$ also with the additional term. If $\hm>0$, we use $\ip{Nb}u\le\hm$, $N_{uu}\le\hm$ and $k\le\frac1d$; the last inequality follows from $d|K|=\int\ip x\nu\dd S\le|\partial K|$. Hence
+\[
+(2d-2)\ip bu\le(2d-3)\hp+\bigl(1+\tfrac2d\bigr)\hm<(2d-3)(\hp+\hm),
+\]
+because $1+\frac2d<2d-3$ for $d\ge3$. If $\hm=0$, then $\ip{Nb}u\le0$, and the additional term is positive: $\E\varphi-k=\E[\varphi(1+\alpha)]$ could vanish only if almost all of $\partial K$ were in two parallel planes. So $(2d-2)\ip bu<(2d-3)\hp$.
+\end{proof}
+
+\subsection{The plane}\label{ss:plane}
+Let $d=2$ and $u=(0,1)$. We write points as $(x,y)$ and
+\[
+K=\{(x,y):-\hm\le y\le\hp,\ -x_L(y)\le x\le x_R(y)\} ,
+\]
+where $x_L$, $x_R$ are concave. Let $\ell(y)=x_L(y)+x_R(y)$ be the length of the section at the height $y$.
+
+\begin{lemma}\label{l:plane}
+Let $d=2$ and $\hm<\hp$.
+\begin{itemize}
+\item[(a)] There are contact points $P_1=(\cos\tau_1,-\sin\tau_1)$ and $P_2=(-\cos\tau_2,-\sin\tau_2)$ with $|\tau_1|,|\tau_2|\le\frac\pi2$, $\tau_1+\tau_2\ge0$ and $|\sin\tau_1|,|\sin\tau_2|\le\hm$.
+\item[(b)] The functions $x_L$, $x_R$ and $\ell$ are strictly decreasing on $[\hm,\hp]$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) As $\hm<1$, the point $-u$ is not a contact point. Let $q$ be the lowest point of the convex hull of all contact points on the line $\R u$. Its height is at most $0$, and $q$ is on a segment between two contact points, which have the form $P_1$, $P_2$ with $|\tau_i|\le\frac\pi2$. The height of $q$ is $-\sin(\tau_1+\tau_2)/(\cos\tau_1+\cos\tau_2)\le0$; so $\tau_1+\tau_2\ge0$. (The case $\tau_1=\tau_2=-\frac\pi2$ is impossible, since then $q=u$.) Hence $\sin\tau_1\ge-\sin\tau_2$. As $\sin\tau_i\le\hm$, both $|\sin\tau_i|$ are at most $\hm$.
+
+(b) Let $s_1=-\sin\tau_1$ be the height of $P_1$. For $\hm<y\le\hp$ we have $x_R(y)\le\sqrt{1-y^2}<\sqrt{1-\hm^2}\le\sqrt{1-s_1^2}=x_R(s_1)$, and $s_1\le\hm$. Since $x_R$ is concave, it is strictly decreasing on $[\hm,\hp]$. In the same way one uses $P_2$ for $x_L$.
+\end{proof}
+
+\begin{proposition}\label{p:bo2}
+If $d=2$, then $|\ip{b-o}u|<\frac12w_K(u)$.
+\end{proposition}
+\begin{proof}
+If $\hp\le\hm$, then $\ip bu<\hp\le\frac12w_K(u)$. Let $\hm<\hp$ and $m=\frac12(\hp+\hm)$. We show that $\int_{\partial K}(y-m)\dd S<0$. On the graph of $x_R$ over $(\hm,\hp)$ we have $\dd S=\sqrt{1+x_R'^2}\dd y$, which is at least $\dd y$ and at most $(1+|x_R'|)\dd y$. As $\int_{\hm}^{\hp}(y-m)\dd y=0$, this graph contributes at most $\int_m^{\hp}(y-m)|x_R'|\dd y\le(\hp-m)(x_R(m)-x_R(\hp))$. The same is true for $x_L$. The part of $\partial K$ at the height $\hp$ contributes $(\hp-m)\ell(\hp)$. So the part of $\partial K$ above the height $\hm$ contributes at most $(\hp-m)\ell(m)$. The rest connects the end points of the section at the height $\hm$. So its length is at least $\ell(\hm)$, and there $y-m\le\hm-m=-(\hp-m)$. Together
+\[
+\int_{\partial K}(y-m)\dd S\le(\hp-m)(\ell(m)-\ell(\hm))<0
+\]
+by Lemma~\ref{l:plane}(b).
+\end{proof}
+
+\subsection{An incentre and the Steiner point}\label{ss:isw}
+Let $X$ be an incentre or the Steiner point (which is an interior point of $K$, see Section~\ref{s:steiner}). As $o\in K$, $|\ip{X-o}u|<w_K(u)$. For $d\ge3$ the constant $1$ is sharp in both cases; the bodies are given in Section~\ref{ss:wsharp}. For the Steiner point and $d=2$ see Section~\ref{ss:so}.
+
+\begin{proposition}\label{p:io2}
+If $d=2$, then $|\ip{i-o}u|\le\frac12w_K(u)$, and equality occurs.
+\end{proposition}
+\begin{proof}
+Since $B(i,r)\subset K$, $\ip iu\le\hp-r$. We claim that $\ip iu\le\hm+r$; the sum of both inequalities is $2\ip iu\le w_K(u)$. Suppose that $H=\ip iu-r>\hm$. Then $\hm<\hp$, and we have the points $P_1$, $P_2$ of Lemma~\ref{l:plane}(a); their heights are at most $\hm$, and the moduli of their first coordinates are at least $\sqrt{1-\hm^2}$. The disc $B(i,r)$ lies in $B\cap\{y\ge H\}$, where $|x|\le\sqrt{1-H^2}<\sqrt{1-\hm^2}$. So, with $i=(i_1,i_2)$,
+\[
+\cos\tau_1-i_1>r,\qquad\cos\tau_2+i_1>r,\qquad i_2+\sin\tau_1>r,\qquad i_2+\sin\tau_2>r .
+\]
+One of the normals $n_k$ of Section~\ref{ss:in} has a nonpositive second coordinate, $n=(\pm\cos\beta,-\sin\beta)$ with $0\le\beta\le\frac\pi2$. If the sign is $+$, then $\ip{P_1-i}n=(\cos\tau_1-i_1)\cos\beta+(i_2+\sin\tau_1)\sin\beta>r(\cos\beta+\sin\beta)\ge r$. This contradicts \eqref{e:mu}. If the sign is $-$, use $P_2$.
+
+\emph{Equality.} Let $K=\conv(\{(\pm1,0)\}\cup B((0,r),r))$ with $0<r\le\frac12$. Then $o=0$, $R=1$, and $K$ lies in the strip $0\le y\le2r$. So $(0,r)$ is an incentre, and $w_K(u)=2r$.
+\end{proof}
+
+\subsection{Sharpness}\label{ss:wsharp}
+\emph{The two centroids.} For $0<\eps<\frac12$ let
+\[
+K_\eps=\conv\bigl(\{(\pm1,0,0)\}\cup\{(t,z,\eps^2)\in\R\times\R^{d-2}\times\R:|t|\le1-\eps,\ |z|\le\eps\}\bigr),\qquad u=(0,0,1).
+\]
+As $(1-\eps)^2+\eps^2+\eps^4\le1$, $K_\eps\subset B$; so $o=0$, $R=1$, and $w_{K_\eps}(u)=\eps^2$. The linear map $(t,z,y)\mapsto(t,z/\eps,y/\eps^2)$ maps $K_\eps$ to bodies that converge to $\{(t,z,y):|t|\le1,\ |z|\le y\le1\}$. So $\eps^{-2}\ip gu\to\int_0^1y^{d-1}\dd y/\int_0^1y^{d-2}\dd y=\frac{d-1}d$. The lower and the upper boundary of $K_\eps$ are the graphs of $\eps|z|$ and of $\min(\eps^2,\eps(1-|t|))$ over the projection of $K_\eps$ to $u^\perp$. Their gradients are at most $\eps$. So $\eps^{-2}\ip bu$ tends to the mean of the two numbers $\frac{d-2}{d-1}$ (the mean of $|z|$ over $|z|\le1$ in $\R^{d-2}$) and $1$, that is, to $\frac{2d-3}{2d-2}$. For $d=2$ there is no $z$, and both limits are $\frac12$.
+
+\emph{An incentre, $d\ge3$.} Let $e\perp u$, $|e|=1$, and $K_\eps=\conv(\{e,-e\}\cup B((1-2\eps)u,\eps^2))\subset B$ with $0<\eps<\frac14$. The body lies in a slab of width $2\eps^2$ parallel to $e$ and $u$; so $i=(1-2\eps)u$ is an incentre. Here $o=0$ and $w_{K_\eps}(u)=(1-\eps)^2$.
+
+\emph{The Steiner point.} Let $e\perp u$, $|e|=1$, $0<\delta<1$, $\eps^2\le2\delta-\delta^2$ and $K=\conv(\{e,-e\}\cup\{x+\eps u:x\perp u,\ |x|\le1-\delta\})\subset B$. So $o=0$ and $w_K(u)=\eps$. If $\theta=\theta'+\theta_uu$, $\theta'\perp u$, and $(1-\delta)|\theta'|+\eps\theta_u>|\ip\theta e|$, then the maximum of $\ip x\theta$ over $K$ is attained only at the height $\eps$. If $d\ge3$, then for $\eps\to0$ and then $\delta\to0$ the measure of these $\theta$ tends to $1$; by \eqref{e:sx} below $\ip su/\eps\to1$. If $d=2$ take $\delta=\eps^2$, that is, the trapezoid with the vertices $(\pm1,0)$, $(\pm(1-\eps^2),\eps)$. Its exterior angles tend to $\frac\pi2$; so $\ip su/\eps\to\frac12$.
+
+\section{The Steiner point}\label{s:steiner}
+
+\subsection{The Steiner point as a mean of boundary points}
+For almost every unit vector $\theta$ there is exactly one point $x(\theta)\in K$ with $\ip{x(\theta)}\theta=h_K(\theta)$, and $x(\theta)=\nabla h_K(\theta)$. The divergence theorem in $B$ gives $\int_B\nabla h_K\dd x=\int_{\partial B}h_K(\theta)\theta\dd S(\theta)$. As $\nabla h_K$ is homogeneous of degree $0$, this means
+\begin{equation}\label{e:sx}
+s=d\int h_K(\theta)\,\theta\dd\sigma(\theta)=\int x(\theta)\dd\sigma(\theta).
+\end{equation}
+So $s$ is an interior point of $K$, because the points $x(\theta)$ do not all lie in one supporting plane. Clearly $s$ depends continuously on $K$.
+
+\subsection{Proof of Theorem \ref{t:more}(b)}\label{ss:every}
+Let $x=0\in K$; so $h_K\ge0$ and $\wb(K)=2\int h_K\dd\sigma$. Let $e$ be a unit vector. We show that
+\begin{equation}\label{e:every}
+\ip se=d\int h_K(\theta)\ip\theta e\dd\sigma(\theta)<\frac1{\gamma_d}\int h_K\dd\sigma .
+\end{equation}
+Let $\overline h$ be the mean of the functions $h_K\circ U$ over all orthogonal maps $U$ that fix $e$. It is convex and positively homogeneous, and its value at a unit vector $\theta$ with $\ip\theta e=\cos\beta$ depends only on $\beta\in[0,\pi]$; call it $k(\beta)$. With $W(\beta)=(1-d\gamma_d\cos\beta)\sin^{d-2}\beta$ the inequality \eqref{e:every} says $\int_0^\pi k\,W\dd\beta>0$.
+
+\emph{The function $k(\beta)/\cos\beta$ is nondecreasing on $[0,\frac\pi2)$.} Let $0\le\beta<\psi<\frac\pi2$, let $\omega\perp e$ be a unit vector and $v_\pm=\cos\psi\,e\pm\sin\psi\,\omega$. Then
+\[
+\cos\beta\,e+\sin\beta\,\omega=\alpha_+v_++\alpha_-v_-,\qquad\alpha_\pm=\frac12\Bigl(\frac{\cos\beta}{\cos\psi}\pm\frac{\sin\beta}{\sin\psi}\Bigr)\ge0 ,
+\]
+and therefore $k(\beta)\le(\alpha_++\alpha_-)k(\psi)=\frac{\cos\beta}{\cos\psi}k(\psi)$.
+
+\emph{Conclusion.} On $(\frac\pi2,\pi)$ we have $W>0$. On $(0,\frac\pi2)$ $W$ changes its sign once, from $-$ to $+$, at $\beta_0$ with $\cos\beta_0=1/(d\gamma_d)$; here $d\gamma_d>1$ because $\gamma_d=2\int\ip\theta e_+\dd\sigma>2\int\ip\theta e_+^2\dd\sigma=\frac1d$. Moreover $\int_0^{\pi/2}\cos\beta\,W\dd\beta$ is a positive multiple of $\int\ip\theta e_+\dd\sigma-d\gamma_d\int\ip\theta e_+^2\dd\sigma=\frac{\gamma_d}2-\frac{\gamma_d}2=0$. So with $q(\beta)=k(\beta)/\cos\beta$
+\[
+\int_0^{\pi/2}k\,W\dd\beta=\int_0^{\pi/2}(q(\beta)-q(\beta_0))\cos\beta\,W(\beta)\dd\beta\ge0 ,
+\]
+and $\int_0^\pi kW\dd\beta\ge0$. If this integral were $0$, then $k=0$ on $(\frac\pi2,\pi)$. As $h_K\ge0$ is continuous, $h_K(\theta)=0$ whenever $\ip\theta e<0$. Then $K$ would be contained in the ray $\{te:t\ge0\}$, a contradiction. For $e$ in the direction of $s$ this is Theorem~\ref{t:more}(b).\qed
+
+For $x=i$ the constant is sharp in every dimension: for the bodies \eqref{e:E1} $i=0$, and $s$ and $\wb$ converge to $\frac12(1,0,0)$ and $\gamma_d$. This gives the entry for the mean width in the row $s$, $i$.
+
+\subsection{A lemma on sections}
+\begin{lemma}\label{l:pair}
+Let $-\hm\le T\le\hp$, and suppose that for every unit vector $\omega\perp u$ the width of the section $K\cap\{\ip xu=t\}$ in the direction $\omega$ is a nonincreasing function of $t\in[T,\hp]$. Then $\ip su\le\frac12(\hp+T)$, with strict inequality if $T>-\hm$.
+\end{lemma}
+\begin{proof}
+We show that $\ip{x(\theta)+x(-\theta)}u\le\hp+T$ for almost every $\theta$. Write $\theta=\cos\psi\,u+\sin\psi\,\omega$ with $\omega\perp u$, $\sin\psi>0$. We may exchange $\theta$ and $-\theta$, so let $\cos\psi\ge0$. Let $K_t$ be the section at the height $t$. The heights $t^\pm$ of $x(\pm\theta)$ are the only maximum points of the concave functions
+\[
+H^\pm(t)=\pm t\cos\psi+\sin\psi\,h_{K_t}(\pm\omega).
+\]
+If $t^-\le T$, then $t^++t^-\le\hp+T$. Let $t^->T$. On $[T,t^-]$ the function $H^-$ is nondecreasing, and $H^++H^-$ is $\sin\psi$ times the width of $K_t$ in the direction $\omega$, so it is nonincreasing. Hence $H^+$ is nonincreasing on $[T,t^-]$ and, by concavity, on $[T,\hp]$. So $t^+\le T$, and again $t^++t^-\le\hp+T$. The inequality for $\ip su$ follows from \eqref{e:sx}. If $T>-\hm$, it is strict, because $\ip{x(\theta)+x(-\theta)}u\to\hp-\hm<\hp+T$ for $\theta\to u$.
+\end{proof}
+
+\subsection{The Steiner point and an incentre}\label{ss:si}
+\begin{proposition}\label{p:si}
+If $d=2$, then $|\ip{s-i}u|<\frac12w_K(u)$.
+\end{proposition}
+\begin{proof}
+Let $i=0$ and use the notation of Section~\ref{ss:plane}. We claim that $\ell$ is nonincreasing on $[r,\hp]$. Then Lemma~\ref{l:pair} with $T=r>-\hm$ gives $\ip su<\frac12(\hp+r)\le\frac12w_K(u)$. Let $\hp>r$, and let $n_k=(a_k,b_k)$, $\mu_k$ be as in \eqref{e:mu}. Then $n_k\ne u$ for all $k$, and $rn_k\in B(0,r)\subset K$. If $a_k>0$, then $a_kx_R(y)+b_ky\le r$ for all $y$, with equality for $y=rb_k\le r$. As $x_R$ is concave, all its slopes on $[r,\hp]$ are at most $-b_k/a_k$. In the same way, if $a_k<0$, the slopes of $x_L$ on $[r,\hp]$ are at most $-b_k/|a_k|$. There are $k$ of both kinds, because $\sum_k\mu_ka_k=0$ and the $n_k$ cannot all be $-u$. Let $c_+$ and $c_-$ be the largest values of $b_k/|a_k|$ for $a_k>0$ and for $a_k<0$, and $m=\sum_{a_k>0}\mu_ka_k=\sum_{a_k<0}\mu_k|a_k|>0$. Since $b_k=-1$ if $a_k=0$,
+\[
+0=\sum_k\mu_kb_k\le m\,(c_++c_-).
+\]
+So the slopes of $\ell$ on $[r,\hp]$ are at most $-(c_++c_-)\le0$.
+\end{proof}
+By Section~\ref{ss:thin} this gives also the bounds for $\diam K$ and $R$ if $d=2$, and the bodies \eqref{e:E1} show that all are sharp.
+
+If $d\ge3$, the bound $|\ip{s-i}u|<w_K(u)$ is trivial, since $s$ and $i$ are interior points. It is sharp: let
+\[
+K=\conv\bigl(B(0,\eps)\cup\{(1,y,z)\in\R\times\R\times\R^{d-2}:|y|\le\tfrac\eps2,\ |z|\le L\}\bigr),\qquad u=(1,0,0).
+\]
+As $K$ lies in the slab $|y|\le\eps$, $0$ is an incentre. If $\theta=(\theta_1,\theta_2,\theta')$ with $\theta'\ne0$, then for large $L$ the maximum of $\ip x\theta$ is attained only in the plane $x_1=1$. So $\ip su\to1$ for $L\to\infty$, while $w_K(u)=1+\eps$.
+
+\subsection{The Steiner point and the circumcentre in the plane}\label{ss:so}
+\begin{proposition}\label{p:so}
+Let $d=2$. Then $|\ip{s-o}u|<\frac12w_K(u)$, $|s-o|\le\frac1\pi R$ and $|s-o|\le\frac1{2\pi}\diam K$. In each of the last two inequalities equality holds if and only if $K$ is a half-disc.
+\end{proposition}
+\begin{proof}
+Let $o=0$, $R=1$, $u=(0,1)$ and $h(\theta)=h_K((\cos\theta,\sin\theta))$. By \eqref{e:sx}
+\begin{equation}\label{e:so1}
+\pi\,\ip su=\int_0^\pi h(\theta)\sin\theta\dd\theta-\int_0^\pi h(-\theta)\sin\theta\dd\theta .
+\end{equation}
+
+\emph{The first integral.} Let $\hp=\sin\beta$, $0\le\beta\le\frac\pi2$. The support function of $B\cap\{y\le\sin\beta\}\supset K$ is $1$ for $\theta\in[0,\beta]$ and $\cos(\theta-\beta)$ for $\theta\in[\beta,\frac\pi2]$, and it is symmetric about $\frac\pi2$. So
+\begin{equation}\label{e:so2}
+\int_0^\pi h(\theta)\sin\theta\dd\theta\le2\Bigl(1-\cos\beta+\int_\beta^{\pi/2}\cos(\theta-\beta)\sin\theta\dd\theta\Bigr)=2-\cos\beta+\bigl(\tfrac\pi2-\beta\bigr)\sin\beta .
+\end{equation}
+The right side increases in $\beta$, because its derivative is $(\frac\pi2-\beta)\cos\beta$, and it is $2$ for $\beta=\frac\pi2$.
+
+\emph{The second integral.} There are contact points $P_1=(\cos\tau_1,-\sin\tau_1)$, $P_2=(-\cos\tau_2,-\sin\tau_2)$ with $|\tau_i|\le\frac\pi2$ and $\tau_1+\tau_2\ge0$. If $-u$ is not a contact point, this is shown in the proof of Lemma~\ref{l:plane}(a), which uses only this. If $-u$ is a contact point, let $\tau_1=\frac\pi2$; there is another contact point, and by a reflection we may assume that it is of the form $P_2$. Let $\tau=\frac12(\tau_1+\tau_2)\in[0,\frac\pi2]$ and $\delta=\frac12(\tau_1-\tau_2)$; so $|\delta|\le\frac\pi2-\tau$. As $P_1,P_2\in K$, $h(-\theta)\ge\max\{\cos(\theta-\tau_1),-\cos(\theta+\tau_2)\}$. We use the first term for $\theta\le\frac\pi2+\delta$ and the second one for $\theta\ge\frac\pi2+\delta$. Elementary integration gives
+\begin{equation}\label{e:so3}
+\begin{aligned}
+\int_0^\pi h(-\theta)\sin\theta\dd\theta&\ge\tfrac12\bigl[\cos\tau_1+\cos\tau_2+(\tfrac\pi2+\delta)\sin\tau_1+(\tfrac\pi2-\delta)\sin\tau_2\bigr]\\
+&=\cos\tau\,(\cos\delta+\delta\sin\delta)+\tfrac\pi2\sin\tau\cos\delta\ge\cos\tau+\tfrac\pi2\sin^2\tau\ge1 .
+\end{aligned}
+\end{equation}
+Here we used $\cos\delta+\delta\sin\delta\ge1$, $\cos\delta\ge\sin\tau$, and $\cos\tau+\frac\pi2\sin^2\tau-1=(1-\cos\tau)(\frac\pi2(1+\cos\tau)-1)\ge0$.
+
+\emph{Width.} If $\hp>0$, then $\pi\ip su\le1-\cos\beta+(\frac\pi2-\beta)\sin\beta=\frac\pi2\hp-(\beta\sin\beta+\cos\beta-1)<\frac\pi2\hp$. If $\hp=0$, then $\ip su<0$. In both cases $\ip su<\frac12w_K(u)$.
+
+\emph{Circumradius.} By \eqref{e:so1}--\eqref{e:so3} $\pi\ip su\le2-1=1$; take $u$ in the direction of $s$. In the case of equality $h=1$ on $[0,\pi]$, $\tau=\delta=0$, and $h(-\theta)=|\cos\theta|$ on $[0,\pi]$. So $K$ is the half-disc $\{|x|\le1,\ \ip xu\ge0\}$, and for this body all inequalities are equalities.
+
+\emph{Diameter.} Let $D=\diam K$. If $K$ contains two antipodal contact points, then $D=2$, and the claim is the previous one. Otherwise $0$ is in the interior of a triangle whose vertices are contact points. This triangle is acute; so its longest side, and hence $D$, is at least $\sqrt3$. Moreover $D\ge|P_1-P_2|=2\cos\tau$. By \eqref{e:so1}--\eqref{e:so3} $\pi\ip su\le G=2-c-\frac\pi2(1-c^2)$ with $c=\cos\tau$, and $c<1$ because $P_2\ne-P_1$. If $\tau\le\frac\pi6$, then $c-G=(1-c)(\frac\pi2(1+c)-2)>0$; so $G<\frac D2$. If $\tau\ge\frac\pi6$, then $G$ is a convex function of $c\in[0,\frac{\sqrt3}2]$, and its values at the end points are less than $\frac34$; so $G<\frac{\sqrt3}2\le\frac D2$. Hence $|s|<\frac D{2\pi}$.
+\end{proof}
+
+\subsection{The Steiner point and the boundary centroid}\label{ss:sb}
+\begin{proposition}\label{p:sb}
+For all $d\ge2$, $|\ip{s-b}u|<\frac{2d-3}{2d-2}\,w_K(u)$, and the constant is sharp.
+\end{proposition}
+Let $n=d-1$. By a similarity we may assume that $u=(1,0)$ in $\R\times\R^n$ and $\{\ip xu:x\in K\}=[0,1]$. We write points as $(t,x')$ and call $t$ the height. Let $K_t=\{x'\in\R^n:(t,x')\in K\}$, let $w_t(\omega)$ be the width of $K_t$ in the direction of the unit vector $\omega\in\R^n$, and let $D\subset\R^n$ be the projection of $K$ along $u$. For $x'\in D$ let $h_1(x')\le h_2(x')$ be the smallest and the largest height of a point of $K$ above $x'$, and
+\[
+M(K)=\frac1{2|D|}\int_D(h_1+h_2)\dd x' .
+\]
+
+\begin{lemma}\label{l:shear}
+For $v\in\R^n$ let $A_v(t,x')=(t,x'-tv)$. Then $\ip bu$ is a mean, with respect to a probability measure on $\R^n$, of the numbers $M(A_vK)$.
+\end{lemma}
+\begin{proof}
+Use \eqref{e:cauchy} for the functions $1$ and $\ip xu$, and divide. So $\ip bu$ is a mean of the numbers $M_\theta=\frac1{2|K|\theta^\perp|}\int_{K|\theta^\perp}(\ip{x_+}u+\ip{x_-}u)\dd z$. Let $\theta=(\theta_1,\theta')$ with $\theta_1\ne0$, and $v=\theta'/\theta_1$. The linear map $A_v$ does not change the heights, maps the chords of $K$ parallel to $\theta$ to the chords of $A_vK$ parallel to $u$, and induces a linear map $\theta^\perp\to\R^n$ with a constant Jacobian. Hence $M_\theta=M(A_vK)$.
+\end{proof}
+
+\begin{lemma}\label{l:onep}
+Let $\tau\in(0,1]$, and suppose that for some unit vector $\omega$ the function $t\mapsto w_t(\omega)$ is nondecreasing on $[0,\tau]$. Then $M(K)\ge\frac\tau{2n}$.
+\end{lemma}
+\begin{proof}
+For $t\in[0,1]$ let $D^t=\{h_2\ge t\}$; this is the projection of the convex set $\{x\in K:\ip xu\ge t\}$. Put $A(t)=|D^t|$ and $B(t)=|\{h_1>t\}|$. Both functions are nonincreasing, $B\le A\le A(0)=|D|$, $|K_t|=A(t)-B(t)$ and $\int_D(h_1+h_2)\dd x'=\int_0^1(A+B)\dd t$. We show that $\int_0^1(A+B)\dd t\ge\frac\tau n|D|$.
+
+The number $w_\tau(\omega)$ is positive. Let $J=[q,p]\subset K_\tau$ be a segment with $\ip{p-q}\omega=w_\tau(\omega)$ and $\iota$ its direction. For $0\le t\le\tau$ a chord of $K_t$ parallel to $\iota$ has at most the length $w_t(\omega)/\ip\iota\omega\le w_\tau(\omega)/\ip\iota\omega=|J|$. By Fubini's theorem and $K_t\subset D^t$
+\begin{equation}\label{e:sb1}
+A(t)-B(t)=|K_t|\le|J|\cdot\bigl|D^t|\iota^\perp\bigr| ,
+\end{equation}
+where $D^t|\iota^\perp$ is the projection of $D^t$ along $\iota$ (a point, with the measure $1$, if $n=1$). Let $0\le t<t'<\tau$ and $\lambda=\frac{t'-t}{\tau-t}\in(0,1)$. By convexity $D^{t'}\supset(1-\lambda)D^t+\lambda J$. Adding a segment $\lambda J$ to a convex set makes all chords parallel to $\iota$ longer by $\lambda|J|$. So by \eqref{e:sb1}
+\[
+A(t')\ge(1-\lambda)^nA(t)+\lambda(1-\lambda)^{n-1}|J|\,\bigl|D^t|\iota^\perp\bigr|\ge(1-\lambda)^{n-1}(A(t)-\lambda B(t)) .
+\]
+For $t\in[0,\tau)$ let $E(t)=\int_t^1(A+B)\dd s-\frac{\tau-t}nA(t)$. As $\tau-t'=(1-\lambda)(\tau-t)$ and $(1-\lambda)^n\ge1-n\lambda$,
+\[
+\frac{\tau-t'}nA(t')-\frac{\tau-t}nA(t)\ge\frac{\tau-t}n\bigl[(1-n\lambda)(A(t)-\lambda B(t))-A(t)\bigr]\ge-(t'-t)(A+B)(t).
+\]
+Together with $\int_t^{t'}(A+B)\dd s\ge(t'-t)(A+B)(t')$ this gives
+\[
+E(t)-E(t')\ge(t'-t)\bigl[(A+B)(t')-(A+B)(t)\bigr] .
+\]
+For $j=0,\dots,m$ let $t_j=\frac{j\tau}{m+1}$. The sum over $j$ telescopes, and $E(t_m)\ge-\frac{\tau-t_m}n|D|$. So $E(0)\ge E(t_m)-\frac{2\tau}{m+1}|D|\ge-\frac{3\tau}{m+1}|D|$ for all $m$, and $E(0)\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{p:sb}]
+For every $\omega$ the function $t\mapsto w_t(\omega)$ is concave and continuous on $[0,1]$. Let $T_\omega$ be its smallest maximum point and $T=\sup_\omega T_\omega$. All functions $w_t(\omega)$ are nonincreasing on $[T,1]$; so $\ip su\le\frac{1+T}2$ by Lemma~\ref{l:pair}, with strict inequality if $T>0$. On the other hand $w_t(\omega)$ is nondecreasing on $[0,T_\omega]$. The maps $A_v$ translate the sections $K_t$ and do not change their widths. So Lemma~\ref{l:onep} gives $M(A_vK)\ge\frac{T_\omega}{2(d-1)}$ for all $v$ if $T_\omega>0$, and by Lemma~\ref{l:shear} $\ip bu\ge\frac T{2(d-1)}$. Hence
+\[
+\ip{s-b}u\le\frac{1+T}2-\frac T{2(d-1)}=\frac12+\frac{(d-2)\,T}{2(d-1)}\le\frac{2d-3}{2d-2} .
+\]
+The first inequality is strict if $T>0$, and also if $T=0$, since then $\ip bu>0$.
+
+\emph{Sharpness.} For $d\ge3$ let $L\to\infty$ and
+\[
+K=\{(t,y,z)\in\R\times\R^{d-2}\times\R:0\le t\le1,\ |y|\le L(1-t),\ |z|\le L^3+L^2t\} .
+\]
+For $\theta=(\theta_1,\theta_2,\theta_3)$ the maximum of $\ip x\theta$ over the section at the height $t$ is $t\theta_1+L(1-t)|\theta_2|+(L^3+L^2t)|\theta_3|$. If $|\theta_3|>(L+1)/L^2$, this increases in $t$, and $x(\theta)$ has the height $1$; so $\ip su\to1$. Divide areas by the area of the base $\{t=0\}$. The lateral part $|y|=L(1-t)$ has the area $\sqrt{1+L^{-2}}\,(d-2)\int_0^1(1-t)^{d-3}(1+\frac tL)\dd t\to1$, and its mean height tends to $(d-2)\int_0^1t(1-t)^{d-3}\dd t=\frac1{d-1}$. The two facets $|z|=L^3+L^2t$ have the area $\sqrt{1+L^4}/((d-1)L^3)\to0$. So $\ip bu\to\frac12\cdot\frac1{d-1}$, and $\ip{s-b}u\to\frac{2d-3}{2d-2}$. If $d=2$, take $\{(t,z):0\le t\le1,\ |z|\le L^2+Lt\}$; then $\ip su\to1$ and $\ip bu\to\frac12$.
+\end{proof}
+
+\section{The centroid and the circumcentre: circumradius}\label{s:radius}
+
+In this section we prove Theorem~\ref{t:radius}. Let $d\ge3$, $o=0$, $R=1$, $n=d-1$ and $\gamma=c_d$. Let $v$ be a unit vector. For $x\in\R^d$ write $x_v=\ip xv$ and $x'=x-x_vv$. We show that
+\begin{equation}\label{e:J}
+J(K):=\int_K(x_v-\gamma)\dd x<0 .
+\end{equation}
+This means $\ip gv<\gamma$, and with $v$ in the direction of $g$ we get $|g|<c_d$.
+
+\subsection{The constant \texorpdfstring{$c_d$}{c(d)}}\label{ss:const}
+Let $d\ge2$. For $0\le\gamma\le\frac d{d+1}$ let $\eta=\frac{d+1}d\gamma$, and let $\Xi(\gamma)$ be the difference of the left side and the right side of \eqref{e:cd}. As $\eta-\gamma=\frac\gamma d$,
+\[
+\Xi'(\gamma)=-\frac{d+1}d\cdot\frac\gamma d\,\eta^{d-2}\sqrt{1-\eta^2}-\int_\eta^1t^{d-2}\sqrt{1-t^2}\dd t-\frac{\eta^{d-1}}{d(d-1)}<0 .
+\]
+Moreover $\Xi(0)>0>\Xi(\frac d{d+1})$. So \eqref{e:cd} has exactly one solution $c_d$, and $\gamma<c_d$ if and only if $\Xi(\gamma)>0$. By definition $c_d<\frac d{d+1}$. On the other hand let $0<\eps_0<1$, $\gamma=\frac{d-\eps_0}{d+1}$ and $\eta=1-\frac{\eps_0}d$. For $t\in[\eta,1]$ we have $t-\gamma\ge\frac\eta{d+1}$ and $\sqrt{1-t^2}\ge\sqrt{1-t}$. So the integral in \eqref{e:cd} is at least $\frac{\eta^{d-1}}{d+1}\cdot\frac23(\frac{\eps_0}d)^{3/2}$, and this is greater than the right side of \eqref{e:cd} if $d$ is large. Hence $c_d=1-\frac{1+o(1)}d$.
+
+From now on $\gamma=c_d$, $\eta=\frac{d+1}d\gamma$, and
+\begin{equation}\label{e:par}
+\eps=d(1-\eta),\qquad a_0=\arccos\eta,\qquad t_0=\tan a_0,\qquad1+\varrho=\frac1{1-\eta}\Bigl(\frac1n-\frac{\eta^n}d\bigl(1-\sqrt{1-\eta^2}\,\bigr)\Bigr).
+\end{equation}
+We need \eqref{e:cd} in the form
+\begin{equation}\label{e:cd2}
+nd\int_0^{a_0}\cos^{n-1}a\,(\cos a-\eta)\dd a=\eta^d .
+\end{equation}
+To see that both are equivalent consider in the half-plane $x\ge0$ the part $y\ge\eta$ of the unit disc and the triangle with the vertices $(0,0)$, $(0,\eta)$, $(\sin a_0,\eta)$. Together they form the sector $0\le a\le a_0$, where $a$ is the angle to the $y$-axis. The integral of $(y-\gamma)y^{n-1}$ over the triangle is $t_0\int_0^\eta(y-\gamma)y^n\dd y=0$, and over the sector it is $\frac1{d+1}\int_0^{a_0}\cos^{n-1}a\,(\cos a-\eta)\dd a$.
+
+We shall use three inequalities, which are verified in Section~\ref{ss:comp}:
+\begin{itemize}
+\item[(S1)] $t_0^2<\varrho$;
+\item[(S2)] $\eps<\eta$ and $(1+\varrho)\eps^2<1$;
+\item[(S3)] $s_+<\gamma$, where $s_+=t_0/\sqrt{t_0^2+\varrho^2}$.
+\end{itemize}
+
+\emph{Low points.} Suppose that $K$ contains a point $y$ with $y_v\le-\eps$. By Lemma~\ref{l:tool}(b)
+\[
+(d+1)\ip gv\le d\,h_K(v)+y_v\le d-\eps=d\eta=(d+1)\gamma .
+\]
+If $h_K(v)<1$, the second inequality is strict. If $h_K(v)=1$, then $v$ is the only point of $K$ with $x_v=1$, and the first inequality is strict. So $\ip gv<\gamma$. \emph{From now on let $y_v>-\eps$ for all $y\in K$.}
+
+\subsection{A decomposition of the body}
+Consider the bilinear form
+\[
+\cB(x,y)=\ip{x'}{y'}-\varrho\,x_vy_v=\ip xy-(1+\varrho)x_vy_v
+\]
+and the open convex cone $\cK=\{y:y_v<0,\ |y'|^2<\varrho\,y_v^2\}$. If $y\in\overline\cK\setminus\{0\}$ and $x\in-\cK$, then $\cB(y,x)>0$ by the Cauchy--Schwarz inequality. If $|x|=1$ and $x_v\ge\eta$, then $|x'|^2\le1-\eta^2=t_0^2\eta^2<\varrho x_v^2$ by (S1), so $x\in-\cK$. Let $P$ be a finite set of contact points with $0\in\conv P$.
+
+\begin{lemma}\label{l:cones}
+There are distinct points $p_1,\dots,p_m\in P$ and closed convex cones $\cC_1,\dots,\cC_m$ with apex $0$ and $\bigcup\cC_j=\R^d$ such that $\cC_i\cap\cC_j$ is a null set for $i\ne j$, and
+\begin{itemize}
+\item[(i)] $p_j\in\cC_j$;
+\item[(ii)] if $x\in\cC_j$, $|x|=1$ and $x_v\ge\eta$, then $\cB(p_j,x)\ge0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+If some $p\in P$ is in $\overline\cK$, take $m=1$, $p_1=p$, $\cC_1=\R^d$. So let $P\cap\overline\cK=\emptyset$.
+
+\emph{A construction.} Suppose that we have distinct $p_1,\dots,p_m\in P$, $m\ge2$, weights $\lambda_j>0$ with $\sum\lambda_j=1$, the point $z=\sum\lambda_jp_j\in\overline\cK$, and a linear subspace $L$ such that $\cB(z,\cdot)=0$ on $L$, $\cB(y,y)\ge0$ on $L$, $a_j:=p_j-z\in L$ and $\cB(a_j,a_j)>0$. Put $n_j=a_j/\cB(a_j,a_j)^{1/2}$ and
+\[
+\cC_j=\{x:\cB(n_j,x)\ge\cB(n_i,x)\text{ for all }i\}.
+\]
+These cones cover $\R^d$. The $n_j$ are distinct, because $|z|<1$, so that different points of the sphere are not on one ray from $z$. As $\cB$ is nondegenerate, $\cC_i\cap\cC_j$ lies in a hyperplane. (i) $\cB(n_i,p_j)=\cB(n_i,a_j)\le\cB(a_j,a_j)^{1/2}=\cB(n_j,p_j)$ by the Cauchy--Schwarz inequality for $\cB$ on $L$. (ii) As $\sum_i\lambda_i\cB(a_i,a_i)^{1/2}\cB(n_i,x)=\cB(\sum\lambda_ia_i,x)=0$, we have $\max_i\cB(n_i,x)\ge0$. For $x\in\cC_j$ this maximum is $\cB(n_j,x)$; so $\cB(a_j,x)\ge0$. Also $\cB(z,x)\ge0$, because $x\in-\cK$ and $z\in\overline\cK$. The sum is $\cB(p_j,x)\ge0$.
+
+\emph{Case A: $\conv P\cap\cK\ne\emptyset$.} Let $z$ be a point of the compact set $\conv P\cap\overline\cK$ at which $-\cB(z,z)$ is largest. Then $-\cB(z,z)>0$ and $z\in\cK$. For $y\in\conv P$ and small $t>0$ the point $z+t(y-z)$ is in $\conv P\cap\cK$; so $\cB(z,y-z)\ge0$. Write $z=\sum\lambda_jp_j$ with distinct $p_j\in P$, $\lambda_j>0$, $\sum\lambda_j=1$. Then $\sum\lambda_j\cB(z,p_j-z)=0$, and so $\cB(z,a_j)=0$ for all $j$. Since $z\notin P$, $m\ge2$ and $a_j\ne0$. Let $L=\{y:\cB(z,y)=0\}$. As $\cB$ has the signature $(d-1,1)$ and $\cB(z,z)<0$, $\cB$ is positive definite on $L$. So the construction applies.
+
+\emph{Case B: $\conv P\cap\cK=\emptyset$.} We separate $\conv P$ from $\cK$. Since $0$ belongs to $\conv P$ and to $\overline\cK$, there is $w\ne0$ with $\cB(w,\cdot)\le0$ on $\cK$ and $\cB(w,\cdot)\ge0$ on $\conv P$. The points $-v$ and $-v+te$ with $e\perp v$, $|e|=1$, $0<t<\sqrt\varrho$ are in $\cK$. This gives $w_v\le0$ and $|w'|\le\sqrt\varrho\,|w_v|$; so $w\in\overline\cK\setminus\{0\}$. Write $0=\sum\lambda_jp_j$ with distinct $p_j\in P$, $\lambda_j>0$, $\sum\lambda_j=1$. Then $\cB(w,p_j)=0$ for all $j$. Let $L=\{y:\cB(w,y)=0\}$. If $\cB(w,w)<0$, then $\cB$ is positive definite on $L$, and the construction applies with $z=0$. Let $\cB(w,w)=0$. For $y\in L$ we have $\varrho|w_v||y_v|=|\ip{w'}{y'}|\le\sqrt\varrho\,|w_v||y'|$. So $\cB(y,y)\ge0$, with equality only for $y\in\R w$. No $p_j$ is a positive multiple of $w$, because $P\cap\overline\cK=\emptyset$. If no $p_j$ is in $\R w$, take $z=0$. If, say, $p_1=-w/|w|$, omit $p_1$ and take the points $p_2,\dots,p_m$ with the weights $\lambda_j/(1-\lambda_1)$. Here $z=-\frac{\lambda_1}{1-\lambda_1}p_1$ is a positive multiple of $w$. So $z\in\overline\cK$, $\cB(z,\cdot)=0$ on $L$, $a_j\in L$ and $\cB(a_j,a_j)=\cB(p_j,p_j)>0$. At least two points remain, because $p_2\ne z$.
+\end{proof}
+
+The sets $K_j=K\cap\cC_j$ are convex and compact and contain $0$ and $p_j$, and $J(K)=\sum_jJ(K_j)$. So it is enough to show that $J(K_j)\le0$, with $J(K_j)<0$ if $K_j$ has interior points.
+
+\subsection{One piece}\label{ss:piece}
+We fix $j$ and write $p=p_j$ and $s=p_v$. Then $s>-\eps$. If $s\ge\eta$, then (i) and (ii) with $x=p$ give $\cB(p,p)\ge0$, but $p\in-\cK$ gives $\cB(p,p)<0$. So $-\eps<s<\eta$, and $|s|<\eta$ by (S2).
+
+Write $x=\xi p+y\theta$ with $y\ge0$, $\theta\perp p$, $|\theta|=1$, and let $\tau=\ip\theta v$. Then $\dd x=y^{n-1}\dd\xi\dd y\dd\theta$ and $|\tau|\le\tau_1:=\sqrt{1-s^2}$, and $x_v=\ell(\xi,y):=s\xi+\tau y$. For given $\theta$ let $M$ be the set of all $(\xi,y)$, $y\ge0$, with $\xi p+y\theta\in K_j$. It is a compact convex subset of $D_+=\{\xi^2+y^2\le1,\ y\ge0\}$ and contains $[0,1]\times\{0\}$. $J(K_j)$ is the integral over $\theta$ of
+\[
+J(M)=\int_M(\ell-\gamma)\,y^{n-1}\dd\xi\dd y .
+\]
+Since $\cB(p,x)=\xi-(1+\varrho)sx_v$, (ii) says that for $z=(\xi,y)\in M$
+\begin{equation}\label{e:ii}
+\ell(z)\ge\eta|z|>0\quad\Longrightarrow\quad\xi\ge(1+\varrho)\,s\,\ell(z).
+\end{equation}
+In polar coordinates $(\xi,y)=t(\cos\phi,\sin\phi)$ let $\ell(\phi)=s\cos\phi+\tau\sin\phi$, and let $t(\phi)\le1$ be the radial function of $M$. Since $\frac{d+1}d\gamma=\eta$,
+\begin{equation}\label{e:polar}
+(d+1)J(M)=\int_0^\pi\sin^{n-1}\phi\;t(\phi)^d\,(t(\phi)\ell(\phi)-\eta)\dd\phi .
+\end{equation}
+
+For $-\eps<s<s_+$ let $s=\cos\phi_0$, $\cos a_s=\eta-\frac sd$ with $a_s\in(0,\pi)$, $\tan\delta=\varrho s/\sqrt{1-s^2}$ with $|\delta|<\frac\pi2$, and
+\begin{equation}\label{e:E}
+\cE(s)=nd\int_{\max(\delta,-a_0)}^{a_s}\sin^{n-1}(\phi_0-\omega)\,(\cos\omega-\eta)\dd\omega-\sin^n(\phi_0-a_s)\cos a_s .
+\end{equation}
+
+\begin{proposition}\label{p:piece}
+Assume \textup{(S1)--(S3)}, and assume that $\cE(s)\le0$ for $-\eps<s<s_+$, with equality only for $s=0$. Then $J(M)\le0$. If $M$ has interior points and $\tau<\tau_1$, then $J(M)<0$.
+\end{proposition}
+For $d\ge3$ there is only one $\theta$ with $\tau=\tau_1$, a null set. So Proposition~\ref{p:piece} gives $J(K_j)\le0$, with $J(K_j)<0$ if $K_j$ has interior points, and \eqref{e:J} follows.
+\begin{proof}
+\emph{Step 1: a cut.} Let $\Phi$ be the set of the directions $\phi\in(0,\pi)$ of points of $M$. It is empty or an interval with the lower end $0$. If $\ell\le\eta$ on $\Phi$, then \eqref{e:polar} gives $J(M)\le0$, and $J(M)<0$ if $M$ has interior points. So let $\ell(\phi)>\eta$ for some $\phi\in\Phi$. As $|s|<\eta$, this implies $\tau>0$, and $\{\phi\in[0,\pi]:\ell\ge\eta\}$ is an interval $[\phi_-,\phi_+]\subset(0,\pi)$. Let $\beta_1=\min(\sup\Phi,\phi_+)$ and let $M_1$ be the set of the points of $M$ with a direction in $[0,\beta_1]$, together with $0$. It is convex, and $J(M)\le J(M_1)$, because only directions with $\ell<\eta$ were removed. By \eqref{e:ii} and continuity $\cos\phi\ge(1+\varrho)s\,\ell(\phi)$ for $\phi\in[\phi_-,\beta_1]$, that is,
+\[
+(1-(1+\varrho)s^2)\cos\phi\ge(1+\varrho)\,s\,\tau\sin\phi .
+\]
+We have $1-(1+\varrho)s^2>0$: for $s\le0$ this follows from (S2), and for $s>0$ from the last two inequalities. Let $k_s=(1+\varrho)s/(1-(1+\varrho)s^2)$. So the ray $\phi=\beta_1$ lies in the half-plane $\{\xi\ge k_s\tau y\}$, and the ray $\phi=0$ as well. Hence $M_1\subset\{\xi\ge k_s\tau y\}$.
+
+\emph{Step 2: it suffices to treat $\tau=\tau_1$.} Let $M_2$ be the image of $M_1$ under $(\xi,y)\mapsto(\xi,\frac\tau{\tau_1}y)$. It is a convex subset of $D_+$, contains $[0,1]\times\{0\}$, and lies in $\{\xi\ge k_s\tau_1y\}$. With $\ell_1(\xi,y)=s\xi+\tau_1y$ and $J_1(\cdot)=\int(\ell_1-\gamma)y^{n-1}\dd\xi\dd y$ we have $J_1(M_2)=(\tau/\tau_1)^nJ(M_1)$. So we have to show $J_1(M_2)\le0$. In polar coordinates $\ell_1(\phi)=\cos(\phi-\phi_0)$. Let $\beta_{\max}\in(0,\pi)$ be defined by $\cot\beta_{\max}=k_s\tau_1$. With $\kappa=s/\tau_1=\cot\phi_0$
+\[
+k_s\tau_1=\frac{(1+\varrho)\kappa}{1-\varrho\kappa^2}=\frac{\kappa+\tan\delta}{1-\kappa\tan\delta}=\cot(\phi_0-\delta),\qquad\text{so}\quad\beta_{\max}=\phi_0-\delta .
+\]
+\emph{We have $s<s_+$.} Take $\phi\in\Phi$ with $\ell(\phi)>\eta$ and $\phi\le\beta_1$. The point $(\cos\phi,\frac\tau{\tau_1}\sin\phi)$ has a modulus at most $1$ and lies in $\{\xi\ge k_s\tau_1y\}$, and $\ell_1=\ell(\phi)>\eta$ there. So its direction $\phi'$ satisfies $\phi'\le\beta_{\max}$ and $\cos(\phi'-\phi_0)>\eta$. Hence $\phi_0-a_0<\phi_0-\delta$, that is $\varrho\kappa=\tan\delta<t_0$, and $s<s_+$. By (S3), $s<\gamma$.
+
+\emph{Step 3: comparison.} Let $M_+=M_2\cap\{\ell_1\ge\gamma\}$. If $M_+$ has no interior points, then $J_1(M_2)\le0$, and $J_1(M_2)<0$ if $M_2$ has interior points. So let $M_+$ have interior points, and let $e=(1,0)$. As $\ell_1(0)=0<\gamma$ and $\ell_1(e)=s<\gamma$, $M_+$ does not meet $[0,1]\times\{0\}=M_2\cap\{y=0\}$. Let $\beta$ be the largest direction of a point of $M_+$, attained at $z_1\in M_+$, and let $\psi$ be the largest angle at $e$ between the vectors $-e$ and $z-e$, $z\in M_+$, attained at $z_2$. Then $\psi<\frac\pi2$ and $\beta\le\beta_{\max}$. Let $M_3$ be the set of all $z\in D_+$ whose direction is at most $\beta$ and whose angle at $e$ is at most $\psi$ (with $0$ and $e$ included). $M_3$ is convex, and $M_+\subset M_3$. On the ray from $0$ through $z_1$ the function $\ell_1$ increases from $0$ and reaches $\gamma$ at a point $z_1'\in[0,z_1]$. On the ray from $e$ through $z_2$ it increases from $s$ and reaches $\gamma$ at $z_2'\in[e,z_2]$. We claim that
+\[
+M_3\cap\{\ell_1\le\gamma\}\subset\conv\{0,e,z_2',z_1'\}\subset M_2 .
+\]
+The set of all $z$ with $y\ge0$, direction at most $\beta$, angle at $e$ at most $\psi$, and $\ell_1(z)\le\gamma$ is a convex polygon. It is bounded, because $\ell_1$ increases along both rays. The line $\ell_1=\gamma$ does not meet $[0,1]\times\{0\}$, and if the two rays meet in a point $A$, then $z_1\in[0,A]$ and so $\ell_1(A)\ge\gamma$. Hence its vertices are $0,e,z_2',z_1'$. This proves the claim. So $\ell_1>\gamma$ on $M_3\setminus M_2$ and $\ell_1<\gamma$ on $M_2\setminus M_3$, and
+\begin{equation}\label{e:M3}
+J_1(M_2)\le J_1(M_3).
+\end{equation}
+
+\emph{Step 4: the value of $M_3$.} For a triangle $\Delta$ with the vertices $0,e,A$, where $A$ has the height $A_y$,
+\begin{equation}\label{e:tri}
+nd(d+1)\,J_1(\Delta)=A_y^n\,[n\ell_1(A)+s-d\eta].
+\end{equation}
+Indeed, at the height $\lambda A_y$ the section of $\Delta$ has the length $1-\lambda$, and the mean of $\ell_1$ over it is $\lambda\ell_1(A)+\frac{1-\lambda}2s$; integrate over $\lambda\in[0,1]$ and use $(d+1)\gamma=d\eta$. The ray from $e$ that belongs to the angle $\psi$ meets the unit circle in the direction $\chi=\pi-2\psi>0$. If $\chi<\beta$, then $M_3$ is the union of the triangle with the vertices $0,e,(\cos\chi,\sin\chi)$ and of the sector $\chi\le\phi\le\beta$. So $nd(d+1)J_1(M_3)=W(\beta,\chi)$, where for $\chi\le\beta$
+\[
+W(\beta,\chi)=nd\int_\chi^\beta\sin^{n-1}\phi\,(\ell_1(\phi)-\eta)\dd\phi+\sin^n\chi\,[n\ell_1(\chi)+s-d\eta].
+\]
+If $\chi\ge\beta$, then $M_3$ is a triangle with the third vertex $A=t(\cos\beta,\sin\beta)$, $0<t\le1$. In this case $J_1(M_3)<0$ if $W(\beta,\beta)<0$: the bracket in \eqref{e:tri} is $nt\ell_1(\beta)+s-d\eta$. It is negative if $\ell_1(\beta)\le0$, because $s<\eta$, and for $\ell_1(\beta)>0$ it is largest for $t=1$.
+
+\emph{(1) $W(\overline\beta,\chi)\le0$ for $\overline\beta=\min(\beta_{\max},\phi_0+a_0)$ and $0<\chi\le\overline\beta$, with equality only if $s=0$ and $\chi=\frac\pi2-a_0$.} Let $G(\chi)=W(\overline\beta,\chi)$. Since $\sin\chi\,\ell_1'(\chi)=\cos\chi\,\ell_1(\chi)-s$, one computes
+\[
+G'(\chi)=nd\sin^{n-1}\chi\,(1-\cos\chi)\bigl[\eta-\tfrac sd-\ell_1(\chi)\bigr].
+\]
+Here $0<\eta-\frac sd=\cos a_s<1$, because $s<\eta$ and $-s<\eps=d(1-\eta)$. Let $\chi_*=\phi_0-a_s$. As $s<\gamma$, we have $s<\eta-\frac sd$ and $\chi_*>0$. So $G$ increases on $(0,\chi_*]$, decreases on $[\chi_*,\phi_0+a_s]$ and increases afterwards. If $\overline\beta\le\chi_*$, then $\ell_1(\overline\beta)\le\eta-\frac sd$ and the bracket in $W(\overline\beta,\overline\beta)$ is at most $\frac sd-\eta<0$; so $G<0$ on $(0,\overline\beta]$. If $\overline\beta>\phi_0+a_s$, then $a_s<a_0$, so $s<0$, and the bracket in $W(\overline\beta,\overline\beta)$ is at most $n+s-d\eta=s-1+\eps<0$ by (S2); so $G(\overline\beta)<0$. Therefore, if $\chi_*<\overline\beta$, the maximum of $G$ is $G(\chi_*)$ or negative. Finally $n\ell_1(\chi_*)+s-d\eta=\frac sd-\eta=-\cos a_s$, and with $\phi=\phi_0-\omega$ we see that $G(\chi_*)=\cE(s)$. This proves (1); for $s=0$ we have $\chi_*=\frac\pi2-a_0$.
+
+\emph{(2) $W(\beta,\beta)<0$ for $\beta\le\beta_{\max}$.} If $\ell_1(\beta)\le\eta$, the bracket is at most $s-\eta<0$. If $\ell_1(\beta)>\eta$, then $\phi_0-a_0<\beta<\phi_0+a_0$, so $\beta\le\overline\beta$, and $\ell_1\ge\eta$ between $\beta$ and $\overline\beta$. Hence $W(\beta,\beta)\le W(\overline\beta,\beta)\le0$. Equality would imply $s=0$ and $\beta=\frac\pi2-a_0$, where $\ell_1(\beta)=\eta$, a contradiction.
+
+\emph{(3) $W(\beta,\chi)\le0$ for $\chi\le\beta\le\beta_{\max}$.} As a function of $\beta$, $W$ increases for $|\beta-\phi_0|<a_0$ and decreases for all other $\beta$. So $W(\beta,\chi)\le\max(W(\chi,\chi),W(\overline\beta,\chi))$ if $\chi\le\overline\beta$, and $W(\beta,\chi)\le W(\chi,\chi)$ if $\chi>\overline\beta$. Use (1) and (2).
+
+By (2) and (3), $J_1(M_3)\le0$, and $J_1(M_3)<0$ if $M_3$ is a triangle. With \eqref{e:M3} this gives $J(M)\le0$.
+
+\emph{Strict inequality.} Let $M$ have interior points and let $\tau<\tau_1$. We may assume that we have reached Step~3 and that $M_+$ has interior points. If $M_3$ is a triangle, then $J_1(M_2)\le J_1(M_3)<0$. Otherwise the boundary of $M_3$ contains the arc of the unit circle between the directions $\chi$ and $\beta$. But $M_2$ lies in the ellipse $\xi^2+(\tau_1/\tau)^2y^2\le1$ and does not reach this arc. So $M_3\setminus M_2$ has a positive measure, and \eqref{e:M3} is strict.
+\end{proof}
+
+\subsection{The function \texorpdfstring{$\cE$}{E}}
+\begin{lemma}\label{l:E0}
+$\cE(0)=0$ and $\cE'(0)=0$.
+\end{lemma}
+\begin{proof}
+For $s=0$ we have $\phi_0=\frac\pi2$, $\delta=0$ and $a_s=a_0$, and $\cE(0)=0$ is \eqref{e:cd2}. For the derivative note that $\sin(\phi_0-\omega)=\sqrt{1-s^2}\cos\omega-s\sin\omega$ has at $s=0$ the $s$-derivative $-\sin\omega$, that $\delta'(0)=\varrho$, and that the integrand in \eqref{e:E} vanishes for $s=0$ at the upper limit. So the derivative of the first term is
+\[
+nd\Bigl[-\varrho(1-\eta)-(n-1)\int_\eta^1t^{n-2}(t-\eta)\dd t\Bigr]=-nd\varrho(1-\eta)-d\,(n-1-n\eta+\eta^n).
+\]
+From $a_s'(0)=1/(d\sqrt{1-\eta^2})$ one finds that the derivative of $-\sin^n(\phi_0-a_s)\cos a_s$ is $\eta^n(1+n\sqrt{1-\eta^2})$. The sum is $d-nd(1+\varrho)(1-\eta)-n\eta^n(1-\sqrt{1-\eta^2})$, which is $0$ by \eqref{e:par}.
+\end{proof}
+
+\emph{Scaling.} Let $\kappa=s/\sqrt{1-s^2}$ and
+\[
+E=\tfrac12d\,t_0^2,\qquad A=nd\,t_0^3,\qquad\hat\varrho=\varrho E/t_0,\qquad q=\kappa/E,\qquad\tan\omega=t_0x .
+\]
+As $\sin(\phi_0-\omega)=\sqrt{1-s^2}\cos\omega\,(1-\kappa\tan\omega)$, we get $\cE(s)=(1-s^2)^{(n-1)/2}F(q)$ with
+\begin{equation}\label{e:F}
+F(q)=A\int_{\max(\hat\varrho q,-1)}^{x_1}(1-\kappa t_0x)^{n-1}(1+t_0^2x^2)^{-\frac{n+1}2}\,\mathcal D(x)\dd x-\frac{(\eta-\frac sd)^d(1-\kappa t_0x_1)^n}{\sqrt{1+\kappa^2}} ,
+\end{equation}
+where $\mathcal D(x)=t_0^{-2}\bigl((1+t_0^2x^2)^{-1/2}-\eta\bigr)$ and $x_1=t_0^{-1}\bigl((\eta-\frac sd)^{-2}-1\bigr)^{1/2}$. The interval $(-\eps,s_+)$ corresponds to $q_-<q<q_+$, where $q_-=-\eps/(E\sqrt{1-\eps^2})$ and $q_+=1/\hat\varrho$. By Lemma~\ref{l:E0} $F(0)=F'(0)=0$. So the hypothesis of Proposition~\ref{p:piece} follows from
+\begin{itemize}
+\item[(F)] $F''<0$ on $[-0.16,0.16]$, and $F<0$ on $[q_-,-0.16]\cup[0.16,q_+]$.
+\end{itemize}
+The inequality $\hat\varrho|q_-|<1$ holds for all $d\ge4$ (this is checked together with (S1)--(S3)). So the lower limit in \eqref{e:F} is $\hat\varrho q$, except for $d=3$ and $q<-1/\hat\varrho$, where it is $-1$.
+
+\emph{A form that is uniform in $d$.} Let $\mu=d^{-1/3}$, $E=\mathsf e\,\mu$, $H=1/\eta=\sqrt{1+t_0^2}$, $\zeta=\frac12H(H+1)$, and
+\[
+L_1(y)=-\frac{\log(1-y)}y,\quad L_2(y)=\frac{\log(1+y)}y,\quad\phi_2(y)=\frac{e^{-y}-1+y}{y^2},\quad g_3=\frac{\zeta L_2(t_0^2)-1}{t_0^2},\quad Y=(1-\mu^3)E\,L_2(t_0^2).
+\]
+Then $t_0=\sqrt{2\mathsf e}\,\mu^2$, $A=(1-\mu^3)(2\mathsf e)^{3/2}$, $\eps=E/\zeta$, and with $V=1+t_0^2x^2$ and $y=sH\mu^3$
+\begin{align*}
+&(1+t_0^2x^2)^{-\frac{n+1}2}=e^{-Ex^2L_2(t_0^2x^2)},\qquad\mathcal D(x)=\frac{1-x^2}{\sqrt V\,H(\sqrt V+H)},\qquad(\eta-\tfrac sd)^d=e^{-E\,L_2(t_0^2)-sHL_1(y)},\\
+&(1-\kappa t_0x)^{n-1}=\exp\Bigl(-\frac{1-2\mu^3}{1-\mu^3}\cdot\frac A2\,qx\,L_1(\kappa t_0x)\Bigr),\qquad(1-\kappa t_0x_1)^n=\exp\Bigl(-\frac A2\,qx_1L_1(\kappa t_0x_1)\Bigr),\\
+&x_1^2=1+H^3\,\frac sE\cdot\frac{1-\frac y2}{(1-y)^2},\qquad\frac sE=\frac q{\sqrt{1+\kappa^2}},\qquad q_-=-\frac1{\zeta\sqrt{1-\eps^2}},\\
+&\hat\varrho=\zeta\eta^d+Et_0g_3-\tfrac12t_0\zeta L_2(t_0^2)-\tfrac14(1-\mu^3)A\,\zeta L_2(t_0^2)^2\phi_2(Y)+\frac{2\zeta E}A .
+\end{align*}
+The formula for $\hat\varrho$ follows from \eqref{e:par}: $E/(1-\eta)=d\zeta$ and $\sqrt{1-\eta^2}=t_0\eta$, so $\varrho E=\zeta(1+\frac1n-\eta^n+t_0\eta^d)-E$; insert $\eta^n=e^{-Y}=1-Y+Y^2\phi_2(Y)$. Moreover
+\begin{equation}\label{e:g3}
+\frac{\frac12-\frac16(H-1)}{H+1}\le g_3=\frac{H\log H-H+1}{(H-1)^2(H+1)}\le\frac{\frac12}{H+1} ,
+\end{equation}
+because $H\log H-H+1=\int_1^H\log t\dd t$ and $(t-1)-\frac12(t-1)^2\le\log t\le t-1$. In this form all quantities are analytic at $\mu=0$. In the limit $\mathsf e=\frac12\,3^{2/3}$, $A=3$, $\hat\varrho=\frac58$, $q_-=-1$, $q_+=\frac85$ and
+\[
+F(q)=\frac32\int_{5q/8}^{\sqrt{1+q}}e^{-3qx/2}(1-x^2)\dd x-e^{-\frac32q\sqrt{1+q}} .
+\]
+For given $\mu$ the number $\mathsf e$ is determined by $F(0)=0$, since \eqref{e:cd} has only one solution.
+
+\subsection{The computation}\label{ss:comp}
+The conditions (S1), (S2), (S3), $\hat\varrho|q_-|<1$ for $d\ge4$, and (F) were verified in ball arithmetic: every number is represented by an interval that contains the exact value \cite{Joh}, and integrals of analytic functions are enclosed with rigorous error bounds \cite{Joh2}. The program is \texttt{circumradius\_verify.py}; it uses \texttt{circumradius\_functions.py}. $F$, $F'$ and $\frac12F''$ are computed together from truncated power series in the increment of $q$ with interval coefficients; so the enclosures are valid for all $q$ in a given interval.
+\begin{itemize}
+\item[(a)] \emph{Every integer $3\le d\le1000$.} The root $\eta$ of \eqref{e:cd2} is enclosed by a sign change in an interval of length about $10^{-12}$. Then the conditions are checked. $F''<0$ is checked on a cover of $[-0.16,0.16]$ by small intervals. On the intervals of a cover of the rest of $[q_-,q_+]$, $F<0$ is checked with Taylor's formula of order $2$ about the midpoint, or directly if $x_1$ is close to $0$. An interval on which the sign is not decided is bisected. The output is \texttt{circumradius\_3\_1000.txt}.
+\item[(b)] \emph{All real $d\ge125$.} The interval $0\le\mu\le\frac15$ is divided into $101$ intervals. On each of them $\mathsf e(\mu)$ is enclosed, for all $\mu$ at once, by a sign change of $F(0)$ as a function of $\mathsf e$, and the same conditions are checked with the uniform formulas. Here (S1) is checked in the form $\varrho/\mu>2\mathsf e\mu^3$, and (S3) in the stronger form $(\mathsf e\mu/\hat\varrho)^2<\gamma^2$; note that $s_+<t_0/\varrho=\mathsf e\mu/\hat\varrho$ and $\gamma=\eta/(1+\mu^3)$. $L_1$ and $L_2$ are replaced by Taylor polynomials with bounds for the remainder and its first two derivatives. The output is \texttt{circumradius\_125.txt}.
+\end{itemize}
+The conditions hold with room: $F''(0)$ is close to $-1$ for all $d$. The smallest margin in (S3) occurs for $d=3$, where $s_+=0.5889\ldots$ and $\gamma=0.5970\ldots$. This completes the proof of the inequality in Theorem~\ref{t:radius}.
+
+\subsection{Sharpness}\label{ss:rsharp}
+Let $p\perp v$ be unit vectors, and let $M^*$ be the convex hull of $[-1,1]\times\{0\}$ and $\{\xi^2+y^2\le1,\ y\ge\eta\}$. For small $\vartheta>0$ let
+\begin{equation}\label{e:Kth}
+K_\vartheta=\{\xi p+z:z\perp p,\ \ip zv\ge|z|\cos\vartheta,\ (\xi,|z|)\in M^*\}.
+\end{equation}
+This set is convex, because $z\mapsto|z|$ is convex and $(\xi,y)\in M^*$, $0\le y'\le y$ imply $(\xi,y')\in M^*$. It lies in $B$ and contains $\pm p$; so $o=0$, $R=1$ and $\diam K_\vartheta=2R$. The set $M^*$ is symmetric about $\xi=0$, and its part $\xi\ge0$ is the set $M_3$ of Step~4 for $s=0$, $\chi=\frac\pi2-a_0$, $\beta=\frac\pi2$. So $\int_{M^*}(y-\gamma)y^{n-1}\dd\xi\dd y=\frac{2\,\cE(0)}{nd(d+1)}=0$. Hence $\ip gv$ is $\gamma$ times the mean of $\ip\theta v$ over the spherical cap $\{\theta\perp p,\ |\theta|=1,\ \ip\theta v\ge\cos\vartheta\}$, which tends to $\gamma=c_d$ for $\vartheta\to0$.\qed
+
+\section{The centroid and the circumcentre: mean width}\label{s:mw}
+
+In this section we prove Theorem~\ref{t:mw}. Let $d\ge4$, $o=0$, $R=1$ and $G=|g|>0$, $v=g/G$. Let $p_j$, $\lambda_j$ be as in Section~\ref{ss:contact}, $\tau_j=\ip{p_j}v$ and $t=-\min_j\tau_j$. By \eqref{e:lam} $\sum_j\lambda_j\tau_j=0$, so $0\le t\le1$. Put
+\[
+M(K)=\frac{\wb(K)}{2\gamma_d},\qquad\rho=\frac{d+1}{d-1}\,G,\qquad c=\frac{d+1}d\,G=\frac{d-1}d\,\rho .
+\]
+We have to show $M(K)>\rho$. We know that $M(K)>1$: By Lemma~\ref{l:N} $M(K)\ge1$. If $M(K)=1$, then there is equality in \eqref{e:lin} for almost all $\theta$, and the proof of \eqref{e:lin} shows that $\ip{p_j}\theta=h_K(\theta)$ for all $p_j$ with $\ip{p_j}\theta>0$. As this holds for almost all $\theta$, there are only two different points $p_j$, namely $\pm e$. So $K$ contains the segment $[-e,e]$, whose mean width is $2\gamma_d$, and has interior points. Hence $M(K)>1$, a contradiction. \emph{From now on let $\rho\ge1$.} By Lemma~\ref{l:tool}(b), applied to $v$ and to a point $p_j$ with $\tau_j=-t$, we have $(d+1)G\le d-t$, that is
+\begin{equation}\label{e:rho1}
+\rho-1\le\frac{1-t}{d-1}\le\frac{1+\tau_j}{d-1}\qquad\text{for all }j .
+\end{equation}
+
+\subsection{A lower bound for the mean width}
+For $\alpha,\beta\ge0$ let $W(\alpha,\beta)=\max(\alpha,c+\frac\beta d)+\beta$.
+\begin{lemma}\label{l:J}
+Let $\varphi:\R\to\R$ be a continuous function with $\varphi(0)\le c$ and
+\begin{equation}\label{e:phi}
+\beta\varphi(\alpha)+\alpha\varphi(-\beta)\le(\alpha+\beta)\,W(\alpha,\beta)\qquad\text{for all }\alpha,\beta>0 .
+\end{equation}
+Then $M(K)\ge\sum_j\lambda_jJ_\varphi(\tau_j)$, where
+\[
+J_\varphi(\tau)=\frac14\int_{-\pi/2}^{\pi/2}\varphi\bigl(\tau+\sqrt{1-\tau^2}\tan\theta\bigr)\cos\theta\dd\theta .
+\]
+For $|\tau|<1$ we have $\displaystyle J_\varphi(\tau)=1+\frac{1-\tau^2}4\int_{\R}\frac{\varphi(m)-2|m|}{(1-2m\tau+m^2)^{3/2}}\dd m$.
+\end{lemma}
+\begin{proof}
+The points $q_j=\frac1d((d+1)g-p_j)=cv-\frac1dp_j$ belong to $K$, because $\ip{q_j}u\le h_K(u)$ for all $u$ by Lemma~\ref{l:tool}(b). Let $u$ be a unit vector with $\ip uv>0$, let $m_j=\ip{p_j}u/\ip vu$, $\alpha=\max_jm_j$ and $\beta=-\min_jm_j$. Since $\sum_j\lambda_jm_j=0$, $\alpha,\beta\ge0$. The points $p_j,q_j\in K$ show that $w_K(u)\ge\ip vu\,W(\alpha,\beta)$. We claim that $W(\alpha,\beta)\ge\sum_j\lambda_j\varphi(m_j)$. Let $\Lambda=\sum_{m_j>0}\lambda_jm_j=\sum_{m_j<0}\lambda_j|m_j|$. If $\Lambda=0$, then all $m_j=0$, and the claim is $c\ge\varphi(0)$. If $\Lambda>0$, then
+\[
+\sum_j\lambda_j\varphi(m_j)=\sum_{m_i>0>m_j}\frac{\lambda_i\lambda_j}\Lambda\bigl(|m_j|\varphi(m_i)+m_i\varphi(m_j)\bigr)+\sum_{m_k=0}\lambda_k\varphi(0) .
+\]
+By \eqref{e:phi} and since $W$ is nondecreasing in $\alpha$ and $\beta$ and $W\ge c$, the right side is at most $W(\alpha,\beta)$ times $\sum_{m_i>0>m_j}\frac{\lambda_i\lambda_j}\Lambda(|m_j|+m_i)+\sum_{m_k=0}\lambda_k=\sum_j\lambda_j=1$.
+
+So $w_K(u)\ge\sum_j\lambda_j\ip vu\,\varphi(\ip{p_j}u/\ip vu)$ if $\ip vu>0$. We integrate over these $u$. The projection of a uniformly distributed $u$ to a plane is rotation invariant. Hence there is a constant $C_d$ with $\int F(u)\dd\sigma(u)=\frac{C_d}{2\pi}\int_0^{2\pi}F(\cos\theta,\sin\theta)\dd\theta$ for every function $F$ on this plane that is homogeneous of degree $1$, and $F=|\ip vu|$ gives $C_d=\frac\pi2\gamma_d$. In the plane of $v$ and $p_j$ this gives
+\[
+\wb(K)=2\int_{\ip vu>0}w_K\dd\sigma\ge\sum_j\lambda_j\,\frac{\gamma_d}2\int_{-\pi/2}^{\pi/2}\cos\theta\,\varphi\bigl(\tau_j+\sqrt{1-\tau_j^2}\tan\theta\bigr)\dd\theta=2\gamma_d\sum_j\lambda_jJ_\varphi(\tau_j).
+\]
+For the last formula substitute $m=\tau+\sqrt{1-\tau^2}\tan\theta$; then $\cos\theta\dd\theta=(1-\tau^2)(1-2m\tau+m^2)^{-3/2}\dd m$. For $\varphi(m)=2|m|$ the first formula gives $J_\varphi=1$.
+\end{proof}
+
+Since $\sum_j\lambda_j\tau_j=0$, we have $M(K)>\rho$ if there are $\varphi$ and a number $C$ with $J_\varphi(\tau_j)\ge\rho+C\tau_j$ for all $j$, and with strict inequality for one $j$. The first function that we use is
+\[
+\varphi_1(\alpha)=2\alpha+(c-\alpha)_+,\qquad\varphi_1(-\beta)=\begin{cases}2\beta+(\kappa-\beta)^2/\kappa,\ \ \kappa=c+\frac\beta d,&0\le\beta\le\rho,\\2\beta,&\beta\ge\rho,\end{cases}\qquad(\alpha,\beta\ge0).
+\]
+Note that $\kappa\ge\beta$ is equivalent to $\beta\le\rho$, and that $\varphi_1(0)=c$.
+
+\emph{$\varphi_1$ satisfies \eqref{e:phi}.} With $\psi=\varphi_1-2|\cdot|$ the inequality \eqref{e:phi} is $\beta\psi(\alpha)+\alpha\psi(-\beta)\le(\alpha-\beta)^2+(\alpha+\beta)(\kappa-\alpha)_+$. Let $\beta\le\rho$. If $\alpha\ge\kappa$, then $\psi(\alpha)=0$, and $(\kappa-\beta)^2/\kappa\le(\alpha-\beta)^2/\alpha$, because the right side increases for $\alpha\ge\beta$. If $\alpha<\kappa$, then
+\[
+(\alpha-\beta)^2+(\alpha+\beta)(\kappa-\alpha)-\alpha\frac{(\kappa-\beta)^2}\kappa=\beta(\kappa-\alpha)\Bigl(1+\frac\beta\kappa\Bigr)\ge\beta\psi(\alpha),
+\]
+as $\kappa\ge c$. If $\beta>\rho$, then $\psi(-\beta)=0$ and $(\alpha+\beta)(\kappa-\alpha)_+\ge\beta(c-\alpha)_+$.
+
+So by Lemma~\ref{l:J} $J_{\varphi_1}(\tau)=1+(1-\tau^2)A(\tau;\rho)$ for $|\tau|<1$ with
+\[
+A(\tau;\rho)=\frac14\int_0^c\frac{c-m}{(1-2m\tau+m^2)^{3/2}}\dd m+\frac14\int_0^\rho\frac{(d-1)^2(\rho-\beta)^2}{d\,((d-1)\rho+\beta)}\cdot\frac{\dd\beta}{(1+2\beta\tau+\beta^2)^{3/2}} .
+\]
+$A$ increases with $\rho$, and it is a convex function of $\tau$, because $(1-2m\tau+m^2)^{-3/2}$ is convex in $\tau$. Let $A_1(\tau)=A(\tau;1)$; so $A\ge A_1$. Also $J_{\varphi_1}(1)=\frac12\varphi_1(1)\ge1$. With $C=1-\rho$ we obtain the following criterion:
+\begin{equation}\label{e:crit}
+\text{if }\ (1+\tau_j)\,A_1(\tau_j)>\rho-1\ \text{ for all $j$ with }\tau_j<1,\ \text{ then }M(K)>\rho .
+\end{equation}
+Indeed, then $J_{\varphi_1}(\tau_j)>1+(1-\tau_j)(\rho-1)$ for all $\tau_j<1$, and at least one $\tau_j$ is smaller than $1$. (If $\tau_j=-1$ for some $j$, then $\rho=1$ by \eqref{e:rho1}, and $M(K)>\rho$ is known.)
+
+\subsection{Dimension \texorpdfstring{$d\ge10$}{d at least 10}}
+Let $a=\frac{d-1}d\ge\frac9{10}$. For $\rho=1$ the weight in the second integral is between $a^2(1-\beta)^2$ and $a(1-\beta)^2$. Elementary integration gives
+\begin{align*}
+A_1(0)&\ge\tfrac14\bigl[\sqrt{1+a^2}-1+a^2\bigl(\log(1+\sqrt2)-2+\sqrt2\bigr)\bigr]>0.146,\\
+A_1'(0)&\le\tfrac14\bigl[a-\tfrac a{\sqrt{1+a^2}}-a^2(3-2\sqrt2)\bigr]\le\tfrac14\bigl(\tfrac3{\sqrt2}-2\bigr)<0.031 ,\\
+A_1'(0)&\ge\tfrac14\,a\,\bigl[2\sqrt2-2-\tfrac1{\sqrt{1+a^2}}\bigr]>0 ,
+\end{align*}
+since the first two brackets increase in $a\in[0.9,1]$. By convexity $A_1(\tau)\ge A_1(0)+\tau A_1'(0)>0.115>\frac19\ge\frac1{d-1}$ for $|\tau|\le1$. With \eqref{e:rho1} we get $(1+\tau_j)A_1(\tau_j)>\rho-1$ if $\tau_j>-1$, and \eqref{e:crit} gives $M(K)>\rho$. So Theorem~\ref{t:mw} is proved for $d\ge10$.
+
+\subsection{An inequality for the centroid}
+For $d\le9$ we need a better bound than \eqref{e:rho1}.
+\begin{lemma}\label{l:Gt}
+$(d+1)^2G^2+2(1+dt)\,G\le d^2-1$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a random point, uniformly distributed in $K$, and $p\in K$. In polar coordinates about $p$ we have $x-p=s(y-p)$, where $y\in\partial K$ and $s\in[0,1]$ are independent and $s$ has the density $ds^{d-1}$. So $\E(y-p)=\frac{d+1}d(g-p)$, and for every vector $w$
+\[
+\E\ip{x-p}w^2=\frac d{d+2}\,\E\ip{y-p}w^2\ge\frac d{d+2}\ip{\E(y-p)}w^2=\frac{(d+1)^2}{d(d+2)}\ip{g-p}w^2 .
+\]
+Subtract $\ip{g-p}w^2$:
+\begin{equation}\label{e:var}
+d(d+2)\,\E\ip{x-g}w^2\ge\ip{g-p}w^2\qquad(p\in K).
+\end{equation}
+Now let $p=p_j$ with $\tau_j=-t$. As $|y|\le1$, $\E|y-p|^2\le2-2\ip{\E y}p=\frac{2(d+1)}d(1-\ip gp)=\frac{2(d+1)}d(1+Gt)$. From $\E|x-g|^2=\frac d{d+2}\E|y-p|^2-|g-p|^2$ and $|g-p|^2=1+G^2+2Gt$ we get
+\begin{equation}\label{e:trA}
+d(d+2)\,\E|x-g|^2\le d^2-d(d+2)G^2-2dGt .
+\end{equation}
+For $p_j\ne v$ let $w_j=(p_j-v)/\sqrt{1-\tau_j}$, and $w_j=0$ if $p_j=v$. Write $p_j=\tau_jv+r_j$ with $r_j\perp v$. As $\sum\lambda_j\tau_j=0$ and $\sum\lambda_jr_j=0$,
+\[
+\sum_j\lambda_j\,w_j\otimes w_j=v\otimes v+\sum_{p_j\ne v}\frac{\lambda_j}{1-\tau_j}\,r_j\otimes r_j\le I ,
+\]
+because the last sum has the trace $\sum_{p_j\ne v}\lambda_j(1+\tau_j)\le1$ and acts on $v^\perp$. Moreover $\ip{p_j-g}{p_j-v}=(1+G)(1-\tau_j)$. So by \eqref{e:var}
+\[
+d(d+2)\,\E|x-g|^2\ge\sum_j\lambda_j\,d(d+2)\,\E\ip{x-g}{w_j}^2\ge\sum_j\lambda_j\ip{p_j-g}{w_j}^2=(1+G)^2\sum_j\lambda_j(1-\tau_j)=(1+G)^2 .
+\]
+Together with \eqref{e:trA} this is the lemma.
+\end{proof}
+
+In terms of $\rho$ the lemma says $\rho\le f_d(1-t)$, where
+\[
+f_d(\eps)=\frac{\sqrt{d^2-1+y^2}-y}{d-1},\qquad y=1-\frac{d\,\eps}{d+1} .
+\]
+On $[0,1]$ the function $f_d$ is increasing and convex, and $f_d(0)=1$. Let $\eps_d$ be the inverse function. Then
+\begin{equation}\label{e:range}
+\tau_j\ge-t\ge-1+\eps_d(\rho)\quad\text{for all }j,\qquad\text{and}\qquad\rho<\frac{d+1}{d-1}\,c_d
+\end{equation}
+by Theorem~\ref{t:radius}.
+
+\subsection{Dimensions \texorpdfstring{$4\le d\le9$}{4 to 9}}\label{ss:mwcomp}
+\emph{Case 1: $\rho\le f_d(\frac1{20})$.} By \eqref{e:range} $\rho\le f_d(\min(1+\tau_j,\frac1{20}))$. So by \eqref{e:crit} it is enough to show that
+\begin{equation}\label{e:case1}
+(1+\tau)A_1(\tau)>f_d\bigl(\min(1+\tau,\tfrac1{20})\bigr)-1\qquad\text{for }-1<\tau\le1 .
+\end{equation}
+If $\tau\le-0.95$ and $A_1'(-0.95)<0$, then $A_1(\tau)\ge A_1(-0.95)$, and $f_d(1+\tau)-1\le20\,(1+\tau)(f_d(\frac1{20})-1)$ by convexity. So here \eqref{e:case1} follows from $A_1(-0.95)>20(f_d(\frac1{20})-1)$. For $\tau\ge-0.95$ we replace $A_1$ by its tangent at $-0.95$ (if $\tau\le-0.9$) or at $-0.1$ (if $\tau\ge-0.9$). By convexity these are lower bounds, and it remains to compare a few numbers. The program \texttt{mean\_width\_verify.py} does this in ball arithmetic, with enclosures of $A_1$ and $A_1'$ at $-0.95$ and $-0.1$ by interval Riemann sums. The closest case is $d=4$, where $A_1(-0.95)>0.225$ and $20(f_4(\frac1{20})-1)<0.2013$.
+
+\emph{Case 2: $f_d(\frac1{20})\le\rho<\frac{d+1}{d-1}c_d$.} Let
+\[
+\sigma_-=\tfrac9{10},\quad\sigma_+=\tfrac54,\quad s=\tfrac{19}{20},\quad k=1+\tfrac1d,\quad\alpha_2=\frac c{1-\sigma_+/d},\quad w_1(\alpha,\beta)=\Bigl(\frac1\alpha+\frac1\beta\Bigr)(c+k\beta),\quad w_2(\alpha,\beta)=2+\frac\alpha\beta+\frac\beta\alpha .
+\]
+Since $c\ge\frac{d-1}d$ and $d\ge4$, we have $s<c/(1-\sigma_-/d)$ and $s<\alpha_2$. We define $\varphi_2(\alpha)=\alpha\,g_+(\alpha)$ and $\varphi_2(-\beta)=\beta\,g_-(\beta)$ for $\alpha,\beta>0$, and $\varphi_2(0)=c$, where $g_+$ and $g_-$ are the continuous functions with $g_+(s)=2$ and
+\[
+g_+'(\alpha)=\begin{cases}-\frac c{\alpha^2}-\frac{k\sigma_-}\alpha,&\alpha<s,\\-\frac c{\alpha^2}-\frac{k\sigma_+}\alpha,&s<\alpha<\alpha_2,\\-(\sigma_+-\frac1{\sigma_+})\frac1\alpha,&\alpha>\alpha_2,\end{cases}\qquad
+g_-'(\beta)=\begin{cases}-\frac c{\beta^2}+\frac{k\sigma_-}\beta,&\beta<\sigma_-s,\\-\frac c{\beta^2}+\frac{k\sigma_+}\beta,&\sigma_+s<\beta<\sigma_+\alpha_2,\\(\sigma_+-\frac1{\sigma_+})\frac1\beta,&\beta>\sigma_+\alpha_2,\end{cases}
+\]
+and $g_-(\beta)=w_1(s,\beta)-2$ for $\sigma_-s\le\beta\le\sigma_+s$.
+
+\begin{lemma}\label{l:phi2}
+$\varphi_2$ is continuous and satisfies \eqref{e:phi}.
+\end{lemma}
+\begin{proof}
+The continuity is clear. After division by $\alpha\beta$, \eqref{e:phi} says $g_+(\alpha)+g_-(\beta)\le w(\alpha,\beta):=\max(w_1,w_2)$. We have $w=w_1$ in the first region $\alpha\le c+\frac\beta d$ and $w=w_2$ in the second region $\alpha\ge c+\frac\beta d$. Let $B(\alpha)=\sigma_-\alpha$ for $\alpha<s$ and $B(\alpha)=\sigma_+\alpha$ for $\alpha>s$. The points $(\alpha,B(\alpha))$ are in the first region for $\alpha<\alpha_2$ and in the second one for $\alpha>\alpha_2$. By construction $g_+'(\alpha)=\partial_\alpha w_i(\alpha,B(\alpha))$ with $i=1$ for $\alpha<\alpha_2$ and $i=2$ for $\alpha>\alpha_2$, and for every $\beta>0$ there is a number $\alpha_\beta$ with
+\[
+g_+(\alpha_\beta)+g_-(\beta)=w(\alpha_\beta,\beta),
+\]
+namely $\alpha_\beta=s$ if $\sigma_-s\le\beta\le\sigma_+s$, and otherwise the solution of $B(\alpha_\beta)=\beta$. (For these $\beta$ the derivative of $w(\alpha_\beta,\beta)-g_+(\alpha_\beta)$ is $\partial_\beta w_i(\alpha_\beta,\beta)=g_-'(\beta)$.) So we have to show $g_+(\alpha)-g_+(\alpha_\beta)\le w(\alpha,\beta)-w(\alpha_\beta,\beta)$. Note that
+\[
+\partial_\alpha w_1=-\frac{c+k\beta}{\alpha^2}\qquad\text{and}\qquad\partial_\alpha w_2=\frac1\beta-\frac\beta{\alpha^2}
+\]
+decrease in $\beta$.
+
+Let $\alpha>\alpha_\beta$ and $\alpha_\beta<a<\alpha$; so $B(a)\ge\beta$. If $(a,\beta)$ is in the first region, so is $(a,B(a))$, and $g_+'(a)=\partial_\alpha w_1(a,B(a))\le\partial_\alpha w_1(a,\beta)$. If $(a,\beta)$ is in the second region, then either $g_+'(a)=\partial_\alpha w_2(a,B(a))\le\partial_\alpha w_2(a,\beta)$, or $g_+'(a)=-(c+kB(a))/a^2\le-\beta/a^2<\partial_\alpha w_2(a,\beta)$. So $g_+'(a)\le\partial_\alpha w(a,\beta)$ for almost all $a$; integrate.
+
+Let $\alpha<\alpha_\beta$ and $\alpha<a<\alpha_\beta$; so $B(a)\le\beta$. If $(a,B(a))$ is in the first region, so is $(a,\beta)$, and $g_+'(a)\ge\partial_\alpha w_1(a,\beta)$. If $(a,B(a))$ is in the second region, then $g_+'(a)=\frac1{B(a)}-\frac{B(a)}{a^2}$ is at least $\partial_\alpha w_2(a,\beta)$ and greater than $-\beta/a^2\ge\partial_\alpha w_1(a,\beta)$. So $g_+'(a)\ge\partial_\alpha w(a,\beta)$ for almost all $a$; integrate.
+\end{proof}
+
+By Lemma~\ref{l:J}, \eqref{e:range} and $\sum\lambda_j\tau_j=0$ it is enough to find for every $\rho$ in Case~2 a number $C=C(\rho)$ with
+\begin{equation}\label{e:case2}
+J_{\varphi_2}(\tau)>\rho+C\,\tau\qquad\text{for }-1+\eps_d(\rho)\le\tau\le1 .
+\end{equation}
+This is the second part of the program. On each of seven intervals $\varphi_2(m)=a_0+a_1m+a_2m\log|m|+a_3m^2$. With $\tau=\cos x$ we have $m=\cos(\theta-x)/\cos\theta$ in Lemma~\ref{l:J}, and the integral $J_{\varphi_2}$ is elementary. The interval of $\rho$ is divided into at most $59$ intervals with a constant $C$ on each of them. For the midpoint of such an interval \eqref{e:case2} is checked, with a margin, at points $x$ in ball arithmetic, and the points in between and the other $\rho$ are covered by the Lipschitz bounds
+\[
+|\partial_xJ_{\varphi_2}|\le\tfrac\pi4\max|a_1+a_2+2a_3m|+\tfrac\pi2\log2\,\max|a_2|,\qquad|\partial_cJ_{\varphi_2}|\le\frac12\Bigl(1+\frac1s+\frac1c\Bigl(\frac{\sigma_+}d+\frac1{\sigma_+}\Bigr)\Bigr).
+\]
+The first bound follows from $\partial_xm=\sin(\theta-x)/\cos\theta$ and $\int_{-\pi/2}^{\pi/2}|\log\cos\theta|\dd\theta=\pi\log2$, and the second one from $|\partial_c\varphi_2(m)|\le1+(\frac1s+\frac1c(\frac{\sigma_+}d+\frac1{\sigma_+}))|m|$, which one verifies on each of the seven intervals. The upper bounds for $\rho$ come from $c_4<0.6897$, $c_5<0.7482$, $c_6<0.7885$, $c_7<0.8179$, $c_8<0.8402$ and $c_9<0.8578$, which the program verifies with \eqref{e:cd2}. The result is that \eqref{e:case2} holds in all cases; after all corrections the difference of the two sides is at least $0.0036$. The output is \texttt{mean\_width.txt}. This completes the proof of the inequality in Theorem~\ref{t:mw}.
+
+\subsection{Sharpness, and the plane}
+Let $e$ be a unit vector, $0<\eps<1$, $s_0=\sqrt{1-\eps^2}$, and let $K_\eps$ be the convex hull of $\pm e$ and the $(d-1)$-dimensional disc $\{s_0e+y:y\perp e,\ |y|\le\eps\}$. Then $K_\eps\subset B$, $o=0$, $R=1$ and $\diam K_\eps=2R$. $K_\eps$ is the union of two cones with the common base and the vertices $-e$ and $e$. The centroid of a cone divides the height in the ratio $d:1$. For $\eps\to0$ the second cone can be neglected, and $\ip ge\to-1+\frac{2d}{d+1}=\frac{d-1}{d+1}$, while $\wb(K_\eps)\to2\gamma_d$. So the constant in Theorem~\ref{t:mw} cannot be replaced by a smaller one, in any dimension.
+
+For $d=2$ let $K$ be the convex hull of $(\pm1,0)$ and the arc $\{(\cos\theta,\sin\theta):\frac\pi4\le\theta\le\frac{3\pi}4\}$. Again $o=0$, $R=1$ and $\diam K=2$. $K$ consists of a sector with the area $\frac\pi4$ and the first moment $\frac{\sqrt2}3$ and of two triangles, each with the area $\frac{\sqrt2}4$ and with its centroid at the height $\frac{\sqrt2}6$. So
+\[
+|g|=\frac{\frac{\sqrt2}3+\frac16}{\frac\pi4+\frac{\sqrt2}2}=0.42751\ldots,\qquad\frac1{6\gamma_2}\,\wb(K)=\frac\pi{12}\cdot\frac{2+4\sin\frac\pi8+\frac\pi2}\pi=0.42512\ldots,
+\]
+because the mean width of a planar body is its perimeter divided by $\pi$. So the inequality of Theorem~\ref{t:mw} is false for this body.\qed
+
+\section{The centroid and the circumcentre: diameter}\label{s:diam}
+
+In this section we prove Theorem~\ref{t:diam}.
+
+\subsection{The bounds in part (a)}
+Jung's theorem says $R\le\sqrt{d/(2d+2)}\diam K$. With Theorem~\ref{t:radius}, and with \cite{Dut,Sco} for $d=2$, this gives $\Delta_d\le\sqrt{d/(2d+2)}\,c_d$. The constant $c_d$ is sharp for bodies with $\diam K=2R$; so $\Delta_d\ge\frac12c_d$. (For $d=2$ this follows from \cite{Egg}; there $\Delta_2=\frac12c_2$.)
+
+\begin{proposition}\label{p:simplex}
+Let $2\le k\le d-1$. Then $\displaystyle\Delta_d>\sqrt{\frac{k-1}{2(k+1)}}\cdot\frac{d-k+1}{d-k+2}$.
+\end{proposition}
+\begin{proof}
+Let $m=d-k$. Let $y_1,\dots,y_k$ be the vertices of a regular simplex $P\subset\R^{k-1}$ with centre $0$ and $|y_i|=1$; so $\ip{y_i}{y_j}=-\frac1{k-1}$ for $i\ne j$. For $0<\eps\le1$ let
+\[
+K_\eps=\{(t,y,z)\in\R\times P\times\R^m:t\ge0,\ |z|\le\eps t,\ t^2+|y|^2+|z|^2\le1\} .
+\]
+This is a convex body in $B$ that contains the points $(0,y_i,0)$, whose mean is $0$. So $o=0$ and $R=1$. The bilinear function $\ip y{y'}$ is at least $-\frac1{k-1}$ on $P\times P$. Hence for two points of $K_\eps$
+\[
+|x-x'|^2\le2-2tt'-2\ip y{y'}-2\ip z{z'}\le2+\frac2{k-1}-2(1-\eps^2)tt'\le\frac{2k}{k-1} ,
+\]
+and $\diam K_\eps=\sqrt{2k/(k-1)}$. By symmetry $g=(g_1,0,0)$. For given $y\in P$ let $r_y=\sqrt{1-|y|^2}$. The $(t,z)$ with $(t,y,z)\in K_\eps$ form the part of the cone $|z|\le\eps t$ in the ball of radius $r_y$ in $\R^{m+1}$, and on this cone $t\ge|(t,z)|/\sqrt{1+\eps^2}$. With polar coordinates in $\R^{m+1}$
+\[
+g_1\ge\frac1{\sqrt{1+\eps^2}}\cdot\frac{m+1}{m+2}\cdot\frac{\E\,r_y^{m+2}}{\E\,r_y^{m+1}} ,
+\]
+where $\E$ is the mean over $y\in P$. The function $\Lambda(q)=\log\E\,r_y^q$ is strictly convex, so $\Lambda(m+2)-\Lambda(m+1)>\frac12(\Lambda(2)-\Lambda(0))$, that is, the last quotient is greater than $(1-\E|y|^2)^{1/2}$. This does not depend on $\eps$. Let $y=\sum\mu_iy_i$, where $(\mu_i)$ is uniformly distributed on the standard simplex. Then $\E\mu_i^2=\frac2{k(k+1)}$ and $\E\mu_i\mu_j=\frac1{k(k+1)}$, so $\E|y|^2=\frac2{k+1}-\frac1{k+1}=\frac1{k+1}$. For small $\eps$ we get $\Delta_d\ge g_1/\diam K_\eps>\sqrt{\frac{k-1}{2k}}\sqrt{\frac k{k+1}}\cdot\frac{m+1}{m+2}$.
+\end{proof}
+
+\emph{$\Delta_d>\frac1{\sqrt2}\cdot\frac{d-1}{d+3}$ for $d\ge3$.} If $d$ is odd, let $k=\frac{d+1}2$. The bound is $\frac1{\sqrt2}\bigl(\frac{d-1}{d+3}\bigr)^{1/2}\frac{d+1}{d+3}$, and $(d+1)^2>(d-1)(d+3)$. If $d$ is even, let $k=\frac d2+1$. The bound is $\frac1{\sqrt2}\bigl(\frac d{d+4}\bigr)^{1/2}\frac d{d+2}$, and $d^3(d+3)^2-(d-1)^2(d+4)(d+2)^2=4d^3+16d^2+12d-16>0$.
+
+\emph{$\Delta_d>\frac12\cdot\frac{d-2}{d-1}>\frac12c_d$ for $d\ge5$.} The first inequality is the case $k=3$. For the second one let $\gamma=\frac{d-2}{d-1}$. By Section~\ref{ss:const} we have to show that for this $\gamma$ the left side of \eqref{e:cd} is smaller than the right side. Here $\eta=1-\eps_1$ with $\eps_1=\frac2{d(d-1)}$. Put $t=1-\eps_1u$, $0\le u\le1$. Then $t-\gamma=\frac1{d-1}(1-\frac{2u}d)$ and $t^{d-2}\sqrt{1-t^2}\le\sqrt{2\eps_1u}\,e^{-\lambda u}$ with $\lambda=(d-\frac74)\eps_1$, because $\sqrt{1-\frac v2}\le e^{-v/4}$. So it is enough that
+\[
+\frac{4(d+1)}{d^{1/2}(d-1)^{3/2}}\,I<(1-\eps_1)^d,\qquad I=\int_0^1\Bigl(1-\frac{2u}d\Bigr)\sqrt u\,e^{-\lambda u}\dd u .
+\]
+Let $d\ge7$. Then $I\le\frac23$, the factor in front of $I$ is at most its value for $d=7$, which is less than $0.823$, and the right side is at least $1-d\eps_1=1-\frac2{d-1}\ge\frac23$. For $d=6$ we have $I\le\int_0^1(1-\frac u3)\sqrt u\dd u=\frac8{15}$; the left side is less than $0.55$ and the right side is at least $0.6$. For $d=5$ we have $\lambda=0.325$; from $e^{-\lambda u}\le1-\lambda u+\frac12\lambda^2u^2$ we get $I<0.4243$. The left side is less than $0.5693$, and the right side is $0.9^5=0.59049$.
+
+\subsection{Tools for the asymptotic upper bound}
+Let $o=0$ and $R=1$. From now on $x$ is a random point, uniformly distributed in $K$, and $\E$ is the expectation; $C$ is an absolute constant that may change from line to line. Let $D=\diam K$ and define $\delta$ by $D^2=2(1+\delta)$.
+
+\begin{lemma}\label{l:star}
+Let $p\in K$ and let $\psi\ge0$ be a Lipschitz function on $K$. Then $\E\,\ip{p-x}{\nabla\psi(x)}\le d\,\E\,\psi(x)$.
+\end{lemma}
+\begin{proof}
+The vector field $\psi(x)(x-p)$ has a nonnegative flux through $\partial K$, and its divergence is $d\,\psi(x)+\ip{x-p}{\nabla\psi(x)}$.
+\end{proof}
+
+\begin{lemma}\label{l:tail}
+Let $e$ be a unit vector and $y=1-\ip xe$. Then $\E\,y^2\le20\,(\E y)^2$ and $\E\,y^{3/2}\le5\,(\E y)^{3/2}$.
+\end{lemma}
+\begin{proof}
+We have $y\ge0$. Let $\overline y=\E y$ and $F(r)=\mathrm{Prob}(y>r)$. By the Brunn--Minkowski theorem $F^{1/d}$ is concave where it is positive; so $\log F$ is concave there, and $F(0)=1$. By Markov's inequality $F(2\overline y)\le\frac12$. So $F(r)\le2^{-r/(2\overline y)}$ for $r\ge2\overline y$, and $\E y^2=\int_0^\infty2rF(r)\dd r\le4\overline y^2+4\overline y^2\int_1^\infty2v2^{-v}\dd v\le20\,\overline y^2$. Finally $\E y^{3/2}\le(\E y\,\E y^2)^{1/2}$.
+\end{proof}
+
+Let $p_i$, $\lambda_i$ ($1\le i\le N$) be contact points and weights with \eqref{e:lam}.
+\begin{lemma}\label{l:eig}
+\begin{itemize}
+\item[(a)] $\delta>0$, and $\ip{p_i}{p_j}\ge-\delta$ for all $i,j$.
+\item[(b)] For all real $\beta_i$ and all $v\in\R^d$: $|\sum_i\lambda_i\beta_ip_i|^2\le\delta\sum_i\lambda_i\beta_i^2$ and $\sum_i\lambda_i\ip{p_i}v^2\le\delta|v|^2$.
+\item[(c)] $\delta\ge\frac1d$ and $N\ge1+\frac1\delta$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) For $i\ne j$ we have $2-2\ip{p_i}{p_j}=|p_i-p_j|^2\le2+2\delta$. The sum with the weights $\lambda_i\lambda_j$ gives $2\le(2+2\delta)(1-\sum\lambda_i^2)$, so $\delta>0$.
+(b) By \eqref{e:lam} $\sum_j\lambda_j(\ip{p_i}{p_j}+\delta)=\delta$ for all $i$. As these terms are nonnegative,
+\[
+\Bigl|\sum_i\lambda_i\beta_ip_i\Bigr|^2=\sum_{i,j}\lambda_i\lambda_j\beta_i\beta_j(\ip{p_i}{p_j}+\delta)-\delta\Bigl(\sum_i\lambda_i\beta_i\Bigr)^2\le\sum_{i,j}\lambda_i\lambda_j\frac{\beta_i^2+\beta_j^2}2(\ip{p_i}{p_j}+\delta)=\delta\sum_i\lambda_i\beta_i^2 .
+\]
+For $\beta_i=\ip{p_i}v$ this gives $\sum\lambda_i\beta_i^2=\ip v{\sum\lambda_i\beta_ip_i}\le|v|(\delta\sum\lambda_i\beta_i^2)^{1/2}$. (c) The sum of the second inequality in (b) over an orthonormal basis is $1\le d\delta$. Moreover $0=\ip{p_i}{\sum_j\lambda_jp_j}\ge\lambda_i-\delta(1-\lambda_i)$; so $\lambda_i\le\frac\delta{1+\delta}$, and the sum over $i$ is $1\le\frac{N\delta}{1+\delta}$.
+\end{proof}
+
+\subsection{The main estimate}
+\begin{proposition}\label{p:main}
+There are absolute constants $d_0$ and $C$ with the following property. Let $d\ge d_0$, $R=1$, and suppose that
+\begin{equation}\label{e:as}
+|g-o|\ge\tfrac1{\sqrt2}\bigl(1-\tfrac5d\bigr)D .
+\end{equation}
+Then $T:=d\,\delta\in[1,30]$, and for all $a\in[\frac12,2]$
+\begin{equation}\label{e:main}
+d\,(1-|g|)\ge4\sqrt a-\tfrac12a^2T-C\,d^{-1/2} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We assume throughout that $d$ is larger than a suitable absolute constant.
+
+\emph{Step 1: first consequences.} By \eqref{e:as} $|g|\ge(1+\delta)^{1/2}(1-\frac5d)$. So $1-|g|\le\frac5d$ and $|g|\ge\frac12$, and since $|g|\le1$, $\delta\le(1-\frac5d)^{-2}-1\le\frac{30}d$. With Lemma~\ref{l:eig}(c), $1\le T\le30$. Let $e=g/|g|$ and
+\[
+x=te+q\quad(q\perp e),\qquad y=1-t,\qquad w=\tfrac12(1-|x|^2)\ge0 .
+\]
+Then $\E q=0$, $\E y=1-|g|\le\frac5d$, $|q|^2\le1-t^2\le2y$, and
+\begin{equation}\label{e:y}
+y=w+\tfrac12|q|^2+\tfrac12y^2\ge w+\tfrac12|q|^2 .
+\end{equation}
+So $\E w\le\frac5d$, $\E|q|^2\le\frac{10}d$, $\E|q|\le Cd^{-1/2}$, and by Lemma~\ref{l:tail} $\E(w|q|)\le\E(y\sqrt{2y})\le Cd^{-3/2}$.
+
+\emph{Step 2: the heights of the contact points.} Let $\zeta_i=\ip{p_i}e$. From $2+2\delta\ge|x-p_i|^2=2-2w-2\ip x{p_i}$ we get $\ip x{p_i}\ge-\delta-w$. The expectation is $|g|\zeta_i\ge-\frac{35}d$; so $\zeta_i\ge-\frac{70}d$. As $\sum\lambda_i\zeta_i=0$, the sum of the positive terms $\lambda_i\zeta_i$ is at most $\frac{70}d$. Let $J$ be the set of all $i$ with $\zeta_i>d^{-1/2}$, let $I$ be the set of all other $i$, and let $\lambda_J=\sum_J\lambda_i$, $\lambda_I=1-\lambda_J$. Then $\lambda_J\le70\,d^{-1/2}$, and $|\zeta_i|\le d^{-1/2}$ for $i\in I$. Let $z=\sum_J\lambda_ip_i=-\sum_I\lambda_ip_i$. By Lemma~\ref{l:eig}(b), $|z|^2\le\delta\lambda_J$.
+
+\emph{Step 3: the test functions.} Let $c=a\delta$; so $\frac1{2d}\le c\le\frac{60}d$. For $i\in I$ let
+\[
+V_i=\ip q{p_i}+c,\qquad L=\sum_I\lambda_iV_i=c\lambda_I-\ip qz,\qquad Q=\sum_I\lambda_iV_i^2 .
+\]
+Then $L^2\le Q$, $\sum_I\lambda_i|V_i|\le Q^{1/2}$ and $|V_i|\le|q|+c$. By Lemma~\ref{l:eig}(b)
+\begin{equation}\label{e:Q}
+Q=\sum_I\lambda_i\ip q{p_i}^2+2c(L-c\lambda_I)+c^2\lambda_I\le\delta|q|^2+2cL-c^2\lambda_I .
+\end{equation}
+Let $f(L)=0$ for $L\le\frac c4$, $f(L)=2L-\frac c2$ for $\frac c4\le L\le\frac c2$, and $f(L)=L$ for $L\ge\frac c2$. So $0\le f(L)\le\max(L,0)$ and $|f'|\le2$. Let $H=f(L)\,Q^{-2}$ if $f(L)>0$, and $H=0$ otherwise. If $H>0$, then $L\ge\frac c4$, and therefore
+\begin{equation}\label{e:H}
+Q\ge\tfrac{c^2}{16},\qquad H\le Q^{-3/2},\qquad HQ\le\tfrac4c\le8d,\qquad HQ^{1/2}\le\tfrac{16}{c^2}\le64d^2 .
+\end{equation}
+$H$ depends only on $q$, and it is a Lipschitz function. We apply Lemma~\ref{l:star} to the points $p_i$ and the functions $\psi_i=V_i^2wH\ge0$, $i\in I$.
+
+\emph{Step 4: the resulting inequality.} Let $z_i=p_i-\zeta_ie$. Then $\nabla V_i=z_i$, $\nabla w=-x$, $\nabla H\perp e$, and
+\begin{align*}
+\ip{p_i-x}{z_i}&=1-\zeta_i^2-\ip q{p_i}=1-\zeta_i^2+c-V_i,\\
+\ip{p_i-x}{-x}&=|x|^2-\ip x{p_i}=1-2w-t\zeta_i+c-V_i .
+\end{align*}
+We multiply the inequalities of Lemma~\ref{l:star} by $\lambda_i$ and add them. Since $\sum_I\lambda_i\psi_i=wHQ$, we get $\E[2wHL+HQ+Y]\le d\,\E[wHQ]$, that is, $\E[H(dwQ-2wL-Q)]\ge\E[Y]$, where
+\begin{align*}
+Y={}&2wH\Bigl(cL-\sum_I\lambda_i\zeta_i^2V_i-Q\Bigr)+H\Bigl((c-2w)Q-t\sum_I\lambda_i\zeta_iV_i^2-\sum_I\lambda_iV_i^3\Bigr)\\
+&+w\sum_I\lambda_iV_i^2\ip{z_i-q}{\nabla H} .
+\end{align*}
+\emph{Claim: $\E[Y]\ge-Cd^{1/2}$.} It suffices to consider points with $H>0$, since $\nabla H=0$ almost everywhere on $\{H=0\}$; so $L>0$. We have
+\[
+\Bigl|\sum_I\lambda_i\zeta_i^2V_i\Bigr|\le\frac{Q^{1/2}}d,\qquad\Bigl|t\sum_I\lambda_i\zeta_iV_i^2\Bigr|\le\frac Q{d^{1/2}},\qquad\Bigl|\sum_I\lambda_iV_i^3\Bigr|\le(|q|+c)Q .
+\]
+By \eqref{e:H} the first line of $Y$ is at least $-2wH(\frac1dQ^{1/2}+2Q)-HQ(d^{-1/2}+|q|+c)\ge-160\,dw-8d(d^{-1/2}+|q|+c)$, and the expectation of this is at least $-Cd^{1/2}$. For the last line note that $\nabla L=-(z-\ip zee)$ and $\nabla Q=2\sum_I\lambda_iV_iz_i$. By Lemma~\ref{l:eig}(b), and since projections do not increase norms,
+\[
+\Bigl|\sum_I\lambda_iV_iz_i\Bigr|\le(\delta Q)^{1/2},\qquad\Bigl|\sum_I\lambda_iV_i^2z_i\Bigr|\le\Bigl(\delta\sum_I\lambda_iV_i^4\Bigr)^{1/2}\le(|q|+c)(\delta Q)^{1/2} .
+\]
+With $|z|\le\delta^{1/2}$ and $L\le Q^{1/2}$ this gives $|\nabla H|\le2|z|Q^{-2}+2LQ^{-3}\cdot2(\delta Q)^{1/2}\le6\,\delta^{1/2}Q^{-2}$, and
+\[
+\Bigl|\sum_I\lambda_iV_i^2\ip{z_i-q}{\nabla H}\Bigr|\le6\delta(|q|+c)Q^{-3/2}+6\delta^{1/2}|q|\,Q^{-1}\le C(d^2|q|+d) .
+\]
+Multiply by $w$ and use $\E(w|q|)\le Cd^{-3/2}$ and $\E w\le\frac5d$. This proves the claim. Hence
+\begin{equation}\label{e:st4}
+\E\bigl[H(dwQ-2wL-Q)\bigr]\ge-C\,d^{1/2} .
+\end{equation}
+
+\emph{Step 5: normalization.} Let $\omega=dw$, $l=L/c$, $\xi=\frac{dQ}{2c}$, and $h=\frac{4f(L)}{c\,\xi^2}$ if $f(L)>0$, $h=0$ otherwise. Then $h=\frac{16c}{d^2}H$ and $dwQ-2wL-Q=\frac{2c}d(\omega(\xi-l)-\xi)$. So \eqref{e:st4} becomes
+\begin{equation}\label{e:st5}
+\E\bigl[h\,(\omega(\xi-l)-\xi)\bigr]\ge-C\,d^{-1/2} .
+\end{equation}
+Everywhere on $K$ we have
+\begin{equation}\label{e:pt}
+\omega+a\xi\ge h\,(\omega(\xi-l)-\xi)+4\bigl(a\,f(L)/c\bigr)^{1/2} .
+\end{equation}
+This is clear if $f(L)=0$. Let $f(L)>0$; then $0<f(L)/c\le l$. If $\xi>l$, then $h(\xi-l)\le4l(\xi-l)/\xi^2\le1$, because $(\xi-2l)^2\ge0$; if $\xi\le l$, then $h(\xi-l)\le0$. So $\omega\ge h\omega(\xi-l)$. Moreover $a\xi+h\xi=a\xi+\frac{4f(L)}{c\xi}\ge4(af(L)/c)^{1/2}$.
+
+\emph{Step 6: conclusion.} For all $l$ we have $(f(L)/c)^{1/2}\ge1+\frac12(l-1)-3(l-1)^2$: for $l\ge\frac12$ the left side is $\sqrt l$, and for $l\le\frac12$ the right side is at most $0$. Now $l-1=-\lambda_J-\ip qz/c$. Since $\E q=0$,
+\[
+\E(l-1)=-\lambda_J\ge-Cd^{-1/2},\qquad\E(l-1)^2=\lambda_J^2+\frac{\E\ip qz^2}{c^2}\le\lambda_J^2+\frac{\delta\lambda_J\,\E|q|^2}{c^2}\le Cd^{-1/2} .
+\]
+So $\E(f(L)/c)^{1/2}\ge1-Cd^{-1/2}$, and \eqref{e:st5} and \eqref{e:pt} give $\E[\omega+a\xi]\ge4\sqrt a-Cd^{-1/2}$. Multiply \eqref{e:Q} by $\frac d{2\delta}$; since $c=a\delta$, this is $\frac d2|q|^2\ge a\xi-a^2Tl+\frac12a^2T\lambda_I$. As $\E l=\lambda_I\le1$, $\frac d2\E|q|^2\ge a\,\E\xi-\frac12a^2T$. With \eqref{e:y}
+\[
+d(1-|g|)=d\,\E y\ge\E\,\omega+\tfrac d2\,\E|q|^2\ge\E[\omega+a\xi]-\tfrac12a^2T\ge4\sqrt a-\tfrac12a^2T-Cd^{-1/2} .\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem \ref{t:diam}(b) and (c)}
+(b) The lower bound follows from part (a), since $\frac{d-1}{d+3}=1-\frac4d+O(d^{-2})$. For the upper bound let $R=1$ and let $d_0$ be as in Proposition~\ref{p:main}. If $d<d_0$ or if \eqref{e:as} is false, there is nothing to prove, because $|g-o|\le R<\frac D{\sqrt2}$ by Jung's theorem. Otherwise \eqref{e:main} with $a=1$ gives $|g|\le1-\frac4d+\frac\delta2+Cd^{-3/2}$. As $\delta\le\frac{30}d$,
+\[
+\frac{|g-o|}D=\frac{|g|}{\sqrt2\,(1+\delta)^{1/2}}\le\frac1{\sqrt2}\Bigl(1-\frac4d+\frac\delta2+\frac C{d^{3/2}}\Bigr)\Bigl(1-\frac\delta2+\frac{3\delta^2}8\Bigr)\le\frac1{\sqrt2}\Bigl(1-\frac4d+\frac C{d^{3/2}}\Bigr).
+\]
+
+(c) Let $R=1$ and $|g|\ge(1+\delta)^{1/2}(1-\frac{4+\eta_d}d)$ with $\eta_d\to0$. For large $d$ \eqref{e:as} holds, so $1\le T\le30$, and $d(1-|g|)\le4-\frac T2+|\eta_d|+\frac Cd$. By \eqref{e:main}
+\[
+4(\sqrt a-1)-\tfrac12T(a^2-1)\le\eps_d:=|\eta_d|+C\,d^{-1/2}\qquad\text{for all }a\in[\tfrac12,2] .
+\]
+Let $a=1+u$ with $u=\frac{2-T}{60}\in[-\frac12,\frac1{60}]$. As $\sqrt{1+u}-1\ge\frac u2-\frac{u^2}2$ and $T\le30$, the left side is at least $(2-T)u-17u^2=\frac{43}{3600}(2-T)^2$. So $T=2+o(1)$. This means $D=\sqrt2\,(1+\frac Td)^{1/2}=\sqrt2\,(1+\frac{1+o(1)}d)$. If a finite set of $N$ contact points has $o$ in its convex hull, then $N\ge1+\frac1\delta=1+\frac dT=(\frac12-o(1))d$ by Lemma~\ref{l:eig}(c).\qed
+
+\section{Open questions}\label{s:open}
+% PLACE for the case d = 3 relative to the diameter: a separate last section (targets/centroid-circumcentre-diameter) can be added after it has been checked.
+The dashes in Table~\ref{tab} are open. In detail:
+\begin{itemize}
+\item \emph{The centroid and the circumcentre.} The value of $\Delta_d$ for every fixed $d\ge3$; for $d\ge5$ it is not $\frac12c_d$. The sharp constant for the mean width is not known for $d=2$, where it is larger than $\frac\pi{12}$, and for $d=3$. In the latter case it is at least $\frac12$ and at most $c_3=0.5970\ldots$, by Theorem~\ref{t:radius} and $\wb(K)\ge R$.
+\item \emph{The boundary centroid and the circumcentre}, relative to the diameter, the mean width and the circumradius. For the circumradius the best constant is at most $1-\frac1{2d}$: if $o=0$, $R=1$ and $p$ is a point of $K$ with $\ip pu=-\hm$, then Theorem~\ref{t:more}(a) and $|K|<|\partial K|(\hp-\ip bu)$ give $2d\,\ip bu<(2d-1)\hp-\hm$. For $d\ge3$ it is at least $c_{d-1}$; consider thin cylinders over $(d-1)$-dimensional bodies.
+\item \emph{The Steiner point}: relative to the diameter, the mean width and the circumradius against the two centroids; relative to the diameter and the circumradius against an incentre and the circumcentre for $d\ge3$; and relative to the mean width against the circumcentre. For the mean width Theorem~\ref{t:more}(b) gives the upper bound $\frac1{2\gamma_d}$ in all cases.
+\end{itemize}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BH}
+K.~J. B\"or\"oczky and D. Hug, \emph{A reverse Minkowski-type inequality}, Proc. Amer. Math. Soc. \textbf{148} (2020), 4907--4922, DOI 10.1090/proc/15133; arXiv:1909.00782.
+
+\bibitem{CFG}
+H.~T. Croft, K.~J. Falconer and R.~K. Guy, \emph{Unsolved Problems in Geometry}, Problem Books in Mathematics, Springer-Verlag, New York, 1991.
+
+\bibitem{Dek}
+B.~V. Dekster, \emph{An extension of Jung's theorem}, Israel J. Math. \textbf{50} (1985), 169--180, DOI 10.1007/BF02761397.
+
+\bibitem{DK}
+S. Durocher and D. Kirkpatrick, \emph{The Steiner centre of a set of points: stability, eccentricity, and applications to mobile facility location}, Internat. J. Comput. Geom. Appl. \textbf{16} (2006), 345--371, DOI 10.1142/S0218195906002075.
+
+\bibitem{Dut}
+Yu.~G. Dutkevich, \emph{Deviation of the centroid of a convex figure from the center of the circumscribed disk}, Mat. Zametki \textbf{19} (1976), no.~2, 161--164 (Russian); English transl., Math. Notes \textbf{19} (1976), no.~2, 97--99, DOI 10.1007/BF01098739.
+
+\bibitem{Egg}
+H.~G. Eggleston, \emph{The centroid and circumcentre of a plane convex set}, Compositio Math. \textbf{21} (1969), 125--136.
+
+\bibitem{GMR}
+B. Gonz\'alez Merino, B. Mar\'in Gimeno and M. Runge, \emph{On the Perelman--Pukhov quotient of successive radii: better and asymptotically optimal bounds}, arXiv:2606.30241 (2026).
+
+\bibitem{Iva}
+Curated by Paata Ivanisvili, \emph{The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds}, 2026.
+
+\bibitem{Joh}
+F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292, DOI 10.1109/TC.2017.2690633.
+
+\bibitem{Joh2}
+F. Johansson, \emph{Numerical integration in arbitrary-precision ball arithmetic}, in: Mathematical Software -- ICMS 2018, Lecture Notes in Comput. Sci. \textbf{10931}, Springer, Cham, 2018, 255--263, DOI 10.1007/978-3-319-96418-8\_30.
+
+\bibitem{Lin}
+J. Linhart, \emph{Kantenl\"angensumme, mittlere Breite und Umkugelradius konvexer Polytope}, Arch. Math. (Basel) \textbf{29} (1977), 558--560, DOI 10.1007/BF01220452.
+
+\bibitem{MRTY}
+S. Myroshnychenko, D. Ryabogin, K. Tatarko and V. Yaskin, \emph{The sharp bound on the distance between the centers of mass of a convex body and its boundary}, preprint, arXiv:2611.11635 (2026).
+
+\bibitem{MTY}
+S. Myroshnychenko, K. Tatarko and V. Yaskin, \emph{How far apart can the projection of the centroid of a convex body and the centroid of its projection be?}, Math. Ann. \textbf{390} (2024), 1155--1169, DOI 10.1007/s00208-023-02783-8.
+
+\bibitem{NRY}
+F. Nazarov, D. Ryabogin and V. Yaskin, \emph{On the maximal distance between the centers of mass of a planar convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), no.~4, 1016--1036, DOI 10.1007/s00454-024-00650-0; arXiv:2305.15646.
+
+\bibitem{Sco}
+P.~R. Scott, \emph{Centre of gravity and circumcentre of a convex body in the plane}, Quart. J. Math. Oxford Ser. (2) \textbf{40} (1989), 111--117, DOI 10.1093/qmath/40.1.111.
+
+\bibitem{SzN}
+Gy.~v. Sz.-Nagy, \emph{Schwerpunkt von konvexen Kurven und von konvexen Fl\"achen}, Portugaliae Math. \textbf{8} (1949), 17--22.
+
+\end{thebibliography}
+
+\end{document}

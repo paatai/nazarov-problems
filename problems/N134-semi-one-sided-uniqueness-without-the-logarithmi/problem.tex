@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; sixth pass (verified): for small sets of measure close to $1$ the lemma also holds when the low coefficients form clusters of bounded width at lacunary distances from the top one, with a bound that does not depend on the number of clusters (item~(10) below); the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; sixth pass (verified): for small sets of measure close to $1$ the lemma also holds when the low coefficients form clusters of bounded width at lacunary distances from the top one, with a bound that does not depend on the number of clusters (item~(10) below); seventh pass (verified): for every set of low coefficients the largest value in the extremal problem of item~(9) is given exactly by an integral that contains only the extremal measures, so a bound for these measures would be enough (item~(11) below); the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -200,11 +200,35 @@ is (8)(a). If all sets $K_j-\min K_j$ are contained in one finite set $W$, then 
 \emph{Limits.} The exponent in (a) contains the factor $w+1$. A bound that depends only on $\rho$ and tends to $0$ with $\rho$ cannot hold uniformly in $w$ (Section~12 of the
 paper named below); a bound $C^n\rho^\vartheta$ with constants independent of $w$ is not excluded. So (10) does not reach spectral sets with intervals much longer than $1/a$
 in each of many scales.
+\item[(11)] \emph{The largest cost as an integral} (seventh pass). In the notation of (9) let $K\ne\emptyset$ and $N=\max K$. For $t>0$ let $U_K(t)$ be the largest value of
+$\max_{\mathbb T}|v_{\mu,K}|^2/\|v_{\mu,K}\|_2^2$ among the measures $\mu$ of mass $t$ with the largest cost for $K$.
+
+(a) For every $M\ge0$
+\[
+\max_{\mu(\mathbb T)=M}\mathrm{cost}_\mu(K)^2=\exp\Bigl(2\int_0^M\bigl(U_K(t)-1\bigr)\,dt\Bigr).
+\]
+Every measure of positive mass with the largest cost is a sum of at most $N$ point masses, placed at points where $|v_{\mu,K}|$ is maximal.
+
+(b) So the problem has a positive answer if there are $C\ge1$ and $0<\varepsilon\le1$ such that $U_K(t)\le C\bigl(1+(|K|/t)^{1-\varepsilon}\bigr)$ for all $K$ and almost all
+$t>0$. This is open. For the sets $K=\{1,\dots,n\}$ it is true with $\varepsilon=\frac12$.
+
+(c) For every finite positive measure $\mu$ and $v=v_{\mu,K}$,
+\[
+\int_{\mathbb T}|D|\bigl(|v|^2\bigr)\,d\mu=\sum_{q\ge0}q\,|\hat v(q)|^2 ,
+\]
+where $|D|$ multiplies the $q$-th Fourier coefficient by $|q|$. It follows that $U_K(t)\le\max\bigl(2,(2\pi N/t)^{1/2}\bigr)$. This is the bound in (b) with $N$ in place of
+$|K|$, and it is not enough.
+
+(d) \emph{Sets with one element.} Let $k\ge1$ and $p=\sum_{i<k}\hat\delta_\mu(i)z^i$. If for every finite positive measure $\mu\ne0$ there is a point $\zeta$ in the support of $\mu$ with
+$|p(\zeta)|^2\le\|p\|_2^2$, then the conjecture in (9)(b) holds for $K=\{k\}$. This condition is satisfied for $k\le2$, and for all $k$ by the point masses. For $k\ge3$ it is open. For sets $K$ with more
+elements the corresponding inequality $\min|v_{\mu,K}|^2\le\Psi_{|K|}(\|v_{\mu,K}\|_2^2)$ on the support, with $\Psi_n$ as in (9)(d), is false for some measures, for instance if $K=\{2,3\}$.
+
+\emph{Limits.} No new case of the problem follows from (11).
 \end{itemize}
 The verified statements carry the constants above. The paper (version~4) also proves, outside the verified record but with complete proofs
 checked by both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2), that (5) holds with the bounds
 $\sqrt2\,(2e)^n\rho^{1/4}$ for a comb and $\sqrt2\,(e/\ell)^n\rho^{\ell/2}$ for an arc of length $\ell$, and that every $C>128\,q\log(2eq)$ works
-in (6). Items (9) and (10) are not in the paper. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
+in (6). Items (9)--(11) are not in the paper. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
 for $C\ge\pi^2$ (paper \emph{Sharp constants in one-sided uncertainty principles}, \texttt{paper/distributional-uncertainty-tail/main.pdf}, see N130; proofs checked by two paper audits).
 
 \emph{Proof in brief.} Nazarov's proof periodizes $f\chi_E$ at a random scale of order $1/a$. This gives $h\in H^2$ with $\|h\|_2\le1$, small in
@@ -377,6 +401,35 @@ $|z|=\frac12$ gives $\|\Lambda g\|_2\le\kappa\|g\|_2$, $\kappa=2^l\rho^{-3(1-\nu
 satisfies the conditions at all $k\in A_j$, and $\|v-z^xp\|_2^2=\|v\|_2^2+\|p\|_2^2\le\kappa^2\|v\|_2^2$; for the last step apply the bound for $\Lambda$ to
 $tv+z^xp$, $t=\|p\|_2^2/\|v\|_2^2$, whose image is $(1+t)p$ (if $p=0$, apply it to $z^x$). For the other sets we argue as in (a), and the product telescopes over them.
 
+\emph{Proof of (11).} (a) For a probability measure $\bar\mu$ on $\mathbb T$ let $f(\bar\mu,M)=e^{2M}\mathrm{cost}_{M\bar\mu}(K)^2$. By the proof of (9)(c) this is a smooth function
+of $M$ and of the Fourier coefficients of $\bar\mu$ with the indices $1,\dots,N$, and $\partial_Mf=2e^{2M}\int|v_{M\bar\mu,K}|^2d\bar\mu$. Let $m(M)=\max_{\bar\mu}f(\bar\mu,M)$. The maximum of a family of functions with
+continuous derivatives that depends continuously on a parameter in a compact set has one-sided derivatives: on the right the largest, on the left the smallest derivative of the members that attain
+the maximum (Danskin \cite{Dan}). If $M\bar\mu$ has the largest cost and $v=v_{M\bar\mu,K}$, then $|v|$ is maximal on the support by (9)(c), and $m(M)=e^{2M}\|v\|_2^2$; so its derivative is
+$2e^{2M}\max_{\mathbb T}|v|^2=2m(M)\max_{\mathbb T}|v|^2/\|v\|_2^2$, and the right derivative of $\log m$ at $M$ is $2U_K(M)$. As $\partial_Mf$ is bounded for bounded $M$, $m$ is locally
+Lipschitz; so $\log m(M)=2\int_0^MU_K(t)\,dt$, which is the formula. Now let $M>0$. We have $\|v\|_2^2\ge1+4M^2$ by the examples in (9)(b) with $n=1$ and $d\in K$, so $v\ne1$; as $v(0)=1$ and polynomials of constant
+modulus on $\mathbb T$ are monomials, $|v|$ is not constant. So $\max_{\mathbb T}|v|^2-|v|^2$ is a nonnegative trigonometric polynomial of degree at most $N$ that is not identically $0$. It has at
+most $N$ zeros on $\mathbb T$, and it vanishes on the support.
+
+(b) Let $n=|K|$ and $M=\mu(\mathbb T)$. By (a), $\log\mathrm{cost}_\mu(K)\le(C-1)M+\frac C\varepsilon n^{1-\varepsilon}M^\varepsilon\le(2C-1)M+\frac C\varepsilon n$. This is the hypothesis of (9)(a)
+with $\beta=\frac1{4C}$. For $K=\{1,\dots,n\}$ use (c) with $N=n$.
+
+(c) For $0<r<1$ let $\mu_r$ be the measure with the Fourier coefficients $r^{|q|}\hat\mu(q)$. Then $\delta_{\mu_r}(z)=\delta_\mu(rz)$, so $\mathrm{cost}_{\mu_r}(K)^2$ is the least value of
+$\sum_qr^{2q}|\hat u(q)|^2$ for the polynomials $u$ of degree at most $N$ that satisfy the conditions for $\mu$. Its derivative at $r=1$ is $2\sum_qq|\hat v(q)|^2$. By the proof of (9)(c), which
+uses only the Fourier coefficients of $\nu$ up to $N$ and not the positivity of $\mu+\varepsilon\nu$, it is $2\int|D|(|v|^2)\,d\mu$. Now let $\mu$ have the largest cost among the measures of mass $t$, and let $V=\max_{\mathbb T}|v|$ and $U=V^2/\|v\|_2^2$. At a point $\zeta$ of the support
+\[
+|D|\bigl(|v|^2\bigr)(\zeta)=\int_{\mathbb T}\bigl(V^2-|v(\zeta\xi)|^2\bigr)\frac{2\,d\sigma(\xi)}{|1-\xi|^2}\ge\frac{V^2}\pi\cot\frac\pi{2U} ,
+\]
+because among the functions with values in $[0,V^2]$ and mean $V^2/U$ the one that is $V^2$ on an arc around $\xi=1$ and $0$ elsewhere gives the least integral. So
+$N\|v\|_2^2\ge\sum_qq|\hat v(q)|^2\ge\frac{tV^2}\pi\cot\frac\pi{2U}$, and $\cot\frac\pi{2U}\ge\frac U2$ if $U\ge2$. Hence $N\ge tU^2/(2\pi)$ if $U\ge2$.
+
+(d) Let $K=\{k\}$, $G=\|p\|_2^2$, $b=\hat\delta_\mu(k)$ and $g=\sum_{i<k}\overline{\hat\delta_\mu(i)}\,z^{k-i}$. If $v(0)=1$, then the coefficient of $\delta_\mu v$ at $k$ is
+$b+\langle v,g\rangle$; so $v_{\mu,K}=1-\frac bGg$, $\|v_{\mu,K}\|_2^2=1+|b|^2/G$, and $|v_{\mu,K}|\le1+\frac{|b|}G|p|$ on $\mathbb T$, since $|g|=|p|$ there. If $\mu$ has the largest cost
+and $|p(\zeta)|^2\le G$ at a point of its support, then $\max_{\mathbb T}|v_{\mu,K}|=|v_{\mu,K}(\zeta)|\le1+|b|G^{-1/2}$, that is, $\max_{\mathbb T}|v_{\mu,K}|^2\le\Psi_1(\|v_{\mu,K}\|_2^2)$, and (9)(d) applies. For
+$k=1$, $p=1$. For $k=2$, $|p(\zeta)|^2-G=-4\,\mathrm{Re}(\hat\mu(1)\zeta)$, and its integral over $\mu$ is $-4|\hat\mu(1)|^2\le0$. Let $\mu$ be the mass $x/2$ at $\zeta$, and let $b_i$, $A_i$ and $T_i$ be the values at $x$ of the Laguerre
+polynomials $L_i^{(-1)}$, $L_i$ and $L_i^{(1)}$. Then $\hat\delta_\mu(i)\zeta^i=b_i$, $p(\zeta)=A_{k-1}$, $A_i=A_{i-1}+b_i$, $T_i=T_{i-1}+A_i$ and $ib_i=-xT_{i-1}$. So $D_k=\sum_{i<k}b_i^2-A_{k-1}^2$ satisfies $D_1=0$ and
+$D_{k+1}-D_k=-2b_kA_{k-1}=\frac xk(A_{k-1}^2+T_{k-1}^2-T_{k-2}^2)$ with $T_{-1}=0$, and summation by parts gives $D_k\ge0$. For $K=\{2,3\}$ take the masses $190$ at the two points of
+$\mathbb T$ with real part $\frac1{20}$: rational arithmetic gives $|v_{\mu,K}|^2=221395627.3\dots$ at both points, while $\Psi_2(\|v_{\mu,K}\|_2^2)<220304111$.
+
 \emph{Credit.} (1) and its consequences are new as stated but of low novelty: pointwise one-sided analogues are classical (part (B) of Morgan's
 theorem \cite{Mor}, Dzhrbashyan's one-sided theorems \cite[\S2.2]{Hv}, and Demange \cite{Dem}), and the proofs are short modifications of Nazarov's
 argument. (2) only makes the constant of \cite[Theorem~2.4]{N93} explicit and smaller. The Euler-operator lemma and the results that depend on it,
@@ -391,14 +444,16 @@ general we found it only for $f$ that vanish on an interval. As to (9), the dual
 (c) is known (\cite{Bon}); the bound for $K=\{1,\dots,n\}$ is the classical majorant principle for the exponential, and also a case of a theorem of Rogosinski on
 subordinate functions \cite{Rog}. The reduction to one inequality for all heads, the conjecture in (b) and the statements in (d)--(f) are new as far as we can tell; we did not find
 the inequality for $|a_k|$ in (b) in the literature. For Krzy\.z's conjecture see \cite{MSUV}; a proof of it is contained in the recent preprint \cite{Zha}, which we have not checked.
-(10) is new as far as we can tell, except for clusters with one element; its tools are standard.
+(10) is new as far as we can tell, except for clusters with one element; its tools are standard. (11)(a) is an application of Danskin's theorem \cite{Dan}. In the language of
+robust prediction theory the measures with the largest cost are least favourable spectral measures (compare Franke \cite{Fra}); for the $n$-th coefficient of zero-free bounded functions extremal measures with at most $n$ atoms are due to
+Hummel, Scheinberg and Zalcman \cite{HSZ}. The formulas in (11)(a) and (c) and the condition in (d) are new as far as we can tell.
 No published improvement of the logarithmic factor is known.
 
 \noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below and the
 head is spread over many scales, except for the heads in (7) and, for $|F|$ close to $1$, in (8) and (10). The open case that matters for the problem is that of heads with
 many terms in each of many scales. They arise when the far part of the spectral set contains, at many different scales, intervals
 that are much longer than $1/a$, or several short intervals far from each other. For the sets $K$ of the distances of such heads from $N$ the inequality
-$\mathrm{cost}_\mu(K)\le c_0e^{B|K|+A\mu(\mathbb T)}$ in (9)(a) is not known. The conjecture in (9)(b) is open already for sets $K$ with one element, and also for point masses and general $K$. Also open: lacunary heads with a small ratio, such as
+$\mathrm{cost}_\mu(K)\le c_0e^{B|K|+A\mu(\mathbb T)}$ in (9)(a) is not known. By (11)(b) a bound for the measures with the largest cost would be enough. The conjecture in (9)(b) is open already for sets $K$ with one element, and also for point masses and general $K$. Also open: lacunary heads with a small ratio, such as
 $k_j=\lfloor(3/2)^j\rfloor$, when $\frac12\le|F|\le\frac34$ (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
 $F$); Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
 factor $\log\log ab$ in (3).
@@ -407,7 +462,7 @@ factor $\log\log ab$ in (3).
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10).\\
+Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11).\\
 Paper: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$.\par}
 
 \begin{thebibliography}{99}
@@ -426,5 +481,8 @@ Paper: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's
 \bibitem{Rog} W.~Rogosinski, \emph{On the coefficients of subordinate functions}, Proc.\ London Math.\ Soc.\ (2) \textbf{48} (1943), 48--82, DOI 10.1112/plms/s2-48.1.48.
 \bibitem{MSUV} M.~J.~Mart\'in, E.~T.~Sawyer, I.~Uriarte-Tuero, D.~Vukoti\'c, \emph{The Krzy\.z conjecture revisited}, Adv.\ Math.\ \textbf{273} (2015), 716--745, DOI 10.1016/j.aim.2014.12.031; arXiv:1311.7668.
 \bibitem{Zha} T.~Zhang, \emph{A quantitative full degree theorem and a proof of the Krzy\.z conjecture}, arXiv:2612.21364, version~2 (15~December 2026).
+\bibitem{Dan} J.~M.~Danskin, \emph{The theory of max-min, with applications}, SIAM J.\ Appl.\ Math.\ \textbf{14} (1966), no.~4, 641--664, DOI 10.1137/0114053.
+\bibitem{Fra} J.~Franke, \emph{Minimax-robust prediction of discrete time series}, Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{68} (1985), no.~3, 337--364, DOI 10.1007/BF00532645.
+\bibitem{HSZ} J.~A.~Hummel, S.~Scheinberg, L.~Zalcman, \emph{A coefficient problem for bounded nonvanishing functions}, J.\ Anal.\ Math.\ \textbf{31} (1977), 169--190, DOI 10.1007/BF02813302.
 \end{thebibliography}
 \end{document}

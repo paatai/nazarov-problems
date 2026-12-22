@@ -66,7 +66,7 @@ The five numbers (y_1,y_2,y_3,Δ_12,Δ_23) determine (p_1,p_2,p_3,v) up to an is
 
 ## 4. The criterion for one chord
 
-Let p ≠ ±q be two of the points p_i (or any two points of K∩S), x' a further point of K, and
+Let p ≠ q be two of the points p_i (or any two points of K∩S), x' a further point of K, and
 
  m = (p+q)/2, ρ = |p−q|/2, e = (p−q)/(2ρ), z_0 = −m/ρ, b = |z_0| = |p+q|/|p−q|.
 
@@ -107,7 +107,7 @@ For p = p_i, q = p_j, x' = p_k ({i,j,k} = {1,2,3}) elementary computation gives
  ρ² = (1−C_ij)/2, b² = (1+C_ij)/(1−C_ij), v_e = (y_i−y_j)/(2ρ), ζ_a|w| = −(y_i+y_j)/(2ρ), ζ_p = S_ij/(2ρ²|w|),
  √3⟨A_1,ŵ⟩ = [y_k−(y_i+y_j)/2−(C_ik−C_jk)(y_i−y_j)/(4ρ²)]/(ρ|w|), √3⟨A_1,ŵ^⊥⟩ = S/(2ρ²|w|).
 
-In particular the ŵ^⊥-components of A_0 and A_1 are both ≥ 0.
+In particular the ŵ^⊥-components of A_0 and A_1 are both ≥ 0. (If z_0 is a multiple of ŵ, the sign of ŵ^⊥ is chosen such that ⟨A_1,ŵ^⊥⟩ ≥ 0.)
 
 ## 5. The planar maximum
 
@@ -151,7 +151,7 @@ Let p, q be as in Lemma A, b = |p+q|/|p−q| ≤ 0.15, c = ⟨p,q⟩ = −(1−b
 
 *b = 0.* E = M(0;v_e,|w|cos φ)−c_3 ≤ c_3((1−|w|²sin²φ)^{1/2}−1) ≤ 0, and < 0 for almost all φ if w ≠ 0; if w = 0, then E ≤ M̂(0,π/2)−c_3 < 0 (table). So (4.2) is false.
 
-*0 < b ≤ 0.01.* By the table and (5.1), M̂(κ,ϑ) ≤ 0.5937 for κ ≤ 0.01 and 17° ≤ ϑ ≤ 90°. If |v_e| ≥ 0.3, then for |φ| < π/2 the angle ϑ in Section 5 satisfies tan ϑ ≥ 0.3/0.954, ϑ > 17°, and for |φ| ≥ π/2, M ≤ M(κ;v_e,0) ≤ 0.5937. So E ≤ 0.5937+b²−c_3 < 0 for all φ, and W = ∅.
+*0 < b ≤ 0.01.* By the table and (5.1), M̂(κ,ϑ) ≤ 0.5937 for κ ≤ 0.01 and 17° ≤ ϑ ≤ 90°. If |v_e| ≥ 0.3, then for |φ| < π/2 the angle ϑ in Section 5 satisfies tan ϑ ≥ 0.3/0.954, ϑ > 17°, and for |φ| ≥ π/2, M ≤ M(κ;v_e,0) = |v_e|M̂(κ,π/2) ≤ 0.5937. So E ≤ 0.5937+b²−c_3 < 0 for all φ, and W = ∅.
 Let |v_e| < 0.3; so |w| > 0.9539 and |w|² ≥ 0.91. For |φ| ≥ π/2, E ≤ 0.3·0.51+b²−c_3 < 0. Let |φ| < π/2. By (S), v_e²+|w|²cos²φ = 1−|w|²sin²φ, κ ≤ ζ_a^+cos φ+ζ_p sin^+φ, ζ_p ≤ b and (6.1),
 
 (6.2)  E ≤ −0.2716 sin²φ+0.7b sin^+φ−0.25ζ_a^++0.3b² =: E^+.
@@ -190,24 +190,30 @@ Boxes that are not settled are bisected. `cover.cpp`, part B, settles all boxes;
 
 ## 9. The computation
 
-*Programs* (folder `code_A/`): `planar.py` (closed form of V, ball arithmetic), `make_table.py` (table and (S); 70 seconds), `cover.cpp` (Lemmas A and B). To repeat everything:
+*Programs* (folder `code_A/`): `planar.py` (closed form of V, ball arithmetic), `make_table.py` (table and (S); one minute), `cover.cpp` (Lemmas A and B). To repeat everything:
 
     python3 make_table.py                       # writes table.bin, table_log.txt
-    g++ -O2 -ffp-contract=off -o cover cover.cpp
-    ./cover A ; ./cover B
+    g++ -O2 -march=native -ffp-contract=off -o cover cover.cpp
+    ./cover A ; ./cover B                        # 3 seconds; about 14 minutes
 
 *What is rigorous.* The table is certified in ball arithmetic. In `cover.cpp` the data of a box (y_i, r_i, S_ij, C_ij, ρ, b, v_e, |w|, ζ_a, ζ_p, A_0, A_1) are computed in interval arithmetic with outward rounding. The circle of directions φ is divided into cells (2° for Lemma B, cells proportional to b near φ = 0 for Lemma A). On each cell E^+ is an upper bound of (4.4): κ is replaced by its upper bound, (v_e,τ) by the larger values, and M by the table. Two bounds are used and the smaller one is taken: M ≤ (v_e²+τ²)^{1/2}M̂ at the largest v_e, τ, and M ≤ (1−|w|²sin²φ)^{1/2}·max M̂ over the range of ϑ. R² is the tabulated upper bound of m. N(ω*) is bounded from below cell by cell: for fixed φ the quantity 1/ϱ(φ) is a quotient of two affine functions of A and also of R(ω*)ω*, with a positive denominator, so its maximum over a rectangle for A and over a triangle that contains the arc cell of ω* is attained at vertices. W contains all cells with E^+ > −10^{−9}; the comparison is P(1+10^{−9})+10^{−10} < N(1−10^{−9}), and the rounding errors of these sums (fewer than 10³ terms of size ≤ 10³) are much smaller.
 
 *Results.*
 
-RESULTS_PLACEHOLDER
+| part | boxes | settled by | result |
+|---|---|---|---|
+| table, (S) | 327691 nodes; 33000 boxes for (S) | | all certified; dV*/dκ < −0.0214 |
+| A | 19152 | W = ∅: 6506, P < N: 4432 | Lemma A verified, 3 seconds |
+| B | 19702837 (smallest side 0.0032) | outside the set: 1831421, rule (ii): 214521, Lemma A: 204047, W = ∅: 1056921, P < N: 6544509 | Lemma B verified, 14 minutes on one core |
 
-*Independent checks (not used).* `sup_given_contacts.py`: the largest value of |g|/((c_3/2)D) found for D < 2 by direct optimisation of polytopes was 0.95 (thin triangles with β = 0.1; β = π minus the largest central angle), 0.84 for the regular triangle, and less for four contact points. A floating-point version of the criterion for 2.25·10⁶ random triples outside the range of Lemma A gave P/N ≤ 0.52. The coordinate formulas of Section 4 agree with vector geometry for 2000 random triples to 10^{−12}. The closed form of V agrees with Gauss quadrature to 10^{−12}.
+(The remaining boxes were bisected; in part A some boxes are discarded because they violate the condition on α.) Outputs: `table_log.txt`, `cover_A_output.txt`, `cover_B_output.txt`. The file `table.bin` (md5 116fe53e7e87dbfb009892398f8639ae) is not stored; `make_table.py` writes it. As a test of the program the constant c_3/2 in the claim was replaced by a smaller one: with the factor 0.99 part A fails (it must, since the constant is sharp for b → 0), and with the factor 0.90 part B leaves boxes of side 0.01 open near the regular triangle.
+
+*Independent checks (not used).* `sup_given_contacts.py`: the largest value of |g|/((c_3/2)D) found for D < 2 by direct optimisation of polytopes was 0.95 (thin triangles with β = 0.1; β = π minus the largest central angle), 0.84 for the regular triangle, and less for four contact points (50 random quadruples). A floating-point version of the criterion for 2.25·10⁶ random triples outside the range of Lemma A gave P/N ≤ 0.52. The coordinate formulas of Section 4 agree with vector geometry for 2000 random triples to 10^{−12}. The closed form of V agrees with Gauss quadrature to 10^{−12}, and the formula for dV*/dκ with a difference quotient. `check_ball.py` tests Lemma 1, (4.3) and f ≤ m on random polytopes; `check_planar.py` compares the table with 60000 random polygons Q (largest value of centroid functional minus bound: −4·10^{−5}).
 
 ## 10. What stays open, and why the proof stops at d = 3
 
 * **d ≥ 5.** The constant is larger than c_d/2 (known, `targets/centroid-circumcentre-3/constructor_A.md`, Proposition 4 (iii)). There the extremal bodies have three or more contact points.
-* **d = 4.** It is not known whether Δ_4 = c_4/2 = 0.34482…. The best bodies over a regular contact triangle give 0.3432. A proof has to separate two numbers that differ by 0.5 per cent. The criterion of Section 4 has an analogue in every dimension (weight r^{d−2}, exponent 1/(d−1) in Ball's theorem), but it loses more than this: for d = 3 and the regular triangle it needs about half of the gap of 16 per cent.
+* **d = 4.** It is not known whether Δ_4 = c_4/2 = 0.34482…. The best bodies over a regular contact triangle give 0.3432 (`targets/centroid-circumcentre-3`, Section 6). Over other contact triangles the numerical values, divided by c_4/2, fall from 0.995 (regular triangle) to about 0.9 (β between 0.4 and 0.6) and rise again to 1 for β → 0 (`code_A/dimension_four.py`; only bodies that are thin around the space spanned by the triangle and one orthogonal direction; lower bounds). So c_4/2 is possible, but a proof has to separate two numbers that differ by 0.5 per cent at the regular triangle. The criterion of Section 4 has an analogue in every dimension (weight r^{d−2}, exponent 1/(d−1) in Ball's theorem), but it loses more than this: for d = 3 and the regular triangle it needs about half of the gap of 16 per cent.
 * The method gives a little more for d = 3: K may be any convex body in B(0,1) that contains 0 and three points p_i as in Section 3; K need not contain other contact points.
 
 ## 11. Match with the sheet

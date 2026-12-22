@@ -1,0 +1,21 @@
+n 14 c_n 0.95923534 min b_j>0 True max b_j/(n sqrt j) 0.773039
+  k 2 nu mu^2 0.1656804734 series 0.1656804734 gamma=0 for 2j<k: True gamma>0: True
+  k 4 nu mu^2 0.01514792899 series 0.01514792899 gamma=0 for 2j<k: True gamma>0: True
+  k 6 nu mu^2 0.002211256936 series 0.002211256936 gamma=0 for 2j<k: True gamma>0: True
+  k 8 nu mu^2 0.0004446561603 series 0.0004446561602 gamma=0 for 2j<k: True gamma>0: True
+  k 10 nu mu^2 0.000112298367 series 0.0001122983669 gamma=0 for 2j<k: True gamma>0: True
+  k 12 nu mu^2 3.362582483e-5 series 3.362582472e-5 gamma=0 for 2j<k: True gamma>0: True
+n 25 c_n 0.97850215 min b_j>0 True max b_j/(n sqrt j) 0.92737
+  k 2 nu mu^2 0.08680555556 series 0.08680555556 gamma=0 for 2j<k: True gamma>0: True
+  k 4 nu mu^2 0.002496301775 series 0.002496301775 gamma=0 for 2j<k: True gamma>0: True
+  k 6 nu mu^2 0.0001282467961 series 0.0001282467961 gamma=0 for 2j<k: True gamma>0: True
+  k 8 nu mu^2 9.951820348e-6 series 9.951820348e-6 gamma=0 for 2j<k: True gamma>0: True
+  k 10 nu mu^2 1.047489911e-6 series 1.047489911e-6 gamma=0 for 2j<k: True gamma>0: True
+  k 12 nu mu^2 1.395445037e-7 series 1.395445037e-7 gamma=0 for 2j<k: True gamma>0: True
+n 60 c_n 0.99141679 min b_j>0 True max b_j/(n sqrt j) 1.04402
+  k 2 nu mu^2 0.03447285263 series 0.03447285263 gamma=0 for 2j<k: True gamma>0: True
+  k 4 nu mu^2 0.0001723179411 series 0.0001723179411 gamma=0 for 2j<k: True gamma>0: True
+  k 6 nu mu^2 1.680617766e-6 series 1.680617766e-6 gamma=0 for 2j<k: True gamma>0: True
+  k 8 nu mu^2 2.680038391e-8 series 2.680038391e-8 gamma=0 for 2j<k: True gamma>0: True
+  k 10 nu mu^2 6.228040368e-10 series 6.228040368e-10 gamma=0 for 2j<k: True gamma>0: True
+  k 12 nu mu^2 1.955280104e-11 series 1.955280104e-11 gamma=0 for 2j<k: True gamma>0: True

@@ -1,0 +1,3 @@
+1. room: 18 sites, longest passage uses 18 of them, number of longest passages 4
+2. flat face: 72 random paths tested (d = 2 and 3), failures 0
+3. exact surgery: 150 random boxes with a unique longest filling and a place, failures 0

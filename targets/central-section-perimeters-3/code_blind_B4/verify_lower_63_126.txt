@@ -1,0 +1,7 @@
+bin 70 [0.92701,0.93201] ell -0.7900 ok boxes 1514606
+bin 80 [0.97701,0.98201] ell -1.0210 ok boxes 1599525
+bin 90 [1.02701,1.03200] ell -1.2712 ok boxes 2309396
+bin 100 [1.07700,1.08200] ell -1.5479 ok boxes 3086861
+bin 110 [1.12700,1.13200] ell -1.8401 ok boxes 1073688
+bin 120 [1.17701,1.18201] ell -2.0788 ok boxes 209494
+VERIFIED: 127 bins, cells 36818, boxes 106724192, depth 6, failures 0

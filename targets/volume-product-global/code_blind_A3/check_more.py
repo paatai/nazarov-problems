@@ -33,4 +33,7 @@ def main():
                 if ok and v > best[0]: best = (v, f"q={q} {nm}")
                 if nm in ("l_1.0-sum", "l_1.2-sum"): tab[(q, nm)] = f"{v:.2f}" if ok else "-"
         print(f"n={n:3d}: {good} bodies pass the invariance test, {bad} do not; largest n^2 D(M)/delta = {best[0]:.2f} ({best[1]}); l_1-sum, q=1, 2, n/2: {', '.join(tab[(q, 'l_1.0-sum')] for q in (1, 2, n//2))}; near the ball, degree 4: {6*n*n/((n+3)*(n+4)):.2f}", flush=True)
-if __name__ == "__main__": main()
+def limit():                                        # l_1-sum with q = n/2; formal limits: n^2 D(M) -> 9/2, delta -> (log 2)/2, quotient -> 9/log 2
+    for n in (200, 400, 800):
+        D, d, _ = run(n//2, n//2, *lsum(1.0, 1.0)); print(f"l_1-sum, q=n/2, n={n:3d}: n^2 D(M) = {n*n*D:.4f} (limit 4.5), delta = {d:.4f} (limit {np.log(2)/2:.4f}), n^2 D/delta = {n*n*D/d:.3f} (limit {9/np.log(2):.3f})", flush=True)
+if __name__ == "__main__": main(); limit()

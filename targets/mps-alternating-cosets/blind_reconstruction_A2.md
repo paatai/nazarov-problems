@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1) of `blind_statements_A2.md` — problem N138, second result
 
-Tuesday 22 December 2026, times in Pacific time. Start 12:34. Statements: `blind_statements_A2.md`, md5 ce022b9128e148d1cb57e13d1417af56.
+Tuesday 22 December 2026, times in Pacific time. Start 12:34; first version with complete proofs 12:38; read again line by line and completed 12:51–12:54. The statements and the proofs in Sections 1–4 did not change after 12:38. Statements: `blind_statements_A2.md`, md5 ce022b9128e148d1cb57e13d1417af56.
 
 **What I read.** The statement file, the common rules, my own report `blind_reconstruction_A.md` on the first result (called [A] below), and `paper/mps-inequality/main.tex` ([P]). The hints `blind_hints_A2.md` were **not** opened: level 1. No constructor file, audit, sketch or code of the target folder was opened, and not the companion paper that [P] cites as [Iv2].
 
@@ -108,4 +108,25 @@ This proves Lemma 2 and Theorem 2.
 
 The residues of Λ ⊂ ℤ∪(θ+ℤ) are 0 and θ. They lie in an arc of length η = min{θ,1−θ} < ½. Theorem 2 gives the inequality with c(θ,Q) = c(η,Q). ∎
 
-(To be completed: remarks, numerical tests, literature.)
+## 5. Special cases and remarks
+
+1. *η = 0* is the case of one coset of ℤ, a consequence of the theorem of McGehee, Pigno and Smith. The theorem of Nazarov for lengths > 1 does not apply for η > 0, because the gaps may be 1.
+2. *Where η < ½ is used:* only in Kadec's theorem, that is, in (3.1). For η → ½ its constant κ tends to 1, and the constant of the proof tends to 0. This agrees with the remark in the statement file that the lower L² bound can fail for η ≥ ½. (In [A] the gap 3/2 is allowed, but there the changes of the coset are lacunary, and other interpolating functions are used.)
+3. *The density condition* is used only to replace the weights 1/j by 1/λ_j. Without it the proof gives the inequality with the weights 1/(λ_j−λ_1+1).
+4. *The 1-separation* is used only for the distinctness of the integers n_j and for Ingham's inequality. **It can be dropped** (one reader so far): *for 0 ≤ ℓ < ¼ there is C(ℓ) with Σ_j|a_j|/λ_j ≤ C(ℓ)∫_I|Σ_ja_je(λ_jt)|dt for all λ_j = n_j+δ_j with distinct integers n_j ≥ 1 and |δ_j| ≤ ℓ.* In Section 2 only the frequencies λ < 2^{j₀} need another argument. Take N = 2^{j₀} in 3.4 and replace 𝓡 by {n ≥ 1 : μ_n < 2N} and w by a unit vector. D is positive and at least D_* at these μ_n, and |D(x)|/D_* ≤ C(N)(1+|x|)^{−2} on ½+ℤ. So the same formula gives F with ‖F‖_∞ ≤ C(N), E(μ_n) = D(μ_n)/D_* ≥ 1 for one n ∈ 𝓡 and E(μ_l) = 0 for all other l ≥ 1. Hence |a_λ| ≤ |∫_IfF| ≤ C(N)∫_I|f| for λ = μ_n.
+5. *Relation to [P].* Corollary 3 answers Question 9.4(a) of [P] for θ ≠ ½ and for sets with λ_j−λ_1 ≤ Qj, with a constant that depends on Q. Theorem 2 with Q = G answers Question 9.4(b) (all gaps at most G) for the sets whose residues lie in an arc of length η < ½. In both cases the number and the length of the runs are arbitrary.
+6. *What the proof really needs* is a Riesz basis {e_{μ_n}} of L²(I) with μ_n = n for n ≤ 0 and with bounded μ_n−n. So other theorems on Riesz bases of exponentials could replace Kadec's theorem. I have not carried this out.
+
+## 6. Numerical tests (evidence only; no proof uses them)
+
+`code_blind_A/kadec_dual.py`, `kadec_dual.txt` (my code folder for the first result; one process). ℓ = 0.1, 0.2, 0.24; δ_n random, a step ±ℓ in the middle of the block, or two residues ±ℓ with random runs.
+1. *Lemma 2, one block,* N = 64, 256, 512, three phase patterns: N^{1/2}‖F‖₂ and ‖F‖_∞ do not depend on N; the largest values are 6.89, 6.95, 6.96 and 10.07, 10.06, 10.06 (ℓ = 0.24, a step in the bad direction). The errors in (b) are at most 2·10⁻⁴ (quadrature).
+2. *All blocks from 2⁴ to 2^J,* J = 7, 8, 9, 10, alternating phases: Σ_jE_j(λ) = u_λ/λ up to 2·10⁻⁴, so there is no leakage; with εC₁ = 0.1 the largest relative error of T is between 0.07 and 0.15 and sup|T| is between 4.8 and 6.5. As a control, outer functions with the frequencies −k in place of k give errors that grow with J, from 0.27 to 0.69.
+
+## 7. Literature (searched after the proofs were written down, 12:44–12:46)
+
+The search is the one of [A], Section 8 (14 queries on arXiv, among them Kadec's theorem and Riesz bases of exponentials together with L¹ norms and Hardy's inequality, and one web search). No text from an older copy of this repository appeared. I found no statement like Theorem 2 or Corollary 3; the case of the length 1 is called open in arXiv:2311.17714 and arXiv:2409.07093. Known tools: Kadec's theorem (1964), the theorem of Paley and Wiener, the construction of McGehee, Pigno and Smith (1981). The combination, in particular the decay factor from frequencies on the free half-line, is *new as far as I can tell*.
+
+## 8. Summary
+
+**Theorem 2: VALID. Corollary 3: VALID.** No correction. **Route:** (1) λ_j = n_j+δ_j with |δ_j| ≤ η/2 < ¼, weights 1/λ_j; (2) Kadec's theorem solves the interpolation problem of each dyadic block exactly at all frequencies, with the L² bound C2^{−j/2}; (3) multiplication of the transform by D(x)/D(2^{j+1}), a change of the frequencies on the negative half-line only, gives ‖F_j‖_∞ ≤ C and the decay (2^j/x)² without any leakage; the pointwise bound 3.2 on the negative half-line, which is needed near the singular points of D, follows from Kadec's theorem itself; (4) the outer functions of McGehee, Pigno and Smith, as in [A]; (5) Ingham's inequality for boundedly many small frequencies.

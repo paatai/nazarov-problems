@@ -14,7 +14,7 @@ def run(ang, budget, note='', maxnodes=6000):
 
 
 if __name__ == '__main__':
-    part = sys.argv[1]                      # control, pent, quad
+    part = sys.argv[1]                      # control, pent, quad, quad165
     if part == 'control':
         print('controls: these shapes tile an equilateral triangle, so they must stay alive')
         killed = 0
@@ -40,4 +40,6 @@ if __name__ == '__main__':
                     (60, 75, 90, 135), (60, 72, 96, 132)):
             run(ang, 9)
         run((60, 60, 150, 90), 9, 'expected: the proof uses three corners at one vertex that come from different rays')
-        # (30,45,120,165) and (30,45,165,120): local_search_barrier.py Q
+        # (30,45,120,165): local_search_barrier.py Q
+    if part == 'quad165':                   # slow (many fillings of the open angles)
+        run((30, 45, 165, 120), 9)

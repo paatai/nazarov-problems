@@ -1,0 +1,9 @@
+max errors: {'c43': '1.3e-7', 'l41': '1.46e-25', 'l42': '4.72e-25', 'l51': '2.82e-14', 'f52': '3.6e-5', 'W': '2.53e-25', 'n0': '5.12e-9'}
+(5.1), interpolation of the matrix Delta (values and derivatives), max error (step 1e-6): 3.17e-10
+Lemma 5.3: min of V(1.07t)/V(t)-1 over 90 values of x in [-7.2,5.6] and 7 values of t: 0.001017
+a=0.01: min Im N on the real grid [-12,10]: 9.583e-6; on a grid in the upper half plane: 0.0006469
+a=0.3: min Im N on the real grid [-12,10]: 4.61e-6; on a grid in the upper half plane: 0.0003044
+a=1.0: min Im N on the real grid [-12,10]: 7.603e-8; on a grid in the upper half plane: 0.0002997
+a=4.0: min Im N on the real grid [-12,10]: 1.475e-12; on a grid in the upper half plane: 0.0005461
+a=15.0: min Im N on the real grid [-12,10]: 6.555e-23; on a grid in the upper half plane: 0.0007997
+a=40.0: min Im N on the real grid [-12,10]: 1.238e-39; on a grid in the upper half plane: 0.0007906

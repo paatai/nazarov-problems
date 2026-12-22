@@ -34,6 +34,12 @@ def certificate_w(fn):
     for sh in ((dh + 1,), (gi + 1, gj), (pi + 1, pj + 1), (ei + 1, ej + 1)): n = int(np.prod(sh)); out.append(v[k:k + n].reshape(sh)); k += n
     assert k == len(v); return MultW(v[0], *out)
 
+def certificate_y(fn):
+    """certificate_56c.txt: header line with the degrees, multipliers are polynomials in y = log rho"""
+    L = [l for l in open(fn) if l[0] != '#']; DH, JM, DG, PY, PJ, EY, EJ = map(int, L[0].split()[1:]); v = np.array([float(x) for x in L[1:] if x.strip()]); k = 1; out = []
+    for sh in ((DH + 1,), (DG + 1, JM), (PY + 1, PJ + 1), (EY + 1, EJ + 1)): n = int(np.prod(sh)); out.append(v[k:k + n].reshape(sh)); k += n
+    assert k == len(v); return Mult(v[0], *out)
+
 def certificate(fn):
     v = np.loadtxt(fn); assert len(v) == 41
     return Mult(v[0], v[1:5], v[5:17].reshape(3, 4), v[17:29].reshape(3, 4), v[29:41].reshape(3, 4))

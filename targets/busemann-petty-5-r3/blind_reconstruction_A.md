@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A: target `busemann-petty-5-r3` (Problem 5 of Busemann and Petty in ℝ³)
 
-**Log (Pacific time, 22 December 2026).** 12:14 start. Read: the rules, `blind_statements_A.md` (md5 45229a4e784a4751b24f06c1c77bd87e) and the sheet `problems/N112-*/problem.tex`. Everything in this version was found at level 1. @@LOG@@
+**Log (Pacific time, 22 December 2026).** 12:14 start. Read: the rules, `blind_statements_A.md` (md5 45229a4e784a4751b24f06c1c77bd87e) and the sheet `problems/N112-*/problem.tex`. Everything in this version was found at level 1. First version saved at 12:33. The energy identity (6.1) for claim A was found and tested before 12:37. At 12:54 the file `blind_hints_A.md` has not been opened.
 
 ## 0. Verdicts
 
 | Claim | Verdict | Level | Remarks |
 |---|---|---|---|
-| **A** | @@A@@ | | |
+| **A** | **OPEN** in this version; a route is in Section 6 | 1 | energy identity (6.1), spectral gap 16/9, closeness to a ball |
 | **B1** | **PROVED** | 1 | the constant is that of the extremal systems of equiangular lines |
 | **B2** | **PROVED** | 1 | from B1 and its case of equality |
 | **B3** | **PROVED** | 1 | the argument gives 1.28400 |
@@ -76,4 +76,6 @@ Equality implies q = ¾, so K is an ellipsoid. Isotropy of S was not used. ∎
 
 ## 6. Claim A
 
-@@A6@@
+Let S_K have the density f, f·h⁴ = (C/π)²w, and let α(u) be the angle between u and y = ∇h(u). The substitution x = y/|y|, dx = hf|y|^{−3}du gives the identity
+ (6.1) ∫|∇ρ²|²dx = 4(C/π)²∫w·sec α·|∇(1/h)|²du
+(test: `code_blind_A/energy.py`). By (1) and the Funk–Hecke formula the spherical harmonic components satisfy (ρ²)_l = (C/π)(1/h)_l/P_l(0), and P_2(0)² = 1/4, P_4(0)² = 9/64, P_l(0)² < 9/64 for l ≥ 6. If 1/h has no component of degree 2 (this can be reached by a linear map), then the left side is ≥ (64/9)(C/π)²∫|∇(1/h)|². So with w ≤ 3/2 the claim follows as soon as sec α < 32/27 everywhere. The missing part in this version: the bound for sec α in a suitable position.

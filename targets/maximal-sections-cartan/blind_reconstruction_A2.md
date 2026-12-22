@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2: convex bodies with the symmetry of Cartan's cubic, near the ball in the Hausdorff metric (N110)
 
-Source: `blind_statements_A2.md` (md5 ba683a79ee53adc0f22bb9ada0f22db4). Read at 12:21 PT, first version 12:26 PT, 22 December 2026. Level 1: the hints file was not opened. Part 1 means `blind_reconstruction_A.md`; its numbers are quoted as (I.3.3) etc.
+Source: `blind_statements_A2.md` (md5 ba683a79ee53adc0f22bb9ada0f22db4). Read at 12:21 PT, first version 12:26 PT, final version 12:54 PT, 22 December 2026. Level 1: the hints file was not opened. Part 1 means `blind_reconstruction_A.md`; its numbers are quoted as (I.3.3) etc.
 
 ## Verdicts
 
@@ -13,7 +13,7 @@ Source: `blind_statements_A2.md` (md5 ba683a79ee53adc0f22bb9ada0f22db4). Read at
 | 3 (exact formula for the mean of P_K - A_K) | VALID | complete proof (Section 1) |
 | 4 (cohomogeneity one) | VALID | complete proof (Section 5); Münzner, Cartan and Aleksandrov quoted as in part 1 |
 
-Question (b): not decided, see Section 6.
+Question (b): for m = 2 closeness can be omitted (part 3, `blind_reconstruction_A3.md`); for m = 1, 4, 8 not decided, see Section 6.
 
 ## 0. Conventions
 
@@ -109,8 +109,9 @@ Sections 7.1-7.3 of part 1 do not use any smoothness: 7.1 (if P_K = M_K, then K 
 
 ## 6. Question (b)
 
-Not decided. For every invariant K with P_K and M_K constant, (4.1) and (1.1) (first equality) hold without closeness, that is
+*m = 2.* Yes: by `blind_reconstruction_A3.md` every SU(3)-invariant convex body in ℝ⁸ with P_K and M_K constant is a ball. So in Claim 4 no closeness is needed for d = 8.
+*m = 1, 4, 8.* Not decided. For every invariant K with P_K and M_K constant, (4.1) and the equality in (1.1) hold without closeness, that is
 
 κ_nE[ρ^n((1+|∇ρ|²/ρ²)^{1/2}-1)] = E(D)-ℓ_m(D), D = M_K-A_K.
 
-I have no proof that this is impossible for bodies far from the ball, and no example. In general it is an open question whether M_K ≡ c_1 and P_K ≡ c_2 with c_1 < c_2 are compatible (Nazarov, Ryabogin, Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections*, arXiv:1112.3976, Introduction: "in any dimension d ≥ 3, it is not even known").
+I have no proof that this is impossible for bodies far from the ball, and no example; numerical values for m = 1 are given in Section 8 of part 1. In general it is an open question whether M_K ≡ c_1 and P_K ≡ c_2 with c_1 < c_2 are compatible (Nazarov, Ryabogin, Zvavitch, arXiv:1112.3976, Introduction).

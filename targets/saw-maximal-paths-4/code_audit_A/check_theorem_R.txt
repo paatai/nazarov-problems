@@ -1,0 +1,7 @@
+1  key step: 1234 maximal paths, all paths in O are maximal (more than one path in O in 1068 cases): OK
+2  moves: 23040 cut paths from paths without shortcuts (d=2,3,4), all different and in O; moves of type (F) used 2532 times: OK
+3  d=2: log10 q_0 = -71.7, condition of Lemma 3(b) holds; k_n >= n/(50d) for n >= 1805
+3  d=3: log10 q_0 = -144.9, condition of Lemma 3(b) holds; k_n >= n/(50d) for n >= 1215
+3  d=4: log10 q_0 = -239.7, condition of Lemma 3(b) holds; k_n >= n/(50d) for n >= 1225
+3  d=5: log10 q_0 = -355.6, condition of Lemma 3(b) holds; k_n >= n/(50d) for n >= 1505
+ALL CHECKS PASSED

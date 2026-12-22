@@ -1,0 +1,37 @@
+n= 12 q=  1 l_1.5-sum  n^2 D/delta = 4.1645, 4.1645, 4.1645   largest relative difference of D or delta: 2.6e-06
+n= 12 q=  1 l_4-sum    n^2 D/delta = 1.4811, 1.4811, 1.4811   largest relative difference of D or delta: 8.1e-10
+n= 12 q=  1 product    n^2 D/delta = 0.3464, 0.3464, 0.3464   largest relative difference of D or delta: 2.9e-10
+n= 12 q=  2 l_1.5-sum  n^2 D/delta = 4.2754, 4.2754, 4.2754   largest relative difference of D or delta: 9.4e-09
+n= 12 q=  2 l_4-sum    n^2 D/delta = 1.8798, 1.8798, 1.8798   largest relative difference of D or delta: 7.8e-10
+n= 12 q=  2 product    n^2 D/delta = 0.5161, 0.5161, 0.5161   largest relative difference of D or delta: 3.3e-09
+n= 12 q=  6 l_1.5-sum  n^2 D/delta = 4.3790, 4.3790, 4.3790   largest relative difference of D or delta: 7.0e-11
+n= 12 q=  6 l_4-sum    n^2 D/delta = 2.4653, 2.4653, 2.4653   largest relative difference of D or delta: 9.9e-11
+n= 12 q=  6 product    n^2 D/delta = 0.8651, 0.8651, 0.8651   largest relative difference of D or delta: 1.8e-07
+n= 20 q=  1 l_1.5-sum  n^2 D/delta = 4.8086, 4.8086, 4.8085   largest relative difference of D or delta: 1.3e-05
+n= 20 q=  1 l_4-sum    n^2 D/delta = 1.4766, 1.4766, 1.4766   largest relative difference of D or delta: 1.3e-09
+n= 20 q=  1 product    n^2 D/delta = 0.2270, 0.2270, 0.2270   largest relative difference of D or delta: 3.0e-10
+n= 20 q=  2 l_1.5-sum  n^2 D/delta = 5.0957, 5.0957, 5.0957   largest relative difference of D or delta: 4.2e-08
+n= 20 q=  2 l_4-sum    n^2 D/delta = 1.8191, 1.8191, 1.8191   largest relative difference of D or delta: 1.0e-09
+n= 20 q=  2 product    n^2 D/delta = 0.3152, 0.3152, 0.3152   largest relative difference of D or delta: 2.8e-09
+n= 20 q= 10 l_1.5-sum  n^2 D/delta = 5.5062, 5.5062, 5.5062   largest relative difference of D or delta: 1.8e-10
+n= 20 q= 10 l_4-sum    n^2 D/delta = 2.6261, 2.6261, 2.6261   largest relative difference of D or delta: 2.4e-10
+n= 20 q= 10 product    n^2 D/delta = 0.5868, 0.5868, 0.5868   largest relative difference of D or delta: 1.1e-06
+n= 50 q=  1 l_1.5-sum  n^2 D/delta = 5.3829, 5.3819, 5.3818   largest relative difference of D or delta: 2.2e-04
+n= 50 q=  1 l_4-sum    n^2 D/delta = 1.5211, 1.5211, 1.5211   largest relative difference of D or delta: 2.7e-08
+n= 50 q=  1 product    n^2 D/delta = 0.1199, 0.1199, 0.1199   largest relative difference of D or delta: 1.5e-09
+n= 50 q=  2 l_1.5-sum  n^2 D/delta = 5.8797, 5.8797, 5.8797   largest relative difference of D or delta: 7.1e-07
+n= 50 q=  2 l_4-sum    n^2 D/delta = 1.7996, 1.7996, 1.7996   largest relative difference of D or delta: 2.0e-09
+n= 50 q=  2 product    n^2 D/delta = 0.1542, 0.1542, 0.1542   largest relative difference of D or delta: 3.6e-09
+n= 50 q= 25 l_1.5-sum  n^2 D/delta = 6.9533, 6.9533, 6.9533   largest relative difference of D or delta: 1.2e-09
+n= 50 q= 25 l_4-sum    n^2 D/delta = 2.7352, 2.7352, 2.7352   largest relative difference of D or delta: 5.3e-10
+n= 50 q= 25 product    n^2 D/delta = 0.2559, 0.2559, 0.2558   largest relative difference of D or delta: 2.8e-05
+n=200 q=  1 l_1.5-sum  n^2 D/delta = 5.7048, 5.6545, 5.6466   largest relative difference of D or delta: 1.1e-02
+n=200 q=  1 l_4-sum    n^2 D/delta = 1.5794, 1.5794, 1.5793   largest relative difference of D or delta: 6.7e-05
+n=200 q=  1 product    n^2 D/delta = 0.0529, 0.0529, 0.0529   largest relative difference of D or delta: 8.1e-07
+n=200 q=  2 l_1.5-sum  n^2 D/delta = 6.2602, 6.2588, 6.2585   largest relative difference of D or delta: 2.8e-04
+n=200 q=  2 l_4-sum    n^2 D/delta = 1.8262, 1.8262, 1.8262   largest relative difference of D or delta: 1.5e-05
+n=200 q=  2 product    n^2 D/delta = 0.0647, 0.0647, 0.0647   largest relative difference of D or delta: 2.6e-04
+n=200 q=100 l_1.5-sum  n^2 D/delta = 7.9034, 7.9034, 7.9034   largest relative difference of D or delta: 7.5e-08
+n=200 q=100 l_4-sum    n^2 D/delta = 2.7759, 2.7759, 2.7759   largest relative difference of D or delta: 3.3e-08
+n=200 q=100 product    n^2 D/delta = 0.0650, 0.0649, 0.0647   largest relative difference of D or delta: 3.9e-03
+largest relative difference in the table: 1.1e-02

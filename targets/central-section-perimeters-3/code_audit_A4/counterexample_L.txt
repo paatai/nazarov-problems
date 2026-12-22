@@ -1,17 +1,22 @@
-t=0.6630: rho0 1.14000  perimeter/(2 pi) 1.0000000  a(S) -1.86412  table L -1.7979  a(S)-L -0.0662 | convex (max cross 1.1e-16), min edge distance 0.5779, rho in [0.5779,1.1572], min of rho(r+90)-beta(rho(r)) -5.0e-02
-t=0.6051: rho0 1.15000  perimeter/(2 pi) 1.0000000  a(S) -1.89224  table L -1.8230  a(S)-L -0.0693 | convex (max cross 1.1e-16), min edge distance 0.5959, rho in [0.5959,1.1500], min of rho(r+90)-beta(rho(r)) 1.0e-09
-t=0.4730: rho0 1.17000  perimeter/(2 pi) 1.0000000  a(S) -1.95671  table L -1.8610  a(S)-L -0.0957 | convex (max cross -5.6e-17), min edge distance 0.6356, rho in [0.6356,1.1700], min of rho(r+90)-beta(rho(r)) 1.0e-09
-t=0.3082: rho0 1.19000  perimeter/(2 pi) 1.0000000  a(S) -2.03526  table L -1.8523  a(S)-L -0.1829 | convex (max cross 8.3e-17), min edge distance 0.6835, rho in [0.6835,1.1900], min of rho(r+90)-beta(rho(r)) 1.0e-09
-t=0.1378: rho0 1.20500  perimeter/(2 pi) 1.0000000  a(S) -2.10738  table L -1.8316  a(S)-L -0.2758 | convex (max cross 5.6e-17), min edge distance 0.7320, rho in [0.7320,1.2050], min of rho(r+90)-beta(rho(r)) 1.0e-09
-rhombus: rho0 1.21136  perimeter/(2 pi) 1.0000000  a(S) -2.14386  table L -1.8230  a(S)-L -0.3209 | convex (max cross -2.4e+00), min edge distance 0.7712, rho in [0.7712,1.2114], min of rho(r+90)-beta(rho(r)) 2.5e-06
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  I = lambda lo, hi: quad(lambda r: (rho(r) - r0) / abs(np.sin(r)), lo, hi, limit=200)[0]
+t=0.6630: rho0 1.14000  perimeter/(2 pi) 1.0000000  a(S) -1.86412  table L -1.7979  a(S)-L -0.0662 | convex (smallest turning angle -0.000 deg), min edge distance 0.5779, rho in [0.5779,1.1572], min of rho(r+90)-beta(rho(r)) -5.0e-02
+t=0.6051: rho0 1.15000  perimeter/(2 pi) 1.0000000  a(S) -1.89224  table L -1.8230  a(S)-L -0.0693 | convex (smallest turning angle -0.000 deg), min edge distance 0.5959, rho in [0.5959,1.1500], min of rho(r+90)-beta(rho(r)) 1.0e-09
+t=0.4730: rho0 1.17000  perimeter/(2 pi) 1.0000000  a(S) -1.95671  table L -1.8610  a(S)-L -0.0957 | convex (smallest turning angle 0.000 deg), min edge distance 0.6356, rho in [0.6356,1.1700], min of rho(r+90)-beta(rho(r)) 1.0e-09
+t=0.3082: rho0 1.19000  perimeter/(2 pi) 1.0000000  a(S) -2.03526  table L -1.8523  a(S)-L -0.1829 | convex (smallest turning angle -0.000 deg), min edge distance 0.6835, rho in [0.6835,1.1900], min of rho(r+90)-beta(rho(r)) 1.0e-09
+t=0.1378: rho0 1.20500  perimeter/(2 pi) 1.0000000  a(S) -2.10738  table L -1.8316  a(S)-L -0.2758 | convex (smallest turning angle -0.000 deg), min edge distance 0.7320, rho in [0.7320,1.2050], min of rho(r+90)-beta(rho(r)) 1.0e-09
+rhombus: rho0 1.21136  perimeter/(2 pi) 1.0000000  a(S) -2.14386  table L -1.8230  a(S)-L -0.3209 | convex (smallest turning angle 79.080 deg), min edge distance 0.7712, rho in [0.7712,1.2114], min of rho(r+90)-beta(rho(r)) 2.5e-06
 optimized polygons (search_lower.py; coordinates rounded, last free coordinate adjusted to the perimeter)
-mu .56: rho0 1.10000  perimeter/(2 pi) 0.9999814  a(S) -1.57797  table L -1.5623  a(S)-L -0.0157 | convex (max cross 7.7e-06), min edge distance 0.5379, rho in [0.6257,1.1652], min of rho(r+90)-beta(rho(r)) 1.2e-04
-mu .56: rho0 1.13000  perimeter/(2 pi) 0.9999945  a(S) -1.81960  table L -1.7399  a(S)-L -0.0797 | convex (max cross 4.4e-05), min edge distance 0.4861, rho in [0.5873,1.1493], min of rho(r+90)-beta(rho(r)) 1.5e-03
-mu .56: rho0 1.14000  perimeter/(2 pi) 0.9999994  a(S) -1.84200  table L -1.7979  a(S)-L -0.0441 | convex (max cross 5.2e-05), min edge distance 0.5540, rho in [0.5919,1.1473], min of rho(r+90)-beta(rho(r)) 9.9e-04
-mu .56: rho0 1.06000  perimeter/(2 pi) 0.9999930  a(S) -1.33249  table L -1.3304  a(S)-L -0.0021 | convex (max cross 9.1e-06), min edge distance 0.6643, rho in [0.6643,1.1822], min of rho(r+90)-beta(rho(r)) 1.3e-03
-mu .56: rho0 1.16000  perimeter/(2 pi) 1.0000000  a(S) -1.92312  table L -1.8421  a(S)-L -0.0811 | convex (max cross 4.2e-05), min edge distance 0.6149, rho in [0.6150,1.1600], min of rho(r+90)-beta(rho(r)) -3.3e-05
-mu .56: rho0 1.10000  perimeter/(2 pi) 1.0000000  a(S) -1.57800  table L -1.5623  a(S)-L -0.0157 | convex (max cross 3.4e-05), min edge distance 0.5379, rho in [0.6257,1.1653], min of rho(r+90)-beta(rho(r)) -2.1e-05
-mu .56: rho0 1.12000  perimeter/(2 pi) 1.0000000  a(S) -1.70756  table L -1.6815  a(S)-L -0.0261 | convex (max cross 3.2e-05), min edge distance 0.6083, rho in [0.6084,1.1563], min of rho(r+90)-beta(rho(r)) 7.2e-04
-mu .63: rho0 1.10000  perimeter/(2 pi) 0.9999989  a(S) -1.57280  table L -1.5623  a(S)-L -0.0105 | convex (max cross -5.8e-06), min edge distance 0.6300, rho in [0.6300,1.1622], min of rho(r+90)-beta(rho(r)) 1.7e-02
-mu .63: rho0 1.12000  perimeter/(2 pi) 1.0000000  a(S) -1.67977  table L -1.6815  a(S)-L 0.0017 | convex (max cross 2.7e-05), min edge distance 0.6292, rho in [0.6300,1.1437], min of rho(r+90)-beta(rho(r)) 7.4e-02
-mu .63: rho0 1.14000  perimeter/(2 pi) 1.0000000  a(S) -1.79020  table L -1.7979  a(S)-L 0.0077 | convex (max cross -3.5e-06), min edge distance 0.6300, rho in [0.6300,1.1400], min of rho(r+90)-beta(rho(r)) 8.5e-02
+mu .56: rho0 0.70000  perimeter/(2 pi) 1.0000000  a(S) 0.61780  table L 0.3871  a(S)-L 0.2307 | convex (smallest turning angle 0.003 deg), min edge distance 0.6878, rho in [0.6878,1.1585], min of rho(r+90)-beta(rho(r)) 1.1e-03
+mu .56: rho0 0.90000  perimeter/(2 pi) 1.0000000  a(S) -0.33187  table L -0.4447  a(S)-L 0.1128 | convex (smallest turning angle -0.004 deg), min edge distance 0.7204, rho in [0.7204,1.2020], min of rho(r+90)-beta(rho(r)) -1.6e-04
+mu .56 rho0 1.0000: rejected (turning angle -1.28 deg, perimeter 1.000045)
+mu .56: rho0 1.05000  perimeter/(2 pi) 1.0000000  a(S) -1.27402  table L -1.2769  a(S)-L 0.0029 | convex (smallest turning angle -0.003 deg), min edge distance 0.6752, rho in [0.6753,1.1869], min of rho(r+90)-beta(rho(r)) 6.2e-05
+mu .56 rho0 1.0999: rejected (turning angle 0.00 deg, perimeter 0.999947)
+mu .56 rho0 1.1200: rejected (turning angle -0.24 deg, perimeter 1.000000)
+mu .56 rho0 1.1298: rejected (turning angle -0.01 deg, perimeter 0.999924)
+mu .56: rho0 1.14000  perimeter/(2 pi) 1.0000000  a(S) -1.84179  table L -1.7979  a(S)-L -0.0439 | convex (smallest turning angle -0.015 deg), min edge distance 0.5919, rho in [0.5919,1.1473], min of rho(r+90)-beta(rho(r)) 1.0e-03
+mu .56: rho0 1.15000  perimeter/(2 pi) 1.0000000  a(S) -1.89231  table L -1.8230  a(S)-L -0.0693 | convex (smallest turning angle -0.014 deg), min edge distance 0.5959, rho in [0.5959,1.1500], min of rho(r+90)-beta(rho(r)) 3.0e-06
+mu .56: rho0 1.17000  perimeter/(2 pi) 1.0000000  a(S) -1.95668  table L -1.8610  a(S)-L -0.0957 | convex (smallest turning angle 0.003 deg), min edge distance 0.6356, rho in [0.6356,1.1700], min of rho(r+90)-beta(rho(r)) 2.3e-05
+mu .56 rho0 1.1996: rejected (turning angle -0.00 deg, perimeter 0.999804)

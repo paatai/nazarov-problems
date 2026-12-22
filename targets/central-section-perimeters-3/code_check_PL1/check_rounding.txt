@@ -1,0 +1,2 @@
+(1) removal near A0: loss / bound <= 0.346
+(2) rounding: 28335 arcs, largest loss 4.08e-05, loss / bound <= 0.006

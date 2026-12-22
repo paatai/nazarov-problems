@@ -11,3 +11,12 @@ d = 12: OK  F'' <= -0.0389, F left <= -0.00591, F right <= -0.00677
 d = 100: OK  F'' <= -0.0019, F left <= -0.00767, F right <= -0.00812
 d = 200: OK  F'' <= -0.0418, F left <= -0.00790, F right <= -0.00815
 d = 300: OK  F'' <= -0.0369, F left <= -0.00799, F right <= -0.00816
+d = 400: OK  F'' <= -0.0333, F left <= -0.00804, F right <= -0.00817
+d = 500: OK  F'' <= -0.0304, F left <= -0.00807, F right <= -0.00817
+d = 600: OK  F'' <= -0.0279, F left <= -0.00809, F right <= -0.00817
+d = 700: OK  F'' <= -0.0258, F left <= -0.00811, F right <= -0.00817
+d = 800: OK  F'' <= -0.0239, F left <= -0.00811, F right <= -0.00817
+d = 900: OK  F'' <= -0.0223, F left <= -0.00812, F right <= -0.00817
+d = 1000: OK  F'' <= -0.0206, F left <= -0.00813, F right <= -0.00817
+every integer 3 <= d <= 1000: OK; upper bounds: F'' on [-Q0,Q0] -0.0000, F left -0.00320, F right -0.00287; evaluations 99811
+time 224 s

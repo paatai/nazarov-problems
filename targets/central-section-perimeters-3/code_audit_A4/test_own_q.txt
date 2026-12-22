@@ -1,0 +1,8 @@
+Q0: 681 comparisons, smallest (value - bound) 0.000017, median 0.00028
+Q1: 681 comparisons, smallest (value - bound) 0.000077, median 0.01421
+Q2: 681 comparisons, smallest (value - bound) 0.000016, median 0.00061
+violations 0
+Q0: 537 comparisons, smallest (value - bound) 0.000008, median 0.00029
+Q1: 537 comparisons, smallest (value - bound) 0.000037, median 0.01328
+Q2: 537 comparisons, smallest (value - bound) 0.000012, median 0.00073
+violations 0

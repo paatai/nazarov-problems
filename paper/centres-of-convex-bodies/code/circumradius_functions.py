@@ -1,6 +1,7 @@
 # Curated by Paata Ivanisvili
 # Rigorous enclosures (ball arithmetic, python-flint) of the function F(q) of Section 6.4 of the paper and of F', F''.
-# Two independent evaluations:
+# Names: h is the number eta of the paper, r = t_0, r2 = t_0^2, b = A, e = the number E/mu, rhohat = rho*E/r; in class Box eta is the number zeta = H(H+1)/2, w = 1/d.
+# Two evaluations:
 #   class Fixed : one integer d >= 3, the root h = h_d enclosed in a tiny ball;
 #   class Box   : ALL real d with d^(-1/3) in a given interval [mu_a, mu_b], mu_a >= 0 (mu_a = 0 contains the limit d = infinity).
 # Truncated power series in the increment T of q (cap 3) give F, F', F''/2 at once.

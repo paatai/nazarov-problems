@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A: convex bodies with the symmetry of Cartan's cubic (N110)
 
-Source: `blind_statements_A.md` (md5 96c0b527cb5c339f0e4314ed1badb75f). Started 12:03 PT, first version 12:18 PT, 22 December 2026. Level 1: only the statements file and the rules were read; the hints file was not opened.
+Source: `blind_statements_A.md` (md5 96c0b527cb5c339f0e4314ed1badb75f). Started 12:03 PT, first version 12:18 PT, final version 12:54 PT, 22 December 2026. Level 1: only the statements file and the rules were read; the hints file was not opened.
 
 ## Verdicts
 
@@ -13,7 +13,7 @@ Source: `blind_statements_A.md` (md5 96c0b527cb5c339f0e4314ed1badb75f). Started 
 | 3 (local uniqueness) | VALID, in a stronger form | complete proof (Section 6). It is enough that P_K - M_K is constant, and for m = 1, 2 closeness in C² is enough |
 | 4 (cohomogeneity one) | VALID | complete proof (Section 7), with the classification theorems of Münzner and Cartan and Aleksandrov's theorem quoted |
 
-Questions: (b) not decided; the proof gives an exact identity for all invariant bodies, (8.1), but I cannot exclude bodies far from the ball. (c) see Section 9.
+Questions: (b) for m = 2 closeness can be omitted (part 3, `blind_reconstruction_A3.md`); for m = 1, 4, 8 not decided (Section 8). (c) I found no source (Section 9).
 
 ## 0. Conventions
 
@@ -166,7 +166,7 @@ Extend t by t(ru) = rt(u), r ≥ 0. By (7.1) t is linear on v^⊥ for v ∈ N. S
 *g = 1.* F_Γ is linear, F_Γ(x) = ⟨x,e⟩ after scaling. The sections of K orthogonal to e are balls with centres on the axis ℝe, so K|e^⊥ is the largest of them, and P_K(e) = M_K(e). As P_K and M_K are constant, P_K = M_K everywhere, and K is a ball by 7.1.
 *g = 3.* By Cartan (*Sur des familles remarquables d'hypersurfaces isoparamétriques dans les espaces sphériques*, Math. Z. 45 (1939), 335-367) d ∈ {5,8,14,26}, and up to an isometry of ℝ^d and a factor F_Γ is the cubic form F of the statements. So after an isometry K is G-invariant. This case does not occur for other d; for these d Claim 3 applies, since k ≤ 12, with the smallest of the four numbers δ. ∎
 
-So in the dimensions 5, 8, 14, 26 the closeness is needed only for the groups with g = 3.
+So in the dimensions 5, 8, 14, 26 the closeness is used only for the groups with g = 3, and by part 3 it is not needed in dimension 8.
 
 ## 8. Question (b)
 
@@ -174,9 +174,15 @@ For every invariant convex body with C² boundary of positive curvature and P_K 
 
 (8.1) κ_nE[ρ^n((1+|∇ρ|²/ρ²)^{1/2} - 1)] = E(D) - ℓ_m(D), D = M_K - A_K ≥ 0, D = 0 on {F = 0}.
 
-A proof without closeness would need the inequality "right side < left side" for all invariant K that are not balls (perhaps with the use of P_K and M_K being constant). I have neither a proof nor a counterexample. So I can only say: closeness is not needed for g ≠ 3 (Section 7), it can be weakened to C² for m = 1, 2, and constancy of the two functions separately is not needed near the ball.
+*m = 2.* Closeness can be omitted: every SU(3)-invariant convex body in ℝ⁸ with P_K and M_K constant is a ball. This is proved in `blind_reconstruction_A3.md`, where the second derivatives at one point of {F = 0} are enough.
+*m = 1, 4, 8.* Not decided. A proof along the lines of Section 6 would need the inequality "right side < left side" in (8.1) for all invariant K that are not balls (perhaps with the use of P_K and M_K being constant). I have neither a proof nor a counterexample. For general convex bodies it is an open question whether M_K ≡ c_1 and P_K ≡ c_2 with c_1 < c_2 are compatible (Section 9). For m = 1 I computed both sides of (8.1) numerically for some bodies far from the ball (`global_ratio.py`, floating point, without error bounds): the quotient right/left is 0.48, 0.50, 0.50 for the gauges |x|(1+aF(x/|x|)), a = 0.02, 0.06, 0.11, and 0.48, 0.38, 0.22 for {λ_3 ≥ -1, λ_1 ≤ c}, c = 2, 1.6, 1.25. For these bodies (8.1) is far from being satisfied. This suggests that closeness is not needed for m = 1 either; it is not a proof.
+Near the ball the proof gives a little more than Claim 3: C² closeness is enough for m = 1, 2, and only the constancy of P_K - M_K is used.
 
 ## 9. Programs and literature
 
 `code_blind_A/identity_check.py` (output `identity_check_output.txt`): numerical test of (3.4) for m = 1, 2 with (∂_uφ)² = G(F)(∂_uF)², G = 1, s², s⁴: |ℓ_m(B)| < 10⁻¹³. `code_blind_A/trace_bound.py` (output `trace_bound_output.txt`): the constants θ_m of Proposition 5.1 (exact rational arithmetic, tails bounded).
-Literature: not searched yet.
+`code_blind_A/global_ratio.py` (output `global_ratio_output.txt`): the comparison in Section 8.
+Literature (searched at 12:20 PT, after the first version was saved; no text of this repository was seen):
+- F. Nazarov, D. Ryabogin, A. Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections*, arXiv:1112.3976, Introduction: "in any dimension d ≥ 3, it is not even known whether the conditions M_K ≡ c_1, P_K ≡ c_2 are incompatible for c_1 < c_2".
+- The case c_1 = c_2 (7.1) is known: D. Ryabogin, V. Yaskin, A. Zvavitch, *Harmonic analysis and uniqueness questions in convex geometry*, remark after Question 10, where the proof is attributed to Nazarov.
+- Question (c): I found no source for Claim 1 or Claim 2. The Fourier transforms of the homogeneous distributions on Euclidean Jordan algebras, which contain the main part of Proposition 2.3, are known (B. Blind, *Distributions homogènes sur une algèbre de Jordan*, Bull. Soc. Math. France 125 (1997), 493-528, and the papers quoted there). I did not find the function λ_1-λ_3, the functionals ℓ_m, or the use of the chambers for sections and projections.

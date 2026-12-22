@@ -1,0 +1,1 @@
+(30, 45, 165, 120)         budget  9: ALL BRANCHES DIE (nodes 102) 

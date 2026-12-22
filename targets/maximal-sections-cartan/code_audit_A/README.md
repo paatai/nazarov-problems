@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# Programs of hostile audit A (N110; `../audit_hostile_A.md`, `../audit_hostile_A2.md`, `../audit_hostile_A3.md`)
+# Programs of hostile audit A (N110; `../audit_hostile_A.md`, `../audit_hostile_A2.md`, `../audit_hostile_A3.md`, `../audit_hostile_A4.md`)
 
 Python 3 with numpy, scipy, sympy, mpmath; one core. Evidence only; the one exception is the exact rational arithmetic in `lemma6.py`, which recomputes the numbers of Lemma 6. Notation of `constructor_A.md`; m = 1, 2, 4, 8, d = 3m+2, n = 3m+1.
 
@@ -17,6 +17,11 @@ Python 3 with numpy, scipy, sympy, mpmath; one core. Evidence only; the one exce
 | `groups.py` | Corollary 4: orbits are symmetric under x → −x for even g | `groups.out` |
 | `r8_check.py` | `constructor_A3.md`: (3.1), (4.1), Theorem 12 and the stronger statement of `../audit_hostile_A3.md`, Section 5, against direct geometry in ℝ⁸ | `r8_check.out` |
 | `r8_hull.py` | `constructor_A3.md`: exact check in ℚ(√3) for hulls of one orbit | `r8_hull.out` |
+| `a4_integrals_sym.py` | `constructor_A4.md`: the integrals (3.1) for symbolic a, b | `a4_integrals_sym.out` |
+| `a4_moments.py` | the section formula (1.1), one orbit at a time: exact moments of order 0 to 5 against invariant theory, m = 2, 4 | `a4_moments.out` |
+| `a4_expansion.py` | Lemma 22 for one orbit, 30 digits | `a4_expansion.out` |
+| `a4_misc.py` | Lemma 24 from (1.1); all inequalities of Section 6 for 4000 random polygons | `a4_misc.out` |
+| `a4_relation_polygons.py` | m = 4: Taylor coefficients of P_K and A_K at q for polygons, and ℓ_4(P_K−A_K) = 0 without smoothness; the expansion used in `../audit_hostile_A4.md`, Section 5 | `a4_relation_polygons.out` |
 | `lemma6_f.py` | auxiliary: P_k′(0) in floating point | |
 
 `bodies.out` was put together from several runs (different grids; the grid of the current program is the coarse one). The searches in `ratio_far.out` give lower bounds for the supremum of U/E, not upper bounds.
