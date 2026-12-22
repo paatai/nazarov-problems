@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Rigorous enclosures (ball arithmetic) of the function F(q) of Section 5 of blind_reconstruction_C3.md and of F', F''.
+# Rigorous enclosures (ball arithmetic, python-flint) of the function F(q) of Section 6.4 of the paper and of F', F''.
 # Two independent evaluations:
 #   class Fixed : one integer d >= 3, the root h = h_d enclosed in a tiny ball;
 #   class Box   : ALL real d with d^(-1/3) in a given interval [mu_a, mu_b], mu_a >= 0 (mu_a = 0 contains the limit d = infinity).
@@ -175,7 +175,7 @@ class Box:
         yy = hull(0 if not (y.lower() > 0) else y.lower(), y.upper())
         assert yy.upper() < 1
         phi2 = arb(1)/2 - yy/6 + yy**2/24 - hull(0, up(yy)**3/120)
-        # g3 = (eta*L2(r2) - 1)/r2 lies in [(1/2-(H-1)/6)/(H+1), (1/2)/(H+1)] : Lemma 7 of the report
+        # g3 = (eta*L2(r2) - 1)/r2 lies in [(1/2-(H-1)/6)/(H+1), (1/2)/(H+1)] : see the paper, Section 6.4
         th = H - 1; g3 = hull(lo((arb(1)/2 - th/6)/(H + 1)), up(arb(1)/2/(H + 1)))
         self.rhohat = eta*hd + E*r*g3 - (r/2)*eta*l2 - eta*(1 - w)*l2**2*(b/4)*phi2 + 2*eta*E/b
         self.rho_over_mu = self.rhohat*(2*e).sqrt()/e       # rho = rhohat r/E = rhohat sqrt(2e) mu/e

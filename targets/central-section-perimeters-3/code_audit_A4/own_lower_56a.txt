@@ -103,3 +103,6 @@ row 100 rho0 [1.06000,1.06500] L -1.4115 -1.4414 : smallest slack 0.04752 at R=1
 row 101 rho0 [1.06500,1.07000] L -1.4414 -1.4714 : smallest slack 0.05837 at R=1.1748 r*=70.66 lambda=1.05  cells 2512 ok
 row 102 rho0 [1.07000,1.07500] L -1.4714 -1.5013 : smallest slack 0.06229 at R=1.1584 r*=65.86 lambda=3.00  cells 2512 ok
 row 103 rho0 [1.07500,1.08000] L -1.5013 -1.5313 : smallest slack 0.06176 at R=1.1724 r*=69.46 lambda=1.20  cells 2198 ok
+row 104 rho0 [1.08000,1.08500] L -1.5313 -1.5583 : smallest slack 0.05112 at R=1.1551 r*=65.86 lambda=3.15  cells 2198 ok
+row 105 rho0 [1.08500,1.09000] L -1.5583 -1.5854 : smallest slack 0.03617 at R=1.1572 r*=65.86 lambda=3.15  cells 2198 ok
+row 106 rho0 [1.09000,1.09500] L -1.5854 -1.6124 : smallest slack 0.03610 at R=1.1594 r*=65.86 lambda=1.20  cells 2198 ok

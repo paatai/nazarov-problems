@@ -1,8 +1,10 @@
 # Curated by Paata Ivanisvili
-# Rigorous verification of (S1)-(S4) and (F) of Section 5 of blind_reconstruction_C3.md.
-#   python3 verify.py fixed d1 d2     every integer d1 <= d <= d2 separately
-#   python3 verify.py boxes D         all real d >= D (boxes in mu = d^(-1/3), the first one contains mu = 0)
-from ballfun import *
+# Rigorous verification of the conditions (S1)-(S3) and (F) in Section 6 of the paper (python-flint).
+#   python3 circumradius_verify.py fixed d1 d2     every integer d1 <= d <= d2 separately
+#   python3 circumradius_verify.py boxes D         all real d >= D (boxes in mu = d^(-1/3), the first one contains mu = 0)
+# (S4) means rhohat*|q_-| < 1: the lower limit of the integral is rhohat*q for all q.  It holds for d >= 4; for d = 3 the limit is -1 if q < -1/rhohat.
+# The program stops with an error if one of the conditions cannot be decided.
+from circumradius_functions import *
 import sys, time
 Q0 = 0.16                      # F'' < 0 is checked on [-Q0,Q0], F < 0 on the rest
 stat = {'ev': 0}
