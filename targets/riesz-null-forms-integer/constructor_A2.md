@@ -7,7 +7,7 @@ Constructor A. Tuesday 22 December 2026, 03:00 PT. New results after the freeze 
 **Status: PROVED** (to be audited): Theorems 4–6. The finite part (positivity of explicit polynomials) is done in exact rational arithmetic by `code_A2/verify_dual.py` (standard library).
 **Not claimed:** anything about the truth of the problems N037, N041, N045, N046, N050, N056 for the pairs of Theorem 6. The result is an obstruction for the *method* of [I] and [A], not for the problems.
 
-**Answer to the question "are all pairs positive?":** No. There is no sequence of positive pairs with s → ∞ and d−s → ∞. For s ≥ 62 and d−s ≥ 36, if p_s is written as a sum over the three vertices of kernels of order s (as in [A]: functions of P,Q,R, homogeneous of degree −s) that are positive semi-definite in the other two points and not larger than C(Mμ)^{−s}, then this is the trivial decomposition into the terms K(x−y)·K(x−z), i.e. ∭p_sdν³ = 3∫|R^sν|²dν.
+**Answer to the question "are all pairs positive?":** No. There is no sequence of positive pairs with s → ∞ and d−s → ∞. For s ≥ 62 and d−s ≥ 36, if p_s is written as a sum over the three vertices of kernels of order s (as in [A]: functions of P,Q,R, homogeneous of degree −s) that are positive semi-definite in the other two points and not larger than C(Mμ)^{−s}, then this is the trivial decomposition into the three terms K(x−y)·K(x−z), K(y−x)·K(y−z), K(z−x)·K(z−y), i.e. nothing more than ∭p_sdν³ = 3∫|R^sν|²dν is obtained.
 
 ---
 
@@ -139,9 +139,9 @@ P has degree 6, and the verification needs 9 boxes.
 
 # 7. Meaning for the problems
 
-- Every kernel obtained from the kernel of [I] by adding null forms of any kind, by a change of dimension or of order (Section 3 of [A]), or in any other way, satisfies (A1). If it is positive semi-definite and not worse at x = y than (Mμ)^{−s}, it is a multiple of T for the pairs of Theorem 6. So for these pairs the square functions of [I] cannot be obtained from the identity ∫|R^sν|²dν = ⅓∭p_s dν³ by writing p_s as a sum over the vertices of positive semi-definite kernels.
+- Every kernel obtained from the kernel of [I] by adding null forms of any kind, by a change of dimension or of order (Section 3 of [A]), or in any other way, satisfies (A1). If it is positive semi-definite and |B| ≤ C(Mμ)^{−s}, it is a multiple of T for the pairs of Theorem 6. So for these pairs the square functions of [I] cannot be obtained from the identity ∫|R^sν|²dν = ⅓∭p_s dν³ by writing p_s as a sum over the vertices of positive semi-definite kernels.
 - This does not decide N037, N041, N045, N046, N050, N056 for these pairs. A proof must use more information: forms that depend on four or more points, kernels that depend on ν, or another method.
-- For the coordinator's plan (limit s, d → ∞, stability theorem): by Theorem 6 there is no positive solution of the limit problem when s and d−s both tend to infinity.
+- Limit problems: because 𝒟 is a down-set, it would have been enough to find positive pairs (s_k,d_k) with s_k → ∞ and d_k−s_k → ∞. By Theorem 6 such a sequence does not exist, so there is no positive solution of a limit problem in which both s and d−s tend to infinity.
 
 ---
 

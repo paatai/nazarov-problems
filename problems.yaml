@@ -3651,6 +3651,7 @@ problems:
   - spherical harmonics
   - binary forms
   recorded: '2026-12-22 02:53 PT'
+  recorded_commit: '42fdc4de'
 - id: N110
   slug: constant-maximal-sections-together-with-constant
   title: constant maximal sections together with constant projections
@@ -7204,7 +7205,7 @@ problems:
   - hitting times
   - effective resistance
   recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  recorded_commit: '42fdc4de'
 - id: N219
   slug: endpoint-0-local-smoothing-for-the-wave-equation
   title: Endpoint ($\varepsilon=0$) local smoothing for the wave equation

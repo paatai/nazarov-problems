@@ -2,3 +2,4 @@
    smallest ||P|| / tree sum: 0.849; violations window 0, coset 0
 (2) one good exposed point: conditions of Theorem 1 after the change of coordinates (n = 2, 3)
    n=2 N=1e+04: max|p-Tx| 6.7e-16; wrong supports 0; -tau L/2n <= -0.104 (claim: <= 1); min a_m/(3/4)^n on low nodes 1.398; (5.2) quotient 0.066; low points >= 11
+   n=2 N=1e+06: max|p-Tx| 4.4e-16; wrong supports 0; -tau L/2n <= -0.007 (claim: <= 1); min a_m/(3/4)^n on low nodes 1.479; (5.2) quotient 0.074; low points >= 474
