@@ -42,6 +42,9 @@ def boxC(n, e0, e1, x0, x1, kf, depth=0):     # kappa = k1^x, x in [0,1]
     return u+v if u and v else None
 import sys; sys.setrecursionlimit(5000)
 for n in (2, 3, 4, 5): r = boxC(n, arb(0), R(n, n+1).upper(), arb(0), arb(1), lambda e, n=n: k0(n, e)); rep('(C) with k1=k_0(eta), n=%d, all eta in [0,n/(n+1)]: verified directly on boxes' % n, r, '%s boxes' % r)
+for n in (6, 7, 8, 10, 15):                      # n>=6 with k1 = max(k_0,1/n); c_n replaced by the larger n/3 (this makes k_0 smaller, and P_k is non-decreasing in k)
+    r = boxC(n, arb(0), R(n, n+1).upper(), arb(0), arb(1), lambda e, n=n: (lambda u: u if u > R(1, n) else R(1, n))(1/(2*(R(n*n, 3)*e).exp()-1))); rep('(C) with k1=max(k_0,1/n), n=%d, all eta in [0,n/(n+1)]: verified directly on boxes' % n, r, '%s boxes' % r)
+rep('2/d < 4d/(d+1)^2 for d>=3 (2d^2 > (d+1)^2), and D>=2/(n+1) gives D/(2-D) >= 1/n', all(2*d*d > (d+1)**2 for d in range(3, 200)) and all(fmpq(2, n+1)/(2-fmpq(2, n+1)) == fmpq(1, n) for n in range(2, 200)))
 # ---------- Section 5(a): (5.1)
 for n in (2, 3, 4, 5):
     lf = lambda j: comb(n+1, 2) if j == 2 else comb(n+j-1, j)+n*comb(n+j-2, j-1); rg = lambda j: n*(n*cn[n])**(j-2)/factorial(j-2); neg = [j for j in range(2, 80) if not lf(j) > rg(j)]; inc = all(lf(j+1) > lf(j) for j in range(2, 80)) and all(rg(j+1) < rg(j) for j in range(12, 80))

@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `saw-maximal-paths-2` (N210, exponentially many maximal self-avoiding paths)
 
-22 December 2026, 08:00 PT (started 07:44 PT). **First version.**
+22 December 2026, 08:26 PT (started 07:44 PT). **Final version.**
 
-Object: `constructor_A.md`, md5 5247ef067cedffb23f909ff2fe669e4f (231 lines). I did not open `blind_statements_A.md`, `SKETCH.md` or any reconstruction.
+Object: `constructor_A.md`, md5 5247ef067cedffb23f909ff2fe669e4f (231 lines). I did not open `blind_statements_A.md`, `SKETCH.md` or any reconstruction. The file `constructor_A_part2.md`, which appeared in the folder while I was working, is not covered by this audit; I did not read it.
 
 ## 1. Verdicts
 
@@ -30,7 +30,7 @@ No gap in the plane. **N210 stays partial:** the conjecture is proved in $d=2$ f
 - *3.3.* Talagrand's convex distance inequality with $a=\mathbf 1_I|I|^{-1/2}$; $f_s$ may depend on $s$. For $M_n^h$: $W_s-hX(s)$ depends on $\le(2K+1)^dn$ sites and changes by at most $1+hK^d\le2$ if one weight is changed, because a site lies in $K^d$ boxes. Correct.
 - *Lemma 3.4.* The union bound over the $\le(2n+1)^d$ starting points costs $(N\log N)^{1/2}$, which is absorbed by $Bn^{2/3}$. Correct.
 - *Lemma 3.5.* **This is the only place where $\mathbb P(\omega_0=\max)<p_c^{\rm site}$ is used**: exponential decay of the open cluster gives $\mu<1$ through the van den Berg–Kesten inequality for $l+1\le an+1$ disjoint open pieces; the number of compositions is $\binom nl$. Correct. Everything later uses only $0<\mu<1$, that is, that a site has a price strictly between $0$ and $1$.
-- *Lemma 4.1.* If $\mathbb EM_n^h\le\mathbb EM_n-\kappa n$, then outside an event of probability $e^{-cn}$ every $s$ with $W_s\ge M_n-\frac{\kappa n}4$ has $X(s)\ge\frac{\kappa n}{4h}$. (So A′ holds even for all paths with $W_s\ge M_n-cn$.)
+- *Lemma 4.1.* If $\mathbb EM_n^h\le\mathbb EM_n-\kappa n$, then outside an event of probability $e^{-cn}$ every maximal $s$ has $X(s)\ge\frac{\kappa n}{4h}$. Correct. (The same holds for all near-maximal paths, see S1 in Section 8.)
 - *Lemma 4.2.* $M_n^h\le L^h+\mu n$, $L^h\le L^0-hX(s^h)$, $\mathbb EL^0=o(n)$. I checked the case distinction $k\le n$, $k>n$ in $e_1k-\varepsilon|k-n|\le e_1n$ and the summability. Correct. This step removes the length constraint and the influence of the free end: from here on paths of all lengths compete, and only $\mathbb EX(s^h)\ge c_1n$ is needed.
 
 ### 2.2 The re-linking lemma (Claim B)
@@ -73,13 +73,16 @@ The implication is correct after two small repairs, F1 and F2 in Section 5. $(R_
 | `corner_check.cpp` | Lemma 5.5: 282 800 cases, all solved, every solution verified separately |
 | `relink_check.cpp` | Lemma 5.1, own implementation of 5.2–5.6; the result is checked only against the statement (first site, sites and steps outside $Q$, intersection with $D$, number of sites, last site). 10390 random dense self-avoiding paths ($20\le K\le31$, up to 40 strands in $Q$, the last site inside and outside $Q$) and 58820 abstract port patterns with arbitrary, also non-planar, connections outside $Q$: 0 failures |
 | `gadget_check.py` | the path $H$ of 6.1 for $80\le K<420$ and $K=500,777,1000$ |
+| `small_n.cpp` | exact numbers $N_n$ for Bernoulli weights, $n\le18$, $\mathbb P(\omega_0=1)=0.2,\,0.35,\,0.5$: the mean of $\log_2N_n$ grows linearly, about $0.3n$ to $0.4n$ (evidence only; for such $n$ also $N_n=1$ occurs) |
 
 ## 5. Fixes
 
 - **F1 (Claim C, constants).** $\beta=\frac{1-\mu}{16}$ and $\varepsilon\le\frac{1-\mu}{32}$ are adapted to $|H|\ge K^2/4$. With cores in cells of $8\times8\times3^{d-2}$ sites one has only $|H|\approx\frac{25}{64\cdot3^{d-2}}K^d$, which is less than $\frac3{32}K^d$ for $d\ge4$. Let $\gamma_d>0$ with $|H|\ge\gamma_dK^d$ and take $\beta=\frac{1-\mu}4\min(\gamma_d,\frac14)$, $\varepsilon\le\frac{1-\mu}8\gamma_d$, $h\le(2K)^{-d}$ (this is the bound for the number of translates that meet $Q$). Then Lemmas 6.2, 6.3 and 7.1 hold as stated in Section 8.
 - **F2 (Claim C, $(R_d)$).** Require that $e_1,e_2$ have different neighbours in $D'$, for instance that they are not on an edge of $D$; or let $H$ start with a walk on the boundary of $D$.
 - **F3 (sheet, "Open").** Write: "laws whose top value has probability at least $p_c^{\rm site}(\mathbb Z^d)$ (if the top value percolates, the conjecture is equivalent to (Sat)); and, for $d\ge3$, laws whose top value has probability below $p_c^{\rm site}(\mathbb Z^d)$, where only the re-linking lemma is missing". The present wording can be read as if for $d\ge3$ only the lemma were missing for all laws.
-- **F4 (references).** For "$0.556<p_c^{\rm site}(\mathbb Z^2)$" cite van den Berg and Ermakov, Random Structures Algorithms 8 (1996), 199–212. For Lemma 3.5 the sheet needs one reference for exponential decay in subcritical site percolation (Menshikov; Aizenman–Barsky; or Antunović–Veselić).
+- **F4 (references).** For "$0.556<p_c^{\rm site}(\mathbb Z^2)$" cite J. van den Berg, A. Ermakov, Random Structures Algorithms 8 (1996), no. 3, 199–212 (checked with Crossref). For Lemma 3.5 the sheet needs one reference for exponential decay in subcritical site percolation (Menshikov; Aizenman–Barsky; or Antunović–Veselić).
+
+- **F5 (sheet, "Proof in brief").** "since $\mu<1$ exactly below the percolation threshold" says more than is proved: $\mu<1$ below $p_c^{\rm site}$ is Lemma 3.5 and $\mu=1$ holds if the top value percolates; the threshold itself is not treated. Write "since $\mu<1$ if $\mathbb P(\omega_0=\max)<p_c^{\rm site}$".
 
 ## 6. Novelty
 
@@ -93,11 +96,13 @@ Known ingredients, credited in Section 10 of the report: resampling of one box a
 
 ## 7. Wording that I accept for the sheet
 
-The theorem in Section 12 of `constructor_A.md` and the proof in brief are correct as they stand; "Open" with F3. For the head: "partial — in the plane the conjecture holds, with the exponential count and the exponential probability, for every finite law whose largest value has probability less than $p_c^{\rm site}(\mathbb Z^2)$ (for example for a fair coin); open: laws whose largest value has probability at least $p_c^{\rm site}$, and dimensions $d\ge3$".
+The theorem in Section 12 of `constructor_A.md` is correct as it stands; the proof in brief with F5, "Open" with F3. For the head: "partial — in the plane the conjecture holds, with the exponential count and the exponential probability, for every finite law whose largest value has probability less than $p_c^{\rm site}(\mathbb Z^2)$ (for example for a fair coin); open: laws whose largest value has probability at least $p_c^{\rm site}$, and dimensions $d\ge3$".
 
-## 8. Supplements
+## 8. Remarks (own; not needed for the claims)
 
-None in this version.
+**S1 (near-maximal paths; immediate).** *Under the hypothesis of Claim A there are $c,\delta>0$ such that, except with probability $e^{-\delta n}$, every $s\in SAW_n$ with $W_s\ge M_n-cn$ is flexible in at least $\delta n$ pairwise disjoint squares. So every value $v\ge M_n-cn$ that is attained on $SAW_n$ is attained by at least $2^{\delta n}$ paths.* Proof: outside the exceptional event of Lemma 4.1, $M_n^h\le M_n-\frac{\kappa n}2$; if $W_s\ge M_n-\frac{\kappa n}4$, then $hX(s)\ge W_s-M_n^h\ge\frac{\kappa n}4$. Lemma 3.2 does not use that $s$ is maximal, since all paths $s^J$ have the weight $W_s$.
+
+**S2 (towards $(R_d)$, $d\ge3$; an idea, not a proof).** (i) It is enough to join ports that are ends of *different* pieces; then no cycle arises and no merger is needed. A port has only one forbidden partner, so among two neighbouring ports at least one is allowed. (ii) For $d=3$ take an edge of the cube parallel to $e_3$ and use the letters of Section 5 in the slice $x_3=z$. If $p$ and $q$ are both ports and belong to different pieces, join them through $d$. If they are the two ends of one piece, join $p$ with $a$ and $q$ with $b$ (or move them to $a$, $b$ if these sites are free); if $a$ and $b$ are the two ends of one piece as well, join $p$ with $a$ and lead $q$ through $d$ to $(1,2,z)$. If only $p$ is a port and $a$ is its partner, lead $p$ through $d$ and $(2,1,z)$ to $b$. So the lines next to an edge can be freed of ports inside each slice, away from the vertices of the cube. (iii) The ports on the four side faces can be ordered along the rings of successive slices, traversed alternately in the two directions; then the two layers of Section 5.4 can be used. What remains is the neighbourhood of the vertices (for $d\ge4$: of all faces of codimension $\ge3$), where the slices of different edges overlap. I did not work this out.
 
 ## 9. Files
 
@@ -110,3 +115,6 @@ I wrote only this report and `code_audit_A/`. No git command that writes. Third-
 | `code_audit_A/gadget_check.py` | af97548f39d73d276f197ccbf646e95b |
 | `code_audit_A/gadget_check.txt` | ce9516299309b3cf4509dc5b6a92482f |
 | `code_audit_A/relink_check.cpp` | 3ef5fa9062e2336d5bdc94f38a39c3cd |
+| `code_audit_A/relink_check.txt` | 84ff116a516f1bd4e9c9d5db3aad8820 |
+| `code_audit_A/small_n.cpp` | 3d7621c68b0ab49c754d2cae8215472d |
+| `code_audit_A/small_n.txt` | c6ab7337bba9594ceeb43d5926a0a0ea |

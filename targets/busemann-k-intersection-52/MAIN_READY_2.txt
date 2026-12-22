@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+N118, targets/busemann-k-intersection-52, constructor A, part 2 (further consequences; not needed for the question of the sheet). Frozen 08:20 PT, 22 December 2026.
+
+md5 constructor_A2.md        13dedf124fcd7836998ff0d7336de095
+md5 blind_statements_A2.md   a0c0076662d70c52b2d5bc1f42104c48   (level 1: statements and facts that may be used)
+
+Claims.
+Proposition 1. The equality cases of Theorem 1 without Lieb's theorem (only the sharp Hausdorff-Young inequality is cited).
+Theorem 2. Stability for ALL origin-symmetric star bodies: V_k(K) <= exp(-c d(K)^2) V_k(B_K), real 0 < k < n/2, c = c(n,k) > 0. Uses the local theorem of paper/busemann-k-intersection-local.
+Theorem 3. |K| |Gamma_p K| <= |B| |Gamma_p B| for all -1 < p < 2 and all star bodies, equality only for centred ellipsoids (known: p >= 1; the inequality for 0 <= p < 1 and for integer n/|p|).
+Corollary 4. Affine inequality for the Fourier mean bodies F_p, all 0 < p <= n/2, all sets of finite measure; and its version for functions.
+Corollary 5. Sharp endpoint inequality for |d/ds|^{k-1} (Radon transform) on R^d, all real 0 < k < (d+1)/2.

@@ -1,0 +1,9 @@
+relink_check <seed> 500 15000 for the seeds 2, 3, 4, 5:
+paths: 2627 tested, 2627 correct, 0 failures; case (b) 15, last site in Q 1735, at most 37 strands, kept strands 4014, corner ends 2199, mergers 17883
+port patterns: 14724 correct, 0 failures, 40.6 ports on average
+paths: 2618 tested, 2618 correct, 0 failures; case (b) 8, last site in Q 1829, at most 40 strands, kept strands 3904, corner ends 2171, mergers 18771
+port patterns: 14692 correct, 0 failures, 40.8 ports on average
+paths: 2582 tested, 2582 correct, 0 failures; case (b) 11, last site in Q 1765, at most 37 strands, kept strands 4241, corner ends 2212, mergers 18831
+port patterns: 14711 correct, 0 failures, 40.9 ports on average
+paths: 2563 tested, 2563 correct, 0 failures; case (b) 13, last site in Q 1730, at most 39 strands, kept strands 3897, corner ends 2260, mergers 18162
+port patterns: 14693 correct, 0 failures, 41.0 ports on average

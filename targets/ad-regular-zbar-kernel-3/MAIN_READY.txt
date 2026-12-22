@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+N053, third attack (constructor A), version 1. Time: 08:21 PT, 22 December 2026.
+md5 of constructor_A.md: 469950c6aaecaefce1c8505143570d5f
+
+Claims (all with complete proofs; not yet audited):
+Theorem 1. mu AD-regular, T_K bounded (K = conj z/z^2), mu not UR => some blow-up limit nu is not in a line and has constant densities of ALL orders: dbar(tue^{tC}) + d e^{tC} = t gamma(t) dbar e^{tC}, C = (1/z)*nu, u = K*nu.
+Theorem 2. For such a nu (any AD-regular nu with this law) gamma is meromorphic in the plane; if gamma has a pole, nu is a multiple of length on a line.
+Theorem 3. mu AD-regular, T_K bounded, not UR => some blow-up limit is uniformly non-flat (at no point and no scale close to a line), gamma entire.
+Corollary 4. No AD-regular purely unrectifiable set which has an eps-flat disc inside every disc (at a comparable scale depending on eps) is an example for N053.
+Corollary 5. Constant densities of all orders + one flat limit (e.g. a rectifiable part) => line.
+Open: uniformly non-flat nu with entire gamma. If excluded: answer to N053 is no.
+Weakest points: Proposition 3.4 (moments at a pole), Lemma 3.2 (good circles crossing the support), Lemma 4.5.

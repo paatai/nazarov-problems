@@ -35,7 +35,7 @@ sh=lambda f,k: np.roll(f,-k)
 l=sh(p,1)*sh(p,2)-1; k=2-p**2-sh(p,1)**2-q**2; nn=np.arange(n); m=(-1.)**nn*sh(p,1)*(q+sh(q,1)); X=k-l-sh(l,-2); Y=l-sh(l,-2); Z=sh(m,1)-m; g=lambda t:2*(t-t**2/2+t**3/3-np.log(1+t))
 Q=(X**2+Y**2+Z**2).sum()-(k**3/3+k*(l**2+sh(l,-2)**2+m**2+sh(m,-1)**2)+4/3*l**3+2*l*m*sh(m,1)).sum()+2*g(l).sum()
 print("Lemma 6.4: H_A=%.10f  Q/2=%.10f"%(HA_full(p,q,np.array([0,0,0,0,1.])),Q/2))
-d=((p-sh(p,1))**2+q**2)/4; print("(6.4) mean of l: max error %.1e"%np.abs(.5*(sh(l,-1)+l)+d-.25*(Y-X))[3:-3].max())
+d=((p-sh(p,1))**2+q**2)/4; print("(6.3) mean of l: max error %.1e"%np.abs(.5*(sh(l,-1)+l)+d-.25*(Y-X))[3:-3].max())
 # ---- Lemma 8.1
 def Mv(v,th):
     z=np.exp(1j*th); M=np.eye(2,dtype=complex)

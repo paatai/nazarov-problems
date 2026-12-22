@@ -153,14 +153,21 @@ static bool check_M2(double m, double c) {                // (sqrt2 - sqrt(1-m))
     I one(1.0), d = sqrtI(I(2.0))-sqrtI(one-I(m)); if (d.lo() > 0 && (sq(d)-I(c)).lo() > 0) return true;
     // psi: max over (t1,l) of l*w0(t1) - int_{t1}^{pi/2} (sin t - sqrt(sin^2 t - 4 l^2)) dt, with u = cos t:  sin t dt = -du
     double best = 0, bu = 0, bl = 0, umin = std::sqrt(1-m);
-    auto val = [&](double u1, double l) { double w0 = 1-(1-m)/(u1*u1), S = 0; int n = 60; for (int i = 0; i < n; i++) { double u = u1*(i+.5)/n, s2 = 1-u*u; S += 1-std::sqrt(std::max(0.0, 1-4*l*l/s2)); } return l*w0-S*u1/n; };
-    for (int i = 1; i < 200; i++) { double u1 = umin+(1-umin)*i/200, lm = .5*std::sqrt(1-u1*u1); for (int j = 0; j <= 120; j++) { double l = lm*std::exp(-0.1*j), v = val(u1, l); if (v > best) { best = v; bu = u1; bl = l; } } }
+    auto val = [&](double u1, double l) { double w0 = 1-(1-m)/(u1*u1), S = 0, T = std::atanh(u1); int n = 200; for (int i = 0; i < n; i++) { double ch = std::cosh(T*(i+.5)/n), y = 4*l*l*ch*ch; S += (y < 1 ? y/(1+std::sqrt(1-y)) : 1)/(ch*ch); } return l*w0-S*T/n; };
+    for (int i = 1; i < 120; i++) { double u1 = 1-(1-umin)*std::exp(-0.06*i), lm = .5*std::sqrt(1-u1*u1); for (int j = 0; j <= 120; j++) { double l = lm*std::exp(-0.1*j), v = val(u1, l); if (v > best) { best = v; bu = u1; bl = l; } } }
     if (best <= 0) return false; const int n = 400000; I S(0.0), u1(bu), l2 = I(4.0)*sq(I(bl)); // integrand increasing in u: upper sum
     for (int i = 1; i <= n; i++) { I u = u1*I((double)i)/I((double)n), y = l2/(one-sq(u)); if (y.hi() > 1) return false; S = S+y/(one+sqrtI(one-y)); }
     I w0 = one-(one-I(m))/sq(u1); return (I(bl)*w0-S*u1/I((double)n)-(I(c)-one)).lo() > 0;
 }
+static I low_proj(double M) { I y = I(1.0)-cbrtI(sq((I(1.0)-I(M))/I(2.0))); return I(4.0)*y*sq(y); }               // claim 1: c >= low_proj(M), increasing
+static I up_proj(double M) { I m(M), t = I(2.0)/I(PI_LO, PI_HI); return sq(I(1.0)+m)/I(2.0)+t*(I(1.0)-sq(m)); }      // claim 1: c <= up_proj(M), increasing
+static bool check_range() {                              // claim 1: c < 1.84;  claim 2: c <= 1/2+sqrt(1/4+4/pi^2) < 1.3096
+    double t[] = {0.783, 0.785, 0.79, 0.80, 0.82, 0.85, 0.90, 1.0}; bool ok = up_proj(t[0]).hi() < 1.84;
+    for (int i = 0; i+1 < 8; i++) ok = ok && low_proj(t[i]).lo() > up_proj(t[i+1]).hi();
+    I p(PI_LO, PI_HI); return ok && (I(0.5)+sqrtI(I(0.25)+I(4.0)/sq(p))).hi() < 1.3096;
+}
 int main(int argc, char**argv) {
-    std::fesetround(FE_UPWARD); FILE*f = fopen(argv[1], "r"); Cert C; double last[3] = {0, 0, 0}; bool all = true; double first[3] = {0, 0, 0};
+    std::fesetround(FE_UPWARD); printf("range of c (section 4.7): %s\n", check_range() ? "OK" : "FAILED"); FILE*f = fopen(argv[1], "r"); Cert C; double last[3] = {0, 0, 0}; bool all = check_range(); double first[3] = {0, 0, 0};
     while (fscanf(f, "%d %lf %lf %lf %lf %lf %d %d", &C.kind, &C.c1, &C.c2, &C.M, &C.s, &C.L, &C.nl, &C.N) == 8) {
         auto rd = [&](std::vector<double>&v, int n) { v.resize(n); for (double&z : v) if (fscanf(f, "%lf", &z) != 1) exit(1); }; rd(C.lam, C.nl); rd(C.X, C.nl); rd(C.sg, C.N+1); rd(C.kp, C.N+1);
         bool ok = C.sg[0] == 0 && C.kp[0] == 0 && C.s > 0 && C.L > 0 && C.M > 0 && C.M < 1 && C.c1 > 1 && C.c1 < C.c2; for (double z : C.sg) ok = ok && z >= 0; for (double z : C.lam) ok = ok && z > 0;

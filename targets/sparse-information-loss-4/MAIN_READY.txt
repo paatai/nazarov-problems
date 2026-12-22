@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+N028, constructor A, folder sparse-information-loss-4, 08:16 PT, 22 December 2026. Status: PROVED. Theorem 2(b) and Theorem 4(a), (b) use targets/sparse-information-loss (constructor_A.md: Theorem 3, Theorem 5(b), Theorem 6, Lemma 5). Main proofs re-read as a hostile referee.
+
+Question: m-linear sparse operators A_(S,m) (Lerner-Nazarov, Section 14) against finitely many m-linear Calderon-Zygmund operators.
+R_j^(i): m-linear Riesz transforms, kernel (x-y_i)_j / |(x-y_1,...,x-y_m)|^(mn+1). N: maximum of the norms of the operators used.
+
+1. Theorem 1 (m >= 3, two functions without weight): ||A_(S,m)|| <= C ||R_1^(3) - R_1^(2)|| for ALL pairs of weights (first function, target), 0 < p < infinity, 1 < p_2, p_3 <= infinity. Nothing is lost; one operator is enough.
+2. Theorem 2 (m = 2, one function without weight): ||A_S|| <= C (log(e+[w]))^(1/2) max(||R_1^(1)||, ||R_1^(2)||) on L^(p_1)(w) x L^(p_2). The root of the logarithm is sharp for n >= 2, p = 2, p_2 = infinity.
+3. Theorem 3 (all functions carry w in A_(mp), L^(mp)(w)^m -> L^p(w), m >= 2): (a) loss at most (log(e+[w]))^(1/2) [w]^(1/(mp-1)) against R_1^(1), R_1^(2); (b) loss at least [w]^(1/((m+1)p-1)) for some weights, for every finite family whose kernels have a common zero (u,...,u), for example R_1^(1),...,R_1^(m), n >= 2. For p = 2: exponent between 1/(2m+1) and 1/(2m-1). (c) [w] <= C N^(p(m+1)/m).
+4. Theorem 4 (two weights): (a) for every m infinite loss for all operators with T(1,f_2,...,f_m) bounded together (all R_j^(1)), and, for another pair, for all sums over i of R_j^(i); (b) for m = 2, n >= 2 infinite loss also for R_1^(1), R_1^(2); (c) the loss there is at most (1+log(A/a))^(1/2).
+5. Whole class: no loss (known, first pass).
+So for R_1^(1),...,R_1^(m), n >= 2, p = 2, one weighted function: m = 1 power 1/2 of [w], m = 2 root of a logarithm, m >= 3 nothing.
+
+Open: the exact exponent in 3; m = 2 and all bilinear Riesz transforms together (or n = 1): is the root of the logarithm needed?
+
+md5 constructor_A.md      6e230f7b76f81062ff989a6e68b9ca73
+md5 blind_statements_A.md 3b9bfe836b7824b80e9a35f18c44354f
+md5 blind_hints_A.md      dd9f146e9eb92b8c31b4b17e9e1d99ca

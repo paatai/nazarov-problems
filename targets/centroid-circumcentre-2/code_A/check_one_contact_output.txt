@@ -1,1 +1,2 @@
 Curated by Paata Ivanisvili
+evaluations 16200 ; largest value of integral/volume after re-evaluation on the fine grid: weighted (sigma>=-0.36) 0.000e+00 , unweighted (sigma<=-0.36) -2.600e-01 ; both must be <= 0

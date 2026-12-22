@@ -23,7 +23,7 @@ def cells(fn,nmax,n0=4):   # fn(xl,xh) certifies the cell [xl,xh]; adaptive bise
     return True
 class Far:
     def __init__(s,d,s1,s0,lam0,fc):
-        s.q=q=Dim(d); s.d=d; s.s1=arb(s1); s.s0=arb(s0); s.r0=(1-arb(lam0)*q.kap**2).sqrt(); s.fc=arb(fc); s.thn=(q.eta/s.r0).acos()
+        s.q=q=Dim(d); s.d=d; s.s1=arb(s1); s.s0=arb(s0); s.r0=(1-arb(lam0)*q.kap**2).sqrt(); s.fc=arb(fc); s.nmax=256; s.thn=(q.eta/s.r0).acos()
     # mean value forms: F(ub)-F(ua) with F'=(Y-eta)cos^m (dP) or (Y-eta)/cos (dL); the antiderivative is evaluated at mid points only
     def dP(s,sg,tau,rho,u0,ua,ub):
         q=s.q; m=q.m; x,y=arb(ua.mid()),arb(ub.mid()); v=-sg*(y.cos()**(m+1)-x.cos()**(m+1))/(m+1)+tau*(q.C(m+1,y)-q.C(m+1,x))-q.eta*(q.C(m,y)-q.C(m,x))
@@ -50,7 +50,7 @@ class Far:
             uh=u0+aof(xh); al=aof(xl); gg=pos(dP(u1,uh)); w=(tau+sb*uh.tan())**(d-1)*fac*f*gg; Wu=low0(q.W(sb,rho*al.cos(),u0+al),sb)
             if le(w,Wu): return True
             if le(gg*Kp,cu**(d-1)*Y*(Y-q.eta)): return True
-            return le((w-Wu)*Kp,fac*Y**d*f*(Y-q.eta))
+            wl=(tau+sb*(u0+al).tan())**(d-1)*fac*f*pos(dP(u1,u0+al)); return le((w-Wu)*Kp,fac*Y**d*f*(Y-q.eta)+(d-1)*sb*pos(wl))
         return cells(fn,256)
     # ---- sigma=-vs<0
     def geoN(s,vs,rho,th):
@@ -88,7 +88,7 @@ class Far:
                 cm=u1.cos().min(u.cos()); B=q.dd/he*(Y/he).max(arb(1))**(d-1)*f*pos(a+th)/cm
                 if le(B*Kp,Y*(q.dd/he*f)-(d-1)*vs*B): return True
             return le((w-Wu)*Kp,xi*Y)
-        if not cells(fi,256): return False
+        if not cells(fi,s.nmax): return False
         if plain: return True
         if not cells(s.edge(sg,tau,rho,u0,he,f,-th,-thh,arb(0),Kp,True),256): return False
         if near: return True

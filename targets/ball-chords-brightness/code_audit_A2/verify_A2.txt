@@ -19,6 +19,12 @@ ok    (C) with k1=k_0(eta), n=2, all eta in [0,n/(n+1)]: verified directly on bo
 ok    (C) with k1=k_0(eta), n=3, all eta in [0,n/(n+1)]: verified directly on boxes   107 boxes
 ok    (C) with k1=k_0(eta), n=4, all eta in [0,n/(n+1)]: verified directly on boxes   149 boxes
 ok    (C) with k1=k_0(eta), n=5, all eta in [0,n/(n+1)]: verified directly on boxes   221 boxes
+ok    (C) with k1=max(k_0,1/n), n=6, all eta in [0,n/(n+1)]: verified directly on boxes   166 boxes
+ok    (C) with k1=max(k_0,1/n), n=7, all eta in [0,n/(n+1)]: verified directly on boxes   257 boxes
+ok    (C) with k1=max(k_0,1/n), n=8, all eta in [0,n/(n+1)]: verified directly on boxes   381 boxes
+ok    (C) with k1=max(k_0,1/n), n=10, all eta in [0,n/(n+1)]: verified directly on boxes   669 boxes
+ok    (C) with k1=max(k_0,1/n), n=15, all eta in [0,n/(n+1)]: verified directly on boxes   2039 boxes
+ok    2/d < 4d/(d+1)^2 for d>=3 (2d^2 > (d+1)^2), and D>=2/(n+1) gives D/(2-D) >= 1/n
 ok    (5.1), n=2: all coefficients of left-right positive   left 3 10 13 16 19 22 25 | right 2.0000 5.5452 7.6872 7.1045 4.9245 2.7307 1.2619
 ok    (5.1), n=3: all coefficients of left-right positive   left 6 28 45 66 91 120 153 | right 3.0000 13.500 30.375 45.563 51.258 46.132 34.599
 ok    (5.1), n=4: all coefficients of left-right positive   left 10 60 115 196 308 456 645 | right 4.0000 25.454 80.987 171.79 273.29 347.81 368.88

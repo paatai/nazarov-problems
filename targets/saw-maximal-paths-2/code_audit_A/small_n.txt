@@ -1,0 +1,18 @@
+P(max) = 0.20
+  n =  6: mean of log2 N_n =  2.43 (0.405 n), minimum  0.00, mean of M_n / n = 0.567, 300 environments
+  n =  9: mean of log2 N_n =  3.29 (0.365 n), minimum  0.00, mean of M_n / n = 0.609, 300 environments
+  n = 12: mean of log2 N_n =  4.14 (0.345 n), minimum  0.00, mean of M_n / n = 0.623, 300 environments
+  n = 15: mean of log2 N_n =  4.75 (0.316 n), minimum  0.00, mean of M_n / n = 0.638, 100 environments
+  n = 18: mean of log2 N_n =  5.77 (0.321 n), minimum  0.00, mean of M_n / n = 0.635, 30 environments
+P(max) = 0.35
+  n =  6: mean of log2 N_n =  2.21 (0.368 n), minimum  0.00, mean of M_n / n = 0.756, 300 environments
+  n =  9: mean of log2 N_n =  3.00 (0.334 n), minimum  0.00, mean of M_n / n = 0.792, 300 environments
+  n = 12: mean of log2 N_n =  3.71 (0.309 n), minimum  0.00, mean of M_n / n = 0.818, 300 environments
+  n = 15: mean of log2 N_n =  4.80 (0.320 n), minimum  0.00, mean of M_n / n = 0.820, 100 environments
+  n = 18: mean of log2 N_n =  4.47 (0.248 n), minimum  0.00, mean of M_n / n = 0.831, 30 environments
+P(max) = 0.50
+  n =  6: mean of log2 N_n =  2.99 (0.499 n), minimum  0.00, mean of M_n / n = 0.884, 300 environments
+  n =  9: mean of log2 N_n =  3.93 (0.436 n), minimum  0.00, mean of M_n / n = 0.911, 300 environments
+  n = 12: mean of log2 N_n =  5.32 (0.443 n), minimum  0.00, mean of M_n / n = 0.924, 300 environments
+  n = 15: mean of log2 N_n =  6.32 (0.421 n), minimum  0.00, mean of M_n / n = 0.943, 100 environments
+  n = 18: mean of log2 N_n =  7.52 (0.418 n), minimum  2.00, mean of M_n / n = 0.926, 30 environments

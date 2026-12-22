@@ -3013,7 +3013,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (substantial): every nonzero spherical harmonic of degree n has at most n/sin θₙ nodal components, where θₙ is the first zero of Pₙ(cos θ), because its nodal set has length at most 2πn (Gichev) and every nodal component has length at least 2π sin θₙ (Faber–Krahn and isoperimetric inequality on the sphere). So κ_N, the limsup of n⁻² times the maximal number of nodal components, is at most 1/j₀,₁ = 0.4158…, and this bound is not attained: κ_N < 1/j₀,₁ (before: the bound 0.6916… for nodal domains). In particular κ_N < 1/2 ≤ κ_D, where κ_D is the same limsup for nodal domains, so components and domains have different constants; the nodal set of a nonsingular harmonic consists of at most n/sin θₙ simple closed curves; for n ≥ 2 the maximal number of nodal domains is attained only by harmonics with singular nodal sets; the maximal number of nodal components is 1, 2, 3, 6 for n = 1, 2, 3, 4. Analogous bounds hold on spheres of higher dimension and on flat tori. New as far as we can tell; the ingredients of the length bound are classical, and J. Jung (2020) counted nodal components by zeros on lines for the square and some tori. Lower bound: κ_N ≥ 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28); for every such n ≥ 2128 it gives nonsingular harmonics of degree n = 2k with more than k² + k + 1 nodal domains, which disproves the conjecture in Leydold''s 1993 thesis that this is the maximum; every harmonic close enough to a separable harmonic Pₙᵐ(cos θ) cos mφ has at most m(n − m + 1) nodal components. Open: the value of κ_N, an explicit upper bound below 1/j₀,₁, and the value of κ_D. The paper contains only the lower bounds'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (substantial): every nonzero spherical harmonic of degree n has at most n/sin θₙ nodal components, where θₙ is the first zero of Pₙ(cos θ), because its nodal set has length at most 2πn (Gichev) and every nodal component has length at least 2π sin θₙ (Faber–Krahn and isoperimetric inequality on the sphere). So κ_N, the limsup of n⁻² times the maximal number of nodal components, is at most 1/j₀,₁ = 0.4158…, and this bound is not attained: κ_N < 1/j₀,₁ (before: the bound 0.6916… for nodal domains). In particular κ_N < 1/2 ≤ κ_D, where κ_D is the same limsup for nodal domains, so components and domains have different constants; the nodal set of a nonsingular harmonic consists of at most n/sin θₙ simple closed curves; for n ≥ 2 the maximal number of nodal domains is attained only by harmonics with singular nodal sets (for n ≤ 6 this follows from Harnack''s bound, for n ≤ 8 from a bound stated in Leydold''s 1993 thesis; the thesis also determines the maximal number of nodal components for n ≤ 4: 1, 2, 3, 6). Analogous bounds hold on spheres of higher dimension and on flat tori. New as far as we can tell; the ingredients of the length bound are classical, and J. Jung (2020) counted nodal components by zeros on lines for the square and some tori. Lower bound: κ_N ≥ 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28); for every such n ≥ 2128 it gives nonsingular harmonics of degree n = 2k with more than k² + k + 1 nodal domains, which disproves the conjecture in Leydold''s 1993 thesis that this is the maximum; every harmonic close enough to a separable harmonic Pₙᵐ(cos θ) cos mφ has at most m(n − m + 1) nodal components. Open: the value of κ_N, an explicit upper bound below 1/j₀,₁, and the value of κ_D. Papers: the newer one contains both bounds with complete proofs, the earlier one only the lower bounds, with the explicit count for n ≥ 2128'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: V. N. Karpushkin, Russian Math. Surveys 57 (2002); upper bound n² − 2n + 4 (n even), (n − 1)² + 4 (n odd) for the number of nodal domains
@@ -3025,12 +3025,18 @@ problems:
   - label: J. Leydold, Topology 35 (1996); conjecture on the maximal number of nodal domains, proved for n ≤ 6; Harnack's bound for components
     url: https://doi.org/10.1016/0040-9383(95)00028-3
     locator: Theorem; Section 2
+  - label: 'J. Leydold, thesis, Univ. Wien (1993); nonsingular harmonics: at most (n − 1)(n − 3) + 4 nodal domains stated for n ≥ 2, exact maximum for n ≤ 4'
+    url: https://statmath.wu.ac.at/papers/93-01-01.ley.abs.html
+    locator: Theorem 2a, Corollary 1, p. 68
   - label: V. M. Gichev, St. Petersburg Math. J. 20 (2009); the nodal set has length at most 2πn
     url: https://arxiv.org/abs/0705.2547
     locator: Theorem 3
   - label: J. Jung, Israel J. Math. 238 (2020); bounds for the number of nodal components on the square and on some tori
     url: https://arxiv.org/abs/1712.09457
     locator: Theorems 1.1, 3.1
+  papers:
+  - spherical-harmonic-components
+  - spherical-harmonics-nodal-count
   target: spherical-harmonics-count-upper
   progress: partial
   result: partial
@@ -3077,16 +3083,22 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a power saving over the bound from the nodal length. Let f_n be the Gaussian random spherical harmonic of degree n. There are absolute constants C and c > 0 such that for all 1 ≤ R ≤ πn and all levels u the number N_R of components of {f_n = u} of diameter at least R/n satisfies (𝔼N_R²)^{1/2} ≤ C n² R^{−1−c}. So the mean number of nodal components of diameter at least n^{−α}, 0 < α < 1, is at most C n^{1+α−c(1−α)}; the length gives only C n^{1+α}. The same holds in the plane for the random plane wave and for isotropic Gaussian fields with spectral measure in an annulus: the largest number of disjoint level arcs that start in a disc of radius R and whose endpoints have distance R has second moment at most C R^{2−2c}, and unbounded nodal lines, if there are any, have superlinear length. New at the nodal level u = 0 and uniformly in u as far as we can tell; for a fixed level u ≠ 0 of the plane wave a bound with an explicit exponent follows from Muirhead (2023). No positive correlations and no crossing estimates are used; two different proofs. The exponent c is tiny and not explicit. Also: a lower bound of the conjectured order would follow from a weak one-arm estimate, which is not known. Open: the order (conjecturally n^{2α+o(1)}), every nontrivial lower bound, a realistic exponent'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial. Let f_n be the Gaussian random spherical harmonic of degree n. Upper bound: there are absolute constants C and c > 0 such that for all 1 ≤ R ≤ πn and all levels u the number N_R of components of {f_n = u} of diameter at least R/n satisfies (𝔼N_R²)^{1/2} ≤ C n² R^{−1−c}. So the mean number of nodal components of diameter at least n^{−α}, 0 < α < 1, is at most C n^{1+α−c(1−α)}; the length gives only C n^{1+α}. The analogue holds for the random plane wave and for isotropic planar Gaussian fields with spectral measure in an annulus. Lower bound under a hypothesis: if closed curves of {f_n > 0} around a disc of radius r, in the annulus r ≤ d(x,·) ≤ Kr, have probability at least η, then the mean number of nodal components with diameter between ηr/(CK) and 2Kr is at least (η/2K²) r^{−2} (r ≤ 1/(CK), nr ≥ C(K/η) log(2/η)). So probabilities ≥ n^{−ε} in annuli of ratio n^ε at the scale n^{−α}, for every ε > 0, give the conjectured order n^{2α−o(1)}; it is enough that four nodal arcs cross an annulus of ratio about K/2 with probability slightly below 1/⌈2π(K+1)⌉. None of this is known for f_n. If the mean number of components of diameter at least n^{−α} does not tend to infinity, such curves have polynomially small probability at all scales between n^{−α} and 1 along a sequence of degrees. Lower bounds without a hypothesis: with probability 1 − O(n^{−α}) the nodal components of diameter at least n^{−α} contain at least c n^{2α} disjoint arcs whose end points have distance n^{−α}, and their total length is at least c n^α; the mean number of components of diameter at least R/n is at least c(n/R)² e^{−CR} (for fixed R known in substance, Beliaev–Wigman 2018). New as far as we can tell. Open: the order (conjecturally n^{2α+o(1)}), and an unconditional lower bound for the number of nodal components of diameter about n^{−α}, α < 1, that tends to infinity.'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: S. Muirhead, Electron. J. Probab. 28 (2023) — for the random plane wave and each fixed level u ≠ 0, polynomial decay of connection probabilities; this gives a power saving at these levels, but not for the nodal set (u = 0)
     url: https://arxiv.org/abs/2302.06309
     locator: Example 3.9
-  target: nodal-large-components
+  - label: D. Beliaev, I. Wigman, Probab. Theory Related Fields 172 (2018) — nodal domains of area at least T/n² have positive density for every fixed T
+    url: https://doi.org/10.1007/s00440-017-0813-x
+    locator: Theorem 1.1
+  - label: A. Eremenko, D. Jakobson, N. Nadirashvili, Ann. Inst. Fourier 57 (2007) — one antipodally invariant nodal component for odd n (diameter π), antipodal pairs for even n
+    url: https://doi.org/10.5802/aif.2335
+    locator: Section 1
+  target: large-components-lower
   progress: partial
   result: partial
-  short_title: 'Mean number of large nodal components of random spherical harmonics (diameter about n^(−α)): a power below the bound from the nodal length'
+  short_title: 'Number of large nodal components of random spherical harmonics (diameter about n^(−α)): upper bound below the length bound; lower bounds for long arcs, and for the number under a crossing hypothesis'
   keywords:
   - random spherical harmonics
   - random plane wave
@@ -3094,9 +3106,11 @@ problems:
   - nodal lines
   - level sets of Gaussian fields
   - percolation at criticality
+  - crossing probabilities
+  - four-arm events
   - Wiener chaos
+  - lower bounds
   - tortuosity of random curves
-  - isotropy
   recorded: '2026-12-22 01:40 PT'
   recorded_commit: '4939d739'
 - id: N092
@@ -4030,7 +4044,7 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: an origin-symmetric convex body in ℝ³ that is close to a ball in the Hausdorff distance and all of whose central sections have the same perimeter is a ball. More exactly, there is an absolute constant ε₀ > 0 (not explicit) such that this holds for every K with (1−ε₀)rB ⊂ K ⊂ (1+ε₀)rB for some r > 0; no smoothness is assumed. This answers the local form of the question, which the survey asks explicitly ("We do not know the answer to any of these questions even in a small neighborhood of the unit ball"; closeness is measured there in the Hausdorff distance). The global question, for bodies that are not close to a ball, is open. The result is the case K₁ = tB of a stability theorem for two bodies: if K₁ is C²-close to the unit ball and K₂ is an origin-symmetric convex body close to it in the Hausdorff distance, then the L² norm of ρ₁−ρ₂ and the H^(1/2) norm of the difference of the perimeter functions are comparable, so equal perimeters imply K₁ = K₂. Idea: the quadratic term of the equation is not small in this topology; at small scales the equation becomes the Monge–Ampère equation det D²Φ = 1 for a convex function Φ on the plane, and a blow-up argument with maximal functions gives the small constant that is needed. Earlier results: every convex body of revolution (no smoothness) with constant section perimeters is a ball (C¹ star bodies of revolution: Howard, Nazarov, Ryabogin, Zvavitch); explicit constants for radial functions with |∇ρ|, |∇²ρ| ≤ 0.1 min ρ; without convexity the local statement is false (Lipschitz star bodies of revolution arbitrarily close to the ball; paper on the earlier results final). New as far as we can tell; convexity was combined with the maximal function near the ball before by Alfonseca, Nazarov, Ryabogin and Yaskin (2021)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial. (1) Near a ball the question is answered: an origin-symmetric convex body in ℝ³ that is close to a ball in the Hausdorff distance and all of whose central sections have the same perimeter is a ball; no smoothness is assumed. The survey asks this local form explicitly ("We do not know the answer to any of these questions even in a small neighborhood of the unit ball"). The same holds in ℝⁿ, n ≥ 3, for the surface areas of the central hyperplane sections and for sections of dimension i, 2 ≤ i < n. (2) Without closeness to a ball: if the polar body of K ⊂ ℝ³ is a zonoid (equivalently, K is the unit ball of a three-dimensional subspace of L¹; for example an ellipsoid or the polar of a zonotope) and all central sections of K have the same perimeter, then K is a ball; the same holds in a Hausdorff neighbourhood of this class. (3) Two bodies: if K₁ is C²-close to the unit ball and K₂ is an origin-symmetric convex body close to it in the Hausdorff distance, then the L² norm of ρ₁−ρ₂ and the H^(1/2) norm of the difference of the perimeter functions are comparable, so equal perimeters imply K₁ = K₂. The global question for a general convex body that is not close to a ball is open. Idea of (2): for every body with section perimeters 2π the mean of 1/ρ is at most 1 + ½·mean|∇log ρ|², with equality only for the ball (a planar inequality for the perimeter of the polar body, applied to all sections); for polars of zonoids the opposite inequality holds, because the generating measure is nonnegative. Earlier results: every convex body of revolution (no smoothness) with constant section perimeters is a ball (C¹ star bodies of revolution: Howard, Nazarov, Ryabogin, Zvavitch); explicit constants near the ball in C²; without convexity the local statement is false (Lipschitz star bodies of revolution arbitrarily close to the ball; paper on the earlier results final). New as far as we can tell; convexity was combined with the maximal function near the ball before by Alfonseca, Nazarov, Ryabogin and Yaskin (2021)'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: 'A. Rusu, thesis, University of South Carolina (2008) — the infinitesimal version: analytic one-parameter families of star bodies that start at the ball'
@@ -4047,18 +4061,23 @@ problems:
   target: central-section-perimeters-3
   progress: partial
   result: partial
-  short_title: A symmetric convex body in ℝ³ close to a ball (Hausdorff distance) whose central sections all have the same perimeter is a ball (local form of Gardner's Problem 7.6); far from the ball open
+  short_title: A symmetric convex body in ℝ³ whose central sections all have the same perimeter is a ball if it is close to a ball, or if its polar body is a zonoid (Gardner's Problem 7.6; general body open)
   keywords:
   - convex bodies
   - central sections
   - perimeter
   - geometric tomography
   - local rigidity
+  - all dimensions
+  - zonoid
+  - polar projection body
+  - subspaces of L1
   - stability
   - Monge–Ampère equation
   - blow-up
   - maximal function
-  - X-ray transform
+  - Funk transform
+  - cosine transform
   - bodies of revolution
   recorded: '2026-12-09 07:29 PT'
   recorded_commit: '41e6fac1'
@@ -5345,6 +5364,8 @@ problems:
   - label: M. Lukic, Comm. Math. Phys. 306 (2011) — new exceptional points from combinations of critical frequencies
     url: https://arxiv.org/abs/1008.3844
     locator: Thm 1.1, Thm 1.2
+  papers:
+  - jacobi-higher-order-szego
   target: jacobi-simon-counterpart-3
   progress: partial
   result: partial
@@ -6887,7 +6908,7 @@ problems:
   year: 2009
   literature_status: SOLVED
   solution_citation: 'Asymptotically: χ_IID(T_d) = (1 + o(1)) d/ln d as d → ∞, by refereed papers; the exact value is open for d = 5, 8, 9 and all d ≥ 11. (a) Colourings equivariant under all automorphisms of the d-regular tree T_d. Upper bound: A. Bernshteyn, "Distributed algorithms, the Lovász Local Lemma, and descriptive combinatorics", Invent. Math. 233 (2023), no. 2, 495–542, DOI 10.1007/s00222-023-01188-3, Theorem 3.9: for every ε > 0 and all large Δ, every Borel graph of maximum degree Δ without cycles of length at most four has, for every Borel probability measure μ, μ-measurable chromatic number at most (1 + ε)Δ/ln Δ; apply it to the graph of the rooted copies of T_d with pairwise different labels. Lower bound: M. Rahman, B. Virág, "Local algorithms for independent sets are half-optimal", Ann. Probab. 45 (2017), no. 3, 1543–1577, DOI 10.1214/16-aop1094, Theorem 2.1: such independent sets have density at most (1 + o(1)) ln d/d. (b) Free groups F_n, d = 2n. Upper bound: A. Bernshteyn, "Measurable versions of the Lovász Local Lemma and measurable graph colorings", Adv. Math. 353 (2019), 153–223, DOI 10.1016/j.aim.2019.06.031, Theorem 1.1 and Corollary 1.2; its abstract says that this "answers a question of Lyons and Nazarov". Lower bound: A. Bernshteyn, "Borel fractional colorings of Schreier graphs", Ann. H. Lebesgue 5 (2022), 1151–1160, DOI 10.5802/ahl.145, Section 3, deduced from Rahman–Virág. Statements, hypotheses and constants were checked in the sources on 22 December 2026; the proofs were not checked again. The status "solved asymptotically" was decided after the votes of three independent readers (catalog/recheck/panel_1.md, panel_2.md, panel_3.md), because the source asks for the number and gives bounds for large degree only. The curator is not an author.'
-  our_status: 'found already solved in the literature asymptotically (refereed papers; statements and constants checked in the sources by this project): the least number χ_IID(T_d) of colours of a proper colouring of the d-regular tree that is a factor of i.i.d. labels is (1 + o(1)) d/ln d as d → ∞. For colourings that are equivariant under all automorphisms of the tree this follows from Bernshteyn 2023 (Theorem 3.9) and Rahman–Virág 2017 (Theorem 2.1), for the free groups from Bernshteyn 2019 (Theorem 1.1) and Bernshteyn 2022 (Section 3). Exact values are known only for d = 3 (Conley–Marks–Tucker-Drob 2016) and d = 4, 6, 7, 10 (this project, with own proofs); the exact value is open for d = 5, 8, 9 and all d ≥ 11. Extension by this project, verified (passed hostile audit and blind reconstruction): χ_IID(T_4) = 3, χ_IID(T_6) = χ_IID(T_7) = 4 and χ_IID(T_10) = 5, and the values are the same for every group that acts simply transitively on the vertices. Hence the Bernoulli shifts of the free groups F₂, F₃ and F₅ have measurable chromatic numbers 3, 4 and 5 (colourings defined almost everywhere); these are three cases of Problem 6.61 of the Kechris–Marks survey. The value for F₂ answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative and, by a theorem of L. Bowen, also Problem 1.1 of the AIM problem list "Descriptive graph theory" ("It is either 3 or 4"): it is 3. For all degrees χ_IID(T_d) ≤ k whenever k ≥ 3 and 3 ≤ d ≤ 1 + k ln k, an explicit form of the asymptotic upper bound of Bernshteyn. Two values are left for d = 5 (3 or 4), d = 8, 9 (4 or 5), d = 11, 12, 13 (5 or 6) and d = 15, 16 (6 or 7). Method: the greedy algorithm with forced colours of Achlioptas and Molloy (1997), with the vertices of the infinite tree treated in the order of independent random times; for d = 7 and d = 10 one colour class is constructed first by a local rule with 100 rounds, and a condition of subcriticality was verified with interval arithmetic by independent programs. Lower bounds: the first moment bound of Molloy and Reed for random regular graphs in the setting of factors, k(1 − 1/k)^{d/2} ≥ 1 (known in substance). The exact colourings and the explicit condition for every d are new as far as we can tell'
+  our_status: 'found already solved in the literature asymptotically (refereed papers; statements and constants checked in the sources by this project): the least number χ_IID(T_d) of colours of a proper colouring of the d-regular tree that is a factor of i.i.d. labels is (1 + o(1)) d/ln d as d → ∞. For colourings that are equivariant under all automorphisms of the tree this follows from Bernshteyn 2023 (Theorem 3.9) and Rahman–Virág 2017 (Theorem 2.1), for the free groups from Bernshteyn 2019 (Theorem 1.1) and Bernshteyn 2022 (Section 3). Exact values are known only for d = 3 (Conley–Marks–Tucker-Drob 2016) and d = 4, 6, 7, 10 (this project, with own proofs); the exact value is open for d = 5, 8, 9 and all d ≥ 11. Extension by this project, verified (passed hostile audit and blind reconstruction): χ_IID(T_4) = 3, χ_IID(T_6) = χ_IID(T_7) = 4 and χ_IID(T_10) = 5, and the values are the same for every group that acts simply transitively on the vertices. Hence the Bernoulli shifts of the free groups F₂, F₃ and F₅ have measurable chromatic numbers 3, 4 and 5 (colourings defined almost everywhere); these are three cases of Problem 6.61 of the Kechris–Marks survey. The value for F₂ answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative and, by a theorem of L. Bowen, also Problem 1.1 of the AIM problem list "Descriptive graph theory" ("It is either 3 or 4"): it is 3. For all degrees χ_IID(T_d) ≤ k whenever k ≥ 3 and 3 ≤ d ≤ 1 + k ln k, an explicit form of the asymptotic upper bound of Bernshteyn. Two values are left for d = 5 (3 or 4), d = 8, 9 (4 or 5), d = 11, 12, 13 (5 or 6) and d = 15, 16 (6 or 7). Method: the greedy algorithm with forced colours of Achlioptas and Molloy (1997), with the vertices of the infinite tree treated in the order of independent random times; for d = 7 and d = 10 one colour class is constructed first by a local rule with 100 rounds, and a condition of subcriticality was verified with interval arithmetic by independent programs. Lower bounds: the first moment bound of Molloy and Reed for random regular graphs in the setting of factors, k(1 − 1/k)^{d/2} ≥ 1 (known in substance). The exact colourings and the explicit condition for every d are new as far as we can tell. Also verified, about the open cases (d, k) = (5, 3), (8, 4), (9, 4), (11, 5), (12, 5), (13, 5): in a factor-of-i.i.d. proper k-colouring of T_d two colour classes together would have an infinite component (by known theorems on invariant percolation), and the overlap method of Gamarnik and Sudan with two or three copies does not exclude such a colouring. Numerical and not proved: a greedy rule with another choice of the colour seems to give 5 colours for d = 11, 6 for d = 14 and 7 for d = 18'
   openness_file: catalog/openness/G_prob_comb.md
   solution_refs:
   - label: 'Asymptotically, (1 + o(1)) d/ln d colours; exact values open for most degrees. A. Bernshteyn, Invent. Math. 233 (2023): upper bound, colourings equivariant under all automorphisms'
@@ -7968,6 +7989,7 @@ problems:
   papers:
   - nodal-count-variance-lower
   - nodal-count-variance-upper
+  - nodal-variance-stationary
   target: nodal-variance-general
   progress: partial
   result: partial

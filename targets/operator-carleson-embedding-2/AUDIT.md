@@ -28,7 +28,7 @@ The names S1–S10 are those of `blind_statements_A.md`. Level 1: only the state
 ## Files
 | File | md5 |
 |---|---|
-| `constructor_A.md` | 258f036e737c7057c9e2bb42ecaee79f (049c143bf4ea36f4ee51d04d2bb9bbe5 before the errata; this is the audited version) |
+| `constructor_A.md` | 783af3d9749115e634d42b7886546cf8 (049c143bf4ea36f4ee51d04d2bb9bbe5 before the errata; this is the audited version) |
 | `audit_hostile_A.md` | 5e5ac8bf9ed97f4e3171b74727716ee4 |
 | `blind_reconstruction_A.md` | 682ba820c59ea4d9c72c8c25601b8175 |
 | `blind_statements_A.md`, `blind_hints_A.md` | 78b63279ae86365cc5e15ed94c16bc1f, eeb09d35edbdd42de92198ca89cc5bf3 |
@@ -42,7 +42,7 @@ The names S1–S10 are those of `blind_statements_A.md`. Level 1: only the state
 - *Disclosure of the blind reader:* at 07:06 PT, after his proofs were written, a web search showed him one sentence on Carleson measures on the bidisc that may come from a public copy of this repository; he did not open the source and changed nothing.
 
 ## Fixes
-W1–W5: in `constructor_A.md`, "Errata after the audit", and on the sheet.
+W1–W5: in `constructor_A.md`, "Errata after the audit", and on the sheet. W6 (traces and eigenvalues of noncommutative polynomials are only conjugate for μ and μ̄; no theorem is affected) was overlooked in the audit and found by the recorder when he wrote the paper; it is corrected on the sheet and in the errata.
 
 ## Known / new
 - *Known:* c·Int ≤ C(μ) ≤ C log²(d+1)·Int and its sharpness (Nazarov–Treil–Volberg 1997, Katz 1997, Goldberg 2002, Nazarov–Pisier–Treil–Volberg 2002); for dim H = ∞ the embedding for μ and for its transpose are different (Rydhe 2017, Corollary 1.11); the dyadic analogue of the upper bound in S7 (from Blasco–Pott 2010 and Nazarov–Treil–Volberg 1997); trees with two depth-first orders in the bidisc (arXiv:2612.24626) and the reflection argument (Chalmoukis–Dayan 2025). S1 is elementary; its dyadic analogue is testing on bounded functions (Scurry; Hänninen 2017).

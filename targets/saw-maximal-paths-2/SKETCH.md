@@ -94,3 +94,11 @@ path pays), free turn, flexible K_0-box, free region (re-linking with the same n
   All lengths between 0.05 K^2 and m(Q) - eps K^2 can be inserted (fully open 1000-squares as adjusters). So slack >= eps K^2 makes R free.
 - S4: density lambda of longest traces; gadget of m1 x m1 rooms: lambda^h < lambda.
 - S5: counting over the visited K-boxes (animals, atypical boxes <= eps V).
+
+## After part 2 (08:25 PT): what was tried for the rest
+- p_c <= P(max) < 1-q_0, plane. For every p < 1 and every d: (a) paths that are geometrically frozen (unique longest filling of their links in most boxes, all sites allowed) are
+  excluded by a first-moment bound, because their number is e^{C n log K/K}; (b) isolated bumps and isolated free turns can be created by a surgery that is exactly local
+  (close all other neighbours, open y* or the two bump sites), so rigid paths have few places for them. Remaining: crowded paths that are not frozen. There the local surgery can create a longer
+  path elsewhere. In part 2 this is solved by filling + re-linking, which needs q small.
+- d >= 3, sparse laws: replacing the segments between consecutive sites of positive weight by axis-parallel geodesics gives independent choices when the positive sites are in general
+  position. The difficulty is the segments that cross the boundary of the box where one re-routes. Not finished.

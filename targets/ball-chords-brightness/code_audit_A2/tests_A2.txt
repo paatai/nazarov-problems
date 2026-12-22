@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+
+d=3: 40 bodies, Q up to 8.58, theta in Omega: 40.  Smallest slack: D-exp(-n c_n eta) 3.2e-02 | Lemma 2 3.4e-03 | alpha-D 1.4e-05 | Lemma 3 with the actual alpha (relative) 3.3e-05 | with the infimum 3.8e-05 | normals opposite: True
+d=4: 40 bodies, Q up to 55.13, theta in Omega: 40.  Smallest slack: D-exp(-n c_n eta) 1.5e-01 | Lemma 2 1.1e-02 | alpha-D 2.3e-06 | Lemma 3 with the actual alpha (relative) 1.4e-04 | with the infimum 1.8e-04 | normals opposite: True
+d=5: 40 bodies, Q up to 195.27, theta in Omega: 40.  Smallest slack: D-exp(-n c_n eta) 1.5e-01 | Lemma 2 6.7e-03 | alpha-D 1.6e-06 | Lemma 3 with the actual alpha (relative) 2.3e-05 | with the infimum 2.7e-05 | normals opposite: True
+d=6: 40 bodies, Q up to 79.55, theta in Omega: 40.  Smallest slack: D-exp(-n c_n eta) 1.3e-01 | Lemma 2 3.5e-03 | alpha-D 4.6e-05 | Lemma 3 with the actual alpha (relative) 6.5e-05 | with the infimum 9.5e-05 | normals opposite: True

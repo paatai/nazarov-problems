@@ -145,3 +145,15 @@ $\operatorname{avg}\rho^{-1}\ge1+\frac12\operatorname{avg}|\nabla\log\rho|^2$. O
 give the opposite strict inequality for nonconstant $\rho$ in the range $0.56\le\rho\le1.212$, which is forced by $\mathrm{per}_K\equiv2\pi$; three elementary inequalities are checked by interval arithmetic.
 For a general convex body with $\mathrm{per}_K\equiv2\pi$ the same argument shows that $K$ is a ball if $\int(\mathrm{per}_K-R\rho_K)\,\mathcal C^{-1}\|\cdot\|_K\,d\sigma\ge0$ ($\mathcal C$ the cosine transform); in numerical experiments this quantity is positive for all convex bodies.
 ```
+
+## Errata after the audit (22 December 2026, 08:20 PT)
+
+Audit: `audit_hostile_A2.md`, md5 `ac5c40a8a4af4a7eb538a8042d477649`, Section 4 (F1–F6). The audited text is everything above this section (md5 `2252f4d93381babaf41609a6eb102e4a`). Theorems 4, 5, Proposition 6 and their proofs do not change.
+
+- E1 (claim ledger, Sections 6.1 and 6.3, last sentence of Section 9). The expectation "$\mathcal T(K)\ge0$ for all convex bodies" is withdrawn. It was labelled open; by a remark of the auditor it is false: $\mathcal T(K)=0$ for the ball with disjoint pairs of opposite caps cut off, and $\mathcal T$ takes small negative values near such bodies (`audit_hostile_A2.md`, Section 5; one reader). Read "for all bodies that were tested".
+- E2 (Section 6.4). That a bound $\mathcal T(K)\ge-cD$ is sufficient was stated without proof. The auditor verified it with $c=8\pi/200$ (same proof, `code_audit_A2/verify_variant.py`; one reader).
+- E3 (formula (3.2)). The parameters $(s,\ell')$ are printed in `audit_hostile_A2.md`, Section 3.
+- E4 (remark at the end of Section 4). Add the hypothesis that $K^\circ$ is a zonoid. In elementary form Proposition 6 says: $\mathrm{per}_K\equiv2\pi$ and $\mathrm{avg}\frac1\rho\ge1+\frac12\mathrm{avg}|\nabla\log\rho|^2$ imply $K=B$.
+- E5 (examples). Zonotopes with interior points; $C^k$ with $k\ge4$. The isometric embedding of $\ell_p^3$, $1\le p\le2$, into $L^1$ is due to Bretagnolle, Dacunha-Castelle and Krivine (1966).
+- E6 (context). The bodies of Theorem 4 are the polar projection bodies (Minkowski).
+- *A simpler proof.* The inequality of Lemma 3.1 also follows from a planar inequality for the sections, `blind_reconstruction_A2.md`, Lemmas 1, 2 and Proposition 3. That proof needs one inequality in one real variable, which can be checked by hand (`AUDIT.md`, Part 2). It is the proof on the sheet.

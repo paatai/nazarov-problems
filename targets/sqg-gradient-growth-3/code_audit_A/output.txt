@@ -1,0 +1,89 @@
+Curated by Paata Ivanisvili
+
+== exponents.py
+ok  kappa <= b^2                                         difference at eta=0:   0.0000   at eta=1/14:   0.1429
+ok  Y0 << Y                                              difference at eta=0:   0.0071   at eta=1/14:   0.0000
+ok  Y << rho                                             difference at eta=0:   0.2706   at eta=1/14:   0.2063
+ok  rho << l1                                            difference at eta=0:   0.0484   at eta=1/14:   0.0317
+ok  l1 << 1                                              difference at eta=0:   0.1738   at eta=1/14:   0.1905
+ok  L4 visc: kappa/b << b^(1/3)                          difference at eta=0:   0.3333   at eta=1/14:   0.4286
+ok  L4: b^(1/3) << kappa^(1/8)                           difference at eta=0:   0.0417   at eta=1/14:   0.0179
+ok  L4: kappa^5 << b^3 kappa^2                           difference at eta=0:   1.5000   at eta=1/14:   1.7143
+ok  4.16: b^2/l1^3 << kappa^(1/5)                        difference at eta=0:   0.2786   at eta=1/14:   0.0857
+ok  4.16: b << kappa^(1/5)                               difference at eta=0:   0.3000   at eta=1/14:   0.2286
+ok  T < L: (1/2+eta)/0.9 < 1                             difference at eta=0:   0.4444   at eta=1/14:   0.3651
+ok  alpha: y_c=l1 >= k^(-eps/2) Y0                       difference at eta=0:   0.3226   at eta=1/14:   0.2381
+ok  alpha: b << l1^2                                     difference at eta=0:   0.1524   at eta=1/14:   0.0476
+ok  alpha: l1^3 << k^(2eps) R_T^-(1+eps)                 difference at eta=0:   0.0031   at eta=1/14:   0.0000
+ok  beta: a2 << k^(2eps) d_A                             difference at eta=0:   0.0031   at eta=1/14:   0.0000
+ok  beta: b << a2                                        difference at eta=0:   0.4714   at eta=1/14:   0.2857
+ok  beta: a2 << 1                                        difference at eta=0:   0.0286   at eta=1/14:   0.1429
+ok  4.19: H << kappa                                     difference at eta=0:   0.2929   at eta=1/14:   0.2857
+ok  L9(i): kappa/Y << eps2                               difference at eta=0:   0.2143   at eta=1/14:   0.2857
+ok  L9(i): b^3/rho^3 << eps2                             difference at eta=0:   0.5405   at eta=1/14:   0.3333
+ok  L9(i): kappa/rho << eps2                             difference at eta=0:   0.4849   at eta=1/14:   0.4921
+ok  L9(i): rho^2 << eps2                                 difference at eta=0:   0.1516   at eta=1/14:   0.1587
+ok  L9(i): rho b << eps2                                 difference at eta=0:   0.4294   at eta=1/14:   0.3651
+ok  L9(i): rho b^2/l1^4 << eps2                          difference at eta=0:   0.2341   at eta=1/14:   0.0317
+ok  L9(i): rho b^2/l1^3 << eps2                          difference at eta=0:   0.4079   at eta=1/14:   0.2222
+ok  L9(i): rho kappa b/l1^3 << eps2                      difference at eta=0:   0.9079   at eta=1/14:   0.7937
+ok  L9(i): rho H/l1^2 << eps2                            difference at eta=0:   0.8746   at eta=1/14:   0.8413
+ok  L9(ii): kappa << kappa^(eps/2) eps2 Y                difference at eta=0:   0.2107   at eta=1/14:   0.2857
+ok  L9(iii): kappa Y * kappa/Y^2 << k^(1/6) H            difference at eta=0:   0.0476   at eta=1/14:   0.1190
+ok  L9(iii): kappa Y * b^3/rho^4 << k^(1/6) H            difference at eta=0:   0.6444   at eta=1/14:   0.3730
+ok  L9(iii): kappa Y * kappa/rho^2 << k^(1/6) H          difference at eta=0:   0.5889   at eta=1/14:   0.5317
+ok  L9(iii): kappa Y * b^2/l1^4 << k^(1/6) H             difference at eta=0:   0.3381   at eta=1/14:   0.0714
+ok  L9(iii): kappa Y * b^3/l1^4 << k^(1/6) H             difference at eta=0:   0.8381   at eta=1/14:   0.5000
+ok  L9(iii): kappa Y * kappa b/l1^3 << k^(1/6) H         difference at eta=0:   1.0119   at eta=1/14:   0.8333
+ok  L9(iii): kappa Y * H/l1^2 << k^(1/6) H               difference at eta=0:   0.9786   at eta=1/14:   0.8810
+ok  L9(iii): kappa Y * b << k^(1/6) H                    difference at eta=0:   0.5333   at eta=1/14:   0.4048
+ok  L9(iii): kappa Y * rho << k^(1/6) H                  difference at eta=0:   0.2556   at eta=1/14:   0.1984
+ok  L10: rho Y << b                                      difference at eta=0:   0.2151   at eta=1/14:   0.2222
+ok  L10: b << d1                                         difference at eta=0:   0.4857   at eta=1/14:   0.2857
+ok  L10: l1 << d1                                        difference at eta=0:   0.1595   at eta=1/14:   0.0476
+ok  L10: l1 << a2                                        difference at eta=0:   0.1452   at eta=1/14:   0.0476
+ok  L10: kappa^2/b << H                                  difference at eta=0:   0.2071   at eta=1/14:   0.2857
+ok  L10: kappa b^2/l1^3 << H                             difference at eta=0:   0.1857   at eta=1/14:   0.0000
+ok  L10: kappa b << H                                    difference at eta=0:   0.2071   at eta=1/14:   0.1429
+ok  L10: kappa^2/Y << H                                  difference at eta=0:   0.2143   at eta=1/14:   0.2857
+ok  L10: kappa b^3/rho^3 << H                            difference at eta=0:   0.5405   at eta=1/14:   0.3333
+ok  L10: kappa b^2/l1^2 << H                             difference at eta=0:   0.3595   at eta=1/14:   0.1905
+ok  L10: kappa^2 b/l1^2 << H                             difference at eta=0:   0.8595   at eta=1/14:   0.7619
+ok  L10: kappa H/l1 << H                                 difference at eta=0:   0.8262   at eta=1/14:   0.8095
+ok  L10: kappa b/d1 << H                                 difference at eta=0:   0.1929   at eta=1/14:   0.0000
+ok  L10 S: kappa b eps2/Y = k^eps H (identity)           difference at eta=0:   0.0000   at eta=1/14:   0.0000
+ok  L10 S (y0>rho): kappa b << k^eps H                   difference at eta=0:   0.2000   at eta=1/14:   0.1429
+ok  L10 S (y0>rho): kappa b^2/rho^2 << k^eps H           difference at eta=0:   0.2556   at eta=1/14:   0.1270
+ok  L10 S (y0>rho): k^(6/5) b/rho << k^eps H             difference at eta=0:   0.1778   at eta=1/14:   0.1206
+ok  L10(iii): H << kappa b/Y                             difference at eta=0:   0.2857   at eta=1/14:   0.2857
+ok  L10(iii): kappa Y^2 << b^3                           difference at eta=0:   0.4857   at eta=1/14:   0.5714
+ok  Z_max >> Y                                           difference at eta=0:   0.2857   at eta=1/14:   0.2857
+ok  L12(e): H << kappa                                   difference at eta=0:   0.2929   at eta=1/14:   0.2857
+ok  L12(f): kappa Y << b^2                               difference at eta=0:   0.4929   at eta=1/14:   0.5714
+ok  P13: eps2 << k^eps                                   difference at eta=0:   0.2857   at eta=1/14:   0.2857
+ok  P13: kappa/Y << k^eps                                difference at eta=0:   0.5000   at eta=1/14:   0.5714
+ok  P13: k^(1/6) << k^eps                                difference at eta=0:   0.1595   at eta=1/14:   0.1667
+ok  P14: alpha_0 <= k^-2                                 difference at eta=0:   0.9857   at eta=1/14:   0.8571
+ok  P14: R_T^(1/2) << Y^(-7/2)                           difference at eta=0:   1.4750   at eta=1/14:   1.2143
+ok  P14: rho kappa b^2/Y^4 << k^(1/5)                    difference at eta=0:   0.0508   at eta=1/14:   0.1651
+ok  P14: k^-eps rho Y^3 H^2/(kb) << k^(4eps) S           difference at eta=0:   0.0143   at eta=1/14:   0.0000
+ok  P14: k^-eps eps2^2 rho b k Y << k^(4eps) S           difference at eta=0:   0.0286   at eta=1/14:   0.0000
+ok  P14: k^-eps eps2^2 rho b^3 << k^(4eps) S R_T         difference at eta=0:   0.0357   at eta=1/14:   0.0000
+ok  P14 initial: rho Y^3 H^2/(kb) << S R_T               difference at eta=0:   0.5500   at eta=1/14:   0.5714
+number of failures: 0  of 69
+margins that vanish at eta = 1/14: ['Y0 << Y', 'alpha: l1^3 << k^(2eps) R_T^-(1+eps)', 'beta: a2 << k^(2eps) d_A', 'L10: kappa b^2/l1^3 << H', 'L10: kappa b/d1 << H', 'P14: k^-eps rho Y^3 H^2/(kb) << k^(4eps) S', 'P14: k^-eps eps2^2 rho b k Y << k^(4eps) S', 'P14: k^-eps eps2^2 rho b^3 << k^(4eps) S R_T']
+
+== checks_numeric.py
+(1) trial 0: max p = 0.026, min p = -2.7e-15, min D / scale = 9.24e-06, max D / scale = 0.27
+(1) trial 1: max p = 1.286, min p = -1.1e-14, min D / scale = 1.75e-05, max D / scale = 0.21
+(1) trial 2: max p = 1.374, min p = -5.3e-15, min D / scale = 4.49e-05, max D / scale = 0.11
+(1) smallest value of D / scale over 12 random fronts: 1.09e-06
+(2) quotients (inf, sup): (a) w^2 a_y/(b p): [np.float64(1.9166728459290192e-05), np.float64(8.156195690812506)]  (b, y>=4h) |w|y/(sqrt(kb p)+p): [np.float64(0.1146482990572477), np.float64(1.2133113772022452)]  (b, y<=4h) |w|y/sqrt(b h p): [np.float64(8.976449234819827e-06), np.float64(2.822003617436692)]
+    (c) p/(kb min(1,L^2/a^2)): [np.float64(0.12365899407386141), np.float64(17339.3798742236)]  (d) p kb/(w^2 y^2): [np.float64(0.0050012706941904295), np.float64(1.2128101889484253)]
+(3) Schur constant sup_y = 12.565
+(4) C =    1: smallest eigenvalue 0.2071 (c_1 = -0.2929)
+(4) C =   10: smallest eigenvalue 0.2823 (c_1 = -0.2929)
+(4) C =  100: smallest eigenvalue 0.2872 (c_1 = -0.2929)
+(5) h0 = 0.2: int over N_(s/5) = 0.862, int over N_(s/20) = 0.2056 (in units of b)
+(5) h0 = 0.05: int over N_(s/5) = 0.758, int over N_(s/20) = 0.1500 (in units of b)
+(5) h0 = 0.01: int over N_(s/5) = 0.637, int over N_(s/20) = 0.0849 (in units of b)

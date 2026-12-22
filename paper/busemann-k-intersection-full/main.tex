@@ -1,0 +1,743 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp Hausdorff-Young inequality for homogeneous functions and Busemann's inequality for k-intersection bodies},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\GL}{GL}
+
+\begin{document}
+
+\title[Hausdorff--Young inequality for homogeneous functions]{A sharp Hausdorff--Young inequality for homogeneous functions and Busemann's inequality for $k$-intersection bodies}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B10, 52A40; Secondary 26D15, 44A12, 52A30}
+\keywords{Hausdorff--Young inequality, homogeneous distribution, Busemann intersection inequality, $k$-intersection body, star body, stability, polar centroid body, Radon transform}
+
+\begin{abstract}
+Let $0<k<n/2$ be real, $p=n/(n-k)$ and $q=n/k$. For complex functions $F$ on $\R^n$ that are homogeneous of degree $-n+k$ we determine the best constant in the inequality $\|\widehat F\|_{L^q(\sph)}\le A\,\|F\|_{L^p(\sph)}$, which without the best constant is due to Gressman and Stein, and we show that equality holds only for $F(x)=c\,\ip{Mx}{x}^{-(n-k)/2}$ with a positive definite matrix~$M$. This answers a question of Koldobsky, Paouris and Zymonopoulou. Let $K$ be an origin-symmetric star body whose $k$-intersection body $I_kK$ exists. Among all such $K$ of given volume, the volume of $I_kK$ is largest for centred ellipsoids if $k<n/2$, and smallest for them if $k>n/2$; there are no other extremal bodies. For $k=1$ this is Busemann's intersection inequality. It also answers a question of Yaskin about real parameters~$k$. For $k<n/2$ the deficit bounds the square of the distance of $K$ to the ellipsoids, measured by the relative volume of the symmetric difference. The proof combines the sharp Hausdorff--Young inequality of Babenko and Beckner for all exponents $Q\ge2$ with a convex functional on the rays. It also gives the $L_p$ Blaschke--Santal\'o inequality for polar centroid bodies for all $-1<p<2$, an affine inequality for Fourier mean bodies, and a sharp endpoint inequality for fractional derivatives of the Radon transform.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+A \emph{star body} in $\R^n$ is a compact set
+\[
+K=\{0\}\cup\bigl\{x\in\R^n\setminus\{0\}:\ |x|\le\rho_K(x/|x|)\bigr\},
+\]
+where the \emph{radial function} $\rho_K$ is positive and continuous on the unit sphere $\sph$. We put $\|x\|_K=|x|/\rho_K(x/|x|)$ for $x\neq0$ and $\|0\|_K=0$. The body is origin-symmetric if $\rho_K$ is even. We write $|A|$ for the volume of a set $A$ in its own dimension, $B$ for the closed unit ball of $\R^n$, and $B_K$ for the ball with centre $0$ and $|B_K|=|K|$. A \emph{centred ellipsoid} is a set $\{x:\ip{Mx}{x}\le1\}$ with a real symmetric positive definite matrix $M$.
+
+Let $1\le k\le n-1$ be an integer and let $K,L$ be origin-symmetric star bodies in $\R^n$. Following Koldobsky \cite{Kol05}, $L$ is called the \emph{$k$-intersection body} of $K$, written $L=I_kK$, if
+\begin{equation}\label{eq:def}
+|L\cap H|=|K\cap H^\perp|\qquad\text{for every $k$-dimensional subspace }H\subset\R^n .
+\end{equation}
+For $k=1$ this means that $L$ is one half of the intersection body $IK$ of $K$. For $k>1$ the body $I_kK$ need not exist, but if it exists, it is unique. Busemann's intersection inequality \cite{Bus53}, \cite[Corollary~9.4.5]{Gar06} says that $|I_1K|\le|I_1B_K|$, with equality if and only if $K$ is a centred ellipsoid. Koldobsky, Paouris and Zymonopoulou \cite[Section~6, Question~3]{KPZ11} asked:
+\begin{quote}
+``Is it true that if $K$ is a symmetric star body of volume $1$, $1\leqslant k\leqslant n-1$ and if $I_k(K)$ exists, then $|I_k(K)|\leqslant|I_k(D_n)|$?''
+\end{quote}
+Here $D_n$ is the Euclidean ball of volume $1$. By \eqref{eq:def}, $L=I_kK$ means that $K=I_{n-k}L$. So, as Yaskin \cite{Yas24} pointed out, for $k>n/2$ one has to expect the reversed inequality; for $k=n/2$ there is always equality, by Parseval's formula. For $k\le n/2$ the inequality is stated as a conjecture in the survey \cite[Section~4]{ANRY23}.
+
+Let $F_K=\|\cdot\|_K^{-n+k}$, and let $\widehat F(\xi)=\int F(x)e^{-2\pi i x\cdot\xi}\,dx$ be the Fourier transform, extended to tempered distributions. If $I_kK$ exists, then by \cite[Theorem~4.6]{Kol05}
+\begin{equation}\label{eq:kint}
+\rho_{I_kK}^{\,k}=\frac k{n-k}\,\widehat{F_K}\qquad\text{on }\sph .
+\end{equation}
+The right side makes sense for real $k$ and without the assumption that $I_kK$ exists. Yaskin \cite[Question~1]{Yas24} asked whether for every origin-symmetric star body $K$ and all real $0<k<n$
+\begin{equation}\label{eq:yaskin}
+\int_{\sph}|\widehat{F_K}|^{n/k}\,d\theta\le c_{n,k}|K|^{\frac nk-1}\ \ \Bigl(k<\frac n2\Bigr),\qquad
+\int_{\sph}|\widehat{F_K}|^{n/k}\,d\theta\ge c_{n,k}|K|^{\frac nk-1}\ \ \Bigl(k>\frac n2\Bigr),
+\end{equation}
+with equality if and only if $K$ is a centred ellipsoid. Here $d\theta$ is the surface measure and $c_{n,k}$ is the constant that gives equality for balls.
+
+\subsection{Results}\label{ss:results}
+We use the same letter for a function on $\sph$ and for its homogeneous extension to $\R^n\setminus\{0\}$, and $L^p(\sph)$ is taken with respect to $d\theta$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$, let $0<k<n/2$ be real, and let $p=\frac n{n-k}$, $q=\frac nk$. Let $F\in L^p(\sph)$ be a complex-valued function, extended to $\R^n\setminus\{0\}$ as a homogeneous function of degree $-n+k$. Then the distribution $\widehat F$ is a locally integrable function, homogeneous of degree $-k$, and
+\begin{equation}\label{eq:main}
+\|\widehat F\|_{L^q(\sph)}\le A_{n,k}\,\|F\|_{L^p(\sph)},\qquad A_{n,k}=\pi^{\frac n2-k}\,\frac{\Gamma(\frac k2)}{\Gamma(\frac{n-k}2)}\,|\sph|^{\frac{2k}n-1} .
+\end{equation}
+For $F\ne0$ equality holds if and only if $F(x)=c\,\ip{Mx}{x}^{-(n-k)/2}$ almost everywhere, with $c\in\C\setminus\{0\}$ and a real symmetric positive definite matrix $M$.
+\end{theorem}
+
+The exponents are conjugate, $\frac1p+\frac1q=1$ and $1<p<2$, and $F(x)=|x|^{-n+k}$ gives equality. Theorem~\ref{thm:main} answers the two questions above.
+
+\begin{corollary}\label{cor:kpz}
+Let $1\le k\le n-1$ be an integer and let $K\subset\R^n$ be an origin-symmetric star body for which $I_kK$ exists. If $k<n/2$, then $|I_kK|\le|I_kB_K|$. If $k>n/2$, then $|I_kK|\ge|I_kB_K|$. In both cases equality holds if and only if $K$ is a centred ellipsoid.
+\end{corollary}
+
+Neither $K$ nor $I_kK$ is assumed to be convex. By \eqref{eq:def} for balls, the inequality for $k<n/2$ can also be written as $|I_kK|^k\le\kappa_n^{2k-n}\kappa_{n-k}^{\,n}\kappa_k^{-n}\,|K|^{n-k}$, where $\kappa_m$ is the volume of the unit ball of $\R^m$.
+
+\begin{corollary}\label{cor:yaskin}
+Let $K\subset\R^n$, $n\ge2$, be an origin-symmetric star body.
+\begin{enumerate}
+\item[(a)] For all real $0<k<n/2$ the first inequality in \eqref{eq:yaskin} holds.
+\item[(b)] For all real $n/2<k<n$ the second inequality in \eqref{eq:yaskin} holds, whenever the restriction of $\widehat{F_K}$ to $\R^n\setminus\{0\}$ is a locally integrable function (the left side may be $+\infty$).
+\end{enumerate}
+In both cases equality holds if and only if $K$ is a centred ellipsoid.
+\end{corollary}
+
+No sign of $\widehat{F_K}$ is assumed in Corollary~\ref{cor:yaskin}. The inequality for $k<n/2$ is stable. For an origin-symmetric star body $K$ let
+\[
+V_k(K)=\frac1n\int_{\sph}|\widehat{F_K}|^{n/k}\,d\theta,\qquad d(K)=\inf_E\frac{|K\,\triangle\,E|}{|K|},
+\]
+where $E$ runs over all centred ellipsoids. By \eqref{eq:kint}, $|I_kK|/|I_kB_K|=V_k(K)/V_k(B_K)$ if $I_kK$ exists.
+
+\begin{theorem}\label{thm:stab}
+Let $n\ge2$ and let $0<k<n/2$ be real. There is $c>0$, depending only on $n$ and $k$, such that for every origin-symmetric star body $K\subset\R^n$
+\[
+V_k(K)\le e^{-c\,d(K)^2}\,V_k(B_K).
+\]
+In particular, $|I_kK|\le e^{-c\,d(K)^2}|I_kB_K|$ if $k$ is an integer and $I_kK$ exists.
+\end{theorem}
+
+The exponent $2$ is optimal \cite[Theorem~4(a)]{Ivk2}. If $k>n/2$ is an integer and $I_kK$ exists, we apply Theorem~\ref{thm:stab} to $L=I_kK$ and $K=I_{n-k}L$; this gives $|I_kK|\ge e^{c\,d(I_kK)^2}|I_kB_K|$ with $c=c(n,k)>0$.
+
+\subsection{Three neighbouring inequalities}\label{ss:neighbours}
+The proof of Theorem~\ref{thm:main} also works for $-2<k\le0$, if the integrals are read in the right way. This gives an inequality for polar centroid bodies. For a star body $K\subset\R^n$, not necessarily origin-symmetric, and $p>-1$ let $\Gamma_pK$ be the star-shaped set with the radial function
+\begin{equation}\label{eq:Gammap}
+\rho_{\Gamma_pK}(\theta)=\Bigl(\frac1{|K|}\int_K|x\cdot\theta|^p\,dx\Bigr)^{-1/p}\ (p\ne0),\qquad
+\rho_{\Gamma_0K}(\theta)=\exp\Bigl(-\frac1{|K|}\int_K\log|x\cdot\theta|\,dx\Bigr).
+\end{equation}
+For $p\ge1$ this is a dilate of the polar $L_p$ centroid body of $K$.
+
+\begin{theorem}\label{thm:centroid}
+Let $n\ge2$, $-1<p<2$, and let $K\subset\R^n$ be a star body, not necessarily origin-symmetric. Then
+\[
+|K|\,|\Gamma_pK|\le|B|\,|\Gamma_pB|,
+\]
+with equality if and only if $K$ is a centred ellipsoid.
+\end{theorem}
+
+For $p\ge1$ this is a theorem of Lutwak and Zhang \cite[Theorem~B]{LZ97}. For $0\le p<1$, and for $-1<p<0$ if $n/|p|$ is an integer, the inequality is due to Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorems~2.2 and~2.3]{APPS24}; for $-1<p<0$ and symmetric bodies it was also known if $n$ is a power of $2$ (Section~\ref{ss:known}). Langharst, Manui and Zvavitch \cite[Section~1.4]{LMZ26} ask whether their affine inequality for the polar mean zonoids of convex bodies holds for all $p>-1$, and they note that this would follow from the inequality of Theorem~\ref{thm:centroid} for the same~$p$. So this question has a positive answer.
+
+The next result is about the integrals that define the Fourier mean bodies of Langharst, Manui and Zvavitch \cite{LMZ26}.
+
+\begin{theorem}\label{thm:Fmean}
+Let $n\ge2$ and $0<p\le n/2$.
+\begin{enumerate}
+\item[(a)] Let $E\subset\R^n$ be measurable, $0<|E|<\infty$, and let $E^*$ be a ball with $|E^*|=|E|$. Then
+\[
+\int_{\sph}\Bigl(\int_0^\infty r^{p-1}|\widehat{\one_E}(r\theta)|^2\,dr\Bigr)^{n/p}d\theta\ \le\ \int_{\sph}\Bigl(\int_0^\infty r^{p-1}|\widehat{\one_{E^*}}(r\theta)|^2\,dr\Bigr)^{n/p}d\theta ,
+\]
+with equality if and only if $E$ is an ellipsoid (with any centre) up to a null set.
+\item[(b)] Let $s=\frac{2n}{2n-p}$ and $\chi_0(x)=(1+|x|^2)^{-(2n-p)/2}$. For all nonnegative $\chi\in L^s(\R^n)$
+\[
+\Bigl(\int_{\sph}\Bigl(\int_0^\infty r^{p-1}|\widehat\chi(r\theta)|^2\,dr\Bigr)^{n/p}d\theta\Bigr)^{p/n}\le D_{n,p}\,\|\chi\|_{L^s(\R^n)}^2 ,
+\]
+where $D_{n,p}$ is the constant that gives equality for $\chi_0$. For $\chi\ne0$ equality holds if and only if $\chi=a\,\chi_0\circ\phi$ with $a>0$ and an invertible affine map $\phi$.
+\end{enumerate}
+\end{theorem}
+
+If $E$ is a convex body, then the left side in (a) is, up to a factor that depends only on $n$, $p$ and $|E|$, the volume of the Fourier mean body $F_pE$. For convex bodies, $p\le1$ and integers $n/p$ the inequality in (a) is \cite[Theorem~15]{LMZ26}, and the authors write that they do not know if it can hold for any $p>1$. For all sets of finite measure and integers $n/p\ge2$, the inequalities in (a) and (b) are in \cite[Corollary~7.2 and Proposition~5]{Ivk1}.
+
+Finally, let $d\ge1$ be an integer. For a Schwartz function $g$ on $\R^d$, $\omega\in S^{d-1}$, $s\in\R$ and $k>0$ let
+\begin{equation}\label{eq:Rk}
+R_kg(\omega,s)=\int_{\R}|2\pi\tau|^{k-1}\,\widehat g(\tau\omega)\,e^{2\pi i\tau s}\,d\tau .
+\end{equation}
+So $R_1g(\omega,s)=\int_{\{y\cdot\omega=s\}}g$ is the Radon transform of $g$, and $R_k=|\partial_s|^{k-1}R_1$. The sphere $S^{0}=\{1,-1\}$ carries the counting measure.
+
+\begin{corollary}\label{cor:radon}
+Let $d\ge1$ be an integer, $0<k<\frac{d+1}2$ real, $P=\frac{d+1}{d+1-k}$ and $Q=\frac{d+1}k$. Then
+\[
+\Bigl(\int_{S^{d-1}}\int_{\R}|R_kg(\omega,s)|^Q\,ds\,d\omega\Bigr)^{1/Q}\le(2\pi)^{k-1}\,2^{1/P}A_{d+1,k}\,\|g\|_{L^P(\R^d)}
+\]
+for all Schwartz functions $g$, and $R_k$ extends to $L^P(\R^d)$. For the extension and $g\ne0$, equality holds if and only if $g(y)=c\,\ip{M(1,y)}{(1,y)}^{-(d+1-k)/2}$ almost everywhere, with $c\in\C$ and a real symmetric positive definite $(d+1)\times(d+1)$ matrix~$M$.
+\end{corollary}
+
+For $k=1$ the boundedness is due to Oberlin and Stein \cite{OS82}, and the best constant and the extremizers were found by Christ \cite{Chr14}. For one-sided fractional integrals and derivatives of the Radon transform the boundedness with these exponents is due to Rubin \cite[Theorem~6.1]{Rub23}, who notes that the operators $R_k$ can be treated in the same way. For $d=1$ the corollary is the conformal case of the sharp Hardy--Littlewood--Sobolev inequality of Lieb \cite{Lie83} on the line.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Let $K$ be an origin-symmetric star body with $|K|=|B|$, $f(x)=e^{-\pi\|x\|_K^2}$ and $g=\widehat f$. Since $\|x\|_K^{-n+k}$ is a multiple of $\int_0^\infty t^{n-k-1}f(tx)\,dt$, the number $\widehat{F_K}(\theta)$ is the same multiple of
+\[
+\int_0^\infty r^{k-1}a_\theta(r)\,dr,\qquad a_\theta(r)=g(r\theta),
+\]
+a linear functional of the restriction of $g$ to the ray through $\theta$. For $K=B$ we have $a_\theta=G$ with $G(r)=e^{-\pi r^2}$. We look for a convex functional $J$ of functions on a ray with two properties: its derivative at $G$ is this linear functional, and its integral over all rays can be compared with the value for the ball. The formula
+\[
+r^{-(n-k)}=c\int_0^\infty x^{\kappa-1}G(r)^x\,dx,\qquad\kappa=\tfrac{n-k}2,
+\]
+suggests a superposition of the integrals $\int_{\R^n}|g|^{x+1}$, because $G^x$ is the derivative of $a^{x+1}/(x+1)$ at $a=G$. For $x\ge1$ the sharp Hausdorff--Young inequality says that these integrals are largest for the ball, since $\int f^s$ depends only on $|K|$ and $s$. For $0<x<1$ the inequality goes in the wrong direction. However, for $0<s<1$ the quadratic form $\int_{\R^n}g(\xi)\,\overline{g(\sqrt s\,\xi)}\,d\xi$ depends only on $|K|$ and $s$, by Plancherel's formula, and its derivative at $G$ contains the term $G(r)^s$ and a mirror term, a multiple of $G(r)^{1/s}$. We use this form for $x=s<1$ and subtract the mirror term from the weight at $x=1/s>1$. The new weight $x^{\kappa-1}-x^{k/2-1}$ is positive for $x>1$ if and only if $k<n/2$. The superposition of the quadratic forms is positive definite on every ray, again because $k<n/2$. So $J$ is convex. We use its tangent inequality at $G$ on every ray, after a dilation of the ray, and integrate over all rays; this is \eqref{eq:main}.
+
+If equality holds, then strict convexity shows that $g$ is a Gaussian function on almost every ray, and $f$ is so by construction. Since $g$ is smooth at the origin, the exponent is a quadratic form (Lemma~\ref{lem:rigid}). So we do not need the theorem of Lieb \cite{Lie90} that only Gaussian functions are extremal for the Hausdorff--Young inequality. The same argument with a limit gives a qualitative form of Theorem~\ref{thm:stab}; near the ellipsoids we use the quadratic estimate of \cite{Ivk2}.
+
+\subsection{What was known}\label{ss:known}
+For all regular homogeneous distributions of degree $-\frac np+i\tau$, and also for non-isotropic dilations, Gressman and Stein \cite[Theorem~1]{GS06} proved $\|\widehat F\|_{L^q(\sph)}\le C\|F\|_{L^p(\sph)}$. For $1<p<2$ they deduce it from the Hausdorff--Young inequality by interpolation, because $F$ belongs to weak $L^p$. For even $F$, Yaskin \cite[Theorem~2]{Yas24} obtained \eqref{eq:main} with the additional factor $(\frac n{2k})^{k/2}$. For even $F$ and $n=2$, \eqref{eq:main} is Lieb's sharp inequality on the circle \cite{Lie83}.
+
+For $F=F_K$ the sharp inequality was known in the following cases: $k=1$ (Busemann \cite{Bus53}, and Petty \cite{Pet61} for star bodies); integers $n/k\ge3$ if $\widehat{F_K}\ge0$ \cite{Ivk1}, where a multilinear formula and rearrangement inequalities are used; real $k$ close to $n/m$ with even $m\ge4$ \cite[Theorem~5]{Ivk2}; $0<k<1$ if $n/k$ is an integer \cite[Theorem~2.3]{APPS24}, or if $n$ is a power of $2$ (\cite{Lie83} for $n=2$, \cite[Remark~7.3]{Ivk1}); bodies close to the Euclidean ball in the Banach--Mazur distance (Yaskin \cite[Theorem~5]{Yas24}) and bodies close to an ellipsoid in volume \cite[Theorem~4]{Ivk2}; bodies with certain symmetries (Saroglou and Wannerer \cite{SW25} for $k=2,4$; \cite[Theorem~4]{Ivk1}). For all $k<n/2$ it was known up to a factor $1+O((\log n/n)^{2/3})$ for the volume radii \cite[Theorem~3]{Ivk1}. The first integers for which it was open are $n=5$, $k=2$. A counterexample to the question of \cite{KPZ11} for $k>n/2$ follows from Yaskin's local theorem by duality. As far as we know, the best constant in Theorem~\ref{thm:main} and its equality cases are new, and so are the results of Sections~\ref{ss:results} and~\ref{ss:neighbours} beyond the cases that are quoted there and here.
+
+Theorem~\ref{thm:main} contains Theorems~1, 3 and~4 of \cite{Ivk1} and Theorems~2 and~5 of \cite{Ivk2}; together with Theorem~\ref{thm:centroid} it contains Theorem~1 of \cite{Ivk2}. The following results of these papers give more. Theorem~2 of \cite{Ivk1} is an inequality for several bodies, with exponents $k_1+\dots+k_l=n$; it follows from Theorem~\ref{thm:main} and H\"older's inequality if all $k_i\le n/2$, but not if one of them is larger. Theorem~3 of \cite{Ivk2} says that $I_{n-2k}(I_kK)$ exists and that its volume is at most that of $I_{n-2k}(I_kB_K)$; the bound follows from Theorem~\ref{thm:main} only if $k\ge n/4$. Theorem~4 of \cite{Ivk2} is the quadratic estimate near the ellipsoids that we use for Theorem~\ref{thm:stab}. Theorem~6 of \cite{Ivk2} is about the iteration $K\mapsto I_kK$: the quotient $|I_kK|\,|K|^{-(n-k)/k}$ does not decrease along the iteration, and if $K$ is close to an ellipsoid, then $d(I_k^jK)\to0$. By Theorem~\ref{thm:main} this quotient is bounded by its value for balls.
+
+\subsection{What remains open}\label{ss:open}
+(1) We do not know whether Theorem~\ref{thm:Fmean} holds for $n/2<p<n$; for these $p$, (b) is the statement (M)$_{n,p}$ of \cite[Section~7]{Ivk1}. For $p=n$ both sides of (a) are equal by Plancherel's formula. (2) Let $1<k<n/2$ and suppose that $I_k(I_kK)$ is a dilate of $K$; this is the Euler--Lagrange equation for the volume of $I_kK$ under the constraint that $|K|$ is fixed. Is $K$ a centred ellipsoid? For $k=1$ the answer is yes, by a theorem of Milman, Shabelman and Yehudayoff \cite{MSY25}. (3) The constant in Theorem~\ref{thm:stab} is not explicit.
+
+\section{Functions that are Gaussian on rays}\label{s:prelim}
+
+\subsection{Notation and the Hausdorff--Young inequality}
+Throughout, $n\ge2$, and $\|\cdot\|_s$ is the norm of $L^s(\R^n)$. If $h\in L^1(\sph)$ is extended as a homogeneous function of degree $-n$ and $T\in\GL(n)$, then
+\begin{equation}\label{eq:lin}
+\int_{\sph}h(T\theta)\,d\theta=|\det T|^{-1}\int_{\sph}h\,d\theta .
+\end{equation}
+If $\lambda:\sph\to[0,\infty]$ is measurable, then $|\{r\theta:0\le r<\lambda(\theta)\}|=\frac1n\int_{\sph}\lambda^n\,d\theta$. A set of this form is called star-shaped. $T^*$ is the transposed matrix.
+
+\begin{quoted}[Babenko \cite{Bab61}, Beckner \cite{Bec75}]\label{thm:HY}
+Let $2\le Q<\infty$ and $P=\frac Q{Q-1}$. Then $\|\widehat f\|_Q\le\bigl(P^{1/P}Q^{-1/Q}\bigr)^{n/2}\|f\|_P$ for all complex $f\in L^P(\R^n)$.
+\end{quoted}
+
+Babenko proved this for even integers $Q$ and Beckner for all $Q$.
+
+\subsection{The functions \texorpdfstring{$f=ue^{-\pi N^2}$}{f}}\label{ss:fg}
+Let $N$ be a measurable function on $\R^n\setminus\{0\}$ with values in $(0,\infty]$, homogeneous of degree $1$, and let $u$ be a complex measurable function, homogeneous of degree $0$, with $|u|=1$ where $N<\infty$. Suppose that
+\begin{equation}\label{eq:norm}
+\int_{\sph}N(\theta)^{-n}\,d\theta=|\sph| ,
+\end{equation}
+and put
+\[
+f=u\,e^{-\pi N^2}\quad(e^{-\infty}=0),\qquad g=\widehat f .
+\]
+For example, let $N=\|\cdot\|_K$ for a star body with $|K|=|B|$, and $u=1$.
+
+\begin{lemma}\label{lem:fg}
+\begin{enumerate}
+\item[(a)] $\int_{\R^n}|f|^s\,dx=s^{-n/2}$ for all $s>0$.
+\item[(b)] $g$ is continuous, $|g|\le1$, and $\int_{\R^n}g(\xi)\,\overline{g(\sqrt s\,\xi)}\,d\xi=(1+s)^{-n/2}$ for all $s>0$.
+\item[(c)] $\int_{\R^n}|g|^Q\,d\xi\le Q^{-n/2}$ for all $Q\ge2$.
+\end{enumerate}
+If $N(x)=|x|$ and $u=1$, there is equality in \textup{(c)}, and $g(\xi)=e^{-\pi|\xi|^2}$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda>0$ polar coordinates and \eqref{eq:norm} give
+\[
+\int_{\R^n}e^{-\pi\lambda N^2}dx=\lambda^{-n/2}\int_0^\infty r^{n-1}e^{-\pi r^2}dr\int_{\sph}N^{-n}\,d\theta=\lambda^{-n/2}\int_{\R^n}e^{-\pi|x|^2}dx=\lambda^{-n/2} .
+\]
+With $\lambda=s$ this is (a). So $\int|f|=1$ and $|g|\le1$. The function $g(\sqrt s\,\cdot)$ is the Fourier transform of $s^{-n/2}f(\cdot/\sqrt s)$. Since $u$ is homogeneous of degree $0$, Plancherel's formula shows that the integral in (b) is
+\[
+s^{-n/2}\int_{\R^n}|u|^2e^{-\pi N^2(1+1/s)}dx=s^{-n/2}\bigl(1+\tfrac1s\bigr)^{-n/2}=(1+s)^{-n/2}.
+\]
+Let $P=\frac Q{Q-1}$. By Theorem~\ref{thm:HY} and (a), $\int|g|^Q\le\bigl(P^{1/P}Q^{-1/Q}\bigr)^{nQ/2}\bigl(P^{-n/2}\bigr)^{Q/P}=Q^{-n/2}$. The last statement is clear.
+\end{proof}
+
+\subsection{The Fourier transform of a homogeneous function}
+Let $0<k<n/2$, $p=\frac n{n-k}$, and let $F\in L^p(\sph)$, $\int_{\sph}|F|^p\,d\theta=|\sph|$, be extended with degree $-n+k$. We put
+\begin{equation}\label{eq:Nu}
+N=|F|^{-1/(n-k)},\qquad u=F/|F|\ \text{ where }F\ne0,\qquad u=0\ \text{ where }F=0 .
+\end{equation}
+Then $N^{-n}=|F|^p$, so \eqref{eq:norm} holds, and we have the functions $f$ and $g$ of Section~\ref{ss:fg}. Let
+\[
+m_k=\int_0^\infty t^{n-k-1}e^{-\pi t^2}dt=\tfrac12\pi^{-\frac{n-k}2}\,\Gamma\bigl(\tfrac{n-k}2\bigr).
+\]
+
+\begin{lemma}\label{lem:ray}
+For almost every $\theta\in\sph$ the integral $\int_0^\infty r^{k-1}|g(r\theta)|\,dr$ is finite. The distribution $\widehat F$ is the locally integrable function
+\begin{equation}\label{eq:ray}
+\widehat F(\xi)=\frac1{m_k}\int_0^\infty r^{k-1}g(r\xi)\,dr .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $|g|\le1$, the Cauchy--Schwarz inequality gives
+\[
+\int_0^\infty r^{k-1}|g(r\theta)|\,dr\le\frac1k+\Bigl(\int_1^\infty r^{2k-n-1}dr\Bigr)^{1/2}\Bigl(\int_0^\infty r^{n-1}|g(r\theta)|^2dr\Bigr)^{1/2}.
+\]
+As $2k<n$ and $g\in L^2(\R^n)$, the right side is in $L^2(\sph)$. So $\xi\mapsto\int_0^\infty r^{k-1}|g(r\xi)|\,dr$, which is homogeneous of degree $-k$, is locally integrable, and its product with every Schwartz function is integrable. By \eqref{eq:Nu}, $\int_0^\infty t^{n-k-1}f(tx)\,dt=m_k\,u(x)N(x)^{-(n-k)}=m_kF(x)$ for $x\neq0$. Let $\ph$ be a Schwartz function. By Fubini's theorem, with $r=1/t$,
+\begin{align*}
+m_k\int F\,\widehat\ph\,dx&=\int_0^\infty t^{n-k-1}\int f(tx)\widehat\ph(x)\,dx\,dt=\int_0^\infty t^{-k-1}\int g(\xi/t)\ph(\xi)\,d\xi\,dt\\
+&=\int\ph(\xi)\int_0^\infty r^{k-1}g(r\xi)\,dr\,d\xi .
+\end{align*}
+The first step is justified by $\int_0^\infty t^{n-k-1}|f(tx)|\,dt=m_k|F(x)|$ and $F\widehat\ph\in L^1(\R^n)$, the last one by the integrability shown above.
+\end{proof}
+
+\section{A convex functional on the half-line}\label{s:J}
+Let $-2<k<n/2$ be real; for Theorems~\ref{thm:main} and~\ref{thm:stab} we need $k>0$, for Theorem~\ref{thm:centroid} all $-2<k<1$. We put
+\[
+\kappa=\frac{n-k}2,\qquad c_\kappa=\frac{\pi^\kappa}{\Gamma(\kappa)},\qquad G(r)=e^{-\pi r^2},\qquad w(x)=\frac{x^{\kappa-1}-x^{\frac k2-1}}{x+1}\quad(x>1).
+\]
+Since $k<n/2$, we have $\kappa>\frac n4>\frac k2$. So $\kappa>0$ and $w>0$. Let $\cH$ be the set of all measurable functions $a:(0,\infty)\to\C$ with $|a|\le1$ and $\int_0^\infty r^{n-1}|a|^2dr<\infty$. For bounded functions $a,b$ on $(0,\infty)$ with finite integrals $\int_0^\infty r^{n-1}|a|^2dr$, $\int_0^\infty r^{n-1}|b|^2dr$ let
+\[
+\mathcal B(a,b)=\int_0^1s^{\kappa-1}\int_0^\infty r^{n-1}a(r)\,\overline{b(\sqrt s\,r)}\,dr\,ds .
+\]
+By the Cauchy--Schwarz inequality the inner integral with absolute values is at most $Cs^{-n/4}$; as $\kappa>n/4$, the double integral converges absolutely. For $a\in\cH$ let
+\begin{equation}\label{eq:J}
+J[a]=c_\kappa\re\mathcal B(a,a)+c_\kappa\int_1^\infty w(x)\int_0^\infty r^{n-1}|a(r)|^{x+1}\,dr\,dx\ \in(-\infty,\infty].
+\end{equation}
+
+\begin{lemma}\label{lem:tangent}
+\begin{enumerate}
+\item[(a)] $0<J[G]<\infty$.
+\item[(b)] There is $c_1>0$, depending only on $n$ and $k$, such that for all $a\in\cH$ with $\int_0^\infty r^{k-1}|a-G|\,dr<\infty$
+\begin{equation}\label{eq:tangent}
+J[a]\ \ge\ J[G]+\re\int_0^\infty r^{k-1}(a-G)\,dr+c_1\int_0^\infty r^{n-1}|a-G|^4\,dr .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By $\int_0^\infty r^{n-1}e^{-\pi\lambda r^2}dr=|\sph|^{-1}\lambda^{-n/2}$ we have
+\begin{equation}\label{eq:JG}
+|\sph|\,J[G]=c_\kappa\int_0^1s^{\kappa-1}(1+s)^{-n/2}ds+c_\kappa\int_1^\infty w(x)(x+1)^{-n/2}dx .
+\end{equation}
+The first integral is finite because $\kappa>0$. The integrand of the second one is $O(x^{\kappa-2-\frac n2})=O(x^{-\frac k2-2})$ as $x\to\infty$, and $k>-2$. Both are positive.
+
+(b) \emph{Step 1: the quadratic form.} Let $h$ be a bounded function with $\int_0^\infty r^{n-1}|h|^2dr<\infty$, and let $\eta(v)=e^{nv/2}h(e^v)$. Then $\eta\in L^2(\R)$, and with $r=e^v$, $s=e^{-2t}$,
+\[
+\mathcal B(h,h)=2\int_0^\infty e^{-2\beta t}\int_{\R}\eta(v)\,\overline{\eta(v-t)}\,dv\,dt,\qquad\beta=\kappa-\frac n4=\frac{n-2k}4>0 .
+\]
+By Plancherel's formula on $\R$ the inner integral is $\int_{\R}|\widehat\eta(\tau)|^2e^{2\pi it\tau}d\tau$. Hence
+\begin{equation}\label{eq:positive}
+\re\mathcal B(h,h)=2\int_{\R}|\widehat\eta(\tau)|^2\,\frac{2\beta}{4\beta^2+4\pi^2\tau^2}\,d\tau\ \ge0 .
+\end{equation}
+
+\emph{Step 2: powers.} There is an absolute constant $c_2\in(0,1]$ such that for all $z,h\in\C$ and $3\le Q\le4$
+\begin{equation}\label{eq:power}
+|z+h|^Q\ge|z|^Q+Q|z|^{Q-2}\re(\bar zh)+c_2|h|^Q .
+\end{equation}
+Indeed, let $h\ne0$ and $\ph(t)=|z+th|^Q$. Then $\ph''(t)\ge Q|z+th|^{Q-2}|h|^2$, and $|z+th|\ge|h|\,|t-t_0|$ with $t_0=-\re(\bar zh)/|h|^2$. So $\ph(1)-\ph(0)-\ph'(0)=\int_0^1(1-t)\ph''(t)\,dt\ge Q|h|^Q\int_0^1(1-t)\min\{1,|t-t_0|^2\}\,dt$, and the last integral is bounded below by a positive constant for all $t_0\in\R$. For $z=0$ we see that $c_2\le1$. For all $Q\ge2$ \eqref{eq:power} holds without the last term, by convexity.
+
+\emph{Step 3: the first variation.} Let $h=a-G$. We may assume $J[a]<\infty$. By \eqref{eq:positive},
+\[
+\re\mathcal B(a,a)\ge\mathcal B(G,G)+\re\bigl(\mathcal B(h,G)+\mathcal B(G,h)\bigr).
+\]
+Here $\mathcal B(h,G)=\int_0^1x^{\kappa-1}\int_0^\infty r^{n-1}h(r)e^{-\pi xr^2}dr\,dx$. In $\mathcal B(G,h)$ we substitute $\rho=\sqrt s\,r$ and then $x=1/s$; since $\frac n2-\kappa=\frac k2$,
+\[
+\mathcal B(G,h)=\int_0^1s^{\kappa-1-\frac n2}\int_0^\infty\rho^{n-1}e^{-\pi\rho^2/s}\,\overline{h(\rho)}\,d\rho\,ds=\int_1^\infty x^{\frac k2-1}\int_0^\infty\rho^{n-1}e^{-\pi x\rho^2}\,\overline{h(\rho)}\,d\rho\,dx .
+\]
+By \eqref{eq:power} with $z=G(r)$ and $Q=x+1$, $|a|^{x+1}\ge G^{x+1}+(x+1)G^x\re h$ for $x\ge1$, and for $2\le x\le3$ we can add $c_2|h|^{x+1}$ on the right. We multiply by $r^{n-1}w(x)$ and integrate. The terms that are linear in $h$ add up to
+\[
+c_\kappa\re\int_0^\infty r^{n-1}h(r)\Bigl[\int_0^1x^{\kappa-1}e^{-\pi xr^2}dx+\int_1^\infty x^{\frac k2-1}e^{-\pi xr^2}dx+\int_1^\infty\bigl(x^{\kappa-1}-x^{\frac k2-1}\bigr)e^{-\pi xr^2}dx\Bigr]dr .
+\]
+The bracket is $\int_0^\infty x^{\kappa-1}e^{-\pi xr^2}dx=\Gamma(\kappa)(\pi r^2)^{-\kappa}=c_\kappa^{-1}r^{-(n-k)}$, so this is $\re\int_0^\infty r^{k-1}h\,dr$. All integrals converge absolutely, because the three terms of the bracket are nonnegative and $\int_0^\infty r^{k-1}|h|\,dr<\infty$. Finally $|h|\le2$, so $|h|^4\le2|h|^{x+1}$ for $2\le x\le3$. This proves \eqref{eq:tangent} with $c_1=\frac12c_\kappa c_2\int_2^3w(x)\,dx$.
+\end{proof}
+
+\begin{lemma}\label{lem:allrays}
+Let $f$ and $g$ be as in Section~\textup{\ref{ss:fg}}. Then $g(\cdot\,\theta)\in\cH$ for almost every $\theta\in\sph$, and
+\[
+\int_{\sph}J[g(\cdot\,\theta)]\,d\theta\le|\sph|\,J[G].
+\]
+\end{lemma}
+
+\begin{proof}
+The first statement follows from $|g|\le1$ and $g\in L^2(\R^n)$. By Fubini's theorem, which applies because $\int|g(\xi)g(\sqrt s\,\xi)|\,d\xi\le s^{-n/4}\|g\|_2^2$ and $\kappa>n/4$, and because the second term in \eqref{eq:J} is nonnegative,
+\[
+\int_{\sph}J[g(\cdot\,\theta)]\,d\theta=c_\kappa\int_0^1s^{\kappa-1}\re\int_{\R^n}g(\xi)\,\overline{g(\sqrt s\,\xi)}\,d\xi\,ds+c_\kappa\int_1^\infty w(x)\int_{\R^n}|g|^{x+1}\,d\xi\,dx .
+\]
+By Lemma~\ref{lem:fg}(b), (c) and \eqref{eq:JG} the right side is at most $|\sph|\,J[G]$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{s:main}
+Let $0<k<n/2$, $p=\frac n{n-k}$, $q=\frac nk$.
+
+\subsection{The inequality}
+For $a\in\cH$ the integral $A[a]=\int_0^\infty r^{k-1}a(r)\,dr$ converges absolutely, as in the proof of Lemma~\ref{lem:ray}. We have $A[G]=\frac12\pi^{-k/2}\,\Gamma(\frac k2)>0$. Let
+\begin{equation}\label{eq:Ga}
+\lambda_a=\Bigl(\frac{|A[a]|}{A[G]}\Bigr)^{1/k},\qquad G_a(r)=\zeta_a\,e^{-\pi r^2/\lambda_a^2},\quad\zeta_a=\frac{A[a]}{|A[a]|},
+\end{equation}
+if $A[a]\ne0$, and $\lambda_a=0$, $G_a=0$ if $A[a]=0$.
+
+\begin{lemma}\label{lem:oneray}
+$J[a]\ge\lambda_a^n\,J[G]+c_1\int_0^\infty r^{n-1}|a-G_a|^4\,dr$ for all $a\in\cH$, with $c_1$ as in \eqref{eq:tangent}.
+\end{lemma}
+
+\begin{proof}
+Let $A[a]\neq0$, $\lambda=\lambda_a$ and $b(r)=\overline{\zeta_a}\,a(\lambda r)$. Then $b\in\cH$, $A[b]=\lambda^{-k}|A[a]|=A[G]$ and $J[b]=\lambda^{-n}J[a]$. So \eqref{eq:tangent} for $b$ says
+\[
+\lambda^{-n}J[a]\ge J[G]+c_1\int_0^\infty r^{n-1}|a(\lambda r)-\zeta_aG(r)|^4\,dr=J[G]+c_1\lambda^{-n}\int_0^\infty r^{n-1}|a-G_a|^4\,dr .
+\]
+If $A[a]=0$, then by \eqref{eq:positive} and $|a|\le1$, $J[a]\ge c_\kappa\int_2^3w(x)\,dx\int_0^\infty r^{n-1}|a|^4\,dr$.
+\end{proof}
+
+Let $F\in L^p(\sph)$, $F\ne0$. By homogeneity we may assume $\int_{\sph}|F|^p\,d\theta=|\sph|$. Let $f$ and $g$ be the functions of Lemma~\ref{lem:ray}. For almost every $\theta\in\sph$ we have $g(\cdot\,\theta)\in\cH$; let $\lambda(\theta)=\lambda_a$ and $G_F(r\theta)=G_a(r)$ for $a=g(\cdot\,\theta)$. By \eqref{eq:ray}, $A[g(\cdot\,\theta)]=m_k\widehat F(\theta)$, so
+\begin{equation}\label{eq:lambdaF}
+\lambda(\theta)^n=\Bigl(\frac{m_k|\widehat F(\theta)|}{A[G]}\Bigr)^{q} .
+\end{equation}
+We integrate the inequality of Lemma~\ref{lem:oneray} over $\sph$ and use Lemma~\ref{lem:allrays}:
+\begin{equation}\label{eq:deficit}
+c_1\int_{\R^n}|g-G_F|^4\,d\xi\ \le\ |\sph|\,J[G]\,(1-\mu),\qquad\mu=\frac1{|\sph|}\int_{\sph}\lambda(\theta)^n\,d\theta .
+\end{equation}
+In particular $\mu\le1$, that is,
+\begin{equation}\label{eq:mu}
+\mu=\frac1{|\sph|}\Bigl(\frac{m_k}{A[G]}\Bigr)^{q}\int_{\sph}|\widehat F|^q\,d\theta=\Bigl(\frac{\|\widehat F\|_{L^q(\sph)}}{A_{n,k}\|F\|_{L^p(\sph)}}\Bigr)^{q}\le1 .
+\end{equation}
+Here we used $\frac{A[G]}{m_k}=\pi^{\frac n2-k}\Gamma(\frac k2)/\Gamma(\frac{n-k}2)$ and $\|F\|_{L^p(\sph)}=|\sph|^{1/p}$, so that $A_{n,k}\|F\|_{L^p(\sph)}=\frac{A[G]}{m_k}|\sph|^{1/q}$. This proves \eqref{eq:main}.
+
+\subsection{Functions that are Gaussian on all rays together with their Fourier transforms}
+
+\begin{lemma}\label{lem:rigid}
+Let $f=u\,e^{-\pi N^2}$ be as in Section~\textup{\ref{ss:fg}}, and suppose that $g=\widehat f\in L^1(\R^n)$ and that for almost every $(r,\theta)\in(0,\infty)\times\sph$
+\[
+g(r\theta)=\zeta(\theta)\,e^{-\pi r^2P(\theta)},\qquad|\zeta(\theta)|=1,\quad0<P(\theta)\le\infty .
+\]
+Then there are $C\in\C$ with $|C|=1$ and a real symmetric positive definite matrix $M$ such that $f(x)=C\,e^{-\pi\ip{Mx}{x}}$ for almost every $x$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} The function $g$ is continuous. So for almost every $\theta$ the formula holds for all $r>0$, where the right side is $0$ if $P(\theta)=\infty$. Let $r\to0$. We get $g(0)=\zeta(\theta)$ if $P(\theta)<\infty$, and $g(0)=0$ if $P(\theta)=\infty$. The first case occurs on a set of positive measure, because $g\neq0$. So $|g(0)|=1$, the second case occurs only on a null set, and $\zeta=g(0)$ almost everywhere. Choose $r_0>0$ such that $g\ne0$ on $\{|\xi|\le r_0\}$. The continuous function $\theta\mapsto g(r_0\theta)/g(0)$ is almost everywhere equal to $e^{-\pi r_0^2P(\theta)}$, so its values are in $(0,1]$, and after a change on a null set $P$ is a continuous function $\sph\to[0,\infty)$. Then $g(r\theta)=g(0)e^{-\pi r^2P(\theta)}$ for all $\theta\in\sph$ and $r\ge0$.
+
+Since $g\in L^1(\R^n)$, $f$ is almost everywhere equal to the inverse Fourier transform of $g$, which is continuous, and we may assume that $f$ is this function. The same argument, applied to $f$, shows that $f(r\theta)=f(0)e^{-\pi r^2N(\theta)^2}$ for all $\theta\in\sph$ and $r\ge0$, with $|f(0)|=1$ and a continuous function $N^2:\sph\to[0,\infty)$.
+
+\emph{Step 2: $N>0$ on $\sph$.} Let $f_1=f/f(0)$ and $g_1=\widehat{f_1}=g/f(0)$. Then $f_1=e^{-\pi N^2}>0$, so $g_1(0)=\int f_1>0$, and $g_1(r\theta)=g_1(0)e^{-\pi r^2P(\theta)}>0$. Moreover $\int g_1=f_1(0)=1$. If $N(\theta_0)=0$ for some $\theta_0\in\sph$, then $\int g_1(\xi)\cos(2\pi\theta_0\cdot\xi)\,d\xi=f_1(\theta_0)=1$, hence
+\[
+\int_{\R^n}g_1(\xi)\bigl(1-\cos(2\pi\theta_0\cdot\xi)\bigr)\,d\xi=0 .
+\]
+This is impossible, because the integrand is positive outside a null set.
+
+\emph{Step 3.} By compactness there is $c_0>0$ with $N(x)\ge c_0|x|$. So $f_1(x)\le e^{-\pi c_0^2|x|^2}$, and $g_1\in C^\infty(\R^n)$. Let $\ell$ be the linear part and $\mathsf q$ the quadratic part of the Taylor expansion of $g_1$ at $0$. For $\theta\in\sph$ and $r\to0$
+\[
+g_1(0)+r\,\ell(\theta)+r^2\mathsf q(\theta)+O(r^3)=g_1(r\theta)=g_1(0)\bigl(1-\pi r^2P(\theta)\bigr)+O(r^4).
+\]
+So $\ell=0$ and $P(\theta)=-\mathsf q(\theta)/(\pi g_1(0))$. Hence $g_1(\xi)=g_1(0)e^{-\pi\ip{M'\xi}{\xi}}$ with a real symmetric matrix $M'$, which is positive definite because $g_1$ is integrable. Therefore $f_1(x)=f_1(0)e^{-\pi\ip{M'^{-1}x}{x}}$, and $f_1(0)=1$.
+\end{proof}
+
+\subsection{The equality cases}
+Let $F$ be as above and suppose that equality holds in \eqref{eq:main}. Then $\mu=1$, and $g=G_F$ almost everywhere by \eqref{eq:deficit}. So $g(r\theta)=\zeta(\theta)e^{-\pi r^2/\lambda(\theta)^2}$ with $|\zeta|=1$ (and $g(r\theta)=0$ if $\lambda(\theta)=0$), and
+\[
+\int_{\R^n}|g|\,d\xi=\int_0^\infty r^{n-1}e^{-\pi r^2}dr\int_{\sph}\lambda^n\,d\theta=\mu=1 .
+\]
+By Lemma~\ref{lem:rigid} with $P=\lambda^{-2}$, $f=C\,e^{-\pi\ip{Mx}{x}}$ almost everywhere. Since $f=ue^{-\pi N^2}$, we get $u=C$ and $N^2=\ip{Mx}{x}$, and $F=uN^{-(n-k)}=C\,\ip{Mx}{x}^{-(n-k)/2}$ almost everywhere.
+
+Conversely, every positive definite $M$ is $T^*T$ with $T\in\GL(n)$, so let $F(x)=c\,|Tx|^{-n+k}$. For $F_0(x)=|x|^{-n+k}$ we have $f=g=e^{-\pi|x|^2}$, and $\widehat{F_0}=A[G]/m_k$ on $\sph$ by \eqref{eq:ray}; so $\mu=1$, and equality holds. For any $F$ and $F_T(x)=F(Tx)$ we have $\widehat{F_T}(\xi)=|\det T|^{-1}\widehat F((T^*)^{-1}\xi)$. The functions $|F|^p$ and $|\widehat F|^q$ are homogeneous of degree $-n$. By \eqref{eq:lin}
+\[
+\|F_T\|_{L^p(\sph)}=|\det T|^{-\frac1p}\|F\|_{L^p(\sph)},\qquad\|\widehat{F_T}\|_{L^q(\sph)}=|\det T|^{-1+\frac1q}\|\widehat F\|_{L^q(\sph)},
+\]
+and $-1+\frac1q=-\frac1p$. So the quotient of the two sides of \eqref{eq:main} is the same for $F_T$ and $F$, and equality holds for $F(x)=c|Tx|^{-n+k}$. This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{\texorpdfstring{$k$}{k}-intersection bodies}\label{s:bodies}
+Formula \eqref{eq:kint} is due to Koldobsky \cite[Theorem~4.6]{Kol05}. We include a proof.
+
+\begin{lemma}\label{lem:kint}
+Let $1\le k\le n-1$ be an integer and let $K,L$ be origin-symmetric star bodies in $\R^n$. If $L=I_kK$, then $\widehat{F_K}=\frac{n-k}k\,\|\cdot\|_L^{-k}$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $\Phi$ be even, homogeneous of degree $-n+k$ and infinitely differentiable on $\R^n\setminus\{0\}$. We show that $\widehat\Phi$ is continuous on $\R^n\setminus\{0\}$ and that for every $k$-dimensional subspace $H$
+\begin{equation}\label{eq:parseval}
+\int_{\sph\cap H}\widehat\Phi=\int_{\sph\cap H^\perp}\Phi ,
+\end{equation}
+with the surface measures on the two spheres (counting measures in dimension $0$). Let $\Psi(x)=\gamma(|x|)\Phi(x)$ with $\gamma\in C_c^\infty((0,\infty))$ and $\int_0^\infty\gamma(t)\,\frac{dt}t=1$. This is an even Schwartz function, and $\int_0^\infty t^{n-k-1}\Psi(tx)\,dt=\Phi(x)$ for $x\ne0$. As in the proof of Lemma~\ref{lem:ray}, Fubini's theorem gives $\widehat\Phi(\xi)=\int_0^\infty r^{k-1}\widehat\Psi(r\xi)\,dr$ for $\xi\neq0$; here everything converges absolutely, because $\int_0^\infty r^{k-1}|\widehat\Psi(r\xi)|\,dr\le C|\xi|^{-k}$ and $0<k<n$. In polar coordinates of $H$ and of $H^\perp$ the two sides of \eqref{eq:parseval} are $\int_H\widehat\Psi$ and $\int_{H^\perp}\Psi$. These are equal, because $\widehat\Psi|_H$ is the Fourier transform on $H$ of $y\mapsto\int_{H^\perp}\Psi(y+z)\,dz$.
+
+(b) If $\ph$ is an even continuous function on $\sph$ and $\int_{\sph\cap H}\ph=0$ for all $k$-dimensional subspaces $H$, then $\ph=0$. This is trivial for $k=1$. For $k\ge2$ we average over all $H$ in a hyperplane and use the injectivity of the spherical Radon transform on even functions \cite[Appendix~C]{Gar06}.
+
+(c) In polar coordinates $L=I_kK$ means that $\frac1k\int_{\sph\cap H}\rho_L^{\,k}=\frac1{n-k}\int_{\sph\cap H^\perp}\rho_K^{\,n-k}$ for all $H$. Let $\eta\ge0$ be an infinitely differentiable function on $SO(n)$ with integral $1$ with respect to the Haar measure, and for a function $\Phi$ on $\R^n\setminus\{0\}$ let $\Phi_\eta(x)=\int\eta(v)\Phi(vx)\,dv$. We average the relation for the subspaces $vH$ with the weight $\eta$, and we use \eqref{eq:parseval} for $(F_K)_\eta$, which is infinitely differentiable on $\R^n\setminus\{0\}$. This gives
+\[
+\frac1k\int_{\sph\cap H}\bigl(\|\cdot\|_L^{-k}\bigr)_\eta=\frac1{n-k}\int_{\sph\cap H}\widehat{(F_K)_\eta}\qquad\text{for all }H .
+\]
+By (b), $\widehat{(F_K)_\eta}=\frac{n-k}k(\|\cdot\|_L^{-k})_\eta$. If $\eta$ runs through an approximate identity, then both sides converge as tempered distributions, and the lemma follows.
+\end{proof}
+
+\begin{remark}\label{rem:Sk}
+Let $1\le k<n/2$ be an integer. For an even function $f\in C^\infty(\sph)$ let $\mathcal S_kf$ be the restriction to $\sph$ of the Fourier transform of $|x|^{-n+k}f(x/|x|)$, divided by its value for $f=1$. By \eqref{eq:parseval}, $\mathcal S_kf$ is the even function whose mean value on $\sph\cap H$ is the mean value of $f$ on $\sph\cap H^\perp$, for every $k$-dimensional subspace $H$. So Theorem~\ref{thm:main} says that $\mathcal S_k$ is a contraction from $L^{n/(n-k)}$ to $L^{n/k}$, with respect to the normalized measure on $\sph$; compare \cite[Section~4, formula~(6)]{ANRY23}.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:yaskin}}]
+We have $\int_{\sph}|F_K|^{n/(n-k)}d\theta=\int_{\sph}\rho_K^{\,n}\,d\theta=n|K|$. (a) is \eqref{eq:main} for $F=F_K$, raised to the power $\frac nk$. By Theorem~\ref{thm:main} equality holds if and only if $\|x\|_K^2$ is almost everywhere, and by continuity everywhere, equal to a positive definite quadratic form.
+
+(b) Let $k'=n-k\in(0,\frac n2)$, and let $W$ be the function with which $\widehat{F_K}$ agrees on $\R^n\setminus\{0\}$. It is homogeneous of degree $-k=-n+k'$. We may assume $W\in L^{n/k}(\sph)$; note that $\frac nk=\frac n{n-k'}$. Then $W$ is locally integrable on $\R^n$, and $\widehat{F_K}-W$ is a distribution that is supported at the origin and homogeneous of degree $-k>-n$. Every nonzero distribution supported at the origin is a linear combination of derivatives of the Dirac measure, whose degrees are at most $-n$. So $\widehat{F_K}=W$, and $\widehat W=F_K$, because $F_K$ is even. Theorem~\ref{thm:main} for $W$ and $k'$ gives
+\[
+\bigl(n|K|\bigr)^{\frac{n-k}n}=\|F_K\|_{L^{n/k'}(\sph)}\le A_{n,n-k}\,\|W\|_{L^{n/(n-k')}(\sph)}=A_{n,n-k}\Bigl(\int_{\sph}|\widehat{F_K}|^{n/k}\,d\theta\Bigr)^{k/n},
+\]
+with equality for balls. This is (b). Equality holds if and only if $W=c\,\ip{Mx}{x}^{-k/2}$ with a positive definite $M$; since the Fourier transform of $\ip{Mx}{x}^{-k/2}$ is a positive multiple of $\ip{M^{-1}\xi}{\xi}^{-(n-k)/2}$, this is the case if and only if $K$ is a centred ellipsoid.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:kpz}}]
+Let $L=I_kK$. By Lemma~\ref{lem:kint}, $\int_{\sph}|\widehat{F_K}|^{n/k}\,d\theta=(\frac{n-k}k)^{n/k}\int_{\sph}\rho_L^{\,n}\,d\theta=(\frac{n-k}k)^{n/k}\,n|L|$, and the same holds for $B_K$. So the corollary is Corollary~\ref{cor:yaskin} for integers $k$.
+\end{proof}
+
+\section{Stability}\label{s:stab}
+
+\begin{proposition}\label{prop:qual}
+Let $n\ge2$ and $0<k<n/2$. If $K_i$ are origin-symmetric star bodies in $\R^n$ with $V_k(K_i)/V_k(B_{K_i})\to1$, then $d(K_i)\to0$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:stab}} from Proposition~\textup{\ref{prop:qual}}]
+By \cite[Theorem~4(a)]{Ivk2} there are $\delta,c_0>0$, depending only on $n$ and $k$, such that $V_k(K)\le e^{-c_0d(K)^2}V_k(B_K)$ if $d(K)\le\delta$. By Proposition~\ref{prop:qual} there is $\eta\in(0,1)$ with $V_k(K)\le(1-\eta)V_k(B_K)$ if $d(K)>\delta$. The choice $E=rB$, $r\to0$, shows that $d(K)\le1$, so $1-\eta\le e^{-\eta d(K)^2}$. Hence $c=\min\{c_0,\eta\}$ has the required property.
+\end{proof}
+
+The rest of this section is the proof of Proposition~\ref{prop:qual}. The quotient $V_k(K)/V_k(B_K)$ and $d(K)$ do not change if $K$ is replaced by $TK$, $T\in\GL(n)$; for the quotient this was shown at the end of Section~\ref{s:main}. So we may assume $|K_i|=|B|$. Let
+\[
+f_i(x)=e^{-\pi\|x\|_{K_i}^2},\qquad g_i=\widehat{f_i} .
+\]
+These are the functions of Section~\ref{ss:fg} with $N=\|\cdot\|_{K_i}$, $u=1$. They are real and even, $\int f_i=1$, $|g_i|\le1$, and $\|g_i\|_2^2=\|f_i\|_2^2=2^{-n/2}$. Let $\mu_i=V_k(K_i)/V_k(B)$. This is the number $\mu$ of \eqref{eq:mu} for $F=F_{K_i}$, so $\mu_i\le1$ and $\mu_i\to1$. Let $\lambda_i$ and $G_i=G_{F_{K_i}}$ be the functions $\lambda$ and $G_F$ in \eqref{eq:lambdaF} and \eqref{eq:deficit}. So
+\[
+G_i(r\theta)=\zeta_i(\theta)\,e^{-\pi r^2/\lambda_i(\theta)^2},\qquad\zeta_i(\theta)\in\{1,-1\},\qquad\frac1{|\sph|}\int_{\sph}\lambda_i^n\,d\theta=\mu_i ,
+\]
+where $G_i(r\theta)=0$ and $\zeta_i(\theta)=1$ if $\lambda_i(\theta)=0$. Let
+\[
+V_i=\{r\theta:\ \theta\in\sph,\ 0\le r<\lambda_i(\theta)\} .
+\]
+This set is star-shaped, $|V_i|=\mu_i|B|$, and $|G_i|\ge e^{-\pi t^2}$ on $tV_i$ for every $t>0$.
+
+\subsection*{Step 0: \texorpdfstring{$\|g_i-G_i\|_2\to0$}{comparison of g and G}}
+By \eqref{eq:deficit}, $\|g_i-G_i\|_4\to0$. In polar coordinates $\int|G_i|^s\,d\xi=s^{-n/2}\mu_i$ for $s>0$. Therefore
+\[
+\|g_i-G_i\|_2^2=\|g_i\|_2^2-\|G_i\|_2^2-2\int(g_i-G_i)G_i\,d\xi\le2^{-n/2}(1-\mu_i)+2\|g_i-G_i\|_4\,\|G_i\|_{4/3}\to0 .
+\]
+
+\subsection*{Step 1: tightness of \texorpdfstring{$V_i$}{V}}
+\emph{We show that there are matrices $D_i$ with $|\det D_i|=1$ and a number $R_1$, depending only on $n$, such that $|D_iV_i\setminus R_1B|\to0$.} We omit the index $i$. For $y\in\R^n$ let
+\[
+\sigma(y)=\Bigl(\int_{\R^n}f(x)\sin^2(2\pi x\cdot y)\,dx\Bigr)^{1/2}.
+\]
+Since $|\sin(\alpha+\beta)|\le|\sin\alpha|+|\sin\beta|$, Minkowski's inequality gives $\sigma(y+y')\le\sigma(y)+\sigma(y')$, and $\sigma(-y)=\sigma(y)$. As $f\ge0$ and $\int f=1$, we have
+\begin{equation}\label{eq:sigma}
+1-|g(y)|\ge\int_{\R^n}f(x)\bigl(1-|\cos(2\pi x\cdot y)|\bigr)\,dx\ge\tfrac12\sigma(y)^2,\qquad g(2y)=1-2\sigma(y)^2 .
+\end{equation}
+So the set $\{\sigma\le\frac12\}$ is contained in $\{y:g(2y)\ge\frac12\}$, and its measure is at most $2^{-n}\cdot4\|g\|_2^2\le4$.
+
+Let $s_0=\frac1{4\sqrt2\,n}$, choose $t>0$ with $\pi t^2=\frac12s_0^2$, and let $Y=\{y\in tV:|g(y)|\ge1-s_0^2\}$. On $tV$ we have $|G|\ge e^{-\pi t^2}\ge1-\frac12s_0^2$. So $|g-G|\ge\frac12s_0^2$ on $tV\setminus Y$, and $|tV\setminus Y|\le4s_0^{-4}\|g-G\|_2^2\to0$. By \eqref{eq:sigma}, $\sigma\le\sqrt2\,s_0$ on $Y$.
+
+For $x\in tV$ let $b(x)=|\{s\in(0,1]:sx\notin Y\}|$. As $sx\in tV$ for $0<s\le1$,
+\[
+\int_{tV}b\,dx=\int_0^1|\{x\in tV:sx\in tV\setminus Y\}|\,ds\le\int_0^1\min\bigl\{|tV|,s^{-n}|tV\setminus Y|\bigr\}\,ds\to0 .
+\]
+So the set $Y'=\{x\in tV:b(x)\le\frac18\}$ satisfies $|tV\setminus Y'|\to0$. Let $x\in Y'$ and $|s|\le\frac12$. The set $\Lambda=\{\tau\in(0,1]:\tau x\in Y\}$ has measure at least $\frac78$, and $\Lambda$ and $\Lambda+s$ are contained in an interval of length at most $\frac32<\frac74$. So there is $\tau\in\Lambda\cap(\Lambda+s)$, and $sx=\tau x-(\tau-s)x$ with $\tau x,(\tau-s)x\in Y$. Hence $\sigma(sx)\le2\sqrt2\,s_0$. For $x_1,\dots,x_n\in Y'$ and $|s_j|\le\frac12$ we get $\sigma(\sum_js_jx_j)\le2\sqrt2\,ns_0=\frac12$. So the parallelepiped $\{\sum_js_jx_j:|s_j|\le\frac12\}$ is contained in $\{\sigma\le\frac12\}$, and therefore
+\[
+|\det(x_1,\dots,x_n)|\le4\qquad\text{for all }x_1,\dots,x_n\in Y' .
+\]
+For large $i$ we have $|Y'|>0$, so the supremum $\Delta$ of these determinants is positive. Choose $x_1,\dots,x_n\in Y'$ with $|\det(x_1,\dots,x_n)|\ge\frac12\Delta$. By Cramer's rule every $x\in Y'$ is of the form $\sum_jc_jx_j$ with $|c_j|\le2$. Let $D$ be the linear map with $Dx_j=me_j$, where $e_1,\dots,e_n$ is the standard basis and $m=|\det(x_1,\dots,x_n)|^{1/n}\le4$. Then $|\det D|=1$, and $DY'\subset[-2m,2m]^n\subset tR_1B$ with $R_1=8\sqrt n/t$. Hence
+\[
+|DV\setminus R_1B|=t^{-n}|D(tV)\setminus tR_1B|\le t^{-n}|tV\setminus Y'|\to0 .
+\]
+
+If we replace $K_i$ by $TK_i$ with $|\det T|=1$, then $f_i$, $g_i$, $G_i$ and $V_i$ are replaced by $f_i\circ T^{-1}$, $g_i\circ T^*$, $G_i\circ T^*$ and $(T^*)^{-1}V_i$, while $\mu_i$ and $d(K_i)$ do not change. With $T=(D_i^*)^{-1}$ we may assume from now on that $D_i$ is the identity, that is, $|V_i\setminus R_1B|\to0$.
+
+\subsection*{Step 2: equicontinuity of \texorpdfstring{$f_i$}{f}}
+If $\lambda_i(\theta)\le2R_1$, then $\int_\rho^\infty r^{n-1}|G_i(r\theta)|^2dr\le\int_\rho^\infty r^{n-1}e^{-\pi r^2/(2R_1^2)}dr$. The directions with $\lambda_i(\theta)>2R_1$ contribute to $\|G_i\|_2^2$ at most $C\int_{\{\lambda_i>2R_1\}}\lambda_i^n\,d\theta\le C'|V_i\setminus R_1B|\to0$ with $C,C'$ depending only on $n$, because $\lambda^n\le(1-2^{-n})^{-1}(\lambda^n-R_1^n)$ for $\lambda>2R_1$. With Step~0 we get
+\begin{equation}\label{eq:tightg}
+\lim_{\rho\to\infty}\limsup_{i\to\infty}\int_{\{|\xi|>\rho\}}|g_i|^2\,d\xi=0 .
+\end{equation}
+Since $\|f_i(\cdot+y)-f_i\|_2^2=\int|g_i(\xi)|^2|e^{2\pi iy\cdot\xi}-1|^2d\xi\le(2\pi\rho|y|)^2+4\int_{\{|\xi|>\rho\}}|g_i|^2d\xi$ for all $\rho>0$, it follows that
+\begin{equation}\label{eq:equi}
+e(\tau):=\limsup_{i\to\infty}\,\sup_{|y|\le\tau}\|f_i(\cdot+y)-f_i\|_2^2\ \to\ 0\qquad(\tau\to0).
+\end{equation}
+
+\subsection*{Step 3: tightness of \texorpdfstring{$K_i$}{K}}
+Let $0<\tau\le1$, and let $B(x,\tau)$ be the ball with centre $x$ and radius $\tau$.
+
+(i) \emph{There is $R=R(n,\tau)$ such that $|x|\le R$ for all $x\in\R^n$ and all $i$ with $|2K_i\cap B(x,\tau)|\ge\frac12|\tau B|$.} Let $|x|\ge2$. The points $z\in2K_i\cap B(x,\tau)$ satisfy $\frac12|x|\le|z|\le2|x|$. Let $\Theta\subset\sph$ be the set of their directions. Then $\frac12\tau^n|B|\le|2K_i\cap B(x,\tau)|\le|\Theta|\cdot2\tau(2|x|)^{n-1}$. Since $2K_i$ is star-shaped, $\rho_{2K_i}\ge\frac12|x|$ on $\Theta$, so $2^n|B|=|2K_i|\ge\frac1n|\Theta|(\frac12|x|)^n$. Together we get $|x|\le C\tau^{-(n-1)}$ with $C$ depending only on $n$.
+
+(ii) Let $Z_i=\{x\in K_i:|2K_i\cap B(x,\tau)|<\frac12|\tau B|\}$. If $x\in K_i$ and $x+y\notin2K_i$, then $f_i(x)-f_i(x+y)\ge e^{-\pi}-e^{-4\pi}=:c_3>0$. Hence
+\[
+\tfrac12|\tau B|\,|Z_i|\le\int_{\tau B}|\{x\in K_i:x+y\notin2K_i\}|\,dy\le|\tau B|\,c_3^{-2}\sup_{|y|\le\tau}\|f_i(\cdot+y)-f_i\|_2^2 .
+\]
+
+By (i) and (ii), $\limsup_i|K_i\setminus R(n,\tau)B|\le2c_3^{-2}e(\tau)$. As $\tau$ is arbitrary, \eqref{eq:equi} gives
+\begin{equation}\label{eq:tightK}
+\lim_{R\to\infty}\limsup_{i\to\infty}|K_i\setminus RB|=0 .
+\end{equation}
+In the same way as \eqref{eq:tightg}, with $K_i$ and $f_i$ in place of $V_i$ and $G_i$, we get $\lim_{\rho\to\infty}\limsup_i\int_{\{|x|>\rho\}}f_i^2\,dx=0$.
+
+\subsection*{Step 4: the limit}
+By \eqref{eq:equi}, by the last statement, and by the Fr\'echet--Kolmogorov--Riesz theorem, the sequence $(f_i)$ is relatively compact in $L^2(\R^n)$. We pass to a subsequence with $f_i\to f$ in $L^2(\R^n)$ and almost everywhere. Then $g_i\to g:=\widehat f$ in $L^2(\R^n)$, and by Step~0, for a further subsequence, $G_i\to g$ almost everywhere. For almost every $\theta$ there is convergence at $r\theta$ for almost every $r>0$. Since $f_i(r\theta)=e^{-\pi r^2/\rho_{K_i}(\theta)^2}$, the numbers $\rho_{K_i}(\theta)$ converge in $[0,\infty]$, and
+\[
+f(r\theta)=e^{-\pi r^2N(\theta)^2},\qquad N(\theta)=\lim_{i\to\infty}\rho_{K_i}(\theta)^{-1}\in(0,\infty];
+\]
+the value $N(\theta)=0$ is possible only on a null set, because $f\in L^2(\R^n)$. In the same way $\lambda_i(\theta)$ converges to a number $\lambda(\theta)\in[0,\infty)$ for almost every $\theta$, the signs $\zeta_i(\theta)$ converge if $\lambda(\theta)>0$, and $g(r\theta)=\zeta(\theta)e^{-\pi r^2P(\theta)}$ with $P=\lambda^{-2}\in(0,\infty]$ and $\zeta(\theta)\in\{1,-1\}$.
+
+By homogeneity $\int f=2^{n/2}\int f^2=2^{n/2}\lim_i\int f_i^2=1$, so \eqref{eq:norm} holds for $N$, and $\int|g|=2^{n/2}\int|g|^2=2^{n/2}\int f^2=1$. By Lemma~\ref{lem:rigid}, $f(x)=e^{-\pi\ip{Mx}{x}}$ almost everywhere with a positive definite matrix $M$; the constant is $1$, because $f\ge0$. Let $E=\{x:\ip{Mx}{x}\le1\}$. We have $K_i=\{f_i\ge e^{-\pi}\}$, and $f\ne e^{-\pi}$ almost everywhere. So $\one_{K_i}\to\one_E$ almost everywhere, and by \eqref{eq:tightK} $|K_i\,\triangle\,E|\to0$. Hence $d(K_i)\to0$ along the subsequence. Since every subsequence of the original sequence has a further subsequence with this property, Proposition~\ref{prop:qual} is proved. \qed
+
+\section{Polar centroid bodies}\label{s:centroid}
+In this section we prove Theorem~\ref{thm:centroid}. Let $-1<p<2$ and $k=-p\in(-2,1)$. Since $n\ge2$, we have $k<n/2$, and Lemmas~\ref{lem:tangent} and~\ref{lem:allrays} apply. In polar coordinates
+\begin{equation}\label{eq:productp}
+\begin{aligned}
+|K|\,|\Gamma_pK|&=\frac1n|K|^{1+\frac np}\int_{\sph}\Bigl(\int_K|x\cdot\theta|^p\,dx\Bigr)^{-n/p}d\theta&&(p\ne0),\\
+\int_K|x\cdot\theta|^p\,dx&=\frac1{n+p}\int_{\sph}\rho_K(u)^{n+p}|u\cdot\theta|^p\,du&&(p\neq0).
+\end{aligned}
+\end{equation}
+
+\subsection*{Reduction to symmetric bodies}
+Let $K_e$ be the origin-symmetric star body with $\rho_{K_e}(u)^{n+p}=\frac12\bigl(\rho_K(u)^{n+p}+\rho_K(-u)^{n+p}\bigr)$. We show that
+\begin{equation}\label{eq:symm}
+|K|\,|\Gamma_pK|\le|K_e|\,|\Gamma_pK_e|,\qquad\text{with equality only if }K=-K .
+\end{equation}
+Let $p\ne0$. By \eqref{eq:productp} the integrals $\int_K|x\cdot\theta|^pdx$ and $\int_{K_e}|x\cdot\theta|^pdx$ are equal. If $p>0$, then $|K_e|\ge|K|$, because $t\mapsto t^{n/(n+p)}$ is strictly concave, and $1+\frac np>0$. If $-1<p<0$, then $|K_e|\le|K|$ by strict convexity, and $1+\frac np<0$. In both cases \eqref{eq:symm} follows. For $p=0$ we have $|K_e|=|K|$ and
+\[
+\int_K\log|x\cdot\theta|\,dx=\frac1n\int_{\sph}\rho_K(u)^n\log|u\cdot\theta|\,du+\frac1n\int_{\sph}\rho_K^{\,n}\log\rho_K\,du-\frac{|K|}n .
+\]
+The first integral on the right is the same for $K_e$, and the second one does not increase if $K$ is replaced by $K_e$, because $t\mapsto t\log t$ is strictly convex. So $\rho_{\Gamma_0K}\le\rho_{\Gamma_0K_e}$, and \eqref{eq:symm} follows.
+
+The product $|K||\Gamma_pK|$ is invariant under $K\mapsto TK$, $T\in\GL(n)$, because $\Gamma_p(TK)=(T^*)^{-1}\Gamma_pK$. So we may assume from now on that $K=-K$ and $|K|=|B|$, and we have to show $|\Gamma_pK|\le|\Gamma_pB|$.
+
+\subsection*{The integrals over the rays}
+Let $f(x)=e^{-\pi\|x\|_K^2}$, $g=\widehat f$ and $a_\theta(r)=g(r\theta)=\int f(x)\cos(2\pi rx\cdot\theta)\,dx$. Then $\int f=1$, and $0\le1-a_\theta(r)\le Cr^2$. Since $f(x)=\int_0^\infty2\pi te^{-\pi t^2}\one_{tK}(x)\,dt$,
+\begin{equation}\label{eq:fK}
+\int_{\R^n}f(x)|x\cdot\theta|^p\,dx=C_{n,p}\int_K|x\cdot\theta|^p\,dx\ \ (p\ne0),\qquad\int_{\R^n}f(x)\log|x\cdot\theta|\,dx=\frac1{|K|}\int_K\log|x\cdot\theta|\,dx+C_n ,
+\end{equation}
+with constants that depend only on $n$ and $p$, $C_{n,p}>0$; for the second formula we use $|K|=|B|$ and $\int f=1$.
+
+\begin{lemma}\label{lem:rays-p}
+For almost every $\theta\in\sph$ we have $a_\theta\in\cH$, $\int_0^\infty r^{k-1}|a_\theta-G|\,dr<\infty$, and, with constants $C_p>0$ and $C_0$ that depend only on $n$ and $p$,
+\begin{align}
+\int_0^\infty r^{k-1}a_\theta(r)\,dr&=C_p\int_K|x\cdot\theta|^p\,dx&&(-1<p<0),\label{eq:rayneg}\\
+\int_0^\infty r^{k-1}(1-a_\theta(r))\,dr&=C_p\int_K|x\cdot\theta|^p\,dx&&(0<p<2),\label{eq:raypos}\\
+\int_0^\infty(a_\theta(r)-G(r))\,\frac{dr}r&=C_0-\frac1{|K|}\int_K\log|x\cdot\theta|\,dx&&(p=0).\label{eq:rayzero}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The integral $\int_0^1r^{k-1}|a_\theta-G|\,dr$ is finite, because $a_\theta-G$ is bounded and is $O(r^2)$ for $r\to0$, and $k>-2$. The integral over $(1,\infty)$ is finite for $k<0$, because $a_\theta$ is bounded, and for $0\le k<n/2$ and almost every $\theta$ by the Cauchy--Schwarz inequality, as in the proof of Lemma~\ref{lem:ray}. Because of \eqref{eq:fK} it is sufficient to compute the integrals on the left in terms of $f$.
+
+If $0<p<2$, Tonelli's theorem and $\int_0^\infty r^{-p-1}(1-\cos(2\pi rs))\,dr=C|s|^p$ give \eqref{eq:raypos}. For the other two cases let $\eps>0$. If $-1<p<0$, then $0<k<1$ and by Fubini's theorem
+\[
+\int_0^\infty e^{-\eps r}r^{k-1}a_\theta(r)\,dr=\Gamma(k)\int_{\R^n}f(x)\re\,(\eps+2\pi ix\cdot\theta)^{-k}\,dx .
+\]
+Here $|(\eps+2\pi is)^{-k}|\le(2\pi|s|)^{-k}$, and $\re(\eps+2\pi is)^{-k}\to\cos(\frac{\pi k}2)(2\pi|s|)^{-k}$ as $\eps\to0$, $s\neq0$. Since $f(x)|x\cdot\theta|^{-k}$ is integrable, dominated convergence gives \eqref{eq:rayneg}. If $p=0$, let $\psi_\eps(s)=\int_0^\infty e^{-\eps r}\bigl(\cos(2\pi rs)-e^{-\pi r^2}\bigr)\frac{dr}r$. We have
+\[
+\int_0^\infty e^{-\eps r}\bigl(\cos(2\pi rs)-1\bigr)\frac{dr}r=-\frac12\log\Bigl(1+\frac{4\pi^2s^2}{\eps^2}\Bigr),\qquad\int_0^\infty e^{-\eps r}\bigl(1-e^{-\pi r^2}\bigr)\frac{dr}r=\log\frac1\eps+C+o(1),
+\]
+so $\psi_\eps(s)=-\frac12\log(\eps^2+4\pi^2s^2)+C+o(1)$ with $o(1)$ independent of $s$. For $0<\eps\le1$ this is bounded by $\bigl|\log(2\pi|s|)\bigr|+\log(1+2\pi|s|)+C'$, and $f(x)$ times this bound with $s=x\cdot\theta$ is integrable. By Fubini's theorem and dominated convergence,
+\[
+\int_0^\infty(a_\theta-G)\frac{dr}r=\lim_{\eps\to0}\int_{\R^n}f(x)\,\psi_\eps(x\cdot\theta)\,dx=C-\int_{\R^n}f(x)\log(2\pi|x\cdot\theta|)\,dx .\qedhere
+\]
+\end{proof}
+
+\subsection*{Conclusion}
+For $\lambda>0$ let $a_{\theta,\lambda}(r)=a_\theta(\lambda r)$. This function has the properties stated at the beginning of Lemma~\ref{lem:rays-p} too, since $\int_0^\infty r^{k-1}|G(\lambda r)-G(r)|\,dr<\infty$. We claim that
+\begin{equation}\label{eq:zero}
+\int_0^\infty r^{k-1}(a_{\theta,\lambda}-G)\,dr=0\qquad\text{for}\qquad\lambda=\lambda(\theta):=\frac{\rho_{\Gamma_pK}(\theta)}{\rho_{\Gamma_pB}} ;
+\end{equation}
+here $\rho_{\Gamma_pB}$ is a constant. We use Lemma~\ref{lem:rays-p} for $K$ and for $B$; in the latter case $a_\theta=G$. If $p\ne0$, then the integrals in \eqref{eq:rayneg} and \eqref{eq:raypos} are multiplied by $\lambda^{-k}=\lambda^p$ if $a_\theta$ is replaced by $a_{\theta,\lambda}$. So the integral in \eqref{eq:zero} is $0$ if $\lambda^p\int_K|x\cdot\theta|^pdx=\int_B|x\cdot\theta|^pdx$, which is \eqref{eq:zero}, since $|K|=|B|$. If $p=0$, then the left side of \eqref{eq:zero} is $\int_0^\infty(a_\theta-G)\frac{dr}r-\log\lambda$, and by \eqref{eq:rayzero} this is $0$ if $\log\lambda=\frac1{|B|}\int_B\log|x\cdot\theta|dx-\frac1{|K|}\int_K\log|x\cdot\theta|dx$.
+
+By \eqref{eq:tangent} and \eqref{eq:zero}, $J[a_\theta]=\lambda(\theta)^nJ[a_{\theta,\lambda(\theta)}]\ge\lambda(\theta)^nJ[G]$ for almost every $\theta$, with equality only if $a_{\theta,\lambda(\theta)}=G$. We integrate over $\sph$ and use Lemma~\ref{lem:allrays}:
+\[
+J[G]\int_{\sph}\lambda(\theta)^n\,d\theta\le\int_{\sph}J[a_\theta]\,d\theta\le|\sph|\,J[G].
+\]
+This says that $|\Gamma_pK|\le|\Gamma_pB|$. If equality holds, then $g(r\theta)=e^{-\pi r^2/\lambda(\theta)^2}$ for almost every $\theta$ and all $r>0$. Since $f$ has a Gaussian bound and $g(0)=1$, Step~3 of the proof of Lemma~\ref{lem:rigid} shows that $g$ and $f$ are Gaussian functions, that is, $K$ is a centred ellipsoid. Conversely, for centred ellipsoids equality holds by linear invariance. This completes the proof of Theorem~\ref{thm:centroid}. \qed
+
+\section{Fourier mean bodies and the Radon transform}\label{s:Fmean}
+
+\subsection{Proof of Theorem~\ref{thm:Fmean}}
+Let $0<p\le n/2$ and $\alpha=n-p$. For nonnegative $\chi\in L^1(\R^n)\cap L^\infty(\R^n)$, $\chi\ne0$, let
+\[
+g_\chi(x)=\int_{\R^n}\chi(y)\chi(y+x)\,dy,\qquad F_\chi(x)=\int_0^\infty t^{\alpha-1}g_\chi(tx)\,dt .
+\]
+The function $g_\chi$ is even, continuous, bounded and integrable, and $g_\chi(0)>0$. So $F_\chi$ is even, positive, homogeneous of degree $-\alpha=-n+p$, and finite almost everywhere.
+
+\begin{lemma}\label{lem:Fchi}
+Suppose that $F_\chi\in L^{n/\alpha}(\sph)$. Then
+\[
+\widehat{F_\chi}(\xi)=\int_0^\infty r^{p-1}|\widehat\chi(r\xi)|^2dr\ \text{ for almost every }\xi,\qquad\|\widehat{F_\chi}\|_{L^{n/p}(\sph)}\le A_{n,p}\,\|F_\chi\|_{L^{n/\alpha}(\sph)} ,
+\]
+where $A_{n,p}$ is the constant in \eqref{eq:main} and $A_{n,n/2}=1$. If $\chi$ is radial, there is equality.
+\end{lemma}
+
+\begin{proof}
+We have $\widehat{g_\chi}=|\widehat\chi|^2$, and this function is bounded and integrable. Since $r^{p-1}$ is integrable near $0$ and $r^{p-1}\le r^{n-1}$ for $r\ge1$, the function $\int_0^\infty r^{p-1}|\widehat\chi(r\xi)|^2dr$ is locally integrable, and the formula follows from Fubini's theorem as in the proof of Lemma~\ref{lem:ray}. For $p<n/2$ the inequality is Theorem~\ref{thm:main} with $k=p$. For $p=n/2$ it is the equality $\|\widehat F\|_{L^2(\sph)}=\|F\|_{L^2(\sph)}$ for homogeneous functions of degree $-n/2$; see \cite[Theorem~2]{GS06} for functions that are smooth outside the origin, from which the general case follows by density. If $\chi$ is radial, then $F_\chi$ is a multiple of $|x|^{-n+p}$.
+\end{proof}
+
+\emph{Proof of \textup{(a)}.} Let $\chi=\one_E$. For convex bodies the following inequality is due to Haddad and Ludwig, see \cite{HL25} and \cite[Section~1.4]{LMZ26}. We include the proof, because we need it for all measurable sets:
+\begin{equation}\label{eq:HL}
+\|F_{\one_E}\|_{L^{n/\alpha}(\sph)}\le\|F_{\one_{E^*}}\|_{L^{n/\alpha}(\sph)},\qquad\text{with equality only if $E$ is an ellipsoid up to a null set.}
+\end{equation}
+Let $\rho=F_{\one_E}^{1/\alpha}$ on $\sph$, $0<R\le\infty$, $\rho_R=\min\{\rho,R\}$, let $L_R$ be the star-shaped set with the radial function $\rho_R$, and $\|x\|_{L_R}=|x|/\rho_R(x/|x|)$. Suppose that $|L_R|<\infty$; this is true if $R<\infty$. Then
+\[
+n|L_R|\le\int_{\sph}\rho_R^{n-\alpha}\rho^\alpha\,d\theta=\int_{\R^n}g_{\one_E}(x)\,\|x\|_{L_R}^{-(n-\alpha)}\,dx\le\Bigl(\frac{|L_R|}{|B|}\Bigr)^{\frac{n-\alpha}n}\int_{\R^n}g_{\one_{E^*}}(x)\,|x|^{-(n-\alpha)}\,dx .
+\]
+The second inequality is Riesz's inequality; all superlevel sets of $\|\cdot\|_{L_R}^{-(n-\alpha)}$ are dilates of $L_R$, so its symmetric decreasing rearrangement is $(|L_R|/|B|)^{(n-\alpha)/n}|x|^{-(n-\alpha)}$. Hence $|L_R|^{\alpha/n}$ is bounded by a constant that depends only on $n$, $p$ and $|E|$. Let $R\to\infty$. We get $|L_\infty|<\infty$, and the estimate for $R=\infty$; for $E=E^*$ all steps are equalities. Since $n|L_\infty|=\int_{\sph}F_{\one_E}^{n/\alpha}d\theta$, this is the inequality in \eqref{eq:HL}. If equality holds, then for $R=\infty$ Riesz's inequality is an equality for the sets $E$, $E$ and almost every dilate of $L_\infty$. We choose a dilate of volume less than $2^n|E|$. By Burchard's theorem \cite{Bur96}, $E$ is an ellipsoid up to a null set.
+
+By Lemma~\ref{lem:Fchi} and \eqref{eq:HL},
+\[
+\|\widehat{F_{\one_E}}\|_{L^{n/p}(\sph)}\le A_{n,p}\|F_{\one_E}\|_{L^{n/\alpha}(\sph)}\le A_{n,p}\|F_{\one_{E^*}}\|_{L^{n/\alpha}(\sph)}=\|\widehat{F_{\one_{E^*}}}\|_{L^{n/p}(\sph)} ,
+\]
+which is the inequality in (a), and equality holds only for ellipsoids. Conversely, if $E=TE^*+x_0$ with $|\det T|=1$, then $|\widehat{\one_E}(\xi)|=|\widehat{\one_{E^*}}(T^*\xi)|$, and equality follows from \eqref{eq:lin}.
+
+\emph{Proof of \textup{(b)}.} By the affine Hardy--Littlewood--Sobolev inequality of Haddad and Ludwig \cite[Theorem~1]{HL25}, $\|F_\chi\|_{L^{n/\alpha}(\sph)}\le C\|\chi\|_{L^s(\R^n)}^2$ for all nonnegative $\chi\in L^s(\R^n)$, where $C$ gives equality for $\chi_0$; for $\chi\neq0$ equality holds precisely for $\chi=a\chi_0\circ\phi$. With Lemma~\ref{lem:Fchi} this gives the inequality in (b) for bounded integrable $\chi$. For general $\chi\in L^s(\R^n)$ let $\chi_j=\min\{\chi,j\}\one_{jB}$. Then $F_{\chi_j}$ increases to $F_\chi\in L^{n/\alpha}(\sph)$, so $F_{\chi_j}\to F_\chi$ in $L^{n/\alpha}(\sph)$ and $\widehat{F_{\chi_j}}\to\widehat{F_\chi}$ in $L^{n/p}(\sph)$. By the Hausdorff--Young inequality $\widehat{\chi_j}\to\widehat\chi$ in $L^{2n/p}(\R^n)$. We pass to a subsequence for which both sequences converge almost everywhere. By Fatou's lemma $\int_0^\infty r^{p-1}|\widehat\chi(r\theta)|^2dr\le\widehat{F_\chi}(\theta)$ for almost every $\theta$, and
+\[
+\|\widehat{F_\chi}\|_{L^{n/p}(\sph)}\le A_{n,p}\|F_\chi\|_{L^{n/\alpha}(\sph)}\le A_{n,p}C\,\|\chi\|_{L^s(\R^n)}^2 .
+\]
+This proves the inequality in (b), and if there is equality, then $\chi=a\chi_0\circ\phi$. Conversely, $\chi_0$ is radial, bounded and integrable, so all steps are equalities for $\chi_0$. If $\chi$ is replaced by $\chi(T\,\cdot+x_0)$ with $T\in\GL(n)$, then both sides of (b) are multiplied by $|\det T|^{-2+p/n}$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:radon}}
+Let $n=d+1$ and write $x=(x_1,x')\in\R\times\R^d$. If $h\ge0$ is homogeneous of degree $-n$ on $\R^n$, then
+\begin{equation}\label{eq:central}
+\int_{\sph}h\,d\theta=\int_{\R^d}\bigl(h(1,y)+h(-1,-y)\bigr)\,dy=\int_{S^{d-1}}\int_{\R}h(s,\omega)\,ds\,d\omega .
+\end{equation}
+Let $g$ be a Schwartz function on $\R^d$, and let $F(x)=|x_1|^{-n+k}g(x'/x_1)$ for $x_1\ne0$. This function is even and homogeneous of degree $-n+k$, and $\int_{\sph}|F|^P\,d\theta=2\|g\|_{L^P(\R^d)}^P$ by \eqref{eq:central}, because $P=\frac n{n-k}$. For a Schwartz function $\ph$ on $\R^n$ we substitute $x'=x_1y$ and get
+\[
+\int_{\R^n}F\,\widehat\ph\,dx=\int_{\R}|x_1|^{k-1}\int_{\R^d}g(y)\,\widehat\ph(x_1,x_1y)\,dy\,dx_1=\int_{\R^n}\ph(\xi)\int_{\R}|x_1|^{k-1}e^{-2\pi ix_1\xi_1}\,\widehat g(x_1\xi')\,dx_1\,d\xi .
+\]
+The last integral converges absolutely, because $\int_{\R}|x_1|^{k-1}|\widehat g(x_1\xi')|\,dx_1\le C|\xi'|^{-k}$ and $k<\frac{d+1}2\le d$. So $\widehat F(s,\omega)=(2\pi)^{1-k}R_kg(\omega,-s)$ for $\omega\in S^{d-1}$, $s\in\R$, and by \eqref{eq:central}
+\[
+\int_{\sph}|\widehat F|^Q\,d\theta=(2\pi)^{(1-k)Q}\int_{S^{d-1}}\int_{\R}|R_kg(\omega,s)|^Q\,ds\,d\omega .
+\]
+Hence the inequality is \eqref{eq:main} for $F$. The map $g\mapsto F$ is, up to the factor $2^{1/P}$, an isometry of $L^P(\R^d)$ onto the space of even functions in $L^P(\sph)$. So $R_k$ extends to $L^P(\R^d)$, and the equality cases are those of Theorem~\ref{thm:main}, because these are even functions. \qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{ANRY23}
+
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, \href{https://doi.org/10.1515/9783110775389-011}{doi:10.1515/9783110775389-011}.
+
+\bibitem[APPS24]{APPS24} R.~Adamczak, G.~Paouris, P.~Pivovarov and P.~Simanjuntak, \emph{From intersection bodies to dual centroid bodies: a stochastic approach to isoperimetry}, J. Eur. Math. Soc. (2024), published online first, \href{https://doi.org/10.4171/jems/1570}{doi:10.4171/jems/1570}; arXiv:2211.16263 (theorem numbers of the arXiv version).
+
+\bibitem[Bab61]{Bab61} K.~I.~Babenko, \emph{An inequality in the theory of Fourier integrals}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{25} (1961), no.~4, 531--542 (Russian); English transl.: Amer. Math. Soc. Transl. (2) \textbf{44} (1965), 115--128, \href{https://doi.org/10.1090/trans2/044/07}{doi:10.1090/trans2/044/07}.
+
+\bibitem[Bec75]{Bec75} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182, \href{https://doi.org/10.2307/1970980}{doi:10.2307/1970980}.
+
+\bibitem[Bur96]{Bur96} A.~Burchard, \emph{Cases of equality in the Riesz rearrangement inequality}, Ann. of Math. (2) \textbf{143} (1996), no.~3, 499--527, \href{https://doi.org/10.2307/2118534}{doi:10.2307/2118534}.
+
+\bibitem[Bus53]{Bus53} H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3} (1953), no.~1, 1--12, \href{https://doi.org/10.2140/pjm.1953.3.1}{doi:10.2140/pjm.1953.3.1}.
+
+\bibitem[Chr14]{Chr14} M.~Christ, \emph{Extremizers of a Radon transform inequality}, in: Advances in Analysis: The Legacy of Elias M. Stein, Princeton Univ. Press, Princeton, NJ, 2014, 84--107, \href{https://doi.org/10.1515/9781400848935-006}{doi:10.1515/9781400848935-006}; arXiv:1106.0719.
+
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006, \href{https://doi.org/10.1017/CBO9781107341029}{doi:10.1017/CBO9781107341029}.
+
+\bibitem[GS06]{GS06} P.~T.~Gressman and E.~M.~Stein, \emph{Regularity of the Fourier transform on spaces of homogeneous distributions}, J. Anal. Math. \textbf{100} (2006), 211--222, \href{https://doi.org/10.1007/BF02916761}{doi:10.1007/BF02916761}.
+
+\bibitem[HL25]{HL25} J.~Haddad and M.~Ludwig, \emph{Affine Hardy--Littlewood--Sobolev inequalities}, J. Eur. Math. Soc. (2025), published online first, \href{https://doi.org/10.4171/jems/1648}{doi:10.4171/jems/1648}; arXiv:2212.12194 (theorem number of the arXiv version).
+
+\bibitem[Ivk1]{Ivk1} Curated by Paata Ivanisvili, \emph{Busemann's inequality for $k$-intersection bodies}, companion preprint, 2026.
+
+\bibitem[Ivk2]{Ivk2} Curated by Paata Ivanisvili, \emph{Volume inequalities for $k$-intersection bodies near the middle dimension and near ellipsoids}, companion preprint, 2026.
+
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, RI, 2005, \href{https://doi.org/10.1090/surv/116}{doi:10.1090/surv/116}.
+
+\bibitem[KPZ11]{KPZ11} A.~Koldobsky, G.~Paouris and M.~Zymonopoulou, \emph{Isomorphic properties of intersection bodies}, J. Funct. Anal. \textbf{261} (2011), no.~9, 2697--2716, \href{https://doi.org/10.1016/j.jfa.2011.07.011}{doi:10.1016/j.jfa.2011.07.011}; arXiv:1105.2629 (question number of the arXiv version).
+
+\bibitem[Lie83]{Lie83} E.~H.~Lieb, \emph{Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities}, Ann. of Math. (2) \textbf{118} (1983), no.~2, 349--374, \href{https://doi.org/10.2307/2007032}{doi:10.2307/2007032}.
+
+\bibitem[Lie90]{Lie90} E.~H.~Lieb, \emph{Gaussian kernels have only Gaussian maximizers}, Invent. Math. \textbf{102} (1990), no.~1, 179--208, \href{https://doi.org/10.1007/BF01233426}{doi:10.1007/BF01233426}.
+
+\bibitem[LMZ26]{LMZ26} D.~Langharst, A.~Manui and A.~Zvavitch, \emph{On the Fourier mean bodies of a convex body}, unrefereed preprint, arXiv:2601.20117 (2026; version~3).
+
+\bibitem[LZ97]{LZ97} E.~Lutwak and G.~Zhang, \emph{Blaschke--Santal\'o inequalities}, J. Differential Geom. \textbf{47} (1997), no.~1, 1--16, \href{https://doi.org/10.4310/jdg/1214460036}{doi:10.4310/jdg/1214460036}.
+
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, \href{https://doi.org/10.1007/s00222-025-01342-z}{doi:10.1007/s00222-025-01342-z}.
+
+\bibitem[OS82]{OS82} D.~M.~Oberlin and E.~M.~Stein, \emph{Mapping properties of the Radon transform}, Indiana Univ. Math. J. \textbf{31} (1982), no.~5, 641--650, \href{https://doi.org/10.1512/iumj.1982.31.31046}{doi:10.1512/iumj.1982.31.31046}.
+
+\bibitem[Pet61]{Pet61} C.~M.~Petty, \emph{Centroid surfaces}, Pacific J. Math. \textbf{11} (1961), no.~4, 1535--1547, \href{https://doi.org/10.2140/pjm.1961.11.1535}{doi:10.2140/pjm.1961.11.1535}.
+
+\bibitem[Rub23]{Rub23} B.~Rubin, \emph{Fractional integrals associated with Radon transforms}, Forum Math. (2023), published online first, \href{https://doi.org/10.1515/forum-2023-0188}{doi:10.1515/forum-2023-0188}; arXiv:2208.09080 (theorem number of the arXiv version).
+
+\bibitem[SW25]{SW25} C.~Saroglou and T.~Wannerer, \emph{Complex and quaternionic analogues of Busemann's random simplex and intersection inequalities}, Math. Ann. \textbf{393} (2025), no.~2, 1797--1825, \href{https://doi.org/10.1007/s00208-025-03279-3}{doi:10.1007/s00208-025-03279-3}.
+
+\bibitem[Yas24]{Yas24} V.~Yaskin, \emph{On a generalization of Busemann's intersection inequality}, J. Funct. Anal. \textbf{287} (2024), no.~8, 110561, \href{https://doi.org/10.1016/j.jfa.2024.110561}{doi:10.1016/j.jfa.2024.110561}; arXiv:2208.03882 (theorem and question numbers of the arXiv version).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

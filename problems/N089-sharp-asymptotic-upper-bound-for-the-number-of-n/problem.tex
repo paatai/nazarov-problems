@@ -85,6 +85,9 @@ bounds are weaker than Pleijel's bound below.
 \item \emph{Harnack's bound for components}: $Z(g)$ is a double cover of a real projective curve of degree $n$. Harnack's theorem \cite{Har76} therefore gives $N(g)\le n^2-3n+4$
 for even $n$ and $N(g)\le n^2-3n+3$ for odd $n$; see \cite[Section~2]{Ley96} for irreducible curves and \cite[Remark~2.2]{EJN07}. (It holds for all $g\ne0$: a generic $g\in\mathcal H_n$ defines a smooth complex curve, and
 $N$ does not decrease under small perturbations.) For $n\le3$ this is sharp: the maximum of $N$ is $1,2,3$ for $n=1,2,3$.
+\item \emph{Nonsingular harmonics in Leydold's thesis}: \cite[Theorem~2a, p.~68]{Ley93} states that $D(g)\le(n-1)(n-3)+4$ if $\nabla g\ne0$ on $Z(g)$ and $n\ge2$. The maximum of $N$ is attained by such a harmonic
+(Section~\ref{sec:our}, item (1)), so this gives $N(g)\le(n-1)(n-3)+3$ for all $g\ne0$, $n\ge2$. (For $n\ge6$ a counting step in the proof is not complete, but for $n\ge5$ Theorem~A in Section~\ref{sec:our} is stronger, so the bound is true.) For $n\le4$ the maximum of $D$ for nonsingular harmonics is
+determined in \cite[Corollary~1, p.~68]{Ley93} (with a misprint for $n=2$); it follows that the maximum of $N$ is $1,2,3,6$ for $n=1,2,3,4$.
 \item \emph{Upper bounds for large $n$}: Courant gives $n^2$; Pleijel \cite{Ple56} gives $(2/j_{0,1})^2=4/j_{0,1}^2\approx0.6917$ ($j_{0,1}$ the
 first zero of the Bessel function $J_0$). Bourgain \cite{Bou15} and Steinerberger \cite{Ste14} lowered Pleijel's
 constant by a tiny absolute amount for planar domains, and Donnelly \cite{Don14} carried this to closed manifolds. These
@@ -147,7 +150,7 @@ harmonics ($M_n=\frac12n(n+2)$ for even $n$, $M_n=\frac12(n+1)^2$ for odd $n$). 
 \sum_{x:\ g(x)=0,\ \nabla g(x)=0}(\operatorname{ord}_xg-1)=D(g)-N(g)-1\ \ge\ D(g)-1-\frac n{\sin\theta_n},
 \]
 and if $D(g)\ge M_n$, the right-hand side is at least $\bigl(\frac12-\frac1{j_{0,1}}\bigr)n^2-O(n)$.
-\item[(c)] The maximum of $N$ on $\mathcal H_n\setminus\{0\}$ is $1,2,3,6$ for $n=1,2,3,4$.
+\item[(c)] (Leydold \cite{Ley93}) The maximum of $N$ on $\mathcal H_n\setminus\{0\}$ is $1,2,3,6$ for $n=1,2,3,4$.
 \end{itemize}
 \end{corC}
 
@@ -201,11 +204,11 @@ component that is not contractible contains a closed curve of length at least $s
 
 \medskip
 \noindent\emph{Credit.} All ingredients of Theorem~A are classical. The length bound is Gichev's \cite{Gic09}. For nodal domains of plane domains the lower bound for the perimeter by the Faber--Krahn and the isoperimetric inequality is in \cite{BG72} and \cite{BH14}; the comparison of such a bound with the total length, without constants, is used in
-\cite[Section~10.3]{JM09} (an argument of M.~Sodin). Counting nodal components, and not domains, by zeros on lines is due to Jung \cite{Jun20} (square and some tori). The unique invariant component for odd $n$ and Euler's formula in Corollary~C(b) are in \cite{Ley96}. For $n\le3$ Corollary~C(c), and for $n\le6$ the fact that maximisers of $D$ are singular, follow already from Harnack's bound; that six
-components occur in degree $4$ is in \cite{Ley93}. New as far as we can tell: the bound $n/\sin\theta_n$ and the constant $1/j_{0,1}$ in Theorem~A, Theorem~B, the rest of Corollary~C, Theorem~D and the remark.
+\cite[Section~10.3]{JM09} (an argument of M.~Sodin). Counting nodal components, and not domains, by zeros on lines is due to Jung \cite{Jun20} (square and some tori). The unique invariant component for odd $n$ and Euler's formula in Corollary~C(b) are in \cite{Ley96}. Corollary~C(c) is due to Leydold \cite[Corollary~1, p.~68]{Ley93} (stated for the number of nodal domains of nonsingular harmonics); the proof above is different. That
+maximisers of $D$ are singular follows from Harnack's bound for $n\le6$ and from the bound stated in \cite[Theorem~2a, p.~68]{Ley93} for $n\le8$; that some maximiser is singular, for every $n\ge2$, is \cite[Lemma~1, p.~69]{Ley93}. New as far as we can tell: the bound $n/\sin\theta_n$ and the constant $1/j_{0,1}$ in Theorem~A, Theorem~B, the rest of Corollary~C, Theorem~D and the remark.
 
 \subsection*{Lower bounds (December 8, 2026)}
-Let $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$, $1\le m\le n$, be the separable harmonics. The numbers of the theorems refer to the paper named at the end of this section.
+Let $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$, $1\le m\le n$, be the separable harmonics. The numbers of the theorems refer to the paper on the lower bounds that is named at the end of this section.
 \begin{itemize}
 \item[(1)] \emph{Maximisers are nonsingular} (Proposition~1; folklore). Every $g\in\mathcal H_n\setminus\{0\}$ has a neighbourhood on which $N\ge N(g)$; consequently $\max_{\mathcal H_n}N=\max\{D(g)-1:\ g\in\mathcal H_n\text{ nonsingular}\}$.
 \item[(2)] \emph{Local optimality of the $\frac14$ construction} (Theorem~3). For $1\le m\le n$ there is a neighbourhood $U$ of $Y_{n,m}$ in $\mathcal H_n$ such that $N(g)\le m(n-m+1)$ for every $g\in U$. Hence every harmonic close enough to a separable harmonic (of any order $m$, after any rotation) has at most $\max_mm(n-m+1)=\lfloor(n+1)^2/4\rfloor$ nodal components; for $n=2m$ this is $m(m+1)$, exactly the count of the constructions of \cite{Ley93} and \cite{EJN07}. The neighbourhood $U$ is not quantified.
@@ -228,7 +231,8 @@ $n=2k$ in the degrees that are not covered by Corollary~C(c) (for $n=2$ and $n=4
 {\raggedright\noindent
 The proofs in this section were generated using Grok Bot using Grok Build.\\
 Audit records: \texttt{targets/spherical-harmonics-count-upper/AUDIT.md} (upper bounds), \texttt{targets/spherical-harmonic-components/AUDIT.md} (lower bounds).\\
-Paper on the lower bounds: Curated by Paata Ivanisvili, \emph{Spherical harmonics with more than $n^2/4$ nodal components, and a conjecture of Leydold}
+Paper: Curated by Paata Ivanisvili, \emph{The number of nodal components of spherical harmonics} (\texttt{paper/\allowbreak spherical-harmonics-nodal-count/\allowbreak main.pdf}, 18~pp.; paper final, passed two independent paper audits). It contains complete proofs of all results of this section, except the error term $O(n)$ in Corollary~C(b) and the explicit count for $n\ge2128$ in item~(3).\\
+Paper on the lower bounds, with this count: Curated by Paata Ivanisvili, \emph{Spherical harmonics with more than $n^2/4$ nodal components, and a conjecture of Leydold}
 (\texttt{paper/spherical-harmonic-components/main.pdf}, version~1.1, 23~pp.; paper final, passed two independent paper audits; version~1.1 adds credits only). It does not contain the upper bounds above; they answer the questions on upper bounds in its section ``Open problems''.\par}
 
 \begin{thebibliography}{99}
@@ -259,7 +263,7 @@ Ann.\ Henri Poincar\'e \textbf{15} (2014).
 \bibitem{Spe73} E.~Sperner, \emph{Zur Symmetrisierung von Funktionen auf Sph\"aren}, Math.\ Z.\ \textbf{134} (1973), 317--327.
 \bibitem{Sch43} E.~Schmidt, \emph{Beweis der isoperimetrischen Eigenschaft der Kugel im hyperbolischen und sph\"arischen Raum jeder Dimensionenzahl}, Math.\ Z.\ \textbf{49} (1943), 1--109.
 \bibitem{Lan31} R.~E.~Langer, \emph{On the zeros of exponential sums and integrals}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{37} (1931), 213--239.
-\bibitem{Ley93} J.~Leydold, \emph{Nodal properties of spherical harmonics}, PhD thesis, Vienna, 1993.
+\bibitem{Ley93} J.~Leydold, \emph{Nodal properties of spherical harmonics}, PhD thesis, Vienna, 1993;\newline\url{https://statmath.wu.ac.at/papers/93-01-01.ley.abs.html}.
 \bibitem{Ley96} J.~Leydold, \emph{On the number of nodal domains of spherical harmonics}, Topology \textbf{35} (1996),
 301--321.
 \bibitem{EJN07} A.~Eremenko, D.~Jakobson, N.~Nadirashvili, \emph{On nodal sets and nodal domains on $\mathbb S^2$ and

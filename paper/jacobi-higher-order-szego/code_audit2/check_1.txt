@@ -1,6 +1,6 @@
 R(tau) as printed: True
 Bernstein minimum: 31331/105 298.3904761904762 all positive True
-energy (2.8) N=3: local terms 1.26481842 spectral 1.26481839
-energy (2.8) N=4: local terms 0.82192684 spectral 0.82192692
-energy (2.8) N=5: local terms 2.64002140 spectral 2.64002141
+energy (2.7) N=3: local terms 1.26481842 spectral 1.26481839
+energy (2.7) N=4: local terms 0.82192684 spectral 0.82192692
+energy (2.7) N=5: local terms 2.64002140 spectral 2.64002141
 Lemma 2.4 discriminants: max error 1.3e-15

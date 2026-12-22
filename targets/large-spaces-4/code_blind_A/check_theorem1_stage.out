@@ -1,0 +1,50 @@
+inequality (1): max(lhs - rhs) = 4.440892098500626e-16 (must be <= 0 up to rounding)
+eps=1e-04 m=  2000 flat   T=1.00 M=0.0745 M^1.5=0.02033 final=0.02000 steps=  0 cost=0.000 bound=3.135 ok=True
+eps=1e-04 m=  2000 flat   T=0.75 M=0.0660 M^1.5=0.01696 final=0.01100 steps=  1 cost=0.397 bound=3.041 ok=True
+eps=1e-04 m=  2000 levels T=1.00 M=0.0532 M^1.5=0.01227 final=0.00166 steps=  1 cost=0.407 bound=2.881 ok=True
+eps=1e-04 m=  2000 levels T=0.75 M=0.0541 M^1.5=0.01258 final=0.00615 steps=  1 cost=0.385 bound=2.894 ok=True
+eps=1e-04 m= 20000 flat   T=1.00 M=0.0690 M^1.5=0.01811 final=0.01440 steps=  1 cost=0.419 bound=3.075 ok=True
+eps=1e-04 m= 20000 flat   T=0.75 M=0.0675 M^1.5=0.01754 final=0.01450 steps=  1 cost=0.423 bound=3.058 ok=True
+eps=1e-04 m= 20000 levels T=1.00 M=0.0636 M^1.5=0.01605 final=0.01040 steps=  1 cost=0.432 bound=3.013 ok=True
+eps=1e-04 m= 20000 levels T=0.75 M=0.0795 M^1.5=0.02243 final=0.01835 steps=  1 cost=0.454 bound=3.186 ok=True
+eps=1e-05 m=  2000 flat   T=1.00 M=0.0700 M^1.5=0.01852 final=0.01500 steps=  0 cost=0.000 bound=3.086 ok=True
+eps=1e-05 m=  2000 flat   T=0.75 M=0.0670 M^1.5=0.01734 final=0.01450 steps=  1 cost=0.414 bound=3.053 ok=True
+eps=1e-05 m=  2000 levels T=1.00 M=0.0651 M^1.5=0.01662 final=0.01366 steps=  1 cost=0.488 bound=3.031 ok=True
+eps=1e-05 m=  2000 levels T=0.75 M=0.0676 M^1.5=0.01759 final=0.00960 steps=  1 cost=0.522 bound=3.060 ok=True
+eps=1e-05 m= 20000 flat   T=1.00 M=0.0718 M^1.5=0.01922 final=0.01570 steps=  1 cost=0.439 bound=3.105 ok=True
+eps=1e-05 m= 20000 flat   T=0.75 M=0.0689 M^1.5=0.01809 final=0.01580 steps=  1 cost=0.431 bound=3.074 ok=True
+eps=1e-05 m= 20000 levels T=1.00 M=0.0766 M^1.5=0.02122 final=0.01755 steps=  1 cost=0.450 bound=3.157 ok=True
+eps=1e-05 m= 20000 levels T=0.75 M=0.0701 M^1.5=0.01857 final=0.01446 steps=  1 cost=0.418 bound=3.088 ok=True
+eps=1e-06 m=  2000 flat   T=1.00 M=0.0635 M^1.5=0.01600 final=0.01300 steps=  1 cost=0.391 bound=3.012 ok=True
+eps=1e-06 m=  2000 flat   T=0.75 M=0.0725 M^1.5=0.01952 final=0.01700 steps=  1 cost=0.440 bound=3.113 ok=True
+eps=1e-06 m=  2000 levels T=1.00 M=0.0577 M^1.5=0.01387 final=0.00675 steps=  1 cost=0.400 bound=2.941 ok=True
+eps=1e-06 m=  2000 levels T=0.75 M=0.0713 M^1.5=0.01904 final=0.01463 steps=  0 cost=0.000 bound=3.100 ok=True
+eps=1e-06 m= 20000 flat   T=1.00 M=0.0687 M^1.5=0.01801 final=0.01495 steps=  1 cost=0.411 bound=3.072 ok=True
+eps=1e-06 m= 20000 flat   T=0.75 M=0.0702 M^1.5=0.01858 final=0.01615 steps=  1 cost=0.416 bound=3.088 ok=True
+eps=1e-06 m= 20000 levels T=1.00 M=0.0659 M^1.5=0.01694 final=0.01461 steps=  1 cost=0.412 bound=3.041 ok=True
+eps=1e-06 m= 20000 levels T=0.75 M=0.0714 M^1.5=0.01906 final=0.01646 steps=  1 cost=0.456 bound=3.101 ok=True
+harder start (thin band just above t, all budget on pushes)
+eps=1e-04 m= 20000 flat   band=0.001 M=0.0272 M^1.5=0.00447 final=0.00380 steps=  3 cost=0.780 bound=2.436 ok=True
+eps=1e-04 m= 20000 flat   band=0.100 M=0.0286 M^1.5=0.00482 final=0.00315 steps=  3 cost=0.796 bound=2.466 ok=True
+eps=1e-04 m= 20000 flat   band=1.000 M=0.0249 M^1.5=0.00392 final=0.00255 steps=  2 cost=0.434 bound=2.382 ok=True
+eps=1e-04 m= 20000 levels band=0.001 M=0.0252 M^1.5=0.00400 final=0.00232 steps=  3 cost=0.761 bound=2.390 ok=True
+eps=1e-04 m= 20000 levels band=0.100 M=0.0287 M^1.5=0.00486 final=0.00257 steps=  3 cost=0.816 bound=2.469 ok=True
+eps=1e-04 m= 20000 levels band=1.000 M=0.0218 M^1.5=0.00323 final=0.00227 steps=  1 cost=0.232 bound=2.306 ok=True
+eps=1e-04 m=200000 flat   band=0.001 M=0.0254 M^1.5=0.00404 final=0.00306 steps=  3 cost=0.764 bound=2.394 ok=True
+eps=1e-04 m=200000 flat   band=0.100 M=0.0260 M^1.5=0.00420 final=0.00310 steps=  3 cost=0.772 bound=2.410 ok=True
+eps=1e-04 m=200000 flat   band=1.000 M=0.0256 M^1.5=0.00408 final=0.00265 steps=  2 cost=0.446 bound=2.399 ok=True
+eps=1e-04 m=200000 levels band=0.001 M=0.0255 M^1.5=0.00407 final=0.00308 steps=  3 cost=0.756 bound=2.397 ok=True
+eps=1e-04 m=200000 levels band=0.100 M=0.0248 M^1.5=0.00391 final=0.00258 steps=  3 cost=0.747 bound=2.381 ok=True
+eps=1e-04 m=200000 levels band=1.000 M=0.0242 M^1.5=0.00377 final=0.00223 steps=  2 cost=0.438 bound=2.367 ok=True
+eps=1e-06 m= 20000 flat   band=0.001 M=0.0253 M^1.5=0.00402 final=0.00275 steps=  3 cost=0.752 bound=2.393 ok=True
+eps=1e-06 m= 20000 flat   band=0.100 M=0.0261 M^1.5=0.00420 final=0.00275 steps=  3 cost=0.761 bound=2.410 ok=True
+eps=1e-06 m= 20000 flat   band=1.000 M=0.0251 M^1.5=0.00396 final=0.00220 steps=  2 cost=0.460 bound=2.387 ok=True
+eps=1e-06 m= 20000 levels band=0.001 M=0.0289 M^1.5=0.00491 final=0.00310 steps=  3 cost=0.810 bound=2.474 ok=True
+eps=1e-06 m= 20000 levels band=0.100 M=0.0231 M^1.5=0.00351 final=0.00193 steps=  3 cost=0.716 bound=2.339 ok=True
+eps=1e-06 m= 20000 levels band=1.000 M=0.0256 M^1.5=0.00410 final=0.00229 steps=  2 cost=0.452 bound=2.400 ok=True
+eps=1e-06 m=200000 flat   band=0.001 M=0.0259 M^1.5=0.00416 final=0.00301 steps=  3 cost=0.774 bound=2.406 ok=True
+eps=1e-06 m=200000 flat   band=0.100 M=0.0251 M^1.5=0.00397 final=0.00287 steps=  3 cost=0.756 bound=2.388 ok=True
+eps=1e-06 m=200000 flat   band=1.000 M=0.0258 M^1.5=0.00415 final=0.00253 steps=  2 cost=0.450 bound=2.406 ok=True
+eps=1e-06 m=200000 levels band=0.001 M=0.0275 M^1.5=0.00455 final=0.00306 steps=  3 cost=0.783 bound=2.443 ok=True
+eps=1e-06 m=200000 levels band=0.100 M=0.0263 M^1.5=0.00427 final=0.00233 steps=  3 cost=0.779 bound=2.416 ok=True
+eps=1e-06 m=200000 levels band=1.000 M=0.0252 M^1.5=0.00400 final=0.00243 steps=  2 cost=0.429 bound=2.390 ok=True

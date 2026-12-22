@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 """Independent floating point check of the ray conditions: the minimal weight w is computed by Runge-Kutta from the full-ray equation (no closed forms). Prints, for each d,
-min of (allowed value at u2 - w(u2)) and max of the partial-ray quotient (must be < 1) over a grid of half planes, sigma in [-0.36, 0.985/g]."""
+min of (allowed value at u2 - w(u2)) and max of the partial-ray quotient (must be < 1) over a grid of half planes, sigma in [-s1, 0.985/g], s1=0.36 (d<=8), 0.27 (d>=9)."""
 import numpy as np, sys
 from scipy.optimize import brentq
 from scipy.integrate import quad
@@ -26,7 +26,7 @@ if __name__=="__main__":
     print('Curated by Paata Ivanisvili')
     for d in map(int,sys.argv[1].split(',')):
         eta,kap=consts(d); g=((d-1)*kap+1)/eta; a=(9,);b=(-9,)
-        for sig in np.r_[np.linspace(-.36,0,10),np.linspace(0,.985/g,9)[1:]]:
+        for sig in np.r_[np.linspace(-(.36 if d<9 else .27),0,10),np.linspace(0,.985/g,9)[1:]]:
             for lam in (0,.003,.02,.06,.15,.3,.5,.75,.95):
                 m,q=check(d,eta,kap,sig,np.sqrt(1-lam*kap**2)); a=min(a,(m,round(sig,3),lam)); b=max(b,(q,round(sig,3),lam))
         print('d=%d eta=%.6f c_d=%.6f g=%.4f: min margin %.5f at (sigma,lambda)=%s ; max partial quotient %.3f at %s'%(d,eta,d*eta/(d+1),g,a[0],a[1:],b[0],b[1:]),flush=True)

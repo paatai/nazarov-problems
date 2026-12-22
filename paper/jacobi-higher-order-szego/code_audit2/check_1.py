@@ -14,7 +14,7 @@ def bern(P,a,b):
     x=sp.symbols('x'); Q=sp.Poly(sp.expand(P.as_expr().subs(t,a+(b-a)*x)),x); n=10; c=[Q.coeff_monomial(x**k) for k in range(n+1)]
     return [sum(sp.binomial(i,k)/sp.binomial(n,k)*c[k] for k in range(i+1)) for i in range(n+1)]
 B=bern(Rp,-1,0)+bern(Rp,0,1); print("Bernstein minimum:",min(B),float(min(B)),"all positive",all(q>0 for q in B))
-# ---------- 2. sum rule: Phi, c_A, energy formula (2.8) for random periodic matrices
+# ---------- 2. sum rule: Phi, c_A, energy formula (2.7) for random periodic matrices
 def catalan_moments(k): return 0 if k%2 else 2*sp.binomial(k,k//2)/(k//2+1)       # (1/pi) int t^k sqrt(4-t^2)
 def phi_poly(Ac):          # Ac coefficients low->high ; returns Phi coefficients low->high, c_A
     m=len(Ac)-1; z=sp.symbols('z'); A=sum(Ac[k]*z**k for k in range(m+1)); d=z*A
@@ -59,7 +59,7 @@ def spectral_energy(p,q,Ac):
     return I+out/len(ks)/N
 Ac=Apoly([(1.,2),(-.4,4)],(1.5,.0,1.)); worst=0
 for N in (3,4,5):
-    p=1+.25*rng.uniform(-1,1,N); q=.4*rng.uniform(-1,1,N); a=energy(p,q,Ac); b=spectral_energy(p,q,Ac); worst=max(worst,abs(a-b)/abs(a)); print("energy (2.8) N=%d: local terms %.8f spectral %.8f"%(N,a,b))
+    p=1+.25*rng.uniform(-1,1,N); q=.4*rng.uniform(-1,1,N); a=energy(p,q,Ac); b=spectral_energy(p,q,Ac); worst=max(worst,abs(a-b)/abs(a)); print("energy (2.7) N=%d: local terms %.8f spectral %.8f"%(N,a,b))
 # ---------- 3. Lemma 2.4: J(v), J(-v) same discriminant, Delta = tr M_v
 def ger(v):
     N=len(v)//2; P=2*N; g=lambda n: v[n%P]; p=np.array([np.sqrt((1-g(2*m-3))*(1-g(2*m-2)**2)*(1+g(2*m-1))) for m in range(N)]); q=np.array([(1-g(2*m-1))*g(2*m)-(1+g(2*m-1))*g(2*m-2) for m in range(N)]); return p,q

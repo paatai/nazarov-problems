@@ -106,7 +106,7 @@ W_N^-(X)\to I,\qquad W_N^+(X)\to0\qquad(N\to\infty).
 \]
 \end{theorem}
 
-By Theorem~\ref{thm:Be} this is impossible for $r\le2$ and singular $\mu$. The measure lives on a Cantor set. In every second step of its construction one of two contraction ratios $\lambda_0$, $\lambda_1$ is taken at random, and it is important that the logarithms of $\lambda\lambda_0$ and $\lambda\lambda_1$ are incommensurable, where $\lambda$ is the ratio of the other steps. Not every measure that violates (c) has this property: if both limits exist and are different, then $\mu$ must have neighbours at \emph{all} small scales, in the following sense.
+By Theorem~\ref{thm:Be} this is impossible for $r\le2$ and singular $\mu$. The measure lives on a Cantor set that is divided, in every generation, into four clusters of equal mass, with the contraction ratios $\kappa$, $\kappa$, $\kappa$ and $\kappa^{\sqrt2}$. It is important that the logarithms of these ratios are incommensurable. Not every measure that violates (c) has this property: if both limits exist and are different, then $\mu$ must have neighbours at \emph{all} small scales, in the following sense.
 
 \begin{theorem}\label{thm:window}
 Let $\mu$ be a finite Borel measure on $\T$ and let $X$ be a bounded operator on $L^2(\mu)$ for which $D_N(X)$ converges to an operator $Y$ as $N\to\infty$; for example, both averaged wave operators exist and $Y$ is their difference. Let $A\subset\T$ be a Borel set and let $K>1$ be such that for every $\varepsilon>0$
@@ -154,15 +154,19 @@ Let $\mu$ be singular, $m,b_j\in L^\infty(\mu)$ and $\alpha_j\in L^\infty(\nu)$,
 So the conjecture is true for every singular $\mu$ and every rank as long as the functions $m$, $b_j$, $\alpha_j$ are bounded, and in every counterexample at least one of them is unbounded. The proof does not use that $\mu$ is singular. For one term the corollary is also contained in \cite[Theorem, part~1]{BK}. In Section~\ref{s:struct} we also give a short proof of Theorem~\ref{thm:Be} by the method of \cite{BK}, so that the paper is self-contained.
 
 \subsection{The idea of the proofs}
-\emph{Theorem~\ref{thm:crit}.} The kernel of $D_N(X)$ is, up to a unimodular factor, the kernel of $XU-UX$ multiplied by a function that lives at the distances $|x-y|\approx1/N$ (Section~\ref{s:prelim}). If (c) holds, there are almost no such pairs: inside a cluster $U^n$, $n\le N$, is almost a scalar, so both averages reproduce the block diagonal part of $X$, and between the clusters both averages are small, by a Schur multiplier argument. Let (c) fail. The main point is the algebraic remark that \emph{if $T$ is bounded and $\rank(TV-VT)\le1$, then $\rank(TU-UT)\le3$}, because $V-U$ has rank one. (Kapustin \cite[Section~4]{K12}, \cite[Section~2]{K13} used bounded functions of $V$ in place of $T$; they commute with $V$, and their commutators with $U$ have rank at most two.) In the spectral representation of $V$, on $L^2(\nu)$, we take a one-sided Cauchy operator $T$ with the kernel $i\beta(z)\alpha(w)(1-e^{i(z-w)})^{-1}$, where $\alpha,\beta\ge0$ have disjoint supports. Three facts make this work. First, the places where $\mu$ is concentrated are negligible for $\nu$, because the Herglotz functions $G_\mu$ and $G_\nu$ of the two measures satisfy $G_\mu G_\nu=1$. So operators which live near such places tend strongly to zero, and infinitely many of them, on a sparse sequence of scales, can be added; no cancellation conditions are needed. Second, there is an exact formula in which nothing cancels: up to $O(1/N)$, $-\operatorname{Im}(D_N(T)1,1)$ is the integral of
+\emph{Theorem~\ref{thm:crit}.} If $XU-UX$ has the kernel $k(x,y)$, then $D_N(X)$ has for $x\ne y$ the kernel
+\[
+-e^{-i(x+y)/2}\,k(x,y)\,G_N(x-y),\qquad G_N(t)=\frac{\sin\frac{(N+1)t}2\,\sin\frac{Nt}2}{N\sin^2\frac t2}
+\]
+(Bessonov \cite[Lemmas~4 and~5]{Be}). So $D_N(X)$ depends only on the commutator, and at the time $N$ only the pairs of points at distances comparable with $1/N$ matter. If (c) holds, there are almost no such pairs: inside a cluster $U^n$, $n\le N$, is almost a scalar, so both averages reproduce the block diagonal part of $X$, and between the clusters both averages are small, by a Schur multiplier argument. Let (c) fail. The main point is the algebraic remark that \emph{if $T$ is bounded and $\rank(TV-VT)\le1$, then $\rank(TU-UT)\le3$}, because $V-U$ has rank one. (Kapustin \cite[Section~4]{K12}, \cite[Section~2]{K13} used bounded functions of $V$ in place of $T$; they commute with $V$, and their commutators with $U$ have rank at most two.) In the spectral representation of $V$, on $L^2(\nu)$, we take a one-sided Cauchy operator $T$ with the kernel $i\beta(z)\alpha(w)(1-e^{i(z-w)})^{-1}$, where $\alpha,\beta\ge0$ have disjoint supports. Three facts make this work. First, the places where $\mu$ is concentrated are negligible for $\nu$, because the Herglotz functions $G_\mu$ and $G_\nu$ of the two measures satisfy $G_\mu G_\nu=1$. So operators which live near such places tend strongly to zero, and infinitely many of them, on a sparse sequence of scales, can be added; no cancellation conditions are needed. Second, there is an exact formula in which nothing cancels: up to $O(1/N)$, $-\operatorname{Im}(D_N(T)1,1)$ is the integral of
 \[
 \tfrac2N\,\beta(z)\alpha(w)\bigl(|P_N(w,z)|^2+|P_{N+1}(w,z)|^2\bigr)
 \]
 with respect to $\nu\times\nu$, where $4P_N$ is, up to a unimodular factor, the kernel of $U^N$ in $L^2(\nu)$. Third, $|P_N|^2$ is estimated from below by computing the Hilbert--Schmidt norm of the commutator of $U^N$ with a function of $V$ twice, in $L^2(\nu)$ and in $L^2(\mu)$. The estimates do not depend on the masses of neighbouring clusters, which may be completely different.
 
-\emph{Theorem~\ref{thm:two}.} The measure lives on a Cantor set with two alternating kinds of splittings. The kernel of the commutator is $c(y)-c(x)+p(x)(q(y)-q(x))$. Its symmetric part gives an operator $X_s$ with $X_s^{\mathsf t}=-X_s$, and its antisymmetric part an operator $X_a$ with $X_a^{\mathsf t}=X_a$. The function $p$ is found from the equation $X_s1=0$, which is quadratic and is solved by a contraction near an explicit approximate solution; $c$ is found from a triangular linear system, which makes $X_a1$ as small as necessary. Then the boundedness is elementary. Since the scales at different places of the Cantor set are not synchronized, the renewal theorem shows that the averages have no logarithmically periodic oscillation, and they converge.
+\emph{Theorem~\ref{thm:two}.} The kernel of the commutator is, up to unimodular factors, $a(x)-a(y)+h(y)(g(x)-g(y))$. If the measure consists of four equal point masses, there are functions $a,g,h$ for which all row and column sums of the matrix of $X$ vanish, but the sum of the entries above the diagonal does not (Section~\ref{s:tree}). On the Cantor set we use such functions in every generation. The interaction between the generations is compensated exactly by small changes of $a$, $g$, $h$, which are found by a contraction argument. Then $X1=X^{\mathsf t}1=0$ on every scale, and the boundedness is elementary. Since the scales at different places of the Cantor set are not synchronized, the renewal theorem shows that the averages have no logarithmically periodic oscillation, and they converge.
 
-\emph{Theorems~\ref{thm:window} and~\ref{thm:cantor}.} If $D_N(X)$ converges, then the odd part of $X$ near the diagonal must have the same mean density with respect to $ds/s$ in every window $\{r<|x-y|<Kr\}$ and at every scale $r$ (Lemma~\ref{lem:C}). If the windows are empty for some scales, the limit is zero. For the classical Cantor measure the windows are not empty, but an operator with this property would transport in the mean a fixed amount of the digit sum $\sum_i\omega_i$ on every scale. The amount is $\log2$ times the density, and this is impossible for a bounded operator.
+\emph{Theorems~\ref{thm:window} and~\ref{thm:cantor}.} If $D_N(X)$ converges, then the odd part of $X$ near the diagonal must have the same mean density with respect to $ds/s$ in every window $\{r<|x-y|<Kr\}$ and at every scale $r$ (Lemma~\ref{lem:C}). If the windows are empty for a sequence of scales that tends to zero, the limit is zero. For the classical Cantor measure the windows are not empty, but an operator with this property would transport in the mean a fixed amount of the digit sum $\sum_i\omega_i$ on every scale. The amount is $\log2$ times the density, and this is impossible for a bounded operator.
 
 \subsection{What stays open}
 \begin{enumerate}
@@ -172,26 +176,11 @@ with respect to $\nu\times\nu$, where $4P_N$ is, up to a unimodular factor, the 
 \end{enumerate}
 
 \subsection{Organization and notation}
-Section~\ref{s:prelim} contains the kernel of $D_N$ and remarks on compact and on transposed operators. Theorem~\ref{thm:crit} and its corollaries are proved in Sections~\ref{s:slow}--\ref{s:cor}, Theorem~\ref{thm:two} in Sections~\ref{s:tree}--\ref{s:end}, Theorem~\ref{thm:window} in Section~\ref{s:window}, Theorem~\ref{thm:cantor} in Section~\ref{s:cantor}, and Theorem~\ref{thm:struct}, Corollary~\ref{cor:bounded} and Theorem~\ref{thm:Be} in Section~\ref{s:struct}. Sections~\ref{s:tree}--\ref{s:struct} do not depend on Sections~\ref{s:slow}--\ref{s:cor}, except that Theorem~\ref{thm:cantor}(i) is a special case of Theorem~\ref{thm:crit}. As far as we know, all theorems and corollaries except Theorem~\ref{thm:Be} are new, up to the special cases mentioned above.
+Section~\ref{s:prelim} contains remarks on compact and on transposed operators. Theorem~\ref{thm:crit} and its corollaries are proved in Sections~\ref{s:slow}--\ref{s:cor}, Theorem~\ref{thm:two} in Sections~\ref{s:tree}--\ref{s:end}, Theorem~\ref{thm:window} in Section~\ref{s:window}, Theorem~\ref{thm:cantor} in Section~\ref{s:cantor}, and Theorem~\ref{thm:struct}, Corollary~\ref{cor:bounded} and Theorem~\ref{thm:Be} in Section~\ref{s:struct}. Sections~\ref{s:tree}--\ref{s:struct} do not depend on Sections~\ref{s:slow}--\ref{s:cor}, except that Theorem~\ref{thm:cantor}(i) is a special case of Theorem~\ref{thm:crit}. As far as we know, all theorems and corollaries except Theorem~\ref{thm:Be} are new, up to the special cases mentioned above.
 
 Scalar products are linear in the first variable. The first variable of a kernel is the variable of the image: the integral operator with the kernel $k$ maps $f$ to $\int k(\cdot,y)f(y)\,d\mu(y)$. $X^{\mathsf t}$ is the transposed operator, $\int(Xf)g\,d\mu=\int f\,X^{\mathsf t}g\,d\mu$. For a function $u$ we denote the multiplication by $u$ again by $u$. We write $e_n(x)=e^{inx}$. $C$ denotes positive constants whose value may change.
 
 \section{Preliminaries}\label{s:prelim}
-
-\subsection{The kernel of \texorpdfstring{$D_N(X)$}{D\_N(X)}}
-Let $\mu$ be a finite measure on $\T$, let $X$ be a bounded operator on $L^2(\mu)$, and suppose that $K=XU-UX$ is an integral operator with a kernel $k\in L^2(\mu\times\mu)$ and with $k(x,x)=0$ if $\mu(\{x\})>0$. From $U^{j+1}XU^{-j-1}-U^jXU^{-j}=-U^jKU^{-j-1}$ we get
-\begin{equation}\label{eq:DNK}
-D_N(X)=-\frac1N\sum_{n=1}^N\sum_{j=-n}^{n-1}U^jKU^{-j-1}.
-\end{equation}
-Represent the points of $\T$ by numbers $x,y\in(-\pi,\pi]$, let $x\ne y$ and $t=x-y$. Then
-\[
-\sum_{j=-n}^{n-1}e^{ijx}e^{-i(j+1)y}=\frac{e^{int}-e^{-int}}{e^{ix}-e^{iy}}=e^{-i(x+y)/2}\,\frac{\sin nt}{\sin\frac t2},\qquad\sum_{n=1}^N\sin nt=\frac{\sin\frac{Nt}2\sin\frac{(N+1)t}2}{\sin\frac t2}.
-\]
-So $D_N(X)$ is the integral operator with the kernel
-\begin{equation}\label{eq:kernelDN}
--e^{-i(x+y)/2}\,k(x,y)\,G_N(x-y),\qquad G_N(t)=\frac{\sin\frac{(N+1)t}2\,\sin\frac{Nt}2}{N\sin^2\frac t2},
-\end{equation}
-where $G_N(0)=N+1$. The function $G_N$ is even, $G_N(x-y)\to0$ as $N\to\infty$ if $x\ne y$, and $|G_N(x-y)|\le C\min\bigl(N,\frac1{N|x-y|^2}\bigr)$ with the distance $|x-y|$ of $\T$. In particular the difference of the averages depends only on the commutator, and only the values of $k$ near the diagonal matter. This formula goes back to Bessonov \cite[Lemmas~4 and~5]{Be}.
 
 \subsection{Compact operators and larger ranks}
 
@@ -699,238 +688,121 @@ We may assume that $H_i$ is a reducing subspace of the multiplication by $e_1$ o
 In (c) the convergence in measure cannot be replaced by the convergence almost everywhere: \emph{if $\mu(B(x,2r))/\mu(B(x,r))\to1$ as $r\to0$ for $\mu$-almost all $x$, then $\mu$ is discrete.} Otherwise there are, by Egorov's theorem, $r_0>0$ and a compact set $F\subset\supp\mu$ with $\mu(F)>0$ that contains no atoms, such that $\mu(B(x,4r))\le\frac32\mu(B(x,r))$ for $x\in F$ and $r\le r_0$. Let $x\ne y$ be points of $F$ with $|x-y|\le2r_0$, and let $r=\frac12|x-y|$. Then $B(x,r)$ and $B(y,r)$ are disjoint and contained in $B(x,4r)\cap B(y,4r)$, and we get a contradiction as in the proof of Lemma~\ref{lem:4.1}. So different points of $F$ have distances larger than $2r_0$. Hence $F$ is finite and $\mu(F)=0$, a contradiction.
 \end{remark}
 
-\section{\texorpdfstring{The measure of Theorem~\ref{thm:two} and the form of the operator}{The measure of Theorem and the form of the operator}}\label{s:tree}
+\section{One generation}\label{s:tree}
 
-In Sections~\ref{s:tree}--\ref{s:end} we prove Theorem~\ref{thm:two}. There $\delta\in(0,\frac1{100})$ is a small number. $C$ denotes positive constants that do not depend on $\delta$, and $C_\delta$ denotes constants that may depend on $\delta$. At the end $\delta$ is fixed so small that finitely many inequalities of the form $C\delta\le\frac12$ hold. We write $A=O(B)$ if $|A|\le CB$.
+In Sections~\ref{s:tree}--\ref{s:end} we prove Theorem~\ref{thm:two}. The measure lives on a Cantor set that is divided, in every generation, into four clusters of equal mass. In this section we consider one generation. Let
+\[
+(t_0,t_1,t_2,t_3)=(-12,-3,4,6),\qquad\text{so that}\quad\sum_i\frac1{t_i}=0 .
+\]
+For $z=(a,g,h)\in\R^4\times\R^4\times\R^4$ and $i\ne j$ let
+\[
+n_{ij}(z)=a_i-a_j+h_j\,(g_i-g_j),\qquad K_{ij}(z)=\frac{n_{ij}(z)}{t_i-t_j}.
+\]
+Let $\Lambda(z)\in\R^4\times\R^4$ consist of the row sums $\sum_{j\ne i}K_{ij}(z)$, $0\le i\le3$, and of the column sums $\sum_{i\ne j}K_{ij}(z)$, $0\le j\le3$. The values of $\Lambda$ belong to the space $\mathcal R$ of all $(r,c)\in\R^4\times\R^4$ with $\sum_ir_i=\sum_jc_j$.
+
+\begin{lemma}\label{lem:gen}
+Let $z^0=(a^0,g^0,h^0)$ with $a^0=(6,7,0,0)$, $g^0_i=1/t_i$ and $h^0=(86,15,22,40)$. Then
+\[
+\Lambda(z^0)=0,\qquad\sum_{i\ne j}\sgn(t_i-t_j)\,K_{ij}(z^0)=-\tfrac{11}9,
+\]
+and the derivative $D\Lambda(z^0)$ maps $\R^{12}$ onto $\mathcal R$.
+\end{lemma}
+
+\begin{proof}
+One computes
+\[
+\bigl(36\,K_{ij}(z^0)\bigr)=\begin{pmatrix}\cdot&-11&3&8\\-82&\cdot&30&52\\51&9&\cdot&-60\\31&2&-33&\cdot\end{pmatrix},
+\]
+and the first two assertions can be read off. (The numbers are found as follows. If $\sum_i1/t_i=0$ and $g_i=1/t_i$, then $K_{ij}=\frac{a_i-a_j}{t_i-t_j}-\frac{h_j}{t_it_j}$. So $\Lambda(z)=0$ if $h_i=-t_i^2\sum_{j\ne i}\frac{a_i-a_j}{t_i-t_j}$ for all $i$ and $\sum_ih_i/t_i=0$, and the last condition is one linear equation for $a$.)
+
+Let $(u,v)\in\R^4\times\R^4$ be orthogonal to the range of $D\Lambda(z^0)$. We show that $u$ is a constant vector and $v=-u$; then $(u,v)$ is orthogonal to $\mathcal R$, and the last assertion follows. We have $\sum_{i\ne j}(u_i+v_j)\,dK_{ij}=0$ for all $(da,dg,dh)$, where
+\[
+(t_i-t_j)\,dK_{ij}=da_i-da_j+h^0_j(dg_i-dg_j)+(g^0_i-g^0_j)\,dh_j .
+\]
+Since $(g^0_i-g^0_j)/(t_i-t_j)=-1/(t_it_j)$, the coefficient of $dh_j$ gives $\sum_{i\ne j}(u_i+v_j)/t_i=0$. With $U=\sum_iu_i/t_i$ and $\sum_{i\ne j}1/t_i=-1/t_j$ this means that $u_j+v_j=t_jU$. The coefficient of $da_3$ gives
+\[
+0=\sum_{j\ne3}\frac{(u_3+v_j)+(u_j+v_3)}{t_3-t_j}=U\sum_{j\ne3}\frac{t_3+t_j}{t_3-t_j}=U\Bigl(-\frac6{18}+\frac39+\frac{10}2\Bigr)=5U .
+\]
+So $U=0$ and $v=-u$. Now the coefficient of $dg_i$ gives $\sum_{j\ne i}(u_i-u_j)(h_i^0-h_j^0)/(t_i-t_j)=0$ for every $i$. We may add a constant to $u$ and subtract it from $v$, so let $u_2=0$. For $i=2$ and $i=3$ and from $U=0$ we get
+\[
+4u_0-u_1-9u_3=0,\qquad23u_0-25u_1+83u_3=0,\qquad u_0+4u_1-2u_3=0 .
+\]
+The determinant of this system is $-2310$. So $u=0$.
+\end{proof}
+
+\section{The measure and the kernel}\label{s:kernel}
 
 \subsection{The tree}\label{ss:tree}
-Let $\Omega=\{0,1\}^{\N}$ with the uniform product probability $P$. The digits of $\omega\in\Omega$ are $\omega_1,\omega_2,\dots$. Let $\mathbb E_m$ be the conditional expectation with respect to $\omega_1,\dots,\omega_m$ ($\mathbb E_0$ is the mean), and for a bounded function $F$ on $\Omega$ let
-\[
-(F)_m=\mathbb E_mF-\mathbb E_{m-1}F\qquad(m\ge1)
-\]
-be its $m$th component. For a finite word $v$ of length $|v|$ let $C_v$ be the cell of all $\omega$ that begin with $v$, so $P(C_v)=2^{-|v|}$; this is a cell of level $|v|$. Let $C_m(\omega)$ be the cell of level $m$ that contains $\omega$, and let $\operatorname{osc}_mF(\omega)$ be the oscillation of $F$ on $C_m(\omega)$. We have $|(F)_m|\le\operatorname{osc}_{m-1}F$. For $\omega\ne\omega'$ let $\ell(\omega,\omega')$ be the first place where they differ. Let
-\[
-\lambda=\tfrac14\delta^2,\qquad d=\tfrac12\delta,\qquad0<\lambda_1<\lambda_0\le\tfrac1{16}\delta^4\quad\text{with}\quad\frac{\log(\lambda\lambda_0)}{\log(\lambda\lambda_1)}\notin\mathbb Q .
-\]
-Put $\varrho_0=d$, $\varrho_\ell=\lambda\varrho_{\ell-1}$ for odd $\ell$, $\varrho_\ell=\lambda_{\omega_\ell}\varrho_{\ell-1}$ for even $\ell$, and
-\[
-x(\omega)=\sum_{\ell\ge1}\omega_\ell\,\varrho_{\ell-1}(\omega),\qquad\kappa_\ell=2^{\ell-1}\varrho_{\ell-1},\qquad\theta_\ell=\omega_\ell-\tfrac12,\qquad\sigma_\ell=2\theta_\ell .
-\]
-The numbers $\varrho_{\ell-1}$ and $\kappa_\ell$ depend only on $\omega_1,\dots,\omega_{\ell-1}$. For a word $v$ with $|v|=\ell-1$ we write $\varrho_v=\varrho_{\ell-1}$ and $\kappa_v=\kappa_\ell=2^{|v|}\varrho_v$. The cell $C_v$ is divided into two cells of level $\ell$, whose images under $x$ have a distance close to $\varrho_v$ and diameters at most $\frac{11}{10}\lambda\varrho_v$. So $x$ is injective, and $0\le x\le2d\le\frac1{100}$. \emph{Let $\mu$ be the law of $e^{ix(\omega)}$, regarded as a measure on $\T$.} It has no atoms, and it is singular, because for every $m$ the set $x(\Omega)$ is covered by $2^{2m}$ intervals of total length at most $2d(2\lambda)^m(\lambda_0+\lambda_1)^m$. We identify $L^2(\mu)$ with $L^2(P)$; $U$ is the multiplication by $z_\omega=e^{ix(\omega)}$.
+Let $\Omega=\{0,1,2,3\}^{\N}$ with the uniform product probability $P$. The digits of $\omega\in\Omega$ are $\omega_1,\omega_2,\dots$, and $\omega|m$ denotes the word $\omega_1\dots\omega_m$. For a finite word $v$ of length $|v|$ let $C_v$ be the set of all $\omega$ that begin with $v$; this is a cell of level $|v|$, and $P(C_v)=4^{-|v|}$. Let $C_m(\omega)$ be the cell of level $m$ that contains $\omega$, and let $\operatorname{osc}_mF(\omega)$ be the oscillation of a function $F$ on $C_m(\omega)$. Let $\mathbb E_m$ be the conditional expectation with respect to $\omega_1,\dots,\omega_m$ ($\mathbb E_0$ is the mean). For $\omega\ne\omega'$ let $\ell(\omega,\omega')$ be the first place where they differ.
 
-\emph{Sizes.} We have $\kappa_{\ell+1}=\frac{\delta^2}2\kappa_\ell$ for odd $\ell$ and $\kappa_{\ell+1}\le\frac{\delta^4}8\kappa_\ell$ for even $\ell$. Hence for $j>\ell$
-\begin{equation}\label{eq:7.1}
-\kappa_j^{1/2}\le\delta^{j-\ell}\kappa_\ell^{1/2},\qquad\text{and}\quad\kappa_j^{1/2}\le\delta^{j-\ell+1}\kappa_\ell^{1/2}\quad\text{if }\ell\text{ is even or }j\ge\ell+2.
+Let $0<\kappa\le\frac1{100}$ and
+\[
+\kappa_0=\kappa_1=\kappa_2=\kappa,\qquad\kappa_3=\kappa^{\sqrt2},\qquad\delta=2\kappa^{1/2}.
+\]
+In Sections~\ref{s:kernel}--\ref{s:end} $C$ denotes positive constants that do not depend on $\kappa$. At the end $\kappa$ is fixed so small that finitely many inequalities of the form $C\delta\le\frac12$ hold. Let $\varrho_\emptyset=\kappa$ and $\varrho_{vi}=\kappa_i\varrho_v$ for words $v$ and $0\le i\le3$, and let
+\[
+x(\omega)=\sum_{m\ge1}\varrho_{\omega|(m-1)}\,t_{\omega_m}.
+\]
+\emph{Let $\mu$ be the law of $x(\omega)$, regarded as a measure on $\T$.} If $\ell(\omega,\omega')=\ell$ and $v=\omega|(\ell-1)$ is the common beginning, then
+\begin{equation}\label{eq:tau}
+x(\omega)-x(\omega')=\varrho_v\,\tau_v(\omega,\omega'),\qquad|\tau_v(\omega,\omega')-(t_{\omega_\ell}-t_{\omega'_\ell})|\le25\kappa,\qquad1\le|\tau_v|\le20 .
+\end{equation}
+So $x$ is injective, and $\mu$ has no atoms. It is singular, because for every $m$ the set $x(\Omega)$ is covered by the $4^m$ intervals of lengths $20\varrho_v$, $|v|=m$, that contain the sets $x(C_v)$, and $\sum_{|v|=m}\varrho_v\le\kappa(4\kappa)^m$. We identify $L^2(\mu)$ with $L^2(P)$; $U$ is the multiplication by $e^{ix(\omega)}$. Let $G_v=(4^{|v|}\varrho_v)^{1/2}$. Then
+\begin{equation}\label{eq:Gv}
+G_v^2/\varrho_v=4^{|v|},\qquad G_{vi}=(4\kappa_i)^{1/2}G_v\le\delta\,G_v .
 \end{equation}
 
-\emph{The denominator.} Let $D(\omega,\omega')=2\sin\frac{x(\omega)-x(\omega')}2$. If $\ell(\omega,\omega')=\ell$, then $\omega_\ell-\omega'_\ell=\sigma_\ell(\omega)$, and we write
+\subsection{The kernel}\label{ss:kernel}
+We consider families $z=(z_v)$ of vectors $z_v=(a^v,g^v,h^v)\in\R^{12}$, indexed by all finite words $v$, with $\|z-z^0\|:=\sup_v|z_v-z^0|\le1$. For such a family let, with $v=\omega|(m-1)$ in the $m$th term,
 \[
-\frac1{D(\omega,\omega')}=\frac{\sigma_\ell(\omega)}{\varrho_{\ell-1}}\bigl(1+e(\omega,\omega')\bigr).
+g(\omega)=\sum_{m\ge1}G_v\,g^v_{\omega_m},\qquad h(\omega)=\sum_{m\ge1}G_v\,h^v_{\omega_m},\qquad a(\omega)=\sum_{m\ge1}\bigl(G_v^2\,a^v_{\omega_m}-h_{[m-1]}(\omega)\,G_v\,g^v_{\omega_m}\bigr),
 \]
-As $t=x(\omega)-x(\omega')$ satisfies $|t-\sigma_\ell\varrho_{\ell-1}|\le\frac{\delta^2}3\varrho_{\ell-1}$ and $\varrho_{\ell-1}\le\frac\delta2$, we have $|e|\le\delta^2$. The function $t\mapsto\varrho/(2\sin\frac t2)$ has on $\frac\varrho2\le|t|\le2\varrho$ first and second derivatives of the orders $\varrho^{-1}$ and $\varrho^{-2}$, and the image under $x$ of a cell of level $i\ge\ell$ in $C_{\ell-1}(\omega)$ has a diameter at most $2\varrho_{\ell-1}\delta^{2(i-\ell+1)}$. So for $i,i'\ge\ell$ and $\bar\omega\in C_i(\omega)$, $\bar\omega'\in C_{i'}(\omega')$
-\begin{equation}\label{eq:7.2}
-\begin{aligned}
-|e(\omega,\omega')-e(\bar\omega,\omega')|&\le C\delta^{2(i-\ell+1)},\\
-|e(\omega,\omega')-e(\bar\omega,\omega')-e(\omega,\bar\omega')+e(\bar\omega,\bar\omega')|&\le C\delta^{2(i-\ell+1)+2(i'-\ell+1)}.
-\end{aligned}
+where $h_{[m-1]}(\omega)$ is the sum of the first $m-1$ terms of $h(\omega)$. By \eqref{eq:Gv} these series converge uniformly. Let
+\begin{equation}\label{eq:kK}
+k(\omega,\omega')=a(\omega)-a(\omega')+h(\omega')\bigl(g(\omega)-g(\omega')\bigr),\qquad\mathcal K(\omega,\omega')=\frac{k(\omega,\omega')}{2\sin\frac{x(\omega)-x(\omega')}2}\quad(\omega\ne\omega').
 \end{equation}
+Since $k(\omega,\omega')=a(\omega)-(a+gh)(\omega')+g(\omega)h(\omega')$, the kernel $k$ has rank at most three. The next lemma says that on every scale $\mathcal K$ is close to the matrix of Section~\ref{s:tree}.
 
-\subsection{The kernel}
-For a function $f$ on $\Omega$ we write $\Delta f=f(\omega)-f(\omega')$. Let $a_1=\sum_{\ell\text{ odd}}\kappa_\ell^{1/2}\theta_\ell$; the series converges uniformly. We look for bounded real functions $p$ and $c$ on $\Omega$, put
-\[
-q=p-\frac{2\sqrt2}\delta\,a_1
-\]
-and consider the kernel
-\begin{equation}\label{eq:7.3}
-k(\omega,\omega')=c(\omega')-c(\omega)+p(\omega)\bigl(q(\omega')-q(\omega)\bigr)=-\tfrac12\Delta p\,\Delta q-S,\qquad S=\Delta c+\tfrac12\bigl(p(\omega)+p(\omega')\bigr)\Delta q .
-\end{equation}
-Since $k(\omega,\omega')=c(\omega')-(c+pq)(\omega)+p(\omega)q(\omega')$, it has rank at most three. The function $\Delta p\,\Delta q$ is symmetric in $(\omega,\omega')$, and $S$ is antisymmetric. The operator $X_0$ that we want to construct will have the kernel $k/D$, and $X_0=X_s+X_a$, where
-\[
-\mathcal K_s=-\frac{\Delta p\,\Delta q}{2D}\quad\text{is antisymmetric},\qquad\mathcal K_a=-\frac SD\quad\text{is symmetric}.
-\]
-The function $p$ is chosen in Section~\ref{s:pq} such that, in a suitable sense, $\int\mathcal K_s(\omega,\omega')\,dP(\omega')=0$. The function $c$ is chosen in Section~\ref{s:c} such that $\int\mathcal K_a(\omega,\omega')\,dP(\omega')$ is cancelled as far as possible.
-
-\subsection{Notation for one level}\label{ss:onelevel}
-Fix $\ell\ge1$. If $\ell(\omega,\omega')=\ell$, then $\omega$ and $\omega'$ belong to the same cell of level $\ell-1$. As $D$ is antisymmetric, for every bounded symmetric function $h(\omega,\omega')$
-\begin{equation}\label{eq:7.5}
-\mathbb E_{\ell-1}\int_{\ell(\omega,\omega')=\ell}\frac{h(\omega,\omega')}{D(\omega,\omega')}\,dP(\omega')=0 .
-\end{equation}
-For given $\omega$ let $\langle\,\cdot\,\rangle$ be the mean over the set $\{\omega'\colon\ell(\omega,\omega')=\ell\}$, a cell of measure $2^{-\ell}$. A prime denotes the value of a function at $\omega'$. Since $2^{-\ell}/\varrho_{\ell-1}=\frac12\kappa_\ell^{-1}$,
-\begin{equation}\label{eq:onelevel}
-\int_{\ell(\omega,\omega')=\ell}\frac{h(\omega,\omega')}{D(\omega,\omega')}\,dP(\omega')=\frac{\sigma_\ell(\omega)}{2\kappa_\ell}\,\bigl\langle h(\omega,\cdot)\,(1+e(\omega,\cdot))\bigr\rangle .
-\end{equation}
-Let $\mathsf w_\ell(\omega)=\langle1+e\rangle$. By \eqref{eq:7.2} $|\mathsf w_\ell-1|\le\delta^2$ and $\operatorname{osc}_i\mathsf w_\ell\le C\delta^{2(i-\ell+1)}$ for $i\ge\ell$. Let $h$ be a function of $\omega_1,\dots,\omega_i$ with $i>\ell$, $\mathbb E_{i-1}h=0$ and $|h|\le\tau$. Then $\langle h'\rangle=0$, and by \eqref{eq:7.2}
-\begin{equation}\label{eq:8.5}
-|\langle h'e\rangle|\le C\tau\,\delta^{2(i-\ell)},\qquad\operatorname{osc}_r\langle h'e\rangle\le C\tau\,\delta^{2(i-\ell)+2(r-\ell+1)}\quad(r\ge\ell).
-\end{equation}
-
-\section{\texorpdfstring{The functions $p$ and $q$}{The functions p and q}}\label{s:pq}
-
-\subsection{Spaces}
-Let
-\[
-\gamma_m=\kappa_m^{1/2}\quad(m\text{ odd}),\qquad\gamma_m=\kappa_{m-1}^{1/2}\quad(m\text{ even}).
-\]
-A bounded function $F$ of $\omega_1,\dots,\omega_m$ with $\mathbb E_{m-1}F=0$ changes its sign if $\omega_m$ is replaced by $1-\omega_m$. Let $\mathcal G$ be the Banach space of the sequences $g=(g_m)_{m\ge1}$ of such functions with $\|g\|=\sup_{m,\omega}|g_m|/\gamma_m<\infty$; we identify $g$ with the function $\sum_mg_m$, whose components are the $g_m$. Let $\mathcal F$ be the space of the sequences $f=(f_m)_{m\ge1}$ of such functions with $\|f\|=\sup_{m,\omega}|f_m|<\infty$. From \eqref{eq:7.1} we get for $j>\ell$
-\begin{equation}\label{eq:8.2}
-\kappa_\ell^{-1/2}\gamma_j\le\varpi_{\ell j}:=\begin{cases}1&\text{if }\ell\text{ is odd and }j=\ell+1,\\\delta^{j-\ell}&\text{otherwise,}\end{cases}\qquad\kappa_\ell^{-1/2}\gamma_\ell\le\varpi_{\ell\ell}:=\begin{cases}1&\text{if }\ell\text{ is odd},\\2/\delta&\text{if }\ell\text{ is even.}\end{cases}
-\end{equation}
-Indeed, if $j\ge\ell+2$, or if $j=\ell+1$ and $\ell$ is even, then $\gamma_j=\kappa_{j'}^{1/2}$ with an odd $j'\in\{j-1,j\}$, $j'>\ell$, and $j'\ge\ell+2$ if $\ell$ is odd.
-
-\subsection{The equation}
-We write $p=-\frac\delta{\sqrt2}\,g$ with $g\in\mathcal G$. Then
-\begin{equation}\label{eq:8.2a}
-\Delta p\,\Delta q=(\Delta p)^2-\tfrac{2\sqrt2}\delta\,\Delta a_1\,\Delta p=\tfrac{\delta^2}2(\Delta g)^2+2\,\Delta a_1\,\Delta g.
-\end{equation}
-For $g,h\in\mathcal G$ and $\ell\ge1$ let
-\[
-t_\ell[g](\omega)=2\int_{\ell(\omega,\omega')=\ell}\frac{\Delta a_1\,\Delta g}D\,dP(\omega'),\qquad b_\ell[g,h](\omega)=\frac{\delta^2}2\int_{\ell(\omega,\omega')=\ell}\frac{\Delta g\,\Delta h}D\,dP(\omega'),
-\]
-\[
-(\mathsf Lg)_m=\sum_{\ell\le m}(t_\ell[g])_m,\qquad(\mathsf B(g,h))_m=\sum_{\ell\le m}(b_\ell[g,h])_m .
-\]
-By \eqref{eq:7.5} $\mathbb E_{\ell-1}t_\ell[g]=\mathbb E_{\ell-1}b_\ell[g,h]=0$. We shall see that the main parts of $\mathsf L$ and $\mathsf B$ are
-\[
-(\mathsf L_0g)_m=\begin{cases}2\kappa_m^{-1/2}g_m&(m\text{ odd}),\\\kappa_{m-1}^{-1/2}g_m&(m\text{ even}),\end{cases}\qquad(\mathsf B_0(g,h))_m=\begin{cases}0&(m\text{ odd}),\\2\sigma_m\kappa_{m-1}^{-1}g_mh_m&(m\text{ even}).\end{cases}
-\]
-The function $\sigma_mg_mh_m$ changes its sign with $\omega_m$, as it should, and $\|\mathsf B_0(g,h)\|\le2\|g\|\|h\|$.
-
-\begin{proposition}\label{lem:8.3}
-If $\delta$ is small enough, there is $g=\sum_mg_m\in\mathcal G$ with $\|g\|\le1$ and the following properties.
+\begin{lemma}\label{lem:kernel}
+Let $\|z-z^0\|\le1$, $\ell(\omega,\omega')=\ell$, $v=\omega|(\ell-1)$, $i=\omega_\ell$ and $j=\omega'_\ell$.
 \begin{enumerate}
-\item[\textup{(i)}] $g_m=-\kappa_{m-1}^{1/2}\theta_m+O(\delta\gamma_m)$ for even $m$, and $g_m=O(\delta\gamma_m)$ for odd $m$.
-\item[\textup{(ii)}] $\mathsf Lg+\mathsf B(g,g)=0$. With $p=-\frac\delta{\sqrt2}g$ this means that for all $m\ge1$
-\[
-\sum_{\ell\le m}\Bigl(\int_{\ell(\omega,\omega')=\ell}\frac{\Delta p\,\Delta q}D\,dP(\omega')\Bigr)_m=0 .
-\]
-\item[\textup{(iii)}] \textup{(Locality.)} For a word $u$ of even length and $m\ge1$ let $g^u_m(\zeta)=\kappa_u^{-1/2}g_{|u|+m}(u\zeta)$ and $\bar\gamma_m(\zeta)=\kappa_u^{-1/2}\gamma_{|u|+m}(u\zeta)$, $\zeta\in\Omega$; the function $\bar\gamma_m$ does not depend on $u$. If $u$ and $u'$ have even length, then $|g^u_m-g^{u'}_m|\le C_\delta\,\delta^{m/2}\,\bar\gamma_m$.
-\end{enumerate}
-\end{proposition}
-
-By (i) and $\kappa_m=\frac{\delta^2}2\kappa_{m-1}$ for even $m$, the components of $p$ satisfy
-\begin{equation}\label{eq:8.6}
-(p)_m=\kappa_m^{1/2}\theta_m+O(\delta\kappa_m^{1/2})\quad(m\text{ even}),\qquad(p)_m=O(\delta^2\kappa_m^{1/2})\quad(m\text{ odd}).
-\end{equation}
-
-\begin{lemma}\label{lem:8.1}
-\begin{enumerate}
-\item[\textup{(a)}] Let $g\in\mathcal G$ have only one component $g_j$ different from zero, $|g_j|\le\gamma_j$. Then $|((\mathsf L-\mathsf L_0)g)_m|\le C\delta^{\max(1,|m-j|)}$ for all $m\ge1$.
-\item[\textup{(b)}] If $g\in\mathcal G$, $\|g\|\le1$ and $\ell<m$, then $|(t_\ell[g])_m|\le C\delta^{m-\ell-1}$.
+\item[\textup{(a)}] $\mathcal K(\omega,\omega')=4^{|v|}\bigl(K_{ij}(z_v)+R\bigr)$ with $|R|\le C\delta$.
+\item[\textup{(b)}] If $m\ge\ell$ and $\bar\omega\in C_m(\omega)$, then $|\mathcal K(\omega,\omega')-\mathcal K(\bar\omega,\omega')|\le C4^{|v|}\delta^{m+1-\ell}$. The same holds for the second variable.
+\item[\textup{(c)}] Let $\tilde z$ be another family with $\|\tilde z-z^0\|\le1$ and let $\tilde v$ be a word. Replace $z$ and $v$ by $\tilde z$ and $\tilde v$, and do not change the digits of the points after $v$. Then $R$ changes by at most $C(\delta\Delta_1+\Delta_2)$, and the differences in \textup{(b)}, divided by $4^{|v|}$, change by at most $C\delta^{m+1-\ell}(\Delta_1+\Delta_2)$, where $\Delta_1=\sup_y|z_{vy}-\tilde z_{\tilde vy}|$, the supremum being taken over all words $y$, and $\Delta_2=|\varrho_v^2-\varrho_{\tilde v}^2|$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $g$ be as in (a). For $\ell>j$ we have $\Delta g=0$ if $\ell(\omega,\omega')=\ell$, so $t_\ell[g]=0$. Fix $\ell\le j$, and let $\sigma=\sigma_\ell(\omega)$, $\hat g=\kappa_\ell^{-1/2}g_j$, $\hat A=\kappa_\ell^{-1/2}\sum_{i>\ell}(a_1)_i$, and $o_\ell=1$ for odd and $o_\ell=0$ for even $\ell$. Since $\Delta a_1=\kappa_\ell^{1/2}(\sigma o_\ell+\hat A-\hat A')$, \eqref{eq:onelevel} gives
-\begin{equation}\label{eq:8.3}
-t_\ell[g]=\sigma\bigl\langle(\sigma o_\ell+\hat A-\hat A')(\hat g-\hat g')(1+e)\bigr\rangle .
+Let $\rho$, $\chi$, $\alpha$ be the sums of the terms with $m>\ell$ in the series $\sum G_vg^v_{\omega_m}$, $\sum G_vh^v_{\omega_m}$, $\sum G_v^2a^v_{\omega_m}$, and let $\sigma$ be the sum of the products of the $k$th term of the second series and the $m$th term of the first one over $\ell<k<m$. A prime denotes the same quantities for $\omega'$. The sum $h_{[\ell-1]}$ is the same for $\omega$ and $\omega'$, and it cancels in $k(\omega,\omega')$. One finds
+\begin{equation}\label{eq:kexp}
+k(\omega,\omega')=G_v^2\,n_{ij}(z_v)+(\alpha-\sigma)-(\alpha'-\sigma')+G_v\,\rho\,(h^v_j-h^v_i)+\chi'\bigl(G_v(g^v_i-g^v_j)+\rho-\rho'\bigr).
 \end{equation}
-By \eqref{eq:7.1} the $i$th component of $\hat A$ is at most $\frac12\delta^{i-\ell+1}$, so
-\begin{equation}\label{eq:8.4}
-|\hat A|\le\delta^2,\qquad\operatorname{osc}_i\hat A\le2\delta^{i-\ell+2}\quad(i\ge\ell),
-\end{equation}
-and by \eqref{eq:8.5} $|\langle\hat A'e\rangle|\le C\delta^4$ and $\operatorname{osc}_r\langle\hat A'e\rangle\le C\delta^{4+2(r-\ell+1)}$. Let $\mathsf w=\mathsf w_\ell$ and $\varpi=\varpi_{\ell j}$, so $|\hat g|\le\varpi$.
-
-\emph{The case $j=\ell$.} Here $\hat g'=-\hat g$, so $t_\ell[g]=2\sigma\hat g\,\{(\sigma o_\ell+\hat A)\mathsf w-\langle\hat A'e\rangle\}$. For $m=\ell$ we have $(t_\ell[g])_\ell=\mathbb E_\ell t_\ell[g]$ by \eqref{eq:7.5}. As $\mathbb E_\ell\hat A=0$, this differs from $2o_\ell\hat g$ by at most $2\varpi(o_\ell\delta^2+C\delta^4)\le C\delta^2$, and for odd $\ell$ the term $2o_\ell\hat g$ is $(\mathsf L_0g)_\ell$. For $m>\ell$ we have $|(t_\ell[g])_m|\le2\varpi\operatorname{osc}_{m-1}\{\dots\}\le C\varpi(o_\ell\delta^{2(m-\ell)}+\delta^{m-\ell+1})$, which is at most $C\delta^{m-\ell+1}$ for odd and at most $C\delta^{m-\ell}$ for even $\ell$.
-
-\emph{The case $j>\ell$.} Since $\langle\hat g'\rangle=\langle\hat A'\rangle=0$,
+By \eqref{eq:Gv} $G_{\omega|(m-1)}\le\delta^{m-\ell}G_v$ for $m>\ell$. So $G_v^{-2}k(\omega,\omega')-n_{ij}(z_v)$ is an absolutely convergent series of products in which the digits $\omega_m$, $\omega_m'$ with $m>\ell$, together with the vectors $z_{\omega|(m-1)}$, $z_{\omega'|(m-1)}$, enter with weights at most $C\delta^{m-\ell}$. By \eqref{eq:tau} and \eqref{eq:Gv}
 \[
-t_\ell[g]=o_\ell\hat g\mathsf w+\sigma\hat A\hat g\mathsf w-(o_\ell+\sigma\hat A)\langle\hat g'e\rangle-\sigma\hat g\langle\hat A'e\rangle+\sigma\langle\hat A'\hat g'(1+e)\rangle .
+\mathcal K(\omega,\omega')=4^{|v|}\,\frac{k(\omega,\omega')}{G_v^2}\,\frac{\eta(\varrho_v\tau_v)}{\tau_v},\qquad\eta(s)=\frac{s/2}{\sin(s/2)}.
 \]
-We estimate the $m$th component of each of the five terms for $m\ge\ell$. If $H$ is a bounded function, then
-\[
-|(\hat gH)_m|\le2\varpi\operatorname{osc}_{j-1}H\ (m<j),\qquad|(\hat gH)_j|\le2\varpi\sup|H|,\qquad|(\hat gH)_m|\le\varpi\operatorname{osc}_{m-1}H\ (m>j);
-\]
-for $m<j$ this holds because $\mathbb E_{j-1}(\hat g\,\mathbb E_{j-1}H)=0$. The factor $\sigma$ depends only on $\omega_\ell$.
-\begin{enumerate}
-\item[(1)] The $j$th component of $o_\ell\hat g\mathsf w$ is $o_\ell\hat g$ with an error at most $C\varpi\delta^2$. The $m$th component is at most $C\varpi\delta^{2(j-\ell)}$ for $m<j$ and at most $C\varpi\delta^{2(m-\ell)}$ for $m>j$.
-\item[(2)] By \eqref{eq:8.4} the $m$th component of $\sigma\hat A\hat g\mathsf w$ is at most $C\varpi\delta^{j-\ell+1}$ for $m<j$, $C\varpi\delta^2$ for $m=j$ and $C\varpi\delta^{m-\ell+1}$ for $m>j$.
-\item[(3)] By \eqref{eq:8.5} the $m$th component of the third term is at most $C\varpi\delta^{2(j-\ell)+(m-\ell)}$.
-\item[(4)] The $m$th component of $\sigma\hat g\langle\hat A'e\rangle$ is at most $C\varpi\delta^{4+2(j-\ell)}$, $C\varpi\delta^4$ and $C\varpi\delta^{4+2(m-\ell)}$ in the three cases.
-\item[(5)] $\hat g'$ has mean zero on the cells of level $j-1$. So the last term is at most $\varpi\operatorname{osc}_{j-1}(\hat A'(1+e))\le C\varpi\delta^{j-\ell+1}$, and for $m>\ell$ its $m$th component is at most $C\varpi\delta^{j-\ell+1+2(m-\ell)}$, by \eqref{eq:7.2}.
-\end{enumerate}
-So the $m$th component of $t_\ell[g]$ is at most $C\varpi\delta^{\max(j,m)-\ell+1}$ for $m\ne j$, and for $m=j$ it is $o_\ell\hat g+O(\varpi\delta^2)$. If $\ell=j-1$ is odd, then $o_\ell\hat g=\kappa_{j-1}^{-1/2}g_j=(\mathsf L_0g)_j$; for odd $\ell\le j-2$ we have $|o_\ell\hat g|\le\delta^{j-\ell}$.
-
-To prove (a) we add up these estimates over $\ell\le\min(j,m)$. The terms with $\ell<j$ give at most $C\delta^{j-m+1}$ for $m<j$, at most $C\delta^2$ for $m=j$ after subtraction of $\mathsf L_0g$, and at most $C\delta^{m-j+2}$ for $m>j$. The term with $\ell=j$ gives at most $C\delta^{\max(1,m-j)}$ for $m\ge j$.
-
-To prove (b) we add up over the components $g_j$ with $j\ge\ell$. The component with $j=\ell$ gives at most $C\delta^{m-\ell}$, those with $\ell<j<m$ give at most $C\delta^{m-\ell+1}\sum_j\varpi_{\ell j}$, the one with $j=m$ gives at most $(1+C\delta^2)\varpi_{\ell m}\le2\delta^{m-\ell-1}$, and those with $j>m$ give at most $C\sum_{j>m}\delta^{j-\ell+1}$.
+The function $\eta$ is even and smooth, $\eta(0)=1$, $\varrho_v\le\kappa$, and the digits $\omega_m$, $\omega_m'$ with $m>\ell$ enter $\tau_v$ with weights at most $C\kappa^{m-\ell}\le C\delta^{m-\ell}$. This proves (a) and (b). Since the quotients $G_{vy}/G_v$ and the number $\tau_v$ depend only on the digits after $v$, and the vectors $z_{vy}$ enter as in a polynomial of degree two, we also get (c).
 \end{proof}
 
-\begin{lemma}\label{lem:8.2}
-\begin{enumerate}
-\item[\textup{(a)}] Let $g,h\in\mathcal G$, $\|g\|\le1$, and let $h$ have only one component $h_j$ different from zero, $|h_j|\le\gamma_j$. Then $|(\mathsf B(g,h)-\mathsf B_0(g,h))_m|\le C\delta^{\max(1,|m-j|)}$ for all $m\ge1$.
-\item[\textup{(b)}] If $\|g\|,\|h\|\le1$ and $\ell<m$, then $|(b_\ell[g,h])_m|\le C\delta^{m-\ell}$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-Let $g,h$ be as in (a). We have $b_\ell[g,h]=0$ for $\ell>j$. Fix $\ell\le j$, and let a hat denote the factor $\kappa_\ell^{-1/2}$. By \eqref{eq:onelevel}
-\[
-b_\ell[g,h]=\tfrac{\delta^2}4\,\sigma_\ell\,\bigl\langle\Delta\hat g\,\Delta\hat h\,(1+e)\bigr\rangle .
-\]
-Let $\tau_\ell=1$ for odd and $\tau_\ell=\delta^{-1}$ for even $\ell$. Let $\hat G=\sum_{i>\ell}\hat g_i$ and
-\[
-H(\omega,\omega')=\Delta\hat g\,(1+e)=\bigl(2\hat g_\ell(\omega)+\hat G(\omega)-\hat G(\omega')\bigr)\bigl(1+e(\omega,\omega')\bigr).
-\]
-By \eqref{eq:8.2} $|\hat g_\ell|\le2\tau_\ell$. Moreover $|\hat G|\le2$ and $\operatorname{osc}_i\hat G\le C\delta^{i-\ell}$ for odd $\ell$, and $|\hat G|\le2\delta$ and $\operatorname{osc}_i\hat G\le C\delta^{i-\ell+1}$ for even $\ell$, $i\ge\ell$. With \eqref{eq:7.2} we get $|H|\le C\tau_\ell$. The oscillation of $H$ in $\omega$, or in $\omega'$, over cells of level $i\ge\ell$ is at most $C\delta^{i-\ell}$ for odd and at most $C\delta^{i-\ell+1}$ for even $\ell$. The mixed second differences over cells of the levels $i$ and $i'$ are at most $C\delta^{(i-\ell)+(i'-\ell)+1}$.
-
-\emph{The case $j=\ell$.} Here $\Delta\hat h=2\hat h_\ell(\omega)$, so $b_\ell[g,h]=\frac{\delta^2}2\sigma_\ell\hat h_\ell\langle H\rangle$ and $\langle H\rangle=(2\hat g_\ell+\hat G)\mathsf w_\ell-\langle\hat G'e\rangle$. As $\mathbb E_\ell\hat G=0$, the $\ell$th component is $\delta^2\sigma_\ell\hat g_\ell\hat h_\ell$ with an error at most $C\delta^2\tau_\ell(\tau_\ell\delta^2+\delta^2)\le C\delta^2$. For even $\ell$ the main term is $(\mathsf B_0(g,h))_\ell$, and for odd $\ell$ it is $O(\delta^2)$. For $m>\ell$ the $m$th component is at most $C\delta^2\tau_\ell\operatorname{osc}_{m-1}\langle H\rangle\le C\delta^{m-\ell+1}$ in both cases.
-
-\emph{The case $j>\ell$.} Here $b_\ell[g,h]=\frac{\delta^2}4\sigma_\ell\bigl(\hat h\langle H\rangle-\langle\hat h'H\rangle\bigr)$. As in the proof of Lemma~\ref{lem:8.1} the $m$th component of $\hat h\langle H\rangle$ is at most $2\varpi_{\ell j}\operatorname{osc}_{j-1}\langle H\rangle$ for $m<j$, at most $2\varpi_{\ell j}\sup|\langle H\rangle|\le C\varpi_{\ell j}\tau_\ell$ for $m=j$, and at most $\varpi_{\ell j}\operatorname{osc}_{m-1}\langle H\rangle$ for $m>j$. As $\hat h'$ has mean zero on the cells of level $j-1$, $|\langle\hat h'H\rangle|\le C\varpi_{\ell j}\delta^{j-1-\ell}$, and for $m>\ell$ the $m$th component of this function is at most $C\varpi_{\ell j}\delta^{(j-1-\ell)+(m-1-\ell)+1}$. With the factor $\delta^2$ we get at most $C\delta^{\max(j,m)-\ell+1}$ for $m\ne j$ and at most $C\delta^2\varpi_{\ell j}\tau_\ell$ for $m=j$. Note that $\varpi_{\ell j}\tau_\ell\le1$ and $\sum_{\ell<j}\varpi_{\ell j}\tau_\ell\le C$.
-
-Adding up over $\ell\le\min(j,m)$ we get (a), and (b) follows by adding up over $j\ge\ell$.
-\end{proof}
-
-\subsection{Existence}\label{ss:exist}
-We prove (i) and (ii) of Proposition~\ref{lem:8.3}. Let $g^*_m=-\kappa_{m-1}^{1/2}\theta_m$ for even $m$ and $g_m^*=0$ for odd $m$. As $\sigma_m\theta_m^2=\frac12\theta_m$, we have $(\mathsf L_0g^*+\mathsf B_0(g^*,g^*))_m=-\theta_m+2\sigma_m\theta_m^2=0$ for even $m$, so $\mathsf L_0g^*+\mathsf B_0(g^*,g^*)=0$. For $h\in\mathcal G$ let $\mathsf M_0h=\mathsf L_0h+2\mathsf B_0(g^*,h)$. Since $\sigma_m\theta_m=\frac12$,
-\begin{equation}\label{eq:M0}
-(\mathsf M_0h)_m=\kappa_{m-1}^{-1/2}h_m-4\sigma_m\theta_m\kappa_{m-1}^{-1/2}h_m=-\kappa_{m-1}^{-1/2}h_m\quad(m\text{ even}),\qquad(\mathsf M_0h)_m=2\kappa_m^{-1/2}h_m\quad(m\text{ odd}).
-\end{equation}
-So $\mathsf M_0\colon\mathcal G\to\mathcal F$ is invertible and $\|\mathsf M_0^{-1}\|\le1$. With $g=g^*+h$ the equation $\mathsf Lg+\mathsf B(g,g)=0$ is
-\[
-\mathsf M_0h=-(\mathsf L-\mathsf L_0)(g^*+h)-(\mathsf B-\mathsf B_0)(g^*+h,g^*+h)-\mathsf B_0(h,h).
-\]
-Note that $\|g^*\|=\frac12$. By Lemmas~\ref{lem:8.1} and~\ref{lem:8.2} the first two terms on the right have norms at most $C\delta$ and Lipschitz constants at most $C\delta$ on $\{\|h\|\le\frac12\}$. So for small $\delta$ the right-hand side composed with $\mathsf M_0^{-1}$ is a contraction of a ball $\{\|h\|\le C\delta\}$. Its fixed point gives (i) and (ii), and $\|g\|\le\frac12+C\delta\le1$.
-
-\subsection{Locality}\label{ss:local}
-We prove (iii). Let $|u|$ be even. The numbers $\bar\kappa_m(\zeta)=\kappa_{|u|+m}(u\zeta)/\kappa_u$, $\bar\varrho_m(\zeta)=\varrho_{|u|+m}(u\zeta)/\varrho_u$, $\bar\gamma_m(\zeta)$ and the differences $\kappa_u^{-1/2}(a_1(u\zeta)-a_1(u\zeta'))$ do not depend on $u$, because $|u|$ is even. Also $x(u\zeta)-x(u\zeta')=\varrho_u(\bar x(\zeta)-\bar x(\zeta'))$ with a function $\bar x$ that does not depend on $u$. For $\ell(\zeta,\zeta')=\ell$ let $\bar e$ be defined by
-\[
-\frac1{\bar x(\zeta)-\bar x(\zeta')}=\frac{\sigma_\ell(\zeta)}{\bar\varrho_{\ell-1}}\bigl(1+\bar e(\zeta,\zeta')\bigr);
-\]
-it satisfies the same estimates as $e$. The function $\frac t{2\sin(t/2)}-1$ is smooth, even and of the order $t^2$. So $e(u\zeta,u\zeta')-\bar e(\zeta,\zeta')$ is at most $C\varrho_u^2\bar\varrho_{\ell-1}^2\le C\delta^{4(\ell-1)}$, and it satisfies \eqref{eq:7.2} with this additional factor. Let $\bar{\mathsf L}$, $\bar{\mathsf B}$, $\bar{\mathsf L}_0$, $\bar{\mathsf B}_0$ be defined as $\mathsf L$, $\mathsf B$, $\mathsf L_0$, $\mathsf B_0$, but with $\bar\kappa$, $\bar e$ and $\kappa_u^{-1/2}\Delta a_1$ in place of $\kappa$, $e$ and $\Delta a_1$. They do not depend on $u$, and Lemmas~\ref{lem:8.1} and~\ref{lem:8.2} hold for them with the same proofs.
-
-Consider the equation (ii) with $|u|+m$ in place of $m$ at the point $u\zeta$. The terms with $\ell>|u|$ give $(\bar{\mathsf L}g^u+\bar{\mathsf B}(g^u,g^u))_m$ and an error that comes from $e-\bar e$. By the additional factor and the estimates in the proofs of Lemmas~\ref{lem:8.1} and~\ref{lem:8.2} this error is at most $C_\delta\sum_{\ell\le m}\delta^{4(\ell-1)}\delta^{m-\ell}\le C_\delta\delta^m$. The terms with $\ell\le|u|$ are together at most $C\sum_{\ell\le|u|}\delta^{|u|+m-\ell-1}\le C_\delta\delta^m$, by Lemma~\ref{lem:8.1}(b) and Lemma~\ref{lem:8.2}(b). So $\bar{\mathsf L}g^u+\bar{\mathsf B}(g^u,g^u)=\rho^u$ with $|\rho^u_m|\le C_\delta\delta^m$. For two words $u,u'$ of even length the difference $h=g^u-g^{u'}$ satisfies
-\[
-\bar{\mathsf L}h+\bar{\mathsf B}(g^u+g^{u'},h)=\rho^u-\rho^{u'} .
-\]
-By (i) $g^u+g^{u'}=2\bar g^*+O(\delta)$ in the norm of $\mathcal G$, where $\bar g^*_m=-\bar\kappa_{m-1}^{1/2}\theta_m$ for even $m$ and $\bar g_m^*=0$ for odd $m$. By \eqref{eq:M0}, which holds for the scaled objects as well, and by Lemmas~\ref{lem:8.1} and~\ref{lem:8.2}
-\[
-\sup\frac{|h_m|}{\bar\gamma_m}\le|\rho^u_m|+|\rho^{u'}_m|+C\sum_{j\ge1}\delta^{\max(1,|m-j|)}\sup\frac{|h_j|}{\bar\gamma_j}\qquad(m\ge1).
-\]
-Let $\epsilon>0$, $R_m=\delta^{m/2}+\epsilon$ and $Q=\sup_m\sup|h_m|/(\bar\gamma_mR_m)$, which is finite. Since $R_j\le\delta^{-|m-j|/2}R_m$ and $\sum_j\delta^{\max(1,|m-j|)-|m-j|/2}\le C\delta^{1/2}$, we get $\sup|h_m|/\bar\gamma_m\le(C_\delta+C\delta^{1/2}Q)R_m$. So $Q\le2C_\delta$ for small $\delta$, and with $\epsilon\to0$ we get (iii). This completes the proof of Proposition~\ref{lem:8.3}. \qed
-
-\smallskip
-We shall use (iii) in the following form. If $v=us$ and $v'=u's$ with even $|u|$, $|u'|$, then for all $\zeta,\zeta'\in\Omega$
-\begin{equation}\label{eq:8.7}
-\bigl|\kappa_v^{-1/2}(g(v\zeta)-g(v\zeta'))-\kappa_{v'}^{-1/2}(g(v'\zeta)-g(v'\zeta'))\bigr|\le C_\delta\,\delta^{|s|/2}.
-\end{equation}
-Indeed, the left-hand side is at most $(\kappa_u/\kappa_v)^{1/2}\sum_{m>|s|}\bigl(|g_m^u-g_m^{u'}|(s\zeta)+|g_m^u-g_m^{u'}|(s\zeta')\bigr)$, the quotient $\kappa_u/\kappa_v$ depends only on $s$, and $(\kappa_u/\kappa_v)^{1/2}\sum_{m>|s|}\bar\gamma_m(s\,\cdot)\le C_\delta$ by \eqref{eq:8.2}.
-
-\section{Two lemmas on boundedness}\label{s:bdd}
+\section{A lemma on boundedness}\label{s:bdd}
 
 \begin{lemma}\label{lem:9.1}
-Let $\mathcal K$ be a real function on $\{(\omega,\omega')\in\Omega^2\colon\omega\ne\omega'\}$ with $\mathcal K(\omega,\omega')=-\mathcal K(\omega',\omega)$, and let $A\ge1$, $0<\delta\le\frac12$ be such that, with $\ell=\ell(\omega,\omega')$,
+Let $A\ge1$, $0<\delta\le\frac12$, and let $\mathcal K$ be a real function on $\{(\omega,\omega')\in\Omega^2\colon\omega\ne\omega'\}$ such that, with $\ell=\ell(\omega,\omega')$,
 \begin{equation}\label{eq:9.1}
-|\mathcal K(\omega,\omega')|\le A2^\ell,\qquad|\mathcal K(\omega,\omega')-\mathcal K(\bar\omega,\omega')|\le A2^\ell\delta^{m-\ell}\quad\text{if }m\ge\ell,\ \bar\omega\in C_m(\omega).
+|\mathcal K(\omega,\omega')|\le A4^\ell,\qquad|\mathcal K(\omega,\omega')-\mathcal K(\bar\omega,\omega')|+|\mathcal K(\omega',\omega)-\mathcal K(\omega',\bar\omega)|\le A4^\ell\delta^{m-\ell}
 \end{equation}
-Let $X_n$ be the integral operator on $L^2(P)$ with the bounded kernel $\mathcal K\mathbf 1_{\{\ell(\omega,\omega')\le n\}}$, and let $s_n=X_n1$. If $(s_n)_m=0$ for $1\le m\le n$ and all $n$, then $\|X_n\|\le CA$, and $X_n$ converges in the weak operator topology.
+for $m\ge\ell$ and $\bar\omega\in C_m(\omega)$. Let $X_n$ be the integral operator on $L^2(P)$ with the bounded kernel $\mathcal K\mathbf 1_{\{\ell(\omega,\omega')\le n\}}$, and let $s_n=X_n1$, $s_n^*=X_n^{\mathsf t}1$. If $\mathbb E_ns_n=\mathbb E_ns_n^*=0$ for all $n\ge1$, then $\|X_n\|\le CA$ with an absolute constant $C$, and $X_n$ converges in the weak operator topology to an operator $X$. For real functions $f,h$ of the first $j$ digits, $j\ge1$,
+\begin{equation}\label{eq:9.3}
+(Xf,h)=\iint_{\ell(\omega,\omega')\le j}\mathcal K(\omega,\omega')\,f(\omega')\,h(\omega)\,dP\,dP .
+\end{equation}
 \end{lemma}
 
 \begin{proof}
-We have $X_n^{\mathsf t}=-X_n$ and $\mathbb E_0s_n=0$. For $m>n$, by \eqref{eq:9.1},
+For a function $F$ let $(F)_0=\mathbb E_0F$ and $(F)_m=\mathbb E_mF-\mathbb E_{m-1}F$, $m\ge1$. By assumption $(s_n)_m=(s_n^*)_m=0$ for $0\le m\le n$. For $m>n$, by \eqref{eq:9.1},
 \begin{equation}\label{eq:9.2}
-|(s_n)_m|\le\operatorname{osc}_{m-1}s_n\le\sum_{\ell\le n}2^{-\ell}A2^\ell\delta^{m-1-\ell}\le2A\,\delta^{m-1-n}.
+|(s_n)_m|\le\operatorname{osc}_{m-1}s_n\le\sum_{\ell\le n}4^{1-\ell}\,A4^\ell\delta^{m-1-\ell}\le CA\,\delta^{m-1-n},
 \end{equation}
-Let $f,h\in L^2(P)$ be real, $f_l=(f)_l$ and $h_m=(h)_m$ for $l,m\ge1$, $f_0=\mathbb E_0f$, $h_0=\mathbb E_0h$.
+and the same holds for $s_n^*$. Let $f,h\in L^2(P)$ be real, $f_l=(f)_l$ and $h_m=(h)_m$.
 
 \emph{Let $0\le l<m$.} On a cell $C'$ of level $m-1$ the function $f_l$ has a constant value $f_l(C')$. For $\omega\in C'$
 \[
@@ -938,250 +810,154 @@ Let $f,h\in L^2(P)$ be real, $f_l=(f)_l$ and $h_m=(h)_m$ for $l,m\ge1$, $f_0=\ma
 \]
 The function $h_m$ has mean zero on $C'$. By \eqref{eq:9.1} the oscillation of the first term on $C'$ is at most
 \[
-A\sum_{i\le l}\delta^{m-1-i}\,2^i\int_{\ell(\omega,\omega')=i}\bigl(|f_l(\omega')|+|f_l(C')|\bigr)\,dP(\omega')\le2A\sum_{i\le l}\delta^{m-1-i}\bigl(\mathbb E_{i-1}|f_l|+|f_l|\bigr)(\omega).
+A\sum_{i\le l}\delta^{m-1-i}\,4^i\int_{\ell(\omega,\omega')=i}\bigl(|f_l(\omega')|+|f_l(C')|\bigr)\,dP(\omega')\le4A\sum_{i\le l}\delta^{m-1-i}\bigl(\mathbb E_{i-1}|f_l|+|f_l|\bigr)(\omega).
 \]
 So its contribution to $(X_nf_l,h_m)$ is at most $CA\,\delta^{m-1-l}\|f_l\|\|h_m\|$. For the second terms we have
 \[
 \sum_{l<m}(f_ls_n,h_m)=\bigl((\mathbb E_{m-1}f)\,(s_n)_m,h_m\bigr).
 \]
-This is $0$ for $m\le n$, and for $m>n$ it is at most $2A\,\delta^{m-1-n}\|f\|\|h_m\|$, by \eqref{eq:9.2}. \emph{For $l>m$} we use $(X_nf_l,h_m)=-(X_nh_m,f_l)$.
+This is $0$ for $m\le n$, and for $m>n$ it is at most $CA\,\delta^{m-1-n}\|f\|\|h_m\|$, by \eqref{eq:9.2}. \emph{For $l>m$} we argue in the same way with $X_n^{\mathsf t}$ and $s_n^*$.
 
-\emph{Let $l=m\ge1$.} The pairs with $\ell(\omega,\omega')>m$ contribute $0$, because $f_m(\omega')h_m(\omega)$ is constant on $C''\times C''$ for each cell $C''$ of level $m$ and $\mathcal K$ is antisymmetric. Since $2^m\int_{\ell(\omega,\omega')=m}|f_m(\omega')|\,dP(\omega')\le2\mathbb E_{m-1}|f_m|$, the pairs with $\ell(\omega,\omega')=m$ contribute at most $2A\|f_m\|\|h_m\|$. The pairs with $\ell(\omega,\omega')=i<m$ contribute at most $2A\,\delta^{m-1-i}\|f_m\|\|h_m\|$, since $h_m$ has mean zero on the cells of level $m-1$. Altogether
+\emph{Let $l=m$.} For $m=0$ we have $(X_nf_0,h_0)=f_0h_0\,\mathbb E_0s_n=0$. Let $m\ge1$. The product $f_m(\omega')h_m(\omega)$ is constant on $C''\times C''$ for each cell $C''$ of level $m$. So the pairs with $m<\ell(\omega,\omega')\le n$ contribute $\int f_mh_m(s_n-s_m)\,dP=0$, since $\mathbb E_m(s_n-s_m)=0$. The pairs with $\ell(\omega,\omega')=m$ contribute at most $CA\|f_m\|\|h_m\|$, because $4^m\int_{\ell(\omega,\omega')=m}|f_m(\omega')|\,dP(\omega')\le4\,\mathbb E_{m-1}|f_m|$. The pairs with $\ell(\omega,\omega')=i<m$ contribute at most $CA\,\delta^{m-1-i}\|f_m\|\|h_m\|$, since $h_m$ has mean zero on the cells of level $m-1$. Altogether
 \[
-|(X_nf,h)|\le CA\sum_{l,m}\delta^{(|l-m|-1)_+}\|f_l\|\|h_m\|+4A\sum_{m>n}\delta^{m-1-n}\bigl(\|f\|\|h_m\|+\|h\|\|f_m\|\bigr)\le CA\|f\|\|h\| .
+|(X_nf,h)|\le CA\sum_{l,m}\delta^{(|l-m|-1)_+}\|f_l\|\|h_m\|+CA\sum_{m>n}\delta^{m-1-n}\bigl(\|f\|\|h_m\|+\|h\|\|f_m\|\bigr)\le CA\|f\|\|h\| .
 \]
-The operator is real, so this also bounds its norm on the complex space. Let $f,h$ depend only on the first $j$ digits. For $n\ge j$ the pairs with $j<\ell(\omega,\omega')\le n$ contribute $0$ to $(X_nf,h)$, by antisymmetry. So $(X_nf,h)$ does not depend on $n\ge j$. As such functions are dense, $X_n$ converges weakly.
+The operator is real, so this also bounds its norm on the complex space. If $f,h$ depend only on the first $j$ digits and $n\ge j$, then the pairs with $j<\ell(\omega,\omega')\le n$ contribute $\int fh\,(s_n-s_j)\,dP=0$. So $(X_nf,h)$ is equal to the right-hand side of \eqref{eq:9.3} for all $n\ge j$. As such functions are dense, $X_n$ converges weakly.
 \end{proof}
 
-\begin{lemma}\label{lem:9.2}
-Let $\mathcal K$ be a real function on $\{\omega\ne\omega'\}$ with $\mathcal K(\omega,\omega')=\mathcal K(\omega',\omega)$ and \eqref{eq:9.1}, and let $X_n$ and $s_n$ be defined as in Lemma~\ref{lem:9.1}. If for all $n\ge1$
+\section{Exact cancellation}\label{s:cancel}
+
+Let $\mathcal K$ be the kernel \eqref{eq:kK} of a family $z$ with $\|z-z^0\|\le1$. For $\ell\ge1$ let
 \[
-\mathbb E_0s_n=0,\qquad(s_n)_m=0\quad(1\le m<n),\qquad|(s_n)_n|\le A,
+e_\ell(\omega)=\int_{\ell(\omega,\omega')=\ell}\mathcal K(\omega,\omega')\,dP(\omega'),\qquad e_\ell^*(\omega)=\int_{\ell(\omega,\omega')=\ell}\mathcal K(\omega',\omega)\,dP(\omega'),
 \]
-then $\|X_n\|\le CA$, and $X_n$ converges in the weak operator topology to an operator $X$ with $X^{\mathsf t}=X$. For real functions $f,h$ of the first $j$ digits, $j\ge1$,
-\begin{equation}\label{eq:9.3}
-(Xf,h)=\iint_{\ell(\omega,\omega')\le j}\mathcal K(\omega,\omega')f(\omega')h(\omega)\,dP\,dP-\int fh\,s_j\,dP.
-\end{equation}
-\end{lemma}
+$s_n=\sum_{\ell\le n}e_\ell$ and $s_n^*=\sum_{\ell\le n}e_\ell^*$, $n\ge0$.
 
-\begin{proof}
-We follow the proof of Lemma~\ref{lem:9.1}; now $X_n^{\mathsf t}=X_n$, and \eqref{eq:9.2} holds. For $l=m=0$ we have $(X_nf_0,h_0)=f_0h_0\,\mathbb E_0s_n=0$. For $l<m$ the first part of $(X_nf_l,h_m)$ is estimated as there. The second parts give $\sum_{l<m}(f_ls_n,h_m)=((\mathbb E_{m-1}f)(s_n)_m,h_m)$, which is $0$ for $m<n$, at most $A\|f\|\|h_n\|$ for $m=n$ and at most $2A\,\delta^{m-1-n}\|f\|\|h_m\|$ for $m>n$. For $l>m$ we use the symmetry. For $l=m\ge1$ the pairs with $\ell(\omega,\omega')\le m$ are treated as there. The pairs with $m<\ell(\omega,\omega')\le n$ lie in one cell $C''$ of level $m$, and for $n>m$ they contribute
-\[
-\sum_{C''}f_mh_m|_{C''}\int_{C''}(s_n-s_m)\,dP=-\int f_mh_m\,(s_m)_m\,dP,
-\]
-because $\mathbb E_ms_n=0$ and $\mathbb E_ms_m=(s_m)_m$. This is at most $A\|f_m\|\|h_m\|$, and the bound for the norm follows. If $f,h$ depend only on the first $j$ digits and $n>j$, then the pairs with $j<\ell(\omega,\omega')\le n$ contribute in the same way $\int fh\,\mathbb E_j(s_n-s_j)\,dP=-\int fh\,s_j\,dP$. So $(X_nf,h)$ does not depend on $n>j$, which gives the convergence and \eqref{eq:9.3}.
-\end{proof}
-
-\subsection{The commutator}\label{ss:comm}
-Let $k'$ be a bounded function on $\Omega^2$ such that $\mathcal K=k'/D$ satisfies the assumptions of Lemma~\ref{lem:9.1} or of Lemma~\ref{lem:9.2}, and let $X=\lim X_n$. As $z_{\omega'}-z_\omega=-ie^{i(x(\omega)+x(\omega'))/2}D(\omega,\omega')$, the commutator $X_nU-UX_n$ is the integral operator with the kernel $-ie^{i(x(\omega)+x(\omega'))/2}\,k'(\omega,\omega')\,\mathbf 1_{\{\ell(\omega,\omega')\le n\}}$. These kernels are uniformly bounded and converge almost everywhere. So $XU-UX$ is the integral operator with the kernel
-\begin{equation}\label{eq:9.4}
--ie^{i(x(\omega)+x(\omega'))/2}\,k'(\omega,\omega'),
-\end{equation}
-and by \eqref{eq:kernelDN} the operator $D_N(X)$ has the kernel $i\,k'(\omega,\omega')\,G_N(x(\omega)-x(\omega'))$, $\omega\ne\omega'$.
-
-\section{\texorpdfstring{The antisymmetric operator $X_s$ and its averages}{The antisymmetric operator Xs and its averages}}\label{s:avXs}
-
-\subsection{The operator}\label{ss:Xs}
-Let $g$ and $p=-\frac\delta{\sqrt2}g$ be the functions from Proposition~\ref{lem:8.3}, and let $\mathcal K_s=-\frac{\Delta p\,\Delta q}{2D}$. Let $\ell(\omega,\omega')=\ell$. By \eqref{eq:7.1} and \eqref{eq:8.2}
-\[
-|\Delta a_1|\le2\kappa_\ell^{1/2},\quad|\Delta g|\le5\kappa_\ell^{1/2}\quad(\ell\text{ odd}),\qquad|\Delta a_1|\le2\delta^2\kappa_\ell^{1/2},\quad|\Delta g|\le5\delta^{-1}\kappa_\ell^{1/2}\quad(\ell\text{ even}).
-\]
-If $m\ge\ell$, then $\operatorname{osc}_ma_1\le C\delta^{m-\ell+1}\kappa_\ell^{1/2}$ and $\operatorname{osc}_mg\le2\sum_{j>m}\sup\gamma_j\le C\delta^{m-\ell}\kappa_\ell^{1/2}$ on $C_\ell(\omega)$ and on $C_\ell(\omega')$. So by \eqref{eq:8.2a} $|\Delta p\,\Delta q|\le C\kappa_\ell$, and the oscillation of $\Delta p\,\Delta q$ in one variable over a cell of level $m$ is at most $C\kappa_\ell\delta^{m-\ell}$. Since $|D|\ge\frac12\varrho_{\ell-1}$ and $\kappa_\ell/\varrho_{\ell-1}=2^{\ell-1}$, and by \eqref{eq:7.2}, the kernel $\mathcal K_s$ satisfies \eqref{eq:9.1} with a constant $A=C$. By \eqref{eq:8.2a} $s_n=-\frac12\sum_{\ell\le n}(t_\ell[g]+b_\ell[g,g])$, and by \eqref{eq:7.5} and Proposition~\ref{lem:8.3}(ii) $(s_n)_m=0$ for $1\le m\le n$. So Lemma~\ref{lem:9.1} gives a bounded operator $X_s$ on $L^2(\mu)$ with $X_s^{\mathsf t}=-X_s$. By Section~\ref{ss:comm} the kernel of $D_N(X_s)$ is $i\,k_s(\omega,\omega')\,G_N(x(\omega)-x(\omega'))$ with $k_s=-\frac12\Delta p\,\Delta q$.
-
-\subsection{The limit}\label{ss:limit}
-\begin{proposition}\label{prop:cs}
-If $\delta$ is small enough, there is a real number $c_s\ne0$ such that for every bounded function $\varphi$ of finitely many digits
-\begin{equation}\label{eq:10.1}
-I_N(\varphi):=\iint k_s(\omega,\omega')\,G_N(x(\omega)-x(\omega'))\,\varphi(\omega)\,dP\,dP\longrightarrow c_s\int\varphi\,dP\qquad(N\to\infty).
-\end{equation}
+\begin{proposition}\label{prop:cancel}
+If $\kappa$ is small enough, there is a family $z$ with $\|z-z^0\|\le C\delta$ such that $\mathbb E_ns_n=\mathbb E_ns_n^*=0$ for all $n\ge0$, and $|z_{us}-z_{u's}|\le\delta^{|s|/2}$ for all words $u,u',s$.
 \end{proposition}
 
 \begin{proof}
-\emph{Size of the levels.} We have $|G_N(t)|\le C\min(N,\frac1{Nt^2})$ for $|t|\le1$. So the pairs with $\ell(\omega,\omega')=\ell$ contribute to $\int k_s\,G_N\,dP(\omega')$ at most
-\begin{equation}\label{eq:10.2}
-C\kappa_\ell2^{-\ell}\min\Bigl(N,\frac1{N\varrho_{\ell-1}^2}\Bigr)\le C\min\Bigl(N\varrho_{\ell-1},\frac1{N\varrho_{\ell-1}}\Bigr).
+\emph{The equations.} We write $F(v)$ for the value of a function $F$ of the first $|v|$ digits at the word $v$. For a word $v$ and $m=|v|+1$ let $\mathcal L_v(z)\in\R^4\times\R^4$ have the components
+\[
+4\bigl(\mathbb E_ms_m(vi)-\mathbb E_{m-1}s_{m-1}(v)\bigr)\quad(0\le i\le3)
+\]
+and the same numbers with $s^*$ in place of $s$. If $\mathcal L_v(z)=0$ for all $v$, then $\mathbb E_ms_m=\mathbb E_{m-1}s_{m-1}$ for all $m\ge1$, so $\mathbb E_ms_m=\mathbb E_0s_0=0$, and likewise for $s_m^*$. We have $\mathcal L_v(z)\in\mathcal R$, because the sum of the first four components and the sum of the last four are both equal to
+\[
+16\cdot4^{|v|}\iint_{\omega,\omega'\in C_v,\ \ell(\omega,\omega')=m}\mathcal K\,dP\,dP .
+\]
+Moreover
+\begin{equation}\label{eq:levels}
+\mathbb E_ms_m(vi)-\mathbb E_{m-1}s_{m-1}(v)=\mathbb E_me_m(vi)+\sum_{\ell<m}\bigl(\mathbb E_me_\ell(vi)-\mathbb E_{m-1}e_\ell(v)\bigr).
 \end{equation}
-For every $\omega$ the sum over $\ell$ is at most $C$, since $\varrho_\ell\le\delta^2\varrho_{\ell-1}$, and for every fixed $m_0$ the sum over $\ell\le m_0$ tends to $0$ as $N\to\infty$.
-
-\emph{A simpler kernel.} Let $\Gamma(u,\tau)=\frac{4\sin^2(u\tau/2)}{u\tau^2}$ for $u>0$. For $|t|\le1$ we have
-\[
-\Bigl|G_N(t)-\frac{4\sin^2(Nt/2)}{Nt^2}\Bigr|\le C\min\Bigl(1,\frac1{N|t|}\Bigr)+\frac CN,
-\]
-because $\sin\frac{(N+1)t}2=\sin\frac{Nt}2\cos\frac t2+\cos\frac{Nt}2\sin\frac t2$ and $\frac{\cos h}{\sin^2h}-\frac1{h^2}$ is bounded. If we replace $G_N(t)$ by $\frac{4\sin^2(Nt/2)}{Nt^2}$, then the contribution of the level $\ell$ changes by at most $C\varrho_{\ell-1}\min(1,\frac1{N\varrho_{\ell-1}})+\frac CN\varrho_{\ell-1}$, and the sum of these numbers over $\ell$ is at most $C\frac{\log(N+1)}N$. For $t=\varrho_v\tau$ and $u=N\varrho_v$ we have $\varrho_v\frac{4\sin^2(Nt/2)}{Nt^2}=\Gamma(u,\tau)$.
-
-\emph{One cell.} Let $|v|=\ell-1$. For independent uniformly distributed $\zeta,\zeta'\in\Omega$ let $\mathbb E'$ be the mean and
-\[
-k^v(\zeta,\zeta')=\frac{k_s(v\zeta,v\zeta')}{\kappa_v},\qquad\tau_v(\zeta,\zeta')=\frac{x(v\zeta)-x(v\zeta')}{\varrho_v},\qquad\Psi_v(u)=\mathbb E'\bigl[\mathbf 1_{\{\zeta_1\ne\zeta_1'\}}\,k^v\,\Gamma(u,\tau_v)\bigr].
-\]
-The function $\tau_v$ depends only on $\zeta,\zeta'$ and on the parity of $|v|$, and $|\tau_v|\in[1-\delta^2,1+\delta^2]$ if $\zeta_1\ne\zeta'_1$. Since $\kappa_v2^{-|v|}=\varrho_v$, we get for $\varphi$ depending on the first $m_0$ digits and for every $m_1\ge m_0$
-\begin{equation}\label{eq:10.3}
-I_N(\varphi)=\sum_{\ell>m_1}\mathbb E\bigl[\varphi(\omega)\,\Psi_{\omega_1\dots\omega_{\ell-1}}(N\varrho_{\ell-1}(\omega))\bigr]+o(1)\qquad(N\to\infty).
+Since the four cells in $C_v$ have the measure $4^{-m}$, Lemma~\ref{lem:kernel}(a) gives $4\,\mathbb E_me_m(vi)=\sum_{j\ne i}K_{ij}(z_v)+O(\delta)$. By Lemma~\ref{lem:kernel}(b) the $\ell$th term of the last sum is at most $\operatorname{osc}_{m-1}e_\ell\le C\delta^{m-\ell}$. With Lemma~\ref{lem:kernel}(c), used for $\tilde v=v$, we get
+\begin{equation}\label{eq:Xi}
+\mathcal L_v(z)=\Lambda(z_v)+\Xi_v(z),\qquad|\Xi_v(z)|\le C\delta,\qquad|\Xi_v(z)-\Xi_v(\tilde z)|\le C\delta\,\|z-\tilde z\| .
 \end{equation}
-By Section~\ref{ss:Xs} and $|\Gamma(u,\tau)|\le C\min(u,\frac1u)$ for $\frac12\le|\tau|\le2$ we have $|\Psi_v(u)|\le C\min(u,\frac1u)$.
 
-\emph{Finite range.} Let $L$ be an even number. Every word $v$ with $|v|\ge L$ has the form $v=us$ with even $|u|$ and $|s|\in\{L,L+1\}$. The function $\kappa_v^{-1/2}(a_1(v\zeta)-a_1(v\zeta'))$ depends only on $\zeta,\zeta'$ and on the parity of $|v|$. So \eqref{eq:8.2a} and \eqref{eq:8.7}, with the empty word as $u'$, give
+\emph{Existence.} Let $W\subset\R^{12}$ be a complement of the kernel of $D\Lambda(z^0)$, and let $\mathsf B\colon\mathcal R\to W$ be the inverse of the restriction of $D\Lambda(z^0)$ to $W$, which exists by Lemma~\ref{lem:gen}. We look for $z=z^0+y$, where $y=(y_v)$ is a family with $y_v\in W$ and $\|y\|\le C_1\delta$. On the set of these families we consider the map $y\mapsto\bigl(y_v-\mathsf B\mathcal L_v(z^0+y)\bigr)_v$. Since $\Lambda(z^0)=0$ and $\Lambda$ is a polynomial of degree two,
 \[
-|\Psi_{us}(r)-\Psi_s(r)|\le C_\delta\,\delta^{L/2}\min(r,\tfrac1r)\qquad(r>0).
+y_v-\mathsf B\mathcal L_v(z^0+y)=\mathsf B\bigl(D\Lambda(z^0)y_v-\Lambda(z^0+y_v)-\Xi_v(z^0+y)\bigr)
 \]
-For $\ell-1\in\{2i,2i+1\}$ the word $u$ consists of the first $2(i-\frac L2)$ digits. Let $\xi_n=\log\frac1{\lambda\lambda_{\omega_{2n}}}$ and $S_i=\xi_1+\dots+\xi_i$. Then $\varrho_{2i}=de^{-S_i}$ and $\varrho_{2i+1}=\lambda de^{-S_i}$. The $\xi_n$ are independent and take the two values $\log\frac1{\lambda\lambda_0}$ and $\log\frac1{\lambda\lambda_1}$ with probability $\frac12$. By the choice of $\lambda_0$ and $\lambda_1$ their distribution is not arithmetic. We put $q=i-\frac L2$ and take the mean over the digits with numbers larger than $2q$. So there is a continuous function $\Phi_L$ on $\R$ with $|\Phi_L(y)|\le C_{\delta,L}e^{-|y|}$ such that for every $q_1$ with $2q_1\ge m_0$
-\[
-I_N(\varphi)=\sum_{q\ge q_1}\mathbb E\bigl[\varphi(\omega)\,\Phi_L(\log N-S_q)\bigr]+O\bigl(C_\delta\,\delta^{L/2}\sup|\varphi|\bigr)+o(1).
-\]
-We condition on the first $2q_1$ digits and use the renewal theorem \cite[Section~XI.1]{Fe}: if the distribution of the independent steps $\xi_n>0$ is non-arithmetic and has a finite mean, then $\sum_{q\ge0}\mathbb E\,\Phi(y-S_q)\to\frac1{\mathbb E\xi_1}\int\Phi$ as $y\to\infty$ for every directly Riemann integrable function $\Phi$. (In \cite{Fe} $\Phi$ is a function on $[0,\infty)$. For functions on $\R$ the theorem follows from Blackwell's theorem in the same way, by approximation with step functions.) We get
-\[
-\limsup_{N\to\infty}\Bigl|I_N(\varphi)-c_L\int\varphi\,dP\Bigr|\le C_\delta\,\delta^{L/2}\sup|\varphi|,\qquad c_L=\frac1{\mathbb E\xi_1}\int_{\R}\Phi_L(y)\,dy .
-\]
-With $\varphi=1$ we see that $(c_L)$ is a Cauchy sequence as $L\to\infty$. Let $c_s$ be its limit. This proves \eqref{eq:10.1}, and it remains to show that $c_s\ne0$.
+is at most $C(|y_v|^2+\delta)$, and by \eqref{eq:Xi} the map has a Lipschitz constant at most $C(C_1\delta+\delta)$. If $C_1$ is large enough and then $\kappa$ is small enough, the map is a contraction of this set into itself. For its fixed point $\mathsf B\mathcal L_v(z^0+y)=0$, hence $\mathcal L_v(z^0+y)=0$ for all $v$.
 
-\emph{The value of $c_s$.} By the definition of $\Phi_L$, the integral $\int\Phi_L\,dy$ is the sum of two means of $\int_0^\infty\Psi_s(u)\frac{du}u$, one over uniformly distributed words $s$ with $|s|=L$ and one over uniformly distributed words $s$ with $|s|=L+1$. For $\tau\ne0$ we have $\int_0^\infty\Gamma(u,\tau)\frac{du}u=\int_0^\infty\frac{4\sin^2(u\tau/2)}{u^2\tau^2}\,du=\frac\pi{|\tau|}$. So for every $v$
+\emph{Locality.} For $r\ge0$ let $Z_r$ be the supremum of $|z_{us}-z_{u's}|$ over all words $u,u',s$ with $|s|\ge r$. Let $|s|=r'\ge r$. We compare the equations $\mathcal L_{us}(z)=0$ and $\mathcal L_{u's}(z)=0$ by means of \eqref{eq:levels}. The level $\ell$ belongs to the beginning of length $\ell-1$ of the word $us$; let $k=|us|-(\ell-1)$ be the number of the remaining digits. If $k\le r'$, this beginning is $us_1$ with $s=s_1s_2$, $|s_1|=r'-k$, and we compare it with the beginning $u's_1$ of $u's$. As $\varrho_{us_1}$ and $\varrho_{u's_1}$ are at most $\kappa^{r'-k+1}$, Lemma~\ref{lem:kernel}(c) shows that the contributions differ by at most $C\delta^k(Z_{r'-k}+\kappa^{2(r'-k+1)})$ for $k\ge1$, and for $k=0$, apart from the main part $\Lambda$, by at most $C(\delta Z_{r'}+\kappa^{2(r'+1)})$. The contributions with $k>r'$ are at most $C\delta^k$. Since $\kappa^2\le\delta^4$, we get
 \[
-\int_0^\infty\Psi_v(u)\frac{du}u=\pi\,\mathbb E'\Bigl[\mathbf 1_{\{\zeta_1\ne\zeta_1'\}}\frac{k^v}{|\tau_v|}\Bigr].
+|\Lambda(z_{us})-\Lambda(z_{u's})|\le C\Bigl(\delta Z_{r'}+\sum_{k=1}^{r'}\delta^kZ_{r'-k}+\delta^{r'+1}\Bigr).
 \]
-Let $\ell=|v|+1$ be even. By \eqref{eq:8.6} and $\frac{2\sqrt2}\delta|\Delta a_1|\le C\delta\kappa_\ell^{1/2}$ we have $\Delta p=\kappa_\ell^{1/2}(\sigma_\ell+O(\delta))$ and $\Delta q=\kappa_\ell^{1/2}(\sigma_\ell+O(\delta))$. So $k^v=-\frac12+O(\delta)$, and the mean is $-\frac14+O(\delta)$. Let $\ell$ be odd. Then $\frac{\delta^2}2(\Delta g)^2=O(\delta^2\kappa_\ell)$ and $\kappa_\ell^{-1/2}\Delta a_1=\sigma_\ell+O(\delta^2)$. In $\Delta g=2g_\ell(\omega)+\sum_{j>\ell}\Delta g_j$ we have $|g_\ell|\le C\delta\kappa_\ell^{1/2}$ by Proposition~\ref{lem:8.3}(i), and $\sigma_\ell\sum_{j>\ell}\Delta g_j$ has mean zero for given $\zeta_1,\zeta_1'$. As $|\tau_v|=1+O(\delta^2)$ and $|\Delta g|\le5\kappa_\ell^{1/2}$, the mean of $\mathbf 1_{\{\zeta_1\ne\zeta_1'\}}k^v/|\tau_v|$ is $O(\delta)$. So
+The vector $z_{us}-z_{u's}$ belongs to $W$, and $z_{us}$, $z_{u's}$ have distances at most $C\delta$ from $z^0$. So $|z_{us}-z_{u's}|\le C|\Lambda(z_{us})-\Lambda(z_{u's})|+C\delta|z_{us}-z_{u's}|$. The sequence $Z_r$ is non-increasing and $Z_0\le C\delta$. Taking the supremum over $r'\ge r$ we get
 \[
-c_s=\frac\pi{\mathbb E\xi_1}\Bigl(-\frac14+O(\delta)\Bigr)<0\qquad\text{for small }\delta .\qedhere
+Z_r\le C\Bigl(\delta Z_r+\sum_{k=1}^r\delta^kZ_{r-k}+\delta^{r+1}\Bigr)\qquad(r\ge0).
 \]
+If $\kappa$ is small enough, $Z_r\le\delta^{r/2}$ follows by induction on $r$.
 \end{proof}
 
-\subsection{The averages}\label{ss:concl}
-Let $f,h$ be functions of the first $m_0$ digits. If $\ell(\omega,\omega')>m_0$, then $f(\omega')\overline{h(\omega)}=f(\omega)\overline{h(\omega)}$, and by \eqref{eq:10.2} the pairs with $\ell(\omega,\omega')\le m_0$ do not matter in the limit. So Proposition~\ref{prop:cs} gives $(D_N(X_s)f,h)\to ic_s\,(f,h)$. Since $\|D_N(X_s)\|\le2\|X_s\|$, we have $D_N(X_s)\to ic_s\,I$.
-
-Since $X_s^{\mathsf t}=-X_s$, we have $W_N^+(X_s)=-W_N^-(X_s)^{\mathsf t}$ by \eqref{eq:transp}. If $W^-_{N_\nu}(X_s)\to Y$ for a sequence $N_\nu\to\infty$, then $Y^{\mathsf t}=Y$ (Section~\ref{ss:transp}), so $W_{N_\nu}^+(X_s)\to-Y$ and $D_{N_\nu}(X_s)\to2Y$. Thus $Y=\frac{ic_s}2I$ is the only limit point, and
-\begin{equation}\label{eq:10.5}
-W_N^-(X_s)\to\frac{ic_s}2\,I,\qquad W_N^+(X_s)\to-\frac{ic_s}2\,I .
+From now on let $\kappa$ be small enough and let $z$ be the family of Proposition~\ref{prop:cancel}. Since $\mathbb E_{m-1}e_m=\mathbb E_{m-1}s_m-\mathbb E_{m-1}s_{m-1}=0$ for all $m\ge1$, we have for every word $v$
+\begin{equation}\label{eq:zeromean}
+\iint_{\omega,\omega'\in C_v,\ \ell(\omega,\omega')=|v|+1}\mathcal K\,dP\,dP=0 .
 \end{equation}
 
-\section{\texorpdfstring{The function $c$}{The function c}}\label{s:c}
+\section{The averages, and the end of the proof}\label{s:end}
 
-Let $p$ and $q$ be fixed as in Section~\ref{ss:Xs}, let $P_m=\mathbb E_mp$ and $q_m=(q)_m$. For functions $\psi_m$ of $\omega_1,\dots,\omega_m$, $m\ge0$, with $\sup_{m,\omega}|\psi_m|<\infty$ let
-\[
-c=-\sum_{j\ge1}P_{j-1}q_j+\sum_{j\ge1}\sigma_j\kappa_j\psi_{j-1},\qquad S=\Delta c+\tfrac12\bigl(p(\omega)+p(\omega')\bigr)\Delta q .
-\]
-The series converge uniformly, and $S$ is antisymmetric. We write $\sup|\psi|=\sup_{m,\omega}|\psi_m|$.
-
-\subsection{Scaling}\label{ss:scaling}
-Let $\ell(\omega,\omega')=\ell$. On the cell of level $\ell-1$ that contains both points let
-\[
-\hat p=\kappa_\ell^{-1/2}(p-P_{\ell-1}),\qquad\hat q_j=\kappa_\ell^{-1/2}q_j,\qquad\hat q=\sum_{j\ge\ell}\hat q_j,\qquad\hat c_j=\sigma_j\frac{\kappa_j}{\kappa_\ell}\psi_{j-1},\qquad\hat c=\sum_{j\ge\ell}\hat c_j .
-\]
-In $\Delta\sum_jP_{j-1}q_j$ the terms with $j<\ell$ vanish and the term with $j=\ell$ is $P_{\ell-1}\Delta q_\ell$. In $\frac12(p+p')\Delta q$ we split off $P_{\ell-1}\Delta q=P_{\ell-1}\sum_{j\ge\ell}\Delta q_j$. So the terms with the large factor $P_{\ell-1}$ cancel, and
-\begin{equation}\label{eq:11.1}
-\kappa_\ell^{-1}S=F_\ell+\Delta\hat c,\qquad F_\ell=\tfrac12\bigl(\hat p(\omega)+\hat p(\omega')\bigr)\Delta\hat q-\Delta\Bigl(\sum_{j>\ell}(\mathbb E_{j-1}\hat p)\,\hat q_j\Bigr).
-\end{equation}
-The $j$th components of $\hat p$ and $\hat q$ are at most $C_\delta\delta^{j-\ell}$. Hence $|F_\ell|\le C_\delta$, and the oscillation of $F_\ell$ in one variable over a cell of level $m\ge\ell$ is at most $C_\delta\delta^{m-\ell}$. Moreover $|\hat c_j|\le\delta^{2(j-\ell)}\sup|\psi|$. Let
-\[
-e_\ell(\omega)=\int_{\ell(\omega,\omega')=\ell}\frac SD\,dP(\omega')=\frac{\sigma_\ell}2\bigl\langle\kappa_\ell^{-1}S\,(1+e)\bigr\rangle,\qquad E_n=\sum_{\ell\le n}e_\ell ,
-\]
-where we used \eqref{eq:onelevel}. Then $e_\ell=e_\ell^F+e_\ell^c$, where $e_\ell^F=\frac{\sigma_\ell}2\langle F_\ell(1+e)\rangle$ does not depend on $\psi$ and
-\begin{equation}\label{eq:11.2}
-e_\ell^c=\frac{\sigma_\ell}2\bigl\langle\Delta\hat c\,(1+e)\bigr\rangle=\psi_{\ell-1}\mathsf w_\ell+\frac{\sigma_\ell}2\sum_{j>\ell}\bigl(\hat c_j\mathsf w_\ell-\langle\hat c_j'e\rangle\bigr),
-\end{equation}
-since $\Delta\hat c_\ell=2\sigma_\ell\psi_{\ell-1}$ and $\langle\hat c_j'\rangle=0$ for $j>\ell$.
-
-\begin{proposition}\label{lem:11.2}
-If $\delta$ is small enough, there are functions $\psi_m$ with $\sup|\psi|\le C_\delta$ such that
-\begin{equation}\label{eq:11.3}
-\mathbb E_0e_1=0,\qquad\mathbb E_me_{m+1}=-(E_m)_m\quad(m\ge1).
-\end{equation}
-They have the following properties. For all $n\ge1$
-\begin{equation}\label{eq:11.4}
-\mathbb E_0E_n=0,\quad(E_n)_m=0\ (1\le m<n),\quad|(E_n)_n|\le C_\delta,\quad|(E_n)_m|\le C_\delta\delta^{m-n}\ (m>n).
-\end{equation}
-Write $\psi(v)$ for the value of $\psi_{|v|}$ at the word $v$. For words $u,u'$ of even length and every word $s$
-\begin{equation}\label{eq:11.5}
-|\psi(us)-\psi(u's)|\le C_\delta\,\delta^{|s|/4}.
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-\emph{The equation.} Let $\bar{\mathsf w}_m=\mathbb E_m\mathsf w_{m+1}=1+O(\delta^2)$. By \eqref{eq:11.2} the relations \eqref{eq:11.3} are equivalent to $\psi=\Upsilon(\psi)$ with
-\[
-\Upsilon_m(\psi)=-\frac1{\bar{\mathsf w}_m}\Bigl[\mathbb E_me^F_{m+1}+\mathbb E_m\Bigl(\frac{\sigma_{m+1}}2\sum_{j>m+1}(\hat c_j\mathsf w_{m+1}-\langle\hat c_j'e\rangle)\Bigr)+(E_m)_m\Bigr],
-\]
-where in the second term $\ell=m+1$, and the last term is absent for $m=0$. $\Upsilon_m(\psi)$ is a function of $\omega_1,\dots,\omega_m$, and $\Upsilon$ is affine. We claim that $\Upsilon_m$ depends on $\psi_i$ with a small coefficient: if only $\psi_i$ is changed, then $\Upsilon_m(\psi)$ changes by at most
-\begin{equation}\label{eq:11.6}
-C\delta^{\max(2,|m-i|)}
-\end{equation}
-times the supremum of the change of $\psi_i$. Since $\mathbb E_{j-1}\sigma_j=0$, \eqref{eq:7.2} and \eqref{eq:8.5} give for $j>\ell$
-\begin{align*}
-|\mathbb E_{j-1}(\hat c_j\mathsf w_\ell)|&\le\sup|\hat c_j|\operatorname{osc}_{j-1}\mathsf w_\ell\le C\delta^{4(j-\ell)}\sup|\psi_{j-1}|,\\
-|\langle\hat c_j'e\rangle|&\le C\delta^{4(j-\ell)}\sup|\psi_{j-1}|,\qquad\operatorname{osc}_r\langle\hat c_j'e\rangle\le C\delta^{4(j-\ell)+2(r-\ell+1)}\sup|\psi_{j-1}|.
-\end{align*}
-The second term of $\Upsilon_m$ contains $\psi_i$ with $i=j-1\ge m+1$, with a coefficient at most $C\delta^{4(i-m)}$. In $(E_m)_m=\sum_{\ell\le m}(e_\ell)_m$ the term $\psi_{\ell-1}\mathsf w_\ell$ contains $\psi_i$ with $i=\ell-1$ and the coefficient $|(\mathsf w_\ell)_m|\le C\delta^{\max(2,2(m-\ell))}=C\delta^{\max(2,2(m-1-i))}$. The terms with $\hat c_j$ contain $\psi_i$ with $i=j-1$. Their coefficients are at most $C\sum_{\ell<m}\delta^{2(m-\ell)}\le C\delta^2$ for $j=m$, at most $C\sum_{\ell\le m}\delta^{4(j-\ell)}\le C\delta^{4(j-m)}$ for $j>m$, and at most $C\sum_{\ell<j}\delta^{2(j-\ell)+2(m-\ell)}\le C\delta^{4+2(m-j)}$ for $j<m$. This proves the claim. So for small $\delta$ the map $\Upsilon$ is a contraction in the supremum norm. The terms that do not contain $\psi$ are at most $C_\delta$, because $|e_\ell^F|\le C_\delta$ and $\operatorname{osc}_re_\ell^F\le C_\delta\delta^{r-\ell}$ for $r\ge\ell$. Hence there is a unique bounded solution $\psi$, and $\sup|\psi|\le C_\delta$.
-
-\emph{Proof of \eqref{eq:11.4}.} For $\ell\ge2$ \eqref{eq:11.3} says that $\mathbb E_{\ell-1}e_\ell=-(E_{\ell-1})_{\ell-1}$, and $\mathbb E_{\ell-2}$ of the right-hand side is $0$. So $\mathbb E_0e_\ell=0$, $(e_\ell)_m=0$ for $1\le m\le\ell-2$, and $(e_\ell)_{\ell-1}=-(E_{\ell-1})_{\ell-1}$. Hence for $1\le m<n$
-\[
-(E_n)_m=\sum_{\ell\le m}(e_\ell)_m+(e_{m+1})_m=(E_m)_m-(E_m)_m=0 .
-\]
-The bounds for $m\ge n$ follow from $|(e_\ell)_m|\le\operatorname{osc}_{m-1}e_\ell\le C_\delta\delta^{m-1-\ell}$ for $m>\ell$ and from $|(e_n)_n|\le2\sup|e_n|\le C_\delta$.
-
-\emph{Proof of \eqref{eq:11.5}.} Let $|u|$ and $|u'|$ be even and $\psi^u_m(\zeta)=\psi(u\zeta_1\dots\zeta_m)$. We compare the equations $\psi=\Upsilon(\psi)$ with the index $|u|+m$ at $u\zeta$ and with the index $|u'|+m$ at $u'\zeta$. The quotients $\kappa_j/\kappa_\ell$ for the levels $\ell>|u|$ are the same.
-
-First consider the terms that do not contain $\psi$ and come from a level $\ell=|u|+i$, $i\ge1$. In $F_\ell$ only the components $\hat p_j,\hat q_j$ with $j\ge\ell$ occur, which are at most $C_\delta\delta^{j-\ell}$. If $u$ is replaced by $u'$, then by Proposition~\ref{lem:8.3}(iii) they change by at most $C_\delta\delta^{(j-|u|)/2}\delta^{j-\ell}$, since the components of $\kappa_\ell^{-1/2}a_1$ do not change. So $F_\ell$ changes by at most $C_\delta\delta^{i/2}$, and $e$ changes by at most $C\delta^{4(i-1)}$, see Section~\ref{ss:local}. Hence the $(|u|+m)$th component of $e_\ell^F$ changes by at most $C_\delta\min(\delta^{i/2},\delta^{m-i})$, and the sum of these numbers over $i\le m+1$ is at most $C_\delta\delta^{m/4}$. The levels $\ell\le|u|$ contribute to $(E_{|u|+m})_{|u|+m}$ at most $C_\delta\sum_{\ell\le|u|}\delta^{|u|+m-1-\ell}\le C_\delta\delta^m$. The coefficients of $\psi$ that come from the levels $\ell>|u|$ depend on $u$ only through $e$, so their change contributes at most $C_\delta\delta^{m/4}$ in total. So by \eqref{eq:11.6} the differences $h_m=\psi^u_m-\psi^{u'}_m$ satisfy
-\[
-\sup|h_m|\le C_\delta\,\delta^{m/4}+C\sum_{i\ge0}\delta^{\max(2,|m-i|)}\sup|h_i|\qquad(m\ge0).
-\]
-Since $\sum_i\delta^{\max(2,|m-i|)-|m-i|/4}\le C\delta$, we get as in Section~\ref{ss:local} $\sup|h_m|\le C_\delta\,\delta^{m/4}$ for small $\delta$.
-\end{proof}
-
-\section{\texorpdfstring{The symmetric operator $X_a$ and the end of the proof}{The symmetric operator Xa and the end of the proof}}\label{s:end}
-
-\subsection{The operator}
-The kernel $\mathcal K_a=-S/D$ is symmetric. By \eqref{eq:11.1} and the bounds after it, $\mathcal K_a$ satisfies \eqref{eq:9.1} with $A=C_\delta$, and the functions $s_n$ of Lemma~\ref{lem:9.2} are $s_n=-E_n$. By \eqref{eq:11.4} the lemma applies and gives a bounded operator $X_a$ with $X_a^{\mathsf t}=X_a$. Let $X_0=X_s+X_a$. By \eqref{eq:7.3} and \eqref{eq:9.4} $X_0U-UX_0$ is the integral operator with the kernel $-ie^{i(x(\omega)+x(\omega'))/2}\,k(\omega,\omega')$, so
+\subsection{The operator}\label{ss:op}
+By Lemma~\ref{lem:kernel} the kernel $\mathcal K$ satisfies \eqref{eq:9.1} with $A=C$. So Lemma~\ref{lem:9.1} gives a bounded operator $X_0=\lim X_n$ on $L^2(\mu)=L^2(P)$. Let $t=t(\omega,\omega')=x(\omega)-x(\omega')$. Since $e^{ix(\omega')}-e^{ix(\omega)}=-ie^{i(x(\omega)+x(\omega'))/2}\,2\sin\frac t2$, the commutator $X_nU-UX_n$ is the integral operator with the kernel $-ie^{i(x(\omega)+x(\omega'))/2}\,k(\omega,\omega')\,\mathbf 1_{\{\ell(\omega,\omega')\le n\}}$. These kernels are uniformly bounded and converge almost everywhere as $n\to\infty$. So $X_0U-UX_0$ is the integral operator with the kernel $-ie^{i(x(\omega)+x(\omega'))/2}\,k(\omega,\omega')$, and
 \begin{equation}\label{eq:12.1}
-\rank(X_0U-UX_0)\le3.
+\rank(X_0U-UX_0)\le3 .
 \end{equation}
+For $n\in\Z$ the operator $U^nX_0U^{-n}-X_0$ is the integral operator with the kernel $\mathcal K(\omega,\omega')(e^{int}-1)$, which is absolutely integrable because $|\mathcal K|\le C4^\ell$ and $|t|\le20\varrho_{\omega|(\ell-1)}$ for $\ell(\omega,\omega')=\ell$; this follows from the corresponding formula for $X_n$. Let
+\[
+A_N^1=W_N^-(X_0)-W_N^+(X_0),\qquad A_N^2=W_N^-(X_0)+W_N^+(X_0).
+\]
+Then $A_N^1$ and $A_N^2-2X_0$ are the integral operators with the kernels $\mathcal K\,E_N^1(t)$ and $\mathcal K\,(E_N^2(t)-2)$, where
+\[
+E_N^1(t)=\frac{2i}N\sum_{n=1}^N\sin nt,\qquad E_N^2(t)=\frac2N\sum_{n=1}^N\cos nt .
+\]
 
-\subsection{\texorpdfstring{The averages of $X_a$}{The averages of Xa}}
+\subsection{The limits}\label{ss:limit}
 
-\begin{proposition}\label{lem:12.2}
-There is a real number $c_a$ such that $W_N^-(X_a)\to\frac{c_a}2\,I$ and $W_N^+(X_a)\to\frac{c_a}2\,I$.
+\begin{proposition}\label{prop:limits}
+If $\kappa$ is small enough, there are numbers $\lambda_1\ne0$ and $\lambda_2$ such that $A_N^1\to\lambda_1I$ and $A_N^2\to\lambda_2I$.
 \end{proposition}
 
 \begin{proof}
-Let $\Sigma_N=W_N^-(X_a)+W_N^+(X_a)$. It is enough to show that $\Sigma_N\to c_aI$. Indeed, let $W_{N_\nu}^-(X_a)\to Y$ for a sequence $N_\nu\to\infty$. By Section~\ref{ss:transp} $Y^{\mathsf t}=Y$, and $W_N^+(X_a)=W_N^-(X_a)^{\mathsf t}$ because $X_a^{\mathsf t}=X_a$. So $W_{N_\nu}^+(X_a)\to Y$, and $2Y=c_aI$.
+\emph{Reduction to the cells.} For $r>0$ and $1\le|\tau|\le20$ let
+\[
+Q_1(r,\tau)=2i\,\frac{1-\cos r\tau}{r\tau},\qquad Q_2(r,\tau)=\frac{2\sin r\tau}{r\tau}-2\cdot\mathbf 1_{\{r\le1\}},
+\]
+so that $|Q_\nu(r,\tau)|\le C\min(r,\frac1r)$. For a word $v$ and $\nu=1,2$ let
+\[
+\Phi_v^\nu(r)=4^{|v|}\iint_{\omega,\omega'\in C_v,\ \ell(\omega,\omega')=|v|+1}\mathcal K(\omega,\omega')\,Q_\nu(r,\tau_v(\omega,\omega'))\,dP\,dP .
+\]
+By Lemma~\ref{lem:kernel}(a) $|\Phi_v^\nu(r)|\le C\min(r,\frac1r)$. Let $f,h$ be real functions of the first $j$ digits, $j\ge1$, and $\varphi=fh$. We claim that
+\begin{equation}\label{eq:cells}
+(A_N^\nu f,h)=\sum_{m\ge j}\mathbb E\bigl[\varphi(\omega)\,\Phi^\nu_{\omega|m}(N\varrho_{\omega|m})\bigr]+o(1)\qquad(N\to\infty).
+\end{equation}
+We have
+\[
+\sum_{n=1}^N\sin nt=\tfrac12(1-\cos Nt)\cot\tfrac t2+\tfrac12\sin Nt,\qquad\sum_{n=1}^N\cos nt=\tfrac12\sin Nt\,\cot\tfrac t2-\tfrac12(1-\cos Nt),
+\]
+and $\cot\frac t2-\frac2t$ is bounded for $0<|t|\le1$. So for these $t$
+\begin{equation}\label{eq:EN}
+\Bigl|E_N^1(t)-2i\,\frac{1-\cos Nt}{Nt}\Bigr|+\Bigl|E_N^2(t)-\frac{2\sin Nt}{Nt}\Bigr|\le C\min\Bigl(\frac1N,N|t|\Bigr),\qquad|E_N^\nu(t)|\le\frac C{N|t|}.
+\end{equation}
+Consider first $\nu=1$. The pairs with $\ell(\omega,\omega')\le j$ do not matter in the limit, by the last estimate. For the other pairs $f(\omega')h(\omega)=\varphi(\omega)$. We arrange them according to the common beginning $v$, $|v|\ge j$. Then $t=\varrho_v\tau_v$, and we replace $E_N^1(t)$ by $Q_1(N\varrho_v,\tau_v)$. By \eqref{eq:EN} and Lemma~\ref{lem:kernel}(a) the total error is at most $C\,\mathbb E\sum_m\min(\frac1N,N\varrho_{\omega|m})\,\sup|\varphi|\le C\frac{\log(N+1)}N\sup|\varphi|$. This gives \eqref{eq:cells}. For $\nu=2$ we have by \eqref{eq:9.3}
+\[
+(A_N^2f,h)=\iint_{\ell(\omega,\omega')\le j}\mathcal K\,E_N^2(t)\,f(\omega')h(\omega)\,dP\,dP+\iint_{\ell(\omega,\omega')>j}\mathcal K\,(E_N^2(t)-2)\,\varphi(\omega)\,dP\,dP ,
+\]
+and the first integral tends to $0$. In the second one $\varphi$ is constant on the cells $C_v$, $|v|\ge j$. So by \eqref{eq:zeromean} we may replace the number $2$ by $2\cdot\mathbf 1_{\{N\varrho_v\le1\}}$ for the pairs with the common beginning $v$, and we get \eqref{eq:cells} as before.
 
-\emph{A formula for $\Sigma_N$.} From $U^{j+1}X_aU^{-j-1}-U^jX_aU^{-j}=-U^j(X_aU-UX_a)U^{-j-1}$ and \eqref{eq:9.4} we see that for $n\in\Z$ the operator $U^nX_aU^{-n}-X_a$ is the integral operator with the kernel $\mathcal K_a(\omega,\omega')(e^{int}-1)$, $t=x(\omega)-x(\omega')$. So $\Sigma_N-2X_a$ has the kernel
-\[
-\mathcal K_a(\omega,\omega')\,(C_N(t)-2),\qquad C_N(t)=\frac2N\sum_{n=1}^N\cos nt .
-\]
-Since $|C_N(t)-2|\le\min(4,N^2t^2)$ and $|\mathcal K_a|\le C_\delta2^\ell$ for $\ell(\omega,\omega')=\ell$, this kernel is absolutely integrable. We also have $|C_N(t)|\le\frac C{N|t|}$ for $0<|t|\le1$.
-
-Let $f,h$ be real functions of the first $j$ digits and $\varphi=fh$. By \eqref{eq:9.3}
-\[
-(\Sigma_Nf,h)=2\iint_{\ell(\omega,\omega')\le j}\mathcal K_a\,f(\omega')h(\omega)\,dP\,dP-2\int\varphi s_j\,dP+\iint\mathcal K_a\,(C_N(t)-2)\,f(\omega')h(\omega)\,dP\,dP .
-\]
-The pairs with $\ell(\omega,\omega')\le j$ give together $\iint_{\ell(\omega,\omega')\le j}\mathcal K_aC_N(t)f(\omega')h(\omega)\,dP\,dP$, which tends to $0$ as $N\to\infty$. For the other pairs $f(\omega')h(\omega)=\varphi(\omega)$. Let
-\[
-n_N(\omega)=\max\{\ell\colon N\varrho_{\ell-1}(\omega)>1\},
-\]
-and let $\chi_\ell(\omega)=1$ if $N\varrho_{\ell-1}(\omega)>1$, that is, if $\ell\le n_N(\omega)$, and $\chi_\ell(\omega)=0$ otherwise. The function $\chi_\ell$ depends only on $\omega_1,\dots,\omega_{\ell-1}$. For large $N$ we have $n_N>j$ everywhere. Since $\int_{\ell(\omega,\omega')=\ell}\mathcal K_a\,dP(\omega')=s_\ell-s_{\ell-1}$ and $\sum_{\ell>j}\chi_\ell(s_\ell-s_{\ell-1})=s_{n_N}-s_j$, the terms with $s_j$ cancel, and we get
-\begin{equation}\label{eq:12.2}
-(\Sigma_Nf,h)=\sum_{\ell>j}\mathbb E\Bigl[\varphi\int_{\ell(\omega,\omega')=\ell}\mathcal K_a\,(C_N(t)-2+2\chi_\ell)\,dP(\omega')\Bigr]-2\,\mathbb E[\varphi\,s_{n_N}]+o(1).
+\emph{Locality.} By Proposition~\ref{prop:cancel} $|z_{usy}-z_{sy}|\le\delta^{|s|/2}$ for all words $u,s,y$, and $\varrho_{us}^2,\varrho_s^2\le\kappa^{2|s|}$. So Lemma~\ref{lem:kernel}(a) and~(c) give
+\begin{equation}\label{eq:local}
+|\Phi^\nu_{us}(r)-\Phi^\nu_s(r)|\le C\,\delta^{|s|/2}\min(r,\tfrac1r)\qquad(r>0).
 \end{equation}
 
-\emph{The second term of \eqref{eq:12.2}.} The set $\{n_N=n\}=\{N\varrho_{n-1}>1\ge N\varrho_n\}$ depends only on $\omega_1,\dots,\omega_n$. By \eqref{eq:11.4} $\mathbb E_ns_n=(s_n)_n$, and by \eqref{eq:11.3} $(s_n)_n=-(E_n)_n=\mathbb E_ne_{n+1}$. So
+\emph{Renewal theorem.} Let $\xi_n=\log\frac1{\kappa_{\omega_n}}$ and $S_m=\xi_1+\dots+\xi_m$, so that $\varrho_{\omega|m}=\kappa e^{-S_m}$. The $\xi_n$ are independent and take the values $\log\frac1\kappa$ and $\sqrt2\log\frac1\kappa$ with the probabilities $\frac34$ and $\frac14$. So their distribution is not arithmetic. Let $L\ge1$. For every fixed $m$ the $m$th term of \eqref{eq:cells} tends to $0$. For $m\ge j+L$ let $q=m-L$ and let $s$ be the word of the last $L$ digits of $\omega|m$. By \eqref{eq:local} we may replace $\Phi^\nu_{\omega|m}$ by $\Phi^\nu_s$ with a total error at most $C\delta^{L/2}\sup|\varphi|$. The word $s$ is independent of $\omega|q$, and $\varrho_{\omega|m}=\kappa_s\,\varrho_{\omega|q}$ with $\kappa_s=\prod_i\kappa_{s_i}$. So with
 \[
-\mathbb E[\varphi\,s_{n_N}]=\sum_{n>j}\mathbb E\bigl[\varphi\,\mathbf 1_{\{N\varrho_{n-1}>1\ge N\varrho_n\}}\,\mathbb E_ne_{n+1}\bigr].
+\Psi_L^\nu(y)=4^{-L}\sum_{|s|=L}\Phi_s^\nu(e^y\kappa_s)
 \]
-
-\emph{The first term of \eqref{eq:12.2}.} We have $C_N(t)=\frac{\sin Nt}N\cot\frac t2+\frac{\cos Nt-1}N$. So $|C_N(t)-\frac{2\sin Nt}{Nt}|\le\frac CN$ for $0<|t|\le1$, and for $N|t|\le1$ the difference is also at most $CN^2t^2$. If we replace $C_N(t)$ by $\frac{2\sin Nt}{Nt}$, then the sum changes by at most $C_\delta\sum_\ell\mathbb E\min(\frac1N,N^2\varrho_{\ell-1}^2)\le C_\delta\frac{\log(N+1)}N$. After this replacement the $\ell$th term is $\mathbb E[\varphi\,\Theta_v(N\varrho_v)]$ with $v=\omega_1\dots\omega_{\ell-1}$, where in the notation of Section~\ref{ss:limit}, and with $\eta(t)=\frac{t/2}{\sin(t/2)}$,
+we get
 \[
-\Theta_v(r)=\mathbb E'\Bigl[\mathbf 1_{\{\zeta_1\ne\zeta_1'\}}\,\frac{-S(v\zeta,v\zeta')}{\kappa_v}\,\frac{\eta(\varrho_v\tau_v)}{\tau_v}\Bigl(\frac{2\sin r\tau_v}{r\tau_v}-2+2\cdot\mathbf 1_{\{r>1\}}\Bigr)\Bigr].
+(A_N^\nu f,h)=\sum_{q\ge j}\mathbb E\bigl[\varphi(\omega)\,\Psi_L^\nu(\log(\kappa N)-S_q)\bigr]+O\bigl(\delta^{L/2}\sup|\varphi|\bigr)+o(1).
 \]
-Here we used $\kappa_v2^{-|v|}=\varrho_v$. We have $|\Theta_v(r)|\le C_\delta\min(r,\frac1r)$.
-
-\emph{Locality.} Let $v=us$ with even $|u|$, and let $\ell=|v|+1$. By \eqref{eq:11.1} the function $\kappa_v^{-1}S(v\zeta,v\zeta')$ is composed of $F_\ell$ and of the values $\psi(v\zeta_1\dots\zeta_i)$ and $\psi(v\zeta'_1\dots\zeta'_i)$, $i\ge0$, with coefficients that do not depend on $u$. The function $\tau_v$ does not depend on $u$, and $\eta(\varrho_v\tau_v)$ and $e$ change by at most $C\varrho_s^2\le C\delta^{4|s|}$ if $u$ is replaced by the empty word. So by the estimate of the change of $F_\ell$ in the proof of \eqref{eq:11.5} and by \eqref{eq:11.5} itself
+The function $\Psi_L^\nu$ has at most finitely many discontinuities, and $|\Psi_L^\nu(y)|\le C_Le^{-|y|}$ with a constant $C_L$ that may also depend on $\kappa$. We condition on the first $j$ digits and use the renewal theorem \cite[Section~XI.1]{Fe}: if the steps $\xi_n>0$ are independent and identically distributed, and their distribution is not arithmetic and has a finite mean, then $\sum_{q\ge0}\mathbb E\,\Psi(y-S_q)\to\frac1{\mathbb E\xi_1}\int\Psi$ as $y\to\infty$ for every directly Riemann integrable function $\Psi$. (In \cite{Fe} $\Psi$ is a function on $[0,\infty)$. For functions on $\R$ the theorem follows from Blackwell's theorem in the same way, by approximation with step functions.) We get
 \[
-|\Theta_{us}(r)-\Theta_s(r)|\le C_\delta\,\delta^{|s|/4}\min(r,\tfrac1r),
+\limsup_{N\to\infty}\Bigl|(A_N^\nu f,h)-c_L^\nu\int fh\,dP\Bigr|\le C\delta^{L/2}\sup|fh|,\qquad c_L^\nu=\frac1{\mathbb E\xi_1}\int_{\R}\Psi_L^\nu(y)\,dy .
 \]
-and in the same way the value of $\mathbb E_ne_{n+1}$ at $us$, $n=|us|$, differs from the value of $\mathbb E_{|s|}e_{|s|+1}$ at $s$ by at most $C_\delta\,\delta^{|s|/4}$.
+With $f=h=1$ we see that $(c_L^\nu)$ is a Cauchy sequence as $L\to\infty$. Let $\lambda_\nu$ be its limit. Then $(A_N^\nu f,h)\to\lambda_\nu(f,h)$ for all functions $f,h$ of finitely many digits, and since $\|A_N^\nu\|\le2\|X_0\|$, we have $A_N^\nu\to\lambda_\nu I$.
 
-\emph{Renewal theorem.} Now both sums are treated as in Section~\ref{ss:limit}. We replace $v$ by its last $L$ or $L+1$ digits. The error is at most $C_\delta\,\delta^{L/4}\sup|\varphi|$, uniformly in $N$; for the second sum we note that $\sum_n\mathbf 1_{\{n_N=n\}}=1$. Then we take the mean over these digits. In the second sum the condition $N\varrho_{n-1}>1\ge N\varrho_n$ is a condition on $\log N-S_q$ and on the last digits. The resulting functions of $\log N-S_q$ are bounded, have at most finitely many discontinuities, and decay exponentially or have bounded support. So they are directly Riemann integrable. Hence $(\Sigma_Nf,h)\to c_a\int fh\,dP$ with a real number $c_a$ that does not depend on $f$ and $h$. As $\|\Sigma_N\|\le2\|X_a\|$ and functions of finitely many digits are dense, $\Sigma_N\to c_aI$.
+\emph{The value of $\lambda_1$.} We have $\int_{\R}\Phi_s^1(e^y\kappa_s)\,dy=\int_0^\infty\Phi_s^1(r)\frac{dr}r$ and
+\[
+\int_0^\infty Q_1(r,\tau)\frac{dr}r=2i\,\sgn(\tau)\int_0^\infty\frac{1-\cos u}{u^2}\,du=\pi i\,\sgn(\tau).
+\]
+By \eqref{eq:tau} $\sgn(\tau_v(\omega,\omega'))=\sgn(t_i-t_j)$, where $i$ and $j$ are the first digits of $\omega$ and $\omega'$ after $v$. So Lemma~\ref{lem:kernel}(a), $\|z-z^0\|\le C\delta$ and Lemma~\ref{lem:gen} give for every word $v$
+\[
+\int_0^\infty\Phi_v^1(r)\frac{dr}r=\frac{\pi i}{16}\Bigl(\sum_{i\ne j}\sgn(t_i-t_j)\,K_{ij}(z^0)+O(\delta)\Bigr)=\frac{\pi i}{16}\Bigl(-\frac{11}9+O(\delta)\Bigr).
+\]
+Hence $\lambda_1=\frac{\pi i}{16\,\mathbb E\xi_1}\bigl(-\frac{11}9+O(\delta)\bigr)$, and this is not $0$ if $\kappa$ is small enough.
 \end{proof}
 
 \subsection{\texorpdfstring{End of the proof of Theorem~\ref{thm:two}}{End of the proof of Theorem}}
-By \eqref{eq:10.5} and Proposition~\ref{lem:12.2} $W_N^-(X_0)\to w_-I$ and $W_N^+(X_0)\to w_+I$ with $w_\pm=\frac{c_a}2\mp\frac{ic_s}2$, and $w_--w_+=ic_s\ne0$. Let $X=(X_0-w_+I)/(ic_s)$. Then $W_N^-(X)\to I$ and $W_N^+(X)\to0$, and $\rank(XU-UX)=\rank(X_0U-UX_0)\le3$ by \eqref{eq:12.1}. By Theorem~\ref{thm:Be} the rank is not smaller than three. For $r>3$ we use Lemma~\ref{lem:raise}. This proves Theorem~\ref{thm:two}. \qed
+By Proposition~\ref{prop:limits} $W_N^-(X_0)\to\frac12(\lambda_2+\lambda_1)I$ and $W_N^+(X_0)\to\frac12(\lambda_2-\lambda_1)I$. Let $X=\lambda_1^{-1}\bigl(X_0-\frac12(\lambda_2-\lambda_1)I\bigr)$. Then $W_N^-(X)\to I$ and $W_N^+(X)\to0$, and by \eqref{eq:12.1} $\rank(XU-UX)\le3$. By Theorem~\ref{thm:Be} the rank is not smaller than three. For $r>3$ we use Lemma~\ref{lem:raise}. This proves Theorem~\ref{thm:two}. \qed
 
 \section{\texorpdfstring{Windows: proof of Theorem~\ref{thm:window}}{Windows: proof of Theorem}}\label{s:window}
 
@@ -1293,7 +1069,7 @@ As $S_m\to\log2\ne0$, this is possible only if $\int y\varphi\,d\mu=0$. Function
 \[
 \liminf_{r\to0}\mu(A\cap E_r)\ge\theta\,\mu(A),\qquad E_r=\{x\in\supp\mu\colon\mu(B(x,Kr))>(1+\varepsilon)\,\mu(B(x,r))\}.
 \]
-So \eqref{eq:C1} does not hold for any $A$ of positive measure, although $Y=0$ in all cases. For the proof we may assume that $K\le3$. Let $r$ be small and choose $\ell$ such that $t=3^\ell r\in[\frac12,\frac32)$. Since $(t,Kt)\subset[\frac12,\frac92]$, one of the intervals $[\frac12,\frac32]$ and $[\frac32,\frac92]$ contains a part of $(t,Kt)$ of length at least $\frac{K-1}4$. In \eqref{eq:E1} all points of $[\frac12,\frac32]$ occur. So there is a number $n$, which depends only on $K$, with the following property. In the first case every cell $C_v$ of level $\ell-1$, and in the second case every cell $C_v$ of level $\ell-2$, contains two cells $C_w$, $C_{w'}$ of measure $2^{-n}\mu(C_v)$ such that $r<|x-y|<Kr$ for all $x\in C_w$ and $y\in C_{w'}$. For $x\in C_w$ we have $\mu(B(x,r))\le C\mu(C_v)$ and $\mu(B(x,Kr))\ge\mu(B(x,r))+2^{-n}\mu(C_v)$, so $C_w\subset E_r$ if $\varepsilon$ is small, depending on $K$. Hence $\mu(E_r\cap C_v)\ge2^{-n}\mu(C_v)$ for every cell $C_v$ of level $\ell-2$. The claim follows, with $\theta=2^{-n}$, if we approximate $A$ by finite unions of cells.
+So \eqref{eq:C1} does not hold for any $A$ of positive measure, although $Y=0$ by Theorem~\ref{thm:cantor}. For the proof we may assume that $K\le3$. Let $r$ be small and choose $\ell$ such that $t=3^\ell r\in[\frac12,\frac32)$. Since $(t,Kt)\subset[\frac12,\frac92]$, one of the intervals $[\frac12,\frac32]$ and $[\frac32,\frac92]$ contains a part of $(t,Kt)$ of length at least $\frac{K-1}4$. In \eqref{eq:E1} all points of $[\frac12,\frac32]$ occur. So there is a number $n$, which depends only on $K$, with the following property. In the first case every cell $C_v$ of level $\ell-1$, and in the second case every cell $C_v$ of level $\ell-2$, contains two cells $C_w$, $C_{w'}$ of measure $2^{-n}\mu(C_v)$ such that $r<|x-y|<Kr$ for all $x\in C_w$ and $y\in C_{w'}$. For $x\in C_w$ we have $\mu(B(x,r))\le C\mu(C_v)$ and $\mu(B(x,Kr))\ge\mu(B(x,r))+2^{-n}\mu(C_v)$, so $C_w\subset E_r$ if $\varepsilon$ is small, depending on $K$. Hence $\mu(E_r\cap C_v)\ge2^{-n}\mu(C_v)$ for every cell $C_v$ of level $\ell-2$. The claim follows, with $\theta=2^{-n}$, if we approximate $A$ by finite unions of cells.
 \end{remark}
 
 \section{The structure of operators with a commutator of finite rank}\label{s:struct}

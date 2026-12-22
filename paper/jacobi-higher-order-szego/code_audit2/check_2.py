@@ -71,7 +71,7 @@ def rows_enum(rows): return [(k+1,r) for k,r in enumerate(rows)]
 for per in (10,14):
     Ac=rng.normal(size=5); xi=rnd(per); y=seq(xi,per).real; e=energy_series(S(y),Ac)
     print("per %d  T2: %.10f vs %.10f   T3: %.10f vs %.10f"%(per,e[2],np.mean(y*aS(y,Ac,per)),e[3]/2,np.mean(Kform(xi,per)*aS(y,Ac,per))))
-# (B) symbol at triples with a frequency 1 or -1: compare <T_3> of a wave combination with the limit formula (2.24)
+# (B) symbol at triples with a frequency 1 or -1: compare <T_3> of a wave combination with the limit formula (2.18)
 def sym(z,Ac,sg):                                              # s^+-(z), regularized numerically by moving on Sigma
     a=lambda z: Pl.polyval(z+1/z,Ac); z=[sg*w for w in z]; aa=lambda w: a(sg*w)
     def val(z): return .25*sum(aa(z[i])*kap(z[j])*kap(z[k]) for i,j,k in ((0,1,2),(1,2,0),(2,0,1)))

@@ -38,4 +38,4 @@ while time.time()-t0<float(sys.argv[2]) if len(sys.argv)>2 else 60:
         if z>cur: P,cur=Q,z
         else: st*=.9
     key='plain' if plain else 'weighted'; best[key]=max(best[key],value(P,e,v,TF,WF,plain)/ConvexHull(np.vstack([P,[0,0,0],e])).volume)
-print('evaluations %d ; largest value of integral/volume after re-evaluation on the fine grid: weighted (sigma>=-0.36) %.4f , unweighted (sigma<=-0.36) %.4f ; both must be <= 0'%(n,best['weighted'],best['plain']))
+print('evaluations %d ; largest value of integral/volume after re-evaluation on the fine grid: weighted (sigma>=-0.36) %.3e , unweighted (sigma<=-0.36) %.3e ; both must be <= 0'%(n,best['weighted'],best['plain']))

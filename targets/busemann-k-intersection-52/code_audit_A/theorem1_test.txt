@@ -22,3 +22,4 @@ n=4 k=1.9  z       random: max quotient 1.000000; after ascent 0.999999999; elli
 n=4 k=1.9  (1, 3)  random: max quotient 1.000000; after ascent 1.000000000; ellipsoids 1.000000000 1.000000000 1.000000000
 n=4 k=1.9  (2, 2)  random: max quotient 0.999999; after ascent 1.000000000; ellipsoids 1.000000000 1.000000000 1.000000000
 n=3 k=1 no symmetry: random max quotient 0.999839; after ascent 1.00000000; an ellipsoid with three different axes 1.00000000
+n=3 k=1.3 no symmetry: random max quotient 0.997780; after ascent 0.99999997; an ellipsoid with three different axes 1.00000000

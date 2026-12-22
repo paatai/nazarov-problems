@@ -1,33 +1,55 @@
 # Curated by Paata Ivanisvili
-# Output of the scripts in this folder (22 December 2026). Commands: see the first lines of each script; the k_c, 3-s,
-# window, slack and |D2 psi| bounds of each run are printed. "c" is the largest constant in M_l(xi)>=c(xi^2+(sigma-2)^2)(1+l^2+xi^2)^{(s+k-6)/2}.
-
-s=1.35 k=1.45 k_c=1.30 3-s=1.65 L=24 zeros for all l (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 1e-05, c = 1.805  (6s)
+# Output of the scripts in this folder, 22 December 2026 (commands: final options are printed in each line; see the headers of the scripts).
+== zeros for all l (all 2-homogeneous measures null), d=3 ==
+d=3 s=1.35 k=1.00 k_c=1.30 3-s=1.65 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 7e-07, c = 1.501  (4s)
+   psi/psi_can near 1: -0.8:1.0157 -0.4:1.0220 0.0:1.0296 0.4:1.0368 0.8:1.0257
+d=3 s=1.35 k=1.45 k_c=1.30 3-s=1.65 L=24 zeros for all l, odd floor 0 (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 1e-05, c = 1.805  (4s)
    psi/psi_can near 1: -0.8:1.0049 -0.4:1.0076 0.0:1.0107 0.4:1.0112 0.8:1.0552
-s=1.40 k=1.30 k_c=1.20 3-s=1.60 L=24 zeros for all l (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 2e-06, c = 2.030  (4s)
-   psi/psi_can near 1: -0.8:1.0018 -0.4:1.0028 0.0:1.0039 0.4:1.0043 0.8:1.0104
-s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=24 zeros for all l (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 5e-05, c = 1.691  (4s)
-   psi/psi_can near 1: -0.8:1.0205 -0.4:1.0325 0.0:1.0465 0.4:1.0465 0.8:1.3372
-s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=40 zeros for all l (slack 0.02) window e^{+-8} step 0.25 |D2 psi|<=1.5 psi_can: closed-form check 3e-04, c = 1.689  (13s)
-   psi/psi_can near 1: -1.0:1.0159 -0.8:1.0211 -0.5:1.0275 -0.2:1.0347 0.0:1.0416 0.2:1.0525 0.5:1.1031 0.8:0.5793 1.0:0.8459
-s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=32 zeros for even l (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 1e-04, c = 1.618  (6s)
-   psi/psi_can near 1: -0.8:1.0173 -0.4:1.0246 0.0:1.0318 0.4:1.0232 0.8:0.1594
-s=1.40 k=1.55 k_c=1.20 3-s=1.60 L=16 zeros for all l (slack 0.001) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 4e-05, c = 1.466  (5s)
-   psi/psi_can near 1: -0.8:1.0295 -0.4:1.0450 0.0:1.0638 0.4:1.0808 0.8:1.3750
-s=1.45 k=1.48 k_c=1.10 3-s=1.55 L=24 zeros for all l (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 8e-05, c = 0.836  (5s)
-   psi/psi_can near 1: -0.8:1.0287 -0.4:1.0432 0.0:1.0588 0.4:1.1171 0.8:0.2621
-s=1.45 k=1.52 k_c=1.10 3-s=1.55 L=24 zeros for all l (slack 0.01) window e^{+-16} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-04, c = 1.627  (7s)
-   psi/psi_can near 1: -0.8:1.0407 -0.4:1.0649 0.0:1.0938 0.4:1.0911 0.8:1.5847
-s=1.48 k=1.49 k_c=1.04 3-s=1.52 L=16 zeros for all l (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 5e-05, c = 1.651  (4s)
-   psi/psi_can near 1: -0.8:1.0466 -0.4:1.0709 0.0:1.1039 0.4:1.0972 0.8:1.6068
-s=1.40 k=0.90 k_c=1.20 3-s=1.60 L=16 zeros for all l (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 3e-06, c = 1.178  (4s)
+d=3 s=1.40 k=0.90 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 3e-06, c = 1.178  (4s)
    psi/psi_can near 1: -0.8:1.0150 -0.4:1.0208 0.0:1.0277 0.4:1.0345 0.8:1.0108
-s=1.45 k=0.80 k_c=1.10 3-s=1.55 L=16 zeros for all l (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 1e-05, c = 0.771  (4s)
+d=3 s=1.40 k=1.30 k_c=1.20 3-s=1.60 L=24 zeros for all l, odd floor 0 (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 2e-06, c = 2.030  (4s)
+   psi/psi_can near 1: -0.8:1.0018 -0.4:1.0028 0.0:1.0039 0.4:1.0043 0.8:1.0104
+d=3 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=24 zeros for all l, odd floor 0 (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 5e-05, c = 1.691  (4s)
+   psi/psi_can near 1: -0.8:1.0205 -0.4:1.0325 0.0:1.0465 0.4:1.0465 0.8:1.3372
+d=3 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=40 zeros for all l, odd floor 0 (slack 0.02) window e^{+-8} step 0.25 |D2 psi|<=1.5 psi_can: closed-form check 3e-04, c = 1.689  (11s)
+   psi/psi_can near 1: -1.0:1.0159 -0.8:1.0211 -0.5:1.0275 -0.2:1.0347 0.0:1.0416 0.2:1.0525 0.5:1.1031 0.8:0.5793 1.0:0.8459
+d=3 s=1.40 k=1.55 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.001) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 4e-05, c = 1.466  (4s)
+   psi/psi_can near 1: -0.8:1.0295 -0.4:1.0450 0.0:1.0638 0.4:1.0808 0.8:1.3750
+d=3 s=1.45 k=0.80 k_c=1.10 3-s=1.55 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 1e-05, c = 0.771  (4s)
    psi/psi_can near 1: -0.8:1.0145 -0.4:1.0199 0.0:1.0262 0.4:1.0326 0.8:1.0009
+d=3 s=1.45 k=1.48 k_c=1.10 3-s=1.55 L=24 zeros for all l, odd floor 0 (slack 0.01) window e^{+-8} step 0.40 |D2 psi|<=3 psi_can: closed-form check 8e-05, c = 0.836  (4s)
+   psi/psi_can near 1: -0.8:1.0287 -0.4:1.0432 0.0:1.0588 0.4:1.1171 0.8:0.2621
+d=3 s=1.45 k=1.52 k_c=1.10 3-s=1.55 L=24 zeros for all l, odd floor 0 (slack 0.01) window e^{+-16} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-04, c = 1.627  (7s)
+   psi/psi_can near 1: -0.8:1.0407 -0.4:1.0649 0.0:1.0938 0.4:1.0911 0.8:1.5847
+d=3 s=1.48 k=1.49 k_c=1.04 3-s=1.52 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 5e-05, c = 1.651  (4s)
+   psi/psi_can near 1: -0.8:1.0466 -0.4:1.0709 0.0:1.1039 0.4:1.0972 0.8:1.6068
+d=3 s=1.49 k=1.50 k_c=1.02 3-s=1.51 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-16} step 0.40 |D2 psi|<=30 psi_can: closed-form check 7e-05, c = 0.291  (5s)
+   psi/psi_can near 1: -0.8:1.0559 -0.4:1.0745 0.0:1.1099 0.4:1.2342 0.8:-0.1389
+== zeros for even l (planes null), odd degrees with a floor ==
+d=3 s=1.40 k=1.10 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = 0.519  (4s)
+d=3 s=1.40 k=1.20 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 1e-07, c = 0.624  (4s)
+d=3 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-05, c = 1.234  (4s)
+d=4 s=1.40 k=1.10 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = 1.656  (5s)
+d=4 s=1.40 k=1.20 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 8e-08, c = 1.977  (5s)
+d=4 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 3e-06, c = 3.392  (5s)
+d=5 s=1.40 k=1.10 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = 4.856  (4s)
+d=5 s=1.40 k=1.20 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 1e-07, c = 5.701  (4s)
+d=5 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 4e-06, c = 6.713  (4s)
+d=6 s=1.40 k=1.10 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = 12.987  (5s)
+d=6 s=1.40 k=1.20 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = 14.205  (5s)
+d=6 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 5e-06, c = 10.729  (5s)
+d=8 s=1.40 k=1.10 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = -18021.672  (5s)
+d=8 s=1.40 k=1.20 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = 18.558  (5s)
+d=8 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for even l, odd floor 0.01 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 8e-06, c = -813.393  (5s)
+== check of (4.2) for a solution with zeros for all l (second discretization) ==
 check 1 (k=k_c): relative defects 1.4e-07 1.8e-07 3.2e-07 -2.0e-07
 check 2, k=1.55, correction of [A]: Legendre coefficients of the defect: 0:-1.6e+00 1:-1.0e-01 2:-2.3e-02 3:-1.0e-02 5:-3.8e-03 8:-1.5e-03 12:-6.9e-04 16:-3.9e-04 18:-3.1e-04 20:-2.5e-04
 check 2, k=1.55, solution: Legendre coefficients of the defect: 0:1.8e-04 1:-2.3e-06 2:-1.3e-05 3:-6.4e-06 5:-2.3e-06 8:9.7e-07 12:5.0e-07 16:-5.9e-08 18:-6.2e-05 20:-4.9e-04
-s=1.40 exponent 0.40->1.55 heights [e^-6,e^8] h=0.50 test grid h/2: optimal, largest lambda 0.4907 (8s)
-s=1.45 exponent 0.30->1.50 heights [e^-6,e^10] h=0.50 test grid h/3: optimal, largest lambda 0.4637 (132s)
-s=1.35 k=1.00 k_c=1.30 3-s=1.65 L=16 zeros for all l (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 7e-07, c = 1.501  (5s)
-s=1.49 k=1.50 k_c=1.02 3-s=1.51 L=16 zeros for all l (slack 0.01) window e^{+-16} step 0.40 |D2 psi|<=30 psi_can: closed-form check 7e-05, c = 0.291  (5s)
+== stacks of parallel planes (Section 4.2) ==
+s=1.40 exponent 0.40->1.55 heights [e^-6,e^8] h=0.50 test grid h/2: optimal, largest lambda 0.4907 (5s)
+s=1.45 exponent 0.30->1.50 heights [e^-6,e^10] h=0.50 test grid h/3: optimal, largest lambda 0.4637 (80s)
+== zeros for all l, d=4,5,6 ==
+d=4 s=1.40 k=1.30 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 3e-07, c = 4.513  (6s)
+d=4 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 3e-06, c = 2.900  (6s)
+d=5 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-20} step 0.40 |D2 psi|<=100 psi_can: closed-form check 4e-06, c = -4.523  (6s)
+d=6 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-20} step 0.40 |D2 psi|<=100 psi_can: closed-form check 5e-06, c = none (The HiGHS status code was not )  (10s)

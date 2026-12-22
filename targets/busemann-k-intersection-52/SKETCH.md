@@ -27,3 +27,14 @@ Take the Gaussian profile f_K = exp(-pi ||x||_K^2), |K| = |B_2^n|, g = f_K^, kap
 * J is convex, and its first variation at G = exp(-pi r^2) is c r^{n-1} int_0^infty x^{kappa-1} e^{-pi x r^2} dx = r^{k-1}. So J[a] >= J[G] + int r^{k-1}(a-G)dr;
   with dilations: J[a] >= J[G] (|int r^{k-1} a| / int r^{k-1} G)^{n/k}. Integrate over the sphere: this is the conjecture, with equality only for ellipsoids.
 The first idea (polynomial Phi) is then only a second proof for n-k <= 4.
+
+## Outcome (written after the freeze of part 1)
+* The version of 07:43 PT is correct; it was checked line by line and is the proof in `constructor_A.md`. The optimization over dilations can be shortened: choose the dilation for which the linear functional has the value of the Gaussian, then use the tangent inequality once.
+* First idea (polynomial Phi). Rigorous for all real 0 < k < n/2 with n-k <= 4, in particular (5,2) and (7,3): there G(r) = (1+r^{-(n-k)})^b - 1 is a mixture of functions exp(-t r^{(n-k)/2}), that is, of Fourier transforms of stable densities.
+  Numerically positive for all pairs with n <= 12, negative for example for (13,2) and for all tested pairs with n >= 24. Superseded; not claimed anywhere.
+* Opposite direction (counterexample). Monotone iteration F -> |F^|^{q-2} F^ for zonal functions on S^{n-1}, 12 pairs (n,k) with (5,2) among them, 60 random starts each, also thin spikes: no quotient above 1 (`code_A/check_sphere.py`). Now explained by Theorem 1.
+* Interpolation in k between the exponents n/m, m even. Always loses a factor > 1, because the logarithm of the constant is strictly convex in k (paper `busemann-k-intersection`, Section 7.3). Not needed.
+* Flow or tensorization. No monotone quantity along the heat flow was found for exponents q that are not even; the known obstruction is the one for the Hausdorff-Young inequality. The deep part is taken from the theorem of Beckner instead, used for all exponents Q >= 2 at once.
+* Equality cases. Lieb's theorem is sufficient (`constructor_A.md`), but not necessary: equality forces f^ to be Gaussian on almost every ray, and then smoothness at 0 makes the exponent a quadratic form (`constructor_A2.md`, Lemma 2).
+* Stability. A first version for complex functions F used the stability theorem for the Hausdorff-Young inequality from an unrefereed preprint; for bodies there is an unconditional proof (`constructor_A2.md`, Proposition S and Theorem 2). The version for functions is not claimed.
+* Not reached: the inequality for the Fourier mean bodies F_p for n/2 < p < n; the affine inequality (M)_{N,k} for N/2 < k < N; uniqueness for I_k(I_k K) = cK.

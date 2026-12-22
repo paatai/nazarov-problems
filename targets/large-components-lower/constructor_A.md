@@ -312,3 +312,17 @@ component has diameter at least $r$, because each side of it contains a set of d
 least $2r$. So one finds $cr^{-2}$ disjoint discs of radius $C\lambda r$ that contain an arc of span $r$ of such a component; the probability $1-O(n^{-\alpha})$ comes from averages over the whole sphere. The last statement is the barrier method of \cite{NS10}: shift $f_n$ by a multiple of size $\asymp\sqrt R$ of the zonal function
 $P_n(\cos d(y,\cdot))$, which has different signs on two neighbouring circles of radius about $\frac Rn$. $\square$
 ```
+
+## Errata after the audit (added by the recorder, 22 December 2026, 08:20 PT; nothing above this line was changed)
+
+From `audit_hostile_A.md`, Section 4, and from the reading of the literature while recording. No statement changes in substance and no proof changes.
+
+1. *Lemma 3.4.* Add the hypothesis $\rho_2\le\frac\pi2$. (It holds in all applications.)
+2. *First paragraph, (i).* "of diameter about $r$" means: of diameter between $\frac{\eta r}{CK}$ and $2Kr$.
+3. *Corollary 4 (a), last statement.* Here $K\ge2$.
+4. *Theorem 3 (b).* The antipodal pairs for even $n$ are known: A. Eremenko, D. Jakobson, N. Nadirashvili, Ann. Inst. Fourier 57 (2007), 2345–2360, Section 1 ("even eigenfunctions have only even components in their nodal sets").
+5. *Proposition 5.* For fixed $R$ the statement is contained in substance in D. Beliaev, I. Wigman, *Volume distribution of nodal domains of random band-limited functions*, Probab. Theory Related Fields 172 (2018), 453–492, Theorem 1.1. This replaces "we know no reference for this statement" in Section 11.
+6. *Section 10, item 1.* "far below $\frac1m$" is true for very large ratios $\lambda$ only (about $10^7$, if the four-arc probability is $4.7\,\lambda^{-5/4}$ as in the simulations).
+7. *Section 10, item 4.* For even $n$ the test model has to be taken on the projective plane (a spanning tree and its complement); it then has two interface components.
+8. *Section 13.* The reference to item (4) of the sheet N093 is wrong. The sheet N091 contains a short proof of the four-arc criterion instead.
+9. *Section 10, item 5, last sentence.* The condition $x<1$ is not needed, and $\alpha>\frac x{2+x}$ is enough, by Corollary 4⁺ in Section 10 of `blind_reconstruction_A.md` (one author; see `AUDIT.md`).

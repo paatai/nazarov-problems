@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Final check of the sheets of solved problems, list a (26 problems)
 
-22 December 2026, 07:14–@@END@@ PT. Rules: question, head line, old sentences, theorem, credit, form (`RULES_SHEETCHECK.md`).
+22 December 2026, 07:14–08:27 PT. Rules: question, head line, old sentences, theorem, credit, form (`RULES_SHEETCHECK.md`).
 
 **Result.** No mathematical doubt and no wrong status. All 26 sheets state what is proved, and the statements agree with the index and with the abstracts and theorem numbers of the papers. All 26 sheets were changed, most of them only in form. Two corrections of substance: a missing co-author (N004), and sentences that described our own result as open or expected (N004, N070, N071, N072, N077, N078).
 
@@ -28,14 +28,14 @@ Curated by Paata Ivanisvili
 | N023 | OK | form; place of the complete proofs of the second theorem named (the paper has weaker forms of two parts) |
 | N024 | OK | form; sentence; the poster is undated (PDF of April 2015) and no longer online: citation now as on N023 |
 | N026 | OK | form |
-| N029 | @@N029@@ |
+| N029 | OK | form; the head line had 20 lines: it now says in five sentences what is proved, and the summary for question (b) stands, unchanged, at the beginning of "Our progress"; "(first to sixth passes; the fifth unaudited)" explained; an undefined symbol in the list of open refinements replaced. (Edited at 08:23 PT, 59 minutes after the last change by the recorder; all his files were marked as done.) |
 | N031 | OK | form; the preprint of Domelevo and Petermichl is now in the bibliography; pages of the survey of Petermichl |
 | N036 | OK | form; sentence; label of (W3), (W4) stood in the margin |
 | N049 | OK | form. See remark 2 |
 | N061 | OK | form; sentence; page of the quotation (pp. 1–2) |
 | N062 | OK | form |
 | N064 | OK | form; "As above, Λ(R) = …" was not above: now a definition |
-| N067 | OK | form; place of the complete proofs of part (b) named |
+| N067 | OK | form; place of the complete proofs of part (b) named (at 07:36 PT its author added the new paper `allocation-tails`; sheet and index agree) |
 | N068 | OK | form |
 | N070 | OK | form; sentence; "What remains open", "Normality is not known in such cases" → state of the literature |
 | N071 | OK | form; sentence; "nothing is known when …", suggestion to look for a counterexample → state of the literature |
@@ -60,7 +60,7 @@ Files in `/tmp/coord/sheetcheck/` (only `id` and the changed fields; no status, 
 
 1. **N017 (not in my list).** The same co-author is missing: in the bibliography item `AST25` "M. Alexis, E. Sawyer and I. Uriarte-Tuero" should be "M. Alexis, J. L. Luna-Garcia, E. T. Sawyer and I. Uriarte-Tuero" (*The T1 theorem for the Hilbert transform fails when p ≠ 2*, J. Anal. Math. 156 (2025), 27–33; Crossref and arXiv:2301.10046). The index and the papers have the right names.
 2. **N049.** The sheet says that for max(p,q) ≥ 2 test functions on all cubes are not counted, because the proof was checked once. `short_title` does not say "dyadic cubes". Status audit 3 has read this proof as a second reader and left two ready files (`/tmp/coord/status_audit_3/N049.yaml`, `N049_second_reading.yaml`); one of them should be applied.
-3. **First line of the other sheets.** @@FIRST@@
+3. **First line of the other sheets.** At 08:26 PT 123 of the 195 sheets have the first line `% Curated by Paata Ivanisvili`; the others (not in my list) begin with the comment of the template or with `\documentclass`. A script is ready: `python3 /tmp/sheetcheck_a/firstline.py --write` (without `--write`: dry run). It changes only this comment line, skips files changed within the last hour, and no PDF has to be rebuilt.
 
 ## Sheets changed
 

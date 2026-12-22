@@ -168,3 +168,13 @@ $\mathcal C^{-1}p$. Up to second order in $\nabla y$ the result is local and has
 (eigenvalue $2n$) then force $\nabla y=0$. The remainder of fourth order is handled by $\mathcal C^{-1}=(\Delta+n-1)R^{-1}$ and an exact formula for the Laplacian in $u$ of section integrals, in which second
 derivatives of $y$ appear only in $2\times2$ minors, which convexity controls.
 ```
+
+## Errata after the audit (22 December 2026, 08:20 PT)
+
+Audit: `audit_hostile_A3.md`, md5 `a396639a219a67aba760001297dfbba5`, Section 4 (G1–G5). The audited text is everything above this section (md5 `449a548f910592f13e1a6649931f8254`). No theorem and no step of a proof changes.
+
+- E1 (status line). "Independent of [A1]" means independent of the blow-up argument of [A1]; Lemma 4.1 and the first part of Lemma 5.1 of [A1] are used.
+- E2 (Section 7, item 2). The printed formula is Lemma 1 plus the total derivative $\frac d{dt}\big[\rho\,y_n^2\,a\,(1+a^2)^{-1/2}\big]$ along $C_u$, $a=\langle v,\tau\rangle$, $y_n=\langle v,u\rangle$.
+- E3 (Lemma 2). For even $m$ replace "read the product as a limit in $s$" by: $\Gamma(1+\frac s2)/\Gamma(1+\frac{s-k}2)=\prod_{j<k/2}(\frac s2-j)$ is a polynomial.
+- E4 (formula (5.1)). The trace of $D^2\vartheta$ over $T_\theta S_u$ is the trace over $\theta^\perp$ minus $D^2\vartheta(u,u)$, hence smooth in $u\in S_\theta$.
+- E5 (Section 7, item 3). The numerical values and the count of constants are not part of the record. $\mathcal T(K)$ can be negative (`audit_hostile_A2.md`, Section 5); a bound $\mathcal T(K)\ge-cD$ is the right target.

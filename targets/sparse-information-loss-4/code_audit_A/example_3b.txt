@@ -1,0 +1,5 @@
+/agent/repos/nazarov-problems/targets/sparse-information-loss-4/code_audit_A/example_3b.py:30: RuntimeWarning: invalid value encountered in divide
+  for s in range(3): S += WG[q]*WG[s]*(Y[:, q][:, None]-Y[:, s][None])/(d1[:, q][:, None]+d1[:, s][None]+1e-300)**1.5
+J= 6 cells=190: ||D||>=    75.14  /J^2= 2.087   ||A_S||>=   119.37  /J^3=0.5527   [w]>=       589  /J^5= 0.0757   ratio ||A||/||D||= 1.589  ratio/J= 0.2648
+J= 8 cells=290: ||D||>=   148.12  /J^2= 2.314   ||A_S||>=   405.74  /J^3=0.7925   [w]>=   1.6e+03  /J^5= 0.0489   ratio ||A||/||D||= 2.739  ratio/J= 0.3424
+J=10 cells=406: ||D||>=   240.90  /J^2= 2.409   ||A_S||>=   922.29  /J^3=0.9223   [w]>=  3.53e+03  /J^5= 0.0353   ratio ||A||/||D||= 3.829  ratio/J= 0.3829

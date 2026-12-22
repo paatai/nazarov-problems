@@ -1,6 +1,100 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `central-section-perimeters-3` (N114, the local question; two-body version for N115; 22 December 2026, PT)
+# AUDIT — target `central-section-perimeters-3` (N114; 22 December 2026, PT)
+
+**State (22 December 2026, 08:26 PT): parts 1, 2 and 3 are VERIFIED (hostile audit and blind reconstruction, level 1, both positive for every part). N114 stays partial: the question for a general convex body that is not close to a ball is open.**
+
+| Part | Constructor | Content | On the sheet N114 |
+|---|---|---|---|
+| 1 | `constructor_A.md` | local theorem in ℝ³; stability for two bodies | Theorems 1 (n = 3) and 2 |
+| 2 | `constructor_A2.md` | polars of zonoids and a neighbourhood of this class, ℝ³ | Theorem 3 |
+| 3 | `constructor_A3.md` | local theorem in ℝⁿ, n ≥ 3 | Theorem 1 |
+
+Parts 2 and 3 come first in this file; the record of part 1 (07:16 PT) follows unchanged.
+
+---
+
+# Parts 2 and 3 (recorded 22 December 2026, 08:26 PT)
+
+## Statements
+K is an origin-symmetric convex body, B the unit ball, per_K(u) the perimeter of K ∩ u^⊥ (n = 3), avg the mean over S², D = avg|∇log ρ_K|².
+
+- **Theorem 4.** K ⊂ ℝ³, K° a zonoid (equivalently, K is the unit ball of a three-dimensional subspace of L¹), per_K constant ⇒ K is a ball.
+- **Theorem 5.** There is ε′ > 0 such that K = B whenever per_K ≡ 2π and the Hausdorff distance of K from some body of this class is at most ε′.
+- **Proposition 6** (criterion). per_K ≡ 2π and avg(1/ρ_K) ≥ 1 + ½D ⇒ K = B.
+- **Theorem 7.** For every n ≥ 3 there is ε_n > 0 such that every K ⊂ ℝⁿ with (1−ε_n)rB ⊂ K ⊂ (1+ε_n)rB for some r > 0, all of whose sections by hyperplanes through the origin have the same surface area, is a ball.
+- **Corollary 8.** The same for the sections by i-dimensional subspaces, 2 ≤ i < n, with ε_{n,i} > 0.
+
+Numbering here as in the constructor files. On the sheet: Theorem 7 with Corollary 8 is Theorem 1 (it contains the local theorem of part 1), Theorems 4 and 5 are Theorem 3.
+
+## Files
+| File | md5 | State |
+|---|---|---|
+| `constructor_A2.md` | `2252f4d93381babaf41609a6eb102e4a` | the version that was checked |
+| `constructor_A2.md` | `0700fc6b44fe0fea3b83e20836d9dfe1` | now: the same text and "Errata after the audit" |
+| `constructor_A3.md` | `449a548f910592f13e1a6649931f8254` | the version that was checked |
+| `constructor_A3.md` | `0f0f5eaab37f317e7d46c997faa4d016` | now: the same text and "Errata after the audit" |
+| `blind_statements_A2.md` | `d3c1938ee084281f0371f64464ad101f` | statements given to the blind reader |
+| `blind_statements_A3.md` | `7375c587adbbbc304a613f5d60f74069` | statements given to the blind reader |
+| `audit_hostile_A2.md` | `ac5c40a8a4af4a7eb538a8042d477649` | final, 08:14 PT |
+| `audit_hostile_A3.md` | `a396639a219a67aba760001297dfbba5` | final, 08:14 PT |
+| `blind_reconstruction_A2.md` | `3ea8c85ab437320169b375112de6e8a6` | final, 08:01 PT |
+| `blind_reconstruction_A3.md` | `2d4b2211c3dca4fde170c564f0d89b58` | proofs complete, 08:13 PT (its section on literature is not filled in; the search is in the hostile audit) |
+
+Programs: `code_A/verify_theorem4.py` (md5 `ef5f7e3c8bf00cbe0a935b9529eee849`; rigorous, used in the constructor's proof of Theorem 4), `code_audit_A2/verify_own.py` (rigorous, own program of the auditor for the same inequalities), `code_blind_A2/rigorous.py` (rigorous; replaced by the proof by hand below). Evidence only: the other files of `code_audit_A2/`, `code_audit_A3/`, `code_blind_A2/`, `code_blind_A3/`.
+
+## Checks
+| Claim | Constructor | Hostile audit (08:14 PT) | Blind reconstruction, level 1 |
+|---|---|---|---|
+| Theorem 4 | proof, computer-assisted | VALID | VALID, own complete proof (08:01 PT) |
+| Theorem 5 | proof | VALID | VALID, own complete proof |
+| Proposition 6 | proof | VALID | VALID, own complete proof |
+| Theorem 7 | proof | VALID | VALID, own complete proof, all n ≥ 3 at once (08:13 PT) |
+| Corollary 8 | proof | VALID | VALID |
+
+*Disclosures of the blind reader.* Opened: the statement files, the rules and own files; nothing else in the target folder. No hints were used (level 1).
+
+**The two proofs of Theorem 4.** In both, the generating measure ν ≥ 0 of ‖·‖_K is the test measure; for zonoids this gives avg(1/ρ) ≥ 1 + ½D. The opposite inequality, for every K with per_K ≡ 2π, is proved in two ways.
+- Constructor: a pointwise inequality on S² with three parameters; it is reduced to three inequalities for explicit functions of one or two variables on compact sets, which are proved by interval arithmetic.
+- Blind reader: a planar inequality for each section M, per(M°) ≤ 2π + ∮(h′/h)²dθ if per(M) = 2π and h_M ≥ 0.57, then the mean over all sections. One inequality in one real variable is needed. **The sheet has this proof.**
+
+**The two proofs of Theorem 7.** Constructor: the test function 𝒞⁻¹(1/ρ), an exact formula for (Δ+n−1) of the remainder with 2×2 minors of the Hessian, and a bound of R⁻¹ up to a logarithm. Blind reader: the test function 𝒞⁻¹ of a mollification of log ρ, weights in the cosine transform, and the mollification length c·avg|∇log ρ|²/sup|∇log ρ|². The sheet has the constructor's proof.
+
+## Third reading of the blind proofs (by the author of the hostile audits, 08:14–08:19 PT, line by line): VALID
+1. `blind_reconstruction_A2.md`, Lemma 1 (0.57B ⊂ K ⊂ (π/2)B): the disc cut by a strip has the perimeter 4R(α + cos α); two points of length R over orthogonal directions, |⟨p₁,p₂⟩| ≤ r²; g(α) = √2α + (√2−1)cos α − √(1+sin²α) is increasing and g(0.54) = −0.00548 < 0, so α > 0.54 and r > 0.5778.
+2. Lemma 2 (planar inequality): Wirtinger's inequality for the period π; the difference of the two sides is 2μ² + μB(v) + P(v) with B = 6v − 7(e^v−1), P = 4v² − 2(e^v−1) − (e^{−2v}−1); so 8P > B² is needed for log 0.57 ≤ v ≤ log(π/2), v ≠ 0.
+3. ∮(h′/h)²dθ = ∮(N′/N)²dφ: both are ∫_{∂M}ds/h − 2π. Mean over u: ∫∫N = 2π∫N, ∫∫(∂_τw)² = π∫|∇w|².
+4. `blind_reconstruction_A3.md`: normalisation, Lemmas 1–3, the choice δ = c₀E²/G, the final coefficient −3/(8n) + o(1).
+
+**Proof by hand of 8P > B²** (replaces the program `rigorous.py`; written by the third reader, so it has one author; the program is an independent confirmation).
+- v = −s, 0 < s ≤ s₀ = −log 0.57 = 0.56212. P/s² = 1 − Σ_{k≥3}(2^k + 2(−1)^k)s^{k−2}/k! is decreasing; B/s = −6 + 7(1−e^{−s})/s is decreasing from 1 to −0.64526. For s ≤ ¼: 8P/s² ≥ 5.59 > 1 ≥ (B/s)². For ¼ ≤ s ≤ s₀: 8P/s² ≥ 1.1656 > 0.4164 ≥ (B/s)².
+- 0 < v ≤ v₁ = log(π/2) = 0.45159. |B|/v = 1 + 7Σ_{k≥2}v^{k−1}/k! is convex, from 1 to 2.848. P/v² = 1 + v − ¾v² + ¼v³ − (11/120)v⁴ + …; from ¼v³ on the terms alternate and decrease in modulus (quotients at most 0.37v), so 8P/v² ≥ 8 + 8v − 6v². The function √(8 + 8v − 6v²) is concave, from 2.828 to 3.223. A concave function that is larger than a convex one at both ends is larger in between.
+
+## Fixes demanded by the audits
+All are listed in the errata of the constructor files; no theorem and no step of a proof changes.
+- Part 2: F1 (positivity of 𝒯 for all convex bodies, which was labelled open with numerical support, is false), F2 (sufficiency of 𝒯(K) ≥ −cD was stated without proof), F3 (print the parameters of a formula), F4 (a remark needs the hypothesis "K° is a zonoid"; elementary form of Proposition 6), F5 (examples; reference for ℓ_p ⊂ L¹), F6 (polar projection bodies).
+- Part 3: G1 (independence of the local theorem for n = 3), G2 (formula of Section 7, item 2), G3 (Lemma 2 for even m), G4 (a trace in (5.1)), G5 (numerical values, sign of 𝒯).
+
+## Remarks with one reader only (not on the sheet)
+𝒯(K) denotes the difference that has to be nonnegative in the method of part 2 (`constructor_A2.md`, Section 6; for per_K ≡ 2π, 𝒯(K) ≥ 0 is equivalent to the hypothesis of Proposition 6).
+1. 𝒯(K₀) = 0 if K₀ is the ball with finitely many disjoint pairs of opposite caps cut off, and **𝒯 takes negative values near such bodies**. Example: K₀ = B ∩ [−c,c]³, and in K_ε the unit sphere is replaced by the surface 1 + ε(x₁⁴+x₂⁴+x₃⁴−3/5). The derivative of 𝒯(K_ε) at ε = 0 is 1.6358·10⁻² for c = 0.75 and 3.3213·10⁻² for c = 0.72; at ε = −0.01 the values of 𝒯 are −9.5·10⁻⁵ and −2.56·10⁻⁴, the latter equal to −3.1·10⁻⁵·8πD. These bodies do not have constant section perimeters. So the inequality of Proposition 6 does not hold for all convex bodies, and the open case needs the equation once more. (`audit_hostile_A2.md`, Section 5; `code_audit_A2/negative_T.py`.)
+2. If per_K ≡ 2π and 𝒯(K) ≥ −(8π/200)D, then K = B (`code_audit_A2/verify_variant.py`, rigorous). So a lower bound of this form for all convex bodies would answer N114.
+
+## Known and new
+- *Known.* The generating measure of the polar body as test measure (Busemann–Petty problem and its variants); the classes "polar of a zonoid", "unit ball of a subspace of L¹", "polar projection body" are equal (Minkowski, Bolker, Koldobsky); analytic deformations of the ball in all dimensions (Rusu 2008); origin-symmetric polytopes among themselves in ℝⁿ (Yaskin 2010).
+- *New as far as we can tell.* Theorems 4, 5, 7, Proposition 6, Corollary 8. Searches of 22 December 2026 in both hostile audits.
+
+## What stays open
+1. N114 for a convex body that is neither close to a ball nor close to the polar of a zonoid. For per_K ≡ 2π exactly the inequality avg(1/ρ_K) ≥ 1 + ½D is missing.
+2. The same question in ℝⁿ, n ≥ 4, not close to a ball.
+3. Uniqueness for two convex bodies in ℝ³ that are both close to B in the Hausdorff metric only.
+
+## Record
+Sheet N114 (8 pages): new head line; Section 3 with a summary, Theorem 1 (all dimensions; contains the former Theorem 1), Theorem 2 (unchanged), Theorem 3 (global), proofs, credits, earlier results, open part; two references added. The former remark "a second proof of Theorem 1" is left out, since Theorem 1 now has a proof of its own. `constructor_A2.md`, `constructor_A3.md`: errata. `catalog/openness/D_convex.md`: one line in the block P137-Q3. Index entry prepared for N114. Sheet N115: no change needed (it refers to Theorem 2 of the sheet N114, whose number is unchanged).
+
+---
+
+# Part 1 (recorded 22 December 2026, 07:16 PT): the local question; two-body version for N115
 
 ## Verdict (22 December 2026, 07:16 PT): VERIFIED — the local form of N114 is answered; N114 stays partial
 Definitions: K ⊂ ℝ³ is an origin-symmetric convex body, ρ_K its radial function, per_K(u) the perimeter of K ∩ u^⊥, B the closed unit ball.

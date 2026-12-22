@@ -32,7 +32,7 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov and A.~Volberg, \emph{The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces $K_\theta$}, J. Anal.\ Math.\ \textbf{87} (2002), 385--414; DOI 10.1007/BF02868482; zbMATH 1035.42010 (no arXiv version). Location: \S7 ``Concluding remarks'', item~1, pp.~28--29 of the archived preprint (page numbers refer to the preprint, not the journal).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the source fixes no target. (A)~If $K=XU_1-U_2X$ is compact, then, up to a factor, $X=J_2^*J_1$, where the isometries $J_1$, $J_2$ identify $U_1$, $U_2$ with the restrictions of two unitary operators $V_1$, $V_2$ on one Hilbert space to reducing subspaces; the difference $V_1-V_2$ is compact and has the same rank as $K$. For commutators of finite rank there is an exact criterion for the existence of $X$ in terms of one analytic matrix function. (B)~For every rank $r\ge3$ we disprove Kapustin's conjecture that the averaged wave operators of the past and of the future are asymptotically equal for singular unitary operators (for $r\le2$ this is a theorem of Bessonov), and we show that one of them can exist without the other, also for a measure whose Fourier coefficients tend to zero, which disproves a stronger conjecture of Bessonov and Kapustin --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the source fixes no target. (A)~If $K=XU_1-U_2X$ is compact, then, up to a factor, $X=J_2^*J_1$, where the isometries $J_1$, $J_2$ identify $U_1$, $U_2$ with the restrictions of two unitary operators $V_1$, $V_2$ on one Hilbert space to reducing subspaces; the difference $V_1-V_2$ is compact and has the same rank as $K$. For commutators of finite rank there is an exact criterion for the existence of $X$ in terms of one analytic matrix function. (B)~For every rank $r\ge3$ we disprove Kapustin's conjecture that the averaged wave operators of the past and of the future are asymptotically equal for singular unitary operators (for $r\le2$ this is a theorem of Bessonov), and we show that one of them can exist without the other, also for a measure whose Fourier coefficients tend to zero, which disproves a stronger conjecture of Bessonov and Kapustin. (C)~For the multiplication by $z$ on $L^2(\mu)$ the averages of the past and of the future are asymptotically equal for all bounded $X$ if and only if $\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$; commutators of rank at most five are enough to test this. For every rank $r\ge3$ both averaged wave operators can exist and be different; for the classical Cantor measure they cannot. Open: testing conditions for commutators of rank $\ge2$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,6 +64,8 @@ in the weak operator topology. Every weak limit point $Y$ of these averages is a
 \item \emph{Rank one: existence and description.} By a theorem of Poltoratski \cite[Theorem~1]{Po00}, the spectral type is no obstruction if the spectrum is the whole circle: if $U_1,U_2$ are cyclic singular unitary operators with $\sigma(U_1)=\sigma(U_2)=\mathbb T$, and no nontrivial part of $U_1$ is unitarily equivalent to a part of $U_2$, then there is a \emph{unitary} operator $Z$ with $\operatorname{rank}(ZU_1-U_2Z)=1$. Gamal' describes such operators by multipliers between model spaces. Every cyclic singular unitary operator is unitarily equivalent to a Clark operator $U_\theta=S_\theta+(\cdot,\bar z\theta)\mathbf 1$ on $K_\theta=H^2\ominus\theta H^2$, where $\theta$ is an inner function with $\theta(0)=0$ and $S_\theta$ is the compressed shift. Let $X:K_\theta\to K_\omega$ be bounded with $X^*(\bar z\omega)=\bar z\theta$, and let $XU_\theta=TX$, where $T=S_\omega+(\cdot,\bar z\omega)u$ with $u\in K_\omega$ is a one-dimensional perturbation of $U_\omega$; then $XU_\theta-U_\omega X=(\cdot,\bar z\theta)(u-\mathbf 1)$. By \cite[Theorem~3.5]{Ga20}, $X$ is the multiplication by $g=(u-\omega)/(1-\theta)$. Conversely, let $g$ be a multiplier from $K_\theta$ to $K_\omega$, and let $X$ be the multiplication by $g$. If $X^*(\bar z\omega)\ne0$, then a constant multiple of $X$ satisfies these relations for some $u$ \cite[Theorem~3.6]{Ga20}.
 \item \emph{Rank two.} For every unitary operator $U$ with a nontrivial singular continuous part there is a unitary operator $U_*$ with $\operatorname{rank}(U_*-U)=2$ for which the averages of $U^nU_*^{-n}$, $n\ge0$, have no weak limit (Kapustin \cite{Ka12}). Nevertheless, for singular $U_1,U_2$ and $\operatorname{rank}K\le2$ one has $W_N^--W_N^+\to0$ weakly (Bessonov \cite[Theorem~1]{Be12}), so the averaged wave operators of the past and of the future exist or fail to exist together.
 \item \emph{Kapustin's conjecture} \cite[Conjecture~1.2]{Ka10}, \cite{BK15}: \emph{if $U_1,U_2$ are singular and $\operatorname{rank}K<\infty$, then $W_N^--W_N^+\to0$ in the weak operator topology.} Bessonov and Kapustin \cite{BK15} call the question open for rank three and higher; they point out that the conjecture contains the assertion that one of the averaged wave operators exists as soon as the other does; and they prove the conclusion for Hilbert--Schmidt commutators $K=XU-UX$ on $L^2(\mu)$, where $\mu$ has no atoms and $U$ is the multiplication by $z$, if the kernel $k$ of $K$ is antisymmetric up to a multiplier, $\gamma(z)k(\xi,z)=-\gamma(\xi)k(z,\xi)$ with $\gamma\ne0$ a.e. (In \cite{Ka10} Abel means are used; for bounded sequences this makes no difference, by a theorem of Hardy and Littlewood.) Bessonov and Kapustin also formulate ``a stronger version'' of the conjecture \cite[p.~4 of the arXiv version]{BK15}: if the spectral measure of $U_1$ is absolutely continuous with respect to a Rajchman measure, that is, a measure on $\mathbb T$ whose Fourier coefficients tend to zero, then ``one can expect'' that $U_2^nXU_1^{-n}-U_2^{-n}XU_1^n\to0$ weakly, without averaging.
+\item \emph{Two remarks on the conjecture.} Kapustin expected that the two averaged wave operators are equal whenever both exist \cite[p.~50]{Ka10}. Bessonov and Kapustin ask whether the commutators of Hilbert--Schmidt class whose kernels are symmetric up to a multiplier, $\gamma(z)k(\xi,z)=\gamma(\xi)k(z,\xi)$ with $\gamma\ne0$ a.e., span the set of all commutators for which the averaged wave operators exist \cite[p.~4 of the arXiv version]{BK15}.
+\item \emph{Functions of a perturbation of rank one.} Let $\mu$ be a singular probability measure and $U$ the multiplication by $z$ on $L^2(\mu)$. The operator $V=U-2(\cdot,\bar z)1$ is unitary; up to a unitary equivalence, $U$ and $V$ are two of the Clark operators of one model space. Kapustin used bounded functions $q(V)$ of such perturbations: the commutator with $U$ has rank at most two, and if $\mu$ has no atoms, there are $q$ for which the averages of $U^nq(V)U^{-n}$ have no weak limit \cite[Theorem~4.4]{Ka13}. On a finite-dimensional model space every truncated Toeplitz operator is the sum of a function of one and a function of another given Clark operator (Cima, Ross and Wogen \cite[Theorem~1.18]{CRW08}; see also Sarason \cite[Section~12]{Sa07}).
 \item \emph{Any finite rank: a criterion for existence.} Let $\mu$ be a finite measure on $\mathbb T$, let $k\in L^2(\mu\times\mu)$ be such that $k(\zeta,\zeta)=0$ at every atom $\zeta$ of $\mu$, and let $K$ be the integral operator $(Kh)(z)=\int k(\xi,z)h(\xi)\,d\mu(\xi)$ on $L^2(\mu)$. By a theorem of Kapustin \cite[Theorem~1.1]{Ka15}, there is a bounded $X$ on $L^2(\mu)$ with $X(zf)-zXf=Kf$ for all $f$ if and only if the integral operators with the kernels
 \[
 \frac{\bar\xi-\bar z}{|\xi-z|^2+\varepsilon^2}\,k(\xi,z),\qquad\varepsilon>0,
@@ -73,7 +75,14 @@ are bounded uniformly in $\varepsilon$; and then $X$ is the sum of a multiplicat
 \end{itemize}
 
 \section{Our progress}
-Partial results; the question itself has no fixed target. Part~A describes the operators $X$ for which $XU_1-U_2X$ is compact, and for finite rank it gives a criterion for their existence. Part~B disproves a conjecture on averaged wave operators. Scalar products are linear in the first variable.
+\noindent\textbf{Summary.} \emph{What the source asks:} what can be said about an operator that intertwines two singular unitary operators up to a compact operator, in particular up to an operator of rank one? It fixes no target, and it points to criteria for the boundedness of two-weight Hilbert transforms. \emph{What is known now:} the operators with a compact commutator are described, and for commutators of finite rank there is a criterion for their existence (Part~A); the case of rank one is understood (Section~\ref{sec:prev}); and for the averages that replace the wave operators it is known for which spectral measures the past and the future are always asymptotically equal (Parts~B and~C). \emph{What is open:} for commutators of rank $\ge2$, conditions on the spectral measures for the existence of the operator that can be tested.
+
+After Part~B two questions were open (Section~1.5 of our paper on Part~B). Both are answered in Part~C; $U$ is the multiplication by $z$ on $L^2(\mu)$.
+\begin{itemize}
+\item \emph{Does every singular measure $\mu$ without atoms admit a bounded $X$ on $L^2(\mu)$ with $\operatorname{rank}(XU-UX)=3$ for which $W_N^--W_N^+$ does not tend to zero?} \textbf{No.} If $\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$, where $B(x,r)$ is the arc with the centre $x$ and the length $2r$, then $W_N^--W_N^+\to0$ for \emph{every} bounded $X$, and there are singular measures without atoms with this property. If a measure does not have this property, there is a bounded $X$ with $\operatorname{rank}(XU-UX)\le5$ for which $W_N^--W_N^+$ does not tend to zero.
+\item \emph{Can both averaged wave operators exist and be different, if $U_1$, $U_2$ are singular and $K$ has finite rank?} \textbf{Yes}, for every rank $r\ge3$. For rank at most two this is impossible, by Bessonov's theorem.
+\end{itemize}
+Scalar products are linear in the first variable.
 
 \subsection*{A. Almost intertwiners are overlaps}
 Let $U_1,U_2$ be unitary operators on $\mathcal H_1,\mathcal H_2$, let $X:\mathcal H_1\to\mathcal H_2$ be bounded, and let $K=XU_1-U_2X$. We write $S_p$, $0<p<\infty$, for the Schatten classes, $\operatorname{Re}F=\frac12(F+F^*)$ for a square matrix $F$, and $P_z[M]=\int\frac{1-|z|^2}{|\zeta-z|^2}\,dM(\zeta)$, $|z|<1$, for the Poisson integral of a finite matrix measure $M\ge0$ on $\mathbb T$.
@@ -198,14 +207,106 @@ which is $-ie^{-2}$ for $\rho=1$ and $0$ for $\rho=4$. The part of $X$ that come
 If the $\lambda_m$ decrease fast enough, neither of the two averaged wave operators exists in the first example.
 As far as we can tell, both examples are new; the results on ranks one and two are those of Kapustin and Bessonov quoted in Section~\ref{sec:prev}.
 
-\medskip\noindent\textbf{What this says about the question.} The question of the source has no fixed target. Part~A describes the operators $Z$: up to a factor they are the overlaps of reducing subspaces of two unitary operators with a compact difference; for a commutator of finite rank they are given by (iii), and (ii) decides which commutators occur. For rank two or more a criterion in terms of the spectral measures, like the testing conditions for rank one, is still missing. Part~B decides a precise conjecture that was made later about a substitute for the wave operators. Let $U_1,U_2$ be singular and $K=XU_1-U_2X$. If $\operatorname{rank}K=1$, the averages produce an exact intertwiner $\tilde Z$, the same for the past and for the future, and this is a natural singular substitute for the wave operators (Kapustin). For $\operatorname{rank}K=2$ the limits need not exist (Kapustin), but the averages of the past and of the future are still asymptotically equal (Bessonov). From rank three on this, too, is false in general, even if the spectral measures are Rajchman measures, and it may happen that exactly one of the two averaged wave operators exists; in particular the asymptotic equality is false in general for compact $K$, for trace class $K$ and for Hilbert--Schmidt $K$.
+\subsection*{C. For which spectral measures is the conjecture true, and when can the two averaged wave operators differ?}
+Let $\mu\ne0$ be a finite measure on $\mathbb T$ and let $U$ be the multiplication by $z$ on $L^2(\mu)$. $W_N^\pm$ are the averages of
+Section~\ref{sec:prev} with $U_1=U_2=U$. All limits of operators are taken in the weak operator topology. $B(x,r)$ is the open arc of length $2r$ with the centre $x$.
+\begin{quote}
+\textbf{(i) Criterion.} The following are equivalent:
+\begin{itemize}
+\item[(a)] $W_N^--W_N^+\to0$ for every bounded $X$ on $L^2(\mu)$;
+\item[(b)] $W_N^--W_N^+\to0$ for every bounded $X$ on $L^2(\mu)$ with $\operatorname{rank}(XU-UX)\le5$;
+\item[(c)] $\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$.
+\end{itemize}
+In (b) the number $5$ can be replaced by $3$; this improvement has been checked by one further reader only. No smaller number is possible for singular
+$\mu$: if $\operatorname{rank}(XU-UX)\le2$, then $W_N^--W_N^+\to0$, by Bessonov's theorem.
 
-\medskip\noindent\textbf{Open.} (a) Does every unitary operator with a nontrivial singular continuous part admit an $X$ as in the first statement of Part~B? (b) Can both averaged wave operators exist and be different? (c) Testing conditions, or other conditions on the spectral measures, for the existence of a bounded $X$ with $XU_1-U_2X=\sum_{j=1}^r(\cdot,a_j)b_j$, for singular $U_1,U_2$ and $r\ge2$.
+For two unitary operators $U_1,U_2$ on separable spaces with scalar spectral measures $\mu_1,\mu_2$ the same equivalence holds for
+$X:\mathcal H_1\to\mathcal H_2$ and $\operatorname{rank}(XU_1-U_2X)$, if $\mu$ in (c) is replaced by the restriction of $\mu_1+\mu_2$
+to the set where the densities of both $\mu_1$ and $\mu_2$ are positive. If this restriction is zero, the difference of the averages always tends to zero.
+
+\smallskip
+\textbf{(ii) Examples.} Let $\xi_1,\xi_2,\dots$ be independent, $\xi_j\in\{0,1\}$, $0<P(\xi_j=1)\le\frac12$, $P(\xi_j=1)\to0$ and
+$\sum_jP(\xi_j=1)=\infty$. The law of $e^{ix}$, $x=2\pi\sum_j\xi_j2^{-j}$, is singular, has no atoms and satisfies (c). A singular measure $\mu$ with
+$\liminf_{r\to0}\log\mu(B(x,r))/\log r>0$ on a set of positive $\mu$-measure does not satisfy (c).
+
+\smallskip
+\textbf{(iii) Two different averaged wave operators.} There is a singular probability measure $\mu$ on $\mathbb T$ without atoms such that for
+every $r\ge3$ there is a bounded $X$ on $L^2(\mu)$ with $\operatorname{rank}(XU-UX)=r$ and
+\[
+W_N^-\to I,\qquad W_N^+\to0\qquad(N\to\infty).
+\]
+
+\smallskip
+\textbf{(iv) A necessary condition.} Suppose that $W_N^-$ and $W_N^+$ converge to different limits for some bounded $X$ on $L^2(\mu)$. Then
+for every $K>1$ there is $\varepsilon>0$ with
+\[
+\liminf_{r\to0}\,\mu\{x\in\operatorname{supp}\mu:\ \mu(B(x,Kr))>(1+\varepsilon)\mu(B(x,r))\}>0 .
+\]
+
+\smallskip
+\textbf{(v) Cantor measures.} Let $0<\lambda\le\frac13$ and let $\mu$ be the law of $e^{ix}$, $x=\sum_{i\ge1}\omega_i\lambda^i$, with independent
+$\omega_i\in\{0,1\}$, $P(\omega_i=1)=\frac12$; for $\lambda=\frac13$ the law of $x$ is, up to scaling, the classical Cantor measure. Then (c) fails, so there is a bounded
+$X$ on $L^2(\mu)$ with a commutator of finite rank for which $W_N^--W_N^+$ does not tend to zero. But whenever both averaged wave operators
+exist for a bounded $X$ on $L^2(\mu)$, they are equal.
+
+\smallskip
+\textbf{(vi) A formula for commutators of finite rank.} Let $\mu$ be a singular probability measure, $V=U-2(\cdot,\bar z)1$, and let $\nu$ be the
+spectral measure of the unitary operator $V$ and of the vector $1$. Let $\Phi:L^2(\nu)\to L^2(\mu)$ be the unitary operator that maps $1$ to $1$
+and the multiplication by the variable to $V$, and $\alpha(V)=\Phi\alpha\Phi^*$ for a function $\alpha$. If $X$ is bounded and
+$XU-UX=\sum_{j=1}^r(\cdot,a_j)b_j$, then
+\[
+Xp=(X1)\,p+\sum_{j=1}^rb_j\cdot\alpha_j(V)p\qquad\text{for all trigonometric polynomials }p,
+\]
+where $\alpha_j=\tfrac12\,\overline{\Phi^*Va_j}\in L^2(\nu)$. Conversely, let $m,b_j\in L^2(\mu)$ and $\alpha_j\in L^2(\nu)$, and let $X$ be a bounded
+operator that has on trigonometric polynomials the form $m(U)+\sum_{j=1}^rb_j(U)\alpha_j(V)$. Then $\operatorname{rank}(XU-UX)\le r+1$. If
+the functions $m$, $b_j$, $\alpha_j$ are all bounded, then $W_N^--W_N^+\to0$.
+\end{quote}
+
+\noindent\emph{Comments.} (1)~By (i) and (ii), Kapustin's conjecture is true for some singular continuous spectral measures and false for others. If the
+scalar spectral measure of a unitary operator $U$ satisfies (c), then the averages of the past and of the future are asymptotically equal for all bounded
+$X$, whatever the commutator $XU-UX$ is. (2)~By (iii), the
+expectation of Kapustin that the two averaged wave operators are equal whenever both exist is false for every rank $r\ge3$. The behaviour in (iii) is that of
+$X=I-P_+$ on $L^2(\mathbb T)$, where $P_+$ is the Riesz projection. (3)~By (v), the phenomenon of (iii) does not occur for every measure without (c).
+(4)~By (vi), the bounded operators that commute with $U$ up to an operator of finite rank are exactly the bounded finite sums of products of a
+function of $U$ and a function of $V$; for every counterexample to Kapustin's conjecture at least one of the functions $m$, $b_j$, $\alpha_j$ is
+unbounded. The formula does not decide for which $a_j,b_j$ there is a bounded $X$.
+
+\medskip\noindent\emph{Outline of the proofs.} \emph{(i)} At the scale $1/N$ only pairs of points at distances comparable with $1/N$ matter for
+$W_N^--W_N^+$. Under (c) there are almost none: up to a small part $\mu$ consists of clusters that are much shorter than $1/N$ and whose
+distances are much larger than $1/N$; both averages reproduce the part of $X$ inside the clusters, and the rest is averaged out. Let (c) fail; one
+may assume that $\mu$ is a singular probability measure without atoms. \emph{Rank five:} there are arbitrarily small scales $s$ at which a fixed part of $\mu$ lies
+in arcs $J$ of length $s$ that contain two separated parts $A_J$, $B_J$ of comparable measure. By Hilbert's inequality the kernel $b(\zeta)a(z)/(z-\zeta)$ with
+$b=\sum_J\pm(s/\mu(J))^{1/2}\mathbf 1_{B_J}$ and $a=\sum_J\pm(s/\mu(J))^{1/2}\mathbf 1_{A_J}$ defines a bounded operator for every $\mu$. Its values on
+constants are cancelled by two further pairs of functions, so infinitely many scales can be added by the Cotlar--Stein lemma; the commutator has, in the notation of
+Part~B, the kernel $c(z)-c(\zeta)+\sum_{i=1}^3b_i(\zeta)(a_i(z)-a_i(\zeta))$. \emph{Rank three:} take $V$ and $\nu$ as in (vi). If $T$ is bounded and $TV-VT$ has
+rank one, then $TU-UT$ has rank at most three. In the spectral representation of $V$ let $T$ have the kernel $i\beta(\zeta)\alpha(z)/(1-\zeta\bar z)$ with
+$\alpha,\beta\ge0$. Then $-\operatorname{Im}((W_N^--W_N^+)1,1)$ is, up to $O(1/N)$, an integral of non-negative terms. At a scale where (c) fails,
+local operators of this kind have bounded norms and make a contribution of fixed size. They live on sets whose $\nu$-measure tends to zero,
+because the Herglotz functions of $\mu$ and $\nu$ have the product~$1$; so infinitely many scales can be added again.
+\emph{(iii)} The measure lives on a self-similar Cantor set with two contraction ratios whose logarithms are incommensurable. The kernel of the commutator is
+$c(z)-c(\zeta)+p(\zeta)(q(z)-q(\zeta))$, where $p,q,c$ solve equations that make the values of $X$ on constants small on all scales; this gives the
+boundedness. By the renewal theorem the averages have limits, without oscillation. For $r>3$ one adds a Hilbert--Schmidt operator.
+\emph{(iv)} The Ces\`aro weights can be replaced by smooth weights such that only pairs with $r<|x-y|<Kr$ contribute. If the displayed condition
+fails, there are scales at which almost no such pairs exist. \emph{(v)} For $\lambda<\frac13$ the condition in (iv) fails. For $\lambda=\frac13$ the
+difference $\omega_i(x)-\omega_i(y)$ of the digits is, up to rare exceptions, an odd function of $x-y$ alone, on the scale $3^{-i}$. If the two limits were different, $X$ would
+change the sum of the digits by a fixed mean amount on every scale; Bessel's inequality for the digits excludes this.
+\emph{(vi)} On trigonometric polynomials $\alpha_j(V)U-U\alpha_j(V)=(\cdot,a_j)1-(\cdot,\bar z)\,\overline{za_j}$, and
+$\sum_j\bar a_jb_j=0$ $\mu$-almost everywhere (Kapustin \cite[Theorem~6.1]{Ka10}). So the difference of the two sides of the formula commutes with $U$, and it
+vanishes at $p=1$. For bounded $\alpha$ the operator $\alpha(V)$ is symmetric with respect to the conjugation $f\mapsto\bar z\bar f$, for which $U$ is
+symmetric, too; this exchanges the past and the future. Complete proofs: \texttt{targets/averaged-wave-operators-2/}.
+
+\medskip\noindent\emph{Known and new.} Known are the results on rank one and two (Kapustin, Bessonov), the identity $\sum_j\bar a_jb_j=0$, the pair $U,V$ (Clark), the use of functions of
+$V$ (Kapustin \cite{Ka13}), and for truncated Toeplitz operators on finite-dimensional model spaces a formula like (vi) (Cima, Ross and Wogen \cite{CRW08}). As far as
+we can tell, (i)--(vi) are new. Every statement of Part~C was proved twice, independently, except for the number $3$ in (i).
+
+\medskip\noindent\textbf{What this says about the question.} The question of the source has no fixed target. Part~A describes the operators $Z$: up to a factor they are the overlaps of reducing subspaces of two unitary operators with a compact difference; for a commutator of finite rank they are given by (iii) of Part~A, and (ii) of Part~A decides which commutators occur. For rank two or more a criterion in terms of the spectral measures, like the testing conditions for rank one, is still missing. Part~B decides a precise conjecture that was made later about a substitute for the wave operators. Let $U_1,U_2$ be singular and $K=XU_1-U_2X$. If $\operatorname{rank}K=1$, the averages produce an exact intertwiner $\tilde Z$, the same for the past and for the future, and this is a natural singular substitute for the wave operators (Kapustin). For $\operatorname{rank}K=2$ the limits need not exist (Kapustin), but the averages of the past and of the future are still asymptotically equal (Bessonov). From rank three on this, too, is false in general, even if the spectral measures are Rajchman measures, and it may happen that exactly one of the two averaged wave operators exists, or that both exist and are different; in particular the asymptotic equality is false in general for compact $K$, for trace class $K$ and for Hilbert--Schmidt $K$. Part~C decides for which singular operators it holds for all $X$: this depends only on the spectral measures.
+
+\medskip\noindent\textbf{Open.} (a) Testing conditions, or other conditions on the spectral measures, for the existence of a bounded $X$ with $XU_1-U_2X=\sum_{j=1}^r(\cdot,a_j)b_j$, for singular $U_1,U_2$ and $r\ge2$. (b) For which $\mu$ is there a bounded $X$ on $L^2(\mu)$ for which both averaged wave operators exist and are different? We do not know this, for example, for the measures in (v) of Part~C with $\frac13<\lambda<\frac12$. (c) The question of Bessonov and Kapustin on symmetric kernels in Section~\ref{sec:prev}.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\raggedright\smallskip\noindent Audit records: \texttt{targets/almost-intertwiners-rank-r/AUDIT.md} (Part~A), \texttt{targets/singular-almost-intertwiners/AUDIT.md} (Part~B).\\
-Paper on Part~B: Curated by Paata Ivanisvili, \emph{Almost intertwiners of singular unitary operators and a conjecture of Kapustin} (\texttt{paper/almost-intertwiners-singular/main.pdf}, version~1.1, 16~pp.; paper final, passed two independent paper audits). It was written before Part~A was found; version~1.1 adds a note on it. Its example with $X=I$ has rank six.\par}
+{\raggedright\smallskip\noindent Audit records: \texttt{targets/almost-intertwiners-rank-r/AUDIT.md} (Part~A), \texttt{targets/singular-almost-intertwiners/AUDIT.md} (Part~B), \texttt{targets/averaged-wave-operators-2/AUDIT.md} (Part~C).\\
+Paper on Part~B: Curated by Paata Ivanisvili, \emph{Almost intertwiners of singular unitary operators and a conjecture of Kapustin} (\texttt{paper/almost-intertwiners-singular/main.pdf}, version~1.1, 16~pp.; paper final, passed two independent paper audits). It was written before Parts~A and~C were found; version~1.1 adds a note on Part~A. The two questions of its Section~1.5 are answered in Part~C. Its example with $X=I$ has rank six.\par}
 
 \begin{thebibliography}{99}
 \bibitem{NV02} F.~Nazarov and A.~Volberg, \emph{The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces $K_\theta$}, J. Anal.\ Math.\ \textbf{87} (2002), 385--414; DOI 10.1007/BF02868482.
@@ -223,6 +324,9 @@ Paper on Part~B: Curated by Paata Ivanisvili, \emph{Almost intertwiners of singu
 \bibitem{Ka12} V.~V. Kapustin, \emph{Averaged wave operators on singular spectrum}, Funktsional.\ Anal.\ i Prilozhen.\ \textbf{46} (2012), no.~2, 24--36; English transl., Funct.\ Anal.\ Appl.\ \textbf{46} (2012), no.~2, 100--109; DOI 10.1007/s10688-012-0016-2.
 \bibitem{Be12} R.~V. Bessonov, \emph{The past and future wave operators on the singular spectrum}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{389} (2011), 5--20; English transl., J. Math.\ Sci.\ \textbf{182} (2012), no.~5, 587--594; DOI 10.1007/s10958-012-0763-x; arXiv:1106.5203.
 \bibitem{BK15} R.~Bessonov and V.~Kapustin, \emph{Averaged wave operators and complex-symmetric operators}, Complex Anal.\ Oper.\ Theory \textbf{10} (2016), no.~6, 1213--1226; DOI 10.1007/s11785-015-0496-1; arXiv:1504.03820.
+\bibitem{Ka13} V.~V. Kapustin, \emph{Cauchy-type integrals and singular measures}, Algebra i Analiz \textbf{24} (2012), no.~5, 72--93; English transl., St.\ Petersburg Math.\ J. \textbf{24} (2013), no.~5, 743--757; DOI 10.1090/S1061-0022-2013-01263-5.
+\bibitem{CRW08} J.~A. Cima, W.~T. Ross and W.~R. Wogen, \emph{Truncated Toeplitz operators on finite dimensional spaces}, Oper.\ Matrices \textbf{2} (2008), no.~3, 357--369; DOI 10.7153/oam-02-21.
+\bibitem{Sa07} D.~Sarason, \emph{Algebraic properties of truncated Toeplitz operators}, Oper.\ Matrices \textbf{1} (2007), no.~4, 491--526; DOI 10.7153/oam-01-29.
 \bibitem{Cl72} D.~N. Clark, \emph{One dimensional perturbations of restricted shifts}, J. Analyse Math.\ \textbf{25} (1972), 169--191; DOI 10.1007/BF02790036.
 \bibitem{Al98} A.~B. Aleksandrov, \emph{Isometric embeddings of coinvariant subspaces of the shift operator}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{232} (1996), 5--15; English transl., J. Math.\ Sci.\ \textbf{92} (1998), no.~1, 3543--3549; DOI 10.1007/BF02440138.
 \bibitem{BBK11} A.~Baranov, R.~Bessonov and V.~Kapustin, \emph{Symbols of truncated Toeplitz operators}, J. Funct.\ Anal.\ \textbf{261} (2011), no.~12, 3437--3456; DOI 10.1016/j.jfa.2011.08.005; arXiv:1009.5123 (whose numbering is used here).

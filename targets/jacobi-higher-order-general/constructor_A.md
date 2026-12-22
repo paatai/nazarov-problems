@@ -29,7 +29,7 @@ Not covered: other positions of the zeros, zeros at ±2, multiplicities larger t
 >
 >  (1/C)(M(G)+Σ(G)) ≤ F(G) ≤ C(M(G)+Σ(G)), and Σ_i(|h_i|³+|μ_i|³+|k_i|³) ≤ C(M(G)+Σ(G)).
 
-*General blocks.* If the A_i are only close to I, let A_i = P_iV_i be the polar decomposition (P_i = (A_iA_i^T)^{1/2}, V_i orthogonal), O_i = I for i ≤ i_1 (left of the perturbation), O_{i+1} = V_i^TO_i, Ã_i = O_i^TA_iO_{i+1} = O_i^TP_iO_i and B̃_i = O_i^TB_iO_i. Then Ã_i is symmetric positive definite, and G̃ with these blocks is unitarily equivalent to G by diag(O_i), so F(G̃) = F(G). Theorem A applies to G̃. The matrices S̃_i are given by the original blocks:
+*General blocks.* If the A_i are only close to I, let A_i = P_iV_i be the polar decomposition (P_i = (A_iA_i^T)^{1/2}, V_i orthogonal), O_i = I for i ≤ i_1 (left of the perturbation), O_{i+1} = V_i^TO_i, Ã_i = O_i^TA_iO_{i+1} = O_i^TP_iO_i and B̃_i = O_i^TB_iO_i. Then Ã_i is symmetric positive definite (Ã_i = I if A_i = I), |Ã_i−I| ≤ C|A_i−I|, and the block Jacobi matrix G̃ with these blocks is G conjugated by diag(O_i). So tr Φ(G̃)_{ii} = tr Φ(G)_{ii} for every i, |det Ã_i| = |det A_i|, and F(G̃) = F(G). Theorem A applies to G̃. The matrices S̃_i are given by the original blocks:
 
 (1.1) S̃_i = O_i^T[(R_{i−1}−L_i)²+B_i²]O_i, L_i = (A_iA_i^T)^{1/2}, R_i = (A_i^TA_i)^{1/2}, so tr S̃_i³ = tr[(R_{i−1}−L_i)²+B_i²]³.
 
@@ -157,4 +157,65 @@ Here tr Se_i² ≥ 0 and tr Sw_iw_i^T = tr w_i^TSw_i ≥ 0. The other terms with
 
 By (4.1) F(G) = ½Q; the last statement of Theorem A is Lemma 4. ∎
 
-(The constant ⅛ is attained asymptotically: for constant alternating coefficients A_i = I−½(−1)^iz, B_i = (−1)^iy with commuting small symmetric z, y, M(G) is of higher order and Q/Σ(G) → ⅛ per site.)
+*Remark (the constant).* For A_i = (I−¼y²)^{1/2}−½(−1)^iz, B_i = (−1)^iy with small commuting symmetric z, y (constant in i, so not a finite perturbation), X_i = Y_i = Z_i = 0, μ_i = W_i = 0, h_i = −¼(z²+y²) = −¼S_i, and the density of Q is −8tr h_i³+O(|h_i|⁴) = ⅛tr S_i³+O(|S_i|⁴). Cutting such a sequence off smoothly far away costs only a bounded amount of M(G), so the lower bound cannot hold with a constant larger than ⅛. The numerical minima in Section 9 are of this type.
+
+---
+
+## 8. From blocks to J
+
+Let A_m := m T_m⁴U_m².
+
+**Lemma 6.** Φ_{A_m} = Φ∘T_m+const (Φ = x⁶/6−x⁴/2−x²) and a_0(A_m) = 4m. If J is a two-sided Jacobi matrix with finitely many p_n ≠ 1, q_n ≠ 0, then H_{A_m}(J) = F(T_m(J)), where T_m(J) is written in blocks of size m.
+
+*Proof.* For z ∉ [−2,2] let √(z²−4) ~ z at ∞. Since (1/π)∫_{−2}^2√(4−t²)/(t−z)dt = √(z²−4)−z, the formula for Φ_A' in Section 2 gives Φ_A'(z) = A(z)√(z²−4)+(1/π)∫_{−2}^2A(t)√(4−t²)/(z−t)dt = A(z)√(z²−4)+a_0/z+O(z^{−2}). So Φ_A' is the polynomial part of A(z)√(z²−4) at ∞, and −a_0 is the coefficient of 1/z.
+Let z = w+1/w, |w| > 1, W = w^m, t = T_m(z) = W+1/W. Then U_m(z) = (W−1/W)/(w−1/w), √(z²−4) = w−1/w, dz = (w−1/w)dw/w, √(t²−4) = W−1/W, dt = (W−1/W)dW/W and dW/W = m dw/w. Hence A_m(z)√(z²−4)dz = t⁴(W−1/W)²dW/W = t⁴√(t²−4)dt, i.e. A_m(z)√(z²−4) = t⁴√(t²−4)T_m'(z). As a_0(x⁴) = (1/π)∫x⁴√(4−x²)dx = 4, t⁴√(t²−4) = Φ'(t)−4/t+O(t^{−2}). Now T_m'(z)/T_m(z) = m/z+O(z^{−3}) and T_m'(z)/T_m(z)² = O(z^{−2}); so A_m(z)√(z²−4) = (Φ∘T_m)'(z)−4m/z+O(z^{−2}), and Φ∘T_m is a polynomial. This proves the first claim.
+T_m has leading coefficient 1, and T_m(S+S^{−1}) = S^m+S^{−m}. So T_m(J_0) is the free block matrix G_0, and T_m(J) is a finite perturbation of it; (T_m(J))_{n,n+m} = p_{n+1}⋯p_{n+m} (one path), and A_i is lower triangular with these diagonal entries, so Σ_ilog det A_i = mΣ_nlog p_n. Therefore H_{A_m}(J) = Σ_n[Φ(T_m(J))−Φ(T_m(J_0))]_{nn}−4mΣ_nlog p_n = F(T_m(J)). ∎
+
+**Lemma 7 (truncation).** Let p_n → 1, q_n → 0. For n_0 < N let J^{(n_0,N)} be the two-sided matrix with the coefficients p_n, q_n for n_0 ≤ n < N and 1, 0 otherwise, and let J(N) be the half-line truncation of Section 2. Then |Λ_{A_m}(J(N))−H_{A_m}(J^{(n_0,N)})| ≤ C(J,n_0) for all N > n_0.
+
+*Proof.* By [NPVY, (10)], Λ_{A_m}(J(N)) = Σ_{k≥0}([Φ_{A_m}(J(N))−Φ_{A_m}(J_0)]_{kk}−a_0log p_{k+1}). For k ≥ d := deg Φ_{A_m} the k-th term is a fixed function of the coefficients with indices at distance ≤ d from k, the same as for two-sided matrices. So the terms with k ≥ n_0+d agree with those of J^{(n_0,N)}, whose terms with k < n_0−d vanish; the remaining boundedly many terms and Σ_{k≤n_0}log p_k are bounded by C(J,n_0). ∎
+
+*Proof of Theorem B.* **Step 0.** Λ_A(J) < ∞ ⟺ Λ_{A_m}(J) < ∞ for J ∈ 𝒥. Put h = log(√(4−x²)/(2πσ'_ac)). Since log⁺t ≤ t, the negative part of h is integrable against A√(4−x²), so Λ_A(J) < ∞ iff ∫_{−2}^2h⁺A√(4−x²)dx < ∞ and Σ_XF_A < ∞. A and A_m have the same zeros in [−2,2] with the same multiplicities and do not vanish at ±2, so A/A_m lies between two positive constants on [−2,2]; near ±2 both F_A(x) and F_{A_m}(x) are comparable with |x∓2|^{3/2}, and only finitely many points of X lie outside a neighbourhood of [−2,2].
+
+**Step 1.** *Notation for truncations.* Let p_n → 1, q_n → 0. All entries of T_m(J')−T_m(J_0) are polynomials without constant term in the numbers p_n−1, q_n of J'; so if i_0 is large, all blocks of T_m(J) with i ≥ i_0 and all blocks of T_m(J^{(n_0,N)}), n_0 = i_0m, N > n_0, are so close to I and 0 that Theorem A applies to their gauged versions. Let G' = T_m(J^{(n_0,N)}), O'_i its gauge (O'_i = I for i → −∞) and G̃' the gauged matrix. The blocks A_i, B_i of G' coincide with those of T_m(J) for i_0+1 ≤ i ≤ N/m−3 (they depend only on coefficients with indices in [im−m,im+2m)), they are I and 0 for i < i_0−1 and i > N/m+1, and the boundedly many others are bounded. For i_0+1 ≤ i ≤ N/m−2 the recursions for O'_i and for the gauge O_i of T_m(J) agree, so O'_i = O_iQ with a fixed orthogonal Q; hence Ã'_i = Q^TÃ_iQ, B̃'_i = Q^TB̃_iQ for i_0+1 ≤ i ≤ N/m−3. Therefore
+
+(8.1) M(G̃')+Σ(G̃') = Σ_{i_0+3≤i≤N/m−5}(|X̃_i|²+|Ỹ_i|²+|Z̃_i|²+tr S̃_i³)+O(1),
+
+with the terms of J on the right and a bound for O(1) that does not depend on N (each term involves the blocks i−2, …, i+2; conjugation by Q changes no norm and no trace; the other terms are boundedly many and bounded). And by Lemma 6, F(G̃') = F(G') = H_{A_m}(J^{(n_0,N)}).
+
+**Step 2 (necessity).** Let Λ_A(J) < ∞. By [D], p_n → 1 and q_n → 0. By Step 0 and [NPVY, Theorem 1.4], the series for Λ_{A_m}(J) converges; Λ_{A_m}(J(N)) differs from its partial sums by boundedly many bounded terms near N, so it is bounded, and by Lemma 7 and Step 1 F(G̃') ≤ C uniformly in N. Theorem A bounds the left side of (8.1), and N → ∞ gives the condition of Theorem B.
+
+**Step 3 (sufficiency).** Let p_n → 1, q_n → 0 and let the sum in Theorem B be finite. By (8.1) M(G̃')+Σ(G̃') ≤ C uniformly in N, so F(G̃') ≤ C by Theorem A, sup_NΛ_{A_m}(J(N)) < ∞ by Lemma 7, Λ_{A_m}(J) < ∞ by [NPVY, Corollary 2.3], and Λ_A(J) < ∞ by Step 0. ∎
+
+*Proof of the corollaries.* 1. For m = 1, A_i = p_{i+1} > 0, V_i = 1, no gauge is needed. In the notation of the recorded proof of Theorem 8 (l_n = p_{n+1}p_{n+2}−1, k_n = 2−p_n²−p_{n+1}²−q_n², m_n = (−1)^np_{n+1}(q_n+q_{n+1}), 4δ_n = (p_n−p_{n+1})²+q_n²): h_i = l_i, μ_i = −m_i, S_i = 4δ_i, and X_i, Y_i, Z_i agree up to sign. So the condition is X, Y, Z ∈ ℓ², δ ∈ ℓ³ (p_n → 1, q_n → 0 follow from it, see that proof). 2. The zeros of T_2 = x²−2 are ±√2, that of U_2 = x is 0. 3. If A ≤ CA_m near [−2,2], then Λ_{A_m}(J) < ∞ implies Λ_A(J) < ∞ (same argument as in Step 0; F_A ≤ CF_{A_m} near ±2); the converse case is the same with A_m and A exchanged. ∎
+
+---
+
+## 9. Numerical checks (evidence only; no proof uses them)
+
+- `code_A/check_identities.py` (output `check_identities.txt`): Lemma 2(1)–(7) for random 3×3 blocks and the algebra of Lemma 5(iii), (iv), up to rounding (≤ 3·10^{−14}).
+- `code_A/block_ratio.py` (`block_ratio.txt`): the exact formula Q = M+ΣC_i+R agrees with traces of the full matrices (relative error 10^{−15}); the ratio Q/(M+Σ), minimized and maximized over symmetric blocks with entries ≤ 0.1 in absolute value: m = 2, 80 blocks: [0.144, 1.99]; m = 3, 24 blocks: [0.171, 1.75]. The minimizers are long plateaus of the type of the remark at the end of Section 7 (limit ⅛ for small amplitudes).
+- `code_A/check_translation.py` (`check_translation.txt`): H_{A_m}(J) = F(T_m(J)) for random finite perturbations J, m = 1, 2, 3, with Φ_{A_m} and a_0 computed from the definition (agreement to about 13 digits; a_0 = 4, 8, 12); (1.1) and the invariance of M and Σ under the gauge to machine precision.
+
+---
+
+## 10. What the condition means, and what is not covered
+
+*At the zeros.* The block S_i is quadratic in the first-order perturbation of the blocks of T_m(J). A wave of J at the frequency of a zero x_k of T_m changes T_m(J) to first order with the factor T_m'(x_k) ≠ 0, so tr S_i³ controls its amplitude in ℓ⁶ (multiplicity 4: exponent μ+2 = 6). At a zero of U_m one has T_m' = mU_m = 0, the first-order part vanishes, and the condition comes from M. Example (m = 2, zero at 0): p_n = 1+½c(−1)^n, q_n = 0, constant small c. Then J²−2 has the entries G_{nn} = c²/2, G_{n,n+1} = 0, G_{n,n+2} = 1−c²/4; A_i = (1−c²/4)I, B_i = (c²/2)I, S_i = (c⁴/4)I, X_i = (2c²−c⁴/2)I. So M gives the exponent 4 and S_i a weaker one, as Theorem 2 of the sheet predicts for a double zero.
+*Form of the condition.* X̃, Ỹ, Z̃ ∈ ℓ² is (r2) for A_m with quadratic (and higher) corrections built in: linearly, the terms are second differences of the blocks of T_{2m}(J). So for this family the exact condition consists of finitely many local (real-analytic) expressions in ℓ² and ℓ³; the opposite statement, that no such finite set of local conditions exists, is false for these weights.
+
+*What the method needs.* The folding G = T_m(J), K = 2−G² = −T_{2m}(J), makes the density of H_{A_m} a cubic polynomial in the entries of a block matrix whose free part is S^m+S^{−m}. The only polynomials P for which P(S+S^{−1}) is a free block matrix are ±T_m: P(2cos φ) = ±2cos mφ. So the zeros of multiplicity 4 must be the zeros of one T_m, and the other points 2cos(kπ/m) then have multiplicity 2.
+*Other weights with zeros of multiplicity 4.* For BV sequences Theorem 6 of the sheet decides the frozen part, which is positive for every A. In regions where the amplitudes vary on their natural scale the density changes sign, and one needs a coercivity estimate for the effective energy that survives localization: at an interior zero of multiplicity 4 an energy of the type of the fifth NLS integral, at ±2 the KdV energy 𝓗 of `targets/jacobi-higher-order-criterion` (numerically coercive: minima 0.0060–0.0065 of the normalized quotient in three boxes). Theorem A provides this estimate for the Chebyshev family through the exact identity (7).
+
+## 11. Literature and credit
+
+The model for the scalar part (trace formula, interpolation inequality, sign from the averaged relation, truncation) is proof B of Theorem 8 of the sheet, recorded in `targets/jacobi-simon-counterpart-2/blind_reconstruction_B.md`. The idea to use T_m(J) goes back to NPVY for A = U_m² (condition: T_m(J)−T_m(J_0) Hilbert–Schmidt) and to Damanik–Killip–Simon (periodic matrices as block Jacobi matrices). New as far as I can tell: Theorem A for m ≥ 2 (a Killip–Simon type estimate for matrix-valued Jacobi matrices with weight x⁴), the identity (7), and Theorem B for m ≥ 2, in particular the first exact condition for all J ∈ 𝒥 with more than one zero of multiplicity 4.
+
+## 12. Steps an auditor should attack hardest
+
+1. Lemma 1: the path count for non-commuting blocks, in particular 6tr μ_iμ_{i+1}Λ_i^T and the antisymmetric part of Λ_i in the quadratic terms.
+2. Lemma 2(4), (7): the sign (−1)^{i+1} cancels in [w_i,s_i]; the identity for |P|².
+3. Lemma 4: the order of the estimates (s, b by interpolation; then a, h, σ, W, w, μ, k, Λ).
+4. Lemma 5(ii)–(iv): that every remaining cubic term has a factor X, Y or Z; the summation by parts for W_{i−2}²−W_i².
+5. Step 1 of the proof of Theorem B: the gauges of J and of its truncations differ by a constant rotation.
+6. Lemma 6: Φ_A' is the polynomial part of A(z)√(z²−4), with NPVY's normalization.

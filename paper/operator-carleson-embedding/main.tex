@@ -1,0 +1,788 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Testing conditions for the Carleson embedding of vector-valued Hardy spaces},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Pb}{\mathbf{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ovl}{\overline}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Testing conditions for vector-valued Carleson embeddings]{Testing conditions for the Carleson embedding\\ of vector-valued Hardy spaces}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B30, 46E40; Secondary 30H10, 47B35, 47B38}
+\keywords{Carleson embedding theorem, operator-valued measure, vector-valued Hardy space, reproducing kernel thesis, test functions, $T(1)$ theorem, dimensional growth, bidisc}
+
+\begin{abstract}
+Let $\mu$ be a measure on the unit disc whose values are positive operators on a Hilbert space $H$ of dimension $d\le\infty$, and let $C(\mu)$ be the best constant in the embedding $\int(d\mu f,f)\le C(\mu)\|f\|^2$ of the Hardy space $H^2(H)$. Nazarov, Treil and Volberg asked in 1997 which measures satisfy $C(\mu)<\infty$. It is known that Carleson's box condition, that is, the test on the reproducing kernels, determines $C(\mu)$ only up to a factor $\log^2d$, and that this is sharp. We study what other tests can do. Testing all bounded analytic functions on Carleson boxes suffices in every dimension. On the other hand, every family of at most $\exp(\exp(d^{1-\eps}))$ test functions that is fixed in advance loses a factor $c_\eps\log^2d$, and so does every condition on $\mu$ that does not distinguish $\mu$ from its transpose or from its mirror image. If one tests the adjoint of the embedding operator on the characteristic functions of boxes, as in a $T(1)$ theorem, then the loss is exactly of order $\log d$. In the bidisc, where the Carleson measures of $H^2$ are a scalar special case of the problem, testing the adjoint operator on rectangles is not sufficient. The question of Nazarov, Treil and Volberg remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\D$ be the unit disc, $\T$ the unit circle and $m$ the normalized arc length on $\T$. For an arc $I\subset\T$ let $|I|=m(I)$, and let
+\[
+Q_I=\{z\in\D:\ z/|z|\in I,\ |z|\ge1-|I|\},\qquad Q_\T=\D,
+\]
+be the Carleson box over $I$. By Carleson's embedding theorem a finite positive measure $\nu$ on $\D$ satisfies $\int|f|^2d\nu\le C\|f\|^2$ for all $f$ in the Hardy space $H^2$ if and only if $\nu(Q_I)\le C'|I|$ for all arcs $I$.
+
+Let $H$ be a separable Hilbert space with the inner product $(\cdot,\cdot)$, linear in the first argument, and the norm $|\cdot|$, and let $d=\dim H\le\infty$. An \emph{operator measure} on $\D$ is a function $\mu$ on the Borel subsets of $\D$ whose values are bounded positive operators on $H$, such that $(\mu(\cdot)x,y)$ is a complex measure for all $x,y\in H$. If $d<\infty$, we take $H=\C^d$ and speak of a \emph{matrix measure}. Let $H^2(H)$ be the Hardy space of the analytic functions $f=\sum_{k\ge0}z^kx_k$ with $\|f\|^2=\sum|x_k|^2<\infty$. For a polynomial $f$ the formula
+\[
+(d\mu f,f)=\sum_{j,k}z^j\bar z^k\,d(\mu x_j,x_k)
+\]
+defines a positive measure on $\D$, and the definition extends to all analytic functions $f:\D\to H$; see Section~\ref{ss:conv}. We put
+\[
+C(\mu)=\sup\Bigl\{\int_\D(d\mu f,f):\ f\in H^2(H),\ \|f\|\le1\Bigr\}\in[0,\infty],\qquad \Int(\mu)=\sup_I\frac{\|\mu(Q_I)\|}{|I|}.
+\]
+So $\mu$ gives an embedding of $H^2(H)$ if and only if $C(\mu)<\infty$. Nazarov, Treil and Volberg \cite{NTV} showed that Carleson's theorem does not hold for infinite dimensional $H$, and they asked \cite[Section~4, question~4]{NTV}:
+\begin{quote}
+How can one characterize measures, which provide an embedding for analytic vector valued functions only?
+\end{quote}
+
+For finite $d$ the following is known. With absolute positive constants $c$ and $C$,
+\begin{equation}\label{eq:known}
+c\,\Int(\mu)\le C(\mu)\le C\log^2(d+1)\,\Int(\mu),
+\end{equation}
+and the power of the logarithm is best possible \cite{NTV,Ka,Go,NPTV}; see Section~\ref{ss:known}. The first inequality is the test on the functions $x/(1-\bar\lambda z)$, $x\in\C^d$, $\lambda\in\D$. We say that a test, or a condition on $\mu$, \emph{loses} a factor $L$ if it determines $C(\mu)$ only up to the factor $L$. So the box condition, which is the test on the reproducing kernels, loses a factor $\log^2d$, and no less. A test with a loss that does not depend on $d$ would answer the question. We ask what natural tests and natural conditions can achieve.
+
+\subsection{Results}
+In the whole paper $c$ and $C$ are absolute positive constants, which may change from line to line, and $c_\eps>0$ depends only on $\eps$.
+
+\begin{theorem}\label{thm:suff}
+For every $H$ and every operator measure $\mu$,
+\[
+c\,C(\mu)\ \le\ \sup_F\sup_I\frac1{|I|}\int_{Q_I}(d\mu F,F)\ \le\ C\,C(\mu),
+\]
+where $F$ runs over all analytic functions $F:\D\to H$ with $|F(z)|\le1$ for all $z$. It is enough to take those $F$ for which $|F|=1$ almost everywhere on $\T$.
+\end{theorem}
+
+This is an elementary consequence of the scalar theorem; we state it because it shows which class of test functions is large enough. If one takes only constant functions $F$, one gets $\Int(\mu)$. The next theorem says that between these two classes there is little room. Functions in $L^2(\T;\C^d)$ are extended to $\D$ by the Poisson integral.
+
+\begin{theorem}\label{thm:small}
+For every $\eps\in(0,1)$ there is $c_\eps>0$ such that the following holds for every integer $d\ge2$. Let $T$ be a subset of the unit ball of $L^2(\T;\C^d)$ that is covered by at most $\exp(\exp(d^{1-\eps}))$ balls of radius $1/d$ in the metric
+\begin{equation}\label{eq:metric}
+\sup\{|f(z)-g(z)|:\ |z|\le1-e^{-d}\}.
+\end{equation}
+Then there is a matrix measure $\mu$, a finite sum of point masses of rank one in $\{|z|\le1-e^{-d}\}$, such that
+\[
+\int(d\mu f,f)\le1\quad\text{for all }f\in T,\qquad\text{but}\qquad C(\mu)\ge c_\eps\log^2d.
+\]
+\end{theorem}
+
+So a family of test functions of this size, if it is fixed in advance, is not better than the reproducing kernels. The double exponent is sharp up to $\eps$: the whole unit ball of $H^2(\C^d)$ is covered by $\exp(\exp(Cd))$ such balls (Lemma~\ref{lem:ball}). For comparison, the set of all normalized kernels times unit vectors is covered by $\exp(Cd^2)$ balls (Remark~\ref{rem:kernels}). There is a version for families of operator functions.
+
+\begin{theorem}\label{thm:N}
+For every $\eps\in(0,1)$ there is $c_\eps>0$ such that the following holds for all integers $1\le N\le d$, $d\ge2$. Let $\cT$ be a set of analytic functions $\Theta$ on $\D$ whose values are contractions $\C^N\to\C^d$, and suppose that $\cT$ is covered by at most $\exp(\exp(d^{1-\eps}))$ balls of radius $1/d$ in the metric $\sup\{\|\Theta(z)-\Theta'(z)\|:|z|\le1-e^{-d}\}$. Then there is a matrix measure $\mu$ with
+\[
+\int(d\mu\,\Theta g,\Theta g)\le\|g\|^2\quad\text{for all }\Theta\in\cT,\ g\in H^2(\C^N),\qquad\text{but}\qquad C(\mu)\ge c_\eps\Bigl(\frac{\log d}{\log(N+1)}\Bigr)^2.
+\]
+\end{theorem}
+
+For $N=1$ this says that a scalar factor costs nothing: the family of all functions $hF$, with $F$ from a small set of functions bounded by $1$ and with an arbitrary $h$ in the unit ball of $H^2$, loses as much as the family of the functions $F$. A rational function $\Theta$ with values in the $d\times d$ matrices is called \emph{inner} if it has no poles in $\ovl\D$ and is unitary on $\T$. For a unit vector $x$ the function $F=\Theta x$ is then one of the test functions of Theorem~\ref{thm:suff}. By the following corollary such functions of low degree do not suffice.
+
+\begin{corollary}\label{cor:examples}
+\textup{(a)} Let $\eps\in(0,1)$, let $d\ge d_0(\eps)$ and $k\le\exp(d^{1-\eps})$, and let $\cF$ be one of the following sets: the set of all functions $\Theta x$, where $|x|=1$ and $\Theta$ is a rational inner $d\times d$ matrix function of McMillan degree at most $k$; or the set of all functions $z^{N_1}z^{N_2}\cdots z^{N_k}x$, where $|x|=1$ and $N_1,\dots,N_k$ are self-adjoint $d\times d$ matrices with spectrum in $\{0,1,2,\dots\}$. Then there is a matrix measure $\mu$ with $\int|h|^2(d\mu F,F)\le\|h\|^2$ for all $F\in\cF$ and all $h\in H^2$, but $C(\mu)\ge c_\eps\log^2d$.
+
+\textup{(b)} Let $\dim H=\infty$ and let $T$ be a subset of the unit ball of $H^2(H)$. Suppose that for some $\eps\in(0,1)$ there are pairwise orthogonal subspaces $H_1,H_2,\dots$ of $H$ of finite dimensions $d_i\to\infty$ such that for every $i$ the orthogonal projections of the functions $f\in T$ to $H_i$ form a set that satisfies the hypothesis of Theorem~\ref{thm:small} with $d=d_i$. Then there is an operator measure $\mu$ with $\sup_{f\in T}\int(d\mu f,f)<\infty$ and $C(\mu)=\infty$.
+\end{corollary}
+
+The next theorem concerns conditions on $\mu$ instead of test functions. Fix an orthonormal basis of $H$. Let $\ovl\mu(E)$ be the operator whose matrix is the complex conjugate of the matrix of $\mu(E)$; this is the transposed measure. Let $\mu^\vee(E)=\mu(\{z:\bar z\in E\})$ be the mirror image of $\mu$.
+
+\begin{theorem}\label{thm:sym}
+\textup{(a)} $C(\mu^\vee)=C(\ovl\mu)$ for every operator measure $\mu$.
+
+\textup{(b)} For every $d\ge2$ there is an explicit matrix measure $\mu$ with $C(\ovl\mu)=C(\mu^\vee)\le10$ and $C(\mu)\ge c\log^2d$.
+
+\textup{(c)} Let $S$ be a function on the set of all $d\times d$ matrix measures such that $S(\ovl\mu)=S(\mu)$ for all $\mu$, or $S(\mu^\vee)=S(\mu)$ for all $\mu$. If $S(\mu)\le C(\mu)\le L\,S(\mu)$ for all $\mu$, then $L\ge c\log^2d$.
+
+\textup{(d)} If $\dim H=\infty$, there is an operator measure $\mu$ with $C(\ovl\mu)=C(\mu^\vee)<\infty$ and $C(\mu)=\infty$.
+\end{theorem}
+
+By \eqref{eq:known} the function $S=c\Int$ satisfies $S\le C(\cdot)\le L\,S$ with $L\le C\log^2(d+1)$. So the box condition is optimal, up to a constant, among all conditions with one of these two symmetries. The first symmetry holds for every quantity formed from the eigenvalues and traces of real linear combinations of the operators $\mu(E)$ and from the norms and singular values of noncommutative polynomials with real coefficients of these operators: if $J$ is the conjugation of $H$ that belongs to the basis, then $\ovl\mu(E)=J\mu(E)J$. It also holds for every quantity that depends only on the set of the scalar measures $(\mu(\cdot)e,e)$, $|e|=1$, without the labels $e$, because $(\ovl\mu(E)e,e)=(\mu(E)Je,Je)$. The second symmetry holds for every supremum or packing constant that is formed from the operators $\mu(E)$ over a system of sets $E$ that is symmetric about the real axis, such as boxes, unions of boxes, or trees of boxes. Hence a characterization must see the orientation of the disc together with the complex structure of $H$. Part~(d) is due to Rydhe \cite[Corollary~1.11]{Ry1}.
+
+In a $T(1)$ theorem one tests an operator and its adjoint. For a matrix measure $\mu$ let $J_\mu:H^2(\C^d)\to L^2(\mu)$ be the embedding, defined on polynomials if $C(\mu)=\infty$. For bounded Borel functions $g$ its adjoint is
+\begin{equation}\label{eq:adj}
+(J_\mu^*g)(\zeta)=\int_\D\frac{d\mu(z)g(z)}{1-\bar z\zeta},\qquad (J_\mu^*g,f)=\int(d\mu\,g,f)\quad(f\text{ a polynomial}).
+\end{equation}
+Let $A(\mu)$ be the least constant $A\in[0,\infty]$ such that
+\[
+\|J_\mu^*(\one_{Q_I}x)\|^2\le A\,(\mu(Q_I)x,x)\qquad\text{for all arcs $I$ and all }x\in\C^d.
+\]
+
+\begin{theorem}\label{thm:adj}
+For every $d$ and every matrix measure $\mu$,
+\[
+c\,\Int(\mu)\le A(\mu)\le C(\mu)\le C\log(d+1)\,A(\mu).
+\]
+The factor $\log(d+1)$ cannot be replaced by $o(\log d)$.
+\end{theorem}
+
+So the test of the adjoint operator on boxes loses exactly a factor $\log d$. The lower bound for the loss is a general fact: up to a constant, the loss of the adjoint test is at least the square root of the loss of the box condition (Lemma~\ref{lem:sqrt}).
+
+A scalar special case of the problem is the description of the Carleson measures of the bidisc. If $\nu$ is a finite positive measure on $\D^2$ and $H=H^2(\D)$ in the second variable, then $H^2(H)=H^2(\D^2)$, and $(\mu(E)g,h)=\int_{E\times\D}g(w)\ovl{h(w)}\,d\nu(z,w)$ defines (if it is bounded) an operator measure with $\int(d\mu f,f)=\int|f|^2d\nu$. Let $C_2(\nu)$ be the best constant in $\int|f|^2d\nu\le C_2(\nu)\|f\|^2$, $f\in H^2(\D^2)$, and let $J_\nu:H^2(\D^2)\to L^2(\nu)$ be the embedding.
+
+\begin{theorem}\label{thm:bidisc}
+For every $D\ge2$ there is a finite positive measure $\nu$ on $\{|z|\le1-e^{-D},\ |w|\le1-e^{-D}\}$ such that
+\[
+\|J_\nu^*\one_{Q_I\times Q_J}\|^2\le\nu(Q_I\times Q_J)\quad\text{for all arcs }I,J,\qquad\text{but}\qquad C_2(\nu)\ge c\,(\log D)^{1/2}.
+\]
+\end{theorem}
+
+So for the Carleson measures of $H^2(\D^2)$ it does not suffice to test the adjoint operator on rectangles.
+
+\subsection{What was known}\label{ss:known}
+\emph{The estimate \eqref{eq:known}.} For averages over dyadic arcs in place of the values $f(z)$ the upper bound was proved by Nazarov, Treil and Volberg \cite{NTV} and by Katz \cite{Ka}. The proof in \cite{NTV} carries over to $H^2$; for the convenience of the reader we give it in Appendix~\ref{s:app}. In \cite{NTV} it was also shown that some dependence on $d$ is necessary, and the sharp order $\log^2d$ was found by Goldberg \cite{Go} and by Nazarov, Pisier, Treil and Volberg \cite{NPTV}; the latter paper treats Poisson extensions, see \cite[Proposition~1.2]{Ry2}. (There the square root of our $C(\mu)$ is considered.) Theorem~\ref{thm:sym}(b) contains another proof of the sharpness. The use of lacunary frequencies together with Hilbert's matrix, on which our examples are based, is classical in this subject; see \cite{DP}.
+
+\emph{Criteria with an auxiliary function.} Treil \cite{Tr} observed that embedding operators of this kind are in essence vectorial Hankel operators. With the theorem of Page \cite{Pa}, by which such an operator is bounded if and only if it has a bounded symbol, one obtains criteria that hold in every dimension and ask for the existence of a bounded analytic operator function. Rydhe \cite{Ry1} calls such descriptions ``of an abstract nature''. They are not conditions on $\mu$ that can be tested, and we do not discuss them here.
+
+\emph{Test functions.} We did not find Theorem~\ref{thm:suff} in print. For positive dyadic operators with values in Banach lattices the analogous condition, in which one tests with all functions bounded by $1$ and not only with constants, is studied by H\"anninen \cite{Ha}, who extends a result of Scurry quoted there. For another embedding, of $H^t$ into $\ell^t(H^2)$, an unrefereed preprint \cite{Ma} shows that outer functions built from finitely many Poisson kernels suffice as test functions, and that no fixed number of kernels does. We know of no earlier result like Theorems~\ref{thm:small} and~\ref{thm:N}, in which the size of the family of test functions is compared with the dimension.
+
+\emph{Analytic and antianalytic functions.} By complex conjugation $C(\ovl\mu)$ is the best constant of the embedding of the antianalytic functions. Whether the embeddings of analytic and of antianalytic functions are equivalent was asked in \cite{NTV,NPTV}, and Rydhe \cite[Corollary~1.11]{Ry1} answered this in the negative. This is part~(d) of Theorem~\ref{thm:sym}. New are the order $\log^2d$, the explicit measure, and the consequence~(c) for conditions on $\mu$.
+
+\emph{Adjoint tests.} Blasco and Pott \cite[Theorem~2.4]{BP} proved that the square of the norm of an operator-valued dyadic paraproduct is comparable to a multiplier norm of its sweep plus the square of a strong $\mathrm{BMO}$ norm. Together with \cite{NTV,Ka} this gives a dyadic analogue of the upper bound in Theorem~\ref{thm:adj}. For $H^2$ this bound is new as far as we know.
+
+\emph{The bidisc.} For separately harmonic functions the measures were characterized by Chang \cite{Ch} by a condition on open sets, and the condition on rectangles is not sufficient, by an example of Carleson \cite{Ca}. Chalmoukis and Dayan \cite{CD} showed that the condition on rectangles is not sufficient for $H^2(\D^2)$ either, by symmetrization with respect to $w\mapsto\bar w$, and they write that ``a complete characterization of Carleson measures for the holomorphic Hardy spaces in higher dimensions has yet to emerge''. According to an unrefereed preprint of Limani, Perfekt and Rydhe \cite{LPR} the condition on open sets is not necessary for $H^2(\D^2)$. The measure in Theorem~\ref{thm:bidisc} is built on a binary tree whose vertices are numbered in two depth-first orders; this device is from \cite{LPR}. By Lemma~\ref{lem:sqrt2}, the qualitative part of Theorem~\ref{thm:bidisc} is a short consequence of the result in \cite{CD}.
+
+\subsection{Ideas of the proofs}
+\emph{Theorem~\ref{thm:suff}.} Every $f\in H^2(H)$ is a product $f=hF$ of a scalar outer function $h$ with $|h|=|f|$ on $\T$ and a function $F$ bounded by $1$. So $\int(d\mu f,f)=\int|h|^2(d\mu F,F)$, and one can apply Carleson's theorem to the scalar measure $(d\mu F,F)$.
+
+\emph{Theorems~\ref{thm:small} and~\ref{thm:N}.} Divide $\T$ into $L^j$ equal arcs of generation $j$, for $j=1,\dots,n$, where $n$ is a small power of $d$ and $\log L$ is about $d^{1-\eps/2}$. Attach to every arc $K$ an independent Gaussian vector $u_K\in\C^d$. The measure $\mu$ has an atom for every arc $J$, namely the square of the linear form
+\[
+y\ \mapsto\ \sum_{j<l}\frac1{l-j}\,\zeta_J^{-n_j}(y,u_{K_j}),
+\]
+where $l$ is the generation of $J$, $\zeta_J$ its centre, $K_j\supset J$ the arc of generation $j$, and $n_1\ll n_2\ll\cdots$ are lacunary frequencies. The function $n^{-1/2}\sum_jz^{n_j}u_{K_j}$, suitably smoothed, supplies the missing phases, so that the full triangular part of Hilbert's matrix $(1/(l-j))$ appears; this gives $C(\mu)\ge c\log^2n$. A function $F$ with $|F|\le1$ that is fixed in advance can profit from the vectors of the \emph{past}, that is, of the generations $j<k$, on a box of generation $k$. But there only a corner of Hilbert's matrix enters, which is bounded; this step is deterministic and holds for every $F$. From the vectors of the \emph{future} it cannot profit, because it is independent of them. Since every arc contains $L^2$ arcs of the second next generation, the exceptional probability is about $\exp(-dL^2/n)$. So one measure serves $\exp(L^2)$ functions $F$ at the same time.
+
+\emph{Theorem~\ref{thm:sym}.} For $\mu$ one uses the same rows with $u_{K_j}=e_j$, on $d-1$ circles. If one takes the complex conjugates of the phases, then each frequency of $f$ sees only a corner of Hilbert's matrix.
+
+\emph{Theorem~\ref{thm:adj}.} Let $M$ be the Green potential of $\mu$. Green's formula for $(Mf,f)$ bounds $\int(d\mu f,f)$ by $C\Int(\mu)\|f\|^2$ plus $\|f\|$ times the square root of $\int(d\kappa f,f)$, where $\kappa=(\partial M)^*(\partial M)\log\frac1{|z|}\,dA$ up to a constant. The test of the adjoint operator controls the analytic part of $(\partial M)x$ on boxes, and H\"ormander's estimate for $\dbar$ controls the rest; so $\Int(\kappa)\le C A(\mu)\Int(\mu)$. Now \eqref{eq:known} for $\kappa$ costs a factor $\log^2d$, but under a square root.
+
+\subsection{What remains open}
+The question of \cite{NTV} asks for a condition on $\mu$, and we do not give one. The results say that such a condition, with constants independent of $\dim H$, can be neither symmetric in the sense of Theorem~\ref{thm:sym}, nor a test on a small family of functions that is fixed in advance, nor the test of the adjoint operator on boxes. Tests on functions that depend on $\mu$ are not excluded. Already for the Carleson measures of $H^2(\D^2)$ no characterization is known.
+
+\subsection{Organization}
+Section~\ref{s:prel} contains conventions and standard facts. Theorem~\ref{thm:suff} is proved in Section~\ref{s:suff}. The random measure is constructed in Section~\ref{s:random}, and Theorems~\ref{thm:small}, \ref{thm:N} and Corollary~\ref{cor:examples} are proved in Section~\ref{s:small}. Sections~\ref{s:sym}, \ref{s:adj} and~\ref{s:bidisc} contain the proofs of Theorems~\ref{thm:sym}, \ref{thm:adj} and~\ref{thm:bidisc}.
+
+\section{Conventions and standard facts}\label{s:prel}
+
+\subsection{Conventions}\label{ss:conv}
+Let $\mu$ be an operator measure. For fixed $x$, $(\mu(\cdot)x,x)$ is a finite positive measure of total mass at most $\|\mu(\D)\||x|^2$. For polynomials $f=\sum z^jx_j$, $g=\sum z^ky_k$ with coefficients in $H$ let $(d\mu f,g)=\sum_{j,k}z^j\bar z^kd(\mu x_j,y_k)$. To see that $(d\mu f,f)$ is a positive measure we compress $\mu$ to the span $H_0$ of the coefficients of $f$. The compression is a matrix measure; it has the form $N\,d\tau$, where $\tau$ is its trace and $N\ge0$ a density, and $(d\mu f,f)=(Nf,f)\,d\tau$. For a compact set $K\subset\D$ the function $f\mapsto(\int_K(d\mu f,f))^{1/2}$ is a seminorm on the polynomials, and for $f=z^jx$ it is at most $\|\mu(\D)\|^{1/2}|x|\max_K|z|^j$. So for an analytic function $f:\D\to H$ with the Taylor polynomials $f_n$ the measures $(d\mu f_n,f_n)$ converge on every compact set in total variation; the limit is a positive measure on $\D$, which we denote by $(d\mu f,f)$. If $h$ is a scalar analytic function, then
+\begin{equation}\label{eq:hF}
+(d\mu\,hF,hF)=|h|^2(d\mu F,F)
+\end{equation}
+for analytic $F:\D\to H$, because this holds for polynomials. For matrix measures $(d\mu f,g)$ is defined in the obvious way for all locally bounded Borel functions $f$, $g$. For $\xi,\eta\in\C^d$ let $\xi\eta^*$ be the matrix $y\mapsto(y,\eta)\xi$.
+
+All arcs are half-open or equal to $\T$. For an arc $I$ let $\zeta_I$ be its centre ($\zeta_\T=1$), and
+\[
+z_I=(1-|I|)\,\zeta_I .
+\]
+The \emph{distance} of two points of $\T$ is always the length, with respect to $m$, of the shorter arc between them; it is at most $\frac12$. If $t$ is the distance of $\zeta$ and $\zeta'$, then $|\zeta-\zeta'|=2\sin\pi t\in[4t,2\pi t]$.
+
+\subsection{Kernels}
+For $z\in Q_I$ we have
+\begin{equation}\label{eq:kern}
+\re(1-\bar z_Iz)\ge|I|,\qquad |1-\bar z_Iz|\le6|I|,\qquad|I|\le1-|z_I|^2\le2|I| .
+\end{equation}
+Indeed $|\bar z_Iz|\le1-|I|$, and if $z=\varrho\zeta$, $|\zeta|=1$, then $|1-\bar z_Iz|\le1-(1-|I|)\varrho+|1-\bar\zeta_I\zeta|\le2|I|+\pi|I|$. For $\lambda\in\D$ and $x\in H$ the function $k_\lambda x$, $k_\lambda(z)=(1-\bar\lambda z)^{-1}$, satisfies $(f,k_\lambda x)=(f(\lambda),x)$ for $f\in H^2(H)$ and $\|k_\lambda x\|^2=|x|^2/(1-|\lambda|^2)$.
+
+Let $P_z(\zeta)=(1-|z|^2)/|\zeta-z|^2$ be the Poisson kernel. Let $h=1-|z|$ and let $t$ be the distance of $\zeta$ from $z/|z|$. Then $|\zeta-z|\ge h$ and $2|\zeta-z|\ge|\zeta-z/|z||\ge4t$, so
+\begin{equation}\label{eq:poisson}
+P_z(\zeta)\le\frac{8h}{(h+2t)^2}.
+\end{equation}
+
+\subsection{The scalar theorem and Hilbert's matrix}
+We use Carleson's theorem in the following form \cite[Theorem~I.5.6]{Ga}: \emph{if $\nu$ is a finite positive measure on $\D$ and $\nu(Q_I)\le K|I|$ for all arcs $I$, then $\int|f|^2d\nu\le CK\|f\|^2$ for all $f\in L^2(\T)$, extended by the Poisson integral.} We also use that Hilbert's matrix $(1/(p+q-1))_{p,q\ge1}$ has the norm $\pi$ on $\ell^2$, and hence on $\ell^2(\C^d)$. So for every integer $k$ the corner
+\begin{equation}\label{eq:hilbert}
+\Bigl(\frac1{l-j}\Bigr)_{l\ge k,\ j<k}
+\end{equation}
+of the matrix $(1/(l-j))_{l>j}$ has norm at most $\pi$, and so has every matrix whose entries are bounded in modulus by the entries of \eqref{eq:hilbert}. We write $H_l=\sum_{s=1}^l\frac1s$, $H_0=0$, so $\log(l+1)\le H_l\le1+\log l$ for $l\ge1$.
+
+\subsection{Factorization}
+\begin{lemma}\label{lem:fact}
+Let $f\in H^2(H)$, $f\ne0$. Then $f=hF$, where $h\in H^2$ is a scalar outer function with $\|h\|=\|f\|$, $F:\D\to H$ is analytic, $|F(z)|\le1$ for all $z\in\D$, and $|F|=1$ almost everywhere on $\T$.
+\end{lemma}
+\begin{proof}
+For a unit vector $e$ with $(f,e)\not\equiv0$ we have $\log|(f,e)|\in L^1(\T)$ and $\log|(f,e)|\le\log|f|\le|f|$, so $\log|f|\in L^1(\T)$. Let $h$ be the outer function with $|h|=|f|$ almost everywhere on $\T$; then $h\in H^2$ and $\|h\|=\|f\|$. For all unit vectors $e$ and $z\in\D$,
+\[
+\log|(f(z),e)|\le\int\log|(f,e)|P_z\,dm\le\int\log|f|\,P_z\,dm=\log|h(z)| .
+\]
+So $|f(z)|\le|h(z)|$, and $F=f/h$ has the stated properties.
+\end{proof}
+
+\section{Bounded functions suffice}\label{s:suff}
+\begin{proof}[Proof of Theorem~\ref{thm:suff}]
+Let $F$ be analytic, $|F|\le1$, let $I$ be an arc, and let $k=(1-|z_I|^2)^{1/2}k_{z_I}$, so $\|k\|=1$. By \eqref{eq:kern}, $|k|^2\ge1/(36|I|)$ on $Q_I$. The function $kF$ belongs to $H^2(H)$ and $\|kF\|\le1$. By \eqref{eq:hF},
+\[
+\int_{Q_I}(d\mu F,F)\le36|I|\int_\D|k|^2(d\mu F,F)=36|I|\int_\D(d\mu\,kF,kF)\le36|I|\,C(\mu).
+\]
+This is the second inequality. For the first one let $K$ be the supremum over the functions $F$ with $|F|=1$ almost everywhere on $\T$. Let $f\in H^2(H)$, $f\ne0$, and $f=hF$ as in Lemma~\ref{lem:fact}. The measure $\nu=(d\mu F,F)$ satisfies $\nu(Q_I)\le K|I|$ for all arcs, and it is finite if $K<\infty$. By Carleson's theorem and \eqref{eq:hF}, $\int(d\mu f,f)=\int|h|^2d\nu\le CK\|h\|^2=CK\|f\|^2$.
+\end{proof}
+
+For constant $F$ the theorem gives $c\Int(\mu)\le C(\mu)$, the first inequality in \eqref{eq:known}.
+
+\section{The random measure}\label{s:random}
+
+In this section we prove the following proposition.
+
+\begin{proposition}\label{prop:main}
+For every $\eps\in(0,1)$ there is $d_0(\eps)$ such that the following holds for all $d\ge d_0(\eps)$. Let $n=\lfloor d^{\eps/8}\rfloor$, and let $\cF$ be a set of at most $\exp(2\exp(d^{1-\eps}))$ functions $F:\D\to\C^d$, each of which is the Poisson integral of a function on $\T$ that is bounded by $1$. Then there is a matrix measure $\mu$, a finite sum of point masses of rank one in $\{|z|\le1-e^{-d}\}$, such that
+\begin{enumerate}
+\item[(i)] $\int_{Q_I}(d\mu F,F)\le C|I|$ for all $F\in\cF$ and all arcs $I$;
+\item[(ii)] $C(\mu)\ge c\log^2n$;
+\item[(iii)] $\tr\mu(Q_I)\le10n|I|$ for all arcs $I$.
+\end{enumerate}
+\end{proposition}
+
+We fix $\eps$. ``For large $d$'' means: for $d\ge d_0(\eps)$ with a suitable $d_0(\eps)$.
+
+\subsection{The construction}
+Let $n=\lfloor d^{\eps/8}\rfloor$, $L=\lceil\exp(d^{1-\eps/2})\rceil$ and $n_j=\lceil L^{j+1/2}\rceil$. For $j=0,1,\dots,n$ let $\cA_j$ be the partition of $\T$ into $L^j$ arcs of length $L^{-j}$, such that each partition refines the preceding one. We say that the arcs in $\cA_j$ have generation $j$. If $J\in\cA_l$ and $j\le l$, let $J^{(j)}$ be the arc of $\cA_j$ that contains $J$. Let $\cA=\cA_1\cup\dots\cup\cA_n$, so $\#\cA\le2L^n$.
+
+A \emph{standard} complex Gaussian variable has the density $\pi^{-1}e^{-|t|^2}$ on $\C$; its square modulus has the exponential law of mean $1$. Let $u_K$, $K\in\cA$, be independent random vectors in $\C^d$, $u_K=d^{-1/2}g_K$, where the coordinates of $g_K$ are independent standard complex Gaussian variables. Let
+\[
+\theta=\Bigl(\frac{8n\log L}d\Bigr)^{1/2}\le4\,d^{-3\eps/16}\qquad(d\text{ large}),
+\]
+and let $\cG$ be the event that $\frac12\le|u_K|^2\le2$ for all $K\in\cA$ and $|(u_K,u_{K'})|\le\theta$ for all $K\ne K'$ in $\cA$.
+
+\begin{lemma}\label{lem:good}
+$\Pb(\cG)\to1$ as $d\to\infty$. For large $d$ the following holds on $\cG$: if $K_1,\dots,K_s\in\cA$ are different and $s\le n$, then
+\begin{equation}\label{eq:gram}
+\sum_{i=1}^s|(y,u_{K_i})|^2\le3|y|^2\quad(y\in\C^d),\qquad\Bigl|\sum_{i=1}^sa_iu_{K_i}\Bigr|^2\le3\sum_{i=1}^s|a_i|^2\quad(a_i\in\C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The variable $d|u_K|^2$ is a sum of $d$ independent exponential variables of mean $1$. By Chernoff's bound the probability that $|u_K|^2\notin[\frac12,2]$ is at most $2e^{-d/6}$. Since $n\log L=O(d^{1-3\eps/8})$, the sum of these probabilities over $K\in\cA$ tends to $0$. Given $u_{K'}$ with $|u_{K'}|^2\le2$, the variable $(u_K,u_{K'})$ is Gaussian with $\E|(u_K,u_{K'})|^2=|u_{K'}|^2/d\le2/d$, so its modulus exceeds $\theta$ with probability at most $\exp(-d\theta^2/2)=L^{-4n}$. There are at most $4L^{2n}$ pairs $K,K'$. This proves the first claim. On $\cG$ the Gram matrix of $u_{K_1},\dots,u_{K_s}$ has diagonal entries at most $2$ and off-diagonal entries of modulus at most $\theta$; so its norm is at most $2+n\theta\le3$ for large $d$, because $n\theta\le4d^{-\eps/16}$. Both inequalities in \eqref{eq:gram} follow.
+\end{proof}
+
+For $J\in\cA_l$, $2\le l\le n$, let $R_J:\C^d\to\C$ be the linear form
+\begin{equation}\label{eq:RJ}
+R_Jy=\sum_{j=1}^{l-1}\frac1{l-j}\,\zeta_J^{-n_j}\,(y,u_{J^{(j)}}).
+\end{equation}
+We call $J$ \emph{good} if for every $j$ with $1\le j<l$ the distance of $\zeta_J$ from the end points of $J^{(j)}$ is at least $L^{-j-1/4}$. For each $j$, at most a fraction $4L^{-1/4}$ of the arcs in $\cA_l$ violates this. Hence the good arcs in $\cA_l$ have a total length of at least $1-4nL^{-1/4}$. We put
+\begin{equation}\label{eq:mu}
+\mu=\sum_{l=2}^n\ \sum_{J\in\cA_l\text{ good}}|J|\,R_J^*R_J\,\delta_{z_J},\qquad\text{that is,}\qquad\int(d\mu f,f)=\sum_J|J|\,|R_Jf(z_J)|^2 .
+\end{equation}
+This is a finite sum of point masses of rank one. As $1-|z_J|=|J|\ge L^{-n}\ge e^{-d}$ for large $d$, the measure lives on $\{|z|\le1-e^{-d}\}$.
+
+\emph{Proof of \textup{(iii)} on $\cG$.} By \eqref{eq:gram}, $\tr R_J^*R_J\le3\sum_{s\ge1}s^{-2}<5$. If $z_J\in Q_I$, then $\zeta_J\in I$ and $|J|\le|I|$. So for each $l$ the arcs $J\in\cA_l$ with $z_J\in Q_I$ have total length at most $|I|+L^{-l}\le2|I|$, or there are none. This proves (iii).
+
+\subsection{The lower bound}\label{ss:lower}
+We prove (ii) on $\cG$. For $1\le j\le n$ let $v_j$ be the function on $\T$ with $v_j=u_K$ on $K$ for $K\in\cA_j$. Let $s_j=\lfloor n_j/2\rfloor$, and let
+\[
+\Phi_s(e^{2\pi it})=\sum_{|q|<s}\Bigl(1-\frac{|q|}s\Bigr)e^{2\pi iqt}=\frac1s\Bigl(\frac{\sin\pi st}{\sin\pi t}\Bigr)^2\le\frac1{4st^2}\qquad(0<|t|\le\tfrac12)
+\]
+be Fej\'er's kernel. Put $p_j=v_j*\Phi_{s_j}$, so $|p_j|\le\sqrt2$, and $g_j(\zeta)=\zeta^{n_j}p_j(\zeta)$. This is a polynomial in $\zeta$ with frequencies in $[n_j/2,3n_j/2]$. For different $j$ these intervals are disjoint, so the analytic polynomial $f_0=n^{-1/2}\sum_{j=1}^ng_j$ satisfies $\|f_0\|^2=n^{-1}\sum_j\|p_j\|^2\le2$.
+
+Let $J\in\cA_l$ be good, $l\ge2$. If $i<l$, then by Bernstein's inequality
+\[
+|g_i(z_J)-g_i(\zeta_J)|\le|J|\cdot\tfrac32n_i\sqrt2\le6L^{i+1/2-l}\le6L^{-1/2}.
+\]
+The distance of $\zeta_J$ from the end points of $J^{(i)}$ is at least $\tau=L^{-i-1/4}$, and $s_i\ge n_i/3$; hence
+\[
+|p_i(\zeta_J)-u_{J^{(i)}}|\le2\sqrt2\int_{|t|>\tau}\Phi_{s_i}\,dt\le\frac{\sqrt2}{s_i\tau}\le5L^{-1/4}.
+\]
+If $i\ge l$, then $z^{-\lceil n_i/2\rceil}g_i(z)$ is a polynomial that is bounded by $\sqrt2$ on $\T$, so $|g_i(z_J)|\le\sqrt2(1-L^{-l})^{n_i/2}\le\sqrt2\exp(-\frac12L^{1/2})$. Together,
+\begin{equation}\label{eq:f0}
+n^{1/2}f_0(z_J)=\sum_{i=1}^{l-1}\zeta_J^{n_i}u_{J^{(i)}}+e_J,\qquad|e_J|\le12\,nL^{-1/4}.
+\end{equation}
+By \eqref{eq:RJ} and the definition of $\cG$, for large $d$,
+\begin{align*}
+n^{1/2}|R_Jf_0(z_J)|
+&\ge\sum_{j<l}\frac{|u_{J^{(j)}}|^2}{l-j}-\sum_{j<l}\frac1{l-j}\sum_{i<l,\,i\ne j}|(u_{J^{(i)}},u_{J^{(j)}})|-\sqrt5\,|e_J|\\
+&\ge\tfrac12H_{l-1}-n\theta H_{l-1}-27\,nL^{-1/4}\ \ge\ \tfrac14H_{l-1}.
+\end{align*}
+Therefore
+\[
+2\,C(\mu)\ge\int(d\mu f_0,f_0)\ge(1-4nL^{-1/4})\,\frac1{16n}\sum_{l=2}^nH_{l-1}^2\ge c\log^2n .
+\]
+
+\subsection{One function and one arc}\label{ss:one}
+Let $F$ be the Poisson integral of a function on $\T$ with values in $\C^d$ that is bounded by $1$. We assume that $F$ is \emph{fixed}, that is, it does not depend on the vectors $u_K$. Let $I\in\cA_k$, $0\le k\le n$, and
+\[
+S(F,I)=\sum_{l=\max(k,2)}^n\ \sum_{J\in\cA_l,\,J\subset I}|J|\,|R_JF(z_J)|^2 .
+\]
+
+\begin{lemma}\label{lem:one}
+There is an absolute constant $C_1$ such that for large $d$
+\[
+\Pb\bigl(\cG\cap\{S(F,I)>C_1|I|\}\bigr)\le\exp\Bigl(-\frac{dL^2}{4n}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+For $J\in\cA_l$, $J\subset I$, we split the sum \eqref{eq:RJ} for $R_JF(z_J)$ into $p_J+q_J+r_J$, where $p_J$ contains the terms with $j<k$ (the past), $q_J$ those with $j\in\{k,k+1\}$, and $r_J$ those with $j\ge k+2$ (the future); always $1\le j<l$. Then $|R_JF(z_J)|^2\le3(|p_J|^2+|q_J|^2+|r_J|^2)$.
+
+\emph{One matrix for all generations.} Since $F$ is a Poisson integral, the Cauchy--Schwarz inequality gives $|(F(z),y)|^2\le\int P_z|(F,y)|^2dm$, that is, $F(z)F(z)^*\le\int P_zFF^*dm$. So for $l\ge k$
+\[
+G_l:=\sum_{J\in\cA_l,\,J\subset I}|J|\,F(z_J)F(z_J)^*\le\int W_lFF^*dm,\qquad W_l=\sum_{J\in\cA_l,\,J\subset I}|J|\,P_{z_J}.
+\]
+Let $h=L^{-l}$. By \eqref{eq:poisson}, $|J|P_{z_J}(\zeta)\le8(1+2t_J/h)^{-2}$, where $t_J$ is the distance of $\zeta$ from $\zeta_J$. For every integer $s\ge0$ at most two of the numbers $t_J$ lie in $[sh,(s+1)h)$. So $W_l\le16\sum_{s\ge0}(1+2s)^{-2}=2\pi^2<20$. If $\zeta$ has the distance $t>0$ from $I$, then each of the $|I|/h$ terms is at most $2h^2/t^2$, and $W_l(\zeta)\le2|I|h/t^2\le2|I|^2/t^2$. Hence $W_l\le W$ for all $l\ge k$, where $W=\min(20,2|I|^2/t^2)$ depends only on $I$. So
+\begin{equation}\label{eq:G}
+G_l\le G:=\int W\,FF^*dm\quad\text{for all }l\ge k,\qquad\tr G\le\int W\,dm\le64|I| .
+\end{equation}
+
+\emph{The past.} Here $k\ge2$. For $j<k$ we have $J^{(j)}=I^{(j)}$; we write $u_j=u_{I^{(j)}}$. As $\zeta_J\in I$,
+\[
+|\zeta_J^{-n_j}-\zeta_I^{-n_j}|\le2\pi n_j|I|\le13L^{j+1/2-k}\le13L^{-1/2}.
+\]
+Hence $p_J=(F(z_J),w_l)+p_J'$ with $w_l=\sum_{1\le j<k}\frac1{l-j}\zeta_I^{n_j}u_j$ and $|p_J'|\le20L^{-1/2}(1+\log n)$. By \eqref{eq:G},
+\[
+\sum_{J\in\cA_l,\,J\subset I}|J|\,|(F(z_J),w_l)|^2=(G_lw_l,w_l)\le|G^{1/2}w_l|^2=\Bigl|\sum_{1\le j<k}\frac1{l-j}\,\zeta_I^{n_j}G^{1/2}u_j\Bigr|^2 .
+\]
+We sum over $l\ge k$. The matrix $(1/(l-j))_{l\ge k,\,j<k}$ has norm at most $\pi$, see \eqref{eq:hilbert}. So on $\cG$ the sum is at most
+\[
+\pi^2\sum_{1\le j<k}|G^{1/2}u_j|^2=\pi^2\tr\Bigl(G\sum_{1\le j<k}u_ju_j^*\Bigr)\le\pi^2\Bigl\|\sum_{1\le j<k}u_ju_j^*\Bigr\|\tr G\le C|I|
+\]
+by \eqref{eq:gram} and \eqref{eq:G}. The terms $p_J'$ contribute at most $400n(1+\log n)^2L^{-1}|I|\le|I|$. So $\sum|J||p_J|^2\le C|I|$ on $\cG$, for every $F$.
+
+\emph{The generations $k$ and $k+1$.} On $\cG$ we have $|(F(z_J),u_K)|^2\le2$ for all $K$. So $|q_J|^2\le4(l-k)^{-2}+4(l-k-1)^{-2}$, where the first term is present only if $k\ge1$ and $l>k$, and the second one only if $l>k+1$. For each $l$ the arcs $J\in\cA_l$ in $I$ have total length $|I|$. So $\sum|J||q_J|^2\le C|I|$.
+
+\emph{The future.} Let $X=\sum|J||r_J|^2$. This is a nonnegative quadratic form in the vectors $u_K=d^{-1/2}g_K$, where $K\subset I$ has generation at least $k+2$; so $X=d^{-1}(Bg,g)$ with a matrix $B\ge0$ that depends only on $F$ and $I$, and with $g=(g_K)$. For arbitrary vectors $w_K$ in the place of $u_K$, the Cauchy--Schwarz inequality and $|F|\le1$ give
+\[
+\sum_J|J|\Bigl|\sum_{k+2\le j<l}\frac1{l-j}\zeta_J^{-n_j}(F(z_J),w_{J^{(j)}})\Bigr|^2\le\frac{\pi^2}6\sum_K|w_K|^2\sum_{J\subset K}|J|\le2nL^{-2}|I|\sum_K|w_K|^2,
+\]
+because $\sum_{J\subset K}|J|\le n|K|$ and $|K|\le L^{-2}|I|$. So $\|B\|\le2nL^{-2}|I|$. Since $\E|(F(z_J),u_K)|^2=|F(z_J)|^2/d\le1/d$, we have $\tr B=d\,\E X\le\frac{\pi^2}6n|I|\le2n|I|$. If $\lambda_1,\lambda_2,\dots$ are the eigenvalues of $B$, then $(Bg,g)$ has the law of $\sum_i\lambda_i|\gamma_i|^2$ with independent standard complex Gaussian variables $\gamma_i$, and $\E\exp(t|\gamma_i|^2)=(1-t)^{-1}\le e^{1.4t}$ for $0\le t\le\frac12$. Let $\lambda=2\|B\|$; we may assume $\lambda>0$. Then for $s>0$
+\[
+\Pb\bigl((Bg,g)\ge2\tr B+s\bigr)\le\exp\Bigl(\frac{1.4\tr B}\lambda-\frac{2\tr B+s}\lambda\Bigr)\le e^{-s/\lambda}.
+\]
+For large $d$ we have $2\tr B\le4n|I|\le d|I|$. With $s=d|I|$ we get
+\begin{equation}\label{eq:tail}
+\Pb(X\ge2|I|)\le\exp\Bigl(-\frac{d|I|}{2\|B\|}\Bigr)\le\exp\Bigl(-\frac{dL^2}{4n}\Bigr).
+\end{equation}
+This is the only place where we use that $F$ does not depend on the vectors $u_K$. The three estimates prove the lemma.
+\end{proof}
+
+\subsection{End of the proof of Proposition~\ref{prop:main}}
+There are at most $2L^n$ arcs in $\cA_0\cup\dots\cup\cA_n$. By Lemma~\ref{lem:one} the probability that $\cG$ occurs and $S(F,I)>C_1|I|$ for some $F\in\cF$ and some such arc $I$ is at most
+\[
+\exp\bigl(2\exp(d^{1-\eps})\bigr)\cdot2L^n\cdot\exp\Bigl(-\frac{dL^2}{4n}\Bigr),
+\]
+and this tends to $0$ as $d\to\infty$, because $L^2\ge\exp(2d^{1-\eps/2})$ and $n\log L\le d$. So for large $d$ there is an outcome in $\cG$ with $S(F,I)\le C_1|I|$ for all $F\in\cF$ and all these arcs. For this outcome (ii) and (iii) have been proved. To prove (i) let $I'$ be any arc. If $|I'|<L^{-n}$, then $Q_{I'}$ contains no atom of $\mu$. Otherwise let $k$ be the smallest integer with $0\le k\le n$ and $L^{-k}\le|I'|$. If $z_J\in Q_{I'}$, $J\in\cA_l$, then $L^{-l}=|J|\le|I'|$, so $l\ge k$, and $J$ is contained in an arc $I\in\cA_k$ that meets $I'$. These arcs $I$ have total length at most $|I'|+2L^{-k}\le3|I'|$. So $\int_{Q_{I'}}(d\mu F,F)\le\sum_IS(F,I)\le3C_1|I'|$. \qed
+
+\section{Small families of test functions}\label{s:small}
+
+\subsection{Proof of Theorem~\ref{thm:small}}
+Let $d_0(\eps)$ be as in Proposition~\ref{prop:main}. If $d<d_0(\eps)$, let $\mu=ee^*\delta_0$ with a unit vector $e$. Then $\int(d\mu f,f)=|(f(0),e)|^2\le\|f\|^2$ for $f\in L^2(\T;\C^d)$, and $C(\mu)=1$. So the statement holds for these $d$ if $c_\eps$ is small enough.
+
+Let $d\ge d_0(\eps)$. Let $T$ be covered by at most $\exp(\exp(d^{1-\eps}))$ balls of radius $1/d$. We choose an element of $T$ in each of these balls that meets $T$, and we let $T_0$ be the set of the chosen elements. For $f\in T_0$ write $f=f_++f_-$ with $f_+\in H^2(\C^d)$ and $f_-=\ovl g$, $g\in H^2(\C^d)$ (complex conjugation of the coordinates), $g(0)=0$; so $\|f_+\|^2+\|g\|^2=\|f\|^2\le1$. By Lemma~\ref{lem:fact}, $f_+=hF$ and $g=h'G$. The functions $F$ and $\ovl G$ are Poisson integrals of functions bounded by $1$. (If $f_+=0$ or $g=0$, take $h=0$, $F=0$ or $h'=0$, $G=0$.) Let $\cF$ be the set of all these functions $F$ and $\ovl G$, $f\in T_0$. It has at most $2\exp(\exp(d^{1-\eps}))\le\exp(2\exp(d^{1-\eps}))$ elements. Let $\mu$ be the measure of Proposition~\ref{prop:main} for $\cF$. For $f\in T_0$
+\[
+\int(d\mu f,f)\le2\int|h|^2(d\mu F,F)+2\int|h'|^2(d\mu\ovl G,\ovl G)\le C(\|h\|^2+\|h'\|^2)\le C
+\]
+by part (i) of the proposition and Carleson's theorem. If $f\in T$, there is $f'\in T_0$ with $|f-f'|\le2/d$ on $\{|z|\le1-e^{-d}\}$, and by (iii) with $I=\T$
+\[
+\Bigl(\int(d\mu f,f)\Bigr)^{1/2}\le\Bigl(\int(d\mu f',f')\Bigr)^{1/2}+\frac2d\,(\tr\mu(\D))^{1/2}\le C+\frac2d(10n)^{1/2}\le C_2 .
+\]
+So $\mu/C_2^2$ satisfies the first claim, and $C(\mu/C_2^2)\ge c\log^2n\ge c_\eps\log^2d$, because $\log n\ge\frac\eps{16}\log d$ for large $d$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:N}}
+For $d<d_0(\eps)$ the measure $ee^*\delta_0$ has the stated property, because $|\Theta(0)g(0)|\le\|g\|$. Let $d\ge d_0(\eps)$, and choose $\cT_0\subset\cT$ in the same way as $T_0$ above. Let $\cN$ be a set of at most $5^{2N}$ unit vectors of $\C^N$ such that every unit vector has distance at most $\frac12$ from $\cN$. Let $\cF$ be the set of all functions $\Theta x$, $\Theta\in\cT_0$, $x\in\cN$. For large $d$ it has at most $5^{2d}\exp(\exp(d^{1-\eps}))\le\exp(2\exp(d^{1-\eps}))$ elements. Let $\mu$ be the measure of Proposition~\ref{prop:main} for $\cF$. For $\Theta\in\cT$ let $\Theta^*\mu\Theta$ be the matrix measure on $\D$ with $((\Theta^*\mu\Theta)(E)x,x)=\int_E(d\mu\,\Theta x,\Theta x)$, $x\in\C^N$. If $B\ge0$ is an $N\times N$ matrix, then $\|B\|\le4\max_{x\in\cN}(Bx,x)$, because $\|B\|^{1/2}\le\max_{x\in\cN}|B^{1/2}x|+\frac12\|B\|^{1/2}$. So (i) gives $\Int(\Theta^*\mu\Theta)\le C$ for $\Theta\in\cT_0$. If $\Theta\in\cT$ and $\Theta'\in\cT_0$ satisfy $\|\Theta-\Theta'\|\le2/d$ on $\{|z|\le1-e^{-d}\}$, then for every arc $I$ and every unit vector $x$, by (iii),
+\[
+\Bigl(\int_{Q_I}(d\mu\,\Theta x,\Theta x)\Bigr)^{1/2}\le\Bigl(\int_{Q_I}(d\mu\,\Theta'x,\Theta'x)\Bigr)^{1/2}+\frac2d\,(10n|I|)^{1/2}\le C|I|^{1/2}.
+\]
+So $\Int(\Theta^*\mu\Theta)\le C$ for all $\Theta\in\cT$. By \eqref{eq:known} in dimension $N$,
+\[
+\int(d\mu\,\Theta g,\Theta g)=\int(d(\Theta^*\mu\Theta)g,g)\le C_3\log^2(N+1)\,\|g\|^2\qquad(g\in H^2(\C^N)).
+\]
+The measure $\mu/(C_3\log^2(N+1))$ has the stated properties, since $C(\mu)\ge c\log^2n\ge c_\eps\log^2d$.\qed
+
+\subsection{Covering numbers}
+The first lemma shows that the double exponent in Theorems~\ref{thm:small} and~\ref{thm:N} is sharp up to $\eps$.
+
+\begin{lemma}\label{lem:ball}
+For $d\ge2$ the unit ball of $H^2(\C^d)$ is covered by $\exp(e^{5d})$ balls of radius $1/d$ in the metric \eqref{eq:metric}.
+\end{lemma}
+\begin{proof}
+Let $r=1-e^{-d}$, $f=\sum z^ja_j$, $\sum|a_j|^2\le1$, and $M=\lceil e^d(\frac d2+\log4d)\rceil$. For $|z|\le r$
+\[
+\Bigl|\sum_{j>M}z^ja_j\Bigr|\le r^{M+1}(1-r)^{-1/2}\le e^{d/2}\exp(-Me^{-d})\le\frac1{4d} .
+\]
+Polynomials $p,q$ of degree at most $M$ satisfy $|p-q|\le(M+1)^{1/2}\|p-q\|$ on $\D$. The unit ball of a Euclidean space of real dimension $D$ is covered by $(1+2/\varrho)^D$ balls of radius $\varrho$. With $D=2d(M+1)$ and $\varrho=(4d(M+1)^{1/2})^{-1}$ we see that the unit ball of $H^2(\C^d)$ is covered by $(1+8d(M+1)^{1/2})^{2d(M+1)}$ balls of radius $1/(2d)$. As $M+1\le2de^d$, the logarithm of this number is at most $4d^2e^d\log(1+12d^{3/2}e^{d/2})\le12d^3e^d\le e^{5d}$.
+\end{proof}
+
+\begin{remark}\label{rem:kernels}
+Let $k_\lambda^\circ=(1-|\lambda|^2)^{1/2}(1-\bar\lambda z)^{-1}$. For large $d$ the set of the functions $k^\circ_\lambda x$, $\lambda\in\D$, $|x|=1$, is covered by $\exp(Cd^2)$ balls of radius $1/d$ in the metric \eqref{eq:metric}. Indeed, let $r=1-e^{-d}$. If $1-|\lambda|\le e^{-4d}$, then $|k^\circ_\lambda|\le(2e^{-4d})^{1/2}e^d\le\frac1{2d}$ for $|z|\le r$. For $|\lambda|\le1-e^{-4d}$ the function $k^\circ_\lambda(z)$ of $\lambda$ has a Lipschitz constant at most $e^{Cd}$. So $e^{Cd}$ points $\lambda$ and $(Cd)^{2d}$ vectors $x$ suffice.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:examples}}
+(a) We show that for $d\ge d_0(\eps)$ the set $\cF$, regarded as a set of functions with values in the contractions $\C\to\C^d$, satisfies the hypothesis of Theorem~\ref{thm:N} with $N=1$ and with $\eps/2$ in the place of $\eps$. The conclusion of the theorem is then the claim.
+
+Let $r=1-e^{-d}$. For contractions, $\|\prod A_i-\prod A_i'\|\le\sum\|A_i-A_i'\|$. So it is enough to approximate each of the factors for $|z|\le r$ with an error of at most $1/(4dk)$, and $x$ with an error of at most $1/(4d)$.
+
+By Potapov's theorem \cite{Po} a rational inner function of McMillan degree $j\le k$ is a product $U\prod_{i\le j}(1-P_i+b_{a_i}P_i)$ with a unitary matrix $U$, projections $P_i=v_iv_i^*$ of rank one and $b_a(z)=(z-a)/(1-\bar az)$, $a_i\in\D$. We have $\|vv^*-v'v'^*\|\le2|v-v'|$. Further, $|b_a(z)+a|=|z|(1-|a|^2)/|1-\bar az|\le2(1-|a|)e^d$ for $|z|\le r$. So if $1-|a|\le\delta:=e^{-d}/(32dk)$, the factor $1-P+b_aP$ may be replaced by the constant $1-P-aP$; and for $|a|\le1-\delta$ the function $a\mapsto b_a(z)$ has a Lipschitz constant at most $3\delta^{-2}$. So each of the $k$ factors has an approximating set of at most $\exp(Cd\log(dk)+Cd)$ elements, $U$ has one of at most $\exp(Cd^2\log(dk))$ elements, and $x$ one of $\exp(Cd\log d)$ elements. The logarithm of the number of balls that we need is at most $Ckd^2(d+\log k)$, and for large $d$ this is at most $\exp(d^{1-\eps/2})$.
+
+For the second family let $z^N=\sum_qz^qE_q$ with the spectral projections $E_q$ of $N$. For $|z|\le r$ and $q>M':=\lceil e^d\log(16dk)\rceil$ we have $|z^q|\le\exp(-qe^{-d})\le1/(16dk)$. So, up to this error, $z^N=V\operatorname{diag}(z^{q_1},\dots,z^{q_d})V^*$ with $V$ unitary and $q_i\in\{0,\dots,M'\}\cup\{\infty\}$, $z^\infty=0$. For contractions $\Delta$ we have $\|V\Delta V^*-V'\Delta V'^*\|\le2\|V-V'\|$. So each factor has an approximating set of at most $(M'+2)^d\exp(Cd^2\log(dk))$ elements, and again the logarithm of the number of balls is at most $Ckd^2(d+\log k)$.
+
+(b) For the indices $i$ with $d_i$ large let $T_i$ be the set of the projections of the functions $f\in T$ to $H_i$ together with all constant functions $x$, $x\in H_i$, $|x|\le1$. The constants are covered by $(1+2d_i)^{2d_i}$ balls, so $T_i$ satisfies the hypothesis of Theorem~\ref{thm:small} with $\eps/2$. Let $\mu_i$ be the measure of that theorem, with values in the operators on $H_i$. The constant functions show that $\|\mu_i(\D)\|\le1$. Choose $i_1<i_2<\cdots$ with $C(\mu_{i_s})\ge4^s$, and let $\mu=\sum_s2^{-s}\mu_{i_s}$, where $\mu_{i_s}$ acts as zero on the orthogonal complement of $H_{i_s}$. This is an operator measure. For $f\in T$ let $f_s$ be the projection of $f$ to $H_{i_s}$; then $\int(d\mu f,f)=\sum_s2^{-s}\int(d\mu_{i_s}f_s,f_s)\le1$. On the other hand $C(\mu)\ge2^{-s}C(\mu_{i_s})\ge2^s$ for all $s$.\qed
+
+\section{Conditions with a symmetry}\label{s:sym}
+\begin{proof}[Proof of Theorem~\ref{thm:sym}]
+(a) For $f=\sum z^jx_j\in H^2(H)$ let $f^\natural=\sum z^j\ovl{x_j}$, the conjugation being that of the coordinates in the fixed basis. The map $f\mapsto f^\natural$ is a conjugate-linear isometry of $H^2(H)$ onto itself, and $f(\bar z)=\ovl{f^\natural(z)}$. For a positive operator $B$ and $x\in H$ we have $(B\ovl x,\ovl x)=(\ovl Bx,x)$, since both sides are real and conjugate to each other. So
+\[
+\int(d\mu^\vee f,f)=\int(d\mu(z)f(\bar z),f(\bar z))=\int(d\ovl\mu f^\natural,f^\natural),
+\]
+and $C(\mu^\vee)=C(\ovl\mu)$.
+
+(b) Let $n_j=4\cdot16^{j-1}$ for $j\ge1$ and $r_l=1-16^{1-l}$ for $l\ge2$, so that $n_j(1-r_l)=4\cdot16^{j-l}\le\frac14$ for $j<l$. Let $\mu$ be the matrix measure with
+\begin{equation}\label{eq:ex}
+\int(d\mu f,f)=\sum_{l=2}^d\int_\T\Bigl|\sum_{j=1}^{l-1}\frac1{l-j}\,\zeta^{-n_j}f_j(r_l\zeta)\Bigr|^2dm(\zeta),\qquad f=(f_1,\dots,f_d);
+\end{equation}
+it lives on $d-1$ circles. The function $f_0=d^{-1/2}(z^{n_1},\dots,z^{n_d})$ has norm $1$, and $r_l^{n_j}\ge1-n_j(1-r_l)\ge\frac34$ for $j<l$. So
+\[
+C(\mu)\ge\int(d\mu f_0,f_0)=\frac1d\sum_{l=2}^d\Bigl(\sum_{j<l}\frac{r_l^{n_j}}{l-j}\Bigr)^2\ge\frac9{16d}\sum_{l=2}^dH_{l-1}^2\ge c\log^2d .
+\]
+The measure $\ovl\mu$ is given by \eqref{eq:ex} with $\zeta^{n_j}$ in the place of $\zeta^{-n_j}$; this is also $\mu^\vee$. Let $f\in H^2(\C^d)$, $f_j=\sum_{s\ge0}\hat f_j(s)z^s$. The coefficient of $\zeta^p$ in $\sum_{j<l}\frac1{l-j}\zeta^{n_j}f_j(r_l\zeta)$ is
+\[
+\sum_{j<l,\ n_j\le p}\frac1{l-j}\,r_l^{p-n_j}a_j^{(p)},\qquad a_j^{(p)}=\hat f_j(p-n_j),
+\]
+and $\sum_p\sum_{j:\,n_j\le p}|a_j^{(p)}|^2=\|f\|^2$. So $C(\ovl\mu)\le\sup_p\|M_p\|^2$, where $M_p$ is the matrix with the entries $\frac1{l-j}r_l^{p-n_j}$ for $2\le l\le d$, $j<l$, $n_j\le p$, and with the entries $0$ for $j<l$, $n_j>p$ and for $j\ge l$. Let $M_p\ne0$, and let $k\le d$ be the largest index with $n_k\le p$. The rows $l>k$ of $M_p$ are zero for $j>k$, and their entries for $j\le k$ lie between $0$ and $\frac1{l-j}$. By \eqref{eq:hilbert} (with $k+1$ in the place of $k$) this part of $M_p$ has norm at most $\pi$. In a row $l\le k$ only $j\le l-1\le k-1$ occur. Then $p-n_j\ge n_k-n_{k-1}\ge\frac{15}{16}n_k$, and $r_l^{p-n_j}\le\exp(-\frac{15}{16}n_k16^{1-l})=\exp(-\frac{15}4\,16^{k-l})$. So the square of the Hilbert--Schmidt norm of this part is at most
+\[
+\frac{\pi^2}6\sum_{s\ge0}\exp\Bigl(-\frac{15}2\,16^s\Bigr)\le10^{-3}.
+\]
+Hence $\|M_p\|^2\le\pi^2+10^{-3}<10$, and $C(\ovl\mu)<10$.
+
+(c) Let $\mu$ be the measure of (b). In the first case $c\log^2d\le C(\mu)\le L\,S(\mu)=L\,S(\ovl\mu)\le L\,C(\ovl\mu)\le10L$. In the second case the same holds with $\mu^\vee$ in the place of $\ovl\mu$.
+
+(d) Let $\mu_d$ be the measure of (b) for the dimension $d$, and let $\mu=\bigoplus_{d\ge2}\mu_d$ on $H=\bigoplus_{d\ge2}\C^d$, with the union of the bases. The constant functions show that $\|\mu_d(\D)\|=\|\ovl{\mu_d}(\D)\|\le C(\ovl{\mu_d})\le10$, so $\mu$ is an operator measure. We have $C(\ovl\mu)=\sup_dC(\ovl{\mu_d})\le10$ and $C(\mu)\ge\sup_dC(\mu_d)=\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:int}
+For the measure $\mu$ in (b) we have $\Int(\mu)=\Int(\ovl\mu)\le C\,C(\ovl\mu)\le C$. So (b) shows again that the power of the logarithm in \eqref{eq:known} is best possible.
+\end{remark}
+
+\section{The test of the adjoint operator}\label{s:adj}
+
+In this section $\mu$ is a matrix measure, $A=A(\mu)$ and $\iota=\Int(\mu)$. We may assume that $\mu\ne0$ and $A<\infty$.
+
+\subsection{The elementary part}
+By \eqref{eq:adj}, $\|J_\mu^*g\|^2\le C(\mu)\int(d\mu\,g,g)$ for bounded Borel functions $g$. With $g=\one_{Q_I}x$ we get $A\le C(\mu)$. Next, let $|x|=1$, let $I$ be an arc, $k=k_{z_I}$ and $\kappa_0=(\mu(Q_I)x,x)$. By \eqref{eq:kern} we have $\re k=\re(1-\bar z_Iz)/|1-\bar z_Iz|^2\ge1/(36|I|)$ on $Q_I$. So
+\[
+\frac{\kappa_0}{36|I|}\le\re\int_{Q_I}\ovl{k(z)}\,(d\mu(z)x,x)=\re\,(J_\mu^*(\one_{Q_I}x),kx)\le(A\kappa_0)^{1/2}|I|^{-1/2},
+\]
+since $\|k\|^2=(1-|z_I|^2)^{-1}\le1/|I|$. Hence $\kappa_0\le CA|I|$, and
+\begin{equation}\label{eq:iA}
+\iota\le CA .
+\end{equation}
+
+\subsection{Smoothing and the potential}\label{ss:pot}
+Let $dA$ denote the area measure with $A(\D)=1$ (the letter $A$ without $d$ is the constant above). Let $\partial=\frac12(\partial_x-i\partial_y)$, $\dbar=\frac12(\partial_x+i\partial_y)$, and
+\[
+\ell(z)=\log\frac1{|z|},\qquad dv=2\ell\,dA .
+\]
+If $u$ is a $C^1$ function on $\D$ whose second derivatives belong to $L^p_{\mathrm{loc}}$ for some $p>2$, then for $0<r<1$ Green's formula says
+\begin{equation}\label{eq:green}
+\int_\T u(r\zeta)\,dm(\zeta)-u(0)=\int_{|z|<r}\partial\dbar u\cdot2\log\frac r{|z|}\,dA .
+\end{equation}
+For $f\in H^2(\C^d)$ and $u=|f|^2$ this gives
+\begin{equation}\label{eq:LP}
+\int_\D|f'|^2dv=\|f\|^2-|f(0)|^2 .
+\end{equation}
+
+For $w\in\D$ let $D_w$ be the disc with centre $w$ and radius $\frac14(1-|w|)$, and $|D_w|=\int_{D_w}dA$. Put $m(z)=\int|D_w|^{-1}\one_{D_w}(z)\,d\mu(w)$ and $d\hat\mu=m\,dA$. For analytic $f$ and a matrix $B\ge0$ the function $(Bf,f)$ is subharmonic, and for a polynomial $g$ and $x\in\C^d$ the function $(x,g)$ is antianalytic. So
+\begin{equation}\label{eq:smooth}
+\int(d\mu f,f)\le\int(mf,f)\,dA,\qquad\int(d\mu\,x,g)=\int(mx,g)\,dA .
+\end{equation}
+If $z\in D_w$, then $\frac34(1-|w|)\le1-|z|\le\frac54(1-|w|)$. For fixed $z$ these points $w$ lie in a box over an arc of length at most $C(1-|z|)$, or in $Q_\T$; and the points $w$ with $D_w\cap Q_I\ne\emptyset$ lie in a box over an arc of length at most $C|I|$. Hence
+\begin{equation}\label{eq:m}
+\|m(z)\|\le\frac{C\iota}{1-|z|},\qquad\Int(\hat\mu)\le C\iota .
+\end{equation}
+
+Let $G(z,w)=\log|(1-\bar wz)/(z-w)|$ be Green's function of the disc, so $-\partial\dbar G(\cdot,w)=\frac12\delta_w$ with respect to $dA$, and let
+\[
+M(z)=\int_\D\frac{G(z,w)}{\ell(w)}\,m(w)\,dA(w)\ge0,\qquad\rho=\frac m{2\ell}.
+\]
+Since $m$ is locally bounded, $M$ is a $C^1$ function with second derivatives in $L^p_{\mathrm{loc}}$ for all $p<\infty$, and
+\begin{equation}\label{eq:rho}
+-\partial\dbar M=\rho,\qquad\rho\,dv=m\,dA .
+\end{equation}
+
+\begin{lemma}\label{lem:M}
+$\|M(z)\|\le C\iota$ for all $z\in\D$.
+\end{lemma}
+\begin{proof}
+Let $|x|=1$ and $\sigma=(\hat\mu x,x)$, so $\sigma(Q_I)\le C\iota|I|$. Let $\delta(w)=|z-w|/|1-\bar wz|$. We use $\ell(w)\ge1-|w|\ge\frac12(1-|w|^2)$. Where $\delta\ge\frac12$ we have
+\[
+G(z,w)=\log\frac1\delta\le2(1-\delta^2)=\frac{2(1-|z|^2)(1-|w|^2)}{|1-\bar wz|^2},
+\]
+so this part contributes at most $4\int(1-|z|^2)|1-\bar wz|^{-2}d\sigma(w)\le C\iota$; here one sums over the sets where $2^s(1-|z|)\le|1-\bar wz|<2^{s+1}(1-|z|)$, $s\ge0$, which lie in boxes over arcs of length at most $C2^s(1-|z|)$, or in $Q_\T$. Where $\delta<\frac12$ the density of $\sigma$ is at most $C\iota/(1-|w|)$ by \eqref{eq:m}, and the contribution is at most $C\iota\int_{\delta<1/2}\log\frac1\delta\,(1-|w|^2)^{-2}dA(w)=C\iota$ by M\"obius invariance.
+\end{proof}
+
+We shall also use
+\begin{equation}\label{eq:dG}
+\partial_zG(z,w)=-\frac{1-|w|^2}{2(1-\bar wz)(z-w)},\qquad\int_\D|\partial_zG(z,w)|\,dv(z)\le C\ell(w)\quad(w\ne0).
+\end{equation}
+The inequality is clear for $|w|<\frac12$. For $|w|\ge\frac12$ the part of the integral over $\{|z-w|<\frac12(1-|w|)\}$ is at most $C(1-|w|)\int|z-w|^{-1}dA\le C(1-|w|)^2$, because there $\ell(z)\le C(1-|w|)$ and $|1-\bar wz|\ge1-|w|$. In the rest $|1-\bar wz|\le2(1-|w|)+|z-w|\le5|z-w|$, and $\int\ell(z)|1-\bar wz|^{-2}dA(z)\le C$, because $\ell(z)\le2(1-|z|)\le2|1-\bar wz|$ for $|z|\ge\frac12$.
+
+\subsection{H\"ormander's estimate}
+\begin{lemma}\label{lem:hor}
+Let $g\in L^2_{\mathrm{loc}}(\D;\C^d)$ and $B=\int|g|^2|z|^2\ell^2\,dv<\infty$. Then there is $u\in L^2(dv;\C^d)$ with $\dbar u=g$ in the sense of distributions on $\D$ and $\int|u|^2dv\le4B$.
+\end{lemma}
+\begin{proof}
+It is enough to consider $d=1$. Let $\Omega=\D\setminus\{0\}$ and $\varphi=-\log\ell$, so $e^{-\varphi}=\ell$. As $\partial\dbar\ell=0$ and $|\partial\ell|=1/(2|z|)$ on $\Omega$,
+\[
+q:=\partial\dbar\varphi=\frac{|\partial\ell|^2}{\ell^2}=\frac1{4|z|^2\ell^2}>0 .
+\]
+For $\alpha\in C_c^\infty(\Omega)$ let $\dbar^*\alpha=-\partial\alpha+(\partial\varphi)\alpha$, the formal adjoint of $\dbar$ in $L^2(e^{-\varphi}dA)$. Then $\dbar\dbar^*\alpha-\dbar^*\dbar\alpha=q\alpha$, so $\int|\dbar^*\alpha|^2\ell\,dA=\int|\dbar\alpha|^2\ell\,dA+\int q|\alpha|^2\ell\,dA\ge\int q|\alpha|^2\ell\,dA$. Hence
+\[
+\Bigl|\int g\bar\alpha\,\ell\,dA\Bigr|^2\le\int\frac{|g|^2}q\,\ell\,dA\ \int|\dbar^*\alpha|^2\ell\,dA=2B\int|\dbar^*\alpha|^2\ell\,dA .
+\]
+By the Riesz representation theorem there is $u$ with $\int|u|^2\ell\,dA\le2B$ and $\int u\,\ovl{\dbar^*\alpha}\,\ell\,dA=\int g\bar\alpha\,\ell\,dA$ for all $\alpha$. This says $\dbar u=g$ on $\Omega$, and $\int|u|^2dv\le4B$. Near $0$ we have $\ell\ge1$, so $u\in L^2$ there, and the distribution $\dbar u-g$ belongs to the Sobolev space $W^{-1,2}$ near $0$. It is supported at the point $0$, hence it vanishes, because a nonzero distribution supported at a point of the plane does not belong to $W^{-1,2}$.
+\end{proof}
+
+\subsection{The gradient of the potential on boxes}
+Consider the matrix measure $\kappa=(\partial M)^*(\partial M)\,dv$, that is, $(\kappa(E)x,x)=\int_E|(\partial M)x|^2dv$.
+
+\begin{proposition}\label{prop:kappa}
+$\Int(\kappa)\le C(A\iota+\iota^2)\le CA\iota$.
+\end{proposition}
+\begin{proof}
+Let $|x|=1$ and let $I$ be an arc. If $|I|\le\frac1{32}$, let $8I$ be the arc of length $8|I|$ with the centre of $I$, and $Q=Q_{8I}$. If $|I|>\frac1{32}$, let $Q=\D$. In both cases $\mu(Q)$ is one of the operators in the definition of $A$, and $(\mu(Q)x,x)\le32\,\iota|I|$, so
+\begin{equation}\label{eq:EQ}
+\|J_\mu^*(\one_Qx)\|^2\le A\,(\mu(Q)x,x)\le32A\iota|I| .
+\end{equation}
+Let $\mu_1$ be the restriction of $\mu$ to $Q$ and $\mu_2=\mu-\mu_1$. Let $m_i,\rho_i,M_i$ be the functions of Section~\ref{ss:pot} for $\mu_i$; so $M=M_1+M_2$, and all estimates hold for $\mu_i$ with the same $\iota$.
+
+\emph{The near part.} Since $(1-|z|)^{-1}|z|^2\ell(z)\le C$, \eqref{eq:m} and $|m_1x|^2\le\|m_1\|(m_1x,x)$ give
+\[
+\int|\rho_1x|^2|z|^2\ell^2dv=\frac12\int|m_1x|^2|z|^2\ell\,dA\le C\iota\int(m_1x,x)\,dA=C\iota\,(\mu(Q)x,x)\le C\iota^2|I| .
+\]
+By Lemma~\ref{lem:hor} there is $u_1$ with $\dbar u_1=-\rho_1x$ and $\int|u_1|^2dv\le C\iota^2|I|$. By \eqref{eq:rho} the function $h=(\partial M_1)x-u_1$ is analytic in $\D$. Let $g$ be a $\C^d$-valued polynomial with $g(0)=0$. We claim that
+\begin{equation}\label{eq:dual}
+\int((\partial M_1)x,g')\,dv=(J_\mu^*(\one_Qx),g).
+\end{equation}
+Let $u=(M_1x,g)$. Then $u(0)=0$ and $\partial\dbar u=-(\rho_1x,g)+((\partial M_1)x,g')$. By \eqref{eq:dG}, $\int|(\partial M_1)x|dv\le C\int|m_1x|\,dA<\infty$, and $\int|\rho_1x|dv=\int|m_1x|dA<\infty$. So we can let $r\to1$ on the right side of \eqref{eq:green}. The left side tends to $0$: by Lemma~\ref{lem:M}, $|M_1x|^2\le\|M_1\|(M_1x,x)\le C\iota\,(M_1x,x)$, and
+\[
+\int_\T(M_1(r\zeta)x,x)\,dm(\zeta)=\int_\D\frac{\min(\log\frac1r,\ell(w))}{\ell(w)}\,(m_1(w)x,x)\,dA(w)\to0 ,
+\]
+because the mean value of $G(\cdot,w)$ over the circle $|z|=r$ is $\min(\log\frac1r,\ell(w))$. Therefore the left side of \eqref{eq:dual} equals $\int(\rho_1x,g)dv=\int(m_1x,g)dA=\int(d\mu_1x,g)$ by \eqref{eq:rho} and \eqref{eq:smooth}, and this is the right side.
+
+By \eqref{eq:LP}, $\|g'\|_{L^2(dv)}=\|g\|$. So \eqref{eq:dual} gives $|\int(h,g')dv|\le(\|J_\mu^*(\one_Qx)\|+\|u_1\|_{L^2(dv)})\,\|g'\|_{L^2(dv)}$ for all such $g$, and the functions $g'$ are all polynomials. The monomials $z^s$ are orthogonal in $L^2(dv)$ and $h\in L^1(dv)$ is analytic; taking for $g'$ the Taylor polynomials of $h$ we see that $h\in L^2(dv)$. Let $\Pi$ be the orthogonal projection of $L^2(dv;\C^d)$ onto its closed subspace of analytic functions, in which the polynomials are dense. Then $\int(h+\Pi u_1,g')dv=\int((\partial M_1)x,g')dv=(J_\mu^*(\one_Qx),g)$, hence $\|h+\Pi u_1\|_{L^2(dv)}\le\|J_\mu^*(\one_Qx)\|$, and
+\begin{align}
+\int_\D|(\partial M_1)x|^2dv&=\|h+\Pi u_1\|^2_{L^2(dv)}+\|u_1-\Pi u_1\|^2_{L^2(dv)}\notag\\
+&\le\|J_\mu^*(\one_Qx)\|^2+\|u_1\|_{L^2(dv)}^2\le C(A\iota+\iota^2)|I| .\label{eq:near}
+\end{align}
+
+\emph{The far part.} This part is present only if $|I|\le\frac1{32}$. Let $z\in Q_I$ and $m_2(w)\ne0$, so $w\in D_{w'}$ with some $w'\notin Q_{8I}$. Then $|z-w'|\ge5|I|$. Indeed, if $1-|w'|>8|I|$, then $|z|-|w'|\ge7|I|$. Otherwise the distance of $w'/|w'|$ from $z/|z|$ is at least $4|I|-\frac12|I|$, so $|z-w'|\ge14|I|-(1-|z|)-(1-|w'|)\ge5|I|$. As $1-|w'|\le|I|+|z-w'|$,
+\[
+|z-w|\ge|z-w'|-\tfrac14(1-|w'|)\ge\tfrac34|z-w'|-\tfrac14|I|\ge3|I| .
+\]
+Hence $1-|w|\le|I|+|z-w|\le\frac43|z-w|$ and $|z-w|\le|1-\bar wz|\le2(1-|w|)+|z-w|\le4|z-w|$. By \eqref{eq:dG} and $1-|w|^2\le2\ell(w)$, for unit vectors $y$,
+\[
+|((\partial M_2)(z)x,y)|\le4\int_{|1-\bar wz|\ge3|I|}\frac{|(m_2(w)x,y)|}{|1-\bar wz|^2}\,dA(w)\le\frac{C\iota}{|I|},
+\]
+by the inequality $|(m_2x,y)|\le(m_2x,x)^{1/2}(m_2y,y)^{1/2}$, the Cauchy--Schwarz inequality, and a summation over the sets $2^s|I|\le|1-\bar wz|<2^{s+1}|I|$ as in the proof of Lemma~\ref{lem:M}. Since $\ell(z)\le2(1-|z|)\le2|I|$ on $Q_I$, we have $v(Q_I)\le C|I|^3$ and $\int_{Q_I}|(\partial M_2)x|^2dv\le C\iota^2|I|$.
+
+The two parts give $(\kappa(Q_I)x,x)\le C(A\iota+\iota^2)|I|$. The second inequality of the proposition follows from \eqref{eq:iA}.
+\end{proof}
+
+\subsection{The upper bound in Theorem~\ref{thm:adj}}
+Let $f$ be a $\C^d$-valued polynomial. Since $\partial f^*=0$, $\dbar f=0$ and $\dbar M=(\partial M)^*$, \eqref{eq:rho} gives
+\[
+\partial\dbar(Mf,f)=-(\rho f,f)+2\re((\partial M)f,f')+(Mf',f') .
+\]
+We use \eqref{eq:green} for $u=(Mf,f)$, $M\ge0$ and let $r\to1$; the integral of $(\rho f,f)$ converges monotonically. With Lemma~\ref{lem:M} and \eqref{eq:LP} we obtain
+\begin{align*}
+\int(\rho f,f)\,dv&\le(M(0)f(0),f(0))+2\int|(\partial M)f||f'|\,dv+\int(Mf',f')\,dv\\
+&\le C\iota\|f\|^2+2\|f\|\Bigl(\int(d\kappa f,f)\Bigr)^{1/2}.
+\end{align*}
+By \eqref{eq:smooth} and \eqref{eq:rho} the left side is at least $\int(d\mu f,f)$. By \eqref{eq:known} for the matrix measure $\kappa$ and Proposition~\ref{prop:kappa}, $\int(d\kappa f,f)\le C\log^2(d+1)A\iota\|f\|^2$. With \eqref{eq:iA} this gives
+\[
+C(\mu)\le C\iota+C\log(d+1)(A\iota)^{1/2}\le C\log(d+1)A ,
+\]
+which is the last inequality in Theorem~\ref{thm:adj}.
+
+\subsection{The lower bound}
+\begin{lemma}\label{lem:sqrt}
+Let $\mu$ be a nonzero matrix measure on $\{|z|\le1-h\}$, $0<h<1$; so $K=C(\mu)$ is finite. Let $\iota=\Int(\mu)$, $t=(K\iota)^{1/2}$, let $\lambda$ be the matrix measure $1\cdot dm$ on the circle $|z|=1-h$, and $\mu^\sharp=\mu+t\lambda$. Then $C(\mu^\sharp)\ge K$ and $A(\mu^\sharp)\le4(K\iota)^{1/2}$.
+\end{lemma}
+\begin{proof}
+The first inequality is clear. Let $I$ be an arc and $x\in\C^d$. If $|I|<h$, then $Q_I$ does not meet $\{|z|\le1-h\}$ and there is nothing to prove. Let $|I|\ge h$. Then $(\lambda(Q_I)x,x)=|I||x|^2$, so $(\mu^\sharp(Q_I)x,x)\ge t|I||x|^2$. Since $A(\mu)\le C(\mu)=K$ and $A(\lambda)\le C(\lambda)\le1$,
+\begin{align*}
+\|J_{\mu^\sharp}^*(\one_{Q_I}x)\|^2&\le2\|J_\mu^*(\one_{Q_I}x)\|^2+2t^2\|J_\lambda^*(\one_{Q_I}x)\|^2\\
+&\le2K(\mu(Q_I)x,x)+2t^2|I||x|^2\le4t^2|I||x|^2\le4t\,(\mu^\sharp(Q_I)x,x).\qedhere
+\end{align*}
+\end{proof}
+
+So $C(\mu^\sharp)/A(\mu^\sharp)\ge\frac14(C(\mu)/\Int(\mu))^{1/2}$: the loss of the adjoint test is at least the square root of the loss of the box condition, up to a constant. For the measure $\mu$ of Theorem~\ref{thm:sym}(b) we have $C(\mu)\ge c\log^2d$ and $\Int(\mu)\le C$ by Remark~\ref{rem:int}. Hence $C(\mu^\sharp)\ge c\log d\cdot A(\mu^\sharp)$, and the proof of Theorem~\ref{thm:adj} is complete.
+
+\section{The bidisc}\label{s:bidisc}
+
+For a finite positive measure $\nu$ on $\D^2$ let
+\[
+\Int_2(\nu)=\sup_{I,J}\frac{\nu(Q_I\times Q_J)}{|I||J|} .
+\]
+The operator $J_\nu:H^2(\D^2)\to L^2(\nu)$ has the norm $C_2(\nu)^{1/2}$.
+
+\begin{lemma}\label{lem:sqrt2}
+Let $\nu$ be a nonzero finite positive measure on $\{|z|\le1-h,\ |w|\le1-h\}$, $0<h<1$. Let $K=C_2(\nu)$, $\iota=\Int_2(\nu)$, $t=(K\iota)^{1/2}$, let $\lambda$ be the image of $m\times m$ under $(\zeta,\omega)\mapsto((1-h)\zeta,(1-h)\omega)$, and $\nu^\sharp=\nu+t\lambda$. Then $C_2(\nu^\sharp)\ge K$, and $\|J_{\nu^\sharp}^*\one_{Q_I\times Q_J}\|^2\le4t\,\nu^\sharp(Q_I\times Q_J)$ for all arcs $I,J$.
+\end{lemma}
+\begin{proof}
+The proof is the same as that of Lemma~\ref{lem:sqrt}. If $|I|<h$ or $|J|<h$, then $Q_I\times Q_J$ does not meet the support of $\nu^\sharp$. Otherwise $\lambda(Q_I\times Q_J)=|I||J|$, and by $C_2(\lambda)\le1$
+\[
+\|J_{\nu^\sharp}^*\one_{Q_I\times Q_J}\|^2\le2K\nu(Q_I\times Q_J)+2t^2\lambda(Q_I\times Q_J)\le4t^2|I||J|\le4t\,\nu^\sharp(Q_I\times Q_J).\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:tree}
+For every $D\ge2$ there is a finite positive measure $\nu$ on $\{|z|\le1-e^{-D},\ |w|\le1-e^{-D}\}$ with $\Int_2(\nu)\le C$ and $C_2(\nu)\ge c\log D$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bidisc}, given Proposition~\ref{prop:tree}]
+Let $\nu$ be as in the proposition, and let $\nu^\sharp$ and $t$ be as in Lemma~\ref{lem:sqrt2} with $h=e^{-D}$. For $\nu'=\nu^\sharp/(4t)$ we have $\|J_{\nu'}^*\one_{Q_I\times Q_J}\|^2=(4t)^{-2}\|J_{\nu^\sharp}^*\one_{Q_I\times Q_J}\|^2\le\nu'(Q_I\times Q_J)$ and $C_2(\nu')\ge C_2(\nu)/(4t)=\frac14(C_2(\nu)/\Int_2(\nu))^{1/2}\ge c(\log D)^{1/2}$.
+\end{proof}
+
+\subsection{A tree of conditions on binary digits}
+Let $n\ge1$. Consider the full binary tree of depth $n$; the root has depth $0$, the $2^n$ vertices of depth $n$ are the leaves, and there are $N_0=2^{n+1}-2$ vertices different from the root. We number these vertices by $1,\dots,N_0$ in two ways: $a(\cdot)$ is the depth-first order in which every vertex precedes its descendants and the left subtree precedes the right one; for $b(\cdot)$ the right subtree precedes the left one. So
+\begin{equation}\label{eq:orders}
+\begin{aligned}
+&\text{if $v$ is an ancestor of $v'$, then }a(v)<a(v')\text{ and }b(v)<b(v');\\
+&\text{if neither of $v\ne v'$ is an ancestor of the other, then }a(v)<a(v')\iff b(v)>b(v').
+\end{aligned}
+\end{equation}
+Identify $\T$ with $[0,1)$ by $x\mapsto e^{2\pi ix}$, and let $x_1,x_2,\dots$ be the binary digits of $x\in[0,1)$. We say that the vertex $v$ is \emph{open} at $(x,y)\in[0,1)^2$ if $x_{a(v)}+y_{b(v)}$ is even. For a leaf $u$ let $E_u$ be the set of all $(x,y)$ at which all vertices different from the root on the path from the root to $u$ (including $u$) are open. By \eqref{eq:orders} these conditions concern only the digits $x_1,\dots,x_{a(u)}$ and $y_1,\dots,y_{b(u)}$. So $E_u$ is a union of products $I\times J$ of dyadic arcs with $|I|=2^{-a(u)}$ and $|J|=2^{-b(u)}$, which we call the \emph{cells} of $u$. Let
+\[
+\nu_0=\sum_u\ \sum_{I\times J\text{ cell of }u}|I||J|\,\delta_{(z_I,z_J)},\qquad U=\bigcup_uE_u .
+\]
+For a random point $(x,y)$ with the uniform distribution all digits are independent and fair, and different vertices use different digits. So the events that $v$ is open are independent and have the probability $\frac12$. Hence $|E_u|=2^{-n}$ and $\nu_0(\D^2)=1$. Moreover, $|U|=q_n$, where $q_i$ is the probability that below a given vertex at distance $i$ from the leaves there is a path to a leaf on which all vertices are open; thus $q_0=1$ and $q_{i+1}=1-(1-\frac12q_i)^2=q_i(1-\frac14q_i)$. As $1/q_{i+1}\ge1/q_i+\frac14$, we get
+\begin{equation}\label{eq:U}
+|U|\le\frac4{n+4} .
+\end{equation}
+
+\begin{lemma}\label{lem:rect}
+$\Int_2(\nu_0)\le16$.
+\end{lemma}
+\begin{proof}
+First let $I_0,J_0$ be dyadic arcs, $|I_0|=2^{-\alpha}$, $|J_0|=2^{-\beta}$. For a dyadic arc $I$ we have $z_I\in Q_{I_0}$ if and only if $I\subset I_0$. So a cell $I\times J$ of a leaf $u$ gives an atom in $Q_{I_0}\times Q_{J_0}$ if and only if $I\times J\subset I_0\times J_0$, and then $u$ belongs to the set $V$ of the leaves with $a(u)\ge\alpha$, $b(u)\ge\beta$. Hence
+\[
+\nu_0(Q_{I_0}\times Q_{J_0})=\sum_{u\in V}|E_u\cap(I_0\times J_0)| .
+\]
+Assume that $V\ne\emptyset$. We call a vertex $v$, different from the root, \emph{determined} if $a(v)\le\alpha$ and $b(v)\le\beta$. If $v$ is determined and $u\in V$, then $a(v)\le a(u)$ and $b(v)\le b(u)$, so $v=u$ or $v$ is an ancestor of $u$ by \eqref{eq:orders}. Ancestors of determined vertices, except for the root, are determined. So the determined vertices form an initial segment of a path that starts at a child of the root. Let $v^*$ be its last vertex, or the root if no vertex is determined, and let $k$ be the depth of $v^*$. Every $u\in V$ is $v^*$ or a descendant of $v^*$, so $\#V\le2^{n-k}$. On $I_0\times J_0$ the digits $x_1,\dots,x_\alpha$, $y_1,\dots,y_\beta$ are constant, and for the uniform distribution on $I_0\times J_0$ the other digits are independent and fair. Each vertex that is not determined uses at least one of these other digits, and different vertices use different digits. So the $n-k$ vertices below $v^*$ on the path to $u\in V$ are all open with the conditional probability $2^{-(n-k)}$, and $|E_u\cap(I_0\times J_0)|\le2^{-(n-k)}|I_0||J_0|$. The sum over $u\in V$ is at most $|I_0||J_0|$.
+
+An arbitrary arc $I_0$ is contained in the union of at most two dyadic arcs of the same length $\varrho$ with $|I_0|\le\varrho\le2|I_0|$, and then $Q_{I_0}$ is contained in the union of the boxes over these arcs. So $\nu_0(Q_{I_0}\times Q_{J_0})\le4\cdot2|I_0|\cdot2|J_0|$ for all arcs $I_0,J_0$.
+\end{proof}
+
+\subsection{Symmetrization}
+Let $\sigma(z,w)=(z,\bar w)$, and let $\nu=\nu_0+\sigma_*\nu_0$, where $\sigma_*\nu_0$ is the image of $\nu_0$ under $\sigma$. As $\sigma$ maps products of boxes onto products of boxes, $\Int_2(\nu)\le32$. We show that $C_2(\nu)\ge cn$. This argument is from \cite{CD}.
+
+Let $f=\one_U\in L^2(\T^2)$, extended to $\D^2$ by the Poisson integral in both variables. Let $I\times J$ be a cell. Then $|I|,|J|\le\frac12$, and for $\zeta\in I$ we have $|\zeta-z_I|\le|I|+\pi|I|$, so $P_{z_I}(\zeta)\ge|I|/((1+\pi)|I|)^2\ge1/(18|I|)$, and $f(z_I,z_J)\ge\int_IP_{z_I}dm\int_JP_{z_J}dm\ge18^{-2}$. Hence $\int|f|^2d\nu_0\ge18^{-4}$. On the other hand let $f=f_1+f_2+f_3+f_4$ be the decomposition of the Fourier series $\sum\hat f(s,t)\zeta^s\omega^t$ of $f$ into the parts with $s,t\ge0$, with $s,t<0$, with $s\ge0>t$ and with $s<0\le t$. The functions $f_1$, $\ovl{f_2}$, $f_3\circ\sigma$ and $\ovl{f_4\circ\sigma}$ belong to $H^2(\D^2)$. So $\int|f_i|^2d\nu_0\le C_2(\nu)\|f_i\|^2$ for each $i$, and
+\[
+18^{-4}\le\int|f|^2d\nu_0\le4\sum_{i=1}^4\int|f_i|^2d\nu_0\le4\,C_2(\nu)\|f\|^2=4\,C_2(\nu)|U|\le\frac{16\,C_2(\nu)}{n+4}
+\]
+by \eqref{eq:U}. This proves $C_2(\nu)\ge cn$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:tree}]
+If $D<4\log2$, take the unit mass at $(0,0)$; then $\Int_2(\nu)=C_2(\nu)=1$. Let $D\ge4\log2$, and let $n\ge1$ be the largest integer with $2^{n+1}\log2\le D$; so $n\ge c\log D$. The sides of all cells are at least $2^{-N_0}\ge2^{-2^{n+1}}\ge e^{-D}$, so the measure $\nu$ constructed above lives on $\{|z|\le1-e^{-D},\ |w|\le1-e^{-D}\}$. It satisfies $\Int_2(\nu)\le32$ and $C_2(\nu)\ge cn\ge c\log D$.
+\end{proof}
+
+\appendix
+\section{The known upper bound for \texorpdfstring{$H^2$}{H2}}\label{s:app}
+
+We prove the second inequality in \eqref{eq:known}: $C(\mu)\le C\log^2(d+1)\Int(\mu)$ for every matrix measure $\mu$. This is the proof of Nazarov, Treil and Volberg \cite{NTV} for dyadic averages, transferred to $H^2$. We use the notation and the facts of Section~\ref{ss:pot}; they do not depend on \eqref{eq:known}. By homogeneity let $\Int(\mu)=1$, and let $f$ be a $\C^d$-valued polynomial with $\|f\|=1$. By \eqref{eq:smooth} it is enough to bound $\int(mf,f)\,dA$.
+
+\emph{Step 1.} Let $t>0$ and $X=1+tM$. As $\partial f^*=0$ and $\dbar f=0$, a computation with $\partial X^{-1}=-X^{-1}(\partial X)X^{-1}$ and the same formula for $\dbar$ gives, with $\xi=f'-(\partial X)X^{-1}f$ and $\eta=(\dbar X)X^{-1}f$,
+\[
+\partial\dbar(X^{-1}f,f)=-((\partial\dbar X)X^{-1}f,X^{-1}f)+(X^{-1}\xi,\xi)+(X^{-1}\eta,\eta)\ge t(\rho X^{-1}f,X^{-1}f).
+\]
+Since $0\le(X^{-1}f,f)\le|f|^2$, \eqref{eq:green} with $r\to1$ and \eqref{eq:rho} give
+\begin{equation}\label{eq:app1}
+\int(m(1+tM)^{-1}f,(1+tM)^{-1}f)\,dA\le\frac1t\qquad(t>0).
+\end{equation}
+
+\emph{Step 2.} By Lemma~\ref{lem:M} there is an absolute constant $C_4\ge1$ with $\|M\|\le C_4$. Let $t_0=1/(2C_4)$. The function $\Phi(t)=m^{1/2}(1+tM)^{-1}f$ is analytic in $|t|<2t_0$ with values in $L^2(dA;\C^d)$. By \eqref{eq:app1}, $\|\Phi(t)\|^2\le1/t$ for $0<t\le t_0$. For $|t|\le t_0$ we have $\|(1+tM)^{-1}\|\le2$, so $\|\Phi(t)\|^2\le4\int(\tr m)|f|^2dA\le C_5d$ by Carleson's theorem for the scalar measure $\tr m\,dA$, since $\Int(\hat\mu)\le C$.
+
+Let $0<\delta<1$. In the disc $|t|<t_0$ without the slit $[\delta t_0,t_0)$ let $\omega$ be the harmonic measure of the circle $|t|=t_0$ at the point $0$. The map $t/t_0=\tau\mapsto(\tau-\delta)/(1-\delta\tau)$ followed by a square root takes this domain onto the upper half of the unit disc and $0$ to $i\sqrt\delta$, and the harmonic measure of the half circle at the point $iy$ is $\frac4\pi\arctan y$. So $\omega=\frac4\pi\arctan\sqrt\delta\le\frac4\pi\sqrt\delta$. The function $\log\|\Phi(t)\|^2$ is subharmonic; it is at most $\log(C_5d)$ on the circle and at most $\log(1/(\delta t_0))$ on the slit. Hence, if $C_5d\ge1$ as we may assume,
+\[
+\log\|\Phi(0)\|^2\le\omega\log(C_5d)+\log\frac1{\delta t_0}.
+\]
+With $\delta=(1+\log d)^{-2}$ (and $\delta=\frac12$ if $d=1$) the first term is at most $C$, and $\int(mf,f)\,dA=\|\Phi(0)\|^2\le C(1+\log d)^2$. This proves the claim.\qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BP}
+O.~Blasco and S.~Pott, \emph{Operator-valued dyadic BMO spaces}, J. Operator Theory \textbf{63} (2010), no.~2, 333--347; arXiv:0805.0158 (numbering as in the arXiv version).
+
+\bibitem{Ca}
+L.~Carleson, \emph{A counter example for measures bounded on $H^p$ for the bi-disc}, Report No.~7, Institut Mittag-Leffler, 1974.
+
+\bibitem{CD}
+N.~Chalmoukis and A.~Dayan, \emph{Simply interpolating and Carleson sequences for Hardy spaces in the polydisc}, J. Geom. Anal. \textbf{35} (2025), no.~10, Paper No.~319; arXiv:2412.09099.
+
+\bibitem{Ch}
+S.-Y.~A. Chang, \emph{Carleson measure on the bi-disc}, Ann. of Math. (2) \textbf{109} (1979), no.~3, 613--620.
+
+\bibitem{DP}
+K.~R. Davidson and V.~I. Paulsen, \emph{Polynomially bounded operators}, J. Reine Angew. Math. \textbf{487} (1997), 153--170.
+
+\bibitem{Ga}
+J.~B. Garnett, \emph{Bounded Analytic Functions}, revised first ed., Graduate Texts in Mathematics, vol.~236, Springer, New York, 2007.
+
+\bibitem{Go}
+M.~Goldberg, \emph{Asymptotic properties of the vector Carleson embedding theorem}, Proc. Amer. Math. Soc. \textbf{130} (2002), no.~2, 529--531.
+
+\bibitem{Ha}
+T.~S. H\"anninen, \emph{Two-weight inequality for operator-valued positive dyadic operators by parallel stopping cubes}, Israel J. Math. \textbf{219} (2017), no.~1, 71--114; arXiv:1404.6933.
+
+\bibitem{Ka}
+N.~H. Katz, \emph{Matrix valued paraproducts}, J. Fourier Anal. Appl. \textbf{3} (1997), special issue, 913--921.
+
+\bibitem{LPR}
+A.~Limani, K.-M. Perfekt and E.~Rydhe, \emph{Carleson embeddings, weak factorisation and Hankel forms in the bidisc}, unrefereed preprint, arXiv:2612.24626, 2026.
+
+\bibitem{Ma}
+Y.~Ma, \emph{Vector-Carleson, Calder\'on, and Poisson-atomic criteria for generalized Hilbert operators on $H^p$, $p>2$}, unrefereed preprint, arXiv:2609.01116, 2026.
+
+\bibitem{NPTV}
+F.~Nazarov, G.~Pisier, S.~Treil and A.~Volberg, \emph{Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts}, J. Reine Angew. Math. \textbf{542} (2002), 147--171.
+
+\bibitem{NTV}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{Counterexample to the infinite dimensional Carleson embedding theorem}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{325} (1997), no.~4, 383--388.
+
+\bibitem{Pa}
+L.~B. Page, \emph{Bounded and compact vectorial Hankel operators}, Trans. Amer. Math. Soc. \textbf{150} (1970), no.~2, 529--539.
+
+\bibitem{Po}
+V.~P. Potapov, \emph{The multiplicative structure of $J$-contractive matrix functions}, Amer. Math. Soc. Transl. (2) \textbf{15} (1960), 131--243.
+
+\bibitem{Ry1}
+E.~Rydhe, \emph{Vectorial Hankel operators, Carleson embeddings, and notions of BMOA}, Geom. Funct. Anal. \textbf{27} (2017), no.~2, 427--451; arXiv:1604.05505 (numbering as in the arXiv version).
+
+\bibitem{Ry2}
+E.~Rydhe, \emph{Two more counterexamples to the infinite dimensional Carleson embedding theorem}, Int. Math. Res. Not. IMRN \textbf{2018}, no.~24, 7655--7680; arXiv:1608.06728 (numbering as in the arXiv version).
+
+\bibitem{Tr}
+S.~R. Treil, \emph{Hankel operators, embedding theorems and bases of co-invariant subspaces of the multiple shift operator}, Algebra i Analiz \textbf{1} (1989), no.~6, 200--234; English transl., Leningrad Math. J. \textbf{1} (1990), no.~6, 1515--1548.
+
+\end{thebibliography}
+
+\end{document}

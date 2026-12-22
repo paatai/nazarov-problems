@@ -5,9 +5,9 @@ from scipy.optimize import linprog, brentq, minimize_scalar
 LAM = {1: (1., 1.5, 2., 3., 4., 6., 9.), 2: (.5, .75, 1., 1.5, 2., 3., 5.)}
 def cmin(M): return ((1+M)**(4/3)+(1-M)**(4/3))**3/8
 def psi(m):
-    um = np.sqrt(1-m); best = 0; v = (np.arange(60)+.5)/60
-    for u1 in um+(1-um)*np.linspace(.005, .995, 100):
-        l = .5*np.sqrt(1-u1*u1)*np.exp(-.1*np.arange(121))[:, None]; S = (1-np.sqrt(np.maximum(1-4*l*l/(1-(u1*v)**2), 0))).mean(1)*u1; best = max(best, (l[:, 0]*(1-(1-m)/u1**2)-S).max())
+    um = np.sqrt(1-m); best = 0; v = (np.arange(200)+.5)/200
+    for u1 in 1-(1-um)*np.exp(-.06*np.arange(1, 120)):
+        T = np.arctanh(u1); ch2 = np.cosh(T*v)**2; l = .5*np.sqrt(1-u1*u1)*np.exp(-.1*np.arange(121))[:, None]; y = np.minimum(4*l*l*ch2, 1); S = (y/(1+np.sqrt(1-y))/ch2).mean(1)*T; best = max(best, (l[:, 0]*(1-(1-m)/u1**2)-S).max())
     return best
 def Mbar(kind, c):
     if kind == 1:

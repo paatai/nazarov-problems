@@ -20,3 +20,20 @@ MD5
 cf789aa6bf67470e4f9640b16f43627b  constructor_A.md
 1e78f4b8d48c4fd91506a8b36e99a37f  supplement_A3.md
 89274656feb42beb2afad1ade1c57919  supplement_B3.md
+
+ADDED 08:30 PT, 22 December 2026: SUPPLEMENTS C, D, E (complete proofs, separate items; constructor_A_v2.md and supplement_C.md are unchanged)
+C. Necessary condition for two different limits; Cantor measures with ratio < 1/3.             supplement_C.md, blind_statements_C.md
+D. Every bounded X with rank(XU-UX) <= r is m(U) + sum b_j(U) alpha_j(V), V = one fixed perturbation of U of rank one;
+   bounded symbols never give a counterexample; short proof of Bessonov's theorem.             supplement_D.md, blind_statements_D.md
+E. Classical Cantor measure: if both averaged wave operators exist, they coincide.             supplement_E.md, blind_statements_E.md
+CHECKS SEEN: audit_hostile_A_v2.md (v2, C, D, E: VALID), blind_reconstruction_A.md (first version, rank <= 5 in Theorem A; Theorem B for every r >= 3: VALID),
+   blind_reconstruction_C.md, _D.md, _E.md (VALID). MISSING: a blind check of Theorem A with rank three (blind_statements_A_v2.md, hints blind_hints_A3.md).
+PAPER: paper/averaged-wave-operators/ (draft 1, 27 pages); see STATUS.md there.
+code_A/check_one_generation.py: exact check of the four-cluster example that is used in the paper for Theorem B.
+MD5
+0441c7c6ac48d8b44fe140616ff4dd23  supplement_C.md
+5497c5da7d2ee6c62980a8943035cf32  blind_statements_C.md
+f12e81962403884347aa277c76257f33  supplement_D.md
+2739f609335fa0e12442a4fe2ded5861  blind_statements_D.md
+1841d9b0cd685dd1c0104cc0d241f9fb  supplement_E.md
+f4b1b846a37ac03d8ca33c387e4e3d5f  blind_statements_E.md

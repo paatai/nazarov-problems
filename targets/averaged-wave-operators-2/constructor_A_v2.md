@@ -544,3 +544,18 @@ For $r\le2$ this is impossible, by Bessonov's theorem.
 
 \emph{Open.} Testing conditions for commutators of rank $r\ge2$.
 ```
+
+## 19. Errata after the audit (22 December 2026)
+
+The text above is the audited version (md5 6923084c56540f50c7b9ebb6c7a4045c). F, R = items of Section 6 of `audit_hostile_A_v2.md`; "rec." = found while recording. No proof changes. These corrections replace the sentences in question; the text on the sheet N013 is a new one and replaces Section 18. The supplements C, D, E are not changed; the corrections to them are listed here.
+
+- **E1 (F1).** "Status", item 2: for the Riesz projection P₊ the averages of the past tend to 0 and those of the future to I. Read "just as for I − P₊, P₊ the Riesz projection, and Lebesgue measure".
+- **E2 (F2).** Sections 10.2 and 12.2: the quoted form of the renewal theorem is for functions on [0,∞). For directly Riemann integrable functions on ℝ, as they are used here, it follows from Blackwell's theorem in the same way.
+- **E3 (R1).** Section 6.1: ν can have atoms. In Lemma 6.1 (d), and wherever φ is integrated against ν, the function (φ(w) − φ(x))·cot((w − x)/2) is to be read as its continuous extension, with the value 2φ′(x) at w = x. The recursion holds for this extension.
+- **E4 (R2).** In the proof of Lemma 6.6 B_J denotes the closed arc B̄(x_J, r_J), not the Borel set B_J of Lemma 5.1.
+- **E5 (R3).** Section 15, credit: bounded functions q(V) of a perturbation V of U of rank one were used before by V. V. Kapustin (*Cauchy-type integrals and singular measures*, Algebra i Analiz 24 (2012), no. 5, 72–93; St. Petersburg Math. J. 24 (2013), 743–757). Their commutators with U have rank at most two, and by his Theorem 4.4 (2) the averages need not have a limit. The new step is the use of operators T with rank(TV − VT) = 1.
+- **E6 (R4).** Section 15 mentions an index of titles and answers without a reference that a reader could follow. The sentence is no evidence and is not used on the sheet.
+- **E7 (R5).** Section 14, last paragraph: the remark in brackets on the measures for which both averaged wave operators can exist and differ is superseded by Theorem C of `supplement_C.md`. For the homogeneous Cantor measures with ratio at most 1/3 the two limits never differ (Corollary C′, Theorem E).
+- **E8 (supplement C).** Example after Lemma C: the convolution kernel is (1/2π)·Θ(t/r)·(1/2 + (i/2)cot(t/2)). The first summand has norm O(r) and was omitted.
+- **E9 (supplement D).** After Corollary D2 read: "for every counterexample at least one of the functions m, b_j, α_j in (D1) is unbounded", in place of the sentence on cancelling singularities. Credit to be added: for truncated Toeplitz operators on finite-dimensional model spaces such a decomposition is known (J. A. Cima, W. T. Ross, W. R. Wogen, Oper. Matrices 2 (2008), 357–369, Theorem 1.18; see also D. Sarason, Oper. Matrices 1 (2007), 491–526, Section 12).
+- **E10 (rec., supplement E).** The law of Σωᵢ3⁻ⁱ with ωᵢ ∈ {0,1} is the classical Cantor measure only up to the scaling x ↦ 2x. The theorem is about the law of e^{ix}, x = Σωᵢ3⁻ⁱ.

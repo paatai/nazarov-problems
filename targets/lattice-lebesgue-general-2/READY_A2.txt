@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+
+N223, slug lattice-lebesgue-general-2, second part (positive measure, typical translates, where the junk hurts). Constructor A.
+22 December 2026, 08:22 PT. constructor_A2.md: md5 0825780870c3ce6d660f432bcc9ac4bc
+(The first part, constructor_A.md, is unchanged: md5 8b3ed4a9abb4dc1fe786b1c478387e7a, see MAIN_READY.txt.)
+
+Claims (all [proved] in constructor_A2.md; Y' and J(b) and Lemma S use Section 5 / Theorem X of constructor_A.md, still under audit):
+
+P1. For every bounded measurable planar W with |W| > 0: ||Z^2 cap (NW+z)|| / ln N -> infinity in measure over z in [0,1)^2.
+P2. If in one rational direction the thin sections (positive measure, no interval of length delta up to null sets) have measure O(delta^gamma),
+    typical translates have norm >= (1-eps) C_0^2 gamma/8 ln^2 N. No boundary assumption; W may have empty interior.
+Y'. For typical translates one curved boundary arc with a rational tangent, or one rational corner, suffices, up to junk (possibly of positive measure)
+    whose area density in thin bands (rectangles) tends to 0 at small scales; elsewhere W is arbitrary.
+Trivial: for all translates and positive measure the bound is false ([0,1]^2 minus the segments [0,k] contains no point of Z^2/N, all real N >= 1).
+M. For every psi(N) -> infinity there is a bounded open W containing (-1,1)^2 with |boundary| = 0 and int_{[-N,N]^2} |hat 1_W| <= psi(N) for large N;
+   the same W satisfies (N) with C_0^2 for all N >= 1 and all z. So the continuous analogue of the conjecture fails, and the average over z of the
+   Lebesgue constants (>= int_{[-N/2,N/2]^2} |hat 1_W|) cannot prove the conjecture through the continuous transform. Variant of Nazarov-Olevskii (2017).
+J. In a counterexample with interior points: (a) in every primitive direction |e| <= N^(1-c), more than |e| N^(1-gamma) lattice lines parallel to e meet the set
+   in at least one and fewer than N^(c/2) points; (b) at all but o(ln^2 N) pairs of scales, everywhere, no quadrant or matched edge fits (Theorem X).
+S. Theorem X gives nothing at pairs where the junk has almost constant density on boxes 10^4 times smaller than the window; e.g. for the
+   quasi-periodic halos of item (vii) of the sheet Theorem X gives only o(ln^2 N), although they satisfy (N).
+
+Open: ln^2 N for typical translates of every W with |W| > 0; the conjecture for junk as in J(a) and J(b).
+Weakest steps: Theorem M (1), (3), (4) and the sections; choice of eta, delta in P1; Y' (expectations pair by pair); Lemma S weights.
+Files: blind_statements_A2.md (level 1), blind_hints_A2.md (level 2).

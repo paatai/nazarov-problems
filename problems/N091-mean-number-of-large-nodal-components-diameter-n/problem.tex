@@ -34,11 +34,14 @@
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S6.5
 ``Comments and questions'', Question~6.2 (p.~30 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: a bound that is better by a power than the bound from
-the nodal length. For all $1\le R\le\pi n$ and all levels $u$ the number $N_R$ of components of $\{f_n=u\}$ of diameter at least $R/n$ satisfies
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial.
+\emph{Upper bound:} for all $1\le R\le\pi n$ and all levels $u$ the number $N_R$ of components of $\{f_n=u\}$ of diameter at least $R/n$ satisfies
 $(\mathbb E N_R^2)^{1/2}\le Cn^2R^{-1-c}$ with absolute constants $C$ and $c>0$. So the mean number of nodal components of diameter at least $n^{-\alpha}$ is at most
-$Cn^{1+\alpha-c(1-\alpha)}$. The analogue holds for the random plane wave. Open: the order (conjecturally $n^{2\alpha+o(1)}$) and every nontrivial lower
-bound.
+$Cn^{1+\alpha-c(1-\alpha)}$, less by a power than the bound from the nodal length. The analogue holds for the random plane wave.
+\emph{Lower bounds:} the conjectured order $n^{2\alpha-o(1)}$ is a lower bound if closed curves of $\{f_n>0\}$ around a disc of radius $n^{-\alpha}$, in annuli of ratio $n^{o(1)}$, have
+probability at least $n^{-o(1)}$; this is not known. Without any hypothesis: with probability $1-O(n^{-\alpha})$ the nodal components of diameter at least $n^{-\alpha}$ contain at least
+$c\,n^{2\alpha}$ disjoint arcs whose end points have distance $n^{-\alpha}$, and their total length is at least $c\,n^\alpha$. To how many components these arcs belong is not known.
+\emph{Open:} the order (conjecturally $n^{2\alpha+o(1)}$), and an unconditional lower bound for the number of nodal components of diameter about $n^{-\alpha}$, $\alpha<1$, that tends to infinity.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -72,7 +75,10 @@ model of $f_n$ at the scale $1/n$ is the \emph{random plane wave}, the isotropic
 \item \emph{Upper bound from the length}: $M_\alpha(n)=O(n^{1+\alpha})$, since the total nodal length of any degree-$n$
 spherical harmonic is $\le Cn$ \cite[Thm.~5.3]{NS10} and each component of diameter $\ge n^{-\alpha}$ has length $\ge
 n^{-\alpha}$. The same argument appears in \cite[\S6.3.2, p.~28]{NS10}: the components of diameter bigger than $R/n$
-number $\lesssim CR^{-1}n^2$. No nontrivial lower bound for $M_\alpha(n)$ was found.
+number $\lesssim CR^{-1}n^2$. In the literature we found no nontrivial lower bound for $M_\alpha(n)$.
+\item \emph{Two known facts}: if $n$ is odd and the nodal set is non-singular, exactly one nodal component is invariant under $x\mapsto-x$; so its diameter is $\pi$. If $n$ is even, no nodal component is
+invariant, and the components come in antipodal pairs (Eremenko--Jakobson--Nadirashvili \cite[Section~1]{EJN07}). For fixed $T$ the mean number of nodal domains of area at least $T/n^2$ is of order $n^2$, since
+the limit law of the areas has a strictly increasing distribution function beyond its smallest value (Beliaev--Wigman \cite[Theorem~1.1]{BW18}).
 \item \emph{Heuristic answer}: the comparison of nodal domains with critical percolation (Bogomolny--Schmit \cite{BS07}) suggests
 $M_\alpha(n)=n^{2\alpha+o(1)}$. In a box of side $L$ wavelengths, clusters of diameter about $\rho$ wavelengths number
 about $(L/\rho)^2$; on $\mathbb S^2$, $L\asymp n$ and $\rho=n^{1-\alpha}$, which gives $n^{2\alpha}$ (consistent with
@@ -101,8 +107,19 @@ estimate of $M_\alpha(n)$ beyond the bound from the length.
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
+\subsection*{Summary}
+\begin{itemize}
+\item \emph{Upper bound.} The mean number of nodal components of diameter at least $n^{-\alpha}$ is at most $C\,n^{1+\alpha-c(1-\alpha)}$ with absolute constants $C$ and $c>0$; the length gives only $C\,n^{1+\alpha}$.
+See (1) and (2).
+\item \emph{Lower bound under a hypothesis.} If closed curves of $\{f_n>0\}$ around a disc of radius $n^{-\alpha}$ exist with probability at least $n^{-o(1)}$ in annuli of ratio $n^{o(1)}$, then the mean number of
+nodal components of diameter $n^{-\alpha+o(1)}$ is at least $n^{2\alpha-o(1)}$, the conjectured order. For $f_n$ no bound of this kind is known; for positively correlated fields with fast decay of correlations the
+probability is bounded below, already in annuli of a fixed ratio. See (4) and (5).
+\item \emph{Lower bounds without a hypothesis.} With probability close to one, nodal components of diameter at least $n^{-\alpha}$ come close to almost every point of the sphere, contain at least $c\,n^{2\alpha}$
+disjoint arcs whose end points have distance $n^{-\alpha}$, and have total length at least $c\,n^\alpha$. But all these arcs could belong to few components. See (6).
+\end{itemize}
+
+\subsection*{Upper bounds: a power less than the length bound}
 \begin{quote}
-\textbf{A power saving over the length bound} (December 2026).
 \begin{itemize}
 \item[(1)] \emph{Sphere.} There are absolute constants $c>0$ and $C<\infty$ such that for all $n\ge1$, $1\le R\le\pi n$ and all levels $u\in\R$ the
 number $N_R$ of components of $\{f_n=u\}$ of diameter at least $R/n$ satisfies $(\E N_R^2)^{1/2}\le Cn^2R^{-1-c}$. In particular
@@ -116,9 +133,6 @@ distance $R$ and which start in the disc of radius $R$ about $0$ has second mome
 $a$ and $b$. So the mean number of components of $Z$ of diameter at least $R$ that meet the disc of radius $T\ge R$ is at most $C\,T^2R^{-1-c}$. If
 $\{F=0\}$ has an unbounded component (conjecturally it has none), then almost surely, for every $c'<c$, its arcs from a given point to the first point at
 distance $R$ have length at least $R^{1+c'}$ for all large $R$.
-\item[(3)] \emph{What a lower bound needs.} For $0<r<r'<\frac\pi2$ let $\pi_+(r,r')$ be the probability that some component of
-$\{f_n>0\}\cap\{y:r\le d(x,y)\le r'\}$ meets both boundary circles ($d$ is the geodesic distance; the probability does not depend on $x\in\mathbb S^2$). The mean
-number of nodal components of $f_n$ with diameter in $[r,2r']$ is at least $\bigl(1-2\pi_+(r,r')\bigr)/r'^2$.
 \end{itemize}
 The length bound is the case $c=0$ of (1) and (2). The constant $c$ is tiny and not explicit.
 \end{quote}
@@ -146,30 +160,85 @@ directly by a recursion over many scales, in the spirit of Aizenman and Burchard
 Neither proof uses positive correlations or crossing estimates. Both complete proofs are in the folder
 \texttt{targets/nodal-large-components/}: files \texttt{blind\_reconstruction\_A.md} (the proof described here) and \texttt{constructor\_A.md} (the second proof).
 
-\smallskip\noindent\emph{Proof of (3).} If neither $\{f_n>0\}$ nor $\{f_n<0\}$ connects the two boundary circles inside the annulus, then the nodal set in the
-annulus separates the two circles, and so does one of its components, which is a closed curve. This curve meets every great circle through $x$ on both sides of $x$, so its
-diameter is between $2r$ and $2r'$. By symmetry this happens with probability at least $1-2\pi_+(r,r')$. Apply this to at least $r'^{-2}$ points $x$
-with mutual distances larger than $2r'$.
+\subsection*{Lower bounds}
+Let $d$ be the geodesic distance. A \emph{circuit} of $\{f_n>0\}$ in the annulus $\{y:r\le d(x,y)\le r'\}$, $0<r<r'<\frac\pi2$, is a closed curve in $\{f_n>0\}$ and in the annulus that separates the two boundary circles. Let
+$p_n(r,r')$ be the probability that there is one; it does not depend on $x\in\mathbb S^2$. A set \emph{crosses} the annulus if a component of its intersection with the annulus meets both boundary circles. By planar duality almost surely either $\{f_n>0\}$ has a circuit
+in the annulus, or $\{f_n<0\}$ crosses it. As $f_n$ and $-f_n$ have the same law, each of the two sets crosses with probability $1-p_n(r,r')$.
+\begin{quote}
+\begin{itemize}
+\item[(3)] \emph{Circuits with probability above $\frac12$.} The mean number of nodal components of $f_n$ with diameter in $[r,2r']$ is at least $\bigl(2p_n(r,r')-1\bigr)/r'^2$.
+\item[(4)] \emph{Circuits with a small probability are enough.} There is an absolute constant $C$ such that for $K\ge2$, $r\le\frac1{CK}$, $0<\eta\le p_n(r,Kr)$ and $nr\ge C\frac K\eta\log\frac2\eta$ the mean number of nodal
+components with diameter in $[\frac{\eta r}{CK},2Kr]$ is at least $\frac\eta{2K^2}r^{-2}$. So if for every $\varepsilon>0$ and all large $n$ we have $p_n(n^{-\alpha},n^{-\alpha+\varepsilon})\ge n^{-\varepsilon}$, then the mean number of
+nodal components of diameter $n^{-\alpha+o(1)}$ is at least $n^{2\alpha-o(1)}$, the conjectured order. For this it is enough that for some $K\in(3,n^\varepsilon]$ at least four nodal arcs cross the annulus
+$\{2n^{-\alpha}\le d(x,y)\le(K-1)n^{-\alpha}\}$ with probability at most $(1-n^{-\varepsilon})/\lceil2\pi(K+1)\rceil$. None of these conditions is known.
+\item[(5)] \emph{If the mean number of nodal components of diameter at least $n^{-\alpha}$ does not tend to infinity,} then along a sequence of degrees circuits have polynomially small probability at all scales between $n^{-\alpha}$
+and $1$: $p_n(r,Kr)=O(n^{-\varepsilon})$ for $n^{-\alpha+\varepsilon}\le r\le n^{-\varepsilon}$ and fixed $K$. So there both $\{f_n>0\}$ and $\{f_n<0\}$ cross almost all annuli.
+\item[(6)] \emph{Without any hypothesis.} For $r\le\frac1C$, $nr\ge C$ and $1\le\lambda\le\frac1{Cr}$ a disc of radius $\lambda r$ meets a nodal component of diameter at least $r$ with probability at least
+$1-C(\frac1\lambda+e^{-nr/C})$. (So with probability at least $1-C(r+e^{-nr/C})$ there is a nodal component of diameter at least $r$; for even $n$ there are at least two, because the components come in antipodal pairs.) With probability $1-O(n^{-\alpha})$
+the nodal components of diameter at least $n^{-\alpha}$, $0<\alpha<1$, contain at least $c\,n^{2\alpha}$ disjoint arcs of span $n^{-\alpha}$; so their total length is at least $c\,n^\alpha$. We do not know to how many components these
+arcs belong. The mean number of nodal components of diameter at least $\frac Rn$ is at least $c(\frac nR)^2e^{-CR}$ for $1\le R\le cn$; so for diameters at least $c_\varepsilon\frac{\log n}n$ it is at least $n^{2-\varepsilon}$.
+\end{itemize}
+\end{quote}
 
-\smallskip\noindent\emph{Credit and novelty.} For the nodal set ($u=0$) of random spherical harmonics or of the random plane wave we found no bound better than the
+\noindent\emph{Proof of (3).} If both $\{f_n>0\}$ and $\{f_n<0\}$ have a circuit in the annulus, then the nodal set in the annulus separates the two circles, and so does one of its components, which is a closed curve. This curve meets
+every great circle through $x$ on both sides of $x$, so its diameter is between $2r$ and $2r'$. By symmetry this happens with probability at least $2p_n(r,r')-1$. Apply this to at least $r'^{-2}$ points $x$ with mutual distances larger than $2r'$.
+
+\smallskip\noindent\emph{Proof of (4) and (5).} Let $s=\frac{\eta r}{C'K}$ with a large absolute constant $C'$. Say that \emph{only $+$ is seen} from $x$ if $\{f_n<0\}$ neither crosses the annulus $\{s\le d(x,y)\le Ks\}$ nor has a circuit in it;
+\emph{only $-$} is defined in the same way. By duality the two exclude each other, so by symmetry each has probability at most $\frac12$. By the second step of the proof of (1) the average of this observable over the disc of radius
+$\frac r4$ about a point $y$ has variance at most $CKs/r$, up to an exponentially small error. So with probability at least $1-\frac\eta2$ this disc contains a point $x$ from which not only $+$ is seen, and then the disc of radius $\frac r2$ about $y$
+contains a connected subset of $\{f_n<0\}$ of diameter at least $s$. If $\{f_n>0\}$ also has a circuit in $\{r\le d(y,\cdot)\le Kr\}$, which happens with probability at least $\eta$, then the circuit encloses this set, and the outer boundary of the
+nodal domain that contains the set is a nodal component of diameter between $s$ and $2Kr$ in the disc of radius $Kr$ about $y$. At least $(Kr)^{-2}$ such discs are disjoint, and they give different components. This is the first statement of
+(4). The second one is the choice $\eta=n^{-\varepsilon}$, $K=n^\varepsilon$.
+
+\emph{Four arcs.} Let $m=\lceil2\pi(K+1)\rceil$, let $a$ be the probability that at least four nodal arcs cross $\{2r\le d(x,\cdot)\le(K-1)r\}$, and let $p=p_n(r,(2K+1)r)$. Take $m$ equidistant points $z_i$ on the circle $d(x,\cdot)=(K+1)r$;
+neighbours have distance at most $r$. Suppose that $\{f_n>0\}$ crosses $\{r\le d(z_i,\cdot)\le Kr\}$ for every $i$, and that no annulus $\{2r\le d(z_i,\cdot)\le(K-1)r\}$ is crossed by four nodal arcs. Then the crossings for $z_i$ and $z_{i+1}$
+are connected within $\{f_n>0\}$ in the disc of radius $Kr$ about $z_i$, and together they contain a circuit around $x$ in $\{r\le d(x,\cdot)\le(2K+1)r\}$. By duality each crossing fails with probability $p_n(r,Kr)\le p$. So
+$1-p\le m(p+a)$, that is, $p\ge\frac{1-ma}{1+m}$, and the first statement of (4) can be applied.
+
+\emph{(5).} Suppose that the mean number of nodal components of diameter at least $n^{-\alpha}$ is at most $B$ for infinitely many $n$, and let $\eta=p_n(r,Kr)$. If $\frac{\eta r}{CK}\ge n^{-\alpha}$, then (4) gives $\frac\eta{2K^2r^2}\le B$. So in any case
+$p_n(r,Kr)\le CK\max(BKr^2,n^{-\alpha}/r)$ for these $n$, if they are large. $\square$
+
+\smallskip\noindent\emph{Proof of (6).} Use the last proof with $K=2$ and $s=r$. Outside an event of probability at most $C(\frac1\lambda+e^{-nr/C})$ the disc of radius $(\lambda-2)r$ about a given point contains a point from which not only $+$ is seen and a point
+from which not only $-$ is seen. So the disc of radius $\lambda r$ contains connected subsets of $\{f_n<0\}$ and of $\{f_n>0\}$ of diameter at least $r$. A nodal component separates them. It has diameter at least $r$, because each side of it contains a set
+of diameter at least $r$, and it meets the disc.
+For the arcs let $\lambda$ be a large constant and $r=n^{-\alpha}$. The same argument, averaged over the whole sphere, shows that outside an event of probability $O(n^{-\alpha})$ most points of the sphere have distance less than $\lambda r$ from the
+nodal components of diameter at least $2r$. So at least $c\,r^{-2}$ disjoint discs of radius $C\lambda r$ contain an arc of span $r$ of such a component. The last statement is the barrier method of \cite{NS09}: shift $f_n$ by a multiple of size
+$\asymp\sqrt R$ of the zonal function $P_n(\cos d(y,\cdot))$, which has different signs on two neighbouring circles of radius about $\frac Rn$. $\square$
+
+\smallskip\noindent Complete proofs of (4)--(6), with two independent versions, are in the folder \texttt{targets/large-components-lower/}: files \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md}.
+
+\subsection*{Credit and novelty}
+For the nodal set ($u=0$) of random spherical harmonics or of the random plane wave we found no bound better than the
 length bound, so (1) and (2) are new there as far as we can tell. For a fixed level $u\ne0$ more was known (see Section~\ref{sec:prev}, ``Fixed levels $u\ne0$''), and only the
 uniformity in $u$ is new. That random curves without long straight pieces have dimension larger than one is due to Aizenman and Burchard \cite{AB99}; Vernotte
 \cite{Ver24} carried this out for planar fields with rapidly decaying correlations. For one fixed observable of the random plane wave the order $1/\ell$ in the
 second step is known (e.g.\ \cite{GPS26}); what is needed here is that the bound is linear in $r$ and uniform in $X$. Part (3) is elementary.
 
-\smallskip\noindent\emph{What remains open.} The order of $M_\alpha(n)$, conjecturally $n^{2\alpha+o(1)}$; every nontrivial lower bound; an upper bound with a
-realistic exponent; the boundedness of the nodal lines of the random plane wave \cite[Conjecture~1.11]{MRV23}. By (3) the lower bound $n^{2\alpha-o(1)}$ for the
-number of components of diameter $n^{-\alpha+o(1)}$ would follow if $\pi_+(n^{-\alpha-\varepsilon},n^{-\alpha+\varepsilon})\le\frac14$ for every $\varepsilon>0$ and all large
-$n$; this is not known.
+(4)--(6) are new as far as we can tell, with these exceptions. Joining crossings by the uniqueness of the crossing component is standard in static renormalization \cite{Pis96}. The last statement of (6) is a routine
+application of the barrier method; for fixed $R$ it is contained in substance in \cite[Theorem~1.1]{BW18}. For odd $n$ the existence of a nodal component of diameter $\pi$, and for even $n$ the antipodal pairs, are
+known \cite{EJN07}.
+
+\subsection*{What remains open}
+The order of $M_\alpha(n)$, conjecturally $n^{2\alpha+o(1)}$; an unconditional lower bound for the number of nodal components of diameter about $n^{-\alpha}$, $\alpha<1$, that tends to infinity; an upper bound with a
+realistic exponent; the boundedness of the nodal lines of the random plane wave \cite[Conjecture~1.11]{MRV23}. By (4) the lower bound $n^{2\alpha-o(1)}$ for the number of components of diameter $n^{-\alpha+o(1)}$ would follow if circuits
+around a disc of radius $n^{-\alpha}$, in annuli of ratio $n^\varepsilon$, had probability at least $n^{-\varepsilon}$ for every $\varepsilon>0$ and all large $n$; this is not known.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/nodal-large-components/AUDIT.md}.
+\noindent Audit records: \texttt{targets/nodal-large-components/AUDIT.md} (for (1)--(3)) and \texttt{targets/large-components-lower/AUDIT.md} (for (4)--(6)).
 
 
 \begin{thebibliography}{99}
 \bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
 1450--1484, Hindustan Book Agency, New Delhi, 2010; arXiv:1003.4237.
+\bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\ Math.\ \textbf{131} (2009), no.~5, 1337--1357,
+DOI 10.1353/ajm.0.0070; arXiv:0706.2409.
+\bibitem{EJN07} A.~Eremenko, D.~Jakobson, N.~Nadirashvili, \emph{On nodal sets and nodal domains on $S^2$ and $\mathbb R^2$}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{57} (2007), no.~7, 2345--2360,
+DOI 10.5802/aif.2335.
+\bibitem{BW18} D.~Beliaev, I.~Wigman, \emph{Volume distribution of nodal domains of random band-limited functions}, Probab.\ Theory Related Fields \textbf{172} (2018), no.~1--2, 453--492,
+DOI 10.1007/s00440-017-0813-x; arXiv:1606.05766.
+\bibitem{Pis96} \'A.~Pisztora, \emph{Surface order large deviations for Ising, Potts and percolation models}, Probab.\ Theory Related Fields \textbf{104} (1996), no.~4, 427--466,
+DOI 10.1007/BF01198161.
 \bibitem{BS07} E.~Bogomolny, C.~Schmit, \emph{Random wavefunctions and percolation}, J.\ Phys.\ A \textbf{40} (2007),
 14033--14043.
 \bibitem{MRV23} S.~Muirhead, A.~Rivera, H.~Vanneuville (with an appendix by L.~K\"ohler-Schindler), \emph{The phase

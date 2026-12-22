@@ -38,9 +38,9 @@ Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/97831107
 preprint \cite{ANRY23}. The problem is from R.~J.~Gardner,
 \emph{Geometric Tomography}, 2nd ed., Problem~7.6, p.~289 \cite{Gar06}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an origin-symmetric convex body in $\R^3$ that is close to a ball in the Hausdorff distance and all of whose central sections have the same
-perimeter is a ball. This answers the local form of the question, which the survey asks explicitly (``even in a small neighborhood of the unit ball''). The global question, for bodies that are not close to a ball, is open. See the section \emph{Our progress}
-below; earlier results: bodies of revolution, and examples that show that convexity is needed (paper on these final).
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. (1)~An origin-symmetric convex body in $\R^3$ that is close to a ball in the Hausdorff distance and all of whose central sections have the same
+perimeter is a ball; the analogous theorem holds for the surface areas of central hyperplane sections in $\R^n$, $n\ge3$. This answers the local form of the question, which the survey asks explicitly (``even in a small neighborhood of the unit ball''). (2)~If the polar body of $K$ is a zonoid (for instance if $K$ is an ellipsoid or the polar of a zonotope)
+and all central sections of $K$ have the same perimeter, then $K$ is a ball, without any closeness to a ball. The global question for a general convex body is open. See Section~\ref{sec:own}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -98,29 +98,53 @@ attention, but at the moment it is still open''.
 \end{itemize}
 
 \section{Our progress}\label{sec:own}
-verified (passed hostile audit and blind reconstruction) --- partial result: the local form of the question is answered.
+verified (passed hostile audit and blind reconstruction) --- partial result.
 
-Notation: $B$ is the closed unit ball, $\rho_K$ the radial function of $K$; $\nabla$, $\nabla^2$, $\Delta$ are the gradient, the covariant Hessian and the Laplacian on $S^2$;
+\smallskip\noindent\textbf{Summary.}
+\begin{itemize}
+\item \emph{Near a ball: answered.} An origin-symmetric convex body that is close to a ball in the Hausdorff metric and has constant section perimeters is a ball. In $\R^n$, $n\ge3$, the same holds for the surface areas of the central hyperplane sections (Theorem~1). For two bodies in $\R^3$ there is a stability estimate (Theorem~2).
+\item \emph{Without closeness to a ball: answered for some classes.} There are no other bodies with constant section perimeters among the bodies whose polar body is a zonoid, nor in a neighbourhood of this class (Theorem~3), nor among the convex bodies of revolution (item (ii) below).
+\item \emph{Convexity is needed}, even near a ball (item (iii) below).
+\item \emph{Open:} the question for a general convex body that is not close to a ball.
+\end{itemize}
+
+\noindent Notation: $B$ is the closed unit ball, $\rho_K$ the radial function of $K$; $\nabla$, $\nabla^2$, $\Delta$ are the gradient, the covariant Hessian and the Laplacian on the sphere; $\operatorname{avg}$ is the mean over the sphere;
 $\|h\|_{C^2}=\sup|h|+\sup|\nabla h|+\sup|\nabla^2h|$, and $H^{1/2}(S^2)$ is the Sobolev space.
 
 \begin{quote}
-\textbf{Theorem 1 (the local question).} There is an absolute constant $\varepsilon_0>0$ such that every origin-symmetric convex body $K\subset\R^3$ with
-$(1-\varepsilon_0)rB\subset K\subset(1+\varepsilon_0)rB$ for some $r>0$ and with constant $\mathrm{per}_K$ is a ball.\\[3pt]
+\textbf{Theorem 1 (near a ball, all dimensions).} For every $n\ge3$ there is $\varepsilon_n>0$ such that every origin-symmetric convex body $K\subset\R^n$ with $(1-\varepsilon_n)rB\subset K\subset(1+\varepsilon_n)rB$ for some $r>0$, all of whose sections by hyperplanes through the origin have the same surface area (for $n=3$: the same perimeter), is a ball. The same is true for sections by $i$-dimensional subspaces, $2\le i<n$, with a constant $\varepsilon_{n,i}>0$.\\[3pt]
 \textbf{Theorem 2 (two bodies, stability).} There are absolute constants $\varepsilon_0>0$ and $C$ with the following property. Let $K_1,K_2\subset\R^3$ be origin-symmetric convex bodies with radial
 functions $\rho_1,\rho_2$, where $\rho_1\in C^2(S^2)$, $\|\rho_1-1\|_{C^2}\le\varepsilon_0$ and $(1-\varepsilon_0)B\subset K_2\subset(1+\varepsilon_0)B$. Then
 \[
 C^{-1}\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}(S^2)}\le\|\rho_2-\rho_1\|_{L^2(S^2)}\le C\,\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}(S^2)}.
 \]
-In particular, $\mathrm{per}_{K_1}=\mathrm{per}_{K_2}$ implies $K_1=K_2$.
+In particular, $\mathrm{per}_{K_1}=\mathrm{per}_{K_2}$ implies $K_1=K_2$.\\[3pt]
+\textbf{Theorem 3 (a global result).} Let $K\subset\R^3$ be an origin-symmetric convex body whose polar body $K^\circ$ is a zonoid; equivalently, $K$ is the unit ball of a three-dimensional subspace of $L^1$. If $\mathrm{per}_K$ is constant, then $K$ is a ball. Moreover, there is $\varepsilon'>0$ such that $K=B$ for every origin-symmetric convex body $K\subset\R^3$ with $\mathrm{per}_K\equiv2\pi$ whose Hausdorff distance from some body of this class is at most $\varepsilon'$.
 \end{quote}
 
-\noindent No smoothness of $K$ and $K_2$ is assumed. The constant $\varepsilon_0$ is not computed, since the proof uses compactness. Theorem~1 answers the local form of Problem~3 of the survey, where closeness to the ball is measured in
-the Hausdorff metric \cite[\S2]{ANRY23}. It is false without convexity, see~(iii) below. Two consequences: (a) if each body of a path of origin-symmetric convex bodies has constant section perimeters, the path is continuous in the Hausdorff metric and it contains
-a ball, then it consists of balls; (b) for $n\ge3$, an origin-symmetric convex body $K\subset\R^n$ with $(1-\varepsilon_0)rB\subset K\subset(1+\varepsilon_0)rB$ whose sections by two-dimensional subspaces all have the same perimeter is a ball. In
-Theorem~2 the second inequality fails if $K_1$, too, is only close to $B$ in the Hausdorff metric: let $K_1$ be $B$ without two small opposite caps, and $K_2$ the convex hull of $K_1$ and the two points at height $h$ above the centres of the
-two facets. Then $\|\rho_2-\rho_1\|_{L^2}\ge ch$, but $\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}}\le C'h^2$ as $h\to0$.
+\noindent No smoothness of $K$ is assumed in Theorems 1 and~3, nor of $K_2$ in Theorem~2. For $n=3$ Theorem~1 answers the local form of Problem~3 of the survey, where closeness to the ball is measured in the Hausdorff metric \cite[\S2]{ANRY23}; it is false without convexity, see~(iii) below. So a path of origin-symmetric convex bodies that is continuous in the Hausdorff metric, contains a ball, and consists of bodies with constant section perimeters, contains only balls.
+In Theorem~2 the second inequality fails if $K_1$, too, is only close to $B$ in the Hausdorff metric: let $K_1$ be $B$ without two small opposite caps, and $K_2$ the convex hull of $K_1$ and the two points at height $h$ above the centres of the two facets. Then $\|\rho_2-\rho_1\|_{L^2}\ge ch$, but $\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}}\le C'h^2$ as $h\to0$.
+The class in Theorem~3 contains all ellipsoids, the unit balls of $\ell_p^3$ for $1\le p\le2$, and the polars of zonotopes, for example the octahedron and the cuboctahedron.
 
-\smallskip\noindent\emph{Proof.} Theorem~1 follows from Theorem~2 with $K_1=tB$: let $r=1$ and $\mathrm{per}_K=2\pi t$; then $|t-1|\le\varepsilon_0$, because the perimeter is monotone for planar convex sets. We prove Theorem~2. Let
+\smallskip\noindent\emph{Proof of Theorem~1.} The second statement follows from the first one, applied in all $(i+1)$-dimensional subspaces. Let $S=S^{n-1}$, $m=n-1$, $M=n-2$, $S_u=S\cap u^\perp$, $\omega$ the measure of $S_u$, $R$ the Funk transform (integration over $S_u$), $\mathcal Cb(\theta)=\frac12\int_S|\langle\theta,u\rangle|b(u)\,d\sigma(u)$, $\rho_K=e^y$, $p=e^{-y}$, $v=\nabla y$, $X=|v|^2$, and let $v_u$ be the part of $v$ orthogonal to $u$. The surface area of $K\cap u^\perp$ is $s_K(u)=\int_{S_u}e^{My}(1+|v_u|^2)^{1/2}d\theta$. We may assume that $s_K\equiv\omega$ and $|y|\le\varepsilon$; then $|v|\le C\sqrt\varepsilon$. For $w=\mathcal Cb$ one has $\int_{S_\theta}u\otimes u\,b(u)\,du=\nabla^2w+wg$ on $\theta^\perp$ ($g$ the metric), so $R=(\Delta+m)\mathcal C$. In (1) and (2) one replaces the norm of $K$ by its mollifications by rotations, which are again norms; all constants are uniform, and only first derivatives of $y$ remain in the limit.
+
+\emph{(1) Energy.} Write $(1+|\xi|^2)^{1/2}=1+\frac12|\xi|^2-\vartheta(\xi)$, $0\le\vartheta(\xi)\le\frac18|\xi|^4$, and integrate $s_K=\omega$ against $b=\mathcal C^{-1}p$. As $\int Rb=\omega\int b$ and $\int_{S_\theta}|v_u|^2b\,du=X\operatorname{tr}q-q(v,v)\ge0$ for $q=\nabla^2p+pg\ge0$ (convexity), one gets
+\[
+m\int_Sp\,d\sigma\ \ge\ \int_Se^{My}(\Delta p+mp)\,d\sigma-\mathcal N=\int_S(m+MX)\,e^{(M-1)y}\,d\sigma-\mathcal N,
+\]
+where $\mathcal N=\int_S\int_{S_\theta}e^{My}\vartheta(v_u)\,b(u)\,du\,d\sigma(\theta)$.
+
+\emph{(2) The remainder: $|\mathcal N|\le C\varepsilon\log\frac1\varepsilon\int X$.} As $\mathcal C^{-1}=(\Delta+m)R^{-1}$, $\mathcal N=\int_S(R^{-1}p)\,(\Delta+m)J\,d\sigma$ with $J(u)=\int_{S_u}e^{My}\vartheta(v_u)\,d\theta$. Two derivatives with respect to rotations of $u^\perp$ and one integration by parts give an exact formula: $(\Delta+m)J(u)=\int_{S_u}A(\theta,u)\,d\theta$, where $A$ contains the second derivatives $H=\nabla^2y$ linearly with coefficients $O(X^2)$, and quadratically only through $2\times2$ minors of $H$, with coefficients $O(X)$; the same bounds hold for all derivatives of $A$ in $u\in S_\theta$. Convexity controls the minors: $H=g+v\otimes v-e^yq$ with $q\ge0$, and integration by parts, with $\operatorname{div}((\operatorname{tr}q)g-q)=0$, yields $\int X(1+|H|+|H\wedge H|)\le C\int X$. Finally $R^{-1}$ is a multiple of the analytic continuation to $s=-m$ of the operator with the kernel $|\langle x,u\rangle|^s$; therefore, for even $h$, smooth $G$ on $S_\theta$, $0<r_0\le\frac12$ and some $k=k(n)$,
+\[
+\Bigl|\int_{S_\theta}G\,R^{-1}h\,du\Bigr|\le C\|G\|_{C^k}\Bigl(\|h\|_\infty\log\tfrac1{r_0}+r_0\|\nabla h\|_\infty\Bigr).
+\]
+Write $R^{-1}p=\frac1\omega+R^{-1}(p-1)$. The constant contributes $\frac m\omega\int J=O(\int X^2)$, because $\int\Delta J=0$. For the second part take $h=p-1$, $G=A(\theta,\cdot)$ and $r_0=\sqrt\varepsilon$.
+
+\emph{(3) Conclusion.} Let $D$ and $Y$ be the means of $X$ and $y^2$ over $S$. The mean value of $s_K$ gives $\operatorname{avg}[e^{My}(1+\frac M{2m}X)]\ge1$. With (1), (2) and Taylor's formula, $Y\ge(\frac1{2m}-o(1))D$ as $\varepsilon\to0$. On the other hand $|\operatorname{avg}y|\le C(D+Y)$, and the first nonzero eigenvalue of $-\Delta$ on even functions is $2m+2$, so $Y\le(\frac1{2m+2}+o(1))D$. Hence $D=0$ for small $\varepsilon$. \qed
+
+\noindent The proof uses no compactness, so $\varepsilon_n$ could be computed. For $n=3$ Theorem~1 also follows from Theorem~2 with $K_1=tB$, where $2\pi t$ is the common perimeter.
+
+\smallskip\noindent\emph{Proof of Theorem~2.} Let
 $f=\rho_2-\rho_1$ and $E=\mathrm{per}_{K_2}-\mathrm{per}_{K_1}$. For a function $\Psi(x,\tau)$ of $x\in S^2$ and of a unit tangent vector $\tau$ at $x$ let $I[\Psi](u)=\int\Psi(\gamma,\dot\gamma)\,ds$ over the great circle $\gamma=S^2\cap u^\perp$, and
 let $Rh=I[h]$ be the Funk transform of a function $h$ of $x$ alone. Let $\partial_\tau f=\langle\nabla f,\tau\rangle$, let $\theta$ be the angle of $\tau$ in the tangent plane, and let $C$ be absolute constants.
 
@@ -158,17 +182,34 @@ the plane for which the means of $|F|$ over all discs $|Y|<r$, $r\ge1$, are boun
 \emph{Step 6 (conclusion).} By Steps 3 and 5, $\|H\|_{L^2}\le C\||\nabla f|^2\|_{L^2}\le C\delta\|f\|_{L^2}+Ck(\delta)\|G\|_{L^2}$. As $f=G-H$, a suitable fixed $\delta$ gives $\|f\|_{L^2}\le C\|G\|_{L^2}$. By Steps 1--3,
 $\|G\|_{L^2}\le C\|E\|_{H^{1/2}}+C\sqrt{\varepsilon_0}\,\|f\|_{L^2}$. This proves the second inequality for small $\varepsilon_0$; the first one follows from the formula for $E$ and Steps 1 and~2. \qed
 
-\smallskip\noindent\emph{A second proof of Theorem~1} works without the function $H$. Let $\mathrm{per}_K=2\pi$ and $\rho_K=1+f$. As in Step~3 the equation gives $\|f\|_{L^2}\le C\||\nabla f|^2\|_{L^2}$, so it suffices to show that $|\nabla f|^2\le\delta\,\mathcal Mf$ if
-$\|f\|_\infty\le\varepsilon(\delta)$. This is done by the blow-up of Step~5, but with an exact identity in place of Step~4. Let $e(\theta,u)=(\rho_K^2+(\partial_\tau\rho_K)^2)^{1/2}-1$, where $\tau$ is orthogonal to $\theta$ and $u$. With the cosine
-transform $\mathcal Cb(x)=\frac12\int_{S^2}|\langle x,u\rangle|b(u)\,d\sigma(u)$ and the rotation $J$ by $\pi/2$ one has, for every even $w\in C^\infty(S^2)$,
-\[
-\int_{S^2}\bigl[(2f+f^2)(\Delta w+2w)+w|\nabla f|^2+\nabla^2w(J\nabla f,J\nabla f)\bigr]d\sigma=\int_{S^2}\int_{S^2\cap\theta^\perp}e(\theta,u)^2\,(\mathcal C^{-1}w)(u)\,du\,d\sigma(\theta).
-\]
-For a bump function $w$ of width $|\nabla f(x)|$ at $\pm x$ the right side is of smaller order, because $\mathcal C^{-1}$ has the kernel $-\frac3{4\pi^2}|\langle x,u\rangle|^{-4}$ (in the sense of analytic continuation); the left side gives again $\det D^2\Phi=1$ in the limit.
+\smallskip\noindent\emph{Proof of Theorem~3.} Let $\mathrm{per}_K\equiv2\pi$, $\rho=\rho_K$, $p=1/\rho$ (on $S^2$ this is the norm with unit ball $K$), $w=\log p$ and $C_u=S^2\cap u^\perp$. We prove two opposite inequalities.
 
-\smallskip\noindent\emph{Credits.} Theorems~1 and~2 are new as far as we can tell. The gain of half a derivative is a standard fact (compare (i) below). Step~2 is of the same kind as an estimate of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used
+\emph{(a) If $K^\circ$ is a zonoid, then $\operatorname{avg}p\ge1+\frac12\operatorname{avg}|\nabla w|^2$.} Let $p(\theta)=\frac12\int_{S^2}|\langle\theta,u\rangle|\,d\nu(u)$ with an even measure $\nu\ge0$; then $\nu(S^2)=4\operatorname{avg}p$. As a distribution on $S^2$, $(\Delta+2)\frac12|\langle\cdot,u\rangle|$ is the arc length on $C_u$. Hence
+\[
+\int_{S^2}\int_{C_u}\psi\,ds\,d\nu(u)=\int_{S^2}\bigl(2p\,\psi-\langle\nabla p,\nabla\psi\rangle\bigr)d\sigma
+\]
+for smooth $\psi$ and, by approximation, for Lipschitz $\psi$. Take $\psi=\rho=1/p$. As $\int_{C_u}\rho\,ds\le\mathrm{per}_K(u)=2\pi$ and $\nu\ge0$, we get $\int_{S^2}(2+|\nabla w|^2)\,d\sigma\le2\pi\,\nu(S^2)$, and this is the claim.
+
+\emph{(b) For every origin-symmetric convex body $K$ with $\mathrm{per}_K\equiv2\pi$ one has $\operatorname{avg}p\le1+\frac12\operatorname{avg}|\nabla w|^2$, with equality only for $K=B$.}
+
+\emph{Step 1: $0.57\,B\subset K\subset\frac\pi2B$.} The perimeter of a symmetric convex set that contains $x$ is at least $4|x|$; this gives the second inclusion. Let $r$ be the minimum of the support function of $K$, attained at the unit vector $z$, and let $r<1$. Then $K\subset\{|\langle x,z\rangle|\le r\}$. For a unit vector $e\perp z$ the section of $K$ by the plane of $e$ and $z$ has the perimeter $2\pi$, so it contains a point of length $R$, where $R$ is the number for which the set $\{|x|\le R,\ |\langle x,z\rangle|\le r\}$ in this plane has the perimeter $2\pi$. Let $x_1,x_2$ be such points for two orthogonal vectors $e$. Then $|\langle x_1,x_2\rangle|\le r^2$, and the parallelogram with the vertices $\pm x_1,\pm x_2$ has a perimeter of at most $2\pi$ and at least $2\sqrt2\,\bigl((R^2-r^2)^{1/2}+(R^2+r^2)^{1/2}\bigr)$. With $r=R\sin\alpha$ we have $R=\frac\pi{2(\alpha+\cos\alpha)}$, and the last condition implies $\alpha>0.54$ and $r>0.57$.
+
+\emph{Step 2: a planar inequality.} Let $M\subset\R^2$ be an origin-symmetric convex body with perimeter $2\pi$ and support function $h\ge0.57$. Then the perimeter of its polar body $M^\circ$ is at most $2\pi+\int_0^{2\pi}(h'/h)^2d\theta$, with equality only for the unit disc. To see this, let $v=\log h$, and let $-\mu$ be the mean of $v$. The mean of $e^v$ is $1$, and $\log0.57\le v\le\log\frac\pi2$ by Step~1. In this range, for all $\mu\in\R$,
+\[
+e^{-2v}-1\le4(v+\mu)^2-2\mu(v+\mu)-(2+7\mu)(e^v-1),\qquad\text{with equality only for }v=\mu=0.
+\]
+Indeed the right side minus the left side is $2\mu^2+\mu\,b(v)+a(v)$ with $b(v)=6v-7(e^v-1)$ and $a(v)=4v^2-2(e^v-1)-(e^{-2v}-1)$, and $b(v)^2<8a(v)$ for $v\ne0$. (For $v<0$ the functions $a(v)/v^2$ and $b(v)/v$ are monotone; for $v>0$ the function $|b(v)|/v$ is convex, and $(8a(v))^{1/2}/v$ has the concave lower bound $(8+8v-6v^2)^{1/2}$. So a few values are sufficient.) As $v$ has the period $\pi$, the mean of $(v+\mu)^2$ is at most $\frac14$ of the mean of $v'^2$; so the mean of $e^{-2v}$ is at most $1+\frac1{2\pi}\int v'^2$. The perimeter of $M^\circ$ is $\int_0^{2\pi}e^{-v}(1+v'^2)^{1/2}d\theta$, and the claim follows from the Cauchy--Schwarz inequality.
+
+\emph{Step 3.} Apply Step~2 to $M=K\cap u^\perp$. On $C_u$ the function $p$ is the support function of $M^\circ$, so the perimeter of $M^\circ$ is $\int_{C_u}p\,ds$. Moreover $\int_0^{2\pi}(h'/h)^2d\theta=\int_{C_u}(\partial_\tau w)^2ds$: both numbers are equal to $\int_{\partial M}h(\mathbf n)^{-1}ds-2\pi$, $\mathbf n$ the outer normal. The mean over $u\in S^2$ gives (b).
+
+\emph{(c)} By (a) and (b), $K=B$. The second part of the theorem follows by compactness from Step~1, the first part and Theorem~1, since limits of zonoids are zonoids. \qed
+
+\noindent So an origin-symmetric convex body $K\subset\R^3$ with $\mathrm{per}_K\equiv2\pi$ is the ball $B$ as soon as $\operatorname{avg}\rho_K^{-1}\ge1+\frac12\operatorname{avg}|\nabla\log\rho_K|^2$. For a general convex body with $\mathrm{per}_K\equiv2\pi$ only this inequality is missing.
+
+\smallskip\noindent\emph{Credits.} Theorems~1--3 are new as far as we can tell. For Theorem~1: analytic deformations of the ball in all dimensions are due to Rusu \cite[Theorem~7]{Rus08}. In the proof of Theorem~2 the gain of half a derivative is a standard fact (compare (i) below). Step~2 there is of the same kind as an estimate of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used
 convexity to bound the difference of the support function and the radial function of a body near the ball by the maximal function, and answered in this way the local form of the fifth and the eighth problem of Busemann and Petty; there the equation gains smoothness on high frequencies, here it does not, and
-the small constant of Step~5 takes the place of this gain. Blow-up together with a Liouville theorem is a standard method for elliptic equations; instead of the last part of Step~5 one can use the theorem of J\"orgens on entire solutions of $\det D^2\Phi=1$.
+the small constant of Step~5 takes the place of this gain. Blow-up together with a Liouville theorem is a standard method for elliptic equations; instead of the last part of Step~5 one can use the theorem of J\"orgens on entire solutions of $\det D^2\Phi=1$. For Theorem~3: integration against the generating measure of the polar body is a standard device for the Busemann--Petty problem and its variants;
+the equivalence of the two descriptions of the class is classical \cite{Bol69,Kol05}, and by a theorem of Minkowski the bodies of Theorem~3 are the polar projection bodies.
 
 \smallskip\noindent\textbf{Earlier results.} Here $\rho$ is the radial function of an origin-symmetric star body and $\mathrm{per}_\rho$ the function $\mathrm{per}_K$ of this body.
 \begin{itemize}
@@ -184,12 +225,12 @@ with $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$ and all central sections
 \end{itemize}
 \noindent Statements (i), (iii) and the convex case of (ii) are new as far as we can tell.
 
-\smallskip\noindent\emph{What remains open.} (1) The question itself for bodies that are not close to a ball. (2) An explicit $\varepsilon_0$ in Theorem~1. (3) Whether two origin-symmetric convex bodies with equal section perimeters coincide if both are close to
+\smallskip\noindent\emph{What remains open.} (1) The question itself, for a convex body that is neither close to a ball nor close to the polar of a zonoid. (2) The same question in $\R^n$, $n\ge4$, for bodies that are not close to a ball. (3) Whether two origin-symmetric convex bodies in $\R^3$ with equal section perimeters coincide if both are close to
 $B$ in the Hausdorff metric only; for bodies far from the ball the answer is no (problem N115).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\raggedright Audit records: \texttt{targets/central-section-perimeters-3/AUDIT.md} (Theorem~1: two independent proofs; Theorem~2: the proof above, checked line by line by a second reader, and another proof of the second inequality if $\mathrm{per}_{K_2}-\mathrm{per}_{K_1}$ is small in $C^4$),
+{\raggedright Audit records: \texttt{targets/central-section-perimeters-3/AUDIT.md} (Theorems 1 and 3: two independent proofs each; Theorem~2: the proof above, checked line by line by a second reader, and another proof of the second inequality if $\mathrm{per}_{K_2}-\mathrm{per}_{K_1}$ is small in $C^4$),
 \texttt{targets/central-section-perimeters/AUDIT.md} (earlier results, shared with problem N115).\par}
 \noindent Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}
 (\texttt{paper/central-section-perimeters/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
@@ -200,6 +241,7 @@ neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
 ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[Bol69]{Bol69} E.~D.~Bolker, \emph{A class of convex bodies}, Trans. Amer. Math. Soc. \textbf{145} (1969), 323--345, DOI 10.1090/S0002-9947-1969-0256265-X.
 \bibitem[EG92]{EG92} L.~C.~Evans, R.~F.~Gariepy, \emph{Measure Theory and Fine Properties of Functions}, CRC Press, Boca Raton, 1992.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
 Cambridge Univ. Press, Cambridge, 2006.
@@ -210,6 +252,7 @@ Cambridge Univ. Press, Cambridge, 2006.
 \url{https://worldresearchstate.com/research/papers/WRS-P004127/v/1/}).
 \bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Determining starlike bodies by the perimeters
 of their central sections}, preprint.
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, 2005.
 \bibitem[Nan23]{Nan23} R.~Nandakumar, \emph{A claim on planar sections of 3D convex bodies}, MathOverflow question 450310 (6~July 2023).
 \bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University
 of South Carolina, 2008, \url{https://people.math.sc.edu/howard/Theses/rusu.pdf}.

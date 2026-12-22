@@ -60,7 +60,8 @@ def test(n, k, typ, L=60, trials=400, its=60):
     print('n=%d k=%-4g %-7s random: max quotient %.6f; after ascent %.9f; ellipsoids %s' % (n, k, typ, best, besti, ' '.join('%.9f' % Z.quot(f, k) for f in e)), flush=True)
 
 if __name__ == '__main__':
-    for n, k in ((5, 2), (7, 3), (3, 1), (7, 2), (9, 4), (3, 1.3), (4, 1.9), (2, .7)):
+    import sys          # optional argument 'last': only the last case, n = 3, k = 0.6 without symmetry
+    for n, k in () if 'last' in sys.argv else ((5, 2), (7, 3), (3, 1), (7, 2), (9, 4), (3, 1.3), (4, 1.9), (2, .7)):
         if n > 2: test(n, k, 'z')
         for a in range(1, n//2+1):
             if n > 2: test(n, k, (a, n-a), L=40, trials=200)
@@ -68,11 +69,11 @@ if __name__ == '__main__':
     Lm = 24; x, w = np.polynomial.legendre.leggauss(60); ph = np.arange(120)*2*np.pi/120; TH, PH = np.meshgrid(np.arccos(x), ph, indexing='ij'); W = (np.repeat(w[:, None], 120, 1)*2*np.pi/120).ravel()
     idx = [(l, m) for l in range(Lm+1) for m in range(-l, l+1)]; Y = np.array([sph_harm_y(l, m, TH, PH).ravel() for l, m in idx]); dg = np.array([l for l, m in idx])
     X = np.array([np.sin(TH)*np.cos(PH), np.sin(TH)*np.sin(PH), np.cos(TH)]).reshape(3, -1)
-    for k in (1, 1.3, .6):
+    for k in (.6,) if 'last' in sys.argv else (1, 1.3, .6):
         n = 3; p, q = n/(n-k), n/k; best = besti = 0; G = gam(dg, n, k)
         nrm = lambda f, r: (np.abs(f)**r*W).sum()**(1/r)
         quo = lambda f: nrm(((np.conj(Y)*W)@f*G)@Y, q)/(Aconst(n, k)*nrm(f, p))
-        for j in range(120):
+        for j in range(40 if 'last' in sys.argv else 120):
             if j % 2:
                 f = sum(rng.normal()*np.exp(rng.uniform(1, 12)*(X.T@(v/np.linalg.norm(v))-1)) for v in rng.normal(size=(5, 3)))+.3*rng.normal()+1j*rng.normal()*X[0]
             else:

@@ -1,0 +1,3 @@
+P_n(e) > 0 for e > 0, n = 0,...,12: OK
+Pi(x_n,e) > 0 for e >= 0, n = 13,...,321: OK
+vertex sum = 28 p_15 at 20 random rational points: OK
