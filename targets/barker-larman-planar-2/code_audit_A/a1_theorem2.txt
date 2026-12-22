@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 min curvature                          0.6728511612215152
 x(u+pi) = -x(u), max error             1.7235296186091125e-15
 lines with a number of roots != 2      0

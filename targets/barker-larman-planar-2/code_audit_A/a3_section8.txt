@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 Lemma 9: H0 = P^2/2+cos(4y)/4, h1 = P sin(4y)/2 - s P^3/6 (computed by hand from the two shears)
   type +1 delta=0.080  sup|D_0|/delta^2 =  13.527   sup|D_1|/delta^3 =  29.659
   type +1 delta=0.040  sup|D_0|/delta^2 =  13.255   sup|D_1|/delta^3 =  25.752

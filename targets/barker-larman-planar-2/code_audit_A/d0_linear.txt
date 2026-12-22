@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 datum E = cos(2 pi 1 x)+0.3 sin(2 pi x), e^{-kappa X} = 5.00e-02
   delta=3.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.233e+00  bhat(end)/sup=9.0e-28   sup|Enew+cE|/zeta_b=6.5350e+00  sup|Enew'|/zeta_b=7.7619e+01
   delta=3.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.235e+00  bhat(end)/sup=-9.0e-28   sup|Enew+cE|/zeta_b=6.5391e+00  sup|Enew'|/zeta_b=7.7693e+01

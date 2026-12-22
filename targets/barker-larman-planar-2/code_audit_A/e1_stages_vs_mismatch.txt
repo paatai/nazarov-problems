@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 stages on each side: 1
 RESULT over 36 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 6.76e-14 ; sup|R(v)-R(v-w)| = 2.387e-01  (w = 2 pi/N) ; variation of ell_K itself 4.84e-03
 stages on each side: 2

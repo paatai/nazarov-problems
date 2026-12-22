@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 translation D=2   type +1: 7.581e-12  ->  6.040e-13  ->  2.273e-14  ->  2.312e-16  ->  2.015e-18
 translation D=2   type -1: 2.069e-14  ->  2.356e-15  ->  1.145e-16  ->  1.576e-18  ->  1.972e-20
 translation D=1.5 (wrong on purpose) type +1: 7.581e-12  ->  1.515e-11  ->  3.030e-11  ->  7.329e-11  ->  7.820e+15

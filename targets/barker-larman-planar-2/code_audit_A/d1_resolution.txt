@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 --- resolution: 24 panels x 26 nodes
 delta=1.000e-01 kappa=1.9967e-01 type -1 D=5.0e+00 gap=10 w=2.0e-01
 start   zeta_X=2.20e-02  sup|E'|=1.010e-21  osc(E)/2=1.608e-22

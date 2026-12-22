@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 m! prod i!^{m_i} / k! : max over all partitions of k<=26 : 1.0 ( 11731 partitions )
 (G1) max ||fg||/(||f|| ||g||)                      0.9901735059502993
 (G2) max ||f'||_{r'} (r-r')^2/||f||_r              0.2699991470966622

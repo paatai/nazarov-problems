@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 delta=3.500e-01 type +1  sup|E'|=7.296e-04  sup|E'|*exp(pi^2/kappa)=1.280e+03  | E(X+1)-E(X)=nan sup|E(x+1)-E(x)|=0.00e+00  residual of W(ii)=8.27e-04
 delta=3.500e-01 type -1  sup|E'|=7.368e-06  sup|E'|*exp(pi^2/kappa)=1.293e+01  | E(X+1)-E(X)=-3.56e-09 sup|E(x+1)-E(x)|=3.38e-07  residual of W(ii)=7.68e-08
 delta=3.000e-01 type +1  sup|E'|=7.473e-05  sup|E'|*exp(pi^2/kappa)=1.324e+03  | E(X+1)-E(X)=-1.52e-06 sup|E(x+1)-E(x)|=2.94e-05  residual of W(ii)=4.67e-05
