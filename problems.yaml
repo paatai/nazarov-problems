@@ -515,6 +515,7 @@ problems:
   - Orlicz norms
   - A_2 condition
   recorded: '2026-12-21 23:20 PT'
+  recorded_commit: '6cd191ba'
 - id: N020
   slug: the-one-sided-separated-bump-conjecture
   title: the one-sided (separated) bump conjecture
@@ -1680,6 +1681,7 @@ problems:
   - curve length
   - small-ball estimates
   recorded: '2026-12-21 23:20 PT'
+  recorded_commit: '6cd191ba'
 - id: N065
   slug: en-z-8-3
   title: $\mathbb EN_z=8/3$
@@ -2086,6 +2088,7 @@ problems:
   - Seip–Wallstén interpolation
   - change of measure
   recorded: '2026-12-21 23:20 PT'
+  recorded_commit: '6cd191ba'
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)
@@ -2145,6 +2148,7 @@ problems:
   - exponential sums
   - random analytic functions
   recorded: '2026-12-21 23:20 PT'
+  recorded_commit: '6cd191ba'
 - id: N081
   slug: remove-the-loss-in-the-local-asymmetry-bound-on
   title: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces
@@ -2475,6 +2479,7 @@ problems:
   - Gaussian random fields
   - spectral windows
   recorded: '2026-12-21 23:20 PT'
+  recorded_commit: '6cd191ba'
 - id: N093
   slug: is-the-nodal-domain-containing-the-origin-a-s-of
   title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
@@ -5268,6 +5273,7 @@ problems:
   - random regular graphs
   - entropy inequalities
   recorded: '2026-12-21 23:20 PT'
+  recorded_commit: '6cd191ba'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)

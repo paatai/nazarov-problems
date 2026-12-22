@@ -122,7 +122,8 @@ the others; the other components of x are 0. ∎
 ## Numerical check
 
 check_s0.py computes all decaying solutions of the truncated example exactly in high precision and minimizes |kappa(x)|_{K_s}/[x]_s. For s < s_1 the minimum
-decays exponentially in the number N of scales, for s > s_1 it stabilizes. Output in AUDIT_paper_2.md.
+decays exponentially in the number N of scales, for s > s_1 it stabilizes. check_s0_onesided.py does the same with negative spectrum in [-1,-1/2]
+(Proposition A): the minimum stays bounded below, also for s = 0.51. Output in outputs.txt.
 
 ## If the authors want to use this
 

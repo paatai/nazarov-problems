@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # AUDIT_paper_2: paper/bounded-not-h1 (N180)
 
 Paper: "Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold", main.tex, main.pdf (15 pages), STATUS.md.
-Audit: 21 December 2026, 22:27 to 23:18 PT. The report of the other auditor was not opened.
+Audit: 21 December 2026, 22:27 to 23:20 PT. The report of the other auditor was not opened.
 md5 of main.tex at the start and at the end: f548eafaf37e4c92fe45e9a8d1295595 (no change).
 
 ## Verdict: ACCEPT WITH FIXES (FATAL 0, MAJOR 0, MINOR 10)
@@ -27,7 +27,7 @@ has had one check only and is not in fixes.diff.
 | M3 | 1.6 "Definite operators" | "The stable manifold theorems for ill-posed equations that we know ... assume that the nonlinearity is of lower order." The case of equal order has been treated on the whole line with maximal regularity: Mielke 1988, Arendt-Duelli 2006 (already in the list), Pogan-Zumbrun 2018, who point out this relation themselves (Section 1.3 there). The 2018 paper of Pogan and Zumbrun is not cited at all. | M3, 2 references |
 | M4 | 1.6 "The fixed-point argument" | The parameter kappa(x), and the fact that kappa(x) in Ran(A_+^{1/2}) is necessary for x in H^1, are in Pogan-Zumbrun 2019, Section 1.4, (1.12) and the text after it. The paper gives no credit for this. | M4 |
 | M5 | 1.6 "Linear equation", "Definite operators" | Trace spaces and critical spaces: for injective A >= 0, Lemma 3.3 (one direction) is Di Blasio 1984, Theorem 30, with the same condition x(0)-f(0) in K_s. For G = B(x,x), A >= 0, H is the critical space in the limiting case beta = 1 of Prüss-Simonett-Wilke. Both should be said. Lunardi: the right places are 9.1.1 (stability) and 9.1.2 (saddle point). | M5a-c, 1 reference |
-| M6 | Remark 8.3 | Recommended addition (c): Steps 2 to 5 of Section 8.4 work without change for the linear equation (Ax)' = -x+Lx with ||L|| as small as we like. So the obstruction of Theorem 4(b) is a linear effect, and the "regularity conditions" in abstract kinetic theory are not superfluous. | M6 |
+| M6 | Remark 8.3 | Recommended addition (c): Steps 2 to 5 of Section 8.4 work without change for the linear equation (Ax)' = -x+Lx with \|\|L\|\| as small as we like. So the obstruction of Theorem 4(b) is a linear effect, and the "regularity conditions" in abstract kinetic theory are not superfluous. | M6 |
 | M7 | 1.6 "Special nonlinearities" | Two claims about the manifold of the 2019 paper on reverse norms (all small kappa occur; it contains solutions outside H^1) are given without a reason. One sentence suffices. | M7 |
 | M8 | 1.6 "The Boltzmann equation" | H^s regularity in space, s < 1, for the linearized stationary equation is due to I-K. Chen, Chuang, Hsia, Su (J. Stat. Phys. 189 (2022)); the text credits only the later preprint. | M8, 1 reference |
 | M9 | Abstract; 1.1 | "The steady Boltzmann equation has this form": only after reduction near an equilibrium (with nonzero characteristic speeds), and for hard spheres. | M9a, b |
@@ -86,6 +86,7 @@ Complete proofs in code_audit2/addendum_s0.md; one check only.
 - **A.** If sigma(A) ∩ (-eps,0) = ∅ for some eps > 0, one can take s_0 = 1/2 in Theorem 3 for every G. Reason: on {a < 0} the operator S gains one derivative, so 1-SL is bijective on X_s because it is on X_1 and because the part with a >= 0 is a contraction.
 - **B.** Let A = diag(1;2^-k;-2^-n). For every m in (0,1) there are a self-adjoint L with ||L|| = m and s_1 > 1/2 such that for G(x) = Lx and 1/2 < s <= s_1 some x != 0 in X_s solves (1.1) with kappa(x) = 0. So (a) and (b) of Theorem 3 fail for these s; the first statement of the theorem does not. Reason: for well separated scales kappa is an upper triangular Toeplitz operator whose symbol cos((2V/pi) artanh z), V = artanh m, has the zero r_0 = tanh(pi^2/(4V)) in the disc.
 - Numerical test (check_s0.py, exact solutions in high precision, m = 0.99): the smallest value of |kappa|/[x]_s decreases per scale by the factor 0.7728 (predicted 0.7702) and 0.8336 (predicted 0.8314) for ratio R = 100 of the scales, and does not decrease to 0 above the threshold.
+  If the same negative spectral values are moved into [-1,-1/2] (check_s0_onesided.py), the smallest value stays near 0.38 for N = 6, 12, 18, 24 already at s = 0.51; in the two-sided case it is 0.044, 0.011, 0.0031, 0.00087 there, and at s = 0.7 it stabilizes near 0.05.
 
 So the paper's restriction s > s_0 is not an artefact of the method. If the authors add this, both parts need a second check. The present text of Section 10 ("We do not know") is correct as it stands.
 
