@@ -4,17 +4,26 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)** (21 December 2026, PT).
 
-- Title: "Almost intertwiners of singular unitary operators and a conjecture of Kapustin". 15 pages, `amsart`.
+- Title: "Almost intertwiners of singular unitary operators and a conjecture of Kapustin". 16 pages, `amsart`.
 - Target: `targets/singular-almost-intertwiners` (problem N013; Nazarov–Volberg 2002, §7, item 1).
 - Checks of the results: they passed the hostile audit A (all items VALID, fixes F1–F5 on credits and wording) and the blind reconstruction A, level 1 (P1–P4 VALID);
   coordinator's verdict of 21 December 2026, 16:03 PT: VERIFIED. They are recorded on the problem sheet N013.
 
 | File | md5 |
 |---|---|
-| `main.tex` (688 lines) | 72b216ed9ad0fabdbb5cc153e78f6cc8 |
-| `main.pdf` (15 pages) | 370a0a0040088af8da29482d493b4b85 |
+| `main.tex` (732 lines) | 517fc370fa7d9b00b32f14e40dc8a520 |
+| `main.pdf` (16 pages) | e6b7f0fdf69d07392890c73dc1624ab0 |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
+
+## Changes after the two paper audits (21 December 2026, 17:48 PT)
+
+1. **Theorem 2 is now stated and proved for every rank r ≥ 3 and for a measure whose Fourier coefficients tend to zero** (it was: r ≥ 4, no statement on the Fourier coefficients). Source: Section 7 of `AUDIT_paper_2.md`; complete proof in `targets/singular-almost-intertwiners/supplement_S.md`.
+   Checks: hostile audit S of the proof and of the text of this change (`audit_hostile_S.md`: VALID; the change was applied as given in `code_audit_S/option_theoremS_rebased.diff`), blind reconstruction S, level 1 (`blind_reconstruction_S.md`: VALID, by a different construction); coordinator's verdict of 17:48 PT. The questions (3) and (4) of Section 1.5 are answered by it and were removed.
+   The gluing theorem (Theorem 4) is stated for blocks with small row and column sums; Section 5 is new.
+2. Correction K1 of the third reader (`CONFIRM.md`): the criterion of Kapustin 2015 quoted in Section 1.5 is for measures without atoms.
+
+The sections "Paper audits", "Merging decisions" and "Main decision" below describe the version before these changes (`main.tex` md5 72b216ed9ad0fabdbb5cc153e78f6cc8).
 
 ## Paper audits
 

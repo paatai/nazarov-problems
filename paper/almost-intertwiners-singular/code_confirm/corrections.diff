@@ -1,0 +1,7 @@
+--- main.tex
++++ main.tex
+@@ -149,3 +149,3 @@
+ \end{enumerate}
+-Our results are negative. They do not describe the operators $X$ for which $K$ has a given rank $r\ge2$, and in this sense the question of Nazarov and Volberg remains open. For rank two Kapustin \cite{K13} studied the averaged wave operators by means of truncated Toeplitz operators. He also proved that an operator $K\in\fS_2$ on $L^2(\mu)$ with the kernel $k$ has the form $XU-UX$ with a bounded operator $X$ if and only if the integral operators with the kernels $(\bar\xi-\bar z)(|\xi-z|^2+\eps^2)^{-1}k(\xi,z)$ are bounded uniformly in $\eps>0$ \cite[Theorem~1.1]{K15}.
++Our results are negative. They do not describe the operators $X$ for which $K$ has a given rank $r\ge2$, and in this sense the question of Nazarov and Volberg remains open. For rank two Kapustin \cite{K13} studied the averaged wave operators by means of truncated Toeplitz operators. He also proved that, for a measure $\mu$ without atoms, an operator $K\in\fS_2$ on $L^2(\mu)$ with the kernel $k$ has the form $XU-UX$ with a bounded operator $X$ if and only if the integral operators with the kernels $(\bar\xi-\bar z)(|\xi-z|^2+\eps^2)^{-1}k(\xi,z)$ are bounded uniformly in $\eps>0$ \cite[Theorem~1.1]{K15}.
+ 
