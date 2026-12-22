@@ -1904,6 +1904,7 @@ problems:
   - complex dynamics
   - attracting fixed points
   recorded: '2026-12-22 00:51 PT'
+  recorded_commit: 'a85b884a'
 - id: N065
   slug: en-z-8-3
   title: $\mathbb EN_z=8/3$
@@ -4746,6 +4747,7 @@ problems:
   - bilinear interpolation
   - density decomposition
   recorded: '2026-12-22 00:51 PT'
+  recorded_commit: 'a85b884a'
 - id: N158
   slug: sogge-s-local-smoothing-conjecture
   title: Sogge's local smoothing conjecture

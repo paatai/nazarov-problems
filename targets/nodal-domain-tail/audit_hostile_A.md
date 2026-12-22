@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Audited file: md5 `1240c689eee06f8043f60b46ef891d68` (checked at 00:18 PT, 22 December 2026). No `blind_*` file was read. Own code: `code_audit_hostile_A/` (nothing was taken from `code_A/`).
 
+**Version note.** `constructor_A.md` was changed at 00:28 PT, after I had read it; its md5 is now `3c48ec8473a1817fa73e933e8c186d62`. I compared the two versions line by line. Only the "Not claimed" line and three passages of Section 11 differ (context and status; a reference to the separate target `nodal-domain-bounded` was added). The statements, all proofs, the literature section and the proposed sheet text are identical. So the verdicts below hold for both versions. I have not audited `nodal-domain-bounded`.
+
 ## 1. Verdicts
 
 | Claim | Verdict |
@@ -28,7 +30,7 @@ Overall: **VALID WITH FIXES.** I found no error in the mathematics. All fixes co
 
 **What is answered.** Part (b), in the strongest form (exact exponents), for planar additive fields with equal variances. Part (a) for these fields is Muirhead's theorem (2022), not new. These fields are degenerate members of the class: the covariance K_1(x_1)+K_2(x_2) does not tend to 0 along the axes, and only extreme values of two one-dimensional processes matter. The mechanism says nothing about fields whose covariance tends to 0.
 
-**What stays open.** (a) and every upper bound in (b) for planar covariances that change sign and tend to 0 (random plane wave); the exact exponents for positively correlated fields; additive fields with different variances; m ≥ 3 except the known negative results. Proposition B does not answer (a) or (b) for the plane wave: B(i) is not about G_0, and B(ii) bounds P{vol(G_0) > t} from below *including the value ∞*, while the sheet asks for P{t < vol(G_0) < ∞}.
+**What stays open** (as far as this target is concerned). (a) and every upper bound in (b) for planar covariances that change sign and tend to 0, in particular the random plane wave; the exact exponents for positively correlated fields; additive fields with different variances; m ≥ 3 except the known negative results. Proposition B does not answer (a) or (b) for the plane wave: B(i) is not about G_0, and B(ii) bounds P{vol(G_0) > t} from below *including the value ∞*, while the sheet asks for P{t < vol(G_0) < ∞}.
 
 ## 3. Line-by-line check
 
@@ -75,7 +77,7 @@ Read or searched: Muirhead 2022 (arXiv:2111.09059v2); Moseman–Winkler 2008 (au
 - **F2.** B(i): add why (ρ1)–(ρ3) suffice. For a ≠ 0 in ℝ², (ρ3) gives Var⟨a,∇(F|_Π)⟩ = 4π²∫(a_1λ_1+a_2λ_2)²dρ > 0, so (F,∇F|_Π) is non-degenerate at every point, and F ∈ C^{1+α} for all α < 1 by (ρ1); Bulinskaya's lemma then applies in Q and on its sides.
 - **F3.** B(ii), and wherever it is used: P{vol(G_0) > t} includes the value ∞, which is not excluded for the plane wave. So this is not a lower bound for P{t < vol(G_0) < ∞}.
 - **F4.** Do not write "lower bounds for all fields" (status line, title of the sheet text). For general fields only B(i) is proved, and it concerns some domain near the origin, not G_0.
-- **F5.** Section 11: delete "this is all that is known at level 0 for the plane wave" (for instance Muirhead–Rivera–Vanneuville 2023, Section 4.2, prove that a.s. the nodal set in a slab has no unbounded component, and in a half-plane none that meets its boundary). Add "as far as we know" to "the only known class" and to "the first class … for which the exponents are known".
+- **F5.** Section 11: delete "this is all that is known at level 0 for the plane wave" (for instance Muirhead–Rivera–Vanneuville 2023, Section 4.2, prove that a.s. the nodal set in a slab has no unbounded component, and in a half-plane none that meets its boundary). Replace "the only known class of smooth planar fields with sign-changing covariance for which G_0 is known to be bounded" (status line) by "the first such class (Muirhead 2022)"; the present version of Section 11 itself announces another class. Add "as far as we know" to "the first class … for which the exponents are known" and to "the first exact tail exponents".
 - **F6.** Say "with equal variances" in every short form of Theorem A.
 - **F7.** For Moseman–Winkler write "critical exponent of the percolation probability Θ(t) as t ↓ t_c". Either cite `LLR83` in the sheet text or drop the entry.
 
@@ -95,15 +97,15 @@ $|q_i^{(j)}(t)|\le C(1+|t|)^{-\beta}$ for $j\le3$ and some $\beta>\frac12$. No s
 These fields satisfy $(\rho1)$--$(\rho4)$, but they are degenerate: the spectral measure is carried by two lines, and the covariance $K_1(x_1)+K_2(x_2)$ does not tend to $0$ along the coordinate axes. The exponents differ from those of Bernoulli percolation ($\frac5{48}$ for the diameter).
 \item[(2)] For the random plane wave, $\P\{\operatorname{diam}(G_0)>R\}\ge c_\varepsilon R^{-1-\varepsilon}$ and $\P\{\operatorname{vol}(G_0)>t\}\ge c_\varepsilon t^{-1-\varepsilon}$ for every $\varepsilon>0$; it is not excluded here that $G_0$ is unbounded with positive probability. For every centred stationary Gaussian field with $(\rho1)$--$(\rho3)$, $m\ge2$, the unit ball meets some nodal domain (not necessarily $G_0$) of diameter $\ge R$ with probability at least $1/(4R)$.
 \end{itemize}
-Still open: part (a), and every upper bound for the tail, for planar covariances that change sign and tend to $0$, in particular for the random plane wave; the exact exponents for positively correlated fields; additive fields with different variances.
+Still open in general: part (a), and upper bounds for the tail, for planar covariances that change sign and tend to $0$; in particular nothing of this kind is known for the random plane wave. Also open: the exact exponents for positively correlated fields; additive fields with different variances.
 \end{quote}
 ```
 
-The parts "Proof in brief" and "Novelty and credit" of the constructor's text are acceptable with F7. In the section on previous results, the bullet "What remains" should then read for (b): "the exact exponents for nonnegative planar covariances that tend to 0, and any upper bound for planar covariances that tend to 0 and change sign." The literature status stays PARTIALLY SOLVED.
+The parts "Proof in brief" and "Novelty and credit" of the constructor's text are acceptable with F7. In the section on previous results, the bullet "What remains" should then read for (b): "the exact exponents for nonnegative planar covariances that tend to 0, and upper bounds for general planar covariances that tend to 0 and change sign, in particular for the random plane wave." (If `nodal-domain-bounded` is verified, both sentences must be harmonized with its result.) The literature status stays PARTIALLY SOLVED.
 
 ## 8. Optional remarks
 
 1. The constant 1/(4R) in B(i) and the choice of B(ii) are not optimized; no change is needed.
 2. For the lattice model in one quadrant the tail exponent at criticality is also (3−√5)/2 (top eigenvalue of the 2×2 matrix with rows (−1,1), (1,−2)); this supports the remark at the end of Section 9.
 
-Completed on Tuesday 22 December 2026, 00:51 PT.
+Completed on Tuesday 22 December 2026, 00:52 PT.
