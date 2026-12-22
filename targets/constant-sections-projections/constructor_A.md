@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N109: Bonnesen's uniqueness question has a negative answer in every odd dimension
 
-Problem ids: N109 (main), remarks on N110. Role: Constructor A. Started 00:55 PT, report written 01:15–02:10 PT, 22 December 2026.
+Problem ids: N109 (main), remarks on N110. Role: Constructor A. Started 00:55 PT, report written 01:15–01:35 PT, 22 December 2026.
 
 **Status: PROVED (counterexample).** For every $d\ge3$, $d\ne4$, there are two non-congruent convex bodies of revolution $K_1,K_2\subset\mathbb R^d$ with $C^\infty$
 boundaries of positive curvature, as close to the unit ball as we wish in $C^\infty$, with $M_{K_1}\equiv M_{K_2}$ (maximal sections) and
@@ -335,8 +335,8 @@ $2\cdot10^{-15}$, at the collocation directions and at independent directions, w
 
 Read: [NRZ13] (arXiv:1112.3976), the parts of [ANRY23] quoted on the sheet, the N109 and N110 papers and reports of this collection, [Ham82] (definitions and the theorems quoted).
 Searched on 22 December 2026 (three web searches): Bonnesen's question, maximal ("inner") section function and projection ("brightness") function, Problem 8.9 of Gardner's book, odd dimensions, 2023–2026. Found: the even-dimensional theorem [NRZ13]; arXiv:2608.29505 (comparison problems for sections and projections); arXiv:2612.32525 (a counterexample to the Barker–Larman
-problem in dimension 4: body of revolution, functional equations with small divisors). None treats Bonnesen's question in odd dimension, and the update of Gardner's book of September 2026 records a negative answer only for even $n\ge4$. One sentence needs attention: the overview of the report of the workshop "Applications of Harmonic Analysis to Convex Geometry" (Banff, April 26 – May 1, 2026)
-lists "the Klee and Bonnesen problems" among problems that harmonic analysis has helped to resolve, without a reference; we read this as a reference to [NRZ13], [NRZ14], and none of the talks described in the report is about this question.
+problem in dimension 4: body of revolution, functional equations with small divisors). None treats Bonnesen's question in odd dimension, and the update of Gardner's book of September 2026 records a negative answer only for even $n\ge4$. One sentence needs attention: the overview of the report of the workshop "Applications of Harmonic Analysis to Convex Geometry" (Banff International Research Station, 26w5574, April 26 – May 1, 2026)
+lists "the Klee and Bonnesen problems" among problems that harmonic analysis has helped to resolve, without a reference; we read this as a reference to [NRZ13], [NRZ14], and none of the talk titles in the report concerns this question.
 Verdict: Theorem 1 and Theorem 2 are NEW AS FAR AS WE CAN TELL. Known ingredients: bodies of revolution as a source of counterexamples and the use of integral equations for them ([NRZ13], [NRZ14]), Cauchy's formula and the Brunn–Minkowski theorem, fractional integrals, the Nash–Moser theorem.
 
 [ANRY23] M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, in: Harmonic Analysis and Convexity, De Gruyter, 2023, 445–468.

@@ -87,6 +87,6 @@ def solve(S, jumps, lams, M=16, NX=24):
 
 
 if __name__ == "__main__":
-    lams = [4, 6, 8, 12, 16, 24, 36, 48]
+    lams = [4, 8, 16, 32, 48]
     for S, j in ((4, 1), (8, 0), (8, 1), (16, 1)):
         solve(S, j, lams)

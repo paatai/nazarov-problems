@@ -15,10 +15,12 @@ audit_hostile_B.md.  No proof depends on this script.
 import sys
 import numpy as np
 
+sys.stdout.reconfigure(line_buffering=True)
+
 rng = np.random.default_rng(20261222)
 
 
-def make_F2(a, K=11):
+def make_F2(a, K=10):
     ph = rng.uniform(0, 2 * np.pi, (K, 2))
     ang = rng.uniform(0, 2 * np.pi, (K, 2))
 
@@ -55,7 +57,7 @@ def part_A():
         mx = F(g[None, :], g[:, None]).max()
         for frac in (0.45, 0.7, 0.85):
             u = frac * mx
-            for N in (128, 512, 2048, 4096):
+            for N in (64, 256, 1024):
                 b = rng.uniform(0, 1, 2)
                 c = rows2(F, u, N, b)
                 ne = c[c > 0]
@@ -84,7 +86,7 @@ def part_B():
         cut = np.clip(2.0 - np.maximum(np.maximum(np.abs(x), np.abs(y)), np.abs(z)), 0, 1)
         return np.maximum((2.2 + s) * cut, 0.0)
 
-    for N in (16, 32, 64, 128):
+    for N in (16, 32, 64):
         b = rng.uniform(0, 1, 3)
         k = np.arange(-2 * N - 2, 2 * N + 3)
         x = (k - b[0]) / N

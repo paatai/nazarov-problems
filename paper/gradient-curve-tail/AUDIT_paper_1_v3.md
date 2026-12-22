@@ -14,7 +14,7 @@ Final version, 22 December 2026.
 
 ## 1. Statements: what was checked before, and the result of this audit
 
-"Before" counts independent checks of the statement and its proof before this audit. I read all proofs line by line; Sections 2 to 4 twice, the second time without looking at my notes.
+"Before" counts independent checks of the statement and its proof before this audit. I read all proofs line by line, Sections 2 to 5 twice.
 
 | Statement | Before | Proof in this text |
 |---|---|---|
@@ -144,6 +144,7 @@ Opened and compared with the paper:
 * [NSV07], arXiv v3: the quotation of Section 12.2 is complete and exact, pages 49–50 (printed numbers); Theorems 1.2–1.5 and 4.3, Lemmas 2.4–2.6, 7.2, 9.3, 9.5, Proposition 8.2, Sections 8.1 and 9.2 (function zⁿe^{zR^{δ−1}−R^δ}/√n!, n = R², δ = 2/5) say what the paper uses.
 * [KN06], arXiv v2: Proposition 1 (at most 2n−2 points with |r′| ≤ 1), Theorem 1 (5n−5); the method is credited there to [KS03], as in the paper. Lemma 4.7 has a complete proof from Fatou's theorem.
 * [HPZ21], arXiv v2: (1.8), Proposition 6 (√π/4), Lemma 12. [CPPR10a], arXiv v2, Section 4. [CPPR10b], arXiv v1, Lemmas 4.1, 4.2. All as cited.
+* [NS10], arXiv:1003.4237: Section 2.2 describes the basins and the results of [NSV07]; the length of the gradient curve does not occur. The paper says this correctly.
 * The companion paper [Iva] (`paper/gef-basins`): title, Sections 2.1, 2.3, 6.1, 6.2, (N2), Lemmas 2.1(b), 2.2, 6.1(c), 6.2, Propositions 4.1, 6.3 have these numbers and contents. The title of [Iva2] is correct.
 * Volumes, issues and pages of [CPPR10a], [CPPR10b], [DK21], [HPZ21], [KN06], [KS03], [ST04] agree with the registry of DOIs. Not opened: the books [CG93], [HKPV09], [Mat95], [Mil06], [Ran95]; the theorems quoted from them are standard and are used correctly.
 
