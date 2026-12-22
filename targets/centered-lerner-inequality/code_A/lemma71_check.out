@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+s=0.5 N= 1 D=2.000  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +2.51e-04   at |x|=3: M_0^N 1_B=0.0188  V_N/D=0.0000
+s=0.5 N= 2 D=3.000  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +9.46e-04   at |x|=3: M_0^N 1_B=0.0407  V_N/D=0.0000
+s=0.5 N= 4 D=4.759  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +3.53e-03   at |x|=3: M_0^N 1_B=0.0815  V_N/D=0.0000
+s=0.5 N= 8 D=7.227  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +1.10e-02   at |x|=3: M_0^N 1_B=0.1434  V_N/D=0.0000
+s=0.5 N=16 D=9.980  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +2.55e-02   at |x|=3: M_0^N 1_B=0.2166  V_N/D=0.0012
+s=0.5 N=24 D=11.521  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +3.56e-02   at |x|=3: M_0^N 1_B=0.2563  V_N/D=0.0044
+s=1.0 N= 1 D=2.000  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +2.51e-04   at |x|=3: M_0^N 1_B=0.0188  V_N/D=0.0000
+s=1.0 N= 2 D=2.469  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +9.46e-04   at |x|=3: M_0^N 1_B=0.0407  V_N/D=0.0000
+s=1.0 N= 4 D=3.031  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +3.53e-03   at |x|=3: M_0^N 1_B=0.0815  V_N/D=0.0012
+s=1.0 N= 8 D=3.591  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +1.10e-02   at |x|=3: M_0^N 1_B=0.1434  V_N/D=0.0091
+s=1.0 N=16 D=4.077  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +2.55e-02   at |x|=3: M_0^N 1_B=0.2166  V_N/D=0.0299
+s=1.0 N=24 D=4.315  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +3.56e-02   at |x|=3: M_0^N 1_B=0.2563  V_N/D=0.0477
+s=2.0 N= 1 D=1.125  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +2.51e-04   at |x|=3: M_0^N 1_B=0.0188  V_N/D=0.0000
+s=2.0 N= 2 D=1.215  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +9.46e-04   at |x|=3: M_0^N 1_B=0.0407  V_N/D=0.0091
+s=2.0 N= 4 D=1.306  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +3.53e-03   at |x|=3: M_0^N 1_B=0.0815  V_N/D=0.0267
+s=2.0 N= 8 D=1.388  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +1.10e-02   at |x|=3: M_0^N 1_B=0.1434  V_N/D=0.0516
+s=2.0 N=16 D=1.455  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +2.55e-02   at |x|=3: M_0^N 1_B=0.2166  V_N/D=0.0783
+s=2.0 N=24 D=1.486  min over 1.05<|x|<15 of (M_0^N 1_B - V_N/D) = +3.55e-02   at |x|=3: M_0^N 1_B=0.2563  V_N/D=0.0928
+
+real	0m8.162s
+user	0m8.222s
+sys	0m0.140s

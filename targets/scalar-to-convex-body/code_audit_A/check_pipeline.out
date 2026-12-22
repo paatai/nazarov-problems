@@ -1,0 +1,12 @@
+operator, d: max tau_P over the recursion (constant in (7.3)), max gauge/tau (must be <= 1), number of cubes
+  Hilbert       d=1: tau=7.565  gauge/tau=1.0000  cubes=6
+  Hilbert       d=2: tau=14.439  gauge/tau=1.0000  cubes=7
+  Hilbert       d=3: tau=14.120  gauge/tau=1.0000  cubes=7
+  Hilbert       d=5: tau=26.977  gauge/tau=1.0000  cubes=8
+  Hilbert       d=8: tau=44.522  gauge/tau=1.0000  cubes=8
+  random shift  d=1: tau=15.087  gauge/tau=1.0000  cubes=7
+  random shift  d=2: tau=18.120  gauge/tau=1.0000  cubes=8
+  random shift  d=3: tau=24.334  gauge/tau=1.0000  cubes=9
+  random shift  d=5: tau=58.134  gauge/tau=1.0000  cubes=7
+  random shift  d=8: tau=77.265  gauge/tau=1.0000  cubes=8
+all assertions passed: Lemma D0 (i)-(iii), Lemma G normalization, inclusion (6.1)

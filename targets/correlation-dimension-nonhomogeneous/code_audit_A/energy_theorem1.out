@@ -1,0 +1,12 @@
+atoms 16289 512 mass 0.9999999999999996 1.0
+lambda=1.0000: slopes 0.844 0.908 0.923 0.927 0.931 0.934
+   n=1: 6.338e-01 <= C <= 6.342e-01;  proved lower bound 3.384e-01;  consistent: True
+   n=2: 2.506e-01 <= C <= 2.511e-01;  proved lower bound 1.145e-01;  consistent: True
+   n=3: 9.230e-02 <= C <= 9.279e-02;  proved lower bound 3.876e-02;  consistent: True
+   n=4: 3.332e-02 <= C <= 3.381e-02;  proved lower bound 1.312e-02;  consistent: True
+   n=5: 1.188e-02 <= C <= 1.237e-02;  proved lower bound 4.440e-03;  consistent: True
+   n=6: 4.110e-03 <= C <= 4.612e-03;  proved lower bound 1.503e-03;  consistent: True
+   n=7: 1.308e-03 <= C <= 1.817e-03;  proved lower bound 5.086e-04;  consistent: True
+lambda=0.3333: slopes 0.767 0.897 0.922 0.927 0.932 0.937
+lambda=0.7071: slopes 0.855 0.943 0.965 0.981 0.988 0.992
+lambda=0.8137: slopes 0.847 0.938 0.976 0.985 0.990 0.994

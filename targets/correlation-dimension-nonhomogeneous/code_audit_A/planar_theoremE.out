@@ -1,0 +1,12 @@
+q=2: certificate at word length 4 (value 1.125000 > 1, bound 0.478759); limit z_q^2=0.828427125, bound for D_q^+ (lambda=1/4): 0.432112 < 0.5
+q=3: certificate at word length 2 (value 2.000000 > 1, bound 0.375000); limit z_q^2=0.480506147, bound for D_q^+ (lambda=1/4): 0.367828 < 0.5
+q=5: certificate at word length 2 (value 8.000000 > 1, bound 0.312500); limit z_q^2=0.124740412, bound for D_q^+ (lambda=1/4): 0.312313 < 0.5
+2 sqrt 2 - 2 = 0.8284271247461903
+projections of f1f2(0), f2f1(0): -0.22088045156873148 -0.22088045156873148
+balanced words: the merging used in the text is a lower bound for the true multiplicities;
+n= 2:    2 balanced words,    1 distinct images; sum of squared multiplicities: used 4, true 4; claimed merging never exceeds the true one: True; bound from the true count at this level (q=2, lambda=1/4): 0.5000
+n= 4:    6 balanced words,    2 distinct images; sum of squared multiplicities: used 18, true 20; claimed merging never exceeds the true one: True; bound from the true count at this level (q=2, lambda=1/4): 0.4598
+n= 6:   20 balanced words,    5 distinct images; sum of squared multiplicities: used 84, true 104; claimed merging never exceeds the true one: True; bound from the true count at this level (q=2, lambda=1/4): 0.4416
+n= 8:   70 balanced words,   14 distinct images; sum of squared multiplicities: used 398, true 548; claimed merging never exceeds the true one: True; bound from the true count at this level (q=2, lambda=1/4): 0.4314
+n=10:  252 balanced words,   42 distinct images; sum of squared multiplicities: used 1900, true 2904; claimed merging never exceeds the true one: True; bound from the true count at this level (q=2, lambda=1/4): 0.4248
+n=12:  924 balanced words,  132 distinct images; sum of squared multiplicities: used 9108, true 15432; claimed merging never exceeds the true one: True; bound from the true count at this level (q=2, lambda=1/4): 0.4203

@@ -1,0 +1,4 @@
+d=1: max tau/n=3.944, max gauge/(tau+shell)=1.0000 (<=1), max shell/n=8.327 (<=24), cubes=105
+d=2: max tau/n=5.133, max gauge/(tau+shell)=1.0000 (<=1), max shell/n=10.194 (<=24), cubes=163
+d=4: max tau/n=4.318, max gauge/(tau+shell)=1.0000 (<=1), max shell/n=9.755 (<=24), cubes=156
+Lemma J, greedy extremal chains: max ratio to 2*Lambda = 0.9875

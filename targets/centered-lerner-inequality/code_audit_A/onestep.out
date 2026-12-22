@@ -1,0 +1,5 @@
+p:                       [1.2, 1.5, 2.0, 2.5, 2.9, 3.0, 3.2, 4.0]
+1_B                      [np.float64(2.98116), np.float64(1.37309), np.float64(1.07654), np.float64(1.02461), np.float64(1.01149), np.float64(1.00963), np.float64(1.00685), np.float64(1.002)]
+min(1,1/|x|), R=  1e+02   [np.float64(2.97964), np.float64(1.3554), np.float64(1.05776), np.float64(1.01138), np.float64(1.00271), np.float64(1.00183), np.float64(1.00079), np.float64(1.00002)]    bound of Section 9(b) at p=3: 1.2707
+min(1,1/|x|), R=  1e+04   [np.float64(2.97957), np.float64(1.35527), np.float64(1.0574), np.float64(1.01053), np.float64(1.00172), np.float64(1.00095), np.float64(1.00023), np.float64(1.00001)]    bound of Section 9(b) at p=3: 1.1558
+min(1,1/|x|), R=  1e+08   [np.float64(2.97959), np.float64(1.3553), np.float64(1.05741), np.float64(1.01045), np.float64(1.00125), np.float64(1.00048), np.float64(1.00004), np.float64(1.00002)]    bound of Section 9(b) at p=3: 1.0849

@@ -1,6 +1,14 @@
 # STATE (resume point for a follow-up run)
 
-## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - current section
+## THIRD RUN (24 hours from Mon 2026-12-21 19:00 PT) - current section
+Owner directive (2026-12-21 19:00 PT): keep working on the hunt for the next 24 hours, until about 19:00 PT on Tuesday, December 22, 2026; same rules as before; continue from pull request #3 on branch
+`cursor/nazarov-hunt-final-6ceb`; do not merge; intermediate progress stays private, one final report at the end with the updated counts and what changed since the report of 2026-12-21 19:00 PT
+(baseline: 57 solved here (45 solved, 12 disproved), 85 partial, 46 solved in the literature, 49 open; commit 9538e028).
+Where things are: log in PROGRESS.md, section "Third run"; second literature sweep `catalog/recheck/sweep2_*.md` (rules `catalog/recheck/INSTRUCTIONS_2.md`), second checks `catalog/recheck/second_check_*.md`
+(rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
+and `AUDIT.md` once both checks have passed.
+
+## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - finished
 Pull request #2 (https://github.com/paatai/nazarov-problems/pull/2) was merged into main by the owner at 2026-12-21 11:20 PT
 (merge commit cd409d70). Later work is on the head branch of pull request #3 (https://github.com/paatai/nazarov-problems/pull/3),
 created 11:20 PT from that merge commit (follow-up pull request into main, not merged). Repository root on this machine:

@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+cylinder n= 13: lambda = 0.8141, 1-2/d = 0.8333, lambda < 1-2/d: gap;  alpha(K) <= 10.8141, n-2 = 11; tilted mass 1.00000 1.00000
+cylinder n= 20: lambda = 0.8052, 1-2/d = 0.8947, lambda < 1-2/d: gap;  alpha(K) <= 17.8052, n-2 = 18; tilted mass 1.00000 1.00000
+cylinder n= 12: lambda = 0.8216, 1-2/d = 0.8182, no gap;  alpha(K) <= 9.8216, n-2 = 10; tilted mass 1.00000 1.00000
+cylinder n= 15: lambda = 0.8127, 1-2/d = 0.8571, lambda < 1-2/d: gap;  alpha(K) <= 12.8127, n-2 = 13; tilted mass 1.00000 1.00000
+cylinder n= 50: lambda = 0.7963, 1-2/d = 0.9592, lambda < 1-2/d: gap;  alpha(K) <= 47.7963, n-2 = 48; tilted mass 1.00001 1.00000
+control, ball in R^13 with the same strategy: lambda = 1.0000 (exact value 1)
+control, ball in R^20 with the same strategy: lambda = 1.0007 (exact value 1)
+
+real	4m9.434s
+user	4m6.291s
+sys	0m0.016s

@@ -1,0 +1,3 @@
+Lemma B: max of t|{A_a h > t}| / (Lambda ||h||_1) found: 1.485  (bound 9)
+Theorem 4 (b): min |H f_{k,i}(x)| = 0.43265191  (claim >= 1/3)
+Lemma I: frequency of the good event = 0.24 (claim >= 0.125); max sum/bound = 0.12 (<= 1)
