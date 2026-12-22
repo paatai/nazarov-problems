@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Third literature sweep, batch F (N132 N133 N134 N138 N139 N141 N142 N149 N156 N159 N160 N161 N162 N165 N186 N189 N190 N191 N193 N207 N210 N213 N214 N215 N219 N223 N225 N230 N233 N234 N235)
 
-Final version, 22 December 2026, 02:34 PT.
+Final version, 22 December 2026, 02:35 PT.
 
 **Result for the 31 problems.** Nobody has a complete solution of any of these questions, and no status changes. Four credit lines and two corrected sentences are recommended (Section 2).
 
@@ -40,7 +40,7 @@ They were found in the public code repository of the author Z. He, `eli336059330
 - *What is proved.* An equilateral triangle is not the union of five congruent convex sets with disjoint interiors. Reflections and pieces that do not meet edge to edge are allowed.
 - *Proof.* At least five sides: a count of the edges (known from the Math StackExchange question 3922559). Triangles: Beeson and Roşu, arXiv:2607.23453v4, Theorem 3. Quadrilaterals: an exact enumeration of 1,872 cases.
 - *Completeness.* Complete apart from the computation. I repeated the computation with an independent program in exact arithmetic (`code_N230_five/`): the counts agree and no case is possible. The program also covers pieces with three and with five sides. Six or more sides are impossible for every number of pieces: if s, i, t are the numbers of vertices on the sides of the triangle, of full inner vertices and of inner vertices in the middle of a side of a piece, then n(k−2) = 1+s+2i+t and nk ≥ 3+2s+3i+2t, hence k ≤ 5. So the theorem is confirmed without the paper of Beeson and Roşu. Not refereed.
-- *Action.* Correct two sentences on sheet N230: "No impossibility result is known for polygonal or disconnected pieces" and, in "What remains open", "No impossibility result is known for general pieces". Proposal: "An equilateral triangle cannot be cut into 5 congruent convex pieces (He, unrefereed, 10 December 2026; the computation was repeated independently). For n ≥ 7, and for pieces that are not convex, no impossibility result is known." The number 5 stays in S (Patrakeev), and 7 is not touched.
+- *Action.* Correct two sentences on sheet N230: "No impossibility result is known for polygonal or disconnected pieces" and, in "What remains open", "No impossibility result is known for general pieces". Proposal: "An equilateral triangle cannot be cut into 5 congruent convex pieces (He, unrefereed, 10 December 2026; the computation was repeated independently). For triangular pieces, primes N > 3 are impossible [Bee2]. For n ≥ 7 no other impossibility result is known, and none is known for pieces that are not convex." The number 5 stays in S (Patrakeev), and 7 is not touched.
 - *Credit.* V. Bonfioli's record (version Zenodo 24991071, 9 December 2026) says that the statement on prime counts for triangular pieces was first made public by D. Paliy on 29 September 2026. The sheet does not mention Paliy.
 
 **2.2. N189 (and N190): an effective rate for the Fourier decay at algebraic λ.**
@@ -99,7 +99,7 @@ This is the collection of manuscripts without named human authors with the DOI p
 - **N162.** arXiv:2610.40177 and 2612.12279 are known.
 - **N165.** Silvestre, Hexagon 2612.02082 (inviscid equation), is on the sheet; Penman, DOI 10.5281/zenodo.18405432: no bound for the gradient.
 - **N210.** Hexagon 2612.01623, 2611.00979, 2611.00474 and arXiv:2612.12470 (number of self-avoiding walks without weights); Z. He, DOI 10.5281/zenodo.25033069 (one model with costs 0 and 1).
-- **N225.** arXiv:2612.20299 is known; arXiv:2612.12353 and 2612.00704 (critical points, clusters at high levels): no variance of the number of components.
+- **N225.** The theorem recorded today (exact variance and central limit theorem for the number of level-set components of the random plane wave at levels other than 0) was searched separately: no hit. Nearest: Beliaev and Hegde, arXiv:2606.15630 (the same model, but the volume of the excursion sets; known to the project, optional citation), Cheng et al., arXiv:2610.37240 (the unbounded component). arXiv:2612.20299 is known; arXiv:2612.12353 and 2612.00704: critical points, clusters at high levels.
 - **N223.** arXiv:2612.11148 (minimal L¹ norm of polynomials) and 2612.24838 (Fourier series on lattices of type A_d): no lower bound for dilates of arbitrary sets.
 - **N235.** arXiv:2612.22930 and 2611.32870 are known; J. Chen, DOI 10.5281/zenodo.25439379 (energy loss for a dyadic model on a tree): other coefficients.
 - **N230.** Colthurst, arXiv:2612.29651 (reptiles); Barria, Hexagon 2610.00015 (five lattice trapezoids, not congruent); Bircan, DOI 10.5281/zenodo.25494557 (88 congruent triangles).
@@ -136,7 +136,7 @@ Number of different queries: Z = Zenodo's own search (until 01:45 PT); DC = the 
 | N215 | 2 | 1+1 | 2 | 0 | 1 | 0 | no hit; optional citation |
 | N219 | 1 | 1+1 | 2 | 0 | 1 | 2 | no hit |
 | N223 | 3 | 1+1 | 4 | 1 | 1 | 1 | no hit |
-| N225 | 3 | 1+1 | 4 | 2 | 1 | 3 | no hit |
+| N225 | 3 | 2+3 | 4 | 2 | 1 | 3 | no hit, also for the new theorem |
 | N230 | 3 | 1+1 | 3 | 1 | 1 | 3 | **two sentences to correct: 2.1** |
 | N233 | 3 | 1+1 | 3 | 1 | 1 | 0 | no hit |
 | N234 | 3 | 1+1 | 3 | 1 | 1 | 2 | no hit |

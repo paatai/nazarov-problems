@@ -55,18 +55,28 @@ y = np.linspace(.5, 1, 11); print('y ', ' '.join('%8.3f' % v for v in y)); print
 bmax = np.max(np.abs(2*np.sqrt(R)*(half(R, 2)@c)))
 
 
+ng = 260; kk = np.arange(ng); xg = np.cos(np.pi*(kk+.5)/ng)[::-1]; bw = ((-1.0)**kk*np.sin(np.pi*(kk+.5)/ng))[::-1]
+tabl = 2*np.sqrt(r_of(xg))*(half(r_of(xg), 2)@c)              # b' on a graded grid
+
+
 def bp(y):
-    y = np.abs(y); out = np.zeros(len(y)); i = y > y0+1e-9
-    if i.any(): out[i] = 2*y[i]*(half(y[i]**2, 2)@c)
+    y = np.abs(y); out = np.zeros(len(y)); i = np.where(y > y0+1e-7)[0]
+    for ch in np.array_split(i, max(1, len(i)//2000)):
+        if len(ch) == 0: continue
+        D = xi_of(y[ch]**2)[:, None]-xg[None, :]; D[np.abs(D) < 1e-15] = 1e-15; Wb = bw/D
+        out[ch] = (Wb@tabl)/Wb.sum(1)
     return out
 
 
 print('B(a,b)(u) from the definition: C_u = {rho (cos al) ...}, d_u a = s a\'(rho cos al), trapezoidal rule in al; max|b\'| = %.2e' % bmax)
 print('   s=<u,e>   B(a,b)(u)      int |d_u a||d_u b|')
-N = 1600; al = 2*np.pi*(np.arange(N)+.5)/N
+print('   (N = number of points on the circle)')
 for s in (.05, .2, .35, .5, .6, .7, .78, .83, .86, .9):
-    rho = np.sqrt(1-s*s); y = rho*np.cos(al); da, db = s*ap(y), s*bp(y); w = 2*np.pi/N
-    print('   %.2f   %+.3e    %.3e' % (s, w*np.sum(da*db)-w*np.sum(da)*w*np.sum(db)/(2*np.pi), w*np.sum(np.abs(da*db))))
+    rho = np.sqrt(1-s*s); v = []
+    for N in (4000, 40000):                                  # by symmetry the points with cos>0, sin>0 suffice (a', b' are even)
+        al = 2*np.pi*(np.arange(N//4)+.5)/N; y = rho*np.cos(al); da, db = s*ap(y), s*bp(y); w = 8*np.pi/N
+        v.append(w*np.sum(da*db)-w*np.sum(da)*w*np.sum(db)/(2*np.pi))
+    print('   %.2f   N=4000: %+.2e   N=40000: %+.2e    %.3e' % (s, v[0], v[1], w*np.sum(np.abs(da*db))))
 # the same for a direction-dependent check of the reduction: 3D vectors, finite differences of the 0-homogeneous extension
 rng = np.random.default_rng(0); print('d_u a from 3D finite differences against s a\'(y): ', end='')
 aint = P.polyint(np.insert(np.zeros(2*len(be)-2), 0, 0)); co = np.zeros(2*len(be)-1); co[::2] = be/w0**np.arange(len(be)); ai = P.polyint(co)

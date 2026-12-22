@@ -96,3 +96,8 @@ We searched for "winding" with "Gaussian process", "full counting statistics" wi
 2. (3.5): continuity of e on {h ≤ c}.
 3. Lemma A: that the entropy inequality is applied with the total entropy NTh(Q) and that this still gives an error o(1) per unit length (the factor λ^{−1} with λ → ∞ is what makes it work; it needs all exponential moments of the leak).
 4. Section 4: the claim for general s_1 (concentration and the limit of N_Q).
+
+## 8. Remarks after the audit (22 December 2026, added by the recorder)
+The audited version of this file has the md5 1290dc60a2895d7004262f338092ea3d. Theorems 4 and 5 and Proposition 11 are VALID as they stand; nothing is corrected.
+1. *Theorem 5, better exponents.* The blind reconstruction (`blind_reconstruction_A2.md`, Section 3) proves |p_1(θ)−T^{−1}log E e^{θΦ_T}| ≤ C(1+|θ|)^{9/2}T^{−1/8} for all θ ∈ ℝ and all integers T ≥ 1. This version is on the sheet. The true rate seems to be 1/T (numerical evidence).
+2. *Section 5.* The values in the table (θ ≤ 6) were confirmed by an independent simulation of the auditor. For θ > 7 chains of this kind do not mix, as the text says.
