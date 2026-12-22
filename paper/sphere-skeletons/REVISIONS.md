@@ -84,3 +84,46 @@ Not applied (optional): audit 1 O1–O4; audit 2 O1 and O2.
 | §7.1 | new first sentence: "For equally spaced points on the equator the following description of the skeleton is due to Tyurin [Tyu15, Section 3]." |
 | Acknowledgments | sentence replaced |
 | References | [Tyu15], [Tyu23], [Tyu25] added |
+
+# Version 3 (22 December 2026, PT): new version
+
+Version 2.1 is in the git history: `git show 6cd191ba:paper/sphere-skeletons/main.tex` (md5 1b3e96fe8ac357b976d45b2a1213bb2e, 34 pp.). Version 3 has 42 pp. Reasons: Question 12.6 is now answered for three points
+(the second half of Conjecture 10.1 of version 2.1 is a theorem), vertices of degree one are excluded for every N, and `paper/skeleton-topology` (version 3) cites the theorem on domains of area at most 2π. Sources and checks: `STATUS.md`.
+
+## New in version 3 (numbers of version 3)
+- Theorem 1.8(c): the complete list for N = 3, and Theorem 1.10 (three points; new content under the old number); Section 10 (Lemmas 10.1–10.4, Remark 10.5, Figure 2).
+- Theorem 1.11 (no vertex of degree one; both sides of a loop saddle contain points of A), Sections 9.1 and 9.2.
+- Theorem 1.12 (one sink), Section 8: Proposition 8.1 (inequality for meromorphic functions), Lemma 8.2 (Neumann function), Lemma 8.3 (comparison), Proposition 8.4 (classical solutions).
+- Theorem 1.13 (degree two for every N ≥ 4, loop saddles for every N ≥ 13), Sections 9.3 and 9.4.
+- Corollary 11.15 (end points of the separatrices in the normal form).
+- Section 1.7: paragraphs on rational Newton flows [JJT91], on the narrow escape problem and on Neumann eigenfunctions; the sentence on Tyurin's statement for generic sections of O(3) is now exact.
+- Section 13 (open problems) is rewritten. Definition 1.1 now defines "loop saddle", J_s and the degree of a local maximum for every configuration with nondegenerate critical points.
+- References [DJYZ26], [JJT91], [Pom92], [SSH06]. Subject classes and keywords.
+
+## Removed from version 2.1 (numbers of version 2.1)
+- Theorem 1.4(e) (area 2θ/N of a region with a pendant vertex) and its proof: there are no vertices of degree one (Theorem 1.11).
+- Theorem 1.10(a)–(c) and Sections 8.4–8.6: Lemmas 8.15–8.18, 8.20, Theorems 8.19 and 8.21, Propositions 8.22 and 8.23, Remark 8.24. Everything that they say about skeletons of three points is contained in Theorems 1.8(c) and 1.10 of version 3: almost every configuration is
+  Morse–Smale (8.21), one maximum gives the figure-eight and the dumbbell does not occur (8.19), statements (B) and (B') (8.22) are true, the walls (8.23) are special cases. The Tube Lemma 8.16 (for every N) is not needed any more.
+- Conjecture 10.1: proved. Question 10.3 (simple zero graphs): answered for N = 3; for N ≥ 4 see Theorem 1.13(a) and the discussion after Question 13.1.
+
+## Old and new numbers
+| Version 2.1 | Version 3 |
+|---|---|
+| Definitions 1.1, 1.2, Remark 1.3, Theorem 1.4(a)–(d), Propositions 1.5, 1.6, Theorems 1.7, 1.9 | the same |
+| Theorem 1.4(e) | removed (no such vertices, Theorem 1.11) |
+| Theorem 1.4(f) | Theorem 1.4(e) |
+| Theorem 1.8 | Theorem 1.8, part (c) stronger |
+| Theorem 1.10 (three points) | Theorems 1.8(c) and 1.10, stronger |
+| Sections 1.4, 1.5, 1.6 | Sections 1.7, 1.8, 1.9 |
+| Sections 2–7 with all lemmas, remarks and equations (2.1–2.5, 3.1, 3.2, 4.1–4.4, 5.1–5.6, 6.1, 6.2) | the same; new Remark 4.5 (= Remark 10.2 of version 2.1) |
+| 8.n for n = 1,…,14 (Proposition 8.1, …, Theorem 8.14) and equations (8.1)–(8.7) | 11.n and (11.1)–(11.7) |
+| 8.15–8.24 | removed, see above |
+| Section 9 (numerical evidence), Table 1 | Section 12, Table 1 |
+| Section 10, Conjecture 10.1 | Section 13; Theorem 1.8(c) |
+| Remark 10.2 | Remark 4.5 |
+| Question 10.3 | Question 13.1 and the text after it |
+| Question 10.4 | Question 13.3 |
+
+## Edits inside text that is taken over from version 2.1
+Sections 2, 5 and 7, and the statements 1.4(a)–(d), 1.5–1.7 and 1.9 are copied line by line, with these changes: "[Iva3, Section 2.4]" is now "[Iva3, Section 3.4]" (Section 2.4); Theorem 1.4(d) uses the definition of a loop saddle. Section 3: the last paragraph. Section 4: the proof of the old part (e)
+is deleted, "(f)" is "(e)". Section 6: the proof of Theorem 1.8 is divided into three subsections (N ≤ 2; the family A_t; the six maps), with new first sentences. Section 11: headings and first paragraph. Section 12: one sentence deleted, two added. Remark 1.3(b): one reference. `code/` is unchanged.

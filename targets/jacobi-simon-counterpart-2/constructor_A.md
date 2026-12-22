@@ -361,4 +361,4 @@ The text above is the audited version (md5 2669600b730d0cdb0784d2b82c5e7e5b); on
 - **F5** (Section 13, Theorem 7, and Section 10). Read "for some N ≥ 1"; an example with N = 1 is A = (2−x)⁴(2+x)². The phrase "the exponent is the expected one" in Section 10 is right only for μ_+ = μ_-; in general there is one exponent for each edge.
 - **F6** (Section 11, second item). For q = 0, σ(J) = [−2,2] and A = (4−x²)^{2k} Theorem 1 follows from Lukic (2016) only if (S−1)α ∈ ℓ², and this does not follow from Dp ∈ ℓ² (example: end of Section 4 of the audit).
 
-*Remark.* In Theorem 3 the hypothesis on the spectrum can be deleted and the converse holds as well (`blind_reconstruction_A.md`, Theorem 3′). This has one check so far; see `AUDIT.md`, "Not recorded".
+*Remark.* In Theorem 3 the hypothesis on the spectrum can be deleted and the converse holds as well (`blind_reconstruction_A.md`, Theorem 3′). (Updated 22 December 2026, 02:17 PT: there are now two independent proofs, also without the restriction q = 0; recorded as Theorem 8 of the sheet, see `AUDIT.md`.)

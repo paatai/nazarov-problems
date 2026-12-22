@@ -14,7 +14,7 @@ Curated by Paata Ivanisvili
 | `audit_hostile_A.md` | e2f15fae1940574cd018ca87bf6635da | audit A; Section 8: extension to other discs |
 | `audit_hostile_B.md` | dc261348c9f72de3d389504b1fbea4a3 | audit B |
 | `blind_statements_A.md` | d67267dc0344aff9d1add6a06f92a0b0 | level 1 (statement only); the level-2 file was not opened |
-| `blind_reconstruction_A.md` | 981424ecdcbaa4c924cdabc1ba890b7e | own complete proof of Theorem 1 |
+| `blind_reconstruction_A.md` | 84edc51f8a341d6e0baedb831c5fcba5 | own complete proof of Theorem 1 |
 | `code_A/`, `code_audit_A/`, `code_audit_B/`, `code_blind_A/`, `code_recorder/` | – | numerical evidence only; no proof uses a computation |
 
 ## 2. Checks of the case N = 4 (disc of radius √2)
@@ -23,7 +23,7 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | Hostile audit A | 21 December 22:50 – 22 December 01:05 | every claim VALID; five fixes (one misprint, wording) |
 | Hostile audit B | 21 December 22:47 – 22 December 00:57 | every claim VALID, "No mathematical fix is required"; two editorial corrections |
-| Blind reconstruction, level 1 | on file 22 December 01:12; clarifications until 02:00 | Theorem 1 and its consequence VALID, own complete proof, different method; no correction |
+| Blind reconstruction, level 1 | on file 22 December 01:12; clarifications and a literature section until 02:01 | Theorem 1 and its consequence VALID, own complete proof, different method; no correction |
 | Reading of the blind proof by the recorder (= author of audit A) | 22 December 01:15–01:35 | no gap; details in Section 4 |
 
 Both audits contain own numerical tests (one function f with corrections on both sides of the fixed point; the chords of the final body measured by geometry; the splitting of the true separatrix after several stages).
@@ -49,7 +49,7 @@ There was no blind reconstruction of the general case. The two paper audits are 
 
 ## 4. Notes of the recorder on the blind proof
 
-Read completely in the version of 01:15 PT (md5 991a04664b2874780aba1113a21ae6e1), then all changes up to the version in Section 1; these are clarifications (reference points of the states, hypotheses of the flux identity, order of the choices, notation), no step is different. Recomputed:
+Read completely in the version of 01:15 PT (md5 991a04664b2874780aba1113a21ae6e1), then all changes up to the version in Section 1; these are clarifications (reference points of the states, hypotheses of the flux identity, order of the choices, notation) and a literature section written after the proof, no step is different. Recomputed:
 
 1. *Reduction (Sections 1–3).* e*(x) = −e(−x), e' = 1/(1 − sin x); (1.1); the end points x(θ), x(θ₋) of the chord with θ₋ = σ^{−1}(θ − π/2); (2.2), (2.1); Lemma 3: σ = g on J, σ = h^{−1}(· − π/2) + π/2 on J + π/2, so the kick function has period π/2; the symmetric continuation of the landing (both formulas give a translation for |s| ≤ c).
 2. *Flux identity (Lemma 5).* ∫w ds = Θ(M−1) − Θ(−1) by summation by parts, and Θ = ∫₀¹Q*(d)dY in a free interval, since xe*(x) − E*(x) = Q*(x). The same for the upper family gives Q(a₊) − Q(a₋). So the mean value of the defect is conserved exactly; there is no zero mode.

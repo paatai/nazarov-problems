@@ -6219,17 +6219,25 @@ problems:
   source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
   source_short: Lyons–Nazarov
   year: 2009
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO, in a strong form: on the free group F₂ the pairs (chromatic number, least number of colours of an invariant random proper colouring) of the finite symmetric generating sets are exactly (2, 2) and all (k, K) with 3 ≤ k ≤ K. So the gap is unbounded, and the same holds for every finitely generated group that maps onto F₂. A finitely generated group that is amenable or contains a non-abelian free subgroup is amenable if and only if the two numbers agree for all finite generating sets. An infinite generating set of F₂ with chromatic number 3 has no invariant random proper colouring even with countably many colours; this answers Question 4.3 C of Bergelson and McCutcheon. The first negative answer (one group with torsion, 3 against 4) is claimed in the unrefereed 2026 preprint of Ferudun; our result is independent of it and stronger (new as far as we can tell). Open: non-amenable groups without free subgroups, and planar graphs with 4 colours'
+  literature_status: SOLVED
+  solution_citation: A. Ferudun, A Cayley graph with chromatic number three and no invariant random three-coloring, Zenodo, version 1.0 (12 October 2026), DOI 10.5281/zenodo.23309994, Theorem 1; unrefereed preprint, automated assistance disclosed by the author; proof checked independently twice by this project
+  our_status: 'found already solved in the literature (preprint; proof checked independently twice by this project): A. Ferudun, 12 October 2026, Theorem 1. The answer is no: there is a Cayley graph with chromatic number 3 (of a group with torsion) for which an invariant random proper colouring needs 4 colours. The credit for the answer belongs to A. Ferudun. A stronger result of this project (21 December 2026) stays on the sheet; it is verified (passed hostile audit and blind reconstruction) and new as far as we can tell: on the free group F₂ the pairs (chromatic number, least number of colours of an invariant random proper colouring) of the finite symmetric generating sets are exactly (2, 2) and all (k, K) with 3 ≤ k ≤ K. So the gap is unbounded, and the same holds for every finitely generated group that maps onto F₂. A finitely generated group that is amenable or contains a non-abelian free subgroup is amenable if and only if the two numbers agree for all finite generating sets. An infinite generating set of F₂ with chromatic number 3 has no invariant random proper colouring even with countably many colours; this answers Question 4.3 C of Bergelson and McCutcheon. Not settled (not part of the printed question): non-amenable groups without free subgroups, and planar graphs with 4 colours'
   openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: A. Ferudun, unrefereed 2026 preprint; claims a negative answer (explicit counterexample)
+  solution_refs:
+  - label: 'A. Ferudun, preprint, version 1.0 (12 October 2026; unrefereed; automated assistance disclosed by the author) — the answer is no: a 7-regular Cayley graph with chromatic number 3 that has no invariant random proper 3-colouring'
     url: https://doi.org/10.5281/zenodo.23309993
     locator: Thm 1
-  progress: full
-  result: disproved
-  short_title: 'Invariant random colourings of Cayley graphs - on the free group every pair 3 ≤ χ ≤ χ_inv occurs'
+  status_refs:
+  - label: MathOverflow 483588 (question of 2024; the accepted answer of I. Agol, 19 November 2026, gives the preprint as the negative answer)
+    url: https://mathoverflow.net/questions/483588
+    locator: accepted answer
+  - label: A. S. Kechris, A. S. Marks, Descriptive graph combinatorics (survey, version of October 2020) — lists the question as open
+    url: https://math.berkeley.edu/~marks/papers/combinatorics20book.pdf
+    locator: Problem 6.66
+  papers:
+  - invariant-colouring-gap
+  target: invariant-colouring-gap
+  short_title: A Cayley graph with chromatic number χ need not have an invariant random proper χ-colouring; on the free group F₂ every pair 3 ≤ χ ≤ χ_inv occurs
   keywords:
   - Cayley graphs
   - invariant random processes
@@ -6238,7 +6246,6 @@ problems:
   - amenability
   - measurable recurrence
   - periodic colourings
-  target: invariant-colouring-gap
   recorded: '2026-12-21 14:20 PT'
   recorded_commit: '3baaf633'
 - id: N195

@@ -59,6 +59,7 @@ int main(int argc,char**argv){
     vector<string> C(n1*n2); vector<vector<int>> D(n1*n2);
     #pragma omp parallel for schedule(dynamic,1)
     for(int k=0;k<n1*n2;k++){ int i=k/n2,j=k%n2; block(i*BL,(i+1)*BL,j*BL,(j+1)*BL,C[k],D[k]); }
+    if(getenv("DUMP_R")&&r==atoi(getenv("DUMP_R"))){ printf("   round %d deleted cells (s,x):",r); int c=0; for(auto&v:D) for(int id:v) if(c++<60) printf(" (%.4f,%.4f)",S[id/NX],X[id%NX]); printf("\n"); }
     if(getenv("DUMP_S")){ double ds=atof(getenv("DUMP_S")); printf("   deleted near s=%.3f:",ds); for(auto&v:D) for(int id:v){ int i=id/NX,j=id%NX; if(fabs(log(S[i]/ds))<0.012) printf(" (%.4f,%.4f)",S[i],X[j]); } printf("\n"); }
     long del=0; for(auto&v:D) for(int id:v){ L[id]=0; del++; }
     long tot=0;int minrow=NX; for(int i=0;i<NU;i++){int c=0;for(int j=0;j<NX;j++)c+=L[(size_t)i*NX+j];tot+=c;minrow=min(minrow,c);}

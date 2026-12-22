@@ -2,13 +2,15 @@ Curated by Paata Ivanisvili
 
 # STATUS: "Bounded orthonormal bases for exponential sums with arbitrary frequencies"
 
-Status: draft 1, waiting for two paper audits
+Status: revision 1 (02:16 PT, 22 December 2026), fixes of both paper audits applied, waiting for the confirmations of the two auditors
 
-- **Pages:** 16. **Target:** `targets/flat-orthonormal-bases` (problem N187; F. Nazarov, R. Oberlin, C. Thiele, Math. Res. Lett. 17 (2010), p. 530, and arXiv:0912.3010v1, p. 2). Verdict of the target: `AUDIT.md` there.
-- **md5:** `main.tex` bac6b093a9312d2828c2e441cb6aaf4f, `main.pdf` 53b4551c66957d701dbf4f3de5d9811d (22 December 2026, PT). The md5 of the PDF changes with every build.
+- **Pages:** 17. **Target:** `targets/flat-orthonormal-bases` (problem N187; F. Nazarov, R. Oberlin, C. Thiele, Math. Res. Lett. 17 (2010), p. 530, and arXiv:0912.3010v1, p. 2). Verdict of the target: `AUDIT.md` there.
+- **md5 of revision 1:** `main.tex` 549b102c60c9370409dd01cd7f608efa, `main.pdf` 463ffd934040ec58e7c45085b46fa437. The md5 of the PDF changes with every build.
+- **Draft 1, the audited text:** `main.tex` bac6b093a9312d2828c2e441cb6aaf4f, `main.pdf` 53b4551c66957d701dbf4f3de5d9811d, 16 pages.
+- **Paper audits:** `AUDIT_paper_1.md` (143996844e44aa348addcb55dc776f57): ACCEPT WITH FIXES, fatal 0, major 1, minor 7. `AUDIT_paper_2.md` (bcb51be2b8250cbb0ae4a09e248b0e67): ACCEPT WITH FIXES, fatal 0, major 0, minor 9.
 - **Compilation:** `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
 - The paper relies on no computation; there is no folder `code/`.
-- The older paper `paper/bounded-onb-exponentials` (explicit weights and bases for special sets) stays; it is cited as [19]. Its version 3.1 refers to this paper (Theorems 1, 3, 4, Corollary 5). **If the numbers of these statements change, the older paper must be changed too.**
+- The older paper `paper/bounded-onb-exponentials` (explicit weights and bases for special sets) stays; it is cited in Section 1.4. Its version 3.1 refers to this paper (Theorems 1, 3, 4, Corollary 5). **If the numbers of these statements change, the older paper must be changed too.**
 
 ## Results
 
@@ -19,6 +21,30 @@ Status: draft 1, waiting for two paper audits
 5. **Corollary 5.** Two polynomial clusters of any sizes at any distance: absolute constant in L²(3I).
 
 Section 1.5 (what stays open): explicit bases; an inner product given by a weight for general Ξ.
+
+## Revision 1: fixes of the paper audits
+
+All required fixes of both audits are applied (`code_audit1/fixes.diff`, `code_audit2/fixes.diff`). No statement, no proof step that was called wrong and no number of a statement or equation changed; only the numbers in the bibliography are different.
+
+| Point | Audit 1 | Audit 2 | Text used |
+|---|---|---|---|
+| Literature on uniformly bounded orthonormal bases (new paragraph in Section 1.4; Bo1, Bo2, DR, GFR, MOC, Sh, WZZ) | M1 | F6 | audit 1 |
+| Question asked publicly in 2014 (one sentence, MOv) | M1 | – | audit 1 |
+| Description of the older paper | 1 | F5 | audit 1, with one comma more |
+| Point masses in Section 3 are a standard method (Yu, LM) | 2 | – | audit 1; "(Russian)" added to Yu |
+| Only one arXiv version of the source | 3 | F2 | identical |
+| Number of the theorem of Ball and Prodromou omitted | 4 | F3 | audit 2 |
+| Convention on constants holds for all later sections | 5 | – | audit 1 |
+| (S3) called Jensen's formula | 6 | – | audit 1 |
+| Remark 4.2: multiplicities now n_j; "sparse at every scale" | 7 | F7 | both |
+| Lemma 2.1: orthogonality of the Haar columns written out | – | F1 | audit 2 |
+| Remark 2.7: credit for nets on spheres | – | F4 | audit 2 |
+| Groups of close frequencies: Vasyunin (Va) | – | F8 | audit 2 |
+| Abstract: "considered … could construct …, but not in general" | – | F9 | audit 2 |
+
+The bibliographic data of the new items were compared with the public databases.
+
+**Not applied:** the optional additions (`code_audit1/optional_1.diff`, `optional_2.diff`, `code_audit2/optional_A.diff`, `optional_B.diff`, `optional_C.diff`). They wait for the cross-check of the other auditor and for the decision how the paper treats Theorem U (see the end of this file).
 
 ## Which checks cover what
 
@@ -34,7 +60,7 @@ A, A2 = `constructor_A.md`, `constructor_A2.md`; HA, HA2 = `audit_hostile_A.md`,
 | Theorem 4(b) with the exponent 1/2 | A Theorem 3 (exponent 4), RA §5.5 | RA, recorder; HA for the exponent 4 |
 | Corollary 5 | A2 Corollary 8 | HA2, RB |
 
-**Points that only one check covers, or whose proof in the paper is new.** Please read these with special care.
+**Points that only one check covered before the paper audits, or whose proof in the paper is new.** Both paper audits found all of them complete and correct.
 
 - The exponent 1/2 in Theorem 3(b) and in Theorem 4(b), and Proposition 2.6: from RA, read by the recorder and by the writer.
 - Remark 2.7 (the order in B is best possible): net argument of HA and RA, short version by the writer.
@@ -72,3 +98,7 @@ A, A2 = `constructor_A.md`, `constructor_A2.md`; HA, HA2 = `audit_hostile_A.md`,
 4. Lemma 5.1: the constant e^{C_3T|t|} with T = max(n, ℓ), without a factor that depends on n.
 5. Section 6: only the average over all groups is bounded; absorption is applied to the whole space H(Ξ).
 6. Section 1.4: the credits, in particular the relation of Theorem 3 to the problem of Olevskii.
+
+## Theorem U (open decision)
+
+`targets/flat-orthonormal-bases/blind_reconstruction_C.md`, Section 1, proves that H(Ξ) has for every finite multiset Ξ an orthonormal basis in L²(3I) itself that is bounded on I by an absolute constant. `blind_reconstruction_D.md` has an independent proof; `audit_hostile_D.md` is a draft with the verdict VALID. This statement contains Theorem 1, Theorem 4 and Corollary 5 of the present text and answers the question that Section 1.5 leaves open. **So revision 1 must not become final without a decision how the paper treats it.** Proposal of the writer: a new Section 2, as the main theorem.

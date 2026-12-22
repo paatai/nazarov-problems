@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Planar convex bodies with real-analytic boundaries and equal tangent chords
 
-Target `barker-larman-analytic` (problem N116; first open question of Section 1.5 of the paper). Constructor A, version 1, Tuesday 22 December 2026.
+Target `barker-larman-analytic` (problem N116; first open question of Section 1.5 of the paper). Constructor A, version 1, Tuesday 22 December 2026, 02:20 PT.
 
 [P] = `paper/barker-larman-counterexample/main.tex`, final version, md5 `c9571e2afa4d85a2b49484b9a7139d30`. A first draft of the proof is in `code_audit2/optional_analytic.diff` there; this file replaces it (more details; no stable manifold theorem; the Addendum is new).
 
@@ -341,4 +341,4 @@ In `paper/barker-larman-counterexample/code_audit2/`:
 * `pole_functionals.py`: the formula in Step 2 of Lemma L for $k=1,2$, both signs, both arcs, relative errors $10^{-20}$ to $10^{-28}$; the shifts in (5.1) divided by $b_0\tau_*$ are about $-1.01$ to $-1.03$ and $0.267$ to $0.274$ (needed: $\le-0.6$ and $\le0.4$).
 
 ## 10. Credit
-The question is Problem 5 in Section 7 of Alfonseca, Nazarov, Ryabogin and Yaskin (2023), after Barker and Larman (2001, Conjecture 2); the case of $C^\infty$ boundaries is [P, Theorem 1 and Corollary 1]. The interpolating Hamiltonian (Q2) is standard (Benettin and Giorgilli 1994). Two separatrix connections were closed simultaneously by a $C^\infty$ perturbation by Berger and Turaev (2019, Section 5), in a situation in which each connection can be corrected without touching the other one. A search on 22 December 2026 found no planar counterexample besides [P]; the statement on real-analytic boundaries is new as far as we can tell.
+The question is Problem 5 in Section 7 of Alfonseca, Nazarov, Ryabogin and Yaskin (2023), after Barker and Larman (2001, Conjecture 2); the case of $C^\infty$ boundaries is [P, Theorem 1 and Corollary 1]. The interpolating Hamiltonian (Q2) is standard (Benettin and Giorgilli 1994). Berger and Turaev (2019, Section 5) restore two broken separatrix connections by one smooth perturbation $(x,y)\mapsto(x,y+\psi(x))$, in a situation in which the second connection can be corrected without touching the first one; here this is not possible. A search on 22 December 2026 found no planar counterexample besides [P]; the statement on real-analytic boundaries is new as far as we can tell.

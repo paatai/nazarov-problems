@@ -4,3 +4,4 @@ mode 0 r 10 theta 4 : mean w/(2 pi r) = 0.20184 +- 0.00078   var w/(2 pi r) = 0.
 mode 1 r 10 theta 4 : mean w/(2 pi r) = 0.20796 +- 0.00057   var w/(2 pi r) = 0.0406 +- 0.0012   acc 0.825 twist 0.1776  last w 15.0000  M 223 G 1784
 mode 1 r 10 theta -4 : mean w/(2 pi r) = -0.19830 +- 0.00066   var w/(2 pi r) = 0.0365 +- 0.0008   acc 0.837 twist 0.1855  last w -11.0000  M 223 G 1784
 mode 0 r 20 theta 4 : mean w/(2 pi r) = 0.20223 +- 0.00067   var w/(2 pi r) = 0.0373 +- 0.0018   acc 0.805 twist 0.1472  last w 26.0000  M 300 G 2400
+mode 1 r 20 theta 4 : mean w/(2 pi r) = 0.20563 +- 0.00071   var w/(2 pi r) = 0.0402 +- 0.0015   acc 0.826 twist 0.1739  last w 26.0000  M 423 G 3384

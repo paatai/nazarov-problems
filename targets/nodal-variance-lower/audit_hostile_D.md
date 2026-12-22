@@ -102,19 +102,84 @@ I tried to break every step and found no gap. The proofs are short and use only 
 
 ## 7. What may be claimed on the sheets
 
-**N225 (Q2).** The following text compiles on a copy of the sheet without overfull lines. The item numbers continue those of the sheet and have to be adapted if other items are added first. Bibliography: P. Kurlberg, I. Wigman, Adv. Math. 330 (2018), 516–552, DOI 10.1016/j.aim.2018.03.026, arXiv:1707.00766.
+**N225 (Q2).** The following text compiles on a copy of the sheet without overfull lines. The item numbers continue those of the sheet as of 01:50 PT (items (11), (12) for the parts B and C of this target). Bibliography: P. Kurlberg, I. Wigman, Adv. Math. 330 (2018), 516–552, DOI 10.1016/j.aim.2018.03.026, arXiv:1707.00766.
 
 ```latex
-@@BLOCK@@
+\begin{quote}
+\textbf{Partial result (Q2, plane; the spectral measure as a parameter).}
+
+For a smooth positive function $a$ on the unit circle with $a(-\xi)=a(\xi)$ let $F_a$ be the centred stationary Gaussian field on $\R^2$ with
+\[
+\E F_a(x)F_a(y)=\frac1{2\pi}\int_0^{2\pi}a(\theta)\cos\bigl(\xi(\theta)\cdot(x-y)\bigr)\,d\theta,\qquad\xi(\theta)=(\cos\theta,\sin\theta),
+\]
+and let $\nu(a)=\lim_{R\to\infty}\E N(R;F_a)/(\pi R^2)$. So $F_1$ is the random plane wave, and $\nu(ca)=\nu(a)$ for constants $c>0$.
+\begin{itemize}
+\item[(13)] \emph{Non-isotropic waves, nodal level: at least order $R^3$.} Let $b$ be smooth and real with $b(-\xi)=b(\xi)$, and let
+$\liminf_{\tau\to0+}\tau^{-1}|\nu(a+\tau b)-\nu(a)|>0$. Then there are $c>0$ and $R_0$ with $\operatorname{Var}N(R;F_a)\ge cR^3$ for $R\ge R_0$.
+If $\nu(a_0)\ne\nu(a_1)$, this applies to $a=(1-s)a_0+sa_1$, $b=a_1-a_0$, for a set of $s\in(0,1)$ of positive Lebesgue measure. Such pairs
+exist, because $\nu(1)>0$ and $\inf_a\nu(a)=0$ \cite{KW18}.
+\item[(14)] \emph{Isotropic wave, conditional.} For every smooth real $b$ with $b(-\xi)=b(\xi)$ there are $C,R_0<\infty$ and $\varepsilon_0>0$ such
+that for $R\ge R_0$ and $0<\varepsilon\le\varepsilon_0$
+\[
+R^2\,|\nu(1+\varepsilon b)-\nu(1)|\le CR+C\,e^{CR\varepsilon^2}\bigl(\operatorname{Var}N(R;F_1)\bigr)^{1/2} .
+\]
+So if $\liminf_{\varepsilon\to0+}\varepsilon^{-2}|\nu(1+\varepsilon b)-\nu(1)|>0$ for one $b$, then $\operatorname{Var}N(R;F_1)\ge cR^2$ for all
+large $R$. This hypothesis is open. In numerical experiments with $0.5\le\varepsilon\le0.95$ the difference $4\pi(\nu(1+\varepsilon b)-\nu(1))$ is
+close to $-0.028\,\varepsilon^2$, $-0.015\,\varepsilon^2$ and $0.006\,\varepsilon^2$ for $b=\cos2\theta$, $\cos4\theta$ and $\cos6\theta$.
+\item[(15)] \emph{Spectral densities, every level: at least order $R^2$.} Let the spectral measure of $F$ have a density $\rho$, let the
+distribution $\xi\cdot\nabla\sqrt\rho$ be a function, and let
+\[
+\int_{\R^2}(1+|\xi|^{10})\bigl(\rho+(\xi\cdot\nabla\sqrt\rho)^2\bigr)\,d\xi<\infty .
+\]
+Then for every $\ell\in\R$ there are $c>0$ and $R_0$ such that the number of components of $\{F=\ell\}$ contained in the disc $B(R)$ has variance at
+least $cR^2$ for $R\ge R_0$. The same holds for the components of $\{F\ge\ell\}$.
+\end{itemize}
+The fields $F_a$ satisfy all assumptions of Theorem~1 of \cite{Sod16}. So by (13) these assumptions do not imply a variance of volume order,
+not even at the nodal level; at levels $\ell\ne0$ this was known for the random plane wave \cite{BMM22}. For squares in place of discs,
+\cite[Theorem~4]{BMM25} gives the upper bound $CR^{7/2}$ for every $F_a$.
+\end{quote}
+
+\noindent\emph{Proof in brief of (13)--(15).}
+\begin{itemize}
+\item \emph{Change of measure.} If a second law of the field in the disc has a density $L$ with respect to the first one, then
+$|\E'N-\E N|^2\le\operatorname{Var}N\cdot\E(L-1)^2$ (Hammersley--Chapman--Robbins \cite{Ham50,CR51}). If the field is $W(h_x)$ with an isonormal
+process $W$, and the second one is $W((1+B)h_x)$ with a Hilbert--Schmidt operator $B$ of operator norm at most $\frac18$, then
+$\E(L-1)^2\le e^{5\|B\|_{HS}^2}-1$.
+\item \emph{Comparison.} If $U_0,U_1$ are jointly Gaussian fields with bounded second moments up to order two and non-degenerate $(U_t,\nabla U_t)$,
+$U_t=(1-t)U_0+tU_1$, then the mean difference of their counts in $B(R)$ is at most $CR^2\sup_x(\E|U_1-U_0|^2)^{1/2}$: along the path the count
+changes only when $\ell$ is a critical value of $U_t$ or of its restriction to $\partial B(R)$, each time by at most one, and the Kac--Rice
+formula bounds the number of these events.
+\item \emph{(13), (14).} In $B(R)$ a plane wave is determined, up to errors smaller than every power of $1/R$, by its Fourier modes of order at most $3R$. So the
+spectral density can be multiplied by $(1+\beta)^2$ with $\|B\|_{HS}^2\le9R\sup\beta^2$, that is, at bounded cost if $\beta=O(R^{-1/2})$. The mean
+count is $\nu(a)\pi R^2+O(R)$. A derivative of $\nu$ that is not zero changes it by order $R^2\cdot R^{-1/2}$; a second variation that is
+not zero changes it by order $R$ with a constant that can be made large. The function $s\mapsto\nu((1-s)a_0+sa_1)$ is Lipschitz and not constant, so its
+derivative is not zero on a set of positive measure.
+\item \emph{(15).} The field $F((1+\frac2R)\,\cdot)$ has in $B(R)$ on average at least $cR$ more components than $F$. Its law is replaced by a law at
+bounded distance from that of $F$: the dilation is used only at frequencies where $\rho$ is not small. By the comparison this changes the mean count
+by a small multiple of $R$ only.
+\end{itemize}
+
+\noindent\emph{Novelty and credit for (13)--(15).}
+\begin{itemize}
+\item (13), (14), and (15) in this generality, are new as far as we can tell.
+\item The strategy is that of \cite{BMM22}: change a parameter on which the mean count depends, and bound the distance of the two laws; also the
+observation that about $R$ Gaussian variables determine a plane wave in $B(R)$ and that this gives the order $R^3$ is theirs. Their parameter is the level (for the
+plane wave a level $\ell\ne0$ is changed by multiplying the field by a constant), and they use the total variation distance. Here the parameter is
+the spectral measure.
+\item The estimate $\E N=\nu\pi R^2+O(R)$, the continuity of $\nu$, and measures with $\nu=0$ are due to Kurlberg and Wigman \cite{KW18}.
+\item (15) needs no decay of the kernel $q$ in $F=q*W$. It is restricted to the plane, and it does not cover spectral densities with a jump in the
+radial direction, for instance the uniform measure on a disc or an annulus. It contains (3) in the plane for discs and kernels with six
+derivatives, and the first two examples given for (8).
+\end{itemize}
 ```
 
-In "What remains" on N225 the entry on the random plane wave stays; add "(by (12), a non-zero second variation of $\nu$ at the uniform measure would give the lower half of the order $R^2$)".
+In "What remains" on N225 add to the entry on the random plane wave: "By (14), a non-zero second variation of $\nu$ at the uniform measure would give the lower bound $cR^2$." New entry: "For the waves $F_a$ in (13), the order of the variance; it is at least $R^3$, and for squares at most $R^{7/2}$."
 
-**N096.** At most one sentence, marked as conditional: "For the random plane wave, the local limit of $f_n$, a lower bound of order $R^2$ would follow from a non-zero second variation of the Nazarov--Sodin constant at the uniform spectral measure (sheet N225, item (12)); nothing follows for $f_n$ itself."
+**N096.** At most one sentence, marked as conditional: "For the random plane wave, the local limit of $f_n$, a lower bound of order $R^2$ would follow from a non-zero second variation of the Nazarov--Sodin constant at the uniform spectral measure (sheet N225, item (14)); nothing follows for $f_n$ itself."
 
 **N088.** Nothing.
 
-*Not to be claimed anywhere:* that the hypothesis of (12) holds; a value of s in Theorem D; that every non-uniform a gives order R³; the order of the variance for the isotropic wave.
+*Not to be claimed anywhere:* that the hypothesis of (14) holds; a value of s in Theorem D; that every non-uniform a gives order R³; the order of the variance for the isotropic wave.
 
 ## 8. Numerics (`code_audit_D/`; evidence only, no proof depends on it)
 

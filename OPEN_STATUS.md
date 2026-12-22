@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 47, UNCLEAR: 24, SOLVED: 75 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -232,7 +232,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P055-Q1 | symmetric Mahler conjecture | SOLVED | — |
 | P058-Q5 | Furstenberg's projection question for the one-dimensional Sierpiński gasket | SOLVED | — |
 | P060-Q1 | / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture) | SOLVED | — |
-| P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | SOLVED | N194: answered (disproved) |
+| P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | SOLVED | — |
 | P061-Q3 | Borel/measurable König theorem for 3-regular bipartite graphs | SOLVED | — |
 | P061-Q5 | Limiting independence ratio of random regular graphs | SOLVED | — |
 | P061-Q6 | Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d | SOLVED | — |
@@ -551,6 +551,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Attack assessment: precision=precise (the constant may depend on $W$); tractability in a 2-day intense effort=medium for $n=2$, low in general; key difficulty=sets with thin protrusions in every lattice direction defeat fibre-ordering arguments (the weights $1/j$ in Hanson's inequality);
   suggested angle=compute $L_N(W)$ numerically for "disc plus spikes" sets in $\mathbb Z^2$ to see whether $\ln^2N$ survives. If it does, adapt the McGehee–Pigno–Smith test-function construction to the lattice points of the ball part.
 - 2026-12-21: partial result of this project (sheet N223, item (vi), `targets/quasiperiodic-halos/AUDIT.md`; hostile audit and blind reconstruction VALID): for $F:\mathbb R^2\to[0,1]$ Lipschitz with compact support, $F=1$ on a disc, and $\theta\in\mathbb R^2$ Diophantine, the sets $\{k\in\mathbb Z^2:\{k\cdot\theta\}<F(k/N)\}$ have Lebesgue constants $\ge c\ln^2N$, $c$ depending only on the Diophantine exponent. This is a case of the planar lattice form of the conjecture, not of a fixed $W$. The status stays STILL OPEN. Searches of 2026-12-21 (arXiv listings, works citing Liflyand 2006, web) found no proof, no counterexample and nothing on quasi-periodic sets in the plane.
+- 2026-12-22: partial result of this project (sheet N223, item (vii), `targets/quasiperiodic-halos/AUDIT.md`; hostile audit and blind reconstruction VALID): for $F:\mathbb R^n\to[0,\infty)$ Hölder continuous with compact support and almost every $u\in(0,\max F)$ the set $W=\{F>u\}$ satisfies $L_N(W)\ge c\ln^nN$ for all large $N$, with $c$ depending only on $n$ and the exponent; the threshold for $N$ depends on $u$, so no given set is settled, and the statement for every level would be the conjecture for all bounded open sets. The status stays STILL OPEN. Searches of 2026-12-22 (arXiv, Crossref, web; works citing Hanson, Petridis and Liflyand 2006 by title) found no proof, no counterexample and nothing on level sets.
 - Our progress (verified, from `problems.yaml`): N223 — partial; see [sheet](problems/N223-lebesgue-constants-nn-for-dilates-of-any-bounded/problem.pdf), `targets/lattice-lebesgue/AUDIT.md`.
 
 ### ATT-nazarov-peller-weak-type-lipschitz: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)
@@ -2750,7 +2751,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (claimed solved; not a target under the status policy); key difficulty=refereeing only;
   suggested angle=none. An independent human write-up of the one-page argument would settle the status. Natural follow-ups are torsion-free or one-ended counterexamples.
 - 2026-12-22 (02:12 PT): **SOLVED (preprint).** A. Ferudun, "A Cayley graph with chromatic number three and no invariant random three-coloring", version 1.0 (12 October 2026; the only version; unrefereed; automated assistance disclosed by the author), DOI 10.5281/zenodo.23309994, Theorem 1. The answer is no. Complete proof read line by line, independently, by two readers of this project, no gap (`targets/invariant-colouring-gap/audit_hostile_A.md`, Section 5; `catalog/recheck/deep_check_N194_B.md`). The example answers the printed question completely (all Cayley graphs, torsion not excluded, chromatic number of the graph, invariance under Γ). An answer on MathOverflow (question 483588, 19 November 2026) refers to it; no objection found. The stronger result of this project (21 December 2026; `targets/invariant-colouring-gap/AUDIT.md`: on F₂ the pairs (χ, χ_inv) are exactly (2,2) and all (k,K) with 3 ≤ k ≤ K) stays on the sheet N194.
-- Our progress (verified, from `problems.yaml`): N194 — answered (disproved); see [sheet](problems/N194-invariant-random-colourings-of-cayley-graphs-lyo/problem.pdf), `targets/invariant-colouring-gap/AUDIT.md`.
 
 ### P061-Q3: Borel/measurable König theorem for 3-regular bipartite graphs
 - Statement: Must every 3-regular bipartite Borel graph (vertex classes [0,1] and [2,3]) have a Borel perfect matching, or a perfect matching that is measurable modulo null sets for an invariant measure?
