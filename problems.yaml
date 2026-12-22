@@ -2836,6 +2836,7 @@ problems:
   - small nodal components
   - local functionals of Gaussian fields
   recorded: '2026-12-22 03:03 PT'
+  recorded_commit: '26de997c'
 - id: N089
   slug: sharp-asymptotic-upper-bound-for-the-number-of-n
   title: Sharp asymptotic upper bound for the number of nodal components of spherical harmonics

@@ -49,3 +49,10 @@ K in R^n of constant width 2, F(y) = max_{q in K}|y-q| (convex), K = {F <= 2}, R
 => limsup r_N <= (8n)^{1/n} r_n for every n => limsup <= liminf. The limit exists.
 With Theorem 1: 0.763 < lim r_n <= 0.89071...
 To do: literature check for the existence of the limit; spherical version (Hall-Prymak-Sujsuntinukul say it is unknown there too); write up.
+
+## 03:45 PT. Simplifications and the sphere
+- Step 4 is simpler: complete K x {0} in R^{M+1}. L lies in {(x,z): F(x)^2+z^2 <= 4}, contained in K x [-2,2], so Vol L <= 4 Vol K.
+- Sphere, w <= pi/2 (c = cos w >= 0): K complete of diameter w in S^{N-1}, m(y) = min_{q in K}<y,q> (concave, homogeneous), psi = m-c|y|, {psi>=0} = cone K.
+  P = {(q_1..q_k)/sqrt k}; completion L lies in {sum psi(x_i) >= 0}; Gaussian + log-concavity: nu(L) <= (poly(N) nu(K))^k. K x {0}: nu(L) <= nu(K).
+- Sphere, w > pi/2: polarity; K' = K^* has width pi-w, L = (completion of P(K'))^* lies in {sum m'(x_i) >= 0}. Same estimate. So lim sigma_n(w) exists for every w (HPS: "not known").
+- Search engine text at 03:35 PT claims "by Fekete's lemma the limit exists" without any source; the cited pages do not contain it. HPS (11 Aug. 2026) say it is not known.
