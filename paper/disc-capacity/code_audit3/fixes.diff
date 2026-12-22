@@ -1,0 +1,38 @@
+--- a/main.tex
++++ b/main.tex
+@@ -165,7 +165,7 @@
+ 
+ For fixed $c$ and $\delta$, the order of the bound for $r$ cannot be improved. Indeed, if $z_0\in\D$ and $r\le1$, then $\D\cap D(z_0,r)$ contains a disc of radius $r/2$; so the conclusion implies that $r\le2\cpt A_{c\delta}$. In the examples for Theorem~\ref{thm:order}(b) the set $E$ is a disc of radius $\cpt E$.
+ 
+-If $P$ is a polynomial of degree at most $n$ with $|P|\le1$ on $\D$, then $u=\frac1n\log|P|$ has the form required in Definition~\ref{def:adm}. So Theorem~\ref{thm:main} contains the following comparison lemma.
++If $P\not\equiv0$ is a polynomial of degree at most $n$ with $|P|\le1$ on $\D$, then $u=\frac1n\log|P|$ has the form required in Definition~\ref{def:adm}. So Theorem~\ref{thm:main} contains the following comparison lemma.
+ 
+ \begin{corollary}[polynomials]\label{cor:poly}
+ Let $k$ be the constant of Theorem~\ref{thm:main}. Let $P\not\equiv0$ be a polynomial of degree at most $n$, $n\ge1$, with $|P|\le1$ on $\D$, let $\delta>0$, and let $E\subset\D$ be a Borel set of positive capacity with $|P|\le e^{-\delta n}$ on $E$. Then for every $c\in(0,1)$
+@@ -193,7 +193,7 @@
+ 
+ It remains to show that the union of $K$ and $\{z\in\D:p(z)\ge T\}$ has a capacity of at least a constant times $e^{-T}$. The measure with the potential $\min(p,T)$ is a probability measure on $K\cup\{z\in\C:p(z)\ge T\}$, and its energy is at most $T$. If $K$ is close to the circle, a part of this measure may lie outside $\D$. We move this part into $\D$: the mass at a point $z\notin\D$ is spread over a circle in $\D$ whose radius is comparable to its distance from $z$, and this distance is at most a constant times the distance from $z$ to $K$. This changes $p$ and the energy only by bounded amounts (Proposition~\ref{prop:level}).
+ 
+-For the interval and length, the order of the best lower bound for fixed $\delta$ is $|E|^c(\log(1/|E|))^{-2(1-c)}$ \cite[Theorem~1.1]{Iv}. The first part of the proof is the same there. The power of the logarithm is different because $u$ can grow faster outside an interval: at distance $R$ from the set the best general upper bound for $u$ has the order $\sqrt R$ for the interval and the order $R$ for the disc. The second part of the proof is different, because length is not given by an energy; in \cite{Iv} a stopping time argument is used.
++For the interval and length, the order of the best lower bound for fixed $\delta$ is $|E|^c(\log(1/|E|))^{-2(1-c)}$ \cite[Theorem~1.1]{Iv}. The first part of the proof is similar there. The power of the logarithm is different because $u$ can grow faster outside an interval: at distance $R$ from the set the best general upper bound for $u$ has the order $\sqrt R$ for the interval and the order $R$ for the disc. The second part of the proof is different, because length is not given by an energy; in \cite{Iv} a stopping time argument is used.
+ 
+ \subsection{Earlier work}\label{sec:earlier}
+ \emph{One sublevel set.} If $\mu(\C)\le1$ and $\sup_\D u=0$, then
+@@ -411,7 +411,7 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:poly}]
+-Let $\zeta_1,\dots,\zeta_j$, $j\le n$, be the zeros of $P$ and $b\ne0$ its leading coefficient. Then $\frac1n\log|P|=U_\mu-M$, where $\mu=\frac1n\sum_i\delta_{\zeta_i}$ has mass $j/n\le1$ and $M=-\frac1n\log|b|$. Apply Theorem~\ref{thm:main}.
++Let $\zeta_1,\dots,\zeta_j$, $j\le n$, be the zeros of $P$, counted with multiplicity, and $b\ne0$ its leading coefficient. Then $\frac1n\log|P|=U_\mu-M$, where $\mu=\frac1n\sum_i\delta_{\zeta_i}$ has mass $j/n\le1$ and $M=-\frac1n\log|b|$. Apply Theorem~\ref{thm:main}.
+ \end{proof}
+ 
+ \section{The examples}\label{sec:examples}
+@@ -480,7 +480,7 @@
+ \[
+ G(z,y)=\log\Bigl|\frac{1-\bar yz}{z-y}\Bigr|>0
+ \]
+-be the Green function of $\D$. For a measure $\lambda$ on a compact subset of $\D$ let $G\lambda(z)=\int G(z,y)\,d\lambda(y)$ and $I_G(\lambda)=\int G\lambda\,d\lambda$. For a compact set $K\subset\D$ let $\VD(K)$ be the infimum of $I_G(\lambda)$ over the probability measures on $K$, and let $\capD K=e^{-\VD(K)}$. For an arbitrary set $F\subset\D$ let $\capD F=\sup\{\capD K:K\subset F\text{ compact}\}$. The number $1/\VD(K)$ is, up to normalization, the capacity of the condenser $(\D,K)$. We use the following facts.
++be the Green function of $\D$. For a measure $\lambda$ on a compact subset of $\D$ let $G\lambda(z)=\int G(z,y)\,d\lambda(y)$ and $I_G(\lambda)=\int G\lambda\,d\lambda$. For a compact set $K\subset\D$ let $\VD(K)$ be the infimum of $I_G(\lambda)$ over the probability measures on $K$, and let $\capD K=e^{-\VD(K)}$. For an arbitrary set $F\subset\D$ let $\capD F=\sup\{\capD K:K\subset F\text{ compact}\}$ and $\VD(F)=\log(1/\capD F)\in[0,\infty]$; for compact sets this agrees with the first definition. The number $1/\VD(K)$ is, up to normalization, the capacity of the condenser $(\D,K)$. We use the following facts.
+ \begin{enumerate}
+ \item[(G1)] A compact set $K\subset\D$ with $\VD(K)<\infty$ carries a probability measure $\lambda$ with $I_G(\lambda)=\VD(K)$ and $G\lambda\le\VD(K)$ on $\D$ \cite[Chapter~II, \S5]{ST}.
+ \item[(G2)] Let $\lambda$ be a measure on a compact subset of $\D$. Then $G\lambda$ is a positive superharmonic function on $\D$, it is harmonic outside $\supp\lambda$, $-\frac1{2\pi}\Delta(G\lambda)=\lambda$, and $G\lambda(z)\to0$ as $|z|\to1$. If $\supp\lambda\subset\Dc(0,s)$, $0<s<1$, then the mean of $G\lambda$ over the circle $|z|=s$ is $\lambda(\D)\log(1/s)$. (By (F4) the mean of $\log|z-y|$ over this circle is $\log s$ for $|y|\le s$, and the mean of the harmonic function $\log|1-\bar yz|$ is its value $0$ at $z=0$.)

@@ -18,6 +18,15 @@
  
  \subsection{What was known}
  Bounded doubling at the boundary is known for $C^{1,\mathrm{Dini}}$ domains (Adolfsson and Escauriaza \cite{AE}, Kukavica and Nystr\"om \cite{KN}, Banerjee and Garofalo \cite{BG}) and for convex domains (Adolfsson, Escauriaza and Kenig \cite{AEK}). For quasiconvex Lipschitz domains, a class that contains all $C^1$ domains and all convex domains, Zhu and Zhuge \cite{ZZ} proved almost monotonicity of the doubling index, and they note that it is bounded if the modulus in their one-sided condition is of Dini type. Kriventsov and Li \cite[Theorem~1.3]{KL} proved that at a conical boundary point the doubling index has a limit, which is either one of the values of homogeneous solutions in the tangent cone or $+\infty$, and they noted that their theorem does not exclude the second case. Theorem~\ref{thm:main} shows that it occurs, with a half-space as the tangent cone. In Step~1 of their proof they show, by compactness, that the index cannot pass a value which is not attained by homogeneous solutions, below a scale that depends on this value and on the domain. Lemma~\ref{l:nocross} below is a quantitative version for flat boundary points, uniform in the degree.
+@@ -139,7 +139,7 @@
+ 
+ Tolsa \cite{To} proved the following for $C^1$ domains and for Lipschitz domains with small constant: if $h$ vanishes on an open piece of the boundary and the normal derivative of $h$ vanishes on a subset of positive surface measure, then $h\equiv0$. He remarks that his proof does not show that the frequency function is bounded, not even at single points. By Theorem~\ref{thm:main} it can be unbounded at a point. There is no conflict with his theorem, because the set of bad points in our examples has surface measure zero. Kenig and Zhao \cite{KZ} showed that the Dini condition is sharp for another quantity, the $(d-2)$-dimensional measure of the set where the gradient vanishes; their functions are nonnegative, so their doubling index is bounded. The known failures of unique continuation at the boundary in $C^{1,\alpha}$ or smooth domains (Bourgain and Wolff \cite{BW} and later work) concern harmonic functions that do not vanish on an open piece of the boundary.
+ 
+-Now we turn to the set $\cZ(h)$. The bound $d-1-\epsilon_1$ of Gallegos was extended to quasiconvex Lipschitz domains by Cai \cite{Cai}. For $d=2$ and a small Lipschitz constant the set $\cZ(h)$ is finite \cite[Theorem~1.1]{Ga}. In $C^{1,\mathrm{Dini}}$ domains it is the set of points of $\partial\Omega\cap B_{1/4}$ with $\nabla h=0$ \cite[Proposition~1.9]{Ga}, and it has finite $(d-2)$-dimensional measure by Kenig and Zhao \cite{KZ1}. (In $C^1$ domains $\{\nabla h=0\}$ can be larger. For the nonnegative functions of \cite{KZ} this set has infinite measure, while $\cZ(h)=\emptyset$.) If the doubling index of $h$ is uniformly bounded, Theorem~\ref{thm:dim}(a) follows in substance from two known results: $h$ extends across a $C^1$ boundary to a solution of an equation with continuous coefficients \cite[Section~4]{KZ3}, and for such equations Jiang and Wang \cite[Theorem~4.8]{JW} estimated the quantitative strata under a bound for the doubling index. By Theorem~\ref{thm:main} there is no such bound in general. The new point is an estimate that does not depend on the index, Proposition~\ref{p:convex}. In the interior, sets on which the gradient of a solution is small were studied by Foster and Gallegos \cite{FG} and by Teng, Wang and Zhu \cite{TWZ}, also with the threshold $d-2$; the simplex lemma of \cite{TWZ} is the interior counterpart of Proposition~\ref{p:convex} for large index.
++Now we turn to the set $\cZ(h)$. The bound $d-1-\epsilon_1$ of Gallegos was extended to quasiconvex Lipschitz domains by Cai \cite{Cai}. For $d=2$ and a small Lipschitz constant the set $\cZ(h)$ is finite \cite[Theorem~1.1]{Ga}. In $C^{1,\mathrm{Dini}}$ domains it is the set of points of $\partial\Omega\cap B_{1/4}$ with $\nabla h=0$ \cite[Proposition~1.9]{Ga}. The bound $d-2$ for the Hausdorff dimension of the latter set is due to Lin \cite{Lin} for $C^{1,1}$ domains and to Adolfsson and Escauriaza \cite{AE} for $C^{1,\mathrm{Dini}}$ domains, and Kenig and Zhao \cite{KZ1} proved that its $(d-2)$-dimensional measure is finite. In convex domains the set of the boundary points with $\nabla h=0$ has Hausdorff dimension at most $d-2$ by McCurdy \cite{Mc}. (In $C^1$ domains $\{\nabla h=0\}$ can be larger. For the nonnegative functions of \cite{KZ} this set has infinite measure, while $\cZ(h)=\emptyset$.) If the doubling index of $h$ is uniformly bounded, Theorem~\ref{thm:dim}(a) follows in substance from two known results: $h$ extends across a $C^1$ boundary to a solution of an equation with continuous coefficients \cite[Section~4]{KZ3}, and for such equations Jiang and Wang \cite[Theorem~4.8]{JW} estimated the quantitative strata under a bound for the doubling index. By Theorem~\ref{thm:main} there is no such bound in general. The new point is an estimate that does not depend on the index, Proposition~\ref{p:convex}. In the interior, sets on which the gradient of a solution is small were studied by Foster and Gallegos \cite{FG} and by Teng, Wang and Zhu \cite{TWZ}, also with the threshold $d-2$; the simplex lemma of \cite{TWZ} is the interior counterpart of Proposition~\ref{p:convex} for large index.
+ 
+ \subsection{The idea}
+ For $d=3$ let $K_\gamma$ be the circular cone $\{\theta<\gamma\}$, where $\theta$ is the angle with the $y_3$-axis. The homogeneous harmonic functions in $K_\gamma$ with zero boundary values contain two families that react differently to a change of $\gamma$. The degree of the \emph{zonal} functions, which depend only on $|y|$ and $\theta$, is about $\pi j/\gamma$. The \emph{sectoral} functions, which contain the factor $\cos m\varphi$ and have no other zeros, have degree about $m/\sin\gamma$ if $\gamma<\frac\pi2$ and larger than $m$ for all $\gamma$. In the half-space, $\gamma=\frac\pi2$, take a zonal function $X$ of degree $N$ and a sectoral function $X'$ of degree $N+1$. In the cone $K_{\pi/2-\delta}$ their degrees are in the opposite order, for every fixed $\delta>0$ if $N$ is large; for a sectoral $X$ and a zonal $X'$ this happens in $K_{\pi/2+\delta}$.
 @@ -160,7 +160,7 @@
  
  \section{Circular cones}\label{s:cones}
@@ -77,7 +86,7 @@
  \end{remark}
  
  \begin{thebibliography}{99}
-@@ -909,7 +909,7 @@
+@@ -909,14 +909,18 @@
  
  \bibitem{KZ3} C.~Kenig and Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{378} (2025), no.~5, 3721--3754.
  
@@ -86,3 +95,14 @@
  
  \bibitem{KL} D.~Kriventsov and Z.~Li, \emph{Asymptotic expansions for harmonic functions at conical boundary points}, Rev.\ Mat.\ Iberoam.\ \textbf{41} (2025), no.~3, 837--866.
  
+ \bibitem{KN} I.~Kukavica and K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{126} (1998), no.~2, 441--446.
+ 
++\bibitem{Lin} F.-H.~Lin, \emph{Nodal sets of solutions of elliptic and parabolic equations}, Comm.\ Pure Appl.\ Math.\ \textbf{44} (1991), no.~3, 287--308.
++
+ \bibitem{LMNN} A.~Logunov, E.~Malinnikova, N.~Nadirashvili and F.~Nazarov, \emph{The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244.
+ 
++\bibitem{Mc} S.~McCurdy, \emph{Unique continuation on convex domains}, Rev.\ Mat.\ Iberoam.\ \textbf{39} (2023), no.~1, 1--28.
++
+ \bibitem{Mi} K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch.\ Rational Mech.\ Anal.\ \textbf{54} (1974), no.~2, 105--117.
+ 
+ \bibitem{Pl} A.~Pli\'s, \emph{On non-uniqueness in Cauchy problem for an elliptic second order differential equation}, Bull.\ Acad.\ Polon.\ Sci.\ S\'er.\ Sci.\ Math.\ Astronom.\ Phys.\ \textbf{11} (1963), 95--100.

@@ -30,8 +30,9 @@ wish, and gluing (sheet, item (1)) turns a family F_r into one set Lambda. Q_f :
 M(f) = exp(int log|f|) is the geometric mean.
 *Proof.* log_−|f| <= log(1+1/|f|) <= log_−|f| + log 2 pointwise. Also 0 <= int log_+|f| <= (1/2) int |f|^2 = 1/2, so int log_−|f| and
 −int log|f| differ by at most 1/2. []
-So (c)_4 says ||f||_2 <= C M(f) on L^2_Lambda, the limit p -> 0 of the Lambda(p)-property for p < 2 (by Bachelis–Ebenstein, Pacific J.
-Math. 54 (1974), the classes Lambda(p), 0 < p < 2, are open intervals in p; the p -> 0 endpoint is stronger than all of them).
+So (c)_4 says ||f||_2 <= C M(f) on L^2_Lambda: the limit p -> 0 of the property ||f||_2 <= C||f||_p, p < 2. For 0 < p < 2 this property
+is open in p (Bachelis–Ebenstein, Pacific J. Math. 54 (1974) 35–38, for 1 <= p < 2; K. E. Hare, Proc. Amer. Math. Soc. 104 (1988) 829–834,
+for 0 < p < 1); since M(f) <= ||f||_p, the endpoint p = 0 implies all of them, in particular item (2) of the sheet.
 
 **2.2 Chain identity (relative entropy along the coordinates).** In the T^r-model with n = 2 (multilinear f), ||f||_2 = 1, and for any
 order of the coordinates,
@@ -88,9 +89,10 @@ p(0.05) = 2.240, p(0.1) = 2.512, p(0.2) = 3.180, p(0.2925) = 4.000; near 2, p(ep
 **(SB_eps).** Let F_r be the random subset of {0,1}^r with density 2^{−eps r}. With probability at least 1/2, every f in L^2_{F_r} with
 ||f||_2 = 1 satisfies P(|f| <= e^{−u}) <= C(eps) u^{−s} for all u > 0, with some s > (p(eps) − 2)/2 (about 2.26 eps for small eps).
 
-If (SB_eps) holds for eps arbitrarily close to 0 and up to log_4(3/2), then gluing gives, for every q in (2,4], a set that satisfies (c)_p for some
-p > q and is not a Lambda(q)-set; with item (6) of the sheet, direction (ii) would fail for every p > 2. The decay required is very weak:
-any bound log(1/M(f)) <= G(eps) uniform in r already suffices for q < 4 (by 2.1 and Jensen).
+If (SB_eps) holds with exponent s, then gluing (sheet, items (1) and (5)) gives a set that satisfies (c)_p for p < 2+2s and is not a
+Lambda(q)-set for q > p(eps); so (c)_p => (b)_q fails for p(eps) < q < p < 2+2s. If it holds for every eps in (0, log_4(3/2)) and every s
+(as the heuristics below suggest), direction (ii) fails for every q in (2,4], hence, with item (6), for every p > 2. The decay required
+for q < 4 is very weak: a bound log(1/M(f)) <= G(eps), uniform in r, for every eps suffices (by 2.1, (c)_4 gives (c)_p for all p <= 4).
 If, on the contrary, the small-ball estimate fails at a density where lambda_p(F_r) stays bounded (p < p(eps)), direction (i) fails for p < 4.
 The conjecture predicts the third possibility: K_q(F_r) bounded exactly for q < p(eps).
 

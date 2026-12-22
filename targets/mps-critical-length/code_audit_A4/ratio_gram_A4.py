@@ -41,9 +41,11 @@ if __name__ == '__main__':
         for name, F in (('one exception f=.5 between runs n, n', lambda n: build([('R', n), ('S', [.5]), ('R', n)])), ('one exception f=.01', lambda n: build([('R', n), ('S', [.01]), ('R', n)])),
                         ('periodic: run 7, f=.5', lambda n: build([('R', 7), ('S', [.5])] * (n // 4))), ('periodic: run 40, f=.5', lambda n: build([('R', 40), ('S', [.5])] * (n // 20))),
                         ('blocks of 3 (f=.5) between runs of 20', lambda n: build([('R', 20), ('S', [.5] * 3)] * (n // 11))), ('random runs <= 60, f random', lambda n: build(sum(([('R', int(a)), ('S', [b])] for a, b in zip(np.random.default_rng(1).integers(1, 60, n // 15), np.random.default_rng(2).random(n // 15))), [])))):
-            print("   %-40s" % name, "  ".join("n=%d: %.4f" % (n, gram_min(F(n))[0]) for n in (40, 120, 400, 900)), flush=True)
-        print("   block of L points of 1/2+Z between two integer runs of length 400 (not covered uniformly in L):")
-        print("      ", "  ".join("L=%d: %.4f" % (L, gram_min(build([('R', 400), ('S', [.5] * L), ('R', 400)]))[0]) for L in (1, 4, 16, 64, 256, 800)), flush=True)
+            print("   %-40s" % name, "  ".join("n=%d: %.4f" % (n, gram_min(F(n))[0]) for n in (40, 120, 400)), flush=True)
+    if 'c' in part:
+        for f in (.5, .3):
+            print("(c) smallest eigenvalue, block of L points of %g+Z between two integer runs of length 300 (hypothesis only with K0=L):" % f)
+            print("      ", "  ".join("L=%d: %.4f" % (L, gram_min(build([('R', 300), ('S', [f] * L), ('R', 300)]))[0]) for L in (1, 4, 16, 64, 256)), flush=True)
     if 'a' in part:
         print("(a) smallest ratios found")
         fam = (('integers', lambda n: build([('R', 2 * n + 1)])), ('one exception f=.5 in the middle', lambda n: build([('R', n), ('S', [.5]), ('R', n)])), ('one exception f=.5 at rank 8', lambda n: build([('R', 7), ('S', [.5]), ('R', 2 * n - 7)])),

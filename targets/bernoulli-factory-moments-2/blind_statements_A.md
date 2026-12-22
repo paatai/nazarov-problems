@@ -45,7 +45,7 @@ Let $\alpha>0$, let $q\ge0$ be an integer with $q+1>2\alpha$, and let $f:[0,1]\t
 
 Let $\alpha>0$, $\psi\in C^\infty(\mathbb R)$, $0\le\psi\le1$, $\psi(0)=1$, $\operatorname{supp}\psi\subset(-1,1)$. There are $x_i\in[\frac14,\frac34]$, $w_i>0$ $(i\in\mathbb N)$ such that the functions $a_i(x)=\psi((x-x_i)/w_i)$ have pairwise disjoint supports, $f=\frac12+\sum_iw_i^{2\alpha}a_i$ is continuous with values in $[\frac12,\frac34]$,
 $$\sup_{x\in[0,1]}\sum_i\Bigl(1+\frac{\lvert x-x_i\rvert}{w_i}\Bigr)^{-2\alpha}<\infty,$$
-and $f$ does not have (U).
+and $f$ does not have (P) (and therefore not (U)).
 
 ## Corollaries
 
@@ -63,4 +63,4 @@ If $f$ has (P), the sum is finite for every $p\in(0,1)$.
 
 **E.** Let $q+1>2\alpha$, $\delta>0$, $a_Q\in C^{q+1}(\mathbb R)$ supported in $[x_Q-n(Q)^{-1/2},x_Q+n(Q)^{-1/2}]\subset[\delta,1-\delta]$, $n(Q)\ge1$, $\lvert a_Q^{(j)}\rvert\le n(Q)^{j/2}$ for $0\le j\le q+1$ ($Q$ in a countable index set), and let $f=c_0+\sum_Qc_Qa_Q$ converge uniformly on $[0,1]$ with values in $(0,1)$. Put $D_Q(p)=1+\sqrt{n(Q)}\lvert p-x_Q\rvert$. If
 $$\sup_{0<p<1}\sum_Qn(Q)^\alpha\lvert c_Q\rvert D_Q(p)^{-2\alpha}\bigl(\log(5+\log_2D_Q(p))\bigr)^\alpha<\infty,$$
-then $f$ has (U). If the sum is finite for every $p\in(0,1)$, then $f$ has (P).
+then $f$ has (U). If the sum is finite for every $p\in(0,1)$, then $f$ has (P). In particular, $\sup_{0<p<1}\sum_Qn(Q)^\alpha\lvert c_Q\rvert D_Q(p)^{-s}<\infty$ for some $s<2\alpha$ implies (U).

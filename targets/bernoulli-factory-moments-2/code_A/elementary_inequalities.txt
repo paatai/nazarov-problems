@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+Output of elementary_inequalities.py
+(2.1) upper |p-y|/(sig(2sqrt v+sig)) max ratio 1.000001816563282
+(2.1) lower (4/pi^2)sig max(sig,sqrt v)/|p-y| max ratio 0.9998835701617385
+(2.2) sig^2/D max ratio 0.9979012341242672
+KL<=chi2: D/(h^2/vy) max ratio 0.9997917253259456
+K(s)/(s D) (claim <=9) max ratio 2.9524809870172475
+case1 |ps-p|/|y-p| (claim <=e^2=7.39) max ratio 2.718258191326251
+case3 sqrt(p)/sigma (claim <=1/0.1422=7.03) max ratio 2.9326585060469075
+case3 v(p)/(s D) (claim <= 2e=5.44) max ratio 2.718263302042378
+case3 |ps-p|/(e p) max ratio 0.6321205552868057
+case2 L/D (claim <=36) max ratio 5.13296263706603
+Lemma 2.2: N log s (claim <=64) max ratio 7.9999933263284975
+F2 | |z|/s-p |/Delta (claim <=12) max ratio 4.000000000232683
+Lemma 2.1(b): |z-p|/(3|h|) max ratio 0.9999991560992808
+Lemma 3.1: mu_n / formula in [ 0.21875164656135215 , 1.6463629413315042 ]

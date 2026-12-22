@@ -11,6 +11,7 @@
 #include <vector>
 #include <string>
 #include <algorithm>
+#include <ctime>
 using namespace std;
 static double a=0.2826,b=0.3755;
 static vector<double> S,X; static vector<unsigned char> L; static vector<int> P;
@@ -56,9 +57,13 @@ int main(int argc,char**argv){
   int n1=NU/BL,n2=NX/BL;
   for(int r=1;r<=200;r++){
     for(int i=0;i<NU;i++){P[(size_t)i*(NX+1)]=0;for(int j=0;j<NX;j++)P[(size_t)i*(NX+1)+j+1]=P[(size_t)i*(NX+1)+j]+L[(size_t)i*NX+j];}
+    if(getenv("SAMPLE")){ int Q=atoi(getenv("SAMPLE")); unsigned long long g=88172645463325252ULL; int bad=0; clock_t t0=clock(); vector<pair<double,double>> F;
+      for(int q=0;q<Q;q++){ g^=g<<13; g^=g>>7; g^=g<<17; int i=(g>>8)%NU,j=(g>>40)%NX; string o; Box z={S[i],S[i+1],X[j],X[j+1]}; if(!sub(z,0,o)){ bad++; F.push_back({S[i],X[j]}); } }
+      printf("sample of %d cells: %d without covering (%.5f), %.0f s; first failures:",Q,bad,bad/(double)Q,(clock()-t0)/(double)CLOCKS_PER_SEC); sort(F.begin(),F.end()); for(size_t k=0;k<F.size()&&k<24;k++) printf(" (%.3f,%.4f)",F[k].first,F[k].second); printf("\n"); return 0; }
     vector<string> C(n1*n2); vector<vector<int>> D(n1*n2);
     #pragma omp parallel for schedule(dynamic,1)
-    for(int k=0;k<n1*n2;k++){ int i=k/n2,j=k%n2; block(i*BL,(i+1)*BL,j*BL,(j+1)*BL,C[k],D[k]); }
+    for(int k=0;k<n1*n2;k++){ int i=k/n2,j=k%n2; clock_t c0=clock(); block(i*BL,(i+1)*BL,j*BL,(j+1)*BL,C[k],D[k]);
+      if(getenv("PROG")){ double dt=(clock()-c0)/(double)CLOCKS_PER_SEC; if(dt>atof(getenv("PROG"))) { printf("   round %d block (s %.4f, x %.4f): %.1f s, %zu cells deleted\n",r,S[i*BL],X[j*BL],dt,D[k].size()); fflush(stdout); } } }
     if(getenv("DUMP_R")&&r==atoi(getenv("DUMP_R"))){ printf("   round %d deleted cells (s,x):",r); int c=0; for(auto&v:D) for(int id:v) if(c++<60) printf(" (%.4f,%.4f)",S[id/NX],X[id%NX]); printf("\n"); }
     if(getenv("DUMP_S")){ double ds=atof(getenv("DUMP_S")); printf("   deleted near s=%.3f:",ds); for(auto&v:D) for(int id:v){ int i=id/NX,j=id%NX; if(fabs(log(S[i]/ds))<0.012) printf(" (%.4f,%.4f)",S[i],X[j]); } printf("\n"); }
     if(getenv("DBG_R")&&r==atoi(getenv("DBG_R"))){ DBG=true; double ds=atof(getenv("DBG_S")),dx=atof(getenv("DBG_X")); for(int i=0;i<NU;i++) for(int j=0;j<NX;j++) if(S[i]<=ds&&ds<S[i+1]&&X[j]<=dx&&dx<X[j+1]){ string o; Box z={S[i],S[i+1],X[j],X[j+1]}; printf("   debug cell s [%.6f,%.6f] x [%.6f,%.6f] live %d\n",S[i],S[i+1],X[j],X[j+1],(int)L[(size_t)i*NX+j]); printf("   result %d\n",(int)sub(z,0,o)); } DBG=false; }

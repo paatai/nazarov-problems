@@ -4,11 +4,11 @@ ratios m s^(2m-2)/(b-b^2 s^(2m)), m=2,4,6,8: [1.6828, 0.7005, 0.2445, 0.0777]
 end points: v=0: 0.811077, v=1: 0.796074  (both must exceed the target)
 global convexity: b s/sqrt(1-s^2) = 0.6861 < a0
 single frequency q_m = 1/m, best (s,b):
-  m=2: 0.8224 at s=0.554 b=0.960
-  m=4: 0.8601 at s=0.689 b=1.000
-  m=6: 0.8852 at s=0.755 b=1.000
-  m=10: 0.9143 at s=0.821 b=1.000
-  m=20: 0.9456 at s=0.889 b=1.000
-  m=40: 0.9670 at s=0.933 b=1.000
-random mixtures (m q_m listed), smallest value of max_{s,b}: 0.8118 at {2: np.float64(0.635), 8: np.float64(0.019), 100: np.float64(0.032), 1000: np.float64(0.014)}
+  m=2: 0.8224 at s=0.555 b=0.960
+  m=4: 0.8580 at s=0.660 b=1.000
+  m=6: 0.8624 at s=0.695 b=0.900
+  m=10: 0.8565 at s=0.770 b=0.710
+  m=20: 0.8479 at s=0.780 b=0.680
+  m=40: 0.8422 at s=0.800 b=0.630
+random mixtures, smallest value of max_{s,b}: 0.8118 at m q_m = {2: 0.635, 8: 0.019, 100: 0.032, 1000: 0.014}
 no averaging (s=1), q=0-type worst case: sqrt(a^2-b^2), a^2+2a=2+b: 0.7633675890829904

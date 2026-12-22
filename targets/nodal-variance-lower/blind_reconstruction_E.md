@@ -216,7 +216,10 @@ Another choice of the directions does not help in this argument: among all $h\in
 
 ## 9. Numerical checks (not used in the proofs)
 
-To be completed.
+Programs and outputs are in `code_blind_E/`.
+- `check_formula.py`: formula (4.4) with $\Omega=X$, $n=5$, for five test functions $v$ with the symmetries (4.1), which are not concentrated (the formula does not need this). $60000$ samples for each side; $N$ and the jumps $\sigma(f,p)$ are counted on a grid of $81\times160$ points. Left side $\mathbb E[NT]$ against right side: $0.481\pm0.015$ and $0.500\pm0.035$; $0.599\pm0.023$ and $0.613\pm0.054$; $0.727\pm0.019$ and $0.704\pm0.049$; $1.180\pm0.030$ and $1.132\pm0.077$; $1.318\pm0.040$ and $1.268\pm0.098$. This confirms the formula with its constant and signs, and that the covariance with $N$ is positive.
+- `check_loop.py`: an explicit function $g_0$ as in Lemma 3.2, Step 1 ($\lambda=0.15$), and its Bessel expansions with $M=6,9,\dots,20$: for $g+0.02$ the component $\mathcal D$ is detached and stays in $|y|<5.9$, for $g-0.02$ it is joined to the opposite sector.
+- `check_second_moments.py`: the scaling in Lemma 5.6 and Lemma 6.1, with $\varepsilon=1/n$ and a Gaussian version of $v$. SECONDMOMENTS
 
 ## 10. Literature
 

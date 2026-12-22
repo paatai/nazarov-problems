@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+(C) dimension 4, exchange links: Z f_Q^1 = -A chi_I, Z* f_Q^2 = -B chi_I inside Q
+   m = 2, Z  f_Q^1: error inside Q 5.4e-13 (relative), on the new balls 0.0e+00, on the balls after the exits 1.3e+04
+   m = 2, Z* f_Q^2: error inside Q 7.4e-14 (relative), on the new balls 0.0e+00, on the balls after the exits 2.0e+03
+   m = 3, Z  f_Q^1: error inside Q 7.7e-13 (relative), on the new balls 5.1e-13, on the balls after the exits 2.0e+04
+   m = 3, Z* f_Q^2: error inside Q 1.1e-13 (relative), on the new balls 1.5e-14, on the balls after the exits 1.6e+03
+   m = 6, Z  f_Q^1: error inside Q 1.9e-12 (relative), on the new balls 1.3e-12, on the balls after the exits 6.2e+03
+   m = 6, Z* f_Q^2: error inside Q 1.3e-13 (relative), on the new balls 4.5e-15, on the balls after the exits 2.2e+03
+   m = 9, Z  f_Q^1: error inside Q 6.4e-12 (relative), on the new balls 3.7e-12, on the balls after the exits 9.6e+04
+   m = 9, Z* f_Q^2: error inside Q 3.0e-13 (relative), on the new balls 1.7e-15, on the balls after the exits 2.7e+03
+    the same for p = 1.1, q = 2.2: kappa = 2.72 < 3/p, kappa' = 1.33 < 3/q, kappa + kappa' > 4
+   m = 5, Z  f_Q^1: error inside Q 1.5e-11 (relative), on the new balls 6.2e-12, on the balls after the exits 4.9e+04
+   m = 5, Z* f_Q^2: error inside Q 2.2e-14 (relative), on the new balls 0.0e+00, on the balls after the exits 6.2e+02
+(D) dimension 3, zones
+   2 zones: largest error of Lemma 8.2 over all zones and all allowed cuts: Z 1.3e-13, Z* 6.6e-14 ; control, cut in the wrong zone: 4.3e+01
+   3 zones: largest error of Lemma 8.2 over all zones and all allowed cuts: Z 3.0e-14, Z* 3.0e-14 ; control, cut in the wrong zone: 2.2e+02
+   4 zones: largest error of Lemma 8.2 over all zones and all allowed cuts: Z 1.1e-13, Z* 9.6e-14 ; control, cut in the wrong zone: 1.5e+02

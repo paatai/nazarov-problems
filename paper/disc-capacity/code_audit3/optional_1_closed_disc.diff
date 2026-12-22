@@ -1,0 +1,13 @@
+--- a/main.tex
++++ b/main.tex
+@@ -362,6 +362,10 @@
+ The measure $\mu$ enters the proof of Proposition~\ref{prop:param} only through the inequality $u(z)\le\log^+|z|$ for $|z|\le\frac32$. So this proposition, and with it Theorems~\ref{thm:main} and~\ref{thm:order}(a), hold for all functions $u$ that are subharmonic in a neighbourhood of $\Dc(0,\frac32)$ and satisfy this inequality.
+ \end{remark}
+ 
++\begin{remark}[the closed disc]\label{rem:closed}
++Theorem~\ref{thm:main}, Theorem~\ref{thm:order}(a), the first part of Proposition~\ref{prop:large} and Proposition~\ref{prop:spread} remain true with $\overline\D$ in place of $\D$, that is, for Borel sets $E\subset\overline\D$, which may lie on the circle, and for the sets $\{z\in\overline\D:u(z)\le-t\}$. (By Lemma~\ref{lem:BW}, $u\le0$ on $\D$ implies $u\le0$ on $\overline\D$.) Indeed, for a compact set $K\subset\overline\D$ and for $1<|z|<\frac32$, Lemma~\ref{lem:move} and its proof hold with $d=0$. In Proposition~\ref{prop:level} we then assume that $K\subset B\subset\overline\D$ and $\{z\in\overline\D:p(z)\ge T\}\subset B$; in the proof we take for $\tau_z$ the unit mass at $z$ if $z\in S\cap\overline\D$ and the measure of Lemma~\ref{lem:move} if $z\in S\setminus\overline\D$. In the proof of Lemma~\ref{lem:two} we have $|\zeta-y|\ge R$ in place of $|\zeta-y|>R$, which suffices. Nothing else changes. The upper bounds are also the same: in the examples for Theorem~\ref{thm:order}(b) we have $u=0$ on $\T$, and in the example for Proposition~\ref{prop:large} the set $\{z\in\overline\D:u(z)\le-c\delta\}$ is the closed disc $\Dc(0,\min\{1,e^{(1-c)\delta}\eps\})$.
++\end{remark}
++
+ \subsection{Proofs of the lower bounds}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:order}(a)]

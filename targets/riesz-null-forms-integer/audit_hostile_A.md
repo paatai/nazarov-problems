@@ -81,14 +81,27 @@ Open: d ≥ 51, s > 13, d−s > s_d, minus the rectangles; for integers d ≥ 53
 **Answer.** Yes, there is an obstruction when s and d−s are both large; the method cannot give all pairs.
 
 **7.1. A criterion (proved).** *Let T be a function on 𝒯, symmetric in P,Q,R, homogeneous of degree s−d, |T| ≤ C(16A²)^{(s−d)/2} (A the area), and let θ(t,C) = T(e^t,e^{−t},2cosh t−C). Suppose that (t,ω′) ↦ θ(t,2ω·ω′) is integrable on ℝ×S^{d−1}, that its transforms θ̂_l(τ) are ≥ 0 for all l and τ, that θ̂_1(0) = 0, and that θ̂_l ≢ 0 for some l. Then (s,d) is not positive.*
-Proof. Integrate B·T over the space of triangles modulo similarity with the invariant measure (16A²)^{(d−3)/2}dPdQdR. By (A2) and s > 1 the integral converges absolutely. T and the measure are symmetric, so the integral is one third of the integral of c_Bp_sT. Each of the three terms of p_sT is integrable (½(P+Q−R)(PQ)^{−H} is C/2 on the cylinder), and they have the same integral, a multiple of θ̂_1(0) = 0. By Plancherel the integral of B·T is also a sum over l of positive multiples of ∫b̂_l(τ)θ̂_l(τ)dτ > 0. Contradiction. ∎
+Proof. Integrate B·T over the space of triangles modulo similarity with the invariant measure (16A²)^{(d−3)/2}dPdQdR. By (A2) and s > 1 the integral converges absolutely. T and the measure are symmetric, so the integral is one third of the integral of c_Bp_sT. Each of the three terms of p_sT is integrable (½(P+Q−R)(PQ)^{−H} is C/2 on the cylinder), and they have the same integral, a multiple of θ̂_1(0) = 0. By Plancherel (after regularization with the heat kernel of ℝ×S^{d−1}, as in Lemma 3 of `constructor_A2.md`) the integral of B·T is also a sum over l of positive multiples of ∫b̂_l(τ)θ̂_l(τ)dτ, and this sum is > 0. Contradiction. ∎
 The function T₀ = (16A²)^{(s−d)/2} ("s-planes of fractional dimension") is not integrable in t: θ is independent of t, even in C, with positive coefficients in every even degree. With a symmetric truncation (largest side at most Λ times the smallest, Λ → ∞) the same argument gives ∫B·T₀ = 0, that is b_l(0) = 0 for all even l, for **every** kernel with (A1)–(A3). This explains the factor τ².
 
 **7.2. The obstruction exists.** After the first version of this report the constructor found functions T of the kind 7.1 (finite sums of P^{−a₁}Q^{−a₂}R^{−a₃}, symmetrized, a_j < (d−s)/2) for (s,d) = (31,91), (61,97), (101,202). With Theorem 3 it follows that no pair with s ≥ 62, d−s ≥ 36, or with s ≥ 32, d−s ≥ 60, is positive; moreover only the trivial decomposition of p_s is positive semi-definite there. I audited this separately, with my own exact program for the certificates: `audit_hostile_A2.md`, verdict VALID.
 My own earlier search (dimension infinity, a smaller class of test functions T, n ≤ 3·10⁵, τ ≤ 6000; `lead_dual.py`) is consistent with it. The smallest value of the normalized integral of p_sT, which is 0 for an obstruction, was .255, .180, .144, .125, .085, .066, .004 for s = 5, 9, 13, 15, 21, 31, 61.
 
 **7.3. What remains undecided for the method.** For d ≥ 51: (a) s ≥ 62 and 3 < d−s < 36; (b) 32 ≤ s < 62 and 3 < d−s < 60; (c) 13 < s < 32 and d−s > 3; in each case minus the rectangles of Section 6 (and minus the pairs s = 31, d ≥ 91 and s = 61, d ≥ 97). These sets are infinite. Numerical indications (linear programmes on grids, not proofs):
-@@NUM@@
+- *Dual side* (`aud7_dual_lp.py`): functions T as in 7.2 seem to exist also for (25,97), (41,89) and for d−s = 28 at s = 201. So the method seems to fail for s ≥ 26, d−s ≥ 72, for s ≥ 42, d−s ≥ 48 and for s ≥ 202, d−s ≥ 28 as well.
+- *Primal side* (dimension infinity, where positivity is hardest; `lead_primal.py`: largest t with m_n(τ) ≥ t·(natural size), exact null space, 300-bit arithmetic, test on 12 342 other points with n ≤ 3·10⁵, τ ≤ 4·10⁵). The bounds (A2) allow all real exponents u, v ∈ {0}∪[½,∞) (for ½ ≤ v < 1 with Σ_uβ(u,v) = 0), not only integers:
+
+| s | exponents | K | t on the grid | minimum on the test points |
+|---|---|---|---|---|
+| 13 | integers | 0 | −0.81 | |
+| 13 | integers | 1 | +0.21 | +0.19 |
+| 13 | half-integers | 0 | +0.38 | +0.36 |
+| 15 | half-integers | 0 | −0.05 | |
+| 15 | half-integers | 1 | −0.008 | −0.009 |
+| 15 | half-integers | 2 | @@S15@@ |
+| 17 | half-integers | 1 | −0.12 | |
+
+So half-integer exponents enlarge the class of kernels, and s = 15 in all dimensions is a borderline case that I cannot decide numerically. (The values in the first version of this section were wrong: the grid was too coarse near infinity.) In dimension infinity the method therefore seems to end somewhere between s = 13 and s = 25.
 
 # 8. Novelty
 
@@ -107,5 +120,6 @@ The paragraph "More pairs" of Section 12 is accepted with F1, F3, F4: the kernel
 |---|---|---|
 | `aud1_exact.py` | exact proof of Propositions 4.1 and 5.1 from the numbers β | all verified |
 | `aud2_numeric.py` | Lemma 2.1 for triangles with μ/M down to 10⁻⁶; kernels against (2.9) | bounded quotients; differences ≤ 6·10⁻¹² (one: 4·10⁻⁸) |
-| `aud3_order.py` | (3.6) for j = 0.3, …, 4: vertex sum against (3.4) | ratio 1 |
-| `lead_dual.py`, `lead_primal.py` | Section 7 | tables above |
+| `aud3_order.py` | (3.6) for j = 0.3, …, 4: vertex sum against (3.4); kernel against the series of Remark 3.6; signs of the multipliers for 8 new pairs | ratio 1; differences ≤ 10⁻⁹ (j < 1), 2·10⁻⁵ (j = 2.5); all positive |
+| `lead_dual.py`, `lead_primal.py`, `aud7_dual_lp.py` | Section 7 | tables above |
+| `aud4_dual.py`, `aud5_pairing.py`, `aud6_parseval.py` | belong to `audit_hostile_A2.md` | |

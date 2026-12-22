@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of gaussian_limit.py
+hole 2.0 gamma 2.0 R_{j+1}/R_j at center [0.3974, 0.3974] 2^-gamma 0.25  (R2) const at j=10,20,...,60: [12.22, 13.46, 13.47, 13.47, 13.47, 13.47]
+hole 2.0 gamma 3.0 R_{j+1}/R_j at center [0.3974, 0.3974] 2^-gamma 0.125  (R2) const at j=10,20,...,60: [19.26, 19.27, 19.27, 19.27, 19.27, 19.27]
+hole 1.2 gamma 2.0 R_{j+1}/R_j at center [0.5617, 0.5617] 2^-gamma 0.25  (R2) const at j=10,20,...,60: [5.72, 5.73, 5.73, 5.73, 5.73, 5.73]
+hole 1.2 gamma 3.0 R_{j+1}/R_j at center [0.5617, 0.5617] 2^-gamma 0.125  (R2) const at j=10,20,...,60: [6.64, 6.64, 6.64, 6.64, 6.64, 6.64]
+tube 2.0 gamma 2.0 R_{j+1}/R_j at center [0.971, 0.971] 2^-gamma 0.25  (R2) const at j=10,20,...,60: [6.79, 6.79, 6.79, 6.79, 6.79, 6.79]
+tube 2.0 gamma 3.0 R_{j+1}/R_j at center [0.971, 0.971] 2^-gamma 0.125  (R2) const at j=10,20,...,60: [14.57, 14.57, 14.57, 14.57, 14.57, 14.57]
+tube 1.0 gamma 2.0 R_{j+1}/R_j at center [0.7929, 0.7929] 2^-gamma 0.25  (R2) const at j=10,20,...,60: [7.66, 7.66, 7.66, 7.66, 7.66, 7.66]
+tube 1.0 gamma 3.0 R_{j+1}/R_j at center [0.7929, 0.7929] 2^-gamma 0.125  (R2) const at j=10,20,...,60: [18.57, 18.57, 18.57, 18.57, 18.57, 18.57]

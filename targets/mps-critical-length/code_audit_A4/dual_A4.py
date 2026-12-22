@@ -86,8 +86,8 @@ def damped(p, eps, A):
     return F, norms[::-1]
 
 
-def run(name, lam, K0, eps=.05, M=2 ** 14, seed=0, quiet=False):
-    lam = lam - np.floor(lam[len(lam) // 2]); N = len(lam); r = np.arange(1, N + 1); S, isR, mm, sg, K = matching(lam, K0); ls = lam[S]; rng = np.random.default_rng(seed)
+def run(name, lam, K0, eps=.05, M=2 ** 14, seed=0, quiet=False, mat=None):
+    lam = lam - np.floor(lam[len(lam) // 2]); N = len(lam); r = np.arange(1, N + 1); S, isR, mm, sg, K = matching(lam, K0) if mat is None else mat(lam); ls = lam[S]; rng = np.random.default_rng(seed)
     Rn = np.round(lam[isR]).astype(int); rR, rS = r[isR], r[S]; Q = int(np.log2(N)) + 1; t = np.arange(M) / M; out = {}
     co = psi_coeffs(ls, mm, sg); kk = np.arange(int(lam[0]) - K0 - 5, int(lam[-1]) + K0 + 6); C = np.zeros((len(kk), len(S)))
     for i, (P, a) in enumerate(co):
@@ -128,7 +128,9 @@ def run(name, lam, K0, eps=.05, M=2 ** 14, seed=0, quiet=False):
 
 
 if __name__ == '__main__':
-    rng = np.random.default_rng(2)
+    rng = np.random.default_rng(2); only_last = len(sys.argv) > 1
+    if only_last:
+        bl = sum(([('R', 2 ** i), ('S', [.5] * 16)] for i in range(3, 10)), []); run("runs 2^i, blocks of 16", build(bl), 16, M=2 ** 15); sys.exit()
     print("A. one exception between two long runs, any position, also very close to the coset")
     for f in (1e-9, .1, .5, .9, 1 - 1e-9):
         run("run 60, f=%g, run 200" % f, build([('R', 60), ('S', [f]), ('R', 200)]), 1)
@@ -146,7 +148,7 @@ if __name__ == '__main__':
             bl += [('R', int(rng.integers(1, 40))), ('S', list(np.sort(rng.random(K0))))]
         run("random runs, blocks of %d" % K0, build(bl), K0)
     print("E. dyadic runs with one defect block of K0 per dyadic scale, f=1/2")
-    for K0 in (1, 4, 16):
+    for K0 in (1, 4):
         bl = []
         for i in range(3, 10):
             bl += [('R', 2 ** i), ('S', [.5] * K0)]

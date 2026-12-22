@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of check_identity.py (evidence only), 22 December 2026
+(9.7): largest relative residual over 2000 random states: 8.28e-16
+(7.2): y=-1 s=0 X=140 t0=45 h=4  averaged increment 41.2563, double integral 41.2563 (mass of omega 41.000, tau-h=41.000)
+(7.2): y=5 s=10 X=150 t0=55 h=5  averaged increment 49.8055, double integral 49.8055 (mass of omega 40.000, tau-h=40.000)
+(7.2): y=60 s=5 X=190 t0=45 h=4  averaged increment 43.4057, double integral 43.4057 (mass of omega 36.000, tau-h=36.000)
+8.2: 0
+8.6: 0

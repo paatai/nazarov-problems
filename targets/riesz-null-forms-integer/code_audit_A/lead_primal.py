@@ -1,7 +1,8 @@
-# Hostile audit A, Section 7.3: is there a positive form in dimension infinity if half-integer exponents are allowed? (numerical linear programme; not a proof)
-# L = L0 + sum c_e e, e=(D/(PQR))^k (P^{u-H}Q^{v-H}R^{1+k-u-v}-swap), 0<=k<=K, u>v in {0}u{1/2,1,3/2,...}, u+v<=H+k; exact linear conditions: the vertex sum of V(L-L0) is 0; sum_u beta_k(u,v)=0 for v<1 (needed for (A2)).
-# The largest margin t with m_n(tau) >= t*rho_n(tau) on a grid is computed (rho = natural size) and the solution is then tested on an independent fine grid. Multipliers in 300 bits, exact null space, orthonormalized columns.
-# usage: python3 lead_primal.py s K h bound      e.g. 15 2 1/2 1e9
+# Hostile audit A, Section 7.3: linear programme for kernels B=V(L_0+sum c_e e) in dimension infinity (floating point; evidence only, not a proof).
+# Unknowns: null forms with exponents u,v in {0} or >=1/2 in the lattice h*Z, (D/(PQR))^k, k<=K; vertex sum fixed (exact null space over Q).
+# Maximize t such that m_n(tau) >= t*(natural size) on a grid of (n,tau), and the leading form at infinity >= DELTA*sin(phi)^(2K); multipliers in 300 bits.
+# The solution is tested on 12342 other points (n<=3e5, tau<=4e5); violated points are added (at most 6 rounds).
+# usage: lead_primal.py s K h bound [DELTA]
 import numpy as np, sys, time, gmpy2
 from fractions import Fraction as Fr
 from math import comb
@@ -29,8 +30,8 @@ def orbitV(L):
 def betaF(L,H): return {(a+H,b+H):x for (a,b,c),x in L.items() if a>b}
 def fq(x): x=Fr(x); return fmpq(x.numerator,x.denominator)
 class Prob:
-    def __init__(s,sv,K,lat,ns,taus,phis):
-        H=s.H=Fr(sv+1)/2; s.sv=sv; s.K=K; s.ns=ns; s.taus=taus; t0=time.time()
+    def __init__(s,sv,K,lat,pts,phis):
+        H=s.H=Fr(sv+1)/2; s.sv=sv; s.K=K; s.pts=pts; t0=time.time()
         el=s.el=[(k,u,v) for k in range(K+1) for u in lat for v in lat if u>v and u+v<=H+k]
         Ls=[expandF(k,u,v,H) for k,u,v in el]; O=[orbitV(L) for L in Ls]
         L0={**{}}; 
@@ -57,18 +58,18 @@ class Prob:
             for i,j in enumerate(piv): c[j]=-R[i,f]
             s.N.append(c)
         s.bet=[betaF(L,H) for L in Ls]; print(f'   elements {len(el)}, null space {len(free)}  [{time.time()-t0:.0f}s]',flush=True)
-        s.M=s.matrix(ns,taus,phis); print(f'   matrix {s.M.nrows()}x{s.M.ncols()} [{time.time()-t0:.0f}s]',flush=True)
-    def matrix(s,ns,taus,phis):
+        s.nphi=len(phis); s.M=s.matrix(pts,phis); print(f'   matrix {s.M.nrows()}x{s.M.ncols()} [{time.time()-t0:.0f}s]',flush=True)
+    def matrix(s,pts,phis):
         H=s.H; us=sorted(set(z for b in s.bet for k in b for z in k)); terms=sorted(set(k for b in s.bet for k in b)); rg={}
         for (u,v) in terms: rg[(u,v)]=arb(fq(u+v-1)).rgamma()
         gH=arb(fq(H-1)).gamma(); rows=[]
         T={k:i for i,k in enumerate(terms)}; C=flint.arb_mat(len(terms),len(s.el))
         for j,b in enumerate(s.bet):
             for k,x in b.items(): C[T[k],j]=arb(fq(x))
-        nr=len(ns)*len(taus)+len(phis); W=flint.arb_mat(nr,len(terms)); r=0
-        for n in ns:
+        nr=len(pts)+len(phis); W=flint.arb_mat(nr,len(terms)); r=0
+        for n,ta in pts:
             x=arb(n-1)/2
-            for ta in taus:
+            if True:
                 eta=arb(ta)/2; e=eta*eta; g0=acb(x,eta).lgamma(); g={u:(acb(x+arb(fq(u)),eta).lgamma()-g0).exp() for u in us}
                 sc=gH/(eta*(x*x+e+1)**(arb(fq(H-1))/2))
                 # Im[Gamma(x+v-i eta)Gamma(x+u+i eta)]/|Gamma(x+i eta)|^2 = Im[conj(g_v) g_u]
@@ -76,9 +77,9 @@ class Prob:
                 r+=1
         top=max(u+v for u,v in terms)
         for ph in phis:
-            for (u,v),i in T.items(): W[r,i]=(arb(fq(u-v))*arb(ph)).sin()*rg[(u,v)]*gH/arb(ph).sin() if u+v==top else arb(0)
+            for (u,v),i in T.items(): W[r,i]=(arb(fq(u-v))*arb(ph)).sin()*rg[(u,v)]*gH/arb(ph).sin()**(1+2*s.K) if u+v==top else arb(0)
             r+=1
-        s.nphi=len(phis); return W*C
+        return W*C
     def solve(s,zb=1e3,tol=1e-26,rel=None):
         t0=time.time(); r=len(s.N); Nm=flint.arb_mat(len(s.el),r+1)
         for j,c in enumerate(s.N):
@@ -90,19 +91,21 @@ class Prob:
         # row scaling so that rows are O(1)
         rs=np.array([max(1.0,float(max(abs(x) for x in A[i])),float(abs(v0[i]))) for i in range(nr)]); rs=np.array([1.0 if i<nr-s.nphi else rs[i] for i in range(nr)])
         # modified Gram-Schmidt with column pivoting by remaining norm
-        nm=[gmpy2.sqrt((A[:,j]*A[:,j]).sum()) for j in range(r)]; A=A/np.array(nm,dtype=object)[None,:]; Q=[];Rm=np.zeros((r,r),dtype=object); act=list(range(r)); order=[]
-        nrm2=[mpfr(1)]*r
+        nm=[gmpy2.sqrt((A[:,j]*A[:,j]).sum()) for j in range(r)]; zero=[not (x>1e-60) for x in nm]; nm=[mpfr(1) if z else x for x,z in zip(nm,zero)]; A=A/np.array(nm,dtype=object)[None,:]; Q=[];Rm=np.zeros((r,r),dtype=object); act=list(range(r)); order=[]
+        nrm2=[mpfr(0) if z else mpfr(1) for z in zero]
         while act:
             j=max(act,key=lambda q:nrm2[q])
             w=gmpy2.sqrt((A[:,j]*A[:,j]).sum())
-            if w<tol: break
+            if w<tol:
+                if nrm2[j]>tol: nrm2[j]=mpfr(0); continue
+                break
             q=A[:,j]/w; act.remove(j); order.append(j); k=len(Q); Rm[k,j]=w; Q.append(q)
             for l in act:
                 h=(q*A[:,l]).sum(); Rm[k,l]=h; A[:,l]=A[:,l]-h*q; nrm2[l]=nrm2[l]-h*h
                 if nrm2[l]<1e-10: nrm2[l]=(A[:,l]*A[:,l]).sum()
         U=np.array([[float(x) for x in q] for q in Q]).T; v=np.array([float(x) for x in v0]); m=U.shape[1]
         s.rank=m; one=np.ones(nr); one[nr-s.nphi:]=0
-        res=linprog(np.r_[np.zeros(m),-1.0],A_ub=np.hstack([-U,one[:,None]]),b_ub=v,bounds=[(-zb,zb)]*m+[(-50,50)],method='highs-ds',options=dict(time_limit=200))
+        res=linprog(np.r_[np.zeros(m),-1.0],A_ub=np.hstack([-U,one[:,None]]),b_ub=v-np.r_[np.zeros(nr-s.nphi),np.full(s.nphi,DELTA)],bounds=[(-zb,zb)]*m+[(-50,50)],method='highs-ds',options=dict(time_limit=400))
         s.res=res; s.QR=(Rm,order,nm,U,v)
         print(f'   rank {m} of {r}; LP status {res.status}, margin {(-res.fun if res.fun is not None else float("nan")):+.5f}, max|z| {np.abs(res.x[:-1]).max() if res.x is not None else None}  [{time.time()-t0:.0f}s]',flush=True)
         return res
@@ -114,24 +117,41 @@ class Prob:
             for l in range(k+1,m): t-=Rm[k,order[l]]*y[order[l]]
             y[order[k]]=t/Rm[k,order[k]]
         y=[y[j]/nm[j] for j in range(len(y))]; return y
-def grid(nmax,tmax,rn=1.45,nt=22):
-    ns=list(range(0,11)); z=11.0
-    while z<nmax: ns+=[int(z),int(z)+1]; z*=rn
-    return sorted(set(ns)),[float(q) for q in np.concatenate([[1e-3,.06,.15,.3,.5,.75,1.05],np.arange(1.4,8,.45),np.geomspace(8,tmax,nt)])]
+
+def toarb(y):
+    a,b=y.as_integer_ratio(); return arb(fmpq(int(a),int(b)))
+def points(level):
+    P=[]
+    f=[1.0,.5][level]
+    small=np.concatenate([[1e-3,.02],np.arange(.05,3,.09*f),np.arange(3,9,.3*f),np.arange(9,24,1.0*f),np.geomspace(24,8000*(1+50*level),int(16/f))])
+    mid=np.concatenate([[1e-3,.1],np.arange(.3,9,.45*f),np.arange(9,60,2.0*f),np.geomspace(60,8000*(1+50*level),int(18/f))])
+    big=np.concatenate([[1e-3,.3,1,2.5,5],np.geomspace(9,8000*(1+50*level),int(30/f))])
+    for n in range(0,14 if level==0 else 20): P+=[(n,float(t)) for t in small]
+    ns=[]; z=14.0 if level==0 else 20.0
+    while z<(5000 if level==0 else 3e5): ns+=[int(z),int(z)+1]; z*=(1.3 if level==0 else 1.17)
+    for n in sorted(set(ns)): P+=[(n,float(t)) for t in (mid if n<60 else big)]
+    return P
+DELTA=float(sys.argv[5]) if len(sys.argv)>5 else 0.02
 if __name__=='__main__':
     sv=int(sys.argv[1]); K=int(sys.argv[2]); h=Fr(sys.argv[3]); zb=float(sys.argv[4]); H=Fr(sv+1)/2
     lat=[Fr(0)]+[h*i for i in range(1,int((H+K)/h)+1) if h*i>=Fr(1,2)]
-    ns,ta=grid(6000,9000,rn=1.35,nt=30); ph=[float(q) for q in np.linspace(.02,np.pi/2-.02,40)]
-    P=Prob(sv,K,lat,ns,ta,ph); r=P.solve(zb=zb)
-    y=P.coeffs(); ctx.prec=300
-    c=[arb(a) for a in P.cp]
-    for yj,Nj in zip(y,P.N):
-        yy=arb(str(yj)[:95])
-        for i,a in enumerate(Nj):
-            if a!=0: c[i]=c[i]+yy*arb(a)
-    cv=flint.arb_mat(len(c),1,c); print('   largest coefficient',max(abs(float(x.mid())) for x in c))
-    v=(P.M*cv); print('   on the grid: min',min(float(v[i,0].mid()) for i in range(len(ns)*len(ta))),' leading form min',min(float(v[i,0].mid()) for i in range(len(ns)*len(ta),v.nrows())))
-    t0=time.time(); n2=list(range(0,40))+[int(q) for q in np.geomspace(41,4e5,60)]; t2=[float(q) for q in np.concatenate([[1e-4,.01,.03],np.arange(.08,12,.12),np.geomspace(12.3,4e5,110)])]
-    M2=P.matrix(n2,t2,[float(q) for q in np.linspace(.002,np.pi/2-.002,300)]); w=M2*cv; a=np.array([float(w[i,0].mid()) for i in range(w.nrows())]); g=a[:len(n2)*len(t2)].reshape(len(n2),len(t2))
-    i=np.unravel_index(g.argmin(),g.shape); print(f'   fine grid {g.shape}: min {g.min():.5f} at n={n2[i[0]]}, tau={t2[i[1]]:.4f}; leading form min {a[g.size:].min():.4g}   [{time.time()-t0:.0f}s]')
-    print('   min over tau for n=0..12:',[round(float(q),4) for q in g.min(1)[:13]])
+    pts=points(0); ph=[float(q) for q in np.r_[np.linspace(.002,.06,20),np.linspace(.065,np.pi/2-.002,330)]]; fine=points(1); ph2=[float(q) for q in np.linspace(.0027,np.pi/2-.0011,1511)]
+    print(f's={sv} K={K} h={h}: {len(pts)} points, test set {len(fine)}',flush=True)
+    P=Prob(sv,K,lat,pts,ph); t0=time.time(); Mf=P.matrix(fine,ph2); print(f'   test matrix [{time.time()-t0:.0f}s]',flush=True)
+    for it in range(6):
+        r=P.solve(zb=zb)
+        if r.x is None: break
+        y=P.coeffs(); c=[arb(a) for a in P.cp]
+        for yj,Nj in zip(y,P.N):
+            yy=toarb(yj)
+            for i,a in enumerate(Nj):
+                if a!=0: c[i]=c[i]+yy*arb(a)
+        cv=flint.arb_mat(len(c),1,c); w=Mf*cv; a=np.array([float(w[i,0].mid()) for i in range(w.nrows())]); g=a[:len(fine)]; t=-r.fun
+        i=int(g.argmin()); U_,v_=P.QR[3],P.QR[4]; vv=v_+U_@r.x[:-1]; print(f'      LP rows: {len(vv)-P.nphi} min {vv[:len(vv)-P.nphi].min():.4f}; last added row value {vv[len(vv)-P.nphi-1]:.4f}',flush=True); print(f'   round {it}: margin on the grid {t:+.4f}; test set: min {g.min():+.4f} at (n,tau)=({fine[i][0]},{fine[i][1]:.3f}); leading form min {a[len(fine):].min():.3g}; largest coefficient {max(abs(float(x.mid())) for x in c):.2e}',flush=True)
+        bad=[q for q in np.argsort(g)[:1500] if g[q]<t-abs(t)*.05-1e-3]
+        if not bad or g.min()>0.5*t>0: break
+        new=[fine[q] for q in bad][:700]; old=P.M; nold=len(P.pts); P.pts=P.pts+new
+        add=flint.arb_mat(len(new),old.ncols(),[Mf[int(q),j] for q in bad[:700] for j in range(old.ncols())])
+        M=flint.arb_mat(old.nrows()+len(new),old.ncols())
+        L=[[old[i,j] for j in range(old.ncols())] for i in range(nold)]+[[add[i,j] for j in range(old.ncols())] for i in range(len(new))]+[[old[i,j] for j in range(old.ncols())] for i in range(nold,old.nrows())]
+        P.M=flint.arb_mat(len(L),old.ncols(),[x for row in L for x in row])

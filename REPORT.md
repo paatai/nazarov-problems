@@ -8,8 +8,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
-- **Solved in this repository:** 79 (63 answered positively or constructively, 16 disproved).
-- **Partially solved in this repository:** 81 (the question itself remains open).
+- **Solved in this repository:** 80 (64 answered positively or constructively, 16 disproved).
+- **Partially solved in this repository:** 80 (the question itself remains open).
 - **Open, with no verified result of this project:** 4 (2 still open in the literature, 2 partially solved by others, 0 of unclear status).
 - **Papers:** 124 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 79 | answered by this project (63 solved, 16 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 81 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 80 | answered by this project (64 solved, 16 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 80 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 2 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -179,7 +179,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N211 | solved | Many maximal paths in last-passage percolation with countable or unbounded weights | solved: the DKNPS theorems (exponentially many maximal paths, point-to-anywhere and point-to-point, with probability at least 1 − e^{−δn}) extend to countable value sets and unbounded weights exactly under an exponential upper tail: for purely atomic … | [Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights](paper/lpp-weights/main.pdf) |
 | N213 | partial | Heat smoothing on the Hamming cube for functions with spectrum above level d: false for 1 < p < 2, open for p > 2; equivalent forms, top levels and levels proportional to n | partial (modest): equivalent forms and special levels. Let f be a real function on {−1,1}ⁿ with Walsh spectrum in {\|S\| ≥ d} (a tail function of level d). For each fixed p the weak form ‖Δf‖_p ≥ c′d‖f‖_p implies the conjecture ‖e^{−tΔ}f‖_p ≤ Ce^{−cdt}‖f‖_p … | [The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra](paper/heat-smoothing-real/main.pdf) |
 | N214 | solved | One force, one solution, for Gaussian forcing that is white in time: in weak disorder (d ≥ 3) the random Hamilton–Jacobi equation has, almost surely, exactly one global solution for every velocity | solved for Gaussian forcing that is white in time. (a) For the random Hamilton–Jacobi equation on ℝ^d, d ≥ 3, with forcing βξ, ξ white in time and mollified in space by a bounded kernel φ ≥ 0 of compact support, and for every β below the critical value β_c of … | — |
-| N215 | partial | Factorization formula with rates for Brownian polymers in Gaussian noise and in a Poisson environment, in the whole sub-ballistic range | partial (modest): for Brownian polymers in d ≥ 3, in the whole open L² region (which contains all small β), the factorization formula is proved for two environments that are independent in time: Gaussian noise that is white in time and mollified in space, and … | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) |
+| N215 | solved | Factorization formula for Brownian polymers in random fields that are correlated in time (small β); for white-in-time Gaussian noise and Poisson points in the whole L² region | solved: the formula that the source expects holds in the fully continuous case. For d ≥ 3, small β and every σ < 1, Z^{y,t}_{x,s} = ⟨Z^{y,t}_{x,s}⟩(Z^∞_{x,s}Z^{y,t}_{−∞} + δ) with ⟨\|δ\|⟩ ≤ C(t−s)^{−ϑ(σ)}, ϑ(σ) > 0, for \|y−x−m(t−s)\| ≤ (t−s)^σ, for stationary … | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) |
 | N216 | solved | Tails of the free energy of directed polymers in weak disorder | answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β in the L² region (which includes small β); the lower bound holds for every β — while the … | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) |
 | N217 | disproved | Monotonicity in p of the consensus time of ℓ^p-energy minimization | answer NO: there is no absolute constant C with E τ_q(ε) ≤ C E τ_p(ε) for all connected graphs, initial profiles, ε > 0 and 1 < p < q < ∞, where τ_p(ε) is the first time at which the asynchronous ℓ^p-energy minimization has oscillation at most ε. Even for p = … | [Consensus times of asynchronous ℓ^p-energy minimization are not monotone in p](paper/lp-consensus/main.pdf) |
 | N219 | partial | Endpoint local smoothing for the wave equation without ε-loss: true for all p > 2d/(d−1) in every dimension d ≠ 3; d = 3 open | partial: for every d ≥ 4 the endpoint estimate, with (d − 1)/2 − d/p derivatives and no loss of ε, holds in the whole conjectured range p > 2d/(d − 1) (known before: p > 2(d − 1)/(d − 3), Heo–Nazarov–Seeger). For p > 2(d + 1)/(d − 1) the only deep input is … | [Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher](paper/radial-multipliers-decoupling/main.pdf) (in preparation) |
@@ -247,6 +247,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-whole-plane/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/p-harmonic-relaxation-2/`
+- `targets/plane-wave-concentration-exponent/`
 - `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the exponent 1, up to a logarithm, for finite unions of arcs and for bounded spectra; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/reflectionless-higher-codimension/`
 - `targets/reflectionless-square-function/`
@@ -262,6 +263,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/sqg-gradient-growth-3/`
 - `targets/trace-reconstruction-worst-case/`
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the exponent 1, up to a logarithm, for finite unions of arcs and for bounded spectra; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets
+- `targets/turan-small-sets-3/`
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces holds if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general; N142: Largeness is determined by finite subsystems if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general
 - `targets/zygmund-special-classes/`
 

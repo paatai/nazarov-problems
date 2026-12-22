@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1): separated bumps with arbitrary growth functions, entropy bumps, bumps that depend on averages
 
-Read in the repository: `blind_statements_A2.md` and the common rules. No other file of the target folder was opened or listed.
+Read: the common rules and, in the repository, only `blind_statements_A2.md`. No other file of the target folder was opened or listed. The record is in Section 11.
 
 ## 0. Verdicts
 
@@ -26,7 +26,9 @@ No correction of the statements is needed. The only imported theorem is the poin
 
 𝒟 is a dyadic lattice. ⟨f⟩_Q^u = u(Q)^{-1}∫_Q fu (0 if u(Q) = 0). A_Sf = Σ_{Q∈S}⟨f⟩_Q1_Q. A family S ⊂ 𝒟 is Λ-Carleson if Σ_{Q'∈S,Q'⊂Q}|Q'| ≤ Λ|Q| for Q ∈ S. It is *ε-thin* if Σ_{Q'∈S,Q'⊊Q}|Q'| ≤ ε|Q| for Q ∈ S. Subfamilies inherit both properties. **We fix ε = 2^{-9}.** log is natural, log_2 has base 2. C_p depends only on p.
 
-**1.1 Sparse domination [L].** If T is as in the statements and F ∈ L^1(R^n) has compact support, there are lattices 𝒟_1,…,𝒟_N, N = N(n), and Λ_n-Carleson families S_i ⊂ 𝒟_i with |TF| ≤ C_TΣ_iA_{S_i}|F| a.e. We use it for F = fu, which is integrable with compact support.
+**1.1 Sparse domination.** The one imported theorem is [L, Theorem 3.1]. *Let T be bounded on L², Tf(x) = ∫K(x,y)f(y)dy for x ∉ supp f, |K(x,y)| ≤ C_K|x−y|^{−n}, and |K(x,y)−K(x′,y)| + |K(y,x)−K(y,x′)| ≤ ω(|x−x′|/|x−y|)|x−y|^{−n} for |x−y| > 2|x−x′|, where ω: [0,1] → [0,∞) is increasing and subadditive, ω(0) = 0 and ∫_0^1ω(t)dt/t < ∞. Then for every F ∈ L^1(R^n) with compact support there is a family 𝒮 of cubes with pairwise disjoint sets E_Q ⊂ Q, |E_Q| ≥ η_n|Q| (Q ∈ 𝒮), such that |TF| ≤ C_TΣ_{Q∈𝒮}⟨|F|⟩_Q1_Q a.e.* We use it for F = fu, which is integrable with compact support.
+
+*Dyadic form* ([L, Remark 4.3]). By [LN, Remark 3.2 with m = 1] there are 3^n dyadic lattices 𝒟_i such that every cube Q is contained in a cube of one of them of measure at most 3^n|Q|; we choose one such cube R_Q for every Q ∈ 𝒮. Then ⟨|F|⟩_Q ≤ 3^n⟨|F|⟩_{R_Q}. Let S_i ⊂ 𝒟_i be the set of the cubes R_Q in 𝒟_i, and let N_R be the number of Q ∈ 𝒮 with R_Q = R. The sets E^R = ∪_{R_Q=R}E_Q ⊂ R are disjoint for different R ∈ S_i, and |R| ≥ |E^R| ≥ N_Rη_n3^{−n}|R|. So N_R ≤ Λ_n := 3^n/η_n, and Σ_{R'∈S_i,R'⊂R}|R'| ≤ Λ_nΣ|E^{R'}| ≤ Λ_n|R|. Hence |TF| ≤ C'_TΣ_{i≤3^n}A_{S_i}|F| a.e., and every S_i is Λ_n-Carleson.
 
 **1.2 Splitting.** *A finite Λ-Carleson family S is a union of N(Λ) families that are ε-thin.*
 Proof. For Q ∈ S let N_Q = Σ_{Q'∈S,Q'⊂Q}1_{Q'}, and let Q^{(l)} = {x ∈ Q : N_Q(x) ≥ l+1}, the union of the l-th generation of descendants of Q in S. As ∫N_Q ≤ Λ|Q|, |Q^{(k_0)}| ≤ |Q|/2 for k_0 = ⌊2Λ⌋, and by iteration |Q^{(lk_0)}| ≤ 2^{-l}|Q|. Let N = k_0l_0 with 2^{1−l_0} ≤ ε, and split S by the number of strict ancestors in S modulo N. For Q in one class, the smaller cubes of this class in Q have relative generations N, 2N, …, so the sum of their measures is Σ_{s≥1}|Q^{(sN)}| ≤ Σ_s2^{-sl_0}|Q| ≤ ε|Q|. ∎
@@ -59,7 +61,7 @@ Let u, v ≥ 0 be locally integrable. For x with u(x) > 0 let M(x) = ⌊log_2u(x
 
 **Theorem 2.** *Under (H), for every finite ε-thin S ⊂ 𝒟 and R ∈ S: ∫(Σ_{Q∈S,Q⊂R}⟨u⟩_Q1_Q)^pv ≤ C_pKJu(R).*
 
-Fix S and R with u(R) > 0, K > 0, and drop from S all cubes not contained in R and all cubes with u(Q) = 0.
+Fix S and R with u(R) > 0. We may take K > 0. Drop from S all cubes not contained in R and all cubes with u(Q) = 0.
 
 **2.1 Groups and generations.** For Q ∈ S let μ(Q) = max{⟨u⟩_{Q'} : Q' ∈ S, Q' ⊇ Q}, m(Q) = ⌊log_2μ(Q)⌋ and i(Q) = m(Q)−a(Q) ≥ 0. Let S_{m,i} = {Q ∈ S : m(Q) = m, i(Q) = i}. For Q ∈ S_{m,i} we have 2^{m−i} ≤ ⟨u⟩_Q < 2^{m−i+1}.
 
@@ -175,3 +177,63 @@ Here the gain depends on ⟨u⟩_Q and not on the level of u, and the argument i
 Use the notation of 2.1 with K = N. Then w_m(Q) ≤ 2^{ip}ϱ_{m−i}u(Q) for Q ∈ S_{m,i}. The cubes of one generation are disjoint, so with (2.2)
 Σ_mw_m(H_m) ≤ Σ_mϱ_mu(R) ≤ Ju(R),  𝒲_{k,i} ≤ 2^{ip}Σ_mϱ_{m−i}u(D_k^{m,i}) ≤ 2^{ip−8(k−1)}Ju(R) for k ≥ 2.
 These replace (2.4) and (2.5), and the reduction in 2.2 gives 𝒯^p ≤ C_pNJ. The second condition gives (𝒯*)^{p'} ≤ C_pN'J, and 1.4 gives both assertions. ∎
+
+## 8. Remarks
+
+**8.1 Degenerate cases.** If K_1 = ∞ or K_2 = ∞ there is nothing to prove. Cubes with u(Q) = 0 do not contribute to 𝒯, and cubes with v(Q) = 0 do not contribute to 𝒯*. ‖u‖_{Φ,Q} = ∞ is allowed and forces ⟨v⟩_Q = 0 (Section 4). Φ = ∞ on (t_1,∞) is allowed (a sup-norm bump). Below t = 1 only the monotonicity of Φ is used. Of T only the conclusion of 1.1 is used.
+
+**8.2 The condition I_1 < ∞ and the factor (1+I_1)^{1/p} in Theorem A (a) cannot be improved.** Let n = 1, let H be the Hilbert transform, and let Φ be a growth function with Φ = 0 on [0,1) and Φ(t)/t nondecreasing on [1,∞) (for example t(1+log t)^d1_{t≥1}, d ≥ 0). *For every N ≥ 1 there are bounded u, v with compact support such that K_1 ≤ 16^{p−1} for Φ_1 = Φ, K_2 ≤ 16 for every growth function Φ_2 that vanishes on [0,1) (also for Φ_2 = ∞ on (1,∞), I_2 = 0), and the best constant B_N in ‖H(fu)‖_{L^p(v)} ≤ B_N‖f‖_{L^p(u)} satisfies liminf_NB_N^p ≥ c_pI_1.*
+
+Construction. P_k = [0,4^{−k}) for 0 ≤ k ≤ N, P_{N+1} = ∅, u = 4^N1_{P_N}, t_j = sup{t : Φ(t) ≤ 4^j}, λ_k = 4^N/t_{N−k}, v = Σ_{k≤N}λ_k^{1−p}1_{P_k∖P_{k+1}}. Since Φ(t) ≥ t, we have t_0 = 1 and t_j ≤ 4^j, so λ_k ≥ 4^k. If t > t_j, then Φ(4t) ≥ 4Φ(t) > 4^{j+1}; so t_j ≤ t_{j+1} ≤ 4t_j and λ_k ≤ λ_{k+1} ≤ 4λ_k.
+
+*The two conditions.* Let Q be an interval with u(Q) > 0 and ℓ = |Q|. Let k = −1 if ℓ ≥ 1, k = N if ℓ < 4^{−N}, and otherwise 4^{−k−1} ≤ ℓ < 4^{−k}. Put λ_j = λ_0 for j < 0 and λ_{N+1} = λ_N. As Q meets P_N, every x ∈ Q satisfies x < 4^{−N}+ℓ; so Q∩[0,∞) ⊂ P_{k−1} for k ≥ 1, and v ≤ λ_{k−1}^{1−p} on Q in all cases. Next, ⟨Φ(u/λ)⟩_Q ≤ Φ(4^N/λ)min(1, 4^{−N}/ℓ) gives ‖u‖_{Φ,Q} ≤ λ_{k+1} (recall Φ = 0 on [0,1) if k = N), and ⟨u⟩_Q ≤ min(4^N, 1/ℓ) ≤ 4^{k+1}. So ‖u‖_{Φ,Q}^{p−1}⟨v⟩_Q ≤ (λ_{k+1}/λ_{k−1})^{p−1} ≤ 16^{p−1}. If Φ_2 = 0 on [0,1), then ‖v‖_{Φ_2,Q} ≤ sup_Qv, and ⟨u⟩_Q‖v‖_{Φ_2,Q}^{p'−1} ≤ 4^{k+1}/λ_{k−1} ≤ 16, because (p−1)(p'−1) = 1 and λ_j ≥ 4^j.
+
+*The lower bound.* For x ∈ P_k∖P_{k+1}, k < N: Hu(x) = π^{−1}∫_{P_N}4^N(x−y)^{−1}dy ≥ 1/(πx) ≥ 4^k/π. So for f = 1_{P_0}, with ∫f^pu = 1,
+∫|H(fu)|^pv ≥ π^{−p}Σ_{k<N}4^{kp}λ_k^{1−p}·¾·4^{−k} = ¾π^{−p}Σ_{k<N}(4^k/λ_k)^{p−1} = ¾π^{−p}Σ_{j=1}^N(4^{−j}t_j)^{p−1}.
+On the other hand Φ > 4^j on (t_j,t_{j+1}), and Φ = ∞ beyond sup_jt_j if this is finite, so I_1 ≤ Σ_{j≥0}4^{−j(p−1)}∫_{t_j}^{t_{j+1}}t^{p−2}dt ≤ (4^{p−1}/(p−1))Σ_{j≥1}(4^{−j}t_j)^{p−1}. ∎
+
+So for these Φ_1 with I_1 = ∞ there is no estimate (a) with a constant that depends only on p, Φ_1, Φ_2, K_1, K_2, however strong the bump on v is; and for I_1 ≥ 1 the dependence of (a) on I_1 has the right order. We do not claim that this example is new.
+
+## 9. Numerical checks (not used in the proofs)
+
+`code_blind_A2/check_lemma3.py`: Lemma 3 on 400 random 2^{-9}-thin trees (8344 pairs, 55542 jumps): no violation; the quotient of the two sides reaches 1 only for τ = 1 (the trivial equality case), and for τ ≤ 1/2 it is at most 0.87. The same file evaluates the testing integral for the chain of 8.2 with the exact worst v (the condition K_1 ≤ 1 is imposed on the cubes of the chain): for p = 2, Φ = t(1+log t)² (I = 1) it is 2.94, 3.29, 3.35, 3.36, 3.36, 3.36 for 4, 16, 64, 256, 1024, 4096 cubes, and for Φ = t(1+log t) (I = ∞) it is 3.77, 5.68, 7.46, 9.17, 10.85, 12.52.
+
+`code_blind_A2/stress_testing.py`: random local search for trees with 8, 16, 32, 64 cubes and for u, with the exact worst v for given u and S (nested constraints, greedy choice). NUM_STRESS
+
+`code_blind_A2/check_example.py`: the example of 8.2 for four pairs (Φ,p) and N ≤ 160: over 4000 random intervals each, K_1 and K_2 stay below the bounds 16^{p−1} and 16; ∫|Hu|^pv is bounded in N when I = 1 (0.70 for p = 2; 1.18 for p = 3) and grows when I = ∞ (0.94, 1.26, 1.58, 1.79 for p = 2 and N = 4, 16, 64, 160).
+
+## 10. Literature
+
+Searched after the proofs were complete; only abstracts, listings and bibliographic data were read (Section 11).
+
+- **p = 2: not new.** [Z] (24 October 2026, revised 8 November 2026) announces for L², for positive operators given by Carleson sequences on a probability space with a general filtration, a separated entropy bump theorem with the first power of the entropy penalty and, from it, separated Orlicz bump estimates; its last section is said to remove the doubling and monotonicity assumptions on the Young function and to discuss other exponents. According to the abstract this covers the strong type in Theorem B and Corollary A′ for p = 2. The priority for p = 2 belongs to [Z].
+- **p ≠ 2: to be decided by a reader who may open [Z].** The abstract does not say which statements are proved for other exponents. We found no other paper that announces the separated bump theorem for all 1 < p < ∞. Earlier abstracts describe it as a conjecture ([Lac] credits it to Cruz-Uribe and Pérez, and to Cruz-Uribe, Reznikov and Volberg) and give partial results: separated logarithmic bumps [ACM], see also [CRV]; 1 < p < ∞ under a stronger hypothesis [Lac], which is the result of [NRV] for p = 2; entropy bumps [TV], [LS]. (The joint bump theorem is older: arXiv:1202.1860, arXiv:1202.2406.)
+- **Theorem A with arbitrary growth functions** (no convexity, no doubling, explicit dependence on I_1, I_2) and the weak type part (b): no source found in the abstracts.
+- **Theorem C** must be compared with the condition of [RS], which was improved in [Ler], and with [Ra]; the abstracts do not state the conditions.
+- [W] (abstract, 15 December 2026) disproves a conjecture of Li on quotients of local Lebesgue and Orlicz norms. It also says that each of two logarithmic exponents is sharp regardless of the size of the other one, which agrees with 8.2.
+
+**References.** Statements checked in the text (arXiv version):
+[L] A. K. Lerner, On pointwise estimates involving sparse operators, New York J. Math. 22 (2016), 341–349, arXiv:1512.07247 (Theorem 3.1, Remark 4.3).
+[LN] A. K. Lerner, F. Nazarov, Intuitive dyadic calculus: the basics, Expo. Math. 37 (2019), 225–265, arXiv:1508.05639 (Theorem 3.1, Remark 3.2; Lemma 6.6 is another splitting lemma).
+[LSU] M. T. Lacey, E. T. Sawyer, I. Uriarte-Tuero, Two weight inequalities for discrete positive operators, arXiv:0911.3437 (Theorems 1.8 and 1.11).
+[T] S. Treil, A remark on two weight estimates for positive dyadic operators, Abel Symposia (2014), 185–195, arXiv:1201.1455 (Theorem 2.1).
+
+Known to us only through abstract and bibliographic data:
+[ACM] T. C. Anderson, D. Cruz-Uribe, K. Moen, Publ. Mat. 59 (2015), 17–43, arXiv:1308.2026.
+[CRV] D. Cruz-Uribe, A. Reznikov, A. Volberg, Adv. Math. 255 (2014), 706–729, arXiv:1112.0676.
+[Lac] M. T. Lacey, On the separated bumps conjecture for Calderón–Zygmund operators, Hokkaido Math. J. 45 (2016), 223–242, arXiv:1310.3507.
+[Ler] A. K. Lerner, On separated bump conditions for Calderón–Zygmund operators, Proc. Amer. Math. Soc. 150 (2022), 1197–1208, arXiv:2008.05866.
+[LS] M. T. Lacey, S. Spencer, On entropy bumps for Calderón–Zygmund operators, Concr. Oper. 2 (2015), 47–52, arXiv:1504.02888.
+[NRV] F. Nazarov, A. Reznikov, A. Volberg, arXiv:1306.2653.
+[Ra] R. Rahm, arXiv:2101.02123.
+[RS] R. Rahm, S. Spencer, arXiv:1609.08214.
+[TV] S. Treil, A. Volberg, Entropy conditions in two weight inequalities for singular integral operators, Adv. Math. 301 (2016), 499–548, arXiv:1408.0385.
+[W] Y. Wu, Sharp logarithmic thresholds in two-weight quotient estimates, arXiv:2612.24322.
+[Z] Y. Zhou, The separated Orlicz bump theorem in L², arXiv:2610.35949.
+
+## 11. Record
+
+- Times are Pacific time, 22 December 2026. The first version with the verdict table was saved at 03:26, not at 03:00 as asked, because a first attempt was interrupted.
+- The proofs (1.2–7) were complete before the first look at any source (03:36). After that only 1.1 (exact statement of [L] and the dyadic form), one sentence in Section 2 (“We may take K > 0”) and Sections 8–11 were written.
+- 03:36–03:44: the four sources of the first list were downloaded, and only definitions, statements and the text next to them were read; listings and abstracts were searched on arXiv, and bibliographic data in a public database. No text with a proof of a separated bump theorem was opened. The abstract of [Z] names its tools in one sentence; it was read after our proofs were complete.
+- No search result came from a public copy of this repository.

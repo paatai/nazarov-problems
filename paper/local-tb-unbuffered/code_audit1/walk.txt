@@ -1,0 +1,43 @@
+Curated by Paata Ivanisvili
+s = 1.10: nu = 5, mu = 2^-5
+   N =  1, L =     2: max E(|g|^s+|A|^s) =    4.872 at (j,n,x,A_0) = (0, 0, 2.0, -1.0) ; from the first node with A = 0:   2.828 (with g = 1: 3.1e+00) ; P(|W_end| <= 1) = 1.00000 >= 0.96680
+   N =  2, L =     4: max E(|g|^s+|A|^s) =    6.853 at (j,n,x,A_0) = (1, 1, 4.0, -1.0) ; from the first node with A = 0:   1.465 (with g = 1: 5.4e+00) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  3, L =     8: max E(|g|^s+|A|^s) =   12.169 at (j,n,x,A_0) = (1, 1, 8.0, -1.0) ; from the first node with A = 0:   1.695 (with g = 1: 1.1e+01) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  4, L =    16: max E(|g|^s+|A|^s) =   23.477 at (j,n,x,A_0) = (1, 1, 16.0, -1.0) ; from the first node with A = 0:   1.585 (with g = 1: 2.1e+01) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  5, L =    32: max E(|g|^s+|A|^s) =   47.618 at (j,n,x,A_0) = (1, 1, 32.0, -1.0) ; from the first node with A = 0:   1.647 (with g = 1: 4.5e+01) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  6, L =    64: max E(|g|^s+|A|^s) =   99.257 at (j,n,x,A_0) = (1, 1, 64.0, -1.0) ; from the first node with A = 0:   1.712 (with g = 1: 9.5e+01) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  7, L =   128: max E(|g|^s+|A|^s) =  209.830 at (j,n,x,A_0) = (1, 1, 128.0, -1.0) ; from the first node with A = 0:   1.879 (with g = 1: 2.0e+02) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  8, L =   256: max E(|g|^s+|A|^s) =  446.722 at (j,n,x,A_0) = (1, 1, 256.0, -1.0) ; from the first node with A = 0:   2.232 (with g = 1: 4.3e+02) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  9, L =   512: max E(|g|^s+|A|^s) = 1364.528 at (j,n,x,A_0) = (1, 1, 512.0, -1.0) ; from the first node with A = 0:   2.990 (with g = 1: 9.3e+02) ; P(|W_end| <= 1) = 0.96780 >= 0.96680
+   N = 10, L =  1024: max E(|g|^s+|A|^s) = 1683.606 at (j,n,x,A_0) = (1, 1, 1024.0, -1.0) ; from the first node with A = 0:   1.708 (with g = 1: 2.0e+03) ; P(|W_end| <= 1) = 0.96780 >= 0.96680
+   N = 11, L =  2048: max E(|g|^s+|A|^s) = 1683.606 at (j,n,x,A_0) = (1, 2, 1024.0, -1.0) ; from the first node with A = 0:   1.771 (with g = 1: 4.3e+03) ; P(|W_end| <= 1) = 0.96778 >= 0.96680
+   N = 12, L =  4096: max E(|g|^s+|A|^s) = 1683.606 at (j,n,x,A_0) = (1, 3, 1024.0, -1.0) ; from the first node with A = 0:   1.628 (with g = 1: 9.1e+03) ; P(|W_end| <= 1) = 0.96778 >= 0.96680
+   N = 13, L =  8192: max E(|g|^s+|A|^s) = 1683.606 at (j,n,x,A_0) = (1, 4, 1024.0, -1.0) ; from the first node with A = 0:   1.664 (with g = 1: 2.0e+04) ; P(|W_end| <= 1) = 0.96777 >= 0.96680
+s = 1.20: nu = 5, mu = 2^-5
+   N =  1, L =     2: max E(|g|^s+|A|^s) =    6.930 at (j,n,x,A_0) = (0, 0, 2.0, -1.0) ; from the first node with A = 0:   4.000 (with g = 1: 3.2e+00) ; P(|W_end| <= 1) = 1.00000 >= 0.96680
+   N =  2, L =     4: max E(|g|^s+|A|^s) =    7.873 at (j,n,x,A_0) = (1, 1, 4.0, -1.0) ; from the first node with A = 0:   2.068 (with g = 1: 6.1e+00) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  3, L =     8: max E(|g|^s+|A|^s) =   14.908 at (j,n,x,A_0) = (1, 1, 8.0, -1.0) ; from the first node with A = 0:   2.586 (with g = 1: 1.3e+01) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  4, L =    16: max E(|g|^s+|A|^s) =   30.828 at (j,n,x,A_0) = (1, 1, 16.0, -1.0) ; from the first node with A = 0:   2.334 (with g = 1: 2.8e+01) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  5, L =    32: max E(|g|^s+|A|^s) =   67.106 at (j,n,x,A_0) = (1, 1, 32.0, -1.0) ; from the first node with A = 0:   2.458 (with g = 1: 6.3e+01) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  6, L =    64: max E(|g|^s+|A|^s) =  150.103 at (j,n,x,A_0) = (1, 1, 64.0, -1.0) ; from the first node with A = 0:   2.517 (with g = 1: 1.4e+02) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  7, L =   128: max E(|g|^s+|A|^s) =  340.378 at (j,n,x,A_0) = (1, 1, 128.0, -1.0) ; from the first node with A = 0:   2.744 (with g = 1: 3.3e+02) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  8, L =   256: max E(|g|^s+|A|^s) =  777.047 at (j,n,x,A_0) = (1, 1, 256.0, -1.0) ; from the first node with A = 0:   3.236 (with g = 1: 7.5e+02) ; P(|W_end| <= 1) = 0.96875 >= 0.96680
+   N =  9, L =   512: max E(|g|^s+|A|^s) = 3089.129 at (j,n,x,A_0) = (1, 1, 512.0, -1.0) ; from the first node with A = 0:   4.379 (with g = 1: 1.7e+03) ; P(|W_end| <= 1) = 0.96780 >= 0.96680
+   N = 10, L =  1024: max E(|g|^s+|A|^s) = 3919.795 at (j,n,x,A_0) = (1, 1, 1024.0, -1.0) ; from the first node with A = 0:   2.592 (with g = 1: 4.0e+03) ; P(|W_end| <= 1) = 0.96780 >= 0.96680
+   N = 11, L =  2048: max E(|g|^s+|A|^s) = 3919.795 at (j,n,x,A_0) = (1, 2, 1024.0, -1.0) ; from the first node with A = 0:   2.744 (with g = 1: 9.1e+03) ; P(|W_end| <= 1) = 0.96778 >= 0.96680
+   N = 12, L =  4096: max E(|g|^s+|A|^s) = 3919.795 at (j,n,x,A_0) = (1, 3, 1024.0, -1.0) ; from the first node with A = 0:   2.454 (with g = 1: 2.1e+04) ; P(|W_end| <= 1) = 0.96778 >= 0.96680
+   N = 13, L =  8192: max E(|g|^s+|A|^s) = 3919.795 at (j,n,x,A_0) = (1, 4, 1024.0, -1.0) ; from the first node with A = 0:   2.507 (with g = 1: 4.8e+04) ; P(|W_end| <= 1) = 0.96777 >= 0.96680
+s = 1.32: nu = 6, mu = 2^-6
+   N =  1, L =     2: max E(|g|^s+|A|^s) =   13.517 at (j,n,x,A_0) = (0, 0, 2.0, -1.0) ; from the first node with A = 0:   7.674 (with g = 1: 3.5e+00) ; P(|W_end| <= 1) = 1.00000 >= 0.98389
+   N =  2, L =     4: max E(|g|^s+|A|^s) =   13.517 at (j,n,x,A_0) = (0, 1, 2.0, -1.0) ; from the first node with A = 0:   3.899 (with g = 1: 7.1e+00) ; P(|W_end| <= 1) = 0.98438 >= 0.98389
+   N =  3, L =     8: max E(|g|^s+|A|^s) =   19.272 at (j,n,x,A_0) = (1, 1, 8.0, -1.0) ; from the first node with A = 0:   4.994 (with g = 1: 1.6e+01) ; P(|W_end| <= 1) = 0.98438 >= 0.98389
+   N =  4, L =    16: max E(|g|^s+|A|^s) =   43.387 at (j,n,x,A_0) = (1, 1, 16.0, -1.0) ; from the first node with A = 0:   4.447 (with g = 1: 4.0e+01) ; P(|W_end| <= 1) = 0.98438 >= 0.98389
+   N =  5, L =    32: max E(|g|^s+|A|^s) =  102.955 at (j,n,x,A_0) = (1, 1, 32.0, -1.0) ; from the first node with A = 0:   4.645 (with g = 1: 9.7e+01) ; P(|W_end| <= 1) = 0.98438 >= 0.98389
+   N =  6, L =    64: max E(|g|^s+|A|^s) =  251.024 at (j,n,x,A_0) = (1, 1, 64.0, -1.0) ; from the first node with A = 0:   4.625 (with g = 1: 2.4e+02) ; P(|W_end| <= 1) = 0.98438 >= 0.98389
+   N =  7, L =   128: max E(|g|^s+|A|^s) =  620.297 at (j,n,x,A_0) = (1, 1, 128.0, -1.0) ; from the first node with A = 0:   4.800 (with g = 1: 6.0e+02) ; P(|W_end| <= 1) = 0.98438 >= 0.98389
+   N =  8, L =   256: max E(|g|^s+|A|^s) = 1542.791 at (j,n,x,A_0) = (1, 1, 256.0, -1.0) ; from the first node with A = 0:   5.162 (with g = 1: 1.5e+03) ; P(|W_end| <= 1) = 0.98438 >= 0.98389
+   N =  9, L =   512: max E(|g|^s+|A|^s) = 3849.285 at (j,n,x,A_0) = (1, 1, 512.0, -1.0) ; from the first node with A = 0:   6.100 (with g = 1: 3.8e+03) ; P(|W_end| <= 1) = 0.98438 >= 0.98389
+   N = 10, L =  1024: max E(|g|^s+|A|^s) = 26359.612 at (j,n,x,A_0) = (1, 1, 1024.0, -1.0) ; from the first node with A = 0:   8.438 (with g = 1: 9.5e+03) ; P(|W_end| <= 1) = 0.98413 >= 0.98389
+   N = 11, L =  2048: max E(|g|^s+|A|^s) = 35034.701 at (j,n,x,A_0) = (1, 1, 2048.0, -1.0) ; from the first node with A = 0:   4.877 (with g = 1: 2.4e+04) ; P(|W_end| <= 1) = 0.98413 >= 0.98389
+   N = 12, L =  4096: max E(|g|^s+|A|^s) = 35034.701 at (j,n,x,A_0) = (1, 2, 2048.0, -1.0) ; from the first node with A = 0:   5.216 (with g = 1: 5.9e+04) ; P(|W_end| <= 1) = 0.98413 >= 0.98389
+   N = 13, L =  8192: max E(|g|^s+|A|^s) = 35034.701 at (j,n,x,A_0) = (1, 3, 2048.0, -1.0) ; from the first node with A = 0:   4.639 (with g = 1: 1.5e+05) ; P(|W_end| <= 1) = 0.98413 >= 0.98389

@@ -7199,7 +7199,7 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for Brownian polymers in d ≥ 3, in the whole open L² region (which contains all small β), the factorization formula is proved for two environments that are independent in time: Gaussian noise that is white in time and mollified in space, and a space-time Poisson point process seen through a ball of volume one. In both cases it holds for |x−y| ≤ (t−s)^σ with a polynomial rate for every σ < 1 and in the full range |x−y| = o(t−s); with point-to-line limits tilted by the velocity (y−x)/(t−s) it holds at every endpoint with L¹ error at most C(t−s)^{−(d−2)/(d+2)}; for β ≠ 0 the untilted formula fails along every ballistic ray, so the sub-ballistic range is optimal. Known before: Gaussian noise, σ < 3/4 with a rate (Cosco–Nakajima–Nakashima 2022, Theorem B.1); Poisson environment, no rate, diffusive scale (Vargas 2006, Theorem 2.9), which with the shear invariance of the Poisson measure gives |x−y| = o(t−s) without a rate. New as far as we can tell: the rates for 3/4 ≤ σ < 1 (Gaussian) and for all σ < 1 (Poisson), and the failure along ballistic rays. For the Gaussian noise and every β below the critical value β_c of weak disorder the formula holds with a polynomial rate in L¹ if the two infinite limits are replaced by partition functions on time windows of length √(t−s); with the infinite limits the error then tends to 0 in probability for |x−y| ≤ (t−s)^σ, σ < 1 (new for this model as far as we can tell; for polymers on ℤ^d in discrete time the local limit theorem, without a rate, is due to Junk and Lacoin). Open: fields correlated in time, other non-Gaussian fields, and β = β_c'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the formula that the source expects holds in the fully continuous case. For d ≥ 3, small β and every σ < 1, Z^{y,t}_{x,s} = ⟨Z^{y,t}_{x,s}⟩(Z^∞_{x,s}Z^{y,t}_{−∞} + δ) with ⟨|δ|⟩ ≤ C(t−s)^{−ϑ(σ)}, ϑ(σ) > 0, for |y−x−m(t−s)| ≤ (t−s)^σ, for stationary random fields ξ(t,x) that are correlated in time and belong to one of three classes: fields with a finite range of dependence in time, any law with an exponential moment and decorrelation in space faster than |x|^{−2} (for example every such field with a finite range in space and time); Gaussian fields with exponential decay in time and decay faster than |x|^{−2} in space; functionals of a space-time noise with exponential decay in time and the same kind of decay in space (for example moving averages of Gaussian or Poisson noise, and Lipschitz functions of them). The mean ⟨Z^{y,t}_{x,s}⟩ has to replace the heat kernel; it satisfies a local limit theorem with a drift m and a renormalized diffusion matrix, and with the heat kernel itself the formula is false for a simple Gaussian field already for |y−x| ≤ (t−s)^{1/2}. The drift m is 0 if the law of the field is invariant under x → −x or t → −t. With exponentially tilted limits the formula holds for all velocities near m. For two environments that are independent in time (Gaussian noise that is white in time and mollified in space; a space-time Poisson point process seen through a ball of volume one) the formula holds with the heat kernel for every β in the open L² region, with a polynomial rate for every σ < 1, and in the full range |y−x| = o(t−s); for β ≠ 0 it fails along every ballistic ray, so this range is optimal. For the Gaussian noise and β strictly between the L² threshold and the critical value β_c of weak disorder the formula is false in L¹ (the mean of the product of the two limits grows exponentially); it is true in probability, and in L¹ with a polynomial rate if partition functions on time windows of length √(t−s) replace the two infinite limits. Known before: Gaussian noise white in time, σ < 3/4 with a rate (Cosco–Nakajima–Nakashima 2022, Theorem B.1); Poisson environment, no rate, diffusive scale (Vargas 2006, Theorem 2.9), which with shear invariance gives |y−x| = o(t−s) without a rate; for Gaussian fields of finite range in space and time the L² limit of the point-to-line function (Dunlap–Gu–Ryzhik–Zeitouni 2021, Theorem 1.1). Hurth, Khanin and Navarro Lameda (2026) wrote, without proof, that whiteness in time is a technical condition. New as far as we can tell: the rest. Open, beyond what the source asks: for fields correlated in time all β in the L² region, fields that are not Gaussian and satisfy only a mixing condition in time, and decay in time like a power; for the Gaussian noise the two threshold values of β'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: C. Cosco, S. Nakajima, M. Nakashima, Stochastic Process. Appl. 151 (2022); factorization with a rate for σ < 3/4 (Gaussian noise white in time, L² region)
@@ -7208,23 +7208,31 @@ problems:
   - label: V. Vargas, Ann. Inst. H. Poincaré Probab. Statist. 42 (2006); factorization without a rate at the diffusive scale for Brownian polymers in a Poisson environment (L² region)
     url: https://doi.org/10.1016/j.anihpb.2005.08.002
     locator: Thm 2.9
+  - label: 'A. Dunlap, Y. Gu, L. Ryzhik, O. Zeitouni, Arch. Ration. Mech. Anal. 242 (2021); Gaussian noise of finite range in space and time, small β: convergence of the normalized point-to-line function to a stationary solution'
+    url: https://doi.org/10.1007/s00205-021-01694-9
+    locator: Thm 1.1
+  - label: T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.23222 (2026 preprint); remark, without proof, that independence in x and whiteness in t are technical conditions
+    url: https://arxiv.org/abs/2605.23222
+    locator: remark 3 after Theorem 3
   papers:
   - continuous-factorization
-  target: polymer-factorization-poisson
-  progress: partial
-  result: partial
-  short_title: Factorization formula with rates for Brownian polymers in Gaussian noise and in a Poisson environment, in the whole sub-ballistic range
+  target: factorization-coloured-noise
+  progress: full
+  result: solved
+  short_title: Factorization formula for Brownian polymers in random fields that are correlated in time (small β); for white-in-time Gaussian noise and Poisson points in the whole L² region
   keywords:
   - directed polymers
   - Brownian polymer
-  - Poisson environment
+  - noise correlated in time
   - weak disorder
   - factorization formula
   - local limit theorem
-  - shear invariance
+  - annealed partition function
+  - renewal structure
+  - second moment method
+  - Poisson environment
   - rate of convergence
-  recorded: '2026-12-22 01:52 PT'
-  recorded_commit: 'ed801113'
+  recorded: '2026-12-22 03:48 PT'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞

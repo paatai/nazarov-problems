@@ -18,7 +18,7 @@ No `blind_*` file of this target was opened. Scripts and outputs of this audit: 
 | Table 3: strict dual certificates for (31,91), (61,97), (101,202) | **VALID**; verified by my own exact program, by a different subdivision |
 | Theorem 5 (propagation) | **VALID** |
 | Theorem 6 | **VALID** |
-| Section 6, item 4 (further pairs) | numerical remark; see Section 5 |
+| Section 6, item 4 (further pairs) | numerical remark; confirmed by my own programme for (25,97), (41,89) and for d−s = 28 at s = 201, not for (21,121) (Section 5) |
 | Novelty | new as far as I can tell |
 
 I found no gap. The result is about the method (positive semi-definite three-point kernels), not about the problems; the text says this.
@@ -79,7 +79,8 @@ I also read `code_A2/verify_dual.py`: the substitution X = (x₀+x₁y)/(1+y), t
 - *Lemma 1* (`aud5_pairing.py`): direct quadrature on the cylinder against the formula, three triples of exponents, five (l,τ) each: relative differences 10⁻¹⁶ to 10⁻⁴ (the largest for oscillating integrands with a₃ small).
 - *Lemma 2:* ∫βψ dG against 2(s−1)ψ̂₁(0) for the kernel of [I], (s,d) = (3,6), (3,7), (2.5,6), (4.3,9), (5,9): relative differences ≤ 10⁻⁹.
 - *Lemma 3 with (3.1)* (`aud6_parseval.py`): lim_{ε→0} of the regularized sum over l and τ against 2π|S|c_Bψ̂₁(0), for the kernel of [I] and for the form of order 5 of [A]: relative differences 2·10⁻⁶, 1·10⁻⁸, 7·10⁻⁸, 1·10⁻⁷, 1·10⁻⁷.
-- *Consistency with [A]* (`aud7_dual_lp.py`, own linear programme with the ansatz 4.1): at the positive pairs (13,61), (13,121), (15,56), (21,53), (37,53), (43,57) no dual certificate exists on the grid; at (101,202) the programme finds one.
+- *Table 3 directly from the definition* (`aud5_pairing.py`, last part): ψ̂_l(τ) of the three certificates by quadrature of Φ on the cylinder in dimension d = 91, 97, 202, for (l,τ) = (0,0), (1,0), (1,1), (2,½), (3,2), (6,0). ψ̂₁(0) vanishes (10⁻¹⁵ of the sum of the absolute values of the terms), the other values are positive and agree with (4.3) to 3–7 digits, although 5 to 11 digits cancel.
+- *Consistency with [A]:* at pairs that are positive by [A] my own linear programme finds no dual certificate (Section 5).
 
 # 5. What the method can and cannot do
 
@@ -90,17 +91,31 @@ I also read `code_A2/verify_dual.py`: the substitution X = (x₀+x₁y)/(1+y), t
 | the other pairs with d ≥ 51: s ≥ 62, 3 < d−s < 36; 32 ≤ s < 62, 3 < d−s < 60; 13 < s < 32, d−s > 3 | not known (infinitely many) |
 
 *Numerical indications* (`aud7_dual_lp.py`: my own linear programme with the ansatz 4.1, high-precision orthonormalization, constraints on about 3700 points (l,τ), test on about 7400 other points with l ≤ 10⁵; not a proof):
-@@NUM@@
+
+| (s,d) | d−s | smallest index | margin of the programme | minimum on the test points |
+|---|---|---|---|---|
+| (25,97) | 72 | −7 | 1.6·10⁻⁶ | +5·10⁻⁷ |
+| (31,91) | 60 | −7 | 8.4·10⁻⁵ | +3.3·10⁻⁵ |
+| (41,89) | 48 | −6 | 2.1·10⁻⁴ | +8.8·10⁻⁵ |
+| (61,97) | 36 | −5 | 2.6·10⁻⁵ | +9.4·10⁻⁶ |
+| (201,233) | 32 | −4 | 3.5·10⁻⁵ | +1.9·10⁻⁵ |
+| (201,229) | 28 | −4 | 4.3·10⁻⁶ | +2.1·10⁻⁶ |
+| (21,81), (41,77) | 60, 36 | −7, −5 | 0 | none found (as in the text) |
+| (21,121) | 100 | −7 | 0 | none found (the text reports one; indices below −7 may be needed) |
+| (13,61), (13,121), (15,56), (21,53), (37,53), (43,57), all positive by [A] | | −3 to −6 | 0 | none, as it must be |
+
+This agrees with Section 6, items 3 and 4 of the text, except for (21,121), which I cannot confirm.
+
 So the undecided region is probably smaller than the table says; more exact certificates would settle more pairs.
 
 *Are the hypotheses of the rigidity theorem natural?*
-- *Size.* |B| ≤ C(Mμ)^{−s} is the size of T itself. For measures of growth s a larger singularity is not integrable, so no useful kernel is excluded.
+- *Size.* |B| ≤ C(Mμ)^{−s} is the size of T itself. For an AD-regular measure of dimension s the integral of |y−z|^{−s} already diverges logarithmically, so kernels with a stronger singularity are of no use.
 - *Homogeneity and invariance* (remark of the auditor, not needed): for the pairs of Table 3 they are no restriction. Let B_x(y,z) be measurable, symmetric in y,z, |B_x(y,z)| ≤ C(Mμ)^{−s}, positive semi-definite for every x, with vertex sum p_s. The group of similarities of ℝ^d is amenable; an invariant mean of λ^{2s}B_{gx}(gy,gz), λ the ratio of g, is a kernel as in Theorem 4(ii) (measurable instead of continuous, which changes nothing in the proof). So the mean is T. Hence an inequality ∬B_xρρ ≥ c·S_x(ρ) for all x and ρ, S a non-negative quadratic form invariant under similarities, is possible only if S_x(ρ) is a multiple of |∫K(x−y)ρ(y)dy|².
 - What remains possible for these pairs: forms that depend on four or more points, kernels that depend on the measure, or a different method. The problems themselves are not touched.
 
 # 6. Novelty
 
-**NEW AS FAR AS I CAN TELL.** Known: Farag (Publ. Mat. 43, 1999; Pacific J. Math. 196, 2000) proved that no symmetrization of the Riesz kernels of integer order m ≥ 2 is non-negative as a function of the points. That is a statement about the sign of a function of three points; Theorems 4–6 are about decompositions into positive semi-definite kernels, which do exist for s ≤ 13 or d ≤ 50. The form of the argument (a symmetric function of the triangle that is positive definite for each vertex, orthogonal to p_s) is the usual duality for three-point bounds (Bachoc–Vallentin 2008, Cohn–Woo 2012); a credit line is recommended.
+**NEW AS FAR AS I CAN TELL.** Known: Farag (Publ. Mat. 43, 1999, for integers m ≥ 2; Pacific J. Math. 196, 2000, for real m > 1) proved that no symmetrization of the Riesz kernels of order m is a non-negative function of the points. That is a statement about the sign of a function of three points; Theorems 4–6 are about decompositions into positive semi-definite kernels, which do exist for s ≤ 13 or d ≤ 50. The form of the argument (a symmetric function of the triangle that is positive definite for each vertex, orthogonal to p_s) is the usual duality for three-point bounds (Bachoc–Vallentin 2008, Cohn–Woo 2012); a credit line is recommended.
 
 # 7. Accepted wording for the sheets (one sentence)
 

@@ -23,7 +23,7 @@ def phi_log(d):
 
 
 def phi_jump(t):
-    """constant on long intervals: Phi = 2^{k^2} on (2^{(k-1)^2}, 2^{k^2}]/k^2-type growth; Phi(t)/t is not monotone"""
+    """Phi(t) = 2^{4k} (1+k)^2 for 2^{4(k-1)} < t <= 2^{4k}, Phi(1) = 1, Phi(t) = 0 for t < 1; Phi(t)/t is not monotone"""
     t = np.maximum(np.asarray(t, float), 0)
     lt = np.log2(np.maximum(t, 1e-300))
     k = np.ceil(np.maximum(lt, 0) / 4.0)
@@ -31,6 +31,7 @@ def phi_jump(t):
 
 
 def bump_integral(phi, p):
+    """I up to t = 2^400 only, so I is slightly too small and the ratios below are slightly too large"""
     x = np.linspace(0, 400 * math.log(2), 400001)
     t = np.exp(x)
     y = (t / phi(t)) ** (p - 1)

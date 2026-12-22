@@ -28,10 +28,11 @@ def bound(q, s, b):
     a = np.sqrt(1 + A) - 1
     th = sum(m * s ** (2 * m - 2) * v for m, v in q.items() if m >= 2)
     x = 1 - (b * s / a) ** 2
-    return np.where(x > 0, a * np.maximum(x, 1e-12) ** (th / 2), 0.0)
+    ok = (x > 0) & (a > b * s / np.sqrt(1 - s * s))          # the condition a > b s/c of Proposition 4.3
+    return np.where(ok, a * np.maximum(x, 1e-12) ** (th / 2), 0.0)
 
 
-S, B = np.meshgrid(np.linspace(0.3, 0.999, 350), np.linspace(0.01, 1, 200), indexing="ij")
+S, B = np.meshgrid(np.linspace(0.3, 0.98, 137), np.linspace(0.02, 1, 99), indexing="ij")
 print("single frequency q_m = 1/m, best (s,b):")
 for m in (2, 4, 6, 10, 20, 40):
     v = bound({m: 1.0 / m}, S, B)
@@ -40,11 +41,11 @@ for m in (2, 4, 6, 10, 20, 40):
 worst = (9, None)
 rng = np.random.default_rng(3)
 ms = [2, 4, 6, 8, 12, 20, 40, 100, 1000]
-for trial in range(1500):
+for trial in range(1000):
     p = rng.dirichlet(np.full(len(ms) + 1, 0.25))
     q = {m: p[i] / m for i, m in enumerate(ms)}
     v = bound(q, S, B).max()
     if v < worst[0]:
         worst = (v, {m: round(m * x, 3) for m, x in q.items() if m * x > 0.01})
-print("random mixtures (m q_m listed), smallest value of max_{s,b}: %.4f at" % worst[0], worst[1])
+print("random mixtures, smallest value of max_{s,b}: %.4f at m q_m =" % worst[0], {m: float(v) for m, v in worst[1].items()})
 print("no averaging (s=1), q=0-type worst case: sqrt(a^2-b^2), a^2+2a=2+b:", max(sqrt(max((sqrt(3 + bb) - 1) ** 2 - bb * bb, 0)) for bb in np.linspace(0, 0.6, 601)))

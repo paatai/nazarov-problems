@@ -50,8 +50,8 @@ Westdickenberg). We make the second of these proofs quantitative for the chain, 
 Let $\mathcal A(\ell)$ be the supremum, over all times up to $t_*$ and all windows of at least $\ell$ consecutive sites, of the average of $u_k^2$. Trivially $\mathcal A(\infty)\le1$ and
 $\sup u^2\le\ell\,\mathcal A(\ell)$. We prove
 $$\mathcal A(\ell)\le(1+C\ell^{-1/100})\max\bigl(\mathcal A(2\ell),2\bigr)\qquad(\ell\ge\ell_0),$$
-and the product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges. The errors only have to be summable over dyadic *scales*. Nothing has to be monotone in time; this avoids
-the obstruction found in the first pass (every functional of the state that controls the supremum increases at some times).
+and the product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges. The errors only have to be summable over dyadic *scales*. Nothing has to be monotone in time. The first pass
+looked for functionals whose production is nonpositive at every instant, and explained why the natural candidates fail (fronts overshoot, and their height oscillates in time); that obstruction does not concern the present argument.
 
 The one-scale estimate has two halves. (i) *Cone estimate* (Section 7): $Q_X(t_0)\le Q_y(s)+\tau L\bigl(\frac{X-y}\tau\bigr)+$ error, $\tau=t_0-s$, $L(q)=q^3/27$. It follows from
 averaging over parallel lines and uses only $qp-2p^{3/2}\le L(q)$ and the finiteness of the total entropy production. If a window ending at $X$ has average
@@ -430,9 +430,11 @@ no substitution to a lattice of that type. The chain is a dissipative scheme (on
 
 ## 13. Numerical checks (evidence only; nothing in the proof depends on them)
 
-- `code_A/check_details.py`: exact computer algebra for the expansions in 8.2, 8.4, 8.6 and for (4.2) and the identity in Step 3 of Section 7: all residuals are zero.
+- `code_A/check_details.py`: exact computer algebra for the expansions in 8.4 and 8.6, for (4.2) and for the identity in Step 3 of Section 7: all residuals are zero.
+- `code_A/check_identity.py` (output `check_identity.txt`): formula (9.7) with all boundary terms for 2000 random states and random $\xi_k\in\{1,-9\}$ (largest relative residual $8\cdot10^{-16}$); the averaging identity (7.2) along a computed solution for three choices of $(y,s,X,t_0,h)$, one of them with
+  $y-h<-1$ (four decimals agree); the expansion for $a\le2<b$ in 8.2 and the formula for $U'$ in 8.6 (exact).
 - `code_A/check_functional.py`: along a computed solution, (9.7) without the boundary terms agrees with a finite difference of $J$ up to a relative error $5\cdot10^{-4}$.
-- `code_A/check_pointwise.py` (output `check_pointwise.txt`): Lemma 8.1 on $2.4\cdot10^7$ random points for each of eleven pairs $(\kappa,\Lambda)$, $10^{12}\le\kappa\le10^{30}$, $10^3\le\Lambda\le10^6$. Largest values: $\Lambda F_1\le4.9$ for $b<B$ (the proof gives $120$; near $a=b=1$ the
+- `code_A/check_pointwise.py` (output `check_pointwise.txt`): Lemma 8.1 on $2.4\cdot10^7$ random points for each of twelve pairs $(\kappa,\Lambda)$, $10^{12}\le\kappa\le10^{30}$, $10^3\le\Lambda\le10^6$. Largest values: $\Lambda F_1\le4.9$ for $b<B$ (the proof gives $120$; near $a=b=1$ the
   true supremum is about $\frac92$); $F_{-9}\le113\Lambda$ for $b<B$ (proof: $C\Lambda$); $F_\xi\le2.02\,\Lambda\mathcal Kb$ for $b\ge B$ (proof: $91$).
 - `code_A/window_averages.py` (output `window_averages.txt`): for five choices of forcing and data ($1500$ sites, $t\le500$) the largest average of $u_k^2$ over windows of $n=1,2,4,\dots,512$ sites decreases to $1$ roughly like $1+1/n$: $1.96,1.65,1.25,1.13,1.07,1.03,1.02,1.01,\dots$ for a front. This is the behaviour that (5.2) quantifies.
 

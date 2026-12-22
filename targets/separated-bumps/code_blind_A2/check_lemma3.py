@@ -46,7 +46,7 @@ def lemma3_trial(rng, n):
     mu = [max(avg[q] for q in anc[j]) for j in range(n)]
     m = [math.floor(math.log2(x)) for x in mu]
     i = [m[j] - math.floor(math.log2(avg[j])) for j in range(n)]
-    worst, pairs, jumps = 0.0, 0, 0
+    worst, worst_half, pairs, jumps = 0.0, 0.0, 0, 0
     levels = sorted(set(lev))
     uM = {M: [sum(mass[x] for x in d if lev[x] == M) for d in desc] for M in levels}
     chain = [[q for q in anc[j] if (m[q], i[q]) == (m[j], i[j])] for j in range(n)]   # from Q upwards inside its group
@@ -61,8 +61,11 @@ def lemma3_trial(rng, n):
                 jumps += len(J)
                 for tau in set(t for t, _ in J):
                     lhs = sum(uM[M][q] for t, q in J if t >= tau)
-                    worst = max(worst, lhs / ((1 + math.log(1 / tau) / b) * uM[M][0]))
-    return worst, pairs, jumps
+                    quot = lhs / ((1 + math.log(1 / tau) / b) * uM[M][0])
+                    worst = max(worst, quot)
+                    if tau <= 0.5:
+                        worst_half = max(worst_half, quot)
+    return worst, worst_half, pairs, jumps
 
 
 def chain(n, d):
@@ -89,11 +92,12 @@ def chain(n, d):
 
 if __name__ == "__main__":
     rng = random.Random(2)
-    W, P, JJ = 0.0, 0, 0
+    W, H, P, JJ = 0.0, 0.0, 0, 0
     for t in range(400):
-        w, pp, jj = lemma3_trial(rng, 60)
-        W, P, JJ = max(W, w), P + pp, JJ + jj
-    print(f"1. Lemma 3 on 400 random trees: {P} pairs, {JJ} jumps; largest quotient lhs/rhs = {W:.4f} (must be <= 1)")
+        w, h, pp, jj = lemma3_trial(rng, 60)
+        W, H, P, JJ = max(W, w), max(H, h), P + pp, JJ + jj
+    print(f"1. Lemma 3 on 400 random trees: {P} pairs, {JJ} jumps; largest quotient lhs/rhs minus 1 = {W - 1:.1e} (must be <= 0;"
+          f" equality is possible for tau = 1); largest quotient for tau <= 1/2: {H:.4f}")
     print("2. chain, LHS/u(R):")
     for d in (2, 1):
         print(f"   Phi = t(1+log t)^{d}:  " + "  ".join(f"n={n}: {chain(n, d):.3f}" for n in (4, 16, 64, 256, 1024, 4096)))

@@ -54,16 +54,17 @@ def section6(r, t, sgn, B=1.0):
     mu = r*r+sgn*t; Q = r*r*psi(mu/(r*r)); main = r**4*Z(mu/(r*r)); s = Q/2-2*np.log(a)
     ps = np.array([psi(x) for x in k/(r*r)])*r*r
     W = np.where(ps <= 2*s)[0]; M = len(W)
-    up = -2*M*s+M+M*np.log(1+2*s)-np.sum(np.log(M)+ll[W])            # Lemma 6.1
+    up = -2*M*s+M+M*np.log(1+2*s)-np.sum(np.log(M)+ll[W]) if s >= 1 else 0.0   # Lemma 6.1; trivial bound if s < 1
     m = int(np.ceil(mu+B*r/a)) if sgn > 0 else int(np.floor(mu-B*r/a))
     side = (k < m) if sgn > 0 else (k > m)
-    KK = side & (ll > ll[m]-6*np.log(a)); s2 = np.exp(ll[m]-6*np.log(a)-ll[KK])
-    cost = -np.sum(np.log(-np.expm1(-s2)))                             # -log P(E), exact
-    var = np.where(side, 1.0, 0.0); var[KK] = 1-s2*np.exp(-s2)/(-np.expm1(-s2))
+    KK = side & (ll > ll[m]-6*np.log(a)); ls = ll[m]-6*np.log(a)-ll[KK]; s2 = np.exp(np.maximum(ls, -30))
+    small = ls < -15                                                   # sigma^2 tiny: use the first term of the expansion
+    cost = -np.sum(np.where(small, ls, np.log(-np.expm1(-s2))))        # -log P(E)
+    lv = np.where(side, 0.0, -np.inf); lv[KK] = np.where(small, ls-np.log(2), np.log(np.maximum(1-s2*np.exp(-s2)/(-np.expm1(-s2)), 1e-300)))
     H = (k >= m) if sgn > 0 else (k <= m)
     eps = []
     for u in (r, r*(1-sgn/t)):
-        w = np.exp(ll-ll[m]+2*(k-m)*np.log(u/r)); eps.append(np.sum(w*var)/np.sum(w[H]))
+        lw = ll-ll[m]+2*(k-m)*np.log(u/r); eps.append(np.sum(np.exp(lw+lv))/np.sum(np.exp(lw[H])))
     return (up+main)/(t*np.log(a)), (cost-main)/(t*np.log(a)), max(eps)*a**4, KK.sum()/t, main/(t*np.log(a))
 print("3. Theorem 1.4: (Lemma 6.1 + r^4 Z)/(t log a), (-log P(E) - r^4 Z)/(t log a), a^4 max eps(u), |K|/t, r^4 Z/(t log a)")
 for r in (12, 40, 120, 400):
@@ -79,8 +80,7 @@ for d in (0.01, 0.05, 0.2, 1.0, 2.0, 4.0, 8.0, 16.0):
     y = np.concatenate([np.linspace(-9-d, ym, 400001), np.linspace(ym, d+9, 400001)[1:]]); Gy = G(y)
     def Mf(e):
         l = lmax*(1-np.exp(e)); return np.trapezoid(Gy/(1-l*Gy), y)
-    e = brentq(Mf, -200, -1e-9) if Mf(-1e-9) < 0 else None
-    if d > 3: e = brentq(Mf, -18, -1e-9)
+    e = brentq(Mf, -18, -1e-9)
     l = lmax*(1-np.exp(e)); s = 1/(1-l*Gy); JG = np.trapezoid(s-1-np.log(s), y)
     last = (JG-2/3*d**3)/(d*np.log(d)) if d > 1.5 else float('nan')
     print(f"   delta={d}: {JG:.5f}  {JG/(2*np.sqrt(np.pi)*d*d):.5f}  {last:.4f}")

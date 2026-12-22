@@ -1,0 +1,4 @@
+(s,d)=(31,91): delta=60, m=29, 27 terms, max|w|=9999998; (V0) ok; (V1) ok for 0<=l<320 (at most 21 intervals); (V2) ok for l>=320, degree 54; 29 s
+(s,d)=(61,97): delta=36, m=17, 19 terms, max|w|=10000000; (V0) ok; (V1) ok for 0<=l<320 (at most 19 intervals); (V2) ok for l>=320, degree 30; 8 s
+(s,d)=(101,202): delta=101, m=50, 6 terms, max|w|=100001; (V0) ok; (V1) ok for 0<=l<400 (at most 7 intervals); (V2) ok for l>=400, degree 98; 29 s
+ALL VERIFIED

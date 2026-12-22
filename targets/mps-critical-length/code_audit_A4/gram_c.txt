@@ -1,0 +1,8 @@
+(c) smallest eigenvalue, block of L points of 0.5+Z between two integer runs of length 300 (hypothesis only with K0=L):
+       L=1: 0.5655  L=4: 0.3902  L=16: 0.2714  L=64: 0.2095  L=256: 0.2000
+(c) smallest eigenvalue, block of L points of 0.3+Z between two integer runs of length 300 (hypothesis only with K0=L):
+       L=1: 0.6431  L=4: 0.5026  L=16: 0.4079  L=64: 0.3587  L=256: 0.3512
+
+real	0m5.861s
+user	0m0.555s
+sys	0m0.063s

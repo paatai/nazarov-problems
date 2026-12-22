@@ -38,3 +38,11 @@ probability e^{-cR^m}. 4. The rest of the proof of items (26)-(28) of the sheet 
   at most eps R^m, outside probability e^{-cR^m}. Peaks with |F| > e^{-h_0}: at most C(h_0 + log sup|F|)^m per unit cell (Bezout). No greedy selection of balls.
 - Points instead of peaks: phi = chi F, chi = 4r^2-|x-c|^2; for |xi| <= delta every nodal domain in the ball has x with grad phi(x)=xi; random xi: |det D^2 phi(x)| >= (delta/4r)^m for most.
 - Subset selection: Fekete points for the k-dimensional space of good singular vectors: Lagrange functions with norm <= 2 sqrt(K)/eta. Hermite: l_x^2, l_x^2 (z-x)_a.
+
+## State at 03:46 PT
+- Lemma D also for algebraic polynomials (parity decomposition), checked numerically (code_A/lemmaP.py). So test functions = window x polynomial.
+- Bulk: for spectral densities between two Gaussians, targets/natural-upper-tail-bf/constructor_A.md section 11.5 needs only the improved Theorem 2(i) (cells in R^m; the faces are truncated and
+  need only means). For the band-limited ensembles, targets/natural-upper-tail-bandlimited/constructor_A.md section 8 needs only the improved Theorem 4(i). Same section 8 should work for Kostlan.
+- Decoupling only by test functions: matrix I+E, |E|<=1/2, so det Cov >= prod |G|^{-2} 2^{-2n}. No covariance decay needed.
+- Compact cases, classes h >= kappa_1 T: exact algebra. S^m in R^{m+1}, torus in R^{2m}: critical points = zeros of a polynomial system of degree n+3 in R^M, Lagrange functions
+  det A(X,x)/det A(x,x) of degree C n exactly; Lemma D in dimension M.

@@ -1,0 +1,9 @@
+A: 20000 configurations with 1 to 12 atoms, small sublevel sets
+   c in [0.0,0.2):   3599 cases, min cap A/(eps^c rho^(1-c)) = 1.329, min cap A/(eps^c (delta/log)^(1-c)) = 1.216
+   c in [0.2,0.4):   4274 cases, min cap A/(eps^c rho^(1-c)) = 1.306, min cap A/(eps^c (delta/log)^(1-c)) = 1.134
+   c in [0.4,0.6):   4232 cases, min cap A/(eps^c rho^(1-c)) = 1.260, min cap A/(eps^c (delta/log)^(1-c)) = 1.129
+   c in [0.6,0.8):   4246 cases, min cap A/(eps^c rho^(1-c)) = 1.130, min cap A/(eps^c (delta/log)^(1-c)) = 1.073
+   c in [0.8,1.0):   3649 cases, min cap A/(eps^c rho^(1-c)) = 1.015, min cap A/(eps^c (delta/log)^(1-c)) = 1.015
+B: collocation test: disc of radius .3: 0.3000; ellipse with half-axes 1 and .1: 0.5500 (exact .55)
+   147 configurations: min of cap A over (1.2): 1.071, over Theorem 1.4(a): 1.043, over Proposition 1.6: 1.037
+C: Proposition 3.3: smallest cap B * e^T found: 0.216 (proved: k_0 = 0.0114)

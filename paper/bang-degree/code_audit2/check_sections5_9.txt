@@ -1,0 +1,23 @@
+Sec 1.4(2): n_f = 0 (claim 0), ||f'|| = .3 <= 1/e: True
+Sec 1.4(2): second example n_f = 1 ; min B_f = 0.13398 < e^{-n_f-1} = 0.13534
+Sec 1.4(1): K = 1: 1  ||f'|| = 1.472 <= 2, ||f''|| = 2.943 <= 4
+Lambda_A(d)-2arcsinh(sqrt r)d over log d, r = 0.25 ['-0.6939', '-0.6256', '-0.5939']
+Lambda_A(d)-2arcsinh(sqrt r)d over log d, r = 1 ['-0.6951', '-0.6246', '-0.5932']
+Lambda_A(d)-2arcsinh(sqrt r)d over log d, r = 4 ['-0.6043', '-0.5677', '-0.5506']
+Lemma 2.1(5): violations 0
+Theorem 1.6(2), claim on products: violations 0
+  example, t = 0.05: exp(e/(5t)-1)-1 = 1.94e+04 >= e^{1/(4t)} = 148: True
+  example, t = 0.03: exp(e/(5t)-1)-1 = 2.73e+07 >= e^{1/(4t)} = 4.16e+03: True
+  example, t = 0.02: exp(e/(5t)-1)-1 = 2.35e+11 >= e^{1/(4t)} = 2.68e+05: True
+Lemma 5.3: smallest ratio 1.0281 (must be >= 1)
+Theorem 1.7(1), shift rule: violations 0
+Lemma 8.2: largest left/right = 0.9277 (must be <= 1)
+  phi=x+x(1-x)/10, j=20, A(j)=3j: (W_j/M_j)^(1/j) >= 1.1015 (kappa = 1.1, kappa/2 = .55)
+  phi=x+x(1-x)/10, j=20, A(j)=10j: (W_j/M_j)^(1/j) >= 1.1001 (kappa = 1.1, kappa/2 = .55)
+  phi=x+x(1-x)/10, j=20, A(j)=40j: (W_j/M_j)^(1/j) >= 1.1000 (kappa = 1.1, kappa/2 = .55)
+  phi=x+x(1-x)/10, j=60, A(j)=3j: (W_j/M_j)^(1/j) >= 1.1016 (kappa = 1.1, kappa/2 = .55)
+  phi=x+x(1-x)/10, j=60, A(j)=10j: (W_j/M_j)^(1/j) >= 1.1001 (kappa = 1.1, kappa/2 = .55)
+  phi=x+x(1-x)/10, j=60, A(j)=40j: (W_j/M_j)^(1/j) >= 1.1000 (kappa = 1.1, kappa/2 = .55)
+  phi=x+x(1-x)/10, j=150, A(j)=3j: (W_j/M_j)^(1/j) >= 1.1016 (kappa = 1.1, kappa/2 = .55)
+  phi=x+x(1-x)/10, j=150, A(j)=10j: (W_j/M_j)^(1/j) >= 1.1001 (kappa = 1.1, kappa/2 = .55)
+  phi=x+x(1-x)/10, j=150, A(j)=40j: (W_j/M_j)^(1/j) >= 1.1000 (kappa = 1.1, kappa/2 = .55)
