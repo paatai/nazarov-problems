@@ -5,37 +5,8 @@
 import sys, math, time
 sys.path.insert(0, '.')
 import numpy as np
-from cost import psi_minus_nu, delta_series, cost, threshold_intervals
-from flint import acb, acb_mat, arb
-
-def greedy(delta, blocks):
-    # v_0 = 1; for each block B (sorted), W = minimal-norm correction with frequencies in (kappa, max B]
-    v = {0: acb(1)}; kappa = 0
-    for B in blocks:
-        B = sorted(B); top = B[-1]; m = len(B)
-        R = []
-        for k in B:
-            t = acb(0)
-            for f, c in v.items():
-                if f <= k:
-                    t += c * delta[k - f]
-            R.append(t)
-        G = acb_mat(m, m)
-        for i, k in enumerate(B):
-            for j, l in enumerate(B):
-                t = acb(0)
-                for f in range(kappa + 1, min(k, l) + 1):
-                    t += delta[k - f] * delta[l - f].conjugate()
-                G[i, j] = t
-        y = G.solve(acb_mat(m, 1, [-r for r in R]))
-        for f in range(kappa + 1, top + 1):
-            t = acb(0)
-            for i, k in enumerate(B):
-                if f <= k:
-                    t += delta[k - f].conjugate() * y[i, 0]
-            v[f] = t
-        kappa = top
-    return math.sqrt(float(sum((abs(c) ** 2 for c in v.values()), arb(0)).mid()))
+from cost import psi_minus_nu, delta_series, cost, threshold_intervals, greedy
+from flint import arb
 
 rng = np.random.default_rng(11)
 A = float(sys.argv[1]) if len(sys.argv) > 1 else 6.0

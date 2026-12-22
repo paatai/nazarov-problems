@@ -24,4 +24,4 @@ Curated by Paata Ivanisvili
 - The mean of f over T as a function of T must be bi-Lipschitz on the Cantor set, uniformly.
 - Maslov twist: one Fourier integral operator per annulus, fixed for all tori and parameters.
 
-**Status.** All steps checked on paper; writing the report.
+**Status (04:15 PT).** Idea 4 is carried out in constructor_A.md (complete proof). Idea 3 left a remark there (equal densities on an open set force a Liouville metric), not used.

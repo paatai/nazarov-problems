@@ -1,3 +1,11 @@
-Lemma 5.4: L1 norm of a cap piece divided by r*delta^2
-  r=   100  (delta*sqrt(r), ratio): [(1, np.float64(7.739)), (2, np.float64(5.946))]
-  r=   400  (delta*sqrt(r), ratio): [(1, np.float64(7.602)), (2, np.float64(6.327)), (4, np.float64(5.525))]
+Lemma 5.4: L1 norm of a cap piece / (r delta^2)
+  r=   1000 [(1, 7.651), (2, 6.521), (4, 6.288)]  (delta sqrt r, ratio)
+  r=  10000 [(1, 7.652), (2, 6.522), (4, 6.287), (8, 6.249)]  (delta sqrt r, ratio)
+  r= 100000 [(1, 7.652), (2, 6.522), (4, 6.287), (8, 6.249)]  (delta sqrt r, ratio)
+Lemma 5.2: V|<G,G'>| for |Delta y| = V + h, h = 0, 0.5, 2; amplitude 1 - bump(|omega-omega_0| sqrt(V)/(2K')); K'=0: no cut
+  V=   1000 K'= 0 : [0.506, 0.437, 0.023]
+  V=   1000 K'= 1 : [0.0444, 0.0501, 0.0322]
+  V=   1000 K'= 2 : [0.0107, 0.00929, 0.00095]
+  V=   1000 K'= 4 : [0.00269, 0.00233, 0.000239]
+  V=   1000 K'= 8 : [0.000672, 0.000582, 5.97e-05]
+  V=   1000 K'=16 : [0.000168, 0.000145, 1.5e-05]

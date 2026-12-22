@@ -26,7 +26,9 @@ $$\liminf_{X\to\infty}\mathfrak p_\delta(g_\varepsilon;X)\ge1-\delta .$$
 **Theorem 3.** Let $d_1<d_2<d_3$ be real numbers and $\delta>0$. There is $s_0>0$ such that for every real $s$ with $0<|s|<s_0$ and for $f=d_1x_1^2+d_2x_2^2+d_3x_3^2+sx_1^4$ there are $c>0$ and $\varepsilon_0>0$ with
 $$\liminf_{X\to\infty}\mathfrak p_\delta(e^{2\varepsilon f}g_0;X)\ge c\qquad\text{for almost every }\varepsilon\in(0,\varepsilon_0).$$
 
-Theorem 1 (with Theorem 2) is the main claim; Theorem 3 is secondary.
+**Theorem 5 (most eigenfunctions live on one pair of invariant tori).** Let $\delta\in(0,1)$. In Theorem 1 one can choose $f$ and $\varepsilon_0$ such that for almost every $\varepsilon\in(0,\varepsilon_0)$ there is in addition a set $\mathsf M\subset\mathbb N$ of lower density at least $1-\delta$ with the following property. For $j\in\mathsf M$ let $\varphi_j$ be a real eigenfunction of $-\Delta_{g_\varepsilon}$ with the eigenvalue $\lambda_j(g_\varepsilon)$ and norm one in $L^2$. Then every semiclassical measure of a subsequence of $(\varphi_j)_{j\in\mathsf M}$, with the semiclassical parameter $h=\lambda_j^{-1/2}$, is of the form $\frac12(\mu_T+\mu_{-T})$, where $T\subset\{(x,\xi):|\xi|_{g_\varepsilon}=1\}$ is a Lagrangian torus that is invariant under the geodesic flow of $g_\varepsilon$, on which the flow is smoothly conjugate to a linear flow with a Diophantine frequency; $\mu_T$ is the invariant probability measure on $T$, $-T=\{(x,-\xi):(x,\xi)\in T\}$, and $T\cap(-T)=\emptyset$. (Numbering as in the report; Theorem 4 there is a technical criterion.)
+
+Theorem 1 (with Theorem 2) is the main claim; Theorems 3 and 5 are secondary.
 
 ## Known (may be used)
 

@@ -11,7 +11,7 @@ Tuesday 22 December 2026. Early version 03:58 PT; full report 04:15 PT (two comp
 | Claim | Verdict |
 |---|---|
 | Theorem 1 ($\le2\exp(-c\,\varepsilon R/\log^{5/2}(1/\varepsilon))$, $R\ge R_0(\varepsilon)$) | **VALID**, given [E], [C] |
-| Theorem 2 ($\mathbb P\{N(R)/(\pi R^2)<\kappa-\varepsilon\}\ge e^{-C\varepsilon R}$, $R\ge R_0(\varepsilon)$) | **VALID**, given [C]; a much shorter proof is in Section 6 (S1) |
+| Theorem 2 ($\mathbb P\{N(R)/(\pi R^2)<\kappa-\varepsilon\}\ge e^{-C\varepsilon R}$, $R\ge R_0(\varepsilon)$) | **VALID**, given [C]; a complete proof of half a page, without [C], is in Section 6 (S1) |
 | Corollary 3 ($p_*=1$) | **VALID** |
 | Theorem 4 (change of the mean under relative entropy $\eta R$) | **VALID**, given [E], [C] |
 | Novelty | new as far as I can tell (Section 7) |
@@ -77,14 +77,25 @@ No gap was found. There are three editorial corrections (F1–F3 in Section 5); 
 
 ## 6. Simplifications
 
-**S1. Theorem 2 with a deterministic shift.** The random packets, (6.2), (6.3) and (6.5) can be avoided. Let $W=C_2\varepsilon R$ and $A=C_6\log\frac1\varepsilon$ as before. Let $G\in C_c^\infty(\mathbb R)$ be even, $0\le G\le1$, $G=1$ on $|s|\le1-\frac1A$, $G=0$ for $|s|\ge1+\frac1A$; $g(s)=G(s/W)$, $\hat g(\vartheta)=\frac1{2\pi}\int g(s)e^{-is\vartheta}ds$, let $c_0\in C_c^\infty(-1,1)$ be even with $c_0=1$ near $0$, and
-$$h(x)=\sqrt{C_0}\,\operatorname{Re}\int\hat g(\vartheta)c_0(\vartheta)e^{ix\cdot\xi(\vartheta)}d\vartheta .$$
-*Cost.* $h\in\mathcal H$ and $\|h\|^2=\pi C_0\int|\hat gc_0|^2\le\frac{C_0}2\int g^2\le1.1\,C_0W$. For $P'=\operatorname{law}(F+h)$ we have $H(P'|P)=\frac12\|h\|^2\le C_0W$, and (6.1) applies.
-*Shape.* $\int\hat g(\vartheta)e^{ix_2\vartheta}d\vartheta=g(x_2)$, and $|x\cdot\xi(\vartheta)-x_1-x_2\vartheta|\le2R\vartheta^2$ on $|x|\le2R$, $|\vartheta|\le1$. As $\hat g(\vartheta)=W\hat G(W\vartheta)$ and $R/W^2\to0$, uniformly on $D(2R)$, with all derivatives,
-$$h(x)=\sqrt{C_0}\cos(x_1)\,g(x_2)+o(1)\qquad(R\to\infty,\ \varepsilon\text{ fixed}).$$
-*Count.* On $\mathsf S=\{|x_2|\le(1-\frac1A)W\}$: $\frac{h^2}2+(\partial_1h)^2\ge\frac{C_0}2+o(1)$, $\partial_2h=o(1)$, $\partial_1^2h+h=o(1)$. The number $\mathcal T$ of the points of $\mathsf S$ with $F+h=\partial_1(F+h)=0$ has the mean
-$$\int_{\mathsf S}\frac{e^{-h^2/2-(\partial_1h)^2}}{\sqrt2\,\pi}\,\mathbb E\Big[|\partial_2(F+h)|\,|(\partial_1^2+1)(F+h)|\ \Big|\ F=-h,\partial_1F=-\partial_1h\Big]dx\le C(1+\sqrt{C_0})\,e^{-C_0/2}\,|\mathsf S|,$$
-because $\partial_2F$ is independent of $(F,\partial_1F)$ and $(\partial_1^2+1)F=\frac12F+$ an independent variable. Let $\mathsf O=\{x\in D(R):|x_2|\ge(1+\frac2A)W\}$. On the balls $B(x,r)$, $x\in\mathsf O$, $r$ fixed, we have $g=0$ for large $R$ (as $W/A\to\infty$), so $h=o(1)$ with all derivatives, and [C, Lemma 4.4] applies; the rest $\mathsf T$ has $|\mathsf T|\le12WR/A$. $\mathbb E\Lambda(F+h;D(R))\le C(1+\sqrt{C_0})R^2$. Steps 3 and 4 are then as in the file. (Test: $\sup|h/\sqrt{C_0}-\cos(x_1)g(x_2)|=0.060,\,0.008,\,0.0008$ for $q=0.1,\,0.01,\,0.001$; in the disc $R=360$, $W=90$ the shift with $C_0=8$ costs $0.91R$ and removes $0.90$ of $\kappa\cdot4WR$ components.)
+**S1. A complete short proof of Theorem 2, with a deterministic shift.** It does not use [C], the packets, (6.2)–(6.5), the length bound or the logarithm in $A$. For a solution $u$ and a closed disc let $n(x,r;u)$ be the number of components of $\{u=0\}\cap\bar D(x,r)$. $j$ is the first zero of $J_0$. In this proof $A\ge1$ (amplitude) and $\delta\in(0,1)$ are absolute constants, $0<\varepsilon\le\kappa/8$, $W=\frac{4\varepsilon}\kappa R\le\frac R2$, $r=\frac4\varepsilon$.
+
+*Shift.* Let $G\in C_c^\infty(\mathbb R)$ be even, $0\le G\le1$, $G=1$ on $[-1,1]$, $G=0$ outside $[-1-\delta,1+\delta]$, $\hat G(\tau)=\frac1{2\pi}\int G(s)e^{-is\tau}ds$; let $c_0\in C_c^\infty(-1,1)$ be real and even with $c_0=1$ near $0$, and
+$$h(x)=A\operatorname{Re}\int W\hat G(W\vartheta)c_0(\vartheta)e^{ix\cdot\xi(\vartheta)}d\vartheta .$$
+Then $h\in\mathcal H$ and $\|h\|^2=\pi A^2\int|W\hat G(W\vartheta)c_0(\vartheta)|^2d\vartheta\le\frac{A^2W}2\int G^2\le2A^2W$. Since $\int W\hat G(W\vartheta)e^{ix_2\vartheta}d\vartheta=G(x_2/W)$, $|x\cdot\xi(\vartheta)-x_1-x_2\vartheta|\le2R\vartheta^2$ for $|x|\le2R$, $|\vartheta|\le1$, and $R/W^2\to0$, we get for $R\to\infty$ and fixed $\varepsilon$, uniformly on $D(2R)$ and with all derivatives,
+$$h(x)=A\cos(x_1)\,G(x_2/W)+o(1).\tag{a}$$
+*It suffices to bound a mean.* Suppose that $\mathbb EN(R;F+h)\le(\kappa-2\varepsilon)\pi R^2$. By Markov's inequality $\mathcal A=\{N(R)<(\kappa-\varepsilon)\pi R^2\}$ has $\mathbb P\{F+h\in\mathcal A\}\ge\frac\varepsilon\kappa$. By the Cameron–Martin formula $\mathbb P\{F\in\mathcal A\}=\mathbb E\,\mathbf 1_{\mathcal A}(F+h)e^{-X-\|h\|^2/2}$ with $X\sim N(0,\|h\|^2)$. With $t^2=2\log\frac{2\kappa}\varepsilon$ we have $\mathbb P\{X>t\|h\|\}\le\frac\varepsilon{2\kappa}$, so
+$$\mathbb P\{F\in\mathcal A\}\ge\frac\varepsilon{2\kappa}e^{-t\|h\|-\|h\|^2/2}\ge\Big(\frac\varepsilon{2\kappa}\Big)^2e^{-\|h\|^2}\ge e^{-C\varepsilon R}\qquad(R\ge R_0(\varepsilon)).$$
+*Components in the strip* $\mathsf S=\{x\in D(R):|x_2|\le W\}$. At the highest point of a closed curve $\gamma\subset\mathsf S$ of $\{u=0\}$, $u=F+h$, we have $u=\partial_1u=0$. $F(x),\partial_1F(x),\partial_2F(x)$ are independent with variances $1,\frac12,\frac12$. By the Kac–Rice formula the mean number of such points is
+$$\int_{\mathsf S}\frac{e^{-h^2/2-(\partial_1h)^2}}{\sqrt2\,\pi}\,\mathbb E\big[|\partial_2u|\,|\partial_1^2u|\ \big|\ u=\partial_1u=0\big]dx\le C(1+A^2)e^{-A^2/2}|\mathsf S|$$
+for $R\ge R_0(\varepsilon)$, because $\frac{h^2}2+(\partial_1h)^2\ge\frac{A^2}2-o(1)$ on $\mathsf S$ by (a).
+*The other components.* Every other component $\gamma\subset D(R)$ of $\{u=0\}$ has a point $z_\gamma\in D(R)\setminus\mathsf S$ and contributes at least $1$ to $n(x,r;u)$ for all $x\in D(z_\gamma,r)$. So their number is at most $\frac1{\pi r^2}\int_En(x,r;u)dx$, $E=(D(R)\setminus\mathsf S)+D(r)$. A component of $\{u=0\}\cap\bar D(x,r)$ is a closed curve in the open disc (at most $r^2/j^2$ of them, by Faber–Krahn) or an arc with two end points on the circle. By Kac–Rice on the circle
+$$\mathbb En(x,r;F)\le\mathbb EN(r;F)+\tfrac r{\sqrt2}\le\kappa\pi r^2+r,\qquad\mathbb En(x,r;F+h)\le C(1+A)r^2\quad(|x|\le R+r);$$
+$\mathbb EN(r;F)\le\kappa\pi r^2$ follows by averaging over translates. If $x\in E$ and $|x_2|\ge(1+2\delta)W$, then $h=o(1)$ near $\bar D(x,r)$ by (a), and $\mathbb En(x,r;F+h)=\mathbb En(0,r;F)+o(1)$ uniformly: along any sequence $n$ converges almost surely, and the numbers of zeros on the circle converge almost surely and in mean, hence in $L^1$. The rest of $E$ has an area of at most $8\delta WR+o(R^2)$.
+*Sum.* $|\mathsf S|\ge3WR$ and $\kappa WR=4\varepsilon R^2$, so
+$$\mathbb EN(R;F+h)\le\kappa\pi R^2-\big(\kappa-C(1+A^2)e^{-A^2/2}\big)|\mathsf S|+\frac{\pi R^2}r+C(1+A)\delta WR+o(R^2)\le\kappa\pi R^2-9\varepsilon R^2+o(R^2),$$
+if first $A$ is chosen with $C(1+A^2)e^{-A^2/2}\le\frac\kappa{10}$ and then $\delta$ with $C(1+A)\delta\le\frac\kappa5$: $4(2.7-0.2)-\frac\pi4>9$. Since $9>2\pi$, this is less than $(\kappa-2\varepsilon)\pi R^2$ for $R\ge R_0(\varepsilon)$. $\square$
+
+(Test of (a) with a transition of width $W/3$ on both sides: $\sup|h/A-\cos(x_1)G|=0.060,\,0.008,\,0.0008$ for $R/W^2=1.1\cdot10^{-2},\,1.1\cdot10^{-3},\,1.1\cdot10^{-4}$. In the disc $R=360$ with $W=90$ and $A^2=8$: $\frac12\|h\|^2=0.91R$, and $0.90$ of $\kappa\cdot4WR$ components disappear, `simple_shift.txt`.)
 
 **S2.** Lemma 3.1 has the one-line proof of Section 2, (1).
 

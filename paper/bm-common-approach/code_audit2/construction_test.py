@@ -12,14 +12,13 @@ import numpy as np
 from scipy.special import gammaln
 from scipy.interpolate import CubicSpline
 from numpy.polynomial.legendre import leggauss
-rng = np.random.default_rng(7)
 
 # ---------- kernel of Lemma 2.2: psi = bump on (1,2)
-gM, wM = leggauss(400); M_ = 1.5+.5*gM; psi = np.exp(-1/(1-np.minimum(gM**2, 1-1e-16))); psi /= np.sum(psi*wM)*.5; wpsi = psi*wM*.5
+gM, wM = leggauss(200)
 def psi_f(t):
     y = 2*t-3; out = np.zeros_like(t); m = abs(y) < 1; out[m] = np.exp(-1/(1-y[m]**2)); return out/NORM
 NORM = np.sum(np.exp(-1/(1-np.minimum(gM**2, 1-1e-16)))*wM)*.5
-gp, wp = leggauss(300); ph = np.pi/4*(gp+1); wph = wp*np.pi/4
+gp, wp = leggauss(120)
 def b_exact(s):                               # b(s) = int_0^(pi/2) psi(|s| sin phi) sin phi dphi
     s = np.abs(np.atleast_1d(s)).astype(float); out = np.zeros_like(s)
     for i, x in enumerate(s):
@@ -32,23 +31,22 @@ def k_exact(s):                               # k(s) = int psi(M) arccosh(M/|s|)
             lo = max(1., x); m = lo+(2-lo)*(gp+1)/2; out[i] = np.sum(wp*(2-lo)/2*psi_f(m)*np.arccosh(np.maximum(m/x, 1)))
     return out
 # tables: k(s) + log s is smooth on [0,2];  b(s) s^2 as a function of 1/s for large s
-sg = np.concatenate([[1e-9], np.linspace(1e-4, 2, 4001)]); kl = CubicSpline(sg, k_exact(sg)+np.log(sg))
-bg1 = np.linspace(1, 4, 3001); bs1 = CubicSpline(bg1, b_exact(bg1)); q = np.linspace(1e-6, .26, 600); bs2 = CubicSpline(q, b_exact(1/q)/q**2)
+sg = np.concatenate([[1e-9], np.linspace(1e-4, 2, 1501)]); kl = CubicSpline(sg, k_exact(sg)+np.log(sg))
+bg1 = np.linspace(1, 4, 1501); bs1 = CubicSpline(bg1, b_exact(bg1)); q = np.linspace(1e-6, .26, 600); bs2 = CubicSpline(q, b_exact(1/q)/q**2)
 def k(s): s = np.abs(s); return np.where(s < 2, kl(np.minimum(s, 2))-np.log(np.maximum(s, 1e-300)), 0.)
 def b(s): s = np.abs(s); return np.where(s <= 1, 0., np.where(s < 4, bs1(np.clip(s, 1, 4)), bs2(1/np.maximum(s, 3.9))/np.maximum(s, 1)**2))
-def Bint(s): return BI(np.clip(s, 0, 60))     # int_0^s b
-ss = np.linspace(0, 60, 60001); BI = CubicSpline(ss, np.concatenate([[0], np.cumsum((b(ss[1:])+b(ss[:-1]))/2*np.diff(ss))]))
+ss = np.linspace(0, 60, 24001); BI = CubicSpline(ss, np.concatenate([[0], np.cumsum((b(ss[1:])+b(ss[:-1]))/2*np.diff(ss))]))     # int_0^s b
 
 if __name__ == '__main__':
     print('Curated by Paata Ivanisvili\n')
     # ---------- Lemma 2.2: Fourier side of |D|k = pi delta - b, i.e. 2 pi xi k^(xi) + b^(xi) = pi
-    g, w = leggauss(4000); s = 1+g; ws = w                                    # (0,2) for k
-    sb = np.linspace(0, 4000, 4000001)
+    g, w = leggauss(800); s = 1+g; ws = w                                    # (0,2) for k
+    sb = np.linspace(0, 400, 400001)
     for xi in (.13, .5, 1.7):
         kh = 2*(np.sum(ws*(kl(s)-0)*np.cos(2*np.pi*xi*s)) - np.sum(ws*np.log(s)*np.cos(2*np.pi*xi*s)))
         bb = b(sb)*np.cos(2*np.pi*xi*sb); bh = 2*np.trapezoid(bb, sb)
         print('Lemma 2.2: xi=%.2f  2 pi xi k^+b^ = %.7f  (pi = %.7f)' % (xi, 2*np.pi*xi*kh+bh, np.pi))
-    print('   int b = %.8f,  b >= 0: %s,  k-log(1/s) in [0, log 4]: %s' % (2*np.trapezoid(b(sb), sb)+2*b(np.array([4000.]))[0]*4000, bool(b(sb).min() >= -1e-12), bool(min(k(s)+np.log(s)) >= -1e-9 and max(k(s)+np.log(s)) <= np.log(4)+1e-9)))
+    print('   int b = %.8f,  b >= 0: %s,  k-log(1/s) in [0, log 4]: %s' % (2*np.trapezoid(b(sb), sb)+2*b(np.array([400.]))[0]*400, bool(b(sb).min() >= -1e-12), bool(min(k(s)+np.log(s)) >= -1e-9 and max(k(s)+np.log(s)) <= np.log(4)+1e-9)))
 
     # ---------- scale function (3.3)
     def make_L(c, l, A, Ap, L0):
@@ -58,84 +56,63 @@ if __name__ == '__main__':
             for cj, lj in zip(c, l): r = np.maximum(r, A*lj*(1+np.abs(x-cj)/(Ap*lj))**-2*np.minimum(1, np.abs(x)/abs(cj))**2)
             return L0+r
         return L
-    def build(name, Lam, LamL, Om, L, with_dt, sig, X, h, K):
-        """grid x in [-X,X]; outside [-X,X] the function L is treated as constant (= its limit L0)"""
-        n = int(round(2*X/h)); x = -X+h*(np.arange(n)+.5); Lx = L(x); L0 = L(np.array([1e9]))[0]
-        u = np.zeros(n); g_ = np.zeros(n)
-        for lam, Ll in zip(Lam, LamL): z = (x-lam)/Ll; u += k(z); g_ += b(z)/Ll
-        if with_dt:                                                            # singular part by exact cell integration of -log
-            for i0 in range(0, n, 2000):
-                xi_ = x[i0:i0+2000]; Z = (xi_[:, None]-x[None, :])
-                D = np.abs(Z)/Lx[None, :]; kk = np.where(D < 2, kl(np.minimum(D, 2)), 0.)*h
-                m = D < 2; a_ = np.abs(Z[m]); LL = np.broadcast_to(Lx, D.shape)[m]
-                F = lambda t: t*np.log(np.abs(t)/LL+1e-300)-t
-                kk[m] -= F(a_+h/2)-F(a_-h/2); u[i0:i0+2000] += kk.sum(1); g_[i0:i0+2000] += (b(D)/Lx[None, :]).sum(1)*h
-            tail = lambda e: (np.pi/2-Bint(np.minimum(e/L0, 60))) + np.where(e/L0 > 60, 0, 0)      # contribution of |t|>X with L = L0
-            g_ += tail(X-x)+tail(X+x)
-            e1, e2 = (X-x)/L0, (X+x)/L0; Kt = lambda e: KI(np.minimum(e, 2)); u += L0*(KI(2.)-Kt(e1)+KI(2.)-Kt(e2))
-        base = np.pi if with_dt else 0.                                       # |D|u = pi nu_Lambda + base - g
-        sigp = (g_.max()-base)/np.pi+1e-9; eta = np.pi*max(sigp, 1e-9)
-        dens = (base-g_+eta)/np.pi                                            # density of mu_0
-        assert dens.min() > -1e-9; assert sig > sigp
-        s1 = .5*(sig+eta/np.pi); a1 = s1-eta/np.pi
-        dN = dens+a1; edge = -X+h*np.arange(n+1); Ned = np.concatenate([[0], np.cumsum(dN*h)]); Ned -= np.interp(0., edge, Ned); Ned += .37
-        lo, hi = int(np.ceil(Ned[0])), int(np.floor(Ned[-1])); J = np.interp(np.arange(lo, hi+1), Ned, edge)   # jumps of [N]
-        rho = np.array([dN[0], dN[-1]])                                       # densities outside (constant there up to the tails of b)
-        # log|canonical product|: finite part, and two arithmetic progressions J[-1]+j/rho1, J[0]-j/rho0, j>=1
+    def build(name, Lam, LamL, Om, L, with_dt, sig, X, H, h, K):
+        """Smooth quantities (part of u from dt, g, N) on the coarse grid of step H; f on the grid of step h.  Outside [-X,X] L = L0."""
+        L0 = L(np.array([1e9]))[0]; m = int(round(2*X/H)); xc = -X+H*(np.arange(m)+.5); Lc = L(xc)
+        x = -X+h*(np.arange(int(round(2*X/h)))+.5); n = len(x)
+        def usmooth(y):                       # int k((y-t)/L(t)) dt, t in [-X,X] by exact integration of -log on cells, |t|>X with L = L0
+            D = np.abs(y[:, None]-xc[None]); r = D/Lc[None]; F = lambda t: np.where(t == 0, 0, t*np.log(np.abs(t)/Lc[None]+1e-300)-t)
+            v = np.where(r < 2, kl(np.minimum(r, 2))*H-(F(D+H/2)-F(D-H/2)), 0).sum(1); e1, e2 = (X-y)/L0, (X+y)/L0
+            return v+L0*(2*KI(2.)-KI(np.minimum(e1, 2))-KI(np.minimum(e2, 2)))
+        def gfun(y):
+            v = np.zeros(len(y))
+            for lam, Ll in zip(Lam, LamL): v += b((y-lam)/Ll)/Ll
+            if with_dt:
+                v += (b((y[:, None]-xc[None])/Lc[None])/Lc[None]).sum(1)*H; v += 2*BI(60.)-BI(np.minimum((X-y)/L0, 60))-BI(np.minimum((X+y)/L0, 60))
+            return v
+        gc = gfun(xc); base = np.pi if with_dt else 0.
+        u = CubicSpline(xc, usmooth(xc))(x) if with_dt else np.zeros(n)
+        for lam, Ll in zip(Lam, LamL): u += k((x-lam)/Ll)
+        sigp = (gc.max()-base)/np.pi; eta = np.pi*sigp; assert sig > sigp > 0
+        a1 = .5*(sig-sigp); s1 = sigp+a1; dN = np.maximum((base-gc+eta)/np.pi, 0)+a1          # N' = mu_0 + a_1
+        edge = -X+H*np.arange(m+1); Ned = np.concatenate([[0], np.cumsum(dN*H)]); Ned += .37-np.interp(0., edge, Ned)
+        J = np.interp(np.arange(np.ceil(Ned[0]), np.floor(Ned[-1])+1), Ned, edge); rho = (dN[0], dN[-1])
         pts = np.concatenate([Lam, J]); lp = np.zeros(n)
-        for p in pts: lp += np.log(np.abs(x-p)+1e-300)
-        lp += gammaln(1+(J[-1]-x)*rho[1])*-1 + gammaln(1+(x-J[0])*rho[0])*-1
-        lp -= x*0
-        # printed formula: -w = -u - pi h s, h s by exact integration of the piecewise linear s on [-X,X] plus the two periodic tails
-        # (pi h s)(x) = pv int s(t)/(x-t) dt + const;  int over a piece where s = s0 + m (t-t0):  computed on the grid cells
-        bp = np.unique(np.concatenate([edge, J])); Nb = np.interp(bp, edge, Ned)
-        mid = .5*(Nb[1:]+Nb[:-1]); fl = np.floor(mid); sl, sr = Nb[:-1]-fl-.5, Nb[1:]-fl-.5
-        hs = np.zeros(n); a, c_ = bp[:-1], bp[1:]; mm = (sr-sl)/(c_-a)
+        for p_ in pts: lp += np.log(np.abs(x-p_)+1e-300)
+        lp -= gammaln(1+(J[-1]-x)*rho[1])+gammaln(1+(x-J[0])*rho[0])
+        # pi h s, up to a constant: s is piecewise linear with break points at the coarse edges and at the jumps
+        bp = np.unique(np.concatenate([edge, J])); Nb = np.interp(bp, edge, Ned); fl = np.floor(.5*(Nb[1:]+Nb[:-1])); a, c = bp[:-1], bp[1:]
+        sl, sr = Nb[:-1]-fl-.5, Nb[1:]-fl-.5; mm = (sr-sl)/(c-a); hs = np.zeros(n)
         for i0 in range(0, n, 1000):
-            X_ = x[i0:i0+1000][:, None]; la = np.log(np.abs(X_-a[None])+1e-300); lc = np.log(np.abs(X_-c_[None])+1e-300)
-            hs[i0:i0+1000] = np.sum((sl[None]+mm[None]*(X_-a[None]))*(la-lc)-mm[None]*(c_-a)[None], 1)
-        T = 4000                                                              # periodic tails, T periods on each side
-        for side in (1, -1):
-            r = rho[1] if side > 0 else rho[0]; N0 = Ned[-1] if side > 0 else Ned[0]; frac = N0-np.floor(N0)
-            br = np.concatenate([[0.], ((1-frac if side > 0 else frac)+np.arange(T))/r])
-            v0 = frac-.5 if side > 0 else frac-.5
-            for j in range(T):
-                p0, p1 = br[j], br[j+1]
-                if side > 0: s0, s1_ = (v0, .5) if j == 0 else (-.5, .5)
-                else: s0, s1_ = (v0, -.5) if j == 0 else (.5, -.5)
-                if j < 60:
-                    A0, A1 = side*(X+p0), side*(X+p1); aa, cc = (A0, A1) if side > 0 else (A1, A0); sa, sc = (s0, s1_) if side > 0 else (s1_, s0)
-                    m_ = (sc-sa)/(cc-aa) if cc > aa else 0.; hs += (sa+m_*(x-aa))*(np.log(np.abs(x-aa)+1e-300)-np.log(np.abs(x-cc)+1e-300))-m_*(cc-aa)
-                else:                                                         # Taylor: int s/(x-t) over a full period = -(1/(12 r^2))/(x-t)^2 * side...
-                    tm = side*(X+.5*(p0+p1)); hs += (1/(12*r**2))/(x-tm)**2
-        lw = -u-hs
-        diff = lw-lp; I = np.abs(x) < .8*X; near = np.min(np.abs(x[:, None]-pts[None, :]), 1) > 2*h if len(pts)*n < 4e7 else np.ones(n, bool)
-        d = diff[I & near]; print('(%s) sigma=%.3f, sup g/pi-%d = %.4f = sigma\' ; jumps of [N]: %d, #Lambda = %d' % (name, sig, int(with_dt), sigp, len(J), len(Lam)))
-        print('    -w (formula) minus log|canonical product|: mean %.4f, max deviation %.1e   (range of -w: %.1f ... %.1f)' % (d.mean(), np.abs(d-np.median(d)).max(), lw[I].min(), lw[I].max()))
-        # bound (6.5): -w + P_1*u - sum log|x-lam| <= C + C2 log(2+|x|)
-        Pk = h/np.pi/((x[:2*int(20/h)+1]-x[int(20/h)])**2+1); P1u = np.convolve(u, Pk/Pk.sum(), 'same')
-        S = np.zeros(n)
+            y = x[i0:i0+1000][:, None]; hs[i0:i0+1000] = np.sum((sl+mm*(y-a))*(np.log(np.abs(y-a)+1e-300)-np.log(np.abs(y-c)+1e-300))-mm*(c-a), 1)
+        for side, r, N0 in ((1, rho[1], Ned[-1]), (-1, rho[0], Ned[0])):                        # tails: s is periodic outside [-X,X]
+            fr = N0-np.floor(N0); d0 = (1-fr if side > 0 else fr)/r
+            A, C, sA, sC = (X, X+d0, fr-.5, .5) if side > 0 else (-X-d0, -X, -.5, fr-.5)
+            for jj in range(41):
+                if C-A > 1e-12: q_ = (sC-sA)/(C-A); hs += (sA+q_*(x-A))*(np.log(np.abs(x-A)+1e-300)-np.log(np.abs(x-C)+1e-300))-q_*(C-A)
+                sA, sC = -.5, .5
+                A, C = (C, C+1/r) if side > 0 else (A-1/r, A)
+            jj = np.arange(4000)[:, None]; tm = side*(X+d0+(40.5+jj)/r); hs += np.sum(1/(12*r*r*(x[None]-tm)**2), 0)+1/(12*r)/(np.abs(tm[-1]-x)+.5/r)
+        lw = -u-hs; I = np.abs(x) < .75*X; srt = np.sort(pts); k_ = np.searchsorted(srt, x)
+        near = np.minimum(np.abs(x-srt[np.clip(k_, 0, len(srt)-1)]), np.abs(x-srt[np.clip(k_-1, 0, len(srt)-1)])) > .02
+        d = (lw-lp)[I & near]; print('(%s) sigma\' = (sup g - %s)/pi = %.4f, sigma = %.2f; %d points of Lambda, %d jumps of [N] in [-X,X]' % (name, 'pi' if with_dt else '0', sigp, sig, len(Lam), len(J)))
+        print('    log|O| by the formula (6.2) minus log|canonical product|: constant %.3f, max deviation from it %.1e;  range of log|O|: %.1f ... %.1f' % (np.median(d), np.abs(d-np.median(d)).max(), lw[I].min(), lw[I].max()))
+        mP = int(40/h); tt = h*np.arange(-mP, mP+1); Pk = 1/(1+tt**2); P1u = np.convolve(u, Pk/Pk.sum(), 'same'); S = np.zeros(n)
         for lam in Lam: z = np.abs(x-lam); S += np.where(z < 1, np.log(z+1e-300), 0)
-        E = lw+P1u-S; E = E[I]; print('    max of -w + P_1*u - sum_{|x-lam|<1} log|x-lam| = %.2f  (bound (6.5): C + C_2 log(2+|x|)); max of u = %.1f, min of u = %.1f' % (E.max(), u[I].max(), u[I].min()))
-        if Om is not None: print('    max of -w + Omega = %.2f, max Omega = %.1f; min over the peaks of (u - Omega) = %.1f' % ((lw+Om(x))[I].max(), Om(x).max(), (u-Om(x))[Om(x) > .5*Om(x).max()].min()))
-        # spectrum: f = O E, sampled with step h; DFT mass outside [0,sigma]
-        cx = np.concatenate([Lam, J]); cnt = np.searchsorted(np.sort(cx), x); sgn = (-1.)**cnt
-        a_e = (sig-s1)/K; lam_ = np.pi*a_e*x; Emod = (np.sin(lam_)/lam_)**K; f = sgn*np.exp(lp-lp.max())*Emod*np.exp(1j*np.pi*sig*x)
-        Ff = np.fft.fft(f); xi = np.fft.fftfreq(n, h); out = (xi < -.02) | (xi > sig+.02)
-        print('    spectrum: L2 mass of the DFT of f outside [-0.02, sigma+0.02]: %.1e of the total' % np.sqrt(np.sum(abs(Ff[out])**2)/np.sum(abs(Ff)**2)), flush=True)
-    gk, wk = leggauss(2000); kk_ = 1+gk; se = np.linspace(0, 2, 4001)
-    KIv = np.concatenate([[0], np.cumsum([(se[i+1]-se[i])/2*np.sum(leggauss(6)[1]*(kl(se[i]+(se[i+1]-se[i])*(leggauss(6)[0]+1)/2))) for i in range(4000)])])
+        E = (lw+P1u-S)[I]; print('    (6.5): max of log|O| + P_1*u - sum log|x-lambda| = %.2f, while u ranges over %.1f ... %.1f' % (E.max(), u[I].min(), u[I].max()))
+        if Om is not None: O_ = Om(x); print('    max of log|O| + Omega = %.2f, max Omega = %.1f' % ((lw+O_)[I].max(), O_.max()))
+        sgn = (-1.)**k_; ae = (sig-s1)/K; z = np.pi*ae*x; f = sgn*np.exp(lp-lp[I].max())*np.abs(np.sin(z)/z)**K*np.sign(np.sin(z)/z)**K*np.exp(1j*np.pi*sig*x)
+        Ff = np.fft.fft(f); xi = np.fft.fftfreq(n, h); out = (xi < -.03) | (xi > sig+.03)
+        print('    spectrum: relative L2 norm of the part of f^ outside [-0.03, sigma+0.03]: %.1e;  part in [sigma-0.1, sigma]: %.1e' % (np.sqrt(np.sum(abs(Ff[out])**2)/np.sum(abs(Ff)**2)), np.sqrt(np.sum(abs(Ff[(xi > sig-.1) & (xi <= sig)])**2)/np.sum(abs(Ff)**2))), flush=True)
+    se = np.linspace(0, 2, 4001); KIv = np.concatenate([[0], np.cumsum((kl(se[1:])+kl(se[:-1])+4*kl((se[1:]+se[:-1])/2))/6*np.diff(se))])
     KI0 = CubicSpline(se, KIv); KI = lambda e: KI0(e)-(np.asarray(e)*np.log(np.maximum(e, 1e-300))-e)
     # ---------- examples
-    X, h = 1500., .05
-    cs = [60., 150., 400., -90., -300.]; hs_ = [6., 10., 16., 7., 12.]
-    Om = lambda x: np.max([np.maximum(0, H-np.abs(x-c)) for c, H in zip(cs, hs_)], 0)
-    L = make_L(cs, [2*H for H in hs_], 2., 8., 6.)
-    build('A', np.array([]), [], Om, L, True, .9, X, h, 6)
-    base = [t for t in np.arange(-900, 900, 5.)+.3]; cl = []
-    for c, l in ((80., 4.), (200., 8.), (-150., 6.), (520., 12.)): cl += list(np.linspace(c-l/2, c+l/2, int(2*l)))
-    Lam = np.sort(np.array(base+cl)); cc = [80., 200., -150., 520.]; ll = [12., 24., 18., 36.]
-    LB = make_L(cc, ll, 2., 8., 12.)
-    build('B', Lam, LB(Lam), None, LB, False, .75, X, h, 6)
-    LC = make_L(cs+cc, [2*H for H in hs_]+ll, 2., 8., 12.)
-    build('C', Lam, LC(Lam), Om, LC, True, 1.2, X, h, 6)
+    X, H, h = 700., .5, .1
+    cs = [40., 110., 260., -70., -200.]; hs_ = [5., 9., 14., 6., 11.]
+    Om = lambda x: np.max([np.maximum(0, H_-np.abs(x-c)) for c, H_ in zip(cs, hs_)], 0)
+    build('A', np.array([]), [], Om, make_L(cs, [2*t for t in hs_], 2., 6., 5.), True, .9, X, H, h, 8)
+    base = list(np.arange(-430, 430, 5.)+.3); cl = []
+    for c, l in ((60., 3.), (150., 6.), (-110., 5.), (330., 9.)): cl += list(np.linspace(c-l/2, c+l/2, int(2*l)))
+    Lam = np.sort(np.array(base+cl)); cc = [60., 150., -110., 330.]; ll = [9., 18., 15., 27.]
+    LB = make_L(cc, ll, 2., 6., 10.); build('B', Lam, LB(Lam), None, LB, False, .8, X, H, h, 8)
+    LC = make_L(cs+cc, [2*t for t in hs_]+ll, 2., 6., 10.); build('C', Lam, LC(Lam), Om, LC, True, 1.3, X, H, h, 8)

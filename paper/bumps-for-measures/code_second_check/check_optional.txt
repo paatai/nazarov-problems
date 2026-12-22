@@ -1,0 +1,6 @@
+(1) largest relative error of the identity: 5.6e-15
+(2) largest quotient (must be <= 1): 1.000000; monotonicity violations: 0
+(3) theta = 1 + log+: sup in the condition (proof: <= 2): p=1.1,n=1: 1.849 p=1.1,n=2: 1.272 p=1.5,n=1: 1.533 p=1.5,n=2: 1.140 p=2.0,n=1: 1.326 p=2.0,n=2: 1.065
+(4) p=1.2: sup up to depth 20, 60, 150: 5.010 5.010 5.010
+(4) p=1.5: sup up to depth 20, 60, 150: 1.966 1.966 1.966
+(4) p=1.8: sup up to depth 20, 60, 150: 1.854 1.854 1.854

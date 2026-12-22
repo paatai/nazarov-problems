@@ -63,7 +63,7 @@ Read: the full text of Nazarov's paper, Lust-Piquard 1997 (last section), Verrea
 * **F4.** Section 9 and `MAIN_READY.txt`: "true up to a logarithm(ic factor)" → "true up to a power of the logarithm, with an exponent that depends on $c$" (here $\gamma/2\ge7.1$).
 * Optional. R1: say that (D) of the source gives (D) of the text with every $c'<c$. R2: say that by Proposition 6 the Bessel inequality is needed in Theorem 1 as well. R3: all $(a_j)\in\ell^p$, $p<2$, are covered, with $\lVert F\rVert\le C(c,p)\lVert a\rVert_p$; this contains the last statement of item (viii) on the sheet of N141.
 
-## 7. Addition (mine; it needs a second reader before it goes on a sheet)
+## 7. Addition (mine; a second proof is mentioned in Section 10)
 
 **"Almost largeness" at a polylogarithmic cost.** Let $X$ satisfy (B) and (D) with constant $c$, $a_j\ge0$, $\sum a_j^2\le1$, $z_j\in E$, $0<s\le\frac12$. Then some $F\in X$ with $\lVert F\rVert\le C(c)(\ln\frac1s)^{\gamma(c)/2}$ has $\lvert z_j+F_j\rvert\ge a_j$ for all $j$ outside a set $S$ with $\sum_Sa_j^2\le s$.
 
@@ -80,3 +80,21 @@ This holds for normed spaces too (no limit is taken). It replaces the bound $C_1
 ## 9. Files
 
 `code_audit_A/`: `common.py`, `t1_potential.py`, `t2_lemmaA.py`, `t3_iteration.py`, `t4_theorem5.py`, `t5_prop6.py`, `t6_constants.py`, `t7_almost.py`, `t8_sidon.py` (Section 4(d)), with outputs `*.out`.
+`t9_second_proof.py` (Section 10) was written after the blind reconstruction had been opened.
+
+## 10. After the verdicts: the second proof (blind reconstruction, opened at 04:11 PT)
+
+Sections 1–9 were saved at 04:10 PT (md5 `5a4034af8dca2042820e769b88476640`; since then only the title of Section 7 and the last line of Section 9 were changed). `blind_reconstruction_A.md` finds all claims VALID, with complete proofs of its own. I read them line by line as a third reader; no objection.
+
+**A different and simpler proof of Theorem 1.** It uses $D_\alpha(F)=\sum_j(K\alpha_j-\lvert z_j+F_j\rvert)_+^2$ with $K=4/c^2$. For $\lvert x\rvert\le T$,
+$$\tfrac12\bigl[(T-\lvert x+h\rvert)_+^2+(T-\lvert x-h\rvert)_+^2\bigr]\le(T-\lvert x\rvert)^2+\lvert h\rvert^2-2T(\lvert h\rvert-\lvert x\rvert)_+,$$
+and for $\lvert x\rvert>T$ the left side is at most $\lvert h\rvert^2$. With $h=\pm(Kw)^{1/2}f$, $w=\sum_B\alpha_j^2$, one step of norm $(Kw)^{1/2}$ lowers $D_\alpha$ by $Kw$. No Cauchy–Schwarz inequality is needed; so the ratio of the levels is $4/c^2$ and not $2+16/c^2$. The rest is the same iteration. (Tests: `t9_second_proof.py`.)
+
+**What it adds; checked by me.**
+* *Exponent.* $\gamma=2\ln(4/c^2)/\ln\frac32$ is enough, and even every $\gamma>2+4\log_2\frac1c$ (its Remark 3.3). Details: for $K>2/c^2$ and $h=\pm Kcw^{1/2}f$ the gain is $\mu w$, $\mu=K(Kc^2-2)$. Let $1<q<2$, $V_s=\exp(-q^s)$. The stage $s$ costs at most $C_2K^{-s}V_s^{1-q/2}$. The index $j$ is settled when $C_2V_s^{1-q/2}\le\frac12a_j$ (then also $V_s<a_j^2$), that is, for $q^s\ge C_3\ln\frac e{a_j}$, and the loss is $K^s\le(C_4\ln\frac e{a_j})^{\ln K/\ln q}$. For $K\downarrow2/c^2$, $q\uparrow2$ the exponent $2\ln K/\ln q$ tends to $2+4\log_2\frac1c$. For $c=1$ every $\gamma>2$ is enough, as in Nazarov's proposition for $U(\mathbb T)$. So the bracket in F4 is superseded: the power of $\ln m$ in Corollary 3 can be any number greater than $1+2\log_2\frac1c$.
+* *Almost largeness.* Its Lemma 3 with $F=0$, $\alpha=a$, $v=s$ gives, for $\sum a_j^2\le1$ and $0<s<1$, an $F$ with $\lVert F\rVert\le8c^{-3}s^{-1/2}$ and $\lvert z_j+F_j\rvert\ge a_j$ outside a set of mass at most $s$: for every $s$ better than the bound $C_1c^{-3}s^{-2}\log\frac2s$ of item (vi) on the sheet of N141 (the second bound there, for complex scalars, is better when $c$ is small). Its inequality (i)$_s$ gives $\lVert F\rVert\le C(\ln\frac es)^{\gamma/2}$. So my addition in Section 7 has a second, independent proof.
+* *Constants.* $C(1)\approx10^5$ instead of $10^{19}$; Theorem 5 with $2.4/(k\beta^2)$; another example for Proposition 6.
+
+**`ADDENDUM_A.md`** (constructor, 04:05 PT), Corollary 2′: if $\sum_ja_j^2(\ln(ej))^\gamma<\infty$ for some enumeration, the problem is solvable. VALID: $a_j'=\max(a_j,\frac1j)$ satisfies $\ln\frac e{a_j'}\le\ln(ej)$.
+
+**Wording for the sheets.** In Section 8 replace "One can take $\gamma=2\ln(2+16c^{-2})/\ln\frac32$" by "Every $\gamma>2+4\log_2\frac1c$ is possible; $C$ then depends on $c$ and $\gamma$". I recommend the second proof for the sheet.

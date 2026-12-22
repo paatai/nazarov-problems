@@ -35,3 +35,9 @@ Heights: a peak $y$ of $u$ belongs to the class $h$ if $e^{-2h}\le|u(y)|\le e^{-
 **H9.** For every $\eta>0$ there is $h_0$ such that the number of the peaks with $|f-\ell|\le e^{-h_0}$ (and $\ge e^{-\kappa_1L^q}$ for the ensembles) in the cells of $\mathcal C$ is at most $\eta|\mathcal C|$ outside an event of probability $Ce^{-|\mathcal C|}$. Classes $h=2^jh_0$ with densities $\eta h^{-1/2}$.
 
 **H10.** For the ensembles the number of the peaks with $|f-\ell|<e^{-\kappa_1L^q}$ is at most $\eta L^m$ outside an event of probability $Ce^{-cL^m}$. ($\mathbb S^m\subset\mathbb R^{m+1}$, $\mathbb T^m\subset\mathbb R^{2m}$; H6 for a system of $M$ polynomial equations in $\mathbb R^M$ of degree $O(L^q)$.)
+
+## 4. The strip fields (Claim E) and the lower bound in Claim C
+
+**H11.** For the fields of Claim E take $\rho_h=A_4\sqrt h$ with a large constant $A_4$ in the place of $r_h$ and of $\rho$ in H5–H8, and trigonometric polynomials $\ell_x\in\mathcal L_t$, $t\le C(\frac23)^l\rho_hh$, with $\ell_x(x'/4\rho_h)=\delta_{xx'}$ on $\mathbb T^m$ in the place of the algebraic ones (H1 instead of H2). H7 holds for them with the same bound for the norms. The functions $e^{-(z-x)\cdot(z-x)}\lambda(z)^2$, $\lambda(z)=\ell_x(z/4\rho_h)$, times $1$ or a linear factor, have norms at most $e^{\epsilon h}$ in the Cameron–Martin space.
+
+**H12.** Let $T_d$ be the Chebyshev polynomial of even degree $d\ge4$. If $G$ is continuous on $B$, $0$ is a regular value, and $|G(x)-\sum_iT_d(\sqrt m\,x_i)+m-\frac12|<\frac12$ on $B$, then $N(G;B)\ge(\frac d2-1)^m$.

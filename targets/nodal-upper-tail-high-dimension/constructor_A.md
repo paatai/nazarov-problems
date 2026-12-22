@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # The upper tail of the number of nodal components at the speed of the volume, in every dimension (N095)
 
-Constructor A, target `nodal-upper-tail-high-dimension`. Tuesday 22 December 2026, started 02:54 PT, this version 04:30 PT.
+Constructor A, target `nodal-upper-tail-high-dimension`. Tuesday 22 December 2026, started 02:54 PT, this version 04:15 PT.
 
 **STATUS: PROVED (claimed; audit and blind reconstruction pending).**
 
@@ -466,7 +466,7 @@ With the lower tail (item (11) of the sheet, speed $R^m$) and the lower bound fo
 
 ```latex
 \item[(30)] \emph{The upper tail at the natural speed in every dimension.} Let $m\ge2$ and $\ell\in\R$.
-(a) Let $F$ be a field as in (26) (spectral density between two Gaussians, for instance the Bargmann--Fock field) or a field $q*W$ that satisfies the two conditions displayed or stated at the beginning of (25), and let
+(a) Let $F$ be a field as in (26) (spectral density between two Gaussians, for instance the Bargmann--Fock field) or a field $q*W$ as in the first part of (25) ($q$ analytic in a strip and $\int e^{-b|\xi|}|\hat q(\xi)|^{-2}d\xi<\infty$ for some $b$), and let
 $S\ni0$ be a bounded open convex set. For every $\varepsilon>0$ there are $c,C>0$ and $R_0<\infty$ with
 \[
 \P\{N_S(R;F-\ell)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^m}\qquad(R\ge R_0).
@@ -475,7 +475,7 @@ With the lower tail of (11) and (16) this gives $\P\{|N_S(R;F-\ell)-\nu(\ell)\op
 in part (a) of the Problem; for the Bargmann--Fock field the order $R^m$ is exact in both directions. The same upper tail, and with (16) the same two-sided bound, holds at the level $0$ and for cubes for the
 stationary fields of (28) with a bounded, compactly supported spectral density that is bounded below on some ball.
 (b) For Kostlan's ensemble, with $V_n=\operatorname{vol}(\mathbb S^m)n^{m/2}$, $\P\{|N(f_n-\ell)-\nu_{BF}(\ell)V_n|>\varepsilon V_n\}\le Ce^{-cn^{m/2}}$ for all $n\ge1$; the
-order $n^{m/2}$ is exact for the upper tail by (27), and for the lower tail at the level $0$ by (8). For all ensembles of (28) on $\mathbb T^m$ and $\mathbb S^m$, $\P\{|N(f_T-\ell)-\E N(f_T-\ell)|>\varepsilon T^m\}\le Ce^{-cT^m}$ for all $T\ge1$; for random trigonometric polynomials
+order $n^{m/2}$ is exact, at the level $0$ in both directions by (8) and (27). For all ensembles of (28) on $\mathbb T^m$ and $\mathbb S^m$, $\P\{|N(f_T-\ell)-\E N(f_T-\ell)|>\varepsilon T^m\}\le Ce^{-cT^m}$ for all $T\ge1$; for random trigonometric polynomials
 with flat coefficients on a cube, a ball or an annulus, and for the band-limited ensembles of (19) with $V=0$ on $\mathbb S^m$, the mean is $(\nu\operatorname{vol}(M)+o(1))T^m$ at the level $0$. So part (b) of the
 Problem holds for these ensembles in every dimension.
 (c) \emph{The cost of many components in one ball.} For the Bargmann--Fock field on $\R^m$ and $B=\{|x|<1\}$ there are $c,C,p>0$ with

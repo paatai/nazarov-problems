@@ -19,7 +19,7 @@ Curated by Paata Ivanisvili
 | Theorem 3(i) | VALID; C′ depends on C only |
 | Theorem 3(ii) | VALID |
 
-All proofs are complete and self-contained, except for the cited theorem in 2(b).
+All proofs are complete and self-contained, except for the cited theorem in 2(b), which I compared with the source (Section 8). No statement needs a correction.
 
 ## 2. Lemmas
 
@@ -138,10 +138,28 @@ So log T_p(n,δ) ≥ log(1−2δ) + κ, and
 
 ## 7. Tests of the statements
 
-- *Degenerate cases.* n = 1: κ(1) = 1 and π = p; all claims are true. 𝒞 with two elements: κ(𝒞) can be every number from 1 to κ(n), and nothing changes. p = 1: one trace is enough, and the bounds of Theorem 1 are consistent with this.
+- *Degenerate cases.* n = 1: κ(1) = 1 and π = p, and Theorem 1 says (1−2δ)/p ≤ T ≤ 1 + 16(2+log(1/δ))/p, which is true. κ(𝒞) = 1: the lower bound uses only that an empty trace carries no information. p = 1: π = 1 and one trace is enough.
+- *Role of the padding.* In Theorems 2 and 3(ii) the lower bound of Theorem 1 for length n itself is not enough: if np is much larger than κ(n), then π is close to 1. The words must differ in a short piece of length m only. This is Lemma 3 with h > 0.
 - *Sharp case.* For 𝒞 = {01, 10} one has κ = 2 and π = p², and the total variation distance of T traces is exactly 1 − (1−p²)^T. So the lower bound of Theorem 1 has the right order there.
 - *Numbers.* κ(n) = 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 6 for n = 1,…,16 (exhaustive search). The identities in Lemma 1 and in the estimator were checked exactly for all words up to length 6. The bound of Lemma 3 was checked in exact fractions, with and without padding. The function X̂ was simulated for n = 3, 4, 5 at the number of traces given in Theorem 1. Script and output: `code_blind_A/check_blind_A.py`, `code_blind_A/check_blind_A_output.txt`. This is evidence only.
 
-## 8. Literature
+## 8. Literature (searched after the proofs were written)
 
-To be done after this version.
+**The imported theorem.** M. Dudík, L. J. Schulman, J. Combin. Theory Ser. A 103 (2003), 337–348. Definition 2: S(k) is the least n for which there are different x, y of length n with N(w,x) = N(w,y) for all w of length at most k; binary words suffice. Theorem 4: S(k) ≤ exp((3+o(1))/(2 log 3) · log² k). This is what the statements quote. The authors also give an explicit bound for k ≥ 5. With it, S(k) ≤ exp(2(log k)²) for all k ≥ 5, so c = 0.3 is possible in Theorem 2(b).
+
+**What was known.**
+- *Upper bound of Theorem 1.* The method is known: estimate the deck from the traces. A. McGregor, E. Price, S. Vorotnikova (ESA 2014, Section 4) do this for p ≥ c√(log n/n). F. Ban, X. Chen, A. Freilich, R. Servedio, S. Sinha (FOCS 2019, arXiv:1904.05532, Theorem 4) do it for every p: O(k ξ^{−2} p^{−2k}) traces give the normalized k-deck with error ξ. With k = κ(n) and ξ of order 1/C(n,κ) this is the bound of Theorem 1 with p^{−2κ} in place of 1/π ≤ p^{−κ}/(C(n,κ)(1−p)^{n−κ}). Theorem 1 gains the factor 2 in the exponent, because it uses the variance of the estimator.
+- *Link between the two problems.* Z. Chase (STOC 2021, arXiv:2007.12097, Section 2, and a talk of 2022) says that the two problems are closely connected, and that the proof for trace reconstruction with p ≈ n^{−1/2} also gives the bound κ(n) = n^{1/2+o(1)}. This is a remark on the proofs. Theorem 1 turns it into an implication between the results.
+- *Bounds for κ(n).* exp(c√(log n)) ≤ κ(n) ≤ (2√(log 2) + o(1))√n (Dudík–Schulman; Foster–Krasikov, after Krasikov–Roditty). The bounds for the order are unchanged in papers of October 2026.
+- *Lower bounds for T_p.* n^{3/2−o(1)} for fixed p (Chase). An unrefereed preprint of October 2026 (DOI 10.83295/x4x9-capg) has n^{c log log n} for fixed p, also for p → 0. For p = n^{−a} Theorem 2 is much stronger.
+
+**Not found:** the exponent κ(n) in Corollaries 1 and 2, the lower bound (1−2δ)/π, Theorem 2 and Theorem 3. So they are new as far as I can tell. The proofs are short, and the lower bound is an observation that experts may know.
+
+Searches: arXiv (trace reconstruction with deck, retention or deletion probability; k-deck; trace reconstruction and lower bound; deletion channel and worst case), eight web searches. No result showed text from this repository.
+
+## 9. Remarks (optional, not needed for the verdicts)
+
+1. **When are the hypotheses of Theorem 3 possible?** In (ii), κ(m) = O(√m) forces γ ≤ 1/2; for γ > 1/2 the statement is true but empty. In (i), α = 0 is impossible for every β, by Theorem 2(b) with p = 1/n.
+2. **Theorem 3(i) needs its hypothesis only for 1/n ≤ p ≤ n^{−1/2}.** The proof uses one value, p = κ(n)/(e²n), with κ(n) ≥ 8. By the theorem of Krasikov and Roditty, κ(n) ≤ (16/7)√n + 5, so p ≤ n^{−1/2}(16/7 + 5/√n)/e² < n^{−1/2}. In this range the hypothesis is true with α = β = 1: Theorem 1 with π ≥ C(n,κ)p^κ(1−p)^{n−κ}, p^{−κ} ≤ n^κ and (1−p)^{−n} ≤ e^{2np} ≤ e^{2√n} gives log T_p(n,1/3) = O(√n log 2n) = O(p^{−1} log 2n). So every α < 1 in this range alone would improve the exponent 1/2 in the k-deck problem.
+3. **The two problems are equivalent at one value of p, up to a logarithm.** Let κ = κ(n) ≥ 8 and p = κ/(e²n). Then κ − log 3 ≤ log T_p(n,1/3) ≤ C κ log 2n with an absolute constant C. The lower bound is in the proof of Theorem 3(i); the upper bound is the computation in remark 2, with 2np = 2κ/e².
+4. **Known bounds in the form of Theorem 3(i).** An unrefereed preprint (A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073) has log T_p(n) ≤ p^{−7/3}(log₂ n)^{O(1)} for all p; a later unrefereed one replaces p^{−7/3} by p^{−1}. By Theorem 3(i) the power p^{−1} corresponds to κ(n) ≤ √n (log n)^{O(1)}. So a power better than p^{−1} would improve the bound for the k-deck problem as well.

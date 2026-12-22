@@ -1,0 +1,8 @@
+height of the profile 0.1152, largest slope 1
+psi: min 3.200725e-04 max 7.327611e-04; direct integral min 3.058187e-04 max 7.185326e-04
+max |(psi - mean) - (direct - mean)| = 4.06e-08
+first Fourier coefficient of psi: 1.016928e-04 (positive), second: 1.29e-05
+c_6 = mean psi'^2 = 5.4404e-08
+tau = 0.1: residual on the true boundary 4.4e-10 (size of h there 1.7e-02); max|m - tau psi|/tau^2 = 5.48e-04; gain of length / (tau^2 c_6 / 2) = 1.1546
+tau = 0.3: residual on the true boundary 1.4e-06 (size of h there 5.2e-02); max|m - tau psi|/tau^2 = 5.81e-04; gain of length / (tau^2 c_6 / 2) = 1.5305
+tau = 1.0: residual on the true boundary 5.1e-03 (size of h there 1.7e-01); max|m - tau psi|/tau^2 = 6.88e-04; gain of length / (tau^2 c_6 / 2) = 3.7380
