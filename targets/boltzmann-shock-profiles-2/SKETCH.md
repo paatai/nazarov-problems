@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N183, second attempt: shock profiles for the Boltzmann equation itself (hard spheres). SKETCH
 
-Started 04:34 PT, first version written in the first hour, Tuesday 22 December 2026. Nothing below is claimed as proved.
+Started 04:34 PT, first version written in the first hour, Tuesday 22 December 2026. This file is the plan; the proof is in `constructor_A.md`. All kill tests K1-K4 were passed; (M0)-(M4) are Propositions 5.3-5.5 there.
 
 Notation: v = (xi, v') in R x R^2, f >= 0 solves xi d_x f = Q(f,f), Q = hard spheres, kernel |v-v_*| d sigma/(4 pi).
 Fluxes: j = int xi f, P = int xi^2 f, E = int xi |v|^2 f, constant in x. c_0 := E - P^2/j > 0 for a shock.

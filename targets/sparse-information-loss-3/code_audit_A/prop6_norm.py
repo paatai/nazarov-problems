@@ -12,9 +12,9 @@ def polar(c,r0,r1,nr,na,sub=3):
             rr=np.sqrt(e[i]**2+(np.arange(sub)+.5)/sub*(e[i+1]**2-e[i]**2)); tt=t[j]+(np.arange(sub)+.5)/sub*(t[j+1]-t[j])
             sp=np.array([[c[0]+a*np.cos(b),c[1]+a*np.sin(b)] for a in rr for b in tt]); P.append(sp.mean(0)); A.append((e[i+1]**2-e[i]**2)*(t[j+1]-t[j])/2); S.append(sp)
     return P,A,S
-def build(N,om,na=24,nr=3,sub=3):
-    m=N; rho=.01*10; n=2; q=2.; al=n+q/2; de=1./N**2      # rho=1/10 instead of 1/100 (only constants change)
-    L0=5+int(np.ceil(np.log2(N))); I=range(2,m-L0+1) if m-L0>=2 else range(2,3)
+def build(N,om,na=16,nr=2,sub=3):
+    # N peaks at the levels 2,...,N+1; the core lies L0 levels below them (in the audited file: m=N levels, N-L0-1 peaks; same up to constants)
+    rho=.1; n=2; q=2.; al=n+q/2; de=1./N**2; L0=5+int(np.ceil(np.log2(N))); m=N+1+L0; I=range(2,N+2)
     P=[];A=[];S=[];W=[]
     s0=lambda r: np.where(r<=2.**-m,4.**m,np.where(r<=1,1/(N*np.maximum(r,1e-300)**2),1./N))
     peaks={i:np.array([0,2.**-i]) for i in I}

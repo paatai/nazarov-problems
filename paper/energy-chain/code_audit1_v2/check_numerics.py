@@ -27,3 +27,14 @@ for dt in (0.02, 0.01):
                 j = np.nonzero(u > .5)[0].max(); pos[tt] = j + (u[j] - .5)/(u[j] - u[j + 1])
     print(f"dt={dt}: peak at sites 100, 200, 300: {peak[100]:.7f} {peak[200]:.7f} {peak[300]:.7f}; front speed {(pos[200.0] - pos[100.0])/100:.6f}; "
           + "largest window averages for n=4,8,16,32: " + ", ".join(f"{win[k]:.4f}" for k in win))
+
+# the largest value of Section 11: initial values of version 1 (code/chain_numerics.py), f = 1, own integrator
+rec = np.array([1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.4119, 0.0001, 0.9784, 0, 0.9999, 0.0659, 0.9965, 0.0785, 0.9607, 0.189])
+dt, u, best = 0.0005, np.zeros(140), (0, 0, 0)
+u[:rec.size] = rec
+for i in range(int(12/dt)):
+    k1 = rhs(u); k2 = rhs(u + dt/2*k1); k3 = rhs(u + dt/2*k2); k4 = rhs(u + dt*k3)
+    u = u + dt/6*(k1 + 2*k2 + 2*k3 + k4)
+    j = int(np.argmax(u[:100]))
+    if u[j] > best[0]: best = (u[j], j, (i + 1)*dt)
+print(f"largest value: {best[0]:.7f} at site {best[1]}, t = {best[2]:.4f}")

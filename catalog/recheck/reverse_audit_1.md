@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Reverse status audit 1: what is missing for "solved"?
 
-SECOND VERSION, 22 December 2026, 06:42 PT (first version 06:22 PT). Problems N010 N013 N017 N027 N028 N047 N051 N052 N053 N054 N055 N058 N060 N066 N069 N082 N084 N088 N089 N091 N093. Rules: `RULES_REVERSE.md`. No progress is claimed here. No sheet and no index entry was changed.
+FINAL VERSION, 22 December 2026, 06:43 PT (first version with the table 06:22 PT). Problems N010 N013 N017 N027 N028 N047 N051 N052 N053 N054 N055 N058 N060 N066 N069 N082 N084 N088 N089 N091 N093. Rules: `RULES_REVERSE.md`. No progress is claimed here. No sheet and no index entry was changed.
 
 Grades: **A** = nothing missing in a fair reading; **B** = one lemma away, with a concrete idea; **C** = serious open problem, no idea; **K** = only constants or closed forms.
 
@@ -70,7 +70,7 @@ State of the new files of today (06:45 PT): "both checks" = hostile audit and bl
 
 **N047.** (1) A precise conjecture. (2) True for s < 4/3+η_d. (3) The other s. (4) For non-integer s it is enough to prove N052(a). For s = 1 the limit measure can be a line, and one needs a stability theorem for lines and the classification of 1-reflectionless measures in ℝ³ without a lower mass bound. No idea for s = 1.
 
-**N051 and N052(b).** (1) Precise. (2) True for n = d−1. For 2 ≤ n ≤ d−2 true under several conditions; a counterexample must have a singular set of dimension at least n−1+α (both checks). (3) Flatness for n = 2, d = 4. (4) C. The open case is reduced to one configuration: the singular set contains a line on which the potential is affine and extremal, and one has to exclude regular sheets that dip below this affine function. No tool is known, because |x|^{1−n} is not harmonic in codimension ≥ 2.
+**N051 and N052(b).** (1) Precise. (2) True for n = d−1. For 2 ≤ n ≤ d−2 true under several conditions; a counterexample must have a singular set of dimension at least n−1+α (both checks). (3) Flatness for n = 2, d = 4. (4) C. The open case is reduced to one configuration: the singular set contains a line on which the potential is affine and extremal, and one has to exclude regular sheets that dip below this affine function. No tool is known, because |x|^{1−n} is not harmonic in codimension ≥ 2. *Side remark:* the conditional results are stated for "good" pairs (d ≤ 11 or min(n,d−n) ≤ 3). They use the positive form of the Riesz energy; so they should carry over to the larger set of positive pairs (d ≤ 53 or min(n,d−n) ≤ 13). Nobody has checked this.
 
 **N052(a), s ≥ 3/2.** (3) The smallest missing lemma for 4/3 ≤ s < 2 is the "plane lemma": scales at which μ looks like a 2-plane contribute at most half of the energy. With it part (a) would be complete for d = 3. (4) C. The answer may even be no. Flat discs of size T and density T^{−2/3} are in equilibrium in a quadratic field, and hierarchies of such discs are not excluded for s > 4/3 (heuristic remark in part A3). First test: two generations of discs in ℝ³ for s = 1.8.
 
@@ -93,4 +93,9 @@ State of the new files of today (06:45 PT): "both checks" = hostile audit and bl
 1. *Status changes that need only a decision and the running checks:* N013 and N028 (open-ended questions, grade A). For N084 one sentence on the sheet: the question proper, (a), is solved in the literature.
 2. *Wording after the running checks:* N058 "for every s if d ≤ 51".
 3. *Constructors with a real chance today:* N054 on Lipschitz graphs (one page, then a decision between A and B), N066 (any exponent above 1), N052(a) and N047 for s < 3/2 (certificate for (RF)), N053 (sketch exists).
-4. *Not today:* N010, N017, N051, N055, N060, N069, N088, N089, N091, N093.
+4. *Cheap extension, unchecked:* the conditional results of N051 and N052(b) from good pairs to positive pairs.
+5. *Not today:* N010, N017, N051, N055, N060, N069, N088, N089, N091, N093.
+
+## Files
+
+`code_reverse_audit_1/null_forms_lp.py` and `.txt`: the linear programme mentioned under N058 (grid test, proves nothing; about three minutes, one process). It reproduces two proved facts: (13,400) is feasible with simple poles and not without, and (31,91) is infeasible.

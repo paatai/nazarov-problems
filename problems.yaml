@@ -3007,7 +3007,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that resolves the crossings in the band, plus an exponentially small separable harmonic of order n/28 that draws extra ovals in the polar caps); for every such n >= 2128 this beats (n/2)(n/2+1), so there are nonsingular harmonics of degree 2k with more than k^2+k+1 nodal domains (e.g. degree 2268: at least 1,287,577 > 1,287,091), which disproves the conjecture in Leydold''s 1993 thesis that k^2+k+1 is the maximum for nonsingular harmonics of even degree (new as far as we can tell). Also: near every separable harmonic P_n^m(cos theta) cos(m phi), every harmonic in a small neighbourhood has at most m(n-m+1) nodal components, so small perturbations of separable harmonics cannot beat 1/4; the maximum is attained by nonsingular harmonics (folklore). Open: the value of the limsup; no upper bound below 0.691 for components'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (substantial): every nonzero spherical harmonic of degree n has at most n/sin θₙ nodal components, where θₙ is the first zero of Pₙ(cos θ), because its nodal set has length at most 2πn (Gichev) and every nodal component has length at least 2π sin θₙ (Faber–Krahn and isoperimetric inequality on the sphere). So κ_N, the limsup of n⁻² times the maximal number of nodal components, is at most 1/j₀,₁ = 0.4158…, and this bound is not attained: κ_N < 1/j₀,₁ (before: the bound 0.6916… for nodal domains). In particular κ_N < 1/2 ≤ κ_D, where κ_D is the same limsup for nodal domains, so components and domains have different constants; the nodal set of a nonsingular harmonic consists of at most n/sin θₙ simple closed curves; for n ≥ 2 the maximal number of nodal domains is attained only by harmonics with singular nodal sets; the maximal number of nodal components is 1, 2, 3, 6 for n = 1, 2, 3, 4. Analogous bounds hold on spheres of higher dimension and on flat tori. New as far as we can tell; the ingredients of the length bound are classical, and J. Jung (2020) counted nodal components by zeros on lines for the square and some tori. Lower bound: κ_N ≥ 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28); for every such n ≥ 2128 it gives nonsingular harmonics of degree n = 2k with more than k² + k + 1 nodal domains, which disproves the conjecture in Leydold''s 1993 thesis that this is the maximum; every harmonic close enough to a separable harmonic Pₙᵐ(cos θ) cos mφ has at most m(n − m + 1) nodal components. Open: the value of κ_N, an explicit upper bound below 1/j₀,₁, and the value of κ_D. The paper contains only the lower bounds'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: V. N. Karpushkin, Russian Math. Surveys 57 (2002); upper bound n² − 2n + 4 (n even), (n − 1)² + 4 (n odd) for the number of nodal domains
@@ -3016,18 +3016,30 @@ problems:
   - label: P. Bérard, B. Helffer, Monatsh. Math. 180 (2016); limsup at most 1/2 for nodal domains stated as an open conjecture
     url: https://doi.org/10.1007/s00605-015-0788-6
     locator: §5, Conj. 2
-  target: spherical-harmonic-components
+  - label: J. Leydold, Topology 35 (1996); conjecture on the maximal number of nodal domains, proved for n ≤ 6; Harnack's bound for components
+    url: https://doi.org/10.1016/0040-9383(95)00028-3
+    locator: Theorem; Section 2
+  - label: V. M. Gichev, St. Petersburg Math. J. 20 (2009); the nodal set has length at most 2πn
+    url: https://arxiv.org/abs/0705.2547
+    locator: Theorem 3
+  - label: J. Jung, Israel J. Math. 238 (2020); bounds for the number of nodal components on the square and on some tori
+    url: https://arxiv.org/abs/1712.09457
+    locator: Theorems 1.1, 3.1
+  target: spherical-harmonics-count-upper
   progress: partial
   result: partial
-  short_title: Nodal components of spherical harmonics - more than n²/4, Leydold's nonsingular conjecture fails
+  short_title: 'Nodal components of spherical harmonics: counting length gives fewer than 0.416 n² for large n (more than n²/4 occur); harmonics with the most nodal domains have singular nodal sets'
   keywords:
   - spherical harmonics
   - nodal components
   - nodal domains
-  - separable harmonics
+  - length of the nodal set
+  - Faber–Krahn inequality
+  - isoperimetric inequality
+  - Crofton formula
+  - Pleijel bound
   - Leydold conjecture
   - nonsingular nodal sets
-  - perturbation
   - two-scale construction
   recorded: '2026-12-08 12:31 PT'
   recorded_commit: '731647a8'
@@ -4140,7 +4152,7 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture |I_k K| ≤ |I_k B_K| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k divides n and k > n/2, the reversed inequality holds. For every 1 ≤ k < n/2: (a) |I_k K| ≤ exp(−c·d(K)²)·|I_k B_K| if d(K) = inf |K △ E|/|K| over centred ellipsoids E is at most some δ(n, k) > 0; so the conjecture holds near the ellipsoids in the volume metric, and for all K whose isotropic constant is close to that of the ball; (b) for all K it holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius; (c) (|I_k K|/|I_k B_K|)^(2k/n) is at most the minimum over A ∈ SL(n) of ∫_K |Ax|^(n−2k) dx, divided by ∫ |x|^(n−2k) dx over B_K; for even n and k = n/2 − 1 this quotient is (L_K/L_B)², L the isotropic constant; (d) the body I_{n−2k}(I_k K) exists, and its volume is at most the value for B_K. For n = 2k + 1, for example (n, k) = (5, 2): (|I_k K|/|I_k B_K|)^(n−1) ≤ |Γ°B_K|/|Γ°K| for all K, where Γ°K = {y : ∫_K |x·y| dx ≤ 1} is a dilate of the polar centroid body; this is sharp, but weaker than the conjecture. Equality in (a), (c), (d) and in the last inequality only for centred ellipsoids. For real parameters k (Yaskin''s form of the question, with |I_k K| replaced by the volume of the set where the Fourier transform of ‖x‖_K^(k−n) exceeds 1 in modulus) the inequality holds for all star bodies K if |k − n/m| ≤ ε(n, m) for an even integer m ≥ 4, and for odd m ≥ 3 if this Fourier transform is nonnegative; ε is not explicit, and no new pair of integers is obtained. The quotient |I_k K|/|K|^((n−k)/k) does not decrease under K → I_k K. A version of the first result for several bodies with k_1 + … + k_l = n, l ≥ 3. For even n = 2N and bodies with a symmetry group that acts transitively on the spheres of both halves, the conjecture holds for every k < N, also when k does not divide n. Methods: a multilinear Fourier identity and rearrangement inequalities; the affine fractional L² argument of Haddad and Ludwig on the Fourier side; for (c) the sharp Hardy–Littlewood–Sobolev inequality on the sphere (Lieb, Beckner); for (a) and for real k near n/m stability arguments in the style of Bianchi–Egnell and Christ. New as far as we can tell for k ≥ 2, except for the known classes with complex (k = 2) and quaternionic (k = 4) symmetry of Saroglou and Wannerer; Yaskin had proved the conjecture near the ball in the Banach–Mazur distance. Open: k < n/2 not dividing n, first case n = 5, k = 2'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture |I_k K| ≤ |I_k B_K| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k divides n and k > n/2, the reversed inequality holds. For every 1 ≤ k < n/2: (a) |I_k K| ≤ exp(−c·d(K)²)·|I_k B_K| if d(K) = inf |K △ E|/|K| over centred ellipsoids E is at most some δ(n, k) > 0; so the conjecture holds near the ellipsoids in the volume metric, and for all K whose isotropic constant is close to that of the ball (for k = 1 the inequality in (a) is known, for all star bodies: Drouot 2015, as an inequality for the Radon transform); (b) for all K it holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius; (c) (|I_k K|/|I_k B_K|)^(2k/n) is at most the minimum over A ∈ SL(n) of ∫_K |Ax|^(n−2k) dx, divided by ∫ |x|^(n−2k) dx over B_K; for even n and k = n/2 − 1 this quotient is (L_K/L_B)², L the isotropic constant; (d) the body I_{n−2k}(I_k K) exists, and its volume is at most the value for B_K. For n = 2k + 1, for example (n, k) = (5, 2): (|I_k K|/|I_k B_K|)^(n−1) ≤ |Γ°B_K|/|Γ°K| for all K, where Γ°K = {y : ∫_K |x·y| dx ≤ 1} is a dilate of the polar centroid body; this is sharp, but weaker than the conjecture. Equality in (a), (c), (d) and in the last inequality only for centred ellipsoids. For real parameters k (Yaskin''s form of the question, with |I_k K| replaced by the volume of the set where the Fourier transform of ‖x‖_K^(k−n) exceeds 1 in modulus) the inequality holds for all star bodies K if |k − n/m| ≤ ε(n, m) for an even integer m ≥ 4, and for odd m ≥ 3 if this Fourier transform is nonnegative; ε is not explicit, and no new pair of integers is obtained; for n a power of 2 and 0 < k < 1 the inequality was known before. The quotient |I_k K|/|K|^((n−k)/k) does not decrease under K → I_k K (an instance of the class reduction of Schneider and Lutwak). A version of the first result for several bodies with k_1 + … + k_l = n, l ≥ 3. For even n = 2N and bodies with a symmetry group that acts transitively on the spheres of both halves, the conjecture holds for every k < N, also when k does not divide n. Methods: a multilinear Fourier identity and rearrangement inequalities; the affine fractional L² argument of Haddad and Ludwig on the Fourier side; for (c) the sharp Hardy–Littlewood–Sobolev inequality on the sphere (Lieb, Beckner); for (a) and for real k near n/m stability arguments in the style of Bianchi–Egnell and Christ. New as far as we can tell for integers k ≥ 2, except for the known classes with complex (k = 2) and quaternionic (k = 4) symmetry of Saroglou and Wannerer, and for real k near n/m if n ≥ 3, except for k < 1 with n a power of 2; Yaskin had proved the conjecture near the ball in the Banach–Mazur distance. Open: k < n/2 not dividing n, first case n = 5, k = 2'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: D. Langharst, A. Manui, A. Zvavitch, arXiv preprint (2026) — a neighbouring sharp inequality for Fourier mean bodies, for 0 < p ≤ 1 proved only when n/p is an integer
@@ -4149,6 +4161,9 @@ problems:
   - label: V. Yaskin, J. Funct. Anal. 287 (2024) — the conjecture for star bodies close to the ball in the Banach–Mazur distance, and a bound for all star bodies
     url: https://doi.org/10.1016/j.jfa.2024.110561
     locator: Thms 5 and 3 (arXiv:2208.03882)
+  papers:
+  - busemann-k-intersection
+  - busemann-k-intersection-local
   target: busemann-k-intersection-2
   progress: partial
   result: partial

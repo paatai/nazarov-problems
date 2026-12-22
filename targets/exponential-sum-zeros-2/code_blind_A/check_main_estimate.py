@@ -10,9 +10,11 @@ blind_reconstruction_A.md.  The numbering is that of the report.
 5. Case 1: the sum in (3.6) divided by its last term is <= 2 for x = n/20.
 6. The logarithm of the right side of (3.6), with the parameters of Section 3.4, is negative whenever
    the conclusion of the case is violated.
+7. The numerical constants of Section 3.4 (c = 1/20), in exact fractions where possible.
 """
 import math
 import random
+from fractions import Fraction as F
 
 import mpmath as mp
 
@@ -216,6 +218,29 @@ def check_final():
     return worst1, worst2, bad
 
 
+def check_constants():
+    c = F(1, 20)
+    tests = [
+        8 / c ** 2 + 20 + 4 == 3224,
+        c + c * c == F(525, 10000),
+        16 / c ** 2 == 6400,
+        F(1024, 10000) == 256 / c ** 2 / 1000 ** 2,
+        F(20, 64) / 2 == F(15625, 100000),
+        F(256, 1000 ** 2) <= F(3, 10000),
+        F(1024, 10000) + F(15625, 100000) + F(3, 10000) <= F(26, 100),
+        32 / c == 640,
+        1 / (2 * c) == 10,
+        (math.log(2) + 0.0525) / math.log(20) < 0.25,
+        3224 / math.log(20) < 1077,
+        359 * F(3, 4) / 1077 >= F(1, 4),
+        1077 + 359 == 1436,
+        math.e / 20 < 1 / 7,
+        math.e / 20 * math.sqrt(10) * math.exp(0.26) < 0.56,
+        0.56 * math.exp(0.0525) < 1,
+    ]
+    return sum(tests), len(tests)
+
+
 if __name__ == "__main__":
     print("1. formula (3.5)")
     print("   worst relative error:", mp.nstr(check_formula(), 3))
@@ -226,3 +251,4 @@ if __name__ == "__main__":
     w1, w2, bad = check_final()
     print("6. log of the right side of (3.6), max: Case 1 %.4f, Case 2 %.4f (< 0 expected);"
           " violated hypotheses of Lemma 3.3: %d" % (w1, w2, bad))
+    print("7. constants of Section 3.4: %d of %d relations confirmed" % check_constants())

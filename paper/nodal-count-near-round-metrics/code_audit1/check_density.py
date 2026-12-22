@@ -21,13 +21,16 @@ dl=np.linalg.norm(np.diff(np.vstack([G,G[:1]]),axis=0),axis=1); per2=(dl/np.lina
 print('period by flow %.4f, by the integral %.4f'%(per,per2))
 Bp=2*np.pi/per2
 # Monte Carlo: theta_1 uniform on the great circle, theta_2 uniform in time along Gamma_E
-N=4_000_000; zz=G[rng.integers(0,len(G),N)]; u=np.cross(zz,np.array([0.3,0.5,0.81])); u/=np.linalg.norm(u,axis=1,keepdims=True); w=np.cross(zz,u); a=rng.uniform(0,2*np.pi,N)[:,None]
-X=u*np.cos(a)+w*np.sin(a)
-for x in ([0.5,0.6,0.62],[0.3,-0.8,0.5],[0.7,0.5,-0.5]):
-    x=np.array(x)/np.linalg.norm(x); r=0.03; mc=(X@x>np.cos(r)).mean()/(2*np.pi*(1-np.cos(r)))
+N,batches,r=2_000_000,40,0.03; pts=[np.array(x)/np.linalg.norm(x) for x in ([0.5,0.6,0.62],[0.3,-0.8,0.5],[0.7,0.5,-0.5])]; hits=np.zeros(3)
+for _ in range(batches):
+    zz=G[rng.integers(0,len(G),N)]; u=np.cross(zz,np.array([0.3,0.5,0.81])); u/=np.linalg.norm(u,axis=1,keepdims=True); w=np.cross(zz,u); a=rng.uniform(0,2*np.pi,N)[:,None]
+    X=u*np.cos(a)+w*np.sin(a); hits+=[(X@x>np.cos(r)).sum() for x in pts]
+cap=2*np.pi*(1-np.cos(r))
+for x,hit in zip(pts,hits):
+    mc=hit/(N*batches*cap)
     e1=np.cross(x,[0,0,1.]); e1/=np.linalg.norm(e1); e2=np.cross(x,e1); t=np.linspace(0,2*np.pi,200001); c=np.outer(np.cos(t),e1)+np.outer(np.sin(t),e2); v=b(c)-E; i=np.nonzero(v[:-1]*v[1:]<0)[0]
     sl=np.abs((v[i+1]-v[i])/(t[1]-t[0])); d=Bp/(4*np.pi**2*sl)
-    print('x',np.round(x,3),'points',len(i),'slopes',np.round(sl,4),'density by the lemma %.4f, Monte Carlo %.4f'%(d.sum()/2,mc))
+    print('x',np.round(x,3),'points',len(i),'slopes',np.round(sl,4),'density by the lemma %.5f, Monte Carlo %.5f, statistical error %.5f'%(d.sum()/2,mc,mc/np.sqrt(hit)))
 # Lemma 9.1(c)
 for _ in range(3):
     x=rng.normal(size=3); x/=np.linalg.norm(x); E1=rng.uniform(-.9,.9)

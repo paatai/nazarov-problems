@@ -1,0 +1,6 @@
+Theorem 2: smallest slack in ||u-T u||^p <= 2^{p-1}kt: 1.40e-03; in ||f-M(g)||^p <= 2^{p-2}eps: 6.39e-07; in E HNH >= (k+1)eps: 0.00e+00; two-point inequality: 8.24e-03
+Prop. 4 (a): identity, largest relative error 5.0e-16; both inequalities, largest relative excess 3.0e-16
+Prop. 4 (b), one variable, p=2,2.5,3,4,7: largest relative error 2.1e-07
+Prop. 3: Lf = -Y*(3*X**2 + 3*Y**2 - 14) ; E f^4 = 2160 ; E f^3 Lf = 7056 ; ratio 49/15
+   E[f|U=T]-S(5T-T^3) with C^2=1-S^2: 0
+   E g^4 = 1620 ; E g^3 Lg = 5340 ; ratio 89/27

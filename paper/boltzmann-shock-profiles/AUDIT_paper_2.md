@@ -2,10 +2,10 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 — `paper/boltzmann-shock-profiles`, draft 1
 
-Audited: `main.tex`, md5 eaa968fa52acedb366a12fa7c5580f9f (26 pages), unchanged at the end of the audit. Audit of 22 December 2026, 06:18–06:41 PT. The file of the other auditor was not opened.
+Audited: `main.tex`, md5 eaa968fa52acedb366a12fa7c5580f9f (26 pages), unchanged at the end of the audit. Audit of 22 December 2026, 06:18–06:43 PT. The file of the other auditor was not opened.
 
 ## Verdict: ACCEPT WITH FIXES
-FATAL 0, MAJOR 0, MINOR 10. All fixes are in `code_audit2/fixes.diff` (md5 ef532799e7333dcf44a8ee18b3c5a737; `patch -p1` inside the paper folder). Applied together to a copy: 26 pages, no warnings, no overfull lines.
+FATAL 0, MAJOR 0, MINOR 12. All fixes are in `code_audit2/fixes.diff` (md5 474fe117c326e4d991a7c096d221a4df; `patch -p1` inside the paper folder). Applied together to a copy: 26 pages, no warnings, no overfull lines.
 
 **The main theorem is proved as printed.** I checked Sections 2–9 line by line and re-derived every estimate; I found no gap and no false statement. The same holds for Section 10, which had no audit in its lattice version before this one.
 
@@ -41,8 +41,11 @@ FATAL 0, MAJOR 0, MINOR 10. All fixes are in `code_audit2/fixes.diff` (md5 ef532
 - **m9 (reference).** [ABN] has appeared: Ars Inveniendi Analytica (2026), Paper No. 1, doi 10.15781/5z5b3583.
 - **m10 (credit).** Discrete velocity models have been used before to approximate the Boltzmann equation (Palczewski–Schneider–Bobylev 1997, abstract read; Mischler 1997, title and bibliographic data only). One sentence and two references in 1.3.
 
+- **m11 (Lemma 3.2).** The event 𝒜 is defined by the cells of k − k_*, so only if z(v) + z(v_*) ∈ hℤ × hℤ, as in the experiment. Hypothesis added (it holds in all applications).
+- **m12 (Lemma 9.1(α), 9.4 Step 1).** On the ring of i the number |v| differs from |v_i| by up to h/(4|v_i|), which for |v_i| ~ η is of order nh, not h. "−h" and "−hρ" → "−nh" and "−nhρ"; the errors stay negligible.
+
 ## Literature and style
-Opened: Pogan–Zumbrun (quotation in Section 1.3, Corollary 1.4), Nazarov–Zumbrun (quotation in Section 5, Theorem 1.3), Cai–Torrilhon (condition θ* < 2θ₁, critical Mach number 1.939; the paper has 1.938…), Duan–Li–Zhang (abstract), Albritton–Bedrossian–Novack (title page). Bibliographic data checked with Crossref for 14 further entries. No earlier existence theorem for strong shocks was found; "As far as we know … new" is adequate. Author line, pdfauthor and the disclosure sentence (exactly once) are correct; no other names of tools or companies, no e-mail address.
+Opened: Pogan–Zumbrun (quotation in Section 1.3, Corollary 1.4), Nazarov–Zumbrun (quotation in Section 5, Theorem 1.3), Cai–Torrilhon (condition θ* < 2θ₁, critical Mach number 1.939; the paper has 1.938…), Duan–Li–Zhang (abstract), Albritton–Bedrossian–Novack (title page). Bibliographic data checked for 16 further entries (Crossref; Arkeryd–Nouri 1998 on Numdam, Cuesta–Schmeiser 2007 on the page of the journal). The introduction of Arkeryd–Nouri 1998 confirms that [AN2] uses the transformation of the space variable. No earlier existence theorem for strong shocks was found; "As far as we know … new" is adequate. Author line, pdfauthor and the disclosure sentence (exactly once) are correct; no other names of tools or companies, no e-mail address.
 
 ## Numerical checks (evidence only, `code_audit2/check_paper.py`, output `check_paper.txt`)
 Lemmas 2.1 and 2.2; exact conservation and the symmetry (3.3) on a coarse lattice; Lemma 5.2 on random states; Lemma 9.2 (maximal quotient 1.29); (10.7) for γ = 0, ½, 1 (bounded); (10.11); jump conditions, H_∞ > 0 and the threshold in 11.3; coefficient sums of Lemma 10.3. No contradiction.

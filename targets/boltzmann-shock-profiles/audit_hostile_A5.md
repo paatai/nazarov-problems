@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A5: smoothness and exponential convergence of the hard-sphere shock profile (N183)
 
 Audited: `constructor_A5.md` (md5 a647a4b5f42e72ae7c30cf7bf1473820) completely. Read as hypotheses, not audited: Theorems 1 and 2, the proof of Proposition 6.3, Section 9 and Proposition 11.1 of `paper/boltzmann-shock-profiles/main.tex` (draft 1, md5 eaa968fa52acedb366a12fa7c5580f9f); for the dependence also the claims of `constructor_A4.md` and the verdict of `audit_hostile_A4.md`.
-Started 22 December 2026, 06:26 PT. First version: 06:38 PT. Final: pending. Of the `blind_*` files only `blind_statements_A5.md` was opened.
+Started 22 December 2026, 06:26 PT. First version: 06:38 PT. Final: 06:43 PT. Of the `blind_*` files only `blind_statements_A5.md` was opened.
 
 ## 1. Verdict
 
@@ -21,7 +21,7 @@ Started 22 December 2026, 06:26 PT. First version: 06:38 PT. Final: pending. Of 
 | Remark after Theorem 8 (polynomial weights) | VALID WITH FIX F2 |
 | Quotations (Grad, spectral gap, Pogan–Zumbrun, Nazarov–Zumbrun) | right (Section 4) |
 
-**What the condition means.** The proof uses only (1.1) and (1.2): a Gaussian moment uniform in $x$, $\nu\ge c\langle v\rangle$, convergence and continuity in $L^1(dv)$. The Gaussian moment is Theorem 2(b) of the draft; according to the status file of the draft it has not been audited yet. *With polynomial weights the hypotheses are covered by audited results*: all moments by Theorem 7(b) of `constructor_A3.md` ($\gamma=1$, $b\equiv1$), bounded density, continuity and convergence in $L^1$ by Theorem 6 of `constructor_A4.md` (read with $\kappa_n=e^{-n}$ as in A3; A4 uses only upper bounds for $\kappa_n$), and $\nu\ge c\langle v\rangle$ follows from these by compactness. So the version with $(1+|v|)^{-k}$ stands independently of the draft.
+**What the condition means.** The proof uses only (1.1) and (1.2): a Gaussian moment uniform in $x$, $\nu\ge c\langle v\rangle$, convergence and continuity in $L^1(dv)$. The Gaussian moment is Theorem 2(b) of the draft; according to the status file of the draft it has not been audited yet. *With polynomial weights the hypotheses are covered by audited results*: all moments by Theorem 7(b) of `constructor_A3.md` ($\gamma=1$, $b\equiv1$), bounded density, continuity and convergence in $L^1$ by Theorem 6 of `constructor_A4.md` (read with $\kappa_n=e^{-n}$ as in A3; A4 uses only upper bounds for $\kappa_n$), and $\nu\ge c\langle v\rangle$ follows from these by compactness. So the version with $(1+|v|)^{-k}$ (with F2) does not depend on the draft.
 
 **Novelty:** new for strong shocks as far as I can tell (Section 6).
 
@@ -80,14 +80,14 @@ Started 22 December 2026, 06:26 PT. First version: 06:38 PT. Final: pending. Of 
 - **W3.** "For weak shocks such statements are known" (Section 8 of A5) is too generous: G. Métivier and K. Zumbrun (Theorem 1.1) have all derivatives in $x$ with nearly Maxwellian weight; I found no statement on derivatives in $v$ there or in R. Caflisch, B. Nicolaenko.
 - **W4.** "What remains open" on the sheet: remove smoothness and rate of convergence for hard spheres; keep uniqueness, monotonicity, stability, width, explicit rates, and smoothness for $\gamma<1$.
 
-*Accepted wording:* "(Conditional on the Gaussian bound in Theorem 2(b) of the paper; with weights $(1+|v|)^{-k}$, $k$ arbitrary, unconditional.) The hard-sphere profile is in $C^\infty(\mathbb R\times\mathbb R^3)$, and there are $\delta,b>0$ with $|\partial_x^i\partial_v^\beta(f-M_\pm)|\le C_{i,\beta}e^{-\delta|x|-b|v|^2}$ for $\pm x\ge0$ and all $i,\beta$, at every Mach number larger than $1$."
+*Accepted wording:* "(Conditional on the Gaussian bound in Theorem 2(b) of the paper; with the weights $(1+|v|)^{-k}$, $k$ arbitrary, instead of $e^{-b|v|^2}$ the statement rests only on audited parts.) The hard-sphere profile is in $C^\infty(\mathbb R\times\mathbb R^3)$, and there are $\delta,b>0$ with $|\partial_x^i\partial_v^\beta(f-M_\pm)|\le C_{i,\beta}e^{-\delta|x|-b|v|^2}$ for $\pm x\ge0$ and all $i,\beta$, at every Mach number larger than $1$."
 
 ## 6. Novelty and literature
 One web search (22 December 2026) on regularity in $v$ and on exponential convergence for shock profiles, and the papers quoted above. For strong shocks the statement could not be known, since existence was open. The method in Section 4 (change of the function space by a splitting $L=A+(L-A)$) is known for evolution problems (M. P. Gualdani, S. Mischler, C. Mouhot) and is credited; the combination with a normalization at contact points on the whole line I have not seen for the stationary Boltzmann equation. R. Duan, Z. Li, Z. Zhang (arXiv:2608.23056, abstract) mention "a possible singularity along the grazing characteristic $v_1=s$" for cut-off kernels; Theorem 8 shows that for hard spheres there is none.
 
 ## 7. Numerical checks (evidence only, `code_audit_A5/`)
 - `check_inequalities.py`: third bound of Lemma 5.1, with the Jacobian and the angle used in its proof (error $10^{-10}$); the first inequality in (4.2) for $M_\pm$ at Mach 1.2, 3, 10; Lemma 6.1 for Gaussians; the measure identity in its proof, both sides computed by quadrature in three cases where $\Phi$ is explicit (equal to 9 digits).
-- `decay_dsmc.cpp`: particle simulation of the hard-sphere shock at Mach 3 and 6: decay of $\rho-\rho_-$, of the hot particles with $\xi<0$, and of the fat tail.
+- `decay_dsmc.cpp`: particle simulation of the hard-sphere shock at Mach 3 and 6 ($T_+>2T_-$ in both cases). Upstream, on the interval from 4 to 2 mean free paths before the front, $\rho-\rho_-$ decays like $e^{1.6x/\lambda_-}$, and the density of the particles with $\xi<0$, which carry the fat tail, like $e^{1.6x/\lambda_-}$ (Mach 3) and $e^{1.7x/\lambda_-}$ (Mach 6); it falls to the value that belongs to $M_-$ (Mach 3) or below $10^{-4}$ (Mach 6). At Mach 6 the density of $\{|v|>u_-+7\sqrt{T_-}\}$ falls by a factor of about 170 over 2.4 mean free paths. Downstream the deviation from $(\rho_+,u_+,T_+)$ decays at a rate of about $2.2/\lambda_-$ until it reaches the noise. This agrees with Proposition 4.2.
 
 ## 8. Not checked
 Theorem 2 of the draft; the books and Grad's paper were not opened (the estimates are classical, and I indicated how they follow).

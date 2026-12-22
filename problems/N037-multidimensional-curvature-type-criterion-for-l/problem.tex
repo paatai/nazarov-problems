@@ -22,8 +22,8 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 % RANGE OF THE THEOREM. If it is proved for more pairs (m,n), change these two lines.
-\newcommand{\provedrange}{if $n\le52$, and for $n\ge53$ if $m\le13$ or $n-m\le3$ (and for some further pairs)}
-\newcommand{\openrange}{$n\ge53$, $m\ge14$ and $n-m\ge4$ (some of these pairs are also settled; the first open one is $m=20$, $n=53$)}
+\newcommand{\provedrange}{if $n\le53$, and for $n\ge54$ if $m\le13$ or $n-m\le13$ (and for some further pairs)}
+\newcommand{\openrange}{$n\ge54$, $m\ge14$ and $n-m\ge14$ (some of these pairs are also settled; the first open ones are $n=54$, $20\le m\le34$)}
 
 \title{N037. Multidimensional curvature-type criterion for $L^2$-boundedness of Riesz transforms}
 \author{Curated by Paata Ivanisvili}
@@ -35,7 +35,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, A.~Volberg, \emph{On analytic capacity of portions of continuum and a question of T.~Murai}, in: Perspectives in Partial Differential Equations, Harmonic Analysis and Applications, Proc.\ Sympos.\ Pure Math.\ \textbf{79}, Amer.\ Math.\ Soc., Providence, RI, 2008, pp.~279--293, DOI~10.1090/pspum/079/2500497 (no arXiv version), \S1, Remark after Theorem~1.2, p.~281 \cite{NV08}. (The remark is absent from the 1999 preprint version, ESI preprint 718.)\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the criterion of the Problem (Jones energy) and a criterion of Menger curvature type are proved for all $1<m<n$ \provedrange.} In particular the problem is answered completely for $n\le52$, and in every dimension $n$ for $m\le13$ and for $m\ge n-3$. It remains open only for \openrange. See Section~\ref{sec:prog}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the criterion of the Problem (Jones energy) and a criterion of Menger curvature type are proved for all $1<m<n$ \provedrange.} In particular the problem is answered completely for $n\le53$, and in every dimension $n$ for $m\le13$ and for $m\ge n-13$. It remains open only for \openrange. See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -73,7 +73,7 @@ with constants depending only on $n$; the direction $\lesssim$ is \cite{GS19}. A
 
 \smallskip\noindent For three points put $p=|x-y|$, $q=|x-z|$, $r=|y-z|$, $K(u)=u|u|^{-m-1}$,
 \[\begin{aligned}B_x(y,z)={}&p^{-m-1}(r^{1-m}-q^{1-m})+q^{-m-1}(r^{1-m}-p^{1-m})\\&+(m-1)\bigl[K(y-x)\cdot K(y-z)+K(z-x)\cdot K(z-y)\bigr].\end{aligned}\]
-Let $N_x(y,z)$ be a \emph{null form}: a kernel, symmetric in $y,z$, of the same homogeneity, with $N_x(y,z)+N_y(x,z)+N_z(x,y)=0$. If $n\le11$ or $\min(m,n-m)\le3$ take $N_x=0$. For the other pairs above there are explicit $N_x$: for some odd $m$ they are rational functions of $|x-y|^2,|x-z|^2,|y-z|^2$, and the others are obtained from these by integration over additional variables (problem N041, section \emph{Our progress}, step 3). For a finite measure $\nu$ and $\delta>0$ let
+Let $N_x(y,z)$ be a \emph{null form}: a kernel, symmetric in $y,z$, of the same homogeneity, with $N_x(y,z)+N_y(x,z)+N_z(x,y)=0$. If $n\le11$ or $\min(m,n-m)\le3$ take $N_x=0$. For the other pairs above there are explicit $N_x$: for some odd $m$ they are rational functions of $|x-y|^2,|x-z|^2,|y-z|^2$, and the others are obtained from these by integration over additional variables and by a Fourier transform in $y-x$ and $z-x$, which exchanges $m$ and $n-m$ (problem N041, section \emph{Our progress}, step 3). For a finite measure $\nu$ and $\delta>0$ let
 \[Q_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\,|x-z|>\delta}\bigl[B_x(y,z)+N_x(y,z)\bigr]\,d\nu(y)\,d\nu(z)\]
 and $R^m_\delta\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y)$.
 \begin{quote}
@@ -96,10 +96,12 @@ $Y_{lk}$ an orthonormal basis of spherical harmonics of degree $l$ on $S^{n-1}$;
 
 \smallskip\noindent\emph{Novelty and credit.} (b) is new for all pairs in the theorem as far as we can tell. (c) is known for $m=n-1$ \cite{DT26}. For $1<m<n-1$ the necessity in (c) is new as far as we can tell for measures that are not AD-regular. Further credits are given in the sheet of problem N041.
 
-\smallskip\noindent\emph{What remains.} The necessity in (c) for \openrange, and there only for measures that are not AD-regular. The method cannot cover all of these pairs: if $m\ge62$ and $n-m\ge36$, or $m\ge32$ and $n-m\ge60$, then the only positive semi-definite form of this kind is the trivial one, $|R^m_\delta\nu(x)|^2$ up to a factor (problem N041, \emph{What remains}). This limits the method and is no evidence against (c).
+\smallskip\noindent\emph{What remains.} The necessity in (c) for \openrange, and there only for measures that are not AD-regular. The method cannot cover all of these pairs: if $m\ge62$ and $n-m\ge36$, or $m\ge32$ and $n-m\ge60$, then the only positive semi-definite form of this kind is the trivial one, $|R^m_\delta\nu(x)|^2$ up to a factor (problem N041, \emph{What remains}). Two further facts limit arguments with three points of the measure (precise statements in the same place). For every $1<m<n$ it does not help to add a non-negative function of three points to the identity: this function has to vanish. And for the pairs just named there are functions with the symmetry, the positivity and the growth properties of the pair and triple correlation functions of a random measure $\nu$ with $\nu(B(x,r))\le\Lambda r^m$, for which the truncated Riesz transforms have bounded mean square, while the density $\nu(B(x,r))/r^m$ oscillates by a fixed amount at every scale. Other uses of the growth condition, forms that are non-negative only for positive measures, and arguments with four or more points are not excluded. All this limits the method and is no evidence against (c).
 
-\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md} and
-\texttt{targets/\allowbreak riesz-null-\allowbreak forms-integer/\allowbreak AUDIT.md}.\\
+\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md},
+\texttt{targets/\allowbreak riesz-null-\allowbreak forms-integer/\allowbreak AUDIT.md},
+\texttt{targets/\allowbreak square-function-\allowbreak sio-direct/\allowbreak AUDIT.md} (Part~3) and
+\texttt{targets/\allowbreak riesz-forms-\allowbreak higher-degree/\allowbreak AUDIT.md}.\\
 Paper with the complete proof of both criteria for all $m$ if $n\le11$, and for $\min(m,n-m)\le3$ in every dimension: Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of square functions} (\texttt{paper/\allowbreak riesz-square-function/\allowbreak main.pdf}, 22~pp.; paper final, passed two independent paper audits).
 
 \smallskip

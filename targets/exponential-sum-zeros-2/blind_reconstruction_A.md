@@ -8,7 +8,7 @@ All times are Pacific time, 22 December 2026.
 
 - Start 04:56 with `blind_statements_A.md` only (level 1).
 - Level 1 version saved 06:01. It had complete reductions of Corollaries 2, 3, 4 to Theorem 1, but NOT a proof of Theorem 1. What was proved of Theorem 1 at that moment is kept in Section 6.
-- `blind_hints_A.md` (level 2) opened at 06:11, 75 minutes after the start; the last 7 of these 75 minutes were a pause, not work. The proof of Theorem 1 in Section 3 was found after that (06:11–06:20), written out at 06:36, and follows the hints. So Theorem 1 is a LEVEL 2 reconstruction. The hints give the plan (divided differences, Cauchy estimates on two circles, centring, Mρ a small multiple of n) and pose the choice of M and ρ as a question; the formulas, the estimates, the choice of M and ρ and the case N > 2n were worked out here.
+- `blind_hints_A.md` (level 2) opened at 06:11, 75 minutes after the start; the last 7 of these 75 minutes were a pause, not work. The proof of Theorem 1 in Section 3 was found after that (06:11–06:20), written out at 06:36, and follows the hints. So Theorem 1 is a LEVEL 2 reconstruction. The hints give the plan (divided differences with the Hermite–Genocchi formula, Cauchy estimates on two circles, centring, Mρ a small multiple of n) and pose the choice of M and ρ as a question; the formulas, the estimates, the choice of M and ρ and the case N > 2n were worked out here.
 - Not opened: every other file of the folder (in particular `blind_reconstruction_B.md`), the other folders on the subject, the sheet, papers of this project, git history.
 - Literature: see Section 8.
 
@@ -21,6 +21,8 @@ All times are Pacific time, 22 December 2026.
 | Corollary 3 | VALID | γ = 1/C. |
 | Corollary 4(a) | VALID | Same C as in Theorem 1. |
 | Corollary 4(b) | VALID | Same C as in Theorem 1. |
+
+The corollaries were reduced to Theorem 1 at level 1; with Theorem 1 proved they hold without condition. Correction to the statements: only ℕ = {1, 2, …} in Corollary 2.
 
 ## 2. Conventions and reductions
 
@@ -168,7 +170,7 @@ Conversely, 4(b) gives N(t) ≤ ∫_t^{et} N(s) ds/s ≤ (n−1) + (e−1)CΔt, 
 
 ## 6. State at the end of level 1 (before the hints)
 
-Proved without the hints: the reductions of Section 2, the corollaries given Theorem 1, and the following partial results on Theorem 1. They are not used in Section 3.
+Proved without the hints: the reductions of Section 2, the corollaries given Theorem 1, and the following partial results on Theorem 1. They are only summarized here, because nothing in Sections 3 and 4 uses them.
 
 (i) Collinear roots: C = 2/π. After rotation and shift the roots are real in an interval of length ≤ 2Δ. On a horizontal line every function Im(e^{iα}p(x+ib)) is a real exponential polynomial of order n in x and has at most n−1 zeros or vanishes identically; so the variation of arg p along a horizontal segment without zeros of p is at most (n−1)π (integrate the number of zeros over α). The argument principle for a long rectangle around the strip |Im z| ≤ r′, r′ ↓ r, gives at most (n−1) + 2Δr/π zeros in the strip.
 

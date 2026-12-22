@@ -1,5 +1,5 @@
 --- a/main.tex	2026-12-22 14:39:20.339194541 +0000
-+++ b/main.tex	2026-12-22 14:41:24.127320750 +0000
++++ b/main.tex	2026-12-22 14:43:05.259422870 +0000
 @@ -52,7 +52,7 @@
  \keywords{Boltzmann equation, shock profile, travelling wave, hard spheres, cut-off potentials, entropy production, Rankine--Hugoniot conditions, discrete velocity models}
  
@@ -45,6 +45,15 @@
  
  \subsection*{Acknowledgments}
  The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -250,7 +250,7 @@
+ \end{equation}
+ 
+ \begin{lemma}\label{l:allowed}
+-There is an absolute $n_0$ such that for $n\ge n_0$, $\lambda\in(0,1]$ and all $v,v_*$ with $z(v),z(v_*)\in\mathcal D_n$: if $\min(|v|,|v_*|)\le\lambda N$ or $\min(|v|,|v_*|)\le\lambda\max(|v|,|v_*|)$, then
++There is an absolute $n_0$ such that for $n\ge n_0$, $\lambda\in(0,1]$ and all $v,v_*$ with $z(v),z(v_*)\in\mathcal D_n$ and $z(v)+z(v_*)\in h\Z\times h\Z$ (as in the experiment above; we assume this wherever $\cA$ occurs): if $\min(|v|,|v_*|)\le\lambda N$ or $\min(|v|,|v_*|)\le\lambda\max(|v|,|v_*|)$, then
+ \[
+ \Pb_\sigma(\cA^c)\le\frac{8\eta}r+\frac2{N^2}+2\lambda^2 .
+ \]
 @@ -648,7 +648,7 @@
  \subsection{Choice of the piece}\label{ss:piece}
  Let $n$ be large and let $B^n$ be the closed set of all $x$ with $d(f^n(x,\cdot),M_-)\ge\vartheta$ and $d(f^n(x,\cdot),M_+)\ge\vartheta$. Take a maximal set of points $x_1,\dots,x_q\in B^n$ with mutual distances at least $2$. By Lemma~\ref{l:bad} and \eqref{eq:totalD} $q\le H/\epsilon(\vartheta)$. The set $B^n$ is contained in the union of the intervals $[x_i-2,x_i+2]$, and the complement of this union consists of at most $q+1$ open intervals. On each of them $f^n(x,\cdot)$ has distance less than $\vartheta$ from exactly one of $M_-$ and $M_+$, and by continuity it is always the same one; we say that the interval has type $-$ or $+$. By Proposition~\ref{p:rest} the interval that reaches to $-\infty$ has type $-$ and the one that reaches to $+\infty$ has type $+$, if $n$ is large.
@@ -69,6 +78,24 @@
  
  \emph{$Q^+(G_k,G_k)-\nu(G_k)G_k\to0$ in $L^1(\R^3)$}, where $\nu(G)(v)=\int|v-v_*|G(v_*)\,dv_*$. From $(\sqrt A-\sqrt B)^2\le\frac14\jj(A,B)$ we get $|A-B|\le\jj(A,B)^{1/2}(A+B)^{1/2}$. So by the Cauchy--Schwarz inequality the $L^1$ norm is at most $(4D(G_k))^{1/2}\bigl(2\iint gG_kG_{k*}\,dv\,dv_*\bigr)^{1/2}\to0$.
  
+@@ -690,7 +690,7 @@
+ \]
+ and the last factor is bounded by Proposition~\ref{p:moments}. So $\sum|v_i-u\ax|F_i\ge4c_5$. Since $\rho\,|w-u\ax|=|\sum F_i\int(w-v)\varkappa_i(dv)|$, the left side of \eqref{eq:notcold} is at least $\frac12\sum|v_i-u\ax|F_i$.
+ 
+-($\alpha$) \emph{Let $|v_i|<\frac12\delta_1$.} Consider only the partners with $\delta_1<|v_{i_*}|\le N/51$. For them $g\ge\frac12|v_{i_*}|-h$, $r\ge\frac15\delta_1$ and $\Pb_\sigma(\cA)\ge\frac12$. So $L_i\ge\frac14\sum_{|v_{i_*}|>\delta_1}|v_{i_*}|F_{i_*}-o(1)\ge c$, as in the proof of Proposition~\ref{p:dense}.
++($\alpha$) \emph{Let $|v_i|<\frac12\delta_1$.} Consider only the partners with $\delta_1<|v_{i_*}|\le N/51$. For them $g\ge\frac12|v_{i_*}|-nh$ (on the ring of $i$ the number $|v|$ differs from $|v_i|\ge\eta$ by at most $nh$), $r\ge\frac15\delta_1$ and $\Pb_\sigma(\cA)\ge\frac12$. So $L_i\ge\frac14\sum_{|v_{i_*}|>\delta_1}|v_{i_*}|F_{i_*}-o(1)\ge c$, as in the proof of Proposition~\ref{p:dense}.
+ 
+ ($\beta$) \emph{Let $i\in\cV$.} By \eqref{eq:loss}, and because $\sum_{\cV_f}F_{i_*}(N+|v_{i_*}|)=o(1)$ by the bounds of the moments,
+ \[
+@@ -771,7 +771,7 @@
+ \[
+ \Ex_\sigma\bigl[\widehat{\mathsf e}_q(|v'|^2)+\widehat{\mathsf e}_q(|v_*'|^2)\bigr]-\widehat{\mathsf e}_q(z)-\widehat{\mathsf e}_q(z_*)\le-\tfrac13\bigl(\widehat{\mathsf e}_q(z)+\widehat{\mathsf e}_q(z_*)\bigr)+\tfrac23\mathsf e_q(z)\mathsf e_q(z_*).
+ \]
+-We use \eqref{eq:weak} with $\psi_i=\widehat{\mathsf e}_q(e_i)$. As $g\le|v|+|v_*|$, the last term contributes at most $\frac23\mathsf I\,\mathsf E\le\frac1{24}\rho\mathsf I$. By Jensen's inequality $\sum_{i_*}F_{i_*}\Ex_{ii_*}g\ge\rho(|v_i|-a)-h\rho\ge\rho(\frac12|v_i|-a\one_{\{|v_i|<2a\}})-h\rho$. The event $\cA^c$ contributes at most $\sum_iF_i\widehat{\mathsf e}_q(e_i)\sum_{i_*}F_{i_*}\Ex_{ii_*}[g\Pb_\sigma(\cA^c)]$, and by Lemma~\ref{l:allowed} with $\lambda=\min(|v|,|v_*|)/N$ we have $g\,\Pb_\sigma(\cA^c)\le16\eta+C(1+\min(z,z_*))/N$; so this is at most $o(1)\rho\mathsf E$. The errors from the replacement of lattice values and from $\kappa$ are negligible, because $\widehat{\mathsf e}_q$ and $\widehat{\mathsf e}_q'$ are bounded by $b(1+N^2)e^{b_0N^2}$ on $[0,N^2]$ and $h,\kappa\le e^{-n^3}$; we include them in the term $o(1)bPa\rho$. Finally $\widehat{\mathsf e}_q(t)\le Cbt$ for $t\le4a^2$, $|v|\widehat{\mathsf e}_q(z)=|v|\mathsf e_q(z)-b|v|^3$, $m_3\le CPa$, and $\mathsf E\le\mathsf I/a+CbP$. If we divide by $\rho$, we get
++We use \eqref{eq:weak} with $\psi_i=\widehat{\mathsf e}_q(e_i)$. As $g\le|v|+|v_*|$, the last term contributes at most $\frac23\mathsf I\,\mathsf E\le\frac1{24}\rho\mathsf I$. By Jensen's inequality $\sum_{i_*}F_{i_*}\Ex_{ii_*}g\ge\rho(|v_i|-a)-nh\rho\ge\rho(\frac12|v_i|-a\one_{\{|v_i|<2a\}})-nh\rho$. The event $\cA^c$ contributes at most $\sum_iF_i\widehat{\mathsf e}_q(e_i)\sum_{i_*}F_{i_*}\Ex_{ii_*}[g\Pb_\sigma(\cA^c)]$, and by Lemma~\ref{l:allowed} with $\lambda=\min(|v|,|v_*|)/N$ we have $g\,\Pb_\sigma(\cA^c)\le16\eta+C(1+\min(z,z_*))/N$; so this is at most $o(1)\rho\mathsf E$. The errors from the replacement of lattice values and from $\kappa$ are negligible, because $\widehat{\mathsf e}_q$ and $\widehat{\mathsf e}_q'$ are bounded by $b(1+N^2)e^{b_0N^2}$ on $[0,N^2]$ and $h,\kappa\le e^{-n^3}$; we include them in the term $o(1)bPa\rho$. Finally $\widehat{\mathsf e}_q(t)\le Cbt$ for $t\le4a^2$, $|v|\widehat{\mathsf e}_q(z)=|v|\mathsf e_q(z)-b|v|^3$, $m_3\le CPa$, and $\mathsf E\le\mathsf I/a+CbP$. If we divide by $\rho$, we get
+ \[
+ \frac{d\mathsf K}{dy}\le-\tfrac1{12}\,\mathsf I+CbPa .
+ \]
 @@ -781,7 +781,7 @@
  \[
  g\,\Ex_\sigma\Bigl[\frac{\mathsf e_q(|v'|^2)}{|\xi'|}e^{-\tau|v'|/(2|\xi'|)}\Bigr]\le CK(\tau)\,\mathsf e_q(S),\qquad \mathsf e_q(z+z_*)\le(1+\mathsf e_q(z))(1+\mathsf e_q(z_*))-1 .

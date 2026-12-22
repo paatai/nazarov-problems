@@ -8,3 +8,13 @@ n=16 Q=131101 levels in the batch=1 : n rho=1.2e-04, n tau_n(Q)/Q=1.2e-04, sum o
 n=16 Q=131101 levels in the batch=4 : n rho=1.2e-04, n tau_n(Q)/Q=1.2e-04, sum of rho=0.0005/n : good steps worst 1.00 mean 1.00 ; kept/density 1.000
 n=16 Q=131101 levels in the batch=64 : n rho=1.2e-04, n tau_n(Q)/Q=1.2e-04, sum of rho=0.0078/n : good steps worst 0.93 mean 0.99 ; kept/density 0.992
 n=64 Q=4096 levels in the batch=1 : n rho=1.6e-02, n tau_n(Q)/Q=1.1e-01, sum of rho=0.0156/n : good steps worst 1.00 mean 1.00 ; kept/density 0.982
+n=128 Q=16384 levels in the batch=2 : n rho=7.8e-03, n tau_n(Q)/Q=6.2e-02, sum of rho=0.0156/n : good steps worst 0.97 mean 0.99 ; kept/density 0.981
+n=256 Q=65536 levels in the batch=4 : n rho=3.9e-03, n tau_n(Q)/Q=3.5e-02, sum of rho=0.0156/n : good steps worst 0.93 mean 0.98 ; kept/density 0.981
+n=8 Q=8192 levels in the batch=12 : n rho=9.8e-04, n tau_n(Q)/Q=3.9e-03, sum of rho=0.0117/n : good steps worst 0.93 mean 0.98 ; kept/density 0.987
+n=8 Q=8192 levels in the batch=1 : n rho=2.0e-03, n tau_n(Q)/Q=3.9e-03, sum of rho=0.0020/n : good steps worst 1.00 mean 1.00 ; kept/density 0.998
+n=16 Q=16384 levels in the batch=12 : n rho=9.8e-04, n tau_n(Q)/Q=4.9e-03, sum of rho=0.0117/n : good steps worst 0.93 mean 0.98 ; kept/density 0.989
+n=16 Q=16384 levels in the batch=1 : n rho=2.0e-03, n tau_n(Q)/Q=4.9e-03, sum of rho=0.0020/n : good steps worst 1.00 mean 1.00 ; kept/density 0.999
+
+real	0m34.328s
+user	0m10.939s
+sys	0m0.008s
