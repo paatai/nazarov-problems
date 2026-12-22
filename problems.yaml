@@ -4330,6 +4330,7 @@ problems:
   - Green function
   - Doob transform
   recorded: '2026-12-21 16:40 PT'
+  recorded_commit: '6308472e'
 - id: N175
   slug: haagerup-tensor-triple-operator-integrals-s-p-s
   title: Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$
