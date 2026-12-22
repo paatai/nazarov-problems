@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: deletion channel; trace reconstruction).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, in: Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC~2017, Montreal), 1042--1046; arXiv:1612.03599, DOI 10.1145/3055399.3055494 \cite{NP}. Section~1 (Introduction), paragraph before Theorem~1 (p.~1 of arXiv v1); also the abstract.\\
 \textbf{Literature status:} PARTIALLY SOLVED: $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q\in(0,1)$ \cite{QLB}, but it is at most quasipolynomial \cite{BVW}, and $\log T(n)\le C_q(\log n)^3(\log\log n)^6$ for large $n$ \cite{UB1} (three unrefereed texts; all three proofs were checked independently twice by this project). The order of growth is open (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} no progress on the question, which is for fixed $q$. A verified remark (passed hostile audit and blind reconstruction) concerns small retention probability $p=1-q$: for fixed $n$ the number of traces is of the order $p^{-\kappa(n)}$ as $p\to0$, where $\kappa(n)$ is the threshold of the deck problem, and for $p=n^{-a}$, with fixed $a>0$, it grows faster than every power of $n$ (see the section \emph{Our progress}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -124,7 +124,57 @@ The order of $\log T(n)$ between these bounds is not known; it is not even known
 \noindent\emph{Openness before these preprints.} Whether polynomially many traces suffice is Problem~92 in B.~Green's list \cite{Gre} (for $q=\frac12$ and success probability $0.9$). In July 2026 the authors of \cite{BVW} still wrote: ``For constant retention probability $p$, the best lower bound says that $\widetilde\Omega(n^{3/2})$ traces are necessary''.
 
 \section{Our progress}
-No progress yet.
+There is no progress on the question, which is for a fixed deletion probability $q$. The following remark concerns another regime, in which the retention probability $p=1-q$ is small; for fixed $q$ it gives nothing new.
+
+\subsection*{A remark: small retention probability and the deck problem}
+Write $T_p(n,\delta)=T(n,1-p,\delta)$. For words $u,x$ over $\{0,1\}$ let $N(u,x)$ be the number of sets of places in $x$ at which the letters of $x$, read in order, form the word $u$. The \emph{$k$-deck} of $x$ is the function $u\mapsto N(u,x)$ on $\{0,1\}^k$. The \emph{deck problem} asks for $\kappa(n)$, the least $k$ such that different words in $\{0,1\}^n$ have different $k$-decks. It is known that $e^{c\sqrt{\log n}}\le\kappa(n)\le C\sqrt n$ with absolute constants $c,C>0$ \cite{DS03,KR97}.
+
+\begin{theorem*}
+Let $0<\delta<\frac12$, $n\ge1$ and $0<p\le1$.
+\begin{enumerate}
+\item[(1)] Let $\kappa=\kappa(n)$ and $\pi=\P[\mathrm{Bin}(n,p)\ge\kappa]$. Then
+\[
+\frac{1-2\delta}{\pi}\le T_p(n,\delta)\le1+\frac{16}{\pi}\binom n\kappa^{2}\Bigl(\kappa+1+\log\frac1\delta\Bigr).
+\]
+So for fixed $n$ and $\delta$ the number $T_p(n,\delta)$ is of the order $p^{-\kappa(n)}$ as $p\to0$.
+\item[(2)] There is an absolute constant $c>0$ such that for $p\le10^{-3}$ and $n\ge p^{-1/2}$
+\[
+T_p(n,\delta)\ge(1-2\delta)\,p^{-\frac18\log_2(1/p)}\qquad\text{and}\qquad T_p(n,\delta)\ge(1-2\delta)\,p^{-\frac14\exp(c\sqrt{\log(1/p)})}.
+\]
+In particular, $T_p(n,\delta)\ge(1-2\delta)\,n^{\frac{a^2}8\log_2n}$ for $p=n^{-a}$, $0<a\le2$ and $n\ge10^{3/a}$.
+\item[(3)] Let $\alpha,\beta\ge0$ and $C\ge1$. If $\log T_p(n,\frac13)\le C\,p^{-\alpha}(\log2n)^{\beta}$ for all $n\ge2$ and $\frac1n\le p\le1$, then $\kappa(n)\le C'\,n^{\alpha/(1+\alpha)}(\log2n)^{\beta/(1+\alpha)}$ for all $n\ge2$, where $C'$ depends only on $C$.
+\end{enumerate}
+\end{theorem*}
+
+\begin{proof}
+A trace of $x\in\{0,1\}^n$ equals $u$ with probability $N(u,x)\,p^{|u|}(1-p)^{n-|u|}$. For $|u|=j\le k\le n$ we have $\sum_{|v|=k}N(u,v)N(v,x)=\binom{n-j}{k-j}N(u,x)$. So the $k$-deck determines the $j$-decks for all $j\le k$.
+
+\emph{Lower bounds.} Let $1\le m\le n$ and $k=\kappa(m)$. There are words $x\ne y$ of length $m$ with the same $j$-decks for all $j<k$. The laws of their traces agree on all words shorter than $k$. So the total variation distance of these laws is at most $\P[\mathrm{Bin}(m,p)\ge k]$. This is also true for the words $x0^{n-m}$ and $y0^{n-m}$ of length $n$, because their traces arise from the traces of $x$ and $y$ if one appends an independent random number of zeros. If an estimator recovers both words from $T$ traces with probability at least $1-\delta$, then $1-2\delta$ is at most $T$ times this distance. Hence
+\[\tag{$*$}
+T_p(n,\delta)\ge\frac{1-2\delta}{\P[\mathrm{Bin}(m,p)\ge\kappa(m)]}\ge(1-2\delta)\Bigl(\frac{\kappa(m)}{emp}\Bigr)^{\kappa(m)}\qquad(1\le m\le n),
+\]
+since $\P[\mathrm{Bin}(m,p)\ge k]\le\binom mkp^k\le(emp/k)^k$. For $m=n$ this contains the lower bound in~(1).
+
+\emph{Upper bound in (1).} If the length $j\ge\kappa$ of a trace $Y$ of $x$ is given, then $Y$ is a uniformly random subsequence of length $j$. So for $|v|=\kappa$ the number $N(v,Y)/\binom{|Y|}{\kappa}\in[0,1]$ has the conditional mean $N(v,x)/\binom n\kappa$, given $|Y|\ge\kappa$. The $\kappa$-decks of different words are different, and they consist of integers. So we know $x$ if we know these means for all $2^\kappa$ words $v$ with an error less than $\frac12\binom n\kappa^{-1}$. By Hoeffding's inequality the averages over $M=\bigl\lceil2\binom n\kappa^2\bigl((\kappa+2)\log2+\log\frac1\delta\bigr)\bigr\rceil$ traces of length at least $\kappa$ have this precision for all $v$ at once, with probability at least $1-\frac\delta2$. By Chernoff's inequality there are $M$ such traces among $\lceil(2M+8\log\frac2\delta)/\pi\rceil$ traces, with probability at least $1-\frac\delta2$. This number is at most the right side of~(1). Finally, $\binom n\kappa2^{-n}p^\kappa\le\pi\le\binom n\kappa p^\kappa$ for $p\le\frac12$.
+
+\emph{(2)} Let $m=\lceil p^{-1/2}\rceil$. Then $m\le n$, $m\le2p^{-1/2}$ and $emp/\kappa(m)\le2e\,p^{1/2}\le p^{1/4}$, and $(*)$ gives $T_p(n,\delta)\ge(1-2\delta)p^{-\kappa(m)/4}$. The Thue--Morse words $x_0=0$, $y_0=1$, $x_{k+1}=x_ky_k$, $y_{k+1}=y_kx_k$ have the length $2^k$ and equal $k$-decks \cite{MMSSS91}. Hence $\kappa(m)\ge\log_2m\ge\frac12\log_2\frac1p$, and this is the first bound. The second one follows in the same way from the lower bound for $\kappa(m)$ in \cite{DS03}.
+
+\emph{(3)} Let $\kappa=\kappa(n)\ge8$; for $\kappa\le7$ there is nothing to prove. Put $p=\kappa/(e^2n)$. Then $\frac1n\le p\le1$, and $(*)$ with $m=n$ and the hypothesis give $\frac13e^\kappa\le T_p(n,\frac13)\le\exp\bigl(C(e^2n/\kappa)^\alpha(\log2n)^\beta\bigr)$. Since $\kappa-\log3\ge\frac\kappa2$, it follows that $\kappa^{1+\alpha}\le2Ce^{2\alpha}n^\alpha(\log2n)^\beta$.
+\end{proof}
+
+\noindent\emph{Comments.} For $p=n^{-a}$ with a fixed $a>1$, (1) shows that $\log T_p(n,\delta)$ is of the order $\kappa(n)\log n$. So in this regime the growth of the number of traces is determined by the deck problem. By~(3), a factor $(1-q)^{-\alpha}$ with some $\alpha<1$ in place of the factor $(1-q)^{-1}$ in the exponent of the bound of \cite{UB1} would improve the bound $\kappa(n)=O(\sqrt n)$ by a power of $n$; its order has not been improved since 1997.
+
+\smallskip
+\noindent\emph{Credits.} That short traces carry only decks is the original motivation of the deck problem (Kalashnik, 1973; see \cite[p.~337]{DS03}). For lower bounds this was used in approximate reconstruction from few traces \cite[Claim~21]{CDLSS}. For upper bounds, decks were computed from traces in \cite[Section~4]{MPV}, \cite[Theorem~16]{KMMP} and \cite[Theorem~4]{BCFSS}. One case of (3) was observed by Z.~Chase: the argument for the bound $\exp(O(n^{1/3}))$, used with $p$ of the order $n^{-1/2}$, gives again the bound $n^{1/2+o(1)}$ for $\kappa(n)$ (\cite[p.~26]{Cha22}; see also \cite[Section~2]{Cha21b}). The exponent $\kappa(n)$ in (1), the bounds in (2) and the general form of (3) are new as far as we can tell; the proofs are short. If $p\to0$ slowly, the superpolynomial lower bound of \cite{QLB} is larger than (2); for $p=n^{-a}$ it is smaller.
+
+\smallskip
+\noindent\emph{What remains open here.} The order of $\log T_p(n,\delta)$ for $p=n^{-a}$ with $0<a<1$, and the order of $\kappa(n)$.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip
+\noindent Audit records: \texttt{targets/trace-reconstruction-worst-case/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NP} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, Proc.\ 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2017), 1042--1046; arXiv:1612.03599.
@@ -139,5 +189,14 @@ No progress yet.
 \bibitem{UB2} \emph{Uniform quasipolynomial-time trace reconstruction}, manuscript without named human authors, 5~October 2026 (version~1), DOI 10.83295/wutv-gb4e. Not refereed; automated assistance disclosed.
 \bibitem{Gre} B.~Green, \emph{100 open problems}, \url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf} (version of 2026), Problem~92.
 \bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, arXiv:2407.11177 (2024).
+\bibitem{DS03} M.~Dud\'{\i}k, L.~J.~Schulman, \emph{Reconstruction from subsequences}, J.\ Combin.\ Theory Ser.~A \textbf{103} (2003), no.~2, 337--348.
+\bibitem{KR97} I.~Krasikov, Y.~Roditty, \emph{On a reconstruction problem for sequences}, J.\ Combin.\ Theory Ser.~A \textbf{77} (1997), no.~2, 344--348.
+\bibitem{MMSSS91} B.~Manvel, A.~Meyerowitz, A.~Schwenk, K.~Smith, P.~Stockmeyer, \emph{Reconstruction of sequences}, Discrete Math.\ \textbf{94} (1991), no.~3, 209--219.
+\enlargethispage{3\baselineskip}
+\bibitem{CDLSS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, S.~Sinha, \emph{Approximate trace reconstruction from a single trace}, Proc.\ ACM-SIAM Symposium on Discrete Algorithms (SODA 2023), 605--637; arXiv:2211.03292.
+\bibitem{MPV} A.~McGregor, E.~Price, S.~Vorotnikova, \emph{Trace reconstruction revisited}, Algorithms -- ESA 2014, Lecture Notes in Comput.\ Sci.\ 8737, 689--700.
+\bibitem{KMMP} A.~Krishnamurthy, A.~Mazumdar, A.~McGregor, S.~Pal, \emph{Trace reconstruction: generalized and parameterized}, IEEE Trans.\ Inform.\ Theory \textbf{67} (2021), no.~6, 3233--3250; arXiv:1904.09618 (theorem number of the arXiv version).
+\bibitem{BCFSS} F.~Ban, X.~Chen, A.~Freilich, R.~A.~Servedio, S.~Sinha, \emph{Beyond trace reconstruction: population recovery from the deletion channel}, Proc.\ 60th IEEE Symposium on Foundations of Computer Science (FOCS 2019), 745--768; arXiv:1904.05532.
+\bibitem{Cha22} Z.~Chase, \emph{The separating words, $k$-deck, and trace reconstruction problems}, slides of a talk in the One World Combinatorics on Words Seminar, 11~July 2022, \url{https://cow-seminar.github.io/slides/2022/20220711chase.pdf}.
 \end{thebibliography}
 \end{document}

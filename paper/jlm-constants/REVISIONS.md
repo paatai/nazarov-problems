@@ -1,4 +1,8 @@
-# Revisions of `main.tex` in response to AUDIT_paper_1.md and AUDIT_paper_2.md
+Curated by Paata Ivanisvili
+
+# Revisions of `main.tex`
+
+## Version 1: answers to AUDIT_paper_1.md and AUDIT_paper_2.md
 
 Both audits: PASS WITH MINOR REVISIONS. Every required change from both reports has been made. No theorem statement and no proof step changed in substance. Numbering of theorems, lemmas and equations is unchanged. Below, "A1-k" is item k of audit 1 and "A2-k" is item k of audit 2.
 
@@ -102,3 +106,47 @@ Reason: order of the coordinator of 22 December 2026, 02:46 PT, after N076 was r
 `paper/gef-deviations`: the sentence that excluded α = 1 had already been corrected there at 02:58 PT (version 2.3 of that paper, `main.tex` md5 82972c32fae2c8520e5f68fcd95e58d1); it was compared with Theorem 1.1 and is right. Nothing was changed there.
 
 md5: `main.tex` b6c28e3c86f8e0e4302d645790259c76, `main.pdf` da0174c8dd163d0d72834c284a3e8f27 (22 pages). Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.0, final (04:24 PT, 22 December 2026): merge of the two paper audits of version 2
+
+Audits: `AUDIT_paper_1_v2.md` (A1; MINOR 7) and `AUDIT_paper_2_v2.md` (A2; MINOR 4, four arXiv numbers, one optional addition). Both: ACCEPT WITH FIXES, FATAL 0, MAJOR 0; both say that every proof is complete. Base: `main.tex` md5 b6c28e3c86f8e0e4302d645790259c76. All fixes are applied. "A1-k" is issue k in Section 7 of A1, "A2-k" is correction k in Section 3 of A2.
+
+After its first version A2 was compared by its author with A1; it now contains a joint patch of the fixes of both audits (`code_audit2_v2/fixes_merged.diff`, 17 replacements). The merged text agrees with this patch except for three short phrases (items 1, 2 and 7).
+
+### Required fixes
+
+1. **Variance formula, credit (A1-1, A2-1).** Both credits are in Section 5.1.
+   - Old: "The asymptotics (1.2) are due to Forrester and Honner […] For the disc the variance takes the following form, for which we give a direct proof. We have not found the explicit formula (5.1) and the second term of the expansion in the literature. Only the leading term is used below."
+   - New: Prosen's formulas (29), (30) of 1996 (one integral over [0,1]; Var n(r) = σr + O(1/r), σ ≈ 0.36847); the value σ = c₁ by Forrester and Honner; the formula of Nazarov and Sodin for linear statistics as before; the formula of Kiro and Nishry (Section 2.1 of their paper, with their reference to Kahane), written out for F: Var n(r) = (1/2π)∫_{−π}^{π} 2r⁴(1−cos φ)/(e^{2r²(1−cos φ)}−1) dφ; the remark that its geometric series is (5.1); "We have not found the second term of the expansion in the literature. Only the leading term is used below."
+   - Section 1.1, old: "by Forrester and Honner [FH99]. Large fluctuations of n(r) obey". New: "by Prosen [Pr96], with a numerical value of c₁, and by Forrester and Honner [FH99]. Large fluctuations of n(r) obey".
+   - Checked at the merge: both formulas in the originals, and numerically for r = 1/2, 1, 2, 3; Prosen's integral, the integral over the circle and (5.1) agree to 13 digits.
+   - The sentence of A2 "The formula (5.1) is another form of Prosen's" is not used, because the relation to the formula of Kiro and Nishry is a direct one.
+2. **White noise, credit (A1-2, A2-3).** Old: "The representation of F by white noise, the splitting of F into independent parts by cutting the noise along lines, and Hölder's inequality iterated over a hierarchy of scales are due to Tsirelson". New: "The representation of F by white noise is well known; see [Ts08, Lemma 6.2] and the proof of [Ts19, Theorem 5.25]. The splitting of F into independent parts by cutting the noise along lines, and Hölder's inequality iterated over a hierarchy of scales, are due to Tsirelson". Both places were checked: he calls the fact well known in each of them.
+3. **The claim of the answer (A1-3).** Old: "We answer it for all these α." New: "We prove that the limit exists for all these α, and we determine it. For α ≠ 1 the value is explicit. For α = 1 it is given by the rate function of a large deviation principle, for which we have a variational formula but no closed formula."
+4. **Abstract (A1-4).** Old: "This function is the Legendre transform of the limiting cumulant generating function". New: "Up to a scaling by 2π, this function is the Legendre transform of the limiting cumulant generating function".
+5. **Proof of Proposition 5.1 (A1-5, A2-2).** Old: "and n(x) ≤ n(2r) for x ≤ 2r, where n(2r) has finite moments by (4.3)". New: "and n(x) ≤ n(r+1) for x ≤ r+1, where n(r+1) has finite moments by (4.3)". (Text of A2; A1 has n(2r+1). Both are right for all r > 0, since (4.3) needs a radius of at least 1.)
+6. **Theorem 1.3 of the survey (A1-6).** Old: "Nazarov and Sodin state (1.3) as Theorem 1.3 and write:". New: "Nazarov and Sodin state (1.3), for all α ≥ 1/2, as Theorem 1.3 and write:". Checked in arXiv:1003.4237.
+7. **Winding number (A1-7, A2-4).** Added after Buckley and Feldheim: "and, under weaker assumptions, in Azaïs, Dalmao and León [ADL23]". Both audits write "more general processes"; the words here follow the abstract of the paper ("mild conditions", one coordinate may be non-differentiable, general dependence of the coordinates).
+8. **Finite Ginibre ensemble (A1-7).** Added: "see also Lacroix-A-Chez-Toine et al. [LGC19] for the finite Ginibre ensemble".
+9. **Bibliography.** New entries ADL23, KN21, LGC19, Pr96 (journal data compared with Crossref). arXiv numbers added for BDFZ20, NY25, ST04, ST05 (A2, "Cosmetic"; each number was opened).
+10. **This file (A1, Section 6)** now begins with the line "Curated by Paata Ivanisvili".
+
+### Optional addition of A2, Section 8: accepted
+
+**Theorem 1.8.** (a) p is continuously differentiable; hence I and J are strictly convex, and every maximizer Q in Theorem 1.6(b) has mean flux p′(θ). (b) |p(θ) − T^{−1} log E e^{θν_T}| ≤ K(Θ)/T for |θ| ≤ Θ, and the same for Φ(T). Proof in the new Section 7.5 (Lemmas 7.5 and 7.6). Text: `code_audit2_v2/optional_differentiability.diff`, md5 0d2e5d08dbb102a5062d0b464f0459e8.
+
+The proof was checked line by line at the merge. Points:
+- Lemma 7.5: the estimate for one arc is contained in the proof of Lemma 2.5 with d in place of d_j, for every d ≥ 0; for j > D/2 the noise that is left out has distance at least j − 1/2, for j ≤ D/2 (then j ≤ D′) distance at least D/2; the points of all intervals are adjacent to the smaller strips, whose widths are at least 1.
+- (7.7): the formula for the density; both bounds by Jensen's inequality.
+- (7.8): the density of ϱ_m ⊗ ϱ_n against the product of four laws is at most G^{1/4} e^{Θ|Δ′|+Θ|Δ″|}, because m and n are smaller than m + n; the exponent of G is 1/4 + 1/4 = 1/2; the factor e^{C_Θ D} comes from Lemma 7.1(i).
+- Lemma 7.6: Hölder's inequality with the weights 1/2 and 1/s_k, s_k = 4(k+1)², whose sum is 0.911 < 1; total exponent of G is (1/2)(1/2 + π²/24) = 0.456 ≤ 1/2; Σ x_k converges because 4^k beats 2^k and (k+1)^{16}; the induction gives γ ≤ C_4².
+- Theorem 1.8(b): the passage from Φ(T) to ν_T uses two cuts, at 0 and at T; the infinite sum over k is treated by monotone convergence.
+- Theorem 1.8(a): the exponential moments of U_T are bounded, so weak limits exist and the integrals converge; the atoms at x_1 and x_2 have mass at least e^{−2K} for every weak limit; the lower bound c_0 for the mass at λx_1 + (1−λ)x_2 does not depend on λ. No circularity: (4.4) and Lemmas 2.5 and 7.1 are proved without Theorem 1.8, and Theorem 1.6(b) is used only for the last sentence of (a).
+
+Changes that go with it: the last sentence before Theorem 1.8; Section 1.5 (old: "nor whether p is differentiable. We do not expect the exponent 1/8 in Theorem 1.6(c) to be optimal."; new: "nor whether p is real-analytic. The exponent 1/8 in Theorem 1.6(c) is not optimal for bounded θ, by Theorem 1.8(b). The bound in Theorem 1.6(c) has the advantage that its dependence on θ is explicit."); one sentence in Section 4.1; "J is strictly convex" in the abstract.
+
+Added at the merge, not in the audit: two sentences in Section 1.4 on the idea of the proof, and in Section 1.3 the credit "Theorem 1.8 follows a classical principle: a one-dimensional system has no phase transition if the interaction across a cut is bounded, uniformly in the size of the system; see Ruelle [Ru68] and Bricmont, Lebowitz and Pfister [BLP79]. Here this interaction is not bounded, but its exponential moments are (Lemma 7.6)." (Of these two papers the abstracts were read.)
+
+No other theorem, proof or constant has changed; numbers of the old statements and formulas are the same.
+
+md5: `main.tex` f87f6bcbdc9ac90c2f4c064bbad7a645, `main.pdf` 3196be85763530e6a80fdfb8b815e740 (25 pages). Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; the whole text was read once from beginning to end after the merge, and all pages were looked at. No git command that writes was run.

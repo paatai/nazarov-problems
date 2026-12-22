@@ -50,6 +50,8 @@ def one(v, xi, kap, Lam, n):
     BB = -kap*Lam*phi[1]*Sp(v[1])*v[0]**2 + kap*Lam*phi[n+1]*Sp(v[n+1])*v[n]**2 - phi[1]*H(v[1]) + phi[n+1]*H(v[n+1])
     J, Phi = (phi[k]*br).sum(), phi[k].sum()
     scale = (phi[k]*(2*Pi + 2 + sig)*np.abs(br)).sum() + kap*Lam*(phi[k]*Sp(v[k])*(v[k-1]**2 + v[k]*v[k+1])).sum()
+    if not (scale > 0 and (phi[k]*np.abs(br)).sum() + Phi > 0):       # all v_k = 0 or underflow
+        return -1e99, -1e99, -1e99, phi[0]
     r1 = (dJ - BB + sig*J - sig*Phi - (91*Lam*m*kap*phi[1] if big else 0))/scale        # Step 2:  sum phi F <= sigma Phi + ...
     r2 = (Phi - .5*Lam*kap*phi[0] - J)/((phi[k]*np.abs(br)).sum() + Phi)                 # (9.6)
     r3 = (dJ - ((91*Lam*m*kap*phi[1] if big else 0) + .5*sig*Lam*kap*phi[0] + BB))/scale  # Step 3

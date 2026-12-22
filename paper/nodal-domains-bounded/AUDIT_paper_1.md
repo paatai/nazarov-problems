@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 — paper/nodal-domains-bounded
 
-"On the boundedness of nodal domains of planar Gaussian fields", draft 1, Tuesday 22 December 2026. First version of this report, 04:17 PT.
+"On the boundedness of nodal domains of planar Gaussian fields", draft 1, Tuesday 22 December 2026. Final version, 04:26 PT (first version 04:17 PT).
 
 **Verdict: ACCEPT WITH FIXES.** FATAL 0, MAJOR 1 (credit), MINOR 6. All proofs are complete and correct. The fixes concern credit and wording; no theorem, constant or proof step changes.
 
@@ -12,6 +12,7 @@ Curated by Paata Ivanisvili
 |---|---|
 | `main.tex` audited (24 pages) | a59ece1e22700a293384a9b4089f7f00 |
 | `code_audit1/fixes.diff` (`patch -p1` in the paper folder) | ecfbb55db8e7737c96753d284ed10a96 |
+| `code_audit1/optional_1.diff` (after `fixes.diff`) | d21defbf9640ee0d493f86a63513d99e |
 
 I read every proof line by line. The file compiles without warnings; with the fixes it has 25 pages and compiles without warnings.
 
@@ -80,6 +81,7 @@ The exact replacements are in `code_audit1/fixes.diff`. Each old text occurs exa
 | Köhler-Schindler–Tassion 2023 | missing (M1) |
 | Tassion 2016 | the scheme and the use of the FKG inequality are described correctly |
 | Muirhead–Wigman 2025, Section 1.2 | as cited |
+| Duminil-Copin–Rivera–Rodriguez–Vanneuville 2023, Theorems 1.1, 1.7, 1.11 | as cited (d ≥ 3) |
 | Severo 2024, Theorem 1.1 | as cited |
 | Beliaev–Muirhead–Rivera 2020, Corollary 1.2, Remark 1.3 | as cited |
 | Chen–Dafnis–Paouris 2015, Theorem 1(ii) | as cited |
@@ -87,8 +89,18 @@ The exact replacements are in `code_audit1/fixes.diff`. Each old text occurs exa
 | Benjamini–Lyons–Peres–Schramm 2001, Theorems 10.1, 12.2 | as cited |
 | Howard–Newman 2001, Section 1.3; Chaika–Krishnan 2019, Corollary 2.14 | as cited (arXiv versions) |
 
-The bibliographic data of the published papers agree with the DOI registry. Not read: Pitt, Borell, Burton–Keane, Rivera 2021, and the three books.
+The bibliographic data of the published papers agree with the DOI registry. Not read: Pitt, Borell, Burton–Keane, Rivera 2021 (its result is quoted in Duminil-Copin et al., Theorem 1.11), and the three books.
 
-## 6. House style
+## 6. Optional: box-crossing at all scales without decay
+
+`code_audit1/optional_1.diff` (to be applied after `fixes.diff`; both together compile without warnings, 28 pages) adds a theorem and a section of two and a half pages with its complete proof. **It needs a second check before it is used.**
+
+*Statement.* Assume (1.1), a moment of order 6, no atoms, and the symmetries of the square. Then (a) the crossing probabilities of [0,ϱs]×[0,s] lie between c(ϱ) and 1 − c(ϱ) for **all** s > 0, where c(ϱ) depends only on ϱ and c₂/c₁; (b) almost surely all nodal domains and all level lines are bounded; (c) if |κ(x)| ≤ C|x|^{-β} with some β > 2 (and the derivatives of order at most 2 tend to 0), then P{diam G₀ > R} ≤ C′(log R)^{-c′}.
+
+*What is gained.* Theorem 6(a) needs β > 4 and holds for large s only. In the optional theorem (a) and (b) need no decay and no density of ρ near 0, and (b) does not use Severo's theorem. New examples are additive fields g₁(x₁) + g₂(x₂) with arbitrarily slow decay.
+
+*Proof.* The method of Köhler-Schindler and Tassion with Theorem 7 in place of the FKG inequality. The exponent c₂/c₁ in Theorem 7 does not depend on the scale, and their argument uses positive association only finitely many times per scale and once more between two scales; so it goes through. The points to check first are Lemma 9.2 (corridors), Lemma 9.3 (two scales) and (9.2) (the event E is increasing). If the theorem is accepted, Lemmas 8.1–8.6 can be dropped: Theorem 6(b) follows with the scales s_i = 4^i.
+
+## 7. House style
 
 Author line and pdfauthor are "Curated by Paata Ivanisvili". The disclosure sentence occurs exactly once, in the unnumbered Acknowledgments. There are no other names of products, companies or project members and no e-mail addresses. All 26 references are cited. The paper claims nothing beyond the verified statements of the sheet N093, Section 3, except for the remarks named in Section 3 above, which are correct.

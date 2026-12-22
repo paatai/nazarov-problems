@@ -6,7 +6,7 @@ import sys, math, time
 sys.path.insert(0, '.')
 import numpy as np
 from cost import psi_minus_nu, delta_series, cost, threshold_intervals, greedy
-from flint import arb
+from flint import arb, ctx
 
 rng = np.random.default_rng(11)
 A = float(sys.argv[1]) if len(sys.argv) > 1 else 6.0
@@ -35,7 +35,7 @@ for s in (1, 2, 3, 4):
             else:
                 cen = np.sort(rng.uniform(0, 1, 8 * q)); w = rng.dirichlet(np.ones(8 * q)) * beta
                 comp = [(a, a + l) for a, l in zip(cen, w)]
-            l = A * n
+            l = A * n; ctx.prec = int(500 + 5 * l / math.log(2))
             bt, sm = psi_minus_nu(comp, max(K))
             d = delta_series(sm, l, max(K))
             ex = cost(d, K)

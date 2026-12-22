@@ -38,6 +38,6 @@ def run(name, rho, ys, iters=25, starts=3):
         out.append(best)
     print('%-52s n=%3d L=%7.0f cond %.0e  ' % (name, n, Lam, 1 / max(cond, 1e-300)) + '  '.join('y=%.2f: %.4f (%.2f y)' % (y, r, r / y) for y, r in zip(ys, out)), flush=True)
 if __name__ == '__main__':
-    ys = (0.03, 0.08, 0.2)
+    ys = (0.02, 0.05, 0.1, 0.2)
     for n in [int(a) for a in sys.argv[1:]] or (16, 32):
         for name, rho in families(n): run(name, rho, ys)

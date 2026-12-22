@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A, level 1: target `large-spaces-3` (problems N141, N142)
 
-*Times (PT, 22 December 2026).* Start 03:31; the proofs of Sections 1–6 were on file at 03:46; numerical work from 03:46; search of the literature from 04:14 (Section 9); final version TIMEFINAL.
+*Times (PT, 22 December 2026).* Start 03:31; the proofs of Sections 1–6 were on file at 03:46; numerical work from 03:46; search of the literature from 04:14 (Section 9); final version 04:25.
 
 *Input.* Only `blind_statements_A.md` (md5 283db502f13c30c75c488fe29c5e68b1) and the common rules were read. No other file of the target, no sheet, no paper of this repository on these problems and no git history was opened. The proofs in Sections 1–6 were on file before any search of the literature.
 
@@ -132,10 +132,10 @@ Theorem 1 is proved in Sections 1–3, so there is no counterexample. The follow
 | m | largest L(K)d(K) found | d(K), L(K) there | upper bound √m |
 |---|---|---|---|
 | 2 | 1.2071 | 0.88–0.92, 1.31–1.38 | 1.4142 |
-| 3 | M3VAL | M3DL | 1.7321 |
-| 4 | M4VAL | M4DL | 2 |
+| 3 | 1.630 | 0.82–0.85, 1.92–1.98 | 1.7321 |
+| 4 | 1.623 | 0.51–0.68, 2.38–3.18 | 2 |
 
-  Always 1 ≤ L(K)d(K) ≤ √m: take for a the minimizing b in the definition of d(K), respectively use Ball's plank theorem with Σ_ja_j ≤ √m. For m = 2 the value is (1+√2)/2, attained by the square with the vertices ±(sin θ, cos θ), ±(cos θ, −sin θ), θ = π/8, for which d = cos θ and L = √2 cos θ. So L(K) = 1/d(K) is false already for m = 2. The growth in the table is that of the trivial bound √m and says nothing about large m.
+  Always 1 ≤ L(K)d(K) ≤ √m: take for a the minimizing b in the definition of d(K), respectively use Ball's plank theorem with Σ_ja_j ≤ √m. For m = 2 the value is (1+√2)/2, attained by the square with the vertices ±(sin θ, cos θ), ±(cos θ, −sin θ), θ = π/8, for which d = cos θ and L = √2 cos θ. So L(K) = 1/d(K) is false already for m = 2. For m = 4 the best bodies found are essentially three-dimensional (the last entry of a is almost 0), and the search has not converged (the supremum for m = 4 is at least the one for m = 3). The table says nothing about large m.
 * `lemma2.py`: Lemma 1 on 2·10⁶ random triples (real and complex); the inequality in Lemma 2 on random configurations. In the extremal configuration (x_j = α_j and f_j = cb_j on B, the remaining mass of f on coordinates with |h_j| ≤ |x_j| ≤ Kα_j−|h_j|) the gain is Kw up to rounding. So Lemma 2 is sharp for this choice of t and D_α.
 * `stages.py`: the complete construction of Proposition 3.1 for 400 coordinates, c = 1, 0.7, 0.4, three families a_j, three families z_j, real and complex, against four oracles that return an f with Σ|f_j|² ≤ 1 and Σb_j|f_j| ≥ c and put the remaining mass where it hurts. In all 216 runs every inequality of Lemmas 2 and 3 and of Proposition 3.1 holds.
 
@@ -166,7 +166,7 @@ Conversely such an estimate with a constant c₁ gives (D) with c₁, because |�
 
 **10.2. A weaker condition in the theorem of de Leeuw, Kahane and Katznelson.** For A ≥ 1 let Δ(A) be the supremum, over finitely supported b_j ≥ 0 with Σb_j² = 1, of inf{(Σ_j(|f_j|−b_j)²)^{1/2} : f ∈ X, ‖f‖ ≤ A}. In the form given by Nazarov the theorem says (with a function that is at least as large as Δ) that ∫^∞Δ(A)A^{−1}dA < ∞ implies that X is large. *With the potential of Section 1 the condition ∫^∞Δ(A)(A ln A)^{−1}dA < ∞ is sufficient, also with arbitrary shifts z_j.*
 
-*Proof. One step.* Let 0 < δ ≤ 1, Δ(A) < δ/18^{1/2}, α_j ≥ 0, Σα_j² < ∞, T_j = (1+δ)α_j, D(F) = Σ_j(T_j−|x_j(F)|)₊². Let B be a finite set of indices with |x_j(F)| < α_j, and w = Σ_Bα_j² > 0. *There is h with ‖h‖ ≤ 3Aw^{1/2} and D(F+h) ≤ D(F)−½δ²w.* Take b = α1_B/w^{1/2} and f with ‖f‖ ≤ A, Σ(|f_j|−b_j)² ≤ δ²/18, and h = 3w^{1/2}f, e_j = |h_j|−3α_j1_B(j). So Σe_j² ≤ ½δ²w. For j ∉ B Lemma 1(a) bounds the mean increase of the term by |h_j|² = e_j². For j ∈ B, |x_j±h_j| ≥ |h_j|−|x_j| ≥ 2α_j+e_j and T_j ≤ 2α_j, so the new term is at most e_j², and the old one is at least δ²α_j². Hence the mean of D(F±h) is at most D(F)+½δ²w−δ²w.
+*Proof. One step.* Let 0 < δ ≤ 1, Δ(A) < δ/18^{1/2}, α_j ≥ 0, Σα_j² < ∞, T_j = (1+δ)α_j, D(F) = Σ_j(T_j−|x_j(F)|)₊². Let B be a finite set of indices with |x_j(F)| < α_j, and w = Σ_Bα_j² > 0. *There is h with ‖h‖ ≤ 3Aw^{1/2} and D(F+h) ≤ D(F)−½δ²w.* Take b = α1_B/w^{1/2} and f with ‖f‖ ≤ A, Σ(|f_j|−b_j)² ≤ δ²/18, and h = 3w^{1/2}f, e_j = |h_j|−3α_j1_B(j). So Σe_j² ≤ ½δ²w. For j ∉ B Lemma 1(a) bounds the mean increase of the term by |h_j|² = e_j². For j ∈ B, |x_j±h_j| ≥ |h_j|−|x_j| ≥ 2α_j+e_j and T_j ≤ 2α_j, so the new term is at most e_j², and the old one is at least δ²α_j². Hence the mean of D(F±h) is at most D(F)+½δ²w−δ²w. (Tested on 2·10⁵ random configurations: `lemma10.py`.)
 *One stage.* As in Lemma 3: for v > 0 there is F′ with Σ{α_j² : |x_j(F′)| < α_j} ≤ v and ‖F′−F‖ ≤ Σ3Aw_i^{1/2} ≤ 3Av^{−1/2}Σw_i ≤ 6Aδ^{−2}v^{−1/2}D(F).
 *Iteration.* Let A_s = exp((3/2)^s), V_s = exp(−8(3/2)^s), δ_s = max(5Δ(A_s),2^{−s}). Since Δ is decreasing, ∫_{A_{s−1}}^{A_s}Δ(A)(A ln A)^{−1}dA ≥ Δ(A_s)ln(3/2), so Σδ_s < ∞. Fix s₀ with δ_s ≤ 1 for s ≥ s₀, let τ_{s₀} = 1, τ_{s+1} = τ_s/(1+δ_s), τ = lim τ_s > 0, and let Σa_j² ≤ V_{s₀}. Start with F^{(s₀)} = 0 and use one stage with A_s, δ_s, α_j = τ_{s+1}a_j, v = τ_{s+1}²V_{s+1}. By induction Σ{a_j² : |x_j(F^{(s)})| < τ_sa_j} ≤ V_s, D(F^{(s)}) ≤ τ_s²V_s and
 ‖F^{(s+1)}−F^{(s)}‖ ≤ 6A_sδ_s^{−2}τ_s²τ_{s+1}^{−1}V_sV_{s+1}^{−1/2} ≤ 12·4^sA_sV_s^{1/4} = 12·4^s exp(−(3/2)^s).

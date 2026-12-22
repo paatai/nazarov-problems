@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Turán's lemma with small exceptional sets: a neighbourhood criterion and a spread criterion (N234, third pass)
 
-Work: 22 December 2026, 02:35–LAST PT. Status: **PARTIAL. The question of the sheet (all frequencies and all measurable E) stays open.**
+Work: 22 December 2026, 02:35–04:35 PT. Status: **PARTIAL. The question of the sheet (all frequencies and all measurable E) stays open.**
 Proved: (1) a reduction of the question to a two-sided estimate at the centre of an interval; (2) an inequality for arbitrary frequencies and
 every measurable E whose δ-neighbourhood is small for some δ much larger than |E|; in particular for unions of at most m intervals with
 m|E| → 0, uniformly in m; (3) an inequality for arbitrary measurable E whenever Λ(P)|E|²/n is small. Not claimed: anything for general E
@@ -171,36 +171,58 @@ by a condition on the neighbourhood of E, because the window and its dilation ca
 Λ(P) ≥ κn/|E|². Let h = (n−1)/Λ(P) ≤ |E|²/κ and S = {t ∈ I : |E∩K_t| > ηh} as in Section 4 with a small η = η(c_0) (then (1) holds and
 |S| ≤ 2|E|/η). By Theorem C applied to S, with a small r = r(c_0): for every δ with C(c_0)|E| ≤ δ ≤ r,
 |N_δ(S)| > r/32.
-So the spots where E is dense at the scale h (each of them of size about h ≤ |E|²/κ) must be spread like dust: at least c(c_0)/|E| of them, distributed
-over a set whose δ-neighbourhood has measure at least r/32 for every δ between C(c_0)|E| and r. (If S had at most c/|E| pieces, or if its pieces were
+So the spots where E is dense at the scale h must be spread like dust: the set N_{ηh/4}(S) has at least c(c_0)/|E| components, each of length at
+least ηh/2 with h ≤ |E|²/κ, and the δ-neighbourhood of S has measure at least r/32 for every δ between C(c_0)|E| and r. (If S had at most c/|E| pieces, or if its pieces were
 grouped so that |N_δ(S)| ≤ r/32 for one such δ, Theorem C would give M ≤ e^{c_0n/2}m_E for large n.) In particular the configurations named on the sheet
 (quadratic or Cantor-type frequency sets, sparse clusters at intermediate spacing) are settled for Λ(P)|E|² = o(n), and open only beyond this.
 
-**The exact point where the method stops.** In (L), the polynomial R = Σr_kT_k with zeros at the n numbers cos(ρ_jwsδ/…)
-must have r_k = 0 at the holes; its zero-producing factor has degree about 8n, so the outermost 8n lattice points must be free of holes. For a set
+**The exact point where the method stops.** For f_s in the proof of Lemma B, (L) is proved with a polynomial R = Σ_{k≤N}r_kT_k (Chebyshev
+polynomials T_k) that vanishes at the n numbers cos(ρ_jws/N) and has r_k = 0 at the holes; its zero-producing factor has degree about 8n, so the
+outermost 8n lattice points must be free of holes. For a set
 X of positive density in the outer part of every window, about 8n·|X∩A|/|A| of these points are holes for every dilation. This is not an artefact of the
 random choice: for structured holes (all multiples of q) the lattice inequality is false (Proposition 7 of `halasz-gap-inequality/constructor_A2.md`). What is
 missing is exactly the central estimate of Proposition R for sets X that reach the ends of [−1,1] with positive density; every estimate that tolerates this
-settles the question. Equivalently (duality), one needs for every such X a complex measure μ on [−1,1]∖X with ∫e^{iρ_kx}dμ(x) = 1 for all k and
-‖μ‖ ≤ e^{β(|X|)n+o(n)}, β(0+) = 0.
+settles the question. Equivalently (Hahn–Banach and the Riesz representation theorem), one needs for every such X a complex measure μ on the closure of [−1,1]∖X with
+∫e^{iρ_kx}dμ(x) = 1 for all k and ‖μ‖ ≤ e^{β(|X|)n+o(n)}, β(0+) = 0.
 
-**Two observations on other approaches.** (i) Subharmonicity of log|P| together with the growth e^{Λ|Im z|} cannot suffice: with frequencies ≥ 0 the growth is
-polynomial-like in the upper half-plane, but for subharmonic functions with these two growth conditions alone the analogous statement is false. (ii) The ratio of the
-maximal generalized Vandermonde determinants |det(e^{iρ_js_k})| over I and over I∖E is only bounded by e^{Cn²|E|}, so interpolation at extremal nodes cannot give a rate
-that tends to 0.
+**Two observations on other approaches.** (i) Subharmonicity of u = log|P| with the growth of an exponential sum with frequencies in [0,Λ] (bounded in the
+upper half-plane, at most Λ|Im z| below) does not suffice, already for intervals E. Let φ be a smooth function on ℝ with φ(t_*) = 1, 0 ≤ φ ≤ 1 and support in an
+interval E of length w; let ψ be its Poisson extension in the upper half-plane, and ψ(z) = (Poisson extension of φ)(z̄) + L|Im z| in the lower half-plane. On
+the real line the normal derivative of ψ jumps by L − 2(−Δ)^{1/2}φ ≥ 0 if L = C/w with a constant C depending only on the shape of φ, so ψ is subharmonic in ℂ. Then u = c_0n(ψ − 1) satisfies u(t_*) = 0, u = −c_0n on ℝ∖E,
+u ≤ 0 above and u ≤ c_0nL|Im z| below; for Λ = c_0nL this allows |E| = w = Cc_0n/Λ → 0, whereas Halász's theorem excludes this for exponential sums. So a proof
+has to use more than growth. (ii) Interpolation at extremal nodes: for polynomials (frequencies tending to 0) and an end interval E, the ratio of the maximal
+generalized Vandermonde determinants |det(e^{iρ_js_k})| over I and over I∖E tends to the ratio for polynomials, exp{(½+o(1))n²|log(1−|E|)|} (capacity of an
+interval), so this route gives a rate of order n|E|,
+which does not tend to 0 uniformly in n.
 
 ## 6. Numerical search at the centre (exploration only)
 
 `code_A/central_search.py` (floating point; output in `code_A/central_search_output.txt`): for given frequencies it maximizes |P(0)|²/∫_{[−1,1]∖E}|P|² alternately over P
 and over sets E of measure 2y. Families: progressions (steps π and 1.3, and with random jitter), quadratic frequencies εk² with ε from 0.1 to π, random frequencies in
 [0, 10n], [0, 40n], [0, 160n], base-3 Cantor sets, a Fibonacci model set, sparse clusters of size 4, and half a cluster plus half a progression; n = 16, 32, 64 and
-y between 0.02 and 0.2. The normalized rate (1/2n)log of the gain is between 0.03y and 1.3y in all cases. The largest values occur for progressions with period 2
-(one full period in the window), the case of Nazarov's theorem on the circle; quadratic and random frequencies with large spread are far below. The search gives
-no hint of a counterexample; it is a local search and proves nothing.
+y between 0.02 and 0.2. The normalized rate (1/2n)log of the gain is between 0.03y and 1.31y in all rows whose Gram matrix has condition number at most 10¹² (the polynomial
+cluster and some clustered sets are not reliable in double precision). The largest values occur for the progression of period 2 (one full period in the window),
+the case of Nazarov's theorem on the circle; quadratic and random frequencies with large spread stay far below. The search gives no hint of a counterexample; it is a
+local search and proves nothing.
 
 ## 7. Literature
 
-LITERATURE_PLACEHOLDER
+Read or checked for this pass: the sheet N234 and its references; the 1995 preprint of Nazarov on the circle (`turan2.tex`, archived copy of his preprint page),
+whose induction uses the group structure of the circle (even and odd parts, z ↦ z²) and whose closing remark (i) is the source of the question; the statement of Halász's Theorem 1
+as printed on the sheet; the Nikolskii inequality of Borwein and Erdélyi (statement as quoted in Erdélyi, Sb. Math. 208 (2017), Lemma 12.5).
+
+Searches on 22 December 2026 (web and arXiv: Turán–Nazarov, Remez inequalities for exponential sums, small exceptional sets, unions of intervals, number of components,
+neighbourhoods, spread or bandwidth of the frequencies), in addition to the sweep `catalog/recheck/sweep3_F.md` of the same day:
+- R. Zhang, *Optimal extrapolation bounds for sparse Fourier sums*, arXiv:2607.10501v2: extrapolation from an interval, exponent O(k√δ) (on the sheet); no exceptional sets inside.
+- P. Borwein, T. Erdélyi, Math. Ann. 316 (2000), Theorem 2.1: the central estimate for all measurable exceptional sets, for real exponents (real-valued λ_j in e^{λ_jt}); its proof does not
+  apply to real frequencies.
+- O. Friedland, Y. Yomdin, *An observation on the Turán–Nazarov inequality*, arXiv:1107.0039: the measure of the good set is replaced by a quantity defined with covering numbers;
+  the constant is (C/ω)^{n−1} with an absolute C > 1, so nothing with B(0+) = 0.
+- O. Friedland, arXiv:2606.24823 (on the sheet): measurable form, no sharp base constant.
+
+**Verdict.** Theorem C, Corollary C1 and Theorem D: new as far as we can tell. Proposition R is an elementary combination of Halász's theorem with a change of variables. Credit: the lattice
+inequality (L) and its use with random dilations are from `targets/halasz-gap-inequality` (item (vii) of the sheet), where Corollary 3′ already allows a little mass of E near the ends;
+the local bound (T) is Theorem A of the paper `turan-small-sets`; (L) rests on Nazarov's Turán lemma on the circle (1993).
 
 ## 8. Steps an auditor should attack first
 
@@ -212,4 +234,33 @@ LITERATURE_PLACEHOLDER
 
 ## 9. Proposed sheet text
 
-SHEET_PLACEHOLDER
+For the section "Our progress", after item (vii):
+
+```latex
+\item[(viii)] \emph{Exceptional sets with small neighbourhoods, and larger spread} (third pass). Write $N_\delta(E)$ for the $\delta$-neighbourhood of $E$.
+\begin{itemize}
+\item[(a)] If $0<\delta\le r\le\frac14$ and $|N_\delta(E)|\le r/32$, then for all real frequencies
+\[
+\sup_I|P|\ \le\ Cn^{5/2}(r/\delta)^{1/2}\exp\bigl(6\sqrt{2r}\,n+Cn|E|/\delta\bigr)\sup_{I\setminus E}|P| .
+\]
+In particular, for unions $E$ of at most $m$ intervals with $m|E|\le c$ the problem has a positive answer with $B=C(m|E|)^{1/3}$ and
+$\epsilon_n=O(\log(nm))$, uniformly in $m$; this extends item (vi) to $m=o(1/|E|)$ intervals.
+\item[(b)] If $|E|\le c$ and $\tau=\Lambda(P)|E|^2/n\le c$, then for all measurable $E$
+\[
+\sup_I|P|\ \le\ Cn^{5/2}|E|^{-1/2}\exp\bigl(Cn\max\{|E|^{1/6},\tau^{1/12}\}\bigr)\sup_{I\setminus E}|P| .
+\]
+So the problem has a positive answer on every class of pairs with $\Lambda(P)|E|^2=o(n)$ (item (i) needs $\Lambda(P)|E|=o(n)$).
+\item[(c)] The question is equivalent to its central version: $|f(0)|\le e^{B(|X|)n+o(n)}\sup_{[-1,1]\setminus X}|f|$ for all $n$-term sums $f$ and all
+measurable $X\subset[-1,1]$. The end points of $I$ cost only $e^{6\sqrt{2r}\,n}$, by Hal\'asz's theorem.
+\end{itemize}
+\emph{Proof in brief.} By Hal\'asz's theorem a maximum point of $|P|$ can be moved into $[r,1-r]$ at the cost $30n^2e^{6\sqrt{2r}\,n}$. There inequality $(*)$ of item (vii)
+is applied on a window of radius $w\in[r/2,r]$, scaled by a random factor $s\in[\frac34,1]$. The only obstacle, a point of $E$ among the outermost $8n$ lattice
+points, has probability at most $\frac14$ if the neighbourhood of $E$ in the outer part of the window is small; averaging over $w$ gives such a window. The mean number of holes
+is $O(n|E|/\delta)$, and each hole costs a constant factor. For (b), (a) is applied to the set $S$ of the points around which $E$ has density $>\eta$ at the scale
+$(n-1)/\Lambda(P)$; outside $S$ item (i) gives a local bound, and $S$ is covered by few intervals.
+```
+
+For the paragraph "Open": *By (i), (iii), (v), (vi) and (viii), a family of counterexamples with rate $c_0$ needs $\Lambda(P)|E|^2\ge\kappa(c_0)n$, and $E$ must contain at least
+$c(c_0)/|E|$ separate spots at which its density at the scale $n/\Lambda(P)$ is bounded below, spread so widely that all their $\delta$-neighbourhoods with
+$C(c_0)|E|\le\delta\le r(c_0)$ have measure at least $r(c_0)/32$. Quadratic and Cantor-type frequency sets are therefore open only for $\Lambda(P)|E|^2\ge\kappa n$. The missing step is a
+central estimate for exceptional sets that reach the ends of the window with positive density.*

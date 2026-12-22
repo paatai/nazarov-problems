@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Problem N164 (PARTIAL; the question itself, f = 0, stays open).
+Theorem 1: there are alpha_0, eps in (0,1/4) such that for all alpha in (0,alpha_0) and kappa > 0 there are T <= 1, a force f in C([0,T];C^{1,eps}(T^2)) with sup_t |f(t)|_{C^{1,eps}} <= kappa, and a solution of theta_t + u.grad theta + Lambda^{2 alpha} theta = f, u = grad^perp Lambda^{-1} theta, smooth on [0,T), with int_0^T |grad theta|_infty dt = infinity; without the bound by kappa also with zero datum. External input: Sections 6-8 of the unrefereed manuscript of L. Silvestre (N169).
+Lemma R (standard): for alpha > 0 global regularity without force implies a priori bounds in H^m, so finite cascades would suffice for blow-up.
+The plan of SKETCH.md for f = 0 fails for every alpha > 0 (KILLTESTS.md, analysis of exponents, not a theorem).
+Time: Tue Dec 22 04:25:00 AM PST 2026
+md5 of constructor_A.md: 1a6d7beb1b6d848bdeefe7ffc2c4d623

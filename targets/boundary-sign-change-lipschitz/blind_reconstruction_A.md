@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): large sets of boundary points near which a harmonic function changes sign (N099)
 
-Work started 22 December 2026, 04:01 PT. From this repository only `blind_statements_A.md` (md5 2559ddee7d9a246b6f5fe70bbc8f3df6) was read. The complete proofs (Sections 1-7) were on file at 04:13 PT. No hints were opened or needed. The literature search (Section 10) began at 04:17 PT; later changes in Sections 1-7 are small clarifications. No search result came from a copy of this repository.
+Work started 22 December 2026, 04:01 PT. From this repository only `blind_statements_A.md` (md5 2559ddee7d9a246b6f5fe70bbc8f3df6) was read. The complete proofs (Sections 1-7) were on file at 04:13 PT. No hints were opened or needed. The literature search (Section 10) began at 04:17 PT; later changes in Sections 1-7 are small clarifications. No search result came from a copy of this repository. A status listing shown to me at the start of the session contained names of files in other `boundary-*` folders (names only); I opened none of them.
 
 ## 1. Verdicts
 
@@ -212,12 +212,14 @@ if $r\ge\rho_k$, then $\omega(\rho_k)\le\omega(r)$; if $r<\rho_k$, then $\omega(
 
 ## 9. Numerical checks (not used in the proofs)
 
-NUMERICS
+Programs and outputs are in `code_blind_A/`.
+- `check_bump.py`: one bump at $q=(2,0)$, $\rho=1$, height $\tau$, with $h_0=x_1z$; the Dirichlet problem for $w$ is solved numerically. $\partial_zw(0)/\tau=0.0188,\,0.0196,\,0.0222,\,0.0267$ for $\tau=0.01,\,0.02,\,0.05,\,0.1$; the first order value $\frac1{2\pi}\int x_1B(x-q)|x|^{-3}dx$ is $0.0180$. The zero of $g_1$ moves towards the bump by $\psi=0.0188\,\tau$ to $0.0268\,\tau$. This confirms sign and size in Step 1 of Lemma 5.1.
+- `check_curve.py`: a model of the iteration in which the effect of a bump is replaced by its first order value $-\frac{\text{const}\cdot A\tau\rho_k^4}{2\pi|x-q_i|^3}$ on $g_k$, with stronger bumps than in the proof, $\Lambda=6$, $K=12$. The length factor of a step is $1+c'\tau^2$ with $c'$ between $0.0030$ and $0.0031$ in all $4$ steps for $\tau=0.3$, and between $0.0025$ and $0.0026$ in all $3$ steps for $\tau=0.15$, while the range of the direction of the curve grows from step to step ($\pm0.037$, $\pm0.072$, $\pm0.108$ for $\tau=0.3$). This is the mechanism of Lemma 5.1. (The model does not test the error terms.)
 
 ## 10. Literature
 
 - J. M. Gallegos, *Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant*, Calc. Var. 62 (2023), arXiv:2201.12307. Among the "Further questions": is the Minkowski dimension of the set where $u$ changes sign in every neighbourhood at most $d-2$ on compact sets, also for $C^1$ domains; is this set $(d-2)$-rectifiable? Theorem 1 gives a negative answer to the first question for Lipschitz domains with small constant (it does not concern $C^1$ domains), and Theorem 2 with 8.4 gives a negative answer to the second one, even for $C^1$ domains.
-- C. Kenig, Z. Zhao, *Examples of non-Dini domains with large singular sets*, arXiv:2212.01541: for every modulus with $\int_0\theta(r)\frac{dr}r=\infty$ there are $C^1$ domains for which the set of boundary points where the density of harmonic measure vanishes has infinite $\mathcal H^{d-2}$ measure. There the harmonic function is positive, so $\mathcal Z=\emptyset$: the effect is a zero of the gradient without change of sign, and the set is a countable union of $(d-2)$-planes. This is different from Theorem 2.
+- C. Kenig, Z. Zhao, *Examples of non-Dini domains with large singular sets*, arXiv:2212.01541: for every modulus with $\int_0\theta(r)\frac{dr}r=\infty$ there are $C^1$ domains for which the set of boundary points where the density of harmonic measure vanishes has infinite $\mathcal H^{d-2}$ measure. There the harmonic function is positive, so $\mathcal Z=\emptyset$: the effect is a zero of the gradient without change of sign, and the set that is constructed has the form $S\times\mathbb R^{d-2}$ with a countable set $S$, so it is $\sigma$-finite. This is different from Theorem 2.
 - C. Kenig, Z. Zhao, *Boundary unique continuation on $C^1$-Dini domains and the size of the singular set*, Arch. Ration. Mech. Anal. 245 (2022), arXiv:2102.07281: finite $\mathcal H^{d-2}$ measure and rectifiability for $\int_0\theta\frac{dr}r<\infty$. For moduli with $\int_0\omega\frac{dr}r=\infty$ and $\int_0\omega^2\frac{dr}r<\infty$ neither this result nor Theorem 2 applies.
 - C. J. Bishop, P. W. Jones, *Wiggly sets and limit sets*, Ark. Mat. 35 (1997): a connected planar set which deviates from lines by $\beta_0$ at all points and scales has dimension at least $1+c\beta_0^2$ (quoted from memory, not used). The measure in 6.2 is a direct substitute, which also gives Theorem 2.
 

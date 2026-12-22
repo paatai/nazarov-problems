@@ -1,1 +1,2 @@
 D=9 K=1 t0=0.900 grid=64: E N=1.4541 Var N=0.2492  direct Cov(N(X),N(X^t0))=0.0586 +- 0.0005 (n=400000)
+   formula: 0.0561 +- 0.0023 (n=10000000, jumps computed: 382204);  bound with |K| and |j|<=1: 0.945

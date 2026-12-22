@@ -294,3 +294,13 @@ for $p=n^{-a}$ with $0<a<1$; the order of $\kappa(n)$.
 \bibitem{MPV} A.~McGregor, E.~Price, S.~Vorotnikova, \emph{Trace reconstruction revisited}, Algorithms -- ESA 2014, Lecture Notes in Comput.\ Sci.\ 8737, 689--700.
 \bibitem{BCFSS} F.~Ban, X.~Chen, A.~Freilich, R.~A.~Servedio, S.~Sinha, \emph{Beyond trace reconstruction: population recovery from the deletion channel}, Proc.\ 60th IEEE Symposium on Foundations of Computer Science (FOCS 2019), 745--768; arXiv:1904.05532.
 ```
+
+## Errata after the audit (22 December 2026, 04:30 PT)
+
+Hostile audit A and the blind reconstruction found no mathematical error. The following corrections concern credits and wording. They are on the sheet.
+
+1. *Credit for Theorem 3(i).* One case was observed by Z. Chase (slides of a talk, 11 July 2022, p. 26; see also *Separating words and trace reconstruction*, STOC 2021, Section 2): the argument for the bound exp(O(n^{1/3})), used with p of the order n^{−1/2}, gives again the bound n^{1/2+o(1)} for κ(n). In the table of Section 6, "new as far as we can tell" holds for the general form of Theorem 3 only.
+2. *Credit for the upper bound in Theorem 1.* The sampling estimate with C(n,k)² subsequences is in McGregor–Price–Vorotnikova 2014, Section 4 (Lemma 12). The use of the traces of length at least k only is in Krishnamurthy–Mazumdar–McGregor–Pal 2019, Theorem 16, for p ≥ k/n. New is only that for smaller p one waits for such traces, which gives the exponent κ of 1/p instead of 2κ.
+3. *Theorem 3 is not an equivalence.* Both parts say that a large deck threshold forces many traces. A two-sided relation follows from Theorem 1 only for very small p: for p = n^{−a} with a fixed a > 1, log T_p(n,δ) is of the order κ(n) log n.
+4. *Theorem 3(i).* C′ can be chosen such that it depends only on C (C′ = 2e²C).
+5. *Status.* The question of the source is for a fixed deletion probability q. For fixed q nothing new is proved. The result is recorded on the sheet as a remark, not as partial progress; this replaces the word PARTIAL at the beginning of this report.

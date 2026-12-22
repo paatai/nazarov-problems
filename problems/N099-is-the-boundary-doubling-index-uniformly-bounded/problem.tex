@@ -44,8 +44,9 @@ fails for $C^1$ domains. What stays true: the answer is yes for $d=2$, and in al
 Complement: if the normal of a $C^1$ domain has the modulus of continuity $\omega$, then at each boundary point the index is either bounded or larger than
 $c/\omega(128r)-C$ at all small scales $r$; and it is uniformly bounded for some moduli that are not Dini, for example for $\omega(r)=\varepsilon/\log(1/r)$ with a small
 $\varepsilon$. Second complement: in a $C^1$ domain the set of the boundary points near which $h$ changes sign has upper Minkowski dimension at most $d-2$. This is sharp, and it answers a question of
-Gallegos for harmonic functions and $C^1$ domains. All points with unbounded index belong to this set. New as far as we can tell: the counterexample, the rate, the boundedness beyond the Dini condition, and the
-bound $d-2$. Older results, kept below: the index is bounded for Lipschitz graph cones with Dini-flat sides, for stratified Dini-conical
+Gallegos for harmonic functions and $C^1$ domains. All points with unbounded index belong to this set. Third complement, $d\ge3$: for Lipschitz domains the bound $d-2$ is false, however small the Lipschitz constant $\tau$ is;
+the set can have Hausdorff dimension at least $d-2+c(d)\tau^2$. In $C^1$ domains its $(d-2)$-dimensional measure can be infinite, and it need not be $(d-2)$-rectifiable. So two more questions of Gallegos have the answer no.
+New as far as we can tell: the counterexample, the rate, the boundedness beyond the Dini condition, the bound $d-2$, and the third complement. Older results, kept below: the index is bounded for Lipschitz graph cones with Dini-flat sides, for stratified Dini-conical
 domains, and at log-spiral vertices with moderate twist (paper, version~3, final) --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -108,9 +109,9 @@ domain: ``Can there exist points with vanishing order $\infty$ in $\Sigma$ in th
 \item \emph{The set where $h$ changes sign}: let $h$ vanish on an open part $\Sigma$ of $\partial\Omega$. Gallegos \cite{Gal23} studies the set of the points of $\Sigma$ in every neighbourhood of which $h$ has zeros inside $\Omega$, also for
 equations $\operatorname{div}(A\nabla h)=0$ with Lipschitz coefficients. If the Lipschitz constant of the domain is small, the part of this set in a compact subset of $\Sigma$ has upper Minkowski dimension at most
 $d-1-\epsilon_1$ with a small $\epsilon_1(d)>0$, and it is finite for $d=2$ \cite[Theorem~1.1]{Gal23}. Cai \cite{Cai25} proves a bound of this form in quasiconvex Lipschitz domains. Gallegos asks whether the dimension is at most
-$d-2$, and adds: ``What about the (slightly) easier case where $\Omega$ is a $C^1$ domain?'' \cite[``Further questions'']{Gal23}. In $C^{1,\mathrm{Dini}}$ domains and for harmonic $h$ the set consists of the points of $\Sigma$ with $\nabla h=0$
-\cite[Proposition~1.9]{Gal23}, and its $(d-2)$-dimensional Hausdorff measure is locally finite (Kenig--Zhao \cite{KZ22b}). For $C^1$ domains we found no answer in the literature (searches of 22~December 2026); see
-Theorem~\ref{thm:dim}.
+$d-2$, and adds: ``What about the (slightly) easier case where $\Omega$ is a $C^1$ domain?'' His next question is: ``Is the set [\ldots] $(d-2)$-rectifiable?'' \cite[``Further questions'']{Gal23}. In $C^{1,\mathrm{Dini}}$ domains and for harmonic $h$ the set consists of the points of $\Sigma$ with $\nabla h=0$
+\cite[Proposition~1.9]{Gal23}; it is $(d-2)$-rectifiable, and its $(d-2)$-dimensional Hausdorff measure is locally finite (Kenig--Zhao \cite[Theorem~1.1]{KZ22b}). For $C^1$ domains and for Lipschitz domains we found no answer to these
+questions in the literature (searches of 22~December 2026); see Theorems~\ref{thm:dim} and~\ref{thm:large}.
 \item \emph{Sets of positive measure}: let $\Omega$ be a $C^1$ domain, or a Lipschitz domain with small constant, and let $h$ be harmonic in $\Omega$ and zero on a relatively open part $U$ of $\partial\Omega$. If
 the normal derivative of $h$ vanishes on a subset of $U$ of positive surface measure, then $h\equiv0$ (Tolsa \cite[Theorem~1.1]{Tol23}). He remarks that his proof ``does not ensure that the
 frequency function is locally uniformly bounded (or even pointwise bounded!)''. In the same setting the order of vanishing of $h\not\equiv0$ is close to $1$, in particular finite, outside a subset
@@ -248,7 +249,7 @@ with $h=0$ on $\partial\Omega\cap B(0,1)$. Let $\mathcal Z(h)$ be the set of all
 \item[(c)] If $p\in\partial\Omega\cap B(0,\frac14)$ and $\limsup_{r\to0}N_h(p,r)=\infty$, then $p\in\mathcal Z(h)$. So if $f\in C^1$, the set of these points $p$ has upper Minkowski dimension at most $d-2$.
 \end{itemize}
 \end{theorem}
-\noindent The bound (a) is sharp: take $h=y_1y_d$ in the half-space. It answers, for harmonic functions and $C^1$ domains, the question of Gallegos on the dimension (Section~\ref{sec:prev}). In the examples of
+\noindent The bound (a) is sharp: take $h=y_1y_d$ in the half-space. It answers, for harmonic functions and $C^1$ domains, the question of Gallegos on the dimension (Section~\ref{sec:prev}). In (b) the number $\varepsilon$ cannot be replaced by $0$ if $d\ge3$, see Theorem~\ref{thm:large}(a). In the examples of
 Theorem~\ref{thm:neg} the points with unbounded index form a set of dimension $d-3$, one point if $d=3$.
 
 \emph{Idea of the proof.} \emph{Step 1: points with the same index.} Let $c\in(0,1]$. After a change of scale let $\partial\Omega$ be, in a ball of radius $64R$ centred on it, the graph of a function with Lipschitz constant $\tau$, and let $E$
@@ -286,6 +287,54 @@ known results: across a $C^1$ boundary $h$ extends as a solution of an equation 
 singular strata under a doubling condition. By Theorem~\ref{thm:neg} the index need not be bounded; the new point is that Step~1 is uniform in $N$. The interior analogue of Step~1, for nearly equal frequencies at the vertices of a nondegenerate simplex,
 is due to Teng, Wang and Zhu \cite[Lemma~2]{TWZ26}; see also Foster and Gallegos \cite{FG25}. New as far as we can tell: Theorem~\ref{thm:dim}.
 
+\subsection*{Third complement: large sets $\mathcal Z(h)$ in Lipschitz domains and in $C^1$ domains}
+\begin{theorem}\label{thm:large}
+Let $d\ge3$. For a Lipschitz function $f$ with $f(0)=0$ let $\Omega_f$ and $S_f$ be as in Theorem~\ref{thm:neg}, and let $\mathcal Z(h)$ be as in Theorem~\ref{thm:dim}, with $\Omega=\Omega_f$.
+\begin{itemize}
+\item[(a)] There are $c,\tau_0>0$, depending only on $d$, such that for every $\tau\in(0,\tau_0]$ there are a function $f:\R^{d-1}\to\R$ with $f(0)=0$ and Lipschitz constant at most $\tau$ and a function $h\in C(\overline{\Omega_f})$, $h\not\equiv0$,
+harmonic in $\Omega_f$, with $h=0$ on $S_f$, for which the Hausdorff dimension of $\mathcal Z(h)$ is at least $d-2+c\,\tau^2$.
+\item[(b)] Let $\omega:(0,\infty)\to(0,\infty)$ be nondecreasing with $\omega(0+)=0$, let $\omega(r)/r$ be nonincreasing, and suppose that
+\[
+\int_0^1\omega(r)^2\,\frac{dr}r=\infty .
+\]
+Then for every $\tau>0$ there are $f\in C^1(\R^{d-1})$ with $f(0)=0$, $|\nabla f|\le\tau$ and $|\nabla f(x')-\nabla f(y')|\le\omega(|x'-y'|)$ for all $x',y'$, and a function $h$ as in (a), for which $\mathcal Z(h)$ is not a countable union of sets
+of finite $(d-2)$-dimensional Hausdorff measure.
+\end{itemize}
+\end{theorem}
+\begin{itemize}
+\item \emph{Which questions are answered.} By (a) the bound $d-2$ is false for Lipschitz domains, however small the constant is. So for $d\ge3$ the question of Gallegos on the dimension has the answer no for Lipschitz domains with small constant, and the answer yes
+for $C^1$ domains, by Theorem~\ref{thm:dim}(a). His question on rectifiability has the answer no, even for $C^1$ domains: a $(d-2)$-rectifiable set is covered, up to a set of measure zero, by countably many Lipschitz images of $\R^{d-2}$, so its measure is
+$\sigma$-finite. For $d=2$ the set is finite \cite[Theorem~1.1]{Gal23}.
+\item \emph{Relation to the other results.} If $\int_0^1\omega(r)\frac{dr}r<\infty$, the measure of $\mathcal Z(h)$ is locally finite \cite{KZ22b}. The theorem says nothing about moduli with $\int_0^1\omega\frac{dr}r=\infty$ and $\int_0^1\omega^2\frac{dr}r<\infty$. In the examples
+the doubling index is bounded at the points of $\mathcal Z(h)$ that are used; the reason for the size of the set is not the one of Theorem~\ref{thm:neg}. The points at which the \emph{gradient} vanishes can form a set of infinite measure already if
+$\int_0^1\omega\frac{dr}r=\infty$ \cite{KZ22}, because the boundary influences the size of the gradient to first order. On the length of $\mathcal Z(h)$ its influence is only of second order.
+\end{itemize}
+
+\emph{Idea of the proof.} It is enough to treat $d=3$; for $d\ge4$ take $f(y_1,y_2)$ and $h(y_1,y_2,y_d)$. Start with $f_0=0$ and $h_0=y_1y_3$, which changes sign at the points of the line $\Gamma_0=\{y_1=0\}$ in $\R^2$. Let $\rho_k=\rho_0K^{-k}$ with a large constant $K$.
+Suppose that after $k$ steps we have a function $f_k\ge0$, a harmonic function $h_k$ above its graph, zero on the graph, and a smooth curve $\Gamma_k\subset\R^2$ such that $f_k=0$ at all points with distance less than $\frac12K\rho_k$ from $\Gamma_k$, and such that near every $p\in\Gamma_k$, at the scale
+$K\rho_k$, $h_k(y)$ is close to $A(p)\,\bigl(\mathbf n(p)\cdot(y'-p)\bigr)\,y_3$, where $A(p)>0$ and $\mathbf n(p)$ is the unit normal of $\Gamma_k$ at $p$.
+
+\emph{One step.} Put a row of smooth bumps of width about $\rho_k$ and height $\tau_k\rho_k$ on the boundary, at the distance $2\rho_k$ from $\Gamma_k$, on the side where $h_k>0$, and at the distance $\Lambda\rho_k$ from each other, where $\Lambda$ is a large constant and $K$ is
+much larger than $\Lambda$. The new function is $h_{k+1}=h_k-w_k$, where $w_k\ge0$ is harmonic, equal to $h_k$ on the bumps and zero on the rest of the boundary. The influence of a bump at the distance $r$ decays like $\rho_k^2y_3/r^3$, while the number of bumps up to the distance
+$r$ and the factor $A$ grow more slowly; so $0\le w_k\le C\tau_kA(p)\rho_k\,y_3$ near $p$, with a constant $C$ that does not depend on $k$. Hence the points near $\Gamma_k$ at which $\partial_{y_3}h_{k+1}(y',0)=0$ form again a smooth curve $\Gamma_{k+1}$, near which $h_{k+1}$
+changes sign. It is obtained from $\Gamma_k$ by a displacement $\psi_k\in[0,C\tau_k\rho_k]$ in the direction of $\mathbf n$. Opposite to a bump we have $\psi_k\ge c\tau_k\rho_k$, by Hopf's lemma; midway between two bumps $\psi_k$ is at most half as large if $\Lambda$ is large. So the
+slope of the displacement is of the order $\tau_k$ on a fixed proportion of $\Gamma_k$, and the length of every piece of $\Gamma_k$ with length at least $3\Lambda\rho_k$ increases at least by the factor $1+c\tau_k^2$. (The curvature of $\Gamma_k$ costs less than this if the heights do not
+decrease too fast, namely if $\tau_j\le K^{(k-j)/4}\tau_k$ for $j<k$.)
+
+\emph{The limit.} Bumps of different steps have disjoint supports; so $f=\lim f_k$ has a gradient of size at most $C\sup_k\tau_k$. The curves converge, and $h_k\to h$. The later bumps are too small to destroy the sign changes at the scale $\rho_k$, so the limit curve $\Gamma_\infty$ belongs to the set where $h$ changes
+sign. Distribute a unit mass uniformly on a segment of $\Gamma_0$, carry it over from $\Gamma_k$ to $\Gamma_{k+1}$, and make it uniform again on pieces with a length comparable to $\rho_k$. In the limit this gives a measure $\mu$ on $\Gamma_\infty$ with
+\[
+\mu(B(x,r))\le C\,r\prod_{j<k}\bigl(1+c\,\tau_j^2\bigr)^{-1}\qquad(\rho_{k+1}\le r<\rho_k).
+\]
+If all $\tau_k$ are equal to a fixed multiple of $\tau$, the right side is at most $C\,r^{1+c'\tau^2}$, and (a) follows from the mass distribution principle. For (b) let $\tau_k$ be a small multiple of $\omega(\rho_k)$, except at the scales where $\omega$ decreases almost as fast as $r$; there let
+$\tau_k=0$. Then still $\sum\tau_k^2=\infty$. So $\mu(B(x,r))=o(r)$ uniformly in $x$, and every set of finite length has $\mu$-measure zero. Finally move a point of the support of $\mu$ to the origin and rescale. $\square$
+
+There are two complete proofs, found independently (see the audit records). In the other one the estimates that are uniform in $k$ come from the doubling index, which stays between the values of the degrees $\frac32$ and $\frac52$ at all points of $\Gamma_k$ and at all scales.
+
+\emph{Credit.} The set $\mathcal Z(h)$ and the questions are due to Gallegos \cite{Gal23}. That small deviations from a line contribute with their squares is classical: a connected plane set that deviates from every line by at least the fraction $\beta$, at all of its points and at all scales, has dimension at
+least $1+c\beta^2$ (Bishop--Jones \cite[Theorem~1.1]{BJ97}); there are $k$-quasicircles of dimension at least $1+ck^2$ (Becker--Pommerenke \cite{BP87}); and square Dini conditions are known as sufficient conditions for finite length or area (see Badger, Gill, Rohde and Toro \cite{BGRT14}). In the interior of a
+plane domain Jiang and Wang \cite[Proposition~A.1]{JW26} use a curve of this kind of infinite length as the zero set of a solution of an equation with continuous coefficients. New as far as we can tell: Theorem~\ref{thm:large}, that is, that such curves occur as sets $\mathcal Z(h)$ at the boundary of a domain.
+
 \subsection*{Older results: domains with a bounded index}
 The answer to the Question is yes for Lipschitz graph cones with Dini-flat sides and for stratified uniformly Dini-conical domains, in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane; the doubling index is almost monotone at the vertex of every small bi-Lipschitz perturbation of a Lipschitz graph cone, hence bounded at Dini-conical points; and it is bounded at log-spiral vertices with moderate twist. Every item below is verified (passed hostile audit and blind reconstruction).
 
@@ -321,8 +370,8 @@ The Question itself is settled in all dimensions. Open refinements:
 \item \emph{The sharp modulus of continuity}, $d\ge3$. Is the index bounded for $\omega(r)=\frac C{\log(1/r)}$ with large $C$, or for any other explicit modulus that is not covered by Theorem~\ref{thm:mod}(b)? The proof of
 Theorem~\ref{thm:neg} gives no explicit modulus. For every $C^1$ domain and every $h$ with unbounded index at $p$ one has $N_h(p,r)>\frac c{\omega(128r)}-C$ and
 $\int_r^1\omega(t)\frac{dt}t\ge\frac1{C_*}\log\log\frac1r-C'$ for small $r$.
-\item \emph{The set $\mathcal Z(h)$ and the set of the points with unbounded index}, $d\ge3$. Is $\overline{\dim}_M\mathcal Z(h)\le d-2$ also for Lipschitz domains with a fixed small constant, as Gallegos asks? Is the $(d-2)$-dimensional Hausdorff
-measure of $\mathcal Z(h)$ finite in $C^1$ domains? What is the largest possible dimension of the set of the points with unbounded index in a $C^1$ domain? It lies between $d-3$ (Theorem~\ref{thm:neg}) and $d-2$ (Theorem~\ref{thm:dim}). Nothing is
+\item \emph{The set $\mathcal Z(h)$ and the set of the points with unbounded index}, $d\ge3$. Is the $(d-2)$-dimensional Hausdorff measure of $\mathcal Z(h)$ finite if $\int_0^1\omega\frac{dr}r=\infty$, but $\int_0^1\omega^2\frac{dr}r<\infty$? Is
+$\overline{\dim}_M\mathcal Z(h)\le d-2+C(d)\tau^2$ for a small Lipschitz constant $\tau$, so that the order in Theorem~\ref{thm:large}(a) is the right one? What is the largest possible dimension of the set of the points with unbounded index in a $C^1$ domain? It lies between $d-3$ (Theorem~\ref{thm:neg}) and $d-2$ (Theorem~\ref{thm:dim}). Nothing is
 claimed for equations with variable coefficients, nor for the set of the boundary points where the normal derivative of $h$ vanishes; that set can have infinite $(d-2)$-dimensional measure for positive $h$ \cite{KZ22}, when
 $\mathcal Z(h)=\varnothing$.
 \item \emph{Special vertices}: is the index bounded at log-spiral vertices with large twist? By (6)(a) this is equivalent to strong unique continuation at the vertex; the missing step is that no solution of $(\partial_t-\beta J)^2w=Bw$ on a half-cylinder decays faster than every exponential when no gauge has opening below $\pi/4$. The same is open for log-periodic vertices.
@@ -332,6 +381,7 @@ $\mathcal Z(h)=\varnothing$.
 The proofs in this section were generated using Grok Bot using Grok Build.\\
 Audit records: \texttt{targets/lipschitz-cone-nodal-count/AUDIT.md} (Theorem~\ref{thm:neg}; the two complete proofs are the files \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md} there),
 \texttt{targets/boundary-doubling-modulus/AUDIT.md} (Theorem~\ref{thm:mod}; two complete proofs in the files of the same names), \texttt{targets/boundary-singular-set-dimension/AUDIT.md} (Theorem~\ref{thm:dim}; likewise),
+\texttt{targets/boundary-sign-change-lipschitz/AUDIT.md} (Theorem~\ref{thm:large}; likewise),
 \texttt{targets/boundary-doubling-lipschitz/AUDIT.md} (items (1)--(6)).\\
 Paper on items (1)--(6): Curated by Paata Ivanisvili, \emph{The boundary doubling index at conical points of Lipschitz domains}
 (\texttt{paper/boundary-doubling-cones/main.pdf}, version~3.1, 36~pp.; paper final, passed two independent paper audits for each of versions~1, 2 and~3). It was written before Theorem~\ref{thm:neg}; version~3.1 adds a note on it.\\
@@ -382,6 +432,9 @@ arXiv:2102.07281.
 \bibitem{KZ25} C.~Kenig, Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{378} (2025), no.~5, 3721--3754;
 arXiv:2402.08881.
 \bibitem{TWZ26} L.~Teng, Z.~Wang, J.~Zhu, \emph{Propagation of smallness for gradients from sets of dimension greater than $n-2$}, arXiv:2612.35272 (21~December 2026).
+\bibitem{BJ97} C.~J.~Bishop, P.~W.~Jones, \emph{Wiggly sets and limit sets}, Ark.\ Mat.\ \textbf{35} (1997), no.~2, 201--224.
+\bibitem{BP87} J.~Becker, Ch.~Pommerenke, \emph{On the Hausdorff dimension of quasicircles}, Ann.\ Acad.\ Sci.\ Fenn.\ Ser.\ A I Math.\ \textbf{12} (1987), no.~2, 329--333.
+\bibitem{BGRT14} M.~Badger, J.~T.~Gill, S.~Rohde, T.~Toro, \emph{Quasisymmetry and rectifiability of quasispheres}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{366} (2014), no.~3, 1413--1431.
 \bibitem{FG25} B.~Foster, J.~M.~Gallegos, \emph{Propagation of smallness near codimension two for gradients of harmonic functions}, arXiv:2508.21214 (2025).
 \end{thebibliography}
 \end{document}

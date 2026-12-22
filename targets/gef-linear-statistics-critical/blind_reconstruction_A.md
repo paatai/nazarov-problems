@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): linear statistics of zeros of the GEF at the critical scale (problem N078), statements A, B, C, D
 
-Started 22 December 2026, 02:02 PT (first attempt lost, restarted 02:47 PT). First version (statements A, B): 03:37 PT. Statements C added: 03:39 PT. Theorem 10, Corollary 11: 04:09 PT; Theorem 12, Corollary 13 (statements D complete): 04:15 PT.
-Files read: `blind_statements_A.md` (md5 e32d750f...), `blind_statements_B.md` (dde23dbc...), `blind_statements_C.md` (94c5cbe4...), `blind_statements_D.md` (d49d31b4..., read at 03:44 PT). No other file of the folder was opened and the folder was not listed. The level-2 hints were not opened.
+Started 22 December 2026, 02:02 PT (first attempt lost, restarted 02:47 PT). First version (statements A, B): 03:37 PT. Statements C added: 03:39 PT. Theorem 10, Corollary 11: 04:09 PT; Theorem 12, Corollary 13 (statements D complete): 04:15 PT. Final version: 04:25 PT.
+Files read: `blind_statements_A.md` (md5 e32d750f...), `blind_statements_B.md` (dde23dbc...), `blind_statements_C.md` (94c5cbe4...), `blind_statements_D.md` (d49d31b4..., read at 03:44 PT). No other file of the folder was opened and the folder was not listed. The level-2 hints (`blind_hints_BCD.md`) were not opened, and the constructor and audit files were not opened.
 
 ## Verdicts
 
@@ -156,7 +156,7 @@ because N^{k+1}e^{-N}/k! <= C N^{1/2}e^{-(N-k)^2/(4N)}. The sum over k of log(1+
  p(s) <= pi^{-1}[ phi(tau) - (1-tau)log N + (1-tau)( log N + log(2pi) - 1 ) ] + s gamma/2 = p_G(s) + (|s|/2)( log(2pi) - 1 - gamma ).
 p is non-increasing on (-2/pi,0) (convex, minimum 0 at 0), so the limit at -2/pi exists; the bounds follow from this and p >= p_G. For every L the function s -> L^{-2}log Z_L(s) is convex, >= 0 and 0 at s = 0, so it is non-increasing for s < 0: p(s) = sup_L L^{-2}log Z_L(s) <= sup_L L^{-2}log Z_L(-2/pi) for -2/pi < s < 0. Conversely, by Fatou, Z_L(-2/pi) <= liminf_{s->-2/pi}Z_L(s) <= e^{L^2p(-2/pi)}. QED
 
-*Remarks.* 1. The formula for S_N was checked by simulation for N = 2, 3, 4. At s = -2/pi the tilted zeros of F_N form a determinantal process; this is the reason for the explicit constant. 2. From now on p(-2/pi) denotes the limit; p is convex, continuous and bounded on [-2/pi,0], and p(s) = +oo for s < -2/pi.
+*Remarks.* 1. The formula for S_N was checked by simulation for N = 2, 3, 4 (`check_partition.py`). In Section 7 it is shown that the upper bound for p(-2/pi) is an equality. At s = -2/pi the tilted zeros of F_N form a determinantal process; this is the reason for the explicit constant. 2. From now on p(-2/pi) denotes the limit; p is convex, continuous and bounded on [-2/pi,0], and p(s) = +oo for s < -2/pi.
 
 ## 4. Large deviations: Theorems 2, 6(a) and 3
 
@@ -168,7 +168,7 @@ Let h be a bounded Borel function with compact support, not a.e. 0, satisfying (
  (4.2) r^{-2}log E exp( theta r^2 n-bar(r,h) ) -> P_+(theta) = int p(theta g/2pi)dA < oo.
 P_+ is convex, >= 0, P_+(0) = 0; p(s) = O(s^2log(1/|s|)) at 0 and p(s) <= CPhi(Cs) give P_+(theta) = o(theta) as theta -> 0. By Theorem 4(a), monotone convergence on {g<0} (p non-increasing on (-2/pi,0)) and dominated convergence on {g>0}, P_+(theta*) := lim_{theta->theta*}P_+(theta) = int p(theta*g/2pi)dA < oo.
 
-**4.3. Properties of J_+(kappa) = sup_{0<=theta<theta*}(theta kappa - P_+(theta)).** 0 <= J_+(kappa) <= theta*kappa as P_+ >= 0. J_+ is a finite supremum of affine functions, so convex and continuous on (0,oo); J_+(0+) = 0. As P_+(theta) = o(theta), J_+(kappa) > 0 for kappa > 0; with convexity and J_+(0+) = 0 it is strictly increasing. For fixed theta < theta*, J_+(kappa)/kappa >= theta - P_+(theta)/kappa, so J_+(kappa)/kappa -> theta*.
+**4.3. Properties of J_+(kappa) = sup_{0<=theta<theta*}(theta kappa - P_+(theta)).** 0 <= J_+(kappa) <= theta*kappa as P_+ >= 0. J_+ is a supremum of affine functions and is finite, so it is convex and continuous on (0,oo); J_+(0+) = 0. As P_+(theta) = o(theta), J_+(kappa) > 0 for kappa > 0; with convexity and J_+(0+) = 0 it is strictly increasing. For fixed theta < theta*, J_+(kappa)/kappa >= theta - P_+(theta)/kappa, so J_+(kappa)/kappa -> theta*.
 
 **4.4. Upper bound.** By Chebyshev and (4.2), limsup r^{-2}log P(n-bar >= kappa) <= -(theta kappa - P_+(theta)) for all theta in [0,theta*), hence <= -J_+(kappa). (Note that r n-bar > kappa r means n-bar > kappa.)
 
@@ -294,4 +294,20 @@ As sum zeta_kd_kX = (1/2)int_Q|F_N^|^2/(|F_N^|^2+e^2) >= 0, we get |s|E sum|d_kX
 
 **Corollary 13.** Let (A) hold and |{g = c}| = 0 for all c > 0. Then J_+ is strictly convex on (0,kappa_c). **VALID.**
 *Proof.* For 0 < theta < theta*, P_+'(theta+)-P_+'(theta-) = (1/2pi)int|g|(p'_+-p'_-)(theta g/2pi)dA. On {g < 0} the integrand is 0 by Theorem 12. The convex function p has at most countably many points s_j > 0 of non-differentiability, and {g = 2pi s_j/theta} is a null set. So P_+ is differentiable on (0,theta*). If J_+ were not strictly convex on (0,kappa_c), it would be affine, with slope theta_1 say, on some [kappa_1,kappa_2] in (0,kappa_c), kappa_1 < kappa_2. By Corollary 8(a) theta_1 = theta(kappa) in (0,theta*) is the maximizer for every kappa in this interval, so P_+'(theta_1-) <= kappa_1 < kappa_2 <= P_+'(theta_1+), a contradiction. QED
+
+## 9. Corrections, additions, sources
+
+**Corrections to the statements: none is necessary.** Additions that come out of the proofs:
+1. p(s) = sup_{L>0} L^{-2}log Z_L(s) holds for s > 0 too, and log E exp(s int_D U) <= |D|p(s) for discs D and s < 0 (2.1, Lemma 4).
+2. p(-2/pi) = (log 2pi - gamma)/pi = 0.40128..., and p_G(s) <= p(s) <= p_G(s) + (|s|/2)(log 2pi - 1 - gamma) for -2/pi < s < 0 (Theorem 4, Proposition 3). So P_+(4/A_+) and the constant of the linear part involve a known boundary value.
+3. The term gamma/2 in Theorem 4(b), and -gamma/2 in Corollary 5(b), can be dropped (Theorem 7).
+4. Theorem M gives the limit of exponential moments for all measurable coefficients satisfying (S), of both signs.
+
+**What was used from outside.** Seip-Wallsten for square lattices (Lemma 1(b)); the FKG inequality for MTP2 densities; Lyapunov's convexity theorem; the Dunford-Pettis theorem; Hoermander's theorem (Lemma 7 only); for Corollary 9 the four quoted results of the project. (I2) is a special case of a known inequality: F. Barthe, D. Cordero-Erausquin, *A Gaussian correlation inequality for plurisubharmonic functions*, arXiv:2207.03847; the short proof in 1.2 is included for completeness and was found before the search.
+
+**Literature** (searched 22 December 2026, 04:15-04:17 PT, after all proofs had been written; no result came from a copy of this repository). The results A-D were not found. The survey of F. Nazarov and M. Sodin, *Random complex zeroes and random nodal lines*, arXiv:1003.4237, 1.4.4, states that no results on large deviations of smooth linear statistics are known when t is comparable to r. B. Tsirelson (arXiv:0801.1050; *Linear response and moderate deviations: hierarchical approach V*, arXiv:1909.03238) proves the Gaussian asymptotics for t log^2 r / r -> 0. Hole probabilities and the Jancovici-Lebowitz-Manificat law (Nazarov-Sodin-Volberg, arXiv:0707.3863) concern other speeds.
+
+**Not proved here:** the four results quoted in sheet C for Corollary 9; nothing is claimed about differentiability of p on (0,oo).
+
+**Code** (`code_blind_A/`, evidence only): `check_inequalities.py`, `check_partition.py` (S_N for N = 2, 3, 4 against simulation; the limits in Theorem 4 and Lemma 5), `check_pressure.py`, `outputs.txt`.
 

@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A: N203, small retention probability and the deck problem
 
 Audited: `constructor_A.md`. My task named the version with md5 c66a919478dbc7ad42f15cec105aec75. At 04:06 PT the file was replaced by md5 b8153fbdc8bb078d5c8db6a2bd50abb5. I compared the two versions: only the credit to Manvel et al. (1991) for the Thue-Morse example was added (four lines). The audit holds for both.
-22 December 2026, 04:05-04:35 PT. No `blind_*` file of the target was opened before this report was saved.
+22 December 2026, 04:05-04:30 PT. The verdicts were saved at 04:22 PT (md5 6099846c44ff1fbcad987ef54a1a2918). No `blind_*` file of the target was opened before that. Section 9 was added later.
 
 ## 1. Verdicts
 
@@ -77,7 +77,7 @@ Read for this audit: McGregor-Price-Vorotnikova 2014 (complete), Dudik-Schulman 
 
 ## 5. Required fixes
 
-1. **Credit for Theorem 3.** In Section 6 of the report and on the sheet: "One case of (3) was observed by Chase (slides of a talk, 11 July 2022, p. 26): the argument for the bound exp(O(n^{1/3})), used with p about n^{-1/2}, gives again kappa(n) = O~(sqrt n)." Reference: Z. Chase, *The separating words, k-deck, and trace reconstruction problems*, slides, One World Combinatorics on Words Seminar, 11 July 2022.
+1. **Credit for Theorem 3.** In Section 6 of the report and on the sheet: "One case of (3) was observed by Chase (slides of a talk, 11 July 2022, p. 26): the argument for the bound exp(O(n^{1/3})), used with p about n^{-1/2}, gives again kappa(n) = O~(sqrt n)." References: Z. Chase, *The separating words, k-deck, and trace reconstruction problems*, slides, One World Combinatorics on Words Seminar, 11 July 2022, https://cow-seminar.github.io/slides/2022/20220711chase.pdf. In print: Z. Chase, *Separating words and trace reconstruction*, STOC 2021, Section 2 ("Connections"): the proof of the bound exp(O(n^{1/3})) "is an analytic version of the proof of the upper bound" n^{1/2+o(1)} for the deck problem.
 2. **Credit for the upper half of Theorem 1.** McGregor et al. 2014, Section 4 (sampling with C(n,k)^2 subsequences), and Krishnamurthy et al. 2019, Theorem 16 (only traces of length at least k). The sentence "The upper half refines the known deck method: only traces of length at least kappa are used" should say that this is done there for p >= k/n; for smaller p one has to wait for such traces, and this gives the exponent kappa.
 3. **Wording of Theorem 3.** No "equivalence", no "conversely": both parts say that a large deck threshold forces many traces.
 4. **Status.** On the sheet the result is a remark, not partial progress on the question. The sentence "For fixed q the theorem gives nothing new" has to stand before the theorem, not after it.
@@ -111,3 +111,12 @@ Section: the theorem of the report with parts (1), (2), (3), after the sentence 
 "*Credits.* That short traces carry only decks is the original motivation of the deck problem (Kalashnik, see [DS03]). For lower bounds this was used in approximate reconstruction from few traces [CDLSS, Claim 21]; for upper bounds the deck was computed from traces in [MPV, Section 4], [KMMP, Theorem 16] and [BCFSS, Theorem 4]. The inequality kappa(n) >= log_2 n is due to Manvel et al. One case of (3) was observed by Chase in a talk of 2022: the argument for the bound exp(O(n^{1/3})) with p about n^{-1/2} gives again kappa(n) = O~(sqrt n). The exact exponent in (1), the bounds in (2) and the general form of (3) seem to be new; the proofs are short. For p -> 0, superpolynomial lower bounds follow also from [QLB]; for p = n^{-a} they are smaller than those in (2)."
 
 "*Open here.* The order of log T_p(n,delta) for p = n^{-a}, 0 < a < 1; the order of kappa(n)."
+
+## 9. Added after the verdicts were saved
+
+I then read `blind_statements_A.md` (md5 14f22b4b78350da01b03d0fedeb1afc8) and `blind_reconstruction_A.md` (final version 04:16 PT, md5 0b10ee44ec3971792338029918ef05e1). The statements given to the reader are those of the report. The reader proves all of them at level 1, with own proofs, and rates all of them VALID. This agrees with my verdicts. In particular:
+- The reader found the remark of Chase independently (printed version and talk).
+- In Theorem 3(i) the constant C' = 2 e^2 C works, so it does not depend on alpha. I checked this: (2C)^{1/(1+alpha)} e^{2 alpha/(1+alpha)} <= 2 e^2 C for C >= 1.
+- Remark 3 of the reader is a two-sided relation at p = kappa(n)/(e^2 n), up to a factor log n. It fits statement C in Section 6.
+
+Both checks are positive.

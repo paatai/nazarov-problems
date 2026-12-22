@@ -1,0 +1,2 @@
+s=0.5 L=16  mean number of nodal domains / L^2:  T=0: 0.0607  T=1: 0.1092  T=2: 0.0798  T=3: 0.1175  T=4: 0.1245  T=6: 0.1250
+s=0.5 L=32  mean number of nodal domains / L^2:  T=0: 0.0579  T=1: 0.1018  T=2: 0.0423  T=3: 0.0563  T=4: 0.0623  T=6: 0.0625

@@ -18,7 +18,7 @@ def legendre(n, t):                                                       # L^2(
         out[m] = p1
     return out
 class Sph:
-    def __init__(s, n, k=7):                                                # k grid points per wavelength/ (about 2 pi / n)
+    def __init__(s, n, k=16):                                                # k grid points per wavelength 2 pi / n; k = 7 is too coarse: it gives a spurious first-order effect of about 10^(-3)
         s.n = n; s.nt = int(k*n/2)+1; s.np = 2*int(k*n/2); s.t = np.pi*(np.arange(s.nt)+.5)/s.nt; s.P = legendre(n, s.t)/np.sqrt(2*n+1)
     def field(s, var):                                                      # var[m]: variance factor of the modes +-m;  E f^2 = 1 if var = 1
         n = s.n; g = (rng.standard_normal(n+1)+1j*rng.standard_normal(n+1))*np.sqrt(var/2); g[0] = rng.standard_normal()*np.sqrt(var[0]); C = np.zeros((s.nt, s.np//2+1), complex)
@@ -52,7 +52,7 @@ for n, reps in ((60, 60), (120, 40)):
 
 print("Part 2")
 from numpy.polynomial import legendre as Lg
-n, reps = 100, 400; S = Sph(n); m = np.arange(n+1); w = np.where(m == 0, 1, 2)
+n, reps = 100, 300; S = Sph(n); m = np.arange(n+1); w = np.where(m == 0, 1, 2)
 def run(v, r): x = np.array([S.N(S.field(v)) for _ in range(r)]); return x.mean()/n**2, x.std()/np.sqrt(r)/n**2, x.std()
 a, ea, sd = run(np.ones(n+1), 3*reps); print("n=%d: mean of N/n^2 = %.5f +- %.5f, standard deviation of N = %.1f" % (n, a, ea, sd))
 for l in (2, 4, 6):

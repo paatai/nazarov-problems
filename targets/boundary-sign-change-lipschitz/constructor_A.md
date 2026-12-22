@@ -199,3 +199,19 @@ which is at most $C\,r^{d-3+D}$ in the situation of Theorem 1 and at most $C_d\,
 - [KZ2] C. Kenig, Z. Zhao, Examples of non-Dini domains with large singular sets, arXiv:2212.01541.
 - [LMNN] A. Logunov, E. Malinnikova, N. Nadirashvili, F. Nazarov, The sharp upper bound for the area of the zero sets of Dirichlet Laplace eigenfunctions, Geom. Funct. Anal. 31 (2021).
 - Companion reports in this project: `targets/boundary-doubling-modulus` (Lemma 4), `targets/boundary-singular-set-dimension` (Lemma 2.2, Theorems 1 and 2).
+
+---
+
+## Errata after the audit
+
+*Added on 22 December 2026. The version that was audited and is quoted in the reports has the md5 759292be1303be7dc7b22bdd0e528a74; nothing above this line was changed.*
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction of level 1 (`blind_reconstruction_A.md`, with a different proof) confirm Theorems 1 and 2. No step of a proof changes. The status line at the top ("not yet audited") is superseded: the results are **verified**. Items 1–6 are the fixes 1–6 of the audit.
+
+1. **Second question of [G]** (see also `constructor_A2.md`). By Theorem 2 the set $\mathcal Z(h)$ need not be $(d-2)$-rectifiable, even in $C^1$ domains; in the situation of Theorem 1 it is not, because its dimension is larger than $d-2$. So the second item of "Further questions" in [G], "Is the set $\mathcal S'_\Sigma(u)$ $(d-2)$-rectifiable?", also has the answer no for $d\ge3$.
+2. **Credits (to be added to Section 8).** The quadratic effect is classical in related problems. C. J. Bishop, P. W. Jones, *Wiggly sets and limit sets*, Ark. Mat. 35 (1997), 201–224, Theorem 1.1: a closed connected plane set that deviates from every line by at least the fraction $\beta$ at all of its points and scales has dimension at least $1+c\beta^2$. J. Becker, Ch. Pommerenke, Ann. Acad. Sci. Fenn. Ser. A I Math. 12 (1987), 329–333: $k$-quasicircles of dimension at least $1+ck^2$. Square Dini conditions for finite length or area: J. M. Anderson, J. Becker, F. D. Lesley, J. London Math. Soc. (2) 38 (1988), 453–462; T. Toro, Duke Math. J. 77 (1995), 193–227; M. Badger, J. T. Gill, S. Rohde, T. Toro, Trans. Amer. Math. Soc. 366 (2014), 1413–1431. W. Jiang, J. Wang, arXiv:2609.17224, Proposition A.1: in the interior of a plane domain a solution of an equation with continuous coefficients whose nodal set has infinite length. New is that such curves occur as sets $\mathcal Z(h)$ at the boundary.
+3. **Section 1, (Q2).** The constant $c_1$ there is $c_1(3)/(1+\mu_2)$ with the $c_1(d)$ of the quoted Lemma 4. Since the degree $k=2$ is fixed, (Q2) also follows from a short compactness argument (audit, Section 4). So the theorems do not depend on the uniformity in $k$ of Lemma 4.
+4. **5.3.** $B'(x,r)$ is the open disc; this is used in $\mu(B'(x,r))\le\liminf\mu_j(B'(x,r))$.
+5. **Header.** The answer "no" is for $d\ge3$. For $d=2$ the set is finite [G, Theorem 1.1].
+6. **References.** [G]: no. 4, Paper No. 113. [KZ1]: no. 1, 1–88. [KZ2]: Adv. Nonlinear Stud. 23 (2023), no. 1, 20220058. arXiv:2402.08881: Trans. Amer. Math. Soc. 378 (2025), no. 5, 3721–3754. In 7.2 "the larger set" refers to general domains; for $C^{1,\mathrm{Dini}}$ domains the two sets agree on the boundary [G, Proposition 1.9].
+7. **Normalization on the sheet N099.** There $f(0)=0$ is required. Take a point $p_0$ of the support of $\mu$ and replace $f$, $h$ by $2f(p_0'+\frac{x'}2)$ and $h(p_0+\frac y2)$. The bounds for the gradient and its modulus of continuity remain true, since $\omega$ is nondecreasing, and $\mu(B(p_0,\frac18))>0$.

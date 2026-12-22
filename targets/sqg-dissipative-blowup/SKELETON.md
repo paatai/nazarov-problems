@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N164: skeleton of what can be proved now, and what is missing for the full problem
 
-22 December 2026, 03:05 PT. Status: statements and plan; proofs are being written in `constructor_A.md`. Nothing here is claimed as proved.
+22 December 2026, 03:05 PT; note added 04:30 PT. Status: this was the plan. The proof of Theorem 1 and the final form of all statements and constants are in `constructor_A.md` (some constants differ from the ones below). Nothing in the present file is claimed as proved here.
 
 `KILLTESTS.md` shows that the plan of `SKETCH.md` (unforced problem) dies as written, and that its repair needs several long new propositions. All serious obstacles come from one source: every strip has to be present at time 0, so it must survive the dissipation, and it must keep its structure through all earlier stages.
 A force removes this: strips and waves can be inserted late, and small errors of localization can be absorbed. The resulting theorem is the analogue for SQG of the theorem of D. Cordoba, L. Martinez-Zoroa and F. Zheng for hypodissipative Navier-Stokes (Arch. Ration. Mech. Anal. 250 (2026), 38; arXiv:2407.06776). I found no such result for SQG: forced generalized SQG with a more singular velocity, without dissipation, is in arXiv:2608.17192.

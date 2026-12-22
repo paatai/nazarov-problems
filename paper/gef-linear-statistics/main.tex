@@ -20,7 +20,6 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
-\newcommand{\D}{\mathbb{D}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\PP}{\mathbb{P}}
 \newcommand{\QQ}{\mathsf{Q}}
@@ -40,7 +39,6 @@
 \DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\Poi}{Poi}
 
@@ -53,7 +51,7 @@
 \keywords{Gaussian entire function, random zeros, linear statistics, large deviations, free energy, correlation inequalities, FKG inequality, obstacle problem}
 
 \begin{abstract}
-Let $\cZ$ be the zero set of the Gaussian entire function $F(z)=\sum_{k\ge0}\zeta_kz^k/\sqrt{k!}$, let $h\not\equiv0$ be a real function of class $C^2$ with compact support in the plane, and let $\nbar(r,h)=\sum_{a\in\cZ}h(a/r)-\frac{r^2}\pi\int h\,dA$. The fluctuations of $\nbar(r,h)$ are of order $1/r$. Nazarov and Sodin remarked in 2010 that nothing was known about the probabilities of the events $\{\pm r\,\nbar(r,h)>t\}$ if $t$ is comparable to $r$ or much larger than $r$. We prove that $\nbar(r,h)$ satisfies a large deviation principle with speed $r^2$. The rate function is the Legendre transform of $\theta\mapsto\int p(\theta\Delta h/2\pi)\,dA$, where $p$ is the free energy of the stationary field $\log|F(z)|-\frac12|z|^2$, a universal convex function of one variable. We show that $p(s)$ is finite if and only if $s\ge-\frac2\pi$, and that $p$ is the sum of an explicit function and a convex function which has its minimum, zero, at $s=0$. No closed formula for $p$ is known. The rate function is continuously differentiable. For generic $h$ it is affine far from the origin, and it is never affine there if $\Delta h$ attains its extreme values on sets of positive measure. We also find the limit of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$; it is the value of a variational problem of obstacle type. Together with the results of two companion papers this gives the logarithmic asymptotics of the probabilities for all $t$, in one formula that is uniform in $t$. One case is excluded: $\pm h\le0$ and $t$ close to the largest possible value. Finally we determine the bounded functions $h$ for which $r^2$ is the right speed at $t\asymp r$. The proofs are based on two correlation inequalities for the exponential moments of $\log|F|$.
+Let $\cZ$ be the zero set of the Gaussian entire function $F(z)=\sum_{k\ge0}\zeta_kz^k/\sqrt{k!}$, let $h\not\equiv0$ be a real function of class $C^2$ with compact support in the plane, and let $\nbar(r,h)=\sum_{a\in\cZ}h(a/r)-\frac{r^2}\pi\int h\,dA$. The fluctuations of $\nbar(r,h)$ are of order $1/r$. Nazarov and Sodin remarked in 2010 that nothing was known about the probabilities of the events $\{\pm r\,\nbar(r,h)>t\}$ if $t$ is comparable to $r$ or much larger than $r$. We prove that $\nbar(r,h)$ satisfies a large deviation principle with speed $r^2$. The rate function is the Legendre transform of $\theta\mapsto\int p(\theta\Delta h/2\pi)\,dA$, where $p$ is the free energy of the stationary field $\log|F(z)|-\frac12|z|^2$, a universal convex function of one variable. We show that $p(s)$ is finite if and only if $s\ge-\frac2\pi$, and that $p$ is the sum of an explicit function and a convex function which has its minimum, zero, at $s=0$. No closed formula for $p$ is known. The rate function is continuously differentiable. It is affine far from the origin if $h\in C^4$ and all maximum and minimum points of $\Delta h$ are non-degenerate, and it is not affine there if $\Delta h$ attains its extreme values on sets of positive measure. We also find the limit of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$; it is the value of a variational problem of obstacle type. Together with the results of two companion papers this gives the logarithmic asymptotics of the probabilities for all $t$, in one formula that is uniform in $t$. One case is excluded: $\pm h\le0$ and $t$ close to the largest possible value. Finally we describe the bounded functions $h$ for which $r^2$ is the right speed at $t\asymp r$. The proofs are based on two correlation inequalities for the exponential moments of $\log|F|$.
 \end{abstract}
 
 \maketitle
@@ -86,7 +84,7 @@ Let
 \begin{equation}\label{eq:U}
 U(z)=\log|F(z)|-\tfrac12|z|^2+\tfrac\gamma2 .
 \end{equation}
-The law of the random field $U$ is invariant under translations and $\E\,U(z)=0$. By Green's formula
+The law of the random field $U$ is invariant under translations, and $\E\,U(z)=0$. By Green's formula
 \begin{equation}\label{eq:basic}
 2\pi r^2\,\nbar(r,h)=\int_\C\Delta h\Bigl(\frac zr\Bigr)U(z)\,dA(z)
 \end{equation}
@@ -135,7 +133,7 @@ J(\kappa)\le\max_{-4/A_-\le\theta\le4/A_+}\Bigl(\theta\kappa-\frac1\pi\int_\C\Bi
 \end{gather}
 \end{theorem}
 
-The first relation in \eqref{eq:Jasym} is taken from the companion paper \cite{TM}. The next theorem describes $J$ for large $\kappa$. We state it for $\kappa>0$; for $\kappa<0$ one has to replace $h$ by $-h$.
+The first relation in \eqref{eq:Jasym} is taken from the companion paper \cite{TM}. The next theorem describes $J$ for large $\kappa$. We state it for $\kappa>0$. For $\kappa<0$ one has to replace $h$ by $-h$, which changes $J(\kappa)$ into $J(-\kappa)$.
 
 \begin{theorem}[The linear part]\label{thm:linear}
 Let $\kappa_+\in(0,\infty]$ be the left derivative of $P$ at the point $\frac4{A_+}$.
@@ -156,7 +154,7 @@ and the minimum is attained for some $m$ and $\mu=\max(\kappa-\kappa_+,0)$.
 
 One can read \eqref{eq:spread} as follows. The number $m(x)$ is the mean value of the field $U$ near the point $rx$, and $p^*(m)$ is the price of this mean value per unit area. The number $\mu$ is the contribution of a region of area $o(r^2)$ near a maximum point of $-\Delta h$ in which $|F|$ is extremely small. So up to $\kappa_+$ the deviation is spread over the support of $\Delta h$, and beyond $\kappa_+$ the excess comes from such a region. This is an interpretation of the formula for the rate. We do not prove a statement on the field $U$ under the condition that the deviation occurs.
 
-For less smooth functions the speed at $t\asymp r$ need not be $r^2$. The following theorem describes all bounded $h$ for which it is.
+For less smooth functions the speed at $t\asymp r$ need not be $r^2$. The next theorem describes the bounded functions $h$ for which it is $r^2$.
 
 \begin{theorem}[Bounded functions]\label{thm:bounded}
 Let $h:\C\to\R$ be a bounded Borel function with compact support that does not vanish almost everywhere. Consider the condition
@@ -234,7 +232,7 @@ We do not know a closed formula or good numerical values for $p$. We do not prov
 \section{Preliminaries}\label{sec:prelim}
 
 \subsection{The field}
-The letters $C$ and $c$ denote positive absolute constants that may change from line to line. $D(z,R)$ is an open disc, and $D_R=D(0,R)$. A \emph{Gaussian vector} is a centred circular complex Gaussian vector, and $\xi$ is always a standard complex Gaussian variable. So $|\xi|^2$ has the exponential law with mean $1$, $\PP\{|\xi|\le t\}\le t^2$, $\E\log|\xi|=-\frac\gamma2$, and $\E|\xi|^s=\Gamma(1+\frac s2)$ for $s>-2$. Let
+The letters $C$ and $c$ denote positive absolute constants that may change from line to line. $D(z,R)$ is an open disc, and $D_R=D(0,R)$. A \emph{Gaussian vector} is a centred circular complex Gaussian vector, and $\xi$ is always a standard complex Gaussian variable. So $|\xi|^2$ has the exponential law with mean $1$, $\PP\{|\xi|\le t\}\le t^2$, $\E\log|\xi|=-\frac\gamma2$, and $\E|\xi|^s=\Gamma(1+\frac s2)$ for $s>-2$. We write $\E[X;E]$ for the expectation of $X\one_E$. Let
 \[
 \Fh(z)=F(z)e^{-|z|^2/2},\qquad K(z,w)=\E\,\Fh(z)\overline{\Fh(w)}=\exp\bigl(z\bar w-\tfrac12|z|^2-\tfrac12|w|^2\bigr),\qquad|K(z,w)|=e^{-|z-w|^2/2}.
 \]

@@ -32,35 +32,46 @@ Disclosure: at 04:15 PT a shell command `ls` of the target folder was run by mis
 
 ## 2. Theorem 2: VALID
 
-**Plan.** Shift F by a Gaussian beam h in H of norm ||h||^2 = C eps R. Inside the beam h is large and has nodal lines that are transversal straight lines; F + h has almost no compact nodal components there. Outside, h decays like a Gaussian in the transversal direction, so the configuration is unchanged except near unstable points. The beam of width W = beta eps R kills about kappa x (area of the beam) = c eps R^2 components. Lemma 1.1 turns P(F + h in S) >= 1/2 into P(F in S) >= e^{-C eps R}.
+**Plan.** Shift F by a Gaussian beam h in H with ||h||^2 = C eps R. Inside the beam h is large and its zero set consists of transversal, nearly straight lines, so F + h has almost no compact nodal curves there. Outside, h decays like a Gaussian in the transversal direction and changes the nodal pattern only near unstable points. A beam of width W = beta eps R across D(R) removes about kappa x (area of the beam) >= 3 eps pi R^2 components. Lemma 1.1 turns P(F + h in S) >= 1/2 into P(F in S) >= e^{-C eps R}, S = {N(R) < (kappa - eps) pi R^2}.
 
-**2.1 The beam.** Let gamma(s) = (2 pi)^{-1/2} e^{-s^2/2}, A >= 1, W >= 1, and psi(t) = pi A W [gamma(W t) + gamma(W(t - pi))] on the circle (angle t; d sigma = dt/2pi; the Gaussian is cut at |W t| = pi W/2, which costs e^{-cW^2}). Then psi is real, psi(omega) = psi(-omega), and h = h_psi satisfies
+**2.1 The beam.** Let gamma(s) = (2 pi)^{-1/2} e^{-s^2/2} and, for A, W >= 1, psi(t) = pi A W [gamma(W t) + gamma(W(t - pi))] on the circle (angle t, d sigma = dt/2pi; gamma(W t) is cut at |t| = pi/2, an error e^{-cW^2} in every estimate below). psi is real and invariant under omega -> -omega, so h = h_psi in H is real. (a) ||h||^2 = (1/2pi) int psi^2 dt = (sqrt pi/2) A^2 W (numerically checked). (b) h(x) = A int gamma(s) cos(x_1 cos(s/W) + x_2 sin(s/W)) ds. Let theta in (0,1/2] and |x| <= R + 10 <= theta W^2. Then x_1 cos(s/W) + x_2 sin(s/W) = x_1 + b s - a s^2 + r(s), b = x_2/W, a = x_1/(2W^2), |a| <= theta, |r(s)| <= |x_1| s^4/(24 W^4) + |x_2||s|^3/(6W^3) <= C(1+s^4)/W. Since |cos(u+r) - cos u| <= |r| and int gamma(s) e^{i(bs - as^2)} ds = (1+2ia)^{-1/2} exp(-b^2/(2(1+2ia))) =: Gamma(x),
 
-(a) ||h||^2 = (1/2pi) int psi^2 dt = (sqrt pi / 2) A^2 W (up to e^{-cW^2});
+h(x) = A Re( e^{i x_1} Gamma(x) ) + E_0(x), |E_0| <= C A/W,
 
-(b) h(x) = A int gamma(s) cos(x_1 cos(s/W) + x_2 sin(s/W)) ds. For |x| <= R <= W^2/100, write x_1 cos(s/W) + x_2 sin(s/W) = x_1 + b s - a s^2 + r(s) with b = x_2/W, a = x_1/(2W^2) (|a| <= 1/200) and |r(s)| <= C(1 + s^4)/W. By the Gaussian integral int gamma(s) e^{i(bs - a s^2)} ds = (1 + 2ia)^{-1/2} exp(-b^2/(2(1+2ia))) =: Gamma(x),
-h(x) = A Re( e^{i x_1} Gamma(x) ) + E_0(x), ||E_0||_{C^2(D(R))} <= C A / W.
-The same formula holds for the analytic continuation of h to the complex 6-neighbourhood of D(R), with b, a complex.
+and the same with first and second derivatives (differentiate under the integral; each derivative produces bounded factors cos(s/W), sin(s/W)). The formula holds for complex x with |Im x| <= 10 (Gaussian integrals are entire in a and b). (c) |Gamma| = (1+4a^2)^{-1/4} exp(-b^2/(2(1+4a^2))), hence with rho = |Gamma|, phi = arg Gamma:
 
-(c) Consequences: with rho = |Gamma|, phi = arg Gamma, h = A rho cos(x_1 + phi) + E_0, 0.99 e^{-b^2/1.99} <= rho <= e^{-b^2/2.01}, and |grad log Gamma| <= C(1 + |b|)/W. So rho and phi vary on scale W / (1 + |b|), and the analytic continuation of h to the 6-neighbourhood of a unit square Q is bounded by C A e^{-b_Q^2/2.1} + C, b_Q = dist(Q, {x_2 = 0})/W.
+(2.1) h = A rho cos(x_1 + phi) + E_0, (1 - theta^2) e^{-b^2/2} <= rho <= e^{-b^2/(2 + 8 theta^2)}, |grad log Gamma| <= C(1+|b|)/W,
 
-**2.2 Regions.** Fix M_F >= 1 (to be chosen) and define tau, tau' by 0.99 A e^{-tau^2/1.99} = 16 M_F and A e^{-tau'^2/2.01} = delta (delta a small absolute constant). Core K = D(R) and {|x_2| <= tau W - 3}; transition strip T = D(R+1) and {tau W - 6 <= |x_2| <= tau' W + 6}; far set U = D(R) and {|x_2| > tau' W + 3}.
+and on the complex 10-neighbourhood of a unit square Q, |h| <= C A e^{-b_Q^2/(2+8 theta^2)} + C A/W, b_Q = min_Q |x_2|/W.
 
-**2.3 Core.** Call a unit grid square Q in the core bad if ||F||_{C^1(Q^+)} > M_F; P(Q bad) <= C e^{-M_F^2/C}. In a good square, on {F + h = 0} we have |A rho cos(x_1 + phi)| <= |F| + |E_0| <= 1.1 M_F <= 0.07 A rho, hence |sin(x_1 + phi)| >= 0.99, and d_1 h = -A rho sin(x_1 + phi)(1 + d_1 phi) + A (d_1 rho) cos(...) + d_1 E_0 has modulus >= 0.9 x 16 M_F; so |d_1(F + h)| >= 13 M_F > 0 on the zero set. At the highest and the lowest point (in x_2) of a compact nodal curve, d_1(F + h) = 0. So every compact component of {F + h = 0} contained in the core meets a bad square.
+**2.2 Regions.** Fix M >= 1, delta in (0,1), A >= 1 (absolute constants, chosen in 2.6) and let tau, tau' > 0 be defined by (1 - theta^2) A e^{-tau^2/2} = 16 M and A e^{-tau'^2/(2+8theta^2)} = delta. Then tau'^2 - tau^2 <= 2 log(16 M/delta) + 8 theta^2 tau'^2; with theta = theta(A) small enough, tau' - tau <= 2 log(16M/delta)/tau. Assume tau W <= R/10 and let
 
-**2.4 Counting.** Every component of {F + h = 0} contained in D(R) (i) meets T, or (ii) is contained in the core (then it is compact and meets a bad square), or (iii) is contained in U. For (iii), components meeting an unstable square are counted separately; the others are carried injectively onto components of {F = 0} contained in D(R+1) and {|x_2| > tau' W + 2}, which are disjoint from the components of F contained in the core. Hence
+K = D(R) with |x_2| <= tau W - 3 (core), T = D(R+1) with tau W - 6 <= |x_2| <= tau' W + 6 (transition), U = D(R) with |x_2| > tau' W + 3 (far).
 
-N(F + h) <= N_{D(R+1)}(F) - N_K(F) + Err, Err = sum over Q meeting T of nu_Q(F + h) + sum over bad Q in K of nu_Q(F + h) + sum over unstable Q meeting U^+ of nu_Q(F + h).
+A connected set contained in D(R) that does not meet T lies in K or in U.
 
-**2.5 Expected error.** With §1 (local counts, instability) and 2.1(c):
-- transition: number of squares <= C R W (tau' - tau) + C R, each with E nu_Q <= C (1 + log(1 + M_F)) since the amplitude there is <= 16 M_F; and tau' - tau <= 2 log(16 M_F / delta)/tau;
-- core: <= C R W tau log(1 + A) e^{-M_F^2/(2C)} (Cauchy–Schwarz);
-- far: <= C sum_Q (s_Q log(1/s_Q))^{1/2} with s_Q <= C(A e^{-b_Q^2/2.1} + A/W), which is <= C R W delta^{1/3}/tau' + C R^2 (A/W)^{1/3}.
-The last term needs care: the remainder E_0 = O(A/W) is present in the whole disc. Since W = beta eps R, the term C R^2 (A/W)^{1/3} = o(R^2) as R -> infinity for fixed eps; it is absorbed for R >= R_0(eps).
+**2.3 Core.** Work on a grid of unit squares. A square Q meeting K is bad if ||F||_{C^1(Q^+)} > M; P(Q bad) <= C e^{-M^2/C} (Borell–TIS). Let gamma_0 be a compact component of {F + h = 0} contained in K and x* its point with largest x_2; the tangent there is horizontal, so d_1(F + h)(x*) = 0. If the square Q of x* is good, then |A rho cos(x_1 + phi)| <= |F| + |E_0| <= 1.1 M at x*, while A rho >= 15 M on K (up to E_0 and for W large), so |sin(x_1 + phi)| >= 0.99, and |d_1 h| >= A rho [0.99(1 - C tau/W) - C tau/W] - C A/W >= 14 M, so |d_1(F+h)| >= 13 M > 0, a contradiction. So every component of {F + h = 0} contained in K meets a bad square.
 
-**2.6 Choice of constants.** The gain is N_K(F) >= (kappa - eta)|K| >= 3.7 (kappa - eta) tau W R with probability -> 1 (§1, LLN in strips), and N_{D(R+1)}(F) <= (kappa + eta) pi (R+1)^2 with probability -> 1 (given convergence). Choose M_F = C sqrt(log log A) so that the core error is <= 0.01 kappa tau W R, and A so large that the transition error 4 C R W log(16 M_F/delta) log(1 + M_F)/tau <= 0.01 kappa tau W R (possible because tau^2 ~ 2 log A); delta small so that the far term is <= 0.01 kappa tau W R. By Markov, Err <= 0.12 kappa tau W R with probability >= 3/4. Then with probability >= 1/2 (for R >= R_0(eps), eta = eps/10):
-N(F + h) <= kappa pi R^2 - 3.5 kappa tau W R + O(eta R^2) <= (kappa - eps) pi R^2 if W = beta eps R with beta = pi / (kappa tau) (and eps <= eps_0 so that tau W <= R/10, R >= 100/(beta eps)^2 so that R <= W^2/100).
-Finally ||h||^2 <= A^2 W = (pi A^2 / (kappa tau)) eps R = C eps R, and Lemma 1.1 gives P(N(R) < (kappa - eps) pi R^2) >= (1/2) exp(-C eps R/2 - sqrt(2 C eps R)) >= exp(-C' eps R). ∎
+**2.4 Counting.** Every component of {F + h = 0} contained in D(R) meets T, or is contained in K (and meets a bad square), or is contained in U. A component contained in U that meets no unstable square (Section 1, for the pair (F, h)) is carried by the flow onto a component of {F = 0} contained in D(R+1) with |x_2| > tau' W + 2; this map is injective, and the image is disjoint from the components of F contained in K. Therefore
+
+(2.2) N(F + h) <= N_{D(R+1)}(F) - N_K(F) + Err, Err = sum_{Q meets T} nu_Q(F+h) + sum_{Q bad, meets K} nu_Q(F+h) + sum_{Q unstable, meets U^{+1}} nu_Q(F+h).
+
+**2.5 Expected error.** By Section 1, E nu_Q(F+h)^2 <= C(1 + log^2(1+m_Q)), m_Q a bound for |h| on the complex 10-neighbourhood of Q.
+- *Transition:* m_Q <= C M, at most 5R((tau'-tau)W + 12) squares: total <= C log(1+M) R W log(16M/delta)/tau + C R log(1+M).
+- *Core:* m_Q <= C A, at most 5 R tau W squares, Cauchy–Schwarz with P(Q bad): total <= C log(1+A) e^{-M^2/C} tau R W.
+- *Far:* s_Q = ||h||_{C^1(Q^{++})} <= C A e^{-b_Q^2/(2+8theta^2)} + C A/W <= C(delta + A/W), so nu_Q has second moment <= C; P(Q unstable) <= C s_Q log(2/s_Q) <= C s_Q^{2/3}. Summing over strips |x_2| in [tau'W + jW, tau'W + (j+1)W], where e^{-b^2/(2+8theta^2)} <= (delta/A) e^{-j tau'/2}: total <= C R W sum_j (delta e^{-j tau'/2})^{1/3} + C R^2 (A/W)^{1/3} <= C delta^{1/3} R W + C R^2 (A/W)^{1/3}.
+
+**2.6 Choice of constants.** First delta with C delta^{1/3} <= kappa/100 (tau >= 1). Then choose M = M(A) with C log(1+A) e^{-M^2/C} <= kappa/100; M = C' sqrt(log log A) works. Then A so large that C log(1+M) log(16M/delta)/tau^2 <= kappa/100, possible because tau^2 = 2 log(A(1-theta^2)/(16M)) ~ 2 log A and M ~ sqrt(log log A). Finally theta = theta(A) as in 2.2. All these are absolute constants. Now let eps <= eps_0 = kappa tau^{-1}/(10 pi) and W = beta eps R, beta = pi/(kappa tau). For R >= R_0(eps): R + 10 <= theta W^2, tau W <= R/10, C R log(1+M) + C R^2 (A/W)^{1/3} <= (kappa/100) tau W R. So E Err <= (kappa/25) tau W R and P(Err <= (kappa/6) tau W R) >= 3/4.
+
+By convergence in mean, P(N_{D(R+1)}(F) <= (kappa + eps/20) pi R^2) -> 1. The rectangle P = [-0.99R, 0.99R] x [-(tau W - 3), tau W - 3] is contained in K, and by the law of large numbers in strips (Section 1; W/R is fixed, R -> infinity) P(N_K(F) >= (kappa - eps/20)|P|) -> 1, |P| >= 3.9 tau W R for large R. So with probability >= 1/2, for R >= R_0(eps),
+
+N(F + h) <= (kappa + eps/20) pi R^2 - (kappa - eps/20) 3.9 tau W R + (kappa/6) tau W R <= kappa pi R^2 - 3.5 kappa tau W R + (eps/10) pi R^2 = kappa pi R^2 - 3.5 pi eps R^2 + (eps/10) pi R^2 < (kappa - eps) pi R^2.
+
+(kappa tau W R = pi eps R^2 by the choice of beta, and (eps/20)(3.9 tau W R) <= (eps/20) pi R^2 since tau W <= R/10.)
+
+Finally ||h||^2 = (sqrt pi/2) A^2 W = C_1 eps R with the absolute constant C_1 = sqrt(pi) pi A^2/(2 kappa tau). Lemma 1.1 with p >= 1/2 gives P(N(R) < (kappa - eps) pi R^2) >= (1/2) exp(-C_1 eps R/2 - sqrt(2 C_1 eps R)) >= exp(-C eps R) for R >= R_0(eps). ∎
+
+*Remark.* The same construction with a bounded number of beams shows that no power better than 1 is possible in the exponent for the lower tail. For the upper tail this argument gives nothing, because a strong beam always decreases the number of components.
 
 ## 3. Corollary 3
 
@@ -68,6 +79,12 @@ Finally ||h||^2 <= A^2 W = (pi A^2 / (kappa tau)) eps R = C eps R, and Lemma 1.1
 
 *p_* <= 1 (from Theorem 1).* For p > 1 choose c_0 <= c eps^{1-p}/log^{5/2}(1/eps) for all eps <= eps_0 (possible since eps^{p-1} log^{5/2}(1/eps) -> 0) and c_0 <= c eps_0 / log^{5/2}(1/eps_0); for eps in (eps_0, 1) use the event for eps_0; for R < R_0(eps) put C(eps) = e^{c_0 R_0(eps)}. So every p > 1 has the property and p_* <= 1. Any rate c eps R / polylog(1/eps) in Theorem 1 would suffice.
 
-## 4. Theorem 1: status
+## 4. Theorem 1: status before the hints (05:05 PT)
 
-Not reconstructed yet. Gaussian concentration (isoperimetry in the Cameron–Martin space) with a worst-case stability estimate gives only a power >= 2: a shift of norm rho spreads, by the Herglotz bound int_{D(R)} |h|^2 <= C R ||h||^2, over amplitudes s ~ rho / sqrt R, and flips about s R^2 saddle connections, so worst-case stability needs rho^2 <~ eps^2 R. A power-1 bound needs a second-order (quadratic) stability estimate: for typical f, the change N(f + h) - N(f) is <= C ||h||^2 R + o(eps R^2) for all h with ||h||^2 <= c eps R, i.e. the first-order (sign) contributions of the flipped saddles cancel uniformly in h. I have not found a proof of this.
+**Not reconstructed.** What I have:
+
+1. *Consistency with Theorem 2 and with the variance.* A heuristic check that Theorem 1 is plausible. The local density of components n(x) is even in F and invariant under F -> tF. Its second-chaos part produces, at distance r, a covariance (2/(pi r)) |D|^2 + (oscillating terms) + O(r^{-2}), where D is the derivative of E n with respect to adding variance to the spectral measure at a pair of antipodal points. By rotation invariance D does not depend on the pair, and by scale invariance its average over the circle is 0. So D = 0: the 1/r part cancels (as in Berry's cancellation for the nodal length), and one expects Var N(R) = O(R^2 log R) rather than R^3. With Var ~ R^2 log R and the response to a unit Cameron–Martin shift of order R (Herglotz bound int_{D(R)} |h|^2 <= C R ||h||^2), the Hanson–Wright heuristics give tails exp(-c min(eps^2 R^2/log R, eps R)) = exp(-c eps R): power 1. Without the cancellation (Var ~ R^3) one would get exp(-c eps^2 R), which would contradict Theorem 1. So the logarithmic power-1 claim depends on a cancellation of Berry type, and a proof must use it in some form.
+
+2. *Why the standard route gives power >= 2.* Gaussian isoperimetry needs a set G of measure >= 1/2 such that N(g + h) stays within eps pi R^2/2 of N(g) for all g in G and all h with ||h||^2 <= rho^2. A spread perturbation of amplitude s ~ rho/sqrt R changes the topology at about s R^2 saddle points (those with |critical value| < s). Counting each change as +-1 without cancellation forces s <~ eps, i.e. rho^2 <~ eps^2 R. Localized perturbations are harmless: a bump of height t at a prescribed point costs t^2 in the Cameron–Martin norm, so with the budget eps R they reach only o(R^2) unstable points. Strong coherent perturbations (beams) change N by at most C times the area where |h| >= 1, i.e. by C rho^2 R. So the only obstacle to power 1 is the first-order term: the sum of the +-1 effects of the saddles flipped by a spread h must be o(eps R^2), uniformly over the (R-dimensional) family of h. For a fixed h this holds in mean by the symmetry F -> -F. Uniformity over h (chaining over a net of size e^{C R log R}) needs large-deviation bounds for these signed sums, which I do not have.
+
+3. *Missing step (smallest form).* For typical f, uniformly over h in H with ||h||^2 <= c eps R: N(f + h) - N(f) <= C int_{D(2R)} (|h|^2 + |grad h|^2) + o(eps R^2). Together with Gaussian isoperimetry this would give Theorem 1, even without logarithms.

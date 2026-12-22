@@ -1,0 +1,176 @@
+--- a/main.tex
++++ b/main.tex
+@@ -49,7 +49,7 @@
+ \keywords{Gaussian field, nodal domain, nodal line, random plane wave, percolation, winding, positive association, reverse hypercontractivity, box-crossing property}
+ 
+ \begin{abstract}
+-We study the nodal domains of smooth stationary Gaussian fields on the plane without assuming that the covariance is nonnegative. First, let the law of the field be invariant under a rotation by an angle that is not a multiple of $\pi$, or let at most one component of its positivity set be unbounded. We show that along every path to infinity in a nodal domain the argument is unbounded above or below. So if the plane is cut along a ray, all nodal domains are bounded. This covers the random plane wave, and it gives bounds for the nodal domains of random spherical harmonics on the sphere cut along an arc. In half-planes we also prove rates of decay. Secondly, let the spectral measure be comparable to the spectral measure of a nonnegative covariance. Under mild regularity assumptions we show that all nodal domains and all level lines in the whole plane are bounded. With the symmetries of the square and fast decay of the covariance we get the box-crossing property and polynomial tails for the diameter of the nodal domain of the origin. The main tool is an inequality for increasing events that replaces the FKG inequality.
++We study the nodal domains of smooth stationary Gaussian fields on the plane without assuming that the covariance is nonnegative. First, let the law of the field be invariant under a rotation by an angle that is not a multiple of $\pi$, or let at most one component of its positivity set be unbounded. We show that along every path to infinity in a nodal domain the argument is unbounded above or below. So if the plane is cut along a ray, all nodal domains are bounded. This covers the random plane wave, and it gives bounds for the nodal domains of random spherical harmonics on the sphere cut along an arc. In half-planes we also prove rates of decay. Secondly, let the spectral measure be comparable to the spectral measure of a nonnegative covariance. Under mild regularity assumptions we show that all nodal domains and all level lines in the whole plane are bounded. With the symmetries of the square we get the box-crossing property at all scales, without any decay of the covariance, and for fast decay we get polynomial tails for the diameter of the nodal domain of the origin. The main tool is an inequality for increasing events that replaces the FKG inequality.
+ For the random plane wave in the whole plane the boundedness of the nodal domains remains open.
+ \end{abstract}
+ 
+@@ -154,7 +154,20 @@
+ 
+ This applies to $\kappa(x)=(b-|x|^2)e^{-|x|^2/2}$ with $b>2$, and to $h+\eps M$ as in Corollary~\ref{cor:examples}(ii) if $h$ is isotropic with a compactly supported spectral density of class $C^5$.
+ 
+-Both theorems rest on a substitute for the FKG inequality. An event is called \emph{increasing} if it belongs to the smallest class $\cM$ of events that contains all $\{F(x)>t\}$ and $\{F(x)\ge t\}$, $x\in\R^2$, $t\in\R$, and is closed under countable unions and countable intersections. \emph{Decreasing} events are defined in the same way with $<$ and $\le$.
++The decay of $\kappa$ is used in Theorem~\ref{thm:tails} only for the independence of distant events. K\"ohler-Schindler and Tassion \cite{KST23} found a proof of the box-crossing property for positively associated processes that does not need such an independence. With Theorem~\ref{thm:product} below in place of the FKG inequality their method gives the following.
++
++\begin{theorem}\label{thm:allscales}
++Assume \eqref{eq:C} and $\int|\omega|^6\,d\rho<\infty$, let $\rho$ have no atoms, and let the law of $F$ have the symmetries of the square.
++\begin{itemize}
++\item[(a)] For every $\varrho>0$ there is $c(\varrho)>0$, which depends only on $\varrho$ and $c_2/c_1$, such that for all $s>0$ the set $\{F>0\}$ joins the left and the right side of $[0,\varrho s]\times[0,s]$ inside this rectangle with probability between $c(\varrho)$ and $1-c(\varrho)$.
++\item[(b)] Almost surely all nodal domains of $F$ and all components of all level sets $\{F=a\}$, $a\in\R$, are bounded.
++\item[(c)] Let $\partial^\alpha\kappa(x)\to0$ as $|x|\to\infty$ for $|\alpha|\le2$, and let $|\kappa(x)|\le C|x|^{-\beta}$ for $|x|\ge1$ with some $\beta>2$. Then $\P\{\diam(G_0)>R\}\le C'(\log R)^{-c'}$ for $R\ge2$, where $c'>0$ depends only on $\beta$ and $c_2/c_1$.
++\end{itemize}
++\end{theorem}
++
++In (a) and (b) nothing is assumed about the decay of $\kappa$ or about a density of $\rho$. For instance, (a) and (b) hold for $F(x)=g_1(x_1)+g_2(x_2)$, where $g_1$ and $g_2$ are independent stationary Gaussian processes with the same law, if their spectral measure has no atoms and a finite moment of order $6$ and is comparable to the spectral measure of a nonnegative covariance on $\R$. The proof of (b) does not use Severo's theorem.
++
++These results rest on a substitute for the FKG inequality. An event is called \emph{increasing} if it belongs to the smallest class $\cM$ of events that contains all $\{F(x)>t\}$ and $\{F(x)\ge t\}$, $x\in\R^2$, $t\in\R$, and is closed under countable unions and countable intersections. \emph{Decreasing} events are defined in the same way with $<$ and $\le$.
+ 
+ \begin{theorem}\label{thm:product}
+ Assume \eqref{eq:C} and $\int|\omega|^2\,d\rho<\infty$. If $E_1,\dots,E_j$ are increasing events, or if they are decreasing events, then
+@@ -174,9 +187,9 @@
+ 
+ Muirhead, Rivera and Vanneuville \cite{MRV23} studied $C^3$ fields with the symmetries of the square, $\kappa\to0$ and a non-degeneracy condition, the random plane wave included. They proved that all level lines at levels $a\ne0$ are bounded \cite[Theorem~1.3]{MRV23}, and they conjectured the same for $a=0$ \cite[Conjecture~1.11]{MRV23}. Theorem~\ref{thm:bounded} confirms this conjecture for those of their fields that satisfy \eqref{eq:C} and \eqref{eq:S}. For the level $0$ they proved the following \cite[Section~4.2]{MRV23}: a strip contains no unbounded component of $Z(F)$, and in a half-plane or a quarter-plane no unbounded component of $Z(F)$ meets the boundary; in a half-plane the same holds for $\{F\ge0\}$ and $\{F\le0\}$. They write that they believe that a quarter-plane contains no unbounded component of $Z(F)$ at all \cite[Remark~4.7]{MRV23}. The statements on strips, half-planes and quarter-planes are contained in Theorem~\ref{thm:slit}; for the sets $\{F\ge0\}$ and $\{F\le0\}$ see Remark~\ref{rem:closed}. No rates are given in \cite{MRV23}. For bond percolation on $\Z^2$ with finitely many infinite clusters Klausen and Kravitz \cite[Theorem~1.2]{KK26} proved without positive association that infinite primal and dual clusters do not coexist in a half-plane; Tim\'ar \cite{Tim26} extended this to random planar maps.
+ 
+-\emph{Box-crossing without positive association.} Such estimates are known for Gaussian fields whose negative correlations are negligible on large scales, for instance for the Kostlan ensemble of random polynomials \cite{BMW21}, for additive Gaussian fields $g_1(x_1)+g_2(x_2)$ if $g_1$ and $g_2$ have the same variance \cite[Theorem~1.8]{Mui22}, and for the Ising model at high temperature \cite[Theorem~1]{BG26}. The paper \cite{BG26} also reports an unpublished result of H.~Vanneuville (2024): a lower bound for the crossing probabilities of rectangles at all scales for the sign of a Gaussian field that need not be positively associated, under conditions on the decay of correlations that depend on the shape of the rectangle. This may overlap with Theorem~\ref{thm:tails}(a).
++\emph{Box-crossing without positive association.} Such estimates are known for Gaussian fields whose negative correlations are negligible on large scales, for instance for the Kostlan ensemble of random polynomials \cite{BMW21}, for additive Gaussian fields $g_1(x_1)+g_2(x_2)$ if $g_1$ and $g_2$ have the same variance \cite[Theorem~1.8]{Mui22}, and for the Ising model at high temperature \cite[Theorem~1]{BG26}. The paper \cite{BG26} also reports an unpublished result of H.~Vanneuville (2024): a lower bound for the crossing probabilities of rectangles at all scales for the sign of a Gaussian field that need not be positively associated, under conditions on the decay of correlations that depend on the shape of the rectangle. This may overlap with Theorems~\ref{thm:tails}(a) and~\ref{thm:allscales}(a).
+ 
+-\emph{Ingredients.} The proof of Theorem~\ref{thm:slit} uses that an unbounded nodal domain has at most two unbounded boundary lines. This is due to Alexander \cite[Lemma~2.6 and Remark~2.10]{Ale96}; for percolation on $\Z^2$ Burton and Keane \cite{BK91} showed that the infinite clusters of a stationary process form adjacent strips. That a common direction of infinite paths is deterministic by ergodicity, which contradicts a symmetry, is a standard argument; see Howard and Newman \cite[Section~1.3]{HN01} for one infinite path and Chaika and Krishnan \cite[Corollary~2.14]{CK19} for disjoint infinite paths of stationary lattice walks. We know of no earlier result on the winding of unbounded nodal lines or on the plane cut along a ray. (By \cite[Lemma~2.5(i)]{Ale96} a unique unbounded level line ``winds through every region'' of the plane. This means that it comes close to most points; it is not a statement on the argument.) Theorem~\ref{thm:product} combines a theorem of Pitt \cite{Pit82} with a reverse H\"older inequality for Gaussian vectors \cite{CDP15}, a form of Borell's reverse hypercontractivity \cite{Bor82}. Theorem~\ref{thm:bounded} then follows from Zhang's four-arm argument (see \cite[p.~289]{Gri99}) and the uniqueness theorem of Severo \cite{Sev24}, which needs no positive correlations. Theorem~\ref{thm:tails} follows the scheme of Tassion \cite{Tas16} and uses the mixing estimate of Beliaev, Muirhead and Rivera \cite{BMR20}, which needs no positive correlations either.
++\emph{Ingredients.} The proof of Theorem~\ref{thm:slit} uses that an unbounded nodal domain has at most two unbounded boundary lines. This is due to Alexander \cite[Lemma~2.6 and Remark~2.10]{Ale96}; for percolation on $\Z^2$ Burton and Keane \cite{BK91} showed that the infinite clusters of a stationary process form adjacent strips. That a common direction of infinite paths is deterministic by ergodicity, which contradicts a symmetry, is a standard argument; see Howard and Newman \cite[Section~1.3]{HN01} for one infinite path and Chaika and Krishnan \cite[Corollary~2.14]{CK19} for disjoint infinite paths of stationary lattice walks. We know of no earlier result on the winding of unbounded nodal lines or on the plane cut along a ray. (By \cite[Lemma~2.5(i)]{Ale96} a unique unbounded level line ``winds through every region'' of the plane. This means that it comes close to most points; it is not a statement on the argument.) Theorem~\ref{thm:product} combines a theorem of Pitt \cite{Pit82} with a reverse H\"older inequality for Gaussian vectors \cite{CDP15}, a form of Borell's reverse hypercontractivity \cite{Bor82}. Theorem~\ref{thm:bounded} then follows from Zhang's four-arm argument (see \cite[p.~289]{Gri99}) and the uniqueness theorem of Severo \cite{Sev24}, which needs no positive correlations. Theorem~\ref{thm:tails} follows the scheme of Tassion \cite{Tas16} and uses the mixing estimate of Beliaev, Muirhead and Rivera \cite{BMR20}, which needs no positive correlations either. Theorem~\ref{thm:allscales} follows the scheme of K\"ohler-Schindler and Tassion \cite{KST23}.
+ To the best of our knowledge Theorems~\ref{thm:slit}, \ref{thm:rates}, \ref{thm:bounded} and~\ref{thm:product} are new.
+ 
+ \subsection{Ideas of the proofs}\label{ss:ideas}
+@@ -186,7 +199,7 @@
+ 
+ \emph{Positive association up to a power.} If \eqref{eq:C} holds, then in law $F$ is the sum of two independent fields $F_1$ and $F_2$, where $F_1$ has the spectral measure $c_1\rho_0$. Given $F_2$, the field $F$ is positively associated by Pitt's theorem. The correlation of linear functionals of $F$ and of $F_2$ is at most $(1-c_1/c_2)^{1/2}<1$. So by reverse hypercontractivity the conditional probability of an event of $F$, given $F_2$, is not small on average, and this gives \eqref{eq:product}. The constants do not depend on the scale. So \eqref{eq:product} can replace the FKG inequality in arguments that combine a bounded number of events on each scale.
+ 
+-\emph{Organization.} Theorem~\ref{thm:slit} is proved in Section~\ref{sec:slit}, Corollary~\ref{cor:sphere} in Section~\ref{sec:sphere}, Theorem~\ref{thm:rates} in Section~\ref{sec:rates} and Appendix~\ref{app:arcs}, Theorem~\ref{thm:product} in Section~\ref{sec:product}, Theorem~\ref{thm:bounded} in Section~\ref{sec:bounded}, and Theorem~\ref{thm:tails} in Section~\ref{sec:tails}.
++\emph{Organization.} Theorem~\ref{thm:slit} is proved in Section~\ref{sec:slit}, Corollary~\ref{cor:sphere} in Section~\ref{sec:sphere}, Theorem~\ref{thm:rates} in Section~\ref{sec:rates} and Appendix~\ref{app:arcs}, Theorem~\ref{thm:product} in Section~\ref{sec:product}, Theorem~\ref{thm:bounded} in Section~\ref{sec:bounded}, Theorem~\ref{thm:tails} in Section~\ref{sec:tails}, and Theorem~\ref{thm:allscales} in Section~\ref{sec:allscales}.
+ 
+ \subsection{What remains open}\label{ss:open}
+ The main question is whether the nodal domains of the random plane wave are bounded in the whole plane. By Theorem~\ref{thm:slit} one has to exclude unbounded nodal domains in which all paths to infinity wind around every point infinitely often in both directions. The proof of Theorem~\ref{thm:slit} uses only stationarity, ergodicity, symmetries and the regularity of $Z(F)$; such arguments cannot settle the question (Remark~\ref{rem:ust}). Also open are the boundedness of the nodal domains for other planar covariances that change sign and tend to $0$ without \eqref{eq:C}, for instance for the uniform spectral density on a disc; rates in the plane cut along a ray; a power of $R$ in Theorem~\ref{thm:rates}(b); and the exponents in Theorem~\ref{thm:tails}.
+@@ -644,7 +657,7 @@
+ If $\alpha_t=\frac t4$, use Lemma~\ref{lem:onescale}. Otherwise (P2) and stationarity give, as $\alpha_t\le s\le\frac t2$, that with probability at least $\frac18$ there is a crossing of $[-t,0]\times[-\frac t2,\frac t2]$ from the left side to $\{0\}\times[0,s]$. With the same probability there is a crossing of $[0,t]\times[-\frac t2,\frac t2]$ from $\{0\}\times[0,s]$ to the right side. If also $\cB_s$ occurs, both paths meet the Jordan curve around $K_s$, because they have one end point in $K_s$ and the other one outside $K_{2s}$. Then $[-t,t]\times[-\frac t2,\frac t2]$ is crossed from the left to the right side. So $f_t(\frac43)\ge f_t(2)\ge(a_2/64)^\chi$. Use Lemma~\ref{lem:circuit}.
+ \end{proof}
+ 
+-\subsection{Mixing}
++\subsection{Mixing}\label{ss:mix8}
+ The vector $(F(x),\nabla F(x),F(y),\nabla F(y))$ is non-degenerate for $x\ne y$. Indeed, otherwise the relation in Section~\ref{ss:mix} would hold for almost all $\omega$ in a neighbourhood of $0$, by \eqref{eq:S}, and hence for all $\omega\in\R^2$; but different exponentials are linearly independent over the polynomials. So we can use \eqref{eq:BMR}. As $\partial^\alpha\kappa(x)\to0$ for $|\alpha|\le2$ and $|\kappa(x)|\le C|x|^{-\beta}$, there are constants $C_\kappa$ and $s_\kappa$, which depend on the law of $F$, with the following property. Let $D_1,D_2\subset K_u$, $u\ge1$, be unions of at most $l$ disjoint square annuli, with $\dist(D_1,D_2)\ge v\ge s_\kappa$, and let $E_i$ be a topological event in $D_i$. Then
+ \begin{equation}\label{eq:mix8}
+ |\P(E_1\cap E_2)-\P(E_1)\P(E_2)|\le C_\kappa\,l^2u^4v^{-\beta}.
+@@ -686,6 +699,112 @@
+ Theorem~\ref{thm:tails} applies to $\kappa(x)=(b-|x|^2)e^{-|x|^2/2}$, $b>2$. It also applies to $h+\eps M$ as in Corollary~\ref{cor:examples}(ii) if $h$ is isotropic with a spectral density of class $C^5$ and with compact support: this field is isotropic, the covariance of $h$ is $O(|x|^{-5})$ by partial integration, the covariance of $M$ decays exponentially, and the derivatives of $\kappa$ of order at most $2$ tend to $0$ by the Riemann--Lebesgue lemma. It does not apply to all fields in Corollary~\ref{cor:examples}; for instance, a jump of the spectral density along a circle gives a covariance that decays only like $|x|^{-3/2}$.
+ \end{remark}
+ 
++\section{Box-crossing at all scales: proof of Theorem~\ref{thm:allscales}}\label{sec:allscales}
++
++Let $F$ be as in Theorem~\ref{thm:allscales}. Then $\rho$ is not carried by a straight line through $0$: by the symmetries it would be carried by two such lines, hence by $\{0\}$, but $\rho$ has no atoms. So (R1)--(R4) hold. We follow K\"ohler-Schindler and Tassion \cite{KST23}, with Theorem~\ref{thm:product} in place of the FKG inequality. The constants $\delta_0,\dots,\delta_6\in(0,1)$ below depend only on $\chi=c_2/c_1$.
++
++\subsection{Notation}
++We use the notation of Section~\ref{sec:tails}; \eqref{eq:half} holds here as well. A \emph{path} is now a simple polygonal arc, and it is \emph{positive} if $F>0$ on it. As $\{F>0\}$ is open, points of a rectangle that are joined by a curve in this rectangle on which $F>0$ are also joined by a positive path in it. Let $K(m,n)=[-m,m]\times[-n,n]$, and let $\mathsf C(m,n)$ be the event that a positive path in $K(m,n)$ joins the left and the right side. By \eqref{eq:half} $\P(\mathsf C(m,n))\ge\frac12$ if $m\le n$, and $\P(\mathsf C(m,n))\le\frac12$ if $m\ge n$.
++
++For $n>0$ and $0<t<1$ divide the boundary of $K((1+t)n,n)$ into the \emph{upper segment} $[-tn,tn]\times\{n\}$, the \emph{lower segment} $[-tn,tn]\times\{-n\}$, and the two remaining closed arcs, the \emph{left part} and the \emph{right part}. Let $\mathsf V_t(n)$ be the event that a positive path in $K((1+t)n,n)$ joins the upper and the lower segment, and $\mathsf H_t(n)$ the event that a positive path in $K((1+t)n,n)$ joins the left and the right part. By (R1) and (R3), as for \eqref{eq:half},
++\begin{equation}\label{eq:dual9}
++\P(\mathsf V_t(n))=1-\P(\mathsf H_t(n)).
++\end{equation}
++If $t'<t$, then a path that joins the left and the right part of $\partial K((1+t)n,n)$ contains a path that joins the left and the right part of $\partial K((1+t')n,n)$. So $\mathsf H_t(n)\subset\mathsf H_{t'}(n)$. We use $t=\frac1{64}$ and $t=\frac1{12}$ and put
++\[
++v(n)=\P(\mathsf V_{1/64}(n)),\qquad h(n)=\P(\mathsf H_{1/12}(n)),\qquad\text{so}\qquad h(n)\le1-v(n).
++\]
++An \emph{$n$-path} is a path in $K(\frac{13}{12}n,n)$ from the upper segment $[-\frac n{12},\frac n{12}]\times\{n\}$ to the lower segment $[-\frac n{12},\frac n{12}]\times\{-n\}$; it need not be positive.
++
++\subsection{One scale}
++\begin{lemma}\label{lem:one9}
++Let $f_\chi(x)=\bigl(1-(1-x)^{1/(5\chi)}\bigr)^{1026\chi^2}$, an increasing homeomorphism of $[0,1]$. For all $n>0$
++\[
++\P(\mathsf C(8n,n))\ge f_\chi\bigl(\P(\mathsf H_{1/64}(n))\bigr)\qquad\text{and}\qquad v(n)\ge\delta_0:=1-f_\chi^{-1}(\tfrac12).
++\]
++\end{lemma}
++
++\begin{proof}
++Let $x=\P(\mathsf H_{1/64}(n))$, $y=1-(1-x)^{1/(5\chi)}$ and $P=K(\frac{65}{64}n,n)$. Let $I$ and $I'$ be the parts of the lower side of $P$ on which $x_1\le-\frac n{64}$ and $x_1\ge\frac n{64}$. The event $\mathsf H_{1/64}(n)$ is the union of five events: a positive path in $P$ joins the left part to $I'$; the images of this event under the reflections in the coordinate axes and in $0$; and $\mathsf C(\frac{65}{64}n,n)$. By Theorem~\ref{thm:product}, applied to the complements of the five events, one of them has a probability of at least $y$.
++
++\emph{Case 1: this is one of the first four events.} They have the same probability. So with probability at least $y^{2\chi}$ there are a positive path from the left part to $I'$ and a positive path from the right part to $I$. Then a positive path in $P$ joins $I$ and $I'$. This is clear if the first path starts on $I$ or the second one starts on $I'$; otherwise the end points of the two paths alternate on $\partial P$, and the paths meet. Suppose that this occurs for all fields $F(\,\cdot+(\frac{jn}{32},0))$, $j\in\Z$, $|j|\le256$; the probability of this is at least $y^{2\chi\cdot513\chi}$. We get positive paths $\pi_j$ in $\R\times[-n,n]$ with end points $(u_j,-n)$ and $(v_j,-n)$, where $u_j\le\frac{2j-1}{64}n$ and $v_j\ge\frac{2j+1}{64}n$. So $u_{j+1}\le v_j$, and the union of the intervals $[u_j,v_j]$ is an interval that contains $[-8n,8n]$. We keep only those of these intervals that are maximal with respect to inclusion, and order them by their left end points. Then their right end points increase, too, and consecutive ones have common points, because the union is still the same interval. So the end points of the paths $\pi_j$ that belong to consecutive intervals alternate on the line $\{x_2=-n\}$ or coincide, and these paths meet. Hence $\mathsf C(8n,n)$ occurs.
++
++\emph{Case 2: $\P(\mathsf C(\frac{65}{64}n,n))\ge y$.} Then $y\le\frac12$. The event $\mathsf C(8n,n)$ occurs if there are positive paths from the left to the right side in $448$ translates of $K(\frac{65}{64}n,n)$ by multiples of $\frac n{32}$ in the direction of $x_1$, and positive paths from the lower to the upper side in the $447$ squares with the side $2n$ in which consecutive ones overlap. This has a probability of at least $y^{895\chi}$.
++
++In both cases $\P(\mathsf C(8n,n))\ge y^{1026\chi^2}=f_\chi(x)$. As $\P(\mathsf C(8n,n))\le\frac12$, we have $x\le f_\chi^{-1}(\frac12)$. Now use \eqref{eq:dual9}.
++\end{proof}
++
++\subsection{Corridors}
++\begin{lemma}\label{lem:corr9}
++Let $S$ be a rectangle with horizontal and vertical sides that contains $K(\frac{13}{12}m,m)$. Let $W$ and $W'$ be connected unions of finitely many paths in $S$, each of which contains an $m$-path, such that $W$ meets one side of $S$ and $W'$ meets the opposite side. Then every path in $S$ that joins the two other sides of $S$ meets $W\cup W'$ or contains an $m$-path.
++\end{lemma}
++
++\begin{proof}
++Let $\pi$ be a path in $S$ that joins the two other sides and does not contain an $m$-path. Then $\pi\cap K(\frac{13}{12}m,m)$ is a finite union of arcs and points, none of which meets both the upper and the lower segment. So there is a curve $\eta$ in $K(\frac{13}{12}m,m)\setminus\pi$ from the left to the right part. It meets every $m$-path. So $W\cup\eta\cup W'$ is connected, and it joins two opposite sides of $S$. Hence $\pi$ meets it, and as $\pi\cap\eta=\varnothing$, it meets $W\cup W'$.
++\end{proof}
++
++\subsection{Two scales}
++For $0<m<n$ let $\mathsf Q(n,m)$ be the event that in $K(\frac54n,n)$ some positive $m$-path is joined by a positive path to the left side of $K(\frac54n,n)$ and some positive $m$-path is joined by a positive path to the right side. Let $q(n,m)=\P(\mathsf Q(n,m))$.
++
++\begin{lemma}\label{lem:two9}
++$q(4m,m)\ge\delta_1:=(\delta_0^4/4)^\chi$ for all $m>0$.
++\end{lemma}
++
++\begin{proof}
++We consider six increasing events. The first two are $\mathsf V_{1/64}(m)$ for the fields $F(\,\cdot\pm(\frac m{16},0))$. They give positive paths $\gamma_-$ and $\gamma_+$ in the strip $\{|x_2|\le m\}$ that join its two boundary lines, have their end points in $\{-\frac{5m}{64}\le x_1\le-\frac{3m}{64}\}$ and $\{\frac{3m}{64}\le x_1\le\frac{5m}{64}\}$, respectively, and stay in $\{|x_1|\le\frac{69}{64}m\}$. As $\frac5{64}<\frac1{12}$, both are $m$-paths. The next two events are $\mathsf V_{1/64}(\frac52m)$ for the fields $F(\,\cdot\pm(0,\frac32m))$. Let $S=K(\frac{11}4m,4m)$. As $\frac{65}{64}\cdot\frac52<\frac{11}4$, they give a positive path $\Gamma^+$ in $S\cap\{x_2\ge-m\}$ from the upper side of $S$ to a point $e^+=(e_1,-m)$ with $|e_1|\le\frac{5m}{128}$, and a positive path $\Gamma^-$ in $S\cap\{x_2\le m\}$ from the lower side of $S$ to a point $(e_1',m)$ with $|e_1'|\le\frac{5m}{128}$. The last two events are that there is a positive path $\pi$ in $[-5m,\frac{11}4m]\times[-4m,4m]$ from the left to the right side, and that there is a positive path $\pi'$ in $[-\frac{11}4m,5m]\times[-4m,4m]$ from the left to the right side. Their probabilities are at least $\frac12$, because these rectangles have the width $\frac{31}4m$ and the height $8m$. By Theorem~\ref{thm:product} and Lemma~\ref{lem:one9} all six events occur together with probability at least $\delta_1$. We show that then $\mathsf Q(4m,m)$ occurs.
++
++\emph{Claim: $\Gamma^+$ meets $\gamma_-\cup\gamma_+$ or contains an $m$-path.} Suppose that $\Gamma^+$ does not meet $\gamma_-\cup\gamma_+$. Let $\zeta$ be the part of $\Gamma^+$ after its last point $z$ on the line $\{x_2=m\}$. Then $\zeta$ is a path in the strip $\{|x_2|\le m\}$ from $z$ to $e^+$. On the lower boundary line $e^+$ is between the end points of $\gamma_-$ and $\gamma_+$, because $\frac5{128}<\frac3{64}$. As $\zeta$ does not meet $\gamma_\pm$, the point $z$ is between the end points of $\gamma_-$ and $\gamma_+$ on the upper boundary line, and $\zeta$ stays in $\{|x_1|\le\frac{69}{64}m\}$. So $\zeta$ is an $m$-path.
++
++Let $W$ be the union of $\Gamma^+$ and of those of the paths $\gamma_-,\gamma_+$ that meet $\Gamma^+$. By the claim $W$ contains an $m$-path; it is connected and meets the upper side of $S$. In the same way we get from $\Gamma^-$ a connected set $W'$ that contains an $m$-path and meets the lower side of $S$. The path $\pi$ contains a path in $S$ that joins the left and the right side of $S$. By Lemma~\ref{lem:corr9} $\pi$ meets $W\cup W'$ or contains an $m$-path. In both cases a positive $m$-path is joined in $K(5m,4m)$ to the left side of $K(5m,4m)$. In the same way $\pi'$ gives the right side.
++\end{proof}
++
++\begin{lemma}\label{lem:casc9}
++Let $0<k<l<n$ and $q(l,k)>0$. Then
++\begin{align}
++q(n,k)&\ge q(n,l)-\frac{(2h(l))^{1/\chi}}{q(l,k)},\label{eq:casc1}\\
++h(n)&\ge\bigl(q(n,l)\,h(l)\bigr)^\chi.\label{eq:casc2}
++\end{align}
++\end{lemma}
++
++\begin{proof}
++Let $\mathsf E$ be the event that some positive $l$-path contains no $k$-path. The set of all $l$-paths that contain no $k$-path is a separable metric space with the uniform distance, so $\mathsf E$ is increasing by the argument for connection events in Section~\ref{sec:product}. If $\mathsf Q(n,l)$ occurs and $\mathsf E$ does not occur, then the two $l$-paths in the definition of $\mathsf Q(n,l)$ contain $k$-paths, and $\mathsf Q(n,k)$ occurs. So $q(n,k)\ge q(n,l)-\P(\mathsf E)$.
++
++Suppose that $\mathsf E$ and $\mathsf Q(l,k)$ occur. Let $\pi$ be a positive $l$-path that contains no $k$-path. It joins the upper and the lower side of $S=K(\frac54l,l)$. By Lemma~\ref{lem:corr9} with $m=k$ it meets one of the two connected sets that belong to $\mathsf Q(l,k)$, each of which consists of a positive $k$-path and a positive path to the left or to the right side of $S$. If it meets the set that belongs to the left side, then $\{F>0\}\cap S$ contains a curve from the left side of $S$ to a point of $\pi$ and from there on $\pi$ to a point of $[-\frac l{12},\frac l{12}]\times\{l\}$. We follow this curve until it leaves the rectangle $(-\frac l6,0)+K(\frac{13}{12}l,l)=[-\frac54l,\frac{11}{12}l]\times[-l,l]$, or to its end. This shows that $\mathsf H_{1/12}(l)$ occurs for the field $F(\,\cdot-(\frac l6,0))$. In the other case it occurs for the field $F(\,\cdot+(\frac l6,0))$. So $\P(\mathsf E\cap\mathsf Q(l,k))\le2h(l)$. With Theorem~\ref{thm:product} we get $(\P(\mathsf E)\,q(l,k))^\chi\le2h(l)$ and \eqref{eq:casc1}.
++
++Suppose that $\mathsf Q(n,l)$ and $\mathsf H_{1/12}(l)$ occur. A path that joins the left and the right part of $\partial K(\frac{13}{12}l,l)$ meets every $l$-path. So the left and the right side of $K(\frac54n,n)$ are joined by a positive path in this rectangle, and $\mathsf H_{1/12}(n)$ occurs. With Theorem~\ref{thm:product} we get \eqref{eq:casc2}.
++\end{proof}
++
++\begin{lemma}\label{lem:all9}
++Let $\delta_2=\frac12\delta_1$, $\delta_3=\frac12(\frac14\delta_1^2)^\chi$ and $\delta_4=(\delta_2\delta_3)^\chi$. Then $h(n)\ge\delta_4$ for all $n>0$.
++\end{lemma}
++
++\begin{proof}
++If $h(l)<\delta_3$ and $q(l,k)\ge\delta_2$, then Lemma~\ref{lem:two9} and \eqref{eq:casc1} with $n=4l$ give
++\begin{equation}\label{eq:step9}
++q(4l,k)\ge\delta_1-\frac{\delta_1^2/4}{\delta_1/2}=\delta_2 .
++\end{equation}
++Let $n>0$. As $\eps\to0$, the probability that $F>0$ on $K(\frac{13}{12}\eps,\eps)$ tends to $\frac12>\delta_3$. So there is a least integer $j\ge0$ with $h(4^{-j}n)\ge\delta_3$. If $j=0$, then $h(n)\ge\delta_3\ge\delta_4$. Let $j\ge1$ and $k=4^{-j}n$. Then $h(4^ik)<\delta_3$ for $1\le i\le j$, and $q(4k,k)\ge\delta_1\ge\delta_2$. By \eqref{eq:step9} and induction $q(4^ik,k)\ge\delta_2$ for $1\le i\le j$. So $q(n,k)\ge\delta_2$, and \eqref{eq:casc2} with $l=k$ gives $h(n)\ge(\delta_2\delta_3)^\chi$.
++\end{proof}
++
++\subsection{End of the proof}
++\emph{Part (a).} As $\P(\mathsf H_{1/64}(n))\ge h(n)$, Lemmas~\ref{lem:one9} and~\ref{lem:all9} give $f_s(8)\ge\delta_5:=f_\chi(\delta_4)$ for all $s>0$. So $f_s(\varrho)\ge\delta_5$ for $\varrho\le8$. For $\varrho>8$ let $k$ be the least integer with $7k+1\ge\varrho$. There is a crossing of $[0,\varrho s]\times[0,s]$ from the left to the right side if there are such crossings of $k$ translates of $[0,8s]\times[0,s]$ by multiples of $7s$, and crossings of the $k-1$ squares in which consecutive ones overlap from the lower to the upper side. So $f_s(\varrho)\ge\delta_5^{(2k-1)\chi}$, because $\delta_5\le f_s(8)\le\frac12$. The upper bound follows from \eqref{eq:half}.
++
++\emph{Part (b).} Let $\cB^-_s$ be the event that $\{F<0\}\cap U_s$ contains a Jordan curve around $K_s$. The annulus $U_s$ is the union of four rectangles with the sides $4s$ and $s$, and by (R3) $\P(\cB^-_s)\ge\delta_6:=\delta_5^{4\chi}$ for all $s>0$. So with probability at least $\delta_6$ the event $\cB^-_{2^i}$ occurs for infinitely many $i\in\N$. Then $\{F>0\}$ has no unbounded component. By (R4) this has probability $1$. By (R3) the same holds for $\{F<0\}$. For the level sets see Step~5 of the proof of Theorem~\ref{thm:bounded}.
++
++\emph{Part (c).} As $\beta>2$, $\kappa$ is integrable. So $\rho$ has a continuous density, which is positive on a nonempty open set. As in Section~\ref{ss:mix8} it follows that $(F(x),\nabla F(x),F(y),\nabla F(y))$ is non-degenerate for $x\ne y$, and we can use \eqref{eq:BMR}. Let $A=\max(2,\frac4{\beta-2})$, let $s_1\ge4$ be large, and let $s_{i+1}=s_i^A$. For $i\ge2$ the annuli $U_{s_{i'}}$ with $i'<i$ are contained in $K_{2s_{i-1}}$, and the distance between this square and $U_{s_i}$ is at least $s_i-2s_{i-1}\ge\frac{s_i}2$. So for topological events in $\bigcup_{i'<i}U_{s_{i'}}$ and in $U_{s_i}$ the right side of \eqref{eq:BMR} is at most
++\[
++C\,i\,s_{i-1}^2s_i^2\,s_i^{-\beta}=C\,i\,s_{i-1}^{2-A(\beta-2)}\le C\,i\,s_{i-1}^{-2} .
++\]
++Let $R$ be large and let $I$ be the largest index with $s_I\le\frac R8$. We use this successively for the complements of the events $\cB^-_{s_i}$, $\frac I2\le i\le I$. The probability that none of these events occurs is at most
++\[
++(1-\delta_6)^{I/2}+\sum_{i\ge I/2}C\,i\,s_{i-1}^{-2}\le C(1-\delta_6)^{I/2},
++\]
++because $s_i$ grows like a double exponential. As $s_1^{A^I}=s_{I+1}>\frac R8$, we have $I\ge(\log\log R-C)/\log A$. So this probability is at most $C(\log R)^{-c'}$ with a number $c'>0$ that depends only on $\beta$ and $\chi$. If one of the events occurs, then the component of $\{F>0\}$ that contains $0$, if there is one, is contained in $K_{R/4}$ and has a diameter of at most $R$. The same holds for $\{F<0\}$. \qed
++
++\begin{remark}
++If $\beta>4$, we can use \eqref{eq:mix8} for the scales $s_i=4^i$. With $\P(\cB^-_{s_i})\ge\delta_6$ this gives another proof of Theorem~\ref{thm:tails}(b), without Lemmas~\ref{lem:alpha}--\ref{lem:scales}.
++\end{remark}
++
+ \appendix
+ \section{Long nodal arcs: proof of Theorem~\ref{thm:arcs}}\label{app:arcs}
+ 
