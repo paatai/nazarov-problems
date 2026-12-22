@@ -28,22 +28,22 @@ No mathematical fix is required. Two editorial corrections are listed in Section
 
 ## 1. Task (a): the first-order effect of one correction, from scratch
 
-**1.1. Set-up in my notation.** Work on one side of the fixed point P, y > 0 is the distance to P on the u-axis. Let K be the kinetic function of the arriving branch, K(t) = t + ½ςt² + O(t³), and K*(t) = −K(−t) = t − ½ςt² + O(t³). An *incoming map* for a kinetic function κ is an increasing map T with 0 < T(y) < y and
+**1.1. Set-up in my notation.** Work on one side of the fixed point P, y > 0 is the distance to P on the u-axis. Let K be the kinetic function of the arriving branch, K(t) = t + ½ςt² + O(t³), and K*(t) = −K(−t) = t − ½ςt² + O(t³). An *incoming map* for a kinetic function H is an increasing map T with 0 < T(y) < y and
 
-κ(T(y) − y) − κ(y − T^{-1}(y)) = φ(y). (1)
+H(T(y) − y) − H(y − T^{-1}(y)) = φ(y). (1)
 
-The arriving orbits are y_{n+1} = A(y_n), where A solves (1) with κ = K. The departing orbits, read backwards in time, are y_{n+1} = B(y_n), where B solves (1) with κ = K* *for the same φ*: reversing a sequence turns K(t) into −K(−t). So one function φ determines two maps A, B, and A = B if K is odd.
-Put p_T(y) = κ(y − T^{-1}(y)); then κ(T(y) − y) = p_T(T(y)) and (1) says φ = p_T∘T − p_T. With primitives P_T' = p_T, Φ' = φ, k' = κ,
+The arriving orbits are y_{n+1} = A(y_n), where A solves (1) with H = K. The departing orbits, read backwards in time, are y_{n+1} = B(y_n), where B solves (1) with H = K* *for the same φ*: reversing a sequence turns K(t) into −K(−t). So one function φ determines two maps A, B, and A = B if K is odd.
+Put p_T(y) = H(y − T^{-1}(y)); then H(T(y) − y) = p_T(T(y)) and (1) says φ = p_T∘T − p_T. With primitives P_T' = p_T, Φ' = φ, 𝖧' = H,
 
-Φ = P_T∘T − P_T − k(T − id) + const, (2)
+Φ = P_T∘T − P_T − 𝖧(T − id) + const, (2)
 
-because the derivative of the right side is p_T(T)T' − p_T − κ(T−id)(T'−1) and κ(T−id) = p_T(T).
+because the derivative of the right side is p_T(T)T' − p_T − H(T−id)(T'−1) and H(T−id) = p_T(T).
 
 **1.2. Change of the departing branch.** Replace p_B by p_B + b' with b' of compact support in (0,∞). This prescribes B^{-1}(y) = y − (K*)^{-1}(p_B(y) + b'(y)), hence the new map B_b, hence the new φ_b. Subtracting (2) for the two maps gives exactly
 
 Φ₁ := Φ_b − Φ = b∘B_b − b + ∫_{B(y)}^{B_b(y)} [p_B(z) − K*(z − y)] dz. (3)
 
-The integrand vanishes at z = B(y), so the integral is quadratic in b (envelope effect), and Φ₁ = b∘B − b + O(b²). Φ₁ is constant (namely 0) away from the support. This holds even if b has different constants on the two sides of its support, because only b' and differences b∘B − b occur.
+The integrand vanishes at z = B(y), so the integral is quadratic in b (envelope effect), and Φ₁ = b∘B − b + O(b²). Φ₁ = 0 outside a compact set, because b∘B_b − b = 0 when y and B_b(y) are on the same side of supp b'. This holds even if b has different constants on the two sides, because only b' and differences b∘B − b occur.
 
 **1.3. Change of the arriving branch.** Let the arriving curve be p_A + R'. The same subtraction gives exactly
 
@@ -59,7 +59,7 @@ R(A^n y) − R(y) = Σ_i (b∘B − b)(A^i y) = Σ_i (b∘B − b∘A)(A^i y) + 
 
 α = ½(1−λ)²λ(1+λ)/(1+λ+λ²) = κ²/3·(1 + O(κ)). (6)
 
-(κ is now the logarithm of the multiplier, λ = e^{−κ}.) In time coordinates y = Ỹ(s), B: s ↦ s+1, y = Y(x), A: x ↦ x+1, s = ψ(x) = x + θ(x), (6) becomes
+(Here λ = e^{−κ} is the multiplier.) In time coordinates y = Ỹ(s), B: s ↦ s+1, y = Y(x), A: x ↦ x+1, s = ψ(x) = x + θ(x), (6) becomes
 
 a₁(x) = ψ(x+1) − ψ(x) − 1 = (B−A)(y)/(κλy)·(1+O(y)) = ς·(2/3)κe^{−κx}(1 + O(κ + e^{−κx})), θ(x) = −ς(2/3)e^{−κx}(1 + …). (7)
 
@@ -79,7 +79,7 @@ This is the claim of the audited text, with the right sign. The relative error i
 * *The zero Fourier mode of E' (flux).* It cannot be removed by any compactly supported change with single-valued potential: by (4) the number R(x_1) − R(x) + (quadratic integral) is the same constant before and after the stage. So it must be zero from the start. It is: the constant in (4) for the incoming curve is Φ₀(π/2) − Φ₀(0) = ∫₀^{π/2}φ₀ = 0 (Lemma 10(d), checked), and it stays *exactly* zero at all later stages because every V₁ has compact support. This is what 𝖶(ii) says, and 𝖶(ii) is an exact relation, not an approximate one.
 * *Non-periodic part.* 𝖶(ii) gives E(x+1) − E(x) = O(e²/(κζ)²), quadratic. This is used in (6.11).
 
-So an *arbitrary* function E with non-zero mean of E' cannot be removed, but such an E never occurs; every deviation of a curve that comes from the other copy of P can be removed. The text states this correctly. Numerically the zero mode of rY' after four stages is 1.4·10⁻³², 1.4·10⁻³³, 1.9·10⁻³³, 6.9·10⁻³⁸ with 24, 48, 96, 192 nodes, while sup|rY'| = 2·10⁻³⁰: it is an aliasing error, not a flux.
+So an *arbitrary* function E with non-zero mean of E' cannot be removed, but such an E never occurs; every deviation of a curve that comes from the other copy of P can be removed, if it is small and regular enough for (10). The text states this correctly. Numerically the zero mode of rY' after four stages is 1.4·10⁻³², 1.4·10⁻³³, 1.9·10⁻³³, 6.9·10⁻³⁸ with 24, 48, 96, 192 nodes, while sup|rY'| = 2·10⁻³⁰: it is an aliasing error, not a flux.
 
 ---
 
@@ -125,7 +125,7 @@ The budget of radii is respected: b̂' in ϱ₀, ν̃ in ϱ₁, v₁ in ϱ₂, v
 
 `bookkeeping.py` evaluates all these quantities in logarithms for all j up to κj = 60, with constants C = 10³ and 10⁶ put in on purpose; for δ small enough (δ ≤ 10⁻¹¹ and 10⁻¹³) every maximum over j is below 1; the bounds decrease in κj, so the first stages are the critical ones.
 
-**2.3. Do the losses of derivatives add up?** This was my main suspicion, since each stage loses two derivatives and there are infinitely many stages. In a C^k scale the scheme would fail; in the Gevrey-2 scale the j-th stage costs a factor of size about j², while ζ_j decreases geometrically. I tested this directly: `linear_chain.py` iterates the exact linear stage operator (E ↦ −𝖫) in high precision with up to 2048 nodes.
+**2.3. Do the losses of derivatives add up?** This was my main suspicion, since each stage loses two derivatives and there are infinitely many stages. In a fixed C^k scale the scheme would not close; in the Gevrey-2 scale the j-th stage costs a factor of size about j², while ζ_j decreases geometrically. I tested this directly: `linear_chain.py` iterates the exact linear stage operator (E ↦ −𝖫) in high precision with up to 2048 nodes.
 
 | stage j (δ = 0.1) | 0 | 1 | 2 | 3 | 5 | 7 | 9 | 11 |
 |---|---|---|---|---|---|---|---|---|
@@ -166,7 +166,7 @@ The mean frequency grows like j² and the factor like a power of j, exactly as t
 
 * **Lemma 9.** Correct. The point is that 𝔽̂*(P dy) − P dy is exact on the cylinder ℝ/(π/2)ℤ × (−2,2): the first factor changes it by d(−δcos(4y)/4), which is single-valued, the second by d(function of P). Hence the error field at each order has a *single-valued* Hamiltonian, and H_N is π/2-periodic. The orders are right: 𝔽̂ − Φ_i = O(δ^{i+2}) and H_N∘𝔽̂ − H_N = O(δ^{N+2}).
 * **Lemma 10.** Step 1 (the departing curve of (π/2,0) is given by the same series 𝒴_ς): checked by hand, φ₀(π/2−v) = −φ₀(v) is what makes it work. Step 2: Σλ^n ≤ 2/κ costs one power of δ; correct. Step 3: τ = −½log tan y is the time of the limit flow, dτ/dy = −1/sin 2y; the energy bound |h₀ − ¼| ≤ Cδ + nCδ² ≤ Cδ for n ≤ C/δ gives a constant C₁ that does not depend on n; the induction closes, because |P + sin 2y| ≤ C₁δ is re-derived from the energy at each step and is not propagated. The strip |Im x'| ≤ c₃/δ is respected with an error Cδ. Step 4: |τ̃'/δ − 1| ≤ ¼ follows from ℰ' = O(δ) by Cauchy in discs of radius c/δ, over C/δ steps; the disc argument for the image is correct for c₃ ≤ 0.1; both ends τ₄, τ₅ are inside with the stated margins (½log(3/4) = −0.144 > −0.25, and ½log 4 = 0.69 < ½log 10⁴ − 1.7 = 2.9). Step 5: H_N(0,0) = H_N(π/2,0) by periodicity, and ∂_PH_N = P + O(δ) ≠ 0, so |P_in − P^♭| ≤ C_Nδ^{N+1} in a complex neighbourhood of fixed size. Step 6: constant 0 because V₀(π/2) = V₀(0).
-* **Lemma 11.** The exact relation (8.8) is Lemma 10(d) minus the same relation for the stable curve. In the propagation the deviation is *not* multiplied up step by step; it is recovered from the exact potential (Lemma 6), so only the factor 1/Y' appears. The powers in (8.9) are right (I recomputed: J_i ≤ Cē²δ^{−14}, η_i ≤ Cēδ^{−14}, 2δ^{−2} terms, t ≥ δ²/3 ≥ δ³). In the last step x^♯ = x₁(x) lies in [X_*+1−, X_*+3+] and hence in the interval where (8.8) holds.
+* **Lemma 11.** The exact relation (8.8) is Lemma 10(d) minus the same relation for the stable curve. In the propagation the deviation is *not* multiplied up step by step; it is recovered from the exact potential (Lemma 6), so only the factor 1/Y' appears. The powers in (8.9) are right (I recomputed: J_i ≤ Cē²δ^{−14}, η_i ≤ Cēδ^{−14}, 2δ^{−2} terms, t ≥ δ²/3 ≥ δ³). In the last step x^♯ = x₁(x) is within a small error in [X_*+1, X_*+3], hence in the interval where (8.8) holds.
 * *Numerics* (`splitting.py`): sup|rY'| at ζ ≈ 0.04 divided by e^{−π²/(2δ)} is 1.0·10³ … 3.8·10³ (ς = +) and 4.9 … 1.6 (ς = −) for δ = 0.2 … 0.06; so the splitting is exponentially small, log sup/log δ grows from 11 to 26 and from 14 to 29. For complex x with |Im x| = 1, 2 the deviation grows by e^{2π|Im x|}/2, as for a single harmonic, when δ ≤ 0.12. This is the complex bound that the Gevrey norm at the start needs. (For δ = 0.2, ς = +, the line Im x = 2 already leaves the strip of width c/δ; no contradiction, δ has to be small.)
 
 ---
@@ -189,9 +189,8 @@ The mean frequency grows like j² and the factor like a power of j, exactly as t
 5. *Multipliers at the common Poncelet square.* The chord map T of ℓ has two transversal invariant curves ∂K, ∂Rot K through a 4-cycle; along ∂K the multiplier of T⁴ is λ^{-1}·λ·λ^{-1}·λ = 1, and the same along ∂Rot K. So DT⁴ must be the identity, which forces ℓ'(kπ/2) = 0. I checked that this holds: ℓ'(π/2) = R'(0) + R'(π/2) + f'(0) = (λ^{-1} − 1) + (λ − 1) − 4δ² = 0. This was the most promising way to a contradiction, and it is satisfied exactly.
 6. *Barker–Larman's uniqueness for all lines at distance in (1−ε, 1), Yaskin–Zhang's theorem for two discs, and their Corollary 3.5 for origin-symmetric bodies.* No conflict: we control one centred disc only; the corollary needs D and −D to be different discs neither of which contains the other.
 7. *Does the method prove too much?* For discs sec(πp/q)B with q odd a counterexample of this simple type cannot exist (N must be even). The chord map (v,S) ↦ (…, ℓ(v) − S) reverses orientation. For N = 4 the symmetry R(u+π) = R(u) replaces it by the orientation-preserving map F_f with S ↦ S + f(u). For odd N the N-th iterate of the chord map reverses orientation and exchanges the two sides of ∂K, and there is no such reduction. For odd kinetic functions K the stage is impossible by (5). So the argument does not prove a false statement in the neighbouring cases that I know.
-8. *Direct construction of the body* (`body_check.py`): R is computed from the orbits of F_f with the corrections of four stages on both sides, δ = 0.08, and the chords of {(1+iR(u))e^{iu}} are found by intersecting tangent lines with the curve, without using Theorem 2. For five random v and for eight v inside the corrections (each stage, each side) |ℓ_K(v+π/2) − ℓ_K(v)| ≤ 7·10⁻⁸¹ (working precision and stopping rule), while R(v) − R(v+π/2) is up to 0.15. The only remaining defect is where the last window is glued to the stable curve (10⁻³⁰ at v = 4.2·10⁻⁵), and it decreases from stage to stage. Hence there is no obstruction of finite size.
+8. *Direct construction of the body* (`body_check.py`): R is computed from the orbits of F_f with the corrections of four stages on both sides, δ = 0.08, and the chords of {(1+iR(u))e^{iu}} are found by intersecting tangent lines with the curve, without using Theorem 2. For five random v and for eight v inside the corrections (each stage, each side) |ℓ_K(v+π/2) − ℓ_K(v)| ≤ 7·10⁻⁸¹ (working precision and stopping rule), while R(v) − R(v+π/2) is up to 0.15. The only remaining defect is where the last window is glued to the stable curve (10⁻³⁰ at v = 4.2·10⁻⁵). Its size is the deviation |r| = |rY'|/|Y'| at the last window, which by the table in Section 3 falls in five stages from 1.0·10⁻²¹ to 2.8·10⁻²⁸ for L and from 7.2·10⁻²⁵ to 1.7·10⁻³¹ for U. Hence no obstruction shows up down to this size, far below the splitting that one starts with.
 9. *The splitting scale.* The certified near-counterexample of the sheet with c₂ = 0.08 has R − 1 of size about 0.11, so its natural splitting scale is e^{−π²/0.23} ≈ 10⁻¹⁹; its defect 2.4·10⁻⁹⁰ is far below this. This also speaks for exact solutions near it.
-
 10. *Aubry–Mather theory.* F_f is an exact twist map of the cylinder, and the graphs of R and R* are two essential invariant curves with the same rational rotation number. All orbits on such curves are action-minimising (for the sign of the action adapted to the twist), so every common periodic point must be minimising. Here the common points are exactly the copies of the hyperbolic fixed point P, which is the minimising one; the elliptic point (π/4, 1) lies between the curves. No conflict.
 
 I found no invariant that forbids two different bodies with equal chord functions near √2B.

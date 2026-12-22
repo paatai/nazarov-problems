@@ -1808,6 +1808,7 @@ problems:
   - extremal dilatation
   - Ortel–Smith conjecture
   recorded: '2026-12-22 00:19 PT'
+  recorded_commit: '64f1ae57'
 - id: N063
   slug: matching-or-transport-to-gef-zeros-and-to-s-g-wi
   title: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$
@@ -2013,6 +2014,7 @@ problems:
   - conformal mapping
   - realisation with positive probability
   recorded: '2026-12-22 00:19 PT'
+  recorded_commit: '64f1ae57'
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere
@@ -4526,6 +4528,7 @@ problems:
   - Paley-Wiener spaces
   - dyadic decomposition
   recorded: '2026-12-22 00:19 PT'
+  recorded_commit: '64f1ae57'
 - id: N152
   slug: does-the-set-of-respectable-matrix-functions-hav
   title: Does the set of respectable matrix functions have nonempty interior in L^p?
@@ -4923,6 +4926,7 @@ problems:
   - nonlinear maximum principle
   - lower bounds
   recorded: '2026-12-22 00:19 PT'
+  recorded_commit: '64f1ae57'
 - id: N166
   slug: the-wat-conjecture
   title: The WAT conjecture

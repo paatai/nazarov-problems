@@ -40,7 +40,7 @@ Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS1
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a) answered negatively,
 $\E^0M<8$, while the Palm mean of the number of boundary curves ending at the maximum is exactly $8$; (b) partial:
-$e^{-Cm^2}\le\P^0\{M>m\}\le Ce^{-c\sqrt m(\log m)^{3/2}}$ for $m\ge2$, and the order of decay is open; paper final for (a)
+$e^{-Cm\log m}\le\P^0\{M\ge m\}\le Ce^{-cm}$ for $m\ge2$, so the exponent is $m^{1+o(1)}$ (new, December 2026); the factor $\log m$ is open; paper final for (a)
 (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -99,9 +99,7 @@ its Palm probability and expectation (the law seen from a typical local maximum)
   studied in cosmology as the \emph{connectivity of the cosmic web} (Codis, Pogosyan and Pichon \cite{CPP18}), with simulations of the
   whole distribution.
 \item \emph{Tails (b): nothing is proved in the literature.} Nazarov--Sodin--Volberg suggest that a lower bound can be extracted from perturbations
-  of $z^n-1$, as in their Section~9. A heuristic recorded in the project's openness check (unverified): a hole of radius $r$
-  with about $er^2$ zeros near its edge, as in the conditional picture of Ghosh--Nishry~\cite{GN19}, and one local maximum
-  inside, suggests $\P^0\{M>m\}\ge e^{-Cm^2}$. No upper bound was found in the literature. For our bounds see the section
+  of $z^n-1$, as in their Section~9. No upper bound was found in the literature (searches repeated on 2026-12-21). For our bounds see the section
   \emph{Our progress}.
 \item \emph{Most recent confirmation of openness:} Abreu (2022), Remark~6 quoted above. None of the 11 works citing~\cite{Ab22}
   in OpenAlex (as of 2026-12-06) treats identity (2) or the tails of $M$.
@@ -122,11 +120,11 @@ maxima \cite{Ab22}; this is the identity behind the prediction.
 separatrices end at the same local maximum $m$. Almost surely $M(m)\le\deg(m)-1$ at the maximum of every bridge, i.e.\ some
 basin occupies two of its sectors. Consequently $\E^0M<8$.
 \end{itemize}
-\textbf{Part (b): two-sided tail bounds.} There are absolute constants $C,c>0$ such that for every $m\ge2$
+\textbf{Part (b): the exponent is $m^{1+o(1)}$.} There are absolute constants $C,c>0$ such that for every integer $m\ge2$
 \[
-e^{-Cm^2}\ \le\ \P^0\{M>m\}\ \le\ C\exp\big(-c\sqrt m\,(\log m)^{3/2}\big).
+e^{-Cm\log m}\ \le\ \P^0\{M\ge m\}\ \le\ Ce^{-cm}.
 \]
-The order of decay remains open.
+Open: the factor $\log m$ in the exponent. (These bounds replace $e^{-Cm^2}$ and $C\exp(-c\sqrt m(\log m)^{3/2})$, proved earlier by the project.)
 \end{quote}
 Mechanism: (A) is proved as in problem N065, by perturbing $f$ along polynomial directions (a Melnikov-type integral shows that
 saddle connections form a null event) followed by mass transport. For (B), the bridge of $g_B(z)=ze^z$ (a saddle near $-0.618$
@@ -135,31 +133,45 @@ $f$ with $\sup_{|z|\le3.5}|f-g_B|\le10^{-7}$, and this event has positive probab
 not proof) give $\E^0M\approx7.922$, the deficit coming from bridges (about $2\%$ of the saddles), and an empirical tail
 $\P^0\{M>20\}\approx7\cdot10^{-4}$, with $\P^0\{M>m+1\}/\P^0\{M>m\}$ decreasing slowly, from $0.56$ to $0.49$ for $m=15,\dots,20$.
 
-\noindent\emph{Proof of (b) in brief.}
-\begin{itemize}
-\item \emph{Upper bound.} Almost surely every basin has area $\pi$ \cite[Theorem~1.2]{NSV07}. So $N$ distinct basins whose
-closures contain a local maximum lie in the disc around it whose radius is their largest diameter, and one of them has
-diameter at least $\sqrt N$. Then a gradient curve of length of order $\sqrt N$ passes near the maximum, which is unlikely by
-the theorem on long gradient curves \cite[Theorem~1.4]{NSV07} (as in Lemma~U2 of N066). The passage to the Palm measure uses
-Cauchy--Schwarz and a finite second moment of the number of local maxima in a unit square, from \cite[Theorem~1.1]{GS24}
-applied to $f'-\bar zf$.
-\item \emph{Lower bound.} Let $N$ be large, $\frac12\le R\le\sqrt N/3$, and let $f$ be entire with
-$\sup_{|z|\le R+1/2}|f-\lambda(z^N-R^N)|\le|\lambda|(R/2)^N/(100N)$ for some $\lambda\ne0$. Then $\log|f|-|z|^2/2$ has a
-nondegenerate local maximum within $2^{-N}$ of $0$, and the closures of the basins of the $N$ zeros near the circle $|z|=R$
-all contain it, so $M\ge N$ there. For $R=\sqrt N/3$ a small-ball estimate gives this event probability at least $e^{-CN^2}$,
-and the Palm formula transfers the bound to $\P^0$. With $R=\frac12$, as in the perturbations of $z^n-1$ suggested in
-\cite{NSV07}, the cost is $e^{-\frac12N^2\log N-O(N^2)}$.
-\end{itemize}
+\noindent\emph{Proof of the upper bound in \textup{(b)} (main steps).} Let $p$ be a local maximum in $[0,1)^2$ with $M(p)\ge m$. Then $m$ gradient curves start at $p$ and end at $m$
+different zeros. The union $K$ of their closures is compact and connected, and every point of $K$ is joined to $p$ by one gradient curve. Let $R$ be a large absolute constant and divide the plane into
+cells of side $R$. The cells that meet $K$ form a connected set of $n$ cells.
 
-\noindent\emph{Novelty and credit for (b).} No tail bound for $M$ was found in the literature, including the works citing
-\cite{NSV07} and \cite{Ab22}. The upper bound combines the area-$\pi$ property and the long-curve theorem of \cite{NSV07} with
-\cite{GS24}. The lower bound makes the suggestion of \cite{NSV07} rigorous, and the radius $R\asymp\sqrt N$ removes the term
-$\frac12N^2\log N$. The construction places $N$ zeros in a disc where about $N/9$ are expected, so $e^{-CN^2}$ is its natural
-limit.
+(1) $n$ is at least $\eta m$ with an absolute constant $\eta>0$, except with probability $Ce^{-cm}$: otherwise few cells contain $m$ zeros. This follows from Jensen's formula, which bounds exponential moments of the
+number of zeros in a union of unit cells, and from the number $e^{O(n)}$ of connected sets of $n$ cells.
+
+(2) Every one of the $n$ cells, up to a bounded number, is crossed by an arc $\gamma\subset K$ of diameter at least $R/2$, which meets at least $R/2$ unit cells. The point is to use $e^U=|f|e^{-|z|^2/2}$ in place of $U$: it is monotone along $\gamma$, and
+$|\nabla e^U|=g$, $g(z)=|f'(z)-\bar zf(z)|e^{-|z|^2/2}$. So $\int_\gamma g\,|dz|\le\sup e^U$, and this is at most $\log R$ near the cell unless one of the Gaussian variables that control $f$ there is large. Hence for at least $R/4$ of the unit cells
+met by $\gamma$ the following holds: for a set of $\varrho\in[\frac12,\frac32]$ of measure at least $\frac12$, the boundary of the concentric square of half-side $\varrho$ contains a point at which $g\le\varepsilon:=C(\log R)/R$.
+
+(3) For $k$ given unit cells at mutual distances at least $20$ the probability that this holds for all of them is at most $(C\varepsilon^{1/4})^k$. Indeed, the function $(f'-\bar zf)e^{-|z|^2/2}$ has standard complex Gaussian values with
+covariances of modulus $|1-|z-w|^2|e^{-|z-w|^2/2}$; so its values at $k$ points at mutual distances at least $10$ have a joint density at most $(2/\pi)^k$, and one takes a union bound over nets on the squares. So a cell of side $R$ costs a factor $(C\varepsilon^{1/4})^{cR}$, and there
+are only $e^{O(R)}$ choices for the unit cells in it. For large $R$ this beats the number of connected sets of $n$ cells, and the probability is at most $Ce^{-n}$.
+
+(4) The Cauchy--Schwarz inequality and a finite second moment of the number of local maxima in a unit square, from \cite[Theorem~1.1]{GS24} applied to $f'-\bar zf$, give the bound for the Palm probability.
+
+\smallskip\noindent\emph{Proof of the lower bound in \textup{(b)}.} \emph{If $p$ is a local maximum and $A(p)$ is the set of points whose gradient curve starts at $p$, then $M(p)\ge\operatorname{area}(A(p))/\pi$.} Indeed, almost every point of $A(p)$ lies in a basin $B(a)$; its gradient
+curve lies in $B(a)$ and starts at $p$, so $p$ is in the closure of $B(a)$. All basins have area $\pi$ \cite[Theorem~1.2]{NSV07}. Now let $R$ be a large integer, $n=R^2$, $d=\sqrt{\log R}$, and
+$F(z)=(n!)^{-1/2}z^ne^{z/R}$. Suppose that $|f/F-1|\le R^{-3}$ on $\{||z|-R|\le d+1\}$. In polar coordinates $\nabla U$ has the radial component $(R^2-r^2)/r+(\cos\theta)/R$ and the angular component $-(\sin\theta)/R$, up to $O(R^{-3})$. So the set
+$S=\{||z|-R|\le d,\ |\arg z|\le\pi-\frac1{10}\}$ is invariant under the flow of $\nabla U$. Every critical point of $U$ in $S$ satisfies $|z|>R$, hence $|(f'/f)'|<1$, and is a nondegenerate local maximum. As $S$ is connected, there is exactly one, $p$, with $|p-R|<\frac12$, and
+$S\subset A(p)\cup\{p\}$. Therefore $M(p)\ge\operatorname{area}(S)/\pi\ge3R\sqrt{\log R}$. The condition on $f$ holds if the coefficients of $z^k/\sqrt{k!}$ in $f$ and in $F$ differ by at most $R^{-80}$ for $|k-n|\le100R\sqrt{\log R}$, and the other ones are not too large; this has
+probability at least $\exp(-CR(\log R)^{3/2})$. With $m\approx3R\sqrt{\log R}$ this is $\exp(-C'm\log m)$. By translation invariance and the Palm formula it bounds $\P^0\{M\ge m\}$ from below. \qed
+
+\smallskip\noindent\emph{Other configurations.} The same lower bound follows from functions $f$ close to $e^{\alpha z^2/2}$, $\alpha=1-L^{-2}$, on the rectangle $|\operatorname{Re}z|\le L$, $|\operatorname{Im}z|\le\sqrt{\log L}$, where
+$\log|e^{\alpha z^2/2}|-\frac12|z|^2$ is strictly concave. The perturbations of $z^m-\rho^m$ suggested in \cite{NSV07} also give a rigorous lower bound, but only $e^{-Cm^2}$ (with $\rho=\frac13\sqrt m$): they place $m$ zeros in a disc where about $m/9$ are expected.
+
+\smallskip\noindent\emph{Novelty and credit for (b).} No tail bound for $M$ was found in the literature, including the works citing
+\cite{NSV07} and \cite{Ab22} (screened on 2026-12-06). That a long gradient curve forces the gradient to be small in many separated places, which is unlikely, is the idea of the proof of the long gradient curve theorem
+\cite[Section~6]{NSV07}; new are the use of $e^U$ and of cells of constant size, which allow trees of curves. The function $F$ is a variant of the one in \cite[Section~9.2]{NSV07}, and the probability is estimated as in \cite[Lemma~9.1]{NSV07}. The inequality
+$M(p)\ge\operatorname{area}(A(p))/\pi$ and its use are new as far as we can tell.
+
+\smallskip\noindent\emph{Still open:} whether $-\log\P^0\{M\ge m\}$ is of order $m$, of order $m\log m$, or in between.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/gef-basins/AUDIT.md}; for (b), \texttt{targets/maxima-basin-tails/AUDIT.md}.\\
+\noindent Audit records: \texttt{targets/gef-basins/AUDIT.md} for (a);\\
+\texttt{targets/basin-counts-chains/AUDIT.md} for (b);\\
+\texttt{targets/maxima-basin-tails/AUDIT.md} for the earlier bounds in (b).\\
 Paper (part (a)): Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential} (\texttt{paper/gef-basins/main.pdf}, 23~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
@@ -169,8 +181,6 @@ Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
 and galaxy formation}, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{479} (2018), 973--993; DOI 10.1093/mnras/sty1643; arXiv:1803.11477.
 \bibitem{DSZ04} M.~Douglas, B.~Shiffman and S.~Zelditch, \emph{Critical points and supersymmetric vacua.\ I}, Comm.\ Math.\
 Phys.\ \textbf{252} (2004), 325--358; arXiv:math/0402326.
-\bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},
-Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019); DOI 10.1002/cpa.21800; arXiv:1609.00084.
 \bibitem{GS24} L.~Gass and M.~Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments},
 Probab.\ Theory Related Fields \textbf{190} (2024), 1167--1197; DOI 10.1007/s00440-024-01273-5; arXiv:2305.17586.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International

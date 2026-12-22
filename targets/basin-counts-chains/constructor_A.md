@@ -174,3 +174,9 @@ saddles on the boundary of $B_z$ to its zero and to the zeros of the $N$ neighbo
 zero of $B_z$ by at most two gradient curves; the chain argument of N067(b) applies.) So
 $cN-C\le-\log\P\{N_z\ge N\}\le\frac12N^2\log N+4N^2$ for $N\ge100$; the order is open.
 ```
+
+## Errata after the audit
+(Appended by the recorder on 22 December 2026, 00:19 PT. The text above is the audited version, md5 ddfc799fa34a3dc466bced4eaace1ba7; it is not changed.)
+1. *Credit (audit, W1).* Section 11: the function F(z) = (n!)^{−1/2}z^ne^{z/R} is, up to the constant factor e, the function (n!)^{−1/2}z^n exp(zR^{δ−1}−R^δ), n = R², of [NSV], Section 9.2, taken with δ = 0 (there 0 < δ < 1). Section 9.1 of [NSV] uses (n!)^{−1/2}z^n(1+z/(10R)). Lemma 7 is the analogue of [NSV], Lemma 9.1, on a wider annulus.
+2. *Time (W2).* The header gives 23:15 PT for this version; the file was written at 23:10 PT on 21 December 2026.
+3. *Section 8* contains heuristics only (W3). They are not on the sheets.

@@ -35,9 +35,9 @@
 Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
 Section~12.3 ``Statistics of the basins'', Question~12.4 (p.~52 of the arXiv v3 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial:
-$e^{-\frac12N^2\log N-4N^2}\le\P\{N_z\ge N\}\le Ce^{-c\sqrt N(\log N)^{3/2}}$ for $N\ge100$; the exact order of decay is open; paper final
-(passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial:
+$e^{-\frac12N^2\log N-4N^2}\le\P\{N_z\ge N\}\le Ce^{-cN}$ for $N\ge100$ (the upper bound is new, December 2026); the order of decay is open; paper with the
+earlier upper bound $Ce^{-c\sqrt N(\log N)^{3/2}}$ final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -73,15 +73,8 @@ $ce^{-C\phi(N)}\le\P\{N_z>N\}\le Ce^{-c\phi(N)}$ for large $N$.
   $ce^{-CR(\log R)^{3/2}}\le\P\{\operatorname{diam}B_z>R\}\le Ce^{-cR(\log R)^{3/2}}$ (Theorem~1.3). Distance to the sink:
   $ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}$ (Theorem~1.5). Overcrowding of zeros (Krishnapur~\cite{Kr06}): for fixed
   $r$, $\P\{\#(\mathcal{Z}_f\cap r\mathbb{D})\ge m\}=\exp\bigl(-(\tfrac12+o(1))m^2\log m\bigr)$ as $m\to\infty$.
-\item \emph{Heuristics} (recorded in the project's openness check; unverified, not published results).
-  (a) A zero surrounded by about $N$ zeros at distance $\approx1$ (a $z(z^N-1)$-type overcrowding) costs about
-  $e^{-\frac12N^2\log N}$, suggesting $\P\{N_z\ge N\}\ge e^{-CN^2\log N}$.
-  (b) If long basins (diameter $\asymp R$, probability $e^{-R(\log R)^{3/2}}$) have $\asymp R$ neighbours along their
-  ``tentacles'', one would get the much larger lower bound $e^{-CN(\log N)^{3/2}}$.
-  (c) For an upper bound one would have to show that many boundary saddle points force a long basin or a basin of large
-  perimeter. (No upper bound was found in the literature; for ours see the section \emph{Our progress}.)
 \item \emph{Openness.} No paper studies the question; the 71 works citing~\cite{NSV07} and the 11 citing~\cite{Ab22} in
-  OpenAlex were screened (2026-12-06), and web searches found nothing relevant.
+  OpenAlex were screened (2026-12-06), and web searches found nothing relevant (repeated on 2026-12-21).
 \item \emph{Most recent confirmation of openness:} only the source, \cite[Question~12.4]{NSV07} (2007); no later mention was
   found.
 \end{itemize}
@@ -92,31 +85,40 @@ verified (passed hostile audit and blind reconstruction)
 \begin{quote}
 \textbf{Partial answer.} There are absolute constants $C,c>0$ such that, for every $z\in\C$,
 \[
-\exp\bigl(-\tfrac12N^2\log N-4N^2\bigr)\ \le\ \P\{N_z\ge N\}\ \le\ C\exp\bigl(-c\sqrt N(\log N)^{3/2}\bigr)\qquad(N\ge100).
+\exp\bigl(-\tfrac12N^2\log N-4N^2\bigr)\ \le\ \P\{N_z\ge N\}\ \le\ Ce^{-cN}\qquad(N\ge100).
 \]
-The upper bound holds for all $N\ge2$, and the lower bound holds for all $N\ge2$ if $4N^2$ is replaced by $C'N^2$ with an absolute
-constant $C'$. Hence $c\sqrt N(\log N)^{3/2}-O(1)\le-\log\P\{N_z>N\}\le\frac12N^2\log N+O(N^2)$.
+The upper bound holds for all $N\ge1$, and the lower bound holds for all $N\ge2$ if $4N^2$ is replaced by $C'N^2$ with an absolute
+constant $C'$. Hence $cN-O(1)\le-\log\P\{N_z\ge N\}\le\frac12N^2\log N+O(N^2)$. (The upper bound replaces $C\exp(-c\sqrt N(\log N)^{3/2})$, proved earlier by the project.)
 
-\textbf{Open:} the order of decay asked for in Question~12.4. The exponent is only known to lie between $\sqrt N(\log N)^{3/2}$ and
-$N^2\log N$, up to constant factors.
+\textbf{Open:} the order of decay asked for in Question~12.4. Even the power of $N$ in the exponent is not known.
 \end{quote}
-Mechanism (for $z=0$; the law of $N_z$ does not depend on $z$). \emph{Lower bound:} put $g(w)=w(w^N-2^{-N})$ and
+Mechanism (for $z=0$; the law of $N_z$ does not depend on $z$).
+
+\emph{Upper bound.} Let $a$ be the zero whose basin contains $0$, and let $B(b_1),\dots,B(b_N)$ be neighbours of $B(a)$. Almost surely, for every $k$ there is a saddle $s_k$ such that of the two gradient curves that start at $s_k$ one ends at $a$ and the other at $b_k$
+(problem N065). The union $K$ of these $2N$ curves and of the gradient curve from $0$ to $a$ is connected, contains $N+1$ zeros, and every point of $K$ is joined to $a$ by at most two gradient curves. \emph{Theorem on chains: the probability that a compact connected set $K$ meets
+$[0,1]^2$, contains at least $N$ zeros, and has a point $o$ to which each of its points is joined by at most two gradient curves, is at most $Ce^{-cN}$.} (In fact the number of unit cells that such a set meets has an exponential tail, whether or not it contains many zeros. The number two can be replaced by any fixed number, but some bound is necessary: without it every two zeros can be joined.) The proof is described in problem N067, part (b), where the point $o$ is a local maximum. In brief: either $K$ meets few cells of a large constant side
+$R$, and these contain too many zeros; or it meets at least $\eta N$ of them. Then, up to $25$ exceptions, each of them is crossed by a gradient curve of diameter at least $R/2$, along which the function $|f'-\bar zf|e^{-|z|^2/2}=|\nabla e^U|$ is small in the mean. This has a small probability for each cell, almost independently for
+separated cells, and the probability beats the number of connected sets of cells.
+
+\emph{Lower bound:} put $g(w)=w(w^N-2^{-N})$ and
 $\lambda_N=((N+1)!)^{-1/2}$. A direct estimate of the Taylor coefficients of $f$ shows that
 $\sup_{|w|\le1}|f(w)-\lambda_Ng(w)|\le\lambda_N2^{-N-1}/(100N)$ with probability at least $\exp(-\frac12N^2\log N-4N^2)$. Every such
 $f$ is a robust ``flower'': it has exactly one zero $o$ in $\{|w|\le\frac14\}$, this disc lies in the basin of $o$, and there are $N$
 saddles, each with one descending separatrix ending at $o$ and the other at a different zero near the circle $|w|=\frac12$; almost
-surely, such saddles make the basins of these $N$ zeros neighbours of the basin of $o$. \emph{Upper bound:} the basin $B_0$ and its
-$N_0$ neighbours are disjoint, have area $\pi$ \cite[Theorem~1.2]{NSV07}, and their closures meet the closure of $B_0$. So on
-$\{N_0\ge N\}$ some basin whose closure meets $\{|w|\le\frac12\sqrt N\}$ has diameter larger than $\frac12\sqrt N$, and the
-long-gradient-curve theorem \cite[Theorem~1.4]{NSV07}, with a union bound over translated squares, bounds the probability of this by
-$C\exp(-c\sqrt N(\log N)^{3/2})$. Monte Carlo simulations reported in \texttt{paper/gef-basins/} (numerical evidence only, not proof)
+surely, such saddles make the basins of these $N$ zeros neighbours of the basin of $o$. 
+
+Monte Carlo simulations reported in \texttt{paper/gef-basins/} (numerical evidence only, not proof)
 give, for the basin of a typical zero, frequencies $\approx0.096$, $0.003$ and $1.7\cdot10^{-5}$ of exactly $4$, $5$ and $6$
 neighbours, and no basin with more: decay faster than exponential, over a range far too short to decide the order.
 
+\noindent\emph{Credit.} The upper bound uses the idea of the proof of the long gradient curve theorem \cite[Section~6]{NSV07}: a long gradient curve makes the gradient small in many separated places. New as far as we can tell: the theorem on chains, i.e.\ the
+use of $e^U$ and of cells of constant size, which allows trees of curves, and the resulting bound; the lower bound.
+
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/basin-tails/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire
+\noindent Audit records: \texttt{targets/basin-counts-chains/AUDIT.md} for the upper bound;\\
+\texttt{targets/basin-tails/AUDIT.md} for the lower bound and the earlier upper bound.\\
+Paper (lower bound and earlier upper bound): Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire
 function potential} (\texttt{paper/basin-tails/main.pdf}, 13~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}

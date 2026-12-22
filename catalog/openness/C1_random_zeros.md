@@ -219,6 +219,7 @@ Also used:
 - Searches done (2026-12-06): as in P037-Q3, plus the web search "gradient flow … tail number of neighbouring basins answer" → 5, none relevant.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=upper bound: one must show that many boundary saddles force a long or large-perimeter basin;
   suggested angle=check whether NSV's long-basin construction (§9) has $\gtrsim$ diameter-many neighbours. If so, the lower bound $e^{-CN(\log N)^{3/2}}$ is rigorous, and the conjectural answer becomes "same as the diameter tail".
+- **Update 2026-12-22 (00:19 PT):** still open in the literature (searches repeated on 2026-12-21; no tail bound for $N_z$). Own results: $e^{-\frac12N^2\log N-4N^2}\le\mathbb P(N_z\ge N)\le Ce^{-cN}$ for $N\ge100$ (`targets/basin-tails/AUDIT.md` for the lower bound, `targets/basin-counts-chains/AUDIT.md` for the upper bound; sheet N066). Open: the order; even the power of $N$ in the exponent.
 
 ### P037-Q5 / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails
 - Statement: for a Palm-typical local maximum $p$ of $U$, show $\mathbb EM=8$, where $M$ is the number of basins whose closures contain $p$, and find the decay of $\mathbb P(M>m)$.
@@ -234,6 +235,7 @@ Also used:
 - Searches done (2026-12-06): as in P037-Q3.
 - Attack assessment: precision=semi (the mean is precise; "tails" is open-ended); tractability in a 2-day intense effort=medium (mean) / low (tails); key difficulty=excluding cut vertices or bridges of $S$ a.s., or exhibiting one stably;
   suggested angle=same explicit-configuration and structural-stability approach as P037-Q3 (the two are dual).
+- **Update 2026-12-22 (00:19 PT):** nothing new in the literature (searches repeated on 2026-12-21). Own results: $\mathbb EM<8$, while the mean number of boundary curves at a maximum is $8$ (`targets/gef-basins/AUDIT.md`); $e^{-Cm\log m}\le\mathbb P(M\ge m)\le Ce^{-cm}$ for $m\ge2$ under the Palm law (`targets/basin-counts-chains/AUDIT.md`; sheet N067). Open: the factor $\log m$ in the exponent.
 
 ### P037-Q6 / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton
 - Statement: Are there non-trivial embedded finite configurations of the skeleton $S$ (a planar multigraph with loops) that a.s. never occur? Equivalently, is every finite configuration realized with positive probability?
