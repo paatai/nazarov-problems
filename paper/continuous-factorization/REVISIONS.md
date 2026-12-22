@@ -207,7 +207,7 @@ Reason: credit and results recorded on the problem sheet N215; see `catalog/rech
    - New: `in the whole open $L^2$ region and for $d\ge3$. The following cases are not covered.`
 6. Note after Problem 7.2. Inserted: `\emph{Note added in version 1.1 (December 2026).} For the Poisson environment of \cite{Va06,CC18}, with unit intensity and balls of volume one, this has been written out \cite{N215}, and the answer is positive for $d\ge3$ in the whole $L^2$ region. For $t-s\ge1$ the tilted factorization holds for all endpoints with $L^1$ error at most $C(t-s)^{-(d-2)/(d+2)}$. The untilted one holds for $|y-x|\le t-s$ with $L^1$ error at most $C(t-s)^{-(d-2)/(d+2)}+C(|y-x|/(t-s))^{(d-2)/d}$, and for $\beta\ne0$ it fails along every ballistic ray. Other non-Gaussian environments are not treated there.`
 7. Acknowledgment.
-   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - Old: the earlier acknowledgment line
    - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
 8. Reference [N215]. Inserted: `\bibitem[N215]{N215} Curated by Paata Ivanisvili, \emph{Factorization formula in the fully continuous setting}, problem sheet N215 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
 9. Version line "Version 1.1, 22 December 2026" on the first page.

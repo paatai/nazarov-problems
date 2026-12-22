@@ -348,7 +348,7 @@ Reason: the bound with the exponent 3/2 is proved on the problem sheet N064; see
    - Old: `\emph{Open problems.} Is $\Lambda(R)/R\to\infty$, that is, is the tail of $\ell_z$ lighter than every exponential? Is $\Lambda(R)=R^{3/2+o(1)}$, and is the factor $(\log R)^{1/4}$ in Theorem~D needed?`
    - New: `\emph{Open problems.} Version~2 asked whether $\Lambda(R)/R\to\infty$, that is, whether the tail of $\ell_z$ is lighter than every exponential, and whether $\Lambda(R)=R^{3/2+o(1)}$. By the bound in the note above both answers are positive. It also asked whether the factor $(\log R)^{1/4}$ in Theorem~D is needed; the bound in the note does not answer this.`
 7. Acknowledgment.
-   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - Old: the earlier acknowledgment line
    - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
 8. Reference [N064]. Inserted: `\bibitem[N064]{N064} Curated by Paata Ivanisvili, \emph{Tail of the length of the gradient curve to the sink}, problem sheet N064 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
 9. Version line "Version 2.1, 22 December 2026" on the first page.

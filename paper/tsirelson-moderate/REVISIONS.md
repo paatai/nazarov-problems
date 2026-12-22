@@ -25,7 +25,7 @@ Reason: the sentence called an answered problem open; see `catalog/recheck/paper
    - Old: `Problems~7.1 and~7.3 of \cite{Iva26} (the rate function for fixed $\kappa$, and macroscopic and larger deviations) remain open.`
    - New: `Problem~7.1 of \cite{Iva26} (the rate function for fixed $\kappa$) remains open. Its Problem~7.3 (macroscopic deviations, $t=cr^3$) has been answered since: the limits $\lim_{r\to\infty}r^{-4}\log\Prob\{\pm r\,\nbar(r,h)>cr^3\}$ exist for fixed $c>0$ (unless the probabilities are zero) and are given by a variational problem \cite{N078}. For $t/r^3\to\infty$ see \cite[Section~6]{Iva26}.`
 2. Acknowledgment.
-   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - Old: the earlier acknowledgment line
    - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
 3. Reference [N078]. Inserted: `\bibitem[N078]{N078} Curated by Paata Ivanisvili, \emph{Large and huge deviations for smooth linear statistics ($t\gtrsim r$)}, problem sheet N078 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
 4. Version line "Version 1.1, 22 December 2026" on the first page.
