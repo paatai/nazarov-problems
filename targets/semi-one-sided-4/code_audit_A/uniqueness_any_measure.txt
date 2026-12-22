@@ -15,3 +15,4 @@ theta=2.0 set=arc |F|=0.300 (Corollary 5 needs > 0.667), s=0.96, eps=0.0255, r=3
   l=6 q_l=128 heads=2 log(1/rho)=126.28: ||v||=1.281e-53 <= product bound 1.616e-53; sqrt2||v||/s^q_l = 3.367e-51; min A(P_i)=10.648 >= alpha=0.140; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=2.26e-02; tests ok
 theta=2.0 set=dust |F|=0.283 (Corollary 5 needs > 0.667), s=0.96, eps=0.0439, r=3, allowed eps <= 0.1250
   l=5 q_l=64 heads=3 log(1/rho)=13.79: ||v||=6.700e-06 <= product bound 1.114e-05; sqrt2||v||/s^q_l = 1.292e-04; min A(P_i)=0.664 >= alpha=0.140; |Omega(z0)| series/exact=1.000000; |B(z0)|/(dual bound)=2.31e-01; tests ok
+  l=6 q_l=129 heads=2 log(1/rho)=74.23: ||v||=5.399e-31 <= product bound 8.640e-31; sqrt2||v||/s^q_l = 1.479e-28; min A(P_i)=6.737 >= alpha=0.140; |Omega(z0)| series/exact=0.999999; |B(z0)|/(dual bound)=1.79e-02; tests ok

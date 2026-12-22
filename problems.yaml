@@ -994,6 +994,7 @@ problems:
   - superharmonic functions
   - fixed points
   recorded: '2026-12-22 05:03 PT'
+  recorded_commit: 'feba2266'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
