@@ -7723,7 +7723,7 @@ problems:
   - long-range dependence
   - Kac–Rice formula
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: '86d6493b'
+  recorded_commit: 'f9484777'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies
