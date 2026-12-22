@@ -976,7 +976,7 @@ problems:
   - T1 theorem
   - sharp exponents
   recorded: '2026-12-22 02:54 PT'
-  recorded_commit: '86d6493b'
+  recorded_commit: '1b8e8faf'
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -5160,7 +5160,7 @@ problems:
   - C*-algebras
   - cotype 2
   recorded: '2026-12-22 01:38 PT'
-  recorded_commit: '876c7834'
+  recorded_commit: '1b8e8faf'
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?

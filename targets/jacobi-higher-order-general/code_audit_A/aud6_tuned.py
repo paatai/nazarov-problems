@@ -34,13 +34,20 @@ if __name__=="__main__":
     es=np.linspace(0.012,.3,49); tab=[]; g=None
     for e in es: g=tuned(e,.6,g if g is None else g*e/(e-.006)); tab.append(g)
     tab=np.array(tab); amp=.5*(np.arange(n)*2+8.)**(-.25)/2
-    k=np.arange(n)%4; pc=1+np.array([np.interp(amp[k==c],es,tab[:,c]) for c in range(4)]).T.ravel() ; qc=np.array([np.interp(amp[k==c],es,tab[:,4+c]) for c in range(4)]).T.ravel()
-    Mi,Si,Hi=cond_and_H(pc,qc); print("corrected wave: sums over blocks up to",cuts,": M",np.round([Mi[:c].sum() for c in cuts],6)," tr S^3",np.round([Si[:c].sum() for c in cuts],6)," 2H",np.round([Hi[:c].sum() for c in cuts],6))
+    # H is a sum of local terms only up to a telescoping part, so partial sums contain boundary terms of the size of the coefficients there;
+    # to compare with M+Sigma the perturbation is closed smoothly at both ends (window) and all sums are complete.
+    k=np.arange(n)%4; smooth=lambda x:np.clip(x,0,1)**3*(10-15*np.clip(x,0,1)+6*np.clip(x,0,1)**2)
+    for N1 in (2000,8000,30000):
+        w=smooth((np.arange(n)-40)/600.)*smooth((N1-np.arange(n))/(.3*N1)); a1=amp*w; ok=a1>es[0]
+        def fam(col): return np.where(ok,np.interp(a1,es,tab[:,col]),tab[0,col]*a1/es[0])
+        cols=np.array([fam(c) for c in range(8)]); pc=1+cols[k,np.arange(n)]; qc=cols[4+k,np.arange(n)]
+        Mi,Si,Hi=cond_and_H(pc,qc); dw=.5*(np.arange(2*n)+8.)**(-.25)*np.cos(np.pi*np.arange(2*n)/4+.3)*np.repeat(w,2); Mu,Su,Hu=cond_and_H(1+dw[0::2]/2,dw[1::2])
+        print(f"closed at {N1}: corrected wave M={Mi.sum():.3e} trS^3={Si.sum():.3e} 2H={Hi.sum():.3e} ratio {Hi.sum()/(Mi.sum()+Si.sum()):.3f} | pure wave M={Mu.sum():.3f} trS^3={Su.sum():.3f} 2H={Hu.sum():.3f} ratio {Hu.sum()/(Mu.sum()+Su.sum()):.3f}",flush=True)
     # (ii)
     from scipy.optimize import minimize
     rng=np.random.default_rng(2)
-    for a in (.2,.1):
-        ell=int(2/a); nn=4*max(10,ell*2); tt=np.arange(nn)/nn; out=[]
+    for a,fac in ((.2,2),(.2,8),(.1,8)):
+        ell=int(2/a); nn=4*max(10,ell*fac); tt=np.arange(nn)/nn; out=[]
         for trial in range(3):
             env=np.sin(np.pi*tt)**2*(1+.5*np.cos(2*np.pi*tt*rng.integers(1,3)+rng.uniform(0,6))); env*=a/env.max(); phz=rng.uniform(0,6)+ (1.5*np.sin(2*np.pi*tt+rng.uniform(0,6)) if trial else 0*tt); v=np.zeros((nn,2)); g=None
             for b in range(nn//4):

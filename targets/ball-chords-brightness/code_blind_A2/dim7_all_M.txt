@@ -1,1 +1,2 @@
 d=7  tau_m <= 0.7238  M_d=0.5625  c-1 <= 0.8302 for M >= M_d
+FAILED
