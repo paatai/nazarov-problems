@@ -38,7 +38,8 @@ the arXiv v1 PDF) [P040-Q2].
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: exact asymptotics for the components of bounded size. For fixed $\rho$
 the number $N_\rho(f_n)$ of components of diameter at most $\rho/n$ satisfies $\operatorname{Var}N_\rho(f_n)=576\,b_\rho^2\,n^2\log n+O(n^2)$ with an explicit constant
-$b_\rho$, and it is asymptotically normal if $b_\rho\ne0$. (That $b_\rho\ne0$ is not proved; simulations give $b_\rho<0$.) For the number of all
+$b_\rho$, and it is asymptotically normal if $b_\rho\ne0$. This condition holds, with $b_\rho<0$, for all $\rho$ slightly
+larger than $2j$, where $j=2.404\ldots$ is the first zero of $J_0$; for other $\rho$ it is not proved, but simulations give $b_\rho<0$. For the number of all
 components there are bounds for the variance (problem N096), but no progress on (a) and (b) themselves.
 
 \section{Statement}
@@ -117,7 +118,7 @@ asymptotics or limit theorem for any number of nodal components of random waves 
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-verified (passed hostile audit and blind reconstruction) --- partial results. The theorem is about the components of bounded size (in the unit $1/n$). There is no
+verified (passed hostile audit and blind reconstruction) --- partial results. The theorem and the proposition are about the components of bounded size (in the unit $1/n$). There is no
 progress on (a) and (b) themselves, that is, on the number of all components.
 
 \begin{quote}
@@ -137,15 +138,26 @@ $g(y)+T\cos(y_1+\varphi)$.
 $\bigl(N_\rho(f_n)-\E N_\rho(f_n)\bigr)/\sqrt{\operatorname{Var}N_\rho(f_n)}$ and the standard normal law is at most $C_\rho/\sqrt{\log n}$ for $n\ge n_1(\rho)$.
 Moreover, the correlation coefficient of $N_\rho(f_n)$ and $h_n$ tends to the sign of $b_\rho$.
 \end{itemize}
+
+\smallskip\noindent
+\textbf{Proposition (the sign of $b_\rho$ near the threshold).} There is $\delta>0$ such that $b_\rho<0$ for all $\rho\in(2j,2j+\delta)$. More precisely,
+if $\rho=2j+D$ and $D\downarrow0$, then
+\[
+b_\rho=-\bigl(\tfrac7{48}+o(1)\bigr)K^2\,\nu_\rho(0),\qquad K=\frac{\log(1/D)}{\log\log(1/D)} .
+\]
 \end{quote}
+(The proof of the proposition was checked line by line by a second reader. It gives no explicit $\delta$.)
+
+\smallskip\noindent
 So, if $b_\rho\ne0$, the analogue of (b) is true for the components of size $O(1/n)$, and the analogue of (a) is false: their variance exceeds the
-order $n^2$ by a factor $\log n$. In all cases $\operatorname{Var}N_\rho(f_n)\ge c_\rho n^2$ for large $n$ (problem N096); hence the exact order is
-$n^2\log n$ if $b_\rho\ne0$, and $n^2$ if $b_\rho=0$. That $b_\rho\ne0$ is not proved. In simulations $b_\rho<0$ for all $\rho$ that were tested, for instance
+order $n^2$ by a factor $\log n$. By the proposition this is so for all $\rho$ slightly larger than $2j$. The negative sign means that a weak plane wave, added to $g$,
+lowers the density of the small components, and that the correlation coefficient of $N_\rho(f_n)$ and $h_n$ tends to $-1$. In all cases $\operatorname{Var}N_\rho(f_n)\ge c_\rho n^2$ for large $n$ (problem N096); hence the exact order is
+$n^2\log n$ if $b_\rho\ne0$, and $n^2$ if $b_\rho=0$. For other $\rho$ it is not proved that $b_\rho\ne0$. In simulations $b_\rho<0$ for all $\rho$ that were tested, for instance
 $b_{5.5}\approx-1.3\cdot10^{-3}$, $b_6\approx-2.9\cdot10^{-3}$, $b_7\approx-4.1\cdot10^{-3}$, $b_{12}\approx-4.5\cdot10^{-3}$. The coefficient $576\,b_\rho^2$ is at
 most about $0.012$ for these $\rho$, small compared with the values $\operatorname{Var}N_\rho(f_n)/n^2\approx0.1$ found in simulations with $n\le80$; so the logarithm is hardly
 visible there. Nothing follows for the number $N(f_n)$ of all components: the constants depend on $\rho$, and the number of the larger components is not controlled.
 
-\smallskip\noindent\emph{Ideas of the proof} (lengths in the unit $1/n$).
+\smallskip\noindent\emph{Ideas of the proof of the theorem} (lengths in the unit $1/n$).
 \begin{itemize}
 \item \emph{Local functional.} $N_\rho(f_n)$ is the integral over the sphere of a functional $\psi_x$ that depends only on $f_n$ in a disc of radius $C_\rho$ about $x$
 and is bounded, because every nodal domain has area at least $c$ (Faber--Krahn). Expand $f_n=\sum_ka_k(x)E_k$ in polar coordinates $(r,\theta)$ about $x$ in
@@ -163,10 +175,27 @@ $N_\rho(f_n)$ is $b_\rho h_n+O(n)$ in $L^2$. The multiple is found by adding a s
 \item \emph{Conclusion.} $\E h_n^2=576\,n^2\log n+O(n^2)$, $\E h_nR_n=O(n^2)$, and $h_n$ is asymptotically normal \cite{MW14}.
 \end{itemize}
 
+\smallskip\noindent\emph{Ideas of the proof of the proposition} ($D$ and $K$ as in the proposition).
+\begin{itemize}
+\item \emph{Which components.} A component of diameter at most $2j+D$ encloses an area of at least $\pi j^2$ (Faber--Krahn). By the isodiametric inequality it is almost a
+circle of radius $j$ around an extremum of $g$. With this extremum as origin, $g=a_0J_0(r)+\sum_{k\ge2}2\operatorname{Re}(a_ke^{ik\theta})J_k(r)$; the mode $a_1$ is $0$, because
+the gradient vanishes.
+\item \emph{Frozen modes.} Put $x_k=\frac{J_k(j)}{J_1(j)}\cdot\frac{a_k}{a_0}$. Up to smaller terms the width of the component in a given direction is $2j$ plus a linear form in
+the $x_k$ with even $k$, whose mean over the directions is $0$, plus a quadratic form in the $x_k$ with odd $k$, whose mean is positive definite. So
+$x_k=O(D)$ for even $k$ and $x_k=O(\sqrt D)$ for odd $k$. Since $J_k(j)\approx(j/2)^k/k!$, the modes with even $k$ up to about $K$ and with odd $k$ up to about $K/2$ must be very small
+compared with $a_0$, and the higher modes are almost free.
+\item \emph{The sign.} By the Kac--Rice formula at the extremum and the Cameron--Martin formula, $24\,b_\rho/\nu_\rho(0)$ is the mean of an explicit polynomial of degree $4$ in the modes,
+conditioned on the event that the extremum is surrounded by a component of diameter at most $\rho$. Let $V_e$ be $1$ plus the number of real dimensions of the frozen even modes, and $V_o$ the number for the odd modes, $a_1$ included. Then
+this mean is $-2(V_e^2+2V_eV_o-V_o^2)$ up to terms of lower order. With $V_e\sim K$ and $V_o\sim K/2$ this is $-\frac72K^2$. The main step is to show that the boundedly many
+modes at the threshold, which are neither frozen nor free, do not matter.
+\item \emph{A check of the formula.} If all critical points of $g$ are counted instead, the same polynomial gives $24\,b/\nu=-\frac23$, and $576\,b^2=\frac1{27\pi^2}$, the constant of
+Cammarota and Wigman \cite[Theorem~1.1]{CW17}.
+\end{itemize}
+
 \smallskip\noindent\emph{Credit.} The variance and the central limit theorem for $h_n$ are due to Marinucci and Wigman \cite{MW14}. That a geometric functional of $f_n$ is
 asymptotically a multiple of $h_n$, and therefore asymptotically normal, was known for the nodal length \cite{MRW20} and for the number of critical points
 \cite{CM22}, which are integrals of functions of finitely many derivatives of $f_n$ at a point. The theorem for the number of components of bounded
-size is new as far as we can tell.
+size and the proposition are new as far as we can tell.
 
 \medskip\noindent\emph{Bounds for all components} (verified: passed hostile audit and blind reconstruction). There are absolute constants $c>0$ and $C$ such that
 $c\,n\le\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all large $n$. The ideas of the proofs and the credits are on the sheet of problem N096.
@@ -180,11 +209,11 @@ $\operatorname{Var}N(f_n)\ge n^2D_n(s)^2/(C\,s^8e^{s^2}\log n)$, $n\ge2$, with a
 
 \medskip\noindent\emph{What remains open.} Statements (a) and (b) for the number $N(f_n)$ of all components. The theorem suggests that $\operatorname{Var}N(f_n)$
 should be of the order $n^2\log n$ rather than $n^2$, and that (b) should be true, but neither is proved; what is missing is a control of the components of diameter much
-larger than $1/n$. Also open: whether $b_\rho\ne0$, and the behaviour of $b_\rho$ as $\rho\to\infty$.
+larger than $1/n$. Also open: whether $b_\rho\ne0$ for every $\rho>2j$, and the behaviour of $b_\rho$ as $\rho\to\infty$.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\raggedright\noindent Audit records: \texttt{targets/nodal-small-components-clt/AUDIT.md} (theorem);
+{\raggedright\noindent Audit records: \texttt{targets/nodal-small-components-clt/AUDIT.md} (theorem, proposition);
 \texttt{targets/nodal-variance-lower/AUDIT.md} (lower bounds, conditional remark);
 \texttt{targets/nodal-variance-cubic/AUDIT.md} (upper bound for all components).\par}
 

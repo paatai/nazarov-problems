@@ -72,6 +72,8 @@ The proof uses only calculus. It gives a little more than Theorem 1: ∂K coinci
 
 Pairs with real-analytic boundaries; a description of all pairs; an exact pair near the certified bodies of `targets/barker-larman-planar` (radial distance at least 0.1599).
 
+*Addition, 22 December 2026, 03:01 PT.* The first point is settled: there are pairs with real-analytic boundaries, for the same N, p and near every disc of radius r ≥ 1 (`targets/barker-larman-analytic/AUDIT.md`, VERIFIED).
+
 ## 7. Record
 
 Sheet N116: "disproved" (progress full), recorded 22 December 2026, 01:32 PT. The verbatim question of the source is a question of existence, and its answer is yes; the label refers to the problem as restated on the sheet (must K₁ = K₂?) and to Conjecture 2 of Barker and Larman. Literature status: STILL OPEN (no answer for the plane in the literature). Paper: `paper/barker-larman-counterexample` (proof with two separatrices, all discs), final since 22 December, 01:39 PT (both paper audits: ACCEPT WITH FIXES, all fixes applied). The earlier paper `paper/barker-larman-planar` has new status sentences (version 1.2).

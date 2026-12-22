@@ -3866,7 +3866,7 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ exist?) is yes, and Conjecture 2 of Barker and Larman (2001) is false in the plane, already when the inner body is a disc. Exact statement: for every even N ≥ 4, every p < N/2 coprime to N, every k and ε > 0 there is a convex body K with C^∞ boundary of positive curvature, ε-close in C^k to the disc of radius sec(πp/N) and invariant under the rotation by 4π/N, that differs from its rotation by 2π/N but has the same tangent chords; for N = 4 these are centrally symmetric bodies near the disc of radius √2 and their quarter turns. These radii are dense, so every C^k neighbourhood of every disc of radius r ≥ 1 contains two different centrally symmetric bodies with equal tangent chords, also near the unit disc itself, the case mentioned in the last sentence of the source. Two proofs. The first one (N = 4; a page on the sheet) writes the boundary as a map of the line that is close to the identity; two families of orbits driven by one kick function have to land smoothly at a point, and the defect of the second family is removed mode by mode while the step length is halved infinitely often. The second one (all N, p; paper) closes the upper and the lower separatrix of an area-preserving twist map by one smooth function, with corrections that accumulate at the hyperbolic fixed point. New as far as we can tell; the chord map and the remark that the conjecture concerns two invariant curves of one map are due to Barker and Larman. The counterexamples of 2026 in dimensions 3 and 4 compare a body with a ball, which is impossible in the plane. Older results stay on the sheet: two bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N components; near the discs of radius sec(πp/q), q odd, uniqueness holds in every class with a bounded number of boundary intersections; explicit analytic near-counterexamples with a defect below 2.44·10⁻⁹⁰ (computer-assisted). Open: pairs with real-analytic boundaries; a description of all pairs'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide, not even if their boundaries are real-analytic. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ exist?) is yes, and Conjecture 2 of Barker and Larman (2001) is false in the plane, already when the inner body is a disc. Exact statement: for every even N ≥ 4, every p < N/2 coprime to N, every k and ε > 0 there is a convex body K whose boundary is a real-analytic curve of positive curvature, ε-close in C^k to the disc of radius sec(πp/N) and invariant under the rotation by 4π/N, that differs from its rotation by 2π/N but has the same tangent chords; for N = 4 these are centrally symmetric bodies near the disc of radius √2 and their quarter turns. These radii are dense, so every C^k neighbourhood of every disc of radius r ≥ 1 contains two different centrally symmetric bodies with real-analytic boundaries and equal tangent chords, also near the unit disc itself, the case mentioned in the last sentence of the source. Two complete proofs, found independently of each other. Idea: the boundary is described by a map of the circle; two families of orbits, which join two fixed points, have to satisfy difference equations with one common right-hand side. In complex time the two families pass the same point at different times. So corrections with poles on two different arcs act separately on the two families, for every frequency; there are no small divisors, and a Newton iteration in complex strips converges. Two other proofs, found first, give C^∞ boundaries: an elementary one for N = 4, in which the step length is halved infinitely often (on the sheet), and one for all N and p with corrections that accumulate at a hyperbolic fixed point of a twist map (paper). New as far as we can tell; the chord map and the remark that the conjecture concerns two invariant curves of one map are due to Barker and Larman. The counterexamples of 2026 in dimensions 3 and 4 compare a body with a ball, which is impossible in the plane. Older results stay on the sheet: two bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N components; near the discs of radius sec(πp/q), q odd, uniqueness holds in every class with a bounded number of boundary intersections; explicit near-counterexamples with a defect below 2.44·10⁻⁹⁰ (computer-assisted). Open: a description of all pairs; pairs that are not rotations of each other; whether the boundary can be an algebraic curve'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: J. Haddad, arXiv preprint (2026, unrefereed, computer-assisted; automated assistance disclosed by the author) — in ℝ⁴ a body of revolution that is not a ball and whose sections by the tangent hyperplanes of the unit ball all have the same volume; it does not concern the planar problem
@@ -3880,24 +3880,24 @@ problems:
   papers:
   - barker-larman-counterexample
   - barker-larman-planar
-  target: barker-larman-planar-2
+  target: barker-larman-analytic
   progress: full
   result: disproved
-  short_title: Two different convex bodies in the plane, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture disproved)
+  short_title: Two different planar convex bodies with real-analytic boundaries, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture false)
   keywords:
   - Barker–Larman problem
   - convex bodies
   - geometric tomography
   - tangent chords
   - non-uniqueness
+  - real-analytic boundaries
   - twist maps
   - separatrices
   - smoothing scheme along orbits
   - Poncelet map
   - rotation number
   - computer-assisted proof
-  recorded: '2026-12-22 01:32 PT'
-  recorded_commit: '325948e2'
+  recorded: '2026-12-22 03:02 PT'
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK

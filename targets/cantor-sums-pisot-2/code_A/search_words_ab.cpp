@@ -68,7 +68,7 @@ int main(int argc,char**argv){
     { vector<pair<int,int>> rc; for(int i=0;i<NU;i++){int c=0;for(int j=0;j<NX;j++)c+=L[(size_t)i*NX+j];rc.push_back({c,i});} sort(rc.begin(),rc.end());
       printf("   thinnest rows (count, s):"); for(int k=0;k<6;k++) printf(" (%d, %.5f)",rc[k].first,S[rc[k].second]); printf("\n"); }
     fflush(stdout);
-    if(tot<MINFRAC*NU*NX||minrow==0){printf("collapsing\n");return 1;}
+    if(tot<MINFRAC*NU*NX){printf("collapsing\n");return 1;}   // empty rows are allowed (see SKETCH.md)
     if(del==0){ long nw=0,bytes=0; int ml=0; for(auto&o:C){int k=0;for(char ch:o){if(ch=='w'){nw++;k=0;}else if(ch=='q'||ch=='d')k=0;else ml=max(ml,++k);}bytes+=o.size();}
       printf("STABLE: words %ld, characters %ld, longest word %d\n",nw,bytes,ml);
       FILE*f=fopen(fn,"w"); fprintf(f,"%d %d %d\n",NU,NX,BL); for(int i=0;i<=NU;i++) fprintf(f,"%ld ",lround(S[i]*1e6)); fprintf(f,"\n");

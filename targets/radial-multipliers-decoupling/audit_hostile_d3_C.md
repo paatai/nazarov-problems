@@ -28,7 +28,7 @@ There is **one required fix; it concerns credit only (F1, Section 2)**.
 * **F1 (required, credit).** The scheme of Sections 3, 5, 6 and 7 is that of [La1], Sections 9–11, adapted to d = 3. This goes further than "the ideas come from there" (disclosure (3) of the object). Common are: the isometry 𝓡 and the packets g_P[h]; the norms B_n, S_n; the change of variables 𝒱 and (5.3), (5.4); the multipliers 1−ζ_K∗1_Ω with K = H^κ and Lemma 5.1 (corresponds to [La1], Lemma 9.2);
   one block per cell and the factor 1+small in L² ([La1], (9.18)); groups, classes, ladder (6.6) and random grid ([La1], 10.1); the telescoping formula for the amplitudes ([La1], (10.7)); the lists with 20T and T^{1/16} ([La1], 10.3); the scalar products between groups ([La1], 10.5); and Proposition 6.1 as a whole ([La1], Prop. 10.1).
   *New in the object* are Lemma 4.2 (four contacts determine P; it replaces the matching estimate [La1], Prop. 7.1), Lemma 4.3 (it replaces [La1], Prop. 8.2), the deletion of *all* contested cells for *all* packets, and the fact that the scheme works with any exponent q. The object and every sheet must say this.
-  For the validity this is good news: according to the sheet N160 the planar proof was checked twice, and I compared the two texts; the object omits nothing that [La1] needs.
+  For the validity this is good news: according to the sheet N160 the planar proof was checked twice, and I compared the object with Sections 9–11 of [La1]; it omits nothing that is needed there.
 * *Optional.* (O1) 6.6: for j = 1 the inequality A₀ ≤ A₁/2 holds because X^{1/4} ≤ ½H₁^{(1−τ)/2}. (O2) 7(d): the masks are constructed separately for each L; only Proposition 6.1 treats all L together. (O3) Section 11: state that [La1] and [La2] claim nothing for d = 3 and general h (I checked both texts).
 
 ## 3. The black boxes; hidden use of d ≥ 4 or of the product structure
@@ -88,7 +88,7 @@ The point where this must be compared with known examples: common partners of *t
 
 * Scaling tests: spheres through a point (needs p ≤ 5/3), parameters in a null hyperplane (p ≤ 5/3), box with a plane wave (p ≤ 3/2, attained when H ~ r₀), dense boxes against the gain u₀^{−ϰ}, focusing waves for (c). No conflict.
 * `deletion_C.txt`: the phase-space operator in the plane (same algebra), random walk along a light ray, 208 packets in 4 blocks. Isometry correct to 10^{−8}; squared norm per packet 4.14 without deletion, 2.29 for the sum over blocks, 0.37 after deletion; the cross terms between the blocks are 80 percent of the block sum before the deletion and 9·10^{−6} after it.
-* `counting_C.txt`: |det|/σ⁵ ≥ 0.50; 220 quadruples with 87725 common approximate contacts found by a search, all near the two predicted points; share of contested directions for structured sets (H = 64, 256, 1024) decreasing about like H^{−1/2} or faster.
+* `counting_C.txt`: |det|/σ⁵ ≥ 0.50; 220 quadruples with 87725 common approximate contacts found by a search, all near the two predicted points (H = 4000, contact tolerance 3: distance ≤ 97 if |det| ≥ 1, ≤ 298 in all cases); share of contested directions for structured sets (H = 64, 256, 1024) decreasing about like H^{−1/2} or faster.
 * `kernel_C.txt`: scalar product of a small and a very large sphere at tangency 0.5r; 6·10^{−4}r, 5·10^{−8}r, 6·10^{−12}r after removal of |α| ≤ 2, 4, 6.
 
 ## 7. Literature

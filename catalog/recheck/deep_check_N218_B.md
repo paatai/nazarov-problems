@@ -121,7 +121,7 @@ He has, and our sheet does not: the lower bound n³log(1/ε) for every order of 
 
 ## 7. Provenance and reception
 
-One named author with a university affiliation. One version, no referee report, no statement about automated assistance in the text or in the record. The file was made on 20 December 2026, 18:23 PT, and first published on 21 December 2026. [`sweep3_F.md` and `sweep3_G_he.md`: public in the author's code repository since 20 December, 20:15 PT, that is 21 December, 04:15 UTC.] Our own proof is about one day younger (first commit of this repository that contains it: 21 December 2026, 21:48 PT). So the priority for the conjecture and for the worst-case order is He's. Our proof was found independently.
+One named author with a university affiliation. One version, no referee report. The text has no statement about automated assistance; the index of the site marks its three results as proved by the author and checked by an automated review. The file was made on 20 December 2026, 18:23 PT, and first published on 21 December 2026. [`sweep3_F.md` and `sweep3_G_he.md`: public in the author's code repository since 20 December, 20:15 PT, that is 21 December, 04:15 UTC.] Our own proof is about one day younger (first commit of this repository that contains it: 21 December 2026, 21:48 PT). So the priority for the conjecture and for the worst-case order is He's. Our proof was found independently.
 
 Search on 22 December 2026, 02:45 PT (publication page, arXiv, DataCite, Zenodo, web): no later version, no erratum, no objection, no comment, no other proof. GPZ is still at version 2 (3 November 2026), which leaves both points open for p > 2.
 

@@ -134,7 +134,7 @@ def part_c():
     b = np.pi / 2 + back                       # a-coordinate of the preimage of (y, pi/2) in the covering space
     inN = (abs(X % (2 * np.pi) - (np.pi / 2 + j * np.pi)) <= np.pi / 2 - rho) & (abs(Y) <= np.pi / 2 - rho)
     lab = np.round(b / np.pi).astype(int)
-    print("  labels m >= 1 of points of L in Phi_T(N): %s" % sorted(set(lab[inN & (lab >= 1)])))
+    print("  labels m >= 1 of points of L in Phi_T(N): %s" % " ".join(str(int(v)) for v in np.unique(lab[inN & (lab >= 1)])))
     bad = 0
     for half in (y < 0, y > 0):
         idx = np.where(half & inN)[0]

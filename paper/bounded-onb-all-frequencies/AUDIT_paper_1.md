@@ -157,12 +157,12 @@ F1–F9 are correct. F1 is a true gap in one sentence, which I had overlooked: t
 
 Theorem U answers the question of the source in its strongest form, with a proof of three pages that uses neither Theorem 2 nor Theorem 3. I suggest two papers. (1) Exponential sums: Theorem U as main theorem, its corollaries (Theorems 1 and 4 and Corollary 5 with the inner product of $L^2(3I)$), and Theorem 2 as a separate result on groups of frequencies. (2) Flat orthonormal bases: Theorem 3, Remarks 2.7 (with C) and 2.8, and B. The second paper has other readers, and the conjecture of Shiffman should be visible in its title or abstract. If everything stays in one paper, Theorem U must come first, and B becomes the last section, with one sentence in the abstract.
 
-## Audit of revision 2 (Theorem U as main theorem), 02:33–02:55 PT
+## Audit of revision 2 (Theorem U as main theorem), 02:33–03:05 PT
 
 - Audited file: `main.tex`, md5 e8ea304fa45f861cb6cee5b5e5b67633, 20 pages. It compiles in three runs without warnings; no missing label or citation, no uncited item.
-- Read line by line: abstract, Sections 1.1–1.6, all of Section 2, the proof of Corollary 4, Remark 5.5, Section 5.5, the new items of the bibliography. The parts that STATUS.md calls unchanged were compared with revision 1.
+- Read line by line: abstract, Sections 1.1–1.6, all of Section 2, the proof of Corollary 4, Remark 5.5, Section 5.5, the new items of the bibliography. The parts that STATUS.md calls unchanged were compared with revision 1 word by word by a program: they are unchanged, except for the new name $C_3$ of a constant and $n$ for $D$, as stated there.
 
-**Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 6.** Theorem 1 and Corollary 2 are correct, their proof is complete, and they answer the question of the source in the strongest form that it mentions (an orthonormal basis of the Hilbert space itself).
+**Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 7.** Theorem 1 and Corollary 2 are correct, their proof is complete, and they answer the question of the source in the strongest form that it mentions (an orthonormal basis of the Hilbert space itself).
 
 ### Statement by statement
 
@@ -192,13 +192,13 @@ Theorem U answers the question of the source in its strongest form, with a proof
 - *Proposition 2.9.* $w'=-2\kappa\operatorname{sgn}(x)w$, no boundary terms, $D^*=D+2i\kappa T$, $v'=i\lambda v+\kappa Tv$; $2\kappa^2\cdot\kappa^{-1}\int_L|Tv|^2$; $w(x)\le e^2w(t)$. The constant $2e$ is right.
 - *Proposition 2.10.* Nested intervals: the period is $2\pi/\xi_k$, the good part $\pi/(2\xi_k)$, so $4\pi/\xi_k$ is enough. $(\mathrm{Id}+P)^{-1}=\mathrm{Id}-\frac12P=\frac34\mathrm{Id}-\frac14S$. $(N-1)/(8N^{1/2})\ge N^{1/2}/16$ for $N\ge2$. Correct.
 - *Corollary 4.* $d\ge\frac12$ on $I$ for $J_1=(-\frac12,\frac32)$; $\sum_j|c_j|^2=\sum_i\|v_i\|^2_{L^2(J_1)}$; (1.3) with $J=I$ and with $J=J_1$, $I^{1/4}\subset J_1$, $J_1^{1/4}\subset3I$; $\sum_i\operatorname{diam}\Xi_i\le40N$. Correct.
-- *Numerical test* (`check_theorem1.py`, evidence only): one point of multiplicity up to 128, two clusters, random clusters. $D-D^*=-i(Q_b-Q_a)$ holds to rounding errors. For $s=0,\frac12,1$ the mean of $\sup_Jd|v_j|^2$ is at most $0.49$ and the maximum over $j$ at most $0.72$. So the question at the end of Section 1.6 is reasonable; no counterexample was found.
+- *Numerical test* (`check_theorem1.py`, evidence only): one point of multiplicity up to 128, two clusters, random clusters. $D-D^*=-i(Q_b-Q_a)$ holds to rounding errors. In these examples, for $s=0,\frac12,1$, the mean of $\sup_Jd|v_j|^2$ is at most $0.49$ and the maximum over $j$ at most $0.72$. For progressions with multiplicities the maximum is unbounded, see R7.
 
 ### Proposition 5.8 and the conjecture of Shiffman
 
 - *Source.* Published version (Contemp. Math. 644 (2015), 227–240), Section 1, and arXiv version, same words: "we conjecture that there exists a uniformly bounded sequence of orthonormal bases for the spaces $H^0(M,L^k)$, $k\in\mathbb Z^+$". Setting there: $(L,h)\to(M,\omega)$ a Hermitian holomorphic line bundle over a compact Kähler manifold with positive curvature $\Theta_h$, $\omega=\frac i2\Theta_h$; inner product from $h^k$ and $\frac1{m!}\omega^m$; sup norm with respect to $h^k$.
 - *Match.* Proposition 5.8 with $dV=\frac1{m!}\omega^m$ is this statement. It is more general: any smooth positive $dV$ and $h$, no Kähler condition, positivity replaced by $\dim H^0(M,L^k)\ge c_Lk^m$. For positive $L$ this follows from the source's (1.1) for large $k$; small $k$ are harmless.
-- *Priority.* The four preprints of October to December 2026 treat spheres only; none mentions other manifolds. Papers that cite Shiffman (14) or Marzo and Ortega-Cerdà (12): no proof. arXiv listing until 21 December 2026 and web searches: nothing. The hedge "as far as we know" is right.
+- *Priority.* The four preprints of October to December 2026 on bounded bases treat spheres only. The lists of papers that cite Shiffman (14) or Marzo and Ortega-Cerdà (12) contain, by title, nothing on the general case. arXiv listing until 21 December 2026 and web searches: nothing. The hedge "as far as we know" is right.
 
 ### MINOR issues (all in `code_audit1/fixes_rev2.diff`, made against revision 2, tested: 20 pages, no warnings)
 
@@ -208,5 +208,16 @@ Theorem U answers the question of the source in its strongest form, with a proof
 - **R4** (after Proposition 2.9). "is not bounded by a multiple": the space is finite-dimensional; write "by an absolute multiple".
 - **R5** (Section 1.2). The inner product in Proposition 2.10 lies between $\frac12\|\cdot\|^2_{L^2(I)}$ and $\|\cdot\|^2_{L^2(3I)}$; add "up to a factor $2$".
 - **R6** (proof of Proposition 5.8, my own text). The first inequality in (5.10) uses that the density of $dV$ in the coordinates $z_p$ is bounded from below; this has to be in the list of properties of the coordinates.
+- **R7** (end of Section 1.6). The paper asks whether *every* normalized eigenvector $v$ of $\frac12(D+D^*)$ satisfies $|v|\le Cd^{-1/2}$. **The answer is no, also for real frequencies**, see the optional diff below. The question must not be printed as open. Minimal fix (in `fixes_rev2.diff`): ask instead whether $\sum_j\sup_Jd|v_j|^2\le CN$ for $s=0$, that is, whether the average over the parameter is necessary. This I do not know; in all my numerical tests the mean stayed below $1.3$.
+
+### Optional addition: `code_audit1/optional_rev2.diff` (after `fixes_rev2.diff`; needs a second check)
+
+New Section 2.8 with **Proposition 2.11**: there are an absolute $m$ and $c>0$ such that for $\Xi=\{2\pi j:1\le j\le n\}$, each point with multiplicity $m$, $J=(0,m+\frac12)$, all large $n$ and *every* $s\in[0,1]$, the normalized eigenfunction of $A_s$ for the largest eigenvalue satisfies $|v(x)|\ge cn^{1/2}$ at a point with $d(x)\ge\frac12$. This is the largest order that (1.1) permits. So the Haar matrices in the proof of Theorem 1 cannot be omitted, for any $s$. The text of Section 1.6 changes accordingly; no number of an existing statement changes; 21 pages, no warnings.
+
+*Idea.* (1) $i\mapsto f(x+i)$ is a polynomial of degree less than $m$, so $f(0)$ is a fixed combination of $f(1),\dots,f(m)$: a large value at the end point has an echo inside $J$. (2) The largest eigenvalue is at least $(2\pi+c)n$: the test function $T(x)e^{2\pi inx}u(x)$ sees the periodic weight $W(x)=\sum_{x+i\in J}T(x+i)^2$, which has a jump by the factor $\binom{2m}m$ at $0$; next to a large jump a function with negative frequencies can have increasing phase. (3) $\lambda-D$ is then bounded from below by $cn$, so $(\lambda-D)v=(s+\frac i2)v(L)k_b+(s-\frac i2)v(0)k_a$ and $\|k_a\|,\|k_b\|\le Cn^{1/2}$ force $|v(0)|+|v(L)|\ge cn^{1/2}$. Numerical check: `check_single_eigenfunction.py`.
+
+### Remarks
 
 Credits of Section 1.5: [AGKLS], Section 2, (2.1), is indeed called the Krein–Sobolev identity there; [SSZ], Theorem 1.2, gives the loss $c(\log n/\log\log n)^{1/2}$; [AK] contains the theorem on translation invariant spaces. The older paper (version 3.2) cites Corollary 2 and Theorem 5 correctly. House style is respected. No theorem number changes by the fixes.
+
+md5: `main.tex` (revision 2) e8ea304fa45f861cb6cee5b5e5b67633, unchanged during this audit; `code_audit1/fixes_rev2.diff` d9e4f3a10f64a5fd7481d1dd405d9cab; `code_audit1/optional_rev2.diff` 19eb84ff5591cab2196511874fa211ef.

@@ -18,6 +18,15 @@
  
  \subsection{The question}\label{sec:intro-question}
  Bobkov \cite{Bob03,Bob07} obtained weaker forms of \eqref{eq:main} by transference plans. This method goes back to Knothe \cite{Kno} and was developed by Bourgain \cite{Bou}. After recalling it, Bobkov and Nazarov write in the introduction of \cite{BN} (\S1, p.~56):
+@@ -160,7 +160,7 @@
+ 
+ \emph{What this does not say.} For $\kappa\le\frac1n$ the sets of Corollary~\ref{cor:highdim-phi} satisfy $C\not\subset A_\delta$, since otherwise they would contradict Theorem~\ref{thm:BN}. So Theorem~\ref{thm:highdim} does not exclude a proof of \eqref{eq:main} through the Knothe map or the Brenier map. It shows that such a proof needs more information on $A$ than its density on the initial pieces of the transport segments, for instance its density on other segments through the points of $C$. It says nothing about other maps. Whether \eqref{eq:main} has a proof by transference plans for $n\ge2$ remains open (Problem~\ref{prob:highdim}). Klartag's needle decomposition \cite{Kla}, combined with Theorem~\ref{thm:R} on each needle, gives \eqref{eq:main} in every dimension; this is a known route, and it is a localization argument (Remark~\ref{rem:needlesK}).
+ 
+-\emph{Idea of the proof.} Replace the set $B=K\setminus A$ by a density $\beta$ on $K\setminus C$ with values in $[0,1]$. Condition \eqref{eq:I2} says that the integral of $\beta$ over every initial piece of a transport segment is at most $\delta$ times the length of the piece. The constant $\beta=\delta$ satisfies this, with equality on the segments that start on the boundary of $C$. Since only initial pieces are restricted, we may lower $\beta$ on the first half of such a segment and raise it by the same amount on the second half. This increases the total mass of $\beta$ if the segments spread out, that is, if the Jacobian of $(\theta,\lambda)\mapsto e(\theta)+\lambda\,(T(e(\theta))-e(\theta))$ increases in $\lambda$, where $e(\theta)$ runs through the boundary of $C$. For the uniform measure in dimension one nothing is gained in this way. In the plane we let $K\setminus C$ consist mainly of thin layers whose boundary has ripples, and we choose $C$ so that the map moves the points near these layers sideways by one wave length; then the Jacobian increases by a fixed factor on half of the segments. A segment that starts in the interior of $C$ stays in $C$ for some time, and this gives the room that the change of $\beta$ needs. Finally $\beta$ is replaced by the indicator function of a set of thin stripes. The Brenier map is given by an explicit convex potential; $K$ is cut into thin strips, and in each strip the map is close to a triangular map.
++\emph{Idea of the proof.} Replace the set $B=K\setminus A$ by a density $\beta$ on $K\setminus C$ with values in $[0,1]$. Condition \eqref{eq:I2} says that the integral of $\beta$ over every initial piece of a transport segment is at most $\delta$ times the length of the piece. The constant $\beta=\delta$ satisfies this, with equality on the segments that start on the boundary of $C$. Since only initial pieces are restricted, we may lower $\beta$ on the first half of such a segment and raise it by the same amount on the second half. This increases the total mass of $\beta$ if the segments spread out, that is, if the Jacobian of $(\theta,\lambda)\mapsto e(\theta)+\lambda\,(T(e(\theta))-e(\theta))$ increases in $\lambda$, where $e(\theta)$ runs through the boundary of $C$. For the uniform measure in dimension one nothing is gained in this way. In the plane we let $K\setminus C$ consist mainly of thin layers whose boundary has ripples, and we choose $C$ so that the map moves the points near these layers sideways by one wavelength; then the Jacobian increases by a fixed factor on half of the segments. A segment that starts in the interior of $C$ stays in $C$ for some time, and this gives the room that the change of $\beta$ needs. Finally $\beta$ is replaced by the indicator function of a set of thin stripes. The Brenier map is given by an explicit convex potential; $K$ is cut into thin strips, and in each strip the map is close to a triangular map.
+ 
+ \emph{A positive result in the plane.} Let $n=2$, let $C=\{x\in K:x_2\ge h(x_1)\}$, and suppose that the segments from the boundary points $(x_1,h(x_1))$ to their images under the Knothe map foliate $K\setminus C$. If the density of $\mu$ in the corresponding coordinates increases along these segments, then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ follows, even if the condition \eqref{eq:I2} is required for the boundary points only (Proposition~\ref{prop:K2}). The sets that we construct for Theorem~\ref{thm:highdim} show that this monotonicity hypothesis cannot be dropped, even if \eqref{eq:I2} is required for all points of $C$ (Proposition~\ref{prop:K2sharp}).
+ 
 @@ -950,7 +950,7 @@
  \begin{equation}\label{eq:muBknothe}
  \mu(B)\ \ge\ w\eta\,(N^3-3)(\delta+3c\vartheta)=\eta\,(1-2b-3w)(\delta+3c\vartheta)\ \ge\ (\delta+2c\vartheta)\,\eta
@@ -27,6 +36,15 @@
  
  \begin{lemma}\label{lem:knothe-plane}
  Let $N$ be large enough, depending on $\delta$. Let $C'\subset C$, and let $T'\colon C'\to\R^2$ be a map such that $|\cA(T'(x))-\cA(T(x))|\le\eta$ for all $x\in C'$. Then $B$ is $\delta$-sparse along $T'$. In particular, $B$ is $\delta$-sparse along $T$.
+@@ -1009,7 +1009,7 @@
+ \[
+ \Phi(y)=Q(y_1)+\frac{y_2^2}2-\frac12\Bigl(1-\frac1{L(y_1)}\Bigr)\varrho(y_2),\qquad y\in\overline K .
+ \]
+-The dividing lines are the lines $y_1=e$, $e\in E$, and $y_2=2k\ell$, $k\in\Z$, $|k|<P$. In the strip $2k\ell\le y_2\le2(k+1)\ell$ we have $\varrho(y_2)=(y_2-m)^2$ with $m=(2k+1)\ell$, and therefore in a cell in this strip
++The dividing lines are the lines $y_1=e$, $e\in E$, and $y_2=2k\ell$, $k\in\Z$, $|k|<P$; we call the convex sets into which they divide $K$ the \emph{cells}. In the strip $2k\ell\le y_2\le2(k+1)\ell$ we have $\varrho(y_2)=(y_2-m)^2$ with $m=(2k+1)\ell$, and therefore in a cell in this strip
+ \begin{equation}\label{eq:gradPhi}
+ \nabla\Phi(y)=\Bigl(Q'(y_1)-\frac{L'(y_1)}{2L(y_1)^2}(y_2-m)^2,\ \ m+\frac{y_2-m}{L(y_1)}\Bigr).
+ \end{equation}
 @@ -1208,6 +1208,8 @@
  
  \begin{thebibliography}{Bob03}

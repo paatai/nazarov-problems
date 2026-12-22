@@ -367,7 +367,7 @@ Also used:
 
 ### P067-Q6: Exact constants in the Jancovici–Lebowitz–Manificat law
 - Statement: For $\alpha\in(\frac12,2]$ and $\delta>0$, show that $\lim_{r\to\infty}r^{-\varphi(\alpha)}\log\mathbb P\{|n(r)-r^2|>\delta r^\alpha\}$ exists and compute it, where $\varphi(\alpha)=2\alpha-1$ on $(\frac12,1]$ and $3\alpha-2$ on $[1,2]$.
-- Status: PARTIALLY SOLVED
+- Status: PARTIALLY SOLVED in the literature; solved by this project for every $\alpha\in[\frac12,2]$, see the last line of this block.
 - Evidence:
   - $\alpha=2$: Ghosh–Nishry CPAM 2019, Thm 6 (arXiv v2 numbering): $\mathbb P\{n(r)=\lfloor pr^2\rfloor\}=\exp(-Z_pr^4+O(r^2\log^2r))$ for each fixed $p\ne1$, where $Z_p=|\int_p^{q(p)}x\log x\,dx|$ and $p(\log p-1)=q(\log q-1)$.
     - The limit is then $-\min(Z_{1-\delta},Z_{1+\delta})$ (only $-Z_{1+\delta}$ if $\delta\ge1$).

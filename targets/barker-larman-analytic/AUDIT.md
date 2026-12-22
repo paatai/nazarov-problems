@@ -42,7 +42,7 @@ The constructor's proof started from a draft section by an auditor of the paper 
 | Blind reconstruction, level 1 | on file 02:34 | Theorem A (all N, p), Addendum, Corollary B VALID, own complete proof, no correction of the statements |
 | Reading of the blind proof by the recorder | 02:50 – 02:58 | no gap; Section 4 |
 
-The recorder is the author of the hostile audit and of the earlier C^∞ paper. He had no part in the two analytic proofs. The audit report was finished before the blind reconstruction was opened.
+The recorder is the author of the hostile audit and of the earlier C^∞ paper, and had no part in the two analytic proofs. The audit report was finished before the blind reconstruction was opened.
 
 **Fixes.** Both points of the audit are in the section "Errata after the audit" of `constructor_A.md`. No step of the proof changes.
 
@@ -72,4 +72,4 @@ A description of all pairs; pairs that are not rotations of each other; an exact
 
 ## 7. Record
 
-Sheet N116: "disproved" (progress full, unchanged); theorem, corollary, proof and list of open questions changed on 22 December 2026, 03:2x PT. Literature status: STILL OPEN (no answer for the plane in the literature). Paper: `paper/barker-larman-counterexample`; its final version of 22 December, 01:39 PT (`main.tex` md5 c9571e2afa4d85a2b49484b9a7139d30, 20 pages) contains the C^∞ case only. A new version with the real-analytic case is written after this record; its new part needs two paper audits.
+Sheet N116: "disproved" (progress full, unchanged); theorem, corollary, proof and list of open questions changed on 22 December 2026, 03:01 PT. Literature status: STILL OPEN (no answer for the plane in the literature). Paper: `paper/barker-larman-counterexample`; its final version of 22 December, 01:39 PT (`main.tex` md5 c9571e2afa4d85a2b49484b9a7139d30, 20 pages) contains the C^∞ case only. A new version with the real-analytic case is written after this record; its new part needs two paper audits.

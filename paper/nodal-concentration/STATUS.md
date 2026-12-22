@@ -1,3 +1,11 @@
+## Version 1.2 (03:01 PT, 22 December 2026): the bound for the variance is now C n^{5/2}; the paper stays FINAL
+
+The notes of version 1.1 (02:58 PT) had the bound C n³. One minute later the better bound c n ≤ Var N(f_n) ≤ C n^{5/2} was recorded (sheet N096, Theorem 3). Changed: the abstract, the dated note after Corollary 1.3, question (3) of Section 9. The two theorems on concentration are not affected.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+19 pages. `main.tex` md5 `fb91b4fdaab8be9616b085a7202f8808`, `main.pdf` md5 `793b981e8fad5aec1381b3c84103a77e`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `2aa4cd0c4aa741d719978e92da18f7a4`, `main.pdf` md5 `08ec763ea3a954d73d72eb63709eb726`; its record follows.
+
 ## Version 1.1 (02:58 PT, 22 December 2026): a better bound for the variance is known; the paper stays FINAL
 
 Corollary 1.3 (variance at most C_γ n^{10/3+γ}) is no longer the best bound: c n ≤ Var N(f_n) ≤ C n³ (sheet N096). Changed: one sentence in the abstract, a dated note after Corollary 1.3, question (3) of Section 9; reference [N096] added. The two theorems on concentration are not affected. The words "awaiting confirmation" below are of 6 December 2026, 15:28 PT; both auditors confirmed at 15:30 and 15:31 PT.

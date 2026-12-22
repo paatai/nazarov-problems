@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Target maxima-tail-exponential (N067, part (b)). Claim: P0{M >= m} >= exp(-Cm) for all m >= 1, with an absolute constant C; together with the verified upper bound C exp(-cm) (targets/basin-counts-chains) the order of decay of the tail of the number of basins at a typical local maximum is exponential. Also exp(-Ca) <= P0{|A(p)| >= a} <= C exp(-ca) for the area of the set of points whose gradient curve starts at p.
+Time: Tue Dec 22 03:01:23 AM PST 2026
+md5 constructor_A.md       d357f1d1d1828040059847be03a0f161
+md5 blind_statements_A.md  a325c5b2716367d99668469131bbd891

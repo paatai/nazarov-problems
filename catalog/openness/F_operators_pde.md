@@ -66,7 +66,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 11, UNCLEAR 1 (P046-
 
 ### P046-Q2 / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data
 - Statement: Is there smooth initial data (periodic, or compactly supported with finite energy) for $\theta_t+u\cdot\nabla\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, whose solution develops a singularity in finite time?
-- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN)
+- Status: SOLVED (preprint), for periodic data, since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20), before that STILL OPEN
 - Claimed solution: L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version, December 2026, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon 2612.02082v1, 14 Dec 2026). Theorem 1.1: a C^∞ zero-average datum on 𝕋² whose smooth solution has finite maximal time of existence. Front page: "This article was produced using AI"; §1.3: "I have no intention to submit this paper for publication to a peer-reviewed journal." The Hexagon record says "Primarily AI-generated text", human understanding "some parts". Unrefereed; no independent check found as of 20 Dec 2026. Found by literature re-check batch G (`catalog/recheck/G.md`); PDF and record checked by the coordinator.
 - Evidence: No proof of blow-up and no proof of global regularity exists. All 2016–2026 blow-up results concern modified models: patches, half-plane gSQG at other parameters, forced equations, or 1D reductions. They are listed below.
 - Most recent confirmation of openness:

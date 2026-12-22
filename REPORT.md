@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 78 (62 answered positively or constructively, 16 disproved).
 - **Partially solved in this repository:** 81 (the question itself remains open).
 - **Open, with no verified result of this project:** 5 (2 still open in the literature, 2 partially solved by others, 1 of unclear status).
-- **Papers:** 123 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 124 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -109,7 +109,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N113 | partial | The eighth Busemann-Petty problem - bodies of revolution in every dimension n ≥ 3 are ellipsoids | partial: in every dimension n ≥ 3 an origin-symmetric convex body of revolution that solves the eighth Busemann–Petty problem is an ellipsoid, with no smoothness assumption and no closeness to the ball. More generally this holds for all bodies invariant under … | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
 | N114 | partial | Constant perimeters of central sections - rigidity in C^2 near the ball, bodies of revolution, non-convex examples | partial: an origin-symmetric body whose radial function is C^2-close to a constant (\|∇ρ\|, \|∇²ρ\| ≤ 0.1 min ρ) and whose central sections all have the same perimeter is a ball, via an integration by parts along great circles and a half-derivative smoothing … | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
 | N115 | partial | Uniqueness from perimeters of central sections - local uniqueness in C^2 near the ball | partial (modest): the local version is settled in C^2: two origin-symmetric bodies whose radial functions satisfy \|∇ρ\|, \|∇²ρ\| ≤ 0.1 min ρ and whose central sections have equal perimeters coincide, with a stability estimate (new as far as we can tell; shared … | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
-| N116 | disproved | Two different convex bodies in the plane, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture disproved) | disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ … | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf); [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) |
+| N116 | disproved | Two different planar convex bodies with real-analytic boundaries, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture false) | disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide, not even if their boundaries are real-analytic. So the answer to the question as worded … | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf); [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) |
 | N118 | partial | Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k | partial: the conjecture \|I_k K\| ≤ \|I_k B_K\| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k … | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) |
 | N120 | solved | Sharp constant in the Nazarov–Ryabogin–Yaskin auxiliary inequality | answer: the best constant in the auxiliary inequality of the source, an upper bound for the distance, in one direction, from the centroid of a normalized planar convex set to the centroid of its boundary, is κ = 0.0902865829…, the positive root of an explicit … | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) |
 | N121 | partial | Sharp distances between the centroid, the incentre and the circumcentre of a convex body in every dimension (centroid–circumcentre: for bodies with a half-turn symmetry); Steiner point, mean width | partial: sharp distances between centres of a convex body K in every dimension d ≥ 2. For the centroid g and every incentre i (centre of a largest inscribed ball): \|⟨g − i, u⟩\| < ((d−1)/d)·w_K(u) for every unit vector u, hence \|g − i\| < ((d−1)/d)·diam K, \|g − … | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) |
@@ -132,7 +132,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N140 | solved | H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems) | answer YES: H^infinity of the disc is large in H^2, with a uniform constant. If psi_j in H^2 satisfy the Bessel inequality with constant 1 (for real coefficients, which is weaker than the complex condition) and each psi_j has norm at least beta as a … | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) |
 | N141 | partial | Nazarov's duality conjecture for large spaces holds if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general | partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is … | — |
 | N142 | partial | Largeness is determined by finite subsystems if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general | partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); for systems of characters in homogeneous … | — |
-| N143 | solved | Bang degree of polynomials and analytic functions | answered under the two natural normalizations (the source fixes none). The Bang degree of a function f on [0, 1] with \|f^(j)\| ≤ M_j for all j is a number that is computed from the sequence M_j and from max \|f\| and bounds the number of zeros of f. (a) Among … | — |
+| N143 | solved | Bang degree of polynomials and analytic functions | answered under the two natural normalizations (the source fixes none). The Bang degree of a function f on [0, 1] with \|f^(j)\| ≤ M_j for all j is a number that is computed from the sequence M_j and from max \|f\| and bounds the number of zeros of f. (a) Among … | [On the Bang degree of smooth functions: polynomials, arithmetic operations and changes of variable](paper/bang-degree/main.pdf) (in preparation) |
 | N144 | solved | Rules for the Bang degree of products, quotients, derivatives and linear combinations | solved in the natural reading (the source asks for results in the spirit of those for the Bernstein degree and fixes no statement). The Bang degree 𝔫_f of a function f on [0, 1] with \|f^(j)\| ≤ M_j = A(1)⋯A(j) (A nondecreasing) is computed from the sequence … | — |
 | N145 | solved | Bang degree under real-analytic changes of variable: linear bound exactly for analytic-type classes (algebra weights) | solved in the natural reading (the source states an expectation without a precise form). Question: is the Bang degree of f∘φ, in a suitable normalized logarithmically convex class that contains all f∘φ, at most C times that of f plus C′ (a linear bound), for … | — |
 | N146 | solved | Level sets of logarithmic potentials - the sharp order \|E\|^c (log 1/\|E\|)^(-2(1-c)) | solved: for every c in (0,1), every epsilon > 0 and every delta_0 > 0 there is s_0 > 0 such that \|{u <= -c delta}\| >= \|E\|^{c+epsilon} whenever delta >= delta_0 and 0 < \|E\| <= s_0 (the bound expected by Borichev, Nazarov and Sodin; new as far as we can tell), … | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) |
@@ -207,7 +207,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 - `targets/ad-regular-zbar-kernel-2/`
 - `targets/almost-centered-lambda/`
-- `targets/barker-larman-analytic/`
 - `targets/bonnesen-complements/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
@@ -221,6 +220,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/endotactic-planar/`
 - `targets/energy-chain-2/`
 - `targets/factorization-coloured-noise/`
+- `targets/fiid-colouring-2/`
 - `targets/gef-linear-statistics-critical/`
 - `targets/ginibre-lattice-matching/`
 - `targets/hciz-stable-nonvanishing/` — N125: Zeros of exponential sums in discs of radius δl
@@ -256,7 +256,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-123 final papers (each passed two independent paper audits), 2606 pages in total.
+124 final papers (each passed two independent paper audits), 2617 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -265,6 +265,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
+| [On the Bang degree of smooth functions: polynomials, arithmetic operations and changes of variable](paper/bang-degree/main.pdf) | N143 | 18 | in preparation |
 | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | N116 | 20 | final |
 | [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) | N116 | 15 | final |
 | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) | N066 | 13 | final |
@@ -380,7 +381,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) | N031 | 23 | final |
 | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 42 | in preparation |
 | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) | N089 | 23 | final |
-| [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 11 | in preparation |
+| [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 11 | final |
 | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) | N146 | 12 | final |
 | [Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces](paper/triangle-dissection/main.pdf) | — | 10 | final |
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 15 | final |

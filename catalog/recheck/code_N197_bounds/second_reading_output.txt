@@ -10,3 +10,17 @@ d=4: bonus 476430539e-12, total 400880830540e-12, final colour mass lower bound 
 d=5: rounds 9493, base 364687984388e-12, types {('del', 5): 1, ('del', 6): 445, ('del', 7): 1488, ('del', 8): 1583, ('del', 9): 421, ('star', 1): 137, ('star', 2): 5125, ('star', 3): 279, ('star', 4): 14}
 d=5: bonus 588627173e-12, total 365276611561e-12, final colour mass lower bound for "selected" 365276611561e-12
 d=6: rounds 12641, base 335554497393e-12, types {('del', 6): 8, ('del', 7): 2043, ('del', 8): 2353, ('del', 9): 1645, ('star', 1): 89, ('star', 2): 5809, ('star', 3): 605, ('star', 4): 89}
+d=6: bonus 484988607e-12, total 336039486000e-12, final colour mass lower bound for "selected" 336039486000e-12
+
+2. coarse parameters: exact recursion and simulation (3 million vertices)
+d=3: rounds 628, base 439951865761e-12, types {('del', 3): 1, ('del', 4): 2, ('del', 5): 14, ('del', 6): 36, ('del', 7): 52, ('del', 8): 32, ('del', 9): 9, ('star', 1): 78, ('star', 2): 404}
+base 0.439951866 bonus 0.000322231
+SIM d=3 n=3000000 rounds=635: base 0.439966 bonus 0.000313, selected 0.440280, conflicting edges 0 (loops and short cycles)
+d=4: rounds 886, base 396308359506e-12, types {('del', 4): 1, ('del', 5): 19, ('del', 6): 120, ('del', 7): 78, ('del', 8): 57, ('del', 9): 20, ('star', 1): 76, ('star', 2): 510, ('star', 3): 5}
+base 0.396308360 bonus 0.000615029
+SIM d=4 n=3000000 rounds=828: base 0.396255 bonus 0.000592, selected 0.396847, conflicting edges 0 (loops and short cycles)
+d=5: rounds 1056, base 360943421151e-12, types {('del', 5): 1, ('del', 6): 49, ('del', 7): 170, ('del', 8): 161, ('del', 9): 35, ('star', 1): 71, ('star', 2): 540, ('star', 3): 28, ('star', 4): 1}
+base 0.360943421 bonus 0.000699781
+SIM d=5 n=3000000 rounds=1048: base 0.360896 bonus 0.000701, selected 0.361596, conflicting edges 0 (loops and short cycles)
+d=6: rounds 1330, base 331749561511e-12, types {('del', 6): 2, ('del', 7): 211, ('del', 8): 235, ('del', 9): 149, ('star', 1): 56, ('star', 2): 602, ('star', 3): 66, ('star', 4): 9}
+base 0.331749562 bonus 0.000616019

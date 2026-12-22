@@ -22,7 +22,6 @@ class Lin:
         self.deg = deg
         k = np.cos(np.pi*(np.arange(deg+1)+.5)/(deg+1))
         self.v = (1+k)/2                                    # nodes in v = u/U in (0,1)
-        self.V = np.linalg.inv(np.vander(2*self.v-1, deg+1, increasing=False)[:, ::-1]) if False else None
         self.k = k
         al = m+1
         j = np.arange(deg+1)

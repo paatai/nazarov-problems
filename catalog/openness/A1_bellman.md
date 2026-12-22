@@ -256,7 +256,7 @@ WebSearch (5 results per query):
 
 ### P024-Q1: operators that almost intertwine two singular unitary operators
 - Statement: For unitary U1, U2 with purely singular spectra, describe the bounded Z with ZU1 − U2Z compact (or of rank one); this is a "singular" substitute for wave operators.
-- Status: UNCLEAR (open-ended research direction).
+- Status: PARTIALLY SOLVED, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (open-ended research direction).
 - Evidence (related, rank-one/Clark-model case):
   - C. Liaw and S. Treil, "Clark model in the general situation", J. Anal. Math. 130 (2016) 287–328, DOI 10.1007/s11854-016-0038-4.
   - Liaw and Treil, "Regularizations of general singular integral operators", Rev. Mat. Iberoam. 29 (2013) 53–74, DOI 10.4171/rmi/712.

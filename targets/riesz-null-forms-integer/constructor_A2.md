@@ -2,12 +2,12 @@ Curated by Paata Ivanisvili
 
 # The three-point method cannot cover all pairs (s,d): for large s and large codimension only the trivial decomposition exists
 
-Constructor A. Tuesday 22 December 2026, 03:00 PT. New results after the freeze of `constructor_A.md` (called [A] below; its notation is used, except where stated).
+Constructor A. Tuesday 22 December 2026; frozen at 03:05 PT. New results after the freeze of `constructor_A.md` (called [A] below; its notation is used, except where stated). `targets/riesz-square-function/constructor_A.md` is called [I], as in [A].
 
 **Status: PROVED** (to be audited): Theorems 4–6. The finite part (positivity of explicit polynomials) is done in exact rational arithmetic by `code_A2/verify_dual.py` (standard library).
 **Not claimed:** anything about the truth of the problems N037, N041, N045, N046, N050, N056 for the pairs of Theorem 6. The result is an obstruction for the *method* of [I] and [A], not for the problems.
 
-**Answer to the question "are all pairs positive?":** No. There is no sequence of positive pairs with s → ∞ and d−s → ∞. For s ≥ 62 and d−s ≥ 36, if p_s is written as a sum over the three vertices of kernels of order s (as in [A]: functions of P,Q,R, homogeneous of degree −s) that are positive semi-definite in the other two points and not larger than C(Mμ)^{−s}, then this is the trivial decomposition into the three terms K(x−y)·K(x−z), K(y−x)·K(y−z), K(z−x)·K(z−y), i.e. nothing more than ∭p_sdν³ = 3∫|R^sν|²dν is obtained.
+**Answer to the question "are all pairs positive?":** No. There is no sequence of positive pairs with s → ∞ and d−s → ∞. For s ≥ 62 and d−s ≥ 36, and for s ≥ 32 and d−s ≥ 60, if p_s is written as a sum over the three vertices of kernels of order s (as in [A]: functions of P,Q,R, homogeneous of degree −s) that are positive semi-definite in the other two points and not larger than C(Mμ)^{−s}, then this is the trivial decomposition into the three terms K(x−y)·K(x−z), K(y−x)·K(y−z), K(z−x)·K(z−y), i.e. nothing more than ∭p_sdν³ = 3∫|R^sν|²dν is obtained.
 
 ---
 
@@ -113,7 +113,7 @@ The output is `code_A2/verify_dual.out`.
  (d) By the proof of Theorem 4(ii) (before the dual certificate is used), there are positive measures ν_l on ℝ with ∬B_0ρρ = Σ_{l,m}(|S^{d−1}|/N(l))∫|ρ̂_{lm}(τ)|²dν_l(τ), ρ̂_{lm}(τ) = ∫|y|^{−s−iτ}Y_{lm}(y/|y|)ρ(y)dy, for ρ ∈ C_c^∞(ℝ^d∖{0}), hence also for bounded ρ with compact support in ℝ^d∖{0}. Apply this to ρ = f g_0 1_{1/N<|t|<N} and keep only the spherical harmonic Y_{lm} = c h(y)/|Y|^l (h is harmonic on ℝ^d). As N → ∞, by Fatou's lemma and (c), ∫|γ_l(τ)|²|∫_0^∞φ(r)r^{d₀−1−s₀−iτ}dr|²dν_l(τ) = 0 with γ_l(τ) ≠ 0 as in Lemma 3.4 of [A].
   If l ≠ 1, this holds for all φ, so ν_l = 0. If l = 1, it holds for all φ with ∫φ(r)r^{d₀−1−s₀}dr = 0, so ν_1 is supported in {0}. As in the proof of Theorem 4(ii) it follows that B = mT and m = c_B. ∎
 
-**4.4. Proof of Theorem 6.** (4.4) for the pairs of Table 3 is verified by the program. Apply Theorem 4(i), or Theorem 5(i). A sequence of pairs with s_k → ∞, d_k−s_k → ∞ has members with s_k ≥ 62, d_k−s_k ≥ 36. (The row (31,91) was added at 03:00 PT.) ∎
+**4.4. Proof of Theorem 6.** (4.4) for the pairs of Table 3 is verified by the program. Apply Theorem 4(i), or Theorem 5(i). A sequence of pairs with s_k → ∞, d_k−s_k → ∞ has members with s_k ≥ 62, d_k−s_k ≥ 36. ∎
 
 ---
 

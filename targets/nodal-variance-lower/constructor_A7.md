@@ -160,3 +160,12 @@ regular ensemble with an explicit exponent. The same is true for ensembles with 
 symmetry; for spherical harmonics $Q_L\asymp n$, and one obtains the bound $cn$ again. The proof is that of the bound $\operatorname{Var}N(f_n)\ge cn$, with
 $\delta=c_1/(1+Q_L)$ and a compactness argument for the local limits of the ensemble.
 ```
+
+## Errata after the audit
+
+Added on 22 December 2026, 03:05 PT, when parts F and G were recorded. The text above is unchanged (md5 c0f4d687f03090871bb2ba1853310fc5). No theorem, lemma or proof is affected.
+
+1. (F3 of `audit_hostile_F.md`; Section 7.) Beliaev, McAuley and Muirhead do not use the Chapman–Robbins inequality. The scheme (compare the mean count under two laws of the field that are close to each other) is theirs (Probab. Math. Phys. 3 (2022), 105–144, Section 2.3), with the total variation distance and a lemma of S. Chatterjee (Ann. Probab. 47 (2019), 2140–2171).
+2. (Section 4.) The constant $C_6$ depends on $r_1$ (through Lemma 2.1(b)), which is chosen before; so the order of the choices is correct.
+3. (Section 1, remark.) The bound depends on the decay only through $Q_L$. For the normalised sum of all spherical harmonics of degree between $aL$ and $L$, $0\le a<1$, with independent standard Gaussian coefficients, one has $Q_L=4\pi L^2/D_L$ with the number $D_L\sim(1-a^2)L^2$ of the coefficients. So $Q_L$ is bounded and the bound is $cL^2$, although the decay exponent is $\gamma=1$ because of the antipodal point.
+4. (Section 9.) The proposed text is replaced by Theorem 4 of the sheet N096 and item (10) of the sheet N094.

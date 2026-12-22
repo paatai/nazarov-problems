@@ -117,3 +117,34 @@ for all large $n$ \cite{N096}. The upper bound is not obtained from the identity
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` bebd962b747e781df1e52e75c535dc34, `main.pdf` 0b348b955ac5de83936ed05eb2bc451a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (03:01 PT, 22 December 2026): the bound for the variance is now C n^{5/2}; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT, part (3); record of N096, N225, N088, N094 of 02:59 PT; `targets/nodal-variance-cubic/AUDIT.md`; sheets N096 and N225.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Abstract, sentence in brackets.
+   - Old: `(Since then the bounds $cn\le\Var N(f_n)\le Cn^3$ have been proved;`
+   - New: `(Since then the bounds $cn\le\Var N(f_n)\le Cn^{5/2}$ have been proved;`
+3. Section 1.4, sentence on what is needed to go further.
+   - Old: `To go further one has to exploit cancellations in this kernel, i.e.\ decorrelation of pivotal events.`
+   - New: `To go further in this way one has to exploit cancellations in this kernel, i.e.\ decorrelation of pivotal events; for a different way see the note at the end of this introduction.`
+4. End of the introduction, dated note, first part.
+   - Old: `\emph{Note added in version~1.1 (December 2026).} Theorem~\ref{thm:main} is no longer the best bound. There are absolute constants $c,C>0$ with
+\[
+c\,n\le\Var N(f_n)\le C\,n^3
+\]`
+   - New: `\emph{Note added in versions~1.1 and~1.2 (December 2026).} Theorem~\ref{thm:main} is no longer the best bound. There are absolute constants $c,C>0$ with
+\[
+c\,n\le\Var N(f_n)\le C\,n^{5/2}
+\]`
+5. End of the introduction, dated note, last sentence.
+   - Old: `is $(\frac83\ell^2\nu'(\ell)^2+o(1))R^3$ for $\ell\ne0$, and $o(R^3)$ for $\ell=0$ \cite{N225}.`
+   - New: `is $(\frac83\ell^2\nu'(\ell)^2+o(1))R^3$ for $\ell\ne0$; for $\ell=0$ it lies between $c\,R$ and $C\,R^{5/2}$ for large $R$ \cite{N225}.`
+6. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 3bb24b490b36561b43647940294417b3, `main.pdf` 27b683b71d45cf709f4c99bcfcda3ed3. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

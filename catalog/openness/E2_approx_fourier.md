@@ -14,7 +14,7 @@
 
 ### P028-Q1: Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩
 - Statement: For two-sided Jacobi matrices J = J₀ + dJ (J₀ = S + S*) and a nonnegative polynomial A, characterize the finiteness of the generalized (NPVY / Killip–Simon type) sum-rule functional by the quadratic condition ⟨A(J₀)dj, dj⟩ < ∞ together with suitable ℓ^p conditions on dj. This would be a Jacobi analogue of Simon's conjecture for OPUC.
-- Status: UNCLEAR. The question is vague, and the OPUC conjecture it imitates is false in general. No Jacobi-matrix characterization of this quadratic-form type has been found.
+- Status: PARTIALLY SOLVED, since 2026-12-21; see the last two lines of this block. Earlier: UNCLEAR (the question is vague, and the OPUC conjecture it imitates is false in general; no Jacobi-matrix characterization of this quadratic-form type had been found).
 - Evidence:
   - Simon's OPUC conjecture was disproved by M. Lukic, "On a conjecture for higher-order Szegő theorems", Constr. Approx. 38 (2013), arXiv:1210.6953. The counterexample has critical points {0, π} with multiplicities (2, 1) and α_n = (1+(−1)^n)/(3(n+1)^{1/4}). Lukic replaced it with a decomposition conjecture.
   - Lukic 2013, verbatim: "Necessary and sufficient conditions … have been proved by Denisov–Kupin, following work of Nazarov–Peherstorfer–Volberg–Yuditskii for Jacobi matrices. However, these conditions are in a more complicated form which hasn't been successfully related to conditions such as those discussed here. For Jacobi matrices, analogs of the cases Σm_k=1,2 have been proved by Laptev–Naboko–Safronov and Kupin."

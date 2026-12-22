@@ -83,7 +83,8 @@ def test(P, n):
     print('  min D/(kappa*size) = %s (>=0) at f/nu, y, mu, h/f =' % mp.nstr(wd, 6), [mp.nstr(v, 6) for v in arg])
 
 
-n = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
-test(Par('0.79', '0.25', 2, '0.5', '1e12'), n)
-test(Par('0.77', '0.1', 5, '0.1', '1e15'), n)
-test(Par('0.76', '0.05', 10, '0.01', '1e20'), n)
+if __name__ == '__main__':
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
+    test(Par('0.79', '0.25', 2, '0.5', '1e12'), n)
+    test(Par('0.77', '0.1', 5, '0.1', '1e15'), n)
+    test(Par('0.76', '0.05', 10, '0.01', '1e20'), n)

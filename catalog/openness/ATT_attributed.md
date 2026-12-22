@@ -373,7 +373,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 
 ### ATT-nps-higher-dim-positivity-volume / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$
 - Statement: For $n\ge3$ and $u$ harmonic in the unit ball $\mathbb B\subset\mathbb R^n$ with $u(0)=0$, what is the optimal lower bound for $\operatorname{Vol}(\{u>0\}\cap\mathbb B)$ in terms of the doubling exponent $\beta(\mathbb B,u)$ (NPS 2005, §7.4)? Carleman's method gives $c\beta^{-(n-1)}$.
-- Status: UNCLEAR (claimed solved in an unrefereed September 2026 preprint)
+- Status: PARTIALLY SOLVED (preprint; the question on harmonic functions is solved), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved in an unrefereed September 2026 preprint)
 - Evidence:
   - Zhehui Wang, arXiv:2609.11444 v2 (22 Sep 2026; still the latest version on 2026-12-06), claims that $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$ and that this order is sharp.
   - The paper discloses principal AI assistance (C2). It has no citations (OpenAlex W7212268871: 0), no review and no independent check.

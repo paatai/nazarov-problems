@@ -117,7 +117,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).
-- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN).
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20), before that STILL OPEN.
 - Evidence:
   - Lower bound: \(\mathrm{Fav}(\mathcal K_n)\gtrsim\log n/n\), Bateman–Volberg, Math. Res. Lett. 17 (2010) 959–967, doi 10.4310/MRL.2010.v17.n5.a12.
   - Refereed upper bound: \(C_\delta n^{-1/6+\delta}\), Nazarov–Peres–Volberg, St. Petersburg Math. J. 22 (2011), arXiv:0801.2942.
@@ -145,7 +145,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 
 ### P052-Q3: Beating the \(n^{-1/4}\) barrier for the upper bound
 - Statement: prove \(\mathrm{Fav}(\mathcal K_n)=O(n^{-p})\) for some \(p>1/4\).
-- Status: UNCLEAR (claimed solved, machine-checked in Lean 4/Mathlib; unrefereed, with no refereed human-readable paper).
+- Status: SOLVED (preprint), since 2026-12-21; see the last two lines of this block. Earlier: UNCLEAR (claimed solved, machine-checked in Lean 4/Mathlib; unrefereed, with no refereed human-readable paper).
 - Evidence:
   - Source: [public code repository] (Yongxi Lin; README: informal manuscripts written with an AI tool, Lean proof produced by AI agents; Sept 2026).
   - Theorem `Favard.favard_le_rpow_beyond_quarter : ∃ C > 0, ∀ n : ℕ, 1 ≤ n → favardLength n ≤ C * (n : ℝ) ^ (-(156307 / 625000 : ℝ))`. Here \(156307/625000=0.2500912\).

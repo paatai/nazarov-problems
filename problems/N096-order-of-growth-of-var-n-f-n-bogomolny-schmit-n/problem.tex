@@ -37,7 +37,9 @@ PDF).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial:
 $c\,n\le\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all large $n$, with absolute constants $c>0$ and $C$
 (before: $n^\sigma$ with a small unquantified $\sigma>0$, and $n^{4-2/15}$). For the components of diameter at most $\rho/n$, with a fixed
-$\rho>2j$ ($j=2.404\ldots$ the first zero of $J_0$), the variance of their number lies between $c_\rho n^2$ and $C_\rho n^2\log n$. Two papers on
+$\rho>2j$ ($j=2.404\ldots$ the first zero of $J_0$), the variance of their number lies between $c_\rho n^2$ and $C_\rho n^2\log n$. For every regular ensemble
+$(f_L)$ of \cite{NS20} with decay exponent $\gamma$, $\operatorname{Var}N(f_L)$ is at least $cL^{2\gamma}$ if $\gamma<1$, $cL^2/\log L$ if $\gamma=1$, and $cL^2$ if
+$\gamma>1$ (before: $L^\sigma$ with an unquantified $\sigma>0$). Two papers on
 earlier upper bounds ($n^{7/2}$ and $n^{10/3+\gamma}$), each final (passed two independent paper audits). Also a sufficient condition for a lower bound $n^{2-4\varepsilon}$ (conditional
 remark; whether the condition holds is open) --- see the section \emph{Our progress} below.
 
@@ -99,13 +101,13 @@ whether a CLT holds in this case.''
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial results: a lower and an upper bound for $\operatorname{Var}N(f_n)$, and the
-variance of the number of small components.
+verified (passed hostile audit and blind reconstruction) --- partial results: a lower and an upper bound for $\operatorname{Var}N(f_n)$, the
+variance of the number of small components, and a lower bound for every regular ensemble.
 
 \begin{quote}
 \textbf{Theorem 1 (lower bound).} There are $c>0$ and $n_0$ such that $\operatorname{Var}N(f_n)\ge c\,n$ for all $n\ge n_0$. The same holds
-for the number of nodal domains. So for the spherical harmonics goal (b) holds with $\sigma=1$. (General regular ensembles are not treated, and
-no values of $c$ and $n_0$ are given.)
+for the number of nodal domains. So for the spherical harmonics goal (b) holds with $\sigma=1$. (For regular ensembles see
+Theorem~4. No values of $c$ and $n_0$ are given.)
 \end{quote}
 \emph{Idea of the proof of Theorem 1.} In law, $f_n=\alpha u+\delta v$ with independent copies $u,v$ of $f_n$, $\alpha^2+\delta^2=1$ and
 $\delta=c_1/n$. Condition on $u$. Consider the saddles $p$ of $u$ with $\frac\delta2\le\alpha|u(p)|\le\delta$ at which one of the two ways to
@@ -222,6 +224,37 @@ pivotal-jump bound, two-point Kac--Rice estimates and the decay of Legendre corr
 $\operatorname{Var}N/n^2\approx0.12$--$0.13$ for $n\le160$ (numerical evidence only).
 
 \begin{quote}
+\textbf{Theorem 4 (regular ensembles).} Let $(f_L)$ be a regular Gaussian ensemble in the sense of \cite{NS20} (see the precise restatement
+above), with covariance kernel $K_L$ and decay exponent $\gamma>0$, and let $Q_L=\int_{\mathbb S^2(L)}K_L(x_0,y)^2\,dy$. There are $c>0$ and $L_0$ such
+that
+\[
+\operatorname{Var}N(f_L)\ge\frac{c\,L^2}{1+Q_L}\qquad(L\ge L_0).
+\]
+Consequently $\operatorname{Var}N(f_L)\ge cL^{2\gamma}$ if $\gamma<1$, $\ge cL^2/\log L$ if $\gamma=1$, and $\ge cL^2$ if $\gamma>1$. So goal (b) holds for
+every regular ensemble, with an explicit exponent. The same bound holds for ensembles with $f_L(-x)=\pm f_L(x)$ whose covariance satisfies the decay
+condition up to the antipodal symmetry, $|k_L(d)|\lesssim(1+\min(d,\pi L-d))^{-\gamma}$; for the spherical harmonics ($L=\sqrt{n(n+1)}$, $\gamma=\frac12$,
+$Q_L=4\pi L^2/(2n+1)$) it is Theorem~1 again. No values of $c$ and $L_0$ are given, and no upper bounds are claimed.
+\end{quote}
+The bound depends on the correlations only through $Q_L$. For the normalised sum of all spherical harmonics of degree between $aL$ and $L$,
+with independent standard Gaussian coefficients and a fixed $0\le a<1$, the decay exponent is $\gamma=1$ because of the antipodal point, but $Q_L$ is bounded, and
+the bound is $cL^2$ (see also item (7) on the sheet of problem N094).
+
+\smallskip\noindent\emph{Idea of the proof of Theorem 4.} The method is that of Theorem 1, now with $\delta=c_1/(1+Q_L)$ and $\tau=(\delta L^2)^{-1/2}$: in law
+$f_L=\alpha u+\delta v$, and the law of $v$ is changed at the saddles $p$ of $u$ with $\frac\delta2\le\alpha|u(p)|\le\delta$ at which a small loop can be cut off. The
+gain is at least $c\,(\delta L^2)^{1/2}$, and the mean number of all other changes of the topology is at most
+$C\delta(L^2Q_L)^{1/2}\le C\sqrt{c_1}\,(\delta L^2)^{1/2}$. Two points are different. First, that such saddles have a positive density is shown by
+compactness: every limit of $f_L$ in discs of fixed radius is an isotropic Gaussian field on $\R^2$ whose spectral measure charges circles with radii in
+a fixed compact subset of $(0,\infty)$, and one such circle is enough for the local construction. Second, $\delta$ need not tend to $0$ (it is of constant
+order if $\gamma>1$), so an error of order $\delta$ for each saddle would exceed the gain $c\tau$. Therefore the changes near these saddles are counted with
+the Kac--Rice formula with signs, in which every term has the factor $\tau$. The bound is of the order of (trace)$^2$/(Hilbert--Schmidt norm)$^2$ for the
+covariance operator; this ratio is at most the dimension of the space of functions in which $f_L$ lives. There is a second, independent proof, with the operator
+$B$ of the second proof of Theorem~1 and the same compactness argument.
+
+\smallskip\noindent\emph{Credit for Theorem 4.} The notion of a regular ensemble, the lower bound $L^\sigma$ with an unquantified $\sigma>0$, and the
+compactness argument for the local limits are due to Nazarov and Sodin \cite{NS20}; for the method see the credit for Theorem~1. New as far as we can
+tell: the explicit bound for all regular ensembles.
+
+\begin{quote}
 \textbf{Remark} (a sufficient condition for the lower half of the conjecture; conditional). Let $P_n$ be the
 Legendre polynomial, $e\in\mathbb S^2$, and for $s>0$ let $D_n(s)=\E N\bigl(f_n+sP_n(\langle\cdot,e\rangle)\bigr)-\E N(f_n)$. There is an absolute
 constant $C$ such that
@@ -260,17 +293,19 @@ which has the exact leading term of the variance \cite{Wig10}.
 $\operatorname{Var}N(f_n)$ we only have the bounds $c\,n$ and $C\,n^{5/2}$; already a lower bound $n^\sigma$ with some $\sigma>1$ is
 open. What is missing is a control of the number of the components of diameter much larger than $1/n$; for the upper half of the conjecture the bound $m_n(L)\le C_\varepsilon L^{1/2+\varepsilon}$ for
 every $\varepsilon>0$ would be enough. For the random plane wave, the local limit of $f_n$, a lower bound of order $R^2$ would follow from a non-zero second variation of the Nazarov--Sodin
-constant at the uniform spectral measure (sheet of problem N225, item (14)); nothing follows for $f_n$ itself. Also open is goal (b) for general regular ensembles.
+constant at the uniform spectral measure (sheet of problem N225, item (14)); nothing follows for $f_n$ itself. For general regular ensembles
+the true order of the variance is open; Theorem~4 is a lower bound only.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\smallskip\raggedright\noindent Audit records: for Theorems 1 and 2 and for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}; for Theorem 3 and the reduction,
+{\smallskip\raggedright\noindent Audit records: for Theorems 1, 2 and 4 and for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}; for Theorem 3 and the reduction,
 \texttt{targets/nodal-variance-cubic/AUDIT.md}; for the bound
 $n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$, \texttt{targets/nodal-variance/AUDIT.md}. There are two independent complete
 proofs of each theorem: for Theorem 1 in \texttt{constructor\_A5.md} and \texttt{blind\_reconstruction\_G.md} (Section~6) of the folder \texttt{targets/nodal-variance-lower/}; for Theorem 2
 in \texttt{constructor\_A3.md} and \texttt{blind\_reconstruction\_C.md} of the same folder, the upper bound with the factor $\log n$
 in \texttt{blind\_reconstruction\_C.md} (Section~4) and in \texttt{audit\_hostile\_C.md} (Section~3); for Theorem 3 in \texttt{blind\_reconstruction\_B.md} of the
-folder \texttt{targets/nodal-variance-cubic/} and in \texttt{targets/nodal-large-components/audit\_lead\_variance.md} (Section~2).\\
+folder \texttt{targets/nodal-variance-cubic/} and in \texttt{targets/nodal-large-components/audit\_lead\_variance.md} (Section~2); for Theorem 4 in \texttt{constructor\_A7.md} and
+\texttt{blind\_reconstruction\_G.md} of the folder \texttt{targets/nodal-variance-lower/}.\\
 Papers: Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random
 spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$} (\texttt{paper/nodal-concentration/main.pdf}, version~1.1, 19~pp.; paper final,
 passed two independent paper audits); Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal

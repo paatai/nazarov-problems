@@ -1,4 +1,5 @@
-"""Independent verification of the computed pair (d=3): K_1, K_2=K_zeta from the stored coefficients.
+"""Independent verification of the computed pair (d=3): K_1, K_2=K_zeta from the coefficients stored by
+   t4_pair.py 3 0.65 0.2 5 10 38 160 90 1e-7,2e-7,4e-7 1e-4   (run it first).
 (i) M on a finer set of directions with another quadrature; (ii) areas of plane sections by radial integration in R^3, maximized over t;
 (iii) projections from the curvature density; (iv) size of the difference of the bodies, comparison with a perturbation outside the kernel."""
 import numpy as np, pickle
@@ -50,4 +51,4 @@ for s in (.3, .6):
 print('(iii) P: density difference f_2-f_1 must be odd: ', end='')
 pr.set(c); y = pr.g; p, q, _ = pr.pqX(y); pm, qm, _ = pr.pqX(-y); b = pr.b; o = pqX(b, y); om = pqX(b, -y)
 print('max |even part| = %.1e, max |odd part| = %.1e' % (np.max(np.abs(p*q+pm*qm-o[0]*o[1]-om[0]*om[1])), np.max(np.abs(p*q-pm*qm-o[0]*o[1]+om[0]*om[1]))))
-print('(iv) H_2-H_1 at y=1, .8, .7, 0, -.8, -1:', ' '.join('%+.2e' % v for v in [np.interp(.0, [0], [0])] ) if False else ' '.join('%+.2e' % (sg*0+np.interp(yy, pr.g, pr.tab[sg][3])) for sg, yy in ((1, 1.), (1, .8), (1, .7), (-1, .7), (-1, .8), (-1, 1.))), '(H_2=H_1 for |y|<=y0)')
+print('(iv) H_2-H_1 at y=1, .8, .7, -.7, -.8, -1:', ' '.join('%+.2e' % np.interp(abs(yy), pr.g, pr.tab[1 if yy > 0 else -1][3]) for yy in (1., .8, .7, -.7, -.8, -1.)), '(H_2=H_1 for |y|<=y0)')

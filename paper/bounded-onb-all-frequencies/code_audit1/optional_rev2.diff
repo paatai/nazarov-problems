@@ -1,0 +1,63 @@
+--- a/main.tex
++++ b/main.tex
+@@ -159,10 +159,10 @@
+ 
+ Uniformly bounded orthonormal bases have been studied in particular for spaces of polynomials on spheres. Rudin asked whether the homogeneous holomorphic polynomials of degree $k$ in $d$ variables have orthonormal bases, in $L^2$ of the unit sphere of $\C^d$, that are bounded uniformly in $k$. Bourgain constructed such bases for $d=2$ \cite{Bo1} and for $d=3$ \cite{Bo2}; two recent unrefereed preprints construct them for all $d$ \cite{GFR,WZZ}. For the holomorphic sections of the $k$-th power of a positive line bundle over a compact K\"ahler manifold, Shiffman \cite{Sh} found orthonormal systems that are bounded uniformly in $k$ and whose number of elements is at least $\beta$ times the dimension, with a fixed $\beta>0$, and he conjectured that there are such bases. Marzo and Ortega-Cerd\`a \cite{MOC} obtained every $\beta<1$, for these spaces and for the polynomials of degree at most $k$ on a real sphere; for the latter an unrefereed preprint of Dai and Ran \cite{DR} contains full bases. All these constructions use the structure of the spaces. Theorem~\ref{thm:flat} uses only a Bessel inequality for the functionals that have to be bounded on the basis, but it gives only the existence of the basis. In Section~\ref{ss:spaces} we apply it to holomorphic sections and confirm the conjecture of Shiffman. Sah, Sawhney and Zhao \cite{SSZ} showed that for eigenspaces of Cayley graphs with $n$ vertices a loss of almost $(\log n)^{1/2}$ can be necessary. For infinite-dimensional subspaces of $L^2(\mu)$, $\mu$ a probability measure, Ovsepian and Pe\l czy\'nski \cite{OP} characterized the existence of a uniformly bounded orthonormal basis. The use of Haar matrices in Section~\ref{ss:absorption} is due to Olevskii; see also \cite{OP}.
+ 
+-As far as we know, Theorems~\ref{thm:main}, \ref{thm:cut} and~\ref{thm:flat}, Corollaries~\ref{cor:answer} and~\ref{cor:local}, Propositions~\ref{prop:expweight}, \ref{prop:bad} and~\ref{prop:sections}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
++As far as we know, Theorems~\ref{thm:main}, \ref{thm:cut} and~\ref{thm:flat}, Corollaries~\ref{cor:answer} and~\ref{cor:local}, Propositions~\ref{prop:expweight}, \ref{prop:bad}, \ref{prop:single} and~\ref{prop:sections}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
+ 
+ \subsection{Questions}\label{ss:open}
+-The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter is necessary. \emph{Is there an absolute constant $C$ such that $\sum_{j=1}^N\sup_Jd\,|v_j|^2\le CN$ for all $Z$ and $J$ and for every orthonormal basis $v_1,\dots,v_N$ of $H(Z)\subset L^2(J)$ that consists of eigenvectors of the operator $\frac12(D+D^*)$?}
++The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem. The Haar matrices, or another change of the basis, are necessary in our proof: single eigenfunctions of the operators $\frac12(D+D^*)+sQ$ can be as large as \eqref{eq:nikolskii} permits, also for real frequencies (Proposition~\ref{prop:single}). We do not know whether the average over the parameter is necessary. \emph{Is there an absolute constant $C$ such that $\sum_{j=1}^N\sup_Jd\,|v_j|^2\le CN$ for all $Z$ and $J$ and for every orthonormal basis $v_1,\dots,v_N$ of $H(Z)\subset L^2(J)$ that consists of eigenvectors of the operator $\frac12(D+D^*)$?}
+ 
+ \section{Proof of Theorem~\ref{thm:main}}\label{s:main}
+ 
+@@ -380,6 +380,47 @@
+ So $\sup_I|u_j|^2\ge(N-1)/(8N^{1/2})\ge N^{1/2}/16$ for some $j$.
+ \end{proof}
+ 
++\subsection{Single eigenfunctions}\label{ss:single}
++The average over $j$ in \eqref{eq:goods} cannot be replaced by a bound for every $j$, not even for real frequencies and for a particular $s$. So the absorption in the proof of Theorem~\ref{thm:main} cannot be omitted.
++
++\begin{proposition}\label{prop:single}
++There are an integer $m\ge1$ and a number $c>0$ with the following property. Let $\Xi$ consist of the numbers $2\pi j$, $1\le j\le n$, each with multiplicity $m$, and let $J=(0,L)$ with $L=m+\frac12$. If $n$ is sufficiently large, then for every $s\in[0,1]$ and for every normalized eigenfunction $v$ of $A_s$ that belongs to the largest eigenvalue of $A_s$ there is a point $x\in J$ with $d(x)\ge\frac12$ and $|v(x)|\ge c\,n^{1/2}$.
++\end{proposition}
++
++Here $N=\#\Xi=mn$. So this is the largest order that \eqref{eq:nikolskii} permits. By a limit one gets examples with simple frequencies.
++
++\begin{proof}
++In this proof $c$ and $C$ depend only on $m$; in the end $m$ will be an absolute constant. The functions in $H=H(\Xi)$ have the form $f=\sum_{j=1}^np_j(x)e^{2\pi ijx}$ with polynomials $p_j$ of degree less than $m$. For fixed $x\in\R$ the numbers $f(x+i)$, $i\in\Z$, are the values of a polynomial of degree less than $m$ in $i$. Hence
++\begin{equation}\label{eq:difference}
++\sum_{i=0}^m(-1)^i\binom mif(x+i)=0\qquad(x\in\R).
++\end{equation}
++Let $|f|_*$ be the Euclidean norm of the vector of all coefficients of the polynomials $p_1,\dots,p_n$. We have
++\begin{equation}\label{eq:coeff}
++c\,|f|_*\le\|f\|\le C\,|f|_*,\qquad|f(x)|\le C\,n^{1/2}|f|_*\quad(0\le x\le L).
++\end{equation}
++The last inequality is clear. For the first two write $f(x+i)=\sum_{k<m}(x+i)^kP_k(x)$ with trigonometric polynomials $P_k$ of period $1$; the coefficients of $P_0,\dots,P_{m-1}$ are those of the $p_j$. For $0\le x\le1$ the Vandermonde matrix that belongs to $x,x+1,\dots,x+m-1$ and its inverse are bounded. As $(0,m)\subset J\subset(0,m+1)$, \eqref{eq:coeff} follows by integration over $x\in(0,1)$.
++
++\emph{The largest eigenvalue.} We show that for a suitable $m$ the largest eigenvalue $\lambda$ of $A_s$ is at least $(2\pi+c)n$ for all $s\in[0,1]$, if $n$ is large. For $h\in C_c^\infty(-1,0)$ let $U_h(y)=\int h(\xi)e^{2\pi i\xi y}d\xi$. There is an $h$ such that $U=U_h$ satisfies $\int_0^\infty\im(U'\bar U)\,dy>0$. Indeed, the function $e^{(2\pi i-1)y}$ satisfies this inequality, and the restrictions of the functions $U_h$ to $(0,\infty)$ are dense in the Sobolev space $H^1(0,\infty)$: if $g\in H^1(0,\infty)$ is orthogonal to all of them, then the function $\int_0^\infty(\bar g+2\pi i\xi\bar g')e^{2\pi i\xi y}dy$ of $\xi$ vanishes on $(-1,0)$; divided by $\xi+i$ it belongs to the Hardy space $H^2$ of the upper half-plane, so it vanishes identically; hence $g$ is orthogonal to the restrictions of all $U_h$ with $h\in C_c^\infty(\R)$, and $g=0$. We fix $h$. Let $T$ be the polynomial of degree less than $m$ with $T(i)=(-1)^{i-1}\binom mi$ for $1\le i\le m$, and let
++\[
++u(x)=\frac1n\sum_{0<l<n}h(-l/n)\,e^{-2\pi ilx},\qquad f(x)=T(x)\,e^{2\pi inx}u(x),\qquad W(x)=\sum_{i:\,x+i\in J}T(x+i)^2\quad(0<x<1).
++\]
++Then $f\in H$. Since $T$ is real, $Q_a,Q_b\ge0$ and $s\ge0$,
++\[
++\ip{A_sf}f\ge\re\ip{Df}f=\int_JT^2\bigl(2\pi n|u|^2+\im(u'\bar u)\bigr)dx=2\pi n\|f\|^2+\int_0^1W\im(u'\bar u)\,dx .
++\]
++By Poisson's summation formula $u(x)=\sum_{k\in\Z}U(n(x+k))$. As $U$ is a Schwartz function, $\int_0^1W\im(u'\bar u)\,dx$ tends for $n\to\infty$ to
++\begin{equation}\label{eq:limitform}
++W_+\int_0^\infty\im(U'\bar U)\,dy+W_-\int_{-\infty}^0\im(U'\bar U)\,dy ,
++\end{equation}
++and $n\|f\|^2=n\int_0^1W|u|^2dx$ tends to the same expression with $|U|^2$ in place of $\im(U'\bar U)$. Here $W_+=W(0+)=\sum_{i=0}^mT(i)^2$ and $W_-=W(1-)=\sum_{i=1}^mT(i)^2=\sum_{i=1}^m\binom mi^2=\binom{2m}m-1$. By \eqref{eq:difference} for $T$, $T(0)=\sum_{i=1}^m\binom mi^2=W_-$. So $W_+=W_-^2+W_-=\binom{2m}mW_-$. If $m$ is large enough, then \eqref{eq:limitform} is positive. We fix such an $m$. Then $\ip{A_sf}f\ge(2\pi+c)n\|f\|^2$ for all large $n$ and all $s\in[0,1]$.
++
++\emph{The eigenfunction.} Let $v=\sum_jp_je^{2\pi ijx}$ be as in the proposition. By \eqref{eq:As}
++\[
++(\lambda-D)v=\bigl(s+\tfrac i2\bigr)v(L)\,k_b+\bigl(s-\tfrac i2\bigr)v(0)\,k_a\qquad(a=0,\ b=L),
++\]
++and $(\lambda-D)v=\sum_j\bigl((\lambda-2\pi j)p_j+ip_j'\bigr)e^{2\pi ijx}$. So $|(\lambda-D)v|_*\ge(cn-m)|v|_*$, and by \eqref{eq:coeff} $\|(\lambda-D)v\|\ge cn$ for large $n$. On the other hand, $\|k_a\|^2=K(0,0)$ and $\|k_b\|^2=K(L,L)$ are at most $Cn$ by \eqref{eq:coeff}. It follows that $|v(0)|+|v(L)|\ge cn^{1/2}$. By \eqref{eq:difference} for $x=0$ and for $x=\frac12$, $v(0)$ is a linear combination of $v(1),\dots,v(m)$, and $v(L)$ is a linear combination of $v(\frac12),v(\frac32),\dots,v(m-\frac12)$, with coefficients that depend only on $m$. So $|v(x)|\ge cn^{1/2}$ at one of these points, and all of them satisfy $d(x)\ge\frac12$.
++\end{proof}
++
+ \section{Where a frequency set can be cut}\label{s:obstacle}
+ 
+ In this section $\Xi$ is a frequency set, $N=\#\Xi$, and $a>0$. We write $z=x+iy$ and

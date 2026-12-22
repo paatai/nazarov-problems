@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 110, PARTIALLY SOLVED: 46, UNCLEAR: 23, SOLVED: 77 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 14, SOLVED: 81 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
@@ -130,10 +130,14 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | ATT-kns-schwartz-convergent-interpolation | / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs | PARTIALLY SOLVED | N163: answered |
 | ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED | N196: answered |
 | ATT-nazarov-sodin-nodal-component-questions | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | PARTIALLY SOLVED | N225: partial |
+| ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | PARTIALLY SOLVED | N084: partial |
 | ATT-nsv-allocation-basin-neighbours | / P037-Q3 / P037-Q5: Mean number of neighbouring basins ($8/3$) and of basins at a maximum ($8$) | PARTIALLY SOLVED | N065: answered (disproved); N067: partial |
 | P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED | N125: partial |
 | P004-Q4 | Havin's question: log-integrability for Zygmund-lacunary spectra | PARTIALLY SOLVED | N128: answered (disproved) |
 | P011-Q1 | two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent? | PARTIALLY SOLVED | N004: answered |
+| P024-Q1 | operators that almost intertwine two singular unitary operators | PARTIALLY SOLVED | N013: partial |
+| P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | PARTIALLY SOLVED | N149: partial |
+| P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | PARTIALLY SOLVED | N084: partial |
 | P037-Q3 | / P067-Q11 (first part): $\mathbb EN_z=8/3$ | PARTIALLY SOLVED | N065: answered (disproved); N067: partial |
 | P037-Q5 | / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails | PARTIALLY SOLVED | N067: partial; N065: answered (disproved) |
 | P039-Q2 | Sharpness of the KNV double-exponential gradient bound for critical SQG | PARTIALLY SOLVED | N165: partial |
@@ -169,30 +173,22 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED | N100: partial |
 | P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED | N163: answered |
 | P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED | N121: partial |
+| P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | PARTIALLY SOLVED | — |
 | W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | PARTIALLY SOLVED | N234: partial |
-| ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | UNCLEAR | N084: partial |
 | P009-Q2 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | UNCLEAR | N002: answered |
 | P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR | — |
 | P018-Q2 | is solvability of the (interpreted) Bellman equation necessary or sufficient? | UNCLEAR | N012: answered |
 | P022-Q1 | Bounding the Bang degree by the degree or by the Bernstein degree | UNCLEAR | N143: answered |
 | P022-Q2 | Calculus of the Bang degree | UNCLEAR | N144: answered |
 | P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR | N145: answered |
-| P024-Q1 | operators that almost intertwine two singular unitary operators | UNCLEAR | N013: partial |
 | P026-Q2 | Disc version with capacity | UNCLEAR | N147: answered |
 | P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR | N148: answered |
-| P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | UNCLEAR | N149: partial |
-| P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR | N084: partial |
 | P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | N150: answered |
-| P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | UNCLEAR | — |
 | P047-Q2 | Bernoulli factories with a finite α-th moment of the number of tosses | UNCLEAR | N186: partial |
 | P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
-| P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | UNCLEAR | — |
-| P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR | — |
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | N092: partial |
 | P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | N028: partial |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
-| P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | UNCLEAR | — |
-| W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR | — |
 | ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | SOLVED | — |
 | ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | SOLVED | — |
 | ATT-lyons-nazarov-measurable-chromatic-free-group | Measurable chromatic number of the free-group shift graph | SOLVED | — |
@@ -225,9 +221,12 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | SOLVED | — |
 | P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | SOLVED | — |
 | P044-Q3 | Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$? | SOLVED | — |
+| P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | SOLVED | — |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | SOLVED | — |
 | P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED | — |
+| P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | SOLVED | — |
 | P052-Q2 | Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)? | SOLVED | — |
+| P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | SOLVED | — |
 | P055-Q1 | symmetric Mahler conjecture | SOLVED | — |
 | P058-Q5 | Furstenberg's projection question for the one-dimensional Sierpiński gasket | SOLVED | — |
 | P060-Q1 | / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture) | SOLVED | — |
@@ -268,6 +267,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | P137-Q6 | Lutwak's question IK = cK | SOLVED | — |
 | P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED | — |
 | P142-Q2 | Convergence time to the p-harmonic extension with boundary | SOLVED | — |
+| W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | SOLVED | — |
 | W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | SOLVED | — |
 | W001-Q8 | Is every F_σδ subset of the circle a set of convergence of a power series? | SOLVED | — |
 
@@ -701,7 +701,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### ATT-nps-higher-dim-positivity-volume / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$
 - Statement: For $n\ge3$ and $u$ harmonic in the unit ball $\mathbb B\subset\mathbb R^n$ with $u(0)=0$, what is the optimal lower bound for $\operatorname{Vol}(\{u>0\}\cap\mathbb B)$ in terms of the doubling exponent $\beta(\mathbb B,u)$ (NPS 2005, §7.4)? Carleman's method gives $c\beta^{-(n-1)}$.
-- Status: UNCLEAR (claimed solved in an unrefereed September 2026 preprint)
+- Status: PARTIALLY SOLVED (preprint; the question on harmonic functions is solved), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved in an unrefereed September 2026 preprint)
 - Evidence:
   - Zhehui Wang, arXiv:2609.11444 v2 (22 Sep 2026; still the latest version on 2026-12-06), claims that $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$ and that this order is sharp.
   - The paper discloses principal AI assistance (C2). It has no citations (OpenAlex W7212268871: 0), no review and no independent check.
@@ -1451,7 +1451,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P024-Q1: operators that almost intertwine two singular unitary operators
 - Statement: For unitary U1, U2 with purely singular spectra, describe the bounded Z with ZU1 − U2Z compact (or of rank one); this is a "singular" substitute for wave operators.
-- Status: UNCLEAR (open-ended research direction).
+- Status: PARTIALLY SOLVED, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (open-ended research direction).
 - Evidence (related, rank-one/Clark-model case):
   - C. Liaw and S. Treil, "Clark model in the general situation", J. Anal. Math. 130 (2016) 287–328, DOI 10.1007/s11854-016-0038-4.
   - Liaw and Treil, "Regularizations of general singular integral operators", Rev. Mat. Iberoam. 29 (2013) 53–74, DOI 10.4171/rmi/712.
@@ -1564,7 +1564,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P028-Q1: Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩
 - Statement: For two-sided Jacobi matrices J = J₀ + dJ (J₀ = S + S*) and a nonnegative polynomial A, characterize the finiteness of the generalized (NPVY / Killip–Simon type) sum-rule functional by the quadratic condition ⟨A(J₀)dj, dj⟩ < ∞ together with suitable ℓ^p conditions on dj. This would be a Jacobi analogue of Simon's conjecture for OPUC.
-- Status: UNCLEAR. The question is vague, and the OPUC conjecture it imitates is false in general. No Jacobi-matrix characterization of this quadratic-form type has been found.
+- Status: PARTIALLY SOLVED, since 2026-12-21; see the last two lines of this block. Earlier: UNCLEAR (the question is vague, and the OPUC conjecture it imitates is false in general; no Jacobi-matrix characterization of this quadratic-form type had been found).
 - Evidence:
   - Simon's OPUC conjecture was disproved by M. Lukic, "On a conjecture for higher-order Szegő theorems", Constr. Approx. 38 (2013), arXiv:1210.6953. The counterexample has critical points {0, π} with multiplicities (2, 1) and α_n = (1+(−1)^n)/(3(n+1)^{1/4}). Lukic replaced it with a decomposition conjecture.
   - Lukic 2013, verbatim: "Necessary and sufficient conditions … have been proved by Denisov–Kupin, following work of Nazarov–Peherstorfer–Volberg–Yuditskii for Jacobi matrices. However, these conditions are in a more complicated form which hasn't been successfully related to conditions such as those discussed here. For Jacobi matrices, analogs of the cases Σm_k=1,2 have been proved by Laptev–Naboko–Safronov and Kupin."
@@ -1755,14 +1755,14 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P034-Q4: Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$)
 - Statement: For $n\ge3$, find the order of $\Phi_n(\beta)=\inf\{\operatorname{Vol}(\{u>0\}\cap\mathbb B):u$ harmonic in $\mathbb B\subset\mathbb R^n$, $u(0)=0$, $\beta(\mathbb B,u)\le\beta\}$. Is it $\gtrsim1/\log\beta$, or at least $\beta^{-o(1)}$? The entry also asks for the eigenfunction counterpart in higher dimensions.
-- Status: UNCLEAR (claimed solved in an unrefereed Sep 2026 preprint)
+- Status: PARTIALLY SOLVED (preprint; the question on harmonic functions is solved), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved in an unrefereed Sep 2026 preprint)
 - Evidence: Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444 v2 (22 Sep 2026). The paper discloses AI assistance ("principally an AI tool"); the author states he verified all proofs. Claimed result (Theorem 1.6 of v2): for $n\ge3$ and $B=B(p,1)$, every nonzero harmonic $u$ on $B$ with $u(p)=0$ satisfies $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$, where $\mathcal N=\log_2(\sup_B|u|/\sup_{B/2}|u|)$, and this order is attained (the abstract states both main results for $u$ harmonic on $4B$). After rescaling and using monotonicity of the doubling index, this gives $\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$. That would confirm NPS's belief that $\beta^{-(n-1)}$ is far from sharp, but the answer is not $1/\log\beta$ when $n\ge3$. The same paper claims (Theorem 1.4 of v2) $\mathcal H^{n-1}(\{u=0\}\cap2B)\ge c_n\mathcal N$ for $u$ harmonic on $4B$ with $u(p)=0$ (and $\mathcal N\le C_n(1+\mathcal H^{n-1}(\{u=0\}\cap2B))$ without the condition $u(p)=0$), which is Conjecture 1.3 of Logunov–Priya–Sartori (CPAM 2024, arXiv:2303.07165). Greilhuber, Logunov and Sodin are thanked for pointing out the positivity-set extension. No citing works, zbMATH review or independent check found. The eigenfunction counterpart in dimension $\ge3$ is not addressed (reference bound: Mangoubi, Comm. PDE 33 (2008), ratio $\gtrsim\lambda^{-(n-1)/2}$).
 - Most recent confirmation of openness: before Wang, NPS §7.4 ("we believe that this estimate is very far from being sharp"); no 2023–2026 statement of openness found. The eigenfunction version is open by default (nothing found).
 - Best known results now: claimed $\Phi_n(\beta)\asymp(\log\beta)^{1-n}$ (Wang 2026); refereed $\Phi_n(\beta)\gtrsim\beta^{-(n-1)}$ (Carleman-type, NPS); eigenfunctions in dimension $n\ge3$: ratio $\gtrsim\lambda^{-(n-1)/2}$ (Mangoubi 2008).
 - Searches done: P034 citing works (55); arXiv `ti:"volume of a local nodal domain"` 1; zbMATH "local asymmetry eigenfunctions" 3; WebSearch "harmonic function positivity set volume doubling index higher dimensions Nazarov Polterovich Sodin question answered" (5, found Wang); arXiv listing and TeX source of 2609.11444 read. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (as a verification task); key difficulty=checking the frequency-layer argument of a 43-page AI-assisted preprint;
   suggested angle=verify Wang's positivity-set theorem (frequency layers plus the Donnelly–Fefferman small-cube estimate). Then pose and attack the eigenfunction analogue: is the ratio $\gtrsim(\log\lambda)^{1-n}$ on smooth $n$-manifolds?
-- 2026-12-22, 02:39 PT: **PARTIALLY SOLVED (preprint)**; the status line above is that of 2026-12-06. The question on harmonic functions is solved: Z. Wang, arXiv:2609.11444v2 (22 September 2026, unrefereed; automated assistance disclosed by the author), Theorem 1.6 and Proposition 6.6, $\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$ for every $n\ge3$. The complete proof was read line by line by two readers of this project, independently (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`); one quoted estimate is used in a more general form than printed, and both reports repair this completely; no other gap. The eigenfunction counterpart is not treated there. For real-analytic metrics the ratio is at least $a(\log\lambda)^{1-n}$ on all balls, and this order is optimal for the class (this project; sheet N084, `targets/positivity-volume-analytic/AUDIT.md`); for other smooth metrics it is open.
+- 2026-12-22, 02:39 PT: **PARTIALLY SOLVED (preprint)**. The question on harmonic functions is solved: Z. Wang, arXiv:2609.11444v2 (22 September 2026, unrefereed; automated assistance disclosed by the author), Theorem 1.6 and Proposition 6.6, $\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$ for every $n\ge3$. The complete proof was read line by line by two readers of this project, independently (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`); one quoted estimate is used in a more general form than printed, and both reports repair this completely; no other gap. The eigenfunction counterpart is not treated there. For real-analytic metrics the ratio is at least $a(\log\lambda)^{1-n}$ on all balls, and this order is optimal for the class (this project; sheet N084, `targets/positivity-volume-analytic/AUDIT.md`); for other smooth metrics it is open.
 - Our progress (verified, from `problems.yaml`): N084 — partial; see [sheet](problems/N084-optimal-lower-bound-for-vol-u-0-in-terms-of-doub/problem.pdf), `targets/positivity-volume-analytic/AUDIT.md`.
 
 ### P034-Q5: Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound
@@ -2214,7 +2214,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P046-Q2 / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data
 - Statement: Is there smooth initial data (periodic, or compactly supported with finite energy) for $\theta_t+u\cdot\nabla\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, whose solution develops a singularity in finite time?
-- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN)
+- Status: SOLVED (preprint), for periodic data, since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20), before that STILL OPEN
 - Claimed solution: L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version, December 2026, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon 2612.02082v1, 14 Dec 2026). Theorem 1.1: a C^∞ zero-average datum on 𝕋² whose smooth solution has finite maximal time of existence. Front page: "This article was produced using AI"; §1.3: "I have no intention to submit this paper for publication to a peer-reviewed journal." The Hexagon record says "Primarily AI-generated text", human understanding "some parts". Unrefereed; no independent check found as of 20 Dec 2026. Found by literature re-check batch G (`catalog/recheck/G.md`); PDF and record checked by the coordinator.
 - Evidence: No proof of blow-up and no proof of global regularity exists. All 2016–2026 blow-up results concern modified models: patches, half-plane gSQG at other parameters, forced equations, or 1D reductions. They are listed below.
 - Most recent confirmation of openness:
@@ -2442,7 +2442,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).
-- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN).
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20), before that STILL OPEN.
 - Evidence:
   - Lower bound: \(\mathrm{Fav}(\mathcal K_n)\gtrsim\log n/n\), Bateman–Volberg, Math. Res. Lett. 17 (2010) 959–967, doi 10.4310/MRL.2010.v17.n5.a12.
   - Refereed upper bound: \(C_\delta n^{-1/6+\delta}\), Nazarov–Peres–Volberg, St. Petersburg Math. J. 22 (2011), arXiv:0801.2942.
@@ -2470,7 +2470,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P052-Q3: Beating the \(n^{-1/4}\) barrier for the upper bound
 - Statement: prove \(\mathrm{Fav}(\mathcal K_n)=O(n^{-p})\) for some \(p>1/4\).
-- Status: UNCLEAR (claimed solved, machine-checked in Lean 4/Mathlib; unrefereed, with no refereed human-readable paper).
+- Status: SOLVED (preprint), since 2026-12-21; see the last two lines of this block. Earlier: UNCLEAR (claimed solved, machine-checked in Lean 4/Mathlib; unrefereed, with no refereed human-readable paper).
 - Evidence:
   - Source: [public code repository] (Yongxi Lin; README: informal manuscripts written with an AI tool, Lean proof produced by AI agents; Sept 2026).
   - Theorem `Favard.favard_le_rpow_beyond_quarter : ∃ C > 0, ∀ n : ℕ, 1 ≤ n → favardLength n ≤ C * (n : ℝ) ^ (-(156307 / 625000 : ℝ))`. Here \(156307/625000=0.2500912\).
@@ -2528,7 +2528,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P054-Q1: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density
 - Statement: Is there an absolute C such that, for all N and real ξ_1 < … < ξ_N, the space H = span{e^{iξ_j x}} on I = [0,1] has a weight w with C^{−1}1_I ≤ w ≤ C 1_{3I} and an L²(w)-orthonormal basis u_1, …, u_N of H with ‖u_j‖_{L^∞(I)} ≤ C for all j?
-- Status: STILL OPEN.
+- Status: STILL OPEN in the literature; solved by this project in the strongest form, see the last line of this block.
 - Evidence:
   - None of the 34 OpenAlex-listed citing works constructs such a basis or mentions the question. Titles were scanned, and the arXiv texts of Bernicot 1211.5218, Guo–Zorin-Kranich 2010.00812, Zorin-Kranich 1902.10577, Di Plinio–Ou 1510.06433 and Di Plinio 2611.02768 were grepped for "orthonormal basis", "uniformly bounded" and "Borwein".
   - The October 2026 solutions of Rudin's problem are in a different setting: homogeneous polynomials on complex spheres. They are F. Gonçalves, J. P. Ferreira, M. Radziwiłł, arXiv:2610.14160, and P. Wang, F. Zhang, Z. Zhu, arXiv:2610.29946.
@@ -3181,7 +3181,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P067-Q6: Exact constants in the Jancovici–Lebowitz–Manificat law
 - Statement: For $\alpha\in(\frac12,2]$ and $\delta>0$, show that $\lim_{r\to\infty}r^{-\varphi(\alpha)}\log\mathbb P\{|n(r)-r^2|>\delta r^\alpha\}$ exists and compute it, where $\varphi(\alpha)=2\alpha-1$ on $(\frac12,1]$ and $3\alpha-2$ on $[1,2]$.
-- Status: PARTIALLY SOLVED
+- Status: PARTIALLY SOLVED in the literature; solved by this project for every $\alpha\in[\frac12,2]$, see the last line of this block.
 - Evidence:
   - $\alpha=2$: Ghosh–Nishry CPAM 2019, Thm 6 (arXiv v2 numbering): $\mathbb P\{n(r)=\lfloor pr^2\rfloor\}=\exp(-Z_pr^4+O(r^2\log^2r))$ for each fixed $p\ne1$, where $Z_p=|\int_p^{q(p)}x\log x\,dx|$ and $p(\log p-1)=q(\log q-1)$.
     - The limit is then $-\min(Z_{1-\delta},Z_{1+\delta})$ (only $-Z_{1+\delta}$ if $\delta\ge1$).
@@ -4603,11 +4603,11 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P132-Q1: Is the boundary doubling index uniformly bounded in Lipschitz domains?
 - Statement: Let $B=B(x,R)$ be centred on $\partial\Omega$ with $\partial\Omega\cap B$ a Lipschitz graph, and let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B$. Is $\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ 0<r<R/16\}<\infty$?
-- Status: STILL OPEN (for $d\ge3$)
+- Status: STILL OPEN in the literature (for $d\ge3$); answered by this project, negatively for every $d\ge3$, see the last two lines of this block.
 - Evidence: The doubling index is bounded for $C^{1,\mathrm{Dini}}$ domains (Adolfsson–Escauriaza 1997; Kukavica–Nyström 1998; recalled in LMNN 2021) and for convex domains (Adolfsson–Escauriaza–Kenig 1995, monotone boundary frequency). For $C^1$ domains and Lipschitz domains with small constant, only $N_h(x_0,r)\lesssim r^{-a}$ is known, with $a\to0$ as the constant tends to 0 (LMNN, GAFA 31 (2021)). For quasiconvex Lipschitz domains only almost monotonicity is known (Zhu–Zhuge). Kenig–Zhao's non-Dini examples (arXiv:2212.01541) concern $\mathcal H^{d-2}$ of singular sets, not the doubling index. In $d=2$ the answer is yes for every Lipschitz, even chord-arc, domain: map conformally onto a half-disc, use Schwarz reflection, and use quasisymmetry of the boundary correspondence. That is my own remark; I did not find it stated, but it is the conformal method of Vita (Bull. LMS 58 (2026), arXiv:2405.04388).
 - Most recent confirmation of openness: Zhu & Zhuge, "Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains", Adv. Math. (2026), DOI 10.1016/j.aim.2026.111150, arXiv:2303.02046: "we prove the almost monotonicity of doubling index in quasiconvex domains. There is no obvious evidence showing that this property can be extended to more general domains." Original question (LMNN 2021): "We do not know if this is still true for Lipschitz domains."
 - Best known results now: bounded for $C^{1,\mathrm{Dini}}$ and convex domains (all $d$) and for all Lipschitz domains in $d=2$; bounded for polytopes, i.e. polyhedral Lipschitz domains of any Lipschitz constant (Y. Cai, J. Zhuge, "The sharp estimate of nodal sets for Dirichlet Laplace eigenfunctions in polytopes", arXiv:2403.00279 (2024), Lemma 4.1; found by the hostile audit of the N099 attack, 2026-12-08); at most $r^{-a}$ growth for $C^1$, small-constant Lipschitz and quasiconvex Lipschitz domains ($d\ge3$); nothing for general Lipschitz domains with large constant ($d\ge3$).
-- Update (2026-12-08, this project, verified; `targets/boundary-doubling-lipschitz/AUDIT.md`): bounded also at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat (any $d$, any Lipschitz constant; e.g. circular cones of every aperture and their complements). Still open for general Lipschitz, even $C^1$, domains in $d\ge3$.
+- Update (2026-12-08, this project, verified; `targets/boundary-doubling-lipschitz/AUDIT.md`): bounded also at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat (any $d$, any Lipschitz constant; e.g. circular cones of every aperture and their complements). General Lipschitz, even $C^1$, domains in $d\ge3$ were still open then; see the lines of 2026-12-22 below.
 - Searches done: arXiv `ti:"boundary unique continuation" OR ti:"unique continuation at the boundary"` 9, `au:Zhao_Zihui` 28, `all:"boundary uniqueness" OR all:"Lin conjecture" OR all:"conjecture of Lin"` 64 (newest 15 scanned); zbMATH "doubling index boundary" 29 and "boundary unique continuation Lipschitz" 97; OpenAlex full-text "doubling index at the boundary" 1 (irrelevant) and "boundary unique continuation" 66; P132 citing works (36); WebSearch "doubling index at the boundary Lipschitz domain bounded harmonic function open problem" (5); TeX sources of 2303.02046 and 2212.01541 read. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-low; key difficulty=without Dini control of the normal there is no monotonicity formula for the boundary frequency;
   suggested angle=look for a counterexample in $d=3$ in a $C^1$ non-Dini "slowly twisting cone" domain. With a non-summable twisting rate, the coupling between angular modes could pump the frequency upward; Dini summability is exactly what makes the Kukavica–Nyström argument work.
@@ -4807,7 +4807,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=the linearization at the disc of radius R is f ↦ f(θ+β) + f(θ−β) with cos β = 1/R. Its multiplier on frequency m is 2cos(mβ), so it is invertible when β/π = p/q with q odd, has an infinite kernel when q is even, and has small divisors when β/π is irrational;
   suggested angle=for q odd, try local uniqueness via the Poncelet map. For q even, look for a non-symmetric K whose tangent-chord function is even; then K and −K form a counterexample, consistent with BL's even-N condition.
 - 2026-12-22: **disproved by this project; still no answer in the literature** (sheet N116; two hostile audits and a blind reconstruction VALID, for general discs two complete readings; `targets/barker-larman-planar-2/AUDIT.md`). For every even N ≥ 4 and p < N/2 coprime to N there are C^∞ convex bodies K of positive curvature, arbitrarily C^k-close to the disc of radius sec(πp/N), that differ from their rotation by 2π/N but have the same chords on all tangent lines of the unit circle; so K₁ ≠ K₂ occurs near every disc of radius r ≥ 1, also near the unit disc. The suggestion above for q even was right: near the disc of radius 2/√3 (N = 6) the pair is (K, −K). Barker–Larman (2001), Conjecture 2, is false for n = 2; the full text of that paper was read. Counterexamples in ℝ³ (S. Chen) and ℝ⁴ (Haddad, arXiv:2612.32525), both unrefereed, compare a body with a ball. Searches of 21 and 22 December 2026: nothing on the plane. Open: pairs with analytic boundaries; a description of all pairs.
-- Our progress (verified, from `problems.yaml`): N116 — answered (disproved); see [sheet](problems/N116-the-planar-barker-larman-problem/problem.pdf), `targets/barker-larman-planar-2/AUDIT.md`.
+- 2026-12-22 (03:01 PT): **the counterexamples can have real-analytic boundaries** (sheet N116; hostile audit and blind reconstruction VALID; `targets/barker-larman-analytic/AUDIT.md`). In the statement of the previous line C^∞ can be replaced by real-analytic, for all even N ≥ 4 and p < N/2 coprime to N and near every disc of radius r ≥ 1. Status in the literature unchanged (no answer for the plane).
+- Our progress (verified, from `problems.yaml`): N116 — answered (disproved); see [sheet](problems/N116-the-planar-barker-larman-problem/problem.pdf), `targets/barker-larman-analytic/AUDIT.md`.
 
 ### P137-Q6: Lutwak's question IK = cK
 - Statement: For n ≥ 3, is every star body K ⊂ R^n with IK = cK for some c > 0 a centered Euclidean ball?
@@ -4927,7 +4928,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P140-Q1: the Blaschke–Lebesgue problem in dimensions n ≥ 3
 - Statement: For n ≥ 3, determine the minimum volume of a convex body of constant width w in R^n and the minimizers. For n = 3 this is Meissner's conjecture, that the minimizers are the Meissner bodies with volume (2/3 − (√3/4)·arccos(1/3))·π·w³ ≈ 0.419860·w³.
-- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN): n = 3 claimed, n ≥ 4 open
+- Status: PARTIALLY SOLVED (preprint): n = 3 solved, n ≥ 4 open, since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20: n = 3 claimed), before that STILL OPEN
 - Claimed solution for n = 3 (why UNCLEAR): M. Liu, "The minimum volume of a body of constant width in three dimensions", Zenodo preprint, DOI 10.5281/zenodo.25122121 (2026-12-12; also Hexagon 2612.01390v1), Theorem 1.1: Vol(K) ≥ (π/12)(8 − 3√3·arccos(1/3))·w³, equality exactly for the Meissner bodies. The record declares mixed human-written and AI-generated text; unrefereed; not independently checked. Further AI-generated items (Nov–Dec 2026): local minimality of Meissner bodies; the minimizer among tetrahedrally symmetric bodies; non-sharp n = 4 bounds. Not counted under the policy for AI-assisted claims.
 - Evidence:
   - Lower bounds in R³:
@@ -5041,7 +5042,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### W001-Q1: The positivity set of a harmonic polynomial in R^3 is not polynomially small
 - Statement: For every $d>0$, is there $c_d>0$ with $|\{x\in B:P(x)>0\}|\ge c_dN^{-d}$ for every harmonic polynomial $P$ on $\mathbb R^3$ of degree $N\ge1$ with $P(0)>0$ ($B$ the unit ball)?
-- Status: UNCLEAR (claimed solved by Zhehui Wang, arXiv:2609.11444, an unrefereed 2026 preprint that discloses AI assistance; same status as P034-Q4 in `openness/C2_nodal.md`)
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved by Zhehui Wang, arXiv:2609.11444, an unrefereed 2026 preprint that discloses AI assistance; same status as P034-Q4 in `openness/C2_nodal.md`)
 - Evidence:
   - Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444 (v1 10 Sep 2026, v2 22 Sep 2026; unrefereed; AI assistance disclosed).
     - Claimed theorem (Theorem 1.6 of v2): for $n\ge3$, $B=B(p,1)$, and nonzero harmonic $u$ on $B$ with $u(p)=0$ (the abstract states the hypothesis as harmonic on $4B$), $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$, where $\mathcal N=\log_2(\sup_B|u|/\sup_{\frac12B}|u|)$; the order is claimed optimal.
@@ -5070,7 +5071,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
   - Also the P034-Q4 block of `openness/C2_nodal.md` (55 citing works of P034 scanned there).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (not to be attacked: claimed solved, UNCLEAR by policy); key difficulty=no argument-principle tools in dimension 3;
   suggested angle=none (policy).
-- 2026-12-22, 02:39 PT: **SOLVED (preprint)**; the status line above is that of 2026-12-06. Z. Wang, arXiv:2609.11444v2 (22 September 2026, unrefereed; automated assistance disclosed by the author), Theorem 1.6 with $n=3$, and the reduction above (a zero $p$ with $|p|<\frac12$; $\mathcal N<2N$) give $|\{P>0\}\cap B|\ge c(\log(1+2N))^{-2}$, so the answer is yes for every $d>0$. The complete proof was read line by line by two readers of this project, independently (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`); one quoted estimate is used in a more general form than printed, and both reports repair this completely; no other gap. The priority is Wang's. This project has two later proofs (21 December 2026), one by the same scheme and one by a different method, and the exact order $(\log N)^{-2}$ (sheet N227; `targets/positivity-volume-analytic/AUDIT.md`). Nothing of the question remains open.
+- 2026-12-22, 02:39 PT: **SOLVED (preprint)**. Z. Wang, arXiv:2609.11444v2 (22 September 2026, unrefereed; automated assistance disclosed by the author), Theorem 1.6 with $n=3$, and the reduction above (a zero $p$ with $|p|<\frac12$; $\mathcal N<2N$) give $|\{P>0\}\cap B|\ge c(\log(1+2N))^{-2}$, so the answer is yes for every $d>0$. The complete proof was read line by line by two readers of this project, independently (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`); one quoted estimate is used in a more general form than printed, and both reports repair this completely; no other gap. The priority is Wang's. This project has two later proofs (21 December 2026), one by the same scheme and one by a different method, and the exact order $(\log N)^{-2}$ (sheet N227; `targets/positivity-volume-analytic/AUDIT.md`). Nothing of the question remains open.
 
 ### W001-Q10: Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)
 - Statement: For analytic $f:\mathbb D\to\overline{\mathbb D}$ that is not a rotation, does $\int_{\mathbb T}f(\zeta)^n\zeta^{-n}\,dm(\zeta)=[z^n]f^n$ tend to $0$? The page excludes only the identity, but other rotations are counterexamples.

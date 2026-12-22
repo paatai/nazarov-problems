@@ -1,8 +1,0 @@
-max|zeta| = 2.766e-05
-(i) 40 random directions x=1-<u,e>^2: max|M_{K_2}-M_{K_1}| = 5.3e-15;  for a changed zeta (coefficients modulated by 30%): 6.7e-09
-    shift of the maximal plane tau_2-tau_1: max 1.7e-06
-(ii) sections by radial integration in space (planes <v,u>=t), at the critical t of each body:
-    s=0.30: area K_1 3.1402924467108  area K_2 3.1402924467108  difference +1.2e-14;   K_2 at t+0.02: 3.139037 (smaller)
-    s=0.60: area K_1 3.1404723639318  area K_2 3.1404723639318  difference +2.2e-15;   K_2 at t+0.02: 3.139212 (smaller)
-(iii) P: density difference f_2-f_1 must be odd: max |even part| = 6.7e-16, max |odd part| = 1.0e-02
-(iv) H_2-H_1 at y=1, .8, .7, 0, -.8, -1: -6.85e-07 -5.24e-07 -4.05e-07 +4.04e-07 +5.23e-07 +6.87e-07 (H_2=H_1 for |y|<=y0)

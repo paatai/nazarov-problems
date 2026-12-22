@@ -97,3 +97,22 @@ L² (Ingham/Beurling) lower bound on a slightly shorter interval I' = [-1/2+ρ, 
 ψ_j = q_j * (e(-λ_j·)g), g a bump on [-ρ, ρ]: supported in I, ψ_j^(λ_k) = δ_jk exactly, |ψ_j^(y)| <= C|ĝ(y-λ_j)| rapidly decaying.
 Then T = Σ_m G_m Σ_{j in J_m} (u_j/j) ψ_j has main part exactly u_k/k for arbitrary phases u, and the MPS error terms are as before.
 Consequence at length 1: every 1-separated set with λ_{k+M} - λ_k >= γM, γ > 1 (upper density < 1 uniformly). To be checked in detail.
+
+## Second round, constructor_A2.md (01:46-02:22 PT)
+Positive-type windows centred away from 0, one-sided jumps at end points, symmetrization: Theorems 2-5 and Propositions 5, 6 (N138 is
+equivalent to real coefficients). Ideas that failed on the way: two jumps at different centres harm each other by a relative O(1); dyadic
+pieces of a jump with changing directions at an end point give a near-field logarithm; the length-2 dual folded at the end point has the
+right real parts but imaginary parts ~ (log k)/k; splitting the main sum by the parity of the ranks does not reduce the dominance sum.
+
+## Third round, constructor_A3.md (Idea 9 checked, 02:24-03:00 PT)
+Idea 9 survives. **Theorem 7:** if the exponentials of Λ satisfy an L² (Ingham) lower bound with constant A on |t| <= T/2 - ρ, then the
+MPS/Nazarov inequality holds on |t| <= T/2 for ALL complex coefficients, with an explicit c(T, ρ, A). Consequences: a short proof of
+Nazarov's theorem (constant >= c_0(T-1)^3 as T -> 1; literature 15/2), a density version (D⁺ < T, via Kahane 1957, uniform over classes),
+at length 1 every 1-separated set with #(Λ∩[x,x+R_0]) <= θR_0 (θ < 1 fixed), an explicit constant when gaps -> infinity (question of
+Jaming-Kellay-Saba-Wang), and a combination with boundedly many lattice runs of the paper (Corollary E). Check: code_A/biorthogonal_dual_check.py.
+
+**Idea 10 (exact biorthogonal functions on I itself, for dyadic chains with jumps not near 1/2; heuristic, 02:35-02:55 PT).** The L² step works
+on I (Gram matrices, code_A/gram_dyadic.py), but the biorthogonal functions need not vanish at t = ±1/2; block l then leaks into every
+later run in another coset by about |p_l(1/2)e(θ_m) - p_l(-1/2)| |G_l(1/2)|/λ_k, and the telescoping of the MPS damping bounds the sum over l
+only by O(1/ε)/λ_k. Vanishing at the end points to the needed order conflicts with the local A_2 condition at junctions. **Fails; the end
+points are again the obstacle**, in agreement with constructor_A2.md, §7.

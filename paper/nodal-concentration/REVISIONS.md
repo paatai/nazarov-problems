@@ -68,3 +68,25 @@ Curated by Paata Ivanisvili, \emph{Order of growth of $\operatorname{Var}N(f_n)$
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 2aa4cd0c4aa741d719978e92da18f7a4, `main.pdf` 08ec763ea3a954d73d72eb63709eb726. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (03:01 PT, 22 December 2026): the bound for the variance is now C n^{5/2}; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT, part (3); record of N096, N225, N088, N094 of 02:59 PT; `targets/nodal-variance-cubic/AUDIT.md`; sheets N096 and N225.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Abstract, sentence in brackets.
+   - Old: `(The bound $Cn^3$ has been proved since by another method;`
+   - New: `(The bound $Cn^{5/2}$ has been proved since by another method;`
+3. Section 1, dated note after Corollary 1.3.
+   - Old: `\emph{Note added in version~1.1 (December 2026).} Corollary~\ref{cor:var} is no longer the best bound: $c\,n\le\Var N(f_n)\le C\,n^3$ for all large $n$,`
+   - New: `\emph{Note added in versions~1.1 and~1.2 (December 2026).} Corollary~\ref{cor:var} is no longer the best bound: $c\,n\le\Var N(f_n)\le C\,n^{5/2}$ for all large $n$,`
+4. Section 9, question (3).
+   - Old: `the variance lies between $cn$ and $Cn^3$ (see`
+   - New: `the variance lies between $cn$ and $Cn^{5/2}$ (see`
+5. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` fb91b4fdaab8be9616b085a7202f8808, `main.pdf` 793b981e8fad5aec1381b3c84103a77e. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

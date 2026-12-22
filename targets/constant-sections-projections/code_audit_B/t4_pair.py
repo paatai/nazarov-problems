@@ -1,7 +1,7 @@
 """An explicit nonlinear pair.  K_1: H_1 = 1+eps a with exact double contact at y0 (a from the linear program of profile_lp.py);
 K_2 = K_zeta: Gauss-Newton for M_{K_zeta}(x_i) = M_{K_1}(x_i) with the side condition E(1) = c.
 arguments: d y0 eps b K J ng nq c1,c2,... [lam]"""
-import numpy as np, sys, time, pickle
+import numpy as np, os, sys, time, pickle
 from pair import *
 t0 = time.time(); A = sys.argv
 d, y0, eps, b, K, J, ng, nq = int(A[1]), float(A[2]), float(A[3]), float(A[4]), int(A[5]), int(A[6]), int(A[7]), int(A[8]); amps = [float(v) for v in A[9].split(',')]
@@ -23,7 +23,7 @@ for amp in amps:
         lam = float(A[10]) if len(A) > 10 else 1e-4; dc = dp+Q@np.linalg.lstsq(np.vstack([W[:, None]*(R@Q), lam*Q]), np.concatenate([-W*(r+R@dp), -lam*dp]), rcond=None)[0]; c = c+dc
         st = np.max(np.abs(pr.Phi@dc)); print('  c=%.1e iteration %d: max|M_zeta-M_1| = %.2e (weighted %.1e), last change of zeta %.1e, max|zeta| = %.5f  (%.0f s)' % (amp, it, np.abs(r).max(), np.abs(W*r).max(), st, np.max(np.abs(pr.Phi@c)), time.time()-t0), flush=True)
         if st < 1e-5*np.max(np.abs(pr.Phi@c)) and it: break
-pr.set(c); pickle.dump((H, d, y0, pr.kap, pr.s0, J, ng, nq, c, x0), open('/tmp/n109B/pair_d%d.pkl' % d, 'wb'))
+pr.set(c); os.makedirs('/tmp/n109B', exist_ok=True); pickle.dump((H, d, y0, pr.kap, pr.s0, J, ng, nq, c, x0), open('/tmp/n109B/pair_d%d.pkl' % d, 'wb'))
 idx = [int(i) for i in np.linspace(0, ng-1, 13)]
 print('y      ', ' '.join('%8.4f' % pr.g[i] for i in idx)); print('zeta   ', ' '.join('%8.1e' % pr.z[i] for i in idx))
 for sg in (1, -1): print('H_2-H_1 at %s y' % '-+'[sg > 0], ' '.join('%8.1e' % pr.tab[sg][3][i] for i in idx), '  K_2: p in [%.3f,%.3f], q in [%.3f,%.3f]' % (pr.tab[sg][4].min(), pr.tab[sg][4].max(), pr.tab[sg][5].min(), pr.tab[sg][5].max()))

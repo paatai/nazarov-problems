@@ -82,7 +82,7 @@
 
 ### P054-Q1: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density
 - Statement: Is there an absolute C such that, for all N and real ξ_1 < … < ξ_N, the space H = span{e^{iξ_j x}} on I = [0,1] has a weight w with C^{−1}1_I ≤ w ≤ C 1_{3I} and an L²(w)-orthonormal basis u_1, …, u_N of H with ‖u_j‖_{L^∞(I)} ≤ C for all j?
-- Status: STILL OPEN.
+- Status: STILL OPEN in the literature; solved by this project in the strongest form, see the last line of this block.
 - Evidence:
   - None of the 34 OpenAlex-listed citing works constructs such a basis or mentions the question. Titles were scanned, and the arXiv texts of Bernicot 1211.5218, Guo–Zorin-Kranich 2010.00812, Zorin-Kranich 1902.10577, Di Plinio–Ou 1510.06433 and Di Plinio 2611.02768 were grepped for "orthonormal basis", "uniformly bounded" and "Borwein".
   - The October 2026 solutions of Rudin's problem are in a different setting: homogeneous polynomials on complex spheres. They are F. Gonçalves, J. P. Ferreira, M. Radziwiłł, arXiv:2610.14160, and P. Wang, F. Zhang, Z. Zhu, arXiv:2610.29946.

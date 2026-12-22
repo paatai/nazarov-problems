@@ -90,16 +90,11 @@ Dm = [np.eye(M2.n)]+[np.array([M2.row(z, k) for z in M2.x]) for k in (1, 2, 3)]
 for N in (4, 8, 16, 32):
     f = lambda x: np.exp(-.3/np.maximum(x, 1e-9))*(1-x)*np.sin(N*x); E, res = solve(M2, A, f, 0.0); F = f(M2.x)
     print('    N=%2d residual %.0e  k=0..3:' % (N, res), ' '.join('%.2f' % (max(np.abs(Dm[j]@E).max() for j in range(k+1))/max(np.abs(Dm[j]@F).max() for j in range(k+1))) for k in range(4)))
+from scipy.optimize import minimize_scalar
 print('(4) without (A4) uniqueness can fail: second smallest singular value for L1+L2 = amp (1-z) g(t)')
 for name, gg in (('sin 3t', lambda t: np.sin(3*t)), ('1', lambda t: 1+0*t)):
-    out = []
-    for amp in (-60, -40, -25, -15, -8, -4, 0, 4, 8, 15, 25, 40, 60):
-        L2c = lambda z, t: -L1(z, t)+amp*(1-z)*gg(t); A5 = system(M, T, nu, L1, L2c) if False else None
-        out.append(amp)
-    import itertools
     brk = [0]+list(.012*1.45**np.arange(12)); brk = [b for b in brk if b < .9]+[1.0]
     B0 = system(M, T, nu, L1, lambda z, t: -L1(z, t)); B1 = np.array([M.integral(lambda z, t: (1-z)*gg(t), z, z) for z in M.x]); W = 1/(1-M.x+1e-3)[:, None]
     s = np.array([np.linalg.svd(W*(B0-a*B1), compute_uv=False)[-2] for a in np.linspace(-60, 60, 121)]); i = np.argmin(s)
-    from scipy.optimize import minimize_scalar
     r = minimize_scalar(lambda a: np.linalg.svd(W*(B0-a*B1), compute_uv=False)[-2], bounds=(np.linspace(-60, 60, 121)[i]-1, np.linspace(-60, 60, 121)[i]+1), method='bounded', options={'xatol': 1e-9})
     print('    g=%s: second smallest singular value has minimum %.1e at amp=%.4f (0 there means a two-dimensional kernel)' % (name, r.fun, r.x))

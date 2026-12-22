@@ -1,3 +1,11 @@
+## Version 1.2 (03:01 PT, 22 December 2026): the bound for the variance is now C n^{5/2}; the paper stays FINAL
+
+The notes of version 1.1 (02:58 PT) had the bound C n³. One minute later the better bound c n ≤ Var N(f_n) ≤ C n^{5/2} was recorded (sheet N096, Theorem 3). Changed: the abstract, one sentence in Section 1.4 (what is needed to go below the exponent 7/2 with the method of this paper), the dated note at the end of the introduction, with c R and C R^{5/2} for the random plane wave at the nodal level (sheet N225, items (11) and (16)). The theorem is unchanged.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+13 pages. `main.tex` md5 `3bb24b490b36561b43647940294417b3`, `main.pdf` md5 `27b683b71d45cf709f4c99bcfcda3ed3`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `bebd962b747e781df1e52e75c535dc34`, `main.pdf` md5 `0b348b955ac5de83936ed05eb2bc451a`; its record follows.
+
 ## Version 1.1 (02:58 PT, 22 December 2026): better bounds for the variance are known; the paper stays FINAL
 
 The bound C n^{7/2} of Theorem 1.1 is no longer the best one: c n ≤ Var N(f_n) ≤ C n³ (sheet N096). A sentence in the abstract and a dated note at the end of the introduction say so; the note also has the variance of the number of components of bounded size (sheet N088) and the variance for the random plane wave at levels different from zero (sheet N225). References [N088], [N096], [N225] added. The theorem is true and unchanged; the order of growth is still open. The paper has 13 pages now (12 before).
