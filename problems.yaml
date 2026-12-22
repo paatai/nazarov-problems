@@ -1848,7 +1848,7 @@ problems:
   - extremal dilatation
   - Ortel–Smith conjecture
   recorded: '2026-12-22 00:19 PT'
-  recorded_commit: '64f1ae57'
+  recorded_commit: '2348306b'
 - id: N063
   slug: matching-or-transport-to-gef-zeros-and-to-s-g-wi
   title: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$
@@ -2426,7 +2426,7 @@ problems:
   - exponential sums
   - random analytic functions
   recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '6cd191ba'
+  recorded_commit: '2348306b'
 - id: N081
   slug: remove-the-loss-in-the-local-asymmetry-bound-on
   title: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces
@@ -3447,6 +3447,7 @@ problems:
   - Santalo functional
   - counterexample in dimension three
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem
@@ -3748,6 +3749,7 @@ problems:
   - planar convex geometry
   - Radon curves
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N124
   slug: a-continuum-of-affinely-inequivalent-non-ellipti
   title: a continuum of affinely inequivalent non-elliptic solutions
@@ -4227,6 +4229,7 @@ problems:
   - uniform minimality
   - large spaces
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N140
   slug: is-h-large-in-h
   title: Is H^∞(𝔻) large in H²(𝔻)?
@@ -4292,6 +4295,7 @@ problems:
   - complex convexity
   - plank problems
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -4323,6 +4327,7 @@ problems:
   - homogeneous Banach spaces on the circle
   - perturbation of Bessel systems
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree
@@ -4562,6 +4567,7 @@ problems:
   - orthogonal polynomials
   - spectral measures
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -5110,6 +5116,7 @@ problems:
   - vanishing viscosity
   - small-scale creation
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N166
   slug: the-wat-conjecture
   title: The WAT conjecture
@@ -5839,6 +5846,7 @@ problems:
   - stable intersection
   - Palis conjecture
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case
@@ -5939,6 +5947,7 @@ problems:
   - random regular graphs
   - entropy inequalities
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
@@ -7024,6 +7033,7 @@ problems:
   - SAT solver
   - computer-assisted proof
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N231
   slug: almost-periodicity-at-the-centre-from-almost-per
   title: Almost periodicity at the centre from almost periodicity on the circle
@@ -7138,6 +7148,7 @@ problems:
   - sharp constants
   - Chebyshev polynomials
   recorded: '2026-12-22 00:54 PT'
+  recorded_commit: '2348306b'
 - id: N235
   slug: uniform-l-bound-for-the-forced-constant-coeffici
   title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
