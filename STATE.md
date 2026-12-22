@@ -8,6 +8,14 @@ Where things are: log in PROGRESS.md, section "Third run"; second literature swe
 (rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
 and `AUDIT.md` once both checks have passed.
 
+Snapshot 2026-12-21 22:20 PT (update of this list: see PROGRESS.md):
+- Recorded: N180 solved here; N032 solved in the literature. Both checks passed, being recorded, papers being written: N181 (disproved), N023 (solved), N188 (disproved for the condition of the source).
+- In their two checks (blind reconstruction and hostile audit running): `riesz-square-function` (blind check passed; N041, N045, N050, N056, N037), `local-tb-unbuffered` (N049), `p-harmonic-relaxation-2` (N218), `bergman-angular-mass-2` (N062),
+  `rademacher-exponent-2` (N080), `fiid-matching-subexponential` (N196), `flat-orthonormal-bases` (N187), `skeleton-topology-2` (N068), `jlm-constants-2` (N076), `nodal-count-small-potentials` (N092), `separated-bumps` (N020, N021), `semi-one-sided-2` (N134), `nodal-variance-lower` (N096).
+- Targets with statements only so far (constructor_A.md in work): `sqg-gradient-growth-2`, `polymer-factorization-poisson`, `gef-linear-statistics-2`, `gradient-curve-tail-2`, `endotactic-planar`, `cantor-sums-2`, `poincare-cube-lp-2`, `fiid-three-colouring`, `bumps-for-measures`, `two-weight-t1-corollaries`.
+- New constructors since 22:10 PT: `fiid-matching-exponential` (N196, rest of the question), `weak-type-supersolution` and `weak-type-multipliers` (N027, N026), `cantor-convolution-*` (N189), `basin-counts-chains` and `gradient-curve-tail-3` (N064, N066, N067).
+- Second checks of literature solutions (`catalog/recheck/second_check_*.md`): positive so far N015, N016, N040 (N038: exponent only), N097; running N098, N206, N212, N213, N153, N158, N157/N160/N219/N159(b).
+
 ## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - finished
 Pull request #2 (https://github.com/paatai/nazarov-problems/pull/2) was merged into main by the owner at 2026-12-21 11:20 PT
 (merge commit cd409d70). Later work is on the head branch of pull request #3 (https://github.com/paatai/nazarov-problems/pull/3),
