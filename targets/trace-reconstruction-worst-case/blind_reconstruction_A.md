@@ -149,13 +149,13 @@ So log T_p(n,δ) ≥ log(1−2δ) + κ, and
 
 **What was known.**
 - *Upper bound of Theorem 1.* The method is known: estimate the deck from the traces. A. McGregor, E. Price, S. Vorotnikova (ESA 2014, Section 4) do this for p ≥ c√(log n/n). F. Ban, X. Chen, A. Freilich, R. Servedio, S. Sinha (FOCS 2019, arXiv:1904.05532, Theorem 4) do it for every p: O(k ξ^{−2} p^{−2k}) traces give the normalized k-deck with error ξ. With k = κ(n) and ξ of order 1/C(n,κ) this is the bound of Theorem 1 with p^{−2κ} in place of 1/π ≤ p^{−κ}/(C(n,κ)(1−p)^{n−κ}). Theorem 1 gains the factor 2 in the exponent, because it uses the variance of the estimator.
-- *Link between the two problems.* Z. Chase (STOC 2021, arXiv:2007.12097, Section 2, and a talk of 2022) says that the two problems are closely connected, and that the proof for trace reconstruction with p ≈ n^{−1/2} also gives the bound κ(n) = n^{1/2+o(1)}. This is a remark on the proofs. Theorem 1 turns it into an implication between the results.
-- *Bounds for κ(n).* exp(c√(log n)) ≤ κ(n) ≤ (2√(log 2) + o(1))√n (Dudík–Schulman; Foster–Krasikov, after Krasikov–Roditty). The bounds for the order are unchanged in papers of October 2026.
-- *Lower bounds for T_p.* n^{3/2−o(1)} for fixed p (Chase). An unrefereed preprint of October 2026 (DOI 10.83295/x4x9-capg) has n^{c log log n} for fixed p, also for p → 0. For p = n^{−a} Theorem 2 is much stronger.
+- *Link between the two problems.* Z. Chase (*Separating words and trace reconstruction*, STOC 2021, Section 2 "Connections", and a talk of July 2022) says that the two problems are closely connected, and that the proof for trace reconstruction with p ≈ n^{−1/2} also gives the bound κ(n) = n^{1/2+o(1)}. This is a remark on the proofs. Theorem 1 turns it into an implication between the results.
+- *Bounds for κ(n).* exp(c√(log n)) ≤ κ(n) ≤ (2√(log 2) + o(1))√n (Dudík–Schulman; Foster–Krasikov 2000, after Krasikov–Roditty 1997). arXiv:2610.41110 (30 October 2026) still names exp(c√(log n)) and O(√n) as the best known bounds.
+- *Lower bounds for T_p.* n^{3/2−o(1)} for fixed p (Chase, arXiv:1905.03031). An unrefereed preprint of October 2026 (DOI 10.83295/x4x9-capg) has n^{c log log n} for fixed p, also for p → 0. For p = n^{−a} Theorem 2 is much stronger.
 
 **Not found:** the exponent κ(n) in Corollaries 1 and 2, the lower bound (1−2δ)/π, Theorem 2 and Theorem 3. So they are new as far as I can tell. The proofs are short, and the lower bound is an observation that experts may know.
 
-Searches: arXiv (trace reconstruction with deck, retention or deletion probability; k-deck; trace reconstruction and lower bound; deletion channel and worst case), eight web searches. No result showed text from this repository.
+Searches: arXiv (trace reconstruction with deck, retention or deletion probability; k-deck; trace reconstruction and lower bound; deletion channel and worst case), nine web searches. No result showed text from this repository.
 
 ## 9. Remarks (optional, not needed for the verdicts)
 
@@ -163,3 +163,5 @@ Searches: arXiv (trace reconstruction with deck, retention or deletion probabili
 2. **Theorem 3(i) needs its hypothesis only for 1/n ≤ p ≤ n^{−1/2}.** The proof uses one value, p = κ(n)/(e²n), with κ(n) ≥ 8. By the theorem of Krasikov and Roditty, κ(n) ≤ (16/7)√n + 5, so p ≤ n^{−1/2}(16/7 + 5/√n)/e² < n^{−1/2}. In this range the hypothesis is true with α = β = 1: Theorem 1 with π ≥ C(n,κ)p^κ(1−p)^{n−κ}, p^{−κ} ≤ n^κ and (1−p)^{−n} ≤ e^{2np} ≤ e^{2√n} gives log T_p(n,1/3) = O(√n log 2n) = O(p^{−1} log 2n). So every α < 1 in this range alone would improve the exponent 1/2 in the k-deck problem.
 3. **The two problems are equivalent at one value of p, up to a logarithm.** Let κ = κ(n) ≥ 8 and p = κ/(e²n). Then κ − log 3 ≤ log T_p(n,1/3) ≤ C κ log 2n with an absolute constant C. The lower bound is in the proof of Theorem 3(i); the upper bound is the computation in remark 2, with 2np = 2κ/e².
 4. **Known bounds in the form of Theorem 3(i).** An unrefereed preprint (A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073) has log T_p(n) ≤ p^{−7/3}(log₂ n)^{O(1)} for all p; a later unrefereed one replaces p^{−7/3} by p^{−1}. By Theorem 3(i) the power p^{−1} corresponds to κ(n) ≤ √n (log n)^{O(1)}. So a power better than p^{−1} would improve the bound for the k-deck problem as well.
+
+FINAL VERSION, 22 December 2026, 04:15 PT.
