@@ -2589,7 +2589,7 @@ problems:
   - overcrowding
   - Fock space
   recorded: '2026-12-22 03:52 PT'
-  recorded_commit: '55609529'
+  recorded_commit: '7df2aecb'
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)
@@ -2651,7 +2651,7 @@ problems:
   - random analytic functions
   - Hadamard gaps
   recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '2348306b'
+  recorded_commit: '7df2aecb'
 - id: N081
   slug: remove-the-loss-in-the-local-asymmetry-bound-on
   title: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces

@@ -172,3 +172,10 @@ The chain of P is cut by Q exactly at the pair of balls between which Gamma_P le
  (c) *Dyadic Q in Q_0 of side <= 2^{-n_K}:* b_Q^1 = b_Q^2 = 1_Q. |T_0 1_Q| <= 1 (Section 4), |T_1 1_Q| <= int |K_1(x,y)| dy <= C.
  (d) *Q disjoint from Q_0:* b_Q^i = 1_Q, T 1_Q = T^* 1_Q = 0 since K lives in Q_0 x Q_0. *Q containing Q_0 properly:* b_Q^i = 1_{Q\Q_0} + b_{Q_0}^i, mean 1, ||b_Q^i|| <= C|Q|^{1/p} resp. C|Q|^{1/q}, and T b_Q^1 = T b_{Q_0}^1, T^* b_Q^2 = T^* b_{Q_0}^2.
 This proves **Claim A**. QED
+
+## 6. Claim B: plan (04:55 PT; proof in the next sections)
+
+*Reduction.* By symmetry (T <-> T^*, p <-> q) let p <= q. If q < 2, this is Claim A. If q >= 2, then 1/p > d/(d-1) - 1/q gives p < 2, and 1 > 1/p gives q < d-1; so **for d = 3 Claim B is Claim A**, and the case p < 2 <= q occurs only for d >= 4.
+*Two companions.* b^2 must now be in L^q with q >= 2; for the symmetric walk operator a pair (h,B) in L^2 cannot exist (it would make T_0 bounded). So extra steps are added at the beginning of every phase (length D): M steps of size eta with M eta^2 = tau^2 D^2, tau = pi^theta,
+1/p' < theta < 1/q (possible because 1/p+1/q > 1), realized by smooth *paraproduct* kernels eta rho(x) phi(x-y): on b^1 they act as noise A += g eta zeta, on b^2 (through T_0^*) as pure drift B += eta beta if h += beta zeta. So b^2 can steer B to 0 at the start of every phase at a cost |h|/tau in L^q, while the noise is small enough for b^1 in L^p.
+*Exits.* T_1 b_Q^1 = -alpha_Q and T_1^* b_Q^2 = -alpha'_Q on P; at the exit of Q the compatibility condition is violated by the flux D_Q(P)|P|, D_Q = h_Q alpha_Q - g_Q alpha'_Q. Its sum over P in Q is zero, because <T_0 b_Q^1, b_Q^2> = <b_Q^1, T_0^* b_Q^2>, so it can be carried along horizontal necklaces inside Q between the exit points of different P.
