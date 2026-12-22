@@ -4,3 +4,7 @@ SCALING 24 1 7 k=2 gain=0.1742 other=0.4955 gain/sqrt(n)=0.0356 other/sqrt(n)=0.
 SCALING 48 1 5 k=3 gain=0.2122 other=0.3305 gain/sqrt(n)=0.0306 other/sqrt(n)=0.0477 chi2-exponent 5tau^2|G|^2=0.32
 SCALING 48 1 6 k=2 gain=0.1225 other=0.2760 gain/sqrt(n)=0.0177 other/sqrt(n)=0.0398 chi2-exponent 5tau^2|G|^2=0.21
 SCALING 96 1 5 k=8 gain=0.3537 other=0.6365 gain/sqrt(n)=0.0361 other/sqrt(n)=0.0650 chi2-exponent 5tau^2|G|^2=0.43
+SCALING 96 1 6 k=8 gain=0.3711 other=0.5690 gain/sqrt(n)=0.0379 other/sqrt(n)=0.0581 chi2-exponent 5tau^2|G|^2=0.43
+SCALING 96 1 7 k=6 gain=0.2669 other=0.5390 gain/sqrt(n)=0.0272 other/sqrt(n)=0.0550 chi2-exponent 5tau^2|G|^2=0.32
+SCALING 96 0.5 7 k=5 gain=0.3540 other=0.3360 gain/sqrt(n)=0.0361 other/sqrt(n)=0.0343 chi2-exponent 5tau^2|G|^2=0.53
+SCALING 96 2 7 k=7 gain=0.2199 other=0.8755 gain/sqrt(n)=0.0224 other/sqrt(n)=0.0894 chi2-exponent 5tau^2|G|^2=0.19

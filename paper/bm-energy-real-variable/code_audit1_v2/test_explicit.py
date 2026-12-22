@@ -46,7 +46,7 @@ def check_tree(V, mu):
     while len(v) > 1:
         osc.append(np.abs(v[::2] - v[1::2])/2); v = (v[::2] + v[1::2])/2
     e = np.sqrt(sum((o**2).sum() for o in osc))
-    return (pot - V).min(), np.max(np.abs((pot - V)[mu > 1e-13*max(1, mu.max())]), initial=0), mu.sum()/(V.mean() + e)
+    return (pot - V).min(), np.max(np.abs((pot - V)[mu > 1e-13*max(1, mu.max())]), initial=0), (mu.sum()/(V.mean() + e) if V.max() > 0 else 0.0)
 
 # ---------- the kernel Phi and the regular part R of |D| Phi = pi delta + R ----------
 def bump(s):
@@ -112,7 +112,7 @@ def construct(om, eta, n, name):
         F[lo:hi] += (K@mu[keep])/np.log(2)
     hm = np.zeros(2**N0, bool)
     for a, b, mu in mus: hm[a:b] = True
-    margin = (F - om)[hm].min(); light = om[~hm].max(initial=0)*2.0**n/eta
+    margin = (F - om)[hm].min(); light = av[n][~covered].max(initial=0)*2.0**n/eta        # (6.5): means over the cells of length 2^-n
     # regular part of (h Omega_1)', on a grid that also leaves the block
     X = np.concatenate([np.linspace(.5, 2.5, 1501), xc, xc + rc, xc - rc, leafx[::max(1, 2**N0//1024)]])
     reg = np.zeros(len(X)); S = np.zeros(len(X))
@@ -134,13 +134,37 @@ def construct(om, eta, n, name):
           f" | reg part of (hOm1)' in [{reg.min()/eta:.2f},{reg.max()/eta:.2f}]eta | (6.9) sum<={S.max():.2f} | (6.7) {q8:.2f}(3) | (6.8) {max(qs):.2f}", flush=True)
     return reg.min()/eta
 
+def stress(rng, trials=300):
+    """(6.7), (6.8), (6.9) for disjoint dyadic cells of up to 40 different sizes that accumulate at a point"""
+    w7 = w8 = w9 = 0
+    for _ in range(trials):
+        cells = set()
+        for i in range(3, int(rng.integers(6, 44))):
+            for _ in range(rng.integers(0, 4)):
+                k = int(2.0**i/3 + rng.choice([-1, 1])*2.0**rng.uniform(0, 6)); cells.add((i, k))
+        keep = []                                         # keep the maximal ones, so that the cells are disjoint
+        for i, k in sorted(cells):
+            if not any((k >> (i - a)) == b for a, b in keep if a <= i): keep.append((i, k))
+        if not keep: continue
+        c0 = 1/3; L = np.array([2.0**-i for i, k in keep]); X = np.array([(k + .5)*2.0**-i - c0 for i, k in keep])
+        ell = lambda x: np.max(L[None]*(1 + np.abs(np.atleast_1d(x)[:, None] - X[None])/L[None])**-1.5, axis=1)
+        rc = ell(X); g = np.concatenate([-np.geomspace(1e-14, 1, 400), np.geomspace(1e-14, 1, 400), X]); eg = ell(g)
+        a, b = rng.integers(0, len(g), (2, 5000)); d = np.abs(g[a] - g[b]) + 1e-300
+        w7 = max(w7, (eg[b]/np.maximum(eg[a], eg[a]**.4*d**.6)).max())
+        w9 = max(w9, (L[None]*rc[None]/(rc[None]**2 + (g[:, None] - X[None])**2)).sum(1).max())
+        for x0 in rng.choice(g, 4):
+            u = np.concatenate([-np.geomspace(1e-16, 1e3, 1500)[::-1], np.geomspace(1e-16, 1e3, 1500)])
+            E = ell(x0 + u); w8 = max(w8, np.trapezoid(E/(E*E + u*u), u))
+    print(f"stress test, {trials} families on up to 40 scales: (6.7) {w7:.2f} (must be <= 3), (6.8) {w8:.2f}, (6.9) {w9:.2f}", flush=True)
+
 if __name__ == '__main__':
     rng = np.random.default_rng(7)
+    stress(rng)
     # Lemma 6.1 alone
     bad = 0
     for _ in range(400):
         m = rng.integers(0, 7); V = rng.exponential(size=2**m)*(rng.random(2**m) < rng.choice([.1, .5, 1.]))
-        mu = tree_measure(V); a, b, c = check_tree(V, mu); bad = max(bad, -a, b, (c - 1 if V.sum() > 0 else 0))
+        mu = tree_measure(V); a, b, c = check_tree(V, mu); bad = max(bad, -a, b, c - 1)
     print(f"Lemma 6.1, 400 random trees: largest violation of (6.1), of the complementarity and of the mass bound: {bad:.1e}")
     N0 = 12; n = 10; h = 2.0**-N0; x = 1 + (np.arange(2**N0) + .5)*h
     spike = lambda c, r, q: q*np.maximum(0, np.log(r/np.maximum(np.abs(x - c), h/2/np.e)))

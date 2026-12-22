@@ -81,7 +81,7 @@ Hψ(y) = log(1/(1−y))+3∫_{1/3}^{2/3}log|y−x|dx, and the last term is at mo
 Since ∫fHψ = −∫ψHf and 0 ≤ ψ ≤ 1, ∫f(y)log(1/(1−y))dy ≤ ∫_I|Hf|+3∫f. The interval (−1,0) is treated in the same way.
 *Step 2:* ‖g‖_1 ≤ 2∫f, so g ∈ H¹(ℝ) with norm ≤ C(∫_I|Hf|+∫f). Let 0 ≤ φ ∈ C_c^∞(−1,1), φ ≥ c on (−½,½), ∫φ = 1. By Fefferman and Stein ‖sup_t|φ_t∗g|‖_1 ≤ C(‖g‖_1+‖Hg‖_1). For x ∈ I, f ≥ 0: Mf(x) ≤ C sup_tφ_t∗f(x) ≤ C sup_t|φ_t∗g(x)|+Cf_I. Integrate over I. ∎
 
-(With ∫_{2I}|Hf| in place of ∫_I|Hf| this is the characterization of A_∞ by N. Fujii, 1978. For (a) it is essential to stay in I, since σ(2I) is not controlled by σ(I).)
+(With ∫_{2I}|Hf| in place of ∫_I|Hf| this is the inequality behind the characterization of A_∞ by N. Fujii, 1978; see Section 6. For (a) it is essential to stay in I, since σ(2I) is not controlled by σ(I).)
 
 ### 5.2. Proof of (a)
 

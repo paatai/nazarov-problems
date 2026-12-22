@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Third literature sweep, batch F (N132 N133 N134 N138 N139 N141 N142 N149 N156 N159 N160 N161 N162 N165 N186 N189 N190 N191 N193 N207 N210 N213 N214 N215 N219 N223 N225 N230 N233 N234 N235)
 
-Final version, 22 December 2026, 02:45 PT.
+Final version, 22 December 2026, 02:34 PT.
 
 **Result for the 31 problems.** Nobody has a complete solution of any of these questions, and no status changes. Four credit lines and two corrected sentences are recommended (Section 2).
 
@@ -29,9 +29,9 @@ They were found in the public code repository of the author Z. He, `eli336059330
 - *Relation to our proof.* Ours (6 December 2026) is 15 days earlier and stronger: our Theorem B has a fixed triple (p₁, p₂, ε).
 - *Action.* Credit line on sheet N217 and in the paper. A third text of the same day, *Adaptive clocks defeat a proposed lower bound for infinity-mean consensus* (WRS-P011935, 6 pp.), answers a question of Gan (arXiv:2609.03856, (105), p = ∞); it is not one of our questions and I did not check it.
 
-**1.3. N185: the removed text is public.** `sweep3_C.md` proposes the sentence "only its abstract is available" for the manuscript of 10 December 2026 (DOI 10.5281/zenodo.25034628). The full text (8 pp.; Theorem 1 is Conjecture 34 of Holtz, Nazarov and Peres for every integer order) is in the repository named above. The same holds for all 14 removed records that I looked up, among them those cited for N063, N065, N110, N194, N196, N211 and N216.
+**1.3. N185: the removed text is public.** `sweep3_C.md` proposes the sentence "only its abstract is available" for the manuscript of 10 December 2026 (DOI 10.5281/zenodo.25034628). The full text (8 pp.; Theorem 1 is Conjecture 34 of Holtz, Nazarov and Peres for every integer order) is in the repository named above. The same holds for all 14 older records of this author that I looked up, among them those cited for N063, N065, N110, N194, N196, N211 and N216.
 
-**Cross-check for all sheets.** The author's index names the source papers of 8,399 of 12,195 texts. I compared them with all 834 arXiv numbers on our 237 sheets. New relevant hits: only 1.1 and 1.2.
+**Cross-check for all 237 sheets.** The author's index names a source paper on arXiv for 8,399 of 12,195 texts. I compared these with the 834 arXiv numbers on our sheets: 27 matches. Only 1.1 and 1.2 are new and relevant; the others are known to the project or treat other questions of the same papers (N010, N092, N093, N095, N149, N181, N187, N214). A word-similarity search of all 237 problem statements against the 3,170 short summaries of his texts since 18 December gave no further hit; this search is crude.
 
 ## 2. Hits that change something in this list
 
@@ -114,7 +114,7 @@ Number of different queries: Z = Zenodo's own search (until 01:45 PT); DC = the 
 | N133 | 2 | 1+2 | 2 | 0 | 1 | 0 | no hit |
 | N134 | 2 | 1+5 | 2 | 2 | 1 | 0 | no hit |
 | N138 | 3 | 1+6 | 3 | 2 | 1 | 2 | no hit beyond the sheet |
-| N139 | 3 | 1+6 | 6 | 2 | 1 | 0 | no hit, also for the new theorem |
+| N139 | 3 | 2+6 | 6 | 2 | 1 | 0 | no hit, also for the new theorem |
 | N141 | 2 | 1+4 | 2 | 0 | 1 | 1 | no hit; affine plank conjecture proved elsewhere |
 | N142 | with N141 | | | | | | no hit |
 | N149 | 3 | 1+4 | 3 | 2 | 1 | 0 | no hit |

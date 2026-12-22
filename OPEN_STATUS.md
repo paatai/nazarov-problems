@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 47, UNCLEAR: 23, SOLVED: 76 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -51,7 +51,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P038-Q2 | Real-variable proof of the Beurling–Malliavin "energy" theorem | STILL OPEN | N151: answered |
 | P039-Q1 | / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | STILL OPEN | — |
 | P040-Q1 | / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$ | STILL OPEN | N087: partial |
-| P040-Q2 | / P067-Q16: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit) | STILL OPEN | — |
+| P040-Q2 | / P067-Q16: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit) | STILL OPEN | N088: partial |
 | P044-Q1 | The WAT conjecture | STILL OPEN | N166: answered |
 | P044-Q2 | Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$ | STILL OPEN | N167: answered |
 | P045-Q1 | Does the set of respectable matrix functions have nonempty interior in L^p? | STILL OPEN | N152: answered |
@@ -1952,6 +1952,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (small $N$) / low (full characterization); key difficulty=finite-dimensional, but the configuration space is large and the answer may be "all connected sphere multigraphs with $N$ faces";
   suggested angle=exhaustive numerics for $N\le6$ (sample configurations, compute critical points and separatrices). Conjecture a characterization, then prove sufficiency by explicit perturbative constructions.
 - 2026-12-22 (PT): status unchanged (STILL OPEN); partial result of this project: for every N ≥ 2 and every Morse–Smale configuration every vertex of the skeleton has degree at least two; for N = 3 the skeleton is almost surely the figure-eight, the theta graph or the digon with a loop (`targets/skeleton-sphere-pendant/AUDIT.md`; earlier: `paper/sphere-skeletons`). Open: whether the digon with a loop occurs for N = 3; N ≥ 4.
+- 2026-12-22 (PT): status unchanged (STILL OPEN); N = 3 is answered completely by this project: exactly the figure-eight (one local maximum) and the theta graph (two local maxima) are realized with positive probability; for almost every triple the two descending separatrices of every saddle end at the two points nearest to it (`targets/skeleton-sphere-three/AUDIT.md`). Open: N ≥ 4.
 - Our progress (verified, from `problems.yaml`): N069 — partial; see [sheet](problems/N069-skeletons-realized-for-n-uniform-points-on-the-s/problem.pdf), `targets/skeleton-sphere-pendant/AUDIT.md`.
 
 ### P038-Q1: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -2086,6 +2087,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   suggested angle=attack the intermediate upper bound of P127-Q1(a), i.e. $n^{7/2}$, below.
 - 2026-12-21: status unchanged (STILL OPEN). The exact form (a) may be false by a power of $\log n$: Beliaev, Probab. Surv. 20 (2023), Conjecture 6.5 ("possibly up to a polylogarithmic factor"); the number of critical points of $f_n$ has variance of order $n^2\log n$ (Cammarota–Wigman 2017). Conditional remark on the sheet N088 (proof on N096, `targets/nodal-variance-lower/AUDIT.md`): if one fixed zonal harmonic added to $f_n$ changes $\mathbb EN$ by at least $c\log n$ for infinitely many $n$, then (a) fails. This condition is open.
 - 2026-12-22: status unchanged (STILL OPEN). Bounds of this project (sheets N096 and N088; `targets/nodal-variance-lower/AUDIT.md`): $cn/\log n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$, and for the number of components of diameter at most $\rho/n$, $\rho>2j$ fixed, variance between $cn^2$ and $Cn^2\log n$. They do not decide (a) or (b).
+- 2026-12-22 (02:40 PT): status unchanged (STILL OPEN) for all components. Partial result of this project for the components of bounded size (sheet N088; `targets/nodal-small-components-clt/AUDIT.md`): for fixed $\rho$ the number $N_\rho(f_n)$ of components of diameter at most $\rho/n$ is $\mathbb EN_\rho+b_\rho n(n+1)\int(f_n^4-6f_n^2+3)+O(n)$ in $L^2$; so $\operatorname{Var}N_\rho=576\,b_\rho^2n^2\log n+O(n^2)$, with a central limit theorem if $b_\rho\ne0$ (simulations: $b_\rho<0$). For these components the analogue of $\sim bn^2$ fails by a factor $\log n$ if $b_\rho\ne0$. Known before for the nodal length and the number of critical points (Marinucci–Rossi–Wigman 2020; Cammarota–Marinucci 2022).
+- Our progress (verified, from `problems.yaml`): N088 — partial; see [sheet](problems/N088-variance-bn-2-and-gaussian-fluctuations-of-n-f-n/problem.pdf), `targets/nodal-small-components-clt/AUDIT.md`.
 
 ### P043-Q1, P077-Q1: real-variable two-weight characterization for Calderón–Zygmund operators (background)
 - Statement: Characterize the weights (or measures) for which a CZO T (Riesz transforms, general CZOs, 1 < p < ∞) is bounded L^p(u) → L^p(v) by real-variable conditions; also find a Cotlar–Sadosky-type criterion beyond the Hilbert transform.

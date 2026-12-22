@@ -147,3 +147,11 @@ of a configuration with two maxima have three different farthest points; so the 
 
 \emph{Still open:} $N\ge4$.
 ```
+
+## Errata after the audit
+Added at the record, 22 December 2026, 02:34 PT. The text above is the audited version (md5 a56c0b9b976a8549686a8533915d2cb6). No mathematical correction was required.
+1. *Status line.* Both checks are positive (`audit_hostile_A.md`, `blind_reconstruction_A.md`): verified.
+2. *Section 7, item 2.* The last clause ("the third point is reached by curves starting near the weak eigendirection") is an observation. It is not proved and not used.
+3. *Section 6.* Theorem 2 also follows from Theorem 1 by an elementary argument without the normal form of `paper/sphere-skeletons` (Section 4 of `audit_hostile_A.md`, checked by the blind reader). It gives in addition: the descending separatrices join the end points of the two shorter sides of the triangle if there is one maximum, and of all three sides if there are two. The hypothesis "A does not lie on a great circle" is needed there only because Theorem 1 is used.
+4. *Theorem 1.* It holds for every single nondegenerate saddle; nothing has to be assumed on the other critical points (Theorem 1′ of the blind reconstruction).
+5. *Numbers.* The numbers of statements of `paper/sphere-skeletons` in this file are those of version 2.1 (md5 1b3e96fe8ac357b976d45b2a1213bb2e). In the draft of version 3, Section 8 is Section 11, and the content of Conjecture 10.1 is Theorem 1.8(c).

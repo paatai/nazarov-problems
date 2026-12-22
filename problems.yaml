@@ -2766,7 +2766,7 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'No progress on (a) or (b) themselves. Verified bounds for the variance (statements and credits on N096): c n/log n ≤ Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 and all large n; and for the number N_ρ(f_n) of components of diameter at most ρ/n, with a fixed ρ > 2j (j = 2.404… the first zero of J₀), c n² ≤ Var N_ρ(f_n) ≤ C n² log n. So for the components of diameter O(1/n) the weaker form of (a) is true up to at most a factor log n; the larger components are not controlled'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact asymptotics for the components of bounded size. Let j = 2.404… be the first zero of J₀, ρ > 2j fixed, N_ρ(f_n) the number of components of {f_n = 0} of diameter at most ρ/n, and h_n = n(n+1)∫(f_n⁴ − 6f_n² + 3)dσ. Then N_ρ(f_n) = 𝔼N_ρ(f_n) + b_ρh_n + R_n with 𝔼R_n² = O(n²), so Var N_ρ(f_n) = 576 b_ρ² n² log n + O(n²), and N_ρ(f_n) is asymptotically normal (Wasserstein distance O(1/√(log n))) if b_ρ ≠ 0. Here b_ρ = (8/3) lim T⁻⁴(ν_ρ(T) − ν_ρ(0)) as T → 0, where ν_ρ(T) is the mean number per unit area of the components of diameter at most ρ of the zero set of g(y) + T cos(y₁ + φ), g the random plane wave, φ a uniform phase. So for these components the analogue of (b) is true and the analogue of (a) fails by a factor log n, if b_ρ ≠ 0; this is not proved, but simulations give b_ρ < 0 (about −0.003 for ρ = 6). New as far as we can tell. The variance and the central limit theorem for h_n are due to Marinucci–Wigman 2014; the same reduction to h_n was known for the nodal length (Marinucci–Rossi–Wigman 2020) and for the number of critical points (Cammarota–Marinucci 2022). For the number N(f_n) of all components there is no progress on (a) or (b); verified bounds (N096): c n/log n ≤ Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 and all large n. The larger components are not controlled'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: D. Beliaev, Probab. Surv. 20 (2023); expects variance R² for the random plane wave "possibly up to a polylogarithmic factor"
@@ -2775,6 +2775,32 @@ problems:
   - label: V. Cammarota, I. Wigman, Stochastic Process. Appl. 127 (2017); the number of critical points of f_n has variance of order n² log n
     url: https://doi.org/10.1016/j.spa.2017.02.013
     locator: Theorem 1.1
+  - label: D. Marinucci, I. Wigman, Comm. Math. Phys. 327 (2014); variance and central limit theorem for the integral of the fourth Hermite polynomial of f_n
+    url: https://doi.org/10.1007/s00220-014-1939-7
+    locator: Lemma 3.2, Proposition 3.4
+  - label: D. Marinucci, M. Rossi, I. Wigman, Ann. Inst. Henri Poincaré Probab. Stat. 56 (2020); the nodal length is asymptotically a multiple of this integral
+    url: https://doi.org/10.1214/19-AIHP964
+    locator: Theorem 1.2, Corollary 1.3
+  - label: V. Cammarota, D. Marinucci, J. Theoret. Probab. 35 (2022); the same for the number of critical points, with a central limit theorem
+    url: https://doi.org/10.1007/s10959-021-01136-y
+    locator: Theorems 1.1, 1.2
+  target: nodal-small-components-clt
+  progress: partial
+  result: partial
+  short_title: 'Number of nodal domains of random spherical harmonics: for the components of diameter at most ρ/n, variance 576 b_ρ² n² log n + O(n²), and a central limit theorem if b_ρ ≠ 0'
+  keywords:
+  - random spherical harmonics
+  - nodal domains
+  - nodal components
+  - variance asymptotics
+  - central limit theorem
+  - Bogomolny–Schmit conjecture
+  - random plane wave
+  - Wiener chaos
+  - fourth chaos
+  - small nodal components
+  - local functionals of Gaussian fields
+  recorded: '2026-12-22 02:34 PT'
 - id: N089
   slug: sharp-asymptotic-upper-bound-for-the-number-of-n
   title: Sharp asymptotic upper bound for the number of nodal components of spherical harmonics

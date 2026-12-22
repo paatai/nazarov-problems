@@ -1,0 +1,9 @@
+(7.1): B=  1  E(m_B)/B = 8.827
+(7.1): B=  2  E(m_B)/B = 12.408
+(7.1): B=  5  E(m_B)/B = 16.395
+(7.1): B= 20  E(m_B)/B = 18.898
+(7.1): B=100  E(m_B)/B = 19.571
+example v = log log 1/|x|: max G(q)/(q^2+q^3) = 0.999 (must be <= 1)
+example v: E(v) = 15.346
+(4.9): largest error 6.1e-07
+(4.2): largest error 4.1e-08

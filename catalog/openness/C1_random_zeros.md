@@ -274,6 +274,7 @@ Also used:
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (small $N$) / low (full characterization); key difficulty=finite-dimensional, but the configuration space is large and the answer may be "all connected sphere multigraphs with $N$ faces";
   suggested angle=exhaustive numerics for $N\le6$ (sample configurations, compute critical points and separatrices). Conjecture a characterization, then prove sufficiency by explicit perturbative constructions.
 - 2026-12-22 (PT): status unchanged (STILL OPEN); partial result of this project: for every N ≥ 2 and every Morse–Smale configuration every vertex of the skeleton has degree at least two; for N = 3 the skeleton is almost surely the figure-eight, the theta graph or the digon with a loop (`targets/skeleton-sphere-pendant/AUDIT.md`; earlier: `paper/sphere-skeletons`). Open: whether the digon with a loop occurs for N = 3; N ≥ 4.
+- 2026-12-22 (PT): status unchanged (STILL OPEN); N = 3 is answered completely by this project: exactly the figure-eight (one local maximum) and the theta graph (two local maxima) are realized with positive probability; for almost every triple the two descending separatrices of every saddle end at the two points nearest to it (`targets/skeleton-sphere-three/AUDIT.md`). Open: N ≥ 4.
 
 ### P064-Q1 / P067-Q1: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
 - Statement: For every real compactly supported $h\in C^1(\mathbb R^2)$, $h\not\equiv0$, is $(n(R,h)-\mathbb En(R,h))/\sigma(R,h)\to N(0,1)$?

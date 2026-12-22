@@ -9,8 +9,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 70 (citations in the README).
 - **Solved in this repository:** 78 (63 answered positively or constructively, 15 disproved).
-- **Partially solved in this repository:** 82 (the question itself remains open).
-- **Open, with no verified result of this project:** 7 (3 still open in the literature, 2 partially solved by others, 2 of unclear status).
+- **Partially solved in this repository:** 83 (the question itself remains open).
+- **Open, with no verified result of this project:** 6 (2 still open in the literature, 2 partially solved by others, 2 of unclear status).
 - **Papers:** 120 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -21,8 +21,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 70 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 78 | answered by this project (63 solved, 15 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
-| OPEN — literature status STILL OPEN | 3 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| PARTIALLY SOLVED IN THIS REPO | 83 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 2 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
@@ -89,6 +89,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N083 | solved | The scale of sign asymmetry: the wavelength is the slowest possible scale | both questions answered. (a) The wavelength is the slowest possible scale: if the positivity set occupies at most C/log λ_i of discs of radius r_i centred at zeros, then r_i sqrt(λ_i) stays bounded, on every smooth closed surface; on the round sphere a … | [Logarithmic sign asymmetry of spherical harmonics at the wavelength scale](paper/quasisymmetry-scale/main.pdf) |
 | N084 | partial | The positivity set of harmonic functions and eigenfunctions in dimension n ≥ 3 - the sharp bound (log)^(1−n), for real-analytic metrics | partial: part (a) is answered, and part (b) for real-analytic metrics. (a) For a harmonic function u in a ball of R^n, n ≥ 3, with u(0) = 0 and doubling exponent β the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. … | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) |
 | N087 | partial | Exponential concentration of the number of nodal domains of random spherical harmonics | partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (the power 15 reduced to 3 + γ; first step ε⁹/log²); the optimal exponent remains open; paper final | [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) |
+| N088 | partial | Number of nodal domains of random spherical harmonics: for the components of diameter at most ρ/n, variance 576 b_ρ² n² log n + O(n²), and a central limit theorem if b_ρ ≠ 0 | partial: exact asymptotics for the components of bounded size. Let j = 2.404… be the first zero of J₀, ρ > 2j fixed, N_ρ(f_n) the number of components of {f_n = 0} of diameter at most ρ/n, and h_n = n(n+1)∫(f_n⁴ − 6f_n² + 3)dσ. Then N_ρ(f_n) = 𝔼N_ρ(f_n) + … | — |
 | N089 | partial | Nodal components of spherical harmonics - more than n²/4, Leydold's nonsingular conjecture fails | partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that … | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) |
 | N091 | partial | Mean number of large nodal components of random spherical harmonics (diameter about n^(−α)): a power below the bound from the nodal length | partial: a power saving over the bound from the nodal length. Let f_n be the Gaussian random spherical harmonic of degree n. There are absolute constants C and c > 0 such that for all 1 ≤ R ≤ πn and all levels u the number N_R of components of {f_n = u} of … | — |
 | N092 | partial | Nodal components on a perturbed sphere — for an open cone of small potentials a positive proportion of eigenfunctions violates the random-wave count; for random combinations the count holds | partial: reading (ii) (individual eigenfunctions) has a negative answer for an open cone of small smooth potentials; perturbations of the metric are open, and the version “at least some portion of them” of 2020 is not decided. Theorem: let d₁ < d₂ < d₃ and … | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) |
@@ -196,9 +197,9 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-3 problems are still open in the literature as of December 2026 and have no verified result here; 2 are partially solved by others; 2 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+2 problems are still open in the literature as of December 2026 and have no verified result here; 2 are partially solved by others; 2 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
-- **Still open:** N088, N164, N183
+- **Still open:** N164, N183
 - **Partially solved:** N122, N203
 - **Unclear:** N038, N058
 
@@ -228,7 +229,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
 - `targets/invariant-colouring-gap/`
 - `targets/jacobi-higher-order-criterion/`
-- `targets/jlm-critical-scale/`
 - `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra
 - `targets/landis-split-potentials/`
 - `targets/large-spaces-3/`
@@ -237,7 +237,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-domain-tail/`
 - `targets/nodal-half-plane/`
 - `targets/nodal-slit-plane/`
-- `targets/nodal-small-components-clt/`
 - `targets/nodal-variance-cubic/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/projection-body-fixed-points-3d/`

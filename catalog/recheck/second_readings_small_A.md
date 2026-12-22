@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second independent readings of short results, part A
 
-22 December 2026, Pacific time. Started 02:09 PT (interrupted 02:14–02:21 PT by another check). Each item had one check only. For each item: own derivation of the proof, verdict, and whether it deserves a line on the sheet, with that line. Third-party papers were read in /tmp only.
+22 December 2026, Pacific time. Written 02:09–02:35 PT (with an interruption 02:14–02:21 PT for another check). Each item had one check only. For each item: own derivation of the proof, verdict, and whether it deserves a line on the sheet, with that line. Third-party papers were read in /tmp only.
 
 ## 1. `paper/lp-boundary`, Problem 6.1 (N218): the single-scale bound
 
@@ -161,4 +161,131 @@ $cR^{1-\varepsilon}$, and the assertion follows from stationarity. $\square$
 ```
 
 With this line the sentence "polynomial bounds on both sides" (fix F2 of the audit) is correct for the fields in item (2).
+
+## 5. N193, `targets/fiid-three-colouring/audit_extension_B.md`: Theorems B and C
+
+### 5.1 Theorem B: χ_IID(T_d) ≤ k for k ≥ 3 and 3 ≤ d ≤ k ln k+1. **VALID**
+
+This had already been read line by line by the recorder, and the paper has another proof, which passed two paper audits. I derived it again from Theorem A of the blind reconstruction (condition xg′(x) < g(x) on (0,1]).
+- *Reformulation.* g′(x) = n(2/k)P(M_x = 2), g(x) = P(M_x ≥ 2)−(2/k)(1−x)P(M_x = 2), so g−xg′ = P(M_x ≥ 2)−(2/k)(1+Nx)P(M_x = 2). Correct; N ≥ k−2 makes P(M_x = 2) > 0 for x < 1.
+- *Lemma 4.1.* The three matrices are TP2 (I checked the signs of all minors), and the product rule gives the monotonicity of P(M_x ≥ 3)/P(M_x = 2) in the right direction.
+- *Large k.* Lemma 4.2, (a), (b), (c) are correct. The estimates in (c) improve with k, and they hold already for k ≥ 700: there η_2 ≤ 0.0217, L/(2k−1) ≤ 0.0047, min Φ on [3/2,17] is 0.319, 2ln(3/2)+2L/(2k−1) = 0.820 < 1, and for λ ≥ 17 the fifth power of 0.978λ is enough.
+- *Small k.* Own program (`code_second_readings_A/n193_theorem_B.cpp`, exact occupancy chain, all terms positive): (∗) holds for all 3 ≤ k ≤ 700, with at most 9 points per k. Together with the estimates this is a second complete check that does not use the program of the report.
+
+*On the sheet:* already there, item (3). Nothing to add.
+
+### 5.2 Theorem C: limits of the method. **VALID WITH ONE FIX**
+
+*Fix.* The statement allows every measurable w_t ≥ 0 with Σ_tw_t = 1. One has to add: **w_t = 0 for the types that cannot occur, that is, for (a,c) with a > d−(k−c).** The program uses this silently (it takes the maxima K and Λ over the types that can be reached from (d,k)). Without this condition the argument gives nothing for (7,4), (10,5), (14,6), (15,6), (19,7), and weaker numbers for the other pairs. The application is not affected: for w_t = p_ta_tz_t/Σp_ra_rz_r and in condition (H), where z_{T_j} > 0 is required, the condition holds automatically, because z_t = 0 for such types.
+
+*Own derivation.* S(Ez) = −2S(z)+h(z) on every unit vector, so S = de^{−2s} along (6.1). Variation of constants gives η ≤ G_{(d,k)}+K∗η as long as η ≥ 0; the comparison with the Volterra equation is correct (K ≥ 0, iterated kernels tend to 0); so η ≤ φ, and B ≥ L_{(d,k)}−Λ∗φ^+. Types with a = 0 change none of S, h, B. (H) is the case of piecewise constant w, so B > 0 as long as h ≥ 0 excludes (H).
+
+*Own program* (`code_second_readings_A/n193_theorem_C.py`): G_t and L_t from the law of the type at time τ (every uncoloured neighbour is coloured before τ with probability 1−e^{−τ}), not from polynomials; suprema over the cells from end points and second derivatives; floating point with a safety margin of 10^{−9}. With the step 1/1000 all 16 pairs give the values of the report, s₁ to all digits and c up to its rounding; with the step 1/4000 slightly better ones. For (4,3), (6,4), (9,5), (13,6), (16,7), where (H) holds, the method gives no conclusion, as it must.
+
+*The consequence is correct:* (H) holds for (4,3), (6,4), (9,5), (13,6), fails by Theorem C for the pairs up to d = 5, 9, 14, 19 (k = 3, 4, 5, 6), and cannot hold for d ≥ 6, 10, 15, 20 by the first moment bound (3(2/3)³ = 0.889, 4(3/4)⁵ = 0.949, 5(4/5)^{7.5} = 0.938, 6(5/6)^{10} = 0.969).
+
+### 5.3 The two further certificates of its Section 2 (not asked for)
+
+They had one reader as well. Own program (`n193_certificates.py`: exact propagation with matrix exponentials, step 1/40000, floating point, margins at least 10⁴ times the rounding errors): (H) holds for (16,7) with h ≥ 0.0777, z_T ≥ 9.3·10^{−6}, B(end) = −0.00059, and for (20,8) with h ≥ 0.0277, z_T ≥ 9.3·10^{−6}, B(end) = −0.00032. The certificates (4,3), (5,4), (6,4), (9,5), (13,6), (15,7), (19,8) are confirmed too. So **χ_IID(T_d) ≤ 7 for d ≤ 16 and χ_IID(T_d) ≤ 8 for d ≤ 20**; item (3) of the sheet gives this only for d ≤ 14 and d ≤ 17.
+
+### 5.4 On the sheet: yes, two sentences
+
+In item (3), before the last clause:
+
+```latex
+Certificates of the kind described below also give $\chi_{\mathrm{IID}}(T_d)\le7$ for $d\le16$ and $\chi_{\mathrm{IID}}(T_d)\le8$ for $d\le20$; so
+$\chi_{\mathrm{IID}}(T_d)\in\{6,7\}$ for $d=15,16$ and $\chi_{\mathrm{IID}}(T_{20})\in\{7,8\}$.
+```
+
+At the end of "Still open":
+
+```latex
+The greedy method with forced colours cannot decide the smallest open cases: for $(d,k)=(5,3)$, $(7,4)$, $(10,5)$ and $(14,6)$, whatever the rates are at which
+uncoloured vertices of the different types are chosen, the chains of forced colourings become critical while the uncoloured components are still
+infinite. (A computation with a linear Volterra inequality for the differential equation of the second proof; checked by two programs.) So this method gives
+$k$-colourings of $T_d$ exactly for $d\le4,6,9,13$ if $k=3,4,5,6$.
+```
+
+## 6. N141, `targets/large-spaces-2/extension_predual_of_Hinfty.md`
+
+### 6.1 Theorem B: Ball's question for Y = L¹/H¹₀. **VALID**, no fix needed
+
+All six steps were derived again.
+1. *Density.* The theorem of Bourgain is used in the form "every bounded operator from the disc algebra to ℓ₂ is 2-summing, π₂(u) ≤ K‖u‖"; this is exactly the theorem in Pisier's note (arXiv:math/9201228; Michigan Math. J. 39 (1992), 475–484; statement seen). Pietsch's measure can be taken on 𝕋. Peak functions remove the singular part; m(E) = 0 is used for the left side. Dilations give (1) for H^∞.
+2. *Majorant.* φ ≥ φ₀+1, ∫φ ≤ C, ω = φ^{1/2} ∈ A₁ with an absolute constant (3/4·4/3 = 1, exponent 2/3 < 1). 1/h ∈ H^∞, so both parts of (2) and the density of H^∞ in H²(ν) (Beurling) are correct.
+3. *Functional.* D²Φ ≥ (1+|z|²)^{−1} (radial and tangential eigenvalue). The first-order condition gives F_λ ∈ H²(ν). In (4) the terms add up to Re(F_λ,f′−f)−λRe(k,f′−f), and the last one vanishes for f′−f ∈ H²(ν).
+4. *Signs.* (τ,g′−g)_ν = −2B^{−1}ε_ja_j‖x_j‖, since k′−k ⊥ τ. Correct.
+5. *Key bound.* (5) is correct. W = u₁/ω satisfies W ≥ |g|, ‖W‖_ν = ‖u₁‖_{L²(m)} ≤ C‖g‖_ν, and [W]_{A₂} ≤ [u₁]_{A₁}[ω]_{A₁}. This is where "φ is the square of an A₁ weight" is needed. In the lemma, |1−w₀/W| = |q̄/q−a| ≤ ρ, and arcsin ρ < π/2 with an absolute gap. The cut-off w_η is bounded, |w_η| ≤ |w₀| and its argument stays in the sector; Fatou. The result is ‖g‖² ≤ C+C‖g‖‖f‖.
+6. *Limit.* One maximal ε occurs for a sequence λ → 0; ‖λk‖_ν ≤ √λ; the weak limit is in H²(ν) and bounded by π/2, hence in H^∞.
+
+The constant is c(β²/M), the number of functions does not enter, and weak* compactness gives the infinite case. The remarks on real scalars (√2M) and on spaces isomorphic to subspaces are correct.
+
+### 6.2 Remark 2 (disc algebra): correct; here is a complete proof
+
+The author gives a sketch. With the criterion that is proved on the sheet N141 (proof of (ix), Step 1, inequality (gain)) it becomes a proof. *This text is mine and has no second reader yet.*
+
+**Statement.** Let x_j ∈ A*, ‖Σc_jx_j‖ ≤ M(Σ|c_j|²)^{1/2}, ‖x_j‖ ≥ β > 0. For a_j ≥ 0, Σa_j² ≤ 1, there is F ∈ A with ‖F‖_∞ ≤ CMβ^{−2} and |x_j(F)| ≥ a_j for all j; C is absolute.
+
+*Proof.* By F. and M. Riesz A* = L¹/H¹₀ ⊕₁ M_s(𝕋); write x_j = z_j+μ_j. Bourgain's theorem and Pietsch's theorem give a probability measure ν₀ = φ₀m+σ, σ singular, with Σ|x_j(F)|² ≤ C²M²∫|F|²dν₀ on A. Let E be a closed null set and p ∈ A a peak function of E. The functions F(1−p^r), r → ∞, and E ↑ (a union of closed null sets carries σ and all μ_j) give Σ|⟨F,z_j⟩|² ≤ C²M²∫|F|²φ₀dm. The functions Fp^r with F|_E = f (Rudin–Carleson) give Σ|∫f dμ_j|² ≤ C²M²∫|f|²dσ for bounded f. So, with B = CM, μ_j = θ_jσ and ‖Σc_jθ_j‖_{L²(σ)} ≤ B(Σ|c_j|²)^{1/2}; and ν, ψ_j as in Step 2 of the report for the z_j.
+For x = Σc_jx_j let f_x = B^{−1}Σc̄_jψ_j, θ_x = B^{−1}Σc_jθ_j and
+W(x) = inf_{k∈𝒦}∫Φ(f_x+k)dν+∫Φ(θ_x)dσ.
+W is convex. By duality inf_{k∈𝒦}‖f_x−f_{x′}+k‖_{L¹(ν)} = sup{|(F,f_x−f_{x′})_ν| : F ∈ H²(ν), |F| ≤ 1} = B^{−1}‖z−z′‖, so W has the Lipschitz constant (π/2)B^{−1} for the norm of A*, and it extends to the closed span. Let x = Σ_iζ_ia_ix_i with |ζ_i| = 1 and h = ζ_ja_jx_j. The infimum is lim_{λ→0}Ψ_λ. By (4) for Ψ_λ, with f = f_{x−h}, f′ = f_{x−h+ζh}, and by Steps 4 and 5 the mean over |ζ| = 1 of the first term exceeds its value at x−h by at least cB^{−2}a_j²‖z_j‖² (the linear term has the mean 0); all norms ‖f‖_ν are ≤ 1. The same Taylor expansion and the Cauchy–Schwarz inequality give cB^{−2}a_j²‖μ_j‖² for the second term. As ‖z_j‖+‖μ_j‖ ≥ β, (gain) holds with κ = cB^{−2}β². The criterion gives F ∈ A with ‖F‖ ≤ 3L/κ = CMβ^{−2}. ∎
+
+(f_x depends on x in a conjugate-linear way, because (F,ψ_j)_ν is conjugate-linear in ψ_j; this does not matter for W.) So N141 and N142 have positive answers for X = A and **all** systems, not only for Bessel systems in L²(𝕋).
+
+### 6.3 Novelty
+
+Ball's question is in §3.4 of his chapter in the Handbook (2001). His own results are for L¹ (also Theorem 3 of *The complex plank problem*) and L². The survey of Verreault (arXiv:2203.05540v2, October 2025) and one further search (02:30 PT) show nothing for L¹/H¹₀. New as far as I can tell. The remark on Ball's question in `paper/hinf-large` ("we do not know the answer") becomes outdated; that paper is final.
+
+### 6.4 On the sheet: yes, one item (N141), and one sentence under "Related question"
+
+```latex
+\item[(x)] \emph{The predual of $H^\infty$ and the dual of the disc algebra} (complex scalars). Let $x_1,x_2,\ldots\in L^1(\T)/H^1_0$ satisfy
+$\|\sum_jc_jx_j\|\le M(\sum_j|c_j|^2)^{1/2}$ for all finitely supported $(c_j)$, and $\|x_j\|\ge\beta>0$. Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ some
+$F\in H^\infty$ with $\|F\|_\infty\le CM\beta^{-2}$, $C$ absolute, has $|\langle F,x_j\rangle|\ge a_j$ for all $j$. So the bodies
+$K=\{(\langle F,x_j\rangle)_{j\le m}:\|F\|_\infty\le1\}\subset B_2^m$ satisfy $L(K)\le C\,d(K)^{-2}$, although $L^1/H^1_0$ has no equivalent $2$-uniformly
+PL-convex norm, so that (iv) does not apply.
+```
+
+Under "Related question", at the end: `By (x) the answer is also yes for $L^1/H^1_0$ and for all spaces that are isomorphic to subspaces of it.`
+
+*Proof for the sheet, condensed:*
+
+```latex
+\emph{Proof of (x).} Let the family be finite. By a theorem of Bourgain \cite{Bou84} the operator $F\mapsto(\langle F,x_j\rangle)_j$ from the disc algebra to $\ell^2$
+is $2$-summing. So there is a density $\varphi_0\ge0$, $\int\varphi_0\,dm\le1$, with $\sum_j|\langle F,x_j\rangle|^2\le C^2M^2\int|F|^2\varphi_0\,dm$ for $F\in H^\infty$ (the
+singular part of the measure is removed with peak functions). Let $\omega=(\mathcal M((\varphi_0+1)^{3/4}))^{2/3}$, $\varphi=\omega^2$ and $d\nu=\varphi\,dm$, where
+$\mathcal M$ is the maximal operator. Then $\omega\in A_1$ with an absolute constant, $\varphi\ge\varphi_0+1$ and $\int\varphi\,dm\le C$. Let $H^2(\nu)$ be the closure
+of $H^\infty$ in $L^2(\nu)$, $\mathcal K$ its orthogonal complement, and $\psi_j\in H^2(\nu)$ with $\langle F,x_j\rangle=(F,\psi_j)_\nu$. For $f\in L^2(\nu)$ and
+$\lambda>0$ let $\Psi_\lambda(f)=\min_{k\in\mathcal K}\bigl(\int\Phi(f+k)\,d\nu+\frac\lambda2\|k\|_\nu^2\bigr)$, $\Phi(z)=\int_0^{|z|}\arctan r\,dr$. If $g=f+k$ for the minimizer $k$, then
+$F_\lambda=\nabla\Phi(g)+\lambda k\in H^2(\nu)$. Choose the signs $\varepsilon_j$ such that $\Psi_\lambda(f)$ is maximal for $f=(CM)^{-1}\sum_j\varepsilon_ja_j\psi_j$. As $D^2\Phi(z)\ge(1+|z|^2)^{-1}$,
+changing one sign gives $\varepsilon_j\operatorname{Re}(F_\lambda,\psi_j)_\nu\ge cM^{-1}\beta^2a_j$, provided that $\|g\|_\nu\le C(1+\|f\|_\nu)$. To see this, let
+$u=(\mathcal M((|g|\omega)^{3/2}))^{2/3}$ and $W=u/\omega$. Then $W\ge|g|$, $\|W\|_\nu\le C\|g\|_\nu$, and $W\in A_2$ with an absolute constant. By the theorems of Hunt, Muckenhoupt and
+Wheeden and of Helson and Szeg\H o there is an analytic function $w$ with $|w|$ comparable to $W$ and with values in a sector $|\arg w|\le\frac\pi2-c$. As
+$(k,wF_\lambda)_\nu=0$ (after a truncation of $w$), $\operatorname{Re}\int\bar w|g|\arctan|g|\,d\nu\le\operatorname{Re}\int\bar wf\,\overline{\nabla\Phi(g)}\,d\nu$, hence
+$\int|g|^2\arctan|g|\,d\nu\le C\|g\|_\nu\|f\|_\nu$. For $\lambda\to0$ the functions $F_\lambda$ have a weak limit in $H^2(\nu)$ that is bounded by $\frac\pi2$; it is in $H^\infty$ and,
+after multiplication by a constant, has the required properties. \hfill$\square$
+```
+
+New item in the bibliography: J. Bourgain, *New Banach space properties of the disc algebra and H^∞*, Acta Math. 152 (1984), 1–48. The version for the disc algebra (6.2) can be added as a last sentence of (x) after a second reader has confirmed 6.2: `The same holds for $x_j\in A^*$ and $F\in A$, where $A$ is the disc algebra.`
+
+## 7. Summary
+
+| Item | Verdict | Line for the sheet |
+|---|---|---|
+| 1. `lp-boundary`, Problem 6.1 (N218) | VALID; also for all δ > 0, real boundary values, p = 2 | yes |
+| 2. N191: A1 | VALID | yes, one sentence |
+| 2. N191: A3 | VALID; corollary of Eroğlu's Theorem 2.1 | yes, one sentence in "Previous results" |
+| 2. N191: Theorem 3 (zero–one law) | VALID | yes, short item |
+| 3. N013: singular W_1, W_2 | VALID | yes |
+| 4. N093: lower bound for G_0 | VALID | yes |
+| 5. N193: Theorem B | VALID (now also a complete own check) | already there |
+| 5. N193: Theorem C | VALID WITH ONE FIX (types that cannot occur) | yes, one sentence |
+| 5. N193: certificates (16,7), (20,8) | confirmed | yes, one sentence |
+| 6. N141: Theorem B | VALID | yes, item (x) |
+| 6. N141: Remark 2 (disc algebra) | proof completed here (6.2) | after a second reading |
+
+Two statements in this file are mine and have no second reader: the remark in 2.1 (F attains its maximum for comeager many λ) and the proof in 6.2.
+
+Files: `code_second_readings_A/` (N193; outputs `.txt`). No sheet and no other file was changed.
 
