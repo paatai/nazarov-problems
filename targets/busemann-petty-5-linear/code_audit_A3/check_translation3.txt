@@ -1,0 +1,4 @@
+# Curated by Paata Ivanisvili
+n=5, 1792 points (587 with theta_2 > 0): largest relative difference V2: 1.9e-08, V1: 2.2e-08
+n=7, 1823 points (589 with theta_2 > 0): largest relative difference V2: 1.0e-08, V1: 1.1e-08
+n=8, 2443 points (774 with theta_2 > 0): largest relative difference V2: 7.6e-09, V1: 8.4e-09

@@ -4259,7 +4259,7 @@ problems:
   - zonoid
   - Monge–Ampère equation
   recorded: '2026-12-22 14:12 PT'
-  recorded_commit: '0876cc7a'
+  recorded_commit: '2ae22f06'
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
