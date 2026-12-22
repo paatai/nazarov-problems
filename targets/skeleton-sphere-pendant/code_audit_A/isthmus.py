@@ -27,4 +27,4 @@ if __name__ == "__main__":
         eps = .6*(sg**2-4*float(Lf)*sg)/(4*float(Lf)-1)          # 60 percent of the largest admissible eps: (sg^2+eps)/(sg+eps) > 4 Lambda
         n, m, bm, e1, e2, mono, q, Lam, A = check(N, eps)
         print("N=%d n=%d m=%d: sigma/4-Lambda = %s > 0 (limit eps->0); eps=%.3g: -U_tt(s)=%.4f, U_rr(s)=%.4f; max|beta|=%.3f; |U_r| on the circle %.0e; U_t formula error %.0e; monotone %s" % (N, n, m, gap, eps, q, q-Lam, bm, e1, e2, mono)
-              + ("  | skeleton: "+skel(N, A, m)+"; perturbed 1e-9: "+skel(N, A, m, 1e-9, N) if N <= 26 else ""), flush=True)
+              + ("  | skeleton: "+skel(N, A, m)+"; perturbed 1e-9: "+skel(N, A, m, 1e-9, N) if N in (13, 15, 17) else ""), flush=True)

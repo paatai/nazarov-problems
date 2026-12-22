@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): the coefficient problem for U(𝕋) and general Bessel systems
 
 Target `coefficient-problem-u` (problem N139). Written from `blind_statements_A.md` (md5 9111085b7c80be41265f61f663bcbe73) alone.
-**Version 3, 22 December 2026.** Main sections: 2 (the construction) and 3 (Theorem 1).
+**Final version, 22 December 2026.** Main sections: 2 (the construction) and 3 (Theorem 1).
 
 ## 0. Verdicts
 
@@ -174,7 +174,7 @@ As in Section 2, F = Σg_k converges in L² and |(F,ψ_j)| ≥ (β²/20)a_j for 
 1. *Which spaces are covered.* Theorem 1 of Kislyakov's paper gives (A_ω) with ω(δ) = C(1+log(1/δ)) for every Banach space X ⊂ L², ‖f‖_2 ≤ ‖f‖_X, that satisfies his axioms A1 and A2 on a probability space, for example (his Corollary 1) for the bounded functions on a cube whose convolutions with finitely many Calderón–Zygmund kernels are bounded.
    So all these spaces are large as well, with the bound C_Xβ^{−3}log(2/β) (Section 3 with X in place of U(𝕋)).
 2. *The condition (A_ω) for some finite function ω is a dual condition.* Let ‖ψ‖_{X*} = sup{|(g,ψ)| : ‖g‖_X ≤ 1}. Then (A_ω) holds for some finite ω if and only if for every β > 0 there is γ(β) > 0 with ‖ψ‖_{X*} ≥ γ(β) whenever ‖ψ‖_2 ≤ 1 and ‖ψ‖_1 ≥ β. (⇒: ‖ψ‖_1 ≤ ω(β/2)‖ψ‖_{X*} + β/2. ⇐: γ(δ)^{−1}‖ψ‖_{X*} + δ‖ψ‖_2 ≥ ‖ψ‖_1 for all ψ ∈ L²,
-   so by the Hahn–Banach theorem the unit ball of L^∞ lies in the closure of γ(δ)^{−1}B_X + δB_{L²}.) This dual condition is necessary for a uniform version of Theorem 2 (take one function ψ and a_1 = 1).
+   so by the Hahn–Banach theorem the unit ball of L^∞ lies in the closure of γ(δ)^{−1}B_X + δB_{L²}, hence in γ(δ)^{−1}B_X + 2δB_{L²}. With the largest possible γ, which is non-decreasing, (A_ω) holds for ω(δ) = max(1, 1/γ(δ/2)).) This dual condition is necessary for a uniform version of Theorem 2 (take one function ψ and a_1 = 1).
 3. *Limits of the method.* The two series Σκ_k < ∞ (the penalties must not change the quadratic term by more than a constant factor) and Σt_k² < ∞ (the sets where a constraint is active must have small total measure) force δ_k to decrease like k^{−3/2−}. I do not know whether Theorem 2⁺ holds for every finite function ω; for ℓ^p-sequences with p < 2 see Section 8.
 
 ## 8. Second addition: arbitrary approximation functions, ℓ^p-sequences with p < 2
@@ -263,6 +263,8 @@ Only the second form is used, and only in Section 3. The theorem of Nazarov on L
 * *All ψ_j equal up to factors, or linearly dependent.* Allowed by (B); the proof does not use independence.
 * *Infinitely many j.* No limit over finite subsystems is taken. The functional contains all indices from the beginning, and every index is "small" for finitely many steps only.
 * *Unbounded ψ_j.* The functions Σ±a_jψ_j may be unbounded at every step; this is why the constraints |H − H_{i−1}| ≤ λ_i are needed, and why old constraints must be kept (otherwise H_k ∈ 𝓗_{k−1} fails and (2.2) breaks down).
+* *A test for θ ≥ 1.* Let w ≥ 1 be a finite function with μ{w > t} = t^{−2/θ} for t ≥ 1, and X = {f : ‖f‖_X = ‖fw‖_∞ < ∞}. With g = f·1_{w ≤ t} one sees that X satisfies (A_θ), and f = 1 shows that the exponent θ cannot be lowered. Here the conclusion can be checked directly for every θ > 0: maximize A(H) − ½‖H‖² over |H| ≤ M/w. On the set {w ≤ √M} ∩ {|H| ≤ √M/2}, whose complement
+  has measure at most M^{−1/θ} + 4/M, the constraint is at most half used, so one step gives |(H,ψ_j)| ≥ (β²/16)a_j for all j if M ≥ M(β,θ). This agrees with Section 7 (no restriction θ < 1).
 * *Where the claim is not trivial.* An approximation of the L^∞ solution with one error E ≠ 0 leaves infinitely many bad indices in general, and the norm of a one-step approximation with error ≪ min a_j is unbounded. The repair in Section 2 costs only a convergent series.
 
 `code_blind_A/scheme_exact.py` runs the construction with exact maximum points (enumeration of all sign patterns) for 300 random systems with up to 10 functions, 10 steps and adversarial errors, and once more with small balls, where the constraints are active on up to 97% of T. No violation of Steps 1–3; the inequalities that express maximality hold up to rounding.

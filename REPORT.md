@@ -8,9 +8,9 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 63 (citations in the README).
-- **Solved in this repository:** 77 (63 answered positively or constructively, 14 disproved).
+- **Solved in this repository:** 78 (64 answered positively or constructively, 14 disproved).
 - **Partially solved in this repository:** 83 (the question itself remains open).
-- **Open, with no verified result of this project:** 14 (4 still open in the literature, 4 partially solved by others, 6 of unclear status).
+- **Open, with no verified result of this project:** 13 (4 still open in the literature, 4 partially solved by others, 5 of unclear status).
 - **Papers:** 118 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -20,11 +20,11 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 63 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 77 | answered by this project (63 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| SOLVED IN THIS REPO | 78 | answered by this project (64 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
 | PARTIALLY SOLVED IN THIS REPO | 83 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 4 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 6 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 5 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -48,6 +48,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N022 | solved | Nonexistence of the Bellman function (27) for one-sided bumps | answer NO: the function B(u, v, L, A) with the properties (27) of the source, whose existence would prove the one-sided bump conjecture (N020), does not exist, even in the weakest (locally concave, integrated) reading of (27), for any δ, P, c > 0 and δ₁ < 2c, … | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) |
 | N023 | solved | Centered maximal function: the lower bound ‖Mf‖_p ≥ (1+ε)‖f‖_p (Lerner's inequality) holds in ℝⁿ, n ≥ 3, for all 1 < p < n/(n−2), and for balls for no larger p | solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally … | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf); [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) |
 | N024 | solved | Sharpness of (p/(p−1))^{1/p} for the uncentered maximal function | answer: YES, the constant in the lower bound ‖Mf‖_p ≥ (p/(p−1))^{1/p} ‖f‖_p for the uncentered maximal function M is the best possible, on the line and, in every dimension n, for parallelepipeds with sides parallel to n fixed vectors; paper final | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) |
+| N026 | solved | Dyadic martingale transforms with multipliers \|ε\| ≤ 1 and with signs ±1 have the same constant in the weighted weak-type (1,1) estimate (level sets {Tφ > λ}) over all A₁ weights with [w] ≤ Q | solved: yes, it is the same. For every Q ≥ 1 the best constant in the weighted weak-type (1,1) estimate of dyadic martingale transforms, w{T_εφ > λ} ≤ (C/λ)∫\|φ\|w for all dyadic A₁ weights with [w]_{A₁} ≤ Q, does not change if the signs ε_J = ±1 are replaced … | — |
 | N027 | partial | An explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of martingale transforms with A₁ weights; the exact Bellman function is open | partial: the question of the first source and the weak form of the problem are solved, an explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of dyadic martingale transforms with \|ε_J\| ≤ 1. With S = 2Q, K = … | — |
 | N029 | partial | Lower bounds for uncentered maximal functions - a dimension-free gain for every p, covering constant below 2, no growth for cubes | partial: question (a) is answered for the uncentered operator, question (b) in part. (a) For every p > 1, every dimension n and every symmetric convex body K, ‖M₁f‖_p^p ≥ (1 + c/(1 + (p−1)²))‖f‖_p^p for all f ≥ 0, with an absolute constant c > 0. So the gain … | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) |
 | N031 | solved | Matrix-weighted bounds for positive sparse operators | answer NO for every matrix size d ≥ 3: in the dyadic formulation of the source (its §5 uses dyadic A₂ and A∞) there are 3×3 weights with [W]^{dy}_{A₂} ≤ Q and sparse families S with ‖L_S ⊗ I_d‖ ≥ cQ^{3/2}, so the exponent 3/2 cannot be improved (built on a … | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) |
@@ -196,30 +197,29 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-4 problems are still open in the literature as of December 2026 and have no verified result here; 4 are partially solved by others; 6 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+4 problems are still open in the literature as of December 2026 and have no verified result here; 4 are partially solved by others; 5 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N088, N091, N164, N183
-- **Partially solved:** N026, N093, N197, N203
-- **Unclear:** N028, N038, N058, N101, N122, N153
+- **Partially solved:** N093, N122, N197, N203
+- **Unclear:** N028, N038, N058, N101, N153
 
 ## 4. What failed, or remains open after an attack
 
 These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
 - `targets/ad-regular-zbar-kernel-2/`
+- `targets/almost-centered-lambda/`
 - `targets/almost-intertwiners-rank-r/`
 - `targets/barker-larman-planar-2/`
 - `targets/boundary-doubling-modulus/`
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/` — N118: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
-- `targets/cantor-convolution-integers/`
 - `targets/cantor-sums-pisot-2/`
 - `targets/centroid-circumcentre/`
 - `targets/coefficient-problem-u/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/constant-sections-projections/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
-- `targets/dilation-transport-2/`
 - `targets/endotactic-planar/`
 - `targets/gef-linear-statistics-critical/`
 - `targets/hadamard-log-power/`
@@ -239,6 +239,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-half-plane/`
 - `targets/nodal-large-components/`
 - `targets/nodal-small-components-clt/`
+- `targets/nodal-variance-cubic/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/packing-cantor-sums-2/`
 - `targets/poincare-cube-lp-2/`
@@ -257,7 +258,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
 - `targets/u-large-bessel/` — N139: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Duality characterisation of large subspaces (Banach-space version); N142: Is largeness determined by finite subsystems?
 - `targets/uncentered-balls-sharp/`
-- `targets/weak-type-multipliers/`
 
 ## 5. Papers
 
@@ -282,7 +282,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) | N155 | 18 | final |
 | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) | N148 | 15 | final |
 | [The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz](paper/bilipschitz-factorization/main.pdf) | N082 | 20 | final |
-| [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | — | 14 | in preparation |
+| [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | — | 15 | in preparation |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 15 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
 | [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 13 | in preparation |

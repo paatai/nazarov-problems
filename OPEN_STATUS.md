@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 26, SOLVED: 69 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -159,7 +159,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | PARTIALLY SOLVED | N021: answered |
 | P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | N023: answered |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
-| P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | — |
+| P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | N026: answered |
 | P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED | — |
 | P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED | N094: partial |
 | P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED | N095: partial |
@@ -3783,6 +3783,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   - All on 2026-12-06.
 - Attack assessment: precision=precise (exact equality); tractability in a 2-day intense effort=low; key difficulty=the weak-type quantity is not convex in \(\varepsilon\), and the unweighted proof uses the exact Bellman function, which is unknown with weights (P109-Q2);
   suggested angle=low priority, since the growth question is settled.
+- 2026-12-22: **settled by this project, for the estimate as the source states it** (sheet N026; hostile audit and blind reconstruction VALID, `targets/weak-type-multipliers/AUDIT.md`). For every \(Q\ge1\) the best constant in \(w\{T_\varepsilon\varphi>\lambda\}\le\frac C\lambda\int|\varphi|w\) over all \([w]_{A_1}\le Q\) is the same for \(\varepsilon_J=\pm1\) and for \(|\varepsilon_J|\le1\), on \(\mathbb R\) and on one dyadic interval, and the Bellman functions of the two classes coincide (one-sided level sets, as in P099 (3.2) and P109 (1.1)). For the quasi-norm of \(L^{1,\infty}(w)\), with \(\{|T_\varepsilon\varphi|>\lambda\}\), this gives equality up to the factor 2; exact equality is not claimed. Literature status unchanged (PARTIALLY SOLVED).
+- Our progress (verified, from `problems.yaml`): N026 — answered; see [sheet](problems/N026-does-allowing-multipliers-j-1-instead-of-1-chang/problem.pdf), `targets/weak-type-multipliers/AUDIT.md`.
 
 ### P099-Q3 / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
 - Statement:
@@ -4882,6 +4884,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   - MathOverflow "Meissner" (12), "Blaschke-Lebesgue" (5), none newer than 2026; MSE (9/9, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the minimizers are non-smooth, and no symmetrization preserves constant width;
   suggested angle=none for a short effort. The gap 0.41275 to 0.41986 is being closed by certified computation.
+- 2026-12-22: status now PARTIALLY SOLVED. n = 3 (Meissner's conjecture) is solved: M. Liu, preprint of 12 December 2026 (version 1, DOI 10.5281/zenodo.25122121), Theorem 1.1, minimum volume (π/12)(8 − 3√3·arccos(1/3))·w³ and equality exactly for the two Meissner tetrahedra; unrefereed; automated assistance disclosed by the author; complete proof read line by line by two readers of this project, no gap (`catalog/recheck/deep_check_N122_A.md`, `catalog/recheck/deep_check_N122_B.md`); no objection found. For every n ≥ 4 the problem is open.
 
 ### P142-Q1: Monotonicity in p of the ε-consensus time (absolute constant)
 - Statement: Is there an absolute constant C with E[τ_{p2}(ε)] ≤ C E[τ_{p1}(ε)] for every n > 1, every connected graph G on n vertices, every initial profile f_0, every ε > 0 and every 1 < p1 < p2 < ∞? Here the dynamics is asynchronous ℓ^p-relaxation and τ_p(ε) is the first time with max f_t − min f_t ≤ ε.

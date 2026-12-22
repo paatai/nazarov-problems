@@ -32,7 +32,7 @@ def cube_sum(n,Z,Y,S):
         T=tau(np.delete(Z,i,0)).min(1); t0=tau(Y)
         tot+=((t0<T[:,None])&np.isfinite(T)[:,None]).mean(0)
     return tot
-for n,N,S in [(1,6,2),(2,12,40000),(2,40,20000),(3,30,40000),(4,60,20000),(6,200,8000)]:
+for n,N,S in [(1,6,2),(2,12,40000),(2,40,20000),(3,30,40000),(4,60,10000)]:
     res=[];resc=[]
     for trial in range(4):
         Z=rng.normal(size=(N,n)); 

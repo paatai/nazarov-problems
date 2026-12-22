@@ -20,7 +20,7 @@ $F$ is a real centred stationary Gaussian field on $\mathbb R^2$, $\kappa(x-y)=\
 $$c_1\rho_0\le\rho\le c_2\rho_0,\qquad\kappa_0(x):=\int e^{i\langle x,\omega\rangle}d\rho_0(\omega)\ge0\ \text{ for all }x\in\mathbb R^2.\tag{C}$$
 We put $\theta:=c_1/c_2\in(0,1]$.
 
-**(S)** $\int|\omega|^8d\rho<\infty$; $\rho$ has no atoms; $\rho\ge c\,d\omega$ on $\{|\omega|<\delta\}$ for some $c,\delta>0$.
+**(S)** $\int|\omega|^8d\rho<\infty$; $\rho$ has no atoms; $\rho\ge c\,d\omega$ on $\{|\omega|<\delta\}$ for some $c,\delta>0$. (If (C) holds with an integrable $\kappa_0\not\equiv0$, the last two conditions are automatic: $\rho_0$ has a continuous density, which at $0$ equals $(2\pi)^{-2}\int\kappa_0>0$.)
 
 > **Theorem 1.** Assume (S) and (C). Then almost surely all components of $\mathbb R^2\setminus Z(F)$ are bounded. In particular $\mathbb P\{\operatorname{vol}(G_0)<\infty\}=1$. Moreover, almost surely all components of all level sets $\{F=a\}$, $a\in\mathbb R$, are bounded.
 

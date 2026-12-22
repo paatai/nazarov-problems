@@ -1,0 +1,36 @@
+r=5 samples=200000 mean=-0.0034 var/r=0.3727 (c1=0.3685)
+   theta=+0.25  Lambda_r=0.0115 +- 0.0002   c1 theta^2/2=0.0115
+   theta=-0.25  Lambda_r=0.0118 +- 0.0002   c1 theta^2/2=0.0115
+   theta=+0.50  Lambda_r=0.0464 +- 0.0003   c1 theta^2/2=0.0461
+   theta=-0.50  Lambda_r=0.0466 +- 0.0003   c1 theta^2/2=0.0461
+   theta=+1.00  Lambda_r=0.1861 +- 0.0010   c1 theta^2/2=0.1842
+   theta=-1.00  Lambda_r=0.1838 +- 0.0010   c1 theta^2/2=0.1842
+   theta=+1.50  Lambda_r=0.4166 +- 0.0025   c1 theta^2/2=0.4145
+   theta=-1.50  Lambda_r=0.4072 +- 0.0027   c1 theta^2/2=0.4145
+r=10 samples=200000 mean=0.0014 var/r=0.3690 (c1=0.3685)
+   theta=+0.25  Lambda_r=0.0116 +- 0.0001   c1 theta^2/2=0.0115
+   theta=-0.25  Lambda_r=0.0115 +- 0.0001   c1 theta^2/2=0.0115
+   theta=+0.50  Lambda_r=0.0462 +- 0.0003   c1 theta^2/2=0.0461
+   theta=-0.50  Lambda_r=0.0459 +- 0.0003   c1 theta^2/2=0.0461
+   theta=+1.00  Lambda_r=0.1834 +- 0.0013   c1 theta^2/2=0.1842
+   theta=-1.00  Lambda_r=0.1819 +- 0.0011   c1 theta^2/2=0.1842
+   theta=+1.50  Lambda_r=0.4102 +- 0.0074   c1 theta^2/2=0.4145
+   theta=-1.50  Lambda_r=0.4017 +- 0.0042   c1 theta^2/2=0.4145
+r=20 samples=100000 mean=-0.0053 var/r=0.3682 (c1=0.3685)
+   theta=+0.25  Lambda_r=0.0114 +- 0.0001   c1 theta^2/2=0.0115
+   theta=-0.25  Lambda_r=0.0116 +- 0.0001   c1 theta^2/2=0.0115
+   theta=+0.50  Lambda_r=0.0457 +- 0.0003   c1 theta^2/2=0.0461
+   theta=-0.50  Lambda_r=0.0461 +- 0.0004   c1 theta^2/2=0.0461
+   theta=+1.00  Lambda_r=0.1798 +- 0.0022   c1 theta^2/2=0.1842
+   theta=-1.00  Lambda_r=0.1855 +- 0.0060   c1 theta^2/2=0.1842
+   theta=+1.50  Lambda_r=0.3829 +- 0.0070   c1 theta^2/2=0.4145
+   theta=-1.50  Lambda_r=0.4285 +- 0.0287   c1 theta^2/2=0.4145
+r=40 samples=40000 mean=-0.0012 var/r=0.3692 (c1=0.3685)
+   theta=+0.25  Lambda_r=0.0115 +- 0.0002   c1 theta^2/2=0.0115
+   theta=-0.25  Lambda_r=0.0115 +- 0.0002   c1 theta^2/2=0.0115
+   theta=+0.50  Lambda_r=0.0459 +- 0.0006   c1 theta^2/2=0.0461
+   theta=-0.50  Lambda_r=0.0467 +- 0.0009   c1 theta^2/2=0.0461
+   theta=+1.00  Lambda_r=0.1713 +- 0.0037   c1 theta^2/2=0.1842
+   theta=-1.00  Lambda_r=0.1951 +- 0.0094   c1 theta^2/2=0.1842
+   theta=+1.50  Lambda_r=0.3353 +- 0.0083   c1 theta^2/2=0.4145
+   theta=-1.50  Lambda_r=0.3965 +- 0.0139   c1 theta^2/2=0.4145

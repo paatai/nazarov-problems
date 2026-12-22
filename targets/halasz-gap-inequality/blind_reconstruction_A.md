@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): a Turán-type inequality across a gap in the middle of an interval
 
-First version, Tuesday 22 December 2026, about 00:25 PT, written before any literature search. Level 1: only `blind_statements_A.md` and the rules file were read; no other file of this folder was opened or listed.
+Tuesday 22 December 2026. First version with all proofs: 01:02 PT. Level 1: only `blind_statements_A.md` and the rules file were read; no other file of this folder was opened or listed, no history, no search in the repository. Sections 1-9 were written before the literature search (Section 11).
 
 ## 0. Verdicts
 
 | Statement | Verdict | Proof |
 |---|---|---|
-| Theorem 1 | **VALID** | §4; second proof of the key estimate with Remez' inequality only, §7 |
+| Theorem 1 | **VALID** | §4; a proof without any imported theorem, §7 |
 | Corollary 1 | **VALID** | §4 |
 | Theorem 2 | **VALID** | §§2-3 |
 | Corollary 3 | **VALID** | §5 |
@@ -22,7 +22,9 @@ First version, Tuesday 22 December 2026, about 00:25 PT, written before any lite
 
     0 = Σ_jb_jP(w_j) = p_0f(0)+Σ_{k=1}^Kp_kg(k/K).                                          (1)
 
-**Theorem N (Nazarov's Turán-type lemma).** There is an absolute constant A ≥ 1 such that for q(t) = Σ_{k=1}^Mc_ke^{iν_kt} (c_k ∈ ℂ, ν_k ∈ ℝ), every bounded interval I and every measurable S ⊂ I with |S| > 0: max_I|q| ≤ (A|I|/|S|)^{M−1} sup_S|q|.
+**Theorem N (Nazarov's Turán-type lemma).** There is an absolute constant A ≥ 1 with the following property. Let q(θ) = Σ_{k=1}^Mc_ke^{iν_kθ} with c_k ∈ ℂ and different integers ν_k, and let S ⊂ 𝕋 be measurable, m(S) > 0. Then max_𝕋|q| ≤ Σ|c_k| ≤ (A/m(S))^{M−1} sup_S|q|.
+
+*Source, checked.* F. L. Nazarov, Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type, Algebra i Analiz 5 (1993), no. 4, 3-66 (Russian; English translation St. Petersburg Math. J. 5 (1994), 663-717), Theorem 1.4 on p. 14: normalized measure on 𝕋, arbitrary complex coefficients, m_1 < … < m_n in ℤ, E measurable, constant 16e/π ≤ 14; a complete proof is on pp. 14-15. (Theorem 1.5 on p. 15 is the same for real frequencies on an interval, with the constant 316; it would do as well.) This is the only imported theorem in §§2-6.
 
 ## 2. Two lemmas
 
@@ -38,7 +40,7 @@ If ‖C‖_4^4 > (16/3)‖C‖_2^4 for all C ∈ W∖{0}, then 2(8n−1)d ≥ (1
 
     ‖C·(1−Σ_{j∈J}q_jT_j)‖_2 ≥ 2^{−1/2}B^{−2h}‖C‖_2 .
 
-*Proof.* h = 0 is trivial. Let h ≥ 1, q(θ) = 1−Σ_{j∈J}q_j cos jθ, τ = B^{−2h} and S = {θ ∈ 𝕋 : |q(θ)| ≤ τ}. q is a sum of at most 2h+1 exponentials with real frequencies, and max|q| ≥ |∫q dm| = 1. If m(S) > 3/64, Theorem N with |I| = 2π gives 1 ≤ (A/m(S))^{2h}τ < (64A/3)^{2h}τ = 1, a contradiction. So m(S) ≤ 3/64, and by the Cauchy-Schwarz inequality ∫_S|C|² dm ≤ m(S)^{1/2}‖C‖_4² ≤ (3/64·16/3)^{1/2}‖C‖_2² = ½‖C‖_2². Hence ‖Cq‖_2² ≥ τ²∫_{𝕋∖S}|C|² dm ≥ ½τ²‖C‖_2². ∎
+*Proof.* h = 0 is trivial. Let h ≥ 1, q(θ) = 1−Σ_{j∈J}q_j cos jθ, τ = B^{−2h} and S = {θ ∈ 𝕋 : |q(θ)| ≤ τ}. q is a sum of at most 2h+1 exponentials with integer frequencies, and max|q| ≥ |∫q dm| = 1. If m(S) > 3/64, Theorem N gives 1 ≤ (A/m(S))^{2h}τ < (64A/3)^{2h}τ = 1, a contradiction. So m(S) ≤ 3/64, and by the Cauchy-Schwarz inequality ∫_S|C|² dm ≤ m(S)^{1/2}‖C‖_4² ≤ (3/64·16/3)^{1/2}‖C‖_2² = ½‖C‖_2². Hence ‖Cq‖_2² ≥ τ²∫_{𝕋∖S}|C|² dm ≥ ½τ²‖C‖_2². ∎
 
 ## 3. Theorem 2
 
@@ -90,13 +92,19 @@ Let y_a = cosh u, u ≥ 0. Then sinh u = 2a/(1−a²), e^u = (1+a)²/(1−a²) =
 
 *The last sentence.* If |f(0)| ≤ Cn e^{φ(n,a)}max_{E_a}|f| for all f, then φ(n,a) ≥ (n−1)a−log(2Cn) for odd n. For fixed a and n → ∞ this is (1−o(1))na, so φ = o(na) is impossible. ∎
 
-## 7. Theorem 1 without Theorem N
+## 7. Theorem 1 without any imported theorem
 
-In Theorem 1, J = {1,…,h} is an initial segment, and Lemma 2 follows from the classical inequality of Remez. Then q(θ) = r(cos θ) with a polynomial r of degree ≤ h and max_{[−1,1]}|r| ≥ 1. Remez: if S′ ⊂ [−1,1] is measurable, |S′| = σ > 0, then max_{[−1,1]}|r| ≤ T_h(4/σ−1)sup_{S′}|r| ≤ (8/σ)^h sup_{S′}|r|. (It is usually stated for real polynomials; for complex r multiply r by a constant of modulus 1 such that r(x_0) = max|r| at a maximum point x_0, and use Re r.) Let σ_0 = (3/64)², τ = (σ_0/8)^h, S′ = {w ∈ [−1,1] : |r(w)| ≤ τ}. If |S′| > σ_0, then 1 ≤ (8/|S′|)^hτ < 1, a contradiction. So |S′| ≤ σ_0, and
+In the proof of Theorem 1, J = {1,…,h} is an initial segment, and then Theorem N can be replaced in Lemma 2 by Lagrange interpolation. Let h ≥ 1. We have q(θ) = r(cos θ) with a polynomial r of degree ≤ h, and max_{[−1,1]}|r| ≥ |∫q dm| = 1.
+
+*A crude Remez inequality.* Let τ > 0, let S′ = {w ∈ [−1,1] : |r(w)| ≤ τ} (a compact set) and |S′| = σ > 0. Then max_{[−1,1]}|r| ≤ (4e/σ)^hτ. Indeed, choose x_i = min{x ∈ S′ : |S′∩[−1,x]| ≥ iσ/h}, i = 0,…,h. Then x_i ∈ S′ and x_{i+1}−x_i ≥ σ/h, so |x_i−x_l| ≥ |i−l|σ/h, and for |x| ≤ 1
+
+    |r(x)| ≤ Σ_i|r(x_i)|Π_{l≠i}|x−x_l|/|x_i−x_l| ≤ τ(2h/σ)^hΣ_i1/(i!(h−i)!) = τ(4h/σ)^h/h! ≤ τ(4e/σ)^h .
+
+Let σ_0 = (3/64)² and τ = (σ_0/(4e))^h. If |S′| > σ_0, then 1 ≤ (4e/|S′|)^hτ < 1, a contradiction. So |S′| ≤ σ_0, and
 
     m{θ : cos θ ∈ S′} = (1/π)∫_{S′}(1−w²)^{−1/2}dw ≤ (2/π)arccos(1−σ_0/2) ≤ √σ_0 = 3/64 ,
 
-because the density is even and increasing on [0,1], and 1−cos φ = 2sin²(φ/2) ≥ 2φ²/π² on [0,π]. The rest of the proof of Lemma 2 is unchanged, with τ = (σ_0/8)^h.
+because the density is even and increasing on [0,1], and 1−cos φ = 2sin²(φ/2) ≥ 2φ²/π² on [0,π]. The rest of the proof of Lemma 2 is unchanged and gives ‖C(1−Σ_Jq_jT_j)‖_2 ≥ 2^{−1/2}(σ_0/(4e))^h‖C‖_2. With this, §3 and §4 prove Theorem 1 and Corollary 1 from first principles.
 
 ## 8. Special cases and an independent check
 
@@ -104,6 +112,22 @@ because the density is even and increasing on [0,1], and 1−cos φ = 2sin²(φ/
 
     |f(0)| ≤ (2n+1)·max_{1≤k≤2n+2}max(|f(kδ)|,|f(−kδ)|)    for every δ > 0.
 
-This gives Theorem 2 for J = ∅, and Theorem 1 for a ≤ 1/(2n+2), by a different argument and with an explicit constant.
+This gives Theorem 2 for J = ∅ (as 2n+2 ≤ 8n ≤ K), and Theorem 1 for a ≤ 1/(2n+2), by a different argument and with an explicit constant.
 
 **n = 1.** |f(x)f(−x)| = |f(0)|², so |f(0)| ≤ max(|f(x)|,|f(−x)|) for every x: no loss.
+
+## 9. Beyond the statements: the factor n can be lowered to √n, and not much further
+
+This section is not needed for the verdicts.
+
+**Lemma 1′ (a flat C).** For all w_1,…,w_n ∈ ℂ there is a polynomial C of degree ≤ 4n−1 with C(w_j) = 0 for all j, ‖C‖_2 = 1 and max_{[−1,1]}|C| ≤ Λ := 17.
+
+*Proof.* Let W, d ≥ 3n, G be as in the proof of Lemma 1 and θ_l = πl/(16n), 0 ≤ l ≤ 16n. If u is a cosine polynomial of degree ≤ 4n−1, then |u′| ≤ (4n−1)max|u| (Bernstein), so max|u| ≤ max_l|u(θ_l)|+(π/8)max|u|, and max|u| ≤ 2max_l|u(θ_l)|. The 32n+2 ≤ 34n real Gaussian variables Re G(cos θ_l), Im G(cos θ_l) have variance κ_W(θ_l)/2 ≤ 4n. By Šidák's inequality (P(|X_i| ≤ t_i for all i) ≥ ΠP(|X_i| ≤ t_i) for centred jointly Gaussian X_i; J. Amer. Statist. Assoc. 62 (1967), 626-633) all of them are ≤ 5√n in absolute value with probability at least (1−e^{−25/8})^{34n} ≥ (0.21)^n. On the other hand P(‖G‖_2² ≤ d/4) ≤ e^{3d/4}(E e^{−3|γ_1|²})^d = (e^{3/4}/4)^d ≤ (0.53)^{3n} ≤ (0.15)^n. So for some G ∈ W we have max|G| ≤ 2·5√2·√n and ‖G‖_2 ≥ √(3n)/2, and the quotient is ≤ 20√2/√3 < 17. ∎
+
+**Theorem 2⁺.** Under the hypotheses of Theorem 2, |f(0)| ≤ C√K·C^{|J|}·max_{k∈{1..K}∖J}max(|f(k/K)|,|f(−k/K)|). Consequently Theorem 1 and Corollary 1 hold with √n in place of the factor n, and Corollary 3 with √(n/η) in place of n/√η.
+
+*Proof.* Use the C of Lemma 1′ in §3. In Lemma 2 take τ = (2Λ²A)^{−2h}; then m(S) ≤ 1/(2Λ²), ∫_S|C|² dm ≤ ½, and ρ ≥ 2^{−1/2}(2Λ²A)^{−2h}. The size estimate becomes ½Σ_{k≥1}|p_k|² ≤ Λ²ρ², so |f(0)| ≤ √(2K)Λρ^{−1}𝓜 ≤ 2Λ√K(2Λ²A)^{2h}𝓜. The rest is §§4-5. ∎
+
+**Lower bound for the factor.** For n ≥ 2 there is f with n real frequencies and |f(0)| ≥ (1/10)√(n/log n)·max_{1/n≤|x|≤1}|f|. At a = 1/n the exponential in Theorem 1 is a constant, so the factor cannot be o(√(n/log n)).
+
+*Proof.* Let f(x) = (1/n)Σ_je^{iμ_jx}, μ_j independent and uniform in [−n²,n²]. Then f(0) = 1, |f′| ≤ n² and |Ef(x)| = |sin(n²x)/(n²x)| ≤ 1/n for |x| ≥ 1/n. By Hoeffding's inequality P(|f(x)−Ef(x)| ≥ 2t) ≤ 4e^{−nt²/2} for every x. Take t = 4√(log n/n) and the at most 2n³+1 points of n^{−3}ℤ∩[−1,1]; the probability that one of them is bad is ≤ 4(2n³+1)n^{−8} < 1. So some f satisfies |f(x)| ≤ 1/n+8√(log n/n)+1/n ≤ 10√(log n/n) for 1/n ≤ |x| ≤ 1. ∎

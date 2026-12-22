@@ -179,3 +179,16 @@ $C^{(2)}_{[-1,1]}(Q)\le2\,C^{(2)}_{\pm}(Q)$ (before: $4(1+\log2)$). Equality is 
 \textbf{Novelty.} As far as we know the weighted statement is new; for $w\equiv1$ it is Corollary 2.7 of \cite{NRVV18} (see also \cite{RV}), proved
 there from the exact formula; the proof above uses no formula.
 ```
+
+---
+
+## Errata after the audit (22 December 2026)
+
+Required by `audit_hostile_A.md` (F1–F6). No change in the mathematics of §§1–3.
+
+* **E1 (F1).** The two-sided level sets {|T_εφ| ≥ λ}, i.e. the usual quasi-norm of L^{1,∞}(w), are treated in a second file, `constructor_A_twosided.md` (Theorems 5–7: equality for every Q). State on 22 December 2026, 01:07 PT: that file has passed the hostile audit; its independent reconstruction has started and is not finished. Until then the result on record for two-sided level sets is Corollary 4 (equality up to the factor 2). If the reconstruction is positive, the second file supersedes "Not proved: equality for the two-sided level sets …" in the status line, Corollary 4, the last line of the claim ledger, the item "Open" of §4 and the corresponding sentences of §7.
+* **E2 (F2).** "Corollary 2.7", "§2.6", "(1.1)", "Lemma 3.1", "Remark 2.5" are numbers of arXiv:1612.03958v1. The published version (Anal. PDE 11 (2018), 2089–2109) is organized differently and does not compare the two classes; there the one-step inequality is Theorem 2.7 and the exact unweighted function is Theorem 2.14.
+* **E3 (F3).** Theorem 3 defines 𝐁 by step functions φ, w; in the source φ has finitely many Haar coefficients and w is any A_1 weight. The two definitions agree for x_3 > |x_1|x_5: for φ of generation N and n ≥ N replace w by its averages E_nw over the intervals of generation n; the mean of w, the cost and the measure of the level set are unchanged, [E_nw]_{A_1} ≤ [w]_{A_1}, and min E_nw decreases to ess inf w; and the supremum over step functions is nonincreasing in x_5 (put data that differ only in x_5 on the two halves of I).
+* **E4 (F4).** Credits. The coordinates in which ±1 steps are parallel to the axes are those of Burkholder's zigzag martingales (Ann. Probab. 12 (1984), 647–702, §3). For w ≡ 1 the equality of the two *constants* is classical: both are 2 (Burkholder 1984, Theorem 1.3 and §8, for all |ε_J| ≤ 1; sharp for ±1 transforms of dyadic martingales); what is new in arXiv:1612.03958 is the coincidence of the Bellman functions.
+* **E5 (F5).** The remark on pairs of weights in §1 is meant for step weights; for general weights the approximation depends on the class. It is not used.
+* **E6 (F6).** arXiv:1711.10578 (quoted in §5) uses multipliers with values −1 and 0 ((3.2) there), so it gives a lower bound for the class |ε_J| ≤ 1; by Theorem 2 and Corollary 4 the same order holds for ±1 transforms. An explicit bound for ±1 transforms: Osękowski, Math. Z. 298 (2021).

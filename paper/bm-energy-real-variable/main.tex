@@ -3,6 +3,7 @@
 \usepackage[margin=1in]{geometry}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A real-variable proof of the Beurling-Malliavin energy theorem},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,7 +42,7 @@
 \keywords{Beurling--Malliavin theorem, admissible majorant, Hilbert transform, logarithmic integral, energy, Paley--Wiener space}
 
 \begin{abstract}
-Let $\Omega\ge0$ be a function on the line such that $\int\Omega(x)(1+x^2)^{-1}dx<\infty$ and $\Omega(x)/x$ has finite energy, that is, a finite homogeneous Sobolev norm of order $1/2$. The energy theorem of Beurling and Malliavin (1962) says that for all $\sigma>0$ and $1\le p<\infty$ there is a nonzero function $f$ with spectrum in $[0,\sigma]$ and $fe^{\Omega}\in L^p$, and that every weight $e^{-P_\varepsilon*\Omega}$, where $P_\varepsilon$ is the Poisson kernel, is a majorant of such a function. Mashreghi, Nazarov and Havin proved the Beurling--Malliavin theorem for Lipschitz $\Omega$ by real-variable methods, with the Hilbert transform as the only tool, and regretted that their approach had not given the energy theorem. We prove the energy theorem by this approach. As in their work, $f$ is given by an explicit formula once $\Omega$ has a majorant $\Omega_1$ whose Hilbert transform $\widetilde\Omega_1$ is under control. The new point is that a bound from below, $\widetilde\Omega_1'\ge-\eta$, is sufficient. It is equivalent to the inequalities $\Omega_1\ge P_\varepsilon*\Omega_1-\eta\varepsilon$ for all $\varepsilon>0$, and it is inherited by $-\log|f|$. We construct the majorants in two ways: by a monotone iteration, which is a real-variable form of an argument of de Branges and of Makarov and Poltoratski, and by an explicit formula. The theorem for Lipschitz $\Omega$ is a corollary. We also show that a bound from above is impossible in general: for a certain $\Omega$ that satisfies the hypotheses of the energy theorem, no majorant of $\Omega$ or of $P_\varepsilon*\Omega$ with finite logarithmic integral has a Hilbert transform whose derivative is bounded from above.
+Let $\Omega\ge0$ be a function on the line such that $\int\Omega(x)(1+x^2)^{-1}dx<\infty$ and $\Omega(x)/x$ has finite energy, that is, a finite homogeneous Sobolev norm of order $1/2$. The energy theorem of Beurling and Malliavin (1962) says that for all $\sigma>0$ and $1\le p<\infty$ there is a nonzero function $f$ with spectrum in $[0,\sigma]$ and $fe^{\Omega}\in L^p$, and that every weight $e^{-P_\varepsilon*\Omega}$, where $P_\varepsilon$ is the Poisson kernel, majorizes a nonzero function with spectrum in $[0,\sigma]$. Mashreghi, Nazarov and Havin proved the Beurling--Malliavin theorem for Lipschitz $\Omega$ by real-variable methods, with the Hilbert transform as the only tool, and regretted that their approach had not given the energy theorem. We prove the energy theorem by this approach. As in their work, $f$ is given by an explicit formula once $\Omega$ has a majorant $\Omega_1$ whose Hilbert transform $\widetilde\Omega_1$ is under control. The difference is that we only need a bound from below, $\widetilde\Omega_1'\ge-\eta$. It is equivalent to the inequalities $\Omega_1\ge P_\varepsilon*\Omega_1-\eta\varepsilon$ for all $\varepsilon>0$, and it is inherited by $-\log|f|$. We construct the majorants in two ways: by a monotone iteration, which is a real-variable form of an argument of de Branges and of Makarov and Poltoratski, and by an explicit formula. The theorem for Lipschitz $\Omega$ is a corollary. We also show that a bound from above is impossible in general: for a certain $\Omega$ that satisfies the hypotheses of the energy theorem, no majorant of $\Omega$ or of $P_\varepsilon*\Omega$ with finite logarithmic integral has a Hilbert transform whose derivative is bounded from above.
 \end{abstract}
 
 \maketitle
@@ -61,7 +62,7 @@ The paper \cite{BM} contains a more general theorem, in which $\Om$ need not hav
 \begin{quote}
 Theorem (see [BM1]). If $L(\Om)<+\infty$ and $E(k)<+\infty$, then for every $p\in[1,+\infty)$ there exists a nonzero function $f$ in $L^p_\om$ with spectrum of arbitrarily small width. For $p=\infty$ [\dots] Theorem. If the integrals $L(\Om)$ and $E(k)$ are finite, then for every $\eps>0$ the following majorant $\om_\eps$ is fully admissible: $\om_\eps(x):=|\mathrm{Ext}\,\om|(x+i\eps)$ [\dots]
 \end{quote}
-Here $\om_\eps=e^{-P_\eps*\Om}$ with $P_\eps(s)=\eps/(\pi(s^2+\eps^2))$. We call the two statements together the \emph{energy theorem}. Mashreghi, Nazarov and Havin say that it ``is based on energy methods [\dots] and does not fit (for the time being?) into our pattern'' \cite[\S0.7]{MNH}, and they continue \cite[\S3.4, p.~729]{MNH}:
+Here $\om_\eps=e^{-P_\eps*\Om}$ with $P_\eps(s)=\eps/(\pi(s^2+\eps^2))$. We call the two statements together the \emph{energy theorem}. Mashreghi, Nazarov and Havin say that it ``is based on energy methods [\dots] and does not fit (for the time being?) into our pattern'' \cite[\S0.7]{MNH}, and they write \cite[\S3.4, p.~729]{MNH}:
 \begin{quote}
 In our opinion, that result is interesting for its own sake, and we regret to note that, as yet, we have not managed to prove it by using our elementary approach, which leads directly to Theorem BM1 and to the equivalent multiplier theorem.
 \end{quote}
@@ -77,7 +78,7 @@ Let $\Om:\R\to[0,\infty]$ be measurable with $L(\Om)<\infty$ and $E(\Om/x)<\inft
 \end{enumerate}
 \end{theorem}
 
-Part (i) is the case $1\le p<\infty$ of the theorem quoted above. By (ii) the function $f/C_\eps$ is majorized by $\om_\eps$, so all $\om_\eps$ are fully admissible. One function $f$ serves for all $p\le q$ and all $\eps$. For $p=\infty$ one cannot replace $\om_\eps$ by $\om$. For example, let $v(x)=\log\log(1/|x|)$ if $|x|<1/e$ and $v(x)=0$ otherwise, let the points $r_1,r_2,\dots$ be dense in $[1,2]$, and let $\Om(x)=\sum_n2^{-n}v(x-r_n)$. This $\Om$ satisfies the hypotheses of the theorem, but it tends to infinity at every point $r_n$. So $|f|\le\om$ implies $f=0$ on $[1,2]$ and hence $f=0$, if $f$ has bounded spectrum.
+Part (i) is the case $1\le p<\infty$ of the theorem quoted above. By (ii) the function $f/C_\eps$ is majorized by $\om_\eps$, so all $\om_\eps$ are fully admissible. One function $f$ serves for all $p\le q$ and all $\eps$. For $p=\infty$ one cannot replace $\om_\eps$ by $\om$. For example, let $v(x)=\log\log(1/|x|)$ if $|x|<1/e$ and $v(x)=0$ otherwise, let the points $r_1,r_2,\dots$ be dense in $[1,2]$, and let $\Om(x)=\sum_n2^{-n}v(x-r_n)$. This $\Om$ satisfies the hypotheses of the theorem, but it tends to infinity at every point $r_n$. If $f$ has bounded spectrum and $|f|\le\om$ a.e., then the analytic function $f$ vanishes at all points $r_n$, and so $f=0$.
 
 \begin{corollary}[Theorem BM1]\label{cor:BM1}
 If $\Om\ge0$ is Lipschitz on $\R$ and $L(\Om)<\infty$, then $\om$ is fully admissible.
@@ -138,9 +139,9 @@ So for this $\Om$ neither the test of \cite[Theorem~1]{MNH} nor its refinement i
 
 \emph{The majorant.} We may assume that $\Om$ is even. Starting from the odd function $k=\Om/x$ we iterate the map $g\mapsto\max(g,P_\eps*g-\eps\eta/x)$ on $(0,\infty)$, and then we let $\eps=2^{-m}\to0$. Each step does not increase the sum of an approximate energy of $g$ and $2\eta\int_0^\infty g\,\frac{dx}x$, and this bounds the limit $g$. The commutator of $\D$ with the multiplication by $x$ is the Hilbert transform; this is used to pass from $g$ to $u=xg$.
 
-\emph{The explicit majorant.} The energy is used only through the differences of the mean values of $\Om$ over the halves of dyadic intervals. We select the maximal dyadic intervals on which these differences or the mean value of $\Om$ are large, regularize their lengths, and find on each of the resulting intervals, by a finite recursion, a measure whose potential on the dyadic tree majorizes the mean values of $\Om$. Then $\Om_1$ is a sum of truncated logarithmic potentials of these measures.
+\emph{The explicit majorant.} The energy is used only through the differences of the mean values of $\Om$ over the halves of dyadic intervals. We select the maximal dyadic intervals $c$ on which the mean value of $\Om$ or these differences are large in comparison with $|c|$. On each $c$ we find, by a finite recursion, a measure whose potential on the tree of the dyadic subintervals majorizes the mean values of $\Om$. Then $\Om_1-1$ is a sum of truncated logarithmic potentials of these measures. For the interval $c$ the potential is truncated at a distance $r_c\ge|c|$ that varies slowly from interval to interval, so that the negative parts of the derivatives of the Hilbert transforms add up to $O(\eta)$.
 
-\emph{No bound from above.} If $(h\Om_1)'\le C_1$, then \eqref{eq:avg} for $-\Om_1$ gives $\Om_1\le P_y*\Om_1+C_1y$ for every $y>0$. Hence a spike of height $H$ near $2^j$ forces $\Om_1$ to have mass at least $cH^24^{-j}/C_1$ near $2^j$, with respect to $dP$ and with an absolute constant $c>0$. An inequality of this type (height$^2\lesssim$ area) is behind Nazarov's construction, see \cite[(2.14)]{MNH}; here it holds for every majorant. High logarithmic spikes violate it, although they can have small area and small energy.
+\emph{No bound from above.} If $(h\Om_1)'\le C_1$, then \eqref{eq:avg} for $-\Om_1$ gives $\Om_1\le P_y*\Om_1+C_1y$ for every $y>0$. Hence, roughly speaking, a spike of height $H$ near $2^j$ forces $\Om_1$ to have mass at least $cH^24^{-j}/C_1$ near $2^j$, with respect to $dP$ and with an absolute constant $c>0$. An inequality of this type (height$^2\lesssim$ area) is behind Nazarov's construction, see \cite[(2.14)]{MNH}; here it holds for every majorant. High logarithmic spikes violate it, although they can have small area and small energy.
 
 Sections~\ref{s:prelim} to~\ref{s:energy} contain a complete proof of Theorem~\ref{thm:A}. Section~\ref{s:explicit}, with the explicit majorant and a second proof of Theorem~\ref{thm:A}, and Section~\ref{s:no}, with the proof of Theorem~\ref{thm:no}, can be read independently of each other and of Section~\ref{s:majorant}.
 
@@ -149,7 +150,7 @@ Sections~\ref{s:prelim} to~\ref{s:energy} contain a complete proof of Theorem~\r
 
 \emph{One-sided majorants} are known in potential-theoretic form. The function $U(x+iy)=P_{|y|}*u(x)-\eta|y|$ is superharmonic in the plane if and only if $(hu)'\ge-\eta$. Koosis \cite{Ko83} studied, for even continuous $\Om$, the least superharmonic majorant of $P_{|y|}*\Om(x)-\eta|y|$. If it is finite, then its restriction $u$ to $\R$ satisfies $(hu)'\ge-\eta$ \cite[\S2, Lemma~5]{Ko83}, and it is finite for every $\eta>0$ if $L(\Om)<\infty$ and $\Om/x$ has finite energy \cite[\S5]{Ko83}. Makarov and Poltoratski \cite[\S\S5.1--5.2]{MP}, using ideas of de Branges \cite[proof of Theorem~64]{dB}, minimize the functional $\|g\|_D^2+\eta\int|xg|\,dP$ over all $g\ge\Om/|x|$, where $\|\cdot\|_D$ is the Dirichlet norm of the harmonic extension. A minimizer exists by weak compactness, the first variation gives a one-sided condition for $g$, and complex analysis gives one for $|x|g$. They combine this with a test in terms of outer functions, for exponents $p<1$ (this is no restriction, since $\Om$ can be replaced by its multiples). So the existence of the majorant in Theorem~\ref{thm:B} was known in substance, and Section~\ref{s:majorant} is a real-variable version of the second argument: the functional $J_\eps$ used there is an approximation of theirs, a monotone iteration replaces the extremal problem and the weak compactness, and the commutator identity \eqref{eq:comm} replaces complex analysis. The iteration itself is a variant of the classical construction of least excessive majorants, which is due to Dynkin and to Grigelionis and Shiryaev; see \cite[\S9]{Tho}. For Lipschitz weights the construction of one-sided majorants is described as an obstacle problem in \cite[Section~2.2]{Coh}.
 
-\emph{Real-variable tests.} Theorem~1 of \cite{MNH} says that $e^{-u}$ is $\sigma$-admissible if $0\le u\in L^1(P)$ and $hu$ is Lipschitz with constant less than $\pi\sigma$; as noted in \cite[\S1.11]{MNH}, only the bound of $(hu)'$ from below depends on $\sigma$, but some bound from above is needed. The theorem on mainly increasing functions, \cite{HM} and \cite[Theorem~1.4]{BaHa} (see \cite[\S3.5.4]{MNH}), admits large values of $(hu)'$ if $\R$ can be divided into intervals on which $\pi\sigma x+hu$ increases by an amount comparable to $1$ and on which $hu$ and, at least on average, $(hu)'$ have bounded oscillation.
+\emph{Real-variable tests.} Theorem~1 of \cite{MNH} says that $e^{-u}$ is $\sigma$-admissible if $0\le u\in L^1(P)$ and $hu$ is Lipschitz with constant less than $\pi\sigma$; as noted in \cite[\S1.11]{MNH}, only the bound of $(hu)'$ from below depends on $\sigma$, but the argument needs some bound from above. The theorem on mainly increasing functions, \cite{HM} and \cite[Theorem~1.4]{BaHa} (see \cite[\S3.5.4]{MNH}), admits large values of $(hu)'$ if $\R$ can be divided into intervals on which $\pi\sigma x+hu$ increases by an amount comparable to $1$ and on which $hu$ and, at least on average, $(hu)'$ have bounded oscillation.
 
 \emph{Real-variable majorants.} Nazarov \cite[Theorem~2]{MNH} constructed, for Lipschitz $\Om\in L^1(P)$ and every $\delta>0$, a majorant $\Om_1\in L^1(P)$ such that $\Om_1$ and $h\Om_1$ are Lipschitz with constant at most $\delta$. Vasilyev \cite{Va} extended this to functions $\Om$ that satisfy a H\"older condition on each interval $\pm[2^j,2^{j+1}]$ with constants of controlled growth. Quantitative versions for regular weights are in \cite[Theorem~3.2]{JZ} and in the unrefereed preprint \cite[Theorem~1.3]{Lis}. All these results need some regularity of $\Om$.
 
@@ -157,13 +158,13 @@ Sections~\ref{s:prelim} to~\ref{s:energy} contain a complete proof of Theorem~\r
 
 \emph{What is new.} As far as we know, the following is new: the proof of the energy theorem by real-variable methods, in particular the test of Theorem~\ref{thm:C} in this form; the explicit majorant of Theorem~\ref{thm:expl}; and Theorem~\ref{thm:no}. By real-variable methods we mean what is meant in \cite[\S\S0.5--0.6]{MNH}. We use the Fourier transform and the Hilbert transform on $L^2(\R)$, monotone and dominated convergence and, for Theorem~\ref{thm:expl}, mean values over dyadic intervals. We do not use functions of a complex variable, harmonic or superharmonic functions, potential theory, extremal problems or weak compactness. The kernel $P_\eps$, which enters through the definition of $\om_\eps$, is used only for averaging on $\R$. In the proof of Theorem~\ref{thm:B} an approximate energy of the iterates is estimated; the reader who prefers to avoid even this can use Theorem~\ref{thm:expl}, in whose proof the energy occurs only as a hypothesis on $\Om$, through \eqref{eq:blocks}.
 
-\subsection{Further questions}\label{ss:open}
-(1) Consider the functions $0\le\Om\in L^1(P)$ with the following property: for every $\eta>0$ there are $R<\infty$ and $0\le u\in L^1(P)$ with $u\ge\Om$ a.e.\ on $\{|x|\ge R\}$ and $(hu)'\ge-\eta$. By Theorem~\ref{thm:B} it is sufficient that $\Om/x$ has finite energy. This is not necessary, since bounded functions have constant majorants. Is there a description of this class in terms of $\Om$ itself? (2) Mashreghi, Nazarov and Havin ask for an approach to admissibility that is suitable both for positive majorants, as here, and for majorants that vanish on a discrete set, as in the second theorem of Beurling and Malliavin \cite[\S3.3, p.~729]{MNH}. Can the one-sided condition be used there?
+\subsection{A further question}\label{ss:open}
+Makarov and Poltoratski \cite[\S5.1]{MP} prove their theorem in greater generality: $\pi\sigma x$ is replaced by a function whose derivative is at least a constant times $|x|^\kappa$, $\kappa\ge0$, and $\Om(x)/x$ by $|x|^{-1-\kappa/2}\Om(x)$. Theorem~\ref{thm:A} corresponds to $\kappa=0$. Is there a real-variable proof for $\kappa>0$? For real-variable methods in the setting of model subspaces see \cite[\S3.5]{MNH}.
 
 \section{Preliminaries}\label{s:prelim}
 
 \subsection{Hilbert transforms}
-We write $P=P_1$, so that $dP=P\,dx$, and $Q_\eps(s)=s/(\pi(s^2+\eps^2))$. The letter $C$ denotes positive absolute constants, which may change from line to line; constants with an index may depend on the index and on the data of the statement that is proved. Functions are real unless the contrary is said.
+We write $P=P_1$, so that $dP=P\,dx$, and $Q_\eps(s)=s/(\pi(s^2+\eps^2))$. The letter $C$ denotes positive absolute constants, which may change from line to line; constants with an index may depend on the index and on the data of the statement that is proved. Functions are real unless the contrary is said, and functions that are equal a.e.\ are identified.
 
 For $f\in L^2(\R)$ we have $\widehat{Hf}(\xi)=-i\sgn(\xi)\hat f(\xi)$ and $Hf(x)=\frac1\pi\,\pv\int\frac{f(t)}{x-t}dt$ a.e. So $H$ is an isometry of $L^2(\R)$, $H^2=-1$ and $\int(Hf)g\,dx=-\int f\,Hg\,dx$. Moreover $\hat P_\eps(\xi)=e^{-2\pi\eps|\xi|}$, $P_\eps*P_\delta=P_{\eps+\delta}$ and $HP_\eps=Q_\eps$. The operator $\D\varphi=(H\varphi)'=H(\varphi')$ has the multiplier $2\pi|\xi|$. An integration by parts in the principal value gives, for $\varphi\in C_c^\infty(\R)$,
 \begin{equation}\label{eq:D}
@@ -191,7 +192,7 @@ hu(x)=H(u\one_{[-2T,2T]})(x)+\frac1\pi\int_{|t|\le2T}\frac{t\,u(t)}{1+t^2}\,dt+\
 and the last two terms are at most $C_T\int|u|\,dP$. This has three consequences.
 \begin{enumerate}
 \item[(h1)] $hu$ exists a.e.\ and belongs to $L^2_\loc(\R)$. If $u_m\to u$ in $L^1(P)$ and in $L^2_\loc(\R)$, then $hu_m\to hu$ in $L^2_\loc(\R)$.
-\item[(h2)] $h1=0$, and $hg=Hg-\int Hg\,dP$ for $g\in L^2(\R)$, because $\frac1\pi\int g(t)\frac t{1+t^2}dt=\int g\,HP\,dx=-\int(Hg)\,P\,dx$.
+\item[(h2)] $h1=0$, because $\pv\!\int_{-T}^T\bigl(\frac1{x-t}+\frac t{1+t^2}\bigr)dt=\log\frac{T+x}{T-x}\to0$ as $T\to\infty$. For $g\in L^2(\R)$ we have $hg=Hg-\int Hg\,dP$, because $\frac1\pi\int g(t)\frac t{1+t^2}dt=\int g\,HP\,dx=-\int(Hg)\,P\,dx$.
 \item[(h3)] $\int hu\,\varphi'dx=-\int u\,\D\varphi\,dx$ for $\varphi\in C_c^\infty(\R)$. For $u\in L^2(\R)$ this follows from (h2), since $\int\varphi'=0$. In general one applies this to $u\one_{[-m,m]}$ and lets $m\to\infty$.
 \end{enumerate}
 
@@ -354,7 +355,7 @@ J_\eps(F_{m+1})-J_\eps(F_m)=-\frac1\eps\int_X\bigl(\varphi_m^2+\varphi_m\,P_\eps
 \]
 which proves the claim.
 
-The sequence $(F_m)$ is increasing on $X$. Let $F^\eps$ be its limit. By monotone convergence $2\eta\int_XF^\eps\frac{dx}x\le J_0$, so that $F^\eps\in\cO$ (after a change on a null set), and
+The sequence $(F_m)$ is increasing on $X$. Let $F^\eps$ be its limit. By monotone convergence $2\eta\int_XF^\eps\frac{dx}x\le J_0$, so that $F^\eps<\infty$ a.e.\ and $F^\eps\in\cO$, and
 \begin{equation}\label{eq:Feps}
 F^\eps\ge k\quad\text{and}\quad F^\eps\ge P_\eps*F^\eps-\frac{\eps\eta}x\quad\text{a.e.\ on }X.
 \end{equation}
@@ -519,22 +520,29 @@ By translation and dilation we may assume that $t=0$ and $r=1$. Let $\Phi_0(x)=\
 
 \subsection{Proof of Theorem~\ref{thm:expl}}
 
-\emph{Step 1 (blocks).} Let $k=\Om/x$. For a block $J$ we have, by Lemma~\ref{lem:dyadic}(i) and as in \eqref{eq:EI}, $e_J^2\le\frac12E_J(\Om)\le4|J|^2E_J(k)+|J|\int_Jk^2dx$. Moreover $\int_J(k-\av kJ)^2dx=\frac1{2|J|}\iint_{J\times J}(k(x)-k(y))^2dx\,dy\le\frac12|J|\,E_J(k)$ and $|\av kJ|\le2\int_J\Om x^{-2}dx$. So $|J|^{-2}e_J^2\le5E_J(k)+4\bigl(\int_J\Om x^{-2}dx\bigr)^2$, and
+\emph{Step 1 (blocks).} Let $k=\Om/x$. For a block $J$ we have, by Lemma~\ref{lem:dyadic}(i) and as in \eqref{eq:EI}, $e_J^2\le\frac12E_J(\Om)\le4|J|^2E_J(k)+|J|\int_Jk^2dx$. Moreover $\int_J(k-\av kJ)^2dx=\frac1{2|J|}\iint_{J\times J}(k(x)-k(y))^2dx\,dy\le\frac12|J|\,E_J(k)$ and $|\av kJ|\le2\int_J\Om x^{-2}dx$. So $|J|^{-2}e_J^2\le5E_J(k)+4\bigl(\int_J\Om x^{-2}dx\bigr)^2$. Since $|J|^{-2}\le4x^{-2}$ on $J$ and $\int_{|x|\ge1}\Om x^{-2}dx\le2\pi L(\Om)<\infty$, we get
 \begin{equation}\label{eq:blocks}
 \sum_J|J|^{-2}\Bigl(e_J^2+\int_J\Om\,dx\Bigr)<\infty .
 \end{equation}
 
-\emph{Step 2 (heavy cells).} For a cell $I$ of a block let $w(I)=\av\Om I+e_I$. If $\hat I$ is the parent of $I$, that is, if $I$ is one of the halves of $\hat I$, then $w(I)\le2w(\hat I)$. We call $I$ \emph{heavy} if $w(I)\ge\eta|I|$. Let $\cA_J$ be the set of the maximal heavy cells of $J$; they are pairwise disjoint. If $c$ is heavy, then $\av\Om c\ge\frac\eta2|c|$ and $|c|^2\le\frac2\eta\int_c\Om\,dx$, or $e_c\ge\frac\eta2|c|$ and $|c|^2\le\frac4{\eta^2}e_c^2$. As $\sum_{c\in\cA_J}e_c^2\le e_J^2$, \eqref{eq:blocks} yields
+\emph{Step 2 (heavy cells).} For a cell $I$ of a block let $w(I)=\av\Om I+e_I$. If $\hat I$ is the parent of $I$, that is, if $I$ is one of the halves of $\hat I$, then $w(I)\le2w(\hat I)$. We call $I$ \emph{heavy} if $w(I)\ge\eta|I|$. For a block $J$ with $|J|=2^j$ choose $n=n_J$ with $(1+\eta)2^{-n}|J|\le\kappa_j$, and let $\cA_J$ be the set of the maximal elements of the set of all heavy cells $c$ of $J$ with $|c|\ge2^{-n}|J|$. This is a finite set of pairwise disjoint cells. If $c$ is heavy, then $\av\Om c\ge\frac\eta2|c|$ and $|c|^2\le\frac2\eta\int_c\Om\,dx$, or $e_c\ge\frac\eta2|c|$ and $|c|^2\le\frac4{\eta^2}e_c^2$. As $\sum_{c\in\cA_J}e_c^2\le e_J^2$, \eqref{eq:blocks} yields
 \begin{equation}\label{eq:sJ}
 \sum_Js_J<\infty,\qquad s_J:=|J|^{-2}\sum_{c\in\cA_J}|c|^2 .
 \end{equation}
-We fix $N$ such that the sum of $s_J$ over all blocks with $|J|\ge2^N$ is at most $2^{-12}$. From now on we only consider such blocks. In particular, $|c|\le2^{-6}|J|$ for $c\in\cA_J$. Outside the cells in $\cA_J$ we have $\Om=0$ a.e.\ on $J$: if $x$ is a Lebesgue point of $\Om$ that lies in no heavy cell, then $\av\Om I<\eta|I|$ for all cells $I\ni x$, and hence $\Om(x)=0$.
+We fix $N$ such that the sum of $s_J$ over all blocks with $|J|\ge2^N$ is at most $2^{-12}$. From now on we only consider such blocks. Then $|c|\le2^{-6}|J|$ for $c\in\cA_J$. In particular $c\ne J$, and the parent $\hat c$ is not heavy, because $c$ is maximal. So
+\begin{equation}\label{eq:wc}
+w(c)\le2w(\hat c)<2\eta|\hat c|=4\eta|c|\qquad(c\in\cA_J).
+\end{equation}
+If $I$ is a cell of $J$ with $|I|=2^{-n}|J|$ that is not contained in a cell from $\cA_J$, then $I$ is not heavy, and hence
+\begin{equation}\label{eq:light}
+\av\Om I+e_I<\eta|I|\le\kappa_j .
+\end{equation}
 
-\emph{Step 3 (regularization of the lengths).} Let $\cA_J\ne\emptyset$ and let $x_c$ be the centre of $c$. For $x\in\R$ put
+\emph{Step 3 (scales).} Let $\cA_J\ne\emptyset$ and let $x_c$ be the centre of $c$. For $x\in\R$ put
 \[
 \ell(x)=\max_{c\in\cA_J}\ell_c(x),\qquad\ell_c(x)=|c|\Bigl(1+\frac{|x-x_c|}{|c|}\Bigr)^{-3/2}.
 \]
-The maximum exists, because $\ell_c\le|c|$ and only finitely many $c\in\cA_J$ are longer than a given positive number. The functions $\ell_c$ and $\ell$ are Lipschitz with constant $\frac32$, $\ell\le2^{-6}|J|$, and
+The functions $\ell_c$ and $\ell$ are Lipschitz with constant $\frac32$, $\ell\le2^{-6}|J|$, and
 \begin{equation}\label{eq:intl}
 \int_\R\ell\,dx\le\sum_{c\in\cA_J}\int_\R\ell_c\,dx=4\sum_{c\in\cA_J}|c|^2=4s_J|J|^2 .
 \end{equation}
@@ -552,44 +560,41 @@ since $|c|\ge\lambda$, and this gives \eqref{eq:slow}. It follows that
 \end{equation}
 Indeed, if $|x-t|\le\ell(x)$, then $\ell(t)\ge3^{-5/2}\ell(x)$ by \eqref{eq:slow} with $x$ and $t$ exchanged, so the integrand is at most $C/\ell(x)$. If $|x-t|>\ell(x)$, then $\ell(t)\le3\ell(x)^{2/5}|x-t|^{3/5}$, so the integrand is at most $3\ell(x)^{2/5}|x-t|^{-7/5}$.
 
-Let $\tau_J$ be the set of the maximal cells $a$ of $J$ with $|a|\le4\inf_a\ell$. Since $\ell$ is bounded from below by a positive number on $J$, $\tau_J$ is a finite partition of $J$. Let $a\in\tau_J$. Then $|a|\le2^{-4}|J|$, so $a\ne J$. By maximality there is a point in the parent of $a$ at which $4\ell<2|a|$. As $\ell$ is Lipschitz with constant $\frac32$, we get $\ell\le\frac12|a|+3|a|$ on $a$. So
-\begin{equation}\label{eq:comp}
-\tfrac14|a|\le\ell\le4|a|\quad\text{on }a .
-\end{equation}
-Let $x_a$ be the centre of $a$. By \eqref{eq:comp}, $|a|^2\le4\int_a\ell\,dt$, and $\ell(t)^2+(x-t)^2\le17(|a|^2+(x-x_a)^2)$ for $t\in a$. Together with \eqref{eq:sumint} and \eqref{eq:intl} this yields
-\begin{equation}\label{eq:suma}
-\sum_{a\in\tau_J}\frac{|a|^2}{|a|^2+(x-x_a)^2}\le C\quad(x\in\R),\qquad\sum_{a\in\tau_J}|a|^2\le16s_J|J|^2 .
+For $c\in\cA_J$ let $r_c=\ell(x_c)\ge\ell_c(x_c)=|c|$. On $c$ we have $|\ell-r_c|\le\frac32\cdot\frac12|c|\le\frac34r_c$, so that $\frac14r_c\le\ell\le2r_c$. Hence $\ell(t)^2+(x-t)^2\le5(r_c^2+(x-x_c)^2)$ for $t\in c$ and $x\in\R$, and
+\[
+\frac{|c|\,r_c}{r_c^2+(x-x_c)^2}\le20\int_c\frac{\ell(t)}{\ell(t)^2+(x-t)^2}\,dt,\qquad|c|\,r_c\le4\int_c\ell\,dt .
+\]
+The cells $c\in\cA_J$ are pairwise disjoint. So \eqref{eq:sumint} and \eqref{eq:intl} yield
+\begin{equation}\label{eq:sumc}
+\sum_{c\in\cA_J}\frac{|c|\,r_c}{r_c^2+(x-x_c)^2}\le C\quad(x\in\R),\qquad\sum_{c\in\cA_J}|c|\,r_c\le16s_J|J|^2 .
 \end{equation}
 
-On $c\in\cA_J$ we have $\ell\ge\ell_c\ge(\frac32)^{-3/2}|c|\ge\frac12|c|$. So $c$ satisfies $|c|\le4\inf_c\ell$, and hence $c$ is contained in some $a\in\tau_J$. Let $\tau_J^+$ be the set of those $a\in\tau_J$ that contain a cell from $\cA_J$; if $\cA_J=\emptyset$, let $\tau_J^+=\emptyset$. Then $\Om=0$ a.e.\ on $J\setminus\bigcup_{a\in\tau_J^+}a$, and
-\begin{equation}\label{eq:wa}
-w(a)\le4\eta|a|\qquad(a\in\tau_J^+).
+\emph{Step 4 (measures).} Let $c\in\cA_J$ and $|J|=2^j$. Since $e_c<\infty$, there is $m$ with $2^{-m}|c|\le\kappa_j$ such that the sum of $\Delta_Q^2$ over the cells $Q$ of $c$ with $|Q|\le2^{-m}|c|$ is at most $\kappa_j^2$. We apply Lemma~\ref{lem:tree} to $a=c$, $m$ and $V(I)=\av\Om I$. If $Q'$ is a half of $Q$, then $\av\Om{Q'}\le\av\Om Q+\Delta_Q$. So $V(I)\le\av\Om c+\sum_{I\subsetneq Q\subseteq c}\Delta_Q$, and by the last part of the lemma and the triangle inequality in $\ell^2$, $\mu(c)\le\av\Om c+e_c=w(c)$. Let $\mu_c$ be the measure on $c$ that has constant density on each leaf $I$ and satisfies $\mu_c(I)=\mu(I)$. By \eqref{eq:wc},
+\begin{equation}\label{eq:muc}
+\mu_c(c)\le4\eta|c|,\qquad\sum_{Q\in\cT,\,Q\supseteq I}\mu_c(Q)\ge\av\Om I\quad\text{for every leaf }I .
 \end{equation}
-Indeed, if $a\in\cA_J$, then the parent $\hat a$ is not heavy and $w(a)\le2w(\hat a)<2\eta|\hat a|=4\eta|a|$. Otherwise $a$ is strictly larger than a cell from $\cA_J$, so $a$ is not heavy.
-
-\emph{Step 4 (measures).} Let $a\in\tau_J^+$ and $|J|=2^j$. Since $e_a<\infty$, there is $m$ with $2^{-m}|a|\le\kappa_j$ such that the sum of $\Delta_Q^2$ over the cells $Q$ of $a$ with $|Q|\le2^{-m}|a|$ is at most $\kappa_j^2$. We apply Lemma~\ref{lem:tree} to $a$, $m$ and $V(I)=\av\Om I$. If $Q'$ is a half of $Q$, then $\av\Om{Q'}\le\av\Om Q+\Delta_Q$. So $V(I)\le\av\Om a+\sum_{I\subsetneq Q\subseteq a}\Delta_Q$, and by the last part of the lemma and the triangle inequality in $\ell^2$, $\mu(a)\le\av\Om a+e_a=w(a)$. Let $\mu_a$ be the measure on $a$ that has constant density on each leaf $I$ and satisfies $\mu_a(I)=\mu(I)$. By \eqref{eq:wa},
-\begin{equation}\label{eq:mua}
-\mu_a(a)\le4\eta|a|,\qquad\sum_{Q\in\cT,\,Q\supseteq I}\mu_a(Q)\ge\av\Om I\quad\text{for every leaf }I .
-\end{equation}
-The leaves of all $a\in\tau_J^+$ belong to $\cL$. The rest of $J$, where $\Om=0$ a.e., is divided into cells of length at most $\kappa_j$, and these belong to $\cL$, too. For every $I\in\cL$ in $J$ we have $|I|\le\kappa_j$ and $e_I\le\kappa_j$. By Lemma~\ref{lem:dyadic}(ii) this gives the first and the third property in Theorem~\ref{thm:expl}.
+A cell of $J$ of length $2^{-n}|J|$ is either contained in some $c\in\cA_J$ or disjoint from all of them. So the leaves of all $c\in\cA_J$, together with the cells $I$ in \eqref{eq:light}, form a partition of $J$. Let $\cL$ be the union of these partitions over all blocks $J$ with $|J|\ge2^N$. For every $I\in\cL$ in $J$ we have $|I|\le\kappa_j$ and $e_I\le\kappa_j$. By Lemma~\ref{lem:dyadic}(ii) this gives the first and the third property in Theorem~\ref{thm:expl}.
 
 \emph{Step 5 (the majorant).} We put
 \begin{equation}\label{eq:Om1}
-\Om_1(x)=\frac1{\log2}\sum_{|J|\ge2^N}\ \sum_{a\in\tau_J^+}\int_a\Phi\Bigl(\frac{x-t}{|a|}\Bigr)d\mu_a(t).
+\Om_1(x)=1+\frac1{\log2}\sum_{|J|\ge2^N}\ \sum_{c\in\cA_J}\int_c\Phi\Bigl(\frac{x-t}{r_c}\Bigr)d\mu_c(t).
 \end{equation}
 
-\emph{$\Om_1\ge\av\Om I$ on $I\in\cL$.} We may assume that $I$ is a leaf of some $a\in\tau_J^+$. Let $x\in I$ and $t\in a$. If $x$ and $t$ lie in exactly $i+1$ common cells $Q\in\cT$, then $|x-t|\le2^{-i}|a|$ and $\Phi(\frac{x-t}{|a|})=\log\frac{4|a|}{|x-t|}\ge(i+2)\log2$. Hence $\Om_1(x)\ge\sum_{Q\in\cT,\,Q\supseteq I}\mu_a(Q)\ge\av\Om I$ by \eqref{eq:mua}.
+\emph{$\Om_1\ge\av\Om I$ on $I\in\cL$.} For the cells $I$ in \eqref{eq:light} we have $\av\Om I<1\le\Om_1$. Let $I$ be a leaf of $c\in\cA_J$, $x\in I$ and $t\in c$. If $x$ and $t$ lie in exactly $i+1$ common cells $Q\in\cT$, then $|x-t|\le2^{-i}|c|\le2^{-i}r_c$ and $\Phi(\frac{x-t}{r_c})=\log\frac{4r_c}{|x-t|}\ge(i+2)\log2$. Hence $\Om_1(x)\ge\sum_{Q\in\cT,\,Q\supseteq I}\mu_c(Q)\ge\av\Om I$ by \eqref{eq:muc}.
 
-\emph{$\Om_1\in L^1(P)$, and $\Om_1$ is continuous.} The integral of the term of $a$ in \eqref{eq:Om1} over $\R$ is at most $C|a|\mu_a(a)\le C\eta|a|^2$. This term is continuous and vanishes at points whose distance from $a$ is at least $2|a|$. As $2|a|\le\frac18|J|$, the sum is locally finite, and the terms of the block $J$ live on $\{|x|\ge\frac78|J|\}$. So $\int\Om_1dP\le C\eta\sum_J|J|^{-2}\sum_{a\in\tau_J^+}|a|^2\le C\eta\sum_Js_J<\infty$ by \eqref{eq:suma} and \eqref{eq:sJ}.
-
-\emph{$(h\Om_1)'\ge-C\eta$.} Let $0\le\varphi\in C_c^\infty(\R)$. By Lemma~\ref{lem:cap} and \eqref{eq:mua}, and since $1+(x-t)^2/|a|^2\ge\frac12(1+(x-x_a)^2/|a|^2)$ for $t\in a$,
+\emph{$\Om_1\in L^1(P)$, and $\Om_1$ is continuous.} The integral of the term of $c$ in \eqref{eq:Om1} over $\R$ is at most $C\,r_c\,\mu_c(c)\le C\eta|c|r_c$. This term is continuous and vanishes at points whose distance from $c$ is at least $2r_c$. As $2r_c\le2^{-5}|J|$, the sum is locally finite, and the terms of the block $J$ live on $\{|x|\ge\frac12|J|\}$. By \eqref{eq:sumc} and \eqref{eq:sJ},
 \[
-\int\Om_1\D\varphi\,dx\ge-C\sum_J\sum_{a\in\tau_J^+}\frac{\mu_a(a)}{|a|}\int\frac{\varphi(x)\,dx}{1+(x-x_a)^2/|a|^2}\ge-C\eta\int\varphi(x)\sum_J\sum_{a\in\tau_J^+}\frac{|a|^2}{|a|^2+(x-x_a)^2}\,dx .
+\int\Om_1dP\le1+C\eta\sum_J|J|^{-2}\sum_{c\in\cA_J}|c|\,r_c\le1+C\eta\sum_Js_J<\infty .
 \]
-By \eqref{eq:suma} each block $J$ contributes at most $C$ to the double sum on the right, and at most $16|J|^{-2}\sum_{a\in\tau_J^+}|a|^2\le256s_J$ if $\dist(x,J)\ge\frac14|J|$. There are at most two blocks with $\dist(x,J)<\frac14|J|$. So the double sum is bounded by an absolute constant. \qed
+
+\emph{$(h\Om_1)'\ge-C\eta$.} Let $0\le\varphi\in C_c^\infty(\R)$. Since $\int\D\varphi\,dx=0$, the constant $1$ does not contribute. By Lemma~\ref{lem:cap} and \eqref{eq:muc}, and since $1+(x-t)^2/r_c^2\ge\frac12(1+(x-x_c)^2/r_c^2)$ for $t\in c$,
+\[
+\int\Om_1\D\varphi\,dx\ge-C\sum_J\sum_{c\in\cA_J}\frac{\mu_c(c)}{r_c}\int\frac{\varphi(x)\,dx}{1+(x-x_c)^2/r_c^2}\ge-C\eta\int\varphi(x)\sum_J\sum_{c\in\cA_J}\frac{|c|\,r_c}{r_c^2+(x-x_c)^2}\,dx .
+\]
+By \eqref{eq:sumc} each block $J$ contributes at most $C$ to the double sum on the right. If $\dist(x,J)\ge\frac14|J|$, its contribution is at most $16|J|^{-2}\sum_{c\in\cA_J}|c|\,r_c\le256s_J$. There are at most two blocks with $\dist(x,J)<\frac14|J|$. So the double sum is bounded by an absolute constant. \qed
 
 \begin{remark}\label{rem:positive}
-By Lemma~\ref{lem:cap}, $(h\Om_1)'$ is the sum of $\frac\pi{\log2}\sum_a\mu_a$ and of a function that is bounded by $C\eta$ in absolute value. The density of $\mu_a$ is not controlled. By Theorem~\ref{thm:no} this cannot be avoided in general.
+By Lemma~\ref{lem:cap}, $(h\Om_1)'$ is the sum of $\frac\pi{\log2}\sum_c\mu_c$ and of a function that is bounded by $C\eta$ in absolute value. The densities of the measures $\mu_c$ are not controlled. By Theorem~\ref{thm:no} this cannot be avoided in general.
 \end{remark}
 
 \subsection{Second proof of Theorem~\ref{thm:A}}\label{ss:second}

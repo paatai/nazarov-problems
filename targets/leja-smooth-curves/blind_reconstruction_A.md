@@ -87,7 +87,7 @@ By Propositions 5 and 6: for every η > 0 there is B such that, for large N, ite
 ## 4. Items 1 and 2 are equivalent to item 3
 
 *Items 1 and 2 ⇒ item 3:* inequality (2).
-*Item 3 ⇒ items 1 and 2,* provided the Chebyshev polynomials T_n of K satisfy ‖T_n‖_K ≤ Cn^Ccap(K)^n; for sets with (S) this is a known theorem (see §7). The polynomial T_n−w_n has degree < n, so it is reproduced by interpolation: w_n = T_n − Σ_kT_n(x_k)L_{k,n}. Hence ‖w_n‖_K ≤ (1+Λ_n)‖T_n‖_K, which is item 1. Let z ∈ K be a point where |w_n(z)| = ‖w_n‖_K. Then |w_n′(x_k)| = |w_n(z)|/(|z−x_k||L_{k,n}(z)|) ≥ cap(K)^n/(diam(K)Λ_n), which is item 2.
+*Item 3 ⇒ items 1 and 2,* provided the Chebyshev polynomials T_n of K satisfy ‖T_n‖_K ≤ Cn^Ccap(K)^n; for sets with (S) this is a known theorem (see §8). The polynomial T_n−w_n has degree < n, so it is reproduced by interpolation: w_n = T_n − Σ_kT_n(x_k)L_{k,n}. Hence ‖w_n‖_K ≤ (1+Λ_n)‖T_n‖_K, which is item 1. Let z ∈ K be a point where |w_n(z)| = ‖w_n‖_K. Then |w_n′(x_k)| = |w_n(z)|/(|z−x_k||L_{k,n}(z)|) ≥ cap(K)^n/(diam(K)Λ_n), which is item 2.
 
 *A recurrence.* For every n ≥ 1, L_{k,n+1} = L_{k,n} − L_{k,n}(x_n)w_n/w_n(x_n) for k < n (both sides have degree ≤ n and agree at x_0,…,x_n), and L_{n,n+1} = w_n/w_n(x_n). As |w_n| ≤ |w_n(x_n)|/τ on K, summation gives
  Λ_{n+1} ≤ Λ_n + (1+λ_n(x_n))/τ, λ_n(z) = Σ_{k<n}|L_{k,n}(z)|.
@@ -151,4 +151,12 @@ Here c_1n^{−2} ≤ |x_j−x_k|/2 ≤ |y_j| for k < j < n and |y_j| ≤ 2/|x_j�
 
 ## 8. Literature
 
-(filled in below)
+Searched after 00:28 PT, when §§1–6 were on disk. No search result came from this repository.
+
+* V. Andrievskii, F. Nazarov, *A simple upper bound for Lebesgue constants associated with Leja points on the real line*, J. Approx. Theory 275 (2022), 105699, arXiv:2111.04607. Theorem 2 there: Λ_n is polynomially bounded for (quasi-)τ-Leja sequences of uniformly perfect sets K ⊂ ℝ. So item 3 for sets on a line is known. The authors say that it is unclear how to generalise the result to the complex setting, because the Key Lemma fails for complex points.
+* J.-P. Calvi, Phung Van Manh, J. Approx. Theory 163 (2011), 608–622: polynomial growth for exact Leja sequences of the unit disc.
+* R. Taylor, V. Totik, IMA J. Numer. Anal. 30 (2010), 462–486; V. Andrievskii, arXiv:1612.00519; V. Totik, J. Approx. Theory 287 (2023), 105863: subexponential growth, Λ_n^{1/n} → 1, in the last paper for every non-polar compact set. So the qualitative content of Theorem W is known; I did not find its explicit rate.
+* S. Pouchol, arXiv:2607.01836 (2026): lower bounds for Λ_n in terms of the Widom factors, and explicit exponents for finite unions of intervals.
+* H. Widom, Adv. Math. 3 (1969), 127–232: ‖T_n‖_K ≤ C cap(K)^n for finite unions of smooth Jordan curves and arcs, the fact used in §4. I know it as quoted in later papers of Totik and did not check the original.
+
+For smooth curves and arcs that do not lie on a line or a circle I found no polynomial bound in the literature.

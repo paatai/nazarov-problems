@@ -15,6 +15,7 @@ All searches and checks were run on 2026-12-06. Tools used: arXiv API (abstract 
 
 By ID: 5 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 3 UNCLEAR.
 
+- 2026-12-22: P140-Q1 is now PARTIALLY SOLVED (n = 3 solved, preprint, after two complete independent readings of the proof; n ≥ 4 open); see the last line of its block.
 - 2026-12-21: P055-Q1 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block. The counts above and the labelling note below are those of the earlier checks.
 
 Labelling note. P001-Q1 and P055-Q1 rest on unrefereed 2026 proofs that are formally verified in Lean 4; under the status policy for unrefereed claims (catalog/INSTRUCTIONS_openness.md) they are UNCLEAR, as in their blocks. P139-Q1 rests on an unrefereed Nov 2026 arXiv preprint by the group that posed the question. P025-Q1 rests on an unrefereed May 2026 preprint that a second group has already re-proved. If unrefereed claims should always count as UNCLEAR, reclassify these; none of them is worth attacking.
@@ -446,6 +447,7 @@ New findings that change catalogue assessments:
   - MathOverflow "Meissner" (12), "Blaschke-Lebesgue" (5), none newer than 2026; MSE (9/9, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the minimizers are non-smooth, and no symmetrization preserves constant width;
   suggested angle=none for a short effort. The gap 0.41275 to 0.41986 is being closed by certified computation.
+- 2026-12-22: status now PARTIALLY SOLVED. n = 3 (Meissner's conjecture) is solved: M. Liu, preprint of 12 December 2026 (version 1, DOI 10.5281/zenodo.25122121), Theorem 1.1, minimum volume (π/12)(8 − 3√3·arccos(1/3))·w³ and equality exactly for the two Meissner tetrahedra; unrefereed; automated assistance disclosed by the author; complete proof read line by line by two readers of this project, no gap (`catalog/recheck/deep_check_N122_A.md`, `catalog/recheck/deep_check_N122_B.md`); no objection found. For every n ≥ 4 the problem is open.
 
 ### P144-Q1: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
 - Statement: If an origin-symmetric planar convex body K satisfies K^D = λK for some D ∈ (0, 1/2) and λ > 0, with no closeness to the disc assumed, must K be an ellipse? Other restricted versions are non-symmetric K with D bounded away from 1/2, and higher dimensions.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1, reader A): a critical-point theorem on the sphere and skeletons without pendant edges (N069)
 
-Input: only `blind_statements_A.md` of this folder (md5 df4d8286223862ccc42595697151f1e8). No other file of the target, no paper on skeletons was opened. Started 22 December 2026, 00:13 PT; proofs complete 00:32 PT; final version 01:03 PT.
+Input: only `blind_statements_A.md` of this folder (md5 df4d8286223862ccc42595697151f1e8). No other file of the target, no paper on skeletons was opened. Started 22 December 2026, 00:13 PT; proofs complete 00:32 PT; final version 01:04 PT.
 
 ## 0. Verdict table
 
@@ -182,7 +182,7 @@ The right side is a rational function; numerator and denominator have no common 
 **Question 12.6 (Nazarov–Sodin–Volberg).** Theorem 3(b): for every N ≥ 2 a skeleton that is realised by a Morse–Smale configuration has no pendant edge, no isolated vertex, all degrees ≥ 2. Theorem 3(a): an isthmus must have points of A on both sides of its curve J_s. These are necessary conditions for all N. For N = 3 Corollary 4 leaves three candidates: figure-eight (1), theta graph (2), digon with a loop (3). This is not a complete answer: for N = 3 it is not decided whether (3) occurs, and N ≥ 4 is not treated.
 *Remark (not part of the statements).* (1) and (2) do occur, on open sets of configurations. (2): A = the cube roots of unity; the critical points are the solutions of z̄ = −z² and ∞, i.e. two maxima 0, ∞ and three saddles, whose ascending separatrices run along the three mirror meridians. (1): a small mirror-symmetric triangle of diameter δ → 0 with apex angle > 60°. Rescaled by δ, the critical equation near the cluster tends to p′ = 0, which has two simple zeros, symmetric to each other; so there are two nondegenerate saddles at equal height, hence not joined by a gradient curve. At distance r ≥ Cδ from a point a of the cluster ∇U differs from ∇(3 log|x−a|) by O(δ/r²), so there is only a nondegenerate maximum near the antipode. Both configurations are Morse–Smale, and this is stable under small perturbations.
 
-**The number 2 in Theorem 3(b)** is attained for N = 2 (one vertex, one loop). It cannot be replaced by 3 for large N either: computation for the six points z = ±0.35^{1/2}, 0.6e^{iπ(2k+1)/4} (k = 0,…,3) gives the maxima 0 and ∞ with degrees 2 and 10 (the saddles next to 0 are ±0.1166i), also after small random perturbations (numerical, not proved).
+**The number 2 in Theorem 3(b)** is attained for N = 2 (one vertex, one loop). For N = 6 it cannot be replaced by 3 either, according to a computation: the six points z = ±0.35^{1/2}, 0.6e^{iπ(2k+1)/4} (k = 0,…,3) give the maxima 0 and ∞ with degrees 2 and 10 (the saddles next to 0 are ±0.1166i), also after small random perturbations (numerical, not proved).
 
 **Tests** (floating point, not used in the proofs).
 1. Lemma 1.1: A₀ and J from the Taylor coefficients agree with direct quadrature to all printed digits for random rational ψ. Theorem 1 and the bound (1.1): no violation in 400 random trials.

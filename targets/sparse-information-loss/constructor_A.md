@@ -96,9 +96,9 @@ For operators with $T1,T^*1\in L^\infty$ there are finer sparse bounds, in which
 > $$\mathcal A_{\mathcal S}h\le\sum_{k=1}^M\mathbf 1_{E_k}T_k(\mathbf 1_{E_k}h)\quad\text{pointwise, for all }0\le h\in L^1_{loc}.$$
 > The order $1+r$ is sharp in both cases: for every $N\ge3$ there are a $\frac38$-sparse family with (i) for $r=N+2$ and (ii) for $r=nN$, and bounded weights $\sigma,w$ with $\|T\|_{\sigma\to w}\le C_n$ for all $T\in\mathcal K_0$ and $\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\ge c_nN$.
 
-> **Theorem 5 (one weight).** (a) Let $\mathcal S\subset\mathcal D$ be $\Lambda$-Carleson, $\sigma,w$ weights, $A=\sup_Q\langle\sigma\rangle_Q\langle w\rangle_Q<\infty$ (all cubes $Q$) and $a=\inf_{Q\in\mathcal S}\langle\sigma\rangle_Q\langle w\rangle_Q>0$. Then
+> **Theorem 5 (one weight).** (a) Let $\mathcal S\subset\mathcal D$ be $\Lambda$-Carleson, $\sigma,w$ weights, $A=\sup_{Q\in\mathcal S}\langle\sigma\rangle_Q\langle w\rangle_Q<\infty$ and $a=\inf_{Q\in\mathcal S}\langle\sigma\rangle_Q\langle w\rangle_Q>0$. Then
 > $$\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C_n\Lambda\,(1+\log_2(A/a))\,\min\Big\{\sup_{T\in\mathcal K_0}\|T\|_{\sigma\to w},\ \sup_{T\in\mathcal M_{\mathcal D}}\|T\|_{\sigma\to w}\Big\}.$$
-> In particular $\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C_n\Lambda(1+\log_2[w]_{A_2})\sup_{T\in\mathcal K_0}\|T\|_{L^2(w)}$ for every $w\in A_2$. (For $\mathcal M_{\mathcal D}$ it is enough to take the supremum in $A$, or in $[w]_{A_2}$, over $Q\in\mathcal D$.)
+> In particular $\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C_n\Lambda(1+\log_2[w]_{A_2})\sup_{T\in\mathcal K_0}\|T\|_{L^2(w)}$ for every $w\in A_2$, and the same holds with $\mathcal M_{\mathcal D}$ in place of $\mathcal K_0$.
 > (b) For every $N\ge3$ there are a weight $w$ on $\mathbb R^n$, bounded and bounded away from $0$, and a $\frac38$-sparse family $\mathcal S\subset\mathcal D_0$ such that $c_n4^{nN}\le[w]_{A_2}\le C_n4^{nN}$ (supremum over all cubes),
 > $$\|T\|_{L^2(w)}\le C_n(\|T\|_{CZ}+\|T1\|_*)\,2^{nN}\ \text{ for all }T,\qquad\sup_{T\in\mathcal M_{\mathcal D_0}}\|T\|_{L^2(w)}\le C_n2^{nN},\qquad\|\mathcal A_{\mathcal S}\|_{L^2(w)}\ge c_nN\,2^{nN}.$$
 
@@ -122,7 +122,7 @@ So for the pairs of Theorem 3 the maximal function is bounded in both directions
 | 7 | Theorem 4 | [proved] | 7 |
 | 8 | Theorem 5 (a) | [proved], given the testing theorem for positive dyadic operators | 8.1, 8.2 |
 | 9 | Theorem 5 (b) | [proved] | 8.3 |
-| 10 | Theorem 6 | [proved], given Sawyer's theorem for the maximal function | 8.1 |
+| 10 | Theorem 6 | [proved], given the dyadic Carleson embedding theorem | 8.1 |
 | 11 | In dimension 1 the Hilbert transform of $\sigma_N$ on $P_N$ stays bounded for $N\le9$, two levels | [numerical], sanity check only, `code_A/` | 9.3 |
 
 ## 3. The class as a whole
@@ -353,84 +353,116 @@ This gives the pointwise statement with $M=3k_0$. For $0\le f\in L_0^\infty$ it 
 
 *Sharpness.* Take $\mathcal S_N,\sigma_N,w_N$ of Section 4. By 4.3 the family is $\frac38$-sparse and satisfies (i) with $r=N+2$ and (ii) with $r=nN$. By Proposition 2 $\|T\|_{\sigma_N\to w_N}\le C_n$ for $T\in\mathcal K_0$, and by (4.5) $\|\mathcal A_{\mathcal S_N}\|_{\sigma_N\to w_N}\ge c_n(N+1)$. $\square$
 
-## 8. One weight: proof of Theorem 5
+## 8. Proof of Theorems 5 and 6
 
-### 8.1. Upper bound in the dyadic model
+### 8.1. Averages of martingale transforms, and the maximal function
 
-*Testing theorem* [NTV, LSU; the form used here is Tre, Theorem 2.1 with $p=2$, $\alpha_I=|I|^{-1}\mathbf 1_{I\in\mathcal S}$]: if for all $R\in\mathcal D$
-$$\Big\|\sum_{Q\in\mathcal S,Q\subset R}\langle\sigma\rangle_Q\mathbf 1_Q\Big\|_{L^2(w)}\le\mathfrak t\,\sigma(R)^{1/2},\qquad\Big\|\sum_{Q\in\mathcal S,Q\subset R}\langle w\rangle_Q\mathbf 1_Q\Big\|_{L^2(\sigma)}\le\mathfrak t\,w(R)^{1/2},\tag{8.1}$$
+For integers $i_0<i_1$ and $u\in[0,2^{i_1})^n$ let $\mathcal D_u$ be the set of all cubes $u+2^i(z+[0,1)^n)$, $z\in\mathbb Z^n$, $i_0\le i\le i_1$. For $i\le i_1$ these grids are nested. For a cube $I$ with the children $I_1,\dots,I_{2^n}$ let $\Delta_I=\sum_i|I_i|^{-1}\mathbf 1_{I_i}\otimes\mathbf 1_{I_i}-|I|^{-1}\mathbf 1_I\otimes\mathbf 1_I$, that is, $\Delta_Ih=\langle h\rangle_{I_i}-\langle h\rangle_I$ on $I_i$; it is the orthogonal projection onto the span of the Haar functions of $I$.
+
+**Lemma 7.** For every $u$ let $T^u=\sum_{I\in\mathcal D_u,\ell_I>2^{i_0}}\varepsilon_I(u)\Delta_I$ with arbitrary real coefficients $|\varepsilon_I(u)|\le1$, measurable in $u$. Then $\bar T=2^{-ni_1}\int_{[0,2^{i_1})^n}T^u\,du$ is an integral operator with a bounded symmetric kernel, $\|\bar T\|_{CZ}\le C_n$ and $\bar T1=\bar T^*1=0$.
+
+*Proof.* $\|\bar T\|_{L^2\to L^2}\le1$, since $\|T^u\|\le1$. Let $\Delta_{c,i}$ be the kernel of $\Delta_I$ for $I=c+[0,2^i)^n$. For fixed $i$ the cube $c+[0,2^i)^n$ belongs to $\mathcal D_u$ iff $u\equiv c$ modulo $2^i\mathbb Z^n$, and this holds for $2^{n(i_1-i)}$ points $u\in[0,2^{i_1})^n$. So the kernel of $\bar T$ is
+$$\bar K(x,y)=\sum_{i=i_0+1}^{i_1}2^{-ni}\int_{\mathbb R^n}E_i(c)\,\Delta_{c,i}(x,y)\,dc,$$
+where $E_i(c)\in[-1,1]$ is the arithmetic mean of $\varepsilon_{c+[0,2^i)^n}(u)$ over these $u$. We have $|\Delta_{c,i}|\le2^n2^{-ni}$, and $\Delta_{c,i}(x,y)\ne0$ only if $x,y\in c+[0,2^i)^n$, so $|x-y|<2^i$. Hence $|\bar K(x,y)|\le\sum_{2^i>|x-y|}2^n2^{-ni}\le C_n|x-y|^{-n}$, and $\bar K$ is bounded. Let $|x-x'|\le\frac12|x-y|$. If $\Delta_{c,i}(x,y)\ne\Delta_{c,i}(x',y)$, then $2^i>\frac12|x-y|$, $y\in c+[0,2^i)^n$, and for some coordinate one of the numbers $c_k,c_k+2^{i-1},c_k+2^i$ separates $x_k$ and $x_k'$; the measure of the set of such $c$ is at most $3n|x-x'|2^{i(n-1)}$. So
+$$|\bar K(x,y)-\bar K(x',y)|\le\sum_{2^i>|x-y|/2}2^{-ni}\cdot2^{n+1}2^{-ni}\cdot3n|x-x'|2^{i(n-1)}\le C_n\frac{|x-x'|}{|x-y|^{n+1}} .$$
+The kernel is symmetric. Finally $\int\bar K(x,y)dy=0$ for every $x$, because $\Delta_I1=0$, and $\bar K$ has bounded range; so $\bar T1=\bar T^*1=0$. $\square$
+
+So arbitrary choices of martingale transforms in the shifted lattices, averaged over the shift, give operators of $C_n\mathcal K_0$. Let $M^\natural h(x)=\sup\{\langle|h|\rangle_Q:Q\ni x\}$ (all cubes), $\sigma_Q=\langle\sigma\rangle_Q$, $w_Q=\langle w\rangle_Q$, and
+$$\mathfrak K=\sup_{T\in\mathcal K_0}\|T\|_{\sigma\to w}.$$
+
+**Lemma 8.** $\sigma_Qw_Q\le C_n\mathfrak K^2$ for every cube $Q$, and $\int_R(M^\natural(\sigma\mathbf 1_R))^2w\,dx\le C_n\mathfrak K^2\sigma(R)$ for every cube $R$.
+
+*Proof.* The operator $f\mapsto\langle f\sigma\rangle_Q\mathbf 1_Q$ has the norm $(\sigma_Qw_Q)^{1/2}$ from $L^2(\sigma)$ to $L^2(w)$; the first statement is Theorem 4 for $\mathcal S=\{Q\}$. Let $\sigma(R)>0$, $\mu=\sigma\mathbf 1_R$, $C_3=(8n)^n$, $A_0=2^{n+2}$, $\lambda_k=A_0^k\sigma_R$, $k\ge0$. Choose $i_1$ with $2^{i_1}\ge2\ell_R$, and any $i_0<i_1$.
+
+*Stopping cubes.* For $k\ge1$ let $\mathcal Q_k^u$ be the family of the maximal cubes $Q\in\mathcal D_u$ with $\langle\mu\rangle_Q>\lambda_k$, and $O_k^u=\bigcup\mathcal Q_k^u$. Cubes of side $2^{i_1}$ have averages at most $2^{-n}\sigma_R$, so a cube $Q\in\mathcal Q_k^u$ has a parent in $\mathcal D_u$, and $\lambda_k<\langle\mu\rangle_Q\le2^n\lambda_k$. For $k\ge1$ let $E_k^uh=\langle h\rangle_Q$ on $Q\in\mathcal Q_k^u$, and off $O_k^u$ let $E^u_kh$ be the average of $h$ over the cube of $\mathcal D_u$ of side $2^{i_0}$ that contains the point; $E_0^uh$ is the average over the cube of side $2^{i_1}$. Then $E^u_{k+1}-E_k^u$ is the sum of $\Delta_I$ over the cubes $I\in\mathcal D_u$, $\ell_I>2^{i_0}$, that lie in a cube of $\mathcal Q_k^u$ (no condition if $k=0$) but in no cube of $\mathcal Q_{k+1}^u$. These sets of cubes are disjoint for different $k$. So for signs $\epsilon_k=\pm1$ the operators $T_\epsilon^u=\sum_{k=0}^{k_2}\epsilon_k(E_{k+1}^u-E_k^u)$ are as in Lemma 7, and their averages $\bar T_\epsilon$ over $u$ belong to $C_n\mathcal K_0$. We have $\bar T_\epsilon\mu=\sum_k\epsilon_kd_k$, where $d_k(x)$ is the average of $(E_{k+1}^u\mu-E_k^u\mu)(x)$ over $u$. Averaging $\int|\bar T_\epsilon(\mathbf 1_R\sigma)|^2w\le C_n\mathfrak K^2\sigma(R)$ over the signs we get
+$$\int\sum_{k=0}^{k_2}|d_k|^2w\,dx\le C_n\mathfrak K^2\sigma(R).\tag{8.1}$$
+
+*Lower bound for $d_k$.* Let $\pi_k(x)$ be the proportion of $u\in[0,2^{i_1})^n$ with $x\in O_k^u$. On $O_{k+1}^u$ we have $E_{k+1}^u\mu-E_k^u\mu\ge\lambda_{k+1}-2^n\lambda_k$; at all other points this difference is at least $-2^n\lambda_k$ (for $k\ge1$ it vanishes off $O_k^u$, and $E_k^u\mu\le2^n\lambda_k$ on $O_k^u$; $E_0^u\mu\le\lambda_0$). So $d_k(x)\ge\lambda_{k+1}\pi_{k+1}(x)-2^n\lambda_k$.
+*If $k\ge1$ and $x$ lies in some cube $Q$ with $\ell_Q\ge2^{i_0}$ and $\langle\mu\rangle_Q>C_3\lambda_k$, then $\pi_k(x)\ge\frac34$.* Indeed, choose $i$ with $4n\ell_Q\le2^i<8n\ell_Q$. Since $|Q|<\sigma(R)/(C_3\sigma_R)=(8n)^{-n}|R|$, we have $2^i<\ell_R\le2^{i_1}$. The proportion of $u$ for which $Q$ is not contained in one cube of the grid $u+2^i\mathbb Z^n$ is at most $n\ell_Q2^{-i}\le\frac14$; otherwise the cube $I\supset Q$ of this grid satisfies $\langle\mu\rangle_I\ge\langle\mu\rangle_Q|Q|/|I|>\lambda_k$, so $x\in O_k^u$.
+
+*Conclusion.* Let $M_{i_0}\mu(x)=\sup\{\langle\mu\rangle_Q:x\in Q,\ell_Q\ge2^{i_0}\}$, and let $M_{i_0}\mu(x)>C_3\lambda_1$. Let $k\ge1$ be the largest integer with $M_{i_0}\mu(x)>C_3\lambda_k$; since $M_{i_0}\mu\le2^{-ni_0}\sigma(R)$, $k-1\le k_2$ if $k_2$ is large enough. Then $d_{k-1}(x)\ge\frac34\lambda_k-2^n\lambda_{k-1}=\frac12\lambda_k$ and $M_{i_0}\mu(x)\le C_3\lambda_{k+1}=C_3A_0\lambda_k\le2C_3A_0\,d_{k-1}(x)$. By (8.1) $\int_{\{M_{i_0}\mu>C_3\lambda_1\}}(M_{i_0}\mu)^2w\le C_n\mathfrak K^2\sigma(R)$. On the rest of $R$ we have $M_{i_0}\mu\le C_3A_0\sigma_R$, and $\sigma_R^2w(R)=\sigma_Rw_R\sigma(R)\le C_n\mathfrak K^2\sigma(R)$. Let $i_0\to-\infty$. $\square$
+
+*Proof of Theorem 6.* That the testing inequality of Lemma 8 implies the boundedness is Sawyer's theorem [Saw]. We recall the short proof, which also covers weights that vanish on sets of positive measure. Every ball $B(x,r)$ lies in a cube of comparable size of one of $3^n$ dyadic lattices [LN, Remark 3.2], so it is enough to consider $M_{\mathcal D}h=\sup_{Q\in\mathcal D}\langle|h|\rangle_Q\mathbf 1_Q$. Let $0\le f\in L_0^\infty$, let $Q_j^k$ be the maximal cubes $Q\in\mathcal D$ with $\langle f\sigma\rangle_Q>2^k$, $k\in\mathbb Z$, and $E_j^k=Q_j^k\setminus\bigcup_iQ_i^{k+1}$. These sets are disjoint, and with $\nu_{jk}=w(E_j^k)\sigma_{Q_j^k}^2$
+$$\int(M_{\mathcal D}(f\sigma))^2w\le4\sum_{j,k}2^{2k}w(E_j^k)\le4\sum_{j,k}\nu_{jk}\Big(\frac1{\sigma(Q_j^k)}\int_{Q_j^k}f\,d\sigma\Big)^2 .$$
+For $R\in\mathcal D$ we have $\sum_{Q_j^k\subset R}\nu_{jk}\le\int_R(M^\natural(\sigma\mathbf 1_R))^2w\le C_n\mathfrak K^2\sigma(R)$ by Lemma 8. So the dyadic Carleson embedding theorem in $L^2(\sigma)$ bounds the last sum by $C_n\mathfrak K^2\|f\|^2_{L^2(\sigma)}$. $\square$
+
+### 8.2. Upper bound for one weight
+
+*Testing theorem* [NTV, LSU]; we use the form of [Tre, Theorem 2.1] ($p=2$, $\alpha_I=|I|^{-1}$ for $I\in\mathcal S$ and $\alpha_I=0$ otherwise). If for all $R\in\mathcal D$
+$$\Big\|\sum_{Q\in\mathcal S,Q\subset R}\sigma_Q\mathbf 1_Q\Big\|_{L^2(w)}\le\mathfrak t\,\sigma(R)^{1/2},\qquad\Big\|\sum_{Q\in\mathcal S,Q\subset R}w_Q\mathbf 1_Q\Big\|_{L^2(\sigma)}\le\mathfrak t\,w(R)^{1/2},\tag{8.2}$$
 then $\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C\mathfrak t$ with an absolute constant $C$.
 
-Let $\mathfrak N=\sup\|T_\varepsilon\|_{\sigma\to w}$ over $T_\varepsilon\in\mathcal M_{\mathcal D}$ with finitely many non-zero coefficients; then $T_\varepsilon h$ is defined for all $h\in L^1_{loc}$. We may assume $\mathfrak N<\infty$ and that $\mathcal S$ is finite. We write $\sigma_Q=\langle\sigma\rangle_Q$, $w_Q=\langle w\rangle_Q$.
+We may assume that $\mathcal S$ is finite. Let $\mathfrak N$ be one of the numbers $\mathfrak K$ and $\mathfrak M=\sup\|T_\varepsilon\|_{\sigma\to w}$, the supremum over $T_\varepsilon\in\mathcal M_{\mathcal D}$ with finitely many non-zero coefficients (then $T_\varepsilon h$ is defined for $h\in L^1_{loc}$); let $\mathfrak N<\infty$.
 
-**Step 1: $A\le4^n\mathfrak N^2$.** Let $I_1,\dots,I_{2^n}$ be the children of $I\in\mathcal D$. The operator $\Delta_I=\sum_i|I_i|^{-1}\mathbf 1_{I_i}\otimes\mathbf 1_{I_i}-|I|^{-1}\mathbf 1_I\otimes\mathbf 1_I$ is a Haar multiplier. So for $i\ne k$ $|I|^{-1}\sigma(I_i)w(I_k)=|\langle\Delta_I(\mathbf 1_{I_i}\sigma),\mathbf 1_{I_k}w\rangle|\le\mathfrak N(\sigma(I_i)w(I_k))^{1/2}$, hence $\sigma_{I_i}w_{I_k}\le4^n\mathfrak N^2$. For $i=k$ the left side is $(|I_i|^{-1}-|I|^{-1})\sigma(I_i)w(I_i)\ge\frac12|I_i|^{-1}\sigma(I_i)w(I_i)$, hence $\sigma_{I_i}w_{I_i}\le4\mathfrak N^2$. Average over $i,k$.
+**Step 1.** *$\sigma_Iw_I\le C_n\mathfrak N^2$ for $I\in\mathcal D$.* For $\mathfrak K$ this is Lemma 8. For $\mathfrak M$: $\Delta_I\in\mathcal M_{\mathcal D}$. For $i\ne k$, $|I|^{-1}\sigma(I_i)w(I_k)=|\int\Delta_I(\mathbf 1_{I_i}\sigma)\mathbf 1_{I_k}w|\le\mathfrak M(\sigma(I_i)w(I_k))^{1/2}$, hence $\sigma_{I_i}w_{I_k}\le4^n\mathfrak M^2$. For $i=k$ the left side is $(|I_i|^{-1}-|I|^{-1})\sigma(I_i)w(I_i)\ge\frac12|I_i|^{-1}\sigma(I_i)w(I_i)$, hence $\sigma_{I_i}w_{I_i}\le4\mathfrak M^2$. Average over $i,k$.
 
-**Step 2: principal cubes.** Fix $R\in\mathcal D$ with $\sigma(R)>0$. Let $\mathcal F_0=\{R\}$, and let $\mathcal F_{m+1}$ consist of the maximal cubes $F'\in\mathcal D$, $F'\subset F$, with $\sigma_{F'}>4\sigma_F$, for all $F\in\mathcal F_m$; $\mathcal F=\bigcup\mathcal F_m$. Then
-$$\sum_{F\in\mathcal F}\sigma_F^2w(F)\le C_n\mathfrak N^2\sigma(R).\tag{8.2}$$
-*Proof.* Let $\delta>0$ and let $\mathcal I_m$ be the set of the cubes $I\in\mathcal D$ with $\ell_I\geq\delta$ that are contained in a cube of $\mathcal F_m$ and not contained in any cube of $\mathcal F_{m+1}$. The sets $\mathcal I_m$ are finite and disjoint, so $T_\epsilon=\sum_{m\le m_0}\epsilon_m\sum_{I\in\mathcal I_m}\Delta_I$ is a Haar multiplier for $\epsilon_m=\pm1$. If $F'\in\mathcal F_{m+1}$, $F'\subset F\in\mathcal F_m$, $\ell_{F'}\ge\delta$, then $\sum_{I\in\mathcal I_m}\Delta_I(\sigma\mathbf 1_R)=\sigma_{F'}-\sigma_F\ge\frac34\sigma_{F'}$ on $F'$ (telescoping sum over $F'\subsetneq I\subset F$). Averaging over the signs,
-$$\frac9{16}\sum_{m\le m_0}\sum_{F'\in\mathcal F_{m+1},\ell_{F'}\ge\delta}\sigma_{F'}^2w(F')\le\mathbb E\int|T_\epsilon(\sigma\mathbf 1_R)|^2w\,dx\le\mathfrak N^2\sigma(R).$$
-Let $\delta\to0$, $m_0\to\infty$. The term $F=R$ is $\sigma_R^2w(R)=\sigma_Rw_R\sigma(R)\le A\sigma(R)$; use Step 1.
+**Step 2 (principal cubes).** Fix $R\in\mathcal D$ with $\sigma(R)>0$. Let $\mathcal F_0=\{R\}$, and let $\mathcal F_{m+1}$ consist of the maximal cubes $F'\in\mathcal D$, $F'\subset F$, with $\sigma_{F'}>4\sigma_F$, for all $F\in\mathcal F_m$; $\mathcal F=\bigcup\mathcal F_m$. Then
+$$\sum_{F\in\mathcal F}\sigma_F^2w(F)\le C_n\mathfrak N^2\sigma(R).\tag{8.3}$$
+*Proof for $\mathfrak K$.* The numbers $\sigma_F$, $x\in F\in\mathcal F$, grow at least by the factor $4$ from one cube to the next smaller one, so $\sum_{F\in\mathcal F}\sigma_F^2\mathbf 1_F\le\frac{16}{15}(M^\natural(\sigma\mathbf 1_R))^2$ on $R$. Use Lemma 8.
+*Proof for $\mathfrak M$.* Let $\delta>0$ and let $\mathcal I_m$ be the set of the cubes $I\in\mathcal D$ with $\ell_I\ge\delta$ that are contained in a cube of $\mathcal F_m$ and in no cube of $\mathcal F_{m+1}$. These sets are finite and disjoint, so $T_\epsilon=\sum_{m\le m_0}\epsilon_m\sum_{I\in\mathcal I_m}\Delta_I\in\mathcal M_{\mathcal D}$ for $\epsilon_m=\pm1$. If $F'\in\mathcal F_{m+1}$, $F'\subset F\in\mathcal F_m$, $\ell_{F'}\ge\delta$, then $\sum_{I\in\mathcal I_m}\Delta_I(\sigma\mathbf 1_R)=\sigma_{F'}-\sigma_F\ge\frac34\sigma_{F'}$ on $F'$ (telescoping sum over $F'\subsetneq I\subset F$). Averaging over the signs,
+$$\frac9{16}\sum_{m\le m_0}\sum_{F'\in\mathcal F_{m+1},\ell_{F'}\ge\delta}\sigma_{F'}^2w(F')\le\mathbb E\int|T_\epsilon(\sigma\mathbf 1_R)|^2w\,dx\le\mathfrak M^2\sigma(R).$$
+Let $\delta\to0$, $m_0\to\infty$. The term with $F=R$ is $\sigma_R^2w(R)=\sigma_Rw_R\sigma(R)$; use Step 1.
 
 **Step 3: sorting by $\sigma_Qw_Q$.** For $k\in\mathbb Z$ let $\mathcal S^k=\{Q\in\mathcal S:Q\subset R,2^{k-1}<\sigma_Qw_Q\le2^k\}$ and $g_k=\sum_{Q\in\mathcal S^k}\sigma_Q\mathbf 1_Q$. At most $2+\log_2(A/a)$ of these families are not empty. By the Carleson condition
 $$\int g_k^2w\le2\sum_{Q\in\mathcal S^k}\sigma_Q\sum_{Q'\in\mathcal S^k,Q'\subset Q}\sigma_{Q'}w_{Q'}|Q'|\le2^{k+1}\Lambda\sum_{Q\in\mathcal S^k}\sigma_Q|Q| .$$
 For $Q\in\mathcal S^k$ let $\pi(Q)$ be the smallest cube of $\mathcal F$ that contains $Q$; then $\sigma_Q\le4\sigma_{\pi(Q)}$. Let $R_1,R_2,\dots$ be the maximal cubes of $\{Q\in\mathcal S^k:\pi(Q)=F\}$. Then $\sum_{Q\in\mathcal S^k,\pi(Q)=F}\sigma_Q|Q|\le4\sigma_F\Lambda\sum_i|R_i|$ and $2^k|R_i|\le2\sigma_{R_i}w_{R_i}|R_i|\le8\sigma_Fw(R_i)$. So
 $$2^k\sum_{Q\in\mathcal S^k,\pi(Q)=F}\sigma_Q|Q|\le32\Lambda\sigma_F^2w(F),\qquad\int g_k^2w\le64\Lambda^2\sum_{F\in\mathcal F}\sigma_F^2w(F)\le C_n\Lambda^2\mathfrak N^2\sigma(R).$$
-By the triangle inequality the first condition in (8.1) holds with $\mathfrak t=C_n\Lambda(2+\log_2(A/a))\mathfrak N$. The second one follows by symmetry, since $\|T_\varepsilon\|_{w\to\sigma}=\|T_\varepsilon^*\|_{\sigma\to w}$ for multipliers with finitely many coefficients, and $T_\varepsilon^*\in\mathcal M_{\mathcal D}$. This proves the first statement of (a). If $\sigma=w^{-1}$, then $\sigma_Qw_Q\ge1$ by the Cauchy–Schwarz inequality, so $a\ge1$. $\square$
+By the triangle inequality the first condition in (8.2) holds with $\mathfrak t=C_n\Lambda(2+\log_2(A/a))\mathfrak N$. The second one follows by symmetry: all operators used above (those of Lemma 6 for one cube, of Lemma 7, and multipliers with finitely many coefficients) are integral operators with bounded kernels, so $\|T\|_{w\to\sigma}=\|T^*\|_{\sigma\to w}$ by Fubini's theorem, and their classes are invariant under $T\mapsto T^*$. This proves the first statement of (a). If $\sigma=w^{-1}$, then $1\le\sigma_Qw_Q\le[w]_{A_2}$ by the Cauchy–Schwarz inequality. $\square$
 
-### 8.2. The example
+### 8.3. The example
 
 Let $N\ge3$ and the notation be as in Section 4. Let $P_N^+$ be the half $\{x\in P_N:x_1\ge(c_{P_N})_1\}$ of $P_N$. Define $\sigma>0$ on $\mathbb R^n$ by
 $$\sigma=\begin{cases}a^jK^{-2}&\text{on }P_N^+,\\a^j&\text{on }C(P)\setminus P_N^+,\\a^jK^{-1}&\text{on the shells }G\setminus G^\circ,\ G\in\mathcal G(P),\end{cases}\ (P\in\mathcal P_j,\ j<K);\qquad\sigma=a^K\text{ on }P\in\mathcal P_K,\quad\sigma=K^{-1}\text{ on }\mathbb R^n\setminus Q_0,$$
 and $w=1/\sigma$.
 
 **$\sigma$ is admissible with $C_0=3^n+3$.** (S0), (S1) are clear. By self-similarity $\sigma(P)/|P|=:H_j$ depends only on $j$, $P\in\mathcal P_j$, and all cells $G\in\mathcal G(P)$ have the average $h_j=(1-\frac1a)a^jK^{-1}+a^{-1}H_{j+1}$. We have $H_K=a^K$ and $H_j\le3^nK^{-1}a^j+a^jK^{-1}+a^{-1}H_{j+1}$, so $a^{-j}H_j\le(3^n+1)\frac{K-j}K+1\le3^n+2$ and $h_j\le(3^n+3)a^j$. Also $\sigma(C(P))\ge(3^n-\frac12)a^j|P|/K$, so $y_j=a^{-j}H_j$ satisfies $y_j\ge(1-\frac{3^n}K)y_{j+1}+\frac{3^n-1/2}K$, $y_K=1$; by induction $y_j\ge1-\frac12 3^{-n}\ge\frac56$. So
-$$\tfrac56a^j\le H_j\le(3^n+2)a^j,\qquad\tfrac56a^j\le h_j\le(3^n+3)a^j.\tag{8.3}$$
+$$\tfrac56a^j\le H_j\le(3^n+2)a^j,\qquad\tfrac56a^j\le h_j\le(3^n+3)a^j.\tag{8.4}$$
 
 **Upper bound for $T$.** $w=K^2a^{-j}=K^2w_N$ on $P_N^+$; on the rest of $Z_P$ we have $w\le Ka^{-j}=Kv_N$ (for $j=K$: $w=a^{-K}$), and $w=K=Kv_N$ off $Q_0$. So $w\le K^2w_N+Kv_N$. By (1.1) and Propositions 2, 3, for $\|T\|_{CZ}\le1$, $\|T1\|_*\le1$, and for $T\in\mathcal M_{\mathcal D_0}$:
 $$\|T\|_{L^2(w)}=\|T\|_{\sigma\to w}\le K\|T\|_{\sigma\to w_N}+K^{1/2}\|T\|_{\sigma\to v_N}\le C_nK .$$
 
-**Lower bound for $\mathcal A_{\mathcal S_N}$.** Each $P_i$, $i\le N$, is a union of cells of $\mathcal G^+(P)$, and each of them has $\sigma$-average at least $\frac12a^j$ (cells of $\mathcal G(P)$ by (8.3); $P_N$ because $\sigma=a^j$ on $P_N\setminus P_N^+$). So $\mathcal A_{\mathcal S_N}(\sigma\mathbf 1_{Q_0})\ge\frac12(N+1)a^j$ on $P_N$, and as in (4.5)
+**Lower bound for $\mathcal A_{\mathcal S_N}$.** Each $P_i$, $i\le N$, is a union of cells of $\mathcal G^+(P)$, and each of them has $\sigma$-average at least $\frac12a^j$ (cells of $\mathcal G(P)$ by (8.4); $P_N$ because $\sigma=a^j$ on $P_N\setminus P_N^+$). So $\mathcal A_{\mathcal S_N}(\sigma\mathbf 1_{Q_0})\ge\frac12(N+1)a^j$ on $P_N$, and as in (4.5)
 $$\int(\mathcal A_{\mathcal S_N}(\sigma\mathbf 1_{Q_0}))^2w\ge\sum_{j<K}\sum_{P\in\mathcal P_j}\frac{(N+1)^2}4a^{2j}\cdot K^2a^{-j}\cdot\frac{|P_N|}2\ge\frac{K^2(N+1)^2}{16\cdot3^n},\qquad\sigma(Q_0)=H_0\le3^n+2 .$$
 So $\|\mathcal A_{\mathcal S_N}\|_{L^2(w)}\ge c_nNK$.
 
 **The $A_2$ characteristic.** From below: $\langle\sigma\rangle_{P_N}\langle w\rangle_{P_N}\ge\frac12a^j\cdot\frac12K^2a^{-j}$. From above: let $R$ be a cube. First let $R\subset Q_0$, let $P\in\mathcal P_j$ be the smallest tree cube that contains $R$, $s=s(P)$. We claim
-$$\langle\sigma\rangle_R\le C_na^j,\qquad\langle w\rangle_R\le C_nK^2a^{-j}.\tag{8.4}$$
+$$\langle\sigma\rangle_R\le C_na^j,\qquad\langle w\rangle_R\le C_nK^2a^{-j}.\tag{8.5}$$
 On $Z_P$ we have $\sigma\le a^j$, $w\le K^2a^{-j}$, so only the parts $R\cap G^\circ$, $G\in\mathcal G(P)$, have to be estimated ($j<K$). For cells $G\in\mathcal G^+(P')$, $P'\in\mathcal P_l$, $l<K$, we have $\sigma(G)\le C_na^l|G|$ by (4.4), and $w(G)\le C_nK^2a^{-l}|G|$: let $W_l=w(P')/|P'|$; $W_K=a^{-K}$ and $W_l\le K^2a^{-l}+a^{-1}W_{l+1}$ give $W_l\le2K^2a^{-l}$. The same bounds hold for $P'\in\mathcal P_l$, $l\le K$, in place of $G$.
-*If $\ell_R\ge s/8$*, the cells $G$ that meet $R$ have total measure at most $(\ell_R+2s)^n\le17^n|R|$, and the bounds for $\sigma(G),w(G)$ give (8.4).
-*If $\ell_R<s/8$*, then $R$ meets at most one $G^\circ=:P'\in\mathcal P_{j+1}$, and $R\not\subset P'$. Let $j+1<K$ and $s'=s(P')$. If $\ell_R<s'/4$, then $R\cap P'$ lies in the shells of the cells of $P'$ (the core is at distance at least $s'$ from $(P')^c$, the cubes $G'^\circ$ at distance at least $s'/4$), so there $\sigma=a^{j+1}K^{-1}\le a^j$, $w=Ka^{-j-1}$. If $\ell_R\ge s'/4$, the cells of $\mathcal G^+(P')$ that meet $R$ have total measure at most $(\ell_R+2s')^n\le9^n|R|$, and the bounds for $\sigma(G'),w(G')$ give (8.4). If $j+1=K$, then $\sigma=a^{j+1}$, $w=a^{-j-1}$ on $P'$.
+*If $\ell_R\ge s/8$*, the cells $G$ that meet $R$ have total measure at most $(\ell_R+2s)^n\le17^n|R|$, and the bounds for $\sigma(G),w(G)$ give (8.5).
+*If $\ell_R<s/8$*, then $R$ meets at most one $G^\circ=:P'\in\mathcal P_{j+1}$, and $R\not\subset P'$. Let $j+1<K$ and $s'=s(P')$. If $\ell_R<s'/4$, then $R\cap P'$ lies in the shells of the cells of $P'$ (the core is at distance at least $s'$ from $(P')^c$, the cubes $G'^\circ$ at distance at least $s'/4$), so there $\sigma=a^{j+1}K^{-1}\le a^j$, $w=Ka^{-j-1}$. If $\ell_R\ge s'/4$, the cells of $\mathcal G^+(P')$ that meet $R$ have total measure at most $(\ell_R+2s')^n\le9^n|R|$, and the bounds for $\sigma(G'),w(G')$ give (8.5). If $j+1=K$, then $\sigma=a^{j+1}$, $w=a^{-j-1}$ on $P'$.
 If $R\not\subset Q_0$, then off $Q_0$ $\sigma=K^{-1}$, $w=K$, and the argument of the case $\ell_R<s/8$ with $P'=Q_0$ (of level $0$) gives $\langle\sigma\rangle_R\le C_n$, $\langle w\rangle_R\le C_nK^2$, or, if $\ell_R<s(Q_0)/4$, $\sigma=K^{-1}$, $w=K$ on all of $R$.
 In all cases $\langle\sigma\rangle_R\langle w\rangle_R\le C_nK^2$. Since $K^2=4^{nN}$, this proves Theorem 5 (b). $\square$
 
 ## 9. Discussion
 
-**9.1. The dual question: which positive operators are exactly equivalent to the class $T1=T^*1=0$?** *Dyadic, two weights:* the theorem of Nazarov, Treil and Volberg [NTV] answers it with a positive operator that depends on the weights: all martingale transforms are uniformly bounded iff $\sup\sigma_Qw_Q<\infty$, the two square function (Carleson) conditions hold, and the positive operator $T_0$ with the coefficients $\frac{|\Delta_I\sigma|}{\sigma_I}\frac{|\Delta_Iw|}{w_I}$ is bounded. In our example the sizes of all these quantities are bounded in $N$, by the necessity part of that theorem. *Which sparse operators are controlled by the cancellative class?* By Theorem 4 those with bounded gaps or with boundedly many children, with constants depending only on the bound, and by Theorem 5 (a) in the dyadic model all of them up to $1+\log(A/a)$. In the other direction, the oscillatory forms of [Li] control all operators with $T1,T^*1\in L^\infty$, but by Proposition 4 they are too large. A family of positive operators that does not depend on the weights and is equivalent to $\mathcal K_0$ is not known to us, and we have no proof that there is none.
+**9.1. The dual question: which positive operators are exactly equivalent to the class $T1=T^*1=0$?** *Dyadic, two weights:* the theorem of Nazarov, Treil and Volberg [NTV] answers it with a positive operator that depends on the weights: all martingale transforms are uniformly bounded iff $\sup\sigma_Qw_Q<\infty$, the two square function (Carleson) conditions hold, and the positive operator $T_0$ with the coefficients $\frac{|\Delta_I\sigma|}{\sigma_I}\frac{|\Delta_Iw|}{w_I}$ is bounded. In our examples all these quantities are bounded in $N$, by the necessity part of that theorem. *Positive operators that are controlled by the class $\mathcal K_0$:* averages over one cube and the maximal function (Theorem 6), sparse operators with bounded gaps or with boundedly many children, with constants depending on the bound (Theorem 4), and all sparse operators up to the factor $1+\log(A/a)$ (Theorem 5). *Positive forms that control $\mathcal K_0$:* besides the usual sparse forms the oscillatory forms of [Li]; by Proposition 4 they are too large. A family of positive operators that does not depend on the weights and is equivalent to $\mathcal K_0$ is not known to us, and we have no proof that there is none.
 
-**9.2. One weight, exponents.** For $L^p(w)$, $w\in A_p$, the exponent $\max(1,\frac1{p-1})$ is the same for all sparse operators and for the Hilbert transform [Hyt12, Pet, Buc], so in the power of $[w]_{A_p}$ nothing is lost. Theorem 5 shows that for individual weights a logarithm can be lost, and in the dyadic model not more.
+**9.2. One weight, exponents.** For $L^p(w)$, $w\in A_p$, the exponent $\max(1,\frac1{p-1})$ is the same for all sparse operators and for the Hilbert transform [Hyt12, Pet, Buc], so in the power of $[w]_{A_p}$ nothing is lost. More generally, on *one* Banach function space $X$ with the Fatou property nothing is lost qualitatively: all Calderón–Zygmund operators are bounded on $X$ iff all Riesz transforms are, iff $M$ is bounded on $X$ and $X'$, iff all sparse operators are uniformly bounded on $X$ (Rutsky [Rut16]; Nieraeth [Nie, Theorem 1.2]); and $\sup_{\mathcal S}\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|T\|^2_{X\to X}$ for every single non-degenerate operator $T$, for instance $H$, if $X$ is order-continuous [Nie, Theorem A]. For $X=L^2(w)$ and the class $\mathcal K_0$ Theorem 5 replaces the square by the exact order of the largest possible loss, a logarithm. In two-weight problems the loss is unbounded (Theorem 3).
 
-**9.3. The maximal operator does not see the loss.** For the pair of Theorem 3 the operator $f\mapsto M(f\sigma)$ is also bounded from $L^2(\sigma)$ to $L^2(w)$. *Proof.* It is sublinear, so (5.1) can be used. $M$ is bounded on $L^2(dx)$; $M\mathbf 1_P\le1$ replaces Lemma 2; if $h$ vanishes on $G$ then $Mh\le C_n\inf_GMh$ on $G^\circ$ (a ball centred at $x\in G^\circ$ that meets $G^c$ has radius at least $s/4$), which replaces Lemma 3; if $\operatorname{dist}(x,G)\ge s/4$ on the support side, then $M(g)(x)\le C_nMF(x)$ replaces Lemma 4. In Step 2 one gets $M(f\sigma\mathbf 1_{P^*})\le C_nh_P([|f|]_{P^*}+M(D_P|f|))$ on $P_N$. In (5.5), $M(f\sigma\mathbf 1_{sh(P)})\le C_n|P|^{-1/2}\|V_P\|_2$ on $P_N$. The gluing is the same as in Lemma 5; in the part $\tau\to w$ use $w\le1$: $\int|M(f\tau)|^2w\le C\int|f|^2\tau^2\le C\int|f|^2\tau$. $\square$ So for this pair the failure of the sparse bound has nothing to do with the maximal function, unlike in the examples in [RS], [LSU12], where $H$ is bounded and $M$ is not.
-
-**9.4. Numerical sanity check** (not used). $n=1$, two levels, $N\le9$: the quadratic mean of $H\sigma_N$ on $P_N$ divided by $a^j$ stays below $1.27$ for $j=0$ and, averaged over the cells of $Q_0$, for $j=1$, while the sparse sum is $N+1$. Script: `code_A/check_cancellation.py`.
+**9.3. Numerical sanity check** (not used). $n=1$, two levels, $N\le9$: the quadratic mean of $H\sigma_N$ on $P_N$ divided by $a^j$ stays below $1.27$ for $j=0$ and, averaged over the cells of $Q_0$, for $j=1$, while the sparse sum is $N+1$. Script: `code_A/check_cancellation.py`.
 
 ## 10. Bearing on the sheet, and what stays open
 
-The sheet asks which properties of $T$ are not captured by the domination. *Answer:* for the class as a whole none, as long as the inequality is monotone (Theorem 1). For operators with $T1,T^*1\in L^\infty$ the information in $T1$ and $T^*1$ is lost (Proposition 1, Theorem 3); in the two-weight $L^2$ problem the loss for a sparse family is exactly of the order of the logarithm of the largest ratio of consecutive cubes, or of the largest number of children (Theorem 4); for an individual $A_2$ weight it is exactly logarithmic in $[w]_{A_2}$ in the dyadic model (Theorem 5).
+The sheet asks which properties of $T$ are not captured by the domination. *Answer:* for the class as a whole none, as long as the inequality is monotone (Theorem 1). For individual operators the information in $T1$ and $T^*1$ is lost (Proposition 1, Theorem 3). In the two-weight $L^2$ problem the loss for a sparse family is exactly of the order of the logarithm of the largest ratio of consecutive cubes, or of the largest number of children (Theorem 4); for individual $A_2$ weights the largest loss is exactly of the order $\log[w]_{A_2}$ (Theorem 5).
 
-*Open (not claimed):* (1) Theorem 5 (a) with $\mathcal K_0$ in place of $\mathcal M_{\mathcal D}$; the missing step is a version of (8.2). (2) Theorem 4 for a fixed Hölder modulus $\omega(t)=t^\delta$: our operators $T_k$ have the modulus $\min(1,2^qt)$, so for a fixed modulus the proof gives only a bound exponential in $r$. (3) The loss for one operator, for instance $H$ alone. (4) Matrix weights, where a loss in the power is known (see the sheet). (5) The dual question 9.1 in the continuous case.
+*Open (not claimed):* (1) Theorem 4 for a fixed Hölder modulus $\omega(t)=t^\delta$: our operators $T_k$ have the modulus $\min(1,2^qt)$, so for a fixed modulus the proof gives only a bound exponential in $r$. (Theorem 5 (a) does not have this defect: the operators of Lemma 7 and those of Lemma 6 for one cube have Lipschitz kernels.) (2) The loss for one operator, for instance $H$ alone. (3) Matrix weights, where a loss in the power is known (see the sheet). (4) The dual question 9.1 in the continuous case. (5) Theorem 5 for $p\ne2$.
 
 ## 11. Literature
 
-*Read (source text, the parts that concern the claims):* [LN] §§2, 3, 6, 8–14; Lacey [L13] (Section 3) and Lacey–Spencer [LS]; Lerner [Ler13a], [Ler13b] (Theorems 1.1, 1.2), [Ler16]; Hytönen [Hyt12b]; Treil [Tre]; Hoang–Moen [HM]; Kakaroumpas [Kak]; abstract of [CLR]; introductions of Cen [Cen], Di Plinio [DiP], Li [Li]; the example in [LSU12, Section 10] and in Lacey's primer [L17b, Theorem 11.1]. *Searched:* combinations of "sparse operator is a Calderón–Zygmund operator", "converse", "equivalence", "smooth", "two weight", "all martingale transforms", "cancellative", "$T1=0$", "sparse unbounded".
+*Read (source text, the parts that concern the claims):* [LN] §§2, 3, 6, 8–14; Lacey [L13] (Section 3) and Lacey–Spencer [LS]; Lerner [Ler13a], [Ler13b] (Theorems 1.1, 1.2), [Ler16]; Hytönen [Hyt12b]; Treil [Tre]; Hoang–Moen [HM]; Kakaroumpas [Kak]; abstract of [CLR]; introductions of Cen [Cen], Di Plinio [DiP], Li [Li], Nieraeth [Nie]; the example in [LSU12, Section 10] and in Lacey's primer [L17b, Theorem 11.1]. *Searched:* combinations of "sparse operator is a Calderón–Zygmund operator", "converse", "equivalence", "smooth", "two weight", "all martingale transforms", "cancellative", "$T1=0$", "sparse unbounded".
 
 | Claim | Verdict |
 |---|---|
 | Theorem 1, strong type $L^p(\sigma)\to L^p(w)$, $m=1$ | **KNOWN**: Lacey [L13, Theorem D] states $\sup_{T\in CZO}\|T_\sigma\|_{L^p(\sigma)\to L^p(w)}\simeq\sup_{T\text{ sparse}}\|T_\sigma\|$, calls a sparse operator "a positive dyadic Calderón–Zygmund operator" and attributes the equivalence to Lerner [Ler13b, Theorem 1.1]. That theorem is the inequality "$\lesssim$" (for the maximal truncations and any Banach function space); for the other one no argument is printed there. The remark that a smoothed sparse operator is a Calderón–Zygmund operator is natural and probably folklore. |
+| Theorem 1 for one Banach function space, $X\to X$ | **KNOWN** in the qualitative form "all $T$ are bounded on $X$ iff all sparse operators are uniformly bounded on $X$": [Rut16], [Nie, Theorem 1.2]; there also one can replace all $T$ by the Riesz transforms, or by one non-degenerate operator, with $\sup\|\mathcal A_{\mathcal S}\|\le C\|T\|^2$ [Nie, Theorem A]. |
 | Theorem 1 for general monotone inequalities, $m$-linear; Theorem 1' (every point, measures) | not found in print; short consequences of [LN] and of the smoothing |
 | Proposition 1 | not found in this form; immediate from David–Journé |
 | Loss in two-weight inequalities for **one** operator | **KNOWN** for the Hilbert transform: [RS, Theorem 1.9] and [LSU12, Theorem 10.1] ($H$ bounded, $M$ not; in [LSU12] the measures are a Cantor measure and point masses at the zeros of $H\mu$). Conversely [HM]: $M$ bounded in both directions, an explicit sparse operator unbounded; [Kak, Proposition 1.8] on sparse square functions. |
 | Theorems 2, 3: one pair for all operators with $T1\in L^\infty$, or all martingale transforms, at once | NEW AS FAR AS WE CAN TELL |
 | Proposition 4 | NEW AS FAR AS WE CAN TELL; the oscillatory sparse bounds themselves are due to Benea–Bernicot, Lerner [Ler26], Di Plinio [DiP] (one oscillation, $T1\in L^\infty$) and Li [Li] (two oscillations). The percentile oscillations of [DiP] are not covered by our example. |
 | Theorem 4 | NEW AS FAR AS WE CAN TELL |
-| Theorem 5 | NEW AS FAR AS WE CAN TELL (the factor $[w]_{A_2}^{1/2}[\sigma]^{1/2}_{A_\infty}$ and the use of principal cubes are standard, see [HP]; logarithmic effects of a different kind for $H$ in [Cen]) |
+| Theorem 5 | NEW AS FAR AS WE CAN TELL (principal cubes and testing are standard, see [HP]; logarithmic effects of a different kind for $H$ in [Cen]; averaging dyadic operators over shifted lattices is the standard idea of Petermichl and Hytönen, here with arbitrary coefficients) |
+| Theorem 6 | not found in print for two weights. On one space it is known, even for one non-degenerate operator [Rut16, Nie]. For two weights and one operator the statement is false [RS, LSU12]; for the class of all Calderón–Zygmund operators it follows from Theorem 1. |
 
 Credit for the outline of Theorems 1–3 (smooth bumps; chains with constant averages; evenly spread intervals) belongs to the task description.
 
@@ -441,8 +473,8 @@ Credit for the outline of Theorems 1–3 (smooth bumps; chains with constant ave
 3. (5.6): exponents, and the use of (4.2) for $P\subset G$.
 4. (5.7): points $x\in E$ that touch the boundary of a cell.
 5. Lemma 6: that the three sets $\mathbb R^n\setminus E_k$ are disjoint for the whole family; the Dini norm $1+q$.
-6. Section 8.1, Step 3: the inequality $2^k|R_i|\le8\sigma_Fw(R_i)$, and the number of non-empty $\mathcal S^k$.
-7. Section 8.2: (8.4) for cubes that cross $\partial P'$; $w\le K^2w_N+Kv_N$.
+6. Lemma 7: that arbitrary $u$-dependence of the coefficients is harmless (only the mean $E_i(c)$ over the $u$ with $c+[0,2^i)^n\in\mathcal D_u$ enters), and the Lipschitz bound. Lemma 8: the lower bound for $d_{k-1}(x)$; the same signs $\epsilon_k$ for all $u$.
+7. Section 8.2, Step 3: the inequality $2^k|R_i|\le8\sigma_Fw(R_i)$, and the number of non-empty $\mathcal S^k$. Section 8.3: (8.5) for cubes that cross $\partial P'$; $w\le K^2w_N+Kv_N$.
 8. Theorem 1'(a): small cubes and the use of one generation of cubes $7P$.
 9. The definition of a monotone inequality: whether the examples satisfy (M3).
 
@@ -470,20 +502,27 @@ with mean oscillations in both entries \cite{Li26} do not repair this loss.
 $\mathcal S$ has at most $2^r$ children in $\mathcal S$, then for all weights
 $\|\mathcal A_{\mathcal S}(\cdot\,\sigma)\|_{L^2(\sigma)\to L^2(w)}\le C(1+r)\sup\|T(\cdot\,\sigma)\|_{L^2(\sigma)\to L^2(w)}$,
 the supremum over all $T$ with $T1=T^*1=0$, $|||T|||\le1$. The order $1+r$ is sharp.
-\item \emph{One weight.} For $w\in A_2$ and dyadic operators
-$\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C(1+\log[w]_{A_2})\sup_\varepsilon\|T_\varepsilon\|_{L^2(w)}$, the supremum over all
-martingale transforms. There are weights with $[w]_{A_2}\to\infty$ for which
-$\|\mathcal A_{\mathcal S}\|_{L^2(w)}\ge c\log[w]_{A_2}\sup\|T\|_{L^2(w)}$, with the supremum over all martingale transforms,
-or over all $T$ with $T1=T^*1=0$, $|||T|||\le1$.
+\item \emph{One weight.} For $w\in A_2$ and every sparse family,
+$\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C(1+\log[w]_{A_2})\sup\|T\|_{L^2(w)}$, the supremum over all $T$ with
+$T1=T^*1=0$, $|||T|||\le1$, or over all martingale transforms. The logarithm is sharp: there are weights with
+$[w]_{A_2}\to\infty$ and sparse families for which the opposite inequality holds with a constant $c>0$. (Qualitatively nothing
+is lost on one space $X\to X$: \cite{Rut16}, \cite[Theorem 1.2]{Nie}.)
+\item \emph{Maximal function.} In a two-weight $L^2$ inequality the boundedness of all $T$ with $T1=T^*1=0$, $|||T|||\le1$,
+implies the boundedness of the maximal function (for the Hilbert transform alone this is false \cite{RS,LSU12}).
 \end{itemize}
-Not settled: a description of the pairs of weights for which all operators with $T1=T^*1=0$ are bounded; the continuous
-version of the upper bound for one weight; the loss for one individual operator.
+Not settled: a description of the pairs of weights for which all operators with $T1=T^*1=0$ are bounded; the loss for one
+individual operator.
 
 \bibitem{L13} M.~T. Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math.\ J.\
 \textbf{45} (2016), no.~2, 223--242; DOI 10.14492/hokmj/1470139402; arXiv:1310.3507.
 \bibitem{LSU12} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{A two weight inequality for the Hilbert transform
 assuming an energy hypothesis}, J.\ Funct.\ Anal.\ \textbf{263} (2012), no.~2, 305--363;
 DOI 10.1016/j.jfa.2012.04.019; arXiv:1001.4043.
+\bibitem{Nie} Z.~Nieraeth, \emph{The Muckenhoupt condition}, J.\ Funct.\ Anal.\ \textbf{290} (2026), no.~1, 111209;
+DOI 10.1016/j.jfa.2025.111209; arXiv:2405.20907.
+\bibitem{Rut16} D.~V. Rutsky, \emph{$A_1$-regularity and boundedness of Riesz transforms in Banach lattices of measurable
+functions}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{447} (2016), 113--122; English transl.\ J.\ Math.\ Sci.\ \textbf{229}
+(2018), 561--567.
 \bibitem{Li26} J.~Li, \emph{Local endpoint characterizations via oscillatory sparse domination}, preprint (2026),
 arXiv:2611.33783.
 ```
@@ -513,7 +552,10 @@ arXiv:2611.33783.
 * [LS] M. T. Lacey, S. Spencer, *On entropy bumps for Calderón–Zygmund operators*, Concr. Oper. 2 (2015); DOI 10.1515/conop-2015-0003; arXiv:1504.02888.
 * [LSU] M. T. Lacey, E. T. Sawyer, I. Uriarte-Tuero, *Two weight inequalities for discrete positive operators*, arXiv:0911.3437.
 * [LSU12] M. T. Lacey, E. T. Sawyer, I. Uriarte-Tuero, *A two weight inequality for the Hilbert transform assuming an energy hypothesis*, J. Funct. Anal. 263 (2012), no. 2, 305–363; DOI 10.1016/j.jfa.2012.04.019; arXiv:1001.4043.
+* [Nie] Z. Nieraeth, *The Muckenhoupt condition*, J. Funct. Anal. 290 (2026), no. 1, 111209; DOI 10.1016/j.jfa.2025.111209; arXiv:2405.20907 (numbering of the arXiv version).
 * [NTV] F. Nazarov, S. Treil, A. Volberg, *The Bellman functions and two-weight inequalities for Haar multipliers*, J. Amer. Math. Soc. 12 (1999), 909–928.
 * [Pet] S. Petermichl, *The sharp bound for the Hilbert transform on weighted Lebesgue spaces in terms of the classical $A_p$ characteristic*, Amer. J. Math. 129 (2007), 1355–1375.
 * [RS] M. C. Reguera, J. Scurry, *On joint estimates for maximal functions and singular integrals on weighted spaces*, Proc. Amer. Math. Soc. 141 (2013), 1705–1717; arXiv:1109.2027.
+* [Rut16] D. V. Rutsky, *$A_1$-regularity and boundedness of Riesz transforms in Banach lattices of measurable functions*, Zap. Nauchn. Sem. POMI 447 (2016), 113–122; English transl. J. Math. Sci. (N.Y.) 229 (2018), no. 5, 561–567.
+* [Saw] E. T. Sawyer, *A characterization of a two-weight norm inequality for maximal operators*, Studia Math. 75 (1982), 1–11.
 * [Tre] S. Treil, *A remark on two weight estimates for positive dyadic operators*, Operator-related function theory and time-frequency analysis, Abel Symp. 9, Springer (2015), 185–195; arXiv:1201.1455.

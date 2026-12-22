@@ -1,0 +1,5 @@
+run started 2026-12-22 01:04:49 PT
+/agent/repos/nazarov-problems/targets/skeleton-sphere-three/code_audit_A/three_check.py:20: RuntimeWarning: divide by zero encountered in divide
+  c = A @ x; w = 0.5 / (1 - c); return w @ A - (w @ c) * x
+/agent/repos/nazarov-problems/targets/skeleton-sphere-three/code_audit_A/three_check.py:20: RuntimeWarning: invalid value encountered in subtract
+  c = A @ x; w = 0.5 / (1 - c); return w @ A - (w @ c) * x

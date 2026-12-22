@@ -238,6 +238,7 @@ Search results:
   - All on 2026-12-06.
 - Attack assessment: precision=precise (exact equality); tractability in a 2-day intense effort=low; key difficulty=the weak-type quantity is not convex in \(\varepsilon\), and the unweighted proof uses the exact Bellman function, which is unknown with weights (P109-Q2);
   suggested angle=low priority, since the growth question is settled.
+- 2026-12-22: **settled by this project, for the estimate as the source states it** (sheet N026; hostile audit and blind reconstruction VALID, `targets/weak-type-multipliers/AUDIT.md`). For every \(Q\ge1\) the best constant in \(w\{T_\varepsilon\varphi>\lambda\}\le\frac C\lambda\int|\varphi|w\) over all \([w]_{A_1}\le Q\) is the same for \(\varepsilon_J=\pm1\) and for \(|\varepsilon_J|\le1\), on \(\mathbb R\) and on one dyadic interval, and the Bellman functions of the two classes coincide (one-sided level sets, as in P099 (3.2) and P109 (1.1)). For the quasi-norm of \(L^{1,\infty}(w)\), with \(\{|T_\varepsilon\varphi|>\lambda\}\), this gives equality up to the factor 2; exact equality is not claimed. Literature status unchanged (PARTIALLY SOLVED).
 
 ### P099-Q3 / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
 - Statement:
