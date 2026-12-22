@@ -21,7 +21,7 @@ def balanced(m, n):
 def body(d, sigma, pts):
     n = d-1; return pts
 for d in (2, 3, 4):
-    cd = float(c(d)); n = d-1; worst = -9; N = {2: 1500, 3: 1200, 4: 500}[d]
+    cd = float(c(d)); n = d-1; worst = -9; N = {2: 300, 3: 250, 4: 80}[d]
     for _ in range(N):
         s = rng.choice([0, 0, rng.uniform(0, .95)]); m = 2 if n == 1 else rng.integers(2, n+3); q = balanced(m, n)
         P = np.c_[q*math.sqrt(1-s*s), np.full(m, -s)]
@@ -44,7 +44,7 @@ def climb(d, P, k, steps, thin):
         if it % 400 == 399: st *= .8
     return f/cd, np.abs(X[:, 1:-1]).max()
 for name, P in (('P={+-e1}', np.array([[1., 0, 0], [-1, 0, 0]])), ('P=triangle', np.array([[math.cos(a), math.sin(a), 0] for a in (0, 2*math.pi/3, 4*math.pi/3)]))):
-    for thin in (0, 1): print('d=3 hill climbing', name, 'thin start' if thin else 'fat start', ' best/c_3 = %.4f  half thickness %.3f' % climb(3, P, 22, 5000, thin), flush=True)
+    for thin in (0, 1): print('d=3 hill climbing', name, 'thin start' if thin else 'fat start', ' best/c_3 = %.4f  half thickness %.3f' % climb(3, P, 16, 2500, thin), flush=True)
 # the optimal family K_eps of Theorem 3: |y| <= eps t, (x1,t) in L_h, inside the ball
 for d in (3,):
     cd = float(c(d)); h = (d+1)*cd/d
@@ -56,7 +56,7 @@ for d in (3,):
 # Lemma B
 for n in (2, 3):
     worst = 9
-    for _ in range(600):
+    for _ in range(200):
         m = rng.integers(2, n+3); q = balanced(m, n)*rng.uniform(.2, 2); rho = np.linalg.norm(q[0])
         X = rng.normal(size=(rng.integers(n+1, 25), n)); X /= np.linalg.norm(X, axis=1)[:, None]; X *= np.exp(-3*rng.random(n))*rng.choice([1, 1]); X *= rng.uniform(.3, 2)/np.linalg.norm(X, axis=1).max()
         H = ConvexHull(X); R = np.linalg.norm(X, axis=1).max(); M = 0

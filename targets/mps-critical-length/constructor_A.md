@@ -81,9 +81,12 @@ the largest m with J_m ≠ ∅. Put f_m(t) = Σ_{j∈J_m} e(-λ_j t)/j, 0 ≤ m 
 
 (a) |f_m(t)| ≤ |J_m| 2^{-m} ≤ 1 for all real t.
 
-(b) ‖f_m‖²_{L²(I_L)} ≤ (L+1) Σ_{j∈J_m} j^{-2} ≤ (L+1)2^{-m}. This is the large sieve inequality in the form of Montgomery and Vaughan
-(also Selberg): if |μ_r - μ_s| ≥ δ for r ≠ s, then ∫_a^{a+X} |Σ_r c_r e(μ_r t)|² dt ≤ (X + δ^{-1}) Σ_r |c_r|². The frequencies -λ_j,
-j ∈ J_m, are 1-separated, and Σ_{j∈J_m} j^{-2} ≤ 2^m 4^{-m}.
+(b) ‖f_m‖²_{L²(I_L)} ≤ (L+1) Σ_{j∈J_m} j^{-2} ≤ (L+1)2^{-m}. This is Selberg's inequality: if |μ_r - μ_s| ≥ δ for r ≠ s, then
+∫_a^{a+X} |Σ_r c_r e(μ_r t)|² dt ≤ (X + δ^{-1}) Σ_r |c_r|² (see H. L. Montgomery, The analytic principle of the large sieve, Bull. Amer. Math.
+Soc. 84 (1978), 547–567). The frequencies -λ_j, j ∈ J_m, are 1-separated, and Σ_{j∈J_m} j^{-2} ≤ 2^m 4^{-m}.
+(Any constant C_L in place of L+1 suffices below, with L+1 replaced by C_L in the constants. A direct proof: take 0 ≤ w ∈ C_c^∞(R) with
+w ≥ 1 on I_L; then ∫_{I_L}|Σc_re(μ_rt)|²dt ≤ ∫w|Σc_re(μ_r·)|² = Σ_{r,s} c_r\bar c_s ŵ(μ_r - μ_s) ≤ C_LΣ|c_r|² by Schur's test, where
+C_L = sup_r Σ_s |ŵ(μ_r - μ_s)| ≤ 2Σ_{n≥0} sup_{|y|≥n}|ŵ(y)| < ∞ for 1-separated μ_r.)
 
 ### 3.3 Analytic completion on the circle of length L
 Identify I_L with the circle R/LZ; e_s(t) := e(st/L), s ∈ Z, is an orthogonal basis of L²(I_L), ‖e_s‖² = L. Let |f_m| = Σ_{s∈Z} β_{m,s} e_s

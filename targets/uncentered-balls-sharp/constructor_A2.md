@@ -67,3 +67,7 @@ since $(p-1)(p-2)\ge\frac29p^2$ for $p\ge3$. As $\frac12-\frac1{16}-\frac3{16}=\
 ## 6. The steps to attack hardest
 
 (i) of §4 (the average of $f$ over $S$ is $\le t$ because the closed body $S$ contains a point of $U_t^c$); the bound of $L$ for all $p\ge3$; $\mathcal W$ enters twice, through $L$ and through (iv).
+
+## 7. Additions after `MAIN_READY.txt` (credit)
+
+For Theorem 3(c) of the main report: near-extremal functions of the same type (nested levels, a small part of each cell removed) were already used in this project for intervals and for boxes with parallel sides, see problem N024 and the target `maximal-lower-bound`; there the constant $(\frac p{p-1})^{1/p}$ is shown to be sharp on the line and for parallelepipeds in every dimension. The case of homothets of one body $K$ in the main report is easier than the case of all boxes, because small and large bodies can be separated by their diameter (Lemma 3). The lower bounds (Theorems 1, 2, 3(a),(b)) are not affected.

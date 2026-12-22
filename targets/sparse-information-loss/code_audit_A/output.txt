@@ -39,3 +39,20 @@ N=11  A2 0.250 | square functions 3.115 2.589 | T0 testing 9.677 6.395 || sparse
   J=1 r=4 m= 16: norm of H  2.113   quadratic mean of |H sigma|/a^j on E_P  1.338   (sparse sum >= 16; 234 pieces)
   J=1 r=5 m= 32: norm of H  2.112   quadratic mean of |H sigma|/a^j on E_P  1.344   (sparse sum >= 32; 978 pieces)
   J=2 r=3 m=  8: norm of H  2.123   quadratic mean of |H sigma|/a^j on E_P  1.324   (sparse sum >= 8; 2810 pieces)
+  J=2 r=4 m= 16: norm of H  2.113   quadratic mean of |H sigma|/a^j on E_P  1.345   (sparse sum >= 16; 54290 pieces)
+    the same with m much larger than 2^r: |H sigma| grows like m/2^r
+  J=1 r=3 m=  8: quadratic mean of |H sigma|/a^j on E_P  1.316   m/2^r = 1.00
+  J=1 r=3 m= 16: quadratic mean of |H sigma|/a^j on E_P  1.569   m/2^r = 2.00
+  J=1 r=3 m= 24: quadratic mean of |H sigma|/a^j on E_P  1.818   m/2^r = 3.00
+  J=1 r=3 m= 32: quadratic mean of |H sigma|/a^j on E_P  2.066   m/2^r = 4.00
+  J=1 r=3 m= 40: quadratic mean of |H sigma|/a^j on E_P  2.314   m/2^r = 5.00
+  J=1 r=4 m= 40: quadratic mean of |H sigma|/a^j on E_P  1.713   m/2^r = 2.50
+  J=1 r=5 m= 40: quadratic mean of |H sigma|/a^j on E_P  1.407   m/2^r = 1.25
+
+== lemma_checks.py
+(1) Lemma 6: min over sampled (x,y) of [sum_k 1_E 1_E K_k - sparse kernel] (must be >= 0), and max |int phi_Q^k|/|Q|
+   r=3: 5 cubes, min difference 0.000, cancellation error 1.1e-16
+   r=3: 6 cubes, min difference 0.000, cancellation error 5.6e-17
+   r=3: 5 cubes, min difference 0.000, cancellation error 2.2e-16
+   r=4: 8 cubes, min difference 0.000, cancellation error 1.7e-16
+   r=4: 13 cubes, min difference 0.000, cancellation error 1.7e-16

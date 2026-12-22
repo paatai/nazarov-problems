@@ -138,7 +138,7 @@ Let p be critical and project from p: the point at angular distance θ from p in
 ## 7. The excluded cases (remarks)
 
 1. *All points on a great circle through s* (d_2 = 0, all w_j real). ℝ is invariant and σ_± run along it to the largest and to the smallest w_j. As Σw_j = 0, these are the two with the largest modulus; so the statement of Theorem 1 remains true. If A lies in a great circle K and s is a nondegenerate saddle, then s ∈ K: otherwise K is a circle |w|²+2Re(κ̄w) = 1, and summation over w_j gives |S_2| ≤ Σ|w_j|² = 3. So every A on a great circle with nondegenerate critical points is Morse–Smale.
-2. *Two equal sides.* If d_2 = 0 and only one w_j is real, i.e. d_1 < −2f³ after a reflection, then σ_− runs along the negative real axis, on which P has no zero, and ends at a critical point. So the hypothesis on the distances cannot be omitted. This happens exactly when A has a symmetry great circle that contains s and the descending separatrices of s.
+2. *Two equal sides.* If d_2 = 0 and only one w_j is real, i.e. d_1 < −2f³ after a reflection, then σ_− runs along the negative real axis, on which P has no zero, and ends at a critical point. So the hypothesis on the distances cannot be omitted. This happens exactly when A is not contained in a great circle, but is symmetric with respect to a great circle that contains s and is tangent to the descending separatrices of s.
 3. *No assumption on the other critical points* is needed in Theorem 1′; a degenerate critical point may exist in Q_4.
 
 ## 8. Numerical checks (`code_blind_A/`, evidence only)
@@ -147,4 +147,10 @@ NUMERICS_PLACEHOLDER
 
 ## 9. The question on the sheet
 
-For N = 3 Theorem 2 answers Question 12.6 of Nazarov–Sodin–Volberg completely: the skeletons that are realized with positive probability are the figure-eight and the theta graph, i.e. the type is determined by the number (one or two) of local maxima. LITERATURE_PLACEHOLDER
+For N = 3 Theorem 2 answers Question 12.6 of Nazarov–Sodin–Volberg completely: the skeletons that are realized with positive probability are the figure-eight and the theta graph, i.e. the type is determined by the number (one or two) of local maxima. 
+
+*Is it in print?* I searched only after the proofs were written (01:41–01:47 PT); no text of an older copy of this repository appeared in the results.
+- *The question:* F. Nazarov, M. Sodin, A. Volberg, Geom. Funct. Anal. 17 (2007), Question 12.6 (arXiv:math/0510654v3, Section 12.4).
+- *Number of critical points, N = 3:* in print. R. Kidambi, P. K. Newton, *Streamline topologies for integrable vortex motion on a sphere*, Physica D 140 (2000), DOI 10.1016/S0167-2789(99)00233-X; I read the text of the same chapter in Kidambi's thesis (1999), Proposition 4.3: three vortices on the sphere have 1, 3 or 5 nondegenerate stagnation points, in the last two cases two saddles and one centre, or three saddles and two centres. For equal strengths the stream function is a multiple of U. They classify the level lines (12 primitive patterns, general strengths); the gradient flow, its separatrices and the skeleton are not considered. The bound 5 is also the case n = 2 of the theorem of D. Khavinson and G. Neumann (Proc. Amer. Math. Soc. 134 (2006), Theorem 1: at most 5n−5 solutions of z̄ = r(z)).
+- *Gravitational allocation on the sphere:* N. Holden, Y. Peres, A. Zhai (Proc. Natl. Acad. Sci. USA 115 (2018); arXiv:1704.08238) estimate the expected number of local maxima (order n/log n) and refer to Question 12.6; they do not describe skeletons.
+- *Verdict:* I did not find Theorem 1, Theorem 2 or the Lemma in print. The number of maxima and saddles in Theorem 2 is known; the ends of the separatrices and the list of skeletons for N = 3 appear to be new. My searches were short (five queries).

@@ -235,7 +235,7 @@ for ρ_0 < ρ < D_0+1, and e(D_0+1) = 0. So e = 0, g is constant on the cone |a�
 
 ## 9. Literature
 
-Searched 01:37–01:39 PT, after the proofs had been written down: web search (eight queries), the arXiv interface (nine queries, newest first) and the listing of classical analysis on a second preprint server. No text from a copy of this repository appeared.
+Searched 01:37–01:39 PT, after the proofs had been written down: web search (nine queries), the arXiv interface (nine queries, newest first) and the listing of classical analysis on a second preprint server. No text from a copy of this repository appeared.
 
 - **n = 1.** A. K. Lerner, *Some remarks on the Fefferman–Stein inequality*, J. Anal. Math. 112 (2010), Section 4: ||Mf||_p ≥ (p/(p−1))^{1/p}||f||_p on R, by the rising sun lemma. (Read on the author's page.)
 - **All n, not sharp for balls.** [IJN] P. Ivanisvili, B. Jaye, F. Nazarov, *Lower bounds for uncentered maximal functions in any dimension*, Int. Math. Res. Not. 2017, no. 8, 2464–2479, arXiv:1602.05895. Theorem 1: for every centrally symmetric convex body some constant A(p,n) > 1; the proof for the uncentered operator gives (1+1/((p−1)B(n)))^{1/p} with the Besicovitch constant B(n), and "we do not know what the true dependence should be". Corollary 1: the constant (p/(p−1))^{1/p} for the family of all parallelepipeds with parallel sides; the question whether it is the best possible is asked there (see Section 5.1).
