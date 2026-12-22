@@ -1,0 +1,1 @@
+5000000 random tests of + - * / square, square root: 0 violations; products with a proper interval (rounding mode active): 100.0 %

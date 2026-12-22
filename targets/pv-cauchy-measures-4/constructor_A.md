@@ -209,3 +209,17 @@ Theorem 1 says moreover that there is no local obstruction.
 ```
 
 *What remains (sheet):* explicit answers for special classes of sets (subsets of one smooth arc; algebraic curves).
+
+---
+
+# Errata after the audit (added by the recorder, 13:40 PT, 22 December 2026)
+
+The text above is the audited version (md5 ec2ae517065da217c9180bdcc15eb6c6). Theorem 1, Theorem 2 and Corollary 3 passed the hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`, Sections 2–7, level 1, with a different construction). No proof was changed.
+
+- F1 (header, Sections 10 and 13). "The last open item" is wrong: the solutions with atoms are a second open item, and nothing here concerns them.
+- F2 (header, Sections 10 and 13, the consequence). Corollary 3 excludes *Borel* criteria for the *sets* that carry positive solutions. "No condition that is built with countably many operations from the set" is meant in this sense: such conditions define Borel sets of compact sets. The corollary says nothing about the measures; the positive solutions form a Borel set in the space of measures (Section 9). It does not exclude a characterization of the sets by the existence of a measure with a geometric property.
+- F3 (Section 10, precedents). C. J. Bishop writes that his theorem "partially explain[s]" the difficulty of the characterization problem; he does not call it an answer. No more is claimed here.
+- F4 (Section 10, "The sets K_T are not contained in one simple arc: by Lemma 4.1 the small arcs must accumulate at interior points of the others"). Lemma 4.1 gives accumulation at some points of the *circle* only. The reason is not correct as stated; the sentence is withdrawn.
+- F5 (Section 10, "the dual form"). No proof is given and nobody has checked it. It is not part of the record.
+- F6 (Section 13, sheet text). The sentence "Re (x C(nu)(x)) is real-analytic on the whole circle and vanishes, but its mean is ... > 0" describes the contradiction in the proof of Lemma 4.1. The sheet has another wording.
+- F7 (Lemma 6.1, two conditions that are used and not written). delta_0 is so small that the new arcs stay in {1/2<|z|<2}, and l so small that I' is contained in I_i.

@@ -1,0 +1,8 @@
+(2.1): True
+Theta = nu_1 (139 + 66 tau^2 - 9 tau^4)/640 and its second difference: True
+(2.2): True
+Lambda(A_K) = C' (640/2187) int z^4 xi^4: True
+(4.3), expansion of Theta_eps, Lambda(Theta_eps(1,tau)) = 160/729 for all tau: True
+Corollary 5.2: True
+Lemmas 6.1, 6.2 (identities up to total derivatives): True
+numbers in Lemma 6.2, Proposition 6.3, Theorem 6.4: True

@@ -1,0 +1,2 @@
+m = 8 : M0/(ab(a+b))^(m-1) = 1/202125
+   E t = 0 | E t^2 - expected = 0 | E t^3 - expected = 0 (c = 1/364 ) | E t^4 - expected = 0 | E t^5/(|u|^2|x|^2F(u)F(x)) = 5/5824

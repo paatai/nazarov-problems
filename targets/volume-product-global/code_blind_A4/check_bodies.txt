@@ -1,0 +1,5 @@
+n=3: 40 bodies, right side/left side of the integral inequality between 1.140 and 2.302
+n=4: 40 bodies, right side/left side of the integral inequality between 1.378 and 3.826
+n=5: 40 bodies, right side/left side of the integral inequality between 1.434 and 5.088
+n=8: 40 bodies, right side/left side of the integral inequality between 1.484 and 7.491
+(3.1): smallest value of <grad psi,grad phi>-(1-e^-delta) over 160 bodies and 2400 directions: -1.1e-16 (grid step 6.5e-04); there: n=3, single, p=12.0, c=1.127, direction 0.7137, |grad phi|=0.002, |grad psi|=0.000, delta=5.55e-17

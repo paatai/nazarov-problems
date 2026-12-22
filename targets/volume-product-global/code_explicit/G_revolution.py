@@ -65,3 +65,10 @@ while time.time()-t0 < T:
     q = quot(g); cnt += 1
     if q[0] > best[0] and q[4] > 1e-5: best = q; bf = g
 print("n=%d: after hill climbing (%d bodies): quotient %.3f, max/min rho %.3f, L=%.5f, R=%.5f, r_k^2 for k=4,6,8,10: %s" % (n, cnt, best[0], best[2], best[3], best[4], np.round(best[1][1:5], 5)))
+np.savez('/tmp/G_revolution_n%d_s%d.npz' % (n, seed), b=b, f=bf)
+# check of the best body on a finer grid (3 times as many points)
+M2 = 3*M; b2 = (np.arange(M2)+.5)/M2*np.pi/2; f2 = np.interp(b2, b, bf); best0 = best[0]
+M, b = M2, b2; w = np.sin(b)**(n-2); w /= w.sum(); C = np.cos(b[:, None]-b[None, :]); t = np.cos(b); P = [np.ones(M), t]
+for k in range(1, K): P.append(((2*k+n-2)*t*P[k]-k*P[k-1])/(k+n-2))
+PP = np.array([P[k] for k in ks]); q = quot(f2)
+print("n=%d: the same body on a grid of %d points: quotient %.4f (before: %.4f), L=%.6f, R=%.6f, r_2^2=%.1e" % (n, M, q[0], best0, q[3], q[4], q[1][0]))

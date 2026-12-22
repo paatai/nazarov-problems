@@ -4,11 +4,30 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+- **Version 5**, 22 December 2026, 14:03 PT. 25 pages. Problem N138, which stays partial.
+- **Title:** "On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length".
+- **Version 5 changes only the passages on the open cases and the bibliography entry [Iv2]** (eight places; old and new texts in `REVISIONS.md`, "Version 5"). They had become outdated by Theorems E and F of the sheet, which are Theorems 1.9 and 1.11 of version 2 of `paper/mps-critical-length`. Question 9.2 is answered; Question 9.4(a) is answered for every θ ≠ ½ for sets with λ_j − λ_1 ≤ Qj. No theorem, proof, table, constant or number is changed. The abstract is not changed.
+- **Paper audits of version 5:** the two readings of version 2 of the other paper contain it: `paper/mps-critical-length/AUDIT_paper_v2_1.md` 2cdfea0e412024a4256d04c4449f0126 and `paper/mps-critical-length/AUDIT_paper_v2_2.md` a519f73d768aec1a6b4e018d4761638c (ACCEPT WITH FIXES, 0 fatal, 0 major, one minor issue each for this paper; both fixes are applied). Both compared the changed passages of the draft (`main.tex` 83ac6764f12f88e8e2d1ee71665c07bd) with the statements of version 2 of the other paper.
+- Version 5 quotes **version 2** of `paper/mps-critical-length` ([Iv2]: Theorems 1.5, 1.7, 1.9, 1.11, Corollaries 1.2, 1.6, 1.10, 1.12, Question 10.2, Sections 6 and 10). All these numbers were compared with the final file.
+
+| File | md5 |
+|---|---|
+| `main.tex` (995 lines) | b7797638290c2877de835fbae8b2bc02 |
+| `main.pdf` (25 pages) | d9f34b2e302b869c6f83fbfbe73ef65f |
+
+Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. The md5 of the PDF changes with every build.
+
+Deviations from the audits: none.
+
+---
+
+## Record of version 4
+
 - **Version 4**, 22 December 2026, 06:12 PT. 25 pages. Problem N138, which stays partial.
 - **Title:** "On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length".
 - **Paper audits of version 4:** they are part of the two audits of the second paper: `paper/mps-critical-length/AUDIT_paper_1.md` 69c41ade8110ce5230048da8600fff59 and `paper/mps-critical-length/AUDIT_paper_2.md` 5566bce3be4edf60b566bd80acedbe83. Both compared the changed passages of draft 1 of version 4 (`main.tex` 35b80a6d127817e308b3d769ad4b47c8) with the statements of the second paper. The fixes are listed in `REVISIONS.md`, "Version 4".
 - Version 3 (`main.tex` md5 2295cd4fda7e8f4e21ef5a9d6232027d) had passed both paper audits (`AUDIT_paper_1_v3.md`, `AUDIT_paper_2_v3.md`). Its record and the records of versions 1 and 2 are in `STATUS_v1_to_v3.md` (the old `STATUS.md`).
-- Version 4 corrects the passages that became outdated by the new results on N138. These results are in the second paper, `paper/mps-critical-length` (quoted as [Iv2]); the reasons for a second paper are given in its `STATUS.md`.
+- Version 4 corrects the passages that became outdated by the new results on N138. These results are in the second paper, `paper/mps-critical-length` (quoted as [Iv2]); the reasons for a second paper are given in its record of version 1 (now `STATUS_v1.md` there).
 - **No theorem, proof, table or constant is changed**, and the numbering is the same (compared label by label), except that Section 1.7 and Question 9.6 are gone.
 
 | File | md5 |

@@ -71,3 +71,13 @@ For every $\alpha<\frac23$ there are $c_\alpha,M_\alpha>0$ such that $G_\T(M)\ge
 \emph{What remains open.} The true order of $G$; in particular, whether $G$ is bounded by a power of $M$. The construction does not give an exponent above $\frac23$.
 ```
 References for the credit: as in `sqg-gradient-growth-3/constructor_A.md`, Section 8.
+
+## Errata after the audit
+(Added by the recorder, 13:40 PT, 22 December 2026. The text above is unchanged. No statement and no proof is concerned.)
+- **W1** (Section 8, "Proof in brief", (iii)). The inequality for p holds pointwise inside a box around O, up to an error that comes from outside the box (Proposition 3.1 of `proof_A.tex` has this term). Without this addition it needs inf B < θ < sup B everywhere, which is not true here.
+- **W2** (status line, Section 5, Section 8). That the construction gives no exponent above 2/3 is a heuristic count, not a theorem.
+- **W3** (Sections 6 and 8, credits). Add: P. Constantin, A. J. Majda, E. Tabak, Nonlinearity 7 (1994), 1495–1533 (hyperbolic points compress fronts); S. He, A. Kiselev, Duke Math. J. 170 (2021), 1027–1041. Found by both audits of the paper, not by the hostile audit: S. A. Denisov, Discrete Contin. Dyn. Syst. 23 (2009), 755–764 (for the Euler equation: a perturbation at hyperbolic points of a steady state that conserved quantities and symmetries keep in place); I.-J. Jeong, Y. Yao, T. Zhou, arXiv:2507.15739. Formula (5.15) of Killworth–McIntyre is p itself, formula (7.11) of McIntyre–Shepherd is −p.
+- **W4** (`proof_A.tex`, notation). C₂ is used in Lemma 6.2 and in Section 7.3 with different meanings, t₁ in Lemmas 6.2 and 6.4. The date line is outdated.
+- **Point M3 of paper audit 3_1.** O is a hyperbolic point of the steady flow only up to an error of size b in the velocity. The proofs use only the estimates (4.8)–(4.12), which contain this error.
+
+The corrected wording is on the sheet N165 and in version 3 of `paper/sqg-gradient-growth`.

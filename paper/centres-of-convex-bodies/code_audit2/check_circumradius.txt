@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+d=3 c_d=0.59708252 s_+=0.588913 eps=0.61167 (S1,S2,S3,rho|q-|<1)=[True, True, True, False] |E-F|<4.4e-26 F(0)=-4.6e-23 F''(0)=-1.2463 max F'' on [-.16,.16]=-0.3351 max F left=-0.01858 right=-0.01227
+d=4 c_d=0.68964164 s_+=0.571676 eps=0.55179 (S1,S2,S3,rho|q-|<1)=[True, True, True, True] |E-F|<2.6e-26 F(0)=2.1e-23 F''(0)=-1.074 max F'' on [-.16,.16]=-0.43869 max F left=-0.01566 right=-0.0112
+d=5 c_d=0.74812385 s_+=0.555698 eps=0.51126 (S1,S2,S3,rho|q-|<1)=[True, True, True, True] |E-F|<5.5e-26 F(0)=1.1e-23 F''(0)=-1.0047 max F'' on [-.16,.16]=-0.46355 max F left=-0.01455 right=-0.01068
+d=10 c_d=0.87194704 s_+=0.497924 eps=0.40858 (S1,S2,S3,rho|q-|<1)=[True, True, True, True] |E-F|<2.6e-25 F(0)=-3.9e-22 F''(0)=-0.92887 max F'' on [-.16,.16]=-0.48836 max F left=-0.01338 right=-0.01009
+d=60 c_d=0.97973255 s_+=0.337871 eps=0.23631 (S1,S2,S3,rho|q-|<1)=[True, True, True, True] |E-F|<4.7e-25 F(0)=-3.3e-21 F''(0)=-0.9595 max F'' on [-.16,.16]=-0.52906 max F left=-0.0138 right=-0.01051
+d=125 c_d=0.99056441 s_+=0.279432 eps=0.18888 (S1,S2,S3,rho|q-|<1)=[True, True, True, True] |E-F|<1.1e-24 F(0)=-1.1e-20 F''(0)=-0.98057 max F'' on [-.16,.16]=-0.54222 max F left=-0.0141 right=-0.01075
+d=400 c_d=0.99717768 s_+=0.201639 eps=0.13175 (S1,S2,S3,rho|q-|<1)=[True, True, True, True] |E-F|<1.2e-24 F(0)=3.9e-20 F''(0)=-1.0059 max F'' on [-.16,.16]=-0.55757 max F left=-0.01444 right=-0.01103
+limit: F(0)=0.0 F'(0)=0.0 F''(0)=-1.05 F(-1)=-0.45309 F(8/5)=-0.04489

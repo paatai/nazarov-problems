@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+(1) max rel. error: mu_k 4.4e-16, nu_k mu_k^2 = int J p_k dpi 5.1e-12
+    n=8: b_j>0 True, max b_j/(n sqrt j) 0.519, series-J at t=.6: 0.0e+00
+    n=40: b_j>0 True, max b_j/(n sqrt j) 1.002, series-J at t=.6: -3.6e-15
+(2) largest quotient in Lemma 4.2 for n=20,200,2000: [np.float64(6004.8), np.float64(7598.4), np.float64(7760.0)] (bounded, for m<=4)
+(3) min of <grad psi,grad phi>-(1-e^{-(psi-phi)}): -1.7e-15 (>= 0)
+(4) largest |D|/(zeta zeta' W) in (7.4): 0.018
+(5) traces 1.6e-15; E Q(g)^2/(24|q|^2) = 1.013 (Monte Carlo); sum|grad P_kl|^2/(4 qhat) = 1.000000; sum|grad V_i|^2/(9N^2) = 1.000000; (4.7) quotient 1.000000
+(6) min of (l-1-log l)/min((l-1)^2,|l-1|) on (e^-12,e^6): 0.307 ; n(e^{2/n}-1)<=4 for n=3: True
+    n=3: quotient of second variations 0.14285714, 6/((n+3)(n+4)) = 0.14285714
+    n=7: quotient of second variations 0.05454545, 6/((n+3)(n+4)) = 0.05454545
+    n=50: quotient of second variations 0.00209644, 6/((n+3)(n+4)) = 0.00209644

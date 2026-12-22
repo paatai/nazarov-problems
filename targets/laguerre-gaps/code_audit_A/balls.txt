@@ -1,0 +1,8 @@
+(4.3) at t=1e-40: [9.1749e-39 +/- 4.72e-44]
+(1) Im N>0 certified at 2016 grid points (a=.05,.5,2,6,25,60; -8<=x<=14; y=0,.01,.2,1,4,15), not certified: 0; smallest value [6.2928e-58 +/- 2.53e-63];  6 s
+(2) V(x;t) strictly increasing at consecutive points: certified 1357, not certified 0;  9 s
+(3) Theorem 1, k<=240, |J|<=60, a<=300: 1-r(a)^2/|r|^2>0 certified in 120 cases, not certified 0; smallest [0.01726 +/- 3.42e-7] at k=60, |J|=57, a=1489/5;  39 s
+
+real	0m39.334s
+user	0m16.482s
+sys	0m0.024s

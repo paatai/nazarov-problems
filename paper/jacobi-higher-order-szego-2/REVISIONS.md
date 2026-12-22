@@ -2,6 +2,33 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/jacobi-higher-order-szego-2
 
+## Version 2 (22 December 2026, 13:54 PT): new Section 8, "Coefficients in ℓ⁶ and zeros of arbitrary multiplicity"
+
+`main.tex` md5 6154e1c9de505107c4d39512005e54c4, `main.pdf` md5 db3612bdde85b55e5aed7240ec6b2450, 26 pages, 22 references. Version 1 is kept as `main_v1.tex`, `main_v1.pdf`.
+
+**New.** Theorem 5 (circle: for α ∈ ℓ⁶ Lukic's modified conjecture is true for all multiplicities), Proposition 8.1 (ℓ⁶ cannot be replaced by the intersection of all ℓ^p, p > 6), Theorem 6 (line: exact condition for zeros of arbitrary multiplicity in (−2,2) if A(±2) ≠ 0 and dj ∈ ℓ⁶), Corollary 8.2 (A = x⁶ in p_n, q_n). Theorems 5 and 6 are Theorem 15 of the sheet N149.
+
+**Unchanged.** All theorems, lemmas and proofs of version 1. Numbers up to Section 7 are the same. The former Sections 8 and 9 are now Sections 9 and 10; so Proposition 8.4 of version 1 is Proposition 9.4, and so on.
+
+The section was read by two auditors independently, before the merge: `AUDIT_paper_v2_1.md` (0 fatal, 0 major, 4 minor) and `AUDIT_paper_v2_2.md` (0 fatal, 0 major, 6 minor), both ACCEPT WITH FIXES. Both found all statements correct and all proofs complete, also in the four places that go beyond the verified files (order ½m_ω in (8.1), remark after Theorem 6, Corollary 8.2, direct proof of Proposition 8.1).
+
+| Item | Place | Change |
+|---|---|---|
+| 1-V1 | after Proposition 8.1 | For small c₀ the proposition is contained in Theorem 6(a) of the first paper. The direct proof stays. |
+| 1-V2 | known results in Section 8.1 | Du's Theorem 5.9 is cited as a result of a preprint. |
+| 1-V3 | known results in Section 8.1 | Lukic 2016, Theorem 1.1 (one critical point, any multiplicity, first difference in ℓ²) added. |
+| 1-V4 | after (8.4) | "we have" inserted. |
+| 2-1, and 1, Section 5 | title, abstract, Sections 1.1, 1.2, 1.3, 1.5, 1.6, 1.7, bibliography | Adapted to the new section. Where both auditors propose a text (abstract, 1.2, 1.7), it is that of audit 1. The reference to the problem sheet in Section 1.7 is replaced by Theorem 6. |
+| 2-2 | Section 8.3 | "From now on a weight is …" → "In the rest of this section …". |
+| 2-3 | Proposition 8.1 | w is defined as in Theorem 1. |
+| 2-4 | Sections 8.1, 8.2, bibliography | Exact places in Yan 2018 (numbering as on arXiv) and in Breuer–Simon–Zeitouni; [Pi] is an unrefereed preprint. |
+| 2-5 | Section 8.5 | The sets ℰ_ω are now used for sequences on ℤ. |
+| 2-6 | after Theorem 6 | The last condition in Theorem 2(iii) can be replaced by b₂(S)dj ∈ ℓ⁴ (because B(dj) ∈ ℓ³). |
+
+**Where the audits differ: the title.** Audit 1: the old subtitle "zeros of multiplicity at most four" may stay. Audit 2 and the author of the section: it should cover the new results. Now "zeros of higher multiplicity". The first paper cites this one without the subtitle.
+
+Read by one person only (the author of audit 2, who did the merge): the new paragraph at the end of Section 1.3, the pointer in Section 1.5, the paragraph "Coefficients in ℓ⁶" in Section 1.6, the new sentence in Section 1.1, the title, and items 2-2 to 2-5. They contain no new claims. Item 2-6 was also found by the author of the hostile audit of the target (`audit_hostile_A3.md`, remark O1).
+
 ## Version 1 (22 December 2026, 12:35 PT): answers to the two paper audits of draft 1
 
 Draft 1: `main.tex` md5 8b283bcc60ddac63974eb207359e5f0b, `main.pdf` md5 1a92aefa0198055a2a85bd06beeb8bc4, 20 pages, 22 references. Audit 1: `AUDIT_paper_1.md` (0 fatal, 0 major, 11 minor); audit 2: `AUDIT_paper_2.md` (0 fatal, 0 major, 6 minor); both ACCEPT WITH FIXES. Both auditors found all statements correct and all proofs complete, also those that had only the writer's check before (Lemmas 3.1, 5.1(a), 5.3, the form of Lemma 6.2 with δ^{1/3}, Proposition 8.4, the truncation in Theorem 4, the example after Corollary 1.1).

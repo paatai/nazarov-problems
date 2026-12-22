@@ -1,0 +1,11 @@
+--- a/main.tex	2026-12-22 21:58:39.471628845 +0000
++++ b/main.tex	2026-12-22 21:58:39.487628866 +0000
+@@ -996,7 +996,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-We fix an order of the set $\SAW_n$. For $\omega$ in the event on the left side let $\sigma$ be the first maximal path, and let $S$ be the set of the closed sites of $\sigma$. Then $(1-\theta_1)\abs S\le n-M_n<t$, so $\abs S<k$. Let $\omega'$ be the configuration in which the weights on $S$ are raised to $1$. For $\omega'$ a path $s\in\SAW_n$ has the weight $W_s+\sum_{x\in S\cap s}(1-\omega_x)\le M_n+\sum_{x\in S}(1-\omega_x)=n$, with equality if and only if $s$ is maximal for $\omega$ and contains $S$. So the open paths in $\SAW_n$ for $\omega'$ are the maximal paths for $\omega$ that contain $S$. Therefore $1\le\cN_n<u$ for $\omega'$, and $\sigma$ is the first open path for $\omega'$. So $\sigma$ is determined by $\omega'$, and $S$ is a set of less than $k$ sites of $\sigma$. There are at most $(n+1)^k$ such sets. If $S$ and $\omega'$ are given, then the configurations $\omega$ agree with $\omega'$ outside of $S$, and their probability is at most $p^{-\abs S}$ times the probability of $\omega'$.
++We fix an order of the set $\SAW_n$. For $\omega$ in the event on the left side let $\sigma$ be the first maximal path, and let $S$ be the set of the closed sites of $\sigma$. Then $(1-\theta_1)\abs S\le n-M_n<t$, so $\abs S<k$. Let $\omega'$ be the configuration in which the weights on $S$ are raised to $1$. For $\omega'$ a path $s\in\SAW_n$ has the weight $W_s+\sum_{x\in S\cap s}(1-\omega_x)\le M_n+\sum_{x\in S}(1-\omega_x)=n$, with equality if and only if $s$ is maximal for $\omega$ and contains $S$. So the open paths in $\SAW_n$ for $\omega'$ are the maximal paths for $\omega$ that contain $S$. Therefore $1\le\cN_n<u$ for $\omega'$, and $\sigma$ is the first open path for $\omega'$. So $\sigma$ is determined by $\omega'$, and $S$ is a set of less than $k$ sites of $\sigma$. There are at most $(n+1)^k$ such sets. If $S$ and $\omega'$ are given, then the configurations $\omega$ agree with $\omega'$ outside of $S$, and their total probability is at most $p^{-\abs S}$ times the probability of $\omega'$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~{\rm\ref{t:high}}]

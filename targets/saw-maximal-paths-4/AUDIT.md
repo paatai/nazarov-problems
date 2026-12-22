@@ -13,7 +13,7 @@ Dimension d >= 3, laws whose largest value percolates: exponentially many maxima
 | `audit_hostile_A.md` (verdicts 12:37 PT, final version 12:40 PT) | f8ef5d4218ebbba65f8b9d917ebfbdb6 |
 | `code_audit_A/extension_all_p.md` (12:36 PT): **the proof that is recorded** (Theorem X, Corollary Y) | 1cc7a058fc16299ffef62d905c466ddd |
 | `blind_reconstruction_A.md` (12:34 PT) | 65e7e01adcc1a9c6069391259ea37f78 |
-| `check_section6.md` (Part 1: 12:44 PT, Part 2: 12:50 PT) | 3f139beb35e855d125b998c729d89c21 |
+| `check_section6.md` (own proof 12:44 PT; final version 12:58 PT) | 0a2fc3a63e7eb30fdfc8db73481d8a1d |
 
 Programs: `code_A/` (constructor), `code_audit_A/` (hostile audit), `code_blind_A/` (blind reader). No proof uses a computer.
 
@@ -67,3 +67,5 @@ New as far as we can tell (searches of 22 December 2026 by the auditor and the b
 ## Not recorded on the sheet
 
 Lemma 3 and Example 4 of the constructor: the filling lemma of the older planar proof for P(max) close to 1 fails in Z^3 (path with 14 sites in `audit_hostile_A.md`, W3), and on periodic quotients of Z^3 closed paths without free turns and without places for a detour can miss a ninth of all sites. Both are verified; they explain why that proof has no direct analogue. Section 5.3 of the constructor is a remark on a method.
+
+Recorded on the sheet N210 as Theorem 5 (22 December 2026, 13:43 PT; status: partial, as before), on top of part 4 of `targets/saw-maximal-paths-2` (the plane). The case P(max) < p_c^site(Z^d), d >= 3 (`targets/saw-maximal-paths-3`) was not on the sheet at that time; nothing here depends on it.

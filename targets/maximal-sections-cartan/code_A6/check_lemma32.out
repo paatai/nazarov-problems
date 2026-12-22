@@ -1,0 +1,7 @@
+s=0.3 t=-0.10: orbit by orbit -0.0162288, direct -0.0162287
+s=0.3 t= 0.05: orbit by orbit -0.0067343, direct -0.0067339
+s=0.3 t= 0.20: orbit by orbit -0.0841711, direct -0.0841658
+s=0.8 t=-0.10: orbit by orbit -0.0100861, direct -0.0100809
+s=0.8 t= 0.05: orbit by orbit -0.0100077, direct -0.0100014
+s=0.8 t= 0.20: orbit by orbit -0.0956953, direct -0.0957036
+min of M0(tau)/min(tau^2,1) on a grid of (y,s,tau): 0.184 (needed: 0.05)

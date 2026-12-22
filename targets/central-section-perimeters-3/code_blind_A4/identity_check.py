@@ -1,6 +1,6 @@
 """Floating-point test of the reduction (not used in the proof): for a smooth symmetric convex body with non-constant perimeters
    int_S F dsigma = -int Lap_u per * R^{-1}w du + lam1 int (per-2 pi) R^{-1}w du,   w=rho-1,
-where F is assembled from the certificate exactly as in Section 6, with A_theta(phi) computed by quadrature from the body itself. Every term of the certificate is also tested alone (its integral must vanish)."""
+where F is assembled from the certificate exactly as in Section 4, with A_theta(phi) computed by quadrature from the body itself. Every term of the certificate is also tested alone (its integral must vanish)."""
 import numpy as np, sys
 from scipy.special import sph_harm_y, eval_legendre
 PI=np.pi

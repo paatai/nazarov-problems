@@ -147,3 +147,18 @@ direction $\langle\nabla h_K,\nabla\varrho_K\rangle\ge\varrho_K(h_K-\varrho_K)\g
 degree $2$ of $Y$ is small, $\int|\nabla X|^2\le0.1242\int|\nabla Y|^2$. On the other hand the change of variables from radial directions to normals gives
 $\int|\nabla Y|^2\le4\cdot1.285\cdot\frac32\int|\nabla X|^2$. So $\nabla Y=0$.
    150|```
+
+## Errata after the audit
+
+Added on 22 December 2026 (PT) by the recorder; the text above is unchanged (md5 of the audited version: 2fd9d770433d27508d1224dfbc47c053). No theorem changes. Sources: `audit_hostile_A.md`, `blind_reconstruction_A.md`.
+
+1. **(D1), case of equality.** The condition "|K°∩u^⊥| = |K°|u^⊥| for all u" in Section 5 is wrong: it fails for ellipsoids that are not balls. Replace the sentence by: "In the case of equality the radial functions of I(K°), ΠK° and (π²/C)K coincide, so I(K°) = ΠK°, and K° is an ellipsoid (Martini 1989)." Without Martini's theorem: ΠK° = (π²/C)K means equality in the planar Blaschke–Santaló inequality for K∩u^⊥ for every u, so all central sections of K are ellipses, and K is an ellipsoid.
+2. **(D1), the inclusion I(L) ⊂ ΠL for L = K°.** "Sections are contained in projections" is not a sufficient reason: it gives only ρ_{I(L)}(u) ≤ h_{ΠL}(u). Add: for unit vectors u, v the projection of L∩u^⊥ to v^⊥ has the area |L∩u^⊥||⟨u,v⟩| and is contained in L|v^⊥. So ⟨ρ_{I(L)}(u)u,v⟩ ≤ h_{ΠL}(v) for all v, that is, ρ_{I(L)}(u)u ∈ ΠL. (Petty 1952; Martini 1989.)
+3. **Credit of Lemma 2.** The statement, for all isotropic probability measures on ℝⁿ and with the cases of equality, is Lemma 5 (a) of B. Bukh and C. Cox, *Nearly orthogonal vectors and small antipodal spherical codes*, Israel J. Math. 238 (2020), 359–388 (arXiv:1803.02949). For measures on the sphere the calculation, with the same polynomial, is already in H. König and N. Tomczak-Jaegermann, *Norms of minimal projections*, J. Funct. Anal. 119 (1994), 253–280, (4.3)–(4.6) of the arXiv version. König, Lewis and Lin (1983) have the number only for superspaces of dimension n(n+1)/2. Theorem 1.1 of the paper of 1994 (the bound for projection constants) must not be quoted from there: its proof uses a false proposition (Chalmers and Lewicki, Studia Math. 200 (2010), 103–129); complete proof: Deręgowska and Lewandowska, J. Funct. Anal. 285 (2023), 109950. Lemma 2 is proved completely above and is not affected.
+4. **Novelty of (D1), (D2).** The inequality C²|K°| ≤ π²|K|, and with it (D2), also follows from Busemann's intersection inequality and C ≥ ¾|K|, in the stronger form C³|K°| ≤ (3π²/4)|K|². The proof in Section 5 does not need C ≥ ¾|K|. New as far as we can tell are only the inclusion ΠK° ⊂ (π²/C)K and (D3).
+5. **Hypothesis.** (D2), and the sentence on the mean and the essential supremum of F_K after the claims, need that S_K is absolutely continuous.
+6. **(D3)** holds for every solution, without the hypothesis that S_K is isotropic: ∬|⟨u,v⟩|dS_KdS_K = 2∫h_{ΠK}dS_K ≥ 2C∫h_K^{−1}dS_K ≥ 2C·S_K(S²)²/(3|K|) ≥ ½S_K(S²)² (blind reconstruction).
+7. **(B3).** The argument gives 1.2840 in place of 1.285 (blind reconstruction; exact check in `code_record/sheet_constants.py`). As C ↓ ¾|K| the bound of this argument tends to 1.2583, not to 1.
+8. **Reference.** In arXiv:2101.08384 the local theorem has no number.
+9. **Section 6.** The largest value of min h_KA_K/|K| in `code_A/check_bounds.txt` is 0.75000 (rhombic dodecahedron), not 0.7502.
+10. **Section 9** is superseded by item (xii) of the sheet N112.

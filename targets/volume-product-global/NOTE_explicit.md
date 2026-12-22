@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # NOTE: which dimensions can the high-dimensional scheme reach with explicit constants? (Problems 5 and 8, N112 and N113)
 
-Constructor of `volume-product-global`, Tuesday 22 December 2026, 13:15 PT, last change 13:31 PT. [A], [A2], …, [A5] are the files `constructor_A*.md`.
+Constructor of `volume-product-global`, Tuesday 22 December 2026, 13:15 PT, last change 14:01 PT. [A], [A2], …, [A5] are the files `constructor_A*.md`.
 Tags: [proved] = proof here or in the file quoted; [heuristic] = sizes, not proved; [numerical] = floating point only. **No explicit n₀ is claimed.**
 
 **Answer in three lines.**
 1. The *local* part of the scheme is now explicit in every dimension n ≥ 3: [A4, Theorem 6] for Problem 5 (Banach–Mazur distance ≤ 1+1/(90n²), for n ≥ 7 ≤ 1+3/(5n²)) and [A5, Theorem 10] for Problem 8 (≤ 1+min{1/(4n(n+6)), 10/n³}, n ≥ 4).
 2. The *global* part cannot give a moderate n₀. The first step needs that the marginals of K have, on average over the directions of K itself, kurtosis close to 3. The only known proof uses the Poincaré constant P of K; with the constants of [A, Lemma 4] it needs n ≥ 864P², and P ≥ 1 always. The best explicit bound for P is of order n, so with explicit constants the step does not close in any dimension.
-3. For the middle dimensions one should replace the scheme by one inequality. Section 3 has a new candidate for Problem 5, (G), for n ≥ 4: near the ball it is true exactly for n ≥ 4 (proved, Proposition N1), and all tests support it. Section 4 splits the inequality (I) of the coordinator into two for n ≥ 4.
+3. For the middle dimensions one should replace the scheme by one inequality. Section 3 has a new candidate for Problem 5, (G), for n ≥ 5. Near the ball it is true exactly for n ≥ 4 (proved, Proposition N1). For n = 4 it fails for some bodies at a moderate distance from the ball (numerical); for n ≥ 5 all tests support it. Section 4 splits the inequality (I) of the coordinator into two for n ≥ 4.
 
 **Notation** as in [A4]: r = ρ_K^{n−1}/Eρ_K^{n−1}, a = 𝓡r, λ_k, E_k = k(k+n−2), 𝒩 = {6,10,14,…}; position r_2 = 0. S = E|∇a|². E_r f = E[rf].
 
@@ -49,9 +49,9 @@ The chain of [A2] starts from the same quantity: the volume deficit of K is at m
 
 ---
 
-# 3. A candidate that contains Problem 5 for n ≥ 4
+# 3. A candidate that contains Problem 5 for n ≥ 5
 
-> **(G)** (n ≥ 4) For every origin-symmetric convex body K ⊂ ℝⁿ in the position r_2 = 0, with h = h_K, ρ = ρ_K:
+> **(G)** (n ≥ 5) For every origin-symmetric convex body K ⊂ ℝⁿ in the position r_2 = 0, with h = h_K, ρ = ρ_K:
 >  −E⟨∇a,∇r⟩ = −Σ_{k≥4}E_kλ_k‖r_k‖² ≤ (n−1)·E[ra(1−ρ/h)], with equality only for the ball.
 
 **(G) in dimension n implies Problem 5 in dimension n** [proved]: for a solution the opposite inequality holds [A4, Lemma 7(a)] (this is Proposition 3 of `busemann-petty-5-linear`), and every K has a linear image with r_2 = 0.
@@ -73,6 +73,7 @@ For C²-small perturbations of degree k one has E d = ½E_k‖φ‖²(1+o(1)), s
 
 | Bodies | n | quotient |
 |---|---|---|
+| **bodies of revolution**, hill climbing from exp(±εP_6) (`G_revolution.py`; best body checked on a finer grid) | 3, **4**, 5, 6, 7 | 1.38, **1.046** (max ρ/min ρ = 1.13), 0.82 (two starts), 0.65, 0.54 |
 | balls of ℓ_pⁿ, p = 1, 1.3, 3, 6, 20 | 3, 4, 6, 8, 12 | negative (degree 4 dominates) |
 | ball cut by 12 caps (icosahedron) | 3 | up to 1.34: (G) is false for n = 3 |
 | convex hulls of {ρ ≤ exp(−εY)}, Y of degree 6 with the symmetry of the 24-cell | 4 | 0.85 for small ε, then decreasing to 0.77 |
@@ -81,7 +82,7 @@ For C²-small perturbations of degree k one has E d = ½E_k‖φ‖²(1+o(1)), s
 | ball cut by 56 caps (weights of E₇); 14 polytopes and hulls as above with this symmetry | 7 | up to 0.72; up to 0.39; up to 0.51 |
 | polytopes with the symmetry of E₈, of the 600-cell | 8, 4 | negative (first harmonic of degree 8, 12) |
 
-The groups were chosen because they have no invariant harmonic of degree 4, so they are the most dangerous cases that I know. No body with a quotient ≥ 1 was found for n ≥ 4.
+The groups were chosen because they have no invariant harmonic of degree 4. **For n = 4 (G) is false** (numerical, first line of the table: quotient 1.046 on grids with 500 and 1500 points), although it is true near the ball. For n ≥ 5 no body with a quotient ≥ 1 was found; the largest values are 0.82, 0.65, 0.72 for n = 5, 6, 7. The searches are short, so this is weak evidence for n = 5.
 *For n ≥ n₀* (G) is a consequence of the method of [A], [A3] at least for bodies that are not close to the ball; I did not write this out.
 *What a proof needs.* In (G) both sides are linear in the pair measure r(u)r(v), and no volume product and no stability theorem occurs. The left side is a tensor of order 6: it is at most (15W/n²)·E_r|X|² with W = sup n⁵E_r|V(w,w,w,w,w,·)|²/120 over symmetric traceless V of order 6 with ‖V‖ = 1 (W = 1+o(1) for the ball). The right side of (G) is at least of the order E_r|X|²/n for bodies with bounded gradient X. So one may lose a factor of order n/30 in W, instead of the factor n/864 in Section 1; but bounds for polynomials of degree 5 on K enter again [heuristic].
 
@@ -96,7 +97,9 @@ The groups were chosen because they have no invariant harmonic of degree 4, so t
 Second order for log h_K = ψ harmonic of degree k, ‖ψ‖ = 1, μ = (n−1)λ_k [proved; exact arithmetic in `code_explicit/second_order.py`]:
  (J⁻): −E_k(½+μ)+½(1+2nμ−μ²), negative for all even k ≥ 4 if n ≥ 4; for n = 3 only k = 6 is bad (+3.7).
  (J⁺): ½E_k+½(1−4n−2nμ−μ²), positive for all even k ≥ 4 and n ≥ 3, but only 1.9 (n = 4) to 1.7 (n = 10) for k = 4.
-Both vanish for k = 2. So (J⁻) has much room, and (J⁺) is as delicate as the stability of the Blaschke–Santaló inequality. An exact form of (J⁻): with cos α = h/|x| at the boundary point x = ρ(w)w, r_* = ρⁿ/Eρⁿ and L(s) = log E r^s,
+Both vanish for k = 2.
+*Test* [numerical, `code_explicit/J_revolution.py`]: hill climbing among bodies of revolution (position r_2 = 0, α the angle between a boundary point and its normal), values relative to N = E_ν log(1/cos α): (J⁻) for n = 4: difference of the two sides ≤ −0.18·N (1200 bodies; near the ball −0.20·N for degree 6); (J⁺): ≥ 0.147·N for n = 4 and ≥ 0.121·N for n = 5 (1400 and 1700 bodies). The search always moved towards the ball, where the second order formula decides. No violation was found. Short searches, only bodies of revolution.
+So (J⁻) has much room, and (J⁺) is as delicate as the stability of the Blaschke–Santaló inequality. An exact form of (J⁻): with cos α = h/|x| at the boundary point x = ρ(w)w, r_* = ρⁿ/Eρⁿ and L(s) = log E r^s,
  E_ν log(h_KA_K)−log(κ_{n−1}|K|/κ_n) = E[r_* log cos α]+E_ν log a+T, T = L′(q)/(n−1)−L(q), q = n/(n−1), 0 ≤ T ≈ ½Var(log ρ).
 The first term is ≈ −½E|∇log ρ|², so a Poincaré inequality with a constant of order 1 (not 1/(2n)) on S with the weight r would suffice for the term T.
 For a solution of Problem 5, h_KA_K = c, and n·log(cκ_n/(κ_{n−1}|K|)) = (volume deficit of K)−(deficit of K in Busemann's intersection inequality) [proved]; (J⁻) says that this is ≤ 0.
@@ -105,4 +108,4 @@ For a solution of Problem 5, h_KA_K = c, and n·log(cκ_n/(κ_{n−1}|K|)) = (vo
 
 # 5. Recommendation
 
-(1) Record [A4] and [A5] (explicit neighbourhoods; a computer-assisted proof in a fixed dimension can stop at their boundary). (2) For Problem 5 in the middle dimensions try to prove (G); the bodies to be considered have max h_K/min h_K ≤ q_n (1.41 for n = 4) in the isotropic position. (3) For both problems at once: (J⁻) and (J⁺) for n ≥ 4.
+(1) Record [A4] and [A5] (explicit neighbourhoods; a computer-assisted proof in a fixed dimension can stop at their boundary). (2) For Problem 5 in the dimensions n ≥ 6, where the tests leave some room, try to prove (G); the bodies to be considered have max h_K/min h_K ≤ q_n in the isotropic position. For n = 3 and n = 4 (G) is false; there one has to combine it with [A4, Lemma 7(c)], which a solution satisfies too. (3) For both problems at once: (J⁻) and (J⁺) for n ≥ 4; in contrast to (G) they passed the tests also for n = 4.

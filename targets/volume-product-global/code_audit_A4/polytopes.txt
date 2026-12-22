@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+24 polytopes: (i) min = -2.5e-12;  (ii) max left/right = 0.7118;  (iii) min relative difference = -4.31e-05 (must be >= 0 up to the quadrature error)

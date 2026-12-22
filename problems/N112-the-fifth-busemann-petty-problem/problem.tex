@@ -47,6 +47,8 @@ solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=
 An explicit polytope $K\subset\R^3$ with $h_K(u)\,\mathrm{vol}_2(K\cap u^\perp)>\frac34\mathrm{vol}_3(K)$ for all unit vectors $u$ answers, for dimension $3$, a question of
 Mustafaev (2006) and of Martini and Mustafaev (2010), who guessed that no such body exists; it closes a natural way to settle the problem in $\R^3$. The inequality
 $\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, which would settle the problem if it held for all $K$, is proved near ellipsoids and, for $n\ge n_0$, for all $K$ whose volume product $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ is not almost maximal.
+In $\R^3$ a solution is an ellipsoid if its boundary is $C^2$ and its Gauss curvature is nowhere smaller than $\frac23$ of the value that it would have for an ellipsoid (item (xii)); and a solution
+that is not an ellipsoid has only finitely many linear symmetries, at most an absolute constant.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -356,14 +358,14 @@ $\theta^{-1}G_0\le D^2(\frac12\|x\|_K^2)\le\theta G_0$ almost everywhere, with a
 
 (c) \emph{Every solution is close to an ellipsoid.} There is an ellipsoid $\mathcal E$ with $\mathcal E\subset K\subset\sqrt6\,\mathcal E$. This is Hensley's
 theorem on central sections \cite{Hen80}, applied to $K^\circ=C^{-1}IK$; for $n\le6$ John's theorem, which holds for all origin-symmetric convex bodies, gives the
-constant $\sqrt n\le\sqrt6$. In $\R^3$ there is an ellipsoid with $\mathcal E\subset K\subset1.3\,\mathcal E$. Indeed, by (1) the density of
+constant $\sqrt n\le\sqrt6$. In $\R^3$ there is an ellipsoid with $\mathcal E\subset K\subset1.3\,\mathcal E$ ($1.285$ by item (xii)). Indeed, by (1) the density of
 $\langle x,u\rangle/h_K(u)$, $x$ uniformly distributed in $K$, has at $0$ the same value $C/|K|$ for all $u$, and its square root is concave on $[-1,1]$. Comparison
 with the two extremal profiles shows that the quotient of $h_K(u)^2$ and the quadratic form $\int_K\langle x,u\rangle^2dx$ varies with $u$ at most by the
 factor $1.69$.
 
 (d) \emph{Bounds for $C$ in $\R^3$.} If $n=3$, then $C(C-\frac34|K|)\ge\int_K\psi\ge0$; in particular $C\ge\frac34|K|$, with equality only for ellipsoids. This uses $\int_Kh_{\Pi(IK)^\circ}\le1$ \cite[Proposition~3]{Fei26}. We
 checked Fei's proof, and we also have a second proof, by an explicit vector field on $S^2$ and Wirtinger's inequality in every central plane. In the other
-direction $C<0.886\,|K|$, by Busemann's intersection inequality and the theorem of Iriyeh and Shibata on the volume product \cite{IS20}.
+direction $C<0.886\,|K|$, by Busemann's intersection inequality and the theorem of Iriyeh and Shibata on the volume product \cite{IS20}; item (xii) gives $C<0.8091\,|K|$.
 \item[(xi)] \emph{The volume product inequality near ellipsoids.} For an origin-symmetric convex body $K\subset\R^n$ let
 $\mathcal D(K)=\log\big(\kappa_n^2/(|K||K^\circ|)\big)\ge0$ be its Santal\'o deficit, where $\kappa_n$ is the volume of the unit ball. \emph{Let $n\ge3$ and
 $c>\big(\frac3{n+1}\big)^2$. There is $\delta>0$, depending only on $n$ and $c$, such that $\mathcal D(IK)\le c\,\mathcal D(K)$ whenever the Banach--Mazur distance of $K$
@@ -390,24 +392,88 @@ multiplication by $\pm\frac{3\cdots(k-1)}{(n+1)\cdots(n+k-3)}$, at most $\frac3{
 in the Banach--Mazur distance for $K$ near the ball are due to Fish, Nazarov, Ryabogin and Zvavitch \cite[\S2]{FNRZ11}; for smooth bodies the rate $\frac3{n+1}$ is also in the unrefereed preprint \cite{Spe26}. The local
 theorem for solutions is in \cite{ANRY21}, and so is, implicitly (Lemma~3 there), an $L^2$ stability estimate for Problem~5; such an estimate for bodies near the ball in $C^2$ is stated in
 the unrefereed deposit \cite{dM26}. The inequality for $\mathcal D$ and its consequences (a) for $C_1<C_2$, (b) and (c) are new as far as we can tell.
+\item[(xii)] \emph{Dimension three: the constant, the curvature, the symmetries.} Let $K\subset\R^3$ satisfy (1), and let $S_K$ be the surface area measure of $K$.
+
+(a) \emph{Bounds.} $\frac34|K|\le C<\frac{1+\sqrt5}4|K|$, and there is an ellipsoid with $\mathcal E\subset K\subset1.285\,\mathcal E$. The lower bound is that of (x)\,(d); the other two bounds are better than those in
+(x)\,(c), (d). The upper bound for $C$ follows from an inequality for \emph{all} origin-symmetric convex bodies $K\subset\R^n$, $n\ge2$:
+\begin{equation}\tag{3}
+\min_{u\in S^{n-1}}h_K(u)\,|K\cap u^\perp|\le\frac{2+(n-1)\sqrt{n+2}}{2(n+1)}\,|K| .
+\end{equation}
+For $n=2$ the factor is $\frac23$, with equality for the regular hexagon. For $n=3$ it is $\frac{1+\sqrt5}4=0.80901\ldots$; so the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$, see item (ix), lies
+between $0.75019$ and $0.80902$.
+
+(b) \emph{A condition on the curvature from one side.} If $S_K$ has a density $f_K$ with respect to the Lebesgue measure on $S^2$ and $f_Kh_K^4\le\frac32(C/\pi)^2$ almost everywhere, then $K$ is an ellipsoid. For a $C^2$
+boundary it is enough that the Gauss curvature at every boundary point $x$, with the outer unit normal $\nu(x)$, is at least $\frac23(\pi/C)^2\langle x,\nu(x)\rangle^4$. This is $\frac23$ of the curvature at $x$ of an
+ellipsoid with the same constant $C$ and the same tangent plane at $x$. No closeness to an ellipsoid is assumed.
+
+(c) \emph{Symmetries.} There is an absolute constant $N_0$, which is not computed, such that for every solution $K\subset\R^3$ that is not an ellipsoid the group of the linear maps $T$ with $TK=K$ is finite and has at most $N_0$
+elements.
+
+\emph{Proof of (a).} Let $m$ be the minimum in (3). The quotient $m/|K|$ does not change under linear maps, so we may assume that $\int\langle u,v\rangle^2dS_K(v)$ is the same for all unit vectors $u$. By a theorem of Petty
+\cite{Pet61} this holds for the image of $K$ that has the smallest surface area among all images under volume preserving linear maps. Let $s=S_K(S^{n-1})$. The section $K\cap u^\perp$ is contained in the orthogonal projection of $K$ to
+$u^\perp$, whose volume is $\frac12\int|\langle u,v\rangle|\,dS_K(v)$, and $\int h_K\,dS_K=n|K|$. So by the Cauchy--Schwarz inequality
+\begin{align*}
+\frac{m\,s^2}{n|K|}\le\int\frac m{h_K}\,dS_K&\le\int|K\cap u^\perp|\,dS_K(u)\\
+&\le\frac12\iint|\langle u,v\rangle|\,dS_K(u)\,dS_K(v)\le\frac{2+(n-1)\sqrt{n+2}}{2n(n+1)}\,s^2 .
+\end{align*}
+The last step is the sharp bound for isotropic measures of Bukh and Cox \cite[Lemma~5]{BC20}; for measures on the sphere, the case that is needed here, the calculation is already in \cite[(4.3)--(4.6)]{KT94}. This proves (3). If
+$C=\frac{1+\sqrt5}4|K|$ for a solution $K\subset\R^3$, then there is equality in the last step, so $S_K$ is concentrated in finitely many points, and $K$ is a polytope; but polytopes do not satisfy (1). Finally, with the new
+bound for $C$ the factor $1.69$ in (x)\,(c) becomes $1.649<1.285^2$. $\square$
+
+\emph{Proof of (b).} The hypothesis does not change under linear maps, because $f_Kh_K^4$ is the density of $h_KdS_K$ with respect to $h_K^{-3}du$, and these are the cone measures of $K$ and of $K^\circ$ up to a
+common factor. So we may assume that $\int_K\langle x,u\rangle^2dx$ is the same for all unit vectors $u$. Then $\max h_K\le\omega\min h_K$ with $\omega=1.285$, by the
+proof of (a). Let $Y=\varrho_K^2$ and $X=\frac C{\pi h_K}$, let $\sigma$ be the normalized measure on $S^2$, let $\nabla$ be the gradient on $S^2$, and let $\|\cdot\|$ be the norm of $L^2(\sigma)$. By (1), $X(u)$ is the mean of $Y$ over the
+great circle $S^2\cap u^\perp$. So the parts of even degree $k$ in the expansions in spherical harmonics satisfy $X_k=\lambda_kY_k$ with $\lambda_2=-\frac12$, $\lambda_4=\frac38$, $\lambda_6=-\frac5{16}$ and
+$|\lambda_k|<\frac5{16}$ for $k\ge8$.
+
+First, $Y_2$ is small. As $\int_K\langle x,u\rangle^2dx=\frac15\int_{S^2}\varrho_K(w)^5\langle w,u\rangle^2dw$ does not depend on $u$, the function $\varrho_K^5$ has no part of degree $2$. So $Y$ and $Y-b\varrho_K^5$ have the same
+part of degree $2$ for every number $b$. Since $\varrho_K^3$ varies at most by the factor $\omega^3$, one can choose $b$ such that $Y-b\varrho_K^5$ is a Lipschitz function of $Y$ with the constant
+$\eta=\frac{\omega^3-1}{\omega^3+1}<0.3594$. Hence $\|Y_2\|^2\le\eta^2\sum_{k\ge2}\|Y_k\|^2$, and because of $k(k+1)\ge20$ for $k\ge4$ this gives $\|Y_2\|^2\le\frac{\eta^2}{20-14\eta^2}\|\nabla Y\|^2$.
+
+Secondly, $\int\langle\nabla X,\nabla Y\rangle\,d\sigma\le0$. Indeed, for almost every $w\in S^2$ the gradients of $h_K$ and of $\|\cdot\|_K$ in $\R^3$ at $w$ are points of $K$ and of $K^\circ$. Their scalar product is at most
+$1$, and this says $\langle\nabla h_K,\nabla\varrho_K\rangle\ge\varrho_K(h_K-\varrho_K)\ge0$. Now $\lambda_k^2\le\frac1{16}\lambda_k+\frac{15}{128}$ for $k\ge4$, and
+$\lambda_2^2=\frac1{16}\lambda_2+\frac{15}{128}+\frac{21}{128}$. Therefore
+\[
+\|\nabla X\|^2=\sum_kk(k+1)\lambda_k^2\|Y_k\|^2\le\frac1{16}\int\langle\nabla X,\nabla Y\rangle\,d\sigma+\frac{15}{128}\|\nabla Y\|^2+\frac{63}{64}\|Y_2\|^2\le0.1242\,\|\nabla Y\|^2 .
+\]
+
+Thirdly, let $x(u)$ be the boundary point with the outer normal $u$; it is unique for almost every $u$. Let $\alpha$ be the angle between $x(u)$ and $u$. Then $|\nabla h_K|=h_K\tan\alpha$ at $u$, and $|\nabla\varrho_K|=\varrho_K\tan\alpha$ at the
+direction $w=x(u)/|x(u)|$. Since $S_K$ has the density $f_K$, the measure $dw$ is transported to $h_K(u)\,|x(u)|^{-3}f_K(u)\,du$. With $|x(u)|\le\omega h_K(u)$ and the hypothesis we get
+\[
+\|\nabla Y\|^2=4\int|x(u)|\,h_K\tan^2\!\alpha\;f_K\,d\sigma(u)\le4\cdot\frac32\,\omega\int\frac{C^2\tan^2\!\alpha}{\pi^2h_K^2}\,d\sigma(u)=6\,\omega\,\|\nabla X\|^2 .
+\]
+As $6\cdot1.285\cdot0.1242<0.96$, it follows that $\nabla Y=0$, and $K$ is a ball. $\square$
+
+\emph{Proof of (c).} We move every solution by a linear map to the position in the proof of (b) and to volume $1$. Then its linear symmetries are orthogonal maps. If this group is infinite, it contains all rotations about an axis,
+and $K$ is an ellipsoid by item (viii). Suppose that there are solutions $K_j$, not ellipsoids, whose groups have orders that tend to infinity. A finite group of rotations of $\R^3$ with more than $60$ elements is cyclic or
+dihedral. So $K_j$ is invariant under a rotation of some order $m_j\to\infty$, and we may assume that its axis does not depend on $j$. By (a) all $K_j$ lie between two fixed balls. So a subsequence converges to a convex body $K$,
+which is a solution, because $h_K$ and $|K\cap u^\perp|$ depend continuously on $K$, and which is invariant under all rotations about the axis. By item (viii) $K$ is an ellipsoid, and because of its position it is a ball. By the
+local theorem \cite{ANRY21} $K_j$ is an ellipsoid for large $j$, a contradiction. $\square$
+
+\emph{How it was checked.} An audit derived every step again. A second reader, who knew only the statements and the earlier items of this sheet, proved all of them. The second proof of (b) is different: it begins with the position of (a), uses the inequality
+$\int_Kh_{\Pi K}\le C^2$ that is behind (x)\,(d), and ends with a computer verification of an elementary inequality in three parameters.
 \end{itemize}
 \noindent\emph{Still open:} the problem itself in the dimensions $3\le n<n_0$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$; no value of $n_0$ is
-known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1). Also open: the best factor in (2); the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
-inequality are left. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$.
+known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1); we know $C<0.8091\,|K|$. Also open: the best factor in (2); the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
+inequality are left. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$, which lies between $0.75019$ and $0.80902$ (items (ix) and (xii)).
 
 \noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(viii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the exclusions of polytopes, double cones and cylinders are known (cited above).
 In (ix) the example is new as far as we can tell; the rhombic dodecahedron, of which $K_0$ is a slightly flattened version, satisfies the inequality with $\ge$ in
 place of $>$ (Thompson 1993; Martini and Mustafaev \cite{MM10}). In (x), that $\psi=0$ characterizes ellipsoids is Martini's theorem; (a), (b) and the constant
-$1.3$ in (c) are new as far as we can tell, with short proofs; (d) rests on Fei's inequality.
+$1.3$ in (c) are new as far as we can tell, with short proofs; (d) rests on Fei's inequality. In (xii), the inequality (3), (b) and (c) are new as far as we can tell; the position
+in the proof of (a) is due to Petty, and the bound for isotropic measures is known (references there).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$; not contained in the papers);\\
+Audit records: \texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$);\\
 \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
 \texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers);\\
-\texttt{targets/volume-product-intersection-body/AUDIT.md} (item (xi); not contained in the papers).\\
-Papers: Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions} (\texttt{paper/busemann-petty-5/main.pdf}, version~5.1, 45~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, item (vi), and version~5 the fifth pass, item (vii); version~5.1 adds a note on item (viii)); Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of
+\texttt{targets/volume-product-intersection-body/AUDIT.md} (item (xi); not contained in the papers);\\
+\texttt{targets/busemann-petty-5-r3/AUDIT.md} (item (xii); not contained in the papers).\\
+Papers: Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems in high dimensions} (\texttt{paper/busemann-petty-high-dimensions/main.pdf}, 17~pp.; paper final, two independent paper
+audits). It contains the two theorems for $n\ge n_0$ with complete proofs, the second one with $(\log n)^3$ in place of $(\log n)^5$ in (2), but not the stronger forms.\\
+Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions} (\texttt{paper/busemann-petty-5/main.pdf}, version~5.1, 45~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, item (vi), and version~5 the fifth pass, item (vii); version~5.1 adds a note on item (viii)); Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of
 revolution} (\texttt{paper/busemann-petty-revolution/main.pdf}, 14~pp.; contains item (viii)).
 
 \begin{thebibliography}{ANRY21}
@@ -421,6 +487,8 @@ ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Co
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[Bad26]{Bad26} E.~Badalov, \emph{Busemann self-area below the Euclidean value in dimension three}, figshare preprint (2~December 2026),
 DOI 10.6084/m9.figshare.35184340.
+\bibitem[BC20]{BC20} B.~Bukh, C.~Cox, \emph{Nearly orthogonal vectors and small antipodal spherical codes}, Israel J. Math. \textbf{238} (2020), no.~1, 359--388, DOI
+10.1007/s11856-020-2027-7; arXiv:1803.02949.
 \bibitem[BK26]{BK26} K.~Balasubramanian, S.~Kasiviswanathan, \emph{A dimension-free bound on the Poincar\'e constant of isotropic log-concave measures}, arXiv:2610.07728v3 (2026).
 \bibitem[BKL26]{BKL26} P.~Bizeul, B.~Klartag, J.~Lehec, \emph{Presenting a proof of the Kannan--Lov\'asz--Simonovits conjecture}, arXiv:2610.05474v2 (2026).
 \bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
@@ -446,6 +514,8 @@ DOI 10.6084/m9.figshare.35184340.
 \bibitem[Kla23]{Kla23} B.~Klartag, \emph{Logarithmic bounds for isoperimetry and slices of convex sets}, Ars Inveniendi Analytica (2023), Paper No.~4; arXiv:2303.14938.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
 Math. Soc., Providence, RI, 2005.
+\bibitem[KT94]{KT94} H.~K\"onig, N.~Tomczak-Jaegermann, \emph{Norms of minimal projections}, J. Funct. Anal. \textbf{119} (1994), no.~2, 253--280, DOI 10.1006/jfan.1994.1010;
+arXiv:math/9211211 (we quote the formula numbers of the arXiv version).
 \bibitem[LXY26]{LXY26} Y.-D.~Liu, G.~Xiong, K.-W.~Yang, \emph{Sharp quantitative stability for the Minkowski first inequality via a quadratic estimate for the cone-volume measure}, Adv. Math.
 \textbf{492} (2026), 110886, DOI 10.1016/j.aim.2026.110886.
 \bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry,
@@ -464,6 +534,8 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 \textbf{7} (2006), no.~1, Art.~19.
 \bibitem[OMN26]{OMN26} {\raggedright\emph{Open math notes}, public repository, \url{https://github.com/Destopirow/open-math-notes}, folders \texttt{busemann-petty-fifth-*} and
 \texttt{bp5-complex-polarity-rigidity} (16--18~December 2026).\par}
+\bibitem[Pet61]{Pet61} C.~M.~Petty, \emph{Surface area of a convex body under affine transformations}, Proc. Amer. Math. Soc. \textbf{12} (1961), 824--828, DOI
+10.1090/S0002-9939-1961-0130618-0.
 \bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy},
 arXiv:2607.09412 (2026).
 \bibitem[SZ26]{SZ26} Z.~Song, X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, arXiv:2610.01447v3 (2026).

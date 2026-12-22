@@ -1,0 +1,18 @@
+Lemma A, b=0.0101: smallest factor 1.0001
+Lemma A, b=0.0201: smallest factor 0.9993
+Lemma A, b=0.0501: smallest factor 0.9971
+Lemma A, b=0.1001: smallest factor 0.9951
+Lemma A, b=0.1500: smallest factor 0.9961
+triple 1: largest quotient of a body 0.4061, smallest factor of the program 0.6715
+triple 2: largest quotient of a body 0.5386, smallest factor of the program 0.6473
+triple 3: largest quotient of a body 0.3713, smallest factor of the program 0.6716
+triple 4: largest quotient of a body 0.6661, smallest factor of the program 0.7928
+triple 5: largest quotient of a body 0.5952, smallest factor of the program 0.7876
+triple 6: largest quotient of a body 0.7137, smallest factor of the program 0.8078
+triple 7: largest quotient of a body 0.5367, smallest factor of the program 0.7022
+triple 8: largest quotient of a body 0.7820, smallest factor of the program 0.8348
+triple 9: largest quotient of a body 0.5458, smallest factor of the program 0.7498
+triple 10: largest quotient of a body 0.5920, smallest factor of the program 0.6671
+triple 11: largest quotient of a body 0.6008, smallest factor of the program 0.7807
+triple 12: largest quotient of a body 0.7516, smallest factor of the program 0.8073
+284 triples (and 8 settled by Lemma A), smallest difference (factor - quotient) 0.0325, largest factor 0.9072

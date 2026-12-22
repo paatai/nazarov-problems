@@ -1,0 +1,4 @@
+case a exceptional part in 5.1 (iii): 0.0013307291666666667 < 0.4
+case b exceptional part in 5.1 (iii): 0.3689826388888889 < 0.4
+case c exceptional part in 5.1 (iii): 0.06787944444444445 < 0.4
+1885 inequalities checked; failures: []

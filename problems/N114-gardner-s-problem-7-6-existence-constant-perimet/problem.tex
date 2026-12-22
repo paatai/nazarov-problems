@@ -37,10 +37,10 @@ Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/97831107
 \url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf}); \S7, Problem~3, p.~22 of the
 preprint \cite{ANRY23}. The problem is from R.~J.~Gardner,
 \emph{Geometric Tomography}, 2nd ed., Problem~7.6, p.~289 \cite{Gar06}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. (1)~An origin-symmetric convex body in $\R^3$ that is close to a ball in the Hausdorff distance and all of whose central sections have the same
-perimeter is a ball; the analogous theorem holds for the surface areas of central hyperplane sections in $\R^n$, $n\ge3$. This answers the local form of the question, which the survey asks explicitly (``even in a small neighborhood of the unit ball''). (2)~If the polar body of $K$ is a zonoid (for instance if $K$ is an ellipsoid or the polar of a zonotope)
-and all central sections of $K$ have the same perimeter, then $K$ is a ball, without any closeness to a ball. The global question for a general convex body is open. Paper final (passed two independent paper audits); see Section~\ref{sec:own}.
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): Gardner's update of 14~September 2026 lists the problem as open.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: there is no such body. An origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter is a ball; neither smoothness nor
+closeness to a ball is assumed. Consequently, an origin-symmetric convex body in $\R^n$, $n\ge3$, whose sections by two-dimensional subspaces all have the same perimeter is a ball. The proof is computer-assisted: it is reduced by hand to a lower bound in an extremal problem for planar convex curves
+and to three inequalities for explicit functions of two variables; these are finite computations with rigorous error bounds, and each of them was confirmed by independent programs. Proofs without computer: bodies close to a ball, in $\R^n$ also for the surface areas of the central hyperplane sections, and bodies in $\R^3$ whose polar body is a zonoid. See Section~\ref{sec:own}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,10 +62,13 @@ relative boundary) of the planar convex set $K\cap u^\perp$. In terms of the rad
 where $\partial_\tau$ is the derivative along the great circle $S^2\cap u^\perp$ and $d\theta$ is arc length.
 \begin{problem*}
 Does there exist an origin-symmetric convex body $K\subset\R^3$ that is not a Euclidean ball but has $\mathrm{per}_K(u)$
-independent of $u\in S^2$? (The source asks this also for bodies in a small neighbourhood of the unit ball; this local form is answered in Section~\ref{sec:own}, Theorem~1: there is no such body.)
+independent of $u\in S^2$? (The source asks this also for bodies in a small neighbourhood of the unit ball.)
 \end{problem*}
+\noindent The answer is no (Main Theorem in Section~\ref{sec:own}); for bodies in a small neighbourhood of the unit ball there is a proof without computer (Theorem~1 there).
+
+
 The uniqueness counterpart (do equal perimeters of central sections force $K_1=K_2$?) is problem N115; its answer is no, already for smooth bodies of positive curvature, one of which is a body of revolution.
-The bodies found there are far from the ball, and they give no information on the question of this sheet. By contrast,
+So a ball is determined by the perimeters of its central sections among all origin-symmetric convex bodies, but a general body is not. By contrast,
 origin-symmetric star bodies are determined by the areas of their central sections (Funk's theorem, see
 \cite[Corollary~7.2.7]{Gar06}).
 
@@ -77,7 +80,7 @@ perimeter, there is no non-spherical $C^1$ star body of revolution with constant
 \item \textbf{Infinitesimal version.} Rusu \cite[Theorem~7]{Rus08}: in $\R^n$, let $K_t$, $|t|<\delta$, be origin-symmetric star bodies
 whose radial functions are given by a power series in $t$ that converges absolutely in $C^1(S^{n-1})$, with $K_0$ the unit ball. If
 for some $k$ all sections of $K_t$ by $k$-dimensional subspaces have the same $(k-1)$-dimensional boundary volume as those of the ball, then
-$K_t$ is the ball for all $t$. Problem~8 of the thesis is the question of this sheet, and Conjecture~2 there says that in all dimensions only the ball has this property among the origin-symmetric convex bodies.
+$K_t$ is the ball for all $t$. Problem~8 of the thesis is the question of this sheet, and Conjecture~2 there says that in all dimensions only the ball has this property among the origin-symmetric convex bodies. (For $k=2$ this is proved in Section~\ref{sec:own}; for $k\ge3$ it is proved there only for bodies close to a ball.)
 \item \textbf{Polytopes.} Yaskin \cite{Yas10} proved that origin-symmetric convex polytopes in $\R^n$ are determined (among
 such polytopes) by the perimeters of their central sections, for $n\ge4$ by the surface areas of their central
 hyperplane sections.
@@ -86,14 +89,14 @@ for general (not necessarily origin-symmetric) convex bodies containing the orig
 \item \textbf{Largest sections instead of central ones.} Z.~He \cite[Theorem~1]{He26} (7~December 2026, unrefereed, not checked by us): arbitrarily close to
 the unit ball, in the $C^\infty$ sense, there are smooth strictly convex bodies, not balls, for which the largest perimeter among all plane sections parallel to $u^\perp$ is $2\pi$
 for every $u$. This answers a question of Nandakumar \cite{Nan23}, not the question of this sheet: if a convex body is symmetric about a point, then the largest of
-these perimeters belongs to the section through that point; so by the result~(i) below such bodies close to the ball are not symmetric about any point.
+these perimeters belongs to the section through that point; so by the Main Theorem below no such body other than a ball is symmetric about a point.
 \item \textbf{A comparison problem (another question).} K\"onig and Koldobsky \cite[Introduction]{KK19} ask: if $K_1,K_2\subset\R^n$ are origin-symmetric convex bodies and for every $u$
 the surface area of $K_1\cap u^\perp$ (for $n=3$: its perimeter) is at most that of $K_2\cap u^\perp$, is the surface area of $K_1$ at most that of $K_2$? They prove that the answer is no for $n\ge14$ \cite[Theorem~12]{KK19};
 Gardner reports on this question under Problem~7.6 \cite{Gar26}. By two unrefereed manuscripts of December 2026 the answer is no for every $n\ge3$: Eriksson \cite[Theorem~1.1]{Eri26}, with a computer-assisted proof
 for $3\le n\le99$ and an explicit pair of bodies of revolution for $n=3$ \cite[Theorem~1.4]{Eri26}, and Tao \cite[Theorem~1.1, Corollary~1.2]{Tao26}, by a first variation argument (automated assistance disclosed by the author).
 We did not check the proofs; a numerical computation confirms the pair for $n=3$. These results concern inequalities only and do not bear on the question of this sheet.
 \item \textbf{Local version.} Open in the literature: ``We do not know the answer to any of these questions even in a small neighborhood of
-the unit ball'' \cite[\S7]{ANRY23}. For the question of this sheet it is answered in Section~\ref{sec:own}. The difficulty is the following: the linearization at the ball is the
+the unit ball'' \cite[\S7]{ANRY23}. For the question of this sheet it is answered in Section~\ref{sec:own}, Theorem~1. The difficulty is the following: the linearization at the ball is the
 spherical Radon transform (injective on even functions), but the perimeter involves derivatives of $\rho_K$, so a body
 close to the ball in the Hausdorff metric is not a small perturbation for the equation.
 \item \textbf{Most recent confirmation of openness:} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition:
@@ -103,20 +106,21 @@ attention, but at the moment it is still open''.
 \end{itemize}
 
 \section{Our progress}\label{sec:own}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- solved: the answer is no (computer-assisted proof).
 
 \smallskip\noindent\textbf{Summary.}
 \begin{itemize}
-\item \emph{Near a ball: answered.} An origin-symmetric convex body that is close to a ball in the Hausdorff metric and has constant section perimeters is a ball. In $\R^n$, $n\ge3$, the same holds for the surface areas of the central hyperplane sections (Theorem~1). For two bodies in $\R^3$ there is a stability estimate (Theorem~2).
-\item \emph{Without closeness to a ball: answered for some classes.} There are no other bodies with constant section perimeters among the bodies whose polar body is a zonoid, nor in a neighbourhood of this class (Theorem~3), nor among the convex bodies of revolution (item (ii) below).
+\item \emph{The question is answered.} An origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter is a ball (Main Theorem). Two finite computations with rigorous error bounds are part of the proof; everything else is proved by hand.
+\item \emph{Proved without computer:} the same for bodies close to a ball, in $\R^n$, $n\ge3$, also for the surface areas of the central hyperplane sections (Theorem~1), for bodies in $\R^3$ whose polar body is a zonoid (Theorem~3), and for convex bodies of revolution in $\R^3$ (item (ii) below). For two bodies in $\R^3$ near the ball there is a stability estimate (Theorem~2).
 \item \emph{Convexity is needed}, even near a ball (item (iii) below).
-\item \emph{Open:} the question for a general convex body that is not close to a ball.
 \end{itemize}
 
 \noindent Notation: $B$ is the closed unit ball, $\rho_K$ the radial function of $K$; $\nabla$, $\nabla^2$, $\Delta$ are the gradient, the covariant Hessian and the Laplacian on the sphere; $\operatorname{avg}$ is the mean over the sphere;
 $\|h\|_{C^2}=\sup|h|+\sup|\nabla h|+\sup|\nabla^2h|$, and $H^{1/2}(S^2)$ is the Sobolev space.
 
 \begin{quote}
+\textbf{Main Theorem.} Let $K\subset\R^3$ be an origin-symmetric convex body. If all sections of $K$ by planes through the origin have the same perimeter, then $K$ is a ball.\\[3pt]
+\textbf{Corollary.} Let $n\ge3$, and let $K\subset\R^n$ be an origin-symmetric convex body all of whose sections by two-dimensional subspaces have the same perimeter. Then $K$ is a ball.\\[3pt]
 \textbf{Theorem 1 (near a ball, all dimensions).} For every $n\ge3$ there is $\varepsilon_n>0$ such that every origin-symmetric convex body $K\subset\R^n$ with $(1-\varepsilon_n)rB\subset K\subset(1+\varepsilon_n)rB$ for some $r>0$, all of whose sections by hyperplanes through the origin have the same surface area (for $n=3$: the same perimeter), is a ball. The same is true for sections by $i$-dimensional subspaces, $2\le i<n$, with a constant $\varepsilon_{n,i}>0$.\\[3pt]
 \textbf{Theorem 2 (two bodies, stability).} There are absolute constants $\varepsilon_0>0$ and $C$ with the following property. Let $K_1,K_2\subset\R^3$ be origin-symmetric convex bodies with radial
 functions $\rho_1,\rho_2$, where $\rho_1\in C^2(S^2)$, $\|\rho_1-1\|_{C^2}\le\varepsilon_0$ and $(1-\varepsilon_0)B\subset K_2\subset(1+\varepsilon_0)B$. Then
@@ -124,12 +128,78 @@ functions $\rho_1,\rho_2$, where $\rho_1\in C^2(S^2)$, $\|\rho_1-1\|_{C^2}\le\va
 C^{-1}\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}(S^2)}\le\|\rho_2-\rho_1\|_{L^2(S^2)}\le C\,\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}(S^2)}.
 \]
 In particular, $\mathrm{per}_{K_1}=\mathrm{per}_{K_2}$ implies $K_1=K_2$.\\[3pt]
-\textbf{Theorem 3 (a global result).} Let $K\subset\R^3$ be an origin-symmetric convex body whose polar body $K^\circ$ is a zonoid; equivalently, $K$ is the unit ball of a three-dimensional subspace of $L^1$. If $\mathrm{per}_K$ is constant, then $K$ is a ball. Moreover, there is $\varepsilon'>0$ such that $K=B$ for every origin-symmetric convex body $K\subset\R^3$ with $\mathrm{per}_K\equiv2\pi$ whose Hausdorff distance from some body of this class is at most $\varepsilon'$.
+\textbf{Theorem 3 (polars of zonoids).} Let $K\subset\R^3$ be an origin-symmetric convex body whose polar body $K^\circ$ is a zonoid; equivalently, $K$ is the unit ball of a three-dimensional subspace of $L^1$. If $\mathrm{per}_K$ is constant, then $K$ is a ball. Moreover, there is $\varepsilon'>0$ such that $K=B$ for every origin-symmetric convex body $K\subset\R^3$ with $\mathrm{per}_K\equiv2\pi$ whose Hausdorff distance from some body of this class is at most $\varepsilon'$.
 \end{quote}
 
-\noindent No smoothness of $K$ is assumed in Theorems 1 and~3, nor of $K_2$ in Theorem~2. For $n=3$ Theorem~1 answers the local form of Problem~3 of the survey, where closeness to the ball is measured in the Hausdorff metric \cite[\S2]{ANRY23}; it is false without convexity, see~(iii) below. In all dimensions Theorem~1 confirms Conjecture~2 of \cite{Rus08} for bodies close to the ball. So a path of origin-symmetric convex bodies that is continuous in the Hausdorff metric, contains a ball, and consists of bodies with constant section perimeters, contains only balls.
+\noindent No smoothness of $K$ is assumed in the Main Theorem, its corollary and Theorems 1 and~3, nor of $K_2$ in Theorem~2. The Main Theorem answers Problem~3 of the survey. It contains Theorem~3 and the case $n=3$ of Theorem~1, but the proofs of these two theorems need no computer. (In the survey closeness to the ball is measured in the Hausdorff metric \cite[\S2]{ANRY23}.) Without convexity the Main Theorem is false, even near the ball, see~(iii) below.
+The corollary confirms Conjecture~2 of \cite{Rus08} for two-dimensional sections, and Theorem~1 confirms it for sections of all dimensions if the body is close to a ball. So in every dimension a path of origin-symmetric convex bodies that is continuous in the Hausdorff metric, contains a ball and consists of bodies whose central hyperplane sections have constant surface area contains only balls.
 In Theorem~2 the second inequality fails if $K_1$, too, is only close to $B$ in the Hausdorff metric: let $K_1$ be $B$ without two small opposite caps, and $K_2$ the convex hull of $K_1$ and the two points at height $h$ above the centres of the two facets. Then $\|\rho_2-\rho_1\|_{L^2}\ge ch$, but $\|\mathrm{per}_{K_2}-\mathrm{per}_{K_1}\|_{H^{1/2}}\le C'h^2$ as $h\to0$.
 The class in Theorem~3 contains all ellipsoids, the unit balls of $\ell_p^3$ for $1\le p\le2$, and the polars of zonotopes, for example the octahedron and the cuboctahedron.
+
+\smallskip\noindent\textbf{Not claimed.} (a)~Sections by hyperplanes in $\R^n$, $n\ge4$, and more generally by subspaces of a dimension $i\ge3$: for these we have only the result near the ball (Theorem~1). (b)~Bodies that are not symmetric about the origin. (c)~Stability: no estimate is claimed for the distance of $K$ from a ball if the perimeters are only nearly constant (except near the ball, Theorem~2).
+
+\smallskip\noindent\emph{Proof of the Main Theorem.} Scale $K$ so that $\mathrm{per}_K\equiv2\pi$. Let $\rho=\rho_K=e^y$, $v=\nabla y$, $X=|v|^2$, $C_u=S^2\cap u^\perp$, and let $R$ be the Funk transform (integration over $C_u$).
+
+\emph{Step 1 (a priori bounds).} Let $\mu_*=0.56$, $M_*=(\frac{\pi^2}4-1)^{1/2}=1.2113\ldots$ and $b(\nu)=(\frac{\pi^2}4-\nu^2)^{1/2}$. By Step~1 in the proof of Theorem~3 below, $\rho\ge0.57>\mu_*$. Let $V\in\partial K$, $\nu=|V|$, and let $e$ be a unit vector orthogonal to $V$. The section by the plane of $V$ and $e$ contains the rhombus with the vertices $\pm V$, $\pm\rho(e)e$, so $\rho(e)\le b(\nu)$. As $K\cap V^\perp$ has the perimeter $2\pi$, there is such an $e$ with $\rho(e)\ge1$; hence $\nu\le M_*$. If $\nu\ge1$, then moreover
+\[
+\rho(e)\ge\beta(\nu):=b(\nu)\cos\alpha,\qquad\alpha-\sin\alpha=\tfrac\pi2\bigl(1-\tfrac1{b(\nu)}\bigr),\quad0\le\alpha<\tfrac\pi2,
+\]
+because $K\cap V^\perp$ lies in the disc of radius $b(\nu)$ and in a strip whose half-width is the smallest value of $\rho$ on $V^\perp$, and the perimeter of the intersection of the disc and the strip is at least $2\pi$.
+
+Let $S$ be the boundary of the section of $K$ by a plane through $\theta\in S^2$, let $\rho_0=\rho(\theta)$, and let $r$ be the angle from $\theta$ in this plane. A line that supports $S$ at $\rho_0\theta$ has an equation $\rho=\rho_0/(\cos r-x\sin r)$; we call $x$ a slope of $S$ at $\theta$. If $\rho$ is differentiable at $\theta$, then $x$ is the derivative of $y$ at $\theta$ in the direction of the plane. The distance of the line from $0$ is $\rho_0(1+x^2)^{-1/2}\ge\mu_*$, and if $\rho_0\ge1$, the line meets the axis orthogonal to $\theta$ at the distance $\rho_0/|x|\ge\beta(\rho_0)$. So $x^2\le X_{\max}(\rho_0)$, where $X_{\max}(\rho)=\rho^2/\mu_*^2-1$ for $\rho<1$ and $X_{\max}(\rho)=\min\{\rho^2/\mu_*^2-1,\ \rho^2/\beta(\rho)^2\}$ for $\rho\ge1$. Let $\Omega=\{(\rho,X):\mu_*\le\rho\le M_*,\ 0\le X\le X_{\max}(\rho)\}$.
+
+\emph{Step 2 (an identity).} Let $K$ be smooth at first, and let $Q=g+v\otimes v-\nabla^2y=\rho\,(\nabla^2\frac1\rho+\frac1\rho\,g)$; as $K$ is convex, $Q\ge0$. The functions $\mathrm{per}_K(u)=\int_{C_u}\rho\,(1+\langle v,\tau\rangle^2)^{1/2}dt$, $\tau$ the unit tangent vector of $C_u$, and $\Delta\,\mathrm{per}_K(u)$ are integrals over $C_u$ of expressions that are affine in $Q$ and $\det Q$. We know both functions: they are $2\pi$ and $0$. We integrate them against $k=R^{-1}(\rho-1)$. If $Z(\theta,\tau)=Z(\theta,-\tau)$ is a smooth function of the unit tangent vectors of $S^2$, then
+\[
+\begin{aligned}
+\int_{S^2}k(u)\int_{C_u}Z\,dt\,d\sigma(u)&=\int_{S^2}\Bigl\{(\rho-1)\,m[Z]+\frac1\pi\int_0^\pi A_\theta\,\widehat Z\,d\varphi\Bigr\}d\sigma(\theta),\\
+A_\theta(\varphi)&=\int_{-\pi/2}^{\pi/2}\frac{\rho(\cos r\,\theta+\sin r\,e_\varphi)-\rho(\theta)}{|\sin r|}\,dr .
+\end{aligned}
+\]
+Here $e_\varphi$ is the unit vector in $\theta^\perp$ that has the angle $\varphi$ with $v$, $m[Z]$ is the mean of $Z(\theta,\cdot)$, and $\widehat Z$ arises from the Fourier series of $\varphi\mapsto Z(\theta,e_\varphi)$ if the terms of frequency $2m$ are multiplied by $m$. (The operator $R^{-1}$ is a multiple of the finite part of the integral operator with the kernel $\langle x,u\rangle^{-2}$.) We add integrals that vanish for every smooth body: the derivatives of functions of $y$ and $\langle v,\tau\rangle$ along the circles $C_u$, tested with $k$; the divergence of $\Phi(y,X)\,v$; an identity that expresses integrals of $\Psi(y,X)\det Q$ by integrals of terms linear in $Q$ (null Lagrangians); and an identity that comes from the Laplacian of $u\mapsto\int_{C_u}f(y)\langle v,\tau\rangle^2dt$. For a suitable choice all terms except one have the factor $X$, and the result is
+\[
+\int_{S^2}\Bigl\{(1+\mu)(\rho-1)^2+X\bigl[\ell_0+\langle\ell,Q\rangle+\ell_d\det Q\bigr]\Bigr\}d\sigma=0,\qquad\ell_\bullet=l_\bullet+\frac1\pi\int_0^\pi A_\theta\,\widehat{z_\bullet}\,d\varphi .\tag{I}
+\]
+Here $\ell$ is a symmetric $2\times2$ matrix, and $l_\bullet(\rho,X)$ and $z_\bullet(\rho,X,\varphi)$ are explicit functions, affine in the multipliers. The multipliers can be chosen freely: a number $\mu$, six functions $h,g_1,\dots,g_5$ of $\rho$ and two functions $F_1,F_2$ of $(\rho,X)$.
+
+\emph{Step 3 (reduction to inequalities).} For a symmetric convex curve $S$ in the plane, $A_0\in S$, $|A_0|=\rho_0$, let $\rho_S(r)$ be the radial function, $r$ the angle from $A_0$, and $a(S)=\int_{-\pi/2}^{\pi/2}(\rho_S(r)-\rho_0)\frac{dr}{|\sin r|}$. So $A_\theta(\varphi)=a(S)$ for the section of $K$ by the plane of $\theta$ and $e_\varphi$. Let $\mathcal S(\rho_0)$ be the set of these curves $S$ that have the length $2\pi$ and satisfy $\mu_*\le\rho_S\le M_*$ and, for all $V\in S$ with $|V|\ge1$, $\rho_S\ge\beta(|V|)$ in the direction orthogonal to $V$. By Step~1 all sections of $K$ through $\theta$ belong to $\mathcal S(\rho(\theta))$. Suppose that $L$ and $U$ are continuous functions with
+\[
+L(\rho_0)\le a(S)\le U(\rho_0,x)\qquad\text{for all }S\in\mathcal S(\rho_0)\text{ and all slopes }x\text{ of }S\text{ at }A_0 .\tag{P}
+\]
+Let $(t)_-=\max(-t,0)$. As $\int_0^\pi\widehat z\,d\varphi=0$, it follows from (P) that
+\[
+\frac1\pi\int_0^\pi A_\theta\,\widehat z\,d\varphi\ \ge\ N(z):=-\frac1\pi\int_0^\pi\bigl(U(\rho,\sqrt X\cos\varphi)-L(\rho)\bigr)\,(\widehat z)_-\,d\varphi .
+\]
+So it is enough to find multipliers, $\mu\ge-1$, and a number $t>0$ such that for all $(\rho,X)\in\Omega$ with $X>0$ and all unit vectors $n\in\R^2$
+\[
+l_0+N(z_0)+\frac{(1+\mu)(\rho-1)^2}X\ge t,\qquad l_n+N(z_n)\ge t,\qquad l_d+N(z_d)\ge t,\tag{Q}
+\]
+where $l_n$, $z_n$ belong to the entry $\langle\ell n,n\rangle$ of the matrix $\ell$. Indeed, as $Q\ge0$, (I) and (Q) give $t\int X\,d\sigma\le0$, and $\rho$ is constant.
+
+If $K$ is not smooth, one uses (I) for the bodies $K_j$ whose norms are mollifications of the norm of $K$ by rotations, with a mollification of $\rho-1$ in the place of $\rho-1$ in $k$ and $A_\theta$. The errors tend to $0$, since the integrals of $\operatorname{tr}Q$ and $\det Q$ over $S^2$ are bounded. The slopes of $K_j$ converge to slopes of $K$, and $A_\theta(\varphi)$ depends continuously on $(\theta,\varphi)$, since $\rho$ is Lipschitz. The three inequalities (Q) hold with a margin; so they remain true, with $\frac t2$ in the place of $t$, near $\Omega$ and for $L-\varepsilon$, $U+\varepsilon$ with a small $\varepsilon>0$. In the limit $\int X\,d\sigma\le0$ follows as before.
+
+\emph{Step 4 (upper planar bound).} For every symmetric convex curve $S$ of length $2\pi$, every $A_0\in S$, every slope $x$ of $S$ at $A_0$ and every $\lambda>0$
+\[
+a(S)\le\lambda\pi-2\rho_0\ln\Sigma(\lambda,x),\qquad\Sigma(\lambda,x)=\lambda\int_0^\pi e^{\lambda\sin m}\sin m\,dm+2\int_0^{|x|}\sinh\frac{\lambda\tau}{\sqrt{1+\tau^2}}\,d\tau .
+\]
+To see this, let $z$ be the distance from the line $\R A_0$. There is a symmetric convex $C^1$ curve $T$ whose half between $A_0$ and $-A_0$ consists of a segment of the supporting line of slope $x$, an arc with the curvature $\frac1{\lambda z}$, and a segment of the parallel supporting line at $-A_0$. Let $T(r)$ be its radial function and $\tan\zeta=T'/T$. Then $(\rho_S^2+\rho_S'^2)^{1/2}\ge\rho_S\cos\zeta+\rho_S'\sin\zeta$; integration over $0<r<\pi$ and an integration by parts give $\pi\ge\frac1\lambda\int_{\rm arc}\rho_S\frac{dr}{\sin r}$. In the sectors of the two segments $\rho_S\le T$. So $a(S)$ is at most $\lambda\pi$ plus an explicit integral that depends on $T$ only, and this integral is $-2\rho_0\ln\Sigma(\lambda,x)$. Let $U(\rho_0,x)$ be the smallest one of these bounds for $0.3\le\lambda\le4$.
+
+\emph{Step 5 (lower planar bound; first computation).} In the plane of $S$ we use the coordinates $z=\rho\sin r$, $s=\rho\cos r$, so $A_0=(0,\rho_0)$, and we write $p\times q=p_sq_z-p_zq_s$; this is positive if $q$ has the larger angle $r$. The half $\Gamma$ of $S\in\mathcal S(\rho_0)$ in $\{z\ge0\}$ is a convex arc of length $\pi$ from $A_0$ to $-A_0$, and $a(S)=a(\Gamma):=\int_0^\pi(\rho_S-\rho_0)\frac{dr}{\sin r}$. So for every $\lambda>0$
+\[
+a(S)\ge\lambda\pi-\sup F_\lambda,\qquad F_\lambda(\Gamma)=\lambda\cdot\text{length}(\Gamma)-a(\Gamma).
+\]
+Let $V^*\in S$ be a point with the largest norm $D$; by symmetry we may assume that its angle $r^*$ is in $[0,\frac\pi2]$. Then $\Gamma$ lies in the disc $\{|p|\le D\}$, contains $V^*$, passes above the point $P$ with the angle $w=r^*+\frac\pi2$ and the norm $\beta'=\max(\beta(D),\mu_*)$, and lies between the lines $s=-\rho_0-z$ and $s=\rho_0+(\rho_0^2/\mu_*^2-1)^{1/2}z$. We maximize $F_\lambda$ over all convex polygonal arcs from $A_0$ to $-A_0$ with these properties.
+
+\emph{The extremal arcs.} Let $V$ be a corner and $e_1,e_2$ the edges before and after it. If $V$ moves on a line with a direction $d$ such that $d_z\ge0$, $d\times e_1\ge0$, $d\times e_2\ge0$, then $F_\lambda$ is strictly convex. An example is the ray from $0$ through~$V$, or one of the two lines if $V$ lies on it. So at a maximum a corner $V\ne V^*$ with $|V|<D$ is either $P$ or an end of an edge $E$ that has $P$ in its interior. In the second case the conditions of first and second order for movements of $V$ along $E$ show that $V$ lies on the line $s=-\rho_0-z$, and the next corner is $-A_0$. The edge $E$ itself does not lie on this line: otherwise $V$ could be moved along the line in both directions, $P$ would stay on $E$, and for $d=(d_z,d_s)=(1,-1)/\sqrt2$ we have $d_z>0$, $d\times e_2=0$, $d\times e_1>0$, so that $F_\lambda$ would be strictly convex. Hence all corners lie on the circle $|p|=D$, except possibly $P$, or $P$ and one corner $V=(\zeta,-\rho_0-\zeta)$ between $P$ and $-A_0$. In the last case $F_\lambda$ is convex in $\zeta$ if $P$ is kept as a vertex; so its value is at most the larger one of the value for any larger number $\zeta$ and the value without the corner $V$.
+
+\emph{Reduction to finitely many arcs.} Let $\rho_0$, $D$, $r^*$ vary in small intervals. If the angles of the corners are fixed, then $F_\lambda$ is convex in $\rho_0$ and in $D$, so only the ends of the intervals of $\rho_0$ and $D$ matter. The angles are moved to the points of a finite set. As a function of the angle $r$ of one corner, $F_\lambda$ has a second derivative $\ge-C$ with an explicit $C$: an edge of length $\ell$ contributes $\frac\lambda4\ell$ to $C$, and the contributions of the two edges to $-a''$ are at least $\min(0,s_--s)/\sin^2r$ for the neighbour $(z_-,s_-)$ with the smaller angle and at least $\min(0,s-s_+)/\sin^2r$ for the neighbour $(z_+,s_+)$ with the larger angle. So a movement within an interval of length $\delta$ costs at most $C\delta^2/8$. For edges between two corners on the circle the length is an explicit function of the difference of the angles, and the error is computed directly. One case needs a further remark: if $\zeta$ has been enlarged, then $V=(\zeta,-\rho_0-\zeta)$ can have a smaller angle than $P$. In this case the contribution of the edge $PV$ for a movement of $P$ still satisfies the bound above, or it is at least $-|P\times V|/z(P)\ge-\zeta|\cot w|\ge-\beta'/\sin w$, because $V$ lies in the disc, so that $\zeta\le\frac12\bigl((2D^2-\rho_0^2)^{1/2}-\rho_0\bigr)<0.53<\beta'$; this number is included in $C$. For arcs with corners in the finite set the maximum of $F_\lambda$ is computed by dynamic programming.
+
+\emph{Result.} (P) holds with a function $L$ that is linear between $33$ nodes; for example $L(0.7)\approx0.33$, $L(0.9)\approx-0.52$, $L(1)\approx-1.07$, $L(1.1)\approx-1.64$, $L(1.2)\approx-2.19$. (A numerical search suggests that the infimum of $a(S)$ is larger than $L(\rho_0)$ by at least $0.04$ for all $\rho_0$.) The program works in double precision with explicit bounds for all discretization and rounding errors; it treats $291$ intervals of $\rho_0$, and the smallest slack is $0.0010$. Two other programs confirm the bound; one of them uses ball arithmetic and a different argument for the movement of the angles.
+
+\emph{Step 6 (the inequalities (Q); second computation).} The multipliers are polynomials in $\ln\rho$ (of degree $4$ for $h$ and of degree $3$ for the other functions) and, for $F_1$, $F_2$, in $\frac X{1+X}$ (of degree $4$). Together with $\mu=0.2737\ldots$ they are given by $66$ decimal numbers, which were found by linear programming. How they were found does not matter: (Q) is a statement on explicit functions on the compact set $\Omega$. It was proved by interval arithmetic with directed rounding for $t=0.002$, in the stronger form with $L-0.02$ in the place of $L$ ($3588$ rectangles). Two other programs confirm (Q) for $L$ itself, with smaller values of $t$. \qed
+
+\smallskip\noindent\emph{Two further proofs.} Two further complete proofs were worked out, independently of each other and without knowledge of the multipliers, planar bounds and programs above. They have the same structure (I), (P), (Q), but they use other multipliers ($84$ and $46$ numbers), some of which belong to derivatives of functions of the component of $v$ orthogonal to $C_u$, and other lower planar bounds: $\Gamma$ is divided at the axis $s=0$, the corners of an extremal arc between $\pm A_0$ and this axis are moved to the boundary of a fixed region, and a few corners are sufficient. Their computations use interval arithmetic with outward rounding.
+
+\smallskip\noindent\emph{Proof of the Corollary.} Let $c$ be the common perimeter. By the Main Theorem every section of $K$ by a three-dimensional subspace is a ball, and its radius is $\frac c{2\pi}$. So $\rho_K\equiv\frac c{2\pi}$. \qed
 
 \smallskip\noindent\emph{Proof of Theorem~1.} The second statement follows from the first one, applied in all $(i+1)$-dimensional subspaces. Let $S=S^{n-1}$, $m=n-1$, $M=n-2$, $S_u=S\cap u^\perp$, $\omega$ the measure of $S_u$, $R$ the Funk transform (integration over $S_u$), $\mathcal Cb(\theta)=\frac12\int_S|\langle\theta,u\rangle|b(u)\,d\sigma(u)$, $\rho_K=e^y$, $p=e^{-y}$, $v=\nabla y$, $X=|v|^2$, and let $v_u$ be the part of $v$ orthogonal to $u$. The surface area of $K\cap u^\perp$ is $s_K(u)=\int_{S_u}e^{My}(1+|v_u|^2)^{1/2}d\theta$. We may assume that $s_K\equiv\omega$ and $|y|\le\varepsilon$; then $|v|\le C\sqrt\varepsilon$. For $w=\mathcal Cb$ one has $\int_{S_\theta}u\otimes u\,b(u)\,du=\nabla^2w+wg$ on $\theta^\perp$ ($g$ the metric), so $R=(\Delta+m)\mathcal C$. In (1) and (2) one replaces the norm of $K$ by its mollifications by rotations, which are again norms; all constants are uniform, and only first derivatives of $y$ remain in the limit.
 
@@ -209,9 +279,9 @@ Indeed the right side minus the left side is $2\mu^2+\mu\,b(v)+a(v)$ with $b(v)=
 
 \emph{(c)} By (a) and (b), $K=B$. The second part of the theorem follows by compactness from Step~1, the first part and Theorem~1, since limits of zonoids are zonoids. \qed
 
-\noindent So an origin-symmetric convex body $K\subset\R^3$ with $\mathrm{per}_K\equiv2\pi$ is the ball $B$ as soon as $\operatorname{avg}\rho_K^{-1}\ge1+\frac12\operatorname{avg}|\nabla\log\rho_K|^2$. For a general convex body with $\mathrm{per}_K\equiv2\pi$ only this inequality is missing.
+\noindent So an origin-symmetric convex body $K\subset\R^3$ with $\mathrm{per}_K\equiv2\pi$ is the ball $B$ as soon as $\operatorname{avg}\rho_K^{-1}\ge1+\frac12\operatorname{avg}|\nabla\log\rho_K|^2$. For a general convex body with $\mathrm{per}_K\equiv2\pi$ we know this inequality only as a consequence of the Main Theorem.
 
-\smallskip\noindent\emph{Credits.} Theorems~1--3 are new as far as we can tell. For Theorem~1: analytic deformations of the ball in all dimensions are due to Rusu \cite[Theorem~7]{Rus08}. In the proof of Theorem~2 the gain of half a derivative is a standard fact (compare (i) below). Step~2 there is of the same kind as an estimate of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used
+\smallskip\noindent\emph{Credits.} The Main Theorem, its corollary and Theorems~1--3 are new as far as we can tell. The tools in the proof of the Main Theorem are standard: inversion of the Funk transform, null Lagrangians, calibrations, linear programming for the choice of the multipliers, interval arithmetic. For Theorem~1: analytic deformations of the ball in all dimensions are due to Rusu \cite[Theorem~7]{Rus08}. In the proof of Theorem~2 the gain of half a derivative is a standard fact (compare (i) below). Step~2 there is of the same kind as an estimate of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S6]{ANRY21}, who used
 convexity to bound the difference of the support function and the radial function of a body near the ball by the maximal function, and answered in this way the local form of the fifth and the eighth problem of Busemann and Petty; there the equation gains smoothness on high frequencies, here it does not, and
 the small constant of Step~5 takes the place of this gain. Blow-up together with a Liouville theorem is a standard method for elliptic equations; instead of the last part of Step~5 one can use the theorem of J\"orgens on entire solutions of $\det D^2\Phi=1$. For Theorem~3: integration against the generating measure of the polar body is a standard device for the Busemann--Petty problem and its variants;
 the equivalence of the two descriptions of the class is classical \cite{Bol69,Kol05}, and by a theorem of Minkowski the bodies of Theorem~3 are the polar projection bodies.
@@ -230,15 +300,15 @@ with $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$ and all central sections
 \end{itemize}
 \noindent Statements (i), (iii) and the convex case of (ii) are new as far as we can tell.
 
-\smallskip\noindent\emph{What remains open.} (1) The question itself, for a convex body that is neither close to a ball nor close to the polar of a zonoid. (2) The same question in $\R^n$, $n\ge4$, for bodies that are not close to a ball. (3) Whether two origin-symmetric convex bodies in $\R^3$ with equal section perimeters coincide if both are close to
-$B$ in the Hausdorff metric only; for bodies far from the ball the answer is no (problem N115).
+\smallskip\noindent\emph{What remains open.} (1) The same question for sections by hyperplanes in $\R^n$, $n\ge4$, and more generally by $i$-dimensional subspaces, $3\le i<n$: is an origin-symmetric convex body a ball if all these sections have the same surface area? Only the case of bodies close to a ball is settled (Theorem~1). (2) Whether two origin-symmetric convex bodies in $\R^3$ with equal section perimeters coincide if both are close to
+$B$ in the Hausdorff metric only; for bodies far from the ball the answer is no (problem N115). (3) Star bodies in $\R^3$ with a $C^1$ radial function that are neither convex nor bodies of revolution nor $C^2$-close to a ball; for Lipschitz radial functions the answer is different, see~(iii). (4) A proof of the Main Theorem without computer, and a quantitative version of it.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\raggedright Audit records: \texttt{targets/central-section-perimeters-3/AUDIT.md} (Theorems 1 and 3: two independent proofs each; Theorem~2: the proof above, checked line by line by a second reader, and another proof of the second inequality if $\mathrm{per}_{K_2}-\mathrm{per}_{K_1}$ is small in $C^4$),
+{\raggedright Audit records: \texttt{targets/central-section-perimeters-3/AUDIT.md} (Main Theorem: part~4, with the list of the files that contain the complete proof, the two further proofs, the $66$ multipliers, the table of $L$, all programs and their outputs; Theorems 1 and 3: two independent proofs each; Theorem~2: the proof above, checked line by line by a second reader, and another proof of the second inequality if $\mathrm{per}_{K_2}-\mathrm{per}_{K_1}$ is small in $C^4$),
 \texttt{targets/central-section-perimeters/AUDIT.md} (earlier results, shared with problem N115).\par}
 \noindent Paper with complete proofs of Theorems~1--3 and of the earlier results: Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}
-(\texttt{paper/central-section-perimeters/main.pdf}, version~2, 24~pp.; paper final, passed two independent paper audits). Theorems 1, 2 and~3 have the same numbers there. The proof of Theorem~1 in the paper is a second one, different from the proof above.
+(\texttt{paper/central-section-perimeters/main.pdf}, version~2, 24~pp.; paper final, passed two independent paper audits). Theorems 1, 2 and~3 have the same numbers there. The proof of Theorem~1 in the paper is a second one, different from the proof above. (The paper was finished before the Main Theorem was proved and still lists the question for general convex bodies as open.)
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small

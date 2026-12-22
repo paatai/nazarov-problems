@@ -1,0 +1,47 @@
+n = 5;  C_n-constants: M_n = 1.53960, Y_n = 0.81468 ; joint moments (A_p, l_p): {1: [(-1.226148768753598, 0.25), (-1.1736405007529642, 0.2), (-1.1157167024500685, 0.15000000000000002), (-1.1157167024500685, 0.15000000000000002)], 8: [(-8.128333287957002, 11.0), (-6.240794746830389, 9.25), (-4.211754643765204, 7.45), (-2.3245818033896137, 5.8500000000000005)], 12: [(-41.583735546527556, 51.900000000000006), (-41.583735546527556, 51.900000000000006), (-41.23796457499215, 51.6), (-30.17645710502145, 42.25)]}
+  near: lambda in [1.0000, 1.0100]  C = 14.346  1 - E F <= 0.00479  F + m1 Y >= 0.50 (x-1)^2: True   c, c' = [0.02833, 0.17494]
+  near: lambda in [1.0100, 1.0200]  C = 14.203  1 - E F <= 0.00942  F + m1 Y >= 0.50 (x-1)^2: True   c, c' = [0.02719, 0.1714]
+  near: lambda in [1.0200, 1.0300]  C = 14.133  1 - E F <= 0.01387  F + m1 Y >= 0.50 (x-1)^2: True   c, c' = [0.02616, 0.16809]
+  lambda in [1.0300, 1.0506]: empty 0.0013 0.0021 0.0017 0.0029 0.0070 0.0189 0.0437 empty
+  lambda in [1.0506, 1.0716]: empty empty 0.0027 0.0048 0.0098 0.0260 0.0604 empty
+  lambda in [1.0716, 1.0930]: empty empty 0.0054 0.0068 0.0125 0.0324 0.0765 empty
+  lambda in [1.0930, 1.1149]: empty empty 0.0091 0.0089 0.0159 0.0382 0.0922 empty
+  lambda in [1.1149, 1.1372]: empty empty 0.0132 0.0121 0.0195 0.0436 0.1076 empty
+  lambda in [1.1372, 1.1599]: empty empty 0.0178 0.0162 0.0233 0.0481 0.1234 empty
+  lambda in [1.1599, 1.1831]: empty empty 0.0231 0.0201 0.0264 0.0519 0.1406 empty
+  lambda in [1.1831, 1.2068]: empty empty 0.0284 0.0241 0.0295 0.0560 0.1598 empty
+  lambda in [1.2068, 1.2309]: empty empty 0.0333 0.0276 0.0319 0.0595 0.1835 empty
+  lambda in [1.2309, 1.2556]: empty empty 0.0381 0.0311 0.0342 0.0631 0.2157 empty
+  lambda in [1.2556, 1.2807]: empty empty 0.0425 0.0341 0.0358 0.0657 0.2663 empty
+  lambda in [1.2807, 1.3063]: empty empty empty 0.0366 0.0371 0.0687 0.3689 empty
+  lambda in [1.3063, 1.3324]: empty empty empty 0.0388 0.0383 0.0704 empty empty
+  lambda in [1.3324, 1.3591]: empty empty empty 0.0405 0.0385 0.0725 empty empty
+  lambda in [1.3591, 1.3862]: empty empty empty 0.0420 0.0390 0.0737 empty empty
+  lambda in [1.3862, 1.4140]: empty empty empty 0.0426 0.0388 0.0751 empty empty
+  lambda in [1.4140, 1.4422]: empty empty empty 0.0425 0.0377 0.0752 empty empty
+  lambda in [1.4422, 1.4711]: empty empty empty 0.0423 0.0367 0.0756 empty empty
+  lambda in [1.4711, 1.5005]: empty empty empty 0.0414 0.0354 0.0755 empty empty
+  lambda in [1.5005, 1.5305]: empty empty empty 0.0400 0.0332 0.0748 empty empty
+  lambda in [1.5305, 1.5611]: empty empty empty 0.0381 0.0308 0.0733 empty empty
+  lambda in [1.5611, 1.5924]: empty empty empty 0.0357 0.0279 0.0720 empty empty
+  lambda in [1.5924, 1.6242]: empty empty empty 0.0328 0.0244 0.0834 empty empty
+  lambda in [1.6242, 1.6567]: empty empty empty 0.0292 0.0210 0.1340 empty empty
+  lambda in [1.6567, 1.6898]: empty empty empty 0.0259 0.0168 0.3316 empty empty
+  lambda in [1.6898, 1.7236]: empty empty empty 0.0214 0.0132 empty empty empty
+  lambda in [1.7236, 1.7581]: empty empty empty 0.0164 0.0091 empty empty empty
+  lambda in [1.7581, 1.7933]: empty empty empty 0.0112 0.0047 empty empty empty
+  lambda in [1.7933, 1.8291]: empty empty empty 0.0056 0.0091 0.0121 empty empty empty
+  lambda in [1.8291, 1.8657]: empty empty empty 0.0014 0.0045 0.0069 empty empty empty
+  lambda in [1.8657, 1.9030]: empty empty empty 0.0041 0.0051 empty 0.0123 empty 0.0185 empty empty empty
+  lambda in [1.9030, 1.9411]: empty empty empty 0.0059 0.0206 0.0080 0.0209 0.0496 0.0984 empty empty empty
+  lambda in [1.9411, 1.9799]: empty empty empty 0.0038 0.0147 0.0044 0.0142 empty empty empty empty
+  lambda in [1.9799, 2.0195]: empty empty empty 0.0051 0.0083 0.0034 0.0084 empty empty empty empty
+  lambda in [2.0195, 2.0599]: empty empty empty 0.0155 empty 0.0037 empty empty empty empty
+  lambda in [2.0599, 2.1011]: empty empty empty 0.0062 empty empty empty empty
+  lambda in [2.1011, 2.1431]: empty empty empty empty empty empty empty empty
+  lambda in [2.1431, 2.1860]: empty empty empty empty empty empty empty empty
+  lambda in [2.1860, 2.2297]: empty empty empty empty empty empty empty empty
+  lambda in [2.2297, 2.2743]: empty empty empty empty empty empty empty empty
+  lambda in [2.2743, 2.3198]: empty empty empty empty empty empty empty empty
+  lambda in [2.3198, 2.3333]: empty empty empty empty empty empty empty empty
+n = 5: near cells 3, empty cells 222, cells with E F > 0: 133 (smallest certified lower bound 0.00125); 35488 intervals for polynomials, 165216 boxes for C; 52 s

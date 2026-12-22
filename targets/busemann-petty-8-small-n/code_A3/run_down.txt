@@ -1,0 +1,23 @@
+# Curated by Paata Ivanisvili
+# n = 6, unfinished work: cells below lambda = 1.40, with the broad effect and without tail cells (stopped by hand)
+# F: certified E F > 0; Fb: with the broad effect; D1: lower bound of D larger than the upper bound
+lam [1.3920,1.4000]: 8 cells closed {'D1': 4, 'F': 4} smallest certified E F 0.00360 5s
+lam [1.3820,1.3920]: 8 cells closed {'D1': 4, 'F': 4} smallest certified E F 0.00162 10s
+lam [1.3720,1.3820]: 8 cells closed {'D1': 4, 'F': 3, 'Fb': 1} smallest certified E F 0.00190 14s
+lam [1.3620,1.3720]: 8 cells closed {'D1': 4, 'F': 3, 'Fb': 1} smallest certified E F 0.00010 19s
+   not closed: lam [1.3520,1.3620] N [1.0838,1.0930] neg -0.00573
+lam [1.3570,1.3620]: 8 cells closed {'D1': 4, 'F': 3, 'Fb': 1} smallest certified E F 0.00117 40s
+lam [1.3505,1.3570]: 8 cells closed {'D1': 4, 'F': 2, 'Fb': 2} smallest certified E F 0.00101 50s
+   not closed: lam [1.3420,1.3505] N [1.0817,1.0906] neg -0.00549
+lam [1.3463,1.3505]: 8 cells closed {'D1': 4, 'F': 3, 'Fb': 1} smallest certified E F 0.00008 63s
+lam [1.3408,1.3463]: 8 cells closed {'F': 2, 'Fb': 3, 'D1': 3} smallest certified E F 0.00029 73s
+   not closed: lam [1.3336,1.3408] N [1.0799,1.0886] neg -0.00473
+lam [1.3372,1.3408]: 8 cells closed {'D1': 4, 'F': 2, 'Fb': 2} smallest certified E F 0.00025 94s
+   not closed: lam [1.3326,1.3372] N [1.0795,1.0881] neg -0.00262
+lam [1.3349,1.3372]: 8 cells closed {'D1': 4, 'F': 2, 'Fb': 2} smallest certified E F 0.00004 116s
+lam [1.3319,1.3349]: 8 cells closed {'F': 2, 'Fb': 3, 'D1': 3} smallest certified E F 0.00012 128s
+   not closed: lam [1.3280,1.3319] N [1.0786,1.0870] neg -0.00659
+lam [1.3299,1.3319]: 8 cells closed {'F': 2, 'Fb': 3, 'D1': 3} smallest certified E F 0.00173 149s
+   not closed: lam [1.3274,1.3299] N [1.0867,1.0950] neg -0.00232
+lam [1.3286,1.3299]: 8 cells closed {'F': 3, 'Fb': 2, 'D1': 3} smallest certified E F 0.00011 172s
+lam [1.3270,1.3286]: 8 cells closed {'F': 2, 'Fb': 3, 'D1': 3} smallest certified E F 0.00003 186s

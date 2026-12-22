@@ -128,3 +128,16 @@ So the number of data is at most (K/M)^2 * 128^{3nM/K+2} * 2^{6nM/K+1} * (16K^2)
 \emph{The critical case in brief.} If $\mathbb P(\omega_0=\max\Theta)=p_c$, then up to an exponentially small probability maximal paths consist almost only of sites with the maximal weight. In a box in which the path $\pi$ is open, compare it with the other open fillings with the same end points. If there is another one with at least as many sites, we get a second maximal path (the end of the path pays). Otherwise replace a short segment of $\pi$ by a longer corridor
 that has no contact with the rest of $\pi$ and contains a symmetric $5\times5$ room. Every filling in the new environment uses the corridor completely or not at all, so the longest fillings are exactly the two versions of the changed path. A multi-valued map shows that uniqueness in most boxes has probability $e^{-cn}$, with $c$ independent of the size of the boxes. The corridors exist because at $p_c$ sites on long open paths have density $0$:
 roll a disc along $\pi$; many touching points must lie close to each other along $\pi$, and at every touching point there is an entrance without contact to other parts of $\pi$.
+
+---
+
+## Errata after the checks (added at the recording, 22 December 2026, 13:35 PT)
+
+The text above is the audited version (md5 87353f72cd738fde4072f773f58c72aa). Hostile audit A4 (`audit_hostile_A4.md`): Claims J, K VALID, Claim I VALID with F1-F3. Two blind reconstructions of level 1 (`blind_reconstruction_A4.md` and `code_blind_A4/REPORT.md`): all statements VALID, with own proofs. No statement changes. Read the text with these corrections.
+
+- **F1 (Lemma 6.1, Step 3, the room D; a gap in the text).** The condition "a straight piece of 12 sites that belongs to an edge of the tree and has distance >= 20 from u and u'" is not enough: before it reaches u, the path from c can run parallel to Gamma at distance 2, and then D contains sites of this path (example: `code_audit_A4/room_conflict_example.py`). Replace this sentence by:
+  *On the arc choose a straight piece of 12 sites that belongs to an edge of the tree and has distance >= 110 from xi and xi' (R is large, and only boundedly many sites of Gamma are closer), and let D be the 5 x 5 square whose middle row consists of the sites number 4 to 8 of this piece.*
+  The two connecting paths lie within distance 101 of xi and xi', so D is not next to them; the other parts of Gamma have distance >= 3 from D. Nothing else changes.
+- **F2 (Section 6, the bound a(t) <= Ct^(-eta)).** Reference for site percolation on Z^2: H. Kesten, Scaling relations for 2D-percolation, Comm. Math. Phys. 109 (1987), 109-156, (2.15) to (2.19). See also X. Zeng, arXiv:1309.2273, Theorem 1.1. Both blind reconstructions contain a derivation.
+- **F3 (Lemma 6.1, Step 1, dX is connected with diagonals).** The component X can be infinite. Proof in the plane: X and its complement are connected, so the lattice edges between them are crossed by one simple closed curve on the dual lattice. Two successive edges of this curve are sides of one unit square, so their end points in X are equal or neighbours with diagonals.
+- **Remarks.** Sections 9.2 and 9.3 (p slightly above p_c; d >= 3) are remarks; they were not checked and are not recorded as results.

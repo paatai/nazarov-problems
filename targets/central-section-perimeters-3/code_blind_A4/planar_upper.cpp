@@ -1,4 +1,4 @@
-// Rigorous upper bounds for A(M), blind_reconstruction_A4.md, Section 4 (Proposition 2). Interval arithmetic: iv.hpp.
+// Rigorous upper bounds for A(M), blind_reconstruction_A4.md, Section 5 (Proposition 2). Interval arithmetic: iv.hpp.
 // Certificate for a cell of rho0 and a cell of the slope q of a support line at P0: kap>0, direction alpha, T1<0, jump at t=0 (t=log tan(r/2)); psi piecewise linear in t with
 //   -dpsi/dt >= kap/cos(zeta), zeta=psi+r, psi(T1)=alpha, psi(T2)=alpha-pi.   Then A <= U = (pi-J*r2)/kap - rho0*log(4 (sinh(-T1)-q)(sinh(T2)+q)),  J = drop of sin(zeta) at t=0 (>=0).
 // U is affine in rho0 and convex in q, so the values at the corners of a cell bound U by bilinear interpolation. Output: table of node values (maximum over the adjacent cells).

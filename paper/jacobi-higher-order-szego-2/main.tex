@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A Jacobi counterpart of Simon's higher-order Szego conjecture, II: zeros of multiplicity at most four},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={A Jacobi counterpart of Simon's higher-order Szego conjecture, II: zeros of higher multiplicity},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}[section]
@@ -53,14 +53,14 @@
 
 \begin{document}
 
-\title[A Jacobi counterpart of Simon's conjecture, II]{A Jacobi counterpart of Simon's\\ higher-order Szeg\H{o} conjecture, II:\\ zeros of multiplicity at most four}
+\title[A Jacobi counterpart of Simon's conjecture, II]{A Jacobi counterpart of Simon's\\ higher-order Szeg\H{o} conjecture, II:\\ zeros of higher multiplicity}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 47B36, 42C05; Secondary 39A70, 47A56}
 \keywords{Jacobi matrix, sum rule, higher-order Szeg\H{o} theorem, Verblunsky coefficients, critical point, block Jacobi matrix, Geronimus relations}
 
 \begin{abstract}
-For a polynomial $A\ge0$, Nazarov, Peherstorfer, Volberg and Yuditskii proved a sum rule for Jacobi matrices $J$ whose spectral side $\Lambda_A(J)$ is the Killip--Simon functional with the additional weight $A$. They expected that $\Lambda_A(J)<\infty$ has a characterization in the spirit of Simon's higher-order Szeg\H{o} conjecture for the unit circle, in which a quadratic condition on the perturbation $\ddj$ of the free matrix plays an important role. We find the exact condition for all $J$ if $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$: $\ddj\in\ell^6$, the quadratic condition holds for $\ddj-B(\ddj)$ with an explicit quadratic expression $B$ of finite range, and, if $A$ has double zeros as well, one additional $\ell^4$ condition holds. The proof starts on the unit circle. We show there that Lukic's modification of Simon's conjecture is true for all complex Verblunsky coefficients if the critical points have multiplicities at most $2$; by known examples it is false in general if multiplicity $3$ is allowed. For the weights whose zeros are those of the Chebyshev polynomials $T_m$ (multiplicity $4$) and $U_m$ (multiplicity $2$) we give a second form of the condition, a convergent series of nonnegative local terms. It follows from a two-sided estimate of a trace functional for block Jacobi matrices.
+For a polynomial $A\ge0$, Nazarov, Peherstorfer, Volberg and Yuditskii proved a sum rule for Jacobi matrices $J$ whose spectral side $\Lambda_A(J)$ is the Killip--Simon functional with the additional weight $A$. They expected that $\Lambda_A(J)<\infty$ has a characterization in the spirit of Simon's higher-order Szeg\H{o} conjecture for the unit circle, in which a quadratic condition on the perturbation $\ddj$ of the free matrix plays an important role. We find the exact condition for all $J$ if $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$: $\ddj\in\ell^6$, the quadratic condition holds for $\ddj-B(\ddj)$ with an explicit quadratic expression $B$ of finite range, and, if $A$ has double zeros as well, one additional $\ell^4$ condition holds. If $A(\pm2)\ne0$ and $\ddj\in\ell^6$, we find the exact condition for zeros of arbitrary multiplicity in $(-2,2)$. The proof starts on the unit circle. We show there that Lukic's modification of Simon's conjecture is true for all complex Verblunsky coefficients if the critical points have multiplicities at most $2$; by known examples it is false in general if multiplicity $3$ is allowed. For coefficients in $\ell^6$ it is true for all multiplicities, and here $\ell^6$ cannot be replaced by the intersection of the spaces $\ell^p$, $p>6$. For the weights whose zeros are those of the Chebyshev polynomials $T_m$ (multiplicity $4$) and $U_m$ (multiplicity $2$) we give a second form of the condition, a convergent series of nonnegative local terms. It follows from a two-sided estimate of a trace functional for block Jacobi matrices.
 \end{abstract}
 
 \maketitle
@@ -93,7 +93,7 @@ Here and below $(Sx)_j=x_{j+1}$. The numbers $\theta_k$ are called \emph{critica
 \alpha=\sum_{k=1}^K\beta^{(k)}\quad\text{with}\quad(S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2\ \text{ and }\ \beta^{(k)}\in\ell^{2m_k+2}\quad\text{for all }k .
 \end{equation}
 
-So the question is which explicit conditions on $\ddj$ are equivalent to $\Lambda_A(J)<\infty$. This is the second of two papers about it. The first one \cite{I} settles the case in which all zeros of $A$ in $[-2,2]$ are double: then the condition is the quadratic one together with $\ddj\in\ell^4$. It also shows that for a zero of multiplicity at least $4$ in $(-2,2)$, apart from one exceptional configuration of the zeros of $A$, no condition that consists of the quadratic one and $\ddj\in\ell^r$ is exact, and it gives the exact condition if $0$ is the only zero and has multiplicity $4$. Here we find the exact condition if $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$.
+So the question is which explicit conditions on $\ddj$ are equivalent to $\Lambda_A(J)<\infty$. This is the second of two papers about it. The first one \cite{I} settles the case in which all zeros of $A$ in $[-2,2]$ are double: then the condition is the quadratic one together with $\ddj\in\ell^4$. It also shows that for a zero of multiplicity at least $4$ in $(-2,2)$, apart from one exceptional configuration of the zeros of $A$, no condition that consists of the quadratic one and $\ddj\in\ell^r$ is exact, and it gives the exact condition if $0$ is the only zero and has multiplicity $4$. Here we find the exact condition if $A(\pm2)\ne0$ and all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$. If $A(\pm2)\ne0$ and $\ddj\in\ell^6$, we also find it for zeros of arbitrary multiplicity in $(-2,2)$.
 
 \subsection{Results for the unit circle}
 \begin{theorem}\label{thm:circle}
@@ -105,7 +105,7 @@ Let $\theta_1,\dots,\theta_K\in\R/2\pi\Z$ be distinct, $K\ge1$, and let $m_k\in\
 \end{enumerate}
 \end{theorem}
 
-The equivalence of (ii) and (iii) is elementary; conditions of this kind that are equivalent to \eqref{eq:lukic}, for all multiplicities, are in \cite[Section~2]{BSZ}. By the theorem, Lukic's modified conjecture is true if all multiplicities are at most $2$. If all $m_k$ are $1$, the last product in (iii) is $1$, and (iii) is the right side of \eqref{eq:simon}. The same holds if all $m_k$ are $2$, because then the last condition follows from the second one. If both multiplicities occur, the right side of \eqref{eq:simon} is necessary but not sufficient: for $\alpha_n=(n+2)^{-1/5}e^{-i\theta_kn}$ with $m_k=1$ it holds, but the last condition in (iii) does not. If multiplicity $3$ is allowed, then the equivalence of (i) and (ii) is false in general. This is due to Yan \cite{Yan26} (unrefereed preprint), who disproves one direction; by \cite[Theorem~6]{I} both directions fail, also for real coefficients.
+The equivalence of (ii) and (iii) is elementary; conditions of this kind that are equivalent to \eqref{eq:lukic}, for all multiplicities, are in \cite[Section~2]{BSZ}. By the theorem, Lukic's modified conjecture is true if all multiplicities are at most $2$. If all $m_k$ are $1$, the last product in (iii) is $1$, and (iii) is the right side of \eqref{eq:simon}. The same holds if all $m_k$ are $2$, because then the last condition follows from the second one. If both multiplicities occur, the right side of \eqref{eq:simon} is necessary but not sufficient: for $\alpha_n=(n+2)^{-1/5}e^{-i\theta_kn}$ with $m_k=1$ it holds, but the last condition in (iii) does not. If multiplicity $3$ is allowed, then the equivalence of (i) and (ii) is false in general. This is due to Yan \cite{Yan26} (unrefereed preprint), who disproves one direction; by \cite[Theorem~6]{I} both directions fail, also for real coefficients. For $\alpha\in\ell^6$ the equivalence holds for all multiplicities; see Theorem~\ref{thm:circle6}.
 
 \subsection{Results for Jacobi matrices}\label{ss:line}
 Let $A\ge0$ be a polynomial with $A(2)\ne0$ and $A(-2)\ne0$ whose zeros in $[-2,2]$ are $2\cos\theta_1,\dots,2\cos\theta_K$, $K\ge1$, $0<\theta_k<\pi$, with the multiplicities $2m_k$, $m_k\in\{1,2\}$. (Real zeros of $A$ have even multiplicity.) Put $\Omega=\{\pm\theta_1,\dots,\pm\theta_K\}$, $m_{\pm\theta_k}=m_k$ and
@@ -168,6 +168,8 @@ Let $A$ be as in Theorem~\ref{thm:line}. Then $\Lambda_A(J(\alpha))<\infty$ if a
 
 This was proved in \cite[Theorem~5]{I} for $\alpha$ of bounded variation modulo a period.
 
+In Section~\ref{s:l6} the multiplicities are arbitrary, but we assume that the coefficients are in $\ell^6$. Then Lukic's modified conjecture is true (Theorem~\ref{thm:circle6}), and $\ell^6$ cannot be replaced by the intersection of all $\ell^p$, $p>6$ (Proposition~\ref{prop:sharp6}). If $A(\pm2)\ne0$ and $\ddj\in\ell^6$, then $\Lambda_A(J)<\infty$ if and only if two conditions as in Theorem~\ref{thm:line}(iii) hold for $\ddj-B_R(\ddj)$, where $B_R$ is again an explicit quadratic expression of finite range (Theorem~\ref{thm:line6}). For $A=x^6$ we write the condition in terms of $p_n$ and $q_n$ (Corollary~\ref{cor:x6}).
+
 \subsection{Block Jacobi matrices}
 Let $m\ge1$, and let $A_i,B_i$, $i\in\Z$, be real symmetric $m\times m$ matrices such that $A_i$ is positive definite and $A_i=I$, $B_i=0$ for all but finitely many $i$. Let $G$ be the block Jacobi matrix
 \[
@@ -215,23 +217,25 @@ If $A,\tilde A\ge0$ are polynomials and $\tilde A\le CA$ in a neighbourhood of $
 
 \emph{Jacobi matrices.} Before \cite{I}, conditions without a priori assumptions on the coefficients were known for $A=1$ \cite{KS}, for $A=x^2$ (Laptev, Naboko and Safronov \cite[Theorem~1.2]{LNS}), for $A=U_l^2$ \cite[Theorem~6.4]{NPVY}, and for $A=(4-x^2)^2$ and compact $J-J_0$ (Kupin \cite[Theorem~0.1]{Ku04}). In these cases all zeros in $[-2,2]$ are double. Further references are in \cite{I}. The use of $T_m(J)$, and of polynomials of $J$ that are block Jacobi matrices in general, goes back to \cite[Section~6]{NPVY} and to Damanik, Killip and Simon \cite{DKS}. The sum rule for block Jacobi matrices with $A=1$ is \cite[Theorem~10.1]{DKS}; for other proofs and for operator-valued coefficients see \cite{GNR} and the unrefereed preprint \cite{Mi}.
 
-As far as we know, the following is new: Theorem~\ref{thm:circle} apart from the cases just listed, Theorem~\ref{thm:line} if $A$ has a zero of multiplicity $4$, apart from \cite[Theorem~3]{I}, Corollary~\ref{cor:one} for $c\ne0$, Corollary~\ref{cor:real} in this generality, and Theorems~\ref{thm:block} and \ref{thm:second}.
+As far as we know, the following is new: Theorem~\ref{thm:circle} apart from the cases just listed, Theorem~\ref{thm:line} if $A$ has a zero of multiplicity $4$, apart from \cite[Theorem~3]{I}, Corollary~\ref{cor:one} for $c\ne0$, Corollary~\ref{cor:real} in this generality, and Theorems~\ref{thm:block} and \ref{thm:second}. For the results of Section~\ref{s:l6} see the end of Section~\ref{ss:l6results}.
 
 \subsection{Idea of the proofs}
 \emph{The circle.} For a finitely supported sequence $\alpha$ let $H(\alpha)=\int W\log|\fra|^2\frac{d\theta}{2\pi}\ge0$, where $W$ is the weight and $\fra$ is the diagonal entry of the product of the transfer matrices. By the Schur algorithm $H(\alpha)$ is a sum of local terms, and only terms of even degree occur. The quartic part has a closed symbol, which is a second difference of $W$ (Lemma~\ref{lem:quartic}). We split a small $\alpha$ into waves $\beta_k$ with frequencies near the critical points and a rest $v$. The formula for the symbol shows that in the quartic part waves at different critical points do not interact up to small terms, even if there are resonances, and that the contribution of each $\beta_k$ is nonnegative. The part that is linear in $v$ is removed by completing the square, and then a sextic form in the amplitudes remains. To bound it from below we freeze the amplitudes. For periodic $\alpha$ the mean of the local terms is an integral of $W$ against the Lyapunov exponent, and a wave of amplitude $t$ at $\theta_k$ makes the exponent of size $t$ on an interval of length of order $t$ around $\theta_k$. This gives the lower bound $2w_k|\zeta_k|^6$ for the amplitude $\zeta_k$ at a critical point with $W(\theta)\sim w_k(\theta-\theta_k)^4$ (Lemma~\ref{lem:frozen}). (Test sequences were used for such purposes in \cite{Lu16} for one critical point, and in \cite{I}.) The result is a two-sided estimate of $H(\alpha)$ for small $\alpha$ (Proposition~\ref{prop:two}), and Theorem~\ref{thm:circle} follows by truncation.
 
 \emph{Jacobi matrices.} The relations \eqref{eq:ger} define a map $\Gamma$ from real sequences $\alpha$ on $\Z$ to coefficient sequences, and $H_A(\Gamma(\alpha))=\frac12H(\alpha)$ for the weight $W_A(\theta)=4\sin^2\!\theta\,A(2\cos\theta)$. Since $A(\pm2)\ne0$, this weight has at $0$ and $\pi$ zeros of multiplicity $1$ only. The quadratic part of $\Gamma$, written in terms of its linear part, is the expression $B$. Not every $x$ is of the form $\Gamma(\alpha)$, but every small $x$ is $\Gamma(\alpha)+r$, where $\alpha$ has no frequencies near $0$ and $\pi$ and $r$ has only such frequencies. There $A$ does not vanish, so $H_A$ controls $\|r\|_2$. The mixed terms are small. To see this we differentiate the identity $H_A\circ\Gamma=\frac12H$ and find that the symbols of the relevant terms vanish at the resonances (Lemma~\ref{lem:mixed}). Eigenvalues outside $[-2,2]$ need no separate treatment.
 
+\emph{Coefficients in $\ell^6$.} Here the terms of degree at least $6$ are bounded, and no frozen waves are needed. If all four frequencies are near the same critical point of multiplicity $m$, then the symbol of the quartic part has a zero of order at least $2m-2$. So for $m\ge2$ a slow wave contributes sums of products of four of its derivatives, of total order at least $2m-2$. By an inequality of Gagliardo and Nirenberg they are at most a small multiple of the quadratic part of $H$ plus a constant that depends on the $\ell^6$ norm. On the line the quadratic part of $\Gamma$ has to be expressed by $\ddj$, up to a sequence in $\ell^2$. For zeros of $A$ of multiplicity at least $6$ we invert the linear part of $\Gamma$ not only at the points of $\Omega$, but together with some derivatives of its symbol. This is the role of $R$ in Theorem~\ref{thm:line6}.
+
 \emph{Block matrices.} The functional $F(G)$ is the trace of a cubic polynomial of $G^2-2$ plus a logarithm. Its part of second order is exactly half the sum of $|X_i|^2+|Y_i|^2+|Z_i|^2$. We count orders: $A_i-I$ and $B_i$ are in $\ell^6$, the matrices $h_i,k_i,\mu_i$ in $\ell^3$, and $X_i,Y_i,Z_i$ in $\ell^2$. Up to small terms the cubic part is a sum of squares if it is written with the complex matrices $B_i\pm2\sqrt{-1}\,(A_i-I)$.
 
 \subsection{What is open}\label{ss:open}
 Together with \cite[Theorem~1]{I}, Theorem~\ref{thm:line} settles the question for all $A$ whose zeros in $[-2,2]$ are double, and for all $A$ with $A(\pm2)\ne0$ whose zeros in $(-2,2)$ have multiplicity at most $4$. For the other weights the problem of characterizing $\Lambda_A(J)<\infty$ for all $J\in\cJ$ is open. They are of two kinds.
 
-(1) \emph{$A$ has a zero of multiplicity at least $6$ in $(-2,2)$.} On the circle this corresponds to a critical point of multiplicity at least $3$. Then products of three slowly varying waves need not be in $\ell^2$, so terms of degree three have to be taken into account, and the decomposition \eqref{eq:lukic} is in general neither sufficient nor necessary \cite[Theorem~6]{I}. For matrices $J(\alpha)$, for zeros of multiplicity at most $6$ in $(-2,2)$ and at most $2$ at $\pm2$, and for $\alpha$ of bounded variation modulo a period, one has to add an explicit cubic term to \eqref{eq:lukic}, and then the condition is exact \cite[Theorem~5]{I}. It is not known whether this is so for all $\alpha$, and for multiplicities larger than $6$ we do not have a precise conjecture.
+(1) \emph{$A$ has a zero of multiplicity at least $6$ in $(-2,2)$.} On the circle this corresponds to a critical point of multiplicity at least $3$. If $A(\pm2)\ne0$, the case $\ddj\in\ell^6$ is settled by Theorem~\ref{thm:line6}. If $\ddj\notin\ell^6$, then products of three slowly varying waves need not be in $\ell^2$, so terms of degree three have to be taken into account, and the decomposition \eqref{eq:lukic} is in general neither sufficient nor necessary \cite[Theorem~6]{I}. For matrices $J(\alpha)$, for zeros of multiplicity at most $6$ in $(-2,2)$ and at most $2$ at $\pm2$, and for $\alpha$ of bounded variation modulo a period, one has to add an explicit cubic term to \eqref{eq:lukic}, and then the condition is exact \cite[Theorem~5]{I}. It is not known whether this is so for all $\alpha$, and for multiplicities larger than $6$ we do not have a precise conjecture.
 
 (2) \emph{$A(2)A(-2)=0$, and some zero of $A$ in $[-2,2]$ has multiplicity at least $4$.} Then $0$ or $\pi$ is a critical point of $W_A$ of multiplicity at least $3$, the part $r$ of $\ddj$ no longer decouples, and our method does not apply. This includes zeros of multiplicity at least $4$ at $\pm2$, and also a zero of multiplicity $4$ in $(-2,2)$ together with a double zero at $2$.
 
-For every $A$ the condition is known if $\ddj\in\ell^4$, if the first differences of $p_n$ and $q_n$ are in $\ell^2$, and if the coefficients are of bounded variation modulo a period \cite[Theorem~1(a), Proposition~7.2 and Theorem~4]{I}. If $A(\pm2)\ne0$, it is also known for all $J$ with $\ddj\in\ell^6$, for zeros of every multiplicity in $(-2,2)$ \cite[Theorem~15]{N149}.
+For every $A$ the condition is known if $\ddj\in\ell^4$, if the first differences of $p_n$ and $q_n$ are in $\ell^2$, and if the coefficients are of bounded variation modulo a period \cite[Theorem~1(a), Proposition~7.2 and Theorem~4]{I}. If $A(\pm2)\ne0$, it is also known for all $J$ with $\ddj\in\ell^6$, for zeros of every multiplicity in $(-2,2)$, by Theorem~\ref{thm:line6}.
 
 \section{The functional on the circle}\label{s:circle}
 
@@ -719,6 +723,271 @@ For $c=0$ we have $y_{2n}=2(p_n-1)+\frac14q_n^2$ and $y_{2n+1}=q_n$. If the cond
 By Lemma~\ref{lem:ger} $\Lambda_A(J(\alpha))<\infty$ if and only if $\int W_A\log w\,d\theta>-\infty$. The quotient of $W_A$ and of the product in Theorem~\ref{thm:circle}(i) for the critical points in the corollary is continuous and positive. As $\log^+w\le w$ is integrable, the two integrals are finite or $-\infty$ together, and Theorem~\ref{thm:circle} gives the claim.
 \end{proof}
 
+\section{Coefficients in \texorpdfstring{$\ell^6$}{l6} and zeros of arbitrary multiplicity}\label{s:l6}
+
+\subsection{Results}\label{ss:l6results}
+In this section the multiplicities are arbitrary, but the coefficients are assumed to be in $\ell^6$. For the multiplicities in Theorems~\ref{thm:circle} and \ref{thm:line} this is no restriction, because there $\alpha\in\ell^6$ and $\ddj\in\ell^6$ are necessary. The point of the assumption is that all terms of degree at least $6$ in the functionals become bounded. So only the quadratic and the quartic part matter, and the results of Section~\ref{s:frozen} are not needed. An empty product is $1$.
+
+\begin{theorem}\label{thm:circle6}
+Let $\theta_1,\dots,\theta_K\in\T$ be distinct, $K\ge1$, and let $m_1,\dots,m_K\ge1$ be integers. Let $w$ and $\alpha$ belong to a probability measure on the unit circle as in Theorem~\ref{thm:circle}, and let $\alpha\in\ell^6$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] $\int\prod_{k=1}^K\bigl(1-\cos(\theta-\theta_k)\bigr)^{m_k}\log w(\theta)\,d\theta>-\infty$.
+\item[(ii)] $\alpha$ has a decomposition \eqref{eq:lukic}.
+\item[(iii)] $\prod_{k=1}^K(S-e^{-i\theta_k})^{m_k}\alpha\in\ell^2\ $ and $\ \prod_{m_k\ge2}(S-e^{-i\theta_k})^{m_k}\alpha\in\ell^4$.
+\end{enumerate}
+\end{theorem}
+
+So Lukic's modified conjecture is true for $\alpha\in\ell^6$. The next proposition shows that $\ell^6$ cannot be replaced by the intersection of all $\ell^p$, $p>6$.
+
+\begin{proposition}\label{prop:sharp6}
+Let $0<c_0<\frac12$, and let $\alpha_n=2c_0(n+1)^{-1/6}\cos\frac{\pi n}4$ for $n\ge0$. Let $w$ belong to the measure with the Verblunsky coefficients $\alpha$, as in Theorem~\ref{thm:circle}. Then $\alpha\in\ell^p$ for all $p>6$, and $\alpha$ has a decomposition \eqref{eq:lukic} for the critical points $\frac\pi4$ and $-\frac\pi4$, both with multiplicity $3$, but
+\[
+\int\bigl(1-\cos(\theta-\tfrac\pi4)\bigr)^3\bigl(1-\cos(\theta+\tfrac\pi4)\bigr)^3\log w(\theta)\,d\theta=-\infty .
+\]
+\end{proposition}
+
+For small $c_0$ this is also contained in \cite[Theorem~6(a)]{I}, with $A=(x-\sqrt2)^6$ and $s=\frac16$, because $4\sin^2\!\theta\,A(2\cos\theta)$ is at most $256$ times the weight in the proposition; we give a direct proof. The example is close to that of Yan \cite{Yan26}. Up to a rotation of the circle and a constant factor of modulus $1$ he has the same critical points and the same sequence with the exponent $\frac3{20}$ in place of $\frac16$, and he remarks that the exponent must be at most $\frac16$. The converse implication fails as well. Let $A$ and $\alpha'$ be as in \cite[Theorem~6(a)]{I}, with the exponent $s=\frac16$. Then $\alpha'\in\ell^p$ for all $p>6$, the integral in (i) is finite for the weight $4\sin^2\!\theta\,A(2\cos\theta)$, but $\alpha'$ has no decomposition \eqref{eq:lukic} for the critical points of this weight.
+
+Now let $A\ge0$ be a polynomial with $A(\pm2)\ne0$ whose zeros in $[-2,2]$ are $2\cos\theta_1,\dots,2\cos\theta_K$, $K\ge1$, $0<\theta_k<\pi$, with the multiplicities $2m_k$, where $m_k\ge1$ are arbitrary integers. Let $\Omega$, $m_\omega$ and $b$ be defined as in Section~\ref{ss:line}, and let
+\[
+b_{\ge2}(z)=\prod_{\omega\in\Omega,\,m_\omega\ge2}(z-e^{i\omega})^{m_\omega} .
+\]
+The expression $B$ in \eqref{eq:B} uses only the values of certain symbols at the points of $\Omega$. If $m_\omega\ge3$, then the product of a slowly varying amplitude and its first difference need not be in $\ell^2$, and we also take derivatives of the symbols into account. Let $R(z)=\sum_k\rho_kz^k$ be a Laurent polynomial with real coefficients such that
+\begin{equation}\label{eq:R}
+(z^{-1}-z^{-3})R(z)-1\quad\text{has a zero of order at least }\tfrac12m_\omega\text{ at }z=e^{i\omega},\text{ for every }\omega\in\Omega .
+\end{equation}
+Such $R$ exist. Indeed, $z^{-1}-z^{-3}\ne0$ at the points $e^{i\omega}$, so by Hermite interpolation there is a polynomial with complex coefficients and this property. Since $\Omega=-\Omega$ and $m_{-\omega}=m_\omega$, the polynomial with the conjugate coefficients has the property as well, and so has the mean of the two. For a real sequence $x$ let $u=R(S)x$, that is, $u_j=\sum_k\rho_kx_{j+k}$, and
+\begin{equation}\label{eq:BR}
+B_R(x)_j=-u_{j-2}^2-\tfrac14(u_{j-1}+u_{j-3})^2\ \text{ for even }j,\qquad B_R(x)_j=-u_{j-2}\,(u_{j-1}+u_{j-3})\ \text{ for odd }j .
+\end{equation}
+
+\begin{theorem}\label{thm:line6}
+Let $A$ and $R$ be as above, and let $J$ be a half-line Jacobi matrix with $\ddj\in\ell^6$. Then $J\in\cJ$, and $\Lambda_A(J)<\infty$ if and only if
+\[
+b(S)\bigl(\ddj-B_R(\ddj)\bigr)\in\ell^2\qquad\text{and}\qquad b_{\ge2}(S)\bigl(\ddj-B_R(\ddj)\bigr)\in\ell^4 .
+\]
+\end{theorem}
+
+In particular the condition does not depend on the choice of $R$. Since $B_R(\ddj)\in\ell^3$ for $\ddj\in\ell^6$, the second part of it is equivalent to $b_{\ge2}(S)\,\ddj\in\ell^4$. (In the same way the last condition in Theorem~\ref{thm:line}(iii) can be replaced by $b_2(S)\,\ddj\in\ell^4$.) If all $m_\omega$ are at most $2$, then \eqref{eq:R} concerns only the values of $R$ at the points $e^{i\omega}$; in this case we have the condition of Theorem~\ref{thm:line}, in a different form. If $\ddj\in\ell^4$, then $B_R(\ddj)\in\ell^2$, and the condition is \eqref{eq:r2}, as in \cite[Theorem~1(a)]{I}.
+
+\begin{corollary}\label{cor:x6}
+Let $0$ be the only zero of $A$ in $[-2,2]$, with multiplicity $6$; for example $A=x^6$. Let $\ddj\in\ell^6$ and, for $n\ge2$,
+\[
+y_{2n}=2(p_n-1)+\tfrac1{16}\bigl((q_n-q_{n-1})^2+(p_{n+1}-p_{n-1})^2\bigr),\qquad y_{2n+1}=q_n+\tfrac18(p_{n+1}-p_n)(q_{n+1}-q_{n-1}) .
+\]
+Then $\Lambda_A(J)<\infty$ if and only if $\ y_j+3y_{j+2}+3y_{j+4}+y_{j+6}\in\ell^2$.
+\end{corollary}
+
+\emph{Known results.} If all multiplicities are at most $2$, Theorem~\ref{thm:circle6} is contained in Theorem~\ref{thm:circle}; the earlier results in this case are listed in the introduction. For $\alpha\in\ell^4$ and all multiplicities it is due to Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ}. For $\alpha\in\ell^6$ the preprint \cite[Theorem~5.9]{Du} contains it for all even weights that have at $\theta=0$ a critical point of multiplicity at least $2$, under the additional assumption $(S-1)\alpha\in\ell^3$. For one critical point the equivalence of (i) and (ii) is known, also for $\alpha\notin\ell^6$, if $(S-e^{-i\theta_1})\alpha\in\ell^2$ \cite[Theorem~1.1]{Lu16}; the implication (ii)$\,\Rightarrow\,$(i) holds without any assumption on $\alpha$ \cite[Theorem~4]{Yan18}, and the converse is claimed in the unrefereed preprint \cite{Pi}. The equivalence of (ii) and (iii) is in substance contained in \cite[Theorem~2.1]{Lu13} and \cite[Theorems~2.1 and 2.4]{BSZ}. As far as we know, Theorem~\ref{thm:circle6} is new if at least one multiplicity is at least $3$, apart from these cases, and Theorem~\ref{thm:line6} is new if $A$ has a zero of multiplicity at least $6$.
+
+\subsection{An interpolation inequality}
+Let $\Delta=S-1$.
+
+\begin{lemma}\label{lem:gn}
+Let $m\ge1$ and $\frac1{p_i}=\frac16+\frac i{3m}$ for $0\le i\le m$. There is a constant $C$, depending only on $m$, such that
+\begin{equation}\label{eq:gn}
+\|\Delta^i\zeta\|_{p_i}\le C\,\|\zeta\|_6^{1-i/m}\,\|\Delta^m\zeta\|_2^{i/m}\qquad(0\le i\le m,\ \zeta\in\ell^2(\Z)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $p_0=6$ and $p_m=2$. Let $N_i=\|\Delta^i\zeta\|_{p_i}$. These numbers are finite, and we may assume $\zeta\ne0$; then they are positive. We claim that $N_i^2\le C_1N_{i-1}N_{i+1}$ for $1\le i\le m-1$. Let $a=\Delta^{i-1}\zeta$, $p=p_i>2$ and $g_n=|\Delta a_n|^{p-2}\,\overline{\Delta a_n}$. Then
+\[
+\sum_n|\Delta a_n|^p=\sum_na_n(g_{n-1}-g_n),\qquad|g_{n-1}-g_n|\le(p-1)\max(|\Delta a_{n-1}|,|\Delta a_n|)^{p-2}\,|\Delta^2a_{n-1}| .
+\]
+Since $\frac1{p_{i-1}}+\frac1{p_{i+1}}=\frac2p$, H\"older's inequality with the exponents $p_{i-1}$, $\frac p{p-2}$, $p_{i+1}$ gives $N_i^p\le C_1N_{i-1}N_i^{p-2}N_{i+1}$. This is the claim. We may assume $C_1\ge1$. Then $\log N_i-\frac12i(m-i)\log C_1$ is a convex function of $i\in\{0,\dots,m\}$, so it is at most $(1-\frac im)\log N_0+\frac im\log N_m$.
+\end{proof}
+
+This is a discrete form of an inequality of Gagliardo and Nirenberg; for similar statements see \cite[Theorem~2.5]{BSZ} and \cite[Lemma~6]{Yan18}. For $m=2$, $i=1$ it is \eqref{eq:interp}, up to the constant.
+
+\subsection{The two-sided estimate on the circle}\label{ss:two6}
+In the rest of this section a \emph{weight} is a trigonometric polynomial $W\ge0$ that has at least one zero and whose zeros $\theta_1,\dots,\theta_K$ have orders $2m_k$ with arbitrary $m_k\ge1$. As before $\theta_k$ is of type $m_k$ and $W(\theta_k+x)=w_kx^{2m_k}+O(|x|^{2m_k+1})$, $w_k>0$. The following parts of Sections~\ref{s:circle} and \ref{s:slow} do not use the assumption $m_k\le2$, and we use them for these weights: the expansion \eqref{eq:taylor}, Lemma~\ref{lem:trunc}, Lemma~\ref{lem:quartic}, the facts (a)--(c) in Section~\ref{ss:forms}, and in Lemma~\ref{lem:orders} the cases (K1), (K2) and the case (K3) for $m_k=1$. In the case (K3), all four indices equal to $k$, we have for every $m_k$
+\begin{equation}\label{eq:K3}
+\kappa_4\ \text{ has order at least }2m_k-2\text{ at }x=0 .
+\end{equation}
+Indeed, by the proof of Lemma~\ref{lem:orders} we have $8\kappa_4=\sum_iW(\varphi_i)+uu'\cot\frac u2\cot\frac{u'}2\int_0^1\!\int_0^1W''(\varphi_c-tu-t'u')\,dt\,dt'$, and $W''$ has a zero of order $2m_k-2$ at $\theta_k$.
+
+Let $\delta_0$, $P_k$, $\beta_k=P_k\alpha$, $v=\alpha-\sum_k\beta_k$ and $\partial$ be as in Section~\ref{s:slow}, and let
+\[
+\cD^*(\alpha)=\sum_k\|\partial^{m_k}\beta_k\|_2^2+\sum_{m_k=1}\|\beta_k\|_4^4+\|v\|_2^2 .
+\]
+
+\begin{proposition}\label{prop:two6}
+If $\delta_0$ is small enough, then there are $\delta>0$ and $0<c<C$, depending on $W$ and $\delta_0$, and for every $\lambda<\infty$ a number $C(\lambda)$, such that
+\[
+c\,\cD^*(\alpha)-C(\lambda)\le H(\alpha)\le C\,\cD^*(\alpha)+C(\lambda)
+\]
+for all $\alpha\in\ell^2(\Z)$ with $\|\alpha\|_\infty\le\delta$ and $\|\alpha\|_6\le\lambda$.
+\end{proposition}
+
+\begin{proof}
+Let $\delta_0$ be so small that the arcs $|\varphi-\theta_k|\le2\delta_0$ are disjoint and that (b) applies to all quadruples of critical points. The constants may depend on $\delta_0$. Let $\|\alpha\|_\infty\le\delta\le\frac12$ and $\|\alpha\|_6\le\lambda$. The sup norms of the $\beta_k$ and of $v$ are at most $C\delta$, and their $\ell^6$ norms are at most $C\lambda$. We use that $\|\partial^{i+j}\beta_k\|_p\le C\|\partial^i\beta_k\|_p$ for $i,j\ge0$ and $1\le p\le\infty$. Put $\cD_2=\sum_k\|\partial^{m_k}\beta_k\|_2^2+\|v\|_2^2$.
+
+\emph{Degree $2$.} At every point $\varphi$ at most one of the numbers $\hat\beta_k(\varphi)$ is not $0$, and it and $\hat v(\varphi)$ are nonnegative multiples of $\hat\alpha(\varphi)$ whose sum is $\hat\alpha(\varphi)$. So $\sum_k|\hat\beta_k|^2+|\hat v|^2\le|\hat\alpha|^2\le2\bigl(\sum_k|\hat\beta_k|^2+|\hat v|^2\bigr)$. Since $W$ is comparable to $|\varphi-\theta_k|^{2m_k}$ on the support of $\hat\beta_k$ and has a positive lower bound on the support of $\hat v$, we get $c_1\cD_2\le\ang{W\alpha,\alpha}\le C\cD_2$.
+
+\emph{Degree at least $6$.} By \eqref{eq:taylor} $|H_6(\alpha)|+|R_8(\alpha)|\le C\|\alpha\|_6^6\le C\lambda^6$.
+
+\emph{Degree $4$.} We claim that for every $\varepsilon\in(0,1)$
+\begin{equation}\label{eq:H46}
+\Bigl|H_4(\alpha)-\sum_{m_k=1}w_k\|\beta_k\|_4^4\Bigr|\le(\varepsilon+C\delta^2)\,\cD_2+C(\varepsilon,\lambda).
+\end{equation}
+We insert $\alpha=\sum_k\beta_k+v$. The terms with at least two factors $v$ are at most $C\delta^2\|v\|_2^2$. The terms with one factor $v$ are at most $C\|v\|_2\lambda^3$, by (a) with the exponents $2,6,6,6$. A term with four factors $\beta$ vanishes if the quadruple of the critical points is not resonant. For the resonant quadruples there are the following cases.
+
+In the cases (K1) and (K2) the term is by (b) a sum of terms in which one of the factors is $\partial^j\beta_k$ with $j\ge m_k$ and the other three are derivatives of some $\beta_l$. For (K2) note that one of two nonnegative integers with the sum $2m_k-1$ is at least $m_k$. By (a) these terms are at most $C\|\partial^{m_k}\beta_k\|_2\lambda^3$. The same holds in the case (K3) with $m_k=1$ for the error that we make when we replace $\kappa_4$ by its value $w_k$ at the quadruple, and this value gives $w_k\|\beta_k\|_4^4$.
+
+Let all four factors be $\beta_k$ and $m=m_k\ge2$. By \eqref{eq:K3} and (b) the term is a sum of terms with the factors $\partial^{j_1}\beta_k,\dots,\partial^{j_4}\beta_k$, where $j_1+\dots+j_4=2m-2$. If one of the $j_i$ is at least $m$, we estimate as before. Otherwise we use Lemma~\ref{lem:gn} for $\zeta_n=e^{i\theta_kn}\beta_k(n)$. By (c) it gives $\|\partial^j\beta_k\|_{p_j}\le C\|\beta_k\|_6^{1-j/m}\|\partial^m\beta_k\|_2^{j/m}$ for $0\le j\le m$. Since $m\ge2$,
+\[
+\sum_{i=1}^4\frac1{p_{j_i}}=\frac46+\frac{2m-2}{3m}=\frac43-\frac2{3m}\ge1 .
+\]
+So (a) applies, and the term is at most
+\[
+C\prod_{i=1}^4\|\partial^{j_i}\beta_k\|_{p_{j_i}}\le C\,\lambda^{2+2/m}\,\|\partial^m\beta_k\|_2^{2-2/m} .
+\]
+The exponent of $\|\partial^m\beta_k\|_2$ is less than $2$. So all terms that we have estimated, except those with two factors $v$, are at most $\varepsilon\cD_2+C(\varepsilon,\lambda)$ by Young's inequality. Their number depends only on $W$, and \eqref{eq:H46} follows.
+
+\emph{Conclusion.} Take $\varepsilon=\frac14c_1$ in \eqref{eq:H46}, and let $\delta$ be so small that $C\delta^2\le\frac14c_1$. Then $H(\alpha)\ge\frac12c_1\cD_2+\sum_{m_k=1}w_k\|\beta_k\|_4^4-C(\lambda)$. The upper bound follows from the same estimates.
+\end{proof}
+
+\begin{lemma}\label{lem:upper6}
+Let $W$ be a weight and $\delta$ as in Proposition~\ref{prop:two6}. Let $\alpha=(\alpha_n)_{n\ge0}\in\ell^6$ have a decomposition \eqref{eq:lukic} for the critical points of $W$, and let $|\alpha_n|\le\delta$ for $n\ge n_0$. Then $\sup_NH(\alpha\one_{[n_0,N)})<\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma_k=\beta^{(k)}\one_{[n_0,N)}$, so that $\alpha^{(N)}:=\alpha\one_{[n_0,N)}=\sum_k\gamma_k$. As in the proof of Lemma~\ref{lem:upper}, the $\ell^2$ norms of $(S-e^{-i\theta_k})^{m_k}\gamma_k$, of $P_l\gamma_k$ for $l\ne k$, and of $(1-\sum_lP_l)\gamma_k$ are bounded uniformly in $N$, and so is $\|\gamma_k\|_4$ if $m_k=1$. Hence $\cD^*(\alpha^{(N)})$ is bounded. Since $\|\alpha^{(N)}\|_6\le\|\alpha\|_6$, Proposition~\ref{prop:two6} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circle6}]
+The product $W$ in (i) is a weight, and $\alpha_n\to0$ because $\alpha\in\ell^6$.
+
+(i)$\,\Rightarrow\,$(ii). Choose $\delta_0,\delta$ as in Proposition~\ref{prop:two6} and $n_0$ with $|\alpha_n|\le\delta$ for $n\ge n_0$. By Lemma~\ref{lem:trunc} and Proposition~\ref{prop:two6} with $\lambda=\|\alpha\|_6$ the numbers $\cD^*(\alpha\one_{[n_0,N)})$ are bounded. Let $\beta^{(k)}=P_k(\alpha\one_{[n_0,\infty)})$. As in the proof of Theorem~\ref{thm:circle}, Fatou's lemma gives $(S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2$, $\beta^{(k)}\in\ell^4$ if $m_k=1$, and $\alpha\one_{[n_0,\infty)}-\sum_k\beta^{(k)}\in\ell^2$. If $m_k\ge2$, then $\beta^{(k)}\in\ell^6\subset\ell^{2m_k+2}$. We restrict these sequences to $n\ge0$ and add $\alpha-\sum_k\beta^{(k)}\in\ell^2$ to $\beta^{(1)}$.
+
+(ii)$\,\Rightarrow\,$(i). This follows from Lemmas~\ref{lem:upper6} and \ref{lem:trunc}.
+
+(ii)$\,\Rightarrow\,$(iii). The first product in (iii) maps each $\beta^{(k)}$ to $\ell^2$. The second one maps $\beta^{(k)}$ to $\ell^2$ if $m_k\ge2$, and to $\ell^4$ if $m_k=1$.
+
+(iii)$\,\Rightarrow\,$(ii). Let $\pi,\pi_k,c_k$ be as in the proof of Theorem~\ref{thm:circle} and $\beta^{(k)}=c_k(S)\pi_k(S)\alpha$. Then $\sum_k\beta^{(k)}=\alpha$, $\beta^{(k)}\in\ell^6$ and $(S-e^{-i\theta_k})^{m_k}\beta^{(k)}=c_k(S)\pi(S)\alpha\in\ell^2$. If $m_k\ge2$, then $\ell^6\subset\ell^{2m_k+2}$. If $m_k=1$, then $\pi_k$ is divisible by $\prod_{m_l\ge2}(z-e^{-i\theta_l})^{m_l}$, and $\beta^{(k)}\in\ell^4$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp6}]
+Let $a_n=c_0(n+1)^{-1/6}$. Clearly $\alpha\in\ell^p$ for $p>6$. Let $\beta^{(\pm)}_n=a_ne^{\mp i\pi n/4}$ belong to the critical points $\pm\frac\pi4$. Then $\alpha=\beta^{(+)}+\beta^{(-)}$, $\beta^{(\pm)}\in\ell^8$, and $|(S-e^{\mp i\pi/4})^3\beta^{(\pm)}_n|=|\Delta^3a_n|\le Cn^{-19/6}$ for $n\ge1$. So this is a decomposition \eqref{eq:lukic}.
+
+Let $W(\theta)=\bigl(1-\cos(\theta-\frac\pi4)\bigr)^3\bigl(1-\cos(\theta+\frac\pi4)\bigr)^3$. This is a weight with the critical points $\pm\frac\pi4$ of type $3$, and $W(\pm\frac{3\pi}4)=8$. For a sequence $\alpha$ of period $8$ with $|\alpha_n|<1$ let $\bar H(\alpha)=\frac18\sum_{n=0}^7h(\alpha_n,\dots,\alpha_{n+M})$, where $h$ belongs to $W$. Since $H(\alpha\one_{[0,8N)})=8N\,\bar H(\alpha)+O(1)$ as $N\to\infty$, \eqref{eq:Hint} gives $\bar H(\alpha)\ge0$. We apply this to
+\[
+\alpha^t_n=2t\cos\tfrac{\pi n}4+2t^3v\cos\tfrac{3\pi n}4 ,\qquad v\in\R,
+\]
+and let $t\to0$. As in Section~\ref{s:frozen} we expand $\bar H(\alpha^t)$ by \eqref{eq:taylor}. The terms of order $t^2$ vanish because $W(\pm\frac\pi4)=0$, and those of order $t^4$ vanish because $\kappa_4=0$ at all resonant quadruples of critical points of type at least $2$, by (K1), (K2) and \eqref{eq:K3}. The terms of order $t^6$ are the following. $H_6$ gives a number $k_6$ that does not depend on $v$. $H_2$ gives $v^2\bigl(W(\frac{3\pi}4)+W(-\frac{3\pi}4)\bigr)=16v^2$. $H_4$ gives the values of $\kappa_4$ at the resonant quadruples with one frequency $\tau=\pm\frac{3\pi}4$ and three frequencies $\pm\frac\pi4$. For $\tau=\frac{3\pi}4$ the other frequency in the same pair must be $-\frac\pi4$, and the frequencies in the other pair must be $\frac\pi4,\frac\pi4$. By \eqref{eq:kappa} $\kappa_4=\frac14W(\tau)=2$ there. There are four places for $\tau$ and two values of $\tau$, so we get $16v$. Hence
+\[
+0\le\lim_{t\to0}t^{-6}\bar H(\alpha^t)=k_6+16(v^2+v)\qquad\text{for all }v\in\R,
+\]
+and $v=-\frac12$ gives $k_6\ge4$.
+
+Now let $\alpha$ be the sequence of the proposition, let $n_0$ be large and $\alpha^{(N)}=\alpha\one_{[n_0,N)}$. Apart from boundedly many bounded terms, $H(\alpha^{(N)})$ is the sum of $h(\alpha_n,\dots,\alpha_{n+M})$ over $n_0\le n<N$. For $j=1,2,3$ let $h_{2j}$ be the part of degree $2j$ of $h$. Since $a_{n+i}-a_n=O(n^{-7/6})$ for $0\le i\le M$,
+\[
+h_{2j}(\alpha_n,\dots,\alpha_{n+M})=a_n^{2j}\pi_{2j}(n)+O\bigl(a_n^{2j-1}n^{-7/6}\bigr),
+\]
+where $\pi_{2j}(n)$ is the value of $h_{2j}$ for the sequence $2\cos\frac{\pi n}4$. The functions $\pi_2,\pi_4,\pi_6$ have the period $8$ and the means $0,0,k_6$, as we have just seen. The errors are summable. Since $a_n^{2j}$ is decreasing, the sums of $a_n^{2j}(\pi_{2j}(n)-\text{mean})$ over $n_0\le n<N$ are bounded in $N$. The terms of degree at least $8$ are $O(n^{-8/6})$. Hence $H(\alpha^{(N)})=k_6c_0^6\log N+O(1)\to\infty$, and Lemma~\ref{lem:trunc} shows that the integral is $-\infty$.
+\end{proof}
+
+\subsection{The lower bound on the line}
+From here on $A$ and $R$ are as in Theorem~\ref{thm:line6}. As in Sections~\ref{s:line}--\ref{s:proofline} we describe multipliers by their action on $e^{i\varphi j}$. The function $W_A(\theta)=4\sin^2\!\theta\,A(2\cos\theta)$ is a weight; its critical points are the $\omega\in\Omega$, of type $m_\omega$, and $0$ and $\pi$, of type $1$. Let $\beta_\omega$, $\varepsilon_1$, $\psi$ and $\cG=\cG_1+\cG_2+\cdots$ be as in Section~\ref{s:lower}. Lemma~\ref{lem:split} and the relation \eqref{eq:g2} hold with the same proofs. The map in the proof of Lemma~\ref{lem:split} is a contraction also in the norm of $\ell^6$. So we have in addition
+\begin{equation}\label{eq:split6}
+\|\alpha\|_6\le C\|x\|_6 .
+\end{equation}
+
+\begin{lemma}\label{lem:mixed6}
+Let $\delta_0\le\frac14\varepsilon_1$ be small, and let $\cD^*(\alpha)$ be formed with $W_A$ and $\delta_0$. There are $\delta_3,C>0$ such that for all real $\alpha,r\in\ell^2(\Z)$ with $\|\alpha\|_\infty\le\delta_3$, for which $\alpha$ has no frequencies in $\dist(\varphi,\pi\Z)\le\varepsilon_1$ and $r$ has only frequencies in $\dist(\varphi,\pi\Z)\le2\varepsilon_1$,
+\[
+|\ang{\cG(\alpha)-\cG_1(\alpha),r}|\le C\bigl(\|\alpha\|_\infty\,\cD^*(\alpha)^{1/2}+\|\alpha\|_6^3\bigr)\|r\|_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The entries of $\sum_{i\ge3}\cG_i(\alpha)$ are at most $C\sum_{|i|\le C}|\alpha_{j+i}|^3$, so the $\ell^2$ norm of this sequence is at most $C\|\alpha\|_6^3$. It remains to consider $\ang{\cG_2(\alpha),r}$. The components of $\alpha$ at $0$ and $\pi$ vanish, so $\alpha=\sum_{\omega\in\Omega}\beta_\omega+v$. The terms with a factor $v$ are at most $C\|\alpha\|_\infty\|v\|_2\|r\|_2$. The terms with $\beta_{\omega_1}$ and $\beta_{\omega_2}$ vanish if $\omega_1+\omega_2\notin\pi\Z$, by the choice of $\varepsilon_1$ and $\delta_0$.
+
+Let $\omega_1+\omega_2\in\pi\Z$, $m_i=m_{\omega_i}$ and $\varphi_i=\omega_i+x_i$, $i=1,2$. We claim that near this point the symbol $g_2$ of $\ang{\cG_2(\alpha),r}$ has the form
+\begin{equation}\label{eq:g26}
+g_2=x_1^{m_1}f_1+x_2^{m_2}f_2\qquad\text{with real-analytic }f_1,f_2 .
+\end{equation}
+In \eqref{eq:g2} we have $s(\varphi_3)=(x_1+x_2)\cdot(\text{analytic, not }0)$ and $A(2\cos\varphi_i)=x_i^{2m_i}\cdot(\text{analytic})$. So $(x_1+x_2)g_2=x_1^{2m_1}h_1+x_2^{2m_2}h_2$ with real-analytic $h_1,h_2$. Let $g_2=\sum_{i,j\ge0}g_{ij}x_1^ix_2^j$, and $g_{ij}=0$ if $i<0$ or $j<0$. Comparing the coefficients of $x_1^ix_2^{j+1}$ we get
+\[
+g_{i-1,j+1}+g_{i,j}=0\qquad\text{for }0\le i\le2m_1-1,\ 0\le j\le2m_2-2 .
+\]
+By induction on $i$ this gives $g_{ij}=0$ for $i\le2m_1-1$ and $i+j\le2m_2-2$. By symmetry $g_{ij}=0$ for $j\le2m_2-1$ and $i+j\le2m_1-2$. If $i\le m_1-1$ and $j\le m_2-1$, then $i+j\le m_1+m_2-2\le2\max(m_1,m_2)-2$, so one of the two statements gives $g_{ij}=0$. This proves \eqref{eq:g26}.
+
+By (b), \eqref{eq:g26} and (a) with the exponents $2,\infty,2$ the term is at most
+\[
+C\bigl(\|\partial^{m_1}\beta_{\omega_1}\|_2\|\beta_{\omega_2}\|_\infty+\|\beta_{\omega_1}\|_\infty\|\partial^{m_2}\beta_{\omega_2}\|_2\bigr)\|r\|_2\le C\|\alpha\|_\infty\,\cD^*(\alpha)^{1/2}\|r\|_2 .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:lower6}
+There are $\delta_0,\delta,c>0$, and for every $\lambda<\infty$ a number $C(\lambda)$, such that for all real $x\in\ell^2(\Z)$ with $\|x\|_\infty\le\delta$ and $\|x\|_6\le\lambda$ and for $\alpha,r$ as in Lemma~\ref{lem:split}
+\[
+H_A(x)\ge c\,\bigl(\cD^*(\alpha)+\|r\|_2^2\bigr)-C(\lambda),
+\]
+where $\cD^*(\alpha)$ is formed with $W_A$ and $\delta_0$.
+\end{proposition}
+
+\begin{proof}
+As in the proof of Proposition~\ref{prop:lower},
+\[
+H_A(x)\ge\tfrac12H_{W_A}(\alpha)+\ang{\cG(\alpha),r}+\tfrac12\ang{A(J_0)r,r}-C\delta\|r\|_2^2 ,\qquad\ang{\cG_1(\alpha),r}\ge0,\qquad\ang{A(J_0)r,r}\ge c\|r\|_2^2 .
+\]
+By \eqref{eq:split6} $\|\alpha\|_6\le C\lambda$. So Proposition~\ref{prop:two6} for $W_A$ and Lemma~\ref{lem:mixed6} give, for a fixed small $\delta_0$,
+\[
+H_A(x)\ge c\,\cD^*(\alpha)+c\|r\|_2^2-C\bigl(\delta\,\cD^*(\alpha)^{1/2}+\lambda^3\bigr)\|r\|_2-C\delta\|r\|_2^2-C(\lambda),
+\]
+and the claim follows for small $\delta$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:line6} and of Corollary~\ref{cor:x6}}
+Let $\ddj\in\ell^6$. Then $p_n\to1$, $q_n\to0$, $J-J_0$ is compact, and $J\in\cJ$. For $\omega\in\Omega$ let $\cE_\omega$ be the set of the sequences $\xi\in\ell^{2m_\omega+2}(\Z)$ with $(S-e^{i\omega})^{m_\omega}\xi\in\ell^2$; in Section~\ref{s:proofline} we had the same definition for sequences on $\{0,1,\dots\}$. In this proof a \emph{family} is a collection $(\xi^{(\omega)})_{\omega\in\Omega}$ with $\xi^{(\omega)}\in\cE_\omega\cap\ell^6$ and $\xi^{(-\omega)}=\overline{\xi^{(\omega)}}$. We write $x\approx y$ if $x-y\in\ell^2$, and we use (F3) of Section~\ref{s:proofline}. By \eqref{eq:G12} and \eqref{eq:BR}
+\[
+B_R(x)=\Gamma_2(R(S)x) .
+\]
+So $B_R$ maps $\ell^6$ to $\ell^3$. If $\alpha\in\ell^6$ and $\|\alpha\|_\infty$ is small, then $\Gamma(\alpha)\approx\Gamma_1(\alpha)+\Gamma_2(\alpha)$, because the entries of $\Gamma_{\ge3}(\alpha)$ are bounded by local sums of $|\alpha|^3$.
+
+(G1) \emph{Let $\xi\in\cE_\omega\cap\ell^6$, and let $q$ be a Laurent polynomial. If $q$ has a zero of order at least $m_\omega$ at $e^{i\omega}$, then $q(S)\xi\in\ell^2$. If it has a zero of order at least $\frac12m_\omega$ there, then $q(S)\xi\in\ell^3$.} The first statement is clear. For the second one let $i$ be the smallest integer with $i\ge\frac12m_\omega$; so $i\le m_\omega$. Apply Lemma~\ref{lem:gn} with $m=m_\omega$ to $\zeta_j=e^{-i\omega j}\xi_j\one_{[-n,n)}(j)$. The right side is bounded as $n\to\infty$, because the truncation changes at most $2m_\omega$ terms of $\Delta^{m_\omega}\zeta$, and these are bounded. So $(S-e^{i\omega})^i\xi\in\ell^{p_i}$, and $\frac1{p_i}=\frac16+\frac i{3m_\omega}\ge\frac13$.
+
+(G2) \emph{Let $(\alpha^{(\omega)})$ be a family, $\alpha=\sum_\omega\alpha^{(\omega)}$, and let $u=\alpha+\rho$ with $\rho\in\ell^3$. Then $\Gamma_2(u)\approx\Gamma_2(\alpha)$. Moreover $R(S)\Gamma_1(\alpha)-\alpha\in\ell^3$.} The entries of $\Gamma_2(u)-\Gamma_2(\alpha)$ are sums of products of an entry of $\rho\in\ell^3$ and an entry of $u$ or $\alpha$, which are in $\ell^6$. The second statement follows from (G1) and \eqref{eq:R}, since $\Gamma_1=S^{-1}-S^{-3}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:line6}, necessity]
+Let $\Lambda_A(J)<\infty$. Let $\delta_0,\delta$ be as in Proposition~\ref{prop:lower6}, where $\delta$ may be taken as small as we need, and choose $n_0$ with $|\ddj_j|\le\delta$ for $j\ge2n_0$. By Lemma~\ref{lem:HA}(b) the numbers $H_A(x^{(n)})$ are bounded, and $\|x^{(n)}\|_6\le\|\ddj\|_6$. Let $x^{(n)}=\Gamma(\alpha^{(n)})+r^{(n)}$ as in Lemma~\ref{lem:split}. By Proposition~\ref{prop:lower6} and \eqref{eq:split6} the numbers $\cD^*(\alpha^{(n)})$, $\|r^{(n)}\|_2$ and $\|\alpha^{(n)}\|_6$ are bounded. As in the proof of Theorem~\ref{thm:line}, (i)$\,\Rightarrow\,$(ii), we pass to a subsequence with a pointwise limit $\alpha$ and use Fatou's lemma. The components of $\alpha$ satisfy $\beta_\omega\in\cE_\omega\cap\ell^6$ and $\beta_{-\omega}=\overline{\beta_\omega}$, and we have $v\in\ell^2$ and $r=\ddj\,\one_{[2n_0,\infty)}-\Gamma(\alpha)\in\ell^2$. (If $m_\omega\ge2$, then $\ell^6\subset\ell^{2m_\omega+2}$.) So $(\beta_\omega)$ is a family. Let $\alpha'=\alpha-v=\sum_\omega\beta_\omega$. Then
+\[
+\ddj\approx\Gamma(\alpha)\approx\Gamma(\alpha')\approx\Gamma_1(\alpha')+\Gamma_2(\alpha') .
+\]
+Since $\Gamma_2(\alpha')\in\ell^3$, we get $R(S)\,\ddj-\alpha'\in\ell^3$ and $B_R(\ddj)\approx\Gamma_2(\alpha')$ from (G2). Hence
+\[
+\ddj-B_R(\ddj)\approx\Gamma_1(\alpha')=\sum_\omega\Gamma_1(\beta_\omega) .
+\]
+The operator $b(S)$ maps each $\Gamma_1(\beta_\omega)$ to $\ell^2$, and $b_{\ge2}(S)$ maps it to $\ell^2$ if $m_\omega\ge2$ and to $\ell^4$ if $m_\omega=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line6}, sufficiency]
+Let $y=\ddj-B_R(\ddj)$, $b(S)y\in\ell^2$ and $b_{\ge2}(S)y\in\ell^4$. Then $y\in\ell^6$, since $B_R(\ddj)\in\ell^3$. As in the proof of (iii)$\,\Rightarrow\,$(ii) for Theorem~\ref{thm:line} we write $y=\sum_\omega\xi^{(\omega)}$ with $\xi^{(\omega)}=c_\omega(S)b_\omega(S)y$. Then $\xi^{(-\omega)}=\overline{\xi^{(\omega)}}$, $\xi^{(\omega)}\in\ell^6$ and $(S-e^{i\omega})^{m_\omega}\xi^{(\omega)}\in\ell^2$; and if $m_\omega=1$, then $b_{\ge2}$ divides $b_\omega$ and $\xi^{(\omega)}\in\ell^4$. So $(\xi^{(\omega)})$ is a family. Let the polynomials $u_\omega$ be chosen as in the proof of (ii)$\,\Rightarrow\,$(i) for Theorem~\ref{thm:line}: $(z^{-1}-z^{-3})u_\omega(z)-1$ has a zero of order at least $m_\omega$ at $e^{i\omega}$, and the coefficients of $u_{-\omega}$ are conjugate to those of $u_\omega$. Put $\alpha^{(\omega)}=u_\omega(S)\xi^{(\omega)}$ and $\alpha=\sum_\omega\alpha^{(\omega)}$. Then $(\alpha^{(\omega)})$ is a family, $\alpha$ is real, and by (G1)
+\[
+\Gamma_1(\alpha)\approx\sum_\omega\xi^{(\omega)}=y .
+\]
+So $R(S)y\approx R(S)\Gamma_1(\alpha)$, and with (G2) $R(S)\,\ddj=R(S)y+R(S)B_R(\ddj)=\alpha+\rho$ with $\rho\in\ell^3$. By (G2) $B_R(\ddj)=\Gamma_2(\alpha+\rho)\approx\Gamma_2(\alpha)$, and therefore
+\[
+\ddj=y+B_R(\ddj)\approx\Gamma_1(\alpha)+\Gamma_2(\alpha) .
+\]
+Let $n_0$ be large, $\alpha'=\alpha\one_{[2n_0,\infty)}$ and $\alpha^{[n]}=\alpha\one_{[2n_0,2n)}$. Then $\Gamma(\alpha')\approx\Gamma_1(\alpha')+\Gamma_2(\alpha')\approx\ddj$. From here on we argue as in the proof of (ii)$\,\Rightarrow\,$(i) for Theorem~\ref{thm:line}: with $x^{(n)}$ as in Lemma~\ref{lem:HA}(b), the norms $\|x^{(n)}-\Gamma(\alpha^{[n]})\|_2$ are bounded in $n$, the sup norms of $\alpha'$ and $x^{(n)}-\Gamma(\alpha^{[n]})$ are as small as we like if $n_0$ is large, and by Lemmas~\ref{lem:l2err} and \ref{lem:ger}
+\[
+H_A(x^{(n)})\le H_{W_A}(\alpha^{[n]})+C .
+\]
+The right side is bounded in $n$ by Lemma~\ref{lem:upper6} for $W_A$, with $\alpha^{(-\theta)}$ at the critical points $\theta\in\Omega$ and $0$ at $0$ and $\pi$. So $\Lambda_A(J)<\infty$ by Lemma~\ref{lem:HA}(b).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:x6}]
+Here $\Omega=\{\pm\frac\pi2\}$, $m_\omega=3$ and $b(z)=b_{\ge2}(z)=(z^2+1)^3$. Let $R(z)=\frac14(z-z^3)$. For $z=e^{i\varphi}$ we have $(z^{-1}-z^{-3})R(z)=\frac14(2-z^2-z^{-2})=\sin^2\varphi$, and $\sin^2\varphi-1=-\cos^2\varphi$ has double zeros at $\pm\frac\pi2$. So \eqref{eq:R} holds. We have $u_{j-2}=\frac14(x_{j-1}-x_{j+1})$ and $u_{j-1}+u_{j-3}=\frac14(x_{j-2}-x_{j+2})$. Hence
+\begin{align*}
+-B_R(x)_j&=\tfrac1{16}(x_{j+1}-x_{j-1})^2+\tfrac1{64}(x_{j+2}-x_{j-2})^2&&\text{for even }j,\\
+-B_R(x)_j&=\tfrac1{16}(x_{j+1}-x_{j-1})(x_{j+2}-x_{j-2})&&\text{for odd }j .
+\end{align*}
+For $x=\ddj$ this gives $\ddj_j-B_R(\ddj)_j=y_j$ for $j\ge4$. The condition is $b(S)y\in\ell^2$; the second condition in Theorem~\ref{thm:line6} follows from it.
+\end{proof}
+
 \section{Block Jacobi matrices}\label{s:block}
 In this section we prove Theorem~\ref{thm:block}. Let $\ang{a,b}=\re\tr(ab^*)$, so $|a|^2=\ang{a,a}$ and $|ab|\le|a||b|$. Let $[a,b]=ab-ba$, $\{a,b\}=ab+ba$ and $\asym(a)=\frac12(a-a^T)$. The imaginary unit is denoted by $\iu$, because $i$ is an index. Let $G$ be as in Theorem~\ref{thm:block}, $E_i=A_i-I$ and $\eta=\max_i\max(|E_i|,|B_i|)\le\eta_0\le\frac1{10}$. The constants depend only on $m$. We write $\cM=\cM(G)$ and
 \[
@@ -950,9 +1219,6 @@ M.~Lukic, \emph{On higher-order Szeg\H{o} theorems with a single critical point 
 \bibitem{Mi}
 B.~Missaoui, \emph{Killip--Simon sum rules at infinite spectral multiplicity}, unrefereed preprint, 2026, arXiv:2612.15714.
 
-\bibitem{N149}
-Curated by Paata Ivanisvili, \emph{Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture via $\ang{A(J_0)\,dj,dj}$}, problem sheet N149 (with an outline of the proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
-
 \bibitem{NPVY}
 F.~Nazarov, F.~Peherstorfer, A.~Volberg and P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int. Math. Res. Not. \textbf{2005}, no.~3, 155--186; arXiv:math/0311469 (numbering as in version~3 on arXiv).
 
@@ -972,7 +1238,7 @@ B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part~2: Spectral Theo
 B.~Simon and A.~Zlato\v{s}, \emph{Higher-order Szeg\H{o} theorems with two singular points}, J. Approx. Theory \textbf{134} (2005), no.~1, 114--129; arXiv:math-ph/0409065.
 
 \bibitem{Yan18}
-J.~Yan, \emph{An algebra model for the higher-order sum rules}, Constr. Approx. \textbf{48} (2018), no.~3, 453--471; arXiv:1706.07925.
+J.~Yan, \emph{An algebra model for the higher-order sum rules}, Constr. Approx. \textbf{48} (2018), no.~3, 453--471; arXiv:1706.07925 (numbering as on arXiv).
 
 \bibitem{Yan26}
 J.~Yan, \emph{A mixed-resonance counterexample to the Lukic conjecture}, unrefereed preprint, 2026, arXiv:2607.26419.

@@ -213,6 +213,7 @@
   - Also the P004-Q3 and P005-Q3 searches in `openness/E1_uncertainty.md`.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a uniform bound over all measurable $E$ of small measure, at densities where differences have unbounded multiplicity;
   suggested angle=iterate a Zygmund-type $|P|^2-\|P\|_2^2$ argument, using that the additive energy of a random set is nearly minimal (the multiplicities concentrate around $n^{2p-1}$).
+- **Update 2026-12-22 (13:38 PT):** status unchanged, still open for every p in (1/2, 1). For polynomials with few terms the question is equivalent, except for one value of p, to a deterministic small-ball estimate (D_β) for Laurent polynomials on tori; if (D_β) fails for some β > 1−p, the question has a negative answer for this p. Unconditionally the inequality holds for polynomials with few terms and all E with μ(E) > 1 − 1/k, k = ⌊1/(1−p)⌋ + 1 (`targets/random-spectra-small-ball/AUDIT.md`). Searches of 22 December 2026 (web, arXiv, OpenAlex): no work on this random model for p > 1/2.
 
 ### W001-Q6: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
 - Statement: Is there $B(x)\to0$ ($x\to0+$) and $\epsilon_n=o(n)$ with $\sup_{[0,1]\setminus E}|P|\ge e^{-B(|E|)n-\epsilon_n}\sup_{[0,1]}|P|$ for all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ ($\rho_k\in\mathbb R$) and all measurable $E\subset[0,1]$ of small measure?

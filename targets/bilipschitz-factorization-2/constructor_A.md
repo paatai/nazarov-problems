@@ -319,3 +319,16 @@ many solutions $F_1,\dots,F_m$ such that every positive solution $\varphi$ fails
 chosen after $F$, can give a bi-Lipschitz $h$ with a constant $C(\|q\|)$ (a bound $1+M\|q\|$ is impossible, if $|\varphi-1|\le C_0\|q\|$);
 and one-sided bounds for $dh$. The linearized problem has no solution with a constant independent of $F$.
 ```
+
+---
+
+## Errata after the audit (22 December 2026, 13:40 PT)
+
+The text above is unchanged. The hostile audit (`audit_hostile_A.md`) found no gap in Theorems 1–4 and Corollary 2. The following points are part of the record.
+
+* **E1 (order of the quantifiers; required).** In Sections 0, 11 and 15 the first sentence must read: "For the factorization of Lemma 3.4 of Nazarov, Polterovich and Sodin **with a positive solution $\varphi$ that is fixed before $F$**, in particular with the function $\varphi$ of their Lemma 3.3, which is constructed from $q$ alone, the answer is negative." "So $h$ cannot be chosen $C^1$ or Lipschitz ..." must read "So **for this $\varphi$** the map $h$ cannot be chosen $C^1$ or Lipschitz ...". Section 7.1 of the source recalls the lemma with "a positive function $\varphi$" after "for any solution $F$". The versions with $\varphi$ chosen after $F$ (a positive solution, as in the restatement on the sheet, or any positive function) are not answered. The LaTeX text of Section 15 is replaced by the text on the sheet.
+* **E2 (Section 8.5, estimate of $c_j$).** Add: (10) on $[\alpha R_j,\beta R_j]$ holds with a constant $C$ that does not depend on $\alpha,\beta$ (only the $o(1)$ does); so every weak-$*$ limit of $\gamma_2(R_j\cdot)$ is bounded by $C\kappa^{\frac12+\delta}$. This is used because $\mathcal Q1$ is unbounded.
+* **E3 (Section 9, order of the choices).** $\varepsilon\to(J_k,b_{(k)},g_{(k)},R_k)\to\varepsilon_1\to J_k^-,T_k\to\varepsilon_2,\mathcal A\to N$, with $\varepsilon_1\le1$ and $\bigcup J_k\ne$ circle. $C_1,C_2$ depend on $L$ and $\sup|F_a|$ only.
+* **E4 (Section 8.2).** $D$ is a chord-arc domain; so $\mathbf W'$ has boundary values a.e., and $\mathbf W|_{\mathbb R}$, $\mathbf h$, $\mathbf h^{-1}$ are locally absolutely continuous. This justifies (6) and the change of variables in (7).
+* **E5 (Section 1).** In (LIN) the function $V$ is complex valued and in $W^{1,1}_{loc}(\mathbb D)$.
+* **E6 (Section 13, literature).** Becker's criterion: J. Becker, J. reine angew. Math. 255 (1972). Approximation theorem: P. Lax (1956), B. Malgrange (1956). Searches of 22 December 2026 by the auditor and by the blind reader found no earlier answer; they are not exhaustive. The heuristic statement with $1/\log(1/\tau_0)$ in Sections 10 and 14 was not examined by anybody.

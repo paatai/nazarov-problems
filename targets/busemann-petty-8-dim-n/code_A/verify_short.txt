@@ -1,0 +1,4 @@
+n = 3: all verified {'B1': 3, 'final': 0, 'near': 3, 'empty': 0, 'C': 3}
+n = 4: all verified {'B1': 11, 'final': 6, 'near': 5, 'empty': 18, 'C': 29}
+  Lemma 3: constants for p = [1, 8, 12] verified on 6000 intervals
+n = 5: all verified {'B1': 136, 'final': 133, 'near': 3, 'empty': 222, 'C': 358}

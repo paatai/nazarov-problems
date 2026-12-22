@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# Shared notes on Problem 8 (N113) for n ≥ 5. Constructor of busemann-petty-8-dim-n, 22 December 2026, 13:20 PT
+# Shared notes on Problem 8 (N113) for n ≥ 5. Constructor of busemann-petty-8-dim-n, 22 December 2026, 13:20 PT, corrected and extended 13:55 PT
 
 Tags: [proved] = short complete proof given here; [numerical] = floating point only.
 
@@ -14,7 +14,7 @@ Notation: E = mean over S^{n−1} (σ), K isotropic, **normalised by |K| = κ_n,
 *Proof.* f dσ(u) = ρ^{n−1}sec α dσ(w) and h = ρ cos α at corresponding points, so E[f h^{1−p}] = E[ρ^{n−p}sec^pα] and E[f h] = 1. Hence the left side minus 1 is c·E[â^{n+1}(h^{1−p}−h)] ≤ c·(E Γ_p(â) + (p/n)(E h^{−n}−1)), and E h^{−n} = |K°|/κ_n ≤ 1
 (Blaschke–Santaló). Γ_p ≥ 0 (take h = 1/x if it is allowed). c ≤ 1: by Young x^{n+1}h + h^{−n}/n ≥ ((n+1)/n)xⁿ, so 1/c = E â^{n+1}h ≥ ((n+1)/n)E âⁿ − 1/n ≥ 1. ∎
 - On the other side L_p-Minkowski says E[ρ^{n−p}sec^pα] ≥ 1. For **p = 2** the left side is *exactly* E ρ^{n−2} + (4/(n−2)²)·E|∇ρ^{(n−2)/2}|²: no loss r/(r+ρ) at the far points, and the volume term is smaller.
-- Second order at the ball, degree k: left side minus 1 is (p/2)(E_k−n+p)‖φ_k‖², and Γ_p(x) = ½(n+1)·(np/(n−p+1))·(x−1)²+…. For p = 2 and k = 4 the quotient of the two sides is (3n+10)(n²−1)/(9n): 13 for n = 5, 18 for n = 6.
+- Second order at the ball, degree k: left side minus 1 is (p/2)(E_k−n+p)‖φ_k‖², and Γ_p(x) = (p/2)·((n+1)²/(n+2−p))·(x−1)²+… (corrected 13:50 PT). For p = 2 and k = 4 the quotient of the two sides is n(3n+10)/9: 13.9 for n = 5, 18.7 for n = 6.
 
 **Lemma B (large sections have large width) [proved].** For t ∈ [√3, ((n+1)(n+2)/2)^{1/2}] let g_t be the even probability density on [−t,t] with variance 1 for which g_t^{1/(n−1)} is linear on [0,t], and Ξ(t) = g_t(0); Ξ increases from 1/(2√3) to n/(2(n+1)(n+2))^{1/2}. In isotropic position
  h_K(u) ≥ q·Ξ^{−1}(q·A_K(u)/|K|).
@@ -23,7 +23,9 @@ Notation: E = mean over S^{n−1} (σ), K isotropic, **normalised by |K| = κ_n,
 - *Use.* In the Jensen gap the dangerous scenario is "A_K(u) large and h_K(u) small on a small set of directions". Lemma B forbids it. With ℋ from Lemma B, Γ_p(x) ≤ C_p(λ,s)(x−1)² with much smaller constants. For p = 1, λ = s = 1: 5.5 instead of 10.8
  (n = 5), 8.7 instead of 19.3 (n = 6), 13.8 instead of 34.5 (n = 7). For λ > 1 they decrease further.
 
-**What this gives [numerical, `/tmp`-experiments, local optimisation over radial laws].** With the constraints of `busemann-petty-8-small-n` (isotropy, r ≤ ρ ≤ R, fourth cone moment, spectral gaps 2n and 4(n+2), Var a ≤ ν₄²Var z+(ν₂²−ν₄²)‖z₂‖²):
+**Update 13:55 PT.** With p = 2 (and Lemma B) the whole proof for n = 3, 4, 5 is short: `constructor_A.md`, `code_A/p8_short.py` (3 polynomial inequalities for n = 3; 29 cells for n = 4; 358 cells for n = 5; one minute). For n = 6 see `NOTE.md`.
+
+**First tests [numerical, local optimisation over radial laws].** With the constraints of `busemann-petty-8-small-n` (isotropy, r ≤ ρ ≤ R, fourth cone moment, spectral gaps 2n and 4(n+2), Var a ≤ ν₄²Var z+(ν₂²−ν₄²)‖z₂‖²):
 - n = 5, p = 2: the inequality closes with relative margin about 0.27 (d/(J+volume)) *without* any new ingredient on the left side, i.e. as a linear program for the law of ρ only; with the isoperimetric term of Section 2 the margin is about 0.7.
 - n = 6, p = 1.5–2: closes with relative margin about 0.4 *with* the isoperimetric term; without it, it fails.
 - n ≥ 7: open; the loss is now in the bound for Var a (far points in L²), not in the Jensen gap and not in the volume term.

@@ -1,0 +1,20 @@
+# Curated by Paata Ivanisvili
+n=  3: min of bound(5.4)/E f_- = 1.0003, min of E f/[(1-D/A)(n-1)/(n+2)(pi/2)E f_-] = 1.0008  (3000 cases)
+n=  4: min of bound(5.4)/E f_- = 1.0004, min of E f/[(1-D/A)(n-1)/(n+2)(pi/2)E f_-] = 1.0008  (3000 cases)
+n=  7: min of bound(5.4)/E f_- = 1.0005, min of E f/[(1-D/A)(n-1)/(n+2)(pi/2)E f_-] = 1.0010  (3000 cases)
+n= 30: min of bound(5.4)/E f_- = 1.0007, min of E f/[(1-D/A)(n-1)/(n+2)(pi/2)E f_-] = 1.0012  (3000 cases)
+n=200: min of bound(5.4)/E f_- = 1.0008, min of E f/[(1-D/A)(n-1)/(n+2)(pi/2)E f_-] = 1.0013  (3000 cases)
+n=3, (A,D,s^2)=(3,1,2): E f sphere*E|g|^-1 = 0.0830514384, formula (5.3) 0.0830514384;  E f_-: 0.08361901, 0.08361835
+(ii) n, beta: largest |log(s_n/s)| at the maximum of F over 120 zonal sets; bound x0 from (5.1)
+   n= 3 beta=0.003: 0.00215 <= 0.00239 : True
+   n= 3 beta=0.030: 0.02140 <= 0.02446 : True
+   n= 3 beta=0.200: 0.13411 <= 0.19159 : True
+   n= 4 beta=0.003: 0.00167 <= 0.00191 : True
+   n= 4 beta=0.030: 0.01655 <= 0.01947 : True
+   n= 4 beta=0.200: 0.10286 <= 0.14695 : True
+   n= 7 beta=0.003: 0.00118 <= 0.00143 : True
+   n= 7 beta=0.030: 0.01163 <= 0.01453 : True
+   n= 7 beta=0.200: 0.07153 <= 0.10597 : True
+   n=20 beta=0.003: 0.00086 <= 0.00111 : True
+   n=20 beta=0.030: 0.00839 <= 0.01118 : True
+   n=20 beta=0.200: 0.05383 <= 0.07975 : True

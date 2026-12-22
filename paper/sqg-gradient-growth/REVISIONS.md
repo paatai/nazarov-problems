@@ -154,3 +154,11 @@ Both audits: ACCEPT WITH FIXES, 0 fatal, 0 major; 9 and 10 minor. No theorem, no
 3. The point of 3_1, M3 was applied to one more explanatory sentence, before Lemma 6.2 ("near which the flow is hyperbolic up to small errors").
 
 **Not used, because optional:** the references on linear Hamiltonian equations and on the cellular flow of the Euler equation (3_1, end of Section 3; hostile audit, Section 6). Hostile audit, W4, second part (t₁ has different meanings in Lemmas 6.2 and 6.4): both are local; not changed.
+
+## Version 3, final (13:41 PT, 22 December 2026): one remark added
+
+Before: `main.tex` md5 21b2a50e3eb51f19a6d9735418e26d26 (merged 10:13 PT). After: `main.tex` fd7b1b40107199de638f3915a84ef0f6, `main.pdf` 130d3a1b4134fb88cf18b694788eb5ca, 23 pages.
+
+Reason: the blind reconstruction of `targets/sqg-gradient-growth-4` is complete (VALID, own proof by another method). The paper did not say which of its results have two independent proofs.
+
+**New: Remark 1.2** (after Remark 1.1). It says that Theorem 2, and with it the lower bounds in Theorem 1, has a second proof that was found independently and is not included, in what this proof differs from the printed one, that it uses none of the lemmas of Sections 3 to 7, that Theorem 3 also has a second independent proof, and that the upper bounds in Theorem 1 are known. The remark was written after both paper audits; the auditors have not seen it. Nothing in the paper depends on it. No other word of the paper changed, and no number of a statement or a formula.

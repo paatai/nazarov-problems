@@ -1,0 +1,10 @@
+max |log cost^2 - log D(K)/D(K-1)| = 2.8e-09, relative error of the identity (1.4) = 1.8e-09, of the derivative (2.1) along rays = 3.9e-06
+violations: Theorem 2(b) 0, Conjecture 1 0 (largest log cost^2 / log D^2 = 1.0000)
+violations: Theorem 2(a), minimizer is the Taylor polynomial of 1/delta: 0, |b_q| <= E_q: 0 (600 tests)
+violations: Lemma 6.1 0, Lemma 6.2 0, Theorem 4 0
+Theorem 5: cost formula (7.2) fails 0 times, relative error of the flow (7.3) 2.3e-05, criterion satisfied for 400 of 400 sets, then bound violated 0 times, |q_i(a)|>1 for {1..n-1,k}: 0
+last inequality of Theorem 5, k < 30, 0 <= x <= 60: violated for 0 values of k
+K=[3] M=0.4: d/dM log max = 1.9510, 2(U-1) = 1.9512, log max = 0.49470 <= log D^2 = 0.49470
+K=[3] M=1.1: d/dM log max = 1.5069, 2(U-1) = 1.5068, log max = 1.76473 <= log D^2 = 1.76473
+K=[2, 3] M=0.4: d/dM log max = 2.5366, 2(U-1) = 2.5369, log max = 0.65495 <= log D^2 = 1.06278
+K=[2, 3] M=1.1: d/dM log max = 2.1378, 2(U-1) = 2.1378, log max = 2.37649 <= log D^2 = 3.30264

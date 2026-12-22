@@ -48,14 +48,14 @@ def P(d):
 one = P({0: arb(1)})
 Y = P({m: arb(1), 0: arb(-1)})
 Q = P({n + 2: arb(1), 0: arb(-1)})
-F = P({arb and (n - 2)/2: arb(1)})
+F = P({(n - 2)/2: arb(1)})
 X = lambda k, c=1: P({k: arb(c)})
 
 
 def positive(p, a, b):
     """p(t) > 0 for all t in [a, b] (balls a <= b): mean value form and bisection"""
     dp = p.derivative()
-    a0, b0 = float(a.lower()), float(b.upper())
+    a0, b0 = float(a.lower())*(1 - 1e-13), float(b.upper())*(1 + 1e-13)
     st = [(a0, b0, 0)]
     while st:
         u, v, d = st.pop()
@@ -113,7 +113,7 @@ MEMO = {}
 
 def Cconst(slo, kh, alo, ahi):
     """rational C with Gamma(a, max(sqrt3, chi(a s)) kh) <= C (a-1)^2 for alo <= a <= ahi, s >= slo"""
-    key = (math.floor(slo*200)/200, math.floor(kh*400)/400, math.floor(alo*50)/50, math.ceil(ahi*50)/50)
+    key = (math.floor(slo*1000)/1000, math.floor(kh*1000)/1000, math.floor(alo*100)/100, math.ceil(ahi*100)/100)
     if key in MEMO:
         return MEMO[key]
     slo, kh, alo, ahi = key
@@ -124,6 +124,10 @@ def Cconst(slo, kh, alo, ahi):
     kb = arb(kh)
     for a1, a2 in zip(A[:-1], A[1:]):
         CNT[1] += 1
+        x = kb*chi(a1*slo*(1 - 1e-12))
+        g = max(Gamma_up(arb(a1), x), Gamma_up(arb(a2), x), key=float)          # Gamma is convex in a^{n+1}
+        if g <= 0:
+            continue
         if a1 >= 1 and a2 <= 1.005:                            # Gamma <= (1/n)(a^{n+1}-1)^2 for a >= 1
             r = sum(arb(a2)**j for j in range(n + 1))**2/n
         elif a2 <= 1 and a1 >= .995:                           # g'(b) = y^{n-2}(1+y^2)^3/(2((n-1)+(n+1)y^2)) increases with y, y <= y(a1)
@@ -133,8 +137,6 @@ def Cconst(slo, kh, alo, ahi):
                 y = y + arb(1)/20000
             r = y**(n - 2)*(1 + y*y)**3/(2*((n - 1) + (n + 1)*y*y))/2*sum(arb(a2)**j for j in range(n + 1))**2
         else:
-            x = kb*chi(a1*slo*(1 - 1e-12))
-            g = max(Gamma_up(arb(a1), x), Gamma_up(arb(a2), x), key=float)      # Gamma is convex in a^{n+1}
             d = min(abs(a1 - 1), abs(a2 - 1))
             r = g/arb(d)**2
         C = max(C, up(r), key=float)
@@ -243,9 +245,9 @@ class Cell:
         if s.status or s.fun <= 1e-9:
             return False
         eta = np.maximum(-s.ineqlin.marginals, 0)/sc
-        ok = q.cert(one*0, -s.fun/2, s.eqlin.marginals[1], eta)
+        ok = q.cert(one*0, s.fun/2, s.eqlin.marginals[1], eta)              # sum eta_j H_j - m1 Y > s.fun/2 > 0, but E H_j <= 0
         if ok:
-            q.rec['empty'] = [-s.fun/2, float(s.eqlin.marginals[1]), [float(e) for e in eta]]
+            q.rec['empty'] = [s.fun/2, float(s.eqlin.marginals[1]), [float(e) for e in eta]]
         return ok
 
     def Ftot(q, z, B1, N0):
@@ -397,4 +399,4 @@ def run():
 if __name__ == '__main__':
     R = run()
     if len(sys.argv) > 2:
-        json.dump(R, open(sys.argv[2], 'w'))
+        json.dump(dict(n=n, joint=JO.A if JO else {}, cells=R), open(sys.argv[2], 'w'))

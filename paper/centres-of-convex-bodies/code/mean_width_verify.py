@@ -1,5 +1,6 @@
+# Curated by Paata Ivanisvili
 # Rigorous verification (ball arithmetic, python-flint) of the inequalities of Section 7.4 of the paper for 4 <= d <= 9.
-# Names: r is the number rho of the paper, bp = c = (d-1)r/d, RHO = sigma_-, SIG = sigma_+, S = s, J = J_{phi_2}, r_of_eps = f_d, eps_of_r = eps_d.
+# Names: r is the number rho of the paper, bp = c = (d-1)r/d, RHO = sigma_-, SIG = sigma_+, S = s, J = J_{phi_2}, r_of_eps = f_d (r_d in the output), eps_of_r = eps_d.
 # Parts: (0) upper bounds for c_4, ..., c_9;  (1) Case 1;  (2) Case 2.
 # Angle x = arccos tau.  J(x) = 1/4 int_{-pi/2}^{pi/2} cos t * phi(m) dt, m = cos(t-x)/cos t, phi = A + B m + C m log|m| + E m^2 on each sector.
 # With X = sin t, Y = sin(t-x), L(z) = ((1+z)log(1+z)-(1-z)log(1-z))/2 - z the four primitives are
@@ -87,7 +88,7 @@ def case1(d, N=6000):
         K = (lambda m: 3*m/(1-2*m*tau+m*m)**2/(1-2*m*tau+m*m).sqrt()) if der else (lambda m: 1/(1-2*m*tau+m*m)/(1-2*m*tau+m*m).sqrt())
         return (riemann(lambda m: (bp-m)*K(m), arb(0), bp, N)+riemann(lambda b: (d-1)**2*(1-b)**2/(d*(d-1+b))*K(-b), arb(0), arb(1), N))/4
     t0, t1 = -q('0.95'), -q('0.1'); a, b, a0, b0 = A1(t0, 0), A1(t0, 1), A1(t1, 0), A1(t1, 1); R = r_of_eps(d, q('0.05'))-1
-    assert b < 0 and a*q('0.05') > R                                       # tau <= -.95 (chord of the convex function r_d) and tau = -.95
+    assert b < 0 and a*q('0.05') > R                                       # tau <= -.95 (chord of the convex function f_d) and tau = -.95
     lowT = lambda x, x0, u, v: (1+x)*(u+v*(x-x0))
     assert lowT(-q('0.9'), t0, a, b) > R                                    # [-.95,-.9]: concave in tau
     b0lo = arb(b0.lower()); b0hi = arb(b0.upper()); a0lo = arb(a0.lower())

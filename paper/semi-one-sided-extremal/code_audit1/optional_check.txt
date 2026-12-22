@@ -1,0 +1,3 @@
+errors: {'ode': '1.5e-15', 'wronski': '9.6e-29', 'contig': '1.8e-26', 'Wdiff': '3.8e-25', 'nev': '5.1e-25', 'c': '2.8e-30', 'nich': '9.0e-7', 'values': '3.5e-11'}
+smallest values (all must be >= 0): {'nevF1': '1.11', 'nevF2': '0.0419', 'ImNreal': '5.33e-18', 'ImNup': '0.00417', 'modulus': '0.00208'}
+(8.2): largest error 2.4e-53; smallest derivative of the squared distance in 60 random cases: 0.508

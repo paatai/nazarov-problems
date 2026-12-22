@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+Target busemann-petty-8-dim-n (N113), constructor pass A.  Time: 22 December 2026, 13:55 PT.
+
+constructor_A.md  [PROVED]  n = 3, 4, 5 by one short argument (no new dimension; independent second proof of the results of
+  volume-product-intersection-body (n = 3) and busemann-petty-8-small-n (n = 4, 5)).  New: the L_2 form of the criterion (Proposition 1, all n >= 3): for a solution
+  (E rho^(n-2) + 4/(n-2)^2 E|grad rho^((n-2)/2)|^2)/N^((n-2)/n) - 1 <= E Gamma(a, h/N^(1/n)).  In isotropic position the opposite strict inequality holds unless K is a ball.
+  Computation: code_A/p8_short.py (3 polynomial inequalities for n = 3, 29 cells for n = 4, 358 cells for n = 5; one minute), second program code_A/verify_short.py.
+NOTE.md  [no theorem]  n >= 6: where the uniform argument stops, sizes of the losses, the two most promising next steps.
+NOTES_shared.md  lemmas for the other groups (L_p form, exact accounting, isoperimetric term, size of the Jensen gap).
+blind_statements_A.md  statements only.
+35125281e27f10d5ffb8474f46b57d11  constructor_A.md
+3c4cdc8d0848c90a58f64cf3ca65e3f4  NOTE.md
+072ba178c02a5991ccacdffaabeb140f  NOTES_shared.md
+6332b161cd4d7037d5a7299667bbe171  blind_statements_A.md

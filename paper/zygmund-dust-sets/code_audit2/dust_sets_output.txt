@@ -1,0 +1,47 @@
+#G <= 1 + z                               107604
+(5.1) covering                              2968
+4.1 (i) measure                             4095
+4.1 (i) number                              4095   largest quotient 1.0000
+4.1 (ii) N                                  2968   largest quotient 1.0000
+4.1 (ii) mu                                 2968   largest quotient 0.9752
+4.2 (i)                                    34225   largest quotient 0.9988
+4.2 (ii)                                  527297   largest quotient 0.3846
+4.2 (iii)                                    789   largest quotient 0.2633
+5.1 (i)                                     2968   largest quotient 0.8063
+5.1 (ii) Y in calY                         40604
+5.1 (ii) measure                           26901   largest quotient 1.0000
+5.1 (ii) number                             6803
+5.1 (iii)                                   2861   largest quotient 0.5000
+8 <= n_b <= nu_b                            2968
+8 rho                                       4095
+E_b in E_b+1                                2968
+E_{B+1} = T                                  411
+P1                                          4736
+P2                                          2968
+P3                                           637
+P4                                          2968
+attached                                   22192
+block count 1                                482
+block count 2                                255
+block count 3                                182
+block count 4                                129
+block count 5                                 49
+block count 6                                 52
+block count 7                                 51
+blocks light                                 280
+calY = {H0}                                20098
+chain (a): within r_b/10 of x              13732   largest quotient 0.0041
+chain stays within r_b/2 of H0            107604
+delta_b <= eta r_b                          2968   largest quotient 1.0000
+free                                      292642
+g = 0 only in the last two blocks            444
+joined pairs                               15864
+levels g..i in blocks b..b+2                2524
+no hole joined with two                     2331
+only heavy                                   920
+sets, case a                                 213
+sets, case b                                 511
+sets, case c                                 476
+z = 0: G = {0}                             51406
+failures: 0
+exit 0

@@ -1,0 +1,8 @@
+# Curated by Paata Ivanisvili
+d=4 rho in [1.01006,1.14940]: (7.2) phi_1 0.0e+00, phi_2 -5.8e-08 (<= 0); best margins of (7.8): 0.0161 0.0310 0.0348 0.0337 0.0311 0.0252 0.0169; Case 1: min 0.0003, min of quotient form 0.0245, A_1(-.95)=0.2258 > 0.2013
+d=5 rho in [1.00838,1.12219]: (7.2) phi_1 0.0e+00, phi_2 -5.8e-08 (<= 0); best margins of (7.8): 0.0169 0.0352 0.0432 0.0474 0.0485 0.0470 0.0434; Case 1: min 0.0004, min of quotient form 0.0812, A_1(-.95)=0.2487 > 0.1675
+d=6 rho in [1.00717,1.10376]: (7.2) phi_1 0.0e+00, phi_2 -5.8e-08 (<= 0); best margins of (7.8): 0.0183 0.0375 0.0495 0.0544 0.0586 0.0606 0.0614; Case 1: min 0.0004, min of quotient form 0.1208, A_1(-.95)=0.2643 > 0.1435
+d=7 rho in [1.00627,1.09041]: (7.2) phi_1 0.0e+00, phi_2 -5.8e-08 (<= 0); best margins of (7.8): 0.0194 0.0401 0.0529 0.0614 0.0670 0.0714 0.0731; Case 1: min 0.0005, min of quotient form 0.1501, A_1(-.95)=0.2755 > 0.1254
+d=8 rho in [1.00557,1.08021]: (7.2) phi_1 0.0e+00, phi_2 -5.8e-08 (<= 0); best margins of (7.8): 0.0202 0.0425 0.0555 0.0667 0.0738 0.0785 0.0835; Case 1: min 0.0005, min of quotient form 0.1726, A_1(-.95)=0.2841 > 0.1115
+d=9 rho in [1.00501,1.07211]: (7.2) phi_1 0.0e+00, phi_2 -5.8e-08 (<= 0); best margins of (7.8): 0.0209 0.0444 0.0580 0.0698 0.0780 0.0841 0.0905; Case 1: min 0.0005, min of quotient form 0.1905, A_1(-.95)=0.2908 > 0.1003
+J_{phi_2}: closed form of the program against quadrature, largest difference 1.3e-15

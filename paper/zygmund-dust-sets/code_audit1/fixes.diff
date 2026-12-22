@@ -1,0 +1,74 @@
+--- a/main.tex	2026-12-22 21:52:48.259154775 +0000
++++ b/main.tex	2026-12-22 21:54:24.879292867 +0000
+@@ -63,7 +63,7 @@
+ \end{equation}
+ with an absolute constant $C$ \cite{N133}. With an additional logarithm this is due to Kovrizhkin \cite[Lemma~1]{Ko}. So the question is whether the power $2$ can be lowered.
+ 
+-For an arc $J$ this is possible: we have $\log C(J,\Lambda)\le CR/|J|$ if $R\ge1$ and $R(\Lambda)\le R$ (Lemma~\ref{lem:arc}). Up to the dependence on $R(\Lambda)$ this follows from a theorem of Mandelbrojt, which is stated in \cite[Section~4.3]{Na}; see also \cite[Remark~4.4]{Iv}. For unions of $K$ arcs the bound
++For an arc $J$ this is possible: we have $\log C(J,\Lambda)\le CR/|J|$ if $R\ge1$ and $R(\Lambda)\le R$ (Lemma~\ref{lem:arc}). Up to the dependence on $R(\Lambda)$ this follows from a theorem of Mandelbrojt, which is stated in \cite[Section~4.3]{Na}; see also \cite[Remark~4.4]{Iv}. With this dependence on $R$ it is the case $K=1$ of \eqref{eq:arcs} \cite{N133}; Lemma~\ref{lem:arc} has a short proof. For unions of $K$ arcs the bound
+ \begin{equation}\label{eq:arcs}
+ \log C(E,\Lambda)\le C\,\frac R{|E|}\log(2K)\qquad(R\ge1,\ R(\Lambda)\le R)
+ \end{equation}
+@@ -93,7 +93,7 @@
+ \end{equation}
+ \end{theorem}
+ 
+-So the power is $1$ up to a logarithm if $\sum_j\rho_j$ is bounded, and there is no logarithm if $\sum_j\rho_j\le1/\log\frac{2R}{|E|}$. The number $L$ of scales does not occur, and neither do the ratios of the scales, the places of the holes and the quotient $|I|/|E|$. A set as in Theorem~\ref{thm:main} is a union of arcs whose number $K$ can be of the order $|I|/d_L$. So $\log(2K)$ in \eqref{eq:arcs} is not bounded in terms of $|E|$ and $\sum_j\rho_j$. We have not tried to find the best numbers in (b) and (c). A weaker form of Theorem~\ref{thm:main}, for holes with $\rho_j\le\frac1{64}$ and with additional factors $|I|/|E|$ in the hypotheses and in the bound, is contained in \cite{N133}.
++So the power is $1$ up to a logarithm if $\sum_j\rho_j$ is bounded, and there is no logarithm if $\sum_j\rho_j\le1/\log\frac{2R}{|E|}$. The number $L$ of scales does not occur, and neither do the ratios of the scales, the places of the holes and the quotient $|I|/|E|$. A set as in Theorem~\ref{thm:main} is a union of arcs whose number $K$ can be of the order $|I|/d_L$. So $\log(2K)$ in \eqref{eq:arcs} is not bounded in terms of $|E|$ and $\sum_j\rho_j$. We have not tried to find the best numbers in (b) and (c). Weaker forms of Theorem~\ref{thm:main}, with additional factors $|I|/|E|$ in the hypotheses and in the bound, are contained in \cite{N133}: for $\rho_j\le\frac1{64}$, $d_1\le\frac14|E|$ and $d_j/d_{j+1}\ge16\,|I|/|E|$, with an additional term $\sum_{j<L}d_{j+1}/d_j$ in the bound, and for $\rho_j\le c\,|E|/|I|$ with an absolute constant $c>0$ and arbitrary integer ratios.
+ 
+ \begin{corollary}\label{cor:n}
+ There is an absolute constant $C$ with the following property. Let $K\ge1$, and let $n\ge1$ be an integer. Let $E$ be dust with at most $Kn$ scales and with hole sizes $\rho_j\le\frac1{n+1}$. If $1\le R\le Kn|E|$ and $R(\Lambda)\le R$, then
+@@ -102,7 +102,7 @@
+ \]
+ \end{corollary}
+ 
+-This answers the question quoted above, for every choice of the places. (If $n=\lfloor8R/|E|\rfloor$ as in \cite{Iv}, then $R\le\frac18(n+1)|E|\le n|E|$, and $K$ is a bound for $L/n$.) For holes at periodic places, at most $n$ scales and hole sizes at most $\frac1{n+1}$ the power $1$, up to a logarithm, was proved in \cite[Corollary~5.9]{Iv}, with explicit constants and under some side conditions; for small periodic holes at any number of scales see \cite{N133}.
++This answers the question quoted above, for every choice of the places. (If $n=\lfloor8R/|E|\rfloor$ as in \cite{Iv}, then $R\le\frac18(n+1)|E|\le n|E|$, and $K$ is a bound for $L/n$. As in \cite[Definition~5.1]{Iv}, $Q\ge2$ is an integer and $I$ is a union of cells of length $d_1$.) For holes at periodic places, at most $n$ scales and hole sizes at most $\frac1{n+1}$ the power $1$, up to a logarithm, was proved in \cite[Corollary~5.9]{Iv}, with explicit constants and under some side conditions; for small periodic holes at any number of scales see \cite{N133}.
+ 
+ If $|E|$ is much smaller than $|I|$, then $\sum_j\rho_j$ is large. But in \eqref{eq:mainmu} the first levels have a small weight. This gives the following bound, in which the hole sizes do not occur.
+ 
+@@ -116,7 +116,7 @@
+ 
+ For example, let $0<\rho\le\frac12$, and let $Q$ be an integer with $Q\ge256$ or, if $\rho\le\frac1{64}$, with $Q\ge8$. Let $E_L$ be the set that remains if for $j=1,\dots,L$ an interval of length $\rho Q^{-j}$ is removed from every cell $[kQ^{-j},(k+1)Q^{-j})$. Then $|E_L|\to0$ as $L\to\infty$. Corollary~\ref{cor:full} gives the power $1$, up to a logarithm, for all these sets, with a constant that depends neither on $L$ nor on $Q$ and $\rho$. (If $Q$ and $\rho$ are fixed, then such a bound, with a constant that depends on $Q$ and $\rho$, follows also from \eqref{eq:arcs}.)
+ 
+-As far as we know, the results are new. The term $R/|I|$ in \eqref{eq:mainmu} cannot be omitted in general: we have $C(E,\Lambda)\ge C(I,\Lambda)$, and for every arc $I$ with $|I|\le\frac1{6\pi e^2}$ there is a set $\Lambda$ with $R(\Lambda)=1$ and $\log C(I,\Lambda)\ge c/|I|$, where $c>0$ is an absolute constant \cite[Proposition~6.2 and Remark~5.10]{Iv}. We do not know whether the logarithm in \eqref{eq:main} is needed.
++As far as we can tell, the results are new. The term $R/|I|$ in \eqref{eq:mainmu} cannot be omitted in general: we have $C(E,\Lambda)\ge C(I,\Lambda)$, and for every arc $I$ with $|I|\le\frac1{6\pi e^2}$ there is a set $\Lambda$ with $R(\Lambda)=1$ and $\log C(I,\Lambda)\ge c/|I|$, where $c>0$ is an absolute constant \cite[Proposition~6.2 and Remark~5.10]{Iv}. We do not know whether the logarithm in \eqref{eq:main} is needed.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+ Nazarov's proof of \eqref{eq:naz} starts with the following observation (Lemma~\ref{lem:rel}). Let $F\subset\T$, $n=\lfloor8R/|F|\rfloor$ and $f\in L^2_\Lambda$. If $t$ is so small that at least one half of $F$ remains in $F$ under all shifts by $t,2t,\dots,nt$, then there is a unit vector $(a_0,\dots,a_n)$ such that the norm of $\sum_ka_kf(\cdot+kt)$ is bounded in terms of $\int_F|f|^2$. So along every progression $x+\Z t$ the values of $f$ satisfy an approximate recurrence of order $n$.
+@@ -134,7 +134,7 @@
+ \[
+ \sum_{j=1}^L\frac{\bar\rho_j}{\mu_j}=\sum_{j=1}^L\Bigl(\frac1{\mu_j}-\frac1{\mu_{j-1}}\Bigr)=\frac1{|E|}-1 .
+ \]
+-So if \eqref{eq:mainmu} were true for these sets with $\bar\rho_j$ in place of $\rho_j$, then we would have $\log C(E,\Lambda)\le C\frac R{|E|}\log\frac{2R}{|E|}$ for them and, by approximation, for all measurable sets $E$. There are two differences to Theorem~\ref{thm:main}. In the theorem the largest relative size of the holes of every level enters, not the mean relative size. And large holes are allowed only if the scales are separated. So the theorem says nothing about sets which have large holes in a small part of the cells at many levels with bounded ratios.
++So if \eqref{eq:mainmu} were true for these sets with $\bar\rho_j$ in place of $\rho_j$, then we would have $\log C(E,\Lambda)\le C\frac R{|E|}\log\frac{2R}{|E|}$ for them and, by approximation, for all measurable sets $E$. There are two differences from Theorem~\ref{thm:main}. In the theorem the largest relative size of the holes of every level enters, not the mean relative size. And large holes are allowed only if the scales are separated. So the theorem says nothing about sets which have large holes in a small part of the cells at many levels with bounded ratios.
+ 
+ We also do not know whether \eqref{eq:main} holds for all dust with hole sizes $\rho_j\le\frac12$ and arbitrary ratios of the scales.
+ 
+@@ -349,7 +349,7 @@
+ \begin{proof}
+ (i) Every point of a cluster of a block $a$ has distance at most $(1+\omega)r_a$ from the parent of this cluster, and the clusters on a path belong to different blocks. This gives the first claim. By (P2) $\sum_{a<b}r_a\le\frac1{M-1}r_b$, and $\frac{1+\omega}{M-1}\le\eta$.
+ 
+-(ii) We use induction on $b$. For $b=1$ the claim is trivial. Let it hold for some $b<B$, and let $Y$ be $Y_0$ or a cluster of a block with a number larger than $b$. The set $T_{b+1}(Y)$ is the union of $T_b(Y)$ and of the sets $T_b(H)$, where $H$ runs over the clusters of the block $b$ whose parent is $Y$. Such a cluster $H$ contains a hole $H'$ whose distance from $Y$ is at most $r_b$. We have $H'\not\subset Y$; for $Y\ne Y_0$ this holds because $H'$ has not been deleted. Since $Y$ is an arc or the union of two closed intervals, $H'$ meets one of at most four closed intervals of length $r_b$ that are adjacent to the components of $Y$.
++(ii) We use induction on $b$. For $b=1$ the claim is trivial. Let it hold for some $b<B$, and let $Y$ be $Y_0$ or a cluster of a block with a number larger than $b$. The set $T_{b+1}(Y)$ is the union of $T_b(Y)$ and of the sets $T_b(H)$, where $H$ runs over the clusters of the block $b$ whose parent is $Y$. Such a cluster $H$ contains a hole $H'$ whose distance from $Y$ is at most $r_b$. We have $H'\not\subset Y$: for $Y\ne Y_0$ because $H'$ has not been deleted, and for $Y=Y_0$ because $H'$ is an interval of positive length in the closure of $I$. Since $Y$ is an arc or the union of two closed intervals, $H'$ meets one of at most four closed intervals of length $r_b$ that are adjacent to the components of $Y$.
+ 
+ First let the clusters of the block $b$ be its holes. Then there are at most $4(\frac{r_b}{d_j}+2)$ such holes $H=H'$ of level $j$. By the induction hypothesis, by \eqref{eq:geo} and since $r_b\le\frac16D_b$
+ \begin{align*}
+@@ -368,7 +368,7 @@
+ \]
+ because $e_{b+1}\ge Me_b$, $M=Q\ge8$ and $\frac8Q\le\alpha$.
+ 
+-(iii) As in (i), $T_{B+1}(Y_0)\subset\nb{Y_0}{\delta_{B+1}}$ and $\delta_{B+1}\le(1+\omega)\frac M{M-1}r_B$. By (P2) $r_B\le\frac16D_B=\frac16d_1$. So $\delta_{B+1}\le\frac5{12}d_1$ in cases (a) and (b), and the complement of $T_{B+1}(Y_0)$ contains an arc of length $|I|-\frac56d_1\ge\frac16|I|$. In case (c) $\delta_{B+1}\le\frac{27}{20}d_1$, and if $B$ is light, then $r_B=\frac1{6M}d_1$ and $\delta_{B+1}\le\frac5{12}d_1$ again. So the claim holds if $B$ is light or $|I|\ge3d_1$. It remains the case that $B$ is heavy and $|I|\le2d_1$ in case (c). Then $1$ is the only level of the block $B$. The set $T_{B+1}(Y_0)$ is the union of $T_B(Y_0)$ and of sets $T_B(H)$ with clusters $H$ of the block $B$. So by (i) it is contained in the $\delta_B$-neighbourhood of the union of $Y_0$ and of the holes of level $1$. A cell of level $1$ contains at most one of these holes, and the length of the hole is at most $\frac12d_1$. So the cell contains an open interval of length $\frac14d_1$ that meets neither $Y_0$ nor the holes of level $1$. Since $\delta_B\le\frac1{30}r_B\le\frac1{180}d_1$, the complement of $T_{B+1}(Y_0)$ contains an arc of length $\frac14d_1-\frac1{90}d_1\ge\frac15d_1\ge\frac1{10}|I|$.
++(iii) As in (i), $T_{B+1}(Y_0)\subset\nb{Y_0}{\delta_{B+1}}$ and $\delta_{B+1}\le(1+\omega)\frac M{M-1}r_B$. By (P2) $r_B\le\frac16D_B=\frac16d_1$. So $\delta_{B+1}\le\frac5{12}d_1$ in cases (a) and (b), and the complement of $T_{B+1}(Y_0)$ contains an arc of length $|I|-\frac56d_1\ge\frac16|I|$. In case (c) $\delta_{B+1}\le\frac{27}{20}d_1$, and if $B$ is light, then $r_B=\frac1{6M}d_1$ and $\delta_{B+1}\le\frac5{12}d_1$ again. So the claim holds if $B$ is light or $|I|\ge3d_1$. It remains to consider the case that $B$ is heavy and $|I|\le2d_1$ in case (c). Then $1$ is the only level of the block $B$. The set $T_{B+1}(Y_0)$ is the union of $T_B(Y_0)$ and of sets $T_B(H)$ with clusters $H$ of the block $B$. So by (i) it is contained in the $\delta_B$-neighbourhood of the union of $Y_0$ and of the holes of level $1$. A cell of level $1$ contains at most one of these holes, and the length of the hole is at most $\frac12d_1$. So the cell contains an open interval of length $\frac14d_1$ that meets neither $Y_0$ nor the holes of level $1$. Since $\delta_B\le\frac1{30}r_B\le\frac1{180}d_1$, the complement of $T_{B+1}(Y_0)$ contains an arc of length $\frac14d_1-\frac1{90}d_1\ge\frac15d_1\ge\frac1{10}|I|$.
+ \end{proof}
+ 
+ \section{Proof of Theorem~\ref{thm:main}}\label{s:proof}
+@@ -489,7 +489,7 @@
+ \section{Proofs of the corollaries}\label{s:cor}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:n}]
+-We have $R/|E|\le Kn$ and $\sum_j\rho_j\le\frac{Kn}{n+1}\le K$. If $\frac1{n+1}\le c_0$, then (a) holds, and \eqref{eq:main} gives $\log C(E,\Lambda)\le CKn(1+K\log(2Kn))$. If $n+1<\frac1{c_0}$, we use the bound \eqref{eq:two}. Its right-hand side is at most $CK^2n^2\le\frac C{c_0}K^2n$.
++We have $R/|E|\le Kn$ and $\sum_j\rho_j\le\frac{Kn}{n+1}\le K$. If $\frac1{n+1}\le c_0$, then (a) holds, and \eqref{eq:main} gives $\log C(E,\Lambda)\le CKn(1+K\log(2Kn))$. If $n+1<\frac1{c_0}$, we use the bound \eqref{eq:two}. Its right-hand side is at most $CK^2n^2\le\frac C{c_0}K^2n$. (The published bound \cite[Lemma~1]{Ko} with a logarithm is also sufficient.)
+ \end{proof}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:full}]

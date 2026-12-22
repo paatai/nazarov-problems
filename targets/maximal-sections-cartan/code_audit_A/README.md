@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# Programs of hostile audit A (N110; `../audit_hostile_A.md`, `../audit_hostile_A2.md`, `../audit_hostile_A3.md`, `../audit_hostile_A4.md`)
+# Programs of hostile audit A (N110; `../audit_hostile_A.md`, `../audit_hostile_A2.md`, `../audit_hostile_A3.md`, `../audit_hostile_A4.md`, `../audit_hostile_A5.md`)
 
-Python 3 with numpy, scipy, sympy, mpmath; one core. Evidence only; the one exception is the exact rational arithmetic in `lemma6.py`, which recomputes the numbers of Lemma 6. Notation of `constructor_A.md`; m = 1, 2, 4, 8, d = 3m+2, n = 3m+1.
+Python 3 with numpy, scipy, sympy, mpmath; one core. Evidence only; the exceptions are the programs with exact arithmetic: `lemma6.py`, which recomputes the numbers of Lemma 6, and `a4_integrals_sym.py`, `a5_exact.py`, `a5_relation_exact.py`, `a5_ineq.py`. Notation of `constructor_A.md`; m = 1, 2, 4, 8, d = 3m+2, n = 3m+1.
 
 | Program | What it does | Output |
 |---|---|---|
@@ -22,6 +22,13 @@ Python 3 with numpy, scipy, sympy, mpmath; one core. Evidence only; the one exce
 | `a4_expansion.py` | Lemma 22 for one orbit, 30 digits | `a4_expansion.out` |
 | `a4_misc.py` | Lemma 24 from (1.1); all inequalities of Section 6 for 4000 random polygons | `a4_misc.out` |
 | `a4_relation_polygons.py` | m = 4: Taylor coefficients of P_K and A_K at q for polygons, and ℓ_4(P_K−A_K) = 0 without smoothness; the expansion used in `../audit_hostile_A4.md`, Section 5 | `a4_relation_polygons.out` |
+| `a5_exact.py` | `constructor_A5.md`, exact: all integrals by a second method; (3.2), (3.3), (3.5), (3.6), L_k, (5.3); f_ε(x) = E|⟨u_ε,g·x⟩| from the law of t, so (4.1) and the relation of order 8; writes its results to a file in the directory for temporary files | `a5_exact.out` |
+| `a5_relation_exact.py` | exact: the relation of order m for every invariant convex body as a polynomial identity, m = 4, 8 (after `a5_exact.py`) | `a5_relation_exact.out` |
+| `a5_ineq.py` | exact: p_1, …, p_4, positivity, Lemma 30, (6.1), (6.2), the last sum (after `a5_exact.py`) | `a5_ineq.out` |
+| `a5_albert.py N` | explicit octonionic matrices: facts (i)–(iv), N random elements of F_4 against (1.1) | `a5_albert.out` |
+| `a5_moments.py` | the section formula for m = 8, one orbit: exact moments of order 0 to 5 | `a5_moments.out` |
+| `a5_expansion.py` | Lemma 29, part (k−p)_+³, for one orbit, 40 digits | `a5_expansion.out` |
+| `a5_polygons.py` | 3000 random polygons: relation of order 8, expansion of the maximum, Lemma 31, all inequalities of Sections 4–7 (after `a5_exact.py`) | `a5_polygons.out` |
 | `lemma6_f.py` | auxiliary: P_k′(0) in floating point | |
 
 `bodies.out` was put together from several runs (different grids; the grid of the current program is the coarse one). The searches in `ratio_far.out` give lower bounds for the supremum of U/E, not upper bounds.

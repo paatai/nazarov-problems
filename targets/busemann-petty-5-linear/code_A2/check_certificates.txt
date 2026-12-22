@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+n=6, 124 certificates
+test 0: smallest scaled eigenvalue in (S), l <= 2000: 3.007e-06
+test 1: largest value of Psi at random points: -1.114e-07
+test 1 near the ball: largest value of Psi/((rho-1)^2+(b-1)^2+(c-1)^2): -1.970e-02
+test 2: body 0  rho in [0.984,1.183], Var p 0.0029, E(b)=1.000000 : least E Psi over all certificates 6.649e-05
+test 2: body 1  rho in [0.882,1.004], Var p 0.0004, E(b)=1.000000 : least E Psi over all certificates 7.142e-06
+test 2: body 2  rho in [0.821,1.028], Var p 0.0122, E(b)=1.000000 : least E Psi over all certificates 3.229e-04
+test 2: body 3  rho in [0.626,1.142], Var p 0.1230, E(b)=1.000000 : least E Psi over all certificates 4.055e-03
+test 2: body 4  rho in [0.991,1.045], Var p 0.0019, E(b)=1.000000 : least E Psi over all certificates 4.086e-05
+test 2: body 5  rho in [0.977,1.117], Var p 0.0046, E(b)=1.000000 : least E Psi over all certificates 4.585e-05

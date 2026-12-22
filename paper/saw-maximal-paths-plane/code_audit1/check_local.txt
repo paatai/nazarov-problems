@@ -1,0 +1,3 @@
+Step 1: F connected, inequalities for G hold
+Step 2: ends in the claimed order on the boundary, x1+x2>=3a/2-6k on the two other paths
+Step 3: all sets Q_a lie in the face; largest number of diagonal moves 28

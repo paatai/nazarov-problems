@@ -1,0 +1,4 @@
+ratio 2, rho = 1/2, two scales:   True
+ratio 2, rho = 1/3, three scales: True
+ratio 3, rho = 1/2, three scales: True
+arbitrary unions of cells are dust with two scales: True

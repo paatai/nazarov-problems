@@ -1,0 +1,16 @@
+ok   I[1]
+ok   I[(a+b)^-2]
+ok   I[(a-b)(a+b)^-2]
+ok   I[ab(a+b)^-2]
+ok   I[(a+b)^2]
+ok   I[(2u2+a-b)^2]
+ok   I[(2u2+a-b)^4(a+b)^-2]
+[True, True, True] f, f2, f4
+L(Theta) = 160/729  l_4 in S: [1, -4, 8/3] expected [1, -4, 8/3]
+L(A)-20/729 xi^4 z^4 = 0
+(B): 0  quartic: 0
+R2/R0 <= 0.0796924662554638 <= 0.08;  R4/R2 <= 0.125262316420296 <= 1/7;  35/3888 < 3/320: True
+
+real	0m22.267s
+user	0m18.925s
+sys	0m0.271s

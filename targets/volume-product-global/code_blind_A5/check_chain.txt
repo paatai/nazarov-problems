@@ -1,0 +1,2 @@
+polynomials: 803 bodies (172 left out), (max rho/min rho - 1)/eta_n up to 0.91; largest quotients left/right (must be <= 1): {'1.1': 0.5296, '2.3': 0.0098, '2.4': 0.6748} ; (1.2): largest ((1-chi)^n - E rho^n)/x^2 (must be <= 0): -26.352
+cosines: 683 bodies (0 left out), (max rho/min rho - 1)/eta_n up to 0.99; largest quotients left/right (must be <= 1): {'1.1': 0.5074, '2.3': 0.0302, '2.4': 0.622} ; (1.2): largest ((1-chi)^n - E rho^n)/x^2 (must be <= 0): -26.862

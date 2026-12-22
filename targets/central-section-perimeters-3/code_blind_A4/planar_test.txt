@@ -1,0 +1,1 @@
+admissible polygons 2555  smallest A-lower bound 0.0743, smallest upper bound-A 0.0174

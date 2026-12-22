@@ -1,0 +1,16 @@
+part 1, n= 3: E f = 0.13268 (Monte Carlo 0.13269 +- 0.00019), E f_- = 0.03971 (0.03973)
+part 1, n= 4: E f = 0.06770 (Monte Carlo 0.06764 +- 0.00018), E f_- = 0.06308 (0.06309)
+part 1, n= 5: E f = 0.05604 (Monte Carlo 0.05608 +- 0.00007), E f_- = 0.01186 (0.01186)
+part 1, n= 8: E f = 0.03225 (Monte Carlo 0.03216 +- 0.00004), E f_- = 0.00712 (0.00714)
+part 1, n=15: E f = 0.02158 (Monte Carlo 0.02157 +- 0.00002), E f_- = 0.00144 (0.00144)
+part 1: 60 cases; smallest (E f/E f_-)/(lower bound) = 1.024
+part 2, n= 3, eps=0.00900: largest log(s_max/s_min) = 0.012948 <= x0 = 0.014599 of Lemma 9 (ratio 0.89)
+part 2, n= 3, eps=0.05000: largest log(s_max/s_min) = 0.070973 <= x0 = 0.089046 of Lemma 9 (ratio 0.80)
+part 2, n= 4, eps=0.00625: largest log(s_max/s_min) = 0.010323 <= x0 = 0.012158 of Lemma 9 (ratio 0.85)
+part 2, n= 6, eps=0.00347: largest log(s_max/s_min) = 0.007321 <= x0 = 0.008984 of Lemma 9 (ratio 0.81)
+part 2, n=10, eps=0.00156: largest log(s_max/s_min) = 0.004775 <= x0 = 0.006042 of Lemma 9 (ratio 0.79)
+part 2, n=46, eps=0.00010: largest log(s_max/s_min) = 0.001204 <= x0 = 0.001576 of Lemma 9 (ratio 0.76)
+
+real	0m24.855s
+user	0m13.729s
+sys	0m0.486s

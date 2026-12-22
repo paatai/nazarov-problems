@@ -1,4 +1,4 @@
-# multipliers: name i k coefficient (names as in Section 7 of the report); E2 has the coefficient 1
+# multipliers: name i k coefficient (names as in Section 4 of the report); (I2) has the coefficient 1
 lam1 0 0 1.45322
 fs 1 0 -0.46427
 fs 3 0 0.37798

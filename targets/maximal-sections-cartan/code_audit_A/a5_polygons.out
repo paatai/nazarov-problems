@@ -1,0 +1,14 @@
+body    0: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [-0.10731, -0.10325, -0.10122]  tot/(P-A)(q) = 0.1330
+body  300: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [-1.9997, -1.9975, -1.9964]  tot/(P-A)(q) = 0.0997
+body  600: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [-2.0771, -2.0839, -2.0873]  tot/(P-A)(q) = 0.0480
+body  900: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [-2.2227, -2.221, -2.2201]  tot/(P-A)(q) = 0.0493
+body 1200: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [1.0418, 1.0136, 0.99949]  tot/(P-A)(q) = 0.3125
+body 1500: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [2.5158, 2.5149, 2.5145]  tot/(P-A)(q) = 0.0195
+body 1800: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [-6.4473, -6.4716, -6.4838]  tot/(P-A)(q) = 0.0208
+body 2100: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [-3.9622, -3.9559, -3.9526]  tot/(P-A)(q) = 0.0487
+body 2400: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [-4.9254, -4.9234, -4.9223]  tot/(P-A)(q) = 0.1846
+body 2700: [max - sum_{k<=4} N_k sigma^k]/sigma^5 / N_1 at sigma = .01,.005,.0025: [-2.6553, -2.6613, -2.6643]  tot/(P-A)(q) = 0.1771
+polygons: 3000
+relation of order 8: largest |l_8(P_K-A_K)|/A_K(q) = 8.415615995001665e-16 ; (P_K-A_K)(q) from the law of t against (U/2) int xi^6 z^8 Lambda^2 B: 1.4290624591010113e-15
+largest sum L_k N_k U/(P_K-A_K)(q) = 0.363 (0.94 proved, 1 needed); smallest (P-A)/(14 U E) = 1.0451 ; largest total/13.04 = 0.4633 ; |tau0|,|tau1| in units (E/S)^(1/2) at most 2.408 3.796 (2.61, 14.7)
+Lemma 31, largest left side/right side: (a) [0.8235, 0.9609, 0.9642, 0.9526, 0.8203] (b) [np.float64(0.9834), np.float64(0.9808)] (c) 0.4177

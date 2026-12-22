@@ -8,3 +8,46 @@ n=3 start +0.020 P_6: quotient 1.229, max/min rho 1.029
 n=3 start -0.020 P_6: quotient 1.280, max/min rho 1.029
 n=3: random phase 2 bodies, best quotient 1.280 (max/min rho 1.029)
 n=3: after hill climbing (195 bodies): quotient 1.382, max/min rho 1.082, L=0.01109, R=0.00803, r_k^2 for k=4,6,8,10: [0.      0.00084 0.      0.     ]
+n=4 start +0.020 P_6: quotient 0.835, max/min rho 1.025
+n=4 start -0.020 P_6: quotient 0.885, max/min rho 1.025
+n=4: random phase 2 bodies, best quotient 0.885 (max/min rho 1.025)
+n=4: after hill climbing (309 bodies): quotient 1.019, max/min rho 1.105, L=0.00655, R=0.00643, r_k^2 for k=4,6,8,10: [0.      0.00095 0.      0.     ]
+n=4 start +0.060 P_6: quotient 0.792, max/min rho 1.077
+n=4 start -0.060 P_6: quotient 0.935, max/min rho 1.077
+n=4: random phase 2 bodies, best quotient 0.935 (max/min rho 1.077)
+n=4: after hill climbing (311 bodies): quotient 1.046, max/min rho 1.133, L=0.01219, R=0.01166, r_k^2 for k=4,6,8,10: [2.00e-05 1.78e-03 0.00e+00 0.00e+00]
+n=5 start +0.030 P_6: quotient 0.595, max/min rho 1.035
+n=5 start -0.030 P_6: quotient 0.657, max/min rho 1.035
+n=5: random phase 2 bodies, best quotient 0.657 (max/min rho 1.035)
+n=5: after hill climbing (136 bodies): quotient 0.723, max/min rho 1.106, L=0.00294, R=0.00407, r_k^2 for k=4,6,8,10: [0.     0.0007 0.     0.    ]
+n=4 start +0.060 P_6: quotient 0.792, max/min rho 1.077
+n=4 start -0.060 P_6: quotient 0.935, max/min rho 1.077
+n=4: random phase 2 bodies, best quotient 0.935 (max/min rho 1.077)
+n=4: after hill climbing (292 bodies): quotient 1.046, max/min rho 1.133, L=0.01209, R=0.01156, r_k^2 for k=4,6,8,10: [2.00e-05 1.77e-03 0.00e+00 0.00e+00]
+n=4: the same body on a grid of 1500 points: quotient 1.0464 (before: 1.0458), L=0.012114, R=0.011576, r_2^2=7.4e-12
+n=5 start +0.050 P_6: quotient 0.573, max/min rho 1.059
+n=5 start -0.050 P_6: quotient 0.675, max/min rho 1.059
+n=5: random phase 2 bodies, best quotient 0.675 (max/min rho 1.059)
+n=5: after hill climbing (252 bodies): quotient 0.772, max/min rho 1.165, L=0.00860, R=0.01114, r_k^2 for k=4,6,8,10: [2.00e-05 2.04e-03 0.00e+00 2.00e-05]
+n=5: the same body on a grid of 1500 points: quotient 0.7727 (before: 0.7724), L=0.008611, R=0.011144, r_2^2=1.6e-11
+--- faster version: M = 220 grid points, 13 bisection steps
+n=5 start +0.080 P_6: quotient 0.545, max/min rho 1.096
+n=5 start -0.080 P_6: quotient 0.700, max/min rho 1.096
+n=5: random phase 2 bodies, best quotient 0.700 (max/min rho 1.096)
+n=5: after hill climbing (2112 bodies): quotient 0.818, max/min rho 1.159, L=0.00711, R=0.00870, r_k^2 for k=4,6,8,10: [3.0e-05 1.7e-03 1.0e-05 0.0e+00]
+n=5: the same body on a grid of 660 points: quotient 0.8182 (before: 0.8182), L=0.007155, R=0.008744, r_2^2=2.5e-10
+n=7 start +0.050 P_6: quotient 0.342, max/min rho 1.055
+n=7 start -0.050 P_6: quotient 0.413, max/min rho 1.055
+n=7: random phase 2 bodies, best quotient 0.413 (max/min rho 1.055)
+n=7: after hill climbing (2081 bodies): quotient 0.544, max/min rho 1.202, L=0.00234, R=0.00430, r_k^2 for k=4,6,8,10: [2.00e-05 1.18e-03 2.00e-05 0.00e+00]
+n=7: the same body on a grid of 660 points: quotient 0.5429 (before: 0.5441), L=0.002348, R=0.004325, r_2^2=1.7e-09
+n=5 start +0.120 P_6: quotient 0.515, max/min rho 1.146
+n=5 start -0.120 P_6: quotient 0.717, max/min rho 1.131
+n=5: random phase 2 bodies, best quotient 0.717 (max/min rho 1.131)
+n=5: after hill climbing (1738 bodies): quotient 0.821, max/min rho 1.162, L=0.00747, R=0.00911, r_k^2 for k=4,6,8,10: [3.00e-05 1.78e-03 1.00e-05 0.00e+00]
+n=5: the same body on a grid of 660 points: quotient 0.8209 (before: 0.8206), L=0.007501, R=0.009137, r_2^2=1.1e-10
+n=6 start +0.080 P_6: quotient 0.406, max/min rho 1.092
+n=6 start -0.080 P_6: quotient 0.534, max/min rho 1.092
+n=6: random phase 2 bodies, best quotient 0.534 (max/min rho 1.092)
+n=6: after hill climbing (1102 bodies): quotient 0.652, max/min rho 1.190, L=0.00477, R=0.00732, r_k^2 for k=4,6,8,10: [3.0e-05 1.7e-03 1.0e-05 1.0e-05]
+n=6: the same body on a grid of 660 points: quotient 0.6523 (before: 0.6524), L=0.004786, R=0.007337, r_2^2=4.4e-09

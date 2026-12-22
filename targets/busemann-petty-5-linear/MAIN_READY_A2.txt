@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/busemann-petty-5-linear, part A2 (problem N112, Problem 5 of Busemann and Petty). Complete and re-read as a hostile referee: Tuesday 22 December 2026, 13:57 PT. The files listed below are frozen; corrections only in separate files.
+
+1. Theorem 1 (COMPUTER-ASSISTED, interval arithmetic). Every origin-symmetric convex body K in R^6 with h_K(u) |K cap u^perp| = const is an ellipsoid. No smoothness, further symmetry or closeness to a ball is assumed.
+2. Proposition 2 (proved by hand, every convex body with 0 in the interior, every n >= 2). For every t > 0: (n-1) E[(t-rho)_+/rho] >= E[|grad log rho|^2 ; rho < t].
+3. Proposition 3 (proved by hand, every n). Certificates with the properties (S), (P) exclude solutions; with (S), (P') they leave only the ball.
+
+What is computed: 124 sets of multipliers (code_A2/certs_n6.txt) satisfy (S), (P) or (P') (verify.cpp, less than 1 second), and they cover all parameters (check_cover.py, 156062 cells, about 1 minute). The search for the multipliers (search.py) is heuristic and not part of the proof.
+Literature used: Brunn-Minkowski, Blaschke-Santalo, multipliers of the spherical Radon transform. Nothing recent.
+Not claimed: any other dimension; Problem 8.
+
+md5:
+  ee9d4c6e8a2413e950cd8a688840c312  constructor_A2.md
+  994535086a28d2c640e75083fa1f2c86  blind_statements_A2.md
+  a3240ef64e51fb8af8fa993ed5b0ac30  blind_hints_A2.md
+  f55877a7287528b789c760a4075684f6  code_A2/verify.cpp
+  049521a4eef99166c81136905b740dfe  code_A2/check_cover.py
+  90db2d099478b997b4049d5ce9018000  code_A2/certs_n6.txt
+  70d4b44dd6fca8c8e74698336f29632e  code_A2/verify_n6.txt
+  3e91215b296d73f0f3c88ec13878b1a0  code_A2/cover_n6.txt
+  43c54f65075bd894327379fc8473416e  code_A2/check_certificates.py
+  f320be417574732eccf42a9c58fd0c56  code_A2/check_ingredients.py
+  69df15b7c445f009c32267b1c8265ef6  code_A2/search.py

@@ -1,0 +1,23 @@
+log C(E, S_p) for dust in T (B_2 spectra, R = 1), with |E| log C / log(2/|E|):
+  Q=  8 rho=0.0156 L=1 places r    |E|=0.9844  arcs      9  log C =  0.049,  0.049   quotient 0.068
+  Q=  8 rho=0.0156 L=3 places r    |E|=0.9539  arcs    567  log C =  0.083,  0.090   quotient 0.116
+  Q=  8 rho=0.0156 L=5 places r    |E|=0.9240  arcs  35148  log C =  0.117,  0.120   quotient 0.144
+  Q=  8 rho=0.0156 L=1 places l    |E|=0.9844  arcs      8  log C =  0.046,  0.043   quotient 0.060
+  Q=  8 rho=0.0156 L=3 places l    |E|=0.9570  arcs    504  log C =  0.071,  0.082   quotient 0.106
+  Q=  8 rho=0.0156 L=5 places l    |E|=0.9303  arcs  31360  log C =  0.100,  0.110   quotient 0.134
+  Q=256 rho=0.5000 L=1 places r    |E|=0.5000  arcs    257  log C =  0.821,  0.892   quotient 0.322
+  Q=256 rho=0.5000 L=2 places r    |E|=0.2500  arcs  32885  log C =  1.514,  1.554   quotient 0.187
+  Q=256 rho=0.5000 L=1 places l    |E|=0.5000  arcs    256  log C =  0.693,  0.693   quotient 0.250
+  Q=256 rho=0.5000 L=2 places l    |E|=0.2500  arcs  32768  log C =  1.386,  1.386   quotient 0.167
+  Q=  2 rho=0.5000 L=1 places dyad |E|=0.5000  arcs      1  log C =  0.750,  0.718   quotient 0.259
+  Q=  2 rho=0.5000 L=2 places dyad |E|=0.2500  arcs      1  log C =  1.508,  1.432   quotient 0.172
+  Q=  2 rho=0.5000 L=3 places dyad |E|=0.1250  arcs      1  log C =  2.302,  2.171   quotient 0.098
+one arc J (Lemma 2.3), |J| log C(J, S_p):
+  p=11  |J|=0.500: 0.375  |J|=0.250: 0.377  |J|=0.125: 0.288  |J|=0.062: 0.200
+  p=31  |J|=0.500: 0.359  |J|=0.250: 0.358  |J|=0.125: 0.271  |J|=0.062: 0.186
+  p=61  |J|=0.500: 0.354  |J|=0.250: 0.353  |J|=0.125: 0.266  |J|=0.062: 0.180
+1 <= 2^m |lead|                  largest quotient 1
+|b_s| <= 2^(s+m)                 largest quotient 1
+Lemma 2.4                        largest quotient 0.3865
+Lemma 3.1 (worst u)              largest quotient 0.01129
+failures: []

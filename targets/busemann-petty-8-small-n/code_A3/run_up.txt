@@ -1,0 +1,27 @@
+# Curated by Paata Ivanisvili
+# n = 6, unfinished work: cells for 1.40 <= lambda <= 8/3 (F: certified E F > 0; D1: lower bound of D larger than the upper bound; e: empty)
+lam [1.4000,1.4100]: 6 cells closed {'F': 4, 'D1': 2} smallest certified E F 0.00009 11s
+lam [1.4100,1.4240]: 6 cells closed {'F': 4, 'D1': 2} smallest certified E F 0.00007 17s
+lam [1.4240,1.4436]: 6 cells closed {'F': 4, 'D1': 2} smallest certified E F 0.00026 23s
+lam [1.4436,1.4710]: 6 cells closed {'F': 4, 'D1': 2} smallest certified E F 0.00313 29s
+lam [1.4710,1.5095]: 6 cells closed {'F': 4, 'D1': 2} smallest certified E F 0.00069 36s
+lam [1.5095,1.5632]: 6 cells closed {'F': 4, 'D1': 2} smallest certified E F 0.00168 40s
+lam [1.5632,1.6232]: 6 cells closed {'F': 4, 'D1': 2} smallest certified E F 0.00402 45s
+lam [1.6232,1.6832]: 6 cells closed {'D1': 6}  48s
+lam [1.6832,1.7432]: 6 cells closed {'D1': 6}  50s
+lam [1.7432,1.8032]: 6 cells closed {'D1': 6}  53s
+lam [1.8032,1.8632]: 6 cells closed {'D1': 6}  55s
+lam [1.8632,1.9232]: 6 cells closed {'D1': 6}  58s
+lam [1.9232,1.9832]: 6 cells closed {'D1': 6}  60s
+lam [1.9832,2.0432]: 6 cells closed {'D1': 6}  63s
+lam [2.0432,2.1032]: 6 cells closed {'D1': 6}  65s
+lam [2.1032,2.1632]: 6 cells closed {'D1': 6}  67s
+lam [2.1632,2.2232]: 6 cells closed {'D1': 6}  68s
+lam [2.2232,2.2832]: 6 cells closed {'D1': 6}  70s
+lam [2.2832,2.3432]: 6 cells closed {'D1': 6}  72s
+lam [2.3432,2.4032]: 6 cells closed {'e': 1, 'D1': 5}  74s
+lam [2.4032,2.4332]: 6 cells closed {'e': 6}  76s
+lam [2.4332,2.4752] no law 76s
+lam [2.4752,2.5382] no law 76s
+lam [2.5382,2.6327] no law 76s
+lam [2.6327,2.6667]: no law, by hand: x^8 - lam x^6 <= 20.6 (x^5 - 1) - 0.9 on [r(lam), R(lam)]

@@ -1,4 +1,4 @@
-// Rigorous lower bounds LO_i for A(M), blind_reconstruction_A4.md, Section 5 (Proposition 3). Interval arithmetic: iv.hpp.
+// Rigorous lower bounds for A(M), blind_reconstruction_A4.md, Section 6 (Proposition 3). Interval arithmetic: iv.hpp.
 // M symmetric convex curve, perimeter 2 pi, boundary point P0=(rho0,0), Z=(0,z) on M, support line at Z: y=z+kap x, kap=c z>=0 (after a reflection).
 // The program verifies A>=T(rho0) on every cell, T linear between the node values T(ra),T(rb): for a fixed chain A-lam*L is concave in rho0, so end points suffice.
 // Lagrangian: A = lam*pi + sum over the two arcs of (A_arc-lam*L_arc). Candidate arcs by Lemma 5.  For every angular variable: corner values minus w^2/8*sup(second derivative).
@@ -54,7 +54,7 @@ int main(int argc,char**argv){ for(int l=0;l<NL;l++)LAM[l]=0.95+0.05*l; // usage
    for(int j=0;j<n;j++)if(okP[j])for(int i=0;i<=j;i++)if(okP[i]){ double c1=w8(i)*pos((k==2?F2[i]:0)+E1[i*n+j]),c2=w8(j)*pos(E2[i*n+j]); double cl=2*w8(i)*amax+w8(j)*amax;   // second derivative of -|V-Q| is <= |V''|<=amax
      for(int sj=0;sj<2;sj++)for(int si=0;si<2;si++){const P&u=si?G[i].v1:G[i].v0,&v=sj?G[j].v1:G[j].v0; I A=EA(u,v),L=EL(u,v); if(i==j&&si>sj)L=-L; for(int c=0;c<2;c++)for(int l=0;l<NL;l++){double p=cur[id(i,si,c,l)]; if(p>1e17)continue; double x=(I(p)+A-I(LAM[l])*(L+I(cl))-I(c1)-I(c2)).lo; double&q=nxt[id(j,sj,c,l)]; if(x<q)q=x;}}}
    cur=nxt; for(size_t q=0;q<best.size();q++)best[q]=min(best[q],nxt[q]); }
-  // verification of the target T by adaptive subdivision in (z,c)
+  // verification of the target T by adaptive subdivision in (z,c); a margin of 1e-9 covers the few double operations outside interval arithmetic (relative error<1e-15)
   double T[2]={std::floor(1e4*tip(ra))/1e4,std::floor(1e4*tip(rb))/1e4}; long boxes=0; bool ok=true; double worst=INF,lastv=0; vector<std::pair<double,double>> ZS; int nz0=16; for(int iz=nz0-1;iz>=0;iz--)ZS.push_back({r2+(s-r2)*iz/nz0,iz==nz0-1?s:r2+(s-r2)*(iz+1)/nz0}); double zw=(s-r2)/nz0/40;
   while(!ZS.empty()&&ok){ double za=ZS.back().first,zb=ZS.back().second; ZS.pop_back(); double ZC[2]={za,zb};
    vector<double> W(n*4*NL,INF); auto iw=[&](int j,int c,int cz,int l){return ((j*2+c)*2+cz)*NL+l;};
@@ -72,21 +72,26 @@ int main(int argc,char**argv){ for(int l=0;l<NL;l++)LAM[l]=0.95+0.05*l; // usage
         I y=num/dd,x=r+QM*y; P X{x,y},Zz{I(0),z}; I A=r*ilog(y/(I(2)*r))+EA(X,Zz),L=EL(P{r,I(0)},X)+EL(X,Zz); for(int c=0;c<2;c++)for(int cz=0;cz<2;cz++)for(int l=0;l<NL;l++)g[0][c][cz][l]=min(g[0][c][cz][l],(A-I(LAM[l])*L).lo);}
      // arc 2 (descending line y=z(1-c x)); y+c z x is concave along the boundary, so its minimum over a cell is at an end point
      vector<char> al(n,0); bool any=false; for(int j=0;j<n;j++)if(okP[j]){I h=G[j].v0.y+Ca*I(za)*G[j].v0.x,h1=G[j].v1.y+Ca*I(za)*G[j].v1.x; if(min(h.lo,h1.lo)<=zb){al[j]=1;any=true; for(int c=0;c<2;c++)for(int cz=0;cz<2;cz++)for(int l=0;l<NL;l++)g[1][c][cz][l]=min(g[1][c][cz][l],W[iw(j,c,cz,l)]);}}
-     double send=((I(rb)+QM*I(zb))/(I(1)+QM*Ca*I(za))).hi; if(ca>0)send=min(send,(I(1)/Ca).hi); send=min(send,Rr.hi); {I zz=sqr(I(za)),p=zz*Cb,q=I(1)+p*Cb; send=min(send,((p+isqrt(sqr(p)+q*imax(I(0),sqr(Rr)-zz)))/q).hi);} /* |Vb|<=R: s^2+za^2(1-cb s)^2<=R^2 */ if(!(send>1e-6))send=1e-6; int ns=std::ceil(send/.04);
+     double send=((I(rb)+QM*I(zb))/(I(1)+QM*Ca*I(za))).hi; if(ca>0)send=min(send,(I(1)/Ca).hi); send=min(send,Rr.hi); {I zz=sqr(I(za)),p=zz*Cb,q=I(1)+p*Cb; double root=((p+isqrt(sqr(p)+q*imax(I(0),sqr(Rr)-zz)))/q).hi; if((I(root)*Cb).hi<=1)send=min(send,root);} /* |Vb|<=R implies s^2+za^2(1-cb s)^2<=R^2 as long as cb s<=1 */ if(!(send>1e-6))send=1e-6; int ns=std::ceil(send/.04);
      for(int is=0;is<ns;is++){double sa=send*is/ns,sb=is==ns-1?send:send*(is+1)/ns; I one=I(1)-Ca*I(sa); double G0=0,G1=0; if(one.lo>1e-9){I H=ca>1e-9?-(ilog(one))/Ca:I(sa); double f=pos((I(1)-I(rb)*Cb).lo); G0=max(0.,(I(f)*H).lo); G1=(I(G0)+I(f)*(I(sb)-I(sa))/one).lo;}
        for(int c=0;c<2;c++)for(int cz=0;cz<2;cz++){I r(RC[c]),z(ZC[cz]),A=r*ilog(z/(I(2)*r)); double Lv[2]; for(int e=0;e<2;e++){I ss(e?sb:sa); I yy=imax(I(0),I(1)-Ca*ss)*z; Lv[e]=(isqrt(sqr(ss-r)+sqr(yy))+ss*isqrt(I(1)+sqr(z*Cb))).hi;} for(int l=0;l<NL;l++){double x=min((A+I(G0)-I(LAM[l])*I(Lv[0])).lo,(A+I(G1)-I(LAM[l])*I(Lv[1])).lo); if(x<g[1][c][cz][l])g[1][c][cz][l]=x;}}}
      auto val=[&](int l){double m=INF; for(int c=0;c<2;c++)for(int cz=0;cz<2;cz++)m=min(m,(I(LAM[l])*(PI-I(2*ex))+I(g[0][c][cz][l])+I(g[1][c][cz][l])-I(T[c])).lo); return m;};
      int lb=-1; double v=-INF; for(int l=0;l<NL&&LAM[l]<=lmax;l++){double m=val(l); if(m>v){v=m;lb=l;}}
      // family (3): chain on the boundary of Omega ending at U in cell j, then Vb=(s,z(1-c s)) on the line, 0<=s<=x_U; only for the chosen multiplier.
-     // For fixed U: A(s;c)>=A(s;cb), L(s;c)<=L(s;ca).  If U is below the line for cb, A(.;cb) is convex in s, so it lies above the extension of the previous chord; always A>=A(U->Z). -lam*L is concave.
-     if(!bad&&v>=0&&any){ int l=lb; for(int j=0;j<n;j++)if(al[j]){ double h3=d2E(G[j].a,G[j].b,I(G[j].t0,G[j].t1),P{I(0,min(send,G[j].v0.x.hi)),I(G[j].v0.y.lo,zb)},true),ca1=w8(j)*pos(F2[j]+h3),cb1=w8(j)*pos(h3),cl=2*w8(j)*amax;
-        double vL[2][2]={{INF,INF},{INF,INF}},vC[2][2]={{INF,INF},{INF,INF}}; bool some=false; // vL: length as computed; vC: A>=A(U->Z) and length<=x_U+z-y_U (the arc from U to Z is monotone)
-        for(int sd=0;sd<2;sd++){const P&u=sd?G[j].v1:G[j].v0; double pre[2]; for(int c=0;c<2;c++)pre[c]=min((I(P1[id(j,sd,c,l)])-I(ca1)).lo,(I(best[id(j,sd,c,l)])-I(cb1)).lo); if(min(pre[0],pre[1])>1e17)continue; double xm=min(send,G[j].v0.x.hi); int ns3=std::ceil(xm/.06);
-         for(int cz=0;cz<2;cz++){I z(ZC[cz]); P Z{I(0),z}; I E0=EA(u,Z); bool below=(z*(I(1)-Cb*u.x)-u.y).lo>=0; I fp=E0,fi=E0; double res=INF; I Li=EL(u,Z);
-          for(int is=0;is<ns3;is++){ I sn(is==ns3-1?xm:xm*(is+1)/ns3); P Vn{sn,imax(I(0),I(1)-Ca*sn)*z}; I Ln=EL(u,Vn)+sn*isqrt(I(1)+sqr(z*Cb)); double b0=min((E0-I(LAM[l])*Li).lo,(E0-I(LAM[l])*Ln).lo),b1=-INF; I fn=E0; if(below){I yn=(I(1)-Cb*sn)*z; I line=is==0?E0:I(2)*fi-fp; b1=min((fi-I(LAM[l])*Li).lo,(line-I(LAM[l])*Ln).lo); if(yn.lo>1e-6&&u.y.lo>0){P Vb{sn,yn}; I one=I(1)-Cb*sn; I H=cb>1e-9?-(ilog(one))/Cb:sn; fn=EA(u,Vb)+H;} else fn=line;} res=min(res,max(b0,b1)); fp=fi; fi=fn; Li=Ln; }
-          some=true; I cap=u.x+z-u.y; for(int c=0;c<2;c++){double x=(I(pre[c])+I(res)-I(LAM[l])*I(cl)).lo,x2=(I(pre[c])+E0-I(LAM[l])*(cap+I(2*cl))).lo; vL[c][cz]=min(vL[c][cz],x); vC[c][cz]=min(vC[c][cz],x2);}}}
-        if(some)for(int c=0;c<2;c++)for(int cz=0;cz<2;cz++){double x=max(vL[c][cz],vC[c][cz]); if(x<g[1][c][cz][l])g[1][c][cz][l]=x;}} v=val(l); }
-     if(!bad&&v>=0){worst=min(worst,v);continue;} lastv=bad?-99:v;
+     // Three lower bounds of g, each a smooth function of the parameter of U, so each is estimated by its values at the two ends of the cell (minus the second-order term) before the maximum is taken:
+     //  b0: A>=A(U->Z), L(s;c)<=L(s;ca);   b1: A(s;c)>=A(s;cb), L(s;c)<=L(s;ca);   bc: A>=A(U->Z), length of the arc from U to Z <= x_U+z-y_U (monotone arc).
+     // A(.;cb) is convex in s if D=z(1-cb x_U)-y_U>=0 (then it lies above the extension of the previous chord) and concave if D<=0. -lam*L is concave in s.
+     if(!bad&&v>=1e-9&&any){ int l=lb; for(int j=0;j<n;j++)if(al[j]){ double xm=min(send,G[j].v0.x.hi),yu=G[j].v0.y.lo,cl=2*w8(j)*amax; int ns3=max(1,(int)std::ceil(xm/.06));
+        // second derivative of E(U,Q): Q=Z or Vb(s;c) with y>=y_U>=yu (bounds b0, bc), and Q=Vb(s;cb) with y>=za(1-cb s) on the s-interval 'is' (bound b1)
+        auto D2=[&](double yl){return d2E(G[j].a,G[j].b,I(G[j].t0,G[j].t1),P{I(0,xm),I(yl,zb)},true);}; double h3=D2(yu); vector<double> H(ns3); for(int is=0;is<ns3;is++){double yl=(I(za)*(I(1)-Cb*I(is==ns3-1?xm:xm*(is+1)/ns3))).lo; H[is]=yl>=yu?h3:yl>1e-6?D2(yl):INF;}
+        auto pr=[&](double h,int sd,int c){return h>1e17?-INF:min((I(P1[id(j,sd,c,l)])-I(w8(j)*pos(F2[j]+h))).lo,(I(best[id(j,sd,c,l)])-I(w8(j)*pos(h))).lo);};
+        double pre[2][2]; for(int sd=0;sd<2;sd++)for(int c=0;c<2;c++)pre[sd][c]=pr(h3,sd,c);
+        for(int cz=0;cz<2;cz++){I z(ZC[cz]); P Z{I(0),z}; vector<double> b0[2],b1[2]; double bc[2]; 
+          for(int sd=0;sd<2;sd++){const P&u=sd?G[j].v1:G[j].v0; I E0=EA(u,Z),Dd=z*(I(1)-Cb*u.x)-u.y; I fp=E0,fi=E0,Li=EL(u,Z); bc[sd]=(E0-I(LAM[l])*(u.x+z-u.y+I(2*cl))).lo;
+            for(int is=0;is<ns3;is++){ I sn(is==ns3-1?xm:xm*(is+1)/ns3); P Vn{sn,imax(I(0),I(1)-Ca*sn)*z}; I Ln=EL(u,Vn)+sn*isqrt(I(1)+sqr(z*Cb)); b0[sd].push_back(min((E0-I(LAM[l])*(Li+I(2*cl))).lo,(E0-I(LAM[l])*(Ln+I(2*cl))).lo));
+              I yn=(I(1)-Cb*sn)*z,line=is==0?E0:I(2)*fi-fp,fn=line; bool act=yn.lo>1e-6; if(act){P Vb{sn,yn}; fn=EA(u,Vb)+(cb>1e-9?-(ilog(I(1)-Cb*sn))/Cb:sn);} double x=-INF; if(Dd.lo>=0)x=min((fi-I(LAM[l])*(Li+I(2*cl))).lo,(line-I(LAM[l])*(Ln+I(2*cl))).lo); else if(Dd.hi<=0&&act)x=min((fi-I(LAM[l])*(Li+I(2*cl))).lo,(fn-I(LAM[l])*(Ln+I(2*cl))).lo); if(!act&&Dd.lo<0)fn=I(-INF); b1[sd].push_back(x); fp=fi; fi=fn; Li=Ln; }}
+          for(int c=0;c<2;c++){ double r=INF; for(int is=0;is<ns3;is++)r=min(r,max(min((I(pre[0][c])+I(b0[0][is])).lo,(I(pre[1][c])+I(b0[1][is])).lo),H[is]>1e17?-INF:min((I(H[is]==h3?pre[0][c]:pr(H[is],0,c))+I(b1[0][is])).lo,(I(H[is]==h3?pre[1][c]:pr(H[is],1,c))+I(b1[1][is])).lo))); r=max(r,min((I(pre[0][c])+I(bc[0])).lo,(I(pre[1][c])+I(bc[1])).lo)); if(r<g[1][c][cz][l])g[1][c][cz][l]=r; }}} v=val(l); }
+     if(!bad&&v>=1e-9){worst=min(worst,v);continue;} lastv=bad?-99:v;
      if(cb-ca>cmax/50){double m=.5*(ca+cb);CS.push_back({ca,m});CS.push_back({m,cb});} else split=true;
    }
    if(split){ if(zb-za>zw){double m=.5*(za+zb);ZS.push_back({za,m});ZS.push_back({m,zb});} else {ok=false;printf("FAIL at z=%.4f value %.4f ",za,lastv);} }

@@ -1,0 +1,18 @@
+p=2.02: solution up to 5e-09; |r_2|/r_0=2e-17; max/min rho=1.0008; min delta=-1.4e-09; X^2=6.737e-08
+   (3.1) min(<dpsi,dphi>-(1-e^-delta)) = 1.4e-09 (>=0);  (3.2) 1.521e-06 <= 3.042e-06, 1.521e-06 <= 3.046e-06;  (3.3) -1.266e-09 <= 0
+   (3.4) 3.045e-06 <= 6.103e-06; before the last steps: 3.040e-06 <= 4.563e-06;   sum a_k over k=0 mod 4: 1.87e-12, over k=2 mod 4: 6.74e-08
+p=2.1: solution up to 5e-09; |r_2|/r_0=1e-17; max/min rho=1.0039; min delta=-1.6e-09; X^2=1.565e-06
+   (3.1) min(<dpsi,dphi>-(1-e^-delta)) = 1.6e-09 (>=0);  (3.2) 3.536e-05 <= 6.971e-05, 3.537e-05 <= 7.012e-05;  (3.3) -1.381e-07 <= 0
+   (3.4) 7.075e-05 <= 1.415e-04; before the last steps: 7.019e-05 <= 1.051e-04;   sum a_k over k=0 mod 4: 9.82e-10, over k=2 mod 4: 1.56e-06
+p=2.3: solution up to 7e-09; |r_2|/r_0=4e-17; max/min rho=1.0110; min delta=-1.6e-09; X^2=1.207e-05
+   (3.1) min(<dpsi,dphi>-(1-e^-delta)) = 1.6e-09 (>=0);  (3.2) 2.727e-04 <= 5.113e-04, 2.729e-04 <= 5.198e-04;  (3.3) -2.750e-06 <= 0
+   (3.4) 5.466e-04 <= 1.066e-03; before the last steps: 5.344e-04 <= 7.844e-04;   sum a_k over k=0 mod 4: 5.24e-08, over k=2 mod 4: 1.20e-05
+p=2.6: solution up to 2e-08; |r_2|/r_0=4e-17; max/min rho=1.0203; min delta=-2.3e-09; X^2=4.039e-05
+   (3.1) min(<dpsi,dphi>-(1-e^-delta)) = 2.3e-09 (>=0);  (3.2) 9.105e-04 <= 1.594e-03, 9.129e-04 <= 1.643e-03;  (3.3) -1.533e-05 <= 0
+   (3.4) 1.834e-03 <= 3.442e-03; before the last steps: 1.758e-03 <= 2.508e-03;   sum a_k over k=0 mod 4: 4.94e-07, over k=2 mod 4: 3.99e-05
+p=3.0: solution up to 5e-08; |r_2|/r_0=3e-17; max/min rho=1.0313; min delta=-2.7e-09; X^2=9.320e-05
+   (3.1) min(<dpsi,dphi>-(1-e^-delta)) = 3.2e-09 (>=0);  (3.2) 2.092e-03 <= 3.421e-03, 2.102e-03 <= 3.583e-03;  (3.3) -4.926e-05 <= 0
+   (3.4) 4.244e-03 <= 7.704e-03; before the last steps: 3.973e-03 <= 5.529e-03;   sum a_k over k=0 mod 4: 2.13e-06, over k=2 mod 4: 9.11e-05
+p=1.7: solution up to 4e-08; |r_2|/r_0=3e-17; max/min rho=1.0152; min delta=-1.6e-09; X^2=2.269e-05
+   (3.1) min(<dpsi,dphi>-(1-e^-delta)) = 1.7e-09 (>=0);  (3.2) 5.121e-04 <= 9.305e-04, 5.129e-04 <= 9.518e-04;  (3.3) -6.785e-06 <= 0
+   (3.4) 1.028e-03 <= 1.970e-03; before the last steps: 9.968e-04 <= 1.444e-03;   sum a_k over k=0 mod 4: 1.72e-07, over k=2 mod 4: 2.25e-05

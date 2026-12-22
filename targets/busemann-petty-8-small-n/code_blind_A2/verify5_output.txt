@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+python3 to_text5.py certificate5.json > cert5.txt; ./verify5 < cert5.txt
+strips 46, lambda range covered: yes, boxes 16095
+records 100 boxes 132314
+records 200 boxes 262120
+records 300 boxes 388826
+records 400 boxes 511174
+records 464, covering of (lambda,N,r0): complete, boxes 577666
+ALL VERIFIED

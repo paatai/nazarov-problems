@@ -1,0 +1,28 @@
+k= 0  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.00
+k= 1  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.17
+k= 2  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.22
+k= 3  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.23
+k= 4  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.23
+k= 5  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.23
+k= 6  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.23
+k= 7  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.23
+k= 8  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.23
+k= 9  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.23
+k=10  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 12.18
+k=11  y>=0: min V/lower = 1.000 (>=1), max V/upper = 1.000 (<=1);  y<0: constant 11.95
+l=0.05 A=  1.20 random signs  max over k=0..6:  2^(k/2)||T_k||/A = 2.03  sup|T_k|/A = 3.32  decay/A = 0.13   (errors on Lambda 6e-10, type 1e-05)
+l=0.05 A=  1.20 runs of 4     max over k=0..6:  2^(k/2)||T_k||/A = 1.91  sup|T_k|/A = 3.14  decay/A = 0.13   (errors on Lambda 7e-10, type 1e-05)
+l=0.05 A=  1.20 one step      max over k=0..6:  2^(k/2)||T_k||/A = 2.07  sup|T_k|/A = 3.38  decay/A = 0.07   (errors on Lambda 7e-10, type 1e-05)
+l=0.05 A=  1.20 iid, gaps     max over k=0..6:  2^(k/2)||T_k||/A = 2.07  sup|T_k|/A = 3.38  decay/A = 0.06   (errors on Lambda 4e-10, type 9e-06)
+l=0.15 A=  2.29 random signs  max over k=0..6:  2^(k/2)||T_k||/A = 1.14  sup|T_k|/A = 1.86  decay/A = 0.29   (errors on Lambda 9e-10, type 1e-05)
+l=0.15 A=  2.29 runs of 4     max over k=0..6:  2^(k/2)||T_k||/A = 0.98  sup|T_k|/A = 1.73  decay/A = 0.27   (errors on Lambda 8e-10, type 2e-05)
+l=0.15 A=  2.29 one step      max over k=0..6:  2^(k/2)||T_k||/A = 1.19  sup|T_k|/A = 2.51  decay/A = 0.20   (errors on Lambda 9e-10, type 2e-05)
+l=0.15 A=  2.29 iid, gaps     max over k=0..6:  2^(k/2)||T_k||/A = 1.03  sup|T_k|/A = 1.73  decay/A = 0.06   (errors on Lambda 5e-10, type 1e-05)
+l=0.20 A=  4.52 random signs  max over k=0..6:  2^(k/2)||T_k||/A = 0.46  sup|T_k|/A = 0.76  decay/A = 0.14   (errors on Lambda 9e-10, type 2e-05)
+l=0.20 A=  4.52 runs of 4     max over k=0..6:  2^(k/2)||T_k||/A = 0.54  sup|T_k|/A = 0.96  decay/A = 0.22   (errors on Lambda 8e-10, type 2e-05)
+l=0.20 A=  4.52 one step      max over k=0..6:  2^(k/2)||T_k||/A = 0.74  sup|T_k|/A = 1.67  decay/A = 0.18   (errors on Lambda 1e-09, type 3e-05)
+l=0.20 A=  4.52 iid, gaps     max over k=0..6:  2^(k/2)||T_k||/A = 0.85  sup|T_k|/A = 1.42  decay/A = 0.08   (errors on Lambda 8e-10, type 1e-05)
+l=0.24 A= 22.51 random signs  max over k=0..6:  2^(k/2)||T_k||/A = 0.08  sup|T_k|/A = 0.16  decay/A = 0.02   (errors on Lambda 7e-10, type 2e-05)
+l=0.24 A= 22.51 runs of 4     max over k=0..6:  2^(k/2)||T_k||/A = 0.12  sup|T_k|/A = 0.21  decay/A = 0.06   (errors on Lambda 8e-10, type 3e-05)
+l=0.24 A= 22.51 one step      max over k=0..6:  2^(k/2)||T_k||/A = 0.16  sup|T_k|/A = 0.42  decay/A = 0.06   (errors on Lambda 1e-09, type 3e-05)
+l=0.24 A= 22.51 iid, gaps     max over k=0..6:  2^(k/2)||T_k||/A = 0.11  sup|T_k|/A = 0.18  decay/A = 0.01   (errors on Lambda 6e-10, type 1e-05)

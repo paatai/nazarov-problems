@@ -1,0 +1,667 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm,array}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Origin-symmetric convex bodies with constant perimeters of central sections are balls},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\sE}{\mathsf{E}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sN}{\mathsf{N}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\se}{\mathsf{e}}
+\newcommand{\sg}{\mathsf{g}}
+\newcommand{\Sp}{S^2}
+\newcommand{\inr}{\iota}
+\newcommand{\xm}{x_{\max}}
+\newcommand{\Ceven}{C^\infty_{\mathrm{even}}(\Sp)}
+\newcommand{\scal}[2]{\langle #1,#2\rangle}
+\newcommand{\mean}[1]{\overline{#1}}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\Ric}{Ric}
+
+\begin{document}
+
+\title[Constant perimeters of central sections]{Origin-symmetric convex bodies with constant perimeters\\ of central sections are balls}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A15; Secondary 52A38, 44A12, 65G30}
+\keywords{Geometric tomography, central sections, perimeter, Gardner's problem, characterization of balls, Funk transform, interval arithmetic}
+
+\begin{abstract}
+We prove that an origin-symmetric convex body in $\R^3$ is a ball if all its sections by planes through the origin have the same perimeter. This answers the existence form of Problem~7.6 in Gardner's book \emph{Geometric Tomography}. It follows that an origin-symmetric convex body in $\R^n$, $n\ge3$, is a ball if all its sections by two-dimensional linear subspaces have the same perimeter. No smoothness is assumed. We integrate the equation for the perimeters and its Laplacian against the inverse Funk transform of the radial function and add integral identities that hold for every body. This reduces the theorem to inequalities at single points, in which only one nonlocal quantity occurs. It is an integral over a planar section of the body, and it is controlled by an extremal problem for symmetric convex curves of length $2\pi$ through a given point. The proof is computer-assisted: the lower bound in the planar problem and the inequalities at single points are verified by interval arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question and the result}
+A \emph{convex body} is a compact convex set with non-empty interior; it is \emph{origin-symmetric} if $K=-K$. For an origin-symmetric convex body $K\subset\R^3$ and $u\in\Sp$ let $\per_K(u)$ be the perimeter of the section $K\cap u^\perp$, that is, the length of its boundary curve in the plane $u^\perp$. Gardner asked whether origin-symmetric convex bodies are determined by these perimeters \cite[Problem~7.6, p.~289]{Gar06}. The case in which one of the bodies is a ball is stated separately in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7, p.~22 of the authors' preprint]{ANRY23}:
+\begin{quote}
+Problem 3. (Gardner [Ga, Problem 7.6]). Does there exist an origin-symmetric convex body $K\subset\R^3$ such that all perimeters of central sections of $K$ have the same length but $K$ is not a ball?
+\end{quote}
+We show that there is no such body.
+
+\begin{theorem}\label{thm:main}
+Let $K\subset\R^3$ be an origin-symmetric convex body. If all sections of $K$ by planes through the origin have the same perimeter, then $K$ is a ball.
+\end{theorem}
+
+No smoothness of $K$ is assumed. The proof is computer-assisted. It uses two finite verifications by interval arithmetic, Propositions~\ref{prop:lower} and~\ref{prop:point}; they are described in Sections~\ref{sec:planar}, \ref{sec:point} and~\ref{sec:comp} and take a few minutes of processor time. The programs are ancillary files of this paper.
+
+\begin{corollary}\label{cor:n}
+Let $n\ge3$ and let $K\subset\R^n$ be an origin-symmetric convex body. If all sections of $K$ by two-dimensional linear subspaces have the same perimeter, then $K$ is a ball.
+\end{corollary}
+
+\begin{proof}
+Let $c$ be the common perimeter. For every three-dimensional linear subspace $E$ the body $K\cap E$ satisfies the hypothesis of Theorem~\ref{thm:main} in $E$. So it is a ball, its centre is the origin, and its radius is $c/2\pi$. Every point of $\R^n$ lies in such a subspace.
+\end{proof}
+
+Convexity cannot be omitted: arbitrarily close to the unit ball there are non-convex origin-symmetric star bodies with Lipschitz radial functions, different from balls, all of whose central sections have the perimeter $2\pi$ \cite[Theorem~C]{CSP}.
+
+\subsection{What was known}\label{sec:known}
+\begin{itemize}
+\item \emph{Areas.} Origin-symmetric star bodies are determined by the areas of their central sections (Funk's section theorem, \cite[Corollary~7.2.7]{Gar06}). The area of $K\cap u^\perp$ is a linear functional of the square of the radial function, while the perimeter also contains the derivative of the radial function.
+\item \emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved that star bodies of revolution with $C^1$ radial functions are determined by the perimeters of their central sections, as reported in \cite[\S3]{RYZ13} and \cite{Gar26}; the preprint \cite{HNRZ} is unpublished and we have not seen it. For convex bodies of revolution with constant section perimeters no smoothness is needed \cite[Corollary~B.1]{CSP}.
+\item \emph{Analytic families.} Rusu \cite[Theorem~7]{Rus08} proved that the ball in $\R^n$ has no non-trivial deformation $K_t$ in the class of origin-symmetric star bodies, analytic in $t$ with respect to the $C^1$ norm of the radial function, for which all $k$-dimensional central sections have the same boundary measure as those of the ball. She conjectured \cite[Conjecture~2]{Rus08} that an origin-symmetric convex body $K\subset\R^n$ is the unit ball if, for some $k$ with $2\le k\le n-1$, the boundaries of all $k$-dimensional central sections of $K$ have the same $(k-1)$-dimensional measure as those of the unit ball. Corollary~\ref{cor:n} is the case $k=2$.
+\item \emph{Polytopes.} Yaskin \cite{Yas10} proved that origin-symmetric convex polytopes are determined, among such polytopes, by the perimeters of their central sections. He notes \cite[\S1]{Yas10} that ``it is not known whether the uniqueness holds if one of the bodies is the Euclidean ball.''
+\item \emph{Near a ball, and polars of zonoids.} The conclusion of Theorem~\ref{thm:main} was proved in \cite[Theorem~1]{CSP} for bodies that are close to a ball in the Hausdorff metric, also for the surface areas of central hyperplane sections in $\R^n$, and in \cite[Theorem~3]{CSP} for bodies whose polar body is a zonoid. We do not use these results.
+\item \emph{Two bodies.} In general, origin-symmetric convex bodies in $\R^3$ are not determined by the perimeters of their central sections, not even if their boundaries are smooth and have positive curvature \cite[Theorem~1]{NU}. By Theorem~\ref{thm:main} they are determined if one of the two bodies is a ball. For convex bodies that are not origin-symmetric see Ryabogin and Yaskin \cite[Theorem~2.4]{RY13}.
+\item \emph{Status.} In September 2026 Gardner wrote about Problem~7.6: ``The problem as stated, in all its versions, is still open'' \cite{Gar26}. Theorem~\ref{thm:main} is new as far as we know.
+\end{itemize}
+
+\subsection{The idea of the proof}\label{sec:idea}
+Let $\per_K\equiv2\pi$. Let $\rho$ be the radial function of $K$ on $\Sp$, $v=\nabla\log\rho$, $X=|v|^2$, $C_u=\Sp\cap u^\perp$, and let $R$ be the Funk transform, that is, integration over $C_u$. We use two equations, $\per_K(u)=2\pi$ and $\Delta_u\per_K(u)=0$. For smooth $K$ both are integrals over $C_u$. The second one contains the second derivatives of $\rho$, but only in the form of terms that are linear in $Q$ or $\det Q$, where $Q$ is a quadratic form on the tangent plane that is non-negative if and only if $K$ is convex.
+
+We integrate both equations against $R^{-1}(\rho-1)$ and add identities that hold for every body: integrals of total derivatives along great circles, divergence identities on $\Sp$, among them the one for the null Lagrangian $\det Q$, and an identity that comes from the cosine transform. Each identity may be multiplied by a free function of $\rho$ and $X$. The result is
+\begin{equation}\label{eq:idea}
+0=\int_{\Sp}\bigl(L_0+\scal{L_1}{Q}+L_2\det Q\bigr)\,d\sigma ,
+\end{equation}
+where $L_0,L_1,L_2$ depend at the point $\theta$ on $\rho(\theta)$, on $v(\theta)$ and on one nonlocal quantity, the function
+\[
+A_\theta(\varphi)=\int_{-\pi/2}^{\pi/2}\bigl(\rho(r,\varphi)-\rho(\theta)\bigr)\frac{dr}{|\sin r|},
+\]
+where $(r,\varphi)$ are polar coordinates on $\Sp$ around $\theta$. For fixed $\varphi$ this is an integral over the section of $K$ by one plane through $\theta$. All these sections are bounded by symmetric convex curves of length $2\pi$ through the same point $\rho(\theta)\theta$. How large and how small can the integral be for such a curve? The upper bound follows from a calibration (Lemma~\ref{lem:upper}). For the lower bound we show that it is enough to consider polygons with at most two vertices in each quadrant, all on one circle (Lemma~\ref{lem:lower}); then a finite verification is possible. The two bounds are good enough. For suitable multipliers, all values of $\rho$ and $v$ that can occur, and all functions $A_\theta$ between the two bounds, we have $L_0\ge2^{-9}X$, $L_1\ge0$ and $L_2\ge0$ (Proposition~\ref{prop:point}). Since $Q\ge0$, \eqref{eq:idea} gives $\nabla\rho=0$. The multipliers were found by linear programming, but this plays no role in the proof. If $K$ is not smooth, we apply the identities to mollifications of $K$ and pass to the limit, in which only first derivatives of $\rho$ remain (Section~\ref{sec:end}).
+
+In \cite{CSP} an equation of the same kind is used near the ball. There the nonlocal terms are small and are estimated by a singular integral bound; here they are not small, and we need their exact range.
+
+\subsection{What remains open}
+For $k\ge3$ Rusu's conjecture is known, as far as we know, only for bodies close to the ball \cite[Theorem~1]{CSP}. In particular, we do not know whether an origin-symmetric convex body in $\R^4$ is a ball if all its central hyperplane sections have the same surface area. It would also be interesting to have a proof of Theorem~\ref{thm:main} without a computer.
+
+\section{Notation and a priori bounds}\label{sec:apriori}
+
+\subsection{Notation}
+Let $\sigma$ be the surface measure on $\Sp$, $g$ the metric, $\nabla$, $\nabla^2$ and $\Delta$ the gradient, the covariant Hessian and the Laplacian on $\Sp$. The tangent plane at $\theta\in\Sp$ is $\theta^\perp$; it is oriented, and $J$ is the rotation by $\pi/2$ in $\theta^\perp$. Integrals over the great circle $C_u=\Sp\cap u^\perp$ are taken with respect to arc length. For functions $G$ on the set of pairs of orthogonal unit vectors
+\begin{equation}\label{eq:pairs}
+\int_{\Sp}\int_{C_u}G(\theta,u)\,d\theta\,d\sigma(u)=\int_{\Sp}\int_{C_\theta}G(\theta,u)\,du\,d\sigma(\theta).
+\end{equation}
+Let $K\subset\R^3$ be an origin-symmetric convex body, $p$ its norm $\|\cdot\|_K$ and also the restriction of this norm to $\Sp$, $\rho=1/p$ the radial function, and $y=\log\rho$. These functions on $\Sp$ are even and Lipschitz. We write
+\[
+v=\nabla y\ \text{(which exists almost everywhere)},\qquad x=|v|,\qquad X=x^2,\qquad T=\rho-1 .
+\]
+If $f$ is a function of $\rho$, then $f'=\rho\,\partial_\rho f$ denotes its derivative with respect to $y$. In polar coordinates
+\begin{equation}\label{eq:per}
+\per_K(u)=\int_{C_u}\sqrt{\rho^2+(\partial_\tau\rho)^2},
+\end{equation}
+where $\partial_\tau$ is the derivative along $C_u$. Fix $\theta$ and an orthonormal basis $e_1$, $e_2=Je_1$ of $\theta^\perp$. Let $\tau_\varphi=\cos\varphi\,e_1+\sin\varphi\,e_2$, and let $(r,\varphi)$ stand for the point $\cos r\,\theta+\sin r\,\tau_\varphi$. For an even Lipschitz function $w$ on $\Sp$ let
+\begin{equation}\label{eq:A}
+A^w_\theta(\varphi)=\int_{-\pi/2}^{\pi/2}\bigl(w(r,\varphi)-w(\theta)\bigr)\frac{dr}{|\sin r|},\qquad A_\theta=A_\theta^\rho .
+\end{equation}
+The integrand is bounded, $A_\theta^w$ has the period $\pi$, and, as $w$ is even, $A^w_\theta(\varphi)=\int_0^\pi(w(r,\varphi)-w(\theta))\frac{dr}{\sin r}$.
+
+The hypothesis and the conclusion of Theorem~\ref{thm:main} do not change if $K$ is multiplied by a constant. So we may assume $\per_K\equiv2\pi$. We use without further comment that the perimeter is strictly monotone for planar convex bodies with respect to inclusion.
+
+\subsection{A priori bounds}
+Let $M_0=\sqrt{\pi^2/4-1}=1.21136\ldots$ For $0<d\le M_0$ let $h_d=\sqrt{\pi^2/4-d^2}$; then $1\le h_d<\frac\pi2$. Let $\alpha=\alpha(d)\in(0,\frac\pi2]$ be the solution of $\alpha+\cos\alpha=\frac\pi{2h_d}$, and
+\begin{equation}\label{eq:mD}
+m(d)=h_d\sin\alpha(d)=\frac{\pi\sin\alpha}{2(\alpha+\cos\alpha)},\qquad\inr(d)=\bigl(d^{-2}+m(d)^{-2}\bigr)^{-1/2}.
+\end{equation}
+As $\alpha+\cos\alpha$ is increasing, $\alpha(d)$ increases with $d$. The function $\sin\alpha/(\alpha+\cos\alpha)$ is increasing on $[0,\frac\pi2]$, because $\cos\alpha(\alpha+\cos\alpha)-\sin\alpha(1-\sin\alpha)=\alpha\cos\alpha+1-\sin\alpha\ge0$. So $m$ and $\inr$ are increasing.
+
+\begin{lemma}\label{lem:apriori}
+Let $K$ be an origin-symmetric convex body in $\R^3$ with $\per_K\equiv2\pi$.
+\begin{enumerate}
+\item[(a)] If $W\in\partial K$, $|W|=d$, and $e$ is a unit vector orthogonal to $W$, then $d^2+\rho(e)^2\le\frac{\pi^2}4$. Moreover, $\rho\le M_0$.
+\item[(b)] In the situation of \textup{(a)}, $\rho(e)\ge m(d)$, and $K$ contains the ball of radius $\inr(d)$ with centre $0$.
+\item[(c)] If $K$ is not the unit ball, then $K$ contains the ball of radius $0.577$ with centre $0$.
+\item[(d)] Assume that $K$ is not the unit ball. Let $\theta\in\Sp$, and let $v_0\in\theta^\perp$ be a vector such that the plane $\{z:\scal z{\theta-v_0}=\rho(\theta)\}$ supports $K$ at the point $\rho(\theta)\theta$. Then
+\[
+|v_0|\le\xm(\rho(\theta)),\qquad\xm(\rho)=\Bigl(\frac{\rho^2}{\max(0.577,\inr(\rho))^2}-1\Bigr)^{1/2}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The section of $K$ by the plane of $W$ and $e$ contains the rhombus with the vertices $\pm W$, $\pm\rho(e)e$. So $4\sqrt{d^2+\rho(e)^2}\le2\pi$. Let $d=\max\rho$. Then $K\cap W^\perp$ has the perimeter $2\pi$ and lies in the disc of radius $h_d$. Hence $h_d\ge1$, that is, $d\le M_0$.
+
+(b) Let $r'$ be the minimum of the support function of the planar body $K\cap W^\perp$. By (a) this body lies in the disc of radius $h_d$, and it lies in a strip of half-width $r'\le h_d$. If $r'=h_d\sin\alpha'$, $0\le\alpha'\le\frac\pi2$, the perimeter of the intersection of the disc and the strip is $4h_d(\alpha'+\cos\alpha')$. So $\alpha'+\cos\alpha'\ge\frac\pi{2h_d}$, $\alpha'\ge\alpha(d)$ and $r'\ge m(d)$. The body $K\cap W^\perp$ contains the disc of radius $r'$, and $K$ contains the convex hull of $\pm W$ and the disc of radius $m(d)$ in $W^\perp$. The inradius of this double cone is $\inr(d)$.
+
+(c) Let $r$ be the minimum of the support function of $K$, attained at the unit vector $z$. Then $K$ contains the ball of radius $r$ and lies in the slab $|\scal\cdot z|\le r$. If $r\ge1$, then every section contains a unit disc and has the perimeter $2\pi$; so every section is a unit disc and $K$ is the unit ball. Let $r<1$. By the monotonicity shown after \eqref{eq:mD} there is a unique $\alpha\in(0,\frac\pi2)$ with $r=\frac{\pi\sin\alpha}{2(\alpha+\cos\alpha)}$. Let $\varrho=\frac\pi{2(\alpha+\cos\alpha)}$; so $r=\varrho\sin\alpha$, and the intersection of a disc of radius $\varrho$ and a strip of half-width $r$ has the perimeter $4\varrho(\alpha+\cos\alpha)=2\pi$. Let $e$ be a unit vector orthogonal to $z$. The section of $K$ by the plane of $e$ and $z$ lies in the strip and has the perimeter $2\pi$. So it is this intersection, or it contains a point outside of the disc; in both cases it contains a point of norm $\varrho$. Take such points $x_1$, $x_2$ for two orthogonal vectors $e$. Then $|\scal{x_1}{x_2}|=|\scal{x_1}z\scal{x_2}z|\le r^2$. As $r<\varrho$, the points are linearly independent, and the parallelogram with the vertices $\pm x_1,\pm x_2$ lies in a section of $K$. Therefore
+\[
+2\pi\ge2\bigl(|x_1-x_2|+|x_1+x_2|\bigr)\ge2\sqrt2\,\Bigl(\sqrt{\varrho^2-r^2}+\sqrt{\varrho^2+r^2}\Bigr)=2\sqrt2\,\varrho\,\Bigl(\cos\alpha+\sqrt{1+\sin^2\alpha}\Bigr),
+\]
+that is, $q(\alpha):=2(\alpha+\cos\alpha)-\sqrt2\bigl(\cos\alpha+\sqrt{1+\sin^2\alpha}\bigr)\ge0$. Now $q'(\alpha)=2(1-\sin\alpha)+\sqrt2\sin\alpha\bigl(1-\cos\alpha\,(1+\sin^2\alpha)^{-1/2}\bigr)>0$ on $(0,\frac\pi2)$ and $q(0.54)<-0.007$. So $\alpha>0.54$, and $r>\frac{\pi\sin0.54}{2(0.54+\cos0.54)}>0.577$.
+
+(d) The distance of the plane from $0$ is $\rho(\theta)(1+|v_0|^2)^{-1/2}$. By (b), applied to $W=\rho(\theta)\theta$, and (c), it is at least $\max(0.577,\inr(\rho(\theta)))$.
+\end{proof}
+
+\section{Identities for smooth bodies}\label{sec:id}
+
+In this section $p$ is an even positive function in $C^\infty(\Sp)$, $\rho=1/p$, and $y,v,X$ are defined as above; no convexity and no condition on the perimeters is assumed, and $\per(u)$ is defined by \eqref{eq:per}. Let $H=\nabla^2y$ and
+\begin{equation}\label{eq:Q}
+Q=g+v\otimes v-H=\rho\,(\nabla^2p+pg).
+\end{equation}
+If $p$ is the restriction of a norm, then $\nabla^2p+pg$ is the restriction to $\theta^\perp$ of the Hessian of this norm, and $Q\ge0$. For $\theta\in C_u$ let $\tau$ be a unit tangent vector of $C_u$ at $\theta$, and let $n\in\{u,-u\}$ be such that $(\tau,n)$ is a positively oriented basis of $\theta^\perp$. Put
+\[
+a=\scal v\tau,\qquad b=\scal vn,\qquad s=\sqrt{1+a^2},\qquad a^2+b^2=X .
+\]
+We write $Q_{\tau\tau}=Q(\tau,\tau)$, and so on. By \eqref{eq:Q}, $H_{\tau\tau}=1+a^2-Q_{\tau\tau}$, $H_{n\tau}=ab-Q_{n\tau}$ and $H_{nn}=1+b^2-Q_{nn}$. Expressions that do not change under $(\tau,n)\to(-\tau,-n)$ are, for fixed $\theta$, functions of $u\in C_\theta$ with $G(-u)=G(u)$, or functions of the angle $\psi$ of $\tau=\cos\psi\,e_1+\sin\psi\,e_2$ with the period $\pi$. For such functions let
+\[
+\mean G=\frac1{2\pi}\int_0^{2\pi}G\,d\psi,\qquad|D|\,e^{2ij\psi}=2|j|\,e^{2ij\psi}\quad(j\in\mathbb Z).
+\]
+
+\subsection{Integrals over great circles}
+
+\begin{lemma}\label{lem:lap}
+Let $\Psi(t,\xi)$ be smooth and even in $\xi$, and $I(u)=\int_{C_u}\Psi(y,a)$. Then
+\[
+\Delta_uI(u)=\int_{C_u}\bigl\{\Psi_{tt}\,b^2+2b\,\Psi_{t\xi}H_{n\tau}+\Psi_{\xi\xi}\,(b^2-\det H)+(\Psi_t-a\Psi_{t\xi})H_{nn}\bigr\},
+\]
+where the derivatives of $\Psi$ are taken at $(y,a)$.
+\end{lemma}
+
+\begin{proof}
+Let $n=u$ on $C_u$, let $e\perp u$ be a unit vector, $U_t$ the rotation with $U_tu=\cos t\,u+\sin t\,e$ that fixes $u\times e$, $y_t=y\circ U_t$ on $C_u$, and $h=\scal\cdot e$ on $C_u$. A dot is the derivative in $t$ at $t=0$, a prime the derivative along $C_u$. The curve $U_t\theta$ has the velocity $-hu$ and, on $\Sp$, the acceleration $-hh'\tau$. So $\dot y=-hb$ and $\ddot y=h^2H_{nn}-hh'a$. Moreover $a'=H_{\tau\tau}$ and $b'=H_{n\tau}$. We have $I(U_tu)=\int_{C_u}\Psi(y_t,y_t')$, and $\Delta_uI(u)$ is the sum over two orthogonal vectors $e$ of the second derivatives at $t=0$. For two such vectors $\sum h^2=\sum h'^2=1$ and $\sum hh'=0$. Therefore $\sum\ddot y=H_{nn}$, $\sum\dot y^2=b^2$, $\sum\dot y\dot y'=bb'$, $\sum\dot y'^2=b^2+b'^2$, and
+\[
+\Delta_uI=\int_{C_u}\bigl\{\Psi_tH_{nn}+\Psi_\xi(H_{nn})'+\Psi_{tt}b^2+2\Psi_{t\xi}\,bH_{n\tau}+\Psi_{\xi\xi}(b^2+H_{n\tau}^2)\bigr\}.
+\]
+In the second term we integrate by parts, $\int\Psi_\xi(H_{nn})'=-\int(a\Psi_{t\xi}+H_{\tau\tau}\Psi_{\xi\xi})H_{nn}$.
+\end{proof}
+
+For $\Psi=e^t\sqrt{1+\xi^2}$ we have $\Psi_{tt}=\rho s$, $\Psi_{t\xi}=\rho a/s$, $\Psi_{\xi\xi}=\rho/s^3$, $\Psi_t-a\Psi_{t\xi}=\rho/s$, and by the formulas for $H$
+\begin{equation}\label{eq:detH}
+\det H=s^2+b^2-s^2Q_{nn}-(1+b^2)Q_{\tau\tau}+2ab\,Q_{n\tau}+\det Q .
+\end{equation}
+The terms with $Q_{nn}$ cancel, and we obtain $\per(u)=\int_{C_u}\rho s$ and $\Delta_u\per(u)=\int_{C_u}\sE$ with
+\begin{equation}\label{eq:E}
+\sE=\rho\Bigl\{\frac{b^2(2+3a^2)}s+\frac{1+b^2}{s^3}\,Q_{\tau\tau}-2ab\Bigl(\frac1s+\frac1{s^3}\Bigr)Q_{n\tau}-\frac{\det Q}{s^3}\Bigr\}.
+\end{equation}
+
+\emph{Total derivatives.} Along $C_u$ the derivatives of $y,a,b$ in the direction $\tau$ are $a$, $H_{\tau\tau}$, $H_{n\tau}$. So for every smooth function $G(y,a,b)$ with $G(y,-a,-b)=-G(y,a,b)$,
+\begin{equation}\label{eq:total}
+\int_{C_u}\partial_\tau[G]=0,\qquad\partial_\tau[G]:=G_y\,a+G_a\,(1+a^2-Q_{\tau\tau})+G_b\,(ab-Q_{n\tau}).
+\end{equation}
+
+\subsection{The inverse Funk transform}
+Let $Rw(u)=\int_{C_u}w$. Let $\Ceven$ be the space of even functions in $C^\infty(\Sp)$.
+
+\begin{lemma}\label{lem:funk}
+\textup{(a)} $R$ is a bijection of $\Ceven$; it is symmetric and commutes with rotations and with $\Delta$. On spherical harmonics of degree $2l$ it is the multiplication by $\lambda_l=2\pi(-1)^l\prod_{j=1}^l\frac{2j-1}{2j}$.
+
+\textup{(b)} Let $w\in\Ceven$ and $\beta=(\Delta+2)R^{-1}w$. Then for every $\theta\in\Sp$
+\[
+\int_{C_\theta}u\otimes u\;\beta(u)\,du=\nabla^2w(\theta)+w(\theta)g\qquad\text{on }\theta^\perp .
+\]
+\end{lemma}
+
+\begin{proof}
+(a) For $\operatorname{Re}s>-1$ let $\cT_sw(u)=\int_{\Sp}|\scal zu|^sw(z)\,d\sigma(z)$. By the Funk--Hecke formula \cite[\S3.4]{Gro96} $\cT_s$ acts on harmonics of degree $2l$ as the multiplication by $4\pi\int_0^1t^sP_{2l}(t)\,dt$ with the Legendre polynomial $P_{2l}$. This integral is a rational function of $s$ with the denominator $\prod_{j=0}^l(s+2j+1)$ and a numerator of degree at most $l$. It vanishes for $s=0,2,\dots,2l-2$, because $P_{2l}$ is orthogonal to even polynomials of smaller degree, and it is asymptotic to $P_{2l}(1)/s=1/s$ as $s\to\infty$. So the multiplier is
+\begin{equation}\label{eq:mult}
+4\pi\,\frac{\prod_{j=0}^{l-1}(s-2j)}{\prod_{j=0}^l(s+2j+1)} .
+\end{equation}
+As $s\downarrow-1$, $\frac{s+1}2\cT_sw\to Rw$ for continuous $w$, which gives $\lambda_l$. Since $|\lambda_l|\ge c(1+l)^{-1/2}$, $R$ is a bijection of $\Ceven$. The other statements are clear.
+
+(b) Let $W(z)=\frac12\int_{\Sp}|\scal zu|\beta(u)\,d\sigma(u)$ for $z\in\R^3$, and let $w_0$ be the restriction of $W$ to $\Sp$. The function $W$ is homogeneous of degree $1$, and for $|z|=1$ its Hessian is $\int_{C_z}u\otimes u\,\beta(u)\,du$. The restriction of the Hessian of a function that is homogeneous of degree $1$ to $\theta^\perp$ is $\nabla^2w_0+w_0g$. Taking traces we get $R\beta=(\Delta+2)w_0$. But $R\beta=(\Delta+2)w$, and $\Delta+2$ is injective on even functions, since the eigenvalue $-2$ of $\Delta$ belongs to the harmonics of degree $1$. So $w_0=w$.
+\end{proof}
+
+\begin{lemma}\label{lem:pairing}
+Let $w\in\Ceven$, $\theta\in\Sp$, and let $G$ be a smooth function on $C_\theta$ with $G(-u)=G(u)$, written as a function of the angle $\psi$ of $\tau$. Then
+\begin{equation}\label{eq:pairing}
+\int_{C_\theta}G\,(R^{-1}w)\,du=w(\theta)\,\mean G+\frac1{4\pi}\int_0^{2\pi}(|D|G)(\varphi)\,A^w_\theta(\varphi)\,d\varphi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $u\in\Sp$ let $w_u(t)$ be the integral of $w$ over the circle $\{z\in\Sp:\scal zu=t\}$ with respect to the angle; it is an even function of $t$, and it is smooth for $|t|<1$. So $\cT_sw(u)=\int_{-1}^1|t|^sw_u(t)\,dt=\int_{-1}^1|t|^s(w_u(t)-w_u(0))\,dt+\frac{2w_u(0)}{s+1}$ is a meromorphic function of $s$ in $\operatorname{Re}s>-3$, with a pole only at $s=-1$, uniformly in $u$. By \eqref{eq:mult} $\cT_{-2}$ has the multiplier $-4\pi(-1)^l\prod_{j=1}^l\frac{2j}{2j-1}=-8\pi^2/\lambda_l$. Hence $R^{-1}=-\frac1{8\pi^2}\cT_{-2}$ on $\Ceven$.
+
+Both sides of \eqref{eq:pairing} are continuous with respect to $G$ in the norm of $C^2$. So we may assume that $G=\cos2j(\psi-\psi_0)$, $j\ge0$. If $z$ has the polar coordinates $(r,\varphi)$ and $u\perp\theta$, then $\scal zu=\sin r\,\scal{\tau_\varphi}u$. By Fubini's theorem, for $\operatorname{Re}s>-1$,
+\[
+\int_{C_\theta}G\;\cT_sw\,du=w(\theta)\int_{C_\theta}G\;\cT_s1\,du+\int_{\Sp}\bigl(w(z)-w(\theta)\bigr)(\sin r)^sB_s(\varphi)\,d\sigma(z),\qquad B_s(\varphi)=\int_{C_\theta}G(u)\,|\scal{\tau_\varphi}u|^s\,du .
+\]
+Since $u$ has the angle $\psi\pm\frac\pi2$, $B_s(\varphi)=(-1)^j\beta_j(s)\cos2j(\varphi-\psi_0)$ with $\beta_j(s)=\int_0^{2\pi}|\cos t|^s\cos2jt\,dt$. The functions $\beta_j$ are meromorphic with poles at $-1,-3,\dots$ From $\cos(2j+2)t+\cos(2j-2)t=2\cos2jt\,(2\cos^2t-1)$ we get $\beta_{j+1}(s)+\beta_{j-1}(s)=4\beta_j(s+2)-2\beta_j(s)$, $j\ge1$, and similarly $\beta_1(s)=2\beta_0(s+2)-\beta_0(s)$. Moreover $\beta_0(s)=2\sqrt\pi\,\Gamma(\frac{s+1}2)/\Gamma(\frac s2+1)$ vanishes at $s=-2$. As $\beta_0(0)=2\pi$ and $\beta_j(0)=0$ for $j\ge1$, induction gives $\beta_j(-2)=-4\pi(-1)^jj$ for all $j\ge0$, and $B_{-2}=-4\pi j\cos2j(\varphi-\psi_0)=-2\pi|D|G$. Since $|w(z)-w(\theta)|\le C\min(r,\pi-r)$ and $d\sigma=\sin r\,dr\,d\varphi$, the last integral converges for $\operatorname{Re}s>-3$, and the formula holds at $s=-2$. There $\cT_{-2}1=-4\pi$. Now multiply by $-\frac1{8\pi^2}$ and use $\int_0^\pi(w(r,\varphi)-w(\theta))\frac{dr}{\sin r}=A^w_\theta(\varphi)$.
+\end{proof}
+
+\subsection{Identities on the sphere}
+
+\begin{lemma}\label{lem:local}
+Let $\Phi(y,X)$, $\Theta(y,X)$ and $F(y)$ be smooth functions, $w\in\Ceven$ and $N=\nabla^2w+wg$. Then
+\begin{gather}
+\int_{\Sp}\bigl\{\Phi_yX+2\Phi_X\,(X+X^2-Q(v,v))+\Phi\,(2+X-\tr Q)\bigr\}\,d\sigma=0,\label{eq:loc1}\\
+\int_{\Sp}\bigl\{[2\Theta+\Theta_y+2(1+X)\Theta_X]\,(X\tr Q-Q(v,v))+\Theta\tr Q-2(\Theta+X\Theta_X)\det Q\bigr\}\,d\sigma=0,\label{eq:loc2}\\
+\int_{\Sp}\int_{C_\theta}\sG_F\,(R^{-1}w)(u)\,du\,d\sigma(\theta)=\int_{\Sp}F\,\bigl[X\tr N-N(v,v)\bigr]\,d\sigma,\label{eq:loc3}
+\end{gather}
+where
+\[
+\sG_F=(F''+3F')\,a^2b^2-F'a^2-2F-4F'ab\,Q_{n\tau}+F'a^2\,Q_{nn}+2F\,\bigl[(1+X)\tr Q-Q(v,v)\bigr]-2F\det Q .
+\]
+\end{lemma}
+
+\begin{proof}
+\eqref{eq:loc1} is $\int\dv(\Phi v)=0$, because $\scal{\nabla X}v=2H(v,v)=2(X+X^2-Q(v,v))$ and $\Delta y=2+X-\tr Q$.
+
+For \eqref{eq:loc2} let $q=pQ=\nabla^2p+pg$ and $\sT=(\tr q)g-q$. Since $\dv\nabla^2p=\nabla\Delta p+\nabla p$ on $\Sp$, we have $\dv q=\nabla\tr q$ and $\dv\sT=0$. Also $\scal\sT q=2\det q$ and $\tr\sT=\tr q$. With $\Omega=\rho^2\Theta$ we get $0=\int\dv(\Omega\,\sT\nabla p)=\int\{\sT(\nabla\Omega,\nabla p)+\Omega\,(2\det q-p\tr q)\}$. Here $\nabla p=-pv$ and $\nabla\Omega=\Omega_yv+2\Omega_X((1+X)v-Qv)$, since $\nabla X=2Hv$. Moreover $\sT(v,v)=p\,(X\tr Q-Q(v,v))$, and $\sT(Qv,v)=pX\det Q$ by the Cayley--Hamilton theorem. This gives \eqref{eq:loc2} after a change of sign.
+
+For \eqref{eq:loc3} let $\beta=(\Delta+2)R^{-1}w$. As $a^2=X-\scal vu^2$, Lemma~\ref{lem:funk}(b) and \eqref{eq:pairs} show that the right side is
+\[
+\int_{\Sp}\int_{C_\theta}F(y)\,a^2\,\beta(u)\,du\,d\sigma(\theta)=\int_{\Sp}I(u)\,\beta(u)\,d\sigma(u)=\int_{\Sp}(\Delta_u+2)I\;R^{-1}w\,d\sigma,\qquad I(u)=\int_{C_u}F(y)\,a^2 .
+\]
+By Lemma~\ref{lem:lap} with $\Psi=F(t)\xi^2$ and by \eqref{eq:detH}, $(\Delta_u+2)I=\int_{C_u}\sG_F$; here one uses $(1+b^2)Q_{\tau\tau}+(1+a^2)Q_{nn}-2ab\,Q_{n\tau}=(1+X)\tr Q-Q(v,v)$.
+\end{proof}
+
+For $w=\rho-1$ we have $N=\rho\,(g+2v\otimes v-Q)+(\rho-1)g$ and
+\begin{equation}\label{eq:Nrho}
+X\tr N-N(v,v)=(2\rho-1)X-\rho\,\bigl(X\tr Q-Q(v,v)\bigr).
+\end{equation}
+
+\section{The total identity}\label{sec:totalid}
+
+\subsection{Multipliers}
+Let $c_2$ be a number, and let $h_1,h_3$, $h_{mj}$ ($m\in\{0,1,3\}$, $j\in\{1,2\}$), $F$, $\nu_d$, $\nu_q$, $\Phi_j$, $\Theta_j$ ($j\in\{1,2,3\}$) be polynomials in $T=\rho-1$. Put $\nu_0=c_2-\nu_d-\nu_q$,
+\[
+P_1=\frac X{1+X},\qquad P_2=P_1^2,\qquad P_3=1-(1+X)^{-1/2},
+\]
+\begin{equation}\label{eq:uw}
+\begin{gathered}
+w_0=\tfrac12\bigl(\rho T-2FT-\nu_dT^2\bigr),\qquad u_0=w_0+2FT-\tfrac12\nu_qT^2,\\
+\Phi=u_0+\sum_{j=1}^3\Phi_jP_j(X),\qquad\Theta=w_0+\sum_{j=1}^3\Theta_jP_j(X),
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:G}
+\sG=c_2(\rho s-1)-\sE-\partial_\tau[\rho a]+\sum_{m\in\{1,3\}}\partial_\tau\bigl[h_m\,a\,(s^{-m}-1)\bigr]+\sum_{m\in\{0,1,3\}}\sum_{j=1}^2\partial_\tau\bigl[h_{mj}\,a\,s^{-m}b^{2j}\bigr]+\sG_F .
+\end{equation}
+For $\theta\in\Sp$ and a bounded function $A(\varphi)$ with the period $\pi$ let
+\begin{equation}\label{eq:L}
+\begin{aligned}
+L[A]={}&T\,\mean\sG+\frac1{4\pi}\int_0^{2\pi}(|D|\sG)\,A\,d\varphi-F\,\bigl[(2\rho-1)X-\rho\,(X\tr Q-Q(v,v))\bigr]\\
+&+\{\text{integrand of \eqref{eq:loc1}}\}+\{\text{integrand of \eqref{eq:loc2}}\}.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:total}
+For every even positive $p\in C^\infty(\Sp)$
+\[
+\int_{\Sp}L[A_\theta]\,d\sigma(\theta)=\int_{\Sp}R^{-1}(\rho-1)(u)\;\bigl[c_2\,(\per(u)-2\pi)-\Delta_u\per(u)\bigr]\,d\sigma(u).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $k=R^{-1}(\rho-1)$. By \eqref{eq:pairs}, \eqref{eq:E}, \eqref{eq:total}, \eqref{eq:loc3} and \eqref{eq:Nrho}, $\int_{\Sp}\int_{C_\theta}\sG\,k(u)\,du\,d\sigma$ is the right side plus the integral of $F[(2\rho-1)X-\rho(X\tr Q-Q(v,v))]$. By Lemma~\ref{lem:pairing} with $w=\rho-1$, for which $A^w_\theta=A_\theta$, it is also the integral of the first two terms in \eqref{eq:L}. The last two terms in \eqref{eq:L} have the integral $0$.
+\end{proof}
+
+\subsection{The structure of \texorpdfstring{$L$}{L}}\label{sec:structure}
+The expression $\sG$ is affine in $Q$ and $\det Q$. Hence $L[A]=L_0+\scal{L_1}Q+L_2\det Q$, where the number $L_0$, the quadratic form $L_1$ on $\theta^\perp$ and the number $L_2$ depend on $\rho$, on $v$ and, affinely, on $A$. We now write them down. At $X=0$ we have $a=b=0$, $\sG=c_2T-\rho+\rho\det Q-2F+2F\tr Q-2F\det Q$, $\Phi=u_0$ and $\Theta=w_0$, and \eqref{eq:uw} was chosen such that
+\begin{equation}\label{eq:X0}
+L_0=\nu_0T^2,\qquad L_1=\tfrac12\nu_qT^2g,\qquad L_2=\nu_dT^2\qquad(X=0).
+\end{equation}
+The remaining terms have the factor $X$. Let $v=x\,e_1$ (for $v=0$ take any $e_1$), $\mathsf c=\cos\psi$, $\mathsf s=\sin\psi$; then $a=x\mathsf c$, $b=-x\mathsf s$, $s=(1+X\mathsf c^2)^{1/2}$. Let
+\[
+\kappa_1=\frac{1-s^{-1}}X=\frac{\mathsf c^2}{s(1+s)},\qquad\kappa_3=\frac{1-s^{-3}}X=\frac{\mathsf c^2(1+s+s^2)}{s^3(1+s)},
+\]
+\begin{equation}\label{eq:g}
+\begin{aligned}
+g_0={}&-\rho\Bigl[\frac{\mathsf s^2(2+3a^2)}s+2\mathsf c^2\Bigr]+\frac{c_2\,\rho\,\mathsf c^2}{1+s}-\sum_m\bigl[h_m'\,a^2\kappa_m+h_m\,(s^2\kappa_m+m\,\mathsf c^2s^{-m})\bigr]\\
+&+\sum_{m,j}X^{j-1}\mathsf s^{2j}\bigl[h_{mj}'\,a^2s^{-m}+h_{mj}\,(s^{2-m}+(2j-m)\,a^2s^{-m})\bigr]+(F''+3F')\,X\mathsf s^2\mathsf c^2-F'\mathsf c^2,\\
+\alpha={}&\rho\Bigl(\kappa_3-\frac{\mathsf s^2}{s^3}\Bigr)+\sum_mh_m\,(\kappa_m+m\,\mathsf c^2s^{-m-2})-\sum_{m,j}h_{mj}\,X^{j-1}\mathsf s^{2j}\,(s^{-m}-m\,a^2s^{-m-2}),\\
+\beta={}&-2\rho\,\mathsf s\mathsf c\Bigl(\frac1s+\frac1{s^3}\Bigr)+\sum_{m,j}2j\,h_{mj}\,X^{j-1}\mathsf s^{2j-1}\mathsf c\,s^{-m}+4F'\mathsf s\mathsf c,\qquad\gamma=F'\mathsf c^2,\qquad g_d=-\rho\,\kappa_3,\\
+g_{11}={}&\alpha\mathsf c^2-\beta\mathsf s\mathsf c+\gamma\mathsf s^2,\qquad g_{22}=\alpha\mathsf s^2+\beta\mathsf s\mathsf c+\gamma\mathsf c^2,\qquad g_{12}=\alpha\mathsf s\mathsf c+\tfrac12\beta\,(\mathsf c^2-\mathsf s^2)-\gamma\mathsf s\mathsf c,
+\end{aligned}
+\end{equation}
+where $m$ runs over $\{1,3\}$ in the sums over $m$ and $(m,j)$ over $\{0,1,3\}\times\{1,2\}$ in the double sums, and
+\begin{equation}\label{eq:l}
+\begin{aligned}
+l_0={}&\Phi_y+\Phi+2(1+X)\Phi_X+\tfrac2X(\Phi-u_0)-(2\rho-1)F,\qquad l_d=-2\bigl[\tfrac1X(\Theta-w_0)+\Theta_X\bigr],\\
+l_{11}={}&-2\Phi_X-\tfrac1X(\Phi-u_0)+\tfrac1X(\Theta-w_0),\\
+l_{22}={}&(2T+\rho)F+2\Theta+\Theta_y+2(1+X)\Theta_X-\tfrac1X(\Phi-u_0)+\tfrac1X(\Theta-w_0).
+\end{aligned}
+\end{equation}
+For $\omega\in\R$ let $e_\omega=\cos\omega\,e_1+\sin\omega\,e_2$, $g_\omega=\cos^2\!\omega\,g_{11}+\sin^2\!\omega\,g_{22}+\sin2\omega\,g_{12}$ and $l_\omega=\cos^2\!\omega\,l_{11}+\sin^2\!\omega\,l_{22}$, and let
+\[
+\sN[g]=\frac1{4\pi}\int_0^{2\pi}(|D|g)\,A\,d\varphi .
+\]
+Then
+\begin{equation}\label{eq:L012}
+\begin{gathered}
+L_0=\nu_0T^2+X\bigl(l_0+T\,\mean{g_0}+\sN[g_0]\bigr),\qquad L_2=\nu_dT^2+X\bigl(l_d+T\,\mean{g_d}+\sN[g_d]\bigr),\\
+L_1(e_\omega,e_\omega)=\tfrac12\nu_qT^2+X\bigl(l_\omega+T\,\mean{g_\omega}+\sN[g_\omega]\bigr).
+\end{gathered}
+\end{equation}
+To see this, let $X\alpha$, $X\beta$ and $X\gamma$ be the coefficients of $Q_{\tau\tau}$, $Q_{n\tau}$ and $Q_{nn}$ in $\sG$, without the term $2F[(1+X)\tr Q-Q(v,v)]$ of $\sG_F$, which does not depend on $\psi$; let $Xg_0$ be the part of $\sG$ without $Q$ minus its value at $X=0$, and $Xg_d$ the coefficient of $\det Q$ minus its value at $X=0$. The formulas for $g_0,\alpha,\beta,\gamma,g_d$ follow from \eqref{eq:E}, \eqref{eq:total} and the definition of $\sG_F$. The passage from $\alpha,\beta,\gamma$ to $g_{11},g_{22},g_{12}$ is the change of the basis from $(\tau,n)$ to $(e_1,e_2)$. Terms that do not depend on $\psi$ are annihilated by $|D|$. The term $2F[(1+X)\tr Q-Q(v,v)]$ contributes $2F\tr Q+2FX\,Q(e_2,e_2)$ to $\mean\sG$, the third term in \eqref{eq:L} contributes $-(2\rho-1)FX+\rho FX\,Q(e_2,e_2)$, and the other terms in \eqref{eq:l} come from \eqref{eq:loc1} and \eqref{eq:loc2}.
+
+All functions in \eqref{eq:g} and \eqref{eq:l} are smooth up to $X=0$. Moreover, $\sG$ is, for fixed $Q$, a smooth function of $\rho,a,b$, and $a=\scal v\tau$, $b=\scal vn$. So $L_0,L_1,L_2$ are continuous functions of $(\rho,v,A)$, uniformly on bounded sets, if we use the maximum norm for $A$.
+
+\subsection{The choice of the multipliers}
+From now on the multipliers are those of Table~\ref{tab:cert}; the numbers are also in the ancillary file \texttt{certificate.txt}.
+
+\begin{table}[ht]
+\caption{The multipliers. The coefficient of $T^k$ is the printed integer divided by $2^{22}$; $c_2=5944296/2^{22}$.}\label{tab:cert}
+\small
+\begin{tabular}{l|rrrr@{\qquad}l|rrrr}
+ & $k=0$ & $k=1$ & $k=2$ & $k=3$ & & $k=0$ & $k=1$ & $k=2$ & $k=3$\\\hline
+$h_1$ & $7586784$ & & & & $\nu_d$ & $3071095$ & $-6367125$ & $67821$ & \\
+$h_3$ & $-3266973$ & $-1374395$ & $1961344$ & $-199116$ & $\nu_q$ & $1488263$ & $3320040$ & & \\
+$h_{01}$ & $1538076$ & & & & $\Phi_1$ & $2513579$ & $-1730653$ & $-1072158$ & \\
+$h_{02}$ & $-837730$ & $-835872$ & $191305$ & & $\Phi_2$ & $146736$ & $598744$ & $1930805$ & \\
+$h_{11}$ & $-5694293$ & & & & $\Phi_3$ & $-5700446$ & $4236484$ & & \\
+$h_{12}$ & $2159297$ & & & & $\Theta_1$ & $-804380$ & $4196718$ & $-3192871$ & $-6453830$\\
+$h_{31}$ & $4900120$ & $1246467$ & $-3592818$ & & $\Theta_2$ & $-420758$ & $1352815$ & $4187683$ & $1967263$\\
+$h_{32}$ & $-2743840$ & $2688780$ & & & $\Theta_3$ & $986615$ & $-8812830$ & & \\
+$F$ & $0$ & $1853438$ & $0$ & $-24485$ & & & & & 
+\end{tabular}
+\end{table}
+
+\section{The planar problem}\label{sec:planar}
+
+Let $K$ be an origin-symmetric convex body with $\per_K\equiv2\pi$ that is not the unit ball. Let $\theta\in\Sp$, let $\tau\perp\theta$ be a unit vector, and let $E$ be the plane of $\theta$ and $\tau$ with the coordinates $(Z,Y)\leftrightarrow Z\theta+Y\tau$. Let $\rho(r)$ be the radius of $K\cap E$ in the direction $\cos r\,\theta+\sin r\,\tau$, $\rho_0=\rho(0)$ and $E_1=(\rho_0,0)$. The function $\rho(r)$ has the period $\pi$, and
+\begin{equation}\label{eq:length}
+\int_0^\pi\sqrt{\rho^2+\rho'^2}\,dr=\pi .
+\end{equation}
+We need bounds for
+\[
+\cA=\int_{-\pi/2}^{\pi/2}(\rho-\rho_0)\frac{dr}{|\sin r|}=\int_0^\pi(\rho-\rho_0)\frac{dr}{\sin r}.
+\]
+
+\emph{A formula.} Since $dr=(Z\,dY-Y\,dZ)/\rho^2$ and $Y=\rho\sin r$, on a curve in the upper half plane $\rho\,\frac{dr}{\sin r}=\frac{Z\,dY-Y\,dZ}Y$. On a segment of a line that meets the axis $Y=0$ at $Z_0$ this is $Z_0\,d\log Y$. On an edge from $V$ to $V'$, with the ordinates $Y$ and $Y'$, its integral is $\det(V,V')\,\Lambda(Y,Y')$, where
+\begin{equation}\label{eq:Lam}
+\Lambda(Y,Y')=\int_0^1\frac{dt}{Y+t(Y'-Y)}=\frac{\log Y'-\log Y}{Y'-Y}.
+\end{equation}
+Suppose that a curve from $E_1$ to $-E_1$ in the upper half plane begins with an edge that ends at the height $Y_1$, and that its last edge begins at the height $Y_2$. As $\int_\eps^{\pi/2}\frac{dr}{\sin r}=\log\cot\frac\eps2$, letting $\eps\to0$ we obtain for the radial function of this curve
+\begin{equation}\label{eq:ends}
+\int_0^\pi(\rho-\rho_0)\frac{dr}{\sin r}=\rho_0\log\frac{Y_1}{2\rho_0}+\rho_0\log\frac{Y_2}{2\rho_0}+\int_{\text{between the two edges}}\rho\,\frac{dr}{\sin r}.
+\end{equation}
+
+\subsection{The upper bound}
+
+\begin{lemma}\label{lem:upper}
+Let the line $Z-a_0Y=\rho_0$ support $K\cap E$ at $E_1$. Then for every $\mu>0$
+\[
+\cA\le\mu\pi-2\rho_0\log\cD(\mu,|a_0|),\qquad\cD(\mu,a)=\mu\int_{-\pi/2}^{\pi/2}e^{\mu\cos t}\cos t\,dt+2\int_0^a\sinh\frac{\mu z}{\sqrt{1+z^2}}\,dz .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\phi_0\in(0,\pi)$ with $\cot\phi_0=a_0$ be the direction of the supporting line. Consider a curve that starts at $E_1$ and consists of a segment in the direction $\phi_0$ that ends at the height $Y_1>0$, of an arc whose tangent angle $\phi$ increases from $\phi_0$ to $\phi_0+\pi$ and whose curvature is $1/(\mu Y)$, and of a segment in the direction $\phi_0+\pi$ from the height $Y_2$ to the axis $Y=0$. On the arc $dY=\sin\phi\,ds$ and $ds=\mu Y\,d\phi$. So $Y=Y_1e^{\mu(\cos\phi_0-\cos\phi)}$ and $Y_2=Y_1e^{2\mu\cos\phi_0}$. The curve ends at $-E_1$ if
+\[
+Y_1\Bigl[\cot\phi_0\,(1-e^{2\mu\cos\phi_0})+\mu\int_{\phi_0}^{\phi_0+\pi}e^{\mu(\cos\phi_0-\cos\phi)}\cos\phi\,d\phi\Bigr]=-2\rho_0 .
+\]
+Since $\sqrt{Y_1Y_2}=Y_1e^{\mu\cos\phi_0}$, this is the equation
+\[
+\sqrt{Y_1Y_2}=\frac{2\rho_0}{\cD_0},\qquad\cD_0=2\cot\phi_0\,\sinh(\mu\cos\phi_0)-\mu\int_{\phi_0}^{\phi_0+\pi}e^{-\mu\cos\phi}\cos\phi\,d\phi .
+\]
+For $\phi_0=\frac\pi2$ the number $\cD_0$ is the first term of $\cD(\mu,a)$. As a function of $\phi_0$ it has the derivative $-2\sinh(\mu\cos\phi_0)/\sin^2\phi_0$, and $da_0=-d\phi_0/\sin^2\phi_0$. So $\cD_0=\cD(\mu,|a_0|)>0$, and $Y_1$ can be chosen such that the curve ends at $-E_1$.
+
+Together with its image under $-1$ this curve is a closed convex curve $\Gamma$, symmetric with respect to $0$, of class $C^1$ and with piecewise smooth curvature. Let $\Gamma(r)$ be its radial function and $\tan\zeta=\Gamma'/\Gamma$, $|\zeta|<\frac\pi2$. The tangent angle of $\Gamma$ is $r+\frac\pi2-\zeta$ and $ds=\Gamma\,dr/\cos\zeta$; so the curvature is $\kappa=(1-\zeta')\cos\zeta/\Gamma$. As $\rho$ and $\zeta$ have the period $\pi$, \eqref{eq:length} gives
+\[
+\pi\ge\int_0^\pi(\rho\cos\zeta+\rho'\sin\zeta)\,dr=\int_0^\pi\rho\,(1-\zeta')\cos\zeta\,dr=\int_0^\pi\rho\,\Gamma\kappa\,dr=\frac1\mu\int_{\rm arc}\rho\,\frac{dr}{\sin r},
+\]
+because $\Gamma\kappa=\Gamma/(\mu Y)=1/(\mu\sin r)$ on the arc and $\kappa=0$ on the segments. The two segments lie on the lines $Z-a_0Y=\pm\rho_0$, which support $K\cap E$. So $\rho\le\Gamma$ in the sectors of the segments, and
+\[
+\cA\le\mu\pi+\int_{\rm segments}(\Gamma-\rho_0)\frac{dr}{\sin r}-\rho_0\int_{\rm arc}\frac{dr}{\sin r}=\mu\pi+\rho_0\log\frac{Y_1Y_2}{4\rho_0^2}=\mu\pi-2\rho_0\log\cD(\mu,|a_0|)
+\]
+by \eqref{eq:ends}.
+\end{proof}
+
+\subsection{The lower bound: reduction to two vertices}
+Let $h=\rho(\frac\pi2)$, $E_2=(0,h)$ and $c=\sqrt{\rho_0^2+h^2}$. By Lemma~\ref{lem:apriori} (for $\rho_0$, for $h$, and for points $W\in\partial K\cap E$)
+\begin{equation}\label{eq:h}
+\max(0.577,m(\rho_0))\le h\le\min\bigl(M_0,\sqrt{\pi^2/4-\rho_0^2}\bigr),
+\end{equation}
+\begin{equation}\label{eq:Mh}
+|W|\le M(h):=\sup\{d\in(0,M_0]:\inr(d)\le h\}\qquad\text{for all }W\in K\cap E ;
+\end{equation}
+for the last inequality note that $h\ge\inr(|W|)$ if $W\in\partial K$. Let $\ell_+$ be the line $Y=h(1+Z/\rho_0)$ through $E_2$ and $-E_1$, and $\ell_-$ the parallel line $Y=h(Z/\rho_0-1)$ through $E_1$ and $-E_2$. For $M>0$ and $0<\alpha\le\beta\le\frac\pi2$ let $W_\alpha=M(\cos\alpha,\sin\alpha)=(Z_\alpha,Y_\alpha)$.
+
+\begin{lemma}\label{lem:lower}
+Let $0\le\lambda\le2$ and $M\ge\max(M(h),\rho_0,h)$. Let
+\begin{equation}\label{eq:Gab}
+\begin{aligned}
+G(\alpha,\beta)={}&\rho_0\log\frac{Y_\alpha}h+M^2\sin(\beta-\alpha)\,\Lambda(Y_\alpha,Y_\beta)+Z_\beta\,h\,\Lambda(Y_\beta,h)\\
+&-\lambda\Bigl[|W_\alpha-E_1|+2M\sin\frac{\beta-\alpha}2+|W_\beta-E_2|-c\Bigr],
+\end{aligned}
+\end{equation}
+and suppose that $G(\alpha,\beta)\ge0$ whenever $\alpha\le\beta$ and $W_\alpha,W_\beta$ lie between the lines $\ell_-$ and $\ell_+$ or on them. Then
+\begin{equation}\label{eq:lowerA}
+\cA\ge2\rho_0\log\frac h{2\rho_0}+\lambda\,(\pi-2c).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma_1$ be the part of the boundary of $K\cap E$ in the first quadrant, and $\Gamma_2$ the reflection of the part in the second quadrant in the axis $Z=0$. Both are convex arcs from $E_1$ to $E_2$, and by \eqref{eq:length} the sum of their lengths is $\pi$. If a point of $K\cap E$ in the first quadrant were above $\ell_+$, the segment from this point to $-E_1$ would meet the axis $Z=0$ above $E_2$; if it were below $\ell_-$, the segment to $-E_2$ would meet the axis $Y=0$ to the right of $E_1$. The same is true for $\Gamma_2$, by symmetry. So $\Gamma_1$ and $\Gamma_2$ lie in the set $\cR$ of all points of the closed quadrant that are not below the chord $E_1E_2$, lie between $\ell_-$ and $\ell_+$, and have norm at most $M$.
+
+For a convex arc $\Gamma\subset\cR$ from $E_1$ to $E_2$ let $\sg(\Gamma)=\int_0^{\pi/2}(\rho_\Gamma-\rho_{E_1E_2})\frac{dr}{\sin r}\ge0$, where $\rho_\Gamma$ and $\rho_{E_1E_2}$ are the radial functions of the arc and of the chord, and let $\se(\Gamma)$ be the length of $\Gamma$ minus $c$. By \eqref{eq:ends}, $\cA=2\rho_0\log\frac h{2\rho_0}+\sg(\Gamma_1)+\sg(\Gamma_2)$, and $\se(\Gamma_1)+\se(\Gamma_2)=\pi-2c$. So it is enough to show that $\sg-\lambda\se\ge0$ for all convex arcs in $\cR$. On all these arcs $|\rho_\Gamma(r)-\rho_0|\le Cr$ with the same $C$. So we may approximate by inscribed polygons, and we assume that $\Gamma$ is a polygon $E_1W_1\dots W_kE_2$.
+
+\emph{Step 1: the vertices can be put on the circle $|W|=M$.} Consider all such polygons in $\cR$ with at most $k$ vertices $W_i$. This is a compact set, and $\sg-\lambda\se$ is continuous on it. Among the minimizers we take one with the smallest number of vertices. Suppose that some vertex $W_i$ is not on the circle.
+
+(i) Fix the directions of all vertices, and move $W_i$ on its ray. On the edges at $W_i$, $\rho_\Gamma(r)=\sin(\beta'-\alpha')\bigl(\frac{\sin(\beta'-r)}d+\frac{\sin(r-\alpha')}{d'}\bigr)^{-1}$, where $\alpha'$, $\beta'$ are the directions of the end points and $d$, $d'$ their distances from $0$. This is a concave function of $d=|W_i|$. The length is a convex function of $d$. So $\sg-\lambda\se$ is concave in $d$. The admissible $d$ form an interval. At its lower end $W_i$ lies on the segment $W_{i-1}W_{i+1}$, where $W_0=E_1$ and $W_{k+1}=E_2$. At its upper end a neighbouring vertex becomes flat, or $|W_i|=M$, or $i=k$ and $W_k\in\ell_+$, or $i=1$ and $W_1\in\ell_-$. (If $W_i\in\ell_+$, then $W_{i+1},\dots,W_k$ lie on the segment $W_iE_2$, so $i=k$; the same holds for $\ell_-$.) If $d$ is an interior point of the interval, then the function, which is concave and has a minimum there, is constant, and at the lower end of the interval there is a minimizer with fewer vertices, a contradiction. If $d$ is the upper end and a neighbour is flat, we have a contradiction as well. So $W_i=W_k\in\ell_+$ or $W_i=W_1\in\ell_-$.
+
+(ii) Let $W_k\in\ell_+$. We move $W_k$ along $\ell_+$. Let $W_{k-1}=(Z_p,Y_p)$ and $Y=Y(W_k)$. The line $\ell_+$ meets the axis $Y=0$ at $-\rho_0$. If $k\ge2$, the part of $\sg$ that depends on $W_k$ is
+\[
+\det(W_{k-1},W_k)\,\Lambda(Y_p,Y)+\rho_0\log\frac Yh=\Bigl(Z_p+\rho_0-\frac{\rho_0Y_p}h\Bigr)\bigl[\log Y+Y_p\Lambda(Y_p,Y)\bigr]+\text{const}.
+\]
+The first factor is positive, because $W_{k-1}$ is below $\ell_+$. With $\kappa=Y/Y_p$ the second derivative of the bracket with respect to $Y$ is $Y_p^{-2}\bigl(-\kappa^{-2}+\int_0^1\frac{2t^2\,dt}{(1+t(\kappa-1))^3}\bigr)$, and the substitution $t=\frac q{\kappa(1-q)+q}$ turns the integral into $\kappa^{-2}\int_0^1\frac{2q^2\,dq}{\kappa(1-q)+q}<\kappa^{-2}$. So the bracket is concave. If $k=1$, the part is $\rho_0\log Y+\rho_0\log Y+$ const, which is concave too. The length is convex along a line. The end points of the admissible interval on $\ell_+$ are $W_k=E_2$, or a position in which $W_{k-1}$ is flat, or $|W_k|=M$. As before, the function would be constant on the interval, and for $W_k=E_2$ there would be a minimizer with fewer vertices, a contradiction.
+
+(iii) Let $W_1\in\ell_-$. The line $\ell_-$ meets the axis $Y=0$ at $\rho_0$. We move $W_1$ along $\ell_-$. With $W_2=(Z_n,Y_n)$, or $W_2=E_2$ if $k=1$, and $Y=Y(W_1)$, the part of $\sg$ that depends on $W_1$ is
+\[
+\rho_0\log Y+\det(W_1,W_2)\,\Lambda(Y,Y_n)+\text{const}=\Bigl(\rho_0-Z_n+\frac{\rho_0Y_n}h\Bigr)\bigl[\log Y+Y_n\Lambda(Y,Y_n)\bigr]+\text{const},
+\]
+where the first factor is positive because $W_2$ is above $\ell_-$. The end points of the interval are $W_1=E_1$, or a position in which $W_2$ is flat, or $|W_1|=M$, and we get a contradiction as in (ii).
+
+So all vertices of the minimizer lie on the circle, or there is no vertex and $\sg-\lambda\se=0$.
+
+\emph{Step 2: two vertices are enough.} Let $W_\alpha,W_\gamma,W_\beta$ be three consecutive vertices on the circle, $\gamma-\alpha=2x_1$, $\beta-\gamma=2x_2$. We remove $W_\gamma$. In polar coordinates $\frac{dA}Y=\frac{dR\,dr}{\sin r}$; so $\sg$ decreases by $\Delta\sg=\iint_{\mathcal S}\frac{dA}Y$, where $\mathcal S$ is the triangle $W_\alpha W_\gamma W_\beta$. By Jensen's inequality $\Delta\sg\ge|\mathcal S|/\bar Y$ with $\bar Y=\frac M3(\sin\alpha+\sin\gamma+\sin\beta)$. The area is $|\mathcal S|=2M^2\sin x_1\sin x_2\sin(x_1+x_2)$, and the length decreases by $\Delta\se=2M\bigl(\sin x_1+\sin x_2-\sin(x_1+x_2)\bigr)=8M\sin\frac{x_1}2\sin\frac{x_2}2\sin\frac{x_1+x_2}2$. Hence
+\[
+\frac{\Delta\sg}{\Delta\se}\ge\frac{6\cos\frac{x_1}2\cos\frac{x_2}2\cos\frac{x_1+x_2}2}{\sin\alpha+\sin\gamma+\sin\beta}=\frac{\frac32\bigl(1+\cos x_1+\cos x_2+\cos(x_1+x_2)\bigr)}{\sin\alpha+\sin\gamma+\sin\beta}\ge2 .
+\]
+For the last inequality note that $\beta\le\frac\pi2$, and that for fixed $x_1,x_2$ the denominator is largest if $\beta=\frac\pi2$, when it is $1+\cos2x_2+\cos2(x_1+x_2)$. Let $q=\cos x_2$ and $\zeta=\cos(x_1+x_2)$. As $2(x_1+x_2)\le\frac\pi2$, we have $\frac1{\sqrt2}\le\zeta\le q\le1$, and $\cos x_1\ge\zeta$. So
+\[
+\tfrac34(1+\cos x_1+q+\zeta)-(2q^2+2\zeta^2-1)\ge\tfrac74+\tfrac34q-2q^2+\tfrac32\zeta-2\zeta^2\ge\tfrac12+\tfrac32\zeta-2\zeta^2=(1-\zeta)(2\zeta+\tfrac12)\ge0,
+\]
+because the middle expression decreases in $q$. As $\lambda\le2$, $\sg-\lambda\se$ does not increase if $W_\gamma$ is removed. So the minimizer of Step~1 has at most two vertices, and they lie on the circle. If the vertices are $W_\alpha,W_\beta$, or if there is one vertex $W_\alpha=W_\beta$, then $\sg-\lambda\se=G(\alpha,\beta)\ge0$ by \eqref{eq:ends} and \eqref{eq:Lam}.
+\end{proof}
+
+\subsection{The lower bound: a table}
+\begin{proposition}[computer-assisted]\label{prop:lower}
+The ancillary file \texttt{lower\_table.txt} contains a partition of an interval that contains $[0.577,M_0]$ into $127$ intervals $I_i$ and numbers $c_i,\ell_i,k_i$ with the following property. If $\rho_0\in I_i$, then
+\[
+\cA\ge\ell_i+k_i(\rho_0-c_i).
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:lower} it is enough to find for every pair $(\rho_0,h)$ that satisfies \eqref{eq:h}, with $\rho_0\in I_i$, a number $\lambda\in[0,2]$ such that
+\begin{equation}\label{eq:twoconds}
+\text{(i)}\quad2\rho_0\log\frac h{2\rho_0}+\lambda(\pi-2c)\ge\ell_i+k_i(\rho_0-c_i),\qquad\text{(ii)}\quad G\ge0\text{ as in Lemma \ref{lem:lower}}.
+\end{equation}
+The program \texttt{verify\_lower.cpp} does this with interval arithmetic. For every $i$ the set of pairs $(\rho_0,h)$ is covered by rectangles. Rectangles without pairs that satisfy \eqref{eq:h} are discarded. For every other rectangle $\mathcal B$ one number $\lambda$ is chosen, by a floating point computation. Then (i) is verified on $\mathcal B$ with the mean value form. For (ii) we use one number $M\ge\max(M(h),\rho_0+0.012,h+0.012)$ for the whole rectangle; an upper bound of $M(h)$ is found by bisection from a lower bound of $\inr(d)$. An interval of angles is computed that contains all $\alpha$ for which $W_\alpha$ lies between $\ell_-$ and $\ell_+$ for some $(\rho_0,h)\in\mathcal B$. The set of all pairs $\alpha\le\beta$ of such angles is covered by boxes, and in every box a lower bound of $G$ is computed for all $(\rho_0,h)\in\mathcal B$. For this we use that $\Lambda(Y,Y')$ decreases in both variables, that $h\Lambda(Y,h)$ increases in $h$, and that $\Lambda(Y,Y')\ge\frac2{Y+Y'}$. Boxes in which the lower bound is negative are bisected, and rectangles in which (i) or (ii) is not confirmed are bisected and treated again with new $\lambda$. (For $\lambda=0$ condition (ii) is trivial, because $\sg\ge0$.) The program confirms \eqref{eq:twoconds} on all rectangles; see Section~\ref{sec:comp} for the numbers.
+\end{proof}
+
+Some values of the lower bound $\ell(\rho_0)=\ell_i+k_i(\rho_0-c_i)$ and of the upper bound of Lemma~\ref{lem:upper} for $a_0=0$, with the best $\mu$, are
+\[
+\begin{array}{c|ccccc}
+\rho_0&0.6&0.8&1&1.1&1.2\\\hline
+\text{lower}&0.21&-0.28&-1.12&-1.67&-2.16\\
+\text{upper}&1.09&0.73&0.06&-0.42&-1.03
+\end{array}
+\]
+For $\rho_0=1$ the rhombus with the vertices $\pm(1,0)$, $\pm(0,M_0)$ has $\cA=2\log\frac{M_0}2=-1.003\ldots$
+
+\section{The inequalities at single points}\label{sec:point}
+
+For $\rho\in I_i$ let $\ell(\rho)=\ell_i+k_i(\rho-c_i)$ and $A^+(\rho,a)=\mu_i\pi-2\rho\log\cD(\mu_i,|a|)$, where $\mu_1,\dots,\mu_{127}$ are the positive numbers in the ancillary file \texttt{mu\_table.txt}. (If $\rho$ is a common end point of two intervals, both choices are allowed.) We call a triple $(\rho,v,A)$ of a number $\rho$, a vector $v\in\theta^\perp$ and a bounded function $A$ with the period $\pi$ \emph{admissible} if
+\begin{equation}\label{eq:adm}
+0.577\le\rho\le M_0,\qquad|v|\le\xm(\rho),\qquad\ell(\rho)\le A(\varphi)\le A^+(\rho,\scal v{\tau_\varphi})\quad\text{for all }\varphi .
+\end{equation}
+
+\begin{proposition}[computer-assisted]\label{prop:point}
+For all admissible triples $(\rho,v,A)$ the coefficients $L_0,L_1,L_2$ of Section~\textup{\ref{sec:structure}}, with the multipliers of Table~\textup{\ref{tab:cert}}, satisfy
+\[
+L_0\ge2^{-9}X,\qquad L_1\ge0\ \text{(as a quadratic form)},\qquad L_2\ge0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $v=xe_1$ and $\delta(\varphi)=A^+(\rho,x\cos\varphi)-\ell(\rho)$. As $\int_0^\pi|D|g\,d\varphi=0$ and $0\le A-\ell(\rho)\le\delta$,
+\begin{equation}\label{eq:worst}
+\sN[g]=\frac1{2\pi}\int_0^\pi(|D|g)\,(A-\ell(\rho))\,d\varphi\ge-\frac1{2\pi}\int_0^\pi(|D|g)^-\,\delta\,d\varphi,\qquad(\cdot)^-=\max(-\,\cdot\,,0).
+\end{equation}
+So by \eqref{eq:L012} it is enough to verify the following: $\nu_0,\nu_q,\nu_d\ge0$ on $[0.577,M_0]$, which is the case $X=0$; and for $0.577\le\rho\le M_0$, $0<x\le\xm(\rho)$ and all $\omega$
+\begin{equation}\label{eq:finite}
+\begin{gathered}
+\nu_0\frac{T^2}X+l_0+T\,\mean{g_0}-\frac1{2\pi}\int_0^\pi(|D|g_0)^-\delta\,d\varphi\ge2^{-9},\qquad\nu_d\frac{T^2}X+l_d+T\,\mean{g_d}-\frac1{2\pi}\int_0^\pi(|D|g_d)^-\delta\,d\varphi\ge0,\\
+\frac{\nu_q}2\,\frac{T^2}X+l_\omega+T\,\mean{g_\omega}-\frac1{2\pi}\int_0^\pi(|D|g_\omega)^-\delta\,d\varphi\ge0 .
+\end{gathered}
+\end{equation}
+This is a system of inequalities in two or three real variables between explicit functions. It is verified by the program \texttt{verify\_point.cpp} with interval arithmetic. For every $i$ the set $\{\rho\in I_i,\ 0\le x\le x_i\}$, where $x_i$ is an upper bound of $\xm$ on $I_i$, is covered by rectangles $\mathcal B$ with centre $(\rho_c,x_c)$ and half sides $(\eta_\rho,\eta_x)$. For every rectangle the following steps give lower bounds of the left sides of \eqref{eq:finite} on $\mathcal B$. If the bounds are not sufficient, $\mathcal B$ is bisected.
+
+\emph{Step 1: the centre.} The functions $g=g_0,g_{11},g_{22},g_{12},g_d$ at $(\rho_c,x_c)$ are evaluated at the $64$ nodes $\psi_j=\frac{j\pi}{64}$. Let $p_N$ be the trigonometric polynomial with the discrete Fourier coefficients of $g$ and the frequencies $e^{2im\psi}$, $|m|<32$. On the strip $\cosh(2\operatorname{Im}\psi)\le1.34$ we have $|\mathsf c^2|,|\mathsf s^2|,|\mathsf s\mathsf c|\le1.17$ and $\operatorname{Re}(1+X\mathsf c^2)\ge1-\frac{0.34}2X\ge\frac12$ if $X\le2.94$; this holds since $\xm<1.7081$. So $|s|^{-1}\le\sqrt2$ and $|1+s|^{-1}\le1$ there, $g$ is analytic on the strip, and it is bounded there by a number $\mathsf M$, which is computed from the coefficients of the multipliers with the triangle inequality; it is less than $2800$. Therefore the coefficient $\hat g_m$ of $e^{2im\psi}$ in $g$ satisfies $|\hat g_m|\le\mathsf Mq^{|m|}$ with $q=(1.34+\sqrt{1.34^2-1})^{-1}<0.4481$. The coefficient of $p_N$ is $\sum_{l\in\mathbb Z}\hat g_{m+64l}$, $|m|<32$. So
+\[
+\sup|(g-p_N)'|\le\mathsf M\sum_{|m|\ge32}2|m|\,q^{|m|}+64\,\mathsf M\sum_{|m|<32}\sum_{l\ne0}q^{|m+64l|},\qquad|\mean g-\mean{p_N}|\le\mathsf M\sum_{l\ne0}q^{64|l|},
+\]
+and one finds that $\|(g-p_N)'\|_{L^2(0,\pi)}$ and $|\mean g-\mean{p_N}|$ are at most $2^{-14}$.
+
+\emph{Step 2: the integral.} Let $P=|D|p_N$; it is evaluated at the points $\varphi_i=\frac{i\pi}{128}$. On an interval of length $\mathsf w=\frac\pi{128}$ between two such points
+\[
+\int P^-\,d\varphi\le\mathsf w\,\frac{P^-(\varphi_i)+P^-(\varphi_{i+1})}2+\frac{\mathsf w^3}{12}\sup|P''|,
+\]
+since $(\cdot)^-$ is convex and has the Lipschitz constant $1$. The factor $\delta$ is replaced by its supremum over the interval and over $\mathcal B$. The function $\delta$ decreases in $x|\cos\varphi|$ and is affine in $\rho$, and for $\log\cD(\mu_i,\frac k{512})$ a table of lower bounds is used.
+
+\emph{Step 3: from the centre to $\mathcal B$.} For functions $f$ with the period $\pi$ we have $\||D|f\|_{L^2(0,\pi)}=\|f'\|_{L^2(0,\pi)}$. So if $g$ is replaced by its value at another point of $\mathcal B$, the integral in \eqref{eq:worst} changes at most by $\frac1{2\pi}\|\partial_\psi(g-g_c)\|_{L^2(0,\pi)}\|\delta\|_{L^2(0,\pi)}$, where $g_c$ is $g$ at the centre, and $|\partial_\psi(g-g_c)|\le\eta_\rho\sup|\partial_\rho\partial_\psi g|+\eta_x\sup|\partial_x\partial_\psi g|$. The suprema over $\mathcal B\times[\psi_j,\psi_{j+1}]$ are computed by automatic differentiation with intervals. The same applies to $g-p_N$ and the error of Step~1. The terms $l+T\mean g$ are treated by the mean value form.
+
+\emph{Step 4: all directions.} The third inequality in \eqref{eq:finite} is replaced by the inequality $\frac{\nu_q}2\frac{T^2}X+l_\omega+T\mean{g_\omega}+\sN[g_\omega]\ge0$ for all $\omega$ and all $A$ with $\ell(\rho)\le A\le\ell(\rho)+\delta$. For fixed $A$ the left side is of the form $\mathsf a+\mathsf b\cos(2\omega-\omega_0)$. The bounds of Steps 1--3 are computed for $\omega=\frac{o\pi}{64}$, $0\le o\le32$; the reflection $\psi\to-\psi$ gives the other half of the directions. Between these directions the minimum is smaller by at most $|\mathsf b|(1-\cos\frac\pi{64})$, and $|\mathsf b|\le\frac12|\mathsf b_{11}-\mathsf b_{22}|+|\mathsf b_{12}|$, where $\mathsf b_{ij}=l_{ij}+T\mean{g_{ij}}+\sN[g_{ij}]$ with $l_{12}=0$, is estimated as in \eqref{eq:worst} with $|\cdot|$ instead of $(\cdot)^-$.
+
+\emph{Step 5: $X=0$.} In rectangles with $x=0$ on one side the first terms in \eqref{eq:finite} are bounded below by $\inf(T^2)/\sup(X)$ times the infima of $\nu_0,\nu_d,\frac12\nu_q$, and the program requires that these infima are not negative. Such rectangles occur for every $i$. So the inequalities for $\nu_0,\nu_q,\nu_d$ are verified as well.
+
+The program confirms \eqref{eq:finite} on all rectangles; see Section~\ref{sec:comp}.
+\end{proof}
+
+\section{The end of the proof}\label{sec:end}
+
+Let $K$ be an origin-symmetric convex body with $\per_K\equiv2\pi$, and suppose that $K$ is not the unit ball. For $\eps>0$ let $\eta_\eps$ be a smooth probability density on $SO(3)$ that is supported in the rotations by angles at most $\eps$, and
+\[
+p_\eps(z)=\int_{SO(3)}p(U^{-1}z)\,\eta_\eps(U)\,dU .
+\]
+$p_\eps$ is a norm on $\R^3$, its restriction to $\Sp$ is even and smooth, $p_\eps\to p$ uniformly on $\Sp$, the Lipschitz constants of $p_\eps$ on $\Sp$ are not larger than that of $p$, and $\nabla p_\eps\to\nabla p$ in $L^2(\Sp)$. Let $K_\eps$ be the unit ball of $p_\eps$, and let $\rho_\eps$, $y_\eps$, $v_\eps$, $X_\eps$, $Q_\eps$ be defined as in Sections~\ref{sec:apriori} and~\ref{sec:id}. Then $Q_\eps\ge0$. For every $\kappa>0$ we have $(1-\kappa)K\subset K_\eps\subset(1+\kappa)K$ if $\eps$ is small, so $\per_{K_\eps}\to2\pi$ uniformly. $C$ denotes constants that depend only on $K$ and on the multipliers.
+
+\subsection{Masses} We have
+\begin{equation}\label{eq:mass}
+\int_{\Sp}(1+\tr Q_\eps+\det Q_\eps)\,d\sigma\le C .
+\end{equation}
+Indeed, \eqref{eq:loc1} with $\Phi=1$ gives $\int\tr Q_\eps=\int(2+X_\eps)$, and \eqref{eq:loc2} with $\Theta=1$ gives $2\int\det Q_\eps=\int\{2(X_\eps\tr Q_\eps-Q_\eps(v_\eps,v_\eps))+\tr Q_\eps\}\le C\int\tr Q_\eps$.
+
+\subsection{The total identity in the limit}
+For $\eps,\eps'>0$ let $\widetilde L_{\eps,\eps'}(\theta)$ be the expression \eqref{eq:L} for $K_\eps$ with $A=A_\theta^{\rho_{\eps'}}$. We claim that
+\begin{equation}\label{eq:limit}
+\lim_{\eps'\to0}\,\limsup_{\eps\to0}\,\Bigl|\int_{\Sp}\widetilde L_{\eps,\eps'}\,d\sigma\Bigr|=0 .
+\end{equation}
+Fix $\eps'$ and let $w=\rho_{\eps'}-1$, $k=R^{-1}w\in\Ceven$, $N_{\eps'}=\nabla^2w+wg$. Let $\sG_\eps$ be the function \eqref{eq:G} for $K_\eps$. As in the proof of Proposition~\ref{prop:total}, \eqref{eq:pairs}, \eqref{eq:E}, \eqref{eq:total} and \eqref{eq:loc3} give
+\begin{equation}\label{eq:Geps}
+\int_{\Sp}\int_{C_\theta}\sG_\eps\,k(u)\,du\,d\sigma=\int_{\Sp}(\per_{K_\eps}-2\pi)\,(c_2k-\Delta k)\,d\sigma+\int_{\Sp}F(y_\eps)\,\bigl[X_\eps\tr N_{\eps'}-N_{\eps'}(v_\eps,v_\eps)\bigr]\,d\sigma .
+\end{equation}
+The first integral on the right tends to $0$ as $\eps\to0$, since $k$ is smooth and does not depend on $\eps$. In the second one we replace $N_{\eps'}$ by $N_\eps=\nabla^2\rho_\eps+(\rho_\eps-1)g$. To estimate the error we use that for smooth functions $y$ and $f$, $v=\nabla y$, $H=\nabla^2y$,
+\begin{equation}\label{eq:parts}
+\int_{\Sp}F(y)\,\bigl[X\tr(\nabla^2f+fg)-(\nabla^2f+fg)(v,v)\bigr]\,d\sigma=\int_{\Sp}f\,\bigl\{2FX-F'\,H(Jv,Jv)-2F\det H\bigr\}\,d\sigma .
+\end{equation}
+Indeed, the left side is $\int F\,(\nabla^2f+fg)(Jv,Jv)$. The vector fields $V=FJv$ and $W=Jv$ are divergence free. So $\int F\,\nabla^2f(Jv,Jv)=-\int V^i(\nabla_iW^j)\nabla_jf=\int f\,\{\nabla_jV^i\,\nabla_iW^j+V^i\nabla_j\nabla_iW^j\}$. Here $V^i\nabla_j\nabla_iW^j=\Ric(V,W)=FX$, and, since $JH$ has the trace $0$ and the determinant $\det H$, $\nabla_jV^i\,\nabla_iW^j=F'\scal v{JHJv}+F\tr((JH)^2)=-F'H(Jv,Jv)-2F\det H$. By \eqref{eq:parts} with $y=y_\eps$, $f=\rho_{\eps'}-\rho_\eps$, by \eqref{eq:Q} and \eqref{eq:mass}, the error is at most $C\|\rho_{\eps'}-\rho_\eps\|_\infty$.
+
+To the left side of \eqref{eq:Geps} we apply Lemma~\ref{lem:pairing} with this $w$. In the term $w(\theta)\mean{\sG_\eps}$ we replace $w(\theta)=\rho_{\eps'}(\theta)-1$ by $\rho_\eps(\theta)-1$. As $|\sG_\eps|\le C(1+\tr Q_\eps+\det Q_\eps)$, the error is again at most $C\|\rho_{\eps'}-\rho_\eps\|_\infty$. By \eqref{eq:Nrho} for $\rho_\eps$ and by \eqref{eq:loc1} and \eqref{eq:loc2} for $K_\eps$ we obtain
+\[
+\Bigl|\int_{\Sp}\widetilde L_{\eps,\eps'}\,d\sigma\Bigr|\le C\,\|\rho_{\eps'}-\rho_\eps\|_\infty+o(1)\qquad(\eps\to0,\ \eps'\text{ fixed}),
+\]
+and \eqref{eq:limit} follows.
+
+\subsection{The data are almost admissible}
+We claim that for every $\eta>0$ there is $\eps_0>0$ with the following property. If $\eps,\eps'<\eps_0$ and $\theta\in\Sp$, there is an admissible triple $(\rho_1,v_1,A_1)$ with
+\begin{equation}\label{eq:almost}
+|\rho_\eps(\theta)-\rho_1|+|v_\eps(\theta)-v_1|+\sup_\varphi|A_\theta^{\rho_{\eps'}}(\varphi)-A_1(\varphi)|\le\eta ,
+\end{equation}
+where a triple at another point $\theta_1$ is transported to $\theta$ by a rotation that maps $\theta_1$ to $\theta$. Suppose that this is false for some $\eta$. Then there are $\eps_i\to0$, $\eps_i'\to0$ and $\theta_i$ for which no such triple exists. We may assume that $\theta_i\to\theta_0$ and $v_{\eps_i}(\theta_i)\to v_0\in\theta_0^\perp$. The gradient of the norm $p_{\eps_i}$ at the point $\theta_i$ is $p_{\eps_i}(\theta_i)\,(\theta_i-v_{\eps_i}(\theta_i))$, so $p_{\eps_i}(z)\ge p_{\eps_i}(\theta_i)\scal{\theta_i-v_{\eps_i}(\theta_i)}z$ for all $z\in\R^3$. In the limit we get $\scal{\theta_0-v_0}z\le\rho(\theta_0)$ for all $z\in K$, with equality for $z=\rho(\theta_0)\theta_0$. So the plane in Lemma~\ref{lem:apriori}(d) with $\theta=\theta_0$ supports $K$. Consequently, for every unit vector $\tau\perp\theta_0$ the line $Z-\scal{v_0}\tau Y=\rho(\theta_0)$ supports the section of $K$ by the plane of $\theta_0$ and $\tau$. By Lemma~\ref{lem:apriori}, Lemma~\ref{lem:upper} and Proposition~\ref{prop:lower} the triple $(\rho(\theta_0),v_0,A_{\theta_0})$ is admissible. But after the rotations $A_{\theta_i}^{\rho_{\eps_i'}}\to A_{\theta_0}$ uniformly in $\varphi$: the part $|r|<r_0$ of the integrals \eqref{eq:A} is at most $Cr_0$, because the Lipschitz constants are bounded, and for $|r|\ge r_0$ the integrands converge uniformly. This is a contradiction.
+
+\subsection{Conclusion}
+As noted at the end of Section~\ref{sec:structure}, $L_0$, $L_1$ and $L_2$ are uniformly continuous functions of $(\rho,v,A)$ on bounded sets. So \eqref{eq:almost} and Proposition~\ref{prop:point} show that for every $\eta>0$ and all sufficiently small $\eps,\eps'$ the coefficients of $\widetilde L_{\eps,\eps'}$ satisfy $L_0\ge2^{-9}X_\eps-\eta$, $L_1\ge-\eta g$ and $L_2\ge-\eta$ at every point of $\Sp$. Since $Q_\eps\ge0$ and $\det Q_\eps\ge0$, \eqref{eq:mass} gives
+\[
+\int_{\Sp}\widetilde L_{\eps,\eps'}\,d\sigma\ge2^{-9}\int_{\Sp}X_\eps\,d\sigma-C\eta .
+\]
+As $\eps\to0$, $\int X_\eps\to\int X$. With \eqref{eq:limit} we get $\int_{\Sp}|\nabla\log\rho|^2\,d\sigma\le C\eta$ for every $\eta>0$. So $\rho$ is constant, and $K$ is a ball. Since $\per_K\equiv2\pi$, it is the unit ball, contrary to our assumption. This proves Theorem~\ref{thm:main}.\qed
+
+\begin{remark}
+Convexity is used three times: in $Q\ge0$, in the a priori bounds of Lemma~\ref{lem:apriori}, and in the planar problem. The symmetry of $K$ is used for the inversion of the Funk transform and for the symmetry of the planar curves.
+\end{remark}
+
+\section{The finite computations}\label{sec:comp}
+
+The ancillary files consist of the programs \texttt{gen\_tables.py}, \texttt{verify\_lower.cpp}, \texttt{verify\_point.cpp} and \texttt{iv.h}, the data \texttt{certificate.txt} (Table~\ref{tab:cert}), \texttt{lower\_table.txt} and \texttt{mu\_table.txt}, the script \texttt{run\_all.sh}, which repeats the whole verification, its outputs, and a file \texttt{README.md}. Table~\ref{tab:runs} shows what was verified.
+
+\begin{table}[ht]
+\caption{The verifications.}\label{tab:runs}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}l>{\raggedright\arraybackslash}p{7.2cm}}
+Statement & Program & Result\\\hline
+bounds in Step~1 of the proof of Proposition~\ref{prop:point}; upper bounds of $\xm$ on $I_i$; lower bounds of $\log\cD(\mu_i,\frac k{512})$ & \texttt{gen\_tables.py} & $\mathsf M<2744$; error in Step~1 less than $1.6\cdot10^{-5}<2^{-14}$; $\xm<1.7081$\\[2pt]
+Proposition~\ref{prop:lower}, that is, \eqref{eq:twoconds} & \texttt{verify\_lower.cpp} & confirmed for all $127$ intervals $I_i$: $68\,684$ rectangles in $(\rho_0,h)$, $139\,299\,513$ boxes in $(\alpha,\beta)$\\[2pt]
+Proposition~\ref{prop:point}, that is, \eqref{eq:finite} & \texttt{verify\_point.cpp} & confirmed for all $127$ intervals $I_i$: $36\,715$ rectangles in $(\rho,x)$
+\end{tabular}
+\end{table}
+
+\emph{Arithmetic.} The two C++ programs use intervals whose end points are double precision numbers. The rounding mode is ``upward'', except inside the calls of library functions, and an interval $[p,q]$ is stored as the pair $(-p,q)$; so both end points of sums, differences, products, quotients and square roots are rounded outwards. The functions $\log$, $\sin$ and $\cos$ are used only in \texttt{verify\_lower.cpp}; they are taken from the C library, whose error is documented to be at most one unit in the last place, and the results are widened by four units in the last place on both sides. The tables for \texttt{verify\_point.cpp} are computed in ball arithmetic with $100$ bits with the library Arb \cite{Joh17} through its Python interface python-flint. The multipliers are represented exactly, and a decimal number in the tables stands for the nearest double precision number. Choices that are made in floating point arithmetic ($\lambda$, the order of the bisections) do not influence the validity of the proof.
+
+\emph{How to run the programs.} The script \texttt{run\_all.sh} compiles the programs (with the compiler options \texttt{-frounding-math} and \texttt{-ffp-contract=off}, which are necessary), computes the tables and carries out both verifications. This takes a few minutes of processor time; we used the compiler GCC~13.3 and python-flint~0.9.0 on an x86-64 processor. The last line of each output file begins with the word \texttt{VERIFIED}. The folder \texttt{tests} contains checks that are not part of the proof: a comparison of the formulas \eqref{eq:g}, \eqref{eq:l} and \eqref{eq:L012} with the definitions \eqref{eq:G} and \eqref{eq:L}, a numerical test of Proposition~\ref{prop:total} for a body without further symmetry, an evaluation of the left sides of \eqref{eq:finite} by a separate program at $4000$ random points, where they are at least $0.0110$, $0.0154$ and $0.0200$, and a second verification of \eqref{eq:finite} with midpoint-radius arithmetic and another treatment of the cells.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{ANRY23}
+
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[CSP]{CSP} Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}, companion paper, version~2, 2026.
+
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0, September 14, 2026.
+
+\bibitem[Gro96]{Gro96} H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. \textbf{61}, Cambridge Univ. Press, Cambridge, 1996.
+
+\bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Determining starlike bodies by the perimeters of their central sections}, preprint (unpublished).
+
+\bibitem[Joh17]{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem[NU]{NU} Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies are not determined by the perimeters of their central sections}, companion paper, 2026.
+
+\bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University of South Carolina, 2008.
+
+\bibitem[RY13]{RY13} D.~Ryabogin and V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), 2869--2874; arXiv:1201.0544.
+
+\bibitem[RYZ13]{RYZ13} D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications (D.~Bilyk, L.~De Carli, A.~Petukhov, A.~M.~Stokolos and B.~D.~Wick, eds.), Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[Yas10]{Yas10} V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371} (2010), 447--453.
+
+\end{thebibliography}
+
+\end{document}

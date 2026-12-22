@@ -1,0 +1,5 @@
+Lemma A, .01<=b<=.15, constant times 1.000: boxes 19862, W empty 1883, P<N 7760, no admissible data 334, open 0; largest P/N 1.0000, smallest side 0.00391, time 3 s
+OPEN b=0.01030 v_e=0.15625 alpha=0.99610
+OPEN b=0.01030 v_e=0.15625 alpha=0.99610
+OPEN b=0.01030 v_e=0.15625 alpha=0.99610
+Lemma A, .01<=b<=.15, constant times 0.990: boxes 113242, W empty 3427, P<N 50595, no admissible data 0, open 2092; largest P/N 1.0000, smallest side 0.000977, time 11 s

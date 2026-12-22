@@ -2,15 +2,145 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `central-section-perimeters-3` (N114; 22 December 2026, PT)
 
-**State (22 December 2026, 08:26 PT): parts 1, 2 and 3 are VERIFIED (hostile audit and blind reconstruction, level 1, both positive for every part). N114 stays partial: the question for a general convex body that is not close to a ball is open.**
+**State (22 December 2026, 13:57 PT): N114 is SOLVED. Part 4 is VERIFIED: an origin-symmetric convex body in ℝ³ whose central sections all have the same perimeter is a ball (computer-assisted proof; hostile audit positive, two blind reconstructions of level 2 positive, each with an own complete proof). Parts 1, 2 and 3 are VERIFIED (hostile audit and blind reconstruction, level 1, both positive for every part).**
 
 | Part | Constructor | Content | On the sheet N114 |
 |---|---|---|---|
+| 4 | `constructor_A4.md` with `PLANAR_UPPER.md`, `PLANAR_LOWER.md`, `Q_CHECK.md` | global theorem in ℝ³; sections by two-dimensional subspaces in ℝⁿ | Main Theorem, Corollary |
 | 1 | `constructor_A.md` | local theorem in ℝ³; stability for two bodies | Theorems 1 (n = 3) and 2 |
 | 2 | `constructor_A2.md` | polars of zonoids and a neighbourhood of this class, ℝ³ | Theorem 3 |
 | 3 | `constructor_A3.md` | local theorem in ℝⁿ, n ≥ 3 | Theorem 1 |
 
-Parts 2 and 3 come first in this file; the record of part 1 (07:16 PT) follows unchanged.
+Part 4 comes first in this file; the records of parts 2 and 3 (08:26 PT) and of part 1 (07:16 PT) follow unchanged. Where they say that N114 is open for a general convex body, part 4 supersedes them.
+
+---
+
+# Part 4 (recorded 22 December 2026, 13:57 PT): the global theorem
+
+## Statements
+- **Theorem 10** (on the sheet N114: Main Theorem). Let K ⊂ ℝ³ be an origin-symmetric convex body. If all sections K ∩ u^⊥, u ∈ S², have the same perimeter, then K is a ball.
+- **Corollary 11** (on the sheet: Corollary). Let n ≥ 3, and let K ⊂ ℝⁿ be an origin-symmetric convex body all of whose sections by two-dimensional subspaces have the same perimeter. Then K is a ball.
+
+No smoothness and no closeness to a ball is assumed.
+
+**It answers the question of the sheet.** Problem 3 of the survey of Alfonseca, Nazarov, Ryabogin and Yaskin (2023), which is the existence part of Gardner's Problem 7.6, reads: "Does there exist an origin-symmetric convex body K ⊂ ℝ³ such that all perimeters of central sections of K have the same length but K is not a ball?" The answer is no. The question is asked only in ℝ³ and only for origin-symmetric convex bodies.
+
+**The proof is computer-assisted.** Two finite computations are part of it (table "Computations" below). Everything else is proved by hand.
+
+## The proof, and where its parts are
+Normalize per_K ≡ 2π; ρ is the radial function, X = |∇log ρ|², Q ≥ 0 the curvature matrix, a(S) = ∫(ρ_S − ρ₀)dr/|sin r| for a planar symmetric convex curve S through a point at distance ρ₀ from 0.
+
+| Step | Where | Proved by |
+|---|---|---|
+| a priori bounds for ρ and for the slopes; the region Ω | `constructor_A4.md`, Section 1. For ρ ≥ 0.56 by hand: `blind_reconstruction_A2.md`, Lemma 1 (0.57B ⊂ K), or `blind_reconstruction_B4.md`, Lemma 1.1(c) | proof |
+| identity (2.6): ∫{(1+μ)(ρ−1)² + X[affine in Q, det Q]} = 0 | `constructor_A4.md`, Section 2 | proof |
+| (P), upper half: a(S) ≤ U | `PLANAR_UPPER.md`, Theorem U; simpler: `blind_reconstruction_B4.md`, Lemma 4.1 | proof |
+| (P), lower half: a(S) ≥ L = L₅₆ − 0.06 | `PLANAR_LOWER.md`, Theorem PL (a), with its errata | proof of the reduction, then **computation 1** |
+| (Q): three pointwise inequalities on Ω with 66 explicit numbers | statement: `constructor_A4.md`, Section 4; `Q_CHECK.md` | **computation 2** |
+| (P) and (Q) imply Theorem 10, also for bodies that are not smooth | `constructor_A4.md`, Theorem 9 | proof |
+
+`ASSEMBLY.md` lists the chain and all constants. The files are not self-contained: they cite [A1], [A2], [A3] = `constructor_A.md`, `constructor_A2.md`, `constructor_A3.md` of this folder.
+
+## Files
+| File | md5 | State |
+|---|---|---|
+| `constructor_A4.md` | `b3e27777e28de28585e3a8bb67743f33` | the version that was checked (12:09 PT) |
+| `constructor_A4.md` | `0e37823189a73df081c072607284eda3` | now: the same text and "Errata after the audit" |
+| `PLANAR_LOWER.md` | `0debe1657150233b28e2ae6dd9bc2867` | the version that was checked (12:11 PT) |
+| `PLANAR_LOWER.md` | `041e0e73c2ecd237d9fbd1b775938bcf` | now: the same text and "Errata after the audit" (H1, H2) |
+| `PLANAR_UPPER.md` | `6c4c62b64b3a8ea095470e3893956ecf` | checked, unchanged |
+| `Q_CHECK.md` | `f27223f2a966cb239490bc872a02382f` | unchanged |
+| `ERRATA_A4.md` | `3a9e8a20c35b7889a775d03f88314381` | errata of the constructor, items 1–9 |
+| `ASSEMBLY.md` | `8b112bc8867276a54aa039b53cbf6315` | how the proof is put together |
+| `audit_hostile_A4.md` | `9aec8748dff3261a804864c05a3375a3` | final, 13:21 PT |
+| `check_planar_lower_1.md` | `c08113508312ab01ab3220dc14fa61c8` | final, 13:37 PT |
+| `check_upper_and_Q.md` | `c446749dbd71cb53cb032f1368cb44dd` | first version, 12:55 PT; no later version at the time of this record |
+| `blind_statements_A4.md` | `94a0a05d0d1672342c83fc1cb11e44db` | statement given to the blind readers |
+| `blind_hints_A4.md` | `9fc4c6ab0b2eabd2b1d00bc1477f7183` | six hints |
+| `blind_reconstruction_B4.md` | `a26bee870d7a559f6c84655d0f895ada` | final, 13:02 PT |
+| `blind_reconstruction_A4.md` | `7fe526775f363ddf96d8dc9f4fccf632` | another blind reader; proof complete, 13:49 PT; the line with the time of the final version is still a placeholder in this version |
+
+Data and programs of the main line: `code_Q2/certificate_56c.txt` (`bf280bd7bf8de61a302713d69c2a652b`, the 66 multipliers), `code_Q2/lower_target_56.txt` (`f7b344e74fa7f9e6b2c25ec9eb390869`, the table L₅₆), `code_PL/lower.cpp` (`cbd5538c2c3ba9bed9fb4bf488ff270d`), `code_PL/cells_56.txt` (`a398e71bacea7094345eeea0fd408b83`), outputs `code_PL/out56_0.txt`, `out56_1.txt`, `out56_2.txt` (`41d36940e581ce1b5ea65a284e9352b8`, `bc596d464e16ff4967f121b7dacf5496`, `9336193689492a78e6ff90d6c50c43d9`); `code_Q2/qcheck.cpp` (`35480101409a503f0775db20269dd44a`), output `run_56c.out` (`478947ceca6046bd15c2fe3f250b041f`).
+
+Not part of this record: `NOTE_A4.md` (superseded by `constructor_A4.md`), Section 6 of `constructor_A4.md` and everything that belongs only to the second route with μ_* = 0.62 (Lemma M, Theorem PL (b), Proposition I, `PLANAR_INTERFACE.md`, `code_A4/certificate_Q.txt`, `planar_tables.txt`): not audited, not used. `NOTE_A5.md`: see "What stays open".
+
+## Checks
+| Claim | Hostile audit (13:21 PT) | Second readers of single parts | Blind reconstruction B4, **level 2** (13:02 PT) | Blind reconstruction A4, **level 2** (level 1 until 12:02 PT; proof complete at 13:49 PT) |
+|---|---|---|---|---|
+| Theorem 10 | **VALID**, two sentences to be added (H1, H2) | — | **VALID**, own complete proof | **VALID**, own complete proof |
+| Corollary 11 | VALID | — | not among the statements (one line) | not among the statements |
+| Theorem 9 (identities, reduction, bodies that are not smooth) | VALID | reduction of (Q) CORRECT (`check_upper_and_Q.md`, 12:55 PT) | own derivation of the identities, own limit argument | own derivation of the identities, own limit argument |
+| Theorem U | VALID | CORRECT, every formula derived again (`check_upper_and_Q.md`) | own proof of the first formula for all λ > 0 | another upper bound (calibration with a jump), computer-assisted |
+| Theorem PL (a) | VALID with fixes H1, H2 | **VALID**, also with an own proof of the rounding (`check_planar_lower_1.md`, 13:37 PT) | another lower bound with another proof | another lower bound with another proof |
+| (Q) | CONFIRMED on all of Ω with an own program | verified at single points only (`check_upper_and_Q.md`) | other multipliers, own program | other multipliers, own program |
+
+*Level of the two blind reconstructions.* The reader of B4 opened the hints at the start (level 2). The other reader worked without hints until 12:02 PT; he found the second equation Δper_K = 0 and the pairing with R⁻¹ρ, but no complete proof; then he opened the same hints (level 2). The hints contain the idea: the two equations, the pairing with R⁻¹(ρ−1), the free identities, the planar extremal problem, the form of the final inequalities. **So the structure of the proof is common to all three proofs.** The derivations of the identities, the multipliers (84 numbers in B4, 46 in A4), the planar bounds, the reduction of the lower bound to finitely many arcs, the limit argument and the programs are the readers' own. The two readers did not open each other's files, nor any file of the constructors on this theorem.
+*Disclosure of the reader of B4:* command lines of programs of other readers were seen once in a list of processes and were not used.
+
+## Computations
+| Computation | Program | Arithmetic | Result |
+|---|---|---|---|
+| 1: a(S) ≥ L₅₆ − 0.06 | `code_PL/lower.cpp` (constructor side) | double precision, bounds for all discretization and rounding errors | 291 of 291 intervals of ρ₀; smallest slack 0.0010 |
+| 1 | `code_audit_A4/own_lower.cpp` (auditor) | double precision; critical rows also in 80-bit arithmetic | 291 of 291; smallest slack 0.0044. The point P is not rounded, so H2 is not needed |
+| 1 | `code_check_PL1/pl_check.cpp`, `pl_refine.cpp` (second reader) | ball arithmetic, 128 bits | all cells accepted; other argument for the rounding |
+| 2: (Q) | `code_Q2/qcheck.cpp` (constructor side) | interval arithmetic with directed rounding | with L₅₆ − 0.08: margins 0.0020, 0.0020, 0.0028; 3588 cells |
+| 2 | `code_A4/verify_q.py` (constructor side, other author) | midpoint-radius arithmetic | with L₅₆ − 0.06 and a larger U: 0.0014, 0.0005, 0.0058 |
+| 2 | `code_audit_A4/own_q.cpp` (auditor) | double precision with error bounds; critical boxes also in 80-bit arithmetic | with L₅₆ − 0.06: 0.0014, 0.0010, 0.0061; 25 560 cells |
+| B4, lower bound | `code_blind_B4/verify_lower.cpp` | interval arithmetic with directed rounding | 68 684 rectangles |
+| B4, inequalities | `code_blind_B4/verify_point.cpp` | the same | 36 715 rectangles |
+| A4 (blind), planar bounds | `code_blind_A4/planar_upper.cpp`, `planar_lower.cpp` | interval arithmetic with outward rounding | all cells of 75 intervals of ρ₀ |
+| A4 (blind), inequalities | `code_blind_A4/certificate_check.cpp` | interval arithmetic; matrix products with explicit error bounds | 244 090 cells, t = 0.002 |
+
+The three programs for computation 1 have Lemma 1 and Proposition 2 of `PLANAR_LOWER.md` (the list of extremal arcs) in common. The two blind reconstructions do not use Proposition 2.
+
+*Display effect.* `check_upper_and_Q.md` notes that `run_56c.out` shows 0.5601 and 0.08001. `qcheck` prints with upward rounding; the recorder ran it with the documented arguments 0.08 and 0.56 and obtained the same line and the same 3588 cells. So the output belongs to the documented arguments (`ASSEMBLY.md`, Section 2, says the same).
+
+## Fixes
+| Fix | Source | Applied |
+|---|---|---|
+| **H1**: in Proposition 2, Step 4, the edge through P can lie on the line s = −ρ₀ − z; one sentence excludes this case | hostile audit; also `ERRATA_A4.md`, item 7, and `check_planar_lower_1.md`, Remark 1 | errata of `PLANAR_LOWER.md`, item 1; in the proof on the sheet |
+| **H2**: in type (C) the enlarged ζ can give V a smaller angle than P; the term is at least −β′/sin w, which the program contains | hostile audit; also `check_planar_lower_1.md`, Remark 3 (with a simpler argument, which is used) | errata of `PLANAR_LOWER.md`, item 2; in the proof on the sheet |
+| order of the movements in type (C) | `check_planar_lower_1.md`, Remark 2 | errata of `PLANAR_LOWER.md`, item 3 |
+| "z is concave" is not correct in the arc length; the conclusion is | `check_planar_lower_1.md`, Remark 4 | errata of `PLANAR_LOWER.md`, item 4 |
+| ρ ≥ 0.56 rests on a computation in one variable | `ERRATA_A4.md`, item 8 | errata of `constructor_A4.md`, item 2; the sheet has the proof by hand |
+| (2.2) up to a total derivative; U is finite | `ERRATA_A4.md`, item 9 | errata of `constructor_A4.md`, item 3 |
+
+No theorem, lemma, number or program changes.
+
+## Third reading (by the recorder)
+The recorder is the author of the hostile audit; so this reading is independent of the constructors and of the blind readers, but not of the audit.
+1. `blind_reconstruction_B4.md`: Lemma 1.1, Lemmas 2.1–2.3 with (2.1) and (2.6), Lemma 4.1, Lemma 4.2 and Section 6 followed line by line, the formulas derived again; no error found. (The explicit list (3.4) was not derived again; the reader has numerical tests of it.) The formula D(μ,a) of Lemma 4.1 is the function Σ(λ,x) of Theorem U.
+2. The programs of B4 were run again in a copy of the folder (`run_all.sh`): finished without a failure; the three output files are identical with the recorded ones (31 866 + 36 818 rectangles for the lower bound, 36 715 for the inequalities).
+3. `blind_reconstruction_A4.md` (version of 13:49 PT): Lemma 1; the formula (4.3) for Δper_K and the identities (I4)–(I6), derived again; Lemma 4 with (5.1); the splitting (6.2) and Lemma 5, (a)–(e); the term with ∇²w in Lemma 6. No error found. Its programs were not run by the recorder.
+   *Evidence for the text on the sheet:* the formula of Step 4 and the table L were compared with 4000 random symmetric convex polygons of length 2π (six random λ in [0.05, 6] each, 299 polygons in the class 𝒮(ρ₀)): no violation, smallest distance to the upper bound 0.005.
+4. `check_planar_lower_1.md`, Sections 2, 3 and 9: the remarks are correct; Remark 3 was derived again (|P×V|/z_P = ζ(|cot w| − 1) − ρ₀ ≤ ζ|cot w|, and ζ ≤ ½(√(2R²−ρ₀²) − ρ₀) ≤ 0.5296 < 0.56).
+5. The text of the proof on the sheet was written from these files. It differs from `constructor_A4.md` in four places: ρ ≥ 0.57 by hand; the upper planar bound in the form of B4 (one formula for all λ; the resulting U is not larger, so (Q) stays true); continuity of A_θ(φ) instead of semicontinuity; H2 in the simpler form.
+
+## Known and new
+- *Known.* C¹ star bodies of revolution (Howard, Nazarov, Ryabogin, Zvavitch); analytic deformations of the ball in all dimensions, and the conjecture that the ball is the only such body (Rusu 2008, Theorem 7, Conjecture 2); polytopes among themselves (Yaskin 2010); parts 1–3 of this file. Tools: inversion of the Funk transform, null Lagrangians, calibrations, linear programming for multipliers, interval arithmetic.
+- *New as far as we can tell.* Theorem 10 and Corollary 11. Corollary 11 confirms Conjecture 2 of Rusu for two-dimensional sections in all dimensions.
+- *Openness in the literature.* R. J. Gardner, *Geometric Tomography, Second Edition: Corrections and Update*, Version 3.0 (14 September 2026), on Problem 7.6: "The problem as stated, in all its versions, is still open." Read again at the source on 22 December 2026, 13:41 PT. Searches: hostile audit (12:50 PT), blind reader (12:55 PT), recorder (13:41–13:45 PT: two web searches; arXiv, six queries: perimeter(s) with central sections, sections and convex, constant perimeter with sections, surface area with central sections, geometric tomography with perimeter, characterization of balls with sections). No other proof and no counterexample.
+
+## What stays open; what is not claimed
+1. Sections by hyperplanes in ℝⁿ, n ≥ 4, and by subspaces of dimension i ≥ 3, for bodies that are not close to a ball (near the ball: part 3). `NOTE_A5.md`, Section 2 (one author, numerical, not checked): in ℝ⁴ the identity carries over, but the pointwise inequalities fail already at ρ = 1; a new idea is needed.
+2. Bodies that are not symmetric about the origin: nothing is claimed.
+3. Stability. `NOTE_A5.md`, Theorem 12, states a stability estimate with a proof (one author, no second reader). **It is not recorded and not on the sheet.**
+4. Uniqueness for two convex bodies in ℝ³ that are both close to B in the Hausdorff metric only.
+5. A proof without computer. (The inequality avg(1/ρ_K) ≥ 1 + ½ avg|∇log ρ_K|² for per_K ≡ 2π, which part 2 asked for, now follows from Theorem 10; no direct proof is known.)
+
+Convexity cannot be dropped: `targets/central-section-perimeters/AUDIT.md`, non-convex Lipschitz star bodies near the ball.
+
+The items "N114 for a convex body that is neither close to a ball nor close to the polar of a zonoid" (parts 2 and 3) and "N114 for bodies that are not close to a ball" (part 1) are **answered** by Theorem 10.
+
+## Record
+- Sheet N114 (12 pages; `problem.tex` md5 `a8157e14820a98a04512179821fa35fa`): head lines, restatement, four items of "Previous results"; Section 3: Main Theorem and Corollary with proof, "Not claimed", two further proofs (idea); Theorems 1–3 keep their numbers and proofs; credits, open part, audit records.
+- Sheet N115 (6 pages; md5 `4bf946d118109424a8a237a8ad37fab9`): the question whether constant perimeters force a ball is no longer listed as open (head line, one sentence after the earlier results, open part). Its theorem and status do not change.
+- `constructor_A4.md`, `PLANAR_LOWER.md`: errata appended. `catalog/openness/D_convex.md`: one line each in the blocks P137-Q3 and P137-Q4. Index entries prepared for N114 and N115.
+
+## Out of date in earlier texts (not changed)
+- `paper/central-section-perimeters/main.tex` (md5 `f8b47172…`): l. 119 ("So in (E) only the opposite inequality is missing for a general convex body": it follows now from Theorem 10), l. 1067 (Open questions, item (1), "It is open whether …": answered). The quotations in l. 72, 81, 84 are correct as quotations.
+- `paper/section-perimeters-nonuniqueness/main.tex` (md5 `f5decf58…`): l. 124 ("This special case of Gardner's question is Problem 3 … It remains open": answered).
+- Parts 1–3 of this file: the items on N114 in "What stays open" (see above), and the last sentence of item 2 in "Remarks with one reader only" (a lower bound for 𝒯 is no longer needed).
 
 ---
 

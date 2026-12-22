@@ -1,6 +1,6 @@
 """Curated by Paata Ivanisvili
 
-Exact computation for Proposition 4.9 of the paper, for all dimensions n at once (arithmetic in the field Q(n, b)).
+Exact computation for Proposition 5.9 of the paper, for all dimensions n at once (arithmetic in the field Q(n, b)).
 
 For small t let K_t be the body with log rho = t x^4 + b t^2 x^6, x = <u, e>.  The program expands
     D(K) = -log E e^{n phi} - log E[e^{-n phi} (1+x phi')^{n-2} (1+x phi'-(1-x^2) phi''+(1-x^2) phi'^2)],   phi = log rho_K,

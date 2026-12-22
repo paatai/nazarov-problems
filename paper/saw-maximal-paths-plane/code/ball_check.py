@@ -219,6 +219,7 @@ def double(S, d, m, stair, rng):
     order = list(nx.dfs_preorder_nodes(G, root)) if rng.random() < .5 else [root] + [v for _, v in nx.bfs_edges(G, root)]
     T = nx.dfs_tree(G, root) if order[0] == root and rng.random() < .5 else nx.bfs_tree(G, root)
     par = {v: u for u, v in T.edges}
+    U = T.to_undirected()
     depth = {root: 0}
     for u, v in nx.bfs_edges(T, root):
         depth[v] = depth[u] + 1
@@ -243,15 +244,15 @@ def double(S, d, m, stair, rng):
         c = count[v]
         assert c <= 8 * d - 3 and sum(u in marked for u in branch) == c
         if not any(u in used for u in branch):
-            B = T.to_undirected().subgraph(branch)
+            inside = set(branch)
             done = False
             for a in cols:
                 see, seen, todo = [], {a}, [a]
                 back = {}
                 while todo:
                     u = todo.pop()
-                    for w in B[u]:
-                        if w not in seen:
+                    for w in U[u]:
+                        if w in inside and w not in seen:
                             seen.add(w); back[w] = u
                             (see if w in marked else todo).append(w)
                 if len(see) >= 2:

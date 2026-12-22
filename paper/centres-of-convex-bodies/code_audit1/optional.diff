@@ -1,0 +1,31 @@
+--- a/main.tex
++++ b/main.tex
+@@ -151,7 +151,7 @@
+ \end{theorem}
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{The two centroids.} The first row of the table is due to Nazarov, Ryabogin and Yaskin \cite{NRY} for $d=2$ and to Myroshnychenko, Ryabogin, Tatarko and Yaskin \cite[Theorem~1.1]{MRTY} (unrefereed preprint) for $d\ge3$; they treat the width and the diameter, and the other two entries are immediate consequences (Section~\ref{ss:thin}). So for $d\ge3$ this row rests on \cite{MRTY}; we use it nowhere else. The constant $D_d$ was found by Myroshnychenko, Tatarko and Yaskin \cite{MTY}. For $d=2,3$ Sz.-Nagy \cite{SzN} proved in 1949 that the distance of the boundary centroid from a supporting plane of $K$ is more than $\frac1{2d}$ times the distance of the two supporting planes parallel to it, and that this is sharp. The same bound for every $d\ge2$ follows from Theorem~\ref{t:more}(a); see the second item in Section~\ref{s:open}.
++\emph{The two centroids.} The first row of the table is due to Nazarov, Ryabogin and Yaskin \cite{NRY} for $d=2$ and to Myroshnychenko, Ryabogin, Tatarko and Yaskin \cite[Theorem~1.1]{MRTY} (unrefereed preprint) for $d\ge3$; they treat the width and the diameter, and the other two entries are immediate consequences (Section~\ref{ss:thin}). So for $d\ge3$ this row rests on \cite{MRTY}; we use it nowhere else. The constant $D_d$ was found by Myroshnychenko, Tatarko and Yaskin \cite{MTY}. For $d=2,3$ Sz.-Nagy \cite{SzN} proved in 1949 that the distance of the boundary centroid from a supporting plane of $K$ is more than $\frac1{2d}$ times the distance of the two supporting planes parallel to it, and that this is sharp. The same bound holds for every $d\ge2$, and it is sharp in every dimension; see the end of Section~\ref{ss:MR}.
+ 
+ \emph{The Steiner point.} The pair $s$, $g$, and the pair $s$, $b$ in the plane, are in \cite{Iva}; there the value $\frac{2d-3}{2d-2}$ for the pair $s$, $b$ was left open for $d\ge3$. Durocher and Kirkpatrick \cite{DK} proved that a planar convex body lies in the disc with centre $s$ and radius $1.1153\ldots R$, and that this is sharp.
+ 
+@@ -304,6 +304,8 @@
+ 
+ Equality holds for cones with apex $p$ whose base lies in a plane $\ip{x-p}u=\mathrm{const}>0$: if the base has the area $\alpha$ and the rest of $\partial K$ the area $\beta$, then $d\,\ip{b-p}u=\hp\,\frac{d\alpha+(d-1)\beta}{\alpha+\beta}$ and $d|K|=\hp\,\alpha$ (for $p=0$).
+ 
++\emph{The distance of $b$ from a supporting plane.} For every $d\ge2$ we have $2d\,(\hp-\ip bu)>w_K(u)$; for $d=2,3$ this is due to Sz.-Nagy \cite{SzN}. To see this let $p$ be a point of $K$ with $\ip pu=-\hm$ in Theorem~\ref{t:more}(a). Then $d\,(\ip bu+\hm)\le(d-1)\,w_K(u)+d\,|K|/|\partial K|$, and by \eqref{e:div} $|K|=-\int_{\partial K}\varphi\,\ip u\nu\dd S<\int_{\partial K}\varphi\dd S=|\partial K|\,(\hp-\ip bu)$. The constant is sharp: for a cone with apex $p$ and height $1$ whose base is a $(d-1)$-dimensional ball of radius $\varrho$, the formula above gives $d\,(\hp-\ip bu)=\frac\beta{\alpha+\beta}$, and $\frac\beta\alpha=\sqrt{1+\varrho^{-2}}\to1$ as $\varrho\to\infty$.
++
+ \subsection{The boundary centroid and an incentre}\label{ss:bi}
+ No point of $K$ has a distance greater than $r$ from $\partial K$. For $0<t<r$ the set $K_t=\{x\in K:\dist(x,\partial K)\ge t\}$ is a convex body in the interior of $K$; so $|\partial K_t|<|\partial K|$, and by the coarea formula
+ \begin{equation}\label{e:VrS}
+@@ -1119,8 +1121,8 @@
+ The dashes in Table~\ref{tab} are open. In detail:
+ \begin{itemize}
+ \item \emph{The centroid and the circumcentre.} The value of $\Delta_d$ for every fixed $d\ge3$; for $d\ge5$ it is not $\frac12c_d$. The sharp constant for the mean width is not known for $d=2$, where it is larger than $\frac\pi{12}$, and for $d=3$. In the latter case it is at least $\frac12$ and at most $c_3=0.5970\ldots$, by Theorem~\ref{t:radius} and $\wb(K)\ge R$.
+-\item \emph{The boundary centroid and the circumcentre}, relative to the diameter, the mean width and the circumradius. For the circumradius the best constant is at most $1-\frac1{2d}$: if $o=0$, $R=1$ and $p$ is a point of $K$ with $\ip pu=-\hm$, then Theorem~\ref{t:more}(a) and $|K|<|\partial K|(\hp-\ip bu)$ give $2d\,\ip bu<(2d-1)\hp-\hm$, that is, $2d\,(\hp-\ip bu)>w_K(u)$. For $d\ge3$ it is at least $c_{d-1}$; consider thin cylinders over $(d-1)$-dimensional bodies.
+-\item \emph{The Steiner point}: relative to the diameter, the mean width and the circumradius against the two centroids; relative to the diameter and the circumradius against an incentre and the circumcentre for $d\ge3$; and relative to the mean width against the circumcentre. For the mean width Theorem~\ref{t:more}(b) gives the upper bound $\frac1{2\gamma_d}$ in all cases.
++\item \emph{The boundary centroid and the circumcentre}, relative to the diameter, the mean width and the circumradius. For the circumradius the best constant is at most $1-\frac1{2d}$: if $o=0$ and $R=1$, then $2d\,\ip bu<(2d-1)\hp-\hm\le2d-1$ by the end of Section~\ref{ss:MR}. For $d\ge3$ it is at least $c_{d-1}$; consider thin cylinders over $(d-1)$-dimensional bodies.
++\item \emph{The Steiner point}: relative to the diameter, the mean width and the circumradius against the two centroids; relative to the diameter and the circumradius against an incentre and the circumcentre for $d\ge3$; and relative to the mean width against the circumcentre. For the mean width Theorem~\ref{t:more}(b) gives the upper bound $\frac1{2\gamma_d}$ in all cases. For $d\ge3$ the best constant for $s$, $i$ and $R$ is at least $1.1153\ldots$, and not $1$ as in the plane. Indeed, let $L\subset\R^{d-1}$ be a convex body, $x\in L$, and let $K_\eps$ be the convex hull of $L\times\{0\}$ and the ball $B((x,0),\eps)$. It lies in a slab of width $2\eps$; so $(x,0)$ is an incentre. As $\eps\to0$, $K_\eps$ converges to $L\times\{0\}$, and by \eqref{e:sx} the Steiner point of this set is $(s(L),0)$, because the projection of a uniformly distributed direction to $\R^{d-1}$ has a uniformly distributed direction. So the best constant in $\R^d$ is at least the supremum of $|s(L)-x|/R(L)$. For $d=3$ this is the number of Durocher and Kirkpatrick \cite{DK}, and for $d\ge4$ one can take bodies $L$ that are close to a planar set.
+ \end{itemize}
+ 
+ \subsection*{Acknowledgments}

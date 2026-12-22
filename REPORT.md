@@ -8,10 +8,10 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved by others:** 75 (citations in the README; for solutions that are preprints the entry says so).
-- **Solved in this repository:** 99 (81 answered positively or constructively, 18 disproved).
-- **Partially solved in this repository:** 63 (the question itself remains open).
+- **Solved in this repository:** 100 (82 answered positively or constructively, 18 disproved).
+- **Partially solved in this repository:** 62 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 190 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 196 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 75 | solved by others; citation, and a sheet (PDF) where our check needed one (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 99 | answered by this project (81 solved, 18 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 63 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 100 | answered by this project (82 solved, 18 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 62 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 0 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -107,7 +107,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N110 | partial | Constant maximal sections and projections (Bonnesen): open; some non-balls in ℝ³ have both outside a small set of directions; with chords (question of Gardner) or sections through a point, only balls | partial; the question itself, whether a convex body that is not a ball can have constant maximal sections M_K ≡ c₁ and constant projections P_K ≡ c₂, remains open in every dimension d ≥ 3, also near the ball. (1) With sections or chords through one fixed … | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf); [Convex bodies with constant projections and constant sections or chords through a point](paper/ball-chords-brightness/main.pdf) |
 | N112 | partial | The fifth Busemann-Petty problem (partial): the answer is yes in all dimensions n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 3 ≤ n < n₀ | partial: the answer is yes in all sufficiently high dimensions. There is an absolute constant n₀, which is not computed, such that for every n ≥ n₀ every origin-symmetric convex body K ⊂ ℝⁿ for which h_K(u)·\|K ∩ u^⊥\| does not depend on the unit vector u is an … | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf); [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
 | N113 | partial | The eighth Busemann-Petty problem (partial): the answer is yes for n = 3, n = 4 and all n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 5 ≤ n < n₀ | partial: the eighth Busemann–Petty problem has a positive answer for n = 3, for n = 4 and in all sufficiently high dimensions. There is an absolute constant n₀, which is not computed, such that for n = 3, n = 4 and every n ≥ n₀ every origin-symmetric convex … | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
-| N114 | partial | A symmetric convex body in ℝ³ whose central sections all have the same perimeter is a ball if it is close to a ball, or if its polar body is a zonoid (Gardner's Problem 7.6; general body open) | partial. (1) Near a ball the question is answered: an origin-symmetric convex body in ℝ³ that is close to a ball in the Hausdorff distance and all of whose central sections have the same perimeter is a ball; no smoothness is assumed. The survey asks this … | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
+| N114 | solved | An origin-symmetric convex body in ℝ³ whose central sections all have the same perimeter is a ball (Gardner's Problem 7.6, existence; computer-assisted proof) | solved: there is no such body. Every origin-symmetric convex body K ⊂ ℝ³ whose central sections all have the same perimeter is a ball; neither smoothness nor closeness to a ball is assumed. Consequence: for every n ≥ 3 an origin-symmetric convex body in ℝⁿ … | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
 | N115 | disproved | Origin-symmetric convex bodies in ℝ³ are not determined by the perimeters of their central sections (smooth counterexamples; one of the two bodies can be a body of revolution) | disproved: the question of Gardner (Geometric Tomography, Problem 7.6, for two bodies) and of Alfonseca, Nazarov, Ryabogin and Yaskin (2023, Problem 4) has the answer NO: the perimeters of the central sections do not determine an origin-symmetric convex body … | [Origin-symmetric convex bodies are not determined by the perimeters of their central sections](paper/section-perimeters-nonuniqueness/main.pdf); [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
 | N116 | disproved | Two different planar convex bodies with real-analytic boundaries, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture false) | disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide, not even if their boundaries are real-analytic. So the answer to the question as worded … | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf); [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) |
 | N118 | solved | Busemann's inequality for k-intersection bodies: true for all k < n/2 and all star bodies, equality only for ellipsoids (from a sharp Hausdorff–Young inequality for homogeneous functions) | solved: yes, the conjecture is true. For all integers 1 ≤ k < n/2, whether or not k divides n, and all origin-symmetric star bodies K ⊂ ℝⁿ for which the k-intersection body I_k K exists, \|I_k K\| ≤ \|I_k B_K\|, where B_K is the centred ball with \|B_K\| = \|K\|, and … | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf); [Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids](paper/busemann-k-intersection-local/main.pdf); [A sharp Hausdorff–Young inequality for homogeneous functions and Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection-full/main.pdf) |
@@ -139,7 +139,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N146 | solved | Level sets of logarithmic potentials - the sharp order \|E\|^c (log 1/\|E\|)^(-2(1-c)) | solved: for every c in (0,1), every epsilon > 0 and every delta_0 > 0 there is s_0 > 0 such that \|{u <= -c delta}\| >= \|E\|^{c+epsilon} whenever delta >= delta_0 and 0 < \|E\| <= s_0 (the bound expected by Borichev, Nazarov and Sodin; new as far as we can tell), … | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf); [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N147 | solved | Capacity of sublevel sets of logarithmic potentials in the disc: the bound (cap E)^(c+ε) and its exact order | solved in the precise form: let u be the logarithmic potential of a positive measure of mass at most 1, minus a constant, with u ≤ 0 on the unit disc 𝔻 and u ≤ −δ on a Borel set E ⊂ 𝔻 of positive logarithmic capacity. Then cap{z ∈ 𝔻 : u(z) ≤ −cδ} ≥ k (cap … | [Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order](paper/disc-capacity/main.pdf) |
 | N148 | solved | Constructive proof and a quantitative form of Beurling's theorem | solved in the following sense: (a) a proof of Beurling's theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor's formula); (b) a quantitative version for arbitrary sequences, an inequality between two … | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) |
-| N149 | partial | Jacobi counterpart of Simon's higher-order Szegő conjecture: exact if A(±2) ≠ 0 and interior zeros have order ≤ 4 or dj ∈ ℓ⁶; on the circle, Lukic's conjecture is true for multiplicities ≤ 2 or α ∈ ℓ⁶ | partial: the question is when the sum rule functional Λ_A(J) of a Jacobi matrix is finite, for a polynomial weight A ≥ 0. It is answered for all J in two cases. (1) If A(±2) ≠ 0 and all zeros of A in (−2, 2) have multiplicity 2 or 4, at arbitrary points, then … | [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf); [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture, II: zeros of multiplicity at most four](paper/jacobi-higher-order-szego-2/main.pdf) |
+| N149 | partial | Jacobi counterpart of Simon's higher-order Szegő conjecture: exact if A(±2) ≠ 0 and interior zeros have order ≤ 4 or dj ∈ ℓ⁶; on the circle, Lukic's conjecture is true for multiplicities ≤ 2 or α ∈ ℓ⁶ | partial: the question is when the sum rule functional Λ_A(J) of a Jacobi matrix is finite, for a polynomial weight A ≥ 0. It is answered for all J in two cases. (1) If A(±2) ≠ 0 and all zeros of A in (−2, 2) have multiplicity 2 or 4, at arbitrary points, then … | [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf); [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture, II: zeros of higher multiplicity](paper/jacobi-higher-order-szego-2/main.pdf) |
 | N150 | solved | One formula for both Beurling–Malliavin theorems: majorants e^{−Ω} and majorants vanishing on a discrete set, without the multiplier theorem | solved: yes. One explicit formula treats both classes of majorants and their products. If Λ is a locally finite set of real numbers (repetitions allowed), Ω ≥ 0 is a Lipschitz function with ∫ Ω(x) dx/(1 + x²) < ∞, and σ > D*(Λ), the exterior … | [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) |
 | N151 | solved | Real-variable proof of the Beurling–Malliavin energy theorem | solved: yes. The energy theorem of Beurling and Malliavin has a proof in the pattern of Mashreghi, Nazarov and Havin by real-variable means only. If Ω = \|log ω\| ≥ 0 has a finite logarithmic integral and Ω/x has finite energy, then for every σ > 0 and every q … | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) |
 | N152 | solved | Respectable matrix functions have empty interior in L^p | answer NO: call a matrix function in L^p respectable if the norm of its Hankel operator is equal to its distance to H^p, and weird otherwise; then the weird functions are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2 (a Möbius-concentrated copy of a … | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) |
@@ -152,7 +152,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N162 | partial | Leja points in the plane: polynomial Lebesgue constants on flat convex arcs, smooth curves and the disc; ≤ exp(C log^C n) on polygons, e.g. a square; ≤ exp(C√n log n) on uniformly perfect sets | partial: on a convex arc Γ ⊂ ℂ (up to a rigid motion the graph of a convex function on a compact interval) whose chord directions lie in an angle of size at most π/4, with any number of corners, the Key Lemma of Andrievskii and Nazarov holds with other … | [Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets](paper/leja-plane/main.pdf); [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) |
 | N163 | solved | Schwartz-convergent Fourier interpolation for supercritical pairs | verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 … | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) |
 | N164 | partial | Supercritical dissipative SQG equation with an arbitrarily small force bounded in C^{1,ε}: finite-time blow-up for all very small α > 0; without a force the question is open | partial, for the equation with a force: for all sufficiently small α > 0 and every κ > 0 there are T ≤ 1 and a solution of θ_t + u·∇θ + (−Δ)^α θ = f on the torus 𝕋², u = ∇^⊥(−Δ)^(−1/2)θ, that is smooth for t < T and blows up at the time T, with ∫_0^T ‖∇θ‖_∞ … | — |
-| N165 | partial | Critical SQG equation: for data of size M the gradient can grow by a factor c(M/log M)^{1/2}, on the torus and on the plane | partial: let G(M) be the largest factor by which ‖∇θ‖_∞ can grow for the critical SQG equation when ‖θ₀‖_∞ ≤ M. Then G(M) ≥ c(M/log M)^{1/2} for all large M, on the torus and on the plane (new as far as we can tell). With the known upper bound (Miao–Xue 2012 … | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) (in preparation) |
+| N165 | partial | Critical SQG equation: for data of size M the gradient can grow by a factor c(M/log M)^{1/2}, on the torus and on the plane | partial: let G(M) be the largest factor by which ‖∇θ‖_∞ can grow for the critical SQG equation when ‖θ₀‖_∞ ≤ M. Then G(M) ≥ c(M/log M)^{1/2} for all large M, on the torus and on the plane (new as far as we can tell). With the known upper bound (Miao–Xue 2012 … | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) |
 | N166 | solved | The WAT conjecture for composition operators | answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {\|phi\| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of … | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) |
 | N167 | solved | Characterization of strongly asymptotically Toeplitz composition operators | answer: complete characterization. For a holomorphic self-map phi of the disc other than the identity, the composition operator C_phi on H^2 is strongly asymptotically Toeplitz if and only if beta < 1 at almost every point of E = {\|phi\| = 1}, i.e. at almost … | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) |
 | N170 | solved | Rough-data solutions of the critical fractal Burgers equation: not unique among distributional solutions in C([0,T]; L^p), unique among solutions that are classical for t > 0 (known argument) | the answer depends on the class of solutions, which the source does not specify. NO in the class of distributional solutions in C([0,T];L^p), for every p in (1,∞): the explicit unbounded stationary solution U(x) = (2/π) log tan(πx/2), which lies in every L^p … | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) |
@@ -208,16 +208,13 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
-- `targets/ad-regular-zbar-kernel-3/`
 - `targets/ad-regular-zbar-kernel-4/` — N053: AD-regular purely unrectifiable sets and the kernel z̄/z²: Huovinen's set, self-similar sets and uniformly separated Moran sets are no examples; the question of Jaye and Nazarov stays open
 - `targets/basin-neighbour-tails/`
-- `targets/bilipschitz-factorization-2/`
 - `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections (Bonnesen): open; some non-balls in ℝ³ have both outside a small set of directions; with chords (question of Gardner) or sections through a point, only balls
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-petty-5-linear/`
-- `targets/busemann-petty-5-r3/` — N112: The fifth Busemann-Petty problem (partial): the answer is yes in all dimensions n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 3 ≤ n < n₀
-- `targets/busemann-petty-8-dim-n/`
+- `targets/busemann-petty-8-dim-n/` — N113: The eighth Busemann-Petty problem (partial): the answer is yes for n = 3, n = 4 and all n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 5 ≤ n < n₀
 - `targets/busemann-petty-8-large-n/` — N113: The eighth Busemann-Petty problem (partial): the answer is yes for n = 3, n = 4 and all n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 5 ≤ n < n₀
 - `targets/cauchy-pv-zero-density/`
 - `targets/centroid-circumcentre-diameter/`
@@ -254,15 +251,11 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss; the power 1, up to one logarithm, for unions of K arcs, bounded spectra, and arcs with small holes at any number of scales; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/random-sparse-zygmund-4/`
 - `targets/random-spectra-flat/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N233: Uniform Zygmund-type inequality for random sparse spectra
-- `targets/random-spectra-small-ball/`
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: A trigonometric polynomial with arbitrarily large gaps can have almost all of its L^p mass (0 < p < 2) on an arbitrarily short arc: there is no Salem–Ingham inequality in L^p
 - `targets/saw-maximal-paths-3/`
-- `targets/saw-maximal-paths-4/`
 - `targets/scalar-to-convex-body/`
 - `targets/separated-bumps/`
-- `targets/sqg-gradient-growth-3/`
-- `targets/sqg-gradient-growth-4/`
 - `targets/sqg-gradient-growth-5/` — N165: Critical SQG equation: for data of size M the gradient can grow by a factor c(M/log M)^{1/2}, on the torus and on the plane
 - `targets/trace-reconstruction-worst-case/`
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss; the power 1, up to one logarithm, for unions of K arcs, bounded spectra, and arcs with small holes at any number of scales; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general
@@ -270,7 +263,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-190 final papers (each passed two independent paper audits), 4022 pages in total.
+196 final papers (each passed two independent paper audits), 4142 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -314,21 +307,22 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A sharp Hausdorff–Young inequality for homogeneous functions and Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection-full/main.pdf) | N118 | 16 | final |
 | [Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids](paper/busemann-k-intersection-local/main.pdf) | N118 | 12 | final |
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |
-| [The eighth Busemann–Petty problem in dimension three](paper/busemann-petty-8/main.pdf) | — | 16 | in preparation |
-| [The fifth and eighth Busemann–Petty problems in high dimensions](paper/busemann-petty-high-dimensions/main.pdf) | — | 16 | in preparation |
+| [The eighth Busemann–Petty problem in dimensions three and four](paper/busemann-petty-8/main.pdf) | — | 20 | final |
+| [The fifth and eighth Busemann–Petty problems in high dimensions](paper/busemann-petty-high-dimensions/main.pdf) | — | 17 | final |
 | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) | N108, N112, N113 | 14 | final |
 | [Sums and convolutions of two central Cantor sets](paper/cantor-sums/main.pdf) | N189, N190 | 16 | final |
 | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) | N054 | 20 | final |
 | [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) | N023 | 13 | final |
 | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) | N121 | 19 | final |
 | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) | N114, N115 | 24 | final |
-| [Sharp bounds for the distances between five centres of a convex body](paper/centres-of-convex-bodies/main.pdf) | — | 25 | in preparation |
+| [Sharp bounds for the distances between five centres of a convex body](paper/centres-of-convex-bodies/main.pdf) | — | 26 | final |
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
 | [The coefficient problem in general Banach spaces](paper/coefficient-problem-banach/main.pdf) | N141, N142 | 17 | final |
 | [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) | N139, N141, N142 | 17 | final |
 | [The factorization formula for Brownian polymers in random fields correlated in time](paper/coloured-noise-factorization/main.pdf) | N215 | 21 | final |
 | [Dividing an equilateral triangle into congruent convex pieces](paper/congruent-convex-pieces/main.pdf) | N230 | 26 | final |
 | [Convex bodies with constant projections and constant maximal sections in most directions](paper/constant-projections-maximal-sections/main.pdf) | — | 25 | in preparation |
+| [Origin-symmetric convex bodies with constant perimeters of central sections are balls](paper/constant-section-perimeters-r3/main.pdf) | — | 15 | in preparation |
 | [The smallest volume of bodies of constant width in high dimensions](paper/constant-width-minimal-volume/main.pdf) | N122 | 14 | final |
 | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) | N215 | 12 | final |
 | [On the dimension dependence of convex body domination](paper/convex-body-domination/main.pdf) | N032 | 17 | final |
@@ -371,14 +365,14 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) | N107 | 17 | final |
 | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) | N194 | 17 | final |
 | [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf) | N149 | 24 | final |
-| [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture, II: zeros of multiplicity at most four](paper/jacobi-higher-order-szego-2/main.pdf) | N149 | 21 | final |
+| [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture, II: zeros of higher multiplicity](paper/jacobi-higher-order-szego-2/main.pdf) | N149 | 26 | final |
 | [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 25 | final |
 | [Lower bounds for large nodal components of random spherical harmonics](paper/large-nodal-components-lower/main.pdf) | N091, N093 | 15 | final |
 | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) | N141, N142 | 13 | final |
 | [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) | N223 | 15 | final |
 | [Lower bounds for Lebesgue constants of planar sets with irregular boundary](paper/lattice-lebesgue-general/main.pdf) | N223 | 22 | final |
 | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) | N162 | 21 | final |
-| [Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure](paper/leja-doubling/main.pdf) | — | 11 | in preparation |
+| [Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure](paper/leja-doubling/main.pdf) | — | 11 | final |
 | [Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets](paper/leja-plane/main.pdf) | N162 | 15 | final |
 | [The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces](paper/local-asymmetry-sharp/main.pdf) | N081, N083 | 21 | final |
 | [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) | N049 | 27 | final |
@@ -388,7 +382,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights](paper/lpp-weights/main.pdf) | N211 | 29 | final |
 | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) | N024 | 12 | final |
 | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) | N018, N023, N146, N231 | 10 | final |
-| [Biorthogonal functions and the McGehee–Pigno–Smith inequality for real frequencies](paper/mps-critical-length/main.pdf) | N138 | 15 | final |
+| [Biorthogonal functions and the McGehee–Pigno–Smith inequality for real frequencies](paper/mps-critical-length/main.pdf) | N138 | 22 | final |
 | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) | N138 | 25 | final |
 | [Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov](paper/nazarov-q11/main.pdf) | N229 | 14 | final |
 | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) | N237 | 19 | final |
@@ -437,7 +431,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
-| [On the number of maximal self-avoiding paths](paper/saw-maximal-paths-plane/main.pdf) | — | 26 | in preparation |
+| [On the number of maximal self-avoiding paths](paper/saw-maximal-paths-plane/main.pdf) | — | 27 | in preparation |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [Origin-symmetric convex bodies are not determined by the perimeters of their central sections](paper/section-perimeters-nonuniqueness/main.pdf) | N115 | 22 | final |
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 32 | final |
@@ -453,7 +447,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 44 | final |
 | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) | N089 | 23 | final |
 | [The number of nodal components of spherical harmonics](paper/spherical-harmonics-nodal-count/main.pdf) | N089 | 18 | final |
-| [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 23 | in preparation |
+| [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 23 | final |
 | [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf) | N058 | 15 | final |
 | [Square functions, Riesz transforms and all odd kernels of dimension greater than one](paper/square-function-riesz-all-odd-kernels/main.pdf) | N058 | 30 | final |
 | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) | N146 | 12 | final |
@@ -469,7 +463,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) | N166, N228 | 12 | final |
 | [The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent](paper/weak-boundedness/main.pdf) | N036 | 21 | final |
 | [Martingale transforms by signs and by multipliers in (-1,1): the weighted weak-type constants coincide](paper/weak-type-multipliers/main.pdf) | N026 | 19 | final |
-| [The quantitative Zygmund theorem for sets with holes at many scales](paper/zygmund-dust-sets/main.pdf) | — | 11 | in preparation |
+| [The quantitative Zygmund theorem for sets with holes at many scales](paper/zygmund-dust-sets/main.pdf) | — | 11 | final |
 | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf) | N133 | 18 | final |
 | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf) | N132 | 22 | final |
 | [Zygmund's inequality for unions of spectra: large sets, and sums with few digits](paper/zygmund-union-large-sets/main.pdf) | N132 | 18 | final |

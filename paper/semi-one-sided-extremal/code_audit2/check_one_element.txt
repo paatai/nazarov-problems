@@ -1,0 +1,11 @@
+k=2: Q positive definite  Qx = 3
+k=3: Q positive definite  Qx = 9/2, 15/2
+k=4: Q positive definite  Qx = 14/3, 28/3, 14
+k=5: Q positive definite  Qx = 35/12, 25/3, 65/4, 45/2
+k=6: Q positive definite  Qx = 9/5, 78/5, 27/5, 111/5, 162/5
+k=7: Q positive definite  Qx = 29/30, 29/15, 32/5, 128/15, 383/30, 10
+k=8: Q not positive semidefinite (pivot -76.74)  
+k=9: Q not positive semidefinite (pivot -3.31)  
+identity (4.3): exact for k <= 9
+Stupin: determinants exact for sizes <= 8; max |d_k|/(2M) for (k-1)M <= 2 in 20000 tests: 1.000000
+inequality (4.2), k <= 7: max left/right = 1.000000; without the second term for 8 <= k <= 18: 0.948450

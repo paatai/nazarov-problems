@@ -1,0 +1,17 @@
+1. moments of K
+   d=4: max error of (4.3) 4.3e-15, marginal 1.6e-15, min K 1.0e+00, min dU 0.0e+00
+   d=5: max error of (4.3) 8.6e-12, marginal 4.3e-11, min K 3.4e-04, min dU 2.4e-12
+      (4.1) for a smooth G that is not a polynomial: 0.03465156 = 0.03465156
+   d=7: max error of (4.3) 3.7e-15, marginal 2.4e-12, min K 3.5e-11, min dU 9.7e-12
+      (4.1) for a smooth G that is not a polynomial: 0.02325790 = 0.02325790
+   d=10: max error of (4.3) 5.8e-15, marginal 6.2e-15, min K 1.1e-21, min dU 4.8e-22
+3. l_m(C f)/int Lambda f for f = even harmonics Q_j(F), j = 0, 2, 4, 6
+   m=1: [0.27216553 0.27216553 0.27216553 0.27216553]
+   m=2: [0.20951312 0.20951312 0.20951312 0.20951312]
+   m=4: [0.1551949 0.1551949 0.1551949 0.1551949]
+   m=8: [0.11240454 0.11240454 0.11240454 0.11240454]
+4. largest eigenvalue of E[m^2] - l_m(m^2) relative to (1/n) E|grad|^2
+   m=1: 0.5367  (paper: 0.78)
+   m=2: 0.4498  (paper: 0.47)
+   m=4: 0.3940  (paper: 0.41)
+   m=8: 0.3632  (paper: 0.38)

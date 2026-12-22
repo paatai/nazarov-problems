@@ -1,0 +1,15 @@
+n 3  left 0.5396  right -0.1624 | energy 0.560 >= 2n-gap bound 0.092 | lambda 1.1002 N 1.0240 | E t^2 0.00821 | r/min h 0.996, max rho/R 0.950, min h/q 1.738
+n 3  left 0.3983  right -0.2030 | energy 0.413 >= 2n-gap bound 0.070 | lambda 1.0861 N 1.0196 | E t^2 0.00667 | r/min h 0.928, max rho/R 1.000, min h/q 1.866
+n 3  left 0.3382  right -0.1798 | energy 0.351 >= 2n-gap bound 0.061 | lambda 1.0739 N 1.0170 | E t^2 0.00625 | r/min h 0.937, max rho/R 0.994, min h/q 1.848
+n 3  left 0.2831  right -0.1081 | energy 0.293 >= 2n-gap bound 0.048 | lambda 1.0538 N 1.0128 | E t^2 0.00427 | r/min h 0.929, max rho/R 0.968, min h/q 1.865
+n 3  left 0.1332  right -0.0276 | energy 0.137 >= 2n-gap bound 0.020 | lambda 1.0206 N 1.0051 | E t^2 0.00171 | r/min h 0.878, max rho/R 0.845, min h/q 1.973
+n 4  left 0.8015  right -0.2436 | energy 0.852 >= 2n-gap bound 0.139 | lambda 1.1307 N 1.0363 | E t^2 0.00579 | r/min h 0.908, max rho/R 0.883, min h/q 1.907
+n 4  left 0.4694  right -0.3289 | energy 0.500 >= 2n-gap bound 0.090 | lambda 1.1015 N 1.0260 | E t^2 0.00465 | r/min h 0.844, max rho/R 0.976, min h/q 2.053
+n 4  left 0.4305  right -0.2710 | energy 0.458 >= 2n-gap bound 0.083 | lambda 1.0918 N 1.0238 | E t^2 0.00379 | r/min h 0.838, max rho/R 0.971, min h/q 2.066
+n 4  left 0.3659  right -0.1611 | energy 0.388 >= 2n-gap bound 0.071 | lambda 1.0713 N 1.0193 | E t^2 0.00305 | r/min h 0.842, max rho/R 0.918, min h/q 2.057
+n 4  left 0.1798  right -0.0720 | energy 0.189 >= 2n-gap bound 0.032 | lambda 1.0304 N 1.0084 | E t^2 0.00129 | r/min h 0.785, max rho/R 0.833, min h/q 2.205
+n 5  left 1.0600  right -0.3060 | energy 1.146 >= 2n-gap bound 0.181 | lambda 1.1545 N 1.0473 | E t^2 0.00394 | r/min h 0.883, max rho/R 0.814, min h/q 1.961
+n 5  left 0.5162  right -0.4160 | energy 0.561 >= 2n-gap bound 0.104 | lambda 1.1113 N 1.0310 | E t^2 0.00305 | r/min h 0.732, max rho/R 0.937, min h/q 2.367
+n 5  left 0.4858  right -0.3823 | energy 0.528 >= 2n-gap bound 0.099 | lambda 1.1031 N 1.0291 | E t^2 0.00271 | r/min h 0.778, max rho/R 0.919, min h/q 2.226
+n 5  left 0.4021  right -0.2985 | energy 0.436 >= 2n-gap bound 0.085 | lambda 1.0843 N 1.0242 | E t^2 0.00244 | r/min h 0.780, max rho/R 0.916, min h/q 2.220
+n 5  left 0.2443  right -0.1122 | energy 0.262 >= 2n-gap bound 0.050 | lambda 1.0434 N 1.0131 | E t^2 0.00099 | r/min h 0.755, max rho/R 0.803, min h/q 2.293

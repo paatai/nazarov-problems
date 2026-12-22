@@ -1,0 +1,25 @@
+PART 1
+n = 3..20000, 10^5, 10^6: R_n - 1 < eta_n, and (2.7), (2.8) are incompatible; largest (right side)/(left side) of (2.8) and its n: (0.6643609477366639, 42)
+maxima over n: {'A1': 0.0918, 'nA2': 0.1535, 'etaC': 0.0492, 'Q': 1.1493} (text: 0.096, 0.162, 0.052, 1.154)
+largest eta for which the same inequalities give a contradiction (numerical evaluation, not used):
+  n=    3: statement 0.025000, eta_n 0.047619, largest 0.096246
+  n=    4: statement 0.022727, eta_n 0.035714, largest 0.071525
+  n=    5: statement 0.018182, eta_n 0.028571, largest 0.056764
+  n=    6: statement 0.015152, eta_n 0.023810, largest 0.046833
+  n=    8: statement 0.011364, eta_n 0.017857, largest 0.034212
+  n=   10: statement 0.009091, eta_n 0.014286, largest 0.026503
+  n=   20: statement 0.004545, eta_n 0.007143, largest 0.011033
+  n=   42: statement 0.002165, eta_n 0.003390, largest 0.003733
+  n=  100: statement 0.000400, eta_n 0.000737, largest 0.000911
+  n= 1000: statement 0.000004, eta_n 0.000011, largest 0.000015
+PART 2
+7(e^(1/7)-1) = 1.0749549642657543 < 1.0755; e^(1/7) = 1.1535649948951077 < 1.154
+(2.3): 0.006794469387755101 + 0.08885799999999999 = 0.0956524693877551 < 0.096; 0.16095918367346937 < 0.162
+eta C, n <= 41: 0.04715476774493364 ; ends of the range: 1.2725054170127588 2.148280990657569
+eta C, n >= 42: 0.05091515563371875 < 0.052; 11.2 log 41, 11.2 log 42: 41.592007147088246 41.86189972477372
+9 Q^2 0.052 = 0.6232430879999998 < 0.63
+(2.7) with A2 = 0.054: 0.86998 v^2 <= 0.25499 v + 0.28581, v <= 0.73816 < 0.74; right side of (2.8) at v = 0.74: 4.4693
+(2.7) with A2 = 0.0162: 0.89379 v^2 <= 0.07650 v + 0.12778, v <= 0.42331 < 0.43; right side of (2.8) at v = 0.43: 2.7769
+Lemma 3: c(0.1) = 2.0401102239582527 ; |H_0| successively < [0.053428732360329134, 0.019102963343754824, 0.014974938332821937, 0.014545827762129926] ; c(0.0151)/2 = 0.5559035637228228
+(b): eps_n (n+1) <= 1/27: True ; e^zeta - 1 < eta_n: True ; largest quotient: (0.9641946839388541, 46)
+Theorem B: eps_n <= eps'_n: True ; eps'_n (n+1) <= 1/27: True ; e^zeta - 1 < eta_n: True ; largest quotient: (0.9782821574683448, 46) ; last n with eps'_n = 1/(4n(n+6)): 45

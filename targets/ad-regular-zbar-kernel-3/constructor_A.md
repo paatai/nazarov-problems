@@ -332,3 +332,21 @@ Consequently $T_K$ is unbounded on every AD-regular purely unrectifiable set whi
 \emph{Idea of the proof of Theorem G.} At a pole $N$ of $\gamma$ the form $e^{NC}dz$ has zero periods, also along circles which cross the support at points where $C$ grows slowly; such circles exist at every point and scale. If $z^{k-1}e^{NC}dz$ has zero periods and $G$ is a primitive, then $G\,d\Phi_s-\frac{z^k}k\,d\Phi_{s+N}$ is closed, where $d\Phi_t=e^{tC}d\bar z-t(u-\gamma(t))e^{tC}dz$. Its period over a small cell of size $\sigma$ is $O(\sigma^{2-})$ if $s$ is close to $-N$, and there are $O(1/\sigma)$ cells; so all periods vanish for $s$ near $-N$, hence for all $s$. At $s=0$ the first form is regular and the second one has a pole with coefficient $\int z^ke^{NC}dz$. So all moments of $e^{NC}$ vanish, $e^{NC}$ is an entire function, and the support consists of parallel segments.
 \emph{Open:} a uniformly non-flat $\nu$ with constant densities of all orders and entire $\gamma$. If it does not exist, the answer to the question is no.
 \end{itemize}
+
+---
+
+# Errata after the audit (22 December 2026)
+
+The text above is the audited version (md5 `891148217080ec4af2d64287bbd6bf64`); it is unchanged. Hostile audit: `audit_hostile_A.md` (Theorem 1 VALID WITH FIXES; Theorems 2, 3 and Corollaries 4, 5 VALID). Blind reconstruction: `blind_reconstruction_A_second.md` (complete proofs; the first one, `blind_reconstruction_A.md`, was not finished). No theorem and no proof changes. On the sheet N053 the results are called Theorem F (= Theorem 1), G (= Theorem 2), H (= Theorem 3), Corollary I(a) (= Corollary 4) and I(b) (= Corollary 5); Theorem 6 of `constructor_A2.md` is called Theorem J.
+
+**F1 (Section 4.4, proof of Lemma 4.5, Claim 2).** Read "Let rho > 4r_0 + 8A" for "Let rho > 4r_0". The cube Q_i^* lies in B(0,2A) in the scaled coordinates, and it must lie in B(0,rho/2), where the derivatives of f_i and g_i are bounded. (The same erratum as F2 of [K2].)
+
+**F2 (same place).** After "exp( t(f_i+jg_i)(z_P)+o(1) )" add: "Here o(1) is a smooth function eps_i(z,t) that tends to 0 together with its first derivatives in z, uniformly on B(0,r_0), because for r >= 2 the sums of |m_{P'}k(z-z_{P'})|^r and of m_{P'}^r|grad k(z-z_{P'})^r| over |z_{P'}| >= rho are at most C(rho) max m_{P'}. So the error in S_i(phi) is a sum of the terms (prod_{P in S}m_P)(psi_i eps_i')[S] with ||psi_i eps_i'||_Lip -> 0, eps_i' = e^{eps_i}-1, and it tends to 0 by (4.5)." (Uniform smallness alone would not be enough, since the coefficients of the product over the near atoms are not bounded.)
+
+**F3 (status lines at the top; Section 6).** The open statement (Q) of [K2] concerns reflectionless measures with constant h. What is proved here concerns measures with constant densities of *all* orders. So read "with constant densities of all orders" in the sentence on "the missing statement of the second attack". For the question of the sheet nothing is lost, because Theorem 1 gives all orders. The words "most of the open part is removed" are withdrawn.
+
+**F4 (status lines).** For "no AD-regular set that has a nearly flat piece in every bounded range of scales" read "no AD-regular purely unrectifiable set that has a nearly flat piece in every disc centred on it, at a scale comparable with the radius" (precisely: the hypothesis of Corollary 4). In Section 6, "constructions of Huovinen's type" means sets that satisfy this hypothesis.
+
+**F5 (Section 10, idea of the proof of Theorem G).** The period over a small cell of size sigma is O(sigma^{3/2-epsilon}); O(sigma^{2-epsilon}) holds only for the cells that do not meet the given curve. The count with O(1/sigma) cells is not affected.
+
+**F6 (the word "uniformly non-flat").** It is used as in G. David, Hausdorff dimension of uniformly non flat sets with topology, Publ. Mat. 48 (2004), 187-225, (1.2), after C. J. Bishop and P. W. Jones: one-sided distance of the set to lines. Some authors use the word for the weaker, bilateral condition.

@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+certificates verified: 133
+n=7: R/r <= 1.656758 for every solution, so c <= 1.656758
+n=7: 216561 parameter cells, 96629 excluded by the moment inequality: ALL COVERED
+RESULT: True

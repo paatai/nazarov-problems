@@ -203,3 +203,14 @@ total derivatives along great circles and the null-Lagrangian identity for the d
 $\rho_K(\theta)$, $|\nabla\log\rho_K(\theta)|$ and on the integrals $\int(\rho_K-\rho_K(\theta))\,dr/|\sin r|$ over the sections by the planes through $\theta$. All these sections have the perimeter $2\pi$ and pass through the same point, so the
 integrals are controlled by an extremal problem for planar convex curves. With explicit multipliers the integrand is $\ge t\,|\nabla\log\rho_K|^2$, $t>0$; so $\rho_K$ is constant.
 ```
+
+## Errata after the audit (appended by the recorder, 22 December 2026, 13:49 PT)
+
+The text above is the version that was checked (md5 `b3e27777e28de28585e3a8bb67743f33`); it was not changed. Theorem 10, Theorem 9 and Corollary 11 stand as printed, and no number changes. See `AUDIT.md`, part 4.
+
+1. **Section 3.3 and `PLANAR_LOWER.md` (required by the audit).** Two sentences are added to the proof of Theorem PL (a), H1 (Proposition 2, Step 4: the edge through $P$ on the line $s=-\rho_0-z$) and H2 (Section 4.2: the case $P\times V<0$ in type (C)). They are written out in "Errata after the audit" of `PLANAR_LOWER.md`, items 1 and 2, with two smaller remarks (items 3 and 4).
+2. **Table of parts, first line** (= `ERRATA_A4.md`, item 8). The bound $\rho\ge0.56$ in the form of [A2], (1.4), rests on a computation in one variable. It is not needed: `blind_reconstruction_A2.md`, Lemma 1, proves $\rho\ge0.57$ by hand (also on the sheet N114, proof of Theorem 3, Step 1), and `blind_reconstruction_B4.md`, Lemma 1.1(c), proves $\rho>0.577$.
+3. **(2.2) and 3.2** (= `ERRATA_A4.md`, item 9). (2.2) is Lemma 1 of [A3] plus a total derivative along $C_u$. $U$ is finite, because $\lambda=1$ is admissible. Moreover `blind_reconstruction_B4.md`, Lemma 4.1, proves the first formula of 3.2 for every $\lambda>0$, without the condition $\Sigma>2A$; the second formula is weaker where it applies, so the case distinction can be dropped. The function $U$ does not increase by this, and (Q) remains true.
+4. **Section 4, Theorem 9, Step 3.** The upper semicontinuity of $A_\theta(\varphi)$ can be replaced by continuity: $\rho$ is Lipschitz, so the part $|r|<\eta$ of the integral is at most $C\eta$, uniformly in $(\theta,\varphi)$, also for the mollified functions.
+5. **Section 6 (second route: Lemma M, Theorem PL (b), Proposition I, `certificate_Q.txt`)** was not audited. It is not used for Theorem 10, and it is not part of the record.
+6. **Section 8, novelty.** The searches were repeated on 22 December 2026 (`audit_hostile_A4.md`, Section 7; `blind_reconstruction_B4.md`, Section 9; `AUDIT.md`, part 4): no other proof and no counterexample was found.

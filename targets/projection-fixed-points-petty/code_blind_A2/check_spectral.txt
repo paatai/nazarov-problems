@@ -1,0 +1,5 @@
+directions  2: min 2rho(A_1/2)^2/D = 1.000000   min rho(A_{1-g}A_g)/rho(A_1/2)^2 = 1.000000
+directions  3: min 2rho(A_1/2)^2/D = 1.000000   min rho(A_{1-g}A_g)/rho(A_1/2)^2 = 1.000000
+directions  4: min 2rho(A_1/2)^2/D = 1.000003   min rho(A_{1-g}A_g)/rho(A_1/2)^2 = 1.000000
+directions  6: min 2rho(A_1/2)^2/D = 1.000564   min rho(A_{1-g}A_g)/rho(A_1/2)^2 = 1.000000
+directions 12: min 2rho(A_1/2)^2/D = 1.004081   min rho(A_{1-g}A_g)/rho(A_1/2)^2 = 1.000046

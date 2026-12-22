@@ -16,6 +16,7 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
 
 \title{N165. Sharpness of the KNV double-exponential gradient bound for critical SQG}
 \author{Curated by Paata Ivanisvili}
@@ -27,7 +28,7 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), no.~3, 445--453; arXiv:math/0604185, DOI 10.1007/s00222-006-0020-3 \cite{KNV}. Location: \S1, remark immediately after the Theorem and estimate (1), p.~2 of arXiv v1.\\
 \textbf{Literature status:} PARTIALLY SOLVED: the double exponential in (1) is not sharp. One has $G(M)\le Ce^{CM}$ on $\R^2$ (Miao--Xue \cite[Theorem~1.1]{MX}, 2012) and on $\T^2$ (from Dabkowski--Kiselev--Silvestre--Vicol \cite[Section~3]{DKSV}, 2014, where it is not stated); see Section~\ref{sec:prev}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $G(M)\ge c\,(M/\log M)^{1/2}$ for all large $M$, on $\T^2$ and on $\R^2$. With the known upper bound, $c\,(M/\log M)^{1/2}\le G(M)\le Ce^{CM}$; so $G$ grows at least like a power of $M$. Open: the true growth of $G$, in particular whether $G$ is bounded by a power of $M$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for every $\alpha<\frac23$ there is $c_\alpha>0$ such that $G(M)\ge c_\alpha M^\alpha$ for all large $M$, on $\T^2$ and on $\R^2$. With the known upper bound, $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$; so $G$ grows at least like a power of $M$. Open: the true growth of $G$, in particular whether $G$ is bounded by a power of $M$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -57,8 +58,8 @@ What is the true growth of $G(M)$ as $M\to\infty$? In particular, is the bound $
 \[
 \sup_{t\ge0}\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\{C\|\theta_0\|_\infty\}.
 \]
-Their equation contains a parameter $\alpha\in(0,2)$; the critical SQG equation is the case $\alpha=1$, as their Remark~1.1 points out. So $G_\R(M)\le Ce^{CM}$, and the double exponential is not sharp. On $\T^2$ the same bound follows from the moduli of continuity in \cite[Section~3]{DKSV} (take $m(r)=c/r$ there; the bound is not stated), or from the plane, since $G_\T(M)\le G_\R(2M)$ by step~(vi) below. Later Choi \cite[Main Theorem~2]{Ch} obtained $\exp(C_\gamma M^\gamma)$ for every $\gamma>1$ on $\R^2$ by another method.
-\item \emph{Growth for the inviscid equation} $\theta_t+u\cdot\nabla\theta=0$. Kiselev and Nazarov \cite{KN}: arbitrarily large finite growth of high Sobolev norms. He and Kiselev \cite{HK}: solutions that blow up or satisfy $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$. Drivas, Elgindi and Jeong \cite{DEJ}: for some smooth data near a shear flow the solution blows up or satisfies $\|\nabla\theta(t)\|_{L^1}\ge ct$ for all $t$.
+Their equation contains a parameter $\alpha\in(0,2)$; the critical SQG equation is the case $\alpha=1$, as their Remark~1.1 points out. So $G_\R(M)\le Ce^{CM}$, and the double exponential is not sharp. On $\T^2$ the same bound follows from the moduli of continuity in \cite[Section~3]{DKSV} (take $m(r)=c/r$ there; the bound is not stated), or from the plane, since $G_\T(M)\le G_\R(2M)$ by step~(vi) of the proof of Theorem~B below. Later Choi \cite[Main Theorem~2]{Ch} obtained $\exp(C_\gamma M^\gamma)$ for every $\gamma>1$ on $\R^2$ by another method.
+\item \emph{Growth for the inviscid equation} $\theta_t+u\cdot\nabla\theta=0$. Kiselev and Nazarov \cite{KN}: arbitrarily large finite growth of high Sobolev norms. He and Kiselev \cite{HK}: solutions that blow up or satisfy $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$. Drivas, Elgindi and Jeong \cite{DEJ}: for some smooth data near a shear flow the solution blows up or satisfies $\|\nabla\theta(t)\|_{L^1}\ge ct$ for all $t$. That a hyperbolic point of the flow compresses fronts strongly is classical for this equation (Constantin, Majda and Tabak \cite{CMT}, theory and numerics); the growth in \cite{HK} also comes from a hyperbolic point.
 \item \emph{Lower bounds for the critical equation.} We found no lower bound for $G$ in the literature. But $G(M)\to\infty$ on both domains, without a rate, follows from published estimates: from the proof of the $H^1$ norm inflation theorem of Guo and Luo \cite{GL} (their (3.28) with $q=\infty$ and (4.12), for $\beta=1$), and also, by a limiting argument, from the ill-posedness of the inviscid equation in $W^{1,\infty}$ (\cite[Remark~4.3]{JK}, sketched there). Neither paper states it.
 \item \emph{Open in the literature:} a lower bound with a rate (given below); the true order of growth of $G$.
 \end{itemize}
@@ -66,13 +67,47 @@ Their equation contains a parameter $\alpha\in(0,2)$; the critical SQG equation 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial
 
-\begin{theorem*}
-There are absolute constants $c,M_0>0$ such that
+\subsection*{Theorem A: every exponent below $\frac23$}
+\begin{theorem*}[A]
+For every $\alpha<\frac23$ there are $c_\alpha,M_\alpha>0$ such that
 \[
-G_\T(M)\ge c\Bigl(\frac M{\log M}\Bigr)^{1/2}\qquad\text{and}\qquad G_\R(M)\ge c\Bigl(\frac M{\log M}\Bigr)^{1/2}\qquad(M\ge M_0).
+G_\T(M)\ge c_\alpha M^\alpha\qquad\text{and}\qquad G_\R(M)\ge c_\alpha M^\alpha\qquad(M\ge M_\alpha).
 \]
 \end{theorem*}
-\noindent With the known upper bound, $c\,(M/\log M)^{1/2}\le G(M)\le Ce^{CM}$ for $M\ge M_0$ on both domains. The lower bound is new as far as we can tell.
+\noindent So $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$ for every $\alpha<\frac23$ and all large $M$ on both domains. The lower bound is new as far as we can tell. The form that is proved is the following. Let $\Lambda=(-\Delta)^{1/2}$ and consider the equation with small viscosity
+\begin{equation}\tag{$\kappa$}
+\Theta_t+u\cdot\nabla\Theta+\kappa\Lambda\Theta=0,\qquad u=\nabla^\perp\Lambda^{-1}\Theta .
+\end{equation}
+For every $\eps\in(0,\frac1{500}]$ there are $\kappa_0,c,C>0$ such that for every $\kappa\in(0,\kappa_0]$ there is $\Theta_0\in C^\infty(\T^2)$ with mean zero and $\|\Theta_0\|_\infty+\|\nabla\Theta_0\|_\infty\le C$ whose solution satisfies $\sup_{0\le t\le\log(1/\kappa)}\|\nabla\Theta(t)\|_\infty\ge c\,\kappa^{-\frac23+10\eps}$. Since $\kappa^{-1}\Theta(x,t/\kappa)$ solves the equation with $\kappa=1$ and has the same growth ratio, this gives Theorem~A on $\T^2$.
+
+\emph{Mechanism.} It is convenient to use the periods $\frac{8\pi}3$ in $x$ and $4\pi$ in $y$; both divide $8\pi$, so a scaling leads back to $\T^2$. The datum is close to a steady state of the equation without dissipation, with the stream function $-\psi$, $\psi\approx\sin\frac{3x}4\sin y$. Near the lines $x\in\frac{4\pi}3\Z$ and $y\in\pi\Z$ the steady state is equal to $b=\kappa^{1/3+10\eps}$ for $0<y<2\pi$ and to $-b$ for $-2\pi<y<0$; in the datum its jump on $y\in2\pi\Z$ is smoothed at the width $b$. Near $O=(0,0)$ the velocity is $(\lambda_0x,-\lambda_0y)$, $\lambda_0\approx\frac34$, up to small errors; so $O$ is, up to an error of size $b$, a hyperbolic point. The strain compresses the front on $y=0$ to the width $\kappa$ in the time $T\approx\lambda_0^{-1}\log(b/\kappa)$, and the gradient becomes about $b/\kappa=\kappa^{-\frac23+10\eps}$.
+
+\emph{Proof in brief} (complete proof in the paper quoted at the end of this section).
+
+(i) \emph{Stability.} The steady state solves $\Lambda\psi=\frac54\mu f(\psi)-b\,\operatorname{sgn}\sin\frac y2$ with $f(r)=(|r|-s)_+\operatorname{sgn}r$ and a number $\mu\approx1$; it comes from Schauder's theorem. In the class of functions with $f(x,-y)=-f(x,y)$ and $f(-x,2\pi-y)=f(x,y)$, which $(\kappa)$ preserves, an energy--Casimir functional controls the $L^2$ distance of the solution to the steady state, except for the two modes $\sin\frac y2$ and $\cos\frac{3x}4\sin\frac y2$. An explicit quadratic form in their coefficients shows that these modes grow at most like $e^{0.18\cdot\frac34t}$. So the distance stays below $\kappa^{0.36}\le b$ up to the time $T$.
+
+(ii) \emph{The plateau.} A maximum principle with moving cut-offs shows that the values $\pm b$ persist near the line $x=0$, up to small errors and outside the front. The fluid that starts near the jump has to pass two other hyperbolic points before it can come there, and this takes about the time $2\lambda_0^{-1}\log\frac1b$. This is more than $T$, because $b^3\ll\kappa$.
+
+(iii) \emph{The front.} Let $\lambda(t)\approx\lambda_0$ be the strain of the solution at $O$, let $B(y,t)$ be the viscous front in this strain, $B_t-\lambda yB_y+\kappa\Lambda B=0$, let $w=\Theta-B$ and
+\[
+p=\int_{B(y,t)}^{\Theta(x,y,t)}\bigl(B^{-1}(q,t)-y\bigr)\,dq\ \ge0 .
+\]
+In a box around $O$, up to an error that comes from outside the box, one has pointwise $\partial_tp+u\cdot\nabla p+\kappa\Lambda p\le-\lambda p-w\,(u_2+\lambda y)$. In the integral over the box the velocity of the front itself cancels by antisymmetry, up to small terms. So $\int p$ decays like $e^{-\lambda t}$, whatever the front does along itself, and at the time $T$ it is much smaller than $b\kappa^2$ times the length of the box. This is impossible if the gradient stays below a small multiple of $b/\kappa$.
+
+(iv) The plane follows from the torus by step~(vi) of the proof of Theorem~B below.
+
+\emph{Credit.} That a hyperbolic point of the flow compresses fronts is classical for this equation \cite{CMT}. For the two-dimensional Euler equation Denisov \cite{De} put a perturbation, small in $L^2$, at hyperbolic points of a steady state that conserved quantities and symmetries keep in place, and obtained superlinear growth of the vorticity gradient; see also Jeong, Yao and Zhou \cite{JYZ}, and He and Kiselev \cite{HK} for the inviscid equation considered here. The function $p$ is the density of the finite-amplitude wave activity of Killworth and McIntyre \cite[(5.15)]{KM}, and $-p$ is \cite[(7.11)]{McS}; Dritschel \cite{Dr} proved stability bounds for monotone profiles from conserved quantities of this kind. The functional in (i) is an energy--Casimir functional in the sense of Arnold (see \cite{HMRW}). New as far as we can tell: the inequality for $p$ with the strain and the fractional dissipation, the steady state with a plateau, and the use of both for a lower bound.
+
+\emph{A second proof.} There is a second, independent proof of Theorem~A (in the audit records; read by one further reader). It uses a steady state that vanishes near the lines $x_1\in\pi\Z$ and $x_2\in\pi\Z$ and that is stable, up to translations, in the symmetry class used there. The dissipation is represented by a random perturbation of the particle paths, and the level lines of the front are compared with smooth reference curves. It gives the same range of exponents.
+
+\subsection*{Theorem B: one function for all amplitudes}
+\begin{theorem*}[B]
+There are absolute constants $c,M_0>0$ and a function $\Theta_0\in C^\infty(\T^2)$ with mean zero and $|\Theta_0|\le1$ such that for every $M\ge M_0$ the solution $\theta$ on $\T^2$ with the datum $\theta_0=M\Theta_0$ satisfies
+\[
+\sup_{t\ge0}\|\nabla\theta(t)\|_\infty\ge c\Bigl(\frac M{\log M}\Bigr)^{1/2}\|\nabla\theta_0\|_\infty .
+\]
+\end{theorem*}
+\noindent The exponent is smaller than in Theorem~A, but there the datum depends on $M$ in a more complicated way. Theorem~B is new as far as we can tell.
 
 \emph{Mechanism and credit.} The mechanism is that of Drivas, Elgindi and Jeong for the inviscid equation (\cite[Theorem~3.10]{DEJ}; the authors replaced the proof in the correction appended to version~3 on the arXiv, which is unrefereed, Theorems A.8 and A.9 there): a datum close to a stable shear flow that vanishes on two vertical slits, points that are fixed by symmetry, the total winding around such a point computed from the stream function, and a segment that is crossed alternately by the images of a slit and of a region where the datum is large. They trace the mechanism to Nadirashvili \cite{Na} for the Euler equations. Two quadratic functionals near a shear flow are also used in \cite{KN}. The proof below does not depend on these papers. The identity (c) is \cite[v3, Theorem~A.8]{DEJ}, written for the strip itself. New as far as we can tell are the treatment of the critical dissipation (steps (ii) and (v)), the count in (iv), and the transfer to the plane (vi).
 
@@ -113,7 +148,7 @@ if $c_2$ is small and $T$ is large. So $\Theta(\cdot,T)\ge\frac{3v}2$ at the poi
 
 (vi) \emph{The plane.} We show: if $\theta$ is a periodic solution whose datum has mean zero and $\|\theta_0\|_\infty\le M$, then $\sup_t\|\nabla\theta(t)\|_\infty\le G_\R(M)\|\nabla\theta_0\|_\infty$. (So $G_\T(M)\le G_\R(2M)$; subtract the mean.) Fix a bounded time interval; $C'$ may depend on it and on $\theta_0$. For $\sigma\in[0,1]$ let $\theta^\sigma$ be the periodic solution with the datum $\sigma\theta_0$; it is Lipschitz in $\sigma$ with values in every $H^n(\T^2)$, and $\theta^0=0$. Let $\chi_R(x)=\eta(\log|x|/\log R)$ with a smooth function $\eta$, $\eta=1$ on $(-\infty,1]$, $\eta=0$ on $[2,\infty)$, $0\le\eta\le1$; then $\|\nabla\chi_R\|_2^2\le C/\log R$. Consider $a(x,t)=\theta^{\chi_R(x)}(x,t)$ on $\R^2$. It is a sum of terms $b_k(x,t)e^{ik\cdot x}$, $k\in\Z^2\setminus\{0\}$, with $\|\nabla b_k\|_2\le C'(1+|k|)^{-4}\|\nabla\chi_R\|_2$. The symbols $m(\xi)=|\xi|$ and $m(\xi)=i\xi^\perp/|\xi|$ satisfy $|m(\xi+k)-m(k)|\le2|\xi|$ for $|k|\ge1$. So, by Plancherel's formula, $a$ solves the equation on $\R^2$ up to an error of norm at most $C'\|\nabla\chi_R\|_2$ in $L^2(\R^2)$. The energy estimate gives the same bound for the $L^2$ distance of $a$ to the solution $\theta_R$ on $\R^2$ with the datum $\chi_R\theta_0\in C_c^\infty(\R^2)$. Let $R\to\infty$. On the disc $|x|<10$, which contains a period cell, $a=\theta$, and $\theta_R(\cdot,t)$ has the Lipschitz constant $G_\R(M)(\|\nabla\theta_0\|_\infty+M\|\nabla\chi_R\|_\infty)$. Hence $\theta(\cdot,t)$ has the Lipschitz constant $G_\R(M)\|\nabla\theta_0\|_\infty$. \qed
 
-\emph{Remarks.} (1) The exponent $\frac12$ is what linear winding gives: at time $T$ the filaments have width of order $1/T$ and are dissipated at the rate $\kappa T$, so $\kappa T^2$ has to be small. We do not suggest that this is the true growth of $G$.
+\emph{Remarks.} (1) The exponent $\frac12$ is what linear winding gives: at time $T$ the filaments have width of order $1/T$ and are dissipated at the rate $\kappa T$, so $\kappa T^2$ has to be small. At a hyperbolic point the stretching is exponential in time; this is why Theorem~A gives more.
 
 (2) There is a second, independent proof (complete text in the audit records), with the datum $M\,m(x_1)\sin x_1\sin x_2$, where $m$ vanishes on the lines $x_1=\pm\frac\pi2$ and equals $1$ away from them. The flow of $\sin x_1\sin x_2$, also considered in \cite{DEJ}, rotates around the centre of the cell $(0,\pi)^2$ with an angular velocity that depends monotonically on the streamline, and winds up the slit through the centre.
 
@@ -122,15 +157,19 @@ if $c_2$ is small and $T$ is large. So $\Theta(\cdot,T)\ge\frac{3v}2$ at the poi
 
 \emph{Small data.} If $\frac12\operatorname{osc}\theta_0\le0.112$, then $t\mapsto\|\nabla\theta(t)\|_\infty$ is non-increasing; so $G(M)=1$ for $M\le0.112$. (Known in substance: Constantin and Vicol \cite{CV}.)
 
-\emph{Unboundedness on the torus from the inviscid equation.} As long as the inviscid solution is smooth, the solutions of (a) with small $\kappa$ converge to it in $C^1$. So $G_\T(M)\to\infty$, without a rate, follows from the growth theorem of \cite{DEJ} (corrected version), and also from the finite-time singularity of Silvestre \cite[Theorem~1.1]{Sil26} (preprint; proof checked twice by this project, see N169). Both are contained in the theorem above.
+\emph{Unboundedness on the torus from the inviscid equation.} As long as the inviscid solution is smooth, the solutions of (a) with small $\kappa$ converge to it in $C^1$. So $G_\T(M)\to\infty$, without a rate, follows from the growth theorem of \cite{DEJ} (corrected version), and also from the finite-time singularity of Silvestre \cite[Theorem~1.1]{Sil26} (preprint; proof checked twice by this project, see N169). Both are contained in the theorems above.
 
 \subsection*{What remains open}
-The true growth of $G(M)$ as $M\to\infty$, between $c\,(M/\log M)^{1/2}$ and $Ce^{CM}$. In particular: is $G$ bounded by a power of $M$? Can the exponent $\frac12$ be improved? Also open is the threshold $\inf\{M:G(M)>1\}\in[0.112,\frac{32}3]$.
+The true growth of $G(M)$ as $M\to\infty$, between $c_\alpha M^\alpha$, $\alpha<\frac23$, and $Ce^{CM}$. In particular: is $G$ bounded by a power of $M$? A heuristic count suggests that the construction in Theorem~A does not give an exponent above $\frac23$; for more one would need repeated compression. Also open is the threshold $\inf\{M:G(M)>1\}\in[0.112,\frac{32}3]$.
 
 \medskip
-\noindent Audit records: \texttt{targets/sqg-gradient-growth-2/AUDIT.md} (the theorem);\\
+\noindent Audit records: \texttt{targets/sqg-gradient-growth-4/AUDIT.md} (Theorem~A);\\
+\texttt{targets/sqg-gradient-growth-3/AUDIT.md} (an earlier, weaker form of Theorem~A);\\
+\texttt{targets/sqg-gradient-growth-2/AUDIT.md} (Theorem~B);\\
 \texttt{targets/sqg-gradient-growth/AUDIT.md} (earlier results).\\
-Paper: Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in the critical surface quasi-geostrophic equation} (\texttt{paper/sqg-gradient-growth/main.pdf}, version~2, 11~pp.; paper final, passed two independent paper audits). It contains the theorem above, the comparison $G_\T(M)\le G_\R(2M)$, and short proofs of the first two earlier results without the exact rate and the explicit constant; these are in version~1.1 (15~pp., see \texttt{REVISIONS.md} there).
+Paper: \texttt{paper/sqg-gradient-growth/main.pdf} (version~3, 23~pp.).
+
+{\emergencystretch=3em\noindent Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in the critical surface quasi-geostrophic equation}. Version~3 contains Theorem~A with a complete proof and the comparison $G_\T(M)\le G_\R(2M)$. Version~2 (\texttt{main\_v2.pdf} in the same folder, 11~pp.) contains Theorem~B, the same comparison, and short proofs of the first two earlier results without the exact rate and the explicit constant; these are in version~1.1 (15~pp., see \texttt{REVISIONS.md} there). Versions~2 and~3 each passed two independent paper audits.\par}
 
 \medskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
@@ -140,12 +179,19 @@ Paper: Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in th
 \bibitem{KNV} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), 445--453; arXiv:math/0604185.
 \bibitem{Ch} H.~Choi, \emph{Global well-posedness of slightly supercritical SQG equations and gradient estimate}, Nonlinearity \textbf{36} (2023), 2166--2192; arXiv:2112.06416.
 \bibitem{CV} P.~Constantin, V.~Vicol, \emph{Nonlinear maximum principles for dissipative linear nonlocal operators and applications}, Geom.\ Funct.\ Anal.\ \textbf{22} (2012), 1289--1321; arXiv:1110.0179.
+\bibitem{CMT} P.~Constantin, A.~J.~Majda, E.~Tabak, \emph{Formation of strong fronts in the 2-D quasigeostrophic thermal active scalar}, Nonlinearity \textbf{7} (1994), 1495--1533.
 \bibitem{DKSV} M.~Dabkowski, A.~Kiselev, L.~Silvestre, V.~Vicol, \emph{Global well-posedness of slightly supercritical active scalar equations}, Anal.\ PDE \textbf{7} (2014), 43--72; arXiv:1203.6302.
 \bibitem{DEJ} T.~D.~Drivas, T.~M.~Elgindi, I.-J.~Jeong, \emph{Twisting in Hamiltonian flows and perfect fluids}, Invent.\ Math.\ \textbf{238} (2024), 331--370; arXiv:2305.09582 (version~3, 2~December 2026, with an appendix ``Correction'').
+\bibitem{De} S.~A.~Denisov, \emph{Infinite superlinear growth of the gradient for the two-dimensional Euler equation}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{23} (2009), 755--764; arXiv:0908.3466.
+\bibitem{Dr} D.~G.~Dritschel, \emph{Nonlinear stability bounds for inviscid, two-dimensional, parallel or circular flows with monotonic vorticity, and the analogous three-dimensional quasi-geostrophic flows}, J.\ Fluid Mech.\ \textbf{191} (1988), 575--581.
 \bibitem{GL} D.~Guo, X.~Luo, \emph{Norm inflation for the critical SQG equation}, Int.\ Math.\ Res.\ Not.\ IMRN (2026), no.~11, rnag108; arXiv:2512.08816.
 \bibitem{HK} S.~He, A.~Kiselev, \emph{Small-scale creation for solutions of the SQG equation}, Duke Math.\ J.\ \textbf{170} (2021), 1027--1041; arXiv:1903.07485.
+\bibitem{HMRW} D.~D.~Holm, J.~E.~Marsden, T.~Ratiu, A.~Weinstein, \emph{Nonlinear stability of fluid and plasma equilibria}, Phys.\ Rep.\ \textbf{123} (1985), 1--116.
 \bibitem{JK} I.-J.~Jeong, J.~Kim, \emph{Strong ill-posedness for SQG in critical Sobolev spaces}, Anal.\ PDE \textbf{17} (2024), 133--170.
+\bibitem{JYZ} I.-J.~Jeong, Y.~Yao, T.~Zhou, \emph{Superlinear gradient growth for 2D Euler equation without boundary}, preprint, 2025; arXiv:2507.15739.
+\bibitem{KM} P.~D.~Killworth, M.~E.~McIntyre, \emph{Do Rossby-wave critical layers absorb, reflect, or over-reflect?}, J.\ Fluid Mech.\ \textbf{161} (1985), 449--492.
 \bibitem{KN} A.~Kiselev, F.~Nazarov, \emph{A simple energy pump for the surface quasi-geostrophic equation}, in: Nonlinear Partial Differential Equations, Abel Symp.\ \textbf{7}, Springer, 2012, 175--179; arXiv:1106.4591.
+\bibitem{McS} M.~E.~McIntyre, T.~G.~Shepherd, \emph{An exact local conservation theorem for finite-amplitude disturbances to non-parallel shear flows, with remarks on Hamiltonian structure and on Arnol'd's stability theorems}, J.\ Fluid Mech.\ \textbf{181} (1987), 527--565.
 \bibitem{MX} C.~Miao, L.~Xue, \emph{Global well-posedness for a modified critical dissipative quasi-geostrophic equation}, J.\ Differential Equations \textbf{252} (2012), 792--818; arXiv:0901.1368.
 \bibitem{Sil26} L.~Silvestre, \emph{Formation of singularities for the surface quasi-geostrophic equation}, preliminary version, December 2026, \url{https://math.uchicago.edu/~luis/sqg.pdf}; also Hexagon preprint 2612.02082v1 (14 Dec 2026). Unrefereed; automated assistance disclosed by the author.
 \bibitem{Na} N.~S.~Nadirashvili, \emph{Wandering solutions of Euler's D-2 equation}, Funct.\ Anal.\ Appl.\ \textbf{25} (1991), 220--221.

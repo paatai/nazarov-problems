@@ -1,0 +1,1 @@
+max eig(G)*beta (<=1): 0.5568603240530771 min eig: 0.00028994831486678103 | lambda' = 1-G, max error 0.0019129839442801472 | cost formula 2.3042975430535204e-16 | cost/bound of Theorem 7 (<=1): 0.022089617466585783

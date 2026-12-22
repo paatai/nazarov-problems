@@ -1,0 +1,15 @@
+== I K=48
+trial 0 ratio D_psi/e = 0.643  e=0.0084 a6=-0.0166 c10=0.0040 c12=0.0028 D=2.99 osc=0.055
+      E A[p,p]/D_psi = 0.995 ; (D_psi-EA/2)/e = 0.323
+== I K=72
+trial 0 ratio D_psi/e = 0.728  e=0.0094 a6=-0.0188 c10=0.0043 c12=0.0032 D=2.99 osc=0.062
+      E A[p,p]/D_psi = 0.987 ; (D_psi-EA/2)/e = 0.369
+== I K=96
+trial 0 ratio D_psi/e = 0.770  e=0.0105 a6=-0.0203 c10=0.0048 c12=0.0035 D=3.00 osc=0.067
+      E A[p,p]/D_psi = 0.988 ; (D_psi-EA/2)/e = 0.389
+== O K=36
+trial 0 ratio D_psi/e = 0.722  e=0.0079 a6=-0.0006 c10=0.0147 c12=0.0017 D=3.26 osc=0.060
+      E A[p,p]/D_psi = 1.011 ; (D_psi-EA/2)/e = 0.357
+== O K=54
+trial 0 ratio D_psi/e = 0.819  e=0.0076 a6=-0.0004 c10=0.0155 c12=0.0013 D=3.29 osc=0.062
+      E A[p,p]/D_psi = 1.016 ; (D_psi-EA/2)/e = 0.404

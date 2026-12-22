@@ -1,0 +1,4 @@
+(b) j from 7 to 593 (587 values), total mass 4.0, |v|^2 = 44.79507365, int |v|^2 dmu = 360.2511843, 4 Lambda(4,1)^2 = 324, 1+4M^2 = 65
+    solutions of 600t+0.35cot(t/2) = 14 pi: ['0.023357209', '0.049953748'] ; the left side increases for 0.0341582 < t < 2pi - 0.0341582
+(c) total mass 1.0275, cost = 13.293203, D(M,4) = 16.240017, |v(0.28385)| = 36.014887, Lambda(M,4) = 28.4177
+    equal masses at the cube roots of 1 (Theorem 2(c), d = 3): cost = 16.240017

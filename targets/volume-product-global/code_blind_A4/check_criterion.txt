@@ -1,0 +1,16 @@
+n=3: R=1.0036: min over M, k of B_k(M,lambda) = 0.01075 at M=1.0000, k=22
+n=4: R=1.0185: min over M, k of B_k(M,lambda) = 0.01406 at M=1.0000, k=14
+n=5: R=1.0335: min over M, k of B_k(M,lambda) = 0.02732 at M=1.0000, k=6
+n=6: R=1.044: min over M, k of B_k(M,lambda) = 0.02979 at M=1.0000, k=6
+n=7..400, q=1+n^2/140: min over n, M, k of B_k(M,0) = 0.006069 at n=400, M=1143.857, k=6; min over n of M*B_k: 0.0345
+n=3: largest R of the criterion 1.00365
+n=4: largest R of the criterion 1.01879
+n=5: largest R of the criterion 1.03452
+n=6: largest R of the criterion 1.04555
+n=7: q = 1+n^2/c works for c >= 134.42
+n=10: q = 1+n^2/c works for c >= 120.91
+n=20: q = 1+n^2/c works for c >= 109.67
+n=50: q = 1+n^2/c works for c >= 101.85
+n=100: q = 1+n^2/c works for c >= 97.63
+n=400: q = 1+n^2/c works for c >= 92.79
+n=2000: q = 1+n^2/c works for c >= 90.77

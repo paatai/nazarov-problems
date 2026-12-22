@@ -1,0 +1,13 @@
+(4.4) 2e-16; Lemma 4.1 9e-25; (4.5) 4e-16; Lemma 5.1(a) 4e-15; (4.3) at t=1e-30 4e-28
+(5.2): relative error 1e-16
+(5.1): N at the integers against H_{m-1,n-1}-H_{mn}, relative error 2e-17
+Lemma 5.3/5.4: V, V_B, Omega not increasing: 0 times on grids of 20 values of t for 6 random x; smallest relative increase 1.0e-02; Im N(x) from (4.5) within 2e-15; smallest Im N(x)=1.33e-10
+   a=0.05: Im N(0)=1.040759e-02, formula 1.040759e-02
+   a=1.0: Im N(0)=4.010186e-01, formula 4.010186e-01
+   a=6.0: Im N(0)=1.707521e-01, formula 1.707521e-01
+   a=25.0: Im N(0)=2.503503e-08, formula 2.503503e-08
+Im N on 660 points of the closed upper half plane (a=.05,1,6,25): minimum 8.320e-24; points below 1e-6: [(2.4317874276251123e-08, 2.013, 0, 6.0), (4.019837554121181e-07, 2.813, 0, 6.0), (1.2108069835952378e-09, 3.013, 0, 6.0), (1.5859363398849297e-07, 3.213, 0, 6.0), (2.302975942508125e-07, 3.413, 0, 6.0), (1.363878937362387e-07, 3.613, 0, 6.0)]
+
+real	0m37.310s
+user	0m14.527s
+sys	0m0.027s

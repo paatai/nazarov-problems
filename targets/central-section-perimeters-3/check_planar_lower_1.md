@@ -2,22 +2,22 @@ Curated by Paata Ivanisvili
 
 # Check 1 of `PLANAR_LOWER.md`, Theorem PL (a) (N114, lower planar bound)
 
-22 December 2026, **final version, @@TIME@@ PT** (start 12:10 PT). Own programs: `code_check_PL1/`. The author's files were not changed.
+22 December 2026, **final version, 13:37 PT** (start 12:10 PT). Own programs: `code_check_PL1/`. The author's files were not changed.
 Checked file: `PLANAR_LOWER.md`. I read the version cdf7f835bef0376a927fcd99375504a1 at 12:10 PT, and at 13:01 PT the complete text again in the version 0debe1657150233b28e2ae6dd9bc2867 (last edit of the author at 12:11 PT, the version named in `ERRATA_A4.md`, item 7). The verdict refers to the second one.
 
 ## 1. Verdict
 
 | Claim | Verdict |
 |---|---|
-| **(P-lower), the statement that Theorem 10 needs:** a(S) ≥ L₅₆(ρ₀) − 0.10 for all ρ₀ ∈ [0.56, M_*], S ∈ 𝒮(ρ₀), μ_* = 0.56 | **TRUE, proved again** with an own program in ball arithmetic (all 224 854 cells accepted; Sections 3–5) |
-| **Theorem PL (a) as stated:** a(S) ≥ L₅₆(ρ₀) − 0.06 | **TRUE, proved again** with the same program (all cells accepted; 477 of them only after one refinement; Section 5) |
+| **(P-lower) with −0.10** (enough for Theorem 10 with `certificate_56d.txt`): a(S) ≥ L₅₆(ρ₀) − 0.10 for all ρ₀ ∈ [0.56, M_*], S ∈ 𝒮(ρ₀), μ_* = 0.56 | **TRUE, proved again** with an own program in ball arithmetic (all 224 854 cells accepted; Sections 3–5) |
+| **Theorem PL (a) as stated:** a(S) ≥ L₅₆(ρ₀) − 0.06 (the main line with `certificate_56c.txt` needs −0.08) | **TRUE, proved again** with the same program (all cells accepted; 477 of them only after one refinement; Section 5) |
 | Sections 1–3 (bounds (a)–(d), Lemma 1, Proposition 2) | **VALID**, every step derived again. One case is not mentioned in the proof of Proposition 2; it is excluded in one line (Remark 1; also in `ERRATA_A4.md`, item 7) |
 | Section 4 (rounding of the angles) | **VALID**; two sentences should be added for type (C) (Remarks 2 and 3). The program already contains what is needed |
 | Section 5 (reduction to a finite computation) | **VALID** |
 | Section 6 (rounding errors of the machine) | plausible (`run_lower.sh` uses no fast-math option), not checked operation by operation; my proof does not use it |
 | Is the bound true with room? | yes: the smallest value of a(S) − L₅₆ that I found is −0.0123 (parallelogram, ρ₀ = 1.144). So the true room is about 0.088 for −0.10, 0.068 for −0.08 and 0.048 for −0.06 |
 
-No wrong statement and no wrong number. The text has three small omissions, each closed by one or two sentences (Remarks 1–3). The two proofs have the reduction (Sections 1–3) in common; the rounding argument, the grids, the error terms, the arithmetic and the programs are different. So the lower planar bound no longer depends on the double-precision program `code_PL/lower.cpp`, neither for the main line (`code_Q2/certificate_56c.txt`, which needs −0.08) nor for the variant (`certificate_56d.txt`, which needs −0.10).
+No theorem, lemma or number has to be changed. The text has three small omissions and one inexact sentence in a proof; each is repaired by one or two sentences (Remarks 1–4). The two proofs have the reduction (Sections 1–3) in common; the rounding argument, the grids, the error terms, the arithmetic and the programs are different. So the lower planar bound no longer depends on the double-precision program `code_PL/lower.cpp`, neither for the main line (`code_Q2/certificate_56c.txt`, which needs −0.08) nor for the variant (`certificate_56d.txt`, which needs −0.10).
 
 ## 2. The reduction (Sections 1–3 of the author), line by line
 
@@ -78,7 +78,7 @@ After the first version of this report I read the program once more against Sect
 | `out/e06_high1.txt` | [1.08, 1.2113637] | 0.0025 | 0.026 | 132 269 | 56 822 | 477, listed in `out/e06_high_left1.txt` | |
 | `out/e06_high2.txt` | the 477 cells | 0.00125 | 0.018 | 1812 | 0 | **0** | 0.000163 |
 
-The 477 cells all have R and ρ₀ in the same interval of width 0.0025, ρ₀ ≥ 1.135. That the 1812 finer cells cover them (except for the parts with R < ρ₀, which are impossible) was checked separately from a list of these cells.
+The 477 cells all have R and ρ₀ in the same interval of width 0.0025, ρ₀ ≥ 1.135. That the 1812 finer cells cover them (except for the parts with R < ρ₀, which are impossible) was checked exactly from a list of these cells (`check_cover.py`).
 
 ## 6. Direct minimization (floating point)
 
@@ -103,17 +103,18 @@ The values agree with `code_Q2/search_lower.out` up to 10⁻³, except ρ₀ = 0
 - *4.2, special neighbours.* The list of terms (2.1) is complete; β′(R−β′)/(z_U sin w) comes from Q ≤ 1/(z_Uz_P). The added parabola is ≥ 0 and equals CΔ²/8 at the nodes. If two circle vertices meet, F^♭ is continuous, since T = 0 in one interval. If U and P are in the same interval, the terms β′δ/sin r_U and Rδ/sin w of the program cover the change of their order. See Remarks 2 and 3 for type (C).
 - *4.3.* Formula for X, monotonicity, removed positions near ±A₀: correct. ζ_U = z_P − τ(z_U − z_P): correct.
 - *Section 5.* Separate convexity in ρ₀ and R, the convex combination over ρ^±, and "one list of node arcs for the whole cell": correct; L is linear on the cells: the file `cells_56.txt` contains all 33 nodes of L₅₆, and its values are L₅₆ − 0.06 up to 10⁻¹⁰. β′ = max(β(R⁻),μ_*) is allowed since β increases. (5.1) is what has to be checked.
-- *`lower.cpp`.* Read after my own program had worked. β, the crossing radii, ζ, `voidP`, the edges over w, the terms for P and the dynamic program agree with the text. No error found. @@RERUN@@
+- *`lower.cpp`.* Read after my own program had worked. β, the crossing radii, ζ, `voidP`, the edges over w, the terms for P and the dynamic program agree with the text. No error found. I compiled it and repeated the complete run (a): the three output files are identical to the author's (291 of 291 cells accepted, smallest slack 0.0010).
 
 ## 8. Tests (evidence only)
 
-- *End to end* (`test_curves.cpp`): admissible polygons with small a(S) and prescribed position of the farthest point, compared with the bound that the program claims for their own cell (ρ₀,R,r*).
+- *End to end* (`test_curves.cpp`): admissible polygons with small a(S) and prescribed position of the farthest point, compared with the bound that the program claims for their own cell (ρ₀,R,r*). This tests the reduction and the program together.
   - with the program before the two changes of Section 4 (its bounds are at least as large): ρ₀ ∈ [1.13,1.14], [0.95,0.96], [0.70,0.71]: 573, 469, 412 polygons, none below the bound, smallest difference 0.0069, 0.0253, 0.0348;
   - with the final program: ρ₀ ∈ [1.14,1.145], [1.05,1.06], [1.00,1.01], [0.86,0.87]: 570, 571, 566, 460 polygons, none below the bound, smallest difference 0.0047, 0.0032, 0.0016, 0.0221. So on some cells the bound of the program is nearly sharp.
 - *Rounding* (`check_rounding.py`): removal near A₀: loss/bound ≤ 0.35; 28 335 random arcs moved to the nodes: loss/bound ≤ 0.006.
+- *Type (C)* (`check_type_C.py`): 4000 random cases, 420 of them with P×V < 0: the bound for T₊ in Section 3.3 and the convexity in ζ hold in all.
 - *Lemma 1* (1), (3), (2.1): deviation ≤ 2·10⁻³⁰.
 
-## 9. Remarks for the author (none changes a statement or a number)
+## 9. Remarks for the author (none changes a theorem, a lemma or a number)
 
 1. **Proposition 2, Step 4.** The case that E itself lies on the line s = −ρ₀ − z (E = [V,−A₀] with P inside) is not mentioned. It does not occur for a maximizer: move V along the line; d_z > 0, d×e₂ = 0, d×e₁ > 0, P stays on E, so F_λ is strictly convex. (`ERRATA_A4.md`, item 7, has the same argument.)
 2. **4.2 and 4.3, type (C).** "β′, R, ζ are fixed", but node p is evaluated with a number ζ(p) that depends on the final node of U. Add: *start with the smaller one of the two numbers ζ(p) at the ends of the interval of U; move U first; when it is at p, use once more that F_λ is convex in ζ (P is still at its original place and satisfies (∗)); the limit ζ → 0 is the arc of type (B) that ends with P, −A₀.* The program always evaluates both arcs, so nothing has to be computed again.
@@ -126,4 +127,15 @@ Read completely: `PLANAR_LOWER.md`, `PLANAR_INTERFACE.md`, `Q_CHECK.md`, `ERRATA
 
 | File in `code_check_PL1/` | md5 | Content |
 |---|---|---|
-@@FILES@@
+| `pl_check.cpp` | `4ec280ec77755fd4c0e164eb9e0827a7` | the program of Section 4 |
+| `run.sh` | `16cff9ab14b37b8736740d31794b91dc` | the run for −0.10; outputs `out/e10_*.txt` |
+| `pl_refine.cpp` | `a3bce0eeab90aca3e5063c464713725b` | the same program with the filter |
+| `run06.sh` | `5c337a5cfde113a65fd4ed90e8e26e89` | the runs for −0.06; outputs `out/e06_*.txt` |
+| `minimize.cpp` | `b2dc7ba1cd0edbe26b30cabbe357444f` | direct minimization; output `minimize.txt` |
+| `parallelogram.py` | `f6fe8d46ae984226f2c257d5036a4e3d` | parallelograms; output `parallelogram.txt` |
+| `test_curves.cpp` | `f9149e2c2a4bc47bb624e42f4885c7e2` | end-to-end test; output `test_curves.txt` |
+| `check_rounding.py` | `177cc322dd1396f6ccf550000c1c6d6a` | test of Section 3; output `check_rounding.txt` |
+| `check_type_C.py` | `55d4c066286f1a42cbb4de565f10fe5a` | test for type (C); output `check_type_C.txt` |
+| `check_cover.py` | `4372cd01bd9db55d5543bd7c56ebb534` | cover of the 477 cells; output `check_cover.txt` |
+
+Input of my program: only `code_Q2/lower_target_56.txt` (md5 f7b344e74fa7f9e6b2c25ec9eb390869). After the runs only comments in the two C++ files were changed; the compiled programs are identical.

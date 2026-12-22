@@ -2,40 +2,50 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/busemann-petty-high-dimensions`
 
-Status: draft 2, before the paper audits
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 - **Title:** The fifth and eighth Busemann–Petty problems in high dimensions
-- **Pages:** 16 (38 references)
+- **Pages:** 17 (38 references)
 - **Problems:** N112 (Problem 5), N113 (Problem 8). Both stay partial. The paper says so in the abstract, after Theorem 2 and in Section 1.5: Problem 5 is open for 3 ≤ n < n₀, Problem 8 for 5 ≤ n < n₀; n₀ is an absolute constant that is not computed.
 - **Targets:** `targets/volume-product-global/` (parts A, A2, A3), `targets/busemann-petty-5-linear/` (only its two general statements)
-- **History:** draft 1 (12:17 PT, `main.tex` md5 e2330b3941b529b094b874bce15d60b3) had a direct proof of Problem 8 and no Theorem 4. It is kept in `/tmp/coord/drafts_N112/busemann-petty-high-dimensions/`.
+- **Final version:** 22 December 2026, 13:57 PT
 
 **md5**
-- `main.tex`: 3a29b9c0edab567d86f652893188bf0f
-- `main.pdf`: b005c6ed78952f2fedcf511742238d76
+- `main.tex`: 3a673f2655472b2d9c0495fcf9bed276
+- `main.pdf`: e619ad1c6123907b081df8c5a6e85574
+- `audit1.md`: 173f5108bfb5c537487fb2fb9183391a (`code_audit1/fixes.diff` 929475ca3a48dd925705e39fd0ede523)
+- `audit2.md`: 9a7cb5368988d8b7173a25be4a0105c2 (`code_audit2/fixes.diff` 71bf3496ff55ef8f8cd480bb44cc7414)
 
 Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs in a scratch folder; no errors, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
 
-## What is new in draft 2
+## Paper audits (draft 2, `main.tex` md5 3a29b9c0edab567d86f652893188bf0f)
 
-- **Theorem 4** and Section 7: for n ≥ n₀ and every origin-symmetric convex body K, 𝒟(IK) ≤ (C(log n)³/n)·𝒟(K,(IK)°), where 𝒟(·) is the deficit in the Blaschke–Santaló inequality and 𝒟(·,·) the deficit in Minkowski's first inequality; the stability estimate (1.3).
-- **Theorem 2** (Problem 8) now follows from Theorem 4 (Section 7.4, half a page). The direct proof of draft 1 (four pages) is taken out.
-- **Theorem 1** (Problem 5) keeps its own short proof (Section 6), which does not need transport maps.
-- The seminorm 𝒩 of (4.1) replaces the energy 𝓔 in the estimates. So Proposition 5.2 has no additive error, and one computation serves Theorems 1, 3 and 4.
+- **Audit 1:** ACCEPT WITH FIXES, FATAL 0, MAJOR 0, MINOR 10. **Audit 2:** ACCEPT WITH FIXES, FATAL 0, MAJOR 0, MINOR 10. Both auditors derived every proof again, in particular the new one in Section 7. No proof was changed.
+- *The auditors.* Audit 1: its author had read `constructor_A.md` and a sketch of the direct proof of Problem 8 (not in this paper). Audit 2: its author wrote blind reconstruction B of the target (source of Proposition 3.1 and of parts of Section 4.2) and is also the merger. Audit 2 was complete before audit 1 was opened; after that only one equation number in its table was corrected.
+
+**Applied fixes** (A1 = audit 1, A2 = audit 2)
+- Abstract: "the volume product of *the intersection body of a convex body* is always almost maximal"; the old wording was false for intersection bodies of star bodies (A2.1).
+- Section 1.2: when (1.3) gives new information (A1.7); "of smaller order than n⁻²", also in Remark 7.3(c) (A1.8).
+- Section 1.3: the result of [OMN26] on solutions with finitely many harmonics (A1.5, read at the source by the merger); "as far as we can tell" (A1.6, A2.2).
+- Section 1.4: the position (A2.3); moments (A2.4); the contribution of the high degrees (A1.1, A2.5); Problem 5 (A1.2, A2.6).
+- Section 1.5: for which bodies (1.1) is open (A1.3, A2.7).
+- Remark 5.3(b): what the three preprints state, and how (K) follows (A1.9).
+- Section 7: (7.2) for the unbounded P, absolute constants for L (A1.10); θ ≤ 1 (A2.8). Section 8: Lemma 2.3 holds in every dimension (A2.9).
+- [Reu26]: volume and pages (A1.4, A2.10).
+
+**Deviations from the audits:** none in content. Where both audits propose a text for the same point (Sections 1.4, 1.5, 7.3) one wording was taken or both were joined. In A1.5 "has only finitely many nonzero spherical harmonics" became "is a finite sum of spherical harmonics".
 
 ## State of the results
 
-| Paper | Source | Checks of the source |
+| Paper | Source | Checks |
 |---|---|---|
-| Theorem 1 (Problem 5, n ≥ n₀) | `constructor_A.md`, Theorem 1 | hostile audit; two blind reconstructions; recorded |
-| Theorem 2 (Problem 8, n ≥ n₀) | `constructor_A2.md`, Theorem 3; `constructor_A3.md`, Corollary 5(b) | two hostile audits; two blind reconstructions; recorded |
-| Theorem 3 (volume product, error C(log n)²/n) | `constructor_A.md`, Theorem 2 with erratum E1 | hostile audit; two blind reconstructions; recorded |
-| Theorem 4, (1.3) | `constructor_A3.md`, Theorem 4, Corollary 5(c) | with (log n)⁵: hostile audit and blind reconstruction; recorded. **With (log n)³:** the audit confirms this exponent for the constructor's proof (its Section 3, item 2), and the blind reconstruction has the stronger factor n^(−1−1/40) (one proof, read by the recorder). **The proof in the paper is a new one, see below** |
-| Lemma 5.1, second form; Proposition 8.1, (8.1), (8.2) | `busemann-petty-5-linear`, Propositions 2, 3; audit, Section 3 | hostile audit; blind reconstruction |
-| Proposition 8.1, last two sentences | audit of `busemann-petty-5-linear`, Section 3, items 2, 3 | audit; the blind reconstruction has the statement on the degrees ≡ 2 mod 4 (Remark 2). **Complete proof in the paper** |
-| Remark 5.3(a), powers of n in Proposition 4.5 (cube) | new | **complete proof in the paper, to be checked**; the sentence on 0.54/n is marked as formal |
-| Remark 5.3(b), weaker bounds than (K) are sufficient (exponent < 1/3) | new, by inspection of the proofs | to be checked |
-| Remark 7.3(c), quotient 6/((n+3)(n+4)) | `constructor_A3.md`; audit; blind reconstruction | three computations by hand; `code/check_order.py` for n = 3 |
+| Theorem 1 (Problem 5, n ≥ n₀) | `constructor_A.md`, Theorem 1 | hostile audit; two blind reconstructions; recorded; both paper audits |
+| Theorem 2 (Problem 8, n ≥ n₀) | `constructor_A2.md`, Theorem 3; `constructor_A3.md`, Corollary 5(b) | two hostile audits; two blind reconstructions; recorded; both paper audits |
+| Theorem 3 (volume product, error C(log n)²/n) | `constructor_A.md`, Theorem 2 with erratum E1 | hostile audit; two blind reconstructions; recorded; both paper audits |
+| Theorem 4, (1.3), with (log n)³ | `constructor_A3.md`, Theorem 4, Corollary 5(c), with (log n)⁵ | with (log n)⁵: hostile audit and blind reconstruction; recorded. **With (log n)³:** new proof in Section 7, derived again line by line in both paper audits |
+| Lemma 5.1, second form; Proposition 8.1 | `busemann-petty-5-linear`, Propositions 2, 3; its audit, Section 3 | hostile audit; blind reconstruction; both paper audits |
+| Remark 5.3(a) (cube), Remark 5.3(b) (exponent < 1/3) | new | both paper audits; the number 0.54/n is marked as formal |
+| Remark 7.3(c), quotient 6/((n+3)(n+4)) | `constructor_A3.md`; audit; blind reconstruction | five computations by hand; numerically for n = 3, 4, 5, 7, 8, 50 |
 
 *Not in the paper:* the two stronger forms of Theorem 4 (factor n^(−1−1/40); the bound for small deficits), because they have only one proof.
 
@@ -48,31 +58,18 @@ Sources (md5): `constructor_A.md` 7858a6983bf5d9406e7dffcaf743bb38, `constructor
 3. *Degree 4 (Lemma 4.4):* the Poincaré inequality for |x|⁻³q(x,x,e_k,e_l) and |x|⁻³q(x,x,x,e_i); no auxiliary fields.
 4. *Energy inequality (Proposition 5.2):* b ≤ C𝒩(r) without additive error. The part of ΔG of the degrees ≥ 8 stays in 𝒩; for the degrees 4 and 6 Hölder's inequality with the exponent 8 and b > 𝓔 are used.
 5. *The body M (Proposition 6.2):* the splitting at ξ = 1 of blind reconstruction A. Problem 5 follows in one step.
-6. *Theorem 4 (Section 7):* the coupling is Lemma A of blind reconstruction A3 (truncated second moment), with s = 1. **From there on the proof is new.** Both sources treat several ranges of the deficit and very small deficits separately (a Neumann problem, or boundary terms). Here the kernel of Lemma 4.1 is used for the difference f of the two radial functions: the double integral is the mean of a second difference for two independent copies of the coupling, so it is ≤ C·τ² for all deficits at once (Proposition 7.2, Step 1). For degree 4 a crude estimate is enough (Step 2).
+6. *Theorem 4 (Section 7):* the coupling is Lemma A of blind reconstruction A3 (truncated second moment), with s = 1. From there on the proof is new. Both sources treat several ranges of the deficit and very small deficits separately. Here the kernel of Lemma 4.1 is used for the difference f of the two radial functions: the double integral is the mean of a second difference for two independent copies of the coupling, so it is ≤ C·τ² for all deficits at once (Proposition 7.2, Step 1). For degree 4 a crude estimate is enough (Step 2).
 
-## What the auditors should check first
-
-1. **Section 7.2, Step 1:** the claim (7.4), the case |X−X′| > 1, the independence used for E|D| ≤ Cτ²(EW²)^(1/2), and the powers of n in (7.3).
-2. **Section 7.2, Step 2:** the part |X−X′| > 1, where E|X|⁻¹⁰Q(X)² ≤ CΛ² is used.
-3. Lemma 7.1: the median argument, the approximation by smooth bodies, and (b).
-4. Proposition 5.2 (absorption for b > 𝓔) and Proposition 6.2.
-5. Section 7.3: L is nearly isotropic with absolute constants, so all constants of Sections 3, 4 and 6 are absolute.
-6. Lemma 4.4, Lemma 3.2(f), Proposition 3.1 (Step 2).
-7. The remarks marked in the table.
-
-*Fallback:* if Section 7.2 had a gap, `constructor_A3.md` (with errata) gives Theorem 4 with (log n)⁵, and draft 1 has the direct proof of Theorem 2. Theorems 1 and 3 and Sections 2–6 and 8 do not use Section 7.
-
-`code/` (evidence only, not mentioned in the paper): `check_kernel.py` (both sides of (4.3) for n = 14, 25, 60), `check_cube.py` (numbers of Remark 5.3(a)), `check_difference.py` ((7.4) for random vectors, n = 8, 30, 100, m = 1, 3, 4: the largest quotient |D|/(ζζ′W) is 0.11), `check_order.py` (Remark 7.3(c) for n = 3: quotient → 1/7).
+`code/`, `code_audit1/`, `code_audit2/`: numerical tests, evidence only, not mentioned in the paper.
 
 ## Literature
 
-- *Opened at the source for this paper:* Klartag 2023 (Theorem 1.2, (1.1), (1.3), (1.4)); Carbery–Wright (Theorem 8); Lovász–Vempala (Theorem 5.14); Alfonseca–Kim (arXiv version: Theorem 2, Remark 3); Alfonseca–Nazarov–Ryabogin–Yaskin 2021 (Sections 1, 2); Milman–Shabelman–Yehudayoff (Section 9.2, the quotation).
-- *Abstract only:* Lin–Tang, Lin–Xiong, Saroglou–Zvavitch, Klartag 2007, Song–Zhang, Bizeul–Klartag–Lehec, Balasubramanian–Kasiviswanathan. *Bibliographic data only:* Liu–Xiong–Yang, Eldan–Klartag, Figalli–Maggi–Pratelli, Caffarelli (the last three are described as in the reports of the target).
-- *Not opened:* Lutwak 1986, 1988, 1993, Hensley, Fradelizi, Borell, Busemann, Schneider; Day, Petty, Balestro–Martini–Shonoda, Ivaki, Reuter, Fish–Nazarov–Ryabogin–Zvavitch are cited as in the companion papers. The two problems are quoted from Busemann–Petty 1956 as in the companion paper on Problem 8.
-- Crossref agrees with the data of Lovász–Vempala, Lutwak 1986 and 1988, Hensley, Klartag 2007, Carbery–Wright, Busemann, Borell, Schneider, Caffarelli, Figalli–Maggi–Pratelli, Eldan–Klartag, Liu–Xiong–Yang.
-- Searches on 22 December 2026 found no earlier result on either problem for general bodies in high dimensions, and nothing like Theorems 3 and 4 (this paper: arXiv and web, before Theorem 4 was added; for Theorem 4 the searches in `audit_hostile_A3.md` and `blind_reconstruction_A3.md`).
+- *Opened at the source* (author or auditors): Busemann–Petty 1956, pp. 91, 92 (both quotations are exact); Klartag 2023 (Theorem 1.2, (1.1), (1.3), (1.4)); Carbery–Wright (Theorem 8); Lovász–Vempala (Theorem 5.14); Alfonseca–Kim (arXiv version: Theorem 2, Remark 3); Alfonseca–Nazarov–Ryabogin–Yaskin 2021 (Sections 1, 2); Milman–Shabelman–Yehudayoff (Section 9.2, the quotation); Balestro–Martini–Shonoda (Theorem 6.2); Ivaki (Section 1); Fish–Nazarov–Ryabogin–Zvavitch (Section 1); Eldan–Klartag (in part); the notes [OMN26] (in part).
+- *Abstract only:* Lin–Tang, Lin–Xiong, Saroglou–Zvavitch, Klartag 2007, Song–Zhang, Bizeul–Klartag–Lehec, Balasubramanian–Kasiviswanathan.
+- *Not opened:* Lutwak 1986, 1988, 1993, Hensley, Fradelizi, Borell, Busemann 1949, Schneider, Caffarelli, Figalli–Maggi–Pratelli, Liu–Xiong–Yang, Day, Petty; cited as in the companion papers or in the reports of the target. The bibliographic data were compared with Crossref, DataCite and zbMATH, for Lutwak 1993 with the bibliography of Milman–Shabelman–Yehudayoff.
+- Searches on 22 December 2026 found no earlier result on either problem for general bodies in high dimensions, and nothing like Theorems 3 and 4.
 
-## Other papers that have to be adapted
+## If other results change
 
-- `paper/busemann-petty-8`: [Iv3] here has the title after the addition of n = 4 ("… in dimensions three and four"). The companion title in `/tmp/coord/drafts_N113/apply_changes.py` is "The fifth and the eighth Busemann–Petty problems in high dimensions"; the title of this paper has no second "the".
-- `paper/busemann-petty-5` (l. 52, 1350, 1352) and `paper/busemann-petty-revolution` (Section "What stays open") say that Problem 5, or both problems, are open without symmetry in all dimensions; now this is true only for n < n₀.
+- *Problem 8 for n = 5:* a proof is being checked (`targets/busemann-petty-8-small-n/constructor_A2.md`). If it is recorded, change here "5 ≤ n < n₀" (abstract, Section 1.5), "For n = 3 and n = 4" (Section 1.3) and, if it changes, the title of [Iv3].
+- `paper/busemann-petty-5` (l. 52, 1350, 1352) and `paper/busemann-petty-revolution` (Section "What stays open") say that Problem 5, or both problems, are open without symmetry in all dimensions; now this is true only for n < n₀. Not changed here.

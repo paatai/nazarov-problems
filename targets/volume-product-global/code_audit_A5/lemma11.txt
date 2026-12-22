@@ -1,0 +1,9 @@
+n= 3: 151 bodies, R up to 1.303, all inequalities hold; E d/G in [0.412, 0.702]; D(S)/(n E d) in [0.781, 21.584]
+n= 4: 141 bodies, R up to 1.255, all inequalities hold; E d/G in [0.420, 0.610]; D(S)/(n E d) in [0.909, 25.785]
+n= 5: 137 bodies, R up to 1.404, all inequalities hold; E d/G in [0.339, 0.730]; D(S)/(n E d) in [1.136, 18.122]
+n= 8:  96 bodies, R up to 1.484, all inequalities hold; E d/G in [0.266, 0.606]; D(S)/(n E d) in [1.139, 15.696]
+n=20:  12 bodies, R up to 1.351, all inequalities hold; E d/G in [0.491, 0.963]; D(S)/(n E d) in [1.089, 5.048]
+
+real	0m46.335s
+user	0m19.868s
+sys	0m2.649s

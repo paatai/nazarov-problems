@@ -170,3 +170,15 @@ Consequence: with part 1 the conjecture holds in the plane for every finite law 
    for each direction an entrance c next to s_m whose only other neighbour in s can be s_{m+2} (resp. s_{m-2}). Along a piece of length R of the boundary of X_c there are cR touching sites at mutual distance >= 100; if no two of them had index
    distance <= R/4, s would have c R^2 sites in a box of side 4R, too many at p_c. So two touching sites are close along s; join them through the free tube along the boundary (contour of a tree of boxes), length >= R - 70.
 Then with parts 1 and 3 the conjecture holds in the plane for every law with finite support.
+
+## Part 5, d >= 3 by exact surgery (13:40 PT): what survives, what fails
+- Survives in every d: (1) maximal paths are almost open for P(max) >= p_c; (2) second fillings (the end pays); (3) exact surgery and the multi-valued map; (4) the geometry: if the sites on long open paths have density < c_d at all scales >= t_0, then in most boxes that s visits there are two
+  touching sites s_i, s_j of ONE component of the free space, on one strand, with j-i not larger than the length of a corridor in this component (isoperimetric inequality + Vitali covering for the case that all components are small; differential inequality V' >= c V^{(d-1)/d} for the giant component).
+- Fails: the entrance. A free site c next to s can be adjacent to several strands. In d = 2 the second contact is s_{i+-2} on the same strand. In d >= 3 there are periodic systems of strands for which EVERY entrance touches two different strands: zigzags in the two layers x_1+x_2+x_3 in {1,2} (honeycomb lattice).
+  Walls of this type can form a foam (rhombic dodecahedra, octahedra) of arbitrarily small density. So no deterministic lemma with "small density" as the only hypothesis can give clean entrances.
+- Good: contacts of c with s_i and s_k on the SAME strand are harmless if the two entrances have non-nested contact intervals (corridor from the smaller min to the larger max).
+
+## Part 5 (13:55 PT): THEOREM IN HIGH DIMENSION, p_c <= P(max) <= c log d / d, d >= d_0 (critical value included, no hypothesis on theta(p_c))
+- One step (u,v) of s and one direction eps orthogonal to it are enough: planar room U_eps of 20 sites (neck 2 x 2, chamber 4 x 4, two Hamiltonian passages). It is a place if no OPEN site other than u, v is in U_eps or next to it. There are 2(d-1) directions, each is free with probability >= e^{-C d p};
+  so a step is blocked in all directions with probability <= 2 exp(-sqrt d) if p <= c log d / d.
+- Paths all of whose steps are blocked: chain of sites at mutual l^1-distance >= 19, (2d)^{19} choices per link, against 2d * 2exp(-sqrt d). So a path that crosses b* has a place. Then Sections 2, 3, 4, 7 of part 4 in Z^d.

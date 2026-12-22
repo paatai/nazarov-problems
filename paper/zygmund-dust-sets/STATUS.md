@@ -2,19 +2,34 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/zygmund-dust-sets`
 
-Status: draft 1, before the paper audits
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 - **Title:** The quantitative Zygmund theorem for sets with holes at many scales
 - **Pages:** 11 (5 references)
 - **Problem:** N133 (Nazarov 1993, Section 3.4: the optimal power of 1/|E| in the quantitative Zygmund theorem). The paper answers Problem 8.4 of `paper/zygmund-exponent`. The power 2 for general sets is not improved; the paper says so in the abstract and in Sections 1.2 and 1.4.
 - **Target:** `targets/zygmund-exponent-4/`
-- **Draft 1:** 22 December 2026, 13:20 PT
+- **Draft 1:** 22 December 2026, 13:20 PT. **Final version:** 22 December 2026, 14:02 PT
 
 **md5**
-- `main.tex`: 94af66c5b6d07a62de2f2150691ac8c2
-- `main.pdf`: e86d9f7064e2b0899f34dc0aba0e8acf
+- `main.tex`: bda8d19748cf9d47c8a6c807afea1f79
+- `main.pdf`: 0394fe9ebe43054444f8b2d522de060c
 
 Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes. The paper does not rely on a computation, so there is no `code/` folder. No git command that writes was run.
+
+## Paper audits
+
+| Audit | Verdict | FATAL / MAJOR / MINOR | md5 |
+|---|---|---|---|
+| `audit1.md`, `code_audit1/` | ACCEPT WITH FIXES | 0 / 0 / 7 | f8243ccb47b55dd10eb016595f1776e7 |
+| `audit2.md`, `code_audit2/` | ACCEPT WITH FIXES | 0 / 0 / 8 | 4b866fcc47b35a6b11b8eb640b96c403 |
+
+Both audits were made for draft 1 (`main.tex` 94af66c5b6d07a62de2f2150691ac8c2), independently of each other. Both checked every proof line by line, also all parts that only the writer had checked before, and found no gap. Both tested the combinatorial lemmas with programs of their own in exact arithmetic (158 and 1200 sets).
+
+*Fixes (all applied, 12 places; no statement and no step of a proof changed):* credit for the case K = 1 of (1.4) and a precise description of the two weaker theorems on the sheet N133; the conventions of Problem 8.4 (Q ≥ 2 an integer, I a union of cells); I = 𝕋: any division into cells; "As far as we can tell, the results are new"; the reason for the inversion formula in Lemma 2.3; N and w in Lemma 3.2 are real numbers; the reason for H′ ⊄ Y₀ in Lemma 4.2 (ii); for small n Corollary 2 follows also from the published bound of Kovrizhkin; three corrections of the language.
+
+*Where the audits differ in the wording:* for the novelty sentence and for the sentence on Kovrizhkin's bound the text of audit 1 was taken; the sentence "It remains to consider case (c) with B heavy and |I| ≤ 2d₁" in Lemma 4.2 (iii) combines both. *Not changed:* audit 1 remarks, without asking for a fix, that the letters λ, N and S have more than one meaning.
+
+*Not in the paper (one check only):* `code_audit2/optional.diff`, a remark on the last sentence of Section 1.4: every union of cells [k/N,(k+1)/N) is dust with two scales, ratio 2 and ρ₁ = ρ₂ = 1/2; so (1.5) for all dust with ρ_j ≤ 1/2 would give the power 1, up to a logarithm, for all measurable sets. The sentence in the paper is correct as it stands. If a second reader confirms the remark, the patch can be applied to the final `main.tex` (tested: 12 pages, builds without warnings).
 
 ## Results
 
@@ -25,24 +40,22 @@ Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, thre
 
 ## What has been checked, and by whom
 
-**The paper claims more than the sheet and more than the target reports.** The reason: one proof covers all cases, and it is shorter than the separate proofs. The parts marked NEW were checked only by the writer. They have complete proofs in the paper and need a check line by line in both paper audits.
+**The paper claims more than the target reports.** The reason: one proof covers all cases, and it is shorter than the separate proofs. The parts marked NEW were checked by the writer and then line by line by both paper audits.
 
 | Paper | Source | Checks so far |
 |---|---|---|
 | Lemma 3.1 | Lemma 1 of `constructor_A.md` | hostile audit; blind reconstruction |
 | Lemma 3.2 | Proposition 4 of `constructor_A.md`, here with the average over t | fixed t: hostile audit and blind reconstruction; average: as in Theorem 6 and Theorem X |
-| Lemma 2.3 (one arc) | statement: sheet N133, K = 1 | statement checked on the sheet; **NEW: short proof** (reflection of roots, no logarithm) |
+| Lemma 2.3 (one arc) | statement: sheet N133, K = 1 | statement checked on the sheet; **NEW: short proof** (reflection of roots, no logarithm); both paper audits |
 | Theorem 1 with ρ_j ≤ c₀/A and an additional factor A = \|I\|/\|E\| | Theorem X | author (the auditor) and second reader |
 | Theorem 1 (b) with factors A and the additional term AΣ1/Q_j, Q_j ≥ 16A | Theorem 6 of `constructor_A2.md` | hostile audit; blind reconstruction |
 | Theorem 1 (b) with the additional term Σ1/Q_j, if I has at least four cells of level 1 | Theorem 2 of `blind_reconstruction_A.md` | author (the writer) and second reader |
-| Theorem 1 (a) without A, ratios ≥ 8 | Theorem Y, `check_theorem_X.md`, Section 4 | only its author (the writer) |
-| **Theorem 1 (a) without A for ratios 2 to 7; (b) without the term Σ1/Q_j; case (c); the form (1.6)** | — | **NEW: only the writer** |
-| **Corollary 2** for every placement and without A | X2 has it with A, and for random places | X2: author and second reader; **the stronger form: only the writer** |
-| **Corollary 3, Section 1.4** | — | **NEW: only the writer** |
+| Theorem 1 (a) without A, ratios ≥ 8 | Theorem Y, `check_theorem_X.md`, Section 4 | its author (the writer); both paper audits |
+| **Theorem 1 (a) without A for ratios 2 to 7; (b) without the term Σ1/Q_j; case (c); the form (1.6)** | — | **NEW**; both paper audits |
+| **Corollary 2** for every placement and without A | X2 has it with A, and for random places | X2: author and second reader; **the stronger form: NEW**; both paper audits |
+| **Corollary 3, Section 1.4** | — | **NEW**; both paper audits |
 
-*If an auditor finds a gap in a new part:* Theorem X (ρ_j ≤ c₀/A, with the factor A) and Theorem 2 of the blind report remain, and Corollary 2 with the factor A. In the proof this means: replace Lemma 4.1 by the bound |I|/d_j for the number of holes of level j. Case (c) can be removed separately: delete the third row of the table (4.1) and the second half of the proof of Lemma 4.2 (iii). (The clusters of two holes are used in case (b), too.)
-
-*Numerical evidence (not in the paper, not in the repository):* `/tmp/dust/constants2.py` checks all numerical inequalities of Sections 4 to 6 in exact rational arithmetic (all hold). `/tmp/dust/geom2.py` tests Lemmas 4.1, 4.2, 5.1, the confinement of the chains and (6.1) on 1477 random and adversarial sets in exact arithmetic (no violation; several constants are attained).
+*Numerical evidence (not in the paper):* `code_audit1/constants.py`, `code_audit1/trees_exact.py`, `code_audit2/constants.py`, `code_audit2/dust_sets.py`, `code_audit2/lemmas_numeric.py`: all inequalities of Sections 4 to 6 in exact arithmetic; Lemmas 4.1, 4.2, 5.1, the chains of Lemma 5.2 and (6.1) on random and adversarial sets; Lemmas 2.3, 2.4, 3.1 numerically. No violation; several constants are attained.
 
 ## Deviations from the reports
 
@@ -50,7 +63,7 @@ Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, thre
 2. The holes are counted from the coarse levels to the fine ones in terms of what is left (Lemma 4.1). This removes the factor A and all conditions on d₁.
 3. The levels are grouped into blocks from the fine levels to the coarse ones. Holes, not neighbourhoods, count as unknown (Theorem X). This removes the term Σ1/Q_j.
 4. Corollary 2 needs no lower bound for |E|/|I|. So neither the probabilistic statement in X2 nor `addendum_density.md` is used. The addendum was not checked and is not needed.
-5. For n < 1/c₀ Corollary 2 uses the bound CR²/|E|² of the sheet N133. All other proofs use only Turán's lemma on the circle from the literature (Nazarov, Theorem 1.4).
+5. For n < 1/c₀ Corollary 2 uses the bound CR²/|E|² of the sheet N133; the published bound of Kovrizhkin with a logarithm is also sufficient. All other proofs use only Turán's lemma on the circle from the literature (Nazarov, Theorem 1.4).
 
 ## Points a referee should check first
 
@@ -76,11 +89,11 @@ Version 1.4, md5 b53171a0d4dba47f1c1f6ae4bc58dc6d. No theorem of that paper chan
 | 595 | Remark 5.10 (1): for general L an additional term L·log(3n²) | correct, but superseded for bounded Σρ_j |
 | 696 | Remark 7.2: (ML1) is verified on the periodic sets | correct; the bound now holds also for dust with bounded Σρ_j |
 
-*Sheet N133* (md5 d667f28729e0f24a787639e2039ffabb), after the audits of this paper: "Still open … dust that is sparse in I, that is, A large, or holes of relative size larger than c₀/A together with ratios Q_j < 16A" becomes outdated. Open are hole sizes between c₀ and 1/64 with ratios 2 to 7, and larger holes with ratios below 256.
+*Sheet N133:* the stronger form of the theorem on multi-scale dust and the link to this paper were added on 22 December 2026, and the sentence "Still open … dust that is sparse in I … or holes of relative size larger than c₀/A together with ratios Q_j < 16A" was replaced. Open are holes of relative size between c₀ and 1/64 with ratios 2 to 7, and larger holes with ratios below 256.
 
 ## Literature
 
-- [Ko]: data agree with Crossref (22 December 2026). [Zy]: Zbl 0032.06301, checked in the audits of `paper/zygmund-exponent`. [Na]: Theorems 1.4 and 3.6 and Section 4.3 are cited as quoted in `paper/zygmund-exponent`, whose audits compared them with the text.
+- Compared with the text in the paper audits: [Na], Theorems 1.4 and 3.6, Sections 3.4 and 4.3; [Ko, Lemma 1] (journal version). Data of [Ko] as in Crossref; [Zy]: MR0026685, Zbl 0032.06301.
 - The numbers cited from [Iv] (Corollaries 4.3 and 5.9, Remarks 4.4 and 5.10, Proposition 6.2, Problem 8.4) agree with the PDF of version 1.4.
 
 ## Checksums of the sources
