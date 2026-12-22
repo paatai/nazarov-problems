@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A3 — N029, question (a): a gain of the almost centred maximal operators that does not depend on the dimension
 
-22 December 2026; first version 04:45 PT, verdict 04:57 PT, credits in Section 5 corrected 05:00 PT. Audited: `constructor_A3.md` (md5 7cc8df6bdaf0d8855328c33da5640236), with `blind_statements_A3.md` (md5 1e7e5d3dc6c18f9e87b5fd43e2959bc5) and `MAIN_READY_A3.txt`. No `blind_reconstruction_*` file was opened before this verdict. Tests: `code_audit_A3/`.
+22 December 2026; first version 04:45 PT, verdict 04:57 PT, credits (Section 5) and the description of tests and searches corrected 05:05 PT; the verdicts are unchanged. Audited: `constructor_A3.md` (md5 7cc8df6bdaf0d8855328c33da5640236), with `blind_statements_A3.md` (md5 1e7e5d3dc6c18f9e87b5fd43e2959bc5) and `MAIN_READY_A3.txt`. No `blind_reconstruction_*` file was opened before this verdict. Tests: `code_audit_A3/`.
 
 Notation of the file: M_λ is the almost centred maximal operator of a symmetric convex body K ⊂ ℝⁿ, f ≥ 0, g = M_λf − f, P_τ = e^{τΔ/2}, u = P_τf, b = √τ∇u, 𝔇_p(f) = ∫∫|b|^p dx dτ/τ, K normalized so that the uniform law μ on K has covariance I.
 
@@ -33,10 +33,10 @@ No gap and no mathematical fix. The fixes in Section 5 concern credits and the t
 **(3) f ∈ L^p arbitrary, infinite measure.** All integrations by parts are done for u(·,τ), τ > 0, or for φ ∈ C_c^∞ in (T5), where 𝒢φ = O(|x|^{−n}) at infinity, so 𝒢φ ∈ L^q; the general case of (T5) is Fatou's lemma. 𝔇_p(f) < ∞ by (4.1); this is needed because C_pε²𝔇_p is subtracted. In Step B the starting point has Lebesgue measure as its law; Doob's inequality is used for a.e. fixed starting point and then integrated. ‖P_Tf‖_p → 0 for 1 < p < ∞.
 
 **(4) Numerics** (evidence only).
-- Dimension 2, five bodies (square, ℓ₁ ball, disc, hexagon, a thin star of the ℓ₁ type), seven functions (indicators, noise, spikes, two scales, power, Gaussian), p = 4, λ = ½: ∫J₂dτ/τ is 0.91–1.00 times λε𝔇_p, and ∫J₁dτ/τ lies between −0.23ε²𝔇_p and −0.14ε²𝔇_p, for ε = 0.1 and 0.3 (`fft2d.py`). The body does not matter.
+- Dimension 2, five bodies (square, ℓ₁ ball, disc, hexagon, a truncated ℓ₁ ball), seven functions (indicators, noise, spikes, two scales, power, Gaussian), p = 4, λ = ½: ∫J₂dτ/τ is 0.91–1.00 times λε𝔇_p, and ∫J₁dτ/τ lies between −0.23ε²𝔇_p and −0.14ε²𝔇_p, for ε = 0.1 and 0.3 (`fft2d.py`). The body does not matter.
 - Cubes in dimensions 1, 4, 20, 100, 500, product functions, exact in the radius and Monte Carlo in x: for the indicator of the unit cube ‖M_λf‖_p^p/‖f‖_p^p − 1 stays near 0.02 (p = 4, λ = 0.1) and 0.43 (p = 4, λ = ½) as n grows; for a box with an exponential skirt of width 1/n, for Gaussians and for exponentials it does not decay either; the smallest value of ‖M_λf − f‖_p/(λ²‖f‖_p) was 0.7 (`cubes_highdim.py`).
-- Dimensions 1 and 2, direct computation of M_λf for eleven functions: ‖M_λf − f‖₄ ≥ 0.4λ²‖f‖₄ in all cases (`direct_1d2d.py`).
-- Proposition B for multiplicative cascades on the line: the inequality holds with C = 0.1 (`propB_1d.py`).
+- Direct computation of M_λf for six functions on the line (λ = 0.05, 0.2, 0.5, 1) and five in the plane (square, disc, ℓ₁ ball; λ = 0.2, 1, for the ℓ₁ ball only 0.2): the smallest value of ‖M_λf − f‖₄/(λ²‖f‖₄) was 0.40 (`direct_1d2d.py`).
+- Proposition B for multiplicative cascades on the line: a constant C = 0.11 is enough in all 18 cases (`propB_1d.py`).
 - Symbolic check of the exponents, constants and identities (`identities.py`).
 
 **(5) Compatibility.** With the fixed points of M₀ (balls, n ≥ 3, p > n/(n−2)): for them g = O(λ²) and 𝔇_p(f) is not small, so Theorem 2 is sharp in λ and nothing contradicts λ → 0; the constant in Theorem 1 tends to 0 with λ. Proposition A is false for λ = 0, as it must be; Proposition B is true there. With item (xii) of the sheet (order λ² for fixed n; here the constant is uniform in n, with a worse power in Theorem 1): no conflict. With items (vi)–(x): Theorem 1 contains (viii) and, without the explicit dependence on p, (vii). For f = 1_{[0,1]}, n = 1, the gain is (2/(p−1))((1+λ)/2)^p, so for λ < 1 the constant must decay exponentially in p; the file says so. As p → 1⁺ Theorem 1 does not show the blow-up 1/(p−1); this is in (vi), also independent of n.
@@ -83,7 +83,7 @@ I looked for a way to break the theorem with functions that are nearly invariant
 
 ## 6. Novelty
 
-Searched on 22 December 2026: arXiv (dimension-free lower bounds for maximal operators; lower bounds for centred, uncentred, almost centred operators; fixed points; reverse inequalities; all papers of 2024–2026 on dimension-free maximal inequalities), Semantic Scholar (the eight works that cite the source), zbMATH, Crossref, DataCite, the index of World Research State, Hexagon. The works that cite the source (Ivanisvili–Zbarsky, Zbarsky, Pérez Lázaro, Pan–Dong, Pan, Lerner) contain no bound that is uniform in n; the paper of Ciccone, Hormozi, Madrid, Niksiński and Wróbel, arXiv:2610.10247, is on operator norms (upper bounds). **Theorems 1 and 2 are new as far as I can tell**, and so is the method for lower bounds.
+Searched on 22 December 2026: arXiv (dimension-free lower bounds for maximal operators; lower bounds for centred, uncentred, almost centred operators; fixed points; reverse inequalities; the titles of 2024–2026 on dimension-free maximal inequalities), Semantic Scholar (seven works cite the source), zbMATH, Crossref, DataCite, and the title lists of World Research State and Hexagon. Those on lower bounds or fixed points (Ivanisvili–Zbarsky, Zbarsky, Pérez Lázaro, Pan–Dong, Pan, Lerner) contain no bound that is uniform in n, by their abstracts and the sheet's earlier checks; the paper of Ciccone, Hormozi, Madrid, Niksiński and Wróbel, arXiv:2610.10247, is on operator norms (upper bounds). **Theorems 1 and 2 are new as far as I can tell**, and so is the method for lower bounds.
 
 ## 7. Wording that I accept for the sheet
 

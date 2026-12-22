@@ -1,0 +1,4 @@
+L =    8: norm = 1.3652   (biorthogonality error 1.8e-15, value at the end points 2.1e-15)
+L =   32: norm = 1.5937   (biorthogonality error 3.5e-14, value at the end points 2.3e-14)
+L =  128: norm = 1.8412   (biorthogonality error 2.1e-13, value at the end points 1.7e-13)
+L =  512: norm = 2.0984   (biorthogonality error 9.8e-13, value at the end points 9.7e-13)

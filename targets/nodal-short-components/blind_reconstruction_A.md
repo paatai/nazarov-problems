@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — nodal components of nearly minimal length of random spherical harmonics
 
-**Input.** Only `blind_statements_A.md` (md5 80b337dc31c1cb8df4f7189b2fcbbf72, opened 22 December 2026, 03:44 PT). No other file of this folder was opened, none of the forbidden files, no git history; `blind_hints_A.md` was not opened. The results on "diameter" that the statements allow to quote are in a folder that I may not read; they are **not used**. **Level 1 for every claim.** First version with all proofs: 04:20 PT. @@T2@@ Code: `code_blind_A/`.
+**Input.** Only `blind_statements_A.md` (md5 80b337dc31c1cb8df4f7189b2fcbbf72, opened 22 December 2026, 03:44 PT). No other file of this folder was opened, none of the forbidden files, no git history; `blind_hints_A.md` was not opened. The results on "diameter" that the statements allow to quote are in a folder that I may not read; they are **not used**. **Level 1 for every claim.** First version with all proofs: 04:20 PT. The proof of Lemma 7.1 was completed at 04:23 PT (int γ need not be convex). Final version: 05:10 PT. Code: `code_blind_A/`.
 
 ## 0. Verdicts
 
@@ -16,15 +16,15 @@ Curated by Paata Ivanisvili
 
 *Remark on "in particular" in (b).* E R_n² ≤ C_ηn² alone gives only Cov(h_n,R_n) = O(n²√(log n)), so an error O(n²√(log n)) in the variance. One needs in addition Cov(h_n,R_n) = O_η(n²). This is true and is proved in 5.6. I recommend to add it to the statement.
 
-## 1. Heuristic and numbers (done before the proofs)
+## 1. Heuristic and numbers (done before the proofs were written)
 
 **1.1 Sign and size.** Near a critical point write g = a₀J₀(r)+2ReΣ_{k≥2}a_kJ_k(r)e^{ikθ} (a₁ = 0). A nodal oval around this point has length ≤ 2πj+η if and only if, up to higher order, Σ_{k≥2}w_k|a_k/a₀|² ≤ η, where w_k ≈ k²J_k(j)² decays like k^{−2k}. So for small η the conditions are a_k ≈ 0 for 1 ≤ k ≤ K, where w_K ≈ η, and the modes k > K are free. By Kac–Rice the density of such points is proportional to ∫|a₀|^{2K}p(a₀,0,…,0)da₀, p = the density of (a₀,…,a_K) in ℝ^{2K+1}. If we add √x·(ξ₁cos y₁+ξ₂sin y₁) with independent standard Gaussians ξ₁, ξ₂, the covariance of the even modes gets a rank one perturbation x·ee^T with |e|² = K+1, e₀ = 1, and that of the odd modes one with |e′|² = K (K even). This gives
  ν(x)/ν(0) = (1+x(K+1))^K/(1+xK)^{K+1} = 1 − ½K(K+1)x² + O(x³).
 It is < 1 for all x > 0 by Jensen's inequality, since 1+xK = 1/(K+1)·1+K/(K+1)·(1+x(K+1)). As E(ξ₁²+ξ₂²)² = 8, the coefficient of T⁴ is −K(K+1)/16, so **b_η ≈ −K(K+1)/6·ν_η(0)**. The term of order x vanishes; this is Berry's cancellation. The mechanism: the wave feeds the forbidden modes 1, …, K, which costs more than the gain from a larger a₀.
 
-**1.2 Two tests of the definition of b on known cases.** (i) *All critical points:* the weight is |a₀²−|a₂|²| without an oval condition, and (10.2) below gives b = −1/(72√3π), 576b² = 1/(27π²). (ii) *Nodal length:* the density of the length of {g+T cos(y₁+φ) = 0} is E_φ[(2π)^{−1/2}e^{−T²cos²φ/2}·½√π·₁F₁(−½;1;−T²sin²φ)] = (1/(2√2))(1−T⁴/128+O(T⁶)), so b = −1/(96√2). Both are the known coefficients of h_n/n(n+1), including the sign (Section 12).
+**1.2 Two tests of the definition of b on known cases.** (i) *All critical points:* the weight is |a₀²−|a₂|²| without an oval condition, and (10.2) below gives b = −1/(72√3π), 576b² = 1/(27π²). (ii) *Nodal length:* the density of the length of {g+T cos(y₁+φ) = 0} is E_φ[(2π)^{−1/2}e^{−T²cos²φ/2}·½√π·₁F₁(−½;1;−T²sin²φ)] = (1/(2√2))(1−T⁴/128+O(T⁶)), so b = −1/(96√2). For f_n this gives the fourth chaos terms −n(n+1)/(72√3π)·∫H₄(f_n) and −(n(n+1))^{1/2}/(96√2)·∫H₄(f_n), which are the known ones, including the sign (Section 12).
 
-**1.3 Numbers.** (i) `model_b.py`: b_η/ν_η(0) in the quadratic model. (ii) `direct_b.py`: with the true length of the oval. (iii) `kacrice_T.py`: ν_η(T) from the Kac–Rice formula (8.1) by plain Monte Carlo. (iv) `grid_plane.py`: ν_η(T) straight from the definition: sums of 300 plane waves on a grid, all nodal domains found and measured, no local expansion. Standard errors in brackets.
+**1.3 Numbers.** Standard errors in brackets. (i) `model_b.py`: b_η/ν_η(0) in the quadratic model. (ii) `direct_b.py`: with the true length of the oval.
 
 | η | 2 | 1 | 0.5 | 0.1 | 10⁻² | 10⁻⁴ | 10⁻⁸ | 10⁻¹⁶ | 10⁻²⁴ |
 |---|---|---|---|---|---|---|---|---|---|
@@ -32,13 +32,15 @@ It is < 1 for all x > 0 by Jensen's inequality, since 1+xK = 1/(K+1)·1+K/(K+1)�
 | b_η/ν_η(0), model | −0.58 | −1.04 | −1.57 | −2.72 | −3.77 | −6.91 | −12.6 | −27.2 | −45.5 |
 | b_η/ν_η(0), true length | −1.32(8) | −1.47(5) | −1.81(3) | −2.77(3) | −3.79(2) | −6.87(2) | | | |
 
+(iii) ν_η(T) from the Kac–Rice formula (8.1) by Monte Carlo (`kacrice_T.py`, `kacrice_precise.py`, `density_check.py kacrice`). (iv) ν_η(T) straight from the definition (`grid_plane.py`, `density_check.py grid`): sums of plane waves on a grid, all nodal domains found and measured, no formula of this report used.
+
 | | η = 0.5 | η = 1 | η = 2 |
 |---|---|---|---|
-| ν_η(0), Kac–Rice / grid | 3.16(9)·10⁻⁴ / 3.01(4)·10⁻⁴ | 1.100(12)·10⁻³ / 1.075(9)·10⁻³ | 2.38(2)·10⁻³ / 2.32(2)·10⁻³ |
+| ν_η(0), Kac–Rice / grid | 3.07(2)·10⁻⁴ / 3.06(2)·10⁻⁴ | 1.082(6)·10⁻³ / 1.083(5)·10⁻³ | 2.34(1)·10⁻³ / 2.332(8)·10⁻³ |
 | ν_η(0.7)/ν_η(0), Kac–Rice / grid | 0.894(38) / 0.904(19) | 0.909(12) / 0.909(11) | 0.909(7) / 0.919(8) |
 | ν_η(1)/ν_η(0), Kac–Rice / grid | 0.679(25) / 0.687(17) | 0.720(9) / 0.723(11) | 0.750(9) / 0.747(9) |
 
-So b_η < 0 is confirmed by a simulation that is independent of all formulas. (v) `sphere_slope.py`: 400 random spherical harmonics of degree n = 50; regression of N_η(f_n) on h_n. The slope divided by the density of short components is −1.01(19), −0.65(11), −0.58(8) for η = 0.5, 1, 2. It tends to b_η/ν_η(0) only at the rate 1/log n; the exact value for n = 50 (`slope_prediction.py`) is −0.70(1), −0.57(2), −0.54(3). This agrees and tests (b).
+So the decrease of ν_η(T) in T is also seen in a simulation that does not use the theory. (v) `sphere_slope.py`: 400 random spherical harmonics of degree n = 50; regression of N_η(f_n) on h_n. The slope divided by the density of short components is −1.01(19), −0.65(11), −0.58(8) for η = 0.5, 1, 2. It tends to b_η/ν_η(0) only at the rate 1/log n; the value predicted for n = 50 by the exact formula for Cov(N_η,h_n) (`slope_prediction.py`) is −0.70(1), −0.57(2), −0.54(3). This agrees and tests (b). (vi) `check_correlations.py`: test of (5.1) with all phases; the error times r^{3/2} is between 8 and 13 for |k|, |l| ≤ 3 and r from 42 to 1345.
 
 ## 2. Local coordinates
 

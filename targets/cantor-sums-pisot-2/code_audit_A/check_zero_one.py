@@ -52,20 +52,31 @@ for q,lams in((5,(3.42885,1.,5.)),(6,(2.11,)),(7,(1.63,))):
         for N,M in((11,6),(15,8),(19,11),(25,14)):
             s,e=outer(a,1/q,l,N,M);r.append(f'({N},{M}): {(e-s).max():.4f} [{len(s)} comp., measure {(e-s).sum():.4f}]')
         print(f'C. q={q} lam={l}: longest component '+'; '.join(r))
-for q in(5,6,7):
+# the merging routine against direct enumeration of all 2^(N+M) intervals
+def left(r,k):
+    p=np.zeros(1)
+    for j in range(k): p=np.concatenate([p,p+(1-r)*r**j])
+    return p
+for q,l,N,M in((5,3.42885,14,7),(7,1.63,14,7),(6,1.8514,15,8)):
+    L=(left(a,N)[:,None]+l*left(1/q,M)[None,:]).ravel();L.sort();R=L+a**N+l*q**-M
+    br=np.nonzero(L[1:]>R[:-1])[0];st=np.concatenate([[L[0]],L[br+1]]);en=np.concatenate([R[br],[R[-1]]])
+    s,e=outer(a,1/q,l,N,M)
+    print(f'C. direct enumeration, q={q} lam={l} ({N},{M}): components {len(st)} / {len(s)}, longest {(en-st).max():.6f} / {(e-s).max():.6f}, measure {(en-st).sum():.6f} / {(e-s).sum():.6f}')
+# the grids of the constructor (65 scalings for q=5, 49 for q=6,7) and a second grid for q=6,7
+for q,K,N,M in((5,65,15,8),(6,49,15,8),(7,49,16,8),(6,65,15,8),(6,65,16,8),(7,65,16,8)):
     v=[]
-    for l in np.exp(np.linspace(0,math.log(q),65)):
-        s,e=outer(a,1/q,l,15,8);v.append(((e-s).max(),l))
-    print(f'C. q={q}: smallest longest component over 65 scalings in [1,{q}], level (15,8): {min(v)[0]:.4f} at lam = {min(v)[1]:.4f}')
-
-for q,l in((6,2.10974),(6,1.8514),(7,1.62658),(7,2.2046)):
-    e=outer(a,1/q,l,15,8); print(f'C. q={q} lam={l}, level (15,8): longest component {(e[1]-e[0]).max():.4f}')
+    for l in np.exp(np.linspace(0,math.log(q),K)):
+        s,e=outer(a,1/q,l,N,M);v.append(((e-s).max(),l,len(s)))
+    w=min(v);print(f'C. q={q}: smallest longest component over {K} scalings in [1,{q}], level ({N},{M}): {w[0]:.4f} at lam = {w[1]:.5f} ({w[2]} components)')
 # D: data of the table in Section 5.2: thickness products and Pisot property
 def pis(p):
     r=np.roots(p); r=r[np.argsort(-abs(r))]; return r[0].real, abs(r[1:]).max() if len(r)>1 else 0
 P={'1+sqrt2':[1,-2,-1],'x^3-4x^2-x-4':[1,-4,-1,-4],'(3+sqrt5)/2':[1,-3,1],'x^3-3x^2-2x-1':[1,-3,-2,-1],'x^3-3x^2+x-1':[1,-3,1,-1],'(3+sqrt13)/2':[1,-3,-1]}
 for u,v in(('1+sqrt2','x^3-4x^2-x-4'),('(3+sqrt5)/2','x^3-3x^2-2x-1'),('x^3-3x^2+x-1','(3+sqrt13)/2')):
     (x,mx),(y,my)=pis(P[u]),pis(P[v]); print(f'D. {u} = {x:.5f} (other roots <= {mx:.3f}), {v}: {y:.5f} (<= {my:.3f}); product of thicknesses {1/((x-2)*(y-2)):.4f}; log ratio {math.log(y)/math.log(x):.6f}')
+for x,y,n in((1/.2826,1/.3755,'control, no Pisot numbers'),(1/.40,None,'a=0.40'),(1/.42,None,'a=0.42'),(1/.35,None,'a=0.35')):
+    y=y or 2+1.006378/(x-2)
+    print(f'D. ({x:.5f}, {y:.5f}) [{n}]: product of thicknesses {1/((x-2)*(y-2)):.4f}; log ratio {math.log(y)/math.log(x):.5f}')
 print('D. rational model for (1+sqrt2,5): b~/b - 1 = %.2e'%(5*(math.sqrt(2)-1)**(42/23)-1))
 # E: Corollary 4, last paragraph: 1/(p-1)+1/(q-1) < 1 iff (p-2)(q-2) > 1, and it holds for all p != q, p,q >= 3
 print('E. equivalence for 3 <= p,q <= 60:',all((Fr(1,p-1)+Fr(1,q-1)<1)==((p-2)*(q-2)>1) for p in range(3,61) for q in range(3,61)),

@@ -48,7 +48,7 @@
 \keywords{Harmonic function, nodal set, boundary singular set, $C^1$ domain, Lipschitz domain, square Dini condition, rectifiability, doubling index, Reifenberg theorem}
 
 \begin{abstract}
-Let $h$ be a nonzero harmonic function in a domain of $\mathbb R^d$, $d\ge3$, that vanishes on an open piece of the boundary, and let $\mathcal Z(h)$ be the set of the points of this piece near which $h$ changes sign. For $C^{1,\mathrm{Dini}}$ domains it is known that $\mathcal Z(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional measure. Gallegos asked whether the dimension of $\mathcal Z(h)$ is at most $d-2$ for Lipschitz domains with small constant, and whether $\mathcal Z(h)$ is $(d-2)$-rectifiable. Both answers are negative. For every small $\tau$ there are domains with Lipschitz constant $\tau$ for which $\mathcal Z(h)$ has Hausdorff dimension at least $d-2+c\tau^2$. For every modulus of continuity $\omega$ with $\int_0\omega(r)^2\frac{dr}r=\infty$ and $\omega(r)/r$ nonincreasing there are $C^1$ domains, with a normal of modulus of continuity $\omega$, for which $\mathcal Z(h)$ is not of $\sigma$-finite $(d-2)$-dimensional measure. For functions with bounded doubling index these results are sharp: if $\int_0\omega(r)^2\frac{dr}r<\infty$, then $\mathcal Z(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional measure, and if the Lipschitz constant $\tau$ is small, then the Minkowski dimension of $\mathcal Z(h)$ is at most $d-2+C\tau^2$. The squares appear because a small change of the boundary moves and turns $\mathcal Z(h)$ to first order, but changes its measure to second order only.
+Let $h$ be a nonzero harmonic function in a domain of $\mathbb R^d$, $d\ge3$, that vanishes on an open piece of the boundary, and let $\mathcal Z(h)$ be the set of the points of this piece near which $h$ changes sign. For $C^{1,\mathrm{Dini}}$ domains it is known that $\mathcal Z(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional measure. Gallegos asked whether the dimension of $\mathcal Z(h)$ is at most $d-2$ for Lipschitz domains with small constant, and whether $\mathcal Z(h)$ is $(d-2)$-rectifiable. Both answers are negative. For every small $\tau$ there are domains with Lipschitz constant at most $\tau$ for which $\mathcal Z(h)$ has Hausdorff dimension at least $d-2+c\tau^2$. For every modulus of continuity $\omega$ with $\int_0\omega(r)^2\frac{dr}r=\infty$ and $\omega(r)/r$ nonincreasing there are $C^1$ domains, with a normal of modulus of continuity $\omega$, for which $\mathcal Z(h)$ is not of $\sigma$-finite $(d-2)$-dimensional measure. For functions with bounded doubling index these results are sharp: if $\int_0\omega(r)^2\frac{dr}r<\infty$, then $\mathcal Z(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional measure, and if the Lipschitz constant $\tau$ is small, then the Minkowski dimension of $\mathcal Z(h)$ is at most $d-2+C\tau^2$. The squares appear because a small change of the boundary moves and turns $\mathcal Z(h)$ to first order, but changes its measure to second order only.
 \end{abstract}
 
 \maketitle
@@ -96,7 +96,7 @@ Let $d\ge3$, let $\Omega$, $f$, $h$ be as in \eqref{eq:dom}, let $f\in C^1$, and
 \int_0^1\omega(r)^2\,\frac{dr}r<\infty .
 \end{equation}
 \begin{enumerate}
-\item[(a)] If $S(h)<\infty$, then there is $C<\infty$ with $\cN(\cZ(h)\cap B_{1/8},t)\le C\,t^{-(d-2)}$ for $0<t<1$. In particular $\cH^{d-2}(\cZ(h)\cap B_{1/8})<\infty$. Moreover $\cZ(h)\cap B_{1/8}$ is $(d-2)$-rectifiable.
+\item[(a)] If $S(h)<\infty$, then $\cN(\cZ(h)\cap B_{1/8},t)\le C\,t^{-(d-2)}$ for $0<t<1$, with a constant $C$ that depends only on $d$, $\omega$ and $S(h)$. In particular $\cH^{d-2}(\cZ(h)\cap B_{1/8})<\infty$. Moreover $\cZ(h)\cap B_{1/8}$ is $(d-2)$-rectifiable.
 \item[(b)] Let $\cB(h)$ be the set of all $p\in\partial\Omega\cap B_{1/4}$ with $\sup_{0<r<1/16}N_h(p,r)=\infty$. This set is relatively closed in $\partial\Omega\cap B_{1/4}$. Every point of $\cZ(h)\setminus\cB(h)$ has a neighbourhood $U$ such that $\cZ(h)\cap U$ has finite $\cH^{d-2}$ measure and is $(d-2)$-rectifiable. So $\cZ(h)\setminus\cB(h)$ is $(d-2)$-rectifiable and of $\sigma$-finite $\cH^{d-2}$ measure.
 \end{enumerate}
 \end{theorem}
@@ -108,7 +108,7 @@ Let $d\ge3$. For every $\Lambda<\infty$ there are $\tau_\Lambda>0$ and $C_\Lambd
 \]
 \end{theorem}
 
-For given $h$ and $r_0$ the numbers $N_h(p,r_0)$ are bounded, by continuity. So the hypothesis is that $\tau$ is small compared with their bound.
+For given $h$ and $r_0$ the numbers $N_h(p,r_0)$ are bounded, by continuity. The hypothesis is that $\tau$ is small, depending on this bound.
 
 \begin{corollary}\label{cor:equiv}
 Let $d\ge3$, and let $\omega$ be a modulus of continuity for which $\omega(r)/r$ is nonincreasing. The following statements are equivalent.
@@ -125,22 +125,22 @@ The two regimes are covered by one estimate. If $f\in C^1$, $\nabla f$ has the m
 \begin{equation}\label{eq:allC1}
 \cN\bigl(\cZ(h)\cap B_{1/8},t\bigr)\le C\,t^{-(d-2)}\exp\Bigl(C\int_t^1\omega(r)^2\,\frac{dr}r\Bigr)\qquad(0<t<1)
 \end{equation}
-with a constant $C$ that does not depend on $t$, see Section~\ref{ss:allC1}. This is sharp up to the constants, see Remark~\ref{rem:sharpall}.
+with a constant $C$ that depends only on $d$, $\omega$ and $S(h)$, see Section~\ref{ss:allC1}. This is sharp up to the constants, see Remark~\ref{rem:sharpall}.
 
 As far as we know, all these results are new, except for the case of $C^{1,\mathrm{Dini}}$ domains in Theorem~\ref{thm:square}.
 
 \subsection{The doubling index}\label{ss:index}
-For $C^{1,\mathrm{Dini}}$ domains $S(h)$ is finite \cite{AE,KN}. In general this is not true for $d\ge3$: there are $C^1$ domains, with arbitrarily small Lipschitz constant, and functions $h$ with $N_h(0,r)\to\infty$ as $r\to0$ \cite[Theorem~1]{C1}. On the other hand, $S(h)<\infty$ holds for all $h$ if $\limsup_{r\to0}\omega(r)\log\frac1r$ is smaller than an absolute constant \cite[Corollary~4]{C1}. Such a modulus satisfies \eqref{eq:sq}, so for it Theorem~\ref{thm:square}(a) holds without a hypothesis on $h$. Some other classes of Lipschitz domains in which the index is bounded are studied in \cite{C2}. For $C^1$ domains the set $\cB(h)$ is contained in $\cZ(h)$ and its upper Minkowski dimension is at most $d-2$ \cite[Corollary~6]{C1}.
+For $C^{1,\mathrm{Dini}}$ domains $S(h)$ is finite \cite{AE,KN}. In general this is not true for $d\ge3$: there are $C^1$ domains, with arbitrarily small Lipschitz constant, and functions $h$ with $N_h(0,r)\to\infty$ as $r\to0$ \cite[Theorem~1]{C1}. On the other hand, $S(h)<\infty$ holds for all $h$ if $\limsup_{r\to0}\omega(r)\log\frac1r$ is smaller than an absolute constant \cite[Corollary~4]{C1}. Such a modulus satisfies \eqref{eq:sq}, so for it Theorem~\ref{thm:square}(a) holds without a hypothesis on $h$. The index is also bounded for several classes of Lipschitz domains with conical boundary points \cite{C2}. For $C^1$ domains the set $\cB(h)$ is contained in $\cZ(h)$ and its upper Minkowski dimension is at most $d-2$ \cite[Corollary~6]{C1}.
 
 \subsection{Earlier results}\label{ss:earlier}
-Let $\cS(h)$ be the set of the points of $\partial\Omega\cap B_{1/4}$ at which $\nabla h$ vanishes. (If $\nabla h$ is not continuous up to the boundary, this has to be made precise.) Lin \cite{Lin} proved that $\dim_{\cH}\cS(h)\le d-2$ for $C^{1,1}$ domains, Adolfsson and Escauriaza \cite{AE} for $C^{1,\mathrm{Dini}}$ domains and McCurdy \cite{Mc} for convex domains. For $C^{1,\mathrm{Dini}}$ domains Kenig and Zhao \cite[Theorem~1.1]{KZ1} proved that $\cS(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional Minkowski content; they also treat the set where $h=|\nabla h|=0$ inside the domain. In such domains $\cS(h)=\cZ(h)$ \cite[Proposition~1.9]{Ga}. For $\cS(h)$ the Dini condition $\int_0\omega(r)\frac{dr}r<\infty$ is sharp: for every modulus $\omega$ that violates it Kenig and Zhao \cite[Theorem~1.2]{KZ2} construct a $C^1$ domain in which the set of the boundary points where the density of harmonic measure is zero has infinite $\cH^{d-2}$ measure; at these points the gradient of the graph has a modulus of continuity between $\omega(r)$ and $\omega(4r)$. There $h$ is a Green function. It is positive, and so $\cZ(h)$ is empty. By Theorem~\ref{thm:square} the set $\cZ(h)$ behaves better than $\cS(h)$. For $C^1$ domains and for Lipschitz domains with small constant Tolsa \cite{To} proved that the normal derivative of $h$ vanishes at most on a set of surface measure zero. Cai \cite{Cai} extended the bound $d-1-\eps_1$ for $\cZ(h)$ to quasiconvex Lipschitz domains. In the interior of the domain, and for equations with continuous coefficients, Jiang and Wang \cite{JW} estimate critical and nodal sets; in the plane they give a solution with bounded doubling index whose nodal set has infinite length \cite[Proposition~A.1]{JW}.
+Let $\cS(h)$ be the set of the points of $\partial\Omega\cap B_{1/4}$ at which $\nabla h$ vanishes. (If $\nabla h$ is not continuous up to the boundary, this has to be made precise.) Lin \cite{Lin} proved that $\dim_{\cH}\cS(h)\le d-2$ for $C^{1,1}$ domains, Adolfsson and Escauriaza \cite{AE} for $C^{1,\mathrm{Dini}}$ domains and McCurdy \cite{Mc} for convex domains. For $C^{1,\mathrm{Dini}}$ domains Kenig and Zhao \cite[Theorem~1.1]{KZ1} proved that $\cS(h)$ is $(d-2)$-rectifiable and has locally finite $(d-2)$-dimensional Minkowski content; they also treat the set where $h=|\nabla h|=0$ inside the domain. In such domains $\cS(h)=\cZ(h)$ \cite[Proposition~1.9]{Ga}. For $\cS(h)$ the Dini condition $\int_0\omega(r)\frac{dr}r<\infty$ is sharp: for every modulus $\omega$ that violates it Kenig and Zhao \cite[Theorem~1.2]{KZ2} construct a $C^1$ domain in which the set of the boundary points where the density of harmonic measure is zero has infinite $\cH^{d-2}$ measure; at these points the gradient of the graph has a modulus of continuity between $\omega(r)$ and $\omega(4r)$. There $h$ is a Green function. It is positive, and so $\cZ(h)$ is empty. By Theorem~\ref{thm:square} the set $\cZ(h)$ behaves better than $\cS(h)$. For $C^1$ domains and for Lipschitz domains with small constant Tolsa \cite{To} proved that the normal derivative of $h$ vanishes at most on a set of surface measure zero. Cai \cite{Cai} extended the bound $d-1-\eps_1$ for $\cZ(h)$ to quasiconvex Lipschitz domains. If $\Omega$ is a $C^1$ domain, then $h$ can be extended across the boundary to a solution of an equation with continuous coefficients \cite[Section~4]{KZ3}, so that interior results can be used. Jiang and Wang \cite{JW} estimate nodal and critical sets of solutions with bounded doubling index. They prove that the critical set has finite $(d-2)$-dimensional measure if the coefficients are Dini continuous \cite[Theorem~1.5]{JW}, and in the plane they give a solution with continuous coefficients and bounded doubling index whose nodal set has infinite length \cite[Proposition~A.1]{JW}.
 
-That small deviations from a plane contribute to the dimension and to the measure with their squares is classical. A closed connected plane set that deviates from every line by at least the fraction $\beta$, at all of its points and at all scales, has dimension at least $1+c\beta^2$ (Bishop and Jones \cite[Theorem~1.1]{BJ}). There are $k$-quasicircles of dimension at least $1+ck^2$ (Becker and Pommerenke \cite{BP}). If, conversely, a set lies near each of its points and at all small scales within the fraction $\delta$ from a $k$-plane, its upper Minkowski dimension is at most $k+C\delta^2$ (Mattila and Vuorinen \cite[Theorem~4.16]{MV}). Square Dini conditions are known to be sufficient for finite measure in several geometric problems \cite{ABL,Tor,BGRT}, and they appear for elliptic measures in \cite{FJK}. The new point is that $\cZ(h)$ follows these rules, with the flatness of the \emph{boundary of the domain} in the place of the flatness of the set itself.
+That small deviations from a plane contribute to the dimension and to the measure with their squares is classical. A closed connected plane set that deviates from every line by at least the fraction $\beta$, at all of its points and at all scales, has dimension at least $1+c\beta^2$ (Bishop and Jones \cite[Theorem~1.1]{BJ}). There are $k$-quasicircles of dimension at least $1+ck^2$ (Becker and Pommerenke \cite{BP}). If, conversely, a set lies near each of its points and at all small scales within the fraction $\delta$ from a $k$-plane through the point, and $\delta$ is small, then its upper Minkowski dimension is at most $k+C\delta^2$ (Mattila and Vuorinen \cite[Theorem~4.16]{MV}). Square Dini conditions are known to be sufficient for finite measure and rectifiability in several geometric problems \cite{ABL,Tor,BGRT}, and they appear for elliptic measures in \cite{FJK}. The new point is that $\cZ(h)$ follows these rules, with the flatness of the \emph{boundary of the domain} in the place of the flatness of the set itself.
 
 \subsection{Ideas of the proofs}
 \emph{Theorem~\ref{thm:large}.} It is enough to treat $d=3$. We start with $h=x_1z$ in the half-space $\{z>0\}$ of $\R^3$, where $x\in\R^2$; it changes sign at the line $\{x_1=0\}$. We put a row of small bumps of width $\sigma$ and height $\tau\sigma$ on the boundary, at a distance comparable to $\sigma$ from the line. The new curve of sign changes is at a distance $\psi\approx\tau\sigma$ from the line, and $\psi$ is larger opposite to a bump than between two bumps. So the curve is longer than the line by a factor $1+c\tau^2$. Near the new curve the boundary is still flat. At a much smaller scale the curve looks like a line again, and we can repeat the construction there. The bumps of different steps have disjoint supports, so the slopes of the boundary do not add up. The lengths of all pieces of the curve grow by the factor $1+c\tau^2$ in every step. If the heights are $\tau_k\sigma_k$, the limit curve has infinite length as soon as $\sum\tau_k^2=\infty$. The main point is to control the influence of the bumps over long distances, uniformly in the number of steps.
 
-\emph{Theorems~\ref{thm:square} and \ref{thm:lip}.} Near a point $p\in\partial\Omega$ and at a scale $r$ at which $\partial\Omega$ is $\tau$-flat, $h$ differs from an odd harmonic function in a half-space by a relative error $C\tau$. So the part of $h$ of degree at most $j$, compared with the part of higher degree, satisfies a linear recursion over the dyadic scales with an error $C\tau$. It follows that the degree of $h$ at $p$ can only drop when $r$ decreases; and while the degree is equal to $m$, the distance from $h$ to the homogeneous harmonic polynomials of degree $m$ is bounded by an average of the flatness over the scales, with geometrically decreasing weights. If this distance is small at two points $p,q\in\cZ(h)$ with $|p-q|\le r$, then $q$ lies close to a $(d-2)$-plane through $p$, because a harmonic polynomial of degree $m\ge2$ that vanishes on a hyperplane depends on at least two variables. This gives a bound for the $\beta$-numbers of $\cZ(h)$ in which only the squares of the flatness enter, and we can use the discrete Reifenberg theorem of Naber and Valtorta \cite{NV,ENV} and the theorem of Azzam and Tolsa \cite{AT}. Points at which the degree drops at some scale are treated by induction on the degree. No monotone frequency function is used. The homogeneous polynomials themselves turn when the scale changes; this is a first order effect, which is not summable under condition \eqref{eq:sq}.
+\emph{Theorems~\ref{thm:square} and \ref{thm:lip}.} Near a point $p\in\partial\Omega$ and at a scale $r$ at which $\partial\Omega$ is $\tau$-flat, $h$ differs from the restriction of an odd harmonic function to a half-space by a relative error $C\tau$. So the part of $h$ of degree at most $j$, compared with the part of higher degree, satisfies a linear recursion over the dyadic scales with an error $C\tau$. It follows that the degree of $h$ at $p$ can only drop when $r$ decreases; and while the degree is equal to $m$, the distance from $h$ to the homogeneous harmonic polynomials of degree $m$ is bounded by an average of the flatness over the scales, with geometrically decreasing weights. If this distance is small at two points $p,q\in\cZ(h)$ with $|p-q|\le r$, then $q$ lies close to a $(d-2)$-plane through $p$, because a harmonic polynomial of degree $m\ge2$ that vanishes on a hyperplane depends on at least two variables. This gives a bound for the $\beta$-numbers of $\cZ(h)$ in which only the squares of the flatness enter, and we can use the discrete Reifenberg theorem of Naber and Valtorta \cite{NV,ENV} and the theorem of Azzam and Tolsa \cite{AT}. Points at which the degree drops at some scale are treated by induction on the degree. No monotone frequency function is used. The homogeneous polynomials themselves turn when the scale changes; this is a first order effect, which is not summable under condition \eqref{eq:sq}.
 
 \subsection{Open questions}\label{ss:open}
 Let $d\ge3$. Is $S(h)$ finite for all $h$ if \eqref{eq:sq} holds? If not, is $\cH^{d-2}(\cZ(h)\cap B_{1/8})$ still finite? Does Theorem~\ref{thm:lip} hold with a constant that does not depend on the index? We know only that $\dimM\cZ(h)\le d-2+\eps(d,\tau)$ with $\eps(d,\tau)\to0$ as $\tau\to0$, for all $h$ \cite[Theorem~5]{C1}. We say nothing about equations with variable coefficients.
@@ -294,7 +294,7 @@ In the situation of Lemma~\textup{\ref{l:dist}} let $t\in\cD_R$ and $\sum_{s\in\
 \]
 \end{lemma}
 \begin{proof}
-By the Cauchy--Schwarz inequality $\bigl(\sum_s\min(\frac rs,\frac sr)^\alpha\theta(s)\bigr)^2\le C\sum_s\min(\frac rs,\frac sr)^\alpha\theta(s)^2$. The sum of the right side over $r\ge r_2$ is at most $C\sum_{s\in\cD_R}\min(1,\frac s{r_2})^\alpha\theta(s)^2$. The terms with $s\ge t$ contribute at most $C\tau_m^2$. For $s<t\le r_2$ we use $\theta(s)\le\theta(t)\le\tau_m$ and sum a geometric series.
+The first two terms in Lemma~\ref{l:dist} give geometric series. By the Cauchy--Schwarz inequality $\bigl(\sum_s\min(\frac rs,\frac sr)^\alpha\theta(s)\bigr)^2\le C\sum_s\min(\frac rs,\frac sr)^\alpha\theta(s)^2$. The sum of the right side over $r\ge r_2$ is at most $C\sum_{s\in\cD_R}\min(1,\frac s{r_2})^\alpha\theta(s)^2$. The terms with $s\ge t$ contribute at most $C\tau_m^2$. For $s<t\le r_2$ we use $\theta(s)\le\theta(t)\le\tau_m$ and sum a geometric series.
 \end{proof}
 
 \begin{lemma}[one sign]\label{l:sign}
@@ -463,10 +463,10 @@ Let $\Omega,f,h$ be as in \eqref{eq:dom}, let $f\in C^1$, and let $\nabla f$ hav
 \end{equation}
 
 \begin{lemma}\label{l:local}
-Let $p_0\in\partial\Omega\cap B_{1/4}$ and $\sup_{0<r<1/16}N_h(p_0,r)<\infty$. There are $J$ and $K$ such that for every $\tau_*\in(0,\frac1{100}]$ there is $R>0$ with $B(p_0,3R)\subset B_{1/4}$, $\theta(R)\le\tau_*$, for which \textup{(F$_J$)} holds for $(p_0,R)$. Moreover $\sup\{N_h(p,r):p\in\partial\Omega\cap B(p_0,R),0<r<\frac1{16}\}<\infty$.
+Let $p_0\in\partial\Omega\cap B_{1/4}$ and $\sup_{0<r<1/16}N_h(p_0,r)<\infty$. There are $J$ and $K$ such that for every $\tau_*\in(0,\frac1{100}]$ there is $R>0$ with $B(p_0,3R)\subset B_{1/4}$, $\theta(R)\le\tau_*$, for which \textup{(F$_J$)} holds for $(p_0,R)$. Moreover $\sup\{N_h(p,r):p\in\partial\Omega\cap B(p_0,R),0<r<\frac1{16}\}<\infty$. If $S(h)<\infty$ and $|p_0|\le\frac18$, then $J$, $K$ can be chosen depending only on $d$, $S(h)$, and $R$ depending only on $d$, $\omega$, $S(h)$, $\tau_*$.
 \end{lemma}
 \begin{proof}
-Let $\Lambda=1+\sup_{0<r<1/16}N_h(p_0,r)$ and take $J,K,\tau_1$ from Lemma~\ref{l:prop}. Choose $R'\le\frac1{32}$ such that $\theta(R')=2\omega(4R')\le\min(\tau_1,\tau_*)$. Since $N_h(\cdot,R')$ is continuous on $\partial\Omega\cap B_{1/4}$, there is $R\in\cD_{R'}$ with $B(p_0,3R)\subset B_{1/4}$ and $N_h(p,R')\le\Lambda$ for $p\in\partial\Omega\cap B(p_0,R)$. By Lemma~\ref{l:C1flat} $\Omega$ is $\theta(r)$-flat in $B(p,2r)$ for these $p$ and all $r\in\cD_{R'}$. Lemma~\ref{l:prop}, applied to $p$ and $R'$, gives (F$_J$) for $(p_0,R)$. It also gives a bound for $N_h(p,r)$ for all $r\in\cD_{R'}$ and so for all $r\le R'$, since $N_h(p,r)\le N_h(p,\bar r)+N_h(p,\frac{\bar r}2)$ for $\frac{\bar r}2\le r\le\bar r$. For $R'\le r<\frac1{16}$ the index is bounded because $H_h(p,R')$ has a positive minimum over $p\in\partial\Omega\cap\overline{B(p_0,R)}$.
+Let $\Lambda=1+\sup_{0<r<1/16}N_h(p_0,r)$ and take $J,K,\tau_1$ from Lemma~\ref{l:prop}. Choose $R'\le\frac1{32}$ such that $\theta(R')=2\omega(4R')\le\min(\tau_1,\tau_*)$. Since $N_h(\cdot,R')$ is continuous on $\partial\Omega\cap B_{1/4}$, there is $R\in\cD_{R'}$ with $B(p_0,3R)\subset B_{1/4}$ and $N_h(p,R')\le\Lambda$ for $p\in\partial\Omega\cap B(p_0,R)$. By Lemma~\ref{l:C1flat} $\Omega$ is $\theta(r)$-flat in $B(p,2r)$ for these $p$ and all $r\in\cD_{R'}$. Lemma~\ref{l:prop}, applied to $p$ and $R'$, gives (F$_J$) for $(p_0,R)$. It also gives a bound for $N_h(p,r)$ for all $r\in\cD_{R'}$ and so for all $r\le R'$, since $N_h(p,r)\le N_h(p,\bar r)+N_h(p,\frac{\bar r}2)$ for $\frac{\bar r}2\le r\le\bar r$. For $R'\le r<\frac1{16}$ the index is bounded because $H_h(p,R')$ has a positive minimum over $p\in\partial\Omega\cap\overline{B(p_0,R)}$. If $S(h)<\infty$, we take $\Lambda=1+S(h)$ instead. Then $N_h(p,R')\le\Lambda$ for all $p\in\partial\Omega\cap B_{1/4}$, and for $|p_0|\le\frac18$ we can take $R=\frac{R'}8$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:square}: finite measure}
@@ -474,7 +474,7 @@ Let \eqref{eq:sq} hold. The last statement of Lemma~\ref{l:local} shows that $\c
 \begin{equation}\label{eq:locN}
 \cN\bigl(\cZ(h)\cap B(p_0,\kappa_JR),t\bigr)\le A_J\Bigl(\frac Rt\Bigr)^{d-2}\qquad(t\in\cD_R).
 \end{equation}
-Since $\cN(E,t)$ is nonincreasing in $t$, this holds with another constant for all $t\in(0,1)$. In particular $\cH^{d-2}(\cZ(h)\cap B(p_0,\kappa_JR))<\infty$. If $S(h)<\infty$, then $\cB(h)=\varnothing$, the compact set $\partial\Omega\cap\overline{B_{1/8}}$ is covered by finitely many of the balls $B(p_0,\kappa_JR)$, and the bound in Theorem~\ref{thm:square}(a) follows.
+Since $\cN(E,t)$ is nonincreasing in $t$, this holds with another constant for all $t\in(0,1)$. In particular $\cH^{d-2}(\cZ(h)\cap B(p_0,\kappa_JR))<\infty$. If $S(h)<\infty$, then $\cB(h)=\varnothing$, and for $p_0\in\partial\Omega\cap\overline{B_{1/8}}$ the numbers $J,K,R$ depend only on $d$, $\omega$, $S(h)$. We cover $\partial\Omega\cap\overline{B_{1/8}}$ by at most $C(d)(\kappa_JR)^{-d}$ of the balls $B(p_0,\kappa_JR)$, and the bound in Theorem~\ref{thm:square}(a) follows.
 
 \subsection{Proof of Theorem~\ref{thm:square}: rectifiability}
 We use the following theorem \cite[Corollary~1.3]{AT}.
@@ -509,11 +509,11 @@ Let $\Lambda<\infty$, take $J,K,\tau_1$ from Lemma~\ref{l:prop} and $\tau_J^*,A$
 The set $\partial\Omega\cap\overline{B_{1/8}}$ is covered by finitely many of the balls $B(x,\kappa_Jr_0)$. So the theorem holds with $C_\Lambda=2A$. \qed
 
 \subsection{The estimate \texorpdfstring{\eqref{eq:allC1}}{for all C1 domains}}\label{ss:allC1}
-Let $f\in C^1$, let $\nabla f$ have the modulus of continuity $\omega$, and let $S(h)<\infty$. By Lemma~\ref{l:local} every $p_0\in\partial\Omega\cap\overline{B_{1/8}}$ has a ball $B(p_0,R)$ such that (F$_J$) holds for $(p_0,R)$ and $\theta\le\tau_J^*$. By Proposition~\ref{p:iter} and \eqref{eq:thetaC1}
+Let $f\in C^1$, let $\nabla f$ have the modulus of continuity $\omega$, and let $S(h)<\infty$. By Lemma~\ref{l:local} there are $J,K,R$, depending only on $d$, $\omega$, $S(h)$, such that (F$_J$) holds for $(p_0,R)$ and $\theta\le\tau_J^*$, for every $p_0\in\partial\Omega\cap\overline{B_{1/8}}$. By Proposition~\ref{p:iter} and \eqref{eq:thetaC1}
 \[
 \cN\bigl(\cZ(h)\cap B(p_0,\kappa_JR),t\bigr)\le A\Bigl(\frac Rt\Bigr)^{d-2}\exp\Bigl(\frac{4A}{\log2}\int_{4t}^{8R}\omega(s)^2\,\frac{ds}s\Bigr)\qquad(t\in\cD_R).
 \]
-A finite covering of $\partial\Omega\cap\overline{B_{1/8}}$ gives \eqref{eq:allC1}.
+As in the proof of Theorem~\ref{thm:square}(a) a covering of $\partial\Omega\cap\overline{B_{1/8}}$ gives \eqref{eq:allC1}.
 
 \section{Large sets: the construction}\label{s:constr}
 
@@ -557,7 +557,7 @@ be its harmonic measure in the half-space. We use three facts.
 If $u$ is harmonic in $B^+(p,r)$ and continuous with $u=0$ on $\{z=0\}$, its odd extension in $z$ is harmonic in $B((p,0),r)$. Interior estimates for derivatives are applied to this extension.
 
 \subsection{The induction hypothesis}\label{ss:ind}
-We construct functions $f_k$, $h_k$ and curves $\Gamma_k$, $k=0,1,2,\dots$, with the property (H$_k$) below.
+We construct functions $f_k$, $h_k$ and curves $\Gamma_k$, $k=0,1,2,\dots$, one after the other, with the property (H$_k$) below. So (H$_j$) for $j<k$ can be used together with (H$_k$).
 Let $\eta_0=0$ and $\eta_{k+1}=C_7\bigl(\frac{\eta_k}\lambda+\tau_k\bigr)$, where $C_7$ is an absolute constant that is found in Section~\ref{ss:step}. If $\lambda\ge4C_7^2$, then
 \begin{equation}\label{eq:eta}
 \eta_k\le C_7\sum_{j<k}\lambda^{-(k-1-j)/2}\,\tau_j\le2C_7\tau_* .
@@ -628,7 +628,7 @@ Let (H$_k$) hold. If $\tau_k=0$, put $\varphi_k=0$, $f_{k+1}=f_k$, $h_{k+1}=h_k$
 \[
 q_i=p_i+2\sigma_k\bn_k(p_i),\qquad\varphi_k(x)=\tau_k\sigma_k\sum_{i\in\Z}B\Bigl(\frac{x-q_i}{\sigma_k}\Bigr),\qquad f_{k+1}=f_k+\varphi_k .
 \]
-By \eqref{eq:locg} $\Gamma_k$ is very close to the line $p_i+a_k(p_i)^\perp$ in $B_2(p_i,10\sigma_k)$. So the discs $B_2(q_i,\frac35\sigma_k)$ are disjoint, they lie in $\Gamma_k^{(2.7\sigma_k)}$, where $f_k=0$, they have distance at least $1.3\sigma_k$ from $\Gamma_k$, and $|p-q_i|\ge1.95\sigma_k$ for all $p\in\Gamma_k$. For $|x-q_i|\le\frac35\sigma_k$ and $0<z\le\frac1{10}\sigma_k$
+By \eqref{eq:locg} $\Gamma_k$ is very close to the line $p_i+a_k(p_i)^\perp$ in $B_2(p_i,10\sigma_k)$. So the discs $B_2(q_i,\frac35\sigma_k)$ are disjoint, they lie in $\Gamma_k^{(2.7\sigma_k)}$, where $f_k=0$, they have distance at least $1.3\sigma_k$ from $\Gamma_k$, and $|p-q_i|\ge1.95\sigma_k$ for all $p\in\Gamma_k$. We call the part of the graph of $f_{k+1}$ over the disc $\{|x-q_i|\le\frac12\sigma_k\}$ the $i$-th bump. For $|x-q_i|\le\frac35\sigma_k$ and $0<z\le\frac1{10}\sigma_k$
 \begin{equation}\label{eq:onbump}
 A_k(p_i)\sigma_kz\le h_k(x,z)\le3A_k(p_i)\sigma_kz ,
 \end{equation}
@@ -640,11 +640,11 @@ because $a_k(p_i)\cdot(x-p_i)\in A_k(p_i)[1.4\sigma_k,2.6\sigma_k]$ and $|\cE(x,
 \end{equation}
 The function $h_{k+1}\in C(\overline{D_{k+1}})$ is harmonic in $D_{k+1}$ and zero on $\partial D_{k+1}$.
 
-\emph{Estimate near the curve.} Let $\omega_i$ be the harmonic measure of the disc $B_2(q_i,\frac35\sigma_k)$ in the half-space. By (a), $\omega_i\ge\frac12$ on the $i$-th bump. By Lemma~\ref{l:max}
+\emph{Estimate near the curve.} Let $\omega_i$ be the harmonic measure of the disc $B_2(q_i,\frac35\sigma_k)$ in the half-space. By (a), $\omega_i\ge\frac12$ on the $i$-th bump. By (c) the sum in the next line is bounded. By Lemma~\ref{l:max}
 \[
 w_k\le6\,\tau_k\sigma_k^2\sum_iA_k(p_i)\,\omega_i\qquad\text{in }D_{k+1}.
 \]
-Let $p\in\Gamma_k$, $A=A_k(p)$, $y=(x,z)$, $z>0$, $|y-(p,0)|\le0.7\sigma_k$. Then $|y-(q_i,0)|\ge1.25\sigma_k$ for all $i$, so $\omega_i(y)\le C\sigma_k^2z|y-(q_i,0)|^{-3}$ by (b). If $|p_i-p|\ge\frac15b\sigma_k$, then $|y-(q_i,0)|\ge\frac12|p_i-p|$, since $b\ge40$. By Lemma~\ref{l:sum}
+Let $p\in\Gamma_k$, $A=A_k(p)$, $y=(x,z)$, $z>0$, $|y-(p,0)|\le0.7\sigma_k$. Then $|y-(q_i,0)|\ge1.25\sigma_k$ for all $i$, so $\omega_i(y)\le C\sigma_k^2z|y-(q_i,0)|^{-3}$ by (b). If $|p_i-p|\ge\frac15b\sigma_k$, then $|y-(q_i,0)|\ge\frac12|p_i-p|$, since $b\ge40$. If there is an index with $|p_i-p|<\frac15b\sigma_k$, then $A_k(p_i)\le1.1A$ by (L2), and $\omega_i(y)\le Cz/\sigma_k$. By Lemma~\ref{l:sum}
 \begin{equation}\label{eq:wloc}
 0\le w_k(y)\le C\tau_kA\sigma_kz ,
 \end{equation}
@@ -709,7 +709,7 @@ w\ge A\tau\sigma^2\,v\qquad\text{in }D_{k+1}\cap B((p_i,0),5\sigma).
 \end{equation}
 It is enough to check this on the boundary. On the sphere and on the flat part of $\partial D_{k+1}$ we have $v=0\le w$. On the bump $w=h_k(x,\varphi_k(x))\ge A\sigma\varphi_k(x)$ by \eqref{eq:onbump}. If $|x-q_i|\le\frac\sigma4$, then $\varphi_k(x)=\tau\sigma$ and $w\ge A\tau\sigma^2\ge A\tau\sigma^2v$. If $\frac\sigma4\le|x-q_i|\le\frac\sigma2$, then $A\tau\sigma^2v\le4A\tau\sigma\varphi_k(x)\le A\sigma\varphi_k(x)\le w$. This proves \eqref{eq:lower}, and so $\partial_zw(p_i,0)\ge c_2A\tau\sigma$. By \eqref{eq:wder}, \eqref{eq:psi} $\partial_zw(p_i+\psi\bn,0)\ge c_2A\tau\sigma-C\tau^2A\sigma\ge\frac12c_2A\tau\sigma$. At this point $g_k=\partial_zw$, and $g_k(p_i+\psi\bn)\le1.1A\psi$ by \eqref{eq:locg}. So $\psi(p_i)\ge\frac{c_2}{2.2}\tau\sigma$.
 
-\emph{Step 2: $\psi(m_i)\le\frac12c_1\tau\sigma$ for $m_i=\gamma_k((i+\frac12)b\sigma)$.} By (L1) $|m_i-p_j|\ge\frac15b\sigma$ for all $j$. By \eqref{eq:wmid} for $p=m_i$, $\partial_zw(x,0)\le C(b^{-3}+\lambda^{-1})\tau A_k(m_i)\sigma$ for $|x-m_i|\le0.6\sigma$. At $x=m_i+\psi\bn$ the left side is $g_k(x)\ge\frac12A_k(m_i)\psi$. So $\psi(m_i)\le C(b^{-3}+\lambda^{-1})\tau\sigma$. We choose $b$ and then $\lambda$ so large that this is at most $\frac12c_1\tau\sigma$. Here $b$ is fixed.
+\emph{Step 2: $\psi(m_i)\le\frac12c_1\tau\sigma$ for $m_i=\gamma_k((i+\frac12)b\sigma)$.} By (L1) $|m_i-p_j|\ge\frac15b\sigma$ for all $j$. By \eqref{eq:wmid} for $p=m_i$, $\partial_zw(x,0)\le C(b^{-3}+\lambda^{-1})\tau A_k(m_i)\sigma$ for $|x-m_i|\le0.6\sigma$. At $x=m_i+\psi\bn$ the left side is $g_k(x)\ge\frac12A_k(m_i)\psi$. So $\psi(m_i)\le C(b^{-3}+\lambda^{-1})\tau\sigma$. We choose first $b$ and then $\lambda$ so large that this is at most $\frac12c_1\tau\sigma$. From now on $b$ is fixed.
 
 \emph{Step 3.} Let $\ell=\ell_k(I)\ge3b\sigma$. The arc $I$ contains at least $\frac\ell{b\sigma}-\frac32\ge\frac\ell{2b\sigma}$ of the arcs between $p_i$ and $m_i$. On each of them $\int(\psi')^2\ge(\frac12c_1\tau\sigma)^2/(\frac12b\sigma)$ by Steps 1 and 2 and the Cauchy--Schwarz inequality. So $\int_I(\psi')^2\ge\frac{c_1^2}{4b^2}\tau^2\ell$. For $u>0$ and $u+\sqrt{u^2+v^2}\le3$ we have $\sqrt{u^2+v^2}\ge u+\frac13v^2$. By \eqref{eq:length} and \eqref{eq:curv}
 \[
@@ -821,7 +821,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem{BGRT} M.~Badger, J.~T.~Gill, S.~Rohde and T.~Toro, \emph{Quasisymmetry and rectifiability of quasispheres}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{366} (2014), no.~3, 1413--1431.
 
-\bibitem{BP} J.~Becker and Ch.~Pommerenke, \emph{On the Hausdorff dimension of quasicircles}, Ann.\ Acad.\ Sci.\ Fenn.\ Ser.\ A I Math.\ \textbf{12} (1987), no.~2, 329--333.
+\bibitem{BP} J.~Becker and Ch.~Pommerenke, \emph{On the Hausdorff dimension of quasicircles}, Ann.\ Acad.\ Sci.\ Fenn.\ Ser.\ A I Math.\ \textbf{12} (1987), 329--333.
 
 \bibitem{BJ} C.~J.~Bishop and P.~W.~Jones, \emph{Wiggly sets and limit sets}, Ark.\ Mat.\ \textbf{35} (1997), no.~2, 201--224.
 
@@ -839,9 +839,11 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem{JW} W.~Jiang and J.~Wang, \emph{Geometric sets of elliptic equations with Dini coefficients}, unrefereed preprint, arXiv:2609.17224 (2026).
 
-\bibitem{KZ1} C.~Kenig and Z.~Zhao, \emph{Boundary unique continuation on $C^1$-Dini domains and the size of the singular set}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), no.~1, 1--88.
+\bibitem{KZ1} C.~Kenig and Z.~Zhao, \emph{Boundary unique continuation on $C^1$-Dini domains and the size of the singular set}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), no.~1, 1--88; correction, 373--374.
 
 \bibitem{KZ2} C.~Kenig and Z.~Zhao, \emph{Examples of non-Dini domains with large singular sets}, Adv.\ Nonlinear Stud.\ \textbf{23} (2023), no.~1, Paper No.~20220058.
+
+\bibitem{KZ3} C.~Kenig and Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{378} (2025), no.~5, 3721--3754.
 
 \bibitem{KN} I.~Kukavica and K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{126} (1998), no.~2, 441--446.
 

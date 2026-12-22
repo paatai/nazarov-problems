@@ -1,7 +1,8 @@
 # Curated by Paata Ivanisvili
 """Exact verification of the positive forms of large order (Theorem 7 of constructor_A3.md).
 
-Data (certificates_strip.json): records {s, d, l0, kappa}; s = 2H-1 odd, d > s an integer; kappa: "p,q,r" -> rational,
+Data (certificates_strip.json): records {s, d, l0, kappa, k, c}; s = 2H-1 odd, d > s an integer; k >= 0 and c > 0 integers
+(k = 0 if absent); kappa: "p,q,r" -> rational,
 0 <= p < q < r, p+q+r = H.  The form is the kernel of [I] plus the null forms of the triples:
    L = L_0 + sum kappa_t L_t,
    L_0: beta(H,0) = 1, beta(1,0) = -1;   L_t for t = (p,q,r): beta(q,p) = 1, beta(r,q) = 1, beta(r,p) = -1,
@@ -12,8 +13,8 @@ Checked, with integers and rational numbers only (standard library):
  (3) the polynomial  P(X,e) = sum_{u+v>=2} beta(u,v) r(u+v) prod_{j<v}|a_j|^2 eta^{-1} Im prod_{v<=j<u} a_j,
      a_j = X+e+j(h-j) + i eta (h-2j), e = eta^2, h = d/2, r(n) = prod_{n<=i<H} (h-i)(i-1)   ((2.10) of constructor_A.md),
      is positive at X = X_l = (l-1)(l+d-1)/4 for all integers l >= 0 and all e >= 0:
-      l >= l0: all coefficients of P(X_{l0}+X', e) are >= 0 and the constant term is > 0;
-      l <  l0: all coefficients of P(X_l, e) are >= 0 and the constant term is > 0.
+      l >= l0: all coefficients of (X'+e+c)^k P(X_{l0}+X', e) are >= 0 and the constant term is > 0;
+      l <  l0: all coefficients of (e+c)^k P(X_l, e) are >= 0 and the constant term is > 0.
 By Proposition 2.6 of constructor_A.md the pair (s,d) is positive.
 usage: python3 verify_strip.py [file]
 """
@@ -138,6 +139,27 @@ def big_p(beta, H, d, X4, bivar):
     return tot
 
 
+def times_power(p, k, c, bivar):
+    """p * (X'+e+c)^k  (or p * (e+c)^k)"""
+    for _ in range(k):
+        out = []
+        for m in range(len(p) + 1):
+            a = p[m] if m < len(p) else []
+            b = p[m - 1] if m >= 1 else []
+            row = [0] * max(len(a) + (1 if bivar and a else 0), len(b))
+            for i, x in enumerate(a):
+                row[i] += c * x
+                if bivar:
+                    row[i + 1] += x
+            for i, x in enumerate(b):
+                row[i] += x
+            out.append(row)
+        while out and not any(out[-1]):
+            out.pop()
+        p = out
+    return p
+
+
 def nonneg(p):
     return all(x >= 0 for row in p for x in row) and p[0][0] > 0
 
@@ -156,9 +178,11 @@ def verify(rec):
     assert all(u > v >= 0 and u + v <= H for u, v in beta)
     assert sum(b for (u, v), b in beta.items() if v == 0) == 0
     assert check_vertex_sum(beta, H, s)
-    assert nonneg(big_p(beta, H, d, (l0 - 1) * (l0 + d - 1), True))
+    k, c = int(rec.get("k", 0)), int(rec.get("c", 1))
+    assert k >= 0 and c > 0
+    assert nonneg(times_power(big_p(beta, H, d, (l0 - 1) * (l0 + d - 1), True), k, c, True))
     for l in range(l0):
-        assert nonneg(big_p(beta, H, d, (l - 1) * (l + d - 1), False)), "l=%d" % l
+        assert nonneg(times_power(big_p(beta, H, d, (l - 1) * (l + d - 1), False), k, c, False)), "l=%d" % l
     return len(beta)
 
 
@@ -169,8 +193,8 @@ def main():
     recs = json.load(open(fn))
     for rec in recs:
         n = verify(rec)
-        print("s=%d, d=%d (d-s=%d): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=%d, %d null forms, %d coefficients beta): OK"
-              % (rec["s"], rec["d"], rec["d"] - rec["s"], rec["l0"], len(rec["kappa"]), n), flush=True)
+        print("s=%d, d=%d (d-s=%d): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=%d, k=%d, %d null forms, %d coefficients beta): OK"
+              % (rec["s"], rec["d"], rec["d"] - rec["s"], rec["l0"], rec.get("k", 0), len(rec["kappa"]), n), flush=True)
     print("ALL %d CERTIFICATES VERIFIED" % len(recs))
 
 

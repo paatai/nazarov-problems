@@ -16,6 +16,11 @@ Started 22 December 2026, 02:36 PT. Main (and only) problem: N149 for general A 
 
 Main result: **the natural conjecture is false for multiplicity 6** (explicit J with Lukic's conditions and Λ_A(J) = ∞; explicit J′ with Λ_A(J′) < ∞ that violates them), with an elementary proof from Theorem 6 and an exact 4×4 computation; also a new counterexample to Lukic's conjecture on the circle, in the necessity direction. Then the right statement: Lukic's decomposition plus the multi-wave normal-form corrections, with the exact rule for when corrections are needed (they are not needed when all interior multiplicities are ≤ 4, nor for zeros only at 0, ±1, ±2 at third order).
 
+## Second part (04:45–05:15 PT)
+
+6. **Exact third-order gap formula.** A mean-one Floquet normal form of the periodic Szegő transfer matrices, expanded to third order, gives the gap of the image J at 2cos θ_h as 8 sin θ_h|a_h − 𝒯_h(a)| + O(A²|a_h| + A⁵), with exactly the coefficient of 𝒩_3 (so the numerically found normal form is proved). SURVIVES: Lemma 3 of the report.
+7. **The corrected criterion for bounded variation modulo a period.** Lemma 3 and Theorem 6 of the sheet turn Λ_A < ∞ into summability conditions on the local Fourier coefficients; finite-difference filters and a discrete Gagliardo–Nirenberg inequality translate them into the decomposition with 𝒩_3. Works for all multiplicities m_k ≤ 3 (interior ≤ 6, ±2 ≤ 2). SURVIVES: Theorem 3. Consequences: the natural criterion is right for interior multiplicity ≤ 4 with A(±2) ≠ 0 in this class, and wrong in both directions at every rational point for multiplicity 6 (Corollary 2).
+
 ## What is left open
 
-A proof of the corrected criterion for general J (not only for bounded variation modulo a period); even for multiplicities ≤ 4 at general points it needs a positivity argument like the two proofs of Theorem 8.
+The corrected criterion for general J (only the class of bounded variation modulo a period is proved); even for multiplicities ≤ 4 at general points it needs a positivity argument like the two proofs of Theorem 8. Multiplicities > 6: normal forms beyond third order.

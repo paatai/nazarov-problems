@@ -43,8 +43,10 @@ counts in a cube or ball of size $R$ is at least $c\,R^d$. So for integrable cov
 answers their Question~1 in \cite{BMM25}.
 \emph{Further results:} for some non-isotropic plane waves the variance at the nodal level is at least $c\,R^3$, so the assumptions of Theorem~1 of \cite{Sod16} do not
 imply the volume order that Question~2 expects; for white-noise fields whose covariance is regularly varying with index $\alpha\in(0,d)$ the variance is at least
-$cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, at every sufficiently high level; the nodal count of the random plane wave concentrates at speed
-$\exp(-c_\gamma\varepsilon^{3+\gamma}R)$. See the section \emph{Our progress} below.
+$cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, at every sufficiently high level; for the number $N(R)$ of
+nodal components of the random plane wave in the disc of radius $R$, whose mean is $\sim\nu_0\pi R^2$, the probability of
+$|N(R)/(\pi R^2)-\nu_0|>\varepsilon$ is at most $2\exp(-c\,\varepsilon R/\log(1/\varepsilon))$ and at least $e^{-C\varepsilon R}$ for small $\varepsilon$ and
+$R\ge R_0(\varepsilon)$; so the best power of $\varepsilon$ is $1$, up to the logarithm (before: $16$ in the literature). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -82,7 +84,7 @@ Question~4 is not a precise mathematical question and is not part of this proble
 \item \emph{Q6 is solved.} Muirhead--Rivera--Vanneuville (appendix by K\"ohler-Schindler) \cite[Corollary~1.10]{MRV23}: let $f$ be isotropic, a.s.\ $C^3$, with $(f(0),f(x),\nabla f(0),\nabla f(x))$ non-degenerate for $x\ne0$, and with covariance $\kappa$ satisfying $|\kappa(x)|\log^{(k)}|x|\to0$ for some $k\ge1$ ($k$-fold iterated logarithm). Then for each $\ell<0$ and $\varepsilon>0$, ``$\P[\{f\ge-\ell\}\cap B_0(R)$ has a component with diameter greater than $\varepsilon R]\to0$''. They state: ``For the RPW, this answers a question of Sodin [Question 6]''; the random plane wave qualifies since $J_0(r)=O(r^{-1/2})$.
 \item \emph{Q5 is open.} \cite[Theorem~1.3]{MRV23}: for $D_4$-symmetric fields as above (including the random plane wave), the level lines at every level $\ell\ne0$ are a.s.\ bounded, and (under isotropy and $|\kappa(x)|(\log\log|x|)^{2+\delta}\to0$) $\{f\ge-\ell\}$ has a unique unbounded component for $\ell>0$. At the nodal level, boundedness is known when $\kappa\ge0$ (Alexander \cite{Ale96}), which excludes the random plane wave. \cite[Conjecture~1.11]{MRV23}: ``Let $f$ be a Gaussian field satisfying Assumption [above] that is $D_4$-symmetric (e.g.\ $f$ is the RPW). Then $\{f=0\}$ has no unbounded connected components.'' Results for other planar fields, also with a covariance that changes sign, are on the sheet of problem N093.
 \item \emph{Q2, short-range fields (answered).} Beliaev--McAuley--Muirhead \cite[Theorems~1.2--1.3]{BMM24}: if $f=q*W$ ($W$ white noise) with $q$ smooth and $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for some $\beta>9d$, then the number of components of $\{f\ge\ell\}$ or $\{f=\ell\}$ in the cube $[-R,R]^d$ satisfies $\operatorname{Var}/\operatorname{Vol}\to\sigma^2$ together with a central limit theorem, and $\sigma>0$ if $\int q>0$. For the Bargmann--Fock field this gives volume-order variance at every level, including the nodal one. For every field with $C^3$ paths and integrable covariance the limit $\sigma^2\ge0$ of $\operatorname{Var}/\operatorname{Vol}$ in cubes exists \cite[Theorem~3]{BMM25}. Whether it is always positive is Question~1 of \cite{BMM25}: ``At present we only know how to verify $\sigma^2>0$ for a restricted class of fields; for the answer (yes) see Theorem~B below.
-\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. It is conjectured that $\operatorname{Var}\sim c(\ell)R^3$ outside a finite set of levels, at which the variance is of lower order \cite[Conjecture~2.22]{BMM22}, and asked whether $c(\ell)$ is proportional to $(\ell\nu'(\ell))^2$, where $\nu$ is the mean component density, and whether the fluctuations are Gaussian \cite[Questions~2.24 and~2.25]{BMM22}; for our answers see Theorem~A below. At the nodal level the literature has only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp; integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (for excursion sets $\ell>\sqrt2/\chi$); here $\chi=-\sqrt3\,\partial_1^2K(0)/\sqrt{\partial_1^4K(0)}$, $K$ is the covariance, and levels are in units of the standard deviation. For the Cauchy covariances $(1+|x|^2)^{-a/2}$, $0<a<2$, this is the order $R^{4-a}$, which is exact by \cite[Corollary~2]{BMM25}. So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our results give $c\,R$ from below and $C\,R^{5/2}$ from above at the nodal level (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
+\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. It is conjectured that $\operatorname{Var}\sim c(\ell)R^3$ outside a finite set of levels, at which the variance is of lower order \cite[Conjecture~2.22]{BMM22}, and asked whether $c(\ell)$ is proportional to $(\ell\nu'(\ell))^2$, where $\nu$ is the mean component density, and whether the fluctuations are Gaussian \cite[Questions~2.24 and~2.25]{BMM22}; for our answers see Theorem~A below. At the nodal level the literature has only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp (by \cite[Theorem~1.8]{Pri26} a count below $\delta R^2$ has, for every small $\delta>0$, a probability of at least $e^{-C(\delta)R}$); integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (for excursion sets $\ell>\sqrt2/\chi$); here $\chi=-\sqrt3\,\partial_1^2K(0)/\sqrt{\partial_1^4K(0)}$, $K$ is the covariance, and levels are in units of the standard deviation. For the Cauchy covariances $(1+|x|^2)^{-a/2}$, $0<a<2$, this is the order $R^{4-a}$, which is exact by \cite[Corollary~2]{BMM25}. So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our results give $c\,R$ from below and $C\,R^{5/2}$ from above at the nodal level (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
 \item \emph{What remains:} Q5; Q2 beyond short-range fields, in particular the order of the variance of the nodal component count of the random plane wave.
 \item \emph{Most recent confirmation of openness:} for Q5, \cite[\S1.5]{MRV23}: ``The most fundamental question still to be answered for planar Gaussian percolation is whether the nodal lines (i.e.\ the $\ell=0$ level lines) are bounded \ldots\ This is known in the case that $\kappa\ge0$, but not for several important examples such as the RPW.'' For Q2, \cite[\S1]{BMM25}: ``Outside of the short-range correlated fields covered by the result in [BMM24], the existing second-order results are limited to variance bounds which are mostly sub-optimal and apply only to planar fields.'' No later resolution was found (searches through December 2026).
 \end{itemize}
@@ -213,10 +215,22 @@ count with signs for a constant $\delta$. No values of the constants are given.
 \begin{quote}
 \textbf{Partial result (Q2, random plane wave, nodal level): concentration.}
 
-Let $F$ be the random plane wave, normalized so that $\E F(x)F(y)=J_0(|x-y|)$. Let $N(R)$ be the number of components of
-$Z(F)$ contained in the disc $D(R)$, and $m_R$ a median of $N(R)$.
+Let $F$ be the random plane wave, normalized so that $\E F(x)F(y)=J_0(|x-y|)$, and let $P$ be its law. Let $N(R)$ be the number of components of
+$Z(F)$ contained in the disc $D(R)$, $m_R$ a median of $N(R)$, and $\nu_0=\lim_{R\to\infty}\E N(R)/(\pi R^2)$; this is $\nu(0)$ in Theorem~A.
 \begin{itemize}
-\item[(1)] \emph{Concentration.} For every $\gamma>0$ there are $c_\gamma>0$ and $C_\gamma<\infty$ such that, for all
+\item[(17)] \emph{The best power of $\varepsilon$ is $1$.} There are absolute constants $c,C,\varepsilon_0>0$, and for every $\varepsilon\in(0,\varepsilon_0]$ a number
+$R_0(\varepsilon)$, such that for all $R\ge R_0(\varepsilon)$
+\[
+\P\Bigl\{\Bigl|\frac{N(R)}{\pi R^2}-\nu_0\Bigr|>\varepsilon\Bigr\}\le2\exp\Bigl(-\frac{c\,\varepsilon}{\log(1/\varepsilon)}\,R\Bigr),
+\qquad
+\P\Bigl\{\frac{N(R)}{\pi R^2}<\nu_0-\varepsilon\Bigr\}\ge e^{-C\varepsilon R}.
+\]
+\item[(18)] \emph{Change of the law.} There are absolute constants $C,\eta_0>0$, and for every $\eta\in(0,\eta_0]$ a number $R_1(\eta)$, with the following property. Let
+$R\ge R_1(\eta)$, and let $Q$ be a probability law with a bounded density with respect to $P$ and with relative entropy at most $\eta R$ with respect to $P$. Then
+\[
+|\E_QN(R)-\E N(R)|\le C\,\eta\log(1/\eta)\,R^2 .
+\]
+\item[(1)] \emph{A bound for all $R$.} For every $\gamma>0$ there are $c_\gamma>0$ and $C_\gamma<\infty$ such that, for all
 $R\ge1$ and $\varepsilon\in(0,1)$,
 \[
 \P\bigl(|N(R)-m_R|>\varepsilon R^2\bigr)\le C_\gamma\exp\bigl(-c_\gamma\,\varepsilon^{3+\gamma}R\bigr).
@@ -225,10 +239,93 @@ More precisely, for every integer $m\ge3$ the exponent can be taken to be
 $c_m\varepsilon^{3+6/m}R/\log^5(e/\varepsilon)$.
 \item[(2)] \emph{Variance.} By integration, $\operatorname{Var}N(R)\le C_\gamma R^{10/3+\gamma}$ for every $\gamma>0$. This is superseded by (16).
 \end{itemize}
-(1) improves the concentration exponent $\varepsilon^{16}$ of \cite[Theorem~1.6]{Pri26}. The constants are not effective, and nothing is claimed at $\gamma=0$.
+By (17) the inequality $\P\{|N(R)/(\pi R^2)-\nu_0|>\varepsilon\}\le C(\varepsilon)e^{-c_0\varepsilon^pR}$ for all $R\ge1$ and $\varepsilon\in(0,1)$, with some $c_0>0$, is true for
+every $p>1$ and for no $p<1$; the literature has $p=16$ \cite[Theorem~1.6]{Pri26}. The lower bound in (17) is for the lower tail. For the upper tail we have no lower bound of
+this kind. Since (17) says nothing for $R<R_0(\varepsilon)$, it gives no new bound for the variance. The constants in (1) are not effective, and nothing is claimed there at
+$\gamma=0$.
 \end{quote}
 
-\noindent\emph{Proof in brief.} The proof transplants this project's verified concentration theorem for random spherical
+\noindent\emph{(18) implies the upper bound in (17).} Let $\eta=c_1\varepsilon/\log(1/\varepsilon)$ with a small absolute $c_1$, let $\mathcal A$ be one of the events
+$\{N(R)>(\nu_0+\varepsilon)\pi R^2\}$, $\{N(R)<(\nu_0-\varepsilon)\pi R^2\}$, and suppose that $\P(\mathcal A)>e^{-\eta R}$. The law $Q$ of $F$ conditioned on $\mathcal A$ has a bounded
+density and the relative entropy $\log(1/\P(\mathcal A))\le\eta R$, so $|\E_QN(R)-\E N(R)|\le\frac\varepsilon4\pi R^2$ by (18). But
+$|\E_QN(R)-\nu_0\pi R^2|\ge\varepsilon\pi R^2$ and $\E N(R)=(\nu_0+o(1))\pi R^2$, a contradiction for large $R$.
+
+\smallskip\noindent\emph{Main steps of the proof of (18).} The scheme is that of the corresponding theorem for random spherical harmonics (problem N087, Theorem~B). Let
+$\ell=\log(1/\eta)$.
+\begin{itemize}
+\item \emph{Local functionals.} Split the components by their diameter: the first class consists of the diameters up to about $4\ell$, the others of the diameters of order
+$L=4\ell\cdot2^k$, $k=1,2,\dots$, up to $C/\eta$. In mean, under $P$ and under $Q$, $N(R)$ is up to $O(\eta R^2)$ the sum over these classes of the integrals over $D(R)$ of local
+functionals $n_L(F;x)$, which count the components of the class near $x$ with a weight of order $L^{-2}$. (At most $C\eta R^2$ components are larger: each of them meets
+a grid with squares of side about $1/\eta$, and by Jensen's formula the mean number of zeros of $F$ on the part of this grid in $D(R)$ is $O(\eta R^2)$, also under $Q$.) By the Faber--Krahn inequality
+$n_L\le1$. For the classes with $k\ge1$, Jensen's formula on a bounded number of lines gives $n_L\le C/L$ outside an event of probability $e^{-cL}$. Up to errors $O(\eta)$, $n_L(F;x)$ depends only
+on the vector $\Pi_xF$ of the $d\le CL$ Fourier--Bessel coefficients of $F$ at $x$ of order at most $d/2$.
+\item \emph{Averages and entropy.} The Cameron--Martin space of $F$ consists of the functions $u(x)=\int_0^{2\pi}e^{ix\cdot\xi(\vartheta)}\phi(\vartheta)\frac{d\vartheta}{2\pi}$,
+$\xi(\vartheta)=(\cos\vartheta,\sin\vartheta)$, with $\phi(\vartheta+\pi)=\overline{\phi(\vartheta)}$, and $\|u\|^2=\int|\phi|^2\frac{d\vartheta}{2\pi}$. For each order the average over
+$x\in D(R)$ of the squared coefficient of $u$ at $x$ is at most $\frac CR\|u\|^2$, because it is a quadratic form in $\phi$ with a kernel of modulus
+$|2J_1(s)/s|$, $s=2R|\sin\frac{\vartheta-\vartheta'}2|$ (inequality of Agmon and H\"ormander). So the disc sees only about $R$ parameters. Write $Q$ as the law at time $1$ of a Brownian motion with a
+drift whose energy is twice the relative entropy \cite{Leh13}. Then the relative entropy of the law of $\Pi_xF$ is at most $Cd\,\eta$ on average over $x\in D(R)$. This
+controls the errors of the first step under $Q$: an event for $\Pi_xF$ of probability $e^{-cL}$ under $P$ has, on average over $x$, a probability $O(\eta)$ under $Q$.
+\item \emph{Main estimate.} Let $\varphi$ be a Borel function of $\Pi_xF$ with $|\varphi|\le1$ that is invariant under the rotations about $x$ and does not change if $F$ is multiplied by a
+non-zero constant. Then the average over $x\in D(R)$ of $\E_Q\varphi(\Pi_xF)-\E\varphi(\Pi_xF)$ is at most $Cd\,\eta+o(1)$ in modulus as $R\to\infty$, uniformly in $Q$. To see this, apply It\^o's formula twice along
+the path of the Brownian motion with drift. The gradient at the start is $0$, since $\varphi$ is even. The second derivative at the start is, after averaging over $x$, a convolution operator with the kernel
+$\frac{2J_1(s)}s\,b(\vartheta-\vartheta')$, where $b$ is a trigonometric polynomial that does not depend on $R$, and $b(0)=0$ because of the invariance under multiplication by constants. So the square
+of its Hilbert--Schmidt norm is $O(R^{-3})$, and its contribution is $o(1)$. (On the sphere it vanishes by symmetry.) What the noise contributes to the second derivative is $o(1)$ after averaging, because the
+coefficients at two distant points are almost uncorrelated. What remains is quadratic in the drift, and by Hardy's inequality in the time variable it is at most $Cd\,\eta$; no smoothness
+of $\varphi$ is needed.
+\item \emph{Sum.} The first class contributes $C\ell\,\eta$, and each of the other classes contributes $\frac CL\cdot CL\,\eta=C\eta$. There are at most $C\ell$ classes. Multiply by $\pi R^2$.
+\end{itemize}
+
+\smallskip\noindent\emph{Proof of the lower bound in (17).} We add to $F$ a function that looks like a plane wave in a strip of width of order $\varepsilon R$ through the centre. This
+removes most components from the strip. Let $\varepsilon\le\nu_0/8$ and $W=\frac{4\varepsilon}{\nu_0}R$, so $W\le R/2$. The numbers $a\ge1$ and $\delta\in(0,1)$ below are absolute, $C$ is an
+absolute constant that may change, and $o(\cdot)$ refers to $R\to\infty$ for fixed $\varepsilon$. $N(R;u)$ is the number of components of $Z(u)$ contained in $D(R)$.
+
+\emph{The shift.} Let $g\in C_c^\infty(\R)$ be even, $0\le g\le1$, $g=1$ on $[-1,1]$ and $g=0$ outside $[-1-\delta,1+\delta]$; let
+$\hat g(\tau)=\frac1{2\pi}\int g(s)e^{-is\tau}ds$, let $\chi\in C_c^\infty(-1,1)$ be even with $0\le\chi\le1$ and $\chi=1$ near $0$, and
+\[
+h(x)=a\operatorname{Re}\int W\hat g(W\vartheta)\,\chi(\vartheta)\,e^{ix\cdot\xi(\vartheta)}\,d\vartheta .
+\]
+$h$ lies in the Cameron--Martin space, and $\|h\|^2=\pi a^2\int|W\hat g(W\vartheta)\chi(\vartheta)|^2d\vartheta\le\frac12a^2W\int g^2\le2a^2W$. We have
+$\int W\hat g(W\vartheta)e^{ix_2\vartheta}d\vartheta=g(x_2/W)$; moreover $|x\cdot\xi(\vartheta)-x_1-x_2\vartheta|\le2R\vartheta^2$ for $|x|\le2R$, $|\vartheta|\le1$, and $R/W^2\to0$. Hence, uniformly for
+$|x|\le2R$ and with all derivatives,
+\[
+h(x)=a\cos(x_1)\,g(x_2/W)+o(1).
+\]
+
+\emph{It is enough to bound a mean.} Suppose that $\E N(R;F+h)\le(\nu_0-2\varepsilon)\pi R^2$. By Markov's inequality the event $\mathcal A$ that the number of components in $D(R)$ is
+less than $(\nu_0-\varepsilon)\pi R^2$ has, for the field $F+h$, a probability of at least $\varepsilon/\nu_0$. By the Cameron--Martin formula its probability for $F$ is
+$\E\,\mathbf 1_{\{F+h\in\mathcal A\}}e^{-X-\|h\|^2/2}$, where $X$ is a centred Gaussian variable of variance $\|h\|^2$. Let $t^2=2\log(2\nu_0/\varepsilon)$. Since
+$\P\{X>t\|h\|\}\le\varepsilon/(2\nu_0)$,
+\[
+\P\{F\in\mathcal A\}\ge\frac\varepsilon{2\nu_0}\,e^{-t\|h\|-\|h\|^2/2}\ge\Bigl(\frac\varepsilon{2\nu_0}\Bigr)^2e^{-\|h\|^2}\ge e^{-C\varepsilon R}\qquad(R\ge R_0(\varepsilon)).
+\]
+
+\emph{Components in the strip} $S=\{x\in D(R):|x_2|\le W\}$. Let $u=F+h$. Almost surely the components of $Z(u)$ contained in $D(R)$ are smooth closed curves, and at a highest point of such
+a curve $u=\partial_1u=0$. By the Kac--Rice formula \cite{AW09} the mean number of points of $S$ with $u=\partial_1u=0$ is
+\[
+\int_S\frac{e^{-h^2/2-(\partial_1h)^2}}{\sqrt2\,\pi}\;\E\bigl[\,|\partial_2u|\,|\partial_1^2u|\;\big|\;u=\partial_1u=0\bigr]\,dx\le C(1+a^2)\,e^{-a^2/2}\,|S|
+\]
+for large $R$. Indeed, at each point $F$, $\partial_1F$, $\partial_2F$ are independent with the variances $1,\frac12,\frac12$, and $\frac12h^2+(\partial_1h)^2\ge\frac12a^2-o(1)$ on $S$.
+
+\emph{The other components.} Let $r\ge1$ be fixed, and let $n(x;u)$ be the number of components of the intersection of $Z(u)$ with the closed disc of radius $r$ about $x$. A component of $Z(u)$
+contained in $D(R)$ but not in $S$ has a point $z\in D(R)\setminus S$, and it contributes at least $1$ to $n(x;u)$ whenever $|x-z|<r$. So there are at most
+$\frac1{\pi r^2}\int_En(x;u)\,dx$ of them, where $E$ is the $r$-neighbourhood of $D(R)\setminus S$. The components that $n(x;u)$ counts are closed curves in the open disc, at most
+$(r/j)^2$ in number by the Faber--Krahn inequality ($j$ is the first zero of $J_0$), and arcs with two end points on the circle. By the Kac--Rice formula on the circle
+\[
+\E n(x;F)\le\nu_0\pi r^2+r,\qquad\E n(x;F+h)\le C(1+a)r^2\quad(|x|\le R+r);
+\]
+here we use that the mean number of components of $Z(F)$ contained in a disc of radius $r$ is at most $\nu_0\pi r^2$, as one sees by averaging over the discs of radius $r$ in a large disc.
+If $x\in E$ and $|x_2|\ge(1+2\delta)W$, then $h$ and its derivatives are $o(1)$ near the disc, and $\E n(x;F+h)=\E n(x;F)+o(1)$ uniformly in $x$. The rest of $E$ has
+an area of at most $8\delta WR+o(R^2)$.
+
+\emph{Sum.} We have $|S|\ge3WR$ and $\nu_0WR=4\varepsilon R^2$. With $r=4/\varepsilon$ we get
+\begin{align*}
+\E N(R;F+h)&\le\nu_0\pi R^2-\bigl(\nu_0-C(1+a^2)e^{-a^2/2}\bigr)|S|+\frac{\pi R^2}r+C(1+a)\delta WR+o(R^2)\\
+&\le\nu_0\pi R^2-9\varepsilon R^2+o(R^2),
+\end{align*}
+if first $a$ and then $\delta$ are chosen so that $C(1+a^2)e^{-a^2/2}\le\nu_0/10$ and $C(1+a)\delta\le\nu_0/5$. As $9>2\pi$, this is less than $(\nu_0-2\varepsilon)\pi R^2$ for
+large $R$. $\square$
+
+\smallskip\noindent\emph{Proof of (1) in brief.} The proof transplants this project's verified concentration theorem for random spherical
 harmonics (problem N087) from $\mathbb S^2$ to discs, in the planar Gaussian framework of \cite{Pri26}.
 \begin{itemize}
 \item \emph{Isoperimetry.} The field is realized on a Fourier--Bessel coefficient space whose Cameron--Martin space is
@@ -249,9 +346,12 @@ near few cells. With only the cruder count the method gives the exponent $\varep
 
 \noindent\emph{Novelty and credit.}
 \begin{itemize}
-\item We found no concentration exponent better than $\varepsilon^{16}$, and no variance bound below $R^{7/2}$, for the
+\item We found no concentration exponent better than $\varepsilon^{16}$, no lower bound $e^{-C\varepsilon^pR}$ with a definite $p$, and no variance bound below $R^{7/2}$, for the
 nodal count of the random plane wave in the literature.
-\item The architecture is Nazarov--Sodin's \cite{NS09}: stability of the count plus concentration of measure.
+\item (17) and (18) are new as far as we can tell. For random spherical harmonics they are in problem N087. New in the plane are the averages over a disc instead of a group, the
+second derivative at the start, which is not $0$ here, the use of Hardy's inequality, which gives a smaller power of the logarithm than in problem N087, and the shift that proves the lower bound. Known tools: the drift of F\"ollmer and the inequality for the entropies of the local laws
+\cite{Leh13}; the inequality of Agmon and H\"ormander, which \cite{Pri26} uses for the same field.
+\item The architecture of (1) is Nazarov--Sodin's \cite{NS09}: stability of the count plus concentration of measure.
 \item The planar Gaussian framework (Cameron--Martin norm, isoperimetry, local comparison) is Priya's \cite{Pri26}.
 \item The local stability, the Hessian truncation and the multiplicity lemma are transplanted from N087.
 \end{itemize}
@@ -682,6 +782,8 @@ of spherical harmonics \cite{GMPPS25}. For the expansion of a component count in
 \item For the random plane wave, the order of the variance at the exceptional levels of Theorem~A, above all at the nodal level, which is the case of Question~2. At the
 nodal level we only know that $\operatorname{Var}N(R;F)$ is at least $c\,R$ (11) and at most $C\,R^{5/2}$ (16); the prediction of Bogomolny and Schmit is the order $R^2$ (see \cite[Question~2.26]{BMM22}).
 By (14), a non-zero second variation of $\nu(a)$ at $a=1$ would give the lower bound $cR^2$. For the exceptional levels $\ell\ne0$ we have no lower bound. Is the set of exceptional levels finite?
+\item In (17): the removal of the logarithm; a lower bound $e^{-C\varepsilon^pR}$ with a definite $p$ for the upper tail; bounds for all $R\ge1$. (A bound
+$C\exp(-c\,\varepsilon^pR)$ for all $R\ge1$ and $\varepsilon\in(0,1)$ gives $\operatorname{Var}N(R)\le C'R^{4-2/p}$; for $p<\frac43$ this would improve (16).)
 \item For the waves $F_a$ in (13), the order of the variance; it is at least $R^3$, and for squares at most $R^{7/2}$.
 \item For the random plane wave at the levels $\ell\ne0$, the upper tail of $N_\ell(R)$ at speed $R$; by the example after
 (7), the cell-by-cell bounds behind (1) cannot give it.
@@ -702,7 +804,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md}; item (8):
 \texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md}; item (10):
 \texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md}; item (16):
-\texttt{targets/nodal-variance-cubic/AUDIT.md} (hostile audits and blind reconstructions, December 2026).\\
+\texttt{targets/nodal-variance-cubic/AUDIT.md}; items (17)--(18): \texttt{targets/plane-wave-concentration-exponent/AUDIT.md} (hostile audits and blind reconstructions, December 2026).\\
 Paper on Theorem~B and items (11), (13) and (14): Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields} (\texttt{paper/nodal-count-variance-lower/main.pdf}, 21~pp.; paper final, passed two independent paper audits). It proves Theorem~B for fields with $C^2$ paths, and (11) also for squares. For $d=1$ it refers to a theorem of E.~V.~Slud (Ann.\ Probab.\ \textbf{22} (1994), 1355--1380, Theorem~3.1), which contains the positivity of $\sigma^2$.\\
 Paper on Theorem~A and item~(16): Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits). It proves Theorem~A without percolation theory and with an error term: the variance is $\frac{\ell^2\nu'(\ell)^2}{2\pi}R^3\iint_{\Omega\times\Omega}\frac{dx\,dy}{|x-y|}+O(R^{5/2}(\log R)^2)$. It also names two preprints of June 2026 in which the same scaling limit is found for local functionals of the random plane wave at levels $\ell\ne0$: L.~Gass, G.~Peccati, M.~Stecconi, arXiv:2606.07842 (area, length, critical points), and D.~Beliaev, A.~Hegde, arXiv:2606.15630 (area).\par}
 
@@ -726,6 +828,7 @@ Paper on Theorem~A and item~(16): Curated by Paata Ivanisvili, \emph{The varianc
 Berry's random wave: fluctuations and a perturbation study}, ALEA Lat.\ Am.\ J.\ Probab.\ Math.\ Stat.\ \textbf{23} (2026);
 arXiv:2406.01725.
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\ Math.\ \textbf{131} (2009), no.~5, 1337--1357.
+\bibitem{Leh13} J.~Lehec, \emph{Representation formula for the entropy and functional inequalities}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{49} (2013), no.~3, 885--899; arXiv:1006.3028.
 \bibitem{Ham50} J.~M.~Hammersley, \emph{On estimating restricted parameters}, J.\ Roy.\ Statist.\ Soc.\ Ser.\ B \textbf{12} (1950), no.~2, 192--229. DOI~10.1111/j.2517-6161.1950.tb00056.x.
 \bibitem{CR51} D.~G.~Chapman, H.~Robbins, \emph{Minimum variance estimation without regularity assumptions}, Ann.\ Math.\ Statist.\ \textbf{22} (1951), no.~4, 581--586. DOI~10.1214/aoms/1177729548.
 \bibitem{Cha19} S.~Chatterjee, \emph{A general method for lower bounds on fluctuations of random variables}, Ann.\ Probab.\ \textbf{47} (2019), no.~4, 2140--2171. DOI~10.1214/18-AOP1304.

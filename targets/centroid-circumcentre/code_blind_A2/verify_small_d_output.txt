@@ -17,4 +17,4 @@ d =   70  c_d = [0.982739565157 +/- 2.43e-13]  d(1-h) = [0.22549087 +/- 3.88e-9]
 d =   80  c_d = [0.984981445901 +/- 5.05e-13]  d(1-h) = [0.21650288 +/- 1.98e-9]  H >= 0.245 on [0,a1]   G <= -0.0248 on [a1,d(1-h)]  (13 cells)
 d =   90  c_d = [0.986715810876 +/- 1.87e-13]  d(1-h) = [0.20886121 +/- 2.69e-10]  H >= 0.209 on [0,a1]   G <= -0.0246 on [a1,d(1-h)]  (13 cells)
 d =   99  c_d = [0.987971329149 +/- 4.64e-13]  d(1-h) = [0.20286709 +/- 4.95e-9]  H >= 0.179 on [0,a1]   G <= -0.0243 on [a1,d(1-h)]  (13 cells)
-verified for all 97 integers d in [3, 99]: Lambda(a) < 0 for 0 < a <= d(1-h).  min of the lower bounds of H: 0.1792; max of the upper bounds of G: -0.00160;  8 s
+verified for all 97 integers d in [3, 99]: Lambda(a) < 0 for 0 < a <= d(1-h).  min of the lower bounds of H: 0.1792; max of the upper bounds of G: -0.00160;  10 s

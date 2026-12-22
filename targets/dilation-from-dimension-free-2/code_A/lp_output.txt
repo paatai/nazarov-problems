@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+delta=0.3 |D|=0.05: status 0, max|B| = 0.59291, violation of the solution 2.2e-16 | predicted 1-|D|^d = 0.59291 | extremal density: |B| = 0.59291, largest violation -8.9e-14 | (1.3), n=1: 0.28500
+delta=0.3 |D|=0.20: status 0, max|B| = 0.38297, violation of the solution 1.1e-16 | predicted 1-|D|^d = 0.38297 | extremal density: |B| = 0.38297, largest violation -3.4e-14 | (1.3), n=1: 0.24000
+delta=0.3 |D|=0.50: status 0, max|B| = 0.18775, violation of the solution 5.6e-17 | predicted 1-|D|^d = 0.18775 | extremal density: |B| = 0.18775, largest violation -1.8e-14 | (1.3), n=1: 0.15000
+delta=0.3 |D|=0.80: status 0, max|B| = 0.06475, violation of the solution 0.0e+00 | predicted 1-|D|^d = 0.06475 | extremal density: |B| = 0.06475, largest violation -1.3e-14 | (1.3), n=1: 0.06000
+delta=0.5 |D|=0.05: status 0, max|B| = 0.77639, violation of the solution 1.6e-15 | predicted 1-|D|^d = 0.77639 | extremal density: |B| = 0.77639, largest violation 0.0e+00 | (1.3), n=1: 0.47500
+delta=0.5 |D|=0.20: status 0, max|B| = 0.55279, violation of the solution 0.0e+00 | predicted 1-|D|^d = 0.55279 | extremal density: |B| = 0.55279, largest violation -1.1e-16 | (1.3), n=1: 0.40000
+delta=0.5 |D|=0.50: status 0, max|B| = 0.29289, violation of the solution 0.0e+00 | predicted 1-|D|^d = 0.29289 | extremal density: |B| = 0.29289, largest violation -1.1e-16 | (1.3), n=1: 0.25000
+delta=0.5 |D|=0.80: status 0, max|B| = 0.10557, violation of the solution 0.0e+00 | predicted 1-|D|^d = 0.10557 | extremal density: |B| = 0.10557, largest violation 0.0e+00 | (1.3), n=1: 0.10000
+delta=0.7 |D|=0.05: status 0, max|B| = 0.87718, violation of the solution 2.3e-15 | predicted 1-|D|^d = 0.87718 | extremal density: |B| = 0.87718, largest violation 0.0e+00 | (1.3), n=1: 0.66500
+delta=0.7 |D|=0.20: status 0, max|B| = 0.67587, violation of the solution 0.0e+00 | predicted 1-|D|^d = 0.67587 | extremal density: |B| = 0.67587, largest violation 8.9e-16 | (1.3), n=1: 0.56000
+delta=0.7 |D|=0.50: status 0, max|B| = 0.38443, violation of the solution 0.0e+00 | predicted 1-|D|^d = 0.38443 | extremal density: |B| = 0.38443, largest violation 3.3e-15 | (1.3), n=1: 0.35000
+delta=0.7 |D|=0.80: status 0, max|B| = 0.14461, violation of the solution 0.0e+00 | predicted 1-|D|^d = 0.14461 | extremal density: |B| = 0.14461, largest violation 7.5e-15 | (1.3), n=1: 0.14000

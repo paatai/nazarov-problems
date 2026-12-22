@@ -1,5 +1,4 @@
-# Check of Lemma 5.3: C_kl = E a_k(x) conj a_l(x') for spherical harmonics against the two-exponential asymptotic formula (5.1),
-# and of the resonance statement behind (4.3): local functional H_4 -> all hat c = 1.
+# Check of Lemma 5.3: C_kl = E a_k(x) conj a_l(x') for spherical harmonics against the two-exponential asymptotic formula (5.1).
 import numpy as np
 from scipy.special import eval_legendre
 from sphere_slope import Sphere

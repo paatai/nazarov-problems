@@ -205,3 +205,17 @@ of the sphere and the Agmon--H\"ormander inequality in place of Schur's lemma. L
 travel along a strip of width $W\sim\varepsilon R$ through the centre; this costs relative entropy $O(W)$ and removes most components in the
 strip, where the field becomes a small perturbation of a plane wave (tangency count by Kac--Rice).
 ```
+
+## Errata after the audit (22 December 2026, 05:13 PT)
+
+The hostile audit and the blind reconstruction found no error in the proofs; nothing above was changed. Editorial corrections and simplifications:
+
+- **F1** (Section 5, proof of Theorem 4). Proposition 4.1 is applied with $\eta'=C_1\eta$, $C_1\ge1$. Then $\eta'$ is to be used in all of Sections 4 and 5, also in the choice $\frac1{\eta'}\le L_1<\frac2{\eta'}$.
+- **F2** (Section 6). (6.3) is needed, and proved in the same way, for $|x|\le R+r+1$ with a fixed $r$, because (6.4) uses balls that may leave $D(R)$.
+- **F3** (wording). In the status paragraph "see 8.1" should be "see 7.1". The source "[S, …]" is not used. In Step 3 of Section 6 class (b) is not needed: a curve that meets $\partial\mathsf S$ and is not contained in $\mathsf S$ meets $\mathsf T$.
+- **S1** (from the audit). Theorem 2 has a complete proof of half a page that does not use [C]: shift $F$ by $h(x)=a\cos(x_1)g(x_2/W)+o(1)$ with a fixed large $a$ and a flat-topped cut-off $g$; $\|h\|^2\le2a^2W$. It is enough to bound the mean of the count of $F+h$; then use Markov's inequality and the Cameron–Martin formula. This proof is on the sheet N225; details in `audit_hostile_A.md`, Section 6.
+- **S2** (from the audit). Lemma 3.1 in one line: $\operatorname{avg}_x|a_k(x)|^2$ is the quadratic form of the convolution with $\frac{2J_1(s)}s$, $s=2R'|\sin\frac\alpha2|$, whose integral over $\alpha$ is $O(1/R)$.
+- **S3** (as in [E, S1]). With $F_*(a)=\hat\psi_x^L(\Pi_x^*a)$ the number $\varpi$ is exactly $0$, and the replacement of [E, Lemma 4.5] is not needed.
+- **B1** (from the blind reconstruction, checked line by line by the auditor). In Theorems 1 and 4 $\log^{5/2}$ can be replaced by $\log$. Two changes: (i) in the proof of Proposition 3.4 use Hardy's inequality in time, $\int_0^1v(t)\int_0^t\frac{v(r)}{1-r}drdt\le2\|v\|_2^2$ and its second-order version, instead of the Cauchy–Schwarz inequality; then $\sqrt{\ell_0}$ disappears, and no smoothing of $F_*$ is needed; (ii) treat all components of diameter at most $4\log(1/\eta)$ in one window, and only the larger ones dyadically, with the cut-off $C/L$. See `blind_reconstruction_A.md`, Section 4. The sheet has this version.
+- **Effective form** (checked by the auditor only). In Theorem 1, with $\log^{5/2}$ as stated above, one can take $R_0(\varepsilon)=\varepsilon^{-5}$.
+- **Credit.** Lemma 3.1 for $k=0$ is used for the same purpose in Priya's paper.

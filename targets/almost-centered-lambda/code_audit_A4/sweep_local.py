@@ -38,9 +38,9 @@ def square(lam, v, levels=22, m=6, npol=14, npoles=34):
     X, Y = np.meshgrid(x, y, indexing="ij")
     W = np.outer(wx, wy).ravel() / 4
     A = basis((X + 1j * Y).ravel(), c, npol, poles)
-    x0, w0 = np.polynomial.legendre.leggauss(60)
-    X0, Y0 = np.meshgrid((1 - lam) * x0, (1 - lam) * x0, indexing="ij")
-    A0 = basis((X0 + 1j * Y0).ravel(), c, npol, poles) @ (np.outer(w0, w0).ravel() / 4)
+    x0, w0 = graded(-(1 - lam), 1 - lam, levels, m)       # graded as well: the poles are at distance ~lam from the corners of K_0
+    X0, Y0 = np.meshgrid(x0, x0, indexing="ij")
+    A0 = basis((X0 + 1j * Y0).ravel(), c, npol, poles) @ (np.outer(w0, w0).ravel() / (4 * (1 - lam) ** 2))
     m1 = A @ W
     ell = m1 - A0
     U = (A - m1[:, None]) * np.sqrt(W)
@@ -70,4 +70,5 @@ if __name__ == "__main__":
     for j, nm in enumerate(("(1,0)", "(1,1)", "(1,.4)")):
         sl, ic = np.polyfit(L, R[:, j + 1], 1)
         print("square v=%s: S^2/lam^2 ~ %.3f*log(1/lam) + %.3f, max residual %.3f" % (nm, sl, ic, np.abs(sl * L + ic - R[:, j + 1]).max()))
-    print("resolution check (more poles/levels), lam=1e-3, v=(1,1):", square(1e-3, (1, 1)) / 1e-6, square(1e-3, (1, 1), levels=26, m=8, npol=18, npoles=42) / 1e-6)
+    for lam in (1e-2, 1e-3, 1e-4):
+        print("resolution check, v=(1,1), lam=%.0e: standard %.4f, finer (levels 26, m 8, npol 18, 42 poles) %.4f" % (lam, square(lam, (1, 1)) / lam ** 2, square(lam, (1, 1), levels=26, m=8, npol=18, npoles=42) / lam ** 2), flush=True)

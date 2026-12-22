@@ -14,3 +14,5 @@ for n=1. But this uses that the condition at a core point does not see K beyond 
 **Idea 3 (negative, chosen).** A linear program for K=(0,1), D=(0,u): the largest |K\A| allowed by all log-affine instances is exactly 1-u^delta. So (LC) in all its instances gives nothing better than (1.1), in every dimension.
 Mechanism: the set A with density alpha(r) = u^delta E[X^{-1}; X>r], X = 1-(1-u)T, T with the law Beta(delta,1-delta); identity E[1/(Ta+(1-T)b)] = a^{-delta} b^{-(1-delta)}; x/int_0^x f is convex for every log-concave f.
 **Then:** the operation A -> A^# (largest set justified by (LC) on segments) has the formal properties of A -> A_delta and satisfies (LC) for all log-concave measures in all dimensions, but no better inequality in any dimension.
+
+**Added 05:09 PT.** (1) Idea 1 is now part of the result: without the extension property (E) there is no derivation (idea 3), with (E) there is one; for n=1 it is direct, by a change of scale. (2) N105: Problem 11.3 is already answered in version 3 of paper/dilation-transport (Proposition 7.3), by a stronger statement than the one that I had; nothing was written on it here.

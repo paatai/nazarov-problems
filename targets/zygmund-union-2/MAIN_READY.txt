@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target zygmund-union-2, problem N132 (Nazarov: unions of two Zygmund spectra). Status PARTIAL. Main proof complete, re-read as a hostile referee. 22 December 2026, 05:08 PT
+Claims (constructor_A.md, all [proved]):
+1. Theorem 1. If Λ ⊂ Γ_1 ∪ … ∪ Γ_J with R(Γ_j) ≤ R, then C(E,Λ) ≤ F_{R,J}(μ(E)) for every E with μ(E) > 1 − 1/J. For J = 2: Nazarov's
+   question has a positive answer for all sets of measure > 1/2, uniformly in the pair; the open case is now exactly μ(E) ≤ 1/2.
+2. Corollary 2. μ{|f| < δ‖f‖₂} < 1 − 1/J + ε with δ = δ(J,R,ε) > 0 (J = 2: at most half of the circle, up to ε).
+3. Proposition 3. The threshold 1 − 1/J is sharp for orthogonal pieces with Nazarov's uniform equidistribution (explicit example σ_j L²_Γ).
+4. Proposition 4. Cube model: unions whose points are linearly separated in Hamming distance satisfy P(|f| ≤ ε) ≤ 32(1+R)ε^γ.
+md5 of constructor_A.md: 16c6827c3ee398acfdde822c8d8754cb
+Blind files: blind_statements_A.md (level 1), blind_hints_A.md (level 2).

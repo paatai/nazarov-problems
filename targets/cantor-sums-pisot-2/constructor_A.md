@@ -176,3 +176,17 @@ $C_{1/3}+C_{1/4}$. The proposition is elementary; we have not found it in the li
 No new bibliography entries are needed: \texttt{MY} and \texttt{ShSo} are already in the sheet.
 
 (The disclosure sentence at the end of the section stays: "The proofs in this section were generated using Grok Bot using Grok Build.")
+
+---
+
+## Errata after the audit (22 December 2026, 05:12 PT)
+
+From `audit_hostile_A.md`, F1–F7. The blind reconstruction required no correction. No proof changed; the text above is the audited version.
+
+1. *Overlap inside the project (F1), not named in Section 7.* Theorem 1(a) is in `targets/cantor-sums-measure/constructor_A.md`, Section 5 (9 December 2026). Theorem 1(b) is in `targets/cantor-sums-measure/blind_reconstruction_A.md`, R4, item 5. Corollary 2 for intervals is in `targets/cantor-sums-measure/audit_hostile_A.md`, 2.3. `targets/cantor-sums-pisot/audit_hostile_A.md`, 5.2, has Theorem 1(a) in a stronger form (item 3). That robust methods fail for pairs of integers is in `targets/cantor-convolution-integers/constructor_A.md`, Proposition 3.
+2. *Novelty (F1, F3).* "NEW AS FAR AS WE CAN TELL" in Section 7 is too strong. The law combines two published arguments. (i) One null scaling gives a dense set of null scalings: M. Pourbarat, arXiv:1306.5880v12, proof of Theorem 1, for the Hausdorff measure of dimension dim K+dim K′ ≤ 1. (ii) The singular parameters form a G_δ and so are residual or miss an interval: Peres–Schlag–Solomyak, *Sixty years of Bernoulli convolutions*, Proposition 8.1; K. Simon, L. Vágó, arXiv:1702.06785, Theorems 9 and 10 and Remark 2. For intervals see also M. Pourbarat, arXiv:2411.14861, Lemmas 1 and 2. The statement itself was not found.
+3. *Criterion (F2).* N ≠ ∅ if and only if inf Leb(C_a+λC_b) = 0 over 1 ≤ λ ≤ 1/b.
+4. *Pure type (F4).* By a theorem of Jessen and Wintner ν^λ is singular or absolutely continuous. So Theorem 1(c) says: ν^λ is absolutely continuous for every λ ≠ 0, or singular for a dense G_δ set of λ. This concerns N189.
+5. *Corollary 4 (F5).* Better: if there is a null scaling, then C_a and sC_b+t have stable intersection for no s ≠ 0 and no t. In the definition of Moreira and Yoccoz a recurrent compact set lies in a space with two more coordinates (limit geometries). For affine Cantor sets one projects to (s,t), and the proof above applies; negative s are covered by the first part of the corollary.
+6. *Section 5.1 (F6).* The value 0.0035 for q = 7 belongs to level (16,8), not (15,8), where it is 0.0209. The values for q = 6, 7 are minima over a grid of 49 scalings; a grid of 65 scalings gives 0.0027 for q = 6.
+7. *Section 9 (F7).* The sheet has the shorter text accepted by the audit. The sentence "this method cannot show … for any λ" holds for recurrent sets with interior points only.

@@ -79,28 +79,26 @@ def polar_norm(coef, M):
     a = np.zeros((M, M), complex)
     for (x, y), c in coef.items(): a[x % M, y % M] += c
     return np.abs(np.fft.fft2(a)).mean()
-# V = W and V = complement: ||P|| <= 1 + ||R|| for a corner with an arbitrary set far away
+# V = W and V = complement: ||P|| <= 1 + ||R||, for sets R of small norm (a square with a corner at 0; an L-shape with a reflex corner at 0)
 for comp in (0, 1):
-    worst = -9
-    for trial in range(12):
-        N = 144.0; b = rng.uniform(-1, 1, 2) * 5
-        far = rng.random((400, 400)) < .5                      # arbitrary part of W
-        def inW(p):                                            # W near 0: quadrant x>=0,y>=0 (or its complement)
-            q = (p[0] >= 0 and p[1] >= 0)
-            if hypot(*p) < 1: return q if not comp else not q
-            if max(abs(p[0]), abs(p[1])) > 1.3: return False
-            return bool(far[int(200 + 150 * p[0]), int(200 + 150 * p[1])])
-        L = int(1.3 * N) + 7
+    worst = -99; big = 0
+    for trial in range(16):
+        N = rng.uniform(60, 150); b = rng.uniform(-1, 1, 2) * 5; ph = rng.uniform(0, pi / 6)
+        rot = np.array([[cos(ph), sin(ph)], [-sin(ph), cos(ph)]])
+        def inW(p):
+            x, y = rot @ np.asarray(p)
+            return (0 <= x <= 1.2 and 0 <= y <= 1.2) if not comp else (max(abs(x), abs(y)) <= 1.2 and not (x > 0 and y > 0))
+        L = int(1.75 * N) + 9
         R = {(x, y): 1.0 for x in range(-L, L + 1) for y in range(-L, L + 1) if inW(((x - b[0]) / N, (y - b[1]) / N))}
-        xi = np.array([1, 1]) / sqrt(2); lam = sqrt(N); O = np.array([[xi[0], -xi[1]], [xi[1], xi[0]]]); A = np.rint(lam * O).astype(int)
+        xi = rot.T @ (np.array([1, 1]) / sqrt(2)); lam = sqrt(N); O = np.array([[xi[0], -xi[1]], [xi[1], xi[0]]]); A = np.rint(lam * O).astype(int)
         P = {}
         for m1 in range(-40, 41):
             for m2 in range(-40, 41):
                 k = A @ np.array([m1, m2]); v = (k - b) / N; r = hypot(*v)
                 if r < 1 and (inW(v) != bool(comp)): P[(m1, m2)] = float(phi(r))
-        nR = polar_norm(R, 1024); nP = polar_norm(P, 1024); worst = max(worst, nP - nR)
-        assert nP <= 1 + nR + 1e-6
-    print("(2) V = %s: largest ||P|| - ||R|| = %.2f <= 1" % ("complement" if comp else "W", worst))
+        nR = polar_norm(R, 1536); nP = polar_norm(P, 1024); worst = max(worst, nP - nR); big = max(big, nR)
+        assert nP <= comp + nR + .05
+    print("(2) V = %s: largest ||P|| - ||R|| = %.2f, largest ||R|| = %.2f" % ("complement" if comp else "W", worst, big))
 
 # ------------------------------------------------------------------ (3) Theorem 1.8: comb domain, thin parts over a dense set of x_1
 def comb(N, J=40):

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `nodal-upper-tail-high-dimension` (problem N095, the upper tail at the speed of the volume in every dimension)
 
-22 December 2026, 05:02 PT (started 04:22 PT).
+22 December 2026, 05:07 PT (started 04:22 PT).
 
 Object: `constructor_A.md`, md5 787f0bdc6da11fdc647491c8c8d28988 (545 lines); statements: `blind_statements_A.md`, md5 1d9688302affafd93623a846baf9f532; `MAIN_READY.txt`. I did not open `blind_hints_A.md`, `SKETCH.md` or any reconstruction.
 
@@ -149,7 +149,7 @@ $$\mathbb P\{N(F-\ell;RS)\ge\Lambda R^m\}\le\exp\big(-c\,(\log\Lambda)^{-p}\min(
 
 **S4 (joint tails without separation).** *Let $F$ be as in Theorem 1 or 7, $\ell\in\mathbb R$. There are $c,C,p_1>0$ such that for every finite $\mathcal C\subset\mathbb Z^m$ and all integers $\kappa_a\ge1$ the numbers $N_a=N(F-\ell;a+(0,1)^m)$ satisfy*
 $$\mathbb P\{N_a\ge\kappa_a\ \forall a\in\mathcal C\}\le\prod_{a\in\mathcal C}C\exp\big(-c\,\kappa_a^{1+1/m}(1+\log\kappa_a)^{-p_1}\big).$$
-So the counts in unit cells have joint exponential tails (and more) in every dimension; this settles the remark on such tails in "Still open" of the sheet. The constructor's text proves only the sum over the cells with $\kappa_a\ge C_0$ (Theorem 6).
+So the counts in unit cells have joint exponential tails (and more) in every dimension; for the fields of (26) and of the first part of (25) this settles the question about such tails under "Still open" on the sheet. The constructor's text proves only the sum over the cells with $\kappa_a\ge C_0$ (Theorem 6).
 
 *Proof.* With the covering of Section 8 (a factor $|\mathsf F|^{|\mathcal C|}$) we may consider the numbers $\kappa_a(F)$ of peaks in $\mathbb B(a,1)$, $a\in\mathcal C$, at most $k_0$ of these points in a ball of radius $1$. Let $h(x)$ be the height of the peak $x$ and $w(h)=h(1+\log h)^{-p_1}$, $p_1=p+2$. *Claim:* $\mathbb E^*\exp(c\sum_xw(h(x)))\le C^{|\mathcal C|}$, the sum over the peaks in $\bigcup\mathbb B(a,1)$ with $h(x)\ge h_0$. In the proof of Proposition 5.1 let $\mathsf Y_j$, $\mathsf Y'_j$ be the numbers of the peaks of class $h_j=2^jh_0$ assigned to centres of large, resp. moderate energy. Then $\mathsf Y_j\le e^{-\kappa_0h_j}\sum_{\mathcal C}\mathfrak e_a(F)$, and $\mathbb E^*\exp(\theta_j\mathsf Y'_j/P_1)\le\exp(2e^{-\theta_j}|\mathcal C|)$ by Hölder's inequality over the $P_1$ families, $\theta_j\asymp h_j(1+\log h_j)^{-p}$. Since $w(2h_j)(1+j)^2\le C\theta_j$ and $\sum_jw(2h_j)e^{-\kappa_0h_j}<\infty$, Hölder's inequality with exponents $\asymp(1+j)^2$ and Lemma 4.1(i) give the claim. Now let $\kappa_a(F)\ge\kappa_a$ for all $a$; factors with $\kappa_a\le C_1$ are trivial, so let $\kappa_a>C_1$. By Lemma 4.1(ii) either $\mathfrak e_a(F)\ge\exp(c_8\kappa_a^{1/m})$, or at least $\kappa_a/2$ peaks in $\mathbb B(a,1)$ have heights $\ge c_8\kappa_a^{1/m}\ge h_0$. So with $\mathsf S=\sum_{\mathcal C}\kappa_a^{1+1/m}(1+\log\kappa_a)^{-p_1}$ one of the sums $\sum_{\mathcal C}\mathfrak e_a(F)$, $\sum_xw(h(x))$ is at least $c\mathsf S$. Use Lemma 4.1(i), the claim and Chebyshev's inequality. $\square$
 

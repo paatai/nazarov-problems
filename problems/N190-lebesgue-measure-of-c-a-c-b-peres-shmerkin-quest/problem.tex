@@ -27,7 +27,8 @@
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result on part (b): the answer depends on the pair. For infinitely
 many pairs of Pisot numbers that are not both integers, $\mathrm{Leb}(C_a+\lambda C_b)=0$ for a dense $G_\delta$ set of $\lambda$, while for other Pisot pairs a
-known theorem shows that $C_a+\lambda C_b$ contains an interval for every $\lambda\neq0$. For part (a) there is only an explicit example, of a kind that is known
+known theorem shows that $C_a+\lambda C_b$ contains an interval for every $\lambda\neq0$. For every pair with $\log b/\log a\notin\mathbb Q$ the set of all $\lambda\neq0$ with
+$\mathrm{Leb}(C_a+\lambda C_b)=0$ is either empty or a dense $G_\delta$ set (Proposition~D). For part (a) there is only an explicit example, of a kind that is known
 from a theorem of Pourbarat: if $a=0.2826$ and $b=0.3755$, then $\log b/\log a\notin\mathbb Q$, $d_a+d_b>1$ and Newhouse's thickness condition fails, but
 $C_a+C_b\supset[0.0002,1.9998]$, and $C_a+\lambda C_b$ contains an interval for every $\lambda\neq0$ (computer-assisted, exact arithmetic). Both parts are open; the
 exact remaining questions are at the end of Section~\ref{sec:own}.
@@ -73,7 +74,7 @@ Let $0<a,b<1/2$ with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$.
 
 \section{Our progress}\label{sec:own}
 Theorem~A is an explicit example for part (a); it does not answer the general question in part. Theorem~B is a partial answer to part (b). Subsection~C is a remark on
-positive measure at computable scalings $\lambda$. What remains open is stated at the end of the section.
+positive measure at computable scalings $\lambda$. Proposition~D is a zero--one law for the scalings $\lambda$ in part (b). What remains open is stated at the end of the section.
 
 \subsection*{A. An explicit example for part (a)}
 We say that a pair $(a,b)$ lies \emph{below the thickness line} if $\frac{ab}{(1-2a)(1-2b)}<1$, that is, if $(\frac1a-2)(\frac1b-2)>1$, so that Newhouse's gap
@@ -204,7 +205,64 @@ in the sheet of problem N189 (Theorem~B there): the mean over $\lambda\in[\lambd
 that comes from high frequencies, and $\lambda^*$ is found by nested intervals. (For $(3,4)$ an explicit bound for a mean of this kind is also in \cite[Theorem~3.5]{Web125}.) For these pairs we know of no $\lambda$ in closed form with
 $\mathrm{Leb}(C_{1/p}+\lambda C_{1/q})>0$. Nothing follows for $\lambda=1$, that is, for part (a).
 
-% ----- further results: insert a new \subsection*{D. ...} here -----
+\subsection*{D. A zero--one law for the scalings}
+\begin{quote}
+\textbf{Proposition D.} Let $0<a,b<\frac12$ and $\log b/\log a\notin\mathbb Q$. Each of the following three sets is either empty or a dense $G_\delta$ subset of
+$\R\setminus\{0\}$:
+\begin{itemize}
+\item[(i)] the set of all $\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$;
+\item[(ii)] the set of all $\lambda\neq0$ for which $C_a+\lambda C_b$ contains no interval;
+\item[(iii)] the set of all $\lambda\neq0$ for which the natural measure $\nu^\lambda_{a,b}$ on $C_a+\lambda C_b$ is singular.
+\end{itemize}
+The set in (i) is nonempty if and only if $\inf_{1\le\lambda\le1/b}\mathrm{Leb}(C_a+\lambda C_b)=0$.
+\end{quote}
+
+\noindent\emph{Proof.} Put $D(\lambda)=C_a+\lambda C_b$, $g(\lambda)=\mathrm{Leb}(D(\lambda))$ and $\nu^\lambda=\nu^\lambda_{a,b}$. If we split off the first digit in $C_a$
+or in $C_b$, we get
+\[
+D(\lambda)=aD(\lambda/a)\cup\bigl(aD(\lambda/a)+1-a\bigr)=D(b\lambda)\cup\bigl(D(b\lambda)+\lambda(1-b)\bigr).
+\]
+In the same way $\nu^\lambda$ is the mean of two affine images of $\nu^{\lambda/a}$, and also the mean of two translates of $\nu^{b\lambda}$. Since $C_b=1-C_b$, the set
+$D(-\lambda)$ and the measure $\nu^{-\lambda}$ are translates of $D(\lambda)$ and $\nu^\lambda$. A union of two closed sets without interior points has no interior points, and a
+mean of two measures is singular if and only if both are. So the three sets are invariant under multiplication by $a^{\pm1}$, $b^{\pm1}$ and $-1$. The numbers
+$\pm a^mb^n$, $m,n\in\Z$, are dense in $\R$, because $\log b/\log a\notin\mathbb Q$. Hence each of the three sets is empty or dense in $\R\setminus\{0\}$.
+
+The three sets are $G_\delta$ sets. First, $D(\lambda')\subset D(\lambda)+[-\delta,\delta]$ with $\delta=|\lambda-\lambda'|$, and $D(\lambda)$ is compact; so $g$ is upper
+semicontinuous, and the sets $\{g<\frac1k\}$ are open. Secondly, by the same inclusion, for every $k$ the set of all $\lambda\neq0$ for which $D(\lambda)$ contains an interval of
+length $\frac1k$ is closed in $\R\setminus\{0\}$. Thirdly, $\lambda\mapsto\nu^\lambda$ is weakly continuous, and a probability measure $\nu$ is singular if and only if for every
+$k$ there is an open set $U$ with $\mathrm{Leb}(U)<2^{-k}$ and $\nu(U)>1-2^{-k}$; for fixed $k$ this condition defines a weakly open set of measures.
+
+For the last statement let $\lambda_k\in[1,1/b]$, $g(\lambda_k)\to0$ and $\lambda_k\to\lambda$. By the formula for $D(\lambda)$ we have $g(b\sigma)\le g(\sigma)$ and
+$g(\sigma/a)\le g(\sigma)/a$ for all $\sigma\neq0$. Hence $g(b^na^{-m}\lambda_k)\to0$ as $k\to\infty$, for all $m,n\ge0$. The numbers $b^na^{-m}\lambda$, $m,n\ge0$, are dense
+in $(0,\infty)$. So for every $\varepsilon>0$ the open set $\{\sigma>0:g(\sigma)<\varepsilon\}$ is dense in $(0,\infty)$, and by Baire's theorem $g$ has a zero. The converse is
+clear, because a dense set meets $(1,1/b)$. \hfill$\square$
+
+\smallskip\noindent\emph{Consequences.} Let $0<a,b<\frac12$ and $\log b/\log a\notin\mathbb Q$ in (1) and (2). We call $\lambda\neq0$ a \emph{null scaling} if
+$\mathrm{Leb}(C_a+\lambda C_b)=0$.
+
+(1) In part (b) a dense $G_\delta$ set of null scalings exists as soon as there is one null scaling, or a sequence $\lambda_k\in[1,1/b]$ with
+$\mathrm{Leb}(C_a+\lambda_kC_b)\to0$. If $d_a+d_b>1$, the set of all null scalings has Hausdorff dimension $0$ \cite[Theorem~E]{ShSo}. If, on the other hand, $\mathrm{Leb}(C_a+\lambda C_b)>0$ for all $\lambda$ in some nonempty open interval, then this holds for every
+$\lambda\neq0$, also for $\lambda=1$. The same is true for the property that $C_a+\lambda C_b$ contains an interval.
+
+(2) Suppose that there is a null scaling. Then no set $\mathcal R$ with the property used in the proof of Theorem~A has interior points, since otherwise
+$C_a+\mu C_b$ would contain an interval for all $\mu$ in some open interval. Moreover, for no $s\neq0$ and $t\in\R$ do $C_a$ and $sC_b+t$ have stable intersection
+in the sense of \cite{MY}: otherwise $C_a$ would meet $s'C_b+t'$ for all $(s',t')$ near $(s,t)$, and $C_a-s'C_b$ would contain an interval for all $s'$ near $s$. By Theorem~B(i) this applies to all pairs of multiplicatively independent integers $1/a,1/b\ge3$, for example to $(\frac13,\frac14)$. So a computation as
+for Theorem~A, which gives a set $\mathcal R$ with interior points, is impossible for these pairs.
+
+(3) The condition $\log b/\log a\notin\mathbb Q$ cannot be omitted. Let $a=b$ and $\frac14<a<\frac13$, so that $d_a+d_b>1$. Then $C_a+C_a$ is a null set, because it is covered by
+$3^n$ intervals of length $2a^n$ for every $n$. But $C_a+\lambda C_a=[0,1+\lambda]$ for all $\lambda$ close to $2$.
+
+(4) Let $A=\bigcup_i(aA+u_i)$ and $B=\bigcup_j(bB+v_j)$ be compact sets (finite unions), where $0<a,b<1$ and $\log b/\log a\notin\mathbb Q$. By the same proof the set of all
+$\lambda>0$ with $\mathrm{Leb}(A+\lambda B)=0$ is either empty or a dense $G_\delta$ subset of $(0,\infty)$. The same holds for the set of all $\lambda>0$ for which $A+\lambda B$ contains
+no interval.
+
+\smallskip\noindent\emph{Credit and novelty.} The proposition combines two known arguments. That one null scaling gives a dense set of null scalings is shown in this way by
+Pourbarat \cite[proof of Theorem~1]{Pou26a} for the Hausdorff measure of dimension $d_a+d_b\le1$, also for affine Cantor sets with different ratios; for intervals see also
+\cite[Lemmas~1 and~2]{Pou26b}. That the parameters for which the measure of a continuous family is singular form a $G_\delta$ set, and so are residual or miss an interval, is
+in \cite[Proposition~8.1]{PSS00} for Bernoulli convolutions and in \cite[Theorem~10, Remark~2]{SV} for general families. For the pair $(\frac13,\frac14)$ the argument is also used in
+Section~\ref{sec:prev}. We have not found the proposition itself in the literature (searches of December 2026).
+
+% ----- further results: insert a new \subsection*{E. ...} here -----
 
 \subsection*{What remains open}
 \begin{itemize}
@@ -215,7 +273,7 @@ $\mathrm{Leb}(C_{1/p}+\lambda C_{1/q})>0$. Nothing follows for $\lambda=1$, that
 For individual pairs below the thickness line a positive answer that does not refer to $E$ is known only near Pourbarat's pair: in his open set $U$ and for the pair of
 Theorem~A. The answer is not known for
 $a=\frac14$, $b=\frac13$, the example of the source, nor for any of the pairs with $d_a+d_b>1$ in Theorem~B(i). For the latter $C_a+\lambda C_b$ is a null set for a dense
-set of $\lambda$, but $\lambda=1$ is out of reach of that proof (Remark~(4)).
+set of $\lambda$, but $\lambda=1$ is out of reach of that proof (Remark~(4)), and the method of Theorem~A does not apply (consequence~(2) in subsection~D).
 \item \emph{Part (b).} Let $1/a$ and $1/b$ be Pisot numbers with $\log b/\log a\notin\mathbb Q$ and $d_a+d_b>1$. The answer is yes for the pairs in Theorem~B(i),
 also in the form of Remark~(1), and no for the pairs in Theorem~B(ii). The remaining question is:
 \begin{quote}
@@ -225,7 +283,8 @@ $\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$?}
 For two integers this case does not occur, because then the conditions in (i) and (ii) are complementary. For other Pisot numbers it does. For example, let
 $1/a=1+\sqrt2$ and let $q=1/b\ge3$ be an integer. Then $\Lambda(1/a)+\Lambda(1/b)=\frac{2+\sqrt2}4+\frac1{q-1}$, and $d_a+d_b>1$ if and only if $q\le25$. For
 $q=3,4$ all sums $C_a+\lambda C_b$, $\lambda\neq0$, contain intervals by (ii); for $8\le q\le25$ they are null sets for a dense $G_\delta$ set of $\lambda$ by (i);
-for $q=5,6,7$ neither (i) nor (ii) applies, and according to a numerical computation Remark~(1) does not help.
+for $q=5,6,7$ neither (i) nor (ii) applies, and according to a numerical computation Remark~(1) does not help. By Proposition~D the answer for a given pair is either
+``for no $\lambda$'' or ``for a dense $G_\delta$ set of $\lambda$'', and for a positive answer it is enough to find $\lambda\in[1,1/b]$ for which the measure is arbitrarily small.
 \end{itemize}
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
@@ -234,7 +293,8 @@ for $q=5,6,7$ neither (i) nor (ii) applies, and according to a numerical computa
 \texttt{targets/cantor-sums-2/AUDIT.md} (Theorem~A; the derivation from \cite{Tso26} in Section~\ref{sec:prev}),\\
 \texttt{targets/cantor-sums-measure/AUDIT.md} (Theorem~A, first proof),\\
 \texttt{targets/cantor-sums-pisot/AUDIT.md} (Theorem~B),\\
-\texttt{targets/cantor-convolution-integers/AUDIT.md} (subsection~C; the identity for the scalings $\frac23\,4^m3^{-k}$ in Section~\ref{sec:prev}).
+\texttt{targets/cantor-convolution-integers/AUDIT.md} (subsection~C; the identity for the scalings $\frac23\,4^m3^{-k}$ in Section~\ref{sec:prev}),\\
+\texttt{targets/cantor-sums-pisot-2/AUDIT.md} (subsection~D).
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
@@ -243,6 +303,8 @@ for $q=5,6,7$ neither (i) nor (ii) applies, and according to a numerical computa
 \bibitem{Pou15} M.~Pourbarat, \emph{Stable intersection of middle-$\alpha$ Cantor sets}, Commun.\ Contemp.\ Math.\ \textbf{17} (2015), no.~5, 1550030; arXiv:1306.5879.
 \bibitem{Pou18} M.~Pourbarat, \emph{On the arithmetic difference of middle Cantor sets}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{38} (2018), no.~9, 4259--4278; DOI 10.3934/dcds.2018186.
 \bibitem{Pou23} M.~Pourbarat, \emph{Topological structure of the sum of two homogeneous Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{43} (2023), no.~5, 1712--1736; DOI 10.1017/etds.2021.156.
+\bibitem{Pou26a} M.~Pourbarat, \emph{Measure theoretic structure of the sum of two affine Cantor sets}, arXiv:1306.5880v12 (31 Aug 2026).
+\bibitem{Pou26b} M.~Pourbarat, \emph{Topological structure of the sum of two affine Cantor sets}, arXiv:2411.14861v4 (2 Oct 2026).
 \bibitem{MO94} P.~Mendes, F.~Oliveira, \emph{On the topological structure of the arithmetic sum of two Cantor sets}, Nonlinearity \textbf{7} (1994), no.~2, 329--343; DOI 10.1088/0951-7715/7/2/002.
 \bibitem{MY} C.~G.~Moreira, J.-C.~Yoccoz, \emph{Stable intersections of regular Cantor sets with large Hausdorff dimensions}, Ann.\ of Math.\ (2) \textbf{154} (2001), no.~1, 45--96.
 \bibitem{GLW} A.~Gorodetski, A.~Luna, W.~Wood, \emph{On sums of ``small'' Cantor sets}, arXiv:2610.17005 (12 Oct 2026).
@@ -254,6 +316,8 @@ for $q=5,6,7$ neither (i) nor (ii) applies, and according to a numerical computa
 \bibitem{Ngu} K.~D.~Nguyen, \emph{Algebraic numbers and Fourier analysis: Salem's third problem}, arXiv:2604.18875 (20 Apr 2026).
 \bibitem{Tak} Y.~Takahashi, \emph{Sums of two homogeneous Cantor sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{372} (2019), no.~3, 1817--1832; arXiv:1710.10066.
 \bibitem{ShSo} P.~Shmerkin, B.~Solomyak, \emph{Absolute continuity of self-similar measures, their projections and convolutions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), no.~7, 5125--5151.
+\bibitem{PSS00} Y.~Peres, W.~Schlag, B.~Solomyak, \emph{Sixty years of Bernoulli convolutions}, in: Fractal geometry and stochastics, II, Progr.\ Probab.\ \textbf{46}, Birkh\"auser, Basel, 2000, 39--65.
+\bibitem{SV} K.~Simon, L.~V\'ag\'o, \emph{Singularity versus exact overlaps for self-similar measures}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{147} (2019), no.~5, 1971--1986; arXiv:1702.06785 (numbers of statements as in the arXiv version).
 \bibitem{ARW} A.~Algom, F.~Rodriguez Hertz, Z.~Wang, \emph{Absolutely continuous convolutions and projections of fractal measures}, arXiv:2609.36035 (28 Sep 2026).
 \bibitem{Shm14} P.~Shmerkin, \emph{On the exceptional set for absolute continuity of Bernoulli convolutions}, Geom.\ Funct.\ Anal.\ \textbf{24} (2014), no.~3, 946--958; DOI 10.1007/s00039-014-0285-4, arXiv:1303.3992.
 \bibitem{JS26} X.~Jin, T.~Sahlsten, \emph{Diophantine conditions for absolute continuity of projections for self-similar measures}, arXiv:2611.12607 (9 Nov 2026).

@@ -1,0 +1,11 @@
+d = 7, q = 3, J = 100: 390 classes; H(1) from the polynomials and from phase 1 agree, relative width 1.3e-13
+  k =    1  [0.000000000, 0.000976562]  max x <= 1.000000  ratio 0.650464
+  k =   21  [0.012573242, 0.012695312]  max x <= 0.779067  ratio 0.975879
+  k =   41  [0.013977051, 0.014038086]  max x <= 0.678779  ratio 0.985014
+  k =   61  [0.023498535, 0.031311035]  max x <= 0.426637  ratio 0.860420
+  k =   81  [0.328186035, 0.343811035]  max x <= 0.039110  ratio 0.030384
+  k =  101  [0.640686035, 0.656311035]  max x <= 0.007715  ratio 0.000851
+  k =  121  [0.953186035, 0.968811035]  max x <= 0.000769  ratio 0.000001
+  k =  123  [0.984436035, 1.000000000]  max x <= 0.000256  ratio 0.000000
+VERIFIED: condition (C) for all t in [0,1): 123 intervals, largest ratio (Tv)/v = 0.989619, largest component of v = 96.3, 20511 iterations of G; spectral radius along the solution about 0.9444 (near t = 0.014)
+exit 0

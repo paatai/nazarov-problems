@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+
+(log 2pi - 1 - gamma)/pi = 0.0829711010465,   (log 2pi - gamma)/pi = 0.40128098723,   difference to q(-2/pi) = 1/pi: 0.0829711010465
+N=   50: (log Sigma_N - N log N - N(log 2pi-1))/N = 0.0415968, divided by sqrt(N): 0.294134
+N=  400: (log Sigma_N - N log N - N(log 2pi-1))/N = 0.0240157, divided by sqrt(N): 0.480314
+N= 3200: (log Sigma_N - N log N - N(log 2pi-1))/N = 0.0101386, divided by sqrt(N): 0.573525
+int Cov(U(0),U(z)) dA = 0.944093284 = pi zeta(3)/4 = 0.944093284;  /(4 pi^2) = 0.02391416225 = zeta(3)/(16 pi) = 0.02391416225;  q''(0) = pi/4 = 0.7853981634
+E log|xi| = -0.2886078325 (= -gamma/2 = -0.2886078325)
+E exp(x|xi|) / (2 exp(x^2/2)): largest value on [0,12] = 0.8384 (must be <= 1)
+sup |b|^2 exp(-|b|^2/4) = 1.4715 (<= 2, Lemma 2.2(b))
+Lemma 2.4: sum_{m != 0} q^{|m|^2} / (5q) at a=9: 0.8089 (<= 1);  5 exp(-9/2) = 0.0555 (< 1/10);  4 log 10 = 9.2103 (>= 9)
+Lemma 2.3(b): mu*2pi = 0.500, constants pi = 3.142 <= 4, 1/(2pi) = 0.159 <= 1
+circle mean at |w|=|z|: (value-1)/sigma^2 for sigma = 0.01, 0.1, 0.25:  ['1.6695', '1.94948', '2.88545']
+E(g/(k+1))^{+-1/2}, sup over k:  0.999375 1.77245
+(log Gamma(1+x)+gamma x)/x^2 on |x|<=1/2: max 1.1350
+q(s) >= (s/4) log(2+s) for all s in [1.02, 60]: True

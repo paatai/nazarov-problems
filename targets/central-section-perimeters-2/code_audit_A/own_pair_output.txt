@@ -18,3 +18,9 @@
    solution: a = 0.1554362029, mu = -1.6e-15, residual on the grid 5.9e-14
    random normals: max |per K_2 - per K_1| = 5.77e-14 (mode 4 part alone: 3.7e-05); max |Gamma_2/Gamma_1 - 1| = 9.659e-04; perimeters in [6.283,12.789]; minimal curvature of the sections of K_2 = 0.023
    sizes of the modes: 0:6.0e-06 4:1.0e-03 8:9.4e-06 12:1.7e-07 16:5.1e-09 20:1.9e-10 24:8.0e-12 28:3.7e-13 32:2.1e-14
+ nb=36 nu=56 nt=440 J=24: singular parameter a* = 0.1554205762, multipliers at a*-+0.002: +4.619e-03 -4.655e-03, two smallest singular values 7.9e-08 2.7e-01
+   solution: a = 0.1555793133, mu = 2.1e-15, residual on the grid 1.4e-09
+a=0.15557931 max |rho2/rho1-1| over the sphere 3.175e-03 max perimeter difference 1.3e-09, mode 4 alone 3.7e-04, min curvature 0.017 modes {0: '6e-05', 4: '3e-03', 8: '1e-04', 12: '6e-06', 16: '5e-07', 20: '7e-08', 24: '9e-09'}
+ nb=50 nu=76 nt=560 J=28: singular parameter a* = 0.1554205917, multipliers at a*-+0.002: +4.624e-03 -4.660e-03, two smallest singular values 7.5e-10 2.7e-01
+   solution: a = 0.1555793286, mu = 1.2e-15, residual on the grid 1.4e-11
+a=0.15557933 max |rho2/rho1-1| over the sphere 3.175e-03 max perimeter difference 3.0e-11, mode 4 alone 3.7e-04, min curvature 0.017 modes {0: '6e-05', 4: '3e-03', 8: '1e-04', 12: '6e-06', 16: '5e-07', 20: '7e-08', 24: '9e-09', 28: '1e-09'}

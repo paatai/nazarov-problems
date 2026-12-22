@@ -543,3 +543,16 @@ components; lower bounds (Question~8 of \cite{Sod16}).
 ```
 
 Bibliography entries to be added to the sheet: S. Gomes, A. Hassell, J. Eur. Math. Soc. 24 (2022), no. 5, 1769–1790, DOI 10.4171/JEMS/1146, arXiv:1811.11346; D. A. Salamon, Math. Phys. Electron. J. 10 (2004), Paper 3; Y. Colin de Verdière, Invent. Math. 43 (1977), no. 1, 15–52, DOI 10.1007/BF01390202; G. Popov, Ann. Henri Poincaré 1 (2000), no. 2, 249–279, DOI 10.1007/PL00001005; A. Hassell, Ann. of Math. 171 (2010), no. 1, 605–618, DOI 10.4007/annals.2010.171.605; M. Hitrik, J. Sjöstrand, Ann. Henri Poincaré 5 (2004), no. 1, 1–73, DOI 10.1007/s00023-004-0160-1.
+
+---
+
+## 14. Errata after the audit (22 December 2026)
+
+The hostile audit (`audit_hostile_A.md`) found no gap, and no argument is changed. The following corrections of citations, credits and wording apply to the text above.
+
+- **E1 (Fact F; `MAIN_READY.txt`).** The theorem of M. Hitrik and J. Sjöstrand, Ann. Henri Poincaré 5 (2004), 1–73, that is quoted for the existence of the operator $U$ is their **Theorem 2.4** (Section 2 of arXiv:math/0302297), not Theorem 1.4; the auxiliary statements are their Propositions **2.1–2.3**, not 1.1–1.3.
+- **E2 (Section 7, credit).** The counting argument that leads from isolated quasi-eigenvalues to single eigenfunctions is due to J. Asch and A. Knauf, *Quantum transport on KAM tori*, Comm. Math. Phys. 205 (1999), no. 1, 113–128 (DOI 10.1007/s002200050670, arXiv:math-ph/9812006), Section 2 and Theorem 4.1. They used it for periodic Schrödinger operators at high energies: on average over the quasimomentum a proportion $1-O(E^{-1/2})$ of the eigenfunctions is close to single KAM quasimodes. That a torus and its time reversal make the spectrum of a nearly integrable geodesic flow in dimension two asymptotically multiple is due to A. I. Shnirelman, Uspekhi Mat. Nauk 30 (1975), no. 4(184), 265–266 (details in his addendum to Lazutkin's book).
+- **E3 (Section 11, "Known before", additions).** The two papers in E2; V. F. Lazutkin, *KAM Theory and Semiclassical Approximations to Eigenfunctions*, Springer, 1993, DOI 10.1007/978-3-642-76247-5 (quasimodes attached to a set of KAM tori); L. E. Thomas, S. R. Wassell, *Semiclassical approximation for Schrödinger operators on a two-sphere at high energy*, J. Math. Phys. 36 (1995), no. 10, 5480–5505, DOI 10.1063/1.531273.
+- **E4 (Section 11, "New as far as we can tell").** Items (1) and (2) are replaced by: (1) Theorems 1–4 and Corollaries 6, 7. (2) Theorem 5 for metrics on $\mathbb S^2$: for almost every parameter all but a portion $O(\eta)$ of the eigenfunctions live each on *one* pair $\pm T$ of tori (full mass). The counting argument is that of Asch and Knauf, who proved an analogous statement, on average over the quasimomentum, for periodic Schrödinger operators at high energies.
+- **E5 (status line).** "an explicit one-parameter family" should read "a one-parameter family": $f$ depends on a number $p=p(\delta)$ that is not computed.
+- **E6 (Section 13).** The proposed text is replaced by the text on the sheet N092, which has the credits of E2–E4.

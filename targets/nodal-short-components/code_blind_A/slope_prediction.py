@@ -15,7 +15,7 @@ def predict(ns, etas, m=8, chains=1500, keep=40, seed=11):
             i = np.nonzero(g > 0)[0]; g = g[i]; a = a[:, i]
             for n in ns:
                 P = Sp[n].P[:m+1, ::4]; V = P[0]**2+2*(P[1:]**2).sum(0); q = 0
-                for om in 2*np.pi*(np.arange(9)+rng.random())/9:                 # 9 > 8 = max frequency/..., random offset: unbiased
+                for om in 2*np.pi*(np.arange(9)+rng.random())/9:                 # 9 equally spaced angles with a random offset: unbiased
                     e = 2*np.exp(1j*om*np.arange(m+1)); e[0] = 1; X = np.real((a*e[:, None]).T@P)
                     q = q+(g[:, None]*(X**4-6*X**2*V+3*V*V)).sum(0)/9
                 acc[n].append(q)

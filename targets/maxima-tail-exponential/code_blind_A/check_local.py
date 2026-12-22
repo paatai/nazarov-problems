@@ -61,14 +61,14 @@ def main():
         if ty!='leaf': r=r+np.log1p(np.exp(z))
         for t in types[ty]: u=np.exp(-1j*t); s=u*z; r=r-u*(2*np.log1p(np.exp(s-TAU))-np.log1p(np.exp(s-2*TAU)))
         return r
-    xi=np.linspace(190,20000,60001); f=np.linspace(-1,1,41); X,Fr=np.meshgrid(xi,f); Z=X+1j*Fr*(1.5+(X-180)/20)
+    xi=np.linspace(188,20000,60001); f=np.linspace(-1,1,41); X,Fr=np.meshgrid(xi,f); Z=X+1j*Fr*(1.5+(X-180)/20)
     for ty in('Y','bend+','bend-','root'):
         for th in types[ty]: v=abs(Rw(Z,th,ty)); rep(f'{ty} child {th/d:4.0f}: Lemma 2, max |R||zeta|^2 on the wide domain',(v*abs(Z)**2).max(),v.max()<=1e-4)
     for ty in('Y','bend+','bend-','leaf'): v=abs(Qw(-Z.conj(),ty)); rep(ty+': Lemma 2, max |Q||z|^2 on the wide domain',(v*abs(Z)**2).max(),v.max()<=1e-4)
     L=1.0e4
     for a,th in[('Y',60*d),('bend+',30*d),('bend-',-30*d),('root',0.0)]:
         for b in('Y','bend+','leaf'):
-            xi=np.concatenate([np.linspace(190,1000,3001),np.linspace(1000,L-1000,3001),np.linspace(L-1000,L-190,3001)]); z=grid(xi,np.linspace(-1,1,41))
+            xi=np.concatenate([np.linspace(188,1000,3001),np.linspace(1000,L-1000,3001),np.linspace(L-1000,L-188,3001)]); z=grid(xi,np.linspace(-1,1,41))
             s=Rw(z,th,a)+Qw(z-L,b); de=np.minimum(z.real,L-z.real); m=(-s.real*(1+de)**2).max(); g=((-2*z.imag+s.imag)*np.sign(z.imag)+abs(z.imag)).max()
             rep(f'edge {a}->{b}: (2.1) max V_xi(1+d)^2; second bound {g:9.2e}',m,m<-.1 and g<=.02)
     print('ALL OK' if all(OK) else 'SOME FAIL')

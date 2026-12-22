@@ -83,7 +83,7 @@ class Dim:
     def near_zero(s, a1, n=48):
         S = A(0); worst = None; old = None       # S: lower bound of int_{-x}^{x} F'; on the cell [x,y] the quotient int_{-a}^{a} F' / a is
         for j in range(n):                       # bounded below by (S + (a-x) v)/a, which is monotone in a, so by its values at the ends
-            x, y = lo(a1 * j / n), up(a1 * (j + 1) / n); c = x.union(y); v = lo(s.dF(c)) + lo(s.dF(-c))
+            x, y = mid(a1 * j / n), mid(a1 * (j + 1) / n) if j < n - 1 else a1; c = x.union(y); v = lo(s.dF(c)) + lo(s.dF(-c))
             S2 = lo(S + (y - x) * v); new = lo(S2 / y); q = v if j == 0 else (new if new < old else old); S, old = S2, new
             H = q + s.d * lo(s.I(c))
             if not H > 0:

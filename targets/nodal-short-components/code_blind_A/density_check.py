@@ -10,7 +10,8 @@ if mode == 'kacrice':
         A = np.zeros((m+1, N), complex); A[0] = rng.normal(size=N)
         for k in range(2, m+1): A[k] = (rng.normal(size=N)+1j*rng.normal(size=N))/np.sqrt(2)
         z = A/A[0].real; i = np.nonzero((w[2:, None]*np.abs(z[2:])**2).sum(0) < 7)[0]; z = z[:, i].copy(); z[0] = 1; z[1] = 0
-        L = np.nan_to_num(oval_length(z, m), nan=99.); wt = (A[0, i].real**2-np.abs(A[2, i])**2)/(4*np.pi)
+        # 192 rays: with 48 rays narrow necks are missed, which gives +1% at eta = 2
+        L = np.nan_to_num(oval_length(z, m, N=192), nan=99.); wt = (A[0, i].real**2-np.abs(A[2, i])**2)/(4*np.pi)
         out.append([(wt*chi(L, e)).sum()/N for e in etas])
     out = np.array(out); print('Kac-Rice  ', ' '.join('eta=%.1f: %.4e(%.1e)' % (e, out[:, q].mean(), out[:, q].std()/np.sqrt(reps)) for q, e in enumerate(etas)), flush=True)
 else:

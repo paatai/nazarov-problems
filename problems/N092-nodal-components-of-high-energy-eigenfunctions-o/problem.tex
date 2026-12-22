@@ -35,10 +35,14 @@
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S6.5
 ``Comments and questions'', last two paragraphs (p.~30 of the arXiv v1 PDF).\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: reading (ii) has a negative answer for an
-open cone of small smooth potentials (for each of them a positive proportion of the eigenfunctions $\varphi_j$ have at most
-$\frac{2a}3\lambda_j$ nodal components). Perturbations of the metric are open, and the version ``at least some portion of them'' of 2020
-is not decided. Earlier: reading (i) for windows of growing width, and for the eigenvalue clusters of $-\Delta+V$ on the round sphere,
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved for individual eigenfunctions (reading~(ii)
+below), for metrics and for potentials. For every $\delta>0$ there is a non-empty open set $\mathcal W$ of smooth metrics on $\mathbb S^2$,
+with the round metric in its closure, such that for generic $g\in\mathcal W$ (all $g$ in a dense $G_\delta$ subset) and for arbitrarily large $X$ at
+least a portion $1-\delta$ of the eigenfunctions with $\lambda_j\le X$ have at most $\delta\lambda_j$ nodal domains. For almost every metric of
+certain one-parameter families $e^{2\varepsilon f}g_0$ this holds for all large $X$. So the count $N(\varphi_j)=(a+o(1))\lambda_j$ fails for
+generic metrics arbitrarily close to the round one, and also for an open cone of small smooth potentials. Open: generic metrics
+outside $\mathcal W$; whether some portion of the eigenfunctions behaves like random spherical harmonics; lower bounds for $N(\varphi_j)$. Earlier: reading~(i),
+random combinations of eigenfunctions, for windows of growing width and for the eigenvalue clusters of $-\Delta+V$ on the round sphere,
 with an exponential lower tail. See the section \emph{Our progress}.
 
 \section{Statement}
@@ -87,15 +91,17 @@ $N(f)/\lambda\to a$ in probability (or with exponential concentration), $a$ bein
 of $j$.
 \end{problem*}
 \noindent Reading (ii) says the same as: for a uniformly random index $j\le J$, $N(\varphi_j)/\lambda_j\to a$ in probability as
-$J\to\infty$. For small potentials it is false for an open set of $V$, so it does not hold for generic small $V$ (see \emph{Our progress});
-for metrics it is open.
+$J\to\infty$. It is false. Every neighbourhood of the round metric contains a non-empty open set of metrics such that (ii) fails for generic
+metrics in this open set, and for potentials (ii) fails for all $V$ in an open cone (see \emph{Our progress}). ``Generic'' means here: for all
+elements of a dense $G_\delta$ subset.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Why UNCLEAR}: the question is vague, and the two readings have different status. In the literature, reading (i) is known for long
 spectral windows on every smooth metric (see below), but not for single clusters (except, in substance, for Zoll metrics; see below), potentials or with exponential
-concentration. For reading (ii) we found no result that decides the question for generic metrics or generic potentials close to the round
-case. No 2023--2026 source discusses the perturbed-sphere question specifically.
+concentration. For reading (ii) we found no result in the literature that decides the question for generic metrics or generic potentials close to
+the round case; both are decided, in the negative, in the section \emph{Our progress}. No 2023--2026 source discusses the perturbed-sphere
+question specifically.
 \item \emph{Reading (i) for long windows: known (metric perturbations, convergence in probability)}: for every smooth
 metric $g$ on $\mathbb S^2$, let $f$ be the Gaussian combination of the eigenfunctions with
 $\lambda_j\in[(T-\eta)^2,T^2]$, where $\eta=\eta(T)\to\infty$ and $\eta=o(T)$. Sarnak--Wigman \cite[(1.1)--(1.4)]{SW19},
@@ -137,27 +143,100 @@ revolution and zonal potentials without accidental multiplicities reading (ii) f
 eigenfunctions are connected; so a genericity assumption is needed. For $-\Delta+V$ on the round sphere the averaging method
 \cite{Wei77,Gui81} shows: if the mean of $V$ over great circles is not constant, every semiclassical measure of a sequence of
 eigenfunctions is carried by a level set of this mean, so no sequence of eigenfunctions is equidistributed in phase space (see also
-Maci\`a--Rivi\`ere \cite{MR16}). This alone says nothing about $N(\varphi_j)$. For perturbations of the round metric reading (ii) is open.
+Maci\`a--Rivi\`ere \cite{MR16}). This alone says nothing about $N(\varphi_j)$. For perturbations of the round metric
+we found no result on $N(\varphi_j)$ at high energies.
+\item \emph{Eigenfunctions and invariant tori}: if the geodesic flow is close to an integrable one, then by KAM theory a large part of the
+phase space is filled by invariant tori. They carry approximate eigenfunctions with small errors (quasimodes): Lazutkin \cite{Laz93},
+Colin de Verdi\`ere \cite{CdV77}, Popov \cite{Pop00}; for Schr\"odinger operators on the two-sphere at high energies see Thomas--Wassell
+\cite{TW95}. Because of time reversal the tori come in pairs $T$, $-T$, and so the spectrum is asymptotically multiple: Shnirelman \cite{Shn75}.
+True eigenfunctions need not be close to quasimodes. For periodic Schr\"odinger operators at high energies Asch and Knauf \cite{AK99}
+proved, by varying the quasimomentum and counting with Weyl's law, that on average over the quasimomentum most eigenfunctions are close to
+single quasimodes. For one-parameter families of nearly integrable systems on surfaces Gomes and Hassell \cite{GH22} proved that for almost
+every parameter and almost every invariant torus there are eigenfunctions with a positive part of their mass on this torus; see also Gomes
+\cite{Gom23} and, for the variation of a parameter, Hassell \cite{Has10}. We found no application to nodal sets.
 \item \emph{Heuristics from physics}: for separable systems the number of nodal domains is of order $\lambda$, with a non-trivial limit law
 (Blum--Gnutzmann--Smilansky \cite{BGS02}). When a separable system is slightly perturbed, the crossings of nodal lines open and the number
 of nodal domains drops sharply: Aiba--Suzuki \cite{AS05}, numerics and a perturbative explanation for a quartic oscillator. For ellipsoids
-close to the sphere exact nodal counts are conjectured in \cite[Conjecture~42]{EK22}.
+close to the sphere exact nodal counts are conjectured in \cite[Conjecture~42]{EK22}. An unrefereed manuscript \cite{He26} proves the list for three
+different axes and shows that the lists for oblate and for prolate ellipsoids have to be exchanged (fixed degree, small deformation; we did not check
+its proof).
 \item \emph{Most recent related statement}: Muirhead--Wigman, arXiv:2604.22567 (2026) \cite{MW26}, formulate a ``natural
 conjecture on the sign-balance of deterministic Laplace eigenfunctions'', a related open problem for individual
-eigenfunctions. Searches of Dec.~6, 2026 (arXiv, OpenAlex, the 38 works citing \cite{NS10}) and a second check on Dec.~21, 2026 found
+eigenfunctions. Searches of Dec.~6, 2026 (arXiv, OpenAlex, the 38 works citing \cite{NS10}) and further checks on Dec.~21 and~22, 2026 found
 nothing more specific than the works cited above.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial results: a negative answer to reading (ii) for small potentials;
-reading (i) for windows of growing width, recorded from problem N095 (item (19)), and for single eigenvalue clusters of $-\Delta+V$ on the
-round sphere (items (1)--(4) below; N095, item (21)). The problem remains open for metrics.
+verified (passed hostile audit and blind reconstruction) --- reading (ii) is disproved: it fails for generic metrics in open sets that come
+arbitrarily close to the round metric, and for an open cone of small potentials. In addition there are partial results on reading (i): for
+windows of growing width, recorded from problem N095 (item (19)), and for single eigenvalue clusters of $-\Delta+V$ on the round sphere (items
+(1)--(4) below; N095, item (21)).
+
+\subsection*{Reading (ii) for metrics: a negative answer}
+Let $g_0$ be the round metric. The space of smooth metrics on $\mathbb S^2$ carries the $C^\infty$ topology. For a smooth metric $g$ let
+$0=\lambda_1(g)<\lambda_2(g)\le\lambda_3(g)\le\dots$ be the eigenvalues of $-\Delta_g$ with multiplicity. For a real function
+$\varphi\not\equiv0$ let $D(\varphi)$ be the number of its nodal domains, that is, of the connected components of $\{\varphi\ne0\}$;
+$N(\varphi)$ is the number of connected components of the nodal set, as above. An eigenvalue $\lambda>0$ is called \emph{$\delta$-poor} if
+$D(\varphi)\le\delta\lambda$ for every real eigenfunction $\varphi\not\equiv0$ of this eigenvalue. Let $\mathfrak p_\delta(g;X)$ be the
+proportion of the $\delta$-poor ones among the eigenvalues $\lambda_j(g)\le X$.
+\begin{theorem*}
+For every $\delta\in(0,1)$ there are an even polynomial $f$ on $\R^3$, a number $\varepsilon_0>0$ and an open set $\mathcal W$ of smooth
+metrics on $\mathbb S^2$ which contains $g_\varepsilon=e^{2\varepsilon f}g_0$ for all $\varepsilon\in(0,\varepsilon_0)$, so that $g_0$ lies in the
+closure of $\mathcal W$, such that
+\begin{itemize}
+\item[(a)] $\liminf_{X\to\infty}\mathfrak p_\delta(g_\varepsilon;X)\ge1-\delta$ for almost every $\varepsilon\in(0,\varepsilon_0)$; more
+generally, for every $g\in\mathcal W$ the same holds for $e^{2tf}g$ in place of $g_\varepsilon$, for almost every real $t$ with sufficiently small $|t|$;
+\item[(b)] $\limsup_{X\to\infty}\mathfrak p_\delta(g;X)\ge1-\delta$ for all $g$ in a dense $G_\delta$ subset of $\mathcal W$.
+\end{itemize}
+\end{theorem*}
+\begin{corollary*}
+Let $0<\delta<a/2$, and let $\mathcal W$ be so small that all its elements have area at least $2\pi$. For almost every
+$\varepsilon\in(0,\varepsilon_0)$ the metric $g=g_\varepsilon$, and also every $g$ in a dense $G_\delta$ subset of $\mathcal W$, has the following
+property: there is no sequence of indices $j$ of density one along which
+$N(\varphi_j)=\bigl(\frac{a}{4\pi}\operatorname{Area}(g)+o(1)\bigr)\lambda_j$. In particular the round metric has no neighbourhood in which this
+asymptotic law holds for generic metrics, that is, for all metrics of a residual subset.
+\end{corollary*}
+\noindent For area $4\pi$ the asymptotic law in the corollary is reading (ii). By (a) and Fubini's theorem it also fails with positive
+probability for the random metrics $e^{2F}g_0$, $F=\sum_{l,m}a_l\xi_{lm}Y_{lm}$, with independent standard Gaussian variables $\xi_{lm}$,
+spherical harmonics $Y_{lm}$ of degree $l$ and any rapidly decreasing $a_l\ne0$.
+
+The proof gives two further statements. (1) \emph{Most eigenfunctions live on one pair of invariant tori.} In the theorem $f$ and $\varepsilon_0$ can be
+chosen such that for almost every $\varepsilon\in(0,\varepsilon_0)$ there is a set of indices of lower density at least $1-\delta$ with this
+property: every semiclassical measure of real normalized eigenfunctions of $-\Delta_{g_\varepsilon}$ along this set is $\frac12(\mu_T+\mu_{-T})$,
+where $T$ is one invariant torus of the geodesic flow, $-T\ne T$ its image under time reversal, and $\mu_T$ the invariant probability measure on $T$.
+(2) \emph{A family of degree four.} Let $f=d_1x_1^2+d_2x_2^2+d_3x_3^2+sx_1^4$ with $d_1<d_2<d_3$ and small real $s\ne0$, depending on $\delta$. Then
+$\liminf_{X\to\infty}\mathfrak p_\delta(e^{2\varepsilon f}g_0;X)>0$ for almost every small $\varepsilon>0$, with a lower bound that does not depend on $\varepsilon$.
+
+\emph{Proof in brief.} For $x\in\mathbb S^2$ and a covector $\xi\ne0$ at $x$ let $\omega=x\times\xi/|\xi|$, and let $\bar f(\omega)$ be the mean of $f$
+over the great circle orthogonal to $\omega$. For $g=e^{2\varepsilon f}g_0$ the geodesic flow is, after averaging over the great circles, close to
+the integrable flow with the Hamiltonian $|\xi|(1-\varepsilon\bar f(\omega))$. The polynomial $f$ is chosen such that $\bar f$ is close to $\cos2\phi$, where
+$\phi$ is the longitude of $\omega$, outside small discs around the poles. Then the level set $\{\bar f=E\}$ consists of a closed curve $\Gamma_E$ and its antipodal
+image, for every $E\ne0$ with $|E|<1$. By KAM theory (after passing to a covering that removes the degeneracy as $\varepsilon\to0$) all but a small part
+of the unit cotangent bundle is filled by invariant tori $T$ close to $\{\omega\in\Gamma_E\}$ and by their images $-T$. This is stable, so it holds for all
+metrics in an open set. The tori carry quasimodes $u$ with errors $O(\lambda^{-1})$. If the metric is multiplied by $e^{2tf}$, the quasi-eigenvalues move with
+the logarithmic speeds $-2\int f\,d\mu_T\approx-2E$, which are different for different pairs $\pm T$. Hence for almost every $t$ most quasi-eigenvalues
+$\lambda$ have a distance of at least $c\lambda^{-1/2}$ from all others. Near each of these there are at least two eigenvalues, because $u$ and
+$\bar u$ are almost orthogonal. The tori fill almost the whole phase space, so by Weyl's law only a small portion of the eigenvalues is left over, and
+near most of the isolated quasi-eigenvalues there are exactly two. So most real eigenfunctions are close to $\sqrt2\operatorname{Re}(e^{i\theta}u)$.
+Near most points $x$, on the scale of the wavelength, this is a sum of two plane waves, one for each of the two points of $\Gamma_E$ on the great circle
+$C_x=\{\omega:\omega\cdot x=0\}$, with amplitudes proportional to $|\partial_\tau\bar f|^{-1/2}$ at these points, $\partial_\tau$ the derivative along
+$C_x$. For the chosen $f$ the amplitudes are different at almost every $x$. Such a sum has no closed nodal line, and the nodal domains are counted as for potentials (see
+below). Part (b) follows from (a) by Baire's theorem, because for a fixed range of energies the count is stable under small changes of the metric.
+Two independent proofs were found. They differ mainly in the separation of the quasi-eigenvalues. The second one uses quasimodes with errors
+$O(\lambda^{-9})$ and shows that for almost every $t$ even all quasi-eigenvalues of high energy in these families are separated, by at least
+$\lambda^{-5}$ up to a constant factor.
+
+\emph{Credit.} KAM theorem: Moser, in the form of Salamon \cite{Sal04}. Quasimodes on tori: \cite{Laz93,CdV77,Pop00}; a single
+Fourier integral operator for a family of tori: Hitrik--Sj\"ostrand \cite{HS04}. Separation of quasi-eigenvalues by a parameter: Hassell \cite{Has10}, Gomes--Hassell
+\cite{GH22}. The step from separated quasi-eigenvalues to single eigenfunctions by counting is due to Asch and Knauf \cite{AK99}, the
+asymptotic multiplicity caused by the pairs $\pm T$ to Shnirelman \cite{Shn75}. Averaging: \cite{Wei77,Gui81}. Two waves with different amplitudes: \cite{KW18}. As far as we can tell the
+theorem and the corollary are new. Statement (1) seems to be new for metrics on surfaces; for periodic Schr\"odinger operators at high
+energies an analogous theorem is in \cite{AK99}, and \cite{GH22} has a positive part of the mass on almost every torus.
 
 \subsection*{Reading (ii) for small potentials: a negative answer}
 Let $V$ be a smooth real function on the round sphere $\mathbb S^2$. For $n>\|V\|_\infty$ the interval
 $[n(n+1)-\|V\|_\infty,n(n+1)+\|V\|_\infty]$ contains exactly $2n+1$ eigenvalues of $-\Delta+V$ (with multiplicity), the \emph{$n$-th
-cluster}. For a real function $\varphi\not\equiv0$ let $D(\varphi)$ be the number of its nodal domains, that is, of the connected components
-of $\{\varphi\ne0\}$; $N(\varphi)$ is the number of connected components of the nodal set, as above.
+cluster}. $D(\varphi)$ and $N(\varphi)$ are the numbers of nodal domains and of nodal components, as above.
 
 \begin{theorem*}
 Let $d_1<d_2<d_3$ be real numbers and $\delta>0$, and for real $\varepsilon$ let
@@ -204,14 +283,17 @@ The remark on two waves with different amplitudes: Kurlberg--Wigman \cite{KW18},
 spectral measure with four atoms is $0$. The effect itself was seen numerically by Aiba and Suzuki \cite{AS05}. The theorem and the
 corollary are new as far as we can tell.
 
-\emph{What remains open.}
+\emph{What remains open in reading (ii), for metrics and potentials.}
 \begin{itemize}
-\item Reading (ii) for generic metrics close to the round one.
-\item The version of 2020, ``at least some portion of them'': the theorem shows that a positive proportion of the eigenfunctions does not
-have $a\lambda_j$ nodal components; it does not exclude that another portion has. This is not decided for any $V\in\mathcal V$.
+\item Generic metrics outside $\mathcal W$: we do not know whether the law $N(\varphi_j)=(a+o(1))\lambda_j$ fails for generic metrics in a full
+neighbourhood of the round one, or for \emph{all} metrics of some non-empty open set (for potentials the latter is true). The method needs that for most
+values $E$ almost every great circle meets $\{\bar f=E\}$ in exactly four points.
+\item The version of 2020, ``at least some portion of them''. For the metrics $g_\varepsilon$ in part (a) of the theorem on metrics the portion of the
+eigenfunctions with more than $\delta\lambda_j$ nodal domains is at most $\delta$. We do not know whether a positive portion of the eigenfunctions has about
+$a\lambda_j$ nodal components, for any of the metrics in the theorem or any $V\in\mathcal V$.
 \item Potentials outside $\mathcal V$; for instance, whether reading (ii) fails for every smooth $V$ whose mean over great circles is not
 constant. Potentials that are not smooth, or that change with the energy, are not covered.
-\item Question~8 of \cite{Sod16}: whether $\limsup N(\varphi_j)=\infty$ for generic metrics or potentials. The theorem gives upper bounds only.
+\item Question~8 of \cite{Sod16}: whether $\limsup N(\varphi_j)=\infty$ for generic metrics or potentials. The theorems give upper bounds only.
 \end{itemize}
 
 \subsection*{Reading (i): windows of growing width and single clusters}
@@ -300,12 +382,13 @@ counts is an independent second route, through \cite[Theorem~1]{NS16} and Gaussi
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records:\\
+\texttt{targets/nodal-count-perturbed-metrics/AUDIT.md} (reading (ii) for metrics);\\
 \texttt{targets/nodal-count-small-potentials/AUDIT.md} (reading (ii) for small potentials);\\
 \texttt{targets/bandlimited-lower-tail/AUDIT.md} (windows of growing width);\\
 \texttt{targets/potential-clusters/AUDIT.md} (single clusters on the round sphere).\\
 Paper: Curated by Paata Ivanisvili, \emph{Small potentials on the sphere and eigenfunctions with few nodal domains}
 (\texttt{paper/nodal-count-small-potentials/main.pdf}, 18~pp.; paper final, passed two independent paper audits). It contains complete proofs
-of the theorem and of the corollary on reading~(ii) above, with $C^1$-neighbourhoods and with a number $n_0$ that does not depend on
+of the theorem and of the corollary on potentials above, with $C^1$-neighbourhoods and with a number $n_0$ that does not depend on
 $t\in(0,T]$. In addition it contains a stronger theorem (Theorem~1): for every $\delta\in(0,1)$ there are a polynomial $V_0$ and a number
 $\eta>0$ such that for all real $V\in C^\infty(\mathbb S^2)$ with $\|V-V_0\|_{C^1}<\eta$, all $T>0$, all $t\in(0,T]$ and all $n\ge n_0(V,T)$
 at least $(1-\delta)(2n+1)$ of the eigenvalues of $-\Delta+tV$ in the $n$-th cluster are such that every real eigenfunction has at most
@@ -370,5 +453,29 @@ perturbation theory}, IMA J.\ Appl.\ Math.\ \textbf{87} (2022), no.~1, 20--49; a
 Spectr.\ Theory \textbf{15} (2025), no.~3, 995--1044; arXiv:2211.09644.
 \bibitem{Roz} Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Master's thesis, Tel Aviv
 University, 2015; published in Int.\ Math.\ Res.\ Not.\ IMRN (2017), DOI 10.1093/imrn/rnw226.
+\bibitem{GH22} S.~Gomes, A.~Hassell, \emph{Semiclassical scarring on tori in KAM Hamiltonian systems}, J.\ Eur.\ Math.\ Soc.\ \textbf{24}
+(2022), no.~5, 1769--1790; arXiv:1811.11346.
+\bibitem{Gom23} S.~Gomes, \emph{Generic KAM Hamiltonians are not quantum ergodic}, Anal.\ PDE \textbf{16} (2023), no.~1, 119--171;
+arXiv:1811.07718.
+\bibitem{Has10} A.~Hassell, \emph{Ergodic billiards that are not quantum unique ergodic}, with an appendix by the author and L.~Hillairet,
+Ann.\ of Math.\ (2) \textbf{171} (2010), no.~1, 605--618; arXiv:0807.0666.
+\bibitem{AK99} J.~Asch, A.~Knauf, \emph{Quantum transport on KAM tori}, Comm.\ Math.\ Phys.\ \textbf{205} (1999), no.~1, 113--128;
+arXiv:math-ph/9812006.
+\bibitem{Sal04} D.~A.~Salamon, \emph{The Kolmogorov--Arnold--Moser theorem}, Math.\ Phys.\ Electron.\ J.\ \textbf{10} (2004), Paper~3.
+\bibitem{CdV77} Y.~Colin de Verdi\`ere, \emph{Quasi-modes sur les vari\'et\'es riemanniennes}, Invent.\ Math.\ \textbf{43} (1977), no.~1,
+15--52.
+\bibitem{Pop00} G.~Popov, \emph{Invariant tori, effective stability, and quasimodes with exponentially small error terms}, I and II, Ann.\ Henri
+Poincar\'e \textbf{1} (2000), no.~2, 223--248 and 249--279.
+\bibitem{HS04} M.~Hitrik, J.~Sj\"ostrand, \emph{Non-selfadjoint perturbations of selfadjoint operators in $2$ dimensions}~I, Ann.\ Henri Poincar\'e
+\textbf{5} (2004), no.~1, 1--73; arXiv:math/0302297.
+\bibitem{Shn75} A.~I.~Shnirelman, \emph{The asymptotic multiplicity of the spectrum of the Laplace operator}, Uspekhi Mat.\ Nauk \textbf{30} (1975),
+no.~4, 265--266 (Russian); details in his addendum to \cite{Laz93}.
+\bibitem{Laz93} V.~F.~Lazutkin, \emph{KAM theory and semiclassical approximations to eigenfunctions}, Ergebnisse der Mathematik und ihrer
+Grenzgebiete (3) \textbf{24}, Springer, Berlin, 1993.
+\bibitem{TW95} L.~E.~Thomas, S.~R.~Wassell, \emph{Semiclassical approximation for Schr\"odinger operators on a two-sphere at high energy}, J.\ Math.\
+Phys.\ \textbf{36} (1995), no.~10, 5480--5505.
+\bibitem{He26} Z.~He, \emph{Global nodal gluing and corrected spectral lists near the spherical ellipsoid}, unrefereed manuscript, version~1.0,
+1~December 2026, DOI 10.5281/zenodo.24701873 (the record has been removed from the repository; text at
+\url{https://worldresearchstate.com/research/papers/WRS-P001418/v/1/}).
 \end{thebibliography}
 \end{document}

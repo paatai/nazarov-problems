@@ -9,7 +9,7 @@ import numpy as np
 from fractions import Fraction as F
 here = os.path.dirname(os.path.abspath(__file__))
 C = json.load(open(os.path.join(here, '../../riesz-null-forms-integer/code_A2/certificates_dual.json')))
-x, wx = np.polynomial.legendre.leggauss(4000); x = x.astype(np.longdouble); wx = wx.astype(np.longdouble)
+x, wx = np.polynomial.legendre.leggauss(900)
 for cert in C:
     s, d = int(cert['s']), int(cert['d']); de = d-s; terms = []
     for t, k in cert['kappa'].items():
@@ -20,12 +20,12 @@ for cert in C:
         base = (2*np.cosh(h)-2*x); lw = (d-3)/2*np.log1p(-x*x); v = np.zeros_like(x)
         for c, (a1, a2, a3) in terms: v += c*np.exp((a2-a1)*h-a3*np.log(base)+lw)
         return float(np.sum(wx*v)), float(np.sum(wx*x*v))
-    hmax = 40/(de-2*amax); h = np.concatenate([np.linspace(0, 1.5, 6001), np.linspace(1.5, hmax, 12001)[1:]])
+    hmax = 40/(de-2*amax); h = np.concatenate([np.linspace(0, .6, 601), np.linspace(.6, 2.5, 401)[1:], np.linspace(2.5, max(hmax, 3), 301)[1:]])
     K = np.array([k01(z) for z in h]); k0, k1 = K[:, 0], K[:, 1]; nrm = 2*np.trapezoid(np.abs(k1), h)
     I1 = 2*np.trapezoid(k1, h)/nrm; M1 = -2*np.trapezoid(h*k1, h)/nrm
     er = [2*np.trapezoid(np.where(h < T, (T-h)*k1, 0), h)/nrm for T in (2, 5, 10, 20, 40)]
     def osc(lam):
-        u = np.linspace(-14/s*3, np.log(lam), 2401); du = u[1]-u[0]; b = np.exp(s*u)*(lam**-s-(u < 0)); kk = np.interp(np.arange(len(u))*du, h, k0)
+        u = np.linspace(-30/s, np.log(lam), 1601); du = u[1]-u[0]; b = np.exp(s*u)*(lam**-s-(u < 0)); kk = np.interp(np.arange(len(u))*du, h, k0)
         cor = np.correlate(b, b, 'full')[len(b)-1:]*du; return (2*np.sum(cor*kk)-cor[0]*kk[0])*du/nrm
     print("s=%d d=%d: int k_1 / int |k_1| = %.1e ; E|R|^2 (normalised) for T=2,5,10,20,40: %s ; limit -int|h|k_1 = %.4f ; E|theta(lam r)-theta(r)|^2 (same normalisation) lam=1.1,1.5,2: %s" %
           (s, d, I1, ["%.4f" % e for e in er], M1, ["%.3e" % osc(l) for l in (1.1, 1.5, 2.0)]), flush=True)

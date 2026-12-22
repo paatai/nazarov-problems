@@ -1,0 +1,66 @@
+--- a/main.tex
++++ b/main.tex
+@@ -124,14 +124,14 @@
+ \begin{equation}\label{eq:conv}
+ \int_\Sph\|z+\zeta h\|^2\,d\sigma(\zeta)\ge\|z\|^2+k\|h\|^2\qquad(z,h\in Y).
+ \end{equation}
+-For $\K=\R$ this means that $Y$ is $2$-uniformly convex. For $\K=\C$ it is the $2$-uniform PL-convexity of Davis, Garling and Tomczak-Jaegermann \cite{DGT}, a much weaker condition, which holds for $L^1$-spaces and for the duals of $C^*$-algebras. If $Y$ is convex of order~$2$, then Bang's method solves the coefficient problem for the space $Y^*$ and all families of functionals from $Y$ with \eqref{eq:B} whose norms are bounded from below \cite[Proposition~5.1]{CP}. If there are suitable operators $T_N:Y_N^*\to X$ with such spaces $Y_N$, one can solve in this way all finite problems for a space $X$. The theorem says that then the infinite problem has a solution, too.
++For $\K=\R$ this means that $Y$ is $2$-uniformly convex. For $\K=\C$ it is the $2$-uniform PL-convexity of Davis, Garling and Tomczak-Jaegermann \cite{DGT}, a much weaker condition, which holds for $L^1$-spaces and for the duals of $C^*$-algebras. If $Y$ is convex of order~$2$, then Bang's method solves the coefficient problem for the space $Y^*$ and all families of functionals from $Y$ with \eqref{eq:B} whose norms are bounded from below \cite[Proposition~5.1]{CP}. If there are suitable operators $T_N:Y_N^*\to X$ with such spaces $Y_N$, one can solve in this way all finite problems for a space $X$. The theorem says that then the infinite problem has a solution, too, also with arbitrary shifts.
+ 
+ \begin{theorem}\label{thm:oper}
+ Let $X$ be a Banach space over $\K$, and let $x_1,x_2,\ldots\in X^*$ satisfy \eqref{eq:B}. Suppose that there are $k>0$ and $\beta>0$ and, for every $N\in\N$, a reflexive Banach space $Y_N$ over $\K$ that is convex of order~$2$ with the constant $k$ and a linear operator $T_N:Y_N^*\to X$ with
+ \begin{equation}\label{eq:oper}
+ \|T_N\|\le1\qquad\text{and}\qquad\|T_N^*x_j\|\ge\beta\quad(1\le j\le N).
+ \end{equation}
+-Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is $F\in X$ with $\|F\|\le3/(k\beta^2)$ and $|x_j(F)|\ge a_j$ for all $j\in\N$.
++Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ and all $z_j\in\K$ there is $F\in X$ with $\|F\|\le3/(k\beta^2)$ and $|z_j+x_j(F)|\ge a_j$ for all $j\in\N$.
+ \end{theorem}
+ 
+ For $\K=\C$ this contains the complex form of Nazarov's theorem that the space of continuous functions on a compact space is large (Remark~\ref{rem:CT}). Finally we show that the Bessel inequality is essential, at least for real scalars.
+@@ -381,21 +381,39 @@
+ \Bigl\|\sum_jc_ju_j\Bigr\|=\sup_{\|\phi\|\le1}\Bigl|\sum_jc_jx_j(T\phi)\Bigr|\le\Bigl(\sum_j|c_j|^2\Bigr)^{1/2}.
+ \end{equation}
+ 
+-\emph{The extremal vector.} Let $\alpha_j=a_j/\Lambda_i$ for $n_{i-1}<j\le n_i$. Then
++\emph{The extremal vectors.} Let $\alpha_j=a_j/\Lambda_i$ for $n_{i-1}<j\le n_i$. Then
+ \[
+ \sum_j\alpha_j^2\le1+\sum_{i\ge2}4^{i-1}\sum_{j>n_{i-1}}a_j^2\le1+\sum_{i\ge2}4^{i-1}16^{-(i-1)}=\tfrac43 .
+ \]
+-By \eqref{eq:uupper} the series $y(\zeta)=\sum_j\zeta_j\alpha_ju_j$ converges in $Y$ uniformly for $\zeta=(\zeta_j)\in\Sph^\N$. So $y(\cdot)$ is continuous on the compact space $\Sph^\N$, and $\|y(\cdot)\|$ attains its maximum at some point $\zeta$. Let $y=y(\zeta)$. By \eqref{eq:uupper} we have $\|y\|\le(\frac43)^{1/2}$.
++Let $s_j=\frac12k\beta^2z_j$, and let $N\in\N$. For $\zeta=(\zeta_j)\in\Sph^N$ let
++\[
++y(\zeta)=\sum_{j\le N}\zeta_j\alpha_ju_j\qquad\text{and}\qquad\Psi(\zeta)=\tfrac12\|y(\zeta)\|^2+\operatorname{Re}\sum_{j\le N}\zeta_j\alpha_js_j .
++\]
++The function $\Psi$ is continuous on the compact space $\Sph^N$. Let it attain its maximum at the point $\zeta$, and let $y=y(\zeta)$. By \eqref{eq:uupper} we have $\|y\|\le(\frac43)^{1/2}$. By the theorem of Hahn and Banach there is $\phi_N\in Y^*$ with $\|\phi_N\|=\|y\|$ and $\phi_N(y)=\|y\|^2$.
+ 
+-\emph{The lower bounds.} Fix $j$ with $a_j>0$ and let $h=\zeta_j\alpha_ju_j$. By \eqref{eq:lower} $h\ne0$. For $|\xi|=1$ the vector $y-h+\xi h$ is a value of $y(\cdot)$, and its norm is at most $\|y\|$. So \eqref{eq:conv} for $z=y-h$ gives
++\emph{The lower bounds.} Fix $j\le N$ with $a_j>0$ and let $h=\zeta_j\alpha_ju_j$. If we replace $\zeta_j$ by $\xi\zeta_j$ with $\xi\in\Sph$, then $\Psi$ does not increase, that is,
++\[
++\tfrac12\|y-h+\xi h\|^2+\operatorname{Re}(\xi\zeta_j\alpha_js_j)\le\tfrac12\|y\|^2+\operatorname{Re}(\zeta_j\alpha_js_j) .
++\]
++We integrate over $\xi$. Since $\int_\Sph\xi\,d\sigma(\xi)=0$, the inequality \eqref{eq:conv} for $z=y-h$ gives
+ \begin{equation}\label{eq:bang}
+-\|y-h\|^2+k\|h\|^2\le\|y\|^2 .
++\tfrac12\|y-h\|^2+\tfrac k2\|h\|^2\le\tfrac12\|y\|^2+\operatorname{Re}(\zeta_j\alpha_js_j) .
+ \end{equation}
+-In particular $y\ne0$. By the theorem of Hahn and Banach there is $\phi\in Y^*$, which does not depend on $j$, with $\|\phi\|=1$ and $\phi(y)=\|y\|$. Then $\|y\|\le|\phi(y-h)|+|\phi(h)|\le\|y-h\|+|\phi(h)|$, and by \eqref{eq:bang}
++On the other hand, $\|y\|\,\|y-h\|\ge\operatorname{Re}\phi_N(y-h)=\|y\|^2-\operatorname{Re}\phi_N(h)$, and so
+ \[
+-|\phi(h)|\ge\|y\|-\|y-h\|=\frac{\|y\|^2-\|y-h\|^2}{\|y\|+\|y-h\|}\ge\frac{k\|h\|^2}{2\|y\|} .
++\tfrac12\|y-h\|^2\ge\|y\|\,\|y-h\|-\tfrac12\|y\|^2\ge\tfrac12\|y\|^2-\operatorname{Re}\phi_N(h) .
+ \]
+-If $n_{i-1}<j\le n_i$, this and \eqref{eq:lower} give $|\phi(u_j)|\ge k\alpha_j\|u_j\|^2/(2\|y\|)\ge k\beta^2\alpha_j\Lambda_i/(2\|y\|)=k\beta^2a_j/(2\|y\|)$. Let $F=2\|y\|(k\beta^2)^{-1}T\phi$. By \eqref{eq:uj} we have $|x_j(F)|\ge a_j$ for all $j$, and $\|F\|\le2(\frac43)^{1/2}/(k\beta^2)<3/(k\beta^2)$.
++Together with \eqref{eq:bang} this gives
++\[
++\tfrac k2\|h\|^2\le\operatorname{Re}\bigl(\phi_N(h)+\zeta_j\alpha_js_j\bigr)=\operatorname{Re}\bigl(\zeta_j\alpha_j(\phi_N(u_j)+s_j)\bigr)\le\alpha_j|\phi_N(u_j)+s_j| .
++\]
++If $n_{i-1}<j\le n_i$, then $\|h\|^2\ge\alpha_j^2\beta^2\Lambda_i$ by \eqref{eq:lower}, and $\alpha_j\Lambda_i=a_j$. Hence
++\begin{equation}\label{eq:finiteN}
++|s_j+\phi_N(u_j)|\ge\tfrac12k\beta^2a_j\qquad(j\le N);
++\end{equation}
++for $a_j=0$ this is trivial.
++
++\emph{The limit.} The functionals $\phi_N$ lie in the ball of radius $(\frac43)^{1/2}$ of $Y^*$, which is weak$^*$ compact. Let $\phi$ be a weak$^*$ cluster point of the sequence $(\phi_N)$. Since $u_j\in Y$, the inequality \eqref{eq:finiteN} holds for $\phi$ in place of $\phi_N$ and for all $j\in\N$. Let $F=2(k\beta^2)^{-1}T\phi$. By \eqref{eq:uj} we have $z_j+x_j(F)=2(k\beta^2)^{-1}(s_j+\phi(u_j))$. So $|z_j+x_j(F)|\ge a_j$ for all $j$, and $\|F\|\le2(\frac43)^{1/2}/(k\beta^2)<3/(k\beta^2)$.
+ \end{proof}
+ 
+ The weights $\lambda_i$ have the same purpose as the weights $\frac1{k(k+1)}$ in Nazarov's proof for $C(T)$ \cite[Part~3]{Na}: the solutions of the finite problems are not compared with each other, but the operators that produce them are combined into one operator, and the lower bound for the norm of $u_j$ decreases as slowly as we like when $j\to\infty$. The reflexivity of $Y_N$ was used only to know that $T_N^*x_j\in Y_N$ for all $j$.

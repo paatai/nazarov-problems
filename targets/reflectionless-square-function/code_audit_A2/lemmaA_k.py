@@ -21,4 +21,4 @@ for k, d in [(2, 3), (3, 4), (3, 5), (4, 5), (4, 6)]:
             sc = chi(0, t, k); e2 = max(e2, abs(I1-F1[i])/sc**2, abs(I2-F2[i])/sc)
         # (3) by expansion: iint k dT dT = q_t(0) - c int F1 dnu - c int F2 dnu + c^2*0
         K0 = chi(a2+b2, t, k)[:, None]*(chi(D2, t, k)-chi(a2+b2, 2*t, k)[None]); q0 = m@K0@m; TT = q0-c*(m@F1)-c*(m@F2); e3 = max(e3, (q0-TT)/abs(TT))
-    print(f"k={k} d={d}: identity error {e1:.1e}; plane integrals against the formulas {e2:.1e}; largest value of the two plane integrals {top:.1e} (must be <= 0); q_t(0) <= iint k dT dT: {e3 <= 0}", flush=True)
+    print(f"k={k} d={d}: identity error {e1:.1e}; plane integrals against the formulas {f'{e2:.1e}' if k <= 3 else 'not computed'}; largest value of the two plane integrals {top:.1e} (must be <= 0); q_t(0) <= iint k dT dT: {e3 <= 0}", flush=True)

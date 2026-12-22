@@ -1,0 +1,13 @@
+case 1 a 1.5 b 1.6 beta 0.8 ||f-F||^2/||F||^2=1.177e-02 sigma/|F|^2=5.609e-07 mass outside I=1.775e-24 bound=2.665e-21
+case 1 a 2.0 b 2.0 beta 1.4 ||f-F||^2/||F||^2=7.665e-04 sigma/|F|^2=5.528e-09 mass outside I=2.033e-26 bound=2.665e-21
+case 1 a 2.0 b 3.0 beta 2.6 ||f-F||^2/||F||^2=5.439e-05 sigma/|F|^2=3.512e-11 mass outside I=1.040e-21 bound=1.922e-14
+case 1 a 8.0 b 40.0 beta 39.93 ||f-F||^2/||F||^2=2.546e-16 sigma/|F|^2=2.511e-23 mass outside I=2.918e-29 bound=2.504e-10
+case 2 a 4.0 b 1.5 beta 0.7 ||f-F||^2/||F||^2=9.237e-03 sigma/|F|^2=2.451e-07 mass outside I=1.983e-17 bound=1.922e-14
+case 2 a 5.0 b 3.0 beta 2.5 ||f-F||^2/||F||^2=7.207e-05 sigma/|F|^2=5.647e-10 mass outside I=5.556e-17 bound=1.924e-11
+case 2 a 6.0 b 20.0 beta 19.9 ||f-F||^2/||F||^2=5.725e-12 sigma/|F|^2=2.013e-18 mass outside I=2.341e-16 bound=2.680e-03
+case 1 a 20 b 20 beta 3.0 ||f-F||^2/||F||^2=2.121e-05 sigma/|F|^2=9.498e-11 mass outside I=0.000e+00 bound=0.000e+00
+case 1 a 20 b 200 beta 15.0 ||f-F||^2/||F||^2=4.341e-08 sigma/|F|^2=8.940e-13 mass outside I=0.000e+00 bound=0.000e+00
+case 1 a 200 b 20 beta 2.0 ||f-F||^2/||F||^2=1.774e-04 sigma/|F|^2=3.490e-13 mass outside I=0.000e+00 bound=0.000e+00
+case 2 a 20 b 20 beta 2.0 ||f-F||^2/||F||^2=2.520e-04 sigma/|F|^2=7.751e-10 mass outside I=0.000e+00 bound=0.000e+00
+case 2 a 20 b 400 beta 12.0 ||f-F||^2/||F||^2=2.716e-08 sigma/|F|^2=1.729e-12 mass outside I=0.000e+00 bound=0.000e+00
+case 1 a 200 b 2000 beta 14.0 ||f-F||^2/||F||^2=1.835e-07 sigma/|F|^2=8.878e-18 mass outside I=0.000e+00 bound=0.000e+00

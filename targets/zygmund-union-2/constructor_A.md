@@ -252,6 +252,11 @@ Theorem 1.2 of the paper. The union theorem for Sidon sets: S. W. Drury, C. R. A
 *Credit.* The counting step for one spectrum and the expansion step are Nazarov's (Algebra i Analiz 5 (1993), no. 4, Theorem 3.6 and
 Corollary 3.5′). The first-pass paper supplies the framework (Lemmas 2.1, 2.2, 2.5, Proposition 3.4).
 
+*Numerical checks (evidence only).* `code_A/check_union.py` (output `code_A/check_union.txt`): Lemma 4.1 for 60 random configurations
+(J = 2, 3; random spectra in [−300, 300]; E a random union of cells of size 2^{−12} or an arc; random η): the smallest eigenvalue of the
+compression of χ_E to V^⊥ always exceeded Jm' − J + 1 − Jη (smallest margin 0.034), and dim V never exceeded the bound of the lemma.
+Proposition 3 for J = 2, …, 5: Gram matrices equal to the identity up to 10^{−15}, and the sums vanish on [1/J, 1) up to 10^{−14}.
+
 ## 10. What an auditor should attack hardest
 
 1. **Lemma 4.1**: that f ⊥ V implies g_j ⊥ V_j for the orthogonal decomposition; the pointwise identity for f_s (needs j, k ∈ {1,…,J}, so

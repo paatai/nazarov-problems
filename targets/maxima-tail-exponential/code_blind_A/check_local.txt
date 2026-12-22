@@ -38,8 +38,8 @@ root child    0: (3) xi>=50: max of V_xi(xi^2+400), must be <= -1/10  -9.9986e-0
 root child    0: (3) xi>=50: max of V_eta sgn eta+|eta|, <= 0.01     0.0000e+00 ok
 root (4) |grad V+z| on the strip, xi<=50                             2.5035e-03 ok
 root (4) |grad V+z| on |z|<=1                                        2.5063e-03 ok
-Y child   60: Lemma 2, max |R||zeta|^2 on the wide domain            1.0057e+00 ok
-Y child  -60: Lemma 2, max |R||zeta|^2 on the wide domain            1.0057e+00 ok
+Y child   60: Lemma 2, max |R||zeta|^2 on the wide domain            1.0058e+00 ok
+Y child  -60: Lemma 2, max |R||zeta|^2 on the wide domain            1.0058e+00 ok
 bend+ child   30: Lemma 2, max |R||zeta|^2 on the wide domain        1.0000e+00 ok
 bend- child  -30: Lemma 2, max |R||zeta|^2 on the wide domain        1.0000e+00 ok
 root child    0: Lemma 2, max |R||zeta|^2 on the wide domain         1.0000e+00 ok
@@ -56,7 +56,7 @@ edge bend+->leaf: (2.1) max V_xi(1+d)^2; second bound  0.00e+00     -8.6941e-01 
 edge bend-->Y: (2.1) max V_xi(1+d)^2; second bound  0.00e+00        -8.6941e-01 ok
 edge bend-->bend+: (2.1) max V_xi(1+d)^2; second bound  0.00e+00    -8.6941e-01 ok
 edge bend-->leaf: (2.1) max V_xi(1+d)^2; second bound  0.00e+00     -8.6941e-01 ok
-edge root->Y: (2.1) max V_xi(1+d)^2; second bound  0.00e+00         -9.9978e-01 ok
-edge root->bend+: (2.1) max V_xi(1+d)^2; second bound  0.00e+00     -9.9978e-01 ok
-edge root->leaf: (2.1) max V_xi(1+d)^2; second bound  0.00e+00      -9.9978e-01 ok
+edge root->Y: (2.1) max V_xi(1+d)^2; second bound  0.00e+00         -9.9964e-01 ok
+edge root->bend+: (2.1) max V_xi(1+d)^2; second bound  0.00e+00     -9.9964e-01 ok
+edge root->leaf: (2.1) max V_xi(1+d)^2; second bound  0.00e+00      -9.9964e-01 ok
 ALL OK

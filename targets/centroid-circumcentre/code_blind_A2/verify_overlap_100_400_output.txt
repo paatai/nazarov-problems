@@ -29,4 +29,4 @@ d =  370  c_d = [0.996940706763 +/- 2.86e-13]  d(1-h) = [0.13499779 +/- 8.29e-10
 d =  380  c_d = [0.997023942745 +/- 2.53e-14]  d(1-h) = [0.13387781 +/- 4.17e-9]  H >= 0.021 on [0,a1]   G <= -0.0021 on [a1,d(1-h)]  (26 cells)
 d =  390  c_d = [0.997102825072 +/- 4.21e-13]  d(1-h) = [0.13279540 +/- 3.32e-9]  H >= 0.014 on [0,a1]   G <= -0.0019 on [a1,d(1-h)]  (26 cells)
 d =  400  c_d = [0.997177684868 +/- 4.17e-13]  d(1-h) = [0.13174837 +/- 2.24e-9]  H >= 0.007 on [0,a1]   G <= -0.0016 on [a1,d(1-h)]  (26 cells)
-verified for all 301 integers d in [100, 400]: Lambda(a) < 0 for 0 < a <= d(1-h).  min of the lower bounds of H: 0.0071; max of the upper bounds of G: -0.00161;  36 s
+verified for all 301 integers d in [100, 400]: Lambda(a) < 0 for 0 < a <= d(1-h).  min of the lower bounds of H: 0.0071; max of the upper bounds of G: -0.00161;  44 s

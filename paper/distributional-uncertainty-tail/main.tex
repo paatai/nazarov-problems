@@ -18,12 +18,15 @@
 \newcommand{\Rm}{\mathbb{R}_-}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Cp}{\mathbb{C}_+}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
 \newcommand{\cG}{\mathcal{G}}
 \newcommand{\cU}{\mathcal{U}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\one}{\mathbf{1}}
-\DeclareMathOperator{\supp}{supp}
+\newcommand{\TT}{\widetilde T}
 \DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\re}{Re}
 
 \begin{document}
 
@@ -31,11 +34,11 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 \date{22 December 2026}
 
-\subjclass[2020]{Primary 42A38; Secondary 30H10, 31A15}
-\keywords{Uncertainty principle, Fourier transform, one-sided decay, decay in distribution, Hardy space, harmonic measure, Baire category}
+\subjclass[2020]{Primary 42A38; Secondary 30H10, 31A15, 60G50}
+\keywords{Uncertainty principle, Fourier transform, one-sided decay, decay in distribution, Hardy space, harmonic measure, random walk, Baire category}
 
 \begin{abstract}
-For $f\in L^2(\mathbb R)$ and $a,b>0$ let $\alpha_f(a)$ be the infimum of $\int_{(-\infty,0)\setminus E}|f|^2$ over all sets $E$ of measure at most $a$, and let $\sigma_f(b)=\int_{-\infty}^{-b}|\hat f|^2$. We prove that for every $f\not\equiv0$ and every $K$ the inequality $\alpha_f(a)+\sigma_f(b)\ge\exp(-4\pi^2ab+K(a+b))$ holds for all sufficiently large $a$ and $b$. This is sharp: for generic $f$ and any given sequence of pairs $(a,b)$ with $a,b\to\infty$ the opposite inequality holds for infinitely many pairs of the sequence, if $K$ is replaced by numbers that tend to infinity. If the sets $E$ may lie anywhere on the line, the same is true with $\exp(-\pi^2ab+K(a+b/a))$. The results concern a question of Nazarov on functions that are small in distribution on a half-line together with their Fourier transforms. In a quantitative form one asks for the constants $C$ such that $f\equiv0$ if the lower limit of $e^{Cab}(\alpha_f(a)+\beta_f(b))$ is $0$ as $a,b\to\infty$, where $\beta_f=\alpha_{\hat f}$. If $\beta_f$ is replaced by the tail $\sigma_f$, the answer is $C\ge4\pi^2$, and it is $C\ge\pi^2$ if in addition $E$ may lie anywhere on the line. For $\beta_f$ itself the question remains open; we show that $C\ge4\pi^2$ and $C\ge\pi^2$ are necessary. The proof uses Jensen's inequality, estimates of harmonic measure and a comparison of two different scales.
+Nazarov asked for uniqueness theorems for functions $f\in L^2(\mathbb R)$ that are small in distribution on a half-line together with their Fourier transforms. In a quantitative form one looks for constants $C$ such that $f\equiv0$ if $e^{Cab}(\alpha_f(a)+\beta_f(b))$ has the lower limit $0$ as $a,b\to\infty$. Here $\alpha_f(a)$ is the infimum of $\int_{(-\infty,0)\setminus E}|f|^2$ over all sets $E$ of measure at most $a$, and $\beta_f=\alpha_{\hat f}$. We find the critical constants if only one of the two conditions is in distribution. If $\beta_f$ is replaced by the tail $\sigma_f(b)=\int_{-\infty}^{-b}|\hat f|^2$, the critical constant is $4\pi^2$. If in addition the sets $E$ may lie anywhere on the line, it is $\pi^2$. More precisely, for every $f\not\equiv0$ and every $K$ the two sums are at least $\exp(-4\pi^2ab+K(a+b))$ and $\exp(-\pi^2ab+K(a+b/a))$ for all large $a$ and $b$; for generic $f$ this fails along any given sequence of pairs $(a,b)$ if $K$ is replaced by numbers that tend to infinity. If the exceptional sets for $f$ are intervals on the line and $\hat f$ is small in distribution on the half-line, the critical constant is $\pi^2$, too. If both conditions are in distribution, the question remains open, and we obtain $4\pi^2$ and $\pi^2$ as lower bounds for $C$. The proofs use Jensen's inequality, estimates of harmonic measure, a comparison of two different scales and, for intervals, a random walk on the frequency axis.
 \end{abstract}
 
 \maketitle
@@ -72,11 +75,11 @@ Is there a constant $C$ such that, for every $f\in L^2(\R)$,
 Is there a constant $C$ with this property for $A_f(a)+\beta_f(b)$?
 \end{question}
 
-Both questions are open, and we do not answer them. We find the exact constants if the condition on $\hat f$ is replaced by a condition on its tail. Let
+Both questions are open, and we do not answer them. We find the critical constants if only one of the two conditions is in distribution, and the other one is a condition on a tail, or on the complement of an interval. Let
 \[
-\tau_f(a)=\int_{-\infty}^{-a}|f|^2\,dx,\qquad T_f(a)=\int_{|x|>a/2}|f|^2\,dx,\qquad\sigma_f(b)=\tau_{\hat f}(b)=\int_{-\infty}^{-b}|\hat f|^2\,d\xi .
+\tau_f(a)=\int_{-\infty}^{-a}|f|^2\,dx,\qquad\sigma_f(b)=\tau_{\hat f}(b)=\int_{-\infty}^{-b}|\hat f|^2\,d\xi,\qquad T_f(a)=\int_{|x|>a/2}|f|^2\,dx,
 \]
-Then $\alpha_f\le\tau_f$, $A_f\le T_f$ and $\beta_f\le\sigma_f$. We also consider the infimum $\widetilde T_f(a)$ of $\int_{\R\setminus I}|f|^2\,dx$ over all intervals $I$ of length at most $a$, so that $A_f\le\widetilde T_f\le T_f$.
+and let $\TT_f(a)$ be the infimum of $\int_{\R\setminus I}|f|^2\,dx$ over all intervals $I$ of length at most $a$. Then $\alpha_f\le\tau_f$, $\beta_f\le\sigma_f$ and $A_f\le\TT_f\le T_f$.
 
 \subsection{Results}
 
@@ -98,26 +101,30 @@ T_f(a_k)+\sigma_f(b_k)&\le\exp\Bigl(-\pi^2a_kb_k+K_k\Bigl(a_k+\frac{b_k}{a_k}\Bi
 
 So the constants $4\pi^2$ and $\pi^2$ are exact, and for generic $f$, that is, for all $f$ in a dense $G_\delta$ set, also the orders $a+b$ and $a+b/a$ of the second terms, along every given sequence of pairs $(a_k,b_k)$. In the first case this order is natural, because the function $e^{2\pi imx}f(x-c)$ with fixed real $c$ and $m$ has the tails $\tau_f(a+c)$ and $\sigma_f(b+m)$. The number $N$ in Theorem~\ref{thm:lower} depends on $f$, also if $f$ has norm $1$. For instance, let $g\in L^2(\R)$ vanish off $(0,1)$ and let $f_m(x)=e^{2\pi imx}g(x)$. Then $\alpha_{f_m}(a)=A_{f_m}(a)=0$ for $a\ge1$, and $\sigma_{f_m}(b)=\sigma_g(b+m)$ tends to $0$ as $m\to\infty$ for fixed $b$.
 
-Let $\mathcal D_f(a,b)$ be one of the sums above, for example $\alpha_f(a)+\sigma_f(b)$. We call a real number $C$ \emph{admissible} for this sum if, for every $f\in L^2(\R)$, $\liminf_{a,b\to\infty}e^{Cab}\mathcal D_f(a,b)=0$ implies $f\equiv0$.
+In the third theorem the condition on $\hat f$ is in distribution, and $f$ is small off an interval.
+
+\begin{theorem}\label{thm:interval}
+Let $f\in L^2(\R)$, $f\not\equiv0$, and $C>\pi^2$. Then $e^{Cab}(\TT_f(a)+\beta_f(b))\to\infty$ as $a,b\to\infty$.
+\end{theorem}
+
+Let $\mathcal D_f(a,b)$ be one of the sums above, for example $\alpha_f(a)+\sigma_f(b)$. We call a real number $C$ \emph{admissible} for this sum if, for every $f\in L^2(\R)$, $\liminf_{a,b\to\infty}e^{Cab}\mathcal D_f(a,b)=0$ implies $f\equiv0$. Then all larger constants are admissible, too. We call the infimum of the admissible constants the critical constant.
 
 \begin{corollary}\label{cor:admissible}\leavevmode
 \begin{enumerate}
 \item[(i)] A constant $C$ is admissible for $\alpha_f(a)+\sigma_f(b)$ if and only if $C\ge4\pi^2$. The same is true for $\tau_f(a)+\beta_f(b)$ and for $\tau_f(a)+\sigma_f(b)$.
-\item[(ii)] A constant $C$ is admissible for $A_f(a)+\sigma_f(b)$ if and only if $C\ge\pi^2$. The same is true for $\widetilde T_f(a)+\sigma_f(b)$ and for $T_f(a)+\sigma_f(b)$.
-\item[(iii)] If $C$ is admissible for $\alpha_f(a)+\beta_f(b)$, then $C\ge4\pi^2$. If $C$ is admissible for $A_f(a)+\beta_f(b)$, then $C\ge\pi^2$.
-\item[(iv)] For $\widetilde T_f(a)+\beta_f(b)$ all constants $C\ge2\pi^2$ are admissible, and constants $C<\pi^2$ are not.
+\item[(ii)] A constant $C$ is admissible for $A_f(a)+\sigma_f(b)$ if and only if $C\ge\pi^2$. The same is true for $\TT_f(a)+\sigma_f(b)$ and for $T_f(a)+\sigma_f(b)$.
+\item[(iii)] For $\TT_f(a)+\beta_f(b)$ and for $T_f(a)+\beta_f(b)$ all constants $C>\pi^2$ are admissible, and constants $C<\pi^2$ are not.
+\item[(iv)] If $C$ is admissible for $\alpha_f(a)+\beta_f(b)$, then $C\ge4\pi^2$. If $C$ is admissible for $A_f(a)+\beta_f(b)$, then $C\ge\pi^2$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
 Let $C\ge4\pi^2$ and $f\not\equiv0$. By \eqref{eq:lower1} with $K=1$ we have $e^{Cab}(\alpha_f(a)+\sigma_f(b))\ge e^{a+b}$ for all large $a$ and $b$. So $C$ is admissible for $\alpha_f(a)+\sigma_f(b)$, and then also for the larger sum $\tau_f(a)+\sigma_f(b)$. Let $g$ be the complex conjugate of $\hat f$. Then $\hat g$ is the complex conjugate of $f$, so $\alpha_g=\beta_f$ and $\sigma_g=\tau_f$, and $C$ is admissible for $\tau_f(a)+\beta_f(b)$ as well.
 
-Let $C<4\pi^2$. We apply Theorem~\ref{thm:sharp} with $a_k=b_k=k$ and $K_k=\sqrt k$ and take $f\in\cG$, $f\not\equiv0$. By \eqref{eq:sharp1} the lower limit of $e^{Cab}(\tau_f(a)+\sigma_f(b))$ is $0$. So $C$ is not admissible for $\tau_f(a)+\sigma_f(b)$, and then not for the smaller sums $\alpha_f(a)+\sigma_f(b)$, $\tau_f(a)+\beta_f(b)$ and $\alpha_f(a)+\beta_f(b)$. The statements on $A_f$, $\widetilde T_f$ and $T_f$ in (ii)--(iv) follow in the same way from \eqref{eq:lower2} and \eqref{eq:sharp2}, except for the first statement in (iv).
-
-To prove this statement, let $C\ge2\pi^2$ and let $e^{Ca_kb_k}(\int_{\R\setminus I_k}|f|^2dx+\beta_f(b_k))\to0$ with $a_k,b_k\to\infty$ and intervals $I_k$ of length at most $a_k$. Let $g(x)=\overline{f(-x)}$. Then $\hat g=\overline{\hat f}$, so $\beta_g=\beta_f$. The integral over $\R\setminus I_k$ is at least $\tau_f(\frac{a_k}2)$ if the centre of $I_k$ is not negative, and at least $\int_{a_k/2}^\infty|f|^2dx=\tau_g(\frac{a_k}2)$ otherwise. One of the two cases occurs for infinitely many $k$. Since $Ca_kb_k\ge4\pi^2\cdot\frac{a_k}2\cdot b_k$, it follows from (i) that $f\equiv0$ or $g\equiv0$.
+Let $C<4\pi^2$. We apply Theorem~\ref{thm:sharp} with $a_k=b_k=k$ and $K_k=\sqrt k$ and take $f\in\cG$, $f\not\equiv0$. By \eqref{eq:sharp1} the lower limit of $e^{Cab}(\tau_f(a)+\sigma_f(b))$ is $0$. So $C$ is not admissible for $\tau_f(a)+\sigma_f(b)$, and then not for the smaller sums $\alpha_f(a)+\sigma_f(b)$, $\tau_f(a)+\beta_f(b)$ and $\alpha_f(a)+\beta_f(b)$. The statements on $A_f$, $\TT_f$ and $T_f$ follow in the same way from \eqref{eq:lower2}, \eqref{eq:sharp2} and Theorem~\ref{thm:interval}.
 \end{proof}
 
-In particular, $\limsup_{a,b\to\infty}\frac1{ab}\log\frac1{\alpha_f(a)+\sigma_f(b)}\le4\pi^2$ for every $f\not\equiv0$, with equality for generic $f$. The tail of $\hat f$ can be replaced by the integral over the complement of any set that stays in an interval next to $0$ of length comparable with $b$.
+In particular, $\limsup_{a,b\to\infty}\frac1{ab}\log\frac1{\alpha_f(a)+\sigma_f(b)}\le4\pi^2$ for every $f\not\equiv0$, with equality for generic $f$. In (i) and (ii) the tail of $\hat f$ can be replaced by the integral over the complement of any set that stays in an interval next to $0$ of length comparable with $b$.
 
 \begin{corollary}\label{cor:local}
 Let $f\in L^2(\R)$, $L>0$, $a_k,b_k\to\infty$ and $\Sigma_k\subset(-Lb_k,0)$. If $\alpha_f(a_k)+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\,d\xi\le e^{-4\pi^2La_kb_k}$ for all $k$, then $f\equiv0$. The same is true with $A_f$ and $\pi^2$ in place of $\alpha_f$ and $4\pi^2$.
@@ -128,19 +135,19 @@ The integral is at least $\sigma_f(Lb_k)$. If $f\not\equiv0$, then \eqref{eq:low
 \end{proof}
 
 \subsection{What was known}
-Theorem~\ref{thm:lower} requires that $f$ and $\hat f$ are small for one sequence of pairs $(a,b)$ only. There are many results in which a one-sided decay is required at all large distances. The best known one is the one-sided form of Morgan's theorem \cite{Mor}; see \cite[Section~2.3]{N93}, \cite[Section~1.6]{Dem} and, for versions in which one of the two conditions is in distribution, \cite{OSM}. The critical constants are different there. For instance, let $\tau_f(a)+\sigma_f(a)\le e^{-Ca^2}$ for all large $a$. If $C>2\pi$, then $f\equiv0$. This follows from \cite[Theorem~M]{OSM} with $p=2$, because such bounds for the tails give a bound for $\int_{-\infty}^{-a}|f|\,dx$ and a majorant of $|\hat f|$ in distribution on $\Rm$, with every smaller constant. The Gaussian $e^{-\pi x^2}$ shows that $2\pi$ is the critical constant here. If the inequality is required for a sequence $a_k\to\infty$ only, the critical constant is $4\pi^2$ by Theorems~\ref{thm:lower} and~\ref{thm:sharp}. If one requires only that $\int_{-\infty}^{-a}|f|\,dx=O(e^{-c\sqrt a})$ for some $c>0$, and nothing about $\hat f$, then $\log|\hat f|$ is integrable near almost every point at which $\hat f\ne0$; this is a theorem of Malman \cite[Theorem~A]{Mal}. For general background we refer to the book of Havin and J\"oricke \cite{HJ}.
+In the results above $f$ and $\hat f$ need to be small along one sequence of pairs $(a,b)$ only. There are many results in which a one-sided decay is required at all large distances. The best known one is the one-sided form of Morgan's theorem \cite{Mor}; see \cite[Section~2.3]{N93}, \cite[Section~1.6]{Dem} and, for versions in which one of the two conditions is in distribution, \cite{OSM}. The critical constants are different there. For instance, let $\tau_f(a)+\sigma_f(a)\le e^{-Ca^2}$ for all large $a$. If $C>2\pi$, then $f\equiv0$. This follows from \cite[Theorem~M]{OSM} with $p=2$, because such bounds for the tails give a bound for $\int_{-\infty}^{-a}|f|\,dx$ and a majorant of $|\hat f|$ in distribution on $\Rm$, with every smaller constant. The Gaussian $e^{-\pi x^2}$ shows that $2\pi$ is the critical constant here. If the inequality is required for a sequence $a_k\to\infty$ only, the critical constant is $4\pi^2$ by Theorems~\ref{thm:lower} and~\ref{thm:sharp}. If one requires only that $\int_{-\infty}^{-a}|f|\,dx=O(e^{-c\sqrt a})$ for some $c>0$, and nothing about $\hat f$, then $\log|\hat f|$ is integrable near almost every point at which $\hat f\ne0$; this is a theorem of Malman \cite[Theorem~A]{Mal}. For general background we refer to the book of Havin and J\"oricke \cite{HJ}.
 
-For $A_f(a)+\sigma_f(b)$ it was known that every constant $C>32$ is admissible and that admissible constants are larger than $\pi$ \cite[Propositions~1.1 and~4.3]{SOS}; for $\widetilde T_f(a)+\beta_f(b)$ the same was known with $512/\pi^2$ in place of $32$ \cite[Proposition~9.5]{SOS}. The exact values were posed there as an open problem. For $\alpha_f(a)+\beta_f(b)$ it was known that admissible constants are larger than $2\pi$ \cite[Proposition~3.1]{OSM}. These lower bounds come from the Gaussian. Theorems~\ref{thm:lower} and~\ref{thm:sharp} are new as far as we know. The tools are classical.
+For $A_f(a)+\sigma_f(b)$ it was known that every constant $C>32$ is admissible and that admissible constants are larger than $\pi$ \cite[Propositions~1.1 and~4.3]{SOS}; for $\TT_f(a)+\beta_f(b)$ the same was known with $512/\pi^2$ in place of $32$ \cite[Proposition~9.5]{SOS}. The exact values were posed there as an open problem. For $\alpha_f(a)+\beta_f(b)$ it was known that admissible constants are larger than $2\pi$ \cite[Proposition~3.1]{OSM}. These lower bounds come from the Gaussian. Theorems~\ref{thm:lower}, \ref{thm:sharp} and~\ref{thm:interval} are new as far as we know. The tools are classical.
 
 \subsection{On the proofs}
 Let $f$ and $\hat f$ be of size $e^{-M}$ on $G=\Rm\setminus E$ and on $(-\infty,-b)$, in the sense of $L^2$. We remove the frequencies below $-b$ from $f$. The result is a function $h$ that is close to $f$ and has an analytic extension to the upper half-plane with $|h(x+iy)|\lesssim e^{2\pi by}$. By Jensen's inequality the smallness of $h$ on $G$ improves this bound by the factor $e^{-M\omega}$, where $\omega$ is the harmonic measure of $G$ at $x+iy$. Since $|E|\le a$, we have $\omega\ge(1+o(1))\frac y{\pi a}$ for large $a$, and $E=(-a,0)$ is the extremal set. If $M=(1+\eps)2\pi^2ab$, then $h$ is exponentially small near the real line, so $f\equiv0$. For the exact constant, $M=2\pi^2ab$, the two factors compensate each other, and we only get that $h$ stays bounded. At this point we use the hypothesis for two pairs $(a_i,b_i)$ and $(a_k,b_k)$ at the same time, where $i$ is fixed and $k\to\infty$. The smallness of $f$ at the scale of the first pair gives another factor, which is about $e^{-2\pi b_iy}$, and $i$ is arbitrary. For $\R$ in place of $\Rm$ the set $E$ with the smallest $\omega$ is the interval of length $a$ with the centre $x$. It gives $\omega\approx\frac{4y}{\pi a}$, hence the constant $\pi^2$. Since this set depends on $x$, we compare two points $x$.
 
-For Theorem~\ref{thm:sharp} let $H$ be a bounded analytic function in the upper half-plane with $|H|=1$ on the interval $I=(-a,\infty)$, or $I=(-\frac a2,\frac a2)$, and $|H|=e^{-M}$ on the rest of the line. Near $0$ the phase of $H$ is almost linear, and we choose $M$ such that it is compensated by the factor $e^{-2\pi ib'x}$, where $b'$ is slightly smaller than $b$. Let $E=He^{-2\pi ib'x}$ and let $F$ be smooth with compact support. We remove the frequencies below $-(b-b')$ from $\overline EF$ and multiply the result by $E$. The function that we obtain is close to $F$, small off $I$, and has no frequencies below $-b$.
+For Theorem~\ref{thm:sharp} let $H$ be a bounded analytic function in the upper half-plane with $|H|=1$ on the interval $I=(-a,\infty)$, or $I=(-\frac a2,\frac a2)$, and $|H|=e^{-M}$ on the rest of the line. Near $0$ the phase of $H$ is almost linear, and we choose $M$ such that it is compensated by the factor $e^{-2\pi ib'x}$, where $b'$ is slightly smaller than $b$. Let $Q=He^{-2\pi ib'x}$ and let $F$ be smooth with compact support. We remove the frequencies below $-(b-b')$ from $\overline QF$ and multiply the result by $Q$. The function that we obtain is close to $F$, small off $I$, and has no frequencies below $-b$.
+
+For Theorem~\ref{thm:interval} let $\varphi$ be the Fourier transform of $f\one_I$, $|I|\le a$. This is an entire function of exponential type $\pi a$. It is of size $e^{-M}$ on $\Rm\setminus\Sigma$, where $|\Sigma|\le b$. We estimate $\log|\varphi|$ along a random walk on the real line that is stopped when it leaves $\Sigma\cup(0,\rho)$. The densities of the steps decrease with the distance. Therefore the bound does not become smaller if we move the parts of $\Sigma$ together, and $\Sigma=(-b,0)$ is the extremal case, in which the bound can be computed.
 
 \subsection{What stays open}
-We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. If there are, it is possible that the critical values are $4\pi^2$ and $\pi^2$ again. Our proof needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$.
-
-We also do not know the critical value for $\widetilde T_f(a)+\beta_f(b)$. By Corollary~\ref{cor:admissible} it lies between $\pi^2$ and $2\pi^2$.
+We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. If there are, it is possible that the critical constants are $4\pi^2$ and $\pi^2$ again. The first method above needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane, and the second one needs the analytic extension of $\hat f$. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$. We also do not know whether the constant $\pi^2$ itself is admissible for $\TT_f(a)+\beta_f(b)$.
 
 \section{The basic estimates}
 
@@ -153,7 +160,7 @@ So $\omega_z(G)$ is the harmonic measure of $G$ at $z$, $\omega_z(\R)=1$ and $P_
 \begin{equation}\label{eq:jensen}
 \log|g(z)|\le\int_\R P_z(t)\log|g(t)|\,dt\qquad(z\in\Cp).
 \end{equation}
-If $g\in H^2$ and $H$ is a bounded analytic function on $\Cp$, then $Hg\in H^2$, and the boundary function of $Hg$ is the product of the boundary functions.
+The same is true for bounded analytic functions $g\not\equiv0$ on $\Cp$. If $g\in H^2$ and $H$ is a bounded analytic function on $\Cp$, then $Hg\in H^2$, and the boundary function of $Hg$ is the product of the boundary functions.
 
 \begin{lemma}\label{lem:basic}
 Let $g\in H^2$ and $\|g\|\le1$. Let $G_1,\dots,G_m\subset\R$ be disjoint sets and $M_1,\dots,M_m$ real numbers with $\int_{G_i}|g|^2\,dt\le e^{-2M_i}$. Then
@@ -198,7 +205,7 @@ Suppose that $|h_k(z)|\ge\eta>0$ for all $k$ in an infinite set $\mathcal K$. By
 \end{proof}
 
 \begin{lemma}\label{lem:rect}
-Let $p<q$ and $Q=\{x+iy:p\le x\le q,\ 0<y\le1\}$. If $\sup_k\sup_{z\in Q}v_k(z)<\infty$, then $\int_p^qf\,dx=0$.
+Let $p<q$ and $R=\{x+iy:p\le x\le q,\ 0<y\le1\}$. If $\sup_k\sup_{z\in R}v_k(z)<\infty$, then $\int_p^qf\,dx=0$.
 \end{lemma}
 
 \begin{proof}
@@ -206,7 +213,7 @@ Let $S$ be the supremum. For $0<s<1$ Cauchy's theorem gives
 \[
 \int_p^qh_k(x+is)\,dx=\int_p^qh_k(x+i)\,dx+i\int_s^1\bigl(h_k(p+iy)-h_k(q+iy)\bigr)\,dy .
 \]
-As $s\to0$, the functions $h_k(\cdot+is)$ tend to $h_k$ in $L^2(\R)$. By Lemma~\ref{lem:two}(i) we have $|h_k(z)|\le y^{-1/2}e^S$ on $Q$, and this is integrable on the vertical sides. So the equation holds for $s=0$, too. Now let $k\to\infty$. The left side tends to $\int_p^qf\,dx$. The right side tends to $0$ by Lemma~\ref{lem:two}(ii) and dominated convergence.
+As $s\to0$, the functions $h_k(\cdot+is)$ tend to $h_k$ in $L^2(\R)$. By Lemma~\ref{lem:two}(i) we have $|h_k(z)|\le y^{-1/2}e^S$ on $R$, and this is integrable on the vertical sides. So the equation holds for $s=0$, too. Now let $k\to\infty$. The left side tends to $\int_p^qf\,dx$. The right side tends to $0$ by Lemma~\ref{lem:two}(ii) and dominated convergence.
 \end{proof}
 
 \begin{lemma}\label{lem:halfline}
@@ -263,7 +270,7 @@ Since $\frac12a_k\le a_k+x\le a_k$ and $x<0$, the three terms are at most $2\pi\
 \begin{equation}\label{eq:v1}
 v_k(z)\le2\pi\frac{b_k}{a_k}\,y\Bigl(x+\frac K{\pi^2}+\frac8{3a_k}\Bigr)+\frac{2K}\pi\,y .
 \end{equation}
-Let $s=\frac K{\pi^2}+1$ and $p<q\le-s$. If $a_k\ge\max(3,2|p|)$, then \eqref{eq:v1} shows that $v_k\le\frac{2K}\pi$ on the set $Q$ of Lemma~\ref{lem:rect}. So $\int_p^qf\,dx=0$ by this lemma. It follows that $f=0$ almost everywhere on $(-\infty,-s)$. By Lemma~\ref{lem:halfline} we have $\sigma_f(b_k)\ge e^{-Cb_k}$ for large $k$. But $\sigma_f(b_k)\le e^{-2M_k}$ and $M_k/b_k\to\infty$. This contradiction proves \eqref{eq:lower1}.
+Let $s=\frac K{\pi^2}+1$ and $p<q\le-s$. If $a_k\ge\max(3,2|p|)$, then \eqref{eq:v1} shows that $v_k\le\frac{2K}\pi$ on the set $R$ of Lemma~\ref{lem:rect}. So $\int_p^qf\,dx=0$ by this lemma. It follows that $f=0$ almost everywhere on $(-\infty,-s)$. By Lemma~\ref{lem:halfline} we have $\sigma_f(b_k)\ge e^{-Cb_k}$ for large $k$. But $\sigma_f(b_k)\le e^{-2M_k}$ and $M_k/b_k\to\infty$. This contradiction proves \eqref{eq:lower1}.
 
 \subsection{The second inequality}
 Suppose that \eqref{eq:lower2} fails for some $f$ with $\|f\|=1$ and some $K>0$. There are $a_k,b_k\to\infty$ and sets $E_k\subset\R$ with $|E_k|\le a_k$ such that, with $G_k=\R\setminus E_k$, the sum $\int_{G_k}|f|^2\,dx+\sigma_f(b_k)$ is at most $\exp(-\pi^2a_kb_k+K(a_k+\frac{b_k}{a_k}))$. Let
@@ -281,7 +288,7 @@ To prove this, let $z_j=x_j+iy_j$ and $a_k\ge3D$. By Lemma~\ref{lem:harmonic}(ii
 \end{align*}
 We have $4\pi(d^2-5)\ge4\pi+\frac{8K}\pi$. If $a_k$ is so large that $\frac{8K}\pi\cdot\frac{D^2}{a_k^2}\le1$, then the right side is at most $\frac{8K}\pi-4\pi\theta_k+1+\theta_k\le2K_1$. So $v_k(z_j)\le K_1y_j\le K_1$ for one of the indices $j$. This proves the claim.
 
-Let $I_1$ and $I_2$ be bounded closed intervals with a distance of at least $d_0$, and let $Q_j=\{x+iy:x\in I_j,\ 0<y\le1\}$. By the claim, for every large $k$ we have $v_k\le K_1$ on $Q_1$ or on $Q_2$. So there is an index $j$ such that $v_k\le K_1$ on $Q_j$ for infinitely many $k$. We apply Lemma~\ref{lem:rect} to the subsequence of these $k$ and see that $\int_{I_j}f\,dx=0$. Hence the integral of $f$ vanishes over one of any two such intervals. Since $f\not\equiv0$, there is a bounded interval $I_1$ with $\int_{I_1}f\,dx\ne0$. Then $\int_{I_2}f\,dx=0$ for all bounded intervals $I_2$ whose distance from $I_1$ is at least $d_0$. So $f$ vanishes almost everywhere outside a bounded interval, and as above Lemma~\ref{lem:halfline} contradicts $\sigma_f(b_k)\le e^{-2M_k}$. This proves \eqref{eq:lower2}.\qed
+Let $I_1$ and $I_2$ be bounded closed intervals with a distance of at least $d_0$, and let $R_j=\{x+iy:x\in I_j,\ 0<y\le1\}$. By the claim, for every large $k$ we have $v_k\le K_1$ on $R_1$ or on $R_2$. So there is an index $j$ such that $v_k\le K_1$ on $R_j$ for infinitely many $k$. We apply Lemma~\ref{lem:rect} to the subsequence of these $k$ and see that $\int_{I_j}f\,dx=0$. Hence the integral of $f$ vanishes over one of any two such intervals. Since $f\not\equiv0$, there is a bounded interval $I_1$ with $\int_{I_1}f\,dx\ne0$. Then $\int_{I_2}f\,dx=0$ for all bounded intervals $I_2$ whose distance from $I_1$ is at least $d_0$. So $f$ vanishes almost everywhere outside a bounded interval, and as above Lemma~\ref{lem:halfline} contradicts $\sigma_f(b_k)\le e^{-2M_k}$. This proves \eqref{eq:lower2}.\qed
 
 \section{Proof of Theorem~\ref{thm:sharp}}
 
@@ -293,18 +300,18 @@ Let $F\in C_c^\infty(\R)$ and $\eta>0$. There is a number $K$ such that for all 
 \end{proposition}
 
 \begin{proof}
-Let $F$ vanish off $[-R,R]$, $R\ge1$. We construct both functions at the same time. Let
+Let $F$ vanish off $[-r,r]$, $r\ge1$. We construct both functions at the same time. Let
 \begin{align*}
 &\text{(case 1)}\quad I=(-a,\infty),\quad\psi(z)=\log\Bigl(1+\frac za\Bigr),\quad\mu=\psi'(0)=\frac1a,\\
 &\text{(case 2)}\quad I=\Bigl(-\frac a2,\frac a2\Bigr),\quad\psi(z)=\log\frac{a+2z}{a-2z},\quad\mu=\psi'(0)=\frac4a .
 \end{align*}
 The arguments of the logarithms are real M\"obius transformations that map $\Cp$ onto $\Cp$ and $I$ onto $(0,\infty)$. So $0<\im\psi<\pi$ in $\Cp$, and on the real line $\im\psi=0$ on $I$ and $\im\psi=\pi$ off the closure of $I$. Let $0<\beta<b$ and
 \[
-\lambda=\frac{2\pi(b-\beta)}\mu,\qquad H(z)=e^{i\lambda\psi(z)},\qquad E(x)=H(x)e^{-2\pi i(b-\beta)x}\quad(x\in\R).
+\lambda=\frac{2\pi(b-\beta)}\mu,\qquad H(z)=e^{i\lambda\psi(z)},\qquad Q(x)=H(x)e^{-2\pi i(b-\beta)x}\quad(x\in\R).
 \]
-The function $H$ is analytic and bounded by $1$ in $\Cp$. We have $|E|=1$ on $I$ and $|E|=e^{-\pi\lambda}$ on $\R\setminus I$, almost everywhere.
+The function $H$ is analytic and bounded by $1$ in $\Cp$. We have $|Q|=1$ on $I$ and $|Q|=e^{-\pi\lambda}$ on $\R\setminus I$, almost everywhere.
 
-Let $a\ge18R$. Then $[-R,R]\subset I$. Let $\Gamma=F\overline E$, and let $\Gamma=\Gamma_1+\Gamma_2$, where $\hat\Gamma_1=\hat\Gamma\one_{(-\beta,\infty)}$. We put $f=E\,\Gamma_1$. Since $|E|=1$ on the support of $F$, we have $E\,\Gamma=F$. Therefore $f-F=-E\,\Gamma_2$ and
+Let $a\ge18r$. Then $[-r,r]\subset I$. Let $\Gamma=F\overline Q$, and let $\Gamma=\Gamma_1+\Gamma_2$, where $\hat\Gamma_1=\hat\Gamma\one_{(-\beta,\infty)}$. We put $f=Q\,\Gamma_1$. Since $|Q|=1$ on the support of $F$, we have $Q\,\Gamma=F$. Therefore $f-F=-Q\,\Gamma_2$ and
 \begin{equation}\label{eq:close}
 \|f-F\|\le\|\Gamma_2\| .
 \end{equation}
@@ -313,21 +320,21 @@ The function $e^{2\pi i\beta x}\Gamma_1$ is the boundary function of a function 
 \int_{\R\setminus I}|f|^2\,dx\le e^{-2\pi\lambda}\|\Gamma_1\|^2\le\|F\|^2\exp\Bigl(-\frac{4\pi^2(b-\beta)}\mu\Bigr).
 \end{equation}
 
-It remains to choose $\beta$ and to estimate $\Gamma_2$. On $I$ we have $E=e^{i\Phi}$ with $\Phi(x)=\lambda\psi(x)-2\pi(b-\beta)x$. For $|x|\le R$ we have $\frac{|x|}a\le\frac1{18}$, and a computation gives
+It remains to choose $\beta$ and to estimate $\Gamma_2$. On $I$ we have $Q=e^{i\Phi}$ with $\Phi(x)=\lambda\psi(x)-2\pi(b-\beta)x$. For $|x|\le r$ we have $\frac{|x|}a\le\frac1{18}$, and a computation gives
 \begin{align*}
-&\text{(case 1)}\quad\Phi'(x)=-2\pi(b-\beta)\frac x{a+x},\qquad\Phi''(x)=-2\pi(b-\beta)\frac a{(a+x)^2},\qquad|\Phi'|,|\Phi''|\le\frac{9bR}a;\\
-&\text{(case 2)}\quad\Phi'(x)=2\pi(b-\beta)\frac{4x^2}{a^2-4x^2},\qquad\Phi''(x)=2\pi(b-\beta)\frac{8a^2x}{(a^2-4x^2)^2},\qquad|\Phi'|,|\Phi''|\le\frac{58bR^2}{a^2}.
+&\text{(case 1)}\quad\Phi'(x)=-2\pi(b-\beta)\frac x{a+x},\qquad\Phi''(x)=-2\pi(b-\beta)\frac a{(a+x)^2},\qquad|\Phi'|,|\Phi''|\le\frac{9br}a;\\
+&\text{(case 2)}\quad\Phi'(x)=2\pi(b-\beta)\frac{4x^2}{a^2-4x^2},\qquad\Phi''(x)=2\pi(b-\beta)\frac{8a^2x}{(a^2-4x^2)^2},\qquad|\Phi'|,|\Phi''|\le\frac{58br^2}{a^2}.
 \end{align*}
-Let $\beta=\beta_0+\frac{9bR}a$ in case~1 and $\beta=\beta_0+\frac{58bR^2}{a^2}$ in case~2, with a number $\beta_0>0$ that will be chosen below. Then $|\Phi'|\le\beta$ and $|\Phi''|\le\beta$ on $[-R,R]$. Since $a\ge18R$, we have $\beta\le\beta_0+\frac b2$, so that $\beta<b$ if $b>2\beta_0$. For $\xi<-\beta$ the function $\vartheta(x)=2\pi|\xi|x-\Phi(x)$ satisfies $\vartheta'\ge2\pi|\xi|-\beta\ge|\xi|$ and $|\vartheta''|\le\beta\le|\xi|$ on $[-R,R]$. We integrate by parts and get
+Let $\beta=\beta_0+\frac{9br}a$ in case~1 and $\beta=\beta_0+\frac{58br^2}{a^2}$ in case~2, with a number $\beta_0>0$ that will be chosen below. Then $|\Phi'|\le\beta$ and $|\Phi''|\le\beta$ on $[-r,r]$. Since $a\ge18r$, we have $\beta\le\beta_0+\frac b2$, so that $\beta<b$ if $b>2\beta_0$. For $\xi<-\beta$ the function $\vartheta(x)=2\pi|\xi|x-\Phi(x)$ satisfies $\vartheta'\ge2\pi|\xi|-\beta\ge|\xi|$ and $|\vartheta''|\le\beta\le|\xi|$ on $[-r,r]$. We integrate by parts and get
 \[
 |\hat\Gamma(\xi)|=\Bigl|\int F\,e^{i\vartheta}\,dx\Bigr|\le\int\Bigl(\frac{|F'|}{\vartheta'}+\frac{|F|\,|\vartheta''|}{\vartheta'^2}\Bigr)dx\le\frac{C_F}{|\xi|},\qquad C_F=\int(|F'|+|F|)\,dx .
 \]
 So $\|\Gamma_2\|^2\le\int_\beta^\infty C_F^2\xi^{-2}\,d\xi\le C_F^2/\beta_0$. We choose $\beta_0$ with $C_F^2/\beta_0\le\eta^2$. Then \eqref{eq:close} gives $\|f-F\|\le\eta$, and the exponent in \eqref{eq:off} is
 \begin{align*}
-&\text{(case 1)}\quad-4\pi^2a(b-\beta)=-4\pi^2ab+4\pi^2\beta_0a+36\pi^2Rb,\\
-&\text{(case 2)}\quad-\pi^2a(b-\beta)=-\pi^2ab+\pi^2\beta_0a+58\pi^2R^2\frac ba .
+&\text{(case 1)}\quad-4\pi^2a(b-\beta)=-4\pi^2ab+4\pi^2\beta_0a+36\pi^2rb,\\
+&\text{(case 2)}\quad-\pi^2a(b-\beta)=-\pi^2ab+\pi^2\beta_0a+58\pi^2r^2\frac ba .
 \end{align*}
-The integral in \eqref{eq:off} is $\tau_f(a)$ in case~1 and $T_f(a)$ in case~2. So the proposition holds with $K=\max(18R,3\beta_0,4\pi^2\beta_0,58\pi^2R^2)$.
+The integral in \eqref{eq:off} is $\tau_f(a)$ in case~1 and $T_f(a)$ in case~2. So the proposition holds with $K=\max(18r,3\beta_0,4\pi^2\beta_0,58\pi^2r^2)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp}]
@@ -337,6 +344,95 @@ For $n=1,2,\dots$ let $\cU_n$ be the set of all $f\in L^2(\R)$ such that
 \]
 For fixed $k$ the left side is a continuous function of $f\in L^2(\R)$. So $\cU_n$ is open. It is dense: let $F\in C_c^\infty(\R)$ and $\eta>0$, and let $K$ be the number of Proposition~\ref{prop:construction}. If $k\ge n$ is so large that $a_k,b_k\ge K$ and $\|F\|^2<\exp((K_k-K)(a_k+b_k))$, then the function $f_1$ of the proposition for $a=a_k$, $b=b_k$ belongs to $\cU_n$, and $\|f_1-F\|\le\eta$. By Baire's theorem the intersection of all $\cU_n$ is a dense $G_\delta$ set, and all its elements satisfy \eqref{eq:sharp1}. In the same way we obtain a dense $G_\delta$ set of functions that satisfy \eqref{eq:sharp2}. The intersection of the two sets is again a dense $G_\delta$ set, and we take it as $\cG$.
 \end{proof}
+
+\section{Proof of Theorem~\ref{thm:interval}}
+
+\subsection{A random walk}
+For $c>0$ let
+\[
+S_c(s)=\frac1{2c\cosh(\pi s/2c)},\qquad P_{ic}(s)=\frac1\pi\,\frac c{s^2+c^2},\qquad k_c(s)=\int_\R S_c(s-t)P_{ic}(t)\,dt .
+\]
+These are even probability densities. The functions $S_c$ and $P_{ic}$ decrease on $(0,\infty)$, so they are averages of the functions $\frac1{2r}\one_{(-r,r)}$, $r>0$. The convolution of two of these functions is even and does not increase on $(0,\infty)$. So $k_c$ has these properties, too.
+
+\begin{lemma}\label{lem:step}
+Let $\varphi\not\equiv0$ be an entire function with $|\varphi(\xi+i\eta)|\le\Lambda e^{\pi a|\eta|}$ for all $\xi,\eta\in\R$, where $a>0$ and $\Lambda\ge1$. Then for all $x\in\R$ and $c>0$
+\[
+\log|\varphi(x)|\le\pi ac+\int_\R k_c(x-s)\log|\varphi(s)|\,ds .
+\]
+\end{lemma}
+
+\begin{proof}
+The harmonic measure of the strip $\{|\im\xi|<c\}$ at the point $x$ has the density $\frac12S_c(t-x)$ at each of the points $t+ic$ and $t-ic$. Since $\log|\varphi|$ is subharmonic, and bounded from above in the strip, we get
+\[
+\log|\varphi(x)|\le\frac12\int_\R S_c(t-x)\bigl(\log|\varphi(t+ic)|+\log|\varphi(t-ic)|\bigr)dt .
+\]
+The function $e^{\pi ia\xi}\varphi(\xi)$ is bounded in $\Cp$. So \eqref{eq:jensen} gives $\log|\varphi(t+ic)|\le\pi ac+\int_\R P_{ic}(t-s)\log|\varphi(s)|\,ds$, and the same bound holds for $\log|\varphi(t-ic)|$.
+\end{proof}
+
+\begin{lemma}\label{lem:walk}
+Let $\varphi$, $a$ and $\Lambda$ be as in Lemma~\ref{lem:step} and let $b,M,\rho>0$. Let $D_-\subset\Rm$ be an open set with $|D_-|\le b$, and let $|\varphi|\le e^{-M}$ on $\Rm\setminus D_-$. Then for $0<x<\rho$
+\begin{equation}\label{eq:walk}
+\log|\varphi(x)|\le\log\Lambda+\pi a\sqrt{(\rho-x)(b+x)}-\frac{2M}\pi\Bigl(\frac{\rho-x}{b+\rho}\Bigr)^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the walk.} Let $c>0$, let $Y_1,Y_2,\dots$ be independent random variables with the density $k_c$, and let $X_0=x$ and $X_n=X_{n-1}+Y_n$. Let $D=D_-\cup(0,\rho)$, and let $N$ be the smallest $n$ with $X_n\notin D$. Since $k_c$ is even and does not increase on $(0,\infty)$, the probability of a step from a given point of $D$ to $D$ is at most $\int_{|s|<|D|/2}k_c\,ds<1$. So $\PP\{N>n\}$ decays exponentially. By Lemma~\ref{lem:step} and induction on $n$
+\[
+\log|\varphi(x)|\le\pi ac\,\E\min(N,n)+\E\log|\varphi(X_{\min(N,n)})|\qquad(n=1,2,\dots).
+\]
+We have $|\varphi|\le\Lambda$ on $\R$. If $X_N<0$, then $X_N\in\Rm\setminus D_-$ and $|\varphi(X_N)|\le e^{-M}$. We let $n\to\infty$ and obtain
+\begin{equation}\label{eq:EN}
+\log|\varphi(x)|\le\log\Lambda+\pi ac\,\E N-M\,\PP\{X_N<0\}.
+\end{equation}
+
+\emph{Step 2: comparison with an interval.} Let $X_n^*$ and $N^*$ be defined in the same way with $D^*=(-b,\rho)$ in place of $D$. We show that
+\begin{equation}\label{eq:compare}
+\E N\le\E N^*\qquad\text{and}\qquad\PP\{X_N\ge\rho\}\le\PP\{X^*_{N^*}\ge\rho\}.
+\end{equation}
+Let $\kappa(s)=-|D_-\cap(s,0)|$ for $s\in D_-$ and $\kappa(s)=s$ for $s\in(0,\rho)$. This is an increasing map from $D$ to $D^*$ that preserves the Lebesgue measure, and $\kappa(s)\ge s$ and $|\kappa(s)-\kappa(t)|\le|s-t|$ for $s,t\in D$. With $x_0=x=\kappa(x)$ we have
+\[
+\PP\{N>n\}=\int_{D^n}\prod_{i=1}^nk_c(x_{i-1}-x_i)\,dx_1\cdots dx_n\le\int_{D^n}\prod_{i=1}^nk_c\bigl(\kappa(x_{i-1})-\kappa(x_i)\bigr)dx_1\cdots dx_n\le\PP\{N^*>n\}.
+\]
+We add these inequalities for $n\ge0$ and get the first part of \eqref{eq:compare}. The probability of a step from $s$ to $[\rho,\infty)$ is $\int_{\rho-s}^\infty k_c$. It does not decrease if $s$ is replaced by $\kappa(s)\ge s$. So the second part follows in the same way. Since $N$ and $N^*$ are finite almost surely, we also have $\PP\{X_N<0\}\ge\PP\{X^*_{N^*}\le-b\}$.
+
+\emph{Step 3: the limit $c\to0$.} Let $0<\delta<1$, $p=-b-\delta$ and $q=\rho+\delta$. In $\Omega=\C\setminus((-\infty,p]\cup[q,\infty))$ let
+\[
+G(\xi)=\re\sqrt{(\xi-p)(q-\xi)},\qquad h(\xi)=\frac2\pi\re\arcsin\sqrt{\frac{q-\xi}{q-p}},
+\]
+where the branches are positive on $(p,q)$. These functions are harmonic in $\Omega$ and extend continuously to $\C$. We have $G=0$ on $\R\setminus(p,q)$, $h=1$ on $(-\infty,p]$ and $h=0$ on $[q,\infty)$. Moreover $G\ge0$, $0\le h\le1$, the function $G(\xi)-|\im\xi|$ is bounded, and $h$ does not increase on the real line. Let $W=\pi aG-Mh$. The constants $C$ below may depend on $a,b,\rho,M$ and $\delta$, but not on $c\in(0,1)$. We claim that
+\begin{equation}\label{eq:super}
+W(s)\ge\pi ac+\int_\R k_c(s-t)W(t)\,dt-Ce^{-\pi\delta/8c}\qquad(-b<s<\rho).
+\end{equation}
+Let $B$ be a planar Brownian motion that starts at $s$. Let $\zeta_1$ be the time when it leaves the strip $\{|\im\xi|<c\}$, and $\zeta_2$ the time when it hits $\R\setminus(p,q)$. Then $W(s)=\E\,W(B_{\min(\zeta_1,\zeta_2)})$. The function $W-\pi a|\im\xi|$ is bounded, and it is harmonic in $\Cp$ and in the lower half-plane. So $W(t\pm ic)=\pi ac+\int_\R P_{ic}(t-u)W(u)\,du$ for $t\in\R$. Hence $\E\,W(B_{\zeta_1})$ is the sum of the first two terms on the right side of \eqref{eq:super}. If $\zeta_2<\zeta_1$, then the real part of $B$ has changed by at least $\delta$ before the time $\zeta_1$. The function $\cosh(\frac\pi{4c}\re(\xi-s))\cos(\frac\pi{4c}\im\xi)$ is harmonic, nonnegative in the strip and equal to $1$ at $s$, and it is at least $\frac1{\sqrt2}\cosh\frac{\pi\delta}{4c}$ at the points of the strip with $|\re(\xi-s)|=\delta$. So $\PP\{\zeta_2<\zeta_1\}\le\sqrt2/\cosh\frac{\pi\delta}{4c}\le3e^{-\pi\delta/4c}$. Since $|W(\xi)|\le C(1+|\xi|)$, $|W|\le M$ on $\R\setminus(p,q)$ and $\E|B_{\zeta_1}-s|^2=2c^2$, the Cauchy--Schwarz inequality shows that the expectation of $(|W(B_{\zeta_1})|+|W(B_{\zeta_2})|)\one_{\{\zeta_2<\zeta_1\}}$ is at most $Ce^{-\pi\delta/8c}$. This proves \eqref{eq:super}.
+
+The function $W$ is bounded on $\R$. From \eqref{eq:super} we get by induction, as in Step~1,
+\[
+W(x)\ge\bigl(\pi ac-Ce^{-\pi\delta/8c}\bigr)\E N^*+\E\,W(X^*_{N^*}).
+\]
+Here $W(X^*_{N^*})\ge-M$ if $X^*_{N^*}\le-b$, and $W(X^*_{N^*})\ge-Mh(\rho)$ if $X^*_{N^*}\ge\rho$. Therefore
+\begin{equation}\label{eq:limit}
+\pi ac\,\E N^*-M\,\PP\{X^*_{N^*}\le-b\}\le W(x)+Mh(\rho)+Ce^{-\pi\delta/8c}\,\E N^*.
+\end{equation}
+The random variable $Y_1$ is the sum of two independent symmetric random variables, one of which has the density $P_{ic}$. Hence $\PP\{|Y_1|\ge b+\rho\}\ge\frac12\cdot\frac2\pi\arctan\frac c{b+\rho}\ge\frac cC$. In every step the walk leaves $D^*$ with at least this probability, so $\E N^*\le\frac Cc$. Thus the last term in \eqref{eq:limit} tends to $0$ as $c\to0$. By \eqref{eq:EN} and \eqref{eq:compare} it follows that $\log|\varphi(x)|\le\log\Lambda+W(x)+Mh(\rho)$. Now let $\delta\to0$. Then $h(\rho)\to0$ and
+\[
+W(x)\to\pi a\sqrt{(b+x)(\rho-x)}-\frac{2M}\pi\arcsin\Bigl(\frac{\rho-x}{b+\rho}\Bigr)^{1/2}.
+\]
+Since $\arcsin u\ge u$ for $0\le u\le1$, this proves \eqref{eq:walk}.
+\end{proof}
+
+\subsection{End of the proof}
+Suppose that Theorem~\ref{thm:interval} fails for some $f$ and some $C>\pi^2$. We may assume that $\|f\|=1$. There are $a_k,b_k\to\infty$ such that $e^{Ca_kb_k}(\TT_f(a_k)+\beta_f(b_k))$ is bounded. Let $\pi^2<C'<C$ and $M_k=\frac12C'a_kb_k$. For all large $k$ there are intervals $I_k$ of length at most $a_k$ and sets $\Sigma_k\subset\Rm$ with $|\Sigma_k|\le b_k$ such that
+\[
+\int_{\R\setminus I_k}|f|^2\,dx+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\,d\xi\le\frac14\,e^{-2M_k}.
+\]
+Let $c_k$ be the centre of $I_k$ and $\varphi_k(\xi)=\int_{I_k}f(x)e^{-2\pi i(x-c_k)\xi}\,dx$. This is an entire function with $|\varphi_k(\xi+i\eta)|\le a_k^{1/2}e^{\pi a_k|\eta|}$. On the real line $|\varphi_k|$ is the modulus of the Fourier transform of $f\one_{I_k}$, whose distance from $\hat f$ in $L^2(\R)$ is at most $\frac12e^{-M_k}$. Hence $\int_{\Rm\setminus\Sigma_k}|\varphi_k|^2d\xi\le e^{-2M_k}$. We choose $\eps\in(0,1)$ with $(1-\eps)C'>\pi^2$ and put $D_k=\{\xi<0:|\varphi_k(\xi)|>e^{-(1-\eps)M_k}\}$. This is an open set, and $|D_k\setminus\Sigma_k|\le e^{-2\eps M_k}\le1$. So $|D_k|\le b_k+1$. For $x>0$ we apply Lemma~\ref{lem:walk} with $\varphi=\varphi_k$, $a=a_k$, $\Lambda=\max(1,a_k^{1/2})$, $D_-=D_k$, $b=b_k+1$, $M=(1-\eps)M_k$ and $\rho=x+1$. For large $k$ it gives
+\[
+\log|\varphi_k(x)|\le\frac12\log a_k+\pi a_k(b_k+1+x)^{1/2}-\frac{(1-\eps)C'}\pi\cdot\frac{a_kb_k}{(b_k+2+x)^{1/2}} .
+\]
+Since $(1-\eps)C'>\pi^2$, the right side tends to $-\infty$ as $k\to\infty$, uniformly for $x$ in a bounded subset of $(0,\infty)$. On the other hand, $|\varphi_k|\to|\hat f|$ in $L^2(\R)$. So $\hat f=0$ almost everywhere on $(0,\infty)$.
+
+Let $m>0$ and $g(x)=e^{2\pi imx}f(x)$. Then $\hat g(\xi)=\hat f(\xi-m)$, so $\TT_g=\TT_f$ and $\beta_g\le\beta_f$. Therefore the same argument applies to $g$ and shows that $\hat g=0$ on $(0,\infty)$, that is, $\hat f=0$ on $(-m,\infty)$. Since $m$ is arbitrary, $f\equiv0$. This contradiction proves Theorem~\ref{thm:interval}.\qed
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.

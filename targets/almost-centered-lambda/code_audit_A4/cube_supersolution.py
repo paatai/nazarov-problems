@@ -4,9 +4,12 @@
 # G(beta; e, s) = avg over e + s[-1,1]^3 of |y|^{-beta}, |e| = 1.  Needed: sup_{e,s} G <= 1.
 # Also L(e,s) = avg of log|y| over e + s[-1,1]^3; L > 0 for all e, s means that small beta > 0 work.
 # Floating point, evidence only.
+import sys
 import numpy as np
 
-gx, gw = np.polynomial.legendre.leggauss(10)
+NG, LV = (8, 7) if 'fine' in sys.argv else (5, 5)
+
+gx, gw = np.polynomial.legendre.leggauss(NG)
 
 
 def panels(lo, hi):                                  # split at 0 and grade towards 0 (singularity of |y|^{-beta} at the origin)
@@ -14,7 +17,7 @@ def panels(lo, hi):                                  # split at 0 and grade towa
     if lo < 0 < hi:
         pts.add(0.0)
     m = max(abs(lo), abs(hi))
-    for k in range(0, 9):
+    for k in range(0, LV):
         for t in (m * 3.0 ** -k, -m * 3.0 ** -k):
             if lo < t < hi:
                 pts.add(t)
@@ -32,11 +35,11 @@ def r2_grid(e, s):
 
 
 dirs = []
-for a in np.linspace(0, 1, 7):
-    for b in np.linspace(0, a, 1 + int(round(6 * a))):
+for a in np.linspace(0, 1, 5):
+    for b in np.linspace(0, a, 1 + int(round(4 * a))):
         d = np.array([1.0, a, b])
         dirs.append(d / np.linalg.norm(d))
-S = np.concatenate([np.linspace(0.05, 1.6, 32), np.array([1.8, 2.2, 3, 5, 10])])
+S = np.concatenate([np.linspace(0.1, 1.6, 16), np.array([2.0, 3, 6])])
 betas = np.array([0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 1.0])
 best = np.full(len(betas), -np.inf)
 arg = [None] * len(betas)

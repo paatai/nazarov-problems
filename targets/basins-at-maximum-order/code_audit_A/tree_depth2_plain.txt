@@ -1,0 +1,23 @@
+C3: root 12, 2 children (14) at +-9, 4 grandchildren (5) at +-10
+  correction P: decay 0.00, norm 0.862, adverse gradients 0.0260 0.0079
+  with P lam=1.0e-05 seed=7: zeros 438, maxima 25, saddles 439; maxima near the crests: 1; p=0.001+0.000i
+      |A(p)| = 300.7, |A(p)|/pi = 95.7, basins met by A(p): 169 (undecided up 0.28%, down 0.00%)
+      bar centre (-9-10j) dir (-1+0j) level -5.08: 38 of 87 points miss p, s in [-3.50, 3.50], end points [(-12.2-3.1j), (-5.8-3.1j)]
+      bar centre (-9+10j) dir (-1+0j) level -5.08: 38 of 87 points miss p, s in [-3.50, 3.50], end points [(-12.2+3.1j), (-5.8+3.1j)]
+      bar centre (9-10j) dir (-1+0j) level -5.08: 38 of 87 points miss p, s in [-3.50, 3.50], end points [(5.8-3.1j), (12.2-3.1j)]
+      bar centre (9+10j) dir (-1+0j) level -5.08: 38 of 87 points miss p, s in [-3.50, 3.50], end points [(5.8+3.1j), (12.2+3.1j)]
+      share of crest points that ascend to p: 0.874
+  with P lam=1.0e-04 seed=7: zeros 466, maxima 33, saddles 463; maxima near the crests: 2; p=0.004+0.000i
+      |A(p)| = 300.7, |A(p)|/pi = 95.7, basins met by A(p): 166 (undecided up 0.30%, down 0.00%)
+      bar centre (-9-10j) dir (-1+0j) level -5.08: 37 of 87 points miss p, s in [-3.50, 3.50], end points [(-11.3-9.8j), (-5.8-3.1j)]
+      bar centre (-9+10j) dir (-1+0j) level -5.08: 38 of 87 points miss p, s in [-3.50, 3.50], end points [(-12.2+3.1j), (-5.8+3.1j)]
+      bar centre (9-10j) dir (-1+0j) level -5.08: 38 of 87 points miss p, s in [-3.50, 3.50], end points [(5.8-3.1j), (12.2-3.1j)]
+      bar centre (9+10j) dir (-1+0j) level -5.08: 38 of 87 points miss p, s in [-3.50, 3.50], end points [(5.8+3.1j), (12.2+3.1j)]
+      share of crest points that ascend to p: 0.875
+  with P lam=1.0e-03 seed=7: zeros 459, maxima 55, saddles 495; maxima near the crests: 3; p=0.032+0.000i
+      |A(p)| = 308.6, |A(p)|/pi = 98.2, basins met by A(p): 167 (undecided up 0.57%, down 0.00%)
+      bar centre (-9-10j) dir (-1+0j) level -5.08: 21 of 87 points miss p, s in [-3.50, -2.00], end points [(-6.7-9.9j)]
+      bar centre (-9+10j) dir (-1+0j) level -5.08: 39 of 87 points miss p, s in [-3.50, 3.50], end points [(-13.1+10.2j), (-12.2+3.1j), (-5.8+3.1j)]
+      bar centre (9-10j) dir (-1+0j) level -5.08: 34 of 87 points miss p, s in [-3.50, 3.50], end points [(6.8-9.9j), (12.2-3.1j)]
+      bar centre (9+10j) dir (-1+0j) level -5.08: 42 of 87 points miss p, s in [-3.50, 3.50], end points [(5.8+3.1j), (12.2+3.1j)]
+      share of crest points that ascend to p: 0.888

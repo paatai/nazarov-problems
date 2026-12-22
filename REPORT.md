@@ -212,10 +212,10 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/basins-at-maximum-order/`
 - `targets/bernoulli-factory-moments-2/`
 - `targets/boltzmann-shock-profiles/`
+- `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/` — N118: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
-- `targets/cantor-sums-pisot-2/`
 - `targets/central-section-perimeters-2/`
 - `targets/centroid-circumcentre-2/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
@@ -246,6 +246,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/maxima-tail-exponential/`
 - `targets/natural-upper-tail-high-dim/` — N095: Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold
 - `targets/nodal-bilipschitz/` — N082: The NPS quasiconformal factorization map is not uniformly Lipschitz
+- `targets/nodal-concentration-log/` — N087: Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1; N225: Number of components of level sets of Gaussian fields: exact variance for the random plane wave off the nodal level; at least volume order for every field with a spectral density part
 - `targets/nodal-count-perturbed-metrics/`
 - `targets/nodal-small-diameter-components/`
 - `targets/nodal-upper-tail-high-dimension/`
@@ -254,7 +255,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/operator-carleson-embedding-2/`
 - `targets/p-harmonic-relaxation-2/`
-- `targets/plane-wave-concentration-exponent/`
 - `targets/pv-cauchy-measures-2/`
 - `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/riesz-forms-higher-degree/`
@@ -335,7 +335,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 32 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
 | [Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order](paper/disc-capacity/main.pdf) | N147 | 14 | final |
-| [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) | — | 7 | in preparation |
+| [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) | — | 10 | in preparation |
 | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
 | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 25 | final |
@@ -383,6 +383,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf) | N088, N096, N225 | 20 | final |
 | [On the boundedness of nodal domains of planar Gaussian fields](paper/nodal-domains-bounded/main.pdf) | N093 | 25 | final |
 | [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) | N095 | 23 | final |
+| [The upper tail of the number of nodal components of analytic Gaussian fields in every dimension](paper/nodal-upper-tail-every-dimension/main.pdf) | — | 24 | in preparation |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
 | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | N096 | 13 | final |
 | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf) | N180 | 25 | final |

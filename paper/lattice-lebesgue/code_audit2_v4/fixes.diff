@@ -1,0 +1,100 @@
+--- a/main.tex	2026-12-22 13:04:27.679099743 +0000
++++ b/main.tex	2026-12-22 13:08:39.975355420 +0000
+@@ -62,7 +62,7 @@
+ Let $W\subset\R^n$ be bounded and contain a ball. Then there are $c(W)>0$ and $N_0(W)$ such that $L_N(W)\ge c(W)\ln^nN$ for all integers $N\ge N_0(W)$.
+ \end{conjecture}
+ 
+-For $n=1$ this follows from the theorem of McGehee, Pigno and Smith \cite{MPS} and Konyagin \cite{Ko} on Littlewood's problem. For $n\ge2$ the conjecture is open. The exponent $n$ is best possible, because $L_N([0,1)^n)\le(1+\ln N)^n$. In this paper we prove the conjecture for large classes of sets that are not convex. In all cases the bound holds for all large real $N$ and uniformly for all translates of $NW$.
++For $n=1$ this follows from the theorem of McGehee, Pigno and Smith \cite{MPS} and Konyagin \cite{Ko} on Littlewood's problem. For $n\ge2$ the conjecture is open. The exponent $n$ is best possible, because $L_N([0,1)^n)\le(1+\ln N)^n$ for all integers $N\ge1$. In this paper we prove the conjecture for large classes of sets that are not convex. In all cases the bound holds for all large real $N$ and uniformly for all translates of $NW$.
+ 
+ \subsection{Results}\label{s:results}
+ $B(x,r)$ is the open Euclidean ball with centre $x$ and radius $r$; $\cl$ and $\interior$ denote closure and interior. The letters $N$ and $\lambda$ stand for real numbers unless we say otherwise. We say that a bounded set $W\subset\R^n$ \emph{satisfies} \eqref{e:N} \emph{with the constant} $c>0$ if there is $N_0$ such that
+@@ -179,7 +179,7 @@
+ \[
+ \norm S\ge C_0\sum_{j=1}^J\frac{\norm{S_j}}j .
+ \]
+-It can be iterated. If all nonempty fibres are large, on every level, then the result is a product of $n$ logarithms \cite[Theorem~1.3]{Ha}. For $S=\Z^n\cap(NW+b)$ the danger are fibres that are nonempty but small. They contribute little, and they push the large fibres to later places in the sum. Such fibres come from sections of $W$ that are nonempty but thin.
++It can be iterated. If all nonempty fibres are large, on every level, then the result is a product of $n$ logarithms \cite[Theorem~1.3]{Ha}. For $S=\Z^n\cap(NW+b)$ the danger lies in fibres that are nonempty but small. They contribute little, and they push the large fibres to later places in the sum. Such fibres come from sections of $W$ that are nonempty but thin.
+ 
+ Our main observation is Theorem~\ref{t:crit}: thin sections do no harm, wherever they are, if their number on the level $i$ is smaller by a power of $N$ than $N^i$, for $i=1,\dots,n-1$. To see this we use only the points of $S$ whose place on the level $i$ is at least $N^{1-\sigma_i}$ for $i=1,\dots,n$, with suitable numbers $0<\sigma_1<\dots<\sigma_n=1$. The weight of such a point, the product of the inverse places, is so small on every level that all bad fibres together are negligible. On the other hand the sum of $\frac1j$ over the places $j$ between $N^{1-\sigma_i}$ and $N^{1-\sigma_i/2}$ is still a multiple of $\ln N$.
+ 
+@@ -188,7 +188,7 @@
+ \subsection{What was known}\label{s:known}
+ \emph{Convex sets and polyhedra.} Yudin's theorem \cite{Yu} is the case of convex sets. His bound is uniform: $\norm{\Z^n\cap E}\ge c(n)\ln^n(r+1)$ for every bounded convex $E$ that contains a ball of radius $r\ge1$ \cite[(1.10)]{DEKL}. For every polyhedron the order $\ln^nN$ of the Lebesgue constants is stated in \cite[(6.1)]{Li} with reference to Belinsky \cite{Be}. Baiborodov \cite{Bai} proved the upper bound for closed polyhedra and deduced the lower bound for convex ones from Yudin's theorem. For finite unions of non-overlapping convex polyhedra with integer vertices that contain the origin in their interior both bounds are in \cite[Theorem~1]{Tr}, where they are attributed to Podkorytov \cite{Po}; for polygons see \cite{NP}. In Theorem~\ref{t:tame}(1) the constant $c(n)$ for polyhedra that are not convex, the real dilations and the translations are new as far as we know.
+ 
+-\emph{Curved boundaries.} If a sufficiently smooth piece of the boundary has nonvanishing principal curvatures, then $L_N(W)\ge cN^{(n-1)/2}$ \cite[Theorem~1.3]{Li}, \cite{LRZ}; this is much more than $\ln^nN$. For bounded domains with a $C^{1,\alpha}$ boundary Lebedev proved that the Fourier transform of the indicator function is not in $L^p(\R^n)$ for $p\le1+\frac{(n-1)\alpha}{n+\alpha}$ \cite[Corollary~1]{Leb}. By H\"older's inequality this implies that the $L^1$ norm of this Fourier transform over the ball $\abs x<R$ exceeds a fixed power of $R$ for arbitrarily large $R$. For planar domains with a $C^1$ boundary the Fourier transform can be in $L^p$ for all $p>1$ \cite[Corollary~4]{Leb}.
++\emph{Curved boundaries.} If a sufficiently smooth piece of the boundary has nonvanishing principal curvatures, then $L_N(W)\ge cN^{(n-1)/2}$ \cite[Theorem~1.3]{Li}, \cite{LRZ}; this is much more than $\ln^nN$. For bounded domains with a $C^{1,\alpha}$ boundary Lebedev proved that the Fourier transform of the indicator function is not in $L^p(\R^n)$ for $p\le1+\frac{(n-1)\alpha}{n+\alpha}$ \cite[Corollary~1]{Leb}. The integral of the square of this Fourier transform over $\abs x>R$ is $O(1/R)$, since the boundary has finite area; so by H\"older's inequality its $L^1$ norm over the ball $\abs x<R$ exceeds a fixed power of $R$ for arbitrarily large $R$. For planar domains with a $C^1$ boundary the Fourier transform can be in $L^p$ for all $p>1$ \cite[Corollary~4]{Leb}.
+ 
+ \emph{Littlewood's problem in higher dimensions.} Petridis \cite{Pe} and Hanson \cite{Ha} proved lower bounds for $\norm S$ that are much larger than $\ln\abs S$ if $S\subset\Z^n$ has a multidimensional structure. Their hypotheses concern all fibres of $S$ on every level, and they fail for general $W$. The bound $L_N(W)\ge c\ln N$ for all bounded $W$ with interior points follows at once from the one-dimensional theorem. If an inverse theorem that is stated in the unrefereed preprint \cite[Theorem~3.15]{Als} is correct, then $L_N(W)/\ln N\to\infty$ for every bounded $W\subset\R^n$, $n\ge2$, that contains a ball. For domains Theorem~\ref{t:domains} proves this without an assumption.
+ 
+@@ -200,7 +200,7 @@
+ \begin{enumerate}
+ \item Conjecture~\ref{c:naz} for general bounded sets, already for $n=2$ and also for bounded open sets. By Corollary~\ref{c:window} a counterexample $W$ must be irregular near every point $q$ with the property \eqref{e:exposed}, for $V=W$ and for $V=\R^n\setminus W$, even after changes on sets of upper Minkowski dimension less than $n$. The model case is a domain with exponentially thin cusps, inwards and outwards, at all places and at all scales. The set $W=[0,1)^n\cup Z$ in Theorem~\ref{t:lattice} is neither open nor closed; we do not know whether the conjecture for open sets, or for closed sets, is equivalent to the general case.
+ \item Every bounded open set $W$ is a superlevel set of a Lipschitz function with compact support: $W=\{F>u\}$ with $u>0$ and $F(x)=\max(u-\dist(x,W),0)+\dist(x,\R^n\setminus W)$. So Theorem~\ref{t:levels} for every level would be the conjecture for all bounded open sets. Similarly, for $\theta=0$ the set in Theorem~\ref{t:quasi} is $\Z^n\cap N\{F>0\}$. We do not know what happens for other frequencies $\theta$ without \eqref{e:dioph}.
+-\item Bounded sets that are definable in o-minimal structures which are not polynomially bounded, $n\ge3$.
++\item Bounded sets with interior points that are definable in an o-minimal expansion of the real field which is not polynomially bounded, for $n\ge3$. (For $n=2$ version~3, Corollary~7.8, contains the case of closed sets that are bounded by finitely many regular $C^2$ arcs.)
+ \item Can the constant $c(W)$ in the conjecture be replaced by a constant that depends only on $n$?
+ \end{enumerate}
+ 
+@@ -366,13 +366,13 @@
+ \end{proof}
+ 
+ \begin{remark}\label{r:scale}
+-The numbers $r_0$, $c_0$, $h_0$, $L$ and $D$ enter only in $N_0$, and the proof works at one scale $N$. So $W$ may depend on $N$ as long as these numbers are fixed.
++The numbers $r_0$, $c_0$, $h_0$, $L$ and $D$ enter only in $N_0$, and the proof works at one scale $N$. So $W$ may depend on $N$ as long as these numbers, and $c$ or $\alpha$, are fixed.
+ \end{remark}
+ 
+ \subsection{Examples}
+ 
+ \begin{proof}[Proof of Corollary~\ref{c:ex}]
+-(1) $W$ is a John domain if it is a bounded domain and there are $x_0\in W$ and $c_J\in(0,1]$ such that every $x\in W$ can be joined to $x_0$ by a curve $g$ in $W$, parametrized by arc length with $g(0)=x$, such that $\dist(g(t),\R^n\setminus W)\ge c_Jt$ for all $t$. Let $r_0=\min(1,\dist(x_0,\R^n\setminus W))$ and $0<s\le r_0$. If the length of $g$ is at least $\frac s2$, then $B(g(\frac s2),\frac12c_Js)\subset W\cap B(x,s)$. Otherwise $\abs{x-x_0}<\frac s2$ and $B(x_0,\frac s2)\subset W\cap B(x,s)$. So $W$ satisfies the corkscrew condition with $c=\frac12c_J$. The snowflake domain is bounded by a quasicircle, and so it is a John domain.
++(1) $W$ is a John domain if it is a bounded domain and there are $x_0\in W$ and $c_J\in(0,1]$ such that every $x\in W$ can be joined to $x_0$ by a curve $g$ in $W$, parametrized by arc length with $g(0)=x$, such that $\dist(g(t),\R^n\setminus W)\ge c_Jt$ for all $t$. Let $r_0=\min(1,\dist(x_0,\R^n\setminus W))$ and $0<s\le r_0$. If the length of $g$ is at least $\frac s2$, then $B(g(\frac s2),\frac12c_Js)\subset W\cap B(x,s)$. Otherwise $\abs{x-x_0}<\frac s2$ and $B(x_0,\frac s2)\subset W\cap B(x,s)$. So $W$ satisfies the corkscrew condition with $c=\frac12c_J$. The snowflake domain is a well-known example of a John domain \cite[Section~1]{BK}.
+ 
+ (2) By compactness $\partial W$ is covered by finitely many balls $B(q_l,\varrho_l)$ such that in $B(q_l,2\varrho_l)$ and in suitable orthonormal coordinates $W$ is the set $\{x_n>g_l(x')\}$, where $\abs{g_l(x')-g_l(z')}\le M\abs{x'-z'}^\alpha$, $M\ge1$. Let $\nu_l$ be the direction of the $x_n$-axis in these coordinates. Let $c_0=(2M)^{-1/\alpha}$, and let $h_0\le\frac12\min(1,\varrho_1,\varrho_2,\dots)$ be smaller than half the distance from $\R^n\setminus W$ to the part of $W$ outside of the balls $B(q_l,\varrho_l)$. Let $x\in W\cap B(q_l,\varrho_l)$, $0<s<h_0$ and $\abs w<c_0s^{1/\alpha}$. Since $c_0\le\frac12$, we have $\abs{w_n}<\frac s2$, and $x+s\nu_l+w$ is in $B(q_l,2\varrho_l)$. Moreover $x_n+s+w_n>g_l(x')+\frac s2\ge g_l(x')+M\abs{w'}^\alpha\ge g_l(x'+w')$. So the horn is contained in $W$. For the other points of $W$ every direction is possible. For Lipschitz domains $\alpha=1$.
+ 
+@@ -455,7 +455,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-A similarity transformation changes only the constant; so let $X\subset[0,1]^d$. The set $X$ is a finite union of cells on which $g$ is continuous. A cell that is not open has no interior points. By Lemma~\ref{l:grid} with $\eps=\frac1N$ it contains at most $CN^{d-1}\le CN^d\delta$ points of the lattice. Let $K$ be an open cell. For $0<s<1$ the set $K_s=\{x\in K:\dist(x,\partial K)\ge s\}$ is compact. Let $m(s)$ be the minimum of $g$ on $K_s$, or $1$ if this is smaller or if $K_s=\emptyset$. The function $m$ is definable, positive and nondecreasing. Since the structure is polynomially bounded, $1/m(1/u)\le u^M$ for some $M\ge1$ and all large $u$. So there is $c_1\in(0,1]$ with $m(s)\ge c_1s^M$ for $0<s<1$. If $p\in K$ and $g(p)<\delta\le1$, then $s=\dist(p,\partial K)<1$ satisfies $m(s)<\delta$, hence $s<(\delta/c_1)^{1/M}$. Let $\eps=\max((\delta/c_1)^{1/M},\frac1N)$; we may assume $\eps\le1$. The points $p$ in question have a distance of at most $\eps$ from $\partial K$. By Lemma~\ref{l:grid} for $\partial K$ they lie in at most $3^dC\eps^{-(d-1)}$ cubes with edge $\eps$. Each cube contains at most $(\eps N+1)^d\le(2\eps N)^d$ points of the lattice. Together these are at most $C'N^d\eps\le C''N^d\delta^{1/M}$ points.
++A similarity transformation changes only the constant; so let $X\subset[0,1]^d$. The set $X$ is a finite union of cells on which $g$ is continuous. A cell that is not open has no interior points. By Lemma~\ref{l:grid} with $\eps=\frac1N$ it contains at most $CN^{d-1}\le CN^d\delta$ points of the lattice. Let $K$ be an open cell. For $0<s<1$ the set $K_s=\{x\in K:\dist(x,\partial K)\ge s\}$ is compact. Let $m(s)=\min(1,\min_{K_s}g)$ if $K_s\ne\emptyset$, and $m(s)=1$ otherwise. The function $m$ is definable, positive and nondecreasing. Since the structure is polynomially bounded, $1/m(1/u)\le u^M$ for some $M\ge1$ and all large $u$. So there is $c_1\in(0,1]$ with $m(s)\ge c_1s^M$ for $0<s<1$. If $p\in K$ and $g(p)<\delta\le1$, then $s=\dist(p,\partial K)<1$ satisfies $m(s)<\delta$, hence $s<(\delta/c_1)^{1/M}$. Let $\eps=\max((\delta/c_1)^{1/M},\frac1N)$; we may assume $\eps\le1$. The points $p$ in question have a distance of at most $\eps$ from $\partial K$. By Lemma~\ref{l:grid} for $\partial K$ they lie in at most $3^dC\eps^{-(d-1)}$ cubes with edge $\eps$. Each cube contains at most $(\eps N+1)^d\le(2\eps N)^d$ points of the lattice. Together these are at most $C'N^d\eps\le C''N^d\delta^{1/M}$ points.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{t:tame}{\rm(2)}]
+@@ -473,7 +473,7 @@
+ 
+ Let $0<\eta<\frac18\abs{I_0}$. Choose $\delta$ with $\abs{K_\delta}<\eta$, and cover $K_\delta$ by finitely many open intervals with total length less than $\eta$. Let $J$ be their union and $E=\cl\pi(W)\setminus J=I_0\setminus J$. The set $E$ is compact, and each of its points that is not an end-point of one of the intervals is an interior point of $E$. So $E$ is a finite union of closed intervals, and $\abs E\ge\frac12\abs{I_0}$.
+ 
+-Let $S=\Z^n\cap(NW+b)$. In this proof $N$ is large if $N\ge N_0$, where $N_0$ depends on $W$, $\eta$ and $\delta$, but not on $b$. A node of level $1$ is an integer $\kappa$ with $t=(\kappa-b_1)/N\in\pi(W)$. For large $N$ at most $2\eta N$ integers $\kappa$ satisfy $t\in J$. At least $\frac14\abs{I_0}N$ integers $\kappa$ satisfy $t\in E$; we call them good. If $\kappa$ is good, then $\rho(t)>\delta$. So the set $N(\interior W)_t+(b_2,\dots,b_n)$ contains a ball of radius $\delta N$, and $\kappa$ is a node with at least $\delta N/\sqrt n$ children for large $N$. In the sum $\cT(S)$ we keep only the points $m$ for which $m_1$ is good and $m_3,\dots,m_n$ have the place $1$. The $j$-th good node has at most the place $j+2\eta N$. Hence
++Let $S=\Z^n\cap(NW+b)$. In this proof $N$ is large if $N\ge N_0$, where $N_0$ depends on $W$, $\eta$ and $\delta$, but not on $b$. For an integer $\kappa$ let $t=(\kappa-b_1)/N$; if $\kappa$ is a node of level $1$, then $t\in\pi(W)$. For large $N$ at most $2\eta N$ integers $\kappa$ satisfy $t\in J$. At least $\frac14\abs{I_0}N$ integers $\kappa$ satisfy $t\in E$; we call them good. If $\kappa$ is good, then $\rho(t)>\delta$. So the set $N(\interior W)_t+(b_2,\dots,b_n)$ contains a ball of radius $\delta N$, and $\kappa$ is a node with at least $\delta N/\sqrt n$ children for large $N$. In the sum $\cT(S)$ we keep only the points $m$ for which $m_1$ is good and $m_3,\dots,m_n$ have the place $1$. The $j$-th good node has at most the place $j+2\eta N$. Hence
+ \[
+ \cT(S)\ge\sum_{j\le\abs{I_0}N/4}\frac1{j+2\eta N}\sum_{j\le\delta N/\sqrt n}\frac1j\ge\ln\frac{\abs{I_0}}{16\eta}\cdot\ln\frac{\delta N}{\sqrt n}
+ \]
+@@ -541,7 +541,7 @@
+ \begin{proof}[Proof of Theorem~\ref{t:lattice}]
+ (3)$\Rightarrow$(2). Let $\cl B(x_0,r)\subset W\subset[-D,D]^n$, $S=\Z^n\cap(NW+b)$ and $M=\lfloor2Nr/\sqrt n\rfloor$. The closed cube with centre $Nx_0+b$ and edge $2Nr/\sqrt n$ is contained in $NW+b$, and it contains a set $v+Q_M$, $v\in\Z^n$. Moreover $S-v\subset[-2ND-1,2ND+1]^n\subset[-CM,CM]^n$ for large $N$, with $C=2D\sqrt n/r$. By (3), $\norm S=\norm{S-v}\ge c\ln^nM\ge\frac c2\ln^nN$ for large $N$, uniformly in $b$.
+ 
+-(2)$\Rightarrow$(1) is trivial. (1)$\Rightarrow$(3) follows from the second statement of the theorem, which we prove now. Suppose that (3) fails for some $C\ge1$. We choose primes $p_1<p_2<\cdots$ and sets $R_1,R_2,\dots$ as follows. Let $p_0=2$. If $p_{i-1}$ is chosen, then there are an integer $N\ge2p_{i-1}+4$ and a set $R_i$ with $Q_N\subset R_i\subset[-CN,CN]^n$ and $\norm{R_i}\le\frac{2^{-n}}i\ln^nN$. Let $p_i$ be a prime with $\frac N2<p_i\le N$. Then $p_i>p_{i-1}$ and $\ln N\le2\ln p_i$. So $Q_{p_i}\subset R_i\subset[-2Cp_i,2Cp_i]^n$ and $\norm{R_i}\le\frac1i\ln^np_i$. Let
++(2)$\Rightarrow$(1) is trivial. (1)$\Rightarrow$(3) follows from the second statement of the theorem, which we prove now. Suppose that (3) fails for some $C\ge1$. We choose primes $p_1<p_2<\cdots$ and sets $R_1,R_2,\dots$ as follows. Let $p_0=2$. If $p_{i-1}$ is chosen, then there are an integer $N\ge2p_{i-1}+4$ and a set $R_i$ with $Q_N\subset R_i\subset[-CN,CN]^n$ and $\norm{R_i}\le\frac{2^{-n}}i\ln^nN$. By Bertrand's postulate there is a prime $p_i$ with $\frac N2<p_i\le N$. Then $p_i>p_{i-1}$ and $\ln N\le2\ln p_i$. So $Q_{p_i}\subset R_i\subset[-2Cp_i,2Cp_i]^n$ and $\norm{R_i}\le\frac1i\ln^np_i$. Let
+ \[
+ Z=\bigcup_{i\ge1}\bigl\{\tfrac k{p_i}:k\in R_i\setminus p_i\Z^n\bigr\},\qquad W=[0,1)^n\cup Z .
+ \]
+@@ -564,7 +564,7 @@
+ if $\mu\ge4\sqrt n$. Since $\mu\ge\frac12M^{\eps/n}\ge\frac12N^{\eps^2/n}$, the last logarithm is at least $\frac{\eps^2}{2n}\ln N$ for $N\ge N_0(n,\eps)$.
+ \end{proof}
+ 
+-So if the sets $R$ violate (3), then for every fixed $\eps>0$ and large $N$ every ball $B(v,M)$ with a vertex $v$ and $N^\eps\le M\le\frac N2$ contains more than $M^{n-\eps}$ points of $R\setminus Q_N$.
++So if $N_j\to\infty$ and $R_j\supset Q_{N_j}$ are finite sets with $\norm{R_j}/\ln^nN_j\to0$, then for every fixed $\eps>0$ and all large $j$ every ball $B(v,M)$, where $v$ is a vertex of $[0,N_j-1]^n$ and $N_j^\eps\le M\le\frac12N_j$, contains more than $M^{n-\eps}$ points of $R_j\setminus Q_{N_j}$.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -583,6 +583,9 @@
+ \bibitem{Be}
+ E.~S.~Belinsky, \emph{Behavior of the Lebesgue constants of certain methods of summation of multiple Fourier series}, in: Metric Questions of the Theory of Functions and Mappings, Naukova Dumka, Kiev, 1977, 19--39 (Russian); cited after \cite{Li}.
+ 
++\bibitem{BK}
++S.~Buckley and P.~Koskela, \emph{Sobolev--Poincar\'e implies John}, Math. Res. Lett. \textbf{2} (1995), no.~5, 577--593.
++
+ \bibitem{DEKL}
+ P.~Dencker, W.~Erb, Yu.~Kolomoitsev and T.~Lomako, \emph{Lebesgue constants for polyhedral sets and polynomial interpolation on Lissajous--Chebyshev nodes}, J. Complexity \textbf{43} (2017), 1--27; arXiv:1608.03451.
+ 

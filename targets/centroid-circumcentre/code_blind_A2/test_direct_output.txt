@@ -1,0 +1,9 @@
+d =  3: c_d = 0.597083; random polygons: max |centroid| = 0.594489; local search: 0.596363 at centroid (0.0059, 0.5963)
+d =  4: c_d = 0.689642; random polygons: max |centroid| = 0.685218; local search: 0.688868 at centroid (0.0075, 0.6888)
+d =  5: c_d = 0.748124; random polygons: max |centroid| = 0.744292; local search: 0.747605 at centroid (0.0078, 0.7476)
+d =  8: c_d = 0.840171; random polygons: max |centroid| = 0.835283; local search: 0.839461 at centroid (-0.0177, 0.8393)
+d = 20: c_d = 0.936672; random polygons: max |centroid| = 0.933422; local search: 0.935943 at centroid (0.0318, 0.9354)
+R^3, 20000 random hulls with two antipodal points: max |centroid| = 0.5687 < c_3 = 0.5971
+thin body, half-opening 0.50: |centroid| = 0.52397
+thin body, half-opening 0.10: |centroid| = 0.59407
+thin body, half-opening 0.01: |centroid| = 0.59703

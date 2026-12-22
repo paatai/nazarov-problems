@@ -4,8 +4,6 @@ Curated by Paata Ivanisvili
 
 Read: the common rules and, in the repository, only `blind_statements_A.md` (md5 8874dcb0e9b0b6bec55b9613664c3ae7). The hints were **not** opened. The statements file allows the lemmas of a paper on small potentials; the task forbids that paper, so nothing from it is used. The record is in Section 11.
 
-**STATUS 04:58 PT, 22 December 2026: INCOMPLETE, DO NOT RECORD.** Sections 1–7 are written. Section 8 (the count of nodal domains, i.e. the proof of Theorem A (i), on which Theorems 1, 2 and 3 depend), Section 9 (Theorem 2 (b)) and Sections 10–11 are not written yet, and Sections 1–7 have not been proofread. The verdicts in the table are the expected ones; they are final only when this line is removed.
-
 ## 0. Verdicts
 
 | Claim | Verdict | Proof |
@@ -56,7 +54,7 @@ So x ∈ X_c(3,η_1/2) for F_0 and all c ∈ 𝒞⁰.
 
 **2.3 The polynomial.** Let F be an even polynomial that is close to F_0 in C²(S). The properties of 2.2 are stable: dF ≠ 0 and the structure (A1) on F^{−1}(𝒞⁰); and for all x with |θ_x−π/2| ≥ 2η_1 and c ∈ 𝒞⁰ we have |F−c|+|∂_sF| ≥ η_1/4 on C_x, C_x∩Γ_c has exactly two points, and the ratio of the derivatives is ≥ 9 (all these x, c form a compact set, all zeros of F_0−c on C_x are simple with a uniform lower bound of the derivative, and |F_0−c| is bounded below away from them). So x ∈ X_c(2,η_1/4), and |S∖X_c| ≤ 8πη_1 =: δ_2.
 
-*(A2).* a is real-analytic near 𝒞⁰. Suppose that a″ ≡ 0 on one of the two intervals. Replace F by Ψ(F), Ψ(c) = c + rc², r small. The level curves and the ratios of the derivatives do not change, and a is replaced by a∘Ψ^{−1}. If (a∘Ψ_r^{−1})″ ≡ 0 for two values r, r′ on the same interval, then an affine function of c + rc² is equal to an affine function of c + r′c², and r = r′. So for all but at most two values of r we have a″ ≢ 0 on both intervals. Hence a″ has finitely many zeros on 𝒞⁰. Remove small open intervals around them: 𝒞 ⊂ 𝒞⁰ is admissible, and κ_1 ≤ C′η_1.
+*(A2).* a is real-analytic near 𝒞⁰. Suppose that a″ ≡ 0 on one of the two intervals. Replace F by Ψ(F), Ψ(c) = c + rc², r small. The level curves and the ratios of the derivatives do not change, the levels are renamed (𝒞⁰ becomes Ψ(𝒞⁰)), and a is replaced by a∘Ψ^{−1}. If (a∘Ψ_r^{−1})″ ≡ 0 for two values r, r′ on the same interval, then an affine function of c + rc² is equal to an affine function of c + r′c², and r = r′. So for all but at most two values of r we have a″ ≢ 0 on both intervals. Hence a″ has finitely many zeros on 𝒞⁰. Remove small open intervals around them: 𝒞 ⊂ 𝒞⁰ is admissible, and κ_1 ≤ C′η_1.
 
 With 𝒞_d = 𝒞, ν = 1−κ_1 and η_1 small we get κ_1 ≤ δ/10, ν ≥ 1−δ/10 and C_*δ_2 ≤ δ/2. ∎
 
@@ -74,7 +72,7 @@ We use levels of E instead of levels of F; this is an affine change. For small |
 
 (3.1) w·Den = x_2², Den = (1−x_3²) + κ²(1−x_1²) + 2σκx_1x_3.
 
-For small |p| there is exactly one solution w = w_σ for each σ. So C_x meets each of the arcs {ζ_3 = σκζ_1, ζ_1 > 0} once. The derivative along C_x is ∇E·(x×ζ). Insert ζ_2, ζ_3 and use βκ² = α−2p+pw:
+For |x_2| ≥ η_1 and |p| ≤ p_0(η_1) there is exactly one solution w = w_σ for each σ (for p = 0 for all x_2 ≠ 0). So C_x meets each of the arcs {ζ_3 = σκζ_1, ζ_1 > 0} once. The derivative along C_x is ∇E·(x×ζ). Insert ζ_2, ζ_3 and use βκ² = α−2p+pw:
 
 (3.2) A_σ := |∂_sE| = 2βκ|x_2|·|1 + (pw²/(βx_2²))·((1−x_1²) + σx_1x_3/κ)|.
 
@@ -170,7 +168,7 @@ Let r′ ∈ 𝓡_l (same l), T′ = T_{r′}. Then T̃_{r′} is the graph y = 
 
 The mean gives |ω̃_r·Δ| ≤ C‖Y‖²_{C⁰}. For the rest, [Sal, Lemma 6] (|b|_{C^s} ≤ C|ω·∂b|_{C^{s+τ}} for b of mean zero, s, not an integer) and the interpolation inequality [Sal, Lemma 5] give
 ‖∇S‖_{C⁰} ≤ C‖S‖_{C^{3/2}} ≤ C‖E‖_{C⁴} ≤ C‖E‖_{C⁰}^{1−4/(p−1)}‖E‖_{C^{p−1}}^{4/(p−1)} ≤ C‖Y‖_{C⁰}^{7/4}, as p ≥ 33.
-So s := ‖∇S‖_{C⁰} satisfies s ≤ C(|Δ|+s)^{7/4}. If s ≥ |Δ|, then s ≤ C(2s)^{7/4}, which is impossible for 0 < s ≤ c; and s ≤ c by the a priori bound if d_0, ε are small. So s ≤ |Δ|, and then s ≤ C(2|Δ|)^{7/4}.
+So z := ‖∇S‖_{C⁰} satisfies z ≤ C(|Δ|+z)^{7/4}. If z ≥ |Δ|, then z ≤ C(2z)^{7/4}, which is impossible for 0 < z ≤ c; and z ≤ c by the a priori bound if d_0, ε are small. So z ≤ |Δ|, and then z ≤ C(2|Δ|)^{7/4}.
 
 (b) On T̃′ we have φ̇ = V(φ) := ∂_y(𝖡∘X_T)(φ,Y(φ)) = ω̃_r+Q̃(φ)Δ+O(|Δ|^{7/4}) with Q̃(φ) = ∂_y²(𝖡∘X_T)(φ,0) = diag(0,−k″(r))+o(1). The linear coordinate φ′ of T̃′ satisfies φ = φ′+periodic; so ω̃_{r′} is the mean of V with respect to the invariant probability measure μ′ of T̃′:
 
@@ -195,7 +193,7 @@ The first integral is k′(r)Δ_2+o(1)|Δ|+O(|Δ|^{7/4}). For the second, let ω
 
 From now on ε < ε_0 and g ∈ 𝒲_ε are fixed and constants may depend on them. 𝒲_ε is open; let t_g > 0 be such that g_t = e^{2tf}g ∈ 𝒲_ε for |t| ≤ t_g. Write T_r^t = T_r^{g_t}. The set 𝓡 and the constants of Section 5 are the same for all these t. N_0 = 20, and p ≥ p(N_0) is so large that the finitely many derivatives needed below are bounded, uniformly in r ∈ 𝓡 and |t| ≤ t_g.
 
-**6.1 Lagrangian distributions.** Let T be a Lagrangian torus as in 4.5, with coordinate ϕ, actions J, Maslov indices ϑ ∈ ℤ² of the two cycles (they depend only on l), L² = L²(S,dV_{g_{t_0}}). For q ∈ ℤ²+ϑ/4−J/h and b ∈ C^∞(𝕋²) the function a = e^{iq·ϕ}b(ϕ) is a section of the flat bundle over T whose holonomy compensates e^{iS/h} (S a local primitive of α|_T) and the Maslov factor. The semiclassical symbol calculus of Lagrangian distributions ([Du], [CV], [MF]) gives a linear map a ↦ u_a ∈ C^∞(S) with the following properties; the errors are uniform for bounded q and b.
+**6.1 Lagrangian distributions.** Let T be a Lagrangian torus as in 4.5, with coordinate ϕ, actions J, Maslov indices ϑ ∈ ℤ² of the two cycles (they depend only on l), L² = L²(S,dV_{g_{t_0}}). For q ∈ ℤ²+ϑ/4−J/h and b ∈ C^∞(𝕋²) the function a = e^{iq·ϕ}b(ϕ) is a section of the flat bundle over T whose holonomy compensates e^{iS/h} (S a local primitive of α|_T) and the Maslov factor. The semiclassical symbol calculus of Lagrangian distributions gives a linear map a ↦ u_a ∈ C^∞(S) (the canonical operator) with the following properties; the errors are uniform for bounded q and b. Sources: [CV, Section 8] (spaces O^μ(Λ;A) of functions Σk^{n/2+μ}∫exp(ikφ_l)a_l, symbols that depend on a bounded parameter because the quantization condition holds only up to O(1/k), Proposition (8.5) for Δ−k²; Theorem (7.1) there is the resulting quasimode of infinite order on an invariant Lagrangian manifold on which the cohomological equation is solvable) and [GS, Section 8.7.5] (P u ∈ I^{k+1} if the symbol of P vanishes on Λ, with the symbol −i∇_Ys+σ_sub(P)s; this is needed for the term with f).
 
 (F1) ‖u_a‖² = ∫|a|²dμ_T+O(h), and ⟨Op_h(B)u_a,u_a⟩ = ∫B|a|²dμ_T+O(h) for B ∈ C_c^∞(T*S). If T∩(−T) = ∅, then ⟨Op_h(B)u_a,ū_a⟩ = O(h), also for B = 1.
 (F2) If T is over a disc the union of the graphs of dS_1,…,dS_n, then u_a = Σ_ba_be^{iS_b/h}+O(h) in L² of a smaller disc, with |a_b|² = |a|²ϱ_b, where ϱ_b is the density with respect to dV_{g_{t_0}} of the image of μ_T restricted to the b-th sheet.
@@ -293,3 +291,23 @@ Call λ_j(g) > 0 *strictly δ-poor* if D(φ) < δλ_j(g) for all real eigenfunct
 *𝒪_n is dense in 𝒲.* Let g ∈ 𝒲. By (a) in the form of 1.4 (δ/2 instead of δ), for almost every small t the metric e^{2tf}g ∈ 𝒲 satisfies liminf 𝔭_{δ/2} ≥ 1−δ/2. A δ/2-poor eigenvalue is strictly δ-poor. So e^{2tf}g ∈ 𝒪_n, and e^{2tf}g → g.
 
 ℳ is an open subset of a Fréchet space, so 𝒲 is a Baire space and ∩_n𝒪_n is a dense G_δ subset of 𝒲. For g in this set there are X_n ≥ n with 𝔭_δ(g;X_n) > 1−δ−1/n. So limsup_{X→∞}𝔭_δ(g;X) ≥ 1−δ. ∎
+
+## 10. Remarks, numerical checks, sources
+
+**10.1 What the argument gives and what it does not.** All constants after Section 5 depend on ε and g, and the energy from which the bounds hold depends on t; nothing is uniform there, in accordance with "What is not claimed". Only two waves with different amplitudes are used; for Theorem 1 the ratio of the amplitudes is ≥ 3, for Theorem 3 it is 1+c|s|. The equality of the amplitudes for quadratic f (3.2 with p = 0) shows that Theorem 3 needs a perturbation such as sx_1⁴ for this method. We do not prove that the conclusion fails for s = 0.
+
+**10.2 Numerical checks (not used in the proofs).** `check_theorem3.py`: formula (3.2) holds up to 3·10^{−10} for 4000 random (α,β,p,x), the amplitudes are equal for p = 0, log(A_+/A_−) = pD_1+O(p²), and the area of {|x_2| < η or |D_1| < η} tends to 0 with η. `check_construction.py`: for the model F_0 (η_1 = 0.1 and 0.05; 400 random pairs (x,c) each) C_x meets the level set in exactly 4 points and the ratio of the derivatives is ≥ 39 and ≥ 153 (needed: 16). Formula (8.1) was compared with a Monte Carlo density for another F at 8 points: 7 of them agree within 5 %; the eighth lies on the caustic (|∂_sF| = 0.03), where the density is singular and the comparison is not reliable. The components of {ψ ≠ 0} in boxes of side 4π, 8π, 16π: 5, 9, 17 for A_1/A_2 = 1.2 (linear growth, as in 8.3) and 15, 45, 153 for A_1 = A_2 (quadratic growth). No eigenfunctions were computed.
+
+**10.3 Sources.** Statements checked in the text:
+[Sal] D. A. Salamon, The Kolmogorov–Arnold–Moser theorem, Math. Phys. Electron. J. 10 (2004), Paper 3: Theorems 2, 3, 4, Lemmas 5, 6.
+[CV] Y. Colin de Verdière, Quasi-modes sur les variétés riemanniennes, Invent. Math. 43 (1977), 15–52: Section 8 and Theorem (7.1).
+[GS] V. Guillemin, S. Sternberg, Semi-classical analysis, Section 8.7.5 (online version).
+Used as standard facts, not looked up: the Arnold–Liouville theorem, Weyl's law with remainder O(X^{1/2}), the Faber–Krahn inequality on the round sphere, interior elliptic estimates, Baire's theorem. The uniformity of (F1)–(F3) in a family of tori with bounded derivatives is not stated in [CV], [GS]; it holds because every step uses finitely many derivatives.
+
+**10.4 Literature.** A short search of titles (arXiv, 05:04 PT, after the proofs were complete) for eigenfunctions with few nodal domains, nodal domains and KAM theory, and nodal domains for metrics near the round one gave no paper with these results. This was not a thorough search, so it is not a novelty verdict.
+
+## 11. Record
+
+- Times are Pacific time, 22 December 2026. Statements read at 04:17. The hints (level 2) were not opened. Of the folder only the statements file, this report and `code_blind_A/` were opened. A listing of `/tmp/work` showed names of files of other people at 04:53; none of them was opened except the rules.
+- The KAM source was read at 04:46, when the plan of the proof was complete; [CV] and [GS] at 05:00–05:04.
+- At 04:57 this file contained Sections 1–7 only, but its table already said VALID. The coordinator was told at 04:58 that it must not be recorded in that state. Sections 8 and 9 were written after that, and the whole text was read again.

@@ -24,7 +24,7 @@ M_λ is the almost centred maximal operator of a centrally symmetric convex body
 |---|---|---|
 | `constructor_A3.md` | audited 7cc8df6bdaf0d8855328c33da5640236; now d60b0017c9ba31b3e5611780227d19e7 (errata appended) | constructor |
 | `blind_statements_A3.md` | 1e7e5d3dc6c18f9e87b5fd43e2959bc5 | statements for the blind reader |
-| `audit_hostile_A3.md` | 3332d546ac3d842d29ce327a501e6e81 (verdict 04:57 PT) | hostile audit |
+| `audit_hostile_A3.md` | 53803989e2fe7b60e0aa40b377e70928 (verdict 04:57 PT) | hostile audit |
 | `blind_reconstruction_A3.md` | f072f0deea86882e6c51880692c18ef5 (proofs complete 04:44 PT, final 04:56 PT) | blind reconstruction, level 1 |
 
 `code_audit_A3/`, `code_blind_A3/`: tests only (dimensions 1 and 2, cubes up to dimension 500).

@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # Sketch: the coefficient $b_\rho$ for components of small diameter (N088)
 
+**Duplicate of Proposition N in `targets/nodal-small-components-clt/AUDIT.md`; see `constructor_A2.md`.**
+
 Started Tuesday 22 December 2026, 04:34 PT. Main problem: N088, the local version of `targets/nodal-small-components-clt` ([S]): the number $N_\rho(f_n)$ of nodal components of diameter at most $\rho/n$ has variance $576b_\rho^2n^2\log n+O(n^2)$. Is $b_\rho\ne0$, at least for $\rho$ close to the smallest possible value $2j$?
 
 ## Ideas

@@ -1,0 +1,39 @@
+C: root 12, 2 children (8) at +-8, 4 grandchildren (4) at +-4
+  correction P: decay 0.45, norm 0.156, adverse gradients 0.0247 0.0110
+  with P lam=1.0e-05 seed=7: zeros 305, maxima 34, saddles 326; maxima near the crests: 1; p=-0.000+0.000i
+      |A(p)| = 610.1, |A(p)|/pi = 194.2, basins met by A(p): 236 (undecided up 1.02%, down 1.30%)
+      share of crest points that ascend to p: 1.000
+  with P lam=1.0e-04 seed=7: zeros 304, maxima 42, saddles 332; maxima near the crests: 1; p=-0.000+0.000i
+      |A(p)| = 563.1, |A(p)|/pi = 179.2, basins met by A(p): 224 (undecided up 0.97%, down 0.14%)
+      share of crest points that ascend to p: 1.000
+  with P lam=1.0e-03 seed=7: zeros 304, maxima 52, saddles 343; maxima near the crests: 1; p=-0.002+0.000i
+      |A(p)| = 472.0, |A(p)|/pi = 150.2, basins met by A(p): 194 (undecided up 0.98%, down 0.03%)
+      share of crest points that ascend to p: 1.000
+C3: root 12, 2 children (14) at +-9, 4 grandchildren (5) at +-10
+  correction P: decay 0.45, norm 0.156, adverse gradients 0.0247 0.0110
+  with P lam=1.0e-05 seed=7: zeros 460, maxima 45, saddles 488; maxima near the crests: 1; p=0.000+0.000i
+      |A(p)| = 989.3, |A(p)|/pi = 314.9, basins met by A(p): 378 (undecided up 0.79%, down 0.16%)
+      share of crest points that ascend to p: 1.000
+  with P lam=1.0e-04 seed=7: zeros 459, maxima 54, saddles 498; maxima near the crests: 1; p=0.003+0.000i
+      |A(p)| = 917.2, |A(p)|/pi = 292.0, basins met by A(p): 358 (undecided up 0.97%, down 0.02%)
+      share of crest points that ascend to p: 1.000
+  with P lam=1.0e-03 seed=7: zeros 460, maxima 87, saddles 531; maxima near the crests: 5; p=0.031+0.000i
+      |A(p)| = 632.5, |A(p)|/pi = 201.3, basins met by A(p): 266 (undecided up 1.20%, down 0.00%)
+      bar centre (-9-10j) dir (-1+0j) level -5.08: 18 of 87 points miss p, s in [-3.50, -2.25], end points [(-6.3-10.2j), (-6.3-10.1j)]
+      bar centre (-9+10j) dir (-1+0j) level -5.08: 6 of 87 points miss p, s in [3.25, 3.50], end points [(-12.9+10.1j)]
+      bar centre (9+10j) dir (-1+0j) level -5.08: 36 of 87 points miss p, s in [-3.50, 3.50], end points [(6.6+9.9j), (6.6+10j), (11.6+9.8j)]
+      share of crest points that ascend to p: 0.950
+C2: root 15, 2 children (11) at +-10, 4 grandchildren (5) at +-7
+  correction P: decay 0.45, norm 0.156, adverse gradients 0.0247 0.0110
+  with P lam=1.0e-05 seed=7: zeros 442, maxima 46, saddles 470; maxima near the crests: 1; p=-0.000+0.000i
+      |A(p)| = 873.8, |A(p)|/pi = 278.1, basins met by A(p): 333 (undecided up 1.12%, down 0.91%)
+      share of crest points that ascend to p: 1.000
+  with P lam=1.0e-04 seed=7: zeros 440, maxima 57, saddles 481; maxima near the crests: 1; p=-0.001+0.000i
+      |A(p)| = 819.4, |A(p)|/pi = 260.8, basins met by A(p): 315 (undecided up 1.30%, down 0.13%)
+      share of crest points that ascend to p: 1.000
+  with P lam=1.0e-03 seed=7: zeros 440, maxima 77, saddles 498; maxima near the crests: 4; p=-0.009+0.000i
+      |A(p)| = 594.6, |A(p)|/pi = 189.3, basins met by A(p): 252 (undecided up 1.38%, down 0.01%)
+      bar centre (-10+7j) dir (-1+0j) level -4.96: 9 of 87 points miss p, s in [-3.50, -3.00], end points [(-6.6+6.9j), (-6.6+7j)]
+      bar centre (10-7j) dir (-1+0j) level -4.96: 12 of 87 points miss p, s in [2.75, 3.50], end points [(6.6-7.1j), (6.7-7.1j)]
+      bar centre (10+7j) dir (-1+0j) level -4.96: 15 of 87 points miss p, s in [-3.50, -2.50], end points [(13.7+7j)]
+      share of crest points that ascend to p: 0.968

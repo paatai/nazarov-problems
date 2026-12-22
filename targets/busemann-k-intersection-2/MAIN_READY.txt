@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+MAIN READY: 22 December 2026, 05:11 PT
+constructor_A.md md5: 8f9791760284d94a0505cd8af79c22b7
+blind_statements_A.md md5: 20b53199b440f112ecdad2e74cc1020e; blind_hints_A.md (level 2) md5: 7180648dfe0a3d55bbd029ffef0d92ae
+
+NOT claimed: the conjecture |I_kK| <= |I_kB_K| for k not dividing n (open, also for (5,2)).
+
+Claims (all for origin-symmetric star bodies; B_K = centred ball of the same volume):
+A. For 0<beta<2, k=(n-beta)/2, F=||x||_K^{-n+k}: |{|F^|>1}|^{2k} |Gamma_beta^oK|^beta <= value for the ball, Gamma_beta^oK = {y: int_K|x.y|^beta <= 1}
+   (polar L_beta-centroid body). Sharp; equality for ellipsoids, only for them if rho_K is smooth. Also for general even f in L^2(S) instead of rho_K^{n-k}.
+A1. n=2k+1, I_kK exists, in particular (5,2): (|I_kK|/|I_kB_K|)^{n-1} <= |Gamma_1^oB_K|/|Gamma_1^oK|. (A consequence of the conjecture plus Petty's inequality, now without
+   the conjecture.)
+A2. n even, k=n/2-1>=1, I_kK exists: (|I_kK|/|I_kB_K|)^{1/n} <= (L_K/L_B)^{1/k}, L_K the isotropic constant (upper counterpart of KPZ Thm 1.3).
+A3. ||T_kf||_{L^{n/k}(sigma)} <= T_k1 ||f||_{L^2(sigma)} for even f, n/2-1<k<n/2 (sharp).
+B. n=2k+1, I_kK exists: |I(I_kK)| <= |I(I_kB_K)|, equality only for ellipsoids (from the verified Theorem 2 of paper/busemann-k-intersection).
