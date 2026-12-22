@@ -1,0 +1,3 @@
+h = 1.4: minimum 0.689 at y = 1.18
+h = 2.0: minimum 0.869 at y = 1.41
+h = 2.6: minimum 1.017 at y = 1.61

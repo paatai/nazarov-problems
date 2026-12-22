@@ -1,0 +1,80 @@
+--- a/main.tex
++++ b/main.tex
+@@ -144,7 +144,7 @@
+ 
+ \emph{Theorem~\ref{thm:sphere}.} We use the products $k^{-1/2}(q_1,\dots,q_k)$ of points $q_i$ of a spherical body $K$, and the Gaussian measure in place of the volume. For $w>\frac\pi2$ we pass to the polar bodies, which have constant width $\pi-w$.
+ 
+-\emph{Theorem~\ref{thm:sym}.} The function $\log\gap_G$ is concave on the set $C$ of the vectors whose coordinates increase in every block. Let $X\in K\cap C$ be a point with $\gap_G(X)=\Phi_G(K)$, and let $w$ be the unit vector in the direction of the gradient of $\log\gap_G$ at $X$. Then $w$ is a normal of $K$ at $X$; let $Z=X-2w\in K$ be the opposite point. If $Q\in C$ and $|Q-Z|\le2$, then $\ip{Q-X}w\le0$ and therefore $\gap_G(Q)\le\gap_G(X)$, whether $Q$ belongs to $K$ or not. For every $y\in M_n\cap C$ we construct such a $Q$ with $\gap_G(Q)\ge\gap_G(y)$. This proves (a). For (b) and (c) we show that the volume of an invariant convex body is $e^{n+o(n)}\prod_bn_b!$ times the largest product of gaps.
++\emph{Theorem~\ref{thm:sym}.} The function $\log\gap_G$ is concave on the set $C$ of the vectors whose coordinates increase in every block. Let $X\in K\cap C$ be a point with $\gap_G(X)=\Phi_G(K)$, and let $w$ be the unit vector in the direction of the gradient of $\log\gap_G$ at $X$. Then $w$ is a normal of $K$ at $X$; let $Z=X-2w\in K$ be the opposite point. If $Q\in C$ and $|Q-Z|\le2$, then $\ip{Q-X}w\le0$ and therefore $\gap_G(Q)\le\gap_G(X)$, whether $Q$ belongs to $K$ or not. For every $y\in M_n\cap C$ we construct such a $Q$ with $\gap_G(Q)\ge\gap_G(y)$. This proves (a). For (b) we show that the volume of an invariant convex body is $e^{n+o(n)}\prod_bn_b!$ times the largest product of gaps. Part (c) follows from (b), because the symmetries of a regular simplex that fix one of its vertices are the permutations of the vectors of an orthonormal basis.
+ 
+ \section{Preliminaries}\label{s:prelim}
+ 
+@@ -495,10 +495,8 @@
+ \]
+ is concave.
+ 
+-In order to treat the parts (a) and (c) of Theorem~\ref{thm:sym} together, let $V$ be a $G$-invariant linear subspace of $\R^n$ that contains all vectors whose coordinates have the sum $0$ in every block; for instance $V=\R^n$. A body of constant width in $V$ is defined as in $\R^n$, and Lemma~\ref{lem:basic} holds in $V$.
+-
+ \begin{lemma}\label{lem:max}
+-Let $K\subset V$ be a $G$-invariant compact convex set with interior points relative to $V$, and let not all $n_b$ be equal to $1$. There is a point $X\in K\cap C$ with $\gap_G(X)=\Phi_G(K)$. Let $\Lambda=\nabla E(X)$. Then $\Lambda\in V$, $\Lambda\ne0$, and
++Let $K\subset\R^n$ be a $G$-invariant convex body, and let not all $n_b$ be equal to $1$. There is a point $X\in K\cap C$ with $\gap_G(X)=\Phi_G(K)$. Let $\Lambda=\nabla E(X)$. Then $\Lambda\ne0$, and
+ \begin{gather}
+ \ip\Lambda x=\sum_b\sum_{i<n_b}\frac{x^b_{i+1}-x^b_i}{X^b_{i+1}-X^b_i}\quad(x\in\R^n),\qquad\ip\Lambda X=n-k,\label{eq:Lam}\\
+ \ip\Lambda x\le\ip\Lambda X\quad(x\in K),\qquad\Lambda^b_1\le\Lambda^b_2\le\dots\le\Lambda^b_{n_b}\quad\text{for all }b .\label{eq:Lammon}
+@@ -506,14 +504,14 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-For $i\ne j$ in the same block the set $\{x\in V:x_i=x_j\}$ is a proper subspace of $V$. So $K$ has a point with different coordinates in every block, and some permutation in $G$ maps it into $C$. On $K\cap C$ the function $E$ is bounded from above, and it tends to $-\infty$ at the boundary of $C$. So $E$ has a maximum at some $X\in K\cap C$. As $\gap_G$ is $G$-invariant and vanishes if two coordinates in a block are equal, $\gap_G(X)=\Phi_G(K)$. The formula for $\ip\Lambda x$ is the derivative of $E$ at $X$ in the direction $x$. By this formula $\Lambda$ is orthogonal to all vectors that are constant in every block. So its coordinates have the sum $0$ in every block, and $\Lambda\in V$. Since $\ip\Lambda X=n-k>0$, $\Lambda\ne0$. If $x\in K$, then $X+\lambda(x-X)\in K\cap C$ for small $\lambda>0$, so the derivative $\ip\Lambda{x-X}$ is not positive. Finally let $i<j$ be two positions in one block, and let $\tau\in G$ exchange these two coordinates. Then $\tau X\in K$, so $0\le\ip\Lambda{X-\tau X}=(X_i-X_j)(\Lambda_i-\Lambda_j)$, and $X_i<X_j$ gives $\Lambda_i\le\Lambda_j$.
++Since $K$ has interior points, it has a point with different coordinates, and some permutation in $G$ maps it into $C$. On $K\cap C$ the function $E$ is bounded from above, and it tends to $-\infty$ at the boundary of $C$. So $E$ has a maximum at some $X\in K\cap C$. As $\gap_G$ is $G$-invariant and vanishes if two coordinates in a block are equal, $\gap_G(X)=\Phi_G(K)$. The formula for $\ip\Lambda x$ is the derivative of $E$ at $X$ in the direction $x$. Since $\ip\Lambda X=n-k>0$, $\Lambda\ne0$. If $x\in K$, then $X+\lambda(x-X)\in K\cap C$ for small $\lambda>0$, so the derivative $\ip\Lambda{x-X}$ is not positive. Finally let $i<j$ be two positions in one block, and let $\tau\in G$ exchange these two coordinates. Then $\tau X\in K$, so $0\le\ip\Lambda{X-\tau X}=(X_i-X_j)(\Lambda_i-\Lambda_j)$, and $X_i<X_j$ gives $\Lambda_i\le\Lambda_j$.
+ \end{proof}
+ 
+ \begin{proposition}\label{prop:gaps}
+-Let $K\subset V$ be a $G$-invariant body of constant width $2$ in $V$. Then $\Phi_G(K)\ge\Phi_G(M_n)$.
++Let $K\subset\R^n$ be a $G$-invariant body of constant width $2$. Then $\Phi_G(K)\ge\Phi_G(M_n)$.
+ \end{proposition}
+ 
+-For $V=\R^n$ this is Theorem~\ref{thm:sym}(a).
++This is Theorem~\ref{thm:sym}(a).
+ 
+ \begin{proof}
+ If all $n_b=1$, both sides are $1$. Otherwise let $X$ and $\Lambda$ be as in Lemma~\ref{lem:max}, and let $w=\Lambda/|\Lambda|$.
+@@ -577,7 +575,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-We write $k=k_n$ and $G=G_n$. For large $n$ we have $k<n$, so not all $n_b$ are $1$. Let $X$ and $\Lambda$ be as in Lemma~\ref{lem:max} (with $V=\R^n$), and let $g^b_i=X^b_{i+1}-X^b_i$ for $1\le i<n_b$ be the gaps of $X$. So $\Phi_G(K)=\prod g^b_i$. Up to a set of measure $0$, $K$ is the union of $\prod_bn_b!$ disjoint copies of $K\cap C$.
++We write $k=k_n$ and $G=G_n$. For large $n$ we have $k<n$, so not all $n_b$ are $1$. Let $X$ and $\Lambda$ be as in Lemma~\ref{lem:max}, and let $g^b_i=X^b_{i+1}-X^b_i$ for $1\le i<n_b$ be the gaps of $X$. So $\Phi_G(K)=\prod g^b_i$. Up to a set of measure $0$, $K$ is the union of $\prod_bn_b!$ disjoint copies of $K\cap C$.
+ 
+ \emph{Upper bound.} We use the coordinates $x^b_1$ and $x^b_{i+1}-x^b_i$, $1\le i<n_b$; the determinant of this change of coordinates is $1$. For $x\in K\cap C$ we have $|x^b_1|\le R$, and by \eqref{eq:Lam} and \eqref{eq:Lammon} the numbers $x^b_{i+1}-x^b_i>0$ satisfy $\sum_{b,i}(x^b_{i+1}-x^b_i)/g^b_i\le n-k$. So
+ \[
+@@ -637,7 +635,7 @@
+ \end{proof}
+ 
+ \subsection{Proof of the theorem on symmetric bodies}
+-Part (a) is Proposition~\ref{prop:gaps} with $V=\R^n$.
++Part (a) is Proposition~\ref{prop:gaps}.
+ 
+ (b) Let $K\subset\R^n$ be a $G_n$-invariant body of constant width $2$. The centre of the smallest ball that contains $K$ is fixed by $G_n$, so it is a vector that is constant in every block. The translation by this vector commutes with $G_n$ and does not change $\Phi_{G_n}$. So we may assume that the centre is $0$. By Lemma~\ref{lem:basic}(c) we have $(2-\sqrt2)B^n\subset K\subset\sqrt2B^n$. The same inclusions hold for $M_n$: if $v\in M_n$, then $|v|^2+2\sqrt2|v_-|+2\le4$, so $|v|^2\le2$; and if $|v|\le2-\sqrt2$, then $|v_+|^2+(|v_-|+\sqrt2)^2=|v|^2+2\sqrt2|v_-|+2\le(|v|+\sqrt2)^2\le4$. By Lemma~\ref{lem:volgap}, applied to $K$ and to $M_n$, and by part (a)
+ \[
+@@ -645,17 +643,11 @@
+ \]
+ Since $M_n$ belongs to the class, the smallest effective radius is at most $r(M_n)$ and at least $e^{-2\eta_n}r(M_n)$. By Lemma~\ref{lem:Mn} it tends to $r_0$.
+ 
+-(c) Let $H=\{x\in\R^{n+1}:\sum x_i=0\}$. The projections of the $n+1$ standard unit vectors to $H$ are the vertices of a regular $n$-simplex in $H$ with centre $0$, and the isometries of $H$ that map it onto itself are the permutations of the coordinates. So after an isometry of $\R^n$ onto $H$ the class consists of the bodies $K\subset H$ of constant width $2$ in $H$ that are invariant under the group $S_{n+1}$ of all permutations of the $n+1$ coordinates. Let $\Phi=\Phi_{S_{n+1}}$ on $\R^{n+1}$. By Proposition~\ref{prop:gaps} with $V=H$
+-\begin{equation}\label{eq:PhiH}
+-\Phi(K)\ge\Phi(M_{n+1}).
+-\end{equation}
+-For $K=U_n$ there is equality, because the projection to $H$ changes no difference of two coordinates.
+-
+-Let $e=(n+1)^{-1/2}(1,\dots,1)$ and $K'=K+[-1,1]e\subset\R^{n+1}$. This is an $S_{n+1}$-invariant convex body with $|K'|=2|K|$ and $\Phi(K')=\Phi(K)$. The centre of the smallest ball that contains $K$ is fixed by $S_{n+1}$, so it is $0$, and Lemma~\ref{lem:basic}(c) gives $(2-\sqrt2)B^{n+1}\subset K'\subset\sqrt3B^{n+1}$. We apply Lemma~\ref{lem:volgap} with one block in $\R^{n+1}$ to $K'$ and to $M_{n+1}$. By \eqref{eq:PhiH} there are numbers $\eps_n\to0$ that do not depend on $K$ with
++(c) Let $K$ be a body of constant width $2$ with the symmetries of a regular $n$-simplex $\Delta$. After a translation and a change of the size of $\Delta$ the centre of $\Delta$ is $0$ and its vertices $p_0,\dots,p_n$ satisfy $|p_i|^2=\frac n{n+1}$ and $\ip{p_i}{p_j}=-\frac1{n+1}$ for $i\ne j$. Let $\mu=\frac1n(1+\sqrt{n+1})$, so $n\mu^2-2\mu-1=0$. Then the vectors $f_i=p_i+\mu p_n$, $0\le i<n$, form an orthonormal basis of $\R^n$, because
+ \[
+-|K|\ge e^{-\eps_nn}\,|M_{n+1}|,\qquad|U_n|\le e^{\eps_nn}\,|M_{n+1}| .
++\ip{f_i}{f_j}=\frac{n\mu^2-2\mu-1}{n+1}=0\quad(i\ne j),\qquad|f_i|^2=\frac{n+n\mu^2-2\mu}{n+1}=1 .
+ \]
+-Since $\kappa_{n+1}/\kappa_n=e^{o(n)}$ and $r(M_{n+1})\to r_0$, the effective radius of $K$ is at least $r_0-o(1)$, uniformly in $K$, and $r(U_n)\to r_0$. \qed
++The isometries that map $\Delta$ onto itself and fix $p_n$ induce all permutations of $p_0,\dots,p_{n-1}$ and hence of $f_0,\dots,f_{n-1}$. So, in the coordinates with respect to this basis, $K$ is invariant under all permutations of the coordinates. By part (b) with one block $r(K)\ge r_0-o(1)$, uniformly in $K$. On the other hand $U_n$ belongs to the class, and $r(U_n)\le r_0+o(1)$ by \cite[Theorem~1.4 and the remark after it]{ABPR25}. This proves (c).\qed
+ 
+ \section{Open problems}\label{s:open}
+ 

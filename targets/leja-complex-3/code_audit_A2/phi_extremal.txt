@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 (1) max over (a,b) of max_h Phi/min(ab,b)  [t = 1; negative = Lemma 2(i) holds with a margin]
   T = 0.0000 : -0.1920   at a = 1e-09, b = 1.22;   max Phi = -2.34e-10
   T = 0.1667 : -0.1828   at a = 1e-09, b = 1.22;   max Phi = -2.23e-10

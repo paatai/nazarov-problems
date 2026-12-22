@@ -1,3 +1,6 @@
 s=31 d=91: int k_1 / int |k_1| = 2.8e-06 ; E|R|^2 (normalised) for T=2,5,10,20,40: ['0.0655', '0.0655', '0.0655', '0.0656', '0.0656'] ; limit -int|h|k_1 = 0.0655 ; E|theta(lam r)-theta(r)|^2 (same normalisation) lam=1.1,1.5,2: ['4.511e-03', '2.120e-02', '1.565e-02']
+   psi_0^ : minimum on [0,40] relative to maximum 1.4e-05, maximum at tau = 7.45, relative size at tau = 0, 20, 30: 0.199, 0.004, 0.0018
 s=61 d=97: int k_1 / int |k_1| = -6.8e-06 ; E|R|^2 (normalised) for T=2,5,10,20,40: ['0.0926', '0.0925', '0.0924', '0.0924', '0.0922'] ; limit -int|h|k_1 = 0.0925 ; E|theta(lam r)-theta(r)|^2 (same normalisation) lam=1.1,1.5,2: ['3.247e-03', '1.732e-02', '1.543e-02']
+   psi_0^ : minimum on [0,40] relative to maximum -4.4e-05, maximum at tau = 5.65, relative size at tau = 0, 20, 30: 0.601, 0.006, 0.0000
 s=101 d=202: int k_1 / int |k_1| = 3.9e-06 ; E|R|^2 (normalised) for T=2,5,10,20,40: ['0.0563', '0.0563', '0.0564', '0.0564', '0.0565'] ; limit -int|h|k_1 = 0.0563 ; E|theta(lam r)-theta(r)|^2 (same normalisation) lam=1.1,1.5,2: ['4.158e-03', '9.696e-03', '8.705e-03']
+   psi_0^ : minimum on [0,40] relative to maximum 9.4e-06, maximum at tau = 9.40, relative size at tau = 0, 20, 30: 0.352, 0.157, 0.0025

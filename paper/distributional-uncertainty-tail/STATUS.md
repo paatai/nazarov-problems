@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Status — paper/distributional-uncertainty-tail
 
-Status: draft 1, before the paper audits (22 December 2026, 05:25 PT)
+Status: draft 1, before the paper audits (22 December 2026, 05:18 PT)
 
 - Title: *Sharp constants in one-sided uncertainty principles*; 10 pages, 9 references.
 - Problem N130 (question (a) of the sheet with one condition in distribution). The results for exceptional sets on the whole line and for intervals concern N134.

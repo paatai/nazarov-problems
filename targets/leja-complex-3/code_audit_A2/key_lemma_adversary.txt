@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 tau = 1.00   columns: Delta = 1e-1, 1e-2, 1e-4;  entries: max log I_tau / log(D/Delta)  for q = 8, 16, 32
   segment, x0 middle              0.564  0.528  0.007  |   0.492  0.399  0.449  |   0.246  0.260  0.335
   bent, x0 = corner               0.609  0.329 -0.524  |   0.374  0.351  0.357  |   0.254  0.185  0.255

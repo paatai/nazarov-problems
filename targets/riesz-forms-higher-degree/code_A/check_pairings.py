@@ -3,6 +3,7 @@ Direct quadrature (no Gamma functions) for the degree-three object built from a 
 k_l(h) = int_S P_l(w.e) Phi_c(e^h, e^-h, 2cosh h - 2 w.e) dsigma(w), l = 0, 1.   Up to one common positive factor:
   E|R_{eps,R} mu(0)|^2 = int_{-T}^{T} (T-|h|) k_1(h) dh,  T = log(R/eps)          (must stay bounded, because int k_1 = 0),
   E|theta(lam r)-theta(r)|^2 = int int b(u) b(u') k_0(u-u') du du', b(u) = e^{su}(lam^-s 1_{u<log lam} - 1_{u<0})   (must be > 0; independent of r).
+The last line for each pair describes the l = 0 multiplier psi_0^(tau) = int k_0(h) cos(tau h) dh: position of its maximum and its size at larger tau.
 """
 import json, itertools, os
 import numpy as np
@@ -29,3 +30,5 @@ for cert in C:
         cor = np.correlate(b, b, 'full')[len(b)-1:]*du; return (2*np.sum(cor*kk)-cor[0]*kk[0])*du/nrm
     print("s=%d d=%d: int k_1 / int |k_1| = %.1e ; E|R|^2 (normalised) for T=2,5,10,20,40: %s ; limit -int|h|k_1 = %.4f ; E|theta(lam r)-theta(r)|^2 (same normalisation) lam=1.1,1.5,2: %s" %
           (s, d, I1, ["%.4f" % e for e in er], M1, ["%.3e" % osc(l) for l in (1.1, 1.5, 2.0)]), flush=True)
+    tau = np.linspace(0, 40, 801); ps0 = np.array([2*np.trapezoid(k0*np.cos(z*h), h) for z in tau]); i = int(np.argmax(ps0))
+    print("   psi_0^ : minimum on [0,40] relative to maximum %.1e, maximum at tau = %.2f, relative size at tau = 0, 20, 30: %.3f, %.3f, %.4f" % (ps0.min()/ps0[i], tau[i], ps0[0]/ps0[i], ps0[400]/ps0[i], ps0[600]/ps0[i]), flush=True)

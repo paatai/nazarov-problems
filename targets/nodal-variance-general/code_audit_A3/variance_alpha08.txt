@@ -3,3 +3,9 @@ sample 100
 sample 150
 sample 200
 sample 250
+sample 300
+sample 350
+sample 400
+sample 450
+sample 500
+sample 550

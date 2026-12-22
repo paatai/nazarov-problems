@@ -1,0 +1,15 @@
+== Lemma 1
+[(v + 1)**2, (u - 1)*(u + 1)*(v - 1)*(v + 1), (v - 1)**2, (u - 1)*(u + 1)*(v - 1)*(v + 1)] [-u*v + u, -u*v - u, -u*v - u, -u*v + u]
+periodic: True  antiperiodic: True
+(A) gap at -sqrt2 = -2*sqrt(2)*c**3 - sqrt(2)*c**5 - sqrt(2)*c**7 + O(c**9)  | gap at sqrt2 = 4*sqrt(2)*c + O(c**3)
+(B) gap at -sqrt2 = sqrt(2)*c**7 + O(c**9)  | gap at sqrt2 = 4*sqrt(2)*c + O(c**3)
+== Lemma 2
+F(e=0) as printed: True  Pi^2(e=0): True
+e=0: H = 72*b**2*c**4 +O(7)
+e=-2bc^2: H   = 72*b**6*c**4
+  H_1-printed = 0
+  E_1-1       = [8*b**2*c**2, -3*b**2, -c**2]  lowest order: -3*b**2 - c**2
+  E_+-2-printed= 0
+  E_-+2-printed= 0
+== Lemma 3, Step 1
+three-term relation: True

@@ -1,0 +1,7 @@
+delta=0.001: constant Phi: min S/scale = 0.0e+00; variable Phi: 0 negative values of S, no negative value; min |x-y|/max Phi with k!=0: 1.0009; constants in (3.3): 3.0, (3.4): 14.4
+delta=0.01: constant Phi: min S/scale = 0.0e+00; variable Phi: 0 negative values of S, no negative value; min |x-y|/max Phi with k!=0: 0.9966; constants in (3.3): 3.0, (3.4): 14.5
+delta=0.1: constant Phi: min S/scale = 0.0e+00; variable Phi: 0 negative values of S, no negative value; min |x-y|/max Phi with k!=0: 0.9543; constants in (3.3): 3.2, (3.4): 15.4
+delta=0.3: constant Phi: min S/scale = 0.0e+00; variable Phi: 0 negative values of S, no negative value; min |x-y|/max Phi with k!=0: 0.8710; constants in (3.3): 3.6, (3.4): 17.7
+delta=0.6: constant Phi: min S/scale = 0.0e+00; variable Phi: 0 negative values of S, no negative value; min |x-y|/max Phi with k!=0: 0.7702; constants in (3.3): 4.2, (3.4): 21.1
+delta=0.9: constant Phi: min S/scale = 0.0e+00; variable Phi: 0 negative values of S, no negative value; min |x-y|/max Phi with k!=0: 0.6905; constants in (3.3): 4.9, (3.4): 24.6
+triples tested for each delta: 720000

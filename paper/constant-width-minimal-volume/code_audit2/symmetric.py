@@ -25,7 +25,7 @@ for _ in range(40000):
         if len(p) > 1: assert np.all(np.diff(Q) > -1e-12); gy += np.sum(np.log(np.maximum(np.diff(z), 1e-300))); gq += np.sum(np.log(np.maximum(np.diff(Q), 1e-300)))
     worst = max(worst, tot); cnt += 1
     if gy > -500: mingain = min(mingain, gq-gy)
-print('Proposition 6.2, %d random triples: max |P+Q|^2 = %.9f <= 4, min E(Q)-E(y) = %.2e >= 0' % (cnt, worst, mingain))
+print('Proposition 6.2, %d random triples: max |P+Q|^2 = %.9f <= 4, min E(Q)-E(y) = %.2e (>= 0 up to rounding)' % (cnt, worst, mingain))
 # ---------- (6.6): reciprocal gaps lambda_1..lambda_{n-1} concave with lambda_0 = lambda_n = 0; worst case of max gap * sqrt(n)/|X|, X centred
 w = 0
 for n in list(range(2, 40))+[100, 1000, 10000]:
@@ -81,6 +81,10 @@ def fibre(X):
     return (e[0]+e[1])*sqrt(N)
 
 
+for n in (1, 2, 3, 7, 30):                                                   # the orthonormal basis f_i = p_i+mu p_n of the short proof of (c)
+    p = np.eye(n+1)-1/(n+1); f = p[:n]+(1+sqrt(n+1))/n*p[n]; assert np.allclose(f@f.T, np.eye(n)) and np.allclose(f.sum(1), 0)
+c = 2-sqrt(2); Ia = (4*c-(8-2*sqrt(2))/3)/2; Ib = (6*sqrt(2)-2*sqrt(2)/3-2*sqrt(2)*(1+pi/2))/2                    # integrals of a and of b over A
+M3 = (2*sqrt(2)+c**3)/8+3/8*4*pi*(Ia+Ib)/(4*pi/3); print('n = 2: |M_2| = %.6f, |U_2| = %.6f; n = 3: |M_3|/kappa_3 = %.6f, |U_3|/kappa_3 = 0.802970 (Theorem 1.2 of the paper on U_n)' % (exact2, 2*(pi-sqrt(3)), M3)); assert abs(M3-exp(logvolM(3)-lk(3))) < 1e-3
 print('|U_n|/|M_n| (both can be placed so that all permutations of the coordinates of R^n preserve them):')
 for n in (2, 3, 4, 5, 10, 20, 50, 100, 300):
     s = 1/np.maximum(fibre(sampleM(n+1, 60000 if n < 100 else 20000)), 1e-9); r = exp(logvolM(n+1)-logvolM(n)); print('  n = %3d: %.4f +- %.4f' % (n, r*s.mean(), r*s.std()/sqrt(len(s))), ' exact: %.4f' % (2*(pi-sqrt(3))/exact2) if n == 2 else ' exact: %.4f' % (.8029702551499*exp(lk(3)-logvolM(3))) if n == 3 else '', flush=True)

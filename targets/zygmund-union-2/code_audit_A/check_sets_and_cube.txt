@@ -1,0 +1,5 @@
+quasi-independent sets: 18682 max R = 2 e.g. (1, 3, 5) | dissociate sets: 7668 max R = 1
+cube model: 162 configurations, largest ||f||_4^4/(4(1+R)) found: 0.558
+item (6b), choice of k: max of (sum of the two terms)/(8 L eps^gamma) = 0.752
+all checks passed
+exit 0

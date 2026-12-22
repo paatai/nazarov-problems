@@ -1,0 +1,7 @@
+delta=0.01: 0 negative values among 6000000 obtuse triangles, minimum of S*Phi(x)^2 = 0.000e+00
+delta=0.05: 0 negative values among 6000000 obtuse triangles, minimum of S*Phi(x)^2 = 0.000e+00
+delta=0.1: 0 negative values among 6000000 obtuse triangles, minimum of S*Phi(x)^2 = 0.000e+00
+delta=0.2: 0 negative values among 6000000 obtuse triangles, minimum of S*Phi(x)^2 = 0.000e+00
+delta=0.3: 0 negative values among 6000000 obtuse triangles, minimum of S*Phi(x)^2 = 0.000e+00
+delta=0.5: 0 negative values among 6000000 obtuse triangles, minimum of S*Phi(x)^2 = 0.000e+00
+delta=0.8: 0 negative values among 6000000 obtuse triangles, minimum of S*Phi(x)^2 = 0.000e+00

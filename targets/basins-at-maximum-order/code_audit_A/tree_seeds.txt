@@ -1,0 +1,13 @@
+S1: one bar of half-length 0.5 lam=1e-04: |A|/pi = 24.5 24.0 23.4 23.8 23.5; basins met: 38 36 37 37 37; |p| = 0.00 0.00 0.00 0.00 0.00
+S1: one bar of half-length 0.5 lam=1e-03: |A|/pi = 16.7 17.5 17.7 22.5 18.0; basins met: 26 27 27 36 28; |p| = 0.00 0.00 0.00 0.00 0.00
+S1: one bar of half-length 0.5 lam=1e-02: |A|/pi = 13.3 15.0 13.0 14.6 13.6; basins met: 22 27 23 25 23; |p| = 0.01 0.04 0.04 0.01 0.02
+S2: one bar of half-length 1 lam=1e-04: |A|/pi = 26.5 25.1 25.8 26.1 26.8; basins met: 40 39 40 41 38; |p| = 0.00 0.00 0.00 0.00 0.00
+S2: one bar of half-length 1 lam=1e-03: |A|/pi = 22.6 20.4 20.4 23.2 24.4; basins met: 36 32 32 37 36; |p| = 0.00 0.00 0.00 0.00 0.00
+S2: one bar of half-length 1 lam=1e-02: |A|/pi = 15.0 17.6 16.9 20.2 16.0; basins met: 26 29 29 35 27; |p| = 0.01 0.03 0.01 0.03 0.02
+S3: one bar of half-length 2 lam=1e-04: |A|/pi = 29.5 33.4 31.1 32.9 35.1; basins met: 40 51 46 47 51; |p| = 0.00 0.00 0.00 0.00 0.00
+S3: one bar of half-length 2 lam=1e-03: |A|/pi = 24.4 28.7 27.6 27.1 26.2; basins met: 38 45 43 41 41; |p| = 0.01 0.00 0.00 0.00 0.00
+S3: one bar of half-length 2 lam=1e-02: |A|/pi = 18.2 23.1 20.3 23.1 20.9; basins met: 31 38 33 38 34; |p| = 0.08 0.01 0.01 0.01 0.01
+A: root 9, 2 children of half-length 5 lam=1e-04: |A|/pi = 110 116 113 111 113; basins met: 137 151 141 140 141; share of crest points that ascend to p: 1.000 1.000 1.000 1.000 1.000; maxima near the crests: 1 1 1 1 1
+A: root 9, 2 children of half-length 5 lam=1e-03: |A|/pi = 97 107 102 98 96; basins met: 125 140 132 129 125; share of crest points that ascend to p: 1.000 1.000 1.000 1.000 1.000; maxima near the crests: 1 1 1 1 1
+B: root 16, 4 children of half-length 5 lam=1e-04: |A|/pi = 183 187 181 183 183; basins met: 219 234 224 227 225; share of crest points that ascend to p: 1.000 1.000 1.000 1.000 1.000; maxima near the crests: 1 1 1 1 1
+B: root 16, 4 children of half-length 5 lam=1e-03: |A|/pi = 161 161 159 166 162; basins met: 200 204 201 207 212; share of crest points that ascend to p: 1.000 1.000 1.000 1.000 1.000; maxima near the crests: 1 1 1 1 1

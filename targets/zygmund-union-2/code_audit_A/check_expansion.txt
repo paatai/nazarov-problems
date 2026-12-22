@@ -1,0 +1,3 @@
+expansion step: 120 sets, smallest value of mu(G_t)-(m+m0)/2: 0.1191
+all checks passed
+exit 0

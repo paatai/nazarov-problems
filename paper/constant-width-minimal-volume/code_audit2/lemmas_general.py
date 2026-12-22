@@ -54,7 +54,7 @@ lk = lambda n: n/2*log(pi)-lgamma(n/2+1)
 print('ball: n, best log(I/|K|), log(6 sqrt n), Theta, n beta/4 = n/4')
 for n in (1, 2, 3, 10, 100, 1000):
     lv = lambda s: lk(n)+n*np.log(np.maximum(s-1, 1e-300)); f = lambda x: I_from_volume(lv, 1+1e-12, exp(x))-lk(n)
-    b = min((f(x), x) for x in np.linspace(-4, log(n)+2, 60)); atl = f(log(n/4)); th = sqrt(n/(2*pi*np.e))*exp((b[0]+lk(n))/n)
+    b = min((f(x), x) for x in np.r_[np.linspace(-4, log(n)+2, 60), log(n/4)+np.linspace(-.3, .3, 61)]); atl = f(log(n/4)); th = sqrt(n/(2*pi*np.e))*exp((b[0]+lk(n))/n)
     assert atl <= log(1+4*sqrt(pi*n/4))+1e-6 and atl <= log(6*sqrt(n)); print('  %5d %.4f %.4f %.5f  (t of the lemma: %.4f)' % (n, b[0], log(6*sqrt(n)), th, atl))
 V = 2/sqrt(3)*np.array([[np.cos(a), np.sin(a)] for a in (pi/2, pi/2+2*pi/3, pi/2+4*pi/3)]); g = np.linspace(-5, 5, 1601); X, Y = np.meshgrid(g, g)       # Reuleaux triangle of width 2
 P = np.c_[X.ravel(), Y.ravel()]; F = np.max([np.linalg.norm(P-v, axis=1) for v in V], axis=0)                                                       # distance to the vertices

@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+MAIN READY — N161 (density-zero-spectrum-3), 22 December 2026, 05:17 PT
+
+Claims (constructor_A.md, all [proved], not yet audited):
+1. Theorem 1 (N161 answered: YES). There is F in L^1 ∩ L^inf(R), F not identically 0, vanishing off a set of finite measure,
+   whose spectrum has uniform density zero. F can be real-valued and can have a spectral gap (-X, X).
+2. Key lemma (Lemma 3, one stage). An error with a dense spectrum in a band is encoded by pulse trains with sampling rates
+   in arithmetic progression. Its support has small measure, the band is corrected exactly up to super-polynomially small
+   time tails, and the spectrum outside consists of unit copies whose density is small at every scale (Lemma 4).
+Not claimed: anything about indicators 1_S; growth rates; explicit constants.
+
+Files: constructor_A.md (md5 f6318f021dd425e08c7101a9f5a1877b), SKETCH.md, blind_statements_A.md, code_A/check_encoding.py, code_A/check_stage.py.
+
+FROZEN 05:21 PT, 22 December 2026: constructor_A.md, md5 f6318f021dd425e08c7101a9f5a1877b. Later additions only in new files.
+The version checked line by line (md5 82080cd314de7a6171da5440ae8afbc5) differs from the frozen one only by one remark line in
+Section 7 ("the growth of h*(R) = sup_x|Q∩(x−R,x+R)| (not examined; it is o(R) here)"). The proof is identical.
+Two points for the paper (they do not affect the proof): in 6.6 a window (x−R,x+R) has length 2R, so the bound is 6η + (c(η)+64)/(2R)
+instead of 3η + (c(η)+64)/(2R); in (I2) take K_0 = max(1, ‖ψ^{(r)}‖_1).

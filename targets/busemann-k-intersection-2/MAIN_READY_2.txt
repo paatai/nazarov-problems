@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+MAIN READY (part 2): 22 December 2026, 05:23 PT
+constructor_A2.md md5: 10cbe15ab5498b9b090df5bc4bcdce1c; blind_statements_A2.md md5: 33e02c49e8eafa1238049942e9d1726e; hints: blind_hints_A2.md (level 2).
+constructor_A.md is unchanged (md5 8f9791760284d94a0505cd8af79c22b7).
+C. For all n >= 2 and all real 0 < k < n/2, in particular (5,2): the conjecture holds for every star body K with |K triangle E| <= delta |K| for some centred ellipsoid E (delta = delta(n,k) > 0),
+   with |I_kK|/|I_kB_K| <= exp(-c d(K)^2), and equality only for ellipsoids. (Yaskin's local theorem needs closeness in the Banach-Mazur distance, that is, uniform closeness of the radial functions.)
+C'. The same for functions f in L^{n/(n-k)}(S) near the functions of ellipsoids, signed f allowed.
+D. For all n >= 2 and 0 < k < n/2 the conjecture holds for every star body K with isotropic constant L_K <= (1+eta) L_B, eta = eta(n,k) > 0, equality only for ellipsoids.

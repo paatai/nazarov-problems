@@ -1,0 +1,12 @@
+configurations: 216  smallest margin in (A): 0.0459  largest ratio count/bound in (B): 0.0134
+  J=2 adapted    smallest eigenvalue seen: 2.738e-01
+  J=2 random     smallest eigenvalue seen: 2.534e-01
+  J=2 translates smallest eigenvalue seen: 1.633e-01
+  J=3 adapted    smallest eigenvalue seen: 3.771e-01
+  J=3 random     smallest eigenvalue seen: 4.652e-01
+  J=3 translates smallest eigenvalue seen: 2.109e-01
+  J=4 adapted    smallest eigenvalue seen: 4.601e-01
+  J=4 random     smallest eigenvalue seen: 4.643e-01
+  J=4 translates smallest eigenvalue seen: 3.380e-01
+all checks passed
+exit 0

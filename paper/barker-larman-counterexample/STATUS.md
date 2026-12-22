@@ -2,42 +2,48 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/barker-larman-counterexample
 
-## Version 2 (22 December 2026, 03:24 PT): the new part waits for two paper readings
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Version 2 adds bodies with **real-analytic** boundaries: Theorem 3, with a complete proof in the new Section 11. The verified part is not touched: Sections 2–10 are byte for byte the text of the final version 1.
+Tuesday 22 December 2026, 05:24 PT. This is version 2: bodies with **real-analytic** boundaries (Theorem 3, Section 11) in addition to the C^∞ bodies of version 1.
 
-| | `main.tex` | `main.pdf` | State |
-|---|---|---|---|
-| Version 1 (01:38 PT) | c9571e2afa4d85a2b49484b9a7139d30, 912 lines | 0c39572c4ef41225209043b8bc735abe, 20 pages | **FINAL**, C^∞ boundaries only; in the history of the repository (commit 33850f4c) |
-| Version 2 | f2a4716ca0840132d61f1596fdb6ad52, 1289 lines | 9b2748ddcbb6df96c7aa64cdaf347c6d, 28 pages, 21 references | new part not read by anybody except its author |
+- Title: "Planar convex bodies are not determined by the lengths of their chords tangent to a disc". 28 pages, `amsart`, 23 references.
+- Targets: `targets/barker-larman-analytic` (Theorem 3) and `targets/barker-larman-planar-2` (Theorem 1); problem N116.
 
-Build of version 2: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
-
-### Checks
-
-| Statement | Checks so far |
+| File | md5 |
 |---|---|
-| Theorem 1, Corollary 1, Theorem 2, Sections 2–10, Remarks 12.1–12.3 | as for version 1, see below. After the merge paper auditor 1 also read version 1 itself: ACCEPT, no open issue (`AUDIT_paper_1.md`, Section 6; md5 now 501d4e889afabdc6988753a34aae6c96) |
-| Theorem 3 (the statement) | target `barker-larman-analytic`: hostile audit VALID, blind reconstruction of level 1 VALID with own complete proof (`targets/barker-larman-analytic/AUDIT.md`). Formula (1.4) is in the blind reconstruction only; it was recomputed when the result was recorded |
-| **Section 11 (the proof as printed)** | combines steps of the two verified proofs in a new form, see `REVISIONS.md`. **Needs two readings, line by line** |
-| **Remark 12.4** (f cannot be a trigonometric polynomial; in particular the separatrices of the map for f₀ are really broken) | **new, not part of the target, checked by its author only.** If a reader has doubts it can be deleted without any other change except: the last sentence of the paragraph "The pendulum" in Section 1.4 and the reference [Ush80] |
+| `main.tex` (1293 lines) | c4f6e0486e4d948efa7866b476868b05 |
+| `main.pdf` (28 pages) | 6e42a4b9803d05718051e30b91baf072 |
+| `AUDIT_paper_1_v2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 2) | 5d47c956fb05d2c574acf7b06091ce6b |
+| `AUDIT_paper_2_v2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 8) | 1bc5e863c15d1171aef65ba0f43e1bc3 |
 
-### What the readers should check first
+Both audits read the draft of version 2 (`main.tex` f2a4716ca0840132d61f1596fdb6ad52, 1289 lines). Both read Section 11 and Remark 12.4 line by line. Neither reports a gap in the proof of a theorem; audit 1 asked for two more clauses in Remark 12.4. The final version of version 1 (`main.tex` c9571e2afa4d85a2b49484b9a7139d30, 20 pages, commit 33850f4c) is contained in it: Sections 2–10 are byte for byte the same.
 
-1. Lemma 11.3(c) and (11.16): the time shift x₁ − x₂ = (4κ/3)(ϑ − π/2) + O(ε), and that each arc of poles lies at least 2 below the strip of the other family.
-2. Lemma 11.4: (11.21) for the approximate families; then (11.22), the comparison with the actual families, uniformly in ϱ.
-3. Lemma 11.5: the bound for G_μ in the disc |μ| ≤ R, which gives the quadratic error without bounds for derivatives of w; the exponents.
-4. Lemma 11.7: the contraction with the factor 1 − ν, and that it also shows uniqueness on each side of the fixed point.
-5. Remark 12.4: the Riemann surface 𝒮, and the degrees 4m and mN·deg G.
-6. The changed sentences in the abstract and in Sections 1.2–1.5.
+Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed. No proof uses a computation.
 
-Numerical evidence (no proof uses it): `targets/barker-larman-analytic/code_recorder/formal_solution.py` (Lemma 11.2, exact recursion up to X₅ and orders of the remainder), `one_step.py` there (Lemmas 11.4 and 11.5 in the printed form), `code_audit_A/` and `code_blind_A/` (bodies, chords measured by geometry).
+## Applied fixes
 
-### Notes
+- **Audit 1:** two clauses in Remark 12.4 (why the multiplier is the same at both fixed points; why the birational map acts on the surface).
+- **Audit 2:** M1–M8, wording, notation and one credit (integrable maps of Suris).
+- Exact places: `REVISIONS.md`. No theorem and no step of a proof changed.
 
-- Theorem 3 contains Theorem 1. If a shorter paper is wanted, Sections 1, 2, 11 and 12 are enough (about 15 pages). Both proofs are kept, because the mechanisms are different and Sections 3–10 are verified.
-- Outdated sentences in another paper, not changed: `paper/barker-larman-planar/main.tex` (version 1.2), line 535 ("Are there two different bodies with real-analytic boundaries and equal tangent chords?": yes) and line 540 (a stability estimate in some class of analytic bodies near √2B: impossible in every class that contains the bodies K_ε and their quarter turns, for instance in the class of line 161, because there equal chords do not imply equal bodies).
-- The sheet N116 says that the part on real-analytic boundaries has not passed its paper audits yet. This sentence has to be changed after the two readings.
+## Deviations from the audits
+
+One, in wording only (audit 2, M5): "…are unbroken: the integrable maps of Suris" → "…are unbroken; they give the integrable maps of Suris". Not applied, because optional and not in the diff: a reference to Gorkavyy and Kalinin (polygons in the hyperbolic plane).
+
+## Results and their checks
+
+| Statement | Checks |
+|---|---|
+| Theorem 1, Corollary 1, Theorem 2, Sections 2–10, Remarks 12.1–12.3 | as for version 1, see below |
+| Theorem 3 (statement) | target `barker-larman-analytic`: hostile audit VALID, blind reconstruction of level 1 VALID with own complete proof; both paper audits. Formula (1.4): blind reconstruction and both paper audits |
+| Section 11 (the proof as printed; it combines steps of the two verified proofs) | both paper audits, line by line, all estimates derived again |
+| Remark 12.4 (f is never a trigonometric polynomial) | both paper audits; it is not part of the target |
+
+Numerical evidence, not used in proofs: `code_audit1_v2/` (two pairs of convex bodies, N = 4 and N = 8, whose chords agree up to 5·10⁻⁴⁰), `code_audit2_v2/`, and `code_recorder/`, `code_audit_A/`, `code_blind_A/` in `targets/barker-larman-analytic`.
+
+## Notes
+
+- Outdated sentences in another paper, not changed here: `paper/barker-larman-planar/main.tex` (version 1.2). Line 535, "Are there two different bodies with real-analytic boundaries and equal tangent chords?": yes, by Theorem 3. Line 540, a stability estimate in some class of analytic bodies near √2B: impossible in every class that contains the bodies K_ε and their quarter turns, for instance in the class of line 161.
 
 ---
 

@@ -1,0 +1,35 @@
+== Test 1 (largest difference between the gap edges of J(alpha) and the image of the band edges on the circle)
+ N=2: 9.7e-16
+ N=3: 1.6e-15
+ N=4: 2.0e-15
+ N=5: 2.4e-15
+ N=7: 3.1e-15
+== Test 2 (rows: c = 0.08, 0.04, 0.02, 0.01; entry: maximum over 30 samples and all h of the error divided by c^5)
+ N=3: 132088.20  4229852.43  135317173.25  4330242318.78
+ N=4: 76482.25  2441350.39  78143244.48  2500127692.84
+ N=5: 140918.21  4573571.66  147501620.13  4738578326.63
+ N=6: 85672.28  2772912.40  89534460.75  2875266443.53
+ N=7: 113079.05  3726436.39  120535194.83  3882623841.19
+== Test 3 (min and max of F/M over 4000 random configurations; M = 1e-4, 1e-6, 1e-8, 1e-10)
+ mult 6 at sqrt2                            N=4 T: 1.9e+04..8.2e+05  2e+06..1.6e+07  2e+08..2.2e+10  9e+09..4.6e+10 | -T: 1.9e+04..8.5e+05  2e+06..4.2e+06  2e+08..4e+08  9e+09..4e+10 | no T: 1.9e+04..8.3e+05  2e+06..4.5e+06  2e+08..4e+08  9e+09..4e+10
+/agent/repos/nazarov-problems/targets/jacobi-simon-counterpart-3/code_audit_A/cubic_form_test.py:9: RuntimeWarning: invalid value encountered in sqrt
+  P=2*N; A=lambda i:al[i%P]; p=np.array([np.sqrt((1-A(2*m-3))*(1-A(2*m-2)**2)*(1+A(2*m-1))) for m in range(N)]); q=np.array([(1-A(2*m-1))*A(2*m)-(1+A(2*m-1))*A(2*m-2) for m in range(N)])
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/jacobi-simon-counterpart-3/code_audit_A/cubic_form_test.py", line 86, in <module>
+    F,M=FM(a,N,mk,crit,tb,mod); 
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/jacobi-simon-counterpart-3/code_audit_A/cubic_form_test.py", line 69, in FM
+    t,b,g=edgesJ(seq(a,N),N); F=abs(t-2)**(mk.get(0,1)+1)+abs(b+2)**(mk.get(N,1)+1); M=0
+          ^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/jacobi-simon-counterpart-3/code_audit_A/cubic_form_test.py", line 15, in edgesJ
+    e0,e1=ev(1),ev(-1); g=[]
+          ^^^^^
+  File "/agent/repos/nazarov-problems/targets/jacobi-simon-counterpart-3/code_audit_A/cubic_form_test.py", line 14, in ev
+    return np.linalg.eigvalsh(M)[::-1]              # decreasing
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 1359, in eigvalsh
+    w = gufunc(a, signature=signature)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 150, in _raise_linalgerror_eigenvalues_nonconvergence
+    raise LinAlgError("Eigenvalues did not converge")
+numpy.linalg.LinAlgError: Eigenvalues did not converge

@@ -1,7 +1,8 @@
-Proposition 6.2, 40000 random triples: max |P+Q|^2 = 4.000000000 <= 4, min E(Q)-E(y) = -1.64e-09 >= 0
+Proposition 6.2, 40000 random triples: max |P+Q|^2 = 4.000000000 <= 4, min E(Q)-E(y) = -1.64e-09 (>= 0 up to rounding)
 (6.6): largest value of max_i g_i sqrt(n)/|X| found: 2.000 <= 4
 r(M_n): n = 2: 0.97422, n = 3: 0.95809, n = 4: 0.94696, n = 10: 0.91768, n = 100: 0.89338, n = 1000: 0.89098, n = 4000: 0.89078 (r_0 = 0.890712)
 area of M_2: 2.9817 (exact 2.9819); Reuleaux triangle of width 2: 2.8191
+n = 2: |M_2| = 2.981895, |U_2| = 2.819084; n = 3: |M_3|/kappa_3 = 0.879558, |U_3|/kappa_3 = 0.802970 (Theorem 1.2 of the paper on U_n)
 |U_n|/|M_n| (both can be placed so that all permutations of the coordinates of R^n preserve them):
   n =   2: 0.9422 +- 0.0020  exact: 0.9454
   n =   3: 0.9142 +- 0.0021  exact: 0.9130
@@ -10,9 +11,3 @@ area of M_2: 2.9817 (exact 2.9819); Reuleaux triangle of width 2: 2.8191
   n =  10: 0.8550 +- 0.0023 
   n =  20: 0.8557 +- 0.0024 
   n =  50: 0.8630 +- 0.0027 
-  n = 100: 0.8615 +- 0.0044 
-  n = 300: 0.8700 +- 0.0048 
-n = 2, t = 0.000: area 2.981895, smallest radius of curvature where phi is not 0: 0.586, width 2: True
-n = 2, t = 0.002: area 2.980902, smallest radius of curvature where phi is not 0: 0.563, width 2: True
-n = 2, t = 0.004: area 2.979877, smallest radius of curvature where phi is not 0: 0.540, width 2: True
-first variation, formula: -0.488356, numerically: -0.488356

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 "Planar convex bodies are not determined by the lengths of their chords tangent to a disc", version 2, 28 pages. Problem N116, target `barker-larman-analytic`.
 
-Audited file: `main.tex`, md5 f2a4716ca0840132d61f1596fdb6ad52 (1289 lines). 22 December 2026, 03:32 to @END@ PT; first version of this report 04:42 PT. `AUDIT_paper_2_v2.md` and `code_audit2_v2/` were not opened. The files of the target were opened only after the verdict was saved (04:42 PT).
+Audited file: `main.tex`, md5 f2a4716ca0840132d61f1596fdb6ad52 (1289 lines). 22 December 2026, 03:32 to 05:19 PT; first version of this report 04:42 PT. `AUDIT_paper_2_v2.md` and `code_audit2_v2/` were not opened. The files of the target were opened only after the verdict was saved (04:42 PT).
 
 ## 1. Verdict
 
@@ -90,7 +90,7 @@ Own programs in `code_audit1_v2/`, written from the statements of the paper, one
 | 7 | 5.1e-33 | 4.2e-42, 3.6e-43 |
 
 - *Step 0* shows that the separatrices of f_0 are broken (Remark 12.4), by exponentially small amounts.
-- *The matrix* of the linearized problem at step 0 is the identity up to 0.04 on the diagonal; the coupling of the two families is at most 0.31. The time gap of the two arcs is 0.17 here, and e^{-2 pi 0.17} = 0.35. This is the mechanism of Lemma 11.4. The paper takes a gap of at least 2, so the coupling is below 10^{-5}.
+- *The matrix* of the linearized problem at step 0 is the identity up to 0.04 on the diagonal; the coupling of the two families is at most 0.31. The entries for different frequencies of the same family are at most 0.24; they come from the start error. The time gap of the two arcs is 0.17 here, and e^{-2 pi 0.17} = 0.35. This is the mechanism of Lemma 11.4. The paper takes a gap of at least 2, so the coupling is below 10^{-5}.
 - *The convergence* is quadratic from step 3 to step 4. Afterwards the accuracy of the matrix (double precision) and the 18 discrete poles in place of a continuous density on each arc limit the gain per step to a factor of 10^6 to 10^8.
 - *The start error has to be small.* With eta_0 = 1.2 in place of 1.0 the scaled error of step 0 is 0.24, and a simpler version of the iteration did not converge. In the paper the start error is nu^20.
 - *A point that I had to learn from the computation, not an issue of the paper.* If the curves are parametrized by the linearization at one fixed point, then for complex times this parametrization differs from the symmetric one by a function of period 1, which is invisible on the real line. The paper works with symmetric functions S_i all the time (Section 11.3) and proves analyticity at the fixed points separately (Lemma 11.7), so it does not meet this difficulty.
@@ -99,16 +99,18 @@ Own programs in `code_audit1_v2/`, written from the statements of the paper, one
 
 | | N = 4, p = 1 | N = 8, p = 3 |
 |---|---|---|
-| eps (first sine coefficient of T - id) | 0.3009 | @N8EPS@ |
-| E[T](theta+pi) - E[T](theta), largest value | 1.3e-41 | @N8FE@ |
-| chord of K minus chord of Rot K, largest value | **1.6e-42** on 40 tangent lines | @N8CH@ |
-| R(phi) - R(phi + 2 pi/N), largest value | **0.2995** | @N8R@ |
-| length of the chords | 2.000000 to 2.007698 | @N8LEN@ |
-| smallest curvature of the boundary | 0.536 | @N8CUR@ |
-| Fourier coefficients of T - id | decay geometrically, 1e-14 at n = 100 | @N8FOU@ |
-| largest error of (1.4) | 7.3e-3 = 0.081 eps^2 | @N8R14@ |
+| eps (first sine coefficient of T - id) | 0.3009 | 0.1497 |
+| E[T](theta+pi) - E[T](theta), largest value | 1.3e-41 | 4.1e-40 |
+| chord of K minus chord of Rot K, largest value | **1.6e-42** on 40 tangent lines | **4.5e-40** on 24 tangent lines |
+| R(phi) - R(phi + 2 pi/N), largest value | **0.2995** | **0.2549** |
+| length of the chords | 2.000000 to 2.007698 | 4.828435 to 4.832285 |
+| smallest curvature of the boundary | 0.536 | 0.106 |
+| Fourier coefficients of T - id | decay geometrically, 1e-14 at n = 100 | decay geometrically, 1e-16 at n = 100 |
+| largest error of (1.4) | 7.3e-3 = 0.081 eps^2 | 2.4e-3 = 0.105 eps^2 |
 
-So these are two different convex bodies with analytic boundaries and equal chords, up to the accuracy of the computation.
+In both columns these are two different convex bodies with analytic boundaries and equal chords, up to the accuracy of the computation. The first column has k = 0.3, eta_0 = 1.0, the second one k = 0.15, eta_0 = 1.3.
+
+*Remark.* For N = 8, p = 3 and k = 0.3 (eps = 0.301) the chords agree up to 2.4e-39 too, but the curve is not convex any more (smallest curvature -0.23, `bodies_N8_eps03.txt`). So the condition that eps is small is needed for the convexity, as the theorem says.
 
 ## 6. Citations, checked in the originals
 
@@ -126,4 +128,4 @@ Author line and pdfauthor "Curated by Paata Ivanisvili"; the disclosure sentence
 
 ## 9. Files
 
-`code_audit1_v2/`: `fixes.diff` (md5 2584cf8b89c884fdf6e136f72aa88f95), `check_formal.py`, `check_formal.txt`, `check_shift.cpp`, `check_shift.txt`, `bodies.cpp`, `run_bodies.cpp`, `build.sh`, `bodies_N4.txt`, `bodies_N8.txt`. Arguments of the runs: `4 1 0.3 1.0 -2 8 0.1 7 40 256` and `8 3 0.3 1.0 -2 8 0.1 7 24 256`. `main.tex` at the end: md5 @MD5END@.
+`code_audit1_v2/`: `fixes.diff` (md5 2584cf8b89c884fdf6e136f72aa88f95), `check_formal.py`, `check_formal.txt`, `check_shift.cpp`, `check_shift.txt`, `bodies.cpp`, `run_bodies.cpp`, `build.sh`, `bodies_N4.txt`, `bodies_N8.txt`, `bodies_N8_eps03.txt`. Arguments of the runs: `4 1 0.3 1.0 -2 8 0.1 7 40 256`, `8 3 0.15 1.3 -2 4 0.15 5 24 256` and `8 3 0.3 1.0 -2 8 0.1 7 24 256`. `main.tex` at the end: md5 f2a4716ca0840132d61f1596fdb6ad52.

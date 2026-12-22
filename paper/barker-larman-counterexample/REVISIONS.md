@@ -2,7 +2,24 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/barker-larman-counterexample
 
-## Version 2 (22 December 2026): real-analytic boundaries
+## Version 2, final (22 December 2026, 05:24 PT): fixes of the two paper audits
+
+From the draft of version 2 (`main.tex` md5 f2a4716ca0840132d61f1596fdb6ad52, 1289 lines) to the final text (md5 c4f6e0486e4d948efa7866b476868b05, 1293 lines). `code_audit2_v2/fixes.diff` and `code_audit1_v2/fixes.diff` were applied without changes, except for one word (see M5). They do not overlap.
+
+| | Place | Change |
+|---|---|---|
+| Audit 1, 1 | Remark 12.4 | λ is the same number at both fixed points, because f has the period ϖ and F_f preserves the area |
+| Audit 1, 2 | Remark 12.4 | the birational map does not contract the surface 𝒮, because it is injective on the arc; the two fixed points are the germs at the ends of the arc |
+| Audit 2, M1 | Lemma 11.2, proof | T_V^(±1)(ϑ) − ϑ instead of T_V^(±1)(ϑ); the domain of ϑ and ε |
+| Audit 2, M2 | before (11.16) | "and x ∈ 𝒟₂" |
+| Audit 2, M3 | Lemma 11.7, proof | e⁻¹ is the inverse function of e near 0 |
+| Audit 2, M4 | Section 1.4, "The pendulum" | the stable and unstable curves of P do not coincide (Remark 12.4); before: "one cannot expect …", "It is not zero" |
+| Audit 2, M5 | Section 1.4, "Two curves, one function" | credit: for the constant twist the integrable maps of Suris have two unbroken separatrices; Berger's curves bound a region of positive entropy. References [Sur89], [LM00]. Deviation: "they give the integrable maps of Suris" instead of a colon. The statement was compared with the introduction of [LM00] |
+| Audit 2, M6 | Section 1.3, Remark 12.2 | "Theorems 1 and 3" instead of "Theorem 1" |
+| Audit 2, M7 | Remark 12.4, first sentence | it says which functions f are meant |
+| Audit 2, M8 | after (11.16) | one sentence: no correction is needed if e is odd |
+
+## Version 2, draft (22 December 2026, 03:24 PT): real-analytic boundaries
 
 From version 1 (`main.tex` md5 c9571e2afa4d85a2b49484b9a7139d30). Sections 2–10 are unchanged, byte for byte, and keep their numbers. The remarks are now Section 12 (before: Section 11). In Section 1 there is a new formula (1.4); the former (1.4) is (1.5).
 

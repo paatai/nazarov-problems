@@ -3,7 +3,8 @@
 # I_tau is computed exactly by dynamic programming over all switching sequences.  For given Delta (D = 1) the nodes are moved by
 # a random local search that maximizes log I_tau, on (i) a straight segment, (ii) the bent segment with exterior turning
 # arctan(1/6) (base point at the corner, close to it, or far from it), (iii) a polygonal arc with 40 corners of the same turning,
-# (iv) for contrast, the bent segment with turning pi/2 and the closed disc boundary (circle with centre as base point).
+# (iv) for contrast, the bent segment with turning pi/2 (not covered by the theorem).
+# The search is weak for q >= 16 (random local search): the numbers are lower bounds for the true maxima.
 import numpy as np, sys
 seed = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 rng = np.random.default_rng(seed)
@@ -24,7 +25,6 @@ def poly(theta, k, r):
     c = np.sort(r.uniform(-1, 1, k)); w = r.dirichlet(np.ones(k)*.3)*theta; g = np.linspace(-1.2, 1.2, 48001)
     ang = -theta/2+(w[None, :]*(g[:, None] > c[None, :])).sum(1); Z = np.concatenate([[0], np.cumsum(np.exp(1j*ang[1:])*np.diff(g))])
     return lambda s: np.interp(s, g, Z.real)+1j*np.interp(s, g, Z.imag)
-circle = lambda s: np.where(np.abs(s) < 1e-15, 0, np.exp(1j*np.pi*s))
 
 def optimize(z, s0, q, Dl, lt, steps, lohi=(-1.0, 1.0)):
     """parameter s in [lohi]; distance constraint |x_j-x_0| in [Dl, 1] for j < q, last point free"""
@@ -57,6 +57,5 @@ if __name__ == '__main__':
         for name, z, s0 in cases:
             row = []
             for Dl in (1e-1, 1e-2, 1e-4):
-                if abs(s0) > 0 and Dl < abs(s0)/300: pass
                 row.append(' '.join('%6.3f' % (optimize(z, s0, q, Dl, lt, steps)/np.log(1/Dl)) for q in (8, 16, 32)))
             print("  %-30s %s" % (name, '  |  '.join(row)), flush=True)

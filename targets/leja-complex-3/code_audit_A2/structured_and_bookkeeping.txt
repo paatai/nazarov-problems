@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 (A) x_j = (-r)^{j-1}, j = 1..q, bent; log I_tau/log(D/Delta), q = 40
   tau 1.0  straight               r = 1.2, 1.5, 2, 3, 1+1/tau: -0.9760 0.4270 0.5850 0.2619 0.5850
   tau 1.0  bent at x_0            r = 1.2, 1.5, 2, 3, 1+1/tau: -0.9855 0.4229 0.5806 0.2595 0.5806

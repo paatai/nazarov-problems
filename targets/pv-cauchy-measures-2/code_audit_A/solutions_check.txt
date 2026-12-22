@@ -1,0 +1,16 @@
+line, 1 interval : |Cnu_E - 2 sinh(b/2)| <= 3.7e-13;  |p.v.|/|g| on E <= 5.7e-13;  nu_E(C) - int_E dw = 3.7e-13;  min |g| = 0.637, g real and positive: True
+line, 4 intervals: |Cnu_E - 2 sinh(b/2)| <= 5.6e-12;  |p.v.|/|g| on E <= 3.5e-10;  nu_E(C) - int_E dw = 7.5e-14;  min |g| = 0.637, g real and positive: True
+graph, slope 0.24: |Cnu_E - 2 sinh(b/2)| <= 1.2e-10;  |p.v.|/|g| on E <= 2.0e-09;  nu_E(C) - int_E dw = 2.8e-11;  min |g| = 0.634, g real and positive: False
+graph, slope 1.5 : |Cnu_E - 2 sinh(b/2)| <= 4.1e-10;  |p.v.|/|g| on E <= 9.8e-09;  nu_E(C) - int_E dw = 2.2e-10;  min |g| = 0.583, g real and positive: False
+circle, 3 arcs    : |Cnu_E - 2 sinh(b/2)| <= 4.5e-10 (inside and outside)
+full circle, inside: b = -0.0000-6.2832j, 2 sinh(b/2) = 2.6e-16: the formula gives the zero measure
+full circle, outside: b = 0.0000-0.0000j, 2 sinh(b/2) = 7.2e-16: the formula gives the zero measure
+two crossing segments: |Cnu_E - 2 sinh(b/2)| <= 7.1e-12 (not claimed in the text)
+fat Cantor sets (level n, removed middle parts of relative length 4^-k): |E|, int_E cosh(h/2)^p
+  n=2: |E| = 0.703125, (2/pi)*int cosh = 0.703125, p=1.5: 1.8046, p=1.9: 3.937, p=2 (24 nodes, divergent): 5.2
+  n=4: |E| = 0.689435, (2/pi)*int cosh = 0.689435, p=1.5: 1.7786, p=1.9: 4.061, p=2 (24 nodes, divergent): 5.5
+  n=6: |E| = 0.688594, (2/pi)*int cosh = 0.688594, p=1.5: 1.7846, p=1.9: 4.272, p=2 (24 nodes, divergent): 6.0
+  n=8: |E| = 0.688541, (2/pi)*int cosh = 0.688540, p=1.5: 1.7905, p=1.9: 4.477, p=2 (24 nodes, divergent): 6.5
+nu = dx on [-1,1], x=0.3, r=0.01: (Cnu)^2 above -9.3489-3.8619j, below -9.3489+3.8619j; C(nu)(x) = 0.6190
+nu = dx on [-1,1], x=0.3, r=0.0001: (Cnu)^2 above -9.4850-3.8893j, below -9.4850+3.8893j; C(nu)(x) = 0.6190
+nu = dx on [-1,1], x=0.3, r=1e-06: (Cnu)^2 above -9.4864-3.8895j, below -9.4864+3.8895j; C(nu)(x) = 0.6190

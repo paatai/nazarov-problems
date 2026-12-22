@@ -24,10 +24,12 @@ def resid(x):
 cons=[{'type':'eq','fun':resid},{'type':'ineq','fun':lambda x:1-np.concatenate([x[:n]**2+x[n:2*n]**2,x[2*n:2*n+N]**2+x[2*n+N:2*n+2*N]**2])}]
 best=9e9; bx=None; t0=time.time(); runs=conv=0
 while time.time()-t0<T:
-    rr=np.sqrt(rng.random(n+N)); ph=rng.random(n+N)*2*np.pi; z=rr*np.exp(1j*ph); mode=rng.integers(4)
+    rr=np.sqrt(rng.random(n+N)); ph=rng.random(n+N)*2*np.pi; z=rr*np.exp(1j*ph); mode=rng.integers(6)
     if mode==1: z=z/abs(z)
     if mode==2: z[n:]=np.where(rng.random(N)<.5,1,-1)*(1+.05*rng.normal(size=N))*np.exp(.05j*rng.normal(size=N)); z[n:]/=np.maximum(1,abs(z[n:]))
     if mode==3: z=z.real+0j
+    if mode>=4:                                # near the example with frequencies = n-th roots of unity: n-1 zeros at 0, the others on a circle
+        z[:n]=np.exp(2j*np.pi*np.arange(n)/n); z[n:]=.02*z[n:]; z[n+n-1:]=np.exp(2j*np.pi*(np.arange(q)+.5*(mode==5))/n); z=z*(1-.05*rng.random()*np.abs(rng.normal(size=n+N)))*np.exp(.05j*rng.normal(size=n+N)); z/=np.maximum(1,abs(z))
     if best<9e8 and rng.random()<.35: z=bx+.15*(rng.normal(size=n+N)+1j*rng.normal(size=n+N)); z/=np.maximum(1,abs(z))
     r0=(best if best<9e8 else 1.6*q+.5*n)*rng.uniform(.8,1.3); x0=np.concatenate([z[:n].real,z[:n].imag,z[n:].real,z[n:].imag,[r0]]); runs+=1
     try: s=minimize(lambda x:x[-1],x0,jac=lambda x:np.eye(len(x))[-1],constraints=cons,bounds=[(-1,1)]*(2*n+2*N)+[(.05,40)],method='SLSQP',options={'maxiter':160,'ftol':1e-9})

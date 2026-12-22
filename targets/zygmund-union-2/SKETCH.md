@@ -1,34 +1,29 @@
 Curated by Paata Ivanisvili
 
-# SKETCH, target zygmund-union-2 (N132; backup N127 (i)); 22 December 2026, started 04:06 PT, this version 04:50 PT
+# SKETCH, target zygmund-union-2 (N132; backup N127 (i)); 22 December 2026, started 04:06 PT, final version 05:25 PT
 
-Main problem: N132 (union of two Zygmund spectra). Notation of `paper/zygmund-union`: R(Λ), C(E,Λ), U_R, Φ_R(m), T_E = P_Λ χ_E P_Λ,
-A_i = P_{Λ_i} χ_E P_{Λ_i} = mI + Q_i (‖Q_i‖²_HS ≤ R m(1−m)), cross compression X = P_{Λ_2} χ_E P_{Λ_1}.
+Main problem: N132 (union of two Zygmund spectra). N127 (i) was not attempted: last night's report ties it to a small-ball lemma for random
+subsets of the cube, and nothing new came up for it. Outcome: a uniform bound for all sets of measure > 1/2 (Theorem 1 in `constructor_A.md`);
+the open part of the question is now exactly μ(E) ≤ 1/2, see `NOTE_below_half.md`.
+Notation of `paper/zygmund-union`: R(Λ), C(E,Λ), U_R, Φ_R(m), T_E = P_Λ χ_E P_Λ, A_i = P_{Λ_i} χ_E P_{Λ_i} = mI + Q_i with
+‖Q_i‖²_HS ≤ R m(1−m), cross compression X = P_{Λ_2} χ_E P_{Λ_1}.
 
-## Idea 1 (new, elementary): χ_E is a projection, so T_E ≥ T_E²  ->  the question lives on sets of measure ≤ 1/2
-The (1,1) block of T_E − T_E² = P_Λ χ_E P_{Λ^c} χ_E P_Λ ≥ 0 gives X*X ≤ A_1 − A_1². Off the span of the eigenvectors of Q_1 with
-|eigenvalue| > η (dimension ≤ R/(4η²)) this is ≤ m(1−m) + 3η. A bad function needs ‖Xg‖ ≈ m‖g‖ (Cauchy–Schwarz on E), and m² > m(1−m)
-iff m > 1/2. So for μ(E) > 1/2 the counting hypothesis (N2) of Nazarov's scheme holds with N, K depending only on R and μ(E).
-Nazarov's expansion, with the shift chosen so that the intersected sets keep measure > 1/2, then gives
-   CLAIM A: Φ_R(m) < ∞ for every m > 1/2 (bound depending only on R and m).
-Equivalently: μ{|f| < δ‖f‖} ≤ 1/2 + ε with δ = δ(R, ε), for all f with spectrum in a union of two Zygmund spectra.
-For three or more spectra positivity gives nothing (the cross block need not have symmetric spectrum); two spectra are special.
-Status: proof to be written in constructor_A.md.
+## Idea 1: worked — parallelogram law plus Nazarov's count, for μ(E) > 1/2
+∫_E|g+h|² + ∫_E|g−h|² = 2∫_E|g|² + 2∫_E|h|² ≈ 2m‖f‖² off a subspace of dimension ≤ R/(2η²) (Hilbert–Schmidt count for each spectrum),
+and ∫_E|g−h|² ≤ ‖f‖². So Nazarov's counting hypothesis holds for all E with μ(E) > 1/2, uniformly in E. For J spectra: averages over
+J-th roots of unity, threshold 1 − 1/J. Nazarov's expansion step, with intersections of translates that keep almost all of the
+measure, finishes the proof. (First version of the idea: X*X ≤ A_1 − A_1², because χ_E is a projection; this gives the same threshold.)
 
-## Idea 2 (the borderline m = 1/2): rigidity
-At m = 1/2 a bad configuration needs χ_E g ∈ L²_Λ, i.e. σg ∈ L²_{Λ_2} for σ = 2χ_E − 1 = ±1 and g in a large subspace of L²_{Λ_1}. Then
-g_i ḡ_j = k_i k̄_j with k_i = σ g_i: in the exact case with R = 1 and generic coefficients this forces Λ_2 ⊃ (translate of a large part of
-Λ_1), which is the bounded translate case. Approximate version not done.
+## Idea 2: the borderline m = 1/2 (rigidity) — not enough
+At m = 1/2 bad directions are the g ∈ L²_{Λ_1} with σg ≈ L²_{Λ_2}, σ = 2χ_E − 1. Exact case with unique sums a + b: at most one
+direction. The approximate version loses control for spread-out g. A uniform count here would push the threshold below 1/2
+(`NOTE_below_half.md`, Sections 2 and 5).
 
-## Idea 3 (counterexample direction): what a counterexample needs
-(a) heavy cross differences carrying Fourier mass of χ_E (HS count Σ_r ρ_12(r)|χ̂_E(r)|² ≥ N m²/2); (b) by Claim A, sets of measure ≤ 1/2;
-(c) in the cube model {0,…,n−1}^r, linearly separated unions satisfy a power small-ball bound by N127 (6b) (λ_4 ≤ C(R)), so a
-counterexample must have many pairs at small Hamming distance; (d) Hilbert cubes of dimension k cannot be split into two sets with
-R < c 2^k (expander mixing in the half-cube), so the product mechanism is excluded; progressions have bounded length.
-Gaussian heuristic for displaced copies B = {a + i(a)}: smallness on a set of measure m forces Re ν̂ ≥ 1 − δ on that set for the
-distribution ν of displacements, impossible for δ < c m². No mechanism found.
+## Idea 3: counterexample direction — no mechanism
+A counterexample needs sets of measure ≤ 1/2, heavy cross differences with Fourier mass of χ_E, no bounded clustering of the heavy graph,
+no large Hilbert cubes or progressions, and (cube model) points at relative Hamming distance tending to 0 (separated unions satisfy a
+power small-ball bound by item (6b) of N127; Proposition 4 of the report). Soft averaging arguments cannot go below 1/2, and 1 − 1/J is
+sharp for orthogonal equidistributed pieces (Proposition 3).
 
-## Idea 4 (two dissociate spectra)
-Each dissociate set has R ≤ 2 (a 3rd representation forces a 4-term progression); the union is Sidon (Drury). In the cube model with
-D_1 independent the question is a Steinhaus small-ball problem and holds. General case not done; it is contained in the open question
-"uniform C(E) for Sidon sets" (N127 NOTE 2.8).
+## Idea 4: two dissociate spectra
+Each piece has R ≤ 1 or 2, so Idea 1 covers μ(E) > 1/2. Below 1/2 it is part of the open question "uniform Zygmund theorem for Sidon sets".

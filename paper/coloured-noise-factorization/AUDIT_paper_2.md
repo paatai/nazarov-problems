@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `paper/coloured-noise-factorization/main.tex`
 
-Audited file: `main.tex` (draft 1, 856 lines, 20 pages), md5 8176290b698af727b9c4374359c55021. This is the version named in `STATUS.md` (04:49 PT); the task named the earlier md5 a1c438d6356c4dcc6c7293515840a9bf. Started 22 December 2026, 04:50 PT.
-Written without looking at the report of the first auditor. The proofs were read as new, before the reports in the target folders were consulted.
+Audited file: `main.tex` (draft 1, 856 lines, 20 pages), md5 8176290b698af727b9c4374359c55021. This is the version named in `STATUS.md` (04:49 PT); the task named the earlier md5 a1c438d6356c4dcc6c7293515840a9bf. Started 22 December 2026, 04:50 PT; first full version 05:16 PT; final version 05:18 PT. The md5 of `main.tex` was the same at the end.
+Written without looking at the files of the first auditor. The proofs were read as new; the target's `AUDIT.md` was opened only after the first complete reading.
 
 ## Verdict
 
@@ -20,7 +20,7 @@ Written without looking at the report of the first auditor. The proofs were read
 | Lemmas 5.1, 5.2 (sums over clusters) | yes |
 | Lemma 6.1, existence of the limits, (6.2) | yes |
 | Theorem 2, continuity in the tilt with the exponent min{gamma,1} (one check before) | yes |
-| Proposition 7.1 and Theorem 3 (a), exponent theta/2 (one check before) | yes (m4, m5) |
+| Proposition 7.1 and Theorem 3 (a), exponent min{gamma,1}/2 (one check before) | yes (m4, m5) |
 | Theorem 3 (b), (1.8), the range o(t-s) (one check before) | yes |
 | Propositions 9.1, 9.2 | yes |
 | Proposition 9.3 (a), (b) (one check before), (c) | yes |
@@ -37,7 +37,7 @@ Written without looking at the report of the first auditor. The proofs were read
 ### MINOR
 
 - **m1 (abstract, first sentence).** "the point-to-point partition function is the product of a forward and a backward limit, up to an error that is small in L¹": the partition function *divided by its mean*. [fixes.diff]
-- **m2 (Section 1.4, "Fields correlated in time").** J. Chen, arXiv:2412.14712 (2024, unrefereed), Theorem 2.5, treats transient walks on Z^d in Markovian fields with exponentially decaying correlations, at small beta (equality of the quenched and the annealed free energy). It belongs into this list. It does not contain a factorization. [fixes.diff]
+- **m2 (Section 1.4, "Fields correlated in time").** J. Chen, arXiv:2412.14712 (2024, unrefereed), Theorem 2.5, treats the simple random walk on Z^d, d >= 3, in Markovian fields whose dependence decays exponentially in space and time, at small beta (equality of the quenched and the annealed free energy). It belongs in this list. It does not contain a factorization. [fixes.diff]
 - **m3 (Section 1.6).** "We do not know whether the limits in Theorem 2 are positive almost surely." For theta = 0 and the fields of Dunlap, Gu, Ryzhik and Zeitouni positivity is part of the statement of their Theorem 1.1 (the printed proof has no separate argument for strict positivity). [fixes.diff: "We do not discuss whether ...", with this reference. The question has a short positive answer for all three classes; see Section 4.]
 - **m4 (Section 7, second paragraph of the proof of Proposition 7.1).** The bound for the mass of the full paths needs the factor (2 pi T)^{-d/2} in the bound for p_T(y-x) and the lower bound for the normalizing number; as printed one loses T^{d/2}. This would be harmless, but the stated reason does not give the stated bound. [fixes.diff]
 - **m5 (Section 7, case (3) of "Other families").** "A[G_i;omega] is, as above, ... the product": above the cut is at the block mid = [N/2], and this block is not always well inside G_i in case (3). Cut in the middle of those blocks of G_i that lie between I_L and I_R (at least N/4 blocks). [fixes.diff]
@@ -56,8 +56,8 @@ Written without looking at the report of the first auditor. The proofs were read
 ## 2. Literature
 
 Checked in the originals: Hurth–Khanin–Navarro Lameda–Nazarov, Theorem 2.3 and the quotation; Hurth–Khanin–Navarro Lameda, both preprints; Junk–Lacoin, both; Comets–Cosco, Conjecture 4.3.2; Vargas, Theorem 2.9; Lacoin, Theorem 1.2; Dunlap–Gu–Ryzhik–Zeitouni, Theorem 1.1 (rate and class of fields); Cosco–Nakajima–Nakashima, Theorem B.1; the two companion papers. The descriptions in the text are right. Bibliographic data were compared with Crossref; they agree (Crossref has no volume and pages yet for [JL26a]).
-Not checked in the original: the proof in [Sh26]; Boldrighini–Minlos–Pellegrinotti (the text says that only the abstract is known); Kifer, Theorem 6.1 (I know it through Hurth–Khanin–Navarro Lameda–Nazarov); Betz–Spohn, Mukherjee, Ioffe–Velenik, Polzer, Sinai.
-Search for earlier results (arXiv, 05:00 PT; factorization formula, local limit theorem, polymers with time correlations, coloured noise): I found no factorization formula for noise that is correlated in time. The nearest results are Dunlap–Gu–Ryzhik–Zeitouni (stationary solution, theta = 0), which is credited correctly, and Chen (m2).
+Not checked in the original: [Sh26], Theorem 1.5 (I saw only the metadata of the record; the text calls it an unrefereed preprint and says "states"); Boldrighini–Minlos–Pellegrinotti (the text says that only the abstract is known); Kifer, Theorem 6.1 (I know it through Hurth–Khanin–Navarro Lameda–Nazarov); Betz–Spohn, Mukherjee, Ioffe–Velenik, Polzer, Sinai.
+Search for earlier results (arXiv, 05:00–05:03 PT; factorization formula, local limit theorem, polymers with time correlations, coloured noise): I found no factorization formula for noise that is correlated in time. The nearest results are Dunlap–Gu–Ryzhik–Zeitouni (stationary solution, theta = 0), which is credited correctly, and Chen (m2).
 
 ## 3. Style
 
@@ -75,6 +75,8 @@ I have checked these proofs twice myself, but nobody else has.
 
 ## 5. Files in `code_audit2/`
 
-- `fixes.diff`: 8 hunks, for `patch -p1` in the folder of `main.tex` with md5 8176290b698af727b9c4374359c55021. Tested on a copy: applies cleanly, 21 pages, no warnings.
-- `optional_additions.diff`: 6 hunks, on top of `fixes.diff`. Tested: 23 pages, no warnings.
-- `check_identities.py`, `check_identities.txt`.
+- `fixes.diff` (md5 98c213d4a3f99648740265ac753eb5b5): 8 hunks, for `patch -p1` in the folder of `main.tex` with md5 8176290b698af727b9c4374359c55021. Tested on a copy: applies cleanly, 21 pages, no warnings.
+- `optional_additions.diff` (md5 01e8e4832944491f81b5135ea3eee52f): 6 hunks, on top of `fixes.diff`. Tested: 23 pages, no warnings.
+- `check_identities.py`, `check_identities.txt`: the test of point 1 in Section 1.
+
+For the merge: `fixes.diff` first. If the optional additions pass a second check, they replace the weaker wording that `fixes.diff` gives to the sentence of M2 and to the sentence of m3.

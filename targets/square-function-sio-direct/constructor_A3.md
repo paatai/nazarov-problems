@@ -84,7 +84,7 @@ $$\mathcal E_{a,b}(t,t')=\frac12\sum_m\iiint(tt')^{-s}\big[a^m(u+e^{-\mu}u')-a^m
 $$\mathcal T_k=\mathcal T_k[a,b;t,t']=(tt')^{-s}\sum_m\big[(u'\cdot\nabla)^ka^m\big](u)\,b^m(u'),$$
 and $\mathcal R$ is the remainder of Taylor's formula of order $K_0$; $K_0$ is fixed in Step 6.
 
-**Step 3: $\Phi_0$ and $\Phi_1$ vanish on all these forms.** *For all $a,b\in C^{M_1}$ with support in $[\frac12,2]$, all $1\le k\le K_0$ and all $t,t'>0$: $\Phi_0(\mathcal T_k[a,b;t,t'])=\Phi_1(\mathcal T_k[a,b;t,t'])=0$. For $\mu>\log8$ also $\Phi_0(\mathcal R)=\Phi_1(\mathcal R)=0$.*
+**Step 3: $\Phi_0$ and $\Phi_1$ vanish on all these forms.** *For all $a,b\in C^{K_0+1}$ with support in $[\frac12,2]$, all $1\le k\le K_0$ and all $t,t'>0$: $\Phi_0(\mathcal T_k[a,b;t,t'])=\Phi_1(\mathcal T_k[a,b;t,t'])=0$. For $\mu>\log8$ also $\Phi_0(\mathcal R)=\Phi_1(\mathcal R)=0$.*
 Proof. $\mathcal T_k$ is a form at $x$ (it is rotation invariant). In polar coordinates at $x$ substitute $p=t\tilde p$, $q=t'\tilde q$; with $\log\mathrm{Area}=\log t+\log t'+\log(\tfrac12\tilde p\tilde q\sin\theta)$ this gives
 $$\Phi_0(\mathcal T_k[a,b;t,t'])=c_k,\qquad\Phi_1(\mathcal T_k[a,b;t,t'])=\tilde c_k+(\log t+\log t')c_k,$$
 where $c_k,\tilde c_k$ depend on $a,b,k$ but not on $t,t'$. Let $t=1$, $t'=e^{-\mu}$. The form $(tt')^{-s}\sum_ma^m(u)b^m(u')$ is odd in $\cos\theta_x$, so $\Phi_0$ and $\Phi_1$ vanish on it. $\Phi_0$ and $\Phi_1$ do not change if the vertices are relabelled, because $\mathrm{Area}$ and $dPdQdR$ are symmetric; so they also vanish on $(tt')^{-s}\sum_ma^m(u+e^{-\mu}u')b^m(u')$. (All integrals converge absolutely, since $s>1$.) Therefore, for all $\mu>\log8$ and $j=0,1$,
@@ -110,7 +110,7 @@ a function of class $C^{M_1}$ in all variables with norms $\le C_n$ (for $|\vars
 $$X=\frac{p^2}{t^2},\qquad Y=e^{2\mu}\,\frac{p^2+r^2-2pr\cos\theta_y}{t^2},\qquad Z=e^\mu\,\frac{pr\cos\theta_y-p^2}{t^2} .$$
 So $\mathcal R=t^{-2s}f_{\mu,t}(\frac pt,\frac rt,\cos\theta_y)$ with $\|f_{\mu,t}\|_{C^{N'}}\le C_n\,e^{s\mu}e^{-(K_0+1)\mu}e^{2N'\mu}$, $N'$ from Proposition 3 with $(a,b)=(\frac15,4)$. By Step 3 and Proposition 3, $\int_{\delta e^\mu}^\infty|\iiint\mathcal R\,d\nu^3|\frac{dt}t\le C_ne^{(s+2N'-K_0-1)\mu}\mathcal Q_\delta$. Let $K_0=\lceil s\rceil+2N'$ and $M_1=2K_0+N'+N+d$, say. This proves Proposition 4. $\square$
 
-*Remark.* The absolute value inside the integral over $t$ shows what has been gained: no cancellation between different scales is used. For $k$ even Step 3 is trivial, since $\mathcal T_k$ is then odd in $\cos\theta$. For $k=1$, $n=1$ it is the identity $C_0-sC_2=\frac{C}{s}$, $C(s)=\int_{-1}^1(1-c^2)^{\frac{s-3}2}dc$, $C_0=C'(s)$, $C_2=\frac{d}{ds}\int_{-1}^1c^2(1-c^2)^{\frac{s-3}2}dc$, which is the derivative of $\int c^2(1-c^2)^{\frac{s-3}2}dc=\frac Cs$. For integer $s$, $c_k=0$ says that $\int_V(u'\cdot\nabla)^ka^m\,d\mathcal H^s=0$ for $u'$ in the $s$-plane $V$.
+*Remark.* The absolute value inside the integral over $t$ shows what has been gained: no cancellation between different scales is used. For $k$ even Step 3 is trivial, since $\mathcal T_k$ is then odd in $\cos\theta$. For $k=n=1$ it says: with $W(s)=\int_{-1}^1(1-c^2)^{\frac{s-3}2}dc$ one has $\int_{-1}^1c^2(1-c^2)^{\frac{s-3}2}dc=\frac{W(s)}s$ (this is $c_1=0$) and $W'(s)-s\frac d{ds}\frac{W(s)}s=\frac{W(s)}s$ (this is $\tilde c_1=0$); the profiles $a$, $b$ enter only through the factor $\int a\rho^{s-2}d\rho\int b\rho^sd\rho$. In general $\Phi_1=\partial_s\Phi_0$ for a fixed form, and $c_k=0$ for all $s>1$. Step 3 was also checked numerically for unrelated profiles $a$, $b$, $n=1,3,5$, $k\le5$ and five pairs $(s,d)$ (`code_A3/check_phi0_phi1.py`; no proof depends on it). For integer $s$, $c_k=0$ says that $\int_V(u'\cdot\nabla)^ka^m\,d\mathcal H^s=0$ for $u'$ in the $s$-plane $V$.
 
 ## 5. Proof of Theorem I
 
@@ -144,4 +144,27 @@ Since $F$ is even, $F(\tau)\ge F(0)-\frac{\tau^2}2\sup_{|\tau'|\le\varepsilon}|F
 
 ## 8. Times (PT, 22 December 2026)
 
-05:05–05:20 the argument of Section 4 (found while preparing the note for the paper); 05:35–06:05 this text.
+05:05–05:11 the argument of Section 4 (found while preparing the note for the paper); 05:12–05:16 first version of this text; 05:17–05:25 numerical check of Step 3, re-reading as a referee (also of the proof of Theorem A′ in [A2]), corrections, Section 9.
+
+## 9. Proposed sheet text for $s>1$ (LaTeX; replaces the first two paragraphs of [A2], Section 11)
+
+```latex
+\textbf{The range $s>1$.} Let $1<s<d$, and let $(s,d)$ be one of the pairs for which $\int|R^s\nu|^2d\nu$ is, up to null forms, a sum of non-negative square functions
+(see problem N041; for instance $s\le13$ and any $d>s$, or $d\le50$ and any $s$, or $s\ge d-3$).
+\begin{theorem*}
+There are $M$ and $C$ such that for every finite measure $\nu$ with $\nu(B(x,r))\le\Lambda r^s$, every $\delta>0$ and every odd kernel $K$ with
+$|\partial^\alpha K(u)|\le|u|^{-s-|\alpha|}$ for $|\alpha|\le M$
+\[\int|T_{K,\delta}\nu|^2d\nu\le C\Bigl(\int|R^s_\delta\nu|^2d\nu+\Lambda^2\nu(\R^d)\Bigr),\qquad
+\int|T_{K,\delta}\nu|^2d\nu\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).\]
+\end{theorem*}
+So for these pairs (iii) implies (i), and (ii) implies (i), already if only the Riesz transform is bounded. The proofs use neither the energies (iv) nor planes nor compactness.
+The implications are open, as direct implications, for the pairs with $s>13$, $d>50$, $d-s>3$ that are not known to have such a representation
+(for $s\ge62$, $d-s\ge36$ there is none).
+
+\emph{Idea.} The shapes of triangles form the hyperbolic plane; scaling the two sides at one vertex in opposite directions is a translation along one side of an ideal triangle.
+A form at one scale is a sum of forms with cancellation in both variables at the three vertices if and only if it vanishes on the ``fractional $s$-planes''
+$\int F\,\mathrm{Area}^{s-3}\,d|x-y|^2d|x-z|^2d|y-z|^2$ and on their derivative in $s$; this follows from explicit identities in $U(\mathfrak{sl}_2)$.
+For two scales of an odd kernel one uses antisymmetry in the finer scale and Taylor's formula. In every Taylor term both averages are moved to a common scale;
+what remains is quadratic in averages with cancellation, or a form at one scale that vanishes on fractional $s$-planes and on their derivative.
+```
+(The paragraph "An obstruction" of [A2], Section 11, stays.)

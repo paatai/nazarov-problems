@@ -1,0 +1,8 @@
+d=7 q=3, 12 graphs with N=1000000; conflicts [3, 1, 5, 2, 1, 2, 1, 4, 1, 3, 5, 1] (mean 2.42)
+  density of I                 tree 0.298618  simulation 0.298601 +- 0.000028  t-statistic -0.60  (standard deviation for one graph 9.8e-05)
+  uncoloured in F at t=0.005   tree 0.654699  simulation 0.654841 +- 0.000117  t-statistic  1.21  (standard deviation for one graph 4.1e-04)
+  uncoloured in F at t=0.010   tree 0.566096  simulation 0.566273 +- 0.000223  t-statistic  0.79  (standard deviation for one graph 7.7e-04)
+  uncoloured in F at t=0.020   tree 0.194697  simulation 0.194195 +- 0.000230  t-statistic -2.18  (standard deviation for one graph 8.0e-04)
+  uncoloured in F at t=0.030   tree 0.136717  simulation 0.136448 +- 0.000161  t-statistic -1.67  (standard deviation for one graph 5.6e-04)
+  uncoloured in F at t=0.100   tree 0.053762  simulation 0.053606 +- 0.000102  t-statistic -1.52  (standard deviation for one graph 3.5e-04)
+  uncoloured in F at t=0.300   tree 0.018416  simulation 0.018406 +- 0.000041  t-statistic -0.24  (standard deviation for one graph 1.4e-04)

@@ -6,8 +6,8 @@ Constructor A. Tuesday 22 December 2026, started 02:53 PT; this version: see `MA
 
 **Status: OBSTRUCTIONS (Theorems 1, 2, 3) and a REFORMULATION valid for all pairs (Theorem 4, Corollary 5). All proved. The five problems are not solved here for any new pair (s,d).**
 
-1. *Three points are not enough, whatever side information is used (Theorem 1).* For s ≥ 62, d−s ≥ 36, and for s ≥ 32, d−s ≥ 60, there is a "pseudo-random measure of degree three": symmetric correlation functions ρ_1, ρ_2, ρ_3 ≥ 0 that satisfy every inequality that the first three correlation functions of a random measure with growth μ(B(x,r)) ≤ Λr^s must satisfy (positivity,
-   all sums of squares, growth condition), for which the truncated Riesz transforms have bounded mean square, uniformly in the truncations, while the density μ(B(x,r))/r^s oscillates by a fixed amount at every scale. So no argument that uses at most three points of μ, the positivity of μ, the growth condition, sums of squares and weights can bound the oscillation of the density by the Riesz transform.
+1. *Three points are not enough, whatever side information is used (Theorem 1).* For s ≥ 62, d−s ≥ 36, and for s ≥ 32, d−s ≥ 60, there is a "pseudo-random measure of degree three": symmetric functions ρ_1, ρ_2, ρ_3 ≥ 0 that satisfy all inequalities which positivity, sums of squares and the growth condition μ(B(x,r)) ≤ Λr^s impose on the first three correlation functions of a random measure
+   (Definition 1), for which the truncated Riesz transforms have bounded mean square, uniformly in the truncations, while the density μ(B(x,r))/r^s oscillates by a fixed amount at every scale. So no argument that uses at most three points of μ, the positivity of μ, the growth condition, sums of squares and weights can bound the oscillation of the density by the Riesz transform.
 2. *For the Wolff energy itself no fixed number of points is enough (Theorem 2).* The "s-plane" continued to real s has k-point correlation functions c_k·vol_{k−1}(x_1,…,x_k)^{−(d−s)}. For k < s+2 (and d−s ≥ ⌊k/2⌋−1) they form a pseudo-random measure of degree k with exactly constant density and zero Riesz transform. So for s > 3, d−s ≥ 1, no argument with at most five points proves the Wolff energy bound directly;
    for a proof something non-algebraic is needed that distinguishes integer and non-integer s.
 3. *That non-algebraic step can be isolated (Theorem 4, Corollary 5).* For every non-integer s ∈ (0,d) the Wolff energy is comparable, up to the usual error Λ²μ(R^d), with the energy of the density oscillation. This is a quantitative form of Marstrand's theorem. Hence for non-integer s the Mateu–Prat–Verdera conjecture for (s,d) says exactly: the s-Riesz transform of μ is bounded on L²(μ)
@@ -26,7 +26,7 @@ Marstrand's theorem [Mar64; Mat95, Theorem 14.10]. For k ≥ 6 points only: the 
  R_{ε,R}μ(x) = ∫_{ε<|x−y|<R}K(x−y)dμ(y), W_{ε,R}(μ) = ∫∫_ε^Rθ(x,r)²(dr/r)dμ(x), D_{ε,R}(μ) = ∫∫_ε^R∫_1^2|θ(x,λr)−θ(x,r)|²dλ(dr/r)dμ(x);
 W = W_{0,∞}, D = D_{0,∞}. V_1 = 1 and V_j(x_1,…,x_j) = |(x_2−x_1)∧…∧(x_j−x_1)| = (j−1)!·vol_{j−1}(conv{x_1,…,x_j}).
 
-**1.2. Definitions.** A *kernel with j points* is a bounded Borel function H on (R^d)^j, invariant under translations, with H(0,x′) = 0 for |x′| large (x′ = (x_2,…,x_j)); for j = 1 it is a constant. H(μ) = ∫H dμ^j.
+**1.2. Definitions.** A *kernel with j points* is a bounded Borel function H on (R^d)^j, invariant under translations, with H(0,x′) = 0 for |x′| large (x′ = (x_2,…,x_j)); for j = 1 it is a constant. H(μ) = ∫H dμ^j. A *functional of degree l* is G(x,μ) = G_0+Σ_{j=1}^l∫G_j(y_1−x,…,y_j−x)dμ^j(y) with bounded Borel functions G_j of bounded support, with values in R or R^d; for instance R_{ε,R}μ(x) has degree 1. ∫G(x,μ)dμ(x) is then a sum of kernels with at most l+1 points.
 
 > **Definition 1.** A *pseudo-random measure* of order s, degree k ≥ 3 and growth Λ is a family ρ = (ρ_1,…,ρ_k): ρ_1 = 1; ρ_j ≥ 0 is a symmetric, translation invariant Borel function on (R^d)^j, ρ_j(0,·) is locally integrable, and
 > (G) ∫_{B(w,r)}ρ_{j+1}(x_1,…,x_j,y)dy ≤ Λr^sρ_j(x_1,…,x_j) for 1 ≤ j ≤ k−1, all w ∈ R^d, r > 0 and a.e. (x_1,…,x_j);
@@ -39,8 +39,8 @@ W = W_{0,∞}, D = D_{0,∞}. V_1 = 1 and V_j(x_1,…,x_j) = |(x_2−x_1)∧…�
 > **Definition 2.** Let F = Σ_{j≤k}F_j be a sum of kernels with at most k points. The inequality "F(μ) ≥ 0 for measures with growth Λ" *has a proof of degree k* if for all measures μ = f dx, f ≥ 0 bounded with compact support, F(μ) is a finite sum of terms of the following kinds, with kernels that do not depend on f:
 > (a) N(μ), where N ≥ 0 is a kernel with at most k points;
 > (b) ∫N(x_1,…,x_j)(Λr^s−μ(B(x_1+v,r)))dμ^j, where N ≥ 0 is a kernel with j ≤ k−1 points, v ∈ R^d, r > 0;
-> (c) ∫φ(u)(Σ_{l=0}^m∫q_l(u,A)dμ^l(A))²dμ^i(u), i ≥ 1, i+2m ≤ k, φ ≥ 0, and the same with the factor Λr^s−μ(B(u_1,r)) if i+2m+1 ≤ k (φ, q_l translation invariant, bounded, φ(0,u′) = 0 and q_l(0,u′,A) = 0 for large arguments);
-> (d) ∫_{R^d}(Σ_{l=1}^m∫q_l(A−a)dμ^l(A))²da, 2m ≤ k (q_l bounded with bounded support, A−a = (a_1−a,…,a_l−a)).
+> (c) ∫φ(u)(Σ_{l=0}^m∫q_l(u,A)dμ^l(A))²dμ^i(u), i, m ≥ 1, i+2m ≤ k, φ ≥ 0, and the same with the factor Λr^s−μ(B(u_1,r)) if i+2m+1 ≤ k (φ, q_l translation invariant, bounded, φ(0,u′) = 0 and q_l(0,u′,A) = 0 for large arguments);
+> (d) ∫_{R^d}(Σ_{l=1}^m∫q_l(A−a)dμ^l(A))²da, m ≥ 1, 2m ≤ k (q_l bounded with bounded support, A−a = (a_1−a,…,a_l−a)).
 
 **1.3. Results.** *Dual certificates* ([A2]). Let 1 < s_0 < d_0 with d_0 an integer, δ_0 = d_0−s_0. For a = (a_1,a_2,a_3) with a_j ∈ (0,δ_0/2), a_1+a_2+a_3 = δ_0, let S_a(P,Q,R) be the sum of P^{−a_{π1}}Q^{−a_{π2}}R^{−a_{π3}} over the distinct permutations. A strict dual certificate for (s_0,d_0) is a finite sum Φ_c = Σ_aκ_aS_a with
 ψ̂_l(τ) ≥ 0 for all l ≥ 0, τ ∈ R, ψ̂_1(0) = 0, and ψ̂_l(τ) > 0 for (l,τ) ≠ (1,0), where ψ̂_l(τ) = ∫_Rk_l(t)e^{−iτt}dt, k_l(t) = ∫_{S^{d_0−1}}Φ_c(e^t,e^{−t},2cosh t−2ω·e)P_l(ω·e)dσ(ω), P_l the Gegenbauer polynomial for R^{d_0} with P_l(1) = 1.
@@ -54,7 +54,7 @@ By [A2, Theorem 6], (31,91), (61,97) and (101,202) have strict dual certificates
 >
 > **Theorem 2 (k points).** Let k ≥ 3, s > k−2 and d−s ≥ ⌊k/2⌋−1. For every Λ > 0 there is a pseudo-random measure ρ of order s, degree k and growth Λ in R^d, ρ_j = γ_jV_j^{−(d−s)}, such that for 1 ≤ j ≤ k−1, a.e. (x_1,…,x_j), all r > 0 and 0 < ε < R
 >  ∫_{B(x_1,r)}ρ_{j+1}(x_1,…,x_j,y)dy = Λr^sρ_j(x_1,…,x_j), ∫_{ε<|x_1−y|<R}K(x_1−y)ρ_{j+1}(x_1,…,x_j,y)dy = 0.
-> Consequently 𝔼_ρ[W_{ε,R}] = Λ²log(R/ε), while 𝔼_ρ[F] = 0 for every F(μ) = ∫R_{ε,R}μ(x)·G(x,μ)dμ(x) with at most k points; and for every A > 0 and every Θ(x,μ) of degree ≤ k−3 in μ the inequality W_{ε,R}(μ) ≤ A(∫|R_{ε,R}μ(x)|²(1+Θ(x,μ))dμ(x) + μ(R^d)) for measures with growth Λ has no proof of degree k if log(R/ε) > A/Λ².
+> Consequently 𝔼_ρ[W_{ε,R}] = Λ²log(R/ε), while 𝔼_ρ[F] = 0 for every F(μ) = ∫R_{ε,R}μ(x)·G(x,μ)dμ(x), G a functional of degree ≤ k−2; and for every A > 0 and every functional Θ of degree ≤ k−3 the inequality W_{ε,R}(μ) ≤ A(∫|R_{ε,R}μ(x)|²(1+Θ(x,μ))dμ(x) + μ(R^d)) for measures with growth Λ has no proof of degree k if log(R/ε) > A/Λ².
 >
 > **Theorem 3 (homogeneous identities).** Let (s_0,d_0), (s,d) be as in Theorem 1. Put p_s(x,y,z) = K(x−y)·K(x−z)+K(y−x)·K(y−z)+K(z−x)·K(z−y). Let c ≥ 0 and suppose c·p_s(x,y,z) = B_x(y,z)+B_y(x,z)+B_z(x,y)+N(x,y,z) for all triples of distinct points, where B_x(y,z) = B(|x−y|²,|x−z|²,|y−z|²) = B_x(z,y) and N (symmetric in the three points) are continuous functions of the three
 > distances, homogeneous of degree −2s in the distances, bounded by C·max^{−s−1}·min^{1−s} (max and min of the three distances), N ≥ 0, and ∬B_x(y,z)f(y)f(z)dydz ≥ 0 for real f ∈ C_c^∞(R^d∖{x}). Then c = 0.
@@ -115,7 +115,7 @@ Let γ_1 = 1, γ_{j+1} = Λγ_j/c_j (1 ≤ j ≤ k−1; k−1 < s+1) and ρ_j = 
 *(S).* Here i+2m ≤ k < s+2 < d+2, so i+2m ≤ d+1, and δ ≥ ⌊k/2⌋−1 ≥ m−1. Let b_x(y) = Λ^{−1}1_{B(x,1)}(y). By constancy of the density ∫b_x(y)ρ_{j+1}(x_1,…,x_j,y)dy = ρ_j(x_1,…,x_j) if x is one of the x_p, j ≤ k−1. For l < m let q̃_l(A) = q_l(a_1,…,a_l)b_x(a_{l+1})…b_x(a_m) with x = u_1 if i ≥ 1, x = a_1 if i = 0 (then l ≥ 1), and q̃_m = q_m.
 Integrating out the additional variables one after the other, we get ∬q̃_l(A)q̃_{l′}(B)ρ_{i+2m}(u,A,B)dAdB = ∬q_lq_{l′}ρ_{i+l+l′}(u,A,B)dAdB. So the form in (S) is ∬q̃(A)q̃(B)ρ_{i+2m}(u,A,B)dAdB, q̃ = Σ_lq̃_l, which is ≥ 0 by Lemma 2(c).
 *(S′).* The expression is identically 0, by constancy of the density at u_1.
-*Consequences.* The kernel of W_{ε,R} is ∫_ε^Rr^{−2s−1}1_{|x−y|<r}1_{|x−z|<r}dr, so 𝔼_ρ[W_{ε,R}] = ∫_ε^Rr^{−2s−1}(Λr^s)²dr = Λ²log(R/ε). If F(μ) = ∫R_{ε,R}μ(x)·G(x,μ)dμ(x), the kernel of F is a sum of products K(x_1−y)1_{ε<|x_1−y|<R}·G_j(x_1,…,x_j), j+1 ≤ k, and 𝔼_ρ[F] = 0 by integration in y.
+*Consequences.* The kernel of W_{ε,R} is ∫_ε^Rr^{−2s−1}1_{|x−y|<r}1_{|x−z|<r}dr, so 𝔼_ρ[W_{ε,R}] = ∫_ε^Rr^{−2s−1}(Λr^s)²dr = Λ²log(R/ε). If F(μ) = ∫R_{ε,R}μ(x)·G(x,μ)dμ(x), F is a sum of kernels K(x_1−y)1_{ε<|x_1−y|<R}·G_{j−1}(x_2−x_1,…,x_j−x_1) with j+1 ≤ k points, and 𝔼_ρ[F] = 0 by integration in y.
 The functional ∫|R_{ε,R}μ|²(1+Θ)dμ is of this form. If the inequality in the theorem had a proof of degree k, Lemma 1 would give 0 ≤ A−Λ²log(R/ε). ∎
 
 ---
@@ -129,7 +129,7 @@ If ρ is a pseudo-random measure of growth Λ′ and λ > 0, then (λ^{j−1}ρ_
 V_3 is at most the product of any two of the three distances. Hence, with α_j = δ_0/2−a_j ≥ 0, Σα_j = δ_0/2, V_3^{δ_0} ≤ (QR)^{α_1}(PR)^{α_2}(PQ)^{α_3} = P^{a_1}Q^{a_2}R^{a_3}, since α_2+α_3 = δ_0−a_2−a_3 = a_1 etc. (P, Q, R the squared distances). So |Φ_c| ≤ C_0V_3^{−δ_0} and
  (4.1) 0 ≤ ρ_3 ≤ 2γ_3V_3^{−δ_0} = 2ρ_3^{pl}.
 So (G) holds with constant 2. (S) for i = 0, m = 1 holds because ρ_2 = ρ_2^{pl}. (S) for i = 1, m = 1: the form of ρ is the form of ρ^{pl} plus η∬q(y)q(z)Φ_c(0,y,z)dydz. Let G = R×S^{d_0−1}, g(t,ω) = e^{s_0t}q(e^tω) ∈ L²(G). With y = e^tω, z = e^{t′}ω′: Φ_c(0,y,z) = e^{−δ_0(t+t′)}ψ_c(t−t′,2ω·ω′), ψ_c(t,C) = Φ_c(e^t,e^{−t},2cosh t−C), and dydz = e^{d_0(t+t′)}dtdt′dσdσ′. So the integral is
-∬_{G×G}g(t,ω)g(t′,ω′)ψ_c(t−t′,2ω·ω′). Since ψ_c ∈ L¹(G) and its multipliers ψ̂_l are ≥ 0, it is ≥ 0. (S′) is part of (G) for k = 3. So ρ is a pseudo-random measure of degree 3.
+∬_{G×G}g(t,ω)g(t′,ω′)ψ_c(t−t′,2ω·ω′). Since ψ_c ∈ L¹(G) and its multipliers ψ̂_l are ≥ 0, it is ≥ 0. (S′) is empty for k = 3. So ρ is a pseudo-random measure of degree 3.
 
 **4.2. Expectations.** Each monomial of Φ_c gives on G the function e^{(a_2−a_1)t}(2cosh t−C)^{−a_3}; since 2a_3 < δ_0 < d_0−1, its integral over the sphere is bounded, and it is O(e^{−β|t|}) for |t| ≥ 1 with β = δ_0−2max a_j > 0. So |k_0(t)|+|k_1(t)| ≤ C_2e^{−β|t|}. Let χ be a bounded Borel function in L²(R)∩L¹(R) and q(y) = |y|^{−s_0}χ(log|y|). As in 4.1,
  (4.2) ∬q(y)q(z)Φ_c(0,y,z)dydz = |S|∬χ(t)χ(t′)k_0(t−t′)dtdt′ = (|S|/2π)∫|χ̂(τ)|²ψ̂_0(τ)dτ,
@@ -143,7 +143,9 @@ Hence 𝔼_ρ[D_{ε,R}] = c_1log(R/ε), c_1 = ∫_1^2g(λ)dλ > 0.
 ρ_3^{(1)} = b_2ρ_3V_3^{−(d_1−d_0)} (ρ_2, ρ_3 as functions of the distances). Then for kernels H in R^{d_1} with at most three points
  (4.4) 𝔼_{ρ^{(1)}}[H] = ∫_{O(d_1)}𝔼_ρ[(H∘g)|_{L_0}]dg.
 In the same way the form in (S), i = 1, for q is the average over g of the form of ρ for q∘g|_{L_0}; so it is ≥ 0. For i = 0, ρ_2^{(1)} = const·|x−y|^{−(d_1−s_0)} is positive definite. By (4.1), 0 ≤ ρ_3^{(1)} ≤ const·V_3^{−(d_1−s_0)}, and Lemma 2(b) for (s_0,d_1) gives (G) with some constant. So ρ^{(1)} is a pseudo-random measure of order s_0 and degree 3 in R^{d_1}.
-By (4.4), rotation invariant kernels have the same expectation as in 4.2; in particular (4.2), (4.3) hold for ρ^{(1)} in place of ρ, in the following sense: for bounded χ with bounded support from above, ∬q(y)q(z)(ŷ·ẑ)ρ_3^{(1)}(0,y,z)dydz is η times (4.3), and if ∫χdt = 0, ∬q(y)q(z)ρ_3^{(1)}(0,y,z)dydz is η times (4.2) (the plane part is a multiple of (∫χdt)²).
+By (4.4), kernels that are invariant under rotations have the same expectation as in 4.2. So 4.2 holds for ρ^{(1)}, and more generally, for ρ as well as for ρ^{(1)} and for q(y) = |y|^{−s_0}χ(log|y|) with χ as in 4.2,
+ (4.5) ∬q(y)q(z)(ŷ·ẑ)ρ_3(0,y,z)dydz = η·(4.3); ∬q(y)q(z)ρ_3(0,y,z)dydz = η·(4.2) if ∫χdt = 0.
+Indeed ρ_3^{pl} contributes 0 to the first integral (it is even in z) and (s_0∫χdt)² to the second one, by constancy of the density.
 
 **4.4. Larger s.** Let s ≥ s_0+1, d−s ≥ d_0−s_0, j = s−s_0. If j is an integer, let d_1 = d−j ≥ d_0 and j′ = j; if not, let d_1 = d_0 and j′ = d−d_0 > j > 1. Let ρ^{(1)} be the object of 4.1 or 4.3 for (s_0,d_1). In R^{j′} let λ_1 = λ_2 = λ_3 = 1 (Lebesgue measure) if j′ = j, and otherwise let (λ_1,λ_2,λ_3) be the object of Theorem 2 for k = 3 and order j ∈ (1,j′). In both cases λ satisfies (S), (G),
 λ_3(0,t,−t′) = λ_3(0,t,t′), and it has constant density: ∫_{|t|<r}λ_2(0,t)dt = Λ_λr^j, ∫_{|t′|<r}λ_3(0,t,t′)dt′ = Λ_λr^jλ_2(0,t). For x_p = (y_p,t_p) ∈ R^{d_1}×R^{j′} = R^d put
@@ -151,8 +153,8 @@ By (4.4), rotation invariant kernels have the same expectation as in 4.2; in par
 *(G)* holds, since B((w,w′),r) ⊂ B(w,r)×B(w′,r) and s_0+j = s. *(S), i = 0:* a product of two positive definite functions. *(S), i = 1:* for q = Σ_{n=1}^Nf_n(y)g_n(t) the form is Σ_{n,n′=0}^Nc_nc_{n′}α_{nn′}β_{nn′}, c_0 = q_0, c_n = 1 for n ≥ 1, where α_{nn′} = ∬f_nf_{n′}ρ_3^{(1)}(0,y,z)dydz, α_{0n} = ∫f_nρ_2^{(1)}(0,y)dy, α_{00} = 1, and β the same for g_n, λ.
 Both matrices are positive semi-definite by (S), so their entrywise product is, too. General q are limits of such sums (uniformly bounded, a.e., in a fixed ball), and ρ_2, ρ_3 are locally integrable.
 *Riesz transform.* K(x)·K(x̃) = (y·ỹ+t·t̃)(|x||x̃|)^{−s−1}, x = (y,t), x̃ = (ỹ,t̃). The part with t·t̃ has expectation 0, because λ_3(0,t,−t̃) = λ_3(0,t,t̃). For radial functions, ∬f(|t|)f′(|t̃|)λ_3(0,t,t̃)dtdt̃ = (Λ_λj)²∫_0^∞f u^{j−1}du∫_0^∞f′u^{j−1}du. So 𝔼_ρ[∫|R_{ε,R}μ|²dμ] = (Λ_λj)²∬q(y)q(ỹ)(ŷ·ŷ̃)ρ_3^{(1)}(0,y,ỹ)dydỹ with q(y) = |y|∫_0^∞1_{ε²<|y|²+u²<R²}(|y|²+u²)^{−(s+1)/2}u^{j−1}du = |y|^{−s_0}χ(log|y|),
-χ(log a) = h(√(R²/a²−1))−h(√(ε²/a²−1)), h(v) = ∫_0^v(1+w²)^{−(s+1)/2}w^{j−1}dw (√ of a negative number is replaced by 0). Both terms decrease in a from h(∞) < ∞ to 0. So 0 ≤ χ ≤ h(∞), the total variation is at most 2h(∞), and χ(log a) ≤ C(a/ε)^{s_0+1} for a < ε, χ = 0 for a ≥ R. By (4.3) the expectation is at most C_1 := 2(Λ_λj h(∞))²η|S|∫|h′||k_1(h′)|dh′.
-*Density.* θ(0,λr)−θ(0,r) has, after integration in t, the function q(y) = ∫_0^∞[(λr)^{−s}1_{|y|²+u²<λ²r²}−r^{−s}1_{|y|²+u²<r²}]u^{j−1}du = |y|^{−s_0}χ_λ(log(|y|/r)). Here ∫χ_λdt = ∫_0^∞q(a)a^{s_0−1}da is a constant times (λr)^{−s}(λr)^s−r^{−s}r^s = 0, and χ_λ ≢ 0. By (4.2), 𝔼_ρ|θ(0,λr)−θ(0,r)|² = (Λ_λj)²η(|S|/2π)∫|χ̂_λ|²ψ̂_0dτ > 0, independent of r. So 𝔼_ρ[D_{ε,R}] = c_1log(R/ε), c_1 > 0.
+χ(log a) = h(√(R²/a²−1))−h(√(ε²/a²−1)), h(v) = ∫_0^v(1+w²)^{−(s+1)/2}w^{j−1}dw (√ of a negative number is replaced by 0). Both terms decrease in a from h(∞) < ∞ to 0. So 0 ≤ χ ≤ h(∞), the total variation is at most 2h(∞), and χ(log a) ≤ C(a/ε)^{s_0+1} for a < ε, χ = 0 for a ≥ R. By (4.5) and 4.2 the expectation is at most C_1 := 2(Λ_λj h(∞))²η|S|∫|h′||k_1(h′)|dh′.
+*Density.* θ(0,λr)−θ(0,r) has, after integration in t, the function q(y) = ∫_0^∞[(λr)^{−s}1_{|y|²+u²<λ²r²}−r^{−s}1_{|y|²+u²<r²}]u^{j−1}du = |y|^{−s_0}χ_λ(log(|y|/r)). Here ∫χ_λdt = ∫_0^∞q(a)a^{s_0−1}da is a constant times (λr)^{−s}(λr)^s−r^{−s}r^s = 0, χ_λ ≢ 0, and χ_λ ∈ L¹∩L² is bounded (q is bounded with bounded support, s_0 > 0). By (4.5), 𝔼_ρ|θ(0,λr)−θ(0,r)|² = (Λ_λj)²η(|S|/2π)∫|χ̂_λ|²ψ̂_0dτ > 0, independent of r. So 𝔼_ρ[D_{ε,R}] = c_1log(R/ε), c_1 > 0.
 
 **4.5. Conclusion.** This proves the first part. If (∗) had a proof of degree three, Lemma 1 would give 0 ≤ A(C_1+1)−c_1log(R/ε). (61,97) gives s ≥ 62, d−s ≥ 36; (31,91) gives s ≥ 32, d−s ≥ 60. ∎
 
@@ -215,8 +217,8 @@ Integrate over the good pairs with r ≥ Nδ_0 with respect to (dr/r)dμ(x). ∫
 # 7. What this means for the three ideas, and what stays open
 
 **(1) Forms of higher degree.** For the Wolff energy itself: excluded for k < s+2 points, d−s ≥ ⌊k/2⌋−1 (Theorem 2). Five-point forms ∫|R^sμ|²Θdμ, ∫|R^sμ|⁴dμ can therefore give the Wolff bound directly only for s ≤ 3, which is already covered. The way out is the one of [I]: control the oscillation, and use a non-algebraic step (here Theorem 4) at the end.
-For the density oscillation: excluded for three points (Theorem 1), open for four and more points. What would be needed is a family (ρ_1,…,ρ_k), k ≥ 4, as in Definition 1 with the two expectations of Theorem 1. The obvious candidate, V_4^{−δ} times (1+small sum of the corrections of Theorem 1 over the triples), satisfies (S) for one base point, but we cannot verify (S) for two base points:
-there the condition is positivity on the functions whose integrals over all "planes" through both points vanish, and this is a condition of dimension s−1 instead of s. So a dual object for five-point forms is not excluded and not constructed. [open]
+For the density oscillation: excluded for three points (Theorem 1), open for four and more points. What would be needed is a family (ρ_1,…,ρ_k), k ≥ 4, as in Definition 1 with the two expectations of Theorem 1. For k = 4 one has to find a symmetric ρ_4 ≥ 0 for the given ρ_3 such that ρ_4 is positive semi-definite in two points for every position of the two others (after subtraction of ρ_3⊗ρ_3/ρ_2), positive semi-definite as a kernel on pairs, and compatible with the growth condition (S′).
+The obvious candidates, products of V_4^{−δ} with 1+(small sum of the corrections of Theorem 1 over the four triples), do not obviously satisfy the first condition. So a dual object for five-point forms is neither excluded nor constructed here. [open]
 
 **(2) Growth condition, stopping time, near-maximal density.** At degree three the growth condition and weights that depend on the density do not help (Theorem 1). Used non-algebraically they give Theorem 4, i.e. everything for non-integer s except the control of the density oscillation by the Riesz transform. What remains for all open pairs of N041 and N045 is one implication between scalar quantities:
  *if R^s_μ is bounded on L²(μ), s not an integer, then D(μ|_Q) ≤ Cμ(Q) for all cubes Q.*
@@ -233,7 +235,7 @@ It is equivalent to the conjecture (Corollary 5(b)). For s = 1 it is known, thro
 1. *Expectations of Theorem 1 by direct quadrature* (`code_A/check_pairings.py`), without the Gamma-function formulas: for the three certificates ∫k_1 is zero up to 7·10⁻⁶ relative to ∫|k_1|; the mean square of R_{ε,R} (normalized by ∫|k_1|) is 0.066, 0.093, 0.056 and does not change between log(R/ε) = 2 and 40; the mean square of θ(λr)−θ(r) is positive, about 0.02, 0.017, 0.010 for λ = 1.5 in the same normalization, for each scale r.
 2. *Lemma 2(c), five points* (`code_A/check_planes.py`): for random pairs of 2-planes in R⁴ the kernel det(I−zC^TC)^{−δ/2} is positive semi-definite for δ = 1, 1.5, 2.6 and has negative eigenvalues for δ = 0.3, 0.7. So the condition δ ≥ m−1 is needed for m = 2.
 3. *Theorem 4 on self-similar measures on the line* (`code_A/check_osc.py`): W/D per period between 20 and 280 for seven examples with 0.3 ≤ s ≤ 0.97, growing as s approaches 1.
-4. *What the certificates look like* (`code_A/sign_cert.py`, `code_A/spectrum.py`): they are not pointwise non-negative (relative minima −4.8·10⁻⁵, −8.9·10⁻⁶, −9.1·10⁻³ at nearly collinear triangles); this is why the term V_3^{−δ} is added. ψ̂_0 is concentrated at |τ| ≤ 20 with maximum at τ ≈ 7.5, 5.8, 9.5 for (31,91), (61,97), (101,202): the density oscillates with a period of 0.65 to 1.1 in log r.
+4. *What the certificates look like:* they are not pointwise non-negative (`code_A/sign_cert.py`; relative minima −4.8·10⁻⁵, −8.9·10⁻⁶, −9.1·10⁻³ at nearly collinear triangles); this is why the term V_3^{−δ} is added. ψ̂_0 has its maximum at τ ≈ 7.5, 5.7, 9.4 for (31,91), (61,97), (101,202) and is below 0.3 percent of it at τ = 30 (`code_A/check_pairings.py`): the density oscillates with a period of about 0.65 to 1.1 in log r.
 5. *Remark on the test pairs of the task.* (25.5,51) is covered by [A, Theorem 1(d) and Table 2] (pair (27,53)). At (15,100) the linear programme with the null forms of [A] (class K = 0) has a negative optimal margin on the grid, with and without the conditions at l = 0; active degrees are l = 1, 3, 7, 20. So in that family the loss is not only at l = 0.
 
 ---
@@ -278,7 +280,7 @@ Common to N037, N041, N045, N050, N056:
 
 ```latex
 \smallskip\noindent\emph{Limits of the method.} For $s\ge62$, $d-s\ge36$ (and for $s\ge32$, $d-s\ge60$) no argument with at most three points of $\mu$ can bound the oscillation of the density by the Riesz transform, even if it uses that $\mu\ge0$, the growth condition, all sums of squares and weights: there are functions $\rho_2(x,y)$, $\rho_3(x,y,z)\ge0$ that satisfy all
-inequalities for the correlation functions of a random measure with growth, for which the truncated Riesz transforms have bounded mean square, while the density oscillates by a fixed amount at every scale. For the energy $\int\!\int\theta^2\,\frac{dr}r\,d\mu$ itself no argument with $k<s+2$ points is sufficient (if $d-s\ge\lfloor k/2\rfloor-1$): the functions
+inequalities which positivity, sums of squares and growth impose on the correlation functions of a random measure, for which the truncated Riesz transforms have bounded mean square, while the density oscillates by a fixed amount at every scale. For the energy $\int\!\int\theta^2\,\frac{dr}r\,d\mu$ itself no argument with $k<s+2$ points is sufficient (if $d-s\ge\lfloor k/2\rfloor-1$): the functions
 $\operatorname{vol}(x_1,\dots,x_k)^{-(d-s)}$, the correlation functions of an ``$s$-plane'' continued to real $s$, have constant density and no Riesz force.
 ```
 

@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+
+N028, constructor A, 22 December 2026, 05:19 PT. Status: PROVED (N017 was not needed).
+
+Setting: one weight w in A_p, 1 < p < infinity; a finite family T_1,...,T_M with kernels Omega_j(x/|x|)|x|^{-n}, Omega_j smooth, N = max ||T_j||_{L^p(w)}; A_S sparse operators.
+(J): {1, T_j} characterizes H^1 (Janson-Uchiyama condition m(xi) != m(-xi)). (E): the Omega_j have no common zero.
+
+1. (E) and (J): ||A_S|| <= C N^{3/2} and ||A_S|| <= C [w]^{1/(p+2)} N for p >= 2, C [w]^{1/(3p-2)} N for p <= 2. All exponents sharp in every dimension. Contains H for all p (open item "p != 2") and the family of all Riesz transforms.
+2. (E), not (J): ||A_S|| <= C N^2. Not (J), T not degenerate: ||A_S|| <= C [w]^{(1/2)max(1,1/(p-1))} N. All exponents sharp. Contains one Riesz transform for n >= 2 (the second bound; open item "one operator other than H"): for p = 2 the loss
+   is exactly [w]^{1/2}, against [w]^{1/4} for H.
+3. One Riesz transform, n >= 2, all p: ||A_S|| <= C N^2 log(e+N); the power 2 is sharp.
+4. p = 2: [w] <= C N^4 for one non-degenerate operator; the power 4 is sharp for one Riesz transform, so [w] <= C N^2 is false for it. (The proof of the quantitative part of Theorem A in Nieraeth, J. Funct. Anal. 290 (2026), uses that inequality.)
+
+Open: the exponent of [w] for (J) without (E) (only complex kernels in the plane, or families; p = 2: between 1/4 and 3/8); the logarithm in 3.
+
+md5 constructor_A.md      12e5317187600cdd4a09f6a8d7edd6a6
+md5 blind_statements_A.md 5de09e9833d86dedd9d0656c278e6651
+md5 blind_hints_A.md      1de42f170e6cc478e414d272cda8eba6

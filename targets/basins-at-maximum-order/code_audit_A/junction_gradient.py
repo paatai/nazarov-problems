@@ -4,7 +4,7 @@ P = sum_k c_k z^{2k}/sqrt((2k)!)  (k <= KMAX), so N = |c|_2.  J = e^{z^2/2} + e^
 Regularised least squares for (P - phi)/T_h and its derivative on the two crests and close to them, up to |z| = L.
 Reported (on |z| <= 9): main crest: max |U_x|; side crest: max outward gradient beyond |y| = sqrt(h).
 Without correction (n = 1): max |U_x| = 0.107 for h = 2 and the outward gradient is 0.
-Expected from duality (harmonic measure in the strip minus a disc): error about (log N)^{-1/n}: a very slow gain."""
+Result: the disturbance decreases when N grows, but slowly.  No rate is claimed."""
 import numpy as np
 from math import lgamma
 

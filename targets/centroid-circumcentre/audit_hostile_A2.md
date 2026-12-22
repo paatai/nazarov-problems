@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A2.md` (N121, Theorem 7)
 
-22 December 2026, 04:40–05:15 PT. Audited: `constructor_A2.md`, md5 bffb6d4abbdd7bd8f11ca36fda087281, with `code_A2/two_contacts.py` (7b05dcbf53646db9b5858978ea7a5451) and `code_A2/large_d.py` (8dd911e24670c694b4420b16d27e5333). Read before: sheet N121, `AUDIT.md`, `constructor_A.md`, `audit_hostile_A.md`. No `blind_*` file was opened.
+22 December 2026, 04:40–05:02 PT. Audited: `constructor_A2.md`, md5 bffb6d4abbdd7bd8f11ca36fda087281, with `code_A2/two_contacts.py` (7b05dcbf53646db9b5858978ea7a5451) and `code_A2/large_d.py` (8dd911e24670c694b4420b16d27e5333). Read before: sheet N121, `AUDIT.md`, `constructor_A.md`, `audit_hostile_A.md`. No `blind_*` file was opened.
 
 ## 1. Verdict
 
@@ -89,7 +89,7 @@ The programs of the constructor: read completely, run again, same output ("ALL V
 
 ## 6. Literature and novelty
 
-Searched on 22 December 2026, 04:55–05:05 PT: arXiv (seven searches by abstract), OpenAlex (works citing Scott 1989, Dutkevich 1976, Baronti–Casini–Papini 1997 and Nazarov–Ryabogin–Yaskin 2025), zbMATH, Hexagon (three searches, no hits), three web searches. Croft, Falconer and Guy, A25, say only that the problem "has obvious analogs in three or more dimensions". The known results on the pair (centroid, circumcentre) are planar (Pál, Grünbaum, Eggleston for the diameter; Dutkevich, Scott for the circumradius). The preprint of Myroshnychenko, Ryabogin, Tatarko and Yaskin (arXiv:2611.11635) treats the centroid and the boundary centroid. For bodies with diam K = 2R in dimension d ≥ 3 I found nothing.
+Searched on 22 December 2026, 04:52–04:56 PT: arXiv (seven searches by abstract), OpenAlex (works citing Scott 1989, Dutkevich 1976, Baronti–Casini–Papini 1997 and Nazarov–Ryabogin–Yaskin 2025), zbMATH, Hexagon (three searches, no hits), three web searches. Croft, Falconer and Guy, A25, say only that the problem "has obvious analogs in three or more dimensions". The known results on the pair (centroid, circumcentre) are planar (Pál, Grünbaum, Eggleston for the diameter; Dutkevich, Scott for the circumradius). The preprint of Myroshnychenko, Ryabogin, Tatarko and Yaskin (arXiv:2611.11635) treats the centroid and the boundary centroid. For bodies with diam K = 2R in dimension d ≥ 3 I found nothing.
 
 **Novelty verdict:** Theorem 7 is new as far as I can tell. For d = 2 the inequality (without strictness) is contained in the theorem of Dutkevich and Scott.
 

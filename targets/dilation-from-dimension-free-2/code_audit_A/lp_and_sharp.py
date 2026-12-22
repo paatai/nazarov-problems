@@ -19,6 +19,7 @@ import sys
 import numpy as np
 from scipy.integrate import quad as squad
 from scipy.optimize import linprog, minimize
+from scipy.special import betainc
 from scipy.stats import beta as betalaw
 
 rng = np.random.default_rng(20261222)
@@ -60,6 +61,13 @@ def part1():
         print(f"   delta={delta}, u={u}: LP optimum {val:.6f}, u^delta = {u ** delta:.6f}, status {res.status}")
 
 
+def alpha_closed(r, u, delta):
+    """closed form found in the audit: alpha_delta(r) = I_tau(delta, 1-delta), tau = u(1-r)/(r(1-u)) for r >= u (I = regularized
+    incomplete beta function); compared with the definition in part 2"""
+    r = np.asarray(r, float)
+    return np.where(r <= u, 1.0, betainc(delta, 1 - delta, np.clip(u * (1 - r) / (np.maximum(r, u) * (1 - u)), 0, 1)))
+
+
 def alpha_prop4(r, u, delta):
     if r <= u:
         return 1.0
@@ -70,12 +78,12 @@ def alpha_prop4(r, u, delta):
 
 
 def part2(trials, m):
-    worst, mass = 9.9, 0.0
+    worst, mass, diff = 9.9, 0.0, 0.0
     for delta, u in ((0.3, 0.2), (0.5, 0.5), (0.7, 0.05)):
         x = (np.arange(m) + 0.5) / m
-        nodes = np.concatenate([np.linspace(0, u, 3)[:-1], u + (1 - u) * np.linspace(0, 1, 700) ** 2, 1 - (1 - u) * np.linspace(0, 1, 300)[::-1] ** 4])
-        nodes = np.unique(np.clip(nodes, 0, 1))
-        a = np.interp(x, nodes, [alpha_prop4(r, u, delta) for r in nodes])
+        a = alpha_closed(x, u, delta)
+        for r in rng.uniform(u, 1, 12):
+            diff = max(diff, abs(alpha_prop4(r, u, delta) - float(alpha_closed(r, u, delta))))
         mass = max(mass, abs(a.mean() - u ** delta))
         for _ in range(trials):
             k = rng.integers(1, 6)
@@ -88,7 +96,7 @@ def part2(trials, m):
             if D <= 1e-12 * tot or D >= tot * (1 - 1e-12):
                 continue
             worst = min(worst, (a * f).sum() / (D ** delta * tot ** (1 - delta)))
-    print(f"   grid {m}: smallest quotient of the two sides of (4.1): {worst:.5f} (>= 1 up to the grid error); |int alpha - u^delta| <= {mass:.1e}")
+    print(f"   grid {m}: smallest quotient of the two sides of (4.1): {worst:.5f} (>= 1 up to the grid error); |int alpha - u^delta| <= {mass:.1e}; |closed form - definition| <= {diff:.1e}")
 
 
 def make_set(u, d1, M, J=None):
@@ -96,47 +104,60 @@ def make_set(u, d1, M, J=None):
     q = 1 - 1 / M
     J = J or int(math.log(1e-13) / math.log(q))
     r = u + (1 - u) * q ** np.arange(J + 2)
-    be = np.array([1 - alpha_prop4(x, u, d1) for x in r[1:]])
+    be = 1 - alpha_closed(r[1:], u, d1)
     le = r[:-1] - r[1:]
     be = np.clip(be, 0, 1)
     return [(r[j] - be[j] * le[j], r[j]) for j in range(J + 1)], 1 - float(np.dot(be, le))
 
 
 def part3():
-    """relative margin (1 - v^delta - nu(B)) / (1 - v^delta), v = nu(D); coordinates are measured from u, so that nothing is
-    lost for z close to u"""
+    """v = nu(D).  Two quantities must be >= 0: for v >= 1/2 the relative margin (1 - v^delta - nu(B)) / (1 - v^delta), and for
+    v < 1/2 the number log(nu(A) / v^delta), with nu(A) summed over the pieces of A (no cancellation).  Coordinates are
+    measured from u, so that nothing is lost for z close to u."""
     for u, delta, d1, M in ((0.2, 0.5, 0.42, 60), (0.05, 0.5, 0.42, 60), (0.5, 0.3, 0.24, 80), (0.5, 0.7, 0.6, 40), (0.2, 0.5, 0.42, 6)):
         q = 1 - 1 / M
         J = int(math.log(1e-13) / math.log(q))
         rr = (1 - u) * q ** np.arange(J + 2)
-        be = np.clip(np.array([1 - alpha_prop4(u + x, u, d1) for x in rr[1:]]), 0, 1)
+        be = 1 - betainc(d1, 1 - d1, u * (1 - u - rr[1:]) / ((u + rr[1:]) * (1 - u)))
         le = rr[:-1] - rr[1:]
         R, L = rr[:-1], rr[:-1] - be * le
         size = 1 - float(np.dot(be, le))
 
-        def margin(lL, lz, sign):
+        def both(lL, lz, sign):
             z = (1 - u) * math.exp(-max(0.0, min(lz, 23.0)))       # z - u between 1e-10 (1-u) and 1-u
-            s = math.exp(max(-9.0, min(lL, 7.0))) / z
-            lo, hi = np.minimum(L, z), np.minimum(R, z)
+            k = math.exp(max(-9.0, min(lL, 7.0))) / z
+            piece = lambda lo, hi: (np.exp(k * (hi - z)) if sign > 0 else np.exp(-k * lo)) * -np.expm1(-k * (hi - lo))
+            b = float(np.sum(piece(np.minimum(L, z), np.minimum(R, z))))
+            a = float(np.sum(piece(np.minimum(rr[1:], z), np.minimum(L, z))))
             if sign > 0:
-                b = float(np.sum(np.exp(s * (hi - z)) * -np.expm1(-s * (hi - lo))))
-                G, D = -math.expm1(-s * z), math.exp(-s * z) * -math.expm1(-s * u)
+                logD = -k * z + math.log(-math.expm1(-k * u)); f = 1.0
             else:
-                b = float(np.sum(np.exp(-s * lo) * -np.expm1(-s * (hi - lo))))
-                G, D = -math.expm1(-s * z), math.expm1(s * u)
-            tot = G + D
-            c = -math.expm1(delta * math.log1p(-G / tot)) if G < 0.5 * tot else 1 - (D / tot) ** delta
-            return (c - b / tot) / c
+                logD = math.log(-math.expm1(-k * u)); f = math.exp(-k * u)      # everything divided by e^{ku}
+            a, b, D = f * a, f * b, math.exp(max(logD, -700.0))
+            tot = a + b + D
+            if D >= 0.5 * tot:
+                if a + b < 1e-280:
+                    return 9.0, 9.0
+                c = -math.expm1(delta * math.log1p(-(a + b) / tot))
+                return (c - b / tot) / c, 9.0
+            return 9.0, math.log((a + D) / tot) - delta * (logD - math.log(tot))
 
-        best = (9.9, None)
-        for sign in (1, -1):
-            cand = sorted((margin(a, b, sign), a, b) for a in np.linspace(-6, 7, 40) for b in np.linspace(0, 23, 120))[:40]
-            for v, a, b in cand + [(0, rng.uniform(-4, 6), rng.uniform(0, 20)) for _ in range(40)]:
-                res = minimize(lambda t: margin(t[0], t[1], sign), [a, b], method="Nelder-Mead", options=dict(maxiter=500, xatol=1e-7, fatol=1e-13))
-                if res.fun < best[0]:
-                    best = (float(res.fun), float(res.x[0]), float(res.x[1]), sign)
+        out = []
+        for which in (0, 1):
+            best = (9.0, None)
+            for sign in (1, -1):
+                f = lambda a, b: both(a, b, sign)[which]
+                cand = sorted((f(a, b), a, b) for a in np.linspace(-6, 7, 40) for b in np.linspace(0, 23, 120))[:25]
+                for v, a, b in cand:
+                    if v > 8:
+                        continue
+                    res = minimize(lambda t: f(t[0], t[1]), [a, b], method="Nelder-Mead", options=dict(maxiter=300, xatol=1e-7, fatol=1e-13))
+                    if res.fun < best[0]:
+                        best = (float(res.fun), math.exp(res.x[0]), (1 - u) * math.exp(-max(0, res.x[1])), sign)
+            out.append(best)
         print(f"   u={u}, delta={delta}, delta'={d1}, M={M}: |A| = {size:.4f} (u^delta = {u ** delta:.4f}, (1.3): {delta * u + 1 - delta:.4f});"
-              f" smallest relative margin {best[0]:.4f} at L = {math.exp(best[1]):.3g}, z-u = {(1 - u) * math.exp(-best[2]):.3g}, sign {best[3]}")
+              f" min margin (v >= 1/2) {out[0][0]:.4f} at L={out[0][1]:.3g}, z-u={out[0][2]:.3g}, sign {out[0][3]};"
+              f" min log(nu(A)/v^delta) (v < 1/2) {out[1][0]:.4f} at L={out[1][1]:.3g}, z-u={out[1][2]:.3g}, sign {out[1][3]}", flush=True)
 
 
 def sup61(x, B, lo, hi, delta, slopes, ends):

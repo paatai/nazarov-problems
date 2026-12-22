@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 (1) sum of Phi over M = 1000 far nodes
     a = 0.10 b = 0.10 : on the line   -9.2968   above (convex)  -13.0081   below (non-convex)   -5.0441
     a = 0.10 b = 0.02 : on the line   -1.8565   above (convex)   -3.0926   below (non-convex)   -0.5131

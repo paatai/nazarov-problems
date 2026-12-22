@@ -164,3 +164,7 @@ Audit 2's confirmation of revision 1 FAILED on one point (the new credits phrase
 'which do not apply to the sets of Remark~\ref{rem:class}' → 'which do not apply to the sets $\{j+\kappa\log j:1\le j\le N\}$ of Remark~\ref{rem:class}'.
 No other change. Clean build, 25 pp.
 
+
+## Version 4 (22 December 2026)
+
+The changes from version 3 to version 4 are listed in `STATUS.md`; the diff is `v3_to_v4.diff`.

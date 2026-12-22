@@ -30,11 +30,11 @@ Constructor A. Tuesday 22 December 2026. DRAFT, not frozen (rows for larger s ar
 
 For s₁ = 2H−1 the form is B = VL with L = L₀+Σ_tκ_tL_t. L₀ is the function of [I] (β(H,0) = 1, β(1,0) = −1). For a triple t = (p,q,r) of integers 0 ≤ p < q < r with p+q+r = H, L_t has β(q,p) = β(r,q) = 1, β(r,p) = −1, i.e. L_t is the antisymmetrization of P^{p−H}Q^{q−H}R^{r−H} multiplied by R. So VL_t is a null form (its vertex sum is 0), all exponents are non-negative, u+v ≤ H, and Σ_uβ(u,0) = 0 (for p = 0 the contributions of (q,0) and (r,0) cancel). So L satisfies the hypotheses of Proposition 2.6 of [A], and its multipliers are positive factors times
   𝒫(X_l,e), 𝒫(X,e) = Σ_{u+v≥2}β(u,v)r(u+v)∏_{j<v}|a_j|²·η^{−1}Im∏_{j=v}^{u−1}a_j, (2.10) of [A].
-The triples have p ≤ 3 and q in a sparse set that grows geometrically (ratio about 1.4), so their number grows only like log H.
+The triples have p ≤ 4 and q in a sparse set that grows geometrically (ratio 1.25 to 1.4), so their number grows only like log H.
 
-**Criterion.** If all coefficients of 𝒫(X_{l₀}+X′,e) as a polynomial in X′ and e are ≥ 0 and its constant term is > 0, then 𝒫(X_l,e) > 0 for all l ≥ l₀ and e ≥ 0 (X_l is increasing in l ≥ 0 and X_l ≥ X_{l₀}). For l < l₀ it is enough that all coefficients of e ↦ 𝒫(X_l,e) are ≥ 0 and the constant term is > 0.
+**Criterion.** Let k ≥ 0 and c > 0 be integers. If all coefficients of (X′+e+c)^k𝒫(X_{l₀}+X′,e) as a polynomial in X′ and e are ≥ 0 and its constant term is > 0, then 𝒫(X_l,e) > 0 for all l ≥ l₀ and e ≥ 0, because X_l is increasing in l ≥ 0. For l < l₀ it is enough that all coefficients of (e+c)^k𝒫(X_l,e) are ≥ 0 and the constant term is > 0.
 
-**Proof of Theorem 7.** `code_A3/verify_strip.py` reads (s₁, d₁, l₀, κ_t) from `code_A3/certificates_strip.json` and checks, with integers and rational numbers only: the conditions on β; the vertex sum VL = 2(s₁−1)p_{s₁} as an identity between Laurent polynomials; and the criterion. By Proposition 2.6 of [A], (s₁,d₁) is positive. (i) and (ii) are Theorem 3 of [A] with j = s₁−s ≥ 1, j ≤ d₁−d. ∎
+**Proof of Theorem 7.** `code_A3/verify_strip.py` reads (s₁, d₁, l₀, k, c, κ_t) from `code_A3/certificates_strip.json` and checks, with integers and rational numbers only: the conditions on β; the vertex sum VL = 2(s₁−1)p_{s₁} as an identity between Laurent polynomials; and the criterion. By Proposition 2.6 of [A], (s₁,d₁) is positive. (i) and (ii) are Theorem 3 of [A] with j = s₁−s ≥ 1, j ≤ d₁−d. ∎
 
 ---
 

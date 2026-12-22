@@ -1,12 +1,12 @@
-disc check: avg of -log|y-0.30| = 0.453711, exact 0.455000
+disc check: avg of -log|y-0.30| = 0.455006, exact 0.455000
 disc check: avg of -log|y-0.97| = 0.029548, exact 0.029550
 disc check: avg of -log|y-1.03| = -0.029559, exact -0.029559
 disc check: avg of -log|y-2.00| = -0.693147, exact -0.693147
-x^4+y^4<=1  v~(1, 0)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 4.56 / 0.78 (374 charges);  lam=0.0500: 4.81 / 4.31 (382 charges);  lam=0.0250: 5.02 / 5.73 (382 charges);  lam=0.0125: 5.16 / 1.89 (383 charges)
-x^4+y^4<=1  v~(1, 1)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 6.05 / 0.10 (364 charges);  lam=0.0500: 6.41 / 3.70 (382 charges);  lam=0.0250: 6.69 / 3.61 (382 charges);  lam=0.0125: 6.86 / 3.15 (383 charges)
-square      v~(1, 0)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 6.30 / 0.35 (382 charges);  lam=0.0500: 7.78 / 2.35 (382 charges);  lam=0.0250: 9.56 / 1.74 (383 charges);  lam=0.0125: 11.28 / 0.62 (383 charges)
-square      v~(1, 1)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 10.12 / 0.00 (375 charges);  lam=0.0500: 12.45 / 0.48 (382 charges);  lam=0.0250: 15.36 / 1.56 (360 charges);  lam=0.0125: 18.30 / 0.61 (383 charges)
+x^4+y^4<=1  v~(1, 0)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 4.56 / 4.56 (66 charges, kkt 9e-17);  lam=0.0500: 4.81 / 4.81 (39 charges, kkt 9e-17);  lam=0.0250: 5.02 / 5.02 (44 charges, kkt 7e-16);  lam=0.0125: 5.16 / 5.16 (38 charges, kkt 7e-16)
+x^4+y^4<=1  v~(1, 1)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 6.05 / 6.05 (48 charges, kkt 1e-16);  lam=0.0500: 6.41 / 6.41 (50 charges, kkt 1e-16);  lam=0.0250: 6.69 / 6.69 (43 charges, kkt 9e-17);  lam=0.0125: 6.86 / 6.86 (33 charges, kkt 2e-16)
+square      v~(1, 0)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 6.30 / 6.33 (63 charges, kkt 4e-16);  lam=0.0500: 7.78 / 7.81 (49 charges, kkt 7e-17);  lam=0.0250: 9.56 / 9.64 (48 charges, kkt 5e-16);  lam=0.0125: 11.28 / 11.56 (32 charges, kkt 7e-16)
+square      v~(1, 1)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 10.12 / 10.16 (66 charges, kkt 2e-16);  lam=0.0500: 12.45 / 12.51 (51 charges, kkt 8e-17);  lam=0.0250: 15.36 / 15.42 (57 charges, kkt 6e-16);  lam=0.0125: 18.30 / 18.60 (48 charges, kkt 3e-17)
 
-real	2m52.991s
-user	0m59.851s
-sys	0m12.550s
+real	5m30.811s
+user	1m11.544s
+sys	0m40.403s

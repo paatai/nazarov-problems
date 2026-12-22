@@ -72,7 +72,7 @@ Nazarov's form of Tur\'an's lemma \cite[Theorem~1.5]{Na93} states that
 \end{equation}
 with an absolute constant $A$; $A=316$ is admissible. With $F=I\setminus E$ this gives \eqref{eq:Q} with $B(x)=\log\frac A{1-x}$, which does not tend to $0$. Limits of sums in $\cE_n$ with frequencies tending to $0$ are polynomials, and Chebyshev polynomials show that every admissible $B$ satisfies $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}\ge2\sqrt x$; see \cite[Theorem~B]{Iv1}.
 
-If $E$ is an interval, then the question has a positive answer with $B(x)$ of order $\sqrt x$. This is contained in an extrapolation theorem of Hal\'asz from 1983 \cite[Theorem~1]{Hal}, which we recall in Theorem~\ref{thm:halasz}. For real frequencies, Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent, and an unrefereed preprint of Zhang \cite{Zh} contains another proof. For sums $f(t)=a_0+\sum_{j=1}^na_je^{\lambda_jt}$ with real $a_j$ and real exponents $\lambda_j$, Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} proved the two-sided inequality $|f(0)|\le e^{cn|X|}\nrm f{[-1,1]\setminus X}$ for all measurable $X\subset[-1,1]$ with $|X|\le\frac12$, with an absolute constant $c$; their proof uses that the exponents are real. On the unit circle, Nazarov's complete version of Tur\'an's lemma \cite{Na00} states, for trigonometric polynomials with $n$ terms and $L^q$ norms with $q\le2$, a bound whose exponent is linear in the measure of the exceptional set. Friedland and Yomdin \cite{FY} replaced the measure of $F$ in \eqref{eq:TN} by a larger quantity, which can be positive for finite sets; the constant $A$ remains in the base. For further literature see \cite[Section~1.6]{Iv1}.
+If $E$ is an interval, then the question has a positive answer with $B(x)$ of order $\sqrt x$. This is contained in an extrapolation theorem of Hal\'asz from 1983 \cite[Theorem~1]{Hal}, which we recall in Theorem~\ref{thm:halasz}. For real frequencies, Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent, and a recent preprint of Zhang \cite[Theorem~1.1]{Zh} contains another proof. For sums $f(t)=a_0+\sum_{j=1}^na_je^{\lambda_jt}$ with real $a_j$ and real exponents $\lambda_j$, Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} proved the two-sided inequality $|f(0)|\le e^{cn|X|}\nrm f{[-1,1]\setminus X}$ for all measurable $X\subset[-1,1]$ with $|X|\le\frac12$, with an absolute constant $c$; their proof uses that the exponents are real. On the unit circle, Nazarov's complete version of Tur\'an's lemma \cite{Na00} states, for trigonometric polynomials with $n$ terms and $L^q$ norms with $q\le2$, a bound whose exponent is linear in the measure of the exceptional set. Friedland and Yomdin \cite{FY} replaced $|F|$ in \eqref{eq:TN} by a quantity that is at least $|F|$ and can be positive for finite sets; the constant $A$ in the base remains. For further literature see \cite[Section~1.6]{Iv1}.
 
 For arbitrary real frequencies, \cite{Iv1} shows among other things that Problem~Q holds on the class of pairs with $\Lambda(P)|E|\le\varphi(n)$ for every fixed $\varphi(n)=o(n)$ (\cite[Corollary~3.2]{Iv1}, a consequence of \cite[Theorem~A]{Iv1}), on classes of sums whose frequencies form a bounded number of polynomial-like clusters or a dense progression of clusters of size $o(n)$, and on the class of pairs for which $E$ is a union of at most $m$ intervals, with $m$ fixed and $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ (\cite[Proposition~10.3]{Iv1}). For exceptional sets in the middle of $I$, a linear rate is known \cite{Iv2}; see Remark~\ref{rem:middle}.
 
@@ -100,51 +100,60 @@ So the question concerns the value of a sum at the centre of an interval, where 
 \begin{theorem}\label{thm:nbhd}
 There is an absolute constant $C$ with the following property. Let $n\ge1$, $P\in\cE_n$ and let $E\subset I$ be measurable. If $0<\delta\le r\le\frac14$ and $|E_\delta|\le\frac r{32}$, then
 \begin{equation}\label{eq:nbhd}
-\nrm PI\ \le\ C\,n^{5/2}\Bigl(\frac r\delta\Bigr)^{1/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{C\,|E|}\delta\Bigr)n\Bigr\}\nrm P{I\setminus E}.
+\nrm PI\ \le\ C\,n^{7/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{C\,|E|}\delta\Bigr)n\Bigr\}\nrm P{I\setminus E}.
 \end{equation}
 \end{theorem}
 
-The bound is useful if $E$ is sparse at the scale $\delta$, that is, if $|E|$ is much smaller than $\delta$ while $E_\delta$ still has small measure. There is no assumption on the frequencies.
+The bound is useful if $E$ is sparse at the scale $\delta$, that is, if $|E|$ is much smaller than $\delta$ while $E_\delta$ still has small measure. There is no assumption on the frequencies. Proposition~\ref{prop:local} is a local form of this theorem, without the loss $6\sqrt{2r}$ at the ends. We can eliminate $r$ and state the result in terms of the number
+\[
+\theta(E)=\inf_{\delta>0}\Bigl(|E_\delta|^{1/2}+\frac{|E|}\delta\Bigr).
+\]
 
 \begin{corollary}\label{cor:oneparam}
-There is an absolute constant $C$ such that, for all $n\ge2$, $P\in\cE_n$, all non-empty measurable $E\subset I$ and all $\delta\in(0,\frac14]$ with $|E_\delta|\le\frac1{128}$,
+There is an absolute constant $C$ such that
 \begin{equation}\label{eq:oneparam}
-\nrm PI\ \le\ \Bigl(\frac n\delta\Bigr)^C\exp\Bigl\{C\Bigl(|E_\delta|^{1/2}+\frac{|E|}\delta\Bigr)n\Bigr\}\nrm P{I\setminus E}.
+\nrm PI\ \le\ C\,n^{7/2}e^{C\theta(E)n}\,\nrm P{I\setminus E}
 \end{equation}
-Consequently, let $\mathcal K$ be a class of pairs $(P,E)$ for which one can choose numbers $\delta(E)\in(0,\frac14]$ with
+for all $n\ge1$, all $P\in\cE_n$ and all non-empty measurable $E\subset I$ with $|E|\le\frac12$. Consequently, if $\mathcal K$ is a class of pairs $(P,E)$ with
 \[
-\omega(x)=\sup\Bigl\{|E_{\delta(E)}|^{1/2}+\frac{|E|}{\delta(E)}\ :\ (P,E)\in\mathcal K,\ 0<|E|\le x\Bigr\}\longrightarrow0\qquad(x\to0).
+\omega(x)=\sup\{\theta(E):\ (P,E)\in\mathcal K,\ 0<|E|\le x\}\longrightarrow0\qquad(x\to0),
 \]
-Then Problem~Q holds on $\mathcal K$, with $B(x)=C\omega(x)$ and $\eps_n=C\log(n+1)$ for an absolute constant $C$.
+then Problem~Q holds on $\mathcal K$, with $B(x)=C\omega(x)$ and $\eps_n=\log(Cn^{7/2})$.
 \end{corollary}
 
-For example, let $G\subset I$ be a compact set of measure zero, and let $\psi\colon(0,1]\to(0,\frac14]$ be non-decreasing with $\psi(x)\to0$ as $x\to0$. Then Problem~Q holds on the class of all pairs $(P,E)$ such that $E\subset G_{\delta}$ and $|E|\le\delta^{3/2}$ for some $\delta\le\psi(|E|)$. There is no condition on the number of components of $E$.
+The number $\theta(E)$ is small if and only if $E$ can be covered by $m$ intervals of small total length $\ell$ such that $m|E|$ is much smaller than $\ell$. More precisely,
+\begin{equation}\label{eq:cover}
+\inf\Bigl(\ell^{1/2}+\frac{m|E|}\ell\Bigr)\ \le\ \theta(E)\ \le\ 2\inf\Bigl(\ell^{1/2}+\frac{m|E|}\ell\Bigr),
+\end{equation}
+where the infima are taken over all $m\ge1$ and $\ell>0$ such that $E$ is contained in a union of $m$ intervals of total length $\ell$. For example, let $G\subset I$ be a compact set of measure zero, and let $\psi\colon(0,1]\to(0,1]$ be non-decreasing with $\psi(x)\to0$ as $x\to0$. Then Problem~Q holds on the class of all pairs $(P,E)$ such that $E\subset G_{\delta}$ and $|E|\le\delta^{3/2}$ for some $\delta\le\psi(|E|)$. There is no condition on the number of components of $E$.
 
 \begin{corollary}\label{cor:intervals}
-There are absolute constants $c>0$ and $C$ such that, for all $n,m\ge1$, $P\in\cE_n$ and all sets $E\subset I$ that are unions of at most $m$ intervals with $m|E|\le c$,
+There is an absolute constant $C$ such that, for all $n,m\ge1$, all $P\in\cE_n$ and all sets $E\subset I$ with $|E|\le\frac12$ that are unions of at most $m$ intervals,
 \begin{equation}\label{eq:intervals}
-\nrm PI\ \le\ C\,n^{5/2}m^{1/2}e^{C(m|E|)^{1/3}n}\,\nrm P{I\setminus E}.
+\nrm PI\ \le\ C\,n^{7/2}e^{C(m|E|)^{1/3}n}\,\nrm P{I\setminus E}.
 \end{equation}
 Consequently, if $\varphi\colon[1,\infty)\to[1,\infty)$ satisfies $\varphi(t)/t\to0$ as $t\to\infty$, then Problem~Q holds on the class of pairs for which $E$ is a union of at most $\varphi(1/|E|)$ intervals.
 \end{corollary}
 
-The rate in \eqref{eq:intervals} depends on $m|E|$ only. For a fixed number $m\ge2$ of intervals it improves the rate $6\sqrt3\,(4|E|)^{1/(2m)}$ of \cite[Proposition~10.3]{Iv1} for small $|E|$; for one interval, Theorem~\ref{thm:halasz} gives the better rate $O(|E|^{1/2})$ \cite[Proposition~10.2]{Iv1}.
+The bound depends on $m$ only through $m|E|$. For a fixed number $m\ge2$ of intervals it improves the rate $6\sqrt3\,(4|E|)^{1/(2m)}$ of \cite[Proposition~10.3]{Iv1} for small $|E|$; for one interval, Theorem~\ref{thm:halasz} gives the better rate $O(|E|^{1/2})$ \cite[Proposition~10.2]{Iv1}.
 
 For arbitrary measurable sets we have the following result, which uses the local bound \cite[Theorem~A]{Iv1} (Theorem~\ref{thm:local} below).
 
 \begin{theorem}\label{thm:spread}
-There are absolute constants $c>0$ and $C$ with the following property. Let $n\ge2$, $P\in\cE_n$, let $E\subset I$ be measurable with $0<|E|\le c$, and let $\tau=\Lambda(P)|E|^2/n$. If $\tau\le c$, then
+There is an absolute constant $C$ such that, for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $0<|E|\le\frac12$,
 \begin{equation}\label{eq:spread}
-\nrm PI\ \le\ C\,n^{5/2}|E|^{-1/2}\exp\bigl\{C\max\{|E|^{1/6},\tau^{1/12}\}\,n\bigr\}\nrm P{I\setminus E}.
+\nrm PI\ \le\ C\,n^{7/2}\exp\bigl\{C\max\{|E|^{1/6},\tau^{1/12}\}\,n\bigr\}\nrm P{I\setminus E},\qquad\tau=\frac{\Lambda(P)|E|^2}n .
 \end{equation}
 \end{theorem}
 
-\begin{corollary}\label{cor:spread}
-There are absolute constants $c>0$ and $C$ such that for every $\varphi\colon\mathbb N\to[0,\infty)$ with $\varphi(n)=o(n)$ there are $\eps_n\ge0$ with $\eps_n=o(n)$ such that
+This is non-trivial if $|E|$ is small and $\Lambda(P)|E|^2$ is much smaller than $n$. If $\varphi\colon\mathbb N\to[0,\infty)$ satisfies $\varphi(n)=o(n)$, then for $\Lambda(P)|E|^2\le\varphi(n)$ the right side of \eqref{eq:spread} is at most
 \[
-\nrm PI\le e^{C|E|^{1/6}n+\eps_n}\nrm P{I\setminus E}
+e^{C|E|^{1/6}n+\eps_n}\nrm P{I\setminus E},\qquad\eps_n=\log(Cn^{7/2})+C\Bigl(\frac{\varphi(n)}n\Bigr)^{1/12}n=o(n).
 \]
-for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $0<|E|\le c$ and $\Lambda(P)|E|^2\le\varphi(n)$. So Problem~Q holds on the class of pairs with $\Lambda(P)|E|^2\le\varphi(n)$.
+This proves the following corollary.
+
+\begin{corollary}\label{cor:spread}
+Let $\varphi\colon\mathbb N\to[0,\infty)$ with $\varphi(n)=o(n)$. Then Problem~Q holds on the class of pairs with $\Lambda(P)|E|^2\le\varphi(n)$, with $B(x)=Cx^{1/6}$ and an absolute constant $C$.
 \end{corollary}
 
 In \cite[Corollary~3.2]{Iv1} the condition is $\Lambda(P)|E|\le\varphi(n)$. We did not try to find the best exponents in \eqref{eq:intervals} and \eqref{eq:spread}.
@@ -168,9 +177,9 @@ Then $|S_\delta|>\frac r{32}$ for all $\delta\in[L|E|,r]$.
 \end{enumerate}
 \end{theorem}
 
-The set $S$ consists of the points near which $E$ has density larger than $\eta$ at the scale $h$, which is about $n/\Lambda(P)$ and, by (a), much smaller than $|E|$. Points of $S$ in different components of $S_{\eta h/4}$ have distance at least $\frac{\eta h}2$. So, by (b) and (c), in a family of counterexamples with rate $c_0$ and $|E|\to0$ the set $E$ must be dense near at least a constant times $|E|^{-1}$ points at mutual distance at least $\frac{\eta h}2$, and these points must be spread over $I$ so widely that all $\delta$-neighbourhoods of $S$ with $L|E|\le\delta\le r$ have measure bounded from below. Remark~\ref{rem:localdust} adds a local statement: around a point where $|P|$ is maximal, the set $E$ itself is spread out in this way at every scale.
+The set $S$ consists of the points near which $E$ has density larger than $\eta$ at the scale $h$, which is about $n/\Lambda(P)$ and, by (a), much smaller than $|E|$. Points of $S$ in different components of $S_{\eta h/4}$ have distance at least $\frac{\eta h}2$. So, by (b) and (c), in a family of counterexamples with rate $c_0$ the set $E$ must be dense near at least a constant times $|E|^{-1}$ points at mutual distance at least $\frac{\eta h}2$, and these points must be spread over $I$ so widely that all $\delta$-neighbourhoods of $S$ with $L|E|\le\delta\le r$ have measure bounded from below. Remark~\ref{rem:localdust} adds a local statement: around a maximum point of $|P|$ over $[r,1-r]$, the set $E$ itself is spread out in this way at every scale.
 
-For quadratic and Cantor-type frequency sets, which are named in \cite[Section~1.5]{Iv1} as open cases, $\Lambda(P)/n$ tends to infinity with $n$. For them Theorem~\ref{thm:spread} covers only the sets with $|E|=o((n/\Lambda(P))^{1/2})$, for example with $|E|=o(n^{-1/2})$ for the frequencies $k(k+1)/2$, $0\le k<n$. For small fixed $|E|$ the question remains open for these frequencies.
+For quadratic and Cantor-type frequency sets, which are named in \cite[Section~1.5]{Iv1} as open cases, $\Lambda(P)/n$ tends to infinity with $n$. For them Theorem~\ref{thm:spread} covers only the sets with $|E|=o((n/\Lambda(P))^{1/2})$, for example with $|E|=o(n^{-1/2})$ for the frequencies $k(k+1)/2$, $0\le k<n$. For small fixed $|E|$ the question remains open for these frequency sets.
 
 As far as we know, Theorems~\ref{thm:nbhd}, \ref{thm:spread} and~\ref{thm:constraints} and Corollaries~\ref{cor:oneparam}--\ref{cor:spread} are new. Proposition~\ref{prop:central} is an elementary combination of the theorem of Hal\'asz with a change of variables, and the lattice inequality (Proposition~\ref{prop:lattice}) is from \cite{Iv2}; we include its proof.
 
@@ -181,7 +190,7 @@ As far as we know, Theorems~\ref{thm:nbhd}, \ref{thm:spread} and~\ref{thm:constr
 
 \emph{The spread.} At the scale $h=(n-1)/\Lambda(P)$ the sum behaves like a polynomial of degree $O(n)$, and \cite[Theorem~A]{Iv1} bounds $|P(t)|$ by $e^{O(\eta^{1/3}n)}\nrm P{I\setminus E}$ if $E$ has density at most $\eta$ in an interval of length $h$ around $t$. The remaining points form the set $S$ in \eqref{eq:S}. Its neighbourhood $S_{\eta h/4}$ is a union of $O(|E|/(\eta^2h)+1)$ intervals, so that $S_\delta$ is small for $\delta$ up to a constant times $\eta^2h/|E|$, and Theorem~\ref{thm:nbhd} applies to $S$ in place of $E$. The cost is about $|S|\Lambda(P)|E|/n\approx\Lambda(P)|E|^2/n$ per term, which leads to Theorem~\ref{thm:spread}. The same two steps give Theorem~\ref{thm:constraints}.
 
-Section~\ref{sec:tools} contains the tools, Section~\ref{sec:ends} the reduction to the centre, Section~\ref{sec:windows} the window estimate and the proofs of Theorem~\ref{thm:nbhd} and its corollaries, Section~\ref{sec:spread} the proofs of Theorem~\ref{thm:spread} and Corollary~\ref{cor:spread}, and Section~\ref{sec:constraints} the proof of Theorem~\ref{thm:constraints}. Section~\ref{sec:open} describes where the method stops and what remains open.
+Section~\ref{sec:tools} contains the tools, Section~\ref{sec:ends} the reduction to the centre, Section~\ref{sec:windows} the window estimate and the proofs of Theorem~\ref{thm:nbhd} and its corollaries, Section~\ref{sec:spread} the proof of Theorem~\ref{thm:spread}, and Section~\ref{sec:constraints} the proof of Theorem~\ref{thm:constraints}. Section~\ref{sec:open} describes where the method stops and what remains open.
 
 \section{Tools}\label{sec:tools}
 
@@ -214,11 +223,26 @@ u=\max\Bigl\{\sqrt x,\Bigl(\frac{\Lambda(P)|K|\,x}{n-1}\Bigr)^{1/3}\Bigr\}\le\fr
 
 In \cite{Iv1} this is stated for $K=I$; the general case follows by an affine change of variables, which multiplies the spread by $|K|$.
 
-\begin{theorem}[Borwein and Erd\'elyi {\cite{BE06}}, see {\cite[Lemma~12.5]{Er}}]\label{thm:nik}
-Let $f(t)=\sum_{j=1}^na_je^{\lambda_jt}$ with $a_j,\lambda_j\in\CC$. Then $|f(y)|^2\le\frac n\rho\int_{y-\rho}^{y+\rho}|f(t)|^2\dd t$ for all $y\in\R$ and $\rho>0$.
+\begin{theorem}[Erd\'elyi {\cite[Theorem~2.1.3]{Er}}]\label{thm:nik}
+$\nrm PI\le\frac{\pi n}2\bigl(\int_I|P(t)|^2\dd t\bigr)^{1/2}$ for all $n\ge1$ and $P\in\cE_n$.
 \end{theorem}
 
-We recall the short proof. Let $V$ be the span of the functions $e^{\lambda_jt}$, let $d\le n$ be its dimension, and for a compact interval $K$ of positive length let $k_K(y)=\max\{|g(y)|^2:g\in V,\ \int_K|g|^2\le1\}$. Then $k_K=\sum_i|\psi_i|^2$ for every orthonormal basis $\psi_1,\dots,\psi_d$ of $V$ in $L^2(K)$, so $\int_Kk_K=d$. If $K'\subset K$, then $k_K\le k_{K'}$. Since $V$ is invariant under translations, $k_{[y-\rho,y+\rho]}(y)\le k_{[y-z,y-z+\rho]}(y)=k_{[0,\rho]}(z)$ for $0\le z\le\rho$, and integration over $z$ gives $\rho\,k_{[y-\rho,y+\rho]}(y)\le d\le n$.
+This is Theorem~2.3 in the preprint version of \cite{Er}; the proof uses an inequality of Denisov. See also \cite[Lemma~2.11]{Iv1}. The following lemma gives a crude bound for all sets of measure at most $\frac12$, and a good bound for very small sets.
+
+\begin{lemma}\label{lem:tiny}
+Let $n\ge1$, $P\in\cE_n$ and let $E\subset I$ be measurable.
+\begin{enumerate}
+\item[(i)] If $|E|\le\frac12$, then $\nrm PI\le e^{C_0n}\nrm P{I\setminus E}$ with $C_0=\log(2A)$, where $A$ is the constant in \eqref{eq:TN}.
+\item[(ii)] If $|E|\le\frac2{\pi^2n^2}$, then $\nrm PI\le\frac{\pi n}{\sqrt2}\nrm P{I\setminus E}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (i) is \eqref{eq:TN} with $F=I\setminus E$. For (ii), Theorem~\ref{thm:nik} gives
+\[
+\nrm PI^2\le\frac{\pi^2n^2}4\bigl(\nrm P{I\setminus E}^2+|E|\,\nrm PI^2\bigr)\le\frac{\pi^2n^2}4\nrm P{I\setminus E}^2+\frac12\nrm PI^2 .\qedhere
+\]
+\end{proof}
 
 \subsection{A lattice inequality with holes}\label{sec:lattice}
 
@@ -280,31 +304,17 @@ Let $t_*\in I$ with $|P(t_*)|=\nrm PI$. If $t_*\in[r,1-r]$, then $\nrm PI=|P(s)|
 \begin{proof}[Proof of Proposition~\ref{prop:central}]
 Suppose that \eqref{eq:central} holds, and let $0<|E|\le\frac1{16}$. Put $r=|E|^{1/2}\le\frac14$ and take $s$ from Lemma~\ref{lem:ends}. Let $f(x)=P(s+rx)$ and $X=\{x\in[-1,1]:s+rx\in E\}$. Then $|X|\le|E|/r=|E|^{1/2}\le1$, and $s+rx\in I$ for $|x|\le1$, so $\nrm f{[-1,1]\setminus X}\le\nrm P{I\setminus E}$. By \eqref{eq:central}, $|P(s)|=|f(0)|\le\exp\{B_c(|E|^{1/2})n+\eps_n\}\nrm P{I\setminus E}$. Since $\sqrt{2r}=\sqrt2\,|E|^{1/4}$, Lemma~\ref{lem:ends} gives \eqref{eq:centralQ}. So Problem~Q has a positive answer, with $x_0=\frac1{16}$, $B(x)=6\sqrt2\,x^{1/4}+B_c(x^{1/2})$ and $\eps_n+\log(30n^2)$ in place of $\eps_n$.
 
-Conversely, let $x_0$, $B$ and $\eps_n$ be as in Problem~Q. We may decrease $x_0$ so that $B\le1$ on $(0,x_0)$. Put $B_c(0)=0$, $B_c(x)=\sup_{0<y\le x/2}B(y)$ if $0<x<2x_0$, and $B_c(x)=\max\{1,\log(2A)\}$ if $2x_0\le x\le1$, where $A$ is the constant in \eqref{eq:TN}. Then $B_c$ is non-decreasing, and $B_c(x)\to0$ as $x\to0$. Let $f\in\cE_n$ and $X\subset[-1,1]$ be measurable with $|X|\le1$. If $|X|=0$, then $|f(0)|\le\nrm f{[-1,1]\setminus X}$ by continuity. If $0<|X|<2x_0$, let $P(t)=f(2t-1)$ and $E=\{t\in I:2t-1\in X\}$; then $P\in\cE_n$, $|E|=|X|/2<x_0$, and \eqref{eq:Q} gives \eqref{eq:central}. If $2x_0\le|X|\le1$, then \eqref{eq:TN}, applied to $P$ and $I\setminus E$ with $|I\setminus E|\ge\frac12$, gives $|f(0)|\le(2A)^{n-1}\nrm f{[-1,1]\setminus X}$.
-\end{proof}
-
-\begin{lemma}[very small sets]\label{lem:tiny}
-There are absolute constants $c_1>0$ and $C$ such that $\nrm PI\le C\,n^{5/2}\nrm P{I\setminus E}$ for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $|E|\le c_1n^{-7}$.
-\end{lemma}
-
-\begin{proof}
-Let $n\ge2$ and $r=n^{-2}\le\frac14$, and take $s$ from Lemma~\ref{lem:ends}; so $\nrm PI\le30n^2e^{6\sqrt2}|P(s)|$. Since $[s-r,s+r]\subset I$, Theorem~\ref{thm:nik} with $\rho=r$ gives
-\[
-|P(s)|^2\le\frac nr\int_{s-r}^{s+r}|P|^2\le n^3\bigl(2r\,\nrm P{I\setminus E}^2+|E|\,\nrm PI^2\bigr)=2n\,\nrm P{I\setminus E}^2+n^3|E|\,\nrm PI^2 .
-\]
-Hence
-\[
-\nrm PI^2\le900\,e^{12\sqrt2}n^4\bigl(2n\nrm P{I\setminus E}^2+n^3|E|\,\nrm PI^2\bigr).
-\]
-If $900\,e^{12\sqrt2}n^7|E|\le\frac12$, then $\nrm PI^2\le3600\,e^{12\sqrt2}n^5\nrm P{I\setminus E}^2$.
+Conversely, let $x_0$, $B$ and $\eps_n$ be as in Problem~Q. We may decrease $x_0$ so that $B\le1$ on $(0,x_0)$. Put $B_c(0)=0$, $B_c(x)=\sup_{0<y\le x/2}B(y)$ if $0<x<2x_0$, and $B_c(x)=\max\{1,C_0\}$ if $2x_0\le x\le1$, where $C_0$ is the constant in Lemma~\ref{lem:tiny}(i). Then $B_c$ is non-decreasing, and $B_c(x)\to0$ as $x\to0$. Let $f\in\cE_n$ and $X\subset[-1,1]$ be measurable with $|X|\le1$. If $|X|=0$, then $|f(0)|\le\nrm f{[-1,1]\setminus X}$ by continuity. If $|X|>0$, let $P(t)=f(2t-1)$ and $E=\{t\in I:2t-1\in X\}$; then $P\in\cE_n$ and $|E|=|X|/2\le\frac12$. If $|X|<2x_0$, then $|E|<x_0$, and \eqref{eq:Q} gives \eqref{eq:central}. If $|X|\ge2x_0$, then Lemma~\ref{lem:tiny}(i) gives \eqref{eq:central}.
 \end{proof}
 
 \section{Windows: proof of Theorem~\ref{thm:nbhd}}\label{sec:windows}
 
 \subsection{The window estimate}
 
+In this subsection and in \eqref{eq:local} the exponents may be arbitrary complex numbers.
+
 \begin{lemma}\label{lem:window}
-Let $n\ge1$, $P\in\cE_n$, $s\in\R$ and $w>0$, and put $W=[s-w,s+w]$ and $A_w(s)=\{y\in\R:\frac34w\le|y-s|\le w\}$. Let $X\subset\R$ be measurable, let $N\ge16n$ be an integer, and let $\eps=8n/N$. If
+Let $n\ge1$, let $P(t)=\sum_{k=1}^nc_ke^{\lambda_kt}$ with $c_k,\lambda_k\in\CC$, let $s\in\R$ and $w>0$, and put $W=[s-w,s+w]$ and $A_w(s)=\{y\in\R:\frac34w\le|y-s|\le w\}$. Let $X\subset\R$ be measurable, let $N\ge16n$ be an integer, and let $\eps=8n/N$. If
 \begin{equation}\label{eq:outer}
 |X_{2\eps w}\cap A_w(s)|\le\frac w{16},
 \end{equation}
@@ -319,7 +329,7 @@ Since $|A_w(s)|=\frac w2$, \eqref{eq:outer} implies that $A_w(s)\setminus X\ne\e
 \[
 F=\{y\in[0,1]:\ s+wy\in X\ \text{or}\ s-wy\in X\}.
 \]
-Then $|F|\le\xi$. For $\sigma\in[\frac34,1]$ let $f_\sigma(x)=P(s+w\sigma x)$, a sum in $\cE_n$, and $J_\sigma=\{1\le k\le N:\sigma k/N\in F\}$. So $k\in J_\sigma$ if and only if at least one of the points $s+w\sigma k/N$ and $s-w\sigma k/N$ lies in $X$. We choose $\sigma$ at random, uniformly distributed on $[\frac34,1]$, and denote probability and expectation by $\mathbf P$ and $\mathbf E$.
+Then $|F|\le\xi$. For $\sigma\in[\frac34,1]$ let $f_\sigma(x)=P(s+w\sigma x)$, which is a sum of $n$ exponentials, and $J_\sigma=\{1\le k\le N:\sigma k/N\in F\}$. So $k\in J_\sigma$ if and only if at least one of the points $s+w\sigma k/N$ and $s-w\sigma k/N$ lies in $X$. We choose $\sigma$ at random, uniformly distributed on $[\frac34,1]$, and denote probability and expectation by $\mathbf P$ and $\mathbf E$.
 
 \emph{(i) The number of holes.} If $k\ge3$, then
 \[
@@ -349,9 +359,13 @@ with an absolute constant $C$. Indeed, it suffices to bound $|P(s)|$ for $s\in M
 
 \subsection{A local form of Theorem~\ref{thm:nbhd}}
 \begin{proposition}\label{prop:local}
-There is an absolute constant $C$ with the following property. Let $n\ge1$, $P\in\cE_n$, $s\in\R$ and $0<\delta\le\rho$, let $V=[s-\rho,s+\rho]$, and let $X\subset\R$ be measurable with $|X_\delta\cap V|\le\frac\rho{32}$. Then
+There is an absolute constant $C$ with the following property. Let $n\ge1$, let $P(t)=\sum_{k=1}^nc_ke^{\lambda_kt}$ with $c_k,\lambda_k\in\CC$, let $s\in\R$ and $0<\delta\le\rho$, let $V=[s-\rho,s+\rho]$, and let $X\subset\R$ be measurable with $|X_\delta\cap V|\le\frac\rho{32}$. Then
 \begin{equation}\label{eq:local}
 |P(s)|\ \le\ C\Bigl(\frac{n\rho}\delta\Bigr)^{1/2}e^{C\,n|X\cap V|/\delta}\,\nrm P{V\setminus X}.
+\end{equation}
+If the exponents $\lambda_k$ are purely imaginary, that is, if $P\in\cE_n$, then also
+\begin{equation}\label{eq:localreal}
+|P(s)|\ \le\ C\,n^{3/2}e^{C\,n|X\cap V|/\delta}\,\nrm P{V\setminus X}.
 \end{equation}
 \end{proposition}
 
@@ -364,39 +378,43 @@ Let $N=\lceil16n\rho/\delta\rceil$ and $\eps=8n/N$. Since $\delta\le\rho$, we ha
 \]
 and there is $w\in[\frac\rho2,\rho]$ with $|X_\delta\cap A_w(s)|\le\frac\rho{48}\le\frac w{24}\le\frac w{16}$. Since $2\eps w\le2\eps\rho\le\delta$, we have $X_{2\eps w}\subset X_\delta$, and \eqref{eq:outer} holds.
 
-\emph{Conclusion.} The window $W=[s-w,s+w]$ is contained in $V$. By Lemma~\ref{lem:window}, $|P(s)|\le(128N)^{1/2}\beta^{8+16N|X\cap V|/w}\nrm P{V\setminus X}$. Since $w\ge\frac\rho2$, $N\le16n\rho/\delta+1$ and $|X\cap V|\le|X_\delta\cap V|\le\frac\rho{32}$,
+\emph{Proof of \eqref{eq:local}.} The window $W=[s-w,s+w]$ is contained in $V$. By Lemma~\ref{lem:window},
+\[
+|P(s)|\le(128N)^{1/2}\beta^{\,8+16N|X\cap V|/w}\,\nrm P{V\setminus X}.
+\]
+Since $w\ge\frac\rho2$, $N\le16n\rho/\delta+1$ and $|X\cap V|\le|X_\delta\cap V|\le\frac\rho{32}$,
 \[
 \frac{16N|X\cap V|}w\le\frac{32N|X\cap V|}\rho\le\frac{512\,n|X\cap V|}\delta+\frac{32|X\cap V|}\rho\le\frac{512\,n|X\cap V|}\delta+1 ,
 \]
 and $128N\le128\cdot17\,n\rho/\delta$, because $n\rho/\delta\ge1$. So $|P(s)|\le(2176\,n\rho/\delta)^{1/2}\beta^{9+512n|X\cap V|/\delta}\nrm P{V\setminus X}$, and \eqref{eq:local} follows.
+
+\emph{Proof of \eqref{eq:localreal}.} Let $P\in\cE_n$. An affine change of variables maps $V$ onto $I$, so Lemma~\ref{lem:tiny} holds for $V$ in place of $I$, if $|E|$ is replaced by $|X\cap V|/|V|$, where $|V|=2\rho$. This quotient is at most $\frac1{64}$. If it is at most $\frac2{\pi^2n^2}$, then \eqref{eq:localreal} follows from Lemma~\ref{lem:tiny}(ii). If $\delta<|X\cap V|$, then \eqref{eq:localreal} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge C_0$. In the remaining case $\delta\ge|X\cap V|>\frac{4\rho}{\pi^2n^2}$; so $\frac\rho\delta<\frac{\pi^2n^2}4$, and \eqref{eq:local} gives \eqref{eq:localreal}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:nbhd}]
-Let $s\in[r,1-r]$ be the point from Lemma~\ref{lem:ends}, and let $V=[s-r,s+r]$. Then $V\subset I$ and $|E_\delta\cap V|\le|E_\delta|\le\frac r{32}$. By Proposition~\ref{prop:local} with $\rho=r$ and $X=E$, $|P(s)|\le C(nr/\delta)^{1/2}e^{Cn|E|/\delta}\nrm P{I\setminus E}$, and Lemma~\ref{lem:ends} gives \eqref{eq:nbhd}.
+Let $s\in[r,1-r]$ be the point from Lemma~\ref{lem:ends}, and let $V=[s-r,s+r]$. Then $V\subset I$ and $|E_\delta\cap V|\le|E_\delta|\le\frac r{32}$. By \eqref{eq:localreal} with $\rho=r$ and $X=E$, $|P(s)|\le C\,n^{3/2}e^{Cn|E|/\delta}\nrm P{I\setminus E}$, and Lemma~\ref{lem:ends} gives \eqref{eq:nbhd}. With \eqref{eq:local} in place of \eqref{eq:localreal} we get the factor $n^{5/2}(r/\delta)^{1/2}$ in place of $n^{7/2}$.
 \end{proof}
 
 \subsection{Proofs of Corollaries~\ref{cor:oneparam} and~\ref{cor:intervals}}
 \begin{proof}[Proof of Corollary~\ref{cor:oneparam}]
-Put $r=\max\{32|E_\delta|,\delta\}\le\frac14$. Then $\delta\le r$ and $|E_\delta|\le\frac r{32}$, so Theorem~\ref{thm:nbhd} applies. For $y\in E$ the interval $(y-\delta,y+\delta)$ is contained in $E_\delta$; hence $|E_\delta|\ge2\delta$ and $\sqrt r\le\sqrt{32}\,|E_\delta|^{1/2}+\sqrt\delta\le7|E_\delta|^{1/2}$. Since $\frac r\delta\le\frac1{4\delta}$, \eqref{eq:oneparam} follows.
-
-For the second statement, let $x_0\in(0,1)$ be so small that $\omega(x_0)\le\frac1{12}$; then $|E_{\delta(E)}|\le\frac1{128}$ and $|E|\le\delta(E)$ for all $(P,E)\in\mathcal K$ with $0<|E|\le x_0$. Let $n\ge2$ and let $c_1$ be the constant in Lemma~\ref{lem:tiny}. If $|E|\le c_1n^{-7}$, then \eqref{eq:Q} follows from Lemma~\ref{lem:tiny}. If $|E|>c_1n^{-7}$, then $\delta(E)\ge c_1n^{-7}$, and \eqref{eq:oneparam} with $\delta=\delta(E)$ gives \eqref{eq:Q} with $B(x)=C\omega(x)$ and $\eps_n=C\log(n+1)$.
+Let $E\ne\emptyset$, $|E|\le\frac12$ and $\delta>0$. We show that
+\begin{equation}\label{eq:onedelta}
+\nrm PI\le C\,n^{7/2}\exp\Bigl\{C\Bigl(|E_\delta|^{1/2}+\frac{|E|}\delta\Bigr)n\Bigr\}\nrm P{I\setminus E}
+\end{equation}
+with an absolute constant $C$; then \eqref{eq:oneparam} follows. For $y\in E$ the interval $(y-\delta,y+\delta)$ is contained in $E_\delta$; hence $|E_\delta|\ge2\delta$. If $|E_\delta|>\frac1{128}$, then \eqref{eq:onedelta} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge12\,C_0$. Let $|E_\delta|\le\frac1{128}$, and put $r=\max\{32|E_\delta|,\delta\}$. Then $\delta\le r\le\frac14$ and $|E_\delta|\le\frac r{32}$, so Theorem~\ref{thm:nbhd} applies, and $\sqrt r\le\sqrt{32}\,|E_\delta|^{1/2}+\sqrt\delta\le7|E_\delta|^{1/2}$. This gives \eqref{eq:onedelta}. The statement on $\mathcal K$ follows from \eqref{eq:oneparam}, because $\theta(E)\le\omega(|E|)$ for $(P,E)\in\mathcal K$ with $|E|>0$.
 \end{proof}
 
-In the example after Corollary~\ref{cor:oneparam}, take for $\delta(E)$ the number $\delta$ given there. Then $E_{\delta(E)}\subset G_{2\delta(E)}\subset G_{2\psi(|E|)}$ and $|E|/\delta(E)\le\delta(E)^{1/2}\le\psi(|E|)^{1/2}$, so $\omega(x)\le|G_{2\psi(x)}|^{1/2}+\psi(x)^{1/2}$. This tends to $0$ as $x\to0$, because $G$ is compact and the sets $G_{2\delta}$ decrease to $G$ as $\delta\to0$, so that $|G_{2\delta}|\to|G|=0$.
+\begin{proof}[Proof of \eqref{eq:cover}]
+Let $E$ be contained in a union of $m$ intervals of total length $\ell>0$, and put $\delta=\ell/m$. Then $E_\delta$ is contained in the union of the $\delta$-neighbourhoods of these intervals. So $|E_\delta|\le\ell+2m\delta=3\ell$, and $\theta(E)\le(3\ell)^{1/2}+m|E|/\ell$. This gives the second inequality. Conversely, let $\delta>0$. Every component of $E_\delta$ has length at least $2\delta$; so the number $m$ of components is at most $|E_\delta|/(2\delta)$, and with $\ell=|E_\delta|$ we have $\ell^{1/2}+m|E|/\ell\le|E_\delta|^{1/2}+|E|/(2\delta)$. This gives the first inequality.
+\end{proof}
+
+In the example after \eqref{eq:cover} we have $E_\delta\subset G_{2\delta}\subset G_{2\psi(|E|)}$ and $|E|/\delta\le\delta^{1/2}\le\psi(|E|)^{1/2}$; so $\theta(E)\le|G_{2\psi(|E|)}|^{1/2}+\psi(|E|)^{1/2}$ and $\omega(x)\le|G_{2\psi(x)}|^{1/2}+\psi(x)^{1/2}$. This tends to $0$ as $x\to0$, because $G$ is compact and the sets $G_{2\delta}$ decrease to $G$ as $\delta\to0$, so that $|G_{2\delta}|\to|G|=0$.
 
 \begin{proof}[Proof of Corollary~\ref{cor:intervals}]
-We first show the following. If a measurable set $E\subset I$ is contained in a union of at most $m$ intervals of total length at most $\ell$, where $0<\ell\le2^{-8}$, then
-\begin{equation}\label{eq:cover}
-\nrm PI\ \le\ C\,n^{5/2}m^{1/2}\exp\Bigl\{C\Bigl(\ell^{1/2}+\frac{m|E|}\ell\Bigr)n\Bigr\}\nrm P{I\setminus E}\qquad(P\in\cE_n)
-\end{equation}
-with an absolute constant $C$. Put $r=64\ell\le\frac14$ and $\delta=\frac r{128m}\le r$. The set $E_\delta$ is contained in the union of the $\delta$-neighbourhoods of the $m$ intervals, so $|E_\delta|\le\ell+2m\delta=\frac r{64}+\frac r{64}=\frac r{32}$. In \eqref{eq:nbhd} we have $6\sqrt{2r}=48\sqrt2\,\ell^{1/2}$, $\frac{|E|}\delta=\frac{2m|E|}\ell$ and $(\frac r\delta)^{1/2}=(128m)^{1/2}$, and \eqref{eq:cover} follows.
-
-Now let $E$ be a union of at most $m$ intervals. If $|E|=0$, then $\nrm PI=\nrm P{I\setminus E}$ by continuity. Let $y=m|E|>0$, let $c=2^{-12}$, and suppose that $y\le c$. Then $\ell=y^{2/3}$ satisfies $|E|\le y\le\ell\le2^{-8}$, and \eqref{eq:cover} gives \eqref{eq:intervals}, because $\ell^{1/2}=m|E|/\ell=y^{1/3}$.
-
-For the second statement, let $x_0\in(0,1)$ be so small that $\varphi(t)\le ct$ for $t\ge\frac1{x_0}$. For a pair in the class with $0<|E|<x_0$, the number $m$ of intervals satisfies $m|E|\le\varphi(1/|E|)|E|\le c$ and $m\le|E|^{-1}$. If $|E|\le c_1n^{-7}$, we use Lemma~\ref{lem:tiny}. Otherwise $m^{1/2}\le c_1^{-1/2}n^{7/2}$, and \eqref{eq:intervals} gives \eqref{eq:Q} with $B(x)=C\sup_{0<y\le x}(y\,\varphi(1/y))^{1/3}$, which tends to $0$ as $x\to0$, and $\eps_n=C\log(n+1)$.
+Let $y=m|E|$. If $y=0$, then $\nrm PI=\nrm P{I\setminus E}$ by continuity. If $y>1$, then \eqref{eq:intervals} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge C_0$. Let $0<y\le1$, and put $\delta=y^{2/3}/m$. The set $E$ has at most $m$ components, and their total length is $|E|\le y$. So $|E_\delta|\le y+2m\delta\le3y^{2/3}$ and $|E|/\delta=y^{1/3}$; hence $\theta(E)\le3y^{1/3}$, and \eqref{eq:oneparam} gives \eqref{eq:intervals}. For the second statement, \eqref{eq:intervals} gives \eqref{eq:Q} with $B(x)=C\sup_{0<y\le x}(y\,\varphi(1/y))^{1/3}$, which tends to $0$ as $x\to0$, and $\eps_n=\log(Cn^{7/2})$.
 \end{proof}
 
-\section{The spread: proofs of Theorem~\ref{thm:spread} and Corollary~\ref{cor:spread}}\label{sec:spread}
+\section{The spread: proof of Theorem~\ref{thm:spread}}\label{sec:spread}
 
 \subsection{Dense spots}
 \begin{lemma}\label{lem:spots}
@@ -422,7 +440,7 @@ Let $z(t)=\min\{\max\{t,\frac h2\},1-\frac h2\}$ be the centre of $K_t$. The fun
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:spread}}
-We may assume that $c\le2^{-48}$. Put
+Let $n\ge2$. If $|E|>2^{-48}$ or $\tau>2^{-48}$, then $\max\{|E|^{1/6},\tau^{1/12}\}>2^{-8}$, and \eqref{eq:spread} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge2^8C_0$. So let $|E|\le2^{-48}$ and $\tau\le2^{-48}$. Put
 \begin{equation}\label{eq:reta}
 r=\max\{|E|^{1/3},\tau^{1/6}\}\le2^{-8},\qquad\eta=512\,r^{3/2}\le\frac18 ,\qquad K_*=\max\Bigl\{1,\frac{128\eta}r\Bigr\}\le2^{12}.
 \end{equation}
@@ -439,59 +457,50 @@ So $\nrm PI\le e^{116|E|^{1/3}n}\nrm P{I\setminus E}$, which is stronger than \e
 \]
 Since $|E|\le r^3$, we have $\frac{4|E|}\eta\le\frac{r^{3/2}}{128}\le\frac r{128}$. Moreover $\frac{\eta h}2\le\frac r{256}$ and $2\delta q\le\frac{16\delta|E|}{\eta^2h}+2\delta\le\frac r{128}+\frac r{128}$. So \eqref{eq:Sdelta} gives $|S_\delta|\le\frac{7r}{256}<\frac r{32}$. In particular $S\ne I$. Theorem~\ref{thm:nbhd}, applied to $P$ and $S$, and Lemma~\ref{lem:spots}(i) give
 \begin{equation}\label{eq:case2}
-\nrm PI\le C\,n^{5/2}\Bigl(\frac r\delta\Bigr)^{1/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{C|S|}\delta+7.2\,\eta^{1/3}\Bigr)n\Bigr\}\nrm P{I\setminus E}.
+\nrm PI\le C\,n^{7/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{C|S|}\delta+7.2\,\eta^{1/3}\Bigr)n\Bigr\}\nrm P{I\setminus E}.
 \end{equation}
-We estimate the terms, using $|S|\le2|E|/\eta$ and \eqref{eq:reta}. First, $6\sqrt{2r}+7.2\eta^{1/3}\le9r^{1/2}+57.6\,r^{1/2}$, and $r^{1/2}=\max\{|E|^{1/6},\tau^{1/12}\}$. Next,
+We estimate the exponent, using $|S|\le2|E|/\eta$ and \eqref{eq:reta}. First, $6\sqrt{2r}+7.2\,\eta^{1/3}\le9r^{1/2}+57.6\,r^{1/2}$, and $r^{1/2}=\max\{|E|^{1/6},\tau^{1/12}\}$. Next,
 \[
 \frac{|S|}\delta\le\frac{2|E|}\eta\Bigl(\frac{256}r+\frac{2048|E|}{\eta^2hr}\Bigr)=\frac{512|E|}{\eta r}+\frac{4096|E|^2}{\eta^3hr}.
 \]
-The first summand is $|E|r^{-5/2}\le|E|^{1/6}$. In the second we use $\frac1h=\frac{\Lambda(P)}{n-1}\le\frac{2\Lambda(P)}n$ and $\eta^3r=2^{27}r^{11/2}$; it is at most $2^{-14}\Lambda(P)|E|^2n^{-1}r^{-11/2}=2^{-14}\tau r^{-11/2}\le\tau^{1/12}$. Finally,
-\[
-\frac r\delta\le256+\frac{2048|E|}{\eta^2h}\le256+\frac{4096\,\Lambda(P)|E|}{\eta^2n}=256+\frac{4096\,\tau}{\eta^2|E|}\le256+\frac1{|E|}\le\frac{257}{|E|},
-\]
-because $\eta^2=2^{18}r^3\ge2^{18}\tau^{1/2}$ and $\tau\le1$. With these bounds, \eqref{eq:case2} gives \eqref{eq:spread}. \qed
-
-\begin{proof}[Proof of Corollary~\ref{cor:spread}]
-Let $c$ be the constant in Theorem~\ref{thm:spread} and $n\ge2$. If $\varphi(n)>cn$, which happens only for finitely many $n$, then \eqref{eq:TN} with $F=I\setminus E$ and $|F|\ge\frac12$ gives the claim with $\eps_n=n\log(2A)$. Let $\varphi(n)\le cn$. If $|E|\le c_1n^{-7}$, the claim follows from Lemma~\ref{lem:tiny}. If $|E|>c_1n^{-7}$, then $\tau\le\varphi(n)/n$ and $|E|^{-1/2}\le Cn^{7/2}$, and Theorem~\ref{thm:spread} gives the claim with $\eps_n=C\log(n+1)+C(\varphi(n)/n)^{1/12}n$.
-\end{proof}
+The first summand is $|E|r^{-5/2}\le|E|^{1/6}$. In the second we use $\frac1h=\frac{\Lambda(P)}{n-1}\le\frac{2\Lambda(P)}n$ and $\eta^3r=2^{27}r^{11/2}$; it is at most $2^{-14}\Lambda(P)|E|^2n^{-1}r^{-11/2}=2^{-14}\tau r^{-11/2}\le\tau^{1/12}$. So \eqref{eq:case2} gives \eqref{eq:spread}. \qed
 
 \section{What a family of counterexamples must look like: proof of Theorem~\ref{thm:constraints}}\label{sec:constraints}
 
-Let $C\ge1$ be larger than the constants $C$ in Theorems~\ref{thm:nbhd} and~\ref{thm:spread}, Lemma~\ref{lem:tiny} and Proposition~\ref{prop:local}, let $c$ be the constant in Theorem~\ref{thm:spread} and $c_1$ the constant in Lemma~\ref{lem:tiny}. We choose, in this order, $\eta\in(0,\frac18]$ with $7.2\,\eta^{1/3}\le\frac{c_0}8$, then $r\in(0,\frac14]$ with $6\sqrt{2r}\le\frac{c_0}8$, then $L\ge1$ with $\frac{2C}{\eta L}\le\frac{c_0}8$, then $\kappa\in(0,1)$ with
+Let $C\ge1$ be larger than the constants $C$ in Theorems~\ref{thm:nbhd} and~\ref{thm:spread} and Proposition~\ref{prop:local}. We choose, in this order, $\eta\in(0,\frac18]$ with $7.2\,\eta^{1/3}\le\frac{c_0}8$, then $r\in(0,\frac14]$ with $6\sqrt{2r}\le\frac{c_0}8$, then $L\ge1$ with $\frac{2C}{\eta L}\le\frac{c_0}8$, then $\kappa\in(0,\frac12]$ with
 \begin{equation}\label{eq:kappa}
-\kappa\le c,\qquad\frac\kappa2+C\kappa^{1/12}\le\frac{c_0}4,\qquad L\kappa\le r,\qquad\frac{4\kappa}\eta+\kappa\le\frac r{64},
+C\kappa^{1/12}\le\frac{c_0}4,\qquad L\kappa\le r,\qquad\frac{4\kappa}\eta+\kappa\le\frac r{64},
 \end{equation}
-and finally $n_0\ge2$ such that $30\,Cn^{5/2}\le e^{c_0n/4}$ and $\log\frac1{c_1}+7\log n\le\kappa n$ for all $n\ge n_0$.
+and finally $n_0\ge2$ such that $30\,Cn^{7/2}\le e^{c_0n/4}$ for all $n\ge n_0$. Let $n$, $P$ and $E$ be as in the theorem.
 
-Let $n$, $P$ and $E$ be as in the theorem. If $|E|\le c_1n^{-7}$, then Lemma~\ref{lem:tiny} gives $\nrm PI\le Cn^{5/2}\nrm P{I\setminus E}\le e^{c_0n}\nrm P{I\setminus E}$, which contradicts \eqref{eq:counter}. So $|E|>c_1n^{-7}$, and
-\begin{equation}\label{eq:logE}
-\log\frac1{|E|}\le\kappa n .
-\end{equation}
-
-\emph{(a)} Suppose that $\tau=\Lambda(P)|E|^2/n<\kappa$. Since $\kappa\le c$, Theorem~\ref{thm:spread} applies. With \eqref{eq:logE} and $\max\{|E|^{1/6},\tau^{1/12}\}\le\kappa^{1/12}$ it gives
+\emph{(a)} Suppose that $\tau=\Lambda(P)|E|^2/n<\kappa$. Then $\max\{|E|^{1/6},\tau^{1/12}\}\le\kappa^{1/12}$, and Theorem~\ref{thm:spread} gives
 \[
-\nrm PI\le C\,n^{5/2}\exp\Bigl\{\Bigl(\frac\kappa2+C\kappa^{1/12}\Bigr)n\Bigr\}\nrm P{I\setminus E}\le e^{\frac12c_0n}\nrm P{I\setminus E},
+\nrm PI\le C\,n^{7/2}e^{C\kappa^{1/12}n}\nrm P{I\setminus E}\le e^{(\frac14+\frac14)c_0n}\nrm P{I\setminus E},
 \]
 which contradicts \eqref{eq:counter}. So $\Lambda(P)|E|^2\ge\kappa n$, and $h=\frac{n-1}{\Lambda(P)}<\frac{|E|^2}\kappa\le|E|<1$.
 
-\emph{(b)} Since $\Lambda(P)>n-1$, Lemma~\ref{lem:spots} applies. Suppose that $|S_\delta|\le\frac r{32}$ for some $\delta\in[L|E|,r]$. Then $S\ne I$. By Lemma~\ref{lem:spots}(ii), $\frac{|S|}\delta\le\frac{2|E|}{\eta L|E|}=\frac2{\eta L}$, and $\frac r\delta\le\frac1{|E|}$. Theorem~\ref{thm:nbhd}, applied to $P$ and $S$, Lemma~\ref{lem:spots}(i) and \eqref{eq:logE} give
+\emph{(b)} Since $\Lambda(P)>n-1$, Lemma~\ref{lem:spots} applies. Suppose that $|S_\delta|\le\frac r{32}$ for some $\delta\in[L|E|,r]$. Then $S\ne I$, and $\frac{|S|}\delta\le\frac{2|E|}{\eta L|E|}=\frac2{\eta L}$ by Lemma~\ref{lem:spots}(ii). Theorem~\ref{thm:nbhd}, applied to $P$ and $S$, and Lemma~\ref{lem:spots}(i) give
 \[
-\nrm PI\le C\,n^{5/2}|E|^{-1/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{2C}{\eta L}+7.2\,\eta^{1/3}\Bigr)n\Bigr\}\nrm P{I\setminus E}\le e^{(\frac14+\frac18+\frac38)c_0n}\nrm P{I\setminus E},
+\nrm PI\le C\,n^{7/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{2C}{\eta L}+7.2\,\eta^{1/3}\Bigr)n\Bigr\}\nrm P{I\setminus E}\le e^{(\frac14+\frac38)c_0n}\nrm P{I\setminus E},
 \]
 which contradicts \eqref{eq:counter}. So $|S_\delta|>\frac r{32}$ for all $\delta\in[L|E|,r]$.
 
 \emph{(c)} By \eqref{eq:kappa}, $\delta=L|E|\le r$ and $\frac{4|E|}\eta+\frac{\eta h}2\le\frac{4\kappa}\eta+\kappa\le\frac r{64}$. By (b) and Lemma~\ref{lem:spots}(iii), the number $q$ of components of $U=S_{\eta h/4}$ satisfies $\frac r{32}<|S_\delta|\le|U|+2\delta q\le\frac r{64}+2L|E|q$. So $q>\frac r{128L|E|}$, and every component of $U$ is an open interval of length at least $\frac{\eta h}2$. \qed
 
 \begin{remark}[the exceptional set near a maximum point]\label{rem:localdust}
-Let $c_0$, $r$, $\kappa$, $L$, $n$, $P$ and $E$ be as in the proof above, and let $s\in[r,1-r]$ be a point with $|P(s)|=\nrm P{[r,1-r]}$. For $0<\rho\le r$ let $V_\rho=[s-\rho,s+\rho]$. Then
+Let $c_0$, $r$, $L$, $n$, $P$ and $E$ be as in the proof above, and let $s\in[r,1-r]$ be a point with $|P(s)|=\nrm P{[r,1-r]}$. For $0<\rho\le r$ let $V_\rho=[s-\rho,s+\rho]$. Then
 \begin{equation}\label{eq:dust}
-|E_\delta\cap V_\rho|>\frac\rho{32}\qquad\text{for all $\delta$ with}\quad \max\{L|E\cap V_\rho|,e^{-\kappa n}\rho\}\le\delta\le\rho .
+|E_\delta\cap V_\rho|>\frac\rho{32}\qquad\text{for all $\delta>0$ with}\quad L|E\cap V_\rho|\le\delta\le\rho .
 \end{equation}
-So at every scale $\rho\le r$ around $s$, the neighbourhoods of $E$ fill a fixed proportion of $V_\rho$, even if $|E\cap V_\rho|$ is much smaller than $\rho$. Indeed, if \eqref{eq:dust} fails for some $\delta>0$ in this range, then Lemma~\ref{lem:ends} and Proposition~\ref{prop:local} with $X=E$ give
+So at every scale $\rho\le r$ around $s$, the neighbourhoods of $E$ fill a fixed proportion of $V_\rho$, even if $|E\cap V_\rho|$ is much smaller than $\rho$. Indeed, if \eqref{eq:dust} fails for some $\rho$ and $\delta$, then Lemma~\ref{lem:ends} and \eqref{eq:localreal} with $X=E$ give
 \[
-\nrm PI\le30\,n^2e^{6\sqrt{2r}\,n}\,C\Bigl(\frac{n\rho}\delta\Bigr)^{1/2}e^{Cn|E\cap V_\rho|/\delta}\nrm P{I\setminus E}\le30\,C\,n^{5/2}\exp\Bigl\{\Bigl(\frac{c_0}8+\frac\kappa2+\frac CL\Bigr)n\Bigr\}\nrm P{I\setminus E},
+\nrm PI\le30\,n^2e^{6\sqrt{2r}\,n}\,C\,n^{3/2}e^{Cn|E\cap V_\rho|/\delta}\nrm P{I\setminus E}\le30\,C\,n^{7/2}\exp\Bigl\{\Bigl(\frac{c_0}8+\frac CL\Bigr)n\Bigr\}\nrm P{I\setminus E}\le e^{(\frac14+\frac18+\frac18)c_0n}\nrm P{I\setminus E},
 \]
-and the right side is at most $e^{\frac34c_0n}\nrm P{I\setminus E}$, which contradicts \eqref{eq:counter}.
+which contradicts \eqref{eq:counter}.
+\end{remark}
+
+\begin{remark}[heuristic; not used in this paper]\label{rem:heuristic}
+Condition \eqref{eq:dust} can hold for sets of small measure. For example, let $h$ be small, and let $E$ consist of intervals of length $h$ whose spacing, at distance $d\ge h$ from $s$, is about $(hd)^{1/2}$. Then $|E\cap V_\rho|$ is about $(h\rho)^{1/2}$, which is small, and the $\delta$-neighbourhood of $E$ covers $V_\rho$ as soon as $\delta$ is larger than a constant times $|E\cap V_\rho|$. Proposition~\ref{prop:local} and Theorem~\ref{thm:local} can also be applied to the sets $\{|P|>e^{\gamma n}\nrm P{I\setminus E}\}$, $\gamma>0$, in place of $E$; they require a similar structure around every point where $|P|$ is larger by a further factor $e^{cn}$. It seems that this, too, is possible for sets of small measure if the number of levels $\gamma$ is bounded. We did not work this out. It suggests that these tools alone do not settle Problem~Q.
 \end{remark}
 
 \section{Where the method stops, and open problems}\label{sec:open}
@@ -504,8 +513,6 @@ f(x)=\sum_{l=0}^{q-1}e^{2\pi ilNx/q}\in\cE_q .
 For integers $k$ we have $f(k/N)=q$ if $q$ divides $k$, and $f(k/N)=0$ otherwise. So for $J=\{k\le N:q\mid k\}$ the right side of \eqref{eq:lattice} is $0$, while $f(0)=q$. This set $J$ contains $N$. The example does not contradict \eqref{eq:central}: near every point $k/N$ with $q\mid k$, $|f|$ is large on an interval of length comparable to $1/N$.
 
 Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{eq:outer} on the outer part of the window. (Heuristically: if $E$ has density $\theta$ in the outer part of the window, at the scale of the lattice, then for a random dilation $\sigma$ about $8n\theta$ of the outermost lattice points fall into $E$.) By Proposition~\ref{prop:central}, Problem~Q is equivalent to \eqref{eq:central}. For every fixed $\eps\in(0,\frac12]$, Lemma~\ref{lem:window} with $s=0$ and $N=\lceil8n/\eps\rceil$ gives a bound of the form \eqref{eq:central}, with an exponent $O(|X|n/\eps)$ and a factor $O((n/\eps)^{1/2})$, for all $X$ with $|X_{2\eps}\cap A_w(0)|\le\frac w{16}$ for some $w\in[\frac12,1]$. What is missing is \eqref{eq:central} for the sets $X$ whose $\eps$-neighbourhoods fill a fixed fraction of every annulus $\frac34w\le|y|\le w$, $\frac12\le w\le1$, for all $\eps$ that are much larger than $|X|$.
-
-\emph{A heuristic remark, not used in the proofs.} Apply Lemma~\ref{lem:window} and Theorem~\ref{thm:local} to the superlevel sets $\{|P|\ge e^{\gamma n}\nrm P{I\setminus E}\}$ for several values of $\gamma$ in place of $E$. Around a point of a higher level, the next level must then be dense or spread out at every scale. It seems that this can happen for sets whose measure tends to $0$ as $h=(n-1)/\Lambda(P)$ tends to $0$: around each point of a higher level, points of the next level whose spacing at distance $d$ is about $\sqrt{hd}$. We did not work this out; it suggests that these tools alone do not settle Problem~Q.
 
 \subsection{Open problems}
 \begin{enumerate}
@@ -522,9 +529,6 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[BE00]{BE00}
 P.~Borwein and T.~Erd\'elyi, \emph{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}, Math. Ann. \textbf{316} (2000), no.~1, 39--60.
 
-\bibitem[BE06]{BE06}
-P.~Borwein and T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invariant function spaces}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~11, 3243--3246.
-
 \bibitem[Er]{Er}
 T.~Erd\'elyi, \emph{Inequalities for exponential sums}, Sb. Math. \textbf{208} (2017), no.~3, 433--464; preprint arXiv:1602.02315.
 
@@ -535,7 +539,7 @@ O.~Friedland and Y.~Yomdin, \emph{An observation on the Tur\'an--Nazarov inequal
 G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure Mathematics, Birkh\"auser, Basel, 1983, 259--269.
 
 \bibitem[Iv1]{Iv1}
-Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}, companion preprint, 2026.
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}, companion preprint, version~2.1, December 2026.
 
 \bibitem[Iv2]{Iv2}
 Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with exponent $B(|E|)\,n$, $B(0+)=0$, when $E$ has small measure}, problem sheet N234 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
@@ -553,7 +557,7 @@ F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polyn
 F.~Nazarov, \emph{Unsolved problems}, web page \texttt{http://www.math.wisc.edu/\~{}nazarov/unsolvedbody.html}, problem~6; Internet Archive capture of 28 August 2008, \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/\%7Enazarov/unsolvedbody.html}.
 
 \bibitem[Zh]{Zh}
-R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, unrefereed preprint, arXiv:2607.10501v2 (2026).
+R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, preprint, arXiv:2607.10501v2 (2026).
 
 \end{thebibliography}
 

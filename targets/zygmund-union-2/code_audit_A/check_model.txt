@@ -1,0 +1,7 @@
+J=2  |Gram-I|=6.1e-17  control (spectrum not in JZ)=0.04  sum formula 8.9e-16  group model 2.8e-12  |P_{H_1} tau_s u|^2/|u|^2=0.251
+J=3  |Gram-I|=2.6e-16  control (spectrum not in JZ)=0.21  sum formula 7.1e-15  group model 4.4e-12  |P_{H_1} tau_s u|^2/|u|^2=0.438
+J=4  |Gram-I|=1.2e-16  control (spectrum not in JZ)=0.05  sum formula 3.7e-15  group model 8.4e-12  |P_{H_1} tau_s u|^2/|u|^2=0.625
+J=5  |Gram-I|=1.1e-16  control (spectrum not in JZ)=0.23  sum formula 4.7e-15  group model 1.1e-11  |P_{H_1} tau_s u|^2/|u|^2=0.741
+J=6  |Gram-I|=7.4e-16  control (spectrum not in JZ)=0.41  sum formula 4.0e-14  group model 3.0e-11  |P_{H_1} tau_s u|^2/|u|^2=0.813
+all checks passed
+exit 0

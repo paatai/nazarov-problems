@@ -8,3 +8,4 @@ Claims (constructor_A.md, all [proved]):
 4. Proposition 4. Cube model: unions whose points are linearly separated in Hamming distance satisfy P(|f| ≤ ε) ≤ 32(1+R)ε^γ.
 md5 of constructor_A.md: 16c6827c3ee398acfdde822c8d8754cb
 Blind files: blind_statements_A.md (level 1), blind_hints_A.md (level 2).
+Companion (written after the first message; observations only, no new theorem): NOTE_below_half.md, the attempts on μ(E) ≤ 1/2 and the smallest missing statement. constructor_A.md unchanged.

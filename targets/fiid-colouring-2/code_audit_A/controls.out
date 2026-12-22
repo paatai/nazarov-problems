@@ -1,0 +1,30 @@
+Curated by Paata Ivanisvili
+Controls for verify.cpp: thresholds of the same type (thresholds_rule.py d 100), J = 100, target ratio 0.9999.
+For d = 11 the array bound DM in verify.cpp was set to 12; nothing else was changed.
+
+== (d,q) = (8,3)
+d = 8, q = 3, J = 100: 391 classes; H(1) from the polynomials and from phase 1 agree, relative width 1.5e-13
+  k =    1  [0.000000000, 0.000976562]  max x <= 1.000000  ratio 0.838860
+  k =   21  [0.004997253, 0.004999161]  max x <= 0.884030  ratio 0.997909
+  k =   41  [0.005004272, 0.005004276]  max x <= 0.879487  ratio 0.999702
+  k =   61  [0.005004295, 0.005004295]  max x <= 0.879287  ratio 0.999893
+  k =   81  [0.005004295, 0.005004295]  max x <= 0.879279  ratio 0.999899
+FAILED at t = 0.005004294954: ratio 0.999901
+exit 2
+
+== (d,q) = (11,4)
+d = 11, q = 4, J = 100: 393 classes; H(1) from the polynomials and from phase 1 agree, relative width 2.1e-13
+  k =    1  [0.000000000, 0.000122070]  max x <= 1.000000  ratio 0.809368
+  k =   21  [0.002441406, 0.002563477]  max x <= 0.952522  ratio 0.776882
+  k =   41  [0.004882812, 0.005004883]  max x <= 0.899759  ratio 0.895175
+  k =   61  [0.006896973, 0.006958008]  max x <= 0.840228  ratio 0.949370
+  k =   81  [0.007690430, 0.007705688]  max x <= 0.798629  ratio 0.967959
+  k =  101  [0.007892609, 0.007896423]  max x <= 0.776500  ratio 0.986681
+  k =  121  [0.007936478, 0.007937431]  max x <= 0.765807  ratio 0.996371
+  k =  141  [0.007945180, 0.007945299]  max x <= 0.760860  ratio 0.997136
+  k =  161  [0.007946640, 0.007946670]  max x <= 0.758875  ratio 0.999246
+  k =  181  [0.007946912, 0.007946916]  max x <= 0.758024  ratio 0.999363
+  k =  201  [0.007946962, 0.007946962]  max x <= 0.757683  ratio 0.999717
+  k =  221  [0.007946973, 0.007946973]  max x <= 0.757535  ratio 0.999841
+FAILED at t = 0.007946974373: ratio 0.999908
+exit 2

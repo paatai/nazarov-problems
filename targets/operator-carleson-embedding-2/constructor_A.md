@@ -30,7 +30,7 @@ where F runs over all analytic F : 𝔻 → H with ‖F(z)‖ ≤ 1; it is enoug
 
 (ii) Let 1 ≤ N ≤ d and let 𝒯 be a family of analytic functions Θ on 𝔻 whose values are contractions ℂ^N → ℂ^d, with the same covering property in the metric sup{‖Θ(z)−Θ'(z)‖ : |z| ≤ 1−e^{−d}}. Then there is a measure μ as in (i) with ∫(dμ Θg, Θg) ≤ ‖g‖² for all Θ ∈ 𝒯 and all g ∈ H²(ℂ^N), but C(μ) ≥ c_ε (log d / log(N+1))².
 
-By (★) the loss in (i) is as large as possible if T contains the normalized kernels. The double exponent is sharp up to ε: the whole unit ball of H²(ℂ^d) can be covered by exp(exp(Cd)) such balls.
+Note that T may contain harmonic functions, while C(μ) refers to analytic ones. By (★) the loss in (i) is as large as possible if T contains the normalized kernels times unit vectors. The double exponent is sharp up to ε: the whole unit ball of H²(ℂ^d) can be covered by exp(exp(Cd)) such balls.
 
 *Corollary 2A.* The following families satisfy the hypotheses for d ≥ d_0(ε), so none of them gives a sufficient test with a constant independent of d, and each of them loses at least c_ε log² d: (a) normalized reproducing kernels times unit vectors; (b) all functions hΘx with h in the unit ball of the scalar H², x a unit vector and Θ a rational inner d×d function of McMillan degree at most exp(d^{1−ε}); (c) all functions h(z) z^{N_1} z^{N_2} ⋯ z^{N_k} x, k ≤ exp(d^{1−ε}), N_i self-adjoint matrices with spectrum in {0,1,2,…}. Functions with values in N-dimensional subspaces lose at least c(log d/log(N+1))².
 
@@ -42,7 +42,7 @@ C(μ̄) = C(μ^∨) ≤ 11 and C(μ) ≥ c log² d.
 
 Consequently: let S be any function on the set of M_d-valued measures with S(μ̄) = S(μ) for all μ, or with S(μ^∨) = S(μ) for all μ, and suppose S(μ) ≤ C(μ) ≤ L·S(μ) for all μ. Then L ≥ c log² d. By (★) the box condition S = c·Int already has L ≤ C log² d; so among all conditions with one of these symmetries it is optimal, up to a constant. If dim H = ∞, there is μ such that μ̄ and μ^∨ embed and μ does not; so no property of operator measures that is invariant under μ → μ̄, or under μ → μ^∨, is equivalent to the embedding.
 
-*Which conditions are meant.* S(μ̄) = S(μ) holds for every quantity built from norms, traces, eigenvalues or order relations of real linear combinations and of real noncommutative polynomials of the operators μ(E), and for every quantity that depends only on the family of scalar measures {(μ(·)e,e) : ‖e‖ = 1}: this family is literally the same for μ and for μ̄. S(μ^∨) = S(μ) holds for every condition formulated with a system of sets (arcs, boxes, open sets, trees, hyperbolic discs) that is symmetric under z → z̄ and with quantities that transform trivially.
+*Which conditions are meant.* S(μ̄) = S(μ) holds for every quantity built from norms, traces, eigenvalues or order relations of real linear combinations and of real noncommutative polynomials of the operators μ(E), and for every quantity that depends only on the family of scalar measures {(μ(·)e,e) : ‖e‖ = 1}: this family is literally the same for μ and for μ̄. S(μ^∨) = S(μ) holds for every quantity defined as a supremum, a sum or a packing constant over a system of sets E ⊂ 𝔻 that is symmetric under z → z̄ (boxes, unions of boxes, tents over open sets, trees, hyperbolic discs) in terms of the operators μ(E) alone.
 
 **Theorem 4 (testing the adjoint operator on boxes, "T(1) conditions").** For a finite M_d-valued measure μ let A(μ) be the least constant with
 
@@ -58,7 +58,7 @@ and the factor log(d+1) is sharp: for every d ≥ 2 there is μ with A(μ) ≤ C
 
 ∫|f|²dν ≤ 1 for all f ∈ T, but C₂(ν) ≥ c_ε log D.
 
-*Corollary 5A.* For every family 𝒰 of at most exp(exp(D^{1−ε})) open subsets of 𝕋² there is ν on the same set with ν(S(U)) ≤ |U| for all U ∈ 𝒰 (S(U) = union of the products of boxes over the rectangles I×J ⊂ U), but C₂(ν) ≥ c_ε log D. So in the theorem of Chang the class of all open sets cannot be replaced by a smaller one, not even if one only wants the embedding of H²(𝔻²).
+*Corollary 5A.* For every family 𝒰 of at most exp(exp(D^{1−ε})) open subsets of 𝕋² there is ν on the same set with ν(S(U)) ≤ |U| for all U ∈ 𝒰 (S(U) = union of the products of boxes over the rectangles I×J ⊂ U), but C₂(ν) ≥ c_ε log D. So in the theorem of Chang the class of all open sets cannot be replaced by a family of this size, not even if one only wants the embedding of H²(𝔻²).
 
 The measures ν on 𝔻² are the special case H = H²(𝔻) (second variable) of the problem: (μ(E)g,h) = ∫_{E×𝔻} g h̄ dν.
 
@@ -80,7 +80,7 @@ The measures ν on 𝔻² are the special case H = H²(𝔻) (second variable) o
 
 ### 3.0 Conventions and standard facts
 
-(u,v) and |u| are the inner product (linear in the first variable) and the norm of ℂ^d or H; for vectors u, v the matrix uv* is y ↦ (y,v)u. ∂, ∂̄ are the Wirtinger derivatives, dA is the area measure. e(t) = e^{2πit}; the *normalized distance* on 𝕋 is |t| ≤ 1/2 for the points e(s), e(s+t). Functions on 𝕋 are extended to 𝔻 by the Poisson kernel P_z(ζ) = (1−|z|²)/|ζ−z|². ι always denotes Int(μ).
+(u,v) and |u| are the inner product (linear in the first variable) and the norm of ℂ^d or H; for vectors u, v the matrix uv* is y ↦ (y,v)u. For analytic f : 𝔻 → H the positive measure (dμ f,f) on 𝔻 is defined by bilinearity for polynomials f and in general by the locally uniform convergence of the Taylor polynomials; the same for (dμ F,G), and (Φ*μΦ(E)x,x) = ∫_E(dμ Φx,Φx). ∂, ∂̄ are the Wirtinger derivatives, dA is the area measure. e(t) = e^{2πit}; the *normalized distance* on 𝕋 is |t| ≤ 1/2 for the points e(s), e(s+t). Functions on 𝕋 are extended to 𝔻 by the Poisson kernel P_z(ζ) = (1−|z|²)/|ζ−z|². ι always denotes Int(μ).
 
 **(T1)** Carleson: if ν ≥ 0 is a measure on 𝔻 and ν(Q_I) ≤ K|I| for all arcs, then ∫|h|²dν ≤ C₀K‖h‖² for h ∈ L²(𝕋) (Garnett, *Bounded Analytic Functions*, Theorem I.5.6).
 
@@ -169,7 +169,7 @@ and let μ be the measure Σ_{l=2}^d R_l(ζ)*R_l(ζ)dm(ζ) on the circles |z| = 
 
 So C(μ̄) ≤ (π+0.04)² < 11. By (T7), C(μ^∨) = C(μ̄).
 
-*Consequence.* Let S(μ̄) = S(μ) for all measures and S ≤ C(·) ≤ L·S. For the measure above C(μ) ≤ L·S(μ) = L·S(μ̄) ≤ L·C(μ̄) ≤ 11L, so L ≥ c log² d. The same with μ^∨. For dim H = ∞ let H ⊃ ⊕_d ℂ^d and let μ be the orthogonal sum of the measures μ_d just constructed. Since ‖μ_d(𝔻)‖ ≤ CC(μ_d^∨) ≤ C (test on constants), μ is an operator measure, C(μ̄) = C(μ^∨) ≤ 11, and C(μ) ≥ sup_d C(μ_d) = ∞. So a property that holds for exactly the embedding measures holds for μ̄, not for μ. ∎
+*Consequence.* Let S(μ̄) = S(μ) for all measures and S ≤ C(·) ≤ L·S. For the measure above C(μ) ≤ L·S(μ) = L·S(μ̄) ≤ L·C(μ̄) ≤ 11L, so L ≥ c log² d. The same with μ^∨. For dim H = ∞ identify H with ⊕_{d≥2} ℂ^d and let μ be the orthogonal sum of the measures μ_d just constructed. Since ‖μ_d(𝔻)‖ = ‖μ_d^∨(𝔻)‖ ≤ C(μ_d^∨) ≤ 11 (test on constants), μ is an operator measure, C(μ̄) = C(μ^∨) ≤ 11, and C(μ) ≥ sup_d C(μ_d) = ∞. So a property that holds for exactly the embedding measures holds for μ̄, not for μ. ∎
 
 *Remark (invariances).* If J is the conjugation x ↦ x̄, then μ̄(E) = Jμ(E)J, so (μ̄(E)e,e) = (μ(E)Je,Je): the families {(μ(·)e,e)}_{‖e‖=1} coincide. If p is a noncommutative polynomial with real coefficients, then p(μ̄(E₁),…,μ̄(E_k)) = J p(μ(E₁),…,μ(E_k)) J has the same norm, singular values and trace up to conjugation as p(μ(E₁),…,μ(E_k)).
 
@@ -272,7 +272,7 @@ For f ∈ T and the corresponding f_i, (iii) with I = 𝕋 gives (∫(dμf,f))^{
 
 For functions with values in N-dimensional subspaces take for 𝒯 the constant isometries ℂ^N → ℂ^d in (ii). (This last statement also follows directly from (★): apply the lower bound in dimension d and the upper bound in dimension N.) ∎
 
-**Corollary 2B.** Let μ_i be the measure of (i) for T_i = P_{H_i}T; we may add all constants of norm ≤ 1 to T_i, so ‖μ_i(𝔻)‖ ≤ 1. Pass to a subsequence with c_εlog²d_i ≥ 4^i and put μ = Σ_i2^{−i}μ_i (μ_i acts on H_i). Then ∫(dμf,f) = Σ_i2^{−i}∫(dμ_iP_{H_i}f,P_{H_i}f) ≤ 1 for f ∈ T, and C(μ) ≥ 2^{−i}4^i for all i. ∎
+**Corollary 2B.** Let μ_i be the measure of (i) for T_i = P_{H_i}T; we may add all constants of norm ≤ 1 to T_i (this only requires a slightly smaller ε), so ‖μ_i(𝔻)‖ ≤ 1. Pass to a subsequence with c_εlog²d_i ≥ 4^i and put μ = Σ_i2^{−i}μ_i (μ_i acts on H_i). Then ∫(dμf,f) = Σ_i2^{−i}∫(dμ_iP_{H_i}f,P_{H_i}f) ≤ 1 for f ∈ T, and C(μ) ≥ 2^{−i}4^i for all i. ∎
 
 ### 3.6 Proof of Theorem 4
 
@@ -300,7 +300,7 @@ By (5), M ≥ 0 and r → 1, and by ∫|f'|²dv ≤ ‖f‖²,
 
 (9) ∫(mf,f)dA = ∫(ρf,f)dv ≤ (M(0)f(0),f(0))+2∫|∂M f||f'|dv+∫(Mf',f')dv ≤ Cι‖f‖²+2(∫|∂M f|²dv)^{1/2}‖f‖.
 
-Let κ be the operator measure (∂M)*(∂M)dv. By Lemma 0, ∫|∂M f|²dv = ∫(dκ f,f) ≤ C log²(d+1)Int(κ)‖f‖². With (1) and (9),
+Let κ be the operator measure (∂M)*(∂M)dv. By Lemma 0, ∫|∂M f|²dv = ∫(dκ f,f) ≤ C log²(d+1)Int(κ)‖f‖². With (1), (9) and C(μ) ≤ C(μ')+C(μ''),
 
 (10) C(μ) ≤ Cι+C log(d+1)·Int(κ)^{1/2}.
 
@@ -473,4 +473,53 @@ The existence criteria on the sheet (a bounded analytic function Ψ, or a bounde
 6. Lemma 8: the claim on (ψ_α,ψ_β), in particular the case v < v' ≤ u(α), where the definition of S_α is used; the bound EY* ≤ 3.
 7. The interpretation: Theorem 2 concerns families that are fixed in advance and tests of J_μ; Theorem 3 concerns symmetric conditions. Neither excludes every "condition on μ".
 
-<!-- PART 7 -->
+## 7. Proposed text for the sheet (LaTeX)
+
+```latex
+\paragraph{Testing conditions: what suffices and what every small test loses.}
+Let $C(\mu)$ be the best constant in $\int_{\mathbb D}(d\mu f,f)\le C\|f\|^2$, $f\in H^2(H)$, let
+$d=\dim H$, and let $c,C$ be absolute constants. Recall $c\|\mu\|_C^2\le C(\mu)\le C\log^2(d+1)\|\mu\|_C^2$,
+with a sharp power of the logarithm: testing on the functions $k_\lambda x$ loses $\log^2d$.
+
+\begin{enumerate}
+\item[(T1)] \emph{A sufficient class.} In every dimension $C(\mu)$ is comparable to
+$\sup_F\sup_I|I|^{-1}\int_{Q_I}(d\mu F,F)$, where $F$ runs over the inner columns, i.e.\ the analytic
+$F:\mathbb D\to H$ with $\|F\|=1$ a.e.\ on $\mathbb T$. Equivalently, $\mu$ embeds $H^2(H)$ if and only if
+$\|\Phi^*\mu\Phi\|_C$ is bounded over all contractive analytic $\Phi:\mathbb D\to B(H)$. (Write $f=hF$ with
+$h$ outer, $|h|=\|f\|$ on $\mathbb T$, and apply the scalar theorem of Carleson.)
+\item[(T2)] \emph{No small family of test functions suffices.} Let $0<\varepsilon<1$, and let
+$T_d$ be a subset of the unit ball of $H^2(\mathbb C^d)$ that can be covered by $\exp(\exp(d^{1-\varepsilon}))$ balls of radius
+$1/d$ in the metric $\sup_{|z|\le1-e^{-d}}|f-g|$. Then there is an $M_d$-valued measure $\mu$ with
+$\int(d\mu f,f)\le1$ for all $f\in T_d$ and $C(\mu)\ge c_\varepsilon\log^2d$. So such a test is not better than
+the reproducing kernels. (The whole unit ball is covered by $\exp(\exp(Cd))$ such balls.) Examples: all functions
+$h\Theta x$ with scalar $h\in H^2$ and $\Theta$ inner of McMillan degree at most $\exp(d^{1-\varepsilon})$.
+\item[(T3)] \emph{Symmetric conditions.} There is an explicit $M_d$-valued $\mu$ with $C(\mu)\ge c\log^2d$ whose
+transpose $\overline\mu$ (up to a unitary equivalence: whose mirror image under $z\mapsto\bar z$) has
+$C(\overline\mu)\le11$. Hence a condition that does not distinguish $\mu$ from $\overline\mu$ --- for instance one that
+depends only on the family of scalar measures $(\mu(\cdot)e,e)$, $\|e\|=1$, or on norms of real combinations and real
+polynomials of the operators $\mu(E)$ --- or that does not distinguish $\mu$ from its mirror image loses at least
+$c\log^2d$, as much as Carleson's condition. For $\dim H=\infty$ the existence of $\mu$ such that $\overline\mu$
+embeds and $\mu$ does not is due to Rydhe \cite{Ry17}.
+\item[(T4)] \emph{Testing the adjoint on boxes.} If
+$\|\int_{Q_I}(1-\bar z\zeta)^{-1}d\mu(z)x\|^2_{H^2(H)}\le A\,(\mu(Q_I)x,x)$ for all arcs $I$ and $x\in H$, then
+$C(\mu)\le C\log(d+1)\,A$, and the factor $\log(d+1)$ is sharp. (A dyadic analogue of the upper bound follows from
+\cite{BP10} and \cite{NTV97}.)
+\item[(T5)] \emph{Bidisc.} In the special case of the Carleson measures of $H^2(\mathbb D^2)$: for every family of at most
+$\exp(\exp(D^{1-\varepsilon}))$ functions in the unit ball of $L^2(\mathbb T^2)$, or of as many open sets $U\subset\mathbb T^2$,
+there is a measure $\nu$ on $\{|z|,|w|\le1-e^{-D}\}$ with $\int|f|^2d\nu\le1$ for these functions
+(respectively $\nu(S(U))\le|U|$ for these sets) that embeds $H^2(\mathbb D^2)$ only with a constant $\ge c_\varepsilon\log D$.
+\end{enumerate}
+
+\noindent The measures in (T2) and (T5) are random: a function that is fixed in advance does not correlate with random
+vectors (random digit conditions) of later generations, and Hilbert's inequality bounds what it can gain from the earlier ones.
+Proofs: \texttt{targets/operator-carleson-embedding-2}.
+
+\emph{Consequence for the problem.} A characterization by a condition on $\mu$ itself cannot be a packing condition that is
+symmetric under $z\mapsto\bar z$ or under transposition, and it cannot be a test of the embedding on a family of functions
+of the size of the reproducing kernels. Not excluded: tests of the adjoint operator on richer families that depend on $\mu$.
+% \bibitem{BP10} O. Blasco and S. Pott, Operator-valued dyadic BMO spaces, J. Operator Theory 63 (2010), 333--347; arXiv:0805.0158.
+```
+
+## 8. Record
+
+Computations (evidence only, no statement depends on them): the block matrices of Section 3.3 for L = 4 and d = 4, 8, …, 256 give C(μ) = 1.65, 3.46, 6.11, 9.66, 14.1, 19.6, 26.0 as lower bounds and C(μ̄) between 1.5 and 4.7; the matrices of Section 3.6 for d ≤ 1024 give corner norms below 3 and ‖(b_{l−j})‖² ≈ 2 log d.

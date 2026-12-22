@@ -1,0 +1,36 @@
+--- a/main.tex
++++ b/main.tex
+@@ -636,6 +636,14 @@
+ in the equality we used $\log\lambda=\frac23\log a_0-\log(a_0^{2/3}+b_0^{2/3})$ and the analogous formula for $1-\lambda$.
+ \end{proof}
+ 
++\begin{remark}\label{rem:notmin}
++\emph{For $n\ge2$ the body $M_n$ is not even a local minimizer of the volume among the bodies of constant width $2$ that are invariant under all permutations of the coordinates.} Let $\Omega$ be the set of the unit vectors with positive coordinates. By \eqref{eq:Mn} $M_n\subset\sqrt2B^n$ and $\sqrt2u\in M_n$ for $u\in\Omega$. So the support function $h$ of $M_n$ is $\sqrt2$ on $\Omega$ and $2-\sqrt2$ on $-\Omega$, and by Lemma~\ref{lem:basic}(b) the parts of the boundary with normals in $\Omega$ and in $-\Omega$ lie on the spheres with centre $0$ and radii $\sqrt2$ and $2-\sqrt2$. Let $\chi\ge0$ be a smooth function on $\R$, not identically $0$ on $(0,n^{-n/2})$, with $\chi=0$ on a neighbourhood of $(-\infty,0]$. For $u\in\Omega$ let $\varphi(u)=-\chi(u_1u_2\cdots u_n)$ and $\varphi(-u)=-\varphi(u)$, and let $\varphi=0$ on the rest of the sphere. This is a smooth odd function, and it is invariant under all permutations. For small $t>0$ the function $h+t\varphi$, extended to $\R^n$ as a positively homogeneous function of degree $1$, is convex: outside the support of $\varphi$ nothing is changed, and near this support $h(x)$ is $\sqrt2|x|$ or $(2-\sqrt2)|x|$, whose second derivative at $u$ is positive definite on $u^\perp$. So $h+t\varphi$ is the support function of a body $K_t$ with the same symmetries. It has constant width $2$, because $\varphi$ is odd, and $K_t\to M_n$ as $t\to0$. The volume $|K_t|$ is a polynomial in $t$, and its derivative at $t=0$ is the integral of $\varphi$ with respect to the surface area measure of $M_n$, that is
++\[
++\bigl(2^{(n-1)/2}-(2-\sqrt2)^{n-1}\bigr)\int_\Omega\varphi(u)\,du<0 .
++\]
++Hence $|K_t|<|M_n|$ for small $t>0$. That $M_3$ is not a local minimizer among all bodies of constant width $2$ follows also from the necessary condition of Anciaux and Guilfoyle \cite{AG11}.
++\end{remark}
++
+ \subsection{Proof of the theorem on symmetric bodies}
+ Part (a) is Proposition~\ref{prop:gaps} with $V=\R^n$.
+ 
+@@ -665,7 +673,7 @@
+ 
+ (3) \emph{The sphere.} The value of the limit in Theorem~\ref{thm:sphere} is known only for $w=\frac\pi2$ \cite{Rad26}. For bounds see \cite{HPS26}, and \cite{Pul26} for $w=\frac{2\pi}3$ (unrefereed preprint).
+ 
+-(4) \emph{Fixed dimension.} Which bodies of constant width $2$ in $\R^n$ have the smallest volume among those that are invariant under all permutations of the coordinates, and among those with the symmetries of a regular simplex? The second class is, up to isometries, contained in the first one, because the symmetries of a regular simplex that fix one of its vertices permute the vectors of a suitable orthonormal basis. So $M_n$ is not the minimizer in the first class for $n=2$ and $n=3$: the volumes of $M_n$ and $U_n$ are $2.981\ldots$ and $2.819\ldots$ for $n=2$, and $0.879\ldots\cdot\kappa_3$ and $0.802\ldots\cdot\kappa_3$ for $n=3$. For $n\ge4$ the body $U_n$ is not the minimizer in the second class \cite{Wan26}.
++(4) \emph{Fixed dimension.} Which bodies of constant width $2$ in $\R^n$ have the smallest volume among those that are invariant under all permutations of the coordinates, and among those with the symmetries of a regular simplex? The second class is, up to isometries, contained in the first one, because the symmetries of a regular simplex that fix one of its vertices permute the vectors of a suitable orthonormal basis. By Remark~\ref{rem:notmin} $M_n$ is not a minimizer in the first class if $n\ge2$, and by \cite{Wan26} $U_n$ is not a minimizer in the second class if $n\ge4$.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -681,6 +689,9 @@
+ \bibitem[AF25]{AF25}
+ S.~Artstein-Avidan and D.~I.~Florentin, \emph{An in-depth study of ball-bodies}, arXiv:2505.09200v3 (2025).
+ 
++\bibitem[AG11]{AG11}
++H.~Anciaux and B.~Guilfoyle, \emph{On the three-dimensional Blaschke--Lebesgue problem}, Proc. Amer. Math. Soc. \textbf{139} (2011), no.~5, 1831--1839.
++
+ \bibitem[Bla15]{Bla15}
+ W.~Blaschke, \emph{Konvexe Bereiche gegebener konstanter Breite und kleinsten Inhalts}, Math. Ann. \textbf{76} (1915), no.~4, 504--513.
+ 

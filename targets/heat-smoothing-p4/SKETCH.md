@@ -22,3 +22,14 @@ form with constant one. Earlier target heat-smoothing-p-above-2: equivalent form
    Kill test for "false": a family with R decreasing in d, or lower in dimension 2 than in dimension 1 by a growing factor.
 2. Counterexample mechanisms: sign changes placed outside the L^4 bulk; multi-scale moduli; f^2 close to a low-degree polynomial.
 3. Proof mechanisms: dips of f^2 at the zero set (Gauss), sign flips (cube), level-set decomposition of |g| in (c).
+
+## 05:25 PT. Computation in Gauss space (code_A/gauss1d.py, gauss2d.py, gauss_nd.py; exact quadrature, L-BFGS, several random starts)
+R(f) = E|f|^{p-2} f Lf / (d E|f|^p), f with Hermite degrees in [d, D]:
+- one variable, p = 4: d = 1, 2, 4, 8, 16: inf R = 0.834, 0.796, 0.729, 0.665, 0.617 (D = 3d+16); decreasing, compatible with the limit 2/p = 1/2.
+- OBSERVATION (1D reduction): in dimension 2 (p = 4, d = 2, 4, 8; p = 6, d = 3) and 3 (p = 4, d = 2) the infimum equals the one-variable infimum
+  for the same truncation D, to 6 digits, also from random starts. The minimizers found are functions of one linear form.
+=> Conjecture (1D): for p >= 2 the infimum over Gaussian tail spaces of any dimension is attained by functions of one variable.
+   With the known one-variable theorem (Eskenazis-Ivanisvili, Israel J. Math. 2022) this would settle Gauss space for every p > 2, in all dimensions.
+   It cannot hold for 1 < p < 2 (counterexamples in high-dimensional Gauss space).
+Possible reason (to test): for f = sum f_n (chaos components) the array E f_a f_b f_c f_e / E h_a h_b h_c h_e is a moment array of a positive measure
+   (then every inequality for level multipliers on L^4 reduces to one variable).

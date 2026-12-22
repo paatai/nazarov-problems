@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 86 (69 answered positively or constructively, 17 disproved).
 - **Partially solved in this repository:** 75 (the question itself remains open).
 - **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 145 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 144 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -129,7 +129,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: for almost every α the lower and the upper limit of I_λ(α)/log²λ are both equal to 2/π³, where I_λ(α) is the L¹ norm on [0, 1] of the exponential sum with the coefficients {αv} (fractional parts), 0 ≤ v ≤ λ; indeed for every irrational α of … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
-| N138 | partial | McGehee–Pigno–Smith inequality, 1-separated frequencies, interval of length 1: true for coefficients in a half-plane, and for sets that are locally sparser than ℤ outside one coset; open in general | partial: the inequality holds at Δ = 1 in two large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies (no separation), every interval: ∫_{−L/2}^{L/2} \|Σ a_j e^{2πiλ_j t}\| dt ≥ c₀ L Σ Re(ω̄a_j)/j if \|ω\| = 1 and all Re(ω̄a_j) ≥ 0. In … | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) |
+| N138 | partial | McGehee–Pigno–Smith inequality, 1-separated frequencies, interval of length 1: true for coefficients in a half-plane, and for sets that are locally sparser than ℤ outside one coset; open in general | partial: the inequality holds at Δ = 1 in two large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies (no separation), every interval: ∫_{−L/2}^{L/2} \|Σ a_j e^{2πiλ_j t}\| dt ≥ c₀ L Σ Re(ω̄a_j)/j if \|ω\| = 1 and all Re(ω̄a_j) ≥ 0. In … | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) (in preparation) |
 | N139 | solved | U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost | solved: yes. For every finite or countable system of real functions ψ_j ∈ L²(𝕋) with ‖Σ c_jψ_j‖₂ ≤ (Σ c_j²)^(1/2) for all finitely supported real (c_j) and ∫\|ψ_j\| ≥ β > 0 for all j, and for all a_j ≥ 0 with Σ a_j² ≤ 1, there is a real function F with … | [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) |
 | N140 | solved | H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems) | answer YES: H^infinity of the disc is large in H^2, with a uniform constant. If psi_j in H^2 satisfy the Bessel inequality with constant 1 (for real coefficients, which is weaker than the complex condition) and each psi_j has norm at least beta as a … | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) |
 | N141 | partial | Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general | partial: for every Banach space the conjecture is true up to a power of the logarithm. If the dual condition holds with constant c and γ > 2 + 4 log₂(1/c), then \|(F,ψ_j)\| ≥ a_j for all j is solvable in X, with a bound for the norm that depends only on c and … | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf); [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) |
@@ -207,7 +207,9 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
+- `targets/ad-regular-zbar-kernel-3/`
 - `targets/averaged-wave-operators-2/`
+- `targets/basin-far-area/`
 - `targets/basin-neighbour-tails/`
 - `targets/basins-at-maximum-order/`
 - `targets/bernoulli-factory-moments-2/`
@@ -277,7 +279,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-145 final papers (each passed two independent paper audits), 3091 pages in total.
+144 final papers (each passed two independent paper audits), 3066 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -371,7 +373,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights](paper/lpp-weights/main.pdf) | N211 | 29 | final |
 | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) | N024 | 12 | final |
 | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) | N018, N023, N146, N231 | 10 | final |
-| [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) | N138 | 25 | final |
+| [Biorthogonal functions and the McGehee–Pigno–Smith inequality for real frequencies](paper/mps-critical-length/main.pdf) | N138 | 14 | in preparation |
+| [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) | N138 | 25 | in preparation |
 | [Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov](paper/nazarov-q11/main.pdf) | N229 | 14 | final |
 | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) | N237 | 19 | final |
 | [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) | N087, N096 | 19 | final |
@@ -403,6 +406,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher](paper/radial-multipliers-decoupling/main.pdf) | N157, N159, N160, N219 | 24 | final |
 | [On Nazarov's question about polynomials with random sparse spectrum](paper/random-sparse-zygmund/main.pdf) | N233 | 26 | final |
 | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) | N055 | 25 | final |
+| [Ahlfors–David regular reflectionless measures in codimension at least two](paper/reflectionless-higher-codimension/main.pdf) | — | 22 | in preparation |
 | [Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres](paper/reflectionless-products/main.pdf) | N060 | 154 | final |
 | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) | N152 | 16 | final |
 | [A supermartingale proof of the reverse Jensen inequality for the conditional gauge](paper/reverse-jensen-gauge/main.pdf) | N174 | 13 | final |
@@ -429,6 +433,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 16 | final |
 | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) | N129 | 16 | final |
 | [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) | N234 | 30 | final |
+| [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | — | 11 | in preparation |
 | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) | N209 | 12 | final |
 | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 42 | final |
 | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) | N166, N228 | 12 | final |

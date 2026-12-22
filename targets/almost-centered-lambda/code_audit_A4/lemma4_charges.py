@@ -6,7 +6,7 @@
 # Body: x^4+y^4 <= 1 (smooth, curvature zero at the four axis points).  Comparison: the square (max-norm), prediction <= C lam^2 log.
 # Self-check of the quadrature: the averages of -log|y-p| over a disc are known exactly.
 import numpy as np
-from scipy.optimize import lsq_linear
+from scipy.optimize import nnls
 
 NT, LEV, M = 1440, 9, 5
 gx, gw = np.polynomial.legendre.leggauss(M)
@@ -19,7 +19,7 @@ def radius(th, q):
 
 def grid(centre, rho, q):                             # polar grid of centre + rho*K, graded towards the boundary
     th = 2 * np.pi * (np.arange(NT) + 0.5) / NT
-    br = np.concatenate([[0], 2.0 ** np.arange(-LEV, 1)])
+    br = np.unique(np.concatenate([[0], 2.0 ** np.arange(-LEV, -2.0), np.arange(3, 25) / 24]))
     u = np.concatenate([(a + b) / 2 + (b - a) / 2 * gx for a, b in zip(br[:-1], br[1:])])
     wu = np.concatenate([(b - a) / 2 * gw for a, b in zip(br[:-1], br[1:])])
     R = rho * radius(th, q)
@@ -56,16 +56,20 @@ def S2(lam, vdir, q, npol=24):
     U = (A1 - m1[:, None]) * np.sqrt(w1)
     n = np.sqrt((U ** 2).sum(1))
     U, ell = U / n[:, None], ell / n
-    G = U @ U.T + 1e-10 * np.eye(len(ell))
-    C = np.linalg.cholesky(G).T                       # G = C^T C;  min |C a - b|^2 with C^T b = ell
-    b = np.linalg.solve(C.T, ell)
-    lo = np.r_[np.full(2 * npol, -np.inf), np.zeros(len(ch))]
-    sol = lsq_linear(C, b, bounds=(lo, np.full(len(ell), np.inf)), method="bvls" if len(ell) < 100 else "trf", max_iter=400)
-    a = sol.x
-    val = (ell @ a) ** 2 / (a @ G @ a)
-    H = slice(0, 2 * npol)
-    har = ell[H] @ np.linalg.solve(G[H, H], ell[H])
-    return har, val, int((a[2 * npol:] > 1e-6 * np.abs(a).max()).sum())
+    # The harmonic part is unconstrained: eliminate it exactly (Schur complement), then solve for the charges by active sets.
+    # So the superharmonic value is >= the harmonic one by construction.
+    G = U @ U.T
+    h, k = slice(0, 2 * npol), slice(2 * npol, None)
+    Gh = G[h, h] + 1e-12 * np.eye(2 * npol)
+    har = ell[h] @ np.linalg.solve(Gh, ell[h])
+    lr = ell[k] - G[k, h] @ np.linalg.solve(Gh, ell[h])
+    Gr = G[k, k] - G[k, h] @ np.linalg.solve(Gh, G[h, k])
+    Gr = (Gr + Gr.T) / 2 + 1e-9 * np.eye(len(ch))
+    C = np.linalg.cholesky(Gr).T
+    a, _ = nnls(C, np.linalg.solve(C.T, lr), maxiter=20000)
+    gain = 2 * lr @ a - a @ Gr @ a                    # = max over c >= 0
+    kkt = np.max(lr - Gr @ a) / max(np.abs(lr).max(), 1e-300)   # must be <= ~0 at the optimum
+    return har, har + gain, int((a > 0).sum()), kkt
 
 
 # quadrature self-check on the disc
@@ -77,6 +81,6 @@ for q, nm in ((4, "x^4+y^4<=1"), (np.inf, "square")):
     for vd in ((1, 0), (1, 1)):
         out = []
         for lam in (0.1, 0.05, 0.025, 0.0125):
-            h, s, k = S2(lam, vd, q)
-            out.append("lam=%.4f: %.2f / %.2f (%d charges)" % (lam, h / lam ** 2, s / lam ** 2, k))
+            h, s, k, kkt = S2(lam, vd, q)
+            out.append("lam=%.4f: %.2f / %.2f (%d charges, kkt %.0e)" % (lam, h / lam ** 2, s / lam ** 2, k, kkt))
         print("%-11s v~%s  S^2/lam^2 harmonic / superharmonic:  " % (nm, vd) + ";  ".join(out), flush=True)

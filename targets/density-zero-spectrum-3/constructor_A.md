@@ -208,6 +208,7 @@ Hence |F̂_1(x_0)| ≥ ¼ for T_1 large. And |F̂(x_0)−F̂_1(x_0)| ≤ Σ_{j�
 - **The question (N161) is answered: YES.** The function of Theorem 1 is bounded, integrable, can be taken real, and its spectrum has a gap around 0.
 - *Still open, not touched here:*
  - the indicator version, and even D*(spec 1_S) < 1 for some 0 < |S| < ∞;
+ - the growth of h*(R) = sup_x|Q∩(x−R,x+R)| (not examined; it is o(R) here);
  - whether a *Riesz skeleton* Λ+[−W,W] with full periodizations carries an example (Problem 1 of `paper/density-zero-spectrum`). Our spectrum is built from many arithmetic progressions, not from a Riesz skeleton.
 - *Relation to the first pass.* Theorem B of the first pass (no indicators on separated skeletons) is untouched. With Theorem 1 it shows that the indicator case is really harder: general functions with D* = 0 exist. The exclusions of the first pass (Benedicks periodization, supports with periodic gaps, separated Riesz-type spectra for indicators) do not apply to this construction. Its spectrum has no such structure, and its support contains pulses on many different lattices.
 - *Where the earlier obstructions broke.* The nonlinear iterations of Nazarov–Olevskii type double the spectrum. The present construction is linear: errors are encoded, never squared. The first-pass note says that exact vanishing "seems to need multiplication by functions of the full current state". Here it comes instead from sampling: the pulses occupy a set of small measure, and only the copies of the error at high frequencies remain.

@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 """One stage of Lemma 3 with toy parameters (illustration; no proof depends on it).
 
 G = normalized bump on (-1,1), theta = 0, so e^ = G^.  Pieces i_k = -Om..Om, rates lam_k = Lam + kap k, width w,

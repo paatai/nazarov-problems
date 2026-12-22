@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 """Encoding lemma, numerical illustration (no proof depends on it).
 
 g has spectrum in [-1/2,1/2]; P = sum_n (2 pi/lam) g(t_n) w_n^{-1} psi((t-t_n)/w_n), t_n = 2 pi n/lam,

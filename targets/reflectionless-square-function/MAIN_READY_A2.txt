@@ -1,10 +1,13 @@
 Curated by Paata Ivanisvili
-Target reflectionless-square-function, second part (problems N055, N052(a)). NOT FROZEN YET (04:51 PT, 22 December 2026): internal check in progress; do not start the audit from this version. The frozen version with final md5 values will replace this file.
-constructor_A2.md      md5 ebcc6b8b38eeb5d1f73425a7f20267aa
+Target reflectionless-square-function, second part (problems N055, N052(a)). FROZEN: 05:23 PT, 22 December 2026.
+constructor_A2.md      md5 ebcc6b8b38eeb5d1f73425a7f20267aa  (unchanged since 04:44 PT)
 blind_statements_A2.md md5 da8c18580e30a138db6b29bd641a7def
-(constructor_A.md, md5 5b7bfee3ee863cacacdef634796fd4ee, is unchanged; constructor_A2.md uses its Sections 3-7B.)
+errata_A2.md           md5 269473946f2b0de7ddc70cdae18f4ba1  (minor points of an internal read-through; no statement or argument changes)
+constructor_A2.md uses Sections 3-7B of constructor_A.md (audited text md5 5b7bfee3ee863cacacdef634796fd4ee; the errata section appended by the recorder is not part of it).
 
 Claims (d >= 3, s in (1,d-1) not an integer, k = ceil(s), and s <= 3 or s >= d-3 or d <= 11; mu nice and reflectionless for the s-Riesz transform):
-Theorem A2.1: with nu = chi_R mu, int int_0^infty delta_nu(x,r)^2 dr/r dnu <= C R^{-2(k-s)} mu(B(0,2R)), where delta_nu is the distance of r^{-k}nu(x+r.) to multiples of H^k on k-planes. So mu is k-planar at small scales. (For k = 2 this is Theorem 5(b) of constructor_A.md.)
-Theorem A2.2: if limsup R^{-2k/3} mu(B(0,R)) < infinity, then mu = 0. (Theorem 2(b) of constructor_A.md had every exponent g < 2k/3; the new point is the exponent 2k/3.)
-Section 4 of constructor_A2.md contains notes only (computations and numerics on the positivity statement (RP), and remarks on N051, N047, N053); nothing is claimed there.
+Theorem A2.1: with nu = chi_R mu, int int_0^infty delta_nu(x,r)^2 dr/r dnu <= C R^{-2(k-s)} mu(B(0,2R)), where delta_nu is the distance of r^{-k}nu(x+r.) to multiples of H^k on k-planes. (For k = 2 this is Theorem 5(b) of constructor_A.md.)
+Theorem A2.2: if limsup R^{-2k/3} mu(B(0,R)) < infinity, then mu = 0. (New point: the exponent 2k/3 itself. Empty for k = 2, s < 4/3 + eta_d.)
+Internal check: no gap found. Weakest steps: Section 2.2, Step 4 (linearization at k-planes) and Step 5; Section 3.2(c) (blow-down with measures that are not uniformly nice).
+
+Also: constructor_A3.md, md5 f2a8897eb417e48da525c07ad628160d: a short proved proposition on gaps in the support (1 <= s < d, also integers), with a heuristic discussion.
