@@ -16,14 +16,14 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 17:43 PT:
+Status at 2026-12-21 17:55 PT:
 - Counts of the README index: 56 green, 86 half, 46 yellow, 49 red. At the start of the run: 42, 65, 43, 87.
-- Recorded after 16:30 PT: N174, N123, N073, N012, N148 (green); N063 (red -> half); N190 (b), N054 (all complex measures), N095 item (29), N052 item (4) and N051 (half, stronger); a remark on N097/N098 (status unchanged). See PROGRESS.md.
-- In their two checks, not recorded: planar bodies homothetic to their body of buoyancy (`targets/buoyancy-homothety-planar`; hostile audit passed, belongs to N123); the same for unconditional bodies in R^n (`targets/flotation-homothety-revolution`, files `*_U*`); the half-space theorem
-  for reflectionless measures (`targets/reflectionless-liouville`, `audit_hostile_B.md`; N052/N051); item (29) of N095 for all s > m/2 + 2 (`targets/upper-tail-finite-smoothness`, `*_R6*`); lower and upper tails for band-limited ensembles at every level with general coefficients (`targets/natural-upper-tail-bandlimited`, `*_L*`);
-  one Lambda(4)-set for all eps (`targets/lambda-p-direction-two`, `*_S*`; N127); a singular Rajchman measure in the examples of N013 (`targets/singular-almost-intertwiners`, `*_S*`); an invariant matching of the lattice with the Ginibre process with tails exp(-cR^4) (`targets/ginibre-lattice-matching`; the rest of N063, constructor at work since 17:40 PT).
+- Recorded after 16:30 PT: N174, N123, N073, N012, N148 (green); N063 (red -> half); stronger results on N190 (b), N054 (all complex measures), N095 (item (29) for all C^2 fields of the class; every level for the band-limited ensembles), N051/N052 (slabs, half-space theorem), N013 (rank three, Rajchman measure),
+  N123 (body of buoyancy: planar bodies, unconditional bodies in R^n); a remark on N097/N098 (status unchanged). See PROGRESS.md.
+- In their checks, not recorded: an invariant matching of the lattice with the Ginibre process with tails exp(-cR^4) (`targets/ginibre-lattice-matching`; the last open part of N063; proof written, blind reconstruction positive in its first version, hostile audit at work); one Lambda(4)-set for all eps (`targets/lambda-p-direction-two`, `*_S*`; N127;
+  hostile audit passed, blind reconstruction in level 2); bodies of buoyancy of K = -K whose reflections have normals that span R^n (`targets/flotation-homothety-revolution`, `audit_hostile_E.md`; N123).
 - Papers final today (12): `local-asymmetry-sharp`, `invariant-colouring-gap`, `bernstein-extremal-structure`, `busemann-k-intersection`, `cube-poincare-duality`, `cauchy-pv-zero-density`, `nodal-upper-tail-plane`, `nodal-upper-tail-ensembles`, `log-integrability-spectra`, `positivity-volume-analytic`, `busemann-petty-revolution`,
-  `almost-intertwiners-singular`. Each of them is being read once more by a third reader (`CONFIRM.md` in the paper folder). Both paper audits passed, fixes being merged: `flotation-homothety-symmetric` (N123). In the paper audits: `gef-zeros-weakly-correlated-lattice` (N073, N063), `reverse-jensen-gauge` (N174), `beurling-constructive-sharp` (N148),
+  `almost-intertwiners-singular`; each was read once more by a third reader (`CONFIRM.md`), and the corrections are applied. Both paper audits passed, fixes being merged: `flotation-homothety-symmetric` (N123). In the paper audits: `gef-zeros-weakly-correlated-lattice` (N073, N063), `reverse-jensen-gauge` (N174), `beurling-constructive-sharp` (N148),
   `bellman-equation-viscosity` (N012). A folder in `paper/` whose STATUS.md does not say FINAL is a draft.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
