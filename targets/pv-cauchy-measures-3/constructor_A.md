@@ -255,3 +255,19 @@ This answers the question of \cite[Section~5, p.~306]{MPoV08}, which comb-like d
 *What remains (sheet):* (i) positive solutions off a line: are they limits of positive explicit ones in a suitable sense? (ii) which rectifiable sets carry positive solutions?
 
 *Bibliography to add:* A. Eremenko, P. Yuditskii, *Comb functions*, Contemp. Math. 578 (2012), 99-118, arXiv:1109.1464; A. Poltoratski, C. Remling, *Approximation results for reflectionless Jacobi matrices*, Int. Math. Res. Not. IMRN 2011, no. 16, 3575-3617, arXiv:1005.2149; P. Mattila, M. S. Melnikov, *Existence and weak-type inequalities for Cauchy integrals of general measures on rectifiable curves and sets*, Proc. Amer. Math. Soc. 120 (1994), 143-149.
+
+---
+
+# Errata after the audit (added by the recorder, 09:15 PT, 22 December 2026)
+
+The text above is the audited version (md5 ee91454daf0ba98d5265ca7f1de45c26). All claims passed the hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`, level 1). No proof was changed.
+
+- W1 (Corollary 2, wording; asked for by the blind reconstruction). "Carried by finite unions gamma^n" means that gamma^n is the union of the arcs that *define* nu_n, that is Cnu_n = P_n/rho with the function rho of the arcs gamma^n. If it only means |nu_n|(C\gamma^n)=0, the "if" part is false: let nu=nu_n be the arcsine measure of [0,1] and E=gamma^n=[0,1] u [2,3]; then C(nu) is not 0 on [2,3]. The proof in Section 5 uses the first meaning.
+- F1 (Theorem 3(b), credit). The correspondence between the measures and the pairs (m,H), including "every upper semicontinuous H occurs" and the uniqueness, is known: [EY, Section 5, Theorem 5]; for measures with compact support see [MPV, Section 5]. New is the criterion (T).
+- F2 (header and Section 8, the class in the source). In Jaye–Nazarov "measure" means a non-negative measure (arXiv version, Section 2), and atoms are not excluded. The sentence of [MPV, p. 290] is about complex measures without atoms. Both classes have to be named.
+- F3 (Theorem 3(a) and Section 8, wording). The sets E and F are not free: condition (iii) excludes a singular part and does not follow from (i) and (ii). For E empty and F=(0,infinity) the formula gives m/z, a point mass.
+- F4 (credit). The division by s=exp(b/2) is the classical method for singular integral equations and Riemann–Hilbert problems. For bounded E in R and 1<p<2 the solutions with density in L^p(E) form the null space of the finite Hilbert transform: dimension m for m intervals (H. Widom, Trans. Amer. Math. Soc. 97 (1960), 131–160), infinite dimension otherwise (K. F. Clancey, Trans. Amer. Math. Soc. 212 (1975), 347–354). An early result of the form of Theorem 1 on an interval, for p<1: A. B. Aleksandrov, Math. USSR-Sb. 35 (1979), 301–316.
+- F5 (Theorem 3(b), the question of 2008). The class in [MPV, Section 5] is that of measures with compact support.
+- F7 (Section 3, tools). (T1) and (T2) are used in Section 7 on an unbounded Lipschitz graph; they hold there as well.
+- R1 (Section 8, exact statement; found by the recorder). "Conjecture 5.13 ... is false" says more than what was verified. Verified is: there are positive solutions of finite energy that are not critical with respect to any *compact* polar set (`pv-cauchy-measures-2`, Corollary 6). This is the negative answer to Problem 5.1 of the list of W. Van Assche (2008), where the polar set is compact by definition. In the definition in the paper of Martinez-Finkelshtein and Rakhmanov the polar set need not be closed.
+- R2 (status line and Section 8). The words "full description" and "full characterization" are the constructor's assessment. The record keeps N054 as "partial" (see `AUDIT.md`, decision on the label).

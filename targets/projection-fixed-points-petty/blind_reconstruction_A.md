@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) of `blind_statements_A.md`, target `projection-fixed-points-petty` (N108, d = 3)
 
-Statements file: md5 943d508381b6bc6f173f81944313095c. Started 08:36 PT, 22 December 2026; first version 09:05 PT.
+Statements file: md5 943d508381b6bc6f173f81944313095c. Started 08:36 PT, 22 December 2026; first version saved 08:53 PT.
 
 **Read:** the statements file; the sheet `problems/N108-*/problem.tex` (allowed). **Not opened:** `constructor_A.md`, `NOTE.md`, `SKETCH.md`, `MAIN_READY.txt`, `code_A/`, any audit of this target. *Disclosure:* before reading the rules I listed the target folder once (`ls`, 08:36 PT); I saw file names, sizes and times, no contents. No literature search before the proofs were written down.
 
@@ -14,7 +14,7 @@ Statements file: md5 943d508381b6bc6f173f81944313095c. Started 08:36 PT, 22 Dece
 | C2 (three formulas) | **PROVED** | the third formula is an identity for four real numbers with sum 0 |
 | C3 (h_{Π²K}(x) = 4V₂(∫K_x(t)dt)) | **PROVED** | |
 | C4 (attraction implies uniqueness) | **PROVED** | P decreases under Π; connectedness |
-| C1 for parallelograms | **OPEN** (first version) | the proof breaks at a precise point, see Section 7 |
+| C1 for parallelograms | **OPEN** | neither proved nor refuted; Section 7 says where the proof breaks and proves a partial result (Proposition 6) |
 
 The statements file contains no separate corollary on the accumulation of solutions. Section 6 states and proves the one that follows from C1.
 
@@ -119,9 +119,23 @@ With η = θε²/32 and R large this is ≥ (1+θ)h_R, which contradicts 0 < h_R
 
 *In the space of origin-symmetric convex bodies modulo GL(3), every limit of solutions that are not prisms is a strictly convex solution or the class of the cube.* The limit K of such solutions is a solution, since Π is continuous and the space is compact. If K is not strictly convex, it is a prism by (F3), and by C1 its base is a parallelogram.
 
-## 7. Parallelograms (first version: OPEN)
+## 7. Parallelograms: OPEN, with a partial result
 
-For a parallelogram ν₀ has two directions e₁,e₂, W is concentrated on the pairs (e₁,e₂),(e₂,e₁), and 𝒯β = β_{e₁,e₂} is the product of the marginals. So every product measure is a fixed point of 𝒯, Proposition 4 is false, and Lemma 3 fails too (mass may escape along the axes). The blow-up of first order gives no contradiction; one has to go to the next order.
+**Where the proof breaks.** For a parallelogram ν₀ has two directions e₁,e₂, W is concentrated on the pairs (e₁,e₂),(e₂,e₁), and 𝒯β = β_{e₁,e₂} is the product of the marginals. So every product measure is a fixed point of 𝒯, Proposition 4 is false, and θ₀ = 0, so Lemma 3 fails too (mass may escape along the axes). The blow-up of first order gives no contradiction; one has to go to the next order.
+
+*Notation.* Modulo GL(3) the prism is the cube [−1,1]³. Let φ(v) = |v|₁−|v|_∞ (the sum of the two smaller coordinates in absolute value). Write v = v_i(e_i+r), where i is an index of a largest coordinate, r_i = 0, |r_k| ≤ 1. Let β^i be the image of |v_i|dN restricted to {i(v) = i} under v ↦ r, n_i its mass and |r| = |r_k|+|r_l|. So ω := ∫φdN = Σ_i∫|r|dβ^i. For solutions that tend to the cube n_i → 1 and ω → 0.
+
+**Proposition 6.** There is an absolute constant C₀ such that for every solution with n₁,n₂,n₃ ∈ [½,2]
+ Σ_i∬min(|r_k−r′_k|,|r_l−r′_l|)dβ^i(r)dβ^i(r′) + Σ_k∫⁴min(|r_k−r′_k|,|s_k−s′_k|)dβ^i(r)dβ^i(r′)dβ^l(s)dβ^l(s′) ≤ C₀ω², (7.1)
+where {i,k,l} = {1,2,3}.
+*Proof.* By C2 c ≤ 8|K|. So (3.1) with φ, the first formula of C2 and the symmetry of N⁴ give
+ 0 ≥ 8∫φ(z)dN⁴−8|K|∫φdN = (8/3)∫⁴ΨdN⁴, Ψ = Σ_πφ(z_π)−Σ_kφ(v_k)|det of the other three|, (7.2)
+with the sum over the three pairings π of {1,2,3,4}, z_π = (v_a×v_b)×(v_c×v_d) for π = {ab|cd}. Scale the four vectors to the form e_i+r, that is, integrate with respect to the β^i. The z_π and the determinants are multilinear in the vectors, and φ is a Lipschitz function. O(prod) denotes a quantity bounded by a constant times the sum of the products |r||r′| of the tilts of two *different* vectors; ∫O(prod)dN⁴ ≤ Cω². Consider the clusters in which the four vectors lie.
+ - *Two in one cluster, one in each of the others* (12 orderings for each choice). Let p = (a,1), q = (b,1), u = (1,u₂,u₃), y = (y₁,1,y₃), Δ = a−b. Up to signs and O(prod) z_{pu|qy} = (b₁,a₂,1), z_{py|qu} = (a₁,b₂,1), z_{pq|uy} = (Δ₁,Δ₂,0), det(q,u,y) = det(p,u,y) = 1, det(p,q,y) = Δ₁, det(p,q,u) = Δ₂. For small tilts Ψ = (|b₁|+|a₂|)+(|a₁|+|b₂|)+min(|Δ₁|,|Δ₂|)−(|a₁|+|a₂|)−(|b₁|+|b₂|)+O(prod) = min(|Δ₁|,|Δ₂|)+O(prod); the terms φ(u)|det(p,q,y)|, φ(y)|det(p,q,u)| are O(prod).
+ - *Two in each of two clusters* (6 orderings). Let p,q be as before, u = (1,u₂,u₃), u′ = (1,u′₂,u′₃), δ = u−u′. Up to signs and O(prod) z_{pu|qu′} = (Δ₂,0,δ₂), the same for {pu′|qu}, z_{pq|uu′} = 0, and all four determinants are of first order. So Ψ = 2min(|δ₂|,|Δ₂|)+O(prod). The common index is that of the third cluster.
+ - *Three or four in one cluster*: all terms are O(prod).
+Large tilts (|r| between a fixed small constant and 1) need no separate discussion, since the expansions are identities up to products of tilts of different vectors: ⟨check⟩.
+Inserting this into (7.2) gives (7.1). ∎
 
 ## 8. C4
 

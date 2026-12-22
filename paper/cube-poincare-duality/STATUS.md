@@ -7,10 +7,12 @@ the fixes of both. The target `targets/cube-poincare-duality/` passed its hostil
 
 - Title: *The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2*. Problems N207 and N205.
 - 18 pages, 21 references.
-- Current version: 1.1 (two status sentences on the case p = 1; see the last section and `REVISIONS.md`).
+- Current version: 1.1, revision 1 (1.1: two status sentences on the case p = 1; revision 1: range of a quoted theorem; see the last two sections and `REVISIONS.md`).
 
 | file | md5 |
 |---|---|
+| `main.tex` (version 1.1, revision 1) | `699eee180f7f7712f8ab770455bf6029` |
+| `main.pdf` (version 1.1, revision 1) | `46b7d0d5ceb095db788c5c0064bd7056` |
 | `main.tex` (version 1.1) | `86074e1c28e175bbfbba13ecfbab112a` |
 | `main.pdf` (version 1.1) | `8e1dddab3ad93f8a41ccfc5f9b4c77f0` |
 | `main.tex` of version 1, read by the third reader | `ee3e41d0c9aabb0e2875fb313ef89fb1` |
@@ -133,3 +135,10 @@ A reader who had not written, audited or merged the paper read the final version
 - 2026-12-21 22:45 PT: **Version 1.1 (two sentences only).** §1.2 and Remark 7.2 said that T₁ = √(2/π), and the bound √(π/2) for ‖Tg‖_∞/‖g‖_∞, are claimed in unrefereed preprints. The proof has been checked
   since by two readers of this project (sheet N206). The two sentences now say so, name Tomar first, and state the consequence c_p ≥ (2/π)^((4−3p)/2) without "would". No theorem, proof or number changed;
   no new reference. Exact old and new text: `REVISIONS.md`. `main.tex` md5 86074e1c28e175bbfbba13ecfbab112a, `main.pdf` 18 pages, md5 8e1dddab3ad93f8a41ccfc5f9b4c77f0; clean log. The paper stays FINAL.
+
+## Version 1.1, revision 1 (range of a quoted theorem; no theorem changed)
+
+- 2026-12-22 09:16 PT: **one passage of §1.2.** The paper quoted Theorem 1.10 of Durcik–Ivanisvili–Roos (‖∇f‖_p ≥ ‖f − 𝔼f‖_p for f with values in {0,1} and all p ≥ 1.00114). For p ≥ 5 this inequality is false (indicator function
+  of one point of {−1,1}²). The passage now states it for 1 ≤ p ≤ 2, with the reason, and names the range in which the quoted statement fails. This is a remark on the literature; no result of the paper uses it. No theorem, proof or number of the paper
+  changed; no new reference. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`. Origin: `catalog/recheck/sheetcheck_f.md`, Section 3, item 9; checked a second time.
+  `main.tex` md5 699eee180f7f7712f8ab770455bf6029, `main.pdf` 18 pages, md5 46b7d0d5ceb095db788c5c0064bd7056; clean log. The paper stays FINAL.

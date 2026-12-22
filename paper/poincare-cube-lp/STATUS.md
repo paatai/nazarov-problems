@@ -1,3 +1,11 @@
+## Version 2.2, revision 1 (22 December 2026, 09:16 PT): range of a quoted theorem; no theorem changed. FINAL
+
+§1.2, "Boolean functions", quoted Theorem 1.10 of Durcik–Ivanisvili–Roos (‖∇f‖_p ≥ ‖f − 𝔼f‖_p for Boolean f and all p ≥ 1.00114). For p ≥ 5 this inequality is false (one point of Ω₂). The passage now states it for 1 ≤ p ≤ 2,
+with a short proof from the case p = 1, and names the range in which the quoted statement fails. This is a remark on the literature; no result of the paper uses it. No theorem, proof or number of the paper changed.
+Exact old and new text: `REVISIONS.md`, last section. **The new sentences were not read by the paper auditors.** Origin: `catalog/recheck/sheetcheck_f.md`, Section 3, item 9; the counterexample and the chain of inequalities
+were checked a second time, by hand and for all Boolean functions with n ≤ 4.
+`main.tex` md5 `bb4fa51b662fc88aa182d8de4eae041a`, `main.pdf` md5 `904503c70c0f7e2131cfa4d9897e3703`, 22 pages; no warnings, no overfull boxes, no undefined references; the eight underfull lines in the file list of §10 as before, and one page with slightly stretched spacing.
+
 ## Version 2.2 (2026-12-21 23:08 PT; Problem 1.10 has been answered)
 
 **Version 2.2 (one sentence of the abstract, two notes, two references).** The abstract, §1.6 and §9 now say that Problem 1.10 has been answered, with p₀ = 4/3, by Theorem 1 of `paper/cube-poincare-duality`. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 2.2".

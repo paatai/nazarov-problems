@@ -10,10 +10,10 @@ Curated by Paata Ivanisvili
 
 | statement | verdict | remarks |
 |---|---|---|
-| Claim 5 (3 ≤ d ≤ 6, no further hypothesis) | VALID | d = 3: Claim 2 of report A. d = 4, 5, 6: section 3; an explicit iteration with rigorous interval arithmetic for one parameter (the quotient c of the two constants), and section 9 of report A for bodies near the ball |
+| Claim 5 (3 ≤ d ≤ 6, no further hypothesis) | VALID | section 3 (max w ≥ ((d−1)/(d+1))²) together with section 9 of report A (max w smaller). An explicit iteration with rigorous interval arithmetic for one parameter, the quotient c of the two constants: 9, 11, 14, 17 parameter intervals for d = 3, 4, 5, 6. For d = 3 this is a second, independent proof of Claim 2 of report A |
 | Claim 6 (d ≥ 7, inner ball with relative section volume ≥ 2/d) | VALID | section 2; the proof of report A, section 9, with the torsional rigidity of the hemisphere; by hand for d ≥ 60, rigorous interval check of an explicit inequality for 7 ≤ d ≤ 62 |
 
-The constant 2/d in Claim 6 is not needed for the method of section 3; see section 4.
+For small d ≥ 7 the hypothesis with 2/d is not needed (section 4); for large d my method needs a hypothesis of this kind.
 
 ## 1. What is used from report A
 
@@ -27,7 +27,7 @@ Everything in sections 1 and 9 of report A holds for all d ≥ 3 and for general
   (∫_P v)² ≤ (|S|τ_m/(2m))∫_P|∇v|².  (1.4)
 Expand the function 1 on S_+ in Dirichlet eigenfunctions; only the zonal harmonics of odd degree j occur, with eigenvalues j(j+m−1), so τ_m ≤ β_m+(1−β_m)m/(3(m+2)), where β_m = (m+1)(avg_{S_+}x₀)² is the part of the first one. avg_{S_+}x₀ = (2/m)/B(½,m/2) and B(½,m/2) = √πΓ(m/2)/Γ((m+1)/2) > √(2π/m), hence
   β_m < (2/π)(1+1/m), τ_m ≤ (1+2β_m)/3.  (1.5)
-(τ_1.. values: τ_3 = 0.750, τ_6 = 0.724, τ_m → log 2.)
+(Numerically τ_2 = 0.7726, τ_3 = 0.750, τ_6 = 0.724, τ_{199} = 0.694.)
 
 ## 2. Claim 6
 
@@ -35,7 +35,7 @@ Let M ≤ 1−2/d. In section 9.4 of report A replace the Faber–Krahn inequali
   **2τ ≤ τ_m Z̄²/m.**  (2.1)
 So it is enough that τ_mZ̄² < 2τm for all τ ∈ (0,1) (τ ≤ M < 1 always), and by monotonicity only M = 1−2/d has to be considered.
 
-**d ≥ 60, by hand.** Use the weight ω₁(x) = (1−x)^{−ϖ}, ϖ = (d²+1)/m². Section 9.5 of report A shows: if ν ≤ ½+2d/m² then Z̄² ≤ 4τρ_M^{2ϖ−1}, ρ_M = 1/(1−M) ≤ d/2. The condition holds: ν ≤ (d/m−½)log(6ρ_M^ϖ)/m+(d/(2m))(ρ_M^{2/m}−1), which for d = 60 is ≤ 0.046+0.063 and decreases in d. So
+**d ≥ 60, by hand.** Use the weight ω₁(x) = (1−x)^{−ϖ}, ϖ = (d²+1)/m². Section 9.5 of report A shows: if ν ≤ ½+2d/m² then Z̄² ≤ 4τρ_M^{2ϖ−1}, ρ_M = 1/(1−M) ≤ d/2. The condition holds: ν ≤ (d/m−½)log(6ρ_M^ϖ)/m+(d/(2m))(ρ_M^{2/m}−1), which for d = 60 is ≤ 0.047+0.063 and decreases in d. So
  τ_mZ̄²/(2τm) ≤ (2τ_m/m)(d/2)^{1+4d/m²} = τ_m·(d/(d−1))·(d/2)^{4d/(d−1)²}.
 The product of the last two factors decreases for d ≥ 60, and for d = 60 it is < 1.2858; by (1.5) τ_m ≤ 0.7650 for m ≥ 59. The product is < 0.984 < 1. ∎
 
@@ -43,14 +43,14 @@ The product of the last two factors decreases for d ≥ 60, and for d = 60 it is
 
 Hence c = 1 and K is a ball with centre o. ∎
 
-## 3. Claim 5, d = 4, 5, 6
+## 3. Claim 5, d = 3, 4, 5, 6
 
 For M ≤ M_d := ((d−1)/(d+1))² the statement is proved in section 9 of report A. So let M ≥ M_d and τ > 0. The new points are: (a) the comparison lemma is iterated with the full determinant inequality (1.2); (b) M near 1 is possible only for certain τ.
 
 ### 3.1. Comparison, iterated
 
-Let S(x) = ess sup{ξ(θ)⁺ : w(θ) ≥ x}, a non-increasing function on [−M,M]. By (1.1), and since f ≤ 2c,
-  f_− ≤ H_−+y for all y ≥ min{2τ+S(1−H_−), 2c−H_−}.  (3.1)
+Let 𝒮(x) = ess sup{ξ(θ)⁺ : w(θ) ≥ x}, a non-increasing function on [−M,M]. By (1.1), and since f ≤ 2c,
+  f_− ≤ H_−+y for all y ≥ min{2τ+𝒮(1−H_−), 2c−H_−}.  (3.1)
 Put G₄ = A_++A_−−2(1+dg²/(1−w²))^{1/m}. By Bernoulli's inequality G₄ ≥ 0. (1.2) reads
   A_+(t_+^{−1/m}−1) ≤ A_−(1−t_−^{−1/m})−G₄.
 Let φ(v) = 1−(1+v)^{−1/m}, Φ(z) = 1−(1+z)^{−m}; both are increasing and concave and vanish at 0. Let z = t_+^{−1/m}−1, so ξ = H_+Φ(z). Since (H_+/A_+)(A_−/H_−) = q := ((1+s_−)/(1+s_+))^{d/m+m/2},
@@ -59,9 +59,9 @@ and therefore ξ ≤ 0 if E ≤ 0, and
   ξ ≤ H_+Φ(E/(mH_+)) if E > 0.  (3.2)
 The right side is increasing in E and in H_+, E is increasing in y, and mφ(v)/v ≤ 1 is decreasing in v.
 
-**Lemma A.** If X is non-increasing and S ≤ X on [−M,M], then S(x) ≤ (𝒯X)(x) := sup of the right side of (3.2) (0 if E ≤ 0) over all w ∈ [x,M] and all g ≥ 0 with H_± ≥ 1−M, where y = min{2τ+X(1−H_−), 2c−H_−}.
+**Lemma A.** If X is non-increasing and 𝒮 ≤ X on [−M,M], then 𝒮(x) ≤ (𝒯X)(x) := sup of the right side of (3.2) (0 if E ≤ 0) over all w ∈ [x,M] and all g ≥ 0 with H_± ≥ 1−M, where y = min{2τ+X(1−H_−), 2c−H_−}.
 
-So, starting from the trivial bound S ≤ 1+M, one may apply 𝒯 any number of times; every iterate is an upper bound of S. No continuity argument and no smallness of S is needed.
+So, starting from the trivial bound 𝒮 ≤ 1+M, one may apply 𝒯 any number of times; every iterate is an upper bound of 𝒮. No continuity argument and no smallness of 𝒮 is needed.
 
 ### 3.2. Integral lemma
 
@@ -92,25 +92,28 @@ The bounds (l) and (ψ) are non-decreasing in M.
 4. It constructs V, checks the hypothesis of Lemma B on every cell and checks τ_mZ̄² < 2τ₁m.
 5. It stops when (ψ) at M = M_d is larger than τ₂; then all remaining bodies have M < M_d.
 
-Result: **complete for d = 4, 5, 6** (tables in `claim5_d4.txt`, `claim5_d5.txt`, `claim5_d6.txt`).
+Result: **complete for d = 3, 4, 5, 6** (outputs `claim5_d3.txt`, …, `claim5_d6.txt`; grids 1600×280, 1000×240, 1600×280, 2400×320; between half a minute and three minutes on one core).
 
 | d | number of intervals [τ₁,τ₂] | range of τ covered | largest M̄ | largest value of τ_mZ̄²/(2τ₁m) |
 |---|---|---|---|---|
+| 3 | 9 | [0.0016, 0.292] | 0.9231 | 0.988 |
 | 4 | 11 | [0.00081, 0.501] | 0.9818 | 0.972 |
 | 5 | 14 | [0.00042, 0.650] | 0.9966 | 0.976 |
 | 6 | 17 | [0.0002, 0.756] | 0.9994 | 0.970 |
 
-The values near 1 are caused by the choice of long intervals and by the discretisation; in floating point (`explore_all_M.py`) the quotient is ≤ 0.40 (d = 4), ≤ 0.42 (d = 5), ≤ 0.47 (d = 6) for all possible (M,τ). For smaller τ (ψ) gives M < M_d.
+The values near 1 are caused by the choice of long intervals and by the discretisation; in floating point (`explore_all_M.py`) the quotient is ≤ 0.48 (d = 3), ≤ 0.40 (d = 4), ≤ 0.42 (d = 5), ≤ 0.47 (d = 6) for all possible (M,τ). For smaller τ (ψ) gives M < M_d.
 
 So τ > 0 is impossible, c = 1 and K is a ball with centre o. ∎
 
 ## 4. Remarks
 
-* A floating point version of section 3 (`explore_all_M.py`) gives quotients τ_mZ̄²/(2τm) far below 1 for 7 ≤ d ≤ 10 and all M, for instance ≤ 0.23 for d = 7 and M ≤ 0.97. So I expect that Claim 6 holds without the hypothesis on the inner ball; for a fixed d the program of section 3 can decide it. I did not find a proof for all d.
-* The proofs use only: K convex, ρ^{d−1}(θ)+ρ^{d−1}(−θ) = const, S_K+S_{−K} = const·σ.
+1. *Claim 6 without the inner ball.* The method of section 3 can be applied for every fixed d. In floating point (`explore_all_M.py`) the quotient τ_mZ̄²/(2τm) stays below 1 for all possible M if 7 ≤ d ≤ 10 (largest values about 0.5 for d = 7, 8 and 0.9 for d = 10), so for these d I expect the statement without any hypothesis on an inner ball. DIM7TEXT For d = 20 the quotient exceeds 1 for M near 0.999: for large d bodies with a thin spike (M near 1, τ very small) are not excluded by this method, and a hypothesis as in Claim 6 (or a localised version of Lemma B) is needed.
+2. *The constant 2/d.* For the argument of section 2 the exact threshold is, in floating point, 1−M ≥ 1.95/d (d = 7), 1.81/d (d = 10), 1.46/d (d = 20), 1.12/d (d = 50).
+3. *Report A, Claim 1.* The announcement of this task mentioned a proof of the statement on equal chords (Claim 1 of `blind_statements_A.md`) without a computer. The statements file A2 does not contain it, and I did not find such a proof. What I can say: the analogues of Lemmas A and B for k = 1, d = 3 are f_− ≤ 2h_−−1+2τ+𝒮(1−h_−), 𝒮(x) = ess sup{(2h_+−1−f_+)⁺ : φ ≥ x}, and −ΔV(φ) ≤ Z̄, V(0) = 0, V′ ≥ 1 ⇒ 2τ ≤ (4log²2−6log2+3)Z̄² = 0.7629 Z̄² (from e ≤ 2φ²+|∇φ|² and V(φ)* ≤ Z̄u on the hemisphere, u = log(1+cos t)). In floating point V(φ) = φ is already sufficient for c ≤ 1.3 (quotient 0.763 for c → 1, 0.61 for c = 1.15, 0.82 for c = 1.3), and a better V for all c (at most 0.95). So a proof by hand would have to establish two explicit inequalities in two variables; I did not do this. The proof in report A is complete, but uses the computer.
+4. The proofs use only: K convex, ρ^{d−1}(θ)+ρ^{d−1}(−θ) = const, S_K+S_{−K} = const·σ.
 
 ## 5. Log (Pacific times, 22 December 2026)
 
 * 08:51 statements file read (report A was finished before).
-* 08:57 Claim 6 checked for small d; 09:02 Claim 5 complete for d = 4 and d = 5.
+* 08:57 Claim 6 checked for small d; 09:01–09:12 Claim 5 complete for d = 4, 5, 6 and 3.
 * No other file of the folder was opened, no git command was used, no literature search beyond the one described in report A.

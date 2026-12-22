@@ -1,3 +1,11 @@
+## Version 8, revision 2 (22 December 2026, 09:16 PT): wording on the word "sharp"; no theorem changed. FINAL
+
+The source believes that its bound (1.7), τ_C ≲ L²/γ + log γ, is sharp, possibly up to a logarithmic correction in γ. The paper called this false without saying in which sense. It is false as a statement about all
+admissible data (Corollary S). As a bound in terms of L and γ alone, (1.7) is best possible up to a constant factor for L² ≥ γ log γ (Corollary Q(d) with θ = χ = γ^(1/2), ε = 1, M₀ = Bγ). Four places of `main.tex` now
+say so: the abstract, the paragraph after Corollary S, Section 1.11 (F3) and Remark 10.24(c). Exact old and new text: `REVISIONS.md`, last section. No theorem, proof or number changed.
+**The new sentences were not read by the paper auditors.** Origin: check of the sheet N178 (`catalog/recheck/sheetcheck_d.md`). (Revision 1 of version 8 is the one of 11 December 2026, below.)
+`main.tex` md5 `9aa8913fc4f62cbfeb6932487b727fc4`, `main.pdf` md5 `d92abb39b05250f186afd60fecb1e3e2`, 72 pages. Build: four runs of `TZ=America/Los_Angeles pdflatex` in a scratch directory; no warnings, no overfull or underfull boxes, no undefined references; metadata unchanged.
+
 ## Version 8: FINAL (2026-12-11 00:46 UTC) — both v8 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v8.md`): PASS — R1 (the three output files tracked with the stated md5s), R2–R5 verbatim, O1 in STATUS, O3 noted; the other

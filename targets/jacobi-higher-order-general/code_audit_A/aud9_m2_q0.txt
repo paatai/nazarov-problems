@@ -1,0 +1,4 @@
+(i) blocks diagonal, M and Sigma additive: max error 1.8e-15; (ii) F additive: 1.8e-15
+(iii) spectral integral for J, weight 2x^2(x^2-2)^4: 3.54335273;  for J', weight 2y^4, minus the constant int 2 y^4 sqrt(4-y^2) log(2+y): 3.54335273
+(iii) spectral integral for J, weight 2x^2(x^2-2)^4: 15.61205115;  for J', weight 2y^4, minus the constant int 2 y^4 sqrt(4-y^2) log(2+y): 15.61205115
+(iii) spectral integral for J, weight 2x^2(x^2-2)^4: 45.81636455;  for J', weight 2y^4, minus the constant int 2 y^4 sqrt(4-y^2) log(2+y): 45.81636455

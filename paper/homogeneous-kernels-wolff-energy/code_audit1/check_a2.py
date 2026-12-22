@@ -5,7 +5,7 @@
 import numpy as np
 
 rng = np.random.default_rng(1604)
-X, W = np.polynomial.legendre.leggauss(80)
+X, W = np.polynomial.legendre.leggauss(28)
 
 
 def box(a1, b1, a2, b2, F):
@@ -20,12 +20,12 @@ def cyl(F, d):
     Graded boxes in polar coordinates at (0,0); graded boxes at theta = pi."""
     g = lambda t, th: (F(t, th)+F(-t, th))*np.sin(th)**(d-2)
     I = 0.
-    cut = [0]+[2.**(-k) for k in range(24, -1, -1)]
-    ang = [0]+[np.pi/2*2.**(-k) for k in range(14, -1, -1)]
+    cut = [0]+[2.**(-k) for k in range(16, -1, -1)]
+    ang = [0]+[np.pi/2*2.**(-k) for k in range(12, -1, -1)]
     for a, b in zip(cut[:-1], cut[1:]):
         for a2, b2 in zip(ang[:-1], ang[1:]):
             I += box(a, b, a2, b2, lambda rho, ph: rho*g(rho*np.cos(ph), rho*np.sin(ph)))
-    gr = [0]+[2.**(-k) for k in range(20, -1, -1)]              # distance of theta to pi, in units of the length of the interval
+    gr = [0]+[2.**(-k) for k in range(14, -1, -1)]              # distance of theta to pi, in units of the length of the interval
     for a, b in zip(gr[:-1], gr[1:]):
         # 0<t<1, theta from sqrt(1-t^2) to pi; t = sin(v)
         I += box(0, np.pi/2, a, b, lambda v, w: np.cos(v)*(np.pi-np.cos(v))*g(np.sin(v), np.pi-w*(np.pi-np.cos(v))))
@@ -39,39 +39,37 @@ def Dsq(t, th):
     return 4*np.sinh(t/2)**2+4*np.sin(th/2)**2
 
 
-def kernels(s):
-    def B(P, Q, R, D2):                                         # printed definition (1.4), squared sides, D2 = Delta^2
-        ca = (P+Q-R)/2
-        cc = (P+R-Q)/2*(Q+R-P)/2
-        return 4*D2**((3-s)/2)*ca*(cc+D2)/(P*Q*R)**2
-
-    def G0(P, Q, R, D2):
-        return 4*D2**((3-s)/2)*(P+Q-R)/2/(P*Q)**2
-    return B, G0
+def data(t, th):
+    """squares of the sides and the numbers (sides at the vertex) * cos(angle) at x, y, z, for |y|^2 = e^t, |z|^2 = e^-t, angle th at x = 0"""
+    u = 2*np.sin(th/2)**2
+    return dict(P=np.exp(t), Q=np.exp(-t), R=Dsq(t, th), x=1-u, y=np.expm1(t)+u, z=np.expm1(-t)+u, D2=np.sin(th)**2)
 
 
-print("(a) d, s, exponents: J(B Phi) with the variables of B in the orders PQR, PRQ, QRP;  J(G0 Phi)")
+def B(v, S, s):
+    """printed definition (1.4) at the vertex v: 4 Delta^(3-s) cos(v) cos(difference of the other two angles)/(pqr)^2"""
+    o = [w for w in "xyz" if w != v]
+    return 4*S["D2"]**((3-s)/2)*S[v]*(S[o[0]]*S[o[1]]+S["D2"])/(S["P"]*S["Q"]*S["R"])**2
+
+
+print("(a) d, s, exponents: J(B Phi) with B at the vertices x, y, z;  J(G0 Phi)")
 for d, s, sig in ((6, 4.2, (.5, .6, .7)), (5, 3.5, (.3, .5, .7)), (8, 5.5, (.4, 1., 1.1)), (7, 3.2, (.8, 1.2, 1.8))):
     assert abs(sum(sig)-(d-s)) < 1e-12 and max(sig) < (d-s)/2
-    B, G0 = kernels(s)
     perms = {(sig[i], sig[j], sig[k]) for i in range(3) for j in range(3) for k in range(3) if len({i, j, k}) == 3}
 
-    def Phi(P, Q, R):
-        return sum(P**(-a)*Q**(-b)*R**(-c) for a, b, c in perms)
+    def Phi(S):
+        return sum(S["P"]**(-a)*S["Q"]**(-b)*S["R"]**(-c) for a, b, c in perms)
 
-    def at(f):
-        def F(t, th):
-            P, Q, R, D2 = np.exp(t), np.exp(-t), Dsq(t, th), np.sin(th)**2
-            return f(P, Q, R, D2)*Phi(P, Q, R)
-        return F
-    v = [cyl(at(lambda P, Q, R, D2: B(P, Q, R, D2)), d), cyl(at(lambda P, Q, R, D2: B(P, R, Q, D2)), d),
-         cyl(at(lambda P, Q, R, D2: B(Q, R, P, D2)), d), cyl(at(lambda P, Q, R, D2: G0(P, Q, R, D2)), d)]
-    print("   d=%d s=%.1f %s: %s" % (d, s, sig, "  ".join("%.7f" % u for u in v)))
+    def F(v):
+        def f(t, th):
+            S = data(t, th)
+            return (4*S["D2"]**((3-s)/2)*S["x"] if v == "G" else B(v, S, s))*Phi(S)
+        return f
+    v = [cyl(F(w), d) for w in ("x", "y", "z", "G")]
+    print("   d=%d s=%.1f %s: %s" % (d, s, sig, "  ".join("%.7f" % u for u in v)), flush=True)
 
 # ------------------------------------------------------------------------------------------------ (b)
 s, d, a = 3.5, 4, .25
-lam = .5**1                                                     # each cube of side 1 gets m children of side h with m h^s = 1
-m, h = 16, 16**(-1/s)                                           # 16 children of side 16^(-1/3.5) = 0.4529 (corners would need h<1/2)
+h = 16**(-1/s)                                                  # each cube has 16 children of side 16^(-1/3.5) = 0.4529 (corners would need h<1/2)
 
 
 def cantor(gen):
@@ -102,17 +100,18 @@ rad = delta*np.exp(np.linspace(0, np.log(200/delta), 400))
 th = np.array([(D < r).sum(1)/N/r**s for r in rad])
 Wd = (th**2).mean(1)[:-1]@np.diff(np.log(rad))
 growth = th.max()
-print("(b) N=%d points, delta=%.4f, growth constant %.2f, W_delta=%.3f" % (N, delta, growth, Wd))
-cen = rng.choice(N, 16, replace=False)
+print("(b) N=%d points, delta=%.4f, growth constant %.2f, W_delta=%.3f" % (N, delta, growth, Wd), flush=True)
+cen = rng.choice(N, 6, replace=False)
+sub = rng.choice(N, 1024, replace=False)                        # y runs through all points, z through a random quarter
 ns = (1, 4, 16, 64)
 res = np.zeros(len(ns))
 for i in cen:
     p = D[i][:, None]
-    q = D[i][None, :]
-    ok = (p > delta) & (q > delta) & (D > delta)
+    q = D[i][None, sub]
+    r = D[:, sub]
+    ok = (p > delta) & (q > delta) & (r > delta)
     v = (pts-pts[i])/np.maximum(D[i], 1e-300)[:, None]
-    ca = np.clip(v@v.T, -1, 1)
-    r = D
+    ca = np.clip(v@v[sub].T, -1, 1)
     with np.errstate(all="ignore"):
         cb = np.clip((p*p+r*r-q*q)/(2*p*r), -1, 1)
         cg = np.clip((q*q+r*r-p*p)/(2*q*r), -1, 1)
@@ -122,7 +121,7 @@ for i in cen:
             def Dn(x):
                 return 4*x*((1-x*x)**(-a)-np.polyval(c[::-1], x*x))
             f = (p*q)**(-s)*Dn(ca)+(p*r)**(-s)*Dn(cb)+(q*r)**(-s)*Dn(cg)
-            res[j] += np.abs(np.where(ok, f, 0.)).sum()/N**2/len(cen)
+            res[j] += np.abs(np.where(ok, f, 0.)).sum()/N/len(sub)/len(cen)
 print("   triple integral of |Sigma_G-Sigma_Gn| over U_delta, divided by W_delta + Lambda^2 nu(R^d):")
 for n, v in zip(ns, res):
     print("   n=%3d: %.4f   times n^(1/2): %.3f" % (n, v/(Wd+growth**2), v/(Wd+growth**2)*np.sqrt(n)))

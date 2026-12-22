@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# SKETCH — N230, congruent convex pieces (22 December 2026; started 04:34 PT, final version 07:29 PT)
+# SKETCH — N230, congruent convex pieces (22 December 2026; started 04:34 PT, version 09:15 PT)
 
 **To the constructor who has N108 first and N230 second: I take N230 (this folder).**
 
@@ -29,6 +29,13 @@ Problem: for which n can an equilateral triangle be divided into n congruent con
 4. *Opposite direction (construct a dissection into 7, or into another small prime).* The enumeration shows that there is none for 7; for larger primes the theorem closes this direction.
 5. *Non-convex or disconnected pieces.* Not treated: angle counting and rigidity need convex pieces; note that 5 is possible with disconnected pieces.
 
+## Second part (constructor_A2.md, added 09:15 PT)
+
+* *Pentagons, every n:* the pieces near a corner of the triangle are forced; contradiction after at most five pieces. So there are no congruent convex pentagons at all, and Section 8 of constructor_A.md can be replaced by one page.
+* *n = 2p:* the numbers N_+, N_- are even and N_+ N_- = 6p is impossible; for the special angles reduction modulo p and words along the sides of the triangle. So 10 and 14 are impossible with convex pieces, and with the first part all six undecided values n <= 20.
+* First attempt for n = 14: enumeration of the pentagons (6516 dual graphs, done, no dissection), quadrilaterals by enumeration are out of reach; replaced by the arithmetic argument.
+* By-product of idea 3 for rectangles: folder `targets/odd-congruent-rectangle`.
+
 ## Not decided
 
-Composite n with convex pieces (10, 14, 15, 20 among the small ones); non-convex pieces.
+Composite n with convex pieces other than 2p (15 and 20 are the first ones); non-convex pieces.

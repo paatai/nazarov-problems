@@ -1797,11 +1797,12 @@ problems:
   year: 2014
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every solution, positive or complex, is rectifiable up to atoms. If the principal-value Cauchy transform of a finite complex measure ν vanishes |ν|-almost everywhere, then ν = Σ m_j δ_{z_j} + Σ g_i H¹|_{Γ_i} with countably many point masses and rectifiable curves Γ_i. This follows from a structure theorem for all complex measures at the points where the maximal Cauchy transform is finite: there |ν| is a sum of point masses, of a measure absolutely continuous with respect to arc length on countably many rectifiable curves, and of a part of zero linear density. For positive measures this is Tolsa''s theorem (2007), for complex measures on a line a theorem of Jones and Poltoratski (2004); new is the case of complex measures with infinite density. A second theorem says that no complex solution charges its points of zero linear density. A Borel set carries a non-zero complex solution without atoms if and only if it is not purely unrectifiable; there are explicit solutions with Cauchy transform 2 sinh(½∫_E dw/(z−w)), which are positive for every bounded set E of positive length on a line. For compact E without interior points these positive measures are not critical with respect to any compact polar set, so a question of Martínez-Finkelshtein and Rakhmanov has a negative answer (announced first, with other measures, in an unrefereed preprint of Koide). A measure without atoms is a solution if and only if it has the form g H¹ on a rectifiable set and the square of its Cauchy transform does not jump across this set. Also: all complex solutions with a finite exceptional set. New as far as we can tell. Open: a description of all weights g on a given rectifiable set, and of the sets that carry positive solutions.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: all solutions without atoms are known as limits of explicit algebraic ones (complex solutions in total variation, positive ones after small motions of the plane); every solution is a sum of point masses and of a density on a rectifiable set, and a set carries a non-zero complex solution without atoms if and only if it is not purely unrectifiable. On a line the positive solutions without atoms are described completely, which answers the question of Melnikov, Poltoratski and Volberg (2008, p. 306). A question of Martínez-Finkelshtein and Rakhmanov has a negative answer: there are positive solutions of finite energy that are not critical with respect to any compact polar set (announced first, with other measures, in an unrefereed preprint of Koide). Open: which rectifiable sets carry positive solutions, and a characterization of the solutions with atoms. In detail: a solution is a finite complex measure ν whose principal-value Cauchy transform vanishes |ν|-almost everywhere; let Cν(z) = ∫dν(w)/(z−w). The explicit solutions live on finitely many disjoint C¹ arcs with end points a_i, b_i and have Cν = P(z)∏((z−a_i)(z−b_i))^(−1/2), where the degree of the polynomial P is less than the number of arcs. A complex measure without atoms is a solution if and only if it is a limit in total variation of such measures; if also the arcs converge in length to a given rectifiable set, this describes all densities on that set. A positive measure without atoms is a solution if and only if it is a limit of positive explicit solutions, in total variation after homeomorphisms of the plane that tend to the identity in the Lipschitz sense. These are approximation theorems, not parametrizations. On a line there are a formula (the exponential representation) and a geometric criterion: let {u+iv : 0 < v < πν(ℝ), u > H(v)} be the image of the upper half-plane under a primitive of Cν; then ν is a solution without atoms if and only if for almost every v H(v) > −∞ and limsup_(v′→v) (H(v′)−H(v))/|v′−v| ≤ 0. On a Lipschitz graph the solutions correspond to functions of the Smirnov class on both sides with equal boundary values. Earlier results: a structure theorem for all complex measures at the points where the maximal Cauchy transform is finite (for positive measures Tolsa 2007, for complex measures on a line Jones and Poltoratski 2004); the square of the Cauchy transform of a solution without atoms does not jump across the carrier; all complex solutions with a finite exceptional set. Known before: complex solutions on every bounded set of positive length on a line (Widom 1960, Clancey 1975) and the correspondence between measures and domains on a line (Eremenko and Yuditskii 2012). New as far as we can tell: the approximation theorems, the criterion on a line, and the structure theorem for complex measures with infinite density.'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
-  - label: M. Melnikov, A. Poltoratski, A. Volberg, Publ. Mat. 52 (2008); non-trivial examples and a uniqueness theorem
+  - label: M. Melnikov, A. Poltoratski, A. Volberg, Publ. Mat. 52 (2008); non-trivial examples, a uniqueness theorem, and the question on comb-like domains that is answered here
     url: https://doi.org/10.5565/PUBLMAT_52208_03
+    locator: p. 290; Section 5, p. 306
   - label: X. Tolsa, Geom. Funct. Anal. 17 (2007); structure of positive measures with finite maximal Cauchy transform
     url: https://doi.org/10.1007/s00039-007-0598-7
     locator: Theorems 1.1, 1.3
@@ -1813,26 +1814,35 @@ problems:
     locator: Problem 5.1
   - label: A. Koide, preprint of December 2026 (unrefereed); announces a counterexample to that conjecture
     url: https://doi.org/10.6084/m9.figshare.35233315
+  - label: A. Eremenko, P. Yuditskii, Comb functions, Contemp. Math. 578 (2012); domains and measures on a line
+    url: https://doi.org/10.1090/conm/578/11472
+    locator: Theorems 4, 5
+  - label: A. Poltoratski, C. Remling, Int. Math. Res. Not. IMRN 2011; approximation of reflectionless Jacobi matrices by periodic ones
+    url: https://doi.org/10.1093/imrn/rnq227
+    locator: Theorem 1.1
+  - label: K. F. Clancey, Trans. Amer. Math. Soc. 212 (1975); null space of the finite Hilbert transform on a bounded set
+    url: https://doi.org/10.1090/S0002-9947-1975-0377598-5
+    locator: Theorem 1
   papers:
   - cauchy-pv-zero-density
   - pv-cauchy-structure
-  target: pv-cauchy-measures-2
+  target: pv-cauchy-measures-3
   progress: partial
   result: partial
-  short_title: 'Principal-value Cauchy transform vanishing on the measure: every solution, positive or complex, is atoms plus a rectifiable part; the sets that carry solutions are known, the weights are open'
+  short_title: 'Measures whose principal-value Cauchy transform vanishes on them: all solutions without atoms are limits of explicit algebraic ones; on a line the positive ones are described completely'
   keywords:
   - Cauchy transform
   - principal value
-  - maximal Cauchy transform
   - complex measures
   - rectifiability
   - purely unrectifiable sets
-  - zero linear density
-  - T1 theorem
-  - Radó theorem
   - reflectionless measures
+  - approximation in total variation
+  - comb-like domains
+  - Smirnov class
+  - Riemann–Hilbert problem
   - critical measures
-  - S-property
+  - finite Hilbert transform
   recorded: '2026-12-21 16:38 PT'
   recorded_commit: '71ad6e1b'
 - id: N055

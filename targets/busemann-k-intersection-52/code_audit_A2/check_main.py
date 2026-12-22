@@ -4,7 +4,8 @@ T3  |K||Gamma_p K| <= |B||Gamma_p B|, zonal star bodies in R^n, not symmetric, n
 C4a n = 2: unions of unit squares; formula (i) of 3.6 against direct integration of |1_E^|^2; ratio to the disc
 C4b n = 2: positive mixtures of Gaussians; D = A_{n,p} |S|^(-p/n) H with H Lieb's constant; the extremizer as a mixture
 C5  d = 1, 2: complex mixtures of Gaussians; the stated constant; extremizers with a shifted centre
-T2  n = 2: V_k(K)/V_k(B_K) and d(K), also for degenerating bodies"""
+T2  n = 2: V_k(K)/V_k(B_K) and d(K), also for degenerating bodies;  T2n the same for zonal bodies in dimensions 3, 5, 8
+usage: python3 check_main.py T3 C4a C4b C5 T2 T2n"""
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import gammaln, gamma, hyp1f1, digamma, eval_gegenbauer, roots_gegenbauer
@@ -83,6 +84,20 @@ def T2():
             q, d = ratio(r, k), dK(r); mx = max(mx, q); lo = min(lo, -np.log(q) / d ** 2)
         deg = [ratio(np.maximum(ell((0, s, 0)), ell((0, s, np.pi / 2))), k) for s in (1, 3, 5, 6)]; nd = [(round(ratio(np.maximum(1., ell((-s / 2, 2 * s, .3))), k), 5), round(dK(np.maximum(1., ell((-s / 2, 2 * s, .3)))), 4)) for s in (1., 2., 3.)]
         print('   k=%.1f: max ratio %.6f, min -log ratio/d^2 %.3f; crosses of two long ellipses %s (limit 2^((2k-n)/k) = %.4f); disc with a needle (ratio, d) %s' % (k, mx, lo, np.round(deg, 4), 2 ** ((2 * k - 2) / k), nd))
+
+
+
+def T2n():
+    print('T2n. zonal bodies: -log(V_k(K)/V_k(B_K))/d^2, d minimized over zonal centred ellipsoids (an upper bound for d(K), so the quotient is a lower bound)')
+    for n, k in ((3, 1.), (5, 2.), (5, 1.3), (8, 3.), (8, 3.7)):
+        a = (n - 2) / 2; t, w = roots_gegenbauer(1400, a); w = w / w.sum(); Jm = 420; P = np.array([eval_gegenbauer(2 * j, a, t) / eval_gegenbauer(2 * j, a, 1.) for j in range(Jm)]); nn = P ** 2 @ w; i = np.arange(Jm - 1); lam = np.concatenate([[1], np.cumprod(-(2 * i + k) / (2 * i + n - k))])
+        q = lambda r: (w @ np.abs((lam * ((P * r ** (n - k)) @ w) / nn) @ P) ** (n / k)) / (w @ r ** n) ** ((n - k) / k); el = lambda v: np.exp(v[0] - v[1] / 2 / n) * (1 - t ** 2 + np.exp(-v[1]) * t ** 2) ** -.5; mx = 0; lo = 9
+        for _ in range(60):
+            r = el((0, rng.uniform(-2, 2))) * np.exp(10 ** rng.uniform(-1.3, -.1) * (rng.normal(size=5) @ P[1:6])); u = rng.integers(3)
+            if u == 1: r = np.maximum(r, el((rng.uniform(-.7, .3), rng.choice([-1, 1]) * rng.uniform(1, 5))))
+            if u == 2: r = r * (1 + rng.uniform(-.9, 3) * np.exp(-((np.abs(t) - rng.uniform(0, 1)) / rng.uniform(.02, .2)) ** 2))
+            r /= (w @ r ** n) ** (1 / n); F = lambda v: w @ np.abs(r ** n - el(v) ** n); d = min(1., *(minimize(F, (0, s), method='Nelder-Mead', options=dict(maxiter=400)).fun for s in (-4, -1.5, 0, 1.5, 4))); x = q(r); mx = max(mx, x); lo = min(lo, -np.log(x) / d ** 2 if d > 1e-3 else 9)
+        c = [np.maximum(el((0, s)), el((0, -s))) for s in (3., 6., 9.)]; ctl = max(abs(q(el((0, s)) / (w @ el((0, s)) ** n) ** (1 / n)) - 1) for s in (9., -9.)); print('   n=%d k=%.1f: max quotient %.6f, min -log(quotient)/d^2 %.4f; ellipsoid %.9f; union of a long and a flat ellipsoid %s, limit 2^((2k-n)/k) = %.4f (error for each ellipsoid alone <= %.0e)' % (n, k, mx, lo, q(el((0, 1.3)) / (w @ el((0, 1.3)) ** n) ** (1 / n)), [round(float(q(r / (w @ r ** n) ** (1 / n))), 4) for r in c], 2 ** ((2 * k - n) / k), ctl))
 
 
 if __name__ == '__main__':

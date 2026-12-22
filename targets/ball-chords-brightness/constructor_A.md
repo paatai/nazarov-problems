@@ -351,3 +351,11 @@ Bibliography: [RYZ12] D. Ryabogin, V. Yaskin, A. Zvavitch, *Harmonic analysis an
 ## 13. Code
 
 `code_A/verify_boxes.py`: the interval-arithmetic verification (output `verify_boxes.out`; about two seconds). `code_A/table1.py`: Table 1 (output `table1.out`). `code_A/test_bodies.py`: tests on bodies of revolution (output `test_bodies.out`). `code_A/higher_dimension.py`: floating point tests for Theorem 4 and for higher dimension (output `higher_dimension.out`).
+
+## Errata after the audit (22 December 2026, 09:18 PT)
+
+Added when the results were recorded; the text above is unchanged (audited version: md5 5474f02ba8b419a8f3e02fb14b0c1e31). References: `audit_hostile_A.md`, Section 8; `audit_hostile_A2.md`, Sections 4 and 5.
+
+* **E1 (credit; fix F1).** Section 9, "Consequence", and Section 12: that a body $K\subset\mathbb R^3$, not a ball, with $M_K\equiv c_1$, $P_K\equiv c_2$ has no interior point through which all plane sections have the same area is contained in [MM96, Theorem 3], in every dimension, because $M_K$ is constant. Theorem 2 is not needed for it. Only the statement on equichordal points (Theorem 1) is new.
+* **E2 (fixes F2, F3).** Section 12 is replaced by the text of the sheet N110, Part A. There the chords are normalized to length $2$ *or* the sections to area $\pi$, the point is an interior point, and no macros are used that the sheet does not define.
+* **E3 (superseded).** `constructor_A2.md`, Theorem 2′, contains the last sentence of Theorem 4 (with $\frac2d$ in place of $\frac{4d}{(d+1)^2}$) and answers point (a) of "Still open near the new theorems" in Section 9 for $d=4,5,6$.

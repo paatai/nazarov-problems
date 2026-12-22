@@ -6,7 +6,9 @@ Curated by Paata Ivanisvili
 
 **Result.** No mathematical error found. In 15 of the 18 disproved problems the refuted statement is the printed question or conjecture itself. In three the verdict depends on how the printed sentence is read: N178, N188, N092. The sheets of N188 and N092 said so already; the sheet of N178 did not.
 
-## Decision needed: N178
+## N178: the point that needed a decision
+
+**Decided on 22 December 2026 (09:09 PT):** `result` becomes `solved`. The paper is corrected (version 8, revision 2, 09:16 PT; four places). The text below is the state before the decision.
 
 The source (p. 5) believes that "possibly up to a logarithmic in γ correction, the result of Theorem 1.1 is sharp", that is τ_C ≲ L²/γ + log γ. The word "sharp" has two natural readings.
 
@@ -52,7 +54,7 @@ I derived the formula for the derivative of the perimeter map again (the kernel 
 
 - `/tmp/coord/sheetcheck/N178.yaml`: new `our_status` (both readings; the old text began with a formula and contained "History: partial").
 - `/tmp/coord/sheetcheck/N018.yaml`: new `our_status` (the separated bump conjecture is true, see N020).
-- `/tmp/coord/sheetcheck/N178_paper.diff`: draft of the correction in the paper, three places; compiled on a copy (72 pages, no overfull line, no undefined reference), **not applied**.
+- `/tmp/coord/sheetcheck/N178_paper.diff`: draft of the correction in the paper, three places; compiled on a copy (72 pages, no overfull line, no undefined reference). Applied at 09:16 PT, with two additions for precision and a fourth place (Section 1.11, (F3)); see `paper/chemotaxis-bound/REVISIONS.md`.
 
 ## Remarks, not changed by me
 

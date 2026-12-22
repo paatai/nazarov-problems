@@ -15,6 +15,25 @@ S, x = sp.symbols('S x')
 EPS = mpf(10) ** -30
 
 
+def exact_real_roots(pol):
+    """real roots of a rational polynomial: exact factorization over Q, so every factor has only simple roots;
+    the number of real roots of each factor is checked exactly (Sturm), then the roots are computed to 60 digits"""
+    out = []
+    for fac, mult in sp.Poly(pol.as_expr(), S, domain=sp.QQ).factor_list()[1]:
+        fac = sp.Poly(fac, S, domain=sp.QQ)
+        if fac.degree() == 1:
+            c1, c0 = fac.all_coeffs()
+            r = sp.Rational(-c0, 1) / c1
+            out.append(mpf(r.p) / r.q)
+            continue
+        nreal = fac.count_roots()
+        cs = [mpf(c.p) / c.q for c in fac.all_coeffs()]
+        rs = [r.real for r in polyroots(cs, maxsteps=400, extraprec=400) if abs(r.imag) < EPS]
+        assert len(rs) == nreal, (fac, nreal, rs)
+        out += rs
+    return out
+
+
 def solutions(n):
     out, border, systems = [], [], 0
     R = sp.Rational
@@ -35,10 +54,8 @@ def solutions(n):
                 if a2 == 0:
                     v = R(1, a1)
                     pol = sp.Poly(E1.subs(x, v), S)
-                    roots = polyroots([mpf(c.p) / c.q for c in pol.all_coeffs()], maxsteps=400, extraprec=300)
-                    for r in roots:
-                        if abs(r.imag) < EPS:
-                            cand.append((mpf(v.p) / v.q, r.real))
+                    for r in exact_real_roots(pol):
+                        cand.append((mpf(v.p) / v.q, r))
                 else:
                     E2 = sp.expand(2 * x * ((1 - a1 * x) / a2 - D + S) - rhs)
                     res = sp.resultant(sp.Poly(E1, x), sp.Poly(E2, x), x) if sp.Poly(E2, x).degree() > 0 else sp.expand(E2.subs(x, 0))
@@ -46,16 +63,12 @@ def solutions(n):
                     if pol.is_zero:
                         border.append(('identically zero resultant', N1, Nm, a1, a2))
                         continue
-                    cs = pol.all_coeffs()
-                    if len(cs) == 1:
+                    if pol.degree() == 0:
                         continue
-                    roots = polyroots([mpf(c.p) / c.q for c in cs], maxsteps=400, extraprec=300)
+                    roots = exact_real_roots(pol)
                     e1 = sp.lambdify((x, S), E1, 'mpmath')
                     e2 = sp.lambdify((x, S), E2, 'mpmath')
                     for r in roots:
-                        if abs(r.imag) >= EPS:
-                            continue
-                        r = r.real
                         # common root x of E1(.,r) and E2(.,r): E1 is quadratic in x
                         disc = r ** 2 - 4 * (r ** 2 - mpf(D.p) / D.q * r + mpf(Q.p) / Q.q)
                         if disc < 0:
@@ -99,3 +112,26 @@ if __name__ == '__main__':
     print('n =', n, 'systems', m, 'solutions with positive sides and 120 < y < 180:', len(sols), 'borderline', border)
     for q in sols:
         print('   ', q)
+
+
+def budget_check(n):
+    """n = 7 (k = 5): every side of the triangle consists of c_i >= 2 piece sides (sides 1 and 2 only), sum c_i <= n,
+    and the three corner pieces put three sides 1 and three sides 2 on the boundary.  For every solution shape found
+    for some (a1, a2) with a1 + a2 in {2, 3}, list all representations a1 s1 + a2 s2 = L with a1 + a2 in {2, 3} and test
+    whether three of them (one per side) satisfy these conditions."""
+    m, sols, border = solutions(n)
+    shapes = {}
+    for N1, Nm, a1, a2, sides, y in sols:
+        if 2 <= a1 + a2 <= 3:
+            shapes[(N1, Nm, tuple(sides))] = (sides, y)
+    print('n =', n, 'shapes with a representation using 2 or 3 piece sides:', len(shapes))
+    for (N1, Nm, key), (sides, y) in shapes.items():
+        s1, s2 = mpf(sides[0]), mpf(sides[1])
+        reps = [(a1, a2) for a1 in range(4) for a2 in range(4) if 2 <= a1 + a2 <= 3 and abs(a1 * s1 + a2 * s2 - 1) < 1e-5]
+        feas = [t for t in itertools.combinations_with_replacement(reps, 3)
+                if sum(a + b for a, b in t) <= n and sum(a for a, b in t) >= 3 and sum(b for a, b in t) >= 3]
+        print('   N=(%d,%d) sides %s y=%.4f representations %s feasible triples %s' % (N1, Nm, sides, y, reps, feas))
+
+
+if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[2] == 'budget':
+    budget_check(int(sys.argv[1]))

@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -39,9 +40,13 @@ Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruy
 10.1515/9783110775389-011; \S7, Problem~1, p.~22 of the authors' preprint,
 \url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf} \cite{ANRY23}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- no body with a mirror
-hyperplane (in particular no body of revolution) is a counterexample, and near the ball the problem reduces at second order to one quadratic
-equation, with rigidity for support functions of bounded degree; the question itself remains open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial; the question itself remains open. (1)~The analogous
+questions with sections or chords through one fixed interior point, in place of the maximal sections, have positive answers. A convex body in $\R^3$ is a ball if all its
+chords through the point have the same length and all its projections have the same area; this answers a question of Gardner, printed as Question~13 in \cite{RYZ12}. A convex body in $\R^d$,
+$3\le d\le6$, is a ball if all its hyperplane sections through the point have the same volume and all its projections have the same volume; for $d\ge7$ this is proved under an
+additional condition. It follows that a counterexample to the question of this sheet in $\R^3$ has no interior point through which all chords have the same length. (2)~No body with a mirror hyperplane, in
+particular no body of revolution, is a counterexample. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
+bounded degree. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -79,7 +84,7 @@ question is open also for bodies with $(1-\varepsilon)B\subset K\subset(1+\varep
 \item \textbf{Equal constants.} Ryabogin--Yaskin--Zvavitch \cite{RYZ12}, after stating Bonnesen's question (their
 Question~10, for $n\ge3$): ``If the inner section function and the brightness function of a body $K$ are both equal to
 the same constant, then the answer is known to be affirmative. A simple proof of this result was communicated to us by
-Nazarov.''
+Nazarov.'' For $\R^3$ this is already in Bonnesen's paper of 1926 \cite[p.~271]{Bon26}, with a reference to a theorem of Blaschke.
 \item \textbf{Each condition alone has non-ball solutions.} Non-spherical convex bodies of constant brightness ($P_K\equiv
 c$) exist (going back to Blaschke; see \cite{Gar06} and, for constant $k$-brightness, Firey \cite{Fir70}). Non-ball
 convex bodies with $M_K\equiv c$ exist for $d=4$ \cite[Theorem~1]{NRZ13} and in every dimension $d\ge3$
@@ -87,18 +92,24 @@ convex bodies with $M_K\equiv c$ exist for $d=4$ \cite[Theorem~1]{NRZ13} and in 
 \cite{Gar26} reports the latter result under Problem 8.8 of \cite{Gar06}. With perimeters instead of areas: Z.~He \cite[Theorem~1]{He26} (7~December 2026,
 unrefereed, not checked by us) states that arbitrarily close to the unit ball of $\R^3$ there are smooth strictly convex bodies, not balls, for which the largest
 perimeter among all parallel plane sections is $2\pi$ in every direction.
-\item \textbf{Other pairs of conditions.} Let $A_K(u)=\mathrm{vol}_{d-1}(K\cap u^\perp)$ with the origin in the interior of $K$. Makai and
-Martini \cite[Theorem~3]{MM96}: if $A_K$ and $M_K$ are both constant, then $K$ is a ball centred at the origin. Makai, Martini and \'Odor
+\item \textbf{Other pairs of conditions.} Let $A_K(u)=\mathrm{vol}_{d-1}(K\cap u^\perp)$ with the origin in the interior of $K$; then $A_K\le M_K\le P_K$.
+\emph{$A_K$ and $M_K$:} Makai and Martini \cite[Theorem~3]{MM96}: if $A_K$ and $M_K$ are both constant, then $K$ is a ball centred at the origin. Makai, Martini and \'Odor
 \cite[Corollary~3.2]{MMO00}: if for every direction $u$ the maximal section is the one through the origin ($A_K\equiv M_K$), then $K$ is
-symmetric about the origin. For the pair $(M_K,P_K)$ of the question \cite[Theorem~4]{MM96} shows only that, for $d\ge3$ and all $K$ in a dense open set of
-convex bodies, the body with the radial function $M_K$ lies in the interior of the projection body of $K$.
+symmetric about the origin. \emph{$M_K$ and $P_K$,} the pair of the question: \cite[Theorem~4]{MM96} shows only that, for $d\ge3$ and all $K$ in a dense open set of
+convex bodies, the body with the radial function $M_K$ lies in the interior of the projection body of $K$. \emph{$A_K$ and $P_K$:} these two functions do not determine a convex body; in every dimension there are
+non-congruent convex bodies with the same $A_K$ and the same $P_K$ (Ryabogin and Yaskin \cite[Corollary~2.3]{RY13}). For the case that both are constant see Part~A of the section \emph{Our progress}.
+\item \textbf{A question of Gardner on chords.} At the end of the section with Bonnesen's question, Ryabogin, Yaskin and Zvavitch \cite[\S7]{RYZ12} write: ``We would like to add one
+more suggested to us by Gardner. Question~13. Let $K$ in $\mathbb R^3$ be a convex body containing the origin in its interior. If all one-dimensional central sections of $K$ have constant length and $K$ is of constant
+brightness, does it follow that $K$ is a ball?'' We found no answer in the literature; the answer is yes, see Part~A of the section \emph{Our progress}. Two neighbouring theorems: a convex body in
+$\R^3$ of constant width and constant brightness is a ball (Howard \cite[Theorem~1.1]{How06}; for smooth boundaries Nakajima, 1926); a convex body of constant width with a point through which all chords have the same length is a ball
+(Petty and Crotty \cite[Theorem~4]{PC70}; see also \cite[Proposition~1]{MM96}).
 \item \textbf{Dimension $2$.} Bodies of constant width $1$ satisfy $M_K\equiv P_K\equiv1$ without being discs
 \cite{BF87}, so the planar analogue (with $c_1=c_2$) has non-trivial solutions.
 \item \textbf{Local behaviour} (catalogue remark): at the ball both linearizations (of the section and the projection
 functions, given by Radon-type and cosine transforms) vanish on odd perturbations, so the problem is decided at second
 order.
-\item \textbf{Best known now:} $c_1=c_2$ forces a ball; each condition separately has non-ball solutions. According to the
-openness check, nothing new appeared in 2023--2026.
+\item \textbf{Best known in the literature:} $c_1=c_2$ forces a ball; each condition separately has non-ball solutions. For $c_1<c_2$ nothing was found in searches of the literature up to
+December 2026.
 \item \textbf{Most recent confirmation of openness:} the survey \cite{ANRY23} (2023), Problem~1 followed by ``We do not
 know the answer to any of these questions even in a small neighborhood of the unit ball''; and \cite{NRZ13}: ``in any
 dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for
@@ -106,6 +117,70 @@ $c_1<c_2$.''
 \end{itemize}
 
 \section{Our progress}
+\noindent verified (passed hostile audit and blind reconstruction) --- partial. Bonnesen's question itself remains open. Part~A answers the analogous questions in which the maximal sections are replaced by the
+sections, or the chords, through one fixed point. Part~B contains the results on the question itself.
+
+\subsection*{A. Sections and chords through a fixed point}
+As before, $A_K(u)=\mathrm{vol}_{d-1}(K\cap u^\perp)$. In (A1) and (A2) no smoothness, no symmetry and no closeness to a ball is assumed.
+\begin{theorem*}[A1: chords through a point]
+Let $K\subset\R^3$ be a convex body with the origin in its interior. If all chords of $K$ through the origin have the same length and $P_K$ is constant, then $K$ is a ball centred at the origin.
+\end{theorem*}
+\begin{theorem*}[A2: hyperplane sections through a point]
+Let $d\ge3$, and let $K\subset\R^d$ be a convex body with the origin in its interior such that $A_K$ and $P_K$ are constant. If $3\le d\le6$, then $K$ is a ball centred at the origin. For $d\ge7$ the same holds
+if, in addition, $K$ contains a ball centred at the origin whose hyperplane sections through the origin have at least $\frac2d$ times the volume of those of $K$.
+\end{theorem*}
+\begin{theorem*}[A3: sections of lower dimension, near a ball]
+Let $d\ge3$, let $k$ be an integer with $\frac{d-1}2<k\le d-1$, and let $B$ be the unit ball of $\R^d$. There is $\varepsilon>0$, which depends only on $d$, with the following property. Let $K$ be a convex body with
+$(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$ such that $P_K$ is constant and all sections of $K$ by $k$-dimensional linear subspaces have the same $k$-dimensional volume. Then $K$ is a ball centred at the origin.
+\end{theorem*}
+\begin{theorem*}[A4: infinitesimal version for hyperplane sections]
+Let $d\ge3$, and for $u\in S^{d-1}$ let $C_u=S^{d-1}\cap u^\perp$ and let $\partial_u$ be the derivative in the direction $u$, which is tangent to the sphere at the points of $C_u$. If $\varphi\in C^3(S^{d-1})$ is odd and
+$\int_{C_u}(\partial_u\varphi)^2$ does not depend on $u$, then $\varphi=0$.
+\end{theorem*}
+\noindent (A1) is an affirmative answer to Question~13 of \cite{RYZ12}, exactly as it is printed. For $k=d-1$, (A3) is contained in (A2).
+
+\medskip\noindent\textbf{What this gives for Bonnesen's question, and what it does not give.}
+\begin{itemize}
+\item Of the three functions $A_K\le M_K\le P_K$, constant $A_K$ and $M_K$ force a ball in every dimension \cite[Theorem~3]{MM96}, and constant $A_K$ and $P_K$ force a ball for $3\le d\le6$, by (A2). The third pair, $M_K$ and
+$P_K$, is the question of this sheet. (A1)--(A4) do not settle it: they say nothing about the existence of a body with $M_K\equiv c_1<c_2\equiv P_K$.
+\item Suppose that $K\subset\R^3$ is such a body. By (A1), $K$ has no interior point through which all chords of $K$ have the same length. ($K$ has no interior point either through which all plane sections have the same area. This is
+true in every dimension, but it is not new: it is contained in \cite[Theorem~3]{MM96}, because $M_K$ is constant.)
+\item (A4) is the second-order form of (A2) at the ball. For the question itself the corresponding equation in $\R^3$ is $V_\varphi=\mathrm{const}$ with $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-2\pi m_u^2$, where $m_u$ is the mean of
+$\partial_u\varphi$ over $C_u$; see (ii) in Part~B. The term $-2\pi m_u^2$ comes from the choice of the largest section among the parallel ones. (A4) settles the equation without this term. With the term it is Lemma~V below, and we have no proof.
+\end{itemize}
+
+\noindent\emph{How it was checked.} One reader checked all proofs line by line and tried to refute the statements. Another reader, who knew only the statements, found complete proofs of all of them. For (A1) and (A2) these are
+different from ours, and there the final inequalities between functions of a few variables are verified by computer with rigorous rounding (for large $d$ by hand). In our proofs of (A1) and (A2) they are proved by hand; the proof of (A1) contains a table with eight lines
+of numbers, which was recomputed rigorously.
+
+\smallskip\noindent\emph{Main ideas of the proof of} (A2). Let $n=d-1$, let $\rho$ and $h$ be the radial function and the support function of $K$ on the sphere, and let $s(\nu)$ be the product of the principal radii of curvature at the boundary point with the outer
+normal $\nu$. After a dilatation, constant $A_K$ means that $\rho(\theta)^n+\rho(-\theta)^n=2$, because the spherical Radon transform is injective on even functions. Constant $P_K$ means that $s(\nu)+s(-\nu)$ is constant, by Cauchy's
+formula and the injectivity of the cosine transform. Since $K$ is convex, $\rho^n$ is semiconcave; by the first relation it is also semiconvex, so $\rho$ is of class $C^{1,1}$. By the second relation $s$ is a bounded density. So both
+relations can be used almost everywhere, for every convex body. Suppose that $K$ is not a ball, and let $Q$ be the essential supremum of $s/h^n$ over the normals with $h<1$. \emph{Upper bound.} If $1<Q\le d^n$, then
+$\Delta\log\rho\le n(1-Q^{-1/n})$ on the set $\{\rho<1\}$, which covers at most half of the sphere. Hence the isoperimetric inequality on the sphere bounds $\min\rho$ from below, and the spectral gap of the sphere bounds the surface area of $K$,
+and so also $s(\nu)+s(-\nu)$, from above. \emph{Lower bound.} Take a normal $\nu$ with $h(\nu)<1$ at which $Q$ is almost attained, and the boundary point with the normal $-\nu$. The first relation links the second fundamental forms at the two ends of the chord
+through this point and the origin. Together with $h\ge\min\rho$ this gives a lower bound for $s(-\nu)$, and so for $s(\nu)+s(-\nu)$. The two bounds contradict each other. The case $Q\le1$ is excluded by the maximum principle, and the case
+$Q>d^n$ by simpler estimates. (For $d\ge7$ the lower bound for $\min\rho$ is too weak, and the additional condition replaces it.) The proof of (A1) has the same structure, with $\rho(\theta)+\rho(-\theta)=2$ and other exponents. For (A3) the two bounds are
+compared by an expansion at the ball. The method uses that both hypotheses are relations between two antipodal points; for the maximal sections we do not know such a relation, because their position depends on the whole body.
+
+\smallskip\noindent\emph{Proof of} (A4). Let $n=d-1$ and $X=\Delta\varphi$. In the sense of distributions, the function $G(\theta)=|\langle u,\theta\rangle|$ on $S^n$ satisfies $\nabla^2G+G\,g=2\,\delta_{C_u}\,u\otimes u$, where $g$ is the metric. So for every symmetric
+tangential tensor field $T$ of class $C^2$
+\[
+\int_{C_u}T(u,u)=\frac12\int_{S^n}|\langle u,\theta\rangle|\,(\operatorname{div}\operatorname{div}T+\operatorname{tr}T)(\theta)\,d\theta .
+\]
+Let $T=\nabla\varphi\otimes\nabla\varphi$. By Bochner's formula $\frac12\Delta|\nabla\varphi|^2=|\nabla^2\varphi|^2+\langle\nabla\varphi,\nabla X\rangle+(n-1)|\nabla\varphi|^2$,
+\[
+D:=\operatorname{div}\operatorname{div}T+\operatorname{tr}T=2\langle\nabla\varphi,\nabla X\rangle+X^2+|\nabla^2\varphi|^2+n|\nabla\varphi|^2 .
+\]
+$D$ is continuous, and it is even because $\varphi$ is odd. By hypothesis its cosine transform is constant, so $D$ is a constant $c$. Integrals of divergences vanish, so $c$ is the mean value of $|\nabla\varphi|^2$. At a point where $|X|$ is largest,
+$\nabla X=0$ and $|\nabla^2\varphi|^2\ge X^2/n$, so $c\ge(1+\frac1n)\max X^2$. On the other hand $\int\varphi=0$, so $n\int\varphi^2\le\int|\nabla\varphi|^2=-\int\varphi X$. Hence $\int|\nabla\varphi|^2\le\frac1n\int X^2$ and
+$c\le\frac1n\max X^2$. Therefore $X=0$, $\varphi$ is constant, and $\varphi=0$ because $\varphi$ is odd. \hfill$\square$
+
+\smallskip\noindent\emph{Credits for Part~A.} The question on chords is due to Gardner \cite[Question~13]{RYZ12}. If $A_K$ and $P_K$ are equal to the same constant, then (A2) follows, in every dimension, from $A_K\le M_K\le P_K$ and \cite[Theorem~3]{MM96}. Otherwise (A1)--(A4) are new as
+far as we can tell (searches of 22 December 2026). Gardner's update \cite{Gar26} does not mention these questions; the text of his book \cite{Gar06} was not available to us for this comparison. The tools are standard: level sets and the
+isoperimetric inequality on the sphere, its spectral gap, Cauchy's formula, and the injectivity of the Radon and cosine transforms.
+
+\subsection*{B. The question itself}
 Notation: $A_K(u,t)$ is the area of $K\cap(u^\perp+tu)$, $M_K(u)=\max_tA_K(u,t)$, $P_K(u)$ the area of $K|u^\perp$; on $S^2$, $C_u=S^2\cap u^\perp$
 and $H_k$ denotes the spherical harmonics of degree $k$.
 \begin{itemize}
@@ -124,18 +199,24 @@ constant only for $\varphi\in H_1$. Consequences: for every $L$ there is $\varep
 in $\bigoplus_{k\le L}H_k$, within $\varepsilon_L$ of $1$, with $M_K$ and $P_K$ constant, is a ball; and smooth families of solutions through the ball whose
 leading term is a spherical polynomial are flat, real-analytic ones consisting of balls.
 \end{itemize}
-\noindent\emph{Still open:} the question itself, also near the ball for general smooth bodies. The smallest missing step is
-\emph{Lemma V}: if $\varphi\in C^\infty(S^2)$ is odd and $V_\varphi$ is constant, then $\varphi\in H_1$ (no solution up to degree 19 was found numerically).
 
-\noindent\emph{Credits.} That $M_K\equiv P_K$ pointwise forces a ball is known in substance (the inclusion of the cross-section body in the
+\noindent\emph{Credits for Part~B.} That $M_K\equiv P_K$ pointwise forces a ball is known in substance (the inclusion of the cross-section body in the
 projection body, due to Petty and Martini, reduces it to the case of equal constants). The mirror-symmetry argument is elementary and may be
 folklore; it is not stated in the sources. The other statements are new as far as we can tell.
 
+\subsection*{What remains open}
+\noindent\emph{Still open:} the question itself, also near the ball for general smooth bodies. The smallest missing step is
+\emph{Lemma V}: if $\varphi\in C^\infty(S^2)$ is odd and $V_\varphi$ is constant, then $\varphi\in H_1$ (no solution up to degree 19 was found numerically).
+
+\noindent In Part~A it remains open whether the additional condition in (A2) is necessary for $d\ge7$, and whether (A3) holds for $k<d-1$ without closeness to a ball. For $d\ge4$ the theorems say nothing about chords, nor about sections of dimension
+$k\le\frac{d-1}2$.
+
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/bonnesen-constant-sections/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}
-(\texttt{paper/bonnesen-sections/main.pdf}, 16~pp.; paper final, passed two independent paper audits).
+{\raggedright
+Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B).\\
+Paper on Part~B: Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}
+(\texttt{paper/bonnesen-sections/main.pdf}, 16~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
@@ -143,6 +224,8 @@ ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Co
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[BF87]{BF87} T.~Bonnesen, W.~Fenchel, \emph{Theory of Convex Bodies}, BCS Associates, Moscow, Idaho, 1987
 (translation of \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934).
+\bibitem[Bon26]{Bon26} T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann.
+\textbf{95} (1926), 267--276, DOI 10.1007/BF01206611.
 \bibitem[Fir70]{Fir70} W.~J.~Firey, \emph{Convex bodies of constant outer $p$-measure}, Mathematika \textbf{17} (1970),
 21--27.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
@@ -152,6 +235,8 @@ Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[He26]{He26} Z.~He, \emph{What maximal section perimeters fail to determine}, unrefereed manuscript, version~1.0, 7~December 2026, DOI
 10.5281/zenodo.24913750 (the record has been removed from the repository; text at
 \url{https://worldresearchstate.com/research/papers/WRS-P004127/v/1/}).
+\bibitem[How06]{How06} R.~Howard, \emph{Convex bodies of constant width and constant brightness}, Adv. Math. \textbf{204} (2006), 241--261, DOI
+10.1016/j.aim.2005.05.015.
 \bibitem[Kle69]{Kle69} V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly
 \textbf{76} (1969), 539--542.
 \bibitem[MM96]{MM96} E.~Makai,~Jr., H.~Martini, \emph{On bodies associated with a given convex body}, Canad. Math. Bull. \textbf{39}
@@ -163,8 +248,12 @@ of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, D
 arXiv:1112.3976.
 \bibitem[NRZ14]{NRZ14} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of
 constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), 43--68, DOI 10.1090/S0894-0347-2013-00777-8; arXiv:1201.0393.
+\bibitem[PC70]{PC70} C.~M.~Petty, J.~M.~Crotty, \emph{Characterizations of spherical neighbourhoods}, Canad. J. Math. \textbf{22} (1970), 431--435, DOI
+10.4153/CJM-1970-051-9.
+\bibitem[RY13]{RY13} D.~Ryabogin, V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013),
+2869--2874, DOI 10.1090/S0002-9939-2013-11539-X; arXiv:1201.0544.
 \bibitem[RYZ12]{RYZ12} D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex
-geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat., Springer,
+geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer,
 New York, 2013, 327--337, DOI 10.1007/978-1-4614-4565-4\_26.
 \end{thebibliography}
 \end{document}

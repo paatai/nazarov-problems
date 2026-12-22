@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 3_1 (hostile), version 3 of `paper/sqg-gradient-growth` (problem N165)
 
-**State of 09:15 PT, 22 December 2026: notes only, no verdict.** The audit of draft 1 (`main.tex` md5 7f0adb183d6f9bdbacfddf8572be4575, 26 pages, exponents a < 4/7) was stopped at 09:08 PT, because the paper is rewritten with a stronger theorem (every exponent below 2/3, `targets/sqg-gradient-growth-4`). These notes cover the parts of draft 1 that stay. The verdict will be given for the new draft.
+**State of 09:16 PT, 22 December 2026: notes only, no verdict.** The audit of draft 1 (`main.tex` md5 7f0adb183d6f9bdbacfddf8572be4575, 26 pages, exponents a < 4/7) was stopped at 09:08 PT, because the paper is rewritten with a stronger theorem (every exponent below 2/3, `targets/sqg-gradient-growth-4`). These notes cover the parts of draft 1 that stay. The verdict will be given for the new draft.
 
 `main.tex` was not changed. The file of the other auditor was not opened.
 
@@ -58,3 +58,24 @@ Errata E1–E3 of `targets/sqg-gradient-growth-3/constructor_A2.md`: all three a
 ## D. Form of draft 1
 
 Author line and pdfauthor right; disclosure sentence exactly once; no other names of products or companies. Three runs: 26 pages, no overfull line, no undefined reference.
+
+## E. Preparation: first reading of `targets/sqg-gradient-growth-4/proof_A.tex` (md5 24a8c781…), exponents below 2/3
+
+One complete reading, every step derived again. **No error found.** This is no verdict: the verdict will be about the new `main.tex`.
+
+*Checked by hand and by own programs* (`code_audit_v3_1/new_exponents_own.py`, `new_checks_own.py`):
+- Symmetry class and frequencies: below 5/4 only sin(y/2) (1/2) and cos(3x/4)sin(y/2) (√13/4); 5/4 only e; then 3/2.
+- (5.6), (5.7), the equations for q₁′, n₁′ (also by quadrature), the cancellation of q₁n₁, the constant: the sharp rate under D₊ ≤ νP is about 0.1785, the paper has 0.17892 < 0.179.
+- Lemma 4.1: the even part (support of g(ψ)^e in {|e| ≤ Cs}, ‖ψ^e‖_{H¹} ≤ Cb) and (c) with the multiplier m ∈ {0,½,1}.
+- Lemma 5.1(ii): the viscous term across the jump of σ is Cκ log(1/κ). Proposition 5.4: both rounds; gains 0.055, 0.111, 0.158, 0.166 in the first round, M ≤ κ^{0.361} in the second, b ≥ κ^{0.3534}.
+- Lemma 6.2: the sign of every term of D_tχ, with the factors (1−χ_j); x₁(t) ≤ κ^{27ε}: the exponent is 28.67ε+….
+- Lemma 6.2, numerical test (`cutoff_test.py`, evidence only): D_tχ + β|∇χ| ≤ 0 at 1.6·10⁷ points on all scales near the grid, for the model flow with stream function sin ax sin y and the most harmful perturbation of size β; the set {χ = 1} contains {|x| ≤ r₁, Y₀ ≤ y ≤ 2π−r₁}. A control with the speed 0.95λ₀ instead of (1+ε)λ₀ in y₁, x₁ fails at once, as it must.
+- Lemmas 6.3, 6.4, Section 7: 46 comparisons of exponents in exact arithmetic, all right; the four printed identities in "Sizes" are right.
+
+*Small points for the new text (all MINOR):*
+- **E1.** (6.2) there is (6.2) of draft 1: write `+C\kappa` (see B4).
+- **E2.** Section 4.3: "So O is a hyperbolic point of u_b." In the new symmetry class O is not a fixed point, u_{b,1} is not bounded at y = 0 (it contains bς′(y)), and u_{c,1}(O) = ∂_yΨ^e(O) is O(b), not 0. The proof does not need more than (4.11). Write: "So, up to velocities of the size O(b log(1/κ)), the flow near O is that of a hyperbolic point." Only O″ = (0,π) is fixed by a symmetry. The same care is needed in the introduction (credit of Denisov, B2: his hyperbolic points are fixed by symmetry; here this holds for O″ and, in the y-direction, for the line y = 0).
+- **E3.** Lemma 5.2 needs P > 0; in Proposition 5.4 Gronwall's lemma is applied to √P on the whole interval. Add: "(where P = 0 replace P by P+η and let η → 0)".
+- **E4.** Section 1, idea: "the fluid from the jumps … does not reach the vicinity of the line x = 0 up to the time T" — except along the line y = 0, as Lemma 6.2 says.
+- **E5.** The reason for the limit 2/3 is right in `constructor_A.md`, Section 5 (b³ ≪ κ, twice). The sentence of draft 1 with the reversed inequality (B1) must not be carried over.
+- **E6 (optional, context for the two-mode estimate).** That finitely many negative directions of the conserved quadratic form leave only finitely many growing modes is a general principle for linear Hamiltonian equations: Z. Lin, C. Zeng, Mem. Amer. Math. Soc. 275 (2022), no. 1347. For the Euler equation near the cellular flow sin x sin y and its rescalings see G. Cao-Labora, M. Colombo, M. Dolce, P. Ventura, arXiv:2601.23040 (January 2026, preprint). No source was found for the SQG equation or for the explicit bound 0.179. One sentence of context would be fair; nothing in the proof depends on it.

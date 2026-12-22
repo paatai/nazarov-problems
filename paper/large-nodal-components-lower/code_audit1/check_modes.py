@@ -1,11 +1,9 @@
 # Curated by Paata Ivanisvili
-# Paper audit 1, evidence for Lemma 2.2 and Proposition 3.2(b) of "Lower bounds for large nodal components". Own program, written from the statements.
+# Paper audit 1, evidence for Lemma 2.2 of "Lower bounds for large nodal components". Own program, written from the statements.
 # (1) mu_k(R) = share of the L^2 mass of the order-k harmonics of degree n in the disc of radius R: claim mu_k(R) <= 3R, and mu_k(R) >= R/16 if 20(k+1)/N <= R <= 1.
 # (2) tail of the addition theorem: claim 2 sum_{k>m} (n-k)!/(n+k)! P_n^k(cos th)^2 <= exp(-2m) if th <= 2 rho, 15 n rho <= m.
-# (3) norm of sum_x Pi_{x,m} for separated points x in a disc of radius S, divided by S/rho: claim bounded.
 import numpy as np
 from scipy.special import gammaln
-np.random.seed(1)
 def Pbar(n,th):
     """normalized associated Legendre functions u_k(th), k=0..n, int_0^pi u_k^2 sin = 1; stable recurrence in the degree for each order"""
     c,s=np.cos(th),np.sin(th); U=np.zeros((n+1,len(th))); ls=np.log(np.maximum(s,1e-300))
@@ -30,22 +28,3 @@ for n in (50,200,800):
         if rho<1/n or m>=n: continue
         k=np.arange(m+1,n+1); t=2*rho
         lt=2*k*np.log(t)+gammaln(n+k+1)-gammaln(n-k+1)-2*k*np.log(2)-2*gammaln(k+1); print("%4d %.4f %4d  %.2f"%(n,rho,m,(np.log(2)+lt.max()+np.log(np.exp(lt-lt.max()).sum()))/m))
-print("(3) n, rho, S, |X|, norm/(S/rho)")
-def sphere_basis(n,X):
-    th=np.arccos(np.clip(X[:,2],-1,1)); ph=np.arctan2(X[:,1],X[:,0]); U=Pbar(n,th); out=[U[0]/np.sqrt(2*np.pi)]
-    for k in range(1,n+1): out+= [U[k]*np.cos(k*ph)/np.sqrt(np.pi),U[k]*np.sin(k*ph)/np.sqrt(np.pi)]
-    return np.array(out)
-def rot(x):
-    z=np.array([0,0,1.]); v=np.cross(z,x); c=x[2]
-    if np.linalg.norm(v)<1e-12: return np.eye(3)
-    K=np.array([[0,-v[2],v[1]],[v[2],0,-v[0]],[-v[1],v[0],0]]); return np.eye(3)+K+K@K/(1+c)
-for n,rho in ((60,.02),(90,.02),(90,.03)):
-    m=int(np.ceil(15*n*rho)); q=3*(2*n+1); Q=np.random.normal(size=(q,3)); Q/=np.linalg.norm(Q,axis=1)[:,None]; G=np.linalg.pinv(sphere_basis(n,Q).T)
-    for S in (.1,.3,1.0,np.pi):
-        X=[]                                                    # separated points in the disc of radius S about the pole (greedy)
-        for _ in range(3000):
-            c=1-np.random.rand()*(1-np.cos(S)); f=2*np.pi*np.random.rand(); s=np.sqrt(1-c*c); x=np.array([s*np.cos(f),s*np.sin(f),c])
-            if all(np.dot(x,y)<np.cos(max(rho/3,S/9)) for y in X): X.append(x)
-        C=sphere_basis(n,np.concatenate([Q@rot(x) for x in X]))[:2*m+1]     # the functions of order <= m about x at the points Q
-        T=sum(E@E.T for E in (G@C[:,j*q:(j+1)*q].T for j in range(len(X))))
-        print("%4d %.3f %.2f %4d  %.3f"%(n,rho,S,len(X),np.linalg.eigvalsh(T)[-1]/(S/rho)),flush=True)

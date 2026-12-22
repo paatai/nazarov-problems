@@ -2,7 +2,7 @@
 # m=2, A=2x^2(x^2-2)^4.  (i) Sheet Theorem 3 with x_0=sqrt2: dj_j=(j+1)^{-1/4}cos(pi j/4) must give divergence although dj in l^r, r>4; the same wave with the
 # local correction (4-periodic matrix with only the gap at sqrt2 open) must give convergence.  (ii) scalar J made of tuned pieces, slowly modulated on
 # the scale 1/amp (not of bounded variation uniformly), then optimized: extremes of 2H/(M+Sigma) in the regime where tr S^3 dominates.
-import numpy as np, scipy.sparse as sp
+import os, numpy as np, scipy.sparse as sp
 from scipy.optimize import least_squares
 from aud_blocks import sqrtm_sym
 from aud3_tools import TU, Phi_a0
@@ -31,8 +31,8 @@ if __name__=="__main__":
     n=40000; j=np.arange(2*n+2); dj=.5*(j+8.)**(-.25)*np.cos(np.pi*j/4+.3); p=1+dj[0:2*n:2]/2; q=dj[1:2*n+1:2]
     Mi,Si,Hi=cond_and_H(p,q); cuts=[312,1250,5000,19980]; print("pure wave:      sums over blocks up to",cuts,": M",np.round([Mi[:c].sum() for c in cuts],4)," tr S^3",np.round([Si[:c].sum() for c in cuts],4)," 2H",np.round([Hi[:c].sum() for c in cuts],4))
     # corrected: amplitude table for the tuned family, interpolated
-    es=np.linspace(0.012,.3,49); tab=[]; g=None
-    for e in es: g=tuned(e,.6,g if g is None else g*e/(e-.006)); tab.append(g)
+    es=np.linspace(0.006,.3,int(os.environ.get("NTAB","197"))); tab=[]; g=None
+    for e in es: g=tuned(e,.6,g if g is None else g*1.0); tab.append(g)
     tab=np.array(tab); amp=.5*(np.arange(n)*2+8.)**(-.25)/2
     # H is a sum of local terms only up to a telescoping part, so partial sums contain boundary terms of the size of the coefficients there;
     # to compare with M+Sigma the perturbation is closed smoothly at both ends (window) and all sums are complete.

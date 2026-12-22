@@ -44,3 +44,14 @@ Reason: Problem 1.10 (is $\sup_np_n<2$?) is answered by Theorem 1 of `paper/cube
 No theorem, proof or number changed.
 Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references; the eight underfull lines in the file list of §10 are those of version 2. 22 pages, metadata unchanged.
 md5: `main.tex` 77307757927cd193647b7a3a2926a38d, `main.pdf` 93c6bb43e6381ff7fc12255327690ece.
+
+## Version 2.2, revision 1 (22 December 2026, 09:16 PT): range of a quoted theorem; no theorem changed
+
+Reason: Theorem 1.10 of [DIR26] states ‖∇f‖_p ≥ ‖f − 𝔼f‖_p for Boolean f and all p ≥ 1.00114. For p ≥ 5 this is false: for the indicator function f of one point of {−1,1}² one has 2^(p+2)𝔼|∇f|^p = 2^(p/2) + 2 and
+2^(p+2)𝔼|f − 𝔼f|^p = (3/2)^p + 3·2^(−p), and the second number is larger. For 1 ≤ p ≤ 2 the inequality is true and follows from Theorem 1.3 of [DIRX26]. One place of `main.tex` differs from version 2.2.
+
+1. §1.2, "Boolean functions".
+   - Old: "Durcik, Ivanisvili and Roos \cite[Theorem~1.10]{DIR26} proved $\|\nabla f\|_p\ge\|f-\E f\|_p$ for Boolean $f$ and $p\ge1.00114$. At the endpoint $p=1$, Durcik, Ivanisvili, Roos and Xie \cite[Theorem~1.3]{DIRX26} proved the sharp inequality $\E|\nabla f|\ge\E|f-\E f|$ for Boolean $f$; for real-valued $f$ the sharp constant at $p=1$ is $\sqrt{2/\pi}$ (see above)."
+   - New: "At the endpoint $p=1$, Durcik, Ivanisvili, Roos and Xie \cite[Theorem~1.3]{DIRX26} proved the sharp inequality $\E|\nabla f|\ge\E|f-\E f|$ for Boolean $f$. It implies $\|\nabla f\|_p\ge\|f-\E f\|_p$ for Boolean $f$ and all $1\le p\le2$: if $a:=\mu(\{f=1\})$ and $w(x)$ is the number of neighbours $y$ of $x$ with $f(y)\ne f(x)$, then $\E|\nabla f|^p=\E w^{p/2}\ge\E w^{1/2}\ge4a(1-a)\ge\E|f-\E f|^p$, because the last expression is convex in $p$ and equals $4a(1-a)$ for $p=1$ and $p=2$. (Durcik, Ivanisvili and Roos \cite[Theorem~1.10]{DIR26} state the inequality for all $p\ge1.00114$; for $p\ge5$ it fails for the set that consists of one point of $\Om_2$.) For real-valued $f$ the sharp constant at $p=1$ is $\sqrt{2/\pi}$ (see above)."
+
+No theorem, proof or number of the paper changed; the bibliography is unchanged. The new sentences were not read by the paper auditors. md5: `main.tex` bb4fa51b662fc88aa182d8de4eae041a, `main.pdf` 904503c70c0f7e2131cfa4d9897e3703; 22 pages.

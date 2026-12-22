@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+(1) quartic part of the energy / symbol (3.7)
+   P=11: from energies 14.8120317871686219, from (3.7) 14.8120317871686222, imaginary part 1.45e-71
+   P=12: from energies 7.29510772998004733, from (3.7) 7.29510772998004701, imaginary part 1.09e-71
+   P=8: from energies 65.4577563135317258, from (3.7) 65.4577563135317257, imaginary part 2.15e-70
+(2) F_6(zeta) / (2 sum D_k|zeta_k|^6); critical set, multiplicities
+   P=12, h=(0, 1, 5, 6), m=(2, 2, 2, 2): ratios ['1.00000000006', '1.0']; (energy without V - 2sum D|z|^6)/(1/4 sum a|n|^2) = 1.0
+   P=12, h=(0, 1, 5, 6), m=(2, 1, 2, 2): ratios ['1.00000000003', '1.0']; (energy without V - 2sum D|z|^6)/(1/4 sum a|n|^2) = 1.0
+   P=15, h=(0, 2, 5, 7), m=(2, 2, 2, 2): ratios ['1.00000000007', '1.0']; (energy without V - 2sum D|z|^6)/(1/4 sum a|n|^2) = 1.0
+   P=9, h=(0, 1, 2, 3), m=(2, 2, 2, 2): ratios ['1.00000000039', '1.0']; (energy without V - 2sum D|z|^6)/(1/4 sum a|n|^2) = 1.0
+   P=10, h=(0, 1, 2, 3, 5), m=(2, 2, 2, 1, 2): ratios ['1.00000000003', '1.0']; (energy without V - 2sum D|z|^6)/(1/4 sum a|n|^2) = 1.0
+   P=14, h=(0, 3), m=(2, 2): ratios ['1.00000000001', '1.0']; (energy without V - 2sum D|z|^6)/(1/4 sum a|n|^2) = 1.0
+   P=7, h=(0, 1, 3), m=(2, 2, 2): ratios ['1.00000000001', '1.0']; (energy without V - 2sum D|z|^6)/(1/4 sum a|n|^2) = 1.0

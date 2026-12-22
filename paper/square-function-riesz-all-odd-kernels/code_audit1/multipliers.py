@@ -6,7 +6,7 @@ import os
 from fractions import Fraction as Fr
 from math import factorial
 import mpmath as mp
-mp.mp.dps = 70
+mp.mp.dps = 120                                              # for s = 13 the single terms are up to e^(5|t|), their sum is O(e^(-|t|))
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, "..", "anc", "certificates.json")))
 
@@ -42,8 +42,8 @@ def direct(terms, d, lts):
     terms = [(a, b, c, mp.mpf(Fr(x).numerator) / Fr(x).denominator) for a, b, c, x in terms]
     om = 2 * mp.pi ** (mp.mpf(d - 1) / 2) / mp.gamma(mp.mpf(d - 1) / 2)       # area of S^(d-2)
     res = [mp.mpf(0)] * len(lts)
-    cells = [0, .1, .2, .35, .5, .75, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32]
-    thc = [0, .1, .25, .5, .8, 1.2, 1.7, 2.3, mp.pi]
+    cells = [0, .125, .25, .5, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32]
+    thc = [0, .125, .25, .5, 1, 1.5, 2.25, mp.pi]
     for t0, t1 in zip(cells, cells[1:]):
         for x, w in zip(GX, GW):
             t = (t0 + t1) / 2 + mp.mpf(t1 - t0) / 2 * x
@@ -51,7 +51,7 @@ def direct(terms, d, lts):
             et = {k: mp.exp(k * t) for k in {a - b for a, b, c, z in terms} | {b - a for a, b, c, z in terms}}
             ang = [mp.mpf(0)] * len(lts)
             for h0, h1 in zip(thc, thc[1:]):
-                for y, v in zip(GX[:24] if False else GX, GW):
+                for y, v in zip(GX, GW):
                     th = (h0 + h1) / mp.mpf(2) + (h1 - h0) / mp.mpf(2) * y
                     g = mp.cos(th)
                     R = 4 * mp.sinh(t / 2) ** 2 + 4 * mp.sin(th / 2) ** 2      # 2 cosh t - 2 gamma

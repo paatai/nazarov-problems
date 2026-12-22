@@ -52,4 +52,11 @@ ca=2*bd+sqrt(2)*de+ec; show('P4 abdec',[30,90,135,165,120],[sqrt(2)/2*de+r3/2*(e
 ca=2*be+2*Co*de+dc; show('P4 abedc',[30,90,165,135,120],[S*de+r3/2*(dc+ca),be,de,dc,ca])
 da=2*be+2*Co*ec+2*S*cd; show('P4 abecd',[30,90,165,120,135],[S*ec+Co*cd+r3/2*da,be,ec,cd,da])
 show('P4 abdce',[30,90,135,120,165],[sqrt(2)/2*dc+Co*ce+r3/2*ea,S*ce+ea/2-sqrt(2)/2*dc,dc,ce,ea])
+# remark in 4.1: eight triangles for which sqrt(n A) is not a sum of at most n sides
+import mpmath as mp
+mp.mp.dps=40; near=[]
+for m,al in ((10,(12,72,96)),(10,(60,48,72)),(10,(120,24,36)),(10,(120,12,48)),(14,(120,Rational(60,7),Rational(360,7))),(14,(120,Rational(120,7),Rational(300,7))),(14,(120,Rational(180,7),Rational(240,7))),(22,(120,Rational(300,11),Rational(360,11)))):
+    assert sum(al)==180; s=[2*mp.sin(mp.pi*mp.mpf(Rational(t).p)/Rational(t).q/180) for t in al]; Lm=mp.sqrt(m*s[0]*s[1]*s[2]/mp.sqrt(3))
+    d=min(abs(i*s[0]+j*s[1]+k*s[2]-Lm) for i in range(m+1) for j in range(m+1-i) for k in range(m+1-i-j)); near.append(d); print('n',m,'angles',al,'distance of L from the sums of at most n sides',mp.nstr(d,5))
+assert min(near)>mp.mpf(10)**-8
 print('all checks passed')

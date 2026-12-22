@@ -126,3 +126,16 @@ As in the proof of Theorem 6 we replace the cuts s_j by g_j, for all j in J, and
 ```
 
 *What remains (sheet), new version:* which rectifiable sets carry positive solutions; whether the motions in (9) can be avoided.
+
+---
+
+# Errata after the audit (added by the recorder, 09:15 PT, 22 December 2026)
+
+The text above is the audited version (md5 0289f7f866f57a5403bc4d1391465b81). Theorems 5 and 6 passed the hostile audit (`audit_hostile_A.md`, Section 5) and the blind reconstruction (`blind_reconstruction_supplement_A.md`, level 1). No proof was changed.
+
+- W2 (Theorem 6, wording; asked for by the blind reconstruction). "Carried by the arcs s_j" means that the s_j are the arcs that *define* nu', that is Cnu' = P/rho with the function rho of the arcs s_j. If it only means |nu'|(C\U s_j)=0, uniqueness is false: on shorter arcs inside the s_j there is another elementary solution with the same masses. In the first meaning existence and uniqueness hold for all finite families of disjoint C^1 arcs and all complex masses (`blind_reconstruction_supplement_A.md`, Lemma 1; proof checked by the recorder).
+- W3 (Theorem 5, wording). Motions are defined for 0<d<1/4. So "for every d>0" means "for every d in (0,1/4)".
+- F6 (S5, proof of Theorem 5). "dz/rho_j=+-i dw (one sign in the whole strip)" is not correct as it stands: the sign is opposite for y>0 and y<0, the two sides of s_j. What the proof uses is correct: the analytic continuation of Cmu dz across s_j is, up to one constant sign, i Q_j dw in the whole strip.
+- F7 (S1, tools). For the kernels D_n see also R. R. Coifman, G. David, Y. Meyer, Adv. Math. 48 (1983), 144–148, where the function F depends on several variables.
+- F8 (S0, "Why a motion"). The hostile audit contains a construction of a positive solution without atoms that gives measure 0 to every C^2 arc (Proposition M, Section 5.3). If it is correct, the motion in Theorem 5 cannot be avoided. It has been checked by nobody else and is not part of the record.
+- R1 (S6, item 2, and S8, exact statement; found by the recorder). "The conjecture is false" must be read as in erratum R1 of `constructor_A.md`: the negative answer was verified for compact polar sets.

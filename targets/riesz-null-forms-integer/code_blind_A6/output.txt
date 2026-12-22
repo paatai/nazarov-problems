@@ -1,0 +1,8 @@
+s=17 (H=9, K=0, 25 coefficients, 25 monomials): vertex sum = 32 p_17; P has degree 8 and 45 terms; P>0 for all l>=28 (coefficients) and for l=0,...,27 (278 intervals). (17,60) IS POSITIVE. time 0s
+s=19 (H=10, K=0, 30 coefficients, 30 monomials): vertex sum = 36 p_19; P has degree 9 and 55 terms; P>0 for all l>=36 (coefficients) and for l=0,...,35 (202 intervals). (19,60) IS POSITIVE. time 0s
+s=21 (H=11, K=0, 35 coefficients, 35 monomials): vertex sum = 40 p_21; P has degree 10 and 66 terms; P>0 for all l>=36 (coefficients) and for l=0,...,35 (250 intervals). (21,60) IS POSITIVE. time 0s
+s=31 (H=16, K=1, 96 coefficients, 99 monomials): vertex sum = 60 p_31; P has degree 17 and 171 terms; P>0 for all l>=76 (coefficients) and for l=0,...,75 (672 intervals). (31,60) IS POSITIVE. time 1s
+s=33 (H=17, K=1, 105 coefficients, 108 monomials): vertex sum = 64 p_33; P has degree 18 and 190 terms; P>0 for all l>=70 (coefficients) and for l=0,...,69 (576 intervals). (33,60) IS POSITIVE. time 1s
+s=35 (H=18, K=0, 90 coefficients, 90 monomials): vertex sum = 68 p_35; P has degree 17 and 171 terms; P>0 for all l>=35 (coefficients) and for l=0,...,34 (428 intervals). (35,60) IS POSITIVE. time 0s
+s=37 (H=19, K=0, 100 coefficients, 100 monomials): vertex sum = 72 p_37; P has degree 18 and 190 terms; P>0 for all l>=59 (coefficients) and for l=0,...,58 (496 intervals). (37,60) IS POSITIVE. time 0s
+ALL CHECKS PASSED
