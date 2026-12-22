@@ -33,7 +33,26 @@ Fixes: text only (Section 6).
 
 ## 3. The computer part
 
-@@TABLE@@
+**Reproduction.** `verify3.cpp` reproduces `verify_n5.txt`, `verify_n7.txt`, `verify_n8.txt` byte by byte. I read the program. Correct: the terms with w_j in Φ, K_y, K_s; the function V₂ with θ₂((R(1−D)/ρ)²−1); the search for θ in N (any θ ≥ 0 is allowed, the three conditions are then tested in intervals); the structure test (w_j ≥ 0, k_j′ ≥ 1, κ_j = 0, μ₁(1) = μ₂(1) = 0 for c₁ = 1); the tail test at L = 64, 128, ….
+
+**Independent verifier (`verify_certs3.py`).** No common code and no common arithmetic with `verify3.cpp`.
+- *(S), n = 8:* exact rational polynomials in l, all degrees at once (as for n = 6). *n = 5, 7:* every l ≤ 400 in ball arithmetic; then blocks L₁ < l ≤ 1.01·L₁ with intervals for ν_l and λ_l, for both signs of ν_l; then one box for all larger l. In the blocks |ν_l| = Γ((l+1)/2)Γ((n−1)/2)/(Γ(1/2)Γ((l+n−1)/2)) is used.
+- *(P):* θ = 2bϑ and θ₂ = Zb²ζ with ϑ, ζ constant on each box. Then b cancels in (K_s+θ)²/(4(Zb²+θ₂)), and V₂ and c²V₁ are polynomials in (D,c) whose coefficients are Laurent polynomials in ρ. Upper bounds: Bernstein coefficients in (D,c), Taylor expansion of order 5 in ρ with remainder.
+- *(P″):* exact division of Φ|_{D=0} by (ρ−1)², (ρ−1)(c−1), (c−1)²; the other two conditions in ball arithmetic with one constant θ.
+
+**Independent covering (`../code_audit_A2/verify_cover.py`).** Adaptive subdivision of a region that contains all solutions; only certificates that my verifier has accepted are used.
+
+| n | certificates verified | with c₁ = 1 | boxes for (P) | boxes in the covering | certificates needed | result |
+|---|---|---|---|---|---|---|
+| 5 | 150 of 150 | 2 | 246 973 | 20 979 | 146 | all covered |
+| 7 | 152 of 152 | 3 | 22 929 | 31 482 | 146 | all covered |
+| 8 | 204 of 204 | 3 | 26 832 | 39 218 | 168 | all covered |
+
+(For n = 6 see `audit_hostile_A2.md`: 124 of 124, all covered.)
+
+**One rounding step.** `check_cover.py` is the program of A2 with `vmax=float((C2**n).b)`, which is rounded to nearest. My covering does not have this step; with `vmax*(1+1e-14)` the author's program gives the same results (@@FIXED@@).
+
+**Tests of my verifier.** @@TR@@ Changed certificates (sign of σ or τ, Z·1.3, T¹·0.5, larger R, smaller r, no terms w_j, …) are rejected in most cases, and always if (S) is destroyed (`check_mutations3.py`). In particular some certificates become wrong if the terms w_j or the terms k_j are removed: both Lemma 1 and Proposition 2 of A2 are needed.
 
 ## 4. Floating-point tests of the hand-written part (evidence only)
 

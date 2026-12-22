@@ -133,9 +133,9 @@ Both expand 𝔼_ν°w−𝔼_νw to second order. The quadratic form is Σ(1+m_
 
 | source | position: max ρ/min ρ | distance |
 |---|---|---|
-| `constructor_A2.md`, Proposition F′, Theorem F | e^0.00295 = 1.0029 | 1.001 |
+| `constructor_A2.md`, Proposition F′, Theorem F | e^0.00295 = 1.00295 | 1.001 |
 | `volume-product-global/constructor_A4.md`, Theorem 6 (sheet, item (xiii)) | 1.0036 | 1.0013 (the sheet states 1+1/(90n²) = 1.0012) |
-| `blind_reconstruction_A2.md`, remarks in Sections 3 and 4 | e^0.00515 = 1.0051 | **1.0019** |
+| `blind_reconstruction_A2.md`, remarks in Sections 3 and 4 | e^0.00515 = 1.00516 | **1.0019** |
 
 So the statement in `audit_hostile_A2.md` that Theorem F is superseded is right for the number 1.001 of the constructor, but the second proof of Theorem F gives more than item (xiii) for n = 3. The number 1.0019 is not on the sheet, because it has one proof and one check.
 
@@ -165,7 +165,7 @@ For K near ellipsoids 𝔼_ν°w−𝔼_νw ≥ (1/(16n))·log(κ_n²/(|K||K°|)
 
 ## 2.9. What stays open
 
-(I) for arbitrary origin-symmetric convex bodies; if it holds in ℝⁿ with equality only for ellipsoids, Problems 5 and 8 have a positive answer in ℝⁿ. It held in all numerical tests, also for bodies far from ellipsoids. An explicit ε_n in Theorem G.
+(I) for arbitrary origin-symmetric convex bodies; if it holds in ℝⁿ with equality only for ellipsoids, Problems 5 and 8 have a positive answer in ℝⁿ. It held in all numerical tests in ℝ³, also for bodies far from ellipsoids. An explicit ε_n in Theorem G.
 
 ## 2.10. Earlier papers
 

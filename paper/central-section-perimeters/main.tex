@@ -49,13 +49,13 @@
 \title[Perimeters of central sections near the ball]{Perimeters of central sections near the ball:\\ local uniqueness, bodies of revolution, and non-convex examples}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 2, 22 December 2026}
+\date{Version 2.1, 22 December 2026}
 
 \subjclass[2020]{Primary 52A20; Secondary 44A12, 52A38, 35J96}
 \keywords{Geometric tomography, central sections, perimeter, Gardner's problem, local rigidity, stability, zonoid, Funk transform, cosine transform, Monge--Amp\`ere equation, bodies of revolution}
 
 \begin{abstract}
-Gardner asked whether an origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter must be a ball. We prove that the answer is positive for bodies that are close to a ball in the Hausdorff metric; in $\R^n$, $n\ge3$, the same holds for the surface areas of the central hyperplane sections. The answer is also positive, without any closeness to a ball, if the polar body is a zonoid, and for all bodies in a neighbourhood of this class. For a general convex body the question remains open. For two bodies in $\R^3$ we prove a two-sided stability estimate: if the radial function $\rho_1$ of $K_1$ is close to $1$ in $C^2$ and $K_2$ is an origin-symmetric convex body that is close to the unit ball in the Hausdorff metric, then the $L^2$ norm of $\rho_1-\rho_2$ and the $H^{1/2}$ norm of the difference of the perimeter functions are comparable; in particular, equal perimeters imply $K_1=K_2$. For pairs of bodies whose radial functions are both close to a constant in $C^2$ we give explicit constants. We also show that every origin-symmetric convex body of revolution with constant section perimeters is a ball, and that convexity cannot be dropped: there are non-convex star bodies of revolution with Lipschitz radial functions, arbitrarily close to the ball, whose central sections all have the perimeter $2\pi$.
+Gardner asked whether an origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter must be a ball. We prove that the answer is positive for bodies that are close to a ball in the Hausdorff metric; in $\R^n$, $n\ge3$, the same holds for the surface areas of the central hyperplane sections. The answer is also positive, without any closeness to a ball, if the polar body is a zonoid, and for all bodies in a neighbourhood of this class. For general convex bodies the question was answered later, also positively, in a companion paper with a computer-assisted proof. For two bodies in $\R^3$ we prove a two-sided stability estimate: if the radial function $\rho_1$ of $K_1$ is close to $1$ in $C^2$ and $K_2$ is an origin-symmetric convex body that is close to the unit ball in the Hausdorff metric, then the $L^2$ norm of $\rho_1-\rho_2$ and the $H^{1/2}$ norm of the difference of the perimeter functions are comparable; in particular, equal perimeters imply $K_1=K_2$. For pairs of bodies whose radial functions are both close to a constant in $C^2$ we give explicit constants. We also show that every origin-symmetric convex body of revolution with constant section perimeters is a ball, and that convexity cannot be dropped: there are non-convex star bodies of revolution with Lipschitz radial functions, arbitrarily close to the ball, whose central sections all have the perimeter $2\pi$.
 \end{abstract}
 
 \maketitle
@@ -71,7 +71,7 @@ Problem 4. (Gardner [Ga, Problem 7.6]). Let $K_1$ and $K_2$ be two origin-symmet
 \end{quote}
 After their Problem~5 they write: ``We do not know the answer to any of these questions even in a small neighborhood of the unit ball.'' Closeness to the ball is measured there in the Hausdorff metric \cite[\S2]{ANRY23}. We call Problem~3 the \emph{existence question} (E) and Problem~4 the \emph{uniqueness question} (U). Let $B$ be the closed unit ball. A body with constant perimeters $c$ has the same perimeters as the ball $\frac c{2\pi}B$, so (E) is the case of (U) in which one of the bodies is a ball.
 
-The uniqueness question has a negative answer: there are two different origin-symmetric convex bodies in $\R^3$ with smooth boundaries of positive curvature and with equal perimeters of all central sections \cite[Theorem~1]{NU}. These bodies are far from the ball, and they give no information on (E). The present paper is about (E), and about (U) near the ball.
+The uniqueness question has a negative answer: there are two different origin-symmetric convex bodies in $\R^3$ with smooth boundaries of positive curvature and with equal perimeters of all central sections \cite[Theorem~1]{NU}. These bodies are far from the ball, and they give no information on (E). The existence question was answered after this paper had been written: there is no such body \cite[Theorem~1]{CP}; that proof is computer-assisted (note added on 22 December 2026). The present paper is about (E), and about (U) near the ball.
 
 \subsection{What is known}\label{sec:known}
 \begin{itemize}
@@ -116,7 +116,7 @@ The polar body $K^\circ$ is a zonoid if and only if $K$ is the unit ball of a th
 \begin{equation}\label{eq:half}
 \avg\frac1{\rho_K}\le1+\frac12\avg|\nabla\log\rho_K|^2,\qquad\text{with equality only for }K=B
 \end{equation}
-(Proposition~\ref{prop:half}). If, in addition, $K^\circ$ is a zonoid, then the opposite inequality is true. So in (E) only the opposite inequality is missing for a general convex body.
+(Proposition~\ref{prop:half}). If, in addition, $K^\circ$ is a zonoid, then the opposite inequality is true. A direct proof of the opposite inequality for every origin-symmetric convex body with $\per_K\equiv2\pi$ would answer (E) without a computer.
 
 \subsection{Further results}\label{sec:results}
 The next results concern explicit constants, bodies of revolution, and the role of convexity. A \emph{star body} is a compact set that is star-shaped with respect to the origin and has a positive continuous radial function (\S\ref{sec:star}). Let $\sigb$ be the normalized surface measure on $\Sp$, $\|\nabla h\|_\infty=\sup|\nabla h|$ and $\|\nabla^2h\|_\infty=\sup|\nabla^2h|$ for $h\in C^2(\Sp)$, and let $\per_\rho$ be the perimeter function of the star body with radial function~$\rho$.
@@ -1064,7 +1064,7 @@ The hypothesis on $K^\circ$ is used only for $\nu\ge0$. If $1/\rho_K$ is smooth,
 
 \section{Open questions}\label{sec:open}
 
-(1) \emph{The existence question (E) for general convex bodies.} It is open whether an origin-symmetric convex body $K\subset\R^3$ with constant section perimeters is a ball if $K$ is close neither to a ball nor to the polar of a zonoid. By Remark~\ref{rem:room} it would be sufficient to prove $\avg\rho_K^{-1}\ge1+\big(\frac12-c\big)\avg|\nabla\log\rho_K|^2$ with some $c<c_1$ for every $K$ with $\per_K\equiv2\pi$. The question is also open for star bodies with $C^1$ radial functions that are not bodies of revolution. By Theorem~\ref{thmC} there are star bodies with Lipschitz radial functions and constant section perimeters that are not balls.
+(1) \emph{The existence question (E) for general convex bodies.} When this paper was written, it was open whether an origin-symmetric convex body $K\subset\R^3$ with constant section perimeters is a ball if $K$ is close neither to a ball nor to the polar of a zonoid. The answer is positive \cite[Theorem~1]{CP}, but the proof is computer-assisted. For a proof without a computer it would, by Remark~\ref{rem:room}, be sufficient to prove $\avg\rho_K^{-1}\ge1+\big(\frac12-c\big)\avg|\nabla\log\rho_K|^2$ with some $c<c_1$ for every $K$ with $\per_K\equiv2\pi$. The question is open for star bodies with $C^1$ radial functions that are neither convex nor bodies of revolution. By Theorem~\ref{thmC} there are star bodies with Lipschitz radial functions and constant section perimeters that are not balls.
 
 (2) \emph{Two bodies near the ball.} It is open whether two origin-symmetric convex bodies in $\R^3$ with equal section perimeters coincide if both are close to $B$ in the Hausdorff metric only. By Proposition~\ref{prop:sharp} this cannot follow from an estimate of the form of Theorem~\ref{thm2}. Far from the ball the answer to (U) is negative \cite{NU}.
 
@@ -1082,6 +1082,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[Bol69]{Bol69} E.~D.~Bolker, \emph{A class of convex bodies}, Trans. Amer. Math. Soc. \textbf{145} (1969), 323--345.
 
 \bibitem[BtD85]{BtD85} T.~Br\"ocker and T.~tom Dieck, \emph{Representations of Compact Lie Groups}, Grad. Texts in Math. \textbf{98}, Springer, New York, 1985.
+
+\bibitem[CP]{CP} Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies with constant perimeters of central sections are balls}, companion paper, 2026.
 
 \bibitem[DLMF]{DLMF} \emph{NIST Digital Library of Mathematical Functions}, F.~W.~J.~Olver et al., eds., \S14.5(i).
 

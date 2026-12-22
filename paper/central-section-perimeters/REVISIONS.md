@@ -209,3 +209,73 @@ one can use the theorem of J\"orgens \cite{Jor54} on entire solutions of $\det D
 \bibitem[Kol05]{Kol05}
 ```
 11. Remark 4.2 (M5): the weight `w_0` is called `W_0` (five places), because w_0 is a Wallis number in (2.3).
+
+## Version 2.1 (22 December 2026, 15:09 PT)
+
+Dated notes: the existence question (E) is answered in the companion paper `constant-section-perimeters-r3`. No theorem, proof or number changed.
+
+1. Date line
+   - Old:
+```
+\date{Version 2, 22 December 2026}
+```
+   - New:
+```
+\date{Version 2.1, 22 December 2026}
+```
+2. Abstract
+   - Old:
+```
+For a general convex body the question remains open.
+```
+   - New:
+```
+For general convex bodies the question was answered later, also positively, in a companion paper with a computer-assisted proof.
+```
+3. Section 1.1
+   - Old:
+```
+These bodies are far from the ball, and they give no information on (E).
+```
+   - New:
+```
+These bodies are far from the ball, and they give no information on (E). The existence question was answered after this paper had been written: there is no such body \cite[Theorem~1]{CP}; that proof is computer-assisted (note added on 22 December 2026).
+```
+4. Section 1.3, after (1.1)
+   - Old:
+```
+So in (E) only the opposite inequality is missing for a general convex body.
+```
+   - New:
+```
+A direct proof of the opposite inequality for every origin-symmetric convex body with $\per_K\equiv2\pi$ would answer (E) without a computer.
+```
+5. Section 10, question (1), first part
+   - Old:
+```
+It is open whether an origin-symmetric convex body $K\subset\R^3$ with constant section perimeters is a ball if $K$ is close neither to a ball nor to the polar of a zonoid. By Remark~\ref{rem:room} it would be sufficient
+```
+   - New:
+```
+When this paper was written, it was open whether an origin-symmetric convex body $K\subset\R^3$ with constant section perimeters is a ball if $K$ is close neither to a ball nor to the polar of a zonoid. The answer is positive \cite[Theorem~1]{CP}, but the proof is computer-assisted. For a proof without a computer it would, by Remark~\ref{rem:room}, be sufficient
+```
+6. Section 10, question (1), star bodies
+   - Old:
+```
+The question is also open for star bodies with $C^1$ radial functions that are not bodies of revolution.
+```
+   - New:
+```
+The question is open for star bodies with $C^1$ radial functions that are neither convex nor bodies of revolution.
+```
+7. Bibliography, new entry
+   - Old:
+```
+\bibitem[DLMF]{DLMF}
+```
+   - New:
+```
+\bibitem[CP]{CP} Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies with constant perimeters of central sections are balls}, companion paper, 2026.
+
+\bibitem[DLMF]{DLMF}
+```

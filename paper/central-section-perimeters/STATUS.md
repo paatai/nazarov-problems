@@ -1,19 +1,20 @@
 Curated by Paata Ivanisvili
 
-# STATUS — paper/central-section-perimeters, version 2
+# STATUS — paper/central-section-perimeters, version 2.1
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title** (unchanged, because other texts cite the paper by its title): *Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples*. 24 pages, 23 references, `amsart`. Merged 22 December 2026, 10:03 PT.
-- **Problems:** N114 (existence form of Gardner's Problem 7.6; stays partial) and N115 (uniqueness form; answered negatively in `paper/section-perimeters-nonuniqueness`).
+- **Note of 22 December 2026, 15:09 PT (version 2.1):** the existence question (E) is answered for all origin-symmetric convex bodies in `paper/constant-section-perimeters-r3` (Theorem 1; computer-assisted). The sentences of this paper that called it open are replaced: abstract, Sections 1.1, 1.3 and 10 (question 1); one new entry [CP] in the bibliography. Old and new text: `REVISIONS.md`, section "Version 2.1". No theorem, proof or number changed, still 24 pages. Version 2 had `main.tex` md5 `f8b471729738f9af24b3485da1401ea4`, `main.pdf` md5 `e3c387512af880bb3478dd7252ac97b8`.
+- **Title** (unchanged, because other texts cite the paper by its title): *Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples*. 24 pages, 24 references, `amsart`. Merged 22 December 2026, 10:03 PT.
+- **Problems:** N114 (existence form of Gardner's Problem 7.6; solved by `paper/constant-section-perimeters-r3`) and N115 (uniqueness form; answered negatively in `paper/section-perimeters-nonuniqueness`).
 - **Targets:** `targets/central-section-perimeters-3` (Theorems 1–3, Proposition 8.13), `targets/central-section-perimeters` (Theorems A, B, B′, C).
 - **Version 2 replaces version 1.1** (18 pages; version 1 was final since 9 December 2026, version 1.1 added a dated note on 22 December). Version 1.1 calls questions open that are answered here. It is kept in `version_1_1/` (`main.tex`, `main.pdf`, `STATUS.md`, `REVISIONS.md`, `code/`). `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code/`, `code_audit1/` and `code_audit2/` in this folder belong to version 1.
 - The draft that both auditors read is `main_v2.tex`, `main_v2.pdf`, with `STATUS_v2.md` (sources with md5, numbering, what is new in the text). All changes since then, with the exact old and new text, are in `REVISIONS.md`, section "Version 2".
 
 | File | md5 |
 |---|---|
-| `main.tex` | `f8b471729738f9af24b3485da1401ea4` |
-| `main.pdf` (24 pages) | `e3c387512af880bb3478dd7252ac97b8` |
+| `main.tex` | `6b01c185bbd71f54414900400a31b563` |
+| `main.pdf` (24 pages) | `459b2dc80e61a7651faa41061a90c4af` |
 | `AUDIT_paper_3_1.md` (ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 5 MINOR) | `57ce4b4e1e9c4afe79ce716ee94c46fd` |
 | `AUDIT_paper_3_2.md` (ACCEPT WITH FIXES; 0 FATAL, 0 MAJOR, 6 MINOR) | `eb0400afa4b61a40a3a4926f7213bea0` |
 | `code_audit3_1/fixes.diff`, `code_audit3_1/optional.diff` | `45299db95b4460a8256406dad3e6344d`, `eddbb44c3fe0f3cfc7cd102ba484b8b4` |
