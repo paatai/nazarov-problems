@@ -37,13 +37,15 @@ class Zonal:
     def deficit(self, f, df, d2f, ret=False):
         """f(t), f'(t), f''(t): log of the radial function.  Newton for the support function."""
         b = self.t
-        th = b + np.arctan(df(b))
-        for _ in range(60):
-            F = df(th) - np.tan(th - b)
-            st = F / (d2f(th) - 1 / np.cos(th - b) ** 2)
-            th = th - st
-            if np.max(np.abs(st)) < 1e-15:
-                break
+        # the normal angle at the boundary point with angle th is th - arctan(f'(th)), increasing in th for a convex body: bisection, then Newton
+        lo, hi = b - np.pi / 2, b + np.pi / 2
+        for _ in range(30):
+            m = (lo + hi) / 2; up = m - np.arctan(df(m)) < b
+            lo = np.where(up, m, lo); hi = np.where(up, hi, m)
+        th = (lo + hi) / 2
+        for _ in range(4):
+            st = (df(th) - np.tan(th - b)) / (d2f(th) - 1 / np.cos(th - b) ** 2)
+            th = th - np.clip(st, -1e-6, 1e-6)
         psi = f(th) + np.log(np.cos(th - b))
         n = self.n
         phi = f(b)

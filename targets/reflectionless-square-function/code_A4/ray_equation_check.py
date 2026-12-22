@@ -1,8 +1,9 @@
 # Curated by Paata Ivanisvili
-"""constructor_A4.md, (4.2): the equation that says that all 2-homogeneous measures are null for the homogeneous form
+"""constructor_A4.md, 5.3 (earlier experiment): the ray equation  int_0^inf (r+r^{1+2 tau})[h(u)-h(r)] dr = -int_0^inf {(s-1) r^{-s}(W(u)-W(1))+(1-rc) r W'(u)/u} dr, u=(r^2-2rc+1)^{1/2},
+that is the equation that says that all 2-homogeneous measures are null for the homogeneous form
 with W'(r)=r^{-s-k} and Psi(p,u)=p^{-2sigma}h(u/p), h(x)=x^{1-s-k}psi(log x), in R^3 (sigma=s+k/2=2+tau).
 Check 1: for k=k_c=4-2s the correction of [A] solves it. Check 2: for k != k_c the Legendre coefficients (degree <=L) of
-the defect of (4.2) vanish for the psi found by homogeneous_lp.py with zeros for all l<=L, and not for the correction of [A]."""
+the defect of the ray equation vanish for the psi found by homogeneous_lp.py with zeros for all l<=L, and not for the correction of [A]."""
 import sys
 import numpy as np
 from numpy.polynomial.legendre import leggauss
@@ -17,7 +18,7 @@ class Ray:
         lx = np.log(u); m = len(self.v); t = np.clip((lx-self.v[0])/self.dv, 0, m-1-1e-12); j = np.floor(t).astype(int); f = t-j; M = np.zeros((len(u), m)); ar = np.arange(len(u))
         M[ar, j] = 1-f; M[ar, np.minimum(j+1, m-1)] += f; return M*(u**self.e)[:, None]
     def row(self, c, sn=None):
-        """A(c).psi = rhs(c) is (4.2) at c"""
+        """A(c).psi = rhs(c) is the ray equation at c"""
         s, e, tau = self.s, self.e, self.tau; sn = np.sqrt(max(1-c*c, 0.)) if sn is None else sn; br = np.concatenate([[0.], np.exp(np.linspace(np.log(1e-14), np.log(1e14), 160))])
         if c > 0:
             d = max(sn, 1e-12); g = d*np.concatenate([[0], np.exp(np.linspace(np.log(1e-3), np.log(2/d+1), 40))]); br = np.concatenate([br, c-g[g < c], c+g])

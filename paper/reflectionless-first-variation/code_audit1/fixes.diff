@@ -9,7 +9,12 @@
  \end{abstract}
  
  \maketitle
-@@ -73,7 +73,7 @@
+@@ -69,11 +69,11 @@
+ \end{equation}
+ Both integrals converge absolutely, and the vector $\pair f\in\R^d$ does not depend on $N$; see \cite[Section~2.3]{JN19} and \cite[Section~2.1]{Flat}. The measure $\mu$ is \emph{reflectionless} (for the $n$-dimensional Riesz transform) if $\pair f=0$ for all such $f$. Formally $\pair f=-\int f\,R\mu\,d\mu$ with $R\mu=K*\mu$. So $\mu$ is reflectionless if $R\mu$, suitably renormalized at infinity, is constant on $\supp\mu$ in a weak sense.
+ 
+-We call $\mu$ \emph{flat} if $\mu=c\,\cH^n\rest L$, where $L$ is an affine $n$-plane, $\cH^n\rest L$ is the $n$-dimensional Hausdorff measure on $L$, and $c>0$ is a constant. By symmetry, every flat measure is reflectionless. Jaye and Nazarov asked for the converse; in their notation $s$ is the dimension, $0<s<d$.
++We call $\mu$ \emph{flat} if $\mu=c\,\cH^n\rest L$, where $L$ is an affine $n$-plane, $\cH^n\rest L$ is the $n$-dimensional Hausdorff measure on $L$, and $c>0$ is a constant. We normalize $\cH^k$ such that it is the Lebesgue measure on $k$-planes. By symmetry, every flat measure is reflectionless. Jaye and Nazarov asked for the converse; in their notation $s$ is the dimension, $0<s<d$.
  \begin{quote}
  If $s\in\mathbb Z$, and $\mu$ is $s$-AD regular, then does $\mu$ coincide with a constant multiple of the $s$-dimensional Hausdorff measure restricted to an $s$-plane? \cite[Question~1.2(b)]{JN19}
  \end{quote}

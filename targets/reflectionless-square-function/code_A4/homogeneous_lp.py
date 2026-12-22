@@ -1,12 +1,12 @@
 # Curated by Paata Ivanisvili
-"""constructor_A4.md, Section 4.3: homogeneous forms in R^d with W'(r)=r^{-s-k} and
+"""constructor_A4.md, 5.3 (earlier experiment, finitely many degrees l<=L): homogeneous forms in R^d with W'(r)=r^{-s-k} and
 Psi(p,u)=p^{-2sigma}h(u/p), sigma=s+k/2, h(x)=x^{1-s-k}psi(log x), psi piecewise linear on a grid, equal to
 psi_can=(1-k/2)/(s+k-1) (the correction of [A]) at the left end. In degree l the form is
 int M_l(xi)|rho^(sigma+i xi)|^2 dxi. We ask, for l<=L, that M_l(i(sigma-2))=0 (for all l, or for even l only) up to
 "slack" times (1+l^2)^{(s+k-d-3)/2}max((sigma-2)^2,10^-3), and
 M_l(xi)>=c(1+l^2+xi^2)^{(s+k-d-3)/2}(xi^2+(sigma-2)^2+odd*(l mod 2)) for real xi, and maximize c.
 M_l is computed by graded Gauss-Legendre quadrature with panels aligned with the kinks of psi (checked against the
-closed form of [A, Theorem 4(b)] for psi_can, and for d=3 against (4.2) by ray_equation_check.py).
+closed form of [A, Theorem 4(b)] for psi_can, and for d=3 against the ray equation in ray_equation_check.py).
 Usage: python3 homogeneous_lp.py s k L [--d 3 --zeros all|even --odd 0 --V 8 --D2max 3 --dv 0.4 --slack 0.01 --save file.npy]"""
 import sys, time
 

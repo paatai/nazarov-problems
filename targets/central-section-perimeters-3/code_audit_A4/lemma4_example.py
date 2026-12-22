@@ -4,12 +4,13 @@
 import numpy as np
 from scipy.optimize import minimize_scalar
 def I(z1, s1, z2, s2): return (s1 - s2) / z1 if abs(z2 - z1) < 1e-10 else (s1 * z2 - s2 * z1) / (z2 - z1) * np.log(z2 / z1)
-def M1(r0, re, t0, te, R, lam, P, n):
+def M1(r0, re, t0, te, R, lam, P, n, graded=False, more=()):
     th = np.linspace(0, np.pi / 2, n + 1)[1:-1]
-    extra = []                                   # corners of R: support line at A0 / circle, circle / line at E
+    if graded: th = np.r_[th, np.geomspace(2e-5, .2, n), np.arctan2(P[0], P[1]) * (1 + np.geomspace(1e-4, .3, 40)), np.arctan2(P[0], P[1]) * (1 - np.geomspace(1e-4, .9, 40))]; th = th[th < np.pi / 2 - 1e-9]
+    extra = list(more)                                   # corners of R: support line at A0 / circle, circle / line at E
     b = 2 * r0 * t0; a = 1 + t0 ** 2; q = b * b - 4 * a * (r0 ** 2 - R ** 2); zc = (-b + np.sqrt(q)) / (2 * a); extra.append(np.arctan2(zc, r0 + t0 * zc))
     b = 2 * re * te; a = 1 + te ** 2; q = b * b - 4 * a * (re ** 2 - R ** 2); sc = (-b + np.sqrt(q)) / (2 * a); extra.append(np.arctan2(re + te * sc, sc))
-    th = np.sort(np.r_[th, [e for e in extra if 0 < e < np.pi / 2]]); S, C = np.sin(th), np.cos(th); A, B = C - t0 * S, S - te * C
+    th = np.unique(np.r_[th, [e for e in extra if 0 < e < np.pi / 2]]); S, C = np.sin(th), np.cos(th); A, B = C - t0 * S, S - te * C
     rad = np.minimum(R, np.minimum(np.where(A > 1e-12, r0 / np.maximum(A, 1e-12), 9), np.where(B > 1e-12, re / np.maximum(B, 1e-12), 9)))
     z, s, an = np.r_[rad * S, re], np.r_[rad * C, 0.], np.r_[th, np.pi / 2]; a = np.arctan2(P[0], P[1]); rp = np.hypot(*P); us, uc = P / rp; k = len(z)
     zi, si, zj, sj = z[:, None], s[:, None], z[None], s[None]

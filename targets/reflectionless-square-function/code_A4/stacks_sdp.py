@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""constructor_A4.md, Section 4.2: stacks of parallel planes. Unknown: a positive semidefinite kernel q(t1,t2) on R
+"""constructor_A4.md, 5.3 (earlier experiment): stacks of parallel planes. Unknown: a positive semidefinite kernel q(t1,t2) on R
 (heights over the centre) with q(t,t)=A(|t|)B(|t|), q(-t1,-t2)=q(t1,t2) and
 q(t1,t2)+q(-t1,t2-t1)+q(-t2,t1-t2)=S(t1,t2), where A, B are the normal fields of a plane for K_s and K_W.
 Unknowns are the values with the centre at an end point (gaps u_i,u_j) and in the middle; the symmetrization is exact

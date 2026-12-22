@@ -36,7 +36,7 @@ The statement is not empty or trivial: ellipsoids are solutions, and f_K/A_K⁴ 
 8. *(4.3), Lemma 3.* Even harmonics only; F_2 = (F−G)_2 when G_2 = 0. The identity for ½ω₁(x²−1)−W(x) is right; its mean is between 0 and 0.4523e, and 20·0.453²·0.0854 = 0.3505 ≤ 0.36.
 9. *Lemma 4.* a ≥ 1.75b needs t ≥ −0.4, and this holds; the last bracket is ≥ 0.1179; 2+(8/3)t+t² ≤ 3.27615 at t = √2−1.
 10. *Lemma 5.* Funk–Hecke with P_k(0); |P_k(0)| decreases for even k ≥ 2; right.
-11. *Lemma 6 and the end.* d increases with S because the derivative is 12S+(7/6)P; S increases with r and decreases with x; r ≥ max(√0.6, √0.3·ρ). The range of ρ is [0.774596, 1.707044], inside [0.77, 1.71]: both ends are covered. D ≥ 0 and D < 0.6 are proved before the logarithm is replaced by 0.78·D (log 1.6/0.6 = 0.78334). Right.
+11. *Lemma 6 and the end.* d increases with S because the derivative is 12S+(7/6)P; S increases with r and decreases with x; r ≥ max(√0.6, √0.3·ρ). The range of ρ is [0.7745, 1.7071], inside [0.77, 1.71]: both ends are covered. D ≥ 0 and D < 0.6 are proved before the logarithm is replaced by 0.78·D (log 1.6/0.6 = 0.78334). Right.
 
 ## 4. Independent computations (`code_audit_A/`)
 
@@ -44,12 +44,12 @@ The statement is not empty or trivial: ellipsoids are solutions, and f_K/A_K⁴ 
 2. `table2d.py`: Lemma 6 by branch and bound in the **two** variables (x, r), without the monotonicity argument: 0.78d − k ≥ **0.83** and k ≤ 4.955 for all √(3/5) ≤ r ≤ 0.9351, r ≤ x ≤ √(10/3)·r. The text needs only a positive number. So the margin is large.
 3. `table_exact.py`: the 13 rows in exact rational arithmetic (integers only). All printed entries are correct.
 4. `smooth.py`: on a smooth body that is far from an ellipsoid (f_K/A_K⁴ varies between 0.2 and 92) the factor |det T|^{−2} is confirmed at 50 points (relative error 5·10^{−13}). For ellipsoids with axes 1.6:1:0.8, 1:1:10, 1:1:0.1, 1:3:9 the two sides of Proposition 1 agree (error < 10^{−10}).
-5. `bodies.py`: 22 bodies, put in isotropic position by the program, with exact areas of the sections: cube, long and flat boxes, octahedra, icosahedron, dodecahedron, cuboctahedron, rhombic dodecahedron, prisms, long and flat cylinders and double cones, long and flat ellipsoids (they become balls), perturbed balls. For each body 16 separate inequalities of the proof were tested: all hold. L and J are the left and right side of (2.2); L/J = 13.9 (cube), 10.6 (octahedron), 13.4 (cylinder), 10.4 (double cone). The bounds r ≤ h and ρ ≤ (2λ)^{1/2} are attained by the cube, the cylinder, the octahedron and the double cone, as they must be.
+5. `bodies.py`: 22 bodies, put in isotropic position by the program, with exact areas of the sections: cube, long and flat boxes, octahedra, icosahedron, dodecahedron, cuboctahedron, rhombic dodecahedron, prisms, long and flat cylinders and double cones, long and flat ellipsoids (they become balls), perturbed balls. For each body 16 separate identities and inequalities of the proof were tested: all hold. L and J are the left and right side of (2.2); L/J = 13.9 (cube), 10.6 (octahedron), 13.4 (cylinder), 10.4 (double cone). The bounds r ≤ h and ρ ≤ (2λ)^{1/2} are attained by the cube and the cylinder, and by the octahedron and the double cone, respectively, as they must be.
 6. `search.py`: 120 random polytopes with all 16 tests, 3000 more for the inequality alone, and 20 adversarial minimizations of L/J: no violation; smallest L/J = 8.89.
 7. `near_ball.py`: smooth bodies that are exactly isotropic (ρ⁵ = 1+εY, deg Y = 4 or 6). L/J → 8 (degree 4) and 25.6 (degree 6) as ε → 0, as in Section 8.3 of the text. The smallest value for a convex body of this kind is **7.73**. The proof needs L/J ≥ 1.
-8. `positions.py`: the position is essential. For the cube, the octahedron and four random polytopes the inequality of Theorem B **fails** in suitable other positions (log of the quotient down to −0.97 for the cube, against +0.60 in isotropic position). So Theorem B is not a trivial inequality, and the proof must use the linear invariance of the equation. It does, correctly.
+8. `positions.py`, `box_example.py`: the position is essential. For the cube, the octahedron and four random polytopes the inequality of Theorem B **fails** in suitable other positions. Explicit example: for the box [−1,1]²×[−1/10,1/10] the quotient of the two sides is 0.80 (computed in two ways), against 1.82 in isotropic position. So Theorem B is not a trivial inequality, and the proof must use the linear invariance of the equation. It does, correctly.
 9. `lemma1.py`: 200000 random profiles; the four constants of Lemma 1 are attained and never violated.
-10. `dim_n.py`: the numerical remark on n = 4, 5, 6 in Section 7 is confirmed for the cube and the cross-polytope (quotients 14.5–70, Monte Carlo).
+10. `dim_n.py`, `cross4.py`: the numerical remark on n = 4, 5, 6 in Section 7 is confirmed for the cube and the cross-polytope, except for one number: for the cross-polytope in ℝ⁴ the quotient is 14.33 (deterministic quadrature), not 15.5 (fix 4).
 
 Items 5–10 are evidence. Items 1–3 confirm the computations that the proof uses.
 
@@ -58,15 +58,14 @@ Items 5–10 are evidence. Items 1–3 confirm the computations that the proof u
 1. **Proposition 1 is known.** With Ω(K) = ∫f_K^{3/4}du = C^{3/4}∫A_K³du it is the affine isoperimetric inequality Ω(K)⁴ ≤ 144π²|K|² (in dimension n: Ω^{n+1} ≤ n^{n+1}κ_n²|K|^{n−1}; Blaschke, Santaló, Petty). The derivation from Blaschke–Santaló is the standard one. Replace "NEW AS FAR AS WE CAN TELL in this form" by this credit, also on the sheet.
 2. **Credit for the position.** Isotropic position, and the fact that then ρ^{n+2} has no harmonic part of degree 2, are used in Section 4 and later in the source paper. Say so.
 3. **Rounding in Lemma 6.** The columns "0.78 d", "k" and "difference" were computed from the unrounded s, m, q̂. From the printed rounded entries alone one gets the difference 0.2897 in the first row, not 0.29 (and in the last row m = 0.1616 instead of 0.1615). Either say this, or replace 0.29 by 0.28 in Lemma 6, in the end of the proof and in the sheet text. Any positive number is enough.
-4. **Remark in "Claims" and Section 8.** "At least 10 for all polytopes that were tested" is true only for the tested ones. There are polytopes with 8.9 and smooth convex bodies with 7.73, and the limit at the ball is 8. Write "at least 7.7 in all tests".
+4. **Remark in "Claims" and Section 8.** "At least 10 for all polytopes that were tested" is true only for the tested ones. There are polytopes with 8.9 and smooth convex bodies with 7.73, and the limit at the ball is 8. Write "at least 7.7 in all tests". In Section 7 replace "≥ 15" for n = 4, 5, 6 by "≥ 14" (cross-polytope in ℝ⁴: 14.33); near the ball in ℝ⁴ the second-order formula of the text gives 11.7.
 5. **Sheet text.** Use ρ_K as on the rest of the sheet. State the inequality of Theorem B as a result of its own. Change the last paragraph ("Still open") to n ≥ 4.
 
 ## 6. Literature
 
-Searches on 22 December 2026, 10:25–10:43 PT: twelve arXiv queries (one timed out); DataCite (43 titles with "Busemann" and "Petty"), Crossref, HAL, figshare; five web searches; full texts of seven recent papers searched for "eighth" and "Problem 8" (among them arXiv:2408.08171, 2607.09412, 2610.05403, 2612.32832). Two sources were not accessible: OpenAlex (daily limit) and Zenodo (blocked); so the list of papers citing the source was not checked today.
+Searches on 22 December 2026, 10:25–10:43 PT: twelve arXiv queries (one timed out); DataCite (43 titles with "Busemann" and "Petty"), Crossref, HAL, figshare; five web searches; full texts of seven recent papers searched for "eighth" and "Problem 8" (among them arXiv:2408.08171, 2607.09412, 2610.05403, 2612.32832). Papers citing the source, from two other citation indexes (8 and 6 entries, together 8 different works): none claims a global result on Problem 8; the full texts of those on arXiv were searched. OpenAlex (daily limit) and Zenodo (blocked) were not accessible today.
 - Only the local theorem of the source, the planar case and the bodies with symmetries (our sheet) were found. A preprint of 4 December 2026 on Problem 5 (DOI 10.5281/zenodo.24842078, abstract) says that global rigidity remains open there.
 - Balestro–Martini–Teixeira (arXiv:1709.01397, Theorem 4.2) prove for smooth norms in ℝ³ that the Birkhoff normal of the unit sphere is its affine normal only for Euclidean norms. This is the equation f_K = c·h_K^{−(n+1)} (Petty), not Problem 8; areas of sections do not occur.
-- Recommended before publication: the list of works citing the source in OpenAlex or MathSciNet.
 
 ## 7. Wording that I accept for sheet N113
 
@@ -79,7 +78,7 @@ isotropic position (i.e.\ $\int_K\langle x,u\rangle^2dx$ does not depend on $u\i
 \[
 S(K)^3\Big(\int_{S^2}A_K^3\,d\sigma\Big)^4\ge144\pi^2\,\mathrm{vol}_3(K)^2\Big(\int_{S^2}A_K^4\,d\sigma\Big)^3,
 \]
-with equality only for balls. In other positions this inequality can fail.
+with equality only for balls. In other positions this inequality can fail, for example for the box $[-1,1]^2\times[-\frac1{10},\frac1{10}]$.
 ```
 
 Proof, to be added after the proof of (ii):
@@ -126,4 +125,6 @@ Last paragraph: "Still open: the problem for $n\ge4$, for bodies without such sy
 
 ## 8. Files
 
-`code_audit_A/`: `ival.py`, `identities.py`, `table2d.py` (output of both: `identities_and_table.txt`), `table_exact.py/.txt`, `bodies.py/.txt`, `search.py` (`search_1.txt`, `search_2.txt`), `smooth.py/.txt`, `near_ball.py/.txt`, `positions.py/.txt`, `lemma1.py/.txt`, `dim_n.py/.txt`.
+`code_audit_A/`: `ival.py`, `identities.py`, `table2d.py` (output of both: `identities_and_table.txt`), `table_exact.py/.txt`, `bodies.py/.txt`, `search.py` (`search_1.txt`, `search_2.txt`), `smooth.py/.txt`, `near_ball.py/.txt`, `positions.py/.txt`, `box_example.py/.txt`, `lemma1.py/.txt`, `dim_n.py/.txt`, `cross4.py/.txt`.
+
+Final version: 22 December 2026, 10:48 PT.

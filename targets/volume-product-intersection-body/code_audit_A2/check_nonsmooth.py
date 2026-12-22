@@ -23,7 +23,7 @@ def body(n, beta, lh):
     return th, np.log(r)
 
 
-def quantities(n, beta, lh, P2, NT=2500, NA=1500):
+def quantities(n, beta, lh, P2, NT=2500, NA=1500, win=.15):
     th, lr = body(n, beta, lh)
     if np.any(np.diff(th) <= 1e-9):
         return None
@@ -46,11 +46,11 @@ def quantities(n, beta, lh, P2, NT=2500, NA=1500):
     k = np.clip(np.searchsorted(th, ang.ravel()) - 1, 0, len(beta) - 1)
     ph = lh[k] - np.log(np.cos(ang.ravel() - beta[k])) - mean
     a = np.log(np.exp((n - 1) * ph).reshape(ang.shape) @ ws)
-    m = NA // 5                                     # reflection over 0.31 rad, larger than the search window 0.15
+    m = int(NA * min(1, 1.3 * win))                 # reflection over more than 2 win, larger than the search window
     ex = np.concatenate([-al[:m][::-1], al, np.pi - al[-m:][::-1]]); ev = np.concatenate([a[:m][::-1], a, a[-m:][::-1]])
     cs = CubicSpline(ex, ev); d1 = cs.derivative()
     x = al.copy()
-    lo, hi = x - .15, x + .15
+    lo, hi = x - win, x + win
     for _ in range(45):
         c = (lo + hi) / 2; up = d1(c) > np.tan(c - x); lo = np.where(up, c, lo); hi = np.where(up, hi, c)
     b = cs(lo) + np.log(np.cos(lo - x))

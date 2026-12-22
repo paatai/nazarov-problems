@@ -1,0 +1,22 @@
+box        t=1    : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.8230 
+box        t=0.5  : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.6214 
+box        t=0.2  : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.0773 
+box        t=0.1  : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 0.7976   < 1: FAILS
+box        t=0.05 : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 0.6483   < 1: FAILS
+box        t=0.02 : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 0.5583   < 1: FAILS
+box        t=2    : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.6744 
+box        t=5    : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.3752 
+box        t=20   : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.1588 
+box        t=50   : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.1115 
+octahedron t=1    : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.5771 
+octahedron t=0.5  : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.7240 
+octahedron t=0.2  : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 2.2231 
+octahedron t=0.1  : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 2.5083 
+octahedron t=0.05 : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 2.6429 
+octahedron t=0.02 : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 2.7010 
+octahedron t=2    : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.6593 
+octahedron t=5    : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.7904 
+octahedron t=20   : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.8447 
+octahedron t=50   : S^3 (int A^3)^4/(144 pi^2 |K|^2 (int A^4)^3) = 1.8492 
+direct computation for the box with t=0.1: S=9.6000 |K|=0.8000 quotient=0.7976
+direct computation for the box with t=0.05: S=8.8000 |K|=0.4000 quotient=0.6483
