@@ -348,3 +348,16 @@ Theorem 5(i) is elementary: functions exp((1/2)int_E dt/(t-z)) are the standard 
 \end{itemize}
 \emph{Proof in brief of (6).} Blow up at a point of infinite density and normalize the density at the top scale to $1$. Then $\nu=f\mu$ with $f$ close to $1$, and all truncations $C_r\nu$ are small on a set $F$ of almost full measure. Stop at the largest radius at which the density is $A\gg1$, and truncate the Cauchy kernel at a slowly varying function $\Phi$ comparable with this radius. The truncated transform $T$ of $\nu$ is $O(1)$ on $F$. The $T1$ theorem of Nazarov, Treil and Volberg, applied with an absorption argument, bounds $T$ on $L^2(\mu)$ independently of the number of scales, so $T\mu$ is $O(1)$ in the mean square as well. But the symmetrization of the truncated kernel is non-negative up to small errors, and each stopped disc contributes $cA^2$ per unit mass, because $\mu$ is close to a line there. This is a contradiction.
 \emph{Still open:} a parametrization of the weights $g$ for a given rectifiable set, and the sets that carry positive solutions.
+
+---
+
+# Errata after the audit (added by the recorder, 06:25 PT, 22 December 2026)
+
+The text above is the audited version (md5 d82e5553463f90e923d39fe1827f0c04). Status now: all claims passed the hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`). No proof was changed.
+
+- F1 (Section 11, credit). For complex measures on a line Theorem 1 was known: P. W. Jones, A. G. Poltoratski, *Asymptotic growth of Cauchy transforms*, Ann. Acad. Sci. Fenn. Math. 29 (2004), 99–120, Theorem 1.1.
+- F2 (Section 11, credit). The part of Theorem 2 on points of positive finite upper density (Proposition 7.1) is known in substance: F. Nazarov, S. Treil, A. Volberg, *The Tb-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin*, arXiv:1401.2479 (written in 1999), Theorems 2 and 3, together with Léger's theorem.
+- F3 (Sections 1 and 11). Tolsa's version with C_εμ = o(μ(B(x,ε))/ε) is Theorem 1.3 of [T], not a part of Theorem 1.1. His Theorem 1.1 also says that the part of zero density is a countable sum of measures of finite curvature; Theorem 2 above does not. (For complex measures this holds as well: supplement S1 of the audit; the proof of Lemma 6 in the blind reconstruction also gives it.)
+- F4 (Section 10, wording). "Atoms can be allowed: they split off" refers to the structure theorem only. The atomic part and the rectifiable part of a solution need not be solutions separately (example in the audit). Theorem 4 is a criterion for measures without atoms.
+- F5 (citations). In the final version of [P] the theorem quoted as Theorem 1.1 is Theorem 1, and the lemma quoted as Lemma 7.1 is Lemma 8.1.
+- O1 (optional). In Lemma 3.1(ii) the kernel S is non-negative for all δ ≤ 1/100 (audit, Section 2); the error terms with S^− can be deleted.

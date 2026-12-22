@@ -1,8 +1,9 @@
 """Hostile audit A of trace-reconstruction-order (N203): illustration of the threshold 2^b in Theorem 1 (evidence only).
-Words of Section 4.4 with Thue-Morse signs of length L = 2^s (s vanishing moments), retention p = 1/2, no padding effects.
+Words of Section 4.4 with Thue-Morse signs of length L = 2^s, s even (s vanishing moments), retention p = 1/2, no padding effects.
+(For odd s the two motifs are mirror images, which kills one more moment of all pair products and hides the effect.)
 For j = 1, 2, 3, 4 the largest value of |E[Y_{s1}...Y_{sj}](x) - E[...](y)| over a grid of (s1, d1, ..., d_{j-1}), d = differences of the s_i,
 is computed by FFT (gaps have the law nu_d).  b = 1: one scale (2 points should already see the difference); b = 2: two scales
-(1, 2, 3 points are suppressed more and more as s grows, 4 points are not)."""
+(1, 2, 3 points are suppressed by about K^(-s/2) relative to 4 points as K grows)."""
 import numpy as np, sys, time
 from scipy.special import gammaln
 from scipy.fft import rfft, irfft, next_fast_len
@@ -34,7 +35,7 @@ def sup(b, K, s, cap):
     for i, m in enumerate(s1):
         l = A+1.; ok = l >= m; W[i, ok] = np.exp(lognu(float(m), l[ok]))
     val = lambda h: float(np.abs(W@h[lo:hi]).max())
-    small = [1, 2, 3, 5]; far = sorted({int(z) for z in ([p*S1*t for t in (.5, 1, 1.5, 2, 3)] if b == 2 else [8, 20, 60])}|{int(z) for z in np.geomspace(6, p*n/6, 12)})
+    small = [1, 2, 3]; far = sorted({int(z) for z in ([p*S1*t for t in (1, 1.5, 2, 3)] if b == 2 else [8, 20, 60])}|{int(z) for z in np.geomspace(6, p*n/6, 7)})
     r = [val(x-y), 0, 0, 0]
     hx = {}; hy = {}
     for d in small+far: hx[d] = x*E.shift(d, x); hy[d] = y*E.shift(d, y); r[1] = max(r[1], val(hx[d]-hy[d]))
@@ -47,6 +48,7 @@ def sup(b, K, s, cap):
             for e2 in (1, 2):
                 h = x*E.shift(e1, x*E.shift(d, hx[e2])); g = y*E.shift(e1, y*E.shift(d, hy[e2])); r[3] = max(r[3], val(h-g))
     return n, r
-print('  b    K  s         n      1 point     2 points     3 points     4 points')
-for b, K, s in ((1, 20000, 1), (1, 20000, 2), (1, 20000, 3), (2, 16, 1), (2, 16, 2), (2, 16, 3), (2, 32, 1), (2, 32, 2), (2, 32, 3)):
-    t = time.time(); n, r = sup(b, K, s, 0); print(f'{b:3d} {K:6d} {s:2d} {n:9d}  '+'  '.join(f'{v:.3e}' for v in r), flush=True)
+if __name__ == '__main__':
+    print('  b    K  s         n      1 point     2 points     3 points     4 points   | ratio to 4 points:  1       2       3')
+    for b, K, s in ((1, 5000, 2), (1, 20000, 2), (1, 80000, 2), (2, 8, 2), (2, 16, 2), (2, 32, 2), (2, 64, 2), (2, 8, 4), (2, 16, 4), (2, 32, 4), (2, 64, 4)):
+        n, r = sup(b, K, s, 0); print(f'{b:3d} {K:6d} {s:2d} {n:9d}  '+'  '.join(f'{v:.3e}' for v in r)+('   |               '+'  '.join(f'{v/r[3]:6.3f}' for v in r[:3]) if b == 2 else ''), flush=True)

@@ -16,7 +16,7 @@ Level 1: the statements file is the only file of the target folder that was open
 | Proposition 3 | **VALID** (Section 4), exact values 49/15 and 89/27 |
 | Proposition 4 (a), (b) | **VALID** (Section 3) |
 
-**Correction that the text needs.** The sentence that (1D_p) "is supported by numerical tests for p = 2.5, 3, 4, 6" must go: (1D_p) is false for all these p. The smallest degrees where I see the failure are d = 2, D = 4 (p = 6), d = 3, D = 5 (p = 4), d = 6, D = 8 (p = 3), d = 10, D = 12 (p = 2.5); so small tests do not show it.
+**Correction that the text needs.** The sentence that (1D_p) "is supported by numerical tests for p = 2.5, 3, 4, 6" must go: (1D_p) is false for all these p. In the cases that I tested, the failure is first seen at (d,D) = (2,4) for p = 6, (3,5) for p = 4, (6,8) for p = 3, (10,12) for p = 2.5 and (40,42) for p = 2.2, so tests in small degrees do not show it when p is close to 2.
 
 ## 2. Tools
 
@@ -57,7 +57,7 @@ Then R_p(f) ≥ (4(p−1)/p²)·κ·(k+1)·||f||_p^p with κ = c^p/(c^p + 2^{p�
 
 *Proof.* Let u = M_{p/2}(f), so f = M_{2/p}(u) and ||u||_2² = ||f||_p^p. First,
 (2.1) R_p(f) ≥ (4(p−1)/p²) Σ_j j||Π_ju||_2².
-On the cube N = Σ_iD_i, and D_i is an orthogonal projection. So E g D_if = E D_ig D_if = ¼E(g − g(x^{(i)}))(f − f(x^{(i)})). With g = M_{p−1}(f) and (1.1) we get R_p(f) ≥ (4(p−1)/p²)Σ_iE(D_iu)² = (4(p−1)/p²)E uNu. In Gauss space there is equality: this is Proposition 4(b), proved in Section 3, together with E|∇u|² = Σ_jj||Π_ju||_2². The latter holds because u is C^1 and u, ∇u grow at most like polynomials: integration by parts gives E ∂_iu·h_α = (α_i+1)^{1/2}E u h_{α+e_i}, and Parseval gives Σ_iE(∂_iu)² = Σ_α|α|(E u h_α)².
+Let t > 0. By exchangeability and (1.1), E M_{p−1}(f)(f − S_tf) = ½E(M_{p−1}(f(X_0)) − M_{p−1}(f(X_t)))(f(X_0) − f(X_t)) ≥ (4(p−1)/p²)·½E(u(X_0) − u(X_t))² = (4(p−1)/p²)E u(u − S_tu) = (4(p−1)/p²)Σ_j(1 − e^{−jt})||Π_ju||_2². Divide by t and let t → 0. On the left (f − S_tf)/t → Lf in L^p, because f lies in a finite-dimensional space that is invariant under L. On the right (1 − e^{−jt})/t increases to j.
 Let v = Σ_{j≤k}Π_ju and w = ||u − v||_2²/||u||_2² (f ≠ 0). By Lemma 2 with β = 2/p, |f − M_{2/p}(v)|^p ≤ 2^{p−2}|u − v|². So the hypothesis gives c^p||v||_2² ≤ 2^{p−2}||u − v||_2², that is, c^p(1 − w) ≤ 2^{p−2}w, or w ≥ κ. Finally Σ_jj||Π_ju||_2² ≥ (k+1)||u − v||_2² ≥ (k+1)κ||f||_p^p. ∎
 
 **Lemma 6 (differential form).** Let p ≥ 2, a ≥ 0, and let V be a finite-dimensional space of real functions on Ω_n, or of real polynomials on R^m, with L V ⊂ V. Then ||S_tf||_p ≤ e^{−at}||f||_p for all f in V, t ≥ 0, if and only if R_p(f) ≥ a||f||_p^p for all f in V.
@@ -163,7 +163,7 @@ W_n(u) := P_{n+1}(nu)/(nP_n(nu)) = u(1 − V_n(u)) − 1 − (α_n+1)/n → u(1�
 *(e) Laplace's method.* Fix b in (u_+, u_*). Let μ_n be the probability measure on [b,∞) with a density proportional to e^{nΦ_n(u)}; it is the image of |P_n|^pν_{α_n}, restricted to s ≥ nb and normalized. Let u_n be the maximum point of Φ_n on [b,∞), so u_n → u_*. For u = u_n + y/n^{1/2} the exponent n(Φ_n(u) − Φ_n(u_n)) tends to Φ''(u_*)y²/2, locally uniformly in y, and by concavity it is at most −κ|y| for |y| ≥ 1, with κ > 0 independent of n. So under μ_n the variable y converges to |Φ''(u_*)|^{−1/2}ξ, with all moments. By (c), and as 0 < W_n(u) ≤ C(1+u) on [b,∞), Z_n := n^{1/2}(W_n(u)/W_n(u_n) − 1) converges in law to e^{1/2}ξ, and ||κ_n + Z_n(1 + κ_n/n^{1/2})||_{L^p(μ_n)} → ||κ + e^{1/2}ξ||_p if κ_n → κ. Here
 e = e_p(θ) = (w'/w)²/|Φ''| at u_* = u w²/((w² − c)(w² + (p−1)c)) with w = w_*, u = 1 + c + w + c/w.
 
-*(f) The rest of the integral.* *There is θ_0 > 0 such that for 0 ≤ θ ≤ θ_0 one can choose b in (u_+,u_*) and η > 0 with ∫_0^{nb}(|P_n|^p + n^{−p}|P_{n+1}|^p)dν_{α_n} ≤ e^{−ηn}∫_{nb}^∞|P_n|^pdν_{α_n} for large n.* For α ≥ 0, |P_n(s)| ≤ |P_n(0)|e^{s/2} on (0,∞), and |P_n(0)| = Γ(n+α+1)/Γ(α+1); for α = −1/2, |P_n(s)| ≤ 1.1·2^{−n}((2n)!)^{1/2}e^{s/2} ≤ 1.1·n!·e^{s/2} (Cramér's inequality for Hermite functions; P_n^{(−1/2)}(x²/2) = 2^{−n}He_{2n}(x)). So on s = nu ≤ nb, up to o(1),
+*(f) The rest of the integral.* *There is θ_0 > 0 such that for 0 ≤ θ ≤ θ_0 one can choose b in (u_+,u_*) and η > 0 with ∫_0^{nb}(|P_n|^p + n^{−p}|P_{n+1}|^p)dν_{α_n} ≤ e^{−ηn}∫_{nb}^∞|P_n|^pdν_{α_n} for large n.* For α ≥ 0, |P_n(s)| ≤ |P_n(0)|e^{s/2} on (0,∞), and |P_n(0)| = Γ(n+α+1)/Γ(α+1); for α = −1/2, P_n(x²/2) = 2^{−n}He_{2n}(x) and |He_{2n}(x)| ≤ ((2n)!)^{1/2}e^{x²/4}, so |P_n(s)| ≤ 2^{−n}((2n)!)^{1/2}e^{s/2} ≤ n!·e^{s/2} (classical inequalities for Laguerre and Hermite functions, DLMF 18.14.8 and 18.14.9). So on s = nu ≤ nb, up to o(1),
 (1/n)ln(|P_n|^p n^{−np}u^{α_n}e^{−nu}) ≤ p(−1 + h(θ)) + (p/2 − 1)b + θ ln b =: B(θ,b), h(θ) = (1+θ)ln(1+θ) − θ ln θ, h(0) = 0
 (for α = −1/2 the factor u^{−1/2} is integrable at 0), and the same holds for P_{n+1}/n. On the other side (1/n)ln∫_b^∞e^{nΦ_n}du → Φ̂_θ(u_*), where Φ̂_θ = pU + θ ln u − u and U(u) = lim(1/n)ln(n^{−n}P_n(nu)) = ln u − ∫_u^∞(V(t) − 1/t)dt. Let θ = 0. In terms of w: V = 1/(1+w), u = (1+w)²/w, U = ln w + 1/w, so U = 1 at u = 4 = u_+, and Φ̂_0(4) = p − 4 = B(0,4). As Φ̂_0 increases strictly on [4,u_*], Φ̂_0(u_*) > B(0,4). Both sides depend continuously on (θ,b), so for small θ and b close to u_+ we have Φ̂_θ(u_*) > B(θ,b).
 
@@ -196,4 +196,21 @@ On the cube Proposition 8 gives in the same way: for p > 2, (HS_p), (HS_p) with 
 1. *Degenerate cases.* Theorem 2: D > n and k = 0 are treated; C ≥ 1 because c_0 ≤ 1. Theorem 1: t = 0 is trivial; d = D is exact (eigenspaces). Lemma 5 with k = 0 only needs d ≥ 1. All claims at p → 2 are consistent (R_2(f) = E fLf ≥ d||f||_2²).
 2. *Exact arithmetic* (`exact_checks.py`): Proposition 3; Proposition 4(a) for 200 random functions on Ω_1, …, Ω_5; Proposition 4(b) for p = 4, 6 and random polynomials in 1–3 variables; Lemmas 1 and 2 on 10^6 random pairs.
 3. *Search* (`test_1D.py`, exact quadrature, local optimization): for p = 4 and D ≤ 7, and p = 6 and D ≤ 5, the values in R² and R agree to 6 digits, except p = 4: (d,D) = (3,5), (3,6), (4,6), (4,7), (5,7); p = 6: (2,4), (2,5), (3,5). In these cases R² is strictly better, for small t, for t = 0.2 and for t = 1. In R³ (p = 4, D ≤ 4) no difference was seen.
-4. For d = 1 and small t there is no failure when D = oo: by Ehrhard's symmetrization the infimum of E|∇u|²/E u² under E M_{2/p}(u) = 0 is attained by functions of one variable. This agrees with the search.
+4. For d = 1, D = ∞ and small t there should be no failure: Ehrhard's symmetrization keeps the law of u and does not increase E|∇u|², so the infimum of E|∇u|²/E u² under E M_{2/p}(u) = 0 is the same as on the line. This agrees with the search. It is not used above.
+5. *The range 1 < p < 2.* The statements say that (1D_p) must fail there, because the conclusion of Theorem 1 is false. This needs the implication of Theorem 1 for 1 < p < 2, which also holds. Lemmas 1, 3, 4, 6 and (2.1) are valid for p > 1. Lemma 7 follows for p < 2 by duality. In Lemma 5 one uses |M_{2/p}(a) − M_{2/p}(b)| ≤ (2/p)|a−b|(|a|+|b|)^{(2−p)/p} and Hölder's inequality: c^p(1 − w) ≤ (2/p)^p·2^{2−p}·w^{p/2}, so again w ≥ κ(p,c) > 0. So Propositions 8 and 9 hold for all 1 < p < ∞.
+
+## 10. Sources and literature (opened after the proofs were on file)
+
+**Black boxes used.**
+- A. Eskenazis, P. Ivanisvili, arXiv:2011.01359v2, Corollary 2, read in the source: for 1 < p < ∞ there are S_p, T_p < ∞ with d||f||_p ≤ T_p||Lf||_p in L^p(γ_1) for all f in P^{≥d} (finite sums of complex multiples of Hermite polynomials of degrees ≥ d) and all d ≥ 1. This is what the statements file says. It is used only in Proposition 9, for p > 2 and real polynomials.
+- The theorem of Stein is not used (Lemma 7).
+- For Theorem 11 only: DLMF 18.14.8 (e^{−x/2}|L_n^{(α)}(x)| ≤ L_n^{(α)}(0), x ≥ 0, α ≥ 0) and 18.14.9 ((2^nn!)^{−1/2}e^{−x²/2}|H_n(x)| ≤ 1), both read there; Laguerre's equation, the recurrence and the derivative formula.
+
+**Related work found.** M. Mendel and A. Naor (Publ. Math. IHES 119 (2014)) asked for the dimension-free inequality on the cube. The literature has it in two forms: with a constant factor in front (Eskenazis–Ivanisvili, *Polynomial inequalities on the Hamming cube*, arXiv:1902.02406, (16)) and without (S. Heilman, E. Mossel, K. Oleszkiewicz, *Strong contraction and influences in tail spaces*, arXiv:1406.7855, Conjecture 1.1, with a proof for D = 1). The equivalence of the two forms, and with ||Nf||_p ≥ cD||f||_p (Proposition 8), is not stated in the papers that I opened. The energy form of the inequality is standard (Theorem 1.6 there). A. Eskenazis and H. Zhang (arXiv:2311.09021) study the L^p distance of polynomials of low degree from tail spaces; (N_p) is about M_{2/p} of such polynomials, and I did not find it.
+**Verdict on the literature.** I found none of Theorem 1, Theorem 2, Propositions 3, 4(a), 9 and Theorem 11. Proposition 4(b) and (1.1) are well known (Stroock–Varopoulos inequality). The search was short: arXiv queries between 06:23 and 06:26 PT (heat smoothing, tail spaces, hypercube, reverse Bernstein, Ornstein–Uhlenbeck, Laguerre L^p asymptotics) and four papers. I did not look for the note of 18 November 2026 that the statements mention.
+
+## 11. Disclosures
+
+- No other file of the target folder, no other target on N213 and no problem sheet was opened or searched. No result from a copy of this repository appeared.
+- No git command was used. One CPU process at a time.
+- `code_blind_A/`: `exact_checks.py`, `refute_1D4.py` (exact), `test_1D.py`, `limits_1Dp.py` (numerical), each with its output as `.txt`. The proofs do not use the numerical files. Section 7.1 uses the exact arithmetic of `refute_1D4.py`; Theorem 11 does not.

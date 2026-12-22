@@ -1,0 +1,1 @@
+1200 cases: relative error of the three formulas 1.5e-14, of (2.1) 1.7e-15; largest S_0/(56 ||Kf||^2 + 3 D) = 0.117 (must be <= 1)

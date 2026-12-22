@@ -3608,10 +3608,14 @@ problems:
   year: 2008
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, for precisely defined classes of derivations: cylinder liftings are exact (known in substance), so the sharp inequality in all dimensions is equivalent to its 1/N-concave version for marginals; a Jensen barrier shows that no derivation which averages instances of the dimension-free inequality over log-concave pieces can give the sharp dimensional inequality (or any κ > 0 version); second pass: on a boundary gap of the one-dimensional argument, even the largest class of linear certificates built from the dimension-free inequality (log-concave pieces chosen after seeing the data, a part with monotone density and a neutral part) cannot reach the sharp inequality at the extremal model for any κ in (0,1), in particular for convex bodies (new as far as we can tell); for κ < 0 such certificates succeed in many cases (a transport decomposition, a combination lemma, level-splitting certificates, two-piece profiles,
-    and a reduction to half-lines that settles the earlier counterexamples), and one explicit conjecture would give the derivation for n = 1; open: that conjecture, and derivations outside these classes'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: an obstruction in every dimension, a sufficient property, and a derivation for n = 1; the question stays open for n ≥ 2. Let A_δ be the set of the points x of A such that A has density at least 1 − δ on every segment of K that contains x, and let (LC) be the dimension-free inequality ν(A) ≥ ν(A_δ)^δ for all log-concave probability measures ν in all dimensions. (1) For all u in (0,1) and ε > 0 there are sets D ⊂ A in the unit cube of ℝⁿ with |D| = u and |A| ≤ u^δ + ε such that ν(A) ≥ ν(D)^δ for every log-concave ν; so (LC) for one pair of sets gives no better volume bound than |A| ≥ |A_δ|^δ|K|^{1−δ}, in any dimension. (2) There is an operation A ↦ A^♯, with A_δ ⊂ A^♯ ⊂ A, that shares the formal properties of A ↦ A_δ (affine invariance, monotonicity, restrictions, liftings) and satisfies (LC) for all log-concave measures in all dimensions, but violates the sharp inequality |A|^{1/n} ≥ δ|A_δ|^{1/n} + (1−δ)|K|^{1/n} in every dimension. So the sharp inequality cannot be derived from the dimension-free one by arguments that use only these properties; this excludes a class of arguments and is not a negative answer. (3) Adding an extension property on intervals (points of the set stay in it when the interval is prolonged by points of A) is sufficient: A ↦ A_δ is the largest operation with these properties. For n ≥ 2 this leads to the sharp inequality only through its known proof, so it is not a derivation. (4) For n = 1 a change of scale derives the sharp inequality from the dimension-free one; for n = 1 the sharp inequality also follows directly from the definition. New as far as we can tell. Earlier results on special classes of derivations (averages, certificates on one gap) stay on the sheet. Open: for n ≥ 2, a derivation that uses the definition of A_δ and does not repeat the known proof by localization; for κ < 0, a conjecture on level splittings.'
   openness_file: catalog/openness/D_convex.md
-  target: dilation-lifting
+  status_refs:
+  - label: M. Fradelizi, O. Guédon, Discrete Comput. Geom. 31 (2004), 327–335; the localization theorem used in the proof
+    url: https://doi.org/10.1007/s00454-003-2868-y
+  - label: M. Fradelizi, Electron. J. Probab. 14 (2009), 2068–2090; independent proof of the sharp inequalities for s-concave measures
+    url: https://doi.org/10.1214/EJP.v14-695
+  target: dilation-from-dimension-free-2
   progress: partial
   result: partial
   short_title: Deriving the sharp dilation inequality from the dimension-free one
@@ -3619,12 +3623,15 @@ problems:
   - dilation inequalities
   - log-concave measures
   - kappa-concave measures
-  - Borell liftings
-  - Jensen inequality
-  - gamma mixtures
   - Bobkov–Nazarov inequality
-  recorded: 2026-12-07 08:14 PT
-  recorded_commit: d13a234
+  - Brunn–Minkowski inequality
+  - localization
+  - Beta distribution
+  - extension property
+  - Borell liftings
+  - gamma mixtures
+  recorded: '2026-12-07 08:14 PT'
+  recorded_commit: 'd13a234'
 - id: N105
   slug: a-transport-proof-of-the-sharp-dilation-inequali
   title: a transport proof of the sharp dilation inequalities
@@ -6761,7 +6768,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact values for d = 4 and d = 6, and an explicit upper bound for all d. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift of the free group F₂ on [0,1]^{F₂} has measurable chromatic number 3 (colourings defined almost everywhere). This answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative. By a theorem of L. Bowen on weak isomorphism of Bernoulli shifts it also answers Problem 1.1 of the AIM problem list "Descriptive graph theory", which asks for the measurable chromatic number of the shift of F₂ on 2^{F₂} with the coin-flip measure ("It is either 3 or 4"): it is 3. Moreover χ_IID(T_6) = 4, so the number for F₃ is 4 (Problem 6.61 of the Kechris–Marks survey asks for the number for every F_n), and χ_IID(T_5) ∈ {3, 4}. For all degrees: χ_IID(T_d) ≤ k whenever k ≥ 3 and 3 ≤ d ≤ 1 + k ln k, an explicit form of an asymptotic bound of Bernshteyn (2019, 2023); moreover χ_IID(T_d) ∈ {4, 5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5, 6} for 10 ≤ d ≤ 13. Method: the greedy algorithm with forced colours of Achlioptas and Molloy (1997), used later by Achlioptas–Moore, Shi–Wormald and Thornton. Here the vertices of the infinite tree are treated in the order of independent uniform times. This makes no errors, and it is well defined if x·g′(x) < g(x) on (0,1] for an explicit polynomial g (for d = 4 and k = 3 this says 1 − 12x² + 20x³ > 0); the bound for d = 13 uses a second method with a certificate in exact arithmetic. Lower bounds: a factor-of-i.i.d. proper k-colouring of T_d, even an approximate one, needs k(1 − 1/k)^{d/2} ≥ 1, hence at least 4 colours for d ≥ 6, 5 for d ≥ 10 and 6 for d ≥ 15. This is the first moment bound of Molloy and Reed for random regular graphs (Shi–Wormald 2007, Theorem 1.3) in the setting of factors, and it is known in substance (for three colours: Aronesty, preprint of December 2026). The exact colourings and the explicit condition for every d are new as far as we can tell. Open: whether χ_IID(T_5) is 3 or 4, which of the two values is right for 7 ≤ d ≤ 13, and the exact values for d ≥ 14; asymptotically χ_IID(T_d) = (1 + o(1)) d/ln d is known (Bernshteyn; Rahman–Virág)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact values for d = 4, 6, 7 and 10, and an explicit upper bound for all d. χ_IID(T_d) is the least number of colours of a proper colouring of the d-regular tree that is a factor of i.i.d. labels. We have χ_IID(T_4) = 3, χ_IID(T_6) = χ_IID(T_7) = 4 and χ_IID(T_10) = 5; the colourings are equivariant under all automorphisms of the tree, and the values are the same for every group that acts simply transitively on the vertices. Hence the Bernoulli shifts of the free groups F₂, F₃ and F₅ have measurable chromatic numbers 3, 4 and 5 (colourings defined almost everywhere); these are three cases of Problem 6.61 of the Kechris–Marks survey. The value for F₂ answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative. By a theorem of L. Bowen on weak isomorphism of Bernoulli shifts it also answers Problem 1.1 of the AIM problem list "Descriptive graph theory" ("It is either 3 or 4"): it is 3. For all degrees: χ_IID(T_d) ≤ k whenever k ≥ 3 and 3 ≤ d ≤ 1 + k ln k, an explicit form of an asymptotic bound of Bernshteyn (2019, 2023). Two values are left for d = 5 (3 or 4), d = 8, 9 (4 or 5), d = 11, 12, 13 (5 or 6) and d = 15, 16 (6 or 7). Method: the greedy algorithm with forced colours of Achlioptas and Molloy (1997), used later by Achlioptas–Moore, Shi–Wormald and Thornton. Here the vertices of the infinite tree are treated in the order of independent random times. This makes no errors, and it is well defined if the chains of forced colourings are subcritical at every time. For d ≤ 6 this is a polynomial inequality that can be checked by hand (for d = 4 and three colours it says 1 − 12x² + 20x³ > 0). For d = 7 and d = 10 one colour class is constructed first, by a local rule with 100 rounds that prefers vertices with few available neighbours, as in algorithms of Wormald, Duckworth–Zito and Hoppen–Wormald. The remaining forest has finitely many classes of directed edges, and the subcriticality was verified with interval arithmetic by independent programs. Lower bounds: a factor-of-i.i.d. proper k-colouring of T_d, even an approximate one, needs k(1 − 1/k)^{d/2} ≥ 1, hence at least 4 colours for d ≥ 6, 5 for d ≥ 10 and 6 for d ≥ 15. This is the first moment bound of Molloy and Reed for random regular graphs (Shi–Wormald 2007, Theorem 1.3) in the setting of factors, and it is known in substance (for three colours: Aronesty, preprint of December 2026). The exact colourings and the explicit condition for every d are new as far as we can tell. Open: whether χ_IID(T_5) is 3 or 4, which of the two values is right for d = 8, 9 and for d = 11, 12, 13, and the exact values for d ≥ 14; asymptotically χ_IID(T_d) = (1 + o(1)) d/ln d is known (Bernshteyn; Rahman–Virág)'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: A. Bernshteyn, Adv. Math. 353 (2019); upper bound (1 + o(1)) d/ln d, answering a question of Lyons and Nazarov
@@ -6782,15 +6789,24 @@ problems:
   - label: L. Shi, N. Wormald, Combin. Probab. Comput. 16 (2007); random 6-regular graphs have chromatic number 4 a.a.s.; lower bound of Molloy and Reed
     url: https://doi.org/10.1017/S0963548306007954
     locator: Thms 1.1, 1.3
+  - label: G. Kemkes, X. Pérez-Giménez, N. Wormald, Adv. Math. 223 (2010); random 10-regular graphs have chromatic number 5 a.a.s., random 7-regular graphs 4 or 5
+    url: https://doi.org/10.1016/j.aim.2009.08.006
+    locator: Thm 1
+  - label: Z. Chen, C. Wang, X. Zhang, preprint (November 2026; unrefereed, automated assistance disclosed by the authors); random d-regular graphs are q-colourable below a threshold that is defined by a variational problem
+    url: https://arxiv.org/abs/2610.40510
+    locator: Thm 4.3
+  - label: C. Hoppen, N. Wormald, Combinatorica 38 (2018); greedy rules for independent sets as local rules with finitely many rounds
+    url: https://doi.org/10.1007/s00493-016-3236-x
+    locator: Thm 8.1
   - label: E. Aronesty, preprint (4 December 2026; unrefereed); no factor-of-IID proper 3-colouring for d = 6
     url: https://arxiv.org/abs/2612.08173
     locator: Section 1
   papers:
   - fiid-three-colouring
-  target: fiid-three-colouring
+  target: fiid-colouring-2
   progress: partial
   result: partial
-  short_title: 'Factor-of-i.i.d. colourings of regular trees: exactly 3 colours for degree 4 (so the free group F₂ has a measurable 3-colouring), exactly 4 for degree 6, and k colours for all degrees ≤ 1 + k ln k'
+  short_title: 'Factor-of-i.i.d. colourings of regular trees: the least number of colours is 3, 4, 4, 5 for degrees 4, 6, 7, 10 (free groups F₂, F₃, F₅: 3, 4, 5), and at most k for degrees ≤ 1 + k ln k'
   keywords:
   - factor of i.i.d. processes
   - regular trees
@@ -6799,8 +6815,10 @@ problems:
   - Bernoulli shifts
   - measurable combinatorics
   - greedy colouring algorithms
+  - local algorithms
   - random regular graphs
   - entropy inequalities
+  - computer-assisted proofs
   recorded: '2026-12-22 00:54 PT'
   recorded_commit: '2348306b'
 - id: N194

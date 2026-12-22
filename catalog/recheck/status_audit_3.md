@@ -13,7 +13,7 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 | N029 | **B** | Answers the question that the source asks in words (how does the gain depend on the dimension): no decay. If the question is read as in the title of the sheet ("on n and on λ"), the order in λ is known only in part | `short_title` (it says "order λ²" without the restrictions); sheet and `our_status` are right |
 | N067 | **A** | Both points are answered: the mean is less than 8 (it is exactly 8 if a basin is counted once for each of its sectors), and −log P(M ≥ m) is of order m | none |
 | N235 | **B** | "u_j(t) ≤ 100, say": answered with an absolute constant; the literal number 100 is not proved | none: sheet, `our_status` and `short_title` say so |
-| N049 | **B** | Every pair (p,q) is decided for test functions on the dyadic cubes, which is the setting of the source. With test functions on every cube, as the problem is stated by Martikainen–Mourgoglou–Tolsa, the negative half is recorded only for p, q < 2 | one clause in `our_status`, "dyadic" in `short_title`; one sentence on the sheet (done) |
+| N049 | **B** | Every pair (p,q) is decided for test functions on the dyadic cubes, which is the setting of the source. With test functions on every cube, as the problem is stated by Martikainen–Mourgoglou–Tolsa, the negative half is recorded only for p, q < 2; for max(p,q) ≥ 2 a proof exists that waited for a second check | **A** if my second reading below is accepted (texts below); otherwise "dyadic" in `short_title` |
 | N181 | **A** | The counterexample is in the class of the question: A bounded and self-adjoint (even compact, injective, positive), 𝒢 with all conditions of (1.2), bounded and even small solutions (the question for Lipschitz 𝒢 is a separate problem, N182) | none |
 | N188 | **B** | The source does not say which condition replaces "log b/log a irrational" for several ratios. Disproved under two readings (irrational for some pair; for all pairs), open under a third one (no exact relation between products of ratios) | `short_title` should name the open case; sheet and `our_status` are right |
 | N116 | **A** | The question asks for K₁ ≠ K₂ with equal chords, also near the unit disc; both are answered. K₂ is a rotation of K₁, which the question allows | none (optional: say in `short_title` that K₂ is a rotation of K₁) |
@@ -24,7 +24,7 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 
 No C. No earlier complete solution was found for any of these problems.
 
-The proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N029, N049, N188, N092; optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
+The proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N029, N188, N092, and two versions for N049; optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
 
 ## Details for B, with replacement texts
 
@@ -42,15 +42,10 @@ The proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.y
 ### N049
 *Source* (arXiv:1206.0907v2): Definition 2.3 and Theorem 2.10 use systems "indexed by all dyadic cubes"; the abstract says "Every cube is assumed to support two non-degenerate functions". Martikainen–Mourgoglou–Tolsa (arXiv:1512.02950, p. 1) state the problem with a test function "for every cube Q". So the second reading is reasonable.
 *Reading used:* dyadic cubes. Every pair (p,q) is decided.
-*Other reading:* all cubes. The positive half is the same. The negative half is recorded for p, q < 2 only; not settled: d ≥ 4, max(p,q) ≥ 2, 1/p + 1/q > d/(d−1). (`AUDIT.md`: there is a proof for this case, with one reading only.)
-The sheet names the difference; I made the sentence in "What remains" explicit. In `our_status` the open variant is missing.
-*Replacement in `our_status`:* the last sentence, "Open variants with stronger hypotheses, for d ≥ 3 and 1/p + 1/q > d/(d − 1): the same test functions for all truncations of T at once (the formulation of the last two papers), and antisymmetric kernels", becomes
-> Open variants with stronger hypotheses, for d ≥ 3 and 1/p + 1/q > d/(d − 1): the same test functions for all truncations of T at once (the formulation of the last two papers); antisymmetric kernels; and, if max(p, q) ≥ 2 (so d ≥ 4), test functions given on all cubes and not only on the dyadic ones
+*Other reading:* all cubes. The positive half is the same. The negative half is recorded for p, q < 2 only; for d ≥ 4, max(p,q) ≥ 2, 1/p + 1/q > d/(d−1) the record says: there is a proof, but with one check only, so it is not counted.
+Since the update of 06:19 PT the sheet and `our_status` name this reading and what is missing in it. `short_title` does not say "dyadic".
 
-*Replacement for `short_title`* (191 characters):
-> Local Tb theorem with L^p test functions on dyadic cubes: testing Tb_Q on Q itself suffices for all exponents if d ≤ 2; for d ≥ 3 exactly if 1/p + 1/q ≤ d/(d − 1), with counterexamples beyond
-
-*Extra check: second reading of the proof for all cubes.* `AUDIT.md` and the sheet say that the counterexample for all cubes and max(p,q) ≥ 2 has one proof (Theorem C, Section 10 of `targets/local-tb-unbuffered/blind_reconstruction_C.md`) which had been read only once. I read this section line by line, and also everything on which it rests: Lemmas 1–3 and Sections 3, 4, 7, 8 (file of 06:07 PT, md5 edaf373caa6a019765c1ce4b09cb19d4; since the version of 05:32 PT these sections changed only in notation and in a few explanations). I had no part in this target before. **Verdict: VALID, no correction needed**, for all p, q ∈ (1,∞) with 1/p + 1/q > d/(d−1), d ≥ 3.
+*Second reading of the proof for all cubes (first pass finished 06:18 PT, Section 10 gone through once more 06:26 PT).* This is Theorem C, Section 10 of `targets/local-tb-unbuffered/blind_reconstruction_C.md` (final version, md5 edaf373caa6a019765c1ce4b09cb19d4). I read it line by line, and everything on which it rests: Lemmas 1–3 and Sections 3, 4, 7, 8. I had no part in this target before; I knew the statement and the first remarks of `AUDIT.md`. **Verdict: VALID, no correction needed**, for all p, q ∈ (1,∞) with 1/p + 1/q > d/(d−1), d ≥ 3.
 
 | Step | Check |
 |---|---|
@@ -66,12 +61,19 @@ The sheet names the difference; I made the sentence in "What remains" explicit. 
 
 Programs: `catalog/recheck/code_status_audit_3/n049_check10.py`, `n049_lemma3.py`, output `n049_output.txt`.
 
-**Consequence, if this second reading is accepted for the record:** the answer is the same for test functions on all cubes and for test functions on the dyadic cubes. Then N049 is **A**, `short_title` can stay as it is, and the open variant above is not needed in `our_status`. Instead, in `our_status`, the sentence "The test functions of the counterexample are given on the dyadic cubes, and for p, q < 2 (always the case if d = 3) also on all cubes." becomes
-> The test functions of the counterexample can be given on all cubes, not only on the dyadic ones, by another construction for max(p, q) ≥ 2 (two proofs for p, q < 2, always the case if d = 3; one proof with two independent readings for max(p, q) ≥ 2)
+*If this reading is accepted as the second check,* the answer is the same for test functions on all cubes. Then N049 is **A**, `short_title` stays as it is, and the following texts change (index: file `N049_second_reading.yaml`).
+- `our_status`, the sentence "Its test functions are given on the dyadic cubes; … at once." becomes
+> Its test functions are given on the dyadic cubes. For every such pair (p, q) there are also counterexamples with test functions on all cubes with sides parallel to the axes at once (two proofs if p, q < 2, always the case if d = 3; one proof, checked line by line by two readers, if max(p, q) ≥ 2).
 
-and on the sheet, in "Dyadic cubes and all cubes", the last two sentences become
-> For $d\ge4$ and $\max\{p,q\}\ge2$ the same is true; the proof uses another construction (one proof, read line by line by two readers; it is not in the paper).
+- `our_status`, end of the last sentence: "…; antisymmetric kernels; and, if max(p, q) ≥ 2 …" becomes "…, and antisymmetric kernels".
+- Sheet, "Dyadic cubes and all cubes", the last two sentences become
+> For $d\ge4$ and $\max\{p,q\}\ge2$ there are such operators as well, by another construction. Its proof (\texttt{blind\_reconstruction\_C.md}, Theorem~C, in the folder of the audit record) was checked line by line by two readers; it is not in the paper.
 
+- Sheet, "What remains", from "In this form the positive half" to the end of the paragraph becomes
+> In this form the answer is the same, for all $p,q\in(1,\infty)$.
+
+*If it is not accepted,* only `short_title` changes (191 characters, file `N049.yaml`):
+> Local Tb theorem with L^p test functions on dyadic cubes: testing Tb_Q on Q itself suffices for all exponents if d ≤ 2; for d ≥ 3 exactly if 1/p + 1/q ≤ d/(d − 1), with counterexamples beyond
 
 ### N188
 *Source* (arXiv:0905.3850v1, pp. 18–19): "we do not know if Theorem 1.1 is valid for measures on arbitrary self-similar measures." Exact. Theorem 1.1 is about the correlation dimension; the abstract names the Hausdorff and packing dimensions as well.
@@ -120,5 +122,5 @@ All ten sheets: author line and pdfauthor right, disclosure sentence exactly onc
 
 ## Changes made on the sheets (rebuilt: 0 overfull, 0 undefined)
 
-- **N049.** After the quotation: the equations called (H1), (H2) on the sheet have the numbers (1.1), (1.2) in the source. In "What remains": the reading with test functions on every cube, and exactly what is not settled in it.
+- **N049.** After the quotation: the equations called (H1), (H2) on the sheet have the numbers (1.1), (1.2) in the source. In "What remains": the reading with test functions on every cube, and exactly what is not settled in it (reworded by the recorder at 06:18 PT).
 - **N188.** Page numbers of the quotation: pp. 18–19 instead of p. 19 (twice).

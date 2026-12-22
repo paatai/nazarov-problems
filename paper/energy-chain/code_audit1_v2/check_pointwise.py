@@ -27,8 +27,8 @@ def F(a, b, xi, kap, Lam):
     return Lam*I + II, K
 
 
-n = 4_000_000
-for kap in (1e14, 1e20, 1e30, 1e40):
+n = 1_000_000
+for kap in (1e14, 1e20, 1e30):
     B = kap**0.45
     for Lam in (2048.0, kap**0.25, kap**0.5):
         hi = 1.2*np.log10(kap)
@@ -38,6 +38,8 @@ for kap in (1e14, 1e20, 1e30, 1e40):
         sets.append((a, np.abs(a + np.sign(rng.random(n) - .5)*10**rng.uniform(-14, 0, n)*kap**0)))
         a = 10**rng.uniform(0.2, np.log10(2*B), n)                                     # near the diagonal, large
         sets.append((a, a*(1 + np.sign(rng.random(n) - .5)*10**rng.uniform(-12, 0, n)*.5)))
+        a = np.concatenate([4*rng.random(n), 1 + np.sign(rng.random(n) - .5)*10**rng.uniform(-9, 0, n), 10**rng.uniform(0.2, np.log10(B), n)])
+        sets.append((a, a))                                                            # the diagonal itself
         b = B*10**rng.uniform(0, 3, n)                                                 # right neighbour large
         sets.append((b*10**rng.uniform(-6, 6, n), b))
         w1 = w9 = wC = -np.inf

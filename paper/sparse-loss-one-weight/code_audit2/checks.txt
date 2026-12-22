@@ -1,0 +1,20 @@
+ok   duality of lambda_p: (p'-1)/(p'+2) = 1/(3p-2)
+ok   proof of Thm 1(c): exponent of N cancels
+ok   Lemma 6.1(b): 1/2+(2-p)/(2(p-1)) = 1/(2(p-1))
+ok   Thm 2(b), p>2: (3q/2-1)(p-1) = (p+2)/2 for q=p'
+ok   Theta ~ N^(q-1/2)
+ok   (beta+1)(q-1) = 1
+ok   Lemma 7.3: kappa N^(1-q/2) = N^q
+ok   Lemma 7.3: eta^q kappa N = N^q
+ok   f_infinity: N^(1-q) kappa = N^(q/2)
+ok   local term: kappa N^(1-q) eta^(1-q) = N^(q-1/2)
+ok   (iv): kappa N = N^(3q/2)
+ok   (iii): [u]^(1/2) ||M||^(1-q/2) ~ N
+zeros of H gamma: 0.2814 > 0.1633 = 8/49 ; distance 0.13875 >= 1/8
+sup t^(1/2) log2(1/t) = 1.0615 <= 2 ; sum 2^(-m/2) = 3.4142 <= 4
+good cubes: 3/(1-2^(-1/2)) = 10.243 <= 11
+ok   Omega_1
+ok   Omega_2
+multiplier ratio k=3 : k=1 is (-0.333333+0j) (expected -1/3)
+min(|m_1|+|m_2|)/|c| = 0.3333 > 0
+type 2: separation 2.3750 eps >= eps; |F(R)| >= (8-1-2-1) varrho|P| = 4 varrho|P|

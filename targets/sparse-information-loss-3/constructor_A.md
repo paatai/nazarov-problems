@@ -17,7 +17,7 @@ Problem: N028 (what information is lost when Calderón–Zygmund operators are r
 ## Claims
 
 **Definitions.** n ≥ 1, 1 < p < ∞, p′ = p/(p−1). Cubes have sides parallel to the axes, ℓ(Q) is the side, tQ the concentric cube with side tℓ(Q), ⟨f⟩_Q the Lebesgue mean. A weight is a locally integrable w > 0; σ = w^{1−p′}; [w]_{A_p} = sup_Q⟨w⟩_Q⟨σ⟩_Q^{p−1}. A family 𝒮 of cubes of a dyadic lattice 𝒟 is Λ-Carleson if Σ_{R∈𝒮,R⊂Q}|R| ≤ Λ|Q| for all Q ∈ 𝒟; A_𝒮f = Σ_{R∈𝒮}⟨f⟩_R1_R. M is the maximal function over cubes.
-𝒯 = (T_1,…,T_M′) is a finite family, T_jf = p.v. K_j∗f, K_j(x) = Ω_j(x/|x|)|x|^{−n}, Ω_j ∈ C^∞(S^{n−1};ℂ) with mean zero, **not all ≡ 0**; m_j is the multiplier of T_j; N_p(w) = max_j‖T_j‖_{L^p(w)→L^p(w)}.
+𝒯 = (T_1,…,T_{j_0}) is a finite family, T_jf = p.v. K_j∗f, K_j(x) = Ω_j(x/|x|)|x|^{−n}, Ω_j ∈ C^∞(S^{n−1};ℂ) with mean zero, **not all ≡ 0**; m_j is the multiplier of T_j; N_p(w) = max_j‖T_j‖_{L^p(w)→L^p(w)}.
 * Z = {u ∈ S^{n−1}: Ω_j(u) = 0 for all j}, the common zeros; |Z| is the surface measure (counting measure for n = 1).
 * (J): for every ξ ∈ S^{n−1} there is j with m_j(ξ) ≠ m_j(−ξ). (Janson, Uchiyama: this holds iff ‖f‖_1+Σ‖T_jf‖_1 is an equivalent norm on H¹(ℝⁿ).)
 
@@ -60,7 +60,7 @@ m_σ(𝒮) = max(1,sup_Qσ(Q)^{−1}Σ_{R∈𝒮_Q}σ(R)), and m_w(𝒮) in the 
 * (S3) [1.4, Lemma 2] Let 𝒮 satisfy (1.1). ℱ ⊂ 𝒮_Q: principal cubes (the maximal cubes of 𝒮_Q, and with F the maximal R ∈ 𝒮_Q, R ⊂ F, with a_R > 2a_F); π(R) = the smallest F ∈ ℱ with R ⊂ F; 𝒮^i = {R ∈ 𝒮_Q: 2^{−i}a_{π(R)} < a_R ≤ 2^{1−i}a_{π(R)}}, i ≥ 0; h(R) = #{R′ ∈ 𝒮^i: π(R′) = π(R), R′ ⊋ R}. Then for 0 < δ ≤ 1 and 𝒮° ⊂ 𝒮^i, pointwise, Σ_{R∈𝒮°}a_R1_R ≤ C_δ sup_{R∈𝒮°}2^{δh(R)}a_R1_R; and Σ_{R∈𝒮^i,h(R)=h}σ(R) ≤ 2^{1−i}η^hm_σ(𝒮)σ(Q).
 * (S4) [Lemma 3 and its proof] ‖Σ_{R∈𝒮°}a_R1_R‖_{L^p(w)} ≤ C(Km_σ(𝒮))^{1/p}σ(Q)^{1/p} for 𝒮° ⊂ 𝒮_Q; ‖A_𝒮‖_{L^p(w)} ≤ CK^{1/p}(m_σ(𝒮)^{1/p}+m_w(𝒮)^{1/p′}).
 * (S5) [Lemma 7, Steps 2–4, with the change in 5.3] Let c_1 > 0, let 𝒮 satisfy (1.1) with η ≤ η(p), 𝒮° ⊂ 𝒮_Q. Suppose that for R ∈ 𝒮° there are e(R) ⊂ R with w(e(R)) ≥ c_1w(R), a cube P_R ⊃ R of a fixed dyadic lattice with σ′(P_R) ≤ c_1^{−1}σ(R), a set q′(R) ⊂ P_R and j(R) with |T_{j(R)}(σ′1_{q′(R)})| ≥ c_1a_R on e(R). Then ‖Σ_{R∈𝒮°}a_R1_R‖_{L^p(w)} ≤ C(c_1)N m_σ(𝒮)^{1/2}σ(Q)^{1/p}.
-* (S6) [Lemmas 9, 10] For every finite Λ-Carleson 𝒮 there are 𝒟′, L and a finite C_nΛ-Carleson 𝒮′ ⊂ 𝒟′ of cubes of side ≤ 2^L with ‖A_𝒮‖_{L^p(w)} ≤ C_n‖A_{𝒮′}‖_{L^p(w)}, 𝒮′ independent of p, w up to the choice of a parameter; if (J) holds, m_w(𝒮′), m_σ(𝒮′) ≤ CN.
+* (S6) [Lemmas 9, 10] For every finite Λ-Carleson 𝒮 there are 𝒟′, L and a finite C_nΛ-Carleson 𝒮′ ⊂ 𝒟′ of cubes of side ≤ 2^L with ‖A_𝒮‖_{L^p(w)} ≤ C_n‖A_{𝒮′}‖_{L^p(w)}; if (J) holds, one can choose it so that m_w(𝒮′), m_σ(𝒮′) ≤ CN.
 * (S7) [Lemma 7, Step 1] Let A ≥ 1, γ = 2^{−k} with (4A+8)γ ≤ ¼, θ = γⁿ/4. A cube R *splits* if two cubes q, q′ of its grid of side γℓ(R) satisfy dist(q,q′) ≥ Aγℓ(R), σ(q′) ≥ θσ(R), w(q) ≥ θw(R). For w ∈ A_p every cube R contains a cube R^♯ that splits, with ⟨w⟩_{R^♯}⟨σ⟩_{R^♯}^{p−1} ≥ ⟨w⟩_R⟨σ⟩_R^{p−1}.
 * (S8) [Lerner 2013, Section 3] ‖Σ_{R∈𝒮}⟨f⟩_{2^mR}1_R‖_{L^p(w)} ≤ c_nm sup‖A_{𝒮″}f‖_{L^p(w)}, f ≥ 0, m ≥ 1, sup over all lattices and all finite 𝒮″ with (1.1), η = ½; for 𝒮 that satisfies (1.1), η = ½.
 * (S9) [Theorem 1(c), Theorem 2] If (J) holds and Z = ∅: ‖A_𝒮‖ ≤ CN^{3/2}, ≤ CK^{λ_p}N. If Z = ∅: ‖A_𝒮‖ ≤ CN². If (J) fails, θ_p and the power 2 of N are sharp. For every family λ_p and the power 3/2 are sharp lower bounds.
@@ -80,7 +80,7 @@ Choose t with R̂ ⊂ tR. We treat the finitely many α separately. A cube is R�
 *p ≤ 2.* (1.4) with f = 1_{E(R̂)} gives w(R) ≤ CN^pw(E(R̂)); sum over R. *p ≥ 2.* Let f_ε = Σε_P1_{E(P)}, P running over the different cubes R̂, with independent signs. |f_ε| ≤ 1_Q̄, and by Khinchine's inequality and (1.4) 𝔼|T_if_ε(x)|^p ≥ c(Σ_P|T_i1_{E(P)}(x)|²)^{p/2} ≥ c(#{R: x ∈ R})^{p/2}. So ∫(Σ_R1_R)^{p/2}w ≤ CN^pw(Q), and Hölder's inequality (p/2 ≥ 1) gives Σw(R) ≤ CN²w(Q). By Lemma 1 the term Cw(Q) is harmless. *The bound K* is standard (disjoint E_R ⊂ R, |E_R| ≥ c|R|, w(R) ≤ CKw(E_R)). The statements for σ are dual (shift by +Aℓu_0; take t large enough for both). ∎
 
 **1.6 Lemma 4 (|Z| = 0).** *Let |Z| = 0. There are γ = 2^{−k} and c_0 > 0 such that for every cube R and every cube q of its grid of side γℓ(R) there is a cube q\* of this grid such that q\* sees q and q sees q\* (with c_0, ℓ = ℓ(R)). Hence for all w ∈ A_p: [w]_{A_p} ≤ CN^{2p}, and m_w(𝒮), m_σ(𝒮) ≤ CN² for every finite Λ-Carleson family 𝒮.*
-Proof. Let O = S^{n−1}∖Z. O∩(−O) has full measure. For x ∈ [0,1]ⁿ let F(x,y) = min(max_i|Ω_i(v)|,max_i|Ω_i(−v)|), v = (x−y)/|x−y|. For fixed x, F(x,y) > 0 for almost all y. If x_k → x, then F(x_k,y) → F(x,y) for y ≠ x. So, by compactness, there is ε > 0 such that for every x ∈ [0,1]ⁿ the set {y ∈ [0,1]ⁿ: |x−y| > ε, F(x,y) > ε} has measure > ½. Since the Ω_i are Lipschitz, a small γ gives the first statement. *Characteristic:* let q be any cube, R ⊃ q a cube with q in its grid. By (1.3) ⟨σ⟩_{q\*}^{p−1}⟨w⟩_q ≤ CN^p, and σ(q) ≤ CN^{p′}σ(q\*); so ⟨w⟩_q⟨σ⟩_q^{p−1} ≤ CN^{p}N^{p′(p−1)} = CN^{2p}. *Packing:* the proof of [SL2, Lemma 6] applies: assume (1.1) with η = ½γⁿ, E_R = R∖∪{R′ ∈ 𝒮: R′ ⊊ R}; then |q\*∩E_R| ≥ ½|q\*| and (1.2) with f = 1_{q\*∩E_R} is ≥ c on q. For p ≤ 2: w(q) ≤ CN^pw(E_R), sum over q and R. For p ≥ 2 use random signs ε_{R,q} and Σ_{R,q}ε_{R,q}1_{q\*∩E_R}, which is bounded by γ^{−n}1_Q, as in Lemma 3. The bound for σ is dual. ∎
+Proof. Let O = S^{n−1}∖Z. O∩(−O) has full measure. For x ∈ [0,1]ⁿ let F(x,y) = min(max_i|Ω_i(v)|,max_i|Ω_i(−v)|), v = (x−y)/|x−y|. For fixed x, F(x,y) > 0 for almost all y. If x_k → x, then F(x_k,y) → F(x,y) for y ≠ x. So, by compactness, there is ε > 0 such that for every x ∈ [0,1]ⁿ the set {y ∈ [0,1]ⁿ: |x−y| > ε, F(x,y) > ε} has measure > ½. Since the Ω_i are Lipschitz, a small γ gives the first statement. *Characteristic:* let q be any cube, R ⊃ q a cube with q in its grid. By (1.3) ⟨σ⟩_{q\*}^{p−1}⟨w⟩_q ≤ CN^p, and σ(q) ≤ CN^{p′}σ(q\*); so ⟨w⟩_q⟨σ⟩_q^{p−1} ≤ CN^{p}N^{p′(p−1)} = CN^{2p}. *Packing:* the proof of [SL2, Lemma 6] applies: assume (1.1) with η = ½γⁿ, E_R = R∖∪{R′ ∈ 𝒮: R′ ⊊ R}; then |q\*∩E_R| ≥ ½|q\*| and (1.2) with f = 1_{q\*∩E_R} is ≥ c on q. For p ≤ 2: w(q) ≤ CN^pw(E_R), sum over q and R. For p ≥ 2 use f_ε = Σ_{R,q}ε_{R,q}1_{q\*∩E_R} with random signs, which is bounded by γ^{−n}1_Q, and add the inequalities for all T_i, as in Lemma 3. The bound for σ is dual. ∎
 
 ---
 
@@ -91,7 +91,7 @@ Proof. Let O = S^{n−1}∖Z. O∩(−O) has full measure. For x ∈ [0,1]ⁿ le
 
 **2.2 Sharpness if (J) fails:** (S9).
 
-**2.3 If (J) holds, θ_p can be lowered.** 
+**2.3 If (J) holds, θ_p can be lowered.**
 **Lemma 5.** *If (J) holds, then [w]_{A_p} ≤ CN^{pn} for all w ∈ A_p.*
 Proof. For n = 1, |Ω_i(±1)| > 0 for some i, and the argument below with one step applies. Let n ≥ 2, O = S^{n−1}∖Z. *0 ∈ conv O.* Otherwise there is a unit vector e with u·e ≥ 0 on O, hence u·e > 0 on the open set O. As m_j(e)−m_j(−e) is a multiple of ∫_{u·e>0}Ω_j = ∫_{S^{n−1}}Ω_j = 0 for all j, (J) fails at e.
 So the convex hull of the open cone C(𝒯) is an open cone that contains 0, that is, ℝⁿ. By Carathéodory's theorem for cones every v is a sum of at most n vectors of C(𝒯). By compactness of S^{n−1} and openness there are ε, c_1, C_1 > 0 such that every unit vector is v = Σ_{t=1}^{n′}α_tu_t, n′ ≤ n, c_1 ≤ α_t ≤ C_1, max_i|Ω_i(u_t)| ≥ ε. Choose A large and then γ as in (S7). Let R split, with q, q′ as in (S7), centres x_0, y_0, x_0−y_0 = τv, |v| = 1, Aγℓ(R) ≤ τ ≤ √nℓ(R). Let z_0 = y_0, z_t = z_{t−1}+τα_tu_t, z_{n′} = x_0, and let q_t be the cube with centre z_t and side γℓ(R) ≤ τ/A. If A is large, q_{t−1} sees q_t, with constants that depend only on 𝒯, A, γ. By (1.3) ⟨σ⟩_{q′}^{p−1}⟨w⟩_{q_1} ≤ CN^p and w(q_t) ≤ CN^pw(q_{t−1}). So ⟨w⟩_R⟨σ⟩_R^{p−1} ≤ C⟨w⟩_q⟨σ⟩_{q′}^{p−1} ≤ CN^{pn}. By (S7) this bounds K. ∎
@@ -121,7 +121,7 @@ In words: a core of σ-mass ≈ 1, background annuli of σ-mass ≈ 1/N, and pea
 **3.3 The characteristics.** [w_0]_{A_q} ≤ CN^{q−1}: a cube Q with side r ≤ dist(0,Q) meets at most the two sides of one of the spheres |x| = 2^{−m}, |x| = 1 with a jump ≤ N of σ_0, so the product is ≤ CN^{q−1}; a cube that is closer to 0 lies in B(0,C_nr), and ⟨σ_0⟩ ≤ C(min(r,1)^{−n}·1[r≥2^{−m}]+2^{mn}1[r<2^{−m}]) (there are N annuli of mass C/N), ⟨w_0⟩ ≤ CN^{q−1}min(r,1)^{n(q−1)} for r ≥ 2^{−m}, and w_0, σ_0 are constant near 0. By the A_q theorem (Hytönen 2012) ‖T_j‖_{L^q(w_0)} ≤ C[w_0]_{A_q}^{1/(q−1)} ≤ CN. (3.2)
 [w]_{A_q} ≤ CN^{2q−1}: Let Q have side r. If Q meets no B_i, use [w_0]. If r ≤ ρ2^{−i}/√n for some B_i that Q meets, then Q ⊂ B(p_i,2ρ2^{−i}), where w is comparable to a constant times g(2^i(·−p_i)); use 3.2(i) and Θ ≤ N^{2q−1}. Otherwise let i_1 be the smallest i with Q∩B_i ≠ ∅; then 2^{−i_1} ≤ Cr and Q ⊂ B(0,Cr). By (3.1), w(B(0,Cr)) ≤ w_0(B(0,Cr))+CN^{2q−1}Σ_{2^{−i}≤Cr}2^{−inq} ≤ CN^{q−1}r^nmin(r,1)^{n(q−1)}+CN^{2q−1}min(r,1)^{nq}, so ⟨w⟩_Q ≤ CN^{2q−1}min(r,1)^{n(q−1)}, while ⟨σ⟩_Q ≤ C⟨σ_0⟩_{B(0,Cr)} ≤ C min(r,1)^{−n}.
 
-**3.4 The sparse operator.** Let 𝒟 be a dyadic lattice such that for all sides 2^{−k} ≤ 16 that occur below the relative position of 0 in the cube of 𝒟 that contains it is in [⅓,⅔]ⁿ (coordinates of the type ⅓). Let R_i ∈ 𝒟, 0 ∈ R_i, ℓ(R_i) = 2^{3−i}; then B(0,2·2^{−i}) ⊂ R_i, so B_i ⊂ R_i. 𝒮 = {R_i: i ∈ I} is 2-Carleson. For f = σ1_{B(0,1)}, ∫f^qw = σ(B(0,1)) ≤ C, and A_𝒮f ≥ ⟨σ⟩_{R_i} ≥ c2^{in} on B_i. By (3.1) ∫(A_𝒮f)^qw ≥ cΣ_{i∈I}2^{inq}N^{2q−1}2^{−inq} ≥ cN^{2q}.
+**3.4 The sparse operator.** Let 𝒟 be the standard dyadic lattice translated by −x_0, where all coordinates of x_0 are 2^{10}/3. The fractional part of 2^{10+k}/3 is ⅓ or ⅔ for k ≥ −10; so in every cube of 𝒟 with side ≤ 2^{10} that contains 0, the distance of 0 from the boundary is at least a third of the side. Let R_i ∈ 𝒟, 0 ∈ R_i, ℓ(R_i) = 2^{3−i}; then B(0,2·2^{−i}) ⊂ R_i, so B_i ⊂ R_i. 𝒮 = {R_i: i ∈ I} is 2-Carleson. For f = σ1_{B(0,1)}, ∫f^qw = σ(B(0,1)) ≤ C, and A_𝒮f ≥ ⟨σ⟩_{R_i} ≥ c2^{in} on B_i. By (3.1) ∫(A_𝒮f)^qw ≥ cΣ_{i∈I}2^{inq}N^{2q−1}2^{−inq} ≥ cN^{2q}.
 
 **3.5 The norm of T = T_j on L^q(w) is ≤ CN.** Let ‖f‖^q = ∫|f|^qw, A_{−1} = {|x| > 1}, A_l = {2^{−l−1} < |x| ≤ 2^{−l}} for 0 ≤ l < m, A_m = B(0,2^{−m}), a_l = ‖f1_{A_l}‖_{L^q(w)}. By Hölder, since σ ≤ σ_0,
  ∫_{A_l}|f| ≤ Ca_lN^{−1/q′} (0 ≤ l < m), ∫_{A_m}|f| ≤ Ca_m, ∫_{|y|>1}|f||y|^{−n} ≤ Ca_{−1}N^{−1/q′}, F := ∫_{B(0,1)}|f| ≤ C‖f‖. (3.3)
@@ -142,8 +142,8 @@ A **limit configuration** is a pair (z,ν): ν ≠ 0 is a positive Radon measure
 (The integral converges absolutely.) We say that 𝒯 has property **(D)** if sup_{0<r<1}r^{−n}ν(B(z,r)) = ∞ for every limit configuration. 𝒯^t has (D) iff 𝒯 has it (reflect ν).
 
 **4.1 Lemma 7.** *If (J) holds and |Z| = 0, there is no limit configuration.*
-Proof. Let (z,ν) be one, Γ = Γ_z, U = ℝⁿ∖Γ. Choose ϱ ≥ 1 with ν(B_{ϱ/8}) > 0, B_r = B(0,r), and ψ ∈ C_c^∞(B_{ϱ/4}), 0 ≤ ψ ≤ 1, ψ = 1 on B_{ϱ/8}. μ = ψν ≠ 0 is a finite positive measure on the null set Γ.
-*Step 1: h_j := T_jμ|_U is in L¹_loc(ℝⁿ).* Fix x_0 ∈ U. By (4.1) the function T_j(ν1_{B_ϱ})(x)+∫_{B_ϱ^c}(K_j(x−y)−K_j(x_0−y))dν(y) is constant on U∩B_{ϱ/2}, and the integral is bounded there. So T_j(ν1_{B_ϱ}) is bounded on U∩B_{ϱ/2}. For x ∈ U∩B_{ϱ/2}
+Proof. Let (z,ν) be one, Γ = Γ_z, U = ℝⁿ∖Γ. Let B_r = B(0,r). Fix x_0 ∈ U and choose ϱ ≥ 1 with x_0 ∈ B_{ϱ/2} and ν(B_{ϱ/8}) > 0, and ψ ∈ C_c^∞(B_{ϱ/4}), 0 ≤ ψ ≤ 1, ψ = 1 on B_{ϱ/8}. μ = ψν ≠ 0 is a finite positive measure on the null set Γ.
+*Step 1: h_j := T_jμ|_U is in L¹_loc(ℝⁿ).* By (4.1) the function T_j(ν1_{B_ϱ})(x)+∫_{B_ϱ^c}(K_j(x−y)−K_j(x_0−y))dν(y) is constant on U∩B_{ϱ/2}, and the integral is bounded there. So T_j(ν1_{B_ϱ}) is bounded on U∩B_{ϱ/2}. For x ∈ U∩B_{ϱ/2}
  T_jμ(x) = ψ(x)T_j(ν1_{B_ϱ})(x)+∫_{B_ϱ}(ψ(y)−ψ(x))K_j(x−y)dν(y), so |T_jμ(x)| ≤ C+C∫_{B_ϱ}|x−y|^{1−n}dν(y),
 which is locally integrable. For |x| ≥ ϱ/2, |T_jμ(x)| ≤ C|x|^{−n}.
 *Step 2: regularization.* Let φ ∈ C_c^∞(B_1), φ ≥ 0, ∫φ = 1, φ_r = r^{−n}φ(·/r), μ_r = μ∗φ_r, 0 < r ≤ 1. The kernel K_j^r = T_jφ_r satisfies |K_j^r| ≤ Cr^{−n} and |K_j^r(y)−K_j(y′)| ≤ Cr|y|^{−n−1} for |y| ≥ 3r, |y′−y| ≤ r. Fix x, let μ′ = μ1_{B(x,3r)}, μ″ = μ−μ′. For x\* ∈ B(x,r)∩U
@@ -250,9 +250,9 @@ Sum over i and over the finitely many a: ‖Tf‖_{L^q(w)} ≤ CN‖f‖_{L^q(w)
 ## 8. Corollary 3, and the position of the examples
 
 *Upper bounds:* Theorem 1; (S9); Theorem 2(b). *Sharpness:* (S9) if (J) fails or Z = ∅; Theorem 2(a) if Z ≠ ∅. If the Ω_j are real-analytic and not all ≡ 0, the zero set of one of them has measure zero. ∎
-*Examples.* R_1, and single operators with real kernels (n ≥ 2) or any single operator for n ≥ 3: (J) fails, [SL2, Corollary 3(b)]. All Riesz transforms: Z = ∅, (J) holds. Ω_j = u_1²u_j, j ≤ n, n ≥ 2: these functions are odd, Z = {u_1 = 0}; the numbers m_j(ξ)−m_j(−ξ) are a common non-zero multiple of the coordinates of I(ξ) = ∫_{S^{n−1}}u_1²u sgn(u·ξ)du, and I(ξ)·ξ = ∫u_1²|u·ξ|du > 0; so (J) holds. In the plane: Ω = cos φ is R_1; for Ω = e^{iφ}, Z = ∅, m is a multiple of e^{iφ}, odd and without zeros; for Ω = cos²φe^{iφ} = cos³φ+i cos²φ sin φ, Z = {±e_2}, and (J) holds because it is the family of the last example with n = 2 (m is a common constant times a real combination in each of the real and imaginary parts, which do not vanish together). For n = 1, 𝒯 consists of multiples of H.
+*Examples.* R_1, and single operators with real kernels (n ≥ 2) or any single operator for n ≥ 3: (J) fails, [SL2, Corollary 3(b)]. All Riesz transforms: Z = ∅, (J) holds. Ω_j = u_1²u_j, j ≤ n, n ≥ 2: these functions are odd, Z = {u_1 = 0}; the numbers m_j(ξ)−m_j(−ξ) are a common non-zero multiple of the coordinates of I(ξ) = ∫_{S^{n−1}}u_1²u sgn(u·ξ)du, and I(ξ)·ξ = ∫u_1²|u·ξ|du > 0; so (J) holds. In the plane: Ω = cos φ is R_1; for Ω = e^{iφ}, Z = ∅, m is a multiple of e^{iφ}, odd and without zeros; for Ω = cos²φe^{iφ} = cos³φ+i cos²φ sin φ, Z = {±e_2}, and (J) holds: the multipliers of cos³φ and cos²φ sin φ are real functions times one common constant ≠ 0, they are odd and have no common zero ([SL2], proof of Theorem 4(c)); so m is odd and has no zero. For n = 1, 𝒯 consists of multiples of H.
 
-**Bearing on the question of the sheet.** The sheet asks what is lost when singular integrals are replaced by sparse operators. For one weight and a fixed finite family the answer is now: three things decide. *(i)* Does the family characterize H¹? If not, long chains of cubes with constant mass are invisible beyond N², and [w]^{1/2} is lost (p = 2). *(ii)* If it does: is there a direction in which no kernel of the family sees anything? If there is none, the loss is [w]^{1/4}. *(iii)* If there is one, mass can be hidden in this direction, and the loss is [w]^{1/3}, as long as these directions have measure zero. For smooth kernels that vanish on open sets of directions the number of steps that are needed to go from one point to another matters as well (Proposition 5).
+**Bearing on the question of the sheet.** The sheet asks what is lost when singular integrals are replaced by sparse operators. For one weight and a fixed finite family the answer is now: three things decide. *(i)* Does the family characterize H¹? If not, it controls the length of the chains of cubes that keep most of the mass only by CN² instead of CN, and [w]^{1/2} is lost (p = 2). *(ii)* If it does: is there a direction in which no kernel of the family sees anything? If there is none, the loss is [w]^{1/4}. *(iii)* If there is one, a part of the mass of w can be hidden in this direction from the mass of σ, and the loss is [w]^{1/3}, as long as these directions have measure zero. For smooth kernels that vanish on open sets of directions the number of steps that are needed to go from one point to another matters as well (Proposition 5).
 On the question in the task "does R_1 give A_2-type information in all directions or only in some?": in all directions, but in the directions orthogonal to e_1 only in two steps. This is the inequality [w]_{A_2} ≤ C‖R_1‖⁴, in place of ‖R_1‖² ([SL2, Theorem 4]).
 
 **Open.**
@@ -264,4 +264,64 @@ On the question in the task "does R_1 give A_2-type information in all direction
 
 `code_A/block_model.py`: p = 2, n = 2, the weight of 3.1 with point clouds in place of cells and without the diagonal part, N ≤ 48. For Ω = cos²φe^{iφ} (common zeros ±e_2) the norm divided by N stays between 10 and 15, for Ω = e^{iφ} (no zero) it grows from 64 to 666; the lower bound for ‖A_𝒮‖/N² grows from 0.9 to 1.9. This agrees with Proposition 6 and shows that the zero is needed. `code_A/laplacian_check.py`: the identity of Step 5 of Lemma 11, for random lines and weights, has relative error < 10^{−13}.
 
-<!-- PART 2 -->
+## 10. Literature
+
+*Read or searched for this report (22 December 2026):* [SL2] and its literature section (searches of the same day in arXiv, zbMATH, DataCite and the postings of December 2026); ten further arXiv queries (one operator against sparse operators, necessity of A_p for one operator, non-degenerate kernels, zeros of kernels, one-sided kernels, singular measures and Riesz transforms, wave cone and multipliers, the rank condition), which gave nothing on the present statements; web searches on the same subjects. Statements read: Janson 1977 (Section 5), Brummelhuis 1989 (Sections 0, 1), Nieraeth, arXiv:2405.20907v3 (extracts of the introduction), Cruz-Uribe and MacLellan, arXiv:2004.08988 (Theorem 1.1: one operator that is non-degenerate in one direction and a directional doubling condition give A_p for two weights, without powers).
+*Cited results.*
+[SL2] `targets/sparse-information-loss-2/constructor_A.md`; its sources for (S2), (S8), (S9) are listed there. [LN] A. K. Lerner, F. Nazarov, Expo. Math. 37 (2019), 225–265, Lemma 6.3.
+[Uch82] A. Uchiyama, Acta Math. 148 (1982), 215–241, Corollary 2. [Jan77] S. Janson, Math. Scand. 41 (1977), 140–152, Theorem 5 (necessity).
+[Bru89] R. G. M. Brummelhuis, A microlocal F. and M. Riesz theorem with applications, Rev. Mat. Iberoamericana 5 (1989), no. 1, 21–36, DOI 10.4171/rmi/83.
+[Saw82] E. T. Sawyer, Studia Math. 75 (1982), 1–11 (testing for the maximal function; dyadic version). [Hyt12] T. Hytönen, Ann. of Math. 175 (2012), 1473–1506 (used in (3.2)).
+[Ler13] A. K. Lerner, Int. Math. Res. Not. IMRN 2013, no. 14, 3159–3170, Section 3.
+Standard: weak type (1,1) for finite measures, maximal characterization of H¹ (Fefferman–Stein), Khinchine, Carathéodory.
+*Verdicts and credit.*
+– Theorem 1: the upper bound for non-degenerate families and the sharpness are in [SL2]; new here are the removal of the non-degeneracy and the converse (θ_p can be lowered if (J) holds). NEW AS FAR AS WE CAN TELL.
+– Theorem 2, Corollary 3 (the exponent μ_p), Theorem 4, Proposition 5: NEW AS FAR AS WE CAN TELL.
+– Lemma 7 is a theorem of F. and M. Riesz type. That Uchiyama's theorem and mollification give such theorems is due to Brummelhuis [Bru89]; new is only the setting (bounds off a closed null set in place of a condition on the Fourier transform). The method "compactness, then a rigid limit measure" is well known from the work on reflectionless measures (Eiderman, Nazarov, Tolsa, Volberg; Jaye, Nazarov).
+– Lemma 10: a sparse operator is controlled by maximal functions up to a logarithm of the characteristic. We did not search for it; probably known.
+– The inequality ‖M‖_{L^p(w)} ≤ C‖T‖² for one operator is a quantitative form of the known fact that one non-degenerate operator forces w ∈ A_p (Stein 1993, p. 210). On the relation to [Nie, Theorem A], which states sup‖A_𝒮‖ ≤ C‖T‖² for every non-degenerate T, see [SL2, Section 7]: in the plane and for real-analytic kernels Theorem 4 proves it for X = L^p(w) up to a logarithm.
+
+## 11. The steps an auditor should attack first
+
+1. Lemma 7, Step 1: T_j(ν1_{B_ϱ}) is bounded off Γ_z by (4.1); and Step 2, the choice of x\*. The point is that a bound *off a null set* gives a bound for the mollified functions in L¹.
+2. Lemma 8: the order of the parameters in the contradiction argument (θ = 2^{−2mn}/m for a grid of 2^{2mn} cubes); the additive constants b_{j,m,ϱ}, which may tend to infinity a priori.
+3. 5.3: Lemma 8 is applied to σ′1_{G_h}, not to σ′; the two bounds (5.2), (5.3) and the summation with 2^h. The logarithm disappears because the two bounds are compared inside the sum over h.
+4. 3.5, the part |y| ≤ 2^{−i−4}: the only place where the common zero is used; the condition n < α < n+q; the last L_0 levels have no peaks.
+5. Lemma 11: the comparison of the expansions in Step 1; Step 3 (homogeneity excludes a part at 0); the signs in Step 5. The identity (6.3) was also checked numerically.
+6. Proposition 9: C_3 must not depend on K_0, M_0; cubes of type 3 are defined with all cubes q_0 ∈ 𝒬(F), not with one.
+7. Proposition 5: (7.1), and the decay for l ≥ i+3, which uses x ∉ W_1.
+8. The dependence on [SL2]: (S3), (S5), (S6), (S7).
+
+## 12. Proposed text for the sheet
+
+```latex
+\begin{theorem}[one weight, a finite family of homogeneous singular integrals: classification]\label{t:class3}
+Let $1<p<\infty$, let $T_1,\dots,T_M$ have the kernels $\Omega_j(x/|x|)|x|^{-n}$, $\Omega_j\in C^\infty(\mathbb S^{n-1})$ with mean zero, not all of them zero, let $m_j$ be the multipliers and
+$N_p(w)=\max_j\|T_j\|_{L^p(w)}$. Let \textup{(J)} be the condition of Janson and Uchiyama: for every $\xi$ there is $j$ with $m_j(\xi)\ne m_j(-\xi)$. Let $Z$ be the set of the common zeros of the $\Omega_j$ on the sphere. Put
+$\lambda_p=\frac1{p+2}$, $\mu_p=\frac1{p+1}$, $\theta_p=\frac12$ for $p\ge2$ and $\lambda_p=\frac1{3p-2}$, $\mu_p=\frac1{2p-1}$, $\theta_p=\frac1{2(p-1)}$ for $p\le2$.
+
+$($a$)$ For every family, $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C[w]_{A_p}^{\theta_p}N_p(w)$ for all $w\in A_p$ and all $\Lambda$-Carleson $\mathcal S$. The exponent is sharp if and only if \textup{(J)} fails.
+
+$($b$)$ Let \textup{(J)} hold. If $Z=\emptyset$, the sharp exponent is $\lambda_p$. If $Z\ne\emptyset$ has surface measure zero, it is $\mu_p$.
+
+$($c$)$ If \textup{(J)} holds and $|Z|=0$, or if $n=2$ and the $\Omega_j$ are real-analytic, then $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le CN_p(w)^2\log(e+N_p(w))$. The power $2$ is sharp, except if \textup{(J)} holds and $Z=\emptyset$, when the sharp power is $\frac32$.
+
+$($d$)$ If $|Z|>0$, other exponents occur: for every $n\ge3$ there is a family with \textup{(J)} for which at least $[w]_{A_2}^{(n-1)/(2n-1)}$ is lost.
+\end{theorem}
+
+\noindent For $p=2$ the three exponents are $\frac14$, $\frac13$, $\frac12$. For real-analytic kernels (a), (b) give the exact power of $[w]_{A_p}$ in all cases, and in the plane (c) gives the exact power of the norm. Examples:
+the Hilbert transform and all Riesz transforms together ($\lambda_p$); the family $\Omega_j(u)=u_1^2u_j$, $j\le n$, $n\ge2$, or the single kernel $\Omega=\cos^2\varphi\,e^{i\varphi}$ in the plane ($\mu_p$); one Riesz transform for $n\ge2$, and
+one-sided kernels ($\theta_p$).
+
+\medskip\noindent\emph{Ideas of the proof.} \emph{Lower bound in $($b$)$.} Let $u\in Z$, $p\le2$. The weight $\sigma=w^{1-p'}$ has a core of mass one at $0$ and mass $1/N$ on each of $N$ dyadic annuli; $w$ has peaks at the points $2^{-i}u$. The kernels
+vanish in the direction from the core to the peaks, so the norm is at most $CN$, while $[w]_{A_p}\approx N^{2p-1}$ and $\|\mathcal A_{\mathcal S}\|\ge cN^2$. \emph{Upper bound.} If in a cube the heavy parts of $w$ and $\sigma$ see each other, random signs give the bound
+with $N^{3/2}$. If not, $\sigma$ is close to a measure on a null cone. By Uchiyama's theorem such a measure $\nu\ne0$ cannot have bounded $T_j\nu$ off the cone; so by compactness some $|T_j\sigma|$ is at least $c\langle\sigma\rangle_R$ on a set
+$F(R)$ with $w(R)\le CN^pw(F(R))$, and these sets are disjoint. \emph{Plane.} If \textup{(J)} fails there are such measures, but for real-analytic kernels they have infinite density at the point that does not see them; this follows from an identity for
+$\Omega_j$ on the lines that carry $\nu$, which has the form of a graph Laplacian with positive weights. Then smaller cubes with larger averages take over. $\square$
+
+\noindent\emph{Credit.} The condition \textup{(J)}: Janson, Uchiyama \cite{Jan77,Uch82}. The derivation of F.\ and M.\ Riesz theorems from Uchiyama's theorem: Brummelhuis \cite{Bru89}. New as far as we can tell: the theorem, except the case $\lambda_p$ and the lower bound in (a),
+which are in Theorem~\ref{t:dich}.
+\emph{Open:} the exponent if \textup{(J)} holds and $|Z|>0$; the power of the norm for $n\ge3$ if \textup{(J)} fails and $Z\ne\emptyset$ (for one Riesz transform it is $2$); the logarithm in (c).
+
+\bibitem{Bru89} R.~G.~M. Brummelhuis, \emph{A microlocal F. and M. Riesz theorem with applications}, Rev.\ Mat.\ Iberoamericana \textbf{5} (1989), 21--36; DOI 10.4171/rmi/83.
+```
