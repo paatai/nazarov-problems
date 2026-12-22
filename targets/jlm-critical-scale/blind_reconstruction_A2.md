@@ -4,6 +4,7 @@ Curated by Paata Ivanisvili
 
 - Input: `blind_statements_A2.md`, md5 42f961377a2a30083bdd4a58f789107f, and my own first report `blind_reconstruction_A.md`, md5 13a92e39c91698784adf4cf9b315569b (cited as **A**). Nothing else in the target folder was listed or opened.
 - Tuesday 22 December 2026. Start 02:02 PT; first version 02:15 PT.
+- Final version 02:28 PT; the proofs are those of the first version, Sections 6–8 and a sharper constant in Section 4.3 were added.
 - All proofs were found at level 1.
 
 ## 0. Verdicts
@@ -99,7 +100,7 @@ By (2.3) and shift-invariance, T ↦ H(Q_T|P_T) is superadditive. So h(Q) = sup_
 
 (2.5) |e(Q)| ≤ s^{−1}(h(Q)+C(1+s)⁴).
 
-*Proof.* By (2.1) and Corollary 3(i), E_Q|Φ(T)| ≤ s^{−1}(Th(Q)+C(1+s)⁴T). This gives integrability, and (2.5) once the limit exists. By (2.1) and Corollary 3(ii) with s = (m+n)^{1/8}, E_Q|Δ_{m,n}| ≤ s^{−1}((m+n)h(Q)+C(1+s)⁸) ≤ C(1+h(Q))(m+n)^{7/8}. By shift-invariance E_QΦ(n)∘σ^m = E_QΦ(n). So Lemma 4 applies to x_T = E_QΦ(T) with B = C(1+h(Q)). ∎
+*Proof.* Φ(T) is defined P_T-almost surely, hence Q_T-almost surely, because Q_T ≪ P_T. By (2.1) and Corollary 3(i), E_Q|Φ(T)| ≤ s^{−1}(Th(Q)+C(1+s)⁴T). This gives integrability, and (2.5) once the limit exists. By (2.1) and Corollary 3(ii) with s = (m+n)^{1/8}, E_Q|Δ_{m,n}| ≤ s^{−1}((m+n)h(Q)+C(1+s)⁸) ≤ C(1+h(Q))(m+n)^{7/8}. By shift-invariance E_QΦ(n)∘σ^m = E_QΦ(n). So Lemma 4 applies to x_T = E_QΦ(T) with B = C(1+h(Q)). ∎
 
 **Lemma 6 (compactness).** For c ≥ 0 let 𝒦_c be the set of the shift-invariant Q with h(Q) ≤ c, with the weak topology of 𝓧^ℤ; 𝓧 = ℂ^ℕ and 𝓧^ℤ have the product topology and are Polish.
 (a) 𝒦_c is convex and compact, and h is convex and lower semicontinuous on the shift-invariant measures.
@@ -157,7 +158,7 @@ As θE_RΦ(T)−η = ℓ#_T(θ) by (2.2), we get with (3.4)
 
 So p_1(θ) = sup{θe(Q)−h(Q) : h(Q) < ∞}.
 
-**4.3. The maximum is attained.** By (2.5) with s = 2|θ|+1, θe(Q) ≤ h(Q)/2+C(1+|θ|)⁴. So θe(Q)−h(Q) < 0 if h(Q) > c := 2C(1+|θ|)⁴+1. As p_1(θ) ≥ 0, the supremum is the supremum over 𝒦_c. On this compact set θe−h is upper semicontinuous by Lemma 6. So the supremum is attained.
+**4.3. The maximum is attained.** By (2.5) with s = 2|θ|+1, θe(Q) ≤ h(Q)/2+C(1+|θ|)⁴. So θe(Q)−h(Q) ≤ −1/2 if h(Q) > c := 2C(1+|θ|)⁴+1. As p_1(θ) ≥ 0, the supremum is the supremum over 𝒦_c. On this compact set θe−h is upper semicontinuous by Lemma 6. So the supremum is attained.
 
 **4.4. The formula for I.** Let g(x) = inf{h(Q) : h(Q) < ∞, e(Q) = x}, with inf ∅ = ∞. By 4.2, p_1(θ) = sup_x(θx−g(x)) = g\*(θ).
 
@@ -192,3 +193,15 @@ The function s of the proposition is continuous and positive and tends to 1 at �
 ## 6. Imported facts
 
 Facts (2.1)–(2.3) on relative entropy (variational formula of Donsker and Varadhan, Gibbs' inequality, chain rule); the theorems of Prokhorov, Lusin, Tietze, Fenchel–Moreau; Theorems 1–3 of `blind_statements_A.md`, which are proved in A. From Theorem 1 we use only that p_1 exists (this is also reproved in Section 3) and that I is finite.
+
+*Background.* For i.i.d. sequences in a Polish space the large deviation principle for the empirical process is classical, with the rate function h, which is affine and lower semicontinuous with compact sublevel sets (Donsker and Varadhan; Dembo–Zeitouni, *Large Deviations Techniques and Applications*, Section 6.5.3). Theorem 4 has the form of the contraction principle for it. It does not follow directly, because Φ(T) is neither bounded nor continuous, and it is additive only up to Δ_{m,n}. The proof above does not use the empirical process. No separate search for the statements of this addition was made.
+
+## 7. Numerical checks (`code_blind_A2/`; at most two threads)
+
+They support the proofs and are not part of them.
+- `check_prop11.py`: J_G(δ)/(2√πδ²) = 1.00000 for δ ≤ 0.01. J_G(δ)/((2/3)δ³) = 1.074, 1.022, 1.007 for δ = 16, 32, 64, and (J_G(δ)−(2/3)δ³)/(δ log δ) = 4.53, 4.41, 4.34. The shift covariance of K holds to rounding errors. The quantity −log τ_J/(J log(J+1)) of (1.2) is at most 1 for 2 ≤ J ≤ 12.
+- `check_variational.py`: the measures Q̄ of Section 4.2 for T = 3, 4, 6, 8, 12, with planar noise. In all cases θe(Q̄)−h(Q̄) < p_1(θ), and T·(p_1(θ)−θe(Q̄)+h(Q̄)) varies little with T: 0.019–0.022 for θ = 1/2, 0.077–0.089 for θ = 1 and 0.31–0.41 for θ = 2 (in the last case with a statistical error of 0.09 for T = 12). This suggests that the true rate is 1/T, much better than what is proved. Also h(Q̄) ≥ e(Q̄)²/(2σ²), the value of I(e(Q̄)) to leading order. For one cut of strips of the lengths m = 1, 2, 4, 8, EΔ² = 0.095, 0.157, 0.169, 0.173: it does not grow, as Corollary 3 says.
+
+## 8. Disclosures
+
+One web search was made for the background in Section 6, after the first version was on file. No result came from a copy of this repository.

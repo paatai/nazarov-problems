@@ -1,5 +1,14 @@
 Curated by Paata Ivanisvili
 
+## Version 3.2 (02:27 PT, 22 December 2026): the main problem is solved, with the weight 1 on 3I
+
+Problem 1 of this paper (is there a weight w with C⁻¹1_I ≤ w ≤ C1_{3I} and a bounded orthonormal basis for every finite set of frequencies?) has a positive answer with w = 1_{3I}: Theorem U of `targets/flat-orthonormal-bases`, main theorem of `paper/bounded-onb-all-frequencies` (Theorem 1, Corollary 2 there). The abstract, comment (d) in Section 1.2, two sentences in Sections 1.3 and 1.4, Remark 8.1 and the last paragraphs of Section 8 now say so; the sentences that called the problem open for general sets are removed. What stays open here: bases in closed form and good constants beyond the sets treated in the paper.
+
+No theorem, lemma, proof, constant, table entry or script changed; the explicit weights, bases and constants of Theorems A–H are not contained in the companion paper. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 3.2".
+29 pages. `main.tex` md5 `9d84e17c5ebfac74cafae88315ecc5cc`, `main.pdf` md5 `4658a7c998825baa1255fdbe145d322a`; clean log.
+**The paper cites Corollary 2 and Theorem 5 of the companion paper. If these numbers change, the citations must be changed.**
+The record of version 3.1 (superseded) follows; what it says about open cases is outdated.
+
 ## Version 3.1 (00:51 PT, 22 December 2026): the question has been answered in a companion paper
 
 The question of Nazarov, Oberlin and Thiele (N187) has a positive answer for all finite multisets of frequencies if a general perturbed inner product is admitted; for frequencies in boundedly many intervals of total length O(N), in particular for the localized case and for two polynomial clusters of any sizes at any distance, the inner product of L²(3I) itself works (`paper/bounded-onb-all-frequencies`, Theorems 1 and 4, Corollary 5; target `targets/flat-orthonormal-bases`). This paper now says so in the abstract, in Section 1.2 (new comment (d)), Section 1.3, Section 1.4 and Section 8 (new title "Two large clusters"); all sentences that called these cases open, and the passages on a "missing lemma", are removed or rewritten. What stays open: Problem 1 (a weight) for general sets, and explicit bases where only existence is known.

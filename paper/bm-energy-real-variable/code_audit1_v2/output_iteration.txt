@@ -8,3 +8,12 @@ k=bump0 eta=1.98 eps=0.0312 it=6 mono_J=0 order=0 mass=-0.226 sup=0.000703 b=0.9
 k=jumps eta=0.12 eps=0.0312 it=5943 mono_J=2.89e-15 order=0 mass=-6.95 sup=-9.93e-13 b=0.665 mass_k=0.17 Hg=0.808 hu=0.877 hu_max=13 edge=0.00344
 k=jumps eta=0.4 eps=0.0312 it=1986 mono_J=1.11e-15 order=0 mass=-1.94 sup=-9.64e-13 b=0.463 mass_k=0.17 Hg=0.737 hu=1.07 hu_max=16 edge=0
 k=jumps eta=1.6 eps=0.0312 it=505 mono_J=6.66e-16 order=0 mass=-0.475 sup=-8.66e-13 b=0.253 mass_k=0.17 Hg=0.354 hu=1.07 hu_max=23.4 edge=0
+k=rough eta=0.118 eps=0.0312 it=5828 mono_J=4.22e-15 order=-0.000683 mass=-3.61 sup=-0.00679 b=1.1 mass_k=0.901 Hg=0.579 hu=0.651 hu_max=12.4 edge=0.0264
+k=rough eta=0.393 eps=0.0312 it=2613 mono_J=2.66e-15 order=0 mass=-1.06 sup=-9.81e-13 b=0.988 mass_k=0.901 Hg=0.476 hu=0.719 hu_max=15.8 edge=0
+k=rough eta=1.57 eps=0.0312 it=613 mono_J=1.78e-15 order=0 mass=-0.265 sup=-8.71e-13 b=0.921 mass_k=0.901 Hg=0.255 hu=0.804 hu_max=22.8 edge=0
+k=comb eta=0.09 eps=0.0312 it=6141 mono_J=2.55e-15 order=0 mass=-15.2 sup=-0.00432 b=1.03 mass_k=0.179 Hg=0.783 hu=0.763 hu_max=16.4 edge=0.0176
+k=comb eta=0.3 eps=0.0312 it=2414 mono_J=1.78e-15 order=0 mass=-4.2 sup=-9.83e-13 b=0.8 mass_k=0.179 Hg=0.76 hu=0.886 hu_max=21.3 edge=0
+k=comb eta=1.2 eps=0.0312 it=593 mono_J=4.44e-16 order=0 mass=-0.878 sup=-9.29e-13 b=0.506 mass_k=0.179 Hg=0.411 hu=0.936 hu_max=32.3 edge=0
+window (0,32), the cases that reached the end of the first window
+k=jumps eta=0.12 eps=0.0312 it=5943 mono_J=2.89e-15 order=0 mass=-6.95 sup=-9.93e-13 b=0.665 mass_k=0.17 Hg=0.808 hu=0.877 hu_max=13 edge=0
+k=rough eta=0.118 eps=0.0312 it=8145 mono_J=4.66e-15 order=0 mass=-3.6 sup=-9.93e-13 b=1.1 mass_k=0.901 Hg=0.579 hu=0.651 hu_max=12.4 edge=0

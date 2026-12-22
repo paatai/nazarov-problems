@@ -1,3 +1,15 @@
 n=30 c1=1.5 delta=0.0500 tau=0.596 seed=3: near-critical points (|f1|<6 delta, half sphere) 105, saddles in the window 9, loops with a second near-critical point 5, marked k=3 (signs [1, 1, -1]), rank P=3
    predicted gain 2 sum(pi_p(1)-pi_p(0)) = 0.807; leading term 2 tau sum|theta|phi(theta) = 0.793
    (0.71 s per sample)
+   250 samples: mean 2 sum J_p = 0.792 +- 0.076; mean D = 0.812 +- 0.137; mean number of other events 1.496 +- 0.115
+   samples in which the grid resolves all critical values (|c|>0.002): 73; |D-2 sum J|<=number of other events in 73 of them; no other event in 54 of them, D=2 sum J in 54; of these with sum J != 0: 20, D=2 sum J in 20
+n=30 c1=1.5 delta=0.0500 tau=0.596 seed=5: near-critical points (|f1|<6 delta, half sphere) 115, saddles in the window 11, loops with a second near-critical point 5, marked k=3 (signs [1, 1, -1]), rank P=3
+   predicted gain 2 sum(pi_p(1)-pi_p(0)) = 0.805; leading term 2 tau sum|theta|phi(theta) = 0.775
+   (0.51 s per sample)
+   250 samples: mean 2 sum J_p = 0.736 +- 0.072; mean D = 0.600 +- 0.149; mean number of other events 2.512 +- 0.145
+   samples in which the grid resolves all critical values (|c|>0.002): 43; |D-2 sum J|<=number of other events in 43 of them; no other event in 21 of them, D=2 sum J in 21; of these with sum J != 0: 5, D=2 sum J in 5
+n=30 c1=1.5 delta=0.0500 tau=0.149 seed=3: near-critical points (|f1|<6 delta, half sphere) 105, saddles in the window 9, loops with a second near-critical point 5, marked k=3 (signs [1, 1, -1]), rank P=3
+   predicted gain 2 sum(pi_p(1)-pi_p(0)) = 0.194; leading term 2 tau sum|theta|phi(theta) = 0.198
+   (0.53 s per sample)
+   250 samples: mean 2 sum J_p = 0.200 +- 0.040; mean D = 0.220 +- 0.068; mean number of other events 0.456 +- 0.062
+   samples in which the grid resolves all critical values (|c|>0.002): 94; |D-2 sum J|<=number of other events in 94 of them; no other event in 94 of them, D=2 sum J in 94; of these with sum J != 0: 1, D=2 sum J in 1

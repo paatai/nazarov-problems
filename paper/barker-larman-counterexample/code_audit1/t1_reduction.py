@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # Audit 1, test 1: Lemma 2.1, Lemma 2.2 for general (N,p), from the geometry (no use of (2.3)),
-# and the conventions (3.2)-(3.10), (10.2), (10.3) for random data.  Evidence only.
+# and the conjugacy (3.6) and the identity Gamma_s(t) = -Gamma_{-s}(-t) behind (3.8) for random data.  Evidence only.
 import math, random, cmath
 from scipy.optimize import brentq
 
@@ -36,7 +36,7 @@ def chord(R, v):
     return max(s) - min(s), roots
 
 
-print('Lemma 2.1 / 2.2:  max |identity (2.5)|, max |chord - (R(v)+R(theta))|, min curvature, number of intersections = 2')
+print('Lemma 2.1 / 2.2:  max |identity (2.4)|, max |chord - (R(v)+R(theta))|, min curvature, number of intersections = 2')
 for N, p in cases:
     assert math.gcd(N, p) == 1 and p < N / 2
     beta = math.pi * p / N
@@ -66,7 +66,7 @@ for N, p in cases:
         e2 = max(e2, abs(l0 - R(u) - R(th)))
     print('N=%2d p=%d  %.1e  %.1e  %.4f' % (N, p, e1, e2, kmin))
 
-print('Section 3: conjugacy (3.6), reversal (3.8), leaving curve (3.10); worst errors')
+print('Section 3: conjugacy (3.6), reversal (3.8) and inverse functions (3.2); worst errors')
 for N, p in cases:
     beta = math.pi * p / N
     c2 = 2 * math.cos(beta) ** 2

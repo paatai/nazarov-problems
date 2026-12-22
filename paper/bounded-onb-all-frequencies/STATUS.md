@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # STATUS: "Bounded orthonormal bases for exponential sums with arbitrary frequencies"
 
-Status: revision 2 (02:25 PT, 22 December 2026): new main theorem (Theorem U of the target), fixes of both paper audits applied; waiting for the second reading of the changed parts by both paper auditors
+Status: revision 2 (02:28 PT, 22 December 2026): new main theorem (Theorem U of the target), fixes of both paper audits applied; waiting for the second reading of the changed parts by both paper auditors
 
 - **Pages:** 20. **Target:** `targets/flat-orthonormal-bases` (problem N187; F. Nazarov, R. Oberlin, C. Thiele, Math. Res. Lett. 17 (2010), p. 530, and arXiv:0912.3010v1, p. 2). Verdict of the target: `AUDIT.md` there.
-- **md5 of revision 2:** `main.tex` 12aeb0b887a4f56ce85c2b69dddd8d0a, `main.pdf` 9e0d9c6efb9e59700ba6792848b2cfcd. The md5 of the PDF changes with every build.
-- **Revision 1** (fixes only; confirmed word by word in `AUDIT_paper_2.md`, Section 9): `main.tex` 549b102c60c9370409dd01cd7f608efa. **Draft 1** (the audited text): `main.tex` bac6b093a9312d2828c2e441cb6aaf4f.
+- **md5 of revision 2:** `main.tex` e8ea304fa45f861cb6cee5b5e5b67633, `main.pdf` 1686fe1163447f09380e3e5eaa78cef8. The md5 of the PDF changes with every build.
+- **Revision 1** (fixes only; confirmed word by word by both auditors: `AUDIT_paper_1.md`, last part; `AUDIT_paper_2.md`, Section 9): `main.tex` 549b102c60c9370409dd01cd7f608efa. **Draft 1** (the audited text): `main.tex` bac6b093a9312d2828c2e441cb6aaf4f.
 - **Compilation:** `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
 - The paper relies on no computation; there is no folder `code/`.
-- `paper/bounded-onb-exponentials` (explicit weights and bases for special sets) stays. Its version 3.2 cites Theorem 1, Corollary 2 and Theorem 5 of this paper. **If these numbers change, the older paper must be changed too.**
+- `paper/bounded-onb-exponentials` (explicit weights and bases for special sets) stays. Its version 3.2 cites Corollary 2 and Theorem 5 of this paper. **If these numbers change, the older paper must be changed too.**
 
 ## Results
 
@@ -29,11 +29,11 @@ New or changed against revision 1:
 | Sections 2.2–2.6, Remark 2.8 (proof of Theorem 1) | see "Choice of the proofs" |
 | Section 2.7 (Propositions 2.9, 2.10) | `blind_reconstruction_C.md`, Proposition 1.4 and Example 3.1 |
 | Proof of Corollary 4 (end of Section 4.3) | new; six lines from Theorems 1 and 3 |
-| Remark 5.5, second paragraph | `code_audit1/optional_2.diff` |
+| Remark 5.5, second paragraph | `code_audit1/optional_2.diff`; the last sentence (complex scalars) is new, after the cross-check in `AUDIT_paper_1.md` |
 | Section 5.5 (Propositions 5.7, 5.8) | `code_audit1/optional_2.diff`; the proof of Proposition 5.7 contains the step that was form (1.6) of revision 1 |
 | Bibliography | new: AGKLS, AK, BS, Ca, CK, Cl, Er, Gr, Hu, Kat, SSZ, Si, Sz; no longer cited: Na, Tu |
 
-Unchanged against revision 1 (compared by a program): Section 3; Section 4 except for the proof of Corollary 4 and the definition of the space of polynomials in Remark 4.1; Sections 5.1–5.4 (Sections 2.2–2.6 of revision 1) except for the name C_3 instead of C_0 and the addition to Remark 5.5; Section 2.1, where the order of the matrix is now called n instead of D.
+Unchanged against revision 1 (compared by a program): Section 3; Section 4 except for the proof of Corollary 4 and the definition of the space of polynomials in Remark 4.1; Sections 5.1–5.4 (Sections 2.2–2.5 of revision 1) except for the name C_3 instead of C_0 and the addition to Remark 5.5; Section 2.1, where the order of the matrix is now called n instead of D.
 
 Removed, because Theorem 1 contains them: Theorem 1 (general perturbed inner product; now the remark after Corollary 4), Theorem 4 and Corollary 5 (inner product of L²(3I) with constants depending on k, K or diam Ξ/N) of revision 1, with Lemmas 5.1, 5.2 and Sections 6, 7. For the same reason `optional_1.diff` and `optional_A.diff` are not used.
 
@@ -52,7 +52,7 @@ HA, HA2, HD = `audit_hostile_A.md`, `audit_hostile_A2.md`, `audit_hostile_D.md`;
 
 | paper | checks |
 |---|---|
-| Theorem 1, Corollary 2 | RC (first proof), HD (VALID), RD (independent proof), writer line by line |
+| Theorem 1, Corollary 2 | RC (first proof), HD (VALID), RD (independent proof), P1 (read Section 1 of RC line by line), writer line by line |
 | Theorem 3 | HA2, RB (own proof), P1, P2 |
 | Corollary 4 | writer only; to be read |
 | Theorem 5(a), (b) | HA, RA (exponent 1/2), P1, P2 |

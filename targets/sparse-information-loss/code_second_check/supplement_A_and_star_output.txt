@@ -1,0 +1,23 @@
+Part 1: r, m/2^r: sparse sum on E, max_E |H(sigma - 1_P)|
+   r=4 m=   8 (m/2^r=0.5): sparse    8, max|H(sigma-1_P)| = 0.121, divided by m/2^r: 0.243
+   r=4 m=  16 (m/2^r=1.0): sparse   16, max|H(sigma-1_P)| = 0.246, divided by m/2^r: 0.246
+   r=4 m=  32 (m/2^r=2.0): sparse   32, max|H(sigma-1_P)| = 0.495, divided by m/2^r: 0.248
+   r=4 m=  64 (m/2^r=4.0): sparse   64, max|H(sigma-1_P)| = 0.994, divided by m/2^r: 0.249
+   r=5 m=  16 (m/2^r=0.5): sparse   16, max|H(sigma-1_P)| = 0.124, divided by m/2^r: 0.249
+   r=5 m=  32 (m/2^r=1.0): sparse   32, max|H(sigma-1_P)| = 0.249, divided by m/2^r: 0.249
+   r=5 m=  64 (m/2^r=2.0): sparse   64, max|H(sigma-1_P)| = 0.499, divided by m/2^r: 0.250
+   r=5 m= 128 (m/2^r=4.0): sparse  128, max|H(sigma-1_P)| = 0.999, divided by m/2^r: 0.250
+   r=6 m=  32 (m/2^r=0.5): sparse   32, max|H(sigma-1_P)| = 0.125, divided by m/2^r: 0.250
+   r=6 m=  64 (m/2^r=1.0): sparse   64, max|H(sigma-1_P)| = 0.250, divided by m/2^r: 0.250
+   r=6 m= 128 (m/2^r=2.0): sparse  128, max|H(sigma-1_P)| = 0.500, divided by m/2^r: 0.250
+   r=6 m= 256 (m/2^r=4.0): sparse  256, max|H(sigma-1_P)| = 1.000, divided by m/2^r: 0.250
+   r=7 m=  64 (m/2^r=0.5): sparse   64, max|H(sigma-1_P)| = 0.125, divided by m/2^r: 0.250
+   r=7 m= 128 (m/2^r=1.0): sparse  128, max|H(sigma-1_P)| = 0.250, divided by m/2^r: 0.250
+   r=7 m= 256 (m/2^r=2.0): sparse  256, max|H(sigma-1_P)| = 0.500, divided by m/2^r: 0.250
+   r=7 m= 512 (m/2^r=4.0): sparse  512, max|H(sigma-1_P)| = 1.000, divided by m/2^r: 0.250
+Part 2: quotient int_I Mf / (int_I |Hf| + int_I f), kernel 1/(x-y)
+   largest quotient found (60 starts with local search, 256 cells): 0.717
+
+real	1m53.791s
+user	0m17.632s
+sys	0m0.063s

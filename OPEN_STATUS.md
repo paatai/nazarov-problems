@@ -5,10 +5,10 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 110, PARTIALLY SOLVED: 47, UNCLEAR: 24, SOLVED: 75 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 47, UNCLEAR: 23, SOLVED: 76 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -172,7 +172,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED | N218: answered |
 | W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | PARTIALLY SOLVED | N234: partial |
 | ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | UNCLEAR | N084: partial |
-| P001-Q1 | Reinhardt's problem (the smoothed octagon is the worst packer) | UNCLEAR | — |
 | P009-Q2 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | UNCLEAR | N002: answered |
 | P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR | — |
 | P018-Q2 | is solvability of the (interpreted) Bellman equation necessary or sufficient? | UNCLEAR | N012: answered |
@@ -191,7 +190,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | UNCLEAR | — |
 | P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR | — |
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | N092: partial |
-| P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | — |
+| P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | N028: partial |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
 | P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | UNCLEAR | — |
 | W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR | N227: answered |
@@ -208,6 +207,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | ATT-nps-doubling-index-conjecture | Average doubling index of Laplace eigenfunctions on surfaces (strong form ≡ P034-Q6 / P067-Q13 / P132-Q3) | SOLVED | — |
 | ATT-ntv-analytic-vs-antianalytic-carleson | / P013-Q3: Analytic vs. anti-analytic operator Carleson embeddings | SOLVED | — |
 | ATT-ntv-two-weight-hilbert-t1 | / P069-Q2: Two-weight T1 theorem for the Hilbert transform | SOLVED | — |
+| P001-Q1 | Reinhardt's problem (the smoothed octagon is the worst packer) | SOLVED | — |
 | P004-Q2 | Level sets of Cauchy integrals of measures: projections and capacity | SOLVED | — |
 | P009-Q1 | the exact Bellman function of the dyadic Carleson embedding theorem | SOLVED | — |
 | P009-Q3 | matrix Jones factorization and Rubio de Francia extrapolation | SOLVED | — |
@@ -791,7 +791,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 
 ### P001-Q1: Reinhardt's problem (the smoothed octagon is the worst packer)
 - Statement: Among centrally symmetric convex bodies K ⊂ R², the lattice packing density |K|/(4Δ(K)) is minimized exactly by the affine images of the smoothed octagon, with minimum δ_oct = (8 − 4√2 − ln 2)/(2√2 − 1) ≈ 0.902414.
-- Status: UNCLEAR (claimed solved: an AI-generated machine-checked Lean proof and two unrefereed 2026 human preprints; no refereed proof yet)
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved: an AI-generated machine-checked Lean proof and two unrefereed 2026 human preprints; no refereed proof yet)
 - Evidence:
   - A machine-checked Lean 4 proof in a public code repository ("lean4-smoothed-octagon"). It is AI-generated and was entered in a public registry of formal proofs on 2026-11-09. It was also posted as an AI-generated preprint (id 2611.01240) on a preprint server for AI-generated papers. I checked the main formal statement. It bounds the density of every packing of the plane by congruent copies of a centrally symmetric convex body. For such bodies this is equivalent to the lattice statement, since packing density equals lattice packing density (L. Fejes Tóth 1950, Rogers 1951).
   - Independent human proofs: F. Xue, arXiv:2611.21470 (Nov 2026, v2 Nov 22, about 430 pp.), and L. Schmutz, DOI 10.5281/zenodo.24268922 (2026).
@@ -807,6 +807,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
   - Read the formal statement in the repository.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
   suggested angle=none.
+- 2026-12-22: **SOLVED (preprint).** T. C. Hales, "Streamlining three recent proofs of the Reinhardt conjecture", preprint 2611.01057v1, hexagonmath.org, 25 November 2026 (unrefereed; automated assistance disclosed by the author), Theorem 1: for every centrally symmetric convex body K ⊂ R² the packing density is ≥ (8 − 4√2 − ln 2)/(2√2 − 1), with equality exactly for the invertible affine images of the smoothed octagon; the proof bounds the lattice density |K|/(4Δ(K)). It combines ideas of three independent proofs of November 2026: T.-A. Vu-Le (formal proof, registered 9 November), L. Schmutz (DOI 10.5281/zenodo.24268922, 16 November), F. Xue (arXiv:2611.21470, 16 November, v2 22 November). Complete proof of Hales' text read line by line, independently, by two readers, no gap; finite computations repeated with other programs; quoted results that are only sketched in their sources proved in full (`catalog/recheck/deep_check_N101_A.md`, `catalog/recheck/deep_check_N101_B.md`; sheet N101). The three other proofs were not checked by this project. Nothing of the question remains open.
 
 ### P004-Q1 / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl
 - Statement: Is there an absolute δ > 0 such that for all n, l ∈ ℕ, all λ_1, …, λ_n ∈ ℂ with |λ_k| ≤ 1 and every nonzero p(z) = Σ_{k=1}^n c_k e^{iλ_k z}, every disc of radius δl contains at most l + n − 2 zeros of p (equivalently, up to the constant, at most (n−1) + r/δ zeros in any disc of radius r)? P005-Q2 is the same statement after rescaling to |λ̃_k| ≤ n − 1.
@@ -3950,6 +3951,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
   - arXiv abstract pages: 1609.03889, 2603.08446, 2611.29784.
   - All on 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=n/a; key difficulty=no precise question; suggested angle=if a concrete sub-question is wanted: find the sharp \(L^2(W)\) growth for \(2\times2\) weights for a cancellative Haar shift of complexity 1. That is between \(Q\sqrt{\log Q}\) (Domelevo–Petermichl) and \(Q^{3/2}\) (DPTV for a sparse paraproduct).
+- 2026-12-22 (02:31 PT): status unchanged (UNCLEAR, no precise statement). **Partial answer by this project** (sheet N028; hostile audit and blind reconstruction VALID, `targets/sparse-information-loss/AUDIT.md`): for monotone inequalities all normalized Calderón–Zygmund operators together are equivalent to all sparse operators (known in substance); for one pair of weights all \(T\) with \(T1\in L^\infty\) and all martingale transforms are bounded, but a sparse operator is not; in two-weight \(L^2\) inequalities the loss against the operators with \(T1=T^*1=0\) is at most of order \(r\) if consecutive cubes have ratio at most \(2^r\), and this order is attained; on one weight the loss against martingale transforms is at most \(C(1+\log[w]_{A_2})\), and the logarithm is attained. Not settled: one given operator (for instance \(H\)) on one weight. Added to the literature: Lacey–Sawyer–Uriarte-Tuero (J. Funct. Anal. 263 (2012), Section 10; the measures behind Reguera–Scurry), Lacey (Hokkaido Math. J. 45 (2016), Theorem D), Nieraeth (J. Funct. Anal. 290 (2026)), Fragkiadaki–Holmes Fay (Rev. Mat. Iberoam. 39 (2023), Section 2.3), Benea–Bernicot (Ann. Inst. Fourier 68 (2018)), Lerner (arXiv:2605.25919), Li (arXiv:2611.33783), Di Plinio (arXiv:2610.09771).
+- Our progress (verified, from `problems.yaml`): N028 — partial; see [sheet](problems/N028-what-information-is-lost-when-calder-n-zygmund-o/problem.pdf), `targets/sparse-information-loss/AUDIT.md`.
 
 ### P104-Q3: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
 - Statement: for \(d\ge3\), \(1<s<d-1\) and a nonzero \(\Lambda\)-nice reflectionless measure \(\mu\) for \(R^s\), is \(\mu(B(0,R))\ge R^{s/2+\varepsilon}\) for some \(\varepsilon>0\) and all large \(R\)? Ideally \(\mu(B(0,R))\gtrsim R^s\).

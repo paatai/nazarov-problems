@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sweep 3, letter C: repositories that the earlier searches did not cover (22 December 2026)
 
-FIRST VERSION, 02:15 PT. One local list (Zenodo, September to November) is still being completed.
+FINAL VERSION, 02:31 PT.
 
 Problems: N170 N171 N174 N178 N179 N180 N181 N182 N185 N187 N188 N194 N196 N204 N205 N209 N211 N216 N217 N218 N227 N228 N229 N231 N237. All of them are counted as solved by this project. The question of this sweep: was somebody earlier, or is there a stronger result?
 
@@ -47,7 +47,7 @@ All times are UTC unless marked PT (Pacific time).
 - **N174.** The two newest works that cite the source, arXiv:2610.32821 and arXiv:2611.22870, only apply the theorem. On file.
 - **N178, N179.** J. An, A. Kiselev, Y. Yao, arXiv:2508.13704, and C. Andrade, A. Kiselev, arXiv:2412.19940: other chemotaxis models. On file.
 - **N180–N182.** Two papers of 1 December 2026 (arXiv:2612.01386 and arXiv:2612.01420, not on file) answer Problems 26 and 12 of the problem list arXiv:2410.00416, but not the question on backward uniqueness for u′ = A(t)u. X.-D. Cao, C.-J. Xu, Y. Xu, arXiv:2605.26993: a positive theorem for ultraparabolic operators, on file.
-- **N185.** C. D. Long, *Positive polynomial and rational approximation for Bernoulli factories*, Hexagon 2612.01365v1 (12 December 2026), Theorem 2.2: nested polynomials with uniform error O(n^{−r/2}), r an integer, if f^{(r−1)} is Lipschitz; f may reach 0 or 1 at the endpoints. For f with values strictly inside (0,1) this is weaker than the sheet: Lipschitz instead of Zygmund, and no gain near 0 and 1. It neither states nor cites Conjecture 34. Mentioned in `H1.md` only.
+- **N185.** C. D. Long, *Positive polynomial and rational approximation for Bernoulli factories*, Hexagon 2612.01365v1 (12 December 2026), Theorem 2.2: consistent coefficient arrays with undecided probability O(n^{−r/2}), the same bound for all biases x, if r is an integer and f^{(r−1)} is Lipschitz; under extra conditions f may also reach 0 or 1 at an endpoint. For f with values strictly inside (0,1) this is weaker than the sheet: Lipschitz instead of Zygmund, and no gain near x = 0 and x = 1. It neither states nor cites Conjecture 34. Mentioned in `H1.md` only.
 - **N185, N186.** Z. He, *Nonadaptive Bernoulli factories on the closed interval*, DOI 10.5281/zenodo.25066607 (10 December 2026, removed): a budget chosen before the tosses. It concerns N186 and is on file there.
 - **N187.** All new work on uniformly bounded orthonormal bases concerns polynomials on spheres (Rudin's problem and its real version). arXiv:2610.14160, 2610.29946, 2611.41316 and 2612.12442 are on file; M. Lewko's explicit construction of 9–11 October 2026 (entry PALOMAR-2026-10-09-000004 of a registry of formal proofs) is not. No result for exponentials with arbitrary frequencies. J. McBee, *Sharp leverage bounds for sparse Fourier sums* (Hexagon 2612.01750v1): on file.
 - **N188.** G. Cheng, X. Fang, X. Ma, H. Zhang, arXiv:2610.09902 (7 October 2026), not on file: the correlation dimension of the Bernoulli convolutions of quartic Salem numbers is less than 1. This concerns one homogeneous measure with overlaps, not the formula for D(μ∗μ′). A. Hu, Hexagon 2612.02957v1: exact overlaps, for the Hausdorff dimension.
@@ -56,7 +56,7 @@ All times are UTC unless marked PT (Pacific time).
 - **N196.** Z. He, DOI 10.5281/zenodo.24794570 (3 December 2026, removed): every finitary coding of the invariant matching of the 3-regular tree has infinite expected coding volume. It starts from the theorem of Lyons and Nazarov and does not concern Cayley graphs without a matching. Not on file. S. Murray, arXiv:2612.10338: on file.
 - **N204, N205, N209.** T. S. Tomar (first public on 21 October 2026) and B.-X. Han, Y.-H. Wang, arXiv:2611.09620: the case p = 1, on file (N206). Nothing on 1 < p < 2, on the improved Beckner inequality or on the necessity of two-point conditions.
 - **N211.** Z. He, *The exponential number of exact critical Seppäläinen–Johansson geodesics*, DOI 10.5281/zenodo.25033069 (10 December 2026, removed): an exponential number of minimal paths in one model with costs 0 and 1. The weights are bounded and take two values. It is not a case of the theorem on the sheet, which is about countably many values and unbounded weights. Not on file.
-- **N216.** Z. He, *Critical power tails of the continuum directed polymer in weak disorder*, DOI 10.5281/zenodo.25031968 (10 December 2026, removed): the upper tail of the partition function in the continuum model, that is, the tail which for the lattice is known from Junk and Lacoin (2025). Nothing on P(Φ > u). Not on file. S. Junk, H. Lacoin, arXiv:2612.34815 (21 December 2026): behaviour near the critical temperature; on file for N214.
+- **N216.** Z. He, *Critical power tails of the continuum directed polymer in weak disorder*, DOI 10.5281/zenodo.25031968 (10 December 2026, removed): the upper tail of the partition function in the continuum model, that is, the tail which for the lattice is known from Junk and Lacoin (2025). Nothing on P(Φ > u). Not on file; a credit line for the left tail of Φ in the continuum case is optional. S. Junk, H. Lacoin, arXiv:2612.34815 (21 December 2026): behaviour near the critical temperature; on file for N214.
 - **N217, N218.** C. Gan, arXiv:2609.03856 (3 September 2026): worst initial profiles. The paper states that it does not address the comparison for a common initial profile, which is N217. On file. J. Zuo, arXiv:2605.08783, and Z. He, DOI 10.5281/zenodo.25038539: averaging over edges with random initial data; on file. N. Gupta, arXiv:2609.21215: mixing time of repeated averages, another question.
 - **N228.** C. Rada, *On the geometry of inner projections and their Toeplitzness*, Rend. Circ. Mat. Palermo (2) 76 (22 October 2026), DOI 10.1007/s12215-026-01523-6. The project had noted that the text was not accessible. The abstract on the journal page settles the matter: it treats Beurling projections and words in isometries of the Cuntz algebra, not composition operators. No recent text on the coefficients of powers of a self-map of the disc.
 - **N229.** T. Correia, *A counterexample to Parseval's integral identity for Laplace transforms on the open right half-plane*, DOI 10.5281/zenodo.24794723 (registered 4 December 2026, two days before our record). The title is close, the question is not: for two explicit functions f, φ with Laplace transforms F, Φ the integrals ∫fΦ and ∫φF converge absolutely and differ by 1. This is a failure of Fubini's theorem. It says nothing about integrable functions with disjoint spectra. Not on file; no action.
@@ -96,13 +96,18 @@ Number of different queries per source. DC = DataCite (Zenodo, figshare and othe
 | N237 | 6 | 5 | 1 | 1 | 2 | 3 | 0 | no hit |
 | **total** | 166 | 120 | 30 | 27 | 45 | 79 | 26 | |
 
-In addition five complete lists were searched locally with the key words of every problem (Section 4).
+In addition several complete lists were searched locally with the key words of every problem (Section 4).
 
 ## 4. How the search was done, and its limits
 
 - **Zenodo.** Every query was run through the DOI registry DataCite, restricted to Zenodo and without a date limit. The registry also keeps the metadata of removed records. All 72 queries were answered; 25 of them gave no record at all. The only relevant records which Zenodo's own search (used at first, until 01:34 PT) had not shown are removed ones of Z. He.
-- **The removed deposit of Z. He.** All 10,326 titles and abstracts were searched with the key words of all 25 problems. The texts themselves are not available. Relevant to this list: the records named in Sections 1.1 and 2.
-- **Complete lists searched locally:** Zenodo through DataCite (running); arXiv, 14 categories of mathematics and mathematical physics, 1 September to 21 December 2026 (29,682 papers); Hexagon, from its first day, 1 September, to 22 December 2026 (7,813 papers); aiXiv, corpus file of 22 December 2026 (17,819 entries); Proofs and People, project index.
+- **The removed deposit of Z. He.** All titles and abstracts registered under this name (10,326, from two independent downloads) were searched for all 25 problems. The texts themselves are not available. Relevant here are only the records named in Sections 1.1 and 2. The comparison with all 237 problems is in `sweep3_G_he.md`.
+- **Complete lists searched locally** (titles and abstracts, with patterns for every problem):
+  - Zenodo through DataCite, 1 September to 22 December 2026: the 46,330 records whose title or description contains a word such as conjecture, question, counterexample, theorem, proof, sharp or inequality; the texts of Z. He were searched separately.
+  - arXiv, 14 categories of mathematics and mathematical physics, 1 September to 21 December 2026: 29,682 papers.
+  - Hexagon, from its first day, 1 September, to 22 December 2026: 7,813 papers.
+  - HAL, mathematics, 1 March to 22 December 2026: 12,417 deposits (list compiled for letter F).
+  - aiXiv, corpus file of 22 December 2026: 17,819 entries. DOI prefix 10.83295: 734 texts. Proofs and People: project index.
 - **Citing works** were taken from Semantic Scholar, because the daily limit of OpenAlex was used up. Its lists lag behind for papers of the last weeks: for example, the list for the source of N217 and N218 lacks Gan's paper.
 - **Web search** (N170, N181, N185, N194, N205, N211, N228): nothing beyond the works named above.
 - **Not covered:** the full texts of repositories (only titles and abstracts were searched); texts without a DOI on personal pages, except as far as web searches and the search for GitHub repositories show them. The search inside GitHub files was not available (rate limit).

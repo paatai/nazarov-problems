@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# Status sentences that recent results made outdated, part E: six papers, nine sheets, one catalogue file; second part (Section 7): two papers, five sheets
+# Status sentences that recent results made outdated, part E: six papers, nine sheets, one catalogue file; second part (Section 7): two papers, five sheets; third part (Section 8): seven papers, seven sheets
 
 22 December 2026, 01:10–01:45 PT (two orders of the coordinator; the second asks for the standard acknowledgment in every paper rebuilt today). Only status sentences, credits and acknowledgments changed: no theorem, proof or number of a statement. The exact old and new text of every change is in the `REVISIONS.md` of the paper, a summary at the top of its `STATUS.md`. All six papers stay FINAL. The changed passages were read in the PDF. **The new sentences were not read by the paper auditors.** No git command that writes was run.
 
@@ -60,7 +60,7 @@ Method: all `main.tex` and all sheets were searched for `open`, `not known`, `un
 
 ## 4. Outdated sentences about problems outside the list (not changed)
 
-These papers are final. The line numbers are those of the target records; I did not work through them.
+These papers are final. The line numbers are those of the target records; I did not work through them. **Later:** `busemann-petty-5` and `basin-tails` are done, and `gef-basins` was listed here by mistake (Section 8). The other three papers are being rewritten by others.
 
 | Paper | Problem | Lines of `main.tex` | Record |
 |---|---|---|---|
@@ -109,3 +109,50 @@ Both papers stay FINAL; no theorem, proof or number of a statement changed; both
 `CATALOG.md` was rebuilt with `scripts/build_catalog.py`; only the entries P038-Q2 and P142 changed. `OPEN_STATUS.md` had the changes already.
 
 *To remember:* when the two audits of `bm-energy-real-variable` are finished, the line on the paper on sheet N151 has to be changed ("paper final, passed two independent paper audits").
+
+## 8. Third part: the rest of Section 4, and papers that mention newly recorded results (02:09–02:30 PT)
+
+Order of the coordinator of 02:09 PT, same rules.
+
+| Paper | Version | Pages | Change |
+|---|---|---|---|
+| `busemann-petty-5` | 5.1 | 45 | N112: bodies of revolution are settled in every dimension n ≥ 3 (`busemann-petty-revolution`, Theorem 2). Abstract, Remark 2.11, Section 5.2, Section 10 with a dated note. Without symmetry the problem stays open. |
+| `basin-tails` | 1.1 | 13 | N066: P{N_z ≥ N} ≤ Ce^{−cN}, better than Theorem 2. Abstract, Section 1.2, dated note at the beginning of Section 7. The order of decay stays open. |
+| `uncentered-maximal-dimension` | 5.2 | 42 | N029, item (ix): the conjecture c_ball(n,p) → ∞ is false; the constant is p/(p−1) for all n and p. The conjecture is replaced by a remark with the same number (1.5); abstract, Section 10, item 2 of the open problems. |
+| `maximal-lower-bound` | 1.1 | 12 | N029: Problem 6.1 is answered (the infimum is not attained, for every n), and so is the question on balls in Problem 6.2. Cubes stay open. |
+| `zygmund-exponent` | 1.2 | 18 | N133: nothing was wrong; a dated note says that the loss ε in the power 2 + ε can be removed. |
+| `continuous-factorization` | 1.2 | 12 | By-product of N214 (sheet N215): the problem beyond the L² region is answered below the critical value, with factors on finite time windows. Dated note. |
+| `boundary-doubling-cones` | 3.1 | 36 | N099: the general question has a negative answer for every d ≥ 3, already for C¹ domains. Abstract, Sections 1 and 1.5, Problem 4, dated note after Problem 1. |
+
+| Paper | `main.tex` | `main.pdf` |
+|---|---|---|
+| `busemann-petty-5` | fbe0ab7f55044d07a8d84ed1604d1569 | 10bebb7a375ed2d352cc36c9a687d4d6 |
+| `basin-tails` | 389fc87dbae404533fbd8555546e485d | 99988a1a3b128f3223f35b314ddeda28 |
+| `uncentered-maximal-dimension` | 7d8774a51779db3d584abd5d0fc7225d | e4d1be67587aa9560f97063be7d0533f |
+| `maximal-lower-bound` | c3320cbc742e0710b45b5d6189028e7a | d5f0812fbe83ce7468a1e84f60509bcb |
+| `zygmund-exponent` | e0d94e41971d0faac66c51183853795d | 6fd658258cc5f90f216177452225e726 |
+| `continuous-factorization` | f612d548cea9772bd5fafb291e35e277 | 579d7b9ed7808157bebfd74ee91130af |
+| `boundary-doubling-cones` | f00430fd700fb6cca83158fa5b4c5b5f | 091a52ce1bd85c2f9a300dd7262da36a |
+
+All seven papers stay FINAL. No theorem or proof changed; all label numbers were compared with those of the version before and are the same, and the numbers of pages did not change. The standard acknowledgment sentence stands exactly once in each paper; it is new in `busemann-petty-5`, `basin-tails`, `maximal-lower-bound` and `boundary-doubling-cones`. The builds have no warnings and no overfull boxes; `boundary-doubling-cones` has one underfull page, as in version 3. **The new sentences were not read by the paper auditors.**
+
+**Correction: `gef-basins` needed no change.** Section 4 listed it by mistake. Version 1.1 (00:20 PT) already has dated notes with the bounds of N066 and N067 directly after the old sentences. I had relied on the target record, which is older than version 1.1, and had seen only the old sentence. Its other notes, and its reference to Corollary 1.12 of `skeleton-topology`, are also still right.
+
+*Newly recorded results, checked without a change:*
+- N093: no paper mentions the question.
+- N064: only its own paper.
+- N116: `barker-larman-planar` 1.2 is up to date.
+- N063: only `gef-zeros-weakly-correlated-lattice`, which another worker revises.
+- N194: `invariant-colouring-gap` gives the first answer to Ferudun.
+- N227: `positivity-volume-analytic` gives the priority to Wang and says that the polynomial case follows from his theorem. Nothing has to change if N227 is counted as solved in the literature.
+- N214: no paper calls the uniqueness open.
+
+*Sheets* (0 overfull, 0 undefined): N024 (the infimum is not attained; before: "not part of the verified result"), N029, N066, N099, N112, N133, N215 (lines on the papers). The other sheets that mention these problems are neutral.
+
+*Other files:* `catalog/papers/P132.md` (P132-Q1 answered), `CATALOG.md` (rebuilt), and an update line at the top of `AUDIT.md` and `NOTE.md` in `targets/boundary-doubling-lipschitz`.
+
+*For the coordinator:*
+1. **N099 was not in the order.** Its list (`outdated_N099.md`) appeared at 02:13 PT, no one was assigned, and the abstract of `boundary-doubling-cones` said that the question is open. So I applied it.
+2. `outdated_N029.md` did not name the abstract of `uncentered-maximal-dimension`, which also stated the false conjecture; it is corrected. The statements B3 and B5 of `addendum_B.md` are not used. Non-attainment on N024 and in `maximal-lower-bound` rests on N029, item (ix), for n = 1 and on the slicing argument of the paper.
+3. `basin-tails`: the note says that estimate (M2) holds with α = 1. This is the remark of the recorder of N066; I checked it again.
+4. `nodal-variance`: nothing is false. The new lower bound n/log n of N096 and the better upper bound of `nodal-concentration` could be mentioned.

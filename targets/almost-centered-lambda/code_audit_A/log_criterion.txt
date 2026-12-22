@@ -1,0 +1,6 @@
+ball: min L/min(t^2,1) = 0.1671 at t = 0.16, e = [ 0.25  0.76 -0.61]
+cube: min L/min(t^2,1) = 0.1510 at t = 0.69, e = [0.58 0.58 0.58]
+cross-polytope: min L/min(t^2,1) = 0.1395 at t = 0.54, e = [0. 1. 0.]
+double cone: min L/min(t^2,1) = 0.1418 at t = 0.54, e = [0. 0. 1.]
+cylinder: min L/min(t^2,1) = 0.1618 at t = 0.54, e = [-0.12 -0.77  0.63]
+l^{1.2} x interval hull: min L/min(t^2,1) = 0.1515 at t = 0.69, e = [1. 0. 0.]

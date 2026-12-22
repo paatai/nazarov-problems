@@ -11,7 +11,7 @@
 using namespace std; typedef __float128 Q; typedef vector<Q> V;
 static Q rd() { char b[256]; if (scanf("%255s", b) != 1) exit(1); return strtoflt128(b, 0); }
 static void pr(Q x) { char b[128]; quadmath_snprintf(b, 128, "%.33Qe", x); printf("%s ", b); }
-static const int NG = 20, NJ = 36; static V gx, gw; static V H, D1, D2; static Q y0; static int P, ND; static V ub, mid, hl; static vector<V> Z, dZ, J[2];
+static const int NG = 20, NJ = 46; static V gx, gw; static V H, D1, D2; static Q y0; static int P, ND; static V ub, mid, hl; static vector<V> Z, dZ, J[2];
 static Q pv(const V& c, Q y) { Q r = 0; for (int i = c.size() - 1; i >= 0; --i) r = r*y + c[i]; return r; }
 static V pd(const V& c) { V r; for (size_t k = 1; k < c.size(); ++k) r.push_back(c[k]*(Q)k); return r; }
 static Q cl(const V& c, Q t) { Q b1 = 0, b2 = 0; for (int i = c.size() - 1; i > 0; --i) { Q b = 2*t*b1 - b2 + c[i]; b2 = b1; b1 = b; } return t*b1 - b2 + c[0]; }

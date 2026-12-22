@@ -1,0 +1,30 @@
+Curated by Paata Ivanisvili
+Output of check_variational.py (argument 120000)
+
+M = 120000 (and mirror images); p_1 from simulate.py of the first report
+T=3: Var Phi(T)=0.1375, Var of the flux with all noise=0.1558
+   theta=0.5  h=0.0057  e=0.0133+-0.0001  theta e-h=0.0009+-0.0001  p_1~0.0074  T*deficit=0.019  log Z_T/T=0.0057   h>=e^2/(2 sigma^2)=0.0015
+   theta=1.0  h=0.0227  e=0.0263+-0.0003  theta e-h=0.0037+-0.0003  p_1~0.0293  T*deficit=0.077  log Z_T/T=0.0228   h>=e^2/(2 sigma^2)=0.0059
+   theta=2.0  h=0.0879  e=0.0504+-0.0006  theta e-h=0.0129+-0.0012  p_1~0.1157  T*deficit=0.308  log Z_T/T=0.0904   h>=e^2/(2 sigma^2)=0.0217
+T=4: Var Phi(T)=0.1971, Var of the flux with all noise=0.2143
+   theta=0.5  h=0.0061  e=0.0166+-0.0001  theta e-h=0.0022+-0.0001  p_1~0.0074  T*deficit=0.021  log Z_T/T=0.0062   h>=e^2/(2 sigma^2)=0.0024
+   theta=1.0  h=0.0243  e=0.0330+-0.0003  theta e-h=0.0086+-0.0003  p_1~0.0293  T*deficit=0.083  log Z_T/T=0.0245   h>=e^2/(2 sigma^2)=0.0093
+   theta=2.0  h=0.0938  e=0.0631+-0.0007  theta e-h=0.0324+-0.0014  p_1~0.1157  T*deficit=0.333  log Z_T/T=0.0969   h>=e^2/(2 sigma^2)=0.0340
+T=6: Var Phi(T)=0.3148, Var of the flux with all noise=0.3310
+   theta=0.5  h=0.0065  e=0.0206+-0.0001  theta e-h=0.0038+-0.0001  p_1~0.0074  T*deficit=0.022  log Z_T/T=0.0066   h>=e^2/(2 sigma^2)=0.0036
+   theta=1.0  h=0.0259  e=0.0407+-0.0003  theta e-h=0.0149+-0.0003  p_1~0.0293  T*deficit=0.087  log Z_T/T=0.0261   h>=e^2/(2 sigma^2)=0.0142
+   theta=2.0  h=0.0994  e=0.0775+-0.0011  theta e-h=0.0555+-0.0022  p_1~0.1157  T*deficit=0.361  log Z_T/T=0.1030   h>=e^2/(2 sigma^2)=0.0512
+T=8: Var Phi(T)=0.4358, Var of the flux with all noise=0.4508
+   theta=0.5  h=0.0068  e=0.0229+-0.0002  theta e-h=0.0047+-0.0001  p_1~0.0074  T*deficit=0.022  log Z_T/T=0.0068   h>=e^2/(2 sigma^2)=0.0045
+   theta=1.0  h=0.0267  e=0.0453+-0.0003  theta e-h=0.0186+-0.0003  p_1~0.0293  T*deficit=0.086  log Z_T/T=0.0271   h>=e^2/(2 sigma^2)=0.0175
+   theta=2.0  h=0.1016  e=0.0843+-0.0019  theta e-h=0.0670+-0.0039  p_1~0.1157  T*deficit=0.390  log Z_T/T=0.1064   h>=e^2/(2 sigma^2)=0.0605
+T=12: Var Phi(T)=0.6650, Var of the flux with all noise=0.6833
+   theta=0.5  h=0.0069  e=0.0249+-0.0002  theta e-h=0.0056+-0.0001  p_1~0.0074  T*deficit=0.022  log Z_T/T=0.0069   h>=e^2/(2 sigma^2)=0.0053
+   theta=1.0  h=0.0273  e=0.0492+-0.0004  theta e-h=0.0218+-0.0004  p_1~0.0293  T*deficit=0.089  log Z_T/T=0.0276   h>=e^2/(2 sigma^2)=0.0206
+   theta=2.0  h=0.1049  e=0.0934+-0.0038  theta e-h=0.0819+-0.0076  p_1~0.1157  T*deficit=0.405  log Z_T/T=0.1088   h>=e^2/(2 sigma^2)=0.0744
+one cut at 0, strips (-m,0), (0,m), (-m,m): E Delta^2, E exp(s|Delta|)
+   m=1  0.0945   s=1: 1.294+-0.002  s=2: 1.767+-0.007  s=4: 4.400+-0.095
+   m=2  0.1565   s=1: 1.415+-0.003  s=2: 2.208+-0.013  s=4: 9.997+-0.357
+   m=4  0.1694   s=1: 1.435+-0.003  s=2: 2.304+-0.015  s=4: 11.724+-0.409
+   m=8  0.1727   s=1: 1.440+-0.003  s=2: 2.336+-0.016  s=4: 12.703+-0.452
+seconds: 687

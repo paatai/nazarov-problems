@@ -652,3 +652,51 @@ of `STATUS.md` (no old text). It begins:
   names and for e-mail addresses. The only hit is the acknowledgment line (l. 864, unchanged), as in version 2.
 - **Sources.** No third-party source was downloaded for this revision. For the reading of [ZZ, Definition 1.1] I relied
   on audit 2's check of the arXiv source.
+
+## Version 3.1 (02:28 PT, 22 December 2026): the general question is answered in the negative; the paper stays FINAL
+
+Reason: list `outdated_N099.md` of the recorder of N099 (22 December 2026, 02:13 PT); `targets/lipschitz-cone-nodal-count/AUDIT.md` and `targets/boundary-doubling-modulus/AUDIT.md`; sheet N099.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 3.1, 22 December 2026}`
+2. Abstract, second sentence.
+   - Old: `We do not answer this question; for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains.`
+   - New: `This paper answers the question for special classes of domains only. In general it has been answered since, in the negative, for every dimension $d\ge3$ and already for $C^1$ domains (see the note in Section~\ref{sec:open}).`
+3. Section 1, paragraph after the quotation.
+   - Old: `We do not answer it: for general Lipschitz domains in dimension $d\ge3$ it remains open, even for $C^1$ domains (\S\ref{subsec:scope}).`
+   - New: `We do not answer it in general: when this paper was written it was open for Lipschitz domains in dimension $d\ge3$, even for $C^1$ domains (\S\ref{subsec:scope}). It has been answered since, in the negative, for every $d\ge3$ \cite{N099}; see the note in Section~\ref{sec:open}.`
+4. Section 1.5, first sentence.
+   - Old: `nor for Lipschitz domains with small constant; we have no counterexample.`
+   - New: `nor for Lipschitz domains with small constant. Counterexamples for every $d\ge3$, also with $C^1$ boundary and with arbitrarily small Lipschitz constant, have been found since \cite{N099}; see the note in Section~\ref{sec:open}.`
+5. Section 1.5, sentence on a quantitative bound.
+   - Old: `with $\Phi_{d,L}$ independent of $\Omega$ and $h$, not even for $d=2$ (Problem~\ref{prob:quant}).`
+   - New: `with $\Phi_{d,L}$ independent of $\Omega$ and $h$, not even for $d=2$ (Problem~\ref{prob:quant}); for $d\ge3$ there is none, by the counterexamples just mentioned.`
+6. Section 11, dated note after Problem 1.
+   - Old: `In particular, is this so when $\partial\Omega\cap B$ is the graph of a $C^1$ function, or when $L$ is small?
+\end{problem}`
+   - New: `In particular, is this so when $\partial\Omega\cap B$ is the graph of a $C^1$ function, or when $L$ is small?
+\end{problem}
+
+\emph{Note added in version~3.1 (December 2026).} The answer is no in all these cases \cite[Theorem~1]{N099}. For every $d\ge3$ and $\eps>0$ there are a function $f\in C^1(\R^{d-1})$ with $f(0)=0$, $\nabla f(0)=0$ and $\sup|\nabla f|\le\eps$, and a harmonic function $h\not\equiv0$ in $\{y:|y|<1,\ y_d>f(y')\}$, continuous on the closure and zero on the graph of $f$, such that $N_h(0,r)\to\infty$ as $r\to0$. So $h$ vanishes to infinite order at $0$: strong unique continuation at boundary points fails for $C^1$ domains. This also answers a question of Gallegos \cite[``Further questions'']{Gal23}. On the other hand, the index is bounded for some moduli of continuity $\omega$ of the normal that are not Dini, for example if $\omega(r)\le\eps_0/\log(1/r)$ for small $r$, with a small absolute constant $\eps_0>0$ \cite[Theorem~2(b)]{N099}. The theorems of this paper are not affected.`
+7. Problem 4, last sentence.
+   - Old: `We do not know the answer even for $d=2$.`
+   - New: `We do not know the answer even for $d=2$. (For $d\ge3$ it is no, by the note after Problem~\ref{prob:Q}.)`
+8. Bibliography, new entry [Gal].
+   - Old: `\bibitem[GGK]{GGK}`
+   - New: `\bibitem[Gal]{Gal23}
+J.~M.~Gallegos, \emph{Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant}, Calc. Var. Partial Differential Equations \textbf{62} (2023), no.~4, Paper No.~113; arXiv:2201.12307.
+
+\bibitem[GGK]{GGK}`
+9. Bibliography, new entry [N099].
+   - Old: `\bibitem[Po]{Po}`
+   - New: `\bibitem[N099]{N099}
+Curated by Paata Ivanisvili, \emph{Is the boundary doubling index uniformly bounded in Lipschitz domains?}, problem sheet N099 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[Po]{Po}`
+10. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` f00430fd700fb6cca83158fa5b4c5b5f, `main.pdf` 091a52ce1bd85c2f9a300dd7262da36a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; one underfull page, as in version 3; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

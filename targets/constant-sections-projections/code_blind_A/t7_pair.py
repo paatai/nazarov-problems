@@ -28,23 +28,25 @@ def make_basis(t0, C, g1, Ns):
     return ev
 
 
-def pair(d, z0, P, Q, amp, c, Ns=(12, 12, 8), M=60, its=6):
+def pair(d, z0, P, Q, amp, c, Ns=(12, 10), M=60, its=7, rcond=1e-6):
     K1, a, zs, t0, Ct = setup(d, z0, P, Q, amp)
     e = np.array([.004, .008, .012, .016, .02, .024]) * (1 - zs) / .3; S = symbol(K1, zs + e); tau = S[-1][0] - t0
     rate = np.polyfit(tau, np.log(S[-1][1] / S[1][1]) / ((S[1][0] - S[-1][0]) / tau ** 2), 3)[::-1]
     ev = make_basis(t0, rate[0], rate[1], Ns); N = sum(Ns)
     zz = zs + (1 - zs) * (1 + np.cos(np.pi * (np.arange(M) + .5) / M)) / 2; J1, p1 = K1.maxJ(zz, nq=120)
     A = linear_matrix(K1, zz, p1, ev, N, nq=120, Nc=200) / (1 - zz)[:, None]
-    scale = np.max(np.abs(A), 0); A = A / scale; u1 = np.concatenate([np.ones(n) for n in Ns]) / scale
-    B = np.vstack([A, u1[None, :] / np.max(np.abs(u1))]); co = np.zeros(N); hist = []; best = (9e9, co)
-    mk = lambda co: Body(d, a, t0, (lambda t: tuple(q @ (co / scale) for q in ev(t))), Nc=200)
+    scale = np.abs(ev(np.linspace(t0, 1, 300)[1:])[0]).max(0); A = A / scale; u1 = np.concatenate([np.ones(n) for n in Ns]) / scale; N1 = Ns[0]
+    B = np.vstack([A, u1[None, :]]); co = np.zeros(N); co[:N1] = np.linalg.lstsq(B[:, :N1], np.append(0 * zz, c), rcond=1e-12)[0]    # kernel
+    mk = lambda co: Body(d, a, t0, (lambda t: tuple(q @ (co / scale) for q in ev(t))), Nc=200); hist = []; best = (9e9, co); first = co.copy()
     for it in range(its):
-        J2, p2 = mk(co).maxJ(zz, p1, nq=120); r = (J2 - J1) / (1 - zz); hist.append(np.max(np.abs(r)))
-        if it and hist[-1] < best[0]:
+        J2 = mk(co).maxJ(zz, p1, nq=120)[0]; r = (J2 - J1) / (1 - zz); hist.append(np.max(np.abs(r)))
+        if hist[-1] < best[0]:
             best = (hist[-1], co.copy())
-        co = co - np.linalg.lstsq(B, np.append(r, (u1 @ co - c) / np.max(np.abs(u1))), rcond=1e-11)[0]
+        if it > 1 and hist[-1] > .7 * hist[-2]:
+            break
+        co = co - np.linalg.lstsq(B, np.append(r, u1 @ co - c), rcond=rcond)[0]
     co = best[1]
-    return K1, mk(co), a, zs, t0, ev, co / scale, hist
+    return K1, mk(co), a, zs, t0, ev, co / scale, first / scale, hist
 
 
 class Direct:
@@ -54,8 +56,6 @@ class Direct:
     def hh(self, t):
         w, dw, x, m = self.K.fun(t)                    # x=t h+(1-t^2)h', w=h-t h'  =>  h=t x+(1-t^2) w, h'=x-t w
         return t * x + (1 - t * t) * w, x - t * w
-    def radial(self, px, py2, dirx, diry, proj):
-        raise NotImplementedError
 
 
 def boundary(K, A, ex, R0=1.0, it=60):
@@ -101,18 +101,17 @@ def area_projection(K, z, n=6000):
 
 
 if __name__ == "__main__":
-    for args in ((3, .7, 1, -1.05, 1.0, 1e-5), (3, .7, 1, -1.05, 1.0, 3e-5), (5, .85, -1.0, .82, 3.0, 1e-5), (5, .85, -1.0, .82, 3.0, 4e-5)):
-        d = args[0]; K1, K2, a, zs, t0, ev, co, hist = pair(*args); tt = np.linspace(-1, 1, 4001)
-        t = np.linspace(t0, 1, 200)[1:]; psi, dpsi = [q @ co for q in ev(t)]; mm = [min(K.fun(tt.copy())[1 + 2].min(), K.fun(tt.copy())[0].min()) for K in (K1, K2)]
-        print("d=%d amp=%g c=%g: z0=%.6f t0=%.6f; max|psi|=%.2e max|psi'|=%.2e; smallest radius of curvature K1 %.3f K2 %.3f" % (d, args[4], args[5], zs, t0, np.abs(psi).max(), np.abs(dpsi).max(), mm[0], mm[1]))
-        print("   residual max|J2-J1|/(1-z) along the iteration:", " ".join("%.1e" % h for h in hist), flush=True)
-        Kr = Body(d, a, t0, (lambda t: tuple(-q @ co for q in ev(t))), Nc=200)
-        zt = zs + (1 - zs) * np.linspace(.03, .999, 23); J1, p1 = K1.maxJ(zt, nq=140); J2 = K2.maxJ(zt, p1, nq=140)[0]; Jr = Kr.maxJ(zt, p1, nq=140)[0]
-        eta = np.array([.0, 1.0]); one = Body(d, a, t0, (lambda t: tuple(q @ np.eye(len(co))[1] * np.abs(psi).max() / np.abs(ev(np.linspace(t0, 1, 200)[1:])[0][:, 1]).max() for q in ev(t))), Nc=200)
-        Jo = one.maxJ(zt, p1, nq=140)[0]
-        print("   other grid: max|J2-J1|=%.1e;  with -psi: %.1e;  with another flat function of the same size: %.1e" % (np.abs(J2 - J1).max(), np.abs(Jr - J1).max(), np.abs(Jo - J1).max()), flush=True)
+    for args in ((3, .7, 1, -1.05, 1.0, 1e-6), (3, .7, 1, -1.05, 1.0, 2e-6), (5, .85, -1.0, .82, 1.0, 1e-6)):
+        d = args[0]; K1, K2, a, zs, t0, ev, co, first, hist = pair(*args); tt = np.linspace(-1, 1, 4001); t = np.linspace(t0, 1, 200)[1:]
+        psi, dpsi = [q @ co for q in ev(t)]; pf = ev(t)[0] @ first; mm = [min(K.fun(tt.copy())[3].min(), K.fun(tt.copy())[0].min()) for K in (K1, K2)]
+        print("d=%d amp=%g c=%g: z0=%.6f t0=%.6f; max|psi|=%.2e, max|psi'|=%.2e, max|psi-first order|=%.1e; smallest radius of curvature K1 %.3f K2 %.3f" % (d, args[4], args[5], zs, t0, np.abs(psi).max(), np.abs(dpsi).max(), np.abs(psi - pf).max(), mm[0], mm[1]))
+        print("   residual max|J2-J1|/(1-z) along the Newton iteration:", " ".join("%.1e" % h for h in hist), flush=True)
+        e1 = np.eye(len(co))[1]; e1 = e1 * np.abs(psi).max() / np.abs(ev(t)[0] @ e1).max(); mk = lambda co: Body(d, a, t0, (lambda t: tuple(q @ co for q in ev(t))), Nc=200)
+        Ks = [K2, mk(first), mk(-co), mk(e1)]; names = ["K2", "first order", "-psi", "other flat function"]
+        zt = zs + (1 - zs) * np.linspace(.03, .97, 21); J1, p1 = K1.maxJ(zt, nq=140)
+        print("   other grid, max|J-J1|: " + ", ".join("%s %.1e" % (n, np.abs(K.maxJ(zt, p1, nq=140)[0] - J1).max()) for n, K in zip(names, Ks)), flush=True)
         if d == 3:
-            print("   brute force:      z        M(K1)            M(K2)-M(K1)   M(-psi)-M(K1)  M(other)-M(K1)   P(K2)-P(K1)")
-            for z in (.3, .75, .85, .95, .99):
-                p0 = float(K1.maxJ(np.array([z]), nq=120)[1][0]); m = [max_section(K, z, p0)[0] for K in (K1, K2, Kr, one)]; P = [area_projection(K, z) for K in (K1, K2)]
-                print("               %.3f  %.13f   %+.2e     %+.2e      %+.2e       %+.2e" % (z, m[0], m[1] - m[0], m[2] - m[0], m[3] - m[0], P[1] - P[0]), flush=True)
+            print("   brute force:  z      M(K1)        M(K)-M(K1) for K = K2, first order, -psi, other;     P(K2)-P(K1)")
+            for z in (.3, .72, .8, .9):
+                p0 = float(K1.maxJ(np.array([z]), nq=120)[1][0]); m0 = max_section(K1, z, p0)[0]; P = [area_projection(K, z) for K in (K1, K2)]
+                print("               %.2f  %.12f  " % (z, m0) + "  ".join("%+.1e" % (max_section(K, z, p0)[0] - m0) for K in Ks) + "      %+.1e" % (P[1] - P[0]), flush=True)

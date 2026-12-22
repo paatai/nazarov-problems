@@ -35,7 +35,7 @@ All inequalities, exponents and quantifiers were recomputed. I list what was che
 
 **Lemma 4.1.** $\nabla w_0=(\sin y_1,-\sin y_2)$; $w_0=\nabla w_0=0$ exactly on $\mathcal L$; the four corners of the square $\mathcal S$ belong to $\mathcal L$; the moduli of the points of $\mathcal L$ up to $11$ are $4.44,\ 6.28,\ 8.89,\ 9.93$, and none lies in $(10,11]$. The linear independence of the functionals $u(0),\partial_1u(0),\partial_2u(0),u(z)$ $(z\in\mathcal L')$ on the span of the plane waves follows from the different exponential rates $|z|\sin(\zeta_0-\arg z)$; the term at $z=0$ is $\lambda_0+\frac12e^{t-i\zeta_0}(i\lambda_1-\lambda_2)+O(e^{-t})$ and needs that the coefficients are real, which is the case. So $w$ exists. The critical values of $\mathsf u=w_0+\eta w$ near the other points of $\mathcal L'$ are $-\eta+O(\eta^2)$, because $w_0$ has a critical point with the value $0$ there. The order of the constants is $\eta$, $r_0$, $c_3$, $\epsilon_0$. The bound $|v(y_v)-v(0)|\le C_3|\nabla v(0)|^2$ is Taylor's formula at $y_v$. The direction of the loop is right: at a corner $z\ne0$ the critical value is negative, so the two components of $\{\mathsf u>0\}$ near $z$ are separated and the two sides of $\mathcal S$ at $z$ are joined.
 
-**Lemma 5.1.** Jacobians: at an interior event $\pm\partial_tu_t\det\nabla^2u_t$, at a boundary event $\pm\partial_tu_t\,\partial_s^2u_t$. The vector field between events exists and is tangent to $\partial\mathcal D$, because $\partial_su_t\ne0$ at the points of $Z_t\cap\partial\mathcal D$. In case (b), if two components pass through $D_i$, at most one of them can meet $\partial\mathcal D$ or both do; in every case $|j|\le1$. In case (c), $g''=-\partial_s^2u/\partial_\rho u\ne0$; if the arc lies outside $\mathcal D$, only an arc with ends on $\partial\mathcal D$ is created or removed, so $j=0$; if it lies inside, a closed component is cut ($j=-1$), or two ends are joined ($j\in\{0,1\}$). The number of components of $\{F=0\}$ contained in the *open* disc is the number of closed components of $Z_t$ that do not meet the circle, also at the times where the circle is touched from outside. The sign rule: for a critical value $\mathsf c<0$ each arc in $D_i$ bounds one component of $\{u>0\}\cap D_i$, so the loop is closed; for $\mathsf c>0$ the loop is part of the component that contains the other two ends. The statement stays true if other events occur at the same time, since the discs are changed one after the other and the outer part of the loop avoids the other discs; on the sphere the event at the antipodal point is at a distance $\ge9$ from the loop.
+**Lemma 5.1.** Jacobians: at an interior event $\pm\partial_tu_t\det\nabla^2u_t$, at a boundary event $\pm\partial_tu_t\,\partial_s^2u_t$. The vector field between events exists and is tangent to $\partial\mathcal D$, because $\partial_su_t\ne0$ at the points of $Z_t\cap\partial\mathcal D$. Case (b): outside $D_i$ the four ends are joined in pairs by two arcs (then the components through $D_i$ are closed, one or two before and after), or two ends are joined and the other two lead to $\partial\mathcal D$ (then there is at most one closed component before and after), or all four lead to $\partial\mathcal D$ (then there is none); so $|j|\le1$. Case (a) does not occur for the fields considered here: $\Delta u=-u$ gives $\operatorname{tr}\nabla^2u=0$ at a zero of $u$. In case (c), $g''=-\partial_s^2u/\partial_\rho u\ne0$; if the arc lies outside $\mathcal D$, only an arc with ends on $\partial\mathcal D$ is created or removed, so $j=0$; if it lies inside, a closed component is cut ($j=-1$), or two ends are joined ($j\in\{0,1\}$). If there is no event at the time $t$, the components of $\{u_t=0\}$ contained in the *open* disc are exactly the closed components of $Z_t$. The sign rule: for a critical value $\mathsf c<0$ each arc in $D_i$ bounds one component of $\{u>0\}\cap D_i$, so the loop is closed; for $\mathsf c>0$ the loop is part of the component that contains the other two ends. The statement stays true if other events occur at the same time, since the discs are changed one after the other and the outer part of the loop avoids the other discs; on the sphere the event at the antipodal point is at a distance $\ge9$ from the loop.
 
 **Lemma 6.1.** The covariance operator of $(1+\tau G)f_2$ is $(1+\tau G)(1+\tau G^*)=1+S$. $\|S\|_{op}\le\frac14+\frac1{64}<\frac3{10}$, $\|S\|_{HS}\le(2+\frac18)\tau\|G\|_{HS}$, and $(\frac{17}8)^2=4.52<5$. The second moment of the density of $N(0,1+\sigma)$ with respect to $N(0,1)$ is $(1-\sigma^2)^{-1/2}$, which is $\le e^{\sigma^2}$ for $\sigma^2\le\frac34$. In (P) the space $\mathcal H$ has infinite dimension and $f_2\notin\mathcal H$; this does no harm, since $G$ has finite rank, $Gf_2$ is a finite combination of the functions $k_p$, and $S$ is Hilbert–Schmidt.
 
@@ -92,20 +92,107 @@ NUMERICS
 
 ## 6. Literature and novelty
 
-LITERATURE
+**Result.** I found no lower bound for the variance of the component count at the nodal level that is better than $n^\sigma$ with an unquantified $\sigma>0$ (or $R^\eta$ in the plane). The order $n$ is new as far as I can tell.
+
+| Source | What it contains | Relation |
+|---|---|---|
+| Nazarov, Sodin, J. Math. Phys. 61 (2020), 123302 (arXiv:2006.07730) | $\operatorname{Var}\ge L^\sigma$, $\sigma$ not quantified, for regular ensembles and spherical harmonics. Section 3: $\sqrt{1-\alpha_0^2}f+\alpha_0g$ and the set of near-critical points; Lemma 21 and Sections 12.5–12.8: marked cycles; Section 14.3.3: the factor 2 for antipodal pairs | origin of the resampling, of the role of the near-critical saddles and of the additive terms; the credit in Section 12 is right |
+| Beliaev, McAuley, Muirhead, Probab. Math. Phys. 3 (2022), 105–144 (arXiv:1908.10708) | random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ (Theorem 2.15, Corollary 2.17); the level $0$ is excluded | the scheme and the path count, see F1 and F2 |
+| Beliaev, McAuley, Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025), 713–745 (arXiv:2303.07823) | $\operatorname{Var}\le cR^{7/2}$ at the nodal level; for lower bounds at the nodal level of the plane wave only Nazarov–Sodin is quoted ("not quantified but is small") | no overlap |
+| McAuley, arXiv:2601.04002v2 (February 2026) | limit theorems for short-range fields; for lower bounds without a condition on the level only Nazarov–Sodin is quoted ("with a small exponent") | no overlap |
+| Gass, Marinucci, Peccati, Pistolato, Stecconi, arXiv:2512.17076 (2025) | the parts of order 1 and 2 of the chaos expansion vanish, also for Betti numbers; no bound for the variance of a component count | no overlap |
+| Priya, arXiv:2012.10302 | concentration, upper bounds | no overlap |
+| arXiv:2501.14707 (2025) | clusters of the Gaussian free field on $\mathbb Z^d$, $d\ge3$: variance of at least volume order, also at the critical level | lattice field; no result for plane waves or spherical harmonics |
+| arXiv:2606.15630 (June 2026) | excursion *volumes* of the random plane wave at levels $\ne0$ | no overlap |
+
+*Searches (22 December 2026, 01:55–02:26 PT).* arXiv API: about 25 queries with the words nodal, components, domains, excursion sets, level sets, variance, fluctuations, lower bound, random plane wave, random spherical harmonics, random waves, Laplace eigenfunctions, Nazarov–Sodin, up to December 2026. Semantic Scholar: all listed works that cite arXiv:2006.07730 (14) and arXiv:1908.10708 (17). Four general web searches. OpenAlex could not be used (daily limit).
+
+*Citations of theorems.* Adler–Taylor, Lemma 11.2.10 (Bulinskaya), and Azaïs–Wschebor, Theorem 6.2 and Proposition 6.5, are quoted with the same numbers and for the same purpose in the two papers of Beliaev, McAuley and Muirhead (for a field on $\mathcal D\times[0,1]$ with values in $\mathbb R^3$, exactly as in Step 2 and Step 5). Theorems 6.3 (higher moments) and 6.4 (marks) of Azaïs–Wschebor I know from memory; I had no access to the book. The bound for $P_n$ is Szegő, Theorem 7.3.3.
 
 ---
 
 ## 7. Accepted wording for the sheets
 
-WORDING
+The text below contains the fixes F1–F5. It may be used if the blind reconstruction is positive. Sentences about a second proof must be adapted to what the blind reconstruction really contains.
+
+**N096, Theorem 1.**
+
+```latex
+\textbf{Theorem 1 (lower bound).} There are $c>0$ and $n_0$ such that $\operatorname{Var}N(f_n)\ge c\,n$ for all $n\ge n_0$. The same holds
+for the number of nodal domains. So for the spherical harmonics goal (b) holds with $\sigma=1$. (General regular ensembles are not treated, and
+no values of $c$ and $n_0$ are given.)
+```
+
+```latex
+\emph{Idea of the proof of Theorem 1.} In law, $f_n=\alpha u+\delta v$ with independent copies $u,v$ of $f_n$, $\alpha^2+\delta^2=1$ and
+$\delta=c_1/n$. Condition on $u$. Consider the saddles $p$ of $u$ with $\frac\delta2\le\alpha|u(p)|\le\delta$ at which one of the two ways to
+resolve the crossing cuts off a small loop. By a local construction and the Kac--Rice formula their number $k$ has a mean of at least
+$c\,\delta n^2$. Whether the loop at $p$ is cut off is decided by the sign of the critical value of $\alpha u+\delta v$ near $p$, which is
+$\alpha u(p)+\delta v(p)$ up to a negligible error, and this enters $N(f_n)$ additively. Replace $v$ by a second Gaussian function $v'$, a linear
+image of $v$ that depends on $u$: the standard deviations of the values $v(p)$ at these saddles change by the relative amount $\pm\tau$ to first
+order, $\tau=(\delta n^2)^{-1/2}$, with the signs for which every loop becomes more likely. The linear map differs from the identity by an operator
+of Hilbert--Schmidt norm at most $\tau\sqrt{3k}$, whatever the correlations of the values $v(p)$ are. So the $\chi^2$-distance of the two laws is
+bounded as long as $k\le K\delta n^2$. The correlations $\E v(p)v(q)=P_n(\langle p,q\rangle)$ are small on average: the sum of their squares over
+the pairs of these saddles has the mean $O(\delta^2n^3)$. Therefore the standard deviations change as prescribed up to errors with a small sum, and
+the mean number of the closed loops grows by at least $c\,\tau\,\delta n^2=c\sqrt{c_1n}$. All other changes of the topology along the straight path from
+$\alpha u+\delta v$ to $\alpha u+\delta v'$ are counted with the Kac--Rice formula; their mean number is at most $C\delta n^{3/2}=Cc_1\sqrt n$, which
+is smaller than the gain if $c_1$ is small. By the Chapman--Robbins inequality the conditional variance is at least a constant times the square of the
+change of the mean, that is, of order $c_1n$. Nothing about the large components is used. The method stops at the order $n$: if $\delta$ is much
+larger than $1/n$, the bound for the number of the other changes exceeds the gain.
+```
+
+```latex
+\smallskip\noindent\emph{Credit for Theorem 1.} The resampling, the role of the near-critical saddles, and the additive term at a saddle where a nodal
+line returns to itself are due to Nazarov and Sodin \cite{NS20}, who obtain $n^\sigma$ with an unquantified $\sigma>0$. Lower bounds for the
+fluctuations of a component count by comparison with a second law, and the count of the changes of the topology along a straight path by the
+Kac--Rice formula, are due to Beliaev, McAuley and Muirhead \cite[\S2.3 and \S4]{BMM22}; they use a lemma of Chatterjee \cite{Cha19} with the total
+variation distance, and for the random plane wave they obtain bounds at levels $\ell\ne0$. New as far as we can tell: the order $n$, the local construction, which gives a positive proportion of
+such saddles, and the second law, which depends on $u$ and needs no independence or separation of the saddles.
+```
+
+```latex
+\bibitem{Cha19} S.~Chatterjee, \emph{A general method for lower bounds on fluctuations of random variables}, Ann.\ Probab.\ \textbf{47} (2019),
+no.~4, 2140--2171.
+```
+
+*Other places on N096:* the head ("$c\,n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$"); "What remains open": "we only have the bounds $c\,n$ and $C_\gamma n^{10/3+\gamma}$; already a lower bound $n^\sigma$ with some $\sigma>1$ is open"; the audit records (Theorem 1: `constructor_A5.md`).
+
+**N225, item (11) and its proof in brief.**
+
+```latex
+\item[(11)] \emph{All components.} There are $c>0$ and $R_0$ such that $\operatorname{Var}N(R)\ge c\,R$ for all $R\ge R_0$.
+```
+
+```latex
+\item \emph{(11).} In law, $F=\alpha F_1+\delta F_2$ with independent copies $F_1,F_2$ of $F$, $\alpha^2+\delta^2=1$ and $\delta=c_1/R$. Condition on
+$F_1$. By a local construction and the Kac--Rice formula there are on average at least $c\,\delta R^2$ saddles $p$ of $F_1$ with
+$\frac\delta2\le\alpha|F_1(p)|\le\delta$ and $|p|<R-20$ at which the sign of the critical value of $F$ near $p$, which is $\alpha F_1(p)+\delta F_2(p)$ up to
+a negligible error, decides whether a small loop is cut off. These signs enter $N(R)$ additively. Compare $F_2$ with a second Gaussian function, a linear
+image of $F_2$ that depends on $F_1$: the standard deviations of the values $F_2(p)$ at these saddles are changed by the relative amount $\pm\tau$ to first
+order, $\tau=(\delta R^2)^{-1/2}$, such that every loop becomes more likely. The $\chi^2$-distance of the two laws is bounded, and the mean number of the
+closed loops grows by at least $c(\delta R^2)^{1/2}=c\sqrt{c_1R}$. All other changes along the straight path between the two functions, tangencies of the zero
+set to the circle $|x|=R$ included, are counted with the Kac--Rice formula; their mean number is at most $C\delta R^{3/2}+C\delta^{1/2}=Cc_1\sqrt R+o(1)$.
+For small $c_1$ the gain is larger, and the Chapman--Robbins inequality gives a conditional variance of order $\delta R^2=c_1R$.
+```
+
+*Other places on N225:* the head ("$c\,R\le\operatorname{Var}N(R;F)\le C_\gamma R^{10/3+\gamma}$"); the sentence "With (2), the variance of $N(R)$ lies between …"; the item in "What remains"; the paragraph "There is a second, independent proof …" (it describes the proof of the older bound $c\,R/\log R$ and has to be rewritten); in the credit, add the reference to \cite[\S2.3 and \S4]{BMM22} as on N096.
+
+**N088:** two places, "$c\,n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$" (literature list and "Our progress"), and "$c\,R$ and $C_\gamma R^{10/3+\gamma}$" for the plane wave. **N094:** "for spherical harmonics improved in this collection to $c\,n$, problem N096". **Not sheets, for the coordinator:** `catalog/openness/C2_nodal.md` (two entries), `catalog/openness/ATT_attributed.md` (N225), the rows N088, N096, N225 and the dated list in `README.md`.
+
+*What must not be written:* that the conjecture is reached or nearly reached; that regular ensembles are covered; that the exponent $1$ is optimal; numerical values of $c$ (the constant of this proof is extremely small, because the pattern of Lemma 4.1 is very rare).
 
 ---
 
 ## 8. Where this audit is least independent
 
-LEAST
+- The audit follows the proof of the constructor. It is not an independent proof; this is the task of the blind reconstruction.
+- Theorems 6.3 and 6.4 of Azaïs–Wschebor were not checked in the book. The formulas used are the standard ones, and their hypotheses hold here: smooth Gaussian fields, bounded densities, marks that are continuous functionals of the same field (indicator functions of intervals by monotone convergence).
+- The numerical tests of Section 8 use $n\le96$ and a weaker definition of the marked saddles, since the pattern of Lemma 4.1 with its small tolerance does not occur in samples of this size. They test the signs, the second law and the count, not the density of the marked saddles.
+- For the bounds $C_\gamma n^{10/3+\gamma}$ and $C_\gamma R^{10/3+\gamma}$, which appear in the wording of Section 7, I rely on the sheets.
 
 ## 9. Protocol
 
-PROTOCOL
+- Files written: this report and `code_audit_E/`. No other file of the repository was changed; no git command that writes was run.
+- Read in the target: `constructor_A5.md`, `blind_statements_E.md`, `constructor_A2.md` (Sections 1–4, 9–15 and errata), `code_A5/lemma62.py` and its output; after the verdict was fixed, the first 34 lines of `constructor_A6.md` (only to see whether regular ensembles are treated there; they are not). Sheets N088, N094, N096, N225 (passages with the old bounds).
+- Computations: one core, `nice -n 10`.
+- Papers were stored outside the repository only. No page with an older copy of this repository was opened.

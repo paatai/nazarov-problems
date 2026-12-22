@@ -1,6 +1,8 @@
 STATUS (2026-12-09 13:01 PT): VERIFIED (hostile + blind), third pass: log-spiral vertices — Mellin–Floquet pencil, dichotomy (bounded doubling index unless infinite-order vanishing), S(h) < ∞ for |β| m_X < 1 (any Lipschitz constant), gauge extension, |β| ≤ 1.15 certified for ψ = 0.3 + 0.5 cos 2x, non-monotone exact modes. See AUDIT.md.
 # Target boundary-doubling-lipschitz — is the boundary doubling index bounded in Lipschitz domains? (P132-Q1 / N099)
 
+**Update, 22 December 2026: the question is answered. The index can be unbounded for every d ≥ 3, already in C¹ domains with arbitrarily small Lipschitz constant (sheet N099; `../lipschitz-cone-nodal-count/AUDIT.md`). For d ≥ 3 there is also no quantitative bound. The text below, with its words STILL OPEN, PARTIAL and [open], shows the state of 8 and 9 December 2026.**
+
 Status: literature verdict STILL OPEN for d ≥ 3 (catalog/openness/C2_nodal.md, block "### P132-Q1"). Locked note (note-writer =
 constructor A, first pass, 2026-12-08). Claim tags: [proved] (pointer to a written proof; "audit pending" until AUDIT.md says
 otherwise), [conditional on X], [numerical], [failed], [heuristic], [sketch] (standard argument outlined), [computation, formal], [open], [to prove].

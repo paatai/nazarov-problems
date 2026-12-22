@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): dimension of the boundary singular set in $C^1$ domains
 
-Tuesday, December 22, 2026 (Pacific time). Opened in the project: the rules for blind reconstructions and `blind_statements_A.md`, nothing else. The proofs in Sections 1–8 were written down before any literature search.
+Tuesday, December 22, 2026 (Pacific time). Opened in the project: the rules for blind reconstructions and `blind_statements_A.md`, nothing else. The proofs in Sections 1–8 were on file at 01:44 PT, before any literature search (which began at 02:21 PT). Two helper readers who saw only the statements and Sections 1–8 audited them line by line (Section 12).
 
 ## 0. Result
 
@@ -13,7 +13,7 @@ Tuesday, December 22, 2026 (Pacific time). Opened in the project: the rules for 
 | Theorem 1 (main claim) | **VALID** | Section 7 |
 | Corollary 3 | **VALID** (the inclusion $\mathcal B(h)\subset\mathcal S(h)$ holds for every Lipschitz $f$) | Section 8 |
 
-No correction of the statements is needed.
+No correction of the claims is needed. One side remark of the statements file should be corrected: the examples of Kenig and Zhao do not show that $\mathcal S(h)$ can have infinite $(d-2)$-dimensional measure in $C^1$ domains (Section 11). Literature: no published proof of Theorem 1, Theorem 2 or Proposition 4 was found.
 
 **Route.** (1) Log-convexity in star-shaped domains gives $N(w,r)\le(1+C\tau)N(w,2r)$, and zeros of $h$ at all scales force $N\ge\lambda_0$. (2) Proposition 4 for large $N$: let $n=N/(2\log 2)$. All points $w\in E$ see the same growth $|u(x)|\lesssim|x-w|^n$. If $q'$ is surrounded by points of $E'$, then on spheres of radius $\sim1/c$ about $q$ the function is exponentially smaller than $|x-q|^n$ near all horizontal directions. There we cut it off. Up to exponentially small errors we obtain a harmonic function $v=\sum_kP_k$ in a full ball which vanishes in the lower half. The numbers $b_k=\|P_k\|^2_{L^2(S)}$ satisfy $\int_Sv(t\theta)v(-t\theta)=\sum(-1)^kb_kt^{2k}$ and $\int_Sv(t\theta)^2=\sum b_kt^{2k}$. So these are the values at $t^2$ and $-t^2$ of one analytic function. It is small on the positive axis, hence, by the two constants theorem, also on the negative axis. This contradicts the growth at $q$. (3) Proposition 4 for bounded $N$: compactness. (4) A set with the property of Proposition 4 lies within $c$ of the boundary of its convex hull, so $Cc^{-(d-2)}$ balls of radius $2c$ cover it. (5) Counting: at each scale either few balls are needed or the index drops by the factor $1-\eta$. The index cannot fall below $\lambda_0$ and grows at most by $1+C\tau$ per scale, so drops are rare.
 
@@ -27,7 +27,9 @@ $C_d$ is a constant that depends only on $d$ and may change from line to line. $
 
 **(F2)** If $z\in\partial D$, $B(z,r)\subset B(p,L)$, then $\sup_{B(z,r/4)}|\tilde u|\le(1-c_d)\sup_{B(z,r)}|\tilde u|$ with $c_d>0$. *Proof.* For $x\in B(z,r/4)$ use the mean value inequality for $|\tilde u|$ on $B(x,\frac{3r}4)\subset B(z,r)$. This ball contains $\{y\in B(z,\frac r2):y_d-z_d<-|y'-z'|\}$, where $\tilde u=0$; this set has measure $\ge c_dr^d$. $\square$ With interior gradient estimates: if $|\tilde u|\le M$ in $B(p,L)$, then $\tilde u$ is Hölder continuous on compact subsets, with constants depending only on $d$, $M$, $L$ and the compact set.
 
-**(F3)** (Kukavica–Nyström, as in the statements file.) If $\partial D'\cap B$ is $C^3$ and $D'\cap B(x,\rho)$ is star-shaped with respect to $x$, then the function $t\mapsto\log H_{u'}(x,e^t)$ is convex on $(-\infty,\log\rho)$. (The inequality of the theorem for all $r_1<r_2<r_3<\rho$ is the three-point form of convexity.)
+**(F3)** (Kukavica–Nyström, as in the statements file.) If $\partial D'\cap B$ is $C^3$ and $D'\cap B(x,\rho)$ is star-shaped with respect to $x$, then the function $t\mapsto\log H_{u'}(x,e^t)$ is convex on $(-\infty,\log\rho)$. (The inequality of the theorem for all $r_1<r_2<r_3<\rho$ is the three-point form of convexity.) *Direct proof, for convenience.* Let $x=0$, $\nu$ the outer normal of $D'$, $I(r)=\int_{\partial B_r\cap D'}u'^2$ and $E(r)=\int_{B_r\cap D'}|\nabla u'|^2=\int_{\partial B_r\cap D'}u'u'_r$. Since $u'=0$ on $\partial D'\cap B$, we have $I'=\frac{d-1}rI+2E$, and the Rellich identity gives for almost all $r$
+$$E'=\frac{d-2}rE+2\int_{\partial B_r\cap D'}u_r'^2+\frac1r\int_{\partial D'\cap B_r}(y\cdot\nu)|\partial_\nu u'|^2,\qquad y\cdot\nu\ge0 .$$
+By the Cauchy–Schwarz inequality $rE/I$ is nondecreasing. This is half of the derivative of $\log(r^{1-d}I)$ with respect to $\log r$, so $t\mapsto\log I(e^t)$ is convex. Finally $H(e^t)=\int_{-\infty}^0I(e^{t+a})e^{t+a}da$ is an integral of log-convex functions of $t$, hence log-convex.
 
 **(F4)** (Positive harmonic functions in Lipschitz domains.) Let $D$ be as in $(\mathbf G_{\tau,L})$ but with $\operatorname{Lip}g\le\Lambda$ arbitrary. There are $C=C(d,\Lambda)$ and $M=M(d)\ge4$ with the following properties. *Boundary Harnack principle:* if $\Lambda\le1$, $B(p,Mr)\subset B(p,L)$, $v_1,v_2\ge0$ are harmonic in $D\cap B(p,Mr)$, continuous up to $\partial D\cap B(p,Mr)$ and vanish there, $A=p+re_d$, $v_1(A)>0$, then $v_2(x)\,v_1(A)\le C\,v_1(x)\,v_2(A)$ for $x\in D\cap B(p,r)$. *Carleson estimate:* if $B(p,Cr)\subset B(p,L)$, $v>0$ is harmonic in $D\cap B(p,Cr)$ and vanishes continuously on $\partial D\cap B(p,Cr)$, then $\sup_{D\cap B(p,2r)}v\le C\,v(p+re_d)$.
 
@@ -156,6 +158,48 @@ where $\omega_f$ is the modulus of continuity of $\nabla f$. The function $\Phi(
 
 Let $p\in\partial\Omega\cap B_{1/4}\setminus\mathcal S(h)$. Then $h$ has no zero in $\Omega\cap B(p,r_1)$ for some $r_1>0$. For small $r_2>0$ the connected set $\{|y'-p'|<r_2,\,f(y')<y_d<f(y')+r_2\}$ lies in $\Omega\cap B(p,r_1)$. So $h$ has a constant sign there, say $h>0$. Let $\Lambda=\operatorname{Lip}f$ and $C=C(d,\Lambda)$. For all small $r$ (so small that $h>0$ in $\Omega\cap B(p,Cr)$) the Carleson estimate (F4) gives $h\le Ch(p+re_d)$ in $\Omega\cap B(p,2r)$, so $H_h(p,2r)\le Cr^dh(p+re_d)^2$. By Harnack's inequality $h\ge C^{-1}h(p+re_d)$ in a ball $B(p+\frac r2e_d,C^{-1}r)\subset\Omega\cap B(p,r)$, so $H_h(p,r)\ge C^{-1}r^dh(p+re_d)^2$. Hence $N_h(p,r)\le C$ for all small $r$, and $p\notin\mathcal B(h)$. So $\mathcal B(h)\subset\mathcal S(h)$, and Theorem 1 gives $\overline{\dim}_M\mathcal B(h)\le d-2$. $\square$
 
-## 9. Attempts to refute, special cases
+## 9. Special cases and attempts to refute
 
-(To be completed: numerical test of Proposition 4, sources, literature.)
+1. *Sharp and not trivial.* Half-space, $h=2x_1x_d$: $\mathcal S(h)=\{x_1=x_d=0\}\cap B_{1/4}$ has dimension exactly $d-2$. For $h=x_d$, or any positive $h$, $\mathcal S(h)=\emptyset$.
+2. *Flat boundary.* In the half-space $\mathcal S(h)$ is contained in the zero set of the real analytic function $\partial_dh(y',0)$. It is not identically zero (otherwise $h\equiv0$ by uniqueness for the Cauchy problem), so the dimension is at most $d-2$.
+3. *$d=2$.* A conformal map onto a half-disc turns $h$ into $\operatorname{Im}F$ with $F$ analytic, real on the axis. Zeros accumulate only at zeros of $F'$. So $\mathcal S(h)$ is finite, in agreement with the claim.
+4. *Large index at all boundary points of one scale.* $u=\sin(\Lambda y_1)\sinh(\Lambda y_d)$ has $N(w,r)\approx2\Lambda r$ at every boundary point $w$ if $\Lambda r$ is large. So "$N(w,1)\ge(1-\eta)N$" alone can hold on the whole ball, and the upper bound $N(w,R)\le(1+\eta)N$ in Proposition 4 is essential; it fails here. In Section 6 this upper bound is automatic, because $N^*(T)$ is the supremum at the scale $R\varrho_k$.
+5. *Constant large index on a $(d-2)$-plane.* $u=\operatorname{Im}(y_1+iy_d)^n$ has $N(w,r)=(2n+d)\log2$ for all $w$ with $w_1=w_d=0$ and all $r$. So the sets $E$ of Proposition 4 can have dimension $d-2$ for arbitrarily large $N$. This agrees with the claim ($\xi=e_1$).
+6. *A surrounded point with constant large index.* This would refute Proposition 4. The proof excludes it with a margin proportional to $N$, and the numerical test in Section 10 shows such a margin.
+7. *Constants.* In Propositions 5 and 6 the constants depend only on $d,c$. The possible circle ($N_a$ depends on $R_a$, and Proposition 6 needs $R$ large depending on $N_a$) is broken in Section 5: a larger $R$ with smaller $\eta,\tau_0$ implies the hypotheses for $R_a$.
+
+**Remarks.** *(One side or two sides.)* For bounded $N$ the proof gives more: $|\xi\cdot(w'-q')|\le c$ for all $w\in E$. For large $N$ I prove only the one-sided bound, which is what Lemma 7 needs.
+*(Quantitative form.)* The count in Section 6 gives, for $\operatorname{Lip}f\le\tau_*(d,\varepsilon)$ and $0<r\le\varrho_0(d,\varepsilon)$,
+$$\mathcal N(\mathcal S(h),r)\le C\,M_0^{\,C}\,r^{-(d-2+\varepsilon)},\qquad C=C(d,\varepsilon),\quad M_0=\sup_{w\in\mathcal S(h)}N_h(w,R\varrho_0).$$
+Indeed $M_1\le C$, $c^{-j_{k+1}}\le CM_0^{\,C}c^{-\vartheta(k+1)}$, and by (6.1), (6.2) $\log_2(2A_d)+(m+3)(d-2+\vartheta)\le m(d-2+\varepsilon)$.
+
+## 10. Numerical test of Proposition 4 (not part of the proof)
+
+Program: `code_blind_A/surrounded_point_test.py` (120 digits, exact translation formula for solid harmonics), output in `code_blind_A/surrounded_point_test_output.txt`. Half-space, $d=3$, $q=0$. If all points of $E$ had the constant index $\approx2n\log2$ on the scales from $1$ to $R$, then the mean of $H_u(w,1)$ over $w\in E$, divided by $H_u(0,R)$, would be about $R^{-2n}$. For harmonic $u$ of degree $\le n$, odd in $x_3$, I computed the minimum $Q_n$ of this quotient (a generalized eigenvalue problem) and $\delta_n=\frac1{2n}\log(R^{2n+3}Q_n)\ge0$.
+
+| $E$ | $R$ | $\delta_n$ |
+|---|---|---|
+| $\{0,\pm e_1\}$ (on a line) | 4 | $0.0000$ for $n=3,5,7,9,11$ |
+| $0$ and the vertices of a regular triangle of radius 1 | 4 | $0.317,\ 0.331,\ 0.328,\ 0.330,\ 0.318$ for $n=3,5,7,9,11$ |
+| $0$ and the circle of radius 1 | 4 | $0.357,\ 0.382,\ 0.393,\ 0.401,\ 0.404,\ 0.407$ for $n=6,10,14,20,26,32$ |
+| the same | 16 | $0.362,\ 0.391,\ 0.405,\ 0.418,\ 0.425,\ 0.431$ |
+| $0$ and the circle of radius $\frac12$ | 4 | $0.154,\ 0.184,\ 0.199,\ 0.213,\ 0.220,\ 0.225$ |
+| the same | 16 | $0.154,\ 0.185,\ 0.201,\ 0.216,\ 0.224,\ 0.230$ |
+
+For points on a line the constant index is possible. For a surrounded point the loss is a factor $e^{2n\delta_n}$ and in these tests $\delta_n$ stays bounded below, in agreement with Proposition 4.
+
+## 11. Sources and literature
+
+**Imported theorems, checked in the sources.**
+- (F3): I. Kukavica, K. Nyström, *Unique continuation on the boundary for Dini domains*, Proc. Amer. Math. Soc. 126 (1998), 441–446. The original text was not accessible. I compared the statement with A. Logunov, E. Malinnikova, N. Nadirashvili, F. Nazarov, *The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions*, Geom. Funct. Anal. 31 (2021), 1219–1244, arXiv:2104.09012. There it is Lemma 3 in the arXiv version (not Lemma 2), with exactly the hypotheses used here. Lemma 2 above (almost monotone index) is also known: it is Lemma 4 there, with the same proof.
+- (F4): D. De Silva, O. Savin, *A short proof of boundary Harnack principle*, J. Differential Equations 269 (2020), 2419–2429, arXiv:1909.00062. Theorem 1.1: for a Lipschitz graph $\{x_d=g(x')\}$, $g(0)=0$, positive solutions in $\{|x'|<1,\,0<x_d-g(x')<1\}$ that vanish continuously on the graph and are equal to $1$ at $\frac12e_d$ have a quotient between $C^{-1}$ and $C$ in $\{|x'|<\frac12,\,0<x_d-g(x')<\frac12\}$, $C=C(d,\operatorname{Lip}g)$. Step 2 of the proof is the Carleson estimate. The forms in (F4) follow by scaling and Harnack chains; this is why (F4) contains the constant $M$.
+
+**The question.** J. M. Gallegos, Calc. Var. Partial Differential Equations 62 (2023), Paper 113, arXiv:2201.12307. Theorem 1.1: $\overline{\dim}_M\le d-1-\epsilon_1$ on compact subsets of the boundary part, for small Lipschitz constant and elliptic equations with Lipschitz coefficients; finite sets for $d=2$. "Further questions": "Is it true that $\dim_{\overline{\mathcal M}}\mathcal S'_\Sigma(u)\cap K$ is at most $d-2$ for any compact $K\subset\Sigma$ ($\epsilon_1\equiv1$)? What about the (slightly) easier case where $\Omega$ is a $C^1$ domain?" Theorem 1 answers the second question for harmonic functions. Theorem 2 gives $d-2+\varepsilon$ for the first one, with a Lipschitz constant that depends on $\varepsilon$.
+
+**Verdict on the literature (22 December 2026, 02:21–02:26 PT).** I found no published proof of Theorem 1, Theorem 2 or Proposition 4. Checked: arXiv listings (authors, titles, abstracts), the papers that cite Gallegos's paper, and three web searches. The question is repeated as open in Gallegos's thesis (repository date 2025). The survey of C. Kenig and Z. Zhao, *Interior and boundary unique continuation*, La Matematica 5 (2026), article 34, treats $C^1$-Dini domains and the non-Dini examples. For all $C^1$ domains it quotes only the theorem of X. Tolsa that the set where the normal derivative vanishes has $(d-1)$-dimensional measure zero. No search showed text from a copy of this project.
+
+**Correction of a side remark.** The statements file says that finiteness of the $(d-2)$-dimensional measure is "false in general, Kenig–Zhao". Their paper (Adv. Nonlinear Stud. 23 (2023), 20220058, arXiv:2212.01541, Theorem 1.2 and the remarks after it) constructs $C^1$ domains in which the density of harmonic measure vanishes on a set of infinite $(d-2)$-dimensional measure. This is the singular set $\{\nabla u=0\}$ of a *positive* harmonic function $u$. For positive $u$ the set $\mathcal S(u)$ of the present definition (zeros inside $\Omega$ at every scale) is empty. So these examples say nothing about the measure of $\mathcal S(h)$. Whether $\mathcal S(h)$ has locally finite $(d-2)$-dimensional measure in all $C^1$ domains, $d\ge3$, is not settled by them (for $d=2$ it is finite). For $C^{1,\mathrm{Dini}}$ domains the two sets agree (Gallegos, Proposition 1.9), and the quoted positive result of Kenig and Zhao applies.
+
+## 12. Audit
+
+Two helper readers, independent of each other, re-derived the text line by line without other sources: Sections 1–5 and Sections 2, 5–8. Result: no error and no gap. Their remarks were one-line repairs, all included above: in Lemma 1 the hypothesis $w\in B(p,L)$; in Section 4 the hypothesis $j\ge4$ and the reason why only one $a_k$ is not zero; in Section 6 the case $j<b$ and the bound for $H_h(w,2R\varrho_0)$; in Section 7 the existence of $\bar f$ on the whole disc; in Section 8 the range of $r$. The direct proof in (F3) and Sections 9–11 were added after the audit; the proofs in Sections 2–8 do not depend on them, since (F3) is quoted from the literature. (The first reader derived (F3) independently in the same way.) Their own numerical attempts to refute Lemmas 1–3, Lemma 7, the chain estimate (6.3) and Proposition 4 found no violation.

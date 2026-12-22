@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `jlm-critical-scale` (problem N076, α = 1)
 
-**SECOND VERSION (22 December 2026, PT; proofs checked completely, literature done, simulations still running).** Started 01:22 PT. Audited: `constructor_A.md`, md5 b0cc41b67fbfa517b70432cca1d2078a; in addition `constructor_A2.md` as it was at 01:43 PT, md5 abb1a201e325b2cd732048af78b3ca0c (Section 5). No `blind_*` file opened. Programs: `code_audit_A/`; they are evidence, not proof.
+Auditor A, 22 December 2026 (Pacific time), 01:22–02:28. Audited: `constructor_A.md`, md5 b0cc41b67fbfa517b70432cca1d2078a, and the addition `constructor_A2.md`, md5 1290dc60a2895d7004262f338092ea3d (Section 5). No `blind_*` file opened. Programs: `code_audit_A/`; they are evidence, not proof.
 
 ## 1. Verdicts
 
@@ -36,7 +36,7 @@ No gap was found. The proof is complete, uses only standard tools, and does not 
 
 **3.4. Independence at distance.** The potential log|F| is not local, but the proof never uses decay of correlations of log|F|. It uses F_Σ/F_{Σ′} = 1+F_{Σ∖Σ′}/F_{Σ′} and Var ≤ e^{−dist²}. The non-locality is hidden in small values of F_{Σ′}, and Lemma 3(iii) treats exactly these.
 
-**3.5. Lemma 3 (the main step).** The three scenarios for |D| ≥ m: (i) a large increment on the first i_0 ≈ m^{0.45} units, allowed in Lemma 2 because i_0² ≪ m; (iii) at least k ≈ m^{0.2} unit arcs at distance ≥ i_0 on which |F̂_{Σ′}| < e^{−bi²/4}; (iv) fewer such arcs, one of them with an increment ≥ m^{0.8}/8. In (iii) the points belong to nets N_i of size 2δ_i^{−5/4}, their joint density is ≤ C_1^{k′} because they lie in one residue class modulo s_1 and Lemma 1(b) applies, and the sum over all sets of k′ indices is bounded by (Σ_{i≥i_0}Cδ_i^{3/4})^{k′} ≤ e^{−cm^{0.9}k′}. The exponent 0.9+0.2 = 1.1 results. The gradient event {L_i > δ_i^{−1/4}} has to be excluded for *all* i ≥ i_0; it is, in (ii). No dependence on |γ′| or r enters anywhere. I tried to break the uniformity with long arcs, sectors of opening near 2π and near 8/r, and arcs that end at the cut of the plane: no failure.
+**3.5. Lemma 3 (the main step).** The three scenarios for |D| ≥ m: (i) a large increment on the first i_0 ≈ m^{0.45} units, allowed in Lemma 2 because i_0² ≪ m; (iii) at least k ≈ m^{0.2} unit arcs at distance ≥ i_0 on which |F̂_{Σ′}| < e^{−bi²/4}; (iv) fewer such arcs, one of them with an increment ≥ m^{0.8}/8. In (iii) the points belong to nets N_i of size 2δ_i^{−5/4}, their joint density is ≤ C_1^{k′} because they lie in one residue class modulo s_1 and Lemma 1(b) applies, and the sum over all sets of k′ indices is bounded by (Σ_{i≥i_0}Cδ_i^{3/4})^{k′} ≤ e^{−cm^{0.9}k′}. The exponent 0.9+0.2 = 1.1 results. The gradient event {L_i > δ_i^{−1/4}} has to be excluded for *all* i ≥ i_0; it is, in (ii). No dependence on |γ′| or r enters anywhere. I went through the estimates again for long arcs, for sectors of opening near 2π and near 8/r, and for arcs that end at the cut of the plane: no failure; in a simulation the law of D is the same for lengths 8, 16 and 32 (Section 7).
 
 **3.6. Lemma 5 (tree).** 𝓔 = ΣE_ν is an identity (induction over the tree). E_ν is a function of the noise in Σ_ν, and the sets Σ_ν of one level are disjoint. With q_j = Q2^{(n−1−j)/20} one has Σ1/q_j = 1 and Σ_j2^jq_j^{10} ≤ C2^n. Without the superlinear tail exponent this step would fail (for Hölder exponents q_j → ∞ one needs all exponential moments of the leak).
 
@@ -56,12 +56,12 @@ No gap was found. The proof is complete, uses only standard tools, and does not 
 *Section 9(a).* V_ℓ/(2p)−Cpq/ℓ ≤ … ≤ ½pV_ℓ+Cq/ℓ; v = c_1/2π; J ~ δ²/(4πv). *Lemma 8.* As in `jlm-constants-2`. *Proposition 9.* s_0 → δ²/4; ∫(2s−½y²)_+ = (16/3)s^{3/2}; log(√(2π)/(4√s)) < 0 for s ≥ 1, so no log r is lost (this is why the argument works at α = 1). *Proposition 10.* Entropy (2/3)(a²+2A)^{3/2}; ∫yω = e^{−a²/2}[1−(1+A)e^{−A}]; m_0 ≥ a−C/a (numerically a(a−m_0) decreases from 1.98 at a = 2 to 1.07 at a = 20); variance of the circular means ≤ max μ_k ≤ C(a)/r.
 *Section 12.* See F1, F2.
 
-## 5. The addition `constructor_A2.md` (md5 abb1a201e325b2cd732048af78b3ca0c, read completely)
+## 5. The addition `constructor_A2.md` (md5 1290dc60a2895d7004262f338092ea3d, read completely)
 
 **Theorem 4 (I(x) = min{h(Q) : e(Q) = x}, h the specific relative entropy with respect to white noise, e the mean flux): VALID.** Checked: the shifted basis e^{−ij Im y}φ_n(y−j) makes the magnetic translation a shift of the sequence (X_j), the remaining phase e^{ij Im z} is 1 on ℝ; superadditivity of relative entropy with respect to a product law; Lemma A (entropy inequality with λ → ∞, needs all exponential moments of the leak); H(R|P_T) ≤ Tg_T(2θ)−2Tg_T(θ); h(Q̄) ≤ T^{−1}H(R|P_T) by convexity and M/T+2 blocks; the computation of e(Q̄), where the leak and two arcs of length ≤ T are compared for every shift s; compactness of {h ≤ c}, continuity of e on it (equi-integrable densities), attainment; affinity of h and e, lower semicontinuity of Ĩ, second Legendre transform.
 **Theorem 5 (|p_1(θ)−T^{−1}log E e^{θΦ_T}| ≤ C(1+|θ|)^{11}T^{−1/11}): VALID.** So p_1, and with it I and J, is a computable function: all constants are effective. A shorter proof of the same rate for g_ℓ, without Theorem 4: take q = ℓ^{1/11} in (7.1), use that g_ℓ is convex, even, ≥ 0 and bounded on compact sets uniformly in ℓ, so that p^{−1}g_ℓ(pθ)−g_ℓ(θ) ≤ C_θ(p−1).
 **Proposition 11 (J ≤ J_G): VALID.** The claim for general s_1 is the proof of Proposition 10 word for word (s_1 is bounded above and below); the Lagrange condition and the two asymptotics recomputed (λ = 2√2 δ, J_G ~ 2√π δ²). Values of J_G are in `bounds.out`; for comparison I evaluated the lower bound that Lemma 8 gives (optimised): 13.8 ≤ J(4) ≤ 72.1, 229 ≤ J(8) ≤ 421, 940 ≤ J(12) ≤ 1289, with (2/3)δ³ = 42.7, 341, 1152.
-Section 5 of that file still had a placeholder for its table; I did not check numerical values there.
+The table in Section 5 of that file (θ ≤ 6) agrees with my own simulation (Section 7). The bound Θ(x) for the maximum point in the remark on computability is correct: a subgradient of an even convex function I ≥ 0 at x is at most I(|x|+1).
 
 ## 6. Supplement by the auditor (second reader needed): all scales between √r and r²
 
@@ -86,9 +86,16 @@ Let ℓ → ∞ (2πV_ℓ → 2πv = c_1), then p → 1: Λ^± = ½c_1y². As t�
 ## 7. Independent computations (evidence only)
 
 - `ring.c`, `run_ring.sh`: the tilted laws dQ_θ ∝ e^{θw}dP for the winding number w, sampled with local white noise (for the circle: w = n(r)−r² exactly; for the line: the stationary process with covariance e^{−(x−y)²/2} on a ring of length 2πr). By Theorem 2, E_θw/(2πr) must tend to p_1′(θ) on the circle for both signs of θ, with the value of the line.
-RINGTABLE
+
+  | θ | line, L = 2πr: r = 5, 10, 20 | circle r = 5: +θ / −θ | circle r = 10 | circle r = 20 |
+  |---|---|---|---|---|
+  | 2 | 0.1121, 0.1122, 0.1126 | 0.1165 / 0.1096 | 0.1137 / 0.1115 | 0.1128 / 0.1114 |
+  | 4 | 0.2024, 0.2018, 0.2022 | 0.2142 / 0.1925 | 0.2080 / 0.1983 | 0.2056 / 0.1992 |
+  | 6 | –, 0.2670, – | – | 0.2764 / 0.2578 | – |
+
+  (E_θw/(2πr) up to the sign; statistical errors 0.0003 to 0.0014.) The asymmetry between ±θ on the circle halves when r is doubled, and the mean of the two signs agrees with the line. This supports the passage from the circle to the line and the symmetry of J, and shows no finite-size effect beyond the statistical error. The values agree with the table in Section 5 of the addition (δ = 2πp_1′: 0.705 against 0.695 ± 0.006 at θ = 2, 1.270 against 1.27 ± 0.015 at θ = 4, 1.68 against 1.70 ± 0.03 at θ = 6). For θ ≥ 8 chains of this kind freeze (the winding number of a ring is an integer); I do not use them.
 - `leak.py`: the leak D of Lemma 3 for a strip of width L in the plane, with the explicit covariance.
-LEAKTABLE
+  Var D = 0.160, 0.158, 0.159 for L = 8, 16, 32; P(|D| > 1) = 0.032 each time. Under the tilt e^{λD} the mean of D is 0.39, 1.12, 1.67, 2.04, 2.26, 2.40, 2.52 for λ = 2, 4, 6, 9, 13, 18, 25 (L = 8), the same for L = 16 within 0.03. So the law of the leak does not depend on the length, and log E e^{λD} grows more slowly than λ²: the tail is much lighter than the exp(−cm^{1.1}) that is proved and needed.
 - `bounds.py`: numerical values of the explicit bounds of Section 9 and of J_G (see Section 5): lower bound ≤ (2/3)δ³ ≤ J_G for δ ≥ 3, and (J_G−(2/3)δ³)/(δ log δ) bounded.
 - Constants of the proof recomputed: 3π/log(4/3)+1 = 33.8; s_0 = 3 is admissible in Lemma 1(b); smallest eigenvalue of the covariance matrix at spacing 3 is 0.4998 against the bound 1/(8e) = 0.046; (x−2)_+² ≥ x²/2−4; c_1/2π = 0.0586436 = ζ(3/2)/(8π^{3/2}).
 
@@ -108,7 +115,7 @@ The question: "to show that for α ≤ 2 and for δ > 0 there exists the limit �
 
 ## 9. Novelty and literature (own search, 22 December 2026)
 
-*Searched:* arXiv (18 queries: large deviations of zeros of Gaussian analytic functions, disk counting statistics, full counting statistics, winding of Gaussian processes, increments of the argument, charge fluctuations, splittable fields, …), a citation index for the works citing Buckley–Sodin, Tsirelson 2008 and 2016, Buckley–Feldheim, Fenzl–Lambert (92 items; the works citing Nazarov–Sodin–Volberg and Ghosh–Nishry were checked for `jlm-constants-2` on 21 December), the DOI registry up to 22 December 2026 (18 items for "Gaussian entire function", three deposits of December 2026 read), web.
+*Searched:* arXiv (18 queries: large deviations of zeros of Gaussian analytic functions, disk counting statistics, full counting statistics, winding of Gaussian processes, increments of the argument, charge fluctuations, splittable fields, …), a citation index for the works citing Buckley–Sodin, Tsirelson 2008 and 2016, Buckley–Feldheim, Fenzl–Lambert (88 items; the works citing Nazarov–Sodin–Volberg and Ghosh–Nishry were checked for `jlm-constants-2` on 21 December), the DOI registry up to 22 December 2026 (18 items for "Gaussian entire function", abstracts of three deposits of December 2026 read), web.
 
 *What is known at speed "perimeter".*
 | Model | Result | Source |

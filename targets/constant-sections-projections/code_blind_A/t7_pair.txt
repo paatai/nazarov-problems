@@ -1,6 +1,13 @@
-d=3 amp=1 c=1e-05: z0=0.699885 t0=0.836591; max|psi|=2.97e-04 max|psi'|=5.86e-02; smallest radius of curvature K1 0.186 K2 0.186
-   residual max|J2-J1|/(1-z) along the iteration: 1.7e-13 4.0e-09 6.8e-03 nan nan nan
-   other grid: max|J2-J1|=6.4e-10;  with -psi: 6.4e-10;  with another flat function of the same size: 3.5e-09
-   brute force:      z        M(K1)            M(K2)-M(K1)   M(-psi)-M(K1)  M(other)-M(K1)   P(K2)-P(K1)
-               0.300  3.1169235879167   +0.00e+00     +0.00e+00      +0.00e+00       +0.00e+00
-               0.750  3.1277705018413   -1.27e-09     -1.27e-09      -6.75e-09       +0.00e+00
+d=3 amp=1 c=1e-06: z0=0.699885 t0=0.836591; max|psi|=2.97e-05, max|psi'|=5.85e-03, max|psi-first order|=0.0e+00; smallest radius of curvature K1 0.186 K2 0.186
+   residual max|J2-J1|/(1-z) along the Newton iteration: 2.5e-11 2.6e-11 2.0e-10
+   other grid, max|J-J1|: K2 6.2e-12, first order 6.2e-12, -psi 6.2e-12, other flat function 3.4e-10
+   brute force:  z      M(K1)        M(K)-M(K1) for K = K2, first order, -psi, other;     P(K2)-P(K1)
+               0.30  3.116923587917  +0.0e+00  +0.0e+00  +0.0e+00  +0.0e+00      +0.0e+00
+               0.72  3.127432153411  -1.4e-11  -1.4e-11  -1.4e-11  -7.2e-11      +0.0e+00
+               0.80  3.128281424130  -5.9e-12  -5.9e-12  -5.9e-12  -8.3e-10      +0.0e+00
+               0.90  3.129102414428  -1.9e-12  -1.9e-12  -2.0e-12  -2.6e-10      +0.0e+00
+d=3 amp=1 c=2e-06: z0=0.699885 t0=0.836591; max|psi|=5.33e-05, max|psi'|=1.47e-02, max|psi-first order|=1.4e-05; smallest radius of curvature K1 0.186 K2 0.186
+   residual max|J2-J1|/(1-z) along the Newton iteration: 1.0e-10 1.3e-11 2.4e-10
+   other grid, max|J-J1|: K2 2.3e-12, first order 2.5e-11, -psi 4.8e-11, other flat function 6.1e-10
+   brute force:  z      M(K1)        M(K)-M(K1) for K = K2, first order, -psi, other;     P(K2)-P(K1)
+               0.30  3.116923587917  +0.0e+00  +0.0e+00  +0.0e+00  +0.0e+00      +0.0e+00

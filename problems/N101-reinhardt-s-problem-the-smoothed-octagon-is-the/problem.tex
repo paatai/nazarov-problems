@@ -21,6 +21,7 @@
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
 \newtheorem*{problem*}{Problem}
+\newtheorem*{theorem*}{Theorem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newcommand{\R}{\mathbb{R}}
@@ -44,8 +45,10 @@ Reinhardt octagon} (Russian), Zap. Nauchn. Sem. Leningrad. Otdel. Mat. Inst. Ste
 English transl.: \emph{Reinhardt's problem of lattice packings of convex domains: local extremality of the Reinhardt octagon},
 J. Soviet Math. \textbf{43} (1988), no.~5, 2687--2693, DOI 10.1007/BF01727653; no arXiv version. Location: \S1, p.~104 (first
 paragraph and the Theorem) \cite{Naz86}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): yes, with the equality case; independent proofs of November 2026 by T.-A.~Vu-Le
+\cite{VL26}, L.~Schmutz \cite{Sch26} and F.~Xue \cite{Xue26}; the proof read by this project is the one of T.~C.~Hales
+\cite[Theorem~1]{Hal26}, which combines their ideas (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature; the proof in \cite{Hal26} was checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -109,6 +112,7 @@ Equivalently: minimize the area $|K|$ subject to $\Delta(K)=1$.
 \end{problem*}
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
 \item \textbf{Local extremality} \cite{Naz86}: there is $\varepsilon>0$ such that every centrally symmetric convex region
 $\mathfrak M$ with $\mathfrak M\subset(1+\varepsilon)\mathfrak M_0$ and $\Delta(\mathfrak M)=\Delta(\mathfrak M_0)=1$ satisfies
@@ -116,38 +120,88 @@ $\delta(\mathfrak M)\ge\delta(\mathfrak M_0)$, with equality only for affine ima
 \item \textbf{Optimal-control programme.} T.~C.~Hales reformulated the problem as an optimal control problem
 \cite{Hal11,Hal17}; Hales and Vajjha \cite{HV24} developed this theory in detail (preprint, 2024). Schmutz \cite[\S2.5]{Sch26} reports two
 points in \cite{HV24} that need correction: Theorem~8.3.1 is not correct as printed (he states a one-sided form, which suffices for its use),
-and the maximum principle has to be applied in the five-dimensional state space of \cite{Hal17}.
-\item \textbf{Claimed solutions (2026): claimed, unrefereed.}
- \begin{itemize}
- \item T.-A.~Vu-Le: a formal proof, accepted by a proof assistant, in a public code repository
- (\texttt{lean4-\allowbreak smoothed-\allowbreak octagon}), entered in a public registry of formal proofs on 9~November 2026 and also posted
- as a preprint (identifier 2611.01240 on a server that is not arXiv). Automated assistance is disclosed by the author; the repository says that no person
- has checked the proof. According to the project's
- openness check, which read the main formal statement, it bounds the density of every packing of the plane by congruent copies of
- a centrally symmetric convex body; for such bodies this is equivalent to the lattice statement, because packing density equals
- lattice packing density (L.~Fejes T\'oth \cite{FT50}, Rogers \cite{Rog51}; as Hales \cite[\S1]{Hal11} puts it, ``non-lattice
- packings of centrally symmetric convex domains in the plane cannot have greater density than'' the lattice packing density).
- \item F.~Xue \cite[Theorem~1.1]{Xue26} (arXiv, November 2026, about 430 pages) and L.~Schmutz \cite[Theorem~1.1]{Sch26} (Zenodo, November 2026;
- computer-assisted). Both state the conjecture with its equality case. Automated assistance is disclosed by the authors.
- \item T.~C.~Hales \cite{Hal26} (25~November 2026) combines ideas of the three proofs in a single, shorter argument. Automated assistance is
- disclosed by the author.
- \end{itemize}
-\item \textbf{Why UNCLEAR rather than SOLVED.} All these proofs are recent and unrefereed (one of them is formally
-verified); no refereed proof exists yet. If they are correct, the answer is
-$\min\delta_L=\delta_{\rm oct}\approx0.902414$, attained only by affine images of the smoothed octagon.
-\item \textbf{Most recent confirmation of openness:} not applicable (the problem is claimed solved).
+and the maximum principle has to be applied in the five-dimensional state space of \cite{Hal17}. Our readings confirm both points; the
+proof below uses the corrected forms.
 \end{itemize}
 
+\subsection*{The solution}
+\begin{theorem*}[Vu-Le \cite{VL26}; Schmutz \cite{Sch26}; Xue \cite{Xue26}, independently; proof read here: Hales {\cite[Theorem~1]{Hal26}}]
+Every centrally symmetric convex body $K\subset\R^2$ satisfies
+\[
+\delta_L(K)\ \ge\ \delta_{\rm oct}=\frac{8-4\sqrt2-\ln2}{2\sqrt2-1},
+\]
+with equality exactly for the invertible affine images of the smoothed octagon.
+\end{theorem*}
+\noindent So the answer to the question is yes. In \cite{Hal26} the theorem is stated for the largest density $\delta(K)$ of a packing by
+congruent copies of $K$. The proof bounds $|K|/(4\Delta(K))=\delta_L(K)$, and $\delta(K)=\delta_L(K)$ for centrally symmetric $K$ by
+L.~Fejes T\'oth \cite[Theorem~1 and p.~63]{FT50} (for packings by translates see also Rogers \cite{Rog51}).
+
+\smallskip
+\noindent\emph{Credits.} Three proofs were announced independently in November 2026.
+\begin{itemize}
+\item T.-A.~Vu-Le \cite{VL26} (public registry of formal proofs, 9~November 2026): a formal proof, accepted by a proof assistant. The
+repository says that no person has checked it.
+\item L.~Schmutz \cite[Theorem~1.1]{Sch26} (16~November 2026) and F.~Xue \cite[Theorem~1.1]{Xue26} (16~November 2026, version~2 of
+22~November, 430 pages): computer-assisted proofs.
+\item T.~C.~Hales \cite{Hal26} (25~November 2026, 39 pages) combines ideas of these three proofs in one shorter argument. According to
+its introduction, the five-dimensional form of the maximum principle and the one-sided edge argument are from \cite{Sch26}; the description
+by closed walks, the area formula, the quadratic form and the choice of the least margin are from \cite{VL26}; the bound for the
+determinant of the form and the comparison of all closed chains of four arcs are in \cite{VL26} and \cite{Xue26}; the cost bounds of
+\cite{Xue26} influenced the local comparisons.
+\end{itemize}
+All four texts are unrefereed, and automated assistance is disclosed by the authors. \emph{This project has read only the proof in
+\cite{Hal26}, with the results that it quotes;} the proofs in \cite{VL26,Sch26,Xue26} were not checked by us.
+
+\smallskip
+\noindent\emph{Outline of the proof in \cite{Hal26}.}
+\begin{itemize}
+\item[(1)] \emph{Reduction} \cite{Hal11,Hal17,HV24}. Let $K$ be a minimizer with $\Delta(K)=\sqrt3/2$. Every boundary point is a vertex of an
+inscribed hexagon $\pm u,\pm v,\pm(v-u)$ with $\det(u,v)=\Delta(K)$, and $\partial K$ is $C^{1,1}$. So the hexagon moves around $\partial K$:
+its vertices are $g(t)s_r$, where $s_r$ are the sixth roots of unity, $g(t)\in SL_2(\R)$, $\dot g=gX$, $\det X=1$, $g(0)=I$, and
+$g(t_f)=R$ is the rotation by $\pi/3$. The state $X$ is a point of an ideal triangle in the hyperbolic plane. If $p_i$ is twice the hyperbolic sine of
+its distance to side $i$, then $|K|=\frac{\sqrt3}2\int_0^{t_f}(p_0+p_1+p_2)\,dt$. The control says how the curvature is divided among
+the three pairs of opposite vertices. Conversely, every such motion with area below $\pi$ comes from a body with $\Delta=\sqrt3/2$.
+\item[(2)] \emph{Finitely many arcs.} By the maximum principle, and by a comparison argument while the control stays in an edge of its triangle, the control
+of a minimizer takes only the three extreme values and switches finitely often; the only state where this could fail forces $|K|\ge\pi$, which is more than the area $3.12605\ldots$ of the octagon. So $\partial K$
+consists of segments and hyperbolic arcs, and $K$ is described by a closed walk $i_0\to i_1\to\cdots$ on $\Z/3$ with steps $\pm1$ and by
+the values $p[k]=p_{i_k}$, which are constant along the arcs.
+\item[(3)] \emph{A quadratic form.} The conserved momentum is a quadratic form $S$ on the plane. The maximum principle gives inequalities for its
+values on the edge directions and one linear equation at each arc. They imply that $S$ is positive definite and that the steps $-1$ occur in
+pairs.
+\item[(4)] \emph{Two global bounds.} $|K|\le3.12605\ldots$ gives $\det S<0.1839$. The tangent turns by $2\pi$ along $\partial K$; so for a walk with $N$ steps $+1$
+and no step $-1$ the angles between consecutive edges, measured in the metric $S$, add up to $(N-1)\pi/3$.
+\item[(5)] \emph{Steps in both directions are impossible.} At an arc with the least $p[k]$ the inequalities force a second arc of the same kind
+after exactly two others, and the equation there contradicts the bound for $\det S$. The last step is a finite computation in a box of
+dimension five.
+\item[(6)] \emph{Only steps $+1$.} Two consecutive angles add up to less than $4\pi/7$. So $N<7$; since $N\equiv1$ modulo $3$ and $N\ne1$, one gets $N=4$.
+\item[(7)] \emph{Four arcs.} The closed chains form a family with one parameter, and the area is strictly minimal at the smoothed octagon.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The paper \cite{Hal26} is an unrefereed preprint; its page says that some parts of the text, but not
+all, have been checked and understood by a human. It contains a complete proof that can be read without a computer, except for a few finite
+computations. The proof was checked independently twice by this project, line by line, and no gap was found
+(\texttt{catalog/recheck/deep\_check\_N101\_A.md}, \texttt{catalog/recheck/deep\_check\_N101\_B.md}). Every finite computation was repeated
+twice with other programs, in exact or interval arithmetic. Some results that \cite{Hal26} quotes are only sketched, or stated without
+explicit constants, in the quoted preprints: the properties of a minimizer in~(1), the bound $p_i\ge2/15$ used in~(5), the critical determinant of a body
+obtained from a motion, and the maximum principle with the periodic end condition. The two reports contain complete proofs of them. The status does not rest on the
+formal proof \cite{VL26}. No objection to \cite{Hal26} and no later version were found (22~December 2026). The status should be
+revisited if a critique appears.
+
+\smallskip
+\noindent\emph{What remains open:} nothing of the question.
+
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature. The contribution of this project is the two independent checks
+of the proof in \cite{Hal26}, with complete proofs of the quoted results that are only sketched in their sources.
 
 \begin{thebibliography}{Hal11}
 \bibitem[FT50]{FT50} L.~Fejes T\'oth, \emph{Some packing and covering theorems}, Acta Sci. Math. (Szeged) \textbf{12} (1950), Pars A,
 62--67.
 \bibitem[Hal11]{Hal11} T.~C.~Hales, \emph{On the Reinhardt conjecture}, Vietnam J. Math. \textbf{39} (2011), no.~3, 287--307; arXiv:1103.4518.
 \bibitem[Hal17]{Hal17} T.~C.~Hales, \emph{The Reinhardt conjecture as an optimal control problem}, arXiv:1703.01352 (2017).
-\bibitem[Hal26]{Hal26} T.~C.~Hales, \emph{Streamlining three recent proofs of the Reinhardt conjecture}, Hexagon 2611.01057v1 (25~November 2026),
-\url{https://hexagonmath.org/2611.01057v1}.
+\bibitem[Hal26]{Hal26} T.~C.~Hales, \emph{Streamlining three recent proofs of the Reinhardt conjecture}, preprint 2611.01057v1 (version~1,
+25~November 2026; not on arXiv), \url{https://hexagonmath.org/2611.01057v1}.
 \bibitem[HV24]{HV24} T.~C.~Hales, K.~Vajjha, \emph{Packings of smoothed polygons}, arXiv:2405.04331 (2024).
 \bibitem[Naz86]{Naz86} F.~L.~Nazarov, \emph{On the Reinhardt problem of lattice packings of convex regions. Local extremality of the
 Reinhardt octagon}, Zap. Nauchn. Sem. LOMI \textbf{151} (1986), 104--114 (Russian); English transl. in J. Soviet Math.
@@ -156,7 +210,12 @@ Reinhardt octagon}, Zap. Nauchn. Sem. LOMI \textbf{151} (1986), 104--114 (Russia
 besondere Art konvexer Kurven}, Abh. Math. Sem. Univ. Hamburg \textbf{10} (1934), 216--230, DOI 10.1007/BF02940676.
 \bibitem[Rog51]{Rog51} C.~A.~Rogers, \emph{The closest packing of convex two-dimensional domains}, Acta Math. \textbf{86} (1951),
 309--321, DOI 10.1007/BF02392671.
-\bibitem[Sch26]{Sch26} L.~Schmutz, \emph{A proof of the Reinhardt conjecture}, preprint (2026), Zenodo, DOI 10.5281/zenodo.24268922.
-\bibitem[Xue26]{Xue26} F.~Xue, \emph{A proof of the Reinhardt conjecture}, arXiv:2611.21470 (2026).
+\bibitem[Sch26]{Sch26} L.~Schmutz, \emph{A proof of the Reinhardt conjecture}, preprint, version~1.0 (16~November 2026), Zenodo, DOI
+10.5281/zenodo.24268922.
+\bibitem[VL26]{VL26} T.-A.~Vu-Le, \emph{A proof of the Reinhardt conjecture}, formal proof in the public code repository
+\texttt{lean4-smoothed-octagon}, entered in a public registry of formal proofs on 9~November 2026; also preprint 2611.01240 (not on arXiv),
+\url{https://aixiv.online/abs/2611.01240}.
+\bibitem[Xue26]{Xue26} F.~Xue, \emph{A proof of the Reinhardt conjecture}, arXiv:2611.21470 (version~1, 16~November 2026; version~2,
+22~November 2026).
 \end{thebibliography}
 \end{document}

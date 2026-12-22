@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # N138 at the critical length: hostile audit A
 
-- Audited: `constructor_A.md`, md5 `5a90e1890826f518d6e17c2c7e096356` (Theorem 1, Corollaries 1-3, Propositions 2-4), and `constructor_A2.md`, md5 `c6600f71e4a0b390504c5cbb30a01491`
-  (Theorems 2-4, Propositions 5, 6; added to the task at 02:15 PT).
-- Work done 01:20-03:10 PT, Tuesday 22 December 2026. No `blind_*` file of the target was opened before this report was finished. One line about the outcome of the blind reconstruction reached
+- Audited: `constructor_A.md`, md5 `5a90e1890826f518d6e17c2c7e096356` (Theorem 1, Corollaries 1-3, Propositions 2-4), and `constructor_A2.md`, md5 `3f5d3ff121896d91c6cd0200e65cef79`
+  (version of 02:22 PT; Theorems 2-5, Propositions 5, 6; added to the task at 02:15 PT). The preceding version of that file (02:09 PT, md5 `c6600f71e4a0b390504c5cbb30a01491`, without Theorem 5) was read completely too.
+- Work done 01:20-02:35 PT, Tuesday 22 December 2026. No `blind_*` file of the target was opened before this report was finished. One line about the outcome of the blind reconstruction reached
   me by message (that it is positive, and that it has a constant of the form c_0 L cos α without separation); Section 4 below was found independently of its text, but not of that line.
 - Code: `code_audit_A/` (own code). Third-party papers were read in /tmp only.
 
@@ -19,9 +19,10 @@ Curated by Paata Ivanisvili
 | A, Proposition 4 (the condition fails for a_j ~ (-1)^j on {1,…,N}) | **VALID** |
 | A2, Theorem 2 (centres and directions changing from scale to scale) | **VALID** |
 | A2, Theorem 3 (one centre anywhere in the closed interval, weights by frequency) | **VALID** |
-    20|| A2, Theorem 4 (bounded gaps, one special centre) | **VALID WITH FIXES** (one constant, F6) |
-| A2, Propositions 5, 6 (real coefficients) | **VALID** (F8: take best constants) |
-| texts: status lines, §5 and §8 of A | **VALID WITH FIXES** (F1-F5: wording) |
+    20|| A2, Theorem 5 (superposed centres; contains Theorem 2) | **VALID** |
+| A2, Theorem 4 (bounded gaps, one special centre) | **VALID** (in the version of 02:09 PT one constant was wrong; corrected in the final version) |
+| A2, Propositions 5, 6 (real coefficients) | **VALID** |
+| texts: status lines, §5 and §8 of A | **VALID WITH FIXES** (F1-F5: wording only) |
 | what it settles | the printed question for coefficients in a common half-plane, in particular a_j = 1. **N138 stays partial:** the question is printed for all a_j ∈ C |
 | novelty | new as far as I can tell; a small step beyond Nazarov's argument (one change) |
 
@@ -57,15 +58,16 @@ used correctly.
 
 ## 3. Proof check of constructor_A2.md
 
-    60|**Theorem 2.** The windows φ_i = φ(· - τ_i), supp φ ⊂ [-ρ,ρ], stay in I. A_m = Σ_i|f_{m,i}| ≤ 1 and ‖A_m‖ ≤ (2K)^{1/2}2^{-m/2} (Cauchy-Schwarz over ≤ K pieces); the completion is applied to A_m, so |F| ≤ 2A/ε. The factor
-of the term j in a_kM_k is e^{i(θ_k-ϑ_{i(j)})}e(λ_k(τ_{i(j)}-τ_{i(k)})), which is e^{i(θ_k-ϑ_{i(k)})} on the same interval: (2.1) is right. Mismatch terms: for each b at most d pairs at distance d straddle b; the three partial sums are
-≤ C_1/b, 2C_1/b, 6B'/b; at most K numbers b lie in each dyadic block, so ΣΣ ≤ 2K(3C_1+6B'). They are absorbed by Ingham's inequality max|a_k| ≤ 2∫_I|f| for 1-separated frequencies on an interval of length 1
-(Ingham 1950; quoted as Theorem 1.4 in arXiv:2409.07093, constant 1/2 at the critical length). Correct. This is where the length 1 enters.
+    60|**Theorems 5 and 2.** Φ_{m,i} = (φf_{m,i})*μ_i vanishes outside I because supp φ ⊂ [-ρ,ρ] and supp μ_i ⊂ [-1/2+ρ,1/2-ρ]. |Σ_iΦ_{m,i}| ≤ AM·A_m and A_m ≤ Σ_{J_m}1/j ≤ 1. (2.1): Selberg on the translated interval I - τ of length 1, Minkowski in τ,
+Cauchy-Schwarz over at most K pieces; correct. The completion is applied to A_m, so (2.2), (2.3) follow as in the first report. (2.4) is Fubini plus the substitution t = s + τ; correct for every real y, in particular y = λ_k + s, where only |μ̌_i| ≤ M is
+used. (2.5): the terms with i(j) = i(k) carry the common factor μ̌_{i(k)}(λ_k), so they add up to μ̌_{i(k)}(λ_k)X_k with X_k ≥ 1/k real; correct. (2.6): recomputed, D = 16KAκ + √(20K)κ²B. (2.7): for each b at most d pairs at distance d straddle b; the three
+partial sums are ≤ C_1/b, 2C_1/b, 6B'/b; at most K of the numbers b lie in a dyadic block, so ΣΣ ≤ 2K(3C_1+6B'). These terms are absorbed by Ingham's inequality max|a_k| ≤ 2∫_I|f| for 1-separated frequencies on an interval of length 1 (Ingham 1950;
+quoted as Theorem 1.4 in arXiv:2409.07093, constant 1/2 at the critical length). This is where separation and the length 1 enter. The conclusion follows with ε = min{1, c₀cos α/(2MD)}. Theorem 2 is μ_i = δ_{τ_i}. The example δ_τ + δ_{-τ} is right.
 
-**Theorem 3.** Both signs of τ checked: T̂(λ) = e(λτ)(1 - ∫χ'(±s)e(λs)ds)/λ, |r| ≤ min(1, C_1/λ), |T̂(0)| ≤ π. At most R + 1 indices j ≥ 2 have λ_j - λ_1 < R. Correct, also at τ = ±1/2.
+**Theorem 3.** Both signs of τ checked: T̂(λ) = e(λτ)(1 - ∫χ'(±s)e(λs)ds)/λ, |r| ≤ min(1, C_χ/λ), |T̂(0)| ≤ π. At most R + 1 indices j ≥ 2 have λ_j - λ_1 < R. Correct, also at τ = ±1/2.
 
-**Theorem 4.** Interior k ≥ 2: C_0cos α/2 - 4 = 4. Special k with λ_k ≥ R: cos α/(2G) - cos α/(8G) ≥ cos α/(4G). The mismatch sums of interior and special k are two parts of one sum over pairs, so C_0C_R once is enough.
-    70|The last display adds "4 max|a_k|" for the remaining indices on the left; it should be c_1Σ_{remaining}1/k ≤ 4(R+2) (F6). Harmless: C may be enlarged.
+**Theorem 4.** Interior k ≥ 2: C_0c₀cos α/2 - 4 = 4. Special k with λ_k ≥ R: cos α/(2G) - cos α/(8G) ≥ cos α/(4G). For special k all terms of (2.5) come from other intervals, so |R_k| is part of the sum (2.7); the sums over interior and special k are two parts of
+one sum over pairs, so C_0MC_R once is enough. The remaining at most R + 2 indices cost (C + c_1(R+2))max|a_k|. Correct. The shift to λ_1 = 0 multiplies μ_i by a unimodular function and does not change the hypotheses.
 
 **Proposition 5.** |g| is even because the v_j are real; the two reflected intervals cover [-1/2-|τ|, 1/2+|τ|] for |τ| ≤ 1/2. Correct.
 
@@ -110,7 +112,12 @@ c_0(L-2|τ|)cos α. (4) The argument says nothing for coefficients of both signs
   frequencies removed the two sides agree to 1e-17 (tested for L = 1, growing gaps).
 - `transfer_check.py` (B), `unseparated_check.py`: the dual function of Section 4: (ρ(n)+1)|E(n)| ≤ 0.18 (bound 1.37 at ε = 0.1), Σ_nφ̂(λ_j-n)/(ρ(n)+1) ≤ 2.3/r (bound 4.82/r), k·Re∫e(λ_kt)Fφ ≥ 0.42; ratios for clustered, repeated
   and random frequencies without separation ≥ 0.51.
-- `try_to_violate.py`: SEARCH RESULTS PENDING.
+- `try_to_violate.py`, attempt to violate Theorem 1 (R = ∫_{I_L}|f| / Σ|a_j|/j). (1) a_j = 1, six families, L = 1, 0.5, 0.1, N = 16,…,1024: R/L ≥ 0.359, slowly decreasing for dilations with step just below 2/L (the limit is 2/π² there).
+  (2) a_j ≥ 0, minimized over the coefficients and all gaps ≥ 1: min R/L = 0.715, 0.536, 0.427, 0.359, 0.315, 0.286 for N = 2, 4, 8, 16, 32, 64, the same for L = 1, 0.5, 0.2 up to 2 %: the separation constraint is inactive and the
+  problem is scale invariant, as Theorem 1⁺ predicts. (3) |arg a_j| ≤ 1.2: min R/(L cos α) ≥ 0.68. (4) Control: for α = π/2 and L = 1/2, a_j = (-1)^{j-1}binom(n,j-1), λ_j = j gives R = 7e-2, 2e-2, 1e-3, 5e-6 for n = 4, 8, 16, 32.
+  So for L < 1 the half-plane condition cannot be dropped: |f| = (2|sin πt|)^n there, exponentially small against Σ|a_j|/j. No violation found.
+- `a2_check.py`, attempt to violate Theorems 2, 3, 5 and Proposition 5 (minimization over moduli and gaps, N = 8, 16, 32, 64; opposite directions on consecutive dyadic blocks, centre 1/2, signs of cos(2πλτ), real coefficients): all ratios
+  ≥ 0.39. These are local minima only (for real coefficients the starts with random signs end above the value 0.29 of nonnegative coefficients at N = 64). No violation found.
 
 ## 6. What the result says about the printed question
    120|
@@ -128,7 +135,7 @@ Borwein-Erdélyi 1997 (sums on short arcs: bounds exp(-c/length), no log N), arX
 intervals, Hudson-Leckband, Ingham at the critical length. Hudson-Leckband concerns the mean over long intervals. The papers of 2023-2025 state T = 1 as open and do not single out nonnegative coefficients. Classical relatives: for nonnegative
 coefficients and weights by frequency the statement is elementary (Proposition 2; compare the integrability theorems for sine series with b_n ≥ 0). I found neither Theorem 1 nor Corollary 1.
 
-Verdict: **new as far as I can tell**; the step beyond Nazarov is small and should be described as such: his construction (after McGehee-Pigno-Smith) with a window of positive type. A2: Theorem 2 new as far as I can tell; Theorem 3 and
+Verdict: **new as far as I can tell**; the step beyond Nazarov is small and should be described as such: his construction (after McGehee-Pigno-Smith) with a window of positive type. A2: Theorems 2 and 5 new as far as I can tell (same method); Theorem 3 and
 Propositions 5, 6 are elementary.
 
 ## 8. Fixes
@@ -138,10 +145,8 @@ F2. (A, §8) Delete "(Constructor A of the second 24-hour run; audit pending.)".
 F3. (A, §8) "which forces Δ > 1": write "this is the step where he uses Δ > 1".
 F4. (A, §5) "The critical length matters only for other phases": heuristic; write "for these coefficients the length plays no role".
 F5. (A, §5, Open) Replace the description of the open cases by Proposition 6 of A2: the open case is that of real coefficients of both signs.
-F6. (A2, §4, last display) Replace 4 max_k|a_k| by 4(R+2) max_k|a_k| (or absorb it in C).
-F7. (A2, §2) "exactly d pairs": "at most d pairs"; the Q_i are nonempty; the letter C_R is used for two different constants ((2.2) and Proposition 6).
-F8. (A2, Proposition 5) c_N(Δ) should be the best constants, so that they are non-decreasing in Δ.
-F9. (optional) State Theorem 1 in the form of Section 4; replace 1/2 by 2/π in Proposition 6.
+F6. (A2) "exactly d pairs": "at most d pairs"; the Q_i are nonempty; the letter C_R is used for two different constants ((2.7) and Proposition 6).
+F7. (optional) State Theorem 1 in the form of Section 4; replace 1/2 by 2/π in Proposition 6.
 
    150|All fixes are minor; none touches a proof.
 
@@ -173,4 +178,4 @@ weighted matrix diagonally dominant, and this is where he uses Δ > 1." Novelty:
 > *Reduction.* Let C_R be the best constant for real coefficients at Δ = 1. Then (2/π)C_R ≤ C(1) ≤ C_R. So the open case is that of real coefficients of both signs.
 > *Linear phases.* If a_j = ω v_je^{-2πiλ_jτ} with v_j ∈ R of any sign, |ω| = 1 and 0 < |τ| ≤ 1/2, the inequality holds at Δ = 1 with the constant c(1+2|τ|)/2, where c(Δ) is the best constant for the length Δ > 1.
 
-Theorems 2-4 of A2 as stated there. Not acceptable: "solves Nazarov's question", "the Littlewood part of Nazarov's question", "solved".
+Theorems 2-5 of A2 as stated there. Not acceptable: "solves Nazarov's question", "the Littlewood part of Nazarov's question", "solved".

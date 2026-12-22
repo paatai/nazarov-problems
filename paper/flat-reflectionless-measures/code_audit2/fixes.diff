@@ -1,0 +1,125 @@
+--- a/main.tex
++++ b/main.tex
+@@ -42,7 +42,7 @@
+ \keywords{Reflectionless measure, Riesz transform, Ahlfors--David regular measure, uniform rectifiability, flat measure, improvement of flatness, strong maximum principle, stationary harmonic function, frequency function}
+ 
+ \begin{abstract}
+-A measure $\mu$ on $\R^d$ is reflectionless for the $n$-dimensional Riesz transform if, in a weak and renormalized sense, the Riesz transform of $\mu$ is constant on the support of $\mu$. We prove that every $(d-1)$-dimensional Ahlfors--David regular reflectionless measure on $\R^d$ is a constant multiple of the Hausdorff measure on a hyperplane. This answers a question of Jaye and Nazarov in codimension one. By their work it gives a new proof of the theorem of Nazarov, Tolsa and Volberg that an Ahlfors--David regular measure of codimension one with bounded Riesz transform is uniformly rectifiable. The proof uses only classical potential theory. The main point is that the squared length of the renormalized Riesz transform extends to a subharmonic function across the support, outside a closed set that is negligible and does not separate the space. In every codimension we show that an Ahlfors--David regular reflectionless measure is flat as soon as one of its blow-downs is close to an $n$-plane. We also classify the potentials that attain their infimum on the support, without any lower bound for the measure.
++A measure $\mu$ on $\R^d$ is reflectionless for the $n$-dimensional Riesz transform if, in a weak and renormalized sense, the Riesz transform of $\mu$ is constant on the support of $\mu$. We prove that every $(d-1)$-dimensional Ahlfors--David regular reflectionless measure on $\R^d$ is a constant multiple of the Hausdorff measure on a hyperplane. This answers a question of Jaye and Nazarov in codimension one. By their work it gives a new proof of the theorem of Nazarov, Tolsa and Volberg that an Ahlfors--David regular measure of codimension one with bounded Riesz transform is uniformly rectifiable. The proof uses classical potential theory and an improvement of flatness by compactness. The main point is that the squared length of the renormalized Riesz transform extends to a subharmonic function across the support, outside a closed set that is negligible and does not separate the space. In every codimension we show that an Ahlfors--David regular reflectionless measure is flat as soon as one of its blow-downs is close to an $n$-plane. We also classify the potentials that attain their infimum on the support, without any lower bound for the measure.
+ \end{abstract}
+ 
+ \maketitle
+@@ -54,11 +54,11 @@
+ \[
+ K(x)=\frac{x}{|x|^{n+1}}\qquad(x\in\R^d\setminus\{0\}).
+ \]
+-In this paper a \emph{measure} is a nonnegative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is the open ball with centre $x$ and radius $r$; we write $B_r=B(0,r)$. A measure $\mu$ is \emph{$n$-Ahlfors--David regular}, or \emph{$n$-AD-regular}, if there are constants $0<c_0\le C_0<\infty$ with
++In this paper a \emph{measure} is a nonnegative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is the open ball with centre $x$ and radius $r$; we write $B_r=B(0,r)$. A measure $\mu\ne0$ is \emph{$n$-Ahlfors--David regular}, or \emph{$n$-AD-regular}, if there are constants $0<c_0\le C_0<\infty$ with
+ \begin{equation}\label{eq:AD}
+ c_0r^n\le\mu(B(x,r))\le C_0r^n\qquad\text{for all }x\in\supp\mu\text{ and all }r>0.
+ \end{equation}
+-Since all $r>0$ are allowed, such a measure is not zero and its support is unbounded.
++Since all $r>0$ are allowed, the support of such a measure is unbounded.
+ 
+ Let $\mu$ be $n$-AD-regular, and let $f$ be a real-valued Lipschitz function on $\R^d$ with compact support and $\int f\,d\mu=0$. Choose $N$ with $\supp f\subset B_{N/2}$ and put
+ \begin{equation}\label{eq:pairing}
+@@ -116,13 +116,13 @@
+ Theorem~\ref{th:inf} does not assume any lower bound for $\mu$. We do not claim that reflectionless measures without a lower bound have stationary potentials.
+ 
+ \subsection{What was known}\label{ss:known}
+-For $d=2$ Theorem~\ref{th:main} is due to Jaye and Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, who also assume that the Cauchy transform is bounded in $L^2(\mu)$; they used it for a new proof of the theorem of Mattila, Melnikov and Verdera. For $2\le n\le d-1$ the question was open. In his survey for the International Congress of 2026, Tolsa writes that it is not known whether the reflectionless measures are flat ``even in the $n$-Ahlfors regular case with $n=d-1$'', and he states the question for measures with $\mu(B(x,r))\le Cr^n$ \cite[Question~4.10]{Tol26}; see also \cite[Section~1]{Tol25}. For $d\ge3$ Theorem~\ref{th:main} is new as far as we know.
++For $d=2$ Theorem~\ref{th:main} is due to Jaye and Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, who also assume that the Cauchy transform is bounded in $L^2(\mu)$; they used it for a new proof of the theorem of Mattila, Melnikov and Verdera. For $n=1$ and every $d$ Tolsa \cite[after Question~4.10]{Tol26} records the question as answered by \cite{JN14}; the proof in \cite{JN14} is written for the plane. For $2\le n\le d-1$ the question was open. In his survey for the International Congress of 2026, Tolsa writes that it is not known whether the reflectionless measures are flat ``even in the $n$-Ahlfors regular case with $n=d-1$'', and he states the question for measures with $\mu(B(x,r))\le Cr^n$ \cite[Question~4.10]{Tol26}; see also \cite[Section~1]{Tol25}. For $d\ge3$ Theorem~\ref{th:main} is new as far as we know.
+ 
+-Chen, Liu and Liu \cite{CLL26} (unrefereed preprint) proved, for every $n$, that a reflectionless measure is flat if it coincides with a flat measure outside a ball, or if it is carried by a Lipschitz graph whose height $v$ has finite energy $\iint|v(x)-v(y)|^2|x-y|^{-n-1}\,d\mu(x)\,d\mu(y)$ and whose density is an $L^2$ perturbation of a constant. They do not assume the lower bound in \eqref{eq:AD} at small scales. For AD-regular measures these statements follow from Theorem~\ref{th:blowdown}, because $E(x_0,R)\to0$ as $R\to\infty$; in the second case $E(x_0,R)^2\le CR^{-2n-2}\iint_{B(x_0,R)^2}|v(x)-v(y)|^2\,d\mu\,d\mu\le C'R^{-n-1}$.
++Chen, Liu and Liu \cite{CLL26} (unrefereed preprint) proved, for every $n$, that a reflectionless measure is flat if it coincides with a flat measure outside a ball, or if it is carried by a Lipschitz graph whose height $v$ has finite energy $\iint|v(x)-v(y)|^2|x-y|^{-n-1}\,d\mu(x)\,d\mu(y)$ and whose density is an $L^2$ perturbation of a constant. In the first case they do not assume the lower bound in \eqref{eq:AD} at small scales. For AD-regular measures these statements follow from Theorem~\ref{th:blowdown}, because $E(x_0,R)\to0$ as $R\to\infty$; in the second case $E(x_0,R)^2\le CR^{-2n-2}\iint_{B(x_0,R)^2}|v(x)-v(y)|^2\,d\mu\,d\mu\le C'R^{-n-1}$.
+ 
+ The mechanism behind Theorem~\ref{th:blowdown}, an improvement of flatness by compactness for the heights over a plane, is not new. For measures whose Riesz transform has small oscillation it is in the preprint \cite[Proposition~6.3 and Theorem~6.4]{UR26}; the case of measures on an $n$-plane (our Lemma~\ref{le:planar}) is \cite[Lemma~3.3]{UR26}. We give complete proofs, which are short for reflectionless measures. A factor that allows the flatness to grow slowly at large scales, as in \eqref{eq:calE} below, was used by Caffarelli, Roquejoffre and Savin \cite{CRS10} for nonlocal minimal surfaces. The use of balls of the complement that touch the support (Lemma~\ref{le:touch}) goes back to Vihtil\"a \cite{Vih96}.
+ 
+-Lipschitz functions with \eqref{eq:stat} are called stationary harmonic functions by Rodiac \cite{Rod16}, who studied them in the plane; near points of the support where the gradient does not vanish he found the form $u=c\pm|h|$ with $h$ harmonic \cite[Theorem~1.1]{Rod16}. If $u$ is constant on $\supp\mu$, Theorem~\ref{th:inf} is known in substance. It follows from the work of Tavares and Terracini on segregated configurations \cite[Lemma~6.1]{TT12} and the monotonicity of the frequency function, which they also use.
++Lipschitz functions with \eqref{eq:stat} are called stationary harmonic functions by Rodiac \cite{Rod16}, who studied them in the plane; near points of the support where the gradient does not vanish he found the form $u=c\pm|h|$ with $h$ harmonic \cite[Theorem~1.1]{Rod16}. If $u$ is constant on $\supp\mu$, Theorem~\ref{th:inf} is known in substance. It follows from the work of Tavares and Terracini on segregated configurations \cite[Lemma~6.1]{TT12} and the monotonicity of the frequency function, which they also use; see also the recent preprint \cite[Lemma~2.11]{Res26}.
+ 
+ \subsection{Idea of the proof}\label{ss:idea}
+ Let $n=d-1$. Let $u$ be the potential of $\mu$; so $\nabla u$ is the renormalized Riesz transform, and $u$ is Lipschitz. If $\supp\mu$ is a smooth hypersurface, the reflectionless condition says that the mean value of $\nabla u$ from the two sides vanishes on it. So $u$ is locally constant on the support, and the two normal derivatives of $u$ are opposite. Therefore, near a point of the support, $u=c+|v|$ with a function $v$ that is \emph{harmonic across the support}, and $F=|\nabla u|^2=|\nabla v|^2$ is subharmonic there.
+@@ -132,11 +132,11 @@
+ If the supremum is not attained, we take points $y_j$ with $F(y_j)\to M$. By compactness the support is almost flat near $y_j$ at the scale of the distance of $y_j$ from the support. We follow the support to larger scales. Suppose that $s_j$ is the first scale at which it is not almost flat any more. At a slightly smaller scale there is still a harmonic function $v_j$ as above in a ball of radius comparable to $s_j$, and $|\nabla v_j(y_j)|^2\to M$. So after rescaling, the limit measure attains its supremum, and it is flat. This contradicts the choice of $s_j$. Hence $\mu$ is almost flat at all large scales, and Theorem~\ref{th:blowdown} applies.
+ 
+ \subsection{What stays open}\label{ss:open}
+-The question of Jaye and Nazarov stays open for $2\le n\le d-2$ if no blow-down is close to an $n$-plane. There the potential $|x|^{1-n}$ is not harmonic, and $|\nabla u|^2$ is not subharmonic. The question of Tolsa for reflectionless measures with $\mu(B(x,r))\le Cr^n$ and no lower bound stays open for all $2\le n\le d-1$.
++The question of Jaye and Nazarov stays open for $2\le n\le d-2$ if no blow-down is close to an $n$-plane. There the potential $|x|^{1-n}$ is not harmonic, and $|\nabla u|^2$ need not be subharmonic. The question of Tolsa for reflectionless measures with $\mu(B(x,r))\le Cr^n$ and no lower bound stays open for all $2\le n\le d-1$.
+ 
+ \section{Preliminaries}\label{s:prelim}
+ 
+-In Sections~\ref{s:prelim} and~\ref{s:flat} let $1\le n<d$. We fix $0<c_0\le C_0$ and write $\cR=\cR(d,n,c_0,C_0)$ for the set of all measures on $\R^d$ that satisfy \eqref{eq:AD} with these constants and are reflectionless. The letters $C$ and $c$ denote positive constants that depend only on $d,n,c_0,C_0$ and may change from line to line; other dependences are indicated. For $\mu\in\cR$ we write $\Sigma=\supp\mu$.
++In Sections~\ref{s:prelim} and~\ref{s:flat} let $1\le n<d$. We fix $0<c_0\le C_0$ and write $\cR=\cR(d,n,c_0,C_0)$ for the set of all measures $\mu\ne0$ on $\R^d$ that satisfy \eqref{eq:AD} with these constants and are reflectionless. The letters $C$ and $c$ denote positive constants that depend only on $d,n,c_0,C_0$ and may change from line to line; other dependences are indicated. For $\mu\in\cR$ we write $\Sigma=\supp\mu$.
+ 
+ \subsection{Elementary facts}
+ If $B(x,r)$ meets $\Sigma$ at $x'$, then $B(x,r)\subset B(x',2r)$. So $\mu(B(x,r))\le2^nC_0r^n$ for all $x\in\R^d$. By summation over dyadic annuli, for all $x\in\R^d$ and $r>0$,
+@@ -163,6 +163,8 @@
+ \]
+ belongs to $\cR$, and $0\in\supp\mu_{a,r}$. We say that measures $\mu_j$ converge to $\mu$ if $\int\chi\,d\mu_j\to\int\chi\,d\mu$ for all continuous functions $\chi$ with compact support.
+ 
++In substance the next two lemmas are known, also without the lower bound in \eqref{eq:AD}; see \cite[Corollary~8.5 and Lemma~7.1 of the arXiv version]{JN18}. We include short proofs.
++
+ \begin{lemma}[compactness]\label{le:compact}
+ Let $\mu_j\in\cR$ and $0\in\supp\mu_j$. Then a subsequence converges to a measure $\mu\in\cR$ with $0\in\supp\mu$. If $\mu_j\to\mu$, $x_j\in\supp\mu_j$ and $x_j\to x$, then $x\in\supp\mu$; and every point of $\supp\mu$ is the limit of a sequence of points $x_j\in\supp\mu_j$.
+ \end{lemma}
+@@ -174,7 +176,7 @@
+ \]
+ So $x\in\supp\mu$ and $\mu(B(x,r))\ge c_0r^n$. If $x\in\supp\mu$, then $\liminf_j\mu_j(B(x,r))\ge\mu(B(x,r))>0$ for every $r>0$. This gives points $x_j\in\supp\mu_j$ with $x_j\to x$, and then $\mu(B(x,r))\le\liminf_j\mu_j(B(x_j,r+|x_j-x|))\le C_0r^n$. So $\mu$ satisfies \eqref{eq:AD}.
+ 
+-Let $f$ be Lipschitz with compact support and $\int f\,d\mu=0$. Fix a Lipschitz function $\psi\ge0$ with compact support and $\int\psi\,d\mu=1$, and let $f_j=f-\kappa_j\psi$ with $\kappa_j=\int f\,d\mu_j/\int\psi\,d\mu_j$. Then $\int f_j\,d\mu_j=0$ and $\kappa_j\to0$. Apply \eqref{eq:IE3} to $\mu_j$ and $f_j$ with $E=B_N$, where $\mu(\partial B_N)=0$. By \eqref{eq:annuli}, the part $\{|x-y|<\rho\}$ of the double integral is at most $C_{f,\psi,N}\,\rho$, uniformly in $j$. On the complement the integrand is bounded and it is continuous outside a null set of $\mu\times\mu$. So $I_{B_N}(f_j)$, formed with $\mu_j$, converges to $I_{B_N}(f)$, formed with $\mu$. The second term of \eqref{eq:IE3} is at most $C_{f,\psi}/N$, uniformly in $j$. As $\mu_j$ is reflectionless, $|I_{B_N}(f)|\le C_{f,\psi}/N$. Let $N\to\infty$. Then $\pair f=0$.
++Let $f$ be Lipschitz with compact support and $\int f\,d\mu=0$. Fix a Lipschitz function $\psi\ge0$ with compact support and $\int\psi\,d\mu=1$, and let $f_j=f-\kappa_j\psi$ with $\kappa_j=\int f\,d\mu_j/\int\psi\,d\mu_j$. Then $\int f_j\,d\mu_j=0$ and $\kappa_j\to0$. Apply \eqref{eq:IE3} to $\mu_j$ and $f_j$ with $E=B_N$, where $\mu(\partial B_N)=0$. By \eqref{eq:annuli}, the part $\{|x-y|<\rho\}$ of the double integral is at most $C_{f,\psi,N}\,\rho$, uniformly in $j$. On the complement the integrand is bounded, and for all but countably many $\rho$ it is continuous outside a null set of $\mu\times\mu$. So $I_{B_N}(f_j)$, formed with $\mu_j$, converges to $I_{B_N}(f)$, formed with $\mu$. The second term of \eqref{eq:IE3} is at most $C_{f,\psi}/N$, uniformly in $j$. As $\mu_j$ is reflectionless, $|I_{B_N}(f)|\le C_{f,\psi}/N$. Let $N\to\infty$. Then $\pair f=0$.
+ \end{proof}
+ 
+ \begin{lemma}[bounded truncations]\label{le:trunc}
+@@ -409,6 +411,8 @@
+ \]
+ Let $\Phi(x)=-|x|^{2-d}/(d-2)$ if $d\ge3$ and $\Phi(x)=\log|x|$ if $d=2$. Then $\nabla\Phi=K$ and $\Delta\Phi=\omega_d\delta_0$.
+ 
++Up to its sign, the function $\nabla u$ in the next proposition is the renormalized transform of \cite[Section~3.8 of the arXiv version]{JN18}, and its boundedness is Corollary~7.2 there.
++
+ \begin{proposition}\label{pr:pot}
+ Let $\mu\in\cR$. There is a Lipschitz function $u$ on $\R^d$, unique up to an additive constant, such that $(\mu,u)$ is a stationary potential. Its Lipschitz constant is at most a number $\Lambda$ that depends only on $d,c_0,C_0$. Off $\Sigma$,
+ \begin{equation}\label{eq:gradu}
+@@ -502,7 +506,7 @@
+ \end{equation}
+ So \eqref{eq:close1}--\eqref{eq:close3} hold for these $y$ and $s$, with certain $e=e(y,s)$ and $m=m(y,s)$, and even with a constant $\kappa(s)\le\kappa$ in place of $\kappa$ such that $\kappa(s)\to0$ as $s\to0$, uniformly in $y$.
+ 
+-\emph{(c) Directions.} In codimension one, Lemma~\ref{le:planes} for large $|y|$ says that the unit normals of $P$ and $P'$ differ, up to sign, by at most $Ct$. Let $\nu(y,s)$ be a unit normal of an optimal plane for $E(y,s)$. By \eqref{eq:unif} and Lemma~\ref{le:planes}, $\nu(y,s)$ and $\nu(y,2s)$ differ, up to sign, by at most $C\kappa'(s/\delta_1)^{1/2}$ if $2s\le\delta_1$. The sum of these numbers over dyadic scales is at most $C\kappa'$. By the same lemma, for $y\in\Sigma\cap B_{\delta_1/4}$ the vectors $\nu(y,\delta_1/2)$ and $e_0:=\nu(0,\delta_1)$ differ, up to sign, by at most $C\kappa'$, and, by \eqref{eq:close2}, $e(y,s)$ and $\nu(y,s)$ by at most $C(\kappa+\kappa')$. So if $\kappa$ is small, we can choose the signs such that
++\emph{(c) Directions.} In codimension one, Lemma~\ref{le:planes} for large $|y|$ says that the unit normals of $P$ and $P'$ differ, up to sign, by at most $Ct$. Let $\nu(y,s)$ be a unit normal of an optimal plane for $E(y,s)$. By \eqref{eq:unif} and Lemma~\ref{le:planes}, $\nu(y,s)$ and $\nu(y,2s)$ differ, up to sign, by at most $C\kappa'(s/\delta_1)^{1/2}$ if $2s\le\delta_1$. The sum of these numbers over dyadic scales is at most $C\kappa'$. By the same lemma, for $y\in\Sigma\cap B_{\delta_1/4}$ and $\delta_1/4\le s\le\delta_1/2$ the vectors $\nu(y,s)$ and $e_0:=\nu(0,\delta_1)$ differ, up to sign, by at most $C\kappa'$, and, for all $s\le\delta_1/2$, by \eqref{eq:close2}, $e(y,s)$ and $\nu(y,s)$ by at most $C(\kappa+\kappa')$. So if $\kappa$ is small, we can choose the signs such that
+ \begin{equation}\label{eq:directions}
+ |e(y,s)-e_0|\le\tfrac1{20}\qquad\text{for }y\in\Sigma\cap B_{\delta_1/4},\ 0<s\le\delta_1/2 .
+ \end{equation}
+@@ -635,10 +639,10 @@
+ \[
+ u=|x_1x_2|\,,\qquad u=\bigl|\mathrm{Re}\,(x_1+ix_2)^{3/2}\bigr| .
+ \]
+-The second one is well defined, since $(x_1+ix_2)^{3/2}$ is determined up to its sign. The support of its Laplacian consists of three half-hyperplanes with a common edge $\{x_1=x_2=0\}$ and angles of $120^\circ$. At the points of the edge the lower bound in \eqref{eq:AD} fails for small $r$, since $\mu(B(x,r))\approx r^{d-1/2}$. In the proof of Theorem~\ref{th:main} the lower bound is used for the Lipschitz bound of the potential, for the compactness of the class $\cR$, and in Lemma~\ref{le:negligible}.
++The second one is well defined, since $(x_1+ix_2)^{3/2}$ is determined up to its sign. The support of its Laplacian consists of three half-hyperplanes with a common edge $\{x_1=x_2=0\}$ and angles of $120^\circ$. At the points of the edge the lower bound in \eqref{eq:AD} fails for small $r$, since $\mu(B(x,r))\approx r^{d-1/2}$. In the proof of Theorem~\ref{th:main} the lower bound is used in several places, for example for the Lipschitz bound of the potential, for the compactness of the class $\cR$, for Theorem~\ref{th:blowdown}, and in Lemma~\ref{le:negligible}.
+ 
+ \subsection{Where the codimension enters}
+-The results of Sections~\ref{s:prelim} and~\ref{s:flat} hold for all $1\le n<d$. Sections~\ref{s:pot}--\ref{s:proof} use $n=d-1$ in an essential way, because the function with gradient $K$ is harmonic only in this case. What matters is the dimension of the affine hull of the support. \emph{Let $1\le n<d$, and let $\mu$ be an $n$-AD-regular reflectionless measure on $\R^d$ whose support is contained in an affine $(n+1)$-plane $H$. Then $\mu$ is flat.} Indeed, \eqref{eq:AD} and \eqref{eq:pairing} involve only points of the support and the kernel $x/|x|^{n+1}$, and every Lipschitz function on $H$ with compact support extends to such a function on $\R^d$. So we may regard $\mu$ as a measure on $H\cong\R^{n+1}$ and apply Theorem~\ref{th:main} with $d=n+1$.
++The results of Sections~\ref{s:prelim} and~\ref{s:flat} hold for all $1\le n<d$. Sections~\ref{s:pot}--\ref{s:proof} use $n=d-1$ in an essential way, because the function with gradient $K$ is harmonic only in this case. What matters is the dimension of the affine hull of the support. \emph{Let $1\le n<d$, and let $\mu$ be an $n$-AD-regular reflectionless measure on $\R^d$ whose support is contained in an affine $(n+1)$-plane $H$. Then $\mu$ is flat.} Indeed, we may assume that $0\in H$. Then \eqref{eq:AD} and \eqref{eq:pairing} involve only points of the support and the kernel $x/|x|^{n+1}$, and every Lipschitz function on $H$ with compact support extends to such a function on $\R^d$. So we may regard $\mu$ as a measure on $H\cong\R^{n+1}$ and apply Theorem~\ref{th:main} with $d=n+1$.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -657,6 +661,9 @@
+ \bibitem{JN14}
+ B.~Jaye and F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
+ 
++\bibitem{JN18}
++B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
++
+ \bibitem{JN19}
+ B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+ 
+@@ -669,6 +676,9 @@
+ \bibitem{NToV14}
+ F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~$1$}, Acta Math. \textbf{213} (2014), no.~2, 237--321.
+ 
++\bibitem{Res26}
++D.~Restrepo, \emph{On the regularity of stationary solutions to free boundary problems}, preprint, 2026, arXiv:2611.25345.
++
+ \bibitem{Rod16}
+ R.~Rodiac, \emph{Regularity properties of stationary harmonic functions whose Laplacian is a Radon measure}, SIAM J. Math. Anal. \textbf{48} (2016), no.~4, 2495--2531.
+ 

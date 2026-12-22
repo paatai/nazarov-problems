@@ -878,15 +878,33 @@ problems:
   year: 2015
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question has no single precise form; four precise versions of it are answered. (1) All operators together: nothing is lost. An inequality that depends only on |f₁|, …, |f_m| and monotonically on |T[f₁, …, f_m]| (two weights, weak type, modular inequalities) holds uniformly for all normalized m-linear Calderón–Zygmund operators if and only if it holds uniformly for all m-linear sparse operators. This is known in substance (Theorem 13.2 of the source and smoothed sparse operators; Lacey states the two-weight strong type case). The difference between the operators with T1 = T*1 = 0 and the sparse operators consists of the BMO paraproducts and their adjoints. (2) Two weights: the cancellation is lost. There are positive, locally bounded weights σ, w on ℝⁿ for which f ↦ T(fσ) is bounded from L²(σ) to L²(w) with one constant for all normalized T with T1 = 0 (Hilbert, Riesz, all convolution operators) and for all martingale transforms, while one sparse operator is unbounded; the same for weak type and for all 1 < p < ∞. T1 ∈ BMO is not enough, and sparse forms with mean oscillations in both entries do not repair the loss. (3) Two weights: how much. If consecutive cubes of the sparse family have ratio of sides at most 2^r, or if every cube has at most 2^r children, then the norm of the sparse operator is at most C·r times the supremum over all T with T1 = T*1 = 0 (L² norm + size constant + Dini integral at most 1); the order r is attained. (4) One weight: ‖A_S‖_{L²(w)} ≤ CΛ(1 + log₂[w]_{A₂}) sup‖T‖_{L²(w)}, supremum over the martingale transforms of the lattice of S (Λ = Carleson constant), and the logarithm is attained: for some w with [w]_{A₂} → ∞ all normalized T with T1 = 0 and all martingale transforms have norm at most C[w]^{1/2}, but a sparse operator has norm at least c[w]^{1/2}log[w]. (2)–(4) are new as far as we can tell; for the Hilbert transform alone the two-weight loss was known (Lacey–Sawyer–Uriarte-Tuero, Reguera–Scurry). Open: the loss for one given operator on one weight, for instance the Hilbert transform; the pairs of weights for which all T with T1 = T*1 = 0 are bounded; (3) for a fixed modulus of continuity; (4) for p ≠ 2; matrix weights'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: 'M. C. Reguera, J. Scurry, Proc. Amer. Math. Soc. 141 (2013); H bounded but M unbounded: two-weight boundedness is lost'
     url: https://doi.org/10.1090/s0002-9939-2012-11474-1
     locator: Thm 1.9
+  - label: 'M. T. Lacey, E. T. Sawyer, I. Uriarte-Tuero, J. Funct. Anal. 263 (2012); the measures behind this example: a Cantor measure and point masses at the zeros of its Hilbert transform'
+    url: https://doi.org/10.1016/j.jfa.2012.04.019
+    locator: Section 10
+  - label: 'M. T. Lacey, Hokkaido Math. J. 45 (2016); two-weight strong type: all Calderón–Zygmund operators together are equivalent to all sparse operators'
+    url: https://doi.org/10.14492/hokmj/1470139402
+    locator: Thm D
+  - label: Z. Nieraeth, J. Funct. Anal. 290 (2026); the same equivalence on one Banach function space (after Rutsky), even for one non-degenerate operator
+    url: https://doi.org/10.1016/j.jfa.2025.111209
+    locator: Thms 1.2, A
+  - label: V. Fragkiadaki, I. Holmes Fay, Rev. Mat. Iberoam. 39 (2023); a sparse operator is the sum of a dyadic paraproduct, its adjoint and a martingale transform
+    url: https://doi.org/10.4171/rmi/1400
+    locator: Section 2.3
   - label: J. M. Conde Alonso, E. Lorist, G. Rey, arXiv preprint (2026); cancellative sparse forms recover H^p information
     url: https://arxiv.org/abs/2603.08446
     locator: Thms A, D
+  - label: A. K. Lerner, arXiv preprint (2026); if T1 = 0, the averages in the sparse bound can be replaced by mean oscillations
+    url: https://arxiv.org/abs/2605.25919
+    locator: Thm 1.1
+  - label: J. Li, arXiv preprint (2026); bilinear sparse bound with mean oscillations in both entries, equivalent to T1, T*1 ∈ L^∞
+    url: https://arxiv.org/abs/2611.33783
+    locator: Thm 1.2
   - label: 'K. Domelevo, S. Petermichl, arXiv preprint (2026); 2×2 matrix weights: sharp order Q(1+log Q)^{1/2}, below the convex-body Q^{3/2}'
     url: https://arxiv.org/abs/2611.29784
     locator: Thms 1–2
@@ -896,6 +914,22 @@ problems:
   - label: S. Kakaroumpas, Trans. Amer. Math. Soc. 375 (2022); two-weight bounds for all sparse square functions do not imply that H is bounded
     url: https://doi.org/10.1090/tran/8524
     locator: Prop. 1.8
+  target: sparse-information-loss
+  progress: partial
+  result: partial
+  short_title: 'What sparse operators lose: nothing for all Calderón–Zygmund operators together, the cancellation T1 = 0 for two weights, exactly a factor log [w] against martingale transforms on one weight'
+  keywords:
+  - sparse domination
+  - Calderón–Zygmund operators
+  - two-weight inequalities
+  - A₂ weights
+  - martingale transforms
+  - T1 theorem
+  - paraproducts
+  - mean oscillation
+  - principal cubes
+  - logarithmic loss
+  recorded: '2026-12-22 02:31 PT'
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -7199,7 +7233,7 @@ problems:
   - label: D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025); random plane wave variance ≤ cR^{7/2}
     url: https://doi.org/10.1214/23-aihp1430
     locator: Thm 4, Cor. 2(2)
-  - label: 'D. Beliaev, M. McAuley, S. Muirhead, Probab. Math. Phys. 3 (2022); random plane wave: variance ≥ cR³ at most levels ℓ ≠ 0; conjecture and questions on its asymptotics'
+  - label: 'D. Beliaev, M. McAuley, S. Muirhead, Probab. Math. Phys. 3 (2022); random plane wave: variance ≥ cR³ at levels ℓ ≠ 0 under a condition on the derivative of the mean density; conjecture and questions on its asymptotics'
     url: https://doi.org/10.2140/pmp.2022.3.105
     locator: Thm 2.15, Conj. 2.22, Questions 2.23–2.26
   - label: D. Beliaev, M. McAuley, S. Muirhead, Electron. J. Probab. 25 (2020); smoothness and monotonicity of the mean component density

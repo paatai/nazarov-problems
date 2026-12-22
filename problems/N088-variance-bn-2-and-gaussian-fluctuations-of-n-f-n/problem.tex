@@ -36,8 +36,10 @@ the arXiv v1 PDF) [P040-Q2].
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.3
 ``Bogomolny--Schmit percolation-like model'' (p.~24) and \S5.4 (p.~25) [P067-Q16].\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress on the two statements themselves. The section \emph{Our progress} has bounds for the variance (verified; problem N096),
-among them the order $n^2$ up to a factor $\log n$ for the components of diameter $O(1/n)$, and a conditional remark.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: exact asymptotics for the components of bounded size. For fixed $\rho$
+the number $N_\rho(f_n)$ of components of diameter at most $\rho/n$ satisfies $\operatorname{Var}N_\rho(f_n)=576\,b_\rho^2\,n^2\log n+O(n^2)$ with an explicit constant
+$b_\rho$, and it is asymptotically normal if $b_\rho\ne0$ (not proved; simulations give $b_\rho<0$). For the number of all components there are
+bounds for the variance (problem N096), but no progress on (a) and (b) themselves.
 
 \section{Statement}
 \subsection*{Verbatim statements}
@@ -73,7 +75,7 @@ n^2$. (b) $\bigl(N(f_n)-\E N(f_n)\bigr)/\sqrt{\operatorname{Var}N(f_n)}$ converg
 normal law as $n\to\infty$.
 \end{conjecture*}
 \noindent Part (a) is stated as Bogomolny and Schmit predicted it. Its exact form is not certain: the order $n^2$ may have to be
-multiplied by a power of $\log n$ (Section~\ref{sec:prev}). The form $\operatorname{Var}N(f_n)=n^{2+o(1)}$ is not affected by this;
+multiplied by a power of $\log n$ (Section~\ref{sec:prev}, and the theorem in Section~\ref{sec:our}). The form $\operatorname{Var}N(f_n)=n^{2+o(1)}$ is not affected by this;
 see problem N096.
 
 \section{Previous results}\label{sec:prev}
@@ -95,8 +97,12 @@ the logarithm is a theorem. The number of critical points of $f_n$ has variance 
 (Cammarota--Wigman \cite[Theorem~1.1]{CW17}); they point out that the critical points are the sites of the percolation model. The length
 of the nodal set of $f_n$ has variance of order $\log n$ (Wigman \cite[Theorem~1.1]{Wig10}), that is, of order $n^2\log n$ if the length is
 measured in units of the wavelength. The nodal length and the number of critical points of the random plane wave in a region of size
-$R$ have variance of order $R^2\log R$ and satisfy a central limit theorem (Gass \cite[Theorem~1.10]{Gas25}, preprint). These are local
-functionals; the number of components is not, and no such result is known for it.
+$R$ have variance of order $R^2\log R$ and satisfy a central limit theorem (Gass \cite[Theorem~1.10]{Gas25}, preprint). The logarithm has the
+same source in both cases: the length (Marinucci--Rossi--Wigman \cite{MRW20}) and the number of critical points (Cammarota--Marinucci
+\cite{CM22}) are asymptotically multiples of $\int_{\mathbb S^2}(f_n^4-6f_n^2+3)\,d\sigma$, whose variance is asymptotic to $576\,n^{-2}\log n$ and
+which satisfies a central limit theorem (Marinucci--Wigman \cite[Lemma~3.2 and Proposition~3.4]{MW14}); so both of them are asymptotically normal. These are local
+functionals; the number of all components is not, and no such result is known for it. (For the components of bounded size see
+Section~\ref{sec:our}.)
 \item \emph{Short-range fields} (a different universality class): $\operatorname{Var}\sim\sigma^2R^d$ with $\sigma>0$
 and a CLT at all levels, the nodal level included (Beliaev--McAuley--Muirhead \cite{BMM24}; McAuley \cite{McA26}).
 These results need fast decay of correlations and do not cover the monochromatic or spherical case, whose covariance
@@ -106,18 +112,64 @@ slower covariance decay (i.e., long-range dependence), precise asymptotics have 
 bounds are known''. Beliaev--McAuley--Muirhead (2025) \cite{BMM25}: ``one might expect that for the monochromatic random
 wave the variance has super-volume scaling $\asymp R^{d+1}$ for most levels, with the possibility of anomalous levels with
 lower-order variance. Again it is unclear whether a CLT holds in this case.'' Searches of Dec.~6, 2026 (citing works of
-\cite{NS09}, \cite{NS10}, \cite{NS20}; zbMATH; OpenAlex full text) found no proof of (a) or (b).
+\cite{NS09}, \cite{NS10}, \cite{NS20}; zbMATH; OpenAlex full text) and of Dec.~22, 2026 (arXiv) found no proof of (a) or (b), and no variance
+asymptotics or limit theorem for any number of nodal components of random waves or random spherical harmonics.
 \end{itemize}
 
-\section{Our progress}
-No progress on (a) and (b) themselves.
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- partial results. The theorem is about the components of bounded size (in the unit $1/n$). There is no
+progress on (a) and (b) themselves, that is, on the number of all components.
 
-\medskip\noindent\emph{Bounds for the variance} (verified: passed hostile audit and blind reconstruction). There is $c>0$ such that, for every $\gamma>0$ and all large
-$n$, $c\,n/\log n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$. Let $\rho>2j$, where $j=2.404\ldots$ is the first positive zero of $J_0$, and let
-$N_\rho(f_n)$ be the number of components of $\{f_n=0\}$ of diameter at most $\rho/n$. Then $c_\rho n^2\le\operatorname{Var}N_\rho(f_n)\le C_\rho n^2\log n$ for all
-large $n$. So for the components of diameter $O(1/n)$ the weaker form of (a) is true up to at most a factor $\log n$. For all components it stays open, because
-the constants depend on $\rho$ and the number of the larger components is not controlled. The lower bounds and the bound $C_\rho n^2\log n$ are new as far as we can tell. The ideas of the
-proofs and the credits are on the sheet of problem N096.
+\begin{quote}
+\textbf{Theorem (components of bounded size).} Let $j=2.404\ldots$ be the first positive zero of $J_0$, let $\rho>2j$ be fixed, and let $N_\rho(f_n)$ be
+the number of components of $\{f_n=0\}$ of diameter at most $\rho/n$. (For $\rho<2j$ and large $n$ there are no such components.) Put
+\[
+h_n=n(n+1)\int_{\mathbb S^2}\bigl(f_n^4-6f_n^2+3\bigr)\,d\sigma .
+\]
+Let $g$ be the random plane wave, that is, the centred Gaussian field on $\R^2$ with covariance $J_0(|x-y|)$, let $\varphi$ be an independent
+uniform phase, and let $\nu_\rho(T)$ be the mean number per unit area of the components of diameter at most $\rho$ of the zero set of
+$g(y)+T\cos(y_1+\varphi)$.
+\begin{itemize}
+\item[(i)] The limit $b_\rho=\frac83\lim_{T\to0}T^{-4}\bigl(\nu_\rho(T)-\nu_\rho(0)\bigr)$ exists and is finite.
+\item[(ii)] $N_\rho(f_n)=\E N_\rho(f_n)+b_\rho h_n+R_n$ with $\E R_n^2\le C_\rho n^2$ for all $n\ge2$.
+\item[(iii)] $\bigl|\operatorname{Var}N_\rho(f_n)-576\,b_\rho^2\,n^2\log n\bigr|\le C_\rho n^2$ for all $n\ge2$.
+\item[(iv)] If $b_\rho\ne0$, then $N_\rho(f_n)$ is asymptotically normal: the Wasserstein distance between the law of
+$\bigl(N_\rho(f_n)-\E N_\rho(f_n)\bigr)/\sqrt{\operatorname{Var}N_\rho(f_n)}$ and the standard normal law is at most $C_\rho/\sqrt{\log n}$ for $n\ge n_1(\rho)$.
+Moreover, the correlation coefficient of $N_\rho(f_n)$ and $h_n$ tends to the sign of $b_\rho$.
+\end{itemize}
+\end{quote}
+So, if $b_\rho\ne0$, the analogue of (b) is true for the components of size $O(1/n)$, and the analogue of (a) is false: their variance exceeds the
+order $n^2$ by a factor $\log n$. In all cases $\operatorname{Var}N_\rho(f_n)\ge c_\rho n^2$ for large $n$ (problem N096); hence the exact order is
+$n^2\log n$ if $b_\rho\ne0$, and $n^2$ if $b_\rho=0$. That $b_\rho\ne0$ is not proved. In simulations $b_\rho<0$ for all $\rho$ that were tested, for instance
+$b_{5.5}\approx-1.3\cdot10^{-3}$, $b_6\approx-2.9\cdot10^{-3}$, $b_7\approx-4.1\cdot10^{-3}$, $b_{12}\approx-4.5\cdot10^{-3}$. The coefficient $576\,b_\rho^2\approx0.01$
+is small compared with the values $\operatorname{Var}N_\rho(f_n)/n^2\approx0.1$ in simulations, so the logarithm is hardly visible there. Nothing follows for the number
+$N(f_n)$ of all components: the constants depend on $\rho$, and the number of the larger components is not controlled.
+
+\smallskip\noindent\emph{Ideas of the proof} (lengths in the unit $1/n$).
+\begin{itemize}
+\item \emph{Local functional.} $N_\rho(f_n)$ is the integral over the sphere of a functional $\psi_x$ that depends only on $f_n$ in a disc of radius $C_\rho$ about $x$
+and is bounded, because every nodal domain has area at least $c$ (Faber--Krahn). Expand $f_n=\sum_ka_k(x)E_k$ in polar coordinates $(r,\theta)$ about $x$ in
+modes of Fourier--Bessel type, $E_k\approx J_k(r)e^{ik\theta}$. A small perturbation of $f_n$ changes $\psi_x$ only with small probability, so
+$\psi_x$ depends on the modes with $|k|>K$ only up to an error in $L^2$ that is exponentially small in $K$.
+\item \emph{Orders $1,2,3,5$.} In the Wiener chaos expansion of $N_\rho(f_n)$ the odd orders vanish, because $N_\rho(-f_n)=N_\rho(f_n)$, and the
+order $2$ vanishes, because $N_\rho$ is invariant under rotations and under multiplication of $f_n$ by constants \cite{GMPPS25}.
+\item \emph{Orders $q\ge6$.} Let $D$ be the distance of $x$ from $y$ or from $-y$, whichever is smaller. The correlations of the modes $|k|\le K$ at $x$ with those at $y$ form
+a matrix of norm at most $CKD^{-1/2}$. So the parts of order $q$ of functionals of these modes have correlations at most
+$(CKD^{-1/2})^q$, which is integrable over the sphere for $q\ge6$. Summing over $K=1,2,4,\dots$ one gets a contribution $O(n^2)$ to the
+variance, without a logarithm.
+\item \emph{Order $4$.} Up to $O(K^2D^{-3/2})$ the correlation of $a_k(x)$ with $a_l(y)$ depends only on $k-l$ modulo $4$. Hence at large
+distances every functional of order $4$ in the modes behaves, up to oscillating terms, like a multiple of $f_n^4-6f_n^2+3$, and the part of order $4$ of
+$N_\rho(f_n)$ is $b_\rho h_n+O(n)$ in $L^2$. The multiple is found by adding a small plane wave to the limit field $g$ (Cameron--Martin formula).
+\item \emph{Conclusion.} $\E h_n^2=576\,n^2\log n+O(n^2)$, $\E h_nR_n=O(n^2)$, and $h_n$ is asymptotically normal \cite{MW14}.
+\end{itemize}
+
+\smallskip\noindent\emph{Credit.} The variance and the central limit theorem for $h_n$ are due to Marinucci and Wigman \cite{MW14}. That a geometric functional of $f_n$ is
+asymptotically a multiple of $h_n$, and therefore asymptotically normal, was known for the nodal length \cite{MRW20} and for the number of critical points
+\cite{CM22}, which are integrals of functions of finitely many derivatives of $f_n$ at a point. The theorem for the number of components of bounded
+size is new as far as we can tell.
+
+\medskip\noindent\emph{Bounds for all components} (verified: passed hostile audit and blind reconstruction). There is $c>0$ such that, for every $\gamma>0$ and all large
+$n$, $c\,n/\log n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$. The ideas of the proofs and the credits are on the sheet of problem N096.
 
 \medskip\noindent\emph{Conditional remark.} Let $P_n$ be the Legendre polynomial, $e\in\mathbb S^2$, and for $s>0$ let
 $D_n(s)=\E N\bigl(f_n+sP_n(\langle\cdot,e\rangle)\bigr)-\E N(f_n)$. If $|D_n(s)|\ge c\log n$ for some fixed $s,c>0$ and infinitely many $n$, then
@@ -126,10 +178,15 @@ $\operatorname{Var}N(f_n)\ge c'n^2\log n$ for these $n$ with some $c'>0$, and (a
 $\operatorname{Var}N(f_n)\ge n^2D_n(s)^2/(C\,s^8e^{s^2}\log n)$, $n\ge2$, with an absolute constant $C$, which is proved on the sheet of problem N096
 (passed hostile audit and blind reconstruction).
 
-\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+\medskip\noindent\emph{What remains open.} Statements (a) and (b) for the number $N(f_n)$ of all components. The theorem suggests that $\operatorname{Var}N(f_n)$
+should be of the order $n^2\log n$ rather than $n^2$, and that (b) should be true, but neither is proved; what is missing is a control of the components of diameter much
+larger than $1/n$. Also open: whether $b_\rho\ne0$, and the behaviour of $b_\rho$ as $\rho\to\infty$.
 
-\noindent Audit records: \texttt{targets/nodal-variance-lower/AUDIT.md} (lower bounds, small components, conditional remark);
-\texttt{targets/nodal-concentration/AUDIT.md} (upper bound for all components).
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright\noindent Audit records: \texttt{targets/nodal-small-components-clt/AUDIT.md} (theorem);
+\texttt{targets/nodal-variance-lower/AUDIT.md} (lower bounds, conditional remark);
+\texttt{targets/nodal-concentration/AUDIT.md} (upper bound for all components).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\
@@ -153,8 +210,16 @@ Stochastic Process.\ Appl.\ \textbf{127} (2017), no.~12, 3825--3869; DOI 10.1016
 no.~3, 787--831; erratum, \textbf{309} (2012), no.~1, 293--294 (corrects the constant in Theorem~1.1); arXiv:0907.1648.
 \bibitem{Gas25} L.~Gass, \emph{Spectral criteria for the asymptotics of local functionals of Gaussian fields and their application to nodal
 volumes and critical points}, preprint, 2025, arXiv:2501.07356.
+\bibitem{MW14} D.~Marinucci, I.~Wigman, \emph{On nonlinear functionals of random spherical eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{327}
+(2014), no.~3, 849--872; arXiv:1209.1841.
+\bibitem{MRW20} D.~Marinucci, M.~Rossi, I.~Wigman, \emph{The asymptotic equivalence of the sample trispectrum and the nodal length for random spherical
+harmonics}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{56} (2020), no.~1, 374--390; arXiv:1705.05747.
+\bibitem{CM22} V.~Cammarota, D.~Marinucci, \emph{On the correlation of critical points and angular trispectrum for random spherical harmonics},
+J.\ Theoret.\ Probab.\ \textbf{35} (2022), no.~4, 2269--2303; arXiv:1907.05810.
+\bibitem{GMPPS25} L.~Gass, D.~Marinucci, G.~Peccati, F.~Pistolato, M.~Stecconi, \emph{Universal cancellations in uniform random waves},
+arXiv:2512.17076 (2025).
 \bibitem{BMM24} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A central limit theorem for the number of excursion set
-components of Gaussian fields}, Ann.\ Probab.\ (2024), DOI 10.1214/23-AOP1672; arXiv:2205.09085.
+components of Gaussian fields}, Ann.\ Probab.\ \textbf{52} (2024), no.~3, 882--922; DOI 10.1214/23-AOP1672; arXiv:2205.09085.
 \bibitem{Pri26} L.~Priya, \emph{Concentration for nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\
 Henri Poincar\'e Probab.\ Stat.\ (2026), DOI 10.1214/25-aihp1574; arXiv:2012.10302.
 \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via

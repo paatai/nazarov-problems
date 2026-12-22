@@ -47,4 +47,4 @@ F1–F6 of the audit concern credits and wording. All are applied: errata E1–E
 A remark of the audit (end of its Section 3): the exceptional set contains a non-zero level for both counts. For ES, ν′ changes its sign between 0.87 and 1; for LS one uses in addition ν(0) < ν(1) (Beliaev–McAuley–Muirhead, Probab. Theory Related Fields 178 (2020), Proposition 1.15). It has been read by its author only and stays off the sheet until a further reader has confirmed it.
 
 ## Recorded
-Sheet N225 (stays partial; literature status PARTIALLY SOLVED), 22 December 2026, 02:21 PT.
+Sheet N225 (stays partial; literature status PARTIALLY SOLVED), 22 December 2026, 02:26 PT.

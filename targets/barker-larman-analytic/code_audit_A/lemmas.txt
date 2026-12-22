@@ -1,0 +1,12 @@
+(1) h_1: sup|Fhat-Phi_1|/delta^3 at a point, delta = 0.1, 0.05, 0.025 (must stay bounded)
+   (4,1): 0.538 0.599 0.631 0.861 0.922 0.952
+   (8,3): 1.64 1.62 1.6 0.905 0.996 1.05
+   (6,1): 0.82 0.864 0.883 0.698 0.724 0.732
+(3) formulas (3.3) for a phi that is not odd; both graphs near both fixed points: error of the invariance under F_f
+   (4,1): at 0: 2.3e-41, at varpi: 0 ; u'/u at 0: 0.6724 (contracting), at varpi: 1.4889 (expanding); lambda = 0.67208
+   (6,1): at 0: 1.15e-41, at varpi: 1.15e-41 ; u'/u at 0: 0.67229 (contracting), at varpi: 1.4884 (expanding); lambda = 0.67208
+   (8,3): at 0: 4.59e-41, at varpi: 4.59e-41 ; u'/u at 0: 0.67289 (contracting), at varpi: 1.4902 (expanding); lambda = 0.67208
+(4) (5.1): Im p(-i tau)*N/(4 tau) >= 1 and Im p(1-i tau)*N/(4 tau) < 0.27 for tau = 0.01, 0.05, 0.1
+    1.0000667 0.26578701
+    1.0016708 0.26542176
+    1.0067341 0.26427959

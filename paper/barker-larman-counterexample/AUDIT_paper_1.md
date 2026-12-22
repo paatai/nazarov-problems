@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Audit 1 of `paper/barker-larman-counterexample` (draft 2)
 
-Audited file: `main.tex`, md5 cb33d1031f1ee5b1569c01d0ace60dc4 (914 lines, 20 pages); the same at the start and at the end of the audit. December 22, 2026, 00:30–STAMP PT.
+Audited file: `main.tex`, md5 cb33d1031f1ee5b1569c01d0ace60dc4 (914 lines, 20 pages); the same at the start and at the end of the audit. December 22, 2026, 00:30–02:31 PT. `fixes.diff`: md5 07be8514c04bbc7c73463fc4e7319f35; `minor_only.diff`: md5 1a21be223f95a2b694c21f0c2a25dc9d.
 
 **Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 5.** All proofs are complete and correct with the general parameters `β = πp/N`, `N ≥ 4` even, `p` coprime to `N`. **Remark 11.1 can be promoted to the main theorem.** The exact statement is in Section 1, the tested change in `code_audit1/fixes.diff`.
 
@@ -42,10 +42,10 @@ I re-derived every formula with general `N, p`. Points that deserve a word:
 4. **Lemma 4.1.** `d_k = μ_k²−λ^{k−1}(1−λ)² = (1−λ^{k−1})(1−λ^{k+1})`. The right-hand side of (4.3) contains only coefficients of lower order, `μ_k/d_k ≤ 2/κ`, so the map is a contraction in `ν`, uniformly in `δ`. The bound `|𝒴_+−𝒴_−| ≤ Cκ|ζ|²` is correct: `D_1−D_0` has the coefficients `μ_k²c_k`. `c_σ = σ tan β (1−λ)(1+λ)/(2(1+λ+λ²))`.
 5. **Drift.** `α = (1−λ)ζ𝔞(ζ)`, `𝔞(0) = 2c_σ/κ → ⅔σ tan β ≠ 0` because `0 < β < π/2`. So `|𝔞| ≥ ¼ tan β` and `Re(σ𝔞) > 0` for `|ζ| ≤ c_1`, `c_1` depending on the disc. This is the only place where `Γ_σ''(0) ≠ 0` is used.
 6. **Gevrey calculus.** (a)–(f) and Lemma 5.2 are correct, including the combinatorial inequality `m!∏i!^{m_i} ≤ k!` in (c) and the fixed point argument in (d).
-7. **Proposition 7.1.** (7.1) and the shift: `Σ_i[b̂(ψ(x+i)+1)−b̂(ψ(x+i))] = −Σ_i[b̂(ψ(x+i)+1+α(x+i))−b̂(ψ(x+i)+1)]`, main term `−Σα(x+i)b̂'(x+i+1)`; with `i = n'+4`, `s = x+n'` the factor `α(s+4)` cancels. The factor `α ≈ κζ` against `b̂' ≈ e/(κζ)` gives `‖𝖫‖ ≤ CζΔ^{−2}e`, so *there is no negative power of `κ` in the linear term*, except through `Δ` (test 3).
+7. **Proposition 7.1.** (7.2) and the shift in (7.9): `Σ_i[b̂(ψ(x+i)+1)−b̂(ψ(x+i))] = −Σ_i[b̂(ψ(x+i)+1+α(x+i))−b̂(ψ(x+i)+1)]`, main term `−Σα(x+i)b̂'(x+i+1)`; with `i = n'+4`, `s = x+n'` the factor `α(s+4)` cancels. The factor `α ≈ κζ` against `b̂' ≈ e/(κζ)` gives `‖𝖫‖ ≤ CζΔ^{−2}e`, so *there is no negative power of `κ` in the linear term*, except through `Δ` (test 3).
    `E(x+1)−E(x)` is quadratic in `e` exactly because (ii) of the window condition has no constant; this comes from `∫_0^ϖφ_0 = 0` through Lemma 9.2(d), for every `N`. The support counts (`2 ≤ i ≤ 7`, `n' ∈ {−1,0,1}`, `n ∈ {8,…,13}`, `V_1 = 0` beyond `X+7.3`) are right. `b` has compact support, so `V_1` in (7.4) has compact support and the leaving curve is not changed further out.
 8. **Proposition 8.1.** `Σ_jΔ_j ≤ ϱ_*/4`. With `A_0 = 8a+10`, `a' = a+1`: `Λ_j^{a'}e_j ≤ Cδ²(δe^{12a'κ})^j`; `ζ_jΔ_j^{−4} ≤ Cδ²e^{−2κj}` (here `ζ_0 ≤ δ^6` pays for `Δ^{−4} ≈ κ^{−4}`); `e' ≤ δe^{−2κj}e_j = e_{j+1}`. The functions do not depend on `e_0`, as needed in 10.4.
-9. **Section 9 for general `N`.** `h_0−4/N² = ½(Q²−𝔰²)` with `𝔰 = (4/N)sin(Ny/2)`, `τ' = −1/𝔰`, `0 < 𝔰 ≤ 4/N ≤ 1`. (9.7): in the base `|Im τ| ≤ 2c_3` holds because the last term is real for real `ζ`, so its imaginary part is `O(|ζ||arg ζ|)`; the order of the constants `ε_1`, `c_3`, `c_4` is right. `τ(ϖ−¾ε_1) = τ_0−0.144+…` and `τ(ε_1/4) = τ_3−3.91+…` lie in `(τ_4,τ_5)`. (c) uses `H_A(0,0) = H_A(z_*)`, the period of `H_A` in `y`.
+9. **Section 9 for general `N`.** `h_0−4/N² = ½(Q²−𝔰²)` with `𝔰 = (4/N)sin(Ny/2)`, `τ' = −1/𝔰`, `0 < 𝔰 ≤ 4/N ≤ 1`. (9.5): in the base `|Im τ| ≤ 2c_3` holds because the last term is real for real `ζ`, so its imaginary part is `O(|ζ||arg ζ|)`; the order of the constants `ε_1`, `c_3`, `c_4` is right. `τ(ϖ−¾ε_1) = τ_0−0.144+…` and `τ(ε_1/4) = τ_3−3.91+…` lie in `(τ_4,τ_5)`. (c) uses `H_A(0,0) = H_A(z_*)`, the period of `H_A` in `y`.
    Proposition 9.3: with `ē ≤ δ^{30}` all exponents in the induction are right (`7, 14, 15, 17, 18`; `t_0 ≥ δ³`).
 10. **Section 10.** (10.2) and (10.3) are right for both signs. The curve near `(ϖ,0)` belongs to the corrections of the side `−σ`, and for `v ≥ 3δ^6` it is the unperturbed curve; so the first window at `(0,0)` is not influenced. Gluing: at `u = 0` both sides are the analytic function `w^0_+(−u)` plus flat terms; at `u = ϖ` both sides are `(w^0_++φ_0)(u−ϖ)` plus flat terms. The second argument (stable and unstable manifold) is also correct.
 11. **Theorem 1 and Remark 11.1.** `R(ϖ/2) > tan β > R(3ϖ/2)` gives `Rot K ≠ K`. `Rot²K = K`; `K = −K` if `4 | N`; `Rot K = −K` if `N ≡ 2 (mod 4)`. `∂K ∩ ∂Rot K` consists of the `N` points with `u ∈ ϖℤ`.
@@ -66,11 +66,11 @@ Optional: for an inner body `L` that is not a disc there are non-circular planar
 
 | Script | What it tests | Result |
 |---|---|---|
-| `t1_reduction.py` | Lemmas 2.1, 2.2 from the geometry (chords found by intersecting the curve with the line), (3.6), (3.8) for ten pairs `(N,p)`, up to (16,7) and (30,7) | identity (2.5) and chord formula: errors `≤ 3·10^{−15}`; positive curvature; conjugacy `≤ 5·10^{−16}` |
-| `t2_drift.py` | Lemma 4.1, (4.2), Lemma 4.2, (4.9) for nine pairs, `δ = 0.1, 0.01, 0.001`, 40 digits | (4.1), (4.2) exact; `α/((1−λ)ζσ tan β) → 0.666666`, between 0.624 and 0.667 for `|ζ| ≤ 0.8/N`, both signs |
-| `t3_one_step.py` | one correction (7.1) with the exact map, `(4,1), (6,1), (8,3), (10,3)`, both signs, `δ = 0.05, 0.02, 0.01`, two values of `ζ` | `e'/(eζ)` has a finite limit as `κ → 0` and is independent of `ζ`: no hidden negative power of `κ`; the new `E'` has mean value 0 over a period |
+| `t1_reduction.py` | Lemmas 2.1, 2.2 from the geometry (chords found by intersecting the curve with the line), (3.6), (3.8) for ten pairs `(N,p)`, up to (16,7) and (30,7) | identity (2.4) and chord formula (2.3): errors `≤ 3·10^{−15}`; positive curvature; conjugacy `≤ 5·10^{−16}` |
+| `t2_drift.py` | Lemma 4.1, (4.2), Lemma 4.2, (4.7) for nine pairs, `δ = 0.1, 0.01, 0.001`, 40 digits | (4.1), (4.2) exact; `α/((1−λ)ζσ tan β) → 0.666666`, between 0.624 and 0.667 for `|ζ| ≤ 0.8/N`, both signs |
+| `t3_one_step.py` | one correction (7.2) with the exact map, `(4,1), (6,1), (8,3), (10,3)`, both signs, `δ = 0.05, 0.02, 0.01`, two values of `ζ` | `e'/(eζ)` has a finite limit as `κ → 0` and is independent of `ζ`: no hidden negative power of `κ`; the new `E'` has mean value 0 over a period |
 | `t5_separatrix.py` | Lemma 9.2: `w_in+δ𝔰 = O(δ²)`, `τ` grows by `δ+O(δ²)`, `H_0` changes by `O(δ²)`, six pairs | all constants stable for `δ = 0.04, 0.02, 0.01` |
-| `t4_bodies.py` | Sections 7–10 together: true separatrices for `δ = 0.1`, two or three corrections on both sides, `R` from (10.4), chord lengths from (2.3) at 8 points, some of them in the corrected zones on both sides of both fixed points | see below |
+| `t4_bodies.py` | Sections 7–10 together: true separatrices for `δ = 0.1`, two or three corrections on both sides, `R` from (10.4), chord lengths from (2.3) at 8 points `v`, some of them in the corrected zones on both sides of both fixed points | see below |
 
 `t4_bodies.py`, `sup|E'|` in the successive windows (`σ = +`, then `σ = −`), and the final test:
 
@@ -83,9 +83,9 @@ Optional: for an inner body `L` that is not a disc there are non-circular planar
 | (10,3) | 1.70130 | 4.2e-20, 4.7e-21, 3.1e-22 | 1.1e-21, 1.2e-22, 5.7e-24 | 4e-46 | 0.12 |
 | (12,5) | 3.86370 | 2.2e-19, 4.1e-20, 4.1e-21 | 5.1e-23, 1.0e-23, 1.3e-24 | 5e-46 | 0.50 |
 | (14,3) | 1.27905 | 8.0e-21, 5.0e-22, 1.2e-23 | 1.8e-21, 1.1e-22, 2.3e-24 | 9e-47 | 0.05 |
-| (32,1) | 1.00484 | 7.7e-22, 2.8e-24, 3.4e-27 | 7.1e-22, 2.5e-24, 3.0e-27 | NCHORD | NASYM |
+| (32,1) | 1.00484 | 7.7e-22, 2.8e-24, 3.4e-27 | 7.1e-22, 2.5e-24, 3.0e-27 | 1e-47 (after one correction) | 0.013 |
 
-The first column of numbers in each case is the gap of the unperturbed separatrices. The equality of the chords up to rounding (46 digits), with `f` changed on both sides, tests all signs in Sections 3 and 10; the decay in the windows tests Section 7. In all windows `|∫E'|` over a period is `≤ 2·10^{−6}` times `sup|E'|` for the first two corrections (quadratic, no constant).
+The first column of numbers in each case is the gap of the unperturbed separatrices. The equality of the chords up to rounding (46 digits), with `f` changed on both sides, tests all signs in Sections 3 and 10; the decay in the windows tests Section 7. After the first and the second correction `|∫E'|` over a period is at most `8·10^{−6}` times `sup|E'|` (interpolation and quadratic errors; there is no constant term). The case (32,1) is a pair near the unit disc.
 
 ## 5. Credit, literature, style
 

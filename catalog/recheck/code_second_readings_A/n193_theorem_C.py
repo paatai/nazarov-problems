@@ -61,14 +61,15 @@ def sup_on_cells(types, idx, Q, E, row, xs, D):
     return np.maximum(f[:, :-1], f[:, 1:]) + D * D / 8 * second + SL
 
 
-def run(d, k, D=1e-3, smax=1.3):
+def run(d, k, D=1e-3, smax=1.3, reachable=True):
+    """reachable=True: only types (a,c) that occur after exposures from (d,k), that is a <= d-(k-c)"""
     types, idx, E, h, B, Q = data(d, k)
     # consistency: S(Ez) = -2 S(z) + h(z)
     S = np.array([a for a, c in types], float)
     assert np.abs(S @ E + 2 * S - h).max() < 1e-12
     M = int(round(smax / D))
     xs = np.exp(-D * np.arange(M + 1))
-    use = [i for i, (a, c) in enumerate(types) if a >= 1]
+    use = [i for i, (a, c) in enumerate(types) if a >= 1 and (not reachable or a <= d - (k - c))]
     a = S[use][:, None]
     i0 = idx[(d, k)]
     K = np.maximum(sup_on_cells(types, idx, Q, E, -h, xs, D)[use] / a, 0).max(axis=0)
@@ -102,6 +103,10 @@ if __name__ == "__main__":
             s, c = run(d, k, D)
             print("(%d,%d) step %.5f: s_1 = %s, B/S >= %.4f   [report: %.3f, %.2f]"
                   % (d, k, D, "none" if s is None else "%.4f" % s, c, s1, c1), flush=True)
+    print("the same with all types (also those that cannot occur), step 0.001:")
+    for (d, k) in tab:
+        s, c = run(d, k, 1e-3, reachable=False)
+        print("   (%d,%d): s_1 = %s, B/S >= %.4f" % (d, k, "none" if s is None else "%.4f" % s, c), flush=True)
     # pairs for which condition (H) holds: the method must not exclude them
     for (d, k) in ((4, 3), (6, 4), (9, 5), (13, 6), (16, 7), (17, 7), (18, 7)):
         s, c = run(d, k, 1e-3)

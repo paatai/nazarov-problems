@@ -5719,7 +5719,7 @@ Setting: simple symmetric random walk on ℤ^d, d ≥ 3; i.i.d. potential ξ(x,t
   > We remark that a stronger result holds when the boundary of the domain is smooth. For example for the case of a $C^{1,Dini}$ domain the inequality (8) can be replaced by $N_h(x_0,r_1)\le (1+\varepsilon)N(x_0, r_2)$ when $r_1<r_2<R/8$, see \cite{KN}. Thus for $C^{1,Dini}$ domains, we know that the doubling index over balls centered on $\partial\Omega\cap B$ stays uniformly bounded. We do not know if this is still true for Lipschitz domains. For the case of the domains with small Lipschitz constant, we can conclude only that the doubling index $N_h(x_0,r)$ does not grow faster than $r^{-a}$ with some small positive $a$ as $r\to 0$, which is sufficient for our purposes.
 - Restatement: Let $\Omega\subset\mathbb R^d$ be a domain, $B=B(x,R)$ a ball centered on $\partial\Omega$ with $\partial\Omega\cap B$ a Lipschitz graph (possibly with small Lipschitz constant $\tau$), and $h\in C(\overline\Omega)$, $h\not\equiv0$, harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B$. Is $\sup\{N_h(x_0,r): x_0\in\partial\Omega\cap\frac14B,\ 0<r<R/16\}<\infty$? Equivalently, does $h$ have bounded frequency (finite vanishing order, uniformly) at boundary points?
 - Known in the paper: For $C^{1,\mathrm{Dini}}$ boundaries the answer is yes (Kukavica–Nyström). For $\tau$-Lipschitz boundaries with $\tau<\tau_\varepsilon$, Lemma 4 gives $N_h(x_0,r)\le(1+\varepsilon)N_h(x_0,2r)$, hence $N_h(x_0,r)\lesssim r^{-a}N_h(x_0,R/16)$ with $a\approx\log_2(1+\varepsilon)\le2\varepsilon$ (stated for the maximal doubling index of cubes in §3.4, p. 8: $N_h^*(Q_1)\le(2s(Q)/s(Q_1))^{2\varepsilon}N_h^*(Q)$). Lemma 10 (p. 18): the doubling index of the harmonic extension of a Dirichlet eigenfunction is $\le C(r,\Omega_0)\sqrt\lambda$, and "in contrast to the previous results, the doubling index is allowed to blow up as $r\to0$".
-- Assessment: precision=semi-precise (it is not said whether "Lipschitz" means arbitrary or small constant), difficulty=hard, note=bounded boundary doubling for Lipschitz domains would strengthen Tolsa's boundary unique continuation (P132-Q2) and is a natural target for a counterexample; small-constant Lipschitz domains (and even $C^1$, non-Dini domains) are the first test case.
+- Assessment: precision=semi-precise (it is not said whether "Lipschitz" means arbitrary or small constant), difficulty=hard, note=bounded boundary doubling for Lipschitz domains would strengthen Tolsa's boundary unique continuation (P132-Q2) and is a natural target for a counterexample; small-constant Lipschitz domains (and even $C^1$, non-Dini domains) are the first test case. ANSWERED since (this project, 22 December 2026): no for every $d\ge3$, already for $C^1$ domains with arbitrarily small Lipschitz constant; yes for $d=2$; see sheet N099.
 
 ##### P132-Q2: Boundary uniqueness conjecture for harmonic functions in Lipschitz domains
 - Type: known conjecture recalled (not the authors'); verified by Tolsa for small Lipschitz constant
@@ -6575,7 +6575,7 @@ Search window: one session (about 2.5 h, 2026-12-06). The search is not exhausti
 | `nazarov-shapiro-wat-conjecture` | WAT: \(\widehat{\varphi^n}(n-k)\to0\) for every holomorphic self-map \(\varphi\) of the disc that is not a rotation | Shayya, PAMS 2011; Abi-Khuzam arXiv:1909.06634 | OPEN (Cesàro and diagonal-mean versions known) | very precise / hard; **possibly tractable** |
 | `nazarov-shapiro-adjoint-toeplitz` | Is \(C_\varphi^*\), with \(\varphi\) a disc automorphism, strongly asymptotically Toeplitz? | Čučković–Nikpour, JMAA 2013 (zbMATH 1322.47031) | SOLVED (no) | precise / medium |
 | `nps-doubling-index-conjecture` | Surfaces: the average doubling index over \(\lambda^{-1/2}\)-discs on the nodal set is \(O(1)\) (equivalent to the 2D Yau upper bound); weak form implies sign quasi-symmetry. Also NPS's question on the scales at which quasi-symmetry persists | Logunov–Malinnikova, CDM 2018, arXiv:1908.01639; Muirhead–Wigman arXiv:2604.22567 (2026) | SOLVED for closed smooth surfaces, with a constant depending on the metric (preprint of 2026, proof checked twice by this project; see sheet N086). The question on the scales is separate | precise / famous-hard (weak form and scales: hard) |
-| `fnrz-intersection-body-fixed-periodic` | Fixed points and periodic points of the intersection body operator \(I\) | Milman–Shabelman–Yehudayoff, arXiv:2408.08171 | fixed points and period 2 SOLVED; general period PARTIAL | precise / hard |
+| `fnrz-intersection-body-fixed-periodic` | Fixed points and periodic points of the intersection body operator \(I\) | Milman–Shabelman–Yehudayoff, arXiv:2408.08171 | fixed points and period 2 SOLVED; every period for \(I^mK=cK\) SOLVED (preprint, December 2026); modulo \(GL(n)\) answered on sheet N107 | precise / settled |
 | `ntv-two-weight-hilbert-t1` | Two-weight \(L^2\) boundedness of the Hilbert transform \(\iff\) Poisson-\(A_2\) plus testing conditions | Lacey–Sawyer–Shen–Uriarte-Tuero and Lacey, Duke 2014; Alexis et al. arXiv:2301.10046 | SOLVED (yes); the \(p\ne2\) analogue fails | precise / was famous-hard |
 | `nazarov-zvavitch-rotation-invariant-surface-area` | Maximal \(\gamma_p\)-surface area of convex bodies in \(\mathbb R^n\) (problem suggested by Nazarov and Zvavitch) | Livshyts, JMAA 2013, arXiv:1606.02129 | SOLVED (\(\asymp n^{3/4-1/p}\)) | precise / medium |
 | `eiderman-nazarov-riesz-maximum-principle` *(borderline)* | For \(1<s<d-1\) and \(f\ge0\): \(\sup\lvert K_s*f\rvert\le C\sup_{\mathrm{supp} f}\lvert K_s*f\rvert\)? | Jaye (joint with Nazarov), Oberwolfach Report 34/2017 | OPEN | very precise / hard; **possibly tractable** (numerical counterexample search) |
@@ -6596,7 +6596,7 @@ Search window: one session (about 2.5 h, 2026-12-06). The search is not exhausti
 2. **Eiderman–Nazarov maximum principle** (`eiderman-nazarov-riesz-maximum-principle`). A concrete inequality; a numerical search for counterexamples in \(d=3\), \(s\in(1,2)\) is feasible.
 3. **WAT conjecture** (`nazarov-shapiro-wat-conjecture`). An elementary statement about Fourier coefficients of \(\varphi^n\).
 4. **One-ended amenable Lyons–Nazarov case** (Bowen–Kun–Sabok Question 1.5). No progress found in Kun–Tóth arXiv:2512.17071 or Bernshteyn–Bowen–Weilacher arXiv:2606.11558.
-5. **Periodic points of the intersection body operator** for periods \(m\ge3\). Spektor (arXiv:2607.09412, 2026) confirms this is open. Lin (arXiv:2611.23812) handles a related operator with a strict Lyapunov functional, a template worth trying for \(I\).
+5. **Periodic points of the intersection body operator** for periods \(m\ge3\). Settled (updated 2026-12-22): sheet N107 (7 December 2026), and for \(I^mK=cK\) also Lin–Tang, arXiv:2611.23812v2 (15 December 2026). Before that, Spektor (arXiv:2607.09412, July 2026) described it as open.
 6. **Growth of reflectionless measures at infinity** (`jaye-nazarov-reflectionless-rigidity`, second question). Is \(\mu(B(0,R))\ge R^{s/2+\varepsilon}\) for nonzero \(\Lambda\)-nice reflectionless measures, \(1<s<d-1\)? Precise, and more approachable than the rigidity question itself.
 7. **Schwartz-convergent interpolation for supercritical pairs** (`kns-schwartz-convergent-interpolation`). Extend Cassese–Ramos beyond \(\alpha,\beta<2/9\). Per their remark, better decay estimates for \(a_n,\widehat a_n\) automatically enlarge the range.
 8. **Monotonicity in \(p\) of \(\ell^p\)-relaxation consensus times** (`anp-lp-relaxation-monotonicity`). Precise, and testable numerically on small graphs.
@@ -7154,7 +7154,7 @@ Very precise, and natural for potential theory. Difficulty: hard. A positive ans
 
 ### Fixed and periodic points of the intersection body operator (Fish–Nazarov–Ryabogin–Zvavitch)
 
-**Status: fixed points SOLVED and period 2 SOLVED (Milman–Shabelman–Yehudayoff 2024). Higher periods are partially answered; the general periodic-point question is formally OPEN.**
+**Status: PARTIALLY SOLVED in the literature** (updated 2026-12-22; see sheet N107). Fixed points and period 2: Milman–Shabelman–Yehudayoff 2024. Every period, \(I^mK=cK\): Lin–Tang, preprint of 15 December 2026. The full question modulo \(GL(n)\), that is \(I^mK=TK\) with \(T\in GL(n)\), is answered on sheet N107 (7 December 2026): only ellipsoids.
 
 #### Origin
 A. Fish, F. Nazarov, D. Ryabogin, A. Zvavitch, *The unit ball is an attractor of the intersection body operator*, Adv. Math. 226 (2011). They prove that iterates \(I^mK\), suitably normalized, converge to the ball for \(K\) close to the ball. They then ask for all fixed points and all periodic points.
@@ -7176,9 +7176,9 @@ For a star body \(K\subset\mathbb R^n\), the intersection body \(IK\) has radial
 - **Periodic points:** if \(I^mK=cK\) for some \(m\ge1\), what can \(K\) be?
   - \(m=2\): exactly the centered ellipsoids (MSY).
   - Every centered ellipsoid satisfies \(I^2E=cE\), so ellipsoids are periodic points of every even period.
-  - Open: does \(I^mK=cK\) for some \(m\ge3\) force \(K\) to be an ellipsoid? MSY call their Theorem 1.1 only "a partial answer" to the periodic-point question. Only the abstract and introduction were read here.
+  - \(m\ge3\): \(I^mK=cK\) forces \(K\) to be a centered ellipsoid (Lin–Tang 2026, below; sheet N107). MSY call their Theorem 1.1 only "a partial answer" to the periodic-point question.
 
-#### Later work (2026): \(m\ge3\) still open for the classical operator
+#### Later work (2026)
 - **S. Spektor**, *Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy*, arXiv:2607.09412 (July 2026). §1:
   > "We make no claim on the global periodic problem \(\IB^m K = cK\) for \(m\ge 3\), which remains open and appears to require non-perturbative, geometric methods in the spirit of [MSY2025]"
 
@@ -7186,13 +7186,12 @@ For a star body \(K\subset\mathbb R^n\), the intersection body \(IK\) has radial
   > "Resolving \(\IB^mK=cK\) for \(m\ge3\) therefore appears to require a global, variational argument in the spirit of [MSY2025]; the self-adjointness of \(\Rad\) that makes the functional \(\abs{\IB K}\) tractable for \(m=2\) does not obviously survive iterating \(\IB\) three or more times"
 
   Spektor gives an explicit, dimension-uniform stability rate near the ball. He also notes that the linearisation at the ball cannot tell period 2 apart from higher even periods.
-- **Youjiang Lin**, *Fixed and periodic points of bi-dual intersection operators*, arXiv:2611.23812 (November 2026). This classifies the periodic points of the different operators \(\mathbb I_m=\mathbb I_{m,m+1}\), \(1\le m\le n-2\), as balls. The method is a strict Lyapunov inequality, \(\mathcal E_m(\mathbb I_mK)\ge\mathcal E_m(K)\), with equality iff \(\mathbb I_mK=cK\), so every periodic point is a fixed point.
+- **Youjiang Lin, Zhongwen Tang**, *Fixed and periodic shapes of bi-dual intersection operators with integer indices*, arXiv:2611.23812v2 (15 December 2026, unrefereed). Theorem 1.1 with \(m=n-1\), \(q=n\) and formula (7.31): \(I^{2r}K=cK\) for some \(r\ge1\) only if \(K\) is a centered ellipsoid.
+- **Youjiang Lin**, *Fixed and periodic points of bi-dual intersection operators*, version 1 of the same preprint (18 November 2026). This classifies the periodic points of the different operators \(\mathbb I_m=\mathbb I_{m,m+1}\), \(1\le m\le n-2\), as balls. The method is a strict Lyapunov inequality, \(\mathcal E_m(\mathbb I_mK)\ge\mathcal E_m(K)\), with equality iff \(\mathbb I_mK=cK\), so every periodic point is a fixed point.
 - **Lin–Xiong** (2025): \(I_i^2K=cK\) forces a ball for the lower-order operators \(I_i\), \(1\le i\le n-2\).
 
 #### Assessment
-The residual question is precise: if \(I^mK=cK\) for some \(m\ge3\), must \(K\) be an ellipsoid? Difficulty: hard.
-
-A natural route is a functional that is monotone along the iteration of \(I\) and strict off ellipsoids, which would reduce periodic points to the solved period-2 case. This is the approach that works for Lin's \(\mathbb I_m\). Spektor identifies finding such a functional as the obstacle. Possibly tractable for a specialist.
+Settled: sheet N107 (every \(m\ge1\) and every \(T\in GL(n)\)). The functional that Spektor asks for is \(|IK|/|K|^{n-1}\) (its monotonicity is known in substance from Wei, Wang and Lu 2015): it is invariant under \(GL(n)\), it does not decrease along orbits, and it keeps its value only if \(I^2K=cK\). What stays open concerns the dynamics: whether the orbit of some star body leaves every bounded set in the Banach–Mazur distance.
 
 ### Sharp \(L^\infty\) bound for the extremal solution of the Gelfand-type turbulent-jet problem (left open by Gordon–Moroz–Nazarov) *(borderline)*
 

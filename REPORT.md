@@ -9,8 +9,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 69 (citations in the README).
 - **Solved in this repository:** 78 (63 answered positively or constructively, 15 disproved).
-- **Partially solved in this repository:** 81 (the question itself remains open).
-- **Open, with no verified result of this project:** 9 (3 still open in the literature, 2 partially solved by others, 4 of unclear status).
+- **Partially solved in this repository:** 82 (the question itself remains open).
+- **Open, with no verified result of this project:** 8 (3 still open in the literature, 2 partially solved by others, 3 of unclear status).
 - **Papers:** 120 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -21,10 +21,10 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 69 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 78 | answered by this project (63 solved, 15 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 81 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 3 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 2 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 3 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -48,6 +48,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N024 | solved | Sharpness of (p/(p−1))^{1/p} for the uncentered maximal function | answer: YES, the constant in the lower bound ‖Mf‖_p ≥ (p/(p−1))^{1/p} ‖f‖_p for the uncentered maximal function M is the best possible, on the line and, in every dimension n, for parallelepipeds with sides parallel to n fixed vectors; paper final | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) |
 | N026 | solved | Dyadic martingale transforms with multipliers \|ε\| ≤ 1 and with signs ±1 have the same weighted weak-type (1,1) constant over all A₁ weights with [w] ≤ Q, for one- and two-sided level sets | solved: yes, it is the same, for both forms of the weak-type norm. For every Q ≥ 1 the best constant in the weighted weak-type (1,1) estimate of dyadic martingale transforms over all dyadic A₁ weights with [w]_{A₁} ≤ Q does not change if the signs ε_J = ±1 … | — |
 | N027 | partial | An explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of martingale transforms with A₁ weights; the exact Bellman function is open | partial: the question of the first source and the weak form of the problem are solved, an explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of dyadic martingale transforms with \|ε_J\| ≤ 1. With S = 2Q, K = … | — |
+| N028 | partial | What sparse operators lose: nothing for all Calderón–Zygmund operators together, the cancellation T1 = 0 for two weights, exactly a factor log [w] against martingale transforms on one weight | partial: the question has no single precise form; four precise versions of it are answered. (1) All operators together: nothing is lost. An inequality that depends only on \|f₁\|, …, \|f_m\| and monotonically on \|T[f₁, …, f_m]\| (two weights, weak type, modular … | — |
 | N029 | partial | Lower bounds for uncentered maximal functions - the exact constant (p/(p−1))^(1/p) for balls in every dimension; a gain that does not depend on the dimension for every convex body and every p | partial: question (a) is answered for the uncentered operator (λ = 1), for Euclidean balls with the exact constant; question (b) in part. (a) Euclidean balls and ellipsoids: the best constant in ‖M₁f‖_p ≥ A‖f‖_p, f ≥ 0, is A(n,p,1) = (p/(p−1))^(1/p) for every … | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) |
 | N031 | solved | Matrix-weighted bounds for positive sparse operators | answer NO for every matrix size d ≥ 3: in the dyadic formulation of the source (its §5 uses dyadic A₂ and A∞) there are 3×3 weights with [W]^{dy}_{A₂} ≤ Q and sparse families S with ‖L_S ⊗ I_d‖ ≥ cQ^{3/2}, so the exponent 3/2 cannot be improved (built on a … | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) |
 | N033 | partial | Exact constant in the Chang–Wilson–Wolff Bellman function | partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper's computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774; paper final | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) |
@@ -195,11 +196,11 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-3 problems are still open in the literature as of December 2026 and have no verified result here; 2 are partially solved by others; 4 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+3 problems are still open in the literature as of December 2026 and have no verified result here; 2 are partially solved by others; 3 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N088, N164, N183
 - **Partially solved:** N122, N203
-- **Unclear:** N028, N038, N058, N101
+- **Unclear:** N038, N058, N101
 
 ## 4. What failed, or remains open after an attack
 
@@ -217,6 +218,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/constant-sections-projections/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
+- `targets/density-zero-spectrum-3/`
 - `targets/endotactic-planar/`
 - `targets/factorization-coloured-noise/`
 - `targets/gef-linear-statistics-critical/`
@@ -248,7 +250,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/separated-bumps/`
 - `targets/skeleton-sphere-general/`
 - `targets/skeleton-sphere-three/`
-- `targets/sparse-information-loss/`
 - `targets/sqg-dissipative-blowup/`
 - `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces holds if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general; N142: Largeness is determined by finite subsystems if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general

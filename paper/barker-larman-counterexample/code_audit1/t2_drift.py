@@ -5,7 +5,7 @@ from disc import Disc
 
 mp.dps = 40
 cases = [(4, 1), (6, 1), (8, 1), (8, 3), (10, 3), (12, 5), (14, 3), (16, 7), (30, 7)]
-print('N p delta | residual of (4.1) | c_sigma/(4.2)-1 | max |Y_+-Y_-|/(kappa zeta^2 tan b) | alpha/((1-lam) zeta sigma tan b) at zeta -> 0, and range over |zeta|<=0.2*(4/N) | (4.9)')
+print('N p delta | residual of (4.1) | c_sigma/(4.2)-1 | max |Y_+-Y_-|/(kappa zeta^2 tan b) | alpha/((1-lam) zeta sigma tan b) at zeta -> 0, and range over |zeta|<=0.2*(4/N) | (4.7)')
 for N, p in cases:
     for delta in ('0.1', '0.01', '0.001'):
         D = Disc(N, p, delta, K=50)
@@ -25,7 +25,7 @@ for N, p in cases:
                 x = -mp.log(z) / kap
                 r = D.alpha(s, x) / ((1 - lam) * z * s * tb)
                 (lo if q < 1e-5 else hi).append(r)
-        # (4.9): W(x+1) = W(x) + phi_0(Y(x)), Y(x+1)-Y(x) = gamma(W(x+1))
+        # (4.7): W(x+1) = W(x) + phi_0(Y(x)), Y(x+1)-Y(x) = gamma(W(x+1))
         x = -mp.log(z0 / 2) / kap
         w = max(max(abs(D.W(s, x + 1) - D.W(s, x) - D.phi0(D.Y(s, x))), abs(D.Y(s, x + 1) - D.Y(s, x) - D.g(s, D.W(s, x + 1)))) for s in (1, -1))
         print('%2d %d %-6s| %s | %s | %s | %s ; [%s, %s] | %s' % (N, p, delta, nstr(res, 2), nstr(D.cp[2] / cs - 1, 2), nstr(dif, 4), nstr(lo[0], 6), nstr(min(hi), 4), nstr(max(hi), 4), nstr(w, 2)))

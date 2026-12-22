@@ -9,3 +9,60 @@ gradient test: max error 1.0e-10
   L= 1.0 clusters           0.748 0.932 1.135 1.828
   L= 0.5 integers           1.039 0.976 0.942 0.919
   L= 0.5 dilation 1.5/L     0.487 0.426 0.391 0.369
+  L= 0.5 dilation 1.97/L    0.565 0.446 0.393 0.359
+  L= 0.5 tapered 2/L        0.647 0.528 0.456 0.410
+  L= 0.5 random gaps [1,2]  0.770 0.914 0.966 1.244
+  L= 0.5 clusters           1.117 1.402 1.852 2.759
+  L= 0.1 integers           3.358 3.439 3.608 3.691
+  L= 0.1 dilation 1.5/L     0.487 0.426 0.391 0.369
+  L= 0.1 dilation 1.97/L    0.565 0.446 0.393 0.360
+  L= 0.1 tapered 2/L        0.647 0.527 0.456 0.410
+  L= 0.1 random gaps [1,2]  2.507 2.550 2.769 2.868
+  L= 0.1 clusters           2.945 3.196 4.086 5.554
+(2) minimisation over gaps in [1,gmax], a_j >= 0, |arg a_j| <= 0.0: min R/(L cos alpha)
+  L= 1.0 N=  2: 0.7148   start type 2, gaps 1.37..1.37 median 1.37, nonzero a_j 2   [56s]
+  L= 1.0 N=  4: 0.5362   start type 2, gaps 1.51..1.59 median 1.56, nonzero a_j 4   [56s]
+  L= 1.0 N=  8: 0.4271   start type 0, gaps 1.58..1.75 median 1.72, nonzero a_j 8   [57s]
+  L= 1.0 N= 16: 0.3591   start type 3, gaps 1.62..1.86 median 1.83, nonzero a_j 16   [59s]
+  L= 1.0 N= 32: 0.3179   start type 3, gaps 1.01..1.91 median 1.89, nonzero a_j 32   [64s]
+  L= 1.0 N= 64: 0.2909   start type 1, gaps 1.01..1.94 median 1.87, nonzero a_j 64   [84s]
+  L= 0.5 N=  2: 0.7148   start type 0, gaps 2.73..2.73 median 2.73, nonzero a_j 2   [84s]
+  L= 0.5 N=  4: 0.5362   start type 2, gaps 3.02..3.17 median 3.12, nonzero a_j 4   [84s]
+  L= 0.5 N=  8: 0.4271   start type 1, gaps 3.16..3.50 median 3.44, nonzero a_j 8   [85s]
+  L= 0.5 N= 16: 0.3591   start type 1, gaps 3.24..3.72 median 3.67, nonzero a_j 16   [89s]
+  L= 0.5 N= 32: 0.3173   start type 1, gaps 1.73..3.84 median 3.79, nonzero a_j 31   [94s]
+  L= 0.5 N= 64: 0.2857   start type 1, gaps 3.31..3.89 median 3.85, nonzero a_j 64   [111s]
+  L= 0.2 N=  2: 0.7148   start type 3, gaps 6.83..6.83 median 6.83, nonzero a_j 2   [111s]
+/agent/repos/nazarov-problems/targets/mps-critical-length/code_audit_A/try_to_violate.py:34: RuntimeWarning: divide by zero encountered in divide
+  gr = np.concatenate([dg/I, dr/I-w/S]+([dth/I] if alpha else []))
+/agent/repos/nazarov-problems/targets/mps-critical-length/code_audit_A/try_to_violate.py:35: RuntimeWarning: divide by zero encountered in scalar divide
+  return np.log(I/S), gr
+  L= 0.2 N=  4: 0.5362   start type 1, gaps 7.54..7.93 median 7.79, nonzero a_j 4   [111s]
+  L= 0.2 N=  8: 0.4271   start type 1, gaps 7.90..8.75 median 8.60, nonzero a_j 8   [112s]
+  L= 0.2 N= 16: 0.3591   start type 1, gaps 8.09..9.29 median 9.16, nonzero a_j 16   [114s]
+  L= 0.2 N= 32: 0.3148   start type 1, gaps 8.21..9.61 median 9.52, nonzero a_j 32   [117s]
+  L= 0.2 N= 64: 0.2876   start type 1, gaps 7.35..9.67 median 9.54, nonzero a_j 64   [130s]
+(3) minimisation over gaps in [1,gmax], a_j >= 0, |arg a_j| <= 1.2: min R/(L cos alpha)
+  L= 1.0 N=  2: 1.9727   start type 1, gaps 1.37..1.37 median 1.37, nonzero a_j 2   [130s]
+  L= 1.0 N=  4: 1.4797   start type 4, gaps 1.51..1.59 median 1.56, nonzero a_j 4   [130s]
+  L= 1.0 N=  8: 1.1786   start type 0, gaps 1.58..1.75 median 1.72, nonzero a_j 8   [132s]
+  L= 1.0 N= 16: 0.9909   start type 1, gaps 1.62..1.86 median 1.83, nonzero a_j 16   [137s]
+  L= 1.0 N= 32: 0.8839   start type 1, gaps 1.00..1.91 median 1.85, nonzero a_j 32   [142s]
+  L= 1.0 N= 64: 0.8693   start type 1, gaps 1.00..1.95 median 1.84, nonzero a_j 64   [164s]
+  L= 0.5 N=  2: 1.5900   start type 3, gaps 1.00..1.00 median 1.00, nonzero a_j 2   [164s]
+  L= 0.5 N=  4: 1.0990   start type 2, gaps 1.00..1.48 median 1.02, nonzero a_j 4   [164s]
+  L= 0.5 N=  8: 0.9052   start type 4, gaps 1.00..3.80 median 1.74, nonzero a_j 8   [165s]
+  L= 0.5 N= 16: 0.8181   start type 0, gaps 1.00..2.07 median 1.00, nonzero a_j 14   [167s]
+  L= 0.5 N= 32: 0.7125   start type 2, gaps 1.00..4.08 median 1.42, nonzero a_j 31   [171s]
+  L= 0.5 N= 64: 0.6849   start type 2, gaps 1.00..3.64 median 1.64, nonzero a_j 63   [186s]
+  L= 0.2 N=  2: 1.2983   start type 2, gaps 1.23..1.23 median 1.23, nonzero a_j 2   [186s]
+  L= 0.2 N=  4: 1.0016   start type 2, gaps 1.24..5.63 median 1.29, nonzero a_j 4   [186s]
+  L= 0.2 N=  8: 0.8583   start type 3, gaps 1.00..6.84 median 2.55, nonzero a_j 7   [187s]
+  L= 0.2 N= 16: 0.9191   start type 0, gaps 1.00..5.48 median 1.48, nonzero a_j 9   [189s]
+  L= 0.2 N= 32: 0.8688   start type 1, gaps 8.21..9.61 median 9.52, nonzero a_j 32   [192s]
+  L= 0.2 N= 64: 0.8002   start type 1, gaps 6.29..9.71 median 9.43, nonzero a_j 64   [203s]
+(4) control, alpha = pi/2: a_j = (-1)^(j-1) binom(n,j-1), lambda_j = j
+  L=1.0: R for n = 4, 8, 16, 32: 9.68e-01 1.23e+00 1.67e+00 2.31e+00
+  L=0.9: R for n = 4, 8, 16, 32: 7.14e-01 7.96e-01 8.72e-01 8.53e-01
+  L=0.5: R for n = 4, 8, 16, 32: 7.31e-02 1.84e-02 1.19e-03 4.73e-06
+EXIT 0

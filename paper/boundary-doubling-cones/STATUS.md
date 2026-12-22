@@ -1,3 +1,11 @@
+## Version 3.1 (02:28 PT, 22 December 2026): the general question is answered in the negative; the paper stays FINAL
+
+The question whether the boundary doubling index is bounded in Lipschitz domains has been answered since, in the negative, for every d ≥ 3 and already for C¹ domains with arbitrarily small Lipschitz constant (sheet N099, Theorem 1). Changed: the abstract, the paragraph after the quotation in Section 1, two sentences in Section 1.5; a dated note after Problem 1 with the counterexample, the failure of strong unique continuation and the bounded cases beyond the Dini condition; Problem 4; references [Gal] and [N099] added. All theorems of the paper concern special classes of domains and are not affected.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 3.1".
+Acknowledgments: standard acknowledgment sentence.
+36 pages. `main.tex` md5 `f00430fd700fb6cca83158fa5b4c5b5f`, `main.pdf` md5 `091a52ce1bd85c2f9a300dd7262da36a`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; one underfull page, as in version 3; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `71dd587d97faa833618625687d5992a8`, `main.pdf` md5 `332149adbfa11a0df22000cf8d10813e`; its record follows.
+
 # Status — paper/boundary-doubling-cones
 
 # Version 3: FINAL (2026-12-09 14:27 PT; both version-3 paper audits passed with fixes and both confirmed version 3, revision 1 with PASS: `AUDIT_paper_1_v3.md` and `AUDIT_paper_2_v3.md`, sections "Confirmation round (version 3, revision 1)"; `main.tex` md5 `71dd587d97faa833618625687d5992a8`, `main.pdf` md5 `332149adbfa11a0df22000cf8d10813e`, 36 pp.)

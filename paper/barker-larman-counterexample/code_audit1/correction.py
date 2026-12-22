@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Audit 1: the correction of Section 7 (formula (7.1)) with the exact map, for general (N,p).
+# Audit 1: the correction of Section 7 (formula (7.2)) with the exact map, for general (N,p).
 # The cut-off is chi(x) = B(x) - B(x-1), B a smooth step on [-0.2,0.2]; so sum chi(x+n) = 1.
 from mpmath import mp, mpf, exp, log, pi, sin, cos
 
@@ -77,7 +77,7 @@ class Side:
         return x, q - self.D.W(self.s, x)
 
     def add_correction(self, X, E, nq=240):
-        """(7.1): E is a function on [X,X+3] (potential of the arriving curve)"""
+        """(7.2): E is a function on [X,X+3] (potential of the arriving curve)"""
         D, s = self.D, self.s
         lo, hi = X + mpf('0.8'), X + mpf('2.2')
         h = (hi - lo) / nq

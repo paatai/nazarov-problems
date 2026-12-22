@@ -2,7 +2,8 @@
 """The local pattern of Lemma 4.1 of constructor_A5.md, which constructor_A7.md uses (Section 2).
 
 u = w_0 + eta w,  w_0 = cos y_2 - cos y_1,  w a sum of plane waves with |xi| = 1 and w(0) = 0, grad w(0) = 0, w(z) = -1 at the
-points z != 0, |z| <= 11, of the lattice {pi k : k_1 + k_2 even}.
+points z != 0, |z| <= 9.5, of the lattice {pi k : k_1 + k_2 even}.  (The file takes |z| <= 11; the points with |z| = 9.93 are not needed for
+the statement on |y| <= 9, and without them w is of moderate size.)
 1. critical points of u in |y| <= 9 (Newton from a grid): the smallest |u| at a critical point other than 0;
 2. random perturbations v of u by eps * (sum of 30 plane waves with |xi| <= 3, normalized in C^3), made critical at a point with value c:
    unique critical point with |v| <= c_3, its type, and the number of closed components of {v = 0} in |y| <= 8 for c < 0 and c > 0
@@ -13,7 +14,7 @@ import contourpy
 
 rng = np.random.default_rng(5)
 Z = np.array([np.pi * np.array([i, j]) for i in range(-4, 5) for j in range(-4, 5)
-              if (i + j) % 2 == 0 and 0 < np.pi * np.hypot(i, j) <= 11])
+              if (i + j) % 2 == 0 and 0 < np.pi * np.hypot(i, j) <= 9.5])
 m = 60
 ang = np.pi * (np.arange(m) + 0.5) / m
 xi = np.stack([np.cos(ang), np.sin(ang)], 1)
@@ -69,7 +70,7 @@ others = [abs(v) for p, v, D in C if np.linalg.norm(p) > 1e-6]
 c3 = 0.5 * min(others)
 print("critical points in |y|<=9: %d; value at 0: %.1e; smallest |u| at the others: %.4f; c_3 := half of it" %
       (len(C), [v for p, v, D in C if np.linalg.norm(p) < 1e-6][0], min(others)))
-s = np.linspace(-8, 8, 1601)
+s = np.linspace(-8, 8, 2401)
 gx, gy = np.meshgrid(s, s, indexing="ij")
 
 
@@ -87,7 +88,8 @@ def closed(xi_, a, b):
     return n, around
 
 
-for eps in (0.0, 1e-3, 3e-3):
+for rel in (0.0, 0.1, 0.25):
+    eps = rel * c3
     res = []
     for trial in range(1 if eps == 0 else 12):
         k = 30
@@ -96,14 +98,14 @@ for eps in (0.0, 1e-3, 3e-3):
         a2, b2 = rng.normal(size=k), rng.normal(size=k)
         nrm = np.sum(np.hypot(a2, b2) * np.maximum(1, np.linalg.norm(x2, axis=1)) ** 3)   # bound for the C^3 norm
         X = np.vstack([XI, x2, [[0.0, 0.0]]])
-        a, b = np.concatenate([A, eps * a2 / nrm * 6, [0]]), np.concatenate([B, eps * b2 / nrm * 6, [0]])
+        a, b = np.concatenate([A, eps * a2 / nrm, [0]]), np.concatenate([B, eps * b2 / nrm, [0]])
         near = [q for q in crit(X, a, b) if abs(q[1]) <= c3]
         ok = len(near) == 1 and near[0][2] < 0
         v0 = near[0][1]
         cnt = []
-        for c in (-2e-3, 2e-3):          # shift the critical value to c
+        for c in (-0.2 * c3, 0.2 * c3):          # shift the critical value to c
             a[-1] = c - v0
             cnt.append(closed(X, a, b))
         res.append((ok, cnt[0][0] - cnt[1][0], cnt[0][1], cnt[1][1]))
-    print("eps=%g: unique near-critical saddle in all cases: %s; (closed for c<0) - (closed for c>0): %s; loops around (pi,0): c<0 %s, c>0 %s"
-          % (eps, all(r[0] for r in res), sorted({r[1] for r in res}), sorted({r[2] for r in res}), sorted({r[3] for r in res})))
+    print("|v-u|_{C^3} <= %.2f c_3: unique near-critical saddle in all cases: %s; (closed for c<0) - (closed for c>0): %s; loops around (pi,0): c<0 %s, c>0 %s"
+          % (rel, all(r[0] for r in res), sorted({r[1] for r in res}), sorted({r[2] for r in res}), sorted({r[3] for r in res})))

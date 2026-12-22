@@ -29,7 +29,7 @@ def pval(c, y):
 def pder(c): return np.array([k*c[k] for k in range(1, len(c))], LD)
 
 # --- piecewise Chebyshev interpolation with exact antiderivative (degree ND on each panel)
-ND = 22
+ND = 34
 _th = np.array([ld(mp.cos(mp.pi*(2*k + 1)/(2*(ND + 1)))) for k in range(ND + 1)])
 _C = np.array([[ld((2 if j else 1)*mp.cos(mp.pi*j*(2*k + 1)/(2*(ND + 1)))/(ND + 1)) for k in range(ND + 1)] for j in range(ND + 1)])
 def cheb_int(c):          # antiderivative coefficients (axis 0), vanishing at -1

@@ -10,7 +10,13 @@ For every such pattern and every labelling of the corners of the pieces (reflect
 systems are solved: the angle sums at all vertices, then the lengths: every segment of the dissection has one length,
 the segments along a side of a piece add up to the length of that side of the prototile, and the segments along each
 outer side add up to 1.  "sides>0" means that the length system has a solution with positive sides of the prototile.
-The conditions are necessary, not sufficient: sides and angles of the prototile are not compared here.
+The conditions are necessary, not sufficient: sides and angles of the prototile are not compared here.  For a surviving
+system one point of its solution space is printed ("dim" is the dimension of that space), so a printed side may be 0.
+
+Result for n = 5 (output.txt).  k = 5: no graph.  k = 4: no system has positive sides.  k = 3: two systems survive, both
+with the unique solution: angles 30, 60, 90 degrees and sides 1/3, 2/3, 2/3; this is impossible, because the sides of
+such a triangle are proportional to 1, sqrt(3), 2.  k >= 6 is excluded for every n by counting corners.
+Controls: n = 2 (two halves), n = 3 (three triangles 120-30-30; three kites 120-90-60-90), n = 4 (four triangles).
 """
 import sys, itertools, collections
 from fractions import Fraction as Fr
@@ -148,4 +154,4 @@ for gi,G in enumerate(G8):
                 res['dim %d, sides>0 %s, all segments>0 %s'%(len(B),ok,full)]+=1
                 if full: sols.append(([str(x) for x in x0[len(E):]],[tuple(map(str,x)) for x in [solve([list(a)+[c] for a,c in key]+[[1]*k+[3*(k-2)]],k)[0]]],len(solve([list(a)+[c] for a,c in key]+[[1]*k+[3*(k-2)]],k)[1])))
 print('n=%d k=%d: graph types %d, marked %d, flat patterns %d, angle-feasible assignments %d'%(n,k,len(types),marked,patterns,kept)); print(dict(res))
-for s in sols: print('sides',s[0],'| angles in units of 60 degrees',s[1],'| free angle parameters',s[2])
+for s in sorted(set(map(repr,sols))): print('surviving system: sides, angles in units of 60 degrees, number of free angle parameters =',s)

@@ -15,6 +15,7 @@ All searches and checks were run on 2026-12-06. Tools used: arXiv API (abstract 
 
 By ID: 5 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 3 UNCLEAR.
 
+- 2026-12-22: P001-Q1 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block.
 - 2026-12-22: P140-Q1 is now PARTIALLY SOLVED (n = 3 solved, preprint, after two complete independent readings of the proof; n ≥ 4 open); see the last line of its block.
 - 2026-12-21: P055-Q1 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block. The counts above and the labelling note below are those of the earlier checks.
 
@@ -30,7 +31,7 @@ New findings that change catalogue assessments:
 
 ### P001-Q1: Reinhardt's problem (the smoothed octagon is the worst packer)
 - Statement: Among centrally symmetric convex bodies K ⊂ R², the lattice packing density |K|/(4Δ(K)) is minimized exactly by the affine images of the smoothed octagon, with minimum δ_oct = (8 − 4√2 − ln 2)/(2√2 − 1) ≈ 0.902414.
-- Status: UNCLEAR (claimed solved: an AI-generated machine-checked Lean proof and two unrefereed 2026 human preprints; no refereed proof yet)
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved: an AI-generated machine-checked Lean proof and two unrefereed 2026 human preprints; no refereed proof yet)
 - Evidence:
   - A machine-checked Lean 4 proof in a public code repository ("lean4-smoothed-octagon"). It is AI-generated and was entered in a public registry of formal proofs on 2026-11-09. It was also posted as an AI-generated preprint (id 2611.01240) on a preprint server for AI-generated papers. I checked the main formal statement. It bounds the density of every packing of the plane by congruent copies of a centrally symmetric convex body. For such bodies this is equivalent to the lattice statement, since packing density equals lattice packing density (L. Fejes Tóth 1950, Rogers 1951).
   - Independent human proofs: F. Xue, arXiv:2611.21470 (Nov 2026, v2 Nov 22, about 430 pp.), and L. Schmutz, DOI 10.5281/zenodo.24268922 (2026).
@@ -46,6 +47,7 @@ New findings that change catalogue assessments:
   - Read the formal statement in the repository.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
   suggested angle=none.
+- 2026-12-22: **SOLVED (preprint).** T. C. Hales, "Streamlining three recent proofs of the Reinhardt conjecture", preprint 2611.01057v1, hexagonmath.org, 25 November 2026 (unrefereed; automated assistance disclosed by the author), Theorem 1: for every centrally symmetric convex body K ⊂ R² the packing density is ≥ (8 − 4√2 − ln 2)/(2√2 − 1), with equality exactly for the invertible affine images of the smoothed octagon; the proof bounds the lattice density |K|/(4Δ(K)). It combines ideas of three independent proofs of November 2026: T.-A. Vu-Le (formal proof, registered 9 November), L. Schmutz (DOI 10.5281/zenodo.24268922, 16 November), F. Xue (arXiv:2611.21470, 16 November, v2 22 November). Complete proof of Hales' text read line by line, independently, by two readers, no gap; finite computations repeated with other programs; quoted results that are only sketched in their sources proved in full (`catalog/recheck/deep_check_N101_A.md`, `catalog/recheck/deep_check_N101_B.md`; sheet N101). The three other proofs were not checked by this project. Nothing of the question remains open.
 
 ### P025-Q1: Milman's question on ψ₂-directions
 - Statement: Is there a universal constant C such that every isotropic convex body K ⊂ R^n (volume 1) has a direction θ ∈ S^{n−1} with ‖⟨·,θ⟩‖_{ψ₂(K)} ≤ C?

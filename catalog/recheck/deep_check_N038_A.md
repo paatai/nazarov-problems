@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N038: first deep reading (reader A) of a claimed solution
 
-FINAL VERSION, Tuesday 22 December 2026, @@TIME@@ PT. History: first version Monday 23:56 PT; version 2 (own verdict on everything except Proposition 4.2) saved Tuesday 01:23 PT, **before** I opened the report of reader B (`deep_check_N038_B.md`). Sections 3, 5.1, 5.2 and 7 come from version 2. Third-party sources only in /tmp.
+FINAL VERSION, Tuesday 22 December 2026, 02:31 PT. History: first version Monday 23:56 PT; version 2 (own verdict on everything except Proposition 4.2) saved Tuesday 01:23 PT, **before** I opened the report of reader B (`deep_check_N038_B.md`). The table in Section 3 and Sections 5.1, 5.2 are those of version 2; some equation numbers were shifted there and are corrected here. Third-party sources only in /tmp.
 
 ## 1. Verdict
 
@@ -12,7 +12,7 @@ FINAL VERSION, Tuesday 22 December 2026, @@TIME@@ PT. History: first version Mon
 | Source | Y. Peng, H. Tang, Z. Zheng, *The exact asymptotic for the Favard length of the four-corner Cantor set*, preprint 2612.01998v2 (14 December 2026, 28 pp.). PDF md5 1dc620ac1d02d62e36db3531f2af8f50, main.tex md5 8816808e7da153c667587179edbcc4d2 |
 | Text of the preprint without Proposition 4.2 | **VALID**, no repair needed, no computation used |
 | Proposition 4.2 (integrable bound for E_j/D_k on the slopes [c,1], c > 1/2) | **GAP in the text**: the inequalities are quoted from formal files with a very large certificate |
-| Repair: own proof of Proposition 4.2 by reader B (his Section 4) | **VALID**. I checked it line by line (Section 4 below); its finite computation is confirmed by my own program in exact integer arithmetic, written from the text of his lemma before I opened his code |
+| Repair: own proof of Proposition 4.2 by reader B (his Section 4, file version of 01:29 PT) | **VALID**. I checked it line by line (Section 4 below); its finite computation is confirmed by my own program in exact integer arithmetic, written from the text of his lemma before I opened his code |
 | **Whole theorem** | **VALID WITH FIXES.** With this repair the proof is complete and does not depend on the formal supplement |
 | Question of the sheet | answered completely: phi(n) = log n/n, p = 1 |
 
@@ -20,7 +20,7 @@ For the question of the sheet (order of magnitude) a much shorter part of the pr
 
 ## 2. Match with the question
 
-Theorem 1.1 (verbatim): "For the deterministic four-corner approximants, lim n F_n/log n = C = [the series above]. In particular F_n ~ C n^{-1} log n, and there are absolute constants 0 < c < B such that c(log n)/n <= F_n <= B(log n)/n for every integer n >= 2." Here C_0 = [0,1], C_{n+1} = C_n/4 u (C_n+3)/4, K_n = C_n x C_n, F_n = (1/pi) int_0^pi |pi_theta K_n| d theta.
+Theorem 1.1 (quoted, formulas in plain text): "For the deterministic four-corner approximants, lim n F_n/log n = C = [the series above]. In particular F_n ~ C n^{-1} log n, and there are absolute constants 0 < c < B such that c(log n)/n <= F_n <= B(log n)/n for every integer n >= 2." Here C_0 = [0,1], C_{n+1} = C_n/4 u (C_n+3)/4, K_n = C_n x C_n, F_n = (1/pi) int_0^pi |pi_theta K_n| d theta.
 
 Question (sheet, verbatim): "Find an explicit function phi with c phi(n) <= Fav(K_n) <= C phi(n) for all n >= 2 (absolute constants 0 < c <= C < infinity). In particular, determine whether Fav(K_n) = n^{-p+o(1)} for some p, and find p."
 
@@ -75,7 +75,7 @@ Same sets (digits 0 and 3 in base 4, side 4^{-n}), same normalisation 1/pi over 
 
 ### 4.3 The finite computation, by my own program
 
-Programs and complete output: `catalog/recheck/code_N038_A/`. They were written from the text above and use only integers for every final inequality; floating point only proposes the test functions. All statements are for every slope of the closed cell. Endpoints of the cells are multiples of 2^{-34}. In (I) g is L_u^b(phi) rounded to integers, linear near 1, and a is a step function; in (II) and (III) all functions are step functions (psi linear on the last cell). I use the one-step inequalities T a <= K a, L psi >= theta psi, L psi_+ <= theta_+ psi_+. The final condition is checked in rational arithmetic in the form
+Programs and complete output: `catalog/recheck/code_N038_A/`. They were written from the text of Lemma W and use only integers for every final inequality; floating point only proposes the test functions. All statements are for every slope of the closed cell. Endpoints of the cells are multiples of 2^{-34}. In (I) g is L_u^b(phi) rounded to integers, linear near 1, and a is a step function; in (II) and (III) all functions are step functions (psi linear on the last cell). I use the one-step inequalities T a <= K a, L psi >= theta psi, L psi_+ <= theta_+ psi_+. The final condition is checked in rational arithmetic in the form
 
 rho sigma theta^{-2Q} (theta_+/theta)^{2(Q-1)} < (24/11)^{Q-1}  (for Q = r, q = 1; this is M < 1).
 
@@ -85,17 +85,17 @@ rho sigma theta^{-2Q} (theta_+/theta)^{2(Q-1)} < (24/11)^{Q-1}  (for Q = r, q = 
 | [1.283203125, 1.2880859375], contains t = 3/4 | Lemma W, case B, Q = r = 3 | 12 | M <= 0.9278 |
 | [1.2880859375, 1.49609375] | inverse squares | 452 | rate <= 1.154423 |
 | [1.49609375, 1.5], ends at t = 1 | Lemma W, case A, Q = r = 4 | 25 | M <= 0.9977 |
-@@Q3ROW@@
+| the window at t = 1 again, cross-check with other exponents | Lemma W, case A, Q = r = 3 | 24 | M <= 0.9932 |
 
-The cells cover 1 <= u <= 3/2 without a gap (580 cells, less than two minutes). My values of M are larger than those of reader B because my meshes are coarser; the program stops as soon as the bound is below a prescribed limit. Only M < 1 matters.
+The cells cover 1 <= u <= 3/2 without a gap (580 cells without the cross-check, less than two minutes of computing time). My values of M are larger than those of reader B because my meshes are coarser; the program stops as soon as the bound is below a prescribed limit. Only M < 1 matters.
 
-*Is the true margin larger?* Yes. Direct computation at the two exact-overlap slopes (no test functions) gives per step: t = 1: int f_b^{-4}: 2.53, int (L_{nu_h}^b 1)^4: 3.418, theta = theta_+ = 1; t = 3/4: int f_b^{-3}: 1.42, int (L_{nu_h}^b 1)^3: 2.149. This corresponds to M = 0.943 at t = 1 and M = 0.811 at t = 3/4. All certified values lie above these numbers, as they must.@@Q3TXT@@
+*Is the true margin larger?* Yes. Direct computation at the two exact-overlap slopes (no test functions) gives per step: t = 1: int f_b^{-4}: 2.53, int (L_{nu_h}^b 1)^4: 3.418, theta = theta_+ = 1; t = 3/4: int f_b^{-3}: 1.42, int (L_{nu_h}^b 1)^3: 2.149. This corresponds to M = 0.943 at t = 1 and M = 0.811 at t = 3/4. All certified values lie above these numbers, as they must. For Q = r = 2, 3, 4, 5 the true values of M at t = 1 are 1.042, 0.960, 0.943, 0.947, so the choice Q = 4 of reader B is the best of these.
 
 *Plausibility of the proposition itself* (own floating-point computation, 700 slopes per range): the mean of T_n over [0.9948,1] is 1.779, 1.802, 1.808 for n = 8, 10, 12; over [0.7474,0.7525]: 3.71, 3.73, 3.74; the mean of E_n/D_n - 2n stays bounded.
 
 ## 5. Special points of the task
 
-**5.1 Where the logarithm comes from.** Only from the directions tan(theta) = +-4^{-j}/2 and +-2*4^j, j >= 0. Near t = 1/2 the relevant slopes are t = 1/2+h with 1/n < h < b, and each dyadic shell of h contributes (9/4) log 2 to n int L_n. All errors in the window n^{-1+gamma} <= a <= n^{-gamma} are uniform in a; outside only upper bounds are used. At other slopes with an interval as projection (t = 2/3, ...) D vanishes only like a power abs(t-t_0)^a with a < 1, so 1/D is integrable there. The hard slopes for the uniform bound are the exact overlaps 3/4, 255/256, 1023/1024, ..., and 1.
+**5.1 Where the logarithm comes from.** Only from the directions tan(theta) = +-4^{-j}/2 and +-2*4^j, j >= 0. Near t = 1/2 the relevant slopes are t = 1/2+h with 1/n < h < b, and each dyadic shell of h contributes (9/4) log 2 to n int L_n. All errors in the window n^{-1+gamma} <= a <= n^{-gamma} are uniform in a; outside only upper bounds are used. At other slopes with an interval as projection D vanishes much more slowly (heuristically like abs(t-t_0)^a with a = log_4(4/3) = 0.21 at t_0 = 2/3), so 1/D is integrable there; this is part of Proposition 4.2. The hard slopes for the uniform bound are the exact overlaps 3/4, 255/256, 1023/1024, ..., and 1.
 
 **5.2 Constants that depend on the finite computation.** Only B_c and W_c of Proposition 4.2. They enter the uniform integrability (4.7) on [c,1], then (2.4), then the band estimate (2.5), hence B and the existence of the limit. The value of C and the constants b, H in (2.2) do not depend on it.
 

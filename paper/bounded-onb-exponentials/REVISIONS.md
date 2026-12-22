@@ -274,3 +274,41 @@ Reason: N187 is solved for a general perturbed inner product, and for two cluste
 
 Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 29 pages; only `main.tex` and `main.pdf` were copied here.
 md5: `main.tex` 2749e3437128f8776eb0e3e5b551539a, `main.pdf` 7c6cd540e6834179322d705d4739d9b1. Version 3, the audited text: `main.tex` 65bc3400fdda55a6ec4150aed4f8e71e, `main.pdf` ae906f60d5a5ea67629b70db9efb15ad.
+
+## Version 3.2 (02:27 PT, 22 December 2026): the main problem is solved, with the weight 1 on 3I
+
+Reason: Theorem U of `targets/flat-orthonormal-bases` (hostile audit and blind reconstruction: VALID; `AUDIT.md` there, 02:21 PT) gives for every finite multiset of frequencies a basis that is orthonormal in L²(3I) and bounded on I by an absolute constant. So Problem 1 of this paper has a positive answer with the weight 1 on 3I, and the sentences of version 3.1 that call it open for general sets are outdated. The companion paper [Iv] (`paper/bounded-onb-all-frequencies`) has this as its main theorem since revision 2; the numbers of its statements changed, so all citations of it are adapted. No theorem, lemma, proof, constant, table entry or script changed. Places of `main.tex` that differ from version 3.1:
+
+1. *version line.*
+   - Old: `\date{Version 3.1, 22 December 2026}`
+   - New: `\date{Version 3.2, 22 December 2026}`
+2. *abstract, end.*
+   - Old: `The question itself is answered in a companion paper, by a proof that does not give explicit bases: for every finite set of frequencies there is an inner product that lies between constant multiples of those of $L^2(I)$ and $L^2(3I)$ and has an orthonormal basis bounded on $I$ by an absolute constant, and for two clusters one can take the inner product of $L^2(3I)$. The existence of a density with this property for every finite set of frequencies is still open.`
+   - New: `The question itself is answered in a companion paper: for every finite set of frequencies there is a basis that is orthonormal in $L^2$ of the tripled interval, without any change of density, and bounded on $I$ by an absolute constant. The present paper gives explicit densities, bases and constants for special sets of frequencies.`
+3. *1.2, comment (d).*
+   - Old: `(d) \emph{State of the question.} If every inner product $\ip\cdot\cdot_*$ on $\cH(\Xi)$ with $C^{-1}\|v\|_{L^2(I)}^2\le\ip vv_*\le C\|v\|_{L^2(3I)}^2$ is admitted as a perturbation, then the question of \cite{NOT} has a positive answer for all finite multisets $\Xi$, with an absolute constant \cite[Theorem~1]{Iv}. For the weight $w=\one_{3I}$ the following is known \cite[Theorem~4]{Iv}. If $\Xi$ has $N$ points and lies in a union of $k$ intervals of total length at most $KN$, $K\ge1$, then $\cH(\Xi)$ has an orthonormal basis in $L^2(3I)$ that is bounded on $I$ by an absolute constant times $(Kk)^{1/2}$. For every $\Xi$ there is such a basis with the bound $C(1+\log^+(\ell/N))^{1/2}$, where $\ell$ is the length of the shortest interval that contains $\Xi$. So Problem~\ref{prob:main} has a positive answer for the localized case of \cite{NOT} and for two clusters of any sizes at any distance. For general $\Xi$ it is open. The proofs in \cite{Iv} give the existence of the bases, but no formulas and no explicit constants. The present paper is about special sets for which weights and bases can be written down.`
+   - New: `(d) \emph{State of the question.} Problem~\ref{prob:main} has a positive answer. By \cite[Corollary~2]{Iv} there is an absolute constant $C$ such that for every finite multiset $\Xi$ of real numbers $\cH(\Xi)$ has a basis that is orthonormal in $L^2(3I)$ and bounded by $C$ on $I$. So one can take the weight $w=\one_{3I}$ for all $\Xi$, and the Hilbert space need not be perturbed at all. The basis is obtained in \cite{Iv} from the eigenfunctions of a self-adjoint operator that differs from $-i\,d/dx$ by boundary terms, by means of the Carleson--Hunt theorem, and no value of the constant is given. The present paper is about special sets for which other weights lead to bases that can be written down and to explicit constants.`
+4. *1.3, after Theorem H.*
+   - Old: `By \cite[Corollary~5]{Iv} an absolute constant suffices for all $n$, $m$ and $D$, with the weight $\one_{3I}$ and a basis that is not explicit.`
+   - New: `By \cite[Corollary~2]{Iv} an absolute constant suffices for all $n$, $m$ and $D$, with the weight $\one_{3I}$.`
+5. *1.4, last paragraph.*
+   - Old: `The methods of this paper do not solve Problem~\ref{prob:main} beyond the sets in the theorems above. For its present state see comment~(d) in Section~\ref{subsec:formulation}.`
+   - New: `The methods of this paper do not solve Problem~\ref{prob:main} beyond the sets in the theorems above. It is solved in \cite{Iv}; see comment~(d) in Section~\ref{subsec:formulation}.`
+6. *Remark 8.1, end.*
+   - Old: `Hence the fixed-weight version of Problem~\ref{prob:main} with $w_0=\one_{3I}$ has a positive answer if every $\cH(\Xi)$ has an orthonormal basis in $L^2(3I)$ that is \emph{flat} on $I$, i.e.\ bounded by a constant multiple of the barrier $\lambda_{\one_{3I}}(\Xi)$ (the converse would need $\inf_\Xi\lambda_{\one_{3I}}(\Xi)>0$, which we do not prove); the inequality \eqref{eq:BE} bounds the barrier by $1$, and what one needs in addition is flatness.`
+   - New: `We call a basis \emph{flat} on $I$ if it is bounded on $I$ by a constant multiple of the barrier. By \cite[Corollary~2]{Iv} every $\cH(\Xi)$ has an orthonormal basis in $L^2(3I)$ that is bounded on $I$ by an absolute constant; so it is flat if $\lambda_{\one_{3I}}(\Xi)$ is bounded from below. We do not know whether $\inf_\Xi\lambda_{\one_{3I}}(\Xi)>0$.`
+7. *after Problem 2.*
+   - Old: `The answer is yes. By \cite[Corollary~5]{Iv} there is an absolute constant $C$ such that $\cP_{n-1}\oplus e_D\cP_{m-1}$ has, for all $n,m\ge1$ and $D\ne0$, an orthonormal basis in $L^2(3I)$ that is bounded by $C$ on $I$. The proof does not give a formula for the basis.`
+   - New: `The answer is yes. By \cite[Corollary~2]{Iv} there is an absolute constant $C$ such that $\cP_{n-1}\oplus e_D\cP_{m-1}$ has, for all $n,m\ge1$ and $D\ne0$, an orthonormal basis in $L^2(3I)$ that is bounded by $C$ on $I$. The proof does not give a formula for the basis.`
+8. *after Problem 3.*
+   - Old: `gives the existence of bounded orthonormal bases \cite[Theorem~3]{Iv}.`
+   - New: `gives the existence of bounded orthonormal bases \cite[Theorem~5]{Iv}.`
+9. *after Table 1.*
+   - Old: `That bounded orthonormal bases in $L^2(3I)$ exist for two clusters is proved in \cite[Corollary~5]{Iv}.`
+   - New: `That bounded orthonormal bases in $L^2(3I)$ exist for all sets of frequencies is proved in \cite[Corollary~2]{Iv}.`
+10. *What stays open.*
+   - Old: `\emph{What stays open.} The first question is Problem~\ref{prob:main} for general sets, that is, whether the perturbed inner product can always be given by a weight; this includes separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$. The second one is to find explicit bases where only the existence is known, for instance for localized sets that are not progressions, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, and for two large clusters.`
+   - New: `\emph{What stays open.} Problem~\ref{prob:main} is solved in \cite{Iv}. What we do not know are bases in closed form and good constants beyond the sets treated here, for instance for localized sets that are not progressions, $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}$, for separated sets with separation between $1$ and $\gamma_0$ in the normalisation $e^{i\xi x}$, and for two large clusters.`
+
+Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 29 pages; only `main.tex` and `main.pdf` were copied here.
+md5: `main.tex` 9d84e17c5ebfac74cafae88315ecc5cc, `main.pdf` 4658a7c998825baa1255fdbe145d322a. Version 3.1: `main.tex` 2749e3437128f8776eb0e3e5b551539a. Version 3, the audited text: `main.tex` 65bc3400fdda55a6ec4150aed4f8e71e.

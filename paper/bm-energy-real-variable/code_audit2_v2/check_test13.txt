@@ -1,0 +1,9 @@
+eta=0.700  pi sigma=3.142  R=2.92
+jumps of n at the spikes: [(np.float64(-3.3), 2), (np.float64(1.2), 2)]  minimal gap of A: nondecreasing True
+w+log|F| (must be constant): spread 2.7e-03, values [6.16795 6.16767 6.16664 6.16762 6.16762 6.16607 6.16764 6.16769 6.16777
+ 6.16805 6.16879]
+eps= 1.00  max of log|f|+P_eps*u+(M+2)log(2+|x|) on |x| in [0,5],[5,20],[20,60],[60,120]: [ 3.68  1.6  -3.77 -8.27]
+eps= 0.10  max of log|f|+P_eps*u+(M+2)log(2+|x|) on |x| in [0,5],[5,20],[20,60],[60,120]: [ 3.67  1.46 -3.85 -8.28]
+eps= 0.01  max of log|f|+P_eps*u+(M+2)log(2+|x|) on |x| in [0,5],[5,20],[20,60],[60,120]: [ 3.63  1.74 -3.85 -8.28]
+without averaging: max near the first spike of log|f|+u = 0.82 (unbounded as x->t_1 iff a_1 is not an integer)
+(b): near t_i the integrand is |x-t_i|^{-(p theta a_i-p m_i)}, m_i=order of the zero of f; for p=1, theta -> 1 the exponents are [0.6, -0.1, 0.7] < 1
