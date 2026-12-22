@@ -1,0 +1,109 @@
+% Curated by Paata Ivanisvili
+% N063: text for problems/N063-*/problem.tex, from the hostile audit A of targets/ginibre-lattice-matching/constructor_A.md (21 December 2026 PT).
+% Only macros of the sheet are used (\C, \Z, \E, \P); no new package and no new theorem environment.
+% The words "verified (passed hostile audit and blind reconstruction)" presuppose that the blind reconstruction also ends with VALID.
+% Each block says which text of the sheet it replaces, or where it is inserted. All other text of the sheet stays as it is.
+
+% ====================================================================================================
+% (1) HEADER. Replaces the paragraph of the title block that begins with
+%     "\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- parts (i) and (ii) are answered affirmatively:"
+%     and ends with
+%     "Part (iii) is known for $\mathcal S$ and stays open for the Ginibre process $\mathcal G$. See the section \emph{Our progress} below."
+% ====================================================================================================
+%<*header>
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); all three parts are answered affirmatively. There are
+translation-invariant matchings between $\sqrt\pi\,\Z^2$ and $\mathcal Z$ and between $\sqrt\pi\,\Z^2$ and the Ginibre process $\mathcal G$, and transportations of
+$\frac1\pi m_2$ to $\mathcal Z$ and to $\mathcal G$, with tails $Ce^{-cR^4}$. For the perturbed lattice $\mathcal S$ part (iii) is a theorem of Elboim, Spinka and
+Yakir~\cite{ESY26}. See the section \emph{Our progress} below.
+%</header>
+
+% ====================================================================================================
+% (2) PREVIOUS RESULTS. Two new items; insert them before the item that begins with
+%     "\item \emph{A removed claim.} An unrefereed repository manuscript posted on 15~December 2026 claimed"
+% ====================================================================================================
+%<*previous>
+\item \emph{Ginibre process $\mathcal G$.} For every $p\ge1$ there is a translation-invariant matching between the lattice and $\mathcal G$ whose matching distance has
+  a finite moment of order $p$: Butez, Dallaporta and Garc\'{\i}a-Zelada \cite[Proposition~8]{BDGZ}, who ask whether the distance can have exponential or Gaussian tails; for $p=2$ see also Lachi\`eze-Rey and
+  Yogeshwaran \cite[Theorem~5]{LRY} and Huesmann and Lebl\'e \cite{HL26}. Hole probability:
+  $R^{-4}\log\P\{\mathcal G\cap R\mathbb D=\emptyset\}\to-\frac14$ (Shirai \cite[Theorem~1.1]{Shi06}; see also \cite[Proposition~7.2.1]{HKPV}).
+\item \emph{An announcement.} The abstract of a talk of G.~Pete of 26~October 2026 on joint work with \'A.~Tim\'ar \cite{PT26} announces ``an almost sharp discrepancy condition'' for a
+  translation-invariant point process ``to have a factor perfect matching with $\mathbb Z^d$ with some given tail for the length'', with i.i.d.\ perturbed lattices as an application. The abstract
+  names neither $\mathcal Z$ nor $\mathcal G$, and we found no text; so we do not know whether the condition covers them.
+%</previous>
+
+% ====================================================================================================
+% (3) THEOREM FOR THE GINIBRE PROCESS. New text; insert it in the section "Our progress" before the paragraph that begins with
+%     "\smallskip\noindent\emph{Credit.} The function $\sigma$ appears as the deterministic counterpart of $F$ in Sodin's survey"
+% ====================================================================================================
+%<*ginibre>
+\smallskip\noindent\textbf{Theorem (Ginibre process).} \emph{There is a random field $(\xi_\lambda)_{\lambda\in\Lambda}$ such that almost surely $\lambda\mapsto\lambda+\xi_\lambda$ is a bijection of
+$\Lambda$ onto the Ginibre process $\mathcal G$, the joint law of $\mathcal G$ and $\xi$ is invariant under the shifts of $\Lambda$, and $\P\{|\xi_\lambda|>R\}\le Ce^{-cR^4}$ for all $R\ge0$.}
+
+\smallskip\noindent As above, $T(z)=\lambda+\xi_\lambda$ for $z\in Q_\lambda$ is a transportation of $\frac1\pi m_2$ to $\mathcal G$ with $\sup_z\P\{|T(z)-z|>R\}\le Ce^{-cR^4}$ for $R\ge1$. The exponent $R^4$ is
+optimal by the hole probability of $\mathcal G$.
+
+\smallskip\noindent\emph{Outline of the proof.} Let $\chi_R$ be smooth radial cut-offs on the scale $R$. The limit $E(x)=\lim\sum_{a\in\mathcal G}\frac{\chi_R(x-a)}{x-a}$ along $R=2^k\to\infty$ exists; it is the electric field of
+the points and of a uniform background. It is stationary, and $\bar\partial E=\pi\sum_{a\in\mathcal G}\delta_a-1$. For neighbouring squares let $f(\lambda\to\mu)$ be $\frac1{2\pi}\operatorname{Im}\int E\,dz$ along the common side. As
+the squares have area $\pi$, the number $\frac1{2\pi}\operatorname{Im}\oint E\,dz$ is an integer for every closed path of sides, and it is $\#(\mathcal G\cap Q_\lambda)-1$ for the boundary of $Q_\lambda$. So $f$ is modulo $1$ the increment of a function
+$h$ on the vertices with values in $[0,1)$. This $h$ is unique up to an additive constant modulo $1$; if the constant is uniformly distributed and independent of $\mathcal G$, then the law of $(\mathcal G,h)$ is invariant under $\Lambda$. Now $f$ corrected by the
+increment of $h$ is an integer flow $g$ with $|g-f|<1$ and $\sum_\mu g(\lambda\to\mu)=\#(\mathcal G\cap Q_\lambda)-1$.
+
+\noindent The probabilistic input is a bound for $X_\psi=\sum_{a\in\mathcal G}\psi(a)$: if $\psi$ is supported in a disc of radius $\ell$, $|\psi|\le1$ and $\ell^2|\Delta\psi|\le1$, then $\P\{|X_\psi-\E X_\psi|\ge s\}\le2e^{-cs^2}$ for
+\emph{all} $s\ge0$, with $c$ independent of $\ell$. For the upper tail and $\psi\ge0$ one writes the Laplace transform for $N$ points as a quotient of determinants; its logarithmic derivative at $t\ge0$ is $\int\psi B_t\,dm_2$, where $B_t$ is the density of
+points for the weight $e^{-|z|^2+t\psi}$, and Jensen's inequality on circles gives $B_t\le\frac1\pi\bigl(1+\frac t4\sup(-\Delta\psi)^+\bigr)$. The lower tail for a radial cut-off $\chi$ follows from Kostlan's theorem: the numbers $|a|^2$, $a\in\mathcal G$, have
+the law of independent Gamma variables. In general $\psi=(\psi+\chi)-\chi$. It follows that $\int_{|x|<2L}|E|\,dm_2>C\eta L^3$ has probability at most $4e^{-c_\eta L^4}$, and this gives the bound for the sum of $|g|$ over the edges in a disc of radius $L$. From here on the
+proof is the same as for $\mathcal Z$: a random scale $\mathcal R$, blocks chosen by a greedy rule with independent uniform labels, exchange of the surplus, and $|\xi_\lambda|\le14\,\mathcal R(\lambda)$.
+
+\smallskip\noindent The field $\xi$ is a function of $\mathcal G$, of one uniform variable and of the labels; nothing is claimed about its correlations. The proof works for every translation-invariant simple point process of intensity $1/\pi$ whose
+smooth statistics are sub-Gaussian, uniformly in the scale $\ell\ge1$, as above.
+%</ginibre>
+
+% ====================================================================================================
+% (4) CREDIT. Replaces the last two sentences of the paragraph "Credit", that is
+%     "The removed manuscript mentioned in Section~\ref{sec:prev} claimed the matching (without a statement on correlations) by a different argument; our proof is
+%      independent of it. Apart from this the theorem is new as far as we can tell."
+% ====================================================================================================
+%<*credit>
+For $\mathcal G$: sharp sub-Gaussian inequalities for linear statistics of $N$ points are due to Berman \cite[Theorems~1.2 and~1.5]{Ber19} (with an error term that depends on $N$), Kostlan's theorem is in \cite{Kos92} (see
+\cite[Theorem~4.7.3]{HKPV}), and the convergence of the sums $\sum_{|x-a|<r}\frac1{x-a}$ at the points $x$ of the process is due to Osada \cite{Osa12}. The removed manuscript mentioned in Section~\ref{sec:prev} claimed the matchings for $\mathcal Z$ and for $\mathcal G$ (without a
+statement on correlations) by a different argument; our proofs are independent of it. Apart from this, and from the announcement \cite{PT26}, which we could not compare with our results, both theorems are new as far as we can tell.
+%</credit>
+
+% ====================================================================================================
+% (5) STILL OPEN. Replaces the paragraph
+%     "\smallskip\noindent\emph{Still open:} the Ginibre process in (iii); a matching or transportation with these tails that is a function of $\mathcal Z$ alone."
+% ====================================================================================================
+%<*open>
+\smallskip\noindent\emph{Still open:} a matching or transportation with these tails that is a function of the point set alone, for $\mathcal Z$ and for $\mathcal G$ (compare the announcement \cite{PT26}).
+%</open>
+
+% ====================================================================================================
+% (6) AUDIT RECORD. Replaces the line
+%     "\smallskip\noindent Audit record: \texttt{targets/weakly-correlated-lattice/AUDIT.md} (Theorem~1(a), (b))."
+% ====================================================================================================
+%<*audit>
+\smallskip\noindent Audit records: \texttt{targets/weakly-correlated-lattice/AUDIT.md} (Theorem~1(a), (b)) for $\mathcal Z$ and
+\texttt{targets/ginibre-lattice-matching/AUDIT.md} for $\mathcal G$.
+%</audit>
+
+% ====================================================================================================
+% (7) BIBLIOGRAPHY. New entries; insert them after the line "\begin{thebibliography}{99}" (all other entries stay).
+%     DOIs compared with the DOI records, arXiv numbers with the listing.
+% ====================================================================================================
+%<*bib>
+\bibitem{Ber19} R.~J.~Berman, \emph{Sharp deviation inequalities for the 2D Coulomb gas and quantum Hall states, I}, arXiv:1906.08529 (2019).
+\bibitem{BDGZ} R.~Butez, S.~Dallaporta and D.~Garc\'{\i}a-Zelada, \emph{On the Wasserstein distance between a hyperuniform point process and its mean},
+arXiv:2404.09549v4 (2026).
+\bibitem{HKPV} J.~B.~Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, University Lecture
+Series \textbf{51}, Amer.\ Math.\ Soc., Providence, RI, 2009; DOI 10.1090/ulect/051.
+\bibitem{HL26} M.~Huesmann and T.~Lebl\'e, \emph{The link between hyperuniformity, Coulomb energy and Wasserstein distance to Lebesgue for two-dimensional point
+processes}, Probab.\ Math.\ Phys.\ \textbf{7} (2026), no.~1, 123--173; DOI 10.2140/pmp.2026.7.123.
+\bibitem{Kos92} E.~Kostlan, \emph{On the spectra of Gaussian matrices}, Linear Algebra Appl.\ \textbf{162--164} (1992), 385--388; DOI 10.1016/0024-3795(92)90386-O.
+\bibitem{LRY} R.~Lachi\`eze-Rey and D.~Yogeshwaran, \emph{Hyperuniformity and optimal transport of point processes}, arXiv:2402.13705v4 (2026).
+\bibitem{Osa12} H.~Osada, \emph{Infinite-dimensional stochastic differential equations related to random matrices}, Probab.\ Theory Related Fields \textbf{153}
+(2012), no.~3--4, 471--509; DOI 10.1007/s00440-011-0352-9.
+\bibitem{PT26} G.~Pete, \emph{Optimal factor matchings between point processes and $\mathbb Z^d$}, \href{https://math.washington.edu/events/2026-10-26/optimal-factor-matchings-between-point-processes-and-z-d}{abstract}
+of a talk on joint work with \'A.~Tim\'ar, Probability Seminar, University of Washington, 26~October 2026.
+\bibitem{Shi06} T.~Shirai, \emph{Large deviations for the fermion point process associated with the exponential kernel}, J.\ Stat.\ Phys.\ \textbf{123} (2006), no.~3,
+615--629; DOI 10.1007/s10955-006-9026-x.
+%</bib>

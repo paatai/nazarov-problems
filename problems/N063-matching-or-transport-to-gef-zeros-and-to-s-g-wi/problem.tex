@@ -38,9 +38,10 @@ Section~12.1, Question~12.1 (p.~51 of the arXiv v3 PDF).
 Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10},
 Section~2.1, paragraph after Theorem~2.1 (p.~10 of the arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- parts (i) and (ii) are answered affirmatively:
-there are a translation-invariant matching between $\sqrt\pi\,\Z^2$ and $\mathcal Z$ and a transportation of $\frac1\pi m_2$ to $\mathcal Z$ with tails
-$Ce^{-cR^4}$. Part (iii) is known for $\mathcal S$ and stays open for the Ginibre process $\mathcal G$. See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- the answer is yes in all three parts. There are
+translation-invariant matchings between $\sqrt\pi\,\Z^2$ and $\mathcal Z$ and between $\sqrt\pi\,\Z^2$ and the Ginibre process $\mathcal G$, and transportations of
+$\frac1\pi m_2$ to $\mathcal Z$ and to $\mathcal G$, with tails $Ce^{-cR^4}$. For the perturbed lattice $\mathcal S$ part (iii) is a theorem of Elboim, Spinka and
+Yakir~\cite{ESY26}. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -107,6 +108,13 @@ conceivable exponent.
   between $\mathbb{Z}^d$ and the perturbed lattice with $\P(\|M(0)\|\ge r)\le h(r)^c$ for large $r$, where $h$ is the hole
   probability; for Gaussian perturbations $\log h(r)\simeq-r^{d+2}$, i.e.\ $e^{-cr^4}$ in $d=2$. Their matching is not a factor
   of the process (the proof uses compactness arguments).
+\item \emph{Ginibre process $\mathcal G$.} For every $p\ge1$ there is a translation-invariant matching between the lattice and $\mathcal G$ whose matching distance has
+  a finite moment of order $p$: Butez, Dallaporta and Garc\'{\i}a-Zelada \cite[Proposition~8]{BDGZ}, who ask whether the distance can have exponential or Gaussian tails; for $p=2$ see also Lachi\`eze-Rey and
+  Yogeshwaran \cite[Theorem~5]{LRY} and Huesmann and Lebl\'e \cite{HL26}. Hole probability:
+  $R^{-4}\log\P\{\mathcal G\cap R\mathbb D=\emptyset\}\to-\frac14$ (Shirai \cite[Theorem~1.1]{Shi06}; see also \cite[Proposition~7.2.1]{HKPV}).
+\item \emph{An announcement.} The abstract of a talk of G.~Pete of 26~October 2026 on joint work with \'A.~Tim\'ar \cite{PT26} announces ``an almost sharp discrepancy condition'' for a
+  translation-invariant point process ``to have a factor perfect matching with $\mathbb Z^d$ with some given tail for the length'', with i.i.d.\ perturbed lattices as an application. The abstract
+  names neither $\mathcal Z$ nor $\mathcal G$, and we found no text; so we do not know whether the condition covers them.
 \item \emph{A removed claim.} An unrefereed repository manuscript posted on 15~December 2026 claimed translation-invariant
   matchings to the GEF zeros and to the Ginibre process with tails $e^{-cr^4}$; the repository removed it on 18~December 2026. It is
   not counted (literature re-check of 21~December 2026).
@@ -139,15 +147,55 @@ $|\xi_\lambda|\le14\,\mathcal R(\lambda)$.
 
 \smallskip\noindent\emph{Credit.} The function $\sigma$ appears as the deterministic counterpart of $F$ in Sodin's survey \cite[end of Section~2]{So05}. The estimates by Cauchy's and Jensen's inequalities are taken from the work of Sodin, Tsirelson, Nazarov and Volberg
 \cite{ST06,ST05,NSV07}; an adaptive partition into cubes, each of which is crossed by at most as many displacements as it has lattice points, is used in \cite{ESY26}. The removed manuscript mentioned in Section~\ref{sec:prev} claimed the matching (without a statement on correlations) by a different argument; our proof is
-independent of it. Apart from this the theorem is new as far as we can tell.
+independent of it.
 
-\smallskip\noindent\emph{Still open:} the Ginibre process in (iii); a matching or transportation with these tails that is a function of $\mathcal Z$ alone.
+\smallskip\noindent\textbf{Theorem (Ginibre process).} \emph{There is a random field $(\xi_\lambda)_{\lambda\in\Lambda}$ such that almost surely $\lambda\mapsto\lambda+\xi_\lambda$ is a
+bijection of $\Lambda$ onto the Ginibre process $\mathcal G$, the law of $(\mathcal G,\xi)$ is invariant under the shifts of $\Lambda$, and $\P\{|\xi_\lambda|>R\}\le Ce^{-cR^4}$ for all $R\ge0$.}
+
+\smallskip\noindent As above, $T(z)=\lambda+\xi_\lambda$ for $z\in Q_\lambda$ is a transportation of $\frac1\pi m_2$ to $\mathcal G$ with $\sup_z\P\{|T(z)-z|>R\}\le Ce^{-cR^4}$ for $R\ge1$, and the exponent $R^4$ is
+optimal by the hole probability of $\mathcal G$. Together with \cite{ESY26} for $\mathcal S$ this answers (iii).
+
+\smallskip\noindent\emph{Outline of the proof.} (1) \emph{Linear statistics.} Let $\psi$ be a real $C^2$ function that is supported in a disc of radius $\ell$ and satisfies $|\psi|\le1$ and $\ell^2|\Delta\psi|\le1$, and let
+$X_\psi=\sum_{a\in\mathcal G}\psi(a)$. Then
+\[
+\log\E e^{t(X_\psi-\E X_\psi)}\le Ct^2\qquad\text{for all }t\in\R\text{ and }\ell>0 .
+\]
+For $\psi\ge0$ and $t\ge0$ the derivative in $t$ of the logarithm of the Laplace transform is, for $N$ points, the integral of $\psi$ against the one-point function of the ensemble with the weight $e^{-|z|^2+t\psi}$, and by the mean
+value property this function is at most $\frac1\pi(1+Ct\ell^{-2})$. For radial cut-offs and $t\le0$ one uses Kostlan's theorem: the numbers $|a|^2$, $a\in\mathcal G$, have the law of independent Gamma variables with the parameters $1,2,\dots$.
+Every $\psi$ is a difference of functions of these two kinds. (2) \emph{The electric field} $E(x)=\sum_{a\in\mathcal G}\frac1{x-a}$, summed with smooth radial cut-offs around $x$, is stationary, and $\bar\partial E=\pi\sum_{a\in\mathcal G}\delta_a-1$. By (1), applied to
+dyadic annuli, the averages of $E$ over discs of radius $\varepsilon$ have Gaussian tails with variance $C\varepsilon^{-2}$. With $\varepsilon=\eta L$ it follows that $\int_{D(0,2L)}|E|\,dm_2$ exceeds $C\eta L^3$ only with
+probability $4e^{-c_\eta L^4}$; no logarithm is lost. (3) \emph{The flow.} The flux of $E$ through the common side of two neighbouring squares defines a flow on $\Lambda$ with the divergence $\#(\mathcal G\cap Q_\lambda)-1$. Because the squares
+have area $\pi$, the sum of the conjugate increments along every closed path of sides is an integer. So these increments are, modulo $1$, the differences of a function on the vertices of the squares with values in $\R/\Z$, and with this function the flow can
+be rounded to an integer-valued flow with the same divergence; every value changes by less than $1$. The function is determined only up to an additive constant. If the constant is chosen at random, uniformly and independently of
+$\mathcal G$, then the joint law of $\mathcal G$ and of the integer flow is invariant under $\Lambda$. (4) \emph{The matching} is constructed from the integer flow with the same random scale, blocks and exchange of the surplus points as for $\mathcal Z$.
+
+\smallskip\noindent\emph{Credit for $\mathcal G$.} Sharp inequalities of the kind (1) for $N$ points are due to Berman \cite[Theorem~1.2, Corollary~1.3]{Ber19}; Kostlan's theorem is in \cite{Kos92} (see \cite[Theorem~4.7.3]{HKPV}); for a point $x$ of the process (reduced
+Palm measures) the convergence of sums of the kind (2) is due to Osada \cite{Osa12}, and fields of this kind are used in \cite{HL26}. The removed manuscript claimed the matching for $\mathcal G$, too. So we claim no priority for the statement; we know of no other available proof. Apart from that manuscript, and from the
+announcement \cite{PT26}, which we could not compare with our results, both theorems are new as far as we can tell.
+
+\smallskip\noindent\emph{Not known:} whether there is a matching or a transportation with these tails that is a function of the point set alone, for $\mathcal Z$ and for $\mathcal G$ (compare the announcement \cite{PT26}).
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\smallskip\noindent Audit record: \texttt{targets/weakly-correlated-lattice/AUDIT.md} (Theorem~1(a), (b)).
+\smallskip\noindent Audit records: \texttt{targets/weakly-correlated-lattice/AUDIT.md} (Theorem~1(a), (b)) for $\mathcal Z$ and
+\texttt{targets/ginibre-lattice-matching/AUDIT.md} for $\mathcal G$.
 
 \begin{thebibliography}{99}
+\bibitem{Ber19} R.~J.~Berman, \emph{Sharp deviation inequalities for the 2D Coulomb gas and quantum Hall states, I}, arXiv:1906.08529 (2019).
+\bibitem{BDGZ} R.~Butez, S.~Dallaporta and D.~Garc\'{\i}a-Zelada, \emph{On the Wasserstein distance between a hyperuniform point process and its mean},
+arXiv:2404.09549v4 (2026).
+\bibitem{HKPV} J.~B.~Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, University Lecture
+Series \textbf{51}, Amer.\ Math.\ Soc., Providence, RI, 2009; DOI 10.1090/ulect/051.
+\bibitem{HL26} M.~Huesmann and T.~Lebl\'e, \emph{The link between hyperuniformity, Coulomb energy and Wasserstein distance to Lebesgue for two-dimensional point
+processes}, Probab.\ Math.\ Phys.\ \textbf{7} (2026), no.~1, 123--173; DOI 10.2140/pmp.2026.7.123.
+\bibitem{Kos92} E.~Kostlan, \emph{On the spectra of Gaussian matrices}, Linear Algebra Appl.\ \textbf{162--164} (1992), 385--388; DOI 10.1016/0024-3795(92)90386-O.
+\bibitem{LRY} R.~Lachi\`eze-Rey and D.~Yogeshwaran, \emph{Hyperuniformity and optimal transport of point processes}, arXiv:2402.13705v4 (2026).
+\bibitem{Osa12} H.~Osada, \emph{Infinite-dimensional stochastic differential equations related to random matrices}, Probab.\ Theory Related Fields \textbf{153}
+(2012), no.~3--4, 471--509; DOI 10.1007/s00440-011-0352-9.
+\bibitem{PT26} G.~Pete, \emph{Optimal factor matchings between point processes and $\mathbb Z^d$}, \href{https://math.washington.edu/events/2026-10-26/optimal-factor-matchings-between-point-processes-and-z-d}{abstract}
+of a talk on joint work with \'A.~Tim\'ar, Probability Seminar, University of Washington, 26~October 2026.
+\bibitem{Shi06} T.~Shirai, \emph{Large deviations for the fermion point process associated with the exponential kernel}, J.\ Stat.\ Phys.\ \textbf{123} (2006), no.~3,
+615--629; DOI 10.1007/s10955-006-9026-x.
 \bibitem{ESY26} D.~Elboim, Y.~Spinka and O.~Yakir, \emph{Optimal matchings of randomly perturbed lattices}, Int.\ Math.\ Res.\
 Not.\ IMRN (2026); DOI 10.1093/imrn/rnag034; arXiv:2506.16873.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International

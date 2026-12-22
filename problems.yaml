@@ -1478,16 +1478,16 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: parts (i) and (ii) are solved. There are a translation-invariant matching between the lattice √π Z² and the zeros of the Gaussian entire function, and a transportation of the measure m/π to the zeros, with tails C exp(−cR⁴); by the hole probability the exponent R⁴ is optimal. The known bound was exp(−cR⁴/log R). The matching is a quasi-local function of independent labels with exponentially decaying correlations (sheet N073); new as far as we can tell (a manuscript of December 2026 that claimed the matching by a different argument was removed from its repository). Part (iii) was solved in the literature for Gaussian perturbations of the lattice (Elboim–Spinka–Yakir). Open: the Ginibre process; a matching that is a function of the zeros alone'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes in all three parts. There are a translation-invariant matching between the lattice √π Z² and the zeros of the Gaussian entire function, and a transportation of the measure m/π to the zeros, with tails C exp(−cR⁴), and the same holds for the infinite Ginibre process. By the hole probabilities the exponent R⁴ is optimal. The known bound for the zeros was exp(−cR⁴/log R); for the Ginibre process only polynomial moments were known. The matching with the zeros is a quasi-local function of independent labels with exponentially decaying correlations (sheet N073). For Gaussian perturbations of the lattice the question was answered by Elboim, Spinka and Yakir. New as far as we can tell, except that a manuscript of December 2026, which was removed from its repository, claimed both matchings by a different argument; so no priority is claimed for the statements. A talk of October 2026 (G. Pete, joint work with Á. Timár) announced a general criterion for factor matchings with the lattice; no text is available, and we do not know whether it covers these two processes. Open: a matching that is a function of the point set alone'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — solves the part on Gaussian perturbations of the lattice (matching tails exp(−cr⁴)); the parts on GEF zeros and the Ginibre process remain open
     url: https://doi.org/10.1093/imrn/rnag034
     locator: §1 (displayed statement after (1.1)) and Theorem 1.1; open parts in §4.2
   target: weakly-correlated-lattice
-  progress: partial
-  result: partial
-  short_title: 'Matching and transport to the GEF zeros with tails exp(−cR⁴)'
+  progress: full
+  result: solved
+  short_title: 'Matching and transport to the GEF zeros and to the Ginibre process with tails exp(−cR⁴)'
   keywords:
   - Gaussian entire function
   - random zeros
@@ -1496,8 +1496,8 @@ problems:
   - transportation
   - hole probability
   - Ginibre process
-  recorded: '2026-12-21 17:10 PT'
-  recorded_commit: 'd9bfc302'
+  - linear statistics of determinantal processes
+  recorded: '2026-12-21 18:06 PT'
 - id: N064
   slug: tail-of-the-length-of-the-gradient-curve-to-the
   title: Tail of the length of the gradient curve to the sink
