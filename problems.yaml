@@ -572,6 +572,7 @@ problems:
   - log-concave densities
   - convex bodies
   recorded: '2026-12-21 22:10 PT'
+  recorded_commit: '23d0bfc4'
 - id: N024
   slug: is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu
   title: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
