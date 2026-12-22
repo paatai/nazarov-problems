@@ -1498,6 +1498,7 @@ problems:
   - Ginibre process
   - linear statistics of determinantal processes
   recorded: '2026-12-21 18:06 PT'
+  recorded_commit: 'ddbb51a8'
 - id: N064
   slug: tail-of-the-length-of-the-gradient-curve-to-the
   title: Tail of the length of the gradient curve to the sink
