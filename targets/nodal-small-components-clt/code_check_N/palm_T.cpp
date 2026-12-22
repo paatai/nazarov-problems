@@ -1,3 +1,4 @@
+// Curated by Paata Ivanisvili
 // Second check of Proposition N.  Own Monte Carlo for formula (N1): nu(T) = (1/pi) E_phi E[ W Phi(a) exp(T l - T^2 sigma^2/2) ], a_1 = 0, m modes,
 // and for its T^4 coefficient  b = (1/(24 pi)) E[W Phi X].  Three kinds of small components: diameter <= rho, enclosed area <= pi j^2 (1+e), length <= 2 pi j (1+e).
 // The nodal curve around the maximum of |g| is found on rays (star-shaped curves; others are counted).   usage: palm_T samples seed m

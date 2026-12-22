@@ -1,0 +1,6 @@
+d = 42  lambda^2 = 1.000000050657019  beta = i* 0.865521
+A  both identities hold exactly at three rational points of the circle
+B  zero near theta_0 = 3.141588726834, pi - theta_0 = 3.927e-06
+   Q' on [theta_0-2e-5, theta_0+2e-5]: [-0.0400357010517674338660265549734624639865351863, -0.0123911399525103345852234058661752917163192109]
+C  Q'(theta_0) + 2|Phi'|^2 in [-0.00207272934839899805621234820125849802764888291, -0.00207123163022872827901711421367311487306322408]
+   Q > 0 on (0, theta_0), Q < 0 on (theta_0, 2 pi): proved with 1610 intervals; pole region eps = 9.05e-03

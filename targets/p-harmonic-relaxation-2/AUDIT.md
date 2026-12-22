@@ -47,3 +47,8 @@ All fixes of the hostile audit are listed as errata at the end of `constructor_A
 Bounds in terms of the given graph for p ≠ 2 (Question 6.2 of Gan, Peres and Zuo); for p = 2 the joint dependence on the graph and ε; the dependence of the constants on p.
 
 Recorded on the sheet N218 on 22 December 2026 (solved).
+
+## Correction (22 December 2026, 02:52 PT): an earlier proof exists
+Z. He, *Pinned p-mean relaxation on finite graphs*, version 1.0, first published on 21 December 2026 (preprint WRS-P011775, unrefereed), proves the conjecture for p > 2 and the worst-case order for every 1 < p < ∞ (large n, uniformly in 0 < ε ≤ 1/2; upper bounds for all n), with n the number of inner vertices, about one day before our proof. Two complete readings found no gap (`catalog/recheck/deep_check_N218_A.md`, `deep_check_N218_B.md`). Our proof was found independently and uses a different method.
+So the list "New as far as we can tell" above is too long. Contained in his text: the conjecture for p > 2; the bound for p < 2 in terms of the inner vertices; the lower bounds for p ≥ 2 jointly in n and ε ≤ 1/2, for every order of the updates (this includes the bound c n³ log(1/ε) on a path, listed above under "Only one check"). Not in his text: the factors with D (they also follow from his method); the bound for halving the error, uniformly in its size; the additive form at p = 2 for every graph; the upper bounds for every order of the updates; consensus without log n for p ≠ 2. "What stays open": the bound with |I||E| diam(G) log(N/ε) is false for every p > 2 (his Section 4.3).
+The sheet N218 and `paper/p-harmonic-relaxation-times` have the corrected credits.

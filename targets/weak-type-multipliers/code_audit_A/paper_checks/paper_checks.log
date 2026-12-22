@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+
+== lattice_prop46_scan
+depth 1, 60 trees: max gain of dp*dq<=0 over axis-parallel: N=12 8.88e-16, N=24 4.44e-16, N=48 8.88e-16
+depth 2, 40 trees: max gain of dp*dq<=0 over axis-parallel: N=12 8.88e-16, N=24 8.88e-16, N=48 8.88e-16
+depth 3, 16 trees: max gain of dp*dq<=0 over axis-parallel: N=12 4.44e-16, N=24 1.04e-03, N=48 3.57e-03
+== lattice_prop46
+tree 0: node 1, P=(5,12)/48, half step (1,-4)/48, gain 3.575e-03
+   N= 48  V_J+(P+)=-0.129668  V_J-(P-)=-0.305484  V_J(P)=-0.221151  gain at this step 3.575e-03
+   N= 96  V_J+(P+)=-0.129668  V_J-(P-)=-0.305484  V_J(P)=-0.217576  gain at this step -2.776e-17
+   N=192  V_J+(P+)=-0.129668  V_J-(P-)=-0.305484  V_J(P)=-0.217573  gain at this step -2.813e-06
+tree 6: node 1, P=(5,12)/48, half step (1,-4)/48, gain 1.734e-03
+   N= 48  V_J+(P+)=-0.283557  V_J-(P-)=-0.435886  V_J(P)=-0.361456  gain at this step 1.734e-03
+   N= 96  V_J+(P+)=-0.283557  V_J-(P-)=-0.435886  V_J(P)=-0.356856  gain at this step -2.865e-03
+   N=192  V_J+(P+)=-0.283557  V_J-(P-)=-0.435886  V_J(P)=-0.356615  gain at this step -3.106e-03
+== example_prop71.py
+axis concavity, largest second difference (exact): 0 0
+min(g-H): 0
+symmetries: True
+max A -2/3 on 5/12 7/12 ; max B on lattice -0.6691155441155441 at 0.4126984126984127  < -2/3: True  3/4-sqrt(290)/12 = -0.669115530493867
+P+ (phi,psi) (Fraction(13, 24), Fraction(11, 24)) P- (Fraction(1, 24), Fraction(1, 8)) step 1/4 1/6 eps 2/3  value -29/44 gap 1/132
+M 24 max|U-g| = 1.8e-15
+M 48 max|U-g| = 1.8e-15

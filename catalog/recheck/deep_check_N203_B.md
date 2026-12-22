@@ -156,3 +156,87 @@ The first report was opened at 23:09 PT on 21 December 2026, after the verdict a
 - The first report also contains one reading of the companion manuscript with the bound `exp(O(log^3 n (log log n)^6))` and finds no gap. I did not read that manuscript. So this better upper bound has only one reading, and the sheet should not use it yet.
 
 **Changes after the comparison:** separate row for Lemma 34, the sign in Lemma 38, the words "independently twice" for (2) in Section 8, the overall status in one line, and the remark on the number of manuscripts. No verdict was changed.
+
+
+---
+
+# Part 2. The upper bound exp(O((log n)³(log log n)⁶)): second complete reading (22 December 2026)
+
+Part 1 above is the report of another reader on the lower bound and on the first quasipolynomial bound; I did not change it. Part 2 is by a reader who had not seen Part 1, the first report (`deep_check_N203_A.md`) or any other file of this project on this manuscript when Sections 10 to 16 were written (verdict on file: 02:50 PT). The comparison is in Section 17.
+
+## 10. Source and verdict
+
+*A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction*, manuscript without named human authors, 5 October 2026, version 1, DOI 10.83295/argy-99np, 15 pages (one page of summary, 14 pages of text). Read: the TeX file of the text (md5 911049984866d60293bcba3df7efc9cf, identical with the file that is public today) and the PDF (md5 cdb4c686dcddd6e9715ac9c24980dd1f). The text has one theorem and no numbered lemmas; the proof is complete and self-contained.
+
+**Theorem 1 (verbatim, formulas restored).** "For integer n ≥ 2 and 0 < p ≤ 1, worst-case trace reconstruction of binary strings is possible in this channel with at most exp(O(p⁻¹(log n)³(1+log log(2n))⁶)) traces, with an absolute constant. Write q = 1−p. More finely, when q > 0, setting 𝒳 = 1 + log n/(1+log(1/q)), the logarithm of the required sample budget is at most O(p⁻¹(log n)𝒳²(1+log 𝒳)⁶) with an absolute constant. In particular for fixed ε > 0 and 0 ≤ q ≤ n^{−ε} the number of traces can be polynomial in n [...]. The same asymptotic bounds also suffice for strings with general symbols [...]. This concerns sample complexity, not computational efficiency."
+
+**Verdict: VALID.** I checked every step and recomputed every estimate. I found no gap and no error; no repair is needed.
+
+## 11. Table
+
+Notation of the manuscript: ℓ_* = 1+log(1/q), b = ⌈log₂(1+log n/ℓ_*)⌉, L_h = 2^{b−h}, M_h = 4^{b−h}, D = 10¹⁴, a_{h+1} = t_h = DqL_h a_h², R_h = Dq(h+1)²M_h a_h², B_j = 10¹⁰⁰ℓ_*8^j(b+1)³, f(u) = e^{u²/20}. A *probe* is a sum over increasing tuples of positions with bit tests, some gaps fixed to be 1 ("exact") and damped complex weights ("masks") on the other gaps; H is the difference of its generating functions for the two words, in powers of the last position minus d, where d is the first place of disagreement.
+
+| Step | Verdict | What I checked |
+|---|---|---|
+| Reductions: bounded n, p < 1/n, q < 1/n; padding by n zeros | VALID | Waiting for a full trace costs exp(O(1/p)), exp(O(p⁻¹log n)), O(1). Doubling n changes 𝒳 and log n by bounded factors |
+| Parameters | VALID | With v_h = DqL_h a_h: v_{h+1} = v_h²/2, so a_b = D⁻¹(q/2)^{2^b−1}e^{−10¹⁶·2^b} ≤ e^{−10¹⁶}/n. log(1/a_h) ≤ 10¹⁸(b+2^h)ℓ_*. ℓ_*(b+1) → ∞ uniformly, since ℓ_*2^b ≥ log n. Hence log Z_j+log Z_{j+1}+log(1/a_j)+log(1/t_j) ≤ 10⁻⁶⁰B_j |
+| Bound Z_j for the coefficients | VALID | Every loose gap is damped by at least e^{−εa_jΔ}; at most 4^j masks, each bounded by 2; at most 4^j−1 loose gaps |
+| Start (j = 0): a word of length 2P_0 without a period < P_0 | VALID | If both one-letter extensions had short periods p₁, p₂, the common part (length 2P_0−1 ≥ p₁+p₂) would have the period gcd(p₁,p₂), and two positions would have to carry different last letters. H = ±(1−ηz^u+Σ_{m≥P_0}c_mz^m); harmonic measure of the arc is ≥ c·a_0/v; loss O(b²) = o(B_0) |
+| Smooth cut-off v(m), arrays f_x, f_y, polynomial J | VALID | 1−v is a Poisson tail, ≤ e^{−2E} for m ≤ 3E/a; log Y ≤ 10⁻⁸E; \|J\| ≤ 2 on the circle, \|J\| ≥ e^{−1.0005E} at the pivot |
+| 𝒢+Q ≤ 1.003 | VALID | Poisson's inequality for log\|J_⋄\| at the pivot; the density in x = φ/a is ≥ (1−2a)/(π(1+(x−v₀)²)); the deficit is nonnegative on the whole circle; Riemann sums: O(H_*) intervals, error O(H_*h) = o(1) |
+| Table of S, M, J_* and the inequalities for T_lim | VALID | Recomputed in interval arithmetic for w = 1,…,5; the smallest margin is 0.29 (w = 3: 7.228 against 6.937) |
+| Weight of vertex covers ≥ M | VALID | Rounding with one uniform threshold; on a path the best cover is one of the two parity classes, because the weights decrease outwards; Poisson summation gives ½−(2/π)arctan e^{−π/d'}. Compared with exact dynamic programming: the bound holds in all cases |
+| Witness s and reference pairs | VALID | Q ≥ (T_0−2R)(J_*−2𝒢/T_0); the minimum over 𝒢 is T_0[J_*−(1+2J_*/M)²M/16] > 1.004. A pair with g-sum > R for all pairs of shift j would give a cover lighter than M |
+| Phase argument: some product of 2, 3 or 4 factors differs by more than e^{−6B} | VALID | Section 12 |
+| Expansion into merged probes; number of order types | VALID | The type determines the merged tuple, and every increasing tuple with the merged exact gaps occurs. log P = O(4^j b) = o(B). k' ≤ 4k, A' ≤ 4A, masks of level h: ≤ 4·4^{j−h−1}. Each loose gap is covered by an old mask or by the new one. Tested by enumeration (578 types) |
+| Fourier expansion, (1)–(3) | VALID | Section 13 |
+| Next pivot: B → 8B | VALID | Section 13 |
+| Compactification (4)–(6) | VALID | Section 14 |
+| End of the induction, (7), (8) | VALID | Section 15 |
+| Interpolation (9), statistic T, sample size | VALID | Section 15 |
+| General symbols | VALID | p⁻¹log(12n) samples show every symbol of the word with probability ≥ 11/12; each pair is projected to bits at its first disagreement; the union bound over ≤ nⁿ rivals costs a factor O(log n) in the sample size |
+| Comparison with Burudgunte, Valiant and Wang | correct | Their Theorem 43 has p^{−7/3}(log₂n)^c with an unspecified c; the proof uses ⌈log_{1.1}log₂n⌉ steps and 3^{−b}min(p,¼), so that proof gives no c below (7/3)log_{1.1}3 = 26.9 |
+
+## 12. The phase argument, re-derived
+
+Let F, G be the transforms of the two arrays on the grid of angles alh. Put m_l = max(|F(l)|,|G(l)|) = e^{−g_lE}, |F(l)−G(l)| = 2m_le^{−q_lE}, and suppose that all products over 2, 3 or 4 indices in the window with |Σl_i| ≤ 1 agree up to Λ = e^{−6B}, B = fE.
+1. The pair (l,−l) gives ||F(l)|−|G(l)|| ≤ Λ/m_l. If 2g_l < T_0 = 6f−0.1, then Λ/m_l² ≤ e^{−0.1E}, so both moduli are ≥ m_l/2 and U(l) = arg F(l)−arg G(l) is defined.
+2. For j = 0,…,s let (e_j,e_j+j) be a pair with g-sum ≤ R = 𝒢/M, and d_j = U(e_j+j)−U(e_j). The four indices e_j+j, −e_j, −(e_{j−1}+j−1), e_{j−1} have the sum 1, so |d_j−d_{j−1}| ≤ 100Λe^{2RE}. As d_0 = 0, |d_s| ≤ 100NΛe^{2RE}.
+3. The three indices e_s+s, −e_s, −s have the sum 0, so |U(s)−d_s| ≤ 100Λe^{(R+g_s)E}.
+4. Hence |F(s)−G(s)|/m_s ≤ Λ/m_s²+100Λ(e^{(R+g_s)E}+Ne^{2RE}). By the choice of the witness, 2R+q_s < T_0 and 2g_s+q_s < T_0, so the sum is at most (100N+101)e^{−0.1E}e^{−q_sE}, and log N ≤ 10⁻⁸E. This is less than e^{−q_sE}, against |F(s)−G(s)|/m_s = 2e^{−q_sE}.
+
+A shift of one array against the other does not change products with Σl_i = 0; it changes those with Σl_i = ±1 by a factor e^{±2πi·shift/N}. So the sums ±1 are needed, and the factor 1/N is harmless because log N = o(E).
+
+## 13. Fourier expansion and the next pivot
+
+With z = (Y−ḡ)√r/σ and ρ = tσ/√r one gets formula (2) by completing the square and shifting the contour by −iu'. I confirmed (2) by direct integration with 80 digits (relative error below 10⁻⁵⁸ in 20 random cases). From |p_ℓ(w)| ≤ ζ^{−ℓ}e^{ζ|w|²/2} and Σ_s|(X−iu')/√r−d_s|² = X²+u'²+𝒬/σ² follows (3). As g_r = 0, 𝒬 ≥ rḡ²/(r−1), and the total exponent is at most
+(2.4B/(2(1−ζ)r))((1+rε)²(r−1)+1)+rℓlog(1/ζ)+O(1) ≤ 1.20009B for r = 2, 3, 4. This gives (1).
+
+The damping e^{−tY} thus costs e^{1.203B}. The part |ω+θ_sum| > 5t contributes at most e^{(1.2031−7.470)B} = e^{−6.267B}. If every merged probe with |u| ≤ 5 failed the target e^{−8B/f(u)}, the rest would contribute at most
+e^{1.203B}·C√B·max_u exp(−B(8e^{−u²/20}+0.3(1−ζ)v²)) ≤ e^{(1.203−7.4+o(1))B},
+because min_x(7.8e^{−x}+6x) = 6(1+log 1.3) = 7.574. Both are o(e^{−6B}), also after multiplication by the number P = e^{o(B)} of types. So some merged probe reaches the target with B_{j+1} = 8B_j. The new phases satisfy |θ_s| ≤ 10⁴a_j, as required for masks.
+
+## 14. Compactification
+
+(5): for g_s ≤ W/2, 1−U ≤ 2e^{−RW/8} and RW ≥ H_0B; for some g_s > W/2, 𝒬 ≥ W²/(4r) and W²/σ² = (H_0²/2.4)B. (6): for g = x−iy the exponent in (2) changes by O(t|y|+|y|²/σ²) and Re 𝒬(x−iy) = 𝒬(x)−𝒬(y); the Gaussian cut-off gives e^{y²/(2τ²)}. With R²τ² = RW, W/τ = √(RW), τ²/σ² ≤ H_0/2.4 and t ≤ R all terms are absorbed, and y = τ²λ/(2C_5) gives |Ĵ(λ)| ≤ τ^{d'}exp(C_5RW−τ²|λ|²/(4C_5)). So the mass beyond |λ| = C_3R is ≤ exp(C_5RW−cC_3²RW) and the total mass is ≤ exp(C_2RW), RW = H_0(R/t)B. The constants do not depend on the stage, since each mask is built once and then only copied. Test for r = 2, ℓ = 0 with the closed form of the transform (B = 2, H_0 = 60): the error is e^{−16B} for C_3 = 4 and e^{−27B} for C_3 = 6.
+
+## 15. End of the proof
+
+*(7).* At most 4^{j−h−1} masks of level h, R_h/t_h = (h+1)²2^{b−h}: Σ_h4^{j−h−1}(h+1)²2^{b−h}·8^h(b+1)³ ≤ 8^b(b+1)³Σ_{h<b}(h+1)² = O(8^b(b+1)⁶).
+*(8).* For a loose gap with z* = e^{−η+iφ}: η = ΣR_h > 0, the frequencies from the representation add up to ≤ Cη, and (Σβ)² ≤ ηΣ(10⁴a_h)²/R_h = O(η/q), because there are at most 3·4^{j−h−1} ≤ M_h coverings of level h. So (1−|z*|²)/|1−z*|² ≥ c_0q.
+*(9).* z_e(ς) is the image of α_eς+iδ_e under the inverse Cayley transform. For exact gaps 1/(1−|z_e|) ≤ |1+ς|²/(2Re ς) ≤ |1+ς|² for Re ς ≥ ½. So |G| ≤ 2 on the strip ½ ≤ Re ς ≤ S = 4/(pc_0), and the three-lines theorem with the weight ½/(S−½) at ς = 1 gives the factor p⁻¹. On the right line all arguments lie in the disc |y−q| ≤ p, by 1/κ(uv) ≤ 1/κ(u)+1/κ(v).
+*Statistic.* E_xT−E_yT = p^kz_0^{d−k+1}Π_{loose}z_e^{−1}G(ς). I confirmed this identity, |T| ≤ 1 and |λ_e| ≤ 1 by complete enumeration of all deletion patterns for 25 random configurations (n = 8, k = 3; relative error below 10⁻¹³). Since k = O(8^b), the gap is ≥ exp(−O(p⁻¹ℓ_*8^b(b+1)⁶)). Hoeffding's inequality and the union bound over fewer than 2ⁿ rivals finish the proof; 2^b ≤ 2𝒳 and ℓ_*𝒳 ≤ 1+2log n give the form in the theorem.
+
+## 16. Weakest points; attempts to refute; provenance
+
+1. *Accumulation of constants over log log n steps.* Everything that is lost at a step is charged to B_j, which grows exactly by the factor 8, or is o(B_j) uniformly. The masks are not re-estimated later, so no constant is raised to the power b.
+2. *The factor 8.* Two exponents must exceed 6+1.2031 = 7.2031: the minimum of 8e^{−u²/20}+0.3(1−ζ)v² for |u| ≤ 5, |u−v| < 0.01, which is at least 7.69, and the tail exponent 7.47 (worst case r = 4). The margins are 0.49B and 0.26B; the remaining errors are o(B).
+3. *The table.* The contradiction 1.004 against 1.003 is numerical. It holds in interval arithmetic with room; the constants 1.0006 and 1.0025 before it are asymptotic and are reached because B_0 → ∞.
+4. *Exact gaps.* A probe of order k = O(8^b) with fixed gaps cannot be estimated from traces directly. The interpolation in ς relaxes the exact and the loose gaps at the same time; the normalisation (1+ς)^{−2(k−A)} costs only O(8^b).
+5. *Small q.* For q near 1/n the induction has a single step (b = 1) and B_0 is of order log n; all estimates remain uniform. For q ≤ n^{−ε} the bound is polynomial.
+
+*Attempts to refute.* (a) Lower bounds: n^{c log log n} for fixed q (Part 1) and Ω̃(n^{3/2}) are far below the bound. (b) The lower bound exp(Ω(n^{1/3})) for single-bit statistics does not apply, because T tests O((log n)³) bits. (c) For p → 0 the bound contains e^{1/p}; it is not claimed to be sharp. (d) The limiting case of two shifted arrays is discussed in Section 12.
+
+*Not used:* any formalization or computation. The only numerical input of the proof is the table with five rows.
+
+*Provenance.* Manuscript without named human authors; automated assistance is disclosed. Not refereed. Version 1 is the only version (registry entry of 31 October 2026, date of issue 6 October 2026); the public files have not changed since 6 October 2026. A machine-checked formalization exists only for the lower bound of the same family. On 22 December 2026 I found no erratum, no objection and no published human check of this manuscript.

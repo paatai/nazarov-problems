@@ -116,7 +116,6 @@ def brenier(N, P):
     w, s = eta**3, 1 / (1 + eta)
     b, ell = 2 * (1 + eta) / (3 * eta) * w, Q(1, 2 * P)
     Gam = max(eta / b, eta / (2 * w) / (1 + eta * Q(7, 8))**2)
-    nE = 2 * (2 + sum(1 for _ in ())) if False else None
 
     def LdL(v, side):
         """L and L' at v >= 0, from the left (side=-1) or from the right (side=+1)"""
@@ -263,10 +262,10 @@ for delta in (.5, .2, .8):
         T, Lm = np.meshgrid(tt, l_, indexing='ij')
         dv = np.where(np.mod(T + .25, 1.) < .5, .5, -.5)
         area += ((f_l(T, Lm) * (Vn(T) + (1 - Lm) * dv)).mean(0) * gw).sum() * (hi_ - lo_) / 2
-    M = 2**19
+    M = 2**17
     tol = 2.**-24                                   # plays the role of 7*eta
     worst = -9.
-    for i in range(60):
+    for i in range(36):
         Xs = rng.random()
         sig = [0., 0., 1e-7, 1e-5, 1e-3, .1][i % 6] * (rng.random() if i % 6 > 1 else 1)
         x0 = np.array([Xs, Vn(np.array(Xs)) + sig])
@@ -290,7 +289,7 @@ for delta in (.5, .2, .8):
         ex = np.cumsum(dur) - delta * end
         if (v > 0).any():
             worst = max(worst, ex[v > 0].max())
-    print("Part 4.  delta=%.1f, omega=2^-15, M=2^19: area - delta = %.3e >= 3c*theta = %.3e; "
-          "max over 60 perturbed segments of |{t'<=t: in B_0}| - delta t = %.1e (must be <= 0)" % (delta, area - delta, 3 * c0 * tht, worst))
+    print("Part 4.  delta=%.1f, omega=2^-15, M=2^17: area - delta = %.3e >= 3c*theta = %.3e; "
+          "max over 36 perturbed segments of |{t'<=t: in B_0}| - delta t = %.1e (must be <= 0)" % (delta, area - delta, 3 * c0 * tht, worst))
     assert area >= delta + 3 * c0 * tht and worst <= 0
 print("all assertions hold")

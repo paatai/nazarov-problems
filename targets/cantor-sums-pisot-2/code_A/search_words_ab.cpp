@@ -26,7 +26,7 @@ static bool inL(const Box&z){
   int j1=int(upper_bound(X.begin(),X.end(),z.x1-MARG)-X.begin())-1,j2=int(lower_bound(X.begin(),X.end(),z.x2+MARG)-X.begin())-1;
   i1=max(i1,0);i2=min(i2,NU-1);j1=max(j1,0);j2=min(j2,NX-1);
   for(int i=i1;i<=i2;i++) if(cnt(i,j1,j2+1)!=j2-j1+1) return false; return true; }
-static thread_local int outl;
+static thread_local int outl; static bool DBG=false;
 // The moves on C_a and on C_b commute; intermediate s may leave the grid range by a factor EXT (only the end point must lie in L).
 static bool dfs(const Box&z,const Map&m,int len,int maxlen,char*W){
   Box y; img(m,z,y);
@@ -38,7 +38,7 @@ static bool dfs(const Box&z,const Map&m,int len,int maxlen,char*W){
 static bool word(const Box&z,string&out,int ml){ Map id={1,1,0,0}; char W[64];
   for(int m=2;m<=ml;m+=(m<4?1:5)) if(dfs(z,id,0,m,W)){ out+="w"; out.append(W,outl); return true; } return false; }
 static bool sub(const Box&z,int split,string&out){            // inside one cell
-  if(word(z,out,MAXLEN)) return true; if(split>=MAXSPLIT) return false;
+  if(word(z,out,MAXLEN)) return true; if(split>=MAXSPLIT){ if(DBG){ printf("   failing sub-box s [%.8f,%.8f] x [%.8f,%.8f]\n",z.s1,z.s2,z.x1,z.x2); fflush(stdout);} return false; }
   double sm=0.5*(z.s1+z.s2),xm=0.5*(z.x1+z.x2); Box q[4]={{z.s1,sm,z.x1,xm},{z.s1,sm,xm,z.x2},{sm,z.s2,z.x1,xm},{sm,z.s2,xm,z.x2}};
   out+="q"; for(auto&c:q) if(!sub(c,split+1,out)) return false; return true; }
 static void block(int i1,int i2,int j1,int j2,string&out,vector<int>&bad){   // cells i1<=i<i2, j1<=j<j2 (same number of rows and columns)
@@ -61,6 +61,7 @@ int main(int argc,char**argv){
     for(int k=0;k<n1*n2;k++){ int i=k/n2,j=k%n2; block(i*BL,(i+1)*BL,j*BL,(j+1)*BL,C[k],D[k]); }
     if(getenv("DUMP_R")&&r==atoi(getenv("DUMP_R"))){ printf("   round %d deleted cells (s,x):",r); int c=0; for(auto&v:D) for(int id:v) if(c++<60) printf(" (%.4f,%.4f)",S[id/NX],X[id%NX]); printf("\n"); }
     if(getenv("DUMP_S")){ double ds=atof(getenv("DUMP_S")); printf("   deleted near s=%.3f:",ds); for(auto&v:D) for(int id:v){ int i=id/NX,j=id%NX; if(fabs(log(S[i]/ds))<0.012) printf(" (%.4f,%.4f)",S[i],X[j]); } printf("\n"); }
+    if(getenv("DBG_R")&&r==atoi(getenv("DBG_R"))){ DBG=true; double ds=atof(getenv("DBG_S")),dx=atof(getenv("DBG_X")); for(int i=0;i<NU;i++) for(int j=0;j<NX;j++) if(S[i]<=ds&&ds<S[i+1]&&X[j]<=dx&&dx<X[j+1]){ string o; Box z={S[i],S[i+1],X[j],X[j+1]}; printf("   debug cell s [%.6f,%.6f] x [%.6f,%.6f] live %d\n",S[i],S[i+1],X[j],X[j+1],(int)L[(size_t)i*NX+j]); printf("   result %d\n",(int)sub(z,0,o)); } DBG=false; }
     long del=0; for(auto&v:D) for(int id:v){ L[id]=0; del++; }
     long tot=0;int minrow=NX; for(int i=0;i<NU;i++){int c=0;for(int j=0;j<NX;j++)c+=L[(size_t)i*NX+j];tot+=c;minrow=min(minrow,c);}
     printf("round %d deleted %ld remaining %ld (%.4f) min row %d\n",r,del,tot,tot/double((double)NU*NX),minrow);

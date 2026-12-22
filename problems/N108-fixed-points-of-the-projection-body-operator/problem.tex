@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -36,9 +37,10 @@ operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010), \S1,
 \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642,
 DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (stronger after the seventh pass) --- fixed points of
-revolution are exactly the ellipsoids and the circular cylinders (in every dimension); in $\R^3$, fixed points with finitely many segment summands are strictly convex or
-linear images of prisms.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in $\R^3$ every solution of $\Pi^2K=cK$ that is not strictly convex is a linear image of a
+prism $C\times[-1,1]$ ($C=-C$ a planar convex body), and all other solutions are strictly convex and smooth. This covers all fixed points $\Pi K=TK$, since then $\Pi^2K=|\det T|\,K$. In every dimension $d\ge3$ the
+solutions of revolution are exactly the ellipsoids and the circular cylinders. Open: whether every strictly convex solution in $\R^3$ is an ellipsoid (known for bodies of revolution and near the ball); for $d\ge4$, the
+classification beyond polytopes and bodies of revolution.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -120,19 +122,101 @@ above.
 \end{itemize}
 
 \section{Our progress}
-Notation: (FP) means $\Pi K=TK$ for some $T\in GL(d)$, and (P2) means $\Pi^2K=cK$. Every solution is an origin-symmetric zonoid $Z(\mu)$ with even generating measure $\mu$ on $S^{d-1}$.
+Notation: (FP) means $\Pi K=TK$ for some $T\in GL(d)$, and (P2) means $\Pi^2K=cK$ for some $c>0$. By (i) below, $\Pi K=TK$ implies $\Pi^2K=|\det T|\,K$; so (FP) implies (P2). Every solution is an origin-symmetric zonoid
+$Z(\mu)$ with even generating measure $\mu$ on $S^{d-1}$.
+
+\subsection*{Dimension three: all solutions that are not strictly convex (eighth pass)}
+\begin{theorem*}
+Let $K\subset\R^3$ be a convex body with $\Pi^2K=cK$ for some $c>0$; for example, let $\Pi K=TK$ with $T\in GL(3)$. Then exactly one of the following holds.
 \begin{itemize}
-\item[(i)] \emph{(FP) implies (P2).} If $\Pi K=TK$, then $\Pi^2K=\frac{|\Pi K|}{|K|}K$ (equality case of the class reduction of Petty and Schneider, since $|\Pi K|/|K|^{d-1}$ is invariant under $GL(d)$).
+\item[\textup{(a)}] $K$ is a prism, that is, $K=A(C\times[-1,1])$ with $A\in GL(3)$ and a convex body $C=-C\subset\R^2$.
+\item[\textup{(b)}] $K$ and $\Pi K$ are strictly convex and smooth \textup{(}one outer unit normal at every boundary point\textup{)}; the surface area measures $S_K$ and $S_{\Pi K}$ vanish on every great circle, and
+their supports are the whole sphere.
+\end{itemize}
+\end{theorem*}
+\noindent Nothing is assumed about the number of faces of $K$ or of its segment summands. All prisms are solutions. So in $\R^3$ the description of all fixed points is reduced to one question: is every strictly convex solution
+an ellipsoid? This is true for bodies of revolution, by (ix), and near the ball \cite{SZ17,Iva18}.
+
+\smallskip
+\noindent\emph{Proof.} We call the pairs $\pm v$ of opposite points of $S^2$ points and the great circles lines, and identify a line with its normal $\pm n$. The numbers $|x\times y|$, $|x\cdot n|$ and $|\det(x,y,z)|$ are well defined;
+$x\vee y$ is the line through $x\ne y$. Let $M$ be the image of $S_K$ on the set of points, and $N$ the image of $S_{\Pi K}$ on the set of lines. For a finite measure $\mu$ on the set of points let $\Phi(\mu)$ be the image of
+$|x\times y|\,d\mu(x)\,d\mu(y)$ under $(x,y)\mapsto x\vee y$. The body with the support function $\frac12\int|u\cdot v|\,d\mu(v)$ has the surface area measure $\Phi(\mu)$: for finite sums of point masses this is the formula for the areas
+of the faces of a zonotope, and the general case follows by approximation. Hence
+\begin{equation}\label{eq:system}
+h_{\Pi K}(u)=\tfrac12\int|u\cdot v|\,dM(v),\quad N=\Phi(M),\qquad c\,h_K(u)=\tfrac12\int|u\cdot n|\,dN(n),\quad c^2M=\Phi(N).
+\end{equation}
+This system is symmetric in points and lines. By the uniqueness in Minkowski's theorem, $K$ is a prism if and only if $M$ is concentrated on the union of a line and a point, and if and only if $N$ is concentrated on the
+lines through one point and one further line.
+
+(1) \emph{Two random triangles.} Choose the vertices $v_1,v_2,v_3$ of a triangle with density proportional to $|\det(v_1,v_2,v_3)|$ with respect to $M^3$, and the sides $n_1,n_2,n_3$ of another one with density proportional to
+$|\det(n_1,n_2,n_3)|$ with respect to $N^3$. Since $|\det(x,y,z)|=|x\times y|\,|(x\vee y)\cdot z|$, \eqref{eq:system} shows that in \emph{both} triangles a vertex has the law $m$ with density proportional to $h_K$ with respect to $M$, and a
+side has the law $m'$ with density proportional to $h_{\Pi K}$ with respect to $N$. (These are the normalised cone-volume measures of $K$ and $\Pi K$.) So every inequality between the laws of sides and vertices that holds for the first
+triangle, and by duality with points and lines exchanged for the second, is an equality.
+
+(2) \emph{Three types of points.} Let $M'$ be the non-atomic part of $M$. A line $\ell$ is called charged if $M'(\ell)>0$; there are at most countably many charged lines, since two lines have only one common point. Put $d(x)=0$ if $x$ is
+an atom of $M$, $d(x)=1$ if $x$ is not an atom but lies on a charged line, and $d(x)=2$ otherwise, and define $d(\ell)$ for lines in the same way with $N$. From $N=\Phi(M)$ one finds for $M\times M$-almost all $x\ne y$
+\[
+\begin{array}{c|cccccc}
+d(x),\,d(y)&0,0&0,1&0,2&1,1&1,2&2,2\\ \hline
+d(x\vee y)&0&0\text{ or }1&1&0\text{ or }2&2&2
+\end{array}
+\]
+where the value $0$ occurs in the second and fourth column if and only if $x$ and $y$ lie on one charged line. Going through the cases one gets $d(x\vee y)+d(y\vee z)+d(z\vee x)\ge d(x)+d(y)+d(z)$ for almost every triangle, with
+strict inequality if $d(x)=1$ and neither $y$ nor $z$ lies on the charged line through $x$. By (1), equality holds almost surely. So if there is a charged line $\ell$, then outside $\ell$ there is mass at one point only, since two
+points $y\ne z$ outside $\ell$ and a point of $\ell$ outside $y\vee z$ would give a strict inequality; hence $K$ is a prism. From now on let $K$ be not a prism. Then the value $1$ does not occur, neither for points nor for lines, and
+by the column $0,2$ of the table the values $0$ and $2$ do not both occur. So $M$ and $N$ are purely atomic, or $S_K$ and $S_{\Pi K}$ vanish on every great circle.
+
+(3) \emph{The purely atomic case is impossible.} Let $P$ and $\mathcal L$ be the sets of atoms of $M$ and $N$. By \eqref{eq:system}, $x\vee y\in\mathcal L$ for $x\ne y$ in $P$, and any two lines of $\mathcal L$ meet in a point of $P$. As
+$K$ is not a prism, $P$ contains four points, no three of them on a line; by joining and intersecting repeatedly one obtains a projective image of the set of all points with dyadic coordinates. So $P$ is dense, and every line of $\mathcal L$
+contains infinitely many points of $P$. Let $H$ be the Shannon entropy and $(X,Y,Z)=(v_1,v_2,v_3)$. The density factorises, so for given $Y\vee Z$ the point $X$ is independent of $(Y,Z)$. By the symmetry of the law,
+$H(X\,|\,X\vee Y)=H(Y\,|\,Y\vee Z)=H(Y\,|\,Y\vee Z,X)=H(X\vee Y\,|\,Y\vee Z,X)$, and therefore
+\begin{equation}\label{eq:entropy}
+H(X\vee Y)-H(X)=H(X\vee Y\,|\,X)-H(X\,|\,X\vee Y)=I(X\vee Y;\,Y\vee Z\,|\,X)\ge0 .
+\end{equation}
+This is $H(m')\ge H(m)$, and by (1) equality holds; so $X\vee Y$ and $Y\vee Z$ are independent for given $X$. For $f(\ell,y)=\P(Y=y\,|\,Y\vee Z=\ell)>0$ and $g(x,\ell)=\P(X\vee Y=\ell\,|\,X=x)$ this means $f(\ell,y)=g(x,x\vee y)$
+for $y\in P\cap\ell$ and $x\in P\setminus\ell$. Let $\ell'\ne\ell$ be another line through $y$. A point $x$ outside $\ell\cup\ell'$ shows $f(\ell,y)=f(\ell',y)$, and a point $x\ne y$ on $\ell$ shows $f(\ell',y)=g(x,\ell)$. So
+$f(\ell,y)=g(x,\ell)$ for all $x\ne y$ in $P\cap\ell$, and $f(\ell,\cdot)$ is constant on the infinite set $P\cap\ell$. But its sum is $1$, a contradiction.
+
+\emph{The entropies are finite.} Let $\alpha(x)=-\log m(\{x\})$, $\gamma(\ell)=-\log m'(\{\ell\})$, and let $A(n)$ and $B(n)$ be the means of $\min(\alpha,n)$ and $\min(\gamma,n)$ under $m$ and $m'$. By \eqref{eq:system},
+$\gamma(x\vee y)\le\alpha(x)+\alpha(y)+\log\frac1{|x\times y|}+C$, and dually. So $B(n)\le2A(n)+C$, and the dual inequality, used in the second triangle, gives a finite set $\mathcal F\subset\mathcal L$ such that the points on the lines of
+$\mathcal F$ contribute at least $\frac34A(n)-C$ to $A(n)$. By compactness there is $\delta\in(0,1]$ such that, for $\ell\in\mathcal F$ and given $v_1\in\ell$, with probability at least $2\delta$ neither $v_2$ nor $v_3$ lies on $\ell$. Consider the
+triangles with $v_1\notin G$ and $v_2,v_3\in G$, where $G\subset P$ is finite and carries most of the mass. As $v_1$ is the common point of its two sides, the sum of $\min(\gamma,n)$ over these two sides is at least
+$\min(\alpha(v_1),n)$ up to an error with finite mean; and it is at least $2\min(\alpha(v_1),n)-C$ if $v_1\in\ell\in\mathcal F$ and $v_2,v_3\notin\ell$, since $v_1$ is also the common point of $\ell$ and each of the two sides. The
+events obtained by permuting the vertices are disjoint; so taking means one gets $B(n)\ge(1+\frac\delta2)A(n)-C$, and in the dual way, without the second remark, $A(n)\ge(1-\frac\delta8)B(n)-C$. So $A(n)$ and $B(n)$ are bounded.
+
+(4) \emph{No charged lines and no atoms.} The face of $K$ with normal $u$ is a translate of the zonoid generated by the restriction of $S_{\Pi K}$ to $u^\perp$. If $S_{\Pi K}$ vanishes on every great circle, it is a point, and $K$ is
+strictly convex; and so is $\Pi K$. If $x\ne y$ lie in the support of $M$, then $x\vee y$ lies in the support of $N$, and dually; as in (3), the supports are dense, and since they are closed they are everything. If $K$ had two outer normals
+$u\ne u'$ at one boundary point, then $h_K(u+u')=h_K(u)+h_K(u')$, and by \eqref{eq:system} $N$ would vanish on the non-empty open set of the lines $n$ with $(n\cdot u)(n\cdot u')<0$. So $K$ is smooth, and so is $\Pi K$. A prism is not
+strictly convex; so (a) and (b) exclude each other. \hfill$\square$
+
+\smallskip
+\noindent\emph{Points and lines.} Formula \eqref{eq:entropy} gives an entropy form of the theorem of de Bruijn and Erd\H{o}s \cite{dBE48} that $n$ points, not all on one line, determine at least $n$ lines: \emph{let $w_1,w_2,\dots$ be finitely or
+countably many pairwise non-parallel unit vectors in $\R^3$, not all in one plane, let $b_j>0$ with $\sum b_j<\infty$, and choose $(X,Y,Z)$ with probability proportional to $b_Xb_Yb_Z|\det(w_X,w_Y,w_Z)|$. If $H(X)<\infty$, then the entropy of
+the plane spanned by $w_X$ and $w_Y$ is at least $H(X)$, with equality if and only if all $w_j$ except one lie in one plane.}
+
+\smallskip
+\noindent\emph{Normal form for $\Pi K=TK$, every $d\ge2$.} \emph{There are $S\in GL(d)$, $\lambda>0$ and an orthogonal matrix $V$ such that $K'=SK$ satisfies $\Pi K'=\lambda VK'$ and $V^2K'=K'$. If $d=3$ and $K$ is neither an ellipsoid nor a
+prism, then $K'$ is strictly convex and smooth and $\Pi K'=\lambda K'$, or $\Pi K'=\lambda R_{\pi/n}K'$ and $R_{2\pi/n}K'=K'$ for an integer $n\ge1$, where $R_\varphi$ is the rotation by the angle $\varphi$ about a fixed axis.} Indeed,
+$|\det T|K=\Pi^2K=\Pi(TK)=|\det T|T^{-t}TK$, so $W=T^{-t}T$ maps $K$ onto itself. After a linear change the compact group $\{g:gK=K\}$ lies in $O(d)$. Then $T=T^tW$ with $W$ orthogonal, hence $T^t=W^{-1}T$ and $T=W^{-1}TW$; so $T$ commutes with $W$
+and with $T^t$. In the polar decomposition $T=|T|V$ the factors commute, so $W=V^2$, and $K'=|T|^{1/2}K$ has the required properties. If $d=3$, we may replace $V$ by $-V$ and assume that $V$ is a rotation about an axis. If its angle is an
+irrational multiple of $\pi$, then $V^2K'=K'$ implies that $K'$ is a body of revolution, which is excluded by (ix); otherwise the powers of $V^2$ are the rotations by the multiples of $2\pi/n$ for some $n$, and
+up to one of them $V$ is $1$ or $R_{\pi/n}$.
+
+\subsection*{Earlier results}
+\begin{itemize}
+\item[(i)] \emph{$\Pi K=TK$ implies $\Pi^2K=|\det T|\,K$.} Let $V_1(K,L)=\frac1d\int h_L\,dS_K$. By Fubini's theorem $V_1(K,\Pi L)=V_1(L,\Pi K)$. With $L=\Pi K$ and Minkowski's inequality, $|\Pi K|=V_1(K,\Pi^2K)\ge|K|^{(d-1)/d}|\Pi^2K|^{1/d}$ (this is
+the class reduction of Petty and Schneider). If $\Pi K=TK$, then $|\Pi K|=|\det T||K|$ and $\Pi^2K=|\det T|\,T^{-t}TK$; so equality holds and $\Pi^2K$ is homothetic to $K$. Both bodies are origin-symmetric, and the volumes give the factor $|\det T|=|\Pi K|/|K|$.
 \item[(ii)] \emph{Products and polytopes.} $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$; hence linear images of products of segments, planar centrally symmetric convex bodies and Euclidean balls are fixed points, e.g.\ $\Pi(C\times[-h,h])=(4hR_{90}C)\times[-|C|,|C|]$. For zonotopes, and hence for polytopes, in every dimension: (FP) $\Leftrightarrow$ (P2) $\Leftrightarrow$ linear image of a product of segments and planar symmetric polygons (Weil's theorem; a proof by counting the hyperplanes of the associated matroid).
-\item[(iii)] \emph{Fixed points in $\R^3$ with finitely many segment summands.} If $K=Z(\mu)\subset\R^3$ satisfies (FP) and $\mu$ has finitely many atoms, then $K$ is strictly convex, or a linear image of a prism $C\times I$, or $\mu$ has a nonzero diffuse part together with $n\ge2$ atoms and exactly $n$ great circles carrying continuous mass, in one of two explicit incidence configurations. In particular no body of the form $Z+C$, $Z+I$ or $Z+C+I$ (with $Z\ne\{0\}$ a strictly convex zonoid, $C$ a strictly convex planar symmetric body and $I$ a segment, in any position) satisfies (P2), hence none satisfies (FP).
-\item[(iv)] \emph{Bodies of revolution in $\R^3$.} Every body of revolution satisfying (P2), in particular every fixed point, is a linear image of the cylinder $B^2\times[-1,1]$ or is strictly convex; for a non-ellipsoidal fixed point one may take $T=\mathrm{diag}(aU,b)$. The cylinder repels small strictly convex summands: the linearized normalized map at the cylinder has spectral radius between $\sqrt2$ and $\pi/2$ (numerically $\sqrt2$). Numerically, the only strictly convex bodies of revolution found to be fixed points are ellipsoids.
+\item[(iii)] \emph{Finitely many segment summands (first, second, third, fifth and sixth passes; formerly items (iii) and (vi)--(viii)). Contained in the theorem above.} If $\Pi K=TK$ in $\R^3$ and the generating measure $\mu$ of $K$ has finitely many atoms, then $K$ is strictly
+convex or a linear image of a prism. The earlier proof compares the numbers of atoms and of charged great circles. This leaves, besides strictly convex bodies and prisms, two incidence configurations. One is excluded by comparing areas of faces, the other one, in
+which all atoms but one lie on one great circle, by exact certificates: explicit polynomial combinations of the matching conditions with positive integer coefficients ($677$ terms for three atoms, $2229$ for four), and one certificate that is uniform in the
+number of atoms. In particular no body of the form $Z+C$, $Z+I$ or $Z+C+I$ (with $Z\ne\{0\}$ a strictly convex zonoid, $C$ a strictly convex planar symmetric body and $I$ a segment, in any position) satisfies (P2). The new proof uses no certificate.
+\item[(iv)] \emph{The cylinder.} For a non-ellipsoidal fixed point $\Pi K=TK$ of revolution in $\R^3$ one may take $T=\mathrm{diag}(aU,b)$. The cylinder repels small strictly convex summands: the linearized normalized map at the cylinder has spectral
+radius between $\sqrt2$ and $\pi/2$ (numerically $\sqrt2$). That every solution of revolution in $\R^3$ is a cylinder or strictly convex is contained in the theorem above and in (ix).
 \item[(v)] \emph{Strictly convex zonoids of revolution (second pass).} After a linear normalisation, a non-ellipsoidal fixed point of revolution is a zonoid $K=Z(\psi(v_3^2)\sigma)$ with $\Pi K=2\pi^2K$, and this holds if and only if $\psi(1-s)=U(s)W(s)$ for $0\le s\le1$, where $W(s)=\frac2\pi\int_0^1\sqrt{(1-x)/x}\,\psi(sx)\,dx$ and $U(s)=\frac2\pi\int_0^1\sqrt{x/(1-x)}\,\psi(sx)\,dx$; equivalently $sW(s)^2=\int_{1-s}^1\psi$, i.e.\ the shadow of every polar cap of normals equals $2\pi$ times its generating flux. Every solution of $\Pi K=\pi K$ (no symmetry assumed) with continuous positive curvature function $f$ satisfies $\log f\ge\frac1\pi\mathcal R(\log f)$ pointwise, hence $\int_{S^2}\log f\le0$ with equality only for the unit ball. If $\psi\in L^p$ for some $p>2$, then $\psi$ is $C^\infty$ and positive; such solutions with $\|\psi\|_p\le M$ that are close to the ball in Hausdorff distance are the ball (with Ivaki's local uniqueness theorem). The ball is the only solution of revolution whose density $\psi$, or its running mean $\tau^{-1}\int_0^\tau\psi$, is monotone, and the only one with polynomial density. Numerically the scalar equation has real-analytic sign-changing (non-convex) solutions, but no positive nonconstant solution was found; by (ix) there is none (among the nonnegative functions in $L^p$, $p>2$).
-\item[(vi)] \emph{Mixed configurations (second pass).} Of the two incidence configurations in (iii), the one with all $n$ atoms on one rich circle and the other circles through a common atom is impossible for every $n\ge2$. Hence a fixed point with finitely many atoms is strictly convex, a linear image of a prism, or of near-pencil type with $n\ge3$ atoms, and for the latter every planar summand on a circle through the off-line atom is smaller than the parallelogram of its two segments.
-\item[(vii)] \emph{Three and four atoms (third and fifth passes).} No convex body of near-pencil type with three atoms satisfies $\Pi^2K=cK$: the fixed-point equation reduces to twelve polynomial conditions on face areas, widths and support values, and an explicit polynomial combination of them with $677$ terms, all with positive integer coefficients, shows that they have no positive solution (an exact certificate, verified independently). For four atoms the matching conditions reduce to $20$ polynomial equations, and an exact certificate with $2229$ terms (all four masses free) excludes the near-pencil type with four atoms as well. Hence every fixed point $\Pi K=TK$ in $\R^3$ whose generating measure has at most four atoms is strictly convex or a linear image of a prism $C\times[-1,1]$. For $n\ge5$ atoms the matching conditions also reduce to a finite system; see (viii).
-\item[(viii)] \emph{Any finite number of atoms (sixth pass).} One exact certificate, uniform in $n$, shows that the matching system of the near-pencil type with $n$ atoms has no positive solution for any $n\ge3$: each equation involves at most four atoms, so the coefficients of the resulting polynomial depend affinely on $n$, and exact expansion for $n\le8$ shows that they are positive integers for every $n$. Hence every fixed point $\Pi K=TK$ in $\R^3$ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism $C\times[-1,1]$; for $\Pi^2K=cK$ the argument gives exclusions only.
 \item[(ix)] \emph{Bodies of revolution: complete answer in all dimensions (seventh pass).} For every $d\ge3$, every strictly convex body of revolution in $\R^d$
 that satisfies (P2) is an ellipsoid. Consequently, for every $d\ge3$ the convex bodies of revolution in $\R^d$ satisfying (P2), in particular those satisfying (FP), are exactly the centred
-ellipsoids of revolution and the centred circular cylinders; for $d=3$ this contains (iv). No smoothness is assumed. The proof does not use (v). Let $\phi$ be the
+ellipsoids of revolution and the centred circular cylinders. No smoothness is assumed. The proof does not use (v). Let $\phi$ be the
 angle between a normal $\theta_\phi$ and the axis, and $h(\phi)=h_K(\theta_\phi)$. If $h$ is nonincreasing on $[0,\frac\pi2]$, then the shadows
 $K|\theta_\phi^\perp$, suitably identified, increase with $\phi$, because the support function of $K|\theta_\phi^\perp$ at a unit vector whose component along
 the projected axis is $s$ equals $h(\arccos(|s|\sin\phi))$. So $h_{\Pi K}(\phi)=\mathrm{vol}_{d-1}(K|\theta_\phi^\perp)$ is nondecreasing in $\phi$: the operator
@@ -148,21 +232,28 @@ radius of $\Pi K$. The two applications of $\Pi$ give $c\,\delta=2\kappa_{d-2}\k
 the unit ball in $\R^m$. So $R'=2\kappa_{d-2}\delta^{d-2}Z$, which is the volume of the shadow on $e_1^\perp$ of the cylinder $\{|x'|\le\delta,|x_d|\le Z\}\subset K$; hence $K$ is this
 cylinder.
 \end{itemize}
-\noindent\emph{Still open:} strictly convex fixed points that are not of revolution; fixed points with infinitely many segment summands; and the full
-classification.
+\noindent\emph{Still open.} In $\R^3$: whether every strictly convex solution of $\Pi^2K=cK$ is an ellipsoid. This is known for bodies of revolution and near the ball; for bodies without symmetry we only know that such a solution is smooth and that $S_K$ and
+$S_{\Pi K}$ have full support and vanish on great circles. For (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. In $\R^d$, $d\ge4$: the classification beyond polytopes \cite{Wei71} and bodies of revolution.
 
-\noindent\emph{Credits.} (i) and the product formula in (ii) are known in substance (Weil bodies; Saroglou); Weil's theorem is due to Weil (1971), and the matroid proof is known in substance (Weil also counts facets). (iii)--(ix) are new as far as we can tell (the certificate technique in (vii)--(viii) is classical); in (v) the curvature tensor of a zonoid and the principal radii of bodies of revolution are known in substance (Weil 1976; Mielke-Sulz 2026).
+\noindent\emph{Credits.} For polytopes the theorem is due to Weil \cite{Wei71}. The inequality in (i) and its equality case are due to Petty and Schneider, and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
+Weil's theorem is known in substance (Weil also counts facets). The theorem for general bodies, the entropy inequality, the normal form and the items (iii), (iv), (v), (ix) are new as far as we can tell; the entropy inequality and the normal form are elementary. In (v) the curvature
+tensor of a zonoid and the principal radii of bodies of revolution are known in substance (Weil 1976; Mielke-Sulz 2026).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes);\\
-\texttt{targets/busemann-petty-8-revolution/AUDIT.md} (seventh pass, item (ix); not contained in version~4 of the paper).\\
-Paper: Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}
-(\texttt{paper/\allowbreak projection-body-fixed-points/\allowbreak main.pdf}, version~4, 41~pp.; paper final, passed two independent paper audits for each of versions~1--4; version~2 contains the second pass, version~3 the third to fifth passes and version~4 the sixth pass).
+Audit records: \texttt{targets/projection-body-fixed-points-3d/AUDIT.md} (eighth pass, dimension three);\\
+\texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes);\\
+\texttt{targets/busemann-petty-8-revolution/AUDIT.md} (seventh pass, item (ix)).\\
+Papers: Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}
+(\texttt{paper/\allowbreak projection-body-fixed-points/\allowbreak main.pdf}, version~4, 41~pp.; final, two independent paper audits for each of versions~1--4; it contains the first to sixth passes and still lists infinitely many atoms and
+the equation (P2) in general as open);\\
+\emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}
+(\texttt{paper/\allowbreak busemann-petty-revolution/\allowbreak main.pdf}, 14~pp.; final, two independent paper audits; its Theorem~3 is item (ix)).
 
 \begin{thebibliography}{FNRZ10}
 \bibitem[AIM]{AIM} American Institute of Mathematics, problem list \emph{Fourier analytic methods in convex geometry},
 \url{http://aimpl.org/fourierconvex/1/}.
+\bibitem[dBE48]{dBE48} N.~G.~de~Bruijn, P.~Erd\H{o}s, \emph{On a combinatorial problem}, Indag. Math. \textbf{10} (1948), 421--423.
 \bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the
 intersection body operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010).
 \bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The unit ball is an attractor of the

@@ -5,10 +5,10 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 110, PARTIALLY SOLVED: 47, UNCLEAR: 23, SOLVED: 76 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 46, UNCLEAR: 23, SOLVED: 77 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -71,7 +71,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P067-Q7 | Tsirelson's moderate deviations under the natural condition $t/r\to0$ | STILL OPEN | N077: answered |
 | P067-Q8 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | STILL OPEN | N078: partial |
 | P068-Q2 | / P076-Q2: fixed points of the projection body operator | STILL OPEN | N108: partial |
-| P073-Q1 | / P137-Q2 / P137-Q9: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions | STILL OPEN | N109: partial |
+| P073-Q1 | / P137-Q2 / P137-Q9: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions | STILL OPEN | N109: answered (disproved) |
 | P073-Q2 | / P137-Q1: constant maximal sections together with constant projections | STILL OPEN | N110: partial |
 | P075-Q1 | / P092-Q1: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\) | STILL OPEN | N045: partial |
 | P077-Q2 | can one bump only one weight? | STILL OPEN | N018: answered (disproved) |
@@ -169,7 +169,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED | N100: partial |
 | P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED | N163: answered |
 | P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED | N121: partial |
-| P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED | N218: answered |
 | W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | PARTIALLY SOLVED | N234: partial |
 | ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | UNCLEAR | N084: partial |
 | P009-Q2 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | UNCLEAR | N002: answered |
@@ -268,6 +267,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | SOLVED | — |
 | P137-Q6 | Lutwak's question IK = cK | SOLVED | — |
 | P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED | — |
+| P142-Q2 | Convergence time to the p-harmonic extension with boundary | SOLVED | — |
 | W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | SOLVED | — |
 | W001-Q8 | Is every F_σδ subset of the circle a set of convergence of a power series? | SOLVED | — |
 
@@ -3290,6 +3290,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   - MathOverflow "projection body fixed point" (4, irrelevant), "projection body Petty" (0); MSE (8/0, irrelevant).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=the solution set contains non-smooth bodies (Weil's products), so the task is to classify rather than to prove rigidity of ellipsoids;
   suggested angle=restrict to C²₊ bodies (the form of Gardner's Problem 4.4) and try an MSY-type symmetrization combined with Petty's class reduction.
+- 2026-12-22 (PT): status unchanged (STILL OPEN); partial results of this project: in ℝ³ every solution of Π²K = cK that is not strictly convex is a prism A(C×[−1,1]), and all others are strictly convex and smooth; this covers ΠK = TK, which implies Π²K = |det T|K (`targets/projection-body-fixed-points-3d/AUDIT.md`); for every d ≥ 3 the solutions of revolution are the ellipsoids and the circular cylinders (`targets/busemann-petty-8-revolution/AUDIT.md`). Open: strictly convex solutions in ℝ³ without symmetry; d ≥ 4.
 - Our progress (verified, from `problems.yaml`): N108 — partial; see [sheet](problems/N108-fixed-points-of-the-projection-body-operator/problem.pdf), `targets/busemann-petty-8-revolution/AUDIT.md`.
 
 ### P069-Q1: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -3365,7 +3366,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   - MathOverflow "Bonnesen" (17), "constant maximal section function" (31), "Klee sections" (6); the only relevant hit is 70391. MSE (7/36/3, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=NRZ's construction needs an even number of free moment parameters for a Borsuk–Ulam argument, and this parity fails in odd d;
   suggested angle=look for an equivariant-degree substitute for Borsuk–Ulam, using bodies of revolution with an extra reflection symmetry in R³.
-- Our progress (verified, from `problems.yaml`): N109 — partial; see [sheet](problems/N109-bonnesen-klee-uniqueness-from-maximal-sections-a/problem.pdf), `targets/bonnesen-klee-uniqueness/AUDIT.md`.
+- 2026-12-22 (02:51 PT): **answered by this project: uniqueness fails in every odd dimension** (sheet N109; `targets/constant-sections-projections/AUDIT.md`; two hostile audits and a blind reconstruction VALID). For d ≥ 3, d ≠ 4, every C^∞ neighbourhood of the unit ball contains two non-congruent convex bodies of revolution with C^∞ boundaries of positive curvature, M_{K₁} ≡ M_{K₂} and P_{K₁} ≡ P_{K₂}. The literature status is unchanged (STILL OPEN for odd d; known are d = 2 and all even d ≥ 4). Added to the known results: D. Ryabogin, V. Yaskin, Proc. Amer. Math. Soc. 141 (2013), 2869–2874, Cor. 2.3 (non-congruent bodies with equal A and P in every dimension). Gardner's update V3.0 lists Problem 8.9(i) as solved, in the sense of even n. Still open: the stronger version (P137-Q9) with A_{K₁} ≡ A_{K₂} in addition, for odd d.
+- Our progress (verified, from `problems.yaml`): N109 — answered (disproved); see [sheet](problems/N109-bonnesen-klee-uniqueness-from-maximal-sections-a/problem.pdf), `targets/constant-sections-projections/AUDIT.md`.
 
 ### P073-Q2 / P137-Q1: constant maximal sections together with constant projections
 - Statement: Is there a convex body K ⊂ R^d (d ≥ 3, in particular d = 3) that is not a Euclidean ball but has M_K ≡ c₁ and P_K ≡ c₂ on S^{d−1}? Necessarily c₁ < c₂.
@@ -3963,6 +3965,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   - All on 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=n/a; key difficulty=no precise question; suggested angle=if a concrete sub-question is wanted: find the sharp \(L^2(W)\) growth for \(2\times2\) weights for a cancellative Haar shift of complexity 1. That is between \(Q\sqrt{\log Q}\) (Domelevo–Petermichl) and \(Q^{3/2}\) (DPTV for a sparse paraproduct).
 - 2026-12-22 (02:31 PT): status unchanged (UNCLEAR, no precise statement). **Partial answer by this project** (sheet N028; hostile audit and blind reconstruction VALID, `targets/sparse-information-loss/AUDIT.md`): for monotone inequalities all normalized Calderón–Zygmund operators together are equivalent to all sparse operators (known in substance); for one pair of weights all \(T\) with \(T1\in L^\infty\) and all martingale transforms are bounded, but a sparse operator is not; in two-weight \(L^2\) inequalities the loss against the operators with \(T1=T^*1=0\) is at most of order \(r\) if consecutive cubes have ratio at most \(2^r\), and this order is attained; on one weight the loss against martingale transforms is at most \(C(1+\log[w]_{A_2})\), and the logarithm is attained. Not settled: one given operator (for instance \(H\)) on one weight. Added to the literature: Lacey–Sawyer–Uriarte-Tuero (J. Funct. Anal. 263 (2012), Section 10; the measures behind Reguera–Scurry), Lacey (Hokkaido Math. J. 45 (2016), Theorem D), Nieraeth (J. Funct. Anal. 290 (2026)), Fragkiadaki–Holmes Fay (Rev. Mat. Iberoam. 39 (2023), Section 2.3), Benea–Bernicot (Ann. Inst. Fourier 68 (2018)), Lerner (arXiv:2605.25919), Li (arXiv:2611.33783), Di Plinio (arXiv:2610.09771).
+- 2026-12-22 (02:50 PT): status unchanged. The last point is settled for \(H\) by this project (sheet N028, Theorem 8; one proof and one independent line-by-line check): \(\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C\Lambda[w]_{A_2}^{1/4}\|H\|_{L^2(w)}\) and \(\le C\Lambda\|H\|_{L^2(w)}^{3/2}\), both exponents attained. For two weights and kernels with a fixed Hölder modulus \(\delta t^\delta\) the loss is exponential in \(r\), between \(c2^{\delta r}\) and \(C2^{C(\Lambda)\delta r}\) (Proposition 6). Open: other single operators, \(p\ne2\), matrix weights.
 - Our progress (verified, from `problems.yaml`): N028 — partial; see [sheet](problems/N028-what-information-is-lost-when-calder-n-zygmund-o/problem.pdf), `targets/sparse-information-loss/AUDIT.md`.
 
 ### P104-Q3: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
@@ -4004,6 +4007,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   suggested angle=numerically evaluate \(\|M_uf\|_p/\|f\|_p\) for radial test functions (Gaussians, ball indicators, truncated powers) for the uncentered ball operator as \(n\) grows. This decides between exponential decay and a dimension-free bound before attempting a proof.
 - 2026-12-21: consequence of the theorem under P089-Q1 for part (b): for \(n\ge3\), \(1<p<n/(n-2)\) and every \(K\), \(\varepsilon(n,p,\lambda)\ge\varepsilon(n,p,0)\ge c(n,p)>0\) for all \(\lambda\in[0,1]\), because \(M_\lambda\ge M_0\); so there is no decay as \(\lambda\to0\) in this range (sheet N029, item (v)). For balls and \(p\ge n/(n-2)\) a quantitative lower bound as \(\lambda\to0\) is still missing.
 - 2026-12-22: part (a) for \(\lambda=1\) and Euclidean balls is settled by this project: \(\inf_{f\ge0}\|M_1f\|_p^p/\|f\|_p^p=\frac p{p-1}\) for every \(n\ge1\) and \(1<p<\infty\), so there is no dependence on \(n\) (new for \(n\ge2\) as far as we can tell; \(n=1\): Lerner, J. Anal. Math. 112 (2010)). For every symmetric convex \(K\) the gain at \(\lambda=1\) is at most \((p/(p-1))^{1/p}-1\). Still open: the sharp constant for cubes and \(n\ge2\); sharp constants for \(\lambda<1\); part (b) as above (sheet N029, item (ix)).
+- 2026-12-22 (02:50 PT): addition for part (a), balls and \(0<\lambda\le1\) (sheet N029, item (x); proof checked by a second reader): \(\frac{\lambda p}{p-1}\le\inf_{f\ge0}\|M_\lambda f\|_p^p/\|f\|_p^p\le\frac p{p-1}\) for every \(n\); so the best constant tends to \((\frac p{p-1})^{1/p}\) as \(\lambda\to1\), uniformly in \(n\). The sharp constants for \(\lambda<1\) stay open.
 - Our progress (verified, from `problems.yaml`): N029 — partial; see [sheet](problems/N029-the-true-dependence-of-a-n-p-1-on-the-dimension/problem.pdf), `targets/uncentered-balls-sharp/AUDIT.md`.
 
 ### P108-Q2: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
@@ -4976,7 +4980,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 
 ### P142-Q2: Convergence time to the p-harmonic extension with boundary
 - Statement: For a connected graph with boundary B ≠ ∅ (values fixed) and n interior vertices updated uniformly at random by the ℓ^p rule, is E[τ*_p(ε)] ≤ C_p n^{β_p} log(1/ε) for p > 2, with β_p = max{2p/(p−1), 3}? More generally, what are the asymptotics for 1 < p < ∞?
-- Status: PARTIALLY SOLVED. The conjecture is proved up to a log n factor, with n the total number of vertices.
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: PARTIALLY SOLVED. The conjecture is proved up to a log n factor, with n the total number of vertices.
 - Evidence: Gan–Peres–Zuo, arXiv:2512.05424v2 (3 Nov 2026, unrefereed).
   - Theorem 1.2: with n = |V| (interior and boundary vertices) and ε ∈ (0, 1/2],
     - E τ_p(ε) ≤ C_p n^{β_p} ε^{−(2−p)/(p−1)} for 1 < p < 2;
@@ -4990,7 +4994,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Searches done (2026-12-06): as for P142-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the log n comes from sup-norm control over all vertices; removing it needs a potential/energy argument with uniform control at a fixed accuracy;
   suggested angle=prove ℓ^p-energy decay at the rate n^{−β_p} per step up to a constant accuracy, then a local smoothing step that converts the energy bound into a sup-norm bound without a union bound.
-- Our progress (verified, from `problems.yaml`): N218 — answered; see [sheet](problems/N218-convergence-time-to-the-p-harmonic-extension-wit/problem.pdf), `targets/p-harmonic-relaxation-2/AUDIT.md`.
+- 2026-12-22 (02:52 PT): **SOLVED (preprint).** Z. He, "Pinned p-mean relaxation on finite graphs", version 1.0 (first published on 21 December 2026; unrefereed; 9 pp.), preprint WRS-P011775, https://worldresearchstate.com/research/papers/WRS-P011775/v/1/, formula (1), proves the conjecture for p > 2, with n the number of inner vertices, and determines the worst-case order in n and ε for every 1 < p < ∞ (large n, 0 < ε ≤ 1/2; for 1 < p < 2 the lower bound is Gan–Peres–Zuo, Theorem 4.8). Proof checked independently twice (`catalog/recheck/deep_check_N218_A.md`, `catalog/recheck/deep_check_N218_B.md`): no gap. It also answers Question 6.1 and the second part of Question 6.2 of Gan–Peres–Zuo in the negative. An independent proof by a different method, one day later, with further statements: sheet N218 and `paper/p-harmonic-relaxation-times`. Still open: explicit bounds of the right order for a given graph if p ≠ 2.
 
 ### P144-Q1: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
 - Statement: If an origin-symmetric planar convex body K satisfies K^D = λK for some D ∈ (0, 1/2) and λ > 0, with no closeness to the disc assumed, must K be an ellipse? Other restricted versions are non-symmetric K with D bounded away from 1/2, and higher dimensions.

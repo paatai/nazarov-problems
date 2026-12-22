@@ -1,3 +1,4 @@
+// Curated by Paata Ivanisvili
 // Second check of Proposition N.  Direct count (no Kac-Rice formula, no modes): density nu_rho(T) of the nodal components of diameter <= rho of
 // g + T cos(y1 + phi), g the random plane wave.  Small components <-> nodal domains of diameter <= rho (rho < 2 sqrt2 j).
 // g = sum over N equally spaced directions with independent Gaussian amplitudes; covariance J_0 up to J_N(|x|).   usage: direct_count windows seed

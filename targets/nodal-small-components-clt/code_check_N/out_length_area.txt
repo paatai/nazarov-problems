@@ -1,0 +1,4 @@
+eps=0.03: (L-2 pi j)/formula = 1.0056,  (A-pi j^2)/formula = 0.9979
+eps=0.01: (L-2 pi j)/formula = 0.9903,  (A-pi j^2)/formula = 0.9927
+eps=0.003: (L-2 pi j)/formula = 1.0022,  (A-pi j^2)/formula = 1.0025
+leading term against simulation: D=1e-4: 12%, D=1e-8: 8%, D=1e-12: 6%, D=1e-20: 4%, D=1e-40: 3%, D=1e-80: 1%

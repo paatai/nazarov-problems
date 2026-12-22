@@ -51,5 +51,6 @@ int main(int argc,char**argv){
       nJ[k].swap(cur[0]); }
     J.swap(nJ); double m=0; int dead=0; size_t comps=0; for(auto&v:J){ double q=0; for(auto&p:v) q+=p.second-p.first; m+=q; if(q<0.02) dead++; comps+=v.size(); }
     printf("round %d: measure %.4f, dead rows %d, components %zu, %.0fs\n",r,m/R,dead,comps,chrono::duration<double>(chrono::steady_clock::now()-T0).count()); fflush(stdout);
-    if(m<kill*R){ printf("DEAD\n"); return 1; } if(old-m<1e-6*R){ printf("STABLE\n"); return 0; } old=m; }
+    auto show=[&](){ if(getenv("SHOW")){ double S0=atof(getenv("SHOW")); int k=(int)floor(log(S0/slo)/lq); for(int l=k-1;l<=k+1;l++) if(l>=0&&l<R){ printf("  s=%.6f:",s[l]); for(auto&p:J[l]) printf(" [%.6f,%.6f]",p.first,p.second); printf("\n"); } } };
+    if(m<kill*R){ printf("DEAD\n"); return 1; } if(old-m<1e-6*R){ printf("STABLE\n"); show(); return 0; } old=m; }
   printf("not converged\n"); return 2; }

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Question.** A. K. Lerner, F. Nazarov, *Intuitive dyadic calculus: the basics*, Expo. Math. 37 (2019), Section 14: if the theory of weighted inequalities is built on sparse operators instead of Calderón–Zygmund operators, "how much information will be lost on this way?" The question is a programme; it fixes neither the operators, nor the inequalities, nor a measure of the loss.
 
-## Verdict (22 December 2026, 02:32 PT; items 3b and 5 added 02:49 PT): VERIFIED — partial answer
+## Verdict (22 December 2026, 02:32 PT; items 3b and 5 added 02:50 PT): VERIFIED — partial answer
 
 Four precise versions of the question are answered: all operators together (1), two weights (2, 3), one weight and a class (4), one weight and the Hilbert transform alone (5). 𝒦₀ is the class of all T with T1 = T\*1 = 0 and |||T||| ≤ 1 (L² norm + size constant + Dini integral); ℳ is the class of the martingale transforms of the lattice of 𝒮.
 
@@ -39,7 +39,6 @@ Where the proofs of the later items are: Supplement A: `audit_hostile_A.md`, Sec
 - **Hostile audit A** (01:06–02:10 PT). All theorems VALID, no gap. Fixes F1–F6 concern interpretation, credit and wording.
 - **Blind reconstruction A** (level 1, from the statements only; 01:06–02:07 PT; all proofs on file at 01:33 PT, literature searched after that). All statements in its file VALID, with own complete proofs. No correction.
 - **Third reading** (02:12–02:32 PT) by the recorder, who is the author of the hostile audit and opened the blind report after his verdict was final. The blind proofs were read line by line (tools, Lemmas 3.1–6.1, Theorem A, Propositions 4, M, 8.1); no gap. The proof of Theorem 5 (a) for ℳ on the sheet is the shorter one of `constructor_A.md` (principal cubes, sorting); with Step 0 of the blind proof (⟨σ⟩⟨w⟩ ≤ 𝒩²) and the stopping factor 2 it also gives an absolute constant. The sheet has complete proofs of Theorem 1 (given [LN, Theorem 13.2]), of the upper bound in Theorem 4 and of Theorem 5 (a), and the weights with the main idea for the rest.
-
 - **Supplements A and B** (stated and proved by the author of the hostile audit, Sections 4 and 5 of his report). Checked line by line by the author of the blind reconstruction, 02:12–02:33 PT: both VALID; one trivial line added in (B3); for Supplement A a second derivation with the method of his own report.
 - **Theorem S** (stated and proved by the author of the blind reconstruction). Checked line by line by the author of the hostile audit, 02:39–02:46 PT: VALID, no correction; a second proof of one step.
 - So items 3b and 5 have one proof and one independent line-by-line check each, not a blind reconstruction. The sheet says this.
@@ -94,4 +93,4 @@ Where the proofs of the later items are: Supplement A: `audit_hostile_A.md`, Sec
 
 22 December 2026, 02:32 PT: sheet N028, index entry `/tmp/coord/yaml/N028.yaml`, `/tmp/coord/log/N028.md`, `/tmp/coord/progress/N028.md`, `catalog/openness/A2_weights.md` (block P103-Q1).
 
-22 December 2026, 02:49 PT: items 3b and 5 added to the sheet (Proposition 6, Theorem 8), to the index entry, log, progress and openness files.
+22 December 2026, 02:50 PT: items 3b and 5 added to the sheet (Proposition 6, Theorem 8), to the index entry, log, progress and openness files.

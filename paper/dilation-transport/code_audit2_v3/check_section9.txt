@@ -2,3 +2,6 @@ integral of g over a period: 1/192 ; times 1/9: 1/1728 = 4c with c = 1/6912
 Lemma 9.1(a), delta=0.1: max of (integral - delta t)/t = 6.28e-09  (claimed <= 0)
 Lemma 9.1(a), delta=0.5: max of (integral - delta t)/t = 9.95e-08  (claimed <= 0)
 Lemma 9.1(a), delta=0.9: max of (integral - delta t)/t = 5.98e-10  (claimed <= 0)
+f with omega=2e-05, actual Knothe map with N=1e+06, delta=0.1: max of (integral - delta t)/t = -4.00e-06 (claimed < 0); mass of f minus delta = +5.09e-05 (claimed > 0; 2c*theta = 2.89e-05)
+f with omega=2e-05, actual Knothe map with N=1e+06, delta=0.5: max of (integral - delta t)/t = -2.00e-05 (claimed < 0); mass of f minus delta = +2.54e-04 (claimed > 0; 2c*theta = 1.45e-04)
+f with omega=4e-06, actual Knothe map with N=1e+07, delta=0.9: max of (integral - delta t)/t = -7.20e-06 (claimed < 0); mass of f minus delta = +4.53e-05 (claimed > 0; 2c*theta = 2.89e-05)

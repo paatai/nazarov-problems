@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 # Second check of Proposition N.
 # (1) exact identity  <X_I> = -2(Ve^2+2VeVo-Vo^2) + Var(P^2+R^2) + 4(Ve-Vo)<R^2>  for every rotation invariant law of the form
 #     (weight homogeneous of degree 2) x (event that depends on a/a0) x (Gaussian); X_I is the polynomial of the fourth derivative in T.

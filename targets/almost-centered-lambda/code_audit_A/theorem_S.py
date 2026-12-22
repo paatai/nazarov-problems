@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
-# Audit A of constructor_A2.md.  (1) Step 1: |grad N|^2 <= (n-2)/n N for N = Gamma*1_Omega, random bounded sets Omega, n = 3,4,5 (Monte Carlo at the point 0).
-# (2) Theorem S, n = 3: t^3 |{f>t}| non-increasing for f = sum a_i/|x-x_i| with random (not collinear) charges, and for f = potential of random radial/spread measures; importance sampling.
+# Audit A of constructor_A2.md.  (1) Step 1: |grad N|^2 <= (n-2)/n N for N = Gamma*1_Omega, random unions of balls, n = 3,4,5 (polar coordinates at the point 0).
+# (2) Theorem S, n = 3: t^3 |{f>t}| non-increasing for f = sum a_i/|x-x_i| with random (not collinear) charges, and with softened charges a_i/max(|x-x_i|, s_i); importance sampling with standard errors.
 # (3) Corollary S1 for ellipsoids (exact one-dimensional integral), n = 3..6; the simpler inequality area^2 >= n/(n-2) cap*vol, which would imply S1 by Cauchy-Schwarz, FAILS for two far balls.
 import numpy as np
 from math import gamma, pi

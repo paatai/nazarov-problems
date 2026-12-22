@@ -44,7 +44,7 @@ def fejer(width, m=6):                                    # nonnegative kernel, 
     return np.fft.fft(np.fft.ifftshift(k1/k1.sum())), np.fft.fft(np.fft.ifftshift(k2/k2.sum()))
 K, tile = 0.5, 4.                                         # smoothing scale and tile side (K^2 in the text; any tile >> K will do)
 F1, F2 = fejer(K)
-tot = dl = blocks = 0.; lost = np.zeros(P); caps = 0; errs = []; allsq = 0.
+tot = dl = dlb = blocks = 0.; lost = np.zeros(P); caps = 0; errs = []; allsq = 0.
 ks = [k for k in range(-60, 61) if abs(k)*dth < 1.7 + 2*dth]
 for k in ks:
     pk, U, geo = packets(k)
@@ -63,7 +63,7 @@ for k in ks:
         if len(bs) > 1:
             Om[max(0, int(2*tile*(i-1)) + G1//2):max(0, int(2*tile*(i+2)) + G1//2), max(0, int(8*tile*(j-1)) + G2//2):max(0, int(8*tile*(j+2)) + G2//2)] = 1
     cth = 1 - np.fft.ifft2(np.fft.fft2(Om)*F1[:, None]*F2[None, :]).real
-    dl += ((cth*np.abs(full))**2).sum()*cell
+    dl += ((cth*np.abs(full))**2).sum()*cell; dlb += sum(((cth*np.abs(a))**2).sum() for a in S.values())*cell
     iu = (2*U[:, 0] + G1//2).astype(int); ju = (8*U[:, 1] + G2//2).astype(int); cu = cth[iu, ju]
     amp = hang(k*dth) > 1e-3; caps += amp; lost += amp*(1 - cu)
     if k in (-40, -20, 0, 20, 40):                          # Lemma 5.1(i) for one packet: |c(u_P+.) f - c(u_P) f| in L^1 bounds the error of h~
@@ -81,5 +81,6 @@ print(f"points {P}, blocks {blk.max()+1}, caps {caps}; squared norm of one packe
 print(f"||sum g_P||^2: phase space {tot:.4f}, direct quadrature {ex:.4f}  (isometry, relative difference {abs(tot-ex)/ex:.1e})")
 print(f"per packet:  no deletion {tot/P/one:.3f}   sum over blocks {blocks/P/one:.3f}   after deletion {dl/P/one:.3f}")
 print(f"ratio  (after deletion)/(sum over blocks) = {dl/blocks:.4f}   (Lemma 5.2: at most 1 + small)")
+print(f"cross terms between blocks, relative to the sum over the blocks: before deletion {(tot-blocks)/blocks:+.4f}, after deletion {(dl-dlb)/dlb:+.1e}")
 print(f"mean number of deleted caps per packet {lost.mean():.2f} of {caps}")
 print("Lemma 5.1(i): (cap, c(u_P), bound for |h~ - m_P h|):", [(a, round(b, 3), round(c, 3)) for a, b, c in errs])

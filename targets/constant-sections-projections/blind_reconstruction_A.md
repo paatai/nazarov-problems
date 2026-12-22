@@ -328,12 +328,12 @@ Own programs in `code_blind_A/`, with their output in the `.txt` files. The proo
 | `t1_linear.py` | Theorem 2: 𝒜(αβ) = 𝒜α·𝒜β for the flat solution, by quadrature, d = 3, 5, 6, 7 | relative error at most 6·10^{−10} (d = 3), 3·10^{−14} (d = 5, 6, 7) |
 | `t5_symbols.py` | Lemma 9 by computer algebra; (5.3) and p_K = εᾱ+O(ε²) against the exact body, d = 3, 5, 6, 8 | confirmed; error/ε² stays bounded |
 | `t2_double_zero.py` | Lemma 11: exact double zero by a small change ϑ of the coefficient of t³, d = 3, 5 | found (d = 3: ϑ = −5·10^{−5}) |
-| `t3_linearisation.py` | Lemma 5 against finite differences of the exact section function, d = 3, 5, 6 | relative difference 10^{−8} (d = 3), 10^{−4} (d = 5, 6; rounding) |
+| `t3_linearisation.py` | Lemma 5 against finite differences of the exact section function, d = 3, 5, 6 | relative difference at most 3·10^{−8} (d = 3) and 2·10^{−4} (d = 5, 6; rounding errors, since they grow when the step decreases) |
 | `t4_kernel.py` | singular values of 𝓜'(0) in the basis exp(−C/τ)τ^γ·(12 polynomials), τ = t−t_0, C predicted from k_±, T_± | exactly one tiny value: 4·10^{−9}, the next is 4·10^{−3} (d = 3); 8·10^{−8} and 1·10^{−4} (d = 5); 1·10^{−8} and 3·10^{−5} (d = 7) |
 | `t7_bruteforce.py` | independent program for M and P in R³: boundary points from the support function only, areas by the trapezoidal rule, maximum over the position of the plane; tested on ellipsoids of revolution | error ≤ 2·10^{−15} |
-| `t6_conditions.py` | (C1)–(C3) and Lemmas 11, 12 for explicit bodies with max|εa| = 0.06, d = 3, 5, 6, 7, 9, 11 | all hold |
-| `t8_series.py` | **nonlinear problem, d = 3**: ψ_c = cψ_1+c²ψ_2+c³ψ_3, defect max_z|𝓜(ψ_c)| of the partial sums for c = 1, 2, 4·10^{−6} | 6.8c², (4.5 to 5.9)·10^5c³, (7.7 to 8.7)·10^{10}c⁴, as it must be if the family exists |
-| `t8_series.py` | the same pair with the program `t7_bruteforce.py`; six directions, c = 3·10^{−6} | |M_{K_2}−M_{K_1}| ≤ 2.4·10^{−12}, against up to 2.3·10^{−9} for another flat ψ of the same size; |P_{K_2}−P_{K_1}| ≤ 5·10^{−16}. All radii of curvature are ≥ 0.18 |
+| `t6_conditions.py` | (C1)–(C3) and Lemmas 11, 12 for explicit bodies with εa of size 0.06, d = 3, 5, 6, 7, 9, 11 | all hold |
+| `t8_series.py` | **nonlinear problem, d = 3**: ψ_c = cψ_1+c²ψ_2+c³ψ_3, sup norm of the defect 𝓜 of the partial sums of order 1, 2, 3 for c = 1, 2, 4·10^{−6} | 6.8c², (4.5 to 5.9)·10^5c³, (7.7 to 8.7)·10^{10}c⁴, as it must be if the family exists |
+| `t8_series.py` | the same pair with the program `t7_bruteforce.py`; six directions, c = 3·10^{−6} | M_{K_2}−M_{K_1} is at most 2.4·10^{−12} in absolute value, against 2.3·10^{−9} for another flat ψ of the same size; P_{K_2}−P_{K_1} is at most 5·10^{−16}. All radii of curvature are ≥ 0.18 |
 
 The example with d = 3 is K_1 with (q_0,q_1) = (1,−1.05), z_* = 0.7, max|εa| = 0.17. It is not in the perturbative range of the proof (z_* near 1, ε small), so the phenomenon is more robust than the proof. For this body the usable range of c is small (about 10^{−5}), because max|ψ_2| ≈ 10^5max|ψ_1|.
 
@@ -353,11 +353,13 @@ The example with d = 3 is K_1 with (q_0,q_1) = (1,−1.05), z_* = 0.7, max|εa| 
 
 ## 13. Literature (searched after 02:45 PT, when two complete versions of the proof were saved)
 
-- Nazarov, Ryabogin, Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections*, Mathematika 59 (2013), 213–221 (arXiv:1112.3976): for even d ≥ 4 there are two essentially different bodies of revolution with equal central sections, equal maximal sections and equal projections. This settles Bonnesen's question for even d. Theorem 1 above is new for odd d; for even d ≥ 6 it is a different construction (without the statement on central sections).
+- Nazarov, Ryabogin, Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections*, Mathematika 59 (2013), 213–221 (arXiv:1112.3976): for even d ≥ 4 there are two essentially different bodies of revolution with equal central sections, equal maximal sections and equal projections. This settles Bonnesen's question for even d. For even d ≥ 6, Theorem 1 above gives a weaker statement by a different construction (nothing is said about central sections); its new content is the case of odd d.
 - Nazarov, Ryabogin, Zvavitch, J. Amer. Math. Soc. 27 (2014), 43–68 (arXiv:1201.0393): a non-ball with constant M for every d ≥ 3. Projections are not controlled there.
 - Alfonseca, Nazarov, Ryabogin, Yaskin, survey *Analysis and geometry near the unit ball*: "The case of odd dimensions still remains open as far as we know"; Bonnesen's question in R³ is their Problem 2, and they say that they do not know the answer even in a small neighbourhood of the unit ball. Theorem 1 answers it in every neighbourhood of the ball.
-- Gardner, *Geometric Tomography, second edition, corrections and update*, version 3.0 of 14 September 2026: for Problem 8.9 (i) only the result for even n is reported.
+- Gardner, *Geometric Tomography, second edition, corrections and update*, version 3.0 of 14 September 2026: Problem 8.9 (i) is listed as solved, but the only result reported for it is the one for even n ≥ 4.
 
-**Verdict:** I found no earlier answer for odd d. The other question of Bonnesen (is a body with constant M and constant P a ball?) is not touched by the claims.
+**Verdict:** I found no earlier answer for odd d (short search, not exhaustive). The other question of Bonnesen (is a body with constant M and constant P a ball?) is not touched by the claims.
 
-**Disclosure.** At 02:48 PT one search result showed a few lines from an older public copy of this repository: a catalogue row on N109 with a summary of partial uniqueness results and the words "still open". I did not open the page and stopped this line of search. Nothing from it is used here; the proof had been complete and saved since 02:17 PT.
+**Disclosure.** At 02:48 PT one search result showed a few lines from an older public copy of this repository: a catalogue row on N109 with a summary of partial uniqueness results and the words "still open". I did not open the page and stopped this line of search. Nothing from it is used here; the proof had been complete and saved since 02:17 PT. At 02:51 PT, after the report was finished, a status check of my own files also displayed the name of one other file in the target folder (`AUDIT.md`); I did not open it.
+
+Final version: 22 December 2026, 02:52 PT.

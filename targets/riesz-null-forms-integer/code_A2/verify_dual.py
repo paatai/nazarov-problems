@@ -62,6 +62,7 @@ def big_p(s, d, sh, kappa):
     assert all(sum(t) == sh and list(t) == sorted(t) for t in kappa)
     assert all(u(i) > Fr(1, 2) for i in idx)                       # exponents (mu+1)/2-u_i in (0, mu/2)
     assert all((mu + 1) / 2 - u(i) > 0 for i in idx)
+    assert 1 < 2 * u0 < h + 1                                        # c(2u_0) > 0
     A = {}
     for j in range(m, top + 1):
         re = {(1, 0): Fr(1), (0, 1): Fr(1)}

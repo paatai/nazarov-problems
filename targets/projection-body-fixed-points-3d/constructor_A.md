@@ -298,3 +298,11 @@ In $\R^3$, if $K$ is neither an ellipsoid nor a prism, then $K'$ is strictly con
 $R_{2\pi/n}K'=K'$ for some $n\ge1$, with rotations $R_\varphi$ about a fixed axis.
 ```
 Still open after this: strictly convex solutions in R³ that are not bodies of revolution.
+
+## Errata after the audit
+Added at the record, 22 December 2026, 02:51 PT. The text above is the audited version (md5 b3102e54ab2de36213786b4329c0e18b). No mathematical correction was required.
+1. *Status line.* Both checks are positive (`audit_hostile_A.md`, `blind_reconstruction_A.md`): verified.
+2. *Lemma 2.* If L' has empty interior, it lies in a plane that does not contain the direction e. Then S_{L'} vanishes on e^⊥ and the formula holds with β'_ij = 0.
+3. *Lemma 9.* The laws P(i) and P(j) are the normalised cone-volume measures of K and of L = ΠK.
+4. *Lemma 11.* (7.1) is an identity: H(XY) − H(X) = I(XY; YZ | X), the conditional mutual information. If H(X) = ∞, then H(XY) = ∞, because X is the common point of XY and XZ; so the inequality needs no hypothesis, but the statement on equality does.
+5. *Section 12.* The sheet prints another text. It must be said there that the entropies are finite and that this needs a proof if there are infinitely many atoms.

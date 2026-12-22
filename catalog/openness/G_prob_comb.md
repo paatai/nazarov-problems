@@ -15,6 +15,7 @@
   - 2026-12-21: P125-Q2 is now PARTIALLY SOLVED (preprints; false for 1 < p < 2, open for p > 2); see the last line of its block.
   - 2026-12-21: P061-Q5 is now PARTIALLY SOLVED (refereed variational formula for every d ≥ 3; the value is open for small d); P112-Q1 stays PARTIALLY SOLVED, but the polynomial question is answered (no; preprint); see the last lines of their blocks.
   - 2026-12-22: P061-Q5 is now SOLVED (preprint), in the form of the Mézard–Parisi (full replica-symmetry-breaking) formula for every d ≥ 3, after two complete independent readings of the proof; no closed form and no certified numerical value for small d; see the last line of its block.
+  - 2026-12-22: P142-Q2 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block.
 - Borderline case P066-Q4 (global attractor conjecture): the claimed proof is a human preprint by an established researcher (G. Craciun, v3 of Sep 2026) and nobody disputes it. I kept it UNCLEAR because the most recent expert statement (Feliu, Oct 2026) says it still awaits validation. The persistence claim of P066-Q1, which would also imply it, is AI-generated. Reclassify as SOLVED (preprint) if the policy is meant literally; it is not a target either way. (Superseded on 2026-12-21: SOLVED (preprint), see the last line of its block.)
 - Note on P142-Q1: it is open in the literature, but an elementary star-graph argument (sketched in its block, with simulations) appears to answer the literal question negatively.
 
@@ -647,7 +648,7 @@
 
 ### P142-Q2: Convergence time to the p-harmonic extension with boundary
 - Statement: For a connected graph with boundary B ≠ ∅ (values fixed) and n interior vertices updated uniformly at random by the ℓ^p rule, is E[τ*_p(ε)] ≤ C_p n^{β_p} log(1/ε) for p > 2, with β_p = max{2p/(p−1), 3}? More generally, what are the asymptotics for 1 < p < ∞?
-- Status: PARTIALLY SOLVED. The conjecture is proved up to a log n factor, with n the total number of vertices.
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: PARTIALLY SOLVED. The conjecture is proved up to a log n factor, with n the total number of vertices.
 - Evidence: Gan–Peres–Zuo, arXiv:2512.05424v2 (3 Nov 2026, unrefereed).
   - Theorem 1.2: with n = |V| (interior and boundary vertices) and ε ∈ (0, 1/2],
     - E τ_p(ε) ≤ C_p n^{β_p} ε^{−(2−p)/(p−1)} for 1 < p < 2;
@@ -661,3 +662,4 @@
 - Searches done (2026-12-06): as for P142-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the log n comes from sup-norm control over all vertices; removing it needs a potential/energy argument with uniform control at a fixed accuracy;
   suggested angle=prove ℓ^p-energy decay at the rate n^{−β_p} per step up to a constant accuracy, then a local smoothing step that converts the energy bound into a sup-norm bound without a union bound.
+- 2026-12-22 (02:52 PT): **SOLVED (preprint).** Z. He, "Pinned p-mean relaxation on finite graphs", version 1.0 (first published on 21 December 2026; unrefereed; 9 pp.), preprint WRS-P011775, https://worldresearchstate.com/research/papers/WRS-P011775/v/1/, formula (1), proves the conjecture for p > 2, with n the number of inner vertices, and determines the worst-case order in n and ε for every 1 < p < ∞ (large n, 0 < ε ≤ 1/2; for 1 < p < 2 the lower bound is Gan–Peres–Zuo, Theorem 4.8). Proof checked independently twice (`catalog/recheck/deep_check_N218_A.md`, `catalog/recheck/deep_check_N218_B.md`): no gap. It also answers Question 6.1 and the second part of Question 6.2 of Gan–Peres–Zuo in the negative. An independent proof by a different method, one day later, with further statements: sheet N218 and `paper/p-harmonic-relaxation-times`. Still open: explicit bounds of the right order for a given graph if p ≠ 2.

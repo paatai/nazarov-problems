@@ -1,0 +1,3 @@
+min |Phi'| on the circle >= 0.0413, winding number 0
+pairs of arcs that are not separated by the disk test: at most 1 steps apart; the tangent varies there by at most 0.1201*pi
+Phi is one-to-one on the circle, hence on the closed disk

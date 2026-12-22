@@ -10,3 +10,9 @@ Claims (d >= 3, |beta| small, xi stationary in space-time; class F: finite range
 Extra: the annealed kernel is in general not Gaussian for |y-x| >> (t-s)^{3/4} (Section 7.1); sufficient conditions for the decorrelation hypothesis (Lemma 1).
 Literature (02:10-02:30 PT): no factorization formula for noise correlated in time found.
 Blind files: blind_statements_A.md (level 1), blind_hints_A.md (level 2).
+
+Part A2 (uses part A; part A does not use it): 02:55 PT, 22 December 2026.
+constructor_A2.md md5 344fc597c47ae6d9879806c65708d341
+Claim (M): (A)-(D) hold also for fields that are not Gaussian and have an infinite range of dependence in time: xi = sum of xi_i, xi_i a functional of a space-time noise in a time window of length 2i+2, with exponentially small size in i, and approximated in space with an error l^{-q}, q > 2. Examples: moving averages of Gaussian white noise or of Poisson noise with a kernel <= C e^{-c|t|}(1+|x|)^{-p}, p > 2+d/2, and Lipschitz functions of such fields.
+Blind file: blind_statements_A2.md.
+Exact tests of the expansion identities: code_A/ (three scripts, largest relative error 2e-15).

@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 **Time:** 22 December 2026, 02:09 PT to the time at the end of the file. **Code:** `code_audit_A/` (own code, written before the constructor's programs were opened).
 **Disclosure:** the auditor wrote the C^∞ case [P] (`paper/barker-larman-counterexample`), but had no part in the analytic proof.
 
-STATUS: INTERIM SAVE 2 (verdicts final; the texts for the sheet and the paper, Sections 8 and 9, are being written).
+STATUS: FINAL.
 
 ## 0. Verdicts
 
@@ -74,7 +74,7 @@ For large k the system becomes diagonal, so high frequencies are harmless; the w
 2. *Behaviour at the ends.* Near the fixed points everything is measured relative to ω. The zeros of order 4 of V₁ give ν = O(ω³), so y₁ = O(ω), and the monotonicity and the limits 0, ϖ survive.
 3. *The zero mode.* A non-zero flux would destroy the scheme. It vanishes identically (see Section 2); numerically the relative mean value is 10⁻¹⁸ to 10⁻¹⁰ (rounding).
 4. *Wrong sign or size of the shift.* The margins in (5.1) are 0.4b₀τ_* and 0.13b₀τ_*; a wrong constant in (4.2) would matter. Test 4 shows that the constant is exactly ⅔.
-5. *Ushiki's theorem.* S. Ushiki, *Sur les liaisons-cols des systèmes dynamiques analytiques*, C. R. Acad. Sci. Paris Sér. A 291 (1980), 447–449: an analytic diffeomorphism of the plane that extends to an automorphism of ℂ² has no saddle connections. This is the only general obstruction to analytic separatrix connections that I know. It does not apply: F_f contains arctan and does not extend to an automorphism of ℂ², and f has singularities at a finite distance from the real axis (in the construction at the arcs). So f cannot be expected to be entire, and the constructor does not claim it.
+5. *Ushiki's theorem.* S. Ushiki, *Sur les liaisons-cols des systèmes dynamiques analytiques*, C. R. Acad. Sci. Paris Sér. A 291 (1980), 447–449: an analytic diffeomorphism of the plane that extends to an automorphism of ℂ² has no saddle connections. This is the only general obstruction to analytic separatrix connections that I know. It does not apply: F_f contains arctan and does not extend to an automorphism of ℂ². The constructor does not claim that f is entire.
 6. *Neighbouring cases.* For tan β = 0 the shift vanishes and Lemma L fails, as it must. For odd N the reduction (Q1) is not available. So the argument does not prove a false statement that I know.
 7. *Consistency with [P] and the older results.* ∂K and ∂Rot K meet in exactly N points, N even.
 
@@ -82,10 +82,11 @@ For large k the system becomes diagonal, so high frequencies are harmless; the w
 
 | File | Test | Result |
 |---|---|---|
-| `scheme.py` | The whole scheme of Sections 4–6 in 80-bit arithmetic: approximate loops with a residual of size δ³–δ⁴, poles on the two arcs, one V₁ for both loops, Newton steps on lines in complex time that approach the real axis | own block: identity up to 10⁻⁹; k = 1 entries of the other blocks 0.61–0.95, as predicted by (5.1); residual (weighted with ω⁻², both loops together): N=4, p=1, δ=0.1: 1.2·10⁻³ → 2.2·10⁻⁵ → 2.7·10⁻⁹ → 5·10⁻¹⁵ (rounding); (6,1), δ=0.1: 5.7·10⁻⁴ → 1.0·10⁻⁵ → 1.1·10⁻⁹ → 4·10⁻¹⁵; (8,3), δ=0.05: 1.1·10⁻⁵ → 6.1·10⁻⁸ → 9.3·10⁻¹³ → see `output.txt` |
-| `body.py` | The body from these loops; the chords found by intersecting L_v with the curve | max\|ℓ_K(v+2π/N) − ℓ_K(v)\| = 1.3·10⁻¹⁵ (4,1) and 1.1·10⁻¹⁵ (6,1), while max\|R − R(·−2π/N)\| = 0.20 and 0.089 and ℓ_K varies by 3·10⁻³ and 6·10⁻⁴; curvature factor ≥ 0.79; \|x(u)\| > 1.13; the harmonics of R decay geometrically to 10⁻¹⁴ |
+| `scheme.py` | The whole scheme of Sections 4–6 in 80-bit arithmetic: approximate loops with a residual of size δ³–δ⁴, poles on the two arcs, one V₁ for both loops, Newton steps on lines in complex time that approach the real axis | own block: identity up to 10⁻⁹; k = 1 entries of the other blocks 0.61–0.95, as predicted by (5.1); residual (weighted with ω⁻², both loops together): N=4, p=1, δ=0.1: 1.2·10⁻³ → 2.2·10⁻⁵ → 2.7·10⁻⁹ → 5·10⁻¹⁵ (rounding); (6,1), δ=0.1: 5.7·10⁻⁴ → 1.0·10⁻⁵ → 1.1·10⁻⁹ → 4·10⁻¹⁵; (8,3), δ=0.05: 1.1·10⁻⁵ → 6.1·10⁻⁸ → 9.3·10⁻¹³ → 3·10⁻¹⁵ (all in `output.txt`) |
+| `body.py` | The body from these loops; the chords found by intersecting L_v with the curve | max\|ℓ_K(v+2π/N) − ℓ_K(v)\| = 1.3, 1.1, 1.8 (·10⁻¹⁵) for (4,1), (6,1), (8,3), while max\|R − R(·−2π/N)\| = 0.20, 0.089, 0.17 and ℓ_K varies by 3·10⁻³, 6·10⁻⁴, 2·10⁻³; curvature factor ≥ 0.51; \|x(u)\| ≥ 1.13; the harmonics of R decay geometrically down to 10⁻¹⁴ or less |
 | `lemmas.py` | (4.4); (3.3) for a φ that is not odd, both fixed points; (5.1) | F̂ − Φ₁ = O(δ³); invariance to 10⁻⁴¹, multipliers λ and λ^{−1}; ratios 1.0000–1.007 and 0.264–0.266 |
 | `drift.py` | Is ⅔ the exact constant in (4.2)? Order in δ of the residual of 𝗉(T), T with the drift multiplied by c | order 4.00 for c = 1, order 3 for c = 0.9, 0, −1; both signs; (4,1), (6,1), (8,3), (10,3) |
+| `cross.py` | The cross blocks 𝖮 in (5.9) from the formula for t_σ, k, j ≤ 12, δ = 0.1 to 0.00625, τ_* = 0.05 and 0.1, (4,1), (6,1), (8,3), (12,5) | ℓ¹ norms 0.77–0.97, all below the bound e^{−2π𝗆} (0.95–0.98) and < 1; the part off the diagonal k = j is O(δ), as claimed |
 
 The statements of Section 9 of the report agree with `code_A/output_iteration.txt`.
 
@@ -95,11 +96,11 @@ The statements of Section 9 of the report agree with `code_A/output_iteration.tx
 
 ## 6. Literature
 
-*Searches (22 December 2026, 02:15–02:35 PT).* arXiv: "Barker" and "Larman" (8 hits, newest 2612.32525), "tangent chords" / "non-central sections" (12), separatrix, homoclinic or heteroclinic connections of area-preserving or twist maps (2); zbMATH and web for prescribed separatrix connections and for a planar pair. No planar pair besides [P]. The counterexamples of 2026 in ℝ³ (S. Chen), in ℝ⁴ (J. Haddad, arXiv:2612.32525) and an unrefereed manuscript for all n ≥ 4 have real-analytic boundaries, but there one of the bodies is a ball, which is impossible in the plane.
+*Searches (22 December 2026, 02:15–02:45 PT).* arXiv: "Barker" and "Larman" (8 hits, newest 2612.32525), "tangent chords" / "non-central sections" (12), separatrix, homoclinic or heteroclinic connections of area-preserving or twist maps (2); zbMATH and web for prescribed separatrix connections and for a planar pair. No planar pair besides [P]. The counterexamples of 2026 in ℝ³ (S. Chen), in ℝ⁴ (J. Haddad, arXiv:2612.32525) and an unrefereed manuscript for all n ≥ 4 have real-analytic boundaries, but there one of the bodies is a ball, which is impossible in the plane.
 
-*Credit.* The description of Berger–Turaev (2019, Section 5) in the final version is right (I compared it with their Proposition 5.1 and Definition 4.4).
+*Credit.* The description of Berger–Turaev (2019, Section 5) in the final version is right (I compared it with their Proposition 5.1 and Lemmas 5.2, 5.3; the corrigendum of 20 November 2026 in the arXiv version repairs a detail of that section and does not matter here). One work should be added: P. Berger, *Coexistence of chaotic and elliptic behaviors among analytic, symplectic diffeomorphisms of any surface*, J. Éc. polytech. Math. 10 (2023), 525–547. Its Corollary B gives a real-analytic area-preserving map of the disc with four pairs of unbroken separatrix connections, each pair between two saddles. The method is a surgery on surfaces (blow-up, quotient, blow-down). It says nothing on maps of the form F_f with a prescribed twist, so it does not give Theorem A, but one must not write that analytic maps with two unbroken connections are new. A preprint of Y. Lu (15 December 2026, unrefereed) on analytic maps with positive entropy does not restore connections.
 
-**Novelty verdict:** Theorem A and Corollary B are NEW AS FAR AS WE CAN TELL. New is also the method: two separatrix connections closed by one analytic function, with poles at two places whose effects are separated by the time shift between the two connections. Known: the interpolating Hamiltonian; the reduction to a twist map ([P], after Barker and Larman).
+**Novelty verdict:** Theorem A and Corollary B are NEW AS FAR AS WE CAN TELL. As far as I can see the method is new as well: two separatrix connections are closed by one analytic function of one variable, with poles at two places whose effects are separated by the time shift between the two connections. Known: the interpolating Hamiltonian; the reduction to a twist map ([P], after Barker and Larman); analytic area-preserving maps with pairs of unbroken connections (Berger 2023).
 
 ## 7. Required and optional changes
 
@@ -107,4 +108,26 @@ The statements of Section 9 of the report agree with `code_A/output_iteration.tx
 
 * **F1.** Section 1: "Cauchy's estimate is always used on discs of radius at most 1 in the variable x" is not true in Section 3.4 (variable s = δ(x − x₁), radius c₅) and in Step 2 of Lemma L (radius c/δ). New: "In Sections 5.3 to 6 Cauchy's estimate in the variable x is used on discs of radius at most 1; on such discs ω (defined in Lemma R) changes by a bounded factor."
 
+**Recommended.**
+
+* **F2.** Section 10: add the credit to Berger (2023), see Section 6.
+
 **Optional.** (a) Mention Ushiki's theorem (Section 3, item 5) and why it does not apply. (b) Theorem A implies [P, Theorem 1], and its proof uses only Sections 2–4 and Lemma 9.1 of [P]; this is a second, independent proof of the C^∞ case.
+
+## 8. Wording that I accept for the record
+
+> **Theorem.** Let N ≥ 4 be even, 1 ≤ p < N/2 coprime to N, β = πp/N. For every k ≥ 2 and ε > 0 there is a convex body K ⊂ ℝ² such that (a) ∂K is a real-analytic curve with positive curvature and K is invariant under the rotation by 4π/N; if 4 | N, then K = −K; (b) ‖ρ_K − sec β‖_{C^k} < ε and B ⊂ int K; (c) K and its rotation by 2π/N have chords of equal length on every tangent line of the unit circle; (d) K is different from its rotation by 2π/N.
+>
+> The bodies can be taken from a family K_δ, 0 < δ ≤ δ₀, whose radial functions extend holomorphically to one strip |Im φ| < ρ₁ with |ρ − sec β| ≤ Cδ there, while the largest difference between the radial functions of K_δ and of its rotation is at least cδ (c, C, ρ₁, δ₀ depend on N and p only).
+>
+> **Corollary.** For every r ≥ 1, k ≥ 2, ε > 0 there are two different convex bodies K₁, K₂ with equal chords on every tangent line of the unit circle, K_i = −K_i, with real-analytic boundaries of positive curvature, B ⊂ int K_i and ‖ρ_{K_i} − r‖_{C^k} < ε; K₂ is a rotation of K₁.
+
+*Not to be written:* central symmetry for N ≡ 2 modulo 4 (there Rot K = −K ≠ K); explicit bodies or constants; anything on pairs that are not rotations of each other; "algebraic" or "entire".
+
+*Still open:* a description of all pairs; two bodies with equal tangent chords that are not congruent by a rotation about the origin; an exact pair near the certified near-counterexamples of `targets/barker-larman-planar`.
+
+## 9. The paper
+
+The result settles the first open question of Section 1.5 of [P]. A draft of a section "Real-analytic bodies" with complete proof was written from the final text of the constructor; it uses from [P] only Sections 2 and 3, Lemmas 4.1 and 9.1. Statements in [P] that have to change if it is added: abstract, Sections 1.2, 1.4 (last sentence of the idea of the proof), 1.5, Organization.
+
+End: 22 December 2026, 02:49 PT.

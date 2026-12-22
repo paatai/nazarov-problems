@@ -3617,21 +3617,40 @@ problems:
   year: 2011
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): near the ball in R^3, at second order the maximal section and projection functions determine a body up to reflection and translation within spherical polynomials (the relevant bilinear form has no zero divisors on odd polynomials, via binary forms), and bodies whose support functions are spherical polynomials of bounded degree near the ball are determined up to congruence; a body with the same functions as a body of revolution is a body of revolution in every dimension d ≥ 4, and in d = 3 up to an odd horizontal decoration (new as far as we can tell); open: the question itself; missing step: no zero divisors for smooth odd functions; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: in every odd dimension d ≥ 3, in particular in ℝ³, a convex body is in general not determined up to isometries by its maximal section function M_K and its projection function P_K, not even near the ball. For every d ≥ 3, d ≠ 4, every C^∞ neighbourhood of the unit ball of ℝ^d contains two non-congruent convex bodies of revolution K₁, K₂ with C^∞ boundaries of positive curvature, M_{K₁} ≡ M_{K₂} and P_{K₁} ≡ P_{K₂}; the support function of K₁ can be 1 plus an odd polynomial of degree 9 in ⟨v,e⟩, and K₂ runs through a one-parameter family of pairwise non-congruent bodies that tends to K₁. This answers the question of Bonnesen (1929; Problem 2 in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin, 2023): two such bodies exist. Credits: every even dimension d ≥ 4 was known, with equal central section functions A_K in addition (Nazarov, Ryabogin and Zvavitch, 2013), and equal A_K and P_K without the condition on M_K are possible in every dimension (Ryabogin and Yaskin, 2013). The case of odd d is new as far as we can tell. Also new: the bilinear form that describes the problem in ℝ³ at second order near the ball has zero divisors among smooth odd functions modulo linear functions, although it has none among odd polynomials. Earlier results stay true: uniqueness at second order for spherical polynomials, uniqueness near the ball for support functions of bounded degree, and a description of the bodies with the same functions as a body of revolution (the paper on these results still calls the question open). Not known: whether A_{K₁} ≡ A_{K₂} is possible in addition for odd d; pairs with real-analytic boundaries; bodies with constant M_K and constant P_K (N110)'
   openness_file: catalog/openness/D_convex.md
-  target: bonnesen-klee-uniqueness
-  progress: partial
-  result: partial
-  short_title: Uniqueness from maximal sections and projections - second-order and local uniqueness near the ball
+  status_refs:
+  - label: F. Nazarov, D. Ryabogin, A. Zvavitch, Mathematika 59 (2013); non-uniqueness in every even dimension d ≥ 4, with equal central sections in addition
+    url: https://doi.org/10.1112/S0025579312001027
+    locator: Thm 2
+  - label: D. Ryabogin, V. Yaskin, Proc. Amer. Math. Soc. 141 (2013); equal central sections and equal projections in every dimension
+    url: https://doi.org/10.1090/S0002-9939-2013-11539-X
+    locator: Cor. 2.3 (arXiv:1201.0544)
+  - label: M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, survey (2023); the question for ℝ³ and for odd dimensions
+    url: https://doi.org/10.1515/9783110775389-011
+    locator: Section 6 and Section 7, Problem 2
+  - label: R. S. Hamilton, Bull. Amer. Math. Soc. (N.S.) 7 (1982); the Nash–Moser theorem used in the proof
+    url: https://doi.org/10.1090/S0273-0979-1982-15004-2
+    locator: Part III, Thm 1.1.1
+  papers:
+  - bonnesen-klee-uniqueness
+  target: constant-sections-projections
+  progress: full
+  result: disproved
+  short_title: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension)
   keywords:
   - convex bodies
   - maximal sections
   - projection function
   - uniqueness
+  - counterexample
+  - bodies of revolution
+  - functional equations
+  - Nash–Moser theorem
+  - fractional integrals
   - spherical harmonics
   - binary forms
-  recorded: 2026-12-09 07:08 PT
-  recorded_commit: 5acae44
+  recorded: '2026-12-22 02:53 PT'
 - id: N110
   slug: constant-maximal-sections-together-with-constant
   title: constant maximal sections together with constant projections
@@ -7156,19 +7175,22 @@ problems:
   source: 'Amir–Nazarov–Peres, Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$, Preprint, arXiv:2508.19411 [math.PR] (2025), arXiv:2508.19411'
   source_short: Amir–Nazarov–Peres
   year: 2025
-  literature_status: PARTIALLY SOLVED
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the conjecture is true. For every p > 2 (and p = 2) there is C_p such that E τ*_p(ε) ≤ C_p n^{β_p} log(1/ε), β_p = max{3, 2p/(p−1)}, for all finite connected simple graphs with n inner vertices, all boundary sets, all f₀ with values in [0,1] and all ε ∈ (0,1/2]; more precisely with n³D^{θ_p} in place of n^{β_p}, where θ_p = max{(3−p)/(p−1), 0} and D is the maximum of 1 and the average degree among the inner vertices. The order n^{β_p} log(1/ε) is attained jointly in n and ε for every p ≥ 2. For 1 < p < 2 the worst-case order is n^{2p/(p−1)} ε^{−(2−p)/(p−1)}, with n the number of inner vertices. So the worst-case order over all graphs with n inner vertices is known for every 1 < p < ∞, for the random and for the cyclic order of the updates. For p = 2 and every graph, E τ*_2(ε) ≤ Cn(t_B log(1/ε) + log n), t_B the maximal expected hitting time of B by simple random walk, and for fixed ε the maximum over f₀ is of the exact order n(t_B + log n). Without boundary the factor log n in the bound of Amir, Nazarov and Peres can be removed (p = 2: Elboim, Peres and Peretz). Known before: C_p N^{β_p} log(N/ε) for p ≥ 2 and the order for 1 < p < 2, with N the number of all vertices (Gan, Peres and Zuo, unrefereed). New as far as we can tell: the conjecture for p > 2, the count of inner vertices only for p < 2, the joint lower bound for p ≥ 2, the bound for p = 2 and every graph, arbitrary order of the updates, consensus without log n for p ≠ 2. Open: bounds in terms of the given graph for p ≠ 2; the dependence of the constants on p'
+  literature_status: SOLVED
+  solution_citation: Z. He, Pinned p-mean relaxation on finite graphs, preprint WRS-P011775, version 1.0, first published on 21 December 2026, https://worldresearchstate.com/research/papers/WRS-P011775/v/1/, formula (1) with Sections 2 and 3; unrefereed, proof checked independently twice by this project
+  our_status: 'found already solved in the literature (preprint; proof checked independently twice by this project): Z. He, version 1.0, first published on 21 December 2026, proves the conjecture for p > 2 and determines, for every 1 < p < ∞, the worst-case order of E τ*_p(ε) over all graphs with n inner vertices, for large n and uniformly in 0 < ε ≤ 1/2: n^{2p/(p−1)} ε^{−(2−p)/(p−1)} for 1 < p < 2, and n^{β_p} log(1/ε) with β_p = max{3, 2p/(p−1)} for p ≥ 2; the upper bounds hold for all n. On the sheet and in the paper p-harmonic-relaxation-times: an independent proof by a different method, found about one day later (21 December 2026; passed hostile audit and blind reconstruction), with statements that are not in the preprint: n³D^{θ_p} in place of n^{β_p}, where θ_p = max{(3−p)/(p−1), 0} and D is the maximum of 1 and the average degree among the inner vertices, and a similar factor for p < 2 (both also follow from his method); the bound C_p n³D^{θ_p} for the time in which the error is halved, whatever its size is (p ≥ 2); every order of the updates, counted in sweeps, in particular the cyclic order; for p = 2 and every graph, E τ*_2(ε) ≤ Cn(t_B log(1/ε) + log n), t_B the maximal expected hitting time of B by simple random walk, and the exact order n(t_B + log n) of the maximum over f₀ for fixed ε; without boundary, the bound of Amir, Nazarov and Peres without the factor log n (p = 2: Elboim, Peres and Peretz). Open: bounds of the right order for a given graph in terms of simple parameters for p ≠ 2 (by He, the bound with |I||E| diam(G) log(N/ε) that Gan, Peres and Zuo ask for is false for every p > 2); the dependence of the constants on p'
   openness_file: catalog/openness/G_prob_comb.md
+  solution_refs:
+  - label: Z. He, preprint WRS-P011775, version 1.0 (21 December 2026; unrefereed) — first proof of the conjecture, sharp worst-case order for every 1 < p < ∞; also negative answers to two questions of Gan, Peres and Zuo
+    url: https://worldresearchstate.com/research/papers/WRS-P011775/v/1/
+    locator: formula (1), Sections 2, 3; Sections 4.3, 5
   status_refs:
-  - label: C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424 (unrefereed preprint, v2 2026); proves the conjectured bound with log(n/ε) instead of log(1/ε) and n = number of all vertices
+  - label: C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424 (unrefereed preprint, v2 2026); the conjectured bound with log(N/ε) instead of log(1/ε), N = number of all vertices; the sharp lower bound for 1 < p < 2
     url: https://arxiv.org/abs/2512.05424
     locator: Theorems 1.2, 4.8
   papers:
   - lp-boundary
+  - p-harmonic-relaxation-times
   target: p-harmonic-relaxation-2
-  progress: full
-  result: solved
   short_title: 'Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)'
   keywords:
   - p-harmonic functions

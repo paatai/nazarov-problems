@@ -17,7 +17,8 @@ N029 stays **partial**: question (a) is answered completely for λ = 1 and balls
 | `audit_hostile_A.md` | 826e66b26ff3d46192ab22023669c5f1 | hostile audit A, frozen 01:36 PT |
 | `blind_statements_A.md` | ba297578b3f38eb54a80fbc2f7af3b37 | statements for the blind reader |
 | `blind_reconstruction_A.md` | 38370c24ffc346e43ee2f6b65c3b75a5 | blind reconstruction A, level 1, final 01:47 PT |
-| `addendum_B.md` | 9e72fe7a81ba9f0a7a19ba752caaf5bb | the recorder; short proof (verified) and three additions (**not checked by a second reader**) |
+| `addendum_B.md` | d559921442398ec5606604a35a8f545c (fixes F1–F5 applied) | the recorder; short proof (verified) and additions (one independent check) |
+| `second_check_additions.md` | 46d4a79018b616e7f4f3e7fe50cdf1ba | second check of the additions, final 02:33 PT |
 
 `code_A/`, `code_audit_A/`, `code_blind_A/`, `code_record/`: numerical evidence only; no proof depends on it.
 
@@ -50,17 +51,34 @@ Known: n = 1 (Lerner, J. Anal. Math. 112 (2010): lower bound; sharpness: N024 of
 
 Theorem A2.1 (weak type (1,1) with constant one for the averages over the largest balls in U), Theorem A2.2 and Corollary A2.3 (gain c/((n log(n+1))²p) for every body, λ = 1, p ≥ 3).
 
-## Not checked by a second reader (not on the sheet)
+## Additions with one independent check (second step, 22 December 2026, 02:50 PT)
 
-`addendum_B.md`: (1) for balls and every λ ∈ (0,1], ∫_{M_λf>t} f ≤ λ^{−1}t|{M_λf>t}|, so λp/(p−1) ≤ inf‖M_λf‖_p^p/‖f‖_p^p ≤ p/(p−1) for every n (the constructor's remark has λⁿ); the order 1/λ is optimal among constants independent of n. (2) For smooth strictly convex norms the level set inequality with the constant C(K) (asymmetry of the duality map), for ℓ_q^n bounded independently of n and close to 1 for q close to 2. (3) For n = 1, and for parallelepipeds in every dimension, the infimum p/(p−1) is not attained (this is Problem 6.1 of `paper/maximal-lower-bound`, N024; n = 1 is also a case of Section 7 of the blind reconstruction).
-Section 5.1 of the blind reconstruction (sharpness for parallelepipeds) is a second proof of a result of N024.
+Second check: `second_check_additions.md` (another reader; 02:24–02:33 PT; every step derived again; the audit was not opened). It covers the additions of the blind reader (Sections 5.1 and 7 of `blind_reconstruction_A.md`) and of the recorder (`addendum_B.md`, version md5 9e72fe7a81ba9f0a7a19ba752caaf5bb). **All VALID, five small fixes.** These parts had no blind reconstruction, and the sheets say so.
+
+| Statement | Author | Checks | Where on the sheets |
+|---|---|---|---|
+| Neither infimum is attained for balls (blind, Section 7) | blind reader | recorder, second reader | N029, (ix) |
+| Balls, 0 < λ ≤ 1, every n: ∫_{M_λf>t} f ≤ λ^{−1}t·\|{M_λf>t}\|, so λp/(p−1) ≤ inf‖M_λf‖_p^p/‖f‖_p^p ≤ p/(p−1); the order 1/λ is optimal among constants independent of n (`addendum_B.md`, Sections 1, 2; the constructor's remark has λⁿ) | recorder | second reader | N029, (x), with proof |
+| Smooth strictly convex norms, λ = 1: level set inequality with the constant C(K); for ℓ_q^n bounded independently of n, and close to 1 for q close to 2 (Section 3) | recorder | second reader | N029, (xi), statement and idea |
+| Parallelepipeds with sides parallel to n fixed vectors: a third, shorter proof that p/(p−1) is best possible (blind, Section 5.1). **The result is that of N024** (target `maximal-lower-bound`) | blind reader | recorder, second reader | N024 (mechanism); N029 cites N024 |
+| Parallelepipeds: p/(p−1) is not attained (Section 4; Problem 6.1 of `paper/maximal-lower-bound`); inf_E\|{M1_E>t}\|/\|E\| = 1/t, not attained (addition F5 of the second reader) | recorder; second reader | second reader; recorder | N024 |
+
+Fixes of the second check:
+
+| Fix | Content | Applied |
+|---|---|---|
+| F1 | "Borel functions f ≥ 0" instead of "measurable" in Theorem B1 and Lemma B2 | `addendum_B.md`, sheet |
+| F2 | m(U) = \|U\| follows from the case s = 1; then (1) for all f ∈ C_c | `addendum_B.md` |
+| F3 | n = 2: λ < 0.397 instead of 0.4 in Remark (a) | `addendum_B.md` |
+| F4 | exact statement of the optimality of 1/λ: C(λ) ≥ 1/(3eλ) for λ ≤ 1/3 | `addendum_B.md`, sheet |
+| F5 | addition on sets for parallelepipeds; it also belongs to Section 5.1 of `blind_reconstruction_A.md` (that file is not changed) | `addendum_B.md`, sheet N024 |
 
 ## Open (N029 after this pass)
 
 λ = 1: the sharp constant for cubes, n ≥ 2 (whether it is (p/(p−1))^{1/p}), and for other bodies that are not ellipsoids; the order of c_K(n,p)−1 as p → ∞ with constants independent of n. λ < 1: sharp constants; cubes and other bodies with flat caps for fixed λ and large p. Question (b): see the target `almost-centered-lambda`.
 
-## Sentences in earlier papers that are now outdated (not changed)
+## Earlier papers
 
-`paper/uncentered-maximal-dimension/main.tex` (md5 ac9d610c…): lines 223, 225–227 (conjecture on balls: false), 1266–1269, 1301 (item 2). `paper/maximal-lower-bound/main.tex` (md5 a0eaa2dd…): line 568 (Problem 6.2: for balls the constant is p/(p−1)) and, after a check of `addendum_B.md`, Section 4, line 564 (Problem 6.1).
+The outdated sentences were corrected by another worker: `paper/uncentered-maximal-dimension`, version 5.2 (the conjecture on balls was false), and `paper/maximal-lower-bound`, version 1.1 (Problems 6.1 and 6.2).
 
-Recorded on the sheet N029 at 01:57 PT. Earlier passes: `targets/uncentered-maximal-dimension/AUDIT.md`.
+Recorded on the sheet N029 at 01:57 PT; additions on the sheets N029 and N024 at 02:49 PT. Earlier passes: `targets/uncentered-maximal-dimension/AUDIT.md`.

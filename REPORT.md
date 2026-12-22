@@ -7,11 +7,11 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 ## Summary
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
-- **Solved before this project:** 72 (citations in the README).
-- **Solved in this repository:** 78 (63 answered positively or constructively, 15 disproved).
-- **Partially solved in this repository:** 82 (the question itself remains open).
+- **Solved before this project:** 73 (citations in the README).
+- **Solved in this repository:** 78 (62 answered positively or constructively, 16 disproved).
+- **Partially solved in this repository:** 81 (the question itself remains open).
 - **Open, with no verified result of this project:** 5 (2 still open in the literature, 2 partially solved by others, 1 of unclear status).
-- **Papers:** 121 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 123 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -19,9 +19,9 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
-| SOLVED IN THE LITERATURE | 72 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 78 | answered by this project (63 solved, 15 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| SOLVED IN THIS REPO | 78 | answered by this project (62 solved, 16 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 81 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 2 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 1 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -103,7 +103,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N105 | partial | Sharp dilation inequality for κ-concave measures by optimal transport: possible in dimension one; for n ≥ 2 the segments of the Knothe map or the Brenier map alone carry too little information | partial: the question is answered in dimension one, and for n ≥ 2 the two classical transport maps are shown to carry too little information. (1) n = 1, the case that the source singles out: the sharp dilation inequality of Bobkov and Nazarov, for every … | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) (in preparation) |
 | N107 | solved | Periodic and twisted fixed points of the intersection body operator are ellipsoids | answer yes: for d at least 3, every star body L with I^m L = TL for some m and some T in GL(d) is a centred ellipsoid (7 December 2026); the Busemann ratio \|IL\|/\|L\|^{d-1} is GL-invariant and does not decrease along I-orbits, with equality only when I^2 L = cL … | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) |
 | N108 | partial | Fixed points of the projection body operator - bodies of revolution: exactly the ellipsoids and the circular cylinders, n ≥ 3; prisms and mixed types in R³ | partial (modest): every fixed point of the projection body operator modulo linear maps also satisfies Π²K = cK; linear images of products of segments, planar symmetric convex bodies and balls are fixed points (known in substance), and Weil's classification of … | [Fixed points of the projection body operator in ℝ^3: finitely many atoms, bodies of revolution and a scalar equation](paper/projection-body-fixed-points/main.pdf); [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
-| N109 | partial | Uniqueness from maximal sections and projections - second-order and local uniqueness near the ball | partial (modest): near the ball in R^3, at second order the maximal section and projection functions determine a body up to reflection and translation within spherical polynomials (the relevant bilinear form has no zero divisors on odd polynomials, via binary … | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) |
+| N109 | disproved | Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension) | disproved: in every odd dimension d ≥ 3, in particular in ℝ³, a convex body is in general not determined up to isometries by its maximal section function M_K and its projection function P_K, not even near the ball. For every d ≥ 3, d ≠ 4, every C^∞ … | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) |
 | N110 | partial | Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball | partial (modest): no convex body with a mirror hyperplane, in particular no body of revolution, has constant maximal sections and constant projections unless it is a ball (every dimension d ≥ 3), so a counterexample in R^3 must have a chiral or S_4m symmetry … | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) |
 | N112 | partial | The fifth Busemann-Petty problem - every solution of revolution is an ellipsoid (n ≥ 3); a polytope in ℝ³ answers a question of Mustafaev (2006) on central sections and widths | partial: in every dimension n ≥ 3 every origin-symmetric convex body of revolution that solves the problem is an ellipsoid, and so is every solution that is invariant under O(p) × O(q), p + q = n; no smoothness is assumed. Every face of a solution is a point … | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf); [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
 | N113 | partial | The eighth Busemann-Petty problem - bodies of revolution in every dimension n ≥ 3 are ellipsoids | partial: in every dimension n ≥ 3 an origin-symmetric convex body of revolution that solves the eighth Busemann–Petty problem is an ellipsoid, with no smoothness assumption and no closeness to the ball. More generally this holds for all bodies invariant under … | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
@@ -181,7 +181,6 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N215 | partial | Factorization formula with rates for Brownian polymers in Gaussian noise and in a Poisson environment, in the whole sub-ballistic range | partial (modest): for Brownian polymers in d ≥ 3, in the whole open L² region (which contains all small β), the factorization formula is proved for two environments that are independent in time: Gaussian noise that is white in time and mollified in space, and … | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) |
 | N216 | solved | Tails of the free energy of directed polymers in weak disorder | answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β in the L² region (which includes small β); the lower bound holds for every β — while the … | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) |
 | N217 | disproved | Monotonicity in p of the consensus time of ℓ^p-energy minimization | answer NO: there is no absolute constant C with E τ_q(ε) ≤ C E τ_p(ε) for all connected graphs, initial profiles, ε > 0 and 1 < p < q < ∞, where τ_p(ε) is the first time at which the asynchronous ℓ^p-energy minimization has oscillation at most ε. Even for p = … | [Consensus times of asynchronous ℓ^p-energy minimization are not monotone in p](paper/lp-consensus/main.pdf) |
-| N218 | solved | Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε) | solved: the conjecture is true. For every p > 2 (and p = 2) there is C_p such that E τ*_p(ε) ≤ C_p n^{β_p} log(1/ε), β_p = max{3, 2p/(p−1)}, for all finite connected simple graphs with n inner vertices, all boundary sets, all f₀ with values in [0,1] and all ε … | [Asynchronous ℓ^p-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound](paper/lp-boundary/main.pdf) |
 | N219 | partial | Endpoint local smoothing for the wave equation without ε-loss: true for all p > 2d/(d−1) in every dimension d ≠ 3; d = 3 open | partial: for every d ≥ 4 the endpoint estimate, with (d − 1)/2 − d/p derivatives and no loss of ε, holds in the whole conjectured range p > 2d/(d − 1) (known before: p > 2(d − 1)/(d − 3), Heo–Nazarov–Seeger). For p > 2(d + 1)/(d − 1) the only deep input is … | — |
 | N223 | partial | Lebesgue constants for dilates of non-convex sets containing a ball | partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n … | [Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane](paper/lattice-lebesgue/main.pdf) |
 | N225 | partial | Level-set and excursion-set components of the random plane wave: exact variance asymptotics and a central limit theorem at levels ℓ ≠ 0 with ν′(ℓ) ≠ 0; variance bounds for white-noise fields | partial (Q2): for the random plane wave, at every level ℓ ≠ 0 at which the mean component density ν has ν′(ℓ) ≠ 0, the number of components of {F = ℓ} (or of {F ≥ ℓ}) in the disc of radius R has variance ~ (8/3)ℓ²ν′(ℓ)²R³ and is asymptotically normal; at all … | — |
@@ -210,7 +209,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/almost-centered-lambda/`
 - `targets/barker-larman-analytic/`
 - `targets/bonnesen-complements/`
-- `targets/bonnesen-constant-2/` — N109: Uniqueness from maximal sections and projections - second-order and local uniqueness near the ball; N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
+- `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/` — N118: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
 - `targets/cantor-sums-pisot-2/`
@@ -230,11 +229,12 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra
 - `targets/landis-split-potentials/`
 - `targets/large-spaces-3/`
+- `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
 - `targets/maxima-tail-exponential/`
 - `targets/nodal-concentration-exponent/`
 - `targets/nodal-domain-tail/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
-- `targets/projection-body-fixed-points-3d/`
+- `targets/p-harmonic-relaxation-2/`
 - `targets/reflectionless-higher-codimension/`
 - `targets/reflectionless-square-function/`
 - `targets/riesz-null-forms-integer/`
@@ -250,7 +250,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-121 final papers (each passed two independent paper audits), 2569 pages in total.
+123 final papers (each passed two independent paper audits), 2603 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -304,7 +304,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) | N196 | 21 | final |
 | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) | N193 | 13 | final |
 | [The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent](paper/five-conditions/main.pdf) | N005 | 15 | final |
-| [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf) | — | 15 | in preparation |
+| [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf) | — | 16 | final |
 | [A continuous family of pairwise affinely non-equivalent planar bodies homothetic to their convex bodies of flotation](paper/flotation-continuum/main.pdf) | N124 | 12 | final |
 | [Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in C3 and C2 limits as the density tends to one half](paper/flotation-homothety/main.pdf) | N123 | 46 | final |
 | [The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution](paper/flotation-homothety-symmetric/main.pdf) | N123 | 16 | final |
@@ -342,7 +342,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf) | N180 | 25 | final |
 | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) | N120 | 14 | final |
 | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf) | N130 | 20 | final |
-| [Sharp bounds for asynchronous ℓ^p-relaxation with boundary values: an independent proof and refinements](paper/p-harmonic-relaxation-times/main.pdf) | — | 18 | in preparation |
+| [Sharp bounds for asynchronous ℓ^p-relaxation with boundary values: an independent proof and refinements](paper/p-harmonic-relaxation-times/main.pdf) | N218 | 18 | final |
 | [Packing measure of sums of Cantor sets: almost every pair, and the critical line](paper/packing-cantor-sums/main.pdf) | — | 15 | final |
 | [On the structure of φ-symmetric measures: the line, the honeycomb, and growth in the plane](paper/phi-symmetric-measures/main.pdf) | N059 | 19 | final |
 | [On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1<p<2](paper/poincare-cube-lp/main.pdf) | N205 | 22 | final |

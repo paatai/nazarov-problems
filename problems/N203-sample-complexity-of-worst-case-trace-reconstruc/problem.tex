@@ -25,7 +25,7 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: deletion channel; trace reconstruction).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, in: Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC~2017, Montreal), 1042--1046; arXiv:1612.03599, DOI 10.1145/3055399.3055494 \cite{NP}. Section~1 (Introduction), paragraph before Theorem~1 (p.~1 of arXiv v1); also the abstract.\\
-\textbf{Literature status:} PARTIALLY SOLVED: $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q\in(0,1)$ \cite{QLB}, but it is at most quasipolynomial \cite{BVW} (two preprints; both proofs were checked independently twice by this project). The order of growth is open (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED: $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q\in(0,1)$ \cite{QLB}, but it is at most quasipolynomial \cite{BVW}, and $\log T(n)\le C_q(\log n)^3(\log\log n)^6$ for large $n$ \cite{UB1} (three unrefereed texts; all three proofs were checked independently twice by this project). The order of growth is open (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -89,19 +89,36 @@ independent traces.
 \smallskip
 \noindent\emph{Status of the proof.} The preprint is by researchers in the area and is not refereed. The same two readers read the complete proof independently. It is correct up to routine additions: a version of one lemma for products of two factors instead of three, and rounding to integers. They are written out in the two records.
 
-\subsection*{A better upper bound that is not counted yet}
-The manuscript \cite{QLB} belongs to a family of three manuscripts without named human authors. The other two (5~October 2026, not refereed) contain only upper bounds. In \cite{UB1} it is stated that
+\subsection*{A better upper bound: the power three}
+\begin{theorem*}[{\cite[Theorem~1]{UB1}}, manuscript of October 2026]
+There is an absolute constant $C$ such that for every $0\le q<1$ and $n\ge2$ every $x\in\{0,1\}^n$ can be recovered with probability at least $\frac23$ from at most
 \[
-\exp\bigl(O\bigl((1-q)^{-1}(\log n)^3(1+\log\log(2n))^6\bigr)\bigr)
+\exp\bigl(C(1-q)^{-1}(\log n)^3(1+\log\log(2n))^6\bigr)
 \]
-traces suffice, and in \cite{UB2} the same bound is stated for rational $q$, together with a decoding algorithm whose running time is polynomial in $n$, the number of traces and the binary length of $q$. The proof in \cite{UB1} was read completely by only one reader of this project, who found no gap. The proof in \cite{UB2} was not checked.
+independent traces.
+\end{theorem*}
+\noindent The bound in \cite{UB1} is finer. For $q>0$ let $\mathcal X=1+\frac{\log n}{1+\log(1/q)}$; then $(\log n)^3(1+\log\log(2n))^6$ can be replaced by $(\log n)\,\mathcal X^2(1+\log\mathcal X)^6$. So polynomially many traces suffice if $q\le n^{-\varepsilon}$ with a fixed $\varepsilon>0$.
+
+\smallskip
+\noindent\emph{Idea of the proof.} Again it is enough to distinguish two given words $x\ne y$; let $d$ be the first place where they differ. A \emph{pattern} consists of tests of bits at increasing places. Some gaps between the places are fixed to be $1$; the other gaps carry complex weights that decay exponentially. For a pattern let $H(z)$ be the difference of the generating functions for $x$ and for $y$, in powers of the last place minus $d$. The induction keeps a lower bound $|H|\ge e^{-B_j}$ at some point of a short arc of the circle $|z|=e^{-a_j}$ near $z=1$.
+\begin{itemize}
+\item \emph{Start.} There is a word of length $O(\log n)$ without a short period that occurs, with its end at the place $d$, in exactly one of $x$ and $y$.
+\item \emph{Step.} Let $F$ and $G$ be the Fourier transforms of the two sequences of coefficients after a smooth cut-off. Suppose that all products of two, three or four values of $F$ agree with those of $G$ up to $e^{-6B_j}$, for low frequencies whose sum is almost $0$. Then the phase of $F/G$ is nearly additive and small, and at some frequency $F$ and $G$ are closer than the lower bound for $H$ allows. So one of these products differs. If it is expanded according to the order of all places, it becomes a sum over patterns with at most four times as many tests. One of them satisfies the hypothesis with $B_{j+1}=8B_j$ and with $a_{j+1}$ of the order of $a_j^2$, up to factors that depend on $q$ and powers of $\log n$. After about $\log_2\log n$ steps $a_jn$ is small, and $B_j$ has reached $(\log n)^3$ up to a power of $\log\log n$.
+\item \emph{End.} The weights are written as integrals of pure exponentials. An interpolation (three-lines theorem) moves all parameters into the disc $\{q+(1-q)w:|w|\le1\}$. So the difference becomes a difference of expectations of one bounded function of the trace; here the factor $(1-q)^{-1}$ is lost.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Status of the proof.} The manuscript has no named human authors and is not refereed; automated assistance is disclosed. Two readers of this project read the complete proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md}, Section~10, and \texttt{deep\_check\_N203\_B.md}, Part~2). The public formalization mentioned above does not cover this bound. No objection was found (December 2026).
+
+\smallskip
+\noindent\emph{An algorithm.} In a third manuscript of the same family, \cite{UB2}, the same bound is stated for rational $q$, together with a decoding algorithm whose running time is polynomial in $n$, in the number of traces and in the binary length of $q$. This manuscript was not checked.
 
 \subsection*{What remains open}
 The order of growth of $T(n)$. For fixed $q,\delta\in(0,1)$, every $c<\frac1{4\log2}$ and all large~$n$,
 \[
-c\,(\log n)\log\log n\;\le\;\log T(n)\;\le\;C_q\,(\log n)^{C},
+c\,(\log n)\log\log n\;\le\;\log T(n)\;\le\;C_q\,(\log n)^3(\log\log n)^6 .
 \]
-with an absolute constant $C$ that is not specified in \cite{BVW}. The order of $\log T(n)$ between these bounds is not known; it is not even known whether $\log T(n)=(\log n)^{1+o(1)}$. With the bound of \cite{UB1} the right side would be $C_q(\log n)^3(\log\log n)^6$. The best refereed bounds are $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$.
+The order of $\log T(n)$ between these bounds is not known; it is not even known whether $\log T(n)=(\log n)^{1+o(1)}$. The best refereed bounds are $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$.
 
 \smallskip
 \noindent\emph{Openness before these preprints.} Whether polynomially many traces suffice is Problem~92 in B.~Green's list \cite{Gre} (for $q=\frac12$ and success probability $0.9$). In July 2026 the authors of \cite{BVW} still wrote: ``For constant retention probability $p$, the best lower bound says that $\widetilde\Omega(n^{3/2})$ traces are necessary''.

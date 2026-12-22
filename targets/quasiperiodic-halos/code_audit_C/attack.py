@@ -165,3 +165,31 @@ for N in (16, 32, 64):
     for c, e in zip(cs, ed):
         I = [np.nonzero((x[t] > c[t]) & (x[t] < c[t] + e))[0] for t in range(3)]; mk[np.ix_(*I)] = True
     print(f'   union of 25 cubes in R^3, N={N}: {l1mask(mk) / log(N) ** 3:.3f}')
+
+print('(6) Section 9(2),(3): S_a against the superlevel set of Phi_a, exact comparison (n = 2, 3)')
+from fractions import Fraction
+from decimal import Decimal, getcontext
+getcontext().prec = 60
+for n in (2, 3):
+    th = [Decimal(p).sqrt() for p in (2, 3, 5)[:n]]; N = 10 ** 9; lam = 24 if n == 2 else 12; L = N // lam; K = 1000 if n == 2 else 100
+    SC = 1 << 150; T = [int((t % 1) * SC) for t in th]                      # exact integers: theta mod 1 in units 2^-150
+    g = np.stack(np.meshgrid(*[np.arange(K)] * n, indexing='ij'), -1).reshape(-1, n); fr = (g @ np.array([float(t % 1) for t in th])) % 1.0
+    W, de = [], []
+    for i in range(n):
+        base = (L * T[i]) % SC / SC; d = (fr + base + .5) % 1.0 - .5; j = int(np.abs(d).argmin()); w = [int(v) for v in g[j]]; w[i] += L; W.append(w)
+        e = sum(x * t for x, t in zip(w, T)) % SC; de.append((e if e < SC // 2 else e - SC) / SC)
+    A0 = np.array(W).T; mm = np.stack(np.meshgrid(*[np.arange(-3 * lam, 3 * lam + 1)] * n, indexing='ij'), -1).reshape(-1, n)
+
+    def F(x):                                                              # Hoelder 1/2, max 0.9
+        r = np.sqrt((x ** 2).sum(-1)); return np.maximum(0, .9 - np.sqrt(np.abs(r - .3)) * (1 + .3 * np.sin(5 * x[:, 0])))
+    M = .9; wrong = tot = used = 0
+    while used < 8:
+        a = [int(v) for v in rng.integers(0, K, n)]; u = sum(x * t for x, t in zip(a, T)) % SC
+        if not .25 * M <= u / SC <= .5 * M: continue
+        used += 1; k = np.array(a) + mm @ A0.T; Fk = F(k / N)
+        ph = np.array([sum(int(v) * t for v, t in zip(q, T)) % SC / SC for q in k]) if n == 2 else None
+        if n == 3:
+            sel = Fk > 0; ph = np.ones(len(k)); ph[sel] = [sum(int(v) * t for v, t in zip(q, T)) % SC / SC for q in k[sel]]
+        left = ph < Fk; right = Fk - mm @ np.array(de) > u / SC; right &= (np.sqrt((mm ** 2).sum(1)) <= 3 * lam)
+        left &= (np.sqrt((mm ** 2).sum(1)) <= 3 * lam); wrong += int((left != right).sum()); tot += int(left.sum())
+    print(f'   n={n}: N={N:.0e}, lambda={lam}, max|delta_i|={max(map(abs, de)):.1e}; points of S_a: {tot}, wrong: {wrong}')

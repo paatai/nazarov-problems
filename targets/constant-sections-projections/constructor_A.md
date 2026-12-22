@@ -388,7 +388,7 @@ even-dimensional case is settled. The Nash--Moser theorem is used in the form of
 no.~1, 65--222, DOI 10.1090/S0273-0979-1982-15004-2.
 ```
 
-## 13. Errata after the audit (22 December 2026, 02:55 PT)
+## 13. Errata after the audit (22 December 2026, 02:49 PT)
 
 Everything above this section (389 lines) is unchanged; its md5 is 8da2001cc291b891cc2573ad4fc3e2e9 (`head -n 389 constructor_A.md | md5sum`). Hostile audits A and B and the blind reconstruction found no error in the mathematics. The changes concern literature, credits and small additions.
 

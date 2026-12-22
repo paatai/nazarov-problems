@@ -1,0 +1,14 @@
+1  identity (2.5) after a Moebius shift: relative error 3.3e-14; min of (left side)/(lower bound) = 2.053
+2  hyperbolic plane: 7.50035417 (quadrature) 7.50035417 (sum over k)
+3  kappa =  3.5: gradient at -2/(kappa-1): 8.9e-17
+3  kappa =  5.0: gradient at -2/(kappa-1): 1.6e-16
+3  kappa = 20.0: gradient at -2/(kappa-1): 4.1e-17
+4  beta = 0.500, r = 1-1e-02: quotient >= 0.9688 (first 4000000 terms), c_m <= m^-eps: True
+4  beta = 0.900, r = 1-1e-04: quotient >= 0.6044 (first 4000000 terms), c_m <= m^-eps: True
+4  beta = 0.990, r = 1-1e-07: quotient >= 0.5408 (first 4000000 terms), c_m <= m^-eps: True
+4  beta = 0.999, r = 1-1e-09: quotient >= 0.5000 (first 4000000 terms), c_m <= m^-eps: True
+5  n = 60: kappa_n = 133.888, max u' on (0,pi) = 7.06e-01, |grad U(-R)| = 2.1e-15, U_yy = -5.28 < -8 rho/R = -7.49, U_xx = 3.28
+5  n = 120: kappa_n = 104.687, max u' on (0,pi) = -8.16e-04, |grad U(-R)| = 6.4e-15, U_yy = -6.77 < -8 rho/R = -7.64, U_xx = 4.77
+5  n = 240: kappa_n = 43.177, max u' on (0,pi) = -1.82e-03, |grad U(-R)| = 7.5e-15, U_yy = -7.56 < -8 rho/R = -7.74, U_xx = 5.56
+6  delta = 0.020: y_delta = 0.2732 <= 0.2828, separatrix ends at 1.4135+0.0007i, max y = 0.2991 <= e^(9/4) y_delta = 2.5919
+6  delta = 0.005: y_delta = 0.1401 <= 0.1414, separatrix ends at 1.4133+0.0003i, max y = 0.1479 <= e^(9/4) y_delta = 1.3289

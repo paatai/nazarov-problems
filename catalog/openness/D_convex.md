@@ -190,6 +190,7 @@ New findings that change catalogue assessments:
   - MathOverflow "projection body fixed point" (4, irrelevant), "projection body Petty" (0); MSE (8/0, irrelevant).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=the solution set contains non-smooth bodies (Weil's products), so the task is to classify rather than to prove rigidity of ellipsoids;
   suggested angle=restrict to C²₊ bodies (the form of Gardner's Problem 4.4) and try an MSY-type symmetrization combined with Petty's class reduction.
+- 2026-12-22 (PT): status unchanged (STILL OPEN); partial results of this project: in ℝ³ every solution of Π²K = cK that is not strictly convex is a prism A(C×[−1,1]), and all others are strictly convex and smooth; this covers ΠK = TK, which implies Π²K = |det T|K (`targets/projection-body-fixed-points-3d/AUDIT.md`); for every d ≥ 3 the solutions of revolution are the ellipsoids and the circular cylinders (`targets/busemann-petty-8-revolution/AUDIT.md`). Open: strictly convex solutions in ℝ³ without symmetry; d ≥ 4.
 
 ### P073-Q1 / P137-Q2 / P137-Q9: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
 - Statement: In R³ (more generally in odd dimensions d ≥ 3), are there two convex bodies K₁, K₂ that are not congruent (by a rigid motion or reflection) but have M_{K₁} ≡ M_{K₂} and P_{K₁} ≡ P_{K₂}? P137-Q9 also asks for A_{K₁} ≡ A_{K₂}.
@@ -211,6 +212,7 @@ New findings that change catalogue assessments:
   - MathOverflow "Bonnesen" (17), "constant maximal section function" (31), "Klee sections" (6); the only relevant hit is 70391. MSE (7/36/3, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=NRZ's construction needs an even number of free moment parameters for a Borsuk–Ulam argument, and this parity fails in odd d;
   suggested angle=look for an equivariant-degree substitute for Borsuk–Ulam, using bodies of revolution with an extra reflection symmetry in R³.
+- 2026-12-22 (02:51 PT): **answered by this project: uniqueness fails in every odd dimension** (sheet N109; `targets/constant-sections-projections/AUDIT.md`; two hostile audits and a blind reconstruction VALID). For d ≥ 3, d ≠ 4, every C^∞ neighbourhood of the unit ball contains two non-congruent convex bodies of revolution with C^∞ boundaries of positive curvature, M_{K₁} ≡ M_{K₂} and P_{K₁} ≡ P_{K₂}. The literature status is unchanged (STILL OPEN for odd d; known are d = 2 and all even d ≥ 4). Added to the known results: D. Ryabogin, V. Yaskin, Proc. Amer. Math. Soc. 141 (2013), 2869–2874, Cor. 2.3 (non-congruent bodies with equal A and P in every dimension). Gardner's update V3.0 lists Problem 8.9(i) as solved, in the sense of even n. Still open: the stronger version (P137-Q9) with A_{K₁} ≡ A_{K₂} in addition, for odd d.
 
 ### P073-Q2 / P137-Q1: constant maximal sections together with constant projections
 - Statement: Is there a convex body K ⊂ R^d (d ≥ 3, in particular d = 3) that is not a Euclidean ball but has M_K ≡ c₁ and P_K ≡ c₂ on S^{d−1}? Necessarily c₁ < c₂.

@@ -2,21 +2,34 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/flat-reflectionless-measures
 
-**Status: draft 1, before the paper audits** (22 December 2026, 00:50 PT). The results (Theorems 1, 3, 4 and Proposition 4.1) are verified: `targets/constant-potential-flat/AUDIT.md`, verdict of 22 December 2026, 00:03 PT.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "Ahlfors–David regular reflectionless measures of codimension one are flat". 15 pages, `amsart`.
-- Target: `targets/constant-potential-flat` (problems N051 and N052(b)).
-- Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no overfull or underfull boxes. Auxiliary files removed. The paper does not depend on a computation.
-
-## Files
+- Title: "Ahlfors–David regular reflectionless measures of codimension one are flat". 16 pages, `amsart`, 17 references. Final version of 22 December 2026, 02:52 PT.
+- Target: `targets/constant-potential-flat` (problems N051 and N052(b)); verdict there: `AUDIT.md`, 22 December 2026, 00:03 PT. Linked from the sheets N051 and N052.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 5d2149ab82bd61e9a1d5584308251f6f |
-| `main.pdf` | 62a1b55268f5e1ab6a44c3dcdaf53ddd |
-| source: `targets/constant-potential-flat/constructor_A.md` | 1a49dee919d4feaf073ec4914068af4d |
-| source: `targets/constant-potential-flat/audit_hostile_A.md` | b788d3655260a7b3d028cd628df54658 |
-| source: `targets/constant-potential-flat/blind_reconstruction_A.md` | 71f21cd24cbeeb1fb0df4247ee0e3d44 |
+| `main.tex` | 78e1248686ea3304008118bb7c45750e |
+| `main.pdf` (16 pages) | aec8be4c15742dbe31b72b8636e3722b |
+| `AUDIT_paper_1.md` (ACCEPT WITH FIXES; 0 fatal, 0 major, 11 minor) | ea70c857aad6865a92d09cd92fc9a546 |
+| `AUDIT_paper_2.md` (ACCEPT WITH FIXES; 0 fatal, 0 major, 11 minor) | f43dfbae8a3ddb448a2e19ecb9e683de |
+| `main.tex`, draft 1 (read by both auditors) | 5d2149ab82bd61e9a1d5584308251f6f |
+
+- Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed. The paper does not depend on a computation.
+
+## Fixes of the paper audits (all applied)
+
+- Audit 1: items 1–11. Audit 2: items 1–11. No theorem was changed. The only false sentence of the draft concerned the zero measure: the definition of AD-regular measures and the class 𝓡 now require μ ≠ 0.
+- Same point in both audits: zero measure; null sets in Lemma 2.1; the case n = 1, d ≥ 3 (Section 1.3); hypotheses of Chen, Liu and Liu (both corrections); |∇u|² for n ≤ d − 2 (Section 1.5); list in Section 8.2; abstract (wording of audit 2).
+- Only audit 1: no mass near {|x − y| = ρ} (Lemma 3.4); credits in Sections 1.3 and 8.1; Section 8.3 is mentioned in Section 1.5; two unused macros.
+- Only audit 2: credit to Jaye and Nazarov, Part I, for Lemmas 2.1 and 2.2 and Proposition 4.1; range of the scales in Lemma 5.1(c); "we may assume that 0 ∈ H" in Section 8.3.
+- For Theorem 4 with u constant on the support the audits name two different preprints; both are cited.
+- New citations compared with the sources: arXiv:1409.8556 (Section 3.8, Lemma 7.1, Corollaries 7.2 and 8.5), arXiv:2503.23318v1 (Proposition 6.11), arXiv:2611.25345v1 (Lemma 2.11), arXiv:2607.16457 (the sentence after Question 4.10), arXiv:2609.32179 (Definition 2.1, Theorems 1.2 and 1.3).
+
+## Deviations from the audits
+
+1. Wording only: in Section 1.5 "need not be subharmonic for the corresponding potential u"; in Lemma 5.1(c) the corrected sentence is split into two.
+2. Not included: the optional Section 8.4 that each audit proposes (`code_audit1/optional_dimension_one.diff`, `code_audit2/optional_dimension_one.diff`): for n = 1 every AD-regular reflectionless measure is flat, in every dimension d ≥ 2. The two proofs are different; both auditors ask for a second check first. Section 1.3 says what is in the literature for n = 1.
 
 ## Correspondence
 
@@ -28,19 +41,6 @@ Curated by Paata Ivanisvili
 | Theorem 4 (infimum on the support) | constructor Theorem 3; proof of the blind reconstruction, Section 6 (frequency function) |
 | Proposition 4.1 (potential) | Proposition 4; proof of the blind reconstruction, Section 3 |
 
-## Deviations from the sources
+Three points of the draft were in neither check of the target: Lemma 3.1 for two arbitrary planes, the factor 1/2 on [r/4, r] in Lemma 3.4 (with Corollary 3.5(i)), and the statement of Section 8.3 (support in an affine (n+1)-plane). Both paper audits checked them: proofs complete and correct.
 
-1. Lemma 3.1 is stated for two arbitrary planes in one ball (the sources compare optimal planes at two consecutive scales). It is used in this form in Lemma 5.1(c).
-2. Lemma 3.4 has the factor 1/2 on [r/4, r]; Corollary 3.5(i) then holds with the constant 1.
-3. Section 8.3 contains one statement that is in neither check: an AD-regular reflectionless measure whose support lies in an affine (n+1)-plane is flat. It follows from Theorem 1 in three lines (complete proof in the text). It is also Theorem A of `constructor_A2.md`, which is not audited.
-4. The credits required by the audit (F2, F3) are in Section 1.3; the wording F1 is respected ("in a weak and renormalized sense").
-5. Left out: the results of `constructor_A2.md` on higher codimension (not yet checked), and the first proof of the end of Theorem 1.
-
-## Points that a referee should check first
-
-1. Lemma 3.4: strong convergence of the normalized heights, the equation for the limit, and that only tests with mean value zero are used.
-2. Lemma 5.1(d)–(g): no holes in the graph; u is constant on the graph; the two boundary measures agree at every point of the graph.
-3. Lemma 5.2: the hole near every point, the sum over dyadic scales, and that the complement of S is connected.
-4. Section 6, Step 2: the constants of Lemma 5.1 do not depend on j, and the points y_j' tend to 0 inside a fixed ball.
-5. Proposition 4.1: the vector A and the second equation in (1.4).
-6. Section 1.3: credits (preprint on higher codimension, Tavares–Terracini, Rodiac, Vihtilä, Chen–Liu–Liu).
+Source files: `constructor_A.md` 1a49dee919d4feaf073ec4914068af4d, `audit_hostile_A.md` b788d3655260a7b3d028cd628df54658, `blind_reconstruction_A.md` 71f21cd24cbeeb1fb0df4247ee0e3d44.

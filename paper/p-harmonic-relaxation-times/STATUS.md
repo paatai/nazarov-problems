@@ -2,17 +2,17 @@ Curated by Paata Ivanisvili
 
 # Status — paper/p-harmonic-relaxation-times
 
-Status: merged version; all fixes of both paper audits applied (both: ACCEPT WITH FIXES); waiting for the two readings of the paper of Z. He
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *Sharp bounds for asynchronous ℓ^p-relaxation with boundary values: an independent proof and refinements* (draft 1: *Sharp worst-case bounds for asynchronous ℓ^p-relaxation with boundary values*); 18 pages, 8 references. Version of 02:55 PT, 22 December 2026.
+- Title: *Sharp bounds for asynchronous ℓ^p-relaxation with boundary values: an independent proof and refinements* (draft 1: *Sharp worst-case bounds for asynchronous ℓ^p-relaxation with boundary values*); 18 pages, 8 references. Final version of 02:51 PT, 22 December 2026.
 - Problem N218: Amir–Nazarov–Peres, arXiv:2508.19411, Section 6, Question 6.2 and the conjecture after it (quoted in Section 1.1).
 - Target: `targets/p-harmonic-relaxation-2`; see its `AUDIT.md`.
-- **Priority.** The conjecture and the worst-case order in n and ε for every 1 < p < ∞ were proved first by Z. He, *Pinned p-mean relaxation on finite graphs*, version 1.0, first published on 21 December 2026 (WRS-P011775; the PDF was made on 20 December, 18:23 PT). Our first proof is dated 21 December, 21:16 PT (first commit 21:48 PT). It was found without knowledge of his text and uses a different method. The paper says so in the abstract and in Section 1.1, and claims nothing as new that is in his text. Two independent complete readings of his text are running; the wording will be adapted if one of them finds a gap. My own reading of his Sections 2, 3, 4.3 and 5, line by line, found none.
+- **Priority.** The conjecture and the worst-case order in n and ε for every 1 < p < ∞ were proved first by Z. He, *Pinned p-mean relaxation on finite graphs*, version 1.0, first published on 21 December 2026 (WRS-P011775; the PDF was made on 20 December, 18:23 PT). Our first proof is dated 21 December, 21:16 PT (first commit 21:48 PT). It was found without knowledge of his text and uses a different method. The paper says so in the abstract and in Section 1.1, and claims nothing as new that is in his text. Two independent complete readings of his text (`catalog/recheck/deep_check_N218_A.md` and `catalog/recheck/deep_check_N218_B.md`, 22 December 2026) found no gap; I read his Sections 2, 3, 4.3 and 5 line by line as well. So the wording stands.
 
 | file | md5 |
 |---|---|
-| `main.tex` | cf49a20f8e8e6cba34fad96bbadb1d4a |
-| `main.pdf` (18 pages) | e8f90c74a0da34de04a86c12a010104c |
+| `main.tex` | 6f407976b3cd1e33940c6ed2305c652e |
+| `main.pdf` (18 pages) | d8f6dfab835d53df137ca4a1573f5ce1 |
 | `AUDIT_paper_1.md` (fatal 0, major 0, minor 15) | 44d8d88149e9b61d8bfa64018862b710 |
 | `AUDIT_paper_2.md` (fatal 0, major 0, minor 8) | 78e6909bdd024e46e547586e4c8cbd4f |
 | `main.tex`, draft 1 (read by both paper auditors) | e7c52376806a235f55862aaf0dee72e6 |
@@ -45,12 +45,14 @@ All theorems, lemmas, propositions and remarks have the numbers of draft 1. New 
 | Theorem 6 | (6) |
 
 ## Deviations from the audits
-None in content. Where both audits have a text for the same point, `REVISIONS.md` says which one was taken (mostly that of audit 1 for D, both for Remark 7.3). The abstract, the paragraph on what is new and open question (1) were rewritten because of the paper of He, so the fixes there are contained in new sentences. The optional parts of both audits are not in the paper (one reader each).
+None in content. Where both audits have a text for the same point, `REVISIONS.md` says which one was taken (mostly that of audit 1 for D, both for Remark 7.3). The abstract, the paragraph on what is new and open question (1) were rewritten because of the paper of He, so the fixes there are contained in new sentences. The optional parts of both audits are not in the paper; see below.
 
 ## Checks of the statements
 Theorems 1–6: two independent checks before the paper (hostile audit and blind reconstruction) and both paper audits. Proposition 7.2 at every single update, Proposition 8.3, Remarks 4.2, 6.2, 7.3 and 11.1 and the optimality in D: both paper audits.
 
-**Not read by the paper auditors:** the new sentences on the paper of He (abstract; Sections 1.1–1.4; before Lemma 3.1; Sections 8.1, 8.2, 10 and 11). One of them is a statement about his method, checked only by the merger: "The factors with D can also be obtained by the method of [6], if one uses the sum 2|E_I| ≤ nD of the inner degrees instead of the bound n for each of them." Reason, in his notation: in (5), Σ l_i ≤ nD and concavity give Σ_(ij⊂S) w_ij ≤ C nD^θ F(S)^α; then W ≤ C n²D^θ Y in (6) and W ≤ C(Y + nD^θ Y^α) in (7); in (4), Σ d_i g_i^p ≤ Y + nD min(1, n^(p−1)Y); so H/Z ≤ C min(n²D^θ, 1 + nD^θ H^(−1/q)) in (8), because (nD)^(1/q) ≤ nD^θ and n(nD)^(1/q) ≤ n²D^θ; after the first sweep H ≤ C nD; the sum over the bands is C n³D^θ log(1/ε). For p < 2, A ≤ 2s(Σ d'_i)^(1/q) ≤ 2s(2nD)^(1/q).
+**Not read by the paper auditors:** the new sentences on the paper of He (abstract; Sections 1.1–1.4; before Lemma 3.1; Sections 8.1, 8.2, 10 and 11). They contain no theorem of ours. The statements about his text were compared with the two readings: the content of (1.2); lower bounds for p ≥ 2 in every order; the graph extremal problems; the two negative answers to Gan, Peres and Zuo. The remark in Section 1.3 that item (i) can also be obtained from his text was checked by the merger and, independently, by both readers (Section 7 of reading A, Section 6 of reading B).
+
+**Optional parts of the audits, not in the paper** (`code_audit1/optional.diff`, `code_audit2/optional.diff`). The merger read them line by line as a second reader and found no error: Theorem 3(c) on one graph for all ε ≤ 1/2; for 2 ≤ p ≤ 3 the order n³D^(θ_p) log(1/ε) jointly in n, D and ε (it uses the induction in the proof of Theorem 5.13 of Amir, Nazarov and Peres, whose Lemma 5.12 was not derived again); p = ∞ with boundary values without the factor log n; the bound with |I||E| diam(G) for constant boundary values and for consensus, and its failure in general. They can be added if wanted. The case p = ∞ is not in the paper of He.
 
 ## Other places that need a correction because of the paper of He (not changed here)
 - `paper/lp-boundary/main.tex` (version 1.1): the abstract, Section 1 and the note at the end of Section 9 cite only the sheet N218 for the proof of the conjecture; the sentence "Bounds in terms of the given graph for p ≠ 2 are still open" in that note.

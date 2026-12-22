@@ -1,3 +1,4 @@
+// Curated by Paata Ivanisvili
 // Second check of Proposition N.  Law of the modes at the maximum of |g| in the homogeneous model (audit, 4.5):
 //   density a0^2 exp(-a0^2/2 - sum|a_k|^2) on { max_phi [2x + q] <= D },  x (k even), q quadratic in the odd modes.
 // Sampler: hit-and-run in u = a/a0 (the constraint along a line is a quadratic inequality for each phi; exact truncated normal step),
