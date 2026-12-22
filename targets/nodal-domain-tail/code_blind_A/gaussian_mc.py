@@ -1,38 +1,42 @@
-"""Additive planar field F(x,y)=g1(x)+g2(y), stationary Gaussian moving averages with oscillating covariances and different second
-spectral moments. Exploration from random points; P(max(|I|,|J|)>R) and local exponents. Evidence only (slow logarithmic convergence)."""
-import numpy as np, subprocess, os, tempfile
-rng=np.random.default_rng(11)
-dt=0.1; n=2**23                      # length 8.4e5 per axis; the search stops at distance 3e4
-def field(q,seed):
-    r=np.random.default_rng(seed); t=(np.arange(n)-n//2)*dt
-    k=q(t); k/=np.sqrt((k**2).sum())
-    w=r.standard_normal(n)
-    return np.fft.irfft(np.fft.rfft(w)*np.fft.rfft(np.fft.ifftshift(k)),n).astype(np.float32)
-q1=lambda t:np.cos(1.7*t)*np.exp(-t**2/2); q2=lambda t:(1-t**2)*np.exp(-t**2/2.5)
+"""Additive planar field F(x,y) = g1(x)+g2(y), g_i stationary Gaussian moving averages (variance 1).
+For many independent realizations and random starting points the exploration of the nodal domain is carried out; printed are
+P(max(|I|,|J|) > R)*R^eta with standard errors taken over realizations, and local exponents.  Evidence only."""
+import numpy as np, subprocess, tempfile, ctypes, sys
+kind=sys.argv[1]; NREAL=int(sys.argv[2]); seed=int(sys.argv[3])
+dt=0.1; n=2**19; cap=int(1.2e4/dt); NP=100
+K={'pos':(lambda t:np.exp(-t**2/2),lambda t:np.exp(-t**2/4.5)),
+   'neg':(lambda t:np.cos(1.7*t)*np.exp(-t**2/2),lambda t:(1-t**2)*np.exp(-t**2/2.5))}[kind]
+t=(np.arange(n)-n//2)*dt
+def ft(q):
+    k=q(t); k=k/np.sqrt((k**2).sum()); return np.fft.rfft(np.fft.ifftshift(k))
+k1,k2=ft(K[0]),ft(K[1]); rng=np.random.default_rng(seed)
 src=r'''
-#include <cstdio>
-#include <vector>
-#include <random>
-#include <cmath>
-int main(int c,char**v){long n=atol(v[1]);long N=atol(v[2]);std::vector<float>a(n),b(n);FILE*f=fopen(v[3],"rb");if(fread(a.data(),4,n,f)!=(size_t)n)return 1;fclose(f);
-f=fopen(v[4],"rb");if(fread(b.data(),4,n,f)!=(size_t)n)return 1;fclose(f);std::mt19937_64 g(atol(v[5]));long lo=n/4,cap=300000;
-std::vector<long>cnt(64,0);long tot=0;
-for(long s=0;s<N;s++){long x=lo+g()%(n/2),y=lo+g()%(n/2);float M=a[x],m=-b[y];if(M<=m){M=b[y];m=-a[x];/* use -F */
-  long xl=x,xr=x,yl=y,yr=y;for(;;){long o1=xl+0,o2=xr,o3=yl,o4=yr;while(yr-y<cap&&b[yr+1]>m){yr++;M=std::max(M,b[yr]);}while(y-yl<cap&&b[yl-1]>m){yl--;M=std::max(M,b[yl]);}
-  while(xr-x<cap&&-a[xr+1]<M){xr++;m=std::min(m,-a[xr]);}while(x-xl<cap&&-a[xl-1]<M){xl--;m=std::min(m,-a[xl]);}if(o1==xl&&o2==xr&&o3==yl&&o4==yr)break;}
-  double d=std::max(xr-xl,yr-yl)*0.1;tot++;for(int k=0;k<40;k++)if(d>std::pow(10.0,k*0.25))cnt[k]++;}
- else{long xl=x,xr=x,yl=y,yr=y;for(;;){long o1=xl,o2=xr,o3=yl,o4=yr;while(xr-x<cap&&a[xr+1]>m){xr++;M=std::max(M,a[xr]);}while(x-xl<cap&&a[xl-1]>m){xl--;M=std::max(M,a[xl]);}
-  while(yr-y<cap&&-b[yr+1]<M){yr++;m=std::min(m,-b[yr]);}while(y-yl<cap&&-b[yl-1]<M){yl--;m=std::min(m,-b[yl]);}if(o1==xl&&o2==xr&&o3==yl&&o4==yr)break;}
-  double d=std::max(xr-xl,yr-yl)*0.1;tot++;for(int k=0;k<40;k++)if(d>std::pow(10.0,k*0.25))cnt[k]++;}}
-for(int k=0;k<22;k++)printf("%d %ld %ld\n",k,cnt[k],tot);}
+#include <algorithm>
+extern "C" void run(const float*a,const float*b,const long*xs,const long*ys,long N,long cap,double*out){
+ for(long s=0;s<N;s++){long x=xs[s],y=ys[s];float M=a[x],m=b[y];if(M<=m){out[s]=-1;continue;}
+  long xl=x,xr=x,yl=y,yr=y;bool stop=false;
+  while(!stop){float M0=M;long c=0;
+   while(xr-x<cap&&a[xr+1]>m){xr++;M=std::max(M,a[xr]);}while(x-xl<cap&&a[xl-1]>m){xl--;M=std::max(M,a[xl]);}
+   float m0=m;while(yr-y<cap&&b[yr+1]<M){yr++;m=std::min(m,b[yr]);}while(y-yl<cap&&b[yl-1]<M){yl--;m=std::min(m,b[yl]);}
+   stop=(m==m0)||(xr-xl>=cap)||(yr-yl>=cap);}
+  out[s]=(double)std::max(xr-xl,yr-yl);}}
 '''
-d=tempfile.mkdtemp(); open(d+'/e.cpp','w').write(src); subprocess.check_call(['g++','-O2','-o',d+'/e',d+'/e.cpp'])
-C=np.zeros(22); T=0
-for rep in range(6):
-    field(q1,100+rep).tofile(d+'/a.bin'); field(q2,200+rep).tofile(d+'/b.bin')
-    out=subprocess.check_output([d+'/e',str(n),'20000',d+'/a.bin',d+'/b.bin',str(rep)]).decode().split('\n')
-    for l in out:
-        if l: k,c,t=map(int,l.split()); C[k]+=c
-    T+=t
-p=C/T
-for k in range(2,16,2): print(f"R=10^{k*0.25:.2f}: P={p[k]:.5f}  local exponent {-(np.log10(p[k+2])-np.log10(p[k]))/0.5:.3f}")
+d=tempfile.mkdtemp(); open(d+'/e.cpp','w').write(src); subprocess.check_call(['g++','-O2','-shared','-fPIC','-o',d+'/e.so',d+'/e.cpp'])
+lib=ctypes.CDLL(d+'/e.so'); P=ctypes.c_void_p
+eta=(5-np.sqrt(13+4*np.sqrt(5)))/2; RS=10**np.arange(0.5,4.01,0.25); acc=[]
+for r in range(NREAL):
+    g=[np.fft.irfft(np.fft.rfft(rng.standard_normal(n))*k,n).astype(np.float32) for k in (k1,k2)]
+    xs=rng.integers(2*cap,n-2*cap,NP); ys=rng.integers(2*cap,n-2*cap,NP)
+    for s1 in (1,-1):                       # F and -F at the same points; exactly one of them is positive
+        a=np.ascontiguousarray(s1*g[0]); b=np.ascontiguousarray(-s1*g[1]); out=np.empty(NP)
+        lib.run(a.ctypes.data_as(P),b.ctypes.data_as(P),xs.ctypes.data_as(P),ys.ctypes.data_as(P),ctypes.c_long(NP),ctypes.c_long(cap),out.ctypes.data_as(P))
+        if s1==1: h=(out[:,None]*dt>RS[None,:]).sum(0).astype(float)
+        else: h+=(out[:,None]*dt>RS[None,:]).sum(0)
+    acc.append(h/NP)                        # sum over both signs = P(diam G_0 > R)
+acc=np.array(acc); p=acc.mean(0); se=acc.std(0)/np.sqrt(NREAL)
+print(kind,"realizations",NREAL)
+for i in range(0,len(RS)-2,2):
+    dl=np.log10(acc[:,i].mean()/acc[:,i+2].mean())/0.5
+    J=[np.log10(np.delete(acc[:,i],np.arange(b,NREAL,20)).mean()/np.delete(acc[:,i+2],np.arange(b,NREAL,20)).mean())/0.5 for b in range(20)]
+    print(f"R=10^{np.log10(RS[i]):.2f}  P={p[i]:.4f}+-{se[i]:.4f}  P*R^eta={p[i]*RS[i]**eta:.4f}  local exponent to next line {dl:.4f}+-{np.std(J)*np.sqrt(19):.4f}")
+print(f"R=10^{np.log10(RS[-1]):.2f}  P={p[-1]:.4f}+-{se[-1]:.4f}  P*R^eta={p[-1]*RS[-1]**eta:.4f}")

@@ -132,3 +132,12 @@ Lemma 22: the argument (minimal solution of a ∂̄-equation, and invariance und
 4. Lemma 25(iii): the packing argument and the direction of monotonicity.
 5. Step 4: the orders τ⁴ and τ^{−2}; independence of ε.
 6. Theorem 12: measurability of 𝒢_z is harmless; κ_z depends on F but not on v.
+
+## Errata after the audit (22 December 2026)
+Hostile audit (`audit_hostile_A4.md`) and blind reconstruction (`blind_reconstruction_A.md`, statements D): all statements VALID; no proof changes. The audited text is the one above.
+- **H1.** Head of the file, list of the results that are used: add Lemma 20, Corollary 8(a), Section 11 of `constructor_A.md`, and the argument with Harnack's inequality in the proof of Lemma 14.
+- **H2.** Corollary 11, example: the condition "and this set has area 0" is automatic and can be dropped. If −Δh = A_+ on a set of positive area and Δh is real-analytic near the compact set K = {−Δh = A_+}, then −Δh = A_+ on a component of that neighbourhood; this component would lie in K and be open and closed in ℂ.
+- **H3.** Proof of Theorem 12: when F is replaced by its Taylor polynomials F_n, use (f_R)_− ≤ log(1/ε). So the bound for E_QK_z passes to the limit n → ∞ for fixed ε and ϱ.
+- **H4.** Lemma 22: e^{−V} is integrable, because V−c_0|ζ|² is plurisubharmonic and invariant under ζ ↦ e^{iφ}ζ, hence at least its value at 0.
+- **Addition of the reconstruction** (its Section 7, Proposition 3; read line by line by the recorder, no gap): p(s) ≥ (log 2π−γ)/π−Cτ(1+log(1/τ)) for −2/π < s < 0, τ = 1+πs/2. With the upper bound of its Section 3 this gives the exact value **p(−2/π) = (log 2π−γ)/π = 0.40128…**, and with convexity a short proof of Theorem 10. Its proof of Theorem 12 (bound of the density of F̂(z) at 0 under the tilted law, then Lemma 22 for f = ∫Ū and an integration by parts) is also shorter than Section 7 above.
+- **Expected truth** (Section 8, item 2) is still not proved: only the order log(1/τ) of p′ is known.

@@ -48,7 +48,7 @@ Both checks have passed. N093 is **partial**; the literature status stays PARTIA
 
 ## Fixes
 - F1–F7 of the audit and the wish of the blind reconstruction: listed as errata at the end of `constructor_A.md`; applied on the sheet. F2 needs no text on the sheet, since nothing is claimed about lower bounds.
-- F8 (harmonization with `nodal-domain-tail`) is due when that target is recorded. The sheet uses the numbers (1)–(3); the results of `nodal-domain-tail` can follow as (4), (5).
+- F8 (harmonization with `nodal-domain-tail`): done on 22 December 2026, 04:36 PT. The sheet uses the numbers (1)–(3) for this target and (4), (5) for `nodal-domain-tail`.
 - **Correction to the audit itself.** Its accepted wording says that "spectral densities with a jump" are not covered. This is too strong (example in Section 7.1 of the blind report). Correct, and on the sheet: bounded densities that jump *to 0* at the boundary of their support are not covered.
 
 ## Known and new

@@ -45,7 +45,7 @@ Curated by Paata Ivanisvili
 The exact old and new texts are in `code_audit2/fixes.diff`.
 
 1. **Abstract, last sentence.** "… has zero divisors among smooth functions, although it has none among polynomials" is literally false: B(a,b) ≡ 0 if a is even and b odd, or if a is linear, also for polynomials. New: "the bilinear form on odd functions that describes the problem there has non-trivial zero divisors among smooth functions, although it has none among polynomials."
-2. **After Theorem 1, "Theorem 2 of [NRZ13] gives more".** That theorem states neither smoothness nor closeness to the ball; both follow from its proof and are said in Section 6 of [ANRY23]. New: "Theorem 2 of [NRZ13] and its proof give more: the bodies constructed there are smooth, have positive curvature and can be taken as close to the ball as we like …"
+2. **After Theorem 1, "Theorem 2 of [NRZ13] gives more".** That theorem states neither smoothness nor closeness to the ball. Both follow from its proof; Section 6 of [ANRY23] says that the bodies are close to the ball in C². New: "Theorem 2 of [NRZ13] and its proof give more: the bodies constructed there are smooth, have positive curvature and can be taken as close to the ball as we like …"
 3. **Section 1.3, Projections.** "there are even non-congruent convex bodies" can be read as "even bodies", which would be false. Reworded. The idea is credited to Gardner–Volčič and Goodey–Schneider–Weil, as [RY13] does itself.
 4. **Section 1.3, Even dimensions.** "the maximal sections agree in most directions" is not what is proved. They agree if ⟨u,e⟩² ≥ 7/16, that is, for directions near the axis; for large d these are few. New: "for all directions that are close enough to the axis". Also added: [NRZ13] takes the general idea from [RY13].
 5. **Section 1.4 (a).** Version 1.1 of [Iv] says itself that Lemma U is false. Added.
@@ -58,15 +58,15 @@ The exact old and new texts are in `code_audit2/fixes.diff`.
 
 *Optional:* the letters κ (volume of a ball) and ϰ (kernel) are close to each other in Section 4.
 
-## 4. Numerical tests (evidence only; `code_audit2/`, summary in `results.txt`)
+## 4. Numerical tests (evidence only; `code_audit2/`, output in `results.txt`)
 
 All programs are my own and were written from the printed text.
 
-- `t1_exact.py`: exact algebra for (2.1), (2.3), the bracket in Lemma 2.5, (2.9), all steps of Lemma 6.1 for a general odd polynomial of degree 9 and symbolic d, Lemma 6.2, Remarks 6.4 and 8.1.
-- `t2_geom.py`: Lemma 2.3 against a computation that uses only the support function and radial integration in the hyperplane, d = 3, …, 6: relative error 10⁻¹⁴.
-- `t3_formula.py`: both sides of (4.6) for d = 3, …, 6; (4.5); Lemma 4.3; the first-order formulas for T and ν.
-- `t4_chain.py`: the whole linear mechanism for d = 3 and d = 5. A body K₁ with an exact double zero and ν(y₀) > 1 is computed (with another polynomial than in the paper, for which σ is larger), the functional equation with f = 0 and E(1) = 1 is solved, and the result is inserted into the bodies (3.1). The contributions of the two ends of the maximal section cancel, and the maximal sections change only at second order: the change is divided by 4.0 if the perturbation is halved. The projections agree for d = 3.
-- `t5_zero.py`: Theorem 2 with the polynomial of the paper and y₀² = ½. B(a,b)(u), computed from the definition on the circles C_u, is at most 1.2·10⁻¹⁰ in all directions tested, while ∫|∂_u a ∂_u b| is about 10⁻².
+- `t1_exact.py`: exact algebra for (2.1), (2.2), (2.6), the bracket in the proof of Lemma 2.5, all steps of Lemma 6.1 for a general odd polynomial of degree 9 and symbolic d, Lemma 6.2, and the formulas of Remarks 6.4 and 8.1.
+- `t2_geom.py`: Lemma 2.3 against a computation that uses only the support function and radial integration in the hyperplane, d = 3, …, 6: relative error 10⁻¹⁴. The derivatives (2.5) and Lemma 2.5 against difference quotients.
+- `t3_formula.py`: both sides of (4.6) for d = 3, …, 6; formula (4.5); the relations of Lemma 4.3 at x = 1; the first-order formulas (6.3) and (6.4) for d = 3, …, 6.
+- `t4_chain.py`: the whole linear mechanism for d = 3 and d = 5. A body K₁ with an exact double zero and ν(y₀) > 1 is computed (with another polynomial than in the paper, for which σ is larger), the functional equation (4.8) with f = 0 and E(1) = 1 is solved, and the result is inserted into the bodies (3.1). The contributions of the two ends of the maximal section cancel up to a relative error of 10⁻¹¹ for d = 3 and 4·10⁻⁹ for d = 5, wherever they are larger than the rounding errors. The maximal sections change only at second order: the change is divided by about 4.0 if the perturbation is halved. All bodies used are convex, and for d = 3 the projections agree up to 3·10⁻¹³.
+- `t5_zero.py`: Theorem 2 with the polynomial of the paper and y₀² = ½. B(a,b)(u), computed from the definition on the circles C_u, is at most 1.2·10⁻¹⁰ in the nine directions tested, while ∫|∂_u a ∂_u b| lies between 5·10⁻³ and 7·10⁻².
 
 ## 5. Credits, literature, novelty
 
@@ -74,8 +74,8 @@ All programs are my own and were written from the printed text.
 *Not seen:* page 51 of Bonnesen–Fenchel, the Danish paper of 1926, the two papers of Klee, Gardner's book, and the numbers of the theorems in [MM96] and [MMO00]. The abstract of [MM96] contains the statement that is quoted. The paper says for the date 1929 that it relies on a quotation.
 *Bibliography:* compared with Crossref; no error. Every entry is cited.
 
-*Search for other solutions (22 December 2026):* arXiv (key words, and all papers of Ryabogin, Zvavitch and Yaskin since 2023), Crossref, zbMATH, HAL, Zenodo and the other repositories in DataCite, OpenAlex (all works that cite [NRZ13] or [ANRY23]), World Research State (full text of 12382 papers; the name Bonnesen does not occur), Hexagon (no hit for Bonnesen, maximal sections, or sections and projections), web search. **No solution in odd dimensions was found.** Near misses:
-- Z. He, *What maximal section perimeters fail to determine* (World Research State P004127, December 2026): perimeters instead of areas, no projections. It uses the Nash–Moser method near the ball for another problem. No credit is needed; a mention is possible.
+*Search for other solutions (22 December 2026):* arXiv (key words, and all papers of Ryabogin, Zvavitch and Yaskin since 2023), Crossref, zbMATH, HAL, Zenodo and the other repositories in DataCite, OpenAlex (all works that cite [NRZ13] or [ANRY23]), World Research State (index of the full text of 12382 papers; no hit for Bonnesen), Hexagon (no hit for Bonnesen, maximal sections, or sections and projections), web search. **No solution in odd dimensions was found.** Near misses:
+- Z. He, *What maximal section perimeters fail to determine* (World Research State P004127, December 2026): perimeters instead of areas, no projections. A tame right inverse and an iteration near the ball are used there, for another problem. No credit is needed; a mention is possible.
 - A. Zvavitch, arXiv:2608.29505 (August 2026): quotes [NRZ13] for the even dimensions only.
 - The report [BIRS26] says that harmonic analysis "has led to the resolution of … the Klee and Bonnesen problems", without a reference. The paper quotes this and says how it understands it. I agree with this reading; asking one of the authors of the report before the result is announced remains a good idea.
 

@@ -13,7 +13,7 @@ d ≥ 2; K ⊂ R^d a convex body; g its centroid; B(o,R) the smallest ball conta
 
 > **Theorem 7.** Let d ≥ 3 and let K ⊂ R^d be a convex body with **diam K = 2R(K)**. Then |g−o| < c_d·R(K). The constant c_d is optimal in this class for every d ≥ 3.
 
-diam K = 2R means that K contains two antipodal points of its circumsphere. For d = 2 the inequality |g−o| ≤ c_2R holds for all K (Dutkevich 1976, Scott 1989). In [A] the bound c_dR was proved for bodies with a half-turn symmetry, and for the distance from g to a contact flat; for all bodies [A] has only √((d−1)/(d+1))R. So Theorem 7 removes the symmetry when there are two antipodal contact points. The two points may be *tilted* against the direction g−o; this was the open case described in [A], Section 11, evidence (1).
+diam K = 2R means that K contains two antipodal points of its circumsphere. For d = 2 the inequality |g−o| ≤ c_2R holds for all K (Dutkevich 1976, Scott 1989). In [A] the bound c_dR was proved for bodies with a half-turn symmetry, and for the distance from g to a contact flat; for all bodies [A] has only √((d−1)/(d+1))R. So Theorem 7 removes the symmetry when there are two antipodal contact points. (In this class c_dR = (c_d/2)·diam K.) The two points may be *tilted* against the direction g−o; this was the open case described in [A], Section 11, evidence (1).
 
 *Optimality.* The bodies K_ε in [A], Section 7 ("Optimality") lie in B(0,1), contain the points (±1,0), and |g−o| → c_d. ∎
 
@@ -70,7 +70,7 @@ As 0 < s < ε, we have 0 < h_+ < h < h_− < 1. Let ψ_1 = arccos h_+ > ψ_2 = a
 
 **Lemma F.** If E < 0, then e(a_1,a_2) < 0 whenever −π/2 < −a_2 < a_1 ≤ π/2.
 
-*Proof.* By (3.2), e(·,a_2) increases while |a_1−φ| < ψ_1 and decreases otherwise. So e(a_1,a_2) ≤ max{e(−a_2,a_2), e(a_1*,a_2)} if −a_2 ≤ a_1*, and e(a_1,a_2) ≤ e(−a_2,a_2) if −a_2 > a_1*. Here e(−a_2,a_2) < 0 by (2.3). In the same way e(a_1*,·) increases while |a_2+φ| < ψ_2 and decreases otherwise; at the lower end of its range, a_2 → −a_1*, its limit is the value of a triangle, negative by (2.3), if a_1* < π/2, and 0 if a_1* = π/2. In the second case e(π/2,a_2) < 0 on the first interval, where the function is strictly decreasing. So e(a_1*,a_2) < 0 or e(a_1*,a_2) ≤ E < 0. ∎
+*Proof.* By (3.2), e(·,a_2) increases while |a_1−φ| < ψ_1 and decreases otherwise. So e(a_1,a_2) ≤ max{e(−a_2,a_2), e(a_1*,a_2)} if −a_2 ≤ a_1*, and e(a_1,a_2) ≤ e(−a_2,a_2) if −a_2 > a_1*. Here e(−a_2,a_2) < 0 by (2.3). In the same way e(a_1*,·) increases while |a_2+φ| < ψ_2 and decreases otherwise; at the lower end of its range, a_2 → −a_1*, its limit is the value of a triangle, negative by (2.3), if a_1* < π/2, and 0 if a_1* = π/2. In the second case the first interval −π/2 < a_2 < −φ−ψ_2 is not empty, because h_−−s = h−s(d−1)/d > (1−ε/d)−ε(d−1)/d = 1−ε > 0, i.e. ψ_2 < arccos s = π/2−φ; and e(π/2,a_2) < 0 on it, since the function is strictly decreasing there. So e(a_1*,a_2) < 0 or e(a_1*,a_2) ≤ E < 0. ∎
 
 By Lemmas E and F, Proposition 8 and Theorem 7 follow from
 
@@ -124,7 +124,7 @@ provided that the second bracket of the second term is ≥ 0. L_d is an explicit
 
 This is `code_A2/two_contacts.py` (ball arithmetic with 160 bits, python-flint; a comparison is accepted only if it holds for the whole balls). For each d the number h is enclosed by a sign change of the left side minus the right side of (4.3), which is a strictly decreasing function of h ([A], Lemma C (i)). The integrals are ∫_0^a cos^m t dt = sin a·cos^{m+1}a·₂F₁(1,(m+2)/2;3/2;sin²a). Let σ = s/ε.
 
-**(i) 0 < σ ≤ 1/2.** Here s < 9/20 < γ. L_d(s) > 0 is verified on 64 (or more) subintervals. The smallest lower bound of ε²L_d for 3 ≤ d < 1000 is 0.4246. So 𝔇 > 0 and E < 0.
+**(i) 0 < σ ≤ 1/2.** Here s < 9/20 < γ, since γ > (d−9/10)/(d+1) ≥ 0.525 by [A], Lemma C (ii). L_d(s) > 0 is verified on 64 (or more) subintervals. The smallest lower bound of ε²L_d for 3 ≤ d < 1000 is 0.4246. So 𝔇 > 0 and E < 0.
 
 **(ii) 1/2 ≤ σ ≤ S**, S ∈ [0.8, 0.97] chosen by the program. For fixed (a_1,a_2) and variable φ write e_φ(a_1,a_2) = (d+1)∫_{M(a_1,a_2)}(x sinφ+y cosφ−γ)y^{d−2}. Its first and second derivatives in φ are at most
  ρ := (d+1)∫_{D₊}√(x²+y²)·y^{d−2}dxdy = ∫_{−π/2}^{π/2}cos^{d−2}a da
@@ -132,7 +132,7 @@ in absolute value. *Let φ' < φ'' be two values with φ''−φ' ≤ ψ_2(φ')+�
 
 (5.1)  E(φ) ≤ max{E(φ'),E(φ'')}+ρ(φ''−φ')²/8.
 
-Indeed, let (a_1,a_2) = (a_1*(φ),a_2*(φ)). A C² function f with |f''| ≤ ρ on an interval of length δ is at most the maximum of its values at the ends plus ρδ²/8. So it is enough that e_{φ'}(a_1,a_2) ≤ E(φ') and e_{φ''}(a_1,a_2) ≤ E(φ''). By (3.2) for the angle φ' this holds if a_1 ≥ φ'−ψ_1(φ') and a_2 ≥ −φ'−ψ_2(φ'), and similarly for φ''. ψ_2 decreases and ψ_1 increases with φ, and ψ_1 > ψ_2. The first condition for φ' is clear (a_1 ≥ φ or a_1 = π/2), the second one says φ−φ' ≤ ψ_2(φ)+ψ_2(φ'), which follows from the assumption. For φ'': a_1 = φ+ψ_1(φ) ≥ φ''−ψ_1(φ'') follows from the assumption (or a_1 = π/2), and a_2 = ψ_2(φ)−φ ≥ −φ''. 
+Indeed, let (a_1,a_2) = (a_1*(φ),a_2*(φ)). A C² function f with |f''| ≤ ρ on an interval of length δ is at most the maximum of its values at the ends plus ρδ²/8. So it is enough that e_{φ'}(a_1,a_2) ≤ E(φ') and e_{φ''}(a_1,a_2) ≤ E(φ''). By (3.1) e_{φ'} is a function of a_1 plus a function of a_2, so the two variables can be treated separately, and by (3.2) for the angle φ' the inequality holds if a_1 ≥ φ'−ψ_1(φ') and a_2 ≥ −φ'−ψ_2(φ'), and similarly for φ''. ψ_2 decreases and ψ_1 increases with φ, and ψ_1 > ψ_2. The first condition for φ' is clear (a_1 ≥ φ or a_1 = π/2), the second one says φ−φ' ≤ ψ_2(φ)+ψ_2(φ'), which follows from the assumption. For φ'': a_1 = φ+ψ_1(φ) ≥ φ''−ψ_1(φ'') follows from the assumption (or a_1 = π/2), and a_2 = ψ_2(φ)−φ ≥ −φ''. 
 The program evaluates E at points from σ = 1/2 to a point ≥ S and verifies that the right side of (5.1) is negative for neighbours (32954 points for all d together).
 
 **(iii) S ≤ σ < 1.** For d = 3 the estimate E(φ) ≤ E(φ')+ρ(φ−φ') with the last point φ' (same argument, first derivative) is enough; it needs arcsin ε−φ' ≤ ψ_2(φ'). For d ≥ 4 the program checks φ+ψ_1 < π/2 and uses (4.2): the integrand is negative for ψ > ψ_2, and on [−ψ_2,ψ_2] it is at most (1−h_−)·2cos^{d−2}(max(φ−ψ_2,0)). So E < 0 if

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+Target: basins-at-maximum-order (N067, part (b)). Constructor A.
+Main proof complete and re-read by the constructor as a hostile referee: 2026-12-22 04:36 PT
+
+Claim 1. P0{M >= m} >= exp(-C m) for all m >= 1 (M = number of basins that meet at a typical local maximum). With the known upper bound C exp(-c m) the order of the tail is settled: -log P0{M >= m} is of exact order m; the factor log m is not needed.
+Claim 2. The area of the set of points whose gradient curves start at a typical local maximum has a tail exp(-Theta(a)).
+Claim 3 (deterministic). A side crest of level -h can be attached to a flat crest of level 0 with an arbitrarily small disturbance of the latter.
+
+md5 of constructor_A.md: 09167745e3bca5f7e22db5261fed9ebb

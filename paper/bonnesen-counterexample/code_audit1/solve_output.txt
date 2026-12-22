@@ -1,0 +1,11 @@
+kappa 0.06099706744868105  panels 12
+K_1: h = ['0.34134791574679285', '-0.8860326856957818', '1.0368972232224907', '-0.45834983987120226']
+S(K_1) done 17 s
+  singular values 0.8427384256546934 4.8205985188437454e-17  kernel: max |J w| 2.0956118332345608e-14  zeta on the panels [1e-23, 1.1e-21, 8.6e-19, 2.6e-13, 1.2e-10, 2.7e-08, 1.3e-06, 2e-06, 1.7e-06, 5.5e-07, 1.3e-07, 4.2e-08]
+it 0: max|zeta| 2e-06, change 2e-06, max |S_2-S_1| at the 480 points 1.63e-13  [40 s]
+it 1: max|zeta| 1.97543e-06, change 5.66e-08, max |S_2-S_1| at the 480 points 1.09e-15  [57 s]
+it 2: max|zeta| 1.97542e-06, change 1.12e-10, max |S_2-S_1| at the 480 points 1.15e-16  [76 s]
+it 3: max|zeta| 1.97542e-06, change 3.81e-12, max |S_2-S_1| at the 480 points 1.2e-17  [94 s]
+it 4: max|zeta| 1.97542e-06, change 4.13e-13, max |S_2-S_1| at the 480 points 2.14e-18  [118 s]
+it 5: max|zeta| 1.97542e-06, change 6.57e-14, max |S_2-S_1| at the 480 points 7.69e-19  [144 s]
+it 6: max|zeta| 1.97542e-06, change 4.22e-14, max |S_2-S_1| at the 480 points 8.89e-19  [171 s]

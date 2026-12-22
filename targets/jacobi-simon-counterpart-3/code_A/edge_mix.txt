@@ -1,0 +1,12 @@
+N=7 l0=2 b = 1 c: gap at 2cos(2 theta_0) / c^3 = 20.71768 20.71570 20.71520   predicted 20.71504
+N=7 l0=2 b = -1 c: gap at 2cos(2 theta_0) / c^3 = 20.71789 20.71575 20.71522   predicted 20.71504
+N=7 l0=2 b = 0.5 c: gap at 2cos(2 theta_0) / c^3 = 10.35629 10.35721 10.35744   predicted 10.35752
+N=5 l0=1 b = 1 c: gap at 2cos(2 theta_0) / c^3 = 39.82803 39.83581 39.83773   predicted 39.83837
+N=5 l0=1 b = -1 c: gap at 2cos(2 theta_0) / c^3 = 39.82803 39.83581 39.83773   predicted 39.83837
+N=5 l0=1 b = 0.5 c: gap at 2cos(2 theta_0) / c^3 = 19.90696 19.91613 19.91842   predicted 19.91919
+N=9 l0=2 b = 1 c: gap at 2cos(2 theta_0) / c^3 = 33.67130 33.67411 33.67481   predicted 33.67504
+N=9 l0=2 b = -1 c: gap at 2cos(2 theta_0) / c^3 = 33.67130 33.67411 33.67481   predicted 33.67504
+N=9 l0=2 b = 0.5 c: gap at 2cos(2 theta_0) / c^3 = 16.83040 16.83574 16.83707   predicted 16.83752
+N=8 l0=3 b = 1 c: gap at 2cos(2 theta_0) / c^3 = 9.16608 9.16423 9.16377   predicted 9.16362
+N=8 l0=3 b = -1 c: gap at 2cos(2 theta_0) / c^3 = 9.16608 9.16423 9.16377   predicted 9.16362
+N=8 l0=3 b = 0.5 c: gap at 2cos(2 theta_0) / c^3 = 4.58213 4.58189 4.58183   predicted 4.58181

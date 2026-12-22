@@ -49,7 +49,7 @@ Hence κ\* = 2 is a minimum. If ‖f‖ = 1 and ‖b‖_∞ < 1/20, then μ{|f�
 ## Known and new
 - *Known:* the scheme (Nazarov 1993, Chapter 3; Nazarov–Nishry–Sodin), the example for κ\* ≥ 2, the Turán-type lemma, the Hanson–Wright inequality. The dimension bound O(log(2/μ(E))) is an earlier result of this project.
 - *New as far as we can tell:* the exponent (in print it is 6; latest use found: Angst–Mansanarez–Pham–Poly, arXiv:2612.30202, 18 December 2026); relations supported on a part of the shifts with the count of patterns; the approximate spectrum of 2n+1 frequencies with loss C^n; the factor e^M in place of M^n; the sampling inequality of the blind proof (Lemma 2 there). The last three were not searched separately in the literature on exponential sums.
-- *Older form of the question:* for Hadamard lacunary series without random signs, Nazarov (unpublished preprint, 1995) has the power 10 and writes that it "cannot be replaced by any number less than 2 even for arcs E". Not covered by Theorem S.
+- *Older form of the question:* for Hadamard lacunary series without random signs, Nazarov (unpublished preprint, 1995) has the power 10 and writes that it "cannot be replaced by any number less than 2 even for arcs E". Not covered by Theorem S. (22 December 2026: answered, too. The power 2 holds for every measurable E and is optimal for the spectrum {2^k}; `targets/hadamard-log-power/AUDIT.md`.)
 
 ## What stays open
 - Whether more is true after discarding an event of small probability (last sentence of the quotation in the source; Problem 17 of the thesis).

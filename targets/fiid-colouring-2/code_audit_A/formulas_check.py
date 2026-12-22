@@ -67,3 +67,31 @@ if __name__ == '__main__':
                 for j in range(2, q+1): cf = (-1)**j*(j-1)*comb(q, j); r += cf*((1-t)**-2*(S.H((1-t)**3*(1-j/q*(1-x)))[1]-R0)+(1-t)*R0)
                 line.append("t=%.3f: %.5f (%.5f)" % (t, u[t], r))
             m = [np.abs(np.linalg.eigvals(S.M(S.solve(t), t))).max() for t in np.linspace(.002, .2, 40)]; print("   uncoloured vertices of F, simulation (tree): %s;  largest spectral radius on a grid %.3f;  %s" % (", ".join(line), max(m), o[4+S.NC]))
+    if sys.argv[1] == 'seeds':      # fluctuations between independent graphs: the deviations are random and not systematic
+        for d, q, c, N in ((4, 3, [4.45, 3.6, 2.5], 1000000), (5, 3, [5.3, 4.6, 3.7, 2.6], 1000000), (6, 4, [6.2, 5.5, 4.4, 3.4, 2.3], 1000000)):
+            S = Sys(d, q, c); J = S.J; H1 = S.H1; open('/tmp/n193aud/thr.txt', 'w').write(' '.join(map(str, c))); Zs, Fs = [], []
+            for seed in range(101, 113):
+                o = subprocess.run(['nice', '-n', '10', '/tmp/n193aud/mc', str(d), str(q), str(N), str(seed), 'fixed', '/tmp/n193aud/thr.txt'], capture_output=True, text=True).stdout.split('\n')
+                y = np.array(list(map(float, o[1].split()[1:]))); Zs.append([float(l.split()[3]) for l in o[3:3+S.NC]]); Fs.append([float(l.split()[2]) for l in o[3:3+S.NC]])
+            Hy, _ = S.H(y); th = Hy/H1; fr = np.zeros(S.NC)
+            for n in range(J): a, b, cc, dd = H1[4*n:4*n+4]; fr[4*n:4*n+4] = a*(a+b+dd), b*(a+dd), cc*cc, dd*(a+b)
+            fr[4*J] = H1[4*J]**2; z1 = (np.mean(Zs, 0)-th)/(np.std(Zs, 0, ddof=1)/len(Zs)**.5); z2 = (np.mean(Fs, 0)-fr)/(np.std(Fs, 0, ddof=1)/len(Fs)**.5)
+            print("d=%d c=%s, 12 graphs with N=%d: (3.5): t-statistics of the %d classes between %.1f and %.1f, largest |mean error| %.1e; class frequencies: between %.1f and %.1f, largest |mean error| %.1e" % (d, c, N, S.NC, z1.min(), z1.max(), np.abs(np.mean(Zs, 0)-th).max(), z2.min(), z2.max(), np.abs(np.mean(Fs, 0)-fr).max()))
+    if sys.argv[1] in ('main', 'radius'):
+        for d, q in ((7, 3), (10, 4)):
+            L = open('/tmp/n193aud/par_%d.txt' % d).read().split('\n')[1:101]; F = lambda a, i: (float.fromhex(a[i])+float.fromhex(a[i+1]))/2
+            num = [(F(a, 1), F(a, 3), F(a, 5), F(a, 7), F(a, 9), F(a, 11)) for a in (l.split() for l in L)]; c = [int(x)/1000 for x in open('thresholds_%d.txt' % d).read().split()]; S = Sys(d, q, c, num)
+            if sys.argv[1] == 'main':
+                open('/tmp/n193aud/alpha.txt', 'w').write(' '.join('%.17g' % t[0] for t in num)); dens = 1-S.H(np.ones(S.NC))[1]; R0 = S.H(np.zeros(S.NC))[1]; un = {}
+                for t in (.005, .01, .02, .03, .1, .3):
+                    x = S.solve(t, tol=1e-11); r = 0
+                    for j in range(2, q+1): r += (-1)**j*(j-1)*comb(q, j)*((1-t)**-2*(S.H((1-t)**3*(1-j/q*(1-x)))[1]-R0)+(1-t)*R0)
+                    un[t] = r
+                print("d=%d q=%d: density of I on the tree %.6f, uncoloured vertices of F: %s" % (d, q, dens, ", ".join("t=%.3f: %.5f" % (t, un[t]) for t in un)), flush=True)
+                for N, seed in ((100000, 5), (1000000, 6), (4000000, 7)):
+                    o = subprocess.run(['nice', '-n', '10', '/tmp/n193aud/mc', str(d), str(q), str(N), str(seed), 'control', '/tmp/n193aud/alpha.txt'], capture_output=True, text=True).stdout.split('\n'); print("   ", o[0], "|", o[1], "|", o[2], flush=True)
+            else:
+                best = (0, 0); x = None
+                for t in np.concatenate([np.linspace(.002, .012, 6), np.linspace(.0125, .0155, 31), np.linspace(.017, .05, 8)]):
+                    x = S.solve(t, x, tol=1e-13); A = S.M(x, t); r = np.abs(np.linalg.eigvals(A)).max(); best = max(best, (r, t))
+                print("d=%d q=%d: spectral radius of M(x(t),t), full matrix, 45 values of t: maximum %.5f at t = %.4f" % (d, q, *best), flush=True)

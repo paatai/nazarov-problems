@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — `targets/reflectionless-square-function` (reflectionless measures for the s-Riesz transform)
 
-Tuesday 22 December 2026, 02:41–(first version 04:45, final below) PT. **Level 1**: only `blind_statements_A.md` was read. `blind_hints_A.md` was not opened.
+Tuesday 22 December 2026, 02:41–04:38 PT (first version 04:11 PT). **Level 1**: only `blind_statements_A.md` was read. `blind_hints_A.md` was not opened.
 Disclosure: at 02:41 PT, in the same command that printed the rules, I listed the target folder; I saw file names only (`audit_hostile_A.md`, `code_A`, `code_audit_A`, `constructor_A.md`, `SKETCH.md`), no contents.
 Sources opened (both quoted in the statements): B. Jaye, F. Nazarov, *Reflectionless measures for Calderón–Zygmund operators I*, arXiv:1409.8556 (the quoted facts (L1)–(L4) checked: Definition 3.4, (3.16), (3.18), (4.1), Lemma 5.2, Lemma 7.1 as quoted, Lemmas 8.2, 8.4); V. Eiderman, F. Nazarov, *On the maximum principle for the Riesz transform*, arXiv:1701.04500 (Lemma 2.2 and the proof of Theorem 2.3). No literature search before the proofs were written.
 
@@ -266,4 +266,16 @@ For x ∈ Q∖𝒢_n take c = c_n, L = L_0: by (B1), (B2) and (10.7) δ(x,1)² �
 
 ## 11. Checks
 
-`code_blind_A/check_theorem4.py` (identity (b), d = 3), `check_4c_d11.py` (phase bounds for d ≤ 11), outputs next to them.
+*Numerical* (`code_blind_A/`, floating point, evidence only; one process each, nice 10): `check_theorem4.py`: identity (b) for d = 3 and (s,κ) = (1.2,1.6), (1.3,1), (1.1,0.4), (1.25,1.45), Gaussian density off centre: both sides agree to 0.1 % or better (the 0.1 % for κ = 1.6 is the truncation of the ξ-integral); sign of β_l on a grid d = 2,…,14, 20, 30, l ≤ 24: positive whenever (P) holds for the pair (s,s'), negative somewhere when it fails (e.g. d = 13, s = 6.06, κ = 0.02). `check_4c_d11.py`, `check_4c_l0.py`: the phase bounds for d ≤ 11.
+*Consistency checks done by hand:* scaling of (8.1), (10.1) and of Lemma 6; both sides of (10.1) for μ = 0; flat k-planes (H^k on a k-plane, s < k, is reflectionless and k-homogeneous about each of its points, but not s-nice at infinity), which explain why σ < k is needed and why (b), (c) of Theorem 2 stop at k.
+
+## 12. Literature (searched 04:40–04:45 PT, after the proofs were written; no copy of this repository was opened)
+
+For non-integer s ∈ (1,d−1) the non-existence of non-zero reflectionless measures, the maximum principle and the Wolff energy characterization are stated as open problems in B. Jaye, F. Nazarov, *Reflectionless measures … II* (arXiv:1507.08329, Question 1.2), B. Jaye, F. Nazarov, M. C. Reguera, X. Tolsa (arXiv:1602.02821, Introduction), B. Jaye, F. Nazarov (arXiv:1604.02014) and Eiderman–Nazarov (arXiv:1701.04500, Conjecture 1.1). Known: 0 < s < 1 (L. Prat, X. Tolsa, arXiv:1502.01483, with the curvature method), d−1 < s < d (Jaye–Nazarov, arXiv:1309.6661), s = d−1 and s ∈ (d−1,d) for the maximum principle. For 0 < s < 1 the role of Theorem 4 is played by the positivity of the symmetrized kernel (curvature); for s > 1 this kernel is negative for degenerate triangles, so a positive identity pairing R^s with R^{s'} is a new device as far as I can tell. I found no source for Theorems 1–5. **NEW AS FAR AS I CAN TELL.** (By Jaye–Nazarov II, Theorem 1 yields a power-type Wolff potential estimate for measures with bounded s-Riesz transform, 1 < s < 4/3, if their reflectionless measures satisfy the growth condition used here; I did not check the details of that implication.)
+
+## 13. Remarks on the statements
+
+* Theorem 4 (c): the case d ≤ 11 is only partly proved here (l = 0 numerically).
+* Theorem 2 (b): g ∈ [s,2k/3) is possible only when s < 2k/3 (that is k = 2, s < 4/3); then the conclusion is Theorem 1. The same holds for g ≥ s in (a).
+* The constant in Theorem 5 (b) depends on the fixed cut-off χ as well.
+* Theorem 3 holds for every s < d−1 for which Theorem 1 holds.

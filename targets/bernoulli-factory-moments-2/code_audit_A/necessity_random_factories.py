@@ -1,24 +1,25 @@
 """Curated by Paata Ivanisvili
 Audit of N186, Section 4: b_n(f;p) <= C M_n(p), M_n = (rho_n + mu_n)/2, for random exact factories.
-A factory decides at the dyadic times n = 1, 2, ..., 2^J, with probabilities d_n(k) and outputs o_n(k) that depend on the number k of heads.
+A factory decides at the dyadic times 1, 2, ..., 2^J, with probabilities d_n(k) and outputs o_n(k) that depend on the number k of heads.
 Exact binomial and hypergeometric laws. b_n is replaced by the error of interpolation at Chebyshev nodes (at most 4 times larger, q = 3).
-Printed: the largest ratio b_n(f;p)/M_n(p) over all n <= 2^(J-1) and all p in the grid, for each kind of rule, J = 6, 8, 10."""
+Printed: the largest ratio b_n(f;p)/M_n(p) over all n <= 2^(J-1) and all p in the grid, for each kind of rule, J = 5, 7, 9."""
 import numpy as np
 from scipy.stats import binom, hypergeom
 from scipy.special import expit
 rng = np.random.default_rng(186)
 q, alpha = 3, 1.0; gamma = 1.6                                             # alpha < gamma < (q+1)/2
-P = np.unique(np.concatenate([expit(np.linspace(-9, 9, 73)), [0.0, 1.0]]))
-nodes = np.cos((2 * np.arange(q + 1) + 1) * np.pi / (2 * q + 2)); fine = np.linspace(-1, 1, 41)
-V = np.vander(nodes, q + 1); F = np.vander(fine, q + 1) @ np.linalg.inv(V)
-theta = lambda x: np.arcsin(np.sqrt(x))
+P = np.concatenate([[0.0], expit(np.linspace(-8, 8, 47)), [1.0]]); v = P * (1 - P)
+nodes = np.cos((2 * np.arange(q + 1) + 1) * np.pi / (2 * q + 2)); fine = np.linspace(-1, 1, 25)
+F = np.vander(fine, q + 1) @ np.linalg.inv(np.vander(nodes, q + 1)); theta = lambda x: np.arcsin(np.sqrt(x))
 
 
 def tables(J):
-    H = []
+    H = [hypergeom.pmf(np.arange(2 ** j + 1)[None], 2 ** (j + 1), np.arange(2 ** (j + 1) + 1)[:, None], 2 ** j) for j in range(J)]
+    pm = lambda x: [binom.pmf(np.arange(2 ** j + 1), 2 ** j, np.asarray(x).ravel()[:, None]).astype(np.float32) for j in range(J + 1)]; E = []
     for j in range(J):
-        n = 2 ** j; k = np.arange(2 * n + 1); i = np.arange(n + 1); H.append(hypergeom.pmf(i[None, :], 2 * n, k[:, None], n))
-    return H
+        D = np.maximum(2.0 ** -j, np.sqrt(v / 2 ** j)); a, b = np.maximum(P - D, 0), np.minimum(P + D, 1)
+        E.append((pm(((a + b) / 2)[:, None] + ((b - a) / 2)[:, None] * nodes), pm(((a + b) / 2)[:, None] + ((b - a) / 2)[:, None] * fine)))
+    return H, E, pm(P)
 
 
 def rule(kind, J, beta):
@@ -35,28 +36,22 @@ def rule(kind, J, beta):
     d[-1] = np.ones(2 ** J + 1); return d, o
 
 
-def run(kind, J, H, beta):
-    d, o = rule(kind, J, beta); before = np.ones(2); R, dec = [], []        # conditional probabilities given the number of heads
+def run(kind, J, tab, beta):
+    H, E, BP = tab; d, o = rule(kind, J, beta); before = np.ones(2); R, dec = [], []      # conditional probabilities given the number of heads
     for j in range(J + 1):
-        dec.append(before * d[j] * o[j]); after = before * (1 - d[j]); R.append(after)
+        dec.append(before * d[j] * o[j]); after = before * (1 - d[j]); R.append(BP[j] @ after)
         if j < J: before = H[j] @ after
-    def f(x):
-        x = np.asarray(x); return sum(binom.pmf(np.arange(2 ** j + 1), 2 ** j, x[..., None]) @ dec[j] for j in range(J + 1))
-    Rn = np.array([binom.pmf(np.arange(2 ** j + 1), 2 ** j, P[:, None]) @ R[j] for j in range(J + 1)])
-    g = 2.0 ** (-gamma * np.arange(J + 1)); worst = 0; v = P * (1 - P); rho, mu = [], []
+    g = 2.0 ** (-gamma * np.arange(J + 1)); worst = 0
     S = np.array([(P ** 2 ** j + (1 - P) ** 2 ** j) * 2.0 ** (-beta * j) for j in range(J + 1)])
     for j in range(J):
-        tail = 2 ** (-gamma * (j + 1))
-        rho = (1 - 2 ** -gamma) * sum(g[i] * Rn[j - i] for i in range(j + 1)) + tail; mu = (1 - 2 ** -gamma) * sum(g[i] * S[j - i] for i in range(j + 1)) + tail
-        n = 2 ** j; D = np.maximum(1 / n, np.sqrt(v / n)); a, b = np.maximum(P - D, 0), np.minimum(P + D, 1)
-        xs = ((a + b) / 2)[:, None] + ((b - a) / 2)[:, None] * nodes; xf = ((a + b) / 2)[:, None] + ((b - a) / 2)[:, None] * fine
-        err = abs(f(xf) - f(xs) @ F.T).max(1); worst = max(worst, (err / ((rho + mu) / 2)).max())
+        rho_mu = (1 - 2 ** -gamma) * sum(g[i] * (R[j - i] + S[j - i]) for i in range(j + 1)) + 2 * 2 ** (-gamma * (j + 1))
+        fs = sum(m @ c for m, c in zip(E[j][0], dec)).reshape(len(P), -1); ff = sum(m @ c for m, c in zip(E[j][1], dec)).reshape(len(P), -1)
+        worst = max(worst, (abs(ff - fs @ F.T).max(1) / (rho_mu / 2)).max())
     return worst
 
 
+TAB = {J: tables(J) for J in (5, 7, 9)}
 for beta in (0.0, alpha):
     for kind in ('tube', 'one-sided', 'sudden', 'loglog', 'random'):
-        out = []
-        for J, reps in ((6, 60), (8, 40), (10, 12)):
-            H = tables(J); out.append(max(run(kind, J, H, beta) for _ in range(reps)))
-        print(f'beta={beta:.0f} {kind:10s} max b_n/M_n for J=6,8,10: ' + '  '.join(f'{x:.3f}' for x in out), flush=True)
+        out = [max(run(kind, J, TAB[J], beta) for _ in range(reps)) for J, reps in ((5, 400), (7, 300), (9, 150))]
+        print(f'beta={beta:.0f} {kind:10s} max b_n/M_n for J=5,7,9: ' + '  '.join(f'{x:.3f}' for x in out), flush=True)

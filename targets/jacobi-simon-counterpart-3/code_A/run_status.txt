@@ -1,0 +1,8 @@
+szego_family 0
+corrected_family 0
+three_wave_formula 0
+normal_form_check 0
+edge_mix 0
+third_order 0
+gaps_periodic 0
+ALLDONE

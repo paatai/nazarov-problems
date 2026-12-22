@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N121, supplement A2 (Theorem 7): if d >= 3 and diam K = 2R(K), i.e. K contains two antipodal points of its circumsphere, then |g-o| < c_d R; the constant c_d is optimal in this class for every d >= 3. No symmetry is assumed. For 3 <= d < 1000 one step is a finite computation in ball arithmetic (code_A2/two_contacts.py, 30 s); for d >= 1000 the proof is by hand up to one inequality in two bounded variables (code_A2/large_d.py). Still open: |g-o| <= c_d R for all K, d >= 3.
+Time: Tue Dec 22 04:37:58 AM PST 2026
+md5 of constructor_A2.md: bffb6d4abbdd7bd8f11ca36fda087281
+md5 of blind_statements_A2.md: 7e16ccb08218201117b1351bfd401736

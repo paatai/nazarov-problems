@@ -10,7 +10,7 @@ Reason: order of the coordinator of 22 December 2026; `targets/hadamard-log-powe
    - Old: `The sharp exponent in the distributional inequality for Rademacher Fourier series`
    - New: `The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps`
    - Running title. Old: `The sharp exponent for Rademacher Fourier series`. New: `The sharp exponent for Rademacher Fourier series and Hadamard gaps`
-2. Version line. Old: `Version 1.1, 22 December 2026`. New: `Version 2.0, 22 December 2026`.
+2. Version line. Old: `Version 1.1, 22 December 2026`. New: `Version 2.0, 22 December 2026`. The layout command `\enlargethispage{3pt}` of version 1.1 is not needed any more.
 3. Abstract, new after "Both results are sharp up to the value of $C$.":
    - `The proof also gives the power $2$, in place of Nazarov's power $10$, for functions on the circle whose Fourier series have Hadamard gaps and for all subsets of the circle of positive measure. For the frequencies $2^k$ this power is optimal, even for arcs.`
    - Key words: `lacunary series` added.

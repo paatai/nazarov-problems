@@ -1,0 +1,135 @@
+Curated by Paata Ivanisvili
+
+Results of the test programs of paper audit 2 (22 December 2026). Evidence only; no proof depends on them.
+
+== t1_exact.py
+(2.1) X'=q      : True
+(2.1) p'=-yH''  : True
+(2.1) third     : True
+(2.2) N_1       : True
+(2.6) d_y N     : True
+bracket Lemma2.5: True
+L.6.1 Sigma odd : True
+L.6.1 Sigma(x,z): True
+xyp+(1-x)(X-tau): True
+varsigma        : True
+sigma_3         : 184/25575 True
+sigma_d formula : True
+numerator       : True
+rho2,3,4        : [True, True, True]
+sigma_d, d=4..9 : [0, 432/49973, 1/80, 2464/175305, 432/29945, 416/29337]
+Remark 8.1      : True
+r' formula      : True
+
+== t2_geom.py
+Lemma 2.3 : S_H(x,tau) against the radial integration in the hyperplane
+ d=3 x=0.186 tau=-0.090  S=3.111707745685  geometry=3.111707745685  rel.diff=2.3e-15
+ d=3 x=0.464 tau=-0.001  S=3.139568852651  geometry=3.139568852651  rel.diff=3.1e-15
+ d=3 x=0.846 tau=-0.055  S=3.119569139446  geometry=3.119569139446  rel.diff=3.4e-15
+ d=4 x=0.313 tau=-0.035  S=4.151278828685  geometry=4.151278828685  rel.diff=9.2e-15
+ d=4 x=0.406 tau=+0.060  S=4.108587054744  geometry=4.108587054744  rel.diff=9.9e-15
+ d=4 x=0.444 tau=+0.090  S=4.147301625974  geometry=4.147301625974  rel.diff=1.0e-14
+ d=5 x=0.521 tau=-0.056  S=4.874064203341  geometry=4.874064203341  rel.diff=6.2e-15
+ d=5 x=0.462 tau=+0.060  S=4.976504348168  geometry=4.976504348168  rel.diff=6.1e-15
+ d=5 x=0.272 tau=+0.043  S=4.893821825209  geometry=4.893821825209  rel.diff=6.7e-15
+ d=6 x=0.151 tau=-0.016  S=5.268174335257  geometry=5.268174335257  rel.diff=1.4e-14
+ d=6 x=0.276 tau=-0.019  S=5.294999597433  geometry=5.294999597433  rel.diff=1.5e-14
+ d=6 x=0.593 tau=-0.079  S=5.197236364316  geometry=5.197236364316  rel.diff=1.4e-14
+(2.5) : dS/dtau, and Lemma 2.5 : dS/dr, against central differences
+ d=3  dS/dtau: -0.0936799799 -0.0936799799    dS/dr: 0.1931032505 0.1931032505
+ d=5  dS/dtau: -0.7186569073 -0.7186569073    dS/dr: 3.4839819712 3.4839819712
+ d=6  dS/dtau: 0.0972843989 0.0972843989    dS/dr: 6.2955866677 6.2955866677
+
+== t3_formula.py
+Lemma 4.2: both sides of (4.6)
+ d=3 x=0.55 y_-=0.7487 y_+=0.7266  left=+0.000028999145 right=+0.000028999145 diff=5.4e-18
+ d=3 x=0.83 y_-=0.9226 y_+=0.9062  left=+0.000112022318 right=+0.000112022318 diff=1.6e-17
+ d=3 x=1.00 y_-=1.0000 y_+=1.0000  left=-0.000000000000 right=-0.000000000000 diff=5.9e-18
+ d=4 x=0.55 y_-=0.7430 y_+=0.7354  left=-0.000003247752 right=-0.000003247752 diff=3.4e-21
+ d=4 x=0.83 y_-=0.9135 y_+=0.9058  left=-0.000033464236 right=-0.000033464236 diff=1.1e-19
+ d=4 x=1.00 y_-=1.0000 y_+=1.0000  left=-0.000000000000 right=+0.000000000000 diff=4.3e-19
+ d=5 x=0.55 y_-=0.7558 y_+=0.7850  left=-0.000000220953 right=-0.000000220953 diff=4.2e-21
+ d=5 x=0.83 y_-=0.9208 y_+=0.9322  left=-0.000000277520 right=-0.000000277520 diff=1.7e-21
+ d=5 x=1.00 y_-=1.0000 y_+=1.0000  left=+0.000000000000 right=+0.000000000000 diff=4.6e-20
+ d=6 x=0.55 y_-=0.7503 y_+=0.7249  left=-0.000000392064 right=-0.000000392064 diff=3.5e-21
+ d=6 x=0.83 y_-=0.9261 y_+=0.8931  left=-0.000014037422 right=-0.000014037422 diff=5.4e-20
+ d=6 x=1.00 y_-=1.0000 y_+=1.0000  left=+0.000000000000 right=-0.000000000000 diff=7.9e-19
+(4.5) and Lemma 4.3 (x=1): k_+ - k_-, kappa_+ - kappa_-
+ d=3 sign +1: k=0.9652116018276 (4.5)=0.9652116018276
+ d=3 sign -1: k=0.7601379305457 (4.5)=0.7601379305457
+ d=3 x=1: k_+=0.626657068658 k_-=0.626657068658; max|k_+(1,t)-k_-(1,t)|=6.2e-14 max|kappa_+-kappa_-|=1.2e-10  (size of kappa 18.77)
+ d=5 sign +1: k=0.3518904803472 (4.5)=0.3518904803472
+ d=5 sign -1: k=0.2420479152818 (4.5)=0.2420479152818
+ d=5 x=1: k_+=0.313328534329 k_-=0.313328534329; max|k_+(1,t)-k_-(1,t)|=3.2e-15 max|kappa_+-kappa_-|=8.8e-10  (size of kappa 21.95)
+ d=6 sign +1: k=0.4432419265333 (4.5)=0.4432419265333
+ d=6 sign -1: k=0.2886910665773 (4.5)=0.2886910665773
+ d=6 x=1: k_+=0.400000000000 k_-=0.400000000000; max|k_+(1,t)-k_-(1,t)|=7.0e-14 max|kappa_+-kappa_-|=4.2e-09  (size of kappa 38.40)
+ d=7 sign +1: k=1.4044983450393 (4.5)=1.4044983450393
+ d=7 sign -1: k=0.4019540314869 (4.5)=0.4019540314869
+ d=7 x=1: k_+=0.626657068658 k_-=0.626657068658; max|k_+(1,t)-k_-(1,t)|=2.4e-14 max|kappa_+-kappa_-|=4.3e-07  (size of kappa 78.84)
+Lemma 6.1: T(z) and nu(z) to first order in eps (difference quotients with eps and -eps)
+ d=3 z=0.50  T': -0.29192758 -0.29192758   nu': -1.75483969 -1.75483969
+ d=3 z=0.80  T': -0.07930725 -0.07930725   nu': +1.24916709 +1.24916709
+ d=3 z=0.93  T': +0.23546211 +0.23546211   nu': +2.54611687 +2.54611687
+ d=4 z=0.50  T': +0.31280413 +0.31280413   nu': +1.79483017 +1.79483017
+ d=4 z=0.80  T': +0.28278707 +0.28278707   nu': +2.68915731 +2.68915731
+ d=4 z=0.93  T': +0.35038555 +0.35038555   nu': +4.31930281 +4.31930281
+ d=5 z=0.50  T': +0.33731716 +0.33731716   nu': +0.89023782 +0.89023782
+ d=5 z=0.80  T': -1.44080418 -1.44080418   nu': -27.51106665 -27.51106665
+ d=5 z=0.93  T': -1.91942172 -1.91942172   nu': -28.11141605 -28.11141607
+ d=6 z=0.50  T': -0.02619069 -0.02619069   nu': -3.56819134 -3.56819134
+ d=6 z=0.80  T': -1.37200463 -1.37200463   nu': -25.14439992 -25.14439992
+ d=6 z=0.93  T': -1.36204100 -1.36204100   nu': -21.05547745 -21.05547746
+
+== t4_chain.py, d=3:  G0=0.004 SCALE=0.002 QS=1,60,-60,60,-60,60 python3 t4_chain.py 3 5e-4 0.75
+(the first direction is so close to y0 that both parts are of the size of the rounding errors)
+d=3 eps=0.0005 y0=0.75 sigma=1.86934
+mu, lambda = [0.00017934 0.00068597]  residual [-2.886579864025407e-11, -2.3574475704890574e-09]   min p,q = 0.9786410713746169 0.8878597607295868  max = 1.021358928625383 1.1121402392704132
+E: 0.750:-0.000e+00 0.752:2.366e-20 0.754:1.160e-16 0.755:1.393e-12 0.756:5.393e-10 0.757:1.254e-07 0.758:3.801e-06 0.760:8.338e-05 0.762:5.690e-04 0.765:3.225e-03 0.768:9.524e-03 0.772:2.560e-02 0.776:4.802e-02 0.781:8.
+eta: max 53.52358465847711  eta near y0: [ 2.75416831e-12  2.94201541e-13 -1.22135830e-13  8.95049304e-14
+ -7.93197502e-14  7.75656681e-14 -8.10153073e-14  8.91918452e-14]
+directions: x=1-<u,e>^2 ; the two parts of dM (upper and lower end) and their sum ; M(K_{r eta})-M(K_0) for r=r0, r0/2
+ x=0.5685  parts -1.015407e-16 +1.141409e-16 sum/part +1.2e-01   dM/|one part|: +1.01e+12 +2.02e+12  ratio of the two dM 1.00
+ x=0.5736  parts -2.912363e-07 +2.912363e-07 sum/part -3.4e-13   dM/|one part|: -1.02e-03 -5.30e-04  ratio of the two dM 3.85
+ x=0.5814  parts -6.672753e-04 +6.672753e-04 sum/part +5.6e-12   dM/|one part|: -7.81e-02 -3.89e-02  ratio of the two dM 4.01
+ x=0.5993  parts -3.644777e-02 +3.644777e-02 sum/part -3.2e-12   dM/|one part|: -6.29e-02 -3.15e-02  ratio of the two dM 4.00
+ x=0.6246  parts -1.389361e-01 +1.389361e-01 sum/part -8.9e-13   dM/|one part|: -1.44e-02 -7.18e-03  ratio of the two dM 4.00
+ x=0.6840  parts -3.457569e-01 +3.457569e-01 sum/part -1.0e-13   dM/|one part|: -2.73e-03 -1.36e-03  ratio of the two dM 4.00
+ x=0.7807  parts -5.792284e-01 +5.792284e-01 sum/part -4.7e-13   dM/|one part|: -7.71e-04 -3.85e-04  ratio of the two dM 4.00
+min p, min q of K_{r eta}: 0.9786233337779178 0.8878597607295868
+projections of K_{r eta} and K_1 (from the support functions, d=3): +0.0e+00 +0.0e+00 +4.4e-16 +2.7e-15 +2.6e-14 -2.5e-13
+sup-distance of the profiles: 5.906235642894053e-05  min p,q of K_{r eta}: 0.9786233337779178 0.8878597607295868
+
+== t4_chain.py, d=5:  SCALE=0.02 QS=1,-13.05,60,-60,60,-60 python3 t4_chain.py 5 5e-4 0.75
+(the same remark for the first three directions)
+d=5 eps=0.0005 y0=0.75 sigma=0.68442
+mu, lambda = [3.13590690e-05 8.09593927e-05]  residual [-1.1102230246251565e-12, -7.549516567451064e-12]   min p,q = 0.9977031259222904 0.9405180624356162  max = 1.0022968740777096 1.059481937564384
+E: 0.750:-0.000e+00 0.756:2.105e-31 0.762:1.083e-27 0.765:7.446e-24 0.767:5.596e-21 0.771:8.457e-18 0.775:2.524e-15 0.781:1.805e-12 0.787:3.663e-10 0.795:1.666e-07 0.803:1.429e-05 0.815:7.389e-04 0.827:6.113e-03 0.844:3.
+eta: max 495.06494903982195  eta near y0: [-2.62933998e-20 -9.57813700e-21  2.03189576e-21 -9.37586501e-22
+  5.92426070e-22 -4.56270522e-22  4.10629582e-22 -4.26032099e-22]
+directions: x=1-<u,e>^2 ; the two parts of dM (upper and lower end) and their sum ; M(K_{r eta})-M(K_0) for r=r0, r0/2
+ x=0.5806  parts +6.393433e-28 -6.413527e-28 sum/part -3.1e-03   dM/|one part|: +0.00e+00 +0.00e+00  ratio of the two dM 0.00
+ x=0.5895  parts -4.579393e-21 +4.579392e-21 sum/part -3.7e-07   dM/|one part|: -2.25e+08 -4.50e+08  ratio of the two dM 1.00
+ x=0.6043  parts -1.289939e-14 +1.289939e-14 sum/part +3.4e-09   dM/|one part|: -1.64e+02 +0.00e+00  ratio of the two dM 0.00
+ x=0.6288  parts -1.750977e-08 +1.750977e-08 sum/part -2.2e-09   dM/|one part|: -6.91e-04 -3.77e-04  ratio of the two dM 3.67
+ x=0.6685  parts -4.670634e-04 +4.670634e-04 sum/part +1.8e-11   dM/|one part|: -2.04e-01 -1.01e-01  ratio of the two dM 4.03
+ x=0.7311  parts -2.109693e-02 +2.109693e-02 sum/part +7.0e-12   dM/|one part|: -6.32e-02 -3.16e-02  ratio of the two dM 4.00
+ x=0.8269  parts -1.146578e-01 +1.146578e-01 sum/part +9.7e-12   dM/|one part|: -1.38e-02 -6.89e-03  ratio of the two dM 4.00
+min p, min q of K_{r eta}: 0.9950892522081657 0.8636521874683672
+
+== t5_zero.py
+sigma_3 = 0.007194525904205218 0.0071945259042033236  beta-bar'(1) = 0.0071945259042032195
+kappa(r,r)+m k'(r) at r=.8: 0.0
+Picard steps 19 last change 1.6653345369377348e-15  g(1) ~ 0.030003222502981708
+Lambda at r-w0 = [('0.0002', '2.052e-22'), ('0.0003', '3.570e-17'), ('0.0004', '2.083e-13'), ('0.0006', '1.084e-10'), ('0.0009', '1.008e-08'), ('0.0012', '2.745e-07'), ('0.0017', '3.113e-06'), ('0.0024', '1.887e-05'), ('
+residual of the equation before (8.3): ['8.7e-16', '5.6e-15', '5.4e-14', '-2.4e-14', '-8.9e-13']  size of the first term: ['5.2e-05', '2.9e-04', '1.3e-03', '1.4e-02', '7.9e-02']
+psi: max 0.04302203003396547  psi(w0+): 2.1333732775188827e-20
+ r=1-<u,e>^2=0.505  B(a,b)(u)=+2.06e-14   int|d_u a d_u b|=5.841e-02  int d_u b=+4.285e-01
+ r=1-<u,e>^2=0.510  B(a,b)(u)=+6.92e-14   int|d_u a d_u b|=7.256e-02  int d_u b=+5.326e-01
+ r=1-<u,e>^2=0.520  B(a,b)(u)=+5.47e-14   int|d_u a d_u b|=6.067e-02  int d_u b=+4.458e-01
+ r=1-<u,e>^2=0.550  B(a,b)(u)=-3.78e-12   int|d_u a d_u b|=3.836e-02  int d_u b=+2.833e-01
+ r=1-<u,e>^2=0.600  B(a,b)(u)=-4.90e-11   int|d_u a d_u b|=2.528e-02  int d_u b=+1.908e-01
+ r=1-<u,e>^2=0.700  B(a,b)(u)=-1.14e-10   int|d_u a d_u b|=1.293e-02  int d_u b=+1.158e-01
+ r=1-<u,e>^2=0.800  B(a,b)(u)=+7.42e-11   int|d_u a d_u b|=1.095e-02  int d_u b=+7.052e-02
+ r=1-<u,e>^2=0.900  B(a,b)(u)=-1.17e-10   int|d_u a d_u b|=1.044e-02  int d_u b=+3.351e-02
+ r=1-<u,e>^2=0.970  B(a,b)(u)=+6.82e-11   int|d_u a d_u b|=5.063e-03  int d_u b=+9.813e-03

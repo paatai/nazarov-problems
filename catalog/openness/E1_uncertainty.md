@@ -129,6 +129,7 @@
   - The author's preprint page (web-archive snapshot) and the source of the 1995 preprint were read.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the known method gives exponent β = 2+ε in C(E) ≤ exp(B/μ(E)^β), while log-integrability needs β < 1;
   suggested angle=exploit Zygmund's condition through |f|² − ‖f‖²₂ (spectrum in DΛ with bounded multiplicity), as in the preprint, aiming first at β < 2 (P005-Q4).
+- 2026-12-22: status unchanged. For Hadamard gaps the power 10 in C(E) ≤ exp{B log^{10}(2/μ(E))} can be replaced by 2, for every measurable E and with a constant that depends only on the ratio of the gaps; for the spectrum {2^k} the power 2 is optimal, even for arcs (this project: `targets/hadamard-log-power/AUDIT.md`; `paper/rademacher-fourier-exponent-two`, version 2.0, Theorem 3; sheet N080). Hence ∫|log|f||^p ≤ (Cp)^{2p} for ‖f‖_2 = 1 and p ≥ 1.
 
 ### P004-Q5: Sharp constant in Turán's lemma
 - Statement: Determine the optimal absolute constant A (at least lim sup_{n→∞} of the optimal A_n) in sup_I|p| ≤ (A|I|/|J|)^{n−1} sup_J|p| for p(t) = Σ_{k=1}^n c_k e^{iλ_k t}, λ_k ∈ ℝ, and intervals J ⊂ I (and for measurable E ⊂ I in place of J). Is A = 4, the Remez–Chebyshev value for algebraic polynomials, enough?
@@ -247,6 +248,7 @@
   suggested angle=look for better lower-bound examples using non-arc sets E adapted to a random Zygmund spectrum (pushing β* above 1 may be easier than lowering 2).
 - 2026-12-22: status unchanged (STILL OPEN in the literature; partial results of this project on the sheet N133). Reference added: O. Kovrizhkin, J. Math. Anal. Appl. 288 (2003), 606–633, Lemma 1, has the exponent 2 with a logarithm in place of ε. This project: log C(E,Λ) ≤ C·R(Λ)²/μ(E)² with an absolute constant, so the exponent 2 holds without loss, and 4/p in place of 4/p+ε when DΛ ∈ Λ(p) (sheet N133, "The power 2 without loss"; `targets/hadamard-log-power/second_check_proposition_B.md`). β* ∈ [1,2] is unchanged.
 - 2026-12-22: status unchanged (STILL OPEN in the literature; partial results of this project on the sheet N133). Sharper for two classes, with an absolute constant C: log C(E,Λ) ≤ C·(R(Λ)/μ(E))·log(2K) for unions of at most K arcs, and log C(E,Λ) ≤ C·(R(Λ)/μ(E))·log(2N) for every measurable E if Λ lies in an interval of length N (sheet N133, "Unions of arcs and bounded spectra"; `targets/zygmund-special-classes/AUDIT.md`). If the factor log(2K) can be dropped for all K, then β* = 1.
+- 2026-12-22: status unchanged. In the list of subclasses, log^{10}(2/μ(E)) for Hadamard gaps is now log^2(2/μ(E)), for every measurable E (this project: `targets/hadamard-log-power/AUDIT.md`; `paper/rademacher-fourier-exponent-two`, version 2.0, Theorem 3; sheet N080).
 
 ### P005-Q5: Semi-one-sided uniqueness without the logarithmic factor
 - Statement: Is there an absolute C with the following property? If Φ majorizes |f| in distribution on ℝ, Ψ majorizes |f̂| in distribution on ℝ_−, and liminf_{a,b→∞} e^{Cab}(∫_a^∞Φ² + ∫_b^∞Ψ²) = 0, then f ≡ 0. (P005 Theorem 2.4 has e^{97ab log ab}.)
