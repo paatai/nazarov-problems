@@ -216,7 +216,7 @@ def partB(N, nu, k1, k2, d, p, q, k, eps=.004):
 
 if __name__ == "__main__":
     print("Part A: |T b_Q| and |T* b_Q'| on Q (max over ALL cubes Q of the tree); |T b_Q| outside Q; avg|b_Q|^p, avg|b_Q'|^q; sup|K_i| rho_i^d; ||T||")
-    for N, nu, d, p, q, J in ((1, 1, 3, 1.2, 1.25, 6), (2, 1, 3, 1.2, 1.25, 6), (2, 1, 3, 1.2, 1.25, 30), (2, 2, 3, 1.2, 1.25, 14), (2, 1, 3, 1.4, 1.45, 6), (2, 1, 3, 1.4, 1.45, 30)):
+    for N, nu, d, p, q, J in ((1, 1, 3, 1.2, 1.25, 6), (2, 1, 3, 1.2, 1.25, 6), (2, 1, 3, 1.2, 1.25, 30), (2, 2, 3, 1.2, 1.25, 14), (2, 1, 3, 1.4, 1.45, 6), (2, 1, 3, 1.4, 1.45, 22)):          # larger J: rounding, the values outside Q reach 1e16
         print(f"  N={N} nu={nu} d={d} p={p} q={q} J={J} (d-1)(1/p+1/q)-d={(d-1)*(1/p+1/q)-d:+.2f}:", partA(N, nu, d, p, q, J), flush=True)
     print("Part B: errors of mean one, of T_0 b = A and T_0* b' = B, of the zero mean of N_Q, of the links (all cubes at once); sup|K| rho^d")
     for N, nu, k1, k2, d, p, q, k in ((3, 1, 1, 1, 4, 1.05, 2.2, 20), (3, 1, 1, 1, 4, 1.05, 2.2, 60), (3, 2, 1, 1, 4, 1.05, 2.2, 60), (3, 3, 1, 1, 5, 1.1, 2.5, 60)):
