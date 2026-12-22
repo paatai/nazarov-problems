@@ -1,7 +1,0 @@
-4 word pairs, no violation
-configurations with positive weight: 62277082; odd chosen terms: 359208951; singletons tested: 878236328; shifts tested: 148129439; class sums: 2666
-largest |D_h(T) - 2*sum of odd terms| = 8.33e-17; largest |class sum| / bound of Lemma 4.11 = 0.008
-
-real	2m28.344s
-user	0m51.514s
-sys	0m0.016s

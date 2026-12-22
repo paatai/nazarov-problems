@@ -1,0 +1,10 @@
+c =  6.0 lmax =  40: determinant changes sign at w = 0.6092   (pole conditions: 0.6087);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0055 +0.0159
+c =  6.0 lmax =  60: determinant changes sign at w = 0.6086   (pole conditions: 0.6087);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0055 +0.0159
+c =  6.0 lmax =  80: determinant changes sign at w = 0.6087   (pole conditions: 0.6087);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0055 +0.0159
+c =  6.0 lmax = 120: determinant changes sign at w = 0.6087   (pole conditions: 0.6087);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0055 +0.0159
+c =  6.0 lmax = 160: determinant changes sign at w = 0.6087   (pole conditions: 0.6087);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0055 +0.0159
+c = 12.0 lmax =  40: determinant changes sign at w = 0.8593   (pole conditions: 0.8587);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0044 +0.0027
+c = 12.0 lmax =  60: determinant changes sign at w = 0.8590   (pole conditions: 0.8587);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0044 +0.0027
+c = 12.0 lmax =  80: determinant changes sign at w = 0.8587   (pole conditions: 0.8587);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0044 +0.0027
+c = 12.0 lmax = 120: determinant changes sign at w = 0.8587   (pole conditions: 0.8587);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0044 +0.0027
+c = 12.0 lmax = 160: determinant changes sign at w = 0.8587   (pole conditions: 0.8587);  sign(det)*smallest singular value at w = 0.4, 1.1: -0.0044 +0.0027

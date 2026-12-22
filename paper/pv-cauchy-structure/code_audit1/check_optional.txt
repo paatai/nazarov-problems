@@ -1,0 +1,3 @@
+E = [(-1, 1)]: mass error 4.0e-14, min masses of rho_1, rho_2: 2.000, 2.000, left 7.6371897073, right 7.6371897073, difference 3.0e-13
+E = [(-1, 0), (0.5, 2)]: mass error 1.2e-13, min masses of rho_1, rho_2: 0.250, 0.500, left 19.6325537468, right 19.6325537468, difference 2.8e-12
+E = [(-2, -1), (-0.9, 0.2), (0.3, 0.9), (1.0, 1.1)]: mass error -1.5e-13, min masses of rho_1, rho_2: 0.054, 0.004, left 23.9268903098, right 23.9268903098, difference -1.4e-12

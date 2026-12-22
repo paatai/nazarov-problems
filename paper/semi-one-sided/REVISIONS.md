@@ -2,6 +2,47 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/semi-one-sided
 
+## Version 4, final (22 December 2026, 06:29 PT)
+
+Basis: version 3 (`main.tex` md5 `98609c2c1706de8f09e42bdac34c0dfc`; now in `version_3/`). New `main.tex` md5 `8fa5288ac0c72b190b266bdc13015100`, 32 pages, 29 references.
+Reason: the results of `targets/semi-one-sided-4/`: the lemma to which the question was reduced holds, with no dependence on the number of terms, when the distances of the low
+coefficients grow at least geometrically and the measure of the small set is close to 1. This gives a new case of the question and a uniqueness theorem on the circle.
+The question itself stays open.
+
+### New against version 3
+| Place | Change |
+|---|---|
+| Abstract, Sections 1.3–1.6 | Theorems H and I, Corollary H.1; what remains open; the idea of the proof of Theorem H; credits: Douglas–Shapiro–Shields, H. S. Shapiro and Jöricke for the rotation argument (before: Kozma–Olevskii only), prediction theory (Bondon, Pourahmadi, Nakazi), Zygmund, Anderson–Clunie, Abakumov and Aleksandrov for Corollary H.1 |
+| Section 8 (list, heuristic), Section 9.4, Remark 10.4(d), Section 13 (summary, question (1)) | cases covered by Theorem H; the head {N − ⌊(3/2)^j⌋} is open only for ½ ≤ \|F\| ≤ ¾ |
+| Section 11 (new) | the dual extremal problem, Propositions 11.2 and 11.4, Theorem H, Corollary H.1 for every set of positive measure |
+| Section 12 (new) | Theorem I; Remark 12.1: what is missing for spectral sets with longer intervals |
+| Section 13 | before: Section 11 |
+| Bibliography | 13 new entries |
+
+Theorem numbers, statements, proofs and constants of Sections 1–10 are unchanged, except for the changes listed above.
+
+### From the audited draft to the final version
+Draft: `main_v4.tex`, md5 `8851d1101d89e3d1a9410813d02a705a`. A = `AUDIT_paper_v4_1.md` (points 1–7, optional O1–O3), B = `AUDIT_paper_v4_2.md` (F1–F3). Line numbers: `main_v4.tex`.
+
+| Place | Line | Points | Change |
+|---|---|---|---|
+| Abstract | 63 | A5, O3 | The ratio is called η, as in the paper. The uniqueness theorem on the circle is stated for every set of positive measure. |
+| § 1.3, after Theorem H | 255 | O2 | For the head {N − ⌊(3/2)^j⌋}, \|F\| > ¾ is enough. |
+| Corollary H.1 and the text after it | 274, 277 | O3 | Every set of positive measure; before: measure > R(η)/(R(η)+1), and the general statement was Proposition 11.6. |
+| § 1.5, rotations | 291 | A2 | H. S. Shapiro, as quoted by Douglas, Shapiro and Shields. |
+| § 1.5, prediction | 293 | A1 | The formula for the error variance goes back to Pourahmadi. |
+| § 1.5, Corollary H.1 | 295 | O3 | References to Proposition 11.6 removed. |
+| § 9.4, Remark 10.4(d), § 13 (1) | 909, 1000, 1223 | O2, A4 | ¾ instead of ⅘. Question (1): it remains to treat heads that occupy many scales and have several terms in at least one of them. |
+| Remark 11.3 | 1064 | A1, F3 | "mean square error" (before: "error"); formula of Pourahmadi and Bondon, stated for real processes. |
+| § 11.2, example ⌊(3/2)^j⌋ | 1097 | O2 | New bound √2(1 + log(1/ρ))ρ^(4ν−3) with proof; then "Theorem H gives" for the head {N − 2^j}. |
+| §§ 11.2, 11.3 | 1099–1151 | O3 | First proof of Corollary H.1 for large sets, second proof for all sets; Proposition 11.6 is no longer a separate statement. |
+| Lemma 11.5, (11.7), Step 2 | 1115, 1129, 1153, 1156 | F1 | Y_* instead of Y_0, which also denoted log(1/τ_0). |
+| Theorem I, Step 2 | 1184 | A6 | The numbers k_j, ω, L, N, h depend on the index k of a_k, Λ_k. |
+| Remark 12.1(c) | 1214 | A3, A7, F2, O1 | Self-contained proof, no near block, condition #B_i ≤ ω(min B_i); the theorem of Arutyunyan only as a remark. |
+| References | 1246 | A3 | [Ar]. |
+
+The optional items were checked completely before they were used (`SECOND_CHECK_optional.md`). Deviations from the wording of the audits: see `STATUS.md`.
+
 ## Version 3, final (22 December 2026, 00:13 PT)
 
 Answers the two paper audits of draft 1 (`AUDIT_paper_1_v3.md`, points F1–F7; `AUDIT_paper_2_v3.md`, points 1–7). Draft 1: `main.tex` md5

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 of `paper/exponential-polynomial-zeros/main.tex`
 
-Audited version: draft 1, 399 lines, md5 cc387a94b7eb6a11a18986758c6b3dd8 (the version named in STATUS.md; the md5 27318d9e… of the task message was an earlier state of the same morning). Started 05:51 PT, first complete version 06:25 PT, final version: see the last line. Not opened: the report and the files of audit 2, every `blind_*` file of the target.
+Audited version: draft 1, 399 lines, md5 cc387a94b7eb6a11a18986758c6b3dd8 (the version named in STATUS.md; the md5 27318d9e… of the task message was an earlier state of the same morning). Started 05:51 PT, first complete version 06:16 PT, final version 06:31 PT. Not opened: the report and the files of audit 2, every `blind_*` file of the target.
 
 ---
 
@@ -36,7 +36,7 @@ Audited version: draft 1, 399 lines, md5 cc387a94b7eb6a11a18986758c6b3dd8 (the v
 | m4 | 1.3, Pólya | exact place missing | p. 287 added (I read the original, see Section 5) |
 | m5 | 1.4 | "of order n" is not defined for functions with multiple frequencies | definition added |
 | m6 | 1.4 | 2(n−1) + (4/π)Δr for discs is stated by Voorhoeve himself, as Corollary 3.1 (p. 285), not only a consequence of his Theorem 3. The same page quotes Waldschmidt's bound. | references corrected |
-| m7 | 1.4 and 4.1 | the bound n−1 for Δr ≤ 0.3358 is proved in [ESZ, Theorem 5.8] for sums of n exponentials, not for all p ∈ V_Q | "for sums of n exponentials", theorem number |
+| m7 | 1.4 and 4.1 | the bound n−1 for Δr ≤ 0.3358 is proved in [ESZ, Theorem 5.8] for sums of n exponentials, not for all p ∈ V_Q; the same for the distance n/40 in [ESZ, Theorem 6.3] | "for sums of n exponentials", theorem number; "such a sum" |
 | m8 | 1.4, comparison of constants | the bound of Khovanskii and Yakovenko is missing: (8/π)(√n+1) ≤ 3500 for n ≤ 1.88·10⁶ | "and the bound of Khovanskii and Yakovenko is better if n ≤ 1.8·10⁶" |
 | m9 | 1.5 | the divided difference is 1/N! times an average of p^{(N)}, and the factorial matters below. Also: divided differences and Hermite's formula were used for zero counts of solutions of linear equations by London and Schwarz (Trans. Amer. Math. Soc. 135 (1969), §3) | factor added; one sentence and one reference |
 | m10 | Remark 4.4 | "which it calls open": the current version of [ESZ] has a note on its first page that refers to this paper | wording |
@@ -74,7 +74,7 @@ One more small addition in `fixes.diff`: in the proof of Lemma 2.4 the term (m�
 | **Remark 4.1** | yes | not covered twice; (K−1)/log K → 1 |
 | Remark 4.2 | yes | M ≤ (2e(R+r)/r)^{n−1}e^{Δ(R+r)}m and the Blaschke factor 2rR/(R²+r²) are the ones of the source; the quotient of the logarithms is larger than 1 because (K²+1)/(2K) < K < 2e(K+1) |
 | "Δr ≥ n/1500" in Section 1.4 | yes | Tijdeman's bound is better from Δr = (n−1)/1748 on |
-| **Section 4.1**, matrix integral ⇒ at most n−1 zeros for r ≤ εn | yes | not covered twice. A = diag(z_j)/(εn), B = Λ, ζ = iε (up to the factor i in the frequencies); the criterion [ESZ, Theorem 4.3] has the same integral. For multiple frequencies the criterion holds by continuity. |
+| **Section 4.1**, matrix integral ⇒ at most n−1 zeros for r ≤ εn | yes | not covered twice. A = diag(z_j)/(εn), B = Λ, ζ = iε (up to the factor i in the frequencies); the criterion [ESZ, Theorem 4.3] has the same integral. For multiple frequencies one approximates and uses the theorem of Hurwitz, with a slightly smaller ε. |
 
 ---
 
@@ -115,7 +115,7 @@ Multiple zeros are repeated nodes in the formulas of Newton and Hermite–Genocc
 | Khovanskii–Yakovenko 1996 | scan | Theorem 2, Lemma 4 with corollary, quotation of §3.4: exact, except "bounded" (m2) |
 | Hayman 1973, Theorem 7 | text | exact |
 | Brudnyi 2001, Theorem 1.2, Remark 1.4 | text | exact |
-| Pólya 1920 | **original** (digital copy of the Bavarian Academy), pp. 285–290 | the statement is Section 2, p. 287: "Die Anzahl derjenigen Nullstellen …, die sich der zur besagten Seite senkrechten Richtung anschließen und einen absoluten Betrag unterhalb r haben, ist asymptotisch rs/2π bis auf einen Fehler, der durch lg r dividiert beschränkt bleibt". So item 4 of STATUS.md ("original not seen") can be changed. Pólya only sketches the proof; a survey (Heittokangas–Wen, arXiv:2202.01574, Theorem 2.5) names Dickson for a full proof with O(1). |
+| Pólya 1920 | **original** (digital copy of the Bavarian Academy), pp. 285–290 | the statement is Section 2, p. 287: "Die Anzahl derjenigen Nullstellen …, die sich der zur besagten Seite senkrechten Richtung anschließen und einen absoluten Betrag unterhalb r haben, ist asymptotisch rs/2π bis auf einen Fehler, der durch lg r dividiert beschränkt bleibt". So item 4 of STATUS.md ("original not seen") can be changed. Pólya only sketches the proof; a survey (J. Heittokangas, K. Ishizaki, K. Tohge, Z.-T. Wen, arXiv:2202.01574, Theorem 2.5) states the same theorem and names Dickson for a full proof with O(1). |
 | Friedland 2026, Lemma B.1 | text | exact |
 | Novak 2022 | text | Theorem 1.2 states the non-vanishing; Theorem 4.9 covers orders d ≤ N; §4.7 begins "It remains to extend Theorem 4.9 into the unstable critical range, N < d ≤ tN²" and "The basic mechanism is easy to describe", and treats d = N+1, m = 0. The description in Section 4.1 of the paper is fair and exact. |
 | Friedland–Yomdin 2013 (arXiv:1107.0039) | text | uses Nazarov's 4m + 7λr; nothing on Problem 1 |
@@ -124,13 +124,13 @@ Multiple zeros are repeated nodes in the formulas of Newton and Hermite–Genocc
 
 **The thesis of Voorhoeve (1977)** is the only source that could contain more and is not accessible. There is new evidence that it does not: Tijdeman, who was the advisor, writes in his review of Turán's book (Bull. Amer. Math. Soc. 14 (1986), 318–322) that he had proved 3n + 4RΩ and that Voorhoeve, with a reference to the thesis, "obtained in a completely different way the upper bound 2n + 4RΩ/π". (I read this in a text extract, in which the formula is damaged by the recognition; it agrees with Corollary 3.1 of the paper of 1976.)
 
-**Search for the bound (n−1) + O(Δr):** arXiv (11 queries), web (9), and the works above. One automatic summary claimed that the question on the Chebyshev excess had been answered in the survey of 2023 and in the preprint of Friedland; both texts contain no such statement (Friedland has C(n+Δr)). Nothing found. The bibliography agrees with Crossref (van der Poorten: with the table of contents of the volume).
+**Search for the bound (n−1) + O(Δr):** arXiv (11 queries), web (about a dozen, one in Russian), the works above, the titles of the works since 2015 that cite Tijdeman 1971 (29) and Voorhoeve 1976 (12), and Hayman's list of research problems (arXiv:1809.07200; Problems 2.28 and 2.29 of Turán are related, but do not ask this). The list of works citing Khovanskii–Yakovenko 1996 was not available today. One automatic summary claimed that the question on the Chebyshev excess had been answered in the survey of 2023 and in the preprint of Friedland; both texts contain no such statement (Friedland has C(n+Δr)). Nothing found. The bibliography agrees with Crossref (van der Poorten: with the table of contents of the volume).
 
 ---
 
 # 6. Numerics (`code_audit1/checks.py`, output `checks.txt`)
 
-Not used in the verdict. (1) The constants of Steps 1 and 2. (2) Identity (2.1) with multiple frequencies and points, relative error below 10^{−72}. (3) The n zeros of Σ_k e^{ω^k z} for n = 2,…,300: modulus 1.5708, 1.8498, 2.2214, 2.6073, …, 111.76. (4) The functions g_b of `optional.diff`. (5) The number of zeros of Σ_k e^{ω^k z} for large r against (n/π)·sin(π/n)·r. In a separate run the chain "product ≤ bound of Lemma 2.5 ≤ bound of the step" was tested in 25 cases for both steps; it holds in each.
+Not used in the verdict. (1) The constants of Steps 1 and 2. (2) Identity (2.1) with multiple frequencies and points, relative error below 10^{−72}. (3) The n zeros of Σ_k e^{ω^k z} for n = 2,…,300: modulus 1.5708, 1.8498, 2.2214, 2.6073, …, 111.76. (4) The functions g_b of `optional.diff`. (5) The number of zeros of Σ_k e^{ω^k z} for large r against (n/π)·sin(π/n)·r. `chain.py` (output `chain.txt`) tests the chain "product ≤ bound of Lemma 2.5 ≤ bound of the step" and the bound for log S in 25 cases of Steps 1 and 2 (frequencies and zeros in discs, on circles, at two points, on segments); it holds in each.
 
 ---
 
@@ -148,4 +148,4 @@ Not used in the verdict. (1) The constants of Steps 1 and 2. (2) Identity (2.1) 
 - The abstract claims nothing beyond the theorems.
 - STATUS.md: the numbers are right; item 4 can be changed (Pólya).
 
-Last line: first version, 06:25 PT, 22 December 2026.
+Final version 06:31 PT, 22 December 2026. md5 of `fixes.diff`: b537b5d351c84cbd10c453eeaaa37dd2; of `optional.diff`: 52bd3358f06a12c536524db2733c58c2.

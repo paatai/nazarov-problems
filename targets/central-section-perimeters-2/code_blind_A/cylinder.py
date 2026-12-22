@@ -3,7 +3,7 @@
 Null solutions f^(0)=1+O(z^4), f^(1)=z^2+O(z^4); fhat_1=f^(1)+c f^(0) with int fhat_1=0.  Prints moments and the predicted slope
 c_g = -(1/2) m_0^2 M_2 int_0^oo g'' fhat_1 of N^10 det W(t), g=bump(a,b).  Evidence only."""
 import numpy as np, sys
-from wmatrix import bump, nodes, XG, WG
+from common import bump, nodes, XG, WG
 
 
 def null_cyl(z):

@@ -1,0 +1,4 @@
+L = R + (1-f)(3/2-3u_0): True
+case u_0<1/2: True ; 1/4+sqrt2/2-1 = -0.0429
+range of B: [-1.707, 5.050]
+largest value of f u_0 - 1 + B' over random and optimized states: -4.38e-06 (proved: <= 0, with 0 at u=1, f=1)

@@ -156,7 +156,7 @@ This proves the following corollary.
 Let $\varphi\colon\mathbb N\to[0,\infty)$ with $\varphi(n)=o(n)$. Then Problem~Q holds on the class of pairs with $\Lambda(P)|E|^2\le\varphi(n)$, with $B(x)=Cx^{1/6}$ and an absolute constant $C$.
 \end{corollary}
 
-In \cite[Corollary~3.2]{Iv1} the condition is $\Lambda(P)|E|\le\varphi(n)$. We did not try to find the best exponents in \eqref{eq:intervals} and \eqref{eq:spread}.
+In \cite[Corollary~3.2]{Iv1} the condition is $\Lambda(P)|E|\le\varphi(n)$. Remark~\ref{rem:better} gives better exponents in \eqref{eq:spread}; we did not try to find the best exponents in \eqref{eq:intervals} and \eqref{eq:spread}.
 
 Finally, Theorems~\ref{thm:nbhd} and~\ref{thm:spread} restrict the exceptional sets in a family of counterexamples. If Problem~Q has a negative answer, then there are $c_0\in(0,1]$, numbers $n_\nu\to\infty$, sums $P_\nu\in\cE_{n_\nu}$ and measurable sets $E_\nu\subset I$ with $0<|E_\nu|\to0$ such that $\nrm{P_\nu}I>e^{c_0n_\nu}\nrm{P_\nu}{I\setminus E_\nu}$ for all $\nu$, and conversely; see \cite[Lemma~1.1]{Iv1}. We call such a sequence a \emph{family of counterexamples with rate $c_0$}. The following theorem applies to all but finitely many of its members.
 
@@ -186,9 +186,11 @@ As far as we know, Theorems~\ref{thm:nbhd}, \ref{thm:spread} and~\ref{thm:constr
 \subsection{The ideas of the proofs}\label{sec:ideas}
 \emph{The ends.} By Hal\'asz's theorem, the maximum of $|P|$ over $I$ exceeds its maximum over $[r,1-r]$ by at most the factor $30n^2e^{6\sqrt{2r}\,n}$. So we may look at a point $s\in[r,1-r]$, which is the centre of a window $[s-w,s+w]\subset I$ of radius $w\le r$.
 
-\emph{Windows.} The lattice inequality (Proposition~\ref{prop:lattice}) bounds the value of a sum $f$ at $0$ by its values at the points $\pm k/N$, $1\le k\le N$, where $N\ge8n$. One may leave out the values at the indices $k$ in any set $J$, at the cost of a factor $e^{C\#J}$, except that the $8n-2$ largest indices have to be used. We apply it to $x\mapsto P(s+w\sigma x)$ with $w\in[\frac r2,r]$, a random $\sigma\in[\frac34,1]$ and $N\approx16nr/\delta$. The expected number of indices $k$ for which $s+w\sigma k/N$ or $s-w\sigma k/N$ lies in $E$ is $O(N|E|/w+1)=O(n|E|/\delta+1)$. The $8n-2$ largest indices belong to points whose distance from the ends of $[s-w\sigma,s+w\sigma]$ is at most $8nw/N\le\frac\delta2$. As $\sigma$ varies, these points sweep the outer part of the window; so they avoid $E$ with probability at least $\frac34$ if $E_\delta$ fills only a small fraction of the outer part, and an average over $w$ gives such a window. This leads to Theorem~\ref{thm:nbhd}.
+\emph{Windows.} The lattice inequality (Proposition~\ref{prop:lattice}) bounds the value of a sum $f$ at $0$ by its values at the points $\pm k/N$, $1\le k\le N$, where $N\ge8n$. One may leave out the values at the indices $k$ in any set $J$, at the cost of a factor $e^{C\#J}$, except that the $8n-2$ largest indices have to be used. We apply it to $x\mapsto P(s+w\sigma x)$ with $w\in[\frac r2,r]$, a random $\sigma\in[\frac34,1]$ and $N\approx8nr/\delta$. The expected number of indices $k$ for which $s+w\sigma k/N$ or $s-w\sigma k/N$ lies in $E$ is $O(N|E|/w)=O(n|E|/\delta)$. The $8n-2$ largest indices belong to points whose distance from the ends of $[s-w\sigma,s+w\sigma]$ is at most $8nw/N\le\delta$. As $\sigma$ varies, these points sweep the outer part of the window; so they avoid $E$ with probability at least $\frac34$ if $E_\delta$ fills only a small fraction of the outer part, and an average over $w$ gives such a window. This leads to Theorem~\ref{thm:nbhd}.
 
-\emph{The spread.} At the scale $h=(n-1)/\Lambda(P)$ the sum behaves like a polynomial of degree $O(n)$, and \cite[Theorem~A]{Iv1} bounds $|P(t)|$ by $e^{O(\eta^{1/3}n)}\nrm P{I\setminus E}$ if $E$ has density at most $\eta$ in an interval of length $h$ around $t$. The remaining points form the set $S$ in \eqref{eq:S}. Its neighbourhood $S_{\eta h/4}$ is a union of $O(|E|/(\eta^2h)+1)$ intervals, so that $S_\delta$ is small for $\delta$ up to a constant times $\eta^2h/|E|$, and Theorem~\ref{thm:nbhd} applies to $S$ in place of $E$. The cost is about $|S|\Lambda(P)|E|/n\approx\Lambda(P)|E|^2/n$ per term, which leads to Theorem~\ref{thm:spread}. The same two steps give Theorem~\ref{thm:constraints}.
+\emph{The spread.} For arbitrary sets $E$ the outermost points may lie in $E$, but they lie in two intervals of length about $8nr/N$ at the ends of $[s-w\sigma,s+w\sigma]$, and for most $\sigma$ the density of $E$ in both of them is $O(|E|/r)$. On such short intervals \cite[Theorem~A]{Iv1} gives a good bound for $|P|$ in terms of $\nrm P{I\setminus E}$, if $\Lambda(P)\cdot\frac{nr}N\cdot\frac{|E|}r$ is much smaller than $n$, that is, if $N$ is much larger than $\Lambda(P)|E|$. The other points cost a factor $e^{O(N|E|/r)}$, so $N|E|$ must be much smaller than $n$. Both conditions can be met if $\Lambda(P)|E|^2$ is much smaller than $n$; this is Theorem~\ref{thm:spread}.
+
+\emph{Counterexamples.} At the scale $h=(n-1)/\Lambda(P)$ the sum behaves like a polynomial of degree $O(n)$, and \cite[Theorem~A]{Iv1} bounds $|P(t)|$ by $e^{O(\eta^{1/3}n)}\nrm P{I\setminus E}$, if $E$ has density at most $\eta$ in an interval of length $h$ around $t$. The remaining points form the set $S$ in \eqref{eq:S}. If $S$ had small $\delta$-neighbourhoods for some $\delta\ge L|E|$, then Theorem~\ref{thm:nbhd}, applied to $S$ in place of $E$, would contradict \eqref{eq:counter}. This gives Theorem~\ref{thm:constraints}.
 
 Section~\ref{sec:tools} contains the tools, Section~\ref{sec:ends} the reduction to the centre, Section~\ref{sec:windows} the window estimate and the proofs of Theorem~\ref{thm:nbhd} and its corollaries, Section~\ref{sec:spread} the proof of Theorem~\ref{thm:spread}, and Section~\ref{sec:constraints} the proof of Theorem~\ref{thm:constraints}. Section~\ref{sec:open} describes where the method stops and what remains open.
 
@@ -309,43 +311,42 @@ Conversely, let $x_0$, $B$ and $\eps_n$ be as in Problem~Q. We may decrease $x_0
 
 \section{Windows: proof of Theorem~\ref{thm:nbhd}}\label{sec:windows}
 
-\subsection{The window estimate}
+\subsection{The window estimate}\label{sec:window}
 
-In this subsection and in \eqref{eq:local} the exponents may be arbitrary complex numbers.
+In this subsection and in \eqref{eq:local} the exponents may be arbitrary complex numbers. Let $s\in\R$, $w>0$ and $W=[s-w,s+w]$, let $X\subset\R$ be measurable, and let $N\ge1$ be an integer. We choose $\sigma$ at random, uniformly distributed on $[\frac34,1]$, and denote probability and expectation by $\mathbf P$ and $\mathbf E$. Let $J_\sigma$ be the set of all $k\in\{1,\dots,N\}$ such that at least one of the points $s+w\sigma k/N$ and $s-w\sigma k/N$ lies in $X$.
 
-\begin{lemma}\label{lem:window}
-Let $n\ge1$, let $P(t)=\sum_{k=1}^nc_ke^{\lambda_kt}$ with $c_k,\lambda_k\in\CC$, let $s\in\R$ and $w>0$, and put $W=[s-w,s+w]$ and $A_w(s)=\{y\in\R:\frac34w\le|y-s|\le w\}$. Let $X\subset\R$ be measurable, let $N\ge16n$ be an integer, and let $\eps=8n/N$. If
+\begin{lemma}[the number of holes]\label{lem:holes}
+$\mathbf E\,\#J_\sigma\le5.2\,N|X\cap W|/w$.
+\end{lemma}
+
+\begin{proof}
+Let $F=\{y\in[0,1]:s+wy\in X\text{ or }s-wy\in X\}$. Then $|F|\le|X\cap W|/w$, and $k\in J_\sigma$ if and only if $\sigma k/N\in F$. So
+\[
+\mathbf P(k\in J_\sigma)=4\,\bigl|\{\sigma\in[\tfrac34,1]:\sigma k/N\in F\}\bigr|=\frac{4N}k\,\Bigl|F\cap\Bigl[\frac{3k}{4N},\frac kN\Bigr]\Bigr| ,\qquad
+\mathbf E\,\#J_\sigma=4N\int_F\Bigl(\sum_k\frac1k\Bigr)\dd y ,
+\]
+where for given $y$ the sum runs over the integers $k\ge1$ with $Ny\le k\le\frac43Ny$. If there are such integers and $k_0$ is the smallest of them, then $k_0\ge\max\{1,Ny\}$, and by comparison with $\int\frac{\dd x}x$ the sum is at most $\frac1{k_0}+\log\frac{4Ny}{3k_0}\le1+\log\frac43<1.3$.
+\end{proof}
+
+\begin{lemma}[the window estimate]\label{lem:window}
+Let $n\ge1$, let $P(t)=\sum_{k=1}^nc_ke^{\lambda_kt}$ with $c_k,\lambda_k\in\CC$, let $A_w(s)=\{y\in\R:\frac34w\le|y-s|\le w\}$, let $N\ge8n$, and let $\eps=8n/N$. If
 \begin{equation}\label{eq:outer}
-|X_{2\eps w}\cap A_w(s)|\le\frac w{16},
+|X_{\eps w}\cap A_w(s)|\le\frac w{16},
 \end{equation}
 then $W\setminus X\ne\emptyset$ and
 \[
-|P(s)|\le(128N)^{1/2}\beta^{\,8+16N|X\cap W|/w}\,\nrm P{W\setminus X},\qquad\beta=\frac{128e}\pi .
+|P(s)|\le(128N)^{1/2}\beta^{\,21N|X\cap W|/w}\,\nrm P{W\setminus X},\qquad\beta=\frac{128e}\pi .
 \]
 \end{lemma}
 
 \begin{proof}
-Since $|A_w(s)|=\frac w2$, \eqref{eq:outer} implies that $A_w(s)\setminus X\ne\emptyset$. Let $\xi=|X\cap W|/w$ and
-\[
-F=\{y\in[0,1]:\ s+wy\in X\ \text{or}\ s-wy\in X\}.
-\]
-Then $|F|\le\xi$. For $\sigma\in[\frac34,1]$ let $f_\sigma(x)=P(s+w\sigma x)$, which is a sum of $n$ exponentials, and $J_\sigma=\{1\le k\le N:\sigma k/N\in F\}$. So $k\in J_\sigma$ if and only if at least one of the points $s+w\sigma k/N$ and $s-w\sigma k/N$ lies in $X$. We choose $\sigma$ at random, uniformly distributed on $[\frac34,1]$, and denote probability and expectation by $\mathbf P$ and $\mathbf E$.
+Since $|A_w(s)|=\frac w2$, \eqref{eq:outer} implies that $A_w(s)\setminus X\ne\emptyset$.
 
-\emph{(i) The number of holes.} If $k\ge3$, then
-\[
-\mathbf P(k\in J_\sigma)=4\,\bigl|\{\sigma\in[\tfrac34,1]:\sigma k/N\in F\}\bigr|=\frac{4N}k\,\Bigl|F\cap\Bigl[\frac{3k}{4N},\frac kN\Bigr]\Bigr| .
-\]
-Summing over $3\le k\le N$ and exchanging sum and integral, we obtain
-\[
-\mathbf E\,\#\{k\in J_\sigma:k\ge3\}=4N\int_F\Bigl(\sum_k\frac1k\Bigr)\dd y,
-\]
-where for given $y$ the sum runs over the integers $k\ge3$ with $Ny\le k\le\frac43Ny$. If there are such $k$, then $Ny\ge\frac94$, their number is at most $\frac13Ny+1\le\frac13Ny+\frac49Ny\le Ny$, and $\frac1k\le\frac1{Ny}$ for each of them. So the inner sum is at most $1$, and $\mathbf E\,\#J_\sigma\le2+4N\xi$.
+\emph{The outermost indices.} Suppose that $k\in J_\sigma$ for some $k$ with $N-8n+2<k\le N$. Then one of the points $s\pm w\sigma k/N$ lies in $X$. Its distance from the point $s\pm w\sigma$ with the same sign is $w\sigma(N-k)/N<8nw/N=\eps w$. So one of the points $s+w\sigma$ and $s-w\sigma$ lies in $X_{\eps w}$; both lie in $A_w(s)$, since $\frac34\le\sigma\le1$. For a measurable set $Y\subset A_w(s)$, the set of $\sigma\in[\frac34,1]$ with $s+w\sigma\in Y$ or $s-w\sigma\in Y$ has measure at most $|Y|/w$. With $Y=X_{\eps w}\cap A_w(s)$ and \eqref{eq:outer}, the event that $J_\sigma$ contains an integer $k>N-8n+2$ has probability at most $4\cdot\frac1w\cdot\frac w{16}=\frac14$.
 
-\emph{(ii) The outermost indices.} Suppose that $k\in J_\sigma$ for some integer $k$ with $N-8n+2<k\le N$. Then $y=\sigma k/N\in F$ and $\frac kN>1-\eps$, so $y\le\sigma<\frac y{1-\eps}\le y+2\eps$, because $\eps\le\frac12$ and $y\le1$. By the definition of $F$ one of the points $s+wy$ and $s-wy$ lies in $X$. So one of the points $s+w\sigma$ and $s-w\sigma$ lies in $X_{2\eps w}$; both lie in $A_w(s)$, since $\frac34\le\sigma\le1$. For a measurable set $Y\subset A_w(s)$, the set of $\sigma\in[\frac34,1]$ with $s+w\sigma\in Y$ or $s-w\sigma\in Y$ has measure at most $|Y|/w$. With $Y=X_{2\eps w}\cap A_w(s)$ and \eqref{eq:outer}, the event that $J_\sigma$ contains an integer $k>N-8n+2$ has probability at most $4\cdot\frac1w\cdot\frac w{16}=\frac14$.
-
-\emph{(iii) Conclusion.} By Markov's inequality, $\#J_\sigma>2(2+4N\xi)$ has probability at most $\frac12$. So there is $\sigma\in[\frac34,1]$ with $J_\sigma\subset\{1,\dots,N-8n+2\}$ and $\#J_\sigma\le4+8N\xi$. For $1\le k\le N$ with $k\notin J_\sigma$, the points $s\pm w\sigma k/N$ lie in $W\setminus X$. Proposition~\ref{prop:lattice}, applied to $f_\sigma$ and $J=J_\sigma$, gives
+\emph{Conclusion.} By Lemma~\ref{lem:holes} and Markov's inequality, $\#J_\sigma>10.4\,N|X\cap W|/w$ has probability at most $\frac12$. So there is $\sigma\in[\frac34,1]$ with $J_\sigma\subset\{1,\dots,N-8n+2\}$ and $\#J_\sigma\le10.4\,N|X\cap W|/w$. For $1\le k\le N$ with $k\notin J_\sigma$, the points $s\pm w\sigma k/N$ lie in $W\setminus X$. The function $f_\sigma(x)=P(s+w\sigma x)$ is a sum of $n$ exponentials. Proposition~\ref{prop:lattice}, applied to $f_\sigma$ and $J=J_\sigma$, gives
 \[
-|P(s)|=|f_\sigma(0)|\le(128N)^{1/2}\beta^{2\#J_\sigma}\nrm P{W\setminus X}\le(128N)^{1/2}\beta^{8+16N\xi}\nrm P{W\setminus X}.\qedhere
+|P(s)|=|f_\sigma(0)|\le(128N)^{1/2}\beta^{2\#J_\sigma}\nrm P{W\setminus X}\le(128N)^{1/2}\beta^{21N|X\cap W|/w}\nrm P{W\setminus X}.\qedhere
 \]
 \end{proof}
 
@@ -354,7 +355,7 @@ Let $M\subset I$ be an interval of positive length such that both components of 
 \[
 \nrm PI\le C\,n^{1/2}e^{Cn|E|/|M|}\,\nrm P{I\setminus E}\qquad(P\in\cE_n)
 \]
-with an absolute constant $C$. Indeed, it suffices to bound $|P(s)|$ for $s\in M$. Let $w=2|M|$ and $N=65n$, so that $\eps=\frac8{65}$ and $W\subset I$. The points of $A_w(s)$ have distance at least $\frac34w-|M|=\frac12|M|>2\eps w$ from $M$, so \eqref{eq:outer} holds for $X=E$, and Lemma~\ref{lem:window} gives the claim. This is the inequality of \cite{Iv2} for exceptional sets in the middle of $I$; there it is stated with the factor $n$ in place of $n^{1/2}$.
+with an absolute constant $C$. Indeed, it suffices to bound $|P(s)|$ for $s\in M$. Let $w=2|M|$ and $N=33n$, so that $\eps=\frac8{33}$ and $W\subset I$. The points of $A_w(s)$ have distance at least $\frac34w-|M|=\frac12|M|>\eps w$ from $M$, so \eqref{eq:outer} holds for $X=E$, and Lemma~\ref{lem:window} gives the claim. This is the inequality of \cite{Iv2} for exceptional sets in the middle of $I$; there it is stated with the factor $n$ in place of $n^{1/2}$.
 \end{remark}
 
 \subsection{A local form of Theorem~\ref{thm:nbhd}}
@@ -370,23 +371,23 @@ If the exponents $\lambda_k$ are purely imaginary, that is, if $P\in\cE_n$, then
 \end{proposition}
 
 \begin{proof}
-Let $N=\lceil16n\rho/\delta\rceil$ and $\eps=8n/N$. Since $\delta\le\rho$, we have $N\ge16n$ and $\eps\le\frac\delta{2\rho}$.
+Let $N=\lceil8n\rho/\delta\rceil$ and $\eps=8n/N$. Since $\delta\le\rho$, we have $N\ge8n$ and $\eps\le\frac\delta\rho$.
 
 \emph{Choice of the window.} For $w\in[\frac\rho2,\rho]$ let $A_w(s)$ be as in Lemma~\ref{lem:window}; so $A_w(s)\subset V$. For fixed $y\in\R$, the set of all $w$ with $y\in A_w(s)$ is contained in $[|y-s|,\frac43|y-s|]$. So
 \[
 \int_{\rho/2}^\rho|X_\delta\cap A_w(s)|\dd w\le\int_{X_\delta\cap V}\frac{|y-s|}3\dd y\le\frac\rho3|X_\delta\cap V|\le\frac{\rho^2}{96},
 \]
-and there is $w\in[\frac\rho2,\rho]$ with $|X_\delta\cap A_w(s)|\le\frac\rho{48}\le\frac w{24}\le\frac w{16}$. Since $2\eps w\le2\eps\rho\le\delta$, we have $X_{2\eps w}\subset X_\delta$, and \eqref{eq:outer} holds.
+and there is $w\in[\frac\rho2,\rho]$ with $|X_\delta\cap A_w(s)|\le\frac\rho{48}\le\frac w{24}\le\frac w{16}$. Since $\eps w\le\eps\rho\le\delta$, we have $X_{\eps w}\subset X_\delta$, and \eqref{eq:outer} holds.
 
 \emph{Proof of \eqref{eq:local}.} The window $W=[s-w,s+w]$ is contained in $V$. By Lemma~\ref{lem:window},
 \[
-|P(s)|\le(128N)^{1/2}\beta^{\,8+16N|X\cap V|/w}\,\nrm P{V\setminus X}.
+|P(s)|\le(128N)^{1/2}\beta^{\,21N|X\cap V|/w}\,\nrm P{V\setminus X}.
 \]
-Since $w\ge\frac\rho2$, $N\le16n\rho/\delta+1$ and $|X\cap V|\le|X_\delta\cap V|\le\frac\rho{32}$,
+Since $w\ge\frac\rho2$, $N\le8n\rho/\delta+1$ and $|X\cap V|\le|X_\delta\cap V|\le\frac\rho{32}$,
 \[
-\frac{16N|X\cap V|}w\le\frac{32N|X\cap V|}\rho\le\frac{512\,n|X\cap V|}\delta+\frac{32|X\cap V|}\rho\le\frac{512\,n|X\cap V|}\delta+1 ,
+\frac{21N|X\cap V|}w\le\frac{42N|X\cap V|}\rho\le\frac{336\,n|X\cap V|}\delta+\frac{42|X\cap V|}\rho\le\frac{336\,n|X\cap V|}\delta+2 ,
 \]
-and $128N\le128\cdot17\,n\rho/\delta$, because $n\rho/\delta\ge1$. So $|P(s)|\le(2176\,n\rho/\delta)^{1/2}\beta^{9+512n|X\cap V|/\delta}\nrm P{V\setminus X}$, and \eqref{eq:local} follows.
+and $128N\le128\cdot9\,n\rho/\delta$, because $n\rho/\delta\ge1$. So $|P(s)|\le(1152\,n\rho/\delta)^{1/2}\beta^{2+336n|X\cap V|/\delta}\nrm P{V\setminus X}$, and \eqref{eq:local} follows.
 
 \emph{Proof of \eqref{eq:localreal}.} Let $P\in\cE_n$. An affine change of variables maps $V$ onto $I$, so Lemma~\ref{lem:tiny} holds for $V$ in place of $I$, if $|E|$ is replaced by $|X\cap V|/|V|$, where $|V|=2\rho$. This quotient is at most $\frac1{64}$. If it is at most $\frac2{\pi^2n^2}$, then \eqref{eq:localreal} follows from Lemma~\ref{lem:tiny}(ii). If $\delta<|X\cap V|$, then \eqref{eq:localreal} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge C_0$. In the remaining case $\delta\ge|X\cap V|>\frac{4\rho}{\pi^2n^2}$; so $\frac\rho\delta<\frac{\pi^2n^2}4$, and \eqref{eq:local} gives \eqref{eq:localreal}.
 \end{proof}
@@ -428,6 +429,49 @@ Since $1-|E|\ge\frac{m+1}{m+2}$, the sum is at most $(k|E|/g)^{1/2}\le(m(m+1)|E|
 
 \section{The spread: proof of Theorem~\ref{thm:spread}}\label{sec:spread}
 
+Let $n\ge2$, and let $c=2^{-24}$. If $|E|>c$ or $\tau>c$, then $\max\{|E|^{1/6},\tau^{1/12}\}>\frac1{16}$, and \eqref{eq:spread} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge16\,C_0$. If $|E|\le\frac2{\pi^2n^2}$, then \eqref{eq:spread} follows from Lemma~\ref{lem:tiny}(ii). So let $\frac2{\pi^2n^2}<|E|\le c$ and $\tau\le c$, and put
+\begin{equation}\label{eq:rv}
+v=\max\{|E|^{1/4},\tau^{1/6}\}\le\frac1{16},\qquad r=v^2,\qquad N=\max\Bigl\{8n,\Bigl\lceil\frac{n\tau}{|E|v^3}\Bigr\rceil\Bigr\}.
+\end{equation}
+We show that, with an absolute constant $C$,
+\begin{equation}\label{eq:inner}
+|P(s)|\le C\Bigl(\frac n{|E|}\Bigr)^{1/2}e^{Cvn}\,\nrm P{I\setminus E}\qquad(r\le s\le1-r).
+\end{equation}
+Then Lemma~\ref{lem:ends} gives $\nrm PI\le30\,C\,n^{5/2}|E|^{-1/2}e^{(6\sqrt2+C)vn}\nrm P{I\setminus E}$, and \eqref{eq:spread} follows, because $|E|^{-1/2}<\frac{\pi n}{\sqrt2}$ and $v\le\max\{|E|^{1/6},\tau^{1/12}\}$.
+
+Let $r\le s\le1-r$, so that $[s-r,s+r]\subset I$. We use the random dilation of Section~\ref{sec:window} with $w=r$ and $X=E$, but we treat the indices $k>N-8n+2$ separately. Let $\ell=\frac{8nr}N\le r$,
+\[
+V_\sigma^+=[s+r\sigma-\ell,s+r\sigma],\qquad V_\sigma^-=[s-r\sigma,s-r\sigma+\ell].
+\]
+These intervals are contained in $[s-r,s+r]\subset I$. If $k>N-8n+2$, then $r\sigma(N-k)/N<\ell$; so $s+r\sigma k/N\in V_\sigma^+$ and $s-r\sigma k/N\in V_\sigma^-$.
+
+\emph{Choice of $\sigma$.} A point $y$ lies in $V_\sigma^+$ if and only if $y-s\le r\sigma\le y-s+\ell$, which has probability at most $\frac{4\ell}r$. So $\mathbf E|E\cap V_\sigma^+|\le\frac{4\ell|E|}r$, and with $\theta=\frac{32|E|}r$ the event $|E\cap V_\sigma^+|>\theta\ell$ has probability at most $\frac18$. The same holds for $V_\sigma^-$. By Lemma~\ref{lem:holes}, the event $\#J_\sigma>20.8\,N|E|/r$ has probability at most $\frac14$. So there is $\sigma\in[\frac34,1]$ with
+\begin{equation}\label{eq:sigma}
+|E\cap V_\sigma^+|\le\theta\ell,\qquad|E\cap V_\sigma^-|\le\theta\ell,\qquad\#J_\sigma\le20.8\,\frac{N|E|}r .
+\end{equation}
+
+\emph{The outermost points.} We apply Theorem~\ref{thm:local} to $K=V_\sigma^\pm$, to the set $E\cap V_\sigma^\pm$ and $x=\theta$. Since $|E|\le v^4$ and $N\ge\frac{n\tau}{|E|v^3}$,
+\[
+\sqrt\theta=\frac{(32|E|)^{1/2}}v\le6v,\qquad\Bigl(\frac{\Lambda(P)\ell\theta}{n-1}\Bigr)^{1/3}=\Bigl(\frac{256\,n\,\Lambda(P)|E|}{(n-1)N}\Bigr)^{1/3}\le\Bigl(\frac{512\,\tau n}{|E|N}\Bigr)^{1/3}\le8v .
+\]
+So $u\le8v\le\frac12$, and $|P|\le e^{58vn}\nrm P{I\setminus E}$ on $V_\sigma^+$ and on $V_\sigma^-$.
+
+\emph{Conclusion.} Let $J=J_\sigma\cap\{1,\dots,N-8n+2\}$. If $k\le N-8n+2$ and $k\notin J$, then the points $s\pm r\sigma k/N$ lie in $I\setminus E$; if $k>N-8n+2$, they lie in $V_\sigma^\pm$. So Proposition~\ref{prop:lattice}, applied to $x\mapsto P(s+r\sigma x)$ and $J$, gives
+\[
+|P(s)|\le(128N)^{1/2}\beta^{2\#J}e^{58vn}\,\nrm P{I\setminus E}.
+\]
+Since $|E|\le v^4$, $\tau\le v^6$ and $v\le\frac1{16}$, we have
+\[
+N\le9n+\frac{n\tau}{|E|v^3}\le\frac{10n}{|E|},\qquad\frac{N|E|}r\le\frac{9n|E|}{v^2}+\frac{n\tau}{v^5}\le9nv^2+nv\le2nv .
+\]
+By \eqref{eq:sigma}, $2\#J\le84\,nv$, and \eqref{eq:inner} follows. \qed
+
+\begin{remark}[better exponents]\label{rem:better}
+The proof shows more: \eqref{eq:spread} holds with $\max\{|E|^{1/4},\tau^{1/6}\}$ in place of $\max\{|E|^{1/6},\tau^{1/12}\}$. If $|E|>c$ or $\tau>c$, this follows from Lemma~\ref{lem:tiny}(i) again, with a larger $C$. So Corollary~\ref{cor:spread} holds with $B(x)=Cx^{1/4}$.
+\end{remark}
+
+\section{What a family of counterexamples must look like: proof of Theorem~\ref{thm:constraints}}\label{sec:constraints}
+
 \subsection{Dense spots}
 \begin{lemma}\label{lem:spots}
 Let $n\ge2$, $P\in\cE_n$ with $\Lambda(P)\ge n-1$, let $h=(n-1)/\Lambda(P)\le1$, let $0<\eta\le\frac18$, and let $E\subset I$ be measurable. For $t\in I$ let $K_t\subset I$ be the closed interval of length $h$ whose centre is the point of $[\frac h2,1-\frac h2]$ closest to $t$, let $S=\{t\in I:|E\cap K_t|>\eta h\}$ and $U=S_{\eta h/4}$.
@@ -451,34 +495,7 @@ Let $z(t)=\min\{\max\{t,\frac h2\},1-\frac h2\}$ be the centre of $K_t$. The fun
 (iii) In the same way, $S'=\{t\in I:|E\cap K_t|>\frac{\eta h}2\}$ satisfies $|S'|\le4|E|/\eta$. If $t\in S$, $t'\in I$ and $|t'-t|\le\frac{\eta h}4$, then $|E\cap K_{t'}|\ge|E\cap K_t|-|z(t')-z(t)|>\eta h-\frac{\eta h}4$, so $t'\in S'$. Hence $U\cap I\subset S'$, and $|U|\le|S'|+\frac{\eta h}2\le\frac{4|E|}\eta+\frac{\eta h}2$. Every component of the open set $U$ contains an interval $(t-\frac{\eta h}4,t+\frac{\eta h}4)$ with $t\in S$, so its length is at least $\frac{\eta h}2$, and the number of components is at most $|U|/\frac{\eta h}2\le\frac{8|E|}{\eta^2h}+1$. Since $S_\delta\subset U_\delta$, and $U_\delta$ is the union of the $\delta$-neighbourhoods of the $q$ components of $U$, we have $|S_\delta|\le|U|+2\delta q$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:spread}}
-Let $n\ge2$. If $|E|>2^{-48}$ or $\tau>2^{-48}$, then $\max\{|E|^{1/6},\tau^{1/12}\}>2^{-8}$, and \eqref{eq:spread} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge2^8C_0$. So let $|E|\le2^{-48}$ and $\tau\le2^{-48}$. Put
-\begin{equation}\label{eq:reta}
-r=\max\{|E|^{1/3},\tau^{1/6}\}\le2^{-8},\qquad\eta=512\,r^{3/2}\le\frac18 ,\qquad K_*=\max\Bigl\{1,\frac{128\eta}r\Bigr\}\le2^{12}.
-\end{equation}
-
-\emph{Case 1: $\Lambda(P)\le K_*(n-1)$.} Theorem~\ref{thm:local} on $K=I$ with $x=|E|$ applies, since
-\[
-u\le\max\{|E|^{1/2},(K_*|E|)^{1/3}\}\le16\,|E|^{1/3}\le\tfrac12 .
-\]
-So $\nrm PI\le e^{116|E|^{1/3}n}\nrm P{I\setminus E}$, which is stronger than \eqref{eq:spread}.
-
-\emph{Case 2: $\Lambda(P)>K_*(n-1)$.} Then $h=(n-1)/\Lambda(P)<\min\{1,\frac r{128\eta}\}$. We use $S$, $U$ and $q$ from Lemma~\ref{lem:spots}, and put
-\[
-\delta=\min\Bigl\{\frac r{256},\frac{\eta^2hr}{2048|E|}\Bigr\}.
-\]
-Since $|E|\le r^3$, we have $\frac{4|E|}\eta\le\frac{r^{3/2}}{128}\le\frac r{128}$. Moreover $\frac{\eta h}2\le\frac r{256}$ and $2\delta q\le\frac{16\delta|E|}{\eta^2h}+2\delta\le\frac r{128}+\frac r{128}$. So \eqref{eq:Sdelta} gives $|S_\delta|\le\frac{7r}{256}<\frac r{32}$. In particular $S\ne I$. Theorem~\ref{thm:nbhd}, applied to $P$ and $S$, and Lemma~\ref{lem:spots}(i) give
-\begin{equation}\label{eq:case2}
-\nrm PI\le C\,n^{7/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{C|S|}\delta+7.2\,\eta^{1/3}\Bigr)n\Bigr\}\nrm P{I\setminus E}.
-\end{equation}
-We estimate the exponent, using $|S|\le2|E|/\eta$ and \eqref{eq:reta}. First, $6\sqrt{2r}+7.2\,\eta^{1/3}\le9r^{1/2}+57.6\,r^{1/2}$, and $r^{1/2}=\max\{|E|^{1/6},\tau^{1/12}\}$. Next,
-\[
-\frac{|S|}\delta\le\frac{2|E|}\eta\Bigl(\frac{256}r+\frac{2048|E|}{\eta^2hr}\Bigr)=\frac{512|E|}{\eta r}+\frac{4096|E|^2}{\eta^3hr}.
-\]
-The first summand is $|E|r^{-5/2}\le|E|^{1/6}$. In the second we use $\frac1h=\frac{\Lambda(P)}{n-1}\le\frac{2\Lambda(P)}n$ and $\eta^3r=2^{27}r^{11/2}$; it is at most $2^{-14}\Lambda(P)|E|^2n^{-1}r^{-11/2}=2^{-14}\tau r^{-11/2}\le\tau^{1/12}$. So \eqref{eq:case2} gives \eqref{eq:spread}. \qed
-
-\section{What a family of counterexamples must look like: proof of Theorem~\ref{thm:constraints}}\label{sec:constraints}
-
+\subsection{Proof of Theorem~\ref{thm:constraints}}
 Let $C\ge1$ be larger than the constants $C$ in Theorems~\ref{thm:nbhd} and~\ref{thm:spread} and Proposition~\ref{prop:local}. We choose, in this order, $\eta\in(0,\frac18]$ with $7.2\,\eta^{1/3}\le\frac{c_0}8$, then $r\in(0,\frac14]$ with $6\sqrt{2r}\le\frac{c_0}8$, then $L\ge1$ with $\frac{2C}{\eta L}\le\frac{c_0}8$, then $\kappa\in(0,\frac12]$ with
 \begin{equation}\label{eq:kappa}
 C\kappa^{1/12}\le\frac{c_0}4,\qquad L\kappa\le r,\qquad\frac{4\kappa}\eta+\kappa\le\frac r{64},
@@ -524,7 +541,7 @@ f(x)=\sum_{l=0}^{q-1}e^{2\pi ilNx/q}\in\cE_q .
 \]
 For integers $k$ we have $f(k/N)=q$ if $q$ divides $k$, and $f(k/N)=0$ otherwise. So for $J=\{k\le N:q\mid k\}$ the right side of \eqref{eq:lattice} is $0$, while $f(0)=q$. This set $J$ contains $N$. The example does not contradict \eqref{eq:central}: near every point $k/N$ with $q\mid k$, $|f|$ is large on an interval of length comparable to $1/N$.
 
-Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{eq:outer} on the outer part of the window. (Heuristically: if $E$ has density $\theta$ in the outer part of the window, at the scale of the lattice, then for a random dilation $\sigma$ about $8n\theta$ of the outermost lattice points fall into $E$.) By Proposition~\ref{prop:central}, Problem~Q is equivalent to \eqref{eq:central}. For every fixed $\eps\in(0,\frac12]$, Lemma~\ref{lem:window} with $s=0$ and $N=\lceil8n/\eps\rceil$ gives a bound of the form \eqref{eq:central}, with an exponent $O(|X|n/\eps)$ and a factor $O((n/\eps)^{1/2})$, for all $X$ with $|X_{2\eps}\cap A_w(0)|\le\frac w{16}$ for some $w\in[\frac12,1]$. What is missing is \eqref{eq:central} for the sets $X$ whose $\eps$-neighbourhoods fill a fixed fraction of every annulus $\frac34w\le|y|\le w$, $\frac12\le w\le1$, for all $\eps$ that are much larger than $|X|$.
+Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{eq:outer} on the outer part of the window. (Heuristically: if $E$ has density $\theta$ in the outer part of the window, at the scale of the lattice, then for a random dilation $\sigma$ about $8n\theta$ of the outermost lattice points fall into $E$.) By Proposition~\ref{prop:central}, Problem~Q is equivalent to \eqref{eq:central}. For every fixed $\eps\in(0,1]$, Lemma~\ref{lem:window} with $s=0$ and $N=\lceil8n/\eps\rceil$ gives a bound of the form \eqref{eq:central}, with an exponent $O(|X|n/\eps)$ and a factor $O((n/\eps)^{1/2})$, for all $X$ with $|X_\eps\cap A_w(0)|\le\frac w{16}$ for some $w\in[\frac12,1]$. What is missing is \eqref{eq:central} for the sets $X$ whose $\eps$-neighbourhoods fill a fixed fraction of every annulus $\frac34w\le|y|\le w$, $\frac12\le w\le1$, for all $\eps$ that are much larger than $|X|$.
 
 \subsection{Open problems}
 \begin{enumerate}

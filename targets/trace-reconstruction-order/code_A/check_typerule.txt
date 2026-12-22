@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Output of check_typerule.py (22 December 2026)
+type rule verified on 30 random instances; example lengths [1, 10, 640, 2460160]

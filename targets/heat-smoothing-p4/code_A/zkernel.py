@@ -18,7 +18,8 @@ def nf(key, I):
 Z = {key: cp.Variable((len(v), len(v)), symmetric=True) for key, v in P.blocks.items()}
 t = cp.Variable()
 pairs = {}
-HB = 2.0
+HB = float(sys.argv[4]) if len(sys.argv) > 4 else 2.0
+ZB = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
 def hvar(n1, n2, k):
     key = (min(n1, n2), max(n1, n2), k)
     if key not in pairs:
@@ -41,12 +42,19 @@ for key, v in P.blocks.items():
             cons.append(Z[key][I, I] * float(kernel(l, 1, p, p, p)) <= l)
     elif l > 0:
         da = np.array([d * (1 / a + 1 / b) for a, b, k in v])
-        cons.append(Z[key] + 1e3 * np.ones((len(v), len(v))) >> t * l * np.outer(da, da))
-        cons.append(cp.abs(Z[key]) <= l)
+        n_ = len(v)
+        if n_ > 1:
+            Qm = np.linalg.svd(np.eye(n_) - np.ones((n_, n_)) / n_)[0][:, :n_ - 1]
+            G = Qm.T @ (Z[key] - t * l * np.outer(da, da)) @ Qm
+            cons.append((G + G.T) / 2 >> 0)
+        cons.append(cp.abs(Z[key]) <= ZB * l)
     else:
         cons.append(Z[key] >> 0)
 prob = cp.Problem(cp.Maximize(t), cons)
-prob.solve(solver=cp.CLARABEL)
+try:
+    prob.solve(solver=cp.CLARABEL)
+except cp.error.SolverError:
+    prob.solve(solver=cp.SCS, max_iters=60000, eps=1e-6)
 print("d=%d D=%d: max t = %.5f (%s), pair functions %d" % (d, D, t.value, prob.status, len(pairs)))
 np.set_printoptions(linewidth=190, precision=3, suppress=True)
 for key in sorted(P.blocks):

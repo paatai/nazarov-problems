@@ -1,0 +1,27 @@
+N=3 t=+0.0 n=0 C=  2.00  finite difference 10.38309257  formula 10.38309257
+N=3 t=+0.0 n=0 C=  8.82  finite difference 16.13035958  formula 16.13035959
+N=3 t=+0.0 n=4 C=  2.00  finite difference 0.98156192  formula 0.98156286
+N=3 t=+0.0 n=4 C=  8.82  finite difference 0.00533874  formula 0.00542635
+N=3 t=+0.7 n=0 C=  2.00  finite difference 10.02883562  formula 10.02883563
+N=3 t=+0.7 n=0 C=  8.82  finite difference 16.04124530  formula 16.04124531
+N=3 t=+0.7 n=4 C=  2.00  finite difference 1.12014211  formula 1.12014300
+N=3 t=+0.7 n=4 C=  8.82  finite difference -0.16852608  formula -0.16843846
+N=3 t=-1.0 n=0 C=  2.00  finite difference 10.87937699  formula 10.87937699
+N=3 t=-1.0 n=0 C=  8.82  finite difference 16.31168251  formula 16.31168252
+N=3 t=-1.0 n=4 C=  2.00  finite difference 0.81206785  formula 0.81206886
+N=3 t=-1.0 n=4 C=  8.82  finite difference 0.36777623  formula 0.36786384
+N=6 t=+0.0 n=0 C=  2.00  finite difference 10.38309257  formula 10.38309257
+N=6 t=+0.0 n=0 C= 35.28  finite difference 3.22170495  formula 3.22170493
+N=6 t=+0.0 n=4 C=  2.00  finite difference 1.35264497  formula 1.35264576
+N=6 t=+0.0 n=4 C= 35.28  finite difference 0.60312840  formula 0.60312885
+N=6 t=+0.7 n=0 C=  2.00  finite difference 10.29502876  formula 10.29502876
+N=6 t=+0.7 n=0 C= 35.28  finite difference 3.20921540  formula 3.20921538
+N=6 t=+0.7 n=4 C=  2.00  finite difference 1.36602269  formula 1.36602347
+N=6 t=+0.7 n=4 C= 35.28  finite difference 0.58978317  formula 0.58978361
+N=6 t=-1.0 n=0 C=  2.00  finite difference 10.50828753  formula 10.50828753
+N=6 t=-1.0 n=0 C= 35.28  finite difference 3.24194221  formula 3.24194220
+N=6 t=-1.0 n=4 C=  2.00  finite difference 1.33431288  formula 1.33431369
+N=6 t=-1.0 n=4 C= 35.28  finite difference 0.62478875  formula 0.62478920
+largest difference: 8.76e-05
+symmetry of T_4 factor: 6.661338147750939e-16  closed form: 5.551115123125783e-16
+max |g''| of the bump: 21.07; bracket minimum for g/max|g''|, N=6: 0.505

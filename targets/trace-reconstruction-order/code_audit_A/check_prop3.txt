@@ -1,0 +1,4 @@
+m=4: 16 sequences, 8 different lists of zeroth moments, 16 different lists of zeroth and first moments
+m=8: 256 sequences, 80 different lists of zeroth moments, 256 different lists of zeroth and first moments
+m=12: 4096 sequences, 1086 different lists of zeroth moments, 4096 different lists of zeroth and first moments
+decision trees of depth k have degree <= k in the sense of Theorem 1' (60 random trees)

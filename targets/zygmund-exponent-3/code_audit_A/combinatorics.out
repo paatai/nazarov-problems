@@ -1,0 +1,3 @@
+trials passed: {'order': 6000, 'mono': 6000, 'thick': 6000, 'lem': 6000, 'stage': 5189}
+Lemma 1: smallest gain / (theta |G|) = 0.0969 (claimed 1/16 = 0.0625); smallest |E'| / |G| = 0.2502 (claimed 1/4)
+Proposition 4: largest stage / (eps |H_j|) = 0.5841

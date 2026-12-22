@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: averaged wave operators, second pass (N013)
 
-Audited: `constructor_A.md`, md5 cf789aa6bf67470e4f9640b16f43627b (05:54 PT, 22 December 2026), and `supplement_B3.md`, md5 f7c6dbb23d817f5ea8924e38cbeea96d (06:10 PT). Also read: the sheet, `blind_statements_A.md`, `SKETCH.md`, `MAIN_READY.txt`, the outputs in `code_A/`. No other `blind_*` file was opened. Report begun 05:57 PT. My code: `code_audit_A/`.
+Audited: `constructor_A.md`, md5 cf789aa6bf67470e4f9640b16f43627b (05:54 PT, 22 December 2026), and `supplement_B3.md`, md5 f7c6dbb23d817f5ea8924e38cbeea96d (06:10 PT). Also read: the sheet, `blind_statements_A.md`, `SKETCH.md`, `MAIN_READY.txt`, the outputs in `code_A/`. No other `blind_*` file was opened. Report begun 05:57 PT, final version 06:32 PT. My code: `code_audit_A/`.
 
 Notation as in the target: $D_N=W_N^--W_N^+$; (c) is the condition $\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$.
 
@@ -74,7 +74,7 @@ No proof needs a change. Two small text corrections are in Section 6. Items (a) 
 
 **Three observations of mine (not checked by anybody else; not needed).**
 - **O1.** The proof of (c) ⟹ (a) is uniform: under (c), $\sup_{\|X\|\le1}|(D_N(X)f,g)|\to0$ for fixed $f,g$. This supremum is the trace norm of the kernel $\frac{2}N\sum_{n\le N}\sin n(x-y)\,f(y)\overline{g(x)}$ on $L^2(\mu)$, so the criterion can be tested without any construction.
-- **O2.** "In measure" cannot be replaced by "almost everywhere": *if the ratio tends to 1 for $\mu$-almost every $x$, then $\mu$ is purely atomic.* Proof: otherwise, by Egorov's theorem, there are $r_0>0$ and a compact set $F$ of positive measure without atoms with $\mu(B(x,4r))\le\frac32\mu(B(x,r))$ for $x\in F$, $r\le r_0$. If $x\ne y$ are points of $F$ and $r=\frac12|x-y|\le r_0$, then $B(x,r)$ and $B(y,r)$ are disjoint and lie in both balls of radius $4r$, a contradiction as in Lemma 4.1. So $F$ is finite. ∎
+- **O2.** "In measure" cannot be replaced by "almost everywhere": *if the ratio tends to 1 for $\mu$-almost every $x$, then $\mu$ is purely atomic.* Proof: otherwise, by Egorov's theorem, there are $r_0>0$ and a compact set $F$ of positive measure without atoms with $\mu(B(x,4r))\le\frac32\mu(B(x,r))$ for $x\in F$, $r\le r_0$. If $x\ne y$ are points of $F$ and $r=\frac12|x-y|\le r_0$, then $B(x,r)$ and $B(y,r)$ are disjoint and lie in both balls of radius $4r$, a contradiction as in Lemma 4.1. So $F$ is finite and $\mu(F)=0$, a contradiction. ∎
 - **O3.** There are Rajchman measures of both kinds. The second example of Part B violates (c). *A singular Rajchman measure with (c):* the law of $\sum_j\xi_j\lambda^j$, $\lambda=\frac25$, with independent $\xi_j\in\{0,1\}$ and $\eta_j=P(\xi_j=1)=\frac12(\log(j+9))^{-1/2}$. Proof: (d) follows as in A″ (i), because sums that first differ at $j_0$ have distance at least $\frac13\lambda^{j_0}$. Let $\lambda^{-k}\le n<\lambda^{-k-1}$. Then $|\hat\mu(n)|^2\le\exp(-\sum_{j\le k}\eta_j(1-\cos n\lambda^j))$. Write $n\lambda^j/2\pi=m_j+\varepsilon_j$ with $m_j\in\mathbb Z$, $|\varepsilon_j|\le\frac12$. If $|\varepsilon_i|<\frac1{10}$ for $i=j,j-1,\dots,j-L$, then $2m_{i-1}=5m_i$, so $2^L$ divides $m_j$; and $m_j\ne0$, because $n\lambda^j/2\pi\ge\frac1{2\pi}$. Hence $L\le\frac43(k-j+1)$. So at least $c\log k$ indices $j\le k$ have $|\varepsilon_j|\ge\frac1{10}$, and $|\hat\mu(n)|^2\le\exp(-c'\eta_k\log k)\to0$. ∎
 
 ## 6. Fixes
@@ -95,11 +95,11 @@ Searches of 22 December 2026: ten arXiv queries (averaged wave operators; wave o
 
 | Script | Result |
 |---|---|
-| `check_trace_criterion.py` (O1, exact worst case over all $X$) | binary digits with $P(\xi_j=1)=p$: from 2.00 ($p=\frac12$) to 0.13 ($p=0.001$); Cantor measure: 1.45 or more for all $N$; Lebesgue measure: 2.00; twelve atoms: tends to 0 |
-| `check_one_stage.py` (Section 6, masses with ratios up to $10^{19}$) | norms of $T,S,S'$, $Y$ at most 2.1; $\|Yf\|$ is 4 to 7 times smaller than $\|Tf\|$ when $\mu(J)/s$ is large and $\max\mu(K)$ is small; the form of $D_N$ is bounded below |
+| `check_trace_criterion.py` (O1, exact worst case over all $X$) | binary digits with $P(\xi_j=1)=p$: from 2.00 ($p=\frac12$) to 0.13 ($p=0.001$); Cantor measure: 1.45 or more for all tested $N=3^2,\dots,3^7$; Lebesgue measure: 2.00; twelve atoms: tends to 0 |
+| `check_one_stage.py` (Section 6, masses with ratios up to $10^{19}$) | norms of $T,S,S'$, $Y$ at most 2.1; $\|Yf\|$ is 4 to 7 times smaller than $\|Tf\|$ when $\mu(J)/s$ is large and $\max\mu(K)$ is small; the form of $D_N$ in (J4) is about 0.43 times the mass of $G$ |
 | `check_trees.py` (Theorems B, B₃, depth up to 8, $\delta=0.3,0.1,0.03$) | equations solvable; norms at most 1.1 and 1.2; the kernel of B₃ has exactly three nonzero singular values; logarithmic means of $D_N$ divided by $\pi$: 0.539, 0.513, 0.504 (theory $\frac12$) and $-0.270,-0.257,-0.252$ (theory $-\frac14$) |
 | `check_all_N.py` (renewal sums, $\log N$ up to 3040) | the oscillation decreases for incommensurable ratios, slowly; for equal ratios it stays. So the irrationality in 7.1 is essential |
-| `check_kapustin2015.py` | the regularized norms are at most 1.21 for all $\varepsilon$ and depths up to 10; for the control kernel without the cancellation $X1=0$ they grow with the depth |
+| `check_kapustin2015.py` | the regularized norms are at most 1.21 for all tested $\varepsilon$ and depths up to 10 (B) and 8 (B₃); for the control kernel without the cancellation $X1=0$ they grow with the depth |
 
 ## 9. Accepted wording for the sheet
 
@@ -115,7 +115,7 @@ Section~\ref{sec:prev} with $U_1=U_2=U$, and $B(x,r)$ is the open arc of length 
 (b)~the same for every bounded $X$ with $\operatorname{rank}(XU-UX)\le5$;
 (c)~$\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$.
 
-For two unitary operators $U_1,U_2$ with scalar spectral measures $\mu_1,\mu_2$ the same equivalence holds for
+For two unitary operators $U_1,U_2$ on separable spaces with scalar spectral measures $\mu_1,\mu_2$ the same equivalence holds for
 $X:\mathcal H_1\to\mathcal H_2$ and $\operatorname{rank}(XU_1-U_2X)\le5$, if $\mu$ in (c) is replaced by the restriction of $\mu_1+\mu_2$
 to the set where the densities of both $\mu_1$ and $\mu_2$ are positive. If this restriction is zero, the averages always tend to zero.
 
@@ -145,9 +145,9 @@ parts of comparable measure. The kernel $b(\zeta)a(z)/(z-\zeta)$ with $b=\sum_J\
 $a=\sum_J\pm(s/\mu(J))^{1/2}\mathbf 1_{A_J}$ defines a bounded operator for every $\mu$, by Hilbert's inequality. Its values on constants are cancelled
 by two further pairs of functions, which are small, because Cauchy integrals of small functions can be large for a singular measure. So
 infinitely many scales can be added by the Cotlar--Stein lemma, with a commutator kernel
-$c(z)-c(\zeta)+\sum_{i=1}^3b_i(\zeta)(a_i(z)-a_i(\zeta))$ up to a change of $c$. For the last statement $\mu$ lives on a self-similar Cantor set
+$c(z)-c(\zeta)+\sum_{i=1}^3b_i(\zeta)(a_i(z)-a_i(\zeta))$. For the last statement $\mu$ lives on a self-similar Cantor set
 with two incommensurable contraction ratios. The commutator kernel is $c(z)-c(\zeta)+p(\zeta)(q(z)-q(\zeta))$, where $p,q,c$ solve
-equations that make the operator bounded, and by the renewal theorem the averages have limits without oscillation.
+equations that make the values of the operator on constants small, and by the renewal theorem the averages have limits without oscillation.
 ```
 
 "What this says about the question": after "exactly one of the two averaged wave operators exists" add "or that both exist and are different; for finite rank the asymptotic equality holds for all $X$ exactly for the measures with (c)".

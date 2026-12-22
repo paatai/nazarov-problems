@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `paper/sparse-loss-one-weight`, draft 1
 
-Tuesday 22 December 2026, work from 05:59 PT; first version 06:27 PT.
+Tuesday 22 December 2026, work from 05:59 PT; first version 06:27 PT, final version 06:28 PT.
 Audited: `main.tex` md5 6fde1591d44f68f7a12b6b63d0d28cae (26 pages); unchanged at the end of the audit.
 Not opened: `AUDIT_paper_1.md`, `code_audit1/`, all `blind_*` files. Read for context: STATUS.md, the hostile audit of the target.
 
@@ -14,8 +14,8 @@ concern a proof: the draft cites a withdrawn preprint (M1), and one theorem with
 | file in `code_audit2/` | content | status |
 |---|---|---|
 | `fixes.diff` | M1 and m1–m7 | needed; applied alone: 26 pages, no warnings |
-| `optional_A.diff` (after `fixes.diff`) | M2: Theorem 5 without the logarithm, new Section 9 | strongly recommended; two checks exist (hostile audit, this audit) |
-| `optional_B.diff` (after A) | Theorem 4(b), (c) without logarithms and for all families without (E) | recommended; the logarithm part has three checks, the weaker hypothesis one |
+| `optional_A.diff` (after `fixes.diff`) | M2: Theorem 5 without the logarithm, new Section 9 | strongly recommended; the proof is by the hostile auditor (A3), one independent line-by-line check (this audit); my small changes to it are listed in Section 3 and have been read only by me |
+| `optional_B.diff` (after A) | Theorem 4(b), (c) without logarithms and for all families without (E) | recommended; without logarithms: proof by the hostile auditor (A2), checked by the writer and here; weaker hypothesis: my observation, not yet checked by anyone else (Section 5) |
 | `checks.py`, `checks.txt` | exponent and constant arithmetic | no proof depends on them |
 
 With all three diffs: 25 pages, no warnings. `patch -p1` was tested on a fresh copy in this order.
@@ -73,6 +73,7 @@ against μ(R) ≥ 9^{−n}. The weak∗ limit cannot lose the mass of R (closed 
 
 In the diff I changed three things against A3: the part of f in P∖S is treated inside the lemma, not by two further exceptional sets; the constants are those of the paper (ℓ_P ≤ 9ℓ_R); Lemma 3.3 is no longer needed in Section 9. Remark 9.2 of the diff keeps the class of Remark 9.3 of the draft only for
 real-analytic Ω. (For smooth Ω with Ω(u)u_1 > 0 the draft has the bound with the logarithm; this side remark is lost.) The more general Remark 2 after A3 is not used.
+Remark 9.3 of the diff also says that sparse families of arbitrary cubes, as in Nieraeth's paper, are controlled by 3^n dyadic ones; this is needed for the sentence that his bound is true for one Riesz transform.
 *Credit.* Without the logarithm the inequality of Theorem 5 is contained in the statement of Theorem A of Nieraeth, whose proof does not cover this operator. The diff says so in Section 1.4, and it no longer calls Theorem 5 new.
 
 ## 4. Minor points (all in `fixes.diff`)
@@ -89,7 +90,7 @@ real-analytic Ω. (For smooth Ω with Ω(u)u_1 > 0 the draft has the bound with 
 
 (i) Remark 8.1 becomes Step 1 of the proof, so the logarithms disappear from the theorem and the detour through (1.6) and the A_∞ constants is not needed. (ii) The hypothesis "Ω_j(u) = Ω_j(−u) = 0 for all j" is weakened to "Ω_j(u) = 0 for all j", that is, to the failure of (E). *Proof:* let u = e_n. The zero is used once,
 for K_j(x−y) with x near L_+ and y near L_−, where x_n−y_n > 2, so only Ω_j(e_n) = 0 is needed. In the other direction (y near L_+, x near L_−) the weights satisfy w(y)^{−1} ≤ 1, w(x) ≤ 1, and ∫∫|x−y|^{−2n} over the two tubes is finite because 2n > 2. (iii) So the best exponent in [w]_{A_2} ≤ C‖𝒯‖^s is 4 if the Ω_j have a common zero, and
-2 if they do not; that 2 cannot be lowered follows from Proposition 7.1 with q = 2, where [w]_{A_2} ≥ N² and ‖𝒯‖ ≤ CN. Point (ii) and the last remark are mine and need a second look (a few lines each).
+2 if they do not; that 2 cannot be lowered follows from Proposition 7.1 with q = 2, where [w]_{A_2} ≥ N² and ‖𝒯‖ ≤ CN. Point (ii) and the last remark are mine and need a second check (a few lines each).
 
 ## 6. Sources opened
 
@@ -107,3 +108,15 @@ Author line, pdfauthor, Acknowledgments sentence: as required. No names of compa
 
 - `paper/sparse-information-loss/main.tex`, note of version 1.1 in Section 10: "for X = L^p(w) and one Riesz transform it is proved in [SOF, Theorem 5] up to a logarithm" has to be changed if A is applied: proved without a logarithm, and for all X by Remark 9.3.
 - `targets/sparse-information-loss-2/audit_hostile_A.md`, Section 8, lists arXiv:2608.22988 as related work; the withdrawal should be noted there. The sheet N028 should not cite it.
+
+## 9. Checksums
+
+| file | md5 |
+|---|---|
+| `main.tex` (audited) | 6fde1591d44f68f7a12b6b63d0d28cae |
+| `main.tex` after `fixes.diff` | 5c9f7875c10a545a1d425a8549db8a1c |
+| … and `optional_A.diff` | 1fd71b6194f0cc02f05d8d511f969853 |
+| … and `optional_B.diff` | 54d203dbc07c462e903ca6fa3e9405bc |
+| `fixes.diff` | 239298f5769571bb59d6ba54b7ef94bd |
+| `optional_A.diff` | dbcc9ae6ffd233014d2d0ccf2d490c4a |
+| `optional_B.diff` | c124542c602ccf657a56fa1066c53b31 |

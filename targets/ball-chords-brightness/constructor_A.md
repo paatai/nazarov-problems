@@ -1,0 +1,282 @@
+Curated by Paata Ivanisvili
+
+# Convex bodies in $\mathbb R^3$ with constant projections and constant chords (or sections) through a point are balls
+
+Problem id: N110 (Bonnesen's question on constant maximal sections and constant projections); the results answer the companion question of Gardner printed next to it,
+Question 13 of the survey [RYZ12]. Constructor A, 22 December 2026, 04:17–07:20 PT.
+
+**Status: PROVED** (Theorems 1 and 2, Proposition 3). N110 itself and Lemma V stay open; Section 9 says where the attempts stopped.
+
+## 1. Claims
+
+A *convex body* is a compact convex set with interior points; $S^2$ is the unit sphere of $\mathbb R^3$, $\sigma$ its surface measure, $o$ the origin.
+
+> **Theorem 1.** Let $K\subset\mathbb R^3$ be a convex body with $o\in\operatorname{int}K$. If all chords of $K$ through $o$ have the same length and all orthogonal projections of $K$ on planes have the same area, then $K$ is a ball centred at $o$.
+
+> **Theorem 2.** Let $K\subset\mathbb R^3$ be a convex body with $o\in\operatorname{int}K$. If all sections of $K$ by planes through $o$ have the same area and all orthogonal projections of $K$ on planes have the same area, then $K$ is a ball centred at $o$.
+
+No smoothness and no closeness to a ball is assumed. Theorem 1 is the affirmative answer to [RYZ12, Question 13].
+
+> **Proposition 3** (Lemma V without the mean term). For $u\in S^2$ let $C_u=S^2\cap u^\perp$, and let $\partial_u$ be the derivative in direction $u$. If $\varphi\in C^3(S^2)$ is odd and $\int_{C_u}(\partial_u\varphi)^2ds$ does not depend on $u$, then $\varphi=0$.
+
+## 2. Ledger
+
+| Statement | Tag |
+|---|---|
+| Theorem 1 | [proved]; one inequality between elementary functions of two real variables on a compact set is verified by interval arithmetic (`code_A/verify_boxes.py`, 1420 boxes) and, independently, by the 16-line Table 1 that can be checked with a pocket calculator |
+| Theorem 2 | [proved]; same, interval arithmetic only (1908 boxes) |
+| Proposition 3 | [proved] |
+| Tests of all lemmas on explicit bodies of revolution (Section 8) | [numerical], not part of the proof |
+| The same statement for the condition $\rho(\theta)^p+\rho(-\theta)^p=$ const, $1<p<2$ | [numerical], not claimed |
+| Lemma V, N110 | [failed], Section 9 |
+
+## 3. Setting, regularity
+
+Let $p\in\{1,2\}$; $p=1$ is Theorem 1, $p=2$ is Theorem 2. $\rho_K$ and $h_K$ are the radial and the support function of $K$ on $S^2$, $L:=-K$, so $\rho_L(\theta)=\rho_K(-\theta)$, $h_L(n)=h_K(-n)$. After a dilatation the hypotheses are
+$$\rho_K^p+\rho_L^p=2\ \text{ on }S^2,\qquad(\mathrm{H1})\qquad\qquad \text{area of }K|u^\perp=\pi r^2\ \text{ for all }u\in S^2.\qquad(\mathrm{H2})$$
+For $p=2$: the area of $K\cap u^\perp$ is $\frac14\int_{C_u}(\rho_K^2+\rho_L^2)ds$, and the Funk transform is injective on even continuous functions. We have to show $\rho_K\equiv1$. Since $h\ge\rho$ on $S^2$,
+$$h_K(n)^p+h_L(n)^p\ge2\qquad(n\in S^2).\tag{3.1}$$
+
+**Lemma 1.** (a) $\rho_K\in C^{1,1}(S^2)$. (b) The surface area measures are $S_K=s_K\sigma$, $S_L=s_L\sigma$ with $s_L(n)=s_K(-n)$, and for almost every $n$: $s_K(n)+s_L(n)=2r^2$, $s_K(n)>0$, $s_L(n)>0$.
+(c) Let $f=\log\rho_K$, $v=\nabla f$ (gradient on $S^2$), $x=|v|^2$. The outer unit normal of $K$ at $\rho_K(\theta)\theta$ is $N(\theta)=(\theta-v)/\sqrt{1+x}$, and $h_K(N(\theta))=\rho_K(\theta)/\sqrt{1+x}$. The map $N:S^2\to S^2$ is Lipschitz and onto, and $N^{-1}$ maps null sets to null sets.
+(d) For almost every $\theta$ the second derivatives of $f$ exist at $\theta$, the symmetric matrix $B:=I+v\otimes v-\nabla^2f$ on $T_\theta S^2$ is positive definite, and
+$$s_K(N(\theta))=\frac{\rho_K^2(1+x)^2}{\det B}.\tag{3.2}$$
+*The same holds for $L$*; we write $\tilde f=\log\rho_L$, $\tilde v=\nabla\tilde f$, $\tilde N$, $\tilde B$.
+
+*Proof.* (a) In the chart $y\mapsto(\theta_0+y)/|\theta_0+y|$, $y\perp\theta_0$, we have $\rho_K=\sqrt{1+|y|^2}/c(y)$ with $c(y)=\|\theta_0+y\|_K$ convex, positive and Lipschitz near $0$. Since $D^2(1/c)=-c^{-2}D^2c+2c^{-3}Dc\otimes Dc$ (for smooth $c$, and then by approximation),
+$1/c$ is semiconcave, and so are $\rho_K$ and $\rho_K^2$. The same holds for $L$. By (H1), $\rho_K^p=2-\rho_L^p$ is semiconcave and semiconvex, hence $C^{1,1}$.
+
+(b) By Cauchy's formula, $\int|\langle u,n\rangle|\,d(S_K+S_L)(n)=4\pi r^2=\int|\langle u,n\rangle|\,2r^2d\sigma(n)$ for all $u$. The cosine transform is injective on even measures, so $S_K+S_L=2r^2\sigma$. This gives (b) except for the positivity.
+
+(c) The formulas for $N$ and $h_K(N)$ are elementary; $N$ is Lipschitz by (a), and onto because every $n$ is an outer normal at some boundary point. For a Borel set $\omega\subset S^2$
+$$\int_\omega s_K\,d\sigma=S_K(\omega)=\int_{N^{-1}(\omega)}m\,d\sigma,\qquad m=\rho_K^2\sqrt{1+x}\,;\tag{3.3}$$
+$m\,d\sigma$ is the area element of $\partial K$. As $m$ is bounded from below, $|\omega|=0$ implies $|N^{-1}(\omega)|=0$. For $\omega=\{s_K=0\}$, (3.3) gives $|N^{-1}(\omega)|=0$, hence $|\omega|=|N(N^{-1}(\omega))|=0$. So $s_K>0$ almost everywhere, and the same for $s_L$.
+
+(d) Let $J=|\det DN|$. The support function $h_K$ is differentiable at almost every $n$, so $N^{-1}(n)$ is one point for almost every $n$. By the area formula and (3.3), for Borel $E\subset S^2$:
+$\int_Es_K(N)J\,d\sigma=\int_{N(E)}s_K\,d\sigma=\int_{N^{-1}(N(E))}m\,d\sigma=\int_Em\,d\sigma$, because $N^{-1}(N(E))\setminus E$ lies in the $N$-preimage of a null set. Hence $m=s_K(N)J$ and $J>0$ almost everywhere.
+At a point where $f$ is twice differentiable, the surface $\rho_K(\theta)\theta$ has the first fundamental form $\rho_K^2(\delta_{ij}+f_if_j)$ and the second fundamental form $\rho_K(\delta_{ij}+f_if_j-f_{ij})/\sqrt{1+x}$ (positive for convex bodies). So $B\ge0$, the Gauss curvature is
+$\kappa=\det B/(\rho_K^2(1+x)^2)$, and $J=\kappa m$. This gives (3.2) and $\det B>0$. $\square$
+
+**Lemma 2 (the two ends of a chord).** Let $a=\rho_K(\theta)^p$, $b=\rho_L(\theta)^p=2-a$, $\kappa=a/b$. Then $\tilde v=-\kappa v$, and for almost every $\theta$
+$$\tfrac12aB+\tfrac12b\tilde B=I+(1+p)\,\kappa\,v\otimes v.\tag{3.4}$$
+*Proof.* Differentiate $e^{pf}+e^{p\tilde f}=2$: $av+b\tilde v=0$ and $a(\nabla^2f+p\,v\otimes v)+b(\nabla^2\tilde f+p\,\tilde v\otimes\tilde v)=0$. So $aB+b\tilde B=2I+(1+p)(a\,v\otimes v+b\,\tilde v\otimes\tilde v)$, and $a+b\kappa^2=a(1+\frac ab)=2\kappa$. $\square$
+
+**From now on we assume that $\rho_K\not\equiv1$ and look for a contradiction.** Put
+$$\Omega=\{\rho_K<1\},\qquad F=-\log\rho_K,\qquad U=\{n\in S^2:h_K(n)<1\},\qquad Q=\operatorname*{ess\,sup}_{U}\frac{s_K}{h_K^2},\qquad q=Q^{-1/2},\qquad d=\min\rho_K .$$
+By (H1) $\Omega\ne\emptyset$ and $-\Omega=\{\rho_K>1\}$, so $|\Omega|\le2\pi$. If $\theta\in\Omega$, then $h_K(N(\theta))\le\rho_K(\theta)<1$, so $U$ is open and non-empty. $Q\le2r^2/d^2<\infty$.
+
+## 4. Upper bound for $r$
+
+**Lemma 3.** Almost everywhere in $\Omega$
+$$\operatorname{tr}B\ge2q(1+x)^{3/2},\qquad-\Delta F\le2\eta,\qquad\text{where }\ \eta=1-q\ \text{ if }Q\le9,\qquad\eta=\tfrac12+\tfrac Q{54}\ \text{ if }Q\ge9.\tag{4.1}$$
+*Moreover $Q>1$.*
+
+*Proof.* Let $\theta\in\Omega$. Then $N(\theta)\in U$, and for almost every such $\theta$, $s_K(N(\theta))\le Q\,h_K(N(\theta))^2=Q\rho_K^2/(1+x)$. With (3.2): $\det B\ge q^2(1+x)^3$, and $\operatorname{tr}B\ge2\sqrt{\det B}$. As $\operatorname{tr}B=2+x+\Delta F$, we get
+$-\Delta F\le2+x-2q(1+x)^{3/2}$. The maximum of the right side over $x\ge0$ is $2-2q$ if $3q\ge1$ (at $x=0$); if $3q<1$, it is attained at $1+x=(3q)^{-2}=Q/9$ and equals $1+Q/27$. If $Q\le1$, then $-\Delta F\le0$ in $\Omega$ and $F=0$ on $\partial\Omega$, so $F\le0$ in $\Omega$ by the maximum principle, a contradiction. $\square$
+
+**Lemma 4.** Let $G\in C^{1,1}(S^2)$, $\Omega=\{G>0\}$, $|\Omega|\le2\pi$, $\mu(\tau)=|\{G>\tau\}|$. For $0\le\tau_1<\tau_2\le\max G$
+$$\mu(\tau_1)-\mu(\tau_2)\ \ge\ \int_{\tau_1}^{\tau_2}\frac{\mu(\tau)(4\pi-\mu(\tau))}{M(\tau)}\,d\tau,\qquad M(\tau)=\int_{\{G>\tau\}}(-\Delta G)\,d\sigma .\tag{4.2}$$
+*If $-\Delta G\le k$ in $\Omega$ with a constant $k>0$, then $\mu(\tau)\le2\pi(2-e^{\tau/k})_+$ for $\tau\ge0$. So $G\le k\log2$, and for every non-decreasing Lipschitz function $H$ with $H(0)=0$*
+$$\int_\Omega H(G)\,d\sigma\le2\pi\int_1^2H(k\log t)\,dt .\tag{4.3}$$
+*Proof.* By the coarea formula the left side of (4.2) is at least $\int_{\tau_1}^{\tau_2}\int_{\{G=\tau\}}|\nabla G|^{-1}d\mathcal H^1d\tau$. For almost every $\tau$: $\mathcal H^1(\{G=\tau\})^2\le\int_{\{G=\tau\}}|\nabla G|\cdot\int_{\{G=\tau\}}|\nabla G|^{-1}$; $\int_{\{G=\tau\}}|\nabla G|\,d\mathcal H^1=M(\tau)$ (test $-\Delta G$ with
+$\min(1,(G-\tau)_+/\varepsilon)$ and let $\varepsilon\to0$); and $\mathcal H^1(\{G=\tau\})^2\ge\mu(4\pi-\mu)$ by the isoperimetric inequality on $S^2$. This proves (4.2). If $-\Delta G\le k$, then $M\le k\mu$, and (4.2) says that $w=4\pi-\mu$ satisfies $w(\tau_2)-w(\tau_1)\ge\frac1k\int_{\tau_1}^{\tau_2}w$. So
+$w(\tau)\ge w(0)e^{\tau/k}\ge2\pi e^{\tau/k}$ as long as $\mu(\tau)>0$. Finally $\int_\Omega H(G)=\int_0^\infty H'(\tau)\mu(\tau)d\tau$, and $(2-e^{\tau/k})_+$ is the length of $\{t\in[1,2]:k\log t>\tau\}$. $\square$
+
+By (4.1) we can apply the lemma to $F$ with $k=2\eta$. In particular
+$$d=\min\rho_K\ge4^{-\eta}.\tag{4.4}$$
+
+**Lemma 5.** $r^2-1\le D_p(\eta)$, where
+$$D_1(\eta)=\int_1^2\Big[(1-t^{-2\eta})^2+\frac\eta2(1-t^{-4\eta})\Big]dt,\qquad D_2(\eta)=\frac\eta2\int_1^2\log(2-t^{-4\eta})\,dt .$$
+*Proof.* By (3.3) $4\pi r^2=S_K(S^2)=\int\rho_K\sqrt{\rho_K^2+|\nabla\rho_K|^2}\,d\sigma\le\int(\rho_K^2+\frac12|\nabla\rho_K|^2)\,d\sigma$. We collect the values at $\theta\in\Omega$ and at $-\theta$; on $\{\rho_K=1\}$ the gradient vanishes almost everywhere. Write $\rho=\rho_K(\theta)$, $\theta\in\Omega$.
+
+$p=1$: $\rho_K(-\theta)=2-\rho$, so $4\pi r^2\le4\pi+\int_\Omega[2(1-\rho)^2+|\nabla\rho|^2]$. With $\rho=e^{-F}$ and $\Psi=\frac12(1-e^{-2F})$: $\int_\Omega|\nabla\rho|^2=\int_\Omega\nabla\Psi\cdot\nabla F=\int_\Omega\Psi\,(-\Delta F)\le\eta\int_\Omega(1-\rho^2)$ (integrate by parts on $S^2$ with $\Psi$ extended by $0$).
+So $4\pi(r^2-1)\le\int_\Omega[2(1-\rho)^2+\eta(1-\rho^2)]$, a non-decreasing function of $F$. Apply (4.3).
+
+$p=2$: $\rho_K(-\theta)=\sqrt{2-\rho^2}$, so $\int\rho_K^2=4\pi$, and the two values of $\frac12|\nabla\rho_K|^2$ add up to $|\nabla\rho|^2/(2-\rho^2)=\nabla\Psi\cdot\nabla F$ with $\Psi=\frac12\log(2-e^{-2F})$. So $4\pi(r^2-1)\le\int_\Omega\Psi(-\Delta F)\le\eta\int_\Omega\log(2-\rho^2)$. Apply (4.3). $\square$
+
+## 5. Lower bound for $r$
+
+For $0<a\le1$, $b=2-a$, $w\ge1$ put $\varrho_1=1-\frac12qa$ and
+$$J_1=(2-3q)(1-a)-\tfrac14qa^2,\qquad J_2=3(1-q)-(\tfrac52-3q)a-\tfrac14qa^2,\qquad\varrho_3=J_p/b,$$
+$$f_1(a,w)=Qa^2\Big(\frac{1+w}2\Big)^2+\frac{b^4}{4(\varrho_1+(w-1)\varrho_3^+)^2},\qquad f_2(a,w)=Qaw+\frac{b^3}{4(\varrho_1+(w-1)\varrho_3^+)^2}.\tag{5.1}$$
+
+**Lemma 6.** $2r^2\ge\min\{f_p(a,w):d^p\le a\le1,\ w\ge1\}$.
+
+*Proof.* Let $\varepsilon>0$ and $E=\{n\in U:s_K(n)\ge(Q-\varepsilon)h_K(n)^2\}$, a set of positive measure. As $s_L>0$ almost everywhere, $S_L(E)>0$, and by (3.3) for $L$ the set $\tilde N^{-1}(E)$ has positive measure. Choose $\theta$ in it such that all almost-everywhere statements above hold at $\theta$, $N(\theta)$ and $n_1:=\tilde N(\theta)$. Let $a,b,\kappa,x$ be as in Lemma 2 and
+$$\tilde t=1+|\tilde v|^2=1+\kappa^2x,\qquad\ell=h_L(n_1)=\rho_L(\theta)\tilde t^{-1/2},\qquad A=2-\ell^p=2-b\,\tilde t^{-p/2}.$$
+By (3.1) $h_K(n_1)^p\ge A$. Since $n_1\in U$, $A<1$; hence $b\ge\ell^p>1$, $a<1$, $\theta\in\Omega$; also $A\ge2-b=a>0$. Therefore
+$$2r^2=s_K(n_1)+s_L(n_1)\ge(Q-\varepsilon)A^{2/p}+s_L(n_1).\tag{5.2}$$
+By (3.2) for $L$, $s_L(n_1)=\rho_L^2\tilde t^2/\det\tilde B$. The trace of (3.4), (4.1) and Bernoulli's inequality give
+$$b\sqrt{\det\tilde B}\le\tfrac12b\operatorname{tr}\tilde B=2+(1+p)\kappa x-\tfrac12a\operatorname{tr}B\le2W,\qquad W:=1+\tfrac{1+p}2\kappa x-\tfrac12qa(1+\tfrac32x).$$
+So
+$$\sqrt{s_L(n_1)}\ge\frac{b^{1+1/p}\,\tilde t}{2W}.\tag{5.3}$$
+Now $x=(\tilde t-1)/\kappa^2$, so $W=\varrho_1+c(\tilde t-1)$ with $c=\frac ba\varrho_2$, $\varrho_2=\frac{1+p}2-\frac34qb$, and $W/\tilde t=\varrho_1+(c-\varrho_1)(1-\tilde t^{-1})$. Define $w\ge1$ by $A=a\frac{1+w}2$ for $p=1$ and by $A=aw$ for $p=2$. For $p=1$, $A-a=b(1-\tilde t^{-1/2})$ and $1-\tilde t^{-1}\le2(1-\tilde t^{-1/2})=(w-1)\frac ab$;
+for $p=2$, $A-a=b(1-\tilde t^{-1})$ and $1-\tilde t^{-1}=(w-1)\frac ab$. In both cases $W/\tilde t\le\varrho_1+(w-1)(\varrho_2-\frac ab\varrho_1)^+$, and $b\varrho_2-a\varrho_1=J_p$ (insert $b=2-a$). So (5.2), (5.3) give $2r^2\ge f_p(a,w)-\varepsilon$. As $a=\rho_K(\theta)^p\ge d^p$ and $f_p\to\infty$ for $w\to\infty$, the lemma follows for $\varepsilon\to0$. $\square$
+
+*Two remarks used below.* For all $z,\mu>0$ we have $z^{-2}\ge3\mu^{-2}-2z\mu^{-3}$. With $(\frac{1+w}2)^2\ge w$ this gives for every $\mu>0$
+$$2\mu^3Qa^2\ge b^3J_1^+\ \Longrightarrow\ f_1(a,w)\ge Qa^2+\frac{b^4(3\mu-2\varrho_1)}{4\mu^3};\qquad2\mu^3Qa\ge b^2J_2^+\ \Longrightarrow\ f_2(a,w)\ge Qa+\frac{b^3(3\mu-2\varrho_1)}{4\mu^3}\tag{5.4}$$
+for all $w\ge1$. And for $p=1$, $\varrho_3\le\varrho_2=1-\frac34qb\le\varrho_1\le1$ (as $b\ge1\ge a$), so by the inequality of the arithmetic and geometric means ($\frac12Qa^2w$ twice and the last term)
+$$f_1(a,w)\ge Qa^2w+\frac{b^4}{4\varrho_1^2w^2}\ge3\Big(\frac{Qa^2b^2}{4\varrho_1}\Big)^{2/3}.\tag{5.5}$$
+
+## 6. Two bounds that do not depend on $Q$
+
+**Lemma 7.** (a) $2r^2<4$ if $p=1$, and $2r^2<2.62$ if $p=2$. (b) $d\ge2-\sqrt3$ if $p=1$, and $d^2>0.1196$ if $p=2$.
+
+*Proof.* (a) Let $\rho_K(-e)=d$. The ball $dB$ lies in $K$ and touches $\partial K$ at $-de$, so $K\subset\{y:\langle y,e\rangle\ge-d\}$. By (H1) $K\subset RB$ with $R=2-d$ for $p=1$ and $R=\sqrt{2-d^2}$ for $p=2$. For $u\perp e$ this gives $\pi r^2\le\frac\pi2R^2+2Rd$.
+For $p=1$: $\frac\pi2(2-d)^2+2d(2-d)=2\pi-(2\pi-4)d-(2-\frac\pi2)d^2<2\pi$. For $p=2$, with $d=\sqrt2\sin\phi$: $2r^2\le2-d^2+\frac4\pi d\sqrt{2-d^2}=1+\cos2\phi+\frac4\pi\sin2\phi\le1+\sqrt{1+16/\pi^2}<2.62$.
+
+(b) Let $S=4$ for $p=1$, $S=2.62$ for $p=2$. By (a) and Lemma 1(b), $s_K<S$ almost everywhere. We show $d\ge\sqrt S-\sqrt{S-1}$: the near side of $K$ is not nearer to $o$ than the near side of the sphere of radius $\sqrt S$ that cuts the unit sphere in a great circle.
+Let $\tau=S^{-1/2}$. In $\Omega$, (3.2) gives $\det B\ge\tau^2\rho_K^2(1+x)^2$, so, with $\rho=\rho_K$,
+$$-\Delta F=2+x-\operatorname{tr}B\le2(1-\tau\rho)+(1-2\tau\rho)x .$$
+Let $g(0)=0$, $g'(F)=\exp(F+2\tau(e^{-F}-1))$, and $G=g(F)$. Then $g''=(1-2\tau\rho)g'$ and $-\Delta G=-g'\Delta F-g''x\le H(G)$ in $\Omega$, where $H(G):=2g'(F)(1-\tau\rho)$. One finds
+$$H'(G)=2-4\tau\rho(1-\tau\rho)\in[1,2).$$
+*Model.* Let $\rho_0(t)=\sqrt{1+(S-1)t^2}-\sqrt{S-1}\,t$, $0\le t\le1$. In direction $\theta$ with $\langle\theta,e_0\rangle=t$ this is the radial function of the sphere of radius $\sqrt S$ with centre $-\sqrt{S-1}\,e_0$. For this sphere all inequalities above are equalities ($s=S$, $B$ is a multiple of $I$), so $G_0=g(-\log\rho_0)$ satisfies $-((1-t^2)G_0')'=H(G_0)$, that is
+$(1-t^2)G_0'(t)=\int_t^1H(G_0)ds$, and $G_0(0)=0$.
+
+*Rearrangement.* Let $\mu(\tau_1)=|\{G>\tau_1\}|$ and $v(t)=\sup\{\tau_1\ge0:\mu(\tau_1)>2\pi(1-t)\}$ ($\sup\emptyset=0$) for $0\le t\le1$. $v$ is continuous and non-decreasing, $v(0)=0$, and by (4.2) with $M(\tau_1)\le\int_{\{G>\tau_1\}}H(G)$ and $\mu(v(t))=2\pi(1-t)$ (where $v>0$) it is locally Lipschitz on $[0,1)$ with
+$$(1-t^2)v'(t)\le\int_t^1H(v(s))\,ds\qquad\text{for almost every }t;$$
+so $v$ is Lipschitz on $[0,1]$. *Comparison.* Let $z=v-G_0$, $Y(t)=\int_t^1(H(v)-H(G_0))ds$. By the mean value theorem $H(v)-H(G_0)=hz$ with $1\le h<2$. So $Y'=-hz$, $(1-t^2)z'\le Y$, $z(0)=0$, $Y(1)=0$. Multiply by $Y^+/(1-t^2)$ and integrate:
+$$\int_0^1\frac{(Y^+)^2}{1-t^2}dt\ge\int_0^1z'Y^+dt=-\int_0^1z(Y^+)'dt=\int_0^1\frac{((Y^+)')^2}h\,dt .$$
+For Lipschitz functions $y$ on $[0,1]$ with $y(1)=0$ we have $\int_0^1y'^2\ge2\int_0^1\frac{y^2}{1-t^2}$: put $y=(1-t^2)k$; then $\int y'^2=\int(1-t^2)^2k'^2+2\int(1-t^2)k^2$. Since $\frac1h>\frac12$, we conclude $(Y^+)'=0$, $Y^+=0$. Then $z'\le0$ and $z\le0$, so $G\le v(1)\le G_0(1)$, that is $\rho_K\ge\rho_0(1)=\sqrt S-\sqrt{S-1}$ in $\Omega$.
+For $S=4$ this is $2-\sqrt3$; for $S=2.62$ its square is $0.1196\ldots$ $\square$
+
+## 7. End of the proofs
+
+By Lemmas 5 and 6
+$$2+2D_p(\eta)\ \ge\ 2r^2\ \ge\ \min\{f_p(a,w):d^p\le a\le1,\ w\ge1\}.\tag{7.1}$$
+
+### 7.1 Theorem 1 ($p=1$)
+
+**Case $1<Q\le9/4$.** Here $q\ge\frac23$, $0<\eta\le\frac13$, and $J_1\le-\frac14qa^2<0$. So $f_1\ge\alpha^2+\beta^2$, $\alpha=\frac aq$, $\beta=\frac{(2-a)^2}{2-qa}$. Let $u=2-qa$, $\omega=\frac75\eta$. Then $\alpha=q^{-2}(2-u)$, $\beta=q^{-2}(u-4\eta+4\eta^2/u)$, and by the inequalities of Cauchy and of the arithmetic and geometric means
+$$\sqrt{(1-\omega^2)^2+1}\,\sqrt{\alpha^2+\beta^2}\ \ge(1-\omega^2)\alpha+\beta=q^{-2}\Big[2(1-\omega^2)-4\eta+\omega^2u+\frac{4\eta^2}u\Big]\ge\frac2{q^2}\big[q^2-(\omega-\eta)^2\big].$$
+So
+$$\tfrac12f_1-1\ \ge\ \frac{\big(1-\frac{4\eta^2}{25(1-\eta)^2}\big)^2}{1-\omega^2+\frac12\omega^4}-1\ \ge\ \eta^2\big(1.6335-1.4319\,\eta+1.0512\,\eta^2\big).$$
+For the last step let $y=\omega^2=1.96\eta^2\le0.2178$: $\frac1{1-y+y^2/2}=\frac{1+y+y^2/2}{1+y^4/4}\ge1+0.9967y+\frac12y^2$, $(1-\eta)^{-2}\le1+\frac{15}4\eta$ and $1+y+\frac12y^2\le1+0.7246\,\eta$ for $0\le\eta\le\frac13$; multiply out.
+On the other hand, $(1-e^{-s})^2\le s^2-s^3+\frac7{12}s^4$ for $0\le s\le6$ and $1-e^{-2s}\le2s-2s^2+\frac43s^3$; with $s=2\eta\log t$ and $L_k=\int_1^2(\log t)^kdt$ ($L_1=0.38629\ldots$, $L_2=0.18831\ldots$, $L_3=0.10109\ldots$, $L_4=0.05727\ldots$)
+$$D_1(\eta)\le(4L_2+2L_1)\eta^2-(8L_3+4L_2)\eta^3+\big(\tfrac{28}3L_4+\tfrac{16}3L_3\big)\eta^4<\eta^2(1.526-1.562\,\eta+1.074\,\eta^2).$$
+The difference of the two bounds is $\eta^2(0.1075+0.1301\eta-0.0228\eta^2)>0$. This contradicts (7.1).
+
+**Case $9/4\le Q\le29$.** By (4.4) and Lemma 7, $a\ge d\ge m(Q):=\max(4^{-\eta},2-\sqrt3)$. The inequality
+$$f_1(a,w)>2+2D_1(\eta)\qquad(\tfrac94\le Q\le29,\ m(Q)\le a\le1,\ w\ge1)\tag{7.2}$$
+contradicts (7.1). It is verified with (5.4) in interval arithmetic by `code_A/verify_boxes.py`. It also follows from Table 1. *How to read the table.* $D_1$ and $\eta$ increase with $Q$; $a_1=m(Q_1)$, $q_1=Q_1^{-1/2}$. In the first part, for $Q_0\le Q\le Q_1$ and $a_1\le a\le1$, (5.4) is applied with the given $\mu$: the condition holds because
+$c:=2\mu^3Q_0a^2-(2-a)^3J_1(q_1,a)^+$ is increasing in $a$ and positive at $a_1$ ($J_1$ decreases in $q$ and, for $q<\frac23$, in $a$), and then $f_1\ge R(a):=Q_0a^2+\frac{(2-a)^4(3\mu-2+q_1a)}{4\mu^3}$. As $R''\ge2Q_0$ on $[a_1,1]$ (which holds if $9\mu-6-4q_1+5q_1a_1\ge0$), $R\ge R(a_1)-\frac{(R'(a_1)^-)^2}{4Q_0}$; this is the entry "lower bound".
+In the second part the lower bound is $3\big(\frac{Q_0a_1^2(2-a_1)^2}{4-2q_1a_1}\big)^{2/3}$, from (5.5), because $a(2-a)$ and $1/(4-2qa)$ increase with $a$. $D_1(\eta)=1-2I(2\eta)+I(4\eta)+\frac\eta2(1-I(4\eta))$, $I(m)=\int_1^2t^{-m}dt=\frac{1-2^{1-m}}{m-1}$.
+
+**Table 1** (lower bounds are rounded down, the last column is rounded up).
+
+| $Q_0$ | $Q_1$ | $\mu$ | $a_1$ | $c(a_1)$ | lower bound of $f_1$ | $2+2D_1(\eta(Q_1))$ |
+|---|---|---|---|---|---|---|
+| 2.25 | 2.4 | 0.79 | 0.6117 | 0.8302 | 2.2788 | 2.2728 |
+| 2.4 | 2.6 | 0.80 | 0.5906 | 0.8489 | 2.3108 | 2.3061 |
+| 2.6 | 2.85 | 0.82 | 0.5682 | 0.7838 | 2.3549 | 2.3439 |
+| 2.85 | 3.2 | 0.84 | 0.5426 | 0.6649 | 2.4039 | 2.3909 |
+| 3.2 | 3.75 | 0.86 | 0.5114 | 0.4501 | 2.4650 | 2.4530 |
+| 3.75 | 4.75 | 0.89 | 0.4722 | 0.0971 | 2.5490 | 2.5401 |
+| 4.75 | 6.5 | 1 | 0.4306 | 0.0198 | 2.6534 | 2.6445 |
+| 6.5 | 7.9 | 1 | 0.4093 | 0.0221 | 2.9227 | 2.7028 |
+| 7.9 | 9 | 1 | 0.3968 | 0.0572 | 3.1139 | 2.7391 |
+| 9 | 10 | | 0.3867 | | 2.8646 | 2.7693 |
+| 10 | 12 | | 0.3674 | | 2.8990 | 2.8299 |
+| 12 | 15 | | 0.3401 | | 3.0009 | 2.9216 |
+| 15 | 17.5 | | 0.3190 | | 3.2380 | 2.9985 |
+| 17.5 | 21 | | 0.2916 | | 3.2386 | 3.1066 |
+| 21 | 25 | | 0.2679 | | 3.3157 | 3.2301 |
+| 25 | 29 | | 0.2679 | | 3.7195 | 3.3532 |
+
+**Case $Q\ge29$.** For $2-\sqrt3\le a\le1$: $ab=a(2-a)\ge(2-\sqrt3)\sqrt3=2\sqrt3-3$. By (5.5) with $\varrho_1\le1$, $f_1\ge3\big(\frac{29}4(2\sqrt3-3)^2\big)^{2/3}=4.037\ldots>4>2r^2$, which contradicts (7.1).
+
+So $\rho_K\equiv1$. $\square$ (Theorem 1)
+
+### 7.2 Theorem 2 ($p=2$)
+
+Now $a\ge d^2\ge16^{-\eta}$ and $a>0.1196$.
+
+**Case $1<Q\le100/81$** ($\eta\le\frac1{10}$). We go back to (5.2), (5.3). There $a\ge16^{-1/10}>\frac34$, so $\kappa=\frac ab>\frac35$. We claim $\tilde t^{5/2}(1-\frac12qA)\ge W$. As $A=2-b/\tilde t$, the left side is $(1-q)\tilde t^{5/2}+\frac12qb\,\tilde t^{3/2}\ge(1-q)(1+\frac52\kappa^2x)+\frac12qb(1+\frac32\kappa^2x)$. Subtract $W=1+\frac32\kappa x-\frac12qa(1+\frac32x)$ and use $a+b=2$,
+$b\kappa^2+a=2\kappa$: the difference is at least $\eta\kappa x(\frac52\kappa-\frac32)\ge0$. Since $b=\ell^2\tilde t$ and $\ell^2=2-A$, (5.3) becomes $s_L(n_1)\ge\frac{(2-A)^3}{(2-qA)^2}$. Put $A'=2-A$, so $2-qA=A'+\eta A$. With $(1+z)^{-2}\ge1-2z+3z^2-4z^3$ $(z\ge0)$ and $Q\ge1+2\eta+3\eta^2$
+$$QA+\frac{A'^3}{(A'+\eta A)^2}\ \ge\ 2+6\eta^2\frac A{A'}-4\eta^3\frac{A^3}{A'^2}\ \ge\ 2+3.6\,\eta^2-0.4\,\eta^2,$$
+because $\frac34<A<1$. So $2r^2\ge2+3.2\eta^2$. But $\log(2-s)\le1-s$ and $1-t^{-4\eta}\le4\eta\log t$ give $D_2(\eta)\le2\eta^2(2\log2-1)<0.773\,\eta^2$. This contradicts Lemma 5.
+
+**Case $100/81\le Q\le9$.** The inequality $f_2(a,w)>2+2D_2(\eta)$ for $16^{-\eta}\le a\le1$, $w\ge1$ contradicts (7.1). It is verified with (5.4) in interval arithmetic by `code_A/verify_boxes.py`; there $D_2$ is replaced by the larger function obtained from $\log(1+y)\le y-\frac{y^2}2+\frac{y^3}3$.
+(The quotient of $\min f_2-2$ and $2D_2$ is at least $1.38$ in this range; it is smallest near $Q=3$.)
+
+**Case $Q\ge9$.** Now $\varrho_1\le1$ and $\varrho_3\le\varrho_2\le\frac32$. With $v=\frac{3w-1}2\ge1$ we have $w=\frac{2v+1}3$ and
+$$f_2\ge\frac{Qa}3+\frac{2Qa}3v+\frac{b^3}{4v^2}\ge\frac{Qa}3+3\Big(\frac{Q^2a^2(2-a)^3}{36}\Big)^{1/3}=:\Lambda(a).$$
+The function $a^2(2-a)^3$ increases on $[0,\frac45]$ and decreases on $[\frac45,1]$ to the value $1$; so for $a_0\le a\le1$, if $a_0^2(2-a_0)^3\le1$, $\Lambda(a)\ge\Lambda(a_0)$.
+*If $9\le Q\le12$*, take $a_0=16^{-\eta(Q)}\le0.1575$. $Qa_0=\frac Q4\,16^{-Q/54}$ increases for $Q\le19$, so $Qa_0\ge9\cdot16^{-2/3}>1.417$ and $\Lambda(a_0)>0.472+3\big(\frac{1.417^2\cdot1.8425^3}{36}\big)^{1/3}>2.58$. But $2+2D_2(\eta)\le2+\eta(1-I(4\eta))\le2.45$ for $\eta\le\eta(12)=\frac{13}{18}$.
+*If $Q\ge12$*, take $a_0=\max(16^{-\eta(Q)},0.1196)$. Then $Qa_0\ge1.62$ (for $12\le Q\le14$ because $Q16^{-\eta(Q)}$ increases, for $Q\ge14$ because $0.1196\cdot14>1.67$), $a_0\le0.1351$, and $\Lambda(a_0)>0.54+3\big(\frac{1.62^2\cdot1.8649^3}{36}\big)^{1/3}>2.87>2.62>2r^2$. Both contradict (7.1).
+
+So $\rho_K\equiv1$. $\square$ (Theorem 2)
+
+### 7.3 Proposition 3
+
+Let $T=\nabla\varphi\otimes\nabla\varphi$, an even tensor field. By the tensor form of Funk's identity (`targets/bonnesen-constant-sections/constructor_A.md`, Lemma 7.1) $\int_{C_u}(\partial_u\varphi)^2ds=\frac12\int_{S^2}|\langle u,\theta\rangle|\,D(\theta)\,d\sigma(\theta)$ with
+$D=\operatorname{div}\operatorname{div}T+|\nabla\varphi|^2=\frac12\Delta|\nabla\varphi|^2+(\Delta\varphi)^2+\langle\nabla\varphi,\nabla\Delta\varphi\rangle+|\nabla\varphi|^2$. Bochner's formula on $S^2$, $\frac12\Delta|\nabla\varphi|^2=|\nabla^2\varphi|^2+\langle\nabla\varphi,\nabla\Delta\varphi\rangle+|\nabla\varphi|^2$, turns this into
+$$D=\Delta|\nabla\varphi|^2+2\det\nabla^2\varphi .$$
+$D$ is even and continuous, and the cosine transform is injective on even functions; so $D\equiv c$. (For $\varphi\in C^3$ all terms are continuous.) At a maximum point of $|\nabla\varphi|^2$ either $\nabla\varphi=0$, and then $\varphi$ is constant, or $0=\nabla|\nabla\varphi|^2=2\nabla^2\varphi\,\nabla\varphi$, so $\det\nabla^2\varphi=0$ and $c=\Delta|\nabla\varphi|^2\le0$. But $4\pi c=\int D=\int|\nabla\varphi|^2$. Hence $\nabla\varphi=0$, and $\varphi=0$ because $\varphi$ is odd. $\square$
+
+## 8. Numerical tests (not part of the proof)
+
+* (3.2), (3.4), $h_K(N)$ and (3.1) for bodies without symmetry, against the curvature of the level set $\|y\|_K=1$ computed by finite differences: agreement to $10^{-5}$ or better.
+* The inequalities (4.1) and (5.3) and the estimate of $W/\tilde t$, at 400 random points of such bodies: no violation, the smallest slack about $10^{-5}$.
+* For 18 bodies of revolution that satisfy (H1) (not (H2)): $d\ge4^{-\eta}$, $\frac1{4\pi}S_K(S^2)-1\le D_p(\eta)$ and $s_K(n_1)+s_L(n_1)\ge\min f_p$ hold; the last one with equality when the extremal normal is the axis. So Lemma 6 is sharp, and the two sides of (7.1) are far apart for every non-trivial body that satisfies (H1).
+
+## 9. Bearing on N110, and Lemma V
+
+**What the theorems say for N110.** Let $\mathrm IK$, $\mathrm CK$, $\Pi K$ be the intersection body, the cross-section body (radial function $M_K$) and the projection body of $K\subset\mathbb R^3$, $o\in\operatorname{int}K$; $\mathrm IK\subset\mathrm CK\subset\Pi K$. If $\mathrm IK$ and $\mathrm CK$ are balls centred at $o$, then $K$ is a ball [MM96, Theorem 3].
+If $\mathrm IK$ and $\Pi K$ are balls, then $K$ is a ball (Theorem 2). The third pair, $\mathrm CK$ and $\Pi K$, is Bonnesen's question N110. Consequence: a body $K\subset\mathbb R^3$, not a ball, with $M_K\equiv c_1$, $P_K\equiv c_2$ has no interior point through which all plane sections have the same area, and no equichordal point.
+
+**Why the method does not reach N110.** The proof uses that both hypotheses are pointwise relations between antipodal points (of the radial function, of the curvature as a function of the normal). The position of the maximal section in direction $u$ depends on the whole circle $C_u$, and there is no such relation for $M_K$.
+At second order at the ball one has $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-2\pi m_u^2$, $m_u$ the mean of $\partial_u\varphi$ over $C_u$. Proposition 3 settles the case without the mean term. The mean term adds to $D[\varphi]$ the function $-2\pi\,\mathcal C^{-1}[m^2]$ ($\mathcal C$ the cosine transform), a non-local term of the same order: on the part of $\varphi$ of high frequency it acts as a first-order
+operator with the symbol $-2i|\xi|m(\xi/|\xi|)$, which is not a vector field, and the maximum principle fails.
+
+**Attempts on Lemma V that failed.**
+1. *Multiplier.* Without the mean term $\int_{S^2}(D-\bar D)(\Delta\varphi)^2\ge\frac34\int(\Delta\varphi)^4$. With the mean term the corresponding quartic form is negative for some $\varphi$ of degree 15: the first-order non-local operator does not cancel on triads of frequencies.
+2. *Quantitative version.* The infimum of $\|\mathcal C^{-1}(V_\varphi-\bar V_\varphi)\|_{L^2}\,\|\Delta\varphi\|_{L^2}^{-2}$ over odd $\varphi\perp H_1$ of degree $\le L$ was computed for $L\le25$ [numerical]; its square times $4\pi$ is $0.39$ for $L=25$ and fits $0.247+3.57/L$; the minimizers are zonal. This suggests that Lemma V is true, even for $\varphi\in H^2(S^2)$. We have no proof.
+3. *Non-linear solutions.* A new wave added to $\varphi$ is seen by $\mathcal C^{-1}V$ at first order unless its direction $\nu$ satisfies $\partial_\nu\varphi=m_\nu$; so convex integration is possible at most in low regularity, and smooth solutions are overdetermined (they have to be smooth at both ends of the characteristics).
+
+Smallest missing step: Lemma V, unchanged.
+
+**Still open near the new theorems:** dimension $d\ge4$ (chords, or central hyperplane sections, together with constant brightness); the $i$-chord functions $\rho(\theta)^i+\rho(-\theta)^i$ for other $i$.
+
+## 10. Literature and novelty
+
+* [RYZ12, Question 13]: "Let $K$ in $\mathbb R^3$ be a convex body containing the origin in its interior. If all one-dimensional central sections of $K$ have constant length and $K$ is of constant brightness, does it follow that $K$ is a ball?" ("suggested to us by Gardner"). We found no answer: the paper of Ryabogin and Yaskin (Proc. AMS 141 (2013), arXiv:1201.0544) contains counterexamples to other questions of the survey;
+Gardner's update of *Geometric Tomography* (version 3.0, September 2026) does not mention the question; searches for "constant brightness" and "equichordal" on arXiv and in OpenAlex (22 December 2026) gave nothing. The related papers on equichordal points (arXiv:2501.02159, 2308.02956, 2108.12753, 2010.09864) treat other questions.
+* Constant width and constant brightness: Nakajima 1926 (smooth), Howard 2006. Constant width and an equichordal point (the difference body and the chordal symmetral are balls): [MM96]. $\mathrm IK$ and $\mathrm CK$ balls: [MM96, Theorem 3].
+* For two arbitrary bodies, equal central sections and equal projections do not imply congruence (Ryabogin–Yaskin 2013). Bodies with only one of the properties (H1), (H2) exist in abundance.
+
+Verdict: Theorem 1 NEW AS FAR AS WE CAN TELL (answers a printed question of Gardner). Theorem 2 NEW AS FAR AS WE CAN TELL (we did not find the question printed). Proposition 3 NEW AS FAR AS WE CAN TELL, short.
+Standard tools: Talenti's method of level sets, the isoperimetric inequality on the sphere, Cauchy's formula, injectivity of the Funk and cosine transforms.
+
+## 11. Steps an auditor should attack hardest
+
+1. Lemma 1(c), (d): the change between normals and directions for $C^{1,1}$ bodies, null sets, $s_L>0$ almost everywhere, and the choice of $\theta$ in Lemma 6 (all almost-everywhere statements at $\theta$, $N(\theta)$, $\tilde N(\theta)$ at once).
+2. Lemma 6: $h_K(n_1)^p\ge2-h_L(n_1)^p$, $a<1$, the use of (4.1) at $\theta\in\Omega$, and the algebra from $W/\tilde t$ to $J_p$.
+3. Lemma 3 for $Q\ge9$ and the definition of $Q$ as a supremum over $U$ only.
+4. Lemma 7(b): $1\le H'<2$, the rearranged inequality, the comparison argument, the weighted inequality.
+5. The final inequality: the code, or Table 1.
+
+## 12. Proposed text for the sheet N110 (section "Our progress")
+
+```latex
+\item[(iv)] \emph{Sections or chords through a fixed point.} The third pair of the three classical bodies is settled in $\R^3$, and so is a companion
+question of Gardner \cite[Question~13]{RYZ12}.
+\begin{thm} Let $K\subset\R^3$ be a convex body with $o$ in its interior and with $P_K$ constant. If all chords of $K$ through $o$ have the same length,
+or if all sections of $K$ by planes through $o$ have the same area, then $K$ is a ball centred at $o$.
+\end{thm}
+\noindent So a counterexample to Bonnesen's question in $\R^3$ has no equichordal point and no point through which all plane sections have the same area.
+\emph{Idea of the proof.} Let $\rho$ be the radial function, $s$ the product of the principal radii of curvature as a function of the outer normal, $h$ the
+support function, $K\ne$ ball, and $Q$ the essential supremum of $s/h^2$ over the normals with $h<1$ (the chords have length $2$). On $\{\rho<1\}$ one gets
+$\Delta\log\rho\le2(1-Q^{-1/2})$ for $Q\le9$, and the isoperimetric inequality on the sphere bounds the surface area of $K$ from above. At a normal where $Q$ is attained, the
+relation between the curvatures at the two ends of a chord bounds the sum of the values of $s$ at two opposite normals, which is constant, from below. The
+two bounds contradict each other for every $Q>1$; for $Q$ in a compact interval this is an inequality between elementary functions checked by interval arithmetic.
+\item[(v)] \emph{Lemma V without the mean term.} If $\varphi\in C^3(S^2)$ is odd and $\int_{C_u}(\partial_u\varphi)^2$ is constant, then $\varphi=0$: this integral is the cosine
+transform of $\Delta|\nabla\varphi|^2+2\det\nabla^2\varphi$, and at a maximum of $|\nabla\varphi|$ the determinant vanishes.
+```
+
+Bibliography: [RYZ12] D. Ryabogin, V. Yaskin, A. Zvavitch, *Harmonic analysis and uniqueness questions in convex geometry*, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. 25 (2013), 327–337. [MM96] E. Makai Jr., H. Martini, *On bodies associated with a given convex body*, Canad. Math. Bull. 39 (1996), 448–459.
+[Tal76] G. Talenti, *Elliptic equations and rearrangements*, Ann. Scuola Norm. Sup. Pisa 3 (1976), 697–718. [Gar06] R. J. Gardner, *Geometric Tomography*, 2nd ed., Cambridge 2006.
+
+## 13. Code
+
+`code_A/verify_boxes.py`: the interval-arithmetic verification (output `verify_boxes.out`; less than a second). `code_A/table1.py`: Table 1. `code_A/test_bodies.py`: tests on bodies of revolution (output `test_bodies.out`).

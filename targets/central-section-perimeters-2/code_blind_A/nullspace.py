@@ -2,8 +2,21 @@
 """All local null solutions of mode m (dimension M=floor(m/2)) from the equator, and the determinant of their singular parts at the pole.
 f = G(y_3) Re(y_1+i y_2)^m; D=(1-z^2)^m G ~ A_0+A_1 s^2+..; kernel of DP_m(L) <=> det(A_i^(j)) = 0.  Exploration only."""
 import numpy as np, sys, time
-from volterra2 import grid
-from search import body
+
+
+def grid(n, h):
+    x = np.linspace(0, 1, 20001); t = x * np.pi / 2; e = .6 / h
+    d = 1 / np.sqrt(t ** 2 + e * e) + 1 / np.sqrt((np.pi / 2 - t) ** 2 + e * e) + .5; c = np.concatenate([[0], np.cumsum((d[1:] + d[:-1]) / 2)]); c /= c[-1]
+    return np.interp(np.linspace(0, 1, n + 1), c, t)[:-1]
+
+
+def body(a, b, p):
+    A = np.asarray(a, float) ** 2; B2 = np.asarray(b, float) ** 2; A = A / np.sum(A ** (p / 2)) ** (2 / p); B2 = B2 / np.sum(B2 ** (p / 2)) ** (2 / p); B = B2 - A; k = p / 2
+    def f(z):
+        Q = [Aj + Bj * z * z for Aj, Bj in zip(A, B)]; F = sum(q ** k for q in Q); F1 = sum(k * q ** (k - 1) * 2 * Bj * z for q, Bj in zip(Q, B))
+        F2 = sum(k * ((k - 1) * q ** (k - 2) * (2 * Bj * z) ** 2 + q ** (k - 1) * 2 * Bj) for q, Bj in zip(Q, B)); e = -1 / p
+        r = F ** e; return r, e * F ** (e - 1) * F1, e * F ** (e - 1) * F2 + e * (e - 1) * F ** (e - 2) * F1 ** 2
+    return f
 
 
 def nullspace(bd, h, m, n=150, ng=8):
@@ -30,4 +43,4 @@ def detA(bd, h, m, n=150, ng=8, fr=(.86, .97), eq=(.12, .3)):
 
 if __name__ == '__main__':
     ball = body([1.], [1.], 4)
-    for m in range(2, 9): print("m=%d ball:" % m, " ".join("%+.3e" % detA(ball, 1., m, n) for n in (100, 150, 200, 300)), " ellipsoid h=4:", " ".join("%+.3e" % detA(ball, 4., m, n) for n in (100, 200)), " h=.3:", " ".join("%+.3e" % detA(ball, .3, m, n) for n in (100, 200)), flush=True)
+    for m in range(2, 5): print("m=%d ball:" % m, " ".join("%+.3e" % detA(ball, 1., m, n) for n in (100, 150, 200, 300)), " ellipsoid h=4:", " ".join("%+.3e" % detA(ball, 4., m, n) for n in (100, 200)), " h=.3:", " ".join("%+.3e" % detA(ball, .3, m, n) for n in (100, 200)), flush=True)

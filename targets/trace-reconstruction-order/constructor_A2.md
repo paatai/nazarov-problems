@@ -189,17 +189,111 @@ S_j >= S_{j-1}^2), so along steps of depths b_1, b_2, ... with Sum b_i <= log_2 
 d_0 + 2 Sum (b_i + 1) <= d_0 + 4 log_2 log n + O(1). So the method certifies at most log T(n) <= (4 + o(1)) (log n) log_2 log n.
 (QLB certifies (1/(4 log 2)) (log n) log log n.)
 
-## 4. QLB's shared offsets (heuristic)
+## 4. Shared offsets, as in QLB: Proposition O3' and Corollary O4' [proved]
 
 In QLB the windows of the children of one vertex are moved by V + H_u with a common V and independent H_u; this is what gives
-its gain of N^{-1/4} per level (the probability that two siblings are hit together). Model M has V = 0. With shared offsets,
-if the two forced children carry identical subtrees, the coefficient of the binary set S contains the factor
-E_V[(E_H B(V + H))^2] >= 0, a square, where B(v) is the odd part of a child as a function of its offset; by Theorem O1
-applied one level lower, B is not negligible after smoothing (its zeroth or first moment is nonzero), and the square is of
-polynomial size in the scales. So the same cap (exponent +O(b) per step) should hold; the numerics recorded in the deep check
-of QLB (`catalog/recheck/deep_check_N203_A.md`, Section 8: the leading (2,2)-term of one block equals
-const J^{-1/2}(T_2 t_1)^{-1/2} t_1^{-1/2}, normalized constant 1.98–2.03) show that QLB's estimate of this term is attained.
-Not proved here.
+its gain of N^{-1/4} per level (the probability that two siblings are hit together). Model M has V = 0. The trick that
+handles shared offsets is to give the two forced children *identical* subtrees: then the correlation of their odd parts is
+a square, E_V[(E_H B(V + H))^2] >= 0, and it can be bounded below by Parseval-free elementary estimates.
+
+### Model M' (shared offsets)
+As model M, except for the shifts: the root R has Y_R ~ Bin(N_b, 1/2); every vertex P of level >= 2 has an offset
+V_P ~ Bin(M_{j}, 1/2), where j+1 is the level of P (M_j >= 0 an integer; Bin(0,1/2) = 0), and every child u of P (level j)
+has the shift Y_u = V_P + H_u with H_u ~ Bin(N_j, 1/2); all Y_R, V_P, H_u are independent. (M_j = 0 gives model M.)
+
+### Proposition O3' [proved]
+In model M' assume, for every level j, that sigma^(j) has vanishing moments of orders 0, ..., s_j - 1 with 2 <= s_j <= L_j - 1,
+that N_j >= N_1(L_j) (a constant depending only on L_j, from the proof), and that w_j >= 2(M_j + N_j) + 2L_j + 8. Put
+eta_j = C_{L_j,s_j} N_j^{-(s_j+1)/2} (the bound of Theorem O1 for the smoothed singleton terms),
+lambda_j = c_4 (M_j + N_j)^{-1/2} N_j^{-3/2} with an absolute c_4 > 0 (from the proof), k^_0 = 1/4 and
+k^_j = (1/4) k^_{j-1}^2 lambda_j. Suppose the singleton terms are small:
+
+    4 eta_j^2 <= (1/4) k^_{j-1}^2 lambda_j   (1 <= j <= b-1),        2 eta_b <= k^_{b-1} c_*/(2N_b).
+
+Then there is a set S of 2^b leaves with |c(S)| >= k^_{b-1} c_*/N_b.
+
+### Corollary O4' [proved]
+Under the hypotheses of Proposition O3', with leaf observations as in Corollary O4 (eps_0 = S_0^{-d}) and numbers
+S_0 < ... < S_b with M_j + N_j <= w_j^2, w_j <= S_j/S_{j-1}, N_b <= S_b and S_j >= S_{j-1}^2:
+
+    || G_+ - G_- ||^2_{L^2} >= S_b^{-d - 2(b+2)} exp(-C 2^b)     (C absolute).
+
+So in model M' too, one step of depth b certifies at most d -> d + 2(b+2) + o(1), and the whole iteration at most
+(6 + o(1)) log_2 log n.
+
+### 4.1 Proof of Proposition O3'
+
+*Three estimates for a binomial law psi = Bin(N, 1/2), N >= 900.* (a) psi(x) >= e^{-25} (4N)^{-1/2} for
+|x - floor(N/2)| <= 2 ceil(sqrt N) + 2 (ratio estimate as in 3.1, now with t <= 2 sqrt N + 3, so 5t/N <= 1/2 and
+t(t+1) <= 5N; the lower side by the symmetry psi(x) = psi(N - x)). (b) For x in I^- := [floor(N/2) - ceil(sqrt N), floor(N/2)]
+estimate (a) holds, and |nabla psi(x)| <= K_1/N. (c) For x in I^+ := [floor(N/2) + ceil(sqrt N), floor(N/2) + 2 ceil(sqrt N)]:
+|nabla psi(x)| = psi(x)|N - 2x + 1|/(N - x + 1) >= psi(x) N^{-1/2} >= c_5/N with c_5 = e^{-25}/2.
+
+*The smoothed two-point function on an interval.* Fix j, write sigma = sigma^(j), N = N_j, psi the law of H ~ Bin(N, 1/2),
+and choose D = D_j >= 1 with (M_0(D), M_1(D)) != (0,0) as in 3.1 (possible since s_j >= 2 gives equal moments of order 0, 1 at
+D = 0; Proposition 3 of part 1). Let Gamma(z) = chi(z) sigma(z+D) + sigma(z) chi(z+D) and gamma(x) = E Gamma(x - H)
+= -2 Sum_z Delta_D(z) psi(x - z). By the Taylor formula of 3.1, gamma(x) = -2(M_0 psi(x) - M_1 nabla psi(x)) + R(x),
+|R(x)| <= 2L 2^L K' N^{-3/2}. If M_0 != 0 (so |M_0| >= 1/2), then on I := I^- we get
+|gamma(x)| >= e^{-25}(4N)^{-1/2} - 2L^2 K_1/N - |R| >= c_2/N; if M_0 = 0 (so |M_1| >= 1/2), then on I := I^+ we get
+|gamma(x)| >= 2|M_1| c_5/N - |R| >= c_5/(2N) = c_2/N; both for N >= N_1(L), with c_2 = c_5/2. In both cases I is an interval
+of ceil(sqrt N) + 1 integers.
+
+*Second moment over the shared offset.* Let phi_V = Bin(M, 1/2) with M = M_j, choose the label h = h_j := floor(M/2) + a,
+where a is the left end of I, and put Q = E_V[gamma(h - V)^2]. The set {v : h - v in I} contains v = floor(M/2) - i for
+0 <= i <= ceil(sqrt N). If M = 0, then V = 0 and Q = gamma(h)^2 >= (c_2/N)^2. If M >= 1, at least (1/2) min(sqrt N, sqrt M)
+of these v lie in [0, M] and satisfy phi_V(v) >= c_6 (4M)^{-1/2}, with an absolute c_6 > 0 (estimate (a) for M >= 900, with
+i <= 2 ceil(sqrt M); for M < 900 every v in [0, M] has phi_V(v) >= 2^{-900}, and there are at least floor(M/2) + 1 >= sqrt(M)/2
+admissible i). Hence in all cases
+
+    Q >= (1/2) min(sqrt N, sqrt M) c_6 (4M)^{-1/2} (c_2/N)^2 >= c_4 (M + N)^{-1/2} N^{-3/2} = lambda_j,     c_4 = c_6 c_2^2/4,
+
+since min(sqrt(N/M), 1) >= (N/(M+N))^{1/2}. The labels h and h + D are at most M + N + 2 ceil(sqrt N) + L + 1 <= w_j, so they
+lie in the window.
+
+*Standard configurations and the recursion.* As in 3.3, the standard configuration of level j is a vertex with two occupied
+children, at labels h_j and h_j + D_j, carrying identical standard configurations of level j-1 (for the root, h_b and D_b are
+chosen by Theorem O1 for Y_R ~ Bin(N_b, 1/2), which is possible because eta_b < c_*/N_b). For a standard vertex u of level j
+let F_j(t; y) = A_j(y) + B_j(y) t be the expectation of the product of the negativities of its leaves, given its incoming type
+t and its own shift Y_u = y; it depends only on j and y, and |B_j(y)| <= 1/2, |A_j(y)| <= 1, since F_j(+-1; y) is in [0,1].
+For leaves, A_0 = 1/2 and B_0 = -1/2. The two children c, c' of a standard vertex of level j have shifts V + H_c, V + H_{c'}
+independent of y, exchangeable, with H_c, H_{c'} i.i.d.; put kappa^{BB}_{j-1} = E B_{j-1}(V + H_c) B_{j-1}(V + H_{c'}) and
+kappa^{AB}_{j-1} = E A_{j-1}(V + H_c) B_{j-1}(V + H_{c'}) (= E A_{j-1}(V + H_{c'}) B_{j-1}(V + H_c)). Expanding the product of
+A + B t_c and A' + B' t_{c'}, with t_c = 1 - chi(xi) + sigma(xi) t, xi = h_j - y, xi' = xi + D_j, and keeping the coefficient of t:
+
+    B_j(y) = (kappa^{AB}_{j-1} + kappa^{BB}_{j-1}) (sigma(xi) + sigma(xi')) - kappa^{BB}_{j-1} Gamma_j(xi).
+
+(For j = 1, kappa^{AB}_0 + kappa^{BB}_0 = -1/4 + 1/4 = 0.) Write k_j = kappa^{BB}_j. Since H_c, H_{c'} are i.i.d. and
+independent of V, k_j = E_V[(E_H B_j(V + H))^2] >= 0, and
+
+    E_H B_j(v + H) = (kappa^{AB}_{j-1} + k_{j-1}) (s_j(h_j - v) + s_j(h_j + D_j - v)) - k_{j-1} gamma_j(h_j - v),
+
+where s_j(x) = E sigma^(j)(x - H) satisfies |s_j| <= eta_j (Theorem O1, remark) and |kappa^{AB}_{j-1}| + k_{j-1} <= 1/2 + 1/4.
+So the error term e = (kappa^{AB}_{j-1} + k_{j-1})(s_j(h_j - v) + s_j(h_j + D_j - v)) has |e| <= (3/2) eta_j. Using
+(a - e)^2 >= a^2/2 - e^2 with a = -k_{j-1} gamma_j(h_j - v) and taking E_V:
+
+    k_j >= (1/2) k_{j-1}^2 Q_j - (9/4) eta_j^2 >= (1/2) k_{j-1}^2 lambda_j - 4 eta_j^2.
+
+By induction (k_0 = 1/4 = k^_0) and the hypothesis 4 eta_j^2 <= (1/4) k^_{j-1}^2 lambda_j, we get
+k_j >= (1/2) k^_{j-1}^2 lambda_j - (1/4) k^_{j-1}^2 lambda_j = k^_j for j <= b-1.
+At the root, c(S) = 2 E B_b(Y_R) = 2(kappa^{AB}_{b-1} + k_{b-1})(E sigma^(b)(h_b - Y_R) + E sigma^(b)(h_b + D_b - Y_R))
+- 2 k_{b-1} g_2^(b)(h_b, D_b), hence |c(S)| >= 2 k^_{b-1} c_*/N_b - 2 * (3/4) * 2 eta_b >= k^_{b-1} c_*/N_b. []
+
+### 4.2 Proof of Corollary O4'
+
+As in 3.4, ||G_+ - G_-||^2 >= c(S)^2 eps_0^{2^b}. Next log(1/k^_{b-1}) = 2^{b-1} log 4 + Sum_{j=1}^{b-1} 2^{b-1-j} log(4/lambda_j)
+and log(4/lambda_j) <= log(4/c_4) + 2 log(M_j + N_j) <= log(4/c_4) + 4 log(S_j/S_{j-1}). As in 3.4,
+Sum_{j=1}^{b} 2^{b-j} log(S_j/S_{j-1}) <= ((b+1)/2) log S_b, so log(1/k^_{b-1}) <= (b+1) log S_b + 2^b log(16/c_4). With
+N_b <= S_b: -log c(S)^2 <= 2(b+2) log S_b + 2^{b+1} log(16/c_4) + 2 log(1/c_*), and eps_0^{2^b} >= S_b^{-d}. []
+
+### 4.3 Relation to QLB
+
+QLB's step is of the type of model M' (shared offsets V for the windows of the middle half, local offsets H, a root offset X;
+Thue–Morse motifs of even order with M_0 != 0, for which the factor per level is of order (M N)^{-1/2} instead of
+(M+N)^{-1/2} N^{-3/2}). The details differ (only the middle half shares V; the leaves are old words with clipped surrogate
+scores; the observation also contains side reports), so Corollary O4' is not a theorem about QLB itself; but it shows that
+the binary set with identical subtrees cannot be cancelled by the shared offsets, and the numerics recorded in the deep check of
+QLB (`catalog/recheck/deep_check_N203_A.md`, Section 8: the leading (2,2)-term of one block equals
+const J^{-1/2}(T_2 t_1)^{-1/2} t_1^{-1/2}, normalized constant 1.98–2.03) show that QLB's own estimate of this term is attained.
 
 ## 5. Variants that would give ternary trees, and why they fail
 
@@ -240,6 +334,14 @@ Theorem O1 is elementary (Proposition 3 of part 1, discrete Taylor formula, stan
 method, the parity expansion and the forced binary tree are those of QLB (unrefereed manuscript of September 2026); the model M
 is a simplification of its surrogate (independent instead of shared offsets). We found no discussion of limits of this method.
 Verdict: no claim of novelty beyond the observations themselves; they are recorded as an obstruction.
+
+## 6a. Numerical check (evidence, not proof)
+
+`code_A/check_O1.py` (output `code_A/check_O1.txt`): Thue–Morse motifs of order s = 2, 3, 4, shift Bin(N, 1/2),
+N = 400, 1600, 6400, exact sums. max|g_1| N^{(s+1)/2} is constant (6.3; 68–70; 2030–2420), and max_{D >= 1}|g_2| behaves like
+1.596 N^{-1/2} for even s (M_0 != 0) and like 7.7 N^{-1} for s = 3 (antisymmetric block, M_0 = 0 for all D), as Theorem O1
+and its proof predict. `code_A/bnd.py`: for odd s all zeroth moments of the two-point arrays vanish and D = 1 is never a shift
+with vanishing first moment. `code_A/check_typerule.py`: type rule of part 1 (now 30 random instances, b <= 3, rerun).
 
 ## 7. Steps an auditor should attack
 

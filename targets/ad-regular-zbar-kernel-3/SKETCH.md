@@ -38,3 +38,12 @@ New consequence in the two-type case (independent of P4, P5): N = (g'+c_a)(g'+c_
    L(z) = int ((conj z - conj w)/(z-w))^2 dnu(w)   is AFFINE in z, conj z on E, and the kernel conj(z)^2/z^3 is also bounded and reflectionless on nu.
 
 What is needed besides: treatment of nu with flat scaling limits (then gamma = pi cot(pi t) - 1/t after normalization).
+
+## 06:00 PT: corrections and leads
+
+C1. (L) for closed curves is vacuous for a line (Omega is disconnected). The right general formulation is distributional:
+   (*)  dbar((u - gamma(t)) e^{tC}) + (1/t) d e^{tC} = 0,   gamma(t) = gamma_1 t + gamma_2 t^2 + ...
+   On a rectifiable part (density theta, direction alpha) t gamma(t) = e^{-2i alpha}(s cot s - 1), s = pi theta e^{-i alpha} t. So "all orders constant" fixes theta and the direction (mod pi), not only theta^2 e^{-4i alpha}.
+C2. Idea (1) of the task (positive permutation sums): for aK + b conj K the permutation sum is <= 0 at the equilateral triangle, and exactly 0 there for Re K. Gram and triangle constraints alone cannot give a contradiction, since the disc (area measure, not AD-regular) satisfies all of them.
+C3. Lead: K is the kernel of bounded bianalytic functions (u = K*mu solves dbar^2 u = 0 off E). Mazalov, Math. Notes 103 (2018) 672-677; Anal. Math. Phys. 2018. No theorem found that settles AD-regular purely unrectifiable sets.
+C4. Numerical sanity checks of the n-point identity, of the symbol of a line, of the period formula and of K*sigma = C + 2iyC' on the real line: code_A/checks.py, errors 1e-13 or smaller.

@@ -2,11 +2,13 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: `paper/busemann-k-intersection-local`, draft 1
 
-*Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids* (N118), `main.tex` md5 a7473b997ab2f9a40f497d79e80703d6, 12 pages. Audit of 22 December 2026, 06:09–07:00 PT (first version). The other auditor's files were not opened.
+*Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids* (N118), `main.tex` md5 a7473b997ab2f9a40f497d79e80703d6, 12 pages. Audit of 22 December 2026, 06:09–06:30 PT (first version about 06:25). `main.tex` did not change during the audit. The other auditor's files were not opened.
 
 ## 1. Verdict
 
-**ACCEPT WITH FIXES.** FATAL 0, MAJOR 3, MINOR 16. All theorems are correct as printed and all proofs are complete. The three MAJOR issues are about the abstract and about credit; no proof changes. All replacements are in `code_audit1/fixes.diff` (tested: `patch -p1`, both values of the switch for part 3 compile without warnings, 12 and 9 pages).
+**ACCEPT WITH FIXES.** FATAL 0, MAJOR 3, MINOR 17. All theorems are correct as printed and all proofs are complete. The three MAJOR issues are about the abstract and about credit; no proof changes. All replacements are in `code_audit1/fixes.diff` (tested: `patch -p1`, both values of the switch for part 3 compile without warnings, 12 and 9 pages).
+
+Optional, after `fixes.diff`: `code_audit1/optional_theorem5.diff` (13 and 9 pages, no warnings) gives Theorem 5 with a quadratic remainder and a proof that does not use the unrefereed preprint; see Section 5.
 
 ## 2. Statements that the checks of the target do not cover twice
 
@@ -39,9 +41,9 @@ I re-derived every displayed formula.
 
 ### MAJOR
 
-* **M1 (abstract claims more than Theorem 5).** "the inequality holds for all star bodies if n/k is close to an even integer". This includes the even integer 2, that is k close to n/2, where nothing is proved and where the open integer cases n = 2k+1 lie for large n. Theorem 5 needs m ≥ 4, and the neighbourhood depends on n and m.
+* **M1 (abstract claims more than Theorem 5).** "the inequality holds for all star bodies if n/k is close to an even integer". This includes the even integer 2, that is k close to n/2, where the inequality is not proved for all star bodies and where the open integer cases n = 2k+1 lie for large n. Theorem 5 needs m ≥ 4, and the neighbourhood depends on n and m.
 * **M2 (Theorem 4 is known for k = 1).** By the correspondence of Remark 7.5, R(f) for k = 1 is the quotient in the endpoint inequality for the Radon transform on R^{n−1}, and multiples of f_E correspond to its extremizers. For this inequality A. Drouot, *Quantitative form of certain k-plane transform inequalities*, J. Funct. Anal. 268 (2015), 1241–1276, Theorem 2, proves ‖Rf‖_q/‖f‖_p ≤ A(1−c(d(f,𝓔)/‖f‖_p)²) for **all** f ∈ L^p. So for k = 1 Theorem 4(a) and Theorem 6.1(a) are known, even without the smallness assumption. The sentence "Theorems 1, 3 and 4 … are new" is wrong for k = 1, and the credit is missing. The fix also restricts the sentence to n ≥ 3, because for n = 2 everything is contained in Lieb's inequality on the circle and its stability.
-* **M3 (credit for Theorems 5 and 6(a); an unrefereed source).** (i) The plan of the proof of Theorem 5 (even exponent by rearrangement, stability there, local analysis uniform in the exponent) is that of M. Christ, *On an extremization problem concerning Fourier coefficients*, arXiv:1506.00153, Theorem 2.6. (ii) Theorem 6(a) is an instance of the class reduction of Schneider and Lutwak (Ortega-Moreno and Schuster, Adv. Math. 392 (2021), 108017, Proposition 1.1). The audit of the target asked for both credits; the draft does not have them. (iii) Theorem 5 depends on an unrefereed preprint (Christ, arXiv:1506.00157). This is said only in the list of references; it belongs in the introduction.
+* **M3 (credit for Theorems 5 and 6(a); an unrefereed source).** (i) The plan of the proof of Theorem 5 (even exponent by rearrangement, stability there, local analysis uniform in the exponent) is that of M. Christ, *On an extremization problem concerning Fourier coefficients*, arXiv:1506.00153, Theorem 2.6. (ii) Theorem 6(a) is an instance of the class reduction of Schneider and Lutwak. For polar centroid bodies of star bodies the same inequality, with the same proof (self-adjointness and Hölder's inequality), is Proposition 2.7 of Lutwak and Zhang [LZ97], a paper that is already in the list; for projection bodies see Ortega-Moreno and Schuster, Adv. Math. 392 (2021), 108017, Proposition 1.1. The audit of the target asked for the credits (i) and (ii); the draft does not have them. (iii) Theorem 5 depends on an unrefereed preprint (Christ, arXiv:1506.00157). This is said only in the list of references; it belongs in the introduction.
 
 ### MINOR
 
@@ -61,11 +63,23 @@ I re-derived every displayed formula.
 * m14. Remark 7.4: for k = 1 the numbers are in S. Spektor, arXiv:2607.09412, Theorem 1.2.
 * m15. Remark 7.5: "the conjecture is a sharp endpoint estimate". The estimate is R(f) ≤ 1 for all f; it implies the conjecture, which is only about bodies K for which I_kK exists.
 * m16. The references FZ22, FNRZ11, FLZ26 are not in alphabetical order.
+* m17. Proof of Lemma 2.1: "the kernel … is mapped to the exponent" should be "corresponds to the exponent".
 
-## 5. Sources opened
+## 5. Optional: `optional_theorem5.diff`
 
-KPZ11 (Theorem 1.3, Question 3), Yas24 (Question 1, Theorems 3, 5), APPS24 (Theorem 2.2: all p ≥ 0, bounded densities), Christ arXiv:1506.00157 (Theorem 1.1), 1506.00153 (Theorem 2.6), 1406.1210, 1106.0719, Drouot arXiv:1205.3251 (Theorems 1, 2, 4), FNRZ11, MSY25, FLZ26 and Lan26 (Proposition 5: the L² identity, as cited), OS21, Spektor. Bibliographic data of all references with a DOI agree with Crossref.
+The proof of Lemma 7.2 is correct, but it needs Christ's theorem from an unrefereed preprint and two intermediate rearrangement gaps. The diff replaces the statement of Theorem 5 and Section 7.1 after Lemma 7.1:
 
-## 6. House style
+* **Theorem 5 becomes** V_k(K)/V_k(B_K) ≤ exp(−c·d(K)²) for all star bodies K and all real k with |k−n/m| ≤ ε, with c > 0, and equality of the volumes only for ellipsoids. Proof: for d(K) ≤ δ use Theorem 6.1, uniformly in k; for d(K) ≥ δ use N_{k_0}(K) ≤ 1−2ζ (Lemma 7.2) and Lemma 7.1. No argument by contradiction is needed.
+* **Lemma 7.2 gets an elementary proof.** With H = F∗…∗F (m−2 factors), homogeneous of degree −2k_0, and L = {H > 1}, one Riesz inequality for the sets K, tK, rL is enough. Near equality and star-shapedness give tightness after a linear map; compactness of T_k: L² → L^q and Burchard's theorem finish the proof.
+
+*Checks.* Both arguments are in the blind reconstruction A3 of the target (Sections 3, 4 and 6; the remainder also in audit A3, 4.1). I checked them line by line while I rewrote them for the paper: the degree −n+(m−2)k = −2k of H, the bound ℓ ≤ ℓ_1, the Lipschitz bound for D_i, 2n²τ = 1/2 for τ = 1/(4n²), |S|+|S+λ| ≥ 7/4 > 3/2, Cramer's rule, m_j²/γ_{2j} ~ j^{−1+2k/n} → 0, and the equality case for the bounded limit function. Numerically (`check_optional.py`, m = 6, n = 2, 3, 5, 8, 300 bodies each) both inequalities of the new (7.2) hold. So the statement and the proof have two independent checks. The new wording should be read once by the other auditor.
+
+## 6. Sources opened
+
+KPZ11 (Theorem 1.3, Question 3), Yas24 (Question 1, Theorems 3, 5), APPS24 (Theorem 2.2: all p ≥ 0, bounded densities), Christ arXiv:1506.00157 (Theorem 1.1), 1506.00153 (Theorem 2.6), 1406.1210, 1106.0719, Drouot arXiv:1205.3251 (Theorems 1, 2, 4), FNRZ11, MSY25, FLZ26 and Lan26 (Proposition 5: the L² identity, as cited), LZ97 (Theorem B: star bodies, 1 ≤ p ≤ ∞, with equality cases; Proposition 2.7), OS21, Spektor. Christ's higher-dimensional paper on near equality is not published as far as Crossref shows (the paper in Acta Math. Sinica 2019 is about dimension one). Bibliographic data of all references with a DOI agree with Crossref.
+
+## 7. House style
 
 Author line, pdfauthor and the acknowledgment sentence are exact; no other names of tools or companies, no e-mail addresses. No warnings, no overfull lines.
+
+After the fixes, `STATUS.md` should record the second check of Theorem 6(b) and the new references (Bianchi–Egnell, Christ 1506.00153, Drouot, Ortega-Moreno–Schuster, Spektor).

@@ -1,0 +1,2 @@
+dt=0.02: peak at sites 100, 200, 300: 1.4006899 1.4006899 1.4006899; front speed 2.000000; largest window averages for n=4,8,16,32: 1.2462, 1.1316, 1.0660, 1.0330
+dt=0.01: peak at sites 100, 200, 300: 1.4006907 1.4006907 1.4006907; front speed 2.000000; largest window averages for n=4,8,16,32: 1.2461, 1.1317, 1.0660, 1.0330

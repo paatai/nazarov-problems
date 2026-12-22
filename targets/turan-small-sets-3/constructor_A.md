@@ -277,3 +277,15 @@ For the paragraph "Open": *By (i), (iii), (v), (vi) and (viii), a family of coun
 $c(c_0)/|E|$ separate spots at which its density at the scale $n/\Lambda(P)$ is bounded below, spread so widely that all their $\delta$-neighbourhoods with
 $C(c_0)|E|\le\delta\le r(c_0)$ have measure at least $r(c_0)/32$. Quadratic and Cantor-type frequency sets are therefore open only for $\Lambda(P)|E|^2\ge\kappa n$. The missing step is a
 central estimate for exceptional sets that reach the ends of the window with positive density.*
+
+## 10. Errata after the audit (added by the recorder, 06:30 PT, 22 December 2026)
+
+Sections 1–9 are unchanged (md5 of the audited text b4f4863de040f83fcbaf67657bcb0f4b). E1–E4 are required by `audit_hostile_A.md` (F1–F4). No proof changes.
+
+- **E1 (F1; Section 9, items (a), (b)).** The problem asks for ε_n independent of P and E. Because of the factors m^{1/2} and |E|^{−1/2} the class statements need the remark that very small sets are harmless: Remark 4.3, or, simpler, |E| ≤ 2/(πn)² implies M ≤ (πn/√2)m_E, by sup_I|P| ≤ (πn/2)‖P‖_{L²(I)} (Erdélyi, Sb. Math. 208 (2017), Theorem 2.1.3). So C1 gives a positive answer for unions of at most m(|E|) intervals if x·m(x) → 0, with B(x) = C(x·m(x))^{1/3} and ε_n = O(log n).
+- **E2 (F2; Sections 5, 9).** For quadratic and Cantor-type frequency sets Λ(P)/n → ∞. So Theorem D covers only |E| = o((n/Λ(P))^{1/2}); for fixed small |E| the question stays open for them. "Settled for Λ(P)|E|² = o(n)" has only this meaning.
+- **E3 (F3; Section 5 and the paragraph "Open").** With E1 the hypothesis n ≥ κ^{−1}log(1/|E|) in Corollary D1 can be replaced by n ≥ n_0(c_0): in a family of counterexamples with n → ∞ it holds eventually.
+- **E4 (F4; Section 9, item (c)).** In the central version take |X| ≤ x_0.
+- **E5.** In Corollary C2 assume P ≢ 0.
+- **E6.** `blind_reconstruction_A.md`, Sections 3 and 5, has shorter proofs of Theorems C and D; the second one gives max{|E|^{1/4}, τ^{1/6}} in place of max{|E|^{1/6}, τ^{1/12}} (checked by one further reader).
+- The text proposed in Section 9 is replaced by item (viii) of the sheet N234.

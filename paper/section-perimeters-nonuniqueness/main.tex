@@ -54,7 +54,7 @@
 \keywords{Geometric tomography, central section, perimeter, intrinsic volume, body of revolution, Funk transform, weighted Radon transform, bifurcation, Nash--Moser theorem, Volterra equation}
 
 \begin{abstract}
-Gardner asked whether two origin-symmetric convex bodies in $\R^3$ coincide if their sections by every plane through the origin have equal perimeters. We show that the answer is negative. There are two such bodies with smooth boundaries of positive curvature and with equal perimeters of all central sections such that one of them is a body of revolution and the other one is not. Consequently, all images of the second body under rotations about the axis of the first one have the same perimeters of central sections. The proof is a bifurcation argument. At a body of revolution the linearized problem is a weighted Funk transform, an elliptic operator that splits into Fourier modes with respect to the angle of rotation. We show that the determinant of the fourth mode can have either sign for long bodies of revolution, which look like a circular cylinder with spherical ends. The Nash--Moser theorem and a degree argument then give the pairs. The case in which one of the two bodies is a ball remains open.
+Gardner asked whether two origin-symmetric convex bodies in $\R^3$ coincide if their sections by every plane through the origin have equal perimeters. We show that the answer is negative. There are two such bodies, with smooth boundaries of positive curvature, whose sections by every plane through the origin have equal perimeters, although one of them is a body of revolution and the other one is not. Consequently, all images of the second body under rotations about the axis of the first one have the same perimeters of central sections. The proof is a bifurcation argument. At a body of revolution the linearized problem is a weighted Funk transform, an elliptic operator that splits into Fourier modes with respect to the angle of rotation. We show that the determinant of the fourth mode can have either sign for long bodies of revolution, which look like a circular cylinder with spherical ends. The Nash--Moser theorem and a degree argument then give the pairs. The case in which one of the two bodies is a ball remains open.
 \end{abstract}
 
 \maketitle
@@ -79,21 +79,21 @@ V_i(K\cap H)=V_i(L\cap H)\qquad\text{for every $k$-dimensional subspace $H$ of $
 where $1\le i\le k\le n-1$ and $V_i$ is the $i$-th intrinsic volume. The intrinsic volume $V_1$ of a planar convex body is half of its perimeter, so Gardner's question is the case $n=3$, $k=2$, $i=1$. For $i<k$ a positive answer was conjectured in \cite[Conjecture~1]{Rus08}. In September 2026 Gardner's update of the book \cite[p.~12]{Gar26} said about Problem~7.6: ``The problem as stated, in all its versions, is still open.''
 
 \subsection{Results}\label{ss:results}
-A \emph{body of revolution} is a convex body that is invariant under all rotations about some line.
+A \emph{body of revolution} is a convex body that is invariant under all rotations about some line. For an origin-symmetric convex or star body $K$ let $\nr xK=\min\{\lambda\ge0:x\in\lambda K\}$ be its \emph{gauge function}; the \emph{radial function} of $K$ is $1/\nr\cdot K$ on $\Sp$.
 
 \begin{theorem}\label{t:main}
 \textup{(a)} There are origin-symmetric convex bodies $K_1,K_2\subset\R^3$, whose boundaries are of class $C^\infty$ and have positive Gauss curvature, such that
 \begin{equation}\label{e:equal}
 \per_{K_1}(u)=\per_{K_2}(u)\qquad\text{for every }u\in\Sp ,
 \end{equation}
-$K_1$ is a body of revolution, and $K_2$ is not a body of revolution. There are uncountably many such pairs, and for every $m\in\N$ the gauge functions of $K_1$ and $K_2$ can be taken as close to each other in $C^m(\Sp)$ as we like.
+$K_1$ is a body of revolution, and $K_2$ is not a body of revolution. Moreover, there is an origin-symmetric convex body of revolution $K_0$, whose boundary is of class $C^\infty$ and has positive Gauss curvature, such that for all $m\in\N$ and $\eta>0$ there are uncountably many such pairs for which the gauge functions of $K_1$ and $K_2$ differ from that of $K_0$ by less than $\eta$ in $C^m(\Sp)$.
 
 \textup{(b)} Let $K_1,K_2$ be as in \textup{(a)}, and let $K_1$ be invariant under all rotations about the line $\R e$, $|e|=1$. Then $\per_{UK_2}=\per_{K_2}$ on $\Sp$ for every rotation $U$ about $\R e$, and uncountably many of the bodies $UK_2$ are different from each other.
 \end{theorem}
 
-So Gardner's question has a negative answer. As far as we know, the theorem is new. The bodies in part (a) are not congruent, and by part (b) a body can also have the same perimeters of central sections as a rotated copy of itself. In terms of \eqref{e:RYZ}, the theorem gives a negative answer for $n=3$, $k=2$, $i=1$, and it disproves \cite[Conjecture~1]{Rus08} for $n=3$. In the remaining cases $i=k$ with $n=3$ the answer is positive \cite[Theorem~7.2.3]{Gar06}. So the question about \eqref{e:RYZ} is settled in dimension three.
+So Gardner's question has a negative answer. As far as we know, the theorem is new. The bodies in part (a) are not congruent, and by part (b) a body can also have the same perimeters of central sections as a rotated copy that is different from it. In terms of \eqref{e:RYZ}, the theorem gives a negative answer for $n=3$, $k=2$, $i=1$, and it disproves \cite[Conjecture~1]{Rus08} for $n=3$. In the remaining cases $i=k$ with $n=3$ the answer is positive \cite[Theorem~7.2.3]{Gar06}. So the question about \eqref{e:RYZ} is settled in dimension three.
 
-Uniqueness fails already at first order. The gauge function of $K$ is $\nr xK=\min\{\lambda\ge0:x\in\lambda K\}$.
+Uniqueness fails already at first order.
 
 \begin{theorem}\label{t:first}
 There are an origin-symmetric convex body of revolution $K\subset\R^3$, whose boundary is of class $C^\infty$ and has positive Gauss curvature, and an even function $g\in C^\infty(\Sp)$, $g\not\equiv0$, with the following property. For small $|s|$ let $K_s$ be the convex body with gauge function $\nr xK+s|x|g(x/|x|)$. Then $\frac{\mathrm d}{\mathrm ds}\per_{K_s}(u)\big|_{s=0}=0$ for every $u\in\Sp$.
@@ -102,11 +102,11 @@ There are an origin-symmetric convex body of revolution $K\subset\R^3$, whose bo
 At the unit ball there is no such function $g$. There the derivative is $-\int_{\Sp\cap u^\perp}g$, and the Funk transform is injective on even functions.
 
 \subsection{What was known, and what remains true}\label{ss:known}
-\emph{Near the ball.} Let $\rho_1,\rho_2\in C^2(\Sp)$ be the radial functions of two origin-symmetric star bodies, and suppose that the norms of their gradients and Hessians on $\Sp$ are at most one tenth of the smaller one of the numbers $\min\rho_1$ and $\min\rho_2$. If the central sections of the bodies have equal perimeters, then the bodies coincide \cite[Theorem~A]{P1}. So the two bodies of a pair in Theorem~\ref{t:main} cannot both be $C^2$-close to the same ball; in our construction they look like long cylinders. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families that start at the ball and keep the perimeters are constant.
+\emph{Near the ball.} Let $\rho_1,\rho_2\in C^2(\Sp)$ be the radial functions of two origin-symmetric star bodies, and suppose that the norms of their gradients and Hessians on $\Sp$ are at most one tenth of the smaller one of the numbers $\min\rho_1$ and $\min\rho_2$. If the central sections of the bodies have equal perimeters, then the bodies coincide \cite[Theorem~A]{P1}. So the two bodies of a pair in Theorem~\ref{t:main} cannot both be $C^2$-close to the same ball; in our construction they look like long cylinders. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families of origin-symmetric star bodies that start at the ball and keep the perimeters are constant.
 
-\emph{Near generic bodies.} The situation in Theorem~\ref{t:first} is exceptional. For an open and dense set of smooth bodies $K$ of positive curvature there is no such function $g$, and two bodies whose gauge functions are close enough to that of such a body $K$ in some $C^k$ norm coincide if their central sections have equal perimeters (Proposition~\ref{p:generic}).
+\emph{Near generic bodies.} The situation in Theorem~\ref{t:first} is exceptional. For an open and dense set of origin-symmetric smooth bodies $K$ of positive curvature there is no such function $g$, and two origin-symmetric smooth bodies whose gauge functions are close enough to that of such a body $K$ in some $C^k$ norm coincide if their central sections have equal perimeters (Proposition~\ref{p:generic}).
 
-\emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished, and we rely on the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26} (\cite[\S1]{Yas10} mentions only the case in which one of the bodies is a ball). For smooth bodies of positive curvature with the same axis there is a short proof in Lemma~\ref{l:mode0}. By Theorem~\ref{t:main}(a), a body of revolution is not determined among all origin-symmetric convex bodies.
+\emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished, and we rely on the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26} (\cite[\S1]{Yas10} mentions only the case in which one of the bodies is a ball). For smooth bodies of positive curvature with the same axis there is a short proof in Lemma~\ref{l:mode0}. By Theorem~\ref{t:main}(a), a body of revolution is in general not determined among all origin-symmetric convex bodies.
 
 \emph{Polytopes.} Two origin-symmetric convex polytopes with \eqref{e:equal} coincide; this is a theorem of Yaskin \cite{Yas10}, who also proves the analogous statement for surface areas of central sections in $\R^n$.
 
@@ -121,17 +121,17 @@ At the unit ball there is no such function $g$. There the derivative is $-\int_{
 \emph{Weighted transforms.} Weighted Radon transforms with smooth positive weights need not be injective; Boman \cite{Bom93} gave an example for lines in the plane. Theorem~\ref{t:first} shows that this happens on the sphere for weights that come from convex bodies.
 
 \subsection{Constant perimeters}\label{ss:constant}
-Let $K$ be an origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter. Must $K$ be a ball? This special case of Gardner's question is Problem~3 in \cite[\S7]{ANRY23}. It remains open, and Theorem~\ref{t:main} gives no direct information about it. The answer is positive if $K$ is a body of revolution, or if the radial function of $K$ is $C^2$-close to a constant \cite[Corollaries~A.1 and~B.1]{P1}. Our method gives no counterexample near the ball: it needs a body at which the linearized problem has a nontrivial kernel, and at the ball this problem is the Funk transform. What Theorem~\ref{t:main} shows is that a positive answer cannot be obtained as a special case of a uniqueness theorem for pairs of convex bodies. A proof has to use that one of the bodies is a ball. It also has to use convexity or some regularity of the body, because there are non-convex star bodies with Lipschitz radial functions and with constant perimeters arbitrarily close to the ball \cite[Theorem~C]{P1}. Section~\ref{ss:numconst} describes a numerical experiment that points to a positive answer.
+Let $K$ be an origin-symmetric convex body in $\R^3$ whose central sections all have the same perimeter. Must $K$ be a ball? This special case of Gardner's question is Problem~3 in \cite[\S7]{ANRY23}. It remains open, and Theorem~\ref{t:main} gives no direct information about it. The answer is positive if $K$ is a body of revolution, or if the radial function of $K$ is $C^2$-close to a constant \cite[Corollaries~A.1 and~B.1]{P1}. Our method gives no counterexample near the ball: it needs a body at which the linearized problem has a nontrivial kernel, and at the ball this problem is the Funk transform. What Theorem~\ref{t:main} shows is that a positive answer cannot be obtained as a special case of a uniqueness theorem for all pairs of origin-symmetric convex bodies. A proof has to use that one of the bodies is a ball. It also has to use convexity or some regularity of the body, because there are non-convex star bodies with Lipschitz radial functions and with constant perimeters arbitrarily close to the ball \cite[Theorem~C]{P1}. Section~\ref{ss:numconst} describes a numerical experiment that points to a positive answer.
 
 \subsection{Higher dimensions}\label{ss:higher}
 Suppose that $n-1>k>i\ge1$ and that $K\ne L$ are origin-symmetric convex bodies in $\R^n$ with \eqref{e:RYZ}. There is a hyperplane $E$ through the origin with $K\cap E\ne L\cap E$, and \eqref{e:RYZ} holds for $K\cap E$ and $L\cap E$ in $E$. So a negative answer for $(n,k,i)$ implies a negative answer for $(n-1,k,i)$, and for given $k$ and $i$ the first case to study is $n=k+1$. Theorem~\ref{t:main} does not decide any case with $n\ge4$ and $i<k$; as far as we know, these cases are open. If $n=k+1$, then the first variation of $V_i(K\cap u^\perp)$ is again a weighted Funk transform with a positive weight, and we expect that the results of Section~\ref{s:bif} can be extended. It would then be sufficient to find a determinant that changes its sign. We have not studied these signs for $n\ge4$.
 
 \subsection{The idea of the proof}\label{ss:idea}
-Let $\Gamma$ be the gauge function of an origin-symmetric body of revolution with the axis $\R e_3$, and let $g$ be a small perturbation of $\Gamma$. By a computation in Section~\ref{s:funk}, the perimeters change at first order by $-\T g$, where
+Let $\Gamma$ be the gauge function of an origin-symmetric body of revolution with the axis $\R e_3$, and let $g$ be a small even function on $\Sp$. By a computation in Section~\ref{s:funk}, the perimeters change at first order by $-\T g$ if we replace $\Gamma$ by $\Gamma+g$, where
 \[
 \T g(u)=\int_{\Sp\cap u^\perp}\omega\,g
 \]
-with a positive smooth weight $\omega$ that depends on the point, on the direction of the great circle, and on $\Gamma$. This operator is elliptic and has index $0$, like the Funk transform, and it maps functions of the form $h(z)\cos j\chi$ to functions of the same form; here $\chi$ is the angle of rotation. If the determinant of one of these blocks (suitably defined) changes its sign along a path of bodies of revolution, then the equation $\per_{\Gamma+g}=\per_\Gamma$ has small solutions $g\ne0$ for some body on the path. This is proved in Section~\ref{s:bif} with the Nash--Moser theorem, a Lyapunov--Schmidt reduction and the Brouwer degree. Two bodies of revolution with the same axis and with equal perimeters coincide, so $\Gamma+g$ is not the gauge function of a body of revolution.
+with a positive smooth weight $\omega$ that depends on the point, on the direction of the great circle, and on $\Gamma$. This operator is elliptic and has index $0$, like the Funk transform, and it maps functions of the form $h(z)\cos j\chi$ to functions of the same form; here $\chi$ is the angle of rotation. So it splits into blocks, one for each $j$. If the determinant of one of these blocks (suitably defined) changes its sign along a path of bodies of revolution, and if the other blocks do not interfere (see the end of this subsection), then the equation $\per_{\Gamma+g}=\per_\Gamma$ has small solutions $g\ne0$ for some body on the path. This is proved in Section~\ref{s:bif} with the Nash--Moser theorem, a Lyapunov--Schmidt reduction and the Brouwer degree. Two bodies of revolution with the same axis and with equal perimeters coincide, so $\Gamma+g$ is not the gauge function of a body of revolution.
 
 The change of sign happens for $j=4$. Let $(\rho,\chi,z)$ be cylindrical coordinates and $g=\rho\,a(z/\rho)\cos4\chi$. For the function $a$ we get a Volterra equation on the half-line $v=z/\rho>0$ (Section~\ref{s:rev}). Its solutions near the equator $v=0$ have two free parameters, namely $a(0)$ and $a''(0)$, because $1$ and $v^2$ are orthogonal to the Chebyshev polynomial $T_4$. On the other hand, the regularity of $g$ at the pole $v=\infty$ gives two conditions. So the block is singular if and only if a determinant of order two vanishes. We compute the limit of this determinant for long bodies: circular cylinders of length $2c$, $c\to\infty$, with spherical ends, whose side is slightly bent, so that near the equator
 \[
@@ -290,7 +290,7 @@ $S$ is a real-analytic function of $\tau$, and
 \end{equation}
 Indeed, if $S(\tau)\ee=0$ and $\ee\ne0$, then there is $g$ with $\mathbf A(\tau)g=0$ and $(\ell_k(g))_k=\ee\ne0$. If $\mathbf A(\tau)g=0$ and $g\ne0$, then $\mathbf B_\tau(g,0)=(0,(\ell_k(g))_k)$, so the vector $(\ell_k(g))_k$ is not zero and it is mapped to $0$ by $S(\tau)$.
 
-We draw two conclusions. First, \emph{if $\mathbf A$ is not singular at some point of $I$, then the singular points are isolated in $I$, and at each of them $\det S$ has a zero of finite order.} To see this, let $I_0$ be the interior of the set of singular points. By \eqref{e:sing} and by the analyticity of $\det S$, a limit point of $I_0$ in $I$ belongs to $I_0$. So $I_0$ is open and closed in $I$, and $I_0\ne I$. Hence $I_0=\emptyset$, and $\det S$ does not vanish identically near $\tau_1$. Second, if $\mathbf X=\bigoplus\mathbf X_j$ and $\mathbf Y=\bigoplus\mathbf Y_j$ are orthogonal sums and $\mathbf A(\tau)$ maps $\mathbf X_j$ to $\mathbf Y_j$ for all $j$, then the borderings of the finitely many blocks that are singular at $\tau_1$ form together a bordering of $\mathbf A$ at $\tau_1$. In this case $S$ is block diagonal, and $\det S$ is the product of the determinants of the blocks.
+We draw two conclusions. First, \emph{if $\mathbf A$ is not singular at some point of $I$, then the singular points are isolated in $I$, and at each of them $\det S$ has a zero of finite order.} To see this, let $I_0$ be the interior of the set of singular points, which is a closed set in $I$. By \eqref{e:sing} and by the analyticity of $\det S$, a limit point of $I_0$ in $I$ belongs to $I_0$. So $I_0$ is open and closed in $I$, and $I_0\ne I$. Hence $I_0=\emptyset$, and $\det S$ does not vanish identically near $\tau_1$. Second, if $\mathbf X=\bigoplus\mathbf X_j$ and $\mathbf Y=\bigoplus\mathbf Y_j$ are orthogonal sums and $\mathbf A(\tau)$ maps $\mathbf X_j$ to $\mathbf Y_j$ with index $0$ for all $j$, then the borderings of the finitely many blocks that are singular at $\tau_1$ form together a bordering of $\mathbf A$ at $\tau_1$. In this case $S$ is block diagonal, and $\det S$ is the product of the determinants of the blocks.
 
 \subsection{The bifurcation theorem}\label{ss:bif}
 Let $X=X_n$ with an even number $n\ge2$. For $\Gamma\in\cGr$ and small $g\in X\cap C^\infty(\Sp)$ let
@@ -349,7 +349,7 @@ F_{\Gamma_\tau}(\mathbf g)=\sum_k\mathbf m_kf_k,\qquad(\ell_k(\mathbf g))_k=\ee,
 \end{equation}
 Differentiation at $\ee=0$ gives $\mathbf B_\tau\big(D_\ee\mathbf g(\tau,0)\ee,D_\ee\mathbf m(\tau,0)\ee\big)=(0,\ee)$, so $D_\ee\mathbf m(\tau,0)=S(\tau)$. If $\mathbf m(\tau,\ee)=0$, then $g=\mathbf g(\tau,\ee)$ satisfies $F_{\Gamma_\tau}(g)=0$ and $|(\ell_k(g))_k|=|\ee|$. Moreover, $\nr{\mathbf g(\tau,\ee)}{C^m}\le C_m|\ee|$, because $\mathbf g$ is smooth and $\mathbf g(\tau,0)=0$.
 
-\emph{Step 4: the degree.} Since $\det S$ has a zero of odd order at $\tau_1$, there are $\tau_-<\tau_1<\tau_+$ in $I'\cap[\tau_1-\delta_3,\tau_1+\delta_3]$ such that $\det S(\tau_-)$ and $\det S(\tau_+)$ have opposite signs. Choose $\eps_0<\delta_3$ such that $\ee=0$ is the only zero of $\mathbf m(\tau_-,\cdot)$ and of $\mathbf m(\tau_+,\cdot)$ in the ball $|\ee|\le\eps_0$. Let $0<\eps<\eps_0$ and suppose that $\mathbf m(\tau,\ee)\ne0$ for all $\tau\in[\tau_-,\tau_+]$ and $|\ee|=\eps$. Then the Brouwer degree of $\mathbf m(\tau,\cdot)$ on the ball $\{|\ee|<\eps\}$ with respect to the value $0$ does not depend on $\tau\in[\tau_-,\tau_+]$. But for $\tau=\tau_\pm$ it is equal to $\sgn\det S(\tau_\pm)$. This contradiction shows that $\mathbf m(\tau,\ee)=0$ for some $\tau\in[\tau_-,\tau_+]$ and some $\ee$ with $|\ee|=\eps$, and $g=\mathbf g(\tau,\ee)$ has all the required properties.
+\emph{Step 4: the degree.} Since $\det S$ has a zero of odd order at $\tau_1$, there are $\tau_-<\tau_1<\tau_+$ with $[\tau_-,\tau_+]\subset I'\cap[\tau_1-\delta_3,\tau_1+\delta_3]$ such that $\det S(\tau_-)$ and $\det S(\tau_+)$ have opposite signs. Choose $\eps_0<\delta_3$ such that $\ee=0$ is the only zero of $\mathbf m(\tau_-,\cdot)$ and of $\mathbf m(\tau_+,\cdot)$ in the ball $|\ee|\le\eps_0$. Let $0<\eps<\eps_0$ and suppose that $\mathbf m(\tau,\ee)\ne0$ for all $\tau\in[\tau_-,\tau_+]$ and $|\ee|=\eps$. Then the Brouwer degree of $\mathbf m(\tau,\cdot)$ on the ball $\{|\ee|<\eps\}$ with respect to the value $0$ does not depend on $\tau\in[\tau_-,\tau_+]$. But for $\tau=\tau_\pm$ it is equal to $\sgn\det S(\tau_\pm)$. This contradiction shows that $\mathbf m(\tau,\ee)=0$ for some $\tau\in[\tau_-,\tau_+]$ and some $\ee$ with $|\ee|=\eps$, and $g=\mathbf g(\tau,\ee)$ has all the required properties.
 \end{proof}
 
 \subsection{Local uniqueness near generic bodies}\label{ss:generic}
@@ -472,7 +472,7 @@ We apply the operator $h\mapsto\frac1\pi\frac{\mathrm d}{\mathrm d\sigma}\int_0^
 \begin{equation}\label{e:JM}
 J_M[b](\sigma)=M(0,\sigma)\,b(\sigma)+\int_0^\sigma b(t)\,\widetilde M(\sigma-t,t)\dd t,\qquad\widetilde M(\varrho,t)=\frac1\pi\int_0^1\partial_rM(\varrho x,t)\,\frac{x\dd x}{\sqrt{x(1-x)}} .
 \end{equation}
-Here $M(0,\sigma)=\sigma^2N(\sqrt\sigma)\,G(\sqrt\sigma)^{-3}$. The function $\widetilde M$ is bounded by $C(V,C_*)$ for $\varrho,t\ge0$, $\varrho+t\le V^2$, and it depends on $G''(\sqrt t)$ linearly.
+Here $M(0,\sigma)=\sigma^2N(\sqrt\sigma)\,G(\sqrt\sigma)^{-3}$. The function $\widetilde M$ is bounded by $C(V,C_*)$ for $\varrho,t\ge0$, $\varrho+t\le V^2$, and it is an affine function of $G''(\sqrt t)$.
 
 \emph{Three identities.} For $M=t^2-6tr+r^2$ we get $\widetilde M=-3t+\frac34\varrho$ and
 \[
@@ -510,7 +510,7 @@ So, by \eqref{e:data} and the inversion of $E$, the equation $J_M[b_\alpha+\tild
 
 \emph{Continuation.} For $\sigma\ge\sigma_1$ we have $M(0,\sigma)\ge c_1>0$, and $J_M[b]=0$ is a Volterra equation of the second kind with a bounded kernel. This proves (i).
 
-(ii) Near $\sigma=0$ the functions $K$ converge in $C^2$, so the fixed points converge in the norm $\nr\cdot*$. For $\sigma\ge\sigma_1$ the functions $M(0,\cdot)$ converge uniformly. The function $\widetilde M$ depends linearly on $G''(\sqrt t)$, and $\int_0^{V^2}|G_n''-G''|(\sqrt t)\dd t=\int_0^V|G_n''-G''|(v)\,2v\dd v\to0$. So $\sup_\sigma\int_0^\sigma|\widetilde M_n-\widetilde M|(\sigma-t,t)\,|b(t)|\dd t\to0$, where for $t\le v_0^2$ we use the uniform convergence of the kernels and $|b|\le Ct^{-1/2}$. The Volterra equation for $b_n-b$ gives the uniform convergence.
+(ii) Near $\sigma=0$ the functions $K$ converge in $C^2$, so the fixed points converge in the norm $\nr\cdot*$. For $\sigma\ge\sigma_1$ the functions $M(0,\cdot)$ converge uniformly. The function $\widetilde M$ is affine in $G''(\sqrt t)$, with coefficients that depend only on $G$ and $G'$ at $\sqrt t$ and converge uniformly, and $\int_0^{V^2}|G_n''-G''|(\sqrt t)\dd t=\int_0^V|G_n''-G''|(v)\,2v\dd v\to0$. So $\sup_\sigma\int_0^\sigma|\widetilde M_n-\widetilde M|(\sigma-t,t)\,|b(t)|\dd t\to0$, where for $t\le v_0^2$ we use the uniform convergence of the kernels and $|b|\le Ct^{-1/2}$. The Volterra equation for $b_n-b$ gives the uniform convergence.
 \end{proof}
 
 \section{Decay along the side of a long body}\label{s:decay}
@@ -539,11 +539,11 @@ If $h\ge0$ is nonincreasing, then $\hat h(1/t)\ge\int_0^te^{-y/t}h(y)\dd y\ge(1-
 and therefore $\kappa_1(t)\le Ct^{-1}\,\widehat{\kappa_1}(1/t)\le C\,L(t)/t$ for $t\ge1$. Finally, $\kappa_1$ is convex and nonincreasing, so $\frac t2|\kappa_1'(t)|\le\kappa_1(\frac t2)-\kappa_1(t)$.
 \end{proof}
 
-For $\sigma_0\ge0$ and a function $h$ on $(\sigma_0,\sigma_*)$ put
+For $0\le\sigma_0<\sigma_*\le\infty$ and a function $h$ on $(\sigma_0,\sigma_*)$ put
 \[
 \cA h(\sigma)=\frac{\mathrm d}{\mathrm d\sigma}\int_{\sigma_0}^\sigma\kappa^\sharp(\sigma-y)\,h(y)\dd y .
 \]
-If $h(\sigma)=\int_{\sigma_0}^\sigma\kappa(\sigma-t)\beta(t)\dd t$, then $\cA h=\beta$ almost everywhere. If $h$ is absolutely continuous on $[\sigma_0,\sigma]$ for all $\sigma<\sigma_*$, then
+If $h(\sigma)=\int_{\sigma_0}^\sigma\kappa(\sigma-t)\beta(t)\dd t$, then $\cA h=\beta$ almost everywhere. If $h$ is absolutely continuous on $[\sigma_0,\sigma]$ for all $\sigma<\sigma_*$, then for almost every $\sigma$
 \begin{equation}\label{e:Ah}
 \cA h(\sigma)=\tfrac12h(\sigma)+\kappa_1(\sigma-\sigma_0)\,h(\sigma_0)+\int_{\sigma_0}^\sigma\kappa_1(\sigma-y)\,h'(y)\dd y .
 \end{equation}
@@ -580,7 +580,7 @@ If $G\equiv1$ and $\sigma_*=\infty$, then moreover $|a(v)|\le C(1+v)^{-3}L(v)^2\
 \end{lemma}
 
 \begin{proof}
-Let $t_0=2\sigma_0$ with a number $\sigma_0\ge\max(Z^2,4)$ to be chosen. If $\sigma_*\le t_0$, there is nothing to prove. Let $\sigma_*>t_0$ and normalize $\sup_{[0,\sqrt{t_0}]}|a|=1$; so $|b(t)|\le\frac12t^{-1/2}$ for $t\le t_0$. For $t_0<\sigma_1<\sigma_*$ let
+Let $t_0=2\sigma_0$ with a number $\sigma_0\ge\max(Z^2,4)$ to be chosen. If $\sigma_*\le t_0$, there is nothing to prove. Let $\sigma_*>t_0$. By homogeneity we may assume that $\sup_{[0,\sqrt{t_0}]}|a|\le1$; so $|b(t)|\le\frac12t^{-1/2}$ for $t\le t_0$. For $t_0<\sigma_1<\sigma_*$ let
 \[
 Q=\sup_{t_0\le t\le\sigma_1}t^{3/2}|b(t)|<\infty,\qquad Q'=Q+t_0 .
 \]
@@ -602,7 +602,7 @@ b(\sigma)\big(1+\varphi_\sigma(0)\big)+\int_{\sigma_0}^\sigma b(t)\,e_t(\sigma-t
 \]
 Near $\sigma_0$ we have
 \[
-\int_{\sigma_0}^{2\sigma_0}|h_1'|\dd\sigma\le\int_0^{\sigma_0}|b(t)|\int_{\sigma_0-t}^\infty|\partial_r(kr^{-1/2})|\dd r\dd t\le C\int_0^{\sigma_0}\frac{\mathrm dt}{t^{1/2}(\sigma_0-t)^{1/2}(1+\sigma_0-t)^{3/2}}\le C\sigma_0^{-1/2},
+\int_{\sigma_0}^{2\sigma_0}|h_1'|\dd\sigma\le\int_0^{\sigma_0}|b(t)|\int_{\sigma_0-t}^{2\sigma_0-t}|\partial_r(kr^{-1/2})|\dd r\dd t\le C\int_0^{\sigma_0}\frac{\mathrm dt}{t^{1/2}(\sigma_0-t)^{1/2}(1+\sigma_0-t)^{3/2}}\le C\sigma_0^{-1/2},
 \]
 and in the same way $\int_{\sigma_0}^{2\sigma_0}|h_2'|\dd\sigma\le C\sigma_0^{-1/2}$. In particular, $h_1$ and $h_2$ are absolutely continuous on $[\sigma_0,\sigma_1]$. Let $\sigma\ge t_0=2\sigma_0$. In \eqref{e:Abound} we then have $\varrho\ge\sigma/2$ and $\sigma'\ge\frac32\sigma_0$, and
 \[
@@ -669,7 +669,7 @@ So $W(\lambda)\to0$ as $\lambda\to0$, a contradiction.
 \end{proof}
 
 \begin{remark}\label{r:two}
-The mode $j=2$ does not change its sign in this way. For $j=2$ there is one free parameter at the equator, because $T_2$ is orthogonal to $1$ but not to $v^2$, and there is one condition at the pole. On the infinite cylinder the solution is $a_2(v)=(1+v^2)^{-3/2}$. Indeed, with $v=P\cos\chi$ the integral over $0<\chi<\frac\pi2$ vanishes, because $\cos2\chi$ is odd and the other factors are even under $\chi\mapsto\frac\pi2-\chi$. For long bodies the computation of Section~\ref{s:sign} leads to the number $I_0\int_0^\infty\psi a_2\dd v+I_2\int_0^\infty a_2\dd v$ in place of a determinant of order two, where $I_0=\frac\pi4$ and $I_2=\frac\pi{16}$. This number is positive for all $\psi\ge0$. We do not use this remark.
+The mode $j=2$ does not change its sign in this way. For $j=2$ there is one free parameter at the equator, because $T_2$ is orthogonal to $1$ but not to $v^2$, and there is one condition at the pole. On the infinite cylinder the solution is $a_2(v)=(1+v^2)^{-3/2}$. Indeed, with $v=P\cos\chi$ the integral over $0<\chi<\frac\pi2$ vanishes, because $\cos2\chi$ is odd and the other factors are even under $\chi\mapsto\frac\pi2-\chi$. For long bodies the computation of Section~\ref{s:sign} leads, up to the sign (since $T_2(0)=-1$), to the number $I_0\int_0^\infty\psi a_2\dd v+I_2\int_0^\infty a_2\dd v$ in place of a determinant of order two, where $I_0=\frac\pi4$ and $I_2=\frac\pi{16}$. This number is positive for all $\psi\ge0$. We do not use this remark.
 \end{remark}
 
 \section{Long bodies with spherical ends}\label{s:bodies}
@@ -762,7 +762,7 @@ Then $\displaystyle\int_0^{\bb/v_c}w_i(x)\,\Lambda^\sharp(\bb/x)\dd x=0$ for $i=
 \end{lemma}
 
 \begin{proof}
-Let $\Gamma=\rho G(z/\rho)$ and $g=\rho\,a(z/\rho)\cos4\chi$ on the set $\{z>v_c\rho\}$. The plane $z=Px_1$ meets the part $\{z>v_c\rho\}$ of $\Sigma_c$ in an arc, which consists of two halves with $0<\pm\chi<\frac\pi2$. By the second statement of Lemma~\ref{l:mode} and by Lemma~\ref{l:var}(ii), which hold pointwise,
+Let $\Gamma=\rho G(z/\rho)$ and $g=\rho\,a(z/\rho)\cos4\chi$ on the set $\{z>v_c\rho\}$. The plane $z=Px_1$ meets the part $\{z>z_c\}$ of $\Sigma_c$, that is, the surface $\{\Gamma=1,\ z>v_c\rho\}$, in an arc, which consists of two halves with $0<\pm\chi<\frac\pi2$. By the second statement of Lemma~\ref{l:mode} and by Lemma~\ref{l:var}(ii), which hold pointwise,
 \begin{equation}\label{e:arc}
 2\Lambda^\sharp(P)=-\int\varkappa\,\dot n\dd\ell ,
 \end{equation}
@@ -781,7 +781,7 @@ Let $\gamma=1/c'$ and
 \[
 \Theta(\mathbf X)=\frac{\big(\sqrt{1-\gamma^2}\,\mathbf X_1,\ \sqrt{1-\gamma^2}\,\mathbf X_2,\ \mathbf X_3+\gamma\big)}{1+\gamma\mathbf X_3} .
 \]
-$\Theta$ is a conformal map of $\Sp$ onto itself with the conformal factor $\sqrt{1-\gamma^2}/(1+\gamma\mathbf X_3)$; it fixes $e_3$ and commutes with the rotations about the axis $\R e_3$. On the plane we have $1+\gamma\mathbf X_3=\gamma P\mathbf X_1$. So the first coordinate of $\Theta(\mathbf X)$ is $\sqrt{1-\gamma^2}/(\gamma P)=\bb/P=x$ there, and $\Theta$ maps the circle onto the circle $\{\mathbf Y\in\Sp:\mathbf Y_1=x\}$. In particular, a point of $\Sigma_c$ with $z/\rho=v$ and $\chi=0$ lies in the plane $z=vx_1$, so the circle of latitude $\{z/\rho=v\}$ is mapped to a circle of latitude at the distance $\bb/v$ from the axis. We have $\bb/v<1$ for $v\ge v_c$. Since $\Theta$ fixes $e_3$, the part $\{z>v_c\rho\}$ of $\Sigma_c$ is mapped onto the part of the upper half of $\Sp$ that lies over the disc of radius $\bb/v_c<1$.
+$\Theta$ is a conformal map of $\Sp$ onto itself with the conformal factor $\sqrt{1-\gamma^2}/(1+\gamma\mathbf X_3)$; it fixes $e_3$ and commutes with the rotations about the axis $\R e_3$. On the plane we have $1+\gamma\mathbf X_3=\gamma P\mathbf X_1$. So the first coordinate of $\Theta(\mathbf X)$ is $\sqrt{1-\gamma^2}/(\gamma P)=\bb/P=x$ there, and $\Theta$ maps the circle onto the circle $\{\mathbf Y\in\Sp:\mathbf Y_1=x\}$. In particular, a point of $\Sigma_c$ with $z/\rho=v$ and $\chi=0$ lies in the plane $z=vx_1$, so the circles of latitude of $\Sigma_c$ on which $z/\rho=v$ are mapped to circles of latitude at the distance $\bb/v$ from the axis. We have $\bb/v<1$ for $v\ge v_c$. Since $\Theta$ fixes $e_3$, the part $\{z>z_c\}$ of $\Sigma_c$ is mapped onto the part of the upper half of $\Sp$ that lies over the disc of radius $\bb/v_c<1$.
 
 On the circle $\{\mathbf Y_1=x\}$ we use the coordinate $y=\mathbf Y_2$. In the upper half of $\Sp$ the length element is $\sqrt{1-x^2}\,(1-x^2-y^2)^{-1/2}\dd y$. So
 \[
@@ -946,7 +946,7 @@ If $\eps$ is small, then $\Gamma_\tau+g\in\cG$. Let $K_1$ and $K_2$ be the bodie
 
 Suppose that $K_2$ is invariant under all rotations about a line. This line contains the centroid of $K_2$, which is the origin; let it be $\R e'$, $|e'|=1$. If $e'=\pm e_3$, then $\Gamma_\tau$ and $\Gamma_\tau+g$ belong to $\cGr$, and Lemma~\ref{l:mode0}(i) gives $g=0$, a contradiction. Let $e'\ne\pm e_3$. Since $g\in X_n$, $K_2$ is invariant under the rotation $R_{2\pi/n}$. As $n\ge4$, the lines $\R e'$ and $\R R_{2\pi/n}e'$ are different, and $K_2$ is invariant under all rotations about both of them. These rotations generate the group of all rotations. So $K_2$ is a ball with centre $0$; in particular, it is invariant under the rotations about $\R e_3$, and we get the same contradiction as before. Hence $K_2$ is not a body of revolution.
 
-The pair $(K_1,K_2)$ determines $\Gamma_\tau$ and $g$, so by \eqref{e:final} different values of $\eps$ give different pairs. For small $\eps$ the gauge functions of $K_1$ and $K_2$ are close to each other in $C^m(\Sp)$.
+The pair $(K_1,K_2)$ determines $\Gamma_\tau$ and $g$, so by \eqref{e:final} different values of $\eps$ give different pairs. Let $K_0$ be the body with the gauge function $\Gamma_{\tau_i}$. We can apply Proposition~\ref{p:bif} with any neighbourhood $I'\subset(-\tau',\tau')$ of $\tau_i$. If $I'$ and then $\eps$ are small, then the gauge functions of $K_1$ and $K_2$ are close to that of $K_0$ in $C^m(\Sp)$.
 
 \emph{Step 6: part \textup{(b)}.} Let $U$ be a rotation about $\R e$. Then $UK_1=K_1$, and for every $u\in\Sp$
 \[

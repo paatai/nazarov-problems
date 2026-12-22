@@ -1,0 +1,4 @@
+n=2, k=n/6: min((l/l_1)^(2k) - int (Lambda f)^6) = 1.98e-05, max l/l_1 = 0.9999277
+n=3, k=n/6: min((l/l_1)^(2k) - int (Lambda f)^6) = 6.90e-06, max l/l_1 = 0.9999849
+n=5, k=n/6: min((l/l_1)^(2k) - int (Lambda f)^6) = 9.42e-06, max l/l_1 = 0.9999876
+n=8, k=n/6: min((l/l_1)^(2k) - int (Lambda f)^6) = 1.56e-05, max l/l_1 = 0.9999872

@@ -193,7 +193,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N230 | partial | Every n: a triangle can be cut into nj² congruent convex pieces for all large j; straight strips of m (odd) unit triangles tile all large triangles (Reid’s conjecture) | partial: every square class is attained: for every n ≥ 1 all but finitely many of the numbers n·j², j = 1, 2, …, are admissible, with convex pieces with at most four sides. This follows from a conjecture of M. Reid (2007), which is proved here: for every odd … | — |
 | N231 | solved | Almost periodicity at the centre - the natural bounded version holds | solved: the literal question is false (limit-periodic construction), and the natural bounded version holds: if f_k are in the disc algebra (k in Z), sup_k \|f_k\|_inf < inf, and (f_k(zeta))_k is Bohr almost periodic for every zeta on the circle, then (f_k(0))_k … | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) |
 | N233 | partial | Uniform Zygmund-type inequality for random sparse spectra | partial: the question reduces to unions of at most n−1 arcs; arithmetic progressions in A_n force any admissible F to satisfy F(m) ≲ m^{2ℓ−1} (ℓ = ⌈2/(1−p)⌉ − 1 ≥ 4); with probability → 1 a uniform bound holds for every dilate of a union of up to ~n^{1−p−ε} … | [On Nazarov's question about polynomials with random sparse spectrum](paper/random-sparse-zygmund/main.pdf) |
-| N234 | partial | Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets | partial: the answer is yes whenever the spread of the frequencies times \|E\| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, … | [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) |
+| N234 | partial | Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general | partial: the answer is yes whenever the spread of the frequencies times \|E\| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, … | [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) |
 | N235 | solved | Nazarov's forced energy-preserving chain (dyadic model with ratio 1) is bounded in L^∞, uniformly in time, by an absolute constant; the value 100 is not proved | solved: yes, with an absolute constant. For the chain u_0′ = f(t) − u_0u_1, u_j′ = u_{j−1}² − u_ju_{j+1} (j ≥ 1) there is an absolute constant C such that u_j(t) ≤ C for all j ≥ 0 and t ≥ 0, for every measurable f with 0 ≤ f ≤ 1 and all data 0 ≤ u_j(0) ≤ 1. … | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) |
 | N237 | disproved | Weak (1,1) bound for the fancy maximal function | answer NO: let M(x) be the supremum over t > 0 of the sum over k of the averages of f_k ≥ 0 over the intervals (x − λ_k t, x + λ_k t); there is no absolute constant C with \|{M > y}\| ≤ C Σ‖f_k‖₁/y. For every A a partition of [0,1) into sets E_t with f_t = … | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) |
 
@@ -218,12 +218,12 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
 - `targets/cauchy-pv-zero-density/`
-- `targets/central-section-perimeters-2/`
 - `targets/central-section-perimeters-3/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/congruent-pieces-small-n/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dense-random-spectra/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N233: Uniform Zygmund-type inequality for random sparse spectra
+- `targets/dilation-needle-plan/`
 - `targets/distributional-uncertainty-3/` — N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N131: Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle; N134: Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances
 - `targets/endotactic-planar/`
 - `targets/exponential-sum-zeros-2/`
@@ -266,19 +266,19 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/sqg-gradient-growth-3/`
 - `targets/trace-reconstruction-order/`
 - `targets/trace-reconstruction-worst-case/`
-- `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets
-- `targets/turan-small-sets-3/`
+- `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general; N142: Finite subsystems decide Nazarov's coefficient problem in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general
 - `targets/zygmund-exponent-3/`
 
 ## 5. Papers
 
-155 final papers (each passed two independent paper audits), 3251 pages in total.
+155 final papers (each passed two independent paper audits), 3259 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
 | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) | N131 | 7 | final |
 | [Singular integrals with kernel z̄/z^2 on self-similar and Moran sets](paper/ad-regular-zbar-kernel/main.pdf) | N053 | 33 | final |
+| [Tail estimates for the basins of the gradient flow of a Gaussian entire function](paper/allocation-tails/main.pdf) | — | 29 | in preparation |
 | [Lower bounds for almost centered maximal operators that do not decay with the dimension](paper/almost-centered-lower-bounds/main.pdf) | — | 14 | in preparation |
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
@@ -420,7 +420,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [Origin-symmetric convex bodies are not determined by the perimeters of their central sections](paper/section-perimeters-nonuniqueness/main.pdf) | — | 21 | in preparation |
-| [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 24 | final |
+| [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 32 | final |
 | [The separated bump theorem: a short proof and extensions](paper/separated-bumps/main.pdf) | N020, N021 | 15 | final |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 45 | final |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |

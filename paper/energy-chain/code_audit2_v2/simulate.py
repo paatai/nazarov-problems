@@ -10,9 +10,8 @@ def run(u,f,T,dt,every,extra=None):
         Q-=2*dt*(q1+4*f(t+dt/2)*((u[0]+un[0])/2+dt/8*(k1[0]-k4[0]))+f(t+dt)*un[0])/6; u=un; t+=dt
     return np.array(H),np.array(tt),pk,arg,u
 H,tt,pk,arg,u=run(np.zeros(700),lambda t:1.,300,.01,500); print(f"front, f=1, zero data: largest value {pk:.6f} at site {arg[0]}, t={arg[1]:.2f} (paper: 1.40069...)")
-E=(H[-1]-np.concatenate([[H[-1][0]-u[0]**2],H[-1][:-1]])); 
-for n in(4,8,16,32): print(f"  largest window average, n={n}: {max(((h[n-1:]-np.concatenate([[h[0]-0]*1,h[:-n]]))[1:]/n).max() for h in H):.3f}",end=';')
-print(' (paper: 1.246, 1.132, 1.066, 1.033; coarse time grid here)')
+H,tt,pk,arg,u=run(np.zeros(260),lambda t:1.,80,.01,5); H=H[tt>50]
+print("  largest average of u_k^2 over n sites, 50<t<80, time grid 0.05:",{n:round(float(max(((h[n:]-h[:-n])/n).max() for h in H)),4) for n in(4,8,16,32)},"(paper: 1.246, 1.132, 1.066, 1.033)")
 rng=np.random.default_rng(0)
 for name,u0,f in(('random data, f random steps',rng.random(1600),(lambda r:lambda t:float(r[int(t*2)%400]))(rng.integers(0,2,400))),('data 0/1 blocks, f=1',(np.arange(1600)//37%2).astype(float),lambda t:1.),('data 1, f=0',np.ones(1600),lambda t:0.)):
     H,tt,pk,arg,u=run(u0.copy(),f,300,.01,250); worst=-1e9; end=0

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of check_noE.py, 22 December 2026
+norm / N on L^2(w), for the four kernels
+R1 (zero at u)         N=2:    9.465  N=4:    9.185  N=8:    9.021  N=16:    8.933  N=32:    8.887
+u1^3 (zero at u)       N=2:    7.285  N=4:    7.160  N=8:    7.080  N=16:    7.035  N=32:    7.012
+u1^2 u2 (zero at u)    N=2:    2.990  N=4:    3.041  N=8:    3.082  N=16:    3.106  N=32:    3.119
+R2 (no zero at u)      N=2:    9.658  N=4:   10.532  N=8:   13.943  N=16:   22.849  N=32:   42.659

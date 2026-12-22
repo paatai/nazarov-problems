@@ -154,20 +154,21 @@ def search(rng,m,delta,left0,right0,it=220): # minimize the quotient over sets w
         if q<best: best,bv=q,v; step=min(step*1.3,2.)
         else: step=max(step*.93,1e-7)
     q,s,C=quotient(dec(bv),delta); return q,(s,dec(bv),C)
-if __name__=='__main__':
+if __name__=='__main__':                     # usage: exact_sharp.py seed N runs   (N random sets; runs of the minimizing search)
     seed,N,runs=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]); rng=np.random.default_rng(seed)
-    n=bad=cx=0; w=-9.; wx=0.
-    for _ in range(40):
-        B=rand_set(rng); delta=rng.uniform(.1,.9); a,b=sharpness_check(B,delta); n+=a; bad+=b; a,b=xi_check(B,delta,rng); cx+=a; wx=max(wx,b)
-        if core(B,delta): w=max(w,brute_check(B,delta,rng,150))
-    print(f'V0. thresholds x_i(s) against the definition in high precision, |s| from 1e-3 to 1e3: {cx} tests, largest error {wx:.1e}',flush=True)
-    print(f'V1. computed thresholds, high precision: (5.1) fails just below and the extremal instance holds just above: {n} tests, {bad} wrong',flush=True)
-    print(f'V2. random log-concave measures at points of the computed cores: largest left side of (5.1) minus 1 = {w:.1e}',flush=True)
-    lo=math.inf; cnt=0
-    for _ in range(N):
-        B=rand_set(rng); delta=rng.uniform(.05,.95); q,s,C=quotient(B,delta); cnt+=bool(C)
-        if q<lo: lo=q; best=(delta,s,B,C)
-    print(f'A. {N} random sets, {cnt} with nonempty core: smallest quotient mu(A)/mu(A#)^delta over all log-affine mu: {lo:.10f}; delta={best[0]:.3f}, s={best[1]:.3f}, B={fmt(best[2])}, core={fmt(best[3])}',flush=True)
+    if N:
+        n=bad=cx=0; w=-9.; wx=0.
+        for _ in range(40):
+            B=rand_set(rng); delta=rng.uniform(.1,.9); a,b=sharpness_check(B,delta); n+=a; bad+=b; a,b=xi_check(B,delta,rng); cx+=a; wx=max(wx,b)
+            if core(B,delta): w=max(w,brute_check(B,delta,rng,150))
+        print(f'V0. thresholds x_i(s) against the definition in high precision, |s| from 1e-3 to 1e3: {cx} tests, largest error {wx:.1e}',flush=True)
+        print(f'V1. computed thresholds, high precision: (5.1) fails just below and the extremal instance holds just above: {n} tests, {bad} wrong',flush=True)
+        print(f'V2. random log-concave measures at points of the computed cores: largest left side of (5.1) minus 1 = {w:.1e}',flush=True)
+        lo=math.inf; cnt=0
+        for _ in range(N):
+            B=rand_set(rng); delta=rng.uniform(.05,.95); q,s,C=quotient(B,delta); cnt+=bool(C)
+            if q<lo: lo=q; best=(delta,s,B,C)
+        print(f'A. {N} random sets, {cnt} with nonempty core: smallest quotient mu(A)/mu(A#)^delta over all log-affine mu: {lo:.10f}; delta={best[0]:.3f}, s={best[1]:.3f}, B={fmt(best[2])}, core={fmt(best[3])}',flush=True)
     lo=math.inf
     for r in range(runs):
         m=int(rng.integers(1,5)); delta=float(rng.uniform(.1,.9)); q,info=search(rng,m,delta,rng.random()<.5,rng.random()<.3)

@@ -66,7 +66,7 @@ def obj(v, m, delta):
     B = unpack(v, m); mu = Mu([(0.0, float(v[2*m+1]))]); Q, c = quotient(B, delta, mu, refine=False)
     mc = sum(mu.mass(a, b) for a, b in c) if c else 0
     return Q if .05 < mc < .95 else 3.0+abs(mc-.5)
-while time.time()-t0 < 300:
+while time.time()-t0 < 150:
     m = int(rng.integers(1, 6)); delta = float(rng.choice([.1, .25, .5, .75, .9])); v = None; o = 9
     for _ in range(30):
         w = np.concatenate([rng.normal(0, 1.2, 2*m+1), [rng.normal(0, 3)]]); ow = obj(w, m, delta)

@@ -1,0 +1,38 @@
+--- a/main.tex
++++ b/main.tex
+@@ -96,7 +96,7 @@
+ \[
+ \Lambda^*(\theta)=\inf_{c>0}\ \sum_{n\in\Z}\norm{c\,\theta^n}\ \in[0,\infty].
+ \]
+-By a theorem of Pisot, $\Lambda^*(\theta)<\infty$ only if $\theta$ is a Pisot number \cite[Chapter~VIII]{Cas}. For Pisot numbers it is finite, and Lemmas~\ref{l:salem} and~\ref{l:values} give explicit upper bounds; for example $\Lambda^*(N)\le\frac1{N-1}$ for every integer $N\ge2$.
++By a theorem of Pisot, $\Lambda^*(\theta)<\infty$ only if $\theta$ is a Pisot number \cite[Chapter~VIII]{Cas}. For Pisot numbers it is finite, and Lemmas~\ref{l:salem} and~\ref{l:values} give explicit upper bounds; for example $\Lambda^*(N)=\frac1{N-1}$ for every integer $N\ge2$.
+ 
+ \begin{theorem}\label{t:pisot}
+ Let $0<a,b<\frac12$.
+@@ -275,7 +275,7 @@
+ \begin{lemma}\label{l:values}
+ Let $\theta$ be a Pisot number with minimal polynomial $P$.
+ \begin{itemize}
+-\item[(a)] If all other zeros of $P$ are positive, then $\Lambda(\theta)=1/|P(1)|$. In particular $\Lambda(N)=\frac1{N-1}$ for integers $N\ge2$.
++\item[(a)] If all other zeros of $P$ are positive, then $\Lambda(\theta)=1/|P(1)|$. In particular $\Lambda(N)=\frac1{N-1}$ for integers $N\ge2$; and also $\Lambda^*(N)=\frac1{N-1}$.
+ \item[(b)] Let $P=x^2-Ax-B$ with integers $1\le B\le A$. Then $\Lambda(\theta)=\dfrac A{\Delta(\Delta-B-1)}$, where $\Delta=\sqrt{A^2+4B}$.
+ \end{itemize}
+ \begin{itemize}
+@@ -284,7 +284,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-(a) On $|z|=1$ the series $-\frac1{z-\theta}=\sum_{m\ge0}\theta^{-m-1}z^m$ and $\frac1{z-\theta_j}=\sum_{n\ge0}\theta_j^nz^{-n-1}$, $j\ge2$, have nonnegative coefficients. So $-1/P$ has nonnegative coefficients, and their sum is $-1/P(1)$.
++(a) On $|z|=1$ the series $-\frac1{z-\theta}=\sum_{m\ge0}\theta^{-m-1}z^m$ and $\frac1{z-\theta_j}=\sum_{n\ge0}\theta_j^nz^{-n-1}$, $j\ge2$, have nonnegative coefficients. So $-1/P$ has nonnegative coefficients, and their sum is $-1/P(1)$. For the last statement let $c>0$ with $\sum_n\norm{cN^n}<\infty$, and let $m_n$ be an integer nearest to $cN^n$ and $\eps_n=cN^n-m_n$. Since $\eps_n\to0$ as $n\to\infty$, the integers $m_{n+1}-Nm_n=N\eps_n-\eps_{n+1}$ vanish for all large $n$. Then $\eps_{n+1}=N\eps_n$ for all large $n$, and so $\eps_n=0$ for all large $n$. Hence $c=kN^r$ with $r\in\Z$ and an integer $k\ge1$ that is not divisible by $N$, and $\sum_n\norm{cN^n}=\sum_{i\ge1}\norm{kN^{-i}}$. No $kN^{-i}$ with $i\ge1$ is an integer, so $\norm{kN^{-i}}\ge N^{-i}$. Let $N^{i_0-1}\le k<N^{i_0}$. For $i>i_0$ we have $kN^{-i}<\frac1N\le\frac12$, and so $\sum_{i>i_0}\norm{kN^{-i}}=\frac{kN^{-i_0}}{N-1}\ge\frac1{N(N-1)}$. The sum over $1\le i\le i_0$ is at least $\frac1N$. Together this is at least $\frac1{N-1}$.
+ 
+ (b) The zeros are $\theta=\frac{A+\Delta}2$ and $\theta'=\frac{A-\Delta}2$. We have $\theta'\in(-1,0)$ because $P(0)=-B<0<1+A-B=P(-1)$, and $P'(\theta)=\Delta=-P'(\theta')$. So in the proof of Lemma~\ref{l:salem} we have $g_n=\theta^n/\Delta$ for $n<0$ and $g_n=\theta'^n/\Delta$ for $n\ge0$, and
+ \[
+@@ -361,7 +361,7 @@
+ \end{remark}
+ 
+ \begin{remark}\label{r:digits}
+-The proof of Theorem~\ref{t:pisot}(i) works for other digits. Let $\theta_1,\theta_2$ be Pisot numbers with $\log\theta_1/\log\theta_2\notin\Q$, let $D_1,D_2\subset\Z$ be finite sets with at least two elements, let $w_i=\max D_i-\min D_i$ and $K_i=\{\sum_{j\ge0}d_j\theta_i^{-j}:d_j\in D_i\}$. If $w_1\Lambda^*(\theta_1)+w_2\Lambda^*(\theta_2)<1$, then $|K_1+\lambda K_2|=0$ for all $\lambda$ in a dense $G_\delta$ subset of $\Rs$. (Translate $K_i$ so that $\min D_i=0$; then the last series in \eqref{eq:mod1} lies in an interval of length $w_i\sum_n\norm{c\theta_i^n}$ that does not depend on $k$, and $|t_k\lambda-s_l|<\eta$ is replaced by $|t_k\lambda-s_l|\max K_2<\eta$. For $\lambda<0$ replace $D_2$ by $-D_2$, and use Remark~\ref{r:general}.) For integers $\theta_1,\theta_2$ this is contained in \cite[Theorem~3.2]{An}.
++The proof of Theorem~\ref{t:pisot}(i) works for other digits. Let $\theta_1,\theta_2$ be Pisot numbers with $\log\theta_1/\log\theta_2\notin\Q$, let $D_1,D_2\subset\Z$ be finite sets with at least two elements, let $w_i=\max D_i-\min D_i$ and $K_i=\{\sum_{j\ge0}d_j\theta_i^{-j}:d_j\in D_i\}$. If $w_1\Lambda^*(\theta_1)+w_2\Lambda^*(\theta_2)<1$, then $|K_1+\lambda K_2|=0$ for all $\lambda$ in a dense $G_\delta$ subset of $\Rs$. (Translate $K_i$ so that $\min D_i=0$; then the last series in \eqref{eq:mod1} lies in an interval of length $w_i\sum_n\norm{c\theta_i^n}$ that does not depend on $k$, and $|t_k\lambda-s_l|<\eta$ is replaced by $|t_k\lambda-s_l|\max K_2<\eta$. For $\lambda<0$ replace $D_2$ by $-D_2$, and use Remark~\ref{r:general}.) For integers $\theta_1,\theta_2$ the condition is $\frac{w_1}{\theta_1-1}+\frac{w_2}{\theta_2-1}<1$ by Lemma~\ref{l:values}(a), and this case is contained in \cite[Theorem~3.2]{An}.
+ \end{remark}
+ 
+ \section{Pairs below the thickness line}\label{s:below}

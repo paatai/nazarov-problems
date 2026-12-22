@@ -32,7 +32,7 @@ def series(a0, a2, m=60):                          # power series in v^2, used f
     a = [a0, a2]
     for k in range(2, m): a.append(-sum(a[i]*b[k - i]*iota(i, k - i) for i in range(k))/iota(k, 0))
     return np.array(a)
-def solve(a0, a2, v0=0.6, tmax=64.0, N=1500):      # collocation in t = v^2 with piecewise linear a
+def solve(a0, a2, v0=0.6, tmax=64.0, N=6000):      # collocation in t = v^2 with piecewise linear a
     se = series(a0, a2)[::-1]; h = (tmax - v0**2)/N; t = v0**2 + h*np.arange(N + 1); a = np.zeros(N + 1); a[0] = np.polyval(se, t[0])
     gs, gw = np.polynomial.legendre.leggauss(40); u = (gs + 1)/2*v0; gw = gw/2*v0; au = np.polyval(se, u**2)
     ys, yw = np.polynomial.legendre.leggauss(16); ys = (ys + 1)/2; yw = yw/2

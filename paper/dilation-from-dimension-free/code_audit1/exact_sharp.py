@@ -4,7 +4,7 @@
 # Condition (5.1) at x, core side to the right:   nu(B n [y,x)) + nu([x,z])^delta <= 1   for all y <= x <= z and all log-concave nu on [y,z].
 # (a) By Theorem 2.1 of the paper (extreme points) it is enough to take nu with density ~ e^{sr} on [y,z].
 # (b) With T = int_y^z e^{sr}, b = int_{B n [y,x)} e^{sr} the condition reads  b <= T - P^delta T^{1-delta}, P = int_x^z e^{sr}.  The right side
-#     decreases in P for fixed int_y^x (Section 4.2 of the paper), so z = 1 is the worst choice.
+#     decreases in P for fixed int_y^x (see the proof of Lemma 4.1 of the paper), so z = 1 is the worst choice.
 # (c) If y moves to the left, the condition gets worse inside B and better inside A; so the worst y are the left end points p_j of B.
 # (d) For x in a component (e,f) of A the numbers b, T do not depend on x, and the condition is  int_x^1 e^{sr} dr <= T (1-b/T)^{1/delta},
 #     that is x >= x_j(s) with an EXPLICIT function x_j(s).

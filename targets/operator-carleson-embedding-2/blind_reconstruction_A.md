@@ -20,7 +20,8 @@ Curated by Paata Ivanisvili
 | S7, c·Int ≤ A ≤ C | **VALID** | 1 | Section 6 |
 | S7, C ≤ C log(d+1)·A | **VALID** | 2 | Section 6.2 |
 | S8 | see Section 7 | | |
-| S9, S10 | see Section 8 | | |
+| S9 | see Section 8.3 | | |
+| S10 | **VALID** | 2 | Section 8.2 |
 
 ## Conventions
 
@@ -178,3 +179,31 @@ If |I| < 2^{−N}, then every point of supp ν̃ has distance ≥ ¼2^{−N} fro
 So C(ν) ≤ C log(d+1)A(μ) for all N. **S7 is VALID.**
 
 **S8 gives the sharpness.** Let Z = Z(d,ε) be the set of S8 and n = |Z|. When I runs through all arcs, Q_I∩Z changes only when an end point of I passes the argument of a point of Z or |I| passes 1−|z|, z ∈ Z. So there are at most C(n+1)³ sets Q_I∩Z. For g = 1_{Q_I∩Z}x, |x| = 1, choose y from a net of the unit sphere of ℂ^d and c ∈ ℂ with |x−cy| ≤ |cy|/d; the net has (Cd)^{2d} elements. So the family {1_{Q_I∩Z}x} satisfies the hypothesis on 𝒢 if C(n+1)³(Cd)^{2d} ≤ exp(exp(d^{1−ε})), for example if n ≤ exp(exp(d^{1−ε})/4) and d ≥ d₀(ε). The measure of S8 (with T = ∅) then has A(μ) ≤ 1 and C(μ) ≥ c_εlog d. (S8 does not state a bound for |Z|; this is needed here.)
+
+## 7. S8
+See the end of the report.
+
+## 8. The bidisc: S9 and S10
+
+### 8.1 A tree of conditions (level 2)
+Identify 𝕋 with [0,1) by x ↦ e^{2πix}, so that m becomes Lebesgue measure; for an arc I with centre ζ_I let z_I = (1−|I|)ζ_I. Let 𝒯 be the complete binary tree of depth n; its non-root vertices are ordered by *left-first* preorder, v ↦ a(v) ∈ {1,…,M}, and by *right-first* preorder, v ↦ b(v) ∈ {1,…,M}, M = 2^{n+1}−2. If v is an ancestor of w, then a(v) < a(w) and b(v) < b(w). If v and w are incomparable and v lies to the left of w, then a(v) < a(w) and b(v) > b(w).
+
+Let x = 0.x_1x_2… and y = 0.y_1y_2… be binary expansions. The vertex v is *open* at (x,y) if x_{a(v)}⊕y_{b(v)} = 0. For a leaf ℓ (depth n) let R_ℓ be the set of (x,y) for which all vertices of the path from depth 1 to ℓ are open. The path uses only the digits x_i, i ≤ a(ℓ), and y_i, i ≤ b(ℓ), so R_ℓ is a union of dyadic rectangles I×J with |I| = 2^{−a(ℓ)}, |J| = 2^{−b(ℓ)}, the *cells* of ℓ. Let
+ν₀ = Σ_ℓΣ_{cells I×J of ℓ}|I||J|δ_{(z_I,z_J)}.
+Since the maps v ↦ a(v), b(v) are injective, the variables x_{a(v)}⊕y_{b(v)} are independent fair bits for uniform (x,y). So |R_ℓ| = 2^{−n}, ν₀(𝔻²) = 1, and U := ∪_ℓR_ℓ has the measure q_n of survival to depth n in the critical binary branching process: q_0 = 1, q_{k+1} = 1−(1−q_k/2)² = q_k−q_k²/4, so 1/q_{k+1} ≥ 1/q_k+¼ and |U| = q_n ≤ 4/(n+4).
+
+**Lemma 8.1 (rectangles).** ν₀(Q_{I₀}×Q_{J₀}) ≤ 16|I₀||J₀| for all arcs I₀, J₀.
+*Proof.* First let I₀, J₀ be dyadic, |I₀| = 2^{−A}, |J₀| = 2^{−B}, 0 ≤ A,B ≤ M (for larger A or B no atom lies in the box). A cell I×J of ℓ gives an atom in Q_{I₀}×Q_{J₀} if and only if I ⊂ I₀, J ⊂ J₀, that is, a(ℓ) ≥ A, b(ℓ) ≥ B and I×J ⊂ I₀×J₀; call such leaves *contributing*. So ν₀(Q_{I₀}×Q_{J₀}) = |I₀||J₀|Σ_{ℓ contributing}P(R_ℓ | I₀×J₀), where P(·|I₀×J₀) means that the first A digits of x and the first B digits of y are fixed. A vertex v is *determined* if a(v) ≤ A and b(v) ≤ B. The other bits are still fair and independent. Let u, u' be the vertices with a(u) = A, b(u') = B (if A = 0 or B = 0, no vertex is determined; put w* = root). We claim that there is a vertex w* such that the determined vertices are exactly w* and its ancestors, and all contributing leaves are descendants of w* (or w* itself); or there are no contributing leaves. Then a contributing ℓ survives, given the fixed digits, with probability at most 2^{−(n−depth w*)}, there are at most 2^{n−depth w*} of them, and the sum is at most 1.
+A vertex v is determined iff v ⪯_L u and v ⪯_R u', and ℓ contributes iff ℓ ⪰_L u and ℓ ⪰_R u', where ⪯_L, ⪯_R are the two preorders. From the two rules above: if u = u', the determined vertices are u and its ancestors, and a contributing leaf is a descendant of u: w* = u. If u is an ancestor of u', a vertex to the left of u is to the left of u', and so not determined; the determined vertices are u and its ancestors, and a leaf ℓ ⪰_L u that is not a descendant of u lies to the right of u and hence of u', so it does not contribute: w* = u. The case that u' is an ancestor of u is symmetric. If u and u' are incomparable and u lies to the left of u', let w be their last common ancestor: a determined vertex is an ancestor of u or to the left of u, and an ancestor of u' or to the right of u', so it is w or an ancestor of w; and a contributing leaf is a descendant of w: w* = w. If u lies to the right of u', a contributing leaf would have to be u or a descendant of u or to the right of u, and u' or a descendant of u' or to the left of u': there is none. This proves the claim, and the bound 1 for dyadic rectangles. (`code_blind_A/check_s10_tree.py` computes the maximum exactly for n ≤ 5: it is 1.)
+An arbitrary arc is contained in the union of two dyadic arcs of length ≤ 2|I₀| (or is 𝕋), so in general the bound is 16. ∎
+
+**Lemma 8.2 (embedding).** Let ρ(z,w) = (z,w̄) and ν_s = ν₀+ρ_*ν₀. Then ν_s(Q_{I₀}×Q_{J₀}) ≤ 32|I₀||J₀| for all arcs, and C₂(ν_s) ≥ c₂n.
+*Proof.* The first statement follows from Lemma 8.1, because ρ maps Q_{I₀}×Q_{J₀} to Q_{I₀}×Q_{J̄₀}. Let f = 1_U. If I×J ⊂ U, then P[f](z_I,z_J) ≥ P_{z_I}(I)P_{z_J}(J) ≥ c₁², because |1−(1−h)e^{iθ}|² ≤ h²+θ² ≤ 11h² for |θ| ≤ πh gives P_{z_I}(I) ≥ 1/11 for |I| ≤ ½ (and P_0(𝕋) = 1). So ∫|P[f]|²dν₀ ≥ c₁⁴. On the other hand, split the Fourier series of f into the four parts with m ≥ 0, k ≥ 0; m ≥ 0, k < 0; m < 0, k ≥ 0; m < 0, k < 0. Their Poisson integrals are g₁(z,w), g₂(z,w̄), conj g₃(z,w̄) and conj g₄(z,w) with g_i ∈ H²(𝔻²), Σ‖g_i‖² = ‖f‖². So ∫|P[f]|²dν₀ ≤ 4C₂(ν_s)‖f‖² = 4C₂(ν_s)|U|, and C₂(ν_s) ≥ c₁⁴/(4|U|) ≥ c₁⁴n/16. ∎
+
+### 8.2 S10
+For D ≤ 16 let ν = δ_{(0,0)}: ‖J_ν^*1_{Q_I×Q_J}‖² is 1 if |I| = |J| = 1 and 0 otherwise, that is, ≤ ν(Q_I×Q_J), and C₂(ν) = 1. Let D > 16 and n = ⌊log₂D⌋−2 ≥ 2. All cells of 8.1 have side lengths ≥ 2^{−M} ≥ 2^{−2^{n+1}} ≥ e^{−D}, so ν_s lives on {|z|,|w| ≤ 1−e^{−D}}. Let K = C₂(ν_s); K < ∞ because ν_s is a finite sum of point masses in 𝔻², and K ≥ c₂n. Let λ be the normalized Lebesgue measure on the torus |z| = |w| = 1−e^{−D}, and
+ν = n^{1/2}K^{−1}ν_s+λ.
+Then C₂(ν) ≥ n^{1/2}K^{−1}C₂(ν_s) = n^{1/2} ≥ c(log D)^{1/2}. For a finite measure ν' we have ‖J_{ν'}^*1_R‖² ≤ C₂(ν')ν'(R), and C₂(λ) ≤ 1. Let R = Q_I×Q_J. If |I| < e^{−D} or |J| < e^{−D}, R does not meet the support of ν, and both sides are 0. Otherwise λ(R) = |I||J|, and by Lemma 8.2
+‖J_ν^*1_R‖² ≤ 2nK^{−2}·K·ν_s(R)+2λ(R) ≤ 64(n/K)|I||J|+2λ(R) ≤ Cλ(R) ≤ Cν(R).
+**S10 is VALID.** (The construction is deterministic; only the first moment of the number of surviving leaves in a rectangle is needed.)
+

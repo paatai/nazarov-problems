@@ -17,7 +17,7 @@ Notation as in the constructor's file: $Z=Z(f)$, $N(f)$ components of $Z(f)$, $D
 | Theorem 3: (a) almost minimal components are rare, (b) $\kappa_N<1/j_1$ | **VALID** | new as far as we can tell |
 | Theorem 4(a): $S^d$ | **VALID** | new as far as we can tell |
 | Theorem 4(b): flat tori | **VALID WITH FIXES** (credit to Jung, reference for exponential sums) | new as far as we can tell |
-| Theorem 5 (supplement) | **VALID**, the proposed sheet text needs a change (Section 6) | new as far as we can tell |
+| Theorem 5 (supplement `constructor_A2.md`) | **VALID**; the text proposed for the sheet needs fix S1 (Section 6) | new as far as we can tell |
 
 No gap was found in any proof. All fixes concern credits, references and wording (Section 2).
 
@@ -106,7 +106,7 @@ Checked:
 - Mehler–Heine at imaginary argument gives $I_0(2\tau)$; $\Theta(K)<1$ because $\log I_0(2\tau)=2\tau-\frac12\log(4\pi\tau)+o(1)$. $\Theta(\frac12)/j_1=0.35598$ and $\Theta(\log2)/j_1=0.38688$ confirmed.
 - (5.1) against measured lengths for random, zonal, separable and sectoral harmonics of degrees 8, 16, 24: no violation.
 
-**Required fix S1 (wording of the sheet text).** "Sequences with more components must have strongly varying amplitudes" is misleading for $K=\frac12$. Typical random harmonics of large degree have $\kappa(f)\to\frac12(\gamma+\log2)=0.635$, where $\gamma$ is Euler's constant; so they are already outside the class $\kappa\le\frac12$. (Zonal harmonics have $\kappa(f)\to\frac12\log(2\pi)-\frac12=0.419$; for the separable harmonics with $m=\frac n2$, $\kappa(f)$ grows linearly in $n$.) Use $K=\log2$, which contains the zonal and the typical random harmonics, with the value $0.387n^2$, and state the conclusion as "$\kappa(f)>\log2$".
+**Required fix S1 (wording of the sheet text; the same phrase is in Section 1 of the supplement).** "Sequences with more components must have strongly varying amplitudes" is misleading for $K=\frac12$. Typical random harmonics of large degree have $\kappa(f)\to\frac12(\gamma+\log2)=0.635$, where $\gamma$ is Euler's constant; so they are already outside the class $\kappa\le\frac12$. (Zonal harmonics have $\kappa(f)\to\frac12\log(2\pi)-\frac12=0.419$; for the separable harmonics with $m=\frac n2$, $\kappa(f)$ grows linearly in $n$.) Use $K=\log2$, which contains the zonal and the typical random harmonics, with the value $0.387n^2$, and state the conclusion as "$\kappa(f)>\log2$".
 
 **Novelty:** new as far as we can tell; Jensen's formula on complexified great circles and the reproducing kernel are standard, as the supplement says. The supplement is a side result; one sentence on the sheet is enough.
 
@@ -154,4 +154,4 @@ In `paper/spherical-harmonic-components/main.tex` the open problems (lines 900 a
 
 ## 8. Optional remark (mine, not checked by a second person)
 
-*The square.* Let $u$ be a Dirichlet eigenfunction of the unit square with eigenvalue $\lambda^2$. The odd reflections extend it to an eigenfunction on a torus of area 4. Every closed component of $\{u=0\}$ in the open square gives 4 components on the torus, and at most $O(\lambda)$ components touch the boundary (the normal derivative on each side is a trigonometric polynomial of degree at most $\lambda/\pi$). Theorem 4(b) gives at most $\frac{\lambda^2}{4\pi j_1}+O(\lambda)$ components, that is $(\frac1{j_1}+o(1))\,j=0.416\,j$ for the $j$-th eigenvalue. For eigenfunctions without singular points in the open square this bounds the number of nodal domains and improves Jung's constant $\frac2\pi=0.637$.
+*The square.* Let $u$ be a Dirichlet eigenfunction of the unit square with eigenvalue $\lambda^2$. The odd reflections extend it to an eigenfunction on a torus of area 4. Every closed component of $\{u=0\}$ in the open square gives 4 components on the torus, and at most $O(\lambda)$ components touch the boundary (arcs end only at zeros of the normal derivative, which on each side is a trigonometric polynomial of degree at most $\lambda/\pi$ in $\pi x$ or $\pi y$; count the zeros with multiplicity). Theorem 4(b) gives at most $\frac{\lambda^2}{4\pi j_1}+O(\lambda)$ components, that is $(\frac1{j_1}+o(1))\,j=0.416\,j$ for the $j$-th eigenvalue. For eigenfunctions without singular points in the open square this bounds the number of nodal domains and improves Jung's constant $\frac2\pi=0.637$.

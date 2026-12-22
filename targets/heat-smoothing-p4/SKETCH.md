@@ -73,3 +73,7 @@ Notation: L = cross edges k13+k14+k23+k24 = n1+n2-2k12; sigma_I = (n1+n2)/2; K =
 (c) Remaining: positivity: (3/4)L 1x1 + lambda(g+g) = (3/4)L Phi x Phi - (lambda^2/(3L/4)) g x g: second order, negative; needs a zero-sum PSD correction
     (numerics: small j = 1 terms with a != b, and slightly smaller off-diagonal j = 0 terms do it; j <= 1 is enough at lambda = 0.6 d for d <= 8).
 Product form: prod_i (1 - lambda/(4 n_i)) x 2K = 2K - 4 lambda - (lambda/4) sum_{i<j} (n_i-n_j)^2/(n_i n_j) + O(lambda^2).
+
+## 06:45 PT. RETRACTED: "exact zero-sum kernels from logarithms"
+The first test (log_test.py) normalized every pattern to the same K; then k_kl = K - n_i - n_j + k_ij is a function of the pair {i,j} and every
+kernel looks like a sum of pair functions. The test was meaningless. Repeated without normalization: see below.

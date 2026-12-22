@@ -41,8 +41,9 @@ clusters of frequencies at arbitrary positions and for any number of clusters of
 $L^2$ concentration form; second pass: yes for progressions of clusters of size $s=o(n)$ at every spacing, including about $\sqrt n$ clusters of
 about $\sqrt n$ terms (the configuration left open in the first version of the paper), and for groups at arbitrary positions with gaps of order their size; yes also
 when $E$ is a union of at most $m$ intervals, $m$ fixed (by a theorem of Hal\'asz), and, with a linear rate $B(x)=Cx$, for all measurable
-$E\subset[\frac25,\frac35]$ (by a Tur\'an inequality across a gap in the middle of an interval, which Hal\'asz expected in 1983); the question remains
-open in general; paper final (version~2.1; versions~1 and~2 passed two independent paper audits each) --- see the section \emph{Our progress} below.
+$E\subset[\frac25,\frac35]$ (by a Tur\'an inequality across a gap in the middle of an interval, which Hal\'asz expected in 1983); third pass: yes, for all real
+frequencies, when $E$ is a union of at most $m$ intervals and $m|E|\to0$ as $|E|\to0$ (with a rate that depends only on $m|E|$); and yes, for all measurable $E$, when the
+spread $\Lambda$ of the frequencies satisfies $\Lambda|E|^2=o(n)$; the question itself, for all real frequencies and all measurable $E$ at the same time, remains open; paper final (version~2.1; versions~1 and~2 passed two independent paper audits each) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -80,7 +81,9 @@ with an absolute constant $A$; for real frequencies (purely imaginary $\lambda_k
 optimal $A$ is itself unknown (it is at least $4$, the Remez--Chebyshev value for algebraic polynomials); this is problem
 N129 of this collection (catalog id P004-Q5). Friedland \cite{Fri} (2026) gives a modular proof of the measurable
 Tur\'an--Nazarov inequality with the sharp exponent $n-1$ and states: ``No sharpness is claimed for the absolute constant
-in the algebraic base''; it does not give $B(0+)=0$.
+in the algebraic base''; it does not give $B(0+)=0$. Yu and Huang \cite{YH26} (2026) prove an inequality of this type for integer frequencies and for sets
+$E'$ of positive $\alpha$-dimensional Hausdorff content, $\alpha<1$, which may have measure zero; there the constant must depend on the spread of the frequencies.
+It says nothing about sets $E'$ close to $I$.
 \item \emph{Lower bound} (remark of this project's openness check): $B(x)\ge2\sqrt x\,(1+o(1))$. Exponential sums with
 frequencies $k\varepsilon$, $\varepsilon\to0$, approximate every algebraic polynomial of degree $n-1$ uniformly on $I$. For
 $Q(t)=T_{n-1}\bigl(\frac{2t}{1-x}-1\bigr)$ ($T_{n-1}$ the Chebyshev polynomial) and $E=[1-x,1]$ one has
@@ -133,7 +136,7 @@ MathOverflow; re-check of 21~Dec 2026).
 expected bound $e^{A(n-1)\sqrt\varepsilon}$ for complex coefficients ($\varepsilon=|E|/|I|$), and the 2026 paper
 \cite{Fri} does not address it.
 \item \emph{Best known results now:} $2\sqrt x\,(1+o(1))\le B_{\mathrm{opt}}(x)\le\log A+O(x)$ with $A=316$ for general $E$;
-$B(x)=O(\sqrt x)$ when $E$ is an interval \cite{Hal83}, and $B(x)=O(x)$ when $E\subset[\frac25,\frac35]$ (item~(vii) of the next section);
+$B(x)=O(\sqrt x)$ when $E$ is an interval \cite{Hal83}, $B(x)=O(x)$ when $E\subset[\frac25,\frac35]$ (item~(vii) of the next section), and a rate $O((m|E|)^{1/3})$ for unions of $m$ intervals (item~(viii) there);
 $B(x)=Ax$ in the periodic setting.
 \end{itemize}
 
@@ -198,12 +201,48 @@ real exponents. For $na\le\frac18$ inequality (a), with $\sqrt n$ in place of $n
 this, the results for complex exponents, in particular for real frequencies, are new as far as we can tell.
 
 \emph{Not covered:} general measurable sets $E$ that come near the ends of $I$, or that have positive density at all distances from a maximum
-point of $|P|$.
+point of $|P|$; item (viii) treats some of them.
+\item[(viii)] \emph{Exceptional sets with small neighbourhoods, and larger spread} (third pass). For $\delta>0$ let
+$N_\delta(E)=\{y\in\R:\operatorname{dist}(y,E)<\delta\}$. By $C$ we denote absolute constants. A proof of (a) and (b) is given below.
+
+(a) If $0<\delta\le r\le\frac14$ and $|N_\delta(E)|\le\frac r{32}$, then, for all real frequencies,
+\[
+\sup_I|P|\ \le\ Cn^{7/2}\exp\Bigl(6\sqrt{2r}\,n+\frac{C|E|}\delta\,n\Bigr)\sup_{I\setminus E}|P| .
+\]
+It follows that for every union $E$ of at most $m$ intervals with $|E|\le\frac12$, and for all real frequencies,
+\[
+\sup_I|P|\ \le\ Cn^{7/2}e^{C(m|E|)^{1/3}n}\sup_{I\setminus E}|P| .
+\]
+So the problem has a positive answer for unions of at most $m(|E|)$ intervals, if $x\,m(x)\to0$ as $x\to0$; this extends (vi) to $o(1/|E|)$ intervals. For
+fixed $m$ the rate in (vi) can be improved, too: if $(m+2)|E|\le1$, then
+$\sup_I|P|\le(30\,n^2)^me^{12m\sqrt{|E|}\,n}\sup_{I\setminus E}|P|$. (One starts from the longest component of $I\setminus E$, adds the components of $E$ one after the
+other, and applies the theorem of Hal\'asz at every step.)
+
+(b) If $0<|E|\le\frac12$ and $\tau=\Lambda|E|^2/n$, then, for every measurable $E$,
+\[
+\sup_I|P|\ \le\ Cn^{7/2}\exp\bigl(C\max\{|E|^{1/6},\tau^{1/12}\}\,n\bigr)\sup_{I\setminus E}|P| .
+\]
+So the problem has a positive answer on the class of all pairs $(P,E)$ with $\Lambda|E|^2\le\psi(|E|)\,n+\varphi(n)$, where $\psi(x)\to0$ as $x\to0$ and
+$\varphi(n)=o(n)$. For example, for every fixed $a<2$ it has a positive answer on the class $\Lambda\le n|E|^{-a}$; item (i) gives this for $a<1$.
+
+(c) The question is equivalent to its central version:
+\[
+|f(0)|\ \le\ e^{B(|X|)n+\epsilon_n}\sup_{[-1,1]\setminus X}|f|
+\]
+for all $n$-term sums $f$ with real frequencies and all measurable $X\subset[-1,1]$ with $0<|X|\le x_0$, where $B(0+)=0$ and $\epsilon_n=o(n)$. Given the central version, one applies
+it at a maximum point of $|P|$ on $[\rho,1-\rho]$, $\rho=\sqrt{|E|}$, on the window of radius $\rho$ around this point; the theorem of Hal\'asz passes from there to $I$ at the cost
+$30\,n^2e^{6\sqrt{2\rho}\,n}$. The converse follows by scaling.
 \end{itemize}
 
-\noindent\emph{Open:} the question in general. By (i), (iii), (v) and (vi), a counterexample needs spread of order at least $n/|E|$, a
-number of clusters and a number of components of $E$ that tend to infinity as $|E|\to0$, and no scale separation of progression or well-separated-group type: for instance quadratic or
-Cantor-type frequency sets, or sparse clusters at intermediate spacing. By (vii), the sets $E$ of a family of counterexamples cannot lie in intervals
+\noindent\emph{Open:} the question itself. It asks for one function $B$ for all real frequencies and all measurable $E$. So far either $E$ is restricted (unions of
+$o(1/|E|)$ intervals, sets with small neighbourhoods, sets in the middle of $I$), or the sum $P$ is (its spread, or the structure of its frequencies). Consider a family of
+counterexamples with rate $c_0>0$, that is, pairs $(P,E)$ with $|E|\to0$, $n\to\infty$ and $\sup_I|P|>e^{c_0n}\sup_{I\setminus E}|P|$. By (iii) and (v), the number of clusters of its
+frequencies tends to infinity, and the frequencies have no scale separation of progression or well-separated-group type; possible are for instance quadratic or Cantor-type frequency
+sets, or sparse clusters at intermediate spacing. By (viii), for all large $n$: $\Lambda|E|^2\ge\kappa(c_0)n$; $E$ has at least $c(c_0)/|E|$ components; and the points around which $E$
+has density more than $\eta(c_0)$ at the scale $(n-1)/\Lambda$ form a set $S$ with $|N_\delta(S)|>r(c_0)/32$ for all $\delta$ with $C(c_0)|E|\le\delta\le r(c_0)$, so $S$ is spread over
+$I$ like dust. For quadratic and Cantor-type frequency sets, where $\Lambda/n\to\infty$ as $n\to\infty$, (viii)(b) covers only $|E|=o((n/\Lambda)^{1/2})$; for them the question for small
+fixed $|E|$ is open. The missing step is the central estimate of (viii)(c) for sets $X$ that reach the ends of $[-1,1]$ with positive density. By (vii), the sets $E$ of a family of
+counterexamples cannot lie in intervals
 $M$ as in (vii)(b) with $|E|/|M|\to0$; in particular they cannot lie in $[\frac25,\frac35]$.
 \end{quote}
 Mechanism: around a point where $|P|$ is maximal, on a window of length $h>x$, factor $P=Ce^{\beta z}QR$, where the polynomial $Q$ collects
@@ -251,12 +290,72 @@ $\tan y\ge\sinh y$ for $0\le y<\frac\pi2$. \hfill$\square$
 \noindent The statements (a) and (b) were proved twice, by different arguments; the proof above is the second one. It gives $\sqrt n$ in place of the factor $n$; this
 improvement has been checked by one further reader only.
 
+\medskip
+\noindent\emph{Proof of (viii).} For $n=1$ everything is trivial. Let $n\ge2$ and $m_E=\sup_{I\setminus E}|P|$.
+
+\emph{The ends of $I$.} For $0<r\le\frac14$ we have
+\[
+\sup_I|P|\ \le\ 30\,n^2e^{6\sqrt{2r}\,n}\sup_{[r,1-r]}|P| .\tag{8.1}
+\]
+Indeed, if $|P|$ attains its maximum over $I$ at a point $t_*\in[0,r)$, we apply the theorem of Hal\'asz (Section~\ref{sec:prev}) to $x\mapsto P(t_*+(1-2r)x)$ with
+$a=\frac{r-t_*}{1-2r}\le2r$; if $t_*\in(1-r,1]$, we reflect.
+
+\emph{Two simple bounds.} If $|E|\le\frac12$, then $\sup_I|P|\le e^{Cn}m_E$ by Nazarov's Tur\'an lemma. If $|E|\le2/(\pi n)^2$, then $\sup_I|P|\le\frac{\pi n}{\sqrt2}\,m_E$, because the
+Nikolskii inequality quoted in (iv) gives $\sup_I|P|^2\le\frac{(\pi n)^2}4\bigl(m_E^2+|E|\sup_I|P|^2\bigr)\le\frac{(\pi n)^2}4m_E^2+\frac12\sup_I|P|^2$.
+
+\emph{Random dilations.} Let $t_0\in[r,1-r]$, let $N\ge16n$ be an integer and $k_0=N-8n+2$. For $s\in[\frac12,1]$ and $1\le k\le N$ let $x_k^\pm=t_0\pm srk/N$; these points lie in $I$. Let
+$J_s$ be the set of all $k\le k_0$ with $x_k^+\in E$ or $x_k^-\in E$. If $|P(x_k^\pm)|\le Q$ for all $k\le N$ outside $J_s$, then $(*)$, applied to $x\mapsto P(t_0+srx)$ and $J=J_s$, gives
+\[
+|P(t_0)|\ \le\ (128N)^{1/2}\beta^{2|J_s|}\,Q .\tag{8.2}
+\]
+Let $s$ be uniformly distributed on $[\frac12,1]$. Then $x_k^+$ has the density $\frac{2N}{rk}$ on the interval $[t_0+\frac{rk}{2N},t_0+\frac{rk}N]$. A point $t_0+y$, $y>0$, lies in this
+interval only if $\frac{Ny}r\le k\le\frac{2Ny}r$, and the sum of $\frac1k$ over these integers $k\ge1$ is at most $1+\log2$. With the same estimate for $x_k^-$ we see that the mean of $|J_s|$ is at most
+$2(1+\log2)\frac{N|E|}r\le\frac{4N|E|}r$. So $|J_s|\le\frac{16N|E|}r$ with probability at least $\frac34$. The outermost points $x_k^\pm$, $k>k_0$, remain; $x_k^+$ has distance less than
+$\frac{8nr}N$ from $t_0+sr$, and $x_k^-$ from $t_0-sr$.
+
+\emph{(a)} Let $N=16n\lceil r/\delta\rceil$; then $N\le32nr/\delta$ and $\frac{8nr}N\le\frac\delta2$. If $x_k^+\in E$ for some $k>k_0$, then $t_0+sr\in N_\delta(E)$, and this has probability at most
+$\frac2r|N_\delta(E)|\le\frac1{16}$. The same holds for $x_k^-$. So for some $s$ all outermost points lie in $I\setminus E$ and $|J_s|\le\frac{16N|E|}r\le\frac{512\,n|E|}\delta$. By (8.2) with $Q=m_E$, and by (8.1),
+\[
+\sup_I|P|\ \le\ Cn^{5/2}\Bigl(\frac r\delta\Bigr)^{1/2}\exp\Bigl(6\sqrt{2r}\,n+\frac{C|E|}\delta\,n\Bigr)m_E .
+\]
+Here $(\frac r\delta)^{1/2}$ can be replaced by $Cn$. For $|E|\le2/(\pi n)^2$ and for $|E|\ge\delta$ the two simple bounds are sufficient, and otherwise $\frac r\delta\le\frac r{|E|}\le\frac{(\pi n)^2}8$. For
+the second inequality let $y=m|E|>0$. If $y$ is larger than a small absolute constant, then the first simple bound is sufficient. Otherwise let $\delta=y^{2/3}/m$ and
+$r=32(|E|+2m\delta)$. Then $\delta\le r\le96\,y^{2/3}\le\frac14$ and $|N_\delta(E)|\le|E|+2m\delta=\frac r{32}$, and $\sqrt r$ and $|E|/\delta=y^{1/3}$ are at most $10\,y^{1/3}$.
+
+\emph{(b)} Let $V=\max\{|E|^{1/4},\tau^{1/6}\}$. We show that
+\[
+\sup_I|P|\ \le\ Cn^{7/2}e^{CVn}\,m_E .\tag{8.3}
+\]
+This is stronger than (b): for $\tau\le1$ we have $V\le\max\{|E|^{1/6},\tau^{1/12}\}$, and for $\tau>1$ the first simple bound gives (b). For $V>\frac1{13}$ it gives (8.3), too. Let $V\le\frac1{13}$,
+$r=V^2$, $q=\max\{16,\lceil\tau/(|E|V^3)\rceil\}$ and $N=qn$. Since $|E|\le V^4$ and $\tau\le V^6$, we have
+\[
+\frac{N|E|}r\ \le\ \Bigl(17+\frac\tau{|E|V^3}\Bigr)\frac{n|E|}{V^2}\ \le\ (17V^2+V)\,n\ \le\ 3Vn\qquad\text{and}\qquad N\ \le\ \frac{18n}{|E|} .
+\]
+Let $\ell=\frac{8nr}N=\frac{8r}q\le\frac r2$. The outermost points $x_k^+$ lie in the interval $L_s^+=[t_0+sr-\ell,t_0+sr]$, and the outermost points $x_k^-$ lie in
+$L_s^-=[t_0-sr,t_0-sr+\ell]$. A given point lies in $L_s^+$ with probability at most $\frac{2\ell}r$. So the mean of $|E\cap L_s^+|$ is at most $\frac{2\ell|E|}r$. Hence, with probability
+at least $\frac78$, we have $|E\cap L_s^+|\le\theta\ell$, where $\theta=\frac{16|E|}r\le16V^2$. The same holds for $L_s^-$. So for some $s$ both inequalities hold, and $|J_s|\le\frac{16N|E|}r\le48Vn$. We apply (i) on $L_s^+$ and on $L_s^-$, scaled to $I$; the spread is then
+$\ell\Lambda$, and the exceptional set has measure at most $\theta$. Since $\sqrt\theta\le4V$ and
+\[
+\frac{\ell\Lambda\theta}{n-1}\ =\ \frac{128\,\Lambda|E|}{q(n-1)}\ \le\ \frac{256\,\tau}{q|E|}\ \le\ 256\,V^3 ,
+\]
+we have $u\le6.4V\le\frac12$ there, so $|P|\le e^{47Vn}m_E$ on $L_s^+\cup L_s^-$. Now (8.2) with $Q=e^{47Vn}m_E$, and (8.1), give $\sup_I|P|\le Cn^{5/2}|E|^{-1/2}e^{CVn}m_E$. Finally $|E|^{-1/2}$ can be
+replaced by $Cn$, because for $|E|\le2/(\pi n)^2$ the second simple bound is sufficient. \hfill$\square$
+
+\smallskip
+\noindent The statements (a) and (b) were proved twice, by different arguments; the proof above is the second one. It gives (8.3), with better exponents than in (b); this
+improvement has been checked by one further reader only. In the original form of this proof, (8.1) was derived by the method of Zhang \cite[Section~3]{Zha26} instead of the theorem of Hal\'asz.
+Except for (c), which is elementary, and the bound for fixed $m$, a direct consequence of the theorem of Hal\'asz, the results of (viii) are new as far as we can tell. The inequality $(*)$ and the use of
+random dilations are from (vii).
+
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/turan-small-sets/AUDIT.md} (first and second pass; for item (vi) the last section),
-\texttt{targets/halasz-gap-inequality/AUDIT.md} (item (vii)).\\
+Audit records: \texttt{targets/turan-small-sets/AUDIT.md} (first and second pass; for item (vi) the last section);\\
+\texttt{targets/halasz-gap-inequality/AUDIT.md} (item (vii));\\
+\texttt{targets/turan-small-sets-3/AUDIT.md} (item (viii)).\\
 Paper: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}
-(\texttt{paper/turan-small-sets/main.pdf}, version~2.1, 30~pp.; paper final; versions~1 and~2 passed two independent paper audits each; version~2 contains the second pass, item (v); in version~2.1 the results of item (vi) no longer depend on a hypothesis; item (vii) is not in the paper).
+(\texttt{paper/turan-small-sets/main.pdf}, version~2.1, 30~pp.; paper final; versions~1 and~2 passed two independent paper audits each; version~2 contains the second pass, item (v); in version~2.1 the results of item (vi) no longer depend on a hypothesis; items (vii) and (viii) are not in this paper).\\
+Paper on item (viii): Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods}
+(\texttt{paper/turan-small-sets-2/}; two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -285,5 +384,7 @@ Functions (Varna, 1987), Sofia, 1988, 297--304,
 accepted at the 38th ACM--SIAM Symposium on Discrete Algorithms (SODA 2027).
 \bibitem{Fri} O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov
 inequality}, arXiv:2606.24823 (2026).
+\bibitem{YH26} J.~Yu, S.~Huang, \emph{Fractal Tur\'an--Nazarov inequality and observability for Schr\"odinger equations}, SIAM J. Control Optim.\ \textbf{64}
+(2026), no.~6, DOI~10.1137/25M181605X; arXiv:2607.17505.
 \end{thebibliography}
 \end{document}

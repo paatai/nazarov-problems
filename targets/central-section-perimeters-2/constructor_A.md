@@ -458,3 +458,22 @@ with $\int A_*=0$ takes both signs, so $\int\psi A_*$ can be made positive or ne
 
 \textbf{Remaining.} The case in which one of the bodies is a ball (constant perimeters) is open.
 ```
+
+---
+
+## Errata after the audit (22 December 2026)
+
+Source: `audit_hostile_A.md`, Section 4. None of these points changes a statement; the text above is not rewritten.
+
+1. Lemma 2.2: the series for $A_\omega$ converges in the pseudodifferential operators of order 0, because $Y\mapsto e^{-i\pi\Lambda/2}Ye^{i\pi\Lambda/2}$ is continuous from $C^\infty$ to $\Psi^0$; every seminorm of the term with $Y_\alpha$ is $O((1+l_\alpha)^N)$, and $c_{\alpha\beta}$ decreases rapidly.
+2. Proposition 3.1, Step 2, continuity of the family of inverses: use also $\|(\mathsf T_\omega-\mathsf T_{\omega'})g\|_{k+1/2}\le C_k\sum_{i\le k}\|\omega-\omega'\|_{C^{m_0+k-i}}\|g\|_i$ (Lemmas 2.1 and 2.3).
+3. Section 10, Steps 2 and 3 ("finitely many"): the weight (1.2) is holomorphic in $s$ (in $\tau$) in a connected complex neighbourhood of the closed interval, so the analytic Fredholm theorem applies there.
+4. Section 10, Step 6: an axis of revolution of $K_2$ contains the centroid, that is the origin.
+5. Lemma 6.3, first line of the proof: if $\sigma_*\le t_0$, take the supremum over $[0,\sqrt{t_0}]\cap[0,\sqrt{\sigma_*})$.
+6. Section 9: "$c$ large" includes $\vartheta c<1$, $v_c>Z$, $\operatorname{supp}\chi_0\subset[0,v_c+1)$, $\operatorname{supp}\phi\subset[0,B/(v_c+1))$.
+7. Section 7.3: "by at most $\delta$ in $L^1$" should read "by $O_c(\delta)$ in $L^1$".
+8. Remark: (a) of Theorem 1 follows from (b): $\mathrm{per}(K_2\cap u^\perp)$ is invariant under the rotations $R_\beta$ about the axis of $K_1$, and $R_\beta K_2\ne K_2$ for some $\beta$. So Step 5 of Section 10 and the spaces $X_n^-$ are not needed.
+9. Section 11.2: better "Theorem 1 gives no information on N114".
+10. Section 12: $\mathsf m(A_{(1,0)})=0.8767$ and $\int_0^\infty v^2A_*dv=-0.8106$ (not $0.8762$, $-0.814$).
+11. Section 13: the theorem of Howard, Nazarov, Ryabogin and Zvavitch is unpublished; it is reported for the class of $C^1$ star bodies of revolution (survey of 2013, Gardner's update) and for the case in which one body is a ball (Yaskin 2010). A related method (weighted circle transform, tame right inverse) for another question is in Z. He, "What maximal section perimeters fail to determine", 7 December 2026, doi:10.5281/zenodo.24913750, unrefereed.
+12. Section 15, "Remaining": add $\mathbb R^n$, $n\ge4$ (intrinsic volumes $V_i$ of $k$-dimensional central sections, $i<k$), and convex bodies that are close to the ball only in the Hausdorff metric.

@@ -1,0 +1,107 @@
+--- a/main_v2.tex	2026-12-22 14:32:03.718732575 +0000
++++ b/main_v2.tex	2026-12-22 14:32:03.718732575 +0000
+@@ -41,7 +41,7 @@
+ \keywords{Dyadic model, shell model, energy cascade, infinite system of ordinary differential equations, scalar conservation law, entropy condition, Hamilton--Jacobi equation}
+ 
+ \begin{abstract}
+-We answer a question of F.~Nazarov about the infinite chain $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$): there is an absolute constant $C$ such that $0\le u_j(t)\le C$ for all $j\ge0$ and all $t\ge0$, for every measurable forcing $f$ with values in $[0,1]$ and all initial values in $[0,1]$. The constant is not explicit. The value $100$ named by Nazarov is not proved; an elementary estimate gives it for the sites $j\le6801$. By scaling, data in $[0,M]$ and forcing in $[0,M^2]$ give the bound $CM$, also for the chain indexed by $\mathbb Z$. On a finite ring every nonnegative solution converges to a constant. The proof compares the energy density $u_k^2$ with the scalar conservation law $w_t+(2w^{3/2})_x=0$. It makes quantitative, for a discrete chain without a comparison principle, the argument of De~Lellis, Otto and Westdickenberg that one convex entropy selects the entropy solution, with errors that are summable over dyadic scales.
++We answer a question of F.~Nazarov about the infinite chain $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$): there is an absolute constant $C$ such that $0\le u_j(t)\le C$ for all $j\ge0$ and all $t\ge0$, for every measurable forcing $f$ with values in $[0,1]$ and all initial values in $[0,1]$. The constant is not explicit. Averages of $u_k^2$ over $n$ consecutive sites are at most $1+Cn^{-1/100}$. The value $100$ named by Nazarov is not proved; an elementary estimate gives it for the sites $j\le6801$. By scaling, data in $[0,M]$ and forcing in $[0,M^2]$ give the bound $CM$, also for the chain indexed by $\mathbb Z$. On a finite ring every nonnegative solution converges to a constant. The proof compares the energy density $u_k^2$ with the scalar conservation law $w_t+(2w^{3/2})_x=0$. It makes quantitative, for a discrete chain without a comparison principle, the argument of De~Lellis, Otto and Westdickenberg that one convex entropy selects the entropy solution, with errors that are summable over dyadic scales.
+ \end{abstract}
+ 
+ \maketitle
+@@ -89,10 +89,21 @@
+ Let $N\ge2$, let the indices be taken modulo $N$, and let $u\colon[0,\infty)\to[0,\infty)^N$ solve $u_k'=u_{k-1}^2-u_ku_{k+1}$ for $k\in\Z/N$. Then $u_k(t)\to\bigl(\frac1N\sum_iu_i(0)^2\bigr)^{1/2}$ as $t\to\infty$, for every $k$. In particular every periodic, quasi-periodic or recurrent nonnegative solution on a ring is constant.
+ \end{mainproposition}
+ 
+-So the chain on a ring is dissipative: it has one conserved density and one entropy whose production has a sign. For comparison, the periodic Volterra lattice $a_k'=a_k(a_{k+1}-a_{k-1})$, $k\in\Z/N$, on positive states conserves $\sum_ka_k$ and $\prod_ka_k$ and preserves the volume $\prod_kda_k/a_k$. The sets $\{\sum_ka_k\le E,\ \prod_ka_k\ge p\}$ with $E,p>0$ are compact and invariant. So by Poincar\'e's recurrence theorem almost every orbit is recurrent in both time directions, and for $N\ge3$ almost every orbit is nonconstant. By Proposition~\ref{p:ring}, for $N\ge3$ the flow of our chain on a ring is therefore not orbitally equivalent to this lattice.
++Finally, the average energy of long windows is at most $1+o(1)$.
++
++\begin{mainproposition}\label{p:windows}
++There is an absolute constant $C$ such that for every solution as in Theorem~\textup{\ref{t:main}}
++\[
++\sum_{k=i+1}^{i+n}u_k(t)^2\le n+Cn^{99/100}\qquad\text{for all }n\ge1,\ i\ge-1\text{ and }t\ge0 .
++\]
++\end{mainproposition}
++
++The leading term is sharp, because $u\equiv1$ is a solution for $f\equiv1$.
++
++The chain on a ring is dissipative: it has one conserved density and one entropy whose production has a sign. For comparison, the periodic Volterra lattice $a_k'=a_k(a_{k+1}-a_{k-1})$, $k\in\Z/N$, on positive states conserves $\sum_ka_k$ and $\prod_ka_k$ and preserves the volume $\prod_kda_k/a_k$. The sets $\{\sum_ka_k\le E,\ \prod_ka_k\ge p\}$ with $E,p>0$ are compact and invariant. So by Poincar\'e's recurrence theorem almost every orbit is recurrent in both time directions, and for $N\ge3$ almost every orbit is nonconstant. By Proposition~\ref{p:ring}, for $N\ge3$ the flow of our chain on a ring is therefore not orbitally equivalent to this lattice.
+ 
+ \begin{remark}\label{r:more}
+-(a) The proof of Theorem~\ref{t:main} also shows that long windows have bounded average energy: there is an absolute constant $C$ such that $\sum_{k=i+1}^{i+n}u_k(t)^2\le2n+Cn^{99/100}$ for all $n\ge1$, $i\ge-1$ and $t\ge0$ (Remark~\ref{r:windows}). The factor $2$ comes from the crude bound $u_0\le3/\sqrt2$ at the forced end. (b) For a fixed site there is an explicit bound with an elementary proof: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (Lemma~\ref{l:end}). So the value $100$ is correct at the sites $k\le6801$.
++For a fixed site there is an explicit bound with an elementary proof: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (Lemma~\ref{l:end}). So the value $100$ is correct at the sites $k\le6801$.
+ \end{remark}
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+@@ -131,7 +142,7 @@
+ It remains open to prove Theorem~\ref{t:main} with an explicit moderate constant, for instance with $100$. For the value $100$ only the sites $j\ge6802$ are left, by Lemma~\ref{l:end}. In our proof the requirement $\Lambda=\ell_0^{1/25}\ge2048$ alone forces $\ell_0\ge2^{275}$, and the bound for $u_k$ is at least of the order $\ell_0^{1/2}$. The largest value in our simulations is about $1.446$ (Section~\ref{s:num}), so the constant $100$ is probably very generous.
+ 
+ \subsection*{Organization}
+-Section~\ref{s:prelim} contains existence, uniqueness, scaling and the bounds at the forced end and at fixed sites. Section~\ref{s:reduction} reduces Theorem~\ref{t:main} to an estimate at one scale, Proposition~\ref{p:onescale}, which is proved in Sections~\ref{s:energy}--\ref{s:last}. Corollary~\ref{c:scaling} and Proposition~\ref{p:ring} are proved in Section~\ref{s:twosided}. Section~\ref{s:num} reports numerical evidence.
++Section~\ref{s:prelim} contains existence, uniqueness, scaling and the bounds at the forced end and at fixed sites. Section~\ref{s:reduction} reduces Theorem~\ref{t:main} to an estimate at one scale, Proposition~\ref{p:onescale}, which is proved in Sections~\ref{s:energy}--\ref{s:last}. Proposition~\ref{p:windows} is proved in Section~\ref{ss:windows}, Corollary~\ref{c:scaling} and Proposition~\ref{p:ring} in Section~\ref{s:twosided}. Section~\ref{s:num} reports numerical evidence.
+ 
+ \section{Preliminaries}\label{s:prelim}
+ 
+@@ -252,10 +263,6 @@
+ A window of $\ell_0$ sites that starts at a site $k\ge0$ gives $u_k(t)^2\le\ell_0\cA(\ell_0)\le2C_2\ell_0$ for all $k\ge0$ and $t\le t_*$. The constants $C_2$ and $\ell_0$ do not depend on $t_*$, on $f$ or on the initial values. So Theorem~\ref{t:main} holds with $C=(2C_2\ell_0)^{1/2}$.
+ \end{proof}
+ 
+-\begin{remark}\label{r:windows}
+-The iteration from any $\ell\ge\ell_0$ gives $\cA(\ell)\le2\prod_{i\ge0}(1+C_1\ell^{-1/100}2^{-i/100})\le2+C\ell^{-1/100}$, and for $n<\ell_0$ the bound of Theorem~\ref{t:main} is enough. This is Remark~\ref{r:more}(a).
+-\end{remark}
+-
+ From now on $\ell\ge\ell_0$, $t_0$ and $v$ are fixed as in Proposition~\ref{p:onescale}. All sites and times below refer to $v$. We write $\Pi_k=v_k^2v_{k+1}$ and $\mu_k=\frac12v_k^2+v_kv_{k+1}$; the identities \eqref{e:energy} hold for $v$. The parameters are
+ \begin{equation}\label{e:params}
+ h_1=\ell^{9/10},\quad T=\ell^{51/50},\quad\kappa=\ell^{49/50},\quad\Lambda=\ell^{1/25},\quad B=\kappa^{9/20}.
+@@ -709,6 +716,51 @@
+ 
+ \emph{End of the proof of Proposition~\ref{p:onescale}.} Recall $i=X-n$ with $\ell\le n\le2\ell$. If $i\ge0$, then $k_1\le i\le X-\ell\le Y$, and \eqref{e:Glast} gives $G(i,t_0)\ge-C\ell^{49/50}\log\ell$. If $i=-1$, then $G(-1,t_0)\ge G(-1,s_2)\ge-E_3$ by (G2) and \eqref{e:startlast}. As $E_3\le C\ell^{49/50}\log\ell$ and $\ell^{49/50}\log\ell\le100\,\ell^{99/100}$, \eqref{e:goal} holds with an absolute constant $C_1$. This proves Proposition~\ref{p:onescale} and, with Section~\ref{s:reduction}, Theorem~\ref{t:main}. \qed
+ 
++\subsection{Long windows}\label{ss:windows}
++The number $2$ in \eqref{e:onestep} comes only from (H3), that is, from the bound for the energy that enters at the forced end. We now estimate this energy on average.
++
++\begin{lemma}\label{l:inflow}
++Let $u$ be a solution as in Theorem~\textup{\ref{t:main}} and
++\[
++H=\tfrac12\sum_{k\ge0}\bigl(-\tfrac12\bigr)^ku_k+\sum_{k\ge0}2^{-k}(u_k-1)^2 .
++\]
++Then $H'\le1-fu_0$ almost everywhere, and $\int_s^tfu_0\,dr\le t-s+7$ for $0\le s\le t$.
++\end{lemma}
++
++\begin{proof}
++Let $\rho=-\frac12$, $x_k=u_k-1\ge-1$, $N=\sum_{k\ge0}2^{-k}x_k^2$ and $L=fu_0-1+H'$. By \eqref{e:half} with $\theta=\frac12$ and $c=1$, and because $\sum_k2^{-k-1}x_{k+1}^2=N-x_0^2$,
++\[
++N'=2x_0(f-1)-\sum_{k\ge0}2^{-k}(1+u_{k+1})x_k^2,\qquad\Bigl(\sum_{k\ge0}\rho^ku_k\Bigr)'=f+\sum_{k\ge0}\rho^k(\rho u_k^2-u_ku_{k+1}) .
++\]
++So $L$ is an affine function of $f$ with slope $u_0+\frac12+2x_0=3u_0-\frac32$. For $f=1$ we insert $u_k=1+x_k$. The constant terms cancel, because $1+(\rho-1)\sum_k\rho^k=0$. The coefficient of $x_0$ is $1+\frac12(2\rho-1)=0$, and that of $x_k$, $k\ge1$, is $\frac12\rho^{k-1}(2\rho^2-\rho-1)=0$. Hence
++\[
++L=R+(1-f)\bigl(\tfrac32-3u_0\bigr),\qquad R=\tfrac12\sum_{k\ge0}\rho^k(\rho x_k^2-x_kx_{k+1})-\sum_{k\ge0}2^{-k}(1+u_{k+1})x_k^2 .
++\]
++From $|x_kx_{k+1}|\le2^{-1/2}x_k^2+2^{-3/2}x_{k+1}^2$ we get $\sum_k2^{-k}|x_kx_{k+1}|\le2^{1/2}N$. So $R\le(\frac14+2^{-1/2}-1)N\le0$, and in the same way the terms of $R$ with $k\ge1$ have a sum $\le0$. If $u_0\ge\frac12$, then $L\le R\le0$. If $u_0<\frac12$, let $x=-x_0\in(\frac12,1]$. The terms of $R$ with $k=0$ are $-\frac94x^2+x_1x(\frac12-x)\le-\frac94x^2+x(x-\frac12)$, because $x_1\ge-1$. Therefore
++\[
++L\le-\tfrac54x^2-\tfrac x2+3x-\tfrac32=-\tfrac54(1-x)^2-\tfrac14<0 .
++\]
++This proves $H'\le1-fu_0$. For the last assertion let $\|z\|^2=\sum_k2^{-k}z_k^2$ and $c=2^{-1/2}$. In the proof of Lemma~\ref{l:end} we have seen that $\|u-c\|^2\le2$. So $\|u-1\|\le2^{1/2}(2-c)$ and $\|u\|\le2^{1/2}+1$, and therefore $N\le3.4$ and $\frac12\sum_k2^{-k}u_k\le2^{-1/2}\|u\|\le1.8$. Hence $-1.8\le H\le5.2$ and $\int_s^tfu_0\,dr\le t-s+H(s)-H(t)\le t-s+7$.
++\end{proof}
++
++\begin{proof}[Proof of Proposition~\ref{p:windows}]
++\emph{A variant of Proposition~\ref{p:onescale}.} We claim that Proposition~\ref{p:onescale} remains true, with other constants, if (H3) is replaced by
++\begin{enumerate}
++\item[(H3$'$)] $v_{-1}(s)\le1$ and $\int_s^{s'}v_{-1}^2v_0\,dr\le s'-s+7$ for $0\le s\le s'\le t_0$.
++\end{enumerate}
++In the proof (H3) is used in two ways: through $v_{-1}\le1$, and in (G2). Instead of (G2) we now have
++\begin{enumerate}
++\item[(G2$'$)] $G(-1,s')\ge G(-1,s)-14$ for $0\le s\le s'\le t_0$,
++\end{enumerate}
++because $G(-1,\cdot)$ has the derivative $2-2v_{-1}^2v_0$. (G2) was used only for lower bounds of $G(-1,\cdot)$ and $G(0,\cdot)$: in \eqref{e:ends}, at the end of the proof of \eqref{e:mainresult}, and in Section~\ref{s:last} for the left end and for $i=-1$. With (G2$'$) the numbers $E_1+1$ and $E_3+1$ are replaced by $E_1+15$ and $E_3+15$, and $E_1$, $E_3$ by $E_1+14$, $E_3+14$ where they bound $-G(-1,\cdot)$. This changes only the constants.
++
++\emph{Iteration.} In the proof of Theorem~\ref{t:main} let now $A=\max(\cA(2\ell),1)$. Then (H1) and (H2) hold as before, $v_{-1}^2\le1/A\le1$, and by Lemma~\ref{l:inflow}
++\[
++\int_\tau^{\tau'}v_{-1}^2v_0\,dr=\frac1A\int_{A^{-1/2}\tau}^{A^{-1/2}\tau'}fu_0\,dt\le\frac1A\bigl(A^{-1/2}(\tau'-\tau)+7\bigr)\le\tau'-\tau+7 .
++\]
++So $\cA(\ell)\le(1+C\ell^{-1/100})\max(\cA(2\ell),1)$ for $\ell\ge\ell_0$. As $\limsup_{\ell\to\infty}\cA(\ell)\le1$, we get $\cA(\ell)\le\prod_{i\ge0}(1+C\ell^{-1/100}2^{-i/100})\le1+C\ell^{-1/100}$ for $\ell\ge\ell_0$, with constants that do not depend on $t_*$. This proves the claim for $n\ge\ell_0$; for $n<\ell_0$ it follows from Theorem~\ref{t:main}.
++\end{proof}
++
+ \section{The two-sided chain and finite rings}\label{s:twosided}
+ 
+ \begin{proof}[Proof of Corollary~\ref{c:scaling}]

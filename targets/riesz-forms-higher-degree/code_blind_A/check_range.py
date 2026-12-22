@@ -19,21 +19,35 @@ for d, j in [(3, 2), (5, 2), (5, 3), (7, 3), (8, 4)]:
         v = gram((X[1:] - X[0]).T); w = j ** .5 * gram(np.vstack([a[1:], b[1:], a[:1] - b[:1]]).T)
         err = max(err, abs(v - w) / v)
 print('   %.1e' % err)
-print('(2) E[psi(b)|U^b|^{-e}] / (c_0 m! psi(U)): Monte Carlo (standard error), formula')
-def mc(m, n, e, N=400000, reps=40):
+print('(2) E[psi(b)|U^b|^{-e}] / (c_0 m! psi(U)): simulation (standard error), formula')
+def setup(m, n):
     Z = np.zeros((n, m), complex)
     for h in range(m): Z[2 * h, h] = 1; Z[2 * h + 1, h] = 1j
-    U = np.linalg.qr(np.eye(n)[:, [2 * h for h in range(m)]] + 0.25 * rng.normal(size=(n, m)))[0]
-    Q = np.eye(n) - U @ U.T; pU = np.linalg.det(Z.T @ U) ** 2; r = []; c0 = []
+    W = np.linalg.qr(np.column_stack([np.eye(n)[:, [2 * h for h in range(m)]] + 0.25 * rng.normal(size=(n, m)), rng.normal(size=(n, n - m))]))[0]
+    return Z.T @ W[:, :m], Z.T @ W[:, m:]                       # A = Z^T U, B = Z^T U^perp
+def direct(m, n, e, N=200000, reps=40):                         # weights |G_2|^{-e}; finite variance only for 2e < n-2m+1
+    A, B = setup(m, n); r = []; c0 = []
     for _ in range(reps):
-        b = rng.normal(size=(N, n, m)); Pb = np.einsum('ij,ajk->aik', Q, b)
-        w = np.linalg.det(np.einsum('aji,ajk->aik', Pb, Pb)) ** (-e / 2)
-        r.append((np.linalg.det(np.einsum('ji,ajk->aik', Z, b)) ** 2 * w).mean()); c0.append(w.mean())
-    r = np.array(r) / np.mean(c0) / factorial(m) / pU
+        G1 = rng.normal(size=(N, m, m)); G2 = rng.normal(size=(N, n - m, m))
+        w = np.linalg.det(np.einsum('aji,ajk->aik', G2, G2)) ** (-e / 2); c0.append(w.mean())
+        r.append((np.linalg.det(np.einsum('ij,ajk->aik', A, G1) + np.einsum('ij,ajk->aik', B, G2)) ** 2 * w).mean())
+    r = np.array(r) / np.mean(c0) / factorial(m) / np.linalg.det(A) ** 2
     return r.mean(), r.real.std() / reps ** .5
-for m, n, e in [(1, 3, 0.7), (1, 3, -0.5), (2, 4, 0.5), (2, 5, 0.5), (2, 5, 1.5), (3, 7, 1.5), (3, 7, 0.5)]:
-    v, s = mc(m, n, e)
-    print('   m=%d n=%d e=%4.1f   %8.5f %+8.5fi (%.5f)   %8.5f' % (m, n, e, v.real, v.imag, s, prod((e - i) / (n - m - i) for i in range(m))))
+def tilted(m, n, e, N=100000, reps=40):                         # G_2 = O T^T, O uniform on V_{n-m,m}, T T^T Wishart with n-m-e degrees of freedom (Bartlett)
+    A, B = setup(m, n); r = []; nu = n - m
+    for _ in range(reps):
+        G1 = rng.normal(size=(N, m, m)); H = rng.normal(size=(N, nu, m))
+        L = np.linalg.cholesky(np.einsum('aji,ajk->aik', H, H)); O = np.einsum('aij,akj->aik', H, np.linalg.inv(L))
+        T = np.tril(rng.normal(size=(N, m, m)), -1)
+        for i in range(m): T[:, i, i] = np.sqrt(rng.chisquare(nu - e - i, size=N))
+        G2 = np.einsum('aij,akj->aik', O, T)
+        r.append((np.linalg.det(np.einsum('ij,ajk->aik', A, G1) + np.einsum('ij,ajk->aik', B, G2)) ** 2).mean())
+    r = np.array(r) / factorial(m) / np.linalg.det(A) ** 2
+    return r.mean(), r.real.std() / reps ** .5
+for name, f, cases in [('direct', direct, [(1, 3, 0.7), (1, 3, -0.5), (2, 5, 0.5)]), ('tilted', tilted, [(2, 4, 0.5), (2, 5, 0.5), (2, 5, 1.5), (3, 7, 0.5), (3, 7, 1.5), (3, 8, 1.5), (4, 10, 2.5)])]:
+    for m, n, e in cases:
+        v, s = f(m, n, e)
+        print('   %s m=%d n=%d e=%4.1f   %8.5f %+8.5fi (%.5f)   %8.5f' % (name, m, n, e, v.real, v.imag, s, prod((e - i) / (n - m - i) for i in range(m))))
 print('(3) quotient of eigenvalues, S^2 x S^2 by quadrature, and e(e-1)/((4-e)(3-e))')
 for e in (0.2, 0.5, 0.8):
     g = lambda y: (1 + y) ** (1 - e) + (1 - y) ** (1 - e)
