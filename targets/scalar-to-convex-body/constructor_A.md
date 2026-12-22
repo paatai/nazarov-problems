@@ -566,3 +566,18 @@ DOI 10.1007/s12220-019-00172-9; arXiv:1901.00195.
 \bibitem{Pi} G.~Pisier, \emph{Grothendieck's theorem, past and present}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{49} (2012), no.~2, 237--323;
 DOI 10.1090/S0273-0979-2011-01348-9; arXiv:1101.4195.
 ```
+
+---
+
+## Errata after the audit (21 December 2026, PT)
+
+The text above is unchanged (its md5 was 409cace8c8327d8f1b4f070016acf7ed). The fixes F1–F5 of `audit_hostile_A.md` concern credit and wording, not the proofs.
+
+* **E1 (F1, credit).** Withdrawn: the paragraph "Independence" at the top; in Section 14 the sentences "The proofs here are independent of it" and "The new ingredient is the decoupling in Sections 5 and 10.1 …"; in Section 17 the clause "the proof above is independent of it". Correct is:
+  The decoupling (a random subfamily of the bad cubes is removed from the function) is the randomization lemma of Laukkarinen and Lorist (Lemma 2.4 of version 1, 25 August 2026; Lemma 3.4 of version 2), which was known in this project since 7 December 2026 (`targets/convex-body-domination/NOTE.md`, Section 3). Identity (10.2) is that lemma, and (5.2) is its pointwise reading.
+  What is added is its use in pointwise form: the averaged multiplicities of the sparse families form one Carleson sequence that does not depend on the bad cube, and the weak type (1,1) of positive dyadic operators bounds the measure of the bad cubes. The credit for the theorem belongs to Laukkarinen and Lorist; the proof here is a second write-up.
+* **E2 (F2, statement in Section 17).** The lattices $\mathcal D_1,\dots,\mathcal D_J$ are those of Section 1: every cube $Q$ lies in a cube of $\bigcup_j\mathcal D_j$ of side at most $6\ell(Q)$. A given finite collection of lattices can be enlarged to have this property (with $S_j=\emptyset$ for the new ones).
+* **E3 (F3, sharpness).** In Section 17 read "for a locally finite sum of dyadic averaging operators" instead of "for a finite sum …". The construction of Theorem 4 (groups of coordinates at separated scales) is that of Remark 4.6 of Laukkarinen–Lorist, version 2, case $r<2$. Only the statement for the Hilbert transform, and that one positive operator serves all $d$, is additional.
+* **E4 (F4, missing citations in Section 14).** That bounds for $T$ and for its grand maximal truncation imply convex body domination (Sections 6–7) is known: G. Claro, P. A. Muller, L. Nowak, A. Perini, I. P. Rivera-Ríos, Rend. Circ. Mat. Palermo (2) 75 (2026), no. 4, 107, Theorem 1 (pointwise); P. A. Muller, I. P. Rivera-Ríos, J. Math. Anal. Appl. 509 (2022), 125939, Theorem 11, and T. Hytönen, J. Math. Anal. Appl. 529 (2024), 127565, Example 5.11 (forms).
+* **E5 (F5, "a converse of Lerner's theorem", Section 14).** Lerner's theorem uses the truncation operator over all cubes and all of $\mathbb R^N$. The corresponding form of Proposition 2, also for sublinear $T$, is proved in `blind_reconstruction_A.md` (Proposition 2′ with Remarks (a), (c)) and in `audit_hostile_A.md` (Proposition 2⁺).
+* **Status of the claims.** Both checks (hostile audit and blind reconstruction): Proposition 2, Theorem 1. Hostile audit only: Theorems 3–6, Corollary 7. Section 17 is superseded by the sheet `problems/N032-*/problem.tex`.

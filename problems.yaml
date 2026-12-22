@@ -742,21 +742,18 @@ problems:
   source: Nazarov–Petermichl–Treil–Volberg, Convex body domination and weighted estimates with matrix weights, Advances in Mathematics 318, no. , 279-306 (2017), arXiv:1701.01907
   source_short: Nazarov–Petermichl–Treil–Volberg
   year: 2017
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the dependence on the vector dimension n is determined up to logarithms for sparse forms: the constant must grow at least linearly in n already for a dyadic Haar shift and for the Hilbert transform (so the factor n is necessary), and at least like √n for pointwise domination; for Calderón–Zygmund operators (Dini kernels) pointwise convex body domination holds with constant of order n (previously n²) and the sparse form bound with order n log n; open: whether scalar pointwise sparse domination implies pointwise convex body domination in general'
+  literature_status: SOLVED
+  solution_citation: 'A. Laukkarinen, E. Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802v2 (10 Dec 2026; v1 25 Aug 2026; preprint, unrefereed; automated assistance disclosed by the authors), Theorem A: if a bilinear form has an (r,s)-sparse bound, 1/r + 1/s > 1, then its ℂ^d-valued extension has a convex body (r,s)-sparse bound with constant ≲ d·η⁻¹C_Sp; if s = 1 and the form is ∫Tf·g with T linear, then T has pointwise convex body domination with constant ≲ d^{max(1/r,1/2)}·η⁻¹C_Sp. Scalar pointwise sparse domination implies the hypothesis with r = s = 1, so this answers the question of the source, pointwise and for forms, for every linear operator. Remark 4.6: the powers of d are optimal for fixed sparseness constants (dyadic shifts on ℝ). The proofs of Theorem A and Remark 4.6 were checked line by line by two readers of this project (2026-12-21; catalog/recheck/second_check_N032.md); no gap found. The curator is not an author.'
+  our_status: 'found already solved in the literature (Laukkarinen–Lorist 2026 preprint, version 2, Theorem A; proof checked line by line by two readers of this project). The credit for the answer and for its key idea, a randomization that removes a random part of the stopping cubes, belongs to them. Verified results of this project that stay on the sheet as remarks: (1) the converse of Lerner''s criterion, new as far as we can tell: if a linear (or sublinear) operator T has pointwise sparse domination, then T and its grand maximal truncation are of weak type (1,1); with Lerner''s theorem this is an equivalence, and it gives a second proof of the pointwise answer, with a worse dependence on the vector dimension d; (2) earlier lower bounds: for the Hilbert transform and a dyadic shift the best constants C/η in convex body domination grow at least like d for sparse forms and at least like √d pointwise. Not settled (a question of this project, not of the source): the order of the pointwise constant for the Hilbert transform, between √d and d'
   openness_file: catalog/openness/A2_weights.md
-  target: convex-body-domination
-  status_refs:
-  - label: A. Laukkarinen, E. Lorist, unrefereed AI-assisted 2026 preprint (v2, 10 Dec 2026); claims the form and the pointwise versions with sharp dependence on the vector dimension
+  solution_refs:
+  - label: A. Laukkarinen, E. Lorist, Sparse domination implies convex body domination, arXiv:2608.24802 (2026; preprint, version 2)
     url: https://arxiv.org/abs/2608.24802
-    locator: 'Thm A (dyadic: Thms 2.6, 2.8)'
-  - label: T. Hytönen, J. Math. Anal. Appl. 529 (2024); localized sparse bounds imply convex body domination
-    url: https://doi.org/10.1016/j.jmaa.2023.127565
-    locator: Cor. 5.4
-  progress: partial
-  result: partial
-  short_title: Dimension dependence in convex body domination
+    locator: 'Theorem A (proof: Lemmas 3.4, 4.1, 4.2, Prop. 4.3, Thms 4.4, 4.5), Remark 4.6'
+  papers:
+  - convex-body-domination
+  target: scalar-to-convex-body
+  short_title: Scalar sparse domination implies convex body domination
   keywords:
   - convex body domination
   - sparse domination
@@ -766,8 +763,8 @@ problems:
   - Calderón–Zygmund operators
   - John position
   - ℓ-position
-  recorded: 2026-12-07 07:59 PT
-  recorded_commit: 6f7d535
+  recorded: '2026-12-07 07:59 PT'
+  recorded_commit: '6f7d535'
 - id: N033
   slug: the-exact-constant-c-in-b-c-on-3-chang-wilson-wo
   title: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
@@ -4525,23 +4522,34 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum; for A = diag(2^{−n}) even non-differentiable on a dense G_δ, and also with a C¹ nonlinearity of small derivative, but not with a C^{1,α} one: if 𝒢 ∈ C¹ with sup‖D𝒢‖ ≤ γ < 1, every bounded weak solution has x′ ∈ L^p_loc for all p < ∞, and if moreover D𝒢 is Hölder on bounded sets it is C¹ (any bounded self-adjoint A; γ = 1 fails), so the C¹ example is sharp in the Hölder scale; with closed range bounded solutions are Lipschitz; the source''s question for the motivating bilinear model 𝒢(x) = B(x,x) remains open (for the class (1.2) as a whole it is trivial: the class contains 𝒢 ≡ 0); paper final. Also (verified later): a Dini modulus of D𝒢 on bounded sets already forces C¹ solutions, for every bounded self-adjoint A and every γ < 1, with an explicit modulus of continuity for x′; if D𝒢 is α-Hölder, 0 < α < 1, then x′ is locally α-Hölder. The Hölder case, and the case A ≥ 0, are not new in substance; what is new as far as we can tell is the Dini case for indefinite A. Open for this version: moduli between Dini and (log 1/r)^{−1/2}'
-  progress: partial
-  result: partial
-  short_title: Bounded decaying solutions of (Ax)′ = −x + 𝒢(x) that are not smooth
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for the bilinear model in the range of solutions that are small in L^∞. Let A₊ be the positive part of A (its restriction to the spectral subspace of (0,∞)). (a) If 𝒢 satisfies the condition (1.2) of the source, every bounded weak solution of (Ax)′ = −x + 𝒢(x) belongs to H¹(0,∞) if and only if A₊ has closed range; if not, that is, if the positive spectrum of A accumulates at 0, there are arbitrarily small, continuous, exponentially decaying solutions on [0,∞) with ∫₀¹|x′|² = ∞, singular only at t = 0. (b) For 𝒢(x) = B(x,x), with any bounded bilinear B, the same holds for solutions that are small in L^∞ (sup|x| < 1/(2‖B‖) suffices); this applies to the steady Boltzmann equation with hard spheres near an equilibrium with nonzero characteristic speeds, where such solutions are known in substance. For 1/2 < s < 1 the small solutions in H^s form a C¹ manifold, strictly larger than the H¹ stable manifold of Pogan and Zumbrun if the range is not closed. There is no full stable manifold over all small data for every bounded B: for A = diag(1; 2^{−k}; −2^{−n}) there are a bounded B and arbitrarily small data without a bounded solution (for general A with spectrum accumulating at 0 from both sides this has been checked only once). Method: the fixed-point scheme of Pogan and Zumbrun in a space between H¹ and L^∞. New as far as we can tell, except for 𝒢 = 0, A ≥ 0, special B (Pogan–Zumbrun 2019) and hard spheres. Open: solutions of the bilinear model that are large in L^∞ (for them the criterion fails); the exact set of traces of small bounded solutions. Older results on singularities at times t > 0 stay on the sheet (paper final): for every Lipschitz constant γ > 0 there are bounded decaying solutions that are not Lipschitz, if A has non-closed range and some positive spectrum; conversely, if sup‖D𝒢‖ < 1 and D𝒢 is Dini continuous on bounded sets, all bounded solutions are C¹'
+  openness_file: catalog/openness/F_operators_pde.md
+  status_refs:
+  - label: A. Pogan, K. Zumbrun, J. Math. Anal. Appl. 475 (2019); full stable manifold for special bilinear maps, asked for in general
+    url: https://arxiv.org/abs/1701.04443
+    locator: Thm 1.5, §3.2
+  - label: A. Pogan, K. Zumbrun, Kinet. Relat. Models 12 (2019); the H¹ stable manifold; asks for the weakest possible space
+    url: https://arxiv.org/abs/1607.03028
+    locator: Thm 1.3, §1.4.2
+  papers:
+  - nonsmooth-decay
+  target: bounded-not-h1
+  progress: full
+  result: solved
+  short_title: 'Degenerate evolution equation (Ax)′ = −x + 𝒢(x): small decaying solutions outside H¹(0,∞) exist exactly when the positive part of A has non-closed range'
   keywords:
   - degenerate evolution equations
+  - Boltzmann equation
+  - stable manifold
+  - ill-posed evolution equations
+  - fractional Sobolev spaces
+  - time-weighted spaces
   - Boltzmann shock profiles
   - Lipschitz nonlinearity
-  - regularity
   - Kirszbraun extension
-  - stable manifold
   - operator-valued Fourier multipliers
   - Dini continuity
-  openness_file: catalog/openness/F_operators_pde.md
-  target: nonsmooth-decay
-  recorded: '2026-12-21 12:52 PT'
-  recorded_commit: aa578254
+  recorded: '2026-12-21 21:48 PT'
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
   title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)

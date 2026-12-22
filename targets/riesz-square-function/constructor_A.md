@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # The s-Riesz transform for 1 < s < d: an exact identity, square functions, and problems N037, N041, N045, N046, N050, N056
 
-Constructor A. Started Monday 21 December 2026, 20:26 PT. Later additions (LaTeX for the sheets, longer literature section) are in `constructor_A2.md`.
+Constructor A. Started Monday 21 December 2026, 20:26 PT; this version (for the hostile audit): 21:45 PT; it was checked internally line by line before it was frozen. Later additions (search record for the literature, LaTeX for the sheets) are in `constructor_A2.md`.
 
 **Status: PROVED for all good pairs (s,d); the good pairs are determined exactly.**
 A pair (s,d), 1<s<d, is good if and only if
 
     (G)     Ψ(s/2) + Ψ((d-s)/2)  <=  Ψ(3/2) + Ψ((d+1)/2),        Ψ = Γ'/Γ.
 
-All s in (1,d) are good if d <= 11; for every d they are good if min(s,d-s) <= 3. For good pairs we prove: the L^2 norm of the s-Riesz transform of a measure is a sum of non-negative square functions; the Mateu–Prat–Verdera
+All s in (1,d) are good if d <= 11; for every d they are good if min(s,d-s) <= 3. For good pairs we prove: the L^2 norm of the s-Riesz transform of a measure is a sum of non-negative square functions (exactly for bounded densities; up to an error CΛ^2μ(R^d) for truncations and general measures with growth Λ); the Mateu–Prat–Verdera
 conjecture in the measure form and in the capacity form; the David–Semmes problem; rectifiability of sets of finite H^n measure with bounded Riesz transform; necessity of the Jones energy condition; a criterion of Menger curvature type.
 **Not claimed:** anything for pairs that are not good, that is d >= 12 and s_d < s < d - s_d, where 3 < s_d < d/2 is the root of equality in (G) (s_12 = 5.354..., s_13 = 4.584..., s_d decreases to 3).
 For these pairs the form used here is not positive (Theorem 2(d)).
@@ -23,7 +23,7 @@ the capacity form; the curvature-type criterion.
 # 1. Claims
 
 **Conventions.** d >= 2 is an integer, 1 < s < d, K(u) = u|u|^{-s-1} for u in R^d \ {0}. "Measure" means non-negative Borel measure on R^d, finite on bounded sets. B(x,r) is the open ball. For a finite measure ν and ε>0 put
-R^s_ε ν(x) = ∫_{|x-y|>ε} K(x-y) dν(y). R^s_μ is *bounded on L^2(μ)*, with norm ||R^s_μ||, if ||R^s_ε(fμ)||_{L^2(μ)} <= ||R^s_μ|| ||f||_{L^2(μ)} for all f in L^2(μ), ε>0.
+R^s_ε ν(x) = ∫_{|x-y|>ε} K(x-y) dν(y). R^s_μ is *bounded on L^2(μ)*, with norm ||R^s_μ||, if ||R^s_ε(fμ)||_{L^2(μ)} <= ||R^s_μ|| ||f||_{L^2(μ)} for all ε>0 and all f in L^2(μ) with bounded support.
 μ has *growth Λ* if μ(B(x,r)) <= Λ r^s for all x in R^d, r>0. For points x,y,z: p=|x-y|, q=|x-z|, r=|y-z|. (Y_{lm})_m is an orthonormal basis of the real spherical harmonics of degree l on S = S^{d-1}.
 C is a constant that depends only on d and s, unless other arguments are indicated.
 
@@ -42,11 +42,11 @@ C is a constant that depends only on d and s, unless other arguments are indicat
 
     B_x(y,z) = p^{-s-1}(r^{1-s}-q^{1-s}) + q^{-s-1}(r^{1-s}-p^{1-s}) + (s-1)[ K(y-x).K(y-z) + K(z-x).K(z-y) ].
 
-(a) Let dμ = ρ dx with ρ in L^1 ∩ L^∞(R^d), in particular ρ smooth with compact support. Then ∬|B_x| |dμ||dμ| is bounded in x, and
+(a) Let dμ = ρ dx with ρ real-valued, ρ in L^1 ∩ L^∞(R^d) (in particular ρ smooth with compact support). Then ∬|B_x| |dμ||dμ| is bounded in x, and
 
     ∫ |R^s μ|^2 dμ = (1/(2(s-1))) ∫ ( ∬ B_x(y,z) dμ(y) dμ(z) ) dμ(x),      R^s μ = K * μ.
 
-(b) If ρ is bounded with compact support, then for every x in R^d
+(b) If ρ is real-valued and bounded with compact support, then for every x in R^d
 
     ∬ B_x dμ dμ = Σ_{l,m} ∫_R b_l(τ) | ∫ |y-x|^{-s-iτ} Y_{lm}((y-x)/|y-x|) dμ(y) |^2 dτ,
     b_l(τ) = c(s,d) τ Im k_l(τ),     c(s,d) = π^{d/2-1} Γ((d+1-s)/2) / Γ((s-1)/2) > 0,
@@ -59,7 +59,7 @@ with b_l(0) := lim_{τ->0} b_l(τ); the series converges absolutely, and b_l is 
 
     | ∫ Q_{x,δ}(ν) dν(x) - 2(s-1) ∫ |R^s_δ ν|^2 dν | <= C Λ^2 ν(R^d).
 
-If (s,d) is good, then Q_{x,δ}(ν) >= Σ_{l,m} ∫ b_l(τ) | ∫_{|y-x|>δ} |y-x|^{-s-iτ} Y_{lm}((y-x)/|y-x|) dν(y) |^2 dτ >= 0 for every x and δ.
+If (s,d) is good, then Q_{x,δ}(ν) = Σ_{l,m} ∫ b_l(τ) | ∫_{|y-x|>δ} |y-x|^{-s-iτ} Y_{lm}((y-x)/|y-x|) dν(y) |^2 dτ >= 0 for every x and δ.
 
 **Theorem 3 (square functions).** Let (s,d) be good and let μ be a finite measure with growth Λ. Let ψ(u)=φ(|u|)Y(u/|u|), φ in C_c^∞(0,∞), Y a real spherical harmonic of degree l; if l != 1 suppose ∫_0^∞ φ(t)t^{s-1}dt = 0
 (and, only in the exceptional case that l=0 and equality holds in (G), also ∫_0^∞ φ(t) t^{s-1} log t dt = 0). Such ψ are called *admissible*. With V^ψ_r μ(x) = r^{-s} ∫ ψ((y-x)/r) dμ(y),
@@ -76,7 +76,7 @@ The same holds for ψ(u) = u φ_0(|u|) with φ_0 smooth on [0,∞) and of bounde
 C_{α,p}(E) = sup{ (μ(E)/||I_α*μ||_{p'})^p : supp μ ⊂ E }, I_α(x)=c_{d,α}|x|^{α-d}; and γ_{s,+}(E) <= C sup{ μ(E) : supp μ ⊂ E, W^μ <= 1 on R^d }.
 
 **Theorem 5 (integer s=n).** Let (n,d) be good, 1<n<d an integer.
-(a) If μ is n-AD-regular and R^n_μ is bounded on L^2(μ), then μ is uniformly n-rectifiable, with constants that depend only on d, n, the regularity constant and ||R^n_μ||.
+(a) If μ is n-AD-regular (C_0^{-1}r^n <= μ(B(x,r)) <= C_0 r^n for x in supp μ, 0<r<=diam supp μ) and R^n_μ is bounded on L^2(μ), then μ is uniformly n-rectifiable, with constants that depend only on d, n, the regularity constant and ||R^n_μ||.
 (b) If E is H^n-measurable, 0<H^n(E)<∞ and R^n is bounded on L^2(H^n|_E), then E is n-rectifiable.
 (c) Let β_{μ,2}(x,r)^2 = inf_L r^{-n} ∫_{B(x,r)} (dist(y,L)/r)^2 dμ(y), L ranging over affine n-planes. If μ is finite with growth Λ, then
 
@@ -104,10 +104,10 @@ All the numbers Q_{x,δ}(μ|_Q) are non-negative (Theorem 2').
 | Theorem 5(a) | [proved] | David–Semmes: BWGL implies uniform rectifiability |
 | Theorem 5(c), necessity | [proved] | Jaye–Nazarov–Tolsa 2018, Theorem 3.2 |
 | Theorem 5(c), sufficiency | [known] | Girela-Sarrión 2019 |
-| Theorem 5(b) | [proved] | 5(c) and Azzam–Tolsa 2015, Theorem 7.1 |
+| Theorem 5(b) | [proved] | 5(c) and Azzam–Tolsa 2015, Theorem 7.1 (stated there with a sketch of proof, see 8.3) |
 | Theorem 6 | [proved] | non-homogeneous T1 theorem of Nazarov–Treil–Volberg |
 | Corollary 7 | [proved] | Theorem 4 |
-| identity and multiplier, numerical check | [numerical] | `code_A/` |
+| numerical checks of Theorems 1, 2, 2' | [numerical] | `code_A/` |
 
 ---
 
@@ -229,15 +229,15 @@ because K_l(iτ)=k_l(τ) and 2Re(-iτC_1k_l)=2C_1τ Im k_l. (At ζ=0 the right s
     (4.7)   ∫ |y-z|^{1-s}|z|^{-b}Y_l(z/|z|)dz = C_1 K_l(ζ)|y|^{1+ζ}Y_l(y/|y|),
 
 *absolutely convergent* (at z=0: Re b<d; at ∞: Re b>d+1-s; at z=y: s-1<d).
-*Proof.* Let F f(ξ)=∫f(x)e^{-2πix.ξ}dx. For 0<Re a<d and Schwartz functions G,
+*Proof.* Let 𝓕f(ξ)=f^(ξ)=∫f(x)e^{-2πix.ξ}dx. For 0<Re a<d and Schwartz functions G,
 
     (4.8)   ∫ |x|^{a-d}Y_l(x/|x|) G^(x)dx = γ_l(a) ∫ |ξ|^{-a}Y_l(ξ/|ξ|)G(ξ)dξ,    γ_l(a)=(-i)^l π^{d/2-a}Γ((l+a)/2)/Γ((l+d-a)/2):
 
 by Hecke's identity, ∫e^{-πu|x|^2}P(x)G^(x)dx = (-i)^l u^{-d/2-l}∫e^{-π|ξ|^2/u}P(ξ)G(ξ)dξ for P(x)=|x|^lY_l(x/|x|), u>0; multiply by u^{(l+d-a)/2-1} and integrate over u in (0,∞).
 Let a_1=d+1-s, a_2=d-b=s+ζ; then Re a_1, Re a_2, Re(a_1+a_2) are in (0,d). By homogeneity and rotation invariance (Funk–Hecke) the left side of (4.7) is κ|y|^{a_1+a_2-d}Y_l(y/|y|) with a constant κ. Let G in C_c^∞(R^d\{0}).
-Then |.|^{a_1-d} * G^ = F(G_1) with G_1=γ_0(a_1)|ξ|^{-a_1}G in C_c^∞(R^d\{0}). By (4.8) used three times,
+Then |.|^{a_1-d} * G^ = 𝓕(G_1) with G_1=γ_0(a_1)|ξ|^{-a_1}G in C_c^∞(R^d\{0}). By (4.8) used three times,
 
-    κ γ_l(a_1+a_2)∫|ξ|^{-a_1-a_2}Y_lG = ∫(left side of (4.7))G^dy = ∫|z|^{a_2-d}Y_l F(G_1)dz = γ_l(a_2)γ_0(a_1)∫|ξ|^{-a_1-a_2}Y_lG.
+    κ γ_l(a_1+a_2)∫|ξ|^{-a_1-a_2}Y_lG = ∫(left side of (4.7))G^dy = ∫|z|^{a_2-d}Y_l 𝓕(G_1)dz = γ_l(a_2)γ_0(a_1)∫|ξ|^{-a_1-a_2}Y_lG.
 
 So κ=γ_0(a_1)γ_l(a_2)/γ_l(a_1+a_2), and inserting γ gives κ=C_1K_l(ζ). QED
 
@@ -265,17 +265,18 @@ The first integral is analytic for Re ζ<1, the last one for Re ζ>-s. So the ri
 l=0: Im k_0=|k_0| sin E_0(η), |k_0(0)|>0. If (G) is strict, E_0(η)/η has a positive limit, so b_0(τ)/τ^2 has a positive limit. If equality holds in (G) (then σ>3), use A_η'(u)=η(Ψ'(u)-η^2Ψ'''(u)/6+O(η^4)):
 E_0(η)/η^3 -> (1/6)[∫_{3/2}^{σ/2}Ψ'''-∫_{(d-σ)/2}^{(d+1)/2}Ψ''']. As in Lemma 3.4, now with the strictly decreasing function g(v)=v^{-2}, Ψ'''/Ψ' = 6Σw_n(u)g(u+n)/Σw_n(u) is strictly decreasing. Together with ∫_{3/2}^{σ/2}Ψ'=∫_{(d-σ)/2}^{(d+1)/2}Ψ' this shows that the limit is positive. QED (c)
 
-**4.8. (d).** If (s,d) is not good, then b_0(τ_0)<0 for some τ_0>0 (3.6). Let 0<=χ in C_c^∞(R), χ not 0, and ρ(u)=|u|^{s-d}(1+cos(τ_0 log|u|))χ(ε log|u|), extended by 0. Then ρ>=0, ρ in C_c^∞(R^d\{0}), and only h_{00}(t)=|S|^{1/2}(1+cos τ_0t)χ(εt) is not 0.
+**4.8. (d).** If (s,d) is not good, then (G) fails (3.5), and b_0(τ_0)<0 for some τ_0>0 (3.6). Let 0<=χ in C_c^∞(R), χ not 0, and ρ(u)=|u|^{s-d}(1+cos(τ_0 log|u|))χ(ε log|u|), extended by 0. Then ρ>=0, ρ in C_c^∞(R^d\{0}), and only h_{00}(t)=|S|^{1/2}(1+cos τ_0t)χ(εt) is not 0.
 h^_{00} is a sum of three bumps of width ε at 0, τ_0, -τ_0 with amplitudes 1:1/2:1/2. Hence ε∫b_0|h^_{00}|^2dτ -> |S| ||χ^||_2^2 [b_0(0)+b_0(τ_0)/4+b_0(-τ_0)/4] = |S| ||χ^||_2^2 b_0(τ_0)/2 < 0 as ε->0. By (b), ∬B_0dμdμ<0 for small ε. QED
 
-**4.9. Lemma (all bounded integrable densities).** *Let (s,d) be good, ρ in L^1∩L^∞ real, dμ=ρdx. Then for every x: ∬B_xdμdμ >= Σ_{l,m}∫b_l(τ)|∫|y-x|^{-s-iτ}Y_{lm}((y-x)/|y-x|)dμ(y)|^2dτ.*
-Proof. Apply (b) to ρ1_{B(x,R)} and let R->∞. The left side converges by dominated convergence (4.1), the inner integrals converge for each τ because |y-x|^{-s} is integrable against |ρ|; use Fatou's lemma (b_l>=0). QED
+**4.9. Lemma (all bounded integrable densities).** *Let (s,d) be good, ρ in L^1∩L^∞ real, dμ=ρdx. Then for every x: ∬B_xdμdμ = Σ_{l,m}∫b_l(τ)|M_{lm}(τ)|^2dτ, M_{lm}(τ)=∫|y-x|^{-s-iτ}Y_{lm}((y-x)/|y-x|)dμ(y).*
+Proof. Let M^R_{lm} belong to ρ1_{B(x,R)}. M^R_{lm}(τ)->M_{lm}(τ) as R->∞ for each τ, because |y-x|^{-s} is integrable against |ρ|. By (b), Σ∫b_l|M^R_{lm}|^2dτ is the form for ρ1_{B(x,R)}, which converges to ∬B_xdμdμ by dominated convergence (4.1).
+Also by (b), Σ∫b_l|M^R_{lm}-M^{R'}_{lm}|^2dτ is the form for ρ1_{B(x,R)}-ρ1_{B(x,R')}, which tends to 0 as R,R'->∞. So (M^R_{lm}) is a Cauchy family in the Hilbert space ⊕L^2(b_ldτ) (b_l>=0), and its limit there is the pointwise limit (M_{lm}). QED
 
 **4.10. Remark (codimension one; not used).** For s=d-1>1: k_l(τ)=4/[(l-1-iτ)(l+d-1+iτ)] and b_l(τ)=4dc(s,d)τ^2/[((l-1)^2+τ^2)((l+d-1)^2+τ^2)]. With U=|.|^{2-d}*μ, so ΔU=-(d-2)|S|μ, the identity takes the form
 
     ∫|R^{d-1}μ|^2dμ = d/((d-2)^2|S|) ∫dμ(x)∫_{R^d}[(X-x).∇U(X)-U(X)+U(x)]^2|X-x|^{-d-2}dX;
 
-this is the integrated Weiss monotonicity formula. (By 4.4, ∬B_xdμdμ=2∫|X-x|^{-d}[V-(X-x).∇V]dμ(X), V=U-U(x). Put V=ϱf, ϱ=|X-x|=e^t: V-(X-x).∇V=-ϱf_t and ΔV=ϱ^{-1}[f_tt+df_t+(d-1)f+Δ_Sf]; only the term df_t^2 survives the integration over R×S.)
+this is the integrated Weiss monotonicity formula. (By 4.4, ∬B_xdμdμ=2∫|X-x|^{-d}[V-(X-x).∇V]dμ(X), V=U-U(x). Put V=ϱf, ϱ=|X-x|=e^t: V-(X-x).∇V=-ϱf_t and ΔV=ϱ^{-1}[f_tt+df_t+(d-1)f+Δ_Sf]; only the term df_t^2 survives the integration over R×S: the boundary terms of (d-1)ff_t and f_tΔ_Sf at t->-∞, where f->ω.∇U(x), cancel, because ω.∇U(x) is a spherical harmonic of degree 1. Here ρ is bounded with compact support.)
 
 ---
 
@@ -308,9 +309,10 @@ Also ∭_E|K(x-y)||K(x-z)|dν^3 <= 2^s∫∫_{p>δ}p^{-2s}ν({z:|y-z|<=δ})dν(y
 *Claim:* ∬B_xdν_εdν_ε -> ∬B_xdν'dν' = Q_{x,δ}(ν) as ε->0.
 Proof. ∬B_xdν_εdν_ε=∬B_x^εdν'dν', where B_x^ε is the average of B_x(y+v,z+w) with weight φ_ε(v)φ_ε(w). For y != z in {|.-x|>δ}, B_x is continuous at (y,z), so B_x^ε(y,z)->B_x(y,z). The diagonal is a null set of ν'×ν' (no atoms).
 Domination: by (5.2), |B_x(y,z)|<=C(δ)(1+|y-z|^{1-s}) for |y-x|,|z-x|>=δ/2; and the average of |y-z+v-w|^{1-s} is <=C|y-z|^{1-s}, uniformly in ε (clear if |y-z|>=4ε; if |y-z|<4ε it is <=Cε^{-d}∫_{|u|<=6ε}|u|^{1-s}du=Cε^{1-s}<=C|y-z|^{1-s}). Finally ∬|y-z|^{1-s}dν'dν'<∞ by (5.1). QED (Claim)
-By Lemma 4.9 for ν_ε, the claim, and Fatou's lemma (for fixed τ the functions |y-x|^{-s-iτ}Y_{lm} are bounded and continuous on {|y-x|>=δ/2}, and ν_ε->ν' weakly with convergence of the total mass),
+The same proof gives ∬B_xdν_εdν_ε' -> Q_{x,δ}(ν) as ε,ε'->0; so ∬B_xd(ν_ε-ν_ε')d(ν_ε-ν_ε')->0. For fixed τ, ∫|y-x|^{-s-iτ}Y_{lm}dν_ε -> ∫|y-x|^{-s-iτ}Y_{lm}dν', since the integrand is bounded and continuous on {|y-x|>=δ/2} and ν_ε->ν' weakly with convergence of the total mass.
+By Lemma 4.9 for ν_ε and for ν_ε-ν_ε', and by the Cauchy argument in the proof of that lemma,
 
-    (5.4)   Q_{x,δ}(ν) >= Σ_{l,m}∫b_l(τ)|∫_{|y-x|>δ}|y-x|^{-s-iτ}Y_{lm}((y-x)/|y-x|)dν(y)|^2dτ >= 0.    QED
+    (5.4)   Q_{x,δ}(ν) = Σ_{l,m}∫b_l(τ)|∫_{|y-x|>δ}|y-x|^{-s-iτ}Y_{lm}((y-x)/|y-x|)dν(y)|^2dτ >= 0.    QED
 
 **5.4. Proof of Theorem 3.** Let ψ=φ(|u|)Y(u/|u|) be admissible, or ψ(u)=uφ_0(|u|) (then argue for each component; l=1, φ(t)=tφ_0(t)). Put κ(w)=e^{-sw}φ(e^{-w}), w in R. κ is in L^1∩L^2, and
 
@@ -327,7 +329,7 @@ By Plancherel and (5.4), for every x,
     (5.5)   ∫_0^∞|V^ψ_rν'(x)|^2dr/r = (1/2π)∫|φ~(τ)|^2|∫|y-x|^{-s-iτ}Ydν'(y)|^2dτ <= C(ψ)Q_{x,δ}(ν).
 
 If φ has support in [a,b] with a>0, then V^ψ_rν'(x)=V^ψ_rν(x) for r>=δ/a. If ψ=uφ_0(|u|), then |V^ψ_rν'(x)-V^ψ_rν(x)|<=Cr^{-s}(δ/r)ν({|y-x|<=δ})<=CΛ(δ/r)^{s+1}, and the square of this has integral <=CΛ^2 over r>=δ with respect to dr/r.
-So in both cases, integrating (5.5) and using 5.2, for every δ>0
+So in both cases, integrating (5.5) and using 5.2, for every δ>0, with C'=1/a in the first case and C'=1 in the second one,
 
     (5.6)   ∫∫_{C'δ}^∞|V^ψ_rν(x)|^2(dr/r)dν(x) <= C(ψ)∫Q_{x,δ}(ν)dν(x)+C(ψ)Λ^2ν(R^d) <= C(ψ)(∫|R^s_δν|^2dν+Λ^2ν(R^d)).
 
@@ -337,7 +339,7 @@ Take δ along a sequence that realizes the liminf and use monotone convergence. 
 
     (5.7)   |R^sμ_ε(x)-R^s_εμ(x)| <= CΛ,      |R^sμ_ε(x-v)-R^sμ_ε(x)| <= CΛ  if |v|<=ε,
 
-since K*φ_ε is bounded by Cε^{-s} on B(0,2ε), differs from K by at most Cε|u|^{-s-1} for |u|>=2ε, and |∇(K*φ_ε)(u)|<=C(ε+|u|)^{-s-1}. So ∫|R^sμ_ε|^2dμ_ε<=2∫|R^s_εμ|^2dμ+CΛ^2μ(R^d). Apply Theorem 2(a) and Lemma 4.9 to μ_ε; V^ψ_rμ_ε=(V^ψ_rμ)*φ_ε -> V^ψ_rμ uniformly for r in compact subsets of (0,∞) and x in R^d; let ε->0. This gives Theorem 3 again. (5.7) is used in Section 7.
+since K*φ_ε is bounded by Cε^{-s} on B(0,2ε), differs from K by at most Cε|u|^{-s-1} for |u|>=2ε, and |∇(K*φ_ε)(u)|<=C(ε+|u|)^{-s-1}. So ∫|R^sμ_ε|^2dμ_ε<=2∫|R^s_εμ|^2dμ+CΛ^2μ(R^d). Apply Theorem 2(a), Lemma 4.9 and (5.5) with δ=0 to μ_ε (∫|y-x|^{-s}dμ_ε(y)<∞); V^ψ_rμ_ε=(V^ψ_rμ)*φ_ε -> V^ψ_rμ uniformly for r in compact subsets of (0,∞) and x in R^d; let ε->0. This gives Theorem 3 again. (5.7) is used in Section 7.
 
 ---
 
@@ -360,15 +362,15 @@ Let ψ_1,ψ_2,... be an enumeration of all functions φ(|u|)Y_{lm}(u/|u|), φ in
 **6.3. Lemma (compactness).** *Let s be not an integer, A>=1. There are N>=1 and η>0, depending only on d, s, A, such that for every measure ν with*
 (i) ν(B(0,1))=1, (ii) ν(B(0,R))<=AR^{s+1/2} for R>=1, (iii) there is a Borel set G ⊂ B(0,1) with ν(G)>=1/2 and ν(B(y,t))<=At^{s-1/2} for y in G, 1/N<=t<=1,
 *we have* Σ_{j<=N}∫_{B(0,N)}∫_{1/N}^N|V^{ψ_j}_tν(y)|^2(dt/t)dν(y) >= η.
-Proof. Otherwise for every k there is ν_k with (i)–(iii) for N=k and with the sum <=1/k (N=k). By (ii) a subsequence converges weakly (against C_c) to a measure ν. ν(closed B(0,1))>=limsup ν_k(closed B(0,1))>=1, so ν != 0.
-For fixed j, V^{ψ_j}_tν_k(y)->V^{ψ_j}_tν(y) uniformly for (y,t) in compact subsets of R^d×(0,∞), because the functions ψ_j((.-y)/t) form a compact set in C_c(B(0,R')). So for χ in C_c(R^d), χ>=0, and R>0: ∫χ∫_{1/R}^R|V^{ψ_j}_tν|^2(dt/t)dν = lim_k∫χ∫_{1/R}^R|V^{ψ_j}_tν_k|^2(dt/t)dν_k = 0.
+Proof. If not, then for every k=1,2,... the choice N=k, η=1/k fails: there is ν_k with (i)–(iii) for N=k and with Σ_{j<=k}∫_{B(0,k)}∫_{1/k}^k|V^{ψ_j}_tν_k|^2(dt/t)dν_k < 1/k. By (ii) a subsequence converges weakly (against C_c) to a measure ν. ν(closed B(0,1))>=limsup ν_k(closed B(0,1))>=1, so ν != 0.
+For fixed j, V^{ψ_j}_tν_k(y)->V^{ψ_j}_tν(y) uniformly for (y,t) in compact subsets of R^d×(0,∞), because the functions ψ_j((.-y)/t) form a compact set in C_c(B(0,R')). So for χ in C_c(R^d), χ>=0, and R>1: ∫χ∫_{1/R}^R|V^{ψ_j}_tν|^2(dt/t)dν = lim_k∫χ∫_{1/R}^R|V^{ψ_j}_tν_k|^2(dt/t)dν_k = 0.
 Since V^{ψ_j}_tν(y) is continuous in (y,t), it vanishes for all y in supp ν, t>0 and j. With t=1 and 6.2, ∫ψ(z-y)dν(z)=0 for y in supp ν and all admissible ψ. By Lemma 6.1 and s not an integer, ν=aδ_{y_0}; since ν(closed B(0,1))>=1, |y_0|<=1 and a>=1.
 Let 0<ϱ<1/4. As ν(closed B(0,1) \ B(y_0,ϱ))=0, ν_k(B(0,1) \ B(y_0,ϱ))<1/2 for large k, so the set G_k of (iii) contains a point y_k in B(y_0,ϱ). For k>=1/(2ϱ): ν_k(B(y_0,ϱ))<=ν_k(B(y_k,2ϱ))<=A(2ϱ)^{s-1/2}. So a=ν(B(y_0,ϱ))<=liminf ν_k(B(y_0,ϱ))<=A(2ϱ)^{s-1/2}. With ϱ->0, a=0, a contradiction. QED
 
-**6.4. Proof of Theorem 4(a).** All three terms are homogeneous of degree 3 in μ, so we may assume Λ=1. Let θ(x,r)=μ(B(x,r))/r^s<=1. Let 0<δ<1 and W_δ=∫∫_δ^∞θ(x,r)^2(dr/r)dμ(x). As θ(x,r)<=min(1,μ(R^d)r^{-s}), W_δ<∞. Let A_0>=1. Let x in supp μ, r>=δ; so θ(x,r)>0. The pair (x,r) is
+**6.4. Proof of Theorem 4(a).** All three terms are homogeneous of degree 3 in μ, so we may assume Λ=1. Let θ(x,r)=μ(B(x,r))/r^s<=1. Let 0<δ<1 and W_δ=∫∫_δ^∞θ(x,r)^2(dr/r)dμ(x). As θ(x,r)<=min(1,μ(R^d)r^{-s}), W_δ<∞. Let A_0>=1. Let x in supp μ, r>=δ; so θ(x,r)>0. The pair (x,r) is called
 - *upper bad* if θ(x,t)>A_0(t/r)^{1/2}θ(x,r) for some t>=r;
 - *lower bad* if μ(G')>μ(B(x,r))/2 for G'={y in B(x,r): θ(y,t)>A_0(r/t)^{1/2}θ(x,r) for some t in [δ,r]};
-- *good* otherwise. (All these sets are Borel: (x,r)->μ(B(x,r)) is lower semicontinuous and left continuous in r, so rational t suffice.)
+- *normal* otherwise. (All these sets are Borel: (x,r)->μ(B(x,r)) is lower semicontinuous, and t->μ(B(y,t)) is non-decreasing and left continuous, so countably many t suffice.)
 
 *Upper bad pairs.* For t'∈[t,2t], θ(x,t)<=2^sθ(x,t') and r/t<=2r/t'. So θ(x,r)^2<=A_0^{-2}(r/t)θ(x,t)^2<=CA_0^{-2}∫_r^∞(r/t')θ(x,t')^2dt'/t'. Integrating dr/r over [δ,t'] we get ∫∫_δ^∞1_{upper bad}θ^2(dr/r)dμ<=C_1A_0^{-2}W_δ.
 *Lower bad pairs.* As before sup_{δ<=t<=r}(t/r)θ(y,t)^2<=C∫_δ^{2r}(t/r)θ(y,t)^2dt/t, so μ(B(x,r))θ(x,r)^2/2<=∫_{G'}θ(x,r)^2dμ(y)<=CA_0^{-2}∫_{B(x,r)}∫_δ^{2r}(t/r)θ(y,t)^2(dt/t)dμ(y). We use
@@ -378,12 +380,12 @@ Let 0<ϱ<1/4. As ν(closed B(0,1) \ B(y_0,ϱ))=0, ν_k(B(0,1) \ B(y_0,ϱ))<1/2 f
 cover B(y,Mr) by C(d)M^d balls B_i of radius r/2; for x in B_i, B_i ⊂ B(x,r), so ∫_{B_i}dμ(x)/μ(B(x,r))<=1 (integrals over supp μ). By Fubini and (6.2) with M=1,
 ∫∫_δ^∞1_{lower bad}θ^2(dr/r)dμ<=CA_0^{-2}∫∫_δ^∞θ(y,t)^2[∫_{t/2}^∞(t/r)dr/r](dt/t)dμ(y)<=C_2A_0^{-2}W_δ.
 Fix A_0, depending only on d and s, with (C_1+C_2)A_0^{-2}<=1/2.
-*Good pairs.* Let N, η be given by Lemma 6.3 with A=A_0; they depend only on d and s. Let (x,r) be good with r>=Nδ and ν(F)=μ(x+rF)/μ(B(x,r)). Then (i) holds; ν(B(0,R))=θ(x,Rr)R^s/θ(x,r)<=A_0R^{s+1/2} for R>=1; and for y in G:={y in B(0,1): x+ry not in G'}, 1/N<=t<=1 (so tr is in [δ,r]),
+*Normal pairs.* Let N, η be given by Lemma 6.3 with A=A_0; they depend only on d and s. Let (x,r) be normal with r>=Nδ and ν(F)=μ(x+rF)/μ(B(x,r)). Then (i) holds; ν(B(0,R))=θ(x,Rr)R^s/θ(x,r)<=A_0R^{s+1/2} for R>=1; and for y in G:={y in B(0,1): x+ry not in G'}, 1/N<=t<=1 (so tr is in [δ,r]),
 ν(B(y,t))=θ(x+ry,rt)t^s/θ(x,r)<=A_0t^{s-1/2}; ν(G)>=1/2. Since V^ψ_tν(y)=V^ψ_{rt}μ(x+ry)/θ(x,r), Lemma 6.3 gives
 
     ηθ(x,r)^2 <= μ(B(x,r))^{-1}∫_{B(x,Nr)}∫_{r/N}^{Nr}Σ_{j<=N}|V^{ψ_j}_tμ(y)|^2(dt/t)dμ(y).
 
-Integrate over the good pairs with r>=Nδ, use (6.2) with M=N and ∫_{t/N}^{Nt}dr/r=2log N, and t>=r/N>=δ. Adding the bad pairs and the pairs with δ<=r<=Nδ (θ<=1),
+Integrate over the normal pairs with r>=Nδ, use (6.2) with M=N and ∫_{t/N}^{Nt}dr/r=2log N, and t>=r/N>=δ. Adding the bad pairs and the pairs with δ<=r<=Nδ (θ<=1),
 
     W_δ <= W_δ/2 + (log N)μ(R^d) + C Σ_{j<=N}∫∫_δ^∞|V^{ψ_j}_tμ(y)|^2(dt/t)dμ(y).
 
@@ -404,14 +406,14 @@ The left side is at most rμ(B)^{1/2}||R^s_ε(1_Bμ)||_{L^2(μ)}<=r||R^s_μ||μ(
 The kernels s_t(x,y)=(x-y)t^{-s-1}φ_0(|x-y|/t) satisfy the size and smoothness conditions of [MM14] with λ(x,r)=Cr^s and α=1. By [MM14, Corollary 1.4], S_μ is bounded on L^2(μ), and [JNT18, Theorem 1.3, (iii)=>(iv)] gives (b).
 Part (a) follows from [JNT18, Theorem 3.1] without any boundedness assumption: *if s is not an integer, there are C, A>0 such that Σ_{Q in D}D_μ(Q)^2I_μ(Q)<=CΣ_{Q in D}S^A_μ(Q) for every measure μ with sup_Q D_μ(Q)<∞*, where D is a dyadic lattice,
 I_μ(Q)=∫φ_Qdμ is a smoothed mass, D_μ(Q)=l(Q)^{-s}I_μ(Q), and S^A_μ(Q)=∫_{AB_Q}∫_{l(Q)/A}^{Al(Q)}|∫(x-y)t^{-s-1}φ_0(|x-y|/t)dμ(y)|^2(dt/t)dμ(x), B_Q=B(x_Q,4d^{1/2}l(Q)). The right side is <=C∫|S_μ1|^2dμ (bounded overlap, [JNT18, (3.1)] with f=1),
-the left side is >=c∫W^μdμ for finite μ [JNT18, (2.3)]. Theorem 3 finishes the proof. So (a) has two independent proofs.
+the left side is >=c∫W^μdμ for finite μ [JNT18, (2.3)]. Theorem 3 finishes the proof. So the step from the square functions to the Wolff energy has two independent proofs.
 
 ---
 
 # 7. Proof of Theorem 4(d): the capacity form
 
-**7.1. Growth.** *If μ is finite and ||R^sμ||_{L^∞(R^d)}<=1, then μ has growth C(d,s).* This is known ([MPV05, p. 217]; [ENV10, Section 11, Remark] for all 0<s<d). Proof: (4.8) holds for all G in L^1 with G^ in L^1, by the same proof; with l=1, a=d-s it gives FK(ξ)=-iκ_0ξ|ξ|^{s-d-1}, κ_0>0. Let 0<=χ in C_c^∞(R^d), χ>=1 on B(0,1), and define the vector field F_0 by F F_0(ξ)=-(i/κ_0)ξ|ξ|^{d-1-s}χ^(ξ).
-The multiplier is homogeneous of degree d-s>0 and smooth off 0; decomposing it dyadically near ξ=0 gives pieces with inverse Fourier transforms of L^1 norm <=C2^{-j(d-s)}, j>=0, so F_0 is in L^1; it is also bounded and smooth. ∫K(x-y).F_0(x)dx has the Fourier transform (in y) iκ_0ξ|ξ|^{s-d-1}.F F_0(ξ)=χ^(ξ), so it equals χ(y).
+**7.1. Growth.** *If μ is finite and ||R^sμ||_{L^∞(R^d)}<=1, then μ has growth C(d,s).* This is known ([MPV05, p. 217]; [ENV10, Section 11, Remark] for all 0<s<d). Proof: (4.8) holds for all G in L^1 with G^ in L^1, by the same proof; with l=1, a=d-s it gives 𝓕K(ξ)=-iκ_0ξ|ξ|^{s-d-1}, κ_0>0. Let 0<=χ in C_c^∞(R^d), χ>=1 on B(0,1), and define the vector field F_0 by 𝓕F_0(ξ)=-(i/κ_0)ξ|ξ|^{d-1-s}χ^(ξ).
+The multiplier is homogeneous of degree d-s>0 and smooth off 0; decomposing it dyadically near ξ=0 gives pieces with inverse Fourier transforms of L^1 norm <=C2^{-j(d-s)}, j>=0, so F_0 is in L^1; it is also bounded and smooth. ∫K(x-y).F_0(x)dx has the Fourier transform (in y) iκ_0ξ|ξ|^{s-d-1}.𝓕F_0(ξ)=χ^(ξ), so it equals χ(y).
 By scaling, with F_r(x)=r^{s-d}F_0((x-x_0)/r): ∫K(x-y).F_r(x)dx=χ((y-x_0)/r) and ||F_r||_1=r^s||F_0||_1. By Fubini μ(B(x_0,r))<=∫χ((y-x_0)/r)dμ(y)=∫R^sμ.F_rdx<=||F_0||_1r^s. QED
 
 **7.2. The energy bound.** Let μ be as in 7.1. R^s(μ*φ_ε)=(R^sμ)*φ_ε is bounded by 1 everywhere. By (5.7), |R^s_εμ(x)|<=C for *every* x and ε>0. So sup_ε∫|R^s_εμ|^2dμ<=Cμ(R^d), and (a) gives ∫W^μdμ<=Cμ(R^d).
@@ -421,7 +423,7 @@ For the last statement: ∫W^μdμ<=C_3m, so F={x in supp μ: W^μ(x)<=2C_3} is 
 So a constant multiple of μ' is admissible for the last supremum. QED
 
 **7.4. The seven formulations of sheet N041** (checked at the sources). (1) [ENV10, last paragraph of Section 11]: γ_{s,+}(E)<=C.C_{2(d-s)/3,3/2}(E): Theorem 4(d). (2) [JNV13, (1.3)]: ||R^sμ||_∞<=1 implies ∫W^μdμ<∞; and [JNV13, Section 7, Conjecture (7.4)], with the capacity defined by W^μ<=1: Theorem 4(d).
-(3) [JN18, p. 2]: ∫W^μdμ<∞ if R^s_μ is bounded, μ finite and non-atomic: 4(b). (4) [JN19, (1.3)], (5) [JN16, (1.2)], (6) [JNT18, (1.4)], (7) [JNRT20, (1.1)]: the Wolff energy condition for all cubes: 4(b). All this for good (s,d), s not an integer; the converse implications are known for all 0<s<d.
+(3) [JN18, p. 2]: ∫W^μdμ<∞ if R^s_μ is bounded, μ finite and non-atomic: 4(b). (4) [JN19, (1.3)], (5) [JN16, (1.2)], (6) [JNT18, (1.4)], (7) [JNRT20, (1.1)]: the Wolff energy condition for all cubes: 4(b). All this for good (s,d), s not an integer. The converse of (1), of (7.4) in (2) and of (4)–(7) is known for all 0<s<d ([MPV05], [ENV10, Theorem 4.6, Corollary 11.4], [JN19, Appendix A]).
 
 ---
 
@@ -439,8 +441,10 @@ Let x_0 in E, 0<R<=diam E, ε in (0,1), N,η from the Lemma, and let b be such t
     ∫_{B(x_0,R)}∫_0^R1_{bβ(x,t)>ε}(dt/t)dμ(x) <= C(N)η^{-1}Σ_{j<=N}∫_{B(x_0,(N+1)R)}∫_0^{NR}|V^{ψ_j}_rμ(y)|^2(dr/r)dμ(y).
 
 For these y, r the number V^{ψ_j}_rμ(y) depends only on the restriction μ' of μ to B'=B(x_0,(N+1+bN)R). By Theorem 3 for μ' the right side is <=C(liminf_ε∫_{B'}|R^n_ε(1_{B'}μ)|^2dμ+Λ^2μ(B'))<=C(||R^n_μ||^2+Λ^2)μ(B')<=C'R^n.
-So for every ε the set {bβ>ε} is a Carleson set: μ satisfies the bilateral weak geometric lemma, and it is uniformly n-rectifiable by the theorem of David and Semmes ([DS93, Part II, Chapter 2]; stated as [Tol15, Theorem 2.5] with dyadic cubes Q of supp μ: the family {bβ(B_Q)>ε} is a Carleson family. This follows from our form, since for x in Q and t in [6l(Q),12l(Q)] one has B_Q=B(z_Q,3l(Q)) ⊂ B(x,t) and bβ(B_Q)<=4bβ(x,t); the finitely many generations with 12l(Q)>diam E contribute at most a constant times μ(R)).
-The constants in the BWGL depend only on d,n,C_0,||R^n_μ||,ε, and so do the constants of uniform rectifiability. QED
+So for every ε the set {bβ>ε} is a Carleson set: μ satisfies the bilateral weak geometric lemma (BWGL), with constants C(ε) that depend only on d,n,C_0,||R^n_μ||,ε. By the theorem of David and Semmes ([DS93, Part II, Chapter 2]; [Tol15, Theorem 2.5]: *an n-dimensional AD-regular measure is uniformly n-rectifiable if and only if it satisfies the BWGL*) μ is uniformly n-rectifiable. QED
+Two remarks on the form of this theorem. (1) In [Tol15] the BWGL is stated with dyadic cubes Q of supp μ (the family {bβ(B_Q)>ε}, B_Q=B(z_Q,3l(Q)), is a Carleson family). This follows from the continuous form, since B_Q ⊂ B(x,t) and bβ(B_Q)<=4bβ(x,t) for x in Q, 6l(Q)<=t<=12l(Q).
+(2) In [Tol15] AD-regularity is assumed for all r>0. If D=diam E<∞, apply the theorem to μ~=μ+H^n|_P, P an n-plane with dist(P,E)=D. μ~ is AD-regular at all scales (dist(x,P)<=2D for x in E). For t<=D the number bβ of μ~ is at most that of μ at points of E, and 0 at points of P; for t>=2D/ε it is <=ε (use the plane P);
+the scales D<t<2D/ε contribute at most C(ε)R^n to the Carleson integral over a ball of radius R>D. So μ~ satisfies the BWGL and is uniformly rectifiable, and for x in E, r<=D, B(x,r) meets only E; so μ is uniformly rectifiable.
 
 This argument uses neither the 2026 preprint on the higher codimension case nor, for n=d-1, the theorem of Nazarov–Tolsa–Volberg.
 
@@ -451,6 +455,7 @@ The second one follows by applying the first to μ|_Q, with 6.5. The sufficiency
 
 **8.3. (b).** Let μ=H^n|_E, a finite non-atomic Radon measure. By 6.5 it has growth, and by (c), ∫_0^∞β_{μ,2}(x,r)^2(μ(B(x,r))/r^n)dr/r<∞ for μ-a.e. x. Moreover 0<2^{-n}<=limsup_{r->0}μ(B(x,r))(2r)^{-n}<=1 for μ-a.e. x [Mat95, Theorem 6.2(1)].
 [AT15, Theorem 7.1]: *let p>=0 and let μ be a finite Borel measure with 0<Θ^{n,*}(x,μ)<∞ μ-a.e. If ∫_0^1β_{μ,2}(x,r)^2(μ(B(x,r))/r^n)^pdr/r<∞ for μ-a.e. x, then μ is n-rectifiable.* With p=1, μ is n-rectifiable, that is, μ-almost all of E is covered by countably many Lipschitz images of R^n. QED
+(For p=0 the theorem is [AT15, Theorem 1.1], with a full proof; the case p>0 is Theorem 7.1 there, with a sketch of the necessary changes. If the lower density of μ is positive μ-a.e., the case p=0 suffices. A second reference for the last step: [JNT18, Section 1.6] states the theorem of Mayboroda and Volberg [MV09a] in the form: *if μ is finite, H^s(supp μ)<∞ and S_μ(1)<∞ μ-a.e., then s is an integer and supp μ is s-rectifiable*; by Theorem 3 S_μ(1) is in L^2(μ). For this form exhaust E by compact subsets.)
 
 ---
 
@@ -513,7 +518,8 @@ An unrefereed preprint of 2026 (*Riesz transforms and uniform rectifiability in 
 - `check_theorem1.py`: 1500 random pairs (s,d) (d real in [2,40]): sup θ_l<π exactly when (G) holds, and θ_l>0; g(11)=0.104805592460 in agreement with 4log 2-π+199/420; list of s_d and of the good integer pairs for d>=12.
 - `check_multiplier.py`: (4.1) against the three-point definition of B_x at 2000 random triples (relative difference 3e-13); β^_l(τ) by direct quadrature of the kernel against 2C_1τ Im k_l(τ) for (d,s)=(2,1.3),(3,1.5),(3,2.6),(4,2),(5,3.7),(6,3),(12,6), l=0,1,2,3,5, τ=0.3,1,4: relative differences at most 1.2e-7 for l>=1 and 1.7e-5 for l=0 (error of the tail quadrature).
 - `check_identity.py`: Theorem 2(a): Gaussian in R^3, s=1.4, 2, 2.6: relative differences 8e-15, 2e-14, 7e-10; two bumps in R^2, s=1.3, 1.7: 1e-9, 8e-10. Theorem 2(b) with the constant c(s,d): Q_x against the spectral sum for a Gaussian in R^3 at |x|=0, 0.5, 1.2, s=1.4, 2, 2.6: relative differences between 2e-14 and 1e-7.
-- `check_truncated.py`: Theorem 2' for discretized self-similar Cantor measures in the plane (illustration).
+- `check_truncated.py`: Theorem 2' for the natural measure of a self-similar Cantor set of dimension s=1.3 in the plane, δ=δ_0λ^k. The difference ∫Q_{x,δ}dν-2(s-1)∫|R^s_δν|^2dν (which is the integral over the set E in 5.2), computed by Monte Carlo for k=0,...,6: 0.309, 0.482, 0.566, 0.598, 0.609, 0.616, 0.617: it stays bounded, while ∫|R^s_δν|^2dν grows linearly in k.
+  Direct triple sums over 1024 points give 0.317, 0.512, 0.696 for k=0,1,2 (with a discretization error that grows with k), and min_x Q_{x,δ}>0.
 
 # 14. References
 

@@ -412,3 +412,12 @@ Requested by `targets/dini-threshold/audit_hostile_A.md` (F4) and supported by `
 - Novelty paragraph: Theorem 12.7 is no longer listed among the results on which the novelty rests.
 - Bibliography: AT, ABB, Ca, Ta added.
 No statement, proof or number changed.
+
+## Revision 2.3 (21:27 PT, 21 December 2026): status of the question of the source
+
+The question of [NZ, Section 5] has been answered since for solutions that are small in L^∞ (`targets/bounded-not-h1/AUDIT.md`; sheet N180). Requested by `targets/bounded-not-h1/audit_hostile_A.md` (F6). Three
+sentences said that it "remains open"; exactly three lines of main.tex differ from Revision 2.2:
+- l. 44 (abstract, last sentence): "is not treated here; it has been answered since, for solutions that are small in L^∞ (see the note in the last section)".
+- l. 78 (introduction, last sentence of the paragraph after the Question): "was open when this paper was written; it has been answered since, for solutions that are small in L^∞ (see the note in Section 13)".
+- l. 943 (Section 13, "The bilinear model"): "was open when this paper was written", followed by a dated note with the result (no proof; "will be given elsewhere").
+No statement, proof, number or reference of the paper changed. main.tex 1022 lines, md5 fdf7830ba68a5b15a0de5c152cba0ced; main.pdf 25 pages, md5 8c54bcec0fcc895709c6bc59522e6a34; three runs, clean log, auxiliary files removed.

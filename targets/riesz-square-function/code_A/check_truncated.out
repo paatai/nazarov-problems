@@ -1,7 +1,20 @@
 Cantor set, d=2, s=1.3, N=1024, ratio 0.3443
-  delta=0.2803  I1=   0.8550  I2=   0.5382  I1-I2=  0.3168  min Q=  0.6428
-  delta=0.0965  I1=   1.5021  I2=   0.9903  I1-I2=  0.5118  min Q=  1.1839
-  delta=0.0332  I1=   2.1270  I2=   1.4313  I1-I2=  0.6957  min Q=  1.6733
-  delta=0.0114  I1=   2.9472  I2=   1.8533  I1-I2=  1.0939  min Q=  2.3942
+  k=0 delta=2.80e-01  I1=  0.8550  I2=  0.5382  I1-I2= 0.3168  min Q= 0.6428 | Monte Carlo T= 0.3094 +- 0.0008
+  k=1 delta=9.65e-02  I1=  1.5021  I2=  0.9903  I1-I2= 0.5118  min Q= 1.1839 | Monte Carlo T= 0.4824 +- 0.0011
+  k=2 delta=3.32e-02  I1=  2.1270  I2=  1.4313  I1-I2= 0.6957  min Q= 1.6733 | Monte Carlo T= 0.5656 +- 0.0013
+  k=3 delta=1.14e-02  Monte Carlo T= 0.5980 +- 0.0014
+  k=4 delta=3.94e-03  Monte Carlo T= 0.6094 +- 0.0015
+  k=5 delta=1.36e-03  Monte Carlo T= 0.6157 +- 0.0016
+  k=6 delta=4.67e-04  Monte Carlo T= 0.6167 +- 0.0018
+  k=7 delta=1.61e-04  Monte Carlo T= 0.6152 +- 0.0018
+  k=8 delta=5.53e-05  Monte Carlo T= 0.6176 +- 0.0020
 Cantor set, d=2, s=1.6, N=1024, ratio 0.4204
-  delta=0.1432  I1=   5.0606  I2=   3.1665  I1-I2=  1.8941  min Q=  3.6057
+  k=0 delta=1.43e-01  I1=  5.0606  I2=  3.1665  I1-I2= 1.8941  min Q= 3.6057 | Monte Carlo T= 1.8413 +- 0.0120
+  k=1 delta=6.02e-02  I1=  7.2279  I2=  4.6241  I1-I2= 2.6038  min Q= 5.1542 | Monte Carlo T= 2.4207 +- 0.0169
+  k=2 delta=2.53e-02  Monte Carlo T= 2.7132 +- 0.0165
+  k=3 delta=1.06e-02  Monte Carlo T= 2.8483 +- 0.0229
+  k=4 delta=4.47e-03  Monte Carlo T= 2.8840 +- 0.0210
+  k=5 delta=1.88e-03  Monte Carlo T= 2.9172 +- 0.0230
+  k=6 delta=7.91e-04  Monte Carlo T= 2.9137 +- 0.0283
+  k=7 delta=3.33e-04  Monte Carlo T= 2.9097 +- 0.0263
+  k=8 delta=1.40e-04  Monte Carlo T= 2.9466 +- 0.0282

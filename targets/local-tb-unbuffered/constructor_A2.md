@@ -132,5 +132,5 @@ The hypotheses are symmetric: `T*` has the kernel `K(y,x)`, which is standard wi
 
 Both families are `(min(p,q),u)`-accretive systems, for `T_#` and `(T*)_#`, with a common `u > 1`. By the main theorem of Hytönen and Nazarov [HN, Theorem 2.13] (which needs no buffer: only `1_Q T_# b^1_Q` and `1_Q (T*)_# b^2_Q` enter), `||T||_{2→2} <= C(d,α,p,q,C_K,A)`. ∎
 
-**Truncations and a priori bounded operators.** The statements of Propositions B' and B'' of Part 1 hold in the range of Theorem 1, with the same proofs: in the proof of Proposition 2 the smoothness of the kernel is used only for `|x-y| >= ℓ(R)`, and the commutator term uses only the size of the kernel. For `T_δ` one takes `ε >= 8√d δ` first, exactly as in Lemma 2 of Part 1.
+**Truncations.** The statement of Proposition B' of Part 1 (operators `T_δ` with the rough truncation of a standard kernel, constants independent of `δ`) holds in the range of Theorem 1, with the same proof: in the proof of Proposition 2 the smoothness of the kernel is used only for `|x-y| >= ℓ(R)`, and the commutator term uses only the size of the kernel. For `T_δ` one takes `ε >= 8√d δ` first, exactly as in Lemma 2 of Part 1. As explained in Part 1, Section 4, the kernel has to be bounded qualitatively (Fubini's theorem in Step 4 of the proof of Proposition 2).
 

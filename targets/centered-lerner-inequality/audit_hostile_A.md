@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # N023: hostile audit A of `constructor_A.md` (and, separately, of `constructor_A2.md`)
 
-Started 20:16 PT, Monday 21 December 2026 (America/Los_Angeles). Part I is complete; Part II (the optional file) is IN PROGRESS.
+Started 20:16 PT, Monday 21 December 2026 (America/Los_Angeles).
 
-Audited version of the main file: `constructor_A.md`, md5 e2deacdf0179d8086d08aee151eef621. No `blind_*` file was read. Code of this audit: `code_audit_A/`.
+Audited versions: `constructor_A.md`, md5 e2deacdf0179d8086d08aee151eef621 (Part I); `constructor_A2.md`, md5 7ede316cf8f14b9b45417c6c9f6b222d (Part II; this file was still being written when the audit began, only the version with this md5 is covered). No `blind_*` file was read. Code of this audit: `code_audit_A/`.
 
 ---
 
@@ -53,13 +53,13 @@ I also tested the abstract statement (two arbitrary Markov kernels, random sets,
 This is exactly the class and the operator of Theorem 2. Open or closed bodies give the same averages. The papers of 2018–2020 on the centred operator use |f| in the definition; for signed or complex f one applies the theorem to |f|, and even the stronger form survives, because M_0|f| − |f| ≥ 0 a.e. and |M_0|f| − f| ≥ M_0|f| − |f|.
 (If one took averages of f itself without the absolute value, then M_0 f = 0 for every f ≤ 0 in L^p, so the inequality would fail trivially; no source uses this convention.)
 *p near 1:* the best constant tends to ∞ as p → 1, no problem. *Functions with M_0 f − f small on large sets:* the natural candidates are truncations of superharmonic functions. For p < n/(n−2) the L^p mass of a potential sits at its outermost scale, where the truncation destroys superharmonicity; the iterates see this. Numerically (I.6) inf‖M_0f − f‖_p/‖f‖_p over radial f in ℝ³
-stabilizes at a positive number for p < 3 and tends to 0 only for p ≥ 3. No counterexample is possible, since the proof is complete.
+approaches a positive number for p < 3 when the support grows, and tends to 0 only for p ≥ 3. No counterexample is possible, since the proof is complete.
 
 **2. Potential theory.** The main proof uses no superharmonicity, no fractional integration, no Riesz decomposition and no Hardy-type inequality. Superharmonicity occurs only in Section 9 (necessity), for the explicit continuous function min(1,|x|^{2−n}), in the pointwise sense for all x and all r. The Sobolev inequality occurs only in the redundant Section 10. There is no integrability issue at infinity: only averages of indicator functions of sets of finite measure occur.
 
-**3. Known results at the source.** (a) Failure for p > n/(n−2): poster, Remark 1; also arXiv:1602.05895v1, p. 2; Korry, Collect. Math. 52 (2001), Theorem 1 (nonconstant fixed points in L^p iff n ≥ 3 and p > n/(n−2)); all read. (b) p = n/(n−2): absence of fixed points is known, failure of the inequality is the project's earlier note; the proof in Section 9(b) is complete.
+**3. Known results at the source.** (a) Failure for p > n/(n−2): poster, Remark 1; also arXiv:1602.05895v1, p. 2; Korry, Collect. Math. 52 (2001), Theorem 1 (nonconstant fixed points in L^p iff n ≥ 3 and p > n/(n−2)); poster and Korry read completely, of the second paper the relevant pages. (b) p = n/(n−2): absence of fixed points is known, failure of the inequality is the project's earlier note; the proof in Section 9(b) is complete.
 (c) n = 1: arXiv:1908.08425v2, Theorem 1.1, all 1 < p < ∞, balls; read. (d) n = 1, 2: arXiv:1908.08487v1, Theorem 1, all 1 < p < ∞, every K, constant ε(K,p); I read the proof and it is correct up to two slips that do not matter (on p. 4 "by Theorem 1" should be "by Theorem 3(1)"; the exceptional set should have measure δ_1|K|).
-In any case Theorem 2(b) proves n = 1, 2 again, independently. (e) That paper says about the dependence on K: "It seems likely that the constant ε depends only on p and not K, but it is not clear how to show this". Theorem 2(b) settles this remark.
+The published version (J. Geom. Anal. 31 (2021), 817–824) has the same abstract and the same main statement; I saw only its abstract, references and appendix. In any case Theorem 2(b) proves n = 1, 2 again, independently. (e) That paper says about the dependence on K: "It seems likely that the constant ε depends only on p and not K, but it is not clear how to show this". Theorem 2(b) settles this remark.
 
 **4. Literature:** see I.5. **5. Numerics:** see I.6.
 
@@ -93,7 +93,8 @@ general web searches; full texts of arXiv:2601.19272, 2609.12440, 2610.10247, 25
 | 3.0 | 1 | 1.00037 | 1.00019 | 1.00011 | 1.00007 | 0.0029 |
 
 For p < 3 the infimum does not decrease when the support grows; for p = 3 the excess halves when log R doubles. This is the picture of Theorem 1 and Section 9. (It also suggests that inf‖M_0f−f‖_p/‖f‖_p = c_p − 1 among radial functions; not claimed.)
-- `lemma_checks.py`: (1) Lemma 7.1 for abstract Markov kernels; (2) Lemma (sets) in ℝ³ for non-radial sets (small cubes scattered in a ball, density 1/M, 10 ≤ M ≤ 192, by FFT): the best c with |{M_0^N1_E ≥ cM^{−1/3}}| ≥ cM|E| increases with N to 0.7–1.1 at N = 12, with no decay in M; (3) Lemma 6.2 in the plane.
+- `lemma_checks.py`: (1) Lemma 7.1 for abstract Markov kernels, no violation in 4000 random instances; (2) Lemma (sets) in ℝ³ for non-radial sets (small cubes scattered in a ball with density 1/M, 10 ≤ M ≤ 192, by FFT, finitely many radii): the largest c with |{M_0^N1_E ≥ cM^{−1/3}}| ≥ cM|E| is 0.1–0.35 for N = 1 and grows to 1.2–1.9 for N = 32, for all seven sets;
+for fixed N it decreases slowly in M, as it must, because N ~ M^{2/3} steps are needed; (3) Lemma 6.2 in the plane.
 
 ## I.7 Required fixes (all editorial)
 
@@ -107,12 +108,69 @@ For p < 3 the infimum does not decrease when the support grows; for p = 3 the ex
 ## I.8 Wording accepted for the sheet
 
 > **Solved.** Let K ⊂ ℝⁿ be a centrally symmetric convex body and let M_0 be the centred maximal operator of K. If n ≥ 3 and 1 < p < n/(n−2), or n ∈ {1,2} and 1 < p < ∞, then ‖f‖_p ≤ C(n,p)‖M_0f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ); hence ‖M_0f‖_p ≥ A(n,p)‖f‖_p with A(n,p) > 1 independent of K. So the answer to all three parts of the question is yes.
-> For n = 1 this is due to Pérez Lázaro and to Zbarsky, for n = 2 to Zbarsky (constants depending on K); the range n ≥ 3, 1 < p < n/(n−2), and the independence of K are new as far as we can tell. For balls (and ellipsoids) and n ≥ 3 the inequality fails for every p ≥ n/(n−2), so for balls it holds if and only if n ≤ 2 or p < n/(n−2).
+> For n = 1 this is due to Pérez Lázaro and to Zbarsky, for n = 2 to Zbarsky (constants depending on K); the range n ≥ 3, 1 < p < n/(n−2), and for n = 2 the independence of K are new as far as we can tell. For balls (and ellipsoids) and n ≥ 3 the inequality fails for every p ≥ n/(n−2), so for balls it holds if and only if n ≤ 2 or p < n/(n−2).
 
 The LaTeX text of Section 15 is accepted after F2. The label "verified" may be used only when the blind reconstruction is recorded as well.
 
 ---
 
-# Part II. The optional file (`constructor_A2.md`)
+# Part II. The optional file (`constructor_A2.md`, md5 7ede316cf8f14b9b45417c6c9f6b222d)
 
-IN PROGRESS.
+## II.1 Verdicts
+
+Notation: K ⊂ ℝⁿ is a centrally symmetric convex body, p_0(K) the supremum of the exponents for which Lerner's inequality holds, q_0(K) the infimum of the exponents p for which M_0 has a nonzero fixed point in L^p, v_K = lim M_0^N1_K, a_K(R) = min of v_K over RK, α(K) the decay exponent of a_K.
+
+| claim | verdict |
+|---|---|
+| Theorem 1 (monotonicity in p; v_K is the minimal fixed point; p_0 ≤ q_0) | **VALID** |
+| Proposition 2 (indicator functions decide) | **VALID** |
+| Theorem 3(a), (b): α(K) exists, q_0(K) = n/α(K), 1 + 2/α(K) = 1 + (2/n)q_0(K) ≤ p_0(K) | **VALID** |
+| Theorem 3(c): the five equivalent conditions; cube and cross-polytope | **VALID** |
+| Proposition 5 (products) | **VALID** |
+| Theorem 4: for K = B^{n−1}×[−1,1], n ≥ 20000: p_0(K) ≤ (n−1)/(n−3) < q_0(K) | **VALID** |
+| Section 9 (numerics: p_0 < q_0 for the cylinder from n = 13 on) | reproduced independently; evidence only |
+| Section 13 (sheet text) | **VALID WITH FIXES** (II.4) |
+
+## II.2 What was checked
+
+1. **Theorem 1.** (a) A_r(f^θ) ≤ (A_rf)^θ for θ = p'/p < 1 (concavity), then integration of the p-th power. (b) The iterates increase *everywhere* from N = 1 on, so v_K is lower semicontinuous with A_rv ≤ v everywhere; a fixed point f ≠ 0 equals a.e. the lower semicontinuous positive function M_0f, so f ≥ c1_K a.e. and f ≥ cv_K a.e. (c) follows. Correct.
+2. **Proposition 2.** The passage from a weak-type gain at p'' to a strong gain at p' < p'' by the double index (k,l) is right: for given (k,l) there is at most one i = k + l + 1, and the sum over l converges because p'' > p'. The constant depends on N only through R_N(p). Correct.
+3. **6.1.** a(RR') ≥ a(R)a(R') by covariance; Fekete's lemma applies (φ ≥ 0 is monotone, hence locally bounded); α(K) is an infimum, so a(R) ≤ R^{−α} holds without a constant; α ≤ n − 2 by [A, Proposition 7.2]. Correct.
+4. **Main lemma 6.4** (the new step behind p_0 ≥ 1 + 2/α). *Step 0:* 2^{2−n}m ≤ Z ≤ m^{2/n}. *Step 1:* with s² = m the bound T^j1_E ≤ CZ/(mj) uses only |E ∩ (x+ρK)| ≤ Zρ^{n−2}|K| and the exponential bound (6.2), which I checked; the logarithm comes from Σ1/j up to N ~ 1/m. *Step 2:* ρ ≤ 4 and ρ ≥ ρ_m; N_2(m) comes from compactness of (6/ρ_m)K and does not depend on E.
+*Step 3:* I checked the four cases (they are exhaustive), the exponents 1 − 2γ/α' = γ − τ and γ − α'/2 = −θ, and that in the last case the factor c_52^{−α'/2}η^{−θ} is ≥ 1, so that **the constant c_♯ is not lost from step to step**; it is fixed by finitely many conditions that do not involve k. The induction hypothesis is applied to E ∩ (x+ρK) ⊂ x+ρK, whose density η > 2^{−k} is in the range already covered. Correct.
+5. **Lemma 6.6** (discrete maximum principle). Checked line by line: existence and position of the contact points x_p (they are in G and W(x_p) > 0); A_r of an affine function is its value at the centre; D^− ≤ L_p − W on Ĝ; the part ¾z* + ¼K of K has proportion 4^{−n} and gives |q−p| ≤ C(n)e_p/r_p; the Vitali covering of the *points* x_p yields a covering of the ball of *slopes*;
+the L^n bound of M_01_F. The lower bound r ≥ ς is needed for ϵς² ≤ e_p and is available. Correct, constant depends only on n.
+6. **Lemma 6.7, Section 6.8.** The regularization u_ς (steps ≥ ς) is needed because the supremum in M_0v need not be attained; u_ς ≤ v a.e. and u_ς ↑ v off K are right; the supremum is attained since A_ru(x) → 0 as r → ∞, which uses α(K) > 0. In Case 2 the choice c_9² = 1/(8nC_7) cancels exactly λ/8. In 6.8 the count of scales gives b(2^k) ≤ C_7·2^{−nk}, which contradicts b ≥ cR^{−(n−2)}. Correct.
+So q_0(K) = n/α(K).
+7. **6.9, 6.10.** The truncation argument at p = n/(n−2) is the same as for balls and is correct. In 6.10 I recomputed the fourth-order term: κ_4 = E U_1⁴ − 3E U_1²U_2² (cube: 1/5 − 1/3; cross-polytope: ratio 24 : 4, so κ_4 > 0), and H(e_1) = (n−2)(n−1)n(n+1) + 3n(n−1)(n−2) > 0; the spherical means of H vanish by homogeneity −n−2 ∉ {0, 2−n}. Correct.
+8. **Proposition 5.** The three regions of t; the measure m|K_2|ϱ^{m−1}dϱ; G(τ) → 0 by dominated convergence (this needs M_0u ∈ L^p, true for p > 1) and ∫_0^{2T}G = o(T). Correct. This is the reason why Lerner's inequality can fail without a fixed point: u(y)1_{|t|<T} is almost fixed in L^p although the limit T → ∞ leaves L^p.
+9. **Theorem 4.** 8.1: the normalized cylinder is isotropic, g = v∗ϕ is smooth and superharmonic. 8.2: the facts (i)–(iii) about a uniform point of a ball whose boundary contains 0 are right (Monte Carlo in dimensions 3–5 agrees); all inequalities go in the needed direction. `a2_lemma82.py` computes A_rh by an independent one-dimensional quadrature: for n = 20000 the values with cut-off are 1.322, 1.681, 2.224 at z = 1.1, 1.3, 1.5
+(claimed ≥ 1.2); interval evaluation of the constants at n = 20000 and 10⁶ confirms ≥ 0.23, 0.99, 0.93, 1.2, σ(I) ≥ 0.1, 0.6 and (n−1)δ_n ≥ 13. Each of these bounds is monotone in n in the right direction or, for (1+Λ^{−1})^{−n}, bounded below by its limit e^{−1/2}; so the case n ≥ 20000 follows. 8.3: exterior Poisson kernel (|x|²−1)|x−ξ|^{−n} for normalized measure, minimum principle on exterior domains, scaling to R = R_*. 8.4: n(n−3) = (n−1)(n−2) − 2. Correct.
+The proof of Theorem 4 needs only Theorem 1, Proposition 5 and Section 8.
+10. **Consistency tests that could have refuted the statements.** For balls all bounds become equalities. For the cylinder 1 + 2/α ≤ (n−1)/(n−3) is the same as α ≥ n − 3, which is proved separately. For product bodies p_0(K) ≤ min p_0(K_i) does not conflict with p_0(K) ≥ n/(n−2), because d/(d−2) > n/(n−2) for d < n.
+
+**Numerics.** `a2_alpha.py`: own discretization of the max-linear problem for α(K) of the cylinder (jumps scaled with |x|, 17 radii). n − 2 − α ≈ 0.146, 0.179, 0.185, 0.190, 0.205 for n = 5, 11, 12, 13, 20; the bias measured on the ball is 0.002, 0.009, 0.016 for n = 5, 13, 20. The threshold 2/(n−1) is passed for n = 13 and 20 (also after subtracting the bias), not decided for n = 12. This agrees with Section 9.
+
+## II.3 Novelty
+
+The exponents p_0(K), q_0(K) are from arXiv:1908.08487v1 (Introduction). In the searches of I.5, and in additional ones for fixed points of maximal operators of convex bodies, nothing on p_0(K) for n ≥ 3, on a relation between p_0 and q_0, or on an interval of exponents without fixed points and without Lerner's inequality was found. **Theorem 3(a), (b), the equivalence with Lerner's inequality in 3(c), Proposition 5, Theorem 4: NEW AS FAR AS WE CAN TELL.**
+Known or implicit: the function lim M_0^N1_B, that it is a fixed point and that it is minimal up to rescaling (Theorem 1(b)) are in Section 2 of that paper; condition (5) and (5) ⟹ (3) are implicit in its Section 3 (the author says so).
+
+## II.4 Required fixes (all editorial)
+
+- **G1.** Delete the 17 stray line-number prefixes (lines 10, 25, 34, 55, 68, 77, 89, 101, 112, 269, 278, 289, 298, 309, 319, 329, 339 of the raw file).
+- **G2.** Credit Theorem 1(b) (limit of the iterates, minimality) to Zbarsky, Section 2; the "Verdict" in Section 11 calls it only "not found in the literature in this form".
+- **G3.** Section 11, "the works citing Zbarsky's paper (two were found)": there is a third one, arXiv:2612.32660v1 (cites it in passing).
+- **G4.** Sheet text: add "(q_0(K) = ∞ if there is no such p)" to the definition of q_0(K), because finiteness of q_0(K) for all K is not claimed (Section 10, item 4); replace "is open" in the last sentence by "is not known to us".
+- **G5.** If Part 2 goes on the sheet, the paragraph "What remains" of `constructor_A.md`, Section 15, must be replaced (see F2).
+
+## II.5 Wording accepted for the sheet (second item, after the item of I.8)
+
+> **Other convex bodies.** For n ≥ 3 let p_0(K) be the supremum of the exponents p for which Lerner's inequality holds for M_0, and q_0(K) the infimum of the exponents p for which M_0 has a nonzero fixed point in L^p(ℝⁿ) (∞ if there is none). Then the inequality holds for all 1 < p < p_0(K), and 1 + (2/n)q_0(K) ≤ p_0(K) ≤ q_0(K), q_0(K) ≥ n/(n−2). In particular p_0(K) > n/(n−2) if and only if q_0(K) > n/(n−2),
+> which holds for generic K by Zbarsky's theorem, for example for the cube. The two exponents can be different: for K = B^{n−1}×[−1,1] and all sufficiently large n (n ≥ 20000 suffices) p_0(K) ≤ (n−1)/(n−3) < q_0(K); so for (n−1)/(n−3) ≤ p < q_0(K) there are no nonzero fixed points in L^p and Lerner's inequality fails. We do not know whether p_0(K) = q_0(K) for all K ⊂ ℝ³, or for the cube.
+
+The label "verified" may be used for this item only after a blind reconstruction of its main statements is recorded.
+
+---
+
+Completed 21:20 PT, Monday 21 December 2026.

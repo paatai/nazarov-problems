@@ -235,3 +235,6 @@
   1960, Campanato 1975, Acquistapace–Terreni 1985), and for arbitrary A from the C^α multiplier theorem of Arendt–Batty–Bu 2004, Theorem 5.3.
   A few sentences in Section 1.5 and four references were changed or added; no statement or proof changed. main.tex md5 b824733b…, main.pdf
   25 pages, md5 ee7b9f49…; clean log. The paper stays FINAL.
+- 2026-12-21 21:27 PT: **Revision 2.3 (status of the question of the source only).** The question of [NZ, Section 5] for the bilinear model has been answered since, for solutions that are small in L^∞
+  (`targets/bounded-not-h1/AUDIT.md`). The three sentences of the paper that called it open (l. 44, 78, 943) now say so, with a dated note in Section 13; the "Scope" and "Not claimed" entries above describe the paper itself and stay
+  correct, except that the question is no longer open. No statement or proof changed. main.tex md5 fdf7830b…, main.pdf 25 pages, md5 8c54bcec…; clean log. The paper stays FINAL.

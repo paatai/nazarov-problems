@@ -54,8 +54,8 @@ def ratio(R, ps, n1=700):
 if __name__ == "__main__":
     ps = [1.2, 1.5, 2.0, 2.5, 2.9, 3.0, 3.2, 4.0]
     print("p:                      ", ps)
-    print("1_B                     ", [round(x, 5) for x in ratio(1.0, ps)])
+    print("1_B                     ", [round(float(x), 5) for x in ratio(1.0, ps)])
     for R in (1e2, 1e4, 1e8):
         q = ratio(R, ps, 900)
         ub = ((1 + 3*np.log(2*R) + 13.5)/(1 + 3*np.log(R)))**(1/3)
-        print("min(1,1/|x|), R=%7.0e  " % R, [round(x, 5) for x in q], "   bound of Section 9(b) at p=3: %.4f" % ub)
+        print("min(1,1/|x|), R=%7.0e  " % R, [round(float(x), 5) for x in q], "   bound of Section 9(b) at p=3: %.4f" % ub)

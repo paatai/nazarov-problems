@@ -537,3 +537,18 @@ not a neighbourhood of $0$ in $\bH_+$: separate claim, \texttt{constructor\_A2.m
 \bibitem{Ka} D.~Kawagoe, \emph{$H^s_x$ regularity of solutions to the stationary Boltzmann equation with the incoming boundary condition}, arXiv:2507.18211.
 \bibitem{CHKS} I-K.~Chen, C.-H.~Hsia, D.~Kawagoe, J.-K.~Su, \emph{Geometric effects on $W^{1,p}$ regularity of the stationary linearized Boltzmann equation}, Indiana Univ.\ Math.\ J.\ \textbf{74} (2025), no.~6, 1749--1791; arXiv:2311.12387.
 ```
+
+## Errata after the audit (21 December 2026)
+
+Required by `audit_hostile_A.md`, Section 9. No statement and no proof in Sections 1–12 changes. The sheet text proposed in Section 17 is superseded by the sheet N180, where all points below are applied.
+
+1. (F1) *Section 17, first sentence.* For the bilinear model the "only if" part is false without "small in $L^\infty$". Counterexamples (audit, 3.1): $A=\operatorname{diag}(1,0)$, $B(x,x)=(0,x_2^2)$, $x=(0,1_{(0,1)}(t))$; and, with $A$ injective, $A=\operatorname{diag}(1;-2^{-n})_{n\ge1}$,
+   $B(x,x)=(0;x_0x_n+\varepsilon_nx_0^2)$, $x_0=Re^{-t}$, $R>1$. Replaced by the wording in Section 10 of the audit.
+2. (F2) *Section 13.3, first sentence.* Read: "Theorem 2 shows that for all other $A$ no such solution is small in $L^\infty$".
+3. (F3) *Section 17, Boltzmann equation.* Read: "near an equilibrium with nonzero characteristic speeds (hypothesis (H5) of [PZ1])".
+4. (F4) *Section 17, "What remains".* Add the solutions of the bilinear model that are large in $L^\infty$; for them the range of $A_+$ is not the right criterion (item 1).
+5. (F5) *Section 17, credit.* [PZ1, Section 1.4.2] already mentions $H^s$, $s\ge1$, and asks for "the weakest possible space" (quoted in 13.2).
+6. (F6) The statements of openness on the sheet and in `paper/nonsmooth-decay/main.tex` were changed at the same time (revision 2.3 of that paper).
+7. (F7) *Section 17, proof in brief.* "a small $\kappa$" means: small in the graph norm of $\operatorname{Ran}A_+^{s-1/2}$.
+8. (F8; audit, 3.5) *Theorem 2 holds without smallness under (1.2).* Lemma 4(v) uses only that $\mathcal G$ is $\gamma$-Lipschitz, $\gamma<1$, on a ball that contains the values of $x$. So under (1.2) every bounded weak solution is in $H^1(0,\infty)$ if $\operatorname{Ran}A_+$ is closed, and for $\mathcal G(x)=B(x,x)$
+   every weak solution with $\sup|x|<1/(2\|B\|)$ is.

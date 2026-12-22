@@ -5,10 +5,10 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 47, SOLVED: 52 (total 256).
+Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 46, SOLVED: 53 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -105,7 +105,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogu
 | P130-Q1 | / P137-Q8: the fifth Busemann–Petty problem | STILL OPEN | N112: partial |
 | P130-Q2 | the eighth Busemann–Petty problem | STILL OPEN | N113: partial |
 | P132-Q1 | Is the boundary doubling index uniformly bounded in Lipschitz domains? | STILL OPEN | N099: partial |
-| P134-Q1 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | STILL OPEN | N180: partial |
+| P134-Q1 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | STILL OPEN | N180: answered |
 | P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN | N181: partial |
 | P134-Q3 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | STILL OPEN | N182: answered (disproved) |
 | P134-Q4 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | STILL OPEN | — |
@@ -210,7 +210,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogu
 | P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | UNCLEAR | — |
 | P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | — |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
-| P114-Q3 | does scalar sparse domination imply convex body domination? | UNCLEAR | N032: partial |
 | P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR | — |
 | P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR | — |
 | P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | UNCLEAR | N213: partial |
@@ -263,6 +262,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogu
 | P102-Q2 | Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs | SOLVED | — |
 | P108-Q3 | Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary? | SOLVED | — |
 | P114-Q1 | the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\)) | SOLVED | — |
+| P114-Q3 | does scalar sparse domination imply convex body domination? | SOLVED | — |
 | P116-Q1 | Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question) | SOLVED | — |
 | P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | SOLVED | — |
 | P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | SOLVED | — |
@@ -4022,7 +4022,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogu
 
 ### P114-Q3: does scalar sparse domination imply convex body domination?
 - Statement: if a linear operator \(T\) admits (pointwise or form) sparse domination in the scalar case, does its coordinatewise vector extension admit convex body domination \(Tf(x)\in C\sum_{Q\in\mathcal S}\langle\langle f\rangle\rangle_Q1_Q(x)\), or the corresponding convex-body sparse form?
-- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED): form and pointwise versions, with sharp dependence on the vector dimension, claimed in v2 of an AI-assisted unrefereed preprint; refereed: Hytönen 2024 (localized hypotheses, dimensional loss).
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20), PARTIALLY SOLVED (2026-12-06).
 - Claimed solution (why UNCLEAR): Laukkarinen–Lorist, arXiv:2608.24802 v2 (10 Dec 2026). Theorem A(i): form implication with constant ≲ n·η^{-1}C_Sp; Theorem A(ii) (new in v2): for s = 1 and the form ∫Tf·g, (r,1)-sparse form domination, in particular scalar pointwise sparse domination, implies pointwise convex body domination with constant ≲ n^{max(1/r,1/2)}η^{-1}C_Sp; Remark 4.6: both sharp (complexity-two cancellative shift, d = 1). AI-use disclosure (proof strategies prototyped with an AI tool; a rough version of the proof of Theorem 3.5 found with it; final proof by the authors).
 - Evidence:
   - Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802 (Aug 2026; an unrefereed 2026 preprint).
@@ -4041,7 +4041,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogu
   - All on 2026-12-06.
 - Attack assessment: precision=semi (pointwise versus form, and constants); tractability in a 2-day intense effort=medium; key difficulty=pointwise convex-body domination needs one sparse family serving all directions of \(\mathbb C^n\) at once;
   suggested angle=test whether operator-free sparse domination (Lerner–Lorist–Ombrosi: pointwise sparse domination via the grand maximal truncation operator) passes to \(\mathbb C^n\)-valued functions with John-ellipsoid averaging. Also check whether the power of \(n\) in Theorem A can be lowered to \(n^{1/2}\).
-- Our progress (verified, from `problems.yaml`): N032 — partial; see [sheet](problems/N032-does-scalar-sparse-domination-imply-convex-body/problem.pdf), `targets/convex-body-domination/AUDIT.md`.
+- 2026-12-21: **SOLVED (preprint).** Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802v2 (10 Dec 2026; unrefereed; automated assistance disclosed by the authors), Theorem A (i) (forms) and (ii) (pointwise), linear in the vector dimension for (1,1); Remark 4.6 (optimal for fixed sparseness). Proofs of Theorem A and Remark 4.6 checked line by line by two readers, no gap (`catalog/recheck/second_check_N032.md`). Not settled, but not part of the question: the order of the best C/η in the pointwise bound for the Hilbert transform (between √n and n).
 
 ### P116-Q1: Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question)
 - Statement: For a convex body K ⊂ R^n with centroid at 0, a k-dimensional subspace E, and θ ∈ E ∩ S^{n−1}, find the sharp c(n,k) with vol_k(K ∩ E ∩ {⟨x,θ⟩ ≥ 0}) ≥ c(n,k)·vol_k(K ∩ E).
@@ -4478,7 +4478,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogu
   - MathOverflow "Boltzmann shock profile existence": 0.
   - WebSearch "Nazarov Zumbrun degenerate evolution equation (Ax)'=-x+G(x) backward uniqueness counterexample Boltzmann shock": 5 links, none.
 - Attack assessment: precision=semi (the class of $\mathcal G$ and the meaning of "not small in $H^1$" are not fixed); tractability in a 2-day intense effort=medium for globally Lipschitz $\mathcal G$ (constant $\le\frac14$), low for the bilinear case; key difficulty=$L^\infty$ control, since the multiplier $(i\omega A+I)^{-1}$ is bounded on $L^2$ but not on $L^\infty$; suggested angle=in the Lipschitz case, perturb $e^{-tA^{-1}}h$, $h\notin\mathrm{Range}|A|^{1/2}$, by an $L^2$ contraction, then use NZ Remark 1.5 for smoothing and pointwise bounds.
-- Our progress (verified, from `problems.yaml`): N180 — partial; see [sheet](problems/N180-bounded-decaying-solutions-of-ax-x-g-x-that-are/problem.pdf), `targets/nonsmooth-decay/AUDIT.md`.
+- Addition of 2026-12-21: answered by this project (sheet N180, `targets/bounded-not-h1/AUDIT.md`; hostile audit and blind reconstruction passed), for the bilinear model in the range of solutions that are small in $L^\infty$: under (1.2) every bounded weak solution is in $H^1(0,\infty)$ if and only if the positive part of $A$ has closed range, and otherwise there are arbitrarily small, exponentially decaying solutions with $\int_0^1|x'|^2dt=\infty$. The status in the literature stays STILL OPEN (no citing works found on 2026-12-21; no later paper by the authors). Literature missing above: A. Pogan, K. Zumbrun, J. Math. Anal. Appl. 475 (2019), 190–202, arXiv:1701.04443, Theorem 1.5 (a full stable manifold for special bilinear maps, which yields such solutions for these maps); for $A\ge0$ the classical stability theorem for fully nonlinear parabolic equations (Da Prato–Lunardi, Arch. Rational Mech. Anal. 101 (1988), 115–141).
+- Our progress (verified, from `problems.yaml`): N180 — answered; see [sheet](problems/N180-bounded-decaying-solutions-of-ax-x-g-x-that-are/problem.pdf), `targets/bounded-not-h1/AUDIT.md`.
 
 ### P134-Q2: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
 - Statement: Assume $\mathcal G\in C^\infty$, $\mathcal G(0)=0$, $\sup\|D\mathcal G\|\le\frac14$, and all derivatives bounded. If $x_1,x_2\in L^\infty(0,\infty)$ are weak solutions with $x_1=x_2$ on $[t',\infty)$, must $x_1=x_2$ on $(0,\infty)$?

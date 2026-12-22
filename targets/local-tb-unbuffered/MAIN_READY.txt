@@ -1,5 +1,6 @@
 Curated by Paata Ivanisvili
 
-Part 1 (Proposition B, constructor_A.md) complete and checked.
-Time: Mon Dec 21 08:50:11 PM PST 2026
-md5 of constructor_A.md: 0c5eb61fa8dd79b01fb6e8008470afc0
+Part 1 (Propositions B and B', constructor_A.md) complete and checked.
+Version 2: the side statement B'' (a priori bounded operators with unbounded kernel) was withdrawn; Propositions B, B' and their proofs are unchanged.
+Time: Mon Dec 21 09:45:24 PM PST 2026
+md5 of constructor_A.md: 886af4c809a60e1aaae291c803393457

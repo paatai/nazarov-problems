@@ -3,7 +3,7 @@
 (1) Lemma 7.1 for abstract Markov operators: T a random (sub)stochastic matrix, M h = max(h, T h, T' h) with a second random
     kernel T'.  Claim: M^N 1_E >= V_N / max_E V_N with V_N = sum_{j<=N} T^j 1_E.  Worst slack over many random instances.
 (2) Lemma (sets) in R^3 for non-radial sets, by FFT on a grid: E = union of small cubes scattered in a ball of density m = 1/M.
-    Reported: the largest c with |{M_0^N 1_E >= c M^{-1/3}}| >= c M |E| (it must stay away from 0 when M grows).
+    Reported: the largest c with |{M_0^N 1_E >= c M^{-1/3}}| >= c M |E| (for N ~ M^{2/3} it must stay away from 0 when M grows).
     M_0 is replaced by a maximum over finitely many radii (lower bound for M_0).
 (3) Lemma 6.2 for random symmetric polygons in normal position in the plane: j k^{(j)}(0), and min of j k^{(j)} on |z| <= c2 sqrt(j),
     compared with the constants of the lemma.
@@ -53,7 +53,6 @@ def test_sets(rng, L=96, cases=None, workers=2):
                     c = np.array([i, j, k])*step
                     if np.linalg.norm(c) + a < R0 and rng.random() < frac:
                         c = c + rng.integers(0, a+1, 3)
-                        E[c[0] % L:, :, :][:0]
                         ii = [(c[d] + np.arange(a)) % L for d in range(3)]
                         E[np.ix_(*ii)] = 1
         vol = E.sum()
@@ -63,26 +62,24 @@ def test_sets(rng, L=96, cases=None, workers=2):
         M = ball/vol
         h = E.copy()
         row = [R0, a, frac, round(float(M), 1)]
-        for N in range(1, 13):
+        for N in range(1, 33):
             H = sfft.rfftn(h, workers=workers)
             new = h.copy()
             for kf in ker:
                 new = np.maximum(new, sfft.irfftn(H*kf, s=(L, L, L), workers=workers))
             h = new
-            if N in (1, 2, 4, 8, 12):
+            if N in (1, 4, 8, 16, 32):
                 v = np.sort(h.ravel())[::-1]
                 # largest c with #{h >= c M^{-1/3}} >= c M |E|
                 c = np.minimum(v*M**(1/3), np.arange(1, v.size+1)/(M*vol)).max()
                 row.append(round(float(c), 3))
         out.append(row)
-        print("   R0=%g cube side=%d keep=%.2f  M=%6.1f   c(N=1,2,4,8,12) = %s" % (row[0], row[1], row[2], row[3], row[4:]), flush=True)
+        print("   R0=%g cube side=%d keep=%.2f  M=%6.1f   c(N=1,4,8,16,32) = %s" % (row[0], row[1], row[2], row[3], row[4:]), flush=True)
     return out
 
 def hull_contains(V, P):
-    # symmetric polygon with vertices +-V: gauge = max over facet normals; use support by brute force
-    ang = np.sort(np.arctan2(np.r_[V[:, 1], -V[:, 1]], np.r_[V[:, 0], -V[:, 0]]))
-    pts = np.r_[V, -V]
     from scipy.spatial import ConvexHull
+    pts = np.r_[V, -V]
     h = ConvexHull(pts)
     A = h.equations[:, :2]; b = -h.equations[:, 2]
     return np.all(P @ A.T <= b + 1e-12, axis=1)

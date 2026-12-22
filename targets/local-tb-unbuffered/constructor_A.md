@@ -6,7 +6,7 @@ Problem: N049 (Hofmann's local Tb problem without buffering, super-duality range
 Started Monday 21 December 2026, 20:26 PT. This file is Part 1 only; Part 2 (larger ranges and the full question) is in `constructor_A2.md`.
 
 **Status: PROVED (Proposition B; solves N049 completely for d = 1, partially for d >= 2).**
-For a singular integral operator `T` on `R^d` with a standard Calderon–Zygmund kernel, the unbuffered testing conditions `supp b_Q ⊂ Q`, `b_Q ∈ L^p`, `1_Q T b_Q ∈ L^{q'}` and dually `b_Q ∈ L^q`, `1_Q T* b_Q ∈ L^{p'}` (one pair of test functions for each cube of one dyadic grid, usual normalizations) imply that `T` is bounded on `L^2(R^d)` whenever `p, q ∈ (1,∞)` and `1/p + 1/q <= 1 + 1/d`. The proof is a reduction, by a Lipschitz cut-off and the Hardy–Littlewood–Sobolev inequality, to the buffered theorem of Hytönen and Nazarov, which is used as a black box. No antisymmetry is assumed. The same is proved for truncated operators (uniformly in the truncation) and for operators that are bounded a priori. Not claimed in this file: anything for `1/p + 1/q > 1 + 1/d` with `d >= 2`.
+For a singular integral operator `T` on `R^d` with a standard Calderon–Zygmund kernel, the unbuffered testing conditions `supp b_Q ⊂ Q`, `b_Q ∈ L^p`, `1_Q T b_Q ∈ L^{q'}` and dually `b_Q ∈ L^q`, `1_Q T* b_Q ∈ L^{p'}` (one pair of test functions for each cube of one dyadic grid, usual normalizations) imply that `T` is bounded on `L^2(R^d)` whenever `p, q ∈ (1,∞)` and `1/p + 1/q <= 1 + 1/d`. The proof is a reduction, by a Lipschitz cut-off and the Hardy–Littlewood–Sobolev inequality, to the buffered theorem of Hytönen and Nazarov, which is used as a black box. No antisymmetry is assumed. The same is proved for truncated operators (uniformly in the truncation). As in the source, the kernel is assumed to be bounded *qualitatively*; the size of the bound does not enter. Not claimed in this file: anything for operators with an unbounded kernel that are only known to be bounded on `L^2` a priori (see the warning in Section 4), and anything for `1/p + 1/q > 1 + 1/d` with `d >= 2`.
 
 ---
 
@@ -27,7 +27,7 @@ It is *buffered* if the last integral is over `2Q` (still divided by `|2Q|` or `
 
 **Proposition B' (truncations).** *Let `K` satisfy (1), not necessarily bounded, let `δ > 0` and `T_δ f(x) = ∫_{|x-y|>δ} K(x,y) f(y) dy`. If `1/p + 1/q <= 1 + 1/d` and `T_δ`, `(T_δ)*` have (unbuffered) `(p,q')`- and `(q,p')`-accretive systems with constant `A` (the systems may depend on `δ`), then `||T_δ||_{2→2} <= C(d, α, p, q, C_K, A)`, with no dependence on `δ`.*
 
-**Proposition B'' (a priori bounded operators).** *Let `T` be a bounded operator on `L^2(R^d)` that is associated with a standard kernel `K` (that is, `T f(x) = ∫ K(x,y) f(y) dy` for a.e. `x ∉ supp f`, `f ∈ L^2` with compact support). If `1/p + 1/q <= 1 + 1/d` and `T`, `T*` have unbuffered `(p,q')`- and `(q,p')`-accretive systems with constant `A`, then `||T||_{2→2} <= C(d, α, p, q, C_K, A)`, with no dependence on the a priori norm.*
+(An earlier version of this file contained a third statement, B'', for operators with unbounded kernel that are bounded on `L^2` a priori. It is **withdrawn**: see the warning in Section 4.)
 
 ---
 
@@ -39,7 +39,7 @@ It is *buffered* if the last integral is over `2Q` (still divided by `|2Q|` or `
 | Proposition B | [proved], given the published theorem [HN, Theorem 2.10] |
 | Lemma 2 (Cotlar inequality for `T_δ`; variant of [HN, Lemma 3.2]) | [proved] |
 | Proposition B' | [proved], given [HN, Theorem 2.13] |
-| Proposition B'' | [proved], given [HN, Theorem 2.13] and classical Calderon–Zygmund theory |
+| Statement B'' of the first version (operators with unbounded kernel, bounded a priori) | [failed]: the proof used the Parseval formula where it can fail; withdrawn |
 | The range `1/p + 1/q > 1 + 1/d`, `d >= 2` | not treated here (see `constructor_A2.md`) |
 
 ---
@@ -106,7 +106,7 @@ If `d = 1`, the condition reads `1/p + 1/q <= 2`, which holds for all `p, q ∈ 
 
 ---
 
-## 4. Truncations and a priori bounded operators
+## 4. Truncations
 
 Notation: `M` is the Hardy–Littlewood maximal operator over all cubes that contain the point, `M_r f = (M|f|^r)^{1/r}`; constants `C` depend on `d, α, p, q, C_K, A`.
 
@@ -140,13 +140,7 @@ By (5) and (6), `{b~^1_Q}` is a `(p,u)`-accretive system for `(T^δ)_#` for ever
 
 **Remark 3 (operators bounded a priori are enough).** Let `χ = 1 - ψ` and `K^{δ,N}(x,y) = K^δ(x,y) χ(|x-y|/N)`, `N > 2δ`. The operator `T^{δ,N}` with this kernel is bounded on `L^2` by Schur's test. Since `χ(t) = ∫_0^∞ 1_{t<=s} (-χ'(s)) ds` with `-χ' >= 0` (choose `ψ` non-decreasing) and `∫(-χ') = 1`, every truncation of `T^{δ,N}` is an average of differences of two truncations of `T^δ`, so `(T^{δ,N})_# f <= 2 (T^δ)_# f` pointwise. Hence the systems above are accretive systems for `(T^{δ,N})_#` with the same constants. Theorem 2.13, applied to operators that are bounded a priori, gives `||T^{δ,N}|| <= C`, and `N → ∞` gives `||T^δ|| <= C`. The same remark applies to Proposition B: from buffered systems for `T` one first gets systems for `T_#` by [HN, Proposition 2.12], and then truncates at infinity.
 
-**Proof of Proposition B''.** By classical theory `T` is bounded on `L^r`, `1 < r < ∞`, the truncations `T^ε` are bounded on `L^2` uniformly in `ε` (by a constant that depends on the a priori norm), there is a sequence `ε_j → 0` such that `T^{ε_j} → T_0` weakly, and `T = T_0 + m` with multiplication by a function `m ∈ L^∞`.
-
-*Cut-off.* For a Lipschitz function `η` and `b ∈ L^p(Q)` we have `T(ηb) = η T b + ∫ K(x,y)(η(y)-η(x)) b(y) dy` for a.e. `x`: the multiplication operator commutes with `η`, and the commutators of `T^{ε_j}` with `η` converge to the last integral by dominated convergence, since `|K^{ε}(x,y)||η(y)-η(x)| <= C|x-y|^{1-d}`. So the proof of Lemma 1 works for `S = T` and `S = T*`, with "a.e." in place of "every".
-
-*Cotlar.* The proof of Lemma 2 works for all `ε > 0` with `T` in place of `T_δ` (for a.e. `x ∈ R` the number `T(f 1_{(2R)^c})(x)` is given by the kernel). So the functions `b~^1_Q`, `b~^2_Q` are accretive systems for `T_#` and `(T*)_#` with constants that depend only on `d, α, p, q, C_K, A`. By (6) they are accretive systems for `(T^ε)_#`, `((T^ε)*)_#`, uniformly in `ε`. By [HN, Theorem 2.13], `||T^ε|| <= C` for all `ε`, so `||T_0||_{2→2} <= C` and `||T_0||_{r→r} <= C_r`.
-
-*The multiplier.* Let `r = min(p,q')`. Then `m b~^1_Q = T b~^1_Q - T_0 b~^1_Q` satisfies `(⨍_Q |m b~^1_Q|^r)^{1/r} <= C_1` for all `Q ∈ D`. Since `1 <= ⨍_Q |b~^1_Q| <= 1/4 + 2A ( |{x ∈ Q : |b~^1_Q| > 1/4}|/|Q| )^{1/p'}`, the set in the last term has measure at least `c_1|Q|`, `c_1 = c_1(p,A) > 0`. By Chebyshev's inequality `|m| <= 4 C_1 (2/c_1)^{1/r}` on a subset of `Q` of measure at least `c_1|Q|/2`. This holds for every `Q ∈ D`; by the Lebesgue density theorem `|m| <= 4C_1(2/c_1)^{1/r}` a.e. So `||T||_{2→2} <= C`. ∎
+**Warning (why the kernel has to be bounded qualitatively, or truncated).** The proofs in [HN] and here use the identity `∫_R β T f = ∫ f T*β` for `f ∈ L^p` and `β ∈ L^q` (in the Cotlar inequality, Lemma 2). If `K` is bounded and `f, β` have bounded support, this is Fubini's theorem. If `K` is unbounded and `T` is only known to be bounded on `L^2`, then for `1/p + 1/q > 1` the identity can fail even if both sides converge absolutely. Example on `(-1,1)` with the finite Hilbert transform `H f(x) = (1/π) p.v. ∫_{-1}^1 f(y)/(x-y) dy`: for `f(x) = ((1+x)/(1-x))^{1/2}` and `β(x) = (1-x^2)^{-1/2}` (both in `L^p` for every `p < 2`) one has `Hf = -1` and `Hβ = 0` on `(-1,1)`, so `∫ β Hf = -π` but `∫ f Hβ = 0`. So the statements of this file are for qualitatively bounded kernels, as in the source and in the sheet, and for the truncations `T_δ` with bounds uniform in `δ`; they are not claimed for a priori bounded operators with unbounded kernel.
 
 ---
 
@@ -166,14 +160,14 @@ By (5) and (6), `{b~^1_Q}` is a `(p,u)`-accretive system for `(T^δ)_#` for ever
 
 *Searches:* arXiv `all:"local Tb"` (29 items, all titles read), `abs:"local T(b)"` (7), `abs:"Hofmann problem"` (1); citation lists of 1206.0907 (29) and 1011.1747 (38) in a citation index, titles read; two web searches on the removal of the buffer. The most recent relevant item is 2610.40135.
 
-*Verdict:* Proposition B, B', B'': **NEW AS FAR AS WE CAN TELL**. The proof is a short combination of two known results: the commutator with a Lipschitz function is a fractional integral of order one, and the buffered theorem of Hytönen and Nazarov. The credit for the depth belongs to Hytönen–Nazarov; the observation that a cut-off removes the buffer was first written down in `catalog/recheck/sweep2_B.md`, Section 0.2, of this project.
+*Verdict:* Propositions B and B': **NEW AS FAR AS WE CAN TELL**. The proof is a short combination of two known results: the commutator with a Lipschitz function is a fractional integral of order one, and the buffered theorem of Hytönen and Nazarov. The credit for the depth belongs to Hytönen–Nazarov; the observation that a cut-off removes the buffer was first written down in `catalog/recheck/sweep2_B.md`, Section 0.2, of this project.
 
 ## 7. What an auditor should attack hardest
 
 1. The use of [HN, Theorem 2.10] as a black box: exactly the hypotheses of Section 1, with the *same* operator `T` and one dyadic grid.
 2. Estimate (4), in particular the case `p >= d` and the endpoint `1/p + 1/q = 1 + 1/d` (there `p_1 = p < d` because `1/p = 1/d + 1/q' > 1/d`, and the Hardy–Littlewood–Sobolev inequality is used at its exact exponent, which is allowed since `p > 1`).
 3. In Proposition B': Lemma 1 for the rough kernel `K 1_{|x-y|>δ}` (only the size condition is used), and the passage from `T_δ` to `T^δ` through maximal truncations, not through testing conditions (Remark 2).
-4. In Proposition B'': the formula for the commutator and the bound for the multiplier `m`.
+4. The use of Fubini's theorem in Lemma 2 and in (3): the kernel is bounded, and `b_Q` is integrable with bounded support.
 
 ## 8. Proposed sheet text (LaTeX)
 

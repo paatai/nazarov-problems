@@ -1,5 +1,0 @@
-strong separation (images of [0,1]): True True
-common ratio of the second system: {Fraction(1, 420)}  20*21 = 420
-81 maps h, distinct: 25  sum of squared multiplicities: 361 = 19^2: True
-equal weights    : D(mu) = [0.593238145668, 0.593238145668]  D(mu') = [0.363763563353, 0.363763563353]  sum = [0.957001709022, 0.957001709022]  bound for D_+ = [0.939134083644, 0.939134083644]  drop certified: True
-Hausdorff measure: s = [0.593307499915, 0.593307499915]  sum = [0.957071063269, 0.957071063269]  bound for D_+ = [0.939203445998, 0.939203445998]  drop certified: True

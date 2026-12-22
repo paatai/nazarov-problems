@@ -164,3 +164,11 @@ $q_n(0)=\delta^2\sum_{k\ne n}\frac{1}{(n-k)\sqrt k\log(k+1)}\,\frac{2^n}{2^n+2^k
 ```
 
 *Where to attack.* 4.2 (the limit $t\to0$ for bounded solutions on a finite interval, the remainder $r_n$); 4.3 (the two bounds for $m_{nk}$); Lemma 2 (Hölder bound); Lemma 1 (the limit of $\varphi$ at $0$ under weak convergence of $d$).
+
+## Errata after the audit (21 December 2026)
+
+Required by `audit_hostile_A.md`, Section 9. Theorems A, B, C, the Corollary and their proofs are unchanged (each VALID).
+
+1. (G1) *Section 7, example for the sheet.* $A=\operatorname{diag}(1;2^{-k};-2^{-n})$ is not covered by 4.1–4.3, where consecutive moduli must have ratio at most $\frac1{16}$. The example is correct. Missing line: here $m_{nk}=2^n/(2^n+2^k+1)$, which is $\ge\frac12$ for $k<n$ and $\le2^{-(k-n)}$ for $k>n$; since $\eta$ is decreasing and
+   $\sum_{j\ge1}2^{-j}/j=\log2$, $c_n\ge\eta_n(\frac12\sum_{j<n}\frac1j-\log2)\ge\frac1{8\sqrt n}$ for $n\ge16$.
+2. (G2) *Section 7, sheet text (b).* Read: "there are a bounded bilinear $B$ and arbitrarily small $h\in\mathbb H_+$ such that no bounded solution with $x_+(0)=h$ exists". This $B$ is not the collision operator; nothing is claimed for the Boltzmann equation itself.
