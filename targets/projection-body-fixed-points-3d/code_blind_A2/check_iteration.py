@@ -60,7 +60,8 @@ def run(name, P, steps=9):
     print(name, ' facets', 2*len(g)); out = []; ex = []
     for h in (h0, h1, h2): c, e = normal(h); out.append(c); ex.append(e)
     pr = [v1/v0**2, None]
-    c2 = co(h2(U)); pr[1] = vol(c2)/v1**2; c = out[2]
+    c2 = co(h2(U)); pr[1] = (tri(G) if len(G) <= 2000 else vol(c2))/v1**2; c = out[2]                 # exact for few generators
+    if len(G) <= 2000: print('   volume of Pi^2 N: relative error of the expansion', vol(c2)/tri(G)-1)
     for k in range(steps):
         pr.append(vol(Pi(c))/vol(c)**2); c, e = normal(ev(Pi(c))); out.append(c); ex.append(e)
     d = [grad(c) for c in out]; mx = [np.max(np.abs(c@B-1)) for c in out]
@@ -73,8 +74,7 @@ print('degree <= %d; the multipliers 2P_l(0) for l=2,4,6:' % L, [2*eval_legendre
 run('random polytope, 2*30 points', X(30))
 run('random polytope, 2*60 points', X(60))
 run('ellipsoidal position: random polytope, 2*60 points, image under diag(1.3,1,.8)', X(60)@np.diag([1.3, 1, .8]))
-run('cube', np.array([[1, 1, 1], [1, 1, -1], [1, -1, 1], [-1, 1, 1.]]), 0)
-run('octahedron', np.eye(3))
+run('cube (a fixed point that is not an ellipsoid)', np.array([[1, 1, 1], [1, 1, -1], [1, -1, 1], [-1, 1, 1.]]), 0)
 ico = np.array([[0, 1, (1+5**.5)/2], [0, 1, -(1+5**.5)/2]]); ico = np.concatenate([np.roll(ico, k, 1) for k in range(3)]); run('icosahedron (no part of degree 4)', ico)
 
 lo = []

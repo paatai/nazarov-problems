@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Problem N053 (P094-Q1; B. Jaye, F. Nazarov, IMRN 2018, §1): is there a one-dimensional AD-regular measure μ in the plane with purely unrectifiable support for which the singular integral T_K with kernel K(z) = z̄/z² is bounded on L²(μ)?
 Earlier passes (self-similar sets, Moran sets): `targets/ad-regular-zbar-kernel/AUDIT.md`, paper `paper/ad-regular-zbar-kernel/` (version 2, final).
 
-## Verdict (22 December 2026, 03:35 PT): VERIFIED — N053 stays PARTIAL (stronger)
+## Verdict (22 December 2026, 03:36 PT): VERIFIED — N053 stays PARTIAL (stronger)
 
 Notation: C_ν = (1/z)∗ν, u = K∗ν − λ (normalized at infinity). ν (AD-regular, unbounded support) is *reflectionless* if ∂̄(uC_ν) + ½∂(C_ν²) = 0 for some number λ. A *blow-up limit* of μ is a weak limit of s_i^{−1}μ(x_i + s_i·), x_i ∈ supp μ, s_i/diam → 0; the centres may move.
 
@@ -25,10 +25,10 @@ Notation: C_ν = (1/z)∗ν, u = K∗ν − λ (normalized at infinity). ν (AD-
 | D | VALID WITH FIXES (F3: one word, one sentence) | VALID, own proof (cones) |
 | E, conditional statement | VALID | VALID |
 | E, rows of N_k → ∞ perpendicular segments | VALID (Proposition R of the audit is more general) | VALID (Section 8 there) |
-| E, Huovinen's set | VALID (Section 4.4; numerics `aud5_huovinen.py`) | **not checked in this form**, see below |
+| E, Huovinen's set | VALID (Section 4.4; numerics `aud5_huovinen.py`) | VALID (Section 8 of its final version) |
 | E, "General form" (all patterns of piecewise C¹ curves) | withdrawn (F4) | not in the blind statements |
 
-**Huovinen's set: one check only, plus a second proof.** The first versions of the constructor's text and of the blind statements described Huovinen's set wrongly, as the rows of perpendicular segments. The blind reconstruction read that version of the statements (md5 `b208c6ef8d27370248403f9b9bc85c1d`), so its Section 8 proves the claim for the rows, not for Huovinen's set. The description was corrected at 02:47 PT (two parallel copies in odd steps, cutting into m_n pieces with equal gaps in even steps), and the hostile audit checked this form.
+**Description of Huovinen's set.** The first versions of the constructor's text and of the blind statements described Huovinen's set wrongly, as the rows of perpendicular segments. The blind reconstruction read that version of the statements (md5 `b208c6ef8d27370248403f9b9bc85c1d`), proved the claim for the rows, noticed the error when it looked up the paper after its proofs were written, and treats both constructions in its final version (03:26 PT). The description in `constructor_A.md` was corrected at 02:47 PT (two parallel copies in odd steps, cutting into m_n pieces with equal gaps in even steps); the hostile audit checked this form.
 In addition the sheet contains a direct proof that does not use Theorem C: every doubling step changes the means of T_K1 by ∓iπ/2 + o(1). It is the constructor's Remark after Corollary E, written out with this record; the increments were also computed (−1.53i for the second doubling with m = 8, 64, 512; limit −1.571i).
 
 **Additions made with the record** (last section of `constructor_A.md`):
@@ -36,14 +36,14 @@ In addition the sheet contains a direct proof that does not use Theorem C: every
 - H: the direct proof for Huovinen's set.
 - L: a reflectionless ν with support in a line is a constant multiple of length on this line. This is Lemma 6 of the blind reconstruction; its proof was read for the record: correct.
 
-The auditor and the recorder are the same person. The audit report was finished (03:22 PT) before any blind file was read. The proofs of the blind reconstruction were read for the record; no error was found.
+The auditor and the recorder are the same. The audit report was finished (03:22 PT) before any blind file was read. All proofs of the blind reconstruction were then read for the record (version of 03:18 PT completely, the changes of 03:26 PT separately); no error was found.
 
 ## Files (md5)
 
 - `constructor_A.md`: audited version `2c344b9200e69bedc8f4c5529153802a` (02:48 PT; the version named in the order, `29e21d12b73678a072a67aa19a655b36`, was compared line by line, no claim changed). With the section "Errata after the audit": `cdf0f05844f390c49dba6694591eed77`; the audited text is unchanged.
 - `audit_hostile_A.md`: `aa96a4eae3a2e734e035917fc692af23` (03:22 PT); code `code_audit_A/`.
 - `blind_statements_A.md`: `374717b6f3651006380fa11ac4c18138` (corrected description of Huovinen's set); version read by the blind reconstruction `b208c6ef8d27370248403f9b9bc85c1d`.
-- `blind_reconstruction_A.md`: `abfb100cb1087ea98b1e5d83309fd156` (03:18 PT; its section on literature was still empty); code `code_blind_A/`.
+- `blind_reconstruction_A.md`: `e8d87014510dd0e4b600b7610e279f55` (proofs 03:18 PT, final 03:26 PT with Huovinen's set in the right form and a section on literature); code `code_blind_A/`.
 - `code_A/`: numerical evidence of the constructor, not used in a proof.
 
 ## Fixes

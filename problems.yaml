@@ -629,7 +629,7 @@ problems:
   - principal cubes
   - entropy bumps
   recorded: '2026-12-22 01:03 PT'
-  recorded_commit: '33850f4c'
+  recorded_commit: '9a8dc248'
 - id: N021
   slug: can-the-integrability-restriction-in-theorem-3-1
   title: can the ε-integrability restriction in Theorem 3.1 be removed?
@@ -2242,6 +2242,7 @@ problems:
   - Neumann problem
   - anti-holomorphic dynamics
   recorded: '2026-12-22 03:35 PT'
+  recorded_commit: '9a8dc248'
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
@@ -3695,6 +3696,7 @@ problems:
   - binary forms
   - real-analytic bodies
   recorded: '2026-12-22 03:35 PT'
+  recorded_commit: '9a8dc248'
 - id: N110
   slug: constant-maximal-sections-together-with-constant
   title: constant maximal sections together with constant projections
