@@ -171,3 +171,15 @@ $-\frac1{n-1}\sum k(k+n-2)\lambda_k\|r_k\|^2$, where the degrees $4,8,12,\dots$ 
 of $r$; for $n\le5$ the high degrees are absorbed with a second convexity inequality for $\int|\nabla r|^2$. The equation, tested with $r-1$, bounds
 $\|r-1\|^2$ by the mean of $d$ times the oscillation of $r$, and the product of the two constants is less than $1$.
 ```
+
+---
+
+# Errata after the audit (22 December 2026, 14:23 PT; appended by the recorder)
+
+The text above is the audited version (md5 d9c3188ce37e09c6d514f30b4a0a1c32); it was not changed. The hostile audit (`audit_hostile_A4.md`) and the blind reconstruction (`blind_reconstruction_A4.md`, level 1) confirm Theorem 6 and Lemma 9 with the stated numbers.
+
+1. *Section 7.* The title of the paper of 2021 is "A solution to the fifth and the eighth Busemann–Petty problems in a small neighborhood of the Euclidean ball".
+2. *Statement on the sheet.* The hypothesis is written as an inclusion, B ⊂ TK ⊂ (1+1/(90n²))B for a linear map T. In the survey of the same authors (2023) the Banach–Mazur distance is the logarithm of this factor.
+3. *Idea of the proof (Section 9).* The linear map has to leave the body near the ball; this is the content of Lemma 9. The bound for ‖r−1‖² has a second term, (15/((n+1)(n+3)))‖r−1‖², from the first term in Lemma 7(c).
+4. *Range.* For n ≥ n₀ Theorem 6(b) is contained in Theorem 1 of [A]. It concerns Problem 5 only; for Problem 8 see `constructor_A5.md`.
+5. *Lemma 9.* Convexity of K₀ is not used. The blind reconstruction has another proof with the same constant.

@@ -165,3 +165,14 @@ and checks disjointness and the single path: no failure. `code_A/chains_orthant.
 \emph{Proof in brief.} As in the planar case, with the ball $Q=\{|x|_1\le M\}$ instead of a square. The new point is a deterministic lemma for every $d\ge2$: the parts of any path outside $Q$ can be re-linked inside $\{M-C\log M\le|x|_1\le M\}$ so that a prescribed path in the middle of $Q$ can be inserted. The ends of the parts move inwards, layer by layer, by lowering the largest coordinate. Two ends compete only where two coordinates are nearly equal and largest;
 there a max-flow argument gives each such site a private staircase with at least three sites, on which one link between ends of different parts, or one free site, removes the conflict. In two consecutive layers a spanning tree gives disjoint links for a fixed proportion of the ends, always between different parts; so $O(\log M)$ layers suffice.
 \emph{Open:} laws whose top value has probability $\ge p_c^{\rm site}$ (for $d=2$: between $p_c^{\rm site}$ and $1-q_0$).
+
+---
+
+## Errata after the audit (22 December 2026, 14:21 PT)
+
+Hostile audit A (`audit_hostile_A.md`) and blind reconstruction A (`blind_reconstruction_A.md`, level 1) found no gap. No statement about paths and no proof changes. Read the text above (md5 47b24ea5a558925e629a5688e8b11be0) with these corrections.
+
+- **F1 (Section 1; found by both checks).** T is the finite set of the values that w_0 takes with positive probability. If T could contain values of probability zero, the hypothesis P(w_0 = max T) < p_c^site(Z^d) could be empty.
+- **F2 (Section 6, item 2, and "Open" in Section 9).** Open are: for d >= 3 the laws with p_c^site(Z^d) <= P(w_0 = max) < 1. In the plane nothing is open any more: `targets/saw-maximal-paths-2`, parts 3 and 4, settle every finite law with P(w_0 = max) >= p_c^site(Z^2). For d >= 3 and P(w_0 = max) > p_c^site(Z^d) a weaker form is proved in `targets/saw-maximal-paths-4`.
+- **F3 (Section 9).** (i) "Can be changed" is to be defined as in Section 5.1. (ii) The re-linked path also uses O(M) sites on two rays or on the axis, outside the layer {M-C log M <= |x|_1 <= M}. (iii) Not the largest coordinate is lowered, but the largest absolute value of a coordinate. The text on the sheet has these changes.
+- Optional remarks of the audit: in Lemma 3 (ii) one has 1 <= lev(x') <= 5; s* and s may have different numbers of sites in Section 5, only the reflected block keeps the number of sites and the weight; the model without weights for Theorem 1' is Kesten's pattern theorem (J. Math. Phys. 4 (1963), no. 7, 960-969).

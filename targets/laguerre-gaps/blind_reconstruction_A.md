@@ -312,3 +312,38 @@ With (6.6) this is, for all real c_0,…,c_n,
 If c ≠ 0, the rational function in (6.14) has finitely many zeros, and Im N(s) > 0 for s ∉ {0,1,2,…}. So the sum is positive. This is Statement 2 for a > 0 with strict
 inequality. For a = 0 see Section 2. ∎ With Sections 3–5 all four statements are proved.
 
+## 7. Remarks, special cases, numerical checks
+
+1. *α = 0 in (6.14).* By (6.13), N(z)/z → 0 along rays, so α = 0. Hence ∫_{−a}^∞(Σc_mL_m/L_m(−a))²e^{−s}ds − ∫_{−a}^∞(Σc_mL_{m+1}/L_{m+1}(−a))²e^{−s}ds equals
+(e^a/π)∫_ℝ(Σc_m/(s−m−1))²Im N(s)ds.
+2. *Exact identity behind Section 3.* Sections 3.1–3.4 give, for r as in Statement 1, a > 0 and k ≥ 1,
+‖r‖_a²−r(a)² = Σ_{i,j<k}b_ib_jΔ_ij with b_i = (e_ie_{i+1}/φ_{i+1})⟨r,L_{k−1−i}⟩_a.
+Since (d/da)‖f‖_a² = ‖f‖_a²−f(a)² for fixed f, this is also the derivative in a of the squared distance from L_k to span{L_j: j ∈ J}. So for a > 0 this distance is strictly increasing in a, unless J = {0,…,k−1}, when it is 1.
+3. *Special cases.* a = 0: equality in Statements 1 and 2, and in Statement 3 (M = 0). J = ∅: Statement 1 says L_k(a)² ≤ ‖L_k‖_a² = Σ_{j≤k}δ_j². J = {0,…,k−1}: r = L_k(·−a), equality.
+n = 0 in Statement 2: Δ_00 = 1−(1+a²)/(1+a)² = 2a/(1+a)² > 0. K = ∅ in Statement 3: 1 = 1. K = {2}: q_1(a)² = (1−a)²/(1+a²) < 1 for a > 0.
+4. *Numerical checks* (scripts in /tmp, multiple precision, at most one process).
+   - Statement 1: 400 random cases (k ≤ 14, random J ≠ {0,…,k−1}, a between 0.02 and 90): r(a)²/‖r‖_a² ≤ 0.979 < 1.
+   - Statement 2: Δ (n = 8) positive definite for a = 0.01, 0.1, 1, 5, 25, 80.
+   - Statement 3: 490 cases (M = 0.05, 0.4, 1, 3, 10; K ⊂ {1,…,7}, |K| ≤ 4): ratio of the two sides ≤ 0.99895 for K ≠ {1,…,n}, and 1 up to 10^{−52} for K = {1,…,n}.
+   - The block form of M̃ in Section 3, the identity in Remark 2, Lemma 1, (6.5), (6.7), Lemma 2 (four pairs (z,a)), Lemma 3 (m ≤ 6, three values of a), (6.12) and the closed forms before it: confirmed to the working precision or the precision of the difference quotients.
+   - (6.8): seven pairs (x,t) with −12.25 ≤ x ≤ 0.45 and 0.02 ≤ t ≤ 20, relative error below 10^{−21}. Lemma 5: no violation for 61 values of x in [−8.5,6.5] on a grid of t from 10^{−5} to 18.
+   - Im N > 0 at 543 real and 600 non-real points for a = 0.3, 2, 11. Formula (6.14) with α = 0 for a = 1 and five index pairs: agreement to about 10^{−5} (the tail of the integral was only estimated).
+
+## 8. Literature (searched from 14:13 PT on, after Sections 2–6 were saved)
+
+- (6.8) is a case of a known type of formula. For positive arguments, products W_{λ,μ}(αt)W_{λ,μ}(βt) of Whittaker functions are the integrals
+  ∫_0^∞(coth(v/2))^{2λ}exp(−(α+β)t(cosh v)/2)K_{2μ}(t√(αβ)sinh v)dv up to Gamma factors (Erdélyi 1938; Buchholz's book, chapter on products; Gradshteyn–Ryzhik 6.669). (6.8) is the continuation to α = e^{iπ}, β = e^{−iπ}, μ = 0, λ = x−½, with sinh p·sinh v = 1.
+  Nicholson type integrals for Laguerre functions with another kernel are due to Durand (SIAM J. Math. Anal. 9 (1978), 76–86; new derivation by Cohl and Durand, arXiv:2508.08085, Section 6.2; stated for positive parameter α of the Laguerre functions).
+  Volkmer (arXiv:1608.04780) proves complete monotonicity for the modulus of Whittaker functions with another weight. Only (6.8) is needed here and it is proved above.
+- That Laguerre type functions give Nevanlinna functions of the index is classical spectral theory. I found no statement on N or on differences of such functions with respect to a unit shift of the index.
+- Statements 1, 1′, 2, 3: nothing found. Queries: arXiv abstracts (Laguerre with Nicholson-type, Pick or Nevanlinna function, truncated weight, lacunary Gram–Schmidt, singular inner function); four web searches on the projection of L_k on [a,∞), on polynomials
+  normalized to the left of the support, on Pick functions of the index, and on minimal norm problems with vanishing Taylor coefficients for the atomic inner function; two web searches on product formulas. Related but different: Turán type inequalities
+  for L_n(−x) (Segura, arXiv:1110.0870) and minimal norm problems for nonvanishing functions with prescribed first coefficients (Beneteau, Khavinson and others). This is a short search, not a proof of novelty.
+- No search result showed text of this project.
+
+## 9. Comments on the statements and the hints
+
+- All statements are correct as written. In Statement 1 for k = 0 the only J is ∅ = {0,…,k−1}, an equality, consistent with the strict part.
+- The hints are correct as far as I used them: the normalization of U in hint 5, the closed formula in hint 6, the monotonicity in hint 7 and the signs in hint 8 are confirmed by the proofs above. My proof of Statement 2 ⟹ Statement 1 (Section 3) does not use
+  hints 1–3; it works with a diagonal multiplier instead of the derivative and the duality.
+- In hint 7 the splitting at x = 1 is not essential: the argument from the equation works for x ≥ ½ and the integral formula for x < 1.

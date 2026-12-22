@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `saw-maximal-paths-4` (N210, catalogue P121-Q1; 22 December 2026, PT)
 
+**Two parts.** *Part A2* (every dimension, P(max) >= 1-q_0(d): the full conjecture) is recorded in the last section. The sections before it concern *Version B* (d >= 3, P(max) > p_c^site(Z^d): the weaker probability bound).
+
 Dimension d >= 3, laws whose largest value percolates: exponentially many maximal self-avoiding paths with n sites from 0, except with probability exp(-delta n^{(d-1)/d}). The other parts: `targets/saw-maximal-paths-2/AUDIT.md` (plane), `targets/saw-maximal-paths-3/AUDIT.md` (every dimension, largest value below the critical probability), `targets/saw-maximal-paths/AUDIT.md` (earlier results; the equivalence with (Sat)).
 
 ## Files
@@ -60,7 +62,7 @@ New as far as we can tell (searches of 22 December 2026 by the auditor and the b
 
 ## Open
 
-- d >= 3, P(max) > p_c^site(Z^d): failure probability e^{-delta n}; only finite open clusters with at least n sites are left.
+- d >= 3, p_c^site(Z^d) < P(max) < 1-q_0(d) (for larger P(max) see Part A2): failure probability e^{-delta n}; only finite open clusters with at least n sites are left.
 - P(max) = p_c^site(Z^d), every d >= 2.
 - The point-to-point version; explicit constants.
 
@@ -69,3 +71,50 @@ New as far as we can tell (searches of 22 December 2026 by the auditor and the b
 Lemma 3 and Example 4 of the constructor: the filling lemma of the older planar proof for P(max) close to 1 fails in Z^3 (path with 14 sites in `audit_hostile_A.md`, W3), and on periodic quotients of Z^3 closed paths without free turns and without places for a detour can miss a ninth of all sites. Both are verified; they explain why that proof has no direct analogue. Section 5.3 of the constructor is a remark on a method.
 
 Recorded on the sheet N210 as Theorem 5 (22 December 2026, 13:43 PT; status: partial, as before), on top of part 4 of `targets/saw-maximal-paths-2` (the plane). The case P(max) < p_c^site(Z^d), d >= 3 (`targets/saw-maximal-paths-3`) was not on the sheet at that time; nothing here depends on it.
+
+# Part A2: every dimension, largest value with probability close to 1
+
+## Files
+
+| File | md5 |
+|---|---|
+| `constructor_A2.md` (12:57 PT) | 715ce314a25120b5c0987390402833e8 |
+| `blind_statements_A2.md` | 031bdd7426ce8759517f45472a1aebee |
+| `audit_hostile_A2.md` (13:45 PT) | 0aca11874f815c00cf5f4fc00131fe09 |
+| `blind_reconstruction_A2.md` (14:03 PT) | e65c64b69633d08eb412a1dda1bdc632 |
+| `NOTE_A3.md` (13:05 PT; not recorded on the sheet) | 370924351a3a7f91ebf889b7f65c681f |
+
+Programs: `code_A/surgery_test.py` (constructor), `code_audit_A2/` (hostile audit). No proof uses a computer.
+
+## Verdict (22 December 2026, 14:23 PT): VERIFIED
+
+| Statement | Hostile audit | Blind reconstruction (level 1, hints not opened) | Recorder (third reading) |
+|---|---|---|---|
+| Theorem A: for every d >= 2 there is q_0(d) > 0 such that for closed density 0 < q <= q_0(d): P(1 <= N_n <= 2^{delta n}) <= e^{-delta n} for all large n, finite clusters included | VALID | VALID, own complete proof | no gap found |
+| Corollary B: the conjecture of N210 for every finite law with P(max) >= 1-q_0(d), every d >= 2 | VALID; also a direct proof without the equivalence with (Sat) | VALID, own proof; also with the equivalence | no gap found |
+| Lemma C: exact surgery (4.1), no large empty ball (5.1), a place at a flat face (5.2) | VALID | VALID, own proofs (Statements 3, 4, 5) | no gap found |
+| Lemmas 3.1, 4.2, 6.1, 6.2 and Section 7 | VALID | not stated to the reader | no gap found |
+
+**The two proofs are different.** The constructor compares the pieces of an open path in large boxes with the longest systems of open paths with the same ends; the number of possible ends is small because the boxes are large, and the constant of the one-to-many map does not depend on their size. The blind reader changes the configuration along a longest open path from 0 as a whole, without boxes and without data on ends; paths that can be made longer are treated separately. Both use a closed cube in an open region, the compactness lemma, and a room of 18 sites.
+
+**Possible bias of the auditor.** He is the author of the blind reconstruction and of the second proof of Version B above; none of these results is used in Part A2. The recorder is the author of the first proof of Version B.
+
+**Changes of wording asked for by the auditor** (`audit_hostile_A2.md`, Section 5; no change of the mathematics; the text of the sheet has them): (1) "one of at least two longest passages"; (2) the number of possible ends is at most e^{a(K)n} with a(K) -> 0 as the size K of the boxes grows; (3) q_0(d) is not explicit, and delta depends on the law; (4) one half-sentence in Lemma 6.2(b).
+
+## What is proved
+
+For every d >= 2 the conjecture holds for all finite laws with P(max) >= 1-q_0(d). For d = 2 this is contained in part 4 of `targets/saw-maximal-paths-2`. Theorem 1(b) and Corollary 2 of `constructor_A.md` are superseded. In Version B the constants for P(max) >= 1-q_0(d) depend only on d (Theorem R); this uniformity is not contained in Part A2, where delta tends to 0 as P(max) -> 1.
+
+## Known and new
+
+New as far as we can tell (searches of 22 December 2026 by the auditor and the blind reader; short, not exhaustive). One-to-many maps are the method of the source; the exact surgery in this form was found for `targets/saw-maximal-paths-2`, part 4.
+
+## Open
+
+d >= 3 and p_c^site(Z^d) <= P(max) < 1-q_0(d). Above p_c^site(Z^d) Version B holds there.
+
+## Not recorded on the sheet
+
+`NOTE_A3.md`, item 1 (for P(max) in [p_c^site(Z^d),1) the conjecture follows from a property (Pl) of typical boxes): the hostile auditor confirmed it (`audit_hostile_A2.md`, Section 6); the blind reader has not seen it. Items 2-5: item 2 confirmed by the auditor, the others not checked.
+
+Part A2 is recorded on the sheet N210 as Theorem 6 (22 December 2026, 14:23 PT; status: partial, as before), on top of `targets/saw-maximal-paths-3` (Theorem 3: P(max) < p_c^site(Z^d), every d). State after this record: the conjecture is proved for every finite law in the plane, and for d >= 3 if P(max) < p_c^site(Z^d) or P(max) >= 1-q_0(d).

@@ -9,7 +9,7 @@ Curated by Paata Ivanisvili
 For $\lambda>0$ and $x\in\mathbb R$ let $\hat x=|x|/\sqrt{1+x^2}$ and
 $$\Sigma(\lambda,x)=\lambda\int_0^\pi e^{\lambda\sin m}\sin m\,dm+2\int_0^{|x|}\sinh\Bigl(\frac{\lambda\tau}{\sqrt{1+\tau^2}}\Bigr)d\tau,\qquad A(\lambda,x)=|x|\,e^{\lambda\hat x}.\tag{1.1}$$
 
-    10|> **Theorem U.** Let $S$ be the boundary of a planar origin-symmetric convex body with perimeter $2\pi$, let $\rho_0=\rho_S(0)$, and let $x$ be a support slope of $S$ at $A_0$. For every $\lambda>0$:
+> **Theorem U.** Let $S$ be the boundary of a planar origin-symmetric convex body with perimeter $2\pi$, let $\rho_0=\rho_S(0)$, and let $x$ be a support slope of $S$ at $A_0$. For every $\lambda>0$:
 > (a) if $\Sigma(\lambda,x)>2A(\lambda,x)$, then $a(S)\le\lambda\pi-2\rho_0\ln\Sigma(\lambda,x)$;
 > (b) if $A(\lambda,x)<\Sigma(\lambda,x)\le2A(\lambda,x)$, then $a(S)\le\lambda\pi-\rho_0\ln\bigl(4A(\Sigma-A)\bigr)$.
 
@@ -20,7 +20,7 @@ No other property of $S$ is used (neither $\mu_*\le\rho_S\le M_*$ nor (6.1)). In
 By reflection let $x\ge0$; put $\alpha=\arctan x\in[0,\frac\pi2)$, $E(m)=e^{\lambda\sin m}$. So $\hat x=\sin\alpha$ and $A=xE(\alpha)$. Coordinates: $(z,s)=(\rho\sin r,\rho\cos r)$ for the right half $0<r\le\frac\pi2$; for the left half we write $r$ for $-r$ and use the same coordinates after reflection. The support line is $s=\rho_0+xz$ on the right and $s=\rho_0-xz$ on the left.
 
 **2.1 The two arcs.** For $m\in\mathbb R$ let
-    20|$$G_+(m)=\lambda\int_{-\alpha}^mE\sin m'\,dm'-xE(-\alpha),\qquad G_-(m)=\lambda\int_\alpha^mE\sin m'\,dm'+xE(\alpha).$$
+$$G_+(m)=\lambda\int_{-\alpha}^mE\sin m'\,dm'-xE(-\alpha),\qquad G_-(m)=\lambda\int_\alpha^mE\sin m'\,dm'+xE(\alpha).$$
 *For every $m$: $G_+(m)+G_-(\pi-m)=\Sigma(\lambda,x)$.* Indeed $\int_\alpha^{\pi-m}E\sin=\int_m^{\pi-\alpha}E\sin$, so the sum is
 $\lambda\int_{-\alpha}^{\pi-\alpha}E\sin m\,dm+2x\sinh(\lambda\sin\alpha)=\lambda\int_0^\pi E\sin m\,dm-2\lambda\int_0^\alpha\cosh(\lambda\sin m)\sin m\,dm+2\tan\alpha\sinh(\lambda\sin\alpha)$.
 The derivative of the last two terms with respect to $\alpha$ is $2\sec^2\alpha\,\sinh(\lambda\sin\alpha)$, and they vanish for $\alpha=0$. Substitute $\tau=\tan m$.
@@ -30,7 +30,7 @@ The derivative of the last two terms with respect to $\alpha$ is $2\sec^2\alpha\
 
 Right arc: let $z_+=\rho_0E(-\alpha)/G_+(m_+)>0$ and, for $-\alpha\le m\le m_+$,
 $$z(m)=z_+E(m)/E(-\alpha),\qquad s(m)=\lambda\int_m^{m_+}z(m')\sin m'\,dm'.$$
-    30|Then $s(-\alpha)=\frac{z_+}{E(-\alpha)}\bigl(G_+(m_+)+xE(-\alpha)\bigr)=\rho_0+xz_+$, so the arc starts on the support line; $s(m_+)=0$; and $z'=\lambda z\cos m$, $s'=-\lambda z\sin m$, so $m$ is the angle of the outer normal $(\sin m,\cos m)$. Left arc: the same with $z_-=\rho_0E(\alpha)/G_-(m_-)$, $\alpha\le m\le m_-$, $z(m)=z_-E(m)/E(\alpha)$; it starts at $s(\alpha)=\rho_0-xz_-$. In case (b) the left arc is one point: $z_-=\rho_0/x$, $s=0$.
+Then $s(-\alpha)=\frac{z_+}{E(-\alpha)}\bigl(G_+(m_+)+xE(-\alpha)\bigr)=\rho_0+xz_+$, so the arc starts on the support line; $s(m_+)=0$; and $z'=\lambda z\cos m$, $s'=-\lambda z\sin m$, so $m$ is the angle of the outer normal $(\sin m,\cos m)$. Left arc: the same with $z_-=\rho_0E(\alpha)/G_-(m_-)$, $\alpha\le m\le m_-$, $z(m)=z_-E(m)/E(\alpha)$; it starts at $s(\alpha)=\rho_0-xz_-$. In case (b) the left arc is one point: $z_-=\rho_0/x$, $s=0$.
 
 **2.2 The arcs are graphs in the polar angle.** Write $(z,s)=\rho(\sin r,\cos r)$ and $H(m)=s\cos m+z\sin m=\rho\cos(r-m)$. *On both arcs $r\in(0,\frac\pi2]$, $r=\frac\pi2$ only at the end, and $H>0$.*
 $s$ increases for $m<0$ and decreases for $0<m<\pi$ to the value $0$ at the end; on the right arc $s(-\alpha)=\rho_0+xz_+>0$. So $s>0$ before the end, and $z>0$. From $z'=\lambda z\cos m$, $s'=-\lambda z\sin m$ we get, with the end value $m_\pm$ and with the initial value on the right arc,
@@ -39,7 +39,7 @@ The first formula gives $H>0$ for $0\le m\le m_\pm$ (as $0<m_\pm<\pi$; for $m=0$
 Hence $\frac{dr}{dm}=\frac{sz'-zs'}{\rho^2}=\frac{\lambda z}{\rho^2}H>0$, and $r$ increases from a value $r_\pm\in(0,\frac\pi2]$ to $\frac\pi2$.
 
 **2.3 The slope functions.** On the right let $\zeta(r)=r+\alpha$ for $0<r\le r_+$ and $\zeta(r)=r-m(r)$ for $r_+\le r\le\frac\pi2$; on the left $\zeta(r)=r-\alpha$ for $0<r\le r_-$ and $\zeta(r)=r-m(r)$ for $r\ge r_-$. These functions are continuous and piecewise smooth, with values in $(-\frac\pi2,\frac\pi2)$ (by 2.2; on the first part $\zeta$ increases to its value at $r_\pm$). On the first part $(\sin\zeta)'=\cos\zeta$. On the arcs $m'(r)=\frac{\rho^2}{\lambda zH}=\frac1{\lambda\sin r\cos\zeta}$, so $(\sin\zeta)'=\cos\zeta-\frac1{\lambda\sin r}$. At the end $\zeta(\frac\pi2)=\frac\pi2-m_\pm$, and $m_++m_-=\pi$, so the two values of $\sin\zeta(\frac\pi2)$ have the sum $0$. (In case (b) $r_-=\frac\pi2$ and $\zeta(\frac\pi2)=\frac\pi2-\alpha=\frac\pi2-m_-$.)
-    40|
+
 **2.4 The estimate.** Let $\rho(r)$ be the radial function of $S$ on the right half; it is Lipschitz. For every number $\zeta$ we have $\sqrt{\rho^2+\rho'^2}\ge\rho\cos\zeta+\rho'\sin\zeta$. We integrate from $\varepsilon$ to $\frac\pi2$, integrate by parts and let $\varepsilon\to0$. With the length $\ell_+$ of the right half of $S$ this gives
 $$\lambda\ell_+\ge\lambda\rho(\tfrac\pi2)\sin\zeta(\tfrac\pi2)-\lambda\rho_0\sin\alpha+\int_{r_+}^{\pi/2}\frac{\rho\,dr}{\sin r}.$$
 For $0<r\le r_+$ we have $\rho\le\rho_\ell:=\rho_0/(\cos r-x\sin r)$, where the denominator is positive because $r_++\alpha<\frac\pi2$. Since $\frac d{dr}\ln\frac{\sin r}{\cos(r+\alpha)}=\frac{\cos\alpha}{\sin r\cos(r+\alpha)}$ and $\rho_\ell=\rho_0\frac{\cos\alpha}{\cos(r+\alpha)}$,
@@ -48,7 +48,7 @@ So the right half of $a(S)$ is at most $\lambda\ell_++\lambda\rho_0\sin\alpha-\l
 $$a(S)\le\lambda\pi+\rho_0\ln\frac{z_+z_-}{4\rho_0^2}=\lambda\pi-\rho_0\ln\bigl(4\,G_+(m_+)\,G_-(m_-)\bigr),$$
 because $E(\alpha)E(-\alpha)=1$. In case (a) $4G_+G_-=\Sigma^2$, in case (b) $4G_+G_-=4A(\Sigma-A)$. ∎
 
-    50|*Remark (not needed).* In case (a) the two arcs, the segment of the support line between them and the reflected curve form a closed convex curve with equality in 2.4. So $\min_\lambda$ of the bound is the exact maximum of $a(S)$ if the perimeter of this curve is $2\pi$, which is the condition that $\lambda$ is a critical point.
+*Remark (not needed).* In case (a) the two arcs, the segment of the support line between them and the reflected curve form a closed convex curve with equality in 2.4. So $\min_\lambda$ of the bound is the exact maximum of $a(S)$ if the perimeter of this curve is $2\pi$, which is the condition that $\lambda$ is a critical point.
 
 **2.5 Properties used below.** For fixed $\lambda$: $\Sigma$ is even in $x$ and increases with $|x|$, $\partial_x\Sigma=2\sinh(\lambda\hat x)$, $0<\partial_x^2\Sigma=2\lambda\cosh(\lambda\hat x)(1+x^2)^{-3/2}$; $\Sigma-2A$ decreases in $x\ge0$, because its derivative is $-2\cosh(\lambda\hat x)-2\lambda x(1+x^2)^{-3/2}e^{\lambda\hat x}<0$. So if (a) can be applied for one $x>0$, then also for all smaller ones. The bounds are affine in $\rho_0$.
 

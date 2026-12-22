@@ -1,0 +1,562 @@
+--- a/main.tex
++++ b/main.tex
+@@ -65,9 +65,7 @@
+ \keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, body of revolution, Nash--Moser theorem, isoparametric hypersurface, Cartan's cubic}
+ 
+ \begin{abstract}
+-For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of positive but arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions $K$ is a ball if it is close to the unit ball in the Hausdorff metric.
+-In dimension $8$ the condition of closeness is not needed.
+-The four dimensions belong to the groups that act transitively on the level sets of Cartan's cubic.
++For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of positive but arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\ne5$, and for $d=5$ it is a ball if it is close to the unit ball in the Hausdorff metric. The main step concerns the groups that act transitively on the level sets of Cartan's cubic, in the dimensions $5$, $8$, $14$ and $26$. The proof for $d=26$ uses exact computer algebra.
+ \end{abstract}
+ 
+ \maketitle
+@@ -87,7 +85,7 @@
+ \end{quote}
+ The authors write that they do not know the answer ``even in a small neighborhood of the unit ball''. Nazarov, Ryabogin and Zvavitch note that ``in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$'' \cite[p.~2]{NRZ13}. If $c_1=c_2$, then $K$ is a ball \cite[remark after Question~10]{RYZ12}. \emph{We do not answer the question.} It remains open in every dimension $d\ge3$, also for bodies close to a ball.
+ 
+-This paper contains two results around the question. The first one says that the two conditions are compatible, with $c_1<c_2$, for all directions outside a set of small measure. The second one says that there is no counterexample near the ball among the bodies with a large symmetry group.
++This paper contains two results around the question. The first one says that the two conditions are compatible, with $c_1<c_2$, for all directions outside a set of small measure. The second one says that there is no counterexample among the bodies with a large symmetry group, except possibly in dimension $5$ far from the ball.
+ 
+ \subsection{Most directions}
+ We write $h_K(v)=\max_{x\in K}\ip xv$ for the support function of $K$ and identify $K$ with the restriction of $h_K$ to the sphere $\bS^{d-1}$. A \emph{body of revolution} about the line $\R e$, $|e|=1$, is a convex body that is invariant under all $T\in O(d)$ with $Te=e$. Let $\kappa_j$ be the volume of the unit ball of $\R^j$.
+@@ -135,9 +133,17 @@
+ Let $K\subset\R^8$ be an $SU(3)$-invariant convex body such that $P_K-M_K$ is constant in a neighbourhood of the orbit $\{u\in\bS^7:\det u=0\}$. Then $K$ is a ball.
+ \end{theorem}
+ 
+-So in Theorem~\ref{t:coh} the dimension $8$ can be removed from the list of the exceptional dimensions. Theorem~\ref{t:eight} should be compared with Theorem~\ref{t:most}: for bodies of revolution both functions can be constant, with $c_1<c_2$, for most directions; for $SU(3)$-invariant bodies this is impossible even for the directions near a single orbit.
++Theorem~\ref{t:eight} should be compared with Theorem~\ref{t:most}: for bodies of revolution both functions can be constant, with $c_1<c_2$, for most directions; for $SU(3)$-invariant bodies this is impossible even for the directions near a single orbit.
+ 
+-Our results say nothing about invariant bodies in $\R^5$, $\R^{14}$ and $\R^{26}$ that are not close to a ball.
++Closeness to the ball is not needed in the dimensions $14$ and $26$ either. The proof is longer, because there the relation between $P_K$ and $A_K$ contains derivatives of the orders $4$ and $8$ at the orbit $\{\det u=0\}$.
++
++\begin{theorem}\label{t:far}
++Let $G=Sp(3)$ act on the space $\R^{14}$ of traceless Hermitian $3\times3$ matrices over the quaternions, or let $G=F_4$ act on the space $\R^{26}$ of traceless Hermitian $3\times3$ matrices over the octonions. Let $K$ be a $G$-invariant convex body in this space such that $P_K-M_K$ is constant in a neighbourhood of the orbit $\{u:\tr u^3=0\}$ in the unit sphere. Then $K$ is a ball.
++\end{theorem}
++
++So in Theorem~\ref{t:coh} the dimensions $8$, $14$ and $26$ can be removed from the list of the exceptional dimensions: if $d\ne5$, then no closeness to a ball is needed. For $d=26$ exact computer algebra is a part of the proof.
++
++Our results say nothing about $SO(3)$-invariant bodies in $\R^5$ that are not close to a ball.
+ 
+ \subsection{What was known}\label{ss:known}
+ Each of the two conditions alone has many solutions. Non-spherical convex bodies of constant brightness go back to Blaschke; see \cite{Gar06}. Bodies of revolution with constant $M_K$ that are not balls were found by Nazarov, Ryabogin and Zvavitch, first for $d=4$ \cite[Theorem~1]{NRZ13} and then for all $d\ge3$ \cite[Theorem~1]{NRZ14}; this answered a question of Klee \cite{Kle69}. Their projection functions are not constant, because a body of revolution is a ball if both functions are constant \cite[Theorem~A]{CS}. For sections of bodies of revolution in $\R^4$ by the hyperplanes that are tangent to a ball see \cite{HR26}. For the uniqueness question, whether $M_K$ and $P_K$ determine $K$, the answer is negative in every dimension $d\ge3$; see \cite{NRZ13} for even $d$ and \cite{BQ} for odd $d$. If one of the two functions is replaced by the function $A_K$ of the sections through an interior point $0$ of $K$, there are positive results. If $A_K$ and $M_K$ are constant, then $K$ is a ball \cite[Theorem~3]{MM96}. If $A_K$ and $P_K$ are constant and $d\le20$, then $K$ is a ball \cite[Theorem~1.2]{BC}.
+@@ -163,9 +169,11 @@
+ 
+ \emph{Theorem~\ref{t:eight}.} For $SU(3)$ the formula of Harish-Chandra makes all quantities explicit in the plane of diagonal matrices. The linear relation says that a second derivative of $P_K-A_K$ at the orbit $\{\det u=0\}$ is $9$ times the value of $P_K-A_K$ there, while the Cauchy--Schwarz inequality bounds the corresponding derivative of $M_K-A_K$ by $4$ times this value.
+ 
++\emph{Theorem~\ref{t:far}.} The law of $\ip u{g\cdot x}$ for a random $g\in G$ is computed from the compression of $u$ to the orthogonal complement of the eigenline that belongs to the middle eigenvalue of $g\cdot x$. This gives an explicit formula for all sections of an invariant body. Near the orbit $\{\det u=0\}$ it yields the Taylor polynomials of $P_K$, $A_K$ and $M_K$ up to the order $m=\frac{d-2}3\in\{4,8\}$ in terms of the boundary curve in the plane of diagonal matrices. In the linear relation the term with the highest power of the displacement of the section has a favourable sign, because $\tau\mapsto\tau^m$ is convex. The other terms are bounded, with the Cauchy--Schwarz inequality, by a multiple of $P_K-A_K$ with a factor less than $1$.
++
+ \subsection{Organization}
+-Sections~\ref{s:rev}--\ref{s:exact} contain the proofs of Theorems~\ref{t:most} and~\ref{t:lower}. Theorem~\ref{t:coh} is proved in Section~\ref{s:cartan} and
+-Theorem~\ref{t:eight} in Section~\ref{s:eight}. These sections do not use Sections~\ref{s:rev}--\ref{s:exact}.
++Sections~\ref{s:rev}--\ref{s:exact} contain the proofs of Theorems~\ref{t:most} and~\ref{t:lower}. Theorem~\ref{t:coh} is proved in Section~\ref{s:cartan},
++Theorem~\ref{t:eight} in Section~\ref{s:eight}, and Theorem~\ref{t:far} in Section~\ref{s:far} (dimension $14$) and Section~\ref{s:far26} (dimension $26$). These sections do not use Sections~\ref{s:rev}--\ref{s:exact}.
+ The appendix contains a proof of the Nash--Moser theorem in the form that we need.
+ 
+ \section{Bodies of revolution}\label{s:rev}
+@@ -1064,14 +1072,473 @@
+ 
+ By the proof of Theorem~\ref{t:coh} an invariant body under a group $\Gamma\subset O(8)$ with an orbit of codimension at most one is, up to an isometry, $SU(3)$-invariant if it is not covered by the cases of even $g$ and of $g=1$. So the condition of closeness in Theorem~\ref{t:coh}(b) is not needed for $d=8$.
+ 
+-The proof uses that for $m=2$ the relation $\ell_m(P_K-A_K)=0$ contains only the second derivative at the orbit $\{F=0\}$. For $m=4$ and $m=8$ it contains derivatives of higher order, and for $m=1$ it is not local.
++The proof uses that for $m=2$ the relation $\ell_m(P_K-A_K)=0$ contains only the second derivative at the orbit $\{F=0\}$. For $m=4$ and $m=8$ it contains derivatives up to the order $m$; these cases are treated in the next two sections. For $m=1$ it is not local.
++
++\section{Proof of Theorem \ref{t:far} in dimension 14}\label{s:far}
++
++We use the notation of Section~\ref{ss:cubic} for $\FF=\HH$, that is, $m=4$, $n=13$, $E=\R^{14}$ and $G=Sp(3)$, and the notation of Section~\ref{s:eight} in the plane $\Sigma$. Let $K\subset\R^{14}$ be an invariant convex body, and let $dg$ be the normalized Haar measure on $G$. Weyl's integration formula is now, with another constant $k>0$,
++\begin{equation}\label{e:weyl4}
++\begin{gathered}
++\int_Kf(x)\dd x=k\int_\Omega\int_Gf(g\cdot x)\dd g\,\Pi(x)^4\dd\xi\dd\eta,\\
++\int_{\partial K}f(x,N(x))\dd\cH^{13}(x)=k\int_{\partial'\Omega}\int_Gf(g\cdot x,g\cdot N)\dd g\,\Pi(x)^4\dd l .
++\end{gathered}
++\end{equation}
++The plan is the one of Section~\ref{s:eight}, but we need Taylor polynomials of order four. Apart from estimates the proof uses only integrals of polynomials and of rational functions of two variables.
++
++\subsection{The boundary curve}
++At almost every point of $\partial'\Omega$ the normal $N=N_1q+N_2q'$ belongs to $\cD$, that is, $|N_2|\le\frac1{\sqrt3}N_1$. So $\eta$ is strictly monotone along $\partial'\Omega$, and this curve is the graph of a function $\xi(\eta)$, $\eta_-<\eta<\eta_+$. Its end points are on the walls $\xi=\sqrt3|\eta|$. Hence $\eta_-<0<\eta_+$, $\Omega=\{\eta_-\le\eta\le\eta_+,\ \sqrt3|\eta|\le\xi\le\xi(\eta)\}$, and
++\begin{equation}\label{e:graph}
++|\xi'|\le\tfrac1{\sqrt3},\qquad(N_1,N_2)\dd l=(1,-\xi')\dd\eta .
++\end{equation}
++From now on $z=z(\eta)=\xi(\eta)^2-3\eta^2$. This function is Lipschitz, positive on $(\eta_-,\eta_+)$, and $z(\eta_\pm)=0$. Integrals $\int\dots\dd\eta$ without limits are over $(\eta_-,\eta_+)$. Let
++\begin{equation}\label{e:omega}
++\omega=\xi\xi'+\eta=\tfrac12z'+4\eta .
++\end{equation}
++As $\omega=\frac12\frac{\dd}{\dd\eta}(\xi^2+\eta^2)$, the body $K$ is a ball if and only if $\omega=0$ almost everywhere.
++
++\subsection{A formula for the sections}
++Let $u=\diag(u_1,u_2,u_3)\in\Sigma$ with $b_1=u_1-u_2>0$ and $b_2=u_2-u_3>0$. For functions $f$ on $R=[0,b_1]\times[0,b_2]$ let
++\[
++I[f]=\int_0^{b_1}\int_0^{b_2}f(\alpha,\beta)\,W(\alpha,\beta)\dd\beta\dd\alpha,\qquad W(\alpha,\beta)=\alpha\beta(b_1-\alpha)(b_2-\beta)(b_1+\beta)(b_2+\alpha).
++\]
++For $x=\xi q+\eta q'$ we put $\ell=\sqrt{\frac32}\,\eta$.
++
++\begin{lemma}\label{l:law}
++Let $x=\xi q+\eta q'\in\cD$, and let $g\in G$ be random with the law $dg$. Then $\ip u{g\cdot x}$ has the same law as
++\begin{equation}\label{e:law}
++\tfrac1{\sqrt2}\,\xi\,(\alpha+\beta)\,c-\ell\,(2u_2+\alpha-\beta),
++\end{equation}
++where $(\alpha,\beta)\in R$ has the density $120\,(\alpha+\beta)\,W(\alpha,\beta)\,(b_1b_2(b_1+b_2))^{-3}$, and $c\in[-1,1]$ is independent of $(\alpha,\beta)$ and has the density $\frac34(1-c^2)$.
++\end{lemma}
++
++\begin{proof}
++Let $X=g^{-1}\cdot u$, and let $\lambda_1\ge\lambda_2\ge\lambda_3$ be the diagonal entries of $x$. As $\tr X=0$,
++\[
++\ip u{g\cdot x}=\ip Xx=\sum_i\lambda_iX_{ii}=\tfrac1{\sqrt2}\,\xi\,(X_{11}-X_{33})-\ell\,(X_{11}+X_{33}).
++\]
++Let $X'$ be the $2\times2$ block of $X$ with the indices $1$ and $3$, and let $\mu_1\ge\mu_2$ be its eigenvalues. $X'$ is the compression of $u$ to the orthogonal complement of a vector $v$ that is uniformly distributed on the unit sphere of $\HH^3$. So $\mu_1,\mu_2$ are the zeros of the polynomial $\sum_jw_j\prod_{i\ne j}(\mu-u_i)$, where $w_j=|v_j|^2$. Hence $u_1\ge\mu_1\ge u_2\ge\mu_2\ge u_3$. We write $\mu_1=u_2+\alpha$, $\mu_2=u_2-\beta$ and get
++\[
++w_1=\frac{(b_1-\alpha)(b_1+\beta)}{b_1(b_1+b_2)},\quad w_2=\frac{\alpha\beta}{b_1b_2},\quad w_3=\frac{(b_2-\beta)(b_2+\alpha)}{b_2(b_1+b_2)},\qquad\Big|\frac{\partial(w_1,w_2)}{\partial(\alpha,\beta)}\Big|=\frac{\alpha+\beta}{b_1b_2(b_1+b_2)} .
++\]
++The vector $(w_1,w_2,w_3)$ has the density $120\,w_1w_2w_3$ on the simplex, with respect to $\dd w_1\dd w_2$. This gives the law of $(\alpha,\beta)$; it is a special case of a formula of Dixon and Anderson, see \cite{FW08}. The law of $X$ is invariant under conjugation by the elements of the subgroup $Sp(2)$ that acts on the coordinates $1$ and $3$. So we can assume that $X'=h\diag(\mu_1,\mu_2)h^*$, where $h\in Sp(2)$ is independent of $(\mu_1,\mu_2)$ and its law is the Haar measure. Then $X_{11}+X_{33}=\mu_1+\mu_2=2u_2+\alpha-\beta$ and $X_{11}-X_{33}=(\mu_1-\mu_2)\,c$ with $c=|h_{11}|^2-|h_{12}|^2$. As $(h_{11},h_{12})$ is uniformly distributed on $\bS^7$, $c$ has the density $\frac34(1-c^2)$.
++\end{proof}
++
++\begin{lemma}\label{l:sec14}
++Let $t$ be an interior point of the interval $\{\ip ux:x\in K\}$, and let $T=t+2\ell u_2$. Then
++\begin{equation}\label{e:sec14}
++a_u(t)=\frac{720\sqrt2\,k}{(b_1b_2(b_1+b_2))^3}\int\int_0^{z/2}p^4\,I\big[(p-\gamma)_+\big]\dd p\dd\eta,\qquad\gamma=\frac{(T+\ell(\alpha-\beta))^2}{(\alpha+\beta)^2}-\ell^2 .
++\end{equation}
++\end{lemma}
++
++\begin{proof}
++The number $a_u(t)$ is the density at $t$ of the image of the volume on $K$ under the map $x\mapsto\ip ux$. Let $x=\xi q+\eta q'\in\Omega$ and $p=\frac12(\xi^2-3\eta^2)=\frac12\xi^2-\ell^2$. For given $\alpha$ and $\beta$ the value of \eqref{e:law} is $t$ if $c=\frac{\sqrt2\,(T+\ell(\alpha-\beta))}{\xi(\alpha+\beta)}$, and then $1-c^2=\frac2{\xi^2}(p-\gamma)$. So the density of $\ip u{g\cdot x}$ at $t$ is $180\sqrt2\,\xi^{-3}(b_1b_2(b_1+b_2))^{-3}I[(p-\gamma)_+]$. We multiply it by $\Pi(x)^4=4\xi^4p^4$, integrate over $\Omega$, and use that $\dd p=\xi\dd\xi$ for fixed $\eta$. By \eqref{e:weyl4} this gives \eqref{e:sec14} for almost every $t$. Both sides are continuous functions of $t$ in the interior of the interval: the left side by the Brunn--Minkowski theorem, and the right side by dominated convergence, because $W|\gamma|$ is bounded.
++\end{proof}
++
++\subsection{The sections near \texorpdfstring{$q$}{q}}
++Let $S=\sin\eps$. For $u=u_\eps$ we have $T=t+2\eta S$ and
++\begin{equation}\label{e:bS}
++b_{1,2}=\tfrac1{\sqrt2}(\cos\eps\mp\sqrt3\,S),\quad b_1+b_2=\sqrt2\cos\eps,\quad b_1b_2=\tfrac12(1-4S^2),\quad\ell(b_1-b_2)=-3\eta S .
++\end{equation}
++As in Section~\ref{s:eight} let $a(\eps,t)=a_{u_\eps}(t)$.
++
++\begin{lemma}\label{l:taylor}
++As $(\eps,t)\to(0,0)$,
++\begin{multline}\label{e:taylor}
++a(\eps,t)=\frac{3k}{32\cos^3\eps}\int\Big\{\frac5{48}(3-4S^2)z^6-\big[2t^2+4\eta tS-(1-4S^2)\eta^2\big]z^5+5(t+2\eta S)^4z^4\Big\}\dd\eta\\
+++O\big((|\eps|+|t|)^5\big).
++\end{multline}
++\end{lemma}
++
++\begin{proof}
++We write $(p-\gamma)_+=(p-\gamma)+(\gamma-p)_+$ in \eqref{e:sec14}. By elementary integration (the logarithms cancel)
++\[
++\begin{gathered}
++I[1]=\tfrac1{144}(b_1b_2)^3(b_1+2b_2)(2b_1+b_2),\qquad I\big[(\alpha+\beta)^{-2}\big]=\tfrac1{12}(b_1b_2)^3,\\
++I\big[(\alpha-\beta)(\alpha+\beta)^{-2}\big]=\tfrac1{36}(b_1b_2)^3(b_1-b_2),\qquad I\big[\alpha\beta(\alpha+\beta)^{-2}\big]=\tfrac1{72}(b_1b_2)^4 .
++\end{gathered}
++\]
++We have $(\alpha+\beta)^2\gamma=T^2+2\ell T(\alpha-\beta)-4\ell^2\alpha\beta$, $\int_0^{z/2}p^5\dd p=\frac{z^6}{384}$, $\int_0^{z/2}p^4\dd p=\frac{z^5}{160}$, and by \eqref{e:bS} $(b_1+2b_2)(2b_1+b_2)=2(b_1+b_2)^2+b_1b_2=\frac32(3-4S^2)$. Hence
++\[
++\int_0^{z/2}p^4\,I[p-\gamma]\dd p=(b_1b_2)^3\Big\{\frac{(3-4S^2)z^6}{36864}-\frac{z^5}{3840}\big[2t^2+4\eta tS-(1-4S^2)\eta^2\big]\Big\} .
++\]
++As $720\sqrt2\,k\,(b_1+b_2)^{-3}=360\,k\cos^{-3}\eps$, this gives the first two terms of \eqref{e:taylor}. For the third term we show that, uniformly in $\eta$,
++\begin{equation}\label{e:quartic}
++\int_0^{z/2}p^4\,I\big[(\gamma-p)_+\big]\dd p=\frac{(b_1b_2)^2}{1536}\,z^4T^4+O(|T|^5)\qquad(T\to0).
++\end{equation}
++Let $T>0$; for $T<0$ we change the signs of $T$ and $\ell$. For $p'>0$ let $r=(p'+\ell^2)^{1/2}$. As $r>|\ell|$, we have $\gamma>p'$ if and only if $(r-\ell)\alpha+(r+\ell)\beta<T$. This is a triangle whose legs have the product $T^2/(r^2-\ell^2)=T^2/p'$, and the integral of $\alpha\beta$ over it is $\frac{T^4}{24\,p'^2}$. So
++\[
++\int_0^\infty\int_0^\infty\alpha\beta\,(\gamma-p)_+\dd\alpha\dd\beta=\int_p^\infty\frac{T^4}{24\,p'^2}\dd p'=\frac{T^4}{24\,p} .
++\]
++For $p'\ge p$ the triangle is contained in $\{\alpha,\beta\le C_0T/p\}$, because $r-|\ell|\ge(p+\ell^2)^{1/2}-|\ell|\ge p/C_0$. On $R$ we have $W=\alpha\beta\big((b_1b_2)^2+O(\alpha+\beta)\big)$. So $I[(\gamma-p)_+]\le CT^4/p$, and if $p\ge C_1T$ with a large constant $C_1$, then the triangles are contained in $R$ and $I[(\gamma-p)_+]=\frac{(b_1b_2)^2T^4}{24\,p}+O(T^5/p^2)$. We multiply by $p^4$ and integrate over $(0,\frac z2)$. The interval $p\le C_1T$ contributes only $O(T^8)$, and \eqref{e:quartic} follows. We have $\frac{360}{1536\,b_1b_2}=\frac{15}{32}+O(S^2)$ by \eqref{e:bS}, so \eqref{e:quartic} gives the third term of \eqref{e:taylor}.
++\end{proof}
++
++\subsection{The projection in the direction \texorpdfstring{$q$}{q}}
++Let $\Theta_\eps(x)=\int_G|\ip{u_\eps}{g\cdot x}|\dd g$ and $\Theta=\Theta_0$. These functions are invariant and homogeneous of degree $1$. On $\Sigma$ we write $\Theta_\eps(\xi,\eta)$ for $\Theta_\eps(\xi q+\eta q')$. By \eqref{e:weyl4} and \eqref{e:graph}, and since $\Pi^4=\frac14\xi^4z^4$ on $\partial'\Omega$,
++\begin{equation}\label{e:pro14}
++P_K(u_\eps)=\frac12\int_{\partial K}|\ip{u_\eps}N|\dd\cH^{13}=\frac k8\int\xi^4z^4\,\Theta_\eps(1,-\xi')\dd\eta .
++\end{equation}
++
++\begin{lemma}\label{l:diff14}
++$\displaystyle(P_K-A_K)(q)\ge\frac{3k}{320}\int\xi^2z^4\omega^2\dd\eta$.
++\end{lemma}
++
++\begin{proof}
++For $x\ne0$ the analytic function $g\mapsto\ip q{g\cdot x}$ on the connected group $G$ is not identically $0$, because $E$ is an irreducible representation of $G$. So its zero set has measure $0$. Hence $\Theta$ is of class $C^1$ outside the origin, and $\nabla\Theta(x)=\int_G\sgn\ip{g\cdot q}x\;g\cdot q\dd g$. For $u\in\bS^{13}$ the divergence theorem for the constant vector field $u$ in the two halves $\{x\in K:\pm\ip ux>0\}$ of $K$ gives $\int_{\partial K}\sgn\ip ux\,\ip u{N(x)}\dd\cH^{13}(x)=2A_K(u)$. We put $u=g\cdot q$ and take the mean over $g$. So $A_K(q)=\frac12\int_{\partial K}\ip{\nabla\Theta(x)}{N(x)}\dd\cH^{13}(x)$, and
++\begin{equation}\label{e:diff14}
++(P_K-A_K)(q)=\frac12\int_{\partial K}\big[\Theta(N(x))-\ip{\nabla\Theta(x)}{N(x)}\big]\dd\cH^{13}(x) .
++\end{equation}
++
++For $u=q$ we have $u_2=0$ and $b_1=b_2=\frac1{\sqrt2}$. In Lemma~\ref{l:law} we replace $\alpha,\beta$ by $\frac\alpha{\sqrt2},\frac\beta{\sqrt2}$. So for $|\tau|\le\frac1{\sqrt3}$ the law of $\ip q{g\cdot(q+\tau q')}$ is the law of $\frac12(\alpha+\beta)(c-\zeta)$ with $\zeta=\sqrt3\,\tau\,\frac{\alpha-\beta}{\alpha+\beta}\in[-1,1]$, where $(\alpha,\beta)\in[0,1]^2$ has the density $15(\alpha+\beta)w$, $w=\alpha\beta(1-\alpha^2)(1-\beta^2)$. Since $\int_{-1}^1|c-\zeta|(1-c^2)\dd c=\frac12+\zeta^2-\frac16\zeta^4$,
++\[
++\Theta(1,\tau)=\frac{45}8\int_0^1\!\!\int_0^1w\Big[\frac{(\alpha+\beta)^2}2+3\tau^2(\alpha-\beta)^2-\frac{3\tau^4}2\,\frac{(\alpha-\beta)^4}{(\alpha+\beta)^2}\Big]\dd\alpha\dd\beta=\frac{139+66\tau^2-9\tau^4}{640}=:f(\tau).
++\]
++So $\Theta(\xi,\eta)=\xi f(\eta/\xi)$ in $\cD$. On $\partial'\Omega$ let $\sigma=\frac\eta\xi$ and $\tau=-\xi'$. Both numbers belong to $[-\frac1{\sqrt3},\frac1{\sqrt3}]$, and by \eqref{e:graph}
++\[
++\big[\Theta(N)-\ip{\nabla\Theta(x)}N\big]\dd l=\big[f(\tau)-f(\sigma)-(\tau-\sigma)f'(\sigma)\big]\dd\eta=\frac{(\tau-\sigma)^2}{640}\big[66-9(\tau^2+2\tau\sigma+3\sigma^2)\big]\dd\eta .
++\]
++This is at least $\frac3{40}(\tau-\sigma)^2\dd\eta=\frac3{40}\,\omega^2\xi^{-2}\dd\eta$. Now the claim follows from \eqref{e:diff14} and \eqref{e:weyl4}.
++\end{proof}
++
++\subsection{A relation of order four}
++For a function $w$ with an expansion $w(\eps)=\sum_{j=0}^4w_jS^j+o(S^4)$, $S=\sin\eps\to0$, let
++\[
++\mathcal L(w)=w_0-\tfrac{260}{729}\,w_2+\tfrac8{243}\,w_4 .
++\]
++As $F(u_\eps)=-\sin3\eps=4S^3-3S$, this is the functional $\ell_4$ of \eqref{e:ell}, and the following lemma contains the relation $\ell_4(P_K-A_K)=0$ for every invariant convex body. We give a direct proof, which does not use Proposition~\ref{p:bodies}(b) and (c).
++
++\begin{lemma}\label{l:rel14}
++The functions $\eps\mapsto A_K(u_\eps)$ and $\eps\mapsto P_K(u_\eps)$ have such expansions, and
++\[
++\mathcal L\big(A_K(u_\eps)\big)=\mathcal L\big(P_K(u_\eps)\big)=\frac{20\,k}{729}\int\xi^4z^4\dd\eta .
++\]
++\end{lemma}
++
++\begin{proof}
++For $A_K(u_\eps)=a(\eps,0)$ we use \eqref{e:taylor}. As $\cos^{-3}\eps=1+\frac32S^2+\frac{15}8S^4+\dots$,
++\[
++\mathcal L\big((3-4S^2)\cos^{-3}\eps\big)=\tfrac{2048}{729},\qquad\mathcal L\big((1-4S^2)\cos^{-3}\eps\big)=\tfrac{1280}{729},\qquad\mathcal L\big(80S^4\cos^{-3}\eps\big)=\tfrac{1920}{729}.
++\]
++So $\mathcal L(A_K(u_\eps))=\frac{3k}{32}\cdot\frac{640}{2187}\int z^4(z^2+6z\eta^2+9\eta^4)\dd\eta$, and $z+3\eta^2=\xi^2$.
++
++For $P_K$ it is sufficient, by \eqref{e:pro14}, to prove that $\Theta_\eps(1,\tau)$ has an expansion with an error $O(|S|^5)$ that is uniform in $|\tau|\le\frac1{\sqrt3}$, and that $\mathcal L(\Theta_\eps(1,\tau))=\frac{160}{729}$ for all these $\tau$. By Lemma~\ref{l:law}
++\[
++\Theta_\eps(1,\tau)=\frac{90}{\sqrt2\,(b_1b_2(b_1+b_2))^3}\,I\big[(\alpha+\beta)^2j(\zeta)\big],\qquad\zeta=\sqrt3\,\tau\,\frac{2u_2+\alpha-\beta}{\alpha+\beta},
++\]
++\[
++j(\zeta)=\int_{-1}^1|c-\zeta|(1-c^2)\dd c=\tfrac12+\zeta^2-\tfrac16\zeta^4+\tfrac16(|\zeta|-1)_+^3(|\zeta|+3).
++\]
++We have $|\zeta|\le\frac{2|u_2|+|\alpha-\beta|}{\alpha+\beta}$. So if $|\zeta|>1$, then $\min(\alpha,\beta)<|u_2|$ and $|\zeta|-1\le\frac{2|u_2|}{\alpha+\beta}$. As $W\le C\alpha\beta$, it follows that $(\alpha+\beta)^2W(|\zeta|-1)_+^3(|\zeta|+3)\le C|u_2|^4$, and this function is $0$ outside a set of measure at most $C|u_2|$. So the last term of $j$ contributes only $O(|S|^5)$. The other terms lead to the integrals (note that $3u_2=b_2-b_1$)
++\begin{align*}
++I\big[(\alpha+\beta)^2\big]&=\tfrac1{1800}(b_1b_2)^3\big[10(b_1^4+b_2^4)+35b_1b_2(b_1^2+b_2^2)+49b_1^2b_2^2\big],\\
++I\big[(2u_2+\alpha-\beta)^2\big]&=\tfrac1{16200}(b_1b_2)^3\big[10(b_1^4+b_2^4)+35b_1b_2(b_1^2+b_2^2)+9b_1^2b_2^2\big],\\
++I\big[(2u_2+\alpha-\beta)^4(\alpha+\beta)^{-2}\big]&=\tfrac1{48600}(b_1b_2)^3\big[190(b_1^4+b_2^4)-535b_1b_2(b_1^2+b_2^2)+771b_1^2b_2^2\big].
++\end{align*}
++With \eqref{e:bS} we obtain $\Theta_\eps(1,\tau)=f(\tau)+f_2(\tau)S^2+f_4(\tau)S^4+O(|S|^5)$, where
++\[
++f_2(\tau)=\frac{-7+342\tau^2-483\tau^4}{1280},\qquad f_4(\tau)=\frac{53-1218\tau^2-18743\tau^4}{5120}.
++\]
++In $f-\frac{260}{729}f_2+\frac8{243}f_4$ the coefficients of $\tau^2$ and $\tau^4$ are $0$, and the constant term is $\frac{160}{729}$.
++\end{proof}
++
++\subsection{The maximal sections near \texorpdfstring{$q$}{q}}
++Let
++\[
++Z=\int z^5\dd\eta>0,\qquad h=\frac1Z\int\eta z^5\dd\eta,\qquad J=\int z^4\big[(2\eta-h)^4-16\eta^4\big]\dd\eta .
++\]
++
++\begin{lemma}\label{l:max14}
++We have $M_K(q)=A_K(q)$ and, as $\eps\to0$,
++\[
++M_K(u_\eps)-A_K(u_\eps)=\frac{3k}{32\cos^3\eps}\big(2h^2Z\,S^2+5J\,S^4\big)+O(|\eps|^5).
++\]
++\end{lemma}
++
++\begin{proof}
++As $-q\in Gq$, the function $a(0,\cdot)$ is even. By the Brunn--Minkowski theorem $a(0,\cdot)^{1/13}$ is concave on its support, and $a(0,t)=a(0,0)-\frac{3k}{16}Zt^2+O(t^4)$ by \eqref{e:taylor}. So $0$ is the only maximum point of $a(0,\cdot)$. Hence $M_K(q)=A_K(q)$, and the maximum points $t_\eps$ of $a(\eps,\cdot)$ tend to $0$ as $\eps\to0$. By \eqref{e:taylor}
++\[
++\frac{32\cos^3\eps}{3k}\big(a(\eps,t)-a(\eps,0)\big)=-2Zt^2-4hZtS+5\int z^4\big[(t+2\eta S)^4-16\eta^4S^4\big]\dd\eta+O\big((|\eps|+|t|)^5\big).
++\]
++For $t=t_\eps$ the left side is nonnegative, so $|t_\eps|\le C|\eps|$. We put $t=\tau S$ with bounded $\tau$. Then the right side is
++\[
++S^2\big[2h^2Z-2Z(\tau+h)^2\big]+5S^4\int z^4\big[(\tau+2\eta)^4-16\eta^4\big]\dd\eta+O(|S|^5).
++\]
++The integral is $J+O(|\tau+h|)$, and $-2ZS^2(\tau+h)^2+CS^4|\tau+h|\le C'S^6$. So the maximum over $\tau$ is at most $2h^2ZS^2+5JS^4+O(|S|^5)$, and $\tau=-h$ gives the same lower bound.
++\end{proof}
++
++\subsection{End of the proof}
++
++\begin{proof}[Proof of Theorem \ref{t:far} for $\R^{14}$]
++Let $P_K-M_K$ be equal to a constant $c_0$ in a neighbourhood of $Gq=\{u\in\bS^{13}:\tr u^3=0\}$. By Lemma~\ref{l:max14} $c_0=(P_K-A_K)(q)$, and $P_K(u_\eps)-A_K(u_\eps)=c_0+\big(M_K(u_\eps)-A_K(u_\eps)\big)$ for small $|\eps|$. We apply $\mathcal L$. By Lemma~\ref{l:rel14} the left side gives $0$. So by Lemma~\ref{l:max14}
++\begin{equation}\label{e:B}
++(P_K-A_K)(q)=\frac{3k}{32}\Big[\frac{260}{729}\cdot2h^2Z-\frac8{243}\big(3h^2Z+5J\big)\Big]=\frac k{972}\,\mathcal B,\qquad\mathcal B=56\,h^2Z-15J .
++\end{equation}
++
++\emph{Step 1: another form of $\mathcal B$.} If $\phi$ is a Lipschitz function on $[\eta_-,\eta_+]$, then the integral of $(z^5\phi)'$ is $0$. As $z'=2\omega-8\eta$, this gives
++\begin{equation}\label{e:parts}
++\int z^4\eta\,\phi\dd\eta=\frac14\int z^4\omega\,\phi\dd\eta+\frac1{40}\int z^5\phi'\dd\eta .
++\end{equation}
++For $\phi=z$ we get $hZ=\frac14\int z^5\omega\dd\eta$, and for $\phi=\eta^2$ we get $\int z^4\eta^3\dd\eta=\frac14\int z^4\omega\eta^2\dd\eta+\frac1{20}hZ$. Since $16\eta^4-(2\eta-h)^4=32h\eta^3-h^2\big[(h-4\eta)^2+8\eta^2\big]$,
++\begin{equation}\label{e:B2}
++\mathcal B=80\,h^2Z+120\,h\int z^4\omega\eta^2\dd\eta-15\,h^2\int z^4\big[(h-4\eta)^2+8\eta^2\big]\dd\eta .
++\end{equation}
++
++\emph{Step 2: a moment inequality.} We claim that
++\begin{equation}\label{e:m4}
++\int z^4\,\frac{\eta^4}{\xi^2}\dd\eta\le\frac1{64}\,Z .
++\end{equation}
++Let $\sigma=\frac\eta\xi$ and $R_j=\int\xi^2z^4|\sigma|^j\dd\eta$. Then $Z=R_0-3R_2$, and the left side of \eqref{e:m4} is $R_4$. The integrals of $(z^5\eta)'$ and $(z^5\eta^3\xi^{-2})'$ are $0$. With $z'=2\xi\xi'-6\eta$ this gives
++\[
++33R_2=R_0+10\int\xi^2z^4\xi'\sigma\dd\eta,\qquad39R_4=3R_2+\int\xi^2z^4\xi'(8\sigma^3+6\sigma^5)\dd\eta .
++\]
++Since $|\xi'|\le\frac1{\sqrt3}$ and $|\sigma|\le\frac1{\sqrt3}$, the Cauchy--Schwarz inequality implies
++\[
++33R_2\le R_0+\tfrac{10}{\sqrt3}(R_0R_2)^{1/2},\qquad37R_4\le3R_2+\tfrac8{\sqrt3}(R_2R_4)^{1/2}.
++\]
++From these quadratic inequalities for $(R_2/R_0)^{1/2}$ and $(R_4/R_2)^{1/2}$ we get $R_2\le\frac2{25}R_0$ and $R_4\le\frac17R_2$. Hence $Z\ge\frac{19}{25}R_0$ and $R_4\le\frac2{175}R_0\le\frac2{133}Z$.
++
++\emph{Step 3: conclusion.} Let $D=\int\xi^2z^4\omega^2\dd\eta$. As $z\le\xi^2$, the Cauchy--Schwarz inequality and \eqref{e:m4} give
++\begin{gather*}
++4|h|Z=\Big|\int z^5\omega\dd\eta\Big|\le D^{1/2}\Big(\int\frac{z^6}{\xi^2}\dd\eta\Big)^{1/2}\le(DZ)^{1/2},\\
++\Big|\int z^4\omega\eta^2\dd\eta\Big|\le D^{1/2}\Big(\int z^4\,\frac{\eta^4}{\xi^2}\dd\eta\Big)^{1/2}\le\frac18(DZ)^{1/2}.
++\end{gather*}
++So $h^2Z\le\frac D{16}$. The last term of \eqref{e:B2} is not positive, and therefore $\mathcal B\le5D+120\cdot\frac14\cdot\frac18D=\frac{35}4D$. By Lemma~\ref{l:diff14} and \eqref{e:B}
++\[
++\frac{3k}{320}\,D\le(P_K-A_K)(q)=\frac k{972}\,\mathcal B\le\frac{35\,k}{3888}\,D .
++\]
++As $\frac{35}{3888}<\frac3{320}$, we have $D=0$. So $\omega=0$ almost everywhere, and $K$ is a ball.
++\end{proof}
++
++By the proof of Theorem~\ref{t:coh} an invariant body under a group $\Gamma\subset O(14)$ with an orbit of codimension at most one is, up to an isometry, $Sp(3)$-invariant if it is not covered by the cases of even $g$ and of $g=1$. So the condition of closeness in Theorem~\ref{t:coh}(b) is not needed for $d=14$.
++
++\section{Proof of Theorem \ref{t:far} in dimension 26}\label{s:far26}
++
++Let $\FF=\OO$, that is, $m=8$, $n=25$, $E=\R^{26}$ and $G=F_4$. We use the notation of Section~\ref{s:far}. In \eqref{e:weyl4} the factor $\Pi^4$ is replaced by $\Pi^8$, with another constant $k>0$, and \eqref{e:graph}, \eqref{e:omega} hold without changes. The proof has the same structure as in dimension $14$, but the polynomials are longer. They were computed in exact rational arithmetic, and the inequalities between rational numbers in this section were checked in the same way; the program \texttt{r26.py} is an ancillary file.
++
++\subsection{The sections near \texorpdfstring{$q$}{q}}
++
++\begin{lemma}\label{l:law8}
++Let $x\in\cD$, and let $g\in G$ be random with the law $dg$. Then $\ip u{g\cdot x}$ has the same law as \eqref{e:law}, where now $(\alpha,\beta)\in R$ has the density $184800\,(\alpha+\beta)\,W(\alpha,\beta)^3\,(b_1b_2(b_1+b_2))^{-7}$, and $c$ is independent of $(\alpha,\beta)$ and has the density $\frac{35}{32}(1-c^2)^3$.
++\end{lemma}
++
++\begin{proof}
++We use three facts on the algebra of Hermitian $3\times3$ matrices over $\OO$. Let $e_1,e_2,e_3$ be the diagonal matrices with one entry $1$ and two entries $0$. (i) The map $X^\#=X^2-\tr(X)X+\frac12(\tr(X)^2-\tr(X^2))\,\id$ commutes with $G$. We have $\diag(u_1,u_2,u_3)^\#=\diag(u_2u_3,u_1u_3,u_1u_2)$ and $(X^\#)_{22}=X_{11}X_{33}-|X_{13}|^2$. (ii) The stabilizer of $e_2$ in $G$ is isomorphic to $Spin(9)$, and it acts on the vectors $\big(\frac{X_{11}-X_{33}}2,X_{13}\big)\in\R\times\OO=\R^9$ as the group $SO(9)$ \cite[Theorem~2.7.4]{Yok09}. (iii) The numbers $w_j=\ip{g\cdot e_2}{e_j}$ have the joint density $\frac{11!}{(3!)^3}(w_1w_2w_3)^3$ on the simplex. Indeed, there is an invariant measure on the cone $\{\rho\,g\cdot e_2:\rho>0,\,g\in G\}$ with the Laplace transform $y\mapsto\det(y)^{-4}$ (a Riesz measure, see \cite[Chapter~VII]{FK94}). For diagonal $y$ this is $\prod_jy_j^{-4}$. So the numbers $\rho w_1,\rho w_2,\rho w_3$ are independent and have Gamma laws with the parameter $4$ if we multiply this measure by $e^{-\tr}$. This law is known, see \cite{Saw97}.
++
++Let $X=g^{-1}\cdot u$. We define $\mu_1\ge\mu_2$ by $\mu_1+\mu_2=X_{11}+X_{33}$ and $\mu_1\mu_2=X_{11}X_{33}-|X_{13}|^2$. By (i) $\mu_1+\mu_2=-X_{22}=-\sum_jw_ju_j$ and $\mu_1\mu_2=\ip{X^\#}{e_2}=\ip{u^\#}{g\cdot e_2}=w_1u_2u_3+w_2u_1u_3+w_3u_1u_2$. So $\mu_1,\mu_2$ are the zeros of $\sum_jw_j\prod_{i\ne j}(\mu-u_i)$, and the law of $(\alpha,\beta)$ follows from (iii) as in the proof of Lemma~\ref{l:law}. By (ii), for given $\mu_1,\mu_2$ the vector $\big(\frac{X_{11}-X_{33}}2,X_{13}\big)$ is uniformly distributed on the sphere of radius $\frac{\mu_1-\mu_2}2$ in $\R^9$. So $X_{11}-X_{33}=(\mu_1-\mu_2)\,c$, where $c$ has the density $\frac{35}{32}(1-c^2)^3$.
++\end{proof}
++
++As in Lemma~\ref{l:sec14} we obtain for interior points $t$, with the same numbers $T$ and $\gamma$ and a constant $C_1$,
++\begin{equation}\label{e:sec26}
++a_u(t)=\frac{C_1k}{(b_1b_2(b_1+b_2))^7}\int\int_0^{z/2}p^8\int_0^{b_1}\int_0^{b_2}W^3\,(p-\gamma)_+^3\dd\beta\dd\alpha\dd p\dd\eta .
++\end{equation}
++Let $S=\sin\eps$, $U=\frac{5k}{32768}$ and
++\begin{equation}\label{e:SJ}
++\mathcal S=\int\big(421z^{11}+\tfrac{11286}5z^{10}\eta^2+3168z^9\eta^4\big)\dd\eta,\qquad\mathcal I=\int\eta\big(386z^{11}+\tfrac{8712}5z^{10}\eta^2+2112z^9\eta^4\big)\dd\eta .
++\end{equation}
++
++\begin{lemma}\label{l:psi}
++For $|\eps|+|t|\to0$ the function $a(\eps,t)$ is equal to a polynomial in $S$ and $t$ of degree $8$ up to an error $O((|\eps|+|t|)^9)$. The coefficients are integrals of polynomials in $z$ and $\eta$ over $(\eta_-,\eta_+)$. For bounded $\tau$
++\begin{equation}\label{e:psi26}
++a(\eps,\tau S)-a(\eps,0)=U\sum_{k=1}^4\psi_k(\tau)S^{2k}+O(|S|^9)
++\end{equation}
++with $\psi_1(\tau)=-\mathcal S\tau^2-\mathcal I\tau$ and
++\begin{align*}
++\psi_2(\tau)=\int\Big[&\tfrac92z^{11}(34\eta\tau-35\tau^2)+\tfrac{33}5z^{10}(1892\eta^3\tau+1995\eta^2\tau^2+1280\eta\tau^3+364\tau^4)\\
++&+176z^9(86\eta^5\tau+105\eta^4\tau^2+80\eta^3\tau^3+28\eta^2\tau^4)\Big]\dd\eta,\\
++\psi_3(\tau)=\int\Big[&\tfrac{105}8z^{11}(50\eta\tau+13\tau^2)+\tfrac{33}4z^{10}(1204\eta^3\tau+1407\eta^2\tau^2+1024\eta\tau^3+392\tau^4)\\
++&-\tfrac{44}3z^9(33390\eta^5\tau+48405\eta^4\tau^2+38240\eta^3\tau^3+17640\eta^2\tau^4+4704\eta\tau^5+560\tau^6)\Big]\dd\eta,\\
++\psi_4(\tau)=\int\Big[&\tfrac{35}{16}z^{11}(358\eta\tau+167\tau^2)-\tfrac{231}8z^{10}(820\eta^3\tau+759\eta^2\tau^2+256\eta\tau^3-28\tau^4)\\
++&-\tfrac{154}3z^9(34770\eta^5\tau+50115\eta^4\tau^2+39440\eta^3\tau^3+18060\eta^2\tau^4+4704\eta\tau^5+560\tau^6)\\
++&+18480z^8\big((\tau+2\eta)^8-(2\eta)^8\big)\Big]\dd\eta .
++\end{align*}
++\end{lemma}
++
++\begin{proof}
++We write $(p-\gamma)_+^3=(p-\gamma)^3+(\gamma-p)_+^3$. The first part of \eqref{e:sec26} contains the integrals of $W^3(\alpha-\beta)^i(\alpha\beta)^j(\alpha+\beta)^{-2l}$ over $R$ with $i+j\le l\le3$. They are products of $(b_1b_2)^7$ and polynomials in $b_1,b_2$; for example, the integral of $W^3(\alpha+\beta)^{-6}$ is $\frac1{560}(b_1b_2)^7$. With \eqref{e:bS} the first part is the product of $\cos^{-7}\eps$ and a polynomial in $S$ and $t$. For the second part we use the triangles from the proof of Lemma~\ref{l:taylor}. The integral of $(\alpha\beta)^3$ over the triangle $\{\gamma>p'\}$ is $\frac{3!\,3!}{8!}\big(\frac{T^2}{p'}\big)^4$. So
++\[
++\int_0^\infty\int_0^\infty(\alpha\beta)^3(\gamma-p)_+^3\dd\alpha\dd\beta=\int_p^\infty3(p'-p)^2\,\frac{T^8}{1120\,p'^4}\dd p'=\frac{T^8}{1120\,p},
++\]
++and as in that proof
++\[
++\int_0^{z/2}p^8\int_0^{b_1}\int_0^{b_2}W^3(\gamma-p)_+^3\dd\beta\dd\alpha\dd p=(b_1b_2)^6\,\frac{z^8T^8}{2293760}+O(|T|^9).
++\]
++This gives the term with $z^8$ in $\psi_4$, and $(1-S^2)^{-7/2}=1+\frac72S^2+\dots$ gives the others.
++\end{proof}
++
++\begin{lemma}\label{l:max26}
++Let $\tau_0=-\frac{\mathcal I}{2\mathcal S}$ and $\tau_1=\frac{\psi_2'(\tau_0)}{2\mathcal S}$. Then $M_K(q)=A_K(q)$ and $M_K(u_\eps)-A_K(u_\eps)=U\sum_{k=1}^4N_kS^{2k}+O(|\eps|^9)$ with
++\[
++N_1=\psi_1(\tau_0),\quad N_2=\psi_2(\tau_0),\quad N_3=\psi_3(\tau_0)+\mathcal S\tau_1^2,\quad N_4=\psi_4(\tau_0)+\psi_3'(\tau_0)\tau_1+\tfrac12\psi_2''(\tau_0)\tau_1^2 .
++\]
++\end{lemma}
++
++\begin{proof}
++By Lemma~\ref{l:psi} $a(\eps,t)-a(\eps,0)\le-\frac U2\mathcal St^2+C(|\eps t|+|\eps|^9)$ for small $|\eps|$ and $|t|$. As in the proof of Lemma~\ref{l:max14} it follows that $M_K(q)=A_K(q)$ and that the maximum points $t_\eps$ of $a(\eps,\cdot)$ satisfy $|t_\eps|\le C|\eps|$. Let $t=\tau S$ and $\tau=\tau_0+S^2\delta$. Since $\psi_1(\tau)=\psi_1(\tau_0)-\mathcal S(\tau-\tau_0)^2$, the maximum is attained for bounded $\delta$. For bounded $\delta$ the sum in \eqref{e:psi26} is
++\[
++\psi_1(\tau_0)S^2+\psi_2(\tau_0)S^4+\big[\psi_3(\tau_0)+\psi_2'(\tau_0)\delta-\mathcal S\delta^2\big]S^6+\big[\psi_4(\tau_0)+\psi_3'(\tau_0)\delta+\tfrac12\psi_2''(\tau_0)\delta^2\big]S^8+O(S^{10}).
++\]
++The bracket at $S^6$ is $\psi_3(\tau_0)+\mathcal S\tau_1^2-\mathcal S(\delta-\tau_1)^2$. So the maximum is attained for $\delta=\tau_1+O(S^2)$, and an error $O(S^2)$ of $\delta$ changes the sum only by $O(S^{10})$.
++\end{proof}
++
++\subsection{The linear relation}
++By (C1) even functions of $F$ are even functions of $S$ on the curve $u_\eps$, and $F(u_\eps)^2=S^2(3-4S^2)^2$. The functional $\ell_8$ of \eqref{e:ell} has the values $1,-8,16,-\frac{64}5,\frac{128}{35}$ on the functions $F^{2k}$, $k=0,\dots,4$, and the value $0$ on higher powers. For functions with an expansion $w(\eps)=\sum_{k=0}^4w_{2k}S^{2k}+o(S^8)$ we put
++\[
++\ell_8(w)=w_0-\sum_{k=1}^4L_kw_{2k},\qquad L_1=\tfrac{1118104}{2066715},\quad L_2=-\tfrac{27952}{229635},\quad L_3=\tfrac{3008}{229635},\quad L_4=-\tfrac{128}{229635}.
++\]
++If $w$ is of class $C^8$ as a function of $s=F$ near $s=0$, then this is the number of \eqref{e:ell}.
++
++\begin{lemma}\label{l:rel26}
++For every invariant convex body $K\subset\R^{26}$ the functions $A_K(u_\eps)$ and $P_K(u_\eps)$ have such expansions, and $\ell_8(P_K-A_K)=0$.
++\end{lemma}
++
++\begin{proof}
++Both functions are even in $\eps$, because $-u_\eps\in Gu_{-\eps}$. For $A_K(u_\eps)=a(\eps,0)$ the expansion is contained in Lemma~\ref{l:psi}. For $P_K$ let $\Theta_\eps(x)=\int_G|\ip{u_\eps}{g\cdot x}|\dd g$. By Lemma~\ref{l:law8}, with $\zeta$ as in the proof of Lemma~\ref{l:rel14} and with a constant $C_2$,
++\[
++\Theta_\eps(1,\tau)=\frac{C_2}{(b_1b_2(b_1+b_2))^7}\int_0^{b_1}\int_0^{b_2}(\alpha+\beta)^2W^3j(\zeta)\dd\beta\dd\alpha,
++\]
++\[
++j(\zeta)=\int_{-1}^1|c-\zeta|(1-c^2)^3\dd c=\tfrac14+\zeta^2-\tfrac12\zeta^4+\tfrac15\zeta^6-\tfrac1{28}\zeta^8+j_1(\zeta),
++\]
++where $j_1=0$ for $|\zeta|\le1$, and $0\le j_1(\zeta)\le C|\zeta|^3(|\zeta|-1)^5$ for $|\zeta|>1$ because $j_1''=2(\zeta^2-1)^3$. As in the proof of Lemma~\ref{l:rel14}, $(\alpha+\beta)^2W^3j_1(\zeta)\le C|u_2|^8$, and this function is $0$ outside a set of measure at most $C|u_2|$. So $j_1$ contributes $O(|S|^9)$, uniformly in $\tau$. The other terms are smooth functions of $S$ and polynomials in $\tau$. So $\Theta_\eps=\sum_{j=0}^8\Theta_{(j)}S^j+O(|S|^9)$ uniformly on $\bS^{25}$ with continuous invariant functions $\Theta_{(j)}$, and $P_K(u_\eps)=\frac12\int\Theta_\eps\dd S_K$ has an expansion with the coefficients $\frac12\int\Theta_{(j)}\dd S_K$.
++
++The coefficients of both expansions are continuous functions of $K$ in the Hausdorff metric: for $P_K$ because $S_K$ depends on $K$ weakly continuously, and for $A_K$ because $\xi(\eta)$ does. The invariant bodies with a $C^\infty$ boundary of positive curvature are dense in the set of all invariant bodies. For them $\ell_8(P_K-A_K)=0$ by Proposition~\ref{p:bodies}(c). So the relation holds for all $K$.
++\end{proof}
++
++\subsection{The projection in the direction \texorpdfstring{$q$}{q}}
++Let $r=\frac{\eta^2}z$ and
++\[
++\cE=\int\frac{\xi^6z^8\omega^2}{1+r}\dd\eta .
++\]
++
++\begin{lemma}\label{l:diff26}
++$(P_K-A_K)(q)\ge14\,U\cE$.
++\end{lemma}
++
++\begin{proof}
++As in the proof of Lemma~\ref{l:diff14}, now with Lemma~\ref{l:law8}, $\Theta(\xi,\eta)=\frac5{2048}\,\xi\,\varphi(\eta/\xi)$ in $\cD$ with
++\[
++\varphi(v)=\tfrac1{528}\big(34171+16836v^2-3558v^4+1044v^6-189v^8\big).
++\]
++The formula \eqref{e:diff14} is true in $\R^{26}$, too. Since $\Pi^8=\frac1{16}\xi^8z^8$ on $\partial'\Omega$, it gives, with $\sigma=\frac\eta\xi$ and $\tau=-\xi'$,
++\[
++(P_K-A_K)(q)=\frac U2\int\xi^6z^8\omega^2B\dd\eta,\qquad B=\frac{\varphi(\tau)-\varphi(\sigma)-\varphi'(\sigma)(\tau-\sigma)}{(\tau-\sigma)^2}=\int_0^1(1-\vartheta)\,\varphi''\big(\sigma+\vartheta(\tau-\sigma)\big)\dd\vartheta .
++\]
++For $v^2\le\frac13$ we have $\varphi''(v)=\frac1{22}(1403-1779v^2+1305v^4-441v^6)\ge\frac1{22}(1403-1779v^2)$. Since $|\sigma|,|\tau|\le\frac1{\sqrt3}$,
++\[
++B\ge\tfrac{1403}{44}-\tfrac{1779}{264}\big(\tau^2+2\tau\sigma+3\sigma^2\big)\ge\tfrac{1403}{44}-\tfrac{1779}{264}\Big(\tfrac13+\tfrac{2|\sigma|}{\sqrt3}+3\sigma^2\Big).
++\]
++As $\xi^2=z(1+3r)$, we have $\sigma^2=\frac r{1+3r}$ and $\frac1{1+r}=\frac{1-3\sigma^2}{1-2\sigma^2}$. The product of $1-2\sigma^2$ and the difference of the last lower bound and $\frac{28}{1+r}$ is a polynomial of degree $4$ in $|\sigma|$; it is positive at $0$ and has no zero in $[0,\frac1{\sqrt3}]$. So $B\ge\frac{28}{1+r}$.
++\end{proof}
++
++\subsection{The main term}
++For a polynomial $p$ let
++\[
++\|p\|^2=\int\frac{p(r)^2(1+r)}{(1+3r)^3}\,z^{11}\dd\eta .
++\]
++As $\xi^6=z^3(1+3r)^3$, the Cauchy--Schwarz inequality gives
++\begin{equation}\label{e:CS26}
++\Big|\int\omega\,z^{11}p(r)\dd\eta\Big|\le\|p\|\,\cE^{1/2}.
++\end{equation}
++Since $z(\eta_\pm)=0$ and $z'=2\omega-8\eta$, integration by parts gives for $i,j\ge0$
++\begin{equation}\label{e:parts26}
++\int z^j\eta^{i+1}\dd\eta=\frac14\int z^j\eta^i\omega\dd\eta+\frac i{8(j+1)}\int z^{j+1}\eta^{i-1}\dd\eta .
++\end{equation}
++By repeated application every integral of an odd power of $\eta$ becomes an integral as in \eqref{e:CS26}. In particular $\mathcal I=\int\omega z^{11}p_1(r)\dd\eta$ with $p_1(r)=107+462r+528r^2$.
++
++Let $H=\sum_{k=1}^4L_k\psi_k$. All its coefficients have the same sign:
++\begin{equation}\label{e:H}
++\begin{aligned}
++H(\tau)=&-\tfrac{32768}{2066715}\int z^{11}(13831\eta\tau+13028\tau^2)\dd\eta-\tfrac{720896}{1148175}\int z^{10}(3694\eta^3\tau+4236\eta^2\tau^2+1455\eta\tau^3+399\tau^4)\dd\eta\\
++&-\tfrac{360448}{688905}\int z^9(16064\eta^5\tau+22608\eta^4\tau^2+15160\eta^3\tau^3+6636\eta^2\tau^4+1470\eta\tau^5+175\tau^6)\dd\eta\\
++&-\tfrac{22528}{2187}\int z^8\big[(\tau+2\eta)^8-(2\eta)^8\big]\dd\eta .
++\end{aligned}
++\end{equation}
++Let $\kp=\frac{32768\cdot13028}{2066715\cdot421}=0.4906\ldots$ By convexity $(\tau+2\eta)^8-(2\eta)^8\ge1024\eta^7\tau$, and for all real $\tau$ and $\eta$
++\begin{gather*}
++\tfrac{720896}{1148175}(4236\eta^2+1455\eta\tau+399\tau^2)\ge\tfrac{11286}5\,\kp\,\eta^2,\\
++\tfrac{360448}{688905}(22608\eta^4+15160\eta^3\tau+6636\eta^2\tau^2+1470\eta\tau^3+175\tau^4)\ge3168\,\kp\,\eta^4 .
++\end{gather*}
++Hence $H(\tau)\le-\tau\mathcal H-\kp\mathcal S\tau^2$, where $-\tau\mathcal H$ is the part of $H$ that is linear in $\tau$. For $\tau=\tau_0=-\frac{\mathcal I}{2\mathcal S}$ we get, by \eqref{e:parts26},
++\begin{equation}\label{e:Htau}
++H(\tau_0)\le\frac{\mathcal I}{2\mathcal S}\Big(\mathcal H-\frac\kp2\,\mathcal I\Big)=\frac1{2\mathcal S}\int\omega z^{11}p_1(r)\dd\eta\int\omega z^{11}p_2(r)\dd\eta ,
++\end{equation}
++where $p_2$ is a polynomial with positive coefficients, $p_2(r)\le44.39+582.6\,r+2191.5\,r^2+2637.1\,r^3$ for $r\ge0$.
++
++\subsection{Moments}
++Let $M_j=\int z^{11-j}\eta^{2j}\dd\eta$ and $z_*=\max z$. So $\mathcal S=421M_0+\frac{11286}5M_1+3168M_2$.
++
++\begin{lemma}\label{l:mom}
++(a) $\int z^j\eta^{2i+2}\dd\eta\le\frac27\big(\frac{2i+1}{j+1}+\frac16\big)\int z^{j+1}\eta^{2i}\dd\eta$ for $i,j\ge0$. In particular $M_1\le\frac{17}{231}M_0$, $M_2\le\frac2{15}M_1$, $M_3\le\frac{13}{63}M_2$, $M_4\le\frac{25}{84}M_3$ and $\int z^9\eta^2\dd\eta\le\frac8{105}\int z^{10}\dd\eta$.
++
++(b) $(2j+1)\,z_*\int z^j\dd\eta\le(2j+3)\int z^{j+1}\dd\eta$ for $j\ge1$.\qquad(c) $\tau_0^2\le\frac1{40}z_*$.
++\end{lemma}
++
++\begin{proof}
++(a) As $|\xi'|\le\frac1{\sqrt3}$ and $\big(\frac z{12}+\frac54\eta^2\big)^2-\frac13\eta^2(z+3\eta^2)=\big(\frac z{12}-\frac34\eta^2\big)^2$, we have $\eta\xi\xi'\le\frac z{12}+\frac54\eta^2$. Hence $-z'\eta=6\eta^2-2\eta\xi\xi'\ge\frac72\eta^2-\frac z6$. The claim follows from $(2i+1)\int z^{j+1}\eta^{2i}\dd\eta=-(j+1)\int z^jz'\eta^{2i+1}\dd\eta$.
++
++(b) The curve $\partial'\Omega$ is a part of the boundary of the convex set $K_\Sigma$, so $\xi(\eta)$ is concave, and $z=(\xi-\sqrt3\eta)(\xi+\sqrt3\eta)$ is a product of two nonnegative concave functions. So $\sqrt z$ is concave. Therefore the length $\theta(s)$ of the interval $\{\sqrt z>s\}$ is a concave nonincreasing function on $[0,s_*)$, $s_*=\sqrt{z_*}$. Let $f(s)=s^{2j+1}(s^2-s_*^2)$. Then $f\le0$ on $[0,s_*]$, $f(0)=f'(0)=f(s_*)=0$, $f'(s_*)>0$, and by two integrations by parts
++\[
++(2j+3)\int z^{j+1}\dd\eta-(2j+1)\,z_*\int z^j\dd\eta=\int_0^{s_*}f''(s)\,\theta(s)\dd s=f'(s_*)\,\theta(s_*-)+\int_{(0,s_*)}f\dd\theta'\ge0 .
++\]
++
++(c) By \eqref{e:SJ} $\mathcal S=\int\rho\dd\eta$ and $|\mathcal I|\le\int|\eta|\rho\dd\eta$, where $\rho$ is the integrand of $\mathcal S$. So $4\tau_0^2=\mathcal I^2/\mathcal S^2\le\frac1{\mathcal S}\int\eta^2\rho\dd\eta\le\frac{z_*}{\mathcal S}\big(421M_1+\frac{11286}5M_2+3168M_3\big)$, and by (a) this is at most $\frac1{10}z_*$.
++\end{proof}
++
++By \eqref{e:parts26} the parts of $\psi_2'(\tau)$ and $\psi_3'(\tau)$ that do not depend on $\tau$ are $\int\omega z^{11}p_3(r)\dd\eta$ and $\int\omega z^{11}p_4(r)\dd\eta$ with
++\[
++p_3(r)=\tfrac{227}2+3311r+3784r^2,\qquad p_4(r)=\tfrac{651}8-\tfrac{14553}4r-122430r^2 .
++\]
++
++\begin{lemma}\label{l:list}
++We have
++\begin{gather}
++\|p_1\|^2\le27.2\,\mathcal S,\qquad0.4\,\|p_1\|^2+0.625\,\|p_2\|^2\le16\,\mathcal S,\qquad\|p_3\|^2\le185\,\mathcal S,\qquad\|p_4\|^2\le5900\,\mathcal S,\label{e:list1}\\
++|\psi_2'(\tau_0)|\le\|p_3\|\,\cE^{1/2}+6\,\mathcal S|\tau_0|,\qquad|\psi_2''(\tau_0)|\le10\,\mathcal S,\qquad|\psi_3'(\tau_0)|\le\|p_4\|\,\cE^{1/2}+44\,\mathcal S|\tau_0| .\label{e:list2}
++\end{gather}
++\end{lemma}
++
++\begin{proof}
++If $h_0,\dots,h_4\ge0$ and all coefficients of $(1+3r)^3\sum_jh_jr^j-p(r)^2(1+r)$ are nonnegative, then $\|p\|^2\le\sum_jh_jM_j$. For the four inequalities in \eqref{e:list1} we take for $\sum_jh_jr^j$ the polynomials
++\begin{gather*}
++27.2\,\big(421+\tfrac{11286}5r+3168r^2\big),\qquad5813+25390r+150810r^2+217500r^3+257600r^4,\\
++12883+1299500r+530400r^2,\qquad6622+1764500000\,r^3 ,
++\end{gather*}
++where for the second one the coefficients of $p_2$ are replaced by the upper bounds above. By Lemma~\ref{l:mom}(a) the sums $\sum_jh_jM_j$ are at most $27.2\,\mathcal S$, $16\,\mathcal S$, $185\,\mathcal S$ and $5900\,\mathcal S$.
++
++For \eqref{e:list2} we write $\psi_2'(\tau)-\psi_2'(0)=\tau\mathcal G(\tau)$,
++\[
++\mathcal G(\tau)=-315M_0+26334M_1+36960M_2+\tau\int\big(25344z^{10}\eta+42240z^9\eta^3\big)\dd\eta+\tau^2\int\big(\tfrac{48048}5z^{10}+19712z^9\eta^2\big)\dd\eta .
++\]
++At $\tau=\tau_0$ the terms with $\tau$ are estimated with the Cauchy--Schwarz inequality and Lemma~\ref{l:mom}. For example, by (c), (b) and (a) $|\tau_0|\int z^{10}|\eta|\dd\eta\le\big(\tau_0^2\int z^{10}\dd\eta\,M_1\big)^{1/2}\le\big(\frac{23}{840}\cdot\frac{17}{231}\big)^{1/2}M_0$. Altogether the terms with $\tau$ in $\mathcal G(\tau_0)$ are at most $1634M_0$, and the first inequality follows from (a). The functions $\psi_2''$ and $(\psi_3'(\tau)-\psi_3'(0))/\tau$ are treated in the same way; the corresponding terms are at most $3571M_0$ and $11735M_0$.
++\end{proof}
++
++\subsection{End of the proof}
++
++\begin{proof}[Proof of Theorem \ref{t:far} for $\R^{26}$]
++By \eqref{e:Htau}, \eqref{e:CS26} and \eqref{e:list1}
++\[
++H(\tau_0)\le\frac{\|p_1\|\,\|p_2\|}{2\mathcal S}\,\cE\le\frac{0.4\,\|p_1\|^2+0.625\,\|p_2\|^2}{2\mathcal S}\,\cE\le8\,\cE .
++\]
++Moreover $|\tau_0|=\frac{|\mathcal I|}{2\mathcal S}\le\frac12\sqrt{27.2}\,(\cE/\mathcal S)^{1/2}\le2.61\,(\cE/\mathcal S)^{1/2}$, and by \eqref{e:list2} $|\tau_1|\le\big(\frac12\sqrt{185}+3\cdot2.61\big)(\cE/\mathcal S)^{1/2}\le14.7\,(\cE/\mathcal S)^{1/2}$. So
++\begin{gather*}
++L_3\mathcal S\tau_1^2\le0.01310\cdot14.7^2\,\cE\le2.84\,\cE,\\
++|L_4|\,\big|\psi_3'(\tau_0)\tau_1+\tfrac12\psi_2''(\tau_0)\tau_1^2\big|\le0.000558\,\big[(77+44\cdot2.61)\cdot14.7+5\cdot14.7^2\big]\cE\le2.2\,\cE .
++\end{gather*}
++With Lemma~\ref{l:max26} and Lemma~\ref{l:diff26} we obtain for every invariant convex body
++\begin{equation}\label{e:final26}
++U\sum_{k=1}^4L_kN_k=U\Big[H(\tau_0)+L_3\mathcal S\tau_1^2+L_4\big(\psi_3'(\tau_0)\tau_1+\tfrac12\psi_2''(\tau_0)\tau_1^2\big)\Big]\le13.04\,U\cE\le\tfrac{13.04}{14}\,(P_K-A_K)(q).
++\end{equation}
++
++Let $P_K-M_K$ be equal to a constant $c_0$ in a neighbourhood of $Gq=\{u\in\bS^{25}:\tr u^3=0\}$. Then $c_0=(P_K-A_K)(q)$, because $M_K(q)=A_K(q)$, and $P_K(u_\eps)-A_K(u_\eps)=c_0+\big(M_K(u_\eps)-A_K(u_\eps)\big)$ for small $|\eps|$. We apply $\ell_8$. By Lemma~\ref{l:rel26} and Lemma~\ref{l:max26} $0=c_0-U\sum_kL_kN_k$. So \eqref{e:final26} says that $c_0\le\frac{13.04}{14}c_0$. As $c_0\ge0$, we get $c_0=0$, and $\cE=0$ by Lemma~\ref{l:diff26}. Hence $\omega=0$ almost everywhere, and $K$ is a ball.
++\end{proof}
++
++As in dimension $14$ it follows that the condition of closeness in Theorem~\ref{t:coh}(b) is not needed for $d=26$. For $m=1$, that is, for $d=5$, this method does not work, because the relation $\ell_1(P_K-A_K)=0$ is not local.
+ 
+ \section{Open questions}\label{s:open}
+ 
+ \begin{enumerate}
+ \item[(1)] Bonnesen's question remains open in every dimension $d\ge3$: is a convex body in $\R^d$ a ball if $M_K$ and $P_K$ are constant? This is not known for smooth bodies close to the ball either.
+ \item[(2)] The infinitesimal version is also open: is an odd function $\varphi\in C^\infty(\bS^{d-1})$ linear if the variance $V_\varphi(u)$ of $\partial_u\varphi$ on $\bS^{d-1}\cap u^\perp$ does not depend on $u$? Proposition~\ref{p:second} answers this for the functions that are invariant under one of the four groups of Section~\ref{s:cartan}.
+-\item[(3)] Theorem~\ref{t:coh} does not cover the invariant bodies in $\R^{5}$, $\R^{14}$ and $\R^{26}$ that are not close to a ball. For them we have the exact relation \eqref{e:c2c1} and the identity in Remark~\ref{r:closeness}.
++\item[(3)] The $SO(3)$-invariant bodies in $\R^5$ that are not close to a ball are not covered by our theorems. For them we have the exact relation \eqref{e:c2c1} and the identity in Remark~\ref{r:closeness}.
+ \end{enumerate}
+ 
+ \appendix
+@@ -1143,6 +1610,9 @@
+ \bibitem[FK94]{FK94}
+ J.~Faraut and A.~Kor\'anyi, \emph{Analysis on Symmetric Cones}, Oxford Math. Monogr., Oxford Univ. Press, New York, 1994.
+ 
++\bibitem[FW08]{FW08}
++P.~J. Forrester and S.~O. Warnaar, \emph{The importance of the Selberg integral}, Bull. Amer. Math. Soc. (N.S.) \textbf{45} (2008), 489--534.
++
+ \bibitem[Gar06]{Gar06}
+ R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+ 
+@@ -1188,6 +1658,9 @@
+ \bibitem[RYZ12]{RYZ12}
+ D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+ 
++\bibitem[Saw97]{Saw97}
++P. Sawyer, \emph{Spherical functions on symmetric cones}, Trans. Amer. Math. Soc. \textbf{349} (1997), 3569--3584.
++
+ \bibitem[Sch14]{Sch14}
+ R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+ 
+@@ -1197,6 +1670,9 @@
+ \bibitem[SR89]{SR89}
+ X.~Saint Raymond, \emph{A simple Nash--Moser implicit function theorem}, Enseign. Math. (2) \textbf{35} (1989), 217--226.
+ 
++\bibitem[Yok09]{Yok09}
++I. Yokota, \emph{Exceptional Lie groups}, arXiv:0902.0431.
++
+ \end{thebibliography}
+ \endgroup
+ 

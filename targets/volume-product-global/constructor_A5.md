@@ -130,3 +130,15 @@ $1+\min\{\frac1{4n(n+6)},\frac{10}{n^3}\}$. Then $K$ is an ellipsoid.} The neigh
 for the radii of curvature gives $\Delta h_K+(n-1)h_K\ge(n-1)b\,a^{(n+1)/(n-1)}$ with $a$ the normalized section function. Tested with $h_K-\min h_K$, this bounds
 $\int|\nabla h_K|^2$ by $\max|1-h_K|$ times the total mass of the defect; the latter is at most about $n\int\log(h_K/\varrho_K)$, which is bounded by $n\int|\nabla h_K|^2$.
 ```
+
+---
+
+# Errata after the audit (22 December 2026, 14:23 PT; appended by the recorder)
+
+The text above is the audited version (md5 6d53bc5bcfbf4088607c143e0be0a1df); it was not changed. The hostile audit (`audit_hostile_A5.md`) and the blind reconstruction (`blind_reconstruction_A5.md`, level 1) confirm Theorem 10 with the stated numbers.
+
+1. *(F1) Status.* Problem 8 is solved for n = 3, 4, 5 and for n ≥ n₀ (sheet N113), not only for n = 3 and n ≥ n₀. In these dimensions no closeness is needed.
+2. *(F2) Section 8, idea of the proof.* What is proved is E log(h/ρ) < 2E|∇h|² (Proposition 12 with ξ = 2), so the bound is 2n∫|∇h_K|², not n∫|∇h_K|². The bound "by max|1−h_K| times the total mass" holds up to a constant factor and small terms with a−1.
+3. *(F3) Black box.* The densities of the absolutely continuous parts of S_K and of Δh_K+(n−1)h_K: D. Hug, Adv. Math. 169 (2002), no. 1, 92–117; R. Howard, D. Hug, Mathematika 54 (2007), 15–24, Lemma 2.1. The one inequality that is needed has a short proof in `audit_hostile_A5.md`, Section 1.
+4. *Stronger form.* The blind reconstruction proves (a) with max ρ_K/min ρ_K ≤ 1+min{1/(7n), 1.6(log n)/n²} and (b) with the factor 1+min{1/(4n(n+6)), 2.65(log n)/n³}, for all n ≥ 3, by the Alexandrov–Fenchel inequality in place of (2.3).
+5. *Sheet.* The text of Section 8 was not used; the sheet outlines the proof of the blind reconstruction.

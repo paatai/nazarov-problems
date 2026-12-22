@@ -1,0 +1,24 @@
+# Curated by Paata Ivanisvili
+n=3 unchanged                            accepted
+n=3 C - 5%                               REJECTED
+n=3 B1 + 0.002                           REJECTED
+n=3 eps = 9                              REJECTED
+n=3 c' + 0.5                             REJECTED
+n=3 lambda_b = 1.3 in the first cell     REJECTED
+n=4 unchanged                            accepted
+n=4 C - 5%                               REJECTED
+n=4 m0 x 2.5                             REJECTED
+n=4 k + 0.05                             REJECTED
+n=4 empty: lambda_a - 0.05               REJECTED
+n=4 near, C - 5%                         REJECTED
+n=5 unchanged                            accepted
+n=5 C - 8%                               REJECTED
+n=5 m0 x 2.5                             REJECTED
+n=5 B1 + 0.003                           REJECTED
+n=5 near, eps = 3                        REJECTED
+n=5 empty: N_b + 0.02                    REJECTED
+n=5 A_8 - 0.1                            REJECTED
+n=5 m1 with the wrong sign               REJECTED
+n=5 negative multiplier                  REJECTED
+n=4 cell 10 removed: n = 4: NOT PROVED, gap found: True
+n=4 cell 2 removed: n = 4: NOT PROVED, gap found: True

@@ -11,7 +11,7 @@ Curated by Paata Ivanisvili
 Notation: NOTE_A4, Sections 4, 5; $\beta(\nu)$ as in (6.1); $M_*=\sqrt{\pi^2/4-1}$; $\Omega(\mu_*)$ is the set of all $(\rho,X)$ with $\mu_*\le\rho\le M_*$, $0<X\le\rho^2/\mu_*^2-1$ and, if $\rho\ge1$, also $X\le\rho^2/\beta(\rho)^2$ (ERRATA_A4, item 2; I have checked the proof of this bound and of (6.1)).
 $U$ is the exact planar upper bound: $U(\rho_0,x)=\min_{0.3\le\lambda\le4}\tilde u(\lambda;\rho_0,x)$, where $\tilde u$ is the bound of Theorem U in `PLANAR_UPPER.md` (case (a) or (b); $+\infty$ if neither applies). $\tilde u$ is continuous (the two cases agree if $\Sigma=2A$), so $U$ is continuous, and $a(S)\le U$ is proved.
 
-    10|> **Theorem Q (computer-assisted, interval arithmetic).** For each line of the table and for all $(\rho,X)\in\Omega(\mu_*)$, $\beta\in\mathbb R$, the left sides of (Q0), (Q1), (Q2), with the given certificate, this $U$ and this $L$, are at least the given numbers.
+> **Theorem Q (computer-assisted, interval arithmetic).** For each line of the table and for all $(\rho,X)\in\Omega(\mu_*)$, $\beta\in\mathbb R$, the left sides of (Q0), (Q1), (Q2), with the given certificate, this $U$ and this $L$, are at least the given numbers.
 
 | certificate (`code_Q2/`) | $\mu_*$ | $L(\rho_0)$ | (Q0) | (Q1) | (Q2) |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@ $U$ is the exact planar upper bound: $U(\rho_0,x)=\min_{0.3\le\lambda\le4}\tilde
 The tables are interpolated linearly in $\rho_0$ (constant outside their nodes). The numbers 0.0020 and 0.0002 are not the true minima: they are the levels at which a cell is accepted. $N$ decreases if $U$ increases, and here $U\le U_{\rm table}+0.01$ (`PLANAR_UPPER.md`, Proposition I). So my check of the first line does not contain the author's check with $U_{\rm table}+0.01$; but for Theorem 9 one function $U$ with (P) is enough.
 The old `certificate.txt` with the old `lower_table.txt` $-\,0.04$ also passes ($\ge0.004$), but that table is not a lower bound (ERRATA, item 1), so this has no value.
 
-    20|**Consequence.** In the last four lines $\mu_*=0.56$ is the proved a priori bound ([A2], (1.4)). So Lemma M is not needed. If Proposition 3 and Theorem 9 are correct (the hostile audit `audit_hostile_A4.md` finds them valid, with changes in the text of the approximation step), N114 follows from the single statement
+**Consequence.** In the last four lines $\mu_*=0.56$ is the proved a priori bound ([A2], (1.4)). So Lemma M is not needed. If Proposition 3 and Theorem 9 are correct (the hostile audit `audit_hostile_A4.md` finds them valid, with changes in the text of the approximation step), N114 follows from the single statement
 
 > (P-lower) $a(S)>L_{56}(\rho_0)-e$ for all $\rho_0\in[0.56,M_*]$ and all $S\in\mathcal S(\rho_0)$ with $\mu_*=0.56$; $L_{56}$ = `lower_target_56.txt`; $e=0.08$ or $e=0.10$.
 
@@ -37,7 +37,7 @@ The curve for $\mu_*=0.56$, $\rho_0=1.13$ with $a=-1.8196$ in `audit_hostile_A4.
 
 ## 2. Files and commands
 
-    30|`g++ -O3 -march=native -frounding-math -ffp-contract=off -o qcheck qcheck.cpp`; `./qcheck certificate table e mu 0 1 0.002` proves the inequalities for $L$ = table $-\,e$ with the acceptance level $0.002$ ($0.0002$ for the last line); `run_all.sh` does this for the lines of Section 1 (outputs `run_*.out`, 3–20 seconds each).
+`g++ -O3 -march=native -frounding-math -ffp-contract=off -o qcheck qcheck.cpp`; `./qcheck certificate table e mu 0 1 0.002` proves the inequalities for $L$ = table $-\,e$ with the acceptance level $0.002$ ($0.0002$ for the last line); `run_all.sh` does this for the lines of Section 1 (outputs `run_*.out`, 3–20 seconds each).
 Certificate: a line with the variable ($y=\log\rho$ or $w=\rho-1$) and the degrees, then $\mu$, $h$, $g_j$, $F$, $e$ as polynomials in this variable and in $X/(1+X)$. The numbers that count are the doubles nearest to the printed decimals.
 
 ## 3. Method
@@ -46,7 +46,7 @@ Certificate: a line with the variable ($y=\log\rho$ or $w=\rho-1$) and the degre
 
 **3.2 Interpolation.** Coordinates $y=\log\rho$, $v=\log(1+X)$. Let $f$ be a $C^2$ function on a box with sides $h_i$, and $\mathcal If$ the multilinear interpolation of its values at the corners. Then $f\ge\mathcal If-\sum_i\frac{h_i^2}8\sup(\partial_i^2f)^+$, and $\min(0,f)\ge\mathcal I(\min(0,f))-\sum_i\frac{h_i^2}8\sup(\partial_i^2f)^+$.
 We use this on the boxes ($y$-cell) × ($v$-cell) × ($\varphi$-cell) for $l$ and for $W\widehat z$; in $\varphi$ the integral of the error is at most $\frac{h^3}{12}\sup(\partial_\varphi^2)^+$. So on every cell
-    40|$$l+N(z)\ \ge\ \min_{\text{corners}}\Big(l-\tfrac1\pi\sum_k\text{trapezoidal weights}\cdot W\,(\widehat z)_-\Big)-(\text{remainder}),$$
+$$l+N(z)\ \ge\ \min_{\text{corners}}\Big(l-\tfrac1\pi\sum_k\text{trapezoidal weights}\cdot W\,(\widehat z)_-\Big)-(\text{remainder}),$$
 with a remainder from interval bounds of the second derivatives. The integrals use 256 nodes on $[0,\frac\pi2]$. If the result is below the acceptance level, the cell is divided into four.
 
 **3.3 The functions of $\psi$.** All $z_\bullet$ are sums of (function of $y$) × (basic function of $(v,\psi)$), for example $s^2/C$, $c^2W_0^j$, $\gamma_jc^2$ with $W_0=Xc^2/C^2$, $\xi^2/C^2=W_0$, $C^{-2}=1-W_0$. For the centre $v_c$ of a $v$-cell every basic function $b$ is expanded in $\delta=v-v_c$ up to $\delta^8$ at the points $\psi_k=\pi k/128$ (interval power series), and the Fourier coefficients of each order are computed by the trapezoidal rule; 48 frequencies are kept. Errors: let $|\delta|\le R$, $|\mathrm{Im}\,2\psi|\le\eta$, $\kappa=\frac{1+\cosh\eta}2$, and $E=e^{v_c+\delta}$. With $2\psi=\vartheta+i\eta'$ and $u=\cos\vartheta\cosh\eta'\in[-\cosh\eta,\cosh\eta]$,
@@ -57,7 +57,7 @@ With $(R,e^{-\eta})=(0.02,\frac12)$ this bounds aliasing and the omitted frequen
 **3.4 The function $U$.** In each box one number $\lambda$ is used, for which $\Sigma>2A$ is proved at the largest admissible slope $x^2=X\cos^2\varphi$ of the box, hence for all smaller ones. $W$ is replaced by the multilinear interpolation of the upper bounds of $\lambda\pi-2\rho\ln\Sigma(\lambda,x)-L$ at the corners, plus the interpolation error. With $t=x^2$: $\partial_t\Sigma=\frac\lambda{\sqrt{1+t}}S(\theta)$, $\theta=\frac{\lambda^2t}{1+t}$, $S(\theta)=\sum\frac{\theta^n}{(2n+1)!}$, $\partial_t^2\Sigma\le\lambda^3S'(\theta)$, and $-\partial^2(\lambda\pi-2\rho\ln\Sigma)\le2\rho\,(\partial^2\Sigma)^+/\Sigma$ in $v$ and $\varphi$, $=2\rho\ln\Sigma$ in $y$.
 $L$ is linear in $\rho_0$ between its nodes, the cells respect the nodes, and as a function of $y$ it is concave where it decreases; so its interpolation in $y$ lies below it.
 
-    50|**3.5 (Q0).** The term $(1+\mu)(\rho-1)^2/X$ is included in the interpolation, with $\partial_y^2(\rho-1)^2=2\rho(2\rho-1)$ and $\partial_v^2\frac1X=\frac{(1+X)(2+X)}{X^3}$; alternatively (near $X=0$) it is replaced by its minimum over the cell. The better one of the two bounds is taken.
+**3.5 (Q0).** The term $(1+\mu)(\rho-1)^2/X$ is included in the interpolation, with $\partial_y^2(\rho-1)^2=2\rho(2\rho-1)$ and $\partial_v^2\frac1X=\frac{(1+X)(2+X)}{X^3}$; alternatively (near $X=0$) it is replaced by its minimum over the cell. The better one of the two bounds is taken.
 
 **3.6 (Q1).** For fixed $(\rho,X)$ and every measurable set $T$ the function $l_\beta+\frac1\pi\int_TW\widehat{z_\beta}$ is $a_T+b_T\cos2\beta+c_T\sin2\beta$. The left side of (Q1) is the minimum over $T$; so between two nodes $\beta_k$ with distance $h=\frac\pi{256}$ it is at least the smaller one of the two values minus $\frac{h^2}8\cdot4\sup_T\sqrt{b_T^2+c_T^2}$.
 

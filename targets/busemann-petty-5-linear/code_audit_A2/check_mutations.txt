@@ -1,0 +1,23 @@
+# Curated by Paata Ivanisvili
+1. Changed certificates (numbers 0, 1, 2, 8, 20, 45, 80, 110, 123 of certs_n6.txt)
+   unchanged                                accepted 9, rejected by (S) 0, near the ball 0, by (P) 0
+   R larger by 8%                           accepted 2, rejected by (S) 0, near the ball 0, by (P) 7
+   r smaller by 8%                          accepted 1, rejected by (S) 0, near the ball 0, by (P) 8
+   T0 times 1.1                             accepted 3, rejected by (S) 0, near the ball 1, by (P) 5
+   T0 times 0.9                             accepted 0, rejected by (S) 9, near the ball 0, by (P) 0
+   tau times 1.25                           accepted 0, rejected by (S) 9, near the ball 0, by (P) 0
+   sign of tau                              accepted 0, rejected by (S) 9, near the ball 0, by (P) 0
+   sign of sigma                            accepted 0, rejected by (S) 9, near the ball 0, by (P) 0
+   Z times 1.3                              accepted 0, rejected by (S) 9, near the ball 0, by (P) 0
+   Z times 0.7                              accepted 3, rejected by (S) 0, near the ball 0, by (P) 6
+   no terms k_j (Proposition 2 not used)    accepted 5, rejected by (S) 0, near the ball 0, by (P) 4
+   no terms omega_j                         accepted 2, rejected by (S) 7, near the ball 0, by (P) 0
+   c-interval 3 times longer                accepted 5, rejected by (S) 0, near the ball 0, by (P) 4
+   k_j times 1.5                            accepted 5, rejected by (S) 0, near the ball 0, by (P) 4
+2. Covering with certificates removed
+   without certificate 0 c=[1.000,1.008] r=0.7858 R=1.2311: not covered
+   without certificate 1 c=[1.000,1.008] r=0.8108 R=1.2535: not covered
+   without certificate 5 c=[1.008,1.016] r=0.8389 R=1.2867: not covered
+   without certificate 60 c=[1.105,1.120] r=0.9021 R=1.4288: not covered
+   without certificate 118 c=[1.380,1.420] r=0.9459 R=1.5781: not covered
+3. sup over I of (V_sharp/V_flat)^(1/2), floating point: n=6: 1.586417; n=7: 1.655365; 

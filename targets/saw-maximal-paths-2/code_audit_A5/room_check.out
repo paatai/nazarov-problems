@@ -1,0 +1,10 @@
+passages: 127  largest number of sites: 20  number of longest passages: 4
+passages that do not start with (0,1),(0,2),(0,3) and end with (1,3),(1,2),(1,1): [((0, 1), (1, 1)), ((0, 1), (0, 2), (1, 2), (1, 1))]
+the two passages written in the text are longest passages: True
+d 2  |W_eps| [36]  bound 100  shared sites as stated for all 2 directions
+d 3  |W_eps| [76]  bound 140  shared sites as stated for all 4 directions
+d 4  |W_eps| [116]  bound 180  shared sites as stated for all 6 directions
+d 5  |W_eps| [156]  bound 220  shared sites as stated for all 8 directions
+d 6  |W_eps| [196]  bound 260  shared sites as stated for all 10 directions
+d 7  |W_eps| [236]  bound 300  shared sites as stated for all 12 directions
+d 8  |W_eps| [276]  bound 340  shared sites as stated for all 14 directions

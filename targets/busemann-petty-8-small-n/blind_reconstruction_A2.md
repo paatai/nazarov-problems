@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2: Problem 8 of Busemann and Petty in ℝ⁵
 
-Input: `blind_statements_A2.md` (md5 4cd1620964c36154a53a09f23c1eb2f3), opened 22 December 2026, 13:32 PT, and my own reconstruction of part A (`blind_reconstruction_A.md`, `code_blind_A/`). **Level 1:** the hints were not opened. First version of this report: 14:02 PT; final version: — PT.
+Input: `blind_statements_A2.md` (md5 4cd1620964c36154a53a09f23c1eb2f3), opened 22 December 2026, 13:32 PT, and my own reconstruction of part A (`blind_reconstruction_A.md`, `code_blind_A/`). **Level 1:** the hints were not opened. First version of this report: 14:01 PT; final version: 14:18 PT.
 
 ## 0. Verdicts
 
@@ -12,11 +12,11 @@ Input: `blind_statements_A2.md` (md5 4cd1620964c36154a53a09f23c1eb2f3), opened 2
 | Theorem B₅ (n = 5), with "equality only for the unit ball" | **PROVED** (with a computation in rigorous interval arithmetic) | Sections 2–8 |
 | Theorem A₅ (n = 5) | **PROVED** | Section 9, from Proposition 2 and Theorem B₅ |
 
-All proofs are complete. Theorem B₅ rests on a certificate of 464 cells, each with a few inequalities between explicit functions of one variable; they cover the whole range of (λ,N) and all values of the inradius, including the neighbourhood of the ball, and they are verified by my own program with outward rounding.
+All proofs are complete. Theorem B₅ rests on a certificate of 464 cells, each with a few inequalities between explicit functions of one variable; they cover the whole range of (λ,N) and all values of the inradius, including the neighbourhood of the ball, and they are verified by my own program with outward rounding, and once more by a second program with another method and another arithmetic.
 
 No correction of the statements is needed. The Faber–Krahn inequality, which is in the list of black boxes, is **not** used.
 
-*Route.* As for n = 4 everything is reduced to the law of the radial function ρ. Three things are different. (1) The function Γ(a,h/N^{1/5}) decreases in h, and a direction u with a large section a(u) must have a large h(u): comparison with truncated cones gives the sharp lower bound of h(u) for given a(u) and given second moment. This makes Γ at most 0.43, and negative for the largest sections. (2) Two parameters, λ = 𝔼ρ⁷/𝔼ρ⁵ and N = 𝔼ρ⁵, are fixed up to small intervals. (3) The true inradius r₀ = min ρ is a third parameter: a large r₀ improves the lower bound of the surface area, and a small r₀ puts K into a slab, which forces a definite deviation of ρ from 1. The remaining inequalities are pointwise inequalities in one variable, one for each cell of (λ,N,r₀); they are checked with rigorous rounding. A special cell contains the ball.
+*Route.* As for n = 4 everything is reduced to the law of the radial function ρ. Three things are different. (1) The function Γ(a,h/N^{1/5}) decreases in h, and a direction u with a large section a(u) must have a large h(u): comparison with truncated cones gives the sharp lower bound of h(u) for given a(u) and given second moment. This makes Γ less than 0.5, and strongly negative for the largest sections. (2) Two parameters, λ = 𝔼ρ⁷/𝔼ρ⁵ and N = 𝔼ρ⁵, are fixed up to small intervals. (3) The true inradius r₀ = min ρ is a third parameter: a large r₀ improves the lower bound of the surface area, and a small r₀ puts K into a slab, which forces a definite deviation of ρ from 1. The remaining inequalities are pointwise inequalities in one variable, one for each cell of (λ,N,r₀); they are checked with rigorous rounding. A special cell contains the ball.
 
 ---
 
@@ -100,19 +100,19 @@ Then 𝔼G_i(ρ) ≤ 0 for all i (Lemma 3 for G₅). In the following the letter
 
 *Empty cells.* If αy(x) + Σb_iG_i(x) > 0 on I for some α ∈ ℝ, then no K belongs to the cell.
 
-*Other cells.* Let N̂ = (N₁+N₂)/2. Concavity of N^{4/5} gives v ≤ N̂^{4/5} + (4/5)N̂^{−1/5}(𝔼ρ⁵ − N̂), and v ≤ v₂ := N₂^{4/5}. Suppose that there are numbers with
+*Other cells.* Let N̂ > 0 (in the certificate N̂ is (N₁+N₂)/2, rounded to 9 digits). Concavity of N^{4/5} gives v ≤ N̂^{4/5} + (4/5)N̂^{−1/5}(𝔼ρ⁵ − N̂), and v ≤ v₂ := N₂^{4/5}. Suppose that there are numbers with the following properties.
 
-(Q) Q + αy … : Q̄ + αy(x) + Σβ_iG_i(x) − Q(x) > 0 and P̄ + α'y(x) + Σβ'_iG_i(x) + Q(x) > 0 on I, [−Q̄,P̄] ⊂ [w₀−η,w₀+η];
-(Γ) δ, γ ≥ 0, α'' for which (i) and (ii) of Lemma 6 hold;
-(F) k, k₀, d, d₀, μ, b_i such that on I
+* (Q) On I: Q̄ + α₁y(x) + Σβ_iG_i(x) − Q(x) > 0 and P̄ + α₂y(x) + Σβ'_iG_i(x) + Q(x) > 0; and [−Q̄,P̄] ⊂ [w₀−η,w₀+η].
+* (Γ) φ(a) = δ + α(a−1) + γ(a−1)² with δ, γ ≥ 0 satisfies (i) and (ii) of Lemma 6.
+* (F) On I, with real k, k₀, d, d₀, μ,
 
 F(x) := 1 + 28(W−w₀)² − 28η² − 18(W−kX−k₀)² − N̂^{4/5} − (4/5)N̂^{−1/5}(x⁵−N̂) − v₂{δ + (γ/64)[y² + 3(y−dX−d₀)²]} − μy + Σb_iG_i > 0.
 
-Then no K in the cell satisfies (2.1). Indeed (Q) gives 𝔼Q ≤ Q̄ and 𝔼Q ≥ −P̄, so by Lemma 4 and (4.1) V ≥ 1 + 𝔼[28(W−w₀)² − 18(W−kX−k₀)²] − 28η²; by Lemmas 5 and 6 v𝔼Γ ≤ v₂{…}; so (2.1) would give 0 ≥ V − v − v𝔼Γ ≥ 𝔼F(ρ) > 0.
+Then no K in the cell satisfies (2.1). Indeed (Q) gives 𝔼Q ≤ Q̄ and 𝔼Q ≥ −P̄, so by Lemma 4 and (4.1) V ≥ 1 + 𝔼[28(W−w₀)² − 18(W−kX−k₀)²] − 28η²; by Lemmas 5 and 6 v𝔼Γ ≤ v₂𝔼{…}; so (2.1) would give 0 ≥ V − v − v𝔼Γ ≥ 𝔼F(ρ) > 0.
 
 ## 7. The cell of the ball
 
-Let 1 ≤ λ ≤ Λ := 1.004. *Step 1.* N < N* := 1.0016574 (a pointwise inequality as in (Q)). *Step 2.* The cell λ ∈ [1,Λ], N ∈ [1,N*], r₀ ≤ 0.72 is empty. *Step 3.* Let r₀ ≥ r_a := 0.72. The estimate Γ ≤ C(a−1)² holds with C = 5.53788765: for a ≤ b(0) because j(a) ≤ j(1) = 3 ≤ C; for a = b(c) with x = 7^{−1/2}H(c)N*^{−1/5} as in Lemma 6(i) with θ₂ = 1, checked for 0 ≤ c ≤ 1. So 𝔼Γ ≤ (C/64)𝔼[y² + 3(y−dX)²]. Next, (𝔼W)² = (𝔼Q)² ≤ Q̄𝔼Q with Q̄ = 0.000653079063, and
+Let 1 ≤ λ ≤ Λ := 1.004. *Step 1.* N < N* := 1.0016574, because N* − x⁵ + α₂y + β'₁G₃ + β'₂G₄ > 0 for all possible values x of ρ (Lemma 7 below). *Step 2.* The cell λ ∈ [1,Λ], N ∈ [1,N*], r₀ ≤ 0.72 is empty (Lemma 7). *Step 3.* Let r₀ ≥ r_a := 0.72. The estimate Γ ≤ C(a−1)² holds with C = 5.53788765: for a ≤ b(0) because j(a) ≤ j(1) = 3 ≤ C; for a = b(c) with x = 7^{−1/2}H(c)N*^{−1/5} as in Lemma 6(i) with θ₂ = 1, checked for 0 ≤ c ≤ 1. So 𝔼Γ ≤ (C/64)𝔼[y² + 3(y−dX)²]. Next, (𝔼W)² = (𝔼Q)² ≤ Q̄𝔼Q with Q̄ = 0.000653079063, and
 
 v − 1 ≤ (4/5)𝔼(ρ⁵−1) = 𝔼[(4/5)(ρ⁵−1) − (ρ⁴−1)] = 𝔼[(ρ−1)²((4/5)ρ³+(3/5)ρ²+(2/5)ρ+1/5)].
 
@@ -124,16 +124,16 @@ F₁ ≥ 0.1 on [r_a,(3Λ)^{1/2}] with k = 0.0131117681, d = 0.176412322. So (2.
 
 ## 8. The certificate and the end of the proof of Theorem B₅
 
-**Lemma 7 (computation).** Let 𝒫 be the set of all (λ,N,r₀) with 1 ≤ λ ≤ λ_max, N in the range allowed by λ, and r₀ ≥ (3λ/7)^{1/2}. The file `code_blind_A2/certificate5.json` contains
+**Lemma 7 (computation).** The file `code_blind_A2/certificate5.json` contains
 
-* 46 intervals of λ which cover [1, 2.2193], 2.2193 > λ_max, with multipliers for the pointwise inequalities N₋ + αy + β₁(x⁷−λ₂x⁵) + β₂(λ₁x⁵−x⁷) … ± x⁵ > 0 on [(3λ₁/7)^{1/2},(3λ₂)^{1/2}], which give an interval [N₋,N₊] containing N for all λ in the interval;
+* 46 intervals of λ which cover [1, 2.2193], 2.2193 > λ_max, and for each of them numbers N₋ < N₊ and multipliers with x⁵ − N₋ + α₁y + β₁G₃ + β₂G₄ > 0 and N₊ − x⁵ + α₂y + β'₁G₃ + β'₂G₄ > 0 on [(3λ₁/7)^{1/2},(3λ₂)^{1/2}]; so N₋ < N < N₊ for all λ in the interval (N₋ = 1 for the first one);
 * 464 cells which cover, for each of these intervals, the product [N₋,N₊] × [(3λ₁/7)^{1/2},∞) in the parameters N and r₀: the cell of the ball (Section 7), 5 empty cells and 458 cells with data as in Section 6.
 
-All inequalities (Q), (Γ), (F), those for empty cells, those for the ball, the covering and 2.2193 > λ_max are proved by the program `verify5.cpp`.
+All inequalities (Q), (Γ), (F), those for empty cells, those for the ball, the signs of the multipliers, the covering and 2.2193 > λ_max are proved by the program `verify5.cpp`.
 
-*Remarks on the program.* `verify5.cpp` uses its own interval arithmetic: long double end points (64 bit mantissa, operations correctly rounded), and after every operation the lower end is decreased and the upper end increased by 2^{−62}|x| + 10^{−4900}, which is more than the rounding error. The logarithm in c₀ and the fifth roots are not taken from a library (series with remainder; bracketing by fifth powers). The decimal numbers of the certificate are read as intervals. An inequality g > 0 on an interval is proved by bisection with the mean value form g(m) + g'([u,v])([u,v]−m), where g' comes from automatic differentiation. Number of boxes: 577666; running time about 6 seconds; output `verify5_output.txt`: ALL VERIFIED. 
+*Remarks on the program.* `verify5.cpp` uses its own interval arithmetic: long double end points (64 bit mantissa, operations correctly rounded), and after every operation the lower end is decreased and the upper end increased by 2^{−62}|x| + 10^{−4900}, which is more than the rounding error. The logarithm in c₀ and the fifth roots are not taken from a library (series with remainder; bracketing by fifth powers). The decimal numbers of the certificate are read as intervals. An inequality g > 0 on an interval is proved by bisection with the mean value form g(m) + g'([u,v])([u,v]−m), where g' comes from automatic differentiation. Number of boxes: 577718; running time about 6 seconds; output `verify5_output.txt`: ALL VERIFIED. A second program with another method and another arithmetic confirms everything (Section 10).
 
-*Size of the margins.* The certificate was found by floating-point linear and second order cone programming (`search5.py`, `make5.py`, 8 minutes). The worst cells are those with small N for λ between 1.03 and 1.35; F is at least 5·10^{−5} and at least 0.004(N₁−1) there. For λ ≥ 1.4 two to four cells per interval of length up to 0.12 are enough.
+*Size of the margins.* The certificate was found by floating-point linear and second order cone programming (`search5.py`, `make5.py`, 8 minutes). The difficult cells are those with small N for λ between 1.03 and 1.35; there the smallest value of F is between 5·10^{−5} and 3·10^{−4}, and always at least 0.004(N₁−1). For λ ≥ 1.52 two cells per interval of length 0.12 are enough. The table `certificate5_table.txt` lists the intervals of λ, the ranges of N, the number of cells, γ and min F.
 
 *Proof of Theorem B₅.* If (2.1) holds for K, then (λ,N,r₀) lies in one of the cells by Lemma 2 and Lemma 7. By Section 6 this can only be the cell of the ball, and by Section 7 ρ ≡ 1. So V/v − 1 > 𝔼Γ(a,h/N^{1/5}) for every isotropic normalised K other than the unit ball. For the unit ball a = h = N = V = 1, Γ(1,1) = 0, and both sides are 0. ∎
 
@@ -141,6 +141,20 @@ All inequalities (Q), (Γ), (F), those for empty cells, those for the ball, the 
 
 Let K be as in Theorem A₅. By the invariance under linear maps (`blind_statements_A.md`, Proposition 1; part A, Section 1) every linear image TK satisfies the hypothesis with the constant C|det T|^{−4}. Let TK be isotropic and normalised (a dilation does not change isotropy). Proposition 2 (n = 5) gives V/v − 1 ≤ 𝔼Γ(a,h/N^{1/5}) for TK, Theorem B₅ gives the opposite inequality with equality only for the unit ball. So TK is the unit ball, and K is an ellipsoid. ∎
 
-## 10. Further checks, literature, disclosures
+## 10. Further checks
 
-This is the first version. A second verification program, numerical tests on bodies and a literature note follow in the final version.
+1. *Second verification program* (`verify5.py`, output `verify5_py_output.txt`; 9 seconds). It shares no code with `verify5.cpp` and uses another method. In the variable s = (r_a+x)^{1/2} one has x = s² − r_a and W = r_a^{1/2}[(2/3)s³ − 2r_a s] − const, so that all functions of x in Sections 6 and 7 are polynomials in s of degree at most 28 (in the cell of the ball the factor (x−1)² is cancelled algebraically). Positivity of a polynomial P on [m−r,m+r] follows from c₀ > |c₁| + |c₂| + … for P(m+rt) = Σc_kt^k. The inequalities for the sections are proved with Taylor polynomials of degree 4 with remainder, in the variable t = 1 − c, where 5m₀ = 1+t+t²+t³+t⁴ and 105m₂ = 1+3t+6t²+10t³+15t⁴. The arithmetic is ball arithmetic with 160 bits (the library python-flint); the covering is checked with exact rational numbers. Result: ALL VERIFIED.
+2. *Negative controls* (`negative_control5.py`, output `.txt`): eleven small wrong changes of the certificate (one multiplier, one constant, one cell deleted, end of the λ-range 2.2190 instead of 2.2193, …) are all rejected by both programs.
+3. *Every step on concrete bodies* (`check_bodies5.py`, output `.txt`; floating point, evidence only): 33 polytopes in ℝ⁵ in isotropic position (cube, cross-polytope, root polytope, cones, cylinders, products, balls with spikes, random polytopes). All inequalities of Lemmas 2, 4, 5 hold up to the error of the quadrature (for cylinders there is equality in (3λ/7)^{1/2} ≤ r₀), and (ρ⁷)₂ = 0. For each of these bodies the cell containing (λ,N,r₀) was taken from the certificate, and 𝔼Q ≤ Q̄, 𝔼Q ≥ −P̄ and V − v − v𝔼Γ ≥ 𝔼F(ρ) > 0 were found to hold with the numbers and the function F of this cell, as the proof says. The smallest value of V/v − 1 − 𝔼Γ is 0.095.
+4. *Attempt to refute Theorem B₅* (`refute_revolution5.py`, output `.txt`): maximization of 𝔼Γ/(V/v−1) over isotropic bodies of revolution with piecewise linear profile, 40 runs from random starts, and small perturbations of the ball of degree 4 and 6. In all these cases 𝔼Γ < 0. *Remark.* 𝔼Γ ≤ 0 is not true in general: for ρ = 1 + εf, f even without parts of degree 0 and 2, and α = 4𝓡f one finds 𝔼Γ = 3ε²(𝔼α² − 𝔼(f+α)₊²) + o(ε²), and this is positive if f describes a small dent; but then 𝔼Γ is less than 0.001·(V/v−1) in the examples which I computed. So the true margin in Theorem B₅ seems to be large, and the loss is in the reduction to the law of ρ.
+
+## 11. Literature
+
+Searched after the proofs had been written down (22 December 2026, 14:06 PT; two queries on Problem 8 and on newer global results). M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, *A solution to the fifth and the eighth Busemann–Petty problems in a small neighborhood of the Euclidean ball*, arXiv:2101.08384 (Adv. Math. 390 (2021)), prove the statement of Theorem A₅ for bodies close to the ball, for all n ≥ 3. I found no global result for n = 5 or for any other n ≥ 3; a paper of 2024 on related inequalities (Aequationes Math. 99, 1143–1152) says that only Problem 1 of the list of Busemann and Petty has been solved completely. No public copy of this repository appeared in the results.
+
+## 12. What was used, disclosures
+
+* Black boxes: the Blaschke–Santaló inequality for symmetric bodies, the isoperimetric inequality (both only for Proposition 2), the Brunn–Minkowski theorem, the spectrum of the Laplacian on S⁴, the Funk–Hecke formula. The Faber–Krahn inequality is not used.
+* Read in the target folder: `blind_statements_A2.md` and the files of part A (my own report and programs, and `blind_statements_A.md`). Not opened: `blind_hints_A2.md`, `constructor_A2.md`, `code_A2/`, `audit_hostile_A2.md`, `code_audit_A2/`. The level is 1.
+* The certificate depends on floating-point optimization only for its discovery. The complete search was run twice: apart from the last four cells (λ ≥ 1.999, another starting value for γ) both runs gave the same certificate.
+* Files in `code_blind_A2/`: `search5.py`, `make5.py` (search), `certificate5.json` (the certificate), `to_text5.py`, `verify5.cpp`, `verify5_output.txt` (first verification), `verify5.py`, `verify5_py_output.txt` (second verification), `certificate5_table.txt` (overview), `negative_control5.py`, `check_bodies5.py`, `refute_revolution5.py` with their outputs.

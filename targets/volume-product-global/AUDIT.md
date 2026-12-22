@@ -2,6 +2,76 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `volume-product-global` (the fifth and the eighth Busemann–Petty problem in high dimensions, N112 and N113; 22 December 2026, PT)
 
+# Parts A4 and A5: an explicit neighbourhood of the ellipsoids (N112, N113; recorded 22 December 2026, 14:24 PT)
+
+B is the unit ball, K ⊂ ℝⁿ an origin-symmetric convex body, T a linear map. No smoothness is assumed. **Results on record**, for every n ≥ 3:
+- **Theorem 6 (A4, Problem 5, N112).** If h_K(u)|K∩u^⊥| does not depend on u and B ⊂ TK ⊂ (1+1/(90n²))B for some T, then K is an ellipsoid. For n ≥ 7 the factor 1+3/(5n²) is enough; for n = 3, 4, 5, 6 the factors 1.0013, 1.0062, 1.0099, 1.0116.
+- **Theorem 10 (A5, Problem 8, N113).** If the surface area measure of K has the density c|K∩u^⊥|^(n+1) and B ⊂ TK ⊂ (1+ε_n)B for some T, with ε_3 = 0.009 and ε_n = min{1/(4n(n+6)), 10/n³} for n ≥ 4, then K is an ellipsoid.
+- *Remark, one proof only:* in Theorem 10 one may take ε_n = min{1/(4n(n+6)), 2.65(log n)/n³} for all n ≥ 3 (`blind_reconstruction_A5.md`, Theorem B; in the position without degree 2: Theorem A there).
+
+**The status of both problems does not change.** That some neighbourhood without other solutions exists is the theorem of Alfonseca, Nazarov, Ryabogin and Yaskin (2021); new is its explicit size. In the dimensions in which all solutions are known to be ellipsoids (Problem 5: n ≥ n₀; Problem 8: n = 3, 4, 5 and n ≥ n₀) the statements are contained in those theorems.
+
+## A4/A5.1. Evidence
+
+| statement | proofs | checks |
+|---|---|---|
+| Theorem 6, Lemma 9 | two, written independently, with the same three inequalities and a different treatment of the quadratic form; two different proofs of Lemma 9 | hostile audit of the first proof, line by line; the second proof read line by line by the recorder |
+| Theorem 10 | two independent ones with different methods | hostile audit of the first proof, line by line; both proofs read line by line by the recorder |
+| stronger form of Theorem 10 | **one** (`blind_reconstruction_A5.md`) | **one** (the recorder) |
+
+## A4/A5.2. Files
+
+| file | md5 |
+|---|---|
+| `constructor_A4.md` | audited d9c3188ce37e09c6d514f30b4a0a1c32; with errata 754ea9bea8be36cc0d9fec5d942d67cf |
+| `audit_hostile_A4.md` | 7666460086381a54ad0acb2ad6c5d17c |
+| `blind_statements_A4.md`, `blind_hints_A4.md` (hints not opened) | 5f516ae53970057c9d21e952948206f8, 7db60514ed44bd2298808c7c7d84bb2d |
+| `blind_reconstruction_A4.md` | 0d5667493b786abc939cc953e0b4bf43 |
+| `constructor_A5.md` | audited 6d53bc5bcfbf4088607c143e0be0a1df; with errata 55299b61e14e60e5d4e90fbc900db048 |
+| `audit_hostile_A5.md` | 7fabce14239ab886c6df0ea13c5d6932 |
+| `blind_statements_A5.md`, `blind_hints_A5.md` (hints not opened) | 860bb196e27def7417f8de1eba38cedb, 5a2c66469ec82f1503708e3ae7f6fac4 |
+| `blind_reconstruction_A5.md` | 4c69d0db3b0886916c3b9fff0e72de81 |
+
+Programs that belong to the proofs: `code_A4/table.py` (interval arithmetic, 3 ≤ n ≤ 300), checked by `code_audit_A4/check_numbers.py` (exact rational arithmetic) and, for the second proof, `code_blind_A4/certificate.py` (exact; needed only for n = 3, 4, 5 in part (a) and n ≤ 7 in part (b)); `code_A5/table8.py` (interval arithmetic, n ≤ 45), checked by `code_audit_A5/numbers_iv.py`. The second proof of Theorem 10 needs no computer. All other programs are tests.
+
+## A4/A5.3. Verdicts (22 December 2026, PT)
+
+- **Hostile audit A4** (13:32–13:43): Theorem 6, Lemma 7, Proposition 8, Lemma 9 and all numbers VALID. Fixes: one title; wording on the sheet.
+- **Blind reconstruction A4** (level 1; 13:32–13:56, proofs on file 13:46): Theorem 6 and Lemma 9 VALID with the stated numbers.
+- **Hostile audit A5** (13:36–13:46, first version 13:44): Theorem 10, Lemma 11, Proposition 12, all numbers, and again Lemma 9 VALID. Fixes F1–F3: wording and references.
+- **Blind reconstruction A5** (level 1; 13:36–13:58, proofs on file 13:50): Theorem 10 VALID, in a stronger form. Lemma 9 is not used; it has its own lemma on the position.
+- **Third reading** (recorder, 14:18–14:21): `constructor_A5.md` (Sections 2–4) and both blind reports, every step. No error. The decisive numbers of the three proofs were evaluated again with an own program (Theorem 10 for n < 400 and for n = 10³, 10⁴, 10⁵; Theorems A and B for n < 3000 and further values up to 10⁶): all conditions hold.
+
+*Disclosures.* The author of the blind reconstruction A4 had been hostile auditor and recorder of part A and had written the blind reconstruction A3; he opened no file on A4 except the statements. The author of the blind reconstruction A5 had written a blind reconstruction of part A and was allowed to read `constructor_A.md`, `constructor_A2.md`, `constructor_A3.md`; at the end he saw the names of the other files of the folder, and opened none. The auditor of A5 had written the blind reconstruction A2. The recorder is the hostile auditor of A2, A3 and A4.
+
+## A4/A5.4. The proofs
+
+| | first proof | second proof |
+|---|---|---|
+| Theorem 6 | 1−e^(−d) ≤ ⟨∇log h_K,∇log ρ_K⟩ with the weight r·a; the equation tested with r−1; for n ≤ 5 a bound for ∫\|∇r\|² from the convexity of the gauge; criterion with a free parameter t | the same three inequalities, the equation written with log a; one quadratic form in r whose coefficients are positive |
+| position (Lemma 9) | maximum of the mean of \|Tx\|^(−1) over maps with bounded condition number; Chebyshev's inequality | the same maximum; an identity for Gaussian integrals; same constant |
+| Theorem 10 | arithmetic–geometric mean inequality for the radii of curvature; total mass of the defect | Alexandrov–Fenchel inequality: V₂/V₁ ≥ V_n/V_(n−1); the degree 4 has the good sign |
+| position | Lemma 9 | maximum over the maps e^H, H symmetric with trace 0 and small norm |
+
+A test on true solutions was possible for Lemma 7 of A4: its proof works also for n = 2, where Radon curves solve the equation of Problem 5. Two readers tested it there with different programs. For n = 2 the criterion fails, as it must.
+
+## A4/A5.5. Known and new
+
+- *Known:* the existence of the neighbourhood (2021), for both problems, without a number; the item on the volume product near ellipsoids on the sheet N112 (compactness, no number). A deposit of December 2026 (F. de Melo, DOI 10.5281/zenodo.24842078) has a stability bound for Problem 5 near the ball in C² "with a non-effective radius" (abstract).
+- *New as far as we can tell:* the explicit neighbourhoods, and both methods. Searches: Section 4 of each audit, Section 9 of `blind_reconstruction_A4.md`, Section 7 of `blind_reconstruction_A5.md`.
+
+## A4/A5.6. What stays open
+
+1. Problem 5 for 3 ≤ n < n₀ and Problem 8 for 6 ≤ n < n₀, outside these neighbourhoods and for bodies without the symmetries treated on the sheets.
+2. The numbers are not optimal. For Problem 5 and n = 3, …, 7 they are close to the best that the three inequalities can give (`code_audit_A4/lp.py`).
+3. *Not recorded:* `NOTE_explicit.md` (which dimensions the high-dimensional proof could reach with explicit constants; partly heuristic, not audited).
+
+## A4/A5.7. Recorded
+
+22 December 2026, 14:24 PT. Sheet N112: item (xiii), one sentence in the head, changes in "Still open" and "Credits"; `problem.tex` md5 2d40d21244deac13f199bac2e0d7f016, 16 pages. Sheet N113: item (iii) of the last subsection with the idea of the proof, one sentence in the head, changes in "Still open" and "Novelty and credits"; md5 d068fff4b6597cefb23ade7227c17cc0, 14 pages (the case n = 5 was recorded there at the same time by another recorder). Errata appended to `constructor_A4.md` and `constructor_A5.md`. `catalog/openness/D_convex.md` (two lines), `/tmp/coord/log/N112.md`, `/tmp/coord/progress/N112.md`, `/tmp/coord/yaml/N112.yaml`, `/tmp/coord/yaml/N113.yaml`.
+
+---
+
 # Part A3: one inequality that contains both problems (N112, N113; recorded 22 December 2026, 12:41 PT)
 
 For origin-symmetric convex bodies let D(L) = −log(|L||L°|/κ_n²) ≥ 0 be the deficit in the Blaschke–Santaló inequality and δ(K,L) = log(V₁(K,L)ⁿ/(|K|^(n−1)|L|)) ≥ 0 the deficit in Minkowski's inequality for mixed volumes. **Results on record**, for n ≥ n₀, n₀ an absolute constant that is not computed:
@@ -84,7 +154,7 @@ n₀ is not computed. **N112 stays partial:** open for 3 ≤ n < n₀.
 Part A2 (Section 9, N113): there is an absolute constant n₀ such that for every n ≥ n₀:
 - **Theorem 3.** Every origin-symmetric convex body K ⊂ ℝⁿ whose surface area measure has the density C·|K∩u^⊥|^{n+1} is an ellipsoid. No smoothness and no closeness to an ellipsoid is assumed.
 
-**N113 stays partial:** open for 5 ≤ n < n₀ (n = 3 and n = 4: `../volume-product-intersection-body/AUDIT.md`, `../busemann-petty-8-small-n/AUDIT.md`).
+**N113 stays partial:** open for 6 ≤ n < n₀ (n = 3: `../volume-product-intersection-body/AUDIT.md`; n = 4 and, since 14:20 PT, n = 5: `../busemann-petty-8-small-n/AUDIT.md`).
 
 *Part A3* (`constructor_A3.md`, one inequality that contains Theorems 1 and 3) was recorded later: see the section on top.
 

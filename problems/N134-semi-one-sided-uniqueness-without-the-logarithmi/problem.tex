@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; sixth pass (verified): for small sets of measure close to $1$ the lemma also holds when the low coefficients form clusters of bounded width at lacunary distances from the top one, with a bound that does not depend on the number of clusters (item~(10) below); seventh pass (verified): for every set of low coefficients the largest value in the extremal problem of item~(9) is given exactly by an integral that contains only the extremal measures, so a bound for these measures would be enough (item~(11) below); the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; sixth pass (verified): for small sets of measure close to $1$ the lemma also holds when the low coefficients form clusters of bounded width at lacunary distances from the top one, with a bound that does not depend on the number of clusters (item~(10) below); seventh pass (verified): for every set of low coefficients the largest value in the extremal problem of item~(9) is given exactly by an integral that contains only the extremal measures, so a bound for these measures would be enough (item~(11) below); eighth pass (verified): for point masses the conjecture of item~(9) is true for every set of low coefficients, because of a new inequality for Laguerre polynomials with gaps (item~(12) below), and this gives no new case of the question; the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -151,7 +151,7 @@ $D(M,n)=\bigl(\sum_{q=0}^nE_q(M)^2\bigr)^{1/2}$. We conjecture that
 \mathrm{cost}_\mu(K)\le D(\mu(\mathbb T),|K|)\qquad\text{for all }\mu\text{ and }K .
 \]
 This is open. It would give a positive answer to the problem with every constant larger than $48\log(4\sqrt2)\approx83.2$. It holds for $K=\{1,\dots,n\}$ and for
-$K=\{2\}$. There is equality for $K=\{d,2d,\dots,nd\}$ and every measure with equal masses at the $d$ points $\zeta$ with $\zeta^d=w$, $|w|=1$ (for $d=1$ these
+$K=\{2\}$, and for point masses $\mu$ it holds for every $K$ (item (12)). There is equality for $K=\{d,2d,\dots,nd\}$ and every measure with equal masses at the $d$ points $\zeta$ with $\zeta^d=w$, $|w|=1$ (for $d=1$ these
 are the point masses). For $K=\{k\}$ the conjecture says that
 \[
 |a_k|^2\le4\Bigl(\log\frac1{|a_0|}\Bigr)^2\sum_{i<k}|a_i|^2
@@ -179,7 +179,7 @@ the left side is $765.67\dots$ and the right side is $761.78\dots$.
 
 (e) \emph{One atom.} Let $\mu$ be a point mass of mass $M$ and $K=\{k_1<\dots<k_n\}$. For $a\ge0$ let $q_0,\dots,q_n$ be the orthonormalization of the Laguerre
 polynomials $L_0,L_{k_1},\dots,L_{k_n}$ in $L^2([a,\infty),e^{-(s-a)}ds)$. If $|q_i(a)|\le1$ for all $i\le n$ and $0\le a\le2M$, then the conjecture in (b) holds for
-$K$ and $\mu$. This bound for the $q_i$ is true for $K=\{1,\dots,n-1,k\}$, $k\ge n$, and open for general $K$; numerically it holds in all tested cases.
+$K$ and $\mu$. This bound for the $q_i$ is true for every $K$ and $a$; see (12).
 
 (f) \emph{What fails.} Let $n=|K|$ and $S=\sum_{q\le n}E_q(M)$. By (c) the conjecture would follow if $\int|v_{\mu,K}|^2d\mu\le MS^2$ for all $\mu$ of mass $M$ and all $M$; for
 point masses and $K=\{1,\dots,n\}$ this is an equality. But it is false, already for sets $K$ with one element: for $K=\{600\}$, $M=4$ and a certain measure
@@ -224,11 +224,29 @@ $|p(\zeta)|^2\le\|p\|_2^2$, then the conjecture in (9)(b) holds for $K=\{k\}$. T
 elements the corresponding inequality $\min|v_{\mu,K}|^2\le\Psi_{|K|}(\|v_{\mu,K}\|_2^2)$ on the support, with $\Psi_n$ as in (9)(d), is false for some measures, for instance if $K=\{2,3\}$.
 
 \emph{Limits.} No new case of the problem follows from (11).
+\item[(12)] \emph{Point masses, and Laguerre polynomials with gaps} (eighth pass). Let $L_m$ be the Laguerre polynomials with $L_m(0)=1$. For $a\ge0$ let
+$\langle f,g\rangle_a=\int_a^\infty f(s)g(s)e^{-(s-a)}ds$ and $\|f\|_a^2=\langle f,f\rangle_a$.
+
+(a) Let $k\ge0$, $J\subset\{0,\dots,k-1\}$, and let $r=L_k-\sum_{j\in J}c_jL_j$ be orthogonal to all $L_j$, $j\in J$, with respect to $\langle\cdot,\cdot\rangle_a$. Then
+\[
+|r(a)|\le\|r\|_a ,
+\]
+with strict inequality if $a>0$ and $J\ne\{0,\dots,k-1\}$. Equivalently, the distance from $L_k$ to the span of the $L_j$, $j\in J$, in the norm $\|\cdot\|_a$ does not decrease when $a$
+increases.
+
+(b) If $a>0$ and the real numbers $c_0,\dots,c_n$ are not all $0$, then
+\[
+\int_{-a}^\infty\Bigl(\sum_{m=0}^nc_m\frac{L_{m+1}(s)}{L_{m+1}(-a)}\Bigr)^2e^{-s}ds<\int_{-a}^\infty\Bigl(\sum_{m=0}^nc_m\frac{L_m(s)}{L_m(-a)}\Bigr)^2e^{-s}ds .
+\]
+
+(c) The conjecture in (9)(b) holds for every point mass $\mu$ and every $K$. If $\mu\ne0$, there is equality exactly for $K=\{1,\dots,|K|\}$.
+
+\emph{Limits.} No new case of the problem follows from (12): the measures in (9)(a) are absolutely continuous, and the proof does not extend to several atoms as it stands.
 \end{itemize}
 The verified statements carry the constants above. The paper (version~4) also proves, outside the verified record but with complete proofs
 checked by both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2), that (5) holds with the bounds
 $\sqrt2\,(2e)^n\rho^{1/4}$ for a comb and $\sqrt2\,(e/\ell)^n\rho^{\ell/2}$ for an arc of length $\ell$, and that every $C>128\,q\log(2eq)$ works
-in (6). Items (9)--(11) are not in the paper. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
+in (6). Items (9)--(12) are not in the paper. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
 for $C\ge\pi^2$ (paper \emph{Sharp constants in one-sided uncertainty principles}, \texttt{paper/distributional-uncertainty-tail/main.pdf}, see N130; proofs checked by two paper audits).
 
 \emph{Proof in brief.} Nazarov's proof periodizes $f\chi_E$ at a random scale of order $1/a$. This gives $h\in H^2$ with $\|h\|_2\le1$, small in
@@ -379,9 +397,7 @@ $\mathrm{cost}_\mu(K)^2=\sum_{i\le n}|\alpha_i|^2$ and $\alpha_0=1$. Let $\mu=M\
 $\alpha_i'=(G_{ii}-1)\alpha_i+2\sum_{m<i}G_{im}\alpha_m$, with $\alpha_i=0$ for $M=0$, $i\ge1$, while $E_i'=2\sum_{m<i}E_m$. If $G_{ii}\le1$ for all $i\le n$, then
 $|G_{im}|\le1$, and $|\alpha_i|\le E_i$ by induction. Let $\bar\mu$ be the unit mass at $1$ and $a=2M$. Then $\delta_\mu=\exp\frac{-az}{1-z}$, $C_k(1)=L_k(a)$ and
 $\langle C_k,C_l\rangle=\int_a^\infty L_kL_l\,e^{-(s-a)}ds$ (the derivative of $e^{-a}\langle C_k,C_l\rangle$ in $a$ is $-e^{-a}L_k(a)L_l(a)$). So $G_{ii}=|e_i(1)|^2=q_i(a)^2$; other atoms are
-rotations of this case. If $K=\{1,\dots,n-1,k\}$ and $m=k-n$, then $e_i=z^i$ for $i<n$ and $e_n=z^nC_m/\|C_m\|_2$, and we need
-$L_m(a)^2\le T(a):=\int_a^\infty L_m^2e^{-(s-a)}ds$, which is trivial for $m=0$. By Laguerre's equation $e^{-a}\bigl(m(T-L_m^2)-aL_m'^2\bigr)$ has the derivative $(1-a)L_m'^2e^{-a}$; it vanishes at $0$ and tends
-to $0$ at $\infty$, so it is nonnegative. (The numbers in (f) were computed in ball arithmetic.)
+rotations of this case. (The numbers in (f) were computed in ball arithmetic.)
 
 \emph{Proof of (10).} We may assume that $|F|=\nu$. Let $\delta$ be as in the proof of (8), $C_k=\sum_{i\le k}\bar\delta_{k-i}z^i$, and let $D(J)$ be the Gram determinant of the $C_k$,
 $k\in J$. For a finite set $A$ of positive integers let $v_A$ be the function of least norm with $v(0)=1$ such that $\delta v$ has the coefficient $0$ at every $k\in A$, that is,
@@ -430,6 +446,92 @@ polynomials $L_i^{(-1)}$, $L_i$ and $L_i^{(1)}$. Then $\hat\delta_\mu(i)\zeta^i=
 $D_{k+1}-D_k=-2b_kA_{k-1}=\frac xk(A_{k-1}^2+T_{k-1}^2-T_{k-2}^2)$ with $T_{-1}=0$, and summation by parts gives $D_k\ge0$. For $K=\{2,3\}$ take the masses $190$ at the two points of
 $\mathbb T$ with real part $\frac1{20}$: rational arithmetic gives $|v_{\mu,K}|^2=221395627.3\dots$ at both points, while $\Psi_2(\|v_{\mu,K}\|_2^2)<220304111$.
 
+\emph{Proof of (12).} Let $\exp\frac{aw}{1-w}=\sum\varphi_qw^q$ and $\exp\frac{-aw}{1-w}=\sum d_qw^q$, with $\varphi_q=d_q=0$ for $q<0$. The generating function
+$\sum L_m(s)w^m=\frac1{1-w}\exp\frac{-sw}{1-w}$ gives $L_k(s)=\sum_md_{k-m}L_m(s-a)=\sum_m\varphi_{k-m}L_m(s+a)$. Hence, with $e_k=L_k(-a)=\varphi_0+\dots+\varphi_k$,
+\[
+G_{ij}:=\langle L_i,L_j\rangle_a=\sum_md_{i-m}d_{j-m},\qquad H_{ij}:=\int_{-a}^\infty L_iL_j\,e^{-(s+a)}ds=\sum_m\varphi_{i-m}\varphi_{j-m},
+\]
+and $H_{i+1,j+1}=H_{ij}+\varphi_{i+1}\varphi_{j+1}$. For $a=0$ there is equality in (a). Let $a>0$; then $\varphi_q>0$ for $q\ge0$. Let
+$\Delta_{ij}=\frac{H_{ij}}{e_ie_j}-\frac{H_{i+1,j+1}}{e_{i+1}e_{j+1}}$ for $i,j\ge0$. Statement (b) says that $\Delta$ is positive definite.
+
+\emph{(b) implies (a).} Let the indices run from $0$ to $k$, and $\ell=(L_i(a))_i$. The matrices $(d_{i-m})$ and $(\varphi_{i-m})$ are inverse to each other, so
+$(G^{-1})_{ij}=H_{k-i,k-j}$ and $(G^{-1}\ell)_i=e_{k-i}$. Let $w$ be the diagonal matrix with $w_k=0$ and $w_{k-j}=e_{j-1}/\varphi_j$, $1\le j\le k$, and let
+$Q=G+wG+Gw-\ell\ell^T$. The entry of $G^{-1}QG^{-1}$ at $(k-i,k-j)$ is $(1+w_{k-i}+w_{k-j})H_{ij}-e_ie_j$. It is $0$ if $i=0$ or $j=0$, since $H_{0j}=\varphi_j=e_j-e_{j-1}$.
+For $i,j\ge1$ it is equal to $(1+w_{k-i}+w_{k-j})H_{i-1,j-1}-e_{i-1}e_{j-1}=\lambda_i\lambda_j\Delta_{i-1,j-1}$, $\lambda_j=e_{j-1}e_j/\varphi_j$. So $Q\ge0$, and the kernel of $G^{-1}QG^{-1}$ is
+spanned by the unit vector with the index $k$. Let $x$ be the vector of the coefficients of $r$. Then $x_k=1$, and for each $i<k$ either $x_i=0$ or $(Gx)_i=\langle L_i,r\rangle_a=0$. So
+$x^TwGx=0$ and $\|r\|_a^2-r(a)^2=x^TQx\ge0$. If this is $0$, then $(Gx)_i=0$ for all $i<k$, so $r$ is orthogonal to $L_0,\dots,L_{k-1}$, and $r=L_k(\cdot-a)=\sum_j\varphi_{k-j}L_j$ has only
+positive coefficients: $J=\{0,\dots,k-1\}$. The second form of (a) follows from $\frac d{da}\|f\|_a^2=\|f\|_a^2-f(a)^2$ for fixed polynomials $f$: since $r$ is a minimizer, the
+squared distance has the derivative $\|r\|_a^2-r(a)^2$.
+
+\emph{(a) implies (c).} With $J=\{0,k_1,\dots,k_{i-1}\}$ and $k=k_i$, (a) says that $|q_i(a)|\le1$ in (9)(e). So the conjecture holds for point masses. Let $M>0$ and $K\ne\{1,\dots,n\}$, and let $i$
+be the least index with $k_i\ne i$. Then $|q_i(a)|<1$ for $a>0$. So the coefficient $2q_iq_0$ of $\alpha_0=1$ in the differential equation for $\alpha_i$ in the proof of (9)(e) is less than $2$ in absolute value,
+the induction there gives $|\alpha_i|<E_i$, and the cost is less than $D(M,n)$.
+
+\emph{Proof of (b): two solutions.} For $z\in\C$ let $\Lambda(z;t)=\sum_j\binom{z-1}j\frac{t^j}{j!}$. It is the solution of
+\[
+(te^tf')'=(z-1)e^tf,\qquad t>0, \tag{12.1}
+\]
+with $\Lambda(z;0)=1$, and $\Lambda(m+1;t)=L_m(-t)$. Let $\psi=\Gamma'/\Gamma$, let $\gamma$ be Euler's constant, and $c(z)=i\pi-2\gamma-\psi(1-z)$. For $z\notin\{1,2,\dots\}$ let $U(z;t)$ be the solution of (12.1) with
+$U=-\log t+c(z)+o(1)$ as $t\to0$. (So $U=(c(z)-\log t)\Lambda+\sum_{j\ge1}b_j(z)t^j$ with polynomials $b_j$.) Then $tU'\to-1$, and $te^t(\Lambda U'-\Lambda'U)=-1$, because the left side is constant.
+Let $z\notin\{0,1,2,\dots\}$, $A=U(z;\cdot)$ and $B=U(z+1;\cdot)$. If $f$ solves (12.1), then $g=\frac1z(tf'+(z+t)f)$ satisfies $g'=f+f'$ and $tg'=z(g-f)$, and it solves (12.1) with $z+1$ in place of $z$. For $f=A$ the
+behaviour at $0$ shows that $g=B$, because $c(z+1)=c(z)-\frac1z$; for $f=\Lambda(z;\cdot)$ we get $g=\Lambda(z+1;\cdot)$. So
+\[
+tA'=zB-(z+t)A,\qquad(B-A)'=A,\qquad tB'=z(B-A).
+\]
+
+\emph{The function $N$.} Let $W(z)=\frac{aU'(z;a)+\Lambda(z;a)}{U(z;a)}$ and $N(z)=W(z)-W(z+1)$. These relations and the Wronskian give $N(z)=\Phi(a)/(e^aA(a)B(a))$ with
+$\Phi(t)=e^t(z(B-A)^2-tAB)-\frac1z$, and they give $\Phi'=-e^tAB$ and $\Phi(0+)=0$. So
+\[
+N(z)=-\frac{1}{e^aA(a)B(a)}\int_0^ae^tA(t)B(t)\,dt . \tag{12.2}
+\]
+Near $z=m+1$, $m\ge0$, we have $c(z)=-(z-m-1)^{-1}+O(1)$, so $1/U(z;a)=-(z-m-1)/\Lambda(z;a)+O((z-m-1)^2)$. With $h(z)=a\Lambda'(z;a)/\Lambda(z;a)$ the Wronskian gives
+$W=h+(\Lambda-e^{-a}/\Lambda)/U$ at $t=a$. So $W$ is analytic at $m+1$, with $W(m+1)=h(m+1)$ and $W'(m+1)=h'(m+1)-1+e^{-a}/e_m^2$. On the other hand,
+$(z-w)\int_0^ae^t\Lambda(z;t)\Lambda(w;t)dt=e^a\Lambda(z;a)\Lambda(w;a)(h(z)-h(w))$ by (12.1), and $e^aH_{lm}$ is $\int_0^ae^tL_l(-t)L_m(-t)dt$ if $l\ne m$, and $1$ plus this integral if $l=m$. Therefore
+\[
+\Delta_{lm}=\frac{N(l+1)-N(m+1)}{l-m}\quad(l\ne m),\qquad\Delta_{mm}=N'(m+1). \tag{12.3}
+\]
+
+\emph{The closed upper half plane.} Let $\mathrm{Im}\,z\ge0$, $z\notin\{1,2,\dots\}$. By (12.1), $(te^t\,\mathrm{Im}(\bar UU'))'=\mathrm{Im}\,z\;e^t|U|^2$, so
+\[
+te^t\,\mathrm{Im}(\bar UU')=\mathrm{Im}\,c(z)+\mathrm{Im}\,z\int_0^te^\tau|U(z;\tau)|^2d\tau\ge\pi , \tag{12.4}
+\]
+because $\mathrm{Im}\,\psi(1-z)\le0$; if $z$ is real, there is equality. So $U$ has no zeros, $N$ is analytic in a neighbourhood of $\{\mathrm{Im}\,z\ge0\}$, and $F_1(z)=aU'(z;a)/U(z;a)$ has a positive
+imaginary part if $\mathrm{Im}\,z>0$. The same is true for $F_2(z)=-\Lambda(z;a)/U(z;a)$: as in (12.4), $\Lambda(z;a)\ne0$; let $\kappa=U(z;a)/\Lambda(z;a)$. For the solution $U-\kappa\Lambda$, which vanishes at $a$,
+the same computation gives $0\ge\mathrm{Im}(c(z)-\kappa)$. So $\mathrm{Im}\,\kappa\ge\pi$, and $F_2=-1/\kappa$.
+
+\emph{A monotone function.} Let $x\notin\{1,2,\dots\}$ be real and $S_x(t)=\sqrt t\,e^t|U(x;t)|^2$. Then $S_x(0+)=0$, and \emph{$S_x$ is increasing.} First let $x>1$. The functions $y=e^{t/2}\Lambda(x;t)$ and
+$p=e^{t/2}\,\mathrm{Re}\,U(x;t)$ solve $(tf')'=(\frac t4+x-\frac12)f$. So $y\ge1$, $y'\ge0$, and $t(yp'-y'p)=-1$. As $\mathrm{Im}\,U=\pi\Lambda$, we have $S_x=\sqrt t\,(p^2+\pi^2y^2)$ and
+$\sqrt t\,S_x'=(\frac12+\frac{2ty'}y)(p^2+\pi^2y^2)-\frac{2p}y>0$, because $\frac12(p^2+\pi^2y^2)\ge\pi|p|y$. Now let $x<1$ and $\alpha=1-x$. Then
+\[
+|U(x;t)|^2=2\int_0^\infty e^{2t\xi}\xi^{\alpha-1}(1+\xi)^{-\alpha}K_0\bigl(2t\sqrt{\xi(1+\xi)}\bigr)d\xi \tag{12.5}
+\]
+with the Bessel function $K_0$. To see this, let $I(s)=\int_0^\infty e^{-s\eta}\eta^{\alpha-1}(1+\eta)^{-\alpha}d\eta$, continued analytically to $s=te^{i\phi}$, $\phi\in\R$. For $s_1,s_2>0$
+\[
+I(s_1)I(s_2)=2\int_0^\infty e^{-(s_1+s_2)\xi}\xi^{\alpha-1}(1+\xi)^{-\alpha}K_0\bigl(2\sqrt{s_1s_2\xi(1+\xi)}\bigr)d\xi :
+\]
+insert $2K_0(2\sqrt{pq})=\int_0^\infty e^{-p\sigma-q/\sigma}\frac{d\sigma}\sigma$ with $p=s_1(1+\xi)$, $q=s_2\xi$, and substitute $\eta_1=\xi+\sigma+\xi\sigma$, $\eta_2=\xi(1+\sigma)/\sigma$. For $s_1=te^{i\phi}$, $s_2=te^{-i\phi}$ both sides are
+analytic in the connected set $|\mathrm{Re}\,\phi|<\pi$, $\mathrm{Re}\cos\phi>-1$, and they agree for imaginary $\phi$. So they agree for $0\le\phi<\pi$, and by dominated convergence for $\phi=\pi$. This is (12.5), because $I(te^{-i\pi})$ solves (12.1) with $z=x$ and
+$I(s)=-\log s-2\gamma-\psi(\alpha)+o(1)$ as $s\to0$, so $I(te^{-i\pi})=U(x;t)$. By (12.5), with $\rho=2t\sqrt{\xi(1+\xi)}$, $S_x(t)$ is an integral over $\xi$, with a positive weight that does not depend on $t$, of
+$\sqrt\rho\,e^\rho K_0(\rho)\exp\bigl(t(\sqrt{1+\xi}-\sqrt\xi)^2\bigr)$. Both factors increase with $t$, since $\sqrt\rho\,e^\rho K_0(\rho)=\sqrt2\int_0^\infty e^{-v^2}(1+\frac{v^2}{2\rho})^{-1/2}dv$.
+
+\emph{$\mathrm{Im}\,N\ge0$ on the real line.} Let $x\notin\{0,1,2,\dots\}$ be real, $z=x$, and let $\theta$ be the continuous argument of $AB$ with $\theta(0+)=0$. By (12.4),
+$\theta'=\frac\pi{\sqrt t}\bigl(\frac1{S_x}+\frac1{S_{x+1}}\bigr)$. So $e^t|AB|=F\theta'$ with $F=(S_xS_{x+1})^{3/2}/(\pi(S_x+S_{x+1}))$. This $F$ is increasing in $t$, because $(uv)^{3/2}/(u+v)$ is
+increasing in $u>0$ and in $v>0$, and $F(0+)=0$. By (12.2) and integration by parts
+\[
+e^a|A(a)B(a)|\,\mathrm{Im}\,N(x)=\int_0^aF\,\theta'\sin(\theta(a)-\theta)\,dt=\int_0^a\bigl(1-\cos(\theta(a)-\theta(t))\bigr)dF(t)>0 .
+\]
+By continuity $\mathrm{Im}\,N\ge0$ on $\R$.
+
+\emph{$\mathrm{Im}\,N\ge0$ in the upper half plane, and conclusion.} We have $N(z)=F_1(z)-F_1(z+1)-F_2(z)+F_2(z+1)$. A function $F$ with positive imaginary part in the upper half plane has the form
+$\beta_1z+\beta_0+\int_\R(\frac1{s-z}-\frac s{1+s^2})d\sigma(s)$ with $\beta_1\ge0$, $\int\frac{d\sigma(s)}{1+s^2}<\infty$. As $|s-Re^{i\vartheta}|\ge\max(R,|s|)\sin\vartheta$, this gives
+$\int_0^\pi|F(Re^{i\vartheta})-\beta_1Re^{i\vartheta}|\sin\vartheta\,d\vartheta=o(R)$ as $R\to\infty$. $F(z)$ and $F(z+1)$ have the same $\beta_1$. So
+$\int_0^\pi|N(Re^{i\vartheta})|\sin\vartheta\,d\vartheta=o(R)$, and Poisson's formula for the half discs $\{|z|<R,\ \mathrm{Im}\,z>0\}$, whose kernel is $O(R^{-1}\sin\vartheta)$ on the half circle for fixed $z$, gives $\mathrm{Im}\,N\ge0$. Therefore
+$N(z)=\beta_1z+\beta_0+\frac1\pi\int_\R(\frac1{s-z}-\frac s{1+s^2})\,\mathrm{Im}\,N(s)\,ds$. At the points $m+1$, $m\ge0$, $N$ is real, so $\mathrm{Im}\,N$ has zeros of order at least $2$ on $\R$ there. By (12.3)
+\[
+\sum_{l,m\le n}c_lc_m\Delta_{lm}=\beta_1\Bigl(\sum_mc_m\Bigr)^2+\frac1\pi\int_\R\Bigl(\sum_m\frac{c_m}{s-m-1}\Bigr)^2\mathrm{Im}\,N(s)\,ds ,
+\]
+and this is positive if $c\ne0$.
+
 \emph{Credit.} (1) and its consequences are new as stated but of low novelty: pointwise one-sided analogues are classical (part (B) of Morgan's
 theorem \cite{Mor}, Dzhrbashyan's one-sided theorems \cite[\S2.2]{Hv}, and Demange \cite{Dem}), and the proofs are short modifications of Nazarov's
 argument. (2) only makes the constant of \cite[Theorem~2.4]{N93} explicit and smaller. The Euler-operator lemma and the results that depend on it,
@@ -447,13 +549,14 @@ the inequality for $|a_k|$ in (b) in the literature. For Krzy\.z's conjecture se
 (10) is new as far as we can tell, except for clusters with one element; its tools are standard. (11)(a) is an application of Danskin's theorem \cite{Dan}. In the language of
 robust prediction theory the measures with the largest cost are least favourable spectral measures (compare Franke \cite{Fra}); for the $n$-th coefficient of zero-free bounded functions extremal measures with at most $n$ atoms are due to
 Hummel, Scheinberg and Zalcman \cite{HSZ}. The formulas in (11)(a) and (c) and the condition in (d) are new as far as we can tell.
+(12) is new as far as we can tell; (12.5) is of the type of Nicholson's formula for Bessel functions, and equivalent product formulas for Whittaker functions are known (Erd\'elyi 1938; compare Volkmer \cite{Vol}).
 No published improvement of the logarithmic factor is known.
 
 \noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below and the
 head is spread over many scales, except for the heads in (7) and, for $|F|$ close to $1$, in (8) and (10). The open case that matters for the problem is that of heads with
 many terms in each of many scales. They arise when the far part of the spectral set contains, at many different scales, intervals
 that are much longer than $1/a$, or several short intervals far from each other. For the sets $K$ of the distances of such heads from $N$ the inequality
-$\mathrm{cost}_\mu(K)\le c_0e^{B|K|+A\mu(\mathbb T)}$ in (9)(a) is not known. By (11)(b) a bound for the measures with the largest cost would be enough. The conjecture in (9)(b) is open already for sets $K$ with one element, and also for point masses and general $K$. Also open: lacunary heads with a small ratio, such as
+$\mathrm{cost}_\mu(K)\le c_0e^{B|K|+A\mu(\mathbb T)}$ in (9)(a) is not known. By (11)(b) a bound for the measures with the largest cost would be enough. The conjecture in (9)(b) is open already for sets $K$ with one element (for general measures). Also open: lacunary heads with a small ratio, such as
 $k_j=\lfloor(3/2)^j\rfloor$, when $\frac12\le|F|\le\frac34$ (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
 $F$); Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
 factor $\log\log ab$ in (3).
@@ -462,7 +565,7 @@ factor $\log\log ab$ in (3).
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11).\\
+Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11), \texttt{targets/laguerre-gaps/AUDIT.md} for (12).\\
 Paper: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$.\par}
 
 \begin{thebibliography}{99}
@@ -484,5 +587,6 @@ Paper: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's
 \bibitem{Dan} J.~M.~Danskin, \emph{The theory of max-min, with applications}, SIAM J.\ Appl.\ Math.\ \textbf{14} (1966), no.~4, 641--664, DOI 10.1137/0114053.
 \bibitem{Fra} J.~Franke, \emph{Minimax-robust prediction of discrete time series}, Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{68} (1985), no.~3, 337--364, DOI 10.1007/BF00532645.
 \bibitem{HSZ} J.~A.~Hummel, S.~Scheinberg, L.~Zalcman, \emph{A coefficient problem for bounded nonvanishing functions}, J.\ Anal.\ Math.\ \textbf{31} (1977), 169--190, DOI 10.1007/BF02813302.
+\bibitem{Vol} H.~Volkmer, \emph{The modulus of Whittaker functions}, preprint, 2016, arXiv:1608.04780.
 \end{thebibliography}
 \end{document}

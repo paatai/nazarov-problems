@@ -44,6 +44,7 @@ absolute constant $n_0$, which is not computed, such that for $n\ge n_0$ every o
 closeness to an ellipsoid is assumed. The problem stays open for $3\le n<n_0$. For $n\ge n_0$ an inequality for \emph{all} origin-symmetric convex bodies, between the deficits in the
 inequalities of Blaschke--Santal\'o and Minkowski, contains this result, a stability statement, and the positive answer to Problem~8 (problem N113). In every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
+An explicit neighbourhood of the ellipsoids contains no other solutions, in every dimension $n\ge3$ (item (xiii)).
 An explicit polytope $K\subset\R^3$ with $h_K(u)\,\mathrm{vol}_2(K\cap u^\perp)>\frac34\mathrm{vol}_3(K)$ for all unit vectors $u$ answers, for dimension $3$, a question of
 Mustafaev (2006) and of Martini and Mustafaev (2010), who guessed that no such body exists; it closes a natural way to settle the problem in $\R^3$. The inequality
 $\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, which would settle the problem if it held for all $K$, is proved near ellipsoids and, for $n\ge n_0$, for all $K$ whose volume product $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ is not almost maximal.
@@ -305,7 +306,7 @@ invariant under the maps $\mathrm{diag}(I_p,\tau I_q)$, and these multiply $\lam
 in $\phi$, hence $g'\ge0$, and the integral tends to $0$ along a sequence $\phi_j$ for which $\lambda/\mu\to1$. If $p,q\ge2$, or if $\phi_j\to\frac\pi2$, the integral controls the
 increment of $g$ on every compact subinterval of $(0,1)$; so $g$ is constant and $K$ is a ball. If $q=1$ and $\phi_j\to\phi_0<\frac\pi2$, one finds first, by using the
 equation once, another such sequence that tends to $\frac\pi2$. In the plane there is no average, and indeed Radon curves are solutions. (For
-Problem~8, which has a positive answer in $\R^3$, in $\R^4$ and in all sufficiently high dimensions, see problem N113.)
+Problem~8, which has a positive answer in $\R^3$, $\R^4$, $\R^5$ and in all sufficiently high dimensions, see problem N113.)
 \item[(ix)] \emph{A body in $\R^3$ that answers a printed question.} Write $|\cdot|$ for the volume in the respective dimension. By item (b) of \emph{Two
 reductions} the inequality $\min_uh_K(u)\,|K\cap u^\perp|\le\frac34|K|$ for all origin-symmetric convex bodies $K\subset\R^3$ would give a positive answer in
 $\R^3$. This inequality is false. Mustafaev asked \cite[Problem~5.2\,a), p.~9]{Mus06}:
@@ -452,20 +453,34 @@ local theorem \cite{ANRY21} $K_j$ is an ellipsoid for large $j$, a contradiction
 
 \emph{How it was checked.} An audit derived every step again. A second reader, who knew only the statements and the earlier items of this sheet, proved all of them. The second proof of (b) is different: it begins with the position of (a), uses the inequality
 $\int_Kh_{\Pi K}\le C^2$ that is behind (x)\,(d), and ends with a computer verification of an elementary inequality in three parameters.
+\item[(xiii)] \emph{An explicit neighbourhood of the ellipsoids.} \emph{Let $n\ge3$, let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (1), and let $B$ be the unit ball. If
+$B\subset TK\subset\bigl(1+\frac1{90n^2}\bigr)B$ for some linear map $T$, then $K$ is an ellipsoid. For $n\ge7$ the factor $1+\frac3{5n^2}$ is enough.} No smoothness is assumed. That some
+neighbourhood has this property is the theorem of \cite{ANRY21}; its size is not computed there, nor in \cite{dM26}, nor in item~(xi). For $n\ge n_0$ the statement is contained in the theorem on all bodies
+above. Together with (xii)\,(a) it says: a solution $K\subset\R^3$ that is not an ellipsoid satisfies $\mathcal E\subset K\subset1.285\,\mathcal E$ for some ellipsoid $\mathcal E$, but
+$\mathcal E\subset K\subset1.0012\,\mathcal E$ for none. For Problem~8 see problem N113, item~(iii).
+
+\emph{Idea of the proof.} By an extremal choice of $T$ one reaches a position, still near the ball, in which $r=\varrho_K^{n-1}/\int\varrho_K^{n-1}d\sigma$ has no part of degree~$2$; $\sigma$ is the
+normalized measure on the sphere. Let $\varphi=\log\varrho_K$, $\psi=\log h_K$, $d=\psi-\varphi\ge0$, and let $a(u)$ be the mean of $r$ over $S^{n-1}\cap u^\perp$, so that $h_Ka$ is constant.
+Convexity gives $1-e^{-d}\le\langle\nabla\psi,\nabla\varphi\rangle$ almost everywhere. With the weight $ra$ the right-hand side has the integral
+$-\frac1{n-1}\sum_{k\ge4}k(k+n-2)\lambda_k\|r_k\|^2$, where $r_k$ is the part of $r$ of degree $k$ and $\lambda_k$ the multiplier of $r\mapsto a$ on it; the degrees $4,8,12,\dots$ have the good
+sign. So the mean of $d$ is bounded by the degrees $6,10,14,\dots$ of $r$; for $n\le5$ the high degrees are absorbed by a second inequality, for $\int|\nabla r|^2d\sigma$, which also follows from
+convexity. The equation, tested with $r-1$, bounds $\|r-1\|^2$ by $\frac{15}{(n+1)(n+3)}\|r-1\|^2$ plus the mean of $d$ times the oscillation of $r$, with factors that depend only on $n$ and
+$\max\varrho_K/\min\varrho_K$. Near the ball the constants add up to less than $1$, so $r=1$. (There are two proofs along these lines, written independently of each other. The numbers were
+verified in exact rational arithmetic for $n\le300$ and by hand for larger $n$.)
 \end{itemize}
-\noindent\emph{Still open:} the problem itself in the dimensions $3\le n<n_0$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$; no value of $n_0$ is
-known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1); we know $C<0.8091\,|K|$. Also open: the best factor in (2); the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
+\noindent\emph{Still open:} the problem itself in the dimensions $3\le n<n_0$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$, and that are
+outside the neighbourhood in item (xiii); no value of $n_0$ is known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1); we know $C<0.8091\,|K|$. Also open: the best factor in (2); the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
 inequality are left. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$, which lies between $0.75019$ and $0.80902$ (items (ix) and (xii)).
 
 \noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(viii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the exclusions of polytopes, double cones and cylinders are known (cited above).
 In (ix) the example is new as far as we can tell; the rhombic dodecahedron, of which $K_0$ is a slightly flattened version, satisfies the inequality with $\ge$ in
 place of $>$ (Thompson 1993; Martini and Mustafaev \cite{MM10}). In (x), that $\psi=0$ characterizes ellipsoids is Martini's theorem; (a), (b) and the constant
 $1.3$ in (c) are new as far as we can tell, with short proofs; (d) rests on Fei's inequality. In (xii), the inequality (3), (b) and (c) are new as far as we can tell; the position
-in the proof of (a) is due to Petty, and the bound for isotropic measures is known (references there).
+in the proof of (a) is due to Petty, and the bound for isotropic measures is known (references there). In (xiii) the size of the neighbourhood is new as far as we can tell; its existence is known \cite{ANRY21}.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$);\\
+Audit records: \texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$; item (xiii), not contained in the papers);\\
 \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
 \texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers);\\

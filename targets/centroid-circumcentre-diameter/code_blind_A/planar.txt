@@ -6,7 +6,3 @@ c_3 in [0.597082517058752, 0.597082517059831]
 (e) Statement 2, tau=0.15: boxes by Minkowski-Radon 523, by D<0 680 (largest -8.49e-05), by Pos<Neg 199 (largest quotient 0.740)
 (e) Statement 2, tau=0.20: boxes by Minkowski-Radon 535, by D<0 1396 (largest -9.94e-06), by Pos<Neg 494 (largest quotient 0.997)
 ALL CHECKS PASSED
-
-real	0m2.296s
-user	0m1.079s
-sys	0m0.004s

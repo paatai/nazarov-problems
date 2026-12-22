@@ -1,0 +1,21 @@
+table done 78.0 s; P(0,0)=0.6007 P(x=0.1,b=0)=0.6679
+s1 cell 40 done, 79 s, fails 0, boxes 13320000 2629920 3646432 269888 0 0 0
+s1 cell 36 done, 83 s, fails 0, boxes 24278400 8739616 31058144 8503296 0 0 0
+s1 cell 32 done, 87 s, fails 0, boxes 33105600 14775328 52698688 17445472 0 0 0
+s1 cell 28 done, 91 s, fails 0, boxes 40032000 17225952 59757504 22068384 1517312 0 0
+s1 cell 24 done, 94 s, fails 0, boxes 45288000 18590112 68364224 28453760 1525376 0 0
+s1 cell 20 done, 94 s, fails 0, boxes 49104000 19319616 68659968 28455168 1525376 0 0
+s1 cell 16 done, 95 s, fails 0, boxes 51710400 20134496 68870080 28455168 1525376 0 0
+s1 cell 12 done, 95 s, fails 0, boxes 53337600 20453664 69503520 28455168 1525376 0 0
+s1 cell 8 done, 96 s, fails 0, boxes 54216000 20456352 69526496 28455168 1525376 0 0
+s1 cell 4 done, 96 s, fails 0, boxes 54576000 20456352 69526496 28455168 1525376 0 0
+s1 cell 0 done, 96 s, fails 0, boxes 54648000 20456352 69526496 28455168 1525376 0 0
+level 0: boxes 54648000; excluded by Statement 2 or chord 1794535, by Lemma 2 and Statement 2 305126, by depth 27086927, axis condition 16650041, sum<0 8172110
+level 1: boxes 20456352; excluded by Statement 2 or chord 13163710, by Lemma 2 and Statement 2 31430, by depth 2221548, axis condition 1106724, sum<0 1760237
+level 2: boxes 69526496; excluded by Statement 2 or chord 58217686, by Lemma 2 and Statement 2 15323, by depth 2105485, axis condition 2437565, sum<0 5861213
+level 3: boxes 28455168; excluded by Statement 2 or chord 28095463, by Lemma 2 and Statement 2 0, by depth 126333, axis condition 71802, sum<0 113902
+level 4: boxes 1525376; excluded by Statement 2 or chord 1525376, by Lemma 2 and Statement 2 0, by depth 0, axis condition 0, sum<0 0
+level 5: boxes 0; excluded by Statement 2 or chord 0, by Lemma 2 and Statement 2 0, by depth 0, axis condition 0, sum<0 0
+level 6: boxes 0; excluded by Statement 2 or chord 0, by Lemma 2 and Statement 2 0, by depth 0, axis condition 0, sum<0 0
+edge integrals 666078, time 96 s, boxes not excluded: 0
+ALL CONFIGURATIONS EXCLUDED

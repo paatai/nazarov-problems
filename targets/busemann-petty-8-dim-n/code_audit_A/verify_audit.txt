@@ -1,0 +1,33 @@
+# Curated by Paata Ivanisvili
+n = 3: phi_B = 0.335410197, M_n = 1.414213562, Y_n = 0.860662966, theta = 0.333333; c_p: 0.942809 1.13137 1.33333 2 3.2 9.14286 93.0909 49932.2; Lemma 2: chi up to 3.162278, phi/phi_B up to 1.414214
+  near: lambda in [1.000000,1.200000]: 1 - B1 = 0.01466 ok; C = 6.9949 ok (still true for 0.958 C); F + m1 y >= 2 (x-1)^2 ok (half second derivative in t >= 20.544 near t = 1)
+  near: lambda in [1.200000,1.400000]: 1 - B1 = 0.01901 ok; C = 6.5417 ok (still true for 0.960 C); F + m1 y >= 2 (x-1)^2 ok (half second derivative in t >= 15.192 near t = 1)
+  near: lambda in [1.400000,1.666667]: 1 - B1 = 0.01553 ok; C = 6.2407 ok (still true for 0.960 C); F + m1 y >= 2 (x-1)^2 ok (half second derivative in t >= 10.056 near t = 1)
+n = 3: 3 of 3 cells proved (near the ball 3, empty 0, with E F > 0 0; smallest m_0: 0 for E F, 0 for empty cells); covering complete; all constants C stay true with the factor 0.960; 176 intervals in t, 34288 in a
+n = 3: ALL PROVED
+n = 4: phi_B = 0.346531912, M_n = 1.490188240, Y_n = 0.833040551, theta = 0.500000; c_p: 0.931368 1.16421 1.42857 2.38095 4.329 16.65 336.183 1.23445e+06; Lemma 2: chi up to 3.872983, phi/phi_B up to 1.490188
+  near: lambda in [1.000000,1.050000]: 1 - B1 = 0.01198 ok; C = 9.7484 ok (still true for 0.956 C); F + m1 y >= 1 (x-1)^2 ok (half second derivative in t >= 6.710 near t = 1)
+  near: lambda in [1.050000,1.100000]: 1 - B1 = 0.02187 ok; C = 9.4849 ok (still true for 0.958 C); F + m1 y >= 1 (x-1)^2 ok (half second derivative in t >= 5.790 near t = 1)
+  near: lambda in [1.100000,1.200000]: 1 - B1 = 0.03803 ok; C = 9.3286 ok (still true for 0.956 C); F + m1 y >= 1 (x-1)^2 ok (half second derivative in t >= 3.934 near t = 1)
+  near: lambda in [1.200000,1.300000]: 1 - B1 = 0.04758 ok; C = 8.9013 ok (still true for 0.956 C); F + m1 y >= 1 (x-1)^2 ok (half second derivative in t >= 2.720 near t = 1)
+  near: lambda in [1.300000,1.400000]: 1 - B1 = 0.05262 ok; C = 8.4968 ok (still true for 0.958 C); F + m1 y >= 1 (x-1)^2 ok (half second derivative in t >= 1.627 near t = 1)
+n = 4: 29 of 29 cells proved (near the ball 5, empty 18, with E F > 0 6; smallest m_0: 0.0659 for E F, 0.00015 for empty cells); covering complete; all constants C stay true with the factor 0.960; 890 intervals in t, 256011 in a
+n = 4: ALL PROVED
+n = 5: phi_B = 0.354341693, M_n = 1.539600718, Y_n = 0.814680124, theta = 0.600000; c_p: 0.92376 1.18769 1.5 2.7 5.4 26.0357 894.682 1.50943e+07; Lemma 2: chi up to 4.582576, phi/phi_B up to 1.539601
+  Lemma 3, p = 1: l = 0.25, A = 1.226149: - C_p - l Phi/phi_B <= -1.229697  ok
+  Lemma 3, p = 1: l = 0.2, A = 1.173641: - C_p - l Phi/phi_B <= -1.177182  ok
+  Lemma 3, p = 1: l = 0.15, A = 1.115717: - C_p - l Phi/phi_B <= -1.121251  ok
+  Lemma 3, p = 1: l = 0.15, A = 1.115717: - C_p - l Phi/phi_B <= -1.121251  ok
+  Lemma 3, p = 8: l = 11, A = -8.128333:  C_p - l Phi/phi_B <= -8.200518  ok
+  Lemma 3, p = 8: l = 9.25, A = -6.240795:  C_p - l Phi/phi_B <= -6.320315  ok
+  Lemma 3, p = 8: l = 7.45, A = -4.211755:  C_p - l Phi/phi_B <= -4.296789  ok
+  Lemma 3, p = 8: l = 5.85, A = -2.324582:  C_p - l Phi/phi_B <= -2.415397  ok
+  Lemma 3, p = 12: l = 51.9, A = -41.583736:  C_p - l Phi/phi_B <= -42.112423  ok
+  Lemma 3, p = 12: l = 51.9, A = -41.583736:  C_p - l Phi/phi_B <= -42.112423  ok
+  Lemma 3, p = 12: l = 51.6, A = -41.237965:  C_p - l Phi/phi_B <= -41.767528  ok
+  Lemma 3, p = 12: l = 42.25, A = -30.176457:  C_p - l Phi/phi_B <= -30.759213  ok
+  near: lambda in [1.000000,1.010000]: 1 - B1 = 0.00479 ok; C = 14.3463 ok (still true for 0.952 C); F + m1 y >= 0.5 (x-1)^2 ok (half second derivative in t >= 5.645 near t = 1)
+  near: lambda in [1.010000,1.020000]: 1 - B1 = 0.00942 ok; C = 14.2029 ok (still true for 0.956 C); F + m1 y >= 0.5 (x-1)^2 ok (half second derivative in t >= 3.907 near t = 1)
+  near: lambda in [1.020000,1.030000]: 1 - B1 = 0.01387 ok; C = 14.1327 ok (still true for 0.954 C); F + m1 y >= 0.5 (x-1)^2 ok (half second derivative in t >= 2.067 near t = 1)
+n = 5: 358 of 358 cells proved (near the ball 3, empty 222, with E F > 0 133; smallest m_0: 0.00125 for E F, 2.43e-06 for empty cells); covering complete; all constants C stay true with the factor 0.980; 14302 intervals in t, 2111439 in a
+n = 5: ALL PROVED

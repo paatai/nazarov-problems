@@ -165,3 +165,14 @@ central section forces a large support function in the same direction, and all m
 $\int|\nabla\omega(\varrho_K)|^2d\sigma$, and $a-1$ is the spherical Radon transform of $\varrho_K^{4}-1$, whose multipliers are at most $1/8$ in degrees $\ge4$; the degree $2$ is controlled because
 $\varrho_K^{7}$ has no part of degree $2$. Only the distribution of $\varrho_K$ enters, and the remaining inequality is a linear program, which is solved by dual certificates in one variable.
 ```
+
+## Errata after the audit (22 December 2026)
+
+The text above is the audited version (md5 58cf19c72d809974d9a1db47a2c362f4); it was not changed. Hostile audit A2 (`audit_hostile_A2.md`) found no error in the proofs. Corrections of wording:
+
+1. *Section 6 (b).* The lower bound of Λ needs p = (n−2)/2 ≥ 1, that is n ≥ 4.
+2. *Sections 1, 2, 5.* E Γ may be negative for a body that is not a solution; then Theorem B₅ is the isoperimetric inequality for this body. In Section 5 (v) log(1+w) is defined, because 1+w ≥ V/v > 0.
+3. *Section 7, (2).* (4.1) is checked by the two programs in double precision with margins. A proof in interval arithmetic, for all a and all x, is in `code_audit_A2/verify5.cpp`.
+4. *Output `p8_n5.txt`.* "E F >= 1.00000" is a marker: every cell of this λ-interval is empty or is finished in step (iv).
+5. *Certificate file.* A new run of `p8_n.py` gives multipliers that differ by up to 1.1·10⁻⁶; the stored file `p8_n5_certificates.json` is the certificate.
+6. *Section 11* is replaced by the text of the sheet N113.

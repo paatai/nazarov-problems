@@ -25,7 +25,7 @@ The repair M4 was checked line by line by the merger: a(ε;S) = k₊(S,y₊) is 
 
 ## Deviations from the audits
 
-None. For Section 7.6 both audits propose a text; the text of audit 1 is used. The optional theorem in Section 4 of audit 1 (ℝ¹⁴ and ℝ²⁶ without closeness to the ball) is not one of the required fixes and is not included. By audit 1 both cases have passed hostile audit and blind reconstruction, and complete sections with proofs are ready (`code_audit1/section_R14.tex`, `section_R26.tex`, inserted by `extra_theorem.py`).
+None. For Section 7.6 both audits propose a text; the text of audit 1 is used. The optional theorem in Section 4 of audit 1 (ℝ¹⁴ and ℝ²⁶ without closeness to the ball) is not one of the required fixes and is not included. Both cases have passed hostile audit and blind reconstruction and were recorded at 14:20 PT, after this merge (sheet N110, item (vi)); audit 1 has written complete sections with proofs. The second auditor has read them line by line and recomputed the computer algebra: correct, one wording changed (`code_audit2/second_reading_R14_R26.md`). Tested patches for the final text: `code_audit2/optional_both_final.diff` (34 pages), `code_audit2/optional_d14_final.diff` (30 pages).
 
 ## Statements and checks
 

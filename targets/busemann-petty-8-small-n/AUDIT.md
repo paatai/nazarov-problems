@@ -1,12 +1,12 @@
 Curated by Paata Ivanisvili
 
-# AUDIT: target `busemann-petty-8-small-n` (N113, the eighth Busemann–Petty problem in ℝ⁴; 22 December 2026, PT)
+# AUDIT: target `busemann-petty-8-small-n` (N113, the eighth Busemann–Petty problem in ℝ⁴ and ℝ⁵; 22 December 2026, PT)
 
-**Result on record.** Problem 8 of Busemann and Petty has a positive answer in ℝ⁴: every origin-symmetric convex body K ⊂ ℝ⁴ whose surface area measure has the density C·|K∩u^⊥|⁵ is an ellipsoid. No smoothness, no closeness to an ellipsoid. It follows from the affine isoperimetric inequality and from a new inequality for all bodies in isotropic position:
+**Results on record.** Part A2 (Section 8): Problem 8 of Busemann and Petty has a positive answer in ℝ⁵. Part A (Sections 1–6): it has a positive answer in ℝ⁴: every origin-symmetric convex body K ⊂ ℝ⁴ whose surface area measure has the density C·|K∩u^⊥|⁵ is an ellipsoid. No smoothness, no closeness to an ellipsoid. It follows from the affine isoperimetric inequality and from a new inequality for all bodies in isotropic position:
 
 S(K)⁴(∫A_K⁴)⁵ ≥ 256π⁴|K|³(∫A_K⁵)⁴, with equality only for balls.
 
-The proof of the inequality is computer-assisted (inequalities between explicit functions of one variable, proved in interval arithmetic). With `targets/volume-product-intersection-body` (n = 3) Problem 8 is answered completely in dimensions 3 and 4. N113 stays **partial**: open for n ≥ 5, for bodies without symmetries.
+The proof of the inequality is computer-assisted (inequalities between explicit functions of one variable, proved in interval arithmetic). With `targets/volume-product-intersection-body` (n = 3) Problem 8 is answered completely in dimensions 3 and 4. N113 stays **partial**: open for 6 ≤ n < n₀, for bodies without symmetries (n ≥ n₀: Section 7).
 
 ## 1. Files
 
@@ -22,7 +22,7 @@ The proof of the inequality is computer-assisted (inequalities between explicit 
 | `code_record/check_sheet.cpp`, `sheet_tables.py`, `check_sheet.txt` | 3585a49d24aaccad0a5e464cd94fc665, 2509d32e370d97ea784e8af66577e9b7, 777c40da12d9fec57b8392032d9d5f02 |
 | `code_record/sheet_steps4.py`, `sheet_steps4.txt` | 75bf53d9b069c5a4f3aba5d51e0ce1f6, 995937e865e4995636f6d73666c7ba7a |
 
-`SKETCH.md`, `MAIN_READY.txt` and `code_A2/` are plans and work in progress; nothing of them is on record.
+`SKETCH.md`, `MAIN_READY*.txt` and `code_A3/` are plans and work in progress; nothing of them is on record.
 
 ## 2. Verdicts
 
@@ -71,3 +71,56 @@ Theorems 1 and 2 are now stated for n = 3 and n = 4 together. The proof of Theor
 ## 7. Later results
 
 - 22 December 2026, 12:29 PT: Problem 8 is answered also for all n ≥ n₀, with an absolute constant n₀ that is not computed (`targets/volume-product-global/AUDIT.md`, Section 9; Theorem 3 on the sheet N113). In this file "open for n ≥ 5" is to be read as "open for 5 ≤ n < n₀".
+
+## 8. Part A2: the eighth problem in ℝ⁵
+
+**Theorem A₅.** Every origin-symmetric convex body K ⊂ ℝ⁵ whose surface area measure has the density C·|K∩u^⊥|⁶ is an ellipsoid. No smoothness, no closeness to an ellipsoid.
+**Theorem B₅.** For every isotropic origin-symmetric convex body K ⊂ ℝ⁵ with Eρ⁴ = 1: V/v−1 ≥ E Γ(a,h/N^{1/5}), with equality only for the ball. **Proposition 2.** For solutions the opposite inequality holds, in every dimension n ≥ 3 and in every position. (Notation: `constructor_A2.md`, Section 1.)
+
+### 8.1. Files
+
+| file | md5 |
+|---|---|
+| `constructor_A2.md` | audited 58cf19c72d809974d9a1db47a2c362f4; with errata 40676a8040e244cf8e757c2d3b7e1b64 |
+| `blind_statements_A2.md` | 4cd1620964c36154a53a09f23c1eb2f3 |
+| `audit_hostile_A2.md` | d4a0dcac7277d0283205418b07445a7f |
+| `blind_reconstruction_A2.md` (final version, 14:18 PT) | 485341d6f96a7f74ef94c6a53792c5e9 |
+| `code_A2/p8_n.py`, `verify_n5.py`, `p8_n5_certificates.json` | 7dac88ae13d726f94cde91e817e1ac77, de1d52f75ed9a4d8d2d502238acd8e49, b4985e84ab4342300f3ec0798110c95a |
+| `code_audit_A2/verify5.cpp`, `convert5.py`, `verify5.txt` | c32e1b0a55df56392e301c9da34ac856, 60064ff3af68156ad0bec525dca4fa11, 0ae8890df893e51a99d7f0228da84cf5 |
+| `code_blind_A2/verify5.cpp`, `verify5.py`, `certificate5.json` | 527a5171a3daf333a484dbd3fecf91ac, 8faedf140be659d69c66a8434a6afebc, 01d3da94fcac47f944c47bcac71b9502 |
+
+### 8.2. Verdicts
+
+| Check | Time (PT) | Verdict |
+|---|---|---|
+| hostile audit A2 | 13:33–13:49 | Proposition 2, Lemmas 6–8, Sections 5, 6, the computation, Theorems B₅ and A₅ VALID; no gap. Six fixes of wording |
+| blind reconstruction A2, level 1 | 13:32–14:18 | Proposition 2, Theorem B₅ and Theorem A₅ PROVED, with another proof of Proposition 2 and of Theorem B₅ and an own certificate |
+
+**The two proofs of Theorem B₅.** In both a large central section forces a large support function in the same direction (comparison with truncated cones), the surface area is bounded from below by a Dirichlet integral with the spectral gap 28, and everything is reduced to the law of ρ in cells.
+- *Constructor:* parameters λ, N; many moments of ρ; near the ball a splitting of ρ at 3/2 with the Faber–Krahn inequality; one region and 203 cells.
+- *Blind reconstruction:* parameters λ, N and the inradius r₀; a slab lemma for small r₀; no Faber–Krahn inequality, no moments except Eρ⁴, Eρ⁵, Eρ⁷; 464 cells.
+
+**Computations** (every program proves its inequalities on whole intervals and checks the covering).
+
+| certificate | program | remark |
+|---|---|---|
+| constructor | `code_A2/p8_n.py` | ball arithmetic; (4.1) in double precision with margins |
+| | `code_A2/verify_n5.py` | numpy interval arithmetic; (4.1) in double precision with margins |
+| | `code_audit_A2/verify5.cpp` | own code of the audit; everything in interval arithmetic, (4.1) for all a and x; 235 of 235 entries |
+| blind reconstruction | `code_blind_A2/verify5.cpp` | own interval arithmetic, 577718 boxes |
+| | `code_blind_A2/verify5.py` | other method: polynomials in (r_a+x)^{1/2}, ball arithmetic |
+
+*Third reading.* The recorder (author of the audits A and A2) read the blind reconstruction completely, checked its Sections 1 and 3–7 step by step, and compared the final version with the first one. He did not write a program for its certificate. The outline on the sheet was written by him from `constructor_A2.md`; the proof of (B) there is that of Proposition 2.
+
+### 8.3. Known and new
+
+New as far as we can tell: Theorems A₅, B₅ and Proposition 2 (searches: `audit_hostile_A2.md`, Section 5; `blind_reconstruction_A2.md`, Section 11). Known: the local theorem for all n ≥ 3 (Alfonseca, Nazarov, Ryabogin, Yaskin 2021).
+
+### 8.4. What stays open
+
+Problem 8 for 6 ≤ n < n₀, for bodies without symmetries. The method does not close for n = 6 as it stands (floating point). In all tests E Γ is negative for isotropic bodies, except for tiny values near the ball; so the inequality itself has much room.
+A further proof for n = 3, 4, 5 is in `../busemann-petty-8-dim-n`; it has not been checked at the time of this record.
+
+### 8.5. Record
+
+22 December 2026, 14:20 PT. Sheet N113 (14 pages): Theorem 1 is now stated for n = 3, 4, 5; new subsection "Dimension five" (Theorem 4, proof of Theorem 1 for n = 5, outline of the proof of Theorem 4, how it was checked); head, credits, "Still open" and the note on the paper brought up to date. Sheet N112: one sentence in item (viii). `catalog/openness/D_convex.md` (one line), `/tmp/coord/log/N113.md`, `/tmp/coord/progress/N113.md`, `/tmp/coord/yaml/N113.yaml`. Progress and result unchanged (partial); literature status unchanged.

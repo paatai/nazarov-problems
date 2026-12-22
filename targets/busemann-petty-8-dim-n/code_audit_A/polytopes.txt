@@ -1,0 +1,7 @@
+# Curated by Paata Ivanisvili
+n = 3, c = 1.00: lambda 1.0866, N 1.0197, mean of a 0.9991; left 0.3985, E Gamma -0.2061; E F_cell 0.1031 <= V_2 - N^th(1 + E Gamma) = 0.6086; min C(a-1)^2 - Gamma 1.3e-03; E F - B1 = 0.0101
+n = 3, c = 1.30: lambda 1.0531, N 1.0130, mean of a 0.9992; left 0.2879, E Gamma -0.0627; E F_cell 0.0694 <= V_2 - N^th(1 + E Gamma) = 0.3521; min C(a-1)^2 - Gamma 2.1e-03; E F - B1 = 0.0115
+n = 3, c = 1.60: lambda 1.0176, N 1.0044, mean of a 0.9994; left 0.1896, E Gamma -0.0127; E F_cell 0.0235 <= V_2 - N^th(1 + E Gamma) = 0.2026; min C(a-1)^2 - Gamma 3.7e-10; E F - B1 = 0.0136
+n = 3, c = 2.00: lambda 1.0326, N 1.0082, mean of a 1.0011; left 0.2269, E Gamma -0.0376; E F_cell 0.0439 <= V_2 - N^th(1 + E Gamma) = 0.2652; min C(a-1)^2 - Gamma 1.3e-03; E F - B1 = 0.0126
+n = 3, c = 2.40: lambda 1.0722, N 1.0181, mean of a 1.0013; left 0.3946, E Gamma -0.0773; E F_cell 0.0975 <= V_2 - N^th(1 + E Gamma) = 0.4748; min C(a-1)^2 - Gamma 6.8e-03; E F - B1 = 0.0101
+n = 3, c = 3.00: lambda 1.1000, N 1.0240, mean of a 1.0009; left 0.5392, E Gamma -0.1747; E F_cell 0.1279 <= V_2 - N^th(1 + E Gamma) = 0.7196; min C(a-1)^2 - Gamma 6.9e-03; E F - B1 = 0.0089

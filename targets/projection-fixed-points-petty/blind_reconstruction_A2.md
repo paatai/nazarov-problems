@@ -2,15 +2,15 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1) of `blind_statements_A2.md` (N108, d = 3)
 
-Read: the statements file (md5 41446eab4cee3fcee13bb52d81468c77), the rules, the sheet `problems/N108-*/problem.tex` and the paper `paper/projection-body-fixed-points-3d/main.tex` (both allowed). No other file of the target folder was opened. There is no hints file and no hint was asked for. The sheet contains an outline of a proof of D1(a) ("tenth pass"); so D1(a) is not blind in the strict sense.
+Read: the statements file (md5 41446eab4cee3fcee13bb52d81468c77), the rules, the sheet `problems/N108-*/problem.tex` and the paper `paper/projection-body-fixed-points-3d/main.tex` (both allowed). No other file of the target folder was opened, and no literature search was made. (A first run on 22 December, 10:09 PT, only read these files and stopped; this report was written from 13:55 PT, first version 13:58 PT.) There is no hints file and no hint was asked for. The sheet contains an outline of a proof of D1(a) ("tenth pass"); so D1(a) is not blind in the strict sense.
 
 ## Verdicts
 
 | Statement | Verdict | Level |
 |---|---|---|
 | D1(a), base not a parallelogram | PROVED (Section 4) | 1 |
-| D1(b), parallelepipeds | in work | 1 |
-| D2 | proved from D1 (Section 3), so it has the verdict of D1 | 1 |
+| D1(b), parallelepipeds | OPEN: not proved here; an exact identity, a lemma, a route and the gap are in Section 5 | 1 |
+| D2 | OPEN: proved only as a consequence of D1 (Section 3); by D1(a) it holds away from parallelepipeds, and the rest is equivalent to D1(b) (5.5) | 1 |
 | D3 | PROVED (Section 1) | 1 |
 | D4 | PROVED (Section 2) | 1 |
 
@@ -61,10 +61,10 @@ N is the generating measure of K = c^{-1}Π(ΠK), so N = S_{ΠK}/(2c) by the uni
 
 Suppose that D1 is false for L = C x [-1,1], C not a parallelogram. Then there are solutions K_j -> L that are not prisms (after linear maps). Their measures N_j converge weakly to N_L = ν + (δ_{e3}+δ_{-e3})/2, where ν is an even measure on the unit circle of the plane R^2 of C, h_C(x) = int |x.w| dν(w). ν is not concentrated on two pairs ±w1, ±w2. N_j has no atoms. J is the rotation of R^2 by a right angle, det(w,b) = Jw.b, D = int int |det(w,w')| dν^2. By (0.1), |L| = 4D, so c_j -> 8|L| = 32D.
 
-**4.1. The measure near the pole.** Let U = {|v'| < η|v_3|}, v = (v',v_3), M_j = int_U |v_3| dN_j -> 1, and let α_j be the law of a = v'/v_3 on U with the weight |v_3|/M_j. α_j -> δ_0, and α_j has no atoms. For p = ω(a,1), p' = ω'(a',1) in U, e = (w,s), e' = (w',s') outside U put d = w - sa, d' = w' - s'a'. Then p x e = ω (a,1) x (d,0), and
+**4.1. The measure near the pole.** Let η_0 > 0 be small, U = {|v'| < η_0|v_3|}, v = (v',v_3), M_j = int_U |v_3| dN_j -> 1, and let α_j be the law of a = v'/v_3 on U with the weight |v_3|/M_j. α_j -> δ_0, and α_j has no atoms. For p = ω(a,1), p' = ω'(a',1) in U, e = (w,s), e' = (w',s') outside U put d = w - sa, d' = w' - s'a'. Then p x e = ω (a,1) x (d,0), and
  (4.2) (p x e) x (p' x e') = ωω' det(d,d') (o,1), o = the common point of the lines a + Rd and a' + Rd'.
-Use (4.1) with Φ = |v_3| 1_U. The left side tends to 32D. The quadruples with exactly one of v1, v2 and exactly one of v3, v4 in U contribute, by (4.2) and Fatou's lemma, at least 8*4*D in the limit (for det(w,w') != 0 we have o -> 0). So all other quadruples together contribute o(1), and for |ψ| <= 1, uniformly,
- (4.3) E_{α_j} ψ = (1/D) int |det(d,d')| ψ(o) 1{|o|<η} dα_j(a) dα_j(a') dN_j(e) dN_j(e') + o(1), e, e' outside U.
+Use (4.1) with Φ = |v_3| 1_U. The left side tends to 32D. The quadruples with exactly one of v1, v2 and exactly one of v3, v4 in U contribute, by (4.2) and Fatou's lemma, at least 8*4*D in the limit (for det(w,w') != 0 we have o -> 0 in probability). So all other quadruples together contribute o(1), and so does the part with |o| >= η_0; for |ψ| <= 1, uniformly,
+ (4.3) E_{α_j} ψ = (1/D) int |det(d,d')| ψ(o) 1{|o|<η_0} dα_j(a) dα_j(a') dN_j(e) dN_j(e') + o(1), e, e' outside U.
 
 **4.2. Rescaling.** Θ(a) = min(1,|a|^2), S_j(R) = inf_z E_{α_j} Θ((a-z)/R). S_j is continuous and nonincreasing, S_j(R) -> 1 for R -> 0 (no atoms), and S_j(R) -> 0 for j -> infinity, R fixed. For σ in (0,1/2), chosen below, let S_j(R_j) = σ, with a minimiser z_j; R_j, z_j -> 0. Let β_j be the law of b = (a-z_j)/R_j. For a subsequence β_j -> β on R^2 compactified by the circle of directions at infinity. As E Θ(b) = σ, the mass β_∞ at infinity is <= σ.
 *No mass at infinity.* Let b be near the infinite point in the direction u, b' bounded, w not parallel to u, det(w,w') != 0. Then the line b + Rd is far from 0 and o is far from 0. So (4.3) gives β_∞ >= 2 β_∞ (1-β_∞) min_u p(u), p(u) = 1 - Y_u/D, where Y_u is the integral of |det(w,w')| over the pairs with w parallel to u. The pairs with w parallel to u and those with w' parallel to u are disjoint where det != 0; so 2Y_u <= D, with equality only if ν lives on Ru and one further direction. This is excluded, and Y_u > D/4 for finitely many u only; so p(u) >= 1/2 + κ_1, κ_1 > 0. If (1-σ)(1+2κ_1) > 1, then β_∞ = 0.
@@ -91,3 +91,34 @@ over the pairs with |det(w,w')|, |det(w0,w')| >= δ. For γ in [0,2] let h_γ >=
 (3) By (2) and (1), I_τ, I_{2τ}, ... are finite as long as the exponent before the step is <= 2. So I_2 < infinity. But g(ξ) >= (1-|f(ξ)|^2)/2 = E(1-cos ξ.(b-b'))/2 >= c_u|ξ|^2 for small ξ in every direction u for which u.b is not constant almost surely. As β is not a point mass, there is at most one exceptional direction. So I_2 = infinity, a contradiction. QED
 
 *Remarks.* For a parallelogram, (2/D)ρ(A_{1-γ}A_γ) = 1 for all γ and δ = 0: 4.2 and 4.3 fail exactly there, and (4.4) is solved by every product law. The proof uses only (4.1), c <= 8|K| -> 8|L|, and that N_j has no atoms.
+
+## 5. D1(b), parallelepipeds: OPEN (not proved here)
+
+What is proved, and where the argument stops. Let K_j be solutions that are not prisms, K_j -> the cube, N_j -> (1/2) sum_i (δ_{e_i}+δ_{-e_i}).
+
+**5.1. An exact identity (proved).** For x in R^3 let q1 = (x.v1)[v2v3v4], q2 = -(x.v2)[v1v3v4], q3 = (x.v3)[v1v2v4], q4 = -(x.v4)[v1v2v3], sum 0, and m as in D3. As in Section 1, for every zonoid (3/16)(8|K|h_K(x) - h_{Π²K}(x)) = int^4 m(x;v) dN^4 =: μ_N(x) (this is also in the sheet). So for a solution
+ (5.1) μ_N(x) = (3/16) θ h_K(x) for all x in R^3, θ > 0 if K is not a prism.
+So μ_N(x)/h_K(x) does not depend on x. In particular μ_N(e_2) >= c_0 G, G = int_{S^2} μ_N dσ, with c_0 > 0 near the cube. *A contradiction follows, and D1(b) is proved, if*
+ (5.2) μ_{N_j}(λ_j) = o(G_j) for some linear forms λ_j -> e_2.
+
+**5.2. Why (5.2) should hold.** Write the points of N near e_1, e_2, e_3 as e = (1,y,z), (r,1,t), p = (a,b,1). In a quadruple p, p', (1,y,z), (r,1,t) two of the q_i are ±x_3 up to small errors, and the other two are x_1[p p' (r,1,t)] and x_2[p p' (1,y,z)], about -x_1(a-a') and x_2(b-b'). So for generic x the integrand m is of first order, about min(|x_1(a-a')|, |x_2(b-b')|) for one half of the signs of x; for x = e_2 it is at most min(|b|, |b'|, |y||[p p' (r,1,t)]|), of second order. `check_cube.py`: for random clusters of size ε, μ_N(x)/ε at generic x, and μ_N(e_k)/ε^2 and W/ε^2, converge to positive numbers.
+*Measures with few atoms.* If N_j is the cube measure plus a small mass s on the coordinate planes, then μ_N(e_k) = O(s^3), and at generic x there is a positive term of order s^2 as soon as two different planes are charged. So (5.1) leaves only one plane, that is, a prism to leading order.
+*The one dangerous case.* μ_N(e_2) is comparable with G only if b is as small as the products y(a-a'), and the same for all three coordinates (a cyclic pattern of large and small deviations). For the typical points this is excluded by the following lemma.
+
+**5.3. Lemma 5.1 (proved).** *Let the clusters be cones of opening η_j -> 0 with N_j(outside) -> 0, let a have the median 0, and let t_j > 0 be such that b/t_j is tight. Then (y-y')(a-a')/t_j -> 0 in probability, where p = (a,b,1), p' and (1,y,z), (1,y',z') are independent points of the clusters 3 and 1. The same holds for every permutation of the coordinates.*
+*Proof.* Write t = t_j, η = η_j. As in 4.1, up to o(1) in total variation (a,b) has the law of the common point (A,B) of the line through p and (1,y,z) and the line through p' and (r,1,t'), all four points independent. (The pairs (e,e') near the same axis have |det(d,d')| -> 0.) With
+ y~ = (y-zb)/(1-za), β^ = (b-ya)/(1-za), r~ = (r-t'a')/(1-t'b'), α' = a' - r~b'
+the lines are B = β^ + y~A and A = α' + r~B; α' is independent of (p, y, z).
+(1) B/t is tight and |y~ r~| <= 4η^2; so B/t = β^/t + y~α'/t + o(1) in probability. Hence, for the characteristic functions, |E e^{iξB/t}| <= E_{p,y,z}|E_{α'} e^{iξ y~α'/t}| + o(1). The left side is close to 1 for small ξ, uniformly in j; so y~(α'-α'')/t is tight, α'' an independent copy. Since r~b'/t -> 0 and zb(a'-a'')/t -> 0, also y(a'-a'')/t is tight, and so is ya/t, because a has the median 0.
+(2) Therefore β^ = b-ya+o(t), y~α' = ya'+o(t) and A = a'+o(t), so B - τA = (b-ya) + (y-τ)a' + o(t) in probability, uniformly for |τ| <= 2η. Let s(ξ) = sup_{|τ|<=2η} |E e^{iξ(b-τa)/t}| and f_a(ξ) = E e^{iξa}. Since y is independent of p and p', s(ξ) <= s(ξ) sup_τ E_y|f_a(ξ(y-τ)/t)| + o(1). For small |ξ| we have s(ξ) >= |E e^{iξb/t}| >= 1/2; so there are τ_j with E_y(1-|f_a(ξ(y-τ_j)/t)|) -> 0. Because (1-|f(u-v)|)^{1/2} <= C[(1-|f(u)|)^{1/2} + (1-|f(v)|)^{1/2}] for characteristic functions, E_{y,y'}(1-|f_a(ξ(y-y')/t)|) -> 0 for all small ξ. Integration over ξ gives the claim. QED
+
+**5.4. The gap.** Lemma 5.1 controls the typical size of the deviations. (5.2) is a statement about integrals, and I have not proved it. Missing is a bound o(G) for two kinds of quadruples: (i) two points near e_1 and two near e_2 (or e_3 and e_2), where m at e_2 is only bounded by min(|y||t-t'|, |z-z'|) and rare large deviations can matter; (ii) quadruples with points outside the three clusters, whose mass tends to 0, but not faster than the deviations. So Section 5.2 is a heuristic argument, not a proof, and D1(b) stays open in this report.
+*Note (not checked in detail, not used).* For (i), and for the main quadruples p, p', (1,y,z), (r,1,t), rare large deviations seem to be harmless: let t* be the largest scale at which the product, for example |y||t-t'|, exceeds t* with a probability >= δ. Above t* one gains the factor δ. Below t* the contribution is O(t*), and by Lemma 5.1 the third deviation z is not tight at the scale t*, which should give G/t* -> infinity through a bound G >= c int P(|y|>s)P(|z|>s) ds. This needs such lower bounds for G, which I have only sketched. For (ii) I have no written argument. A plan: sort all points of N by their largest coordinate instead of using small cones, so that no point is outside the clusters; the deviations are then <= 1 and small in mean. Most types of quadruples then seem to have simple bounds by products of independent deviations. The types with two points near e_3, one near e_1 and one near e_2, with three near e_1 and one near e_2, and with two near e_1 and two near e_2 (and their mirror images) need Lemma 5.1. The lower bounds for G have to be proved in this setting.
+
+**5.5. Consequences without D1(b) (proved).** D2 holds away from parallelepipeds: for every δ > 0 there is ε > 0 such that d(K,L) >= 1+ε for every solution K that is not a prism and every prism L with d(L, cube) >= 1+δ. If solutions K_j that are not prisms satisfy c_j/|K_j| -> 8, or d(K_j,L_j) -> 1 for prisms L_j, then d(K_j, cube) -> 1. (Section 3, with D1(a) only.) So D2 is equivalent to D1(b).
+
+## 6. Numerical checks (`code_blind_A2/`; no part of the proofs)
+
+* `check_D3_D4.py`: D3 for random zonotopes with 4, 5, 6 generators (for 4 and 5 generators both sides vanish, since m = 0 if two of the six vectors are equal up to a factor; for 6 generators 1491.208659 on both sides); and the first step of 2(3), the derivative of |ΠK_t| for a random variation.
+* `check_spectral.py`: Lemma 4.1 for random measures with 2, 3, 4, 6, 12 directions: 2ρ(A_{1/2})^2/D >= 1, with 1.000000 for two directions, and ρ(A_{1-γ}A_γ) >= ρ(A_{1/2})^2.
+* `check_cube.py`: the orders of μ_N and W near the cube used in 5.2.

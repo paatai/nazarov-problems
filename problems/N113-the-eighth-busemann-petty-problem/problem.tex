@@ -18,6 +18,7 @@
 \newtheorem*{thmone}{Theorem 1}
 \newtheorem*{thmtwo}{Theorem 2}
 \newtheorem*{thmthree}{Theorem 3}
+\newtheorem*{thmfour}{Theorem 4}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -38,11 +39,11 @@
 Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~8, p.~1, and the discussion of smoothness on p.~3 of the
 arXiv version \cite{ANRY21}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3$, for $n=4$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer for $n=3$, for $n=4$ and in all sufficiently high
-dimensions. There is an absolute constant $n_0$, which is not computed, such that for $n\in\{3,4\}$ and for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2)
-is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. (The proof for $n=4$ is computer-assisted.) In every dimension $n\ge3$ every body of revolution satisfying (2) is an
-ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. Open: $5\le n<n_0$, for bodies without such symmetries (see the section \emph{Our progress} below).
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3,4,5$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer for $n=3,4,5$ and in all sufficiently high
+dimensions. There is an absolute constant $n_0$, which is not computed, such that for $n\in\{3,4,5\}$ and for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2)
+is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. (The proofs for $n=4$ and $n=5$ are computer-assisted.) In every dimension $n\ge3$ every body of revolution satisfying (2) is an
+ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. An explicit neighbourhood of the ellipsoids contains no other solutions. Open: $6\le n<n_0$, for bodies without such symmetries (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -106,14 +107,14 @@ Zarbaliev \cite[\S1]{MMZ25} (2025) write that of the ten problems of \cite{BP56}
 verified (passed hostile audit and blind reconstruction); partial result. Equation (2) is understood in the weak sense of the precise restatement. We write
 $A_K(\theta)=\mathrm{vol}_{n-1}(K\cap\theta^\perp)$ and $|\cdot|$ for the volume in $\R^n$. $K^\circ$ is the polar body of $K$, and $IK$ is the intersection body, i.e.\ $\rho_{IK}=A_K$.
 
-\subsection*{Dimensions three and four: a complete answer}
+\subsection*{Dimensions three, four and five: a complete answer}
 \begin{thmone}
-Let $n\in\{3,4\}$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (2): for some constant $C>0$ the surface area measure of $K$ has the density
+Let $n\in\{3,4,5\}$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (2): for some constant $C>0$ the surface area measure of $K$ has the density
 $C\,\mathrm{vol}_{n-1}(K\cap\theta^\perp)^{n+1}$ with respect to $\sigma$. Then $K$ is an ellipsoid.
 \end{thmone}
-\noindent So Problem~8 has a positive answer for $n=3$ and for $n=4$. No smoothness and no closeness to an ellipsoid is assumed. The original formulation \cite{BP56}, in which the Gauss
-curvature at the points of the boundary with normal $\theta$ is proportional to $\mathrm{vol}_{n-1}(K\cap\theta^\perp)^{-n-1}$, is included. The theorem follows from an inequality for all
-bodies. Let $\kappa_n$ be the volume of the unit ball in $\R^n$.
+\noindent So Problem~8 has a positive answer for $n=3$, $n=4$ and $n=5$. No smoothness and no closeness to an ellipsoid is assumed. The original formulation \cite{BP56}, in which the Gauss
+curvature at the points of the boundary with normal $\theta$ is proportional to $\mathrm{vol}_{n-1}(K\cap\theta^\perp)^{-n-1}$, is included. The theorem follows from inequalities for all
+bodies: Theorem~2 for $n=3$ and $n=4$, Theorem~4 below for $n=5$. Let $\kappa_n$ be the volume of the unit ball in $\R^n$.
 \begin{thmtwo}
 Let $n\in\{3,4\}$, and let $K\subset\R^n$ be an origin-symmetric convex body in isotropic position, that is, $\int_K\langle y,u\rangle^2dy$ does not depend on $u\in S^{n-1}$. Let $S(K)$ be its
 surface area. Then
@@ -125,7 +126,7 @@ with equality only for balls.
 \noindent The constant $n^{n+1}\kappa_n^2$ is $144\pi^2$ for $n=3$ and $256\pi^4$ for $n=4$. In other positions (3) can fail, for example for the box
 $[-1,1]^2\times[-\frac1{10},\frac1{10}]$ in $\R^3$. The proof for $n=3$ can be checked by hand; the proof for $n=4$ ends with a computation in interval arithmetic.
 
-\begin{proof}[Proof of Theorem 1 from Theorem 2]
+\begin{proof}[Proof of Theorem 1 for $n=3$ and $n=4$ from Theorem 2]
 Let $h=h_K$, $A=A_K$ and $S=S(K)$. By (2), $S=C\int A^{n+1}d\sigma$ and $n|K|=\int h\,dS_K=C\int hA^{n+1}d\sigma$. Moreover $n|K^\circ|=\int h^{-n}d\sigma$. By H\"older's inequality with the
 exponents $\frac{n+1}n$ and $n+1$ and the Blaschke--Santal\'o inequality $|K||K^\circ|\le\kappa_n^2$,
 \begin{equation}\tag{4}
@@ -373,6 +374,50 @@ $R_1$ & $R_2$ & $A$ & $C$ & $k$ & $k_0$ & $d$ & $d_0$ & $m_0$ & $\beta$ & $\gamm
 \end{proof}
 \noindent A second proof for $n=4$ uses, instead of Step~4(ii), bounds for the moments $\E\rho^{4+q}$ with $q\le40$, which follow from the concavity of $f^{1/3}$; it has other tables and was verified by three other programs.
 
+\subsection*{Dimension five}
+Here the inequality (3) is replaced by another one. Let $K\subset\R^n$, $n\ge3$, be an origin-symmetric convex body, $\rho=\rho_K$, $h=h_K$, and let $\E$ be the mean over $S^{n-1}$. We normalize $K$ by
+a dilation such that $\E\rho^{n-1}=1$, and put
+\begin{gather*}
+a=\frac{A_K}{\kappa_{n-1}},\qquad V=\frac{S(K)}{n\kappa_n},\qquad N=\E\rho^n=\frac{|K|}{\kappa_n},\\
+\Gamma(a,x)=\max_{y\ge x}\Big[a^{n+1}(1-y)+\frac{1-y^{-n}}n\Big]\qquad(a,x>0).
+\end{gather*}
+Then $\E a=1$. The function $\Gamma(a,\cdot)$ is nonincreasing, and $\Gamma(a,x)=\Gamma_0(a):=(a-1)^2\,\frac1n\sum_{j=1}^nj\,a^{j-1}$ if $ax\le1$.
+\begin{thmfour}
+Let $K\subset\R^5$ be an origin-symmetric convex body in isotropic position with $\E\rho^4=1$. Then
+\begin{equation}\tag{A}
+\frac V{N^{4/5}}-1\ \ge\ \E\,\Gamma\big(a,\,h\,N^{-1/5}\big),
+\end{equation}
+with equality only for the unit ball.
+\end{thmfour}
+\begin{proof}[Proof of Theorem 1 for $n=5$ from Theorem 4]
+Let $n\ge3$, and let $K\subset\R^n$ satisfy (2) and $\E\rho^{n-1}=1$. We show the opposite inequality
+\begin{equation}\tag{B}
+\frac V{N^{(n-1)/n}}-1\ \le\ \E\,\Gamma\big(a,\,h\,N^{-1/n}\big).
+\end{equation}
+Let $x=hN^{-1/n}$, $v=N^{(n-1)/n}$ and $\alpha=\E a^{n+1}$. By (2) $S_K$ has the density $\frac V\alpha a^{n+1}$ with respect to $\sigma$. So $n|K|=\int h\,dS_K$ says that $\E[xa^{n+1}]=\frac vV\alpha$. The
+Blaschke--Santal\'o inequality gives $\E x^{-n}\le1$. Since $a^{n+1}(1-x)\le\Gamma(a,x)-\frac{1-x^{-n}}n$, we get $\alpha(1-\frac vV)\le e:=\E\,\Gamma(a,x)$. By the isoperimetric inequality $V\ge v$, so $e\ge0$; and
+$\alpha-e\ge\alpha-\E\,\Gamma_0(a)=\frac{n+1}n\E a^n-\frac1n\ge1$. Hence $\frac Vv-1\le\frac e{\alpha-e}\le e$. This is (B). It holds for all linear images of $K$, because (2) is invariant. For $n=5$ take
+the image in isotropic position: there is equality in (A), so this image is a ball, and $K$ is an ellipsoid.
+\end{proof}
+\noindent\emph{Outline of the proof of Theorem 4 (computer-assisted).} Let $\lambda=\E\rho^7/\E\rho^5$ and $q^2=\lambda/7$; then $\int_K\langle y,u\rangle^2dy=q^2|K|$ for every $u\in S^4$. As for $n=4$ one gets
+$(3\lambda/7)^{1/2}\le h$, $\rho\le(3\lambda)^{1/2}$, $1\le N\le\lambda^{1/2}$, $\lambda\le\frac73$, and $\rho^7$ has no harmonic component of degree~$2$. The new point is that a large central section forces a large support
+function in the same direction. Let $f$ be the density of $\langle y,u\rangle$ for $y$ uniform in $K$. Since $f^{1/4}$ is concave, the comparison with the densities proportional to $(1-\tau|t|/H)^4$, $0\le\tau\le1$,
+$|t|\le H$, gives $h(u)\ge q\,\chi\big(a(u)\lambda^{1/2}/N\big)$ with an explicit nondecreasing function $\chi$. As $\Gamma(a,\cdot)$ is nonincreasing and $h\ge\rho$, it follows that
+\begin{equation}\tag{C}
+\Gamma\big(a,hN^{-1/5}\big)\le C'(a-1)^2-\gamma\big(\rho N^{-1/5}\big)
+\end{equation}
+with a constant $C'\le5.6$ and an explicit nondecreasing function $\gamma\ge0$, which depend on $\lambda$ and $N$; without the information on $h$ one would need $C'=10.8$. The remaining steps are those for $n=4$. The
+eigenvalues $0,10,28$ of $-\Delta$ on even harmonics of $S^4$ bound $V-1$ from below, the multipliers $-\frac14,\frac18,-\frac5{64},\dots$ of the means over great spheres bound $\E(a-1)^2$ from above, and the part of degree
+$2$ is controlled by $\rho^7$. After that only the distribution of $\rho$ enters. It satisfies $\E\rho^4=1$, $\E\rho^7=\lambda\,\E\rho^5$ and bounds for the moments $\E\rho^{5+p}$, which follow from the concavity of $f^{1/4}$. For
+$(\lambda,N)$ in a small rectangle (A) then follows from inequalities between explicit functions of one variable, with multipliers for these conditions as in Step~5 for $n=4$. The range $1.01\le\lambda\le\frac73$,
+$1\le N\le\lambda^{1/2}$ is covered by $203$ rectangles. For $\lambda\le1.01$ the values $\rho>\frac32$, which can occur only on a set of measure less than $0.0015$, are treated separately with the Faber--Krahn inequality on
+$S^4$, and one gets $\frac14\E(\rho-1)^2\le0$ if (A) fails or is an equality. $\square$
+
+\smallskip\noindent\emph{How it was checked.} An audit of the complete proof, line by line, found no gap. The inequalities in one variable were proved in interval arithmetic by three programs, which were written
+separately. A second proof was written independently, from the statement alone. It uses the inradius of $K$ as a third parameter and a different treatment of a neighbourhood of the ball, without the Faber--Krahn inequality; it has $464$
+cells and was verified by two programs of its own. The certificates are too long for this sheet; they are in the folder that is named in the audit records below. The inequality (A) has much room: its right side was
+negative for all bodies in isotropic position that were tested (the ball excepted).
+
 \subsection*{All sufficiently high dimensions}
 \begin{thmthree}
 There is an absolute constant $n_0$ such that for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2) is an ellipsoid.
@@ -434,7 +479,7 @@ the mixed volume of $K$ and $(IK)^\circ$. If $K$ satisfies (2), then by H\"older
 \begin{itemize}
 \item[(i)] \emph{Bodies of revolution and two blocks of variables.} Let $p,q\ge1$ and $p+q=n\ge3$. Every convex body $K\subset\R^p\times\R^q$ that is invariant
 under $O(p)\times O(q)$ and satisfies (2) is an ellipsoid. In particular ($q=1$), for every $n\ge3$ every origin-symmetric convex body of revolution in $\R^n$
-that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3$, $n=4$
+that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3,4,5$
 and $n\ge n_0$ this is contained in Theorems~1 and~3; the proof below is different.)
 \item[(ii)] \emph{A necessary condition for all bodies.} If an origin-symmetric convex body $K\subset\R^n$, $n\ge2$, satisfies (2), then
 \[
@@ -446,6 +491,11 @@ theorem. For $n\ge3$ the opposite inequality, for all origin-symmetric convex bo
 ellipsoids (problem N112, item~(xi)). This gives the local theorem of \cite{ANRY21} in a stable form: there are $\delta_n,c_n>0$ such that, if the Banach--Mazur distance of $K$ and the
 ball is at most $1+\delta_n$ and the surface area measure of $K$ has a density between $C_1A_K^{n+1}$ and $C_2A_K^{n+1}$, then
 $\log\big(\kappa_n^2/(|K||K^\circ|)\big)\le c_n\log(C_2/C_1)$; the left side is $0$ only for ellipsoids.
+\item[(iii)] \emph{An explicit neighbourhood of the ellipsoids.} \emph{Let $n\ge3$, let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (2), and let $B$ be the unit ball. Put
+$\varepsilon_3=0.009$ and $\varepsilon_n=\min\{\frac1{4n(n+6)},\frac{10}{n^3}\}$ for $n\ge4$. If $B\subset TK\subset(1+\varepsilon_n)B$ for some linear map $T$, then $K$ is an ellipsoid.} No
+smoothness is assumed. In the dimensions of Theorems~1 and~3 no closeness is needed; as $n_0$ is not known, the statement is of use for every given $n$ outside Theorem~1. The neighbourhood in the
+local theorem of \cite{ANRY21} and the number $\delta_n$ in (ii) are not explicit; on the other hand (ii) contains a stability estimate, and this statement does not. For Problem~5 see problem N112,
+item~(xiii).
 \end{itemize}
 
 \noindent\emph{Proof of} (i). For $\phi\in[0,\frac\pi2]$ let $h(\phi)$ and $A(\phi)$ be the values of $h_K$ and $A_K$ at the unit vectors
@@ -483,33 +533,48 @@ $C^n\mathrm{vol}(IK)^{n+1}\le\mathrm{vol}(K)^n\mathrm{vol}(K^\circ)$. Multiply. 
 $dS_K=c\,h_K^{-n-1}d\sigma$, and $K$ is an ellipsoid by Petty's theorem in the form of Marini and De~Philippis \cite{MdP14}.
 
 \smallskip
-\noindent\emph{Novelty and credits.} Theorems~1, 2 and~3 are new as far as we can tell: searches on 22~December 2026 (arXiv, zbMATH, Crossref, DataCite, HAL, the works that cite
+\noindent\emph{Idea of the proof of} (iii). Let $\E$ be the mean over $S^{n-1}$. By an extremal choice of $T$ one reaches a position, still near the ball, in which $\rho_K^{n-1}$ has no harmonic component
+of degree~$2$. Scale $K$ so that $\E h_K=1$, and put $w=h_K-1$ and $G=A_K/\E A_K$. By the Alexandrov--Fenchel inequality \cite[Section~7.3]{Sch14} the quotients $V_j/V_{j-1}$ of the mixed volumes of $j$
+copies of $K$ and $n-j$ copies of $B$ do not increase in $j$. The comparison of $V_2/V_1$ with $V_n/V_{n-1}$ says that every convex body $K$ with $0$ in its interior and $\E h_K=1$ satisfies
+\[
+\E|\nabla w|^2-(n-1)\,\E w^2\le-\frac{n-1}{S_K(S^{n-1})}\int w\,dS_K .
+\]
+By (2) the measure $S_K$ is a multiple of $G^{n+1}\sigma$, and because of the position $G-1$ has only components of degree $k\ge4$. In the part of the right side that is linear in $G-1$ the degree $4$ has the
+good sign, and in the degrees $k\ge6$ the multipliers $\lambda_k$ (see the outline of the proof of Theorem~3) are small. The other terms are absorbed, because $h_K$ and $\rho_K$ are close to $1$. The result is
+$w=0$, so $K$ is a ball.
+
+There is a second proof, with the inequality between the arithmetic and the geometric mean of the principal radii of curvature in place of the Alexandrov--Fenchel inequality. It was audited line by line. The
+proof outlined here was written independently, from the statement alone, and was checked by a second reader. It gives slightly more, which the
+second proof does not contain: $\varepsilon_3$ can be replaced by $\frac1{108}$, and $\frac{10}{n^3}$ by $2.65\,\frac{\log n}{n^3}$.
+
+\smallskip
+\noindent\emph{Novelty and credits.} Theorems~1--4 are new as far as we can tell: searches on 22~December 2026 (arXiv, zbMATH, Crossref, DataCite, HAL, the works that cite
 \cite{ANRY21}, the web) found no other result on Problem~8 for general bodies than the local theorem of \cite{ANRY21}. (4) is the affine isoperimetric inequality (Blaschke,
 Santal\'o, Petty; see \cite{Pet85}). The isotropic position, and the fact that $\rho_K^{n+2}$ then has no harmonic component of degree~$2$, are used in \cite{ANRY21} for bodies near the
 ball. (6) and (13) are classical in substance (compare Hensley \cite{Hen80}). (i) is new as far as we can tell (searches of arXiv, Crossref, DataCite, OpenAlex and the web, December 2026).
 (ii) is known in substance: (2) says that $K$ is, up to a dilation, the
 curvature image of $(IK)^\circ$, and the volume product increases under Petty's curvature image operator; this follows from inequalities of Lutwak
-\cite{Lut86} and is stated, with the equality case, by Ivaki \cite[\S1]{Iva20}. Only the application to Problem~8 is ours. For the different equation
+\cite{Lut86} and is stated, with the equality case, by Ivaki \cite[\S1]{Iva20}. Only the application to Problem~8 is ours. In (iii) the size of the neighbourhood is new as far as we can tell; its existence is the local theorem of \cite{ANRY21}. For the different equation
 $dS_K=c\,h_K^{-n-1}d\sigma$ the case of bodies of revolution is due to Petty \cite{Pet85}. For the analogous results on Problem~5 and on the projection body operator
 see problems N112 and N108.
 
 \smallskip
-\noindent\emph{Still open:} the problem for $5\le n<n_0$, for bodies without the symmetries in (i); no value of $n_0$ is known. As (4) holds in every dimension, it is enough to prove, for a
-given $n$, the inequality (3) with equality only for balls for all origin-symmetric convex bodies in isotropic position. For $5\le n<n_0$ we do not know whether it is true; numerical tests for
-$n=5,6$ (cubes, cross-polytopes, random polytopes, bodies of revolution) agree with it. The proofs of Theorem~2 use that in isotropic position
-$\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$. This number is $\sqrt{10/3}$ for $n=3$ and $\sqrt5$ for $n=4$, and it grows with $n$; numerically, the argument for $n=4$ is not sufficient for
-$n=5$ as it stands.
+\noindent\emph{Still open:} the problem for $6\le n<n_0$, for bodies without the symmetries in (i) and outside the neighbourhood in (iii); no value of $n_0$ is known. As (4) and (B) hold in every dimension, it is enough to prove, for a
+given $n$, the inequality (3) or the analogue of (A), with equality only for balls, for all origin-symmetric convex bodies in isotropic position. For $6\le n<n_0$ we do not know whether they are true; numerical tests
+(for (3) with $n=5,6$, for the analogue of (A) with $n=6,7$) agree with them. The proofs of Theorems~2 and~4 use that in isotropic position
+$\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$. This number is $\sqrt{10/3}$ for $n=3$, $\sqrt5$ for $n=4$ and $\sqrt7$ for $n=5$, and it grows with $n$; numerically, the argument for $n=5$ is not sufficient for
+$n=6$ as it stands.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records: \texttt{targets/volume-product-intersection-body/AUDIT.md} (Theorems~1 and~2 for $n=3$; the inequality near ellipsoids);\\
-\texttt{targets/busemann-petty-8-small-n/AUDIT.md} (Theorems~1 and~2 for $n=4$);\\
-\texttt{targets/volume-product-global/AUDIT.md} (Theorem~3);\\
+\texttt{targets/busemann-petty-8-small-n/AUDIT.md} (Theorems~1 and~2 for $n=4$; Theorem~1 for $n=5$ and Theorem~4);\\
+\texttt{targets/volume-product-global/AUDIT.md} (Theorem~3 and item (iii));\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (items (i) and (ii)).
 
 {\raggedright\noindent Papers: Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem in dimensions three and four} (\texttt{paper/busemann-petty-8/main.pdf}, 20~pp.; paper final, two
-independent paper audits; the section on $n=4$ was added after them and has been read line by line once more). It contains Theorems~1 and~2, for $n=4$ with another computation than this sheet, and
+independent paper audits; the section on $n=4$ was added after them and has been read line by line once more). It contains Theorem~1 for $n=3,4$ and Theorem~2, for $n=4$ with another computation than this sheet, and
 the inequality for the volume products of $K$ and $IK$ near the ellipsoids, with the stability statement at the end of (ii).\\
 Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems in high dimensions} (\texttt{paper/busemann-petty-high-dimensions/main.pdf}, 17~pp.; paper final, two
 independent paper audits). It contains Theorem~3 with a complete proof, which goes through the inequality for all bodies from the sheet of problem N112.\\
