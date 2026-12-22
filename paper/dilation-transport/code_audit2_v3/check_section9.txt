@@ -1,3 +1,4 @@
 integral of g over a period: 1/192 ; times 1/9: 1/1728 = 4c with c = 1/6912
 Lemma 9.1(a), delta=0.1: max of (integral - delta t)/t = 6.28e-09  (claimed <= 0)
 Lemma 9.1(a), delta=0.5: max of (integral - delta t)/t = 9.95e-08  (claimed <= 0)
+Lemma 9.1(a), delta=0.9: max of (integral - delta t)/t = 5.98e-10  (claimed <= 0)

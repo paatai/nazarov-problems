@@ -5,3 +5,4 @@ n=100: E_P N/n^2 = 0.0611 +- 0.0002
   rho=0.3 C0=6.0: relative drop of the mean 0.187 (sin rho = 0.296), entropy/(rho n) = 2.67
   rho=0.3 C0=20.0: relative drop of the mean 0.269 (sin rho = 0.296), entropy/(rho n) = 10.24
   rho=0.3 C0=60.0: relative drop of the mean 0.313 (sin rho = 0.296), entropy/(rho n) = 32.28
+  rho=0.4 C0=6.0: relative drop of the mean 0.231 (sin rho = 0.389), entropy/(rho n) = 2.26
