@@ -3,3 +3,5 @@ closed at 2000: corrected wave M=9.837e-06 trS^3=5.576e-04 2H=1.222e-04 ratio 0.
 closed at 8000: corrected wave M=3.255e-05 trS^3=9.063e-04 2H=2.144e-04 ratio 0.228 | pure wave M=2.808 trS^3=0.059 2H=2.848 ratio 0.994
 closed at 30000: corrected wave M=1.254e-04 trS^3=1.075e-03 2H=3.411e-04 ratio 0.284 | pure wave M=4.214 trS^3=0.070 2H=4.262 ratio 0.995
 tuned pieces, amp=0.2, length 80: 2H/(M+Sigma) = 0.747 (share of tr S^3 0.37), 0.847 (share of tr S^3 0.25), 0.952 (share of tr S^3 0.09)
+tuned pieces, amp=0.2, length 320: 2H/(M+Sigma) = 0.238 (share of tr S^3 0.96), 0.344 (share of tr S^3 0.84), 0.368 (share of tr S^3 0.81)
+tuned pieces, amp=0.1, length 640: 2H/(M+Sigma) = 0.462 (share of tr S^3 0.68), 0.607 (share of tr S^3 0.50), 0.690 (share of tr S^3 0.40)

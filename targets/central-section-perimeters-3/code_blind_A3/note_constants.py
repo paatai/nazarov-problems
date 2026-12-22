@@ -1,7 +1,7 @@
 """Rigorous numerical facts for NOTE_B_general.md, Proposition 1. Interval arithmetic with integers (class I and the elementary functions of ../code_blind_A2/rigorous.py); no floating point in a decision.
 Notation: v real, s=-v for v<0; c(v)=1+0.9s-1.2s^2 (v<0), c=1 (v>=0); G=(c+1/c)/2;
  h(v)=0.6125+0.0131s-1.2158s^2+2.4193s^3-3.4762s^4 (v<0), h(v)=0.6163+0.4023v-0.3007v^2+0.1371v^3 (v>=0); H(v)=int_0^v h.
-(C1a) c>=1, h>0 and h(v)^2 <= 0.88-e^{-v}/(2c(v)) on [-0.5622,0] and [0,0.4516].
+(C1a) c>=1 (only c>0 is used), h>0 and h(v)^2 <= 0.88-e^{-v}/(2c(v)) on [-0.5622,0] and [0,0.4516].
 (C1b) F(v)=16X-Y^2>0 for v!=0 in [-0.5622,0.4516], X=4H^2-(e^v-1)-e^{-v}G+1, Y=8H-5.5(e^v-1).
 (C2) lambda(p)/p^2 <= 0.0356 for 0<p<=2.36, lambda(p)=(1/pi) int_0^{2pi} sqrt(1+p^2 cos^2 b)db-1-sqrt(1+p^2) (crude; the true supremum is about 0.0313).
 (C3) sqrt(R^2-r^2)+r*arcsin(r/R)>pi/2 for r=0.577, R=1.46; (1.46/0.577)^2-1<2.36^2; 2*1.46*0.0356<0.12."""

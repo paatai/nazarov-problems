@@ -1,0 +1,18 @@
+positive kernel of order 13: 52 terms, K = 9; Q1(xi_n,T) > 0 for n < 12 one by one, for n >= 12 with 20 boxes: OK, so all d > 18
+positive kernel (15,56): 26 terms, K = 8, degree 7; l < 1 one by one, l >= 1 with 41 triangles: OK
+   the coefficients printed in Section 4 agree with the file
+positive kernel (17,56): 33 terms, K = 9, degree 8; l < 3 one by one, l >= 3 with 53 triangles: OK
+positive kernel (19,56): 39 terms, K = 10, degree 9; l < 4 one by one, l >= 4 with 63 triangles: OK
+positive kernel (21,53): 45 terms, K = 11, degree 10; l < 3 one by one, l >= 3 with 85 triangles: OK
+positive kernel (23,53): 53 terms, K = 12, degree 11; l < 4 one by one, l >= 4 with 51 triangles: OK
+positive kernel (25,53): 61 terms, K = 13, degree 12; l < 3 one by one, l >= 3 with 75 triangles: OK
+positive kernel (27,53): 68 terms, K = 14, degree 13; l < 4 one by one, l >= 4 with 37 triangles: OK
+positive kernel (29,53): 78 terms, K = 15, degree 14; l < 4 one by one, l >= 4 with 37 triangles: OK
+positive kernel (31,53): 87 terms, K = 16, degree 15; l < 4 one by one, l >= 4 with 33 triangles: OK
+positive kernel (33,53): 96 terms, K = 17, degree 16; l < 4 one by one, l >= 4 with 25 triangles: OK
+positive kernel (35,53): 107 terms, K = 18, degree 17; l < 2 one by one, l >= 2 with 29 triangles: OK
+positive kernel (37,53): 118 terms, K = 19, degree 18; l < 2 one by one, l >= 2 with 13 triangles: OK
+positive kernel (43,57): 153 terms, K = 22, degree 21; l < 3 one by one, l >= 3 with 1 triangles: OK
+dual certificate (31,91): 27 terms; l < 30 one by one, l >= 30 with 569 triangles: OK; the printed numbers agree with the file
+dual certificate (61,97): 19 terms; l < 4 one by one, l >= 4 with 533 triangles: OK; the printed numbers agree with the file
+ALL CHECKS PASSED

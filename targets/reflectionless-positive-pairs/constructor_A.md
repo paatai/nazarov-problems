@@ -264,7 +264,7 @@ the kernel with $\psi(\frac n2)+\psi(\frac{d-n}2)\le\psi(\frac32)+\psi(\frac{d+1
 
 ---
 
-# 13. Errata after the audit (22 December 2026, 09:12 PT; added by the recorder)
+# 13. Errata after the audit (22 December 2026, 09:10 PT; added by the recorder)
 
 Nothing above this line was changed; the audited version has the md5 988bae9dc82278f83e37d746a6601d49.
 

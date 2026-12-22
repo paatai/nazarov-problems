@@ -3,7 +3,7 @@ Paper audit 2 of paper/averaged-wave-operators: independent check of Sections 10
 Written without looking at the programs of the target folder. Evidence only; the audit is by hand.
 
 1. Lemma 10.1 in exact rational arithmetic: matrix, sums, value -11/9, rank 7, determinant -2310.
-2. Formula (11.6) for random families z (not close to z0), relative to the definition (11.5) of k.
+2. Formula (11.4) for random families z (not close to z0), relative to the definition (11.3) of k.
 3. Proposition 13.1 on finite trees: iteration of the paper; remaining values E_m s_m, E_m s*_m; |z - z0| against delta.
 4. rank of the commutator numerator, norm of X_n, value of -i * int Phi^1_v dr/r against -(pi/16)(11/9) = -0.23998.
 5. locality |z_us - z_u's| against delta^(|s|/2), only for |u| = |u'|, because the tree is truncated at a fixed depth."""
@@ -73,7 +73,7 @@ class Tree:
                 a[w] += G*G*zz[i]-h[w]*G*zz[4+i]; g[w] += G*zz[4+i]; h[w] += G*zz[8+i]
         return a, g, h
     def kexp(self, z):
-        """formula (11.6), evaluated without cancellation"""
+        """formula (11.4), evaluated without cancellation"""
         k = np.zeros((self.L, self.L))
         n = self.n
         tab = {}
@@ -114,7 +114,7 @@ tr = Tree(3, 0.01)
 zr = {v: rng.normal(size=12) for m in range(3) for v in tr.words[m]}
 a, g, h = tr.functions(zr)
 kdef = a[:, None]-a[None, :]+h[None, :]*(g[:, None]-g[None, :]); ke = tr.kexp(zr)
-print('formula (11.6), random family: largest error', f'{np.abs(kdef-ke).max():.1e}', ' size of k', f'{np.abs(kdef).max():.1e}')
+print('formula (11.4), random family: largest error', f'{np.abs(kdef-ke).max():.1e}', ' size of k', f'{np.abs(kdef).max():.1e}')
 print('predicted value -(pi/16)(11/9) =', round(-math.pi/16*11/9, 5))
 for n, kap in [(3, 0.01), (4, 0.0025), (4, 0.001), (4, 0.0003), (4, 0.00005)]:
     tr = Tree(n, kap); delta = 2*math.sqrt(kap)

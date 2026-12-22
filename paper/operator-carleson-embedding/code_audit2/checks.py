@@ -80,3 +80,18 @@ for delta in (0.5,0.1,0.02): print(delta, round(4/math.pi*math.atan(math.sqrt(de
 print("4. Remark 5.2: size of a normalized kernel on |z|<=1-e^{-d}")
 for d in (5,10,20):
     e=math.exp(-d); print(d,'max |k| / e^{d/2} =',round((2*e-e*e)**.5/(1-(1-e)**2)/math.exp(d/2),4))
+
+print("5. Identity (7.9) for a point mass (no smoothing): int d_zG(z,w)/l(w) conj(s z^{s-1}) dv = conj(w)^s")
+w=0.55*np.exp(0.7j); lw=-np.log(abs(w)); nt=1024; t=(np.arange(nt)+0.5)/nt*2*np.pi
+def lhs(s):
+    tot=0
+    for lo,hi in ((0,0.3),(0.3,0.55),(0.55,0.8),(0.8,1.0)):
+        x,wt=np.polynomial.legendre.leggauss(300); r=lo+(hi-lo)*(x+1)/2; wt=wt*(hi-lo)/2
+        for ri,wi in zip(r,wt):
+            z=ri*np.exp(1j*t); dG=-(1-abs(w)**2)/(2*(1-np.conj(w)*z)*(z-w))
+            tot+=wi*ri*2*(dG/lw*np.conj(s*z**(s-1))*2*(-np.log(ri))).mean()
+    return tot
+for s in (1,2,5): print(s, np.round(lhs(s),3), np.round(np.conj(w)**s,3))
+
+print("6. Annuli instead of circles in (6.1): square of the Hilbert-Schmidt norm of the rows l<=k:",
+      round(math.pi**2/6*sum(math.exp(-15/4*16**s) for s in range(4)),4),"-> C(transpose) <= pi^2 + this =",round(math.pi**2+math.pi**2/6*sum(math.exp(-15/4*16**s) for s in range(4)),3))

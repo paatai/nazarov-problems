@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Target: is every n-AD-regular measure on ℝ^d that is reflectionless for the n-Riesz transform a multiple of 𝓗ⁿ on an n-plane (2 ≤ n ≤ d−2)? Earlier parts: `targets/constant-potential-flat/AUDIT.md`, `targets/reflectionless-higher-codimension/AUDIT.md`; paper `paper/reflectionless-higher-codimension` = [P].
 
-## Verdict (22 December 2026, 09:12 PT): VERIFIED — partial
+## Verdict (22 December 2026, 09:10 PT): VERIFIED — partial
 The general case 2 ≤ n ≤ d−2 is open. N051 and N052 stay partial.
 
 Notation: Σ = support (G on the sheets), S = singular set (closed), u = potential, V = ϖ𝓗ⁿ⌞Σ with a weight ϖ between two positive constants, δV = its first variation. *Good pairs:* d ≤ 11, or min(n,d−n) ≤ 3, or min(n,d−n) = 4 and d ≤ 15, or min(n,d−n) = 5 and d = 12.
@@ -23,7 +23,7 @@ The two checks are independent. The auditor printed the first 300 bytes of the b
 ## Files
 | File | md5 | Remarks |
 |---|---|---|
-| `constructor_A.md` | 5c9b1737252ce7277e51cc340803d951 | audited version 988bae9dc82278f83e37d746a6601d49; after that only Section 13 (errata) was added |
+| `constructor_A.md` | a5387290b5be1f99da2ec438b918231d | audited version 988bae9dc82278f83e37d746a6601d49; after that only Section 13 (errata) was added |
 | `audit_hostile_A.md` | 0f11c69a4ea31febcb6c36446683a578 | final |
 | `blind_statements_A.md` | d0fb618cdb617aee82ed0a2beeb22f27 | level 1: definitions and statements only |
 | `blind_reconstruction_A.md` | 5d14bcd0afaab0a23fb99d66df663214 | version 2, final; no correction of a statement was necessary |
@@ -44,7 +44,7 @@ No circular use. Theorems 3 and 4 use no positivity of a quadratic form.
 3. *Theorem 1.* The second proof contains a new proof of the criterion for good pairs (convolution with a kernel that does not increase the number of sign changes).
 4. *Theorem 2.* The same idea. In the second proof the potential of the cross-section is constant on its support, not only affine.
 
-## Third reading (recorder, 22 December 2026, 09:02–09:12 PT)
+## Third reading (recorder, 22 December 2026, 09:02–09:10 PT)
 `blind_reconstruction_A.md`, Sections 3–5: product lemma; identities (4.5), (4.6); passage to the blow-down; compactness; class of limits, averages over scales, structure of the limit, weight from (F3). **No gap and no error.** The auditor had read the proofs of `constructor_A.md` line by line twice.
 
 ## Fixes required by the audit (its Section 8)
@@ -84,4 +84,4 @@ Checked in arXiv:1307.1156 (Definitions 3.2, 3.3, Proposition 8.5) and arXiv:140
 `paper/reflectionless-higher-codimension/main.tex`, l. 194 (end of the introduction: pairs that are not good, "we do not even know whether … if it is conical") and Section 8, l. 909 and last paragraph: not wrong, but Theorems 1–4 now give partial answers.
 
 ## Recorded
-22 December 2026, 09:12 PT: sheets N051 (Theorems 6 and 7, outline of the proofs, definition of good pairs, list of the open pairs) and N052 (Theorem 5, the same list), status partial on both; one dated line each in `catalog/openness/B_riesz.md` (P091-Q1; P092-Q2/P104-Q1).
+22 December 2026, 09:14 PT: sheets N051 (Theorems 6 and 7, outline of the proofs, definition of good pairs, list of the open pairs) and N052 (Theorem 5, the same list), status partial on both; one dated line each in `catalog/openness/B_riesz.md` (P091-Q1; P092-Q2/P104-Q1).

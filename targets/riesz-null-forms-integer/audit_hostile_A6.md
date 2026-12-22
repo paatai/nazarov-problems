@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 - Audited file: `constructor_A6.md`, md5 `cdec3fae960b76faefb4111bd3fc7260`; data `code_A6/certificates_fd6.json`, md5 `1b76f9ff4779dd5f52d4c82dc454c7b1`.
 - It uses `constructor_A.md` (`0b85293272c59f8cec96ea6f1c93fda6`), `constructor_A3.md` (`bb80e3b63cb53e2498fc6141d6200ad6`), `constructor_A4.md` (`f705cbcf31f027bd0d56bc262a8cf8cd`), `constructor_A5.md` (`2a6d49a15ef953ca0acefcdf28a8ecfe`).
-- Time: Tuesday 22 December 2026, 08:57 to 09:20 PT. No `blind_*` file of the target was opened. Disclosure: I audited `constructor_A5.md`, and I wrote the blind reconstruction of the duality in `targets/square-function-sio-direct` (part 3 of its record); Theorem 13(i) uses this duality.
+- Time: Tuesday 22 December 2026, 08:57 to 09:13 PT. No `blind_*` file of the target was opened. Disclosure: I audited `constructor_A5.md`, and I wrote the blind reconstruction of the duality in `targets/square-function-sio-direct` (part 3 of its record); Theorem 13(i) uses this duality.
 
 ## 1. Verdict
 
@@ -65,7 +65,7 @@ The constructor's programs `verify_fd.py`, `crosscheck.py`, `ranges6.py` and `co
 
 ## 4. The ranges, and the role of (49,65) and (61,76)
 
-`aud5_ranges.py` closes a list of pairs under restriction, Theorem 3(ii) and the duality; for real s it uses quarter-integers, which is enough because all intervals end at half-integers.
+`aud5_ranges.py` closes a list of pairs under restriction, Theorem 3(ii) and the duality; for real s it uses quarter-integers, which is enough because all intervals end at integers or half-integers.
 
 | Input | all integers | all real s |
 |---|---|---|
@@ -77,7 +77,7 @@ The constructor's programs `verify_fd.py`, `crosscheck.py`, `ranges6.py` and `co
 
 - The pair (49,65) with its dual (16,65) does all the work of [A3]: it gives all pairs with d−s ≤ 16, s ≤ 48 and with s ≤ 15, d−s ≤ 49. **(61,76) and (15,76) are not needed.**
 - Theorem 13(ii), (iii) does not depend on Theorem 12.
-- So the old Table 2 of [A] is not needed any more for the sheets: eight forms, (49,65) and the seven in dimension 60, are enough. This makes the description on the sheet N041 shorter (Section 7).
+- So the 14 pairs of Table 2 of [A] are not needed any more (all pairs that they give are contained in the new ranges): eight forms, (49,65) and the seven in dimension 60, are enough. This makes the description on the sheet N041 shorter (Section 7).
 - (101,115), (201,214), (401,412) are contained in Theorem 12.
 
 The statements of the file about the first open pairs are correct.

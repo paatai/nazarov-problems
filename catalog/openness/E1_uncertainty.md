@@ -68,7 +68,7 @@
     - So no absolute A exists in (a). For measures with N atoms the optimal factor is ≍ (log N)^{1/2}.
     - The section estimate 2eN/P goes back to Macintyre–Fuchs, J. London Math. Soc. 15 (1940) 162–168.
   - (b), analytic capacity:
-    - X. Tolsa, "On the analytic capacity γ+", Indiana Univ. Math. J. 51 (2002) 317–344, proves the weak-type bound γ+({C_*ν > λ}) ≤ C‖ν‖/λ for the maximal Cauchy transform of a finite complex measure (p. 321).
+    - X. Tolsa, "On the analytic capacity γ+", Indiana Univ. Math. J. 51 (2002) 317–344, Proposition 2.1 (p. 321), proves the weak-type bound γ+({C_*ν > λ}) ≤ C‖ν‖/λ for the maximal Cauchy transform of a finite positive measure. For complex measures: M. Melnikov, X. Tolsa, "Estimate of the Cauchy integral over Ahlfors regular curves", Oper. Theory Adv. Appl. 158 (2005) 159–176, inequality (13).
     - X. Tolsa, "Painlevé's problem and the semiadditivity of analytic capacity", Acta Math. 190 (2003) 105–149, proves γ ≈ γ+.
     - Since |C_μ| ≤ C_*μ wherever C_μ is defined, γ(Q_y) ≤ C‖μ‖/y (my remark).
     - Cartan-type estimates for other kernels: V. Ya. Eiderman, Sb. Math. 198:8 (2007) 1175–1220.

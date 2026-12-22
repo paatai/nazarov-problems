@@ -396,23 +396,18 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 
 ### ATT-gmn-gelfand-jet-extremal-bound / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem
 - Statement: Consider the Gordon–Moroz–Nazarov problem on the unit disc: $-\Delta u-\alpha r\varphi(r)\partial_ru=\lambda\psi(r)f(u)$, with $f$ convex and increasing and $\int^\infty ds/f<\infty$. Does the extremal solution satisfy $u^*_\alpha(0)\le cA$, where $f'(A)=C\log\alpha$, for every admissible $f$, without GMN's extra growth hypotheses? Is there a matching lower bound?
-- Status: SOLVED (preprint), since 2026-12-20; earlier UNCLEAR (claimed solved in a single unrefereed preprint). Both proofs were checked line by line on 2026-12-20 (`catalog/recheck/second_check_N177.md`), no gap; the work was supervised by Gordon and Nazarov.
+- Status: SOLVED (preprint), since 2026-12-20; earlier UNCLEAR (claimed solved in a single unrefereed preprint). Both proofs were checked line by line, independently, on 2026-12-20 (`catalog/recheck/second_check_N177.md`) and on 2026-12-22 (`catalog/recheck/deep_check_N177_B.md`), no gap; the work was supervised by Gordon and Nazarov.
 - Evidence:
   - Czemerinski–Mikheyenko–Tannas–Yao, arXiv:2607.22306 (v1, Jul 2026), an REU project that thanks Gordon and Nazarov:
     - Thm 1.1: $u^*_\alpha(0)\le cA$ with $f'(A)=C\log\alpha$, for all admissible $\varphi,\psi,f$ and $\alpha\ge\alpha_0$;
     - Thm 1.2: the matching lower bound.
   - The F checker read Lemmas 3.1–3.4 (semi-stability with a logarithmic cutoff), which give $u^*_\alpha(0)\le2A$ with $f'(A)=\frac8{IK}\log\alpha$.
-  - There are no citing works and no journal version.
-  - Why not SOLVED, as in the index:
-    - the attribution is borderline: a gap "left partially unresolved" rather than a posed question;
-    - the only source is an unrefereed student preprint;
-    - `F_operators_pde.md` classifies the same item UNCLEAR, and this file follows it;
-    - it should become SOLVED once the preprint is refereed.
-- Most recent confirmation of openness: not applicable (claimed solved).
-- Best known results now: claimed $u^*_\alpha(0)\asymp A$ with $f'(A)\asymp\log\alpha$; for $f=e^u$, $u^*_\alpha(0)\asymp\log\log\alpha$.
+  - There are no citing works and no journal version (22 December 2026).
+- Most recent confirmation of openness: not applicable (solved).
+- Best known results now: $u^*_\alpha(0)\le2A$ and $u^*_\alpha(0)\ge\frac12\tilde A$ with $f'(A)=C\log\alpha$, $f'(\tilde A)=\tilde C\log\alpha$; for $f=e^u$, $u^*_\alpha(0)\asymp\log\log\alpha$.
 - Searches done (2026-12-06): arXiv abstract page of 2607.22306 (v1 only); F's searches.
-- Attack assessment: precision=semi (borderline formulation); tractability in a 2-day intense effort=high (as verification of a short argument); key difficulty=none beyond refereeing;
-  suggested angle=check Lemmas 3.1–3.4 and the lower-bound construction.
+- Attack assessment: precision=semi (borderline formulation); tractability in a 2-day intense effort=not applicable (solved); key difficulty=none;
+  suggested angle=none.
 
 ### ATT-ntv-analytic-vs-antianalytic-carleson / P013-Q3: Analytic vs. anti-analytic operator Carleson embeddings
 - Statement: Let $\phi:\mathbb D\to B(H)$ be analytic, with $\dim H=\infty$. Do the analytic and anti-analytic Carleson embedding conditions on $\phi$ (the two operator BMOA classes) coincide?
@@ -437,7 +432,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 ### ATT-nazarov-bitree-partial-energy: Partial energy without total energy on the bi-tree
 - Statement: On the dyadic bi-tree $T^2$, is there a function $F$ with $\int_{\{\mathbb V^\mu\le x\}}(\mathbb I^*\mu)^2\le F(x)$ for every probability measure $\mu$ on the boundary?
 - Status: SOLVED (negative)
-- Evidence: Mozolyako–Volberg, "Essential differences of potential theories on a tree and on a bi-tree", C. R. Math. Acad. Sci. Paris (2022), DOI 10.5802/crmath.362, Zbl 1503.31015 (arXiv:2109.00021). The published text contains "Here is the question asked by Fedor Nazarov", and its abstract says that the third counterexample "disproves the estimate $\int_{T^2}\mathbb V^\nu_x\,d\nu\le F(x)$ for any $F$ whatsoever". On the one-parameter tree, $F(x)=x$ works.
+- Evidence: Mozolyako–Volberg, "Essential differences of potential theories on a tree and on a bi-tree", C. R. Math. Acad. Sci. Paris (2022), DOI 10.5802/crmath.362, Zbl 1503.31015 (arXiv:2109.00021). The published text contains "Here is the question asked by Fedor Nazarov", and its abstract says that the third counterexample "disproves the estimate $\int_{T^2}\mathbb V^\nu_x\,d\nu\le F(x)$ for any $F$ whatsoever". On the one-parameter tree, $F(x)=x$ works. Remark (2026-12-22): in Section 5 the bound (12) of the potential is claimed for all indices $i$, but tall and long rectangles are undercounted when $2^i\lesssim M$ or $2^i\gtrsim n/M$; for the middle half of the indices it is true, and these suffice for (13).
 - Most recent confirmation of openness: not applicable.
 - Best known results now: no such $F$ on $T^2$; $F(x)=x$ on $T$.
 - Searches done (2026-12-06): OpenAlex DOI lookup (journal version found); zbMATH `au:Mozolyako & au:Volberg` 11; journal PDF grepped ("Nazarov", "counterexample").
@@ -481,7 +476,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 ### ATT-nazarov-zvavitch-rotation-invariant-surface-area: Maximal $\gamma_p$-surface area of convex bodies
 - Statement: For the probability measure $\gamma_p$ with density $c_{n,p}e^{-|y|^p/p}$ on $\mathbb R^n$, what is the order in $n$ of $\sup_Q\gamma_p(\partial Q)$ over convex bodies $Q$?
 - Status: SOLVED
-- Evidence: Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: the supremum is asymptotically $C_pn^{3/4-1/p}$. The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball's upper and Nazarov's lower bound, $n^{1/4}$.
+- Evidence: Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: Theorem 1: the supremum lies between $e^{-9/4}n^{3/4-1/p}$ and $C(p)n^{3/4-1/p}$ (the order in $n$ for fixed $p$; no limit is proved). The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball's upper and Nazarov's lower bound, $n^{1/4}$.
 - Most recent confirmation of openness: not applicable.
 - Best known results now: $\asymp_pn^{3/4-1/p}$.
 - Searches done (2026-12-06): arXiv abstract page (journal reference JMAA 404 (2013) confirmed).
@@ -517,7 +512,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 - Status: SOLVED: $\chi_\mu(G_n)=(2+o(1))\,n/\ln n$.
 - Evidence:
   - Upper bound: Bernshteyn, Adv. Math. 353 (2019) 153–223, arXiv:1604.07349, via a measurable Lovász Local Lemma. The paper says it "answers a question of Lyons and Nazarov" up to a factor 2.
-  - Matching lower bound: Rahman–Virág, Ann. Probab. 45 (2017), bound factor-of-i.i.d. independent sets of $T_{2n}$ by density $(1+o(1))\ln(2n)/(2n)$.
+  - Matching lower bound: Rahman–Virág, Ann. Probab. 45 (2017), bound factor-of-i.i.d. independent sets of $T_{2n}$ by density $(1+o(1))\ln(2n)/(2n)$; their factors commute with all automorphisms of the tree. The step to the free group is inequality (3.1) of the next paper.
   - The details are in Bernshteyn, "Borel fractional colorings of Schreier graphs", Ann. Henri Lebesgue 5 (2022), DOI 10.5802/ahl.145, arXiv:2105.11557, and in Marks' ICM erratum.
   - Relation to G: `G_prob_comb.md` marks P061-Q1 PARTIALLY SOLVED. P061-Q1 also asks for exact values of $\chi_{IID}(T_d)$ for small $d$, which Lyons–Nazarov's question about $G_n$ does not ask; Bernshteyn's thesis phrases it as "the correct order of magnitude".
 - Most recent confirmation of openness: not applicable. Exact small-degree values: see P061-Q1 in G.

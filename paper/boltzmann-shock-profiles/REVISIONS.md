@@ -2,6 +2,27 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/boltzmann-shock-profiles
 
+## Draft 3 (22 December 2026, 09:11 PT)
+
+Basis: draft 2, `main.tex` md5 88fb1e90853cec47e1b54d451094ccc9 (33 pages; in git). Reason: the results of N183 are recorded; order of the coordinator of 08:56 PT: status sentences as verified, part (2) of the sheet with the marking of the sheet. The numbers of Sections 1–12, of Theorems 1–4 and of all lemmas, propositions and formulas of draft 2 are unchanged. The proofs in Sections 2–9, 11 and 12 are unchanged.
+
+New:
+1. **Theorem 5** (Section 1.2, page 3), the statement on every profile, as Theorem 2 of the sheet N183, with one sentence before it and three after it; the last one is the marking of the sheet: "(Theorem 5 has one proof, which was checked line by line by a second reader.)". The sentence of the sheet "We do not know whether rho in L^2_loc holds for all these solutions" is not taken over; reason in `STATUS.md`.
+2. **Appendix A** (pages 32–37), the proof of Theorem 5: A.1 setting, A.2 the moment of order 5/2, A.3 the energy flux of the fast particles (Lemma A.1), A.4 all moments and the Gaussian bound, A.5 the density.
+3. **Section 1.4**, new last paragraph "Every profile" (page 5).
+4. **Theorem 3 and Section 10.6** (page 26): f is positive everywhere. In Theorem 3 "and positive everywhere" is added; in 10.6 the paragraph "Positivity".
+
+Changed sentences:
+5. After Theorem 3. Old: "But the estimate of Theorem 3 holds, …"; new: "But Theorem 3 holds, …", and at the end "; see also Theorem 5".
+6. Remark 10.8(i). Old: "So the estimate of Theorem 3 holds for every solution with these properties"; new: "So Theorem 3 holds for every solution with these properties".
+7. Section 1.3, last paragraph: "Theorems 1–4 are new" is now "Theorems 1–5 are new". Section 1.4, first sentence: Appendix A is named.
+8. Section 1.5. "Theorems 2 and 3 are proved for hard spheres only" is now "Theorems 2, 3 and 5 …". New: "For the kernels (1.9) other than hard spheres we do not prove a bound of the density that is uniform in x, convergence in L^1(R^3) for every x → ±∞, Gaussian tails, smoothness or a rate of convergence." The list of kernels that are not treated begins with "Kernels that are not of the product form (1.9)".
+9. Section 12.4. Old: "The product form of the kernel is not essential."; new: "We expect that the product form of the kernel is not essential, but we do not prove this." (There is only a remark in one audit on this point.)
+
+Not changed: abstract, title, bibliography. Theorem 5 is not mentioned in the abstract because of its status.
+
+Checks by the writer: every step of Appendix A was derived again; numerical tests of (A.10), (A.12)–(A.14), of the recursion in A.4 and of the ranges of u_±, T_± showed no violation (evidence only).
+
 ## Draft 2 (22 December 2026, 07:26 PT)
 
 Basis: draft 1, `main.tex` md5 eaa968fa52acedb366a12fa7c5580f9f (26 pages; it is the committed version in git). Reasons: `AUDIT_paper_1.md` (ACCEPT WITH FIXES: 0 fatal, 1 major, 7 minor), `AUDIT_paper_2.md` (ACCEPT WITH FIXES: 12 minor), part A5 of the target (`constructor_A5.md`, hostile audit VALID, blind reconstruction VALID).

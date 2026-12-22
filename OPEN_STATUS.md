@@ -380,23 +380,18 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 
 ### ATT-gmn-gelfand-jet-extremal-bound / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem
 - Statement: Consider the Gordon–Moroz–Nazarov problem on the unit disc: $-\Delta u-\alpha r\varphi(r)\partial_ru=\lambda\psi(r)f(u)$, with $f$ convex and increasing and $\int^\infty ds/f<\infty$. Does the extremal solution satisfy $u^*_\alpha(0)\le cA$, where $f'(A)=C\log\alpha$, for every admissible $f$, without GMN's extra growth hypotheses? Is there a matching lower bound?
-- Status: SOLVED (preprint), since 2026-12-20; earlier UNCLEAR (claimed solved in a single unrefereed preprint). Both proofs were checked line by line on 2026-12-20 (`catalog/recheck/second_check_N177.md`), no gap; the work was supervised by Gordon and Nazarov.
+- Status: SOLVED (preprint), since 2026-12-20; earlier UNCLEAR (claimed solved in a single unrefereed preprint). Both proofs were checked line by line, independently, on 2026-12-20 (`catalog/recheck/second_check_N177.md`) and on 2026-12-22 (`catalog/recheck/deep_check_N177_B.md`), no gap; the work was supervised by Gordon and Nazarov.
 - Evidence:
   - Czemerinski–Mikheyenko–Tannas–Yao, arXiv:2607.22306 (v1, Jul 2026), an REU project that thanks Gordon and Nazarov:
     - Thm 1.1: $u^*_\alpha(0)\le cA$ with $f'(A)=C\log\alpha$, for all admissible $\varphi,\psi,f$ and $\alpha\ge\alpha_0$;
     - Thm 1.2: the matching lower bound.
   - The F checker read Lemmas 3.1–3.4 (semi-stability with a logarithmic cutoff), which give $u^*_\alpha(0)\le2A$ with $f'(A)=\frac8{IK}\log\alpha$.
-  - There are no citing works and no journal version.
-  - Why not SOLVED, as in the index:
-    - the attribution is borderline: a gap "left partially unresolved" rather than a posed question;
-    - the only source is an unrefereed student preprint;
-    - `F_operators_pde.md` classifies the same item UNCLEAR, and this file follows it;
-    - it should become SOLVED once the preprint is refereed.
-- Most recent confirmation of openness: not applicable (claimed solved).
-- Best known results now: claimed $u^*_\alpha(0)\asymp A$ with $f'(A)\asymp\log\alpha$; for $f=e^u$, $u^*_\alpha(0)\asymp\log\log\alpha$.
+  - There are no citing works and no journal version (22 December 2026).
+- Most recent confirmation of openness: not applicable (solved).
+- Best known results now: $u^*_\alpha(0)\le2A$ and $u^*_\alpha(0)\ge\frac12\tilde A$ with $f'(A)=C\log\alpha$, $f'(\tilde A)=\tilde C\log\alpha$; for $f=e^u$, $u^*_\alpha(0)\asymp\log\log\alpha$.
 - Searches done (2026-12-06): arXiv abstract page of 2607.22306 (v1 only); F's searches.
-- Attack assessment: precision=semi (borderline formulation); tractability in a 2-day intense effort=high (as verification of a short argument); key difficulty=none beyond refereeing;
-  suggested angle=check Lemmas 3.1–3.4 and the lower-bound construction.
+- Attack assessment: precision=semi (borderline formulation); tractability in a 2-day intense effort=not applicable (solved); key difficulty=none;
+  suggested angle=none.
 
 ### ATT-hns-endpoint-local-smoothing: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
 - Statement: For $d\ge2$ and $p>\frac{2d}{d-1}$, does $\big(\int_1^2\|e^{it\sqrt{-\Delta}}f\|_{L^p(\mathbb R^d)}^p\,dt\big)^{1/p}\le C_p\|f\|_{L^p_{\sigma_p}}$ hold with $\sigma_p=\frac{d-1}2-\frac dp$, i.e. with no $\varepsilon$-loss?
@@ -494,7 +489,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - Status: SOLVED: $\chi_\mu(G_n)=(2+o(1))\,n/\ln n$.
 - Evidence:
   - Upper bound: Bernshteyn, Adv. Math. 353 (2019) 153–223, arXiv:1604.07349, via a measurable Lovász Local Lemma. The paper says it "answers a question of Lyons and Nazarov" up to a factor 2.
-  - Matching lower bound: Rahman–Virág, Ann. Probab. 45 (2017), bound factor-of-i.i.d. independent sets of $T_{2n}$ by density $(1+o(1))\ln(2n)/(2n)$.
+  - Matching lower bound: Rahman–Virág, Ann. Probab. 45 (2017), bound factor-of-i.i.d. independent sets of $T_{2n}$ by density $(1+o(1))\ln(2n)/(2n)$; their factors commute with all automorphisms of the tree. The step to the free group is inequality (3.1) of the next paper.
   - The details are in Bernshteyn, "Borel fractional colorings of Schreier graphs", Ann. Henri Lebesgue 5 (2022), DOI 10.5802/ahl.145, arXiv:2105.11557, and in Marks' ICM erratum.
   - Relation to G: `G_prob_comb.md` marks P061-Q1 PARTIALLY SOLVED. P061-Q1 also asks for exact values of $\chi_{IID}(T_d)$ for small $d$, which Lyons–Nazarov's question about $G_n$ does not ask; Bernshteyn's thesis phrases it as "the correct order of magnitude".
 - Most recent confirmation of openness: not applicable. Exact small-degree values: see P061-Q1 in G.
@@ -506,7 +501,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 ### ATT-nazarov-bitree-partial-energy: Partial energy without total energy on the bi-tree
 - Statement: On the dyadic bi-tree $T^2$, is there a function $F$ with $\int_{\{\mathbb V^\mu\le x\}}(\mathbb I^*\mu)^2\le F(x)$ for every probability measure $\mu$ on the boundary?
 - Status: SOLVED (negative)
-- Evidence: Mozolyako–Volberg, "Essential differences of potential theories on a tree and on a bi-tree", C. R. Math. Acad. Sci. Paris (2022), DOI 10.5802/crmath.362, Zbl 1503.31015 (arXiv:2109.00021). The published text contains "Here is the question asked by Fedor Nazarov", and its abstract says that the third counterexample "disproves the estimate $\int_{T^2}\mathbb V^\nu_x\,d\nu\le F(x)$ for any $F$ whatsoever". On the one-parameter tree, $F(x)=x$ works.
+- Evidence: Mozolyako–Volberg, "Essential differences of potential theories on a tree and on a bi-tree", C. R. Math. Acad. Sci. Paris (2022), DOI 10.5802/crmath.362, Zbl 1503.31015 (arXiv:2109.00021). The published text contains "Here is the question asked by Fedor Nazarov", and its abstract says that the third counterexample "disproves the estimate $\int_{T^2}\mathbb V^\nu_x\,d\nu\le F(x)$ for any $F$ whatsoever". On the one-parameter tree, $F(x)=x$ works. Remark (2026-12-22): in Section 5 the bound (12) of the potential is claimed for all indices $i$, but tall and long rectangles are undercounted when $2^i\lesssim M$ or $2^i\gtrsim n/M$; for the middle half of the indices it is true, and these suffice for (13).
 - Most recent confirmation of openness: not applicable.
 - Best known results now: no such $F$ on $T^2$; $F(x)=x$ on $T$.
 - Searches done (2026-12-06): OpenAlex DOI lookup (journal version found); zbMATH `au:Mozolyako & au:Volberg` 11; journal PDF grepped ("Nazarov", "counterexample").
@@ -676,7 +671,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 ### ATT-nazarov-zvavitch-rotation-invariant-surface-area: Maximal $\gamma_p$-surface area of convex bodies
 - Statement: For the probability measure $\gamma_p$ with density $c_{n,p}e^{-|y|^p/p}$ on $\mathbb R^n$, what is the order in $n$ of $\sup_Q\gamma_p(\partial Q)$ over convex bodies $Q$?
 - Status: SOLVED
-- Evidence: Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: the supremum is asymptotically $C_pn^{3/4-1/p}$. The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball's upper and Nazarov's lower bound, $n^{1/4}$.
+- Evidence: Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: Theorem 1: the supremum lies between $e^{-9/4}n^{3/4-1/p}$ and $C(p)n^{3/4-1/p}$ (the order in $n$ for fixed $p$; no limit is proved). The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball's upper and Nazarov's lower bound, $n^{1/4}$.
 - Most recent confirmation of openness: not applicable.
 - Best known results now: $\asymp_pn^{3/4-1/p}$.
 - Searches done (2026-12-06): arXiv abstract page (journal reference JMAA 404 (2013) confirmed).
@@ -872,7 +867,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
     - So no absolute A exists in (a). For measures with N atoms the optimal factor is ≍ (log N)^{1/2}.
     - The section estimate 2eN/P goes back to Macintyre–Fuchs, J. London Math. Soc. 15 (1940) 162–168.
   - (b), analytic capacity:
-    - X. Tolsa, "On the analytic capacity γ+", Indiana Univ. Math. J. 51 (2002) 317–344, proves the weak-type bound γ+({C_*ν > λ}) ≤ C‖ν‖/λ for the maximal Cauchy transform of a finite complex measure (p. 321).
+    - X. Tolsa, "On the analytic capacity γ+", Indiana Univ. Math. J. 51 (2002) 317–344, Proposition 2.1 (p. 321), proves the weak-type bound γ+({C_*ν > λ}) ≤ C‖ν‖/λ for the maximal Cauchy transform of a finite positive measure. For complex measures: M. Melnikov, X. Tolsa, "Estimate of the Cauchy integral over Ahlfors regular curves", Oper. Theory Adv. Appl. 158 (2005) 159–176, inequality (13).
     - X. Tolsa, "Painlevé's problem and the semiadditivity of analytic capacity", Acta Math. 190 (2003) 105–149, proves γ ≈ γ+.
     - Since |C_μ| ≤ C_*μ wherever C_μ is defined, γ(Q_y) ≤ C‖μ‖/y (my remark).
     - Cartan-type estimates for other kernels: V. Ya. Eiderman, Sb. Math. 198:8 (2007) 1175–1220.
@@ -2826,6 +2821,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - A. Marks, "A determinacy approach to Borel combinatorics", J. Amer. Math. Soc. 29 (2016), 579–600, arXiv:1304.3830: regular acyclic Borel bipartite graphs with no Borel perfect matching.
   - C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, "Hyperfiniteness and Borel combinatorics", arXiv:1611.02204: "for every d > 1 there is a d-regular acyclic hyperfinite Borel bipartite graph with no Borel perfect matching".
   - G. Kun, "The measurable Hall theorem fails for treeings", arXiv:2106.02013 (2021): "for every d ≥ 3, a d-regular acyclic measurably bipartite graphing that admits no measurable perfect matching, resolving a problem of Kechris and Marks". This is an arXiv preprint (18 citations in OpenAlex) that the literature treats as settling the measurable version. The Borel version rests on refereed work.
+  - Two independent complete readings of Kun's proof (2026-12-22, `catalog/recheck/deep_check_N195_A.md`, `catalog/recheck/deep_check_N195_B.md`; version 3 of 10 October 2024): Theorem 1.2 is correct after one repair. Lemma 3.1(6) (limits of proper sequences of d-regular graphs are d-regular), Lemma 3.1(8) and the last sentence of Lemma 3.3 are false as stated; for the sequence of the paper the regularity follows from a Borel–Cantelli argument. The second report contains a shorter complete proof.
   - Positive side: M. Bowen, G. Kun, M. Sabok, "Perfect matchings in hyperfinite graphings", arXiv:2106.01988: every regular hyperfinite bipartite graphing that is one-ended, or has odd degree, admits a measurable perfect matching.
 - Most recent confirmation of openness: not applicable.
 - Best known results now:
@@ -2887,6 +2883,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - Evidence:
   - D. Gamarnik, M. Sudan, "Limits of local algorithms over sparse random graphs", Ann. Probab. 45 (2017), arXiv:1304.1831: for large d, FIID (local) independent sets reach at most (1/2 + 1/(2√2) + o(1)) α_d*.
   - Rahman–Virág, Ann. Probab. 45 (2017), arXiv:1402.0485: at most (1/2 + o(1)) α_d*, while G_{n,d} contains independent sets of density α_d* ≈ 2 ln d/d. So the two sets differ for all large d.
+  - B. Gerencsér, V. Harangi, arXiv:2510.12600v4 (10 December 2026, preprint), Theorem 12.1: the two sets differ for every d ≥ 403. Whether they differ for every d ("most notably for d = 3") is open, as they say.
 - Most recent confirmation of openness: not applicable. The residual small-d question (does FIID reach α_d* for d = 3?) is open; Harangi (2022): "For small d, however, the independence ratio produced by local algorithms may be the same as (or very close to) α_d*."
 - Best known results now: refuted for large d; for d = 3, FIID ≥ 0.4361 against α_3* ≤ 0.45078521.
 - Searches done (2026-12-06): as for P061-Q5.
@@ -3399,11 +3396,11 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
     - Thm 1.1: there is smooth periodic data with $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$ while the solution exists. They note that they do not prove global regularity, and that solutions which blow up also satisfy the growth bound.
     - Since $H^s\subset C^2$ for $s>3$, $\|\theta\|_{H^s}$ is unbounded.
   - Drivas–Elgindi–Jeong, "Twisting in Hamiltonian flows and perfect fluids", Invent. Math. 238 (2024) 331–370, arXiv:2305.09582.
-    - Thm 3.10: data on $\mathbb T^2$ that are $L^2$-close to $\sin y$ either become singular in finite time or satisfy $\|\nabla\theta(t)\|_{L^1}\ge ct$, so every $H^s$ norm with $s\ge1$ is unbounded.
+    - Thm 3.10 as published: data on $\mathbb T^2$ that are $L^2$-close to $\sin y$ (with some further conditions) either become singular in finite time or satisfy $\|\nabla\theta(t)\|_{L^1}\ge ct$, so every $H^s$ norm with $s\ge1$ is unbounded. Correction (2026-12-22): the published argument uses a general theorem on perturbed Hamiltonians that is false; the authors say so and give a counterexample in arXiv:2305.09582v3 (2 December 2026). Their corrected statement, Theorem A.9 there (not refereed), has the same alternative for suitable smooth data arbitrarily $L^2$-close to $\sin y$, not for all of them.
     - They write: "An open problem is to establish unbounded gradient growth in the SQG equation in finite or infinite time ... infinite growth for higher norms was established recently by He and Kiselev".
 - Most recent confirmation of openness: not applicable (solved). The stricter version (a global smooth solution with infinite growth) is implicitly left open by He–Kiselev's remark that they do not prove global regularity, and it is entangled with the blow-up problem.
 - Best known results now:
-  - Exponential-in-time growth of $\|\nabla^2\theta\|_\infty$ (He–Kiselev) and linear growth of $\|\nabla\theta\|_{L^1}$ (Drivas–Elgindi–Jeong), each "unless blow-up".
+  - Exponential-in-time growth of $\|\nabla^2\theta\|_\infty$ (He–Kiselev) and linear growth of $\|\nabla\theta\|_{L^1}$ (Drivas–Elgindi–Jeong, corrected version), each "unless blow-up". Smooth data with finite-time blow-up exist by a preprint of December 2026 (see P046-Q2).
   - Arbitrarily large but finite growth (Kiselev–Nazarov 2012, the paper P071).
 - Searches done (2026-12-06):
   - OpenAlex citing works: P071 (44), He–Kiselev (46).
@@ -3792,6 +3789,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - 2026-12-22, 03:58 PT: status unchanged (STILL OPEN). **Further cases for \(2\le n\le d-2\) by this project** (hostile audit and blind reconstruction VALID; sheet N051, `targets/constant-potential-flat/AUDIT.md`, second part): an \(n\)-AD-regular reflectionless measure is flat if its support lies in an \((n+1)\)-plane or if \(\mu(B(x,r))/r^n\) is almost constant on the support; for \(d\le11\) or \(\min(n,d-n)\le3\) also if it is conical, if its potential is bounded below by an affine function, or if the singular set of the support has locally finite \(\mathcal H^{n-1}\) measure (in particular for \(C^1\) supports). Open: \(2\le n\le d-2\) in general.
 - 2026-12-22, 04:24 PT: status unchanged (STILL OPEN). **Further cases for \(2\le n\le d-2\) by this project** (hostile audit and blind reconstruction VALID; sheet N051, Theorem 4, `targets/reflectionless-higher-codimension/AUDIT.md`). Let \(d\le11\) or \(\min(n,d-n)\le3\). An \(n\)-AD-regular reflectionless measure is flat if the boundary modulo 2 of its support has locally finite mass, for example if the support is a Lipschitz graph or a bi-Lipschitz image of \(\mathbb R^n\). If it is not flat, the singular set \(S\) of the support is not empty and \(\mathcal H^{n-1}(S\cap B)=\infty\) for every ball \(B\) centred on \(S\). Open: \(2\le n\le d-2\) in general.
 - 2026-12-22, 04:51 PT: status unchanged (STILL OPEN). **Size of the singular set, by this project** (hostile audit and blind reconstruction VALID; sheet N051, Theorem 5, `targets/reflectionless-higher-codimension/AUDIT.md`, parts 2 and 3). Let \(d\le11\) or \(\min(n,d-n)\le3\). If an \(n\)-AD-regular reflectionless measure is not flat, then its singular set \(S\) has Hausdorff dimension at least \(n-1+\alpha\) in every ball centred on \(S\), with \(\alpha>0\) depending only on \(d,n\) and the regularity constants. Open: \(2\le n\le d-2\) in general.
+- 2026-12-22, 09:11 PT: status unchanged (STILL OPEN). **First variation of the support (all pairs) and cones for more pairs, by this project** (hostile audit and blind reconstruction VALID; sheet N051, Theorems 6 and 7, `targets/reflectionless-positive-pairs/AUDIT.md`). For all \(2\le n<d\) an \(n\)-AD-regular reflectionless measure with support \(G\) is flat if \(\mathcal H^n|_G\) is a stationary varifold (it is enough that one level piece of the potential, for example one component of the regular part, is stationary), if \(G\) is a locally finite union of convex polyhedra, or if \(G\) is a closed \(C^2\) submanifold with mean curvature in \(L^n\); in general the first variation of \(G\) is at least \(c\,r^{n-1}\) in every ball \(B(x,r)\) centred at a singular point. If \(n\ge3\) and the restriction on the pair holds for \((n-1,d-1)\), for example if \(n=4\), then a conical measure that is not flat is singular exactly at its vertex. The restriction in the lines above can be weakened to: \(d\le11\), or \(\min(n,d-n)\le3\), or \(\min(n,d-n)=4\) and \(d\le15\), or \(\min(n,d-n)=5\) and \(d=12\) (`paper/reflectionless-higher-codimension`). Open: \(2\le n\le d-2\) in general; for the pairs with \(\min(n,d-n)=4\), \(d\ge16\), with \(\min(n,d-n)=5\), \(d\ge13\), and with \(\min(n,d-n)\ge6\) even for Lipschitz graphs and for conical measures.
 - Our progress (verified, from `problems.yaml`): N051 — partial; see [sheet](problems/N051-flatness-of-ad-regular-reflectionless-measures-f/problem.pdf), `targets/constant-potential-flat/AUDIT.md`.
 
 ### P092-Q2 / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -3814,6 +3812,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - 2026-12-22, 04:51 PT: status unchanged (PARTIALLY SOLVED). **Part (a) for \(1<s<4/3\), every \(d\ge3\), and for \(4/3\le s<4/3+\eta_d\) with a non-explicit \(\eta_d>0\), by this project** (two hostile audits and blind reconstruction VALID; `targets/reflectionless-square-function/AUDIT.md`; sheet N052, Theorem I). For non-integer \(s\in(1,d-1)\) with \(s\le3\), or \(s\ge d-3\), or \(d\le11\): \(\mu(B(x,r))=o(r^t)\) as \(r\to0\) for \(\mu\)-a.e. \(x\) and all \(t<\lceil s\rceil\) (Theorem II). Open: (a) for non-integer \(s\in[4/3+\eta_d,d-1)\), for measures without a lower mass bound; (b) as before.
 - 2026-12-22, 04:51 PT: status unchanged. **Part (b), addition by this project** (see the last line of P091-Q1; sheet N052, Theorem 4(ii)): for \(d\le11\) or \(\min(s,d-s)\le3\) the singular set of a measure that is not flat has Hausdorff dimension larger than \(s-1\) in every ball centred on it. Open: (b) for \(2\le s\le d-2\) in general.
 - 2026-12-22, 05:38 PT: status unchanged. **Part (a), addition by this project** (hostile audit and blind reconstruction VALID; `targets/reflectionless-square-function/AUDIT.md`, part 2; sheet N052, Theorem III): for the non-integer \(s\) of Theorem II and \(k=\lceil s\rceil\), the measures \(r^{-k}\mu(x+r\,\cdot)\) approach the set of multiples of \(\mathcal H^k\) on \(k\)-planes as \(r\to0\), for \(\mu\)-a.e. \(x\), with a square function bound. Open: as before.
+- 2026-12-22, 09:11 PT: status unchanged. **Part (b), addition by this project** (see the last line of P091-Q1; sheet N052, Theorem 5): flatness for all \(2\le s\le d-2\) if \(\mathcal H^s\) on the support is a stationary varifold, if the support is a locally finite union of convex polyhedra, or a closed \(C^2\) submanifold with mean curvature in \(L^s\); conical measures for more pairs. Open: (b) for \(2\le s\le d-2\) in general; (a) as before.
 - Our progress (verified, from `problems.yaml`): N052 — partial; see [sheet](problems/N052-classification-of-reflectionless-measures-for-th/problem.pdf), `targets/constant-potential-flat/AUDIT.md`.
 
 ### P094-Q1: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -4021,7 +4020,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - I could not view the published construction itself (the publisher page timed out).
   - Peller's survey (arXiv:2402.09853) and Aleksandrov–Peller arXiv:2608.16731 (2026) discuss only $B^1_{\infty,1}$ estimates.
 - Most recent confirmation of openness: not applicable. Residuals:
-  - the optimal growth in $N$ of the best constant (the cataloguer's upper bound is $C\lesssim1+\log(\sqrt N R/\|A_1-A_2\|_{\mathbf S_2})$; the lower bound from the construction was not visible);
+  - (settled 2026-12-22) the growth in $N$ of the best constant: it has the exact order $\sqrt N$, by an elementary example and a trivial upper bound (remark of this project with complete proof, `catalog/recheck/sheetcheck_f.md`, Section 4; the example is also an independent proof of the negative answer);
   - the Aleksandrov–Peller conjecture for noncommuting contractions (2019).
 - Best known results now:
   - Lipschitz-type estimates hold in $\mathbf S_p$, $1\le p\le2$, for $f\in B^1_{\infty,1}(\mathbb R^2)$, and fail for $p>2$ and in operator norm (ANP).
@@ -4035,7 +4034,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - MathOverflow "functions of noncommuting self-adjoint operators": 0.
   - WebSearch "Lipschitz functions of noncommuting self-adjoint operators Hilbert-Schmidt norm no Lipschitz type estimate Aleksandrov Nazarov Peller": 5 links. They show only the arXiv v1 problem statement, so the answer is visible only in the published version and in the 2019 paper.
   - Source greps of arXiv:1808.08566, 2402.09853, 2608.16731.
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium for the residual (sharp $N$-dependence); key difficulty=the residual needs a quantitative version of the referee's construction; suggested angle=reconstruct the counterexample via the cataloguer's reduction, $\sum_k\|(g_k(A_1)-g_k(A_2))w_k\|^2$ with arbitrary 1-Lipschitz $g_k$, and test whether $\sqrt{\log N}$ or $\log N$ growth is attainable.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved; the $N$-dependence is settled as well, see the residuals above); key difficulty=none; suggested angle=none.
 
 ### P103-Q1: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?
 - Statement: methodological question from the Lerner–Nazarov lecture notes: which properties of a Calderón–Zygmund operator \(T\) (cancellation, sharp weighted constants, two-weight boundedness, endpoint behaviour) are not captured by pointwise or form domination \(|Tf|\lesssim\sum\mathcal A_{\mathcal S}|f|\)?
@@ -4404,10 +4403,12 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; computer-assisted with interval arithmetic; verification code public).
     - Theorem 1.1: E√(h_A) ≥ |A| √(log₂(1/|A|)) for |A| ≤ 1/2.
     - Consequence (1.4): E√(s_f) ≥ 1 for balanced Boolean f, which is exactly σ(1) = 1 (s_f = w_A).
+    - Conflict of interest: the curator of this collection is a co-author of this preprint, of its refereed predecessor and of the source. Therefore two other readers of this project read the complete proof independently and redid all computations with their own programs (2026-12-22, `catalog/recheck/deep_check_N208_A.md`, `catalog/recheck/deep_check_N208_B.md`): the theorem is correct after additions of one line each. Two co-authors have published machine-checked formal proofs of Theorem 1.1 (November 2026); the two readings do not use them. The one of X. Xie was compiled here without error, and its statement is Theorem 1.1.
+    - Independent later proofs of stronger inequalities by other authors (December 2026; unrefereed, computer-assisted, not checked by us): A. Javanmard, V. Mirrokni, D. P. Woodruff, arXiv:2612.11578v2, Theorem 1.1; J. Chen, S. Watanabe, L. Yu, arXiv:2612.13118v1, Theorem 1; Vu Khac Ky, arXiv:2612.22557v1, Theorem 1.1. The first two prove E[√(T_ρ g) + √(1 − T_ρ g)] ≥ √((1−ρ)/2) + √((1+ρ)/2) for balanced g: {−1,1}^n → {0,1}. With p = (1−ρ)/2 → 0 and n fixed, the left side is 1 + √p·E√(w_A) + O(p) for A = {g = 1}, and the right side is 1 + √p + O(p); so E√(w_A) ≥ 1.
   - Refereed: P. Durcik, Paata Ivanisvili, J. Roos, "Sharp isoperimetric inequalities on the Hamming cube near the critical exponent", Adv. Math. (2026), DOI 10.1016/j.aim.2026.111264, arXiv:2407.12674. Proves E h_A^β ≥ |A|(log₂(1/|A|))^β for β ≥ 0.50057, hence σ(p) = 1 for p ≥ 1.00114.
     - Its revised arXiv version (v2, Sep 2026, Remark 1.2) states that the full range β ≥ 0.5 is proved in the follow-up paper above.
   - Earlier: β ≥ log₂(3/2) ≈ 0.585 (Kahn–Park, Proc. Amer. Math. Soc. 148 (2020)); for half-size sets, β ≥ 0.53 (Beltran–Paata Ivanisvili–Madrid, Trans. Amer. Math. Soc. 2026, DOI 10.1090/tran/9743).
-  - T. Tao's table of optimization constants, entry 11b (fetched 2026-12-06): it lists 0.50057 as the "current best published" bound and says the Feb 2026 preprint "solves the problem by establishing β=0.5". The entry has no "unverified" mark.
+  - T. Tao's table of optimization constants, entry 11b (fetched 2026-12-06): it lists 0.50057 as the "current best published" bound and says the Feb 2026 preprint "solves the problem by establishing β=0.5". This sentence was added there by the curator of this collection himself (public commit of 25 February 2026), so it is no independent support.
 - Most recent confirmation of openness: not applicable.
 - Best known results now: σ(p) = 1 for all p ≥ 1 (preprint; refereed for p ≥ 1.00114); σ(p) = 0 for p < 1 (Hamming balls).
 - Searches done (2026-12-06): OpenAlex citing works of P120 (7); texts of 2407.12674v2 and 2602.20462 read; T. Tao's table (entry 11b).
@@ -4462,6 +4463,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - Evidence: A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, "Gelfand-type problem for turbulent jets: sharp $L^\infty$ bound on extremal solutions", arXiv:2607.22306 (July 2026; an REU project that thanks Gordon and Nazarov).
   - Thm 1.1: for any fixed admissible $\varphi,\psi,f$ there are $\alpha_0,c,C$ with $u^*_\alpha(0)\le cA$, $f'(A)=C\log\alpha$, for all $\alpha\ge\alpha_0$. These are exactly GMN's hypotheses, without the extra hypothesis.
   - Thm 1.2: a matching lower bound $u^*_\alpha(0)\ge\tilde c\tilde A$, $f'(\tilde A)=\tilde C\log\alpha$.
+  - Second independent complete reading of both proofs (2026-12-22, `catalog/recheck/deep_check_N177_B.md`): no gap; repairs of one line each.
   - I checked the proof of Lemmas 3.1–3.4: semi-stability with a logarithmic cutoff in the inner region $r\le\alpha^{-1/2}$, plus convexity. Concretely it gives $u^*_\alpha(0)\le2A$ with $f'(A)=\frac{8}{IK}\log\alpha$.
 - Most recent confirmation of openness: not applicable.
 - Best known results now: $u^*_\alpha(0)\asymp$ the solution of $f'(A)\asymp\log\alpha$, i.e. $\tilde c\tilde A\le u^*_\alpha(0)\le cA$, for every admissible $f$ (arXiv:2607.22306). For $f=e^u$ this gives $u^*_\alpha(0)\asymp\log\log\alpha$.
@@ -4471,7 +4473,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - OpenAlex fulltext "Gelfand-type problem for turbulent jets": 10.
   - zbMATH "Gelfand-type problem turbulent jets": 2.
   - WebSearch "Gelfand-type problem turbulent jets extremal solution L infinity bound general convex nonlinearity sharp": 5 links (the preprint).
-- Attack assessment: precision=vague as originally posed ("reasonable bound"), precise as resolved; tractability in a 2-day intense effort=not applicable (solved; an independent referee check of the lower bound in Thm 1.2 is the only remaining task); key difficulty=none; suggested angle=none.
+- Attack assessment: precision=vague as originally posed ("reasonable bound"), precise as resolved; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none; suggested angle=none.
 
 ### P125-Q1: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
 - Statement: For 1 ≤ p ≤ q < ∞ and z ∈ ℂ, is T_z (multiplying the degree-k Walsh part by z^k) a contraction L^p → L^q on {−1,1}^n for all n iff |p − 2 − z²(q − 2)| ≤ p − |z|²q? The open cases were 2 < p < q < 3 and 3/2 < p < q < 2.
@@ -5013,7 +5015,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - Here D_n = max over affine ℓ ≥ 0 on [0,1] of I₂/I₁ − I₁/I₀, with I_j = ∫₀¹ t^j ℓ(t)^{n−2} dt. This is the constant from Myroshnychenko–Tatarko–Yaskin, Math. Ann. 390 (2024) 1155–1169.
   - I read the source. The proof uses localization to needles with weights ℓ^{n−2} plus a one-dimensional comparison inequality.
   - I recomputed D₃ = 1 − √(2/3) ≈ 0.183503, D₄ ≈ 0.189346, D₁₀ ≈ 0.197426 and D₅₀ ≈ 0.200840. A random test of their key 1D inequality (Prop. 4.5) gave a maximal ratio of 0.9716 < 1.
-  - Caveat: the preprint is unrefereed and one month old, written by the group that posed the question.
+  - Caveat: the preprint is unrefereed (version 1 of 8 November 2026 is the only version on 22 December 2026), written by the group that posed the question. Two independent complete readings (2026-12-22, `catalog/recheck/deep_check_N119_A.md`, `catalog/recheck/deep_check_N119_B.md`): no gap.
 - Most recent confirmation of openness: n/a.
 - Best known results now: D_n is sharp for both the width and the diameter bounds; D₂ = 1/6 (NRY 2025), and D_n increases with n (D₅₀ ≈ 0.20084).
 - Searches done (2026-12-06):
@@ -5496,7 +5498,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 - Statement: Is every $F_{\sigma\delta}$ set $A\subset\mathbb T$ the set of convergence of some $\sum c_kz^k$ with $c_k\to0$?
 - Status: SOLVED (negative, already before the page was written)
 - Evidence:
-  - T. W. Körner, "The behavior of power series on their circle of convergence", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 54–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: "Theorem (Körner). There is a $G_\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 in the paper.)" Since $G_\delta\subset F_{\sigma\delta}$, the answer to Nazarov's question is no.
+  - T. W. Körner, "The behavior of power series on their circle of convergence", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 56–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: "Theorem (Körner). There is a $G_\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 in the paper.)" Since $G_\delta\subset F_{\sigma\delta}$, the answer to Nazarov's question is no.
+  - Own check (2026-12-22; the full texts of the two papers were not accessible): every dense $G_\delta$ set $G$ of measure zero is an example. If $\sum c_kz^k$ converged exactly on $G$, Baire's theorem would give an open arc $I$ and $M$ with $|S_n|\le M$ on $G\cap I$ for all $n$, hence on $I$. So the distribution $\sum c_ke^{ikt}$ is bounded on $I$; for smooth $\lambda$ with support in $I$ and $\lambda=1$ on an arc $J$, the Fourier series of $\lambda\sum c_ke^{ikt}$ converges almost everywhere (Carleson), and by Rajchman's localization ($c_k\to0$) so does $\sum c_ke^{ikt}$ on $J$. Then $G$ would have positive measure.
   - S. Yu. Lukashenko, "On sets of divergence and non-summability for trigonometric series", Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70, zbMATH 0386.42002. A 2013 comment on MathOverflow 49395 credits it with the same result: "there is a $G_\delta$-set which is not a set of convergence".
   - Background: Herzog–Piranian, Duke Math. J. 16 (1949), 529–534: $F_\sigma$ sets are sets of convergence (Thm 1), and sets of convergence are $F_{\sigma\delta}$ (Thm 4). Duke Math. J. 20 (1953), 41–54: some sets of convergence are not $F_\sigma$.
 - Most recent confirmation of openness (for what remains): MathOverflow 49395 (answer by A. Caicedo, updated 2012–2013). It reports that Körner "didn't know of additional results". Still open: a characterization of sets of convergence, and Körner's question "Is every $G_{\delta\sigma}$ set of Lebesgue measure zero the complement of a set of convergence?"

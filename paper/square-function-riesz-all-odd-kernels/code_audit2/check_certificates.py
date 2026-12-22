@@ -2,7 +2,7 @@
 """Independent check of anc/certificates.json (Propositions 4.2 and 5.5 of the paper).  Standard library only, exact arithmetic.
 Nothing is imported from anc/verify.py.  Differences: (C2) is tested through binomial coefficients (Taylor coefficients of the functions
 g_e, h_e in the proof of Lemma 2.3); the polynomial (2.12) is computed with Gaussian rationals and interpolation; positivity is proved by
-Bernstein subdivision (interval for one variable, triangle for two variables), not by Sturm sequences or multipliers.
+Bernstein subdivision (interval, rectangle, triangle), not by Sturm sequences or multipliers.
 Order 13: positivity for all dimensions at once.  With xi_n = (n+13)/2, K = 9 and
     Q(xi,T) = sum_{c<0} x/(-c-1)! Re( prod_{-K<=r<a}(xi+r+it) conj prod_{-K<=r<b}(xi+r+it) ),   T = t^2,
 Gauss' formula for 2F1(1) gives, for every d > 2K,
@@ -107,6 +107,63 @@ def positive_2(q, scale):
         VA[e[1]], VB[e[0]] = M, M
         stack += [(A, VA, dep + 1), (B, VB, dep + 1)]
     return True, count
+
+
+def positive_box(q, X1, Y1):
+    """q(X,Y) > 0 on [0,X1] x [0,oo) (Y1 is None), or on [0,X1] x [0,Y1]; q: dict (i,j) -> rational; also at Y = oo (leading coefficient in Y)"""
+    m, n = max(i for i, _ in q), max(j for _, j in q)
+    c = [[Fr(q.get((i, j), 0)) * X1 ** i * (Y1 ** j if Y1 is not None else 1) for j in range(n + 1)] for i in range(m + 1)]
+    # power basis on [0,1] to Bernstein basis in the first variable; in the second one the same, or homogenized for [0,oo]
+    c = [[sum(Fr(comb(i, k), comb(m, k)) * c[k][j] for k in range(i + 1)) for j in range(n + 1)] for i in range(m + 1)]
+    if Y1 is None:
+        c = [[c[i][j] / comb(n, j) for j in range(n + 1)] for i in range(m + 1)]
+    else:
+        c = [[sum(Fr(comb(j, k), comb(n, k)) * c[i][k] for k in range(j + 1)) for j in range(n + 1)] for i in range(m + 1)]
+    den = lcmden([v for row in c for v in row])
+    stack, count = [([[int(v * den) for v in row] for row in c], 0)], 0
+    while stack:
+        b, dep = stack.pop()
+        count += 1
+        if min(min(row) for row in b) > 0:
+            continue
+        if min(b[0][0], b[0][-1], b[-1][0], b[-1][-1]) <= 0 or dep > 60:
+            return False, count
+        if dep % 2:
+            b = [list(x) for x in zip(*b)]
+        A, B = zip(*[halves(list(col)) for col in zip(*b)])
+        A, B = [list(x) for x in zip(*A)], [list(x) for x in zip(*B)]
+        if dep % 2:
+            A, B = [list(x) for x in zip(*A)], [list(x) for x in zip(*B)]
+        stack += [(A, dep + 1), (B, dep + 1)]
+    return True, count
+
+
+def positive_xi(q, x0, lam):
+    """q(xi,T) > 0 for xi >= x0, T >= 0.  The Newton polygon of q has an edge on i+j = N and one on i+2j = W; let J = W-N.
+    T <= lam*xi: with x = 1/xi, V = T/xi the function q x^N is a polynomial in x and V, 0 <= x <= 1/x0, 0 <= V <= lam.
+    T >= lam*xi: with U = T/xi^2 = lam*x+Y, Y >= 0, and w = xi/T <= 1/lam the function q T^(-J) x^(W-2J) is the polynomial
+        sum_{j>=J} c_ij x^(W-i-2j) U^(j-J) + sum_{j<J} c_ij x^(N-i-j) w^(J-j);
+    its Bernstein coefficients with respect to w on [0,1/lam] are polynomials in x and Y >= 0; all of them are tested."""
+    N, W = max(i + j for i, j in q), max(i + 2 * j for i, j in q)
+    J = W - N
+    ok, c1 = positive_box({(N - i - j, j): v for (i, j), v in q.items()}, 1 / Fr(x0), Fr(lam))
+    if not ok:
+        return False, c1
+    for r in range(J + 1):
+        f = {}
+        for (i, j), v in q.items():
+            if j >= J:
+                for k in range(j - J + 1):                 # U^(j-J) = (lam x + Y)^(j-J)
+                    e = (W - i - 2 * j + k, j - J - k)
+                    f[e] = f.get(e, 0) + v * comb(j - J, k) * Fr(lam) ** k
+            else:
+                e = (N - i - j, 0)
+                f[e] = f.get(e, 0) + v * Fr(comb(r, J - j), comb(J, J - j)) / Fr(lam) ** (J - j)
+        ok, c = positive_box({k: v for k, v in f.items() if v}, 1 / Fr(x0), None)
+        c1 += c
+        if not ok:
+            return False, c1
+    return True, c1
 
 
 # ---------------- polynomials ----------------
@@ -232,7 +289,7 @@ def main():
                 ok, cnt = positive_2(shift(q, L(l0)), Fr(d * d, 4)) if l0 in (0, 1, 2, 3, 4, 6, 9, 14) else (False, 0)
                 if ok:
                     break
-                assert positive_1(by_x(q, L(l0))), (s, d, l0)
+                assert l0 < 20 and positive_1(by_x(q, L(l0))), (s, d, l0)
                 l0 += 1
             print("positive kernel (%d,%d): %d terms, K = %d, degree %d; l < %d one by one, l >= %d with %d triangles: OK"
                   % (s, d, len(terms), K, max(i + j for i, j in q), l0, l0, cnt), flush=True)
@@ -248,12 +305,12 @@ def main():
             n = 0
             while True:
                 x = Fr(n + s, 2)
-                ok, cnt = positive_2(shift(q, x), 20) if n in (0, 4, 8, 12, 20, 40, 80, 160, 320) else (False, 0)
+                ok, cnt = positive_xi(q, x, 16) if n in (0, 4, 8, 12, 20, 40, 80, 160, 320) else (False, 0)
                 if ok:
                     break
-                assert positive_1(by_x(q, x)), n
+                assert n < 400 and positive_1(by_x(q, x)), n
                 n += 1
-            print("positive kernel of order %d: %d terms, K = %d; Q1(xi_n,T) > 0 for n < %d one by one, for n >= %d with %d triangles: OK, so all d > %d"
+            print("positive kernel of order %d: %d terms, K = %d; Q1(xi_n,T) > 0 for n < %d one by one, for n >= %d with %d boxes: OK, so all d > %d"
                   % (s, len(terms), K, n, n, cnt, 2 * K), flush=True)
     for r in data["dual"]:
         s, d = r["s"], r["d"]
@@ -275,9 +332,10 @@ def main():
             ok, cnt = positive_2(shift(tot, L(l)), Fr(d * d, 4)) if l in (4, 8, 16, 30, 60, 90, 120, 160, 220, 280, 400) else (False, 0)
             if ok:
                 break
-            assert l == 1 or positive_1(by_x(tot, L(l))), l
+            assert l < 500 and (l == 1 or positive_1(by_x(tot, L(l)))), l
             l += 1
-        block = tex[tex.index("(s,d)=(%d,%d)" % (s, d)):]
+        block = tex[tex.index("\\label{prop:dual}"):]
+        block = block[block.index("(s,d)=(%d,%d)" % (s, d)):]
         block = block[:block.index("\\par}")]
         pr = {(int(a), int(b), int(c)): int(w) * (-1 if sg else 1) for a, b, c, sg, w in re.findall(r"\$(\d+)\.(\d+)\.(\d+)\\colon(\{-\})?(\d+)\$", block)}
         assert pr == {(a, b, c): w for a, b, c, w in r["terms"]}

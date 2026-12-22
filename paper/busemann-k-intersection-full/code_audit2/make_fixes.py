@@ -23,7 +23,7 @@ FIX = [
   r"integers $n/k\ge3$, if $n/k$ is even or $\widehat{F_K}\ge0$ (\cite[Theorem~3.1]{Ivk1}, \cite[Section~1.3]{Ivk2}; the proof uses a multilinear formula and rearrangement inequalities);"),
  # m4: the remark of Adamczak et al. on the condition n/|p| integer
  (r"Langharst, Manui and Zvavitch \cite[Section~1.4]{LMZ26} ask whether",
-  r"About the condition that $n/|p|$ is an integer the authors of \cite{APPS24} write on p.~9 of the published version: ``we make no claim that it is a necessary condition and hope our work attracts interest in resolving the non-integer values.'' Theorem~\ref{thm:centroid} shows that the condition is not necessary. Langharst, Manui and Zvavitch \cite[Section~1.4]{LMZ26} ask whether"),
+  r"About the condition that $n/|p|$ is an integer the authors of \cite{APPS24} write on p.~9 of the published version: ``we make no claim that it is a necessary condition and hope our work attracts interest in resolving the non-integer values.'' Theorem~\ref{thm:centroid} shows that it is not necessary for this inequality. Langharst, Manui and Zvavitch \cite[Section~1.4]{LMZ26} ask whether"),
  # m5 (fix R2 of the hostile audit): identities at the origin in Lemma 5.1
  (r"We show that $\widehat\Phi$ is continuous on $\R^n\setminus\{0\}$ and that for every $k$-dimensional subspace $H$",
   r"We show that the distribution $\widehat\Phi$ is a locally integrable function, which is continuous on $\R^n\setminus\{0\}$, and that for every $k$-dimensional subspace $H$"),
@@ -37,7 +37,7 @@ FIX = [
   r"two properties: its formal derivative at $G$ is this linear functional (what we need is the tangent inequality \eqref{eq:tangent}), and its integral over all rays"),
  # m8: the companion papers call the question open
  (r"together with Theorem~\ref{thm:centroid} it contains Theorem~1 of \cite{Ivk2}. The following results",
-  r"together with Theorem~\ref{thm:centroid} it contains Theorem~1 of \cite{Ivk2}. (Both papers were written before the present one, and they call the inequality of Corollary~\ref{cor:kpz} open for the other integers $k$.) The following results"),
+  r"together with Theorem~\ref{thm:centroid} it contains Theorem~1 of \cite{Ivk2}. (Both papers were written before the present one; there the inequality of Corollary~\ref{cor:kpz} is still called open for the integers $k<n/2$ that do not divide $n$.) The following results"),
 ]
 new = src
 for old, rep in FIX:

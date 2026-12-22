@@ -1,0 +1,167 @@
+--- a/main.tex
++++ b/main.tex
+@@ -33,7 +33,7 @@
+ \keywords{Averaged wave operators, singular spectral measure, commutators of finite rank, Clark measures, Cantor measures, renewal theorem}
+ 
+ \begin{abstract}
+-Let $\mu$ be a measure on the unit circle that is singular with respect to the Lebesgue measure, let $U$ be the operator of multiplication by the independent variable on $L^2(\mu)$, and let $X$ be a bounded operator on $L^2(\mu)$ such that $XU-UX$ has finite rank. Kapustin conjectured that the Ces\`aro means of $U^nXU^{-n}$ and of $U^{-n}XU^n$, $n\ge1$, are asymptotically equal in the weak operator topology. Bessonov proved this for commutators of rank at most two, and it is known that for every rank $r\ge3$ the conjecture is false for some $\mu$. We determine the measures for which it is true: this is the case if and only if $\mu(B(x,2r))/\mu(B(x,r))$ tends to $1$ in $\mu$-measure as $r\to0$. Under this condition the two means are asymptotically equal for all bounded operators $X$. If the condition fails and $\mu$ has no atoms, then there are counterexamples of every rank $r\ge3$. They are obtained from operators that commute up to rank one with a rank-one perturbation of $U$. We also show that both means can converge to different limits: there is a singular measure $\mu$ such that for every $r\ge3$ the means of the past tend to the identity and those of the future to zero for some $X$ with a commutator of rank $r$. Not every measure for which the conjecture fails has this property; for example, the classical Cantor measure does not have it. Finally we show that every bounded operator whose commutator with $U$ has finite rank is a finite sum of products of a function of $U$ and a function of one fixed rank-one perturbation of $U$.
++Let $\mu$ be a measure on the unit circle that is singular with respect to the Lebesgue measure, let $U$ be the operator of multiplication by the independent variable on $L^2(\mu)$, and let $X$ be a bounded operator on $L^2(\mu)$ such that $XU-UX$ has finite rank. Kapustin conjectured that the Ces\`aro means of $U^nXU^{-n}$ and of $U^{-n}XU^n$, $n\ge1$, are asymptotically equal in the weak operator topology. Bessonov proved this for commutators of rank at most two. In an earlier preprint it was shown that for every rank $r\ge3$ the conjecture is false for some $\mu$. We determine the measures for which it is true: this is the case if and only if $\mu(B(x,2r))/\mu(B(x,r))$ tends to $1$ in $\mu$-measure as $r\to0$. Under this condition the two means are asymptotically equal for all bounded operators $X$. If the condition fails and $\mu$ has no atoms, then there are counterexamples of every rank $r\ge3$. They are obtained from operators that commute up to rank one with a rank-one perturbation of $U$. We also show that both means can converge to different limits: there is a singular measure $\mu$ such that for every $r\ge3$ the means of the past tend to the identity and those of the future to zero for some $X$ with a commutator of rank $r$. Not every measure for which the conjecture fails has this property; for example, the classical Cantor measure does not have it. Finally we show that every bounded operator whose commutator with $U$ has finite rank is a finite sum of products of a function of $U$ and a function of one fixed rank-one perturbation of $U$.
+ \end{abstract}
+ 
+ \maketitle
+@@ -78,7 +78,7 @@
+ If $\mu$ is singular, has no atoms and does not satisfy \textup{(c)}, then for every integer $r\ge3$ there is a bounded operator $X$ on $L^2(\mu)$ with $\rank(XU-UX)=r$ for which $D_N(X)$ does not tend to $0$.
+ \end{theorem}
+ 
+-For singular $\mu$ the assertion (b) with $2$ in place of $3$ is always true, by Theorem~\ref{thm:Be}; so the number three is optimal. Condition (c) says that at most places and at all small scales the measure looks like a point mass: it consists, up to a small part, of clusters which are much shorter than the scale and very far from each other compared with the scale. If this is the case, the past and the future agree for all bounded operators, and no condition on the commutator is needed. If it is not, they already disagree for some commutator of rank three. So (c) also characterizes the measures $\mu$ for which $D_N(X)\to0$ for all $X$ with a commutator of trace class, or with a compact commutator. The convergence in measure is essential: the quotient in (c) tends to $1$ $\mu$-almost everywhere only if $\mu$ is discrete (Remark~\ref{rem:ae}). The general case of two unitary operators follows. By a scalar spectral measure of a unitary operator we mean one of maximal spectral type.
++For singular $\mu$ the assertion (b) with $2$ in place of $3$ is always true, by Theorem~\ref{thm:Be}; so the number three is optimal. Condition (c) says that at most places and at all small scales the measure looks like a point mass: it consists, up to a small part, of clusters which are much shorter than the scale and very far from each other compared with the scale. If this is the case, the past and the future agree asymptotically for all bounded operators, and no condition on the commutator is needed. If it is not, they already disagree for some commutator of rank at most three. So (c) also characterizes the measures $\mu$ for which $D_N(X)\to0$ for all $X$ with a commutator of trace class, or with a compact commutator. The convergence in measure is essential: the quotient in (c) tends to $1$ $\mu$-almost everywhere only if $\mu$ is discrete (Remark~\ref{rem:ae}). The general case of two unitary operators follows. By a scalar spectral measure of a unitary operator we mean one of maximal spectral type.
+ 
+ \begin{corollary}\label{cor:pairs}
+ Let $U_1$, $U_2$ be unitary operators on separable Hilbert spaces with scalar spectral measures $\mu_1$, $\mu_2$, and let $\mu_{12}$ be the restriction of $\mu_1+\mu_2$ to the set where both densities $d\mu_i/d(\mu_1+\mu_2)$ are positive. The following are equivalent: $D_N(X)\to0$ for every bounded $X$; $D_N(X)\to0$ for every bounded $X$ with $\rank(XU_1-U_2X)\le3$; $\mu_{12}=0$ or $\mu_{12}$ satisfies \textup{(c)}.
+@@ -97,7 +97,7 @@
+ So Kapustin's conjecture is true for some singular continuous spectral types and false for others. It is false for every singular measure that has a positive dimension in the sense of (ii), for example for the usual Cantor measures.
+ 
+ \subsection{Two different limits}
+-For the Lebesgue measure and the Riesz projection $P_+$ we have $\rank(P_+U-UP_+)=1$, $W_N^-(P_+)\to0$ and $W_N^+(P_+)\to I$. So for $I-P_+$ the limit of the past is $I$ and the limit of the future is $0$. The same can happen on the singular spectrum.
++Let $\mu$ be the Lebesgue measure and let $P_+$ be the Riesz projection, that is, the orthogonal projection onto the closed linear span of the functions $e^{inx}$, $n\ge0$. Then $\rank(P_+U-UP_+)=1$, $W_N^-(P_+)\to0$ and $W_N^+(P_+)\to I$. So for $I-P_+$ the limit of the past is $I$ and the limit of the future is $0$. The same can happen on the singular spectrum.
+ 
+ \begin{theorem}\label{thm:two}
+ There is a singular probability measure $\mu$ on $\T$ without atoms such that for every integer $r\ge3$ there is a bounded operator $X$ on $L^2(\mu)$ with $\rank(XU-UX)=r$ and
+@@ -106,7 +106,7 @@
+ \]
+ \end{theorem}
+ 
+-By Theorem~\ref{thm:Be} this is impossible for $r\le2$ and singular $\mu$. The measure lives on a Cantor set that is divided, in every generation, into four clusters of equal mass, with the contraction ratios $\kappa$, $\kappa$, $\kappa$ and $\kappa^{\sqrt2}$. It is important that the logarithms of these ratios are incommensurable. Not every measure that violates (c) has this property: if both limits exist and are different, then $\mu$ must have neighbours at \emph{all} small scales, in the following sense.
++By Theorem~\ref{thm:Be} this is impossible for $r\le2$ and singular $\mu$. The measure lives on a Cantor set that is divided, in every generation, into four clusters of equal mass, with the contraction ratios $\kappa$, $\kappa$, $\kappa$ and $\kappa^{\sqrt2}$. It is important for our proof that the logarithms of these ratios are incommensurable. Not every measure that violates (c) has this property: if both limits exist and are different, then $\mu$ must have neighbours at \emph{all} small scales, in the following sense.
+ 
+ \begin{theorem}\label{thm:window}
+ Let $\mu$ be a finite Borel measure on $\T$ and let $X$ be a bounded operator on $L^2(\mu)$ for which $D_N(X)$ converges to an operator $Y$ as $N\to\infty$; for example, both averaged wave operators exist and $Y$ is their difference. Let $A\subset\T$ be a Borel set and let $K>1$ be such that for every $\varepsilon>0$
+@@ -126,7 +126,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-For $\lambda<\frac13$ part (ii) follows from Theorem~\ref{thm:window}, since there are gaps between the possible distances of two points. For the classical Cantor measure, $\lambda=\frac13$, there are no such gaps, and a different argument is needed. In fact no set $A$ of positive measure satisfies \eqref{eq:C1} for this measure (Remark~\ref{rem:notsuff}). So the necessary condition for two different limits that is contained in Theorem~\ref{thm:window} is not sufficient.
++For $\lambda<\frac13$ part (ii) follows from Theorem~\ref{thm:window}, since there are gaps between the possible distances of two points. For $\lambda=\frac13$ there are no such gaps, and a different argument is needed. (The measure $\mu_{1/3}$ is the classical Cantor measure, scaled by the factor $\frac12$; the scaling plays no role in the proofs.) In fact no set $A$ of positive measure satisfies \eqref{eq:C1} for this measure (Remark~\ref{rem:notsuff}). So the necessary condition for two different limits that is contained in Theorem~\ref{thm:window} is not sufficient.
+ 
+ \subsection{Operators with a commutator of finite rank}
+ We return to the question what can be said about the operator itself. Let $\mu$ be a singular probability measure on $\T$, let $(\cdot,\cdot)$ be the scalar product of $L^2(\mu)$, linear in the first variable, and let
+@@ -143,7 +143,7 @@
+ Conversely, if a bounded operator $X$ has the form $Xp=m\,p+\sum_{j=1}^rb_j\cdot\alpha_j(V)p$ on $\mathcal P$ with some $m,b_j\in L^2(\mu)$ and $\alpha_j\in L^2(\nu)$, then $\rank(XU-UX)\le r+1$.
+ \end{theorem}
+ 
+-So the operators that commute with $U$ up to an operator of finite rank are exactly the bounded operators among the finite sums of products of a function of $U$ and a function of one fixed unitary operator $V$, which differs from $U$ by an operator of rank one. The functions $b_j$ and $\alpha_j$ are determined by the commutator, and only the function $m$ is free. For two singular operators $U_1$, $U_2$ the theorem applies to matrix entries (Remark~\ref{rem:pairs}).
++So the operators that commute with $U$ up to an operator of finite rank are exactly the bounded operators among the finite sums of products of a function of $U$ and a function of one fixed unitary operator $V$, which differs from $U$ by an operator of rank one. If the commutator is given in the form $\sum_j(\cdot,a_j)b_j$, then the functions $b_j$ and $\alpha_j$ are known, and $m$ is unique up to a bounded function. For two singular operators $U_1$, $U_2$ the theorem applies to matrix entries (Remark~\ref{rem:pairs}).
+ 
+ A special case is known. If $XU-UX=(\cdot,e_{-1})f-(\cdot,e_{-1}\bar f)1$ with $e_{-1}(x)=e^{-ix}$ and $f\in L^2(\mu)$, then \eqref{eq:D1} has the form $X=g(U)+h(V)$. These operators correspond to the truncated Toeplitz operators on a model space for which $\mu$ is a Clark measure \cite[Theorem~3.1]{K13}. For them the decomposition was found by Cima, Ross and Wogen \cite[Theorem~1.18]{CRW} if the space has finite dimension, and by Kapustin \cite[proof of Corollary~4.2]{K13} if $h$ is continuous; compare also \cite[Section~12]{Sa}. The following corollary shows where the counterexamples of Theorem~\ref{thm:crit} come from.
+ 
+@@ -151,7 +151,7 @@
+ Let $\mu$ be singular, $m,b_j\in L^\infty(\mu)$ and $\alpha_j\in L^\infty(\nu)$, $1\le j\le r$. Then $D_N(X)\to0$ for $X=m(U)+\sum_{j=1}^rb_j(U)\alpha_j(V)$.
+ \end{corollary}
+ 
+-So the conjecture is true for every singular $\mu$ and every rank as long as the functions $m$, $b_j$, $\alpha_j$ are bounded, and in every counterexample at least one of them is unbounded. The proof does not use that $\mu$ is singular. For one term the corollary is also contained in \cite[Theorem, part~1]{BK}. In Section~\ref{s:struct} we also give a short proof of Theorem~\ref{thm:Be} by the method of \cite{BK}, so that the paper is self-contained.
++So the conjecture is true for every singular $\mu$ and every rank as long as the functions $m$, $b_j$, $\alpha_j$ are bounded, and in every counterexample at least one of them is unbounded. The proof does not use that $\mu$ is singular. For one term and measures without atoms the corollary is also contained in \cite[Theorem, part~1]{BK}. In Section~\ref{s:struct} we also give a short proof of Theorem~\ref{thm:Be} by the method of \cite{BK}, so that the paper is self-contained.
+ 
+ \subsection{The idea of the proofs}
+ \emph{Theorem~\ref{thm:crit}.} If $XU-UX$ has the kernel $k(x,y)$, then $D_N(X)$ has for $x\ne y$ the kernel
+@@ -176,7 +176,7 @@
+ \end{enumerate}
+ 
+ \subsection{Organization and notation}
+-Section~\ref{s:prelim} contains remarks on compact and on transposed operators. Theorem~\ref{thm:crit} and its corollaries are proved in Sections~\ref{s:slow}--\ref{s:cor}, Theorem~\ref{thm:two} in Sections~\ref{s:tree}--\ref{s:end}, Theorem~\ref{thm:window} in Section~\ref{s:window}, Theorem~\ref{thm:cantor} in Section~\ref{s:cantor}, and Theorem~\ref{thm:struct}, Corollary~\ref{cor:bounded} and Theorem~\ref{thm:Be} in Section~\ref{s:struct}. Sections~\ref{s:tree}--\ref{s:struct} do not depend on Sections~\ref{s:slow}--\ref{s:cor}, except that Theorem~\ref{thm:cantor}(i) is a special case of Theorem~\ref{thm:crit}. As far as we know, all theorems and corollaries except Theorem~\ref{thm:Be} are new, up to the special cases mentioned above.
++Section~\ref{s:prelim} contains remarks on compact and on transposed operators. Theorem~\ref{thm:crit} and its corollaries are proved in Sections~\ref{s:slow}--\ref{s:cor}, Theorem~\ref{thm:two} in Sections~\ref{s:tree}--\ref{s:end}, Theorem~\ref{thm:window} in Section~\ref{s:window}, Theorem~\ref{thm:cantor} in Section~\ref{s:cantor}, and Theorem~\ref{thm:struct}, Corollary~\ref{cor:bounded} and Theorem~\ref{thm:Be} in Section~\ref{s:struct}. Sections~\ref{s:tree}--\ref{s:struct} do not depend on Sections~\ref{s:slow}--\ref{s:cor}, except that Theorem~\ref{thm:cantor}(i) follows from Theorem~\ref{thm:crit} and Corollary~\ref{cor:ex}(ii). As far as we know, all theorems and corollaries except Theorem~\ref{thm:Be} are new, up to the special cases mentioned above.
+ 
+ Scalar products are linear in the first variable. The first variable of a kernel is the variable of the image: the integral operator with the kernel $k$ maps $f$ to $\int k(\cdot,y)f(y)\,d\mu(y)$. $X^{\mathsf t}$ is the transposed operator, $\int(Xf)g\,d\mu=\int f\,X^{\mathsf t}g\,d\mu$. For a function $u$ we denote the multiplication by $u$ again by $u$. We write $e_n(x)=e^{inx}$. $C$ denotes positive constants whose value may change.
+ 
+@@ -303,7 +303,7 @@
+ \begin{equation}\label{eq:6.1.1}
+ \Phi^*U\Phi=(I-2(\cdot,1)1)M=M+2(\cdot,\Phi^*e_{-1})1 .
+ \end{equation}
+-So $(\mu,U,\Phi)$ and $(\nu,M,\Phi^*)$ play symmetric roles. The measures $\mu$ and $\nu$ belong to the family of Clark measures of one inner function \cite{Cl,PS}; for self-adjoint operators the corresponding pairs of measures were studied by Aronszajn and Donoghue \cite{Do}. We prove what we need. For $u\in C^2(\T)$ let
++So $(\mu,U,\Phi)$ and $(\nu,M,\Phi^*)$ play symmetric roles. The measures $\mu$ and $\nu$ belong to the family of Clark measures of one inner function \cite{Cl,PS}; for self-adjoint operators the corresponding pairs of measures were studied by Aronszajn and Donoghue \cite{Do}. The formula in Lemma~\ref{lem:6.1}(a) below is the representation theorem of Liaw and Treil \cite[Theorem~8.1 of the arXiv version]{LT}, applied to the perturbation $V$. We prove what we need. For $u\in C^2(\T)$ let
+ \[
+ C_u(w)=\int\bigl(u(x)-u(w)\bigr)\cot\frac{x-w}2\,d\mu(x),\qquad C_n=C_{e_n}.
+ \]
+@@ -656,11 +656,11 @@
+ This is possible. For (1) we use $\nu(\T\setminus Z)=0$, inner regularity and monotone convergence. The norms in (2) are at most $\frac C{d_m}\|\alpha_m\|\|\beta_l\|$ and $\frac C{d_m}\|\alpha_l\|\|\beta_m\|$, and we use \eqref{eq:6.5.2}. For (3) and (4) we note that $T_m=\mathbf 1_{K_m}T_{\alpha^{(j_m)},\beta^{(j_m)}}\mathbf 1_{K_m}$. So $\|T_m\|\le C_0$ and $\|T_mf\|+\|T_m^*f\|\le2C_0\|\mathbf 1_{\mathcal G_{j_m}}f\|$. By \eqref{eq:6.5.2} this tends to $0$ as $j_m\to\infty$ for every $f\in L^2(\nu)$, uniformly in the choice of $K_m$ and uniformly for $f$ in a compact set, and the operators $T_l$ are compact.
+ 
+ \subsection{The operator}
+-Let $\alpha^{[M]}=\sum_{m\le M}\alpha_m$ and $\beta^{[M]}=\sum_{m\le M}\beta_m$. The closed supports of these two functions are disjoint, and
++Let $\alpha^{[n]}=\sum_{m\le n}\alpha_m$ and $\beta^{[n]}=\sum_{m\le n}\beta_m$. The closed supports of these two functions are disjoint, and
+ \[
+-T^{(M)}:=T_{\alpha^{[M]},\beta^{[M]}}=\sum_{m\le M}T_m+\sum_{l\ne m;\ l,m\le M}T_{\alpha_l,\beta_m}.
++T^{(n)}:=T_{\alpha^{[n]},\beta^{[n]}}=\sum_{m\le n}T_m+\sum_{l\ne m;\ l,m\le n}T_{\alpha_l,\beta_m}.
+ \]
+-By (3), $\|T_m\|\le C_0$ and the lemma of Cotlar and Stein \cite[Chapter~VII, Section~2]{St} the first sum converges strongly to a bounded operator as $M\to\infty$. By (2) the second one converges in the Hilbert--Schmidt norm. So $T^{(M)}\to T$ strongly with a bounded operator $T$. By (2) $\alpha^{[M]}\to\alpha$ and $\beta^{[M]}\to\beta$ in $L^2(\nu)$, and Lemma~\ref{lem:6.3}(a) gives $TM-MT=i(\cdot,\alpha e_{-1})\beta$. Let $X=\Phi T\Phi^*$. By Lemma~\ref{lem:6.3}(b) $\rank(XU-UX)\le3$.
++By (3), $\|T_m\|\le C_0$ and the lemma of Cotlar and Stein \cite[Chapter~VII, Section~2]{St} the first sum converges strongly to a bounded operator as $n\to\infty$. By (2) the second one converges in the Hilbert--Schmidt norm. So $T^{(n)}\to T$ strongly with a bounded operator $T$. By (2) $\alpha^{[n]}\to\alpha$ and $\beta^{[n]}\to\beta$ in $L^2(\nu)$, and Lemma~\ref{lem:6.3}(a) gives $TM-MT=i(\cdot,\alpha e_{-1})\beta$. Let $X=\Phi T\Phi^*$. By Lemma~\ref{lem:6.3}(b) $\rank(XU-UX)\le3$.
+ 
+ \emph{The averages.} Let $N=N_m$ and $X^{(m)}=\Phi T^{(m)}\Phi^*$. By Lemma~\ref{lem:6.3}(c), positivity and (1)
+ \[
+@@ -681,7 +681,7 @@
+ \begin{proof}[Proof of Corollary~\ref{cor:ex}]
+ (i) Let $\varepsilon\in(0,1)$, $c\ge1$, and let $q\ge3$ be an integer with $2^{-q}\cdot4\pi\le\varepsilon$ and $2^q\ge c$. For large $N$ let $2^n\le N<2^{n+1}$. The probability that $\xi_j\ne0$ for some $j$ with $n-q<j\le n+q$ is at most $\sum_{n-q<j\le n+q}\eta_j$, which tends to $0$. If all these $\xi_j$ vanish, the point $2\pi\sum_j\xi_j2^{-j}$ belongs to one of the closed intervals of length $2\pi2^{-n-q}\le\varepsilon/N$ whose left end points are the numbers $2\pi m2^{-(n-q)}$, $m\in\Z$. The mutual distances of these intervals are at least $2\pi2^{-(n-q)}-2\pi2^{-n-q}\ge\pi2^{q-n}\ge c/N$. So (d) holds. The measure has no atoms, since $\prod_j\max(\eta_j,1-\eta_j)=\prod_j(1-\eta_j)=0$ and a point has at most two binary expansions. It is singular by Kakutani's theorem on product measures \cite{Ka}, because $\sum_j(\eta_j-\frac12)^2=\infty$.
+ 
+-(ii) Let $R_r(x)=\mu(B(x,2r))/\mu(B(x,r))$ for $x\in\supp\mu$, $0<r\le1$. We claim that $\mu\{R_r>t\}\le\frac{11}t\mu(\T)$ for $t\ge1$. Let $\mathcal D_r$ be the partition of $\T$ into half-open arcs of length $\frac{2\pi}M$, $M=\lceil4\pi/r\rceil$; their length is between $\frac25r$ and $\frac12r$. If $x\in I\in\mathcal D_r$, then $I\subset B(x,r)$ and $B(x,2r)\subset I^*$, the union of $I$ and the five neighbouring arcs on each side. If $R_r(x)>t$, then $\mu(I)\le\mu(B(x,r))<\frac1t\mu(I^*)$. So $\mu\{R_r>t\}\le\frac1t\sum_I\mu(I^*)\le\frac{11}t\mu(\T)$. Hence $\int\log R_r\,d\mu=\int_0^\infty\mu\{\log R_r>s\}\,ds$ with $\mu\{\log R_r>s\}\le11e^{-s}\mu(\T)$, and by (c) the integrand tends to $0$ for every $s>0$. So $\int\log R_r\,d\mu\to0$ as $r\to0$. For $r=2^{-n}$ we have $\log\frac{\mu(B(x,1))}{\mu(B(x,2^{-n}))}=\sum_{i=1}^n\log R_{2^{-i}}(x)$; we integrate and divide by $n$. (The integral of $\log\frac1{\mu(B(x,1))}$ is finite, since $\mu(B(x,1))$ is bounded from below on $\supp\mu$.) If the lower limit in (ii) is larger than $a>0$ on a set of positive measure, then by Fatou's lemma $\liminf_n\frac1n\int\log\frac1{\mu(B(x,2^{-n}))}\,d\mu>0$, since the functions are bounded from below by $-\frac1n\log^+\mu(\T)$. So (c) fails.
++(ii) Let $R_r(x)=\mu(B(x,2r))/\mu(B(x,r))$ for $x\in\supp\mu$, $0<r\le1$. We claim that $\mu\{R_r>t\}\le\frac{11}t\mu(\T)$ for $t\ge1$. Let $\mathcal D_r$ be the partition of $\T$ into half-open arcs of length $\frac{2\pi}M$, $M=\lceil4\pi/r\rceil$; their length is between $\frac25r$ and $\frac12r$. If $x\in I\in\mathcal D_r$, then $I\subset B(x,r)$ and $B(x,2r)\subset I^*$, the union of $I$ and the five neighbouring arcs on each side. If $R_r(x)>t$, then $\mu(I)\le\mu(B(x,r))<\frac1t\mu(I^*)$. So $\mu\{R_r>t\}\le\frac1t\sum_I\mu(I^*)\le\frac{11}t\mu(\T)$. Hence $\int\log R_r\,d\mu=\int_0^\infty\mu\{\log R_r>s\}\,ds$ with $\mu\{\log R_r>s\}\le11e^{-s}\mu(\T)$, and by (c) the integrand tends to $0$ for every $s>0$. So $\int\log R_r\,d\mu\to0$ as $r\to0$. For $r=2^{-n}$ we have $\log\frac{\mu(B(x,1))}{\mu(B(x,2^{-n}))}=\sum_{i=1}^n\log R_{2^{-i}}(x)$; we integrate and divide by $n$. As $\mu(B(x,r))$ is monotone in $r$, this proves the first assertion. (The integral of $\log\frac1{\mu(B(x,1))}$ is finite, since $\mu(B(x,1))$ is bounded from below on $\supp\mu$.) If the lower limit in (ii) is larger than $a>0$ on a set of positive measure, then by Fatou's lemma $\liminf_n\frac1n\int\log\frac1{\mu(B(x,2^{-n}))}\,d\mu>0$, since the functions are bounded from below by $-\frac1n\log^+\mu(\T)$. So (c) fails.
+ \end{proof}
+ 
+ \begin{remark}\label{rem:ae}
+@@ -829,9 +829,9 @@
+ 
+ Let $\mathcal K$ be the kernel \eqref{eq:kK} of a family $z$ with $\|z-z^0\|\le1$. For $\ell\ge1$ let
+ \[
+-e_\ell(\omega)=\int_{\ell(\omega,\omega')=\ell}\mathcal K(\omega,\omega')\,dP(\omega'),\qquad e_\ell^*(\omega)=\int_{\ell(\omega,\omega')=\ell}\mathcal K(\omega',\omega)\,dP(\omega'),
++\mathsf e_\ell(\omega)=\int_{\ell(\omega,\omega')=\ell}\mathcal K(\omega,\omega')\,dP(\omega'),\qquad \mathsf e_\ell^*(\omega)=\int_{\ell(\omega,\omega')=\ell}\mathcal K(\omega',\omega)\,dP(\omega'),
+ \]
+-$s_n=\sum_{\ell\le n}e_\ell$ and $s_n^*=\sum_{\ell\le n}e_\ell^*$, $n\ge0$.
++$s_n=\sum_{\ell\le n}\mathsf e_\ell$ and $s_n^*=\sum_{\ell\le n}\mathsf e_\ell^*$, $n\ge0$.
+ 
+ \begin{proposition}\label{prop:cancel}
+ If $\kappa$ is small enough, there is a family $z$ with $\|z-z^0\|\le C\delta$ such that $\mathbb E_ns_n=\mathbb E_ns_n^*=0$ for all $n\ge0$, and $|z_{us}-z_{u's}|\le\delta^{|s|/2}$ for all words $u,u',s$.
+@@ -848,9 +848,9 @@
+ \]
+ Moreover
+ \begin{equation}\label{eq:levels}
+-\mathbb E_ms_m(vi)-\mathbb E_{m-1}s_{m-1}(v)=\mathbb E_me_m(vi)+\sum_{\ell<m}\bigl(\mathbb E_me_\ell(vi)-\mathbb E_{m-1}e_\ell(v)\bigr).
++\mathbb E_ms_m(vi)-\mathbb E_{m-1}s_{m-1}(v)=\mathbb E_m\mathsf e_m(vi)+\sum_{\ell<m}\bigl(\mathbb E_m\mathsf e_\ell(vi)-\mathbb E_{m-1}\mathsf e_\ell(v)\bigr).
+ \end{equation}
+-Since the four cells in $C_v$ have the measure $4^{-m}$, Lemma~\ref{lem:kernel}(a) gives $4\,\mathbb E_me_m(vi)=\sum_{j\ne i}K_{ij}(z_v)+O(\delta)$. By Lemma~\ref{lem:kernel}(b) the $\ell$th term of the last sum is at most $\operatorname{osc}_{m-1}e_\ell\le C\delta^{m-\ell}$. With Lemma~\ref{lem:kernel}(c), used for $\tilde v=v$, we get
++Since the four cells in $C_v$ have the measure $4^{-m}$, Lemma~\ref{lem:kernel}(a) gives $4\,\mathbb E_m\mathsf e_m(vi)=\sum_{j\ne i}K_{ij}(z_v)+O(\delta)$. By Lemma~\ref{lem:kernel}(b) the $\ell$th term of the last sum is at most $\operatorname{osc}_{m-1}\mathsf e_\ell\le C\delta^{m-\ell}$. With Lemma~\ref{lem:kernel}(c), used for $\tilde v=v$, we get
+ \begin{equation}\label{eq:Xi}
+ \mathcal L_v(z)=\Lambda(z_v)+\Xi_v(z),\qquad|\Xi_v(z)|\le C\delta,\qquad|\Xi_v(z)-\Xi_v(\tilde z)|\le C\delta\,\|z-\tilde z\| .
+ \end{equation}
+@@ -872,7 +872,7 @@
+ If $\kappa$ is small enough, $Z_r\le\delta^{r/2}$ follows by induction on $r$.
+ \end{proof}
+ 
+-From now on let $\kappa$ be small enough and let $z$ be the family of Proposition~\ref{prop:cancel}. Since $\mathbb E_{m-1}e_m=\mathbb E_{m-1}s_m-\mathbb E_{m-1}s_{m-1}=0$ for all $m\ge1$, we have for every word $v$
++From now on let $\kappa$ be small enough and let $z$ be the family of Proposition~\ref{prop:cancel}. Since $\mathbb E_{m-1}\mathsf e_m=\mathbb E_{m-1}s_m-\mathbb E_{m-1}s_{m-1}=0$ for all $m\ge1$, we have for every word $v$
+ \begin{equation}\label{eq:zeromean}
+ \iint_{\omega,\omega'\in C_v,\ \ell(\omega,\omega')=|v|+1}\mathcal K\,dP\,dP=0 .
+ \end{equation}
+@@ -916,7 +916,7 @@
+ \[
+ \sum_{n=1}^N\sin nt=\tfrac12(1-\cos Nt)\cot\tfrac t2+\tfrac12\sin Nt,\qquad\sum_{n=1}^N\cos nt=\tfrac12\sin Nt\,\cot\tfrac t2-\tfrac12(1-\cos Nt),
+ \]
+-and $\cot\frac t2-\frac2t$ is bounded for $0<|t|\le1$. So for these $t$
++and $\cot\frac t2-\frac2t$ is bounded for $0<|t|\le1$. By \eqref{eq:tau} we have $|t|\le20\kappa\le\frac15$ for all pairs. So
+ \begin{equation}\label{eq:EN}
+ \Bigl|E_N^1(t)-2i\,\frac{1-\cos Nt}{Nt}\Bigr|+\Bigl|E_N^2(t)-\frac{2\sin Nt}{Nt}\Bigr|\le C\min\Bigl(\frac1N,N|t|\Bigr),\qquad|E_N^\nu(t)|\le\frac C{N|t|}.
+ \end{equation}
+@@ -1137,6 +1137,7 @@
+ \[
+ Xp(x)=(X1)(x)\,p(x)+\int\frac{p(y)-p(x)}{e^{iy}-e^{ix}}\,k(x,y)\,d\mu(y).
+ \]
++In this form the formula is elementary and holds for every $\mu$: apply $XU^n-U^nX=\sum_{j=0}^{n-1}U^j(XU-UX)U^{n-1-j}$, $n\ge1$, and the corresponding identity for $n\le-1$ to the function $1$.
+ \end{remark}
+ 
+ \begin{remark}\label{rem:pairs}
+@@ -1212,6 +1213,9 @@
+ \bibitem{LSSU}
+ M.~T.~Lacey, E.~T.~Sawyer, C.-Y.~Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math. J. \textbf{163} (2014), no.~15, 2795--2820; arXiv:1201.4319.
+ 
++\bibitem{LT}
++C.~Liaw and S.~Treil, \emph{Clark model in the general situation}, J. Anal. Math. \textbf{130} (2016), 287--328; arXiv:1308.3298.
++
+ \bibitem{Ma}
+ P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Univ. Press, Cambridge, 1995.
+ 

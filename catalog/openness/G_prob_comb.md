@@ -253,6 +253,7 @@
   - A. Marks, "A determinacy approach to Borel combinatorics", J. Amer. Math. Soc. 29 (2016), 579–600, arXiv:1304.3830: regular acyclic Borel bipartite graphs with no Borel perfect matching.
   - C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, "Hyperfiniteness and Borel combinatorics", arXiv:1611.02204: "for every d > 1 there is a d-regular acyclic hyperfinite Borel bipartite graph with no Borel perfect matching".
   - G. Kun, "The measurable Hall theorem fails for treeings", arXiv:2106.02013 (2021): "for every d ≥ 3, a d-regular acyclic measurably bipartite graphing that admits no measurable perfect matching, resolving a problem of Kechris and Marks". This is an arXiv preprint (18 citations in OpenAlex) that the literature treats as settling the measurable version. The Borel version rests on refereed work.
+  - Two independent complete readings of Kun's proof (2026-12-22, `catalog/recheck/deep_check_N195_A.md`, `catalog/recheck/deep_check_N195_B.md`; version 3 of 10 October 2024): Theorem 1.2 is correct after one repair. Lemma 3.1(6) (limits of proper sequences of d-regular graphs are d-regular), Lemma 3.1(8) and the last sentence of Lemma 3.3 are false as stated; for the sequence of the paper the regularity follows from a Borel–Cantelli argument. The second report contains a shorter complete proof.
   - Positive side: M. Bowen, G. Kun, M. Sabok, "Perfect matchings in hyperfinite graphings", arXiv:2106.01988: every regular hyperfinite bipartite graphing that is one-ended, or has odd degree, admits a measurable perfect matching.
 - Most recent confirmation of openness: not applicable.
 - Best known results now:
@@ -313,6 +314,7 @@
 - Evidence:
   - D. Gamarnik, M. Sudan, "Limits of local algorithms over sparse random graphs", Ann. Probab. 45 (2017), arXiv:1304.1831: for large d, FIID (local) independent sets reach at most (1/2 + 1/(2√2) + o(1)) α_d*.
   - Rahman–Virág, Ann. Probab. 45 (2017), arXiv:1402.0485: at most (1/2 + o(1)) α_d*, while G_{n,d} contains independent sets of density α_d* ≈ 2 ln d/d. So the two sets differ for all large d.
+  - B. Gerencsér, V. Harangi, arXiv:2510.12600v4 (10 December 2026, preprint), Theorem 12.1: the two sets differ for every d ≥ 403. Whether they differ for every d ("most notably for d = 3") is open, as they say.
 - Most recent confirmation of openness: not applicable. The residual small-d question (does FIID reach α_d* for d = 3?) is open; Harangi (2022): "For small d, however, the independence ratio produced by local algorithms may be the same as (or very close to) α_d*."
 - Best known results now: refuted for large d; for d = 3, FIID ≥ 0.4361 against α_3* ≤ 0.45078521.
 - Searches done (2026-12-06): as for P061-Q5.
@@ -493,10 +495,12 @@
   - P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; computer-assisted with interval arithmetic; verification code public).
     - Theorem 1.1: E√(h_A) ≥ |A| √(log₂(1/|A|)) for |A| ≤ 1/2.
     - Consequence (1.4): E√(s_f) ≥ 1 for balanced Boolean f, which is exactly σ(1) = 1 (s_f = w_A).
+    - Conflict of interest: the curator of this collection is a co-author of this preprint, of its refereed predecessor and of the source. Therefore two other readers of this project read the complete proof independently and redid all computations with their own programs (2026-12-22, `catalog/recheck/deep_check_N208_A.md`, `catalog/recheck/deep_check_N208_B.md`): the theorem is correct after additions of one line each. Two co-authors have published machine-checked formal proofs of Theorem 1.1 (November 2026); the two readings do not use them. The one of X. Xie was compiled here without error, and its statement is Theorem 1.1.
+    - Independent later proofs of stronger inequalities by other authors (December 2026; unrefereed, computer-assisted, not checked by us): A. Javanmard, V. Mirrokni, D. P. Woodruff, arXiv:2612.11578v2, Theorem 1.1; J. Chen, S. Watanabe, L. Yu, arXiv:2612.13118v1, Theorem 1; Vu Khac Ky, arXiv:2612.22557v1, Theorem 1.1. The first two prove E[√(T_ρ g) + √(1 − T_ρ g)] ≥ √((1−ρ)/2) + √((1+ρ)/2) for balanced g: {−1,1}^n → {0,1}. With p = (1−ρ)/2 → 0 and n fixed, the left side is 1 + √p·E√(w_A) + O(p) for A = {g = 1}, and the right side is 1 + √p + O(p); so E√(w_A) ≥ 1.
   - Refereed: P. Durcik, Paata Ivanisvili, J. Roos, "Sharp isoperimetric inequalities on the Hamming cube near the critical exponent", Adv. Math. (2026), DOI 10.1016/j.aim.2026.111264, arXiv:2407.12674. Proves E h_A^β ≥ |A|(log₂(1/|A|))^β for β ≥ 0.50057, hence σ(p) = 1 for p ≥ 1.00114.
     - Its revised arXiv version (v2, Sep 2026, Remark 1.2) states that the full range β ≥ 0.5 is proved in the follow-up paper above.
   - Earlier: β ≥ log₂(3/2) ≈ 0.585 (Kahn–Park, Proc. Amer. Math. Soc. 148 (2020)); for half-size sets, β ≥ 0.53 (Beltran–Paata Ivanisvili–Madrid, Trans. Amer. Math. Soc. 2026, DOI 10.1090/tran/9743).
-  - T. Tao's table of optimization constants, entry 11b (fetched 2026-12-06): it lists 0.50057 as the "current best published" bound and says the Feb 2026 preprint "solves the problem by establishing β=0.5". The entry has no "unverified" mark.
+  - T. Tao's table of optimization constants, entry 11b (fetched 2026-12-06): it lists 0.50057 as the "current best published" bound and says the Feb 2026 preprint "solves the problem by establishing β=0.5". This sentence was added there by the curator of this collection himself (public commit of 25 February 2026), so it is no independent support.
 - Most recent confirmation of openness: not applicable.
 - Best known results now: σ(p) = 1 for all p ≥ 1 (preprint; refereed for p ≥ 1.00114); σ(p) = 0 for p < 1 (Hamming balls).
 - Searches done (2026-12-06): OpenAlex citing works of P120 (7); texts of 2407.12674v2 and 2602.20462 read; T. Tao's table (entry 11b).

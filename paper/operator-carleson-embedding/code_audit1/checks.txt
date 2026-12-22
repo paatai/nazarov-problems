@@ -1,0 +1,32 @@
+1. Theorem 5(b): C(mu-bar) = sup_p |M_p|^2 and C(mu), by frequencies
+   d=   2  C(mu-bar)=1.000 (<10)   C(mu)>=0.597   C(mu)/log(d)^2=1.242
+   d=   5  C(mu-bar)=1.669 (<10)   C(mu)>=2.140   C(mu)/log(d)^2=0.826
+   d=  10  C(mu-bar)=2.239 (<10)   C(mu)>=4.215   C(mu)/log(d)^2=0.795
+   d=  20  C(mu-bar)=2.799 (<10)   C(mu)>=7.154   C(mu)/log(d)^2=0.797
+   d=  40  C(mu-bar)=3.337 (<10)   C(mu)>=11.002   C(mu)/log(d)^2=0.809
+   d=  80  C(mu-bar)=3.843 (<10)   C(mu)>=15.787   C(mu)/log(d)^2=0.822
+   d= 160  C(mu-bar)=4.311 (<10)   C(mu)>=21.522   C(mu)/log(d)^2=0.836
+2. Lemma 8.3 and (8.2): two depth-first orders
+   n=1  max of nu_0(Q x Q)/(|I0||J0|) <= 1.0000   |U|=0.7500 <= 4/(n+4)=0.8000
+   n=2  max of nu_0(Q x Q)/(|I0||J0|) <= 1.0000   |U|=0.6094 <= 4/(n+4)=0.6667
+   n=3  max of nu_0(Q x Q)/(|I0||J0|) <= 1.0000   |U|=0.5165 <= 4/(n+4)=0.5714
+   n=4  max of nu_0(Q x Q)/(|I0||J0|) <= 1.0000   |U|=0.4498 <= 4/(n+4)=0.5000
+   n=5  max of nu_0(Q x Q)/(|I0||J0|) <= 1.0000   |U|=0.3992 <= 4/(n+4)=0.4444
+   n=6  max of nu_0(Q x Q)/(|I0||J0|) <= 1.0000   |U|=0.3594 <= 4/(n+4)=0.4000
+   n=7  max of nu_0(Q x Q)/(|I0||J0|) <= 1.0000   |U|=0.3271 <= 4/(n+4)=0.3636
+3. Exact enumeration for n=2 (all 2^12 digit patterns): total mass and |U|
+   nu_0 = 1.0   |U| = 0.609375   q_2 = 0.609375
+4. Remark 5.2: sup over |z|<=r, 1-|lambda|>=e^{-4d} of |k_lambda^o(z)|, compared with e^{d/2}
+   d= 4  sup=5.249   e^{d/2}=7.389   ratio=0.710
+   d= 8  sup=38.61   e^{d/2}=54.6   ratio=0.707
+   d=16  sup=2108   e^{d/2}=2981   ratio=0.707
+5. (7.7): int |d_z G(z,w)| dv(z) / log(1/|w|)
+   |w|=0.01  0.430
+   |w|=0.10  0.780
+   |w|=0.50  1.376
+   |w|=0.90  1.628
+   |w|=0.97  1.642
+6. (7.8)-(7.9) for one point mass: int (dM x, g') dv = (J* 1_Q x, g), g = z^s
+   w=0.6 s=1  left=0.60000  right=conj(w^s)=0.60000
+   w=0.6 s=3  left=0.21601  right=conj(w^s)=0.21600
+   w=0.8 s=2  left=0.64000  right=conj(w^s)=0.64000

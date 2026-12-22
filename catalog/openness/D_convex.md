@@ -399,7 +399,7 @@ New findings that change catalogue assessments:
   - Here D_n = max over affine ℓ ≥ 0 on [0,1] of I₂/I₁ − I₁/I₀, with I_j = ∫₀¹ t^j ℓ(t)^{n−2} dt. This is the constant from Myroshnychenko–Tatarko–Yaskin, Math. Ann. 390 (2024) 1155–1169.
   - I read the source. The proof uses localization to needles with weights ℓ^{n−2} plus a one-dimensional comparison inequality.
   - I recomputed D₃ = 1 − √(2/3) ≈ 0.183503, D₄ ≈ 0.189346, D₁₀ ≈ 0.197426 and D₅₀ ≈ 0.200840. A random test of their key 1D inequality (Prop. 4.5) gave a maximal ratio of 0.9716 < 1.
-  - Caveat: the preprint is unrefereed and one month old, written by the group that posed the question.
+  - Caveat: the preprint is unrefereed (version 1 of 8 November 2026 is the only version on 22 December 2026), written by the group that posed the question. Two independent complete readings (2026-12-22, `catalog/recheck/deep_check_N119_A.md`, `catalog/recheck/deep_check_N119_B.md`): no gap.
 - Most recent confirmation of openness: n/a.
 - Best known results now: D_n is sharp for both the width and the diameter bounds; D₂ = 1/6 (NRY 2025), and D_n increases with n (D₅₀ ≈ 0.20084).
 - Searches done (2026-12-06):

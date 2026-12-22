@@ -1,4 +1,4 @@
-// Claim 5, dimensions d = 4, 5, 6 (it also runs for d = 3, 7, 8, ...): rigorous exclusion of c > 1 for max w >= ((d-1)/(d+1))^2, interval arithmetic with outward rounding.
+// Claim 5, dimensions d = 3, 4, 5, 6 (it also runs for larger d): rigorous exclusion of c > 1 for max w >= ((d-1)/(d+1))^2, interval arithmetic with outward rounding.
 // Notation of blind_reconstruction_A2.md, section 2.   Compile: g++ -O2 -march=native -frounding-math -ffp-contract=off -std=c++17 -o verify_claim5 verify_claim5.cpp
 // usage: verify_claim5 d [number of w-cells] [number of gradient cells]
 #include <cstdio>
@@ -55,7 +55,7 @@ static double upp(double Ma, double Mb) {                 // upper bound of u_d(
 }
 static bool M_ok(double Mb, double t1, double t2) {       // no body with c-1 in [t1,t2] has max w >= Mb
     if (low_gt(Mb, t2) || psi_gt(Mb, t2)) return true;
-    double a = Mb; for (int i = 0; i < 4000; i++) { double b = a+(1-a)*0.01; if (low_gt(a, t2)) return true; if (b > 0.99999 || !(upp(a, b) < t1)) return false; a = b; } return false;
+    double a = Mb; for (int i = 0; i < 4000; i++) { double b = a+(1-a)*0.01; if (low_gt(a, t2)) return true; if (b > 1-1e-10 || !(upp(a, b) < t1)) return false; a = b; } return false;
 }
 static double tau_m_up() {                                // m * mean torsion on the hemisphere = m int_0^1 A^2 (1-x^2)^{-m/2} dx / I_m,  A(x) = int_x^1 (1-s^2)^{(m-2)/2} ds
     const int n = 20000; I A(0.0), S(0.0), h = I(1.0)/I((double)n); for (int i = n-1; i >= 0; i--) { I x0 = I((double)i)/I((double)n), x1 = I((double)(i+1))/I((double)n), c0 = I(1.0)-x0*x0, c1 = I(1.0)-x1*x1; A = A+h*hpow(c0, m-2); // upper sums
@@ -119,7 +119,7 @@ int main(int argc, char**argv) {
     while (true) {
         if (psi_gt(Md, t2)) { printf("c-1 <= %.5g implies max w < M_d (report A, section 9).  %s\n", t2, ok ? "COMPLETE" : "FAILED"); return ok ? 0 : 1; }
         bool done = false; for (double rho : {0.5, 0.7, 0.85, 0.93, 0.97}) {
-            double t1 = t2*rho, a = Md, b = 0.9999; for (int k = 0; k < 14; k++) { double c = .5*(a+b); if (M_ok(c, t1, t2)) b = c; else a = c; } double M = b; if (!M_ok(M, t1, t2)) continue; double xs0[3], R = ratio(t1, t2, M, N, Ng, taum, xs0);
+            double t1 = t2*rho, a = Md, b = d <= 6 ? 0.9999 : 1-1e-9; for (int k = 0; k < (d <= 6 ? 14 : 30); k++) { double c = .5*(a+b); if (M_ok(c, t1, t2)) b = c; else a = c; } double M = b; if (!M_ok(M, t1, t2)) continue; double xs0[3], R = ratio(t1, t2, M, N, Ng, taum, xs0);
             printf("  c-1 in [%.5g, %.5g]: max w < %.4f, deficit bound/sqrt(2(c2-1)): %.3f %.3f %.3f, ratio %.4f %s\n", t1, t2, M, xs0[0]/std::sqrt(2*t2), xs0[1]/std::sqrt(2*t2), xs0[2]/std::sqrt(2*t2), R, R < 1 ? "OK" : "-"); fflush(stdout); if (R < 1) { t2 = t1; done = true; cnt++; break; } }
         if (!done) { printf("FAILED\n"); return 1; }
     }

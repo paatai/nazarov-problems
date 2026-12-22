@@ -8,7 +8,7 @@ Curated by Paata Ivanisvili
 |---|---|
 | Section 1: what is needed is weaker than (B) | proved |
 | Section 2: exact splitting into a nonnegative local part and a small nonlocal part | proved |
-| Proposition 1: Theorem 4 holds if only K°+¼B is a zonoid | proved (needs a second check) |
+| Proposition 1: Theorem 4 holds if only K°+2B is a zonoid | proved, with interval arithmetic for functions of one variable (needs a second check) |
 | Proposition 2: formula for the Laplacian in u of functionals of the section K∩u^⊥ | proved (needs a second check), checked numerically |
 | Section 5: the sign for all convex bodies, size of the nonlocal part | numerical only |
 | Section 6: the sign is false for star bodies | numerical, with a reason |
@@ -22,7 +22,7 @@ Notation as in `blind_reconstruction_A2.md`: per_K ≡ 2π, N = ‖·‖_K = 1/�
 
 (A_κ) 2∫N dσ ≤ 8π+κD for every K with per_K ≡ 2π.
 
-κ = 0.985 is proved in Section 3. Numerically the best constant for the sections that occur is about 0.77. So instead of (B) it is enough to prove 2∫N > 8π+κD for K ≠ B.
+κ = 0.88 is proved in Section 3. Numerically the best constant for the sections that occur is about 0.77; it is not below ¾, the value near the disc. So instead of (B) it is enough to prove 2∫N > 8π+κD for K ≠ B.
 
 *A geometric form of (B).* The measure μ = (Δ+2)N is twice the first area measure S₁(K°,·), and |μ| = 2∫N dσ. As ∫N^{−1}dμ = 8π+D, inequality (B) says
 ∫ρ_K dS₁(K°,·) ≤ S₁(K°,S²): the mean of ρ_K with respect to the first area measure of K° is at most 1.
@@ -49,21 +49,25 @@ If ν ≥ 0, then 𝒩(N) ≥ 0; this is Theorem 4. In general only the Fourier 
 
 ## 3. Proposition 1: K° need not be a zonoid
 
-**Proposition 1.** Let K ⊂ ℝ³ be an origin-symmetric convex body with constant per_K, normalized to 2π. If K°+¼B is a zonoid, then K = B.
+**Proposition 1.** Let K ⊂ ℝ³ be an origin-symmetric convex body with constant per_K, normalized to 2π. If K°+2B is a zonoid, then K = B.
 
-*Proof.* (i) *Constant κ.* Let T = 0.97, a = 9.25, b = 0.2. For μ ∈ ℝ and −0.5622 ≤ v ≤ 0.4516
-e^{−2v}−1 ≤ 4T(v+μ)²−bμ(v+μ)−(2+aμ)(e^v−1);
-the difference of the two sides is a quadratic polynomial in μ with leading coefficient 4T−b > 0 and nonpositive discriminant (`code_blind_A3/note_constants.py`, (C1)). As in Lemma 2 of the reconstruction this gives ⨍e^{−2v} ≤ 1+T⨍v′² and per(M°)/(2π) ≤ (1+T⨍v′²)^{1/2}(1+⨍v′²)^{1/2} ≤ 1+½(1+T)⨍v′². So (A_κ) holds with κ = 0.985.
+*Proof.* (i) *The constant κ = 0.88.* Let M be a section of K, h its support function and v = log h. As in Lemma 2 of the reconstruction v is π-periodic, −0.5622 < v < 0.4516, ⨍e^v = 1 and per(M°)/(2π) = ⨍e^{−v}(1+v′²)^{1/2}. Let c(v) = 1 for v ≥ 0 and c(v) = 1−0.9v−1.2v² ≥ 1 for v < 0, and G = ½(c+1/c). Then (1+x²)^{1/2} ≤ G+x²/(2c) for all x. The file `code_blind_A3/note_constants.py` contains a positive function q(v), a polynomial on each side of 0, with
+(C1a) q² ≤ 0.88−e^{−v}/(2c) on the interval.
+Let H(v) = ∫_0^v q. By (C1a) and the Wirtinger inequality (F5) for the π-periodic function H∘v,
+⨍e^{−v}(1+v′²)^{1/2}−1−0.88⨍v′² ≤ ⨍(e^{−v}G−1)−⨍((H∘v)′)² ≤ ⨍(e^{−v}G−1)−4⨍H²+4(⨍H)².
+Put X = 4H²−(e^v−1)−(e^{−v}G−1) and Y = 8H−5.5(e^v−1). Since ⨍(e^v−1) = 0, the right-hand side is −⨍X+(⨍Y)²/16 ≤ −⨍(X−Y²/16) ≤ 0, because
+(C1b) 16X ≥ Y² on the interval.
+So per(M°) ≤ 2π+0.88∮v′²dθ, and with (F4) and the mean over u this is (A_κ) with κ = 0.88.
 
 (ii) *Bounds for K.* The inradius is r ≥ 0.577 (Lemma 1 of the reconstruction). Let |x| = R be maximal in K. A section through x contains the convex hull of a disc of radius r and ±x, so 2π ≥ 4(R²−r²)^{1/2}+4r arcsin(r/R), and R < 1.46 (C3). Since the supporting planes have distance ≥ r from 0, 1+P² ≤ (R/r)², so P < 2.36.
 
-(iii) *Main step.* Put β = ¼. By hypothesis ν+(β/π)σ is a nonnegative measure, because 𝒞σ = π. Let N_δ be the average of N over rotations close to the identity with a smooth density, and g_δ = 𝒞^{−1}(N_δ+β). Then g_δ ≥ 0 is smooth. From (2.1) for ζ = N_δ+β, 𝒩(ζ) ≥ 0 and A_{N_δ} ≥ 0,
+(iii) *Main step.* Put β = 2. By hypothesis ν+(β/π)σ is a nonnegative measure, because 𝒞σ = π. Let N_δ be the average of N over rotations close to the identity with a smooth density, and g_δ = 𝒞^{−1}(N_δ+β). Then g_δ ≥ 0 is smooth. From (2.1) for ζ = N_δ+β, 𝒩(ζ) ≥ 0 and A_{N_δ} ≥ 0,
 2∫N_δ+8πβ ≥ ∫ρ tr A_{N_δ}+β∫ρ(1+(1+P²)^{1/2}).
 For δ → 0, ∫ρ tr A_{N_δ} = ∫ρ⟨∇w,∇N_δ⟩+2∫ρN_δ → D+8π. The mean of per_K gives 8π = (1/π)∫per_K dσ = ∫ρ·2E(P)dσ, E(P) = ⨍(1+P²cos²ω)^{1/2}dω. So
 2∫N dσ ≥ 8π+D−β∫ρλ(P)dσ, λ(P) = 2E(P)−1−(1+P²)^{1/2}.
-By (C2), λ(P) ≤ 0.0356P² for P ≤ 2.36 (for P ≤ 0.3 use λ(P) ≤ P⁴/32, from the bound for Λ). With ρ ≤ 1.46 and (A_κ): (1−κ)D ≤ β·1.46·0.0356·D, that is, 0.015·D ≤ 0.013·D. So D = 0. ∎
+By (C2), λ(P) ≤ 0.0356P² for P ≤ 2.36 (for P ≤ 0.3 use λ(P) ≤ P⁴/32, from the bound for Λ). With ρ ≤ 1.46 and (A_κ): (1−κ)D ≤ β·1.46·0.0356·D, that is, 0.12·D ≤ 0.104·D. So D = 0. ∎
 
-The same proof works for every β with β·sup(ρλ(P)/P²) < 1−κ. With the numerical value κ ≈ 0.77 this would be β ≈ 5. It also works with ν+μ ≥ 0 for a positive measure μ with ∫Λ_K dμ < (1−κ)D. As for Theorem 5, compactness and the local theorem extend Proposition 1 to bodies close to this class.
+The same proof works for every β with β·sup(ρλ(P)/P²) < 1−κ. With the numerical value κ ≈ 0.77 this would be β ≈ 4 to 5. It also works with ν+μ ≥ 0 for a positive measure μ with ∫Λ_K dμ < (1−κ)D. As for Theorem 5, compactness and the local theorem extend Proposition 1 to bodies close to this class.
 
 ## 4. Proposition 2: the Laplacian in u
 
@@ -90,7 +94,7 @@ For small gradients this is the Monge–Ampère equation det A = 1 (Radon transf
 For general convex K (per_K not constant) put e_K(u) = per_K(u)−∮_{C_u}ρ and B(K) = ∫e_K dν = L(K)+𝒩(N). For per_K ≡ 2π, (B) is B(K) ≥ 0. Bodies N = (Σ|⟨x,v_j⟩|^p)^{1/p}, 3 ≤ p ≤ 20, up to 16 vectors v_j; spherical harmonics up to degree 34–62.
 
 - **B(K) > 0 in every example**, also when min ν is −30 times the mean of ν. Norms of ℓ^p, p = 3…20: B/D between 0.43 and 0.34. Random bodies: 0.4–1.5. A direct minimization over bodies with max N/min N ≤ 2.55 (Lemma 1 gives this bound for constant perimeters) went down to B/D = 0.055.
-- **The nonlocal part is tiny:** −0.02 ≤ 𝒩(N)/D ≤ 0.04 for max N/min N ≤ 2.55; the lower value was the result of a direct minimization, typical values are between 0 and 0.03. In (S) the right-hand side is at least (1−κ)D ≈ 0.2D. So (S) has room by a factor of about 10.
+- **The nonlocal part is tiny:** −0.02 ≤ 𝒩(N)/D ≤ 0.04 for max N/min N ≤ 2.55; the lower value was the result of a direct minimization, typical values are between 0 and 0.03. In (S) the right-hand side is at least 0.12·D with the proved constant κ, and about 0.23·D with the numerical one. So (S) has room by a factor of about 6 to 10.
 - For independent pairs of convex bodies, ∫e_K dν_L ≥ 0 in 3600 random pairs and in about 70 adversarial searches (smallest value 0.001·D_K). Values near 0 are natural: K has a circular section and L is almost a segment.
 
 ## 6. The sign is not a general fact
@@ -101,7 +105,7 @@ For general convex K (per_K not constant) put e_K(u) = per_K(u)−∮_{C_u}ρ an
 
 ## 7. Proposal for (S)
 
-1. *Better κ.* The loss in Section 3 is in the Cauchy–Schwarz inequality. A direct treatment of ⨍e^{−v}(1+v′²)^{1/2} under ⨍e^v = 1 should give κ ≤ 0.85; this is a problem for one periodic function of one variable.
+1. *Better κ.* From 0.88 (proved) to about 0.77 (numerical value) only a factor of 2 in 1−κ can still be gained.
 2. *Low frequencies of N.* Let N_δ be a mollification with a positive kernel. Then ‖∇²N_δ‖₂ ≤ (C/δ)‖∇N‖₂, and the modes of order ≥ 4 of ν_δ on S_x have L²-norm ≤ C‖∇²N_δ‖₂. So the nonlocal part of 𝒩(N_δ) is at most (C/δ)·sup(|c₄(P)|/P)·D. A rough count gives about 0.05–0.07·D/δ for P ≤ 2.3, and about 0.02·D/δ for P ≤ 1. This is proportional to D without any regularity of K.
 3. *High frequencies.* For N−N_δ use Proposition 2 with k = (−Δ)^{−1}𝒞^{−1}(N−N_δ): each term is det A or A times P² times a function of size ≤ C sup|N−N_δ|, and ∫ρP²det A/N² and ∫ρP²A/N are bounded by explicit multiples of D and L(K) (integration by parts, the divergence-free cofactor matrix of A).
 4. *Difficulty.* With the crude a priori bounds of Section 3(ii) the sum of the estimates in 2 and 3 is of the size of (1−κ)D, not clearly below it. Better a priori bounds for constant perimeters (inradius 0.577, slope 2.36 are far from what one expects) or a dyadic decomposition instead of one cut at δ would give the missing factor of 2 to 3. Since the true size of 𝒩 is about 0.02D, a proof with explicit constants (possibly with interval arithmetic) looks realistic.

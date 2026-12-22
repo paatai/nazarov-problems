@@ -11,3 +11,5 @@
 (2) duality in dimension 60, relative difference at the same points
    Box^13 of the form of order 17: order 43, 459 monomials, vertex sum c p_43 with constant > 0: True ; differences 7e-11 4e-11 1e-18 6e-12
    Box^9 of the form of order 21: order 39, 399 monomials, vertex sum c p_39 with constant > 0: True ; differences 6e-11 7e-12 4e-19 4e-12
+   Box^5 of the form of order 25: order 35, 345 monomials, vertex sum c p_35 with constant > 0: True ; differences 6e-11 6e-10 2e-21 4e-12
+   Box^3 of the form of order 27: order 33, 318 monomials, vertex sum c p_33 with constant > 0: True ; differences 6e-11 7e-10 2e-21 8e-12

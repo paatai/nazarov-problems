@@ -1,7 +1,7 @@
 36 K = [[0, -11, 3, 8], [-82, 0, 30, 52], [51, 9, 0, -60], [31, 2, -33, 0]]  row sums ['0', '0', '0', '0']  column sums ['0', '0', '0', '0']
 sum sgn * K = -11/9
 rank of D Lambda(z0) = 7   determinant = -2310
-formula (11.6), random family: largest error 2.1e-17  size of k 6.0e-02
+formula (11.4), random family: largest error 2.1e-17  size of k 6.0e-02
 predicted value -(pi/16)(11/9) = -0.23998
 n=3 kappa=0.01: iterations 40, residual 5e-07, |E_n s_n| 1e-07, |z-z0|/delta 64.13, norm of X_n 1.699, 4th singular value/1st 1e-16, levels [-0.1595, -0.2767, -0.4173], locality quotient 16.74
 n=4 kappa=0.0025: iterations 24, residual 2e-12, |E_n s_n| 6e-13, |z-z0|/delta 74.38, norm of X_n 1.291, 4th singular value/1st 8e-16, levels [-0.1947, -0.2594, -0.2695, -0.3231], locality quotient 7.74

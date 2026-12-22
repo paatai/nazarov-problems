@@ -57,7 +57,7 @@ dev = max(abs(k[i, j] - expansion(z, T, i, j)) / max(1e-12, abs(k[i, j])) for i,
 print(f"(1) formula (11.5): largest relative deviation {dev:.1e}")
 
 D = int(sys.argv[1]) if len(sys.argv) > 1 else 3
-for kap in (1e-3, 1e-4, 1e-5):
+for kap in (3e-3, 1e-3, 3e-4, 1e-4):          # smaller kappa: the differences at the third level (scale kappa^3) are lost in double precision
     T = tree(D, kap); words, rho, G, P, pre, x, ell, ks = T; n = len(P)
     z = np.tile(z0, (len(words), 1)).astype(float)
     for it in range(12):

@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+(1) vertex sum: 6.1e-38;   B = 2 (pq)^-s cos a (sin a)^(3-s) E: 1.3e-39
+(2) hat E_l by the power series / closed formula - 1;  l = 0..4
+    d= 4 tau=0.7   2.5e-11  1.6e-10  8.6e-10  2.8e-09  7.0e-09
+    d= 5 tau=2.0   2.0e-12  4.8e-12  1.4e-11  3.9e-11  9.4e-11
+    d= 8 tau=3.5  -8.1e-15 -8.9e-16 -4.6e-15  1.8e-15 -2.4e-15
+    d=11 tau=1.2  -2.4e-15 -2.2e-15 -3.1e-15 -3.2e-15 -4.1e-15
+(3) (1.9): largest relative error 4.1e-14
+(4) Lemma 5.2: sup of |Sigma_G-Sigma_Gn| n^(1/2) (pq)^s (q/p) (sin a)^(s-2), n = 1, 4, 16, 64, 256
+    s= 3.3     1.66    1.58    1.56    1.56    1.56
+    s= 4.5     5.38    6.40    6.74    6.92    6.92
+    s= 7.5     8.06   12.85   16.08   17.02   17.47
+    s=15.5     8.63   16.79   28.01   34.64   37.06
+(5) distance of int K' dw from the span of odd harmonics of degree <= 3: 1.2e-14, 6.1e-15
