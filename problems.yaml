@@ -3713,7 +3713,7 @@ problems:
   - monotone rearrangement
   - counterexamples
   recorded: '2026-12-22 03:44 PT'
-  recorded_commit: '4f0751b7'
+  recorded_commit: '41e6fac1'
 - id: N106
   slug: symmetric-mahler-conjecture
   title: symmetric Mahler conjecture
@@ -4055,7 +4055,7 @@ problems:
   - X-ray transform
   - bodies of revolution
   recorded: '2026-12-09 07:29 PT'
-  recorded_commit: 'aaeca029'
+  recorded_commit: '41e6fac1'
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -4100,7 +4100,7 @@ problems:
   - Nash–Moser theorem
   - local uniqueness near the ball
   recorded: '2026-12-22 06:42 PT'
-  recorded_commit: 'a7ded645'
+  recorded_commit: '41e6fac1'
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem

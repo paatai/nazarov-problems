@@ -128,9 +128,12 @@ def part4():
             if r < 0.5:                                              # step (3): some arc of length r/16 gains, or everything is covered
                 hole = missing(x, x + r, F)
                 bad2 += abs(hole - eta / 2 * r) > 1e-12
-                least = min(least, gain(x, r, F) / (min(eta / 2, 1 / 32) * r))
+                q = gain(x, r, F) / (min(eta / 2, 1 / 32) * r)
+                if q < 1.03:                                     # one cell of the grid is 2 % of the bound: refine
+                    q = gain(x, r, F, 160000) / (min(eta / 2, 1 / 32) * r)
+                least = min(least, q)
     print(f"   inclusion [x,x+r/2] in D_eta F, r(x) computed exactly: {checked} points checked, {bad} failures")
-    print(f"   |[x,x+r] minus F| = (eta/2) r: {bad2} failures; |(U cap [x,x+r]) minus F| / (min(eta/2,1/32) r): smallest value {least:.3f} (must be >= 1)")
+    print(f"   |[x,x+r] minus F| = (eta/2) r: {bad2} failures; |(U cap [x,x+r]) minus F| / (min(eta/2,1/32) r): smallest value {least:.5f} (must be >= 1 up to 2e-4)")
 
 
 def missing(p, q, F):
@@ -152,16 +155,19 @@ def exact_r(x, F, eta):
     return 0.5
 
 
-def gain(x, r, F):
+def gain(x, r, F, n=1600):
     """|(U cap [x,x+r]) minus F|, U = union of the arcs of length r/16 in [x,x+r] with at least half of their measure in F"""
-    n = 1600
     h = r / n
-    inF = np.array([any(a + k <= x + (i + 0.5) * h < b + k for k in (0, 1) for a, b in F) for i in range(n)])
+    mid = x + (np.arange(n) + 0.5) * h
+    inF = np.zeros(n, bool)
+    for k in (0, 1):
+        for a, b in F:
+            inF |= (mid >= a + k) & (mid < b + k)
     w = n // 16
     c = np.concatenate([[0], np.cumsum(inF)])
     U = np.zeros(n + 1)
-    for i in np.nonzero(c[w:] - c[:-w] >= w / 2)[0]:
-        U[i] += 1; U[i + w] -= 1
+    hit = np.nonzero(c[w:] - c[:-w] >= w / 2)[0]
+    np.add.at(U, hit, 1); np.add.at(U, hit + w, -1)
     return float(np.sum((np.cumsum(U)[:n] > 0) & ~inF)) * h
 
 
