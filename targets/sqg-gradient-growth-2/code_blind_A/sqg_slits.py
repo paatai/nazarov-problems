@@ -3,11 +3,13 @@
 
 Pseudo-spectral solution of  Theta_t + u.grad Theta + kappa*Lambda Theta = 0,
 u = grad^perp Lambda^{-1} Theta on (R/2piZ)^2, datum cos(x2) - p + mean(p), p = slits
-of depth d*w^2, half-width w^2 and half-length L*w around the points (pi*j, 0).
+of depth D, half-width W and half-length Y around the points (pi*j, 0)
+(section 3.1 of the report has D = 10w^2, W = w^2, Y = 10w; such thin slits need a very
+fine grid, so the test uses wider slits: it checks signs, invariants and the mechanism).
 
 Printed: time, max|grad Theta|, the L2-norm of Theta - A cos(x2) divided by its a-priori
-bound sqrt(2)*||p||_2, the coefficient A, and the oscillation of the crossing segment.
-Usage: python3 sqg_slits.py N w d L kappa T
+bound sqrt(2)*||p||_2, the coefficient A, max, min.
+Usage: python3 sqg_slits.py N D W Y kappa T
 """
 import sys
 import numpy as np
@@ -27,12 +29,12 @@ def bump(s):
 
 
 def main():
-    N = int(sys.argv[1]); w = float(sys.argv[2]); d = float(sys.argv[3])
-    L = float(sys.argv[4]); kappa = float(sys.argv[5]); T = float(sys.argv[6])
+    N = int(sys.argv[1]); D = float(sys.argv[2]); W = float(sys.argv[3])
+    Y = float(sys.argv[4]); kappa = float(sys.argv[5]); T = float(sys.argv[6])
     x = 2 * np.pi * np.arange(N) / N
     X1, X2 = np.meshgrid(x, x, indexing="ij")
     wrap = lambda s, P: (s + P / 2) % P - P / 2
-    p = d * w**2 * bump(wrap(X1, np.pi) / w**2) * bump(wrap(X2, 2 * np.pi) / (2 * L * w))
+    p = D * bump(wrap(X1, np.pi) / W) * bump(wrap(X2, 2 * np.pi) / Y)
     th = np.cos(X2) - p + p.mean()
     k1 = np.fft.fftfreq(N, 1.0 / N)[:, None]
     k2 = np.fft.rfftfreq(N, 1.0 / N)[None, :]

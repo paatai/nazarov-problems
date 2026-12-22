@@ -1,0 +1,2 @@
+/agent/repos/nazarov-problems/targets/rademacher-exponent-2/code_audit_A/check_random_constants.py:16: RuntimeWarning: divide by zero encountered in divide
+  f = lambda l: np.sum(np.abs(u)**2/(w-l)**2)-1

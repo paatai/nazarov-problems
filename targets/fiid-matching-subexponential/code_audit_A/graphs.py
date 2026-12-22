@@ -169,6 +169,8 @@ GRAPHS = {
     "Z^2 x C_5": lambda: product(zn([(1, 0), (0, 1)]), cycle(5)),
     "Z^2 x C_7": lambda: product(zn([(1, 0), (0, 1)]), cycle(7)),
     "Z^2 x C_9": lambda: product(zn([(1, 0), (0, 1)]), cycle(9)),
+    "Z^2 x C_11": lambda: product(zn([(1, 0), (0, 1)]), cycle(11)),
+    "Z^2 x C_15": lambda: product(zn([(1, 0), (0, 1)]), cycle(15)),
     "Z^2 x Petersen": lambda: product(zn([(1, 0), (0, 1)]), petersen()),
     "Z^2[K_3]": lambda: lexicographic(zn([(1, 0), (0, 1)]), 3, True),
     "triangular[3K_1]": lambda: lexicographic(zn([(1, 0), (0, 1), (1, 1)]), 3, False),

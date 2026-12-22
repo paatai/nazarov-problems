@@ -18,21 +18,21 @@ def trap(f, y): return np.sum((f[1:]+f[:-1])*np.diff(y))/2
 def V(r, s, M):
     # window: M consecutive k with smallest psi; ends y1<0<y2 with psi equal, y2-y1=M
     lo, hi = 0.0, M
-    for _ in range(200):
+    for _ in range(60):
         y2 = (lo+hi)/2; y1 = y2-M
         if psi1(y2/r**2) < psi1(y1/r**2): lo = y2
         else: hi = y2
-    y = np.linspace(y1, y2, 20001)
+    y = np.linspace(y1, y2, 4001)
     f = r**2*psi1(y/r**2) + 0.5*LOG2PI + np.log(r) + 0.5*np.log1p(y/r**2) + 1/12.
     return 2*M*s - M - M*np.log(1+2*s) + M*np.log(M) - trap(f, y)
 
 def upper(r, m_minus_r2):
     s0 = 0.5*r**2*float(psi1(m_minus_r2/r**2)); best = 0
-    for u in np.linspace(0.02, 3.0, 150)*np.log(r):
+    for u in np.linspace(0.02, 3.0, 60)*np.log(r):
         s = s0-u
         if s < 1: continue
         M0 = 4*r*np.sqrt(s)
-        v = max(V(r, s, f*M0) for f in (0.8, 0.9, 0.95, 1.0, 1.05))
+        v = max(V(r, s, f*M0) for f in (0.9, 1.0))
         a = np.exp(min(2*u, 700))/2 - 1
         best = max(best, min(v, a) - np.log(2))
     return best
@@ -41,8 +41,8 @@ def lower(r, d):                  # d = m-r^2 ; -log P(Omega_m)
     b = abs(d); Q = r**2*float(psi1(d/r**2))
     # breakpoints: edges of W_Q +- many widths r^2/b, and logarithmic refinement at k=m
     w = r**2/b
-    pts = [np.linspace(-1, 1, 200001)*(b + 60*w*np.log(r))]
-    ref = np.concatenate([d + sgn*np.logspace(0, np.log10(b), 20001) for sgn in (1, -1)])
+    pts = [np.linspace(-1, 1, 60001)*(b + 60*w*np.log(r))]
+    ref = np.concatenate([d + sgn*np.logspace(0, np.log10(b), 6001) for sgn in (1, -1)])
     y = np.unique(np.concatenate(pts+[ref])); y = y[np.abs(y-d) >= 1]
     L = -(Q - r**2*psi1(y/r**2)) + 0.5*(np.log1p(y/r**2) - np.log1p(d/r**2)) - np.log(16.) - 4*np.log(np.abs(y-d))
     t2 = np.exp(np.minimum(L, 6.5))

@@ -2,19 +2,16 @@ Curated by Paata Ivanisvili
 
 # Second check, N157 (d >= 3), annulus manuscript, checker B
 
-**Status of this file: FIRST VERSION (early save, 22:01 PT, Monday 21 December 2026). Proof read once completely; the detailed table, the comparison with the sources of the two inputs and the numerical tests follow.**
+**Status of this file: SECOND VERSION (written Monday 21 December 2026, 22:26 PT). Verdict and table are written before any other check of this manuscript was read. Still to come: comparison with the first reading, second look at the two inputs.**
 
-## 0. The source
+## 1. Verdict
 
-* Xudong Lai, *Radial Fourier multipliers on a fixed annulus*, 37 pages. The manuscript is dated 17 December 2026. It is **not** an arXiv paper: the number 2612.04130 belongs to the preprint server Hexagon (hexagonmath.org/2612.04130v2). On arXiv the number 2612.04130 is an unrelated paper on fluid droplets.
-* Versions: v1 and v2, both of 19 December 2026. The TeX source of the two versions is identical (same md5); only the label in the margin of the PDF changes.
-* Unrefereed preprint. Automated assistance disclosed by the author; the server records "a mix of human-written and AI-generated text" and "human understanding: some parts".
+**The manuscript is a complete and, as far as I can see, correct proof of an implication:** (LS) + (RS) ==> Theorem A, where
 
-## 1. Provisional verdict
+* (LS) = critical local smoothing for the wave equation at q = 2d/(d-1) with a logarithmic loss (this contains Sogge's local smoothing conjecture in dimension d, i.e. problem N158, and with it Bochner-Riesz, restriction and Kakeya);
+* (RS) = the reverse square function estimate for the cone in R^{d+1} at the same exponent with a logarithmic loss (open for d >= 3 before November 2026).
 
-**Conditional theorem.** The internal part of the proof (Sections 3-9 of the manuscript) looks complete on the first reading. But the proof uses two external estimates as black boxes, and both are at present only claimed in unrefereed preprints of October/November 2026:
+Both inputs are taken from unrefereed preprints of October/November 2026, and the second one is itself stated conditionally on the first. The manuscript calls them "known estimates". So:
 
-* (LS) the critical local smoothing estimate, q = 2d/(d-1), with a power of a logarithm as loss, in every dimension d (this is at least as strong as Sogge's local smoothing conjecture, hence it contains the Bochner-Riesz, restriction and Kakeya conjectures; it is exactly the claim discussed in N158);
-* (RS) the reverse square function estimate for the cone in R^{d+1} at the critical exponent q = 2d/(d-1), again with a logarithmic loss.
-
-Details follow in the next version of this file.
+**Verdict for the text itself: COMPLETE AND CORRECT AS FAR AS I CAN SEE, as a conditional theorem.**
+**Verdict for N157, d >= 3: CLAIMED, NOT CONFIRMED (conditional on N158 and on the reverse square function estimate).** No gap and no counterexample was found inside the manuscript.

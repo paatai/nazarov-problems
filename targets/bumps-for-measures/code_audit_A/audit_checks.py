@@ -1,10 +1,10 @@
 # Curated by Paata Ivanisvili
 # Independent sanity checks for the hostile audit of constructor_A.md (target bumps-for-measures).  Evidence only, not part of any proof.
-# usage: python3 audit_checks.py [A B C D E F G H]      (one process, about two minutes)
+# usage: python3 audit_checks.py [A B C D E F G H I]      (one process, about three minutes; output in audit_checks_output.txt)
 import sys
 import numpy as np
 rng = np.random.default_rng(2026)
-todo = set(sys.argv[1:]) or set("ABCDEFGH")
+todo = set(sys.argv[1:]) or set("ABCDEFGHI")
 
 # ---------------------------------------------------------------- A: one-third trick (L)
 if "A" in todo:
@@ -173,7 +173,7 @@ if "H" in todo:
             if rs == 1: z = np.where(side, 0, 2*np.log(x))-1.6*np.log(1+np.abs(np.log(x)))
             def ratio(x, z):
                 o = np.argsort(x); xx, zz, ss = x[o], z[o], side[o]
-                if np.diff(xx).min() < 1e-13: return 0
+                if (np.diff(xx) <= 1e-9*np.abs(xx[1:])).any(): return 0
                 m = np.where(ss, np.exp(zz), 0); w = np.where(ss, 0, np.exp(zz)); K = 1/(xx[~ss][:, None]-xx[ss][None, :])
                 return np.linalg.norm(np.sqrt(w[~ss])[:, None]*K*np.sqrt(m[ss])[None, :], 2)/np.sqrt(Dall(xx, m, w, (1.0,)))
             r = ratio(x, z); it = {12: 2500, 24: 2000, 48: 900, 96: 250}[n]; ini = r
@@ -185,3 +185,16 @@ if "H" in todo:
                 if r2 > r: r, x, z = r2, x2, z2
             best = max(best, r); res[n, rs] = (round(ini, 3), round(r, 3))
         print("H  %3d atoms: largest norm(H)/D^(1/2) found %.3f   (start -> end: lattice, dyadic chain, random)" % (2*n, best), [res[n, i] for i in range(3)])
+
+# ---------------------------------------------------------------- I: Section 3.7 of the audit: mu = delta_0, nu = sum 4^-k eta_k delta_{2^-k} (n = 1), eta_k = k^-2 and k^-(3/2)
+if "I" in todo:
+    k = np.arange(1, 400001, dtype=float)
+    for q in (2.0, 1.5):
+        eta = k**-q; lb = np.cumsum(np.sqrt(eta))**2; hs = np.cumsum(eta)
+        print("I  eta_k = k^-%.1f: int |x|^-2 dnu = %.2f (all T_mu bounded);  (sum_{k<=K} sqrt(eta_k))^2 = %s for K = 10, 10^2, ..., 10^5 (lower bound for D up to a constant, for every admissible choice with sum 1/psi_i(2^j) <= 1)"
+              % (q, hs[-1], np.round(lb[[9, 99, 999, 9999, 99999]], 1)))
+        # Lerner's separated conditions with psi = (1+|log t|)^(5/4), phi(u) = (1+log u)^2, on the cubes [-2^-k,2^-k): log-arithmetic
+        kk = np.arange(1, 5001, dtype=float); L2 = np.log(2.0); la = (kk-1)*L2; e1 = (kk+1)**-q; lb1 = -(kk+1)*2*L2+np.log(e1)+(kk-1)*L2     # log <mu>, log <nu> (first atom only)
+        P = lambda l: (1+np.abs(l))**1.25; nu2 = lambda l: np.where(l < 0, P(l)*(1+np.log(P(l)))**2, P(l)); pr = np.exp(la+lb1)
+        joint = pr*P(la)*P(lb1)
+        print("I     sup over k <= 5000: separated conditions %.2f and %.2f, joint condition with the same psi %.2f (at k = 10, 100, 1000: %s)" % ((pr*nu2(la)).max(), (pr*nu2(lb1)).max(), joint.max(), np.round(joint[[9, 99, 999]], 2)))

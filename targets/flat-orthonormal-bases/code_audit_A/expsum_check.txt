@@ -1,0 +1,13 @@
+one cluster (polynomials)          N=  4 K= 0.00 minGS=1e+00 err=0e+00 | (7.1) 0.281 | B(net)=  1.38 |a|max=0.39 | (7.2) 0.67 | sup_I: lower 0.50 random 0.87 found 0.58
+one cluster (polynomials)          N=  8 K= 0.00 minGS=1e+00 err=4e-61 | (7.1) 0.299 | B(net)=  1.50 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.07 found 0.58
+one cluster (polynomials)          N= 16 K= 0.00 minGS=1e+00 err=7e-61 | (7.1) 0.309 | B(net)=  1.50 |a|max=0.38 | (7.2) 0.67 | sup_I: lower 0.48 random 1.33 found 0.59
+one cluster (polynomials)          N= 32 K= 0.00 minGS=1e+00 err=5e-61 | (7.1) 0.313 | B(net)=  1.50 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.47 found 0.60
+one cluster (polynomials)          N= 64 K= 0.00 minGS=1e+00 err=1e-60 | (7.1) 0.316 | B(net)=  1.50 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.47 random 1.48 found 0.60
+time 35 s
+two clusters n+n                   N=  6 K= 0.25 minGS=2e-02 err=0e+00 | (7.1) 0.300 | B(net)=  1.79 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.49 random 1.03 found 0.59
+two clusters n+n                   N= 12 K= 0.25 minGS=3e-04 err=1e-73 | (7.1) 0.311 | B(net)=  1.78 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.06 found 0.59
+two clusters n+n                   N= 24 K= 0.25 minGS=8e-08 err=1e-84 | (7.1) 0.318 | B(net)=  1.78 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.46 found 0.60
+two clusters n+n                   N= 48 K= 0.25 minGS=6e-15 err=9e-109 | (7.1) 0.321 | B(net)=  1.78 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.51 found 0.61
+two clusters n+n                   N= 72 K= 0.25 minGS=4e-22 err=1e-132 | (7.1) 0.322 | B(net)=  1.78 |a|max=0.37 | (7.2) 0.67 | sup_I: lower 0.48 random 1.52 found 0.61
+two clusters n+n                   N=  6 K= 1.00 minGS=9e-01 err=0e+00 | (7.1) 0.445 | B(net)=  2.57 |a|max=0.41 | (7.2) 0.67 | sup_I: lower 0.54 random 1.05 found 0.67
+two clusters n+n                   N= 12 K= 1.00 minGS=6e-01 err=7e-73 | (7.1) 0.346 | B(net)=  2.62 |a|max=0.40 | (7.2) 0.67 | sup_I: lower 0.53 random 1.52 found 0.66

@@ -1,0 +1,153 @@
+### seed 1
+== square Z^2 (bipartite control): torus with 1600 vertices, degree 4
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.377 | hill-climbed: max depth 4, |A|=16 of |F|=38, def 6 | violations 0
+  n= 7  random F: max depth of A = 8, mean |A|/|F| = 0.411 | hill-climbed: max depth 8, |A|=49 of |F|=113, def 15 | violations 0
+  n=10  random F: max depth of A = 10, mean |A|/|F| = 0.426 | hill-climbed: max depth 10, |A|=100 of |F|=211, def 11 | violations 0
+  n=13  random F: max depth of A = 14, mean |A|/|F| = 0.435 | hill-climbed: max depth 14, |A|=169 of |F|=365, def 27 | violations 0
+== triangular 3^6, d=6: torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 1, mean |A|/|F| = 0.005 | hill-climbed: max depth 1, |A|=18 of |F|=37, def 1 | violations 0
+  n= 7  random F: max depth of A = 1, mean |A|/|F| = 0.005 | hill-climbed: max depth 1, |A|=42 of |F|=89, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.003 | hill-climbed: max depth 1, |A|=30 of |F|=205, def 3 | violations 0
+  n=13  random F: max depth of A = 1, mean |A|/|F| = 0.002 | hill-climbed: max depth 1, |A|=20 of |F|=397, def 1 | violations 0
+== king graph on Z^2, d=8: torus with 1600 vertices, degree 8
+  n= 4  random F: max depth of A = 1, mean |A|/|F| = 0.002 | hill-climbed: max depth 1, |A|=19 of |F|=39, def 1 | violations 0
+  n= 7  random F: max depth of A = 1, mean |A|/|F| = 0.001 | hill-climbed: max depth 1, |A|=44 of |F|=108, def 2 | violations 0
+  n=10  random F: max depth of A = 1, mean |A|/|F| = 0.001 | hill-climbed: max depth 1, |A|=17 of |F|=275, def 1 | violations 0
+  n=13  random F: max depth of A = 1, mean |A|/|F| = 0.001 | hill-climbed: max depth 1, |A|=2 of |F|=555, def 1 | violations 0
+== Cay(Z^2; (1,0),(0,1),(2,1)), d=6 (bipartite control, all generators odd): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.385 | hill-climbed: max depth 4, |A|=28 of |F|=66, def 10 | violations 0
+  n= 7  random F: max depth of A = 8, mean |A|/|F| = 0.428 | hill-climbed: max depth 8, |A|=91 of |F|=211, def 29 | violations 0
+  n=10  random F: max depth of A = 10, mean |A|/|F| = 0.446 | hill-climbed: max depth 10, |A|=190 of |F|=412, def 32 | violations 0
+  n=13  random F: max depth of A = 14, mean |A|/|F| = 0.456 | hill-climbed: max depth 14, |A|=325 of |F|=703, def 53 | violations 0
+== Cay(Z^2; (1,0),(0,1),(2,2)), d=6 (odd girth 5): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 2, mean |A|/|F| = 0.052 | hill-climbed: max depth 2, |A|=35 of |F|=71, def 1 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.022 | hill-climbed: max depth 2, |A|=87 of |F|=183, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.008 | hill-climbed: max depth 2, |A|=36 of |F|=371, def 3 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.006 | hill-climbed: max depth 2, |A|=15 of |F|=653, def 1 | violations 0
+== Cay(Z^2; (1,0),(0,1),(3,3)), d=6 (odd girth 7): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.401 | hill-climbed: max depth 4, |A|=54 of |F|=110, def 2 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.025 | hill-climbed: max depth 2, |A|=133 of |F|=267, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.009 | hill-climbed: max depth 2, |A|=22 of |F|=476, def 2 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.004 | hill-climbed: max depth 2, |A|=12 of |F|=753, def 1 | violations 0
+== kagome 3.6.3.6, d=4: torus with 2028 vertices, degree 4
+  n= 4  random F: max depth of A = 2, mean |A|/|F| = 0.032 | hill-climbed: max depth 2, |A|=15 of |F|=33, def 1 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.029 | hill-climbed: max depth 2, |A|=39 of |F|=87, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.025 | hill-climbed: max depth 3, |A|=58 of |F|=175, def 3 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.017 | hill-climbed: max depth 2, |A|=70 of |F|=298, def 4 | violations 0
+== 3.12.12, d=3 (exceptional: partitioned into 3-cliques): torus with 2400 vertices, degree 3
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.093 | hill-climbed: max depth 4, |A|=9 of |F|=21, def 1 | violations 69
+  n= 7  random F: max depth of A = 5, mean |A|/|F| = 0.119 | hill-climbed: max depth 5, |A|=23 of |F|=53, def 1 | violations 374
+  n=10  random F: max depth of A = 5, mean |A|/|F| = 0.080 | hill-climbed: max depth 5, |A|=43 of |F|=103, def 1 | violations 309
+  n=13  random F: max depth of A = 5, mean |A|/|F| = 0.074 | hill-climbed: max depth 5, |A|=68 of |F|=175, def 3 | violations 554
+== 3^3.4^2, d=5: torus with 1352 vertices, degree 5
+  n= 4  random F: max depth of A = 2, mean |A|/|F| = 0.025 | hill-climbed: max depth 2, |A|=17 of |F|=35, def 1 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.021 | hill-climbed: max depth 2, |A|=38 of |F|=95, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.017 | hill-climbed: max depth 2, |A|=59 of |F|=182, def 4 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.011 | hill-climbed: max depth 2, |A|=55 of |F|=314, def 4 | violations 0
+== Z^2 x C_5, d=6 (shortest odd cycle 5): torus with 2000 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.304 | hill-climbed: max depth 4, |A|=40 of |F|=98, def 6 | violations 0
+  n= 7  random F: max depth of A = 4, mean |A|/|F| = 0.212 | hill-climbed: max depth 4, |A|=155 of |F|=330, def 2 | violations 0
+  n=10  random F: max depth of A = 4, mean |A|/|F| = 0.146 | hill-climbed: max depth 4, |A|=152 of |F|=756, def 8 | violations 0
+  n=13  random F: max depth of A = 3, mean |A|/|F| = 0.016 | hill-climbed: max depth 4, |A|=91 of |F|=1217, def 1 | violations 0
+### seed 2
+== square Z^2 (bipartite control): torus with 1600 vertices, degree 4
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.375 | hill-climbed: max depth 4, |A|=16 of |F|=35, def 3 | violations 0
+  n= 7  random F: max depth of A = 8, mean |A|/|F| = 0.408 | hill-climbed: max depth 8, |A|=49 of |F|=113, def 15 | violations 0
+  n=10  random F: max depth of A = 10, mean |A|/|F| = 0.423 | hill-climbed: max depth 10, |A|=100 of |F|=214, def 14 | violations 0
+  n=13  random F: max depth of A = 14, mean |A|/|F| = 0.434 | hill-climbed: max depth 14, |A|=169 of |F|=365, def 27 | violations 0
+== triangular 3^6, d=6: torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 1, mean |A|/|F| = 0.008 | hill-climbed: max depth 1, |A|=18 of |F|=37, def 1 | violations 0
+  n= 7  random F: max depth of A = 1, mean |A|/|F| = 0.005 | hill-climbed: max depth 2, |A|=43 of |F|=99, def 1 | violations 0
+  n=10  random F: max depth of A = 1, mean |A|/|F| = 0.003 | hill-climbed: max depth 1, |A|=47 of |F|=200, def 2 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.004 | hill-climbed: max depth 1, |A|=10 of |F|=400, def 2 | violations 0
+== king graph on Z^2, d=8: torus with 1600 vertices, degree 8
+  n= 4  random F: max depth of A = 1, mean |A|/|F| = 0.002 | hill-climbed: max depth 1, |A|=19 of |F|=43, def 1 | violations 0
+  n= 7  random F: max depth of A = 1, mean |A|/|F| = 0.001 | hill-climbed: max depth 1, |A|=41 of |F|=113, def 1 | violations 0
+  n=10  random F: max depth of A = 1, mean |A|/|F| = 0.001 | hill-climbed: max depth 1, |A|=9 of |F|=277, def 1 | violations 0
+  n=13  random F: max depth of A = 1, mean |A|/|F| = 0.001 | hill-climbed: max depth 1, |A|=5 of |F|=551, def 1 | violations 0
+== Cay(Z^2; (1,0),(0,1),(2,1)), d=6 (bipartite control, all generators odd): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.381 | hill-climbed: max depth 4, |A|=28 of |F|=61, def 5 | violations 0
+  n= 7  random F: max depth of A = 8, mean |A|/|F| = 0.424 | hill-climbed: max depth 8, |A|=91 of |F|=211, def 29 | violations 0
+  n=10  random F: max depth of A = 10, mean |A|/|F| = 0.443 | hill-climbed: max depth 10, |A|=190 of |F|=410, def 30 | violations 0
+  n=13  random F: max depth of A = 14, mean |A|/|F| = 0.455 | hill-climbed: max depth 14, |A|=325 of |F|=703, def 53 | violations 0
+== Cay(Z^2; (1,0),(0,1),(2,2)), d=6 (odd girth 5): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 2, mean |A|/|F| = 0.051 | hill-climbed: max depth 3, |A|=40 of |F|=81, def 1 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.025 | hill-climbed: max depth 2, |A|=91 of |F|=185, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.009 | hill-climbed: max depth 2, |A|=31 of |F|=391, def 3 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.004 | hill-climbed: max depth 2, |A|=17 of |F|=639, def 1 | violations 0
+== Cay(Z^2; (1,0),(0,1),(3,3)), d=6 (odd girth 7): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.399 | hill-climbed: max depth 4, |A|=54 of |F|=110, def 2 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.021 | hill-climbed: max depth 3, |A|=142 of |F|=285, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.009 | hill-climbed: max depth 2, |A|=30 of |F|=497, def 1 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.005 | hill-climbed: max depth 2, |A|=18 of |F|=715, def 1 | violations 0
+== kagome 3.6.3.6, d=4: torus with 2028 vertices, degree 4
+  n= 4  random F: max depth of A = 2, mean |A|/|F| = 0.041 | hill-climbed: max depth 2, |A|=14 of |F|=31, def 1 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.026 | hill-climbed: max depth 2, |A|=41 of |F|=87, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.024 | hill-climbed: max depth 3, |A|=60 of |F|=179, def 1 | violations 0
+  n=13  random F: max depth of A = 3, mean |A|/|F| = 0.018 | hill-climbed: max depth 3, |A|=65 of |F|=287, def 5 | violations 0
+== 3.12.12, d=3 (exceptional: partitioned into 3-cliques): torus with 2400 vertices, degree 3
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.115 | hill-climbed: max depth 4, |A|=9 of |F|=19, def 1 | violations 65
+  n= 7  random F: max depth of A = 5, mean |A|/|F| = 0.103 | hill-climbed: max depth 5, |A|=23 of |F|=55, def 1 | violations 313
+  n=10  random F: max depth of A = 5, mean |A|/|F| = 0.077 | hill-climbed: max depth 5, |A|=43 of |F|=101, def 3 | violations 292
+  n=13  random F: max depth of A = 6, mean |A|/|F| = 0.073 | hill-climbed: max depth 5, |A|=69 of |F|=169, def 3 | violations 548
+== 3^3.4^2, d=5: torus with 1352 vertices, degree 5
+  n= 4  random F: max depth of A = 2, mean |A|/|F| = 0.026 | hill-climbed: max depth 2, |A|=15 of |F|=35, def 1 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.017 | hill-climbed: max depth 2, |A|=42 of |F|=91, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.013 | hill-climbed: max depth 2, |A|=53 of |F|=191, def 1 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.008 | hill-climbed: max depth 2, |A|=60 of |F|=326, def 2 | violations 0
+== Z^2 x C_5, d=6 (shortest odd cycle 5): torus with 2000 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.299 | hill-climbed: max depth 4, |A|=37 of |F|=100, def 8 | violations 0
+  n= 7  random F: max depth of A = 4, mean |A|/|F| = 0.210 | hill-climbed: max depth 4, |A|=172 of |F|=351, def 1 | violations 0
+  n=10  random F: max depth of A = 4, mean |A|/|F| = 0.146 | hill-climbed: max depth 4, |A|=150 of |F|=784, def 4 | violations 0
+  n=13  random F: max depth of A = 3, mean |A|/|F| = 0.019 | hill-climbed: max depth 2, |A|=83 of |F|=1179, def 1 | violations 0
+### seed 3
+== square Z^2 (bipartite control): torus with 1600 vertices, degree 4
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.376 | hill-climbed: max depth 4, |A|=16 of |F|=35, def 3 | violations 0
+  n= 7  random F: max depth of A = 8, mean |A|/|F| = 0.414 | hill-climbed: max depth 8, |A|=49 of |F|=113, def 15 | violations 0
+  n=10  random F: max depth of A = 10, mean |A|/|F| = 0.429 | hill-climbed: max depth 10, |A|=100 of |F|=214, def 14 | violations 0
+  n=13  random F: max depth of A = 14, mean |A|/|F| = 0.435 | hill-climbed: max depth 14, |A|=169 of |F|=365, def 27 | violations 0
+== triangular 3^6, d=6: torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 1, mean |A|/|F| = 0.008 | hill-climbed: max depth 2, |A|=18 of |F|=37, def 1 | violations 0
+  n= 7  random F: max depth of A = 1, mean |A|/|F| = 0.006 | hill-climbed: max depth 2, |A|=40 of |F|=98, def 2 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.003 | hill-climbed: max depth 1, |A|=27 of |F|=206, def 4 | violations 0
+  n=13  random F: max depth of A = 1, mean |A|/|F| = 0.003 | hill-climbed: max depth 1, |A|=13 of |F|=378, def 2 | violations 0
+== king graph on Z^2, d=8: torus with 1600 vertices, degree 8
+  n= 4  random F: max depth of A = 1, mean |A|/|F| = 0.003 | hill-climbed: max depth 1, |A|=19 of |F|=45, def 1 | violations 0
+  n= 7  random F: max depth of A = 1, mean |A|/|F| = 0.001 | hill-climbed: max depth 1, |A|=40 of |F|=109, def 1 | violations 0
+  n=10  random F: max depth of A = 1, mean |A|/|F| = 0.001 | hill-climbed: max depth 1, |A|=14 of |F|=285, def 1 | violations 0
+  n=13  random F: max depth of A = 1, mean |A|/|F| = 0.000 | hill-climbed: max depth 1, |A|=4 of |F|=515, def 1 | violations 0
+== Cay(Z^2; (1,0),(0,1),(2,1)), d=6 (bipartite control, all generators odd): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.379 | hill-climbed: max depth 4, |A|=28 of |F|=67, def 11 | violations 0
+  n= 7  random F: max depth of A = 8, mean |A|/|F| = 0.427 | hill-climbed: max depth 8, |A|=91 of |F|=211, def 29 | violations 0
+  n=10  random F: max depth of A = 10, mean |A|/|F| = 0.443 | hill-climbed: max depth 10, |A|=190 of |F|=412, def 32 | violations 0
+  n=13  random F: max depth of A = 14, mean |A|/|F| = 0.454 | hill-climbed: max depth 14, |A|=325 of |F|=703, def 53 | violations 0
+== Cay(Z^2; (1,0),(0,1),(2,2)), d=6 (odd girth 5): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 2, mean |A|/|F| = 0.069 | hill-climbed: max depth 2, |A|=36 of |F|=73, def 1 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.023 | hill-climbed: max depth 2, |A|=89 of |F|=181, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.008 | hill-climbed: max depth 2, |A|=56 of |F|=381, def 3 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.003 | hill-climbed: max depth 2, |A|=23 of |F|=639, def 1 | violations 0
+== Cay(Z^2; (1,0),(0,1),(3,3)), d=6 (odd girth 7): torus with 1600 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.393 | hill-climbed: max depth 4, |A|=54 of |F|=110, def 2 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.022 | hill-climbed: max depth 2, |A|=131 of |F|=266, def 2 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.005 | hill-climbed: max depth 2, |A|=85 of |F|=482, def 2 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.007 | hill-climbed: max depth 2, |A|=21 of |F|=735, def 1 | violations 0
+== kagome 3.6.3.6, d=4: torus with 2028 vertices, degree 4
+  n= 4  random F: max depth of A = 3, mean |A|/|F| = 0.045 | hill-climbed: max depth 3, |A|=13 of |F|=32, def 2 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.033 | hill-climbed: max depth 2, |A|=40 of |F|=87, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.024 | hill-climbed: max depth 2, |A|=71 of |F|=159, def 5 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.024 | hill-climbed: max depth 2, |A|=83 of |F|=287, def 9 | violations 0
+== 3.12.12, d=3 (exceptional: partitioned into 3-cliques): torus with 2400 vertices, degree 3
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.103 | hill-climbed: max depth 4, |A|=9 of |F|=19, def 1 | violations 68
+  n= 7  random F: max depth of A = 5, mean |A|/|F| = 0.124 | hill-climbed: max depth 5, |A|=23 of |F|=53, def 1 | violations 363
+  n=10  random F: max depth of A = 5, mean |A|/|F| = 0.075 | hill-climbed: max depth 5, |A|=43 of |F|=106, def 2 | violations 285
+  n=13  random F: max depth of A = 5, mean |A|/|F| = 0.071 | hill-climbed: max depth 4, |A|=72 of |F|=170, def 2 | violations 530
+== 3^3.4^2, d=5: torus with 1352 vertices, degree 5
+  n= 4  random F: max depth of A = 2, mean |A|/|F| = 0.026 | hill-climbed: max depth 2, |A|=16 of |F|=37, def 1 | violations 0
+  n= 7  random F: max depth of A = 2, mean |A|/|F| = 0.016 | hill-climbed: max depth 2, |A|=41 of |F|=95, def 1 | violations 0
+  n=10  random F: max depth of A = 2, mean |A|/|F| = 0.011 | hill-climbed: max depth 2, |A|=59 of |F|=184, def 4 | violations 0
+  n=13  random F: max depth of A = 2, mean |A|/|F| = 0.007 | hill-climbed: max depth 2, |A|=42 of |F|=318, def 2 | violations 0
+== Z^2 x C_5, d=6 (shortest odd cycle 5): torus with 2000 vertices, degree 6
+  n= 4  random F: max depth of A = 4, mean |A|/|F| = 0.313 | hill-climbed: max depth 4, |A|=40 of |F|=101, def 9 | violations 0
+  n= 7  random F: max depth of A = 4, mean |A|/|F| = 0.215 | hill-climbed: max depth 4, |A|=156 of |F|=333, def 3 | violations 0
+  n=10  random F: max depth of A = 4, mean |A|/|F| = 0.141 | hill-climbed: max depth 4, |A|=172 of |F|=751, def 5 | violations 0
+  n=13  random F: max depth of A = 3, mean |A|/|F| = 0.021 | hill-climbed: max depth 3, |A|=71 of |F|=1233, def 1 | violations 0

@@ -12,8 +12,9 @@ Nothing is imported from code_A.  Differences from certificate.py and verify_bal
     phi_0 + sum_j min(0, lower(phi_j)) w^j - tail  (no second-derivative estimate, no linear interpolation).
  4. (4,3) again from the closed form: the eigenvector identities are checked exactly in Q(sqrt 17), then S, h, z_32 and B are
     evaluated as sums of exponentials with interval arithmetic on a partition of [0, 9/5].
-Also checked: all components of z(s) stay >= 0 and their sum is <= 1 (so the path stays in [0,1]^T, which Proposition 7(b),(c)
-uses tacitly)."""
+Also checked, exactly: in every row except the row of the activated type the off-diagonal entries of M are >= 0, and all column
+sums of E are <= 0.  With z_T > 0 this gives z(s) >= 0 and sum z(s) <= 1, i.e. the path stays in [0,1]^T, which Proposition
+7(b),(c) uses tacitly."""
 from fractions import Fraction as Fr
 from itertools import combinations
 from math import isqrt
@@ -119,7 +120,9 @@ def certify(d, k, w=Fr(1, 200), J=24):
         for j in range(1, J + 2): fact *= j
         tail_c = 2 * x ** (J + 1) / fact
         fun = {"S": S, "h": h, "z_T": [Fr(int(i == i0)) for i in range(n)]}
-        low = {f: None for f in fun}; minz = None; maxsum = Fr(0)
+        low = {f: None for f in fun}
+        assert all(M[i][j] >= 0 for i in range(n) for j in range(n) if i != j and i != i0)     # quasi-positivity
+        assert all(sum(E[i][j] for i in range(n)) <= 0 for j in range(n))                      # the mass does not increase
         for _ in range(int(steps)):
             size = Fr(sum(v.mag() for v in z), ONE)
             tail = tail_c * size
@@ -142,10 +145,6 @@ def certify(d, k, w=Fr(1, 200), J=24):
                 return tot - cmax * tail
             for f, c in fun.items():
                 lb = lower(c); low[f] = lb if low[f] is None else min(low[f], lb)
-            mz = min(lower([Fr(int(i == jj)) for i in range(n)]) for jj in range(n))
-            minz = mz if minz is None else min(minz, mz)
-            # mass: sum z(s+u) <= sum z(s) for u >= 0, because (1,...,1) M <= 0 on nonnegative vectors is checked below
-            maxsum = max(maxsum, sum(v.high() for v in z))
             tI = I.of(tail); tI = I(-tI.hi, tI.hi); new = []
             for i in range(n):
                 acc = tI
@@ -153,17 +152,15 @@ def certify(d, k, w=Fr(1, 200), J=24):
                 new.append(acc)
             z = new
         for f in fun: assert low[f] > 0, (d, k, T0, f, float(low[f]))
-        for jj in range(n):                          # d/ds sum z = sum_j (sum_i E_ij) z_j - h/a_T, and sum_i E_ij <= 0
-            assert sum(E[i][jj] for i in range(n)) <= 0
-        rep.append((T0, length, {f: float(v) for f, v in low.items()}, float(minz), float(maxsum)))
+        rep.append((T0, length, {f: float(v) for f, v in low.items()}))
     b = ZERO
     for i in range(n):
         if B[i]: b = b + I.of(B[i]) * z[i]
     assert b.high() < 0
     width = max(v.hi - v.lo for v in z) / ONE
     print(f"(d,k) = ({d},{k}): (H) CONFIRMED.  B(end) in [{float(b.low()):.9f}, {float(b.high()):.9f}], widest component {width:.1e}")
-    for T0, L, lo, mz, ms in rep:
-        print(f"   activate {T0}, length {str(L):7s}: S >= {lo['S']:.5f}, h >= {lo['h']:.5f}, z_T >= {lo['z_T']:.5f}; all z_t >= {mz:.1e}; mass <= {ms:.6f}")
+    for T0, L, lo in rep:
+        print(f"   activate {T0}, length {str(L):7s}: S >= {lo['S']:.5f}, h >= {lo['h']:.5f}, z_T >= {lo['z_T']:.5f}")
     s = sum((I.of(S[i]) * z[i] for i in range(n)), ZERO)
     print(f"   mean offspring of the uncoloured components at the end: {1 + float(b.high()) / float(s.low()):.5f}")
     return z, types

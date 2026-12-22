@@ -100,7 +100,7 @@ satisfy it; no new case of the problem itself follows. Open: heads without such 
 \emph{Proof in brief.} For a translation $t$ that fixes all distances larger than $k_j$ modulo $1$, the function $h(\cdot+t)e(-Nt)-h$ has
 $N-k_j$ as its lowest frequency and is small on $F\cap(F-t)$; Jensen's inequality bounds the coefficient at $N-k_j$. So all head
 coefficients are small, and they can be subtracted at once.
-\emph{Credit.} The translation device is due to Kozma and Olevskii (J.\ Anal.\ Math.\ \textbf{121} (2013), end of \S4), who use it to show
+\emph{Credit.} For spectra of this kind the translation device is in Kozma and Olevskii (J.\ Anal.\ Math.\ \textbf{121} (2013), end of \S4), who use it to show
 that a non-zero trigonometric series with spectrum in $\mathbb Z_+\cup\{-2^n:n\ge1\}$ cannot converge to $0$ on a set of positive measure, and
 who mention unpublished work of Nazarov from the early 1990s on such spectra. The quantitative form is new as far as we can tell.
 ```

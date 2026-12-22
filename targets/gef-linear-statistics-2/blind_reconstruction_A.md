@@ -9,13 +9,13 @@ Files read: the rules file, `blind_statements_A.md` of this target, and the publ
 | Claim | Verdict | Where |
 |---|---|---|
 | Theorem 1(a): J_h finite, positive, convex, continuous, strictly increasing on (0, c_*(h)), J_h(0+) = 0 | VALID | Section 2 |
-| Theorem 1(b): both limits (> and ≥) equal −J_h(c), 0 < c < c_*(h) | VALID | Sections 3–6 |
+| Theorem 1(b): both limits (> and ≥) equal −J_h(c), 0 < c < c_*(h) | VALID | Sections 3–6 (with the large deviation principle as a quoted theorem); Section 9 (second proof of the probabilistic step, without it) |
 | Theorem 1(c): h ≤ 0, c ≥ c_*(h) ⇒ probability 0 | VALID | Section 6 |
 | Corollary 2 (both signs, limits in [−∞,0)) | VALID | Section 6 |
 | Consistency check (hole constant e²/4) | CONFIRMED | Section 7 |
 | Large deviation principle for Weyl polynomials: speed n², rate I_W − min I_W, complex N_C(0,1) coefficients | NORMALIZATION CONFIRMED in both sources and by recomputing the density | Section 3 |
 
-No correction of the statements is needed. Two small remarks on the source of the large deviation principle are in Section 3.
+No correction of the statements is needed. Two small remarks on the source of the large deviation principle are in Section 3. Because one half of its proof is only sketched in the source, Section 9 proves the two bounds that are needed directly from the density of the zeros; so the result does not depend on the quoted principle.
 
 ## 0. Notation
 
@@ -64,7 +64,7 @@ If ∫log(1+|z|²)dμ < ∞, then I(μ) = 2 sup_z(∫log|z−w|dμ(w) − ½|z|�
  const·∏_{i<j}|z_i − z_j|²·( n∫∏_j|z − z_j|² e^{−n|z|²} dA(z)/π )^{−(n+1)}.
 With μ = μ_n the logarithm of this density is n²∬_{i≠j}log|z−w|dμdμ − (n+1)·(2n sup_z(U^μ(z) − ½|z|²) + O(log n)), which is −n²I(μ) to leading order. The constant is explicit: const = π^{−n}∏_{k≤n}(k!/n^k), whose logarithm is −(3/4)n² + O(n log n), and min I = −3/4 (see Lemma 2). So the normalization is right. The value e²/4 of the hole constant (Section 7) is a third check.
 
-*Two remarks on the source.* (i) In the thesis the lower bound (step 3 of the proof of Theorem 5.2) is given as a sketch that refers to Chapter 1 (the case of a bounded continuous weight, which is the theorem of Zeitouni and Zelditch). (ii) In the survey of Ghosh and Nishry the words "interior" and "closure" are interchanged in the definition of a large deviation principle; the standard definition is meant.
+*Two remarks on the source.* (i) In the thesis the lower bound (step 3 of the proof of Theorem 5.2) is given as a sketch that refers to Chapter 1 (the case of a bounded continuous weight, which is the theorem of Zeitouni and Zelditch). Section 9 below makes this remark harmless. (ii) In the survey of Ghosh and Nishry the words "interior" and "closure" are interchanged in the definition of a large deviation principle; the standard definition is meant.
 
 **The rate function in terms of potentials.** For μ ∈ M₁(ℂ) and α > 0 let μ^α be α times the image of μ under z ↦ √α z (mass α).
 
@@ -147,6 +147,8 @@ Let α ≥ 1, N = N_r = ⌈αr²⌉, P_N(z) = Σ_{k≤N}ζ_k z^k/√(k!), T_N = 
 2. *Translation invariance.* u ↦ u(· − a) + Re(ā ·) − ½|a|² preserves 𝒰 and ℰ, as it must for a translation invariant point process.
 3. *The two inequalities > and ≥.* They can differ in the limit only where J_h jumps. For h ≤ 0 and c = c_*(h) they do differ: P{n̄ > c_*r²} = 0, while {n̄ ≥ c_*r²} = {no zeros in r{h ≠ 0}} has probability at least exp(−Cr⁴). The theorem excludes this value of c, correctly.
 4. *Case h ≤ 0, 0 < c < c_*.* Nothing special happens: the proof above does not use the sign of h.
+5. *Second check of Lemma 2.* Let μ be uniform on the disc of radius a < 1. Directly: s-term −½, ∬log|z−w|dμdμ = log a − ¼, so I(μ) − min I = −1 − log a + ¼ + ¾ = log(1/a). From the right side of (3.2) with α = 1: v = ½|z|² − log|z| − ½ for a < |z| < 1, v = ½|z|²(1 − a^{−2}) + log(1/a) for |z| < a, and (1/2π)∫|∇v|² + (2/π)∫_{D_1}v = [log(1/a) − ½(1 − a²)] + ½(1 − a²) = log(1/a). Equality, as it should be.
+6. *Small deviations of the counting function.* For the indicator of the unit disc and the constraint ν_u(D_1) = 1 + b, b → 0, the problem becomes one-dimensional near the unit circle: minimize ∫(v'² + 4v)dx with v'' ≤ 2, v ≥ 0 and slope |b| at 0 on one side. The minimizer is (|x| − |b|/2)² for |x| < |b|/2, with value (2/3)|b|³. This is the constant in Theorem 5.2 of the survey of Ghosh and Nishry, P{n(R) = R² + bR^a} = exp(−(2|b|³/3)R^{3a−2}(1+o(1))), 4/3 < a < 2 (formally at a = 2). So the normalization of ℰ agrees with two published asymptotics.
 
 ## 8. Literature
 
@@ -158,3 +160,44 @@ Let α ≥ 1, N = N_r = ⌈αr²⌉, P_N(z) = Σ_{k≤N}ζ_k z^k/√(k!), T_N = 
 I found no statement of Theorem 1 or Corollary 2 in print. All the tools are in print (the large deviation principle for Weyl polynomials, the truncation of the entire function, the obstacle problem on the hole event), so the result is a natural consequence of known tools, but the limit itself, the identification of the rate function on ℂ, and the localization lemma seem to be unpublished.
 
 *Match with the question of the sheet.* Theorem 1 and Corollary 2 settle the named item "existence and value of the limit of r^{−4}log P{±r n̄(r,h) > cr³} for fixed c", for all continuous compactly supported h ≢ 0; the value is given by a convex variational problem, not in closed form. They do not touch the regimes t ≍ r and r ≪ t ≪ r³.
+
+## 9. The two bounds of Lemma 6 without the large deviation principle
+
+Let α ≥ 2, N = ⌈αr²⌉, β = N/r² ∈ [α, α + r^{−2}], r → ∞. Let w_1, …, w_N be the zeros of w ↦ P_N(rw) in uniformly random order, dγ_r(x) = (r²/π)e^{−r²|x|²}dA(x) (a probability measure), S(w) = ∫∏_j|x − w_j|²dγ_r(x), U^ν(x) = ∫log|x − y|dν(y). Constants C and symbols O(·), o(1) may depend on α, h and the auxiliary parameters, but not on r.
+
+**(9.1) Density.** (w_1,…,w_N) has the density p(w) = A∏_{i≠j}|w_i − w_j|·S(w)^{−(N+1)} on ℂ^N, A = π^{−N}r^{−N(N+1)}∏_{k=0}^N k!.
+*Proof.* The coefficients a_k = ζ_k r^k/√(k!) have the joint density ∏_k(k!/(πr^{2k}))exp(−Σ|a_k|²k!/r^{2k}). As ∫x^k x̄^l dγ_r = δ_{kl}k!/r^{2k}, the exponent is −|a_N|²S(w). The map (a_N, w) ↦ (a_k) is N! to 1 with Jacobian |a_N|^{2N}∏_{i<j}|w_i − w_j|². Integrate over a_N: ∫|a|^{2N}e^{−|a|²S}dA(a) = πN!/S^{N+1}. ∎
+By Stirling's formula log A = r⁴m_β + O(r² log r), m_β = ½β² log β − ¾β².
+
+For a measure ν ≥ 0 of mass β with compact support let s(ν) = sup_x(U^ν(x) − q(x)) and I_β(ν) = 2βs(ν) − ∬log|x−y|dν(x)dν(y). If ν = μ^β, scaling gives s(ν) = ½β log β + β sup(U^μ − q), hence I_β(ν) = β²I(μ) + ½β² log β and
+ I_β(ν) − m_β = β²(I(μ) − min I). (9.2)
+
+**(9.3) Lower bound.** Let u ∈ 𝒰, L(u) > c. For every α ≥ α(u,h), liminf_{r→∞}r^{−4}log P{n̄_N > cr²} ≥ −ℰ(u).
+
+*Proof.* Replace u by q − (q−u)∗χ_ε with small ε. This function is in 𝒰, ℰ does not increase (convexity), and L changes by |∫(h∗χ_ε − h)dν_u| → 0. So we may assume that ν_u has a bounded density m_u. Let u = q off D_R, α ≥ 2, √α > max(R,ρ) + 1. Let ν = 1_{D_√β}ν_u; its mass is β (divergence theorem), and U^ν − s(ν) = u on D_√β, = q_β off D_√β (as in Step 3 of Lemma 2). Let X_1, …, X_N be independent with density ϱ = m_u1_{D_√β}/β, 𝖯 their law on ℂ^N, δ > 0, and
+ 𝒢 = { |r^{−2}Σh(X_j) − ∫h dν| ≤ δ and log S(X) ≤ 2r²(s(ν) + δ) }.
+*Claim: 𝖯(𝒢) → 1.* The first condition follows from Chebyshev's inequality (the mean is ∫h dν). For the second, s(ν) ≥ U^ν(0) ≥ −C. Choose T ≥ 2√(α+1) with (α+1)log(2|x|) − ½|x|² ≤ −¼|x|² + s(ν) for |x| ≥ T. Then r^{−2}Σlog|x − X_j| − q(x) ≤ −¼|x|² + s(ν) for |x| ≥ T. Let κ ∈ (0,1) be so small that ∫log⁺(κ/|x−y|)dν(y) ≤ ½πκ² sup m_u ≤ δ/4 for all x, and ℓ_κ(t) = log max(t,κ). The functions x ↦ ℓ_κ(|x − y|) are bounded for |x| ≤ T, |y| ≤ √β, and Lipschitz with constant 1/κ. Chebyshev's inequality at the points of a fixed finite net of D̄_T gives sup_{|x|≤T}|r^{−2}Σℓ_κ(|x − X_j|) − ∫ℓ_κ(|x−y|)dν(y)| ≤ δ/4 with 𝖯-probability → 1. Then for |x| ≤ T, r^{−2}Σlog|x − X_j| ≤ U^ν(x) + δ/2 ≤ s(ν) + q(x) + δ/2. Hence S(X) ≤ (r²/π)e^{2r²(s(ν)+δ/2)}(πT² + ∫e^{−r²|x|²/2}dA) ≤ e^{2r²(s(ν)+δ)} for large r.
+By Jensen's inequality P{w ∈ 𝒢} ≥ ∫_𝒢 p/∏ϱ(X_j) d𝖯 ≥ 𝖯(𝒢)exp( 𝖯(𝒢)^{−1}∫_𝒢 log(p/∏ϱ(X_j)) d𝖯 ). Here ∏ϱ(X_j) ≤ C^N; log S ≤ 2r²(s(ν)+δ) on 𝒢; and since log|X_i − X_j| ≤ log(2√β),
+ ∫_𝒢Σ_{i≠j}log|X_i − X_j|d𝖯 ≥ N(N−1)β^{−2}∬log|x−y|dνdν − N² log(2√β)·𝖯(𝒢^c).
+So r^{−4}log P{w ∈ 𝒢} ≥ m_β + ∬log|x−y|dνdν − 2β(s(ν)+δ) − o(1) = −(I_β(ν) − m_β) − 2βδ − o(1) ≥ −ℰ(u) − 2βδ − o(1), by (9.2) and Lemma 2(ii) with β in place of α. If w ∈ 𝒢, then n̄_N ≥ (L(u) − δ)r² > cr² for small δ. Let r → ∞, then δ → 0. ∎
+
+**(9.4) Upper bound.** Let 0 < ε < ¼, M < ∞, δ > 0, c ∈ ℝ. For all large r,
+ P{n̄_N ≥ cr²} ≤ e^{−Mr⁴} + exp( −r⁴(K_β(c − δ) − 3εβ² − δ) ).
+
+*Proof. Step 1 (few far zeros).* There is T = T(ε,M,α) such that P{#{j : |w_j| > T} ≥ εN} ≤ e^{−Mr⁴} for large r. Let G(y) = y^N P_N(r/y)√(N!)/r^N = Σ_{l=0}^N b_l y^l, b_l = ζ_{N−l}β_l, β_l² = r^{−2l}N!/(N−l)!. Then β_l² ≤ β^l, and β_l² ≥ (β/2)^l ≥ 1 for l ≤ N/2. The points 1/w_j are the zeros of G. With probability ≥ 1 − 2e^{−r⁶} we have |ζ_k| ≤ r³2^{k/2} for all k, and then G_* := max_{|y|≤1}|G| ≤ e^{Cr²}, C = C(α). Suppose that G has at least m = ⌈εN⌉ zeros in |y| < 1/T, T ≥ 2. Divide G by the Blaschke product B of m of them: |G| ≤ G_*|B| ≤ G_*(4/T)^m on |y| = 1/T. By Cauchy's inequality |b_l| ≤ T^l(4/T)^mG_*. For l ≤ m/2 this gives |ζ_{N−l}| ≤ θ := 4^mT^{−m/2}e^{Cr²}. If θ < 1, these independent events have together probability ≤ θ^{2(⌊m/2⌋+1)} ≤ θ^m = exp(−m²(½log T − log 4) + Cr²m). As εαr² ≤ m ≤ N, this is ≤ e^{−2Mr⁴} if T is large.
+We take T ≥ 2√(α+1), T ≥ ρ + 1.
+
+*Step 2 (integration).* S(w) ≥ ∏_j|x − w_j|²e^{−r²|x|²} for every x: for a polynomial Q of degree ≤ N the reproducing kernel of the polynomials in L²(γ_r) gives |Q(x)|² ≤ Σ_{k≤N}(r²|x|²)^k/k!·∫|Q|²dγ_r. So log S ≥ 2σ_∞, σ_∞(w) := sup_x(Σ_jlog|x − w_j| − r²q(x)). Also, by Jensen's inequality and ∫log|x − w|dγ_r(x) = ∫max(log|x|, log|w|)dγ_r(x) ≥ log max(|w|, c_0/r) (c_0 > 0 absolute), S ≥ ∏_j max(|w_j|, c_0/r)². Use the first bound for S^{−(N−1)} and the second for S^{−2}. As ∫_ℂ max(|w|,c_0/r)^{−4}dA = 2πr²/c_0², for every Borel set 𝒜 ⊂ ℂ^N
+ P{w ∈ 𝒜} ≤ A(2πr²/c_0²)^N sup_𝒜 e^Φ, Φ(w) = Σ_{i≠j}log|w_i − w_j| − 2(N−1)σ_∞(w).
+
+*Step 3 (comparison with I_β).* Let w have distinct entries, let m ≤ εN of the points satisfy |w_i| > T, and number them so that |w_1| ≥ … ≥ |w_m| > T ≥ |w_j| for j > m. Put σ = sup_x(Σ_{j>m}log|x − w_j| − r²q(x)). By the maximum principle in {|x| > √β} (compare with r²q_β, which has the logarithmic growth N ≥ N − m) the supremum is the supremum over |x| ≤ √β. For such x and i ≤ m, |x − w_i| ≥ |w_i|/2. So σ_∞ ≥ σ + Σ_{i≤m}log(|w_i|/2). For i ≤ m and j > i, |w_i − w_j| ≤ 2|w_i|. Therefore
+ Φ ≤ Σ_{i≠j; i,j>m}log|w_i − w_j| + Σ_{i≤m}2(N−i)log(2|w_i|) − 2(N−1)σ − 2(N−1)Σ_{i≤m}log(|w_i|/2)
+ ≤ Σ_{i≠j; i,j>m}log|w_i − w_j| − 2(N−1)σ − m(m−1)log T + 4mN log 2.
+Let λ_{a,t} be the uniform probability measure on the circle |y − a| = t, η = r^{−4}, and ν̂ = r^{−2}Σ_{j>m}λ_{w_j,η} + r^{−2}mλ_{0,T} (mass β). Circular means of log|x − ·| are ≥ its value at the centre, the energy of λ_{a,η} is log η, and ∫log|x−y|dλ_{0,T}(y) = max(log|x|, log T). Hence
+ r⁴∬log|x−y|dν̂dν̂ ≥ Σ_{i≠j; i,j>m}log|w_i − w_j| − N log(1/η) + 2m(N−m)log T + m² log T.
+Again the supremum in s(ν̂) is attained on |x| ≤ √β, where Σ_{j>m}∫log|x−y|dλ_{w_j,η}(y) is the mean of Σ_{j>m}log|x' − w_j| ≤ σ + r²q(x') over |x' − x| = η; so r²s(ν̂) ≤ σ + m log T + O(r²η). Together
+ r⁴I_β(ν̂) ≤ 2Nσ − Σ_{i≠j; i,j>m}log|w_i − w_j| + m² log T + O(r² log r).
+Since σ ≤ N log(2T) = O(r²) and m log T = O(r²), we get Φ ≤ −r⁴I_β(ν̂) + 4εN² log 2 + O(r² log r).
+If n̄_N ≥ cr², then ∫h dν̂ − (1/π)∫h dA ≥ c − βω_h(η) ≥ c − δ for large r (points outside D_ρ and the circle |y| = T do not matter). By (9.2), I_β(ν̂) ≥ m_β + K_β(c − δ). With Step 2, 4 log 2 < 3 and log A = r⁴m_β + O(r² log r), the probability that n̄_N ≥ cr² and #{|w_j| > T} ≤ εN is at most exp(−r⁴(K_β(c − δ) − 3εβ²) + O(r² log r)). With Step 1 this proves (9.4). ∎
+
+**Use in Section 6.** Lower bound: choose u ∈ 𝒰 with L(u) ≥ c + 2η, ℰ(u) ≤ J_h(c + 2η) + η, M > ℰ(u), α ≥ max(α(u,h), α_1(M,η,h)). Then P{n̄(r,h) > cr²} ≥ P{n̄_N > (c+η)r²} − e^{−Mr⁴}, and (9.3) gives liminf ≥ −J_h(c + 2η) − η. Upper bound: let E = J_h(c) + 1. Lemma 4 holds for all values ≥ α_0(E,η,h) of its parameter, in particular for β ≥ α; so K_β(c − 2η) ≥ min(E, J_h(c − 3η)) = J_h(c − 3η). Use (9.4) with c − η, δ ≤ η in place of c, δ, and let r → ∞, then ε → 0, δ → 0. Then η → 0 as before.

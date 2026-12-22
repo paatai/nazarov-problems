@@ -72,22 +72,30 @@ def run(kappa, iters, superadd, Nr=9, tmax=1e9):
 
 
 def carleson_only():
-    """Explicit family without (ii).  K blocks; in each block a chain Q_0 > Q_1 > ... > Q_N in S, |Q_{j+1}| = |Q_j|/4,
-    constant average, rho_{Q_j} = 4^{N-j}; the other 3/4 of the mass of every cube goes to a first cube of the next block
-    (measure 1/4, average 3 times larger).  v sits at the ends of the chains: v(Q_j) = |Q_j|/(u_{Q_j} rho_{Q_j}).
-    Carleson sum per block = (N+1)4^-N u(R) (up to the mass 4^-N lost at the chain ends), int H^2 v per block >= (N+1)^2 4^-N u(R)."""
-    print('N   K=4^N/(N+1)   Carleson constant   testing constant')
-    for N in range(1, 11):
-        # masses by exact recursion: start[k] = u-mass of the first cubes of block k
+    """Explicit family without (ii), computed exactly.  K blocks.  First cube of a block: Q_0, |Q_0| = 1, average 1 (normalised).
+    Chain Q_0 > Q_1 > ... > Q_N in S, |Q_j| = 4^-j, average 1, rho_{Q_j} = 4^{N-j}.  Every Q_j contains one first cube of the
+    next block: measure |Q_j|/4, average 3 (so S is 1/2-sparse and the mass is conserved for j < N).
+    v: mass e = (8/9) 4^-N on Q_N outside S.  Then v(Q_j) <= 4^-N = |Q_j|/(u_{Q_j} rho_{Q_j}) for every cube of S.
+    a, b, c = v(Q_0), int H v, int H^2 v, d = Carleson sum of the first cube of a block, by recursion from the last block."""
+    print(' N        K   max_Q u_Q v_Q rho_Q   Carleson const. (sup over all Q in S)   testing const.   testing/(N+1)   superadd. defect')
+    for N in range(1, 12):
         K = max(1, int(4 ** N / (N + 1)))
-        m, car, tes, sprev = 1.0, 0.0, 0.0, 0.0
-        lam = 1.0
-        for k in range(min(K, 200000)):
-            car += m * (N + 1) * 4.0 ** (-N)
-            # partial sum at the end of the chain >= (N+1) lam (previous blocks ignored); v-mass = 4^-N |Q_0| / lam
-            tes += ((N + 1)) ** 2 * m * 4.0 ** (-N)
-            m *= 1 - 4.0 ** (-(N + 1))
-        print('%2d  %8d   %.4f   %.4f' % (N, K, car, tes))
+        e = 8 / 9 * 4.0 ** (-N)
+        a = b = c = d = 0.0
+        jj = np.arange(N + 1)
+        mu = 4.0 ** (-jj) / 4
+        s = jj + 1.0
+        S0, S1, S2 = mu.sum(), (s * mu).sum(), (s ** 2 * mu).sum()
+        worst = dmax = 0.0
+        for k in range(K):
+            vj = e + np.cumsum((mu * a / 3)[::-1])[::-1]
+            worst = max(worst, vj.max() * 4.0 ** N)
+            dj = ((N - jj + 1) * 4.0 ** (-(N - jj)) + 3 * np.cumsum(mu[::-1])[::-1] * 4.0 ** jj * d)
+            dmax = max(dmax, dj.max())
+            a, b, c, d = (e + S0 * a / 3, (N + 1) * e + S1 * a / 3 + S0 * b,
+                          (N + 1) ** 2 * e + S2 * a / 3 + 2 * S1 * b + 3 * S0 * c, dj[0])
+        print('%2d  %7d   %.6f             %.4f                          %10.4f       %.4f       %.3g'
+              % (N, K, worst, dmax, c, c / (N + 1), 0.75 * 4.0 ** N))
 
 
 if __name__ == '__main__':

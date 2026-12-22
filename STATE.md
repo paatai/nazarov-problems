@@ -8,7 +8,7 @@ Where things are: log in PROGRESS.md, section "Third run"; second literature swe
 (rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
 and `AUDIT.md` once both checks have passed.
 
-Snapshot 2026-12-21 22:32 PT (237 problems: 61 solved here (47 solved, 14 disproved), 82 partial, 54 solved in the literature, 40 open):
+Snapshot 2026-12-21 22:23 PT (237 problems: 61 solved here (47 solved, 14 disproved), 82 partial, 54 solved in the literature, 40 open):
 - Recorded in this run, solved here: N180, N023 (solved), N181 (disproved), N188 (disproved for the condition of the source). Their papers are being written (`paper/bounded-not-h1`, `paper/smooth-backward-nonuniqueness`, `paper/centered-lerner-inequality`,
   `paper/correlation-dimension-nonhomogeneous`). Second parts (`constructor_A2.md`) of N181, N023, N188 passed the hostile audit and wait for the blind reconstruction.
 - Recorded in this run, solved in the literature after two independent checks: N032, N040, N015, N016, N206, N212, N097 (negative answer), N098 (negative answer). Also N038 (exponent; status UNCLEAR) and N213 (false for p < 2; status partial).

@@ -30,7 +30,8 @@ def cubes(P, n):
 def setup(X, Y, kern, n):
     lo, s = cubes(np.vstack([X, Y]), n); e = 1e-9
     Sx = ((X[None] >= lo[:, None]-e) & (X[None] <= lo[:, None]+s[:, None]+e)).all(2); Sy = ((Y[None] >= lo[:, None]-e) & (Y[None] <= lo[:, None]+s[:, None]+e)).all(2)
-    c = lo+s/2; dx = 1/(s+np.linalg.norm(X[None]-c[:, None], axis=2)+1e-300)**(2*n)*(~Sx); dy = 1/(s+np.linalg.norm(Y[None]-c[:, None], axis=2)+1e-300)**(2*n)*(~Sy)
+    c = lo+s/2; rx = s+np.linalg.norm(X[None]-c[:, None], axis=2); ry = s+np.linalg.norm(Y[None]-c[:, None], axis=2)
+    dx = np.where(Sx, 0, 1/np.where(Sx, 1, rx)**(2*n)); dy = np.where(Sy, 0, 1/np.where(Sy, 1, ry)**(2*n))
     return [jnp.array(a, dtype=jnp.float64) for a in (Sx, Sy, dx, dy, kern(X, Y))]
 
 def ratio_fn(data, use_A2, p):

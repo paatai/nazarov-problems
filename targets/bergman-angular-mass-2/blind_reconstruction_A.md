@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A — target `bergman-angular-mass-2` (problem N062)
 
 Level 1: written from `blind_statements_A.md` and published literature only; no other file of the repository was opened.
-Started 21:45 PT, 21 December 2026.
+Started 21:45 PT, finished 22:30 PT, 21 December 2026.
 
 ## Verdict table
 
@@ -259,7 +259,7 @@ Below the threshold the share converges to a positive number, at the threshold (
 | 1, 0, 1/8 | 0.125 | 0.0705 | 0.0331 | 0.0259 | 0.0217 | 0.0190 |
 | 2, 0, 1/3 (above threshold) | 0.333 | 0.156 | 0.0552 | 0.0325 | 0.0193 | 0.0115 |
 
-For p = 1, β = 0 the values level off (slowly for small ε, as expected from the tail N^{−2ε/π}); above the threshold they decay like a power of N.
+For p = 1, β = 0 the values level off for ε = π/2 and ε = π/4 (for ε = π/8 the expected approach to the limit, of order N^{−2ε/π} = N^{−1/4}, is too slow for a conclusion from these degrees alone); above the threshold they decay like a power of N.
 
 **Many scales** (`multiscale_test.py`, p = 1, β = 0): f_r(z^m) for m ≤ 4096; z·exp(bΣ_{k<K}z^{2^k}) with K ≤ 10 and |b| ≤ 3, where the mass sits at depth up to 1−|z| ≈ 2^{−12}; F(0)^α − F^α with F the Herglotz transform of Cantor-type measures. The share, minimized over all rotations of the sector,
 stayed ≥ 0.16 for ε = π/4 and ≥ 0.056 for ε = π/8 (equidistribution would give 0.25 and 0.125). No sign of a counterexample.
@@ -292,4 +292,4 @@ stayed ≥ 0.16 for ε = π/4 and ≥ 0.056 for ε = π/8 (equidistribution woul
 
 ## 9. Files
 
-`code_blind_A/`: `threshold_test.py`, `extremal_search.py`, `multiscale_test.py`, `lemma_checks.py` and their outputs `output_*.txt`. Python 3 with numpy and scipy, one process, a few minutes in total.
+`code_blind_A/`: `threshold_test.py`, `extremal_search.py`, `multiscale_test.py`, `lemma_checks.py` and their outputs `output_*.txt`. One process at low priority, about 15 minutes in total.

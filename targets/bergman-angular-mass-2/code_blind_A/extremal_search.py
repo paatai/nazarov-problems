@@ -70,20 +70,18 @@ def make_obj(g, p, eps, s, scale):
 
 
 def taylor_fr(N, eps, r):
-    """Taylor coefficients 1..N of f_r = 1-((1+rz)/(1-rz))^alpha (sign so that Sigma_eps is the avoided sector)."""
+    """Taylor coefficients 1..N of f_r = 1-((1+rz)/(1-rz))^alpha (its image lies in the complement of 1+closure(Sigma_eps))."""
     al = 2 - 2 * eps / np.pi
     nth = 1 << 14
-    rho = 1.0
-    z = rho * np.exp(2j * np.pi * np.arange(nth) / nth)
+    z = np.exp(2j * np.pi * np.arange(nth) / nth)
     f = 1 - ((1 + r * z) / (1 - r * z)) ** al
     c = np.fft.fft(f) / nth
     return c[1:N + 1]
 
 
-def search(N, p, beta, eps, starts, seed=0):
-    rng = np.random.default_rng(seed)
+def search(N, p, beta, eps, starts):
     g = Grid(N, beta, max(24, int(0.6 * N) + 16), max(128, 8 * N))
-    scale = np.arange(1, N + 1) ** (0.5 * 0)
+    scale = np.ones(N)          # optional rescaling of the coefficients (not used)
     best, abest = np.inf, None
     for a0 in starts:
         a = np.zeros(N, complex)

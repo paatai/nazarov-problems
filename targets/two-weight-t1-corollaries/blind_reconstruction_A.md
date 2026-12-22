@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): three corollaries of a two-weight testing theorem and two negative remarks
 
-Version 1, December 21, 2026, 22:30 PT. Input: the statements file `blind_statements_A.md` only, plus the statement (not the proof, not the other sections) of Theorem 3.1 of arXiv:2612.32079v1. All proofs below are my own.
+Version 2 (final), December 21, 2026, about 22:30 PT. Input: the statements file `blind_statements_A.md` only, plus the statement (not the proof, not the other sections) of Theorem 3.1 of arXiv:2612.32079v1. All proofs below are complete and my own; the literature on the claims was consulted only after they were written (Section 10).
 
 ## 0. Verdicts
 
@@ -10,17 +10,28 @@ Version 1, December 21, 2026, 22:30 PT. Input: the statements file `blind_statem
 |---|---|---|---|
 | Theorem A | VALID | only the upper bound for N | The lower bound 𝒜_2 ≤ C·N is unconditional, for arbitrary measures with common atoms (Lemma 1). |
 | Theorem B | VALID | only the upper bound for N | The key estimate B_1 ≤ C(𝒯 + C_0𝒜_2) is unconditional and uses no lower bound on k or on its derivatives (Proposition 5). |
-| Theorem C | VALID | only the upper bound for N | The absorption is done for each fixed τ; ‖T_τ‖ < ∞ follows a priori from A_2 < ∞. |
-| Theorem D1 | VALID | nothing | Explicit example, N < ∞ and A = A* = A_2 = ∞. |
-| Theorem D2 | VALID | nothing | Explicit example; there A = A* = ∞ can be seen directly, for all M and d. |
+| Theorem C | VALID | only the upper bound for N | The absorption is done for each fixed τ; ‖T_τ‖ < ∞ follows a priori from A_2 < ∞ (Lemma 7). |
+| Theorem D1 | VALID | nothing | Explicit example with N < ∞ and A = A* = A_2 = ∞. |
+| Theorem D2 | VALID | nothing | Explicit example; A = A* = ∞ is visible directly. One kernel and one pair of measures serve all M and d (Section 7, last remark). |
 
-No correction of the statements is needed. Two small remarks are in Section 9.
+No correction of the statements is needed. Remarks on the statements are in Section 9, the literature is in Section 10.
+
+**Dependence on (H).** (H) enters only through inequality (2.4). If (H) is withdrawn, Lemma 1, Propositions 5 and 8, D1 and D2 remain, and the upper bounds in A, B, C are lost.
+
+**Route.**
+
+- *Uniformity in τ:* each of the two cut-offs satisfies the scale invariant derivative bounds by itself, so k_τ ∈ 𝒦(C·C_0) for all a < b, also for b < 4a. Hence (H) applies to every component of k_τ with one constant (Lemma 0).
+- *𝒜_2 ≤ C N:* small separated balls; then a Whitney-type covering of {x ≠ y} in Q_0×Q_0, whose series converges; for the tail the test functions y ↦ k_i(c_Q,y), i = 1,…,m (Lemma 1).
+- *B:* split the affine function at the dyadic distances from its zero. Blocks near the diagonal are handled by indicator tests, all other blocks by Hardy inequalities whose constants are exactly A and A*.
+- *C:* polynomials → constants on small subcubes → indicators, halo estimate for doubling measures, and absorption for each fixed τ.
+- *D1:* pairs of unit cubes at distance R_j in the direction θ_0, where |k| ≤ C R_j^{−n−1}; masses of size R_j^{n+1/2}.
+- *D2:* blocks with the kernel λ^{−M}sin(λx_1)sin(λy_1); tests on polynomials see only the fraction λ^{−1/2} of the norm.
 
 ## 1. Check of the quotation (H)
 
-I compared the quotation with the statement of Theorem 3.1 in the arXiv source of 2612.32079v1. The hypotheses on the kernel (real, measurable, supported on a ≤ |x−y| ≤ b, size, first differences in both variables, approximation with the bound C_0 s^{n+1}R^{−2n−1} for R = dist(y,J) ≥ C_0 s, and the same for κ(y,x)), the definitions of T*, B_T, B_{T*}, the conclusion and the independence of a, b agree with the source.
+I compared the quotation with the statement of Theorem 3.1 in the arXiv source of 2612.32079v1. The following agree with the source: the hypotheses on the kernel (real, measurable, supported on a ≤ |x−y| ≤ b; size; first differences in both variables; approximation with the bound C_0s^{n+1}R^{−2n−1} for R = dist(y,J) ≥ C_0s and q(x_0) = κ(x_0,y); the same for κ(y,x)), the definitions of T*, B_T, B_{T*}, the conclusion with C(n,C_0), and the independence of a, b (in the source: "of a, b, t and the choice of coordinate systems").
 
-**Limitation.** In the source the approximating functions and the test functions are taken from a space denoted 𝒫(J), 𝒫(Q), and the constant is called 𝒜_2; both symbols are defined outside the statement of the theorem. My instructions allow me to read the statement only. Hence I did **not** check that for "d = n, t ≡ 0" the space 𝒫(Q) is the space of all real polynomials of total degree ≤ n, nor that 𝒜_2 there is the quantity of Section 1 of the statements file. I use (H) exactly as quoted in the statements file.
+**Limitation.** In the source the approximating functions and the test functions are taken from a space denoted 𝒫(J), 𝒫(Q), and the constant is called 𝒜_2. Both symbols are defined outside the statement of the theorem. My instructions allow me to read the statement only. Hence I did **not** check that for "d = n, t ≡ 0" the space 𝒫(Q) is the space of all real polynomials of total degree ≤ n, nor that 𝒜_2 there is the quantity of Section 1 of the statements file. This should be checked by a reader who may open the other sections of the source. I use (H) exactly as quoted in the statements file.
 
 ## 2. Conventions and preliminary facts
 
@@ -49,15 +60,15 @@ Indeed, for bounded g, h with bounded supports Fubini gives ∫(T_τ^t)^i g · h
 
 and every component κ = (k_τ)_i satisfies the kernel hypotheses of (H) with a constant C_2 = C(n,χ)max(1,C_0) in the place of C_0.
 
-*Proof.* The function z ↦ χ(|z|) is C^∞ on R^n, and its derivatives of order j ≥ 1 are bounded and supported in {1 ≤ |z| ≤ 2}. Rescaling, |D^j[χ(|z|/a)]| ≤ C a^{−j}1_{a≤|z|≤2a} ≤ C|z|^{−j}. The function z ↦ χ(1/|z|) (= 1 at z = 0) is equal to 1 for |z| ≤ 1/2 and to 0 for |z| ≥ 1, is C^∞, and its derivatives of order j ≥ 1 are supported in {1/2 ≤ |z| ≤ 1}; rescaling, |D^j[χ(b/|z|)]| ≤ C b^{−j}1_{b/2≤|z|≤b} ≤ C|z|^{−j}. Each factor satisfies the scale invariant bound by itself, so by Leibniz the product φ_τ(z) = χ(|z|/a)χ(b/|z|) satisfies |D^jφ_τ(z)| ≤ C|z|^{−j}, also when b < 4a and the two transition shells overlap. Leibniz once more for φ_τ(x−y)k(x,y) gives (2.3). The kernel k_τ vanishes for |x−y| ≤ a and for |x−y| ≥ b; it is therefore continuous on R^n×R^n, C^{n+1} in each variable, and supported in a ≤ |x−y| ≤ b.
+*Proof.* The function z ↦ χ(|z|) is C^∞ on R^n, and its derivatives of order j ≥ 1 are bounded and supported in {1 ≤ |z| ≤ 2}. Rescaling, |D^j[χ(|z|/a)]| ≤ C a^{−j}1_{a≤|z|≤2a} ≤ C|z|^{−j}. The function z ↦ χ(1/|z|) (= 1 at z = 0) is equal to 1 for |z| ≤ 1/2 and to 0 for |z| ≥ 1, is C^∞, and its derivatives of order j ≥ 1 are bounded and supported in {1/2 ≤ |z| ≤ 1}; rescaling, |D^j[χ(b/|z|)]| ≤ C b^{−j}1_{b/2≤|z|≤b} ≤ C|z|^{−j}. Each factor satisfies the scale invariant bound by itself, so by Leibniz the product φ_τ(z) = χ(|z|/a)χ(b/|z|) satisfies |D^jφ_τ(z)| ≤ C|z|^{−j}, also when b < 4a and the two transition shells overlap. Leibniz once more for φ_τ(x−y)k(x,y) gives (2.3). The kernel k_τ vanishes for |x−y| ≤ a and for |x−y| ≥ b; it is therefore continuous on R^n×R^n, C^{n+1} in each variable, and supported in a ≤ |x−y| ≤ b.
 
-Hypotheses of (H) for κ. Size: (2.3) with j = 0. First differences: if |x−x'| ≤ |x−y|/2, the segment [x,x'] has distance ≥ |x−y|/2 from y, and the mean value theorem with (2.3), j = 1, gives |κ(x,y)−κ(x',y)| ≤ C2^{n+1}C_0|x−x'||x−y|^{−n−1}. Approximation: let J be a cube of side s, x_0 ∈ J, R = dist(y,J) > 0, and let q be the Taylor polynomial of order n of κ(·,y) at x_0. It is real, of total degree ≤ n, q(x_0) = κ(x_0,y). For x ∈ J the segment [x_0,x] lies in J, so it has distance ≥ R from y, and Taylor's formula with (2.3), j = n+1, gives |κ(x,y)−q(x)| ≤ C C_0(√n s)^{n+1}R^{−2n−1}. The second variable is identical, because (2.3) is symmetric. The hypotheses of (H) become weaker when the constant grows, so one constant C_2 ≥ 1 serves everywhere. ∎
+Hypotheses of (H) for κ. Size: (2.3) with j = 0. First differences: if |x−x'| ≤ |x−y|/2, the segment [x,x'] has distance ≥ |x−y|/2 from y, and the mean value theorem with (2.3), j = 1, gives |κ(x,y)−κ(x',y)| ≤ C2^{n+1}C_0|x−x'||x−y|^{−n−1}. Approximation: let J be a cube of side s, x_0 ∈ J, R = dist(y,J) > 0, and let q be the Taylor polynomial of order n of κ(·,y) at x_0. It is real, of total degree ≤ n, and q(x_0) = κ(x_0,y). For x ∈ J the segment [x_0,x] lies in J, so it has distance ≥ R from y, and Taylor's formula with (2.3), j = n+1, gives |κ(x,y)−q(x)| ≤ C C_0(√n s)^{n+1}R^{−2n−1}. The second variable is identical, because (2.3) is symmetric. The hypotheses of (H) become weaker when the constant grows, so one constant C_2 ≥ 1 serves everywhere. ∎
 
 **Consequence (U).** Assume (H). For all k ∈ 𝒦(C_0), all σ, w and every τ
 
 (2.4) N_τ ≤ C_U(𝒜_2 + B_{n,τ} + B^t_{n,τ}), C_U = C_U(n,m,C_0,χ).
 
-*Proof.* Assume the right side is finite. Apply (H) to κ = (k_τ)_i. Pointwise |T^i_τ(p1_Q)| ≤ |T_τ(p1_Q)| and |(T^t_τ)^i(p1_Q)| ≤ |T^t_τ(p1_Q)|, so B_T ≤ B_{n,τ} and B_{T*} ≤ B^t_{n,τ}. Hence ‖T^i_τ‖ ≤ C(n,C_2)(𝒜_2+B_{n,τ}+B^t_{n,τ}), and N_τ ≤ (Σ_i‖T_τ^i‖²)^{1/2} ≤ √m max_i‖T^i_τ‖. ∎
+*Proof.* Assume the right side is finite. Apply (H) to κ = (k_τ)_i; this is allowed by Lemma 0, and positive locally finite Borel measures on R^n are Radon measures. Pointwise |T^i_τ(p1_Q)| ≤ |T_τ(p1_Q)| and |(T^t_τ)^i(p1_Q)| ≤ |T^t_τ(p1_Q)|, so B_T ≤ B_{n,τ} and B_{T*} ≤ B^t_{n,τ}. Hence ‖T^i_τ‖ ≤ C(n,C_2)(𝒜_2+B_{n,τ}+B^t_{n,τ}), and N_τ ≤ (Σ_i‖T_τ^i‖²)^{1/2} ≤ √m max_i‖T^i_τ‖. ∎
 
 (U) needs neither non-degeneracy nor doubling. (H) is used below only through (U).
 
@@ -105,7 +116,7 @@ while ‖Σ_iT^i_τf_i‖_{L²(w)} ≤ NΣ_i‖f_i‖_{L²(σ)} ≤ √m N(∫_{
 
 w(Q)∫_{R^n∖Q}(ℓ+|y−c|)^{−2n}dσ(y) ≤ w(Q)∫_{|y−c|≥Kℓ}|y−c|^{−2n}dσ(y) + ℓ^{−2n}(w×σ)(Q×(Q_0∖Q)) ≤ C N²(1+(2K)^{2n}).
 
-So A ≤ C N². The same applied to k^t with σ and w interchanged, together with (2.1), gives A* ≤ C m N². ∎
+So A ≤ C N². Steps 0–4 use only the norm inequality for the operator with kernel k_τ. Applied to (k^t; w, σ) with the norm bound √mN from (2.1), they give A* ≤ C m N². ∎
 
 *Comments.* (i) Only the size and the first derivatives of k are used. (ii) The direction of the vector k(x,y) may rotate with x−y (for example k(x,y) = e^{i log|x−y|}|x−y|^{−1}, m = 2, n = 1); this is why adjacent sets are treated by the Whitney-type covering of Step 2 and not by a sign argument. (iii) Common atoms cause no difficulty: only pairs x ≠ y occur in (3.1) and in A, A*. The series in Step 2 converges because the number of boxes of scale 2^{−i} near the diagonal is ≈ 2^{in}, while each box contributes 2^{−2in}.
 
@@ -169,7 +180,7 @@ So B_1 ≤ C(𝒯+C_0𝒜_2), and by transposition B_1^t ≤ C(𝒯^t+C_0𝒜_2)
 
 (4.3) ‖T_τ(p1_{I_j})‖_{L²(w)} ≤ 2^{−j−1}Gσ(I_j)^{1/2} + 2^{−j−1}Gσ(I_j)^{1/2} = 2^{−j}Gσ(I_j)^{1/2} ≤ 2G‖p1_{I_j}‖_{L²(σ)},
 
-because p > 2^{−j−1} on J_j. (Within one block the affine function is comparable to a constant, so the layer-cake decomposition loses only a constant. For the whole of p1_I it would lose a logarithm.)
+because p > 2^{−j−1} on J_j.
 
 *Points x > c.* Let x ∈ J_k. If y ∈ J_j with |j−k| ≥ 2, then y ∈ Z(x): for j ≥ k+2, y−c ≤ 2^{−k−2} < (x−c)/2; for j ≤ k−2, y−c > 2^{−j−1} ≥ 2^{1−k} ≥ 2(x−c). Hence
 
@@ -180,6 +191,8 @@ The second and the third term have L²(w|_{(c,∞)})-norms ≤ √50 C_0𝒜_2�
 Σ_k∫_{J_k}(Σ_{|j−k|≤1}|T_τ(p1_{I_j})|)²dw ≤ 3Σ_jΣ_{k:|k−j|≤1}∫_{J_k}|T_τ(p1_{I_j})|²dw ≤ 3Σ_j‖T_τ(p1_{I_j})‖²_{L²(w)} ≤ 12G²‖p1_I‖²_{L²(σ)}.
 
 *Points x < c:* mirror image. *The point x = c* (it may be an atom of w): |T_τ(p1_I)(c)| ≤ C_0∫_{y≠c}|p|1_I|c−y|^{−1}dσ(y), and Lemma 3(a) with X = {c}, Y = (−∞,c), and its mirror image give w({c})|T_τ(p1_I)(c)|² ≤ 200C_0²(A+A*)‖p1_I‖²_{L²(σ)}. Add the three parts. The transposed statement follows by applying the result to k^t with σ, w interchanged. ∎
+
+*Why the dyadic decomposition is needed.* The normalization is ‖p1_I‖_{L²(σ)}, not sup_I|p|·σ(I)^{1/2}. If σ is concentrated near the zero of p, the first quantity is much smaller. The direct layer-cake formula for the whole of p1_I gives only the bound ∫_0^∞σ({y ∈ I : |p(y)| > t})^{1/2}dt, which is not controlled by ‖p1_I‖_{L²(σ)}: if ∫p²dσ is the same on M consecutive blocks, the first number is ≈ M and the second ≈ M^{1/2}. Within one block p is comparable to a constant and nothing is lost; the interaction of different blocks is exactly a Hardy inequality, and its constants are the one-tailed constants A and A*.
 
 **Proof of Theorem B.** For n = 1, (2.4) and Proposition 5 give, for every τ, N_τ ≤ C_U(𝒜_2+B_1+B_1^t) ≤ C(𝒜_2+𝒯+𝒯^t) with C = C(m,C_0,χ). (This direction holds for every k ∈ 𝒦(C_0), degenerate or not.) The converse is Lemma 1 and (2.2); this is the only place where |k(x,y)| ≥ c_0|x−y|^{−1} is used. No lower bound for a derivative of k occurs. **Theorem B is proved (conditional on (H)).** ∎
 
@@ -192,9 +205,11 @@ The second and the third term have L²(w|_{(c,∞)})-norms ≤ √50 C_0𝒜_2�
 (c) sup_Q|p|² ≤ C σ(Q)^{−1}∫_Qp²dσ for every real polynomial p of degree ≤ n;
 (d) 𝒜_2 ≤ C A_2^{1/2}.
 
+The same holds for w in (a)–(c).
+
 *Proof.* Note 0 < σ(Q) < ∞ for all Q, since σ ≠ 0. (a) Q* = Q+(3/2)ℓ(Q)e_1 is disjoint from Q, Q* ⊂ 4Q and Q ⊂ 4Q*. So σ(Q*) ≥ C_d^{−2}σ(Q), σ(4Q) ≥ σ(Q)+σ(Q*) ≥ (1+C_d^{−2})σ(Q). Iterate.
 
-(b) Let Q = [0,1]^n (rescaling) and S_t = {x ∈ Q : x_1 ≥ 1−t}. The strip S_{2^{−i}} is the union of the 2^{i(n−1)} closed dyadic cubes P of side 2^{−i} that touch the face x_1 = 1. Let P' be the closed cube of side 2^{−i−2} whose centre has first coordinate 1−(3/4)2^{−i} and the other coordinates of the centre of P. Then P ⊂ 8P', so σ(P') ≥ C_d^{−3}σ(P); the cubes P' are disjoint and lie in S_{2^{−i}}∖S_{2^{−i−1}}. Summing over P, σ(S_{2^{−i}}∖S_{2^{−i−1}}) ≥ C_d^{−3}σ(S_{2^{−i}}), so σ(S_{2^{−i}}) ≤ (1−C_d^{−3})^iσ(Q) ≤ 2^{−θi}σ(Q) with θ = min(1,−log_2(1−C_d^{−3})). If 2^{−i−1} < δ/2 ≤ 2^{−i}, then i ≥ 1 and σ(S_{δ/2}) ≤ 2^{−θi}σ(Q) ≤ δ^θσ(Q). The set Q∖(1−δ)Q is covered by 2n such strips.
+(b) Let Q = [0,1]^n (rescaling) and S_t = {x ∈ Q : x_1 ≥ 1−t}. The strip S_{2^{−i}} is the union of the 2^{i(n−1)} closed dyadic cubes P of side 2^{−i} that touch the face x_1 = 1. Let P' be the closed cube of side 2^{−i−2} whose centre has first coordinate 1−(3/4)2^{−i} and the other coordinates of the centre of P. Then P ⊂ 8P', so σ(P') ≥ C_d^{−3}σ(P); the cubes P' are disjoint and lie in S_{2^{−i}}∖S_{2^{−i−1}}. Summing over P, σ(S_{2^{−i}}∖S_{2^{−i−1}}) ≥ C_d^{−3}σ(S_{2^{−i}}), so σ(S_{2^{−i}}) ≤ (1−C_d^{−3})^iσ(Q) ≤ 2^{−θi}σ(Q) with θ = min(1,−log_2(1−C_d^{−3})). If 2^{−i−1} < δ/2 ≤ 2^{−i}, then i ≥ 1, 2^{−i} < δ, and σ(S_{δ/2}) ≤ 2^{−θi}σ(Q) ≤ δ^θσ(Q). The set Q∖(1−δ)Q is covered by 2n such strips, one for each face.
 
 (c) Let M_p = sup_Q|p| = |p(x_0)|, x_0 ∈ Q, ℓ = ℓ(Q). By Markov's inequality in each coordinate direction |∂_ip| ≤ 2n²ℓ^{−1}M_p on Q, so |p| ≥ M_p/2 on a cube P ⊂ Q of side ℓ/(4n³) that contains x_0. Since Q ⊂ 2^{j_0}P for 2^{j_0} ≥ 8n³, σ(P) ≥ C_d^{−j_0}σ(Q) and ∫_Qp²dσ ≥ (M_p²/4)C_d^{−j_0}σ(Q).
 
@@ -203,7 +218,7 @@ w(Q)∫_{R^n∖Q}(ℓ(Q)+|y−c_Q|)^{−2n}dσ ≤ Σ_{j≥0}8^{2n}(4^{j+1}ℓ(Q
 
 **Lemma 7 (a priori finiteness).** If k ∈ 𝒦(C_0) and A_2 < ∞, then N_τ ≤ C(n)C_0(b/a)^nA_2^{1/2} < ∞ for every τ = (a,b). (Any measures.)
 
-*Proof.* Let P_i be the half-open cubes of the grid of side b. For x ∈ P_i, |T_τf(x)| ≤ C_0a^{−n}∫_{3P_i}|f|dσ ≤ C_0a^{−n}σ(3P_i)^{1/2}‖f1_{3P_i}‖_{L²(σ)}. So ‖T_τf‖²_{L²(w)} ≤ C_0²a^{−2n}Σ_iw(P_i)σ(3P_i)‖f1_{3P_i}‖² ≤ C_0²a^{−2n}(3b)^{2n}A_2·3^n‖f‖²_{L²(σ)}. ∎
+*Proof.* Let P_i be the half-open cubes of a grid of side b, and let P_i^+ be the union of P_i and its 3^n−1 neighbours in the grid. Each point lies in 3^n of the sets P_i^+. If x ∈ P_i and k_τ(x,y) ≠ 0, then |x−y| < b, so y ∈ P_i^+. Hence for x ∈ P_i, |T_τf(x)| ≤ C_0a^{−n}∫_{P_i^+}|f|dσ ≤ C_0a^{−n}σ(P_i^+)^{1/2}‖f1_{P_i^+}‖_{L²(σ)}, and ‖T_τf‖²_{L²(w)} ≤ C_0²a^{−2n}Σ_iw(P_i)σ(P_i^+)‖f1_{P_i^+}‖² ≤ C_0²a^{−2n}(3b)^{2n}A_2·3^n‖f‖²_{L²(σ)}. ∎
 
 **Proposition 8 (unconditional).** Let σ, w be doubling with constant C_d, k ∈ 𝒦(C_0), A_2 < ∞. For every η ∈ (0,1) there is C_η = C(η,n,m,C_0,C_d) such that for every τ
 
@@ -227,9 +242,11 @@ With (5.1), B_{n,τ} ≤ C2^{sn/2}(𝒯+C_δA_2^{1/2}+Cδ^{θ/2}N_τ) + C2^{−s
 
 N_τ ≤ C_U(C A_2^{1/2} + C_η(𝒯+𝒯^t+2A_2^{1/2}) + 2ηN_τ).
 
-Take η = 1/(4C_U) (we may assume C_U ≥ 1). By Lemma 7, N_τ is a finite number, so the last term can be subtracted: N_τ ≤ C(A_2^{1/2}+𝒯+𝒯^t) with C independent of τ. Take the supremum over τ. No lower bound for k is used.
+Take η = 1/(4C_U) (we may assume C_U ≥ 1). By Lemma 7, N_τ is a finite number, so the last term, which is ≤ N_τ/2, can be subtracted: N_τ ≤ C(A_2^{1/2}+𝒯+𝒯^t) with C independent of τ. Take the supremum over τ. The absorption is made for each τ separately; sup_τN_τ < ∞ is not assumed. No lower bound for k is used.
 
-*Lower bound for Stein elliptic k.* Let |k(x,x+re)| ≥ c_0r^{−n} for all x and r > 0. Let Q be a cube with centre c and side ℓ, K ≥ 4√n, Q' = Q+Kℓe, c' = c+Kℓe. For x ∈ Q, y ∈ Q', (3.2) gives |k(x,y)−k(c,c')| ≤ 2^{n+1}C_0√nℓ(Kℓ)^{−n−1} ≤ (c_0/2)(Kℓ)^{−n} if K ≥ 2^{n+2}√nC_0/c_0. Since |k(c,c')| ≥ c_0(Kℓ)^{−n}, the argument of Step 1 of Lemma 1 with F = Q', E = Q gives w(Q)σ(Q') ≤ 4c_0^{−2}N²(Kℓ)^{2n}. As Q ⊂ 4KQ', doubling gives σ(Q) ≤ C(K,C_d)σ(Q'). So σ(Q)w(Q) ≤ C N²|Q|², that is A_2^{1/2} ≤ C N. With (2.2) this proves the equivalence. **Theorem C is proved (conditional on (H)).** ∎
+*Lower bound for Stein elliptic k.* Let |k(x,x+re)| ≥ c_0r^{−n} for all x and r > 0. Let Q be a cube with centre c and side ℓ, K = max(4√n, 2^{n+2}√nC_0/c_0), Q' = Q+Kℓe, c' = c+Kℓe. For x ∈ Q, y ∈ Q', (3.2) gives |k(x,y)−k(c,c')| ≤ 2^{n+1}C_0√nℓ(Kℓ)^{−n−1} ≤ (c_0/2)(Kℓ)^{−n}. Since |k(c,c')| ≥ c_0(Kℓ)^{−n}, we have v·k(x,y) ≥ (c_0/2)(Kℓ)^{−n} on Q×Q' with the fixed unit vector v = k(c,c')/|k(c,c')|, and Kℓ/2 ≤ |x−y| ≤ 2Kℓ there. As in Step 1 of Lemma 1 (test with 1_{Q'}, τ = (Kℓ/4,4Kℓ)), w(Q)σ(Q') ≤ 4c_0^{−2}N²(Kℓ)^{2n}. As Q ⊂ 4KQ', doubling gives σ(Q) ≤ C(K,C_d)σ(Q'). So σ(Q)w(Q) ≤ C N²|Q|², that is A_2^{1/2} ≤ C N. With (2.2) this proves the equivalence. **Theorem C is proved (conditional on (H)).** ∎
+
+*Where doubling is used:* in the halo estimate Lemma 6(b), in the comparison of M_pσ(Q)^{1/2} with ‖p1_Q‖_{L²(σ)} (Lemma 6(c)), in A* + A ≤ C A_2, and in the last step of the lower bound.
 
 ## 6. Theorem D1
 
@@ -239,11 +256,11 @@ R_j = 4n·4^j, u_j = R_j^{n+1/2}, D_j = (4^ju_j)^{1/n}, j = 1,2,…,
 
 Q_j = z_j+[0,1]^n, Q'_j = z_j−R_jθ_0+[0,1]^n,
 
-where z_j = Z_je_1 and the numbers Z_j ↑ ∞ are chosen one after the other so large that the balls B(z_j,2R_j) (which contain Q_j and Q'_j) satisfy dist(B(z_j,2R_j),B(z_i,2R_i)) ≥ D_j for i < j. Let
+where z_j = Z_je_1 and the numbers Z_j are chosen one after the other so large that the balls B(z_j,2R_j) (which contain Q_j and Q'_j) satisfy dist(B(z_j,2R_j),B(z_i,2R_i)) ≥ D_j for i < j. Let
 
 w = Σ_ju_j1_{Q_j}dx, σ = Σ_ju_j1_{Q'_j}dx.
 
-Only finitely many of the cubes meet a given bounded set, so the densities are bounded on bounded sets.
+Since D_j → ∞, only finitely many of the cubes meet a given bounded set, so the densities are bounded on bounded sets.
 
 *Upper bound for N.* If |k| ≤ κ on Q_j×Q'_i, then by Cauchy–Schwarz, uniformly in τ (|k_τ| ≤ |k|),
 
@@ -285,27 +302,44 @@ and trivially |I| ≤ |R|sup_R|p|. A diagonal affine map takes R to [0,1]^n and 
 
 |I| ≤ C min(1,(λ_jr_1)^{−1})r_1^{1/2}(∫_Rp²dy)^{1/2} ≤ Cλ_j^{−1/2}(∫_{Q∩F_j}p²dy)^{1/2} = Cλ_j^{−1/2}u_j^{−1/2}(∫_{Q∩F_j}p²dσ)^{1/2}.
 
-Hence |T_τ(p1_Q)| ≤ Cλ_j^{−M−1/2}u_j^{1/2}‖p1_{Q∩F_j}‖_{L²(σ)} on E_j. The sets E_j are disjoint, w(E_j) ≤ u_j, and w lives on their union:
+(For short sides, r_1 ≤ 1/λ_j, the gain comes from the small volume of R, for long sides from the oscillation.) Hence |T_τ(p1_Q)| ≤ Cλ_j^{−M−1/2}u_j^{1/2}‖p1_{Q∩F_j}‖_{L²(σ)} on E_j. The sets E_j are disjoint, w(E_j) ≤ u_j, and w lives on their union:
 
 ‖T_τ(p1_Q)‖²_{L²(w)} ≤ C²Σ_jλ_j^{−2M−1}u_j²‖p1_{Q∩F_j}‖²_{L²(σ)} = C²Σ_j‖p1_{Q∩F_j}‖²_{L²(σ)} ≤ C²‖p1_Q‖²_{L²(σ)}.
 
 So B_d ≤ C(n,d,ψ,χ). The construction is symmetric in x and y (E_j and F_j change roles), so B_d^t ≤ C too. As 1 is a polynomial of degree 0, 𝒯 ≤ B_d and 𝒯^t ≤ B_d^t. **Theorem D2 is proved.** ∎
 
-*The parenthetical remark.* If M ≥ n+1, then |D_x^jk|+|D_y^jk| ≤ C ≤ C4^{2n+1}|x−y|^{−n−j} for 0 ≤ j ≤ n+1, so k ∈ 𝒦(C_0) for some C_0; if also d ≥ n and (H) is true, then (2.4) shows that 𝒜_2 < ∞ would imply N < ∞. So 𝒜_2 = ∞, as claimed. In fact this is visible without (H) and for all M, d: A ≥ w(E_j)∫_{F_j}(2h+|y−z_j|)^{−2n}dσ ≥ c(n)u_j² = c(n)λ_j^{2M+1} → ∞, and likewise for A*.
+*The parenthetical remark in the statement.* If M ≥ n+1, then |D_x^jk|+|D_y^jk| ≤ C ≤ C4^{2n+1}|x−y|^{−n−j} for 0 ≤ j ≤ n+1, so k ∈ 𝒦(C_0) for some C_0; if also d ≥ n and (H) is true, then (2.4) shows that 𝒜_2 < ∞ would imply N < ∞. So 𝒜_2 = ∞, as claimed. In fact this is visible without (H) and for all M, d: A ≥ w(E_j)∫_{F_j}(2h+|y−z_j|)^{−2n}dσ ≥ c(n)u_j² = c(n)λ_j^{2M+1} → ∞, and likewise for A*.
+
+*One example for all M and d.* The kernel and the measures above do not depend on d. If λ_j^{−M} is replaced by λ_j^{−j} and u_j by λ_j^{j+1/2}, the proof is unchanged (only the product of the coefficient and u_j enters, and it is again λ_j^{1/2}), all derivatives of k of all orders are bounded, B_d + B_d^t < ∞ for every d, and N = ∞.
 
 ## 8. Special and degenerate cases
 
 - σ = w = δ_0: N = 0, because k_τ(x,x) = 0; A = A* = 0, because the "holes" exclude y ∈ Q; all tests vanish. The classical constant A_2 is ∞ here, so "with holes" is essential for A and B.
 - σ = δ_0, w = δ_1 on R: N = |k(1,0)|, A = A* = 1 (small intervals around the atom), B_1 = 𝒯 = |k(1,0)|. Consistent with A and B.
 - w = 0 or σ = 0: all quantities are 0.
-- k(x,y) = |x−y|^{−n} (not bounded on L²(dx)) with σ = w = dx: 𝒜_2 < ∞, N = ∞, and 𝒯 = ∞ since T_τ1_Q ≈ log(ℓ(Q)/a) inside Q. Consistent.
-- A kernel supported on {x_1 > y_1}-type sectors is degenerate and Lemma 1 fails for it, as D1 shows; the upper bounds in A, B, C remain true for degenerate kernels.
+- k(x,y) = |x−y|^{−n} (not bounded on L²(dx)) with σ = w = dx: 𝒜_2 < ∞, N = ∞, and 𝒯 = ∞ since T_τ1_Q is ≥ c log(ℓ(Q)/a) on (1/2)Q for large b. Consistent.
+- n = 1, k(x,y) = 1/(x−y): Theorem B becomes the known characterization for the Hilbert transform (Section 10). Consistent.
+- Degenerate kernels: Lemma 1 fails for them, as D1 shows; the upper bounds in A, B, C remain true.
+
+**Numerical sanity checks (not used in any proof).** `code_blind_A/checks.py`, output in `code_blind_A/checks_output.txt`. (1) n = 1, random multi-scale measures with 14 common atoms and a hill climb on the weights, four kernels (a rotating one with m = 2, the Hilbert kernel, a positive one, and a non-degenerate one whose derivative vanishes on every second dyadic shell). The largest values found are 𝒜_2/N ≈ 2.3 (Lemma 1), B_1/(𝒯+𝒜_2) ≈ 0.7 (Proposition 5) and N/(𝒜_2+𝒯+𝒯^t) ≈ 0.45 (Theorem B). (2) D2 for n = 1, d = 3, with truncations that cut through the support: λ^{1/2} times the test ratio stays between 1.4 and 1.9 for λ = 2^4,…,2^{12}, while the norm ratio stays at 0.12.
 
 ## 9. Remarks on the statements
 
-1. In Theorems A and B the upper estimates N ≤ C(𝒜_2+B_n+B_n^t) and (n = 1) N ≤ C(𝒜_2+𝒯+𝒯^t) hold for every k ∈ 𝒦(C_0); non-degeneracy is needed only for 𝒜_2 ≤ C N.
-2. In D2 the equality 𝒜_2 = ∞ can be read off directly from the example, for all M ≥ 1 and d ≥ 0, without (H).
+1. In Theorems A and B the upper estimates N ≤ C(𝒜_2+B_n+B_n^t) and (n = 1) N ≤ C(𝒜_2+𝒯+𝒯^t) hold for every k ∈ 𝒦(C_0); non-degeneracy is needed only for 𝒜_2 ≤ C N. The statements are correct as they stand.
+2. Lemma 1 gives more than 𝒜_2 ≤ C N, namely the off-diagonal product bound (3.1).
+3. In D2 the equality 𝒜_2 = ∞ can be read off from the example for all M ≥ 1 and d ≥ 0, without (H); and one example serves all M and d.
+4. The definitions of 𝒫(Q) and 𝒜_2 in the source of (H) remain to be compared with the statements file (Section 1, Limitation).
 
 ## 10. Literature
 
-(To be completed in the next version.)
+I looked at the sources named below after the proofs were finished; the search was short and is not exhaustive. Of arXiv:1201.4319, 1301.4663 and 1312.0843 I read only the abstracts. I did not open any part of arXiv:2612.32079 except the statement of Theorem 3.1, so I cannot say whether that preprint contains some of these corollaries.
+
+**Theorem A.** The necessity of the one-tailed conditions with holes for measures with common atoms is known for vectors of kernels such that for each direction one fixed component is elliptic at all scales: Sawyer–Shen–Uriarte-Tuero, arXiv:1505.07816, Theorem 1(2), condition (2.9), for α = 0. Lemma 1 needs only |k(x,y)| ≥ c_0|x−y|^{−n}, so the direction of k may rotate with the scale. I did not find the full equivalence for general non-degenerate kernels in earlier work.
+
+**Theorem B.** Known for the Hilbert transform: Lacey–Sawyer–Shen–Uriarte-Tuero (arXiv:1201.4319), Lacey (arXiv:1301.4663), and Hytönen (arXiv:1312.0843, common atoms, conditions with holes). Known for kernels on the line that are elliptic **and** gradient elliptic: Sawyer–Shen–Uriarte-Tuero, "Energy counterexamples in two weight Calderón–Zygmund theory", Int. Math. Res. Not. 2021, no. 21, 16273 ff., Theorem 5; Theorem 4 there gives an elliptic kernel with flat pieces for which the energy condition is not necessary. I did not find the case without a lower bound on the derivative; it is new if (H) is correct. The reduction of polynomial tests to indicator tests on the line is known with the normalization sup_Q|p|·σ(Q)^{1/2}: Sawyer, arXiv:1907.10734, Lemma 2. The normalization ‖p1_Q‖_{L²(σ)} needed for (H) is stronger for non-doubling σ; Proposition 5 supplies it.
+
+**Theorem C.** *Caution.* The same statement, for C^∞ kernels and without (H), was published as Theorem 1(1)–(2) of Alexis–Sawyer–Uriarte-Tuero, J. Funct. Anal. 285 (2023), 110139 (arXiv:2111.06277v4). It was later **weakened by its authors**: see the corrigendum J. Funct. Anal. 287 (2024), no. 8, 110531, and arXiv v5 (February 2024). The comment of v5 says that a referee found an error in Lemma 4 of the previous version and that the conclusion of the main theorem is weakened; the abstract of v5 now assumes that T is of weak type (2,2). So Theorem C must not be quoted as known from that paper, and I did not find a later unconditional proof for general kernels. For the vector of Riesz transforms and doubling measures the result is attributed in v4 to Lacey–Wick (arXiv:1312.6163, Theorem 1.4) and Sawyer–Shen–Uriarte-Tuero (I did not check these two sources). The reduction used in Section 5 (polynomials → indicators with a small multiple of the norm, halo estimate, absorption for each truncation) is standard: Sawyer, arXiv:1907.10734, Theorem 3, Lemma 4, Proposition 5. The lower bound for Stein elliptic kernels is Lemma 10 of arXiv:2111.06277v4; its proof does not use Lemma 4 of that paper. Conclusion: conditional on (H), Theorem C restores the original statement. Since a published proof of the same statement has failed, an independent check of (H) is the decisive point.
+
+**Theorem D1.** The phenomenon is known for singular measures: Sawyer–Shen–Uriarte-Tuero, arXiv:1310.4484, Remark 1 (σ and w on the x-axis of the plane, the second Riesz transform is then the zero operator). I did not find the version with locally bounded densities and arbitrary Lipschitz Ω with a zero. It is elementary.
+
+**Theorem D2.** Not found in the literature. It is elementary.

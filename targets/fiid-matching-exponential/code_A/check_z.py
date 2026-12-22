@@ -97,25 +97,26 @@ def run(name, n, E, nmono, delta, R, seed=0, verbose=True):
         adj[u].append(v); adj[v].append(u)
     d = len(adj[0])
     assert all(len(a) == d for a in adj) and n % 2 == 0
-    # random maximum matching via random weights, then remove nmono/2 edges
-    g = ig.Graph(n=n, edges=E)
+    # nmono unmatched points, pairwise far apart, and a random-looking perfect matching M of the remaining graph
     import networkx as nx
-    G = nx.Graph(); G.add_edges_from(E)
+    g = ig.Graph(n=n, edges=E)
     order = list(E); rnd.shuffle(order)
-    # greedy + augmentation: use networkx blossom, unweighted, on a randomly relabelled graph
+    U = [rnd.randrange(n)]
+    while len(U) < nmono:          # farthest-point choice
+        ds = np.array(g.distances(source=U)).min(axis=0)
+        far = np.flatnonzero(ds == ds.max())
+        U.append(int(rnd.choice(list(far))))
+    sep = min(g.distances(source=[u], target=[v])[0][0] for u in U for v in U if u != v)
     perm = list(range(n)); rnd.shuffle(perm)
-    H = nx.Graph(); H.add_nodes_from(range(n)); H.add_edges_from((perm[u], perm[v]) for u, v in order)
     inv = [0] * n
     for i, p in enumerate(perm):
         inv[p] = i
+    Us = set(U)
+    H = nx.Graph(); H.add_nodes_from(perm[v] for v in range(n) if v not in Us)
+    H.add_edges_from((perm[u], perm[v]) for u, v in order if u not in Us and v not in Us)
     MM = nx.max_weight_matching(H, maxcardinality=True)
     M = set(tuple(sorted((inv[u], inv[v]))) for u, v in MM)
-    assert len(M) == n // 2
-    rem = rnd.sample(sorted(M), nmono // 2)
-    # make the two endpoints of removed edges monomers
-    for e in rem:
-        M.discard(e)
-    U = [v for e in rem for v in e]
+    assert 2 * len(M) == n - nmono, "G - U has no perfect matching"
     dist = [-1] * n
     dq = collections.deque(U)
     for u in U:
@@ -146,7 +147,7 @@ def run(name, n, E, nmono, delta, R, seed=0, verbose=True):
         s[e[0]] += z[e]; s[e[1]] += z[e]
     err = max(abs(x - 1) for x in s)
     minz = min(z.values())
-    res = dict(name=name, n=n, d=d, mono=len(U), delta=delta, R=R, oddgirth=len(odd_cycle(adj, 0)) - 1,
+    res = dict(name=name, n=n, d=d, mono=len(U), separation=sep, delta=delta, R=R, oddgirth=len(odd_cycle(adj, 0)) - 1,
                max_eta=maxeta, one_over_R=1 / R, eta_on_U=etaU, vertex_sum_error=err, min_z=minz)
     if minz >= 0:
         cap = [z[e] for e in E]
@@ -177,16 +178,19 @@ def run(name, n, E, nmono, delta, R, seed=0, verbose=True):
 
 
 if __name__ == "__main__":
-    mode = sys.argv[1] if len(sys.argv) > 1 else "all"
-    if mode in ("all", "small"):
-        for (nm, (n, E), mono, dl, R) in [
-            ("BS12_k8_m255", bs12(8, 255), 2, 0.5, 6),
-            ("BS12_k8_m255", bs12(8, 255), 4, 0.6, 6),
-            ("BS12_k10_m341", bs12(10, 341), 2, 0.5, 8),
-            ("tri_30x30", triangular(30, 30), 2, 0.4, 12),
-            ("tri_40x40", triangular(40, 40), 2, 0.3, 18),
-            ("lamp_k7", lamplighter(7), 2, 0.5, 6),
-            ("CONTROL_Zline_600", zline(600), 2, 0.2, 60),
-            ("CONTROL_Zline_600", zline(600), 2, 0.2, 150),
-        ]:
-            run(nm, n, E, mono, dl, R)
+    mode = sys.argv[1] if len(sys.argv) > 1 else "small"
+    small = [
+        ("BS(1,2) quotient k=8 m=255", lambda: bs12(8, 255), 2, 0.5, 6),
+        ("BS(1,2) quotient k=8 m=255", lambda: bs12(8, 255), 4, 0.6, 6),
+        ("BS(1,2) quotient k=10 m=341", lambda: bs12(10, 341), 2, 0.5, 8),
+        ("BS(1,2) quotient k=10 m=341", lambda: bs12(10, 341), 4, 0.5, 8),
+        ("triangular torus 30x30", lambda: triangular(30, 30), 2, 0.4, 12),
+        ("triangular torus 40x40", lambda: triangular(40, 40), 4, 0.3, 18),
+        ("lamplighter quotient k=8", lambda: lamplighter(8), 2, 0.8, 9),
+        ("CONTROL cycle 600, +-1,+-2", lambda: zline(600), 2, 0.2, 60),
+        ("CONTROL cycle 600, +-1,+-2", lambda: zline(600), 2, 0.2, 150),
+    ]
+    big = [("BS(1,2) quotient k=12 m=1365", lambda: bs12(12, 1365), 2, 0.4, 10)]
+    for nm, f, mono, dl, R in (small if mode == "small" else big):
+        n, E = f()
+        run(nm, n, E, mono, dl, R)

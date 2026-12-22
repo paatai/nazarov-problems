@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A — target `rademacher-exponent-2` (problem N080)
 
 Audited file: `constructor_A.md`, md5 b81f2aac68deb6edf0e0061ea90be83b (checked). Monday 21 December 2026, Pacific time.
-Also read: `blind_statements_A.md`, the sheet, `paper/rademacher-exponent/main.tex`, block N080 of `catalog/recheck/sweep2_C1.md`. Sources opened: Nazarov–Nishry–Sodin, arXiv:1301.0529 (TeX and PDF, all appendices) and the journal version, Algebra i Analiz 25 (2013), no. 3, pp. 150, 169–173; Nazarov 1993 (Russian original, Chapter 3); Nazarov's 1995 preprint on lacunary series; Rudelson–Vershynin 2013. No `blind_reconstruction_*` or `code_blind_*` file was opened.
+Also read: `constructor_A2.md` (addendum of 22:00 PT: status of the sources and one heuristic remark; correct, no effect on the claims), `blind_statements_A.md`, the sheet, `paper/rademacher-exponent/main.tex`, block N080 of `catalog/recheck/sweep2_C1.md`. Sources opened: Nazarov–Nishry–Sodin, arXiv:1301.0529 (TeX and PDF, all appendices) and the journal version, Algebra i Analiz 25 (2013), no. 3, pp. 150, 169–173; Nazarov 1993 (Russian original, Chapter 3); Nazarov's 1995 preprint on lacunary series; Rudelson–Vershynin 2013. No `blind_reconstruction_*` or `code_blind_*` file was opened.
 
 ## 1. Verdicts
 
@@ -77,7 +77,7 @@ One process, `nice -n 10`; code and logs in `code_audit_A/`.
 | two distant progressions | 0.92 | 0.92 | 0.88 | 0.78 | 0.69 |
 | Sidon set | 0.85 | 0.71 | 0.66 | 0.65 | 0.64 |
 
-  The starts include functions with one or two large coefficients and binomial coefficients; the sets found are sublevel sets {|f| small} concentrated on few sign patterns. No growth is seen; the values decrease. (For ν = 2^{−4}, 2^{−6}, 2^{−8} the first row reproduces the values 11.09, 21.01, 33.87 of the earlier paper.) A finite model cannot refute the theorem as the number of signs grows; the proof covers that.
+  The starts include functions with one or two large coefficients and binomial coefficients; the sets found are sublevel sets {|f| small} concentrated on few sign patterns. No growth is seen; the values decrease. (For ν = 2^{−4}, 2^{−6}, 2^{−8} the log ratios of the first row are 11.09, 21.01, 33.87, in agreement with the earlier paper, which has 11.10, 21.01, 33.87.) A finite model cannot refute the theorem as the number of signs grows; the proof covers that.
 - `check_dimension.py`: 318 sets; dim W_E ≤ 0.84·log(6/μ(E)), in line with Lemma 2.
 - `check_corollary3.py`: §6. `check_spectrum_lemma.py`: §8.
 
@@ -91,12 +91,14 @@ One process, `nice -n 10`; code and logs in `code_audit_A/`.
 *Match.* The sheet asks: "Determine κ\*; at least, prove the inequality with some exponent κ < 6." κ\* is defined as an infimum. Theorem 1 gives every κ > 2, the example excludes every κ < 2. Fully answered. The source asks no further explicit question; what it leaves open implicitly is (i) whether the exponent 2 itself is admissible (see §8), (ii) what happens "if one is ready to discard an event of small probability". Nothing is claimed on (ii); note that the extremal example lives on an event of probability 2^{−2N−1}, so it says nothing about (ii).
 
 *Is an exponent below 6 in print?* I found none.
-- Citing works (27 in one index, 7 in another, all titles read; full texts searched for the exponent in 15 of them). They quote (Cp)^{6p} or log⁶: Nazarov–Nishry–Sodin arXiv:1507.02340 (Lemma 1), Do–Nguyen–Vu arXiv:1507.04994, Do arXiv:1905.02101, Li–Wang–Yao–Ye arXiv:2012.07453, a 2026 preprint arXiv:2610.11324 (Theorem 3.4), and Angst–Mansanarez–Pham–Poly arXiv:2612.30202 of 18 December 2026 (Theorem A.1, Corollary A.2: again log⁶ and (Cp)^{6p}).
+- Citing works (27 in one index, 7 in another, all titles read; full texts of 14 of them searched for the exponent). Those that need a rate quote (Cp)^{6p} or log⁶: Nazarov–Nishry–Sodin arXiv:1507.02340 (Lemma 1), Do–Nguyen–Vu arXiv:1507.04994, Do arXiv:1905.02101, Li–Wang–Yao–Ye arXiv:2012.07453, a 2026 preprint arXiv:2610.11324 (Theorem 3.4), and Angst–Mansanarez–Pham–Poly arXiv:2612.30202 of 18 December 2026 (Theorem A.1, Corollary A.2: again log⁶ and (Cp)^{6p}).
 - Nishry's thesis, arXiv:1310.7542, Section 5: "(probably) not the best possible".
 - Nazarov's 1995 preprint (reference [12] of the source; read in full in an archived copy) proves for Hadamard lacunary series the bound with log^{10} and says: "The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs E." It uses full progressions; no relation supported on part of a progression appears there or in the 1993 paper. This is worth a line on the sheet as an older form of the same question.
 - arXiv and web searches (Rademacher Fourier series; log-integrability; random Fourier series and small balls; effective Zygmund theorem for lacunary series; Turán–Nazarov inequality with random signs): nothing relevant.
 
 *Not trivial:* the exponents 6, 4, 3 needed all n+1 shifts; the new point is the relation supported on a pattern together with the count of patterns.
+
+*Consequences for the project's earlier text (sheet, "Our progress", and the earlier paper), to be updated together with the answer.* Theorem 1 contains the inequality with exponent exactly 3, because y²max{1,log y} ≤ 1.5y³ for y ≥ log 2. Proposition 8 gives the doubling lemma asked for in the earlier paper (label prob:DL), D(ν) ≤ exp(A_0log²(2/ν))·D(min{(1+η/2)ν, 9/10}): in Case S one has j ≤ 2log₂(1/x), so every step costs at most e^{O(L²)}, and D is non-increasing with D ≥ 1. The heuristic there that steps at a single scale cannot give a power below 3 is refuted. If Theorem S of §8 is confirmed, it also answers the questions of that paper on the exponent exactly 2, on twisted product sets with the power 2, and (by its Proposition prop:worstequiv) on the worst-rotation Turán lemma in the power-2 form; the bilinear forms stay open.
 
 ## 8. Strengthening found during the audit: the exponent 2 is attained (my own addition, NOT audited)
 

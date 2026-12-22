@@ -3,7 +3,8 @@
    Law of the zeros: |Delta(z)|^2 * S^{-(N+1)},  S = sum_k |B_k|^2,  B_k = b_k sqrt(k!/N!),  prod(w-z_j)=sum b_k w^k.
    Exact identity (scaling w -> t w):   G(t) := d log P(E_t)/d log t = 2(N+1) E[ sum k|B_k|^2/S | E_t ] - N(N+1).
    Constraint is trivial in this space (a count of |z_j|<t); no winding numbers, no lemma of the audited proof.
-   usage: zmc m mode N seed burn meas t_1 t_2 ... (warm start from node to node) ; prints t, G(t), standard error (batch means) */
+   usage: zmc m mode N seed burn meas burnF measF t_1 t_2 ... t_n  (warm start from node to node; burnF, measF for the last node);
+   prints t, G(t), standard error (20 batch means) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -53,10 +54,10 @@ static void aberth(void){ /* all zeros of B from scratch */
       C w=f/d,s=0;for(int i=0;i<N;i++)if(i!=j)s+=1/(z-(zr[i]+I*zi[i]));C c=w/(1-w*s);double ac=cabs(c);if(ac>1)c/=ac;z-=c;zr[j]=creal(z);zi[j]=cimag(z);if(ac>mx)mx=ac;}
     if(mx<1e-12)break;}}
 int main(int ac,char**av){
-  int m=atoi(av[1]),mode=atoi(av[2]);N=atoi(av[3]);seedit(strtoull(av[4],0,10));int burn=atoi(av[5]),meas=atoi(av[6]);int nt=ac-7;
+  int m=atoi(av[1]),mode=atoi(av[2]);N=atoi(av[3]);seedit(strtoull(av[4],0,10));int burn=atoi(av[5]),meas=atoi(av[6]);int burnF=atoi(av[7]),measF=atoi(av[8]);int nt=ac-9;
   zr=malloc(8*(N+2));zi=malloc(8*(N+2));Br=malloc(8*(N+2));Bi=malloc(8*(N+2));Cr=malloc(8*(N+2));Ci=malloc(8*(N+2));Nr=malloc(8*(N+2));Ni=malloc(8*(N+2));sq=malloc(8*(N+2));isq=malloc(8*(N+2));gk=malloc(8*(N+2));
   sq[0]=0;isq[0]=0;for(int k=1;k<=N;k++){sq[k]=sqrt(k);isq[k]=1/sqrt(k);}
-  double t=atof(av[7]);
+  double t=atof(av[9]);
   /* initial configuration from the prior, rescaled so that the constraint holds at the first node */
   for(int k=0;k<=N;k++){Br[k]=G01();Bi[k]=G01();}
   aberth();newton(2);
@@ -65,7 +66,7 @@ int main(int ac,char**av){
    if(f!=1){double p=1;for(int j=0;j<N;j++){zr[j]*=f;zi[j]*=f;}for(int k=N;k>=0;k--){Br[k]*=p;Bi[k]*=p;p*=f;}}
    free(r);}
   double tcur=t;long prop=0,accs=0,jprop=0,jacc=0;
-  for(int in=0;in<nt;in++){t=atof(av[7+in]);
+  for(int in=0;in<nt;in++){t=atof(av[9+in]);if(in==nt-1){burn=burnF;meas=measF;}
     if(t!=tcur){double f=t/tcur,p=1;for(int j=0;j<N;j++){zr[j]*=f;zi[j]*=f;}for(int k=N;k>=0;k--){Br[k]*=p;Bi[k]*=p;p*=f;}tcur=t;}
     S=0;for(int k=0;k<=N;k++)S+=Br[k]*Br[k]+Bi[k]*Bi[k];
     {double f=1/sqrt(S/(N+1));for(int k=0;k<=N;k++){Br[k]*=f;Bi[k]*=f;}S=N+1;}

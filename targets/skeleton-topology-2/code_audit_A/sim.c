@@ -18,9 +18,11 @@
 #include <complex.h>
 #include <stdint.h>
 typedef double complex cd;
+#ifndef J
 #define J 32
 #define MC 48
 #define RHO 1.2
+#endif
 #ifndef RG
 #define RG 16            /* lattice centres with |w| <= RG+1.2 */
 #endif
@@ -61,15 +63,16 @@ static cd fw(cd z) {
   return s;
 }
 static cd (*FW)(cd) = NULL;      /* other functions f(z) exp(-|z|^2/2) for deterministic tests (models.c) */
+static cd (*FL)(cd) = NULL;      /* or its complex logarithm; then every cell is normalised separately */
 static void build(void) {
   memset(have, 0, sizeof have);
   for (int a = -RG - 2; a <= RG + 2; a++) for (int b = -RG - 2; b <= RG + 2; b++) {
     if (a * a + b * b > RGV * RGV) continue;
-    cd w = a + I * b, v[MC];
+    cd w = a + I * b, v[MC]; double lref = FL ? creal(FL(w + 0.31 + 0.17 * I)) : 0;
     for (int m = 0; m < MC; m++) {
       double th = 2 * M_PI * m / MC; cd u = RHO * (cos(th) + I * sin(th));
       double im = cimag(u * conj(w));
-      v[m] = (FW ? FW(w + u) : fw(w + u)) * exp(RHO * RHO / 2) * (cos(im) - I * sin(im));
+      v[m] = (FL ? cexp(FL(w + u) - lref) : FW ? FW(w + u) : fw(w + u)) * exp(RHO * RHO / 2) * (cos(im) - I * sin(im));
     }
     double p = 1;
     for (int j = 0; j < J; j++) { cd s = 0; for (int m = 0; m < MC; m++) s += v[m] * tw[j][m]; co[a + RG + 2][b + RG + 2][j] = s / (MC * p); p *= RHO; }

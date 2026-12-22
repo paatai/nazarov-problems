@@ -1,0 +1,30 @@
+A  one-third trick: failures 0  largest l(Q*)/l(Q) = 5.99969 (< 6)
+B  log bump   int_1^S A(s)s^-3 ds = 0.730 <= 1 + (1/2) int_1^oo dt/Phi = 2.401 ;  max <s>^2/(|s^(1/2)|_A^2 |s|_Phi) = 3.735 (<= 4)
+B  irregular  int_1^S A(s)s^-3 ds = 0.568 <= 1 + (1/2) int_1^oo dt/Phi = 1.212 ;  max <s>^2/(|s^(1/2)|_A^2 |s|_Phi) = 3.424 (<= 4)
+C  Lemma 4.2, first term: largest (left side)/(right side with C = 4/eta sum 1/psi) = 0.107 (<= 1)
+D  (5.1), T = H + b, delta = 0.2: <TF,G>-<U_d F,G> = -0.046996+6.1e-18i,  double integral of K_delta = -0.047015   (<bF,G> = 0.107 cancels)
+D  (5.1), T = H + b, delta = 0.5: <TF,G>-<U_d F,G> = -0.014597+3.3e-18i,  double integral of K_delta = -0.014609   (<bF,G> = 0.107 cancels)
+E  Theorem 3(iii), n = 1: D <= 0.71 over lengths e^-50..e^50, while int |x|^-2 dv over e^-T<|x|<1 is [ 4.8  9.2 13.8 18.4] for T = 10, 10^2, 10^3, 10^4
+E  Theorem 3(ii): theta_k monotone on both sides: True ;  max a_k/theta_k / max(1, sup a) = 1.000 (<= 1);  sum theta_k/(C_0 sum a_k + 4) = 0.949 (<= 1)
+F  Z versus Z+1/2, N =   50: norm of 1/(x-y) = 3.1416 (limit pi), norm of 1/|x-y| = 9.90 (grows like 2 log N)
+F  Z versus Z+1/2, N =  200: norm of 1/(x-y) = 3.1416 (limit pi), norm of 1/|x-y| = 12.67 (grows like 2 log N)
+F  Z versus Z+1/2, N =  800: norm of 1/(x-y) = 3.1416 (limit pi), norm of 1/|x-y| = 15.44 (grows like 2 log N)
+G  Riesz products, a = 0.8: k, sup <mu><nu>, sup with both bumps, sup <mu>: [(0, 1.0, 1.0, 1.0), (1, 1.3234, 2.868, 1.8), (2, 1.3135, 4.569, 3.2), (3, 1.1543, 6.814, 5.7), (4, 1.0348, 9.376, 10.2), (5, 0.9685, 11.992, 18.4), (6, 0.9063, 14.406, 33.2), (7, 0.8445, 16.542, 59.7), (8, 0.7333, 17.668, 107.5)]
+G  Cantor measure / atoms in the gaps, masses (2/9)^k       , J =  6: norm of H = 1.98, Hilbert-Schmidt norm = 12.6
+G  Cantor measure / atoms in the gaps, masses (2/9)^k       , J =  8: norm of H = 2.08, Hilbert-Schmidt norm = 25.4
+G  Cantor measure / atoms in the gaps, masses (2/9)^k       , J = 10: norm of H = 2.16, Hilbert-Schmidt norm = 51.0
+G  Cantor measure / atoms in the gaps, masses (2/9)^k k^-2.6, J =  6: norm of H = 1.75, Hilbert-Schmidt norm = 2.6
+G  Cantor measure / atoms in the gaps, masses (2/9)^k k^-2.6, J =  8: norm of H = 1.75, Hilbert-Schmidt norm = 3.1
+G  Cantor measure / atoms in the gaps, masses (2/9)^k k^-2.6, J = 10: norm of H = 1.75, Hilbert-Schmidt norm = 3.9
+H   24 atoms: largest norm(H)/D^(1/2) found 1.540   (start -> end: lattice, dyadic chain, random) [(1.511, 1.54), (0.485, 0.886), (0.081, 0.419)]
+H   48 atoms: largest norm(H)/D^(1/2) found 1.577   (start -> end: lattice, dyadic chain, random) [(1.511, 1.577), (0.485, 0.845), (0.067, 0.329)]
+H   96 atoms: largest norm(H)/D^(1/2) found 1.533   (start -> end: lattice, dyadic chain, random) [(1.511, 1.533), (0.485, 0.76), (0.036, 0.271)]
+H  192 atoms: largest norm(H)/D^(1/2) found 1.537   (start -> end: lattice, dyadic chain, random) [(1.511, 1.537), (0.485, 0.731), (0.048, 0.172)]
+I  eta_k = k^-2.0: int |x|^-2 dnu = 1.64 (all T_mu bounded);  (sum_{k<=K} sqrt(eta_k))^2 = [  8.6  26.9  56.   95.8 146.2] for K = 10, 10^2, ..., 10^5 (lower bound for D up to a constant, for every admissible choice with sum 1/psi_i(2^j) <= 1)
+I     sup over k <= 5000: separated conditions 0.02 and 1.13, joint condition with the same psi 1.78 (at k = 10, 100, 1000: [0.18 0.3  0.81])
+I  eta_k = k^-1.5: int |x|^-2 dnu = 2.61 (all T_mu bounded);  (sum_{k<=K} sqrt(eta_k))^2 = [  14.1   85.1  363.1 1336.6 4581.9] for K = 10, 10^2, ..., 10^5 (lower bound for D up to a constant, for every admissible choice with sum 1/psi_i(2^j) <= 1)
+I     sup over k <= 5000: separated conditions 0.02 and 1.38, joint condition with the same psi 125.69 (at k = 10, 100, 1000: [ 0.53  2.93 25.58])
+
+real	1m47.196s
+user	0m20.846s
+sys	0m0.093s

@@ -1,12 +1,12 @@
 # Curated by Paata Ivanisvili
 # Sanity checks (not proofs) for the second check of arXiv:2612.32079v1 (Theorem 3.1 and Theorem 1.1).  One process.
 # 1. Lemma 2.1, Step 1:   sqrt(M(Q)) <= n^(n/2) * (local tests on Q) * l(Q)^n   for random atomic measures with common atoms, n = 1,2,3
-# 2. (3.13): for random (very non-doubling) tree measures   sum_{P in C_R, P in S} nu(P) <= 3 sigma(S);
-#    and the same sum over ALL non-regular cubes (which the Remark after Proposition 3.2 says is unbounded)
-# 3. (3.16): the summation by parts identity, random coefficients
-# 4. (3.10): the arithmetic  a_j^(n+1)/(U p_j^g p_{i+1}^(1-g))^(2n+1) = 2^(2n-h/2) p_j^n/p_i^(2n)
-# 5. (6.9): flatness: sup_A|q| + l(A) sup_A|grad q| <= C inf_A|q| when 10 sqrt(n) A misses the zeros of q and of its non-zero first derivatives
-# 6. (7.5) pointwise inequality with the normal vector; (8.3) comparison of m_t K_tau with k_tau, for random graphs with small slope
+# 2. (3.11): for random (very non-doubling) tree measures   sum_{P in C_R, P in S} nu(P) <= 3 sigma(S);
+#    and the same sum over ALL non-regular cubes (which the Remark after Proposition 3.2 (Remark 3.3) says is unbounded)
+# 3. (3.13): the summation by parts identity, random coefficients
+# 4. (3.8): the arithmetic  a_j^(n+1)/(U p_j^g p_{i+1}^(1-g))^(2n+1) = 2^(2n-h/2) p_j^n/p_i^(2n)
+# 5. (6.8): flatness: sup_A|q| + l(A) sup_A|grad q| <= C inf_A|q| when 10 sqrt(n) A misses the zeros of q and of its non-zero first derivatives
+# 6. the pointwise inequality with the normal vector before (7.3); (8.2) comparison of m_t K_tau with k_tau, for random graphs with small slope
 import numpy as np, itertools, sys
 rng = np.random.default_rng(20261222)
 
@@ -74,7 +74,7 @@ def check3():
                     par = max(i for i in range(j) if Rg[i]); rhs -= a[:j].sum()*(F[j]-F[par])
                 else: rhs += a[j]*(F[j]-F[R(j)])
             err = max(err, abs(lhs-rhs))
-    print('3. max error of the identity (3.16) = %.2e' % err)
+    print('3. max error of the identity (3.13) = %.2e' % err)
 
 def check4():
     e = 0
@@ -84,7 +84,7 @@ def check4():
             for i, j in ((0, 1), (2, 9), (5, 6), (0, 30)):
                 pj, pi, pi1 = 2.0**-j, 2.0**-i, 2.0**-(i+1); U = 2**(-h/2); aj = 2.0**-h*pj
                 e = max(e, abs(aj**(n+1)/(U*pj**g*pi1**(1-g))**(2*n+1)/(2**(2*n-h/2)*pj**n/pi**(2*n))-1))
-    print('4. relative error of the arithmetic in (3.10): %.1e' % e)
+    print('4. relative error of the arithmetic in (3.8): %.1e' % e)
 
 def check5():
     # n = d = 2, degree <= 2 and n = d = 3 replaced by degree 3 in 2 horizontal variables (d = 2, n = 3)
@@ -154,6 +154,6 @@ def check6():
             P = np.where(inside, (tx+ty)/r**(n+1), 0)
             bad = (diff > 1e-9*r**(-n)) & (P == 0); assert not bad.any()
             q = diff[P > 0]/P[P > 0]; w2 = max(w2, q.max() if len(q) else 0)
-        print('6. n=%d d=%d: (7.5) max relative violation %.2e (<= 0 up to rounding);  (8.3) max |difference|/P = %.2f' % (n, d, w1, w2))
+        print('6. n=%d d=%d: normal inequality: max relative violation %.2e (<= 0 up to rounding);  (8.2) max |difference|/P = %.2f' % (n, d, w1, w2))
 
 for f in (check1, check2, check3, check4, check5, check6): f(); sys.stdout.flush()

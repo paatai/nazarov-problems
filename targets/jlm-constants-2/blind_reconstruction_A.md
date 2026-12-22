@@ -168,7 +168,9 @@ So both one-sided limits exist and equal −(2/3)δ³. The two-sided probability
 
 log P{±(n(r) − r²) > δr^α} = −r⁴Z_{1±δr^{α−2}} + O(r^α log r).
 
-(Replacing N_± by R ± δr^α changes R²Z by O(R·ℓ(y)·|log p|) = O(r^{2α−2}) for α < 2, and by O(r²) for α = 2.) So the first correction to −(2/3)δ³r^{3α−2} has order r^{4α−4} for α near 2, with opposite signs for the two tails: Z_{1±ε} = (2/3)ε³ ∓ (1/3)ε⁴ + O(ε⁵).
+(Replacing N_±/R by 1 ± δr^{α−2} changes R²Z by O(Rℓ(y)|log p|), which is O(r^{2α−2}) for α < 2 and O(r²) for α = 2.) Expanding ψ at 1 gives Z_{1±ε} = (2/3)ε³ ∓ (1/3)ε⁴ + O(ε⁵). So for 4/3 < α < 2 there is a second-order term, of opposite sign for the two tails:
+
+log P{±(n(r) − r²) > δr^α} = −(2/3)δ³r^{3α−2} ± (1/3)δ⁴r^{4α−4} + O(r^{5α−6} + r^α log r).
 
 **(ii) Point probabilities, uniform version.** Let N = N(r) ≥ 0 be integers with |N − r²| ≤ C_0r² and |N − r²|/(r√(log r)) → ∞. Then log P{n(r) = N} = −(1+o(1))r⁴Z_{N/r²}, and the same holds for P(E_N).
 *Proof.* Let X = |N − R|. For p ∈ [0, C_0+1], ψ(p)/(p−1)² is between two positive constants. So Ry ≍ X²/R = O(X), m = O(X), R²Z_p ≥ cX³/R, and |J| ≤ CR(X²/R² + R^{−1}log r)^{1/2} + 1 = O(X). Propositions 3 and 4 give −log P = R²Z_p + O(X log r), and X log r = o(X³/R). ∎
@@ -178,8 +180,39 @@ In particular P{n(r) = ⌊r² + br^α⌋} = exp(−(2|b|³/3 + o(1))r^{3α−2})
 
 **(iv) Why 4/3 does not appear.** Both propositions involve only the m ≈ 2δr^α coefficients whose Taylor terms compete with the N-th one. An argument that pays O(log r) for each of about r² coefficients has error r² log r, which is o(r^{3α−2}) only for α > 4/3.
 
-<!-- NUMERICS -->
+## 8. Checks
+
+**Special and degenerate cases.**
+- p = 0 (hole): Z_0 = e²/4, the known hole constant (Nishry, arXiv:0903.4970v2). *Remark for the match:* the ICM survey prints 3e²/4 in Section 1.4.3. That is the value in version 1 of the same paper; version 2 (2016) corrects it to e²/4, in agreement with Theorem 2.
+- p = e: both descriptions of q give q = 0, and Z_e = Z_0 = e²/4, because ψ(e) = ψ(0) = 1.
+- p → ∞: Z_p = p²(2 log p − 1)/4. With p = γr^{α−2}, α > 2, this gives formally r⁴Z_p ~ (α/2 − 1)γ²r^{2α}log r, which is Krishnapur's overcrowding constant.
+- p → 1: Theorem 2 with 1 ± δ replaced by 1 ± δr^{α−2} reproduces Theorem 1, by (1.1). The exponent 3α − 2 is that of Nazarov, Sodin and Volberg.
+- δ = 1, α = 2: the hole {n(r) = 0} is not in {|n(r) − r²| > r²}. Including it would change nothing, because Z_2 = 0.4496 < Z_0 = 1.8473.
+- The statements are not trivial: the limits are finite and non-zero, and n(r) − r² has typical size r^{1/2}, much smaller than r^α.
+
+**Numerics** (folder `code_blind_A/`; the proofs do not depend on them).
+
+<!-- NUMTABLE -->
 
 ## 9. The question on the sheet, and the literature
 
-<!-- LITERATURE -->
+**Which α are answered.** Nazarov and Sodin (ICM 2010, Section 1.4.3) ask, for α ≤ 2 and δ > 0, whether lim r^{−φ(α)} log P{|n(r) − r²| > δr^α} exists, and for its value. Theorems 1 and 2 answer this completely for **1 < α ≤ 2**: the limit is −(2/3)δ³ for 1 < α < 2 and −Z_{1+δ} for α = 2. They give nothing for α ≤ 1.
+
+**What is in print** (read in the arXiv versions 1609.00084v2 and 1810.03268).
+
+| Range | Point probability | Tail version |
+|---|---|---|
+| α = 2 | Ghosh–Nishry, CPAM, Theorem 6 | in print inside the proof of that theorem, not as a stated theorem |
+| 4/3 < α < 2 | stated: CPAM (8.1); Constr. Approx., Theorem 5.2; no written proof in either place | not stated for the GEF |
+| 1 < α ≤ 4/3, lower bound for P | asserted without proof in both papers for all of (1,2) | Krishnapur 2006, Theorem 4: upper tail, with constant 1 instead of 2/3 |
+| 1 < α ≤ 4/3, upper bound for P | called "plausible" in both papers | not found |
+
+*Details.* (a) For α = 2, Section 4.4 of the CPAM paper bounds P{n(r) ≤ pr²}, p ∈ [0,1), by exp(−Z_pr⁴ + O(r² log² r)). It says that the bounds for {n(r) ≥ pr²}, p > 1, "are obtained in a similar way" and leaves the details to the reader. With the lower bound of its Section 6 for the point probability, this is the tail version. I did not find the formula for L(2,δ) stated as an answer to the question.
+(b) For 4/3 < α < 2, both papers only announce the point asymptotics ("Our methods allow us to also consider …", "Using the results of [32], together with the approach of [40] it is possible to establish …"). The tail statement in the Constr. Approx. paper (Theorem 6.1) concerns finite β-Ginibre ensembles, not the GEF.
+(c) For 1 < α ≤ 4/3, the CPAM paper writes "It is plausible the result (8.1) holds in the whole range b ∈ (1,2)", and the Constr. Approx. paper says the same. Nazarov, Sodin and Volberg (2008) have the exponent only, with r^{±ε} losses. I went through the titles of the works citing the two Ghosh–Nishry papers (25 and 32 entries in OpenAlex, December 2026) and opened those on charge fluctuations of zeros or plasmas. None proves the sharp upper bound in this range. Nishry and Yakir (2025) still quote [Ghosh–Nishry] for α ∈ (4/3,2) only.
+
+**Literature verdict.** For 1 < α ≤ 4/3 Theorem 1 appears to be new: the sharp upper bound for P, hence the existence and the value of the limit. For 4/3 < α < 2 the constant is in print for point probabilities, without a written proof; the tail version follows from the same kind of argument but is not stated. For α = 2 the result is in print in substance. This rests on a search, not on a complete survey.
+
+## 10. Files
+
+`constants.py` (Z_p, minimum, sums S_r(N)); `bounds.py`, `squeeze_core.py`, `squeeze.py` (explicit bounds from Lemma 1, Lemma 2 and Rouché, for finite r); `props.py` (closed forms of Propositions 3 and 4 against the optimized bounds); `lemma2.py` (direct test of Lemma 2); `splitting.c`, `splitting_table.py`, `splitting.py` (rare-event Monte Carlo). Outputs: `out_*.txt`. Every script runs as a single process.

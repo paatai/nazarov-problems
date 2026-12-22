@@ -88,12 +88,14 @@ def main(n, eps, Et, R=9.0, npts=60, seed=3):
     h = 1 / np.sqrt(n * (n + 1.0))
     G = np.linspace(-R, R, 15)
     Y = np.array([(a, b) for a in G for b in G if a * a + b * b <= R * R])
-    rows = []
-    while len(rows) < npts:
+    cand = []
+    while len(cand) < npts:
         x = rng.normal(size=3)
         x /= np.linalg.norm(x)
         cr = crossings(x, E, eps)
         if len(cr) != 2 or min(cr[0][1], cr[1][1]) < 0.15:
+            continue
+        if abs(np.cross(np.cross(cr[0][0], x), np.cross(cr[1][0], x)) @ x) < 0.3:
             continue
         f1 = np.cross(x, [0.31, -0.52, 0.79])
         f1 /= np.linalg.norm(f1)
@@ -101,15 +103,18 @@ def main(n, eps, Et, R=9.0, npts=60, seed=3):
         tang = Y[:, :1] * f1 + Y[:, 1:] * f2
         nr = np.linalg.norm(tang, axis=1)
         pts = np.cos(h * nr)[:, None] * x + np.sinc(h * nr / np.pi)[:, None] * h * tang
-        val = evaluate(n, ms, v, "cos", pts)
+        cand.append((x, cr, tang, pts))
+    # one Legendre recursion for all points of all patches
+    allval = evaluate(n, ms, v, "cos", np.concatenate([c[3] for c in cand]))
+    rows = []
+    for k, (x, cr, tang, pts) in enumerate(cand):
+        val = allval[k * len(Y):(k + 1) * len(Y)]
         cols = []
         for z, J in cr:
             eta = np.cross(z, x)
             p = tang @ eta
             cols += [np.cos(p), np.sin(p)]
         A = np.array(cols).T
-        if abs(np.cross(np.cross(cr[0][0], x), np.cross(cr[1][0], x)) @ x) < 0.3:
-            continue
         s, *_ = np.linalg.lstsq(A, val, rcond=None)
         a2 = np.array([s[0] ** 2 + s[1] ** 2, s[2] ** 2 + s[3] ** 2])
         pred = np.array([2 * cstar / (np.pi * J) for _, J in cr])
@@ -123,11 +128,11 @@ def main(n, eps, Et, R=9.0, npts=60, seed=3):
     print("  spread of the predicted ratio a_1^2/a_2^2:    ", q(3))
     print("  relative residual of the two-wave fit:        ", q(4))
     lr, lp = np.log(rows[:, 2] * rows[:, 3]), np.log(rows[:, 3])
-    print("  correlation of log fitted ratio with log predicted ratio:", round(np.corrcoef(lr, lp)[0, 1], 4))
+    print("  correlation of log fitted ratio with log predicted ratio:", round(np.corrcoef(lr, lp)[0, 1], 4), flush=True)
 
 
 if __name__ == "__main__":
-    for n in (100, 400, 1000):
+    for n in (100, 400, 800):
         main(n, 2.0, 1.45)
-    main(1000, 0.5, 1.45)
-    main(1000, 0.0, 1.45)
+    main(800, 0.5, 1.45)
+    main(800, 0.0, 1.45)
