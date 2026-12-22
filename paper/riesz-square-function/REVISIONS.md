@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 
 Draft 1: `main.tex` md5 915cce38f10b568d82267c5c3ea8d36e, `main.pdf` md5 5ef306340b3e391224c3d0a110c89852, 22 pages. Audit 1: `AUDIT_paper_1.md`, audit 2: `AUDIT_paper_2.md`; both ACCEPT WITH FIXES. Both auditors found all proofs complete; no theorem and no proof was changed, except for one clause in the proof of Proposition 5.2 (m5). The numbers of theorems and equations are unchanged; the bibliography has five new entries.
 
-Version 1: `main.tex` md5 658da2ece5e73b4ceb2dba7b3ca32e18, `main.pdf` md5 bce4c871fba18d30d6088ff1e6cdda6c, 22 pages.
+Version 1: `main.tex` md5 b8ca2dae8913cc8caa06d9163398a2be, `main.pdf` md5 746f7edcedb2580bce7930244a173da0, 22 pages.
 
 | Item | Place | Change |
 |---|---|---|

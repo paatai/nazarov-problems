@@ -4,16 +4,17 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "Riesz transforms of measures as sums of square functions". Version 1, 22 pages, `amsart`, 51 references. No code: no proof uses a computation. Merged 22 December 2026, 04:40 PT.
+- Title: "Riesz transforms of measures as sums of square functions". Version 1, 22 pages, `amsart`, 51 references. No code: no proof uses a computation. Merged 22 December 2026, 04:47 PT.
 - Problems N037, N041, N045, N050, N056 (all stay partial); for good pairs also another proof for N046. Target: `targets/riesz-square-function/`.
 - Range of the theorems: "good" pairs only, that is, all 1 < s < d if d <= 11, and min(s,d-s) <= s_d if d >= 12 (s_12 = 5.35..., s_d decreases to 3).
 - Not in the paper: the larger range of `targets/riesz-null-forms-integer/` (all s if d <= 50, for integers d <= 52; s <= 13 in every dimension; further pairs) and the limits of the method (s >= 62, d-s >= 36 and s >= 32, d-s >= 60). The abstract names the larger range, and Section 1.8 states both without proof, with references to the sheets N037, N041, N050.
+- Part A2 is on record (22 December 2026): hostile audit and blind reconstruction (level 1) both VALID; `targets/riesz-null-forms-integer/AUDIT.md`, sheet N041, "What remains". The sentence on it in Section 1.8 has the wording asked for by the recorder of that target.
 - Paper audits: `AUDIT_paper_1.md` (0 fatal, 1 major, 7 minor), `AUDIT_paper_2.md` (0 fatal, 1 major, 3 minor). The major point is the same in both: the sentences that called the other pairs open. Every change: `REVISIONS.md`.
 
 | file | md5 |
 |---|---|
-| `main.tex` (1102 lines) | 658da2ece5e73b4ceb2dba7b3ca32e18 |
-| `main.pdf` (22 pages) | bce4c871fba18d30d6088ff1e6cdda6c |
+| `main.tex` (1102 lines) | b8ca2dae8913cc8caa06d9163398a2be |
+| `main.pdf` (22 pages) | 746f7edcedb2580bce7930244a173da0 |
 | `AUDIT_paper_1.md` | 04bb278a261bfba8384035be28cfc99b |
 | `AUDIT_paper_2.md` | d2dd8846b176a2e1a25c8dd72a81050f |
 | audited draft 1, `main.tex` | 915cce38f10b568d82267c5c3ea8d36e |
@@ -23,7 +24,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 ## Deviations from the audits
 
 - None in the required fixes. M1 (both audits): the wording is new, because the larger range has been verified in the meantime; it states the range of `targets/riesz-null-forms-integer/AUDIT.md` as verified there. "Open in the literature" is no longer said of pairs that are settled.
-- Optional proposals (three further credits, the arXiv number of [MPV05], "cone splitting", a sentence on the maximum principle) were not used, by the rules for merging. They are listed in `REVISIONS.md` and could be added without risk.
+- Optional proposals (three further credits, the arXiv number of [MPV05], "cone splitting", a sentence on the maximum principle) were not used, by the rules for merging. They are listed in `REVISIONS.md`; their bibliographic data were checked.
 
 ## Sources
 
@@ -36,7 +37,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | `targets/riesz-square-function/third_reading.md` | 80e8bebf05f261046affdd320d00efdb |
 | `targets/riesz-square-function/AUDIT.md` | 348ecbe1b48ad9ef09c141e72cae0a28 |
 | `catalog/recheck/deep_check_N046_A.md`, `deep_check_N046_B.md` | 5462586dfd62994790053089c793c8c2, f142d0eda51a69975e87821adaa52569 |
-| for Section 1.8: `targets/riesz-null-forms-integer/AUDIT.md` (04:36 PT) | see that file |
+| for Section 1.8: `targets/riesz-null-forms-integer/AUDIT.md` | the md5 values of its files are listed there |
 
 ## Map, and who checked what
 

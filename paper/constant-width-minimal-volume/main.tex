@@ -82,7 +82,7 @@ So the smallest volume of a body of constant width $2$ in $\R^n$ is $(r_\infty+o
 $r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$
 \end{theorem}
 
-Together with \eqref{eq:upper} we have $0.7919<r_\infty<0.8908$. In particular $r_\infty>\sqrt3-1=0.7320\ldots$, so the lower bound in \eqref{eq:schramm} is not asymptotically sharp. As far as we know this is the first improvement of Schramm's bound in high dimensions.
+Together with \eqref{eq:upper} we have $0.7919<r_\infty<0.8908$. In particular $r_\infty>\sqrt3-1=0.7320\ldots$, so the lower bound in \eqref{eq:schramm} is not asymptotically sharp. We found no earlier improvement of it in high dimensions.
 
 For a body $K\subset\R^n$ of constant width $2$ let
 \begin{equation}\label{eq:FK}
@@ -116,7 +116,7 @@ For $v\in\R^n$ let $v_+$ and $v_-$ be the vectors of the positive and of the neg
 \begin{equation}\label{eq:Mn}
 M_n=\{v\in\R^n:\ |v_+|^2+(|v_-|+\sqrt2)^2\le4\}.
 \end{equation}
-They are invariant under all permutations of the coordinates. Arman, Bondarenko, Prymak and Radchenko \cite{ABPR25} considered the orthogonal projection $U_n$ of $M_{n+1}$ to the hyperplane $\{x\in\R^{n+1}:\sum x_i=0\}$, which we identify with $\R^n$. It is a body of constant width $2$ with the symmetries of a regular $n$-simplex: for a certain regular simplex $\Delta\subset\R^n$ every isometry of $\R^n$ that maps $\Delta$ onto itself also maps $U_n$ onto itself. They proved that $r(U_n)\le r_0+o(1)$, and they asked \cite[Question~1.3]{ABPR25}: ``Is $U_n$ the minimizer of the volume among all bodies of constant width in $\mathbb E^n$ having symmetries of a regular simplex?'' We show that the answer is positive on the exponential scale, and that $M_n$ has the same property.
+They are invariant under all permutations of the coordinates. Arman, Bondarenko, Prymak and Radchenko \cite{ABPR25} considered the orthogonal projection $U_n$ of $M_{n+1}$ to the hyperplane $\{x\in\R^{n+1}:\sum x_i=0\}$, which we identify with $\R^n$. It is a body of constant width $2$ with the symmetries of a regular $n$-simplex: for a certain regular simplex $\Delta\subset\R^n$ every isometry of $\R^n$ that maps $\Delta$ onto itself also maps $U_n$ onto itself. They proved that $r(U_n)\le r_0+o(1)$ (Theorem~1.4 there and the remark after it), and they asked \cite[Question~1.3]{ABPR25}: ``Is $U_n$ the minimizer of the volume among all bodies of constant width in $\mathbb E^n$ having symmetries of a regular simplex?'' We show that the answer is positive on the exponential scale, and that $M_n$ has the same property.
 
 Let $\{1,\dots,n\}$ be divided into $k$ non-empty blocks of sizes $n_1,\dots,n_k$, and let $G$ be the group of all permutations of the coordinates that map every block onto itself. For $k=1$ this is the group of all permutations. For $x\in\R^n$ let $\gap_G(x)$ be the product, over all blocks $b$, of the $n_b-1$ differences of consecutive numbers in the ordered list of the coordinates of $x$ in the block $b$. For a compact set $K$ let
 \[
@@ -135,10 +135,14 @@ In a fixed dimension the theorem says nothing about the volume, only about the f
 
 By part (b) an example with an effective radius below $r_0-\eps$ in high dimensions cannot be invariant under the permutations inside $o(n/\log n)$ blocks. Danzer conjectured that a body of constant width of smallest volume has the symmetry group of a regular simplex; see \cite[p.~3]{ABPR25}. For $n=3$ this is false by \cite{Liu26}. If it were true for infinitely many $n$, then Theorems~\ref{thm:limit} and~\ref{thm:sym}(c) would give $r_\infty=r_0$.
 
+As far as we know, the results of this paper are new, except for the case $w=\frac\pi2$ of Theorem~\ref{thm:sphere}, which is contained in \cite{Rad26}.
+
 \subsection{Ideas of the proofs}
 \emph{Theorem~\ref{thm:limit}.} Let $K\subset\R^n$ have constant width $2$. The set $P=k^{-1/2}(K\times\dots\times K)\subset\R^{kn}$ has diameter $2$, so it is contained in a body $L$ of constant width $2$. We do not know $L$, and it can be much larger than $P$. But every point of $L$ has distance at most $2$ from every point of $P$. Since $P$ is a product, the set of all points with this property is a sublevel set of a sum of $k$ copies of one convex function on $\R^n$. The exponential Chebyshev inequality and the Brunn--Minkowski inequality show that its volume is at most $(6\sqrt n)^k|P|$.
 
-\emph{Theorem~\ref{thm:lower}.} Let $0$ be the centre of the smallest ball that contains $K$, and let $p(u)$ be the point of $K$ with the outer normal $u$. Schramm's bound follows from the fact that $\alpha u\in K$ for most $u$ if $\alpha^2+2\alpha<2$. We show that $\frac{14}{25}u+\frac7{25}p(u)\in K$ for most $u$. The principal radii of curvature at $p(u)$ and $p(-u)$ add up to $2$. This gives a lower bound for the volume of the set of these points.
+\emph{Theorem~\ref{thm:lower}.} Let $0$ be the centre of the smallest ball that contains $K$, and let $p(u)$ be the point of $K$ with the outer normal $u$. For large $n$ Schramm's bound follows from the fact that $\alpha u\in K$ for most unit vectors $u$ if $\alpha^2+2\alpha<2$. We show that $\frac{14}{25}u+\frac7{25}p(u)\in K$ for most $u$. The principal radii of curvature at $p(u)$ and $p(-u)$ add up to $2$. This gives a lower bound for the volume of the set of these points.
+
+\emph{Theorem~\ref{thm:sphere}.} We use the products $k^{-1/2}(q_1,\dots,q_k)$ of points $q_i$ of a spherical body $K$, and the Gaussian measure in place of the volume. For $w>\frac\pi2$ we pass to the polar bodies, which have constant width $\pi-w$.
 
 \emph{Theorem~\ref{thm:sym}.} Let $X\in K$ be a point with $\gap_G(X)=\Phi_G(K)$, let $w$ be the normal of $K$ at $X$, and let $Z=X-2w\in K$ be the opposite point. The function $\log\gap_G$ is concave on the set of the vectors with increasing coordinates. So $\gap_G(Q)\le\gap_G(X)$ for every such vector $Q$ with $|Q-Z|\le2$, whether $Q$ belongs to $K$ or not. For every $y\in M_n$ with increasing coordinates we construct such a $Q$ with $\gap_G(Q)\ge\gap_G(y)$. This proves (a). For (b) and (c) we show that the volume of an invariant convex body is $e^{n+o(n)}\prod_bn_b!$ times the largest product of gaps.
 
@@ -171,10 +175,10 @@ Let $K\subset\R^n$ be a body of constant width $2$.
 \end{proof}
 
 \begin{lemma}[Meissner, Jessen]\label{lem:completion}
-Every non-empty set $P\subset\R^N$ of diameter at most $2$ is contained in a body of constant width $2$.
+Every set $P\subset\R^N$ of diameter $2$ is contained in a body of constant width $2$.
 \end{lemma}
 
-This is classical. A set $P$ of diameter $2$ is contained in a maximal set of diameter $2$, and maximal sets of diameter $2$ have constant width $2$; see \cite{Mei11,Jes29} and \cite[Chapter~7]{MMO19}. If the diameter of $P$ is smaller, one first adds a point.
+This is classical. By Zorn's lemma $P$ is contained in a maximal set of diameter $2$, and maximal sets of diameter $2$ have constant width $2$; see \cite{Mei11,Jes29} and \cite[Chapter~7]{MMO19}.
 
 \section{The limit}\label{s:limit}
 
@@ -332,7 +336,7 @@ We have $|p(u)-p(v)|\le2|u-v|$ for $u,v\in\bS^{n-1}$. For almost every $u\in\bS^
 \begin{proof}
 Let $d=p(v)-p(u)$. Then $|d+2u|=|p(v)-p(-u)|\le2$, so $|d|^2\le-4\ip du$. We exchange $u$ and $v$ and get $|d|^2\le4\ip dv$. The sum gives $|d|^2\le2\ip d{v-u}$, hence $|d|\le2|v-u|$.
 
-Since the point $p(u)$ is unique, $h$ is differentiable in $\R^n\setminus\{0\}$ and $\nabla h(x)=p(x/|x|)$; see \cite[Section~1.7]{Sch14}. So $\nabla h$ is locally Lipschitz in $\R^n\setminus\{0\}$. By Rademacher's theorem it is differentiable at almost every $x$. There its differential is symmetric, and it is positive semidefinite, because $h$ is convex; and it maps $x$ to $0$, because $\nabla h$ is homogeneous of degree $0$. By homogeneity the exceptional set is a cone, so it meets the sphere in a null set. The bound $2$ for the eigenvalues follows from the Lipschitz constant. We differentiate $p(-u)=p(u)-2u$ and get the last statement.
+Since the point $p(u)$ is unique, $h$ is differentiable in $\R^n\setminus\{0\}$ and $\nabla h(x)=p(x/|x|)$; see \cite[Corollary~1.7.3]{Sch14}. So $\nabla h$ is locally Lipschitz in $\R^n\setminus\{0\}$. By Rademacher's theorem it is differentiable at almost every $x$. There its differential is symmetric, and it is positive semidefinite, because $h$ is convex; and it maps $x$ to $0$, because $\nabla h$ is homogeneous of degree $0$. By homogeneity the exceptional set is a cone, so it meets the sphere in a null set. The bound $2$ for the eigenvalues follows from the Lipschitz constant. We differentiate $p(-u)=p(u)-2u$ and get the last statement.
 \end{proof}
 
 \begin{proposition}\label{prop:lower}
@@ -364,9 +368,9 @@ It remains to show $\sigma(E)\ge\frac12$. The mean of $h$ over the sphere is $1$
 Proposition~\ref{prop:lower} gives $\liminf r_n\ge\frac{14\sqrt2}{25}$ and proves Theorem~\ref{thm:lower}.
 
 \begin{remark}
-(1) For $\beta=0$ this is Schramm's argument: $|\alpha u-q|^2\le\alpha^2+2\alpha+2+o(1)$ for most $u$, which leads to $\alpha=\sqrt3-1$. The choice of $\alpha$ and $\beta$ above makes the computation short, but it is not the best one; numerically the best choice in this argument gives about $0.7985$.
+(1) For $\beta=0$ the argument gives Schramm's bound: we have $|\alpha u-q|^2\le\alpha^2+2\alpha+2+o(1)$ for most $u$ and all $q\in K$, and the right side is less than $4$ if $\alpha<\sqrt3-1$. The choice of $\alpha$ and $\beta$ above makes the computation short, but it is not the best one. Numerically the best choice in this argument gives about $0.7985$.
 
-(2) \emph{Typical directions do not suffice.} Let $u$ be uniformly distributed on $\bS^{n-1}$. Then $|u_-|^2\to\frac12$ in probability. The boundary point $\varrho u$ of $M_n$, $\varrho>0$, satisfies $\varrho^2+2\sqrt2\,|u_-|\varrho=2$ by \eqref{eq:Mn}, so $\varrho\to\sqrt3-1$ in probability. So in almost all directions the boundary of $M_n$ is as close to $0$ as Schramm's bound permits, although $r(M_n)\to0.89071\ldots$. Therefore an argument that looks only at almost all directions, seen from the centre of $K$, cannot improve $\sqrt3-1$. In the proof above most vectors $u$ are used as normals; the directions of the points $S(u)$ can be exceptional.
+(2) \emph{Typical directions do not suffice.} Let $u$ be uniformly distributed on $\bS^{n-1}$. Then $|u_-|^2\to\frac12$ in probability. The boundary point $\varrho u$ of $M_n$, $\varrho>0$, satisfies $\varrho^2+2\sqrt2\,|u_-|\varrho=2$ by \eqref{eq:Mn}, so $\varrho\to\sqrt3-1$ in probability. So in almost all directions the distance from $0$ to the boundary of $M_n$ is close to $\sqrt3-1$, although $r(M_n)\to0.89071\ldots$ by Lemma~\ref{lem:Mn}. Therefore no estimate of this distance in almost all directions can improve Schramm's bound. In the proof above almost all vectors $u$ are used as normals; the directions of the points $S(u)$ may be exceptional.
 \end{remark}
 
 \section{The sphere}\label{s:sphere}
@@ -406,12 +410,12 @@ Conversely, let $K$ have constant diameter $w$, and let $K'$ be the right side o
 \end{proof}
 
 \subsection{A Gaussian estimate}
-Let $\gamma_N$ be the standard Gaussian measure on $\R^N$, and let $\Gamma$ be a random vector with this distribution.
+Let $\gamma_N$ be the standard Gaussian measure on $\R^N$, and let $Y$ be a random vector with this distribution.
 
 \begin{lemma}\label{lem:gauss}
 Let $\psi\colon\R^N\to\R$ be concave and positively homogeneous of degree $1$, with $\psi(y)\le|y|$ and $|\psi(y)-\psi(y')|\le2|y-y'|$ for all $y,y'$. Let $\psi(p)=\delta>0$ for some unit vector $p$. Then there is $t>0$ with
 \[
-\E e^{t\psi(\Gamma)}\le10\,(N+\ell+1)^2\;\gamma_N\{\psi\ge0\},\qquad\ell=\frac9{2\delta^2}+\frac N2\log(2\pi N).
+\E e^{t\psi(Y)}\le10\,(N+\ell+1)^2\;\gamma_N\{\psi\ge0\},\qquad\ell=\frac9{2\delta^2}+\frac N2\log(2\pi N).
 \]
 \end{lemma}
 
@@ -430,7 +434,7 @@ We claim $\ell_0\le\ell$. We have $\delta\le1$, because $\psi(p)\le|p|$. On the 
 
 We have
 \[
-\E e^{t\psi(\Gamma)}=\int_{-\infty}^\infty te^{-ts}\,\gamma_N\{\psi\ge-s\}\,ds,
+\E e^{t\psi(Y)}=\int_{-\infty}^\infty te^{-ts}\,\gamma_N\{\psi\ge-s\}\,ds,
 \]
 and we split this integral. Let $A=8(N+\ell_0+1)$ and $s_0=\frac1t\log\frac1v$.
 
@@ -438,14 +442,14 @@ For $s\ge0$ we use $\gamma_N\{\psi\ge-s\}\le\min(ve^{ts},1)$. This part is at mo
 
 For $-A\le s\le0$ the integrand is at most $tv$ by \eqref{eq:gauss1}. This part is at most $tAv\le\ell_0Av$.
 
-For $s=-r$ with $r>A$ we use $\{\psi\ge r\}\subset\{|y|\ge r\}$ and $\gamma_N\{|y|\ge r\}\le e^{-r^2/4}\,\E e^{|\Gamma|^2/4}=2^{N/2}e^{-r^2/4}$. As $A\ge8t$, we have $tr\le r^2/8$. So this part is at most
+For $s=-r$ with $r>A$ we use $\{\psi\ge r\}\subset\{|y|\ge r\}$ and $\gamma_N\{|y|\ge r\}\le e^{-r^2/4}\,\E e^{|Y|^2/4}=2^{N/2}e^{-r^2/4}$. As $A\ge8t$, we have $tr\le r^2/8$. So this part is at most
 \[
 2^{N/2}\,t\int_A^\infty e^{-r^2/8}\,dr\le2^{N/2}\,\frac{4t}A\,e^{-A^2/8}\le2^{N/2}e^{-N-\ell_0}\le e^{-\ell_0}\le v .
 \]
-Altogether $\E e^{t\psi(\Gamma)}\le\bigl(\ell_0+2+8\ell_0(N+\ell_0+1)\bigr)v\le10(N+\ell_0+1)^2v$.
+Altogether $\E e^{t\psi(Y)}\le\bigl(\ell_0+2+8\ell_0(N+\ell_0+1)\bigr)v\le10(N+\ell_0+1)^2v$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:sphere}}
+\subsection{Products of spherical bodies}
 Fix $w\in(0,\pi)$. Let $w_0=\min(w,\pi-w)\in(0,\frac\pi2]$ and $c=\cos w_0\in[0,1)$. Let $\cC_N$ be the class of all non-empty sets $K\subset\bS^{N-1}$ with \eqref{eq:complete}. For $K\in\cC_N$ and $y\in\R^N$ let
 \[
 m_K(y)=\min_{q\in K}\ip yq,\qquad\psi_K(y)=\begin{cases}m_K(y)-c\,|y|&\text{if }w\le\frac\pi2,\\ m_K(y)&\text{if }w>\frac\pi2,\end{cases}\qquad Z_K=\{x\in\bS^{N-1}:\psi_K(x)\ge0\}.
@@ -454,7 +458,7 @@ If $w\le\frac\pi2$, then $Z_K=K$. If $w>\frac\pi2$, then $Z_K=K^*$. So by Lemma~
 
 The function $m_K$ is concave, positively homogeneous of degree $1$ and $1$-Lipschitz, and $m_K(y)\le|y|$. Since $c\ge0$, the function $\psi_K$ satisfies the hypotheses of Lemma~\ref{lem:gauss}; by Lemma~\ref{lem:classes}(iv) there is a unit vector $p$ with $\psi_K(p)\ge\frac{1-c}{2(N+1)}$. The set $\{\psi_K\ge0\}$ is a cone, so $\gamma_N\{\psi_K\ge0\}=\nu_N(Z_K)$. Hence there is $t>0$ with
 \begin{equation}\label{eq:PN}
-\E e^{t\psi_K(\Gamma)}\le\Pi_N\,\nu_N(Z_K),\qquad\Pi_N=10\Bigl(N+1+\frac{18(N+1)^2}{(1-c)^2}+\frac N2\log(2\pi N)\Bigr)^2 .
+\E e^{t\psi_K(Y)}\le\Pi_N\,\nu_N(Z_K),\qquad\Pi_N=10\Bigl(N+1+\frac{18(N+1)^2}{(1-c)^2}+\frac N2\log(2\pi N)\Bigr)^2 .
 \end{equation}
 The number $\Pi_N$ depends only on $N$ and $w$, and $\Pi_N^{1/N}\to1$.
 
@@ -471,9 +475,9 @@ If $w>\frac\pi2$, then $\ip xQ\ge0$ for all $Q\in P$. The minimum over $Q\in P$ 
 \[
 k^{-1/2}\sum_{i=1}^km_K(x_i)\ge c=c\,|x|\ge c\,k^{-1/2}\sum_{i=1}^k|x_i|
 \]
-by the Cauchy--Schwarz inequality and $c\ge0$. This is \eqref{eq:sumpsi}. The set of all $x\in\R^{kN}$ with \eqref{eq:sumpsi} is a cone. So with independent random vectors $\Gamma_1,\dots,\Gamma_k$ with the distribution $\gamma_N$ and with the number $t$ in \eqref{eq:PN}
+by the Cauchy--Schwarz inequality and $c\ge0$. This is \eqref{eq:sumpsi}. The set of all $x\in\R^{kN}$ with \eqref{eq:sumpsi} is a cone. So with independent random vectors $Y_1,\dots,Y_k$ with the distribution $\gamma_N$ and with the number $t$ in \eqref{eq:PN}
 \[
-V_{kN}\le\nu_{kN}(Z_{K'})\le\Pb\Bigl(\sum_{i=1}^k\psi_K(\Gamma_i)\ge0\Bigr)\le\bigl(\E e^{t\psi_K(\Gamma)}\bigr)^k\le\bigl(\Pi_N\nu_N(Z_K)\bigr)^k .
+V_{kN}\le\nu_{kN}(Z_{K'})\le\Pb\Bigl(\sum_{i=1}^k\psi_K(Y_i)\ge0\Bigr)\le\bigl(\E e^{t\psi_K(Y)}\bigr)^k\le\bigl(\Pi_N\nu_N(Z_K)\bigr)^k .
 \]
 We take the infimum over $K$. For the second inequality let $K''\in\cC_{N+1}$ contain $K\times\{0\}$, and let $(x,\zeta)\in Z_{K''}$ with $x\in\R^N$. If $w>\frac\pi2$, then $m_K(x)\ge0$. If $w\le\frac\pi2$, then $m_K(x)\ge c\ge c|x|$. So $\psi_K(x)\ge0$ in both cases, and $V_{N+1}\le\nu_{N+1}(Z_{K''})\le\gamma_{N+1}(\{\psi_K\ge0\}\times\R)=\nu_N(Z_K)$.
 \end{proof}
@@ -489,7 +493,7 @@ We use the notation of Section~\ref{ss:symintro}. We denote the coordinates of $
 \[
 E(x)=\log\gap_G(x)=\sum_b\sum_{i<n_b}\log(x^b_{i+1}-x^b_i)
 \]
-is concave. If $K$ is $G$-invariant and has a point with different coordinates in every block, then $\log\Phi_G(K)=\max_{K\cap C}E$.
+is concave.
 
 In order to treat the parts (a) and (c) of Theorem~\ref{thm:sym} together, let $V$ be a $G$-invariant linear subspace of $\R^n$ that contains all vectors whose coordinates have the sum $0$ in every block; for instance $V=\R^n$. A body of constant width in $V$ is defined as in $\R^n$, and Lemma~\ref{lem:basic} holds in $V$.
 
@@ -502,7 +506,7 @@ Let $K\subset V$ be a $G$-invariant compact convex set with interior points rela
 \end{lemma}
 
 \begin{proof}
-For $i\ne j$ in the same block the set $\{x\in V:x_i=x_j\}$ is a proper subspace of $V$. So $K$ has a point with different coordinates in every block, and some permutation in $G$ maps it into $C$. On $K\cap C$ the function $E$ is bounded from above, and it tends to $-\infty$ at the boundary of $C$. So $E$ has a maximum at some $X\in K\cap C$. The formula for $\ip\Lambda x$ is the derivative of $E$ at $X$ in the direction $x$. By this formula $\Lambda$ is orthogonal to all vectors that are constant in every block. So its coordinates have the sum $0$ in every block, and $\Lambda\in V$. Since $\ip\Lambda X=n-k>0$, $\Lambda\ne0$. If $x\in K$, then $X+\lambda(x-X)\in K\cap C$ for small $\lambda>0$, so the derivative $\ip\Lambda{x-X}$ is not positive. Finally let $i<j$ be two positions in one block, and let $\tau\in G$ exchange these two coordinates. Then $\tau X\in K$, so $0\le\ip\Lambda{X-\tau X}=(X_i-X_j)(\Lambda_i-\Lambda_j)$, and $X_i<X_j$ gives $\Lambda_i\le\Lambda_j$.
+For $i\ne j$ in the same block the set $\{x\in V:x_i=x_j\}$ is a proper subspace of $V$. So $K$ has a point with different coordinates in every block, and some permutation in $G$ maps it into $C$. On $K\cap C$ the function $E$ is bounded from above, and it tends to $-\infty$ at the boundary of $C$. So $E$ has a maximum at some $X\in K\cap C$. As $\gap_G$ is $G$-invariant and vanishes if two coordinates in a block are equal, $\gap_G(X)=\Phi_G(K)$. The formula for $\ip\Lambda x$ is the derivative of $E$ at $X$ in the direction $x$. By this formula $\Lambda$ is orthogonal to all vectors that are constant in every block. So its coordinates have the sum $0$ in every block, and $\Lambda\in V$. Since $\ip\Lambda X=n-k>0$, $\Lambda\ne0$. If $x\in K$, then $X+\lambda(x-X)\in K\cap C$ for small $\lambda>0$, so the derivative $\ip\Lambda{x-X}$ is not positive. Finally let $i<j$ be two positions in one block, and let $\tau\in G$ exchange these two coordinates. Then $\tau X\in K$, so $0\le\ip\Lambda{X-\tau X}=(X_i-X_j)(\Lambda_i-\Lambda_j)$, and $X_i<X_j$ gives $\Lambda_i\le\Lambda_j$.
 \end{proof}
 
 \begin{proposition}\label{prop:gaps}
@@ -586,9 +590,9 @@ g^b_i\le\frac{4\,|X^b|}{\sqrt{n_b}}\qquad(1\le i<n_b).
 \end{equation}
 We fix $b$ and omit it. Let $\lambda_i=1/g_i$ for $1\le i<n_b$ and $\lambda_0=\lambda_{n_b}=0$. By \eqref{eq:Lam} $\Lambda_i=\lambda_{i-1}-\lambda_i$ for $1\le i\le n_b$. So by \eqref{eq:Lammon} the sequence $\lambda_0,\dots,\lambda_{n_b}$ is concave. Hence the smallest of the numbers $\lambda_1,\dots,\lambda_{n_b-1}$ is $\lambda_1$ or $\lambda_{n_b-1}$. By symmetry we may assume that it is $\lambda_1$. Let $g=g_1$ be the largest gap. By concavity $\lambda_i\le i\lambda_1$, that is $g_i\ge g/i$. Let $h=\lfloor n_b/2\rfloor$. For $1\le i\le h$
 \[
-X_{i+h}-X_i\ge g\sum_{j=i}^{i+h-1}\frac1j\ge g\log\frac{i+h}i\ge g\log2,\qquad X_i^2+X_{i+h}^2\ge\tfrac12(X_{i+h}-X_i)^2\ge\tfrac12g^2\log^22 .
+X_{i+h}-X_i\ge g\sum_{j=i}^{i+h-1}\frac1j\ge g\log\frac{i+h}i\ge g\log2,\qquad X_i^2+X_{i+h}^2\ge\tfrac12(X_{i+h}-X_i)^2\ge\tfrac12(\log2)^2g^2 .
 \]
-We sum over $i$ and use $h\ge n_b/3$: $|X^b|^2\ge\frac{n_b}6\,g^2\log^22\ge\frac{n_b}{16}\,g^2$.
+We sum over $i$ and use $h\ge n_b/3$ and $(\log2)^2/6>\frac1{16}$. This gives $|X^b|^2\ge\frac{n_b}{16}\,g^2$ and proves \eqref{eq:gapsmall}.
 
 \emph{Lower bound.} Let $m\le M$ be positive integers; they will be fixed before $n\to\infty$. We call a block large if $n_b\ge M$. In a large block we form the groups $J=\{(j-1)m+1,\dots,jm\}$, $1\le j\le\lfloor(n_b-1)/m\rfloor$, of $m$ consecutive positions. To the group $J$ belong the interval $I_J=[X^b_{(j-1)m+1},X^b_{jm+1}]$ and its length $l_J=\sum_{i\in J}g^b_i$. All positions that are not in a group are called single: all positions in the blocks that are not large, and at most $m$ positions in every large block. The number $s$ of single positions is at most $kM$. To a single position $i$ of the block $b$ belongs the interval $[X^b_i,X^b_i+\tau]$ with $\tau=\min(g^b_i,\frac1n)$ if $i<n_b$, and $\tau=\frac1n$ if $i=n_b$. In every block these intervals have disjoint interiors.
 
@@ -612,7 +616,7 @@ Since $K$ is $G$-invariant, the distance of $y$ from $K$ is at most $\delta$. So
 For given $m$ and $M$ the last term is $o(n)$ by the hypothesis on $k_n$. We divide by $n$, choose first $m$ large, then $M$ large, and then let $n\to\infty$.
 \end{proof}
 
-\subsection{The effective radius of $M_n$}
+\subsection{The effective radius of the known examples}
 
 \begin{lemma}\label{lem:Mn}
 Let $A=\{(a,b):a,b\ge0,\ a^2+(b+\sqrt2)^2\le4\}$. Then $r_0=\max_{(a,b)\in A}\frac12(a^{2/3}+b^{2/3})^{3/2}$, and $r(M_n)\to r_0$.
@@ -632,7 +636,7 @@ For the lower bound let $(a_0,b_0)$ be as above, $\lambda=a_0^{2/3}/(a_0^{2/3}+b
 in the equality we used $\log\lambda=\frac23\log a_0-\log(a_0^{2/3}+b_0^{2/3})$ and the analogous formula for $1-\lambda$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:sym}}
+\subsection{Proof of the theorem on symmetric bodies}
 Part (a) is Proposition~\ref{prop:gaps} with $V=\R^n$.
 
 (b) Let $K\subset\R^n$ be a $G_n$-invariant body of constant width $2$. The centre of the smallest ball that contains $K$ is fixed by $G_n$, so it is a vector that is constant in every block. The translation by this vector commutes with $G_n$ and does not change $\Phi_{G_n}$. So we may assume that the centre is $0$. By Lemma~\ref{lem:basic}(c) we have $(2-\sqrt2)B^n\subset K\subset\sqrt2B^n$. The same inclusions hold for $M_n$: if $v\in M_n$, then $|v|^2+2\sqrt2|v_-|+2\le4$, so $|v|^2\le2$; and if $|v|\le2-\sqrt2$, then $|v_+|^2+(|v_-|+\sqrt2)^2=|v|^2+2\sqrt2|v_-|+2\le(|v|+\sqrt2)^2\le4$. By Lemma~\ref{lem:volgap}, applied to $K$ and to $M_n$, and by part (a)
@@ -641,7 +645,7 @@ Part (a) is Proposition~\ref{prop:gaps} with $V=\R^n$.
 \]
 Since $M_n$ belongs to the class, the smallest effective radius is at most $r(M_n)$ and at least $e^{-2\eta_n}r(M_n)$. By Lemma~\ref{lem:Mn} it tends to $r_0$.
 
-(c) Let $H=\{x\in\R^{n+1}:\sum x_i=0\}$. The projections of the $n+1$ standard unit vectors to $H$ are the vertices of a regular $n$-simplex in $H$, and its isometries are the permutations of the coordinates. So after an isometry of $\R^n$ onto $H$ the class consists of the bodies $K\subset H$ of constant width $2$ in $H$ that are invariant under the group $S_{n+1}$ of all permutations of the $n+1$ coordinates. (We may assume that the centre of the simplex is $0$.) Let $\Phi=\Phi_{S_{n+1}}$ on $\R^{n+1}$. By Proposition~\ref{prop:gaps} with $V=H$
+(c) Let $H=\{x\in\R^{n+1}:\sum x_i=0\}$. The projections of the $n+1$ standard unit vectors to $H$ are the vertices of a regular $n$-simplex in $H$ with centre $0$, and the isometries of $H$ that map it onto itself are the permutations of the coordinates. So after an isometry of $\R^n$ onto $H$ the class consists of the bodies $K\subset H$ of constant width $2$ in $H$ that are invariant under the group $S_{n+1}$ of all permutations of the $n+1$ coordinates. Let $\Phi=\Phi_{S_{n+1}}$ on $\R^{n+1}$. By Proposition~\ref{prop:gaps} with $V=H$
 \begin{equation}\label{eq:PhiH}
 \Phi(K)\ge\Phi(M_{n+1}).
 \end{equation}
@@ -661,7 +665,7 @@ Since $\kappa_{n+1}/\kappa_n=e^{o(n)}$ and $r(M_{n+1})\to r_0$, the effective ra
 
 (3) \emph{The sphere.} The limit in Theorem~\ref{thm:sphere} is known only for $w=\frac\pi2$ \cite{Rad26}. For bounds see \cite{HPS26}, and \cite{Pul26} for $w=\frac{2\pi}3$ (unrefereed preprint).
 
-(4) \emph{Fixed dimension.} Theorem~\ref{thm:sym}(a) is an exact inequality in every dimension. Is there a symmetric class in which $M_n$ has the smallest volume for every $n$?
+(4) \emph{Fixed dimension.} Has $M_n$ the smallest volume among the bodies of constant width $2$ in $\R^n$ that are invariant under all permutations of the coordinates? For $U_n$ and the symmetries of a regular simplex the answer to the corresponding question is negative if $n\ge4$ \cite{Wan26}.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.

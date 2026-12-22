@@ -1,0 +1,6 @@
+d = 8, C5 = 12: eps = 1.16e-11, max |h - ell - eps P| / eps = 8.33e-10 (need <= 0.125), ||h||^2 = 8.37105 = 0.1308 d^2, boxes >= 9, small-ball cost / (d^3 log d) = 4.049
+d = 12, C5 = 12: eps = 5.12e-18, max |h - ell - eps P| / eps = 1.64e-16 (need <= 0.125), ||h||^2 = 12.2589 = 0.08513 d^2, boxes >= 25, small-ball cost / (d^3 log d) = 3.24
+d = 16, C5 = 12: eps = 1.18e-24, max |h - ell - eps P| / eps = 4.9e-24 (need <= 0.125), ||h||^2 = 16.1721 = 0.06317 d^2, boxes >= 49, small-ball cost / (d^3 log d) = 2.87
+d = 24, C5 = 12: eps = 1.6e-38, max |h - ell - eps P| / eps = 7.84e-41 (need <= 0.125), ||h||^2 = 24.0101 = 0.04168 d^2, boxes >= 121, small-ball cost / (d^3 log d) = 2.51
+d = 32, C5 = 12: eps = 5.7e-53, max |h - ell - eps P| / eps = 2.47e-59 (need <= 0.125), ||h||^2 = 31.85 = 0.0311 d^2, boxes >= 225, small-ball cost / (d^3 log d) = 2.329
+d = 48, C5 = 12: eps = 4.49e-83, max |h - ell - eps P| / eps = 4.36e-38 (need <= 0.125), ||h||^2 = 47.53 = 0.02063 d^2, boxes >= 529, small-ball cost / (d^3 log d) = 2.138

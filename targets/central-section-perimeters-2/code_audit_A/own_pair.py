@@ -2,21 +2,26 @@
 
 K_1 = { sqrt(rho^2+a^2) + sqrt(z^2/9+a^2) <= a + sqrt(1+a^2) }  (body of revolution about the z axis, aspect ratio 3).
 We look for a second origin-symmetric body K_2 = { Gamma_a + g <= 1 }, Gamma_a the gauge function of K_1,
-    g = sum_{j = 0,4,8,...} h_j(z) Re (x+iy)^j   on the unit sphere, h_j even polynomials,
-with  per(K_2 cap u^perp) = per(K_1 cap u^perp)  for all u.
+    g = sum_{j = 0,4,8,...} h_j(zeta) Re (x+iy)^j   at the points with x^2+y^2+zeta^2 = 1, zeta = z/3, h_j even polynomials
+(homogeneous extension of degree 1; the stretched variable resolves the elongated body much better), with
+    per(K_2 cap u^perp) = per(K_1 cap u^perp)  for all u.
+A section is parametrized by directions w(s), not normalized: the boundary point is w/Gamma(w).
 
 Method: for given amplitude eps and parameter a solve  per(Gamma_a+g) - per(Gamma_a) + mu f = 0,  <g,phi> = eps  by a chord
 iteration with the bordered linearization at g = 0 (block diagonal in j), then find a with mu(eps,a) = 0 by the secant method.
 Verification: perimeters of both bodies for random u with a different quadrature (many more nodes, no use of symmetries,
-gauge function of K_1 by bisection-safeguarded Newton), curvature of the section curves, distance of the bodies.
+derivatives by FFT), curvature of the section curves, distance of the bodies.
 """
 import sys
 import numpy as np
 
 
+ST = 3.0                                            # stretching factor
+
+
 # ---------------------------------------------------------------- body K_1
 def gauge(x2, z2, a, iters=60):
-    """Gamma_a at a point with rho^2 = x2, z^2 = z2, |point| = 1, and the radius r = 1/Gamma"""
+    """Gamma_a at a point with rho^2 = x2, z^2 = z2, and r = 1/Gamma_a"""
     c = a + np.sqrt(1 + a * a)
     r = 1 / np.sqrt(x2 + z2 / 9)
     for _ in range(iters):
@@ -32,7 +37,7 @@ def gauge(x2, z2, a, iters=60):
 
 
 def gauge_grad(rho, z, a):
-    """Gamma, dGamma/drho, dGamma/dz (homogeneous extension) at unit vectors (rho >= 0)"""
+    """Gamma, dGamma/drho, dGamma/dz (homogeneous extension), rho >= 0"""
     G, r = gauge(rho * rho, z * z, a)
     R, Z = r * rho, r * z
     A, B = np.sqrt(R * R + a * a), np.sqrt(Z * Z / 9 + a * a)
@@ -71,12 +76,16 @@ class Grid:
         t = np.pi * (np.arange(nt) + 0.5) / nt      # half of the circle, period pi
         self.nt, self.t = nt, t
         ct, st = np.cos(t), np.sin(t)
-        # u = (su,0,cu); circle: cos t (-cu,0,su) + sin t (0,1,0)
+        # stretched coordinates: normal (su,0,cu); circle: cos t (-cu,0,su) + sin t (0,1,0)
         self.z = self.su[:, None] * ct[None, :]
         self.zt = -self.su[:, None] * st[None, :]
         self.q = -self.cu[:, None] * ct[None, :] + 1j * st[None, :]
         self.qt = self.cu[:, None] * st[None, :] + 1j * ct[None, :]
         self.rho = np.abs(self.q)
+        # the direction w = (x, y, ST*zeta) in the original space, and the scalar products |w'|^2, w.w', |w|^2
+        self.A = np.abs(self.qt) ** 2 + ST ** 2 * self.zt ** 2
+        self.B = np.real(np.conj(self.q) * self.qt) + ST ** 2 * self.z * self.zt
+        self.C = self.rho ** 2 + ST ** 2 * self.z ** 2
         self.beta = (np.arange(nbeta) + 0.5) * np.pi / (4 * nbeta)
         self.nbeta = nbeta
         self.H, self.dH = {}, {}
@@ -84,9 +93,9 @@ class Grid:
             self.H[j], self.dH[j] = basis(j, nlat_basis, self.z)
 
     def body(self, a):
-        G, Gr, Gz = gauge_grad(self.rho, self.z, a)
+        G, Gr, Gz = gauge_grad(self.rho, ST * self.z, a)
         rt = np.real(np.conj(self.q) * self.qt) / np.where(self.rho > 0, self.rho, 1)
-        return G, Gr * rt + Gz * self.zt
+        return G, Gr * rt + Gz * ST * self.zt
 
     def fields(self, coef):
         """g and g_t for all beta: arrays (nbeta, nu, nt)"""
@@ -103,8 +112,11 @@ class Grid:
                 gt[k] += dh * self.zt * np.real(qj * ph) + h * np.real(qjt * ph)
         return g, gt
 
+    def speed(self, G, Gt):
+        return np.sqrt(self.A / G ** 2 - 2 * self.B * Gt / G ** 3 + self.C * Gt ** 2 / G ** 4)
+
     def per(self, G, Gt):
-        return 2 * np.sum(np.sqrt(G * G + Gt * Gt) / G ** 2, axis=-1) * np.pi / self.nt
+        return 2 * np.sum(self.speed(G, Gt), axis=-1) * np.pi / self.nt
 
     def to_modes(self, F):
         """F(beta,u) -> dict j -> values at the latitudes"""
@@ -117,9 +129,9 @@ class Grid:
     def linear(self, a):
         """matrices of g -> d per (at g=0) in every mode: rows latitudes, columns basis functions"""
         G, Gt = self.body(a)
-        E = np.sqrt(G * G + Gt * Gt)
-        Ey = -(G * G + 2 * Gt * Gt) / (G ** 3 * E)
-        Ep = Gt / (G * G * E)
+        E = self.speed(G, Gt)
+        Ey = (-self.A / G ** 3 + 3 * self.B * Gt / G ** 4 - 2 * self.C * Gt ** 2 / G ** 5) / E
+        Ep = (-self.B / G ** 3 + self.C * Gt / G ** 4) / E
         M = {}
         for j in self.modes:
             qj = np.real(self.q ** j)
@@ -209,53 +221,49 @@ def find_pair(nb, nu, nt, nbeta, J, eps, a0=0.1555, verbose=True):
     return b, cb, modes
 
 
-def verify(a, coef, modes, nb, nrand=60, nt=6000, seed=1, sign=1):
-    """independent check: random normals u, full circle, nt nodes, no symmetries used"""
+def evalg(X, coef, modes, nb):
+    """g at unit vectors X (rows), homogeneous of degree 1"""
+    zeta = X[:, 2] / ST
+    L = np.sqrt(X[:, 0] ** 2 + X[:, 1] ** 2 + zeta ** 2)
+    q = (X[:, 0] + 1j * X[:, 1]) / L
+    return {j: L * (coef[j] @ basis(j, nb, zeta / L)[0]) * np.real(q ** j) for j in modes}
+
+
+def verify(a, coef, modes, nb, nrand=60, nt=8192, seed=1):
+    """independent check: random normals u, full circle by arc length of the direction, derivatives by FFT, no symmetries"""
     rng = np.random.default_rng(seed)
     t = 2 * np.pi * np.arange(nt) / nt
+    k = np.fft.fftfreq(nt, 1 / nt)
+    der = lambda f, m: np.real(np.fft.ifft((1j * k) ** m * np.fft.fft(f)))
+    per = lambda f: np.sum(np.sqrt(f * f + der(f, 1) ** 2) / f ** 2) * 2 * np.pi / nt
     dmax, d1max, kmin, lo, hi, gm = 0, 0, np.inf, np.inf, 0, 0
     for i in range(nrand):
         u = rng.normal(size=3)
         if i % 5 == 0:
-            u[2] *= 0.02
+            u[2] *= 0.02                            # planes almost containing the axis
         if i % 5 == 1:
             u[:2] *= 0.05
         u /= np.linalg.norm(u)
         e1 = np.cross(u, [0.3, -0.5, 0.8]); e1 /= np.linalg.norm(e1)
         e2 = np.cross(u, e1)
         X = np.cos(t)[:, None] * e1 + np.sin(t)[:, None] * e2
-        Xt = -np.sin(t)[:, None] * e1 + np.cos(t)[:, None] * e2
-        rho = np.hypot(X[:, 0], X[:, 1])
-        G, Gr, Gz = gauge_grad(rho, X[:, 2], a)
-        Gt = Gr * (X[:, 0] * Xt[:, 0] + X[:, 1] * Xt[:, 1]) / np.where(rho > 0, rho, 1) + Gz * Xt[:, 2]
-        q, qt = X[:, 0] + 1j * X[:, 1], Xt[:, 0] + 1j * Xt[:, 1]
-        g, gt = np.zeros(nt), np.zeros(nt)
-        for j in modes:
-            H, dH = basis(j, nb, X[:, 2])
-            h, dh = coef[j] @ H, coef[j] @ dH
-            g += h * np.real(q ** j)
-            gt += dh * Xt[:, 2] * np.real(q ** j) + (h * np.real(j * q ** (j - 1) * qt) if j else 0)
-        per = lambda A, B: np.sum(np.sqrt(A * A + B * B) / A ** 2) * 2 * np.pi / nt
-        p1, p2 = per(G, Gt), per(G + g, Gt + gt)
+        G = gauge(X[:, 0] ** 2 + X[:, 1] ** 2, X[:, 2] ** 2, a)[0]
+        gj = evalg(X, coef, modes, nb)
+        g = sum(gj.values())
+        p1, p2 = per(G), per(G + g)
         dmax = max(dmax, abs(p1 - p2)); lo, hi = min(lo, p1), max(hi, p1); gm = max(gm, np.max(np.abs(g / G)))
-        # only the first-order mode 4 part
-        H, dH = basis(4, nb, X[:, 2])
-        g4 = (coef[4] @ H) * np.real(q ** 4)
-        g4t = (coef[4] @ dH) * Xt[:, 2] * np.real(q ** 4) + (coef[4] @ H) * np.real(4 * q ** 3 * qt)
-        d1max = max(d1max, abs(per(G + g4, Gt + g4t) - p1))
-        # convexity of the section of K_2: Gamma + Gamma'' > 0 along the circle (spectral second derivative)
-        k = np.fft.fftfreq(nt, 1 / nt)
-        S = G + g
-        fh = np.fft.fft(S); fh[np.abs(k) > 700] = 0
-        kmin = min(kmin, np.min(S + np.real(np.fft.ifft(-k * k * fh))))
+        d1max = max(d1max, abs(per(G + gj[4]) - p1))
+        S = G + g                                   # curvature of the section: r^2+2r'^2-rr'' = r^3 (S+S''), r = 1/S
+        S1, S2 = der(S, 1), S + der(S, 2)
+        kmin = min(kmin, np.min(S2 * (1 + (S1 / S) ** 2) ** -1.5))
     return dmax, d1max, gm, lo, hi, kmin
 
 
 if __name__ == "__main__":
     eps = float(sys.argv[1]) if len(sys.argv) > 1 else 1e-3
-    for nb, nu, nt, nbeta, J in ((24, 40, 300, 6, 16), (36, 56, 400, 7, 20), (50, 76, 520, 8, 24), (66, 100, 640, 9, 28)):
+    for nb, nu, nt, nbeta, J in ((16, 28, 240, 6, 16), (24, 40, 320, 7, 20), (36, 56, 440, 8, 24), (50, 76, 560, 9, 28), (66, 100, 700, 10, 32)):
         a, coef, modes = find_pair(nb, nu, nt, nbeta, J, eps)
         d, d1, gm, lo, hi, kmin = verify(a, coef, modes, nb)
         print(f"   random normals: max |per K_2 - per K_1| = {d:.2e} (mode 4 part alone: {d1:.1e}); max |Gamma_2/Gamma_1 - 1| = "
-              f"{gm:.3e}; perimeters in [{lo:.3f},{hi:.3f}]; min (Gamma+Gamma'') on sections of K_2 = {kmin:.3f}")
+              f"{gm:.3e}; perimeters in [{lo:.3f},{hi:.3f}]; minimal curvature of the sections of K_2 = {kmin:.3f}")
         print("   sizes of the modes:", " ".join(f"{j}:{np.linalg.norm(coef[j]):.1e}" for j in modes), flush=True)

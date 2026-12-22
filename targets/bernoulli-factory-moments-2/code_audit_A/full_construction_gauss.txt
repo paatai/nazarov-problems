@@ -1,3 +1,6 @@
+Curated by Paata Ivanisvili
+Output of full_construction_gauss.py (five sets of parameters)
+
 alpha=0.5 bumps=3 K_k=8.0 B=8.0 kappa=0.1 lambda=4 K=4 nu=4:  max b_n/(A M_n) = 2.76   sup_x sum n^a M_n = 72.17
    stage 0: sup|g_i|/A_i = 1.0000   at x = 0.25000
    stage 1: sup|g_i|/A_i = 0.6031   at x = 0.05548

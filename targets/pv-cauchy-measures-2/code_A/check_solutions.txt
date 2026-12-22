@@ -1,0 +1,2 @@
+line : mass=1.940000 (|E|=1.940000), max |p.v.| on E=4.2e-07, |Cnu-2sinh| off E=2.7e-07, min density=0.637 (2/pi=0.637)
+curve: max |p.v.| on E=4.1e-07, |Cnu-2sinh| off E=2.5e-07, |mass|=1.9581

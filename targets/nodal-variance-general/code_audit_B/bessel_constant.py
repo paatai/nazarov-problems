@@ -5,7 +5,7 @@ import numpy as np
 from scipy.special import j0,j1,jv
 for R in (10,15,20,30,40):
     g=np.arange(0,R+.1,1.); P=np.array([(a,b) for a in g for b in g])
-        D=P[:,None]-P[None]; r=np.hypot(D[...,0],D[...,1]); th=np.arctan2(D[...,1],D[...,0]); rr=np.where(r>0,r,1.)
+    D=P[:,None]-P[None]; r=np.hypot(D[...,0],D[...,1]); th=np.arctan2(D[...,1],D[...,0]); rr=np.where(r>0,r,1.)
     K1=np.where(r>0,2*j1(rr)/rr,1.); K2=j0(r); K3=j0(r)-jv(2,r)*np.cos(2*th)
     it=lambda K: np.linalg.eigvalsh(K)[-1]
     e=[it(K) for K in (K1,K2,K3)]; print("R=%d  points %d  largest eigenvalue: disc density %.2f | circle %.2f (/R %.3f) | circle, density 1+cos2t %.2f (/R %.3f)"%(R,len(P),e[0],e[1],e[1]/R,e[2],e[2]/R),flush=True)

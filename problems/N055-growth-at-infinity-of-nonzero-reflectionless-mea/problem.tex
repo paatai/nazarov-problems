@@ -35,7 +35,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every non-integer $s\in(1,d-1)$ with $s\le3$, or $s\ge d-3$, or $d\le11$. For every $s\in(1,d-1)$, integer or not, $\mu(B(0,R))\ge cR^b$ for all large $R$ with some explicit exponent $b=b(s)>0$, which can be smaller than $\frac s2$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every non-integer $s\in(1,d-1)$ with $s\le3$, or $s\ge d-3$, or $d\le11$. For all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ for all large $R$ with an explicit $b=b(s)>0$. Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -76,7 +76,7 @@ Let $s\in(1,d-1)$ be not an integer, let $k=\lceil s\rceil$, and suppose that $s
 \item[\textup{(b)}] $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<\dfrac{2k}3$.
 \end{itemize}
 \end{theorem*}
-\noindent For $1<s<\frac43+\eta_d$ the theorem is empty: by Theorem~I on the sheet of problem N052 there is no such $\mu$. (Here $\eta_d>0$ is not explicit.) For $d=3$ and $\frac43<s<2$ the exponents are $\frac4{3s-1}$ in (a) and $\frac43$ in (b). At small scales $\mu(B(x,r))=o(r^t)$ as $r\to0$ for $\mu$-almost every $x$ and every $t<k$ (Theorem~II on the sheet of problem N052).
+\noindent For $1<s<\frac43+\eta_d$ the theorem is empty: by Theorem~I on the sheet of problem N052 there is no such $\mu$. (Here $\eta_d>0$ is not explicit.) For $\frac43<s<2$ the exponents are $\frac4{3s-1}$ in (a) and $\frac43$ in (b). At small scales $\mu(B(x,r))=o(r^t)$ as $r\to0$ for $\mu$-almost every $x$ and every $t<k$ (Theorem~II on the sheet of problem N052).
 
 \begin{corollary*}
 Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$, $d\ge3$.
@@ -92,13 +92,13 @@ Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz trans
 I(R)=\iint_0^\infty\Bigl(\frac{\nu(B(x,r))}{r^s}\Bigr)^2\frac{dr}{r^{1+\kappa}}\,d\nu(x) .
 \]
 \begin{itemize}
-\item \emph{A lower and an upper bound.} Since $\mu\ne0$, we have $I(R)\ge c>0$ for all large $R$, with $c$ depending on $\mu$. On the other hand $I(R)$ is finite and at most $CM(2R)R^{-\kappa}$. This is the bound in step (v) on the sheet of problem N052, with $M(2R)$ in place of its maximal order $R^s$.
+\item \emph{A lower and an upper bound.} Since $\mu\ne0$, we have $I(R)\ge c>0$ for all large $R$, with $c$ depending on $\mu$. On the other hand, the steps (i)--(v) on the sheet of problem N052 show that $I(R)$ is finite and at most $CM(2R)R^{-\kappa}$.
 \item \emph{Part (a).} If $M(2R)$ is much smaller than $R^s$, then the pairs of points at distance at least $\eta R$ contribute less to the bound. Splitting the scales at $\eta R$ and choosing $\eta$ optimally one gets
 \[
 0<c\le I(R)\le C\,M(2R)\,R^{-\kappa}a^{\frac{2-\kappa}{s+1}}\Bigl(1+\log\frac1a\Bigr)^2,\qquad a=\min\Bigl\{1,\frac{M(2R)}{R^s}\Bigr\} .
 \]
 If $M(2R_j)\le CR_j^g$ for some $R_j\to\infty$, this is impossible for $g<\frac{\kappa+2s}{s+3-\kappa}$. As $\kappa\to2(k-s)$ the last number tends to $\frac{2k}{3s+3-2k}$.
-\item \emph{Part (b).} Suppose that $M(R)\le C_1R^g$ for all $R\ge1$, with $g<s$. Then the densities of $\mu$ are small at all large scales, and the Riesz transform of $\mu$ converges at infinity. This improves the bound to
+\item \emph{Part (b).} Suppose that $M(R)\le C_1R^g$ for all $R\ge1$, with $g<s$. Then $\int(1+|y|)^{-s}\,d\mu(y)<\infty$. So the Riesz transform of $\mu$ needs no renormalization at infinity, and it vanishes on $\mu$ in the weak sense. This improves the bound to
 \[
 I(R)\le C\eta^2I(4R)+C_\eta R^{3g-2s-\kappa}\qquad(R\ge1,\ 0<\eta\le1) .
 \]

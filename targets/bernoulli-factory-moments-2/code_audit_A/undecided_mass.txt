@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Output of undecided_mass.py
+
+beta=0 J=5: smallest C in (3.2) 17.787   largest quotient in (R2), A = 2: 9.44
+beta=0 J=7: smallest C in (3.2) 20.114   largest quotient in (R2), A = 2: 10.15
+beta=0 J=9: smallest C in (3.2) 18.875   largest quotient in (R2), A = 2: 10.48
+beta=1 J=5: smallest C in (3.2) 4.371   largest quotient in (R2), A = 2: 3.22
+beta=1 J=7: smallest C in (3.2) 4.402   largest quotient in (R2), A = 2: 3.22
+beta=1 J=9: smallest C in (3.2) 4.008   largest quotient in (R2), A = 2: 3.20
