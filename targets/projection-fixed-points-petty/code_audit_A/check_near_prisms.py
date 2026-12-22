@@ -24,16 +24,17 @@ def F(G,U,m):
     for s in range(3):
         o=minimize(f,rng.normal(size=4)*1e-4*s,args=(g,),method='Powell',options=dict(xtol=1e-7,ftol=1e-10,maxiter=4000)); best=o if best is None or o.fun<best.fun else best
     if len(G)>=3000:
-        o=minimize(f,best.x,method='Nelder-Mead',options=dict(initial_simplex=best.x+np.vstack([np.zeros(4),np.eye(4)*3e-4]),maxfev=60)); return min(o.fun,f(best.x),f(np.zeros(4)))
+        o=minimize(f,best.x,method='Nelder-Mead',options=dict(initial_simplex=best.x+np.vstack([np.zeros(4),np.eye(4)*3e-4]),maxfev=(60 if len(G)<10**6 else 12))); return min(o.fun,f(best.x),f(np.zeros(4)))
     return best.fun
 def run(name,t,m,eta,trials):
     U=np.c_[np.cos(t),np.sin(t)]; m=np.array(m,float); S=np.array(np.meshgrid(*[[-1,1]]*len(t))).reshape(len(t),-1).T@(U*m[:,None]); S=S[ConvexHull(S).vertices]; out=[]
     for _ in range(trials):
         top=np.c_[S,np.ones(len(S))]+eta*rng.normal(size=(len(S),3)); V=np.vstack([top,-top]); G,v=facet_gens(V); G1=Pi(G)/(8*v); v1=vol(G1); G2=Pi(Pi(G1))/(8*v1) if len(G1)<100 else None
-        f1=F(G1,U,m); f2=F(G2,U,m); out.append((f1,f2/f1,(v and (np.abs(np.linalg.det(np.eye(3)))*1)) and f1))
+        f1=F(G1,U,m); f2=F(G2,U,m); out.append((f1,f2/f1))
     r=np.array(out)[:,1]; print('%-34s eta=%.0e  F(K1) from %.1e to %.1e   F(K2)/F(K1): smallest %.4f  median %.4f  largest %.4f'%(name,eta,min(o[0] for o in out),max(o[0] for o in out),r.min(),np.median(r),r.max()),flush=True)
-for eta in(1e-2,1e-3):
-    run('regular hexagon',[0,np.pi/3,2*np.pi/3],[1/3]*3,eta,12)
-    run('hexagon with one short side',[.1,.8,1.6],[.5,.15,.45],eta,12)
-    run('regular octagon',[0,np.pi/4,np.pi/2,3*np.pi/4],[1/4]*4,eta,4)
-    run('square (parallelepiped)',[0,np.pi/2],[.5,.5],eta,12)
+for eta in(1e-2,1e-3,1e-4):
+    run('regular hexagon',[0,np.pi/3,2*np.pi/3],[1/3]*3,eta,8)
+    run('hexagon with one short side',[.1,.8,1.6],[.5,.15,.45],eta,8)
+    run('hexagon, almost a parallelogram',[.1,.8,1.6],[.5,.03,.47],eta,8)
+    run('square (parallelepiped)',[0,np.pi/2],[.5,.5],eta,8)
+run('regular octagon',[0,np.pi/4,np.pi/2,3*np.pi/4],[1/4]*4,1e-2,2)

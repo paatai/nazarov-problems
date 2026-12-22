@@ -1,0 +1,29 @@
+Section 5: B(K) = L(K)+N(K)
+l^3                    max N/min N=1.20  D=0.561  B/D=0.4289  L/D=0.4280  N/D=+0.0009  min nu/mean nu=-3.5
+l^4                    max N/min N=1.31  D=1.328  B/D=0.3990  L/D=0.3972  N/D=+0.0017  min nu/mean nu=-1.8
+l^6                    max N/min N=1.44  D=2.504  B/D=0.3724  L/D=0.3708  N/D=+0.0016  min nu/mean nu=-2.5
+l^10                   max N/min N=1.55  D=3.802  B/D=0.3535  L/D=0.3534  N/D=+0.0001  min nu/mean nu=-6.3
+l^16                   max N/min N=1.61  D=4.695  B/D=0.3434  L/D=0.3455  N/D=-0.0020  min nu/mean nu=-15.9
+4 diagonals, p=4       max N/min N=1.23  D=0.730  B/D=0.8451  L/D=0.8413  N/D=+0.0038  min nu/mean nu=-0.8
+4 diagonals, p=8       max N/min N=1.45  D=2.045  B/D=0.8959  L/D=0.8830  N/D=+0.0129  min nu/mean nu=-0.5
+4 diagonals, p=14      max N/min N=1.56  D=2.994  B/D=0.8777  L/D=0.8577  N/D=+0.0200  min nu/mean nu=-0.9
+random 8 vectors, p=8  max N/min N=3.08  D=5.666  B/D=1.0263  L/D=0.9775  N/D=+0.0488  min nu/mean nu=-9.3
+random 8 vectors, p=12 max N/min N=1.70  D=2.380  B/D=0.5438  L/D=0.5264  N/D=+0.0174  min nu/mean nu=-8.1
+random 8 vectors, p=4  max N/min N=2.39  D=3.203  B/D=1.0699  L/D=1.0477  N/D=+0.0221  min nu/mean nu=-0.5
+random 4 vectors, p=12 max N/min N=2.89  D=7.080  B/D=0.5135  L/D=0.4989  N/D=+0.0146  min nu/mean nu=-38.9
+random 5 vectors, p=8  max N/min N=2.01  D=3.417  B/D=0.7453  L/D=0.7108  N/D=+0.0345  min nu/mean nu=-7.1
+random 7 vectors, p=12 max N/min N=2.10  D=3.336  B/D=0.7508  L/D=0.7207  N/D=+0.0300  min nu/mean nu=-14.8
+random 13 vectors, p=4 max N/min N=1.40  D=0.719  B/D=0.5527  L/D=0.5495  N/D=+0.0032  min nu/mean nu=-0.2
+random 12 vectors, p=4 max N/min N=1.55  D=1.156  B/D=0.5598  L/D=0.5544  N/D=+0.0055  min nu/mean nu=-0.7
+random 5 vectors, p=8  max N/min N=4.28  D=8.973  B/D=1.6842  L/D=1.5747  N/D=+0.1095  min nu/mean nu=-15.1
+random 6 vectors, p=12 max N/min N=1.70  D=2.928  B/D=0.4052  L/D=0.3960  N/D=+0.0092  min nu/mean nu=-7.2
+random 6 vectors, p=4  max N/min N=2.75  D=5.145  B/D=0.8906  L/D=0.8595  N/D=+0.0311  min nu/mean nu=-2.8
+random 5 vectors, p=8  max N/min N=3.06  D=6.771  B/D=1.2288  L/D=1.1642  N/D=+0.0646  min nu/mean nu=-11.4
+Section 4: identities for l^4 and a random body
+  l^4: (4.1) max error 6.8e-07 (size 11.2);  (4.2) max error 1.3e-09 (size 0.27)
+  random, p=4: (4.1) max error 2.0e-05 (size 15.2);  (4.2) max error 8.9e-09 (size 0.63)
+Section 6: star bodies K, L polar of a rounded cube: int e_K dnu_L / ((1/pi) int e_K), L of mean half-width 1
+  gradient direction [0, 1, 0], amplitude 0.05: +0.0184
+  gradient direction [0, 1, 0], amplitude 0.12: +0.0590
+  gradient direction [0, 1, 1], amplitude 0.05: -0.0185
+  gradient direction [0, 1, 1], amplitude 0.12: -0.0631

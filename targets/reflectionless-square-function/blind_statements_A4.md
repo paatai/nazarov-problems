@@ -17,8 +17,8 @@ No proofs and no indication of the method. This file is self-contained for the t
 * *Homogeneous forms and (HF).* For 0 < Re κ < 3-s let W_κ(r) = -r^{1-s-κ}/(s+κ-1); for a function h_κ on (0,∞) let Ψ_κ(p,u) = p^{-2s-κ}h_κ(u/p). For real κ and suitable h_κ the form 𝒬_0 with (W_κ,Ψ_κ) (homogeneous, rotation invariant) is 𝒬_0(ρ) = Σ_{l,m}∫_RM_l(ξ;κ)|∫|y|^{-s-κ/2-iξ}Y_{lm}(y/|y|)ρ(y)dy|^2dξ.
   *(HF) for (s,d)*, d >= 3, 1 < s < 3/2: there are 0 < κ_- < κ_c, s < κ_+ < 3-s, b in [0,κ_-/2), N_0, δ in (0,1/2] with δ > (κ_+-κ_-)/4, and functions h_κ for κ in S = {κ_- < Re κ < κ_+} such that
   (a) κ -> h_κ(x) is analytic, h_κ is locally Lipschitz in x and real for real κ, |h_κ(x)|+x|h_κ'(x)| <= C(1+|Im κ|)^{N_0}x^{1-s-Re κ}(1+x)^b;
-  (b) the multipliers M_l(ξ;κ) extend analytically to |Im ξ| < δ, κ in S, and M_l(i(κ-κ_c)/2;κ) = 0 for all even l if |κ-κ_c|/2 < δ;
-  (c) with N_l = M_l/(ξ^2+(κ-κ_c)^2/4) for even l, N_l = M_l for odd l, ⟨ξ⟩ = (1+l^2+ξ^2)^{1/2}, μ_l(ξ) = ⟨ξ⟩^{s-d-3} for even l and (1+ξ^2)⟨ξ⟩^{s-d-3} for odd l, and N_l = ⟨ξ⟩^κν_l: |∂_ξ^jν_l(ξ;κ)| <= C_j(1+|Im κ|)^{N_j}μ_l(Re ξ)(1+|ξ|)^{-j} for |Im ξ| < δ, κ in S, j >= 0, and ν_l(ξ;κ) >= c_0μ_l(ξ) for real ξ and real κ in S, with constants independent of l.
+  (b) the multipliers M_l(ξ;κ) extend analytically to |Im ξ| < δ, κ in S, and M_l(i(κ-κ_c)/2;κ) = 0 for all l if |κ-κ_c|/2 < δ;
+  (c) with N_l = M_l/(ξ^2+(κ-κ_c)^2/4), ⟨ξ⟩ = (1+l^2+ξ^2)^{1/2}, μ_l(ξ) = ⟨ξ⟩^{s-d-3} and N_l = ⟨ξ⟩^κν_l: |∂_ξ^jν_l(ξ;κ)| <= C_j(1+|Im κ|)^{N_j}μ_l(Re ξ)(1+|ξ|)^{-j} for |Im ξ| < δ, κ in S, j >= 0, and ν_l(ξ;κ) >= c_0μ_l(ξ) for real ξ and real κ in S, with constants independent of l.
 * *The natural correction:* V(u) = ½[(1+s)W(u)+uW'(u)], Ψ(p,u) = -p^{-s-1}V(u). (For W(r) = -r^{1-s-κ}/(s+κ-1) this gives V = (1-κ/2)W.)
 
 ## 2. Facts that may be used (from [A])

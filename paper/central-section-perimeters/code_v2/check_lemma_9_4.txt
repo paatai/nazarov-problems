@@ -1,0 +1,1 @@
+1122 polygons with h>=0.57; largest quotient (per(M°)-2pi)/int (h'/h)^2 = 0.6945979505177967

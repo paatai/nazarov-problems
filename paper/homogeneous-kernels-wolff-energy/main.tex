@@ -17,6 +17,7 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\cH}{\mathcal{H}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\cA}{\mathcal{A}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cG}{\mathcal{G}}
 \newcommand{\cP}{\mathcal{P}}
@@ -119,13 +120,12 @@ This function is symmetric in $y$ and $z$ and homogeneous of degree $-2s$. We ca
 This is a symmetric function of the three points. A measure $\nu$ has \emph{growth} $\Lambda$ if $\nu(B(x,r))\le\Lambda r^s$ for all $x\in\R^d$ and $r>0$.
 
 \begin{proposition}\label{prop:kernel}
-Let $3<s<d$.
-\begin{enumerate}
-\item[(a)] The vertex sum of the function \eqref{eq:B} is $\Sigma_G$ with
+Let $3<s<d$. \textup{(a)} The vertex sum of the function \eqref{eq:B} is $\Sigma_G$ with
 \begin{equation}\label{eq:G}
 G(c)=4c\,(1-c^2)^{-\frac{s-3}2}\qquad(|c|<1).
 \end{equation}
-\item[(b)] Let $\nu$ be a measure with bounded support and growth $\Lambda<\infty$, let $x\in\R^d$ and $\delta>0$. Then the integral
+
+\textup{(b)} Let $\nu$ be a measure with bounded support and growth $\Lambda<\infty$, let $x\in\R^d$ and $\delta>0$. Then the integral
 \begin{equation}\label{eq:Q}
 \cQ_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\ |x-z|>\delta}B_x(y,z)\,d\nu(y)\,d\nu(z)
 \end{equation}
@@ -137,7 +137,6 @@ Here $b_l$ is the continuous even function on $\R$ that is given for $\tau\ne0$ 
 \begin{equation}\label{eq:bl}
 b_l(\tau)=\frac{\pi^{\frac d2-1}\,\Gamma(\frac d2)}4\;\tau^2\bigl(\tau^2+l(l+d-2)+1\bigr)\,\biggl|\frac{\Gamma\bigl(\frac{l-1+i\tau}2\bigr)}{\Gamma\bigl(\frac{l+d+1+i\tau}2\bigr)}\biggr|^2 .
 \end{equation}
-\end{enumerate}
 \end{proposition}
 
 For $s=3$ the function \eqref{eq:B} is the kernel that was found in \cite[(1.2)]{RSF} for the $3$-Riesz transform, in another form. The new point is the factor $\Delta^{3-s}$.
@@ -281,10 +280,7 @@ and $|S|=2\pi^{d/2}/\Gamma(\frac d2)$, we get \eqref{eq:bl}. By Stirling's formu
 
 \section{The power of the area}\label{s:kernel}
 
-In this section $3<s<d$, where $s$ may be an integer, and $a=\frac12(s-3)$. So $d\ge4$ and
-\begin{equation}\label{eq:2a}
-0<2a=s-3<s-1<d-1 .
-\end{equation}
+In this section $3<s<d$, where $s$ may be an integer, and $a=\frac12(s-3)>0$. So $d\ge4$.
 
 \begin{proof}[Proof of Proposition~\textup{\ref{prop:kernel}(a)}]
 Let $P=p^2$, $Q=q^2$ and $R=r^2$. By \eqref{eq:area} $\sin^2\beta=Q\Delta^2/(PQR)$ and $\sin^2\gamma=P\Delta^2/(PQR)$. As $\cos\alpha\cos(\beta-\gamma)=-\cos(\beta+\gamma)\cos(\beta-\gamma)=\sin^2\beta+\sin^2\gamma-1$, we have
@@ -403,7 +399,7 @@ W_\delta(\nu)\le C\sum_{j=1}^N\int\!\!\int_\delta^\infty|V^{g_j}_t\nu(x)|^2\,\fr
 \end{equation}
 \end{proposition}
 
-This is \cite[Proposition~6.3]{RSF}, up to a small change of the class $\cG$. The proof follows the scheme of \cite{JN16,JNRT20,JNT18}. Similar results are \cite[Theorem~3.1]{JNT18} and \cite[Theorem~1.1]{CPT16}. We give the proof for completeness.
+This is \cite[Proposition~6.3]{RSF}, up to small changes. The proof follows the scheme of \cite{JN16,JNRT20,JNT18}. Similar results are \cite[Theorem~3.1]{JNT18} and \cite[Theorem~1.1]{CPT16}. We give the proof for completeness.
 
 \begin{lemma}\label{lem:rigid}
 Let $s\in(1,d)\setminus\Z$, and let $\nu\ne0$ be a measure such that $\int g(z-y)\,d\nu(z)=0$ for all $y\in\supp\nu$ and all $g\in\cG$. Then $\nu$ is a point mass.
@@ -426,7 +422,7 @@ Let $s\in(1,d)\setminus\Z$ and $H\ge1$. There are $N\in\N$ and $\eps_0>0$, which
 \begin{enumerate}
 \item[(i)] $\nu(B(0,1))=1$;
 \item[(ii)] $\nu(B(0,R))\le HR^{s+\frac12}$ for $R\ge1$;
-\item[(iii)] there is a Borel set $E\subset B(0,1)$ with $\nu(E)\ge\frac12$ and $\nu(B(y,t))\le Ht^{s-\frac12}$ for all $y\in E$ and $\frac1N\le t\le1$.
+\item[(iii)] there is a Borel set $\cA\subset B(0,1)$ with $\nu(\cA)\ge\frac12$ and $\nu(B(y,t))\le Ht^{s-\frac12}$ for all $y\in\cA$ and $\frac1N\le t\le1$.
 \end{enumerate}
 Then
 \[
@@ -439,7 +435,7 @@ If not, then for every $k\in\N$ there is a measure $\nu_k$ that satisfies (i)--(
 \[
 \int\chi(y)\int_{1/R}^R|V^{g_j}_t\nu(y)|^2\,\frac{dt}t\,d\nu(y)=\lim_{k\to\infty}\int\chi(y)\int_{1/R}^R|V^{g_j}_t\nu_k(y)|^2\,\frac{dt}t\,d\nu_k(y)=0 .
 \]
-By continuity $V^{g_j}_t\nu(y)=0$ for all $j$, $t>0$ and $y\in\supp\nu$. With $t=1$ and the choice of the sequence $(g_j)$ we see that $\nu$ satisfies the hypothesis of Lemma~\ref{lem:rigid}. So $\nu=c\,\delta_{y_0}$ with $|y_0|\le1$ and $c\ge1$. Let $0<\varrho<\frac14$. The compact set $\overline{B(0,1)}\setminus B(y_0,\varrho)$ is a null set of $\nu$, so $\nu_k(B(0,1)\setminus B(y_0,\varrho))<\frac12$ for large $k$. Hence the set $E=E_k$ in (iii) contains a point $y_k\in B(y_0,\varrho)$, and for $k\ge\frac1{2\varrho}$
+By continuity $V^{g_j}_t\nu(y)=0$ for all $j$, $t>0$ and $y\in\supp\nu$. With $t=1$ and the choice of the sequence $(g_j)$ we see that $\nu$ satisfies the hypothesis of Lemma~\ref{lem:rigid}. So $\nu=c\,\delta_{y_0}$ with $|y_0|\le1$ and $c\ge1$. Let $0<\varrho<\frac14$. The compact set $\overline{B(0,1)}\setminus B(y_0,\varrho)$ is a null set of $\nu$, so $\nu_k(B(0,1)\setminus B(y_0,\varrho))<\frac12$ for large $k$. Hence the set $\cA=\cA_k$ in (iii) contains a point $y_k\in B(y_0,\varrho)$, and for $k\ge\frac1{2\varrho}$
 \[
 \nu_k(B(y_0,\varrho))\le\nu_k(B(y_k,2\varrho))\le H(2\varrho)^{s-\frac12} .
 \]
@@ -456,10 +452,10 @@ Indeed, we cover $B(y,Mr)$ by $C(d)M^d$ balls $B_i$ of radius $\frac r2$. If $x\
 Let $H\ge1$ be a number that will be chosen below, depending only on $d$ and $s$. Let $x\in\supp\nu$ and $r\ge\delta$. We call the pair $(x,r)$
 \begin{itemize}
 \item \emph{dominated from above} if $\theta(x,t)>H(\frac tr)^{1/2}\theta(x,r)$ for some $t\ge r$;
-\item \emph{dominated from below} if $\nu(E')>\frac12\nu(B(x,r))$, where $E'=E'_{x,r}$ is the set of all $y\in B(x,r)$ such that $\theta(y,t)>H(\frac rt)^{1/2}\theta(x,r)$ for some $t\in[\delta,r]$;
+\item \emph{dominated from below} if $\nu(\cA')>\frac12\nu(B(x,r))$, where $\cA'=\cA'_{x,r}$ is the set of all $y\in B(x,r)$ such that $\theta(y,t)>H(\frac rt)^{1/2}\theta(x,r)$ for some $t\in[\delta,r]$;
 \item \emph{normal} in all other cases.
 \end{itemize}
-These sets of pairs are Borel sets: $(x,r)\mapsto\nu(B(x,r))$ is lower semicontinuous, it suffices to consider $t=\delta$ and rational $t$, and $(x,r)\mapsto\nu(E'_{x,r})$ is a Borel function by Fubini's theorem.
+These sets of pairs are Borel sets: $(x,r)\mapsto\nu(B(x,r))$ is lower semicontinuous, it suffices to consider $t=\delta$ and rational $t$, and $(x,r)\mapsto\nu(\cA'_{x,r})$ is a Borel function by Fubini's theorem.
 
 \emph{Domination from above.} Let $t$ be as in the definition. Then for all $t'\in[t,2t]$
 \[
@@ -469,11 +465,11 @@ We integrate over $r\in[\delta,\infty)$ with respect to $\frac{dr}r$ and use $\i
 
 \emph{Domination from below.} In the same way $\sup_{\delta\le t\le r}\frac tr\theta(y,t)^2\le C\int_\delta^{2r}\frac tr\theta(y,t)^2\frac{dt}t$, and
 \[
-\tfrac12\,\nu(B(x,r))\,\theta(x,r)^2\le\int_{E'}\theta(x,r)^2\,d\nu(y)\le CH^{-2}\int_{B(x,r)}\int_\delta^{2r}\frac tr\,\theta(y,t)^2\,\frac{dt}t\,d\nu(y).
+\tfrac12\,\nu(B(x,r))\,\theta(x,r)^2\le\int_{\cA'}\theta(x,r)^2\,d\nu(y)\le CH^{-2}\int_{B(x,r)}\int_\delta^{2r}\frac tr\,\theta(y,t)^2\,\frac{dt}t\,d\nu(y).
 \]
 We divide by $\nu(B(x,r))$, integrate over $x$ and $r$, exchange the order of integration and use \eqref{eq:cover} with $M=1$ and $\int_{t/2}^\infty\frac tr\frac{dr}r=2$. So the pairs that are dominated from below contribute at most $C_2H^{-2}W$. We fix $H$ such that $(C_1+C_2)H^{-2}\le\frac12$, and we let $N$ and $\eps_0$ be the numbers that belong to $H$ in Lemma~\ref{lem:compact}.
 
-\emph{Normal pairs.} Let $(x,r)$ be normal and $r\ge N\delta$. Let $\nu_{x,r}(F)=\nu(x+rF)/\nu(B(x,r))$. We check the hypotheses of Lemma~\ref{lem:compact}. (i) is clear. For $R\ge1$ we have $\nu_{x,r}(B(0,R))=R^s\theta(x,Rr)/\theta(x,r)\le HR^{s+\frac12}$. Let $E$ be the set of all $y\in B(0,1)$ with $x+ry\notin E'$; then $\nu_{x,r}(E)\ge\frac12$. If $y\in E$ and $\frac1N\le t\le1$, then $rt\in[\delta,r]$ and $\nu_{x,r}(B(y,t))=t^s\theta(x+ry,rt)/\theta(x,r)\le Ht^{s-\frac12}$. Moreover $V^g_t\nu_{x,r}(y)=V^g_{rt}\nu(x+ry)/\theta(x,r)$. So Lemma~\ref{lem:compact} gives
+\emph{Normal pairs.} Let $(x,r)$ be normal and $r\ge N\delta$. Let $\nu_{x,r}(F)=\nu(x+rF)/\nu(B(x,r))$. We check the hypotheses of Lemma~\ref{lem:compact}. (i) is clear. For $R\ge1$ we have $\nu_{x,r}(B(0,R))=R^s\theta(x,Rr)/\theta(x,r)\le HR^{s+\frac12}$. Let $\cA$ be the set of all $y\in B(0,1)$ with $x+ry\notin\cA'$; then $\nu_{x,r}(\cA)\ge\frac12$. If $y\in\cA$ and $\frac1N\le t\le1$, then $rt\in[\delta,r]$ and $\nu_{x,r}(B(y,t))=t^s\theta(x+ry,rt)/\theta(x,r)\le Ht^{s-\frac12}$. Moreover $V^g_t\nu_{x,r}(y)=V^g_{rt}\nu(x+ry)/\theta(x,r)$. So Lemma~\ref{lem:compact} gives
 \[
 \eps_0\,\theta(x,r)^2\le\frac1{\nu(B(x,r))}\int_{B(x,Nr)}\int_{r/N}^{Nr}\sum_{j=1}^N|V^{g_j}_t\nu(y)|^2\,\frac{dt}t\,d\nu(y).
 \]
@@ -744,7 +740,7 @@ I_0\ge\frac1{|S|}\sum_lN(l)\int_\R b_l(\tau)\,\wh\psi_l(\tau)\,d\tau .
 If $I_0=0$, then $b_l\wh\psi_l=0$ for all $l$, because these functions are non-negative and continuous. By Lemma~\ref{lem:positive} $\wh\psi_l=0$ on $\R\setminus\{0\}$ and by continuity on $\R$. So $\psi=0$ almost everywhere, by the uniqueness of the transform, and everywhere by continuity. As $\Phi$ is homogeneous, $\Phi=0$ on $\cT$, and since $\Phi$ is real analytic on $(0,\infty)^3$, $\Phi=0$. This proves Proposition~\ref{prop:dual} for $s>3$.
 
 \subsection{The case \texorpdfstring{$1<s\le3$}{1<s<=3}}\label{ss:small}
-Let $B^\sharp_x(y,z)$ be the kernel in \cite[(1.2)]{RSF} for the order $s$. It is symmetric in $y$ and $z$, homogeneous of degree $-2s$, a continuous function of $p,q,r$ for distinct points, and its vertex sum is $2(s-1)\Sigma_F$ with $F(c)=c$. On $\R\times S$, in the coordinates of Section~\ref{ss:int}, it is at most $C\varpi^{1-s}$ for $|t|\le1$ and at most $Ce^{-|t|}$ for $|t|\ge1$ \cite[Lemma~2.1]{RSF}. By \cite[Theorem~1.1]{RSF} and \eqref{eq:mellin} its transforms are the multipliers in \cite[(1.3)]{RSF}, multiplied by $2\pi$, and by \cite[Theorem~1.2 and Corollary~1.3(a)]{RSF} these are positive for $\tau\ne0$, because $s\le3$. So we can repeat the proof with $B^\sharp$ in place of $B$ and with the single function $\beta_0=B^\sharp$. In place of \eqref{eq:integrable} we need that $(1+\varpi^{1-s})|\psi|$ is integrable, which holds because $s-1+2\sigma_*<s-1+\delta_0=d-1$. In place of \eqref{eq:zero} we get $J(B^\sharp\Phi)=2(s-1)\,\wh\psi_1(0)=0$, and as before $J(B^\sharp\Phi)=I_0>0$ unless $\Phi=0$. For $s\le3$ only the hypotheses $\wh\psi_l\ge0$ and $\wh\psi_1(0)=0$ are used.\qed
+Let $B^\sharp_x(y,z)$ be the kernel in \cite[(1.2)]{RSF} for the order $s$. It is symmetric in $y$ and $z$, homogeneous of degree $-2s$, a continuous function of $p,q,r$ for distinct points, and its vertex sum is $2(s-1)\Sigma_F$ with $F(c)=c$. On $\R\times S$, in the coordinates of Section~\ref{ss:int}, its absolute value is at most $C\varpi^{1-s}$ for $|t|\le1$ and at most $Ce^{-|t|}$ for $|t|\ge1$ \cite[Lemma~2.1]{RSF}. Its transforms are the multipliers in \cite[(1.3)]{RSF}, multiplied by $2\pi$; to see this, compare \cite[(1.5)]{RSF} with \eqref{eq:mellin} for the densities $|y|^{s-d}g(\log|y|)Y_{lm}(y/|y|)$, $g\in C_c^\infty(\R)$. By \cite[Theorem~1.2 and Corollary~1.3(a)]{RSF} these are positive for $\tau\ne0$, because $s\le3$. So we can repeat the proof with $B^\sharp$ in place of $B$, with the single function $\beta_0=B^\sharp$, and with $\varpi^{1-s}$, $s-1<d$, in place of $\varpi^{-2}$. In place of \eqref{eq:integrable} we need that $(1+\varpi^{1-s})|\psi|$ is integrable, which holds because $s-1+2\sigma_*<s-1+\delta_0=d-1$. In place of \eqref{eq:zero} we get $J(B^\sharp\Phi)=2(s-1)\,\wh\psi_1(0)=0$, and as before $J(B^\sharp\Phi)=I_0>0$ unless $\Phi=0$. For $s\le3$ only the hypotheses $\wh\psi_l\ge0$ and $\wh\psi_1(0)=0$ are used.\qed
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.

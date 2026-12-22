@@ -1,0 +1,10 @@
+(a) max |per_formula - per_3d| over s in [0,1]: 1.7763568394002505e-15
+(b) Abel identity:
+    y=0.30  LHS=0.002178302779  RHS=0.002178302779  diff=3.51e-17
+    y=0.60  LHS=0.014161177138  RHS=0.014161177138  diff=8.67e-17
+    y=0.90  LHS=0.030096645670  RHS=0.030096645670  diff=1.08e-16
+    y=1.00  LHS=0.032202412319  RHS=0.032202412319  diff=7.63e-17
+(c) differentiated identity (central difference of LHS):
+    y=0.30  dLHS/dy=0.0209009483  formula=0.0209009479  diff=3.54e-10
+    y=0.60  dLHS/dy=0.0561543639  formula=0.0561543650  diff=-1.10e-09
+    y=0.90  dLHS/dy=0.0347828471  formula=0.0347828491  diff=-1.97e-09

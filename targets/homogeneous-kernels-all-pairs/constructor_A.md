@@ -294,3 +294,15 @@ On the other side replace $G$ by a smooth odd function $H$ that agrees with $G$ 
 # Times (PT, 22 December 2026)
 
 06:58–07:20 reading of the rules, of [I], [N], [N2], of the duality report and of the reverse audit; 07:20 the area power; 07:21 numerical test of its positivity; 07:45–07:48 numerical test of the comparison of vertex sums; 07:50–08:01 this text; then a second reading, finished at 08:07, and small corrections, the last one at 08:09 (changes: one letter in Section 10 that had two meanings, wording of remarks 12.3 and 12.4).
+
+---
+
+# Errata after the audit (22 December 2026)
+
+From `audit_hostile_A.md` (Section 6) and `blind_reconstruction_A.md`. The audited text has md5 c558f84e46bb3db41dce3f78f6366614; only this section was added. **No proof changes.**
+
+1. **Section 17 (sheet text)** is replaced by the text on the sheet N056. The fixes: (F1) "sides at v" means the product of the two sides at v; (F2) no range macros; (F3) one constant for all kernels is the convention of the source, but by Theorem 2 a constant that depends on the kernel is enough; (F4) the step from the square functions to the Wolff energy holds for every non-integer s, without a condition on (s,d); (F5) the earlier theorem on the Riesz kernels alone stays on the sheet, because its hypothesis is weaker.
+2. **Section 8, truncations.** {|x−y| > ε} is the increasing union of the sets {|x−y| ≥ ε'}, ε' > ε. By Fatou's lemma the bound of the source gives the bound for the open truncation for every ε, not only for almost every one.
+3. **(I5)** has two further sources: Jaye–Nazarov–Tolsa, Adv. Math. 339 (2018), Theorem 3.1 (refereed; with the reduction in `blind_reconstruction_A.md`, Lemma 6), and `targets/square-function-sio-direct/AUDIT.md`, Part 4 (elementary, without compactness). With them only the harmonics of degree l = 1 are needed in Proposition 4.4.
+4. **(I3)** is needed only for σ = 3, and there the kernel and its multipliers are elementary: with the angles α, β, γ at x, y, z, B^(3)_x(y,z) = 4cos α cos(β−γ)/(pqr)², and b_l^(3)(τ) = ¼π^(d/2−1)Γ(d/2)·τ²(τ²+l(l+d−2)+1)·|Γ((l−1+iτ)/2)/Γ((l+d+1+iτ)/2)|² (`audit_hostile_A.md`, 3.8). For all 1 < σ ≤ 3 there is a short proof of the positivity in `blind_reconstruction_A.md`, 7.2.
+5. **A shorter comparison** (`blind_reconstruction_A.md`, Lemmas 1, 3, 4): approximate c(1−c²)^(−a) by odd polynomials in the norm sup(|F|(sin θ)^b+|F'|(sin θ)^(b+1)), F(θ) = f(cos θ), s−σ < b < s−1. Then neither the sign of the vertex sum on nearly collinear triangles (Lemma 6.1(ii)) nor the positivity of the measure in (6.2) nor the two parameters M, κ are needed.

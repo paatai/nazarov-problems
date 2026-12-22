@@ -39,7 +39,8 @@ Numbering here as in the constructor files. On the sheet: Theorem 7 with Corolla
 | `audit_hostile_A2.md` | `ac5c40a8a4af4a7eb538a8042d477649` | final, 08:14 PT |
 | `audit_hostile_A3.md` | `a396639a219a67aba760001297dfbba5` | final, 08:14 PT |
 | `blind_reconstruction_A2.md` | `3ea8c85ab437320169b375112de6e8a6` | final, 08:01 PT |
-| `blind_reconstruction_A3.md` | `2d4b2211c3dca4fde170c564f0d89b58` | proofs complete, 08:13 PT (its section on literature is not filled in; the search is in the hostile audit) |
+| `blind_reconstruction_A3.md` | `2d4b2211c3dca4fde170c564f0d89b58` | proofs complete, 08:13 PT (the version of the record and of the third reading) |
+| `blind_reconstruction_A3.md` | `473feff39cbbf9b3fff4b47ab2fbd00c` | final, 08:35 PT: section on literature and a check for n = 4 added, proofs unchanged |
 
 Programs: `code_A/verify_theorem4.py` (md5 `ef5f7e3c8bf00cbe0a935b9529eee849`; rigorous, used in the constructor's proof of Theorem 4), `code_audit_A2/verify_own.py` (rigorous, own program of the auditor for the same inequalities), `code_blind_A2/rigorous.py` (rigorous; replaced by the proof by hand below). Evidence only: the other files of `code_audit_A2/`, `code_audit_A3/`, `code_blind_A2/`, `code_blind_A3/`.
 
@@ -81,7 +82,7 @@ All are listed in the errata of the constructor files; no theorem and no step of
 2. If per_K ≡ 2π and 𝒯(K) ≥ −(8π/200)D, then K = B (`code_audit_A2/verify_variant.py`, rigorous). So a lower bound of this form for all convex bodies would answer N114.
 
 ## Known and new
-- *Known.* The generating measure of the polar body as test measure (Busemann–Petty problem and its variants); the classes "polar of a zonoid", "unit ball of a subspace of L¹", "polar projection body" are equal (Minkowski, Bolker, Koldobsky); analytic deformations of the ball in all dimensions (Rusu 2008); origin-symmetric polytopes among themselves in ℝⁿ (Yaskin 2010).
+- *Known.* The generating measure of the polar body as test measure (Busemann–Petty problem and its variants); the classes "polar of a zonoid", "unit ball of a subspace of L¹", "polar projection body" are equal (Minkowski, Bolker, Koldobsky); analytic deformations of the ball in all dimensions (Rusu 2008, Theorem 7), who also conjectured the global statement for all n and i (thesis, Conjecture 2); Theorem 7 and Corollary 8 confirm this conjecture near the ball; origin-symmetric polytopes among themselves in ℝⁿ (Yaskin 2010).
 - *New as far as we can tell.* Theorems 4, 5, 7, Proposition 6, Corollary 8. Searches of 22 December 2026 in both hostile audits.
 
 ## What stays open

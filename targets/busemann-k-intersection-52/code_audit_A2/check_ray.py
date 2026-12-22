@@ -24,8 +24,8 @@ def B(a, b, n, kap):                                          # int_0^1 s^(kap-1
     return tot
 
 
-def xint(f, k):                                               # int_1^infty f(x) dx, x = 1/y, f(x) = O(x^(-k/2-2)): Gauss-Jacobi rule for the weight y^(k/2)
-    t, wt = roots_jacobi(40, 0, k / 2); y = (t + 1) / 2; return sum(wi * 2 ** (-k / 2 - 1) * yi ** (-k / 2 - 2) * f(1 / yi) for wi, yi in zip(wt, y))
+def xint(f, k, e=0):                                          # int_1^infty f(x) dx, x = 1/y, f(x) = O(x^(-b-2)), b = k/2-e: Gauss-Jacobi rule for the weight y^b
+    b = k / 2 - e; t, wt = roots_jacobi(40, 0, b); y = (t + 1) / 2; return sum(wi * 2 ** (-b - 1) * yi ** (-b - 2) * f(1 / yi) for wi, yi in zip(wt, y))
 
 
 def J(a, n, k): kap, ck, w = parts(n, k); ar = np.abs(a(r)); return ck * np.real(B(a, a, n, kap)) + ck * xint(lambda x: w(x) * np.sum(r ** n * ar ** (x + 1)) * dv, k)
@@ -47,7 +47,7 @@ for n, k in ((2, .5), (3, 1.), (3, .3), (5, 2.), (6, 2.4), (8, 3.)):
     kap, ck, w = parts(n, k); err = 0
     for _ in range(12):
         pr = rng.dirichlet(np.ones(3)) * np.exp(2j * np.pi * rng.uniform(size=3)); sg = 10 ** rng.uniform(-.7, .7, 3); a = lambda r: sum(p * np.exp(-np.pi * q * r ** 2) for p, q in zip(pr, sg)); hh = lambda r: a(r) - G(r); hr, gr = hh(r), G(r).real      # |a| <= 1, otherwise J[a] is infinite
-        rhs = JG(n, k) + np.real(np.sum(r ** k * hr) * dv) + ck * np.real(B(hh, hh, n, kap)) + ck * xint(lambda x: w(x) * np.sum(r ** n * (np.abs(gr + hr) ** (x + 1) - gr ** (x + 1) - (x + 1) * gr ** x * hr.real)) * dv, k); err = max(err, abs(J(a, n, k) - rhs) / abs(rhs))
+        rhs = JG(n, k) + np.real(np.sum(r ** k * hr) * dv + hr[0] * r[0] ** k / k) + ck * np.real(B(hh, hh, n, kap)) + ck * xint(lambda x: w(x) * np.sum(r ** n * (np.abs(gr + hr) ** (x + 1) - gr ** (x + 1) - (x + 1) * gr ** x * hr.real)) * dv, k, 1); err = max(err, abs(J(a, n, k) - rhs) / abs(rhs))
     print('   n=%d k=%.1f: J[G] numerically/closed form = %.10f, identity: max relative error %.1e' % (n, k, J(G, n, k) / JG(n, k), err))
 print('3. Lemma 1')
 for n, k in ((2, .5), (3, 1.), (5, 2.), (6, 2.4), (8, 3.)):
@@ -60,5 +60,5 @@ print('4. inequality (3) for k <= 0')
 for n, k in ((2, 0.), (3, 0.), (3, -.5), (4, -1.), (5, -1.9), (3, -1.5)):
     m = 1e9
     for _ in range(40):
-        c = rng.dirichlet(np.ones(3)); s = 10 ** rng.uniform(-.5, .5, 3); om = rng.uniform(0, 1.5, 3) * rng.integers(2); a = lambda r: sum(ci * np.exp(-np.pi * si * r ** 2) * np.cos(2 * np.pi * oi * r) for ci, si, oi in zip(c, s, om)); hh = lambda r: a(r) - G(r); I = np.sum(r ** k * hh(r)) * dv; q = np.sum(r ** n * np.abs(hh(r)) ** 2) * dv; m = min(m, (J(a, n, k) - JG(n, k) - I) / q)
+        c = rng.dirichlet(np.ones(3)); s = 10 ** rng.uniform(-.5, .5, 3); om = rng.uniform(0, 1.5, 3) * rng.integers(2); a = lambda r: sum(ci * np.exp(-np.pi * si * r ** 2) * np.cos(2 * np.pi * oi * r) for ci, si, oi in zip(c, s, om)); hh = lambda r: a(r) - G(r).real; c2r = np.pi - np.pi * np.sum(c * s) - 2 * np.pi ** 2 * np.sum(c * om ** 2); I = np.sum(r ** k * hh(r)) * dv + c2r * r[0] ** (k + 2) / (k + 2); q = np.sum(r ** n * np.abs(hh(r)) ** 2) * dv; m = min(m, (J(a, n, k) - JG(n, k) - I) / q)
     print('   n=%d k=%.1f (p=%.1f): J[G] num/closed %.8f, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = %.4f' % (n, k, -k, J(G, n, k) / JG(n, k), m))

@@ -3,14 +3,14 @@ Curated by Paata Ivanisvili
 # Independent blind reconstruction of `blind_statements_A.md` (ball, chords or sections, brightness)
 
 * Statements file: md5 `4626059b1dd3c96369a2f22bb6936656`, read 07:12 PT, 22 December 2026.
-* Level 1. Until the time of this version (first version, 08:38 PT) no other file of the folder has been opened (see section 11 for the log).
-* All proofs below are my own. The code is in `code_blind_A/`.
+* Level 1 throughout: the hints file and all other files of the folder were not opened (log in section 11). All proofs below are my own and were written down before the literature search.
+* Code in `code_blind_A/` (rigorous parts: `verify.cpp` with `certificates.txt`, `check_small_c.py`, `check_pinching.py`; the other scripts are searches or tests).
 
 ## 0. Verdicts
 
 | statement | verdict | remarks |
 |---|---|---|
-| Claim 1 (d = 3, equal chords, constant brightness) | VALID | full proof for all convex bodies; sections 1, 3–7; one step (a pointwise inequality in 2 or 3 variables, for 63 intervals of the parameter c) is verified by my own interval arithmetic program; the range of the parameter near the ball is done by hand |
+| Claim 1 (d = 3, equal chords, constant brightness) | VALID | full proof for all convex bodies, sections 1, 3–7; one step (a pointwise inequality in 2 or 3 variables, for 63 intervals of the parameter c) is verified by my own interval arithmetic program; the range of the parameter near the ball is done by hand |
 | Claim 2 (d = 3, equal central sections, constant brightness) | VALID | same proof with other constants |
 | Claim 3 (odd φ, every d ≥ 3) | VALID | full proof by hand, section 2 (one page) |
 | Claim 4, local statement | VALID | full proof by hand, section 8; it works exactly for k > (d−1)/2 |
@@ -66,11 +66,11 @@ Let m = d−1 ≥ 2, G(u) = ∫_{C_u}(∂_uφ)², T = ∇φ⊗∇φ (a symmetric
 
 **Step 1: (Δ+m)G = R[E], E = div div T+|∇φ|².** Let τ_{ij} be the extension of T to R^d∖{o}, homogeneous of degree 0 (so τ(x)x = 0). For ξ ≠ 0 put F(ξ) = ∫_S τ_{ij}(θ)ξ_iξ_jδ(⟨θ,ξ⟩)dσ(θ) = |ξ|^{−1}∫_{C_{ξ/|ξ|}}τ_{ij}ξ_iξ_j. F is homogeneous of degree 1 and F = G on S, so Δ_{R^d}F = (Δ_S+(d−1))G on S. For a tangent field V on S and a C¹ function ψ: R → R one has div_S(Vψ(⟨θ,ξ⟩)) = ψ div V+ψ′⟨V,ξ⟩; hence, in the sense of distributions in ξ ≠ 0, ∫⟨V,ξ⟩δ′(⟨θ,ξ⟩) = −∫div V δ(⟨θ,ξ⟩). Differentiate F twice; ∂_l δ(⟨θ,ξ⟩) = θ_lδ′, and τθ = 0, |θ| = 1:
  Δ_ξF = ∫[2 tr T δ + 4(τξ)·θ δ′ + τ_{ij}ξ_iξ_jδ″] = ∫[2 tr T δ+τ_{ij}ξ_iξ_jδ″].
-With V = T ξ^{tan} (ξ^{tan} is the tangential part of ξ; ⟨V,ξ⟩ = τ_{ij}ξ_iξ_j) and ∇ξ^{tan} = −⟨θ,ξ⟩ id: div V = ⟨div T,ξ⟩−⟨θ,ξ⟩tr T. So ∫τξξδ″ = −∫div V δ′ = −∫⟨div T,ξ⟩δ′+∫tr T⟨θ,ξ⟩δ′ = ∫div div T δ−∫tr T δ, since tδ′(t) = −δ(t). The sum is ∫(div div T+tr T)δ, and tr T = |∇φ|². (φ ∈ C³ gives div div T ∈ C⁰, enough for the last integration by parts in the weak sense; formula 2.1 below is the classical form.) ∎
+With V = T ξ^{tan} (ξ^{tan} is the tangential part of ξ; ⟨V,ξ⟩ = τ_{ij}ξ_iξ_j) and ∇ξ^{tan} = −⟨θ,ξ⟩ id: div V = ⟨div T,ξ⟩−⟨θ,ξ⟩tr T. So ∫τξξδ″ = −∫div V δ′ = −∫⟨div T,ξ⟩δ′+∫tr T⟨θ,ξ⟩δ′ = ∫div div T δ−∫tr T δ, since tδ′(t) = −δ(t). The sum is ∫(div div T+tr T)δ, and tr T = |∇φ|². (φ ∈ C³, so T ∈ C² and all integrations by parts are classical for smooth approximations of δ.) ∎
 
-**Step 2.** Assume G ≡ c₀. Then R[E] = mc₀ is constant, E is even and continuous (as a distribution it is the double divergence of a C² tensor, so it is a continuous function), and R is injective on even functions, so E ≡ c₁ := mc₀/|S^{d−2}| ≥ 0. With div T = Δφ∇φ+½∇|∇φ|², div div T = (Δφ)²+⟨∇φ,∇Δφ⟩+½Δ|∇φ|², and Bochner's formula ½Δ|∇φ|² = |∇²φ|²+⟨∇φ,∇Δφ⟩+(m−1)|∇φ|² (Ric = m−1), we get
+**Step 2.** Assume G ≡ c₀. Then R[E] = mc₀ is constant, E is even and continuous, and R is injective on even functions, so E ≡ c₁ := mc₀/|S^{d−2}| ≥ 0. With div T = Δφ∇φ+½∇|∇φ|², div div T = (Δφ)²+⟨∇φ,∇Δφ⟩+½Δ|∇φ|², and Bochner's formula ½Δ|∇φ|² = |∇²φ|²+⟨∇φ,∇Δφ⟩+(m−1)|∇φ|² (Ric = m−1), we get
  E = |∇²φ|²+(Δφ)²+2⟨∇φ,∇Δφ⟩+m|∇φ|² ≡ c₁.  (2.1)
-(For φ ∈ C³ all terms are continuous, and ½Δ|∇φ|² is understood in the weak sense and given by Bochner's formula, by approximation.)
+(φ ∈ C³, so Δφ ∈ C¹, |∇φ|² ∈ C² and all terms are classical.)
 
 **Step 3.** The integral of a divergence is 0, so the mean value of |∇φ|² is c₁. Let y = Δφ, a C¹ function. At a maximum point of |y| we have ∇y = 0 and by (2.1) and |∇²φ|² ≥ y²/m: (1+1/m)y² ≤ c₁. So sup y² ≤ mc₁/(m+1). On the other hand φ is odd, so it has mean value 0, and since the first positive eigenvalue of −Δ is m, avg y² ≥ m·avg|∇φ|² = mc₁. Hence mc₁ ≤ mc₁/(m+1), c₁ = 0, ∇φ = 0, and φ = 0 as φ is odd. ∎
 
@@ -293,8 +293,25 @@ So τ = 0, i.e. c = 1 and K is a ball with centre o. ∎ (For d = 3 the statemen
 
 ## 10. Questions (b), (c)
 
-To be written after the literature search.
+**(b) Sources** (search made after the proofs were written, 08:49–08:52 PT).
 
-## 11. Log
+* Claim 1 is Question 13 in D. Ryabogin, V. Yaskin, A. Zvavitch, *Harmonic analysis and uniqueness questions in convex geometry* (Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. 25, 2013); the authors say that it was suggested by R. J. Gardner. I found no paper which answers it.
+* Claim 2: I found no source. Near results: E. Makai, H. Martini, *On bodies associated with a given convex body*, Canad. Math. Bull. 39 (1996), Theorem 3: if the central sections and the maximal sections have constant volume then K is a ball; it follows that the statement with sections and projections is simple if the two constants are equal (central section ≤ maximal section ≤ projection), which is the case c = 1 here. The case of two different constants is the content of Claim 2. (The survey above also asks, as an old question of Bonnesen, whether constant maximal sections and constant brightness characterise the ball; this is a different problem.)
+* For two projection functions instead of a section function: S. Nakajima (1926, d = 3, C² boundary), R. Howard (Adv. Math. 204 (2006), constant width and brightness, d = 3, all convex bodies), R. Howard and D. Hug, D. Hug (Proc. Amer. Math. Soc. 137 (2009)). The regularity argument of Lemma 1 (semiconvex plus semiconcave gives C^{1,1}) is of the same kind as in these papers.
+* For Claims 3 and 4 I found no source.
 
-07:12 PT statements file read. 08:38 PT first version. No other file of the folder opened so far. No git command.
+**(c) Weaker hypotheses.**
+
+1. Claims 1 and 2 use only ρ^k(θ)+ρ^k(−θ) = const (k = 1, 2), the convexity of K, and S_K+S_{−K} = const·σ. It is enough to know the areas of the projections for a dense set of directions (continuity), and "constant sections" for a dense set of planes.
+2. Claim 3: "odd" can be replaced by "odd or even" (conclusion φ = const). φ ∈ C^{1,1} should be enough: then (2.1) is a transport equation for Δφ ∈ L^∞ along the Lipschitz field ∇φ, and L^p estimates with large p can replace the maximum point; I did not carry this out.
+3. Claim 4: k may be a real number in ((d−1)/2, d−1] if the first hypothesis is replaced by (S_k). For k < (d−1)/2 the second order argument has the wrong sign; I do not know whether the statement is true. For k = (d−1)/2 the constants are equal; for d = 3 the statement is then Claim 1.
+4. k = d−1: the constant 4d/(d+1)² is not sharp for the method. The same argument (ω = ω₂) works, according to a floating point computation that I did not certify, as long as the relative volume 1−M of the central sections of the inner ball is at least 0.69 (d = 3), 0.56 (d = 4), 0.46 (d = 5), 0.39 (d = 6), 0.23 (d = 10), 0.10 (d = 20), 0.032 (d = 50), i.e. about 2.3/d; with the torsional rigidity of the hemisphere instead of the eigenvalue it is still a little better. For d = 3 no such hypothesis is needed (Claim 2). Whether it can be omitted for d ≥ 4 is not decided here.
+5. That o is an interior point is needed for the formulation; convexity is used in Lemma 1, (4.1), (4.2), D_± ≥ 0 and the bound of the gradient.
+
+## 11. Log (Pacific times, 22 December 2026)
+
+* 07:12 statements file read. 07:12–08:47 level 1 work.
+* 08:08 a second task (`blind_statements_A2.md`) was announced; that file was not opened before this report was finished. At the same time I listed the names of the files of the folder; no content was read.
+* 08:20 first version saved (Claims 1–3); 08:21 all certificates verified; 08:29 section 8; 08:47 section 9.
+* 08:49–08:52 literature search: six searches; no result came from a copy of this repository. 08:55 final reading and small corrections of wording.
+* The hints file was not opened. No git command was used.

@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+# output of: python3 steady_and_moment.py 256 .15 .002
+(1) iterations 15, residual 2.0e-13, theta-factor 1.0848, max|phi| 0.146; mixed derivative at P1 1.3204 (A = 2), sup over l of its deviation from A cos: 0.680
+(2) t 0.00  e^{lam t}     1.00  max|grad theta|    2.95  Q 2.283e-03  Q e^{lam t}/Q0 1.000  min w on x>0: -7.3e-18
+(2) t 0.26  e^{lam t}     1.40  max|grad theta|    2.95  Q 1.177e-03  Q e^{lam t}/Q0 0.722  min w on x>0: -1.8e-08
+(2) t 0.51  e^{lam t}     1.96  max|grad theta|    3.89  Q 6.034e-04  Q e^{lam t}/Q0 0.517  min w on x>0: -1.2e-05
+(2) t 0.76  e^{lam t}     2.73  max|grad theta|    5.34  Q 3.083e-04  Q e^{lam t}/Q0 0.369  min w on x>0: -8.6e-04
+(2) t 1.01  e^{lam t}     3.81  max|grad theta|    6.32  Q 1.536e-04  Q e^{lam t}/Q0 0.257  min w on x>0: -6.0e-03
+(2) t 1.27  e^{lam t}     5.32  max|grad theta|    5.87  Q 7.172e-05  Q e^{lam t}/Q0 0.167  min w on x>0: -1.5e-02
+(2) t 1.52  e^{lam t}     7.43  max|grad theta|    5.00  Q 3.188e-05  Q e^{lam t}/Q0 0.104  min w on x>0: -1.7e-02
+(2) t 1.77  e^{lam t}    10.38  max|grad theta|    5.68  Q 1.420e-05  Q e^{lam t}/Q0 0.065  min w on x>0: -1.3e-02
+(2) t 2.02  e^{lam t}    14.49  max|grad theta|    5.39  Q 6.547e-06  Q e^{lam t}/Q0 0.042  min w on x>0: -8.2e-03
+(2) t 2.28  e^{lam t}    20.23  max|grad theta|    4.61  Q 3.129e-06  Q e^{lam t}/Q0 0.028  min w on x>0: -4.7e-03
+(2) t 2.53  e^{lam t}    28.25  max|grad theta|    3.72  Q 1.532e-06  Q e^{lam t}/Q0 0.019  min w on x>0: -2.9e-03
+(2) t 2.78  e^{lam t}    39.45  max|grad theta|    3.05  Q 7.429e-07  Q e^{lam t}/Q0 0.013  min w on x>0: -2.3e-03
+time 29s

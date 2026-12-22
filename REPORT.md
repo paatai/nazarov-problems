@@ -215,7 +215,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
-- `targets/busemann-k-intersection-52/`
 - `targets/cauchy-pv-zero-density/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/congruent-pieces-small-n/`
@@ -267,7 +266,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/trace-reconstruction-worst-case/`
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general; N142: Finite subsystems decide Nazarov's coefficient problem in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general
-- `targets/union-two-spectra-2/`
 - `targets/volume-product-intersection-body/`
 
 ## 5. Papers
@@ -363,7 +361,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Two-weight L^p inequalities for the Haar multiplier family: the copied list suffices](paper/haar-lp-two-weight/main.pdf) | N004 | 16 | final |
 | [The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra](paper/heat-smoothing-real/main.pdf) | N213 | 19 | final |
 | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) | N140 | 22 | final |
-| [Homogeneous Calderón–Zygmund operators of non-integer dimension and the Wolff energy](paper/homogeneous-kernels-wolff-energy/main.pdf) | — | 15 | in preparation |
+| [Homogeneous Calderón–Zygmund operators of non-integer dimension and the Wolff energy](paper/homogeneous-kernels-wolff-energy/main.pdf) | — | 16 | in preparation |
 | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) | N107 | 17 | final |
 | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) | N194 | 17 | final |
 | [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf) | N149 | 24 | final |
@@ -453,7 +451,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | N234 | 14 | final |
 | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) | N209 | 12 | final |
 | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 43 | final |
-| [A function with support of finite measure and spectrum of uniform density zero](paper/uniform-density-zero-spectrum/main.pdf) | — | 18 | in preparation |
+| [A function with support of finite measure and spectrum of uniform density zero](paper/uniform-density-zero-spectrum/main.pdf) | — | 19 | in preparation |
 | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) | N166, N228 | 12 | final |
 | [The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent](paper/weak-boundedness/main.pdf) | N036 | 21 | final |
 | [Martingale transforms by signs and by multipliers in (-1,1): the weighted weak-type constants coincide](paper/weak-type-multipliers/main.pdf) | N026 | 19 | final |

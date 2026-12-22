@@ -1,0 +1,6 @@
+Re psi(0.8+0.3i): -0.7878044492  -0.7878044492
+Re psi(1.5+2i): 0.7998337582  0.7998337582
+Re psi(3.2+0i): 0.9988388913  0.9988388913
+Re psi(6.5+7i): 2.2212516218  2.2212516218
+N<N1: coefficients confirmed on 200000 random (s,d)
+minimal cone in R^4: Delta_M u_s + u_ss = 10.732309,  g = 10.732161

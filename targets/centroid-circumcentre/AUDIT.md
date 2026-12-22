@@ -62,7 +62,7 @@ Earlier paper: `paper/centers-mean-width/main.tex`, Section 9, item 4 (line 815)
 ## Files
 | File | md5 | Remark |
 |---|---|---|
-| `constructor_A2.md` (constructor bc-ccfb61b0, 04:37 PT) | 2747335feaec147cbf7514089b23d200 | before the errata bffb6d4abbdd7bd8f11ca36fda087281 (this version was audited); only the section "Errata after the audit" was added |
+| `constructor_A2.md` (constructor bc-63bd641b, the author of `constructor_A.md`, 04:37 PT) | 2747335feaec147cbf7514089b23d200 | before the errata bffb6d4abbdd7bd8f11ca36fda087281 (this version was audited); only the section "Errata after the audit" was added. (Until 22 December 2026, 08:57 PT, this line named the auditor of `constructor_A.md` as the constructor by mistake.) |
 | `blind_statements_A2.md` | 7e16ccb08218201117b1351bfd401736 | statement for the blind reader |
 | `audit_hostile_A2.md` (bc-700d7608) | 7f59c4d60ecb2776f328665c4afbfc85 | verdict 05:02 PT, final 05:23 PT |
 | `blind_reconstruction_A2.md` (bc-86a611db) | 39159b31b6cab34fd919b4ae8c1bd439 | final 05:10 PT |

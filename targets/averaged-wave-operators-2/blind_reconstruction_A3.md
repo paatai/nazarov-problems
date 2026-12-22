@@ -56,31 +56,67 @@ So if μ is singular and (c) fails for μ, then μ_c ≠ 0 and (c) fails for μ_
 
 **4.3. From rank ≤ 3 to every rank r ≥ 3.** Let X₀ be as in (K), C₀ = X₀U − UX₀. By the quoted theorem rank C₀ = 3. Let r > 3, let A, B be disjoint closed arcs of positive measure, let u_1, …, u_{r−3} ∈ L²(μ|_A) be linearly independent modulo Ran C₀ and v_1, …, v_{r−3} ∈ L²(μ|_B) linearly independent modulo Ran C₀* (possible, the spaces are infinite dimensional since μ has no atoms). The operator Y with the kernel Σu_j(x)v̄_j(y)/(e^{iy} − e^{ix}) is Hilbert–Schmidt, and YU − UY = Σu_j⊗v_j. Hence rank((X₀+Y)U − U(X₀+Y)) = r. For compact Y, D_N(Y) → 0 weakly: for Y = a⊗b, ⟨U^nYU^{−n}f,g⟩ is a product of Fourier coefficients of two measures without atoms, and Wiener's theorem gives the averages. So D_N(X₀+Y) does not tend to 0. So A₃′ follows from (K).
 
-## 5. The key claim (K): reduction to one scale (level 1)
+## 5. The key claim (K): results of level 1
 
-Let μ be a probability measure on 𝕋 without atoms, singular. P₀ = 1 − 1⊗1 (projection orthogonal to the constants in L²(μ)) and S = P₀U. S is a contraction, S = U − 1⊗U*1. For a polynomial p the operator p(S) − p(U) has finite rank, p(S)1 is a trigonometric polynomial v_p, and since p(S) commutes with S,
+μ is a singular probability measure without atoms.
 
-(5.1) [p(S),U] has the kernel e^{iy}(v_p(x) − v_p(y)), v_p = p(S)1; ‖p(S)‖ ≤ max_{|z|≤1}|p(z)| (von Neumann).
+**5.1. Exact formula for D_N.** For every bounded X, telescoping gives U^nXU^{−n} − U^{−n}XU^n = −Σ_{j=−n}^{n−1}U^j(X − UXU^{−1})U^{−j}, so
+(5.1) D_N(X) = −Φ_N∘C, C = [X,U]U^{−1} = X − UXU^{−1},
+Φ_N(t) = (1/N)Σ_{n=1}^NΣ_{j=−n}^{n−1}e^{ijt} = e^{−it/2} sin(Nt/2) sin((N+1)t/2)/(N sin²(t/2)).
+e^{it/2}Φ_N is real and even, |Φ_N(t)| ≤ C/(Nt²), Φ_N ≥ cN near 0 up to the phase, ∫Φ_N dt/2π = 1. So D_N(X) is the rank ≤ 3 operator C smoothed at scale 1/N. (Checked numerically, `code_blind_A3/check_identity.py`.)
 
-**Lemma 5.1 (gluing).** Suppose there are c > 0, f₀, g₀ ∈ L²(μ), N_m → ∞, polynomials p_m with |p_m| ≤ C on the disc and max_{supp μ}|p_m| → 0, and C¹ functions g_m with |g_m| ≤ 1, such that X_m = g_m·(p_m(S) − p_m(U)) satisfies X_m → 0 and X_m* → 0 strongly and |⟨D_{N_m}(X_m)f₀,g₀⟩| ≥ c. Then (K) holds.
+**5.2. Operators with a commutator of rank 2 and a norm bound for free.** Let P₀ = 1 − 1⊗1 and S = P₀U = U − 1⊗U*1. With the conjugation Jf = f̄ one has JUJ = U*, JP₀J = P₀, so S*U* = U*JSJ and p(S)*U*1 = e^{−ix}·conj(p(S)1). Hence for every polynomial p, since p(S) commutes with S,
+(5.2) [p(S),U] = p(S)1⊗U*1 − 1⊗p(S)*U*1 has the kernel e^{iy}(v(x) − v(y)), v = p(S)1,
+and ‖p(S)‖ ≤ max_{|z|≤1}|p(z)| (von Neumann). Multiplication by a function g from the left gives the kernel e^{iy}g(x)(v(x) − v(y)). (Checked numerically.)
 
-Proof. X_m has finite rank, ‖X_m‖ ≤ 2C, and [X_m,U] has the kernel g_m(x)e^{iy}(v_m(x) − v_m(y)), v_m = v_{p_m}. v_m = p_m(S)1 → 0 in L²(μ) because X_m → 0 strongly for g_m replaced by 1 as well (we assume this too; it holds in the application). Choose inductively m_1 < m_2 < … and numbers λ_i ↓ 0, and sets E_i with μ(𝕋∖E_i) ≤ η2^{−i} such that |v_{m_i}| ≤ λ_i² on E_i, where λ_i is prescribed before m_i is chosen. Put E = ∩E_i, u_i = λ_ig_{m_i}, v_i = v_{m_i}/λ_i; on E both are ≤ λ_i in modulus and both are C¹. Let X_i′ = 1_EX_{m_i}1_E on L²(μ|_E).
-(1) Since X_{m_i} is of finite rank and X_m, X_m* → 0 strongly, ‖X_iʼX_jʼ*‖ and ‖X_iʼ*X_jʼ‖ can be made ≤ 4^{−i−j} for i ≠ j (with 1_E in between one uses the sets E^{(i−1)} = E_1∩…∩E_{i−1} known before the choice of m_i and the smallness of the later exceptional sets). By the Cotlar–Stein lemma X^{(0)} = ΣX_i′ converges strongly.
-(2) Put u = Σu_i, v = Σv_i, W_j = Σ_{i<j}u_i, w = ΣW_jv_j. Then
+**Lemma 5.3 (gluing of infinitely many scales with rank 3).** Let X_m (m ≥ 1) be compact operators on L²(μ) with ‖X_m‖ ≤ C, X_m → 0 and X_m* → 0 strongly, such that [X_m,U] has the kernel e^{iy}g_m(x)(v_m(x) − v_m(y)) with Lipschitz functions g_m, v_m on 𝕋, |g_m| ≤ 1, and v_m → 0 in μ-measure. Suppose N_m → ∞ and |⟨D_{N_m}(X_m)f₀,g₀⟩| ≥ c > 0 for fixed bounded f₀, g₀. Then there is a bounded X with rank(XU−UX) ≤ 3 such that D_N(X) does not tend to 0 weakly.
+
+Proof. Let B = 1 + ‖f₀‖_∞‖g₀‖_∞ + C and τ_i = min(4^{−i}, 2^{−i}c/(100B²)). Let η₁ ≤ (c/(100B²))². We choose inductively numbers λ_i ∈ (0,2^{−i}), η_i ≤ η_{i−1}/2 and indices m_i; put u_i = λ_ig_{m_i}, v_i = v_{m_i}/λ_i (so u_iv_i = g_{m_i}v_{m_i}), E_i = {|v_{m_i}| ≤ λ_i²}, G_i = E_1∩…∩E_i, E = ∩E_i. At step i:
+(1) λ_iΣ_{j<i}(Lip u_j + Lip v_j) ≤ 2^{−i};
+(2) η_i ≤ τ_i² and ‖1_FX_{m_j}‖, ‖1_FX_{m_j}*‖ ≤ τ_i for all j < i and all F with μ(F) ≤ 2η_i (possible, X_{m_j} is compact);
+(3) m_i so large that μ(𝕋∖E_i) ≤ η_i; ‖X_{m_i}*1_{G_{i−1}}X_{m_j}‖, ‖X_{m_i}1_{G_{i−1}}X_{m_j}*‖ ≤ 4^{−i} for j < i (X_m, X_m* → 0 strongly, X_{m_j} compact); |⟨D_{N_{m_j}}(X_{m_i})1_{G_{i−1}}f₀,1_{G_{i−1}}g₀⟩| ≤ 2^{−i}c/16 for j < i (strong convergence, finitely many fixed N); |⟨D_{N_{m_i}}(1_{G_j}X_{m_j}1_{G_j})f₀,g₀⟩| ≤ 2^{−i}c/16 for j < i (compact operators and N_{m_i} large, Section 4.3).
+Then μ(G_i∖E) ≤ Σ_{l>i}η_l ≤ 2η_{i+1} and μ(𝕋∖E) ≤ 2η₁.
+Boundedness. Y_i = 1_EX_{m_i}1_E. For j < i, ‖Y_i*Y_j‖ ≤ ‖X_{m_i}*1_{G_{i−1}}X_{m_j}‖ + C‖1_{G_{i−1}∖E}X_{m_j}‖ ≤ (1+C)4^{−i}, similarly ‖Y_iY_j*‖. By the Cotlar–Stein lemma X^{(0)} = ΣY_i converges strongly and is bounded.
+The commutator. On E: |u_i|, |v_i| ≤ λ_i. With u = Σu_i, v = Σv_i, W_j = Σ_{l<j}u_l, w = ΣW_jv_j (absolutely convergent on E),
 Σ_iu_i(x)(v_i(x) − v_i(y)) = u(x)(v(x) − v(y)) − (w(x) − w(y)) − R(x,y),
-R(x,y) = Σ_{j<i}u_i(x)(v_j(x) − v_j(y)) − Σ_j(W_j(x) − W_j(y))v_j(y).
-|R(x,y)| ≤ |x−y| Σ_iλ_i Σ_{j<i}(Lip v_j + Lip u_j), and the sum is finite if λ_i is chosen small after u_j, v_j, j < i. So the operator K₂ with the kernel e^{iy}R(x,y)/(e^{iy} − e^{ix}) has a bounded kernel and is compact. X = X^{(0)} + K₂ has the commutator with the kernel e^{iy}[u(x)(v(x) − v(y)) − w(x) + w(y)], which has rank ≤ 3.
-(3) ⟨D_{N_{m_j}}(X)f₀,g₀⟩: the term i = j is ≥ c/2 in modulus if η is small. The terms i < j and K₂ are compact and give o(1) as N_{m_j} → ∞ (Section 4.3). The terms i > j are small if m_i is chosen large after N_{m_j}. So D_N(X) does not tend to 0. ∎ (To be polished: the role of 1_E in (1) and (3).)
+R(x,y) = Σ_{l<i}u_i(x)(v_l(x) − v_l(y)) − Σ_j(W_j(x) − W_j(y))v_j(y), |R(x,y)| ≤ |x−y|Σ_iλ_iΣ_{l<i}(Lip u_l + Lip v_l) ≤ |x−y| for x,y ∈ E.
+So the operator K₂ on L²(μ|_E) with the kernel e^{iy}R(x,y)/(e^{iy} − e^{ix}) has a bounded kernel and is compact. The series of the commutators [Y_i,U], with kernels e^{iy}u_i(x)(v_i(x) − v_i(y)), converges in the Hilbert–Schmidt norm (|·| ≤ 2λ_i²). Hence X = X^{(0)} + K₂ (extended by 0) has the commutator with the kernel e^{iy}[u(x)(v(x) − v(y)) − w(x) + w(y)] on E×E, that is, rank ≤ 3.
+The averages. ⟨D_{N_{m_i}}(X)f₀,g₀⟩: the term Y_i gives at least c − 4B²(2η₁)^{1/2} ≥ 3c/4. For j < i replace 1_E by 1_{G_j}: the error is ≤ 4τ_{j+1}B, and the main part is ≤ 2^{−i}c/16. For j > i replace 1_E by 1_{G_{j−1}}: the error is ≤ 4B²(2η_j)^{1/2} ≤ 8B²τ_j. The sum over j ≠ i is ≤ c/4. D_{N_{m_i}}(K₂) → 0 weakly (compact, no atoms). So |⟨D_{N_{m_i}}(X)f₀,g₀⟩| ≥ c/3 for large i. ∎
 
-So one scale at a time an operator with a commutator of rank 2 is enough; the third dimension is used only for the gluing (the function w).
+So (K) follows from a one-scale statement for operators of the form in Lemma 5.3, for example X_m = g_m p_m(S) minus a multiplication operator.
 
-**Identity 5.2 (exact).** For every bounded X,
-U^nXU^{−n} − U^{−n}XU^n = Σ_{j=−n}^{n−1}U^j(UXU^{−1} − X)U^{−j} (telescoping), hence
-D_N(X) = −Φ_N∘C, C := [X,U]U^{−1} = X − UXU^{−1}, Φ_N(t) = (1/N)Σ_{n=1}^N Σ_{j=−n}^{n−1}e^{ijt} = e^{−it/2} sin(Nt/2) sin((N+1)t/2)/(N sin²(t/2)).
-Φ_N is a Fejér-type kernel: e^{it/2}Φ_N is real and even, Φ_N(t) ≥ c N for |t| ≤ 1/N, |Φ_N(t)| ≤ C/(N t²), and ∫Φ_N dt/2π = 1. So D_N(X) only sees the rank ≤ 3 operator C, smoothed at scale 1/N. For C with kernel v(x) − v(y): D_N(X) has the kernel −Φ_N(x−y)(v(x) − v(y)).
+**Proposition 5.4 (reduction of (K) to one explicit inequality).** For φ analytic in a neighbourhood of the closed disc put L_N(φ) = ⟨D_N(φ(S))1,1⟩ (linear in φ), and for ζ = (1−δ)e^{ix} let κ_ζ(z) = ((1−|ζ|)/(1−ζ̄z))⁴. Suppose there are c > 0, δ_m → 0, N_m → ∞ and finite sets of points x_{m,1}, …, x_{m,q_m} with mutual distances ≥ δ_m, q_mδ_m → 0, such that with ζ_{m,j} = (1−δ_m)e^{ix_{m,j}}
+(LB) Σ_j|L_{N_m}(κ_{ζ_{m,j}})| ≥ c for all m.
+Then (K) holds.
 
-**Model case (computed).** Pairs of tight clusters C_j, C_j′ at distance r, each of mass 1/(2L), pairs spaced 2π/L ≫ r; v = A on C_j′, 0 on C_j, smooth, A = 2rLa. The operator X with kernel (v(x)−v(y))/(1 − e^{i(x−y)}) has norm ≈ a (pair part) + O(A) (rest), and for N = π/r, ⟨D_N(X)1_{∪C_j}, 1_{∪C_j′}⟩ ≈ −(2/π)a ≠ 0.
+Proof. (1) Choose |c_j| = 1 with c_jL_{N_m}(κ_{ζ_{m,j}}) ≥ 0 and φ_m = Σ_jc_jκ_{ζ_{m,j}}. For |z| ≤ 1, |κ_ζ(z)| ≤ C(δ/(δ+|arg z − x|))⁴, so ‖φ_m‖_∞ ≤ C₀ (separation), L_{N_m}(φ_m) ≥ c, and ∫_𝕋|φ_m|²dm ≤ C₀Σ_j∫|κ|dm ≤ C q_mδ_m → 0.
+(2) S is unitarily equivalent to the compressed shift S_θ on K_θ = H² ⊖ θH² for an inner function θ (Clark; μ singular), with φ(S_θ)F = P_θ(φF), φ(S_θ)*F = P_θ(φ̄F). For bounded F ∈ K_θ (dense), ‖φ_m(S_θ)F‖, ‖φ_m(S_θ)*F‖ ≤ ‖F‖_∞‖φ_m‖₂ → 0. So φ_m(S) → 0 and φ_m(S)* → 0 strongly.
+(3) Let F_m be closed with |F_m| = 0, μ(𝕋∖F_m) ≤ 2^{−m} (μ is singular), and let χ ∈ C^∞(𝕋), 0 ≤ χ ≤ 1, χ = 1 on F_m, ∫χ dm = ε_m. Let q_m = exp(−m∫(ξ+z)/(ξ−z)χ(ξ)dm(ξ)). Then q_m ∈ C^∞ on the closed disc, analytic inside, |q_m| ≤ 1, |q_m| = e^{−m} on F_m, and ‖q_m − 1‖₂² ≤ 2 − 2 Re q_m(0) ≤ 2mε_m. For fixed m and N_m, ⟨(φ_m(1−q_m))(S)e^{inx},e^{inx}⟩ = ∫φ_m(1−q_m)|E_n|²dm with E_n ∈ K_θ the image of e^{inx}; as ε_m → 0 these integrals tend to 0 for |n| ≤ N_m (convergence in measure, |1−q_m| ≤ 2). So for ε_m small |L_{N_m}(φ_mq_m) − L_{N_m}(φ_m)| ≤ 2^{−m}. Let p_m be a polynomial with |p_m − φ_mq_m| ≤ 2^{−m} on the closed disc.
+(4) X_m = p_m(S) − p_m(U) has finite rank, ‖X_m‖ ≤ 2C₀ + 2, and [X_m,U] has the kernel e^{iy}(v_m(x) − v_m(y)), v_m = p_m(S)1 a trigonometric polynomial (5.2). p_m(S) = φ_m(S)q_m(S) + O(2^{−m}) → 0 strongly, similarly the adjoints, by (2) and ‖q_m(S)‖ ≤ 1. |p_m| ≤ C₀e^{−m} + 2^{−m} on F_m and ≤ C₀+1 elsewhere, so p_m(U) → 0 strongly. Hence X_m, X_m* → 0 strongly, v_m → 0 in L²(μ), and |⟨D_{N_m}(X_m)1,1⟩| = |L_{N_m}(p_m)| ≥ c − 3·2^{−m} (since D_N(p_m(U)) = 0, |L_N(ψ)| ≤ 2‖ψ‖_∞). Lemma 5.3 with g_m = 1, f₀ = g₀ = 1 gives (K). ∎
 
-**Direction of attack for one scale (level 1, not finished).** Let θ be the inner function with (1+θ(z))/(1−θ(z)) = ∫(ξ+z)/(ξ−z)dμ(ξ) (μ singular probability measure). By Clark theory S ≅ the compressed shift on K_θ, S^M1 has on supp μ the values e^{iMx}·conj(1 − θ_M(x)) (θ_M = Taylor polynomial of degree M), and (1 − ζ̄S)^{−1}1 = (1 − conj θ(ζ))/(1 − ζ̄e^{ix}) on supp μ. So φ(S)1 automatically has the local amplitude |1 − θ(ζ)| = 2/|1+H(ζ)|, H(ζ) = ∫(ξ+ζ)/(ξ−ζ)dμ, which is about δ/μ(B(α,δ)) for ζ = (1−δ)e^{iα} — exactly the amplitude at which (v(x)−v(y))/(1−e^{i(x−y)}) is bounded — while ‖φ(S)‖ ≤ ‖φ‖_∞. Plan: φ = Σ_kε_k((1−|ζ_k|)/(1−ζ̄_kz))⁴ with points α_k at distance ~Kδ near the exceptional set of (c) at scale δ = r_m, N ~ 1/δ, and g = conj sgn of D_N(φ(S))1. Then −D_N(φ(S))1(x) = ∫Φ_N(x−y)(v(x)−v(y))dμ(y) should be ≳ ε on a fixed fraction of the exceptional set, and the gluing lemma gives (K). Open points: control of the conjugate part Im H (the amplitude can be smaller than δ/μ(B(x,δ)) if |Im H| ≫ Re H), and a lower bound for the integral without cancellation.
+L_N(κ_ζ) is explicit in terms of G(ζ) = ∫(ξ+ζ)/(ξ−ζ)dμ(ξ): with C_n(ζ) = ∫ξⁿ/(1−ζ̄ξ)dμ(ξ), the formula for the resolvent of the rank-one perturbation S = U − 1⊗U*1 gives
+(5.3) ⟨(1−ζ̄S)^{−1}e^{inx},e^{inx}⟩ = ½(1+conj G(ζ)) − 2ζ̄C_{n+1}C_{−n}/(1+conj G(ζ)),
+L_N(1/(1−ζ̄z)) = (2ζ̄/(1+conj G(ζ)))·(1/N)Σ_{n=1}^N[C_{n+1}C_{−n} − C_nC_{1−n}],
+and κ_ζ is a combination of ζ̄-derivatives of 1/(1−ζ̄z). So (LB) is a statement about the Herglotz function of μ near supp μ.
 
-**What is missing at this point:** a construction of (p_m, g_m, N_m) when (c) fails. In the model case "equal pairs of clusters at distance r, the pairs equally spaced at distance 1/L ≫ r" the operator X = g(E_L − E_d), g = ±1 on the two halves of each pair, E_L = averages over the pairs, E_d = projection onto fixed low frequencies, has all the properties, and N ~ 1/r.
+**5.5. Model case.** Pairs of tight clusters C_j, C_j′ (diameter ≪ r) at distance r, mass 1/(2L) each, the pairs spaced 2π/L ≫ r. Let v = A on C_j′ and 0 on C_j (smooth in between), A = 2rLa. The operator with the kernel (v(x) − v(y))/(1 − e^{i(x−y)}) has norm ≈ a (between the clusters of a pair) + O(A) (rest, a discrete Hilbert transform), and by (5.1) with N = π/r, ⟨D_N(X)1_{∪C_j},1_{∪C_j′}⟩ ≈ −(2/π)a ≠ 0. This is the mechanism: at scale 1/N the measure has two separated parts of comparable mass.
+
+## 6. Level 2: the second model (hints 1–5)
+
+**6.1.** Let P = 1⊗1, V = (1−2P)U (unitary, 1 is cyclic for it), ν = spectral measure of (V,1), Φ: L²(ν) → L²(μ), Φ(e^{inw}) = V^n1 (unitary, intertwines multiplication M by e^{iw} and V).
+- If [X,V] has rank ≤ 1, then [X,U] = (1−2P)[X,V] − 2(X1⊗1 − 1⊗X*1)V has rank ≤ 3 (this answers hint 1).
+- G_μG_ν = 1 for the Herglotz functions G_μ(ζ) = ∫(e^{ix}+ζ)/(e^{ix}−ζ)dμ: by the formula for the resolvent of a rank-one perturbation, (V−ζ)^{−1}1 = −G_μ(ζ)^{−1}(U−ζ)^{−1}1, and G_ν = 1 + 2ζ⟨(V−ζ)^{−1}1,1⟩ = 1 − (G_μ − 1)/G_μ. In particular ν is singular.
+- ψ_n := Φ*(e^{inx}) = e^{inw}(1 + 2Σ_{k=1}^nm_ke^{−ikw}) (n ≥ 0), ψ_{−n} = −e^{−inw}·conj(1 + 2Σ_{k=1}^{n−1}m_ke^{−ikw}) (n ≥ 1), m_k = ∫e^{ikx}dμ. Proof: Φ*UΦ = (1−2·1⊗1)M gives ψ_{n+1} = e^{iw}ψ_n − 2⟨Mψ_n,1⟩ and ⟨Mψ_n,1⟩ = ⟨(1−2P)Ue^{inx},1⟩ = −m_{n+1}. By linearity and density this is hint 2: Φ*u = ∫u dμ − i∫(u(x)−u(w))cot((x−w)/2)dμ(x), and symmetrically with μ ↔ ν.
+
+**6.2. Exact formula for one coefficient.** Let α, β ≥ 0 be bounded with supports at positive distance, T the (Hilbert–Schmidt) operator on L²(ν) with the kernel iβ(z)α(w)/(1 − e^{i(z−w)}), X = ΦTΦ*. [T,M] has the kernel iβ(z)α(w)e^{iw}, rank 1, so rank[X,U] ≤ 3. Put P_n(z,w) = |ψ_n(z) − ψ_n(w)|/(2|e^{iz} − e^{iw}|) (2(ψ_n(z)−ψ_n(w))/(1−e^{i(z−w)}) is the off-diagonal kernel of Φ*U^nΦ). Then exactly
+(6.1) −Im(D_N(X)1,1) = (1/N)∬β(z)α(w)[2(P_N² + P_{N+1}²) − ½]dν(z)dν(w).
+Proof. (D_N(X)1,1) = (1/N)Σ_n[(Tψ_{−n},ψ_{−n}) − (Tψ_n,ψ_n)]. With E = e^{i(z−w)} and f_n(z,w) = ψ_n(z)·conj ψ_n(w), the integrand of (Tψ_{−n},ψ_{−n}) is K_T·E f_{n−1} and that of (Tψ_n,ψ_n) is K_T·conj f_n. Since E/(1−E) = −1/(1−Ē), −Im of the sum is (1/N)Σ_n∬βα Re[(f_{n−1}+f_n)/(1−Ē)]. From ψ_n(z) − ψ_n(w) = e^{iz}ψ_{n−1}(z) − e^{iw}ψ_{n−1}(w) we get |ψ_n(z)−ψ_n(w)|² − |ψ_{n−1}(z)−ψ_{n−1}(w)|² = 2Re((1−E)f_{n−1}); summing and using ψ_0 = 1, |ψ_1(z)−ψ_1(w)| = |1−E| gives (6.1). ∎ (Checked numerically to 10^{−17}, `code_blind_A3/check_nu_model.py`; there rank[X,U] = 3.)
+So the coefficient is a positive quantity up to O(1/N): no cancellation can occur in it.
+
+**Lemma 6.3 (uniform bound at one scale).** Let a ≥ 1, let x_J (J = 1, …, q) be points of 𝕋 with mutual distances ≥ 2s, J ⊂ B(x_J,s) Borel sets, I_J = B(x_J,as). Let 0 ≤ α ≤ 1 vanish on ∪B(x_J,2as) and β = Σ_Jb_J1_{I_J}β_J with |β_J| ≤ 1 and b_J²ν(I_J) ≤ μ(J). Then the operator T of 6.2 satisfies ‖T‖ ≤ C_a, with C_a depending only on a (not on μ, s, q).
+Proof. (i) μ(J)·D_J ≤ C with D_J = ∫_{|w−x_J|≥2as}|w−x_J|^{−2}dν(w): for ζ = (1−s)e^{ix_J}, c s D_J ≤ Re G_ν(ζ) ≤ 1/|G_μ(ζ)| ≤ 1/Re G_μ(ζ) ≤ C s/μ(J). (ii) For f ∈ L²(ν), z ∈ I_J and μ-a.e. x ∈ J, by 6.1 (with μ ↔ ν), Φ(αf)(x) = 2∫αf/(1−e^{i(x−w)})dν(w), so ∫αf/(1−e^{i(z−w)})dν = ½Φ(αf)(x) + E_J, |E_J| ≤ C a s∫_{|w−x_J|≥2as}|αf|/|w−x_J|²dν. (iii) Average over x ∈ J: ‖Tf‖² ≤ C_aΣ_Jb_J²ν(I_J)[μ(J)^{−1}∫_J|Φ(αf)|²dμ + sup|E_J|²] ≤ C_a[‖Φ(αf)‖² + Σ_Jμ(J)sup|E_J|²]. By Cauchy–Schwarz and (i), μ(J)|E_J|² ≤ C a²s²∫_{|w−x_J|≥2as}|αf|²|w−x_J|^{−2}dν, and Σ_J1_{|w−x_J|≥2as}|w−x_J|^{−2} ≤ C/(a²s²). Since Φ is unitary, ‖Tf‖² ≤ C_a‖αf‖². ∎
+
+So at each scale there are operators with commutators of rank ≤ 3 and norms ≤ C, and the amplitudes b_J are as large as (μ(J)/ν(I_J))^{1/2}, while ν(I_J) is very small: ν(I_J) ≤ C a s Re G_ν ≤ C a s²/μ(J) (hint 5).
+
+**6.4. What is missing.** (a) A lower bound ∬βα(P_N² + P_{N+1}²)dνdν ≥ cN at a scale s ≈ 1/N where (c) fails (hint 4: compare ‖[U^N,φ(V)]‖²_{HS} computed in L²(ν), where it equals 16∬P_N²|φ(z)−φ(w)|²dνdν, with its value in L²(μ), where the kernel of φ(V) is 2(Φφ(x)−Φφ(y))/(1−e^{i(x−y)})). Two difficulties remained: the transition zone of φ between supp β and supp α, and the size of D_J: it is bounded above by C/μ(J) (Lemma 6.3(i)) but a lower bound D_J ≥ c/μ(J) needs |G_μ| ≲ μ(J)/s at height s over J, i.e. no dominant conjugate part, for enough arcs J.
+(b) The sum over infinitely many scales with total rank ≤ 3 (hint 5). Lemma 5.3 does this for commutators of the form e^{iy}g(x)(v(x)−v(y)); the operators of 6.2 have a different form, and with a common α and β = Σβ_k the rank stays ≤ 3 but the uniform bound of Lemma 6.3 does not sum over the scales.

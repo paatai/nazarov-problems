@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 order  5, k=1: pair (7,12); largest relative difference 6.3e-07 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 0.0722
 order  5, k=2: pair (9,14); largest relative difference 1.1e-06 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 0.671
 order  7, k=1: pair (9,16); largest relative difference 6.1e-07 over l in (0, 1, 2, 3, 6), tau in (0.6, 2.0, 5.0); smallest multiplier 0.0157

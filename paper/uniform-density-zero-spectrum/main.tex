@@ -40,7 +40,7 @@
 \keywords{uncertainty principle, support of finite measure, spectrum, uniform density, correction theorem, indicator function}
 
 \begin{abstract}
-Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. More generally, every measurable function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure in such a way that the spectrum of the new function $F$ has uniform density zero. If the given function belongs to the Schwartz class and $\omega$ is any function with $\omega(R)\to\infty$ as $R\to\infty$, then $F$ can be chosen such that $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$. By a theorem of Benedicks, $\omega$ cannot be bounded if $F\ne0$ vanishes off a set of finite measure. In the Schwartz class there are nonzero functions $F$ that vanish off a set of finite measure and satisfy this estimate with $\omega(R)=C(\log R)^C$, but none with $\omega(R)=o(\log R)$. The main step is the construction of a function that is equal to $1$ off a set of small measure and has a very sparse spectrum. The error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. Whether the indicator function of a set of finite positive measure can have a spectrum of uniform density zero remains open. We show that a construction of this kind cannot give indicator functions for all large frequencies, and we prove a rigidity property of the spectra of indicator functions.
+Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. More generally, every measurable function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure in such a way that the spectrum of the new function $F$ has uniform density zero. If the given function belongs to the Schwartz class and $\omega$ is any function with $\omega(R)\to\infty$ as $R\to\infty$, then $F$ can be chosen such that $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$. By a theorem of Benedicks, $\omega$ cannot be bounded if $F\ne0$ vanishes off a set of finite measure. In the Schwartz class there are nonzero functions $F$ that vanish off a set of finite measure and satisfy this estimate with $\omega(R)=C(\log R)^C$, but none with $\omega(R)=O(\log R)$. The main step is the construction of a function that is equal to $1$ off a set of small measure and has a very sparse spectrum. The error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. Whether the indicator function of a set of finite positive measure can have a spectrum of uniform density zero remains open. We show that a construction of this kind cannot give indicator functions for all large frequencies, and we prove a rigidity property of the spectra of indicator functions.
 \end{abstract}
 
 \maketitle
@@ -83,11 +83,11 @@ Let $f$ be a Schwartz function on $\R$, let $\delta>0$ and $a>0$, and let $\omeg
 If $f$ is real-valued, then $F$ can be chosen real-valued.
 \end{theorem}
 
-Let $f\ne0$ have compact support and let $\delta<|\{f\ne0\}|$. Then the function $F$ in Theorem~\ref{thm:omega} is not zero and vanishes off a set of finite measure. By the theorem of Benedicks $|\spec F|=\infty$, so in this case $\omega$ cannot be bounded, and the order of growth in \eqref{eq:omega} is the best possible.
+Let $f\ne0$ have compact support and let $\delta<|\{f\ne0\}|$. Then the function $F$ in Theorem~\ref{thm:omega} is not zero and vanishes off a set of finite measure. By the theorem of Benedicks $|\spec F|=\infty$. So in this case $|\spec F\cap(-R,R)|\to\infty$ as $R\to\infty$, and the condition $\omega(R)\to\infty$ is necessary.
 
-Condition (iii) means that the low frequencies of $f$ are removed. In general this is possible only if $F$ is large on the exceptional set. If (iii) is dropped, then $F$ can be chosen uniformly close to $f$ in Theorem~\ref{thm:omega}, and also in Theorem~\ref{thm:main} if $f$ is continuous and has compact support (Proposition~\ref{prop:close}).
+Condition (iii) means that the low frequencies of $f$ are removed. In general this is possible only if $F$ is large on the exceptional set: we have $\int_\R F(t)\dd t=\wh F(0)=0$, so $\sup|F-f|\ge\delta^{-1}|\int_\R f(t)\dd t|$ if $f$ is integrable. If (iii) is dropped, then $F$ can be chosen uniformly close to $f$ in Theorem~\ref{thm:omega}, and also in Theorem~\ref{thm:main} if $f$ is continuous and has compact support (Proposition~\ref{prop:close}).
 
-The function $F$ in Theorem~\ref{thm:omega} is continuous, but it need not be smooth. For smooth functions the spectrum must be larger: its measure in intervals of length $2R$ can be bounded by a power of $\log R$, but it cannot be $o(\log R)$.
+The function $F$ in Theorem~\ref{thm:omega} is continuous, but it need not be smooth. For smooth functions the spectrum must be larger: its measure in intervals of length $2R$ can be bounded by a power of $\log R$, but not by a constant multiple of $\log R$.
 
 \begin{theorem}\label{thm:smooth}
 \textup{(a)} Let $f$ be a continuous function on $\R$ such that
@@ -96,7 +96,7 @@ The function $F$ in Theorem~\ref{thm:omega} is continuous, but it need not be sm
 \end{equation}
 with positive constants $C_f$ and $c_f$, and let $\delta>0$ and $a>0$. There are a Schwartz function $F$ that satisfies \textup{(i)} and \textup{(iii)} of Theorem~\textup{\ref{thm:main}} and a constant $C$ such that
 \[
-|\spec F\cap(x-R,x+R)|\le C(\log R)^C\qquad\text{for all }x\in\R\text{ and all }R\ge2 .
+|\spec F\cap(x-R,x+R)|\le C(\log R)^C\qquad\text{for all }x\in\R\text{ and all }R\ge3 .
 \]
 If $f$ is real-valued, then $F$ can be chosen real-valued.
 
@@ -112,7 +112,9 @@ F_n=F_{n-1}+F_{n-1}(1-F_{n-1})\cos(k_nt),
 \end{equation}
 where $k_n$ grows fast. The spectrum of $F_n$ is contained in the union of $\spec F_{n-1}$ and of the translates by $\pm k_n$ of an interval that contains $\spec F_{n-1}+\spec F_{n-1}$. The lengths of these intervals tend to infinity. So the set in which the spectrum is placed has density zero, but its uniform density is one. Kislyakov \cite{Ki2} and Kislyakov and Perstneva \cite{KP} showed that a given set of finite measure can be changed on a set of small measure in such a way that the spectrum of the new indicator function is contained in $K\cup\bigcup_k(I_k\cup(-I_k))$, where $K$ is compact and $I_k$ are given disjoint intervals with $|I_k|\to\infty$. Such a set also has uniform density one.
 
-\emph{Correction theorems.} Theorem~\ref{thm:main} is a correction theorem: a function is changed on a set of small measure, and the new function has better Fourier analytic properties. The first theorem of this kind is due to Men'shov; see the survey of Olevskii \cite[\S1]{Ol}. In Men'shov's method the function is divided into pieces, and each piece is changed on a small set in such a way that its spectrum moves to a part of the frequency axis of its own. Our construction is based on the same principle. Arutyunyan \cite{Ar} proved that the spectrum of the corrected function can be placed in any symmetric set of integers that contains arbitrarily long intervals. Kislyakov \cite{Ki1} proved a theorem of this kind on locally compact abelian groups of finite dimension; see also Ivanishvili and Kislyakov \cite{IK} for compact groups, \cite{Ki3} for $\R^n$, and \cite{KP}. In these theorems the new function has a uniformly convergent Fourier series or integral, which we do not claim in Theorem~\ref{thm:main}. On the other hand, the sets that contain the spectrum contain translates of all compact sets, so on the line their uniform density is one.
+\emph{Correction theorems.} Theorem~\ref{thm:main} is a correction theorem: a function is changed on a set of small measure, and the new function has better Fourier analytic properties. The first theorem of this kind is due to Men'shov; see the survey of Olevskii \cite[\S1]{Ol}. In Men'shov's method the function is divided into pieces, and each piece is changed on a small set in such a way that its spectrum moves to a part of the frequency axis of its own. Our construction is based on the same principle. Arutyunyan \cite{Ar} proved that the spectrum of the corrected function can be placed in any symmetric set of integers that contains arbitrarily long intervals. Kislyakov \cite{Ki1} proved a theorem of this kind on locally compact abelian groups of finite dimension; see also Ivanishvili and Kislyakov \cite{IK} for compact groups, \cite{Ki3} for $\R^n$, and \cite{KP}. In these theorems the new function has a uniformly convergent Fourier series or integral, or at least uniformly bounded partial Fourier integrals \cite{KP}; we claim nothing of this kind in Theorem~\ref{thm:main}. On the other hand, the sets that contain the spectrum contain translates of all compact sets, so on the line their uniform density is one.
+
+For functions with an absolutely convergent Fourier series Kargaev \cite[Theorem~2]{Ka2} proved a correction theorem in which the spectrum can be placed in any symmetric set of integers that contains, for every $l\ge1$, all integers in $\bigcup_{k=1}^l[kN-l,kN+l]$ for some $N=N(l)$. His construction also gives nonzero functions of this class that vanish on a set of positive measure, such that the number of points of the spectrum in $(-R,R)$ grows as slowly as we like. As in our construction, the sizes of the corrections and the numbers of points that they add to the spectrum are fixed before the frequencies are chosen. But there, too, the spectrum is placed in sets that contain arbitrarily long intervals of integers.
 
 Much sparser sets are known for almost everywhere convergent series and for approximation in $L^p$ with $p<1$. For every sequence $\eps(n)\to0$ Kozma and Olevskii \cite[Theorem~1]{KO} constructed a symmetric set of integers $\{\dots<\lambda(n)<\lambda(n+1)<\dots\}$ with $\lambda(n+1)/\lambda(n)>1+\eps(n)$ for $n\ge1$ such that every measurable function on the circle is the sum of an almost everywhere convergent trigonometric series with these frequencies. Aleksandrov \cite[Theorem~5.12]{Al} proved the following for $0<p<1$. Let $\Omega\subset\R$ be an open set such that every point outside $\Omega$ has a neighbourhood $U$ with $U+ka\subset\Omega$ for some $a\ne0$ and all integers $k\ne0$. Then the functions in $L^1(\R)\cap L^p(\R)$ whose Fourier transforms have compact supports in $\Omega$ are dense in $L^p(\R)$. In his proof a function is divided into pieces with short spectra, and each piece has its own number $a$; this is close to the first step of our construction. Convergence in $L^p$ with $p<1$ gives no control of Fourier transforms, and the theorem does not produce functions in $L^2(\R)$ that vanish exactly off a set of finite measure. The new point in our proof is that the remainder is divided again and again into pieces of the same bandwidth, with absolutely summable sizes that do not depend on the frequencies.
 
@@ -127,7 +129,7 @@ The function of Nazarov and Olevskii is an indicator function. We come close to 
 Is there a set $S\subset\R$ with $0<|S|<\infty$ such that $\Dstar(\spec\one_S)=0$?
 \end{problem}
 
-We do not even know a set $S$ with $0<|S|<\infty$ and $\Dstar(\spec\one_S)<1$; see \cite[Problem~3]{Iv}. In Section~\ref{s:indicator} we prove two results in the negative direction. The first one, Proposition~\ref{prop:free}, concerns constructions with the two main features of our proofs: the function is a sum of pieces of bounded bandwidth, and the frequencies of the pieces can be chosen freely after all other data. Such a construction cannot give indicator functions for all large frequencies, even if the series converges only in $L^2(\R)$. The second result is a rigidity property of the spectrum.
+We do not even know a set $S$ with $0<|S|<\infty$ and $\Dstar(\spec\one_S)<1$; see \cite[Problem~2]{Iv}. In Section~\ref{s:indicator} we prove two results in the negative direction. The first one, Proposition~\ref{prop:free}, concerns constructions with the two main features of our proofs: the function is a sum of pieces of bounded bandwidth, and the frequencies of the pieces can be chosen freely after all other data. Such a construction cannot give indicator functions for all large frequencies, even if the series converges only in $L^2(\R)$. The second result is a rigidity property of the spectrum.
 
 \begin{theorem}\label{thm:rigid}
 Let $S\subset\R$ be a set with $0<|S|<\infty$, and let $Q=\{x\in\R:\wh{\one_S}(x)\ne0\}$. Let $\alpha:Q\to\R$ be a measurable function such that $\alpha(0)=0$ and
@@ -141,20 +143,20 @@ If
 then $\alpha(x)=x$ for every $x\in Q$.
 \end{theorem}
 
-The set $Q$ is open and contains $0$, since $\wh{\one_S}$ is continuous and $\wh{\one_S}(0)=|S|$. In additive combinatorics a map with the property \eqref{eq:additive} is called a Freiman homomorphism of order $2$. For $\alpha=0$ the theorem says that $\int|x|\,|\wh{\one_S}(x)|^2\dd x=\infty$; this is the known fact that a function in the Sobolev space $H^{1/2}$ with values in $\{0,1\}$ is constant \cite[Theorem~B.1]{BBM}. The first step of the proof is a variant of a result of Jaming and Kolountzakis \cite[Proposition~2.7]{JK} on functions with the same triple correlation; see Remark~\ref{rem:rigid}(c). An immediate consequence (Corollary~\ref{cor:skeleton}) is that $\one_S$ cannot have its spectrum in $\Lambda+[-W,W]$ if any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. This is Theorem~1 of \cite{Iv}, where the same is assumed for the set $\Lambda\cup(\Lambda+\Lambda)$; the two forms are equivalent, but the proof given here is shorter.
+The set $Q$ is open and contains $0$, since $\wh{\one_S}$ is continuous and $\wh{\one_S}(0)=|S|$. In additive combinatorics a map with the property \eqref{eq:additive} is called a Freiman homomorphism of order $2$. For $\alpha=0$ the theorem says that $\int|x|\,|\wh{\one_S}(x)|^2\dd x=\infty$; this is the known fact that a function in the Sobolev space $H^{1/2}$ with values in $\{0,1\}$ is constant \cite[Theorem~B.1]{BBM}. The first step of the proof is a variant of a result of Jaming and Kolountzakis \cite[Proposition~2.7]{JK} on functions with the same triple correlation; see Remark~\ref{rem:rigid}(c). An immediate consequence (Corollary~\ref{cor:skeleton}) is that $\one_S$ cannot have its spectrum in $\Lambda+[-W,W]$ if any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. This is Theorem~1 of \cite{Iv}, where the same is assumed for the set $\Lambda\cup(\Lambda+\Lambda)$; the two forms are equivalent. (If $|S|>0$, then $\Lambda$ has exactly one element $\lambda_0$ in $[-W,W]$, and since the spectrum is symmetric, it is also contained in $(\Lambda-\lambda_0)+[-W,W]$.) The proof given here is shorter.
 
 \subsection{The idea of the construction}\label{ss:idea}
 The main step is to correct a function $g$ whose spectrum lies in an interval of length $2\pi$, for instance the constant function $1$. Let $V\ge0$ be a trigonometric polynomial with mean value $1$ that is concentrated near $0$ modulo $2\pi$. For large $\lambda$ the function $g(t)V(\lambda t)$ is tiny off a set that has small measure in every bounded interval. We write $V(x)=1+\sum_{k\ne0}v_ke^{ikx}$ and obtain
 \[
 -\sum_{k\ne0}v_k\,g(t)\,e^{ik\lambda t}=g(t)-g(t)V(\lambda t).
 \]
-The left side is almost equal to $g$ off a small set, and its spectrum consists of finitely many intervals of length $2\pi$, whose distances are as large as we like.
+The left side is almost equal to $g$ off a small set, and its spectrum is contained in finitely many intervals of length $2\pi$, whose distances are as large as we like.
 
 The remainder, that is, the function $gV(\lambda\,\cdot)$ off the small set, is tiny, but it has to be removed in the next steps. Its spectrum is very long. If we treat the remainder in the same way as $g$, then translates of this long spectrum appear at high frequencies, and the uniform density is not small. The remedy is to write the remainder as a sum of infinitely many pieces $c\,e^{i\mu t}\psi(t-j)$, $j\in\Z$, where $\psi$ is a fixed function with spectrum in $[-\pi,\pi]$, and to treat each piece separately, with its own polynomial $V$ and its own frequency $\lambda$. Every piece leaves a remainder, which is again divided into infinitely many pieces of the same form, and so on. The pieces are indexed by the vertices of infinite trees.
 
 The point is the order of the choices. The sizes $|c|$ of all pieces and the polynomials $V$ do not depend on the frequencies. So we can first arrange that the union of all exceptional sets has small measure and that all series converge. After that the frequencies are chosen one after the other, and each of them can be as large as we like. The number of intervals that a piece adds to the spectrum is known before its frequency is chosen, and therefore the counting function of the spectrum can grow as slowly as we like.
 
-Applied to the constant function $1$, the construction gives a function $\Psi$ that is equal to $1$ off a set of small measure and has a very sparse spectrum. If $f$ has a bounded spectrum, then $f\Psi$ is equal to $f$ off a small set, and the spectrum of $f\Psi$ is contained in $\spec f+\spec\Psi$. We write a general function $f$ as a sum of functions with bounded and sparse spectra, and multiply each of them by a function $\Psi$ of its own. The functions $\Psi$ grow at infinity like a power of $|t|$, with bounds that are known in advance, and this makes it possible to sum the products.
+Applied to the constant function $1$, the construction gives a function $\Psi$ that is equal to $1$ off a set of small measure and has a very sparse spectrum. If $f$ has a bounded spectrum, then $f\Psi$ is equal to $f$ off a small set, and the spectrum of $f\Psi$ is contained in $\spec f+\spec\Psi$. We write a general function $f$ as a sum of functions with bounded and sparse spectra, and multiply each of them by a function $\Psi$ of its own. The functions $\Psi$ grow at infinity at most like a power of $|t|$, with bounds that are known in advance, and this makes it possible to sum the products.
 
 Section~\ref{s:prep} contains the preparations, Section~\ref{s:step} one step of the construction, and Section~\ref{s:tree} the construction itself. Theorems~\ref{thm:omega} and~\ref{thm:main} are proved in Section~\ref{s:proofs}, and Theorem~\ref{thm:smooth} in Section~\ref{s:smooth}, where the frequencies are chosen more economically. Section~\ref{s:indicator} deals with indicator functions. Section~\ref{s:remarks} contains remarks and open problems.
 
@@ -196,7 +198,7 @@ For a function $u$ on $\R$ and $a\ge0$ let
 \[
 N_a(u)=\sup_{t\in\R}\,(1+|t|)^{2a}|u(t)|+\sup_{x\in\R}\,(1+|x|)^{2a}|\wh u(x)| .
 \]
-We say that $u$ is \emph{admissible} if $u$ is continuous and $N_a(u)<\infty$ for all $a$. All Schwartz functions are admissible.
+We say that $u$ is \emph{admissible} if $u$ is continuous and $N_a(u)<\infty$ for all $a$. All Schwartz functions are admissible. Conversely, every admissible function is a Schwartz function; this follows from the next lemma.
 
 \begin{lemma}\label{lem:expansion}
 For an admissible function $u$ and $j,m\in\Z$ let
@@ -526,7 +528,7 @@ Now \eqref{eq:weight} follows from $(1+|t|)^6\le(1+|t-u|)^6(1+|u|)^6$ with $u=2\
 \[
 F=\sum_{n\ge1}\sum_{l=0}^{D_n-1}f_{n,l}\,\Psi_{n,l}.
 \]
-By \eqref{eq:Psi}, \eqref{eq:weight} and \eqref{eq:fn} we have $|f_{n,l}\Psi_{n,l}|\le C\,4^{-n}(1+|t|)^{-2}$ for $n\ge2$. The two functions with $n=1$ are at most $C_1(1+|t|)^{-2}$ with a constant $C_1$ that does not depend on the frequencies. As there are $2^n$ functions with the first index $n$, the series converges uniformly and in $L^1(\R)$, and $F\in C_0(\R)\cap L^1(\R)$. All functions $\Psi_{n,l}$ are equal to $1$ off a set of measure at most $\sum_nD_n\delta_n=\delta/2$, and there
+By \eqref{eq:Psi}, \eqref{eq:weight} and \eqref{eq:fn} we have $|f_{n,l}\Psi_{n,l}|\le C\,4^{-n}(1+|t|)^{-2}$ for $n\ge2$. The two functions with $n=1$ are at most $C'(1+|t|)^{-2}$, where $C'$ depends on $f_1$ and $\delta$, but not on the frequencies. As there are $2^n$ functions with the first index $n$, the series converges uniformly and in $L^1(\R)$, and $F\in C_0(\R)\cap L^1(\R)$. All functions $\Psi_{n,l}$ are equal to $1$ off a set of measure at most $\sum_nD_n\delta_n=\delta/2$, and there
 \[
 F=\sum_{n\ge1}\sum_{l=0}^{D_n-1}f_{n,l}=\sum_{n\ge1}f_n=g .
 \]
@@ -619,7 +621,7 @@ if $S_0$ is large. By \eqref{eq:gamma} and $2c_3\le c_2$
 \[
 \alpha_{pq}=\alpha_p|\gamma_q(\eta_p,T_p)|\le\alpha_p\,C_0\frac{T_p^2}{\eta_p}\,e^{-2(S_{pq}-S_p)}\le C\,e^{S_0-S_p}\cdot C_0S_p^{67}e^{-c_3S_p^6}\cdot e^{-(S_{pq}-S_p)}\le C\,e^{S_0-S_{pq}}
 \]
-if $S_0$ is large, with the same constant $C$ as for $p$. This proves the first two inequalities. The third one follows from $|j_r|\le(S_r/c_3)^2$ and \eqref{eq:jp}, since $\eta_r\le1$ and $S_r\le S_p$ for $p\in\cP_r$. By \eqref{eq:etasum} the sum of all $\eta_p$ is at most $\delta\le1$, and the first inequality implies the last assertion.
+if $S_0$ is large, with the same constant $C$ as for $p$. This proves the first two inequalities. The proof of \eqref{eq:jp} uses only \eqref{eq:sizes}, so \eqref{eq:jp} holds also for the present numbers $T_p$. The third inequality follows from $|j_r|\le(S_r/c_3)^2$ and \eqref{eq:jp}, since $\eta_r\le1$ and $S_r\le S_p$ if $r$ is the first element of $p$. By \eqref{eq:etasum} the sum of all $\eta_p$ is at most $\delta\le1$, and the first inequality implies the last assertion.
 \end{proof}
 
 We take $S_0$ so large that the lemma holds. A few further conditions of the form ``$S_0$ is sufficiently large'' will be added below; they involve only $f$, $\delta$ and $a$. Since $S_p<S_{pq}$, we can enumerate $\cP=\{p_1,p_2,\dots\}$ in such a way that $S_{p_1}\le S_{p_2}\le\cdots$, and then every element stands before its children. By Lemma~\ref{lem:S}
@@ -651,11 +653,11 @@ if $S_0$ is large. Now $S_0$ is fixed.
 \]
 By \eqref{eq:Ssum} the sum of the right sides over all $p\in\cP$ is at most $C_{d,A}(1+|t|)^{-A}$, with another constant. So $\sum_pB_p$ is a Schwartz function, and $F=f-\sum_pB_p$ is one too.
 
-\emph{Counting.} Let $R\ge2$ and $S=(2\log(2R))^2$, and let $i$ be the number of elements $p\in\cP$ with $S_p\le S$. Then $\rho_{i+1}>2R$, and $n_i\le CS^{43+67}$ by Lemma~\ref{lem:S} and \eqref{eq:KS}. By \eqref{eq:count}
+\emph{Counting.} Let $R\ge3$ and $S=(2\log(2R))^2$, and let $i$ be the number of elements $p\in\cP$ with $S_p\le S$. Then $\rho_{i+1}>2R$, and $n_i\le CS^{43+67}$ by Lemma~\ref{lem:S} and \eqref{eq:KS}. By \eqref{eq:count}
 \[
 |Q\cap(x-R,x+R)|\le2\pi(n_i+2)\le C(\log R)^{220}\qquad(x\in\R).
 \]
-We have made no attempt to find a good exponent. If $f$ is real-valued, we take $\Re F$ in the place of $F$, as in Section~\ref{s:proofs}. This proves part (a).
+Since $\log R>1$, this is the assertion, with a larger constant $C$. We have made no attempt to find a good exponent. If $f$ is real-valued, we take $\Re F$ in the place of $F$, as in Section~\ref{s:proofs}. This proves part (a).
 
 \subsection{Proof of part (b)}\label{ss:smoothb}
 Let $S=\{F\ne0\}$, and let $\Sigma_R=\spec F\cap(-R,R)$ for $R>0$. By a theorem of Nazarov \cite{Na} there is an absolute constant $C_N$ such that
@@ -709,7 +711,7 @@ f_M=\sum_{N+N'=M}f_Nf_{N'}\qquad\text{almost everywhere, for every }M\in\Z^{(\in
 Let $\T^\infty=(\R/2\pi\Z)^{\{1,2,\dots\}}$ with the normalized Haar measure, and let $\Phi(t,\tau)=\sum_Nf_N(t)e^{iN\cdot\tau}$ for $t\in\R$ and $\tau\in\T^\infty$. This series converges in $L^2(\R\times\T^\infty)$. For almost every $t$ the function $\Phi(t,\cdot)$ belongs to $L^2(\T^\infty)$, and by \eqref{eq:convol} the integrable function $\Phi(t,\cdot)^2$ has the same Fourier coefficients as $\Phi(t,\cdot)$. So $\Phi^2=\Phi$ almost everywhere. On the other hand $\sum_N\|f_N\|_{H^1}^2<\infty$ implies that $\Phi(\cdot,\tau)\in H^1(\R)$ for almost every $\tau$. A function in $H^1(\R)$ with values in $\{0,1\}$ almost everywhere is continuous and tends to $0$ at infinity, so it is zero. Hence $\Phi=0$, and $f_N=0$ for all $N$.
 \end{proof}
 
-In Proposition~\ref{prop:tree} the numbers $\lambda_i\ge1$ are arbitrary. If we take $\lambda_i\in2\pi\Z$, then the coefficients $c_p$ in \eqref{eq:children} do not depend on the frequencies, and $F=-\sum_ih_{p_i}=\sum_Nf_N(t)e^{i(N\cdot\lambda)t}$ with $\lambda=(\lambda_1,\lambda_2,\dots)$, where every $f_N$ is a sum of functions $c\,e^{imt}\psi(t-j)$ with $j,m\in\Z$ and does not depend on the frequencies. If $\lambda_1,\lambda_2,\dots$ are chosen one after the other and sufficiently large, then (b) holds, and there are sequences of such choices with (a). So Proposition~\ref{prop:free} applies to every construction of this type, also if we ask only that $\sum_N\|f_N\|_{H^1}^2<\infty$: it does not give indicator functions for all large frequencies. In the construction \eqref{eq:NO} the frequencies are also free, but the bandwidth of the amplitudes doubles at every step. The proposition says nothing about a single function. In fact every indicator function $\one_S$ with $|S|<\infty$ is a sum $\sum_{m\in\Z}f_m(t)e^{imt}$ with $\sum_m\|f_m\|_{H^1}^2<\infty$: take $\wh{f_m}(x)=\wh{\one_S}(x+m)$ for $-\frac12\le x<\frac12$ and $\wh{f_m}(x)=0$ for all other $x$.
+In Proposition~\ref{prop:tree} the numbers $\lambda_i\ge1$ are arbitrary. If we take $\lambda_i\in2\pi\Z$, then the coefficients $c_p$ in \eqref{eq:children} do not depend on the frequencies, and $F=-\sum_ih_{p_i}=\sum_Nf_N(t)e^{i(N\cdot\lambda)t}$ with $\lambda=(\lambda_1,\lambda_2,\dots)$, where every $f_N$ is a sum of functions $c\,e^{imt}\psi(t-j)$ with $j,m\in\Z$ and does not depend on the frequencies. If $\lambda_1,\lambda_2,\dots$ are chosen one after the other and sufficiently large, then (b) holds. A sequence of such choices $\lambda^{(1)},\lambda^{(2)},\dots$ satisfies (a) if, for instance, $\lambda^{(k)}_i\ge k(1+\lambda^{(k)}_1+\dots+\lambda^{(k)}_{i-1})$ for all $i$ and $k$. So Proposition~\ref{prop:free} applies to every construction of this type, also if we ask only that $\sum_N\|f_N\|_{H^1}^2<\infty$: it does not give indicator functions for all large frequencies. In the construction \eqref{eq:NO} the frequencies are also free, but the bandwidth of the amplitudes doubles at every step. The proposition says nothing about a single function. In fact every indicator function $\one_S$ with $|S|<\infty$ is a sum $\sum_{m\in\Z}f_m(t)e^{imt}$ with $\sum_m\|f_m\|_{H^1}^2<\infty$: take $\wh{f_m}(x)=\wh{\one_S}(x+m)$ for $-\frac12\le x<\frac12$ and $\wh{f_m}(x)=0$ for all other $x$.
 
 \subsection{Rigidity: proof of Theorem~\ref{thm:rigid}}\label{ss:rigid}
 Let $F=\one_S$. The set $Q=\{\wh F\ne0\}$ is symmetric, because $F$ is real. If we take $y'=0$ in \eqref{eq:additive}, we see that
@@ -732,7 +734,7 @@ The triangle inequality in $L^1(\R)$, applied to $G_0,G_{r/n},G_{2r/n},\dots,G_r
 v(r)\le n\,v(r/n)\qquad(r\in\R,\ n\ge1).
 \end{equation}
 
-\emph{Step 3.} We have $|e^{iu}-1|^2\le\min(4,u^2)\le2|u|$ for $u\in\R$. So $|r|^{-1}|e^{ir\beta}-1|^2\le\min(4/|r|,|r|\beta^2)\le2|\beta|$, and this tends to $0$ pointwise as $r\to0$. By \eqref{eq:halfnorm} and dominated convergence $v(r)/|r|\to0$ as $r\to0$. Now \eqref{eq:subadd} shows that $v(r)=0$ for every $r\in\R$: let $n\to\infty$. Hence, for every $r\in\R$, we have $e^{ir\beta(x)}=1$ for almost every $x\in Q$. With $r=1$ and $r=\sqrt2$ we get $\beta=0$ almost everywhere on $Q$. Finally let $x\in Q$. Since $Q$ is open and $0\in Q$, for almost every small $h$ the points $h$ and $x-h$ belong to $Q$ and $\beta(h)=\beta(x-h)=0$. As $\beta$ also satisfies \eqref{eq:additive} and $\beta(0)=0$, we obtain $\beta(x)=\beta(x-h)+\beta(h)=0$.\qed
+\emph{Step 3.} We have $|e^{iu}-1|^2\le\min(4,u^2)\le2|u|$ for $u\in\R$. So $|r|^{-1}|e^{ir\beta}-1|^2$ is at most $2|\beta|$ for all $r\ne0$, and it is at most $|r|\beta^2$, which tends to $0$ pointwise as $r\to0$. By \eqref{eq:halfnorm} and dominated convergence $v(r)/|r|\to0$ as $r\to0$. Now \eqref{eq:subadd} shows that $v(r)=0$ for every $r\in\R$: let $n\to\infty$. Hence, for every $r\in\R$, we have $e^{ir\beta(x)}=1$ for almost every $x\in Q$. With $r=1$ and $r=\sqrt2$ we get $\beta=0$ almost everywhere on $Q$. Finally let $x\in Q$. Since $Q$ is open and $0\in Q$, for almost every small $h$ the points $h$ and $x-h$ belong to $Q$ and $\beta(h)=\beta(x-h)=0$. As $\beta$ also satisfies \eqref{eq:additive} and $\beta(0)=0$, we obtain $\beta(x)=\beta(x-h)+\beta(h)=0$.\qed
 
 Steps 2 and 3 use the same mechanism as the proof of \cite[Theorem~1]{Iv}: for differences of indicator functions the $L^1$ norm is the square of the $L^2$ norm, and a parameter interval is divided into many small parts.
 
@@ -763,11 +765,11 @@ Let $F\ne0$ be a function in $C_0(\R)\cap L^1(\R)$ that vanishes off a set of fi
 \end{remark}
 
 \begin{remark}\label{rem:pulses}
-There is another way to construct functions with support of finite measure and spectrum of uniform density zero, in which the remainder is not divided into infinitely many pieces. Let $u$ be a remainder whose spectrum is, up to a negligible part, contained in an interval $[-T,T]$. We write $u$ as a sum of about $2T$ functions $u_k$ with spectra in intervals of length $2$ and replace $u_k$ by a train of short pulses,
+There is another way to construct functions with support of finite measure and spectrum of uniform density zero, in which the remainder is not divided into infinitely many pieces. We only sketch it, and nothing in this paper depends on it. Let $u$ be a remainder whose spectrum is, up to a negligible part, contained in an interval $[-T,T]$. We write $u$ as a sum of about $2T$ functions $u_k$ with spectra in intervals of length $2$ and replace $u_k$ by a train of short pulses,
 \[
 P_k(t)=\frac{2\pi}{\lambda_k}\sum_{n\in\Z}u_k\Bigl(\frac{2\pi n}{\lambda_k}\Bigr)\,\varphi_\tau\Bigl(t-\frac{2\pi n}{\lambda_k}\Bigr),\qquad\wh{P_k}(x)=\wh\varphi(\tau x)\sum_{m\in\Z}\wh{u_k}(x-m\lambda_k),
 \]
-where $\varphi_\tau(t)=\tau^{-1}\varphi(t/\tau)$ is a smooth pulse of small width $\tau$; the second formula is the Poisson summation formula. The term with $m=0$ reproduces $u_k$, up to a small error, and the other terms give intervals of length $2$. If the rates $\lambda_k$ form an arithmetic progression with suitable parameters, then these intervals have a small uniform density for all $k$ together. The result is weaker than Theorem~\ref{thm:omega} and the estimates are longer, so we do not give the details. The advantage of this construction is that all frequencies are given by simple formulas, and that the spectrum consists of consecutive blocks, one for each step.
+where $\varphi_\tau(t)=\tau^{-1}\varphi(t/\tau)$ is a smooth pulse of small width $\tau$; the second formula is the Poisson summation formula. The term with $m=0$ reproduces $u_k$, up to a small error, and the other terms give intervals of length $2$. If the rates $\lambda_k$ form an arithmetic progression with suitable parameters, then these intervals have a small uniform density for all $k$ together. The result is weaker than Theorem~\ref{thm:omega} and the estimates are longer, so we omit them. The advantage of this construction is that all frequencies are given by simple formulas, and that the spectrum consists of consecutive blocks, one for each step.
 \end{remark}
 
 The main open question is Problem~\ref{prob:ind}. Let $S$ be a set as in this problem. By Corollary~\ref{cor:skeleton}, whenever $\spec\one_S\subset\Lambda+[-W,W]$, there are two distinct elements of $\Lambda+\Lambda$ whose distance is at most $4W$. The components of $\{\wh{\one_S}\ne0\}$ have bounded lengths, since $\Dstar(\spec\one_S)<1$. By Remark~\ref{rem:rigid}(b) the approximate additive relations between them cannot be made exact by a bounded change of their centres. We do not know how to construct such a set, and we do not know how to exclude it. Two further questions are the following.
@@ -776,11 +778,27 @@ The main open question is Problem~\ref{prob:ind}. Let $S$ be a set as in this pr
 Let $F\ne0$ be a Schwartz function that vanishes off a set of finite measure. What is the smallest possible order of growth of $\sup_{x\in\R}|\spec F\cap(x-R,x+R)|$ as $R\to\infty$?
 \end{problem}
 
-By Theorem~\ref{thm:smooth} it lies between $\log R$ and a power of $\log R$.
+By Theorem~\ref{thm:smooth} it is larger than $\log R$ and at most a power of $\log R$.
 
 \begin{problem}\label{prob:which}
 Let $\omega(R)\to\infty$ as $R\to\infty$. Which continuous functions $f$ with compact support can be changed on a set of arbitrarily small measure so that \eqref{eq:omega} holds?
 \end{problem}
+
+\begin{remark}[On Problem~\ref{prob:which}]\label{rem:which}
+(a) Theorem~\ref{thm:omega} holds also for every function $f\in C^4(\R)$ with compact support. (We do not look for the smallest number of derivatives.) Since $\check\kappa$ is a Schwartz function, four integrations by parts in the first integral in \eqref{eq:coeffdef} give
+\[
+|c_{j,m}(f)|\le C_f\,(1+|j|)^{-12}(1+|m|)^{-4}\qquad(j,m\in\Z).
+\]
+The Fourier transform of $f$ is smooth, so \eqref{eq:expansion} holds for $u=f$, by the proof of Lemma~\ref{lem:expansion}. In the proof of Theorem~\ref{thm:omega} we replace the numbers $\eta_r$ in \eqref{eq:data} by $\eta_{(j,m)}=c\,\delta\,(1+|j|)^{-2}(1+|m|)^{-4/3}$, where $c\in(0,1]$ is an absolute constant with $2\sum_r\eta_r\le\delta$. As $1+|t|\le(1+|j|)(1+|t-j|)$, the function $\Xi_0$ in \eqref{eq:Xi0} satisfies
+\[
+\Xi_0(t)\le C_f\,\delta^{-2}(1+|t|)^{-6}\sum_{j,m\in\Z}(1+|j|)^{-12+4+6}(1+|m|)^{-4+8/3}\le C_f\,\delta^{-2}(1+|t|)^{-6}.
+\]
+The rest of the proof does not change.
+
+(b) In (a) and in the proof of Theorem~\ref{thm:omega} the function $F$ has an integrable Fourier transform. Indeed, $F=-\sum_ph_p$ in the sense of tempered distributions, by the proof of Proposition~\ref{prop:tree}. The coefficients of $V_p$ are at most $1$ in modulus, so the $L^1$ norm of $\wh{h_p}$ is at most $CK_p\alpha_p\le C\alpha_p\eta_p^{-2}$. We have $\eta_p\le\eta_r$ if $r$ is the first element of $p$. So by \eqref{eq:alphasum} the sum of these numbers over all $p\in\cP$ is at most $C\sum_r|c_r|\,\eta_r^{-2}$, which is finite.
+
+(c) For some continuous functions $f$ with compact support there is no such function $F$. Olevskii \cite[Theorem~2.1]{Ol} constructed a continuous function $h$ with period $2\pi$ that does not coincide with any absolutely convergent Fourier series on any set of positive measure. Let $\chi\in C_c^\infty(\R)$ be equal to $1$ on $[0,2\pi]$, and let $f=h\chi$. Suppose that $\wh F\in L^1(\R)$ and $|\{F\ne f\}|<2\pi$. Then there are a set $E\subset(0,2\pi)$ of positive measure and a function $\rho\in C_c^\infty(\R)$ that vanishes off $(0,2\pi)$, such that $F=h$ and $\rho=1$ on $E$. The function $\sum_{k\in\Z}(F\rho)(t+2\pi k)$ is equal to $h$ on $E$, and its Fourier series converges absolutely, because its coefficients are the numbers $\frac1{2\pi}\wh{F\rho}(n)$ and $\wh{F\rho}=\frac1{2\pi}\wh F*\wh\rho$. This is a contradiction. So the construction in the proof of Theorem~\ref{thm:omega} does not apply to all continuous functions with compact support.
+\end{remark}
 
 For the sets $\Lambda+[-W,W]$ studied in \cite{Iv} it is not known in general whether they can contain the spectrum of a nonzero function that vanishes off a set of finite measure; see \cite[Problem~1]{Iv}.
 
@@ -822,8 +840,11 @@ Ph. Jaming and M.~N. Kolountzakis, \emph{Reconstruction of functions from their 
 \bibitem[JM]{JM}
 B. Jaye and M. Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~16, 12148--12179. \doi{10.1093/imrn/rnab075}
 
-\bibitem[Ka]{Ka}
+\bibitem[Ka1]{Ka}
 P.~P. Kargaev, \emph{The Fourier transform of the characteristic function of a set, vanishing on an interval}, Mat. Sb. (N.S.) \textbf{117(159)} (1982), no.~3, 397--411 (Russian); English transl., Math. USSR-Sb. \textbf{45} (1983), no.~3, 397--410. \doi{10.1070/SM1983v045n03ABEH001014}
+
+\bibitem[Ka2]{Ka2}
+P.~P. Kargaev, \emph{Nonlocal almost differential operators and interpolation by functions with sparse spectrum}, Mat. Sb. (N.S.) \textbf{128(170)} (1985), no.~1, 133--142 (Russian); English transl., Math. USSR-Sb. \textbf{56} (1987), no.~1, 131--140. \doi{10.1070/SM1987v056n01ABEH003028}
 
 \bibitem[KV]{KV}
 P.~P. Kargaev and A.~L. Volberg, \emph{Three results concerning the support of functions and their Fourier transforms}, Indiana Univ. Math. J. \textbf{41} (1992), no.~4, 1143--1164. \doi{10.1512/iumj.1992.41.41057}

@@ -646,3 +646,17 @@ Bibliography entry to update: \bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Se
 statistical queries}, Approximation, Randomization, and Combinatorial Optimization (APPROX/RANDOM 2024), LIPIcs 317, Schloss
 Dagstuhl, 2024, 52:1--52:24, doi 10.4230/LIPIcs.APPROX/RANDOM.2024.52; arXiv:2407.11177.
 
+## Errata after the audit (22 December 2026, 09:01 PT)
+
+Audited text: everything above this line (md5 53b751402e1bcd5a3c87364a9fe8fcd6). No proof changes.
+
+- **E1 (Lemma 4.9, first sentence).** Add the hypothesis c_V(a) in [0,L): "If a is in the class with c_V(a) in [0,L), a not in B, then 0 is not in C." The
+  other configurations contribute 0 to (4.2), because sigma(c_V(a)) = 0; the text says so only after the lemma.
+- **E2 (Lemma 4.7, the word "active").** A child counts as active only if its offset enters the chosen term, as defined in Section 4.5. If "active" is read as
+  "contains a T-point", the lemma is false: `blind_reconstruction_A.md`, Section 3.3, has an example with b = 2 and |T| = 3. The same holds for hint 3 in
+  `blind_hints_A.md`, where the definition is missing.
+- **E3 (range of k).** The hostile audit confirms k <= log n/(50 log log n), the blind reconstruction k <= log n/(100 log log n). The sheet uses the second range.
+- **E4 (literature; Status list, Sections 5.3 and 6).** The known upper bound is now log T(n) <= C_q (log n)^3 (`catalog/recheck/deep_check_N203_C.md`). By
+  Theorem 2.2 of the third manuscript (DOI 10.83295/wutv-gb4e), for every pair of words a product of at most C(log n)^2 letters of the trace at fixed places
+  separates them by more than exp(-(log n)^{3+o(1)}). So (log n)^{3+o(1)} can be replaced by C(log n)^2 as upper bound for the least size and the least degree.
+- **E5 (Section 9).** The proposed text is replaced by the text on the sheet (fixes S1-S5 in `audit_hostile_A.md`).

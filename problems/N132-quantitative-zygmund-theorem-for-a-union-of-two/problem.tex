@@ -29,8 +29,10 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for two spectra the answer is yes for all sets $E$
 with $\mu(E)>1/2$. More generally, if $\Lambda$ lies in a union of $J$ spectra $\Gamma_j$ with $R(\Gamma_j)\le R$, then $C(E,\Lambda)$ is bounded by a
 function of $J$, $R$ and $\mu(E)$ for all $E$ with $\mu(E)>1-1/J$. The case $\mu(E)\le1/2$ of the question is open. For all sets $E$ of positive
-measure such a bound is proved if $\Lambda$ lies in $J$ translates of one spectrum, uniformly in the translations, for anchored unions, including any
-two lacunary sequences, and, for every union, if $E$ is a union of at most $k$ arcs. The weak and the strong form of the question are equivalent.
+measure such a bound is proved if $\Lambda$ lies in $J$ translates of one spectrum, uniformly in the translations; for anchored unions, including any
+two lacunary sequences; for sets of integers that have boundedly many nonzero digits, of bounded size, with respect to a sequence of integers that grows fast
+enough, without any condition on $R(\Lambda)$; and, for every union, if $E$ is a union of at most $k$ arcs. The weak and the strong form of the question are
+equivalent.
 See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -183,6 +185,11 @@ $\|f\|_4\le\lambda_4\|f\|_2$; here $\lambda_4^4\le4(1+R)$, because $\|g\|_4^4\le
 sets $\Lambda_i$. So for fixed $n$, $R$ and $p>0$, unions in this model whose constants on sets $E$ with $\P(E)\ge p$ are
 arbitrarily large must contain pairs of distinct points with arbitrarily small relative Hamming distance.
 
+There is a second necessary condition. For all $n,d\in\N$ and $p>0$ the small-ball estimate (xii) below, applied to $f$ times a monomial, gives a number
+$c_0(n,d,p)>0$ such that $\int_E|f|^2\,d\P\ge c_0(n,d,p)\|f\|_2^2$ for all $r$, all measurable $E\subset\mathbb T^r$ with $\P(E)\ge p$, and all $f$ whose frequencies
+belong to $\{0,\dots,n-1\}^r$ and differ from one point of this cube in at most $d$ coordinates; no condition on $R$ is needed. So for fixed $n$ and $p$, a family of
+unions in this model whose constants on sets $E$ with $\P(E)\ge p$ are unbounded is not contained in Hamming balls of bounded radius.
+
 \subsection*{All sets of positive measure: special unions, special sets, reformulations}
 \begin{quote}
 For $R\in\N$ let $\mathcal Z_R=\{\Lambda\subset\Z:R(\Lambda)\le R\}$, $\mathcal U_R=\{\Lambda_1\cup\Lambda_2:\Lambda_1,\Lambda_2\in\mathcal Z_R\}$
@@ -232,23 +239,101 @@ $E=\{D_1x\in F_1\}\cap\{D_2x\in H\}$; such sets need not have bounded arc comple
 computer-assisted): unions in the test case contain arithmetic progressions of at most $9$ terms, and the best $c$ in $\int_E|f|^2\ge c\|f\|^2$ for all unions in
 the test case and all $E$ with $\mu(E)=\frac14$ is at most $2.2\cdot10^{-15}$. All three are new as far as we can tell; (viii) is elementary.
 
+\subsection*{All sets of positive measure: no bounded clusters in general; sums with few digits}
+For $d,D\in\N$ and a sequence $N_1<N_2<\cdots$ of positive integers let $\Sigma_{d,D}(N)$ be the set of all sums $\sum_jk_jN_j$ with integers $|k_j|\le D$, at most $d$ of
+which are different from $0$.
+\begin{quote}
+\begin{itemize}
+\item[(x)] \emph{No bounded clusters in general.} Let $\mathcal G=(V,\mathcal E)$ be a finite simple graph without $4$-cycles, of average degree $A=2|\mathcal E|/|V|$, and let
+$r_v$, $v\in V$, be positive integers which, in increasing order, grow at each step by a factor of at least $10$. Put
+\[
+\Lambda_1=\{r_u+r_v:uv\in\mathcal E\},\qquad\Lambda_2=\{r_v:v\in V\} .
+\]
+Then $\Lambda_1\cap\Lambda_2=\emptyset$ and $R(\Lambda_1),R(\Lambda_2)\le1$. If $\Lambda_1\cup\Lambda_2$ is a disjoint union of sets $C_\alpha$ with $R(C_\alpha)\le R'$ such that
+every $r\ne0$ has at most $K$ representations $r=\lambda-\lambda'$ with $\lambda,\lambda'$ in different sets $C_\alpha$, then $A\le R'+2K$.
+
+The incidence graph of the points and lines of the projective plane over a field with $q$ elements has no $4$-cycle, and $A=q+1$. So no numbers $R'$, $K$ work for all
+pairs of Sidon sets, and the method of (ii) and (iii), which splits the spectrum into such clusters, does not extend to all unions.
+\item[(xi)] \emph{Sums with few digits.} Let $s\in\Z$ and $\Lambda\subset s+\Sigma_{d,D}(N)$. There is no hypothesis on $R(\Lambda)$.
+
+(a) For every $m\in(0,1]$ there are $Q\in\N$ and $F<\infty$, depending only on $d$, $D$ and $m$, such that $C(E,\Lambda)\le F$ if $\mu(E)\ge m$ and $N_{j+1}\ge QN_j$ for
+all $j$.
+
+(b) If $N_{j+1}\ge(2D+2)N_j$ and $\log(N_{j+1}/N_j)\ge\kappa_0j^{d+\kappa}$ for all $j$, with $\kappa_0,\kappa>0$, then
+\[
+C(E,\Lambda)\le\frac2{\mu(E)}\exp\Bigl(C\log^{(d+\kappa)/\kappa}\frac C{\mu(E)}\Bigr)\qquad\text{for all $E$ with $\mu(E)>0$,}
+\]
+where $C$ depends only on $d$, $D$, $\kappa_0$ and $\kappa$.
+
+(c) There are $\Lambda_1,\Lambda_2\subset\N$ with $R(\Lambda_1)=R(\Lambda_2)=1$, $\Lambda_2$ lacunary, such that $\Lambda_1\cup\Lambda_2$ has no partition as in (x) for any
+$R'$ and $K$, while $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)\ge m\}<\infty$ for every $m>0$. To this pair neither (ii) nor (iii) applies.
+\item[(xii)] \emph{A small-ball estimate that does not depend on the dimension.} For all $d,D\in\N$ there are $C,c>0$ such that the following holds for every $n$. Let
+$f(z)=\sum_kc_kz^k$ be a finite sum on $\mathbb T^n$ with $\sum_k|c_k|^2=1$, in which every $k\in\Z^n$ has at most $d$ nonzero coordinates, all of modulus at most $D$. Then
+$\P(|f|\le\varepsilon)\le C\varepsilon^c$ for $0<\varepsilon\le1$, where $\P$ is the Haar probability measure of $\mathbb T^n$.
+\end{itemize}
+\end{quote}
+
+\emph{Proof of (x).} Since the $r_v$ grow by factors of at least $10$, a sum $\sum_vk_vr_v$ with $k_v\in\{-1,0,1\}$ determines the numbers $k_v$. Hence
+$\Lambda_1\cap\Lambda_2=\emptyset$ and $R(\Lambda_2)\le1$. Let $r=(r_a+r_b)-(r_c+r_e)\ne0$ with edges $ab$ and $ce$. If the edges are disjoint, $r$ determines both of them.
+If they have a common vertex, say $b=e$, then $r=r_a-r_c$ determines $a$ and $c$, and $b$ is a common neighbour of $a$ and $c$; there is only one, because $\mathcal G$ has no
+$4$-cycle. So $R(\Lambda_1)\le1$. Now let $uv$ be an edge. The pairs $(r_u+r_v,r_u)$ and $(r_u+r_v,r_v)$ are representations of $r_v$ and of $r_u$ as differences. If each of them
+lies in one of the sets $C_\alpha$, then $r_u+r_v$, $r_u$ and $r_v$ belong to the same set, the one that contains $r_v$; so for given $v$ there are at most $R'$ such edges, and
+at most $\frac12R'|V|$ in total. Every other edge gives a representation of some $r_v$ by elements of different sets, and there are at most $K|V|$ of these. Hence
+$\frac12A|V|=|\mathcal E|\le(\frac12R'+K)|V|$. \qed
+
+\emph{Ideas of the proof of (xii).} There are two proofs, both by induction on $d$. In the first one we may assume that the part of $f$ with exactly $d$ active variables is not too
+small. We divide the variables into $d$ groups. By iterated use of the Cauchy--Schwarz inequality, $\P(|f|\le\varepsilon)^{2^d}$ is at most the probability that an
+alternating sum of $2^d$ copies of $f$, in which every group of variables is taken from one of two independent samples, is at most $2^d\varepsilon$ in modulus. Only monomials with exactly
+one active variable in every group survive in this sum. We condition on one group after another. This leads to sums $\sum_jp_j(z_j)$ of independent terms with vector-valued polynomials $p_j$,
+and a Gaussian projection reduces them to real sums $\sum_ju_j(\theta_j)$, $z_j=e^{2\pi i\theta_j}$, where $u_j$ is a real trigonometric polynomial of degree at most $D$ with mean zero. For
+these $|\int_0^1e^{itu_j(\theta)}d\theta|\le(1+b\,t^2\|u_j\|^2)^{-1/(8D)}$ with $b=b(D)>0$. In the second proof every variable is put at random into one of $2D+1$ classes, and the variables of each class are
+multiplied by a common random phase. At every point $z$ the mean of $|f|^2$ over these phases is, with a probability bounded from below, at least a fixed multiple of $\|h(z)\|^2$, where $h$ is a
+vector-valued polynomial of the same kind with at most $d-1$ active variables in every monomial and $\|h\|_2^2\ge c\sum_{k\ne0}|c_k|^2$. About $\log(1/\varepsilon)$ independent
+repetitions give a power of $\varepsilon$.
+
+\emph{From (xii) to (xi).} Let $s=0$, $f(x)=\sum_kc_ke^{2\pi i(k\cdot N)x}$ with $k\cdot N=\sum_jk_jN_j$, and $\|f\|=1$. For every $\theta\in[0,1)^n$ there is a real number $y=y(\theta)$ such that
+each $N_jy$ differs from $\theta_j$ modulo $1$ by at most $\frac1{2(Q-1)}$; one corrects the digits one after another. By Parseval's formula the functions $x\mapsto f(x+y)$ and
+$x\mapsto\sum_kc_ke^{2\pi i((k\cdot N)x+k\cdot\theta)}$ have a distance of at most $\pi dD/(Q-1)$ in $L^2(\mathbb T)$. For fixed $x$ the second one is a function of $\theta$ as in (xii).
+Translations preserve $\mu$, so with $\theta$ uniformly distributed we get
+\[
+\mu\{|f|\le\varepsilon\}\le C(2\varepsilon)^c+\Bigl(\frac{\pi dD}{(Q-1)\varepsilon}\Bigr)^2\qquad(0<\varepsilon\le\tfrac12).
+\]
+If $\varepsilon$ is small and then $Q$ is large, the right side is at most $m/2$, and $\int_E|f|^2d\mu\ge\frac m2\varepsilon^2$ for $\mu(E)\ge m$. This is (a). For (b) the first $J$ digits are not
+replaced by independent phases, where $J$ is of order $\log^{1/(d+\kappa)}(1/\varepsilon)$. They contribute at most $(3DJ)^d$ frequencies, and for these one uses Nazarov's form of Tur\'an's lemma
+\cite[Theorem~1.4]{N93}. In (c) $\mathcal G$ is the disjoint union of the incidence graphs of the projective planes over all prime fields, and the $r_v$ are the numbers $2^{4^j}$; so
+$\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$ with $N_j=2^{4^j}$.
+
+\emph{Credit.} New as far as we can tell: (x), (xi), and (xii) with a power of $\varepsilon$ in this generality. With $C\log^{-c}(1/\varepsilon)$ in place of $C\varepsilon^c$, (xii) follows from the
+inequality of Carbery and Wright \cite{CW} for polynomials on a cube, if one replaces the exponentials by Taylor polynomials, and this would be enough for (xi) with other bounds. For linear sums
+$\sum_ja_jz_j$ the estimate is known, also for vectors $a_j$ and with negative moments (Ullrich \cite{Ull}, Favorov \cite{Fav}). Ullrich also noted a logarithmic form for sums
+$\sum_{j,l}a_{jl}z_jw_l$ over two or more independent sequences of variables, with the same conditioning as in the first proof. For Gaussian angles $\theta_j$ an estimate like (xii) was stated in
+2020; its author restricted it in 2021 to sums with a bounded number of terms \cite{Zel}. For each fixed set $E$ the constants in (xi)(c) are finite by Mikheev's theorem, see
+Section~\ref{sec:prev}; the new point is that the bound depends on $E$ only through $\mu(E)$.
+
 \subsection*{What remains open}
 The question itself for $\mu(E)\le1/2$, in both forms, which are equivalent by (i). The smallest open case is that of two Sidon sets; the test case is, by
 (vii), the whole case of one Sidon set and one set with $R\le2$. Small numerical experiments in the test case do not point to a counterexample; they are
-evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$, and by (iv) these sets cannot be unions of boundedly many arcs.
+evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$, and by (iv) these sets cannot be unions of boundedly many arcs. By (xi) the pairs in (x)
+do not give one if the numbers $r_v$ grow fast enough.
+
+In (xi)(a) the ratio $Q$ depends on $m$. We have no verified proof of a bound for a fixed ratio and all $m$, for example for $\Lambda\subset\Sigma_{2,1}(N)$ with $N_j=10^j$. (A remark, checked by nobody
+else and not part of the verified results: if all quotients $N_{j+1}/N_j$ are integers and at least $2D+2$, a compactness argument gives a bound for $C(E,\Lambda)$,
+$\Lambda\subset s+\Sigma_{d,D}(N)$, that depends only on $d$, $D$ and $\mu(E)$; it is not explicit.)
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 Audit records: \texttt{targets/zygmund-union-2/AUDIT.md} (sets of measure larger than $1/2$, cube model), \texttt{targets/zygmund-union/AUDIT.md}
-(items (i)--(ix)).\\
+(items (i)--(ix)), \texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii) and the second condition in the cube model).\\
 Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
 version~2; paper final, passed two independent paper audits). It contains items (i)--(ix), not the results on sets of measure larger than $1/2$ and on the cube
-model.
+model, and not items (x)--(xii).
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
 \bibitem{Aud} K.~M.~R.~Audenaert, \emph{A norm compression inequality for block partitioned positive semidefinite matrices}, Linear Algebra Appl.\ \textbf{413} (2006), no.~1, 155--176, DOI 10.1016/j.laa.2005.08.017; arXiv:math/0505680.
+\bibitem{CW} A.~Carbery, J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math.\ Res.\ Lett.\ \textbf{8} (2001), no.~3, 233--248, DOI 10.4310/MRL.2001.v8.n3.a1.
+\bibitem{Fav} S.~Yu.~Favorov, \emph{A generalized Kahane--Khinchin inequality}, Studia Math.\ \textbf{130} (1998), no.~2, 101--107, DOI 10.4064/sm-130-2-101-107.
 \bibitem{Fou} J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq.\ Math.\ \textbf{51} (1987), 119--129, DOI 10.4064/cm-51-1-119-129.
 \bibitem{HJ} R.~A.~Horn, C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, 1991.
 \bibitem{Kov} O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra}, in: Harmonic Analysis at Mount Holyoke, Contemp.\ Math.\ \textbf{320} (2003), 249--257, DOI 10.1090/conm/320/05611; arXiv:math/0212129.
@@ -256,5 +341,7 @@ model.
 \bibitem{ST} M.~Saucedo, S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J.\ Geom.\ Anal.\ \textbf{36} (2026), no.~9, Paper No.~308, DOI 10.1007/s12220-026-02555-1; arXiv:2603.21950.
 \bibitem{Mik} I.~M.~Mikheev, \emph{On lacunary series}, Mat.\ Sb.\ \textbf{98} (1975), no.~4, 538--563 (Russian); English transl.\ Math.\ USSR-Sb.\ \textbf{27} (1975), no.~4, 481--502, DOI 10.1070/SM1975v027n04ABEH002525.
 \bibitem{Zyg} A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, Cambridge University Press, 1959.
+\bibitem{Ull} D.~C.~Ullrich, \emph{An extension of the Kahane--Khinchine inequality}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{18} (1988), no.~1, 52--54, DOI 10.1090/S0273-0979-1988-15596-6.
+\bibitem{Zel} G.~I.~Zelenov, \emph{On distributions of trigonometric polynomials in Gaussian random variables}, Izv.\ Irkutsk.\ Gos.\ Univ.\ Ser.\ Mat.\ \textbf{37} (2021), 77--92, DOI 10.26516/1997-7670.2021.37.77.
 \end{thebibliography}
 \end{document}

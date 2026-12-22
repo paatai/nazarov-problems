@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N029, question (b), the endpoint for balls in dimension three (files constructor_A6.md, blind_statements_A6.md). Claim: for n = 3, p = n/(n-2) = 3 and ALL f >= 0 in L^3:
+||M_lambda f||^3 >= (1 + c lambda) ||f||^3, so the gain is of the exact order lambda. Uses Theorem 1 of constructor_A5.md and Proposition B of constructor_A3.md (both audited). Not claimed: n >= 4.
+Time: 08:50 PT, December 22, 2026
+md5 constructor_A6.md: f5b0f688b465f863feb99e27c6d28351
+md5 blind_statements_A6.md: d17806daaf8e3bb534f2afddb9cabc4a

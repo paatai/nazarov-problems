@@ -1,0 +1,15 @@
+A = (x-1.1)^4
+  eps=0.08: H_A(Gamma)/eps^5 = 409.3175  Q_A(r)/eps^5 = 177.9195  cross/eps^5 = -3.76139
+  eps=0.04: H_A(Gamma)/eps^5 = 542.2581  Q_A(r)/eps^5 = 181.0603  cross/eps^5 = -1.01687
+  eps=0.02: H_A(Gamma)/eps^5 = 551.1778  Q_A(r)/eps^5 = 181.7714  cross/eps^5 = -0.03186
+  eps=0.01: H_A(Gamma)/eps^5 = 532.0049  Q_A(r)/eps^5 = 181.5198  cross/eps^5 = 0.00442
+A = (x-1.1)^4 (x+1.1)^2
+  eps=0.08: H_A(Gamma)/eps^5 = 2908.5932  Q_A(r)/eps^5 = 143.0040  cross/eps^5 = 43.37757
+  eps=0.04: H_A(Gamma)/eps^5 = 6571.9154  Q_A(r)/eps^5 = 150.0670  cross/eps^5 = -1.39145
+  eps=0.02: H_A(Gamma)/eps^5 = 12963.7674  Q_A(r)/eps^5 = 151.9439  cross/eps^5 = 0.25391
+  eps=0.01: H_A(Gamma)/eps^5 = 24789.3297  Q_A(r)/eps^5 = 152.0768  cross/eps^5 = 0.17489
+A = (x-1)^4 (x+1)^4 (three-wave resonance 3*pi/3 = pi)
+  eps=0.08: H_A(Gamma)/eps^5 = 4500.1769  Q_A(r)/eps^5 = 204.2790  cross/eps^5 = 58.91625
+  eps=0.04: H_A(Gamma)/eps^5 = 9041.4462  Q_A(r)/eps^5 = 224.2483  cross/eps^5 = 19.29534
+  eps=0.02: H_A(Gamma)/eps^5 = 14125.2980  Q_A(r)/eps^5 = 230.1531  cross/eps^5 = 3.42723
+  eps=0.01: H_A(Gamma)/eps^5 = 17371.4605  Q_A(r)/eps^5 = 231.2929  cross/eps^5 = -0.00483

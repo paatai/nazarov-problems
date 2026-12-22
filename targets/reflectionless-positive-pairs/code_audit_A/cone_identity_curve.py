@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Independent check of the general form of (4.5) (Remark 2 after Theorem 3) in codimension two, n = 2, d = 4, with a non-uniform density:
+# Independent check of the general form of (9.1) (right side int_link u instead of 0; (4.5) in the first draft) in codimension two, n = 2, d = 4, with a non-uniform density:
 # cone over the closed curve g(f) = (a cos f, a sin f, b cos 2f, b sin 2f) in S^3, a^2 + b^2 = 1, mu = r dr (1 + 0.5 cos 3f) df, int g dsigma = 0.
 #   int_0^oo s (1+s^2)^(-3/2) int_{link} [ D + h . grad u_s ] dH^1 ds  =  int_{link} u dH^1 .
 # Potential in closed form (n = 2):  U(X) = int [ |X| + X.g log(|X| - X.g) ] dsigma, X in R^5.

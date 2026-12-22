@@ -1,0 +1,1 @@
+largest |8 - P - formula| for 10 random zonotopes: 7.0e-07; last case P = 7.935453

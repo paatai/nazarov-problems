@@ -3,7 +3,7 @@
 // domain R that is a union of blocks; R and its complement connected).  Mode (i): R finite, the path starts and ends outside R.
 // Mode (ii): the complement of R is finite, the path starts and ends in R at depth >= 7.
 // The result is checked against the statement of the lemma only.
-// usage: domain_check seed cases side      (side of the blocks, 20..40)
+// usage: domain_check seed cases side [patterns]      (side of the blocks 20..40; port patterns for each domain, negative: patterns only)
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
@@ -357,9 +357,71 @@ bool check(const Path& s, const Path& t, bool mode2, const Path& r, Pt e1, Pt e2
   }
   return true;
 }
+// abstract port patterns on the ring of a random domain: random ports, random obstacles at the convex corners, random connections
+bool pattern(const Ring& r, bool mode2, long& ports_total) {
+  int L = r.g.size();
+  double dens = (rnd(100) + 1) / 100.0;
+  set<int> P;
+  set<Pt> Ob;
+  for (int t = 0; t < L; t++) if (r.type[t] == 0 && rnd(1000) < 1000 * dens) P.insert(t);
+  for (int t = 0; t < L; t++) if (r.type[t] == 1) {
+    int p = (t + L - 1) % L, a = (t + L - 2) % L, q = (t + 1) % L, b = (t + 2) % L;
+    if (P.count(a) && P.count(p) && P.count(q) && P.count(b)) { int z[4] = {a, p, q, b}; P.erase(z[rnd(4)]); }
+    bool op = !P.count(p) && rnd(2), oq = !P.count(q) && rnd(2);
+    if (rnd(2)) Ob.insert(r.g[t]);
+    if (op) Ob.insert(r.g[p]);
+    if (oq) Ob.insert(r.g[q]);
+    if (op && !P.count(a) && rnd(2)) Ob.insert(r.g[a]);
+    if (oq && !P.count(b) && rnd(2)) Ob.insert(r.g[b]);
+    if (op && oq && rnd(2)) Ob.insert(r.g[p] + (r.g[q] - r.g[t]));
+  }
+  if (P.size() % 2) { auto i = P.begin(); advance(i, rnd(P.size())); P.erase(i); }
+  if (P.empty()) return true;
+  int tf;
+  while (true) { tf = rnd(L); bool g = true; for (int e = -8; e <= 9; e++) g &= r.type[(tf + e + L) % L] == 0; if (g) break; }
+  vector<int> pr, ports;
+  for (int t : P) pr.push_back((t - tf - 1 + 2 * L) % L);
+  sort(pr.begin(), pr.end());
+  ports.push_back((pr.back() + tf + 1) % L);
+  for (size_t i = 0; i + 1 < pr.size(); i++) ports.push_back((pr[i] + tf + 1) % L);
+  int n = ports.size();
+  ports_total += n;
+  vector<int> perm(n), other(n);
+  for (int i = 0; i < n; i++) perm[i] = i;
+  if (rnd(3)) shuffle(perm.begin(), perm.end(), rng); else rotate(perm.begin(), perm.begin() + rnd(2), perm.end());
+  if (mode2) for (int i = 0; i < n; i += 2) { other[perm[i]] = perm[i + 1]; other[perm[i + 1]] = perm[i]; }
+  else { other[perm[0]] = -1; other[perm[n - 1]] = -2; for (int i = 1; i + 1 < n; i += 2) { other[perm[i]] = perm[i + 1]; other[perm[i + 1]] = perm[i]; } }
+  vector<int> M, state;
+  map<Pt, vector<Pt>> adj;
+  if (!matching(n, other, M, state) || !realise(r, ports, state, Ob, adj)) return false;
+  set<Pt> used, PS;
+  for (int t : ports) PS.insert(r.g[t]);
+  for (int i = 0; i < n; i++) {
+    if (M[i] < i) continue;
+    Path l;
+    if (!follow(adj, r.g[ports[i]], l) || l.back() != r.g[ports[M[i]]]) return fail("link");
+    for (size_t j = 0; j < l.size(); j++) {
+      if (!isin(l[j]) || depth(l[j]) > 5 || Ob.count(l[j]) || !used.insert(l[j]).second) return fail("link site");
+      if (PS.count(l[j]) && j && j + 1 < l.size()) return fail("link through a port");
+      if (j && abs(l[j].first - l[j - 1].first) + abs(l[j].second - l[j - 1].second) != 1) return fail("link step");
+    }
+  }
+  if (adj.size() != used.size()) return fail("a link that belongs to no pair");
+  Pt u = r.g[tf], v = r.g[(tf + 1) % L], in = r.in[tf] - r.g[tf];
+  if (state[0] == N1) { u = u + in; v = v + in; } else if (state[0] != S0) return fail("state of A_1");
+  bool f = false;
+  for (auto& x : adj[u]) f |= x == v;
+  if (!f) return fail("access step");
+  if (state[0] == S0 && (used.count(u + in) || used.count(v + in))) return fail("access blocked");
+  return true;
+}
 int main(int argc, char** argv) {
   long seed = argc > 1 ? atol(argv[1]) : 1, cases = argc > 2 ? atol(argv[2]) : 50;
   int B = argc > 3 ? atoi(argv[3]) : 20;
+  int npat = argc > 4 ? atoi(argv[4]) : 0;  // port patterns for each domain; a negative number: patterns only
+  bool nopath = npat < 0;
+  npat = abs(npat);
+  long pok = 0, ptot = 0;
   rng.seed(seed);
   long ok[2] = {0, 0}, bad = 0, skipped = 0, mxS = 0, mer = 0, kp = 0, cv = 0, rf = 0;
   for (long it = 0; it < cases; it++) {
@@ -406,6 +468,8 @@ int main(int argc, char** argv) {
       err = "";
       if (!make_ring(r, mode)) { bad++; printf("RING: %s\n", err.c_str()); continue; }
       int L = r.g.size();
+      for (int e = 0; e < npat; e++) { err = ""; if (pattern(r, mode, ptot)) pok++; else { bad++; if (bad < 25) printf("PATTERN FAIL mode %d: %s\n", mode + 1, err.c_str()); } }
+      if (nopath) continue;
       // random dense self-avoiding path in the box (backbite moves at both ends)
       // small boxes: grown from one site; large boxes: started from a path that fills the box row by row
       Path s;
@@ -469,5 +533,6 @@ int main(int argc, char** argv) {
   }
   printf("blocks of side %d: (i) %ld correct, (ii) %ld correct, %ld failures, %ld skipped (no strand to re-link); at most %ld strands not kept; mergers %ld, kept strands %ld, convex corners %ld, reflex corners %ld\n",
          B, ok[0], ok[1], bad, skipped, mxS, mer, kp, cv, rf);
+  if (npat) printf("port patterns: %ld correct, %.1f ports on average\n", pok, (double)ptot / max(1L, pok));
   return bad != 0;
 }

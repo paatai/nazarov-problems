@@ -1,31 +1,25 @@
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-52/code_audit_A2/check_ray.py:50: RuntimeWarning: overflow encountered in power
-  rhs = JG(n, k) + np.real(np.sum(r ** k * hr) * dv) + ck * np.real(B(hh, hh, n, kap)) + ck * xint(lambda x: w(x) * np.sum(r ** n * (np.abs(gr + hr) ** (x + 1) - gr ** (x + 1) - (x + 1) * gr ** x * hr.real)) * dv); err = max(err, abs(J(a, n, k) - rhs) / abs(rhs))
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-52/code_audit_A2/check_ray.py:31: RuntimeWarning: overflow encountered in power
-  def J(a, n, k): kap, ck, w = parts(n, k); ar = np.abs(a(r)); return ck * np.real(B(a, a, n, kap)) + ck * xint(lambda x: w(x) * np.sum(r ** n * ar ** (x + 1)) * dv)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-52/code_audit_A2/check_ray.py:50: RuntimeWarning: invalid value encountered in scalar subtract
-  rhs = JG(n, k) + np.real(np.sum(r ** k * hr) * dv) + ck * np.real(B(hh, hh, n, kap)) + ck * xint(lambda x: w(x) * np.sum(r ** n * (np.abs(gr + hr) ** (x + 1) - gr ** (x + 1) - (x + 1) * gr ** x * hr.real)) * dv); err = max(err, abs(J(a, n, k) - rhs) / abs(rhs))
 1. inequality (E)
    Q=3.0: min quotient 0.5858
    Q=3.5: min quotient 0.4435
    Q=4.0: min quotient 0.3334
    c_2 >= about 0.3334 (> 0)
 2. identity (1) and J[G]
-   n=2 k=0.5: J[G] numerically/closed form = 1.0000029817, identity: max relative error 2.1e+00
-   n=3 k=1.0: J[G] numerically/closed form = 1.0000006979, identity: max relative error 3.3e-02
-   n=3 k=0.3: J[G] numerically/closed form = 1.0000089965, identity: max relative error 1.2e+00
-   n=5 k=2.0: J[G] numerically/closed form = 1.0000000004, identity: max relative error 2.1e-07
-   n=6 k=2.4: J[G] numerically/closed form = 0.9999999961, identity: max relative error 9.4e-08
-   n=8 k=3.0: J[G] numerically/closed form = 0.9999999986, identity: max relative error 1.4e-05
+   n=2 k=0.5: J[G] numerically/closed form = 0.9999997972, identity: max relative error 3.0e-02
+   n=3 k=1.0: J[G] numerically/closed form = 0.9999999447, identity: max relative error 8.2e-04
+   n=3 k=0.3: J[G] numerically/closed form = 1.0000000007, identity: max relative error 5.8e-03
+   n=5 k=2.0: J[G] numerically/closed form = 0.9999999951, identity: max relative error 9.0e-05
+   n=6 k=2.4: J[G] numerically/closed form = 0.9999999990, identity: max relative error 1.1e-04
+   n=8 k=3.0: J[G] numerically/closed form = 1.0000000000, identity: max relative error 1.3e-09
 3. Lemma 1
-   n=2 k=0.5: c_1 = 2.66e-02, smallest observed quotient 4.57e+00, smallest deficit 4.5e-03
-   n=3 k=1.0: c_1 = 5.44e-02, smallest observed quotient 1.20e+01, smallest deficit 0.0e+00
-   n=5 k=2.0: c_1 = 1.72e-01, smallest observed quotient 4.16e+01, smallest deficit 0.0e+00
-   n=6 k=2.4: c_1 = 3.50e-01, smallest observed quotient 9.19e+01, smallest deficit 0.0e+00
-   n=8 k=3.0: c_1 = 1.48e+00, smallest observed quotient 3.36e+02, smallest deficit 2.5e-06
+   n=2 k=0.5: c_1 = 2.66e-02, smallest observed quotient 4.58e+00, smallest deficit 8.5e-03
+   n=3 k=1.0: c_1 = 5.44e-02, smallest observed quotient 1.88e+01, smallest deficit 1.1e-03
+   n=5 k=2.0: c_1 = 1.72e-01, smallest observed quotient 5.64e+01, smallest deficit 0.0e+00
+   n=6 k=2.4: c_1 = 3.50e-01, smallest observed quotient 9.99e+01, smallest deficit 0.0e+00
+   n=8 k=3.0: c_1 = 1.48e+00, smallest observed quotient 3.23e+02, smallest deficit 0.0e+00
 4. inequality (3) for k <= 0
-   n=2 k=0.0 (p=-0.0): J[G] num/closed 1.00000000, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 3.1294
-   n=3 k=0.0 (p=-0.0): J[G] num/closed 1.00000000, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 4.9962
-   n=3 k=-0.5 (p=0.5): J[G] num/closed 0.99936076, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 7.2216
-   n=4 k=-1.0 (p=1.0): J[G] num/closed 0.98778286, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = -10.0470
-   n=5 k=-1.9 (p=1.9): J[G] num/closed 0.32172651, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = -26439.9157
-   n=3 k=-1.5 (p=1.5): J[G] num/closed 0.88157427, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = -12545.8593
+   n=2 k=0.0 (p=-0.0): J[G] num/closed 1.00000000, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 3.9636
+   n=3 k=0.0 (p=-0.0): J[G] num/closed 1.00000000, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 5.1521
+   n=3 k=-0.5 (p=0.5): J[G] num/closed 1.00000004, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 7.9454
+   n=4 k=-1.0 (p=1.0): J[G] num/closed 1.00000005, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 26.8104
+   n=5 k=-1.9 (p=1.9): J[G] num/closed 1.00000001, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 24.3444
+   n=3 k=-1.5 (p=1.5): J[G] num/closed 1.00000010, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = 17.1738

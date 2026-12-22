@@ -1,0 +1,6 @@
+sup|Xi| phase1 <= 12.2537, phase2 <= 1.7485
+|B| <= 97.512 eta + 0.2783 delta^2 <= 98.858 eta = 0.03954
+phase1: |2yB/g| <= 0.0448 ; |Phi_-| <= (gmax/0.5)(1+sqrt(1+0.0448)) = 4.4488  (need <= 5)
+phase2: |2yB/g| <= 0.0879 ; |Phi_+| <= 2|B|/(1+sqrt(1-0.0879)) = 101.131 eta  (need <= 110 eta)
+jump of g' at y1: 2 g/y1 sqrt(1-2 y1 B/g) >= 3.8125 > 0
+for smaller eta every bound above improves (all are increasing in eta); g >= 1 - 60 eta.

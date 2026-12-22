@@ -371,3 +371,19 @@ random shift sizes and labels) agrees exactly with a brute-force evaluation of c
 3. Corollary O4: the telescoping bound Sum_j 2^{b-j} log N_j <= (b+1) log S_b, and the hypotheses N_j <= w_j^2,
    w_j <= S_j/S_{j-1}, S_j >= S_{j-1}^2 (are they the right abstraction of "the shift stays in the window" and of Lemma O2?).
 4. Whether model M captures enough of QLB to call this an obstruction to the method (Section 4).
+
+## Errata after the audit (22 December 2026, 09:01 PT)
+
+Audited text: everything above this line (md5 3e47ae20fe9c01bca982612e5ff6b1d4). No proof changes.
+
+- **F1 (Corollaries O4 and O4').** Add S_0 >= 1; the last step of both proofs uses it. For S_0 < 1 the second inequality of O4 is false: b = 1, d = 0,
+  sigma = (1,-1,-1,1), S_1 = 1, S_0 = 1/w_1, N_1 -> infinity (`blind_reconstruction_A2.md`, Section 4).
+- **F2 (Proposition O3', Corollary O4').** Put M_b = 0, since the root has no shared offset. In Section 4.1(a) read t <= 2 sqrt N + 4.
+- **F3 (Proposition O3, choice of (h_j, D_j)).** The D from the proof of O1 is not 0, because D = 0 would give |g_1| >= c_*/N_j at one of the two points used
+  there, against the hypothesis on the singleton terms.
+- **F4 (Section 4.3, differences to QLB).** Add: in QLB the numbers of hidden bits differ from vertex to vertex and the revealed bits add known displacements,
+  so two siblings are not exchangeable once the report is fixed. The argument "the correlation is a square" is not proved for QLB itself.
+- **F5 (Sections 3.4 and 4).** Read "the method certifies at most log T(n) <= ..." as "in the model the method cannot give a lower bound for log T(n)
+  larger than ...". It is not an upper bound for T(n).
+- **Improvement (blind reconstruction, Section 6; read by the recorder).** O4' holds with S_b^{-d-2(b+1)} in place of S_b^{-d-2(b+2)}. So the iteration in model M'
+  gives at most (4+o(1)) (log n) log_2 log n in place of (6+o(1)) (log n) log_2 log n.

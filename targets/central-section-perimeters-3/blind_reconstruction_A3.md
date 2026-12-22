@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction, level 1, of `blind_statements_A3.md` (N114): Theorem 7 and Corollary 8
 
-Statements file: md5 7375c587adbbbc304a613f5d60f74069. Tuesday 22 December 2026, started 08:01 PT, first version 08:13 PT, final version 08:35 PT.
+Statements file: md5 7375c587adbbbc304a613f5d60f74069. Tuesday 22 December 2026, started 08:01 PT, first version 08:13 PT, final version 08:58 PT.
 Opened: the statements file (and, for the previous task, `blind_statements_A2.md`), the rules, my own files. Nothing else in the target folder. The proofs were written before any search in the literature for this part (Section 9).
 
 ## 1. Verdicts
@@ -44,12 +44,12 @@ sup_S|D(𝒞_m g)| ≤ C‖m‖_{C^k(S)}·A(1+log⁺(L/A)).
 
 *Proof.* f := D(𝒞g)(x) = ½∫sgn⟨x,u⟩u g(u)du is odd and homogeneous of degree 0, |f| ≤ A, |Df(y)| ≤ L/|y|. Let m̄ be the mean of m. There is an even Ω ∈ C^∞(S) with ∫Ω = 0, ‖Ω‖_{C¹} ≤ C‖m‖_{C^k} and
 (2.3) −∫_SΩ(ω)log|⟨ω,u⟩|dω = m(u)−m̄ (u ∈ S),
-because the operator on the left multiplies the spherical harmonics of even degree j ≥ 2 by the numbers (−1)^{j/2}π^{n/2}Γ(j/2)/Γ((n+j)/2) (Funk–Hecke), which are not 0 and decay like j^{−n/2}. Let k(y) = Ω(y/|y|)|y|^{−n}. We claim, for x ∈ S,
-(2.4) D(𝒞_m g)(x) = m̄f(x)+lim_{a→0,b→∞}∫_{a<|y|<b}k(y)f(x−y)dy.
+because the operator on the left multiplies the spherical harmonics of even degree j ≥ 2 by the numbers (−1)^{j/2}π^{n/2}Γ(j/2)/Γ((n+j)/2) (Funk–Hecke), which are not 0 and decay like j^{−n/2}. Let 𝓀(y) = Ω(y/|y|)|y|^{−n}. We claim, for x ∈ S,
+(2.4) D(𝒞_m g)(x) = m̄f(x)+lim_{a→0,b→∞}∫_{a<|y|<b}𝓀(y)f(x−y)dy.
 By linearity it suffices to replace f(x) by sgn⟨x,u⟩ for fixed u with t = ⟨x,u⟩ ≠ 0. In polar coordinates y = sω, with c = ⟨ω,u⟩, and because Ω is even, the integral is
 ½∫Ω(ω)∫_a^b[sgn(t−sc)+sgn(t+sc)]ds/s dω = sgn(t)∫Ω(ω)log⁺(min(b,|t/c|)/a)dω.
 It is bounded by C‖Ω‖_∞ uniformly in a, b, t (use ∫Ω = 0 if a < |t|), and it tends to −sgn(t)∫Ω(ω)log|c|dω = sgn(t)(m(u)−m̄). Integration against ½u g(u)du and dominated convergence give (2.4).
-*Bound for the integral in (2.4).* Let 0 < s ≤ ½. (i) |y| < s: as ∫_{a<|y|<s}k = 0, the part is ≤ C‖Ω‖_∞∫_{|y|<s}|y|^{−n}·2L|y|dy ≤ C‖Ω‖_∞Ls. (ii) s < |y| < 3: ≤ C‖Ω‖_∞A log(3/s). (iii) 3 < |y| < b: put y′ = x−y. Replacing the domain 3 < |x−y′| < b by 3 < |y′| < b costs at most C‖Ω‖_∞A. Since k is even and f is odd, ∫_{3<|y′|<b}k(y′)f(y′)dy′ = 0, and |k(x−y′)−k(y′)| ≤ C‖Ω‖_{C¹}|y′|^{−n−1}; so this part is ≤ C‖Ω‖_{C¹}A. With s = ½min(1,A/L) we get the lemma. ∎
+*Bound for the integral in (2.4).* Let 0 < s ≤ ½. (i) |y| < s: as ∫_{a<|y|<s}𝓀 = 0, the part is ≤ C‖Ω‖_∞∫_{|y|<s}|y|^{−n}·2L|y|dy ≤ C‖Ω‖_∞Ls. (ii) s < |y| < 3: ≤ C‖Ω‖_∞A log(3/s). (iii) 3 < |y| < b: put y′ = x−y. Replacing the domain 3 < |x−y′| < b by 3 < |y′| < b costs at most C‖Ω‖_∞A. Since 𝓀 is even and f is odd, ∫_{3<|y′|<b}𝓀(y′)f(y′)dy′ = 0, and |𝓀(x−y′)−𝓀(y′)| ≤ C‖Ω‖_{C¹}|y′|^{−n−1}; so this part is ≤ C‖Ω‖_{C¹}A. With s = ½min(1,A/L) we get the lemma. ∎
 
 ## 3. The identity
 
@@ -116,7 +116,7 @@ Let ε_{n,i} = ε_{i+1} with ε_m from Theorem 7 in dimension m = i+1 ≥ 3. Let
 
 ## 8. Remarks
 
-1. *Where the hypotheses enter.* Convexity: (2.1), (2.2) and through it (4.2), Lemma 1 and the estimate of Q. The upper bound (4.2) is the decisive point. Symmetry: with the eigenvalue n−1 of general functions in place of 2n the bracket in Section 6 would be −1+1+½ > 0; translates of the ball show that something has to go wrong.
+1. *Where the hypotheses enter.* Convexity: (2.1), (2.2) and through it (4.2), Lemma 1 and the estimate of Q. The upper bound (4.2) is the decisive point. Symmetry: with the eigenvalue n−1 of general functions in place of 2n the bracket in Section 6 would be −1+1+½ > 0. This is natural, because the linear part of S(u) does not see the odd part of z.
 2. *The limit problem (heuristic).* On the scale √ε the equation becomes σ₂(D²ψ) = const for ψ(y) = |y|²/2−f(y) on ℝ^{n−1}, where εf is the perturbation; for n = 3 this is the Monge–Ampère equation det D²ψ = 1. For periodic f the proof above is the computation (n−2)∫|∇f|² = ½∫(Δf·|∇f|²−D²f(∇f,∇f)) ≤ ½(n−2)∫|∇f|², where D²f ≤ id is convexity. This explains why convexity is needed and why non-convex star bodies can be counterexamples: weak solutions of det D²ψ = 1 without convexity are very flexible (M. Lewicka, M. R. Pakzad, Anal. PDE 10 (2017), no. 3).
 3. *n = 3.* This is also a proof of the local theorem (Theorem 1 of the first part) that was permitted for Theorem 5 in `blind_statements_A2.md`. So Theorems 4 and 5 there do not depend on it as an assumption.
 4. *Size of the margin.* The bracket is −1/(2n) before the choice of the mollification. It does not depend on ε; only the error terms do.
@@ -132,4 +132,4 @@ I found no local theorem for surface areas of central sections. So Theorem 7 and
 
 ## 10. Files
 
-`code_blind_A3/identity_check.py`, `identity_check.txt`: floating-point check of (3.2) for n = 3 and three sizes of z. `identity_check_n4.py`, `identity_check_n4.txt`: (3.1) and (3.2) for n = 4. Evidence only; the proofs use no computation.
+`code_blind_A3/identity_check.py`, `identity_check.txt`: floating-point check of (3.2) for n = 3 and three sizes of z. `identity_check_n4.py`, `identity_check_n4.txt`: (3.1) and (3.2) for n = 4. Evidence only; the proofs use no computation. The other files of `code_blind_A3/` belong to `NOTE_B_general.md`.

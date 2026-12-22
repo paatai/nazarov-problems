@@ -13,3 +13,4 @@ Claims (proved in the report, not audited):
 4. Theorem 4 (ALL pairs): if the first variation of the weighted support is locally finite, then H^{n-1}(S) = 0. Corollary 5: flat if the support is polyhedral, or a closed C^2 submanifold with mean curvature in L^n.
 5. Proposition 6 (good pairs): the truncated form is almost monotone in the scale, tends to infinity at every point of a measure that is not flat, and has bounded averages over large balls.
 Checks (floating point, not used in proofs): code_A/multipliers.py, code_A/cone_identity.py, with outputs.
+STOP, 08:55 PT: constructor A stops the work on question (2), the open case; no way to it was found after the freeze, and constructor_A2.md was not written.

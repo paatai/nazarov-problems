@@ -28,8 +28,9 @@
 \textbf{Source:} F.~Nazarov, A.~Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: \emph{50 Years with Hardy Spaces} (a tribute to V.~P.~Havin), Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, 2018, 389--393; arXiv:1701.09114, DOI 10.1007/978-3-319-59078-3\_19 \cite{NO}. Location: Remark at the end of \S2 ``Proof'', p.~4 of the arXiv version.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: \textbf{yes}. For every function $\omega(R)\to\infty$ there is a nonzero real function $F$ on $\R$, bounded, integrable and continuous, that vanishes off
-a set of finite measure and whose spectrum satisfies $|Q\cap(x-R,x+R)|\le\omega(R)$ for all $x\in\R$ and all $R\ge R_0$. In particular $Q$ can have uniform density zero. This is best possible: $\omega$ cannot be bounded (Benedicks). The question is answered as
-it is posed, for functions $F\in L^2(\R)$. The function $F$ is \emph{not} an indicator function; for $F=1_S$ the same question remains open. See Section~\ref{sec:ours}, also for what is known about indicator functions.
+a set of finite measure and whose spectrum satisfies $|Q\cap(x-R,x+R)|\le\omega(R)$ for all $x\in\R$ and all $R\ge R_0$. In particular $Q$ can have uniform density zero. This is best possible: $\omega$ cannot be bounded (Benedicks). More generally, every measurable
+function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure into a function whose spectrum has uniform density zero. The question is answered as
+it is posed, for functions $F\in L^2(\R)$. The function $F$ is \emph{not} an indicator function; for $F=1_S$ the same question remains open. See Section~\ref{sec:ours}, also for stronger forms and for what is known about indicator functions.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,7 +65,8 @@ Is there a nonzero $F\in L^2(\R)$ supported on a set of finite measure whose spe
 \item \emph{Sparse spectra on the circle.} Aleksandrov \cite{Ale}: for $\Lambda=\{\sum_k\varepsilon_km_k:\ \varepsilon_k\in\{-1,0,1\}\}$ (finite sums) with integers $m_k$ such that $m_k$ divides $m_{k+1}$ and $\limsup_km_{k+1}/m_k=\infty$, there is a nonzero positive singular measure on the circle with spectrum in $\Lambda$, and yet every $f\in L^1(\mathbb T)$ with spectrum in $\Lambda$ that vanishes on a set of positive measure is $0$.
 \item \emph{Supports of measure less than $1$.} Bertolini, Florit-Simon, Liehr and Taylor \cite[Theorem~1.1]{BFLT} (preprint, 2026): if $\alpha$ is irrational, $\beta$ is rational and $0<|\beta|<\frac12$, then $F=0$ whenever $F\in L^1(S)$, $|S|<1$, and $\widehat F$ vanishes on $\{n+\beta\{n\alpha\}:n\in\Z\}$. Hence, if $|S|<1$, the spectrum of a nonzero $F$ as in the question meets every translate of each of these sets.
 \item \emph{Correction theorems with sparse spectrum.} By Men'shov's method every continuous function on the circle can be changed on a set of small measure so that the new function has a uniformly convergent Fourier series and its spectrum lies in a prescribed sparse set
-(Olevskii \cite[\S1]{Ol}, Arutyunyan \cite{Ar}; Kislyakov, Ivanisvili--Kislyakov \cite{IK} for compact groups; Kislyakov \cite{Ki} for $\R^n$). In all these theorems the prescribed set contains arbitrarily long intervals (for groups: translates of every compact set). Kozma and Olevskii \cite{KO}: every measurable
+(Olevskii \cite[\S1]{Ol}, Arutyunyan \cite{Ar}; Kislyakov, Ivanisvili--Kislyakov \cite{IK} for compact groups; Kislyakov \cite{Ki} for $\R^n$). For functions with an absolutely convergent Fourier series see Kargaev \cite[Theorem~2]{Ka2}; his construction also gives nonzero functions of this class that vanish on a set of
+positive measure, such that the number of points of the spectrum in $(-R,R)$ grows as slowly as we like. In all these theorems the prescribed set contains arbitrarily long intervals (for groups: translates of every compact set). Kozma and Olevskii \cite{KO}: every measurable
 function on the circle is the sum of an almost everywhere convergent trigonometric series whose spectrum is almost lacunary in the sense of Hadamard. Aleksandrov \cite[Theorem~5.12]{Al}: for $p<1$, functions with spectrum in an open set $\Omega$ are dense in $L^p(\R^n)$
 if every point outside $\Omega$ has a neighbourhood $U$ with $U+ka\subset\Omega$ for all integers $k\ne0$, where $a\ne0$ may depend on the point. As far as we can see, none of these results gives a nonzero function in $L^2$ that vanishes off a set of finite measure and has a
 spectrum of uniform density zero.
@@ -73,6 +75,7 @@ spectrum of uniform density zero.
 
 \section{Our progress}\label{sec:ours}
 \textbf{The answer is yes} (December 2026). Write $\widehat F(\xi)=\int_\R F(t)e^{-it\xi}\,dt$, and let $\operatorname{spec}F$ be the closure of $\{\widehat F\ne0\}$. (A factor $2\pi$ in the exponent only dilates the spectrum.)
+For a closed set $Q\subset\R$ let $D^*(Q)=\lim_{R\to\infty}\sup_{x\in\R}|Q\cap(x-R,x+R)|/(2R)$ be its \emph{uniform density}.
 
 \begin{theorem*}
 Let $\omega:(0,\infty)\to(0,\infty)$ and $\omega(R)\to\infty$ as $R\to\infty$. There are a real-valued $F\in L^1(\R)\cap C_0(\R)$, $F\not\equiv0$, that vanishes off a set of finite measure, and a number $R_0$ such that
@@ -154,8 +157,50 @@ place of $F$.
 occur there, and for pieces of bounded bandwidth in Aleksandrov's theorem on $L^p$, $p<1$ \cite{Al}. New is the iteration: the remainders are divided again and again into pieces with spectra of the same length and with summable sizes that do not depend on the frequencies.
 
 \smallskip
-\noindent\emph{What remains open.} (1) \emph{Indicator functions:} is there a set $S$ with $0<|S|<\infty$ such that $1_S$ has a spectrum of uniform density zero, or at least $D^*(\operatorname{spec}1_S)<1$ (notation below)? The example of Nazarov and Olevskii for the density in $(-R,R)$ is an indicator
-function. The proof above gives none, since $F$ is continuous. (2) Can the spectrum of $F$ lie in a set $\Lambda+[-W,W]$ with $\Lambda$ a Riesz skeleton as in (4) below?
+\noindent\textbf{Stronger forms.} Let $\delta>0$ and $X>0$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(A)] \emph{Correction of every function.} Let $f:\R\to\C$ be measurable with $|\{f\ne0\}|<\infty$. There is $F\in L^1(\R)\cap C_0(\R)$ such that $|\{F\ne f\}|\le\delta$, $D^*(\operatorname{spec}F)=0$ and
+$\operatorname{spec}F\cap(-X,X)=\emptyset$.
+\item[(B)] \emph{Arbitrarily slow growth.} Let $f$ be a Schwartz function, and let $\omega(R)\to\infty$ as $R\to\infty$. There are $F\in L^1(\R)\cap C_0(\R)$ and $R_0$ such that $|\{F\ne f\}|\le\delta$,
+$\operatorname{spec}F\cap(-X,X)=\emptyset$ and $|\operatorname{spec}F\cap(x-R,x+R)|\le\omega(R)$ for all $x\in\R$ and all $R\ge R_0$.
+\item[(C)] \emph{Small changes.} If the condition on $(-X,X)$ is dropped, one can have in addition $|F-f|\le\delta$ on $\R$, in (B) for every $f$ and in (A) if $f$ is continuous and has compact support. So for every set $S$ of finite measure
+and every $\delta\in(0,1]$ there is a real-valued $F\in L^1(\R)\cap C_0(\R)$ with values in $[-\delta,1+\delta]$ that is equal to $1_S$ off a set of measure at most $\delta$ and satisfies $D^*(\operatorname{spec}F)=0$.
+\item[(D)] \emph{Smooth functions.} There are a Schwartz function $F\ne0$ that vanishes off a set of finite measure and a constant $C$ such that $|\operatorname{spec}F\cap(x-R,x+R)|\le C(\log R)^C$ for all $x\in\R$ and all $R\ge3$.
+(More generally, every continuous $f$ with $|f(t)|+|\widehat f(t)|\le C'e^{-c|t|^{1/2}}$, $c>0$, can be changed on a set of measure at most $\delta$ into a Schwartz function $F$ with such an estimate and with $\operatorname{spec}F\cap(-X,X)=\emptyset$. This $F$ vanishes off a set of finite measure if and only if $f$ does.)
+\item[(E)] \emph{A lower bound.} Let $F\in L^2(\R)$, $F\ne0$, vanish off a set of finite measure, and let $\int_\R|\xi|^{2s}|\widehat F(\xi)|^2\,d\xi<\infty$ for some $s>0$. Then there is $c>0$ such that $|\operatorname{spec}F\cap(-R,R)|\ge c\log R$
+for all large $R$. If $F$ is a Schwartz function, then $|\operatorname{spec}F\cap(-R,R)|/\log R\to\infty$ as $R\to\infty$.
+\end{itemize}
+In particular, a function $F$ as in the theorem lies in no Sobolev space $H^s(\R)$, $s>0$, if $\omega(R)=o(\log R)$.
+
+\noindent\emph{On the proofs.} Complete proofs are in the paper named below (Theorems~1--3 and Proposition~5.1). Main ideas:
+
+(B) The iteration starts with all atoms in the expansion (1) of $f$ at once. Every atom $a_i$ has, besides its coefficient $c_i$, its own bound $\eta_i$ for the measure of $\{B_i\ne0\}$, with $\sum_i\eta_i\le\delta$, and $F=f-\sum_iB_i$.
+
+(A) By Lusin's theorem we may assume that $f$ is continuous and has compact support. Write $f=\sum_nf_n$, where the spectra of the $f_n$ are bounded and their sizes decrease as fast as we like. Divide $f_n$ into parts $f_{n,l}$ with spectra in
+$l+2^n\Z+[-1,1]$, $0\le l<2^n$, multiply each part by its own function $\Psi$, and let $F$ be the sum of the products. Here $\Psi$ is the result of the construction for the constant function $1$: it is equal to $1$ off a small set, it has a very sparse spectrum, and
+$|\Psi(t)|\le M(1+|t|)^4$, where $M$ does not depend on the frequencies. So the spectrum of $F$ lies in a union of sets $x+[-\pi,\pi]+\operatorname{spec}f_{n,l}$. These sets are as far apart as we like, and each of them is covered by intervals of a fixed length whose centres are at least $2^n$ apart.
+
+A second proof of (A) does without $\Psi$. Let $u_0=f$. At stage $n\ge0$ approximate $u_n$ by a function $p_n$ with bounded spectrum, divide $p_n$ into $n+1$ parts with spectra in $l+(n+1)\Z+[-1,1]$, divide the parts into pieces localized in time, and correct
+finitely many of these pieces, each at its own frequency. What remains is $u_{n+1}$, and its size is at most $16^{-n-1}$ times the size of $f$, whatever the frequencies are.
+
+(C) In (A) and (B) do not correct a part of $f$ that has a bounded spectrum and is close to $f$. The rest is small, and so is its correction.
+
+(D) With auxiliary functions whose transforms decay like $e^{-c|\xi|^{1/2}}$ every atom gets a number $\sigma\ge2$ such that its coefficient is at most $Ce^{-\sigma}$, it adds at most $\sigma^C$ intervals to the spectrum, and it can be corrected at a frequency between $e^{\sqrt\sigma}$ and $2e^{\sqrt\sigma}$; at most $\sigma_0^C$ atoms
+have a number $\sigma\le\sigma_0$. So $\sum_iB_i$ converges with all derivatives, and an interval of length $2R$ meets at most one of the intervals that come from atoms with $\sigma>(2\log2R)^2$.
+
+(E) Let $S=\{F\ne0\}$ and $\Sigma=\operatorname{spec}F\cap(-R,R)$. By Nazarov's inequality \cite{Na}, with an absolute constant $C$,
+\[
+\int_\R|F|^2\,dt\le Ce^{C|S||\Sigma|}\Bigl(\int_{\R\setminus S}|F|^2\,dt+\int_{\R\setminus\Sigma}|\widehat F|^2\,d\xi\Bigr).
+\]
+On the right the first integral is $0$, and the second one is at most $R^{-2s}\int|\xi|^{2s}|\widehat F|^2d\xi$. Hence $e^{C|S||\Sigma|}\ge c_FR^{2s}$ with $c_F>0$, and $|\Sigma|\ge\frac{s}{C|S|}\log R$ for large $R$. For a Schwartz function this holds for every $s>0$.
+
+\noindent\emph{Credit.} (A)--(D) are new as far as we can tell (searches of December~22, 2026). They are correction theorems in the sense of Men'shov. In the earlier theorems of this kind with a sparse spectrum the prescribed set contains arbitrarily long
+intervals (Section~\ref{sec:prev}). (E) is a direct consequence of Nazarov's inequality, a quantitative form of the theorem of Benedicks, Amrein and Berthier.
+
+\smallskip
+\noindent\emph{What remains open.} (1) \emph{Indicator functions:} is there a set $S$ with $0<|S|<\infty$ such that $1_S$ has a spectrum of uniform density zero, or at least $D^*(\operatorname{spec}1_S)<1$? The example of Nazarov and Olevskii for the density in $(-R,R)$ is an indicator
+function. The functions constructed above are continuous, so they are not indicator functions; by (C) they can agree with $1_S$ off a set of arbitrarily small measure. (2) Can the spectrum of $F$ lie in a set $\Lambda+[-W,W]$ with $\Lambda$ a Riesz skeleton as in (4) below?
+(3) How fast must $\sup_x|\operatorname{spec}F\cap(x-R,x+R)|$ grow if $F\ne0$ is a Schwartz function that vanishes off a set of finite measure? By (D) and (E) faster than $\log R$, but a power of $\log R$ is possible.
 
 \smallskip
 \noindent\emph{What is known about indicator functions.} Two statements restrict them; they do not answer question~(1). (a) \emph{No additive correction of finite energy.} Let $0<|S|<\infty$. The set $U=\{\xi:\widehat{1_S}(\xi)\ne0\}$ is open and contains $0$.
@@ -176,12 +221,8 @@ function is a variant of \cite[Proposition~2.7]{JK}; whether two sets of finite 
 the point of $\Lambda$ with $|\xi-\alpha(\xi)|\le W$.
 
 \subsection*{Earlier results: separated skeletons and indicator functions}
-These results were obtained before the theorem above. They restrict the spectra of indicator functions, and the supports of functions with spectrum in a separated set $\Lambda+[-W,W]$. For a closed set $Q\subset\R$ let
-\[
-D^*(Q)=\lim_{R\to\infty}\sup_{x\in\R}\frac{|Q\cap(x-R,x+R)|}{2R}
-\]
-be its uniform density; an \emph{example} is a nonzero $F\in L^2(\R)$ vanishing off a set of finite measure with
-$D^*(\operatorname{spec}F)=0$. Let $W>0$. A set $\Lambda\subset\R$ is $\rho$-separated if distinct points of $\Lambda$ are more than $\rho$ apart. A
+These results were obtained before the theorem above. They restrict the spectra of indicator functions, and the supports of functions with spectrum in a separated set $\Lambda+[-W,W]$. An \emph{example} is a nonzero $F\in L^2(\R)$ that vanishes off a set of finite measure
+and satisfies $D^*(\operatorname{spec}F)=0$. Let $W>0$. A set $\Lambda\subset\R$ is $\rho$-separated if distinct points of $\Lambda$ are more than $\rho$ apart. A
 \emph{Riesz skeleton} is a set
 \[
 \Lambda=\Bigl\{\sum_jm_jk_j:\ m_j\in\Z,\ |m_j|\le A_j,\ m_j=0\text{ for all but finitely many }j\Bigr\}
@@ -228,7 +269,8 @@ Olevskii \cite{AmO}, use known methods.
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-\noindent Audit records: \texttt{targets/density-zero-spectrum-3/AUDIT.md} (the theorem; the two statements on indicator functions), \texttt{targets/density-zero-spectrum/AUDIT.md} (earlier results).\\
+\noindent Audit records: \texttt{targets/density-zero-spectrum-3/AUDIT.md} (the theorem; the stronger forms; the two statements on indicator functions), \texttt{targets/density-zero-spectrum/AUDIT.md} (earlier results).\\
+Paper on the theorem, the stronger forms and the two statements on indicator functions: Curated by Paata Ivanisvili, \emph{A function with support of finite measure and spectrum of uniform density zero} (\texttt{paper/uniform-density-zero-spectrum/main.pdf}, 18~pp.; two independent paper audits).\\
 Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Spectra on separated skeletons and a question of Nazarov and Olevskii} (\texttt{paper/density-zero-spectrum/main.pdf}, version~2.1, 22~pp.; final, passed two independent paper audits; written before the theorem above, so it calls the question open).\par}
 
 \small
@@ -236,10 +278,11 @@ Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Spectra on sepa
 \bibitem{NO} F.~Nazarov, A.~Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, 2018, 389--393; arXiv:1701.09114.
 \bibitem{Be} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J.\ Math.\ Anal.\ Appl.\ \textbf{106} (1985), 180--183.
 \bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), 258--267.
-\bibitem{Ka} P.~P.~Kargaev, \emph{The Fourier transform of the characteristic function of a set vanishing on an interval}, Mat.\ Sb.\ (N.S.) \textbf{117} (1982); Math.\ USSR-Sb.\ \textbf{45} (1983), 397--411.
+\bibitem{Ka} P.~P.~Kargaev, \emph{The Fourier transform of the characteristic function of a set vanishing on an interval}, Mat.\ Sb.\ (N.S.) \textbf{117} (1982), no.~3, 397--411 (Russian); English transl.\ Math.\ USSR-Sb.\ \textbf{45} (1983), no.~3, 397--410.
+\bibitem{Ka2} P.~P.~Kargaev, \emph{Nonlocal almost differential operators and interpolation by functions with sparse spectrum}, Mat.\ Sb.\ (N.S.) \textbf{128} (1985), no.~1, 133--142 (Russian); English transl.\ Math.\ USSR-Sb.\ \textbf{56} (1987), no.~1, 131--140.
 \bibitem{KV} P.~P.~Kargaev, A.~L.~Volberg, \emph{Three results concerning the support of functions and their Fourier transforms}, Indiana Univ.\ Math.\ J.\ \textbf{41} (1992), 1143--1164.
 \bibitem{AmO} T.~Amit, A.~Olevskii, \emph{On the annihilation of thin sets}, arXiv:1711.04131 (2017).
-\bibitem{KP} S.~V.~Kislyakov, P.~S.~Perstneva, \emph{Indicator functions with uniformly bounded Fourier sums and large gaps in the spectrum}, J.\ Fourier Anal.\ Appl.\ (2021); arXiv:2006.02561.
+\bibitem{KP} S.~V.~Kislyakov, P.~S.~Perstneva, \emph{Indicator functions with uniformly bounded Fourier sums and large gaps in the spectrum}, J.\ Fourier Anal.\ Appl.\ \textbf{27} (2021), no.~2, Paper No.~33; arXiv:2006.02561.
 \bibitem{JM} B.~Jaye, M.~Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022}, no.~16, 12148--12179; arXiv:1808.02149 (numbering of version~4).
 \bibitem{BD} J.~Bourgain, S.~Dyatlov, \emph{Spectral gaps without the pressure condition}, Ann.\ of Math.\ (2) \textbf{187} (2018), 825--867; arXiv:1612.09040.
 \bibitem{Ale} A.~B.~Aleksandrov, \emph{On a uniqueness theorem for functions with a sparse spectrum}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{247} (1997), 7--14 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{101} (2000), no.~3, 3049--3052.

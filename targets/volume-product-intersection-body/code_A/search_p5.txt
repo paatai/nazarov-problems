@@ -1,0 +1,4 @@
+I L 24 p -1.0 unknowns 8
+ball 40 other 0 stuck 0
+O L 16 p -1.0 unknowns 9
+ball 40 other 0 stuck 0

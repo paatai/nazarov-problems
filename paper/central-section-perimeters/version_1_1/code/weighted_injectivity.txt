@@ -1,0 +1,30 @@
+k=4 Lp=8 D=24 circles=1568 M=72: s_min(R)=5.0219
+  dev=0.30 a=0.02392 w in [0.700,1.290] Wt in [0.850,1.145] | s_min(L_K)/s_min(R)=0.8085  s_min(T_K)/s_min(R)=0.9058
+  dev=0.60 a=0.04672 w in [0.400,1.558] Wt in [0.700,1.279] | s_min(L_K)/s_min(R)=0.6226  s_min(T_K)/s_min(R)=0.8115
+  dev=0.90 a=0.06848 w in [0.100,1.806] Wt in [0.550,1.403] | s_min(L_K)/s_min(R)=0.4505  s_min(T_K)/s_min(R)=0.7209
+  dev=0.99 a=0.07482 w in [0.010,1.877] Wt in [0.505,1.439] | s_min(L_K)/s_min(R)=0.4025  s_min(T_K)/s_min(R)=0.6946
+k=8 Lp=8 D=36 circles=3200 M=96: s_min(R)=5.0219
+  dev=0.30 a=0.00671 w in [0.700,1.296] Wt in [0.850,1.148] | s_min(L_K)/s_min(R)=0.8942  s_min(T_K)/s_min(R)=0.9481
+  dev=0.60 a=0.01334 w in [0.400,1.587] Wt in [0.700,1.293] | s_min(L_K)/s_min(R)=0.7899  s_min(T_K)/s_min(R)=0.8950
+  dev=0.90 a=0.01991 w in [0.100,1.871] Wt in [0.550,1.436] | s_min(L_K)/s_min(R)=0.6914  s_min(T_K)/s_min(R)=0.8432
+  dev=0.99 a=0.02186 w in [0.010,1.955] Wt in [0.505,1.478] | s_min(L_K)/s_min(R)=0.6632  s_min(T_K)/s_min(R)=0.8279
+k=12 Lp=8 D=48 circles=5408 M=120: s_min(R)=5.0219
+  dev=0.30 a=0.00312 w in [0.711,1.300] Wt in [0.856,1.150] | s_min(L_K)/s_min(R)=0.9631  s_min(T_K)/s_min(R)=0.9815
+  dev=0.60 a=0.00625 w in [0.420,1.600] Wt in [0.710,1.300] | s_min(L_K)/s_min(R)=0.9272  s_min(T_K)/s_min(R)=0.9631
+  dev=0.90 a=0.00941 w in [0.125,1.900] Wt in [0.563,1.450] | s_min(L_K)/s_min(R)=0.8927  s_min(T_K)/s_min(R)=0.9449
+  dev=0.99 a=0.01036 w in [0.036,1.990] Wt in [0.518,1.495] | s_min(L_K)/s_min(R)=0.8827  s_min(T_K)/s_min(R)=0.9395
+k=4 Lp=16 D=32 circles=2592 M=88: s_min(R)=5.0156
+  dev=0.30 a=0.02402 w in [0.700,1.290] Wt in [0.850,1.145] | s_min(L_K)/s_min(R)=0.7588  s_min(T_K)/s_min(R)=0.8799
+  dev=0.60 a=0.04692 w in [0.400,1.558] Wt in [0.700,1.279] | s_min(L_K)/s_min(R)=0.5219  s_min(T_K)/s_min(R)=0.7607
+  dev=0.90 a=0.06877 w in [0.100,1.806] Wt in [0.550,1.403] | s_min(L_K)/s_min(R)=0.2948  s_min(T_K)/s_min(R)=0.6439
+  dev=0.99 a=0.07513 w in [0.010,1.877] Wt in [0.505,1.439] | s_min(L_K)/s_min(R)=0.2302  s_min(T_K)/s_min(R)=0.6093
+k=8 Lp=16 D=44 circles=4608 M=112: s_min(R)=5.0156
+  dev=0.30 a=0.00670 w in [0.700,1.294] Wt in [0.850,1.147] | s_min(L_K)/s_min(R)=0.8088  s_min(T_K)/s_min(R)=0.9047
+  dev=0.60 a=0.01332 w in [0.400,1.583] Wt in [0.700,1.291] | s_min(L_K)/s_min(R)=0.6220  s_min(T_K)/s_min(R)=0.8095
+  dev=0.90 a=0.01987 w in [0.100,1.865] Wt in [0.550,1.432] | s_min(L_K)/s_min(R)=0.4447  s_min(T_K)/s_min(R)=0.7161
+  dev=0.99 a=0.02182 w in [0.010,1.949] Wt in [0.505,1.474] | s_min(L_K)/s_min(R)=0.3942  s_min(T_K)/s_min(R)=0.6884
+k=12 Lp=16 D=56 circles=7200 M=136: s_min(R)=5.0156
+  dev=0.30 a=0.00313 w in [0.709,1.300] Wt in [0.855,1.150] | s_min(L_K)/s_min(R)=0.8782  s_min(T_K)/s_min(R)=0.9392
+  dev=0.60 a=0.00627 w in [0.416,1.600] Wt in [0.708,1.300] | s_min(L_K)/s_min(R)=0.7583  s_min(T_K)/s_min(R)=0.8778
+  dev=0.90 a=0.00944 w in [0.119,1.900] Wt in [0.559,1.450] | s_min(L_K)/s_min(R)=0.6423  s_min(T_K)/s_min(R)=0.8171
+  dev=0.99 a=0.01039 w in [0.029,1.990] Wt in [0.515,1.495] | s_min(L_K)/s_min(R)=0.6084  s_min(T_K)/s_min(R)=0.7990

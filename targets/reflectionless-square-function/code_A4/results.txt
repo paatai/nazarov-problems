@@ -62,3 +62,15 @@ l=5 T=8 lowest eigenvalues [-2.7362e-05  2.8982e-06  1.3123e-05]  largest 2.94e-
 l=1 formula (3.2) 2.783765  direct 2.784169
 l=2 formula (3.2) 0.727729  direct 0.727824
 l=3 formula (3.2) 0.269401  direct 0.269435
+== zeros for all l, more cases in d=4, 5 ==
+d=4 s=1.40 k=1.10 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = 4.489  (5s)
+d=4 s=1.40 k=1.55 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-16} step 0.40 |D2 psi|<=100 psi_can: closed-form check 4e-06, c = 2.680  (6s)
+d=4 s=1.45 k=1.48 k_c=1.10 3-s=1.55 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-06, c = 2.477  (7s)
+d=5 s=1.40 k=1.10 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 2e-07, c = -84.185  (5s)
+d=5 s=1.40 k=1.30 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-14} step 0.40 |D2 psi|<=30 psi_can: closed-form check 4e-07, c = 3.053  (5s)
+d=5 s=1.40 k=1.40 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-20} step 0.40 |D2 psi|<=100 psi_can: closed-form check 1e-06, c = -2.314  (6s)
+d=5 s=1.40 k=1.10 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-20} step 0.40 |D2 psi|<=100 psi_can: closed-form check 2e-07, c = -55.754  (6s)
+d=5 s=1.40 k=1.40 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-20} step 0.40 |D2 psi|<=1000 psi_can: closed-form check 1e-06, c = -0.116  (7s)
+d=5 s=1.40 k=1.50 k_c=1.20 3-s=1.60 L=16 zeros for all l, odd floor 0 (slack 0.01) window e^{+-24} step 0.40 |D2 psi|<=1000 psi_can: closed-form check 4e-06, c = -1.794  (7s)
+== uniformity in l: d=3, s=1.4, k=1.5, zeros for all l<=40 (slack 0.02), window e^{+-8}, step 0.25: min/max over 0<=xi<=100 of M_l(xi)/[(1+l^2+xi^2)^{(s+k-6)/2}(xi^2+(sigma-2)^2)] ==
+0:0.40/16.72 1:1.51/7.00 2:1.54/2.15 3:1.56/2.10 4:1.58/2.08 5:1.58/2.07 8:1.57/2.07 9:1.57/2.06 16:1.55/2.05 17:1.54/2.05 32:1.46/2.03 33:1.46/2.03 40:1.41/2.01 41:1.40/2.01 (larger l not constrained)

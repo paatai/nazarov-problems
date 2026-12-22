@@ -109,3 +109,10 @@ most about one third of the ports, and next to a remaining port the sites of the
 Edges of the cube: first follow the ORIGINAL strands inside the zone N_1 (boundary sites at distance <= 1 from the strata of codimension >= 2). Then the plates (rest of the faces) have private inward neighbours, and the
 inner cube has ports that are dense only on its strata of codimension >= 2 and sparse on its faces. A port on a stratum has at least two inward neighbours and at most one forbidden partner.
 To do: assignment of the remaining strata ports for all d.
+
+## d >= 3 (08:50 PT): two routes
+Route 1, (R_d) for all laws with P(max) < p_c: valid pairs + 2-layer shell cut into hypercubes; property "every pairing of an even set of vertices of a hypercube can be completed by disjoint paths to one cycle"
+  (for perfect matchings this is Fink's theorem on hypercubes). Faces and straight edges work; vertices of the cube (three or more faces) still need an argument.
+Route 2, sparse laws (P(w != min) small), every d >= 3: keep the sites of positive weight z_1,...,z_m of a maximal path in their order and choose the segments between them anew, at random among shortest
+  paths. In d >= 3 two such random segments meet with small probability (xi^{2-d}), so the Lovasz local lemma gives a choice without intersections, and in fact exponentially many. Weight does not
+  decrease, length does not increase, free sites can be added at an extreme hyperplane. Difficulty: positive sites that are very close to each other (keep the old path near them).

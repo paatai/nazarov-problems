@@ -25,8 +25,14 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: deletion channel; trace reconstruction).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, in: Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC~2017, Montreal), 1042--1046; arXiv:1612.03599, DOI 10.1145/3055399.3055494 \cite{NP}. Section~1 (Introduction), paragraph before Theorem~1 (p.~1 of arXiv v1); also the abstract.\\
-\textbf{Literature status:} PARTIALLY SOLVED: $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q\in(0,1)$ \cite{QLB}, but it is at most quasipolynomial \cite{BVW}, and $\log T(n)\le C_q(\log n)^3(\log\log n)^6$ for large $n$ \cite{UB1} (three unrefereed texts; all three proofs were checked independently twice by this project). The order of growth is open (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} no progress on the question, which is for fixed $q$. A verified remark (passed hostile audit and blind reconstruction) concerns small retention probability $p=1-q$: for fixed $n$ the number of traces is of the order $p^{-\kappa(n)}$ as $p\to0$, where $\kappa(n)$ is the threshold of the deck problem, and for $p=n^{-a}$, with fixed $a>0$, it grows faster than every power of $n$ (see the section \emph{Our progress}).
+\textbf{Literature status:} PARTIALLY SOLVED: $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q\in(0,1)$ \cite{QLB}, but it is at most quasipolynomial \cite{BVW}, and $\log T(n)\le C_q(\log n)^3$ for large $n$ (by the proof in \cite{UB2}; see Section~\ref{sec:prev}). These texts are not refereed; their proofs were checked independently twice by this project. The order of growth is open (see Section~\ref{sec:open}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result for a restricted class of estimators; nothing
+new on the order of $T(n)$ itself. For fixed $q$, large $n$ and $1\le k\le\log n/(100\log\log n)$ there are two different words of length $n$ such that no
+function of $k$ letters of the trace, at arbitrary places and with values in $[-1,1]$, has expectations that differ by more than $\exp(-n^{1/(7k)})$. This
+extends, with a smaller exponent, the lower bound of \cite{NP} for single letters. For $k=2$ it proves, in a strong form, a statement that was posed as a
+goal in \cite{CDLS}. A second verified remark concerns small retention probability $p=1-q$: for fixed $n$ the number of traces is of the order
+$p^{-\kappa(n)}$ as $p\to0$, where $\kappa(n)$ is the threshold of the deck problem, and for $p=n^{-a}$, with fixed $a>0$, it grows faster than every power
+of $n$ (see Section~\ref{sec:ours}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -49,7 +55,11 @@ Determine the growth of $T(n)$ as $n\to\infty$ for fixed $q$ and $\delta$. In pa
 \item \textbf{In the source.} \cite[Theorem~1]{NP}: $T(n)\le\exp(Cn^{1/3})$ for every $q<1$, with $C=C(q,\delta)$, using only single-bit statistics. \cite[Theorem~2]{NP}: estimators that use only the laws of individual output bits need $\exp(\Omega(n^{1/3}))$ traces. Thus any better upper bound must use multi-bit statistics. The same results were found independently by De, O'Donnell and Servedio \cite{DOS}. Before: $\exp(\widetilde O(n^{1/2}))$ \cite{HMPW}.
 \item \textbf{Upper bound.} Z.~Chase \cite{Cha21b} (STOC 2021): $T(n)\le\exp(\widetilde O(n^{1/5}))$.
 \item \textbf{Lower bound.} Z.~Chase \cite{Cha21a}: $T(n)\ge\widetilde\Omega(n^{3/2})$, improving $\widetilde\Omega(n^{5/4})$ of Holden--Lyons \cite{HL}. (In \cite{HL} the proof of Lemma~3.1 had a gap, found by B.~Gunby and X.~He; an erratum of 2022 gives a correct proof, and the results stand.)
-\item \textbf{Restricted models.} Chen--De--Lee--Servedio \cite{CDLS}: lower bounds for reconstruction from local statistical queries.
+\item \textbf{Restricted models: consecutive letters.} Suppose that an algorithm uses the traces only through approximate values of expectations of
+functions of $\ell$ \emph{consecutive} letters of the trace (local statistical queries). For $\ell\le c_0n^{1/5}(\log n)^{-2/5}$ the accuracy must be below
+$\exp(-\Omega(n^{1/5}(\log n)^{-2/5}))$ \cite[Theorem~6]{CDLS}, and for some $\ell=\widetilde O(n^{1/5})$ the accuracy $\exp(-\widetilde O(n^{1/5}))$ is enough
+\cite[Theorem~15]{CDLS}. An earlier bound of this kind concerns algorithms that are based on blocks of $k\le n^{1/5}$ letters ($k$-mers)
+\cite[Theorem~2]{CGLSZ}. For letters at arbitrary places see Section~\ref{sec:ours}.
 \end{itemize}
 
 \subsection*{The polynomial question: the answer is no}
@@ -111,20 +121,94 @@ independent traces.
 \noindent\emph{Status of the proof.} The manuscript has no named human authors and is not refereed; automated assistance is disclosed. Two readers of this project read the complete proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md}, Section~10, and \texttt{deep\_check\_N203\_B.md}, Part~2). The public formalization mentioned above does not cover this bound. No objection was found (December 2026).
 
 \smallskip
-\noindent\emph{An algorithm.} In a third manuscript of the same family, \cite{UB2}, the same bound is proved by a different argument for rational $q$, together with a decoding algorithm whose running time is polynomial in $n$, in the number of traces and in the binary length of $q$. There the second word $y$ is replaced by an arbitrary positive functional on polynomials of low degree in the bits, so that a wrong beginning of $x$ is recognized by a semidefinite program. The complete proof was read by only one reader of this project, who found no gap; it is not counted here.
+\noindent\emph{The bound without the factor $\log\log n$, and an algorithm.} In a third manuscript of the same family (no named human authors, not refereed,
+automated assistance disclosed), \cite[Theorem~1.1]{UB2}, the bound of \cite{UB1} is proved by a different argument for rational $q$, together with a decoding algorithm whose running time is polynomial in $n$, in the
+number of traces and in the binary length of $q$. Here the second word $y$ is replaced by an arbitrary positive functional on polynomials of low degree in
+the bits, so that a wrong beginning of $x$ is recognized by a semidefinite program. The statistics are products of at most $C(\log n)^2$ letters of the
+trace at fixed places \cite[Theorem~2.2]{UB2}. Two readers of this project read the complete proof line by line, independently of each other, and found no
+gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_B.md}, Section~18, and \texttt{deep\_check\_N203\_C.md}).
 
-\subsection*{What remains open}
-The order of growth of $T(n)$. For fixed $q,\delta\in(0,1)$, every $c<\frac1{4\log2}$ and all large~$n$,
+This proof gives more than the manuscript states. The sixth power is inserted only in its last comparison \cite[(4.23)]{UB2}. There a factor
+$1+\log\mathcal X$ remains, and it can be absorbed, because the exponent $\log_27.98+0.001$ that occurs in this step is smaller than~$3$. This was noted by
+the first reader; the second one checked it and wrote out the short change (\texttt{deep\_check\_N203\_C.md}, Section~3). So for all $0<q<1$ and $n\ge2$
 \[
-c\,(\log n)\log\log n\;\le\;\log T(n)\;\le\;C_q\,(\log n)^3(\log\log n)^6 .
+\exp\bigl(C(1-q)^{-1}(\log n)\,\mathcal X^2\bigr)
 \]
-The order of $\log T(n)$ between these bounds is not known; it is not even known whether $\log T(n)=(\log n)^{1+o(1)}$. The best refereed bounds are $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$.
+traces suffice for the success probability $\frac23$, for rational $q$ also with the algorithm. In particular, $\log T(n)\le C_q(\log n)^3$ for fixed $q$ and
+$\delta$ and all large $n$.
 
 \smallskip
 \noindent\emph{Openness before these preprints.} Whether polynomially many traces suffice is Problem~92 in B.~Green's list \cite{Gre} (for $q=\frac12$ and success probability $0.9$). In July 2026 the authors of \cite{BVW} still wrote: ``For constant retention probability $p$, the best lower bound says that $\widetilde\Omega(n^{3/2})$ traces are necessary''.
 
-\section{Our progress}
-There is no progress on the question, which is for a fixed deletion probability $q$. The following remark concerns another regime, in which the retention probability $p=1-q$ is small; for fixed $q$ it gives nothing new.
+\section{Our progress}\label{sec:ours}
+The order of growth of $T(n)$ remains open. The first result concerns estimators that see only few letters of each trace, for a fixed deletion probability
+$q$. The second one is a remark on another regime, in which the retention probability $p=1-q$ is small; for fixed $q$ it gives nothing new.
+
+\subsection*{A restricted class: statistics of few letters of the trace}
+Let $Y(x)=(Y_1,\dots,Y_n)$ be the trace of $x\in\{0,1\}^n$, continued by a blank symbol $\perp$ up to the length $n$. By \cite[Theorem~2]{NP}
+there are, for every $n$, two words that cannot be told apart by means of a single letter $Y_s$, unless one has $\exp(cn^{1/3})$ traces.
+
+\begin{theorem*}
+For every $q\in(0,1)$ there is $n_0(q)$ such that for all $n\ge n_0(q)$ and $1\le k\le\frac{\log n}{100\log\log n}$ there are words $x\ne y$ in
+$\{0,1\}^n$ with the following properties.
+\begin{enumerate}
+\item[(1)] $|\E f(Y(x))-\E f(Y(y))|\le\exp(-n^{1/(7k)})$ for every $f\colon\{0,1,\perp\}^n\to[-1,1]$ that depends on at most $k$ coordinates.
+\item[(2)] $|\E f(Y(x))-\E f(Y(y))|\le\exp(-n^{1/(8k)})$ for every $f\colon\{0,1,\perp\}^n\to[-1,1]$ that is a sum of functions each of which
+depends on at most $k$ coordinates.
+\end{enumerate}
+\end{theorem*}
+
+\noindent The coordinates are arbitrary; they need not be consecutive. \emph{Consequences.}
+\begin{itemize}
+\item[(a)] For all $s_1<\dots<s_k$ the laws of $T$ independent copies of $(Y_{s_1},\dots,Y_{s_k})$ for $x$ and for $y$ have total variation
+distance at most $T\exp(-n^{1/(7k)})$. So an estimator that uses only the letters at $k$ fixed places of each trace needs at least
+$(1-2\delta)\exp(n^{1/(7k)})$ traces.
+\item[(b)] An algorithm that learns about $x$ only through approximate values of $\E f(Y(x))$, for functions $f$ of at most $k$ coordinates
+(\emph{statistical queries of size $k$}), must use an accuracy below $\exp(-n^{1/(7k)})$; for $k=2$ below $\exp(-n^{1/14})$. Chen, De, Lee
+and Servedio \cite[Section~1.3]{CDLS} had posed as a goal to show that for $k=2$ the accuracy must be $n^{-\omega(1)}$.
+\item[(c)] Let $n\ge n_0(q)$, and suppose that for some $A\ge1$ and for every pair $x\ne y$ in $\{0,1\}^n$ there is a function $f$ as in (2), which may
+depend on the pair, with $|\E f(Y(x))-\E f(Y(y))|\ge\exp(-(\log n)^A)$. Then
+$k\ge\min\bigl\{\frac{\log n}{8A\log\log n},\frac{\log n}{100\log\log n}\bigr\}$. In the other direction, \cite[Theorem~2.2]{UB2} gives for every pair
+$x\ne y$ a product of at most $C(\log n)^2$ letters of the trace at fixed places (a blank counts as $0$) whose expectations for $x$ and $y$ differ by more
+than $\exp(-(\log n)^{3+o(1)})$, for fixed $q$.
+\end{itemize}
+
+\noindent\emph{Main ideas of the proof.} The $s$-th letter of the trace is the letter of $x$ at the place $r_s$, and $r_1<r_2<\dots$ is a random
+walk whose steps have a geometric law; it does not depend on $x$. So $\E f(Y(x))$ is a sum over places $a_1<\dots<a_k$ of the values of $f$ at
+$x_{a_1},\dots,x_{a_k}$, with weights $\prod_i\nu_{s_i-s_{i-1}}(a_i-a_{i-1})$, where $\nu_m$ is the law of the sum of $m$ steps. (If a place lies
+beyond the end of $x$, a binomial probability appears instead.)
+\begin{itemize}
+\item \emph{Words.} Let $b=\lceil\log_2(k+1)\rceil$. By the pigeonhole principle there is $\sigma\in\{-1,0,1\}^L$, $\sigma\ne0$,
+$L=O(s^2\log s)$, that is orthogonal to all polynomials of degree less than $s$. Put $U_0^+=0$ and $U_0^-=1$, and let $S_{j-1}$ be the length
+of $U_{j-1}^\pm$. The word $U_j^\pm$ consists of $KS_{j-1}$ copies of $U_{j-1}^+$, of the words $U_{j-1}^{\pm\sigma_c}$, $0\le c<L$ (with
+$U_{j-1}^+$ if $\sigma_c=0$), and again of $KS_{j-1}$ copies of $U_{j-1}^+$. The words $x$ and $y$ are $U_b^+$ and $U_b^-$, filled up with
+zeros. Here $K$ is about $n^{1/(2^b-1)}$, and $s$ is about $(K/k)^{1/3}(\log n)^{-2/3}$.
+\item \emph{Expansion.} If a word of the scale $j$ has the type $t=\pm1$, then its subword with the number $c$ in the middle part has the type
+$1-|\sigma_c|+\sigma_ct$. Use this to expand the difference of $x_{a_1}\cdots x_{a_h}$ and $y_{a_1}\cdots y_{a_h}$ along the tree of the words that
+contain these places. As in \cite{QLB}, only the terms remain that are odd in the type of the whole word. Consider in such a term the words whose type
+occurs to an odd power. If each of them had at least two subwords whose number $c$ enters the term, then there would be at least $2^b>k$ letters. So there
+is one with only one such subword~$V$, and $V$ enters through a single factor $\sigma_c$.
+\item \emph{Cancellation.} Let $S$ be the length of $V$. Take the places in $V$ together with all places that are connected with them by
+steps with $s_{i+1}-s_i<m_0$, where $m_0$ is about $pKS^2/(16k)$, and move this group by multiples of $S$. Outside an event of probability
+at most $e^{-km_0/2}$ this changes only $c$. As a function of the position of the group, the weight is a product of two laws $\nu_m$ with
+$m\ge m_0$ (at the end of the walk: of one such law and, possibly, a binomial tail). Its differences of order $s$ with step $S$ are smaller by a factor
+$(CS\sqrt{s/m_0})^s$. So the sum over $c$ and over all positions is at most $n(CLS/\sqrt{sm_0})^s\le n\,e^{-s}$. This gives (1). For (2) one expands $f$
+in products of at most $k$ indicator functions; the coefficients are at most $2^k$.
+\end{itemize}
+
+\noindent\emph{Credits.} For $k=1$ a stronger bound, $\exp(-cn^{1/3})$, is known \cite{NP,DOS}. For up to $n^{1/5-o(1)}$ \emph{consecutive} letters the
+bound $\exp(-n^{1/5-o(1)})$ is known \cite[Theorem~6]{CDLS}. For arbitrary places and $k\ge2$ the theorem is new as far as we can tell. The lower bound of
+\cite{QLB} implies, for fixed $k$, that the accuracy in (b) must be below $n^{-c\log\log n}$. The cancellation along a tree of scales is modelled on
+\cite{QLB}; here the deletions themselves produce the random shifts, and \cite{QLB} is not used.
+
+\smallskip
+\noindent\emph{On the method of \cite{QLB}.} One step of \cite{QLB}, with the parameter $b$, passes from words of length about $N^{2^{-b}}$ to words of
+length $N$ and raises the exponent $D$ of the bound $N^D$ by $\frac{b-1}4-\frac1{20}$. We studied a simplified model of this step: sign patterns with
+vanishing moments on $b$ nested scales, each at least the square of the one before, hidden by binomial shifts that are partly common to neighbouring words,
+with equally many hidden bits at all places of one scale. In this model a step cannot raise the exponent by more than a constant times $b$, as long as
+closeness is measured by the $L^2$ norm of the difference of the likelihood ratios and the terms with a single sign are negligible, as in \cite{QLB}. So in
+the model the iteration gives no lower bound for $\log T(n)$ beyond $C(\log n)\log\log n$, with an absolute constant $C$. This is a statement about the
+model; it says nothing about $T(n)$ itself or about other methods.
 
 \subsection*{A remark: small retention probability and the deck problem}
 Write $T_p(n,\delta)=T(n,1-p,\delta)$. For words $u,x$ over $\{0,1\}$ let $N(u,x)$ be the number of sets of places in $x$ at which the letters of $x$, read in order, form the word $u$. The \emph{$k$-deck} of $x$ is the function $u\mapsto N(u,x)$ on $\{0,1\}^k$. The \emph{deck problem} asks for $\kappa(n)$, the least $k$ such that different words in $\{0,1\}^n$ have different $k$-decks. It is known that $e^{c\sqrt{\log n}}\le\kappa(n)\le C\sqrt n$ with absolute constants $c,C>0$ \cite{DS03,KR97}.
@@ -168,13 +252,25 @@ since $\P[\mathrm{Bin}(m,p)\ge k]\le\binom mkp^k\le(emp/k)^k$. For $m=n$ this co
 \noindent\emph{Credits.} That short traces carry only decks is the original motivation of the deck problem (Kalashnik, 1973; see \cite[p.~337]{DS03}). For lower bounds this was used in approximate reconstruction from few traces \cite[Claim~21]{CDLSS}. For upper bounds, decks were computed from traces in \cite[Section~4]{MPV}, \cite[Theorem~16]{KMMP} and \cite[Theorem~4]{BCFSS}. One case of (3) was observed by Z.~Chase: the argument for the bound $\exp(O(n^{1/3}))$, used with $p$ of the order $n^{-1/2}$, gives again the bound $n^{1/2+o(1)}$ for $\kappa(n)$ (\cite[p.~26]{Cha22}; see also \cite[Section~2]{Cha21b}). The exponent $\kappa(n)$ in (1), the bounds in (2) and the general form of (3) are new as far as we can tell; the proofs are short. If $p\to0$ slowly, the superpolynomial lower bound of \cite{QLB} is larger than (2); for $p=n^{-a}$ it is smaller.
 
 \smallskip
-\noindent\emph{What remains open here.} The order of $\log T_p(n,\delta)$ for $p=n^{-a}$ with $0<a<1$, and the order of $\kappa(n)$.
-
-\smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \smallskip
-\noindent Audit records: \texttt{targets/trace-reconstruction-worst-case/AUDIT.md}.
+\noindent Audit records: \texttt{targets/\allowbreak trace-reconstruction-order/\allowbreak AUDIT.md} (statistics of few letters; the method of \cite{QLB}),
+\texttt{targets/\allowbreak trace-reconstruction-worst-case/\allowbreak AUDIT.md} (small retention probability).
+
+\section{What remains open}\label{sec:open}
+\begin{itemize}
+\item \emph{The order of growth of $T(n)$.} For fixed $q,\delta\in(0,1)$, every $c<\frac1{4\log2}$ and all large~$n$,
+\[
+c\,(\log n)\log\log n\;\le\;\log T(n)\;\le\;C_q\,(\log n)^3 .
+\]
+The order of $\log T(n)$ between these bounds is not known; it is not even known whether $\log T(n)=(\log n)^{1+o(1)}$. The best refereed bounds are
+$\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$.
+\item \emph{Statistics of few letters, for fixed $q$.} The right accuracy for fixed $k\ge2$: by our theorem it must be below $\exp(-n^{1/(7k)})$, and the
+accuracy $\exp(-Cn^{1/3})$ is enough already for single letters \cite{NP}. The least $k$ for which statistics of $k$ letters suffice with an accuracy
+$\exp(-(\log n)^A)$ for some fixed $A$: it lies between $c_A\log n/\log\log n$ and $C(\log n)^2$, the latter by \cite{UB2}.
+\item \emph{Small retention probability.} The order of $\log T_p(n,\delta)$ for $p=n^{-a}$ with $0<a<1$, and the order of $\kappa(n)$.
+\end{itemize}
 
 \begin{thebibliography}{99}
 \bibitem{NP} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, Proc.\ 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2017), 1042--1046; arXiv:1612.03599.
@@ -188,11 +284,11 @@ since $\P[\mathrm{Bin}(m,p)\ge k]\le\binom mkp^k\le(emp/k)^k$. For $m=n$ this co
 \bibitem{UB1} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, manuscript without named human authors, 5~October 2026 (version~1), DOI 10.83295/argy-99np. Not refereed; automated assistance disclosed.
 \bibitem{UB2} \emph{Uniform quasipolynomial-time trace reconstruction}, manuscript without named human authors, 5~October 2026 (version~1), DOI 10.83295/wutv-gb4e. Not refereed; automated assistance disclosed.
 \bibitem{Gre} B.~Green, \emph{100 open problems}, \url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf} (version of 2026), Problem~92.
-\bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, arXiv:2407.11177 (2024).
+\bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, Approximation, Randomization, and Combinatorial Optimization (APPROX/RANDOM 2024), LIPIcs \textbf{317}, 52:1--52:24, DOI 10.4230/LIPIcs.APPROX/RANDOM.2024.52; arXiv:2407.11177.
+\bibitem{CGLSZ} K.~Cheng, E.~Grigorescu, X.~Li, M.~Sudan, M.~Zhu, \emph{On $k$-mer-based and maximum likelihood estimation algorithms for trace reconstruction}, IEEE Trans.\ Inform.\ Theory \textbf{71} (2025), no.~4, 2591--2603; arXiv:2308.14993 (theorem number of the arXiv version).
 \bibitem{DS03} M.~Dud\'{\i}k, L.~J.~Schulman, \emph{Reconstruction from subsequences}, J.\ Combin.\ Theory Ser.~A \textbf{103} (2003), no.~2, 337--348.
 \bibitem{KR97} I.~Krasikov, Y.~Roditty, \emph{On a reconstruction problem for sequences}, J.\ Combin.\ Theory Ser.~A \textbf{77} (1997), no.~2, 344--348.
 \bibitem{MMSSS91} B.~Manvel, A.~Meyerowitz, A.~Schwenk, K.~Smith, P.~Stockmeyer, \emph{Reconstruction of sequences}, Discrete Math.\ \textbf{94} (1991), no.~3, 209--219.
-\enlargethispage{3\baselineskip}
 \bibitem{CDLSS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, S.~Sinha, \emph{Approximate trace reconstruction from a single trace}, Proc.\ ACM-SIAM Symposium on Discrete Algorithms (SODA 2023), 605--637; arXiv:2211.03292.
 \bibitem{MPV} A.~McGregor, E.~Price, S.~Vorotnikova, \emph{Trace reconstruction revisited}, Algorithms -- ESA 2014, Lecture Notes in Comput.\ Sci.\ 8737, 689--700.
 \bibitem{KMMP} A.~Krishnamurthy, A.~Mazumdar, A.~McGregor, S.~Pal, \emph{Trace reconstruction: generalized and parameterized}, IEEE Trans.\ Inform.\ Theory \textbf{67} (2021), no.~6, 3233--3250; arXiv:1904.09618 (theorem number of the arXiv version).

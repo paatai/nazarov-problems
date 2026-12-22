@@ -1,0 +1,8 @@
+   4-corner, sigma=0.3, n=3: K for 75 % of the circles: kappa=0.000: 2.14, kappa=0.016: 2.11, kappa=0.031: 2.07, kappa=0.100: 1.92;  worst circle, kappa=0: 3.49
+   4-corner, sigma=0.3, n=4: K for 75 % of the circles: kappa=0.000: 2.06, kappa=0.016: 2.03, kappa=0.031: 2.00, kappa=0.100: 1.84;  worst circle, kappa=0: 3.19
+   4-corner, sigma=0.3, n=5: K for 75 % of the circles: kappa=0.000: 2.36, kappa=0.016: 2.29, kappa=0.031: 2.23, kappa=0.100: 1.98;  worst circle, kappa=0: 4.37
+   4-corner, sigma=0.3, n=6: K for 75 % of the circles: kappa=0.000: 2.30, kappa=0.016: 2.26, kappa=0.031: 2.21, kappa=0.100: 2.00;  worst circle, kappa=0: 4.66
+   3-corner, turned by 0.7, sigma=0.3, n=4: K for 75 % of the circles: kappa=0.000: 2.86, kappa=0.016: 2.82, kappa=0.031: 2.78, kappa=0.100: 2.66;  worst circle, kappa=0: 4.53
+   3-corner, turned by 0.7, sigma=0.3, n=5: K for 75 % of the circles: kappa=0.000: 3.13, kappa=0.016: 3.10, kappa=0.031: 3.07, kappa=0.100: 2.94;  worst circle, kappa=0: 4.84
+   3-corner, turned by 0.7, sigma=0.3, n=6: K for 75 % of the circles: kappa=0.000: 2.82, kappa=0.016: 2.79, kappa=0.031: 2.76, kappa=0.100: 2.64;  worst circle, kappa=0: 5.00
+   3-corner, turned by 0.7, sigma=0.3, n=7: K for 75 % of the circles: kappa=0.000: 2.85, kappa=0.016: 2.83, kappa=0.031: 2.80, kappa=0.100: 2.68;  worst circle, kappa=0: 5.15
