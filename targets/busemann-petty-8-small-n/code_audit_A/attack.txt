@@ -11,3 +11,6 @@ n = 8, 150 bodies, lambda in [1.0002,1.0354]; min of L/J: 27.883
 n = 4, minimisation of L/J, start 0 (5 points): 23.6068
 n = 4, minimisation of L/J, start 1 (2 points): 23.6068
 n = 4, minimisation of L/J, start 2 (4 points): 23.6068
+n = 4, minimisation of L/J, start 3 (5 points): 11.5255
+n = 4, minimisation of L/J, start 4 (3 points): 17.0367
+n = 4, minimisation of L/J, start 5 (5 points): 23.6068

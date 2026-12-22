@@ -2,11 +2,12 @@
 # Evidence only (no proof uses this file).  Dyadic chain: blocks theta_i + {2^i,...,2^(i+1)-2}, theta_i = 0 (i even), 1/2 (i odd), i = 1..n.
 # For a block k we build E_k(y) = S(y) sum_{lambda in block k} b_lambda/(S'(lambda)(y-lambda)) with
 #   S(y) = sin(pi(y-p_s)) prod_i Gamma(y-p_i+1)/Gamma(y-p_i+g_i) * V(y),   V(y) = prod_n (y+y_n)/(y+n),  y_n = n + beta(n),
-#   beta' = sum_i alpha_i chi_{p_i} + 2 chi_{2^k},  chi_P(s) = 1/(2 log2 s) on [P/2,2P],
+#   beta' = sum_i alpha_i chi_{p_i} + DEC chi_{2^k},  chi_P(s) = 1/(2 log(SPR) s) on [P/SPR, SPR P]
+# (in the proof DEC = 2 and SPR = 2; the output is given for that choice and for the gentler choice DEC = 1, SPR = 8),
 # and print ||T_k||_2 2^(k/2) and max|T_k| for the worst of several flat data b (|b| = 2^-k), and the decay above the block.
 import numpy as np, time, sys
 from scipy.special import gammaln, gammasgn
-A0 = 16.0
+A0 = 16.0; DEC = 2.0; SPR = 2.0
 
 def chain(n):
     # translated by -3/2, so that lambda_1 = 1 and the free half-axis carries the lattice Z
@@ -20,10 +21,10 @@ def zeros_data(n):
     return bl, np.array(p), np.array(al)
 
 def primitive_chi(s, P):                      # int_0^s chi_P
-    return np.clip(np.log(np.maximum(s, 1e-300) / (P / 2)) / (2 * np.log(2)), 0, 1)
+    return np.clip(np.log(np.maximum(s, 1e-300) / (P / SPR)) / (2 * np.log(SPR)), 0, 1)
 
 def beta(s, p, al, k):
-    b = 2 * primitive_chi(s, max(2.0 ** k, A0))
+    b = DEC * primitive_chi(s, max(2.0 ** k, A0))
     for pi, a in zip(p, al): b = b + a * primitive_chi(s, max(pi, A0))
     return b
 
@@ -38,7 +39,7 @@ def logS(y, p, al, ps, yn, M, binf):
 
 def build(n, k, offs=1e-6):
     bl, p, al = zeros_data(n); ps = p[-1]
-    smax = int(4 * max(p[-1], 2 ** k, A0)) + 8; M = smax
+    smax = int(2 * SPR * max(p[-1], 2 ** k, A0)) + 8; M = smax
     nn = np.arange(M, dtype=float); yn = nn + beta(nn, p, al, k); binf = beta(np.array([1e18]), p, al, k)[0]
     lam = bl[k - 1][2]; coset = lam[0] % 1.0
     # frequencies: the other coset relative to the data is not needed; use the coset of the data for the Fourier series: c_n = E_k(n), n in coset+Z
@@ -59,6 +60,8 @@ def S_all(y, p, al, ps, yn, M, binf):
 if __name__ == "__main__":
     rng = np.random.default_rng(3)
     nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 9
+    if len(sys.argv) > 3: DEC, SPR = float(sys.argv[2]), float(sys.argv[3])
+    print('DEC = %g, SPR = %g' % (DEC, SPR))
     for k in range(2, nmax + 1):
         n = k + 2; t0 = time.time()
         bl, p, al, ps, yn, M, binf, lam, coset = build(n, k)
