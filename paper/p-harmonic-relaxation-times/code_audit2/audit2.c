@@ -4,7 +4,8 @@
    1 stability (Prop. 4.1, 5.1, p = infinity) and the steps (4.9), (4.12), (4.15);  2 Lemmas 3.1 and 7.1;
    3 Lemmas 8.1, 8.2 for several orders;  4 a path, adversarial orders (Prop. 8.3);  5 sweeps (Theorem 5);
    6 p = 2 (Theorem 4);  7 one-step inequality in the proof of Prop. 7.2;  8 p = infinity, random order;
-   9 optional part: the graphs that answer the question of Gan, Peres and Zuo (|I||E|diam);  10 optional part: h = 0, stability with r|E|. */
+   9 optional part: the graphs that answer the question of Gan, Peres and Zuo (|I||E|diam);  10 optional part: h = 0, stability with r|E|;
+   11 optional part: p = infinity, stability with lambda (1 + log(1 + d_u)) on structured graphs. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -275,7 +276,22 @@ static void t10(int rep) {
       int rr = 0; double m = 0; for (int v = 0; v < n; v++) { rr = rr > di[v] ? rr : di[v]; m = fmax(m, F[v]); } mx = fmax(mx, m / (lam * rr * G.m)); }
     printf("h=0, p=%g: max F/(r |E| lambda) = %.3f (%d graphs)\n", p, mx, cnt); fflush(stdout); }
 }
+static void t11(int rep) {
+  double mx = 0, mr = 0; int cnt = 0, bad = 0;
+  for (int r = 0; r < rep; r++) { Graph G; double h[MX], F[MX], s[MX] = {0}; int n = 6 + R(26), kind = r % 4, nb = 1 + R(4); init(&G, n, n + nb);
+    if (kind == 0) { int w = 1 + R(6); for (int i = 0; i < n; i++) for (int j = 0; j < i; j++) if (i / w - j / w == 1 || (r % 8 && i / w == j / w)) edge(&G, i, j); }
+    else if (kind == 1) { int k = n / 2; for (int i = 0; i + 1 < k; i++) edge(&G, i, i + 1); for (int x = k; x < n; x++) for (int i = 0; i < k; i++) if (U() < 0.5) edge(&G, x, i); }   /* a path and vertices that see many of its vertices */
+    else if (kind == 2) { for (int i = 0; i < n; i++) for (int j = 0; j < i; j++) if (i - j <= 1 + (int)(4 * U() * U() * U())) edge(&G, i, j); }
+    else { int k = 0; while (k < n) { int w = 1 + R(9), a = k; for (; k < n && k < a + w; k++) { for (int j = a; j < k; j++) if (r & 4) edge(&G, k, j); if (a) for (int j = a - 1; j >= 0 && j >= a - 4; j--) edge(&G, k, j); } } }
+    for (int b = 0; b < nb; b++) { edge(&G, b == 0 ? 0 : b == 1 ? n - 1 : R(n), n + b); if (U() < 0.3) edge(&G, R(n), n + b); }
+    if (!finish(&G)) continue; for (int v = 0; v < G.N; v++) h[v] = v < n ? 0.5 : v == n ? 0 : v == n + 1 ? 1 : U(); if (!solve(&G, h, s, INFP)) { bad++; continue; }
+    double lam = pow(10, -1 - 4 * U()); for (int u = 0; u < n; u++) s[u] = lam * (1 + log(1 + G.di[u])) * (r % 3 ? 1 : U() < 0.5); memcpy(F, h, sizeof F); for (int u = 0; u < n; u++) F[u] += lam; if (!solve(&G, F, s, INFP)) { bad++; continue; }
+    double g = 0; for (int u = 0; u < n; u++) g = fmax(g, F[u] - h[u]); mx = fmax(mx, g / (lam * n * n)); cnt++;
+    double b1 = 0; for (int u = 0; u < n; u++) for (int i = 0; i < G.deg[u]; i++) b1 = fmax(b1, fabs(h[u] - h[G.nb[u][i]]));      /* claim (i) for I' = I */
+    for (int u = 0; u < n; u++) for (int i = 0; i < G.deg[u]; i++) mr = fmax(mr, (F[u] - F[G.nb[u][i]] - b1) / (n * lam)); }
+  printf("p=inf, structured graphs: max (F-h)/(n^2 lambda) = %.3f (bound 20); max (increment of F - beta)/(n lambda) = %.3f (bound 20); %d graphs, %d not solved\n", mx, mr, cnt, bad);
+}
 int main(int c, char **v) {
   int t = atoi(v[1]), seed = c > 2 ? atoi(v[2]) : 1, rep = c > 3 ? atoi(v[3]) : 100; for (int i = 0; i < 20 + seed; i++) U(); S += 7919ULL * seed; for (int i = 0; i < 20; i++) U();
-  if (t == 1) t1(rep); if (t == 2) t2(rep); if (t == 3) t3(rep); if (t == 4) t4(); if (t == 5) t5(rep); if (t == 6) t6(rep); if (t == 7) t7(rep); if (t == 8) t8(rep); if (t == 9) t9(rep); if (t == 10) t10(rep); return 0;
+  if (t == 1) t1(rep); if (t == 2) t2(rep); if (t == 3) t3(rep); if (t == 4) t4(); if (t == 5) t5(rep); if (t == 6) t6(rep); if (t == 7) t7(rep); if (t == 8) t8(rep); if (t == 9) t9(rep); if (t == 10) t10(rep); if (t == 11) t11(rep); return 0;
 }

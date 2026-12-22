@@ -33,3 +33,13 @@ if __name__ == "__main__":
                     best = max(best, best_v(R, c, p)[0] / R.mass / (1 + integral(Phi, p, x1)))
                 out.append("n=%d %.2f" % (n, best))
             print("p=%.1f %-9s: %s" % (p, kind, ", ".join(out)), flush=True)
+    import math
+    for p in (2.0, 1.4, 3.0):                       # Theorems B and C on the chain with one height: C_alpha and D_psi are the right constants
+        for a in (0.2, 1.0):
+            al = lambda t: (1 + math.log(t)) ** (1 + a); ps = lambda t: (1 + abs(math.log(t))) ** (1 + a); B = []; C = []
+            for n in (12, 50, 200):
+                R = chain(n, 1.0, 2.0 ** (n + 1), 0, 0.0); c = {}; d = {}
+                for q in nodes(R):
+                    r = 1 + math.log(2.0 ** (n + 1) / q.uQ); c[q] = 1 / (q.uQ ** (p - 1) * r * al(r)); w = q.uQ * 2.0 ** (-n / 2); d[q] = 1 / (q.uQ ** (p - 1) * ps(w))
+                B.append("n=%d %.2f" % (n, best_v(R, c, p)[0] / R.mass / (1 + 1 / a))); C.append("n=%d %.2f" % (n, best_v(R, d, p)[0] / R.mass / (1 + 2 / a)))
+            print("p=%.1f a=%.1f  Theorem B: %s;  Theorem C: %s" % (p, a, ", ".join(B), ", ".join(C)), flush=True)

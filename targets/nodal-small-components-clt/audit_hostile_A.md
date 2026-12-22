@@ -23,11 +23,11 @@ So for $\rho\in(2j,2j+\delta)$ Theorem 1 holds without the condition $b_\rho\ne0
 
 ## 2. Fixes
 
-**F1 (Theorem 1(d), sheet).** Add "for $n\ge n_1(\rho)$": for small $n$ the variance could vanish, and then the normalized variable is not defined.
+**F1 (Theorem 1(d), sheet).** Add "for $n\ge n_1(\rho)$". For small $n$ the variance can vanish: for $n=2$ the nodal set always consists of two ovals, so $N_\rho(f_2)=2$ if $\rho\ge2\pi$, and the normalized variable is not defined.
 
 **F2 (credit).** That a local count of random spherical harmonics is asymptotically fully correlated with $h_n$ (the "sample trispectrum") and therefore satisfies a central limit theorem is known for the nodal length (Marinucci, Rossi, Wigman 2020, cited) *and for the number of critical points*: V. Cammarota, D. Marinucci, *On the correlation of critical points and angular trispectrum for random spherical harmonics*, J. Theoret. Probab. 35 (2022), 2269–2303, arXiv:1907.05810. This is the closest known statement to Theorem 1(b), (d). Add it in Section 10 (ii) and on the sheet.
 
-**F3 (9.1 and sheet, numbers).** The regression coefficients at $n=20,40$ in the table are not approximations of $b_\rho$: they have the form $b_\rho(\log n+c_1)/(\log n+c_2)$ with $c_2=2.67$, and $b_\rho$ is about three times larger (Section 5). On the sheet replace "Monte Carlo ($n=20,40$) gives $b_\rho<0$ for all tested $\rho$" by the wording in Section 8.
+**F3 (9.1 and sheet, numbers).** The regression coefficients at $n=20,40$ in the table of 9.1 are not approximations of $b_\rho$. First, they have the form $b_\rho(\log n+c_1)/(\log n+c_2)$ with $c_2=2.67$, and $|b_\rho|$ is about three times larger for $\rho\ge6$ (Section 5). Second, the code adds $0.9$ of a grid step to every diameter, which is about $0.15$ too much; the columns $\rho=5.2$, $5.5$ belong to $\rho\approx5.05$, $5.35$ (the mean counts at $n=40$ are $\frac16$ and $\frac35$ of $4\pi\nu_\rho(0)n^2$). The sign is not affected. On the sheet replace "Monte Carlo ($n=20,40$) gives $b_\rho<0$ for all tested $\rho$" by the wording in Section 8.
 
 *Cosmetic:* (F4) Say that the constants $C_\rho$ of Sections 4 and 6 are bounded for $\rho$ in bounded subsets of $(2j,\infty)$; this is so, and it is used in Section 4 below. (F5) Lemma 7.1: the rate for $q=4$ in Marinucci–Wigman is $O(1/\log n)$ (total variation, their Proposition 3.4); it would not improve Theorem 1(d), where $R_n$ gives $1/\sqrt{\log n}$.
 
@@ -178,7 +178,7 @@ On the support of the model law $P_I=a_0+P'$ with $P'^2+R_I^2\le C(S+K^{-10}\mat
 $$\langle X_I\rangle=\big\langle(P_I^2+R_I^2)^2-(6V_e+2V_o)P_I^2-(6V_o+2V_e)R_I^2\big\rangle+3V_e^2+3V_o^2+2V_eV_o=-2\big(V_e^2+2V_eV_o-V_o^2\big)+o(K^2).$$
 By (N5), $V_e=K(1+o(1))$, $V_o=\frac K2(1+o(1))$, so $\langle X_I\rangle=-(\frac72+o(1))K^2$. By Lemmas N1 and N4, $\nu_\rho(0)=\frac{Z(D)}{4\pi}(1+o(1))\ge e^{-1.5K^2\log K}$ and $b_\rho=\frac{Z(D)}{96\pi}\big(\langle X_I\rangle+o(1)\big)+O(e^{-10K^2\log K})=-(\frac7{48}+o(1))K^2\nu_\rho(0)$. $\square$
 
-**Remark (a softer variant of 4.6, which still gives some $\rho$).** If only one $\rho$ is wanted, Lemma N5 can be replaced by an average. Fix $I$ for a window $D\in[D_1,D_1e^L]$, $L=\log^3K$, with the thresholds taken at $D_1$. By (N7), $\int(2\sum_{\mathcal E}+\sum_{\mathcal O})\mathbb E_s|a_k|^2\,d\log s=(2|\mathcal E|+|\mathcal O|)L-\log\frac{Z(D_1e^L)}{Z(D_1)}$. The box bounds (A) and (N4) for $Z$ are sharp up to factors $K^{O(K)}$, and only $O(\log^2K)$ modes change their status in the window; so the right side is $O(K\log K)$, and for most $D$ in the window (in the logarithmic scale) $\langle S\rangle\le K/\log K$. With $S\le\mathcal Q/2$ and (N8) this gives $\langle S^2\rangle=o(K^2)$. This uses nothing about $q_u$ except the homogeneity and (N4), and it shows $b_\rho<0$ for some $\rho$ in every interval $(2j,2j+\delta)$.
+**Remark (a softer variant of 4.6, which still gives some $\rho$).** If only one $\rho$ is wanted, Lemma N5 can be replaced by an average over $D$. Fix $I$ for a window $D\in[D_1,D_1e^L]$, $L=\log^3K$, with the thresholds taken at $D_1$; Lemma N4 holds for all $D$ in the window. By (N7), $\int(2\sum_{\mathcal E}+\sum_{\mathcal O})\mathbb E_s|a_k|^2\,d\log s=(2|\mathcal E|+|\mathcal O|)L-\log\frac{Z(D_1e^L)}{Z(D_1)}$. The lower bound (A) and the upper bound from (N4) for $Z$ agree up to factors $K^{O(K)}$, and only $O(\log^2K)$ modes change their status in the window, so the right side is $O(K\log K)$. Hence for most $D$ in the window (on the logarithmic scale) $\sum_I\mathbb E_D|a_k|^2\le K/\log K$. For such a $D$ go over to the set $I$ that belongs to $D$; by Lemma N4 with $Y=|a_k|^2$ the second moments change by $O(K^{-5})$ only. So $\langle S\rangle\le2K/\log K$, and $S\le\mathcal Q/2$ with (N8) gives $\langle S^2\rangle\le V\langle S\rangle+e^{-cK}=o(K^2)$. Then 4.7 applies. This uses nothing about $q_u$ except the homogeneity and (N4), and it shows $b_\rho<0$ for some $\rho$ in every interval $(2j,2j+\delta)$.
 
 ## 5. Numerics (`code_audit_A/`)
 
@@ -188,18 +188,82 @@ By (N5), $V_e=K(1+o(1))$, $V_o=\frac K2(1+o(1))$, so $\langle X_I\rangle=-(\frac
 | `palm_b_rho.py` | $\nu_\rho(0)$ and $b_\rho$ in the plane by (N1), $b_\rho=\frac1{24\pi}\mathbb E[W\Phi X_m]$, $2.4\cdot10^7$ samples, $m\le10$ | table below |
 | `near_threshold.py` | expansion of the width in Lemma N3(b); simulation of the model law for small $D$ | error of the expansion $8\cdot10^{-4}$, $7\cdot10^{-6}$, $2\cdot10^{-8}$ for $D\approx10^{-2},10^{-3},10^{-4}$; $\langle X\rangle$ in the second table |
 
-Values of $b_\rho$ (statistical error in brackets, $m=6$; the values for $m=5,\dots,10$ agree within the errors):
+Values of $b_\rho$ (statistical error of the last digits in brackets; $m=7$; the values for $m=5,\dots,10$ agree within the errors):
 
 | $\rho$ | 5.0 | 5.2 | 5.5 | 6 | 6.5 | 7 |
 |---|---|---|---|---|---|---|
 | $10^3\nu_\rho(0)$ | 0.0124 | 0.174 | 0.821 | 2.07 | 2.80 | 3.10 |
-| $10^4b_\rho$ | $-0.35(4)$ | $-3.5(1)$ | $-13.2(3)$ | $-29.1(4)$ | $-37.4(4)$ | $-40.7(5)$ |
+| $10^4b_\rho$ | $-0.37(4)$ | $-3.54(12)$ | $-13.3(2)$ | $-29.3(4)$ | $-37.9(4)$ | $-41.3(5)$ |
+| $24b_\rho/\nu_\rho(0)$ | $-71$ | $-49$ | $-39$ | $-34$ | $-32$ | $-32$ |
 
-This agrees with $b_4/24=-26(6),-41(7)$ $(\times10^{-4})$ for $\rho=6,8$ in `audit_hostile_C.md`. The regression coefficients of the target at $n=20,40$ are three times smaller. There is no contradiction: $\mathbb E[N_\rho h_n]$ and $\mathbb E h_n^2$ are both of the form $n^2(\text{const}\cdot\log n+\text{const})$, and the *increment* of the target's data from $n=20$ to $n=40$ gives $b_\rho=-29(13)$, $-48(20)$ $(\times10^{-4})$ for $\rho=6,7$, in agreement with the table.
+So numerically $b_\rho\ne0$ for these $\rho$ beyond any doubt. The values agree with $b_4/24=-26(6)$, $-41(7)$ $(\times10^{-4})$ for $\rho=6,8$, obtained by a different method in `audit_hostile_C.md`. The regression coefficients of the target at $n=20,40$ are about three times smaller. There is no contradiction: $\mathbb E[N_\rho h_n]$ and $\mathbb Eh_n^2$ are both of the form $n^2(\text{const}\cdot\log n+\text{const})$, and the *increment* of the target's data for $\mathbb E[N_\rho h_n]/n^2$ from $n=20$ to $n=40$ gives $b_\rho=-29(13)$, $-48(20)$, $-51(20)$ $(\times10^{-4})$ for $\rho=6,7,10$, in agreement with the table. This is also a test of the constant in Theorem 1(b).
 
-Model law for small $D$ (errors about 1 per cent); $V_e$, $V_o$ are the effective numbers $1+2\sum(1-\langle|a_k|^2\rangle)$ over even $k$ and $2+2\sum(1-\langle|a_k|^2\rangle)$ over odd $k\ge3$:
+Model law of 4.5 for small $D$ (statistical errors about 1 per cent). $V_e$, $V_o$ are here the effective numbers $1+2\sum(1-\langle|a_k|^2\rangle)$ over even $k$ and $2+2\sum(1-\langle|a_k|^2\rangle)$ over odd $k\ge3$:
 
-| $D$ | $10^{-1}$ | $10^{-2}$ | $10^{-3}$ | $10^{-4}$ |
-|---|---|---|---|---|
-| $\langle X\rangle=24b_\rho/\nu_\rho(0)$ | $-77$ | $-144$ | $-190$ | $-279$ |
-| $-2(V_e^2+2V_eV_o-V_o^2)$ | $-97$ | $-172$ | $-221$ | $-312$ |
+| $D=\rho-2j$ | $10^{-1}$ | $10^{-2}$ | $10^{-3}$ | $10^{-4}$ | $10^{-6}$ | $10^{-8}$ | $10^{-12}$ |
+|---|---|---|---|---|---|---|---|
+| $V_e$, $V_o$ | 5.0, 4.2 | 6.6, 5.4 | 7.5, 6.0 | 9.0, 6.8 | 11.0, 8.1 | 13.0, 9.7 | 16.9, 11.9 |
+| $\langle X\rangle=24b_\rho/\nu_\rho(0)$ | $-77$ | $-144$ | $-190$ | $-279$ | $-431$ | $-609$ | $-1042$ |
+| $-2(V_e^2+2V_eV_o-V_o^2)$ | $-97$ | $-172$ | $-221$ | $-312$ | $-465$ | $-652$ | $-1095$ |
+
+At every $D$ at most two or three modes are neither frozen nor free, and $\langle|a_k|^2\rangle\le1.01$ for all $k$. This supports Proposition N. (The ratio $V_o/V_e$ tends to $\frac12$ only logarithmically.)
+
+## 6. Literature and novelty
+
+*Checked in the sources:* Marinucci–Wigman, arXiv:1209.1841 (Theorem 1.1, Lemmas 3.2, 3.3, Proposition 3.4: variance $\sim576\,n^{-2}\log n$ of $\int H_4(f_n)$, CLT with rate $O(1/\log n)$ in total variation); Marinucci–Rossi–Wigman 2020 and Cammarota–Marinucci 2022 (abstracts: $L^2$-equivalence of the nodal length, resp. full asymptotic correlation of the number of critical points, with $\int H_4(f_n)$, and the CLT); Gass, arXiv:2501.07356v3 (local functionals of finitely many derivatives at a point; no components); Gass–Marinucci–Peccati–Pistolato–Stecconi, arXiv:2512.17076 (the second chaos vanishes for invariant 0-homogeneous functionals, including component counts and Betti numbers; no variance asymptotics for them; this covers the argument for $J_2N=0$ and is cited in the target); Gass–Peccati–Stecconi, arXiv:2606.07842v3 (observables dominated by the second chaos; nodal domains only in a remark on pictures); Grotto, arXiv:2606.06489; Maini, arXiv:2610.37113; Stecconi–Todino, arXiv:2607.09946v3 (nodal volume). Nourdin–Peccati–Rossi 2019 and Todino 2020 treat the length and the phase singularities, the latter in shrinking domains; Cammarota–Marinucci–Wigman 2016 and Cammarota–Marinucci 2018 the Euler characteristic of excursion sets at levels $\ne0$; Beliaev–McAuley–Muirhead (Ann. Probab. 52 (2024), no. 3, 882–922) need integrable correlations; Nazarov–Sodin 2020 has $\operatorname{Var}N(f_n)\ge cn^\sigma$ for all components. Eighteen arXiv queries (nodal components, nodal domains, variance, central limit theorem, chaos, trispectrum, random waves, local functionals, long-range dependence), 22 December 2026: no variance asymptotics and no limit theorem for a number of nodal components of random waves or random spherical harmonics, local or global.
+
+*Verdict.* Theorem 1 is new as far as I can tell. The scheme (the second chaos vanishes, the fourth one is asymptotically a multiple of $\int H_4(f_n)$) is that of the results on nodal length and critical points; what is new is that it works for a functional that is not a function of finitely many derivatives at a point, with the sharp error $O(n^2)$. The tools for this, the recurrences for the correlations of the modes and the telescoping over the number of modes, are simple and seem to be new as well. Proposition N is new.
+
+## 7. Which part of N088 is answered
+
+N088 asks for the number $N(f_n)$ of *all* components: (a) $\operatorname{Var}N(f_n)\sim bn^2$, (b) asymptotic normality. **Neither is answered.** The theorem settles the local version, components of diameter $\le\rho/n$ with $\rho$ fixed: the analogue of (b) is true and the analogue of (a) is false whenever $b_\rho\ne0$, because the variance is then of the order $n^2\log n$. The constants depend on $\rho$, and the number of the other components (at most $Cn^2/\rho$, with fluctuations that are not controlled) is not small compared with $n\sqrt{\log n}$. So one cannot let $\rho\to\infty$. The status of N088 stays "open", with a partial result. The theorem also replaces the bound $Cn^2(\log n)^5$ of Theorem C (`targets/nodal-variance-lower`) by $Cn^2\log n$, which is sharp for $b_\rho\ne0$; if this bound is on the sheets N096 or N225, add a reference to N088 there. Nothing is claimed for the plane (N225).
+
+## 8. Wording that I accept for the sheet N088
+
+```latex
+\medskip\noindent\textbf{Theorem (components of bounded size).} Let $j=2.404\ldots$ be the first positive zero of $J_0$, let $\rho>2j$ be fixed,
+and let $N_\rho(f_n)$ be the number of components of $\{f_n=0\}$ of diameter at most $\rho/n$. (For $\rho<2j$ and large $n$ there are no such
+components.) Put $h_n=n(n+1)\int_{\mathbb S^2}(f_n^4-6f_n^2+3)\,d\sigma$. Let $g$ be the random plane wave (covariance $J_0(|x-y|)$), $\varphi$ an
+independent uniform phase, and $\nu_\rho(T)$ the mean number per unit area of the components of diameter at most $\rho$ of the zero set of
+$g(y)+T\cos(y_1+\varphi)$. Then the limit $b_\rho=\frac83\lim_{T\to0}T^{-4}(\nu_\rho(T)-\nu_\rho(0))$ exists, and for all $n\ge2$
+\[
+N_\rho(f_n)=\E N_\rho(f_n)+b_\rho h_n+R_n,\quad \E R_n^2\le C_\rho n^2,\qquad
+\operatorname{Var}N_\rho(f_n)=576\,b_\rho^2\,n^2\log n+O_\rho(n^2).
+\]
+If $b_\rho\ne0$, then $N_\rho(f_n)$ is asymptotically normal as $n\to\infty$; the Wasserstein distance of the normalized variable to the
+normal law is $O_\rho((\log n)^{-1/2})$ for $n\ge n_1(\rho)$.
+
+\noindent So, if $b_\rho\ne0$, the analogue of (b) holds for the components of size $O(1/n)$, while the analogue of (a) fails by a factor $\log n$.
+%%% VERSION 1 (as long as Proposition N has no second reader):
+That $b_\rho\ne0$ is not proved; in simulations of the random plane wave $b_\rho<0$ for all $\rho$ that were tested, for instance
+$b_{5.5}\approx-1.3\cdot10^{-3}$, $b_6\approx-2.9\cdot10^{-3}$, $b_7\approx-4.1\cdot10^{-3}$.
+%%% VERSION 2 (after a positive check of Proposition N):
+Moreover $b_\rho<0$ for all $\rho$ in an interval $(2j,2j+\delta)$, so for these $\rho$ the variance has the exact order $n^2\log n$ and the
+central limit theorem holds. In simulations of the random plane wave $b_\rho<0$ also for the larger $\rho$ that were tested, for instance
+$b_{5.5}\approx-1.3\cdot10^{-3}$, $b_6\approx-2.9\cdot10^{-3}$, $b_7\approx-4.1\cdot10^{-3}$.
+%%% END
+Nothing follows for the number $N(f_n)$ of all components: the constants depend on $\rho$, and the large components are not controlled.
+
+\noindent\emph{Proof in brief.} $N_\rho(f_n)$ is the integral of a bounded local functional. Expand $f_n$ at a point in Fourier--Bessel type
+modes $a_k$. Given the modes with $|k|\le K$, the chaos component of order $q$ of the functional has correlations at most $(CK/\sqrt D)^q$ at
+distance $D/n$, and the dependence on the higher modes is exponentially small in $K$. Summation over $K=1,2,4,\dots$ shows that the orders $q\ge6$
+contribute $O(n^2)$ to the variance. The order $2$ and the odd orders vanish by invariance. At distance $D/n$ the correlation of $a_k$ and $a_l$
+depends, up to $O(D^{-3/2})$, only on $k-l$ modulo $4$; so the component of order $4$ is $b_\rho h_n+O(n)$, and $h_n$ satisfies a central limit
+theorem \cite{MW14}.
+%%% only with VERSION 2:
+For $\rho$ close to $2j$ a small component is almost a circle (Faber--Krahn), so about $K_\rho$ modes at its centre are forced to be small, where
+$K_\rho\to\infty$ as $\rho\to2j$; this gives $b_\rho\sim-\frac7{48}K_\rho^2\nu_\rho(0)<0$.
+%%% END
+
+\noindent\emph{Credit.} The variance and the central limit theorem for $h_n$ are due to Marinucci and Wigman \cite{MW14}. That a geometric
+functional of $f_n$ is asymptotically a multiple of $h_n$ was known for the nodal length \cite{MRW20} and for the number of critical points
+\cite{CM22}; the vanishing of the second chaos for invariant functionals is in \cite{GMPPS25}. The theorem is new as far as we can tell.
+```
+
+References to add: `MW14` D. Marinucci, I. Wigman, *On nonlinear functionals of random spherical eigenfunctions*, Comm. Math. Phys. 327 (2014), no. 3, 849–872, arXiv:1209.1841. `MRW20` D. Marinucci, M. Rossi, I. Wigman, *The asymptotic equivalence of the sample trispectrum and the nodal length for random spherical harmonics*, Ann. Inst. Henri Poincaré Probab. Stat. 56 (2020), no. 1, 374–390, arXiv:1705.05747. `CM22` V. Cammarota, D. Marinucci, *On the correlation of critical points and angular trispectrum for random spherical harmonics*, J. Theoret. Probab. 35 (2022), no. 4, 2269–2303, arXiv:1907.05810. `GMPPS25` L. Gass, D. Marinucci, G. Peccati, F. Pistolato, M. Stecconi, *Universal cancellations in uniform random waves*, arXiv:2512.17076 (2025). In `BMM24` add "52, no. 3, 882–922".
+
+The first sentence of "Our progress" on the sheet ("No unconditional progress; a conditional remark follows") has to be changed to "A partial result for the components of bounded size; a conditional remark for all components".
+
+## 9. Times
+
+Start 01:00 PT; first version 02:20 PT; final version: see the message to the coordinator. No git command that writes was used.

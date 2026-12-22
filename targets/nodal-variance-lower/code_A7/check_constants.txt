@@ -1,0 +1,5 @@
+1. min of 2J_1(s)/s on [0,1]: 0.88012, on [0,60]: -0.13228, bound for s>=60: 0.02000
+2. n=20: harmonics Q_L=128.7287 exact 128.7287;  Kostlan Q_L=6.1299, 2 pi=6.2832
+2. n=80: harmonics Q_L=505.7769 exact 505.7769;  Kostlan Q_L=6.2442, 2 pi=6.2832
+2. n=320: harmonics Q_L=2013.7560 exact 2013.7560;  Kostlan Q_L=6.2734, 2 pi=6.2832
+3. 400 random sets (351 with eigenvalues outside [1/2,3/2]): max of (sum omega_p)/(36 E) = 0.2568, max of b_p^2/bound = 0.5334 (both must be <= 1)

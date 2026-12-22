@@ -37,11 +37,12 @@ Section~12.1, Question~12.1 (p.~51 of the arXiv v3 PDF).
 (2) F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010 (Hyderabad),
 Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10},
 Section~2.1, paragraph after Theorem~2.1 (p.~10 of the arXiv v1 PDF).\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- the answer is yes in all three parts. There are
-translation-invariant matchings between $\sqrt\pi\,\Z^2$ and $\mathcal Z$ and between $\sqrt\pi\,\Z^2$ and the Ginibre process $\mathcal G$, and transportations of
-$\frac1\pi m_2$ to $\mathcal Z$ and to $\mathcal G$, with tails $Ce^{-cR^4}$. For the perturbed lattice $\mathcal S$ part (iii) is a theorem of Elboim, Spinka and
-Yakir~\cite{ESY26}. See the section \emph{Our progress} below.
+\textbf{Literature status:} SOLVED (unrefereed manuscript): the answer is yes in all three parts. He \cite[Theorem~1.1]{He26} for $\mathcal Z$ and for the Ginibre process
+$\mathcal G$; Elboim, Spinka and Yakir \cite[Theorem~1.1]{ESY26} for $\mathcal S$ (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{He26,ESY26}; the proof in \cite{He26} was checked independently twice by this project. The first construction of
+translation-invariant matchings of $\sqrt\pi\,\Z^2$ with $\mathcal Z$ and with $\mathcal G$ with tails $Ce^{-cR^4}$ is due to Z.~He \cite{He26} (unrefereed manuscript, version~1.0,
+15~December 2026). This sheet contains a different construction for $\mathcal Z$ and for $\mathcal G$, found later (21~December 2026) and verified (passed hostile audit and
+blind reconstruction). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -115,18 +116,20 @@ conceivable exponent.
 \item \emph{An announcement.} The abstract of a talk of G.~Pete of 26~October 2026 on joint work with \'A.~Tim\'ar \cite{PT26} announces ``an almost sharp discrepancy condition'' for a
   translation-invariant point process ``to have a factor perfect matching with $\mathbb Z^d$ with some given tail for the length'', with i.i.d.\ perturbed lattices as an application. The abstract
   names neither $\mathcal Z$ nor $\mathcal G$, and we found no text; so we do not know whether the condition covers them.
-\item \emph{A removed claim.} An unrefereed repository manuscript posted on 15~December 2026 claimed translation-invariant
-  matchings to the GEF zeros and to the Ginibre process with tails $e^{-cr^4}$; the repository removed it on 18~December 2026. It is
-  not counted (literature re-check of 21~December 2026).
-\item \emph{What remained open in the literature:} parts (i)--(ii) for the GEF zeros and part (iii) for $\mathcal{G}$.
-\item \emph{Most recent confirmation of openness} \cite[Section~4.2]{ESY26}: ``We do not know whether the logarithmic correction
+\item \emph{The questions for $\mathcal Z$ and $\mathcal G$ were asked again} in \cite[Section~4.2]{ESY26}: ``We do not know whether the logarithmic correction
   can be removed for the GEF zeros, and it would be interesting to find out.'' On the Ginibre process: ``Can one construct a
   translation invariant perfect matching which achieves this hole probability as a tail upper bound? We are not aware of any
   results in this direction in the literature.''
+\item \emph{The tail $e^{-cR^4}$ for $\mathcal Z$ and $\mathcal G$: solved.} Z.~He \cite[Theorem~1.1]{He26} (unrefereed manuscript, version~1.0, 15~December 2026) constructed
+  translation-invariant matchings of the lattice with $\mathcal Z$ and with $\mathcal G$ with this tail. This answers (ii), and (iii) for $\mathcal G$; (i) follows at once, if $T(z)$ is the
+  partner of the lattice point in whose cell $z$ lies. Fluxes of a signed solid angle through the sides of adaptive dyadic squares (after \cite{ESY26}) balance lattice points and points of the
+  process; Hall's theorem and an average over translations give the matching. The repository removed the record on 18~December 2026 and names no mathematical reason. Two readers of
+  this project checked the proof independently, in a copy that lacks about one page of standard estimates, which they supplied.
 \end{itemize}
 
 \section{Our progress}
-Let $\Lambda=\sqrt\pi\,\Z^2\subset\C$; the constants $C,c>0$ are absolute.
+The matchings of the lattice with $\mathcal Z$ and with $\mathcal G$ were first constructed in \cite{He26}. The proofs in this section were found later and are different: the flows are
+integer-valued, and Hall's theorem is not used. Let $\Lambda=\sqrt\pi\,\Z^2\subset\C$; the constants $C,c>0$ are absolute.
 
 \smallskip\noindent\textbf{Theorem.} \emph{There is a random field $(\xi_\lambda)_{\lambda\in\Lambda}$, invariant in law under the shifts of $\Lambda$, such that almost surely
 $\lambda\mapsto\lambda+\xi_\lambda$ is a bijection of $\Lambda$ onto the zero set $\mathcal Z$ of a Gaussian entire function, and $\P\{|\xi_\lambda|>R\}\le Ce^{-cR^4}$ for all $R\ge0$.}
@@ -146,8 +149,8 @@ $|\xi_\lambda|\le14\,\mathcal R(\lambda)$.
 \smallskip\noindent The same field has exponentially decaying correlations; this and more details of the proof are on the sheet N073. The field is a function of independent labels, one for each lattice point, and not of $\mathcal Z$ alone.
 
 \smallskip\noindent\emph{Credit.} The function $\sigma$ appears as the deterministic counterpart of $F$ in Sodin's survey \cite[end of Section~2]{So05}. The estimates by Cauchy's and Jensen's inequalities are taken from the work of Sodin, Tsirelson, Nazarov and Volberg
-\cite{ST06,ST05,NSV07}. Adaptive scales, defined by a supremum, are used in \cite{ST06,ESY26}; in \cite{ESY26} there is also an adaptive partition into cubes, each of which is crossed by at most as many displacements as it has lattice points. The increments of $\arg F$ along curves are the main tool of \cite{NSV08}. The removed manuscript mentioned in Section~\ref{sec:prev} claimed the matching (without a statement on correlations); there, too, the flux out of each cell of an adaptive partition is at most half the number of its lattice points, but the fluxes are real-valued and the matching comes from Hall's theorem. Our proof is
-independent of it.
+\cite{ST06,ST05,NSV07}. Adaptive scales, defined by a supremum, are used in \cite{ST06,ESY26}; in \cite{ESY26} there is also an adaptive partition into cubes, each of which is crossed by at most as many displacements as it has lattice points. The increments of $\arg F$ along curves are the main tool of \cite{NSV08}. In \cite{He26}, too, the flux out of each cell of an adaptive partition is at most half the number of its lattice points, but the fluxes are real-valued and the matching comes from Hall's theorem; there is no
+statement on correlations.
 
 \smallskip\noindent\textbf{Theorem (Ginibre process).} \emph{There is a random field $(\xi_\lambda)_{\lambda\in\Lambda}$ such that almost surely $\lambda\mapsto\lambda+\xi_\lambda$ is a
 bijection of $\Lambda$ onto the Ginibre process $\mathcal G$, the law of $(\mathcal G,\xi)$ is invariant under the shifts of $\Lambda$, and $\P\{|\xi_\lambda|>R\}\le Ce^{-cR^4}$ for all $R\ge0$.}
@@ -175,20 +178,24 @@ $\ell^2|\Delta\psi|\le A$. Then there are a field $(\xi_\lambda)$ as in the last
 Steps (2)--(4) of the outline use no other property of the process. A general criterion for matchings that are a function of the process was announced in \cite{PT26}.
 
 \smallskip\noindent\emph{Credit for $\mathcal G$.} Sharp inequalities of the kind (1) for $N$ points are due to Berman \cite[Theorem~1.2, Corollary~1.3]{Ber19}; Kostlan's theorem is in \cite{Kos92} (see \cite[Theorem~4.7.3]{HKPV}); for a point $x$ of the process (reduced
-Palm measures) the convergence of sums of the kind (2) is due to Osada \cite{Osa12}, and fields of this kind are used in \cite{HL26}. The removed manuscript claimed the matching for $\mathcal G$, too. So we claim no priority for the statement; we know of no other available proof. Apart from that manuscript, and from the
-announcement \cite{PT26}, which we could not compare with our results, both theorems are new as far as we can tell.
+Palm measures) the convergence of sums of the kind (2) is due to Osada \cite{Osa12}, and fields of this kind are used in \cite{HL26}. The theorem on other processes is not stated in \cite{He26}, but the method there gives its
+matching (and hence the transportation): the proof of Proposition~4.1 of \cite{He26} uses its estimates for smooth linear statistics only for bounded families of test functions, and there they follow from the
+hypothesis above. We could not compare the announcement \cite{PT26} with these results. As far as we can tell, the constructions with integer-valued flows are new; the existence of the matchings is not.
 
-\smallskip\noindent\emph{Not known:} whether there is a matching or a transportation with these tails that is a function of the point set alone, for $\mathcal Z$ and for $\mathcal G$ (compare the announcement \cite{PT26}).
+\smallskip\noindent\emph{Not known:} whether there is a matching or a transportation with these tails that is a translation-equivariant function of the point set alone, for $\mathcal Z$ and for $\mathcal G$ (compare the announcement \cite{PT26}).
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \smallskip\noindent Audit records: \texttt{targets/weakly-correlated-lattice/AUDIT.md} (Theorem~1(a), (b)) for $\mathcal Z$ and
-\texttt{targets/ginibre-lattice-matching/AUDIT.md} for $\mathcal G$.
+\texttt{targets/ginibre-lattice-matching/AUDIT.md} for $\mathcal G$. The two checks of the proof in \cite{He26}: \texttt{catalog/recheck/sweep3\_A.md} (Section~1.1) and
+\texttt{catalog/recheck/deep\_check\_N063\_B.md}.
 
 \begin{thebibliography}{99}
 \bibitem{Ber19} R.~J.~Berman, \emph{Sharp deviation inequalities for the 2D Coulomb gas and quantum Hall states, I}, arXiv:1906.08529 (2019).
 \bibitem{BDGZ} R.~Butez, S.~Dallaporta and D.~Garc\'{\i}a-Zelada, \emph{On the Wasserstein distance between a hyperuniform point process and its mean},
 arXiv:2404.09549v4 (2026).
+\bibitem{He26} Z.~He, \emph{Signed flux and invariant matchings at the scale of holes}, unrefereed manuscript, version~1.0, 15~December 2026;
+DOI 10.5281/zenodo.25225186 (record removed by the repository on 18~December 2026).
 \bibitem{HKPV} J.~B.~Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, University Lecture
 Series \textbf{51}, Amer.\ Math.\ Soc., Providence, RI, 2009; DOI 10.1090/ulect/051.
 \bibitem{HL26} M.~Huesmann and T.~Lebl\'e, \emph{The link between hyperuniformity, Coulomb energy and Wasserstein distance to Lebesgue for two-dimensional point

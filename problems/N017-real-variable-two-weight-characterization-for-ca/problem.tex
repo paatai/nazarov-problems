@@ -42,7 +42,7 @@ transforms with arbitrary measures.\\
 $|k(x,y)|\ge c|x-y|^{-n}$ by tests on polynomials of degree at most $n$ times indicators of cubes, without an $A_2$ condition; (b) for $n=1$ and every such kernel by the two tests on
 indicators of intervals alone; (c) for doubling measures and every smooth kernel that is elliptic in the sense of Stein by $A_2$ and tests on indicators of cubes. \emph{Unconditional:} in (a) and (b) the
 one-tailed $A_2$ conditions follow from the tests; the reductions to indicators in (b) and (c); if a homogeneous kernel vanishes in some direction (for example one Riesz transform), then $A_2$ is not necessary;
-and for general smooth kernels all tests together do not suffice without $A_2$.
+and for degenerate smooth kernels all tests together do not suffice in general without $A_2$.
 
 \fussy
 \section{Statement}
@@ -143,8 +143,8 @@ with densities bounded on bounded sets such that $N<\infty$, but $A_2=\mathcal A
 $\sigma,w$ with densities bounded on bounded sets, such that $\mathcal B_d<\infty$ for every $d$ (hence $\mathcal T<\infty$), but $N=\infty$. In this example $\mathcal A=\infty$.
 \end{itemize}
 \end{theorem}
-\noindent By (iii) and (iv), for a general kernel and arbitrary measures neither ``$A_2$ and tests'' nor ``tests'' can be a characterization. So for arbitrary measures the question should be asked for
-non-degenerate kernels.
+\noindent The kernels in (iii) and (iv) are degenerate. So for degenerate kernels and arbitrary measures neither ``$A_2$ and tests'' nor ``tests'' is a characterization in general, whereas for non-degenerate
+kernels the tests alone are one, conditional on (H), by Theorem~\ref{t:cond}(a), (b).
 
 \smallskip
 \noindent\emph{Proofs in brief.} \emph{Preliminaries.} Let $M(Q)=(w\times\sigma)\{(x,y)\in Q\times Q:x\ne y\}$. Then (1) $M(Q)\le C\mathcal A^2\ell(Q)^{2n}$. To see this, sort the pairs $x\ne y$ by the smallest
@@ -189,8 +189,8 @@ in $L^2$, so the tests are bounded; the roles of $x$ and $y$ can be exchanged, s
 \smallskip
 \noindent\emph{Credits and novelty.} (H), and with it the main difficulty, is due to Li, Shen, Volberg and Wick; the argument for (ii) is theirs for the Hilbert transform \cite[Section~10]{LSVW}. Part (c) is the theorem announced in \cite{AST23}; it is not known without (H),
 see \cite{AST24}. For doubling measures the passage from polynomials to indicators and the necessity of $A_2$ for Stein elliptic kernels were known (Sawyer \cite[Theorem~3]{S19}; \cite[Lemma~10 of arXiv version~4]{AST23}), and (c) for the vector of Riesz transforms is due to
-Lacey and Wick \cite{LW}. Part (b) was known for the Hilbert transform (Sawyer and Wick, see \cite[Corollary~4]{S26}) and, with the $A_2$ conditions as a hypothesis, for gradient elliptic kernels \cite[Theorem~5]{SSU}; for the remaining elliptic kernels Sawyer, Shen and Uriarte-Tuero wrote in the introduction of \cite{SSU} that without gradient ellipticity ``either the $T1$ theorem fails, or its proof requires a completely new idea''.
-That global tests on indicators imply the one-tailed $A_2$ conditions is Lemma~2.1 of \cite{Hy} for the Hilbert transform. That the local tests imply an $A_2$ condition is Lemma~3 of \cite{S26} for the Hilbert transform (for adjacent intervals), and that they imply the one-tailed conditions is Lemma~2.1 of \cite{LSVW} for the vector of Riesz transforms in every dimension. For other non-degenerate kernels, in particular for vector-valued kernels whose direction turns, the second claim of (i) is new as far as we can tell. For the necessity of $A_2$ in the presence of common point masses, for vectors of kernels that are elliptic in every direction, see \cite{SSU16}. That $A_2$ is not necessary for one Riesz transform was noted, with measures on a line, in \cite[Remark~1]{SSU14}. The rest, in particular (a), (b), (iv) and
+Lacey and Wick \cite{LW}. Part (b) was known for the Hilbert transform (Sawyer and Wick, see \cite[Corollary~4]{S26}) and, with the $A_2$ conditions as a hypothesis, for gradient elliptic kernels \cite[Theorem~5]{SSU}. Versions 3--7 of \cite{S26} (March and April 2023) state the latter result with the $A_2$ condition for adjacent intervals only (Theorem~11 or~12 there), but this extension is not in the later versions. For the remaining elliptic kernels Sawyer, Shen and Uriarte-Tuero wrote in the introduction of \cite{SSU} that without gradient ellipticity ``either the $T1$ theorem fails, or its proof requires a completely new idea''.
+That global tests on indicators imply the one-tailed $A_2$ conditions is Lemma~2.1 of \cite{Hy} for the Hilbert transform; that tests with output in the tripled cube imply an $A_2$ condition for separated cubes, for arbitrary measures and kernels on $\R^n$ that are elliptic in the sense of Stein, is contained in \cite[Theorem~1(1)]{SW}. The first claim of (i) is a routine extension. That the local tests imply an $A_2$ condition for adjacent intervals is Lemma~3 of \cite{S26} for the Hilbert transform; its proof uses only the size and the constant sign of the kernel on each side of the diagonal, so it holds for every real-valued non-degenerate kernel on the line. That the local tests imply the one-tailed conditions is Lemma~2.1 of \cite{LSVW} for the vector of Riesz transforms in every dimension. So the second claim of (i) is new, as far as we can tell, only for vector-valued kernels whose direction turns. For the necessity of $A_2$ in the presence of common point masses, for vectors of kernels that are elliptic in every direction, see \cite{SSU16}. That $A_2$ is not necessary for one Riesz transform was noted, with measures on a line, in \cite[Remark~1]{SSU14}. The rest, in particular (a), (b) for kernels that are not gradient elliptic, (iv) and
 the conditional proof of (c), is new as far as we can tell.
 
 \smallskip
@@ -222,6 +222,6 @@ analogue of the Cotlar--Sadosky criterion for other operators. Theorem~\ref{t:co
 \bibitem{SSU16} E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{A two weight theorem for $\alpha$-fractional singular integrals with an energy side condition, quasicube testing and common point masses}, preprint (2016), arXiv:1505.07816v3.
 \bibitem{AST25} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal.\ Math.\ \textbf{156} (2025), 27--33; DOI 10.1007/s11854-025-0373-4; arXiv:2301.10046.
 \bibitem{AST26} M.~Alexis, J.~L. Luna-Garcia, E.~Sawyer and I.~Uriarte-Tuero, \emph{The scalar $T1$ theorem for pairs of doubling measures fails for Riesz transforms when $p$ not $2$}, J. Lond.\ Math.\ Soc.\ (2) \textbf{113} (2026), no.~1, e70385; DOI 10.1112/jlms.70385; arXiv:2308.15739.
-\bibitem{SW} E.~T. Sawyer and B.~D. Wick, \emph{Two weight $L^p$ inequalities for $\lambda$ fractional vector Riesz transforms and doubling measures}, J. Geom.\ Anal.\ \textbf{35} (2025), 44.
+\bibitem{SW} E.~T. Sawyer and B.~D. Wick, \emph{Two weight $L^p$ inequalities for $\lambda$ fractional vector Riesz transforms and doubling measures}, J. Geom.\ Anal.\ \textbf{35} (2025), 44; arXiv:2211.01920 (theorem number as there).
 \end{thebibliography}
 \end{document}

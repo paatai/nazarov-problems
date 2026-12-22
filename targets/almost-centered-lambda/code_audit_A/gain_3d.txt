@@ -1,33 +1,3 @@
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:15: RuntimeWarning: overflow encountered in power
-  return np.where(t < 1, np.minimum(t, 1)**e1/e1, 1/e1+(np.maximum(t, 1)**e2-1)/e2)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:17: RuntimeWarning: invalid value encountered in subtract
-  d = np.maximum(d, 1e-7*r); lo, hi = np.abs(d-r), d+r; D = [s.J(k, hi)-s.J(k, lo) for k in (1, 2, 3)]
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: overflow encountered in multiply
-  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: divide by zero encountered in divide
-  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: overflow encountered in divide
-  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: invalid value encountered in multiply
-  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: invalid value encountered in add
-  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: overflow encountered in power
-  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: invalid value encountered in subtract
-  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:46: RuntimeWarning: overflow encountered in exp
-  h = c*lam; P = Pw(1-h, 1+h); L = 6/h; X = np.exp(np.concatenate([np.linspace(-L, -6, 60), np.linspace(-5.9, 5.9, 240), np.linspace(6, L, 60)])); u = np.log(X)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:46: RuntimeWarning: divide by zero encountered in log
-  h = c*lam; P = Pw(1-h, 1+h); L = 6/h; X = np.exp(np.concatenate([np.linspace(-L, -6, 60), np.linspace(-5.9, 5.9, 240), np.linspace(6, L, 60)])); u = np.log(X)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:24: RuntimeWarning: invalid value encountered in subtract
-  r = q*np.maximum(x, SC(x)); v = avg(np.maximum(x-lam*r, 0), r)/fx; i = v > out; out = np.where(i, v, out); best = np.where(i, q, best)
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:24: RuntimeWarning: overflow encountered in multiply
-  r = q*np.maximum(x, SC(x)); v = avg(np.maximum(x-lam*r, 0), r)/fx; i = v > out; out = np.where(i, v, out); best = np.where(i, q, best)
-/home/ubuntu/.local/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:1541: RuntimeWarning: invalid value encountered in subtract
-  a = op(a[slice1], a[slice2])
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:39: RuntimeWarning: invalid value encountered in multiply
-  X = np.logspace(-2, 6, 1600); P = Pw(0., 1.); u = np.log(X); tr = lambda y: np.sum((y[1:]+y[:-1])/2*np.diff(u))
 check: A_3 of 1/|x| at distance 5 (harmonic): 0.200000000000   f=1: 1.000000000000
 
 (1) f=(1+|x|^2)^(-alpha/2): sup_x(M f/f-1)/lambda^2, |x| and r/(1+|x|^2)^(1/2) there; at |x|=1e4; theory for |x|^(-alpha): 5 alpha/(2(1-alpha))
@@ -48,18 +18,18 @@ alpha=0.9 lambda=0.01:   21.405 at |x|=10000.00, r/<x>=0.4482;  |x|=1e4: 21.405;
 alpha=0.9 lambda=0.003:   22.389 at |x|=10000.00, r/<x>=0.1500;  |x|=1e4: 22.389;  theory 22.500
 
 (2) the old test function min(1,1/|x|), p=6: (||M f||^p/||f||^p-1)/lambda  (the first order does not vanish)
-lambda=0.1: 0.9932
+lambda=0.1: 0.9933
 lambda=0.03: 0.8527
 lambda=0.01: 0.8020
 lambda=0.003: 0.7761
 lambda=0.001: 0.7642
 
-(3) endpoint p=3: f=|x|^(-1) exp(-h|log|x||), h=c lambda: (||M f||_3^3/||f||_3^3-1)/lambda;  upper bound of Proposition 3: ((1+lambda)^3)^3-1 over lambda -> 9
-lambda=0.1: c=0.25: inf  c=0.5: 3.332  c=1.0: 3.234  c=2.0: 2.942  c=4.0: 2.524
-lambda=0.03: c=0.25: nan  c=0.5: inf  c=1.0: inf  c=2.0: 2.986  c=4.0: 2.890
-lambda=0.01: c=0.25: nan  c=0.5: nan  c=1.0: inf  c=2.0: inf  c=4.0: 3.008
-lambda=0.003: c=0.25: nan  c=0.5: nan  c=1.0: nan  c=2.0: nan  c=4.0: inf
+(3) endpoint p=3: f=|x|^(-1) exp(-h|log|x||), h=c lambda: (||M f||_3^3/||f||_3^3-1)/lambda, and the pointwise gains/lambda for |x|->0 and |x|->infinity
+lambda=0.1: c=0.25: 3.36 (0.95, 1.09)  c=0.5: 3.33 (0.89, 1.16)  c=1.0: 3.24 (0.77, 1.32)  c=2.0: 2.94 (0.57, 1.69)  c=4.0: 2.52 (0.29, 2.68)  c=8.0: 2.20 (0.06, 6.33)
+lambda=0.03: c=0.25: 3.10 (0.96, 1.05)  c=0.5: 3.09 (0.92, 1.09)  c=1.0: 3.07 (0.83, 1.19)  c=2.0: 2.98 (0.67, 1.39)  c=4.0: 2.89 (0.44, 1.85)  c=8.0: 2.98 (0.22, 2.96)
+lambda=0.01: c=0.25: 3.02 (0.96, 1.04)  c=0.5: 3.02 (0.92, 1.08)  c=1.0: 3.01 (0.84, 1.15)  c=2.0: 2.99 (0.70, 1.32)  c=4.0: 3.02 (0.48, 1.65)  c=8.0: 3.38 (0.27, 2.38)
+lambda=0.003: c=0.25: 3.01 (0.96, 1.04)  c=0.5: 3.01 (0.93, 1.07)  c=1.0: 3.01 (0.86, 1.15)  c=2.0: 3.00 (0.71, 1.29)  c=4.0: 3.07 (0.49, 1.59)  c=8.0: 3.54 (0.28, 2.19)
 
-real	2m15.943s
-user	0m8.838s
-sys	0m7.098s
+real	1m18.157s
+user	0m8.466s
+sys	0m7.179s

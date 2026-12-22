@@ -9,3 +9,23 @@ Part 2.  The Newton iteration: varphi^{j+1} = varphi^j + V_1', V_1 with poles on
          Printed: max |splitting of the connection sigma| for sigma = + and -, before and after each step.
          Finally the body: R from (3.1), chords from the geometry (root finding), for K and its rotation by varpi.
 
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/barker-larman-analytic/code_A/iteration.py", line 146, in <module>
+    for a in ((4, 1, .4, .4), (6, 1, .4, .4), (8, 3, .3, .35), (4, 1, .35, .4), (10, 3, .35, .4), (12, 3, .4, .4)): part2(*a)
+                                                                                                                    ^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/barker-larman-analytic/code_A/iteration.py", line 109, in part2
+    E = {sg: P.splitting(sg, M) for sg in (1, -1)}
+             ^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/barker-larman-analytic/code_A/iteration.py", line 59, in splitting
+    v, vm = s.unstable(sg, t1); f1 = v - (s.per - y)
+            ^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/barker-larman-analytic/code_A/iteration.py", line 50, in unstable
+    for i in range(n): vm, v = v, v - s.gam(sg, s.Gam(sg, vm - v) + s.phi(-v))
+                                                                    ^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/barker-larman-analytic/code_A/iteration.py", line 37, in phi
+    return r + s.V1(u, s.om, s.c, 1) if len(s.c) else r
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/barker-larman-analytic/code_A/iteration.py", line 32, in V1
+    r = r + (w * (S ** 4 / np.tan(a) if der == 0 else k * S ** 3 * (4 * C / np.tan(a) - S / np.sin(a) ** 2))).sum(-1)
+                                                                                            ^^^^^^^^^
+KeyboardInterrupt

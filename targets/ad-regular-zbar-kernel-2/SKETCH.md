@@ -38,3 +38,15 @@ This kills Idea 2 (rows of beads with bounded densities) and all constructions o
 Cantor type sets with cells E_w. If the net force int_{E_w} int_{E minus E_w} K(x-y) dmu dmu vanishes for EVERY cell, then the truncations T_n 1 are bounded, because the outer field has mean zero and bounded oscillation on each cell.
 Unknowns per cell: positions and masses of the children. Equations per cell: zero net force on the children. Three equal masses in an equilateral triangle are an exact equilibrium for K, and with free masses the linearised system is square.
 So one can try to correct the self-similar set cell by cell (fixed point in l^infinity over the tree).
+
+## 01:45 PT: status of Idea 4 and the plan
+Hierarchical equilibria (Idea 4): the outer field a z + b conj z of a cell satisfies an exact relation: H_w = a_w - 2 b_w (a_w J_w + b_w I_w) (I, J = second moments of the cell) is a bounded martingale down the tree (it is the mean of h, the density of dbar(uC^2)+(1/3)d(C^3)).
+A bounded martingale converges, so far down the tree h must be constant: all children must feel the same H. This is 4N-4 real equations for 3N-3 unknowns per cell. Numerically the ternary tree works for 3 levels and breaks down afterwards.
+So both directions lead to the same object: AD-regular reflectionless measures with CONSTANT h that are not lines. If there are none, the answer to N053 is "no".
+
+Mirror lemma (proved, two lines): if T_K is bounded on L^2(mu), then the Cauchy transform is bounded from L^2(mu|H) to L^2(mu|H^c) for every half-plane H, uniformly in H, since K(w) = e^{-2 i beta}/w + O((dist(z,L)+dist(xi,L))/|w|^2) for z, xi on different sides of the line L of direction beta.
+
+PLAN: prove
+(T1) compact AD-regular reflectionless measures (rings), family;
+(T2) the conservation law and h in L^infty; h = theta^2 e^{-4 i alpha} on rectifiable parts; mean value h = D^2 for rows;
+(T3) if T_K is bounded and mu is not uniformly rectifiable, then some blow-up limit of mu is reflectionless, not a line, and has constant h; consequently no set of Huovinen type is an example.

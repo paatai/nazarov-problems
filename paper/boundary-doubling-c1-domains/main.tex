@@ -9,6 +9,7 @@
 \newtheorem{quoted}{Theorem}
 \renewcommand{\thequoted}{\Alph{quoted}}
 \newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
 \theoremstyle{definition}
 \newtheorem{definition}[lemma]{Definition}
 \theoremstyle{remark}
@@ -81,7 +82,7 @@ Let $d\ge3$ and $\eps>0$. There are a function $f\in C^1(\R^{d-1})$ with $f(0)=0
 Moreover, $\sup_{\Omega_f\cap B_r}|h|=O(r^K)$ as $r\to0$ for every $K$. If $d=3$, then $f$ can be chosen in $C^\infty(\R^2\setminus\{0\})$ and equal to $0$ for $|y'|\ge\frac12$.
 \end{theorem}
 
-So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant, for the quasiconvex Lipschitz domains of \cite{ZZ} and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. Gallegos \cite[Further questions]{Ga} asked whether this is possible in Lipschitz domains. In the plane the doubling index is bounded for every Lipschitz domain. Indeed, a conformal map onto a half-disc extends to a quasiconformal map and carries $h$ to a harmonic function that vanishes on the diameter and can be reflected; compare \cite{Vi}.
+So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant, for the quasiconvex Lipschitz domains of \cite{ZZ} and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. Gallegos \cite[Further questions]{Ga} asked whether this is possible in Lipschitz domains. In the plane the doubling index is bounded for every Lipschitz domain, by a conformal map and reflection; compare \cite{Vi}. In Section~\ref{s:plane} we give a proof, and for Lipschitz constants at most $1$ a bound in terms of the doubling index at large scales. By Theorem~\ref{thm:main} there is no such bound for $d\ge3$.
 
 The next results show that the Dini condition, which is known to be sufficient, is not necessary. In this part $\Omega\subset\R^d$, $d\ge2$, is a domain with
 \begin{equation}\label{eq:omega}
@@ -129,7 +130,7 @@ In the plane, or for rotationally symmetric domains and one Fourier mode, the de
 For Theorems~\ref{thm:dich} and~\ref{thm:bdd} we show that the doubling index cannot pass the value that corresponds to the degree $k+\frac12$, $k\in\Z$, at scales where the boundary deviates from a plane by less than a small fraction of the wavelength $r/k$. The estimate is uniform in $k$.
 
 \subsection{Open questions}
-What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. How large can the set of boundary points with unbounded doubling index be in a $C^1$ domain? For $d\ge4$ it can have dimension $d-3$ (Remark~\ref{rem:set}). For $d=2$, is there a bound for $\sup_{r<1/16}N_h(x_0,r)$ that depends only on the Lipschitz constant and on the doubling index at the scale $1$?
+What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. How large can the set of boundary points with unbounded doubling index be in a $C^1$ domain? For $d\ge4$ it can have dimension $d-3$ (Remark~\ref{rem:set}).
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -570,6 +571,52 @@ By \eqref{eq:cond} there is $r_1\in(0,\rho_0]$, depending only on $d,L,\omega$ a
 
 If $\omega(r)\le\frac{c'}{\log(1/r)}$ for small $r$ with $C_*c'<1$, then $\int_r^1\omega(t)\frac{dt}t\le K+c'\log\log\frac1r$, so $\omega(r)\exp(C_*\int_r^1\omega\frac{dt}t)\le c'e^{C_*K}(\log\frac1r)^{C_*c'-1}\to0$. If $N_h(p,\cdot)\le S$, then $H_h(p,2^{-j}r)\ge e^{-jS}H_h(p,r)$, so $h$ vanishes to finite order at $p$. This proves Corollary~\ref{cor:log}. \qed
 
+\section{The plane}\label{s:plane}
+
+\begin{proposition}\label{prop:plane}
+Let $d=2$, let $\Omega\cap B_1=\{y\in B_1:y_2>f(y_1)\}$ with $f(0)=0$ and $\Lip f\le L$, and let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B_1$. For $E\subset B_1$ let $m(E)=\sup_{E\cap\Omega}|h|$.
+\begin{enumerate}
+\item[(a)] There are $C_L<\infty$ and $c_L\in(0,\frac1{64})$ depending only on $L$ such that for $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le c_L$
+\[
+N_h(p,r)\le C_L\Bigl(1+\log\frac{m(B(p,1/9))}{m(B(p,c_L))}\Bigr).
+\]
+In particular, $\sup\{N_h(p,r):p\in\partial\Omega\cap B_{1/4},\,0<r<\frac1{16}\}<\infty$.
+\item[(b)] Let $L\le1$ and let $M$ be the supremum of $N_h(p,r)$ over $p\in\partial\Omega\cap B_{1/4}$ and $\frac1{64}\le r<\frac1{16}$. Then $N_h(p,r)\le C(1+M)$ for all $p\in\partial\Omega\cap B_{1/4}$ and $0<r<\frac1{16}$, with an absolute constant $C$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$C\ge1$ and $c>0$ denote constants that depend only on $L$ and may change from line to line. We extend $h$ by $0$ to $B_1\setminus\Omega$. As $h^2$ is subharmonic in $B_1$,
+\begin{equation}\label{eq:pl1}
+m(B(q,\rho))^2\le\frac{H_h(q,\rho')}{\pi(\rho'-\rho)^2}\quad(\rho<\rho',\ B(q,\rho')\subset B_1),\qquad H_h(q,\rho)\le\pi\rho^2\,m(B(q,\rho))^2 .
+\end{equation}
+
+\emph{Conformal maps.} Let $a=\frac1{100(L+1)}$. For $q\in\partial\Omega\cap B_{1/3}$ let
+\[
+U_q=\{y:|y_1-q_1|<a,\ f(y_1)<y_2<q_2+2(L+1)a\}.
+\]
+Then $B(q,a)\cap\Omega\subset U_q\subset B(q,\frac1{20})\cap\Omega$. Let $\phi_q$ be the conformal map of $U_q$ onto the half-disc $D^+=\{|z|<1,\operatorname{Im}z>0\}$ whose boundary values map $q$ to $0$ and the end points of the lower arc $\{y_2=f(y_1)\}$ of $\partial U_q$ to $\pm1$. The boundaries of $a^{-1}(U_q-q)$ are chord-arc curves with constants depending only on $L$. So $\phi_q$ extends to a quasiconformal homeomorphism of the plane whose dilatation is bounded in terms of $L$ \cite[Chapter~IV]{Ah}. Since the images of three points are prescribed, these maps are quasisymmetric, after scaling by $a$, with constants depending only on $L$. We use this in two ways. First, for $0<r\le a$ there is $t=t(q,r)>0$ with
+\begin{equation}\label{eq:pl2}
+\phi_q(B(q,2r)\cap U_q)\subset\{|z|<t\},\qquad\phi_q(B(q,\tfrac r2)\cap U_q)\supset\{|z|<ct\}\cap D^+,
+\end{equation}
+and $t(q,r)\to0$ as $r\to0$, with a rate depending only on $L$. Second, the disc $\Delta_q=B(q+(L+1)a\,e_2,\frac a2)\subset U_q$ is mapped onto a set that contains a disc of radius $c$.
+
+The function $g_q=h\circ\phi_q^{-1}$ is harmonic in $D^+$ and vanishes on $(-1,1)$. We extend it by odd reflection to a harmonic function in the unit disc. Then $I_q(t)=\int_{|z|<t}g_q^2$, $0<t<1$, is a power series in $t$ with nonnegative coefficients, so $\log I_q$ is a convex function of $\log t$.
+
+\emph{Proof of \textup{(a)}.} Choose $c_4\le\min(\frac a2,\frac1{64})$ depending only on $L$ with $t(p,r)\le\frac18$ for $r\le c_4$. Let $0<r\le c_4$, $t=t(p,r)$ and $g=g_p$. By \eqref{eq:pl1}, \eqref{eq:pl2} and the corresponding inequalities for $g$, $H_h(p,2r)\le Cr^2\sup_{|z|<t}|g|^2\le Cr^2t^{-2}I_p(2t)$ and $H_h(p,r)\ge cr^2m(B(p,\frac r2))^2\ge cr^2\sup_{|z|<ct}|g|^2\ge cr^2t^{-2}I_p(ct)$. By the convexity of $\log I_p$,
+\[
+N_h(p,r)\le C+\log\frac{I_p(2t)}{I_p(ct)}\le C+C\log\frac{I_p(\frac12)}{I_p(\frac14)} .
+\]
+Moreover $I_p(\frac12)\le C\,m(U_p)^2\le C\,m(B(p,\frac19))^2$ and $I_p(\frac14)\ge c\sup_{|z|<1/8}|g|^2\ge c\,m(B(p,c_L))^2$ for a suitable $c_L\le\frac{c_4}2$. This is the inequality in (a). The function $p\mapsto m(B(p,c_L))$ is continuous and positive on the compact set $\overline{\partial\Omega\cap B_{1/4}}$, and $N_h$ is bounded on the product of this set and $[c_L,\frac1{16}]$. This proves (a).
+
+\emph{Proof of \textup{(b)}.} Now $L\le1$, and we may take $c_L$ and all other constants independent of $L$. We claim that with an absolute $\alpha\in(0,1)$, for all $p\in\partial\Omega\cap B_{1/4}$,
+\begin{equation}\label{eq:pl3}
+m(B(p,\tfrac1{64}))\le C\,m(B(p,c_L))^\alpha\,m(B(p,\tfrac19))^{1-\alpha}.
+\end{equation}
+Let $m(B(p,\frac19))=1$ and $\epsilon=m(B(p,c_L))$, and let $c_3>0$ be small. The set $B(p,c_L)\cap\Omega$ contains a disc of radius $c$. Every point $y\in\Omega\cap B(p,\frac1{64})$ with $\operatorname{dist}(y,\partial\Omega)\ge c_3$, and also the centre of $\Delta_q$ for $q\in\partial\Omega\cap B(p,\frac1{50})$, can be joined with this disc by a chain of discs whose doubles lie in $\Omega\cap B(p,\frac1{10})$ and whose number and radii are bounded in terms of $c_3$: go up to the height $p_2+\frac1{16}$, then horizontally, then down; the horizontal part is far from $\partial\Omega$, because $f\le p_2+\frac1{50}$ for $|y_1-p_1|\le\frac1{50}$. By the three circles theorem for harmonic functions $|h|\le C\epsilon^{\alpha'}$ at these points and in the discs $\frac12\Delta_q$, with constants depending only on $c_3$. If $y\in\Omega\cap B(p,\frac1{64})$ and $\operatorname{dist}(y,\partial\Omega)<c_3$, let $q=(y_1,f(y_1))$. Then $|y-q|\le2c_3$. The function $g_q$ is bounded by $1$, and by $C\epsilon^{\alpha'}$ on a disc of radius $c$ in $D^+$. By the three circles theorem $|g_q|\le C\epsilon^\alpha$ for $|z|\le\frac12$. If $c_3$ is a small absolute constant, then $|\phi_q(y)|\le\frac12$ by \eqref{eq:pl2}. This proves \eqref{eq:pl3}.
+
+By \eqref{eq:pl1} and the definition of $M$, $m(B(p,\frac19))^2\le CH_h(p,\frac18)\le Ce^{3M}H_h(p,\frac1{64})\le Ce^{3M}m(B(p,\frac1{64}))^2$. With \eqref{eq:pl3} we get $\log\frac{m(B(p,1/9))}{m(B(p,c_L))}\le C(1+M)$. By (a) this proves (b) for $r\le c_L$. For $c_L\le r<\frac1{64}$ we use $N_h(p,r)\le\log\frac{H_h(p,1/32)}{H_h(p,c_L)}$ and $H_h(p,c_L)\ge c\,m(B(p,\frac{c_L}2))^2$; the estimate \eqref{eq:pl3} holds with $\frac{c_L}2$ in place of $c_L$ as well.
+\end{proof}
+
 \section{Remarks}
 
 \begin{remark}\label{rem:W}
@@ -603,6 +650,8 @@ By the maximum principle the closure of every nodal domain of the function $h$ c
 \bibitem{AE} V.~Adolfsson and L.~Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm.\ Pure Appl.\ Math.\ \textbf{50} (1997), no.~10, 935--969.
 
 \bibitem{AEK} V.~Adolfsson, L.~Escauriaza and C.~Kenig, \emph{Convex domains and unique continuation at the boundary}, Rev.\ Mat.\ Iberoam.\ \textbf{11} (1995), no.~3, 513--525.
+
+\bibitem{Ah} L.~V.~Ahlfors, \emph{Lectures on quasiconformal mappings}, 2nd ed., University Lecture Series \textbf{38}, American Mathematical Society, Providence, RI, 2006.
 
 \bibitem{BG} A.~Banerjee and N.~Garofalo, \emph{Quantitative uniqueness for elliptic equations at the boundary of $C^{1,\mathrm{Dini}}$ domains}, J.\ Differential Equations \textbf{261} (2016), no.~12, 6718--6757.
 

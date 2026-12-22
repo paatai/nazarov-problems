@@ -17,16 +17,21 @@ B = gr.zeta_nodes(n); c0 = V[-1]; z0 = c0@np.asarray(B.reshape(n, -1), float); i
 Ua, Sa, Va = np.linalg.svd(np.vstack([L, nf*fac]), full_matrices=False); Li = lambda b: Va.T@((Ua.T@b)/Sa)
 q = lambda a: np.format_float_scientific(a, precision=24)
 C = __import__('rev3')._C
-def run(c, xs, ts):
-    Z = C@np.tensordot(np.asarray(c, LD), B, axes=(0, 0)); s = [str(len(r['H1']))] + [q(a) for a in r['H1']] + [q(gr.y0), str(len(gr.hl)), str(Z.shape[0] - 1)] + [q(a) for a in gr.ub] + [q(a) for a in Z.ravel()] + [str(len(xs))] + [q(a) for a in xs] + [q(a) for a in ts]
-    out = subprocess.run(['nice', '-n', '10', '/tmp/work/n109_quad'], input=' '.join(s), capture_output=True, text=True).stdout.split('\n'); return [[mpf(a) for a in l.split()] for l in out if l.strip()]
-c = np.asarray(c0, LD); ts = [m[1] for m in M1]
+def call(which, c, xs, ts):
+    Z = C@np.tensordot(np.asarray(c, LD), B, axes=(0, 0)); s = [str(which), str(len(r['H1']))] + [q(a) for a in r['H1']] + [q(gr.y0), str(len(gr.hl)), str(Z.shape[0] - 1)] + [q(a) for a in gr.ub] + [q(a) for a in Z.ravel()] + [str(len(xs))] + [q(a) for a in xs] + [t if isinstance(t, str) else q(t) for t in ts]
+    out = subprocess.run(['nice', '-n', '10', '/tmp/work/n109_quad'], input=' '.join(s), capture_output=True, text=True).stdout.split('\n'); return [l.split() for l in out if l.strip()]
+def ref(xs, ts, tag):
+    k = '/tmp/work/n109_ref_%s_%s_%d_%g_%s.pkl' % (pr.replace(':', '_'), amp, n, vmap, tag)
+    try: return pickle.load(open(k, 'rb'))
+    except Exception: o = call(1, c0, xs, ts); pickle.dump(o, open(k, 'wb')); return o
+def run(c, xs, rf): O = call(2, c, xs, [f[1] for f in rf]); return [[None, mpf(f[0]), None, mpf(o[0]), None, mpf(o[0]) - mpf(f[0])] for f, o in zip(rf, O)]
+c = np.asarray(c0, LD); ts = ref(xc, [m[1] for m in M1], 'col'); print('reference values M1 in 113 bits done [%.0fs]' % (time.time() - t0), flush=True)
 for it in range(nit + 1):
     O = run(c, xc, ts); R = np.array([float(o[5]) for o in O]); w = R*scale*mask
     print('Newton %d: max|M2-M1| = %.3e at the collocation directions   (weighted %.1e)   |correction so far|/|c| = %.1e   [%.0fs]' % (it, abs(R).max(), abs(w).max(), float(np.linalg.norm(np.asarray(c - c0, float))/np.linalg.norm(c0)), time.time() - t0), flush=True)
     if it == nit: break
     c = c - np.asarray(Li(np.concatenate([w, [float(np.sum(LD(1)*nf*c) - LD(size))*fac]])), LD)
 pickle.dump(dict(c=c, n=n, vmap=vmap, y0=y0, pr=pr, amp=amp, size=size, x0=r['x0']), open('/tmp/work/n109_pairq_%s_%d_%g.pkl' % (pr.replace(':', '_'), n, size), 'wb'))
-fs = (0.01, 0.05, 0.1, 0.17, 0.26, 0.36, 0.47, 0.58, 0.69, 0.79, 0.88, 0.95, 0.985, 0.999, 1.0); xt = [r['x0'] + (1 - r['x0'])*LD(f) for f in fs]; tt = [K1.tau(x) if f < 1 else LD(0) for x, f in zip(xt, fs)]; O = run(c, xt, tt); Oh = run(c/2, xt, tt)
+fs = (0.01, 0.05, 0.1, 0.17, 0.26, 0.36, 0.47, 0.58, 0.69, 0.79, 0.88, 0.95, 0.985, 0.999, 1.0); xt = [r['x0'] + (1 - r['x0'])*LD(f) for f in fs]; tt = [K1.tau(x) if f < 1 else LD(0) for x, f in zip(xt, fs)]; rt = ref(xt, tt, 'test'); O = run(c, xt, rt); Oh = run(c/2, xt, rt)
 print('other directions: x=1-<u,e>^2 | M1 | M2-M1 | same for zeta/2 | linear contribution of the cap y>0 alone')
 for x, t, o, oh in zip(xt, tt, O, Oh): print('  %.6f  %s  %s  %s  %.2e' % (x, mp.nstr(o[1], 20), mp.nstr(o[5], 3), mp.nstr(oh[5], 3), float(K1.lin(x, t, n)[0]@c)), flush=True)

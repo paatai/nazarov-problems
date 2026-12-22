@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of test_identities.py (floating point)
+columns: orthonormality, D-D^* = i(P_0-P_T), invariance of H, int x|e_0|^2 + int (T-x)|e_T|^2 - N, representation of u_l, spectral averaging
+polynomials, N=30        6e-16  7e-15  1e-12  -1.6e-13  5e-08  1.000000   int x|e_0|^2=15.000 int (T-x)|e_T|^2=15.000  largest |t_l|=727, smallest component 4e-01
+random real, N=25        4e-16  1e-13  5e-11  3.0e-13  2e-13  1.000000   int x|e_0|^2=12.500 int (T-x)|e_T|^2=12.500  largest |t_l|=208, smallest component 7e-02
+random complex, N=25     6e-16  4e-15  5e-12  6.3e-13  3e-08  1.000000   int x|e_0|^2=12.153 int (T-x)|e_T|^2=12.847  largest |t_l|=531, smallest component 1e-01
+two clusters, N=24       4e-16  1e-14  7e-13  -1.7e-13  2e-09  1.000000   int x|e_0|^2=12.126 int (T-x)|e_T|^2=11.874  largest |t_l|=454, smallest component 6e-01
+Laguerre, N=20, T=140    6e-16  7e-15  6e-13  8.5e-14  4e-06  1.000000   int x|e_0|^2=20.000 int (T-x)|e_T|^2=0.000  largest |t_l|=10, smallest component 7e-01

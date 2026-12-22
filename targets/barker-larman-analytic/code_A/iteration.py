@@ -19,8 +19,9 @@ class Sys:
         s.per, s.tb, s.c2, s.d = 2 * np.pi / N, np.tan(s.be), 2 * np.cos(s.be) ** 2, delta
         s.kap = 2 * np.arcsinh(delta); s.om = np.zeros(0, complex); s.c = np.zeros(0, complex)
 
-    def Gp(s, t): return s.c2 * (np.tan(t / 2 + s.be) - s.tb)
-    def gp(s, q): return 2 * np.arctan(s.tb + q / s.c2) - 2 * s.be
+    # Gamma_+ and its inverse, written without cancellation for small arguments
+    def Gp(s, t): return 2 * np.cos(s.be) * np.sin(t / 2) / np.cos(t / 2 + s.be)
+    def gp(s, q): return 2 * np.arctan(q / s.c2 / (1 + s.tb * (s.tb + q / s.c2)))
     def Gam(s, sg, t): return s.Gp(t) if sg > 0 else -s.Gp(-t)
     def gam(s, sg, q): return s.gp(q) if sg > 0 else -s.gp(-q)
 
@@ -45,19 +46,20 @@ class Sys:
         return np.array(out[n:]), np.array(out[::-1])                     # (from x to the left), whole orbit
 
     def unstable(s, sg, x):
-        """v = varpi - y on the unstable curve of (varpi,0), v ~ (4/N) e^{kap x} for x -> -oo; returns v(x), v(x-1)"""
-        n = int(np.ceil((22 + s.kap * np.max(np.real(x))) / s.kap)); v = 4 / s.N * np.exp(s.kap * (x - n)); vm = v * np.exp(-s.kap)
-        for i in range(n): vm, v = v, v - s.gam(sg, s.Gam(sg, vm - v) + s.phi(-v))
-        return v, vm
+        """v = varpi - y on the unstable curve of (varpi,0), v ~ (4/N) e^{kap x} for x -> -oo; all v(x-n0), ..., v(x-1), v(x)"""
+        n = int(np.ceil((22 + s.kap * np.max(np.real(x))) / s.kap)); v = 4 / s.N * np.exp(s.kap * (x - n)); vm = v * np.exp(-s.kap); out = [v]
+        for i in range(n): vm, v = v, v - s.gam(sg, s.Gam(sg, vm - v) + s.phi(-v)); out.append(v)
+        return np.array(out)
 
-    def splitting(s, sg, M):
-        x = np.arange(M) / M; h = 1e-5
-        (y, ym), _ = s.stable(sg, x, 1); dy = (s.stable(sg, x + h, 0)[0][0] - s.stable(sg, x - h, 0)[0][0]) / (2 * h)
-        t0, t1 = x * 0.0, x * 0 + 0.05; f0, f1 = s.unstable(sg, t0)[0] - (s.per - y), s.unstable(sg, t1)[0] - (s.per - y)
+    def match(s, sg, x):
+        """stable orbit y(x+n), n >= 0, and the unstable orbit y(x+n), n < 0, through the same y(x); splitting E = (w^s-w^u)(y(x)) y'(x)"""
+        h = 1e-5; (y, ym), orb = s.stable(sg, x, 1); dy = (s.stable(sg, x + h, 0)[0][0] - s.stable(sg, x - h, 0)[0][0]) / (2 * h)
+        w = s.per - y; t0 = np.log(np.tan(s.N * w / 4)) / s.kap; t1 = t0 + 0.05; f0, f1 = s.unstable(sg, t0)[-1] - w, s.unstable(sg, t1)[-1] - w
         for _ in range(9):
-            den = np.where(f1 == f0, 1, f1 - f0); t0, f0, t1 = t1, f1, np.where(f1 == f0, t1, t1 - f1 * (t1 - t0) / den)
-            v, vm = s.unstable(sg, t1); f1 = v - (s.per - y)
-        return (s.Gam(sg, y - ym) - s.Gam(sg, vm - v)) * dy
+            st = np.where(f1 == f0, 0.0, -f1 * (t1 - t0) / np.where(f1 == f0, 1.0, f1 - f0)); t0, f0, t1 = t1, f1, t1 + np.clip(st, -.5, .5)
+            V = s.unstable(sg, t1); f1 = V[-1] - w
+        E = (s.Gam(sg, y - ym) - s.Gam(sg, V[-2] - V[-1])) * dy
+        return np.concatenate([s.per - V[:-1], orb[1:]]), E             # orb[0] = y(x-1) is dropped
 
 
 def chi(t):
@@ -70,7 +72,7 @@ def basis(P, tau, J, Q=16):
     """pole densities on the two arcs, heights h_+ = tau/delta, h_- = h_+ + b_0 tau/2"""
     b0 = 8 * P.tb / (3 * P.N); h = {1: tau / P.d, -1: tau / P.d + b0 * tau / 2}; B = []
     t = -0.7 + 1.4 * (np.arange(Q) + .5) / Q
-    mid = {sg: brentq(lambda x: P.stable(sg, np.array([x]), 0)[0][0][0] - P.per / 2, -3 / P.d, 3 / P.d, xtol=1e-14) for sg in (1, -1)}
+    mid = {sg: brentq(lambda x: P.stable(sg, np.array([x]), 0)[0][0][0] - P.per / 2, -2, 2, xtol=1e-14) for sg in (1, -1)}
     for ta, s0 in ((1, 0.0), (-1, 1 / P.d)):
         xi = s0 + t - 1j * h[ta]; e = 1e-5
         c = P.stable(ta, mid[ta] + xi, 0)[0][0]; dc = (P.stable(ta, mid[ta] + xi + e, 0)[0][0] - P.stable(ta, mid[ta] + xi - e, 0)[0][0]) / (2 * e)
@@ -80,9 +82,9 @@ def basis(P, tau, J, Q=16):
 
 def moments(P, B, h, mid, J, M=16):
     """real-linear map g -> G: arrays A, Bbar with G_k^sigma = sum_j A g_j + Bbar conj(g_j)"""
-    X = int(24 / P.kap); A = np.zeros((2 * J, 2 * J), complex); D = A.copy()
+    A = np.zeros((2 * J, 2 * J), complex); D = A.copy()
     for a, sg in enumerate((1, -1)):
-        x = np.arange(M) / M; orb = P.stable(sg, mid[sg] + x + X, 2 * X)[1]          # all y_sigma(x+n)
+        x = np.arange(M) / M; orb = P.match(sg, mid[sg] + x)[0]                     # all y_sigma(x+n)
         for i, (ta, j, om, c) in enumerate(B):
             F1 = P.V1(orb, om, c).sum(0); F2 = P.V1(orb, 1j * om, c).sum(0)
             for k in range(1, J + 1):
@@ -106,21 +108,20 @@ def part1(N, p, delta, tau, J=3):
 def part2(N, p, delta, tau, J=4, M=16, steps=4):
     P = Sys(N, p, delta); line = []
     for it in range(steps + 1):
-        E = {sg: P.splitting(sg, M) for sg in (1, -1)}
-        line.append(f"({abs(E[1]).max():.1e}, {abs(E[-1]).max():.1e})")
-        if it == steps or max(abs(E[1]).max(), abs(E[-1]).max()) < 2e-15: break
-        B, h, mid, b0 = basis(P, tau, J); A, D = moments(P, B, h, mid, J); rhs = np.zeros(2 * J, complex)
+        B, h, mid, b0 = basis(P, tau, J); x = np.arange(M) / M
+        E = {sg: P.match(sg, mid[sg] + x)[1] for sg in (1, -1)}; mx = [abs(E[sg]).max() for sg in (1, -1)]
+        line.append(f"({mx[0]:.1e}, {mx[1]:.1e})")
+        if it == steps or max(mx) < 3e-15: break
+        A, D = moments(P, B, h, mid, J, M); rhs = np.zeros(2 * J, complex)
         for a, sg in enumerate((1, -1)):
-            x = np.arange(M) / M
-            for k in range(1, J + 1):                                      # phases: the orbit in 'moments' starts at mid + x
-                b = (E[sg] * np.exp(-2j * np.pi * k * x)).sum() / M * np.exp(2j * np.pi * k * mid[sg])
-                rhs[a * J + k - 1] = b / (2j * np.pi * k) * np.exp(2 * np.pi * k * h[sg])
+            for k in range(1, J + 1):
+                rhs[a * J + k - 1] = (E[sg] * np.exp(-2j * np.pi * k * x)).sum() / M / (2j * np.pi * k) * np.exp(2 * np.pi * k * h[sg])
         R = np.block([[(A + D).real, (D - A).imag], [(A + D).imag, (A - D).real]])
         g = np.linalg.solve(R, np.concatenate([rhs.real, rhs.imag])); g = g[:2 * J] + 1j * g[2 * J:]
         P.om = np.concatenate([P.om, sum(g[i] * B[i][2] for i in range(J)), sum(g[i] * B[i][2] for i in range(J, 2 * J))])
         P.c = np.concatenate([P.c, B[0][3], B[J][3]])                      # the poles of one arc are the same for all j
     print(f"N={N:2d} p={p} delta={delta} tau={tau}: splittings (+,-): " + " -> ".join(line))
-    mid = {sg: brentq(lambda x: P.stable(sg, np.array([x]), 0)[0][0][0] - P.per / 2, -3 / P.d, 3 / P.d, xtol=1e-14) for sg in (1, -1)}
+    mid = {sg: brentq(lambda x: P.stable(sg, np.array([x]), 0)[0][0][0] - P.per / 2, -2, 2, xtol=1e-14) for sg in (1, -1)}
 
     def R(u):                                                              # (3.1)
         u = u % (2 * P.per); sg, w = (-1, u) if u < P.per else (1, u - P.per)
@@ -144,4 +145,4 @@ def part2(N, p, delta, tau, J=4, M=16, steps=4):
 if __name__ == "__main__":
     print(__doc__)
     for a in ((4, 1, .4, .4), (6, 1, .4, .4), (8, 3, .3, .35), (4, 1, .35, .4), (10, 3, .35, .4), (12, 3, .4, .4)): part2(*a)
-    for a in ((4, 1, .1, .3), (6, 1, .1, .3), (8, 3, .1, .3), (12, 3, .1, .3), (4, 1, .05, .15), (6, 1, .05, .15), (8, 3, .05, .15)): part1(*a)
+    for a in ((4, 1, .1, .12), (6, 1, .1, .12), (8, 3, .1, .12), (12, 3, .1, .12), (4, 1, .2, .24), (6, 1, .2, .24), (8, 3, .2, .24)): part1(*a)

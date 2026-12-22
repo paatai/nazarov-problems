@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 - Paper: "Bounded orthonormal bases for exponential sums with arbitrary frequencies", 16 pages.
 - Audited file: `main.tex`, md5 bac6b093a9312d2828c2e441cb6aaf4f at the start (01:06 PT) and at the end (see the last line).
-- 22 December 2026, Pacific time. First version of this report 01:34, final version 02:20.
+- 22 December 2026, Pacific time. First version of this report 01:34, final version 02:08.
 - Files: `code_audit1/fixes.diff` (all corrections), `code_audit1/optional_1.diff` and `code_audit1/optional_2.diff` (stronger statements with complete proofs; they need a second check, Section 7).
 
 ## 1. Verdict
@@ -38,7 +38,7 @@ All steps were derived again by hand. The second column gives the state before t
 
 What was checked in the items that had only one check:
 
-- *Lemma 2.3.* (a) comparison of tails for an even log-concave factor. (b) $-\log(1-p)\le\frac{28}{27}p$ for $p\le\frac1{28}$; $\int e^{-3|v|^2/2}d\gamma=2^{-n}$; $\frac38+\frac1{20}-\log2<-\frac14$; $1-\frac12\log2>\frac12$. (c) $\theta'$ is Lipschitz, $\theta=\theta'=0$ outside, so both integrations by parts are legitimate and $\partial^2\rho=0$ almost everywhere outside $\Omega$; $\psi''\theta=6(1-r^4)$; the factor in (2.8) is at most $1+\frac29\cdot\frac16=1+\frac1{27}$.
+- *Lemma 2.3.* (a) comparison of tails for an even log-concave factor. (b) $-\log(1-p)\le\frac{28}{27}p$ for $p\le\frac1{28}$; $\int e^{-3|v|^2/2}d\gamma=2^{-n}$; $\frac38+\frac1{20}-\log2<-\frac14$; $1-\frac12\log2>\frac12$. (c) $\theta'$ is Lipschitz, $\theta=\theta'=0$ outside, so both integrations by parts are legitimate and $\partial^2\rho=0$ almost everywhere outside $\Omega$; $\psi''\theta=6(1-r^4)$; the factor in (2.6) is at most $1+\frac29\cdot\frac16=1+\frac1{27}$.
 - *Lemma 2.4.* $2e^{-5}<0.0135$ and $\frac12-(3\cdot0.0135)^{1/2}>\frac14$. The passage from $\mathbb R$ to $\mathbb C$ (factors $\kappa$, $\kappa^2$) is correct.
 - *Lemma 2.5.* $\#Y_0\le2Bk/\tau$; $48p/k_j<1/32$; $pm/(32k)\ge p/96$; $-\frac1{96}+3072/C_0=-\frac1{192}$. The union over $y$ costs only $\#Y_0$, because $\Phi_m^{1/p}$ dominates the maximum.
 - *Proposition 2.6.* $N2^{-i}\le k_i<N2^{-i}+1$; $2^\sigma\le N$; $q^\sigma\le(k_\sigma/N)^\alpha$ with $\alpha=1/(192\log2)$; both cases $N\le2B$ and $N>2B$.
@@ -78,11 +78,11 @@ The exact old and new texts are the hunks of `fixes.diff`; every old text occurs
 
 ## 6. Literature: what was opened and searched
 
-- *Source:* the published version (Math. Res. Lett. 17 (2010), p. 530) and arXiv v1 (p. 2): both quotations are exact, including $C_\epsilon N^{1-\epsilon}|I|^{-1}$. Of the 41 papers that cite the source, none treats bounded bases by title; four of them were searched for the words "orthonormal bas…", without result.
+- *Source:* the published version (Math. Res. Lett. 17 (2010), p. 530) and arXiv v1 (p. 2): both quotations are exact, including $C_\epsilon N^{1-\epsilon}|I|^{-1}$. Of the 41 papers that cite the source, none treats bounded bases by title; five of them were searched for the words "orthonormal bas…", without result.
 - *Olevskii's problem:* arXiv:2608.12280; Kashin (2022); Kashin–Szarek (both papers); Pisier, Remark 3.7; Ball–Prodromou (authors' version). All statements in Section 1.4 about them are correct. The order $(\log(N+1)/N)^{1/2}$ for $N$ unit vectors is in Kashin–Szarek, with a net as extremal example.
 - *Clusters:* arXiv:2608.06385, Theorem 5.2 and Claim 5.4: correct; the sum of the diameters there is $\widetilde O(k^{2.75})$.
 - *Bounded bases:* arXiv:1404.1508, 1405.5417, 1506.05694, 2610.14160, 2610.29946, 2611.41316, 2612.12442, 2611.10402. arXiv:2611.41316, Lemmas 7.1 and 7.2, has the same two steps "average, then Haar matrices", with a random basis and a logarithm in the first step. No general theorem of the type of Theorem 3 was found, also not in the lists of papers that cite these.
-- *Bibliography:* data confirmed for all journal articles that Crossref or zbMATH lists; Gardner, Section 9, and Nazarov, Section 1.1, contain what is used.
+- *Bibliography:* data confirmed in the public databases for all journal articles that are listed there; Gardner, Section 9, and Nazarov, Section 1.1, contain what is used.
 - *Searches:* 18 queries in the arXiv listing (until 21 December 2026), 7 web searches, 5 citation lists.
 
 *House style:* author line, pdfauthor, Acknowledgments subsection and its sentence are exactly as required; no other names, no e-mail addresses, no internal jargon; abstract and introduction claim nothing beyond the theorems; "as far as we know" stands with the claim of novelty; existence without construction is said in the abstract and in Section 1.5.
@@ -94,7 +94,7 @@ Both diffs are made against `main.tex` with `fixes.diff` applied. They are indep
 **`optional_1.diff`: a stronger Theorem 4 for the unperturbed space $L^2(3I)$.**
 
 - (a) $C(k+\log K)^{1/2}$ in place of $C(Kk)^{1/2}$. Proof: the same functionals with a common net for all merged groups, combined with all phases $\omega\in\{1,i,-1,-i\}^{k''}$. The Bessel constant is $C4^kK$, and Theorem 3(b) turns it into $k+\log K$. For $k=1$ this contains the bound in (b).
-- (b) $C(1+\log^+\min\{\operatorname{diam}\Xi/N,N\})^{1/2}$. So **every** set of $N$ frequencies has a basis, orthonormal in $L^2(3I)$, with the bound $C(1+\log N)^{1/2}$ on $I$. This answers partly the question in Section 1.5, where the bound grows with $\operatorname{diam}\Xi/N$. Proof: a Nikolskii inequality up to the end points, $\sup_{3I}|f|\le Cn\|f\|_{L^2(3I)}$, from the trace of the derivative on $e^{\sigma y}H(\Lambda)$ in $L^2(-\infty,0)$ (Lemma 7.1); cross terms of two sets with a gap $g$ are at most $CN^2(g^{-1}+e^{-g/N^3})$ (Lemma 7.2); cut at all gaps of length at least $CN^6$, use the known bound for each part, and orthonormalize symmetrically. Numerical checks (evidence only): the trace identity holds to 15 digits, the kernel at the end point is at most $n^2/3$ on $[-1,2]$, and the norm of the cross terms is between $0.01$ and $0.5$ times $n^2/g$.
+- (b) $C(1+\log^+\min\{\operatorname{diam}\Xi/N,N\})^{1/2}$. So **every** set of $N$ frequencies has a basis, orthonormal in $L^2(3I)$, with the bound $C(1+\log N)^{1/2}$ on $I$. This answers partly the question in Section 1.5, where the bound grows with $\operatorname{diam}\Xi/N$. Proof: a Nikolskii inequality up to the end points, $\sup_{3I}|f|\le Cn\|f\|_{L^2(3I)}$, from the trace of the derivative on $e^{\sigma y}H(\Lambda)$ in $L^2(-\infty,0)$ (Lemma 7.1); cross terms of two sets with a gap $g$ are at most $CN^2(g^{-1}+e^{-g/N^3})$ (Lemma 7.2); cut at all gaps of length at least $CN^6$, use the known bound for each part, and orthonormalize symmetrically. Numerical checks (evidence only; `check_endpoint.py`, `check_crossterms.py`): the trace identity holds to 15 digits, the kernel at the end point is at most $n^2/3$ on $[-1,2]$, and the norm of the cross terms is between $0.01$ and $0.5$ times $n^2/g$.
 - If it is used, comment (d) of the older paper can be sharpened; it stays correct as it is.
 
 **`optional_2.diff`: consequences of Theorem 3 (Section 2).**
@@ -103,8 +103,8 @@ Both diffs are made against `main.tex` with `fixes.diff` applied. They are indep
 - New remark on subspaces $W\subset\mathbb F^n$ with $\gamma=\max_k|P_We_k|^2$: an orthonormal basis with $|w_j(k)|^2\le C\gamma(1+\log(1/\gamma))/N$. The question 156854 asks for $\sum_j\max_k|w_j(k)|^2\le\gamma(\log N)^{C}$; the answer is no in general, with a proof.
 - New Section 2.6: if $\sum_{y\in Y}|f(y)|^2\le A_1N\|f\|^2$ and $\sup|f|\le A_2\max_Y|f|$ on an $N$-dimensional space $V$, then $V$ has an orthonormal basis bounded by $CA_1^{1/2}A_2$. Consequence, with a complete proof: for a line bundle $L$ over a compact complex manifold with $\dim H^0(M,L^k)\ge c_Lk^m$ (in particular for positive $L$) the spaces $H^0(M,L^k)$ have orthonormal bases bounded uniformly in $k$. **This is the conjecture of Shiffman** (arXiv:1404.1508, Section 1); I found no earlier proof. Before it is claimed, a separate literature check is advisable. It may deserve a paper of its own.
 
-**A lead, not proved.** For the weighted question of Section 1.5: for $w=\mathbf 1_{[a,b]}$ the reproducing kernel $K$ of $H(\Xi)$ satisfies $(\partial_x+\partial_y)K(x,y)=K(x,b)\overline{K(y,b)}-K(x,a)\overline{K(y,a)}$, and $\int_{I_1}(|K(x,a)|^2+|K(x,b)|^2)dx$ is the derivative of the bounded monotone function $\int_{I_1}K(x,x)dx$ of the end points. So one can choose $a$, $b$ near the end points of $3I$ such that this integral is at most $CN$, and then the components of $K$ that belong to two groups at distance $D$ are smaller than the diagonal ones by the factor $1/D$ in the mean. This suggests that different groups interact only through functions that are concentrated near the end points, and that a loss may be avoidable.
+**A lead, not proved.** For the weighted question of Section 1.5: for $w=\mathbf 1_{[a,b]}$ the reproducing kernel $K$ of $H(\Xi)$ satisfies $(\partial_x+\partial_y)K(x,y)=K(x,b)\overline{K(y,b)}-K(x,a)\overline{K(y,a)}$, and $\int_{I_1}(|K(x,a)|^2+|K(x,b)|^2)dx$ is the derivative of the bounded monotone function $\int_{I_1}K(x,x)dx$ of the end points. So one can choose $a$, $b$ near the end points of $3I$ such that this integral is at most $CN$, and then the component of $K$ that belongs to two different groups $i$, $j$ at a distance $D_{ij}$, large compared with their diameters, has a Hilbert–Schmidt norm on $I_1\times I_1$ of at most about $\alpha_i\alpha_j/D_{ij}$ with $\sum_i\alpha_i^2\le CN$. This suggests that different groups interact on $I$ only weakly, through functions that are concentrated near the end points, and that a loss that grows with $N$ may be avoidable.
 
 ## 8. End
 
-md5 of `main.tex` at the end: bac6b093a9312d2828c2e441cb6aaf4f (unchanged). md5 of the diffs: `fixes.diff` e3a9502ede491dae71d1fc8f8face267, `optional_1.diff` 48906ee1216c91c624636e692f9da24b, `optional_2.diff` e3c2d8103777bff8c1070807d71cf2d1.
+md5 of `main.tex` at the end: bac6b093a9312d2828c2e441cb6aaf4f (unchanged). md5 of the diffs: `fixes.diff` 43218f0b2a3f2f76df27b056f1eed6de, `optional_1.diff` 48906ee1216c91c624636e692f9da24b, `optional_2.diff` 0114d38c6d11c3380996f06b926ca074.

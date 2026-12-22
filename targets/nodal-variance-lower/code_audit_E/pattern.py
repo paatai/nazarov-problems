@@ -77,18 +77,22 @@ def trace(F, p, level, start, h=0.01, rmax=9.0):
         if k > 60 and r < 0.05: return 'returns', np.array(pts), ming
     return 'long', np.array(pts), ming
 
-print('\n eta   critical points in |y|<=9 | with |u|<=c (c=eta/2) | max value at corners | loop: end, length, max|y|, min|grad| off 0.3-disc')
-for eta in (0.1, 0.05, 0.02):
+g1 = np.arange(-10, 10.01, 0.1); GG = np.stack(np.meshgrid(g1, g1), -1).reshape(-1, 2); GG = GG[np.hypot(*GG.T) <= 10]
+wf, wg = w.ev(GG, 1); supw = np.abs(wf).max()
+print(f'sup over |y|<=10: |w|<={supw:.1f}, |grad w|<={np.hypot(*wg.T).max():.1f}  (so the small parameter of the proof is eta*sup|w|)')
+print('\n eta (eta*sup|w|) | critical points in |y|<=9, those with |u|<=c3 | values at the critical points near the corners of L | min of |u|+|grad u| on .3<=|y|<=9 | loop')
+for eta, c3 in ((0.1, 0.05), (0.3 / supw, 0.15 / supw), (0.1 / supw, 0.05 / supw)):
     u = add(w0, w, eta)
     P, f, det = crit(u, 9.0)
-    small = np.abs(f) <= eta / 2
-    cor = [i for i in range(len(P)) if np.min(np.hypot(*(L - P[i]).T)) < 0.5]
+    small = np.abs(f) <= c3
+    cor = [i for i in range(len(P)) if 1e-3 < np.min(np.hypot(*(L - P[i]).T)) < 0.5]
+    fu, gu = u.ev(GG, 1); r = np.hypot(*GG.T); m = (np.abs(fu) + np.hypot(*gu.T))[(r >= .3) & (r <= 9)].min()
     st, pts, ming = trace(u, np.zeros(2), 0.0, 0.06 * np.array([1, 1.0]) / np.sqrt(2))
     back = pts[-1] / np.hypot(*pts[-1])
-    print(f'{eta:5.2f}  {len(P):4d}  {small.sum()} at {P[small].round(6).tolist()} det {det[small].round(3)}   {f[cor].max():+.4f} (n={len(cor)})   {st} {0.01*len(pts):.2f} {np.hypot(*pts.T).max():.3f} {ming:.4f}  returns along {back.round(3)}')
+    print(f'{eta:.5f} ({eta*supw:.2f})  {len(P)}, {small.sum()} at {np.abs(P[small]).round(6).tolist()} det {det[small].round(3)} | {f[cor].min()/eta:+.3f} eta .. {f[cor].max()/eta:+.3f} eta (n={len(cor)}) | {m:.4f} | {st}, length {0.01*len(pts):.2f}, max|y| {np.hypot(*pts.T).max():.3f}, min|grad| {ming:.4f}, returns along {back.round(3)}')
 
 # ---- sign rule under perturbations: closed components in |y|<9 for v-v(y_v)-s, s=+-small
-eta = 0.05; u = add(w0, w, eta)
+eta = 0.1; u = add(w0, w, eta)
 h = 0.045; g1 = np.arange(-9.0, 9.0 + h / 2, h); X, Y = np.meshgrid(g1, g1); G = np.c_[X.ravel(), Y.ravel()]
 disc = (X**2 + Y**2 < 81.0)
 S6 = np.array([[1, 1, 0], [1, 1, 1], [0, 1, 1]])
@@ -101,8 +105,8 @@ def closed(val):
     return tot
 base = np.concatenate([Waves(u.xi, u.a, u.b).ev(G[i:i + 20000], 0) for i in range(0, len(G), 20000)]).reshape(X.shape)
 NT = 10
-print('\nperturbations v = u + (random plane wave with sup norm rho on |y|<=9), eta = 0.05')
-for rho in (0.005, 0.01, 0.02):
+print('\nperturbations v = u + (random plane wave with sup norm rho on |y|<=9), eta = 0.1')
+for rho in (0.005, 0.01):
     ok = 0; shifts = []; quad = []; bad = 0; jumps = []
     for trial in range(NT):
         a = rng.uniform(0, 2 * np.pi, 40); q = Waves(np.c_[np.cos(a), np.sin(a)], rng.normal(size=40), rng.normal(size=40))
@@ -116,4 +120,4 @@ for rho in (0.005, 0.01, 0.02):
         val = base + s * z - fv
         eps = 0.004                                   # neck half-width sqrt(2 eps) = 0.09 = 2 h
         jumps.append(closed(val - eps) - closed(val + eps))    # critical value -eps minus critical value +eps
-    print(f' rho={rho}: exactly one critical point with |v|<=0.3 eta in {len(jumps)}/{NT} trials; |y_v|<={max(shifts):.3f}; |v(y_v)-v(0)|/|grad v(0)|^2<={max(quad):.3f}; count(c<0)-count(c>0) values {sorted(set(jumps))}')
+    print(f' rho={rho}: exactly one critical point with |v|<=0.3 eta in {len(jumps)}/{NT} trials; |y_v|<={max(shifts, default=np.nan):.3f}; |v(y_v)-v(0)|/|grad v(0)|^2<={max(quad, default=np.nan):.3f}; count(c<0)-count(c>0) values {sorted(set(jumps))}')

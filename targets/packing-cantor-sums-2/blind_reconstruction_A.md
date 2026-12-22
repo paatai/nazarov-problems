@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1) — packing measure of C_a + λC_b (packing-cantor-sums-2)
 
 Protocol. From the target folder only `blind_statements_A.md` was read. The project paper `paper/packing-cantor-sums/main.pdf` (below: [P], version 1.1 of 21 December 2026) was read, as the statements file allows; the results of [P] that are used are listed in Section 0.2. A listing of the paper's folder also showed the names of other files there; none of them was opened.
-Times are Pacific time, 22 December 2026. First version with all proofs: 01:22 PT. Literature search after that, 01:25–01:35 PT; no text from a public copy of the repository was seen. Final version: 02:20 PT. Changes since the first version: 4.1 now contains proofs of the facts taken from [P, §5]; the remark at the end of Section 3 (which hypotheses are used where) was wrong for rational α and is corrected; Sections 6–8.
+Times are Pacific time, 22 December 2026. First version with all proofs: 01:22 PT. Literature search after that, between 01:22 and 01:28 PT; the references were checked again at 02:02 PT. No text from a public copy of the repository was seen. Final version: 02:07 PT. Changes since the first version: 4.1 now contains proofs of the facts taken from [P, §5]; the remark at the end of Section 3 (which hypotheses are used where) was wrong for rational α and is corrected; Section 6 is revised; Sections 7 and 8 are new.
 
 ## 0. Verdicts
 
@@ -18,7 +18,7 @@ Times are Pacific time, 22 December 2026. First version with all proofs: 01:22 P
 No correction of the statements is needed. Remarks:
 
 - The bound in R1 holds at *every* point of K_λ, not only almost everywhere.
-- R2 holds without the hypothesis s ≤ 1 (for s > 1 both sides hold).
+- R1 and R2 hold without the hypothesis s ≤ 1 (for s > 1, P^s = 0 and both sides of R2 hold).
 - In R3 the positivity P^s(K_λ) > 0 for a.e. λ is known (Peres–Simon–Solomyak, see [P, Remark 5.8]). The new content is that the density is constant and that F* does not depend on λ.
 - In R3 the irrationality of α = log a/log b is needed only for the independence of F* from λ and for the last assertion ("empty or dense"). For every a, b with s < 1 and a.e. λ, P^s restricted to K_λ is a constant multiple of ν^λ (Section 3.6). For a = b < 1/9 the exceptional set is neither empty nor dense (Section 6), so the hypothesis cannot be dropped there.
 
@@ -195,7 +195,7 @@ By Baire's theorem G_I = ∩_NU_N is a dense G_δ in int I. If b ∈ G_I, then a
 
 Fix a. The map b ↦ α(b) = log a/log b = ℓ_a/log(1/b) is a homeomorphism of (0,b*) onto an open interval. The set of α ∈ ℝ∖ℚ with limsup_{q→∞}q^{−1}log(1/‖qα‖) = ∞ is a dense G_δ in ℝ: it is (ℝ∖ℚ)∩∩_{M,Q≥1}∪_{q≥Q}{α : ‖qα‖ < e^{−Mq}}; the unions are open and contain ℚ (‖qα‖ = 0 for all multiples q of the denominator), and ℝ∖ℚ is a dense G_δ. So its preimage 𝓛 ⊂ (0,b*) is a dense G_δ, and so is G∩𝓛 with G from Section 4. For b ∈ G∩𝓛: α ∉ ℚ and the limsup is ∞ by the definition of 𝓛; sup_na^{−ns}C_ν(a^n) = ∞ by [P, Proposition 6.4]; P^s(C_a+C_b) > 0 because b ∈ G. **R5 is valid.** ∎
 
-(So for a generic b the correlation integral of ν = μ_a*μ_b is not bounded by a constant times r^s, but its lower limit along a^n is finite for the measure of the subset C_a+b^mC_b. The two statements concern different measures, and even for ν itself only the lower limit matters for P^s.)
+(So for a generic b, sup_r r^{−s}C_ν(r) = ∞ for ν = μ_a*μ_b, while liminf_{r→0} r^{−s}C_{ν_b}(r) < ∞ for the natural measure ν_b of the subset C_a+b^mC_b. There is no contradiction: the two measures are different, and the positivity of P^s needs only a finite lower limit.)
 
 ## 6. Tests on special cases
 
@@ -213,7 +213,7 @@ Notation: Π_λ(x,y) = x+λy on C_a×C_b.
 
 - *R3, second route to the constancy (s < 1).* By the previous item, for a.e. λ the measures T_0ν^{λ/a} and T_1ν^{λ/a} in the proof of Lemma 2 are mutually singular. By the differentiation theorem the ratio T_{1−i}ν^{λ/a}(B(z,r))/T_iν^{λ/a}(B(z,r)) tends to 0 for T_iν^{λ/a}-a.e. z. So equality holds in the first inequality of Lemma 2 almost everywhere, and in the same way in the second one. Then h is invariant (a.e.) under (λ,ω,τ) ↦ (λ/a,σω,τ) and (λ,ω,τ) ↦ (λb,ω,στ), and the mixing argument of 3.3 with the translation argument of 3.4 gives again that h is constant. This confirms R3 without the use of inequalities between lower densities.
 
-- *R3, symmetry.* K_λ = λ(C_b+λ^{−1}C_a) gives F*(a,b)λ^{d_b} = λ^sF*(b,a)λ^{−d_a}, i.e. F*(a,b) = F*(b,a). There is no contradiction with the exponent d_b.
+- *R3, symmetry.* K_λ = λ(C_b+λ^{−1}C_a) gives F*(a,b)λ^{d_b} = λ^sF*(b,a)λ^{−d_a}, i.e. F*(a,b) = F*(b,a). So the exponent d_b in R3 is compatible with the exchange of a and b.
 
 - *R4 is not trivial and cannot be strengthened to an open set.* The b with α ∈ ℚ are dense in (0,b*), and P^s(C_a+C_b) = 0 for them ([P, Proposition 3.2]). So the set in R4 has empty interior. Theorem A of [P] (full measure) does not imply R4. At b = b* the statement fails (s = 1, [P, Proposition B]); in accordance with this, the constant K of Proposition 4 tends to ∞ as β₂ → b*, because C₇ contains the factor 1/(1−a^{1−σ₊}).
 

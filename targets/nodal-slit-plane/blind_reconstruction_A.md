@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): unbounded nodal domains wind around every point infinitely often (problem N093, target `nodal-slit-plane`)
 
-Work started 22 December 2026, 01:24 PT. First version (complete proofs, before any literature search): 01:38 PT. FINAL VERSION: @@TIME@@ PT.
+Work started 22 December 2026, 01:24 PT. First version (complete proofs, before any literature search): 01:38 PT. FINAL VERSION: 02:07 PT.
 It refers to the present version of `blind_statements_A.md` (md5 3452360b97f51ddf8a6b69f895cb0005; hypothesis (R), Theorems 1 and 2, Corollary 3). I had started from an earlier version of that file; the differences are described at the end of Section 0.
 Opened: `blind_statements_A.md` and the rules. Nothing else of the target, no sheet, no other target on nodal domains; see Section 12.
 
@@ -101,7 +101,7 @@ Let ℓ ∈ 𝓛, let S be a side of ℓ and y ∈ ℓ. S∖{y} is homeomorphic 
 (b) "≥" is clear since c_2 ⊂ S. Let z ∈ int S. The circle {|w−y| = |z−y|} meets ℓ, because y ∈ ℓ and ℓ is connected and unbounded. Let A be the component of this circle minus ℓ that contains z. It is an open arc contained in int S with end points a, b ∈ ℓ. Along A the argument ϑ is strictly monotone, and it is continuous on A∪{a,b}; so a ≠ b and ϑ(z) ≤ max(ϑ(a),ϑ(b)). As |a−y| = |b−y| = |z−y|, the upper limit over S is at most max(L(c_1),L(c_2)) = L(c_2). ∎
 
 **The direction M(S).** Suppose now that the ends of ℓ have finite upper limits. For y ∈ ℝ²∖int S let ϑ_{S,y} be a continuous branch of arg(z−y) on int S, and M̂(S,y) = limsup ϑ_{S,y}(z) as |z| → ∞, z ∈ int S.
-*M̂(S,y) is finite, and M(S) := M̂(S,y) mod 2π ∈ 𝕋 depends neither on y nor on the branch.* For y ∈ ℓ, M̂(S,y) is finite by Lemma 4(b). Let y, y′ ∈ ℝ²∖int S. This set is the other side of ℓ, so it is arcwise connected; let β be an arc in it from y to y′. For z ∈ int S let ε(z) be the increment of a continuous branch of arg(z−·) along β. It is continuous in z, and ε(z) → 0 as |z| → ∞, because β is compact. ϑ_{S,y}+ε is a continuous branch of arg(z−y′) on int S. So M̂(S,y′)−M̂(S,y) ∈ 2πℤ.
+*M̂(S,y) is finite, and M(S) := M̂(S,y) mod 2π ∈ 𝕋 depends neither on y nor on the branch.* For y ∈ ℓ, M̂(S,y) = L(c_2) is finite by Lemma 4(b), because int S is dense in S and ϑ is continuous. Let y, y′ ∈ ℝ²∖int S. This set is the other side of ℓ, so it is arcwise connected; let β be an arc in it from y to y′. For z ∈ int S let ε(z) be the increment of a continuous branch of arg(z−·) along β. It is continuous in z, and ε(z) → 0 as |z| → ∞, because β is compact. ϑ_{S,y}+ε is a continuous branch of arg(z−y′) on int S. So M̂(S,y′)−M̂(S,y) ∈ 2πℤ.
 
 **Decreasing sequences.** *Let S_1 ⊃ S_2 ⊃ … be sides of lines ℓ_1, ℓ_2, … whose ends have finite upper limits, and S_2 ⊂ int S_1. Then M(S_j) converges in 𝕋.* Let y ∈ ℓ_1, and let ϑ, c_1, c_2 be as in Lemma 4 for S_1. For j ≥ 2, y ∉ S_j, and ϑ|_{int S_j} is a branch for S_j. So M(S_j) = M̂_j mod 2π with M̂_j = limsup ϑ(z), |z| → ∞, z ∈ int S_j. This sequence is non-increasing. S_j is homeomorphic to a closed half-plane, so int S_j contains a path to infinity γ_j, and M̂_j ≥ L(γ_j) ≥ L(c_1) > −∞ by Lemma 4(a). So M̂_j converges in ℝ.
 
@@ -190,7 +190,7 @@ Queries: arXiv (random plane wave and percolation; nodal domains or level lines 
 **Not found:** Theorem 1, Theorem 2 for rays, sectors and spirals, and Corollary 3, for the random plane wave or for any other class of fields without positive association. The closest sources:
 
 1. S. Muirhead, A. Rivera, H. Vanneuville (appendix by L. Köhler-Schindler), *The phase transition for planar Gaussian percolation models without FKG*, Ann. Probab. 51 (2023), 1785–1829, Proposition 4.8 and Corollary 4.11 (read). For a centred stationary C³ field with the symmetries of the square, κ(x) → 0, and (F(0),F(x),∇F(0),∇F(x)) nondegenerate for x ≠ 0: for the half-plane H, almost surely {F ≥ 0}∩H and {F ≤ 0}∩H have no unbounded component that meets ∂H. The proof combines Harris' argument with reflections and ergodicity. **So the half-plane part of Theorem 2 is known in substance** for one fixed half-plane and components that touch its boundary. Rays, sectors and winding do not occur there. The paper states that the boundedness of the zero level lines is open (Conjecture 1.11).
-2. F. R. Klausen, N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (2026), Theorem 1.2 (read). For a translation invariant ergodic bond percolation on ℤ² with finitely many infinite clusters, primal and dual infinite clusters do not coexist in a half-plane. This is a lattice analogue of the half-plane part under condition (ii). Their Section 5 describes a spiral "whose backbone would cross every line infinitely often" as a possible picture of coexistence in the full plane; there is no statement on rays or on winding.
+2. F. R. Klausen, N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (2026), Theorem 1.2 (read). For a translation invariant ergodic bond percolation on ℤ² with finitely many infinite clusters, primal and dual infinite clusters do not coexist in a half-plane. This is a lattice analogue of the half-plane part under condition (ii). Their Section 5 describes, as a possible picture of coexistence in the full plane, a one-ended spiral whose backbone crosses every line infinitely often; there is no theorem on rays or on winding.
 3. K. S. Alexander, *Boundedness of level lines for two-dimensional random fields*, Ann. Probab. 24 (1996), 1653–1674 (read). Lemma 2.6 (no branch nodes) is in substance Lemma 3. Theorem 3.10: under a condition on the spectral density a Gaussian field has bounded level lines or is "treelike". The line there is said to be "winding through every region of the plane"; by Lemma 2.5(i) this means that most points are within bounded distance of it. It is not a statement on the argument. Conjecture 3.11: no stationary Gaussian field on ℝ² is treelike.
 4. R. M. Burton, M. Keane, *Topological and metric properties of infinite clusters in stationary two-dimensional site percolation*, Israel J. Math. 76 (1991), 299–316 (only the abstract was accessible): the lattice is divided into adjacent infinite strips. This is the lattice analogue of "T is a path".
 5. J. Chaika, A. Krishnan, *Stationary coalescing walks on the lattice*, Probab. Theory Related Fields 175 (2019), 655–675, Theorem 2.8: bi-infinite trajectories have a common asymptotic direction, which is deterministic in the ergodic case. This is the idea of Step 2 in another situation.
@@ -205,7 +205,14 @@ Queries: arXiv (random plane wave and percolation; nodal domains or level lines 
 ## 11. Numerics (evidence only, not used)
 
 `code_blind_A/slit_arm.py`, output `slit_arm.txt`: random plane wave (wave number 1; 160 random waves) on a grid of 421×421 points with mesh 0.5. D is the largest distance from 0 that the nodal domain of q = (−1,0) reaches in the plane slit along the positive half-axis, respectively in a half-plane with q on its boundary.
-@@NUM@@
+6000 trials (nonzero sign of F at q, connectivity of grid points along the axes):
+
+| R | 2 | 4 | 8 | 16 | 32 | 64 | 100 |
+|---|---|---|---|---|---|---|---|
+| slit plane, P(D ≥ R) | 1.000 | 0.983 | 0.925 | 0.864 | 0.773 | 0.670 | 0.612 |
+| half-plane, P(D ≥ R) | 0.990 | 0.907 | 0.770 | 0.639 | 0.498 | 0.375 | 0.313 |
+
+The local exponents for R ≥ 16 are 0.16–0.21 (slit plane) and 0.36–0.41 (half-plane). Critical percolation would suggest 1/6 and 1/3 (one-arm exponents for the opening angles 2π and π). So the decay in Corollary 3 is slow, but it is clearly visible.
 
 ## 12. Disclosure
 

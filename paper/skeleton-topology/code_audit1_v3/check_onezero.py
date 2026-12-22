@@ -2,7 +2,7 @@
 It reads only the data file of the paper and shares no code with cert_bulb.py.
  A. floating point: boundary conditions of U = log|g o Phi| - |Phi|^2/2 computed from the definition of g;
  B. interval arithmetic (mpmath.iv) for Q itself, not for a polynomial: Q > 0 on (0, pi-e], Q < 0 on [pi+e, 2 pi), Q' < 0 on
-    [pi-e, pi+e]; hence exactly one zero, with the right change of sign; and Q' + 2|Phi'|^2 < 0 on the whole interval [pi-e, pi+e];
+    [pi-e, pi+e]; hence exactly one zero, with the right change of sign; and Q' + 2|Phi'|^2 < 0 at this zero;
  C. injectivity of Phi on the closed disk without Kaplan's theorem: (Phi(z)-Phi(w))/(z-w) != 0 for |z| = |w| = 1 on a grid with a
     Lipschitz bound (double precision, margin far above rounding), so Phi is injective on the circle and, by the argument
     principle, on the closed disk; and the winding number of Phi' is 0."""
@@ -69,33 +69,44 @@ def sweep(a, b, sign):
         assert v-u > 1e-9, (u, v); m = (u+v)/2; todo += [(u, m), (m, v)]
         if n > 20000: raise RuntimeError("too many intervals")
     return n
-mp.dps = 25; pi = mp.pi; e = mpf('0.0005'); t1 = mpf('0.001')
+mp.dps = 25; pi = mp.pi; e = mpf('0.000008'); t1 = mpf('0.001')
 sup = sum((2*absC[m] for m in range(1, d)), iv.mpf(0))+2*y/(1-y)            # |Q - cot/2| <= sup
 c1 = iv.cos(iv.mpf(t1)/2)/iv.sin(iv.mpf(t1)/2)/2; assert c1.a > sup.b
 print("B. near 0 and 2 pi: cot(t/2)/2 >= %.1f > %.1f >= |Q - cot(t/2)/2| for 0 < t <= 0.001" % (float(c1.a), float(sup.b)))
 n1 = sweep(t1, pi-e, 1); n2 = sweep(pi+e, 2*pi-t1, -1)
-mid = iv.mpf(pi); r = iv.mpf([-(e+mpf(10)**-20), e+mpf(10)**-20]); X = mid+r
-dq = -1/(4*iv.sin(X/2)**2)+dsmooth(mid)+r*(L2+B2)
-re = im = iv.mpf(0)
-for k, (a, b) in enumerate(co):                      # Phi'(z)/lam at z = -1
-    s = (-1)**k; re += iv.mpf(s*a)/D; im += iv.mpf(s*b)/D
-lip = sum((k*iv.sqrt(iv.mpf(a*a+b*b))/D for k, (a, b) in enumerate(co)), iv.mpf(0)); mod = iv.sqrt(re*re+im*im)+r*lip
-tot = dq+2*lam2I*mod*mod
 print("   Q > 0 on (0, pi-e]: %d intervals;  Q < 0 on [pi+e, 2 pi): %d intervals;  e = %s" % (n1, n2, e))
-print("   on [pi-e, pi+e]:  Q' in [%.6f, %.6f],  Q' + 2|Phi'|^2 in [%.6f, %.6f]" % tuple(float(v) for v in (dq.a, dq.b, tot.a, tot.b)))
-assert dq.b < 0 and tot.b < 0
+lip = sum((k*iv.sqrt(iv.mpf(a*a+b*b))/D for k, (a, b) in enumerate(co)), iv.mpf(0))
+def dQ_tot(a, b):                                    # enclosures of Q' and of Q' + 2|Phi'|^2 on [a, b]
+    mid = iv.mpf((a+b)/2); r = iv.mpf((b-a)/2)+iv.mpf(mpf(10)**-20); r = iv.mpf([-r.b, r.b]); X = mid+r
+    dq = -1/(4*iv.sin(X/2)**2)+dsmooth(mid)+r*(L2+B2); re = im = iv.mpf(0)
+    for k, (A, B) in enumerate(co):                  # Phi'(z)/lam at the midpoint
+        c, sn = cs(k, mid); re += (A*c-B*sn)/D; im += (A*sn+B*c)/D
+    mod = iv.sqrt(re*re+im*im)+r*lip
+    return dq, dq+2*lam2I*mod*mod
+dq, _ = dQ_tot(pi-e, pi+e); assert dq.b < 0
+print("   Q' in [%.5f, %.5f] on [pi-e, pi+e]: exactly one zero in (0, 2 pi), and Q changes its sign from + to - there" % (float(dq.a), float(dq.b)))
+a, b = pi-mpf('3.94e-6'), pi-mpf('3.91e-6')
+assert (iv.cos(iv.mpf(a)/2)/iv.sin(iv.mpf(a)/2)/2+smooth(iv.mpf(a))).a > 0 > (iv.cos(iv.mpf(b)/2)/iv.sin(iv.mpf(b)/2)/2+smooth(iv.mpf(b))).b
+dq, tot = dQ_tot(a, b); assert tot.b < 0
+print("   the zero lies in (pi-3.94e-6, pi-3.91e-6); there Q' in [%.6f, %.6f] and Q' + 2|Phi'|^2 in [%.6f, %.6f]" % tuple(float(v) for v in (dq.a, dq.b, tot.a, tot.b)))
 
 # C -------------------------------------------------------------------------------------------------------------
 c = np.array([complex(a, b)/D for a, b in co])/j      # Phi/lam
 # F(z, w) = (Phi(z)-Phi(w))/(z-w) = sum_j c_j sum_{k<j} z^k w^(j-1-k);  z = e^{i(s+t)}, w = e^{i(s-t)}:
 # F = sum_j c_j e^{i(j-1)s} sin(jt)/sin t;   |dF/ds| <= sum (j-1) j |c_j|, |dF/dt| <= sum j(j-1)|c_j| (sum of e^{i(2k-j+1)t})
-Ls = float(np.sum(j*(j-1)*abs(c))); M = 6144; st = np.pi/M      # s in [0, 2 pi), t in [0, pi/2] suffices up to symmetry; take t in [0, pi)
-s = 2*st*np.arange(M); low = 9e9
-E = np.exp(1j*np.outer(s, j-1))*c
-for t in st*(np.arange(M//2+1)):
-    dn = j.astype(float) if t == 0 else np.sin(j*t)/np.sin(t)
-    low = min(low, abs(E@dn).min())
-print("C. min |(Phi(z)-Phi(w))/(z-w)|/lambda on the grid = %.5f;  Lipschitz bound for half a cell: %.5f" % (low, Ls*(st+st/2)))
+Ls = float(np.sum(j*(j-1)*abs(c)))               # adaptive covering of s in [0, 2 pi], t in [0, pi/2] (t -> pi - t is s -> s + pi)
+hs, ht = np.pi/256, np.pi/1024; S0, T0 = np.meshgrid(hs*(2*np.arange(256)+1), ht*(2*np.arange(256)+1), indexing='ij')
+S0, T0 = S0.ravel(), T0.ravel(); total = 0; low = 9e9; level = 0
+while len(S0):
+    keepS, keepT = [], []
+    for i in range(0, len(S0), 20000):
+        s1, t1_ = S0[i:i+20000], T0[i:i+20000]
+        F = np.abs(np.sum(np.exp(1j*np.outer(s1, j-1))*c*np.sin(np.outer(t1_, j))/np.sin(t1_)[:, None], axis=1))
+        total += len(s1); low = min(low, F.min()); bad = F <= Ls*(hs+ht)*(1+1e-9)+1e-9
+        keepS.append(s1[bad]); keepT.append(t1_[bad])
+    S0, T0 = np.concatenate(keepS), np.concatenate(keepT); hs /= 2; ht /= 2; level += 1
+    S0, T0 = np.concatenate([S0-hs, S0-hs, S0+hs, S0+hs]), np.concatenate([T0-ht, T0+ht, T0-ht, T0+ht]); assert level < 12
+print("C. (Phi(z)-Phi(w))/(z-w) != 0 for |z| = |w| = 1: covered by %d cells, %d levels; smallest |value|/lambda at a centre %.5f" % (total, level, low))
 z = np.exp(2j*np.pi*np.arange(65536)/65536); dP = np.polyval((c*j)[::-1], z)
 print("   winding number of Phi': %.6f, min |Phi'|/lambda = %.5f" % (np.sum(np.angle(np.roll(dP, -1)/dP))/2/np.pi, abs(dP).min()))
 ps = np.unwrap(np.angle(dP)); ps = np.concatenate([ps, ps])+2*np.pi*np.arange(131072)/65536

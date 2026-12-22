@@ -14,6 +14,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem{theorem}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -27,14 +28,23 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
 \textbf{Source:} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the
 nodal sets of Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244;
 arXiv:2104.09012, DOI~10.1007/s00039-021-00581-5; \S3.2 ``The doubling index on the boundary'', remark after Lemma~4
 (p.~6 of the arXiv v1 PDF); the doubling index is defined in \S3.1 (p.~5).\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest), strengthened in a second pass --- the boundary doubling index is bounded at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat, in every dimension and for every Lipschitz constant (for example circular cones of every aperture, their complements, and their products with Euclidean factors), new as far as we can tell; and in every Lipschitz domain in the plane (conformal method, folklore-level); second pass: conical almost monotonicity holds, i.e.\ if $T$ is a Lipschitz graph cone with Lipschitz constant $L$, possibly nonconvex, $\Theta(0)=0$ and $\operatorname{Lip}(\Theta-\mathrm{id})\le\beta\le1/(68(1+L^2))$, then at the vertex of $\Theta(T)$ the doubling index satisfies $N_h(0,\rho)\le(1+34(1+L^2)\beta)N_h(0,2\rho)$ whenever the domain coincides with $\Theta(T)$ in $B(0,17\rho)$, with constants depending only on $L$; hence the doubling index is bounded at Dini-conical points, and it is uniformly bounded in stratified uniformly Dini-conical domains, for example $C^{1,\mathrm{Dini}}$ perturbations of polyhedral cones in every dimension, cones twisting at a Dini rate, and cones in $\R^3$ over curvilinear polygons; the conical almost monotonicity is new as far as we can tell and elementary, the stratified result new as far as we can tell and modest, and the shifted-centre monotonicity mechanism behind both is known in substance (\cite[Lemma~4]{LMNN21}; Zhu--Zhuge \cite{ZZ26}); recovered with explicit constants: monotonicity at the vertex of exact cones (classical), polyhedral boundaries with any Lipschitz constant (known: Cai--Zhuge \cite{CZ24}) and $C^{1,\mathrm{Dini}}$ domains (known: Adolfsson--Escauriaza, Kukavica--Nystr\"om), with explicit growth bounds for $C^1$ moduli; open: general Lipschitz, even $C^1$, domains in dimension $d\ge3$, log-spiral (self-similar) vertices, and a quantitative bound; paper: version~3 final --- see the section \emph{Our progress} below.
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): for $d\ge3$ no answer was found in the literature.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: for every $d\ge3$ the boundary doubling index need
+\emph{not} be bounded, neither for arbitrary nor for small Lipschitz constant, and not even in $C^1$ domains. For every $\varepsilon>0$ there are a domain
+above the graph of a $C^1$ function with gradient at most $\varepsilon$ (for $d=3$ smooth except at one point) and a harmonic function $h\not\equiv0$, zero on
+the graph, whose doubling index tends to infinity at a boundary point. There $h$ vanishes to infinite order; so strong unique continuation at boundary points
+fails for $C^1$ domains. What stays true: the answer is yes for $d=2$, and in all dimensions for $C^{1,\mathrm{Dini}}$ and for convex domains (known).
+Complement: if the normal of a $C^1$ domain has the modulus of continuity $\omega$, then at each boundary point the index is either bounded or larger than
+$c/\omega(128r)-C$ at all small scales $r$; and it is uniformly bounded for some moduli that are not Dini, for example for $\omega(r)=\varepsilon/\log(1/r)$ with a small
+$\varepsilon$. New as far as we can tell: the counterexample, the rate, and the boundedness beyond the Dini condition. Older results, kept below: the index is bounded for Lipschitz graph cones with Dini-flat sides, for stratified Dini-conical
+domains, and at log-spiral vertices with moderate twist (paper, version~3, final) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -69,79 +79,201 @@ Let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$ with $h=0
 Is $\sup\{N_h(x_0,r):\ x_0\in\partial\Omega\cap\tfrac14B,\ 0<r<R/16\}<\infty$, i.e.\ does $h$ have uniformly bounded
 frequency at the boundary points?
 \end{question*}
-\noindent The source does not specify whether ``Lipschitz'' means an arbitrary or a small constant; both versions are
-open for $d\ge3$, and even $C^1$ domains are not covered.
+\noindent The source does not specify whether ``Lipschitz'' means an arbitrary or a small constant. For $d\ge3$ the answer is no in both readings, even
+for $C^1$ domains (Theorem~\ref{thm:neg}); for $d=2$ it is yes.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Bounded doubling index}: $C^{1,\mathrm{Dini}}$ domains (Adolfsson--Escauriaza \cite{AE97}; Kukavica--Nystr\"om
 \cite{KN98}; recalled in \cite{LMNN21}) and convex domains (Adolfsson--Escauriaza--Kenig \cite{AEK95}, monotonicity of
 the boundary frequency), in all dimensions; also bounded Lipschitz polytopes with any Lipschitz constant (Cai--Zhuge
-\cite[Lemma~4.1]{CZ24}, a quantitative bound at scales below the maximal star-shape radius).
-\item \emph{Polynomial growth only}: in $C^1$ domains, and in domains whose Lipschitz constant is small, one only
-knows $N_h(x_0,r)\lesssim r^{-a}$, where $a\to0$ as the Lipschitz constant tends to $0$ (Lemma~4 of \cite{LMNN21}; in
-\S3.4 for cubes: $N_h^*(Q_1)\le(2s(Q)/s(Q_1))^{2\varepsilon}N_h^*(Q)$). For quasiconvex Lipschitz domains only almost monotonicity of the
-doubling index is known (Zhu--Zhuge \cite{ZZ26}).
+\cite[Lemma~4.1]{CZ24}, a quantitative bound at scales below the maximal star-shape radius). For $C^{1,\mathrm{Dini}}$ domains see also Banerjee--Garofalo \cite{BG16}. A
+Lipschitz domain is called quasiconvex if its boundary is, near each of its points $x_0$ and in suitable coordinates centred at $x_0$, the graph of a function $\phi$ with
+$\phi(x')\ge-|x'|\omega(|x'|)$, with the domain above the graph and one modulus $\omega$, $\omega(0+)=0$, for all points $x_0$; all convex and all $C^1$ domains belong to this class. If $\omega$ satisfies a Dini-type condition, the
+index is bounded (Zhu--Zhuge \cite[Remark~3.6 of arXiv v1]{ZZ26}, stated without proof).
+\item \emph{Polynomial growth}: in $C^1$ domains, and in domains whose Lipschitz constant is small,
+$N_h(x_0,r)\lesssim r^{-a}$, where $a\to0$ as the Lipschitz constant tends to $0$ (Lemma~4 of \cite{LMNN21}; in
+\S3.4 for cubes: $N_h^*(Q_1)\le(2s(Q)/s(Q_1))^{2\varepsilon}N_h^*(Q)$). For quasiconvex Lipschitz domains the doubling index is almost monotone
+(Zhu--Zhuge \cite{ZZ26}).
 \item \emph{A limit exists at conical points, but it may be infinite}: let $x_0\in\partial\Omega$ be a point at which $\Omega$ is asymptotic to a
 Lipschitz graph cone (every boundary point of a $C^1$ domain is of this kind). Kriventsov and Li \cite[Theorem~1.3]{KL25} prove that a
 version of the doubling index, defined by means over spheres, has a limit in $(0,+\infty]$ as $r\to0$. They note that the theorem ``does
 not exclude the possibility that $u$ vanishes to infinite order''. So at such a point the doubling index is bounded if and only if $h$ does not
-vanish to infinite order there. One harmonic function in one Lipschitz domain, $d\ge3$, that vanishes to infinite order at a boundary point near which it is zero on the
-boundary would answer the Question in the negative; we know of no such example, not even for Lipschitz domains without a tangent cone. (For zero \emph{Neumann} data on
+vanish to infinite order there. We know of no example with an infinite limit that is older than Theorem~\ref{thm:neg} below. (For zero \emph{Neumann} data on
 $C^{1,\alpha}$ domains the doubling index is uniformly bounded, by a preprint of Li \cite{Li26} of December 2026.)
-\item \emph{Related examples}: the non-Dini domains of Kenig--Zhao \cite{KZ22} concern the $\mathcal H^{d-2}$-size of
-singular sets, not the doubling index.
+\item \emph{The question in terms of infinite order}: Gallegos \cite[``Further questions'']{Gal23} asks, for solutions that vanish on an open part $\Sigma$ of the boundary of a Lipschitz
+domain: ``Can there exist points with vanishing order $\infty$ in $\Sigma$ in the Lipschitz case?''
+\item \emph{Sets of positive measure}: let $\Omega$ be a $C^1$ domain, or a Lipschitz domain with small constant, and let $h$ be harmonic in $\Omega$ and zero on a relatively open part $U$ of $\partial\Omega$. If
+the normal derivative of $h$ vanishes on a subset of $U$ of positive surface measure, then $h\equiv0$ (Tolsa \cite[Theorem~1.1]{Tol23}). He remarks that his proof ``does not ensure that the
+frequency function is locally uniformly bounded (or even pointwise bounded!)''. In the same setting the order of vanishing of $h\not\equiv0$ is close to $1$, in particular finite, outside a subset
+of $U$ of Hausdorff dimension less than $d-1$ (Gallegos \cite[Corollary~1.8]{Gal23}).
+\item \emph{Related examples}: for every modulus that is not Dini, Kenig and Zhao \cite{KZ22} construct a $C^1$ domain and a non-negative harmonic function whose singular set at the boundary has infinite
+$\mathcal H^{d-2}$ measure. This concerns the size of singular sets; the doubling index of non-negative functions is bounded.
+\item \emph{Interior analogues}: for $d\ge3$ there are elliptic operators with H\"older continuous coefficients and solutions $u\not\equiv0$ that vanish on an open set (Pli\'s \cite{Pl63}; Miller
+\cite{Mi74} in divergence form). In the interior, strong unique continuation holds for Lipschitz coefficients and slightly beyond: by Koch and Tataru \cite[Theorem~1]{KT01} it holds at the point $0$ if
+$|x||\nabla g(x)|\le\varepsilon/\log(1/|x|)$ for the coefficient matrix $g$, with a small $\varepsilon$.
 \item \emph{Dimension two}: the answer is yes for every Lipschitz (even chord-arc) domain, by a conformal map onto a
-half-disc, Schwarz reflection and quasisymmetry of the boundary correspondence. This is the checker's own remark in the
-catalog (not found stated in the literature); it is the conformal method of Vita \cite{Vit26}. For Lipschitz domains it
-is written out and verified in Section~3, item (2).
-\item \emph{What remains}: $d\ge3$, for general Lipschitz domains and already for $C^1$ (non-Dini), small-constant
-Lipschitz and quasiconvex Lipschitz domains.
-\item \emph{Most recent confirmation of openness}: Zhu--Zhuge, Adv.\ Math.\ (2026) \cite{ZZ26}: ``we prove the almost
-monotonicity of doubling index in quasiconvex domains. There is no obvious evidence showing that this property can be
-extended to more general domains.'' Searches of Dec.~6, 2026 (the 36 works citing \cite{LMNN21}, arXiv, zbMATH) found
-no answer for $d\ge3$.
+half-disc, Schwarz reflection and quasisymmetry of the boundary correspondence. We did not find this stated in the
+literature; it is the conformal method of Vita \cite{Vit26}. See item (2) of Section~\ref{sec:progress}.
+\item \emph{State of the literature}: before Theorem~\ref{thm:neg} the Question was open for $d\ge3$, for general Lipschitz domains and already for $C^1$ (non-Dini) domains. Zhu and Zhuge
+\cite{ZZ26} (2026): ``we prove the almost monotonicity of doubling index in quasiconvex domains. There is no obvious evidence showing that this property can be
+extended to more general domains.'' Cai, Zhu and Zhuge \cite{CZZ25} (December 2025): ``For less regular domains, such as Lipschitz domains, the boundedness of doubling index is still
+unknown.'' Searches of 6, 21 and 22~December 2026 (works citing \cite{LMNN21,AE97,KN98,Tol23,KL25,Gal23}, arXiv, zbMATH, web) found no answer for $d\ge3$ and no example of infinite order.
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result (modest; two passes).
+\section{Our progress}\label{sec:progress}
+verified (passed hostile audit and blind reconstruction) --- disproved: for every $d\ge3$ the boundary doubling index need not be bounded.
 
-\begin{quote}
-\textbf{Answer (partial): yes for Lipschitz graph cones with Dini-flat sides (first pass) and for stratified uniformly Dini-conical domains (second pass), in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane; the doubling index is almost monotone at the vertex of every small bi-Lipschitz perturbation of a Lipschitz graph cone, hence bounded at Dini-conical points; general Lipschitz, even $C^1$, boundaries in $d\ge3$ remain open.} Notation as in the Precise restatement; (H$_L$) denotes its hypotheses with Lipschitz constant $L$, and $S(h)=\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ 0<r<R/16\}$. A \emph{Lipschitz graph cone} (with constant $L$) is, after a rotation, $T=\{y_d>g(y')\}$ with $g$ Lipschitz (with constant $L$) and positively homogeneous of degree~$1$; its \emph{spine} $S(T)=\{v:T+v=T\}$ is a linear subspace. Let $\tau_T(p,\rho)$ be the infimum of the $\tau$ with $\partial T\cap B(p,17\rho)\in Lip(\tau)$. $T$ is \emph{Dini-flat off its spine} if $\tau_T(p,\rho)\le\bar\omega(\rho/\operatorname{dist}(p,S(T)))$ for all $p\in\partial T\setminus S(T)$ and $0<\rho\le c_1\operatorname{dist}(p,S(T))$, for some $c_1\in(0,\frac1{32}]$ and a nondecreasing $\bar\omega<\frac1{64}$ with $\int_0^{c_1}\bar\omega(u)\,du/u<\infty$. Every item below is verified (passed hostile audit and blind reconstruction): items (1)--(3) in the first pass, items (4) and (5) in the second.
+\subsection*{The answer: no in every dimension at least three}
+For a Lipschitz function $f:\R^{d-1}\to\R$ with $f(0)=0$ let
+\[
+\Omega_f=\{y=(y',y_d)\in\R^d:\ |y|<1,\ y_d>f(y')\},\qquad S_f=\{y\in\R^d:\ |y|<1,\ y_d=f(y')\}.
+\]
+\begin{theorem}\label{thm:neg}
+Let $d\ge3$ and $\varepsilon>0$. There are a function $f\in C^1(\R^{d-1})$ with $f(0)=0$, $\nabla f(0)=0$ and $\sup|\nabla f|\le\varepsilon$, of class $C^\infty$ outside the subspace
+$\{y_1=y_2=0\}$ of $\R^{d-1}$ (for $d=3$: outside the origin), and a function $h\in C(\overline{\Omega_f})$, $h\not\equiv0$, harmonic in $\Omega_f$, with $h=0$ on $\overline{S_f}$, such that
+\[
+\lim_{r\to0}N_h(0,r)=+\infty,\qquad\text{and}\qquad\sup_{\Omega_f\cap B(0,r)}|h|=O(r^K)\quad(r\to0)\quad\text{for every }K<\infty .
+\]
+\end{theorem}
+\noindent With $\Omega=\Omega_f$, $x=0$ and $R=1$ all hypotheses of the Question are satisfied, with a Lipschitz constant as small as we like, and the supremum in the Question is infinite.
 \begin{itemize}
-\item[(1)] \emph{Conical points with Dini-flat sides} (Theorem~E). Let (H$_L$) hold, with any $d\ge2$ and any $L<\infty$, and let $\Omega\cap B=T\cap B$ for a Lipschitz graph cone $T$ with vertex $x$ that is Dini-flat off its spine. Then $S(h)<\infty$. Examples: $T=\{y_d>|y'|\,\psi(y'/|y'|)\}$ with $\psi\in C^{1,\mathrm{Dini}}(\mathbb S^{d-2})$; in particular every circular cone $\{y_d>a|y'|\}$, $a\in\R$ (for $a<0$ the complement of a convex cone), and the products $T_0\times\R^m$ of such cones with Euclidean factors.
-\item[(2)] \emph{The plane} (Theorem~A). If $d=2$, then $S(h)<\infty$ under (H$_L$) for every $L<\infty$.
-\item[(3)] \emph{Recovered results, with explicit constants.} (a) (Theorem~B.) At the vertex of an exact cone $T=\{t\omega:t>0,\ \omega\in\Sigma\}$, $\Sigma\subset\mathbb S^{d-1}$ open, $t\mapsto\log H_h(0,e^t)$ is convex, so $r\mapsto N_h(0,r)$ is nondecreasing. (b) (Theorem~C.) If (H$_L$) holds with any $d$ and $L$ and $\partial\Omega\cap B$ lies in finitely many hyperplanes, then $S(h)<\infty$. (c) (Lemma~D.1, Corollaries~D.2--D.4.) \cite[Lemma~4]{LMNN21} at one scale with an explicit constant: $N_h(p,\rho)\le(1+84\tau)N_h(p,2\rho)$ if $\partial\Omega\cap B(p,17\rho)\in Lip(\tau)$, $\tau<\frac1{64}$; iterated, $N_h(p,r)\le\exp\bigl(122\int_r^{\rho_0}\tau(p,t)\,dt/t\bigr)N_h(p,2^kr)$ with $2^kr\in(\rho_0/2,\rho_0]$. Hence uniformly Dini-flat boundaries have $S(h)<\infty$, and if the flatness at scale $t$ is at most $\bar\tau(t)$, then $N_h(x_0,r)\le A\exp\bigl(122\int_r^{\rho_0}\bar\tau(t)\,dt/t\bigr)$; e.g.\ $A(\rho_0/r)^{122\tau_0}$ for $\bar\tau\equiv\tau_0$ (the source's $r^{-a}$ with $a=122\tau_0$) and $A(\log(e\rho_0/r))^{122c}$ for $\bar\tau(t)=c/\log(e\rho_0/t)$.
-\item[(4)] \emph{Conical almost monotonicity} (Theorem~F and Corollary~F.1 of the second pass). Let $T$ be a Lipschitz graph cone with constant $L\ge0$, let $\Theta:\R^d\to\R^d$ satisfy $\Theta(0)=0$ and $\operatorname{Lip}(\Theta-\mathrm{id})\le\beta\le\beta_0(L):=\frac1{68(1+L^2)}$ (then $\Theta$ is a bi-Lipschitz homeomorphism), let $\rho>0$, and let $D$ be a domain with $D\cap B(0,17\rho)=\Theta(T)\cap B(0,17\rho)$. If $u\in C(\overline D)$, $u\not\equiv0$, is harmonic in $D$ and $u=0$ on $\partial D\cap B(0,17\rho)$, then, with $H_u$ and $N_u$ computed in $D$,
+\item \emph{Which questions are answered.} For $d\ge3$ the answer is no in both readings of ``Lipschitz'' (arbitrary constant, small constant), for $C^1$ domains, and hence also for quasiconvex
+Lipschitz domains. There are also examples in bounded domains whose whole boundary is of class $C^1$: round off the edge of $\Omega_f$ at $|y|=1$.
+\item \emph{Strong unique continuation at the boundary fails for $C^1$ domains}: a harmonic function $h\not\equiv0$ that vanishes on an open part of the boundary of a $C^1$ domain can vanish to
+infinite order at a point of this part. This answers the question of Gallegos quoted in Section~\ref{sec:prev}: yes, for every $d\ge3$, even in $C^1$ domains. The value $+\infty$ in the theorem of
+Kriventsov and Li does occur, with a half-space as tangent cone.
+\item \emph{What stays true.} The index is bounded in every Lipschitz domain of the plane (item (2) below), and in all dimensions for $C^{1,\mathrm{Dini}}$ domains, for convex domains, for polytopes, and for the
+domains of Theorem~\ref{thm:mod}(b) and of items (1) and (5) below. The growth bound $O(r^{-a})$ of the source, which is all that its theorem on nodal sets needs, is not affected.
+\item \emph{No conflict with Tolsa's theorem}, which concerns sets of positive measure. In Theorem~\ref{thm:neg} the order of vanishing is infinite at the points of $S_f$ with $y_1=y_2=0$, that is, at one point if $d=3$
+and on a set of dimension $d-3$ if $d\ge4$; near every other point of $S_f$ the boundary is smooth and the index is bounded. In every $C^1$ domain $N_h(p,\cdot)$ is bounded near $0$ for almost
+every boundary point $p$ near which $h=0$ on the boundary: Tolsa's proof gives a finite lower limit at almost every $p$, and by Kriventsov and Li the limit exists.
+\end{itemize}
+
+\subsection*{Outline of the proof of Theorem~\ref{thm:neg}}
+\emph{Notation} ($d=3$). For $\gamma$ near $\frac\pi2$ let $K_\gamma=\{y\in\R^3:y_3>\cot\gamma\,|y'|\}$ be the circular cone of half-angle $\gamma$; $K_{\pi/2}$ is the half-space. Its \emph{modes} are the
+homogeneous harmonic functions $r^\nu P(\theta)\cos m\varphi$ and $r^\nu P(\theta)\sin m\varphi$ with zero boundary values ($r=|y|$, $\theta$ the angle with the $y_3$-axis, $\varphi$ the azimuth). The exponent is $\nu=\nu_{m,j}(\gamma)>0$, where $j$ is the number of zeros of $P$ in
+$(0,\gamma)$; it decreases strictly in $\gamma$, and $\nu_{m,j}(\frac\pi2)=m+2j+1$. If $\Omega$ coincides with $K_\gamma$ near $0$, then $h$ is there a sum of modes $Y$ with coefficients $c_Y$. We say that $h$ is
+\emph{dominated} by the mode $X$ if $c_X\ne0$ and $c_Y=0$ for every other mode $Y$ with $\nu_Y\le\nu_X$; then $N_h(0,r)\to(2\nu_X+3)\log2$.
+
+\emph{Step 1: two families of modes change their order.} Let $Z_j$ be the zonal mode ($m=0$, $j$ zeros), of degree $2j+1$ in the half-space, and $S_j$ the sectoral mode with $m=2j+1$ and no zeros, of
+degree $2j+2$. For every $\delta\in(0,\frac15]$ and all $j\ge j(\delta)$
+\begin{equation}\label{eq:swap}
+\nu_{Z_j}(\tfrac\pi2-\delta)>\nu_{S_j}(\tfrac\pi2-\delta),\qquad\nu_{S_j}(\tfrac\pi2+\delta)>\nu_{Z_{j+1}}(\tfrac\pi2+\delta),
+\end{equation}
+although in the half-space the exponent on the left is in both cases smaller by $1$ than the one on the right. Indeed $\nu_{0,j}(\gamma)/j\to\pi/\gamma$ as $j\to\infty$ by Sturm's comparison theorem, $\nu_{m,0}(\gamma)>m$ by
+comparison with $\operatorname{Re}(y_1+iy_2)^m$, and $\limsup_m\nu_{m,0}(\gamma)/m\le1/\sin\gamma$ for $\gamma<\frac\pi2$ by the variational principle; and $\pi/(2\gamma)>1/\sin\gamma$ for $\gamma<\frac\pi2$, while $\pi/\gamma<2$ for
+$\gamma>\frac\pi2$. (Example: the modes of degree $51$ and $52$ in the half-space have the exponents $54.50$ and $53.03$ in $K_{\pi/2-0.1}$.)
+
+\emph{Step 2: one small step.} Let $\Omega$ coincide with $K_\gamma$ near $0$, let $h$ be dominated by $X$, and let $\mathcal L$ be a finite set of other modes and $\varepsilon>0$. If $|\gamma'-\gamma|$ is small enough (depending only on $X$, $\mathcal L$, $\varepsilon$ and on a compact interval
+which contains the angles) and $s$ is small enough, one can change the boundary over $\{|y'|<2s\}$ by a function with gradient at most $\varepsilon$, and keep the values of $h$ on $|y|=1$, such that afterwards $\Omega$ coincides with
+$K_{\gamma'}$ near $0$, $c_X\ne0$, and the coefficients $c_Y$, $Y\in\mathcal L$, have prescribed values, provided that these are small relative to the size of $h$ at the scale $s$; for example $c_Y=0$ for all $Y\in\mathcal L$. The
+relative change of $h$ in $L^2(B(0,r))$ is at most $\varepsilon$ for $s/4\le r\le1$, and for fixed $r$ it tends to $0$ with $s$.
+
+\emph{Proof.} At the scale $s$ the function $h$ is close to a multiple of $X$ (after rescaling, $z=y/s$). Add to the graph a conical part, which changes $\gamma$ into $\gamma'$, and a combination $\sum p_i\psi_i(z')$ of smooth functions supported in
+$1<|z'|<2$. By Hadamard's formula the derivative of $c_Y$ with respect to $p_i$ is, up to a factor that is not zero and small errors,
+$\iint\psi_i\,r^{\nu_X-\nu_Y-2}\,t_X(\varphi)\,t_Y(\varphi)\,dr\,d\varphi$, where $t_X,t_Y$ are the factors $\cos m\varphi$ or $\sin m\varphi$ of the modes. The functions $r^{-\nu_Y}t_Y(\varphi)$, $Y\in\mathcal L$, are linearly independent; so
+the $\psi_i$ can be chosen such that the matrix of these derivatives is invertible. The errors are uniformly small for all $\Omega$, because only energy estimates and Sobolev's inequality are used, and Brouwer's fixed point theorem
+gives $p$ with exactly the prescribed coefficients.
+
+\emph{Step 3: from degree $N$ to degree $N+1$.} Let $\Omega$ be a half-space near $0$, let $N$ be large, let $h$ be dominated by the mode $X$ of degree $N$ in the list $Z_j,S_j,Z_{j+1},S_{j+1},\dots$, and let $X'$ be the next mode of the list. Let
+$\gamma_*=\frac\pi2-\delta$ if $X$ is zonal and $\gamma_*=\frac\pi2+\delta$ if $X$ is sectoral, so that $\nu_X(\gamma_*)>\nu_{X'}(\gamma_*)$ by \eqref{eq:swap}. Go from $\frac\pi2$ to $\gamma_*$ in finitely many small steps, and give in each
+step the coefficient $0$ to all other modes of a large finite set; then $h$ stays dominated by $X$. In one more step, at the angle $\gamma_*$, give $X'$ a small coefficient that is not zero. In $K_{\gamma_*}$ the mode $X'$
+decays more slowly than $X$, and all other modes that decay as slowly as $X'$ have the coefficient $0$; so $h$ is now dominated by $X'$. Return to $\frac\pi2$ in small steps, again with the coefficient $0$ for all other modes of the
+set, $X$ included. At the end $\Omega$ is a half-space near $0$ and $h$ is dominated by $X'$, of degree $N+1$.
+
+\emph{Step 4: iteration.} Start with the half-space and with $h$ equal to a zonal mode of large degree. Repeat Step~3 with $N\to\infty$ at rapidly decreasing scales, with angles $\delta_N\to0$, as Step~1 permits, and with changes of the gradient at most $\delta_N$. The slopes tend to $0$ at the vertex, so the limit domain lies
+above the graph of a function $f\in C^1$ with $\nabla f(0)=0$. The relative changes of $h$ on every fixed ball are summable. Hence the functions converge to a harmonic function $h$, which is not zero because its values on $|y|=1$
+have never been changed. At the scales of the $N$-th stage $h$ is, up to a relative error of at most $\frac18$ in $L^2$, a sum of modes with exponents at least $\mu_N$, where $\mu_N\to\infty$; so
+$N_h(0,r)\ge(2\mu_N+3)\log2-1$ there. This gives the limit, and with the mean value inequality for $|h|$ the decay of every order.
+
+\emph{Dimension $d\ge4$.} Take $f(y_1,y_2)$ and $h(y_1,y_2,y_d)$ with the functions of dimension three. $\square$
+
+\emph{Two proofs.} There are two complete proofs, found independently of each other (see the audit records). The second one uses only cones that are narrower than the half-space. It follows the $p$-th exponent, $p=N(N+1)/2$, counted with multiplicity,
+from its value $N$ in the half-space to an angle $\frac\pi2-a$, $a=O(1/N)$, at which it coincides with the next one, and then the $(p+1)$-st back to the half-space, where its value is $N+1$. On the way exponents of different order $m$ cross many
+times; at each crossing the leading term of $h$ is turned inside the (nearly) degenerate eigenspace by small perturbations of the boundary that are not rotationally symmetric. In this proof the slopes are
+$O(1/N)$ at the scales where the degree is about $N$; by Theorem~\ref{thm:mod}(a) slopes of smaller order would not suffice.
+
+\emph{Credit.} The scheme is a boundary version of the examples of Pli\'s \cite{Pl63} and Miller \cite{Mi74}: there are two families of solutions that react differently to a change of the coefficients, and one passes from one family to the other at smaller and smaller
+scales. New as far as we can tell: Theorem~\ref{thm:neg}, and its realization by circular cones, zonal and sectoral modes and exact cancellation of the slowly decaying modes.
+
+\subsection*{Complement: a dichotomy with a rate; bounded index beyond Dini moduli}
+\begin{theorem}\label{thm:mod}
+Let $d\ge2$ and let $\Omega\subset\R^d$ be a domain with $\Omega\cap B(0,1)=\{y\in B(0,1):y_d>f(y')\}$, where $f\in C^1$, $f(0)=0$, $|\nabla f|\le L$ and $|\nabla f(x')-\nabla f(y')|\le\omega(|x'-y'|)$ for $|x'|,|y'|<1$, and
+$\omega$ is positive and nondecreasing with $\omega(0+)=0$. Let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B(0,1)$.
+\begin{itemize}
+\item[(a)] There are $c,C>0$, depending only on $d$, and $\rho_0\in(0,\frac1{256}]$, depending only on $L$ and $\omega$, such that for every $p\in\partial\Omega\cap B(0,\frac14)$: if
+$N_h(p,r)\le\frac c{\omega(128r)}-C$ for one $r\in(0,\rho_0]$, then $N_h(p,\rho)\le N_h(p,r)+C$ for all $\rho\in(0,r]$. So either $N_h(p,\cdot)$ is bounded on $(0,\rho_0]$, or
+$N_h(p,r)>\frac c{\omega(128r)}-C$ for all $r\in(0,\rho_0]$.
+\item[(b)] There is an absolute constant $C_*$ such that
+\[
+\sup\bigl\{N_h(p,r):\ p\in\partial\Omega\cap B(0,\tfrac14),\ 0<r<\tfrac1{16}\bigr\}<\infty
+\]
+whenever $\int_r^1\omega(t)\frac{dt}t-\frac1{C_*}\log\log\frac1r$ is not bounded below as $r\to0$; for example, if $\omega(r)\le\frac{\varepsilon}{\log(1/r)}$ for small $r$, with some $\varepsilon<\frac1{C_*}$. The supremum is then
+bounded in terms of $d$, $L$, $\omega$ and the supremum of $N_h(p,r)$ over the same $p$ and $\frac{\rho_0}2\le r<\frac1{16}$.
+\end{itemize}
+\end{theorem}
+\noindent So the Dini condition $\int_0\omega(t)\frac{dt}t<\infty$ is not necessary for a bounded index in the class of all domains with a given modulus $\omega$. For $d=2$ the index is always bounded, by (2) below; the content is $d\ge3$.
+
+\emph{Idea of the proof.} Let $k\ge1$ be an integer and $K=2k+1+d$; $K\log2$ is the doubling index of a function that is homogeneous of degree $k+\frac12$, halfway between two exponents of the half-space. If $v$ is harmonic in the half-space with zero boundary
+values, then $r^{-K}\int_{B(0,r)}v^2$ is a sum of odd (positive and negative) powers of $r$ with non-negative coefficients; so its values at $2r$ and $r/2$ add up to at least $\frac52$ times its value at $r$. If $N_h(p,r)\le K\log2<N_h(p,r/2)$, then for $h$ and balls
+around $p$ the same two values add up to less than twice the value at $r$. Let $\tau\le2\omega(128r)$ be the Lipschitz constant of $\partial\Omega\cap B(p,64r)$ as a graph over the tangent plane at $p$. After flattening the boundary, $h$ differs at these
+scales from such a function $v$ by a relative error of at most $C(d)\tau k$. The point is that $C(d)$ does not depend on $k$: since $k+\frac12$ is not an exponent of the half-space, the equation $\Delta w=\operatorname{div}F$ has a solution operator for
+functions of growth $r^{k+1/2}$ whose kernel is bounded independently of $k$. Hence the index cannot pass the value $K\log2$ from below, going to smaller scales, as long as $\tau k\le c(d)$. This gives (a). By \cite[Lemma~4]{LMNN21} the index grows
+at most by a factor $1+C\omega$ per dyadic scale, so $N_h(p,r)\le M\exp(C_*\int_r^1\omega(t)\frac{dt}t)$; under the hypothesis of (b), which for nondecreasing $\omega$ is equivalent to
+$\liminf_{r\to0}\omega(r)\exp(C_*\int_r^1\omega(t)\frac{dt}t)=0$, this is below the threshold in (a) at some scale, uniformly in $p$.
+
+\emph{Credit.} That $N_h(p,\cdot)$ is bounded or tends to infinity is due to Kriventsov and Li \cite[Theorem~1.3]{KL25}. The interior analogue of (b), with the same borderline, is known: the theorem of Koch and Tataru quoted in Section~\ref{sec:prev}. Also there the exponents of the
+weights have to avoid the spectrum, and perturbations of size $c/\kappa$ are harmless for the exponent $\kappa$ \cite[Proposition~5.1]{KT01}. It does not imply (b), because a flattened $C^1$ boundary gives no control of $\nabla g$. In the interior, for continuous
+coefficients, Jiang and Wang \cite[Theorem~3.8]{JW26} prove almost monotonicity of the index under a condition that is exponential in an a priori bound for the index. New as far as we can tell: the rate in (a), which is linear in the index and
+needs no a priori bound, and (b) at the boundary of $C^1$ domains.
+
+\subsection*{Older results: domains with a bounded index}
+The answer to the Question is yes for Lipschitz graph cones with Dini-flat sides and for stratified uniformly Dini-conical domains, in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane; the doubling index is almost monotone at the vertex of every small bi-Lipschitz perturbation of a Lipschitz graph cone, hence bounded at Dini-conical points; and it is bounded at log-spiral vertices with moderate twist. Every item below is verified (passed hostile audit and blind reconstruction).
+
+Notation as in the Precise restatement; (H$_L$) denotes its hypotheses with Lipschitz constant $L$, and $S(h)=\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ 0<r<R/16\}$. A \emph{Lipschitz graph cone} (with constant $L$) is, after a rotation, $T=\{y_d>g(y')\}$ with $g$ Lipschitz (with constant $L$) and positively homogeneous of degree~$1$; its \emph{spine} $S(T)=\{v:T+v=T\}$ is a linear subspace. Let $\tau_T(p,\rho)$ be the infimum of the $\tau$ with $\partial T\cap B(p,17\rho)\in Lip(\tau)$. $T$ is \emph{Dini-flat off its spine} if $\tau_T(p,\rho)\le\bar\omega(\rho/\operatorname{dist}(p,S(T)))$ for all $p\in\partial T\setminus S(T)$ and $0<\rho\le c_1\operatorname{dist}(p,S(T))$, for some $c_1\in(0,\frac1{32}]$ and a nondecreasing $\bar\omega<\frac1{64}$ with $\int_0^{c_1}\bar\omega(u)\,du/u<\infty$.
+\begin{itemize}
+\item[(1)] \emph{Conical points with Dini-flat sides}. Let (H$_L$) hold, with any $d\ge2$ and any $L<\infty$, and let $\Omega\cap B=T\cap B$ for a Lipschitz graph cone $T$ with vertex $x$ that is Dini-flat off its spine. Then $S(h)<\infty$. Examples: $T=\{y_d>|y'|\,\psi(y'/|y'|)\}$ with $\psi\in C^{1,\mathrm{Dini}}(\mathbb S^{d-2})$; in particular every circular cone $\{y_d>a|y'|\}$, $a\in\R$ (for $a<0$ the complement of a convex cone), and the products $T_0\times\R^m$ of such cones with Euclidean factors.
+\item[(2)] \emph{The plane}. If $d=2$, then $S(h)<\infty$ under (H$_L$) for every $L<\infty$.
+\item[(3)] \emph{Recovered results, with explicit constants.} (a) At the vertex of an exact cone $T=\{t\omega:t>0,\ \omega\in\Sigma\}$, $\Sigma\subset\mathbb S^{d-1}$ open, $t\mapsto\log H_h(0,e^t)$ is convex, so $r\mapsto N_h(0,r)$ is nondecreasing. (b) If (H$_L$) holds with any $d$ and $L$ and $\partial\Omega\cap B$ lies in finitely many hyperplanes, then $S(h)<\infty$. (c) \cite[Lemma~4]{LMNN21} at one scale with an explicit constant: $N_h(p,\rho)\le(1+84\tau)N_h(p,2\rho)$ if $\partial\Omega\cap B(p,17\rho)\in Lip(\tau)$, $\tau<\frac1{64}$; iterated, $N_h(p,r)\le\exp\bigl(122\int_r^{\rho_0}\tau(p,t)\,dt/t\bigr)N_h(p,2^kr)$ with $2^kr\in(\rho_0/2,\rho_0]$. Hence uniformly Dini-flat boundaries have $S(h)<\infty$, and if the flatness at scale $t$ is at most $\bar\tau(t)$, then $N_h(x_0,r)\le A\exp\bigl(122\int_r^{\rho_0}\bar\tau(t)\,dt/t\bigr)$; e.g.\ $A(\rho_0/r)^{122\tau_0}$ for $\bar\tau\equiv\tau_0$ (the source's $r^{-a}$ with $a=122\tau_0$) and $A(\log(e\rho_0/r))^{122c}$ for $\bar\tau(t)=c/\log(e\rho_0/t)$; in the last case the index is even bounded if $c$ is small, by Theorem~\ref{thm:mod}(b).
+\item[(4)] \emph{Conical almost monotonicity}. Let $T$ be a Lipschitz graph cone with constant $L\ge0$, let $\Theta:\R^d\to\R^d$ satisfy $\Theta(0)=0$ and $\operatorname{Lip}(\Theta-\mathrm{id})\le\beta\le\beta_0(L):=\frac1{68(1+L^2)}$ (then $\Theta$ is a bi-Lipschitz homeomorphism), let $\rho>0$, and let $D$ be a domain with $D\cap B(0,17\rho)=\Theta(T)\cap B(0,17\rho)$. If $u\in C(\overline D)$, $u\not\equiv0$, is harmonic in $D$ and $u=0$ on $\partial D\cap B(0,17\rho)$, then, with $H_u$ and $N_u$ computed in $D$,
 \[
 N_u(0,\rho)\le\bigl(1+34(1+L^2)\beta\bigr)\,N_u(0,2\rho).
 \]
-The constants depend only on $L$: not on $d$, $\rho$, $u$ or the cone, and no compactness of a family of cones is needed. This answers positively the conical almost monotonicity problem left open in the first pass (Problem~2 of version~1 of the paper). Consequently the doubling index is bounded at \emph{Dini-conical} points. Let $h$ be as in the Precise restatement, $p\in\partial\Omega\cap B$, and let $\beta(t)$ be the infimum of the $\beta$ for which $\Omega\cap B(p,17t)=\Theta(T)\cap B(p,17t)$ with $T$ and $\Theta$ as above, except that $\Theta(0)=p$; the cone may change with $t$. If $B(p,17\rho_0)\subset B$ and $\beta(t)<\beta_0(L)$ for $t\le\rho_0$, then $N_h(p,r)\le\exp\bigl(49(1+L^2)\int_r^{\rho_0}\beta(t)\,dt/t\bigr)N_h(p,2^kr)$ whenever $k\ge0$ and $2^kr\in(\rho_0/2,\rho_0]$; so $\int_0^{\rho_0}\beta(t)\,dt/t<\infty$ implies $\sup_{0<r\le\rho_0}N_h(p,r)<\infty$.
-\item[(5)] \emph{Stratified uniformly Dini-conical domains} (Theorem~G of the second pass). For $q\in\partial\Omega$ and $t>0$ let $\varepsilon_\Omega(q,t)$ be the infimum of $t^{-1}\operatorname{ess\,sup}_{|w'|<4t}\bigl(F(w')-w'\cdot\nabla F(w')\bigr)$ over the orthonormal frames centred at $q$ in which $\Omega\cap B(q,17t)=\{y\in B(q,17t):y_d>F(y')\}$ with $F$ Lipschitz and $F(0)=0$. This \emph{one-sided Euler defect} vanishes if $\Omega$ coincides in $B(q,17t)$ with a Lipschitz graph cone with vertex $q$ (Euler's identity), and it is $O((1+L^2)\beta)$ for the perturbed cones of (4). Let (H$_L$) hold, in the graph coordinates of the Precise restatement with $x=0$, let $G$ be the part of $\partial\Omega$ over $\{|y'|\le R/(2\sqrt{1+L^2})\}$, and let $G=\Sigma_0,\Sigma_1,\dots,\Sigma_m$ be compact subsets of $\partial\Omega\cap\overline{B(0,R/2)}$ (the strata), $\Sigma_{m+1}=\varnothing$. For $q\in\Sigma_j\setminus\Sigma_{j+1}$ put $s(q)=\min\{\operatorname{dist}(q,\Sigma_{j+1}),R\}$. Suppose that $\Omega$ is \emph{uniformly Dini-conical} along the strata: $\varepsilon_\Omega(q,t)\le\bar\varepsilon(t/s(q))$ for all $j$, all $q\in\Sigma_j\setminus\Sigma_{j+1}$ and all $0<t\le c_1s(q)$, where $c_1>0$ and $\bar\varepsilon$ is nondecreasing with $\int_0^{c_1}\bar\varepsilon(u)\,du/u<\infty$. Then $\sup\{N_h(x_0,r):x_0\in G,\ 0<r<R/16\}<\infty$. Hence $S(h)<\infty$ if every $p\in\partial\Omega\cap\overline{B(x,R/4)}$ is the base point of such a stratification, in the coordinates translated to $p$ and with some $R_p\le\frac34R$ in place of $R$. Item (1) is the case in which the only deeper stratum is the spine. Examples, each with $S(h)<\infty$ for every $L$:\\
+The constants depend only on $L$: not on $d$, $\rho$, $u$ or the cone, and no compactness of a family of cones is needed. Consequently the doubling index is bounded at \emph{Dini-conical} points. Let $h$ be as in the Precise restatement, $p\in\partial\Omega\cap B$, and let $\beta(t)$ be the infimum of the $\beta$ for which $\Omega\cap B(p,17t)=\Theta(T)\cap B(p,17t)$ with $T$ and $\Theta$ as above, except that $\Theta(0)=p$; the cone may change with $t$. If $B(p,17\rho_0)\subset B$ and $\beta(t)<\beta_0(L)$ for $t\le\rho_0$, then $N_h(p,r)\le\exp\bigl(49(1+L^2)\int_r^{\rho_0}\beta(t)\,dt/t\bigr)N_h(p,2^kr)$ whenever $k\ge0$ and $2^kr\in(\rho_0/2,\rho_0]$; so $\int_0^{\rho_0}\beta(t)\,dt/t<\infty$ implies $\sup_{0<r\le\rho_0}N_h(p,r)<\infty$.
+\item[(5)] \emph{Stratified uniformly Dini-conical domains}. For $q\in\partial\Omega$ and $t>0$ let $\varepsilon_\Omega(q,t)$ be the infimum of $t^{-1}\operatorname{ess\,sup}_{|w'|<4t}\bigl(F(w')-w'\cdot\nabla F(w')\bigr)$ over the orthonormal frames centred at $q$ in which $\Omega\cap B(q,17t)=\{y\in B(q,17t):y_d>F(y')\}$ with $F$ Lipschitz and $F(0)=0$. This \emph{one-sided Euler defect} vanishes if $\Omega$ coincides in $B(q,17t)$ with a Lipschitz graph cone with vertex $q$ (Euler's identity), and it is $O((1+L^2)\beta)$ for the perturbed cones of (4). Let (H$_L$) hold, in the graph coordinates of the Precise restatement with $x=0$, let $G$ be the part of $\partial\Omega$ over $\{|y'|\le R/(2\sqrt{1+L^2})\}$, and let $G=\Sigma_0,\Sigma_1,\dots,\Sigma_m$ be compact subsets of $\partial\Omega\cap\overline{B(0,R/2)}$ (the strata), $\Sigma_{m+1}=\varnothing$. For $q\in\Sigma_j\setminus\Sigma_{j+1}$ put $s(q)=\min\{\operatorname{dist}(q,\Sigma_{j+1}),R\}$. Suppose that $\Omega$ is \emph{uniformly Dini-conical} along the strata: $\varepsilon_\Omega(q,t)\le\bar\varepsilon(t/s(q))$ for all $j$, all $q\in\Sigma_j\setminus\Sigma_{j+1}$ and all $0<t\le c_1s(q)$, where $c_1>0$ and $\bar\varepsilon$ is nondecreasing with $\int_0^{c_1}\bar\varepsilon(u)\,du/u<\infty$. Then $\sup\{N_h(x_0,r):x_0\in G,\ 0<r<R/16\}<\infty$. Hence $S(h)<\infty$ if every $p\in\partial\Omega\cap\overline{B(x,R/4)}$ is the base point of such a stratification, in the coordinates translated to $p$ and with some $R_p\le\frac34R$ in place of $R$. Item (1) is the case in which the only deeper stratum is the spine. Examples, each with $S(h)<\infty$ for every $L$:\\
 (a) $C^{1,\mathrm{Dini}}$ perturbations of polyhedral cones, in every dimension: $\Omega\cap B=\{y_d>g(y')+\phi(y')\}\cap B$, where $g$ is continuous, positively homogeneous of degree~$1$ and linear on each cone of a finite complete polyhedral fan in $\R^{d-1}$, and $\phi\in C^{1,\mathrm{Dini}}$, $\phi(0)=0$;\\
 (b) cones twisting at a Dini rate ($d=3$): $\Omega\cap B=\{y_3>r\,\psi(\theta-\vartheta(r))\}\cap B$ in polar coordinates $y'=(r\cos\theta,r\sin\theta)$, with $\psi\in C^2(\R/2\pi\Z)$, $\vartheta\in C^2((0,R))$, $r|\vartheta'(r)|$ and $r^2|\vartheta''(r)|$ bounded, and $\int_0\sup_{0<r<s}r|\vartheta'(r)|\,ds/s<\infty$; such domains need not converge to their tangent cone at a Dini rate;\\
 (c) cones in $\R^3$ over curvilinear polygons: $\Omega\cap B=\{y_3>r\,\psi(\theta)\}\cap B$ with $\psi$ continuous, $2\pi$-periodic and $C^{1,\mathrm{Dini}}$ on each of finitely many closed arcs covering the circle.\\
-For $d\ge3$ these classes contain domains not covered by (1), (3b), \cite{CZ24}, or by convexity or quasiconvexity \cite{AEK95,ZZ26}: for example (a) with $g$ not convex and $\phi$ not linear near $0$, (b) with $\psi$ not constant, $r\psi(\theta)$ not convex and $\vartheta$ not constant near $0$, and (c) with a reentrant corner and a curved side.
-\item[(6)] \emph{Log-spiral vertices} (third pass). Let $d=3$, $\beta\in\R$, $\psi\in C^2(\R/2\pi\Z)$, $T=\{y_3>|y'|\,\psi(\theta-\beta\log|y'|)\}$, and let $\Omega\cap B=T\cap B$ with (H$_L$). In the coordinates $y=e^tR_{\beta t}\omega$ ($R_\alpha$ the rotation about the $y_3$-axis) the function $w=e^{t/2}h$ solves $(\partial_t-\beta J)^2w=Bw$, $B=-\Delta_{\mathbb S^2}+\frac14$, $J$ the rotation generator, and its exponents are the eigenvalues $\mu$ of the pencil $(\mu-\beta J)^2-B$; they lie in the double sector $|\operatorname{Im}\mu|\le|\beta|m_X|\operatorname{Re}\mu|$, where $m_X=(1+((\min\psi)_+)^2)^{-1/2}$ is the largest distance to the axis on $T\cap\mathbb S^2$. (a) \emph{Dichotomy:} either $N_h(0,\cdot)$ is bounded near $0$, with explicit asymptotics, or $h$ vanishes to infinite order at the vertex. (b) If $|\beta|m_X<1$, i.e.\ $|\beta|<(1+((\min\psi)_+)^2)^{1/2}$, infinite-order vanishing is impossible, so $S(h)<\infty$ for every $\psi\in C^2$ and every Lipschitz constant. (c) A change of slicing (gauge) extends (b) beyond this threshold whenever $(\min\psi)_+<(\max\psi)_+$; for $\psi=0.3+0.5\cos2x$ the conclusion holds for every $|\beta|\le1.15$ (computer-assisted, interval arithmetic). (d) Exact modes show that at a spiral vertex the doubling index can be periodic in $\log r$ and not eventually monotone, unlike at the vertex of an exact cone, (3a).
+For $d\ge3$ these classes contain domains not covered by (1), (3b), \cite{CZ24}, or by convexity or a one-sided Dini condition \cite{AEK95,ZZ26}: for example (a) with $g$ not convex and $\phi$ not linear near $0$, (b) with $\psi$ not constant, $r\psi(\theta)$ not convex and $\vartheta$ not constant near $0$, and (c) with a reentrant corner and a curved side.
+\item[(6)] \emph{Log-spiral vertices}. Let $d=3$, $\beta\in\R$, $\psi\in C^2(\R/2\pi\Z)$, $T=\{y_3>|y'|\,\psi(\theta-\beta\log|y'|)\}$, and let $\Omega\cap B=T\cap B$ with (H$_L$). In the coordinates $y=e^tR_{\beta t}\omega$ ($R_\alpha$ the rotation about the $y_3$-axis) the function $w=e^{t/2}h$ solves $(\partial_t-\beta J)^2w=Bw$, $B=-\Delta_{\mathbb S^2}+\frac14$, $J$ the rotation generator, and its exponents are the eigenvalues $\mu$ of the pencil $(\mu-\beta J)^2-B$; they lie in the double sector $|\operatorname{Im}\mu|\le|\beta|m_X|\operatorname{Re}\mu|$, where $m_X=(1+((\min\psi)_+)^2)^{-1/2}$ is the largest distance to the axis on $T\cap\mathbb S^2$. (a) \emph{Dichotomy:} either $N_h(0,\cdot)$ is bounded near $0$, with explicit asymptotics, or $h$ vanishes to infinite order at the vertex. (b) If $|\beta|m_X<1$, i.e.\ $|\beta|<(1+((\min\psi)_+)^2)^{1/2}$, infinite-order vanishing is impossible, so $S(h)<\infty$ for every $\psi\in C^2$ and every Lipschitz constant. (c) A change of slicing (gauge) extends (b) beyond this threshold whenever $(\min\psi)_+<(\max\psi)_+$; for $\psi=0.3+0.5\cos2x$ the conclusion holds for every $|\beta|\le1.15$ (computer-assisted, interval arithmetic). (d) Exact modes show that at a spiral vertex the doubling index can be periodic in $\log r$ and not eventually monotone, unlike at the vertex of an exact cone, (3a).
 \end{itemize}
 
-\emph{Proof in brief.} First pass. (2): the Riemann map onto a half-disc extends quasiconformally across the Lipschitz graph, hence its boundary correspondence is quasisymmetric; odd reflection and interior monotonicity of the doubling index give the bound. (3a): expanding $h$ in the Dirichlet eigenfunctions of $\Sigma$ gives $H_h(0,r)=\sum_kb_kr^{\beta_k}$ with $b_k\ge0$, which is log-convex in $\log r$ by H\"older's inequality. (3b): at every boundary point a polyhedral graph is exactly conical at small scales; induction on the dimension of the spine, with (3a) on the spine and a compactness argument at the transition scales. (3c): the source's proof of \cite[Lemma~4]{LMNN21} (star-shapedness and the convexity inequality of Kukavica--Nystr\"om \cite{KN98}) with the constants tracked. (1): (3a) on the spine, (3c) iterated off it, where the flatness errors are summable over dyadic scales, and compactness in between.
+\emph{Proofs in brief.} (2): the Riemann map onto a half-disc extends quasiconformally across the Lipschitz graph, hence its boundary correspondence is quasisymmetric; odd reflection and interior monotonicity of the doubling index give the bound. (3a): expanding $h$ in the Dirichlet eigenfunctions of $\Sigma$ gives $H_h(0,r)=\sum_kb_kr^{\beta_k}$ with $b_k\ge0$, which is log-convex in $\log r$ by H\"older's inequality. (3b): at every boundary point a polyhedral graph is exactly conical at small scales; induction on the dimension of the spine, with (3a) on the spine and a compactness argument at the transition scales. (3c): the source's proof of \cite[Lemma~4]{LMNN21} (star-shapedness and the convexity inequality of Kukavica--Nystr\"om \cite{KN98}) with the constants tracked. (1): (3a) on the spine, (3c) iterated off it, where the flatness errors are summable over dyadic scales, and compactness in between.
 
-Second pass. (4): $\Theta(T)$ is the epigraph of a Lipschitz function $F$ with $F(0)=0$, and Euler's identity $y'\cdot\nabla g(y')=g(y')$ for the homogeneous $g$ gives $|F(w')-w'\cdot\nabla F(w')|\le2.1(1+L^2)\beta|w'|$ for a.e.\ $w'$, with no loss at the vertex. Such a small one-sided Euler defect makes the smoothed domains of the proof of (3c) star-shaped about the shifted centre $x_1=a\rho e_d$, $a=O((1+L^2)\beta)$, in a ball $B(x_1,\sigma)$ with $(4-a)\rho<\sigma<4\rho$. The Kukavica--Nystr\"om inequality about $x_1$ with the radii $(1-a)\rho<(2+a)\rho<(4-a)\rho$ and the inclusions $B(x_1,(1-a)\rho)\subset B(0,\rho)$, $B(0,2\rho)\subset B(x_1,(2+a)\rho)$, $B(x_1,(4-a)\rho)\subset B(0,4\rho)$ give (4); its Dini consequence follows by iterating over dyadic scales. The same argument gives $N_h(q,t)\le(1+3.99\,\varepsilon_\Omega(q,t))N_h(q,2t)$ whenever $\varepsilon_\Omega(q,t)\le\frac4{33}$ and $B(q,17t)\subset B$. (5): downward induction over the strata. Below the scale $c_1s(q)$ this one-scale inequality is iterated, and the Dini condition makes the errors summable; at scales comparable to $s(q)$ a compactness lemma, uniform over all epigraphs of $L$-Lipschitz functions, is applied at a nearest point of the deeper stratum; above $2s(q)$ a change of centre reduces to that point. In the examples the defect is computed directly: the polyhedral part has zero defect at scales below a fixed multiple of the distance to the deeper strata, a $C^1$ term whose gradient has modulus of continuity $\omega$ adds at most $4\omega(4t)$, the geometry of the fan is controlled by Hoffman's error bound \cite{Hof52}, and for twisting cones $F-y'\cdot\nabla F=r^2\vartheta'(r)\,\psi'(\theta-\vartheta(r))$.
+(4): $\Theta(T)$ is the epigraph of a Lipschitz function $F$ with $F(0)=0$, and Euler's identity $y'\cdot\nabla g(y')=g(y')$ for the homogeneous $g$ gives $|F(w')-w'\cdot\nabla F(w')|\le2.1(1+L^2)\beta|w'|$ for a.e.\ $w'$, with no loss at the vertex. Such a small one-sided Euler defect makes the smoothed domains of the proof of (3c) star-shaped about the shifted centre $x_1=a\rho e_d$, $a=O((1+L^2)\beta)$, in a ball $B(x_1,\sigma)$ with $(4-a)\rho<\sigma<4\rho$. The Kukavica--Nystr\"om inequality about $x_1$ with the radii $(1-a)\rho<(2+a)\rho<(4-a)\rho$ and the inclusions $B(x_1,(1-a)\rho)\subset B(0,\rho)$, $B(0,2\rho)\subset B(x_1,(2+a)\rho)$, $B(x_1,(4-a)\rho)\subset B(0,4\rho)$ give (4); its Dini consequence follows by iterating over dyadic scales. The same argument gives $N_h(q,t)\le(1+3.99\,\varepsilon_\Omega(q,t))N_h(q,2t)$ whenever $\varepsilon_\Omega(q,t)\le\frac4{33}$ and $B(q,17t)\subset B$. (5): downward induction over the strata. Below the scale $c_1s(q)$ this one-scale inequality is iterated, and the Dini condition makes the errors summable; at scales comparable to $s(q)$ a compactness lemma, uniform over all epigraphs of $L$-Lipschitz functions, is applied at a nearest point of the deeper stratum; above $2s(q)$ a change of centre reduces to that point. In the examples the defect is computed directly: the polyhedral part has zero defect at scales below a fixed multiple of the distance to the deeper strata, a $C^1$ term whose gradient has modulus of continuity $\omega$ adds at most $4\omega(4t)$, the geometry of the fan is controlled by Hoffman's error bound \cite{Hof52}, and for twisting cones $F-y'\cdot\nabla F=r^2\vartheta'(r)\,\psi'(\theta-\vartheta(r))$.
 
-Third pass. (6): a numerical-range computation localizes the spectrum of the pencil; a Laplace transform in $t$ with a contour shift gives a Kondrat'ev-type expansion at the vertex; if $|\beta|m_X<1$ the spectral sector has opening below $\pi/2$, and a Phragm\'en--Lindel\"of argument for the resolvent (of order at most $2$, via regularized determinants) excludes solutions decaying faster than every exponential. Re-slicing by the level sets of $t+g(\omega)$ conjugates the pencil and changes the sector.
+(6): a numerical-range computation localizes the spectrum of the pencil; a Laplace transform in $t$ with a contour shift gives a Kondrat'ev-type expansion at the vertex; if $|\beta|m_X<1$ the spectral sector has opening below $\pi/2$, and a Phragm\'en--Lindel\"of argument for the resolvent (of order at most $2$, via regularized determinants) excludes solutions decaying faster than every exponential. Re-slicing by the level sets of $t+g(\omega)$ conjugates the pencil and changes the sector.
 
-\emph{Credit.} Third pass: the methods behind (6) (Agmon--Nirenberg, Kondrat'ev, Keldysh-type completeness, Phragm\'en--Lindel\"of) are known in substance; the statements in (6) are new as far as we can tell. First pass: (2) is folklore-level: it is the remark recorded in Section~\ref{sec:prev}, the conformal method of \cite{Vit26}, now written out. (3a) is classical (separation of variables). (3b) is known in substance: Cai--Zhuge \cite[Lemma~4.1]{CZ24}. (3c) is \cite[Lemma~4]{LMNN21} with explicit constants, and its Dini consequence is the $C^{1,\mathrm{Dini}}$ case of \cite{AE97,KN98}. New as far as we can tell: (1), which is elementary given (3a) and (3c), and the explicit growth bounds in (3c). Second pass: the shifted-centre monotonicity mechanism, i.e.\ almost monotonicity of the doubling index from star-shapedness about an interior point above the boundary point, or equivalently from a small one-sided Euler defect, is known in substance from \cite[Lemma~4]{LMNN21} and Zhu--Zhuge \cite{ZZ26} (Lemmas~3.3--3.4 of arXiv v1). So are its Dini iteration at a single point (\cite{ZZ26}, Remark~3.6 of arXiv v1) and the single-stratum case of (5), which contains the Dini-quasiconvex domains. New as far as we can tell: the Euler-defect bound for bi-Lipschitz perturbations of Lipschitz graph cones, uniform up to the vertex, and hence (4) with constants depending only on $L$ (elementary; version~1 of the paper sketched this route without details); and (5) with several strata, with the examples (a)--(c) (modest; (a) and (c) are instances of the extension to piecewise smooth domains that Cai and Zhuge \cite[\S1]{CZ24} anticipate without pursuing it).
+\emph{Credit.} (2) is folklore-level: the conformal method of \cite{Vit26}, written out. (3a) is classical (separation of variables). (3b) is known in substance: Cai--Zhuge \cite[Lemma~4.1]{CZ24}. (3c) is \cite[Lemma~4]{LMNN21} with explicit constants, and its Dini consequence is the $C^{1,\mathrm{Dini}}$ case of \cite{AE97,KN98}. New as far as we can tell: (1), which is elementary given (3a) and (3c), and the explicit growth bounds in (3c). For (4) and (5) the shifted-centre monotonicity mechanism, i.e.\ almost monotonicity of the doubling index from star-shapedness about an interior point above the boundary point, or equivalently from a small one-sided Euler defect, is known in substance from \cite[Lemma~4]{LMNN21} and Zhu--Zhuge \cite{ZZ26} (Lemmas~3.3--3.4 of arXiv v1). So are its Dini iteration at a single point (\cite{ZZ26}, Remark~3.6 of arXiv v1) and the single-stratum case of (5), which contains the Dini-quasiconvex domains. New as far as we can tell: the Euler-defect bound for bi-Lipschitz perturbations of Lipschitz graph cones, uniform up to the vertex, and hence (4) with constants depending only on $L$ (elementary); and (5) with several strata, with the examples (a)--(c) (modest; (a) and (c) are instances of the extension to piecewise smooth domains that Cai and Zhuge \cite[\S1]{CZ24} anticipate without pursuing it). The methods behind (6) (Agmon--Nirenberg, Kondrat'ev, Keldysh-type completeness, Phragm\'en--Lindel\"of) are known in substance; the statements in (6) are new as far as we can tell.
 
-\noindent\emph{Still open:} the Question for general Lipschitz, and already for $C^1$, boundaries in $d\ge3$, also with small Lipschitz constant. The method of (4) and (5) loses a factor $1+O(\eta)$ at each dyadic scale, where $\eta$ is the one-sided Euler defect at that scale: a $C^1$ boundary has $\eta\to0$, but not necessarily summably, and a general Lipschitz boundary can have a large one-sided defect at every point and every scale. Also open: bounded vertex doubling for log-spiral vertices with large twist (by (6)(a) it is equivalent to strong unique continuation at the vertex; the missing step is that no solution of $(\partial_t-\beta J)^2w=Bw$ on a half-cylinder decays faster than every exponential when no gauge has opening below $\pi/4$) and for log-periodic vertices; and a quantitative bound $S(h)\le\Phi_{d,L}\bigl(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\}\bigr)$, which we cannot decide even for $d=2$ --- all our bounds for $S(h)$ are qualitative.
-\end{quote}
+\subsection*{What remains open}
+The Question itself is settled in all dimensions. Open refinements:
+\begin{itemize}
+\item \emph{The sharp modulus of continuity}, $d\ge3$. Is the index bounded for $\omega(r)=\frac C{\log(1/r)}$ with large $C$, or for any other explicit modulus that is not covered by Theorem~\ref{thm:mod}(b)? The proof of
+Theorem~\ref{thm:neg} gives no explicit modulus. For every $C^1$ domain and every $h$ with unbounded index at $p$ one has $N_h(p,r)>\frac c{\omega(128r)}-C$ and
+$\int_r^1\omega(t)\frac{dt}t\ge\frac1{C_*}\log\log\frac1r-C'$ for small $r$.
+\item \emph{A quantitative bound in the plane}: is $S(h)\le\Phi_L\bigl(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\}\bigr)$ for $d=2$? For $d\ge3$ there is no such bound, for any $L>0$: for the function of Theorem~\ref{thm:neg} the right-hand
+side is finite.
+\item \emph{Special vertices}: is the index bounded at log-spiral vertices with large twist? By (6)(a) this is equivalent to strong unique continuation at the vertex; the missing step is that no solution of $(\partial_t-\beta J)^2w=Bw$ on a half-cylinder decays faster than every exponential when no gauge has opening below $\pi/4$. The same is open for log-periodic vertices.
+\end{itemize}
 
 {\raggedright
 The proofs in this section were generated using Grok Bot using Grok Build.\\
-Audit record: \texttt{targets/boundary-doubling-lipschitz/AUDIT.md} (all three passes).\\
-Paper: Curated by Paata Ivanisvili, \emph{The boundary doubling index at conical points of Lipschitz domains}
-(\texttt{paper/boundary-doubling-cones/main.pdf}, version~3, 36~pp.; paper final, passed two independent paper audits for each of versions~1, 2 and~3;
-version~2 contains the second pass, items (4) and (5); version~3 the third pass, item (6)).\par}
+Audit records: \texttt{targets/lipschitz-cone-nodal-count/AUDIT.md} (Theorem~\ref{thm:neg}; the two complete proofs are the files \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md} there),
+\texttt{targets/boundary-doubling-modulus/AUDIT.md} (Theorem~\ref{thm:mod}; two complete proofs in the files of the same names), \texttt{targets/boundary-doubling-lipschitz/AUDIT.md} (items (1)--(6)).\\
+Paper on items (1)--(6): Curated by Paata Ivanisvili, \emph{The boundary doubling index at conical points of Lipschitz domains}
+(\texttt{paper/boundary-doubling-cones/main.pdf}, version~3, 36~pp.; paper final, passed two independent paper audits for each of versions~1, 2 and~3). It was written before Theorem~\ref{thm:neg} and still calls the Question open for $d\ge3$.\par}
 
 \begin{thebibliography}{99}
 \bibitem{LMNN21} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the
@@ -154,8 +286,8 @@ Rev.\ Mat.\ Iberoam.\ \textbf{11} (1995), no.~3, 513--525.
 \bibitem{AE97} V.~Adolfsson, L.~Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm.\
 Pure Appl.\ Math.\ \textbf{50} (1997), no.~10, 935--969.
 \bibitem{ZZ26} J.~Zhu, J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv.\
-Math.\ (2026), DOI 10.1016/j.aim.2026.111150; arXiv:2303.02046.
-\bibitem{KZ22} C.~Kenig, Z.~Zhao, \emph{Examples of non-Dini domains with large singular sets}, arXiv:2212.01541 (2022).
+Math.\ \textbf{502} (2026), Paper No.~111150, DOI 10.1016/j.aim.2026.111150; arXiv:2303.02046.
+\bibitem{KZ22} C.~Kenig, Z.~Zhao, \emph{Examples of non-Dini domains with large singular sets}, Adv.\ Nonlinear Stud.\ \textbf{23} (2023), no.~1, Paper No.~20220058; arXiv:2212.01541.
 \bibitem{KL25} D.~Kriventsov, Z.~Li, \emph{Asymptotic expansions for harmonic functions at conical boundary points}, Rev.\ Mat.\
 Iberoam.\ \textbf{41} (2025), no.~3, 837--866; DOI 10.4171/RMI/1513; arXiv:2307.10517.
 \bibitem{Li26} Z.~Li, \emph{Unique continuation for Neumann problems via Weiss-type monotonicity formulas}, preprint, 17 December 2026,
@@ -166,5 +298,19 @@ Soc.\ \textbf{58} (2026), DOI 10.1112/blms.70356; arXiv:2405.04388.
 polytopes}, arXiv:2403.00279 (2024); to appear in Math.\ Res.\ Lett.
 \bibitem{Hof52} A.~J.~Hoffman, \emph{On approximate solutions of systems of linear inequalities}, J.\ Research Nat.\ Bur.\
 Standards \textbf{49} (1952), 263--265.
+\bibitem{BG16} A.~Banerjee, N.~Garofalo, \emph{Quantitative uniqueness for elliptic equations at the boundary of $C^{1,\mathrm{Dini}}$ domains}, J.\ Differential Equations \textbf{261} (2016),
+no.~12, 6718--6757.
+\bibitem{Gal23} J.~M.~Gallegos, \emph{Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant}, Calc.\ Var.\ Partial
+Differential Equations \textbf{62} (2023), no.~4, Paper No.~113; arXiv:2201.12307.
+\bibitem{Tol23} X.~Tolsa, \emph{Unique continuation at the boundary for harmonic functions in $C^1$ domains and Lipschitz domains with small constant}, Comm.\ Pure Appl.\ Math.\
+\textbf{76} (2023), no.~2, 305--336; arXiv:2004.10721.
+\bibitem{CZZ25} Y.~Cai, J.~Zhu, J.~Zhuge, \emph{Quantitative unique continuation for Neumann problem in planar $C^{1,\alpha}$ domains}, arXiv:2512.07297 (2025).
+\bibitem{Pl63} A.~Pli\'s, \emph{On non-uniqueness in Cauchy problem for an elliptic second order differential equation}, Bull.\ Acad.\ Polon.\ Sci.\ S\'er.\ Sci.\ Math.\ Astronom.\
+Phys.\ \textbf{11} (1963), 95--100.
+\bibitem{Mi74} K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch.\
+Rational Mech.\ Anal.\ \textbf{54} (1974), no.~2, 105--117.
+\bibitem{KT01} H.~Koch, D.~Tataru, \emph{Carleman estimates and unique continuation for second-order elliptic equations with nonsmooth coefficients}, Comm.\ Pure
+Appl.\ Math.\ \textbf{54} (2001), no.~3, 339--360.
+\bibitem{JW26} W.~Jiang, J.~Wang, \emph{Geometric sets of elliptic equations with Dini coefficients}, arXiv:2609.17224 (2026).
 \end{thebibliography}
 \end{document}

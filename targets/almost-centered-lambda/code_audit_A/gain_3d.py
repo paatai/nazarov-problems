@@ -19,8 +19,6 @@ class Pw:
 def ratio(avg, f, x, lam, rels):
     out = np.ones_like(x); best = np.zeros_like(x); fx = f(x)
     for q in rels:
-        r = q*x if avg is None else q; break
-    for q in rels:
         r = q*np.maximum(x, SC(x)); v = avg(np.maximum(x-lam*r, 0), r)/fx; i = v > out; out = np.where(i, v, out); best = np.where(i, q, best)
     return out, best
 SC = lambda x: x
@@ -36,13 +34,14 @@ if __name__ == '__main__':
             print(f'alpha={al} lambda={lam}: {(m[i]-1)/lam**2:8.3f} at |x|={x[i]:.2f}, r/<x>={b[i]:.4f};  |x|=1e4: {(m[-1]-1)/lam**2:.3f};  theory {5*al/(2*(1-al)):.3f}')
     SC = lambda x: x
     print('\n(2) the old test function min(1,1/|x|), p=6: (||M f||^p/||f||^p-1)/lambda  (the first order does not vanish)')
-    X = np.logspace(-2, 6, 1600); P = Pw(0., 1.); u = np.log(X); tr = lambda y: np.sum((y[1:]+y[:-1])/2*np.diff(u))
+    X = np.logspace(-2, 5, 1400); P = Pw(0., 1.); u = np.log(X); tr = lambda y: np.sum((y[1:]+y[:-1])/2*np.diff(u))
     for lam in (.1, .03, .01, .003, .001):
         m, _ = ratio(P.avg, P.f, X, lam, np.concatenate([np.logspace(-3, 1, 500), np.logspace(1, 2.5, 60)])); w = X**3*P.f(X)**6; print(f'lambda={lam}: {tr(w*(m**6-1))/tr(w)/lam:.4f}')
-    print('\n(3) endpoint p=3: f=|x|^(-1) exp(-h|log|x||), h=c lambda: (||M f||_3^3/||f||_3^3-1)/lambda;  upper bound of Proposition 3: ((1+lambda)^3)^3-1 over lambda -> 9')
+    print('\n(3) endpoint p=3: f=|x|^(-1) exp(-h|log|x||), h=c lambda: (||M f||_3^3/||f||_3^3-1)/lambda, and the pointwise gains/lambda for |x|->0 and |x|->infinity')
     for lam in (.1, .03, .01, .003):
         row = []
-        for c in (.25, .5, 1., 2., 4.):
-            h = c*lam; P = Pw(1-h, 1+h); L = 6/h; X = np.exp(np.concatenate([np.linspace(-L, -6, 60), np.linspace(-5.9, 5.9, 240), np.linspace(6, L, 60)])); u = np.log(X)
-            m, _ = ratio(P.avg, P.f, X, lam, np.concatenate([np.logspace(-3, np.log10(1.2), 260), np.logspace(np.log10(1.21), 2.5, 120)])); w = np.exp(-3*h*np.abs(u)); row.append(tr(w*(m**3-1))/tr(w)/lam)
-        print(f'lambda={lam}: '+'  '.join(f'c={c}: {v:.3f}' for c, v in zip((.25, .5, 1., 2., 4.), row)))
+        for c in (.25, .5, 1., 2., 4., 8.):
+            h = c*lam; P = Pw(1-h, 1+h); U = 9.; u = np.linspace(-U, U, 721); X = np.exp(u)                     # for |log|x|| > 9 the ratio is constant up to e^-9-type errors
+            m, _ = ratio(P.avg, P.f, X, lam, np.concatenate([np.logspace(-2.5, np.log10(1.2), 260), np.logspace(np.log10(1.21), 2.5, 120)])); w = np.exp(-3*h*np.abs(u)); tail = np.exp(-3*h*U)/(3*h)
+            row.append(((tr(w*(m**3-1))+tail*(m[0]**3-1+m[-1]**3-1))/(2/(3*h))/lam, (m[0]-1)/lam, (m[-1]-1)/lam))
+        print(f'lambda={lam}: '+'  '.join(f'c={c}: {v[0]:.2f} ({v[1]:.2f}, {v[2]:.2f})' for c, v in zip((.25, .5, 1., 2., 4., 8.), row)))

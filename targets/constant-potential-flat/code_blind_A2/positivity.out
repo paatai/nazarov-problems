@@ -1,0 +1,7 @@
+l=0: pairs (n,d), d<=30, with Im k_l<0 somewhere: 256   smallest d: 12   examples [(6, 12), (5, 13), (6, 13), (7, 13), (8, 13), (5, 14), (6, 14), (7, 14)]
+l=1: pairs (n,d), d<=30, with Im k_l<0 somewhere: 159   smallest d: 18   examples [(9, 18), (8, 19), (9, 19), (10, 19), (11, 19), (7, 20), (8, 20), (9, 20)]
+l=2: pairs (n,d), d<=30, with Im k_l<0 somewhere: 113   smallest d: 21   examples [(10, 21), (11, 21), (9, 22), (10, 22), (11, 22), (12, 22), (13, 22), (8, 23)]
+l=3: pairs (n,d), d<=30, with Im k_l<0 somewhere: 78   smallest d: 24   examples [(10, 24), (11, 24), (12, 24), (13, 24), (14, 24), (9, 25), (10, 25), (11, 25)]
+l=4: pairs (n,d), d<=30, with Im k_l<0 somewhere: 53   smallest d: 26   examples [(10, 26), (11, 26), (12, 26), (13, 26), (14, 26), (15, 26), (16, 26), (10, 27)]
+l=5: pairs (n,d), d<=30, with Im k_l<0 somewhere: 32   smallest d: 27   examples [(12, 27), (13, 27), (14, 27), (15, 27), (11, 28), (12, 28), (13, 28), (14, 28)]
+l=6: pairs (n,d), d<=30, with Im k_l<0 somewhere: 15   smallest d: 29   examples [(12, 29), (13, 29), (14, 29), (15, 29), (16, 29), (17, 29), (11, 30), (12, 30)]

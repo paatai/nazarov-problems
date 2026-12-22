@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) of Theorem 1, target level-count-clt
 
-Started Tuesday 22 December 2026, 01:24 PT. Files of the repository that were opened: `targets/level-count-clt/blind_statements_A.md` only (besides the rules).
+Started Tuesday 22 December 2026, 01:24 PT. File of the repository that was opened for this task: `targets/level-count-clt/blind_statements_A.md` only.
 
-## 0. Verdict
+## 0. Verdict (final version, 02:10 PT)
 
 | Part | Verdict | Proof | External input |
 |---|---|---|---|
@@ -23,7 +23,7 @@ No correction of the statement is needed. What is proved is slightly more than (
 
 ## 1. Notation and tools
 
-$C$ denotes constants that may depend on $\Omega$ and $\ell$ only.
+$C$ denotes constants that depend only on $\Omega$ and $\ell$, and are locally bounded in $\ell$.
 
 **1.1.** Let $\sigma$ be the uniform probability measure on the unit circle $\mathbb S^1$ and $K(z)=J_0(|z|)=\int e^{i\theta\cdot z}d\sigma(\theta)$. Let $H$ be the reproducing kernel Hilbert space of $g$: the functions $h(x)=\int a(\theta)e^{i\theta\cdot x}d\sigma(\theta)$ with $a\in L^2(\sigma)$, $a(-\theta)=\overline{a(\theta)}$, and $\|h\|_H=\|a\|_{L^2(\sigma)}$. They are real analytic. Let $(e_k)$ be an orthonormal basis of $H$ and $g=\sum_k\xi_ke_k$ with i.i.d. standard normal $\xi_k$. For $h=\sum h_ke_k$ put $\langle h,g\rangle=\sum h_k\xi_k$. Let $g',g''$ be independent copies of $g$; $\mathbb E'$ is the expectation over the copies only.
 
@@ -155,7 +155,7 @@ For $s>0$ let $\Psi_s(x)=e^{-s}\,\mathfrak q_{\mathbb R^2}[J_\infty](x;e^{-s}g-\
 $$p_\star(\ell)=\mathfrak q_{\mathbb R^2}[J_\infty](0;-\ell)\big|_{\kappa=1}=\tfrac1{\pi\sqrt{2\pi}}e^{-\ell^2/2}\;\mathbb E\big[J_\infty(G^\ell-\ell)\,|\det\nabla^2G^\ell(0)|\big],\tag{5.1}$$
 where $G^\ell$ is the plane wave $g$ conditioned on $g(0)=\ell$, $\nabla g(0)=0$; explicitly $G^\ell=G^0+\ell J_0(|\cdot|)$ and $G^0=g-g(0)J_0(|\cdot|)+2\sum_jg_j(0)\,\partial_jJ_0(|\cdot|)$.
 
-*$J_\infty$ is defined almost surely.* By (1.2), $\det\nabla^2G^\ell(0)=\frac{\ell^2}4-a^2-b^2\ne0$ almost surely. So $0$ is isolated. For every $n$ the vector $(G^\ell(y)-\ell,\nabla G^\ell(y))$, $\frac1n\le|y|\le n$, has uniformly bounded densities by 1.2, so it has no zero (Bulinskaya's argument with $\alpha=2$, $k=3$). So $0$ is the only critical point of $G^\ell$ with the value $\ell$. For the field $X'$ conditioned on $V'=0$, or on $V'=V''=0$ as in 4.1, the same is true, since these laws are absolutely continuous with respect to the law of $G^\ell-\ell$, translated by $x$: given $X'$, the vector $V''$ has a bounded density if $s>0$.
+*$J_\infty$ is defined almost surely.* By (1.2), $\det\nabla^2G^\ell(0)=\frac{\ell^2}4-a^2-b^2\ne0$ almost surely. So $0$ is isolated. For every $n$ the vector $(G^\ell(y)-\ell,\nabla G^\ell(y))$, $\frac1n\le|y|\le n$, has uniformly bounded densities by 1.2, so it has no zero (Bulinskaya's argument with $\alpha=2$, $k=3$). So $0$ is the only critical point of $G^\ell$ with the value $\ell$. In the same way ($\alpha=1$, $k=2$ on edges, one condition at grid points) $G^\ell-\ell$ has no critical zeros on the boundary strata of a given translated grid domain that contains $0$. So $J_D$ is also defined almost surely. For the field $X'$ conditioned on $V'=0$, or on $V'=V''=0$ as in 4.1, the same is true, since these laws are absolutely continuous with respect to the law of $G^\ell-\ell$, translated by $x$: given $X'$, the vector $V''$ has a bounded density if $s>0$.
 
 **Lemma 10.** (i) $\Psi_s$ is stationary: $\Psi_s(x)=\Psi_s(0)\circ\tau_x$ with $\tau_xg=g(\cdot+x)$. $\mathbb E\Psi_s(0)^2<\infty$ for every $s>0$.
 (ii) The projection of $\Psi_s(0)$ to the first chaos is $e^{-2s}\,\ell\,p_\star(\ell)\,g(0)$.
@@ -223,15 +223,26 @@ By (b), $R^{-3/2}\big(N_\star(R,\ell)-\mathbb EN_\star(R,\ell)\big)=c_\star(\ell
 1. **A case with a known answer.** The proof of (b) uses only that the functional jumps by a bounded, isometry invariant amount when a critical value crosses the level. For the number of all critical points with $g\ge\ell$ the jump is $1$ at every critical point. So the analogue of (b) holds with $c=\frac\ell2p(\ell)$, where $p(\ell)=\frac1{4\pi\sqrt{2\pi}}(2e^{-\ell^2}+\ell^2-1)e^{-\ell^2/2}$ is the density of critical points at level $\ell$. For random spherical harmonics of degree $n$ (local scale $1/n$, $\operatorname{Var}\int_{\mathbb S^2}T^2\sim16\pi^2/n$) this predicts the variance $4\pi^2\ell^2p(\ell)^2n^3=\frac{n^3}{8\pi}\ell^2e^{-3\ell^2}\big(2+e^{\ell^2}(\ell^2-1)\big)^2$. This is exactly the constant of Cammarota, Marinucci and Wigman (J. Geom. Anal. 26 (2016), Theorem 1.2 and Remark 1.4). Script `check_formulas.py`, item 2.
 2. **LS against ES.** For convex $\Omega$, almost surely $N_{LS}(R,\ell)[g]=N_{ES}(R,\ell)[g]+N_{ES}(R,-\ell)[-g]$, because every level curve in $R\Omega$ is the outer boundary of exactly one component of $\{g\ge\ell\}$ or $\{g\le\ell\}$. So $\nu_{LS}(\ell)=\nu_{ES}(\ell)+\nu_{ES}(-\ell)$, and (b) for ES gives (b) for LS with $c_{ES}(\ell)+c_{ES}(-\ell)=-\frac\ell2(\nu_{ES}'(\ell)-\nu_{ES}'(-\ell))=c_{LS}(\ell)$. This is consistent.
 3. **Published variance formula.** With $t=e^{-2s}$, (1.4) and Proposition 7 give $\operatorname{Var}N=\int_0^1\iint K(x-y)\,\pi_t(dx,dy)\,dt$ with the signed two-point measure $\pi_t$ of pivotal points of two plane waves with cross-covariance $tK$. For boxes this is Theorem 2 of Beliaev, McAuley and Muirhead (Ann. Inst. H. Poincaré Probab. Statist. 61 (2025), arXiv:2303.07823), whose hypotheses contain the plane wave. So the step from the count to the pivotal measure has an independent published proof.
-4. **Second route to (a).** Theorem 2.11 of Beliaev, McAuley and Muirhead (Electron. J. Probab. 25 (2020), no. 93) states that $\nu_{ES}$ and $\nu_{LS}$ are continuously differentiable on every interval of levels at which the conditioned field $G^\ell$ almost surely has no saddle at $0$ with four unbounded arms. Its hypotheses hold for the plane wave, and 7.2 excludes such saddles for $\ell\ne0$.
+4. **Second route to (a).** Theorem 2.11 of Beliaev, McAuley and Muirhead (Electron. J. Probab. 25 (2020), no. 93) states that $\nu_{ES}$ and $\nu_{LS}$ are continuously differentiable on every interval of levels $\ell$ for which almost surely $0$ is not an "infinite four-arm saddle" of $G^\ell$, that is, a saddle at which two different components of $\{G^\ell>\ell\}$ and two different components of $\{G^\ell<\ell\}$ meet. Its hypotheses hold for the plane wave (stated there), and 7.3 excludes such saddles for $\ell\ne0$.
 5. **Degenerate cases.** For $\ell=0$ we get $c=0$ whatever the value of $p_\star(0)$ is; only the factor $\ell$ matters. If $\ell\nu_\star'(\ell)=0$, the theorem says only $o(R^3)$. The statement is not void. At a level $\ell>0$ all extrema are maxima, since $\Delta g=-g$. By (1.2) and the formula in item 1, the densities of maxima and saddles at level $\ell>0$ are $\frac{e^{-\ell^2/2}}{4\pi\sqrt{2\pi}}(\ell^2-1+e^{-\ell^2})$ and $\frac{e^{-\ell^2/2}}{4\pi\sqrt{2\pi}}e^{-\ell^2}$. With the remark at the end of Section 7,
 $$-\nu_\star'(\ell)\ge d_{\max}(\ell)-d_U(\ell)-d_L(\ell)=\frac{(\ell^2-1)e^{-\ell^2/2}}{4\pi\sqrt{2\pi}}>0\qquad(\ell>1).$$
 So $\operatorname{Var}N_\star(R,\ell)$ has the exact order $R^3$ for all $\ell>1$, and for LS for all $|\ell|>1$. For ES, $-\nu_{ES}'(\ell)\le d_{\max}(\ell)$, so at $\ell=2$ the constant $c_{ES}(2)=-\nu_{ES}'(2)$ lies between $0.01289$ and $0.01297$.
-6. **Constant.** $\mathcal I(\text{unit disc})=\frac83$ and $R^{-3}\operatorname{Var}\int_{R\Omega}(g^2-1)\to4\mathcal I(\Omega)$ were checked numerically (`check_formulas.py`, item 4), also the lower bound for $\det\Sigma$ in Lemma 8 (item 3).
+6. **Constants.** $\mathcal I(\text{unit disc})=\frac83$ and $R^{-3}\operatorname{Var}\int_{R\Omega}(g^2-1)\to4\mathcal I(\Omega)$ were checked numerically (`check_formulas.py`, item 4), also the lower bound for $\det\Sigma$ in Lemma 8 (item 3).
+7. **Simulation** (`simulate_bulk.py`, output `sim_R50.out`, `sim_R100.out`, `sim_R200.out`; illustration, no part of the proof). Squares of side $R=50,100,200$ with $2000$, $1200$, $500$ samples. The slope is that of the regression of the count (ES) on $\int(g^2-1)$; the residual is what remains after subtracting $c\int(g^2-1)$. Standard errors of the last digit in parentheses.
+
+| $\ell$ | $c=-\frac\ell2\nu_{ES}'(\ell)$ | slope, $R=50$ | $R=100$ | $R=200$ | correlation, $R=200$ | $10^5\cdot$ residual variance$/R^3$ for $R=50,100,200$ |
+|---|---|---|---|---|---|---|
+| $0$ | $0$ | $0.0000(1)$ | $0.0001(1)$ | $0.0000(1)$ | $0.02$ | $5.2,\ 3.0,\ 1.5$ |
+| $0.5$ | $-0.0053(1)$ | $-0.0050(2)$ | $-0.0050(2)$ | $-0.0051(2)$ | $-0.83$ | $11.4,\ 5.3,\ 2.3$ |
+| $1$ | $0.0001(1)$ | $0.0002(2)$ | $0.0002(1)$ | $0.0002(2)$ | $0.07$ | $8.3,\ 3.9,\ 2.3$ |
+| $1.5$ | $0.0100(2)$ | $0.0099(2)$ | $0.0099(2)$ | $0.0102(2)$ | $0.93$ | $10.0,\ 5.5,\ 2.8$ |
+| $2$ | $0.0128(2)$ | $0.0130(1)$ | $0.0129(1)$ | $0.0128(1)$ | $0.97$ | $6.2,\ 3.2,\ 1.7$ |
+
+   The slopes agree with $c$. The residual variance divided by $R^3$ is about halved when $R$ is doubled, also at $\ell=0$ and at $\ell=1$, where $\nu_{ES}'$ is close to $0$.
 
 ## 10. Sources and literature
 
-The proofs were written before the literature was searched (first complete version 01:42 PT).
+The proofs were written before the literature was searched (first complete version 01:42 PT). Papers were found through arXiv queries; no text of this repository appeared. Between 01:53 and 01:58 PT a file `simulate_counts.txt`, which is not from this reconstruction, was in my code folder; I did not open it.
 
 **Imported theorems, compared with the sources.**
 * Azaïs and Wschebor, *Level Sets and Extrema of Random Processes and Fields* (2009), Theorems 6.2–6.4: hypotheses as used in 1.5 and Lemma 5 (Gaussian field from an open set of $\mathbb R^k$ to $\mathbb R^k$ with $C^1$ paths, non-degenerate at every point, almost surely no degenerate zero; bounded continuous weights; for second moments non-degenerate pairs).

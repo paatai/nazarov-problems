@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N017: hostile audit C of three strengthenings, (R), (B⁺), (A⁺)
 
-Object: Section 5 of `audit_hostile_A.md` (Lemmas R1, R2 and the proofs of A⁺ and B⁺), found by the auditor of `constructor_A.md` and read so far only by their author. Tuesday 22 December 2026, 01:56–02:40 PT.
+Object: Section 5 of `audit_hostile_A.md` (Lemmas R1, R2 and the proofs of A⁺ and B⁺), found by the auditor of `constructor_A.md` and read so far only by their author. Tuesday 22 December 2026, 01:53–01:57 PT; Sections 4 and 5 revised at 02:07 PT after a literature search (02:02–02:08 PT). *Correction:* the first version of this file gave wrong working times and said that a search had found no other source, although only the papers named in the task had been read; it also claimed too much novelty for (R) and A⁺. The verdicts are unchanged.
 Independence: before opening Section 5 I wrote complete proofs of my own (`blind_reconstruction_C.md`, frozen 01:53 PT). For (R) they are different (Section 3 below), so the statements have now been proved twice by two readers with two methods.
 
 ## 1. Verdicts
@@ -54,29 +54,29 @@ Both proofs give constants that depend only on `C_0, c_0`.
 
 **Numerics (evidence only).** `code_blind_C/r_search.py` (hill climbing over discrete pairs with common atoms; Hilbert kernel, `|x-y|^{-1}`, and vector kernels with turning direction): the largest ratio `𝒜_2/(𝒯+𝒯^t)` seen is about `1.9`. The 118 discrete pairs of Section 10 of `audit_hostile_A.md` point the same way.
 
-## 4. Novelty and credit
+## 4. Novelty and credit (revised 02:07 PT)
 
-- **Hilbert transform.** That the two local tests alone characterize boundedness is due to Sawyer and Wick; reported in E. T. Sawyer, *An optimal reprise of the NTV conjecture for the Hilbert transform*, arXiv:2302.13920 (v14, 6 December 2026, read): Lemma 3 (offset `A_2` from the two local tests, by subtraction of tests on adjacent intervals) and Corollary 4. For `n = 1` it is also the case `n = 1` of Theorem 1.1 of arXiv:2612.32079. So **for the Hilbert kernel, (R) and B⁺ are known**.
-- **Vector of Riesz transforms, all `n`.** `𝒜_2` from the two local cube tests: Lemma 2.1 of arXiv:2612.32079.
-- **Global tests ⇒ `𝒜_2`** for the Hilbert transform: Hytönen, Lemma 2.1 of arXiv:1312.0843 (Proc. London Math. Soc. 117 (2018), 483–526), by the constant sign of the kernel. The first part of A⁺ extends this to non-degenerate vector-valued kernels in `R^n`; the method (small cubes, base point) is the classical necessity argument.
-- **Other elliptic kernels on the line.** Sawyer–Shen–Uriarte-Tuero, arXiv:1607.06071v3, Theorem 5: elliptic and gradient elliptic kernels, with the four Muckenhoupt conditions *assumed*. Removing them, and removing gradient ellipticity, is new.
-- **Verdict.** (R), A⁺ and B⁺ for general non-degenerate kernels (in particular vector-valued kernels whose direction turns, and kernels that are not gradient elliptic): **NEW AS FAR AS WE CAN TELL**, B⁺ and A⁺ conditional on (H). The main device (subtraction of tests on nested intervals) is Sawyer's Lemma 3; the grouping in R2 is Step 2 of the preprint's Lemma 2.1. The statements for the Hilbert kernel must be credited to Sawyer and Wick.
-- **Searches (22 December 2026, 01:55–02:20 PT):** the four papers above opened and read at the relevant places; arXiv:2612.32079, Sections 1 and 2, read. No other source for the step "local tests ⇒ `𝒜_2`" beyond the Hilbert and Riesz kernels was found. (Automated assistance disclosed by the author of that paper; this does not change the credit.)
+- **Hilbert transform.** That the two local tests alone characterize boundedness is due to Sawyer and Wick; reported in E. T. Sawyer, *An optimal reprise of the NTV conjecture for the Hilbert transform*, arXiv:2302.13920v14 (6 December 2026): Lemma 3 (`A_2` for adjacent intervals from the two local tests, by subtraction of tests) and Corollary 4. It is also the case `n = 1` of Theorem 1.1 of arXiv:2612.32079. So **for the Hilbert kernel, (R) and B⁺ are known**. (Automated assistance disclosed by the authors of both papers; this does not change the credit.)
+- **Real-valued kernels on the line.** A real-valued non-degenerate kernel is continuous off the diagonal and has no zero, so it has a constant sign on `{x < y}` and on `{x > y}`. The proof of Sawyer's Lemma 3 uses only this sign and the size of the kernel, so it holds verbatim. Summing over dyadic pairs of adjacent intervals gives the conclusion of R1, and the tails follow as in Step 2 of Lemma 2.1 of arXiv:2612.32079. So **for real-valued kernels (R) is a direct combination of known arguments.** The pieces and the iteration in R1 are needed only for vector-valued kernels whose direction turns.
+- **Vector of Riesz transforms, all `n`.** One-tailed `𝒜_2` from the two local cube tests: Lemma 2.1 of arXiv:2612.32079.
+- **Global tests ⇒ `A_2`.** Hilbert transform: Hytönen, arXiv:1312.0843, Lemma 2.1. Kernels on `R^n` elliptic in the sense of Stein, arbitrary measures: tests with output in the tripled cube imply an `A_2` condition for separated cubes, Sawyer and Wick, arXiv:2211.01920 (J. Geom. Anal. 35 (2025), 44), Theorem 1(1) and Section 4; for `p = 2` the quadratic conditions there are the scalar ones. So **the first part of A⁺ is a routine extension.**
+- **T1 theorems for other elliptic kernels on the line.** Sawyer–Shen–Uriarte-Tuero, arXiv:1607.06071v3, Theorem 5: elliptic and gradient elliptic kernels, with the four Muckenhoupt conditions as hypotheses. Versions 3–7 of arXiv:2302.13920 (12 March – 19 April 2023), Theorem 11 (v3–v5) or 12 (v6, v7), state the same with the `A_2` condition for adjacent intervals only; the extension is missing from v8 (30 April 2023) on. I do not know why, so it is cited on the sheet as stated in those versions, not as a theorem.
+- **Verdict.** New as far as I can tell: (R) for vector-valued kernels on the line whose direction turns; B⁺ for kernels that are not gradient elliptic; A⁺ (the characterization by polynomial tests alone). B⁺ and A⁺ are conditional on (H).
+- **Searches (22 December 2026, 02:02–02:08 PT).** Seven web searches (testing implies Muckenhoupt conditions; offset conditions; polynomial tests; convex elliptic kernels; fractional Riesz transforms; Cauchy transform; elliptic but not gradient elliptic kernels; survey of two-weight testing); four queries to the arXiv listing; versions 3–14 of arXiv:2302.13920; arXiv:2211.01920, 2610.16123, 2610.15002, and Section 11 of 2612.32079. The works citing the main papers could be listed only in part (about 100; the index refused further queries). No other source for the three items called new was found.
 
 ## 5. Wording for the sheet (LaTeX)
 
 ```latex
-\\item \\emph{The $A_2$ conditions are redundant (conditional on (H)).} For a non-degenerate kernel on the line
-($|k(x,y)|\\ge c_0|x-y|^{-1}$, first-order bounds, values in $\\R^m$) the two one-tailed $A_2$ conditions follow from the
-two local tests on intervals, uniformly over truncations; common atoms are allowed. Hence, conditionally on
-\\cite[Theorem~3.1]{LSVW26}, for all non-degenerate kernels with two derivatives on the line the two local tests alone
-characterize the two-weight inequality. In $\\R^n$, the tests on $p\\mathbf1_Q$, $\\deg p\\le n$, alone characterize it for
-non-degenerate kernels with $n+1$ derivatives (conditional on the same theorem); the $A_2$ conditions follow already from
-the tests on $\\mathbf1_Q$ with global output. For the Hilbert transform the first statement is due to Sawyer and Wick
-\\cite{Saw23}.
+\item \emph{The $A_2$ conditions are redundant.} For a non-degenerate kernel on the line ($|k(x,y)|\ge c_0|x-y|^{-1}$,
+first-order bounds, values in $\R^m$) the two one-tailed $A_2$ conditions follow from the two local tests on intervals,
+uniformly over truncations; common point masses are allowed. Hence, conditional on \cite[Theorem~3.1]{LSVW}, for all such
+kernels with two derivatives the two local tests alone characterize the two-weight inequality. In $\R^n$ the tests on
+$p\mathbf 1_Q$, $\deg p\le n$, alone characterize it for non-degenerate kernels with $n+1$ derivatives (conditional on the
+same theorem). For the Hilbert transform the statements on the line are due to Sawyer and Wick \cite[Lemma~3, Corollary~4]{S26},
+and for real-valued kernels the first one follows from the same argument.
 ```
 
-Bibliography entry needed: E. T. Sawyer, *An optimal reprise of the NTV conjecture for the Hilbert transform*, arXiv:2302.13920 (v14, 6 December 2026). The entry for (H) is on the sheet already.
+The sheet N017 uses this content as Theorem 1(a), (b), Theorem 2(i) and the paragraph *Credits and novelty*.
 Status of N017 after the addition: unchanged (PARTIALLY SOLVED); the main result remains conditional on the unrefereed (H).
 
 ## 6. What remains

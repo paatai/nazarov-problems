@@ -1,16 +1,18 @@
 """An explicit pair: K_1 with exact double contact at y0 (found by a linear program), K_2 by Gauss-Newton iteration.
-arguments: d y0 eps c0 J amplitudes K kap/kap0"""
+arguments: d y0 eps nice J amplitudes K kap/kap0"""
 import numpy as np, sys, time, pickle
 from pair import *
 t0 = time.time()
-d = int(sys.argv[1]); y0 = float(sys.argv[2]); eps = float(sys.argv[3]); c0 = float(sys.argv[4]); J = int(sys.argv[5]); amps = [float(a) for a in sys.argv[6].split(',')]; K = int(sys.argv[7])
-ac, g = choose(d, y0, K, c0); m = (d-2)/2; kap0 = m*g/c0/(1-y0)
+d = int(sys.argv[1]); y0 = float(sys.argv[2]); eps = float(sys.argv[3]); nice = float(sys.argv[4]); J = int(sys.argv[5]); amps = [float(a) for a in sys.argv[6].split(',')]; K = int(sys.argv[7]); fk = float(sys.argv[8])
+ac, g = choose(d, y0, K, .05, nice=nice); m = (d-2)/2
+t_, w_ = roots_jacobi(60, m-1, m-1); w_ = w_/w_.sum(); A2 = lambda y: C.chebval(y, C.chebder(ac, 3))
+c2 = .5*(np.sum(w_*t_**2*A2(y0*t_))-A2(y0)); kap0 = m*g/c2/(1-y0)     # c2 = (Abar-A)''(y0)/2; E ~ exp(-kap0/s)
 H, x0, v, f = exact_contact(d, ac, y0, eps)
-print('d=%d, H_1 = 1+eps a, deg a=%d, eps=%.2f, y0=%.2f, contact defects %.1e %.1e, x0=%.8f, g=%.4f, flatness constant kappa0=%.3f' % (d, 2*K+1, eps, y0, f[0], f[1], x0, g, kap0))
+print('d=%d, H_1 = 1+eps a, deg a=%d, eps=%.2f, y0=%.2f, contact defects %.1e %.1e, x0=%.8f, g=%.4f, flatness constant kappa0=%.3f' % (d, 2*K+1, eps, y0, f[0], f[1], x0, g, kap0), flush=True)
 yy = np.linspace(-1, 1, 4001); p, q, X = pqX(ChebH(H), yy); print('K_1: p in [%.3f,%.3f], q in [%.3f,%.3f]' % (p.min(), p.max(), q.min(), q.max()))
-pr = Pair(H, d, y0, float(sys.argv[8])*kap0 if len(sys.argv) > 8 else .5*kap0, J=J)
+pr = Pair(H, d, y0, fk*kap0, J=J)
 nx = int(1.7*J); s = (1-np.cos(np.pi*(np.arange(nx)+.5)/nx))/2; zz = y0+(1-y0)*(.02+.98*s)
-xs = np.array([pr.L.x_of(z) for z in zz]); sc = pr.rowscale(zz)+1e-6
+xs = np.array([pr.L.x_of(z) for z in zz]); sc = pr.rowscale(zz)+1e-4
 yp = np.array([pr.L.at_x(x)[1] for x in xs]); print('T(z)-z on (y0,1): min %.1e (z=%.3f), max %.2e;  nu(y0)=%.5f' % ((yp-zz).min(), zz[np.argmin(yp-zz)], (yp-zz).max(), pr.L.T_nu(y0)[1]))
 tau0 = np.array([pr.tau(x) for x in xs]); M0 = np.array([pr.M(x, t) for x, t in zip(xs, tau0)])
 print('setup %.0f s; %d collocation points, %d unknowns' % (time.time()-t0, nx, J), flush=True)

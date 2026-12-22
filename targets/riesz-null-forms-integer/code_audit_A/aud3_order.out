@@ -1,2 +1,4 @@
 --- (a) vertex sum of the kernel of order s=13-j divided by c pi^j Gamma(H)^2/Gamma(H')^2 p_s  (should be 1), c=24
   j=0.3: 1.0000000 1.0000000
+  j=0.5: 1.0000000 1.0000000
+  j=0.8: 1.0000000 1.0000000

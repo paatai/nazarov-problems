@@ -11,7 +11,7 @@ Work started at 01:52 PT, Tuesday 22 December 2026, from `blind_statements_D.md`
 | Theorem U | **PROVED** (true as stated, no extra hypothesis) | Sections 2–6 |
 | Corollary | **PROVED** | Section 6 |
 
-Outside standard linear algebra the proof uses one deep theorem, the Carleson–Hunt theorem for Fourier series in $L^2$, and the statement (Abs), for which a short proof is given in the Appendix.
+Outside standard linear algebra the proof uses one deep theorem, the theorem of Carleson and Hunt on maximal partial Fourier integrals in $L^2(\mathbb R)$, and the statement (Abs), for which a short proof is given in the Appendix.
 
 **Idea.** $H(Z)$ is invariant under $D=-i\frac d{dx}$. In $L^2(J)$ the operator $D$ on $H(Z)$ differs from its adjoint only by two operators of rank one, which come from the end points. So simple corrections of $D$ are self-adjoint on $H(Z)$ and have exact orthonormal bases of eigenvectors $u_l$ with real eigenvalues $t_l$. The equation for $u_l$ is of first order: $e^{-it_lx}u_l$ is a constant plus partial Fourier integrals, at the frequency $t_l$, of the two reproducing kernels $e_0,e_T$ of the end points. An exact identity bounds $\int x|e_0|^2$ and $\int(T-x)|e_T|^2$ by $N$. Averaging over the two coupling constants turns the sum over the eigenvalues into an integral over $\mathbb R$, where the theorem of Carleson and Hunt applies.
 
@@ -49,13 +49,11 @@ $$G_0(t)=\sup_{0<x<T}x\,|\alpha_t(x)|^2,\qquad G_T(t)=\sup_{0<x<T}(T-x)\,|\beta_
 
 ## 4. The maximal functions
 
-**Theorem (Carleson–Hunt; $p=2$).** There is $C_H$ such that for all $f\in L^2(0,2\pi)$, $\bigl\|\sup_n|S_nf|\bigr\|_{L^2}\le C_H\|f\|_{L^2}$, where $S_nf(t)=\sum_{|j|\le n}\hat f(j)e^{ijt}$. (L. Carleson, Acta Math. 116 (1966); R. A. Hunt, 1968.)
+**Theorem (Carleson–Hunt, $p=2$).** There is a constant $C_H$ such that for every $f\in L^2(\mathbb R)$ the function $\mathcal Cf(\tau)=\sup_{\xi>0}\bigl|\int_{-\xi}^{\xi}\hat f(y)e^{2\pi i\tau y}dy\bigr|$, where $\hat f(y)=\int f(\tau)e^{-2\pi i\tau y}d\tau$, satisfies $\|\mathcal Cf\|_{L^2(\mathbb R)}\le C_H\|f\|_{L^2(\mathbb R)}$. (L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Graduate Texts in Math. 250, Springer 2014, Theorem 6.2.1 (b), which has all $1<p<\infty$. For Fourier series: L. Carleson, Acta Math. 116 (1966), 135–157; R. A. Hunt, *On the convergence of Fourier series*, in: Orthogonal Expansions and their Continuous Analogues, Southern Illinois Univ. Press 1968, 235–255.)
 
-**Lemma 3.** *There is an absolute constant $C_1$ such that for every bounded piecewise continuous $g$ on $[0,T]$ and $g^*(t)=\sup_{0\le x\le T}\bigl|\int_x^Tg(y)e^{-ity}dy\bigr|$ we have $\int_{\mathbb R}g^*(t)^2dt\le C_1\int_0^T|g|^2$.*
+**Lemma 3.** *Let $g\in L^2(0,T)$ and $g^*(t)=\sup_{0\le x\le T}\bigl|\int_x^Tg(y)e^{-ity}dy\bigr|$. Then $\int_{\mathbb R}g^*(t)^2dt\le C_1\int_0^T|g|^2$ with the absolute constant $C_1=8\pi C_H^2$.*
 
-*Proof.* Let $c_0,\dots,c_M\in\mathbb C$ and $f(t)=\sum_{j=0}^Mc_je^{-ijt}$. The function $e^{iMt}f$ has only the frequencies $M-j\in[0,M]$, and $\sum_{j=m}^Mc_je^{-ijt}=e^{-iMt}S_{M-m}(e^{iMt}f)(t)$. So by the theorem $\int_{-\pi}^\pi\max_{0\le m\le M}\bigl|\sum_{j=m}^Mc_je^{-ijt}\bigr|^2dt\le2\pi C_H^2\sum|c_j|^2$. Take $\epsilon=T/M$, $c_j=\epsilon g(j\epsilon)$ and $t=\epsilon s$:
-$$\int_{-\pi/\epsilon}^{\pi/\epsilon}\max_m\Bigl|\sum_{j=m}^M\epsilon\,g(j\epsilon)e^{-ij\epsilon s}\Bigr|^2ds\le2\pi C_H^2\,\epsilon\sum_{j=0}^M|g(j\epsilon)|^2 .$$
-Let $M\to\infty$. The right side tends to $2\pi C_H^2\int_0^T|g|^2$. For fixed $s$ and $x$ the sum with $m=\lceil x/\epsilon\rceil$ is a Riemann sum and tends to $\int_x^Tg(y)e^{-isy}dy$; so $g^*(s)\le\liminf\max_m|\dots|$. Fatou's lemma gives the claim with $C_1=2\pi C_H^2$. $\square$
+*Proof.* Extend $g$ by $0$ and let $f\in L^2(\mathbb R)$ with $\hat f=g$. As $g=0$ outside $(0,T)$, $\mathcal Cf(\tau)=\sup_{0\le x\le T}\bigl|\int_0^xg(y)e^{2\pi i\tau y}dy\bigr|$. With $t=-2\pi\tau$ and Plancherel's theorem, $\int_{\mathbb R}\sup_x\bigl|\int_0^xg(y)e^{-ity}dy\bigr|^2dt\le2\pi C_H^2\int|g|^2$. Finally $\int_x^T=\int_0^T-\int_0^x$, so $g^*\le2\sup_x\bigl|\int_0^x\dots\bigr|$. $\square$
 
 **Lemma 4.** $\displaystyle\int_{\mathbb R}\bigl(G_0(t)+G_T(t)\bigr)dt\le4C_1N .$
 
@@ -63,7 +61,7 @@ Let $M\to\infty$. The right side tends to $2\pi C_H^2\int_0^T|g|^2$. For fixed $
 $$\int_{\mathbb R}G_0\le C_1\sum_iT_i\int_{T_{i+1}}^T|e_0(y)|^2dy=C_1\int_0^T|e_0(y)|^2\Bigl(\sum_{i:\,T_i<2y}T_i\Bigr)dy\le4C_1\int_0^Ty\,|e_0(y)|^2dy .$$
 The substitution $y\mapsto T-y$ gives in the same way $\int G_T\le4C_1\int_0^T(T-y)|e_T(y)|^2dy$. Now use Lemma 1. $\square$
 
-($G_0,G_T$ are suprema of continuous functions of $t$, hence Borel functions.)
+$G_0$ and $G_T$ are suprema of continuous functions of $t$, hence lower semicontinuous. So they are Borel functions, and the sums in Section 6 are Borel functions of $\eta$: for a continuous bounded $\varphi$ the function $\sum_l|u_l(0)|^2\varphi(t_l)=\langle\varphi(A_\eta)e_0,e_0\rangle$ is continuous in $\eta$, and $G_0$ is an increasing limit of such $\varphi$.
 
 ## 5. Averaging over the coupling constants
 
@@ -84,15 +82,36 @@ Apply (Abs) to the set $X=J$ and the space $\{d^{1/2}f:f\in H\}$ of bounded func
 
 ## 7. Attempts to refute
 
-*To be completed (numerical tests of (3)).*
+**Cases that can be done by hand.** $N=1$: $u=ce^{i\zeta x}$; if $|\operatorname{Im}\zeta|=\sigma$, then $d(x)|u(x)|^2\le\min(\frac12,x\cdot2\sigma e^{-2\sigma x}/(1-e^{-2\sigma T}))\le1$. One real frequency of multiplicity $N$: the Legendre functions on $J$ satisfy even $|u|^2\le C\,T^{-1/2}d(x)^{-1/2}$. A necessary condition for Theorem U is $K(x,x)=\sup\{|f(x)|^2:f\in H,\|f\|=1\}\le C_U^2N/d(x)$; it is a known theorem (Section 8), so the claim cannot be refuted by looking at one point $x$.
 
-## 8. Literature
+**Numerical test of (3)** (`code_blind_D/`, floating point; the identity of Lemma 1, the relation (1), the representation of Section 3 and Lemma 5 were first confirmed on five examples, `test_identities.py`). For $\eta\in\{0,\frac12,1\}^2$ the average $S=\frac1N\sum_l\sup_Jd\,|u_l|^2$ was computed:
 
-*Not searched yet.*
+| Case | range of $S$ (all $\eta$) |
+|---|---|
+| one real frequency, multiplicity $N=1,\dots,160$ | 0.25–0.64 |
+| $\zeta=i\sigma$, multiplicity 40, $T=1$, $\sigma=1,\dots,1000$ | 0.50–0.97 |
+| $\zeta=\frac i2$, multiplicity $N$, long $J$ ($T=6N$), $N=10,20,40,80,160$ | 0.71, 0.83, 0.93, 1.01, 1.06 |
+| $\pm i\sigma$; 5 clusters of multiplicity 8 with distances 1–200 | 0.37–0.67 |
+| 60 equally spaced real frequencies, distance $q\,\frac{2\pi}T$, $0.02\le q\le5$ | 0.45–0.77 |
+| 40–60 random complex frequencies, $|\operatorname{Im}\zeta|\le10,\dots,3000$, $T=1$ | 0.49–0.92 |
+| lacunary imaginary frequencies $\pm i2^j$ | 0.33–0.60 |
+| very short $J$ ($|\zeta|T\le10^{-4}$), $N=40$ | 0.43–0.56, the values for polynomials |
+| very long $J$: real, resp. complex frequencies, $T=400$ | 0.48–0.51, resp. 0.82–0.84 |
+| maximum of the mean over $\eta$, search over $Z$, $N=1,2,3,4,6$ | at most 0.76 |
+
+No sign of growth. In the third line the increments decrease (0.12, 0.10, 0.08, 0.06); for large $N$ one expects $S\to1.37$, the overshoot of the Fresnel integral at the edge $x=\varphi'(t)$ of the function that belongs to $t$.
+
+**The choice of the basis matters.** For $\zeta=\frac i2$ with multiplicity $N$ on a long interval the orthonormal basis of the chain $H(Z_1)\subset H(Z_2)\subset\dots$ consists of Laguerre functions. For it the same average is 1.03, 1.32, 1.67, 2.12, 2.67 for $N=10,\dots,160$; it grows like $N^{1/3}$, because of the turning point $x\approx4j$. So (3) fails for the most obvious basis, and it holds for the eigenvectors of $A_\eta$.
+
+## 8. Literature (searched from 02:08 PT on, after the proofs were on file)
+
+* The pointwise inequality $|f(x)|^2\le\frac{2N}{d(x)}\int_J|f|^2$ for $f\in H(Z)$ is due to T. Erdélyi (*Inequalities for exponential sums*, Sb. Math. 208 (2017), arXiv:1602.02315, Theorem 7.1), after P. Borwein and T. Erdélyi for real exponents.
+* Lemma 5 is known: B. Simon, T. Wolff, Comm. Pure Appl. Math. 39 (1986), 75–90; for unitary operators A. B. Aleksandrov (1987).
+* If $J$ is a half-line and all $\operatorname{Im}\zeta>0$, then $H(Z)$ is the Fourier image of a model space $H^2\ominus BH^2$, and the eigenvectors of Section 3 are the orthonormal bases of D. N. Clark (J. Anal. Math. 25 (1972), 169–191). I found no version for a bounded interval, and no earlier version of Theorem U.
 
 ## 9. Disclosure
 
-Before the proofs above were on file I opened in this folder only `blind_statements_D.md`. Earlier in the night, while working on another problem, I had seen two lines of a status file that mention problem N187 ("Theorem 5, all finite sets of frequencies", "weighted form"); they contain no mathematics. The files `blind_hints_D.md`, the sheet N187 and the two papers named in the task were not opened.
+Before the proofs above were on file I opened in this folder only `blind_statements_D.md`. Earlier in the night, while working on another problem, I had seen two lines of a status file that mention problem N187 ("Theorem 5, all finite sets of frequencies", "weighted form"); they contain no mathematics. The files `blind_hints_D.md`, the sheet N187, the two papers named in the task and all other files of this folder were not opened, also not later. The first version, with all proofs, was saved at 02:00 PT. No search result came from a copy of this repository. (Abs) was used as given; the Appendix makes the report independent of it.
 
 ## Appendix. A proof of (Abs)
 

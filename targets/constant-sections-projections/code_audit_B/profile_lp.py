@@ -21,8 +21,8 @@ def choose(d, y0, K, c0, ny=140, nz=50, nice=None):
     y00 = np.array([y0]); z = y0+(1-y0)*np.linspace(0, 1, nz)[1:]; y = np.sin(np.linspace(0, np.pi/2, ny))
     pp = a(y)-y[:, None]*A(y); qq = pp+(1-y*y)[:, None]*dA(y)
     Aub = [-f(z), pp, -pp, qq, -qq]; bub = [-c0*(z-y0)**2, np.ones(4*ny)]
-    if nice:                                    # Abar-A <= nice[0]*c0 (z-y0)^2,  -nice[2]*g <= -A' <= nice[1]*g on [y0,1]
-        Aub += [f(z), -dA(z)+nice[1]*dA(y00), dA(z)+nice[2]*dA(y00)]; bub += [nice[0]*c0*(z-y0)**2, np.zeros(2*len(z))]
+    if nice:      # smooth E on (y0,1): 0 <= -m A'(z)(z-y0)^2 <= nice (1-y0) (Abar-A)(z), so that |E'/E - 1/z| <= nice (1-y0)/(z-y0)^2
+        Aub += [-m*dA(z)*((z-y0)**2)[:, None]-nice*(1-y0)*f(z), dA(z)]; bub += [np.zeros(len(z)), np.zeros(len(z))]
     r = linprog(dA(y00)[0], A_ub=np.vstack(Aub), b_ub=np.concatenate(bub),
                 A_eq=np.vstack([f(y00), df(y00)]), b_eq=np.zeros(2), bounds=[(None, None)]*(K+1), method='highs')
     if r.x is None: raise ValueError('infeasible')
@@ -32,10 +32,9 @@ def choose(d, y0, K, c0, ny=140, nz=50, nice=None):
 
 
 if __name__ == '__main__':
-    for d in (3, 6):
-        for y0 in (.55, .65):
+    for d in (3, 5, 6):
+        for y0 in (.5, .6, .7):
             for K in (8, 12, 16):
-                for c0 in (.1, .2):
-                    for nice in ((3, 1.5, .5), (2, 1.2, 0)):
-                        try: print(d, y0, K, c0, nice, 'g=%.4f kappa0=%.2f' % ((lambda g: (g, (d-2)/2*g/c0/(1-y0)))(choose(d, y0, K, c0, nice=nice)[1])), flush=True)
-                        except Exception as e: print(d, y0, K, c0, nice, e)
+                for nice in (.5, 1., 2.):
+                    try: print(d, y0, K, nice, 'g=%.4f' % choose(d, y0, K, .05, nice=nice)[1], flush=True)
+                    except Exception as e: print(d, y0, K, nice, e)

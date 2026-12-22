@@ -1,1 +1,2 @@
 mode 0 r 10 theta 2 : mean w/(2 pi r) = 0.11222 +- 0.00038   var w/(2 pi r) = 0.0513 +- 0.0010   acc 0.899 twist 0.4435  last w 7.0000  M 150 G 1200
+mode 1 r 10 theta 2 : mean w/(2 pi r) = 0.11366 +- 0.00042   var w/(2 pi r) = 0.0526 +- 0.0009   acc 0.914 twist 0.4756  last w 4.0000  M 223 G 1784

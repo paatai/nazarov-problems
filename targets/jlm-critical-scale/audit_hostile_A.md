@@ -82,3 +82,123 @@ Let ℓ → ∞ (2πV_ℓ → 2πv = c_1), then p → 1: Λ^± = ½c_1y². As t�
 *Lower bound, lower sign.* The mirror image: m = ⌊r²−ar⌋, σ_k² = min{1,e^{−A}λ_m/λ_k} for k > m, σ_k = 1 for k ≤ m, and n(r) ≤ (A^F_{r+η}−A^F_r)/log((r+η)/r). For |y| ≤ K log r the weights are the mirror images of the former ones up to factors 1+o(1); for larger k they are negligible because r²ψ(k/r²) ≥ c min(y²,|y|r). ∎
 
 *Remark.* (i) also reproves the theorem for ½ < α < 1 of the first pass, without its factor (log r)^{15}.
+
+## 7. Independent computations (evidence only)
+
+- `ring.c`, `run_ring.sh`: the tilted laws dQ_θ ∝ e^{θw}dP for the winding number w, sampled with local white noise (for the circle: w = n(r)−r² exactly; for the line: the stationary process with covariance e^{−(x−y)²/2} on a ring of length 2πr). By Theorem 2, E_θw/(2πr) must tend to p_1′(θ) on the circle for both signs of θ, with the value of the line.
+RINGTABLE
+- `leak.py`: the leak D of Lemma 3 for a strip of width L in the plane, with the explicit covariance.
+LEAKTABLE
+- `bounds.py`: numerical values of the explicit bounds of Section 9 and of J_G (see Section 5): lower bound ≤ (2/3)δ³ ≤ J_G for δ ≥ 3, and (J_G−(2/3)δ³)/(δ log δ) bounded.
+- Constants of the proof recomputed: 3π/log(4/3)+1 = 33.8; s_0 = 3 is admissible in Lemma 1(b); smallest eigenvalue of the covariance matrix at spacing 3 is 0.4998 against the bound 1/(8e) = 0.046; (x−2)_+² ≥ x²/2−4; c_1/2π = 0.0586436 = ζ(3/2)/(8π^{3/2}).
+
+## 8. Does this answer the question for α = 1? Status word
+
+The question: "to show that for α ≤ 2 and for δ > 0 there exists the limit … and to find its value."
+*Existence* at α = 1: yes, completely, for every δ > 0 and for both tails.
+*Value* at α = 1: −J(δ), where J is the Legendre transform of 2πp_1 and p_1 is the pressure (the limit of T^{−1}log E e^{θ·turns}) of an explicit one-dimensional stationary Gaussian process. It is not a closed formula.
+
+**My opinion: "solved" is the right word, if the form of the value is stated in the same sentence.** Reasons.
+1. The source itself says what kind of answer belongs to α = 1: "The point α = 1 corresponds to the classical large deviations principle" (Section 1.4.3). A classical principle for dependent variables has a rate function given as the Legendre transform of a limiting pressure. This is proved, for the full principle and not only for the tails.
+2. The value is reduced to a simpler and universal object: a one-dimensional process without the radius r, the same for excess and deficiency; both ends of J are explicit and agree with the neighbouring regimes. If the addition (Theorems 4, 5) is verified too, J also has an exact variational formula and can be computed with a guaranteed error.
+3. At α = 1 the answer depends on the microscopic structure of the process, not only on electrostatics. The one-component plasma has no known expression there either (Ghosh–Nishry 2018, Section 5). In the solvable case, the Ginibre process, the rate function is also given as a Legendre transform, only of an explicit integral (Fenzl–Lambert, Propositions 1.2 and 2.4).
+4. Precedent in this collection: N197 is counted as solved by a variational formula, with the remark that no closed form and no numerical value is known.
+
+*The case for "partial":* in statistical mechanics the existence of a thermodynamic limit is not called finding its value; p_1 is defined by a limit, and the theorem does not give a single number J(δ). Who reads "find its value" as "find a formula" must write partial. Then the open part is only: a closed formula for p_1 at α = 1. In either case the head of the sheet must contain the sentence "no closed formula for J is known".
+
+## 9. Novelty and literature (own search, 22 December 2026)
+
+*Searched:* arXiv (18 queries: large deviations of zeros of Gaussian analytic functions, disk counting statistics, full counting statistics, winding of Gaussian processes, increments of the argument, charge fluctuations, splittable fields, …), a citation index for the works citing Buckley–Sodin, Tsirelson 2008 and 2016, Buckley–Feldheim, Fenzl–Lambert (92 items; the works citing Nazarov–Sodin–Volberg and Ghosh–Nishry were checked for `jlm-constants-2` on 21 December), the DOI registry up to 22 December 2026 (18 items for "Gaussian entire function", three deposits of December 2026 read), web.
+
+*What is known at speed "perimeter".*
+| Model | Result | Source |
+|---|---|---|
+| zeros of F, sharp disc | exponent only; asymptotic normality; moderate deviations for ½ < α < 1 (this project) | Nazarov–Sodin–Volberg 2008; Nazarov–Sodin 2010, 2011 |
+| zeros of F, increments of the argument along curves | variance (signed length), asymptotic normality | Buckley–Sodin 2017; Sodin–Wennman–Yakir 2023 |
+| zeros of F, smooth test functions | moderate deviations up to a logarithmic gap; the leak has a small exponential moment | Tsirelson 2008, 2016–2019 |
+| Ginibre, disc | full principle at speed r with explicit pressure | Jancovici–Lebowitz–Manificat 1993, (2.9a,b); Lacroix-A-Chez-Toine et al. 2019; Fenzl–Lambert 2022; rotation-invariant determinantal processes: Charlier 2022 and others |
+| zeros of the Hardy–Szegő function (determinantal), long windows of length L | principle at speed L with explicit pressure | Ai, Fang, Hou, arXiv:2608.17509 (August 2026, preprint) |
+| one-component plasma, β ≠ 2 | nothing | – |
+| winding of stationary Gaussian processes | variance, central limit theorem; the characteristic function in closed form for integer arguments only | Le Doussal–Etzioni–Horovitz 2009; Buckley–Feldheim 2018; Azaïs–Dalmao–León |
+| real zeros of stationary Gaussian processes | exponential concentration, no principle | Basu–Dembo–Feldheim–Zeitouni 2020 |
+Results at speed "area squared" (Zeitouni–Zelditch; Butez; Ghosh–Nishry; Dinh–Ghosh–Wu) concern α = 2 and do not touch this scale.
+
+*Closed formula for the pressure:* none found. For the winding of a smooth Gaussian process Le Doussal, Etzioni and Horovitz remark that the exponential moments with non-integer argument "are not simple functions"; only their numerics exist. The zeros of F are not determinantal, so the product formula behind the Ginibre and Hardy–Szegő cases is not available.
+
+**Verdict: Theorems 1–3 (and S1) are new as far as I can tell; the splitting device and the iteration over scales are Tsirelson's.**
+
+## 10. Accepted wording for the sheet
+
+Head line: "… solved: the limit exists for every α ∈ [½,2] and every δ > 0. It is −δ²/(2c_1) for ½ < α < 1, −(2/3)δ³ for 1 < α < 2, −Z_{1+δ} for α = 2 (Ghosh–Nishry), and for α = 1 it is −J(δ), where J is the rate function of a large deviation principle for n(r)−r²: the Legendre transform of 2πp, p(θ) = lim T^{−1}log E e^{θν_T}, ν_T the number of turns around 0 on [0,T] of the stationary Gaussian process with covariance e^{−(x−y)²/2}. J(δ) ~ δ²/(2c_1) as δ → 0 and J(δ) = (2/3)δ³+O(δ log δ) as δ → ∞; no closed formula for J is known."
+
+Text (test-compiled in a copy of the sheet, 0 overfull, 0 undefined; the tags (2), (3) are those of the proof for 1 < α < 2). The paragraphs marked [A2] and [S1] only after the checks named there.
+
+```latex
+\subsection*{The critical scale $\alpha=1$ (third pass, December 2026)}
+Let $X(x)=F(x)e^{-x^2/2}$ for $x\in\R$. This is a stationary complex Gaussian process with $\E X(x)\overline{X(y)}=e^{-(x-y)^2/2}$. Let $\nu_T$ be $\frac1{2\pi}$ times the
+increment of $\arg X$ along $[0,T]$, that is, the number of turns of $X$ around $0$; almost surely $X$ has no zeros.
+\begin{theorem*}
+\textup{(a)} For every $\theta\in\R$ the limit $p(\theta)=\lim_{T\to\infty}T^{-1}\log\E e^{\theta\nu_T}$ exists and is finite. The function
+$I(x)=\sup_\theta(\theta x-p(\theta))$ is finite, convex, even and continuous on $\R$, and strictly increasing on $[0,\infty)$.
+
+\textup{(b)} As $r\to\infty$, $(n(r)-r^2)/r$ satisfies the large deviation principle with speed $r$ and rate function $J(x)=2\pi I(x/2\pi)$. In particular, for every $\delta>0$
+\[
+\lim_{r\to\infty}\frac{\log\P\{n(r)-r^2>\delta r\}}r=\lim_{r\to\infty}\frac{\log\P\{n(r)-r^2<-\delta r\}}r=L(1,\delta)=-J(\delta).
+\]
+
+\textup{(c)} $J(\delta)\sim\delta^2/(2c_1)$ as $\delta\to0$, and $J(\delta)=\frac23\delta^3+O(\delta\log\delta)$ as $\delta\to\infty$.
+\end{theorem*}
+\noindent So the value at $\alpha=1$ is the rate function of a classical large deviation principle. It is given by the Legendre transform of the limit $p$; a closed formula for $p$ or $J$ is not
+known.
+
+\smallskip\noindent\emph{Main steps of the proof.} (1) \emph{Splitting.} Let $W$ be a complex white noise on $\C$ and $K(z,w)=\exp(z\bar w-\frac12|z|^2-\frac12|w|^2)$. For a set $\Sigma\subset\C$ let
+$F_\Sigma$ be the entire function with $F_\Sigma(z)e^{-|z|^2/2}=\pi^{-1/2}W(\mathbf 1_\Sigma K(z,\cdot))$. Then $F_\C$ is a Gaussian entire function, for disjoint sets the functions $F_\Sigma$ are
+independent and add up, and $F_\Sigma(z)e^{-|z|^2/2}$ has variance at most $\exp(-\operatorname{dist}(z,\Sigma)^2)$ (this device is due to Tsirelson \cite{Tsi08}). By the argument principle
+$n(r)$ is $\frac1{2\pi}$ times the increment of $\arg F$ along $\{|z|=r\}$. Cut the circle into $N$ equal arcs $\gamma_k$ of length about $\ell$ and let $\Sigma_k$ be the corresponding sectors. Then
+\[
+n(r)-r^2=\sum_{k=1}^N\Phi_k+\mathcal E,\qquad \Phi_k=\frac1{2\pi}\Bigl(\Delta_{\gamma_k}\arg F_{\Sigma_k}-\frac{2\pi r^2}N\Bigr),
+\]
+where the $\Phi_k$ are independent and identically distributed.
+
+(2) \emph{Two estimates.} (i) For an arc $\gamma$ of length at most $R$ in the closure of its sector $\Sigma$, $\P\{|\Delta_\gamma\arg F_\Sigma|\ge m\}\le C\exp(-m^2/(C\log m))$ if $m\ge CR^2$; this
+follows from Jensen's formula and Cauchy's inequalities. (ii) If $\Sigma'\subset\Sigma$ are sectors with arcs $\gamma'\subset\gamma$, then $D=\Delta_{\gamma'}\arg F_\Sigma-\Delta_{\gamma'}\arg F_{\Sigma'}$
+satisfies $\P\{|D|\ge m\}\le C\exp(-m^{1.1}/C)$, where $C$ does not depend on the sectors and on $r$. Indeed $F_\Sigma/F_{\Sigma'}=1+F_{\Sigma\setminus\Sigma'}/F_{\Sigma'}$, and at distance $i$ from the
+ends of $\gamma'$ the numerator, times $e^{-|z|^2/2}$, is of order $e^{-ci^2}$. So a unit arc at distance $i$ contributes more than $e^{-c'i^2}$ to $D$ only if $|F_{\Sigma'}|e^{-|z|^2/2}<e^{-c'i^2}$ at some
+point of it, which has probability at most $e^{-c''i^2}$; and since the values of $F_{\Sigma'}$ at distant points have a bounded joint density, the probabilities for $k$ such arcs multiply. If $|D|\ge m$,
+then the first $m^{0.45}$ units contribute at least $m/4$, or at least $m^{0.2}$ further arcs are exceptional, or one of fewer exceptional arcs contributes at least $m^{0.8}/8$.
+
+(3) \emph{The error $\mathcal E$.} Halving the circle again and again one writes $\mathcal E$ as the sum of boundary terms as in (ii) over a binary tree; the terms of one level depend on disjoint pieces of
+the noise, so they are independent. H\"older's inequality between the levels, with exponents that grow geometrically towards the root, gives $\log\E e^{\lambda|\mathcal E|}\le C(1+\lambda)^{11}N$
+for all $\lambda\ge0$, with $C$ independent of $\ell$ and $r$. As $N\le2\pi r/\ell$, for every fixed $\lambda$ this is $o(r)$ when first $r\to\infty$ and then $\ell\to\infty$.
+
+(4) \emph{Conclusion.} As $r\to\infty$ with $\ell$ fixed, $\Phi_k$ converges, together with all exponential moments, to the corresponding variable for a segment of length $\ell$ in a strip. H\"older's inequality now shows
+that $r^{-1}\log\E e^{\theta(n(r)-r^2)}$ converges for every $\theta$, and the same decomposition of $[0,T]$ identifies the limit as $2\pi p(\theta)$. The large deviation principle follows from the
+G\"artner--Ellis theorem for the sums of independent blocks, whose limits are real-analytic in $\theta$, and from the exponential bound for $\mathcal E$; differentiability of $p$ is not needed.
+$I$ is finite by (5), and $p(\theta)=O(\theta^2)$ near $0$ gives $I(x)>0$ for $x\ne0$.
+
+(5) \emph{Asymptotics.} For small $\theta$, $p(\theta)=(\frac{c_1}{4\pi}+o(1))\theta^2$, since $\operatorname{Var}n(r)\sim c_1r$. For large $\delta$ the upper bound for the probability is \textup{(2)} and \textup{(3)} above
+with $s=\frac14\delta^2-3\log\delta$ and about $2\delta r$ sample points; no factor $\log r$ is lost. For the lower bound let $a=\delta+C/\delta$, $m=\lceil r^2+ar\rceil$, and let $\zeta_k$, $k<m$, have the variance
+$\min\{1,a^{-4}\lambda_m/\lambda_k\}$ instead of $1$. Then $n(r)\ge r^2+\delta r$ with probability tending to $1$, by Jensen's formula and a bound for the variance of circular means, and the relative entropy of the new law
+is at most $(\frac23\delta^3+O(\delta\log\delta))r$. \qed
+
+\smallskip\noindent\emph{How explicit is $J$?} %[A2: only after both checks of the addition]
+Theorem and proof give more. $I(x)$ is the minimum of the specific relative entropy with respect to white noise over all stationary noises for which the mean number of turns per unit length is $x$.
+The function $p$ can be computed with a guaranteed error: $|p(\theta)-T^{-1}\log\E e^{\theta\nu_T}|\le C(1+|\theta|)^{11}T^{-1/11}$ with an effective constant $C$. And
+$J(\delta)\le\min\int_\R(s-1-\log s)\,dk$, where the minimum is over positive functions $s$ with $\int_\R(k-\delta)s(k)e^{-k^2/2}dk=0$.
+
+\subsection*{All scales} %[S1: only after a second reader]
+\emph{Let $t=t_r$ with $t/\sqrt r\to\infty$ and $t/r^2\to0$. Then $\log\P\{\pm(n(r)-r^2)>t\}=-(1+o(1))\,r\,J(t/r)$ for both signs.} This contains the results for $\frac12<\alpha<1$, $\alpha=1$ and
+$1<\alpha<2$, also for scales that are not powers of $r$.
+```
+New reference: `\bibitem{Tsi08} B. Tsirelson, Moderate deviations for random fields and random complex zeroes, preprint, 2008, arXiv:0801.1050`; also Buckley–Sodin 2017 and Buckley–Feldheim 2018 in the credits.
+
+*Wording to avoid:* "explicit value at α = 1"; "for all scales" without S1; "the exact splitting is new".
+
+## 11. Sentences that become outdated (not changed)
+
+- `problems/N076-…/problem.tex`: head ("except α = 1", "Open: α = 1"), the item "α = 1" of Section 2 ("no explicit value … has been conjectured" stays true), the row α = 1 of the table, the paragraph "Still open".
+- `paper/jlm-constants/main.tex`: line 117 ("The cases α = 1 and α > 1 remain open") and line 569 (α = 1 remains open), see also `targets/jlm-constants-2/AUDIT.md`.
+- `targets/jlm-constants-2/AUDIT.md`, sections "Status word" and "Open".
+
+## 12. Files
+`code_audit_A/`: `ring.c`, `run_ring.sh`, `ring.out`, `leak.py/.out`, `bounds.py/.out`.

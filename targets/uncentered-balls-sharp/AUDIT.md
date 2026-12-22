@@ -17,7 +17,7 @@ N029 stays **partial**: question (a) is answered completely for λ = 1 and balls
 | `audit_hostile_A.md` | 826e66b26ff3d46192ab22023669c5f1 | hostile audit A, frozen 01:36 PT |
 | `blind_statements_A.md` | ba297578b3f38eb54a80fbc2f7af3b37 | statements for the blind reader |
 | `blind_reconstruction_A.md` | 38370c24ffc346e43ee2f6b65c3b75a5 | blind reconstruction A, level 1, final 01:47 PT |
-| `addendum_B.md` | abcae07f1243ae3192adf2266789f94e | the recorder; short proof (verified) and two extensions (**not checked by a second reader**) |
+| `addendum_B.md` | 9e72fe7a81ba9f0a7a19ba752caaf5bb | the recorder; short proof (verified) and three additions (**not checked by a second reader**) |
 
 `code_A/`, `code_audit_A/`, `code_blind_A/`, `code_record/`: numerical evidence only; no proof depends on it.
 
@@ -52,7 +52,7 @@ Theorem A2.1 (weak type (1,1) with constant one for the averages over the larges
 
 ## Not checked by a second reader (not on the sheet)
 
-`addendum_B.md`: (1) for balls and every λ ∈ (0,1], ∫_{M_λf>t} f ≤ λ^{−1}t|{M_λf>t}|, so λp/(p−1) ≤ inf‖M_λf‖_p^p/‖f‖_p^p ≤ p/(p−1) for every n (the constructor's remark has λⁿ); the order 1/λ is optimal among constants independent of n. (2) For smooth strictly convex norms the level set inequality with the constant C(K) (asymmetry of the duality map), for ℓ_q^n bounded independently of n and close to 1 for q close to 2.
+`addendum_B.md`: (1) for balls and every λ ∈ (0,1], ∫_{M_λf>t} f ≤ λ^{−1}t|{M_λf>t}|, so λp/(p−1) ≤ inf‖M_λf‖_p^p/‖f‖_p^p ≤ p/(p−1) for every n (the constructor's remark has λⁿ); the order 1/λ is optimal among constants independent of n. (2) For smooth strictly convex norms the level set inequality with the constant C(K) (asymmetry of the duality map), for ℓ_q^n bounded independently of n and close to 1 for q close to 2. (3) For n = 1, and for parallelepipeds in every dimension, the infimum p/(p−1) is not attained (this is Problem 6.1 of `paper/maximal-lower-bound`, N024; n = 1 is also a case of Section 7 of the blind reconstruction).
 Section 5.1 of the blind reconstruction (sharpness for parallelepipeds) is a second proof of a result of N024.
 
 ## Open (N029 after this pass)
@@ -61,6 +61,6 @@ Section 5.1 of the blind reconstruction (sharpness for parallelepipeds) is a sec
 
 ## Sentences in earlier papers that are now outdated (not changed)
 
-`paper/uncentered-maximal-dimension/main.tex` (md5 ac9d610c…): lines 223, 225–227 (conjecture on balls: false), 1266–1269, 1301 (item 2). `paper/maximal-lower-bound/main.tex` (md5 a0eaa2dd…): line 568 (Problem 6.2: for balls the constant is p/(p−1)).
+`paper/uncentered-maximal-dimension/main.tex` (md5 ac9d610c…): lines 223, 225–227 (conjecture on balls: false), 1266–1269, 1301 (item 2). `paper/maximal-lower-bound/main.tex` (md5 a0eaa2dd…): line 568 (Problem 6.2: for balls the constant is p/(p−1)) and, after a check of `addendum_B.md`, Section 4, line 564 (Problem 6.1).
 
 Recorded on the sheet N029 at 01:57 PT. Earlier passes: `targets/uncentered-maximal-dimension/AUDIT.md`.

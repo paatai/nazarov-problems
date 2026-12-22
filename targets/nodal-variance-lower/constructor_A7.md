@@ -26,7 +26,7 @@ The second statement follows from the first one, since $Q_L\le C\int_0^{\pi L}(1
 
 *Examples of case (B).* Random spherical harmonics of degree $n$: $L=\sqrt{n(n+1)}$, $K_L=P_n(\cos\frac dL)$, $\gamma=\frac12$, $Q_L=\frac{4\pi L^2}{2n+1}$; the theorem gives $\operatorname{Var}N(f_n)\ge cn$. Kostlan's ensemble of degree $n$: $L=\sqrt n$, $K_L=\cos^n\frac dL$, $Q_L\le C$; the theorem gives $\operatorname{Var}N\ge cn$. (Both are known, from `constructor_A5.md` and from sheet N094.)
 
-*Idea.* $f_L=\alpha f_1+\delta f_2$ with independent copies and $\delta=c_1/(1+Q_L)$. As in `constructor_A5.md` the variances of the values of $f_2$ at the marked saddles of $f_1$ are changed. The gain is $c(\delta L^2)^{1/2}$, all other events have a mean number of at most $C\delta(L^2Q_L)^{1/2}\le C\sqrt{c_1}\,(\delta L^2)^{1/2}$. If $Q_L$ is bounded, $\delta$ is a constant, and the events near the marked saddles have to be counted with signs as in `constructor_A6.md`.
+*Idea.* $f_L=\alpha f_1+\delta f_2$ with independent copies and $\delta=c_1/(1+Q_L)$. As in `constructor_A5.md` the variances of the values of $f_2$ at the marked saddles of $f_1$ are changed. The gain is $c(\delta L^2)^{1/2}$, all other events have a mean number of at most $C\delta(L^2Q_L)^{1/2}\le C\sqrt{c_1}\,(\delta L^2)^{1/2}$. The events near the marked saddles are counted with signs, as in `constructor_A6.md`, so that all errors have the factor $\tau=(\delta L^2)^{-1/2}$; this is needed if $Q_L$ is bounded or grows slowly.
 
 ---
 
@@ -123,7 +123,7 @@ $$\operatorname{Var}N(f_L)\ge\mathbb E\operatorname{Var}(N(U_0)|f_1)\ge e^{-15K_
 ## 5. Remarks and sanity checks
 
 1. *Consistency.* For spherical harmonics ($Q_L\asymp n$) the theorem gives $cn$, as Theorem G of `constructor_A5.md`; the choice $\delta=c_1/(1+Q_L)$ is then the choice $\delta\asymp1/n$ made there. For Kostlan's ensemble it gives $cn=cL^2$, which is the exact order (sheet N094).
-2. *Why (4.3) is signed.* If $Q_L\to\infty$, then $\delta\to0$ and one could count the events near a marked saddle as in `constructor_A5.md`. For bounded $Q_L$ an error of order $\delta$ without the factor $\tau$ would be larger than the gain.
+2. *Why (4.3) is signed.* The count near a marked saddle in `constructor_A5.md` has an error of order $\delta$ without the factor $\tau$. This is smaller than the gain $c\tau$ only if $\delta^{3/2}L$ is small, that is, if $Q_L$ is much larger than $L^{2/3}$. For ensembles with $\gamma\ge\frac23$ this fails.
 3. *Meaning of the formula.* $Q_L\ge c$, since $K_L(x_0,y)\ge\frac12$ for $d(x_0,y)\le c$. So $L^2/(1+Q_L)$ is of the order of $(4\pi L^2)^2/\iint K_L^2$, the participation ratio of the eigenvalues of the covariance operator. This is at most the dimension of the space in which $f_L$ lives. For this reason the theorem cannot reach the conjectured order $L^{2+o(1)}$ for spherical harmonics.
 4. *Powers of $\delta$ and $L$.* Gain $(\delta L^2)^{1/2}$, errors $\delta(L^2Q_L)^{1/2}$. They are of the same order for $\delta=1/Q_L$.
 5. *Other levels.* The proof uses level $0$ only in Section 2, where a critical point with the value $0$ and a loop is produced for every limit field. For a level $\ell\ne0$ and a monochromatic limit field one would need another pattern. This is not worked out.

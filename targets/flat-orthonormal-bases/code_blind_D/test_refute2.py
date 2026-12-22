@@ -5,7 +5,8 @@ from scipy.optimize import minimize
 from basis import Space, panels
 from test_refute import run
 rng = np.random.default_rng(5); import warnings; warnings.filterwarnings('error')
-for a in (10., 100., 1000.): run("random, |Re|<100, |Im|<%g, T=1" % a, list(rng.uniform(-100, 100, 40) + 1j * rng.uniform(-a, a, 40)), 1.0, int(80 + a / 5), 1e-6)
+for a in (10., 100., 1000.): run("random, |Re|<100, |Im|<%g, T=1" % a, list(rng.uniform(-100, 100, 40) + 1j * rng.uniform(-a, a, 40)), 1.0, int(80 + a / 5), 1e-6, sort=True)
+for a in (300., 1000., 3000.): run("random, |Re|<%g, |Im|<%g, T=1" % (a, a), list(rng.uniform(-a, a, 60) + 1j * rng.uniform(-a, a, 60)), 1.0, int(80 + a / 3), 1e-7, sort=True)
 run("lacunary i*2^j, j=0..19, T=1", [1j * 2.0 ** j for j in range(20)], 1.0, 60, 1e-8); run("lacunary +-i*2^j, j=0..15, T=1", [s * 1j * 2.0 ** j for j in range(16) for s in (1, -1)], 1.0, 60, 1e-7)
 run("20 frequencies +-1000i, multiplicity 10 each", [1000j] * 10 + [-1000j] * 10, 1.0, 100, 1e-6); run("one of each: 0 (x20), 300i (x10), -300i (x10)", [0j] * 20 + [300j] * 10 + [-300j] * 10, 1.0, 100, 1e-6)
 print("growth in N, zeta = i/2 with multiplicity N, T=6N:")

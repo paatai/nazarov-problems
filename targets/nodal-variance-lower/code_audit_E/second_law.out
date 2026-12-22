@@ -1,0 +1,23 @@
+(A) min det Sigma(r), r>=1: 0.00000 at r=1.00; min eigenvalue 0.0001 at r=1.00; limit 1/16=0.0625; det at r=400: 0.06201
+(B) plane wave
+random, R=60; random signs                   k=  40 rk P=  22 |G|op=1.321(<=1.732) |G|HS^2/3k=0.117 var/bound=0.131 max|e|=0.96 e' in [0.08,0.51] sum|e|/bound=0.258 E_offdiag=12.0 logEL2/bound=0.376 err=9e-16
+random, R=60; all +                          k=  40 rk P=  22 |G|op=1.000(<=1.732) |G|HS^2/3k=0.183 var/bound=0.145 max|e|=0.66 e' in [0.34,0.70] sum|e|/bound=0.180 E_offdiag=12.0 logEL2/bound=0.451 err=1e-15
+random, R=60; signs of top eigenvector       k=  40 rk P=  22 |G|op=1.288(<=1.732) |G|HS^2/3k=0.110 var/bound=0.114 max|e|=0.91 e' in [0.13,0.58] sum|e|/bound=0.263 E_offdiag=12.0 logEL2/bound=0.403 err=1e-15
+random, R=60; signs of eigenvector near 1    k=  40 rk P=  22 |G|op=1.291(<=1.732) |G|HS^2/3k=0.114 var/bound=0.122 max|e|=0.95 e' in [0.08,0.56] sum|e|/bound=0.261 E_offdiag=12.0 logEL2/bound=0.416 err=1e-15
+lattice a=10.17, R=60; random signs          k= 121 rk P=  33 |G|op=1.125(<=1.732) |G|HS^2/3k=0.029 var/bound=0.028 max|e|=1.02 e' in [0.03,0.21] sum|e|/bound=0.180 E_offdiag=124.5 logEL2/bound=0.399 err=2e-15
+lattice a=10.17, R=60; all +                 k= 121 rk P=  33 |G|op=1.000(<=1.732) |G|HS^2/3k=0.091 var/bound=0.069 max|e|=0.87 e' in [0.13,0.41] sum|e|/bound=0.136 E_offdiag=124.5 logEL2/bound=0.445 err=2e-15
+lattice a=10.17, R=60; signs of top eigenvector k= 121 rk P=  33 |G|op=0.999(<=1.732) |G|HS^2/3k=0.026 var/bound=0.029 max|e|=1.01 e' in [0.03,0.15] sum|e|/bound=0.181 E_offdiag=124.5 logEL2/bound=0.402 err=2e-15
+lattice a=10.17, R=60; signs of eigenvector near 1 k= 121 rk P=  33 |G|op=0.919(<=1.732) |G|HS^2/3k=0.026 var/bound=0.027 max|e|=1.01 e' in [0.03,0.18] sum|e|/bound=0.181 E_offdiag=124.5 logEL2/bound=0.393 err=2e-15
+lattice a=9, R=110 (k>2R); random signs      k= 547 rk P=  30 |G|op=0.639(<=1.732) |G|HS^2/3k=0.002 var/bound=0.004 max|e|=1.03 e' in [0.00,0.04] sum|e|/bound=0.132 E_offdiag=1242.5 logEL2/bound=0.392 err=4e-15
+lattice a=9, R=110 (k>2R); all +             k= 547 rk P=  30 |G|op=1.000(<=1.732) |G|HS^2/3k=0.018 var/bound=0.023 max|e|=0.99 e' in [0.01,0.20] sum|e|/bound=0.125 E_offdiag=1242.5 logEL2/bound=0.419 err=4e-15
+lattice a=9, R=110 (k>2R); signs of top eigenvector k= 547 rk P=  30 |G|op=0.709(<=1.732) |G|HS^2/3k=0.003 var/bound=0.005 max|e|=1.00 e' in [0.00,0.05] sum|e|/bound=0.132 E_offdiag=1242.5 logEL2/bound=0.393 err=3e-15
+lattice a=9, R=110 (k>2R); signs of eigenvector near 1 k= 547 rk P=  30 |G|op=0.607(<=1.732) |G|HS^2/3k=0.002 var/bound=0.005 max|e|=1.01 e' in [0.00,0.04] sum|e|/bound=0.132 E_offdiag=1242.5 logEL2/bound=0.385 err=3e-15
+lattice a=9 jitter .5, R=110; random signs   k= 475 rk P=  34 |G|op=0.624(<=1.732) |G|HS^2/3k=0.002 var/bound=0.005 max|e|=1.01 e' in [0.00,0.04] sum|e|/bound=0.120 E_offdiag=1293.0 logEL2/bound=0.382 err=3e-15
+lattice a=9 jitter .5, R=110; all +          k= 475 rk P=  34 |G|op=1.000(<=1.732) |G|HS^2/3k=0.024 var/bound=0.030 max|e|=0.99 e' in [0.01,0.27] sum|e|/bound=0.113 E_offdiag=1293.0 logEL2/bound=0.420 err=4e-15
+lattice a=9 jitter .5, R=110; signs of top eigenvector k= 475 rk P=  34 |G|op=0.707(<=1.732) |G|HS^2/3k=0.003 var/bound=0.006 max|e|=1.01 e' in [0.00,0.04] sum|e|/bound=0.120 E_offdiag=1293.0 logEL2/bound=0.383 err=3e-15
+lattice a=9 jitter .5, R=110; signs of eigenvector near 1 k= 475 rk P=  34 |G|op=0.632(<=1.732) |G|HS^2/3k=0.002 var/bound=0.004 max|e|=1.01 e' in [0.00,0.05] sum|e|/bound=0.120 E_offdiag=1293.0 logEL2/bound=0.380 err=4e-15
+(B) sphere, P_n
+n=60; random signs                           k=  60 rk P=  27 |G|op=1.171(<=1.732) |G|HS^2/3k=0.074 var/bound=0.114 max|e|=0.96 e' in [0.06,0.39] sum|e|/bound=0.245 E_offdiag=25.9 logEL2/bound=0.379 err=1e-15
+n=60; all +                                  k=  60 rk P=  27 |G|op=1.000(<=1.732) |G|HS^2/3k=0.150 var/bound=0.156 max|e|=0.70 e' in [0.30,0.63] sum|e|/bound=0.173 E_offdiag=25.9 logEL2/bound=0.451 err=2e-15
+n=60; random signs                           k= 160 rk P=  38 |G|op=0.979(<=1.732) |G|HS^2/3k=0.022 var/bound=0.031 max|e|=1.03 e' in [0.02,0.18] sum|e|/bound=0.169 E_offdiag=198.5 logEL2/bound=0.394 err=3e-15
+n=60; all +                                  k= 160 rk P=  38 |G|op=1.000(<=1.732) |G|HS^2/3k=0.079 var/bound=0.069 max|e|=0.89 e' in [0.11,0.41] sum|e|/bound=0.139 E_offdiag=198.5 logEL2/bound=0.438 err=3e-15
