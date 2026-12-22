@@ -23,8 +23,8 @@ c = np.linspace(1e-4, np.pi-1e-4, 200001); q = np.array([(J(x)-1)/math.sin(x)**2
 # 3. table for Phi(k) = I(k)+D(k) >= 0 on (0, 1/sqrt 2], I increasing, D decreasing: Phi >= I(left)+D(right)
 I = lambda k: 2*k/3+2*k**3/15-1.36*(1-k*k)
 D = lambda k: math.log((1+math.sqrt(1-k*k))/k)-1/(1+math.sqrt(1-k*k))
-g = [0, .28, .37, .43, .48, .52, .56, .60, .64, .7072]
-print('3. ', '; '.join('[%.2f,%.4f]: %.4f' % (a, b, I(a)+D(b)) for a, b in zip(g, g[1:])))
+g = [0, .29, .38, .44, .48, .52, .55, .58, .61, .64, .67, .7072]
+print('3. ', '; '.join('[%.2f,%.4f]: %.4f%+.4f = %.4f' % (a, b, I(a), D(b), I(a)+D(b)) for a, b in zip(g, g[1:])))
 # 4. mean width of conv(z, p_j) against 1 + 0.17 sum lambda_j (1-<p_j,z>^2) and sum lambda_j J, Gaussian sampling in dimensions 2..8
 def contact(d, k):
     while True:
@@ -38,7 +38,7 @@ for _ in range(400):
     d = rng.integers(2, 9); p, lam = contact(d, rng.integers(2, 8)); z = rng.normal(size=d); z = p[0]+.3*z*rng.random() if rng.random() < .3 else (-p[0]+.3*z*rng.random() if rng.random() < .5 else z); z /= np.linalg.norm(z)
     G = rng.normal(size=(40000, d)); a = G@p.T; b = G@z; W = np.maximum(a.max(1), b)-np.minimum(a.min(1), b); F = f(b[:, None], a)@lam; t = p@z; N = math.sqrt(math.pi/2)/2
     JJ = sum(l*J(math.acos(max(-1, min(1, x)))) for l, x in zip(lam, t)); m1 = min(m1, N*(W-F).mean()); me = max(me, abs(N*F.mean()-JJ)/(N*F.std()/200)); m2 = min(m2, JJ-1-.17*lam@(1-t*t))
-print('4. 400 random configurations, dimensions 2 to 8: min of the sample mean of W - sum lambda_j f: %.4f (>= 0); max deviation of the sample mean of sum lambda_j f from sum lambda_j J: %.1f standard errors; min of sum lambda_j J - 1 - 0.17 sum lambda_j(1-<p_j,z>^2): %.5f (>= 0)' % (m1, me, m2))
+print('4. 400 random configurations, dimensions 2 to 8: min of the sample mean of W - sum lambda_j f: %.1e (>= 0 up to rounding); max deviation of the sample mean of sum lambda_j f from sum lambda_j J: %.1f standard errors; min of sum lambda_j J - 1 - 0.17 sum lambda_j(1-<p_j,z>^2): %.5f (>= 0)' % (m1, me, m2))
 # 5. Lemma 3: sum lambda_j (1-<p_j,z>^2) >= eps - sin^2 beta
 m = 9
 for _ in range(20000):

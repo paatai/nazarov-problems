@@ -4030,7 +4030,7 @@ problems:
   - spherical harmonics
   - local rigidity
   recorded: '2026-12-09 05:14 PT'
-  recorded_commit: '8cec1bf8'
+  recorded_commit: '23199a79'
   paper: bonnesen-sections
 - id: N111
   slug: gr-nbaum-s-inequality-for-sections-fradelizi-mey

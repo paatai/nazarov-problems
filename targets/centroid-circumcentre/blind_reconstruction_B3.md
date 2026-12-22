@@ -105,7 +105,10 @@ Let K ⊂ ℝ³ be a convex body, o = 0, R = 1, g = g(K) ≠ 0, v = g/|g|. Choos
 
 ## 9. Literature
 
-LITERATURE
+Searched 10:21–10:23 PT, after the proof was written down: four web searches, six arXiv queries (titles and abstracts), Crossref. (OpenAlex did not answer.) No result showed text from this project.
+- Plane: H. G. Eggleston, Compositio Math. 21 (1969), 125–136 (the sharp bound relative to the diameter); Yu. G. Dutkevich, Mat. Zametki 19 (1976), 161–164, and P. R. Scott, Quart. J. Math. Oxford (2) 40 (1989), 111–117 (the constant 0.42787… relative to R). I saw abstracts and data only.
+- M. Baronti, E. Casini, P. L. Papini, Geom. Dedicata 68 (1997), 157–168: the same question for the centroid of finite point sets in normed spaces; it cites the planar results.
+- I found no statement on this distance for convex bodies in dimension d ≥ 3. *Verdict:* new for d = 3 as far as I can tell; the search was short.
 
 ## 10. Files
 

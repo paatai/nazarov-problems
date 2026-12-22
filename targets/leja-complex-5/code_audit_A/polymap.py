@@ -42,7 +42,10 @@ class Poly:
             if abs(w.imag) >= r: continue
             q = np.sqrt(r*r-w.imag**2); lo, hi = max(0.0, w.real-q), min(Lg, w.real+q)
             if hi <= lo: continue
-            m += self.th(l, hi)-self.th(l, lo)
+            e = min(lo, Lg-hi)
+            if hi-lo < 1e-3*e:                      # short interval away from the ends: length times density
+                t = self.t[l]+self.th(l, (lo+hi)/2); m += (hi-lo)/np.prod(np.abs(2*np.sin((t-self.t)/2))**self.a)
+            else: m += self.th(l, hi)-self.th(l, lo)
         return m/(2*np.pi)
     def th(self, l, x):
         s, sr, u, ur = self.S[l]; Lg = s[-1]
