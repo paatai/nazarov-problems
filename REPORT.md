@@ -276,7 +276,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | — | 15 | in preparation |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 15 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
-| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 15 | in preparation |
+| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — |  | in preparation |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
 | [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | — | 20 | in preparation |

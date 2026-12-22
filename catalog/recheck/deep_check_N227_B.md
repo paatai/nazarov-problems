@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N227 and N084(a): independent complete reading of arXiv:2609.11444v2, Theorem 1.6 (reading B)
 
-Started Tuesday 22 December 2026, 02:04 PT. First version saved 02:24 PT. Verdict and all sections up to Section 11 final at 02:32 PT; Section 12 was added at 02:37 PT and last changed at 02:41 PT.
+Started Tuesday 22 December 2026, 02:04 PT. First version saved 02:24 PT. Verdict and all sections up to Section 11 final at 02:32 PT; Section 12 was added at 02:37 PT and last changed at 02:57 PT.
 
 ## 0. Answers
 
@@ -191,5 +191,20 @@ I opened `deep_check_N227_A.md` (md5 7080e3557340f596b4eb01437fdaa6a5, saved 02:
 - *Theorem 1.4 (nodal volume; Conjecture 1.3 of [LPS]).* It was not part of my task, but I read Section 5 of the paper completely, because the layers are defined there. I agree with A that the proof is correct: the terms 10^j w_jⁿ and Hölder's inequality with Σ10^{−j/(n−1)} avoid a loss from the number of layers. Section 5 uses Logunov's theorem (Theorem 3.1). Appendix A of the paper gives another proof of that theorem; reader A has read it, I have not.
 - *Remark on A, without influence on the result:* the bound for H_n has the number (6.26) in v2, not (6.13) (corrected by A in the meantime). A wrong time in the head of the first version of A was corrected by A at 02:37 PT; the verdicts did not change, also not in its last version that I saw (md5 9e89380592883ace5c7a0e96c39e755e, with a comparison with the project's own proof).
 - *Earlier remark.* The audit of the project's own proof (`targets/positivity-volume-analytic/audit_hostile_A.md`, Section 5, 21 December) had already noticed the words "a suitable cube" and suggested a change of base points, without pursuing it. The own proof does not use the preprint and gives the same bounds.
+
+**Comparison of Sections 0–3 in detail (02:57 PT; report A with md5 5b459146fc04bb25a252eb2f8a9c5cac).** There is no contradiction. My Sections 0–3, 5 and 6 correspond to Sections 0–3 of A.
+
+| point | A | B | result |
+|---|---|---|---|
+| hypothesis of Theorem 1.6 | u harmonic in B is enough (the abstract says 4B); 𝒩 ≥ c(n); 𝒩 = ∞ is trivial | the same | agree |
+| reduction for N227 | zero p with \|p\| < ½, u(y) = P(p+y/2), Chebyshev on lines, 𝒩 < 2N | the same, 𝒩 < 1.9N (log₂(2+√3) = 1.89997) | agree; the sheet uses 2N. The reduction takes three lines and is ours: the preprint does not mention polynomials |
+| bound for N227 | (c₃/8)(log(1+2N))^(−2) | (c₃/8)(log(1+1.9N))^(−2) | the same up to the constant |
+| exact order for polynomials | Taylor polynomial of u_R of degree D ≥ 2exp(5R), plus 1; degree at most D | the same idea in other coordinates, N ≥ Ce^(3R), and a small homogeneous polynomial of degree N | both correct; the small term is needed if the degree must be exactly N, as in the question |
+| N084(a), volume in the whole ball | u_R itself is negative in 𝔹 outside the tube; log β = 3R + o(1) | dilation u_R(x/2); log β = 2R + o(1) | both correct; the sheet uses A |
+| N084(a), all values of β | R = ⅓log β gives β(𝔹,u_R) = β − β^(2/3) + o(1) ≤ β for large β; for bounded β nothing is to be shown | not written out | A is more complete |
+| N084(b) | not treated in the preprint | the same | agree |
+| Theorem 1.4 (nodal volume) | valid; answers no printed question of the list | valid (read with Section 5 of the preprint) | agree |
+
+**Second proof of the project.** For the sheet I read `targets/positivity-volume-analytic/blind_reconstruction_A.md` line by line in the case of harmonic functions and polynomials: Lemmas 3–7, Propositions 8 and 9 and Theorem L for the Euclidean metric, Sections 7.1, 7.3 and 8.1. It is correct. It does not use zeros, moments of the logarithmic gradient or frequency layers, and it was written before the preprint was opened. So there is a proof of Theorem 1.6 that is independent of the preprint.
 
 **Conclusion: two independent complete readings, both positive. N227: SOLVED (preprint). N084: part (a) SOLVED (preprint), part (b) not treated.**

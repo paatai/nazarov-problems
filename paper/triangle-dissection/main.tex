@@ -40,7 +40,7 @@
 \title[Congruent dissections of the equilateral triangle]{Congruent dissections of the equilateral triangle:\\ certified impossibility for grid-aligned pieces}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 1.2, 22 December 2026}
 
 \subjclass[2020]{Primary 52C20; Secondary 05B45, 05B50, 68V15}
 \keywords{dissection, congruent pieces, equilateral triangle, triangular grid, polyiamond, SAT encoding, DRAT proof}
@@ -74,13 +74,13 @@ For pieces that are triangles much more is known; these results do not settle th
 \item Snover, Waiveris and Williams \cite{SWW91}: a triangle can be cut into $N$ congruent triangles similar to it if and only if $N$ is $m^2$, $m^2+l^2$ (only for suitable right triangles) or $3m^2$ (only for the $30$-$60$-$90$ triangle). For the equilateral triangle this gives only squares.
 \item Laczkovich \cite[Theorem~3.3]{Lac95}: if $x,y$ are nonzero integers with $x+2y\ne0\ne y+2x$, then $|xy(x+2y)(y+2x)|\,k^2\in S$ for some $k\ge1$ (with triangular pieces; $k$ is not explicit). The squarefree parts obtained include $5,6,10,13,14,15,21,30,35,39,55,65,66,70$ \cite{QA}; for example $(x,y)=(3,2)$ gives $336=21\cdot4^2$. Squarefree part $11$ also occurs, as do $17$ and $19$ \cite{MO22}: for example $(x,y)=(-25,18)$ gives $158400=11\cdot120^2$ \newinpaper. Thus $11j^2\in S$ for some $j$, while $11$ itself is open.
 \item Feng, Liu, Pan and Tian \cite{FLPT} recall that a squarefree integer $n>3$ is a \emph{tiling number} (the equilateral triangle can be cut into $nk^2$ congruent triangles for some $k$) if and only if one of the curves $\pm ny^2=x(x-1)(x+3)$ has positive rank.
-\item Beeson \cite{Bee18a}: no triangle can be cut into $7$ or into $11$ congruent triangles. Beeson \cite{Bee18b} (version~4, 2026, formalized in a proof assistant): an equilateral triangle cannot be cut into a prime number $N>3$ of congruent triangles. See \cite{Bee26} for isosceles triangles.
+\item Beeson \cite{Bee18a}: no triangle can be cut into $7$ or into $11$ congruent triangles. Beeson \cite{Bee18b} (version~4, 2026, formalized in a proof assistant): an equilateral triangle cannot be cut into a prime number $N>3$ of congruent triangles. The same statement for isosceles triangles was announced in \cite{Bee26}; that paper was withdrawn on 24~September 2026, with a reference to a proof by Bonfioli \cite{Bon26}.
 \end{itemize}
 The question was recently confirmed to be open by Dam\'asdi \cite{Dam} (15 May 2025): ``The question is already open for n=7. I tried running a SAT solver to find solutions but no luck so far.'' No details of the grids tried are given. In summary,
 \[
 S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2:k\ge1\}\cup\{7j^2:j\ge36\},
 \]
-together with Laczkovich's multiples. Among $n\le20$ the undecided values are $7,11,13,14,17,19$. No impossibility result is known for polygonal or disconnected pieces.
+together with Laczkovich's multiples. Among $n\le20$ the undecided values are $7,11,13,14,17,19$. No integer is known to lie outside~$S$. Besides the results for triangular pieces and for pieces made of grid cells one impossibility result is known: according to an unrefereed manuscript of He \cite{He26} (10~December 2026), $\Delta$ cannot be cut into $5$ congruent convex pieces.
 
 \subsection{Grid families and results}\label{ssec:results}
 Let $\Lambda=\Z e_1+\Z e_2$ with $e_1=(1,0)$ and $e_2=(\frac12,\frac{\sqrt3}2)$; the unit triangular grid consists of the lines parallel to $e_1$, $e_2$, $e_2-e_1$ through the points of $\Lambda$, and its \emph{cells} are the unit equilateral triangles. Let $\Delta_s$ be the triangle with vertices $0,se_1,se_2$; it is the union of $s^2$ cells. The three medians of a cell cut it into six congruent $30$-$60$-$90$ triangles, the \emph{tiles}; $\Delta_s$ is the union of $6s^2$ tiles. Let $G$ be the symmetry group of the grid (the wallpaper group $p6m$; see \S\ref{sec:grid}).
@@ -353,6 +353,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[BFF$^+$24]{CaDiCaL} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks and F.~Pollitt, \emph{CaDiCaL 2.0}, in: Computer Aided Verification (CAV 2024), Lecture Notes in Comput. Sci. \textbf{14681} (2024), 133--152.
 
+\bibitem[Bon26]{Bon26} V.~Bonfioli, \emph{Congruent dissections of a triangle: prime counts, the counts up to 400 and a census update, and a family of isosceles targets}, unrefereed manuscript, 2026, DOI 10.5281/zenodo.23400433.
+
 \bibitem[CHH$^+$17]{LRAT} L.~Cruz-Filipe, M.~J.~H.~Heule, W.~A.~Hunt Jr., M.~Kaufmann and P.~Schneider-Kamp, \emph{Efficient certified RAT verification}, in: Automated Deduction (CADE 26), Lecture Notes in Comput. Sci. \textbf{10395} (2017), 220--236.
 
 \bibitem[Dam25]{Dam} G.~Dam\'asdi, \emph{Unusual tilings}, blog post, 15 May 2025.
@@ -360,6 +362,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[Fer26]{Fer} A.~Ferudun, sequence A397706 in the On-Line Encyclopedia of Integer Sequences, 29~September 2026, \url{https://oeis.org/A397706}.
 
 \bibitem[FLPT24]{FLPT} K.~Feng, Q.~Liu, J.~Pan and Y.~Tian, \emph{Quadratic twists of tiling number elliptic curves}, preprint, 2024, arXiv:2405.11132.
+
+\bibitem[He26]{He26} Z.~He, \emph{No equilateral triangle splits into five congruent convex pieces}, unrefereed manuscript, version~1.0, 10~December 2026, 7~pp., \url{https://worldresearchstate.com/research/papers/WRS-P006018/v/1/}.
 
 \bibitem[Lac95]{Lac95} M.~Laczkovich, \emph{Tilings of triangles}, Discrete Math. \textbf{140} (1995), no.~1--3, 79--94; DOI 10.1016/0012-365X(93)E0176-5.
 

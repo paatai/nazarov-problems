@@ -6,3 +6,7 @@ Curated by Paata Ivanisvili
   d=4 k=2 random    s=0.7505  M_k direct 3.250785450  low-dim 3.250785450  diff -1.9e-14   P_k direct 3.260091284 low-dim 3.260088900 diff 2.4e-06
   d=4 k=2 e in H    s=0.0000  M_k direct 3.359030135  low-dim 3.359030135  diff -2.0e-14   P_k direct 3.359030135 low-dim 3.359030135 diff -2.8e-14
   d=4 k=2 H perp e  s=1.0000  M_k direct 3.141592654  low-dim 3.141592654  diff 1.8e-15   P_k direct 3.141592654 low-dim 3.141677383 diff -8.5e-05
+  d=5 k=2 random    s=0.8475  M_k direct 3.213240050  low-dim 3.213240050  diff -1.7e-14   P_k direct 3.222287484 low-dim 3.222287102 diff 3.8e-07
+  d=5 k=2 random    s=0.8440  M_k direct 3.214673065  low-dim 3.214673065  diff -1.9e-14   P_k direct 3.223786792 low-dim 3.223789598 diff -2.8e-06
+  d=5 k=2 e in H    s=0.0000  M_k direct 3.359030135  low-dim 3.359030135  diff -2.0e-14   P_k direct 3.359030135 low-dim 3.359030135 diff -2.8e-14
+  d=5 k=2 H perp e  s=1.0000  M_k direct 3.141592654  low-dim 3.141592654  diff 1.8e-15   P_k direct 3.141592654 low-dim 3.141677383 diff -8.5e-05

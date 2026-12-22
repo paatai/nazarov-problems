@@ -42,3 +42,12 @@ nullwalk   extra=0.1 s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1
 nullwalk   extra=0.1 s=1.0 p=1.450 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1.214 (fresh)=  1.048
 bundle     extra=4 s=1.0 p=1.450 N=  16 #P=   64 L=   16.0 max ratio (fit)=  1.027 (fresh)=  1.020
 bundle     extra=4 s=1.0 p=1.450 N=  64 #P=  256 L=   64.0 max ratio (fit)=  1.078 (fresh)=  0.993
+bundle     extra=4 s=1.0 p=1.450 N= 256 #P= 1024 L=  256.0 max ratio (fit)=  1.249 (fresh)=  1.013
+hyperbola  extra=5 s=1.0 p=1.450 N=  16 #P=   16 L=   16.0 max ratio (fit)=  1.013 (fresh)=  1.003
+hyperbola  extra=5 s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1.025 (fresh)=  0.980
+hyperbola  extra=5 s=1.0 p=1.450 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1.503 (fresh)=  0.898
+cantor     extra=None s=1.0 p=1.450 N=  16 #P=   16 L=   16.0 max ratio (fit)=  1.018 (fresh)=  1.003
+cantor     extra=None s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1.030 (fresh)=  1.000
+cantor     extra=None s=1.0 p=1.450 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1.103 (fresh)=  0.973
+lattice2   extra=0.5 s=1.0 p=1.450 N=  16 #P=   16 L=   16.0 max ratio (fit)=  0.997 (fresh)=  0.998
+lattice2   extra=0.5 s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1.030 (fresh)=  1.004

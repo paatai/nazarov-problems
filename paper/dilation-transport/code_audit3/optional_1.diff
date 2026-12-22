@@ -1,0 +1,103 @@
+--- a/main.tex
++++ b/main.tex
+@@ -35,7 +35,7 @@
+ \keywords{Dilation inequality, $\kappa$-concave measures, log-concave measures, transport maps, transference plans, Knothe map, Brenier map, localization}
+ 
+ \begin{abstract}
+-For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$, by localization, and remarked that it is not known whether sharp inequalities can be reached by suitable transference plans, even in dimension one. In such an argument a map $T$ pushes the normalized restriction of $\mu$ to a set $C\subset A_\delta$ forward to $\mu$, and one uses the density of $A$ on the segments between $x\in C$ and $T(x)$. Suppose that $A\supset C$ has density at least $1-\delta$ on all initial pieces $[x,y]$ of these segments. We show that in dimension one, for the increasing map $T$ and every $\kappa\le1$, this implies the sharp inequality with $\mu(C)$ in place of $\mu(A_\delta)$; so in dimension one the sharp inequality follows from one transference plan. In every dimension $n\ge2$ the implication is false for the Knothe map and for the Brenier map. For the uniform measure on a cube and every $\delta$ there are such sets with $\mu(C)$ close to $1$ and $1-\mu(A)\ge(\delta+c\min\{\delta,1-\delta\})(1-\mu(C))$, where $c>0$ is absolute, while the sharp inequality would give at most $\delta(1-\mu(C))$ up to terms of second order. For the Brenier map the same holds on a disc and on a disc times a cube. We also show that in dimension one the density on whole segments, which is the information used in Bobkov's arguments, does not suffice for $\kappa=0$; we give a second proof of the sharp inequality in dimension one, by increasing maps from an extremal measure; and we prove the sharp bound for a class of Knothe maps in the plane, whose main hypothesis cannot be dropped.
++For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$, by localization, and remarked that it is not known whether sharp inequalities can be reached by suitable transference plans, even in dimension one. In such an argument a map $T$ pushes the normalized restriction of $\mu$ to a set $C\subset A_\delta$ forward to $\mu$, and one uses the density of $A$ on the segments between $x\in C$ and $T(x)$. Suppose that $A\supset C$ has density at least $1-\delta$ on all initial pieces $[x,y]$ of these segments. We show that in dimension one, for the increasing map $T$ and every $\kappa\le1$, this implies the sharp inequality with $\mu(C)$ in place of $\mu(A_\delta)$; so in dimension one the sharp inequality follows from one transference plan. In every dimension $n\ge2$ the implication is false for the Knothe map and for the Brenier map. For the uniform measure on a cube and every $\delta$ there are such sets with $\mu(C)$ close to $1$ and $1-\mu(A)\ge(\delta+c\min\{\delta,1-\delta\})(1-\mu(C))$, where $c>0$ is absolute, while the sharp inequality would give at most $\delta(1-\mu(C))$ up to terms of second order. For the Brenier map the same holds on a disc and on a disc times a cube. We show that on the line the density on whole segments, which is the information used in Bobkov's arguments, does not suffice for any $\kappa$-concave measure; we give a second proof of the sharp inequality in dimension one, by increasing maps from an extremal measure; and we prove the sharp bound for a class of Knothe maps in the plane, whose main hypothesis cannot be dropped.
+ \end{abstract}
+ 
+ \maketitle
+@@ -135,7 +135,7 @@
+ and $\mu(A)<\mu(C)^\delta=\varphi_{0,\delta}(\mu(C))$. One can take $m=\min\{\frac12,\eps_\delta/(8\delta(1-\delta))\}$ with $\eps_\delta=(1-\frac2e)\min\{1-\delta,\frac{3\delta}{8e}\}$.
+ \end{theorem}
+ 
+-So no way of combining the times $t$ in Bobkov's argument can give \eqref{eq:main} for $\kappa=0$ from the information \eqref{eq:HT} that it uses, already in dimension one. The sets of Theorem~\ref{thm:P7} violate \eqref{eq:I2}, and $C\not\subset A_\delta$ (\S\ref{sec:obstruction-scope} and Proposition~\ref{prop:hierarchy}).
++The sets of Theorem~\ref{thm:P7} violate \eqref{eq:I2}, and $C\not\subset A_\delta$ (\S\ref{sec:obstruction-scope} and Proposition~\ref{prop:hierarchy}). If $K\setminus C$ may have many components, the failure is general: for every $\kappa$-concave probability measure on the line that is not a point mass and for every $s\in[1-\delta,1)$, condition \eqref{eq:HT} with $\mu(C)=s$ gives nothing better than the trivial bound $\mu(A)\ge\mu(C)$ (Proposition~\ref{prop:allkappa}). So no way of combining the times $t$ in Bobkov's argument can give \eqref{eq:main} from the information \eqref{eq:HT} that it uses, already in dimension one.
+ 
+ \subsection{Dimension at least two: a negative answer for the Knothe map and the Brenier map}\label{sec:intro-highdim}
+ Let $\D$ be the open unit disc in $\R^2$.
+@@ -189,7 +189,7 @@
+ 
+ \emph{Dimension at least two.} That the Brenier map is close to a triangular map in thin strips is in the spirit of a theorem of Carlier, Galichon and Santambrogio \cite{CGS}, who obtain the Knothe map as a limit of optimal maps for degenerate quadratic costs. Our maps are explicit, and we do not use this theorem.
+ 
+-As far as we know, the following is new: Theorems~\ref{thm:R}, \ref{thm:P7} and~\ref{thm:highdim}, the proof of Theorem~\ref{thm:T1}, Lemma~\ref{lem:I2reduction}, the share identities, Propositions~\ref{prop:equality}, \ref{prop:hierarchy}, \ref{prop:VT} and~\ref{prop:K2sharp}, and the comparison step (Step~2) in the proof of Proposition~\ref{prop:K2}.
++As far as we know, the following is new: Theorems~\ref{thm:R}, \ref{thm:P7} and~\ref{thm:highdim}, the proof of Theorem~\ref{thm:T1}, Lemma~\ref{lem:I2reduction}, the share identities, Propositions~\ref{prop:allkappa}, \ref{prop:equality}, \ref{prop:hierarchy}, \ref{prop:VT} and~\ref{prop:K2sharp}, and the comparison step (Step~2) in the proof of Proposition~\ref{prop:K2}.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -486,7 +486,7 @@
+ \[
+ \eqref{eq:HT}\ \Longrightarrow\ \mu(A)\ge\varphi_{\kappa,\delta}\bigl(\mu(C)\bigr).
+ \]
+-Theorem~\ref{thm:P7} shows that this implication fails for $\kappa=0$, already for $n=1$ and for the extremal measure $\mu(dx)=e^x\,dx$ on $(-\infty,0)$, the reflection of $\nu_0$. Corollary~\ref{cor:product} below extends the failure to Knothe and Brenier maps of product measures in $\R^n$. Since the implication fails, no choice and no combination of the times $t\in(0,1)$ in the pigeonhole step can give \eqref{eq:main} for $\kappa=0$ from \eqref{eq:HT} and log-concavity alone. In dimension one the implication does hold, for every $\kappa$, when \eqref{eq:HT} is replaced by \eqref{eq:I2} (Theorem~\ref{thm:R}).
++Theorem~\ref{thm:P7} shows that this implication fails for $\kappa=0$, already for $n=1$ and for the extremal measure $\mu(dx)=e^x\,dx$ on $(-\infty,0)$, the reflection of $\nu_0$. Corollary~\ref{cor:product} below extends the failure to Knothe and Brenier maps of product measures in $\R^n$, and Proposition~\ref{prop:allkappa} to every $\kappa\le1$ and to every measure on the line, with sets $C$ that have many gaps. Since the implication fails, no choice and no combination of the times $t\in(0,1)$ in the pigeonhole step can give \eqref{eq:main} from \eqref{eq:HT} and $\kappa$-concavity alone. In dimension one the implication does hold, for every $\kappa$, when \eqref{eq:HT} is replaced by \eqref{eq:I2} (Theorem~\ref{thm:R}).
+ 
+ \subsection{\texorpdfstring{Proof of Theorem~\ref{thm:P7}}{Proof of Theorem 1.4}}\label{sec:obstruction-proof}
+ 
+@@ -571,7 +571,43 @@
+ The measure $\hat\mu$ is concentrated on the open convex set $K\times\Omega$ and has there the positive density $e^xq(y)$, which is log-concave; so, by the same theorem, $\hat\mu$ is log-concave, with supporting convex set $K\times\Omega$. Since $\hat\mu_{\hat C}=\mu_C\otimes\lambda$ and $T$ pushes $\mu_C$ forward to $\mu$, the map $\hat T$ pushes $\hat\mu_{\hat C}$ forward to $\hat\mu$. The Knothe map with respect to an ordering of the coordinates is built recursively from the increasing maps between the conditional distributions of each coordinate given the preceding ones \cite{Kno}. For both measures the conditional distribution of $x$ does not depend on the $y$-coordinates and equals $\mu_C$ for $\hat\mu_{\hat C}$ and $\mu$ for $\hat\mu$, and the conditional distribution of $y_k$ given the preceding coordinates is the conditional distribution under $\lambda$ of $y_k$ given the preceding $y$-coordinates, for both measures. By induction over the coordinates, the Knothe map acts by $T$ on $x$ and by the identity on $y$. Next, fix $x_1\in(\log m,0)$ and let $\Psi(x)=\int_{x_1}^xT(s)\,ds$ for $\log m\le x\le0$ (the integral converges at $\log m$), $\Psi(x)=+\infty$ for $x<\log m$ and $\Psi(x)=\Psi(0)$ for $x>0$. Since $T$ is increasing and $T(0-)=0$, $\Psi$ is convex on $\R$, so $\Phi(x,y)=\Psi(x)+\frac12|y|^2$ is a convex function on $\R^n$, and $\hat T=\nabla\Phi$ on $(\log m,0)\times\Omega$. By the theorem of Brenier \cite{Bre} and McCann \cite[Main Theorem]{McC}, the gradient of a convex function that pushes the absolutely continuous measure $\hat\mu_{\hat C}$ forward to $\hat\mu$ is unique $\hat\mu_{\hat C}$-almost everywhere, so $\hat T$ is the Brenier map. Clearly $\hat C\subset\hat A$. For $z=(x,y)$ the segment $[z,\hat T(z)]$ is $[T(x),x]\times\{y\}$, so $\mes(\hat A\cap[z,\hat T(z)])=|A\cap[T(x),x]|\ge(1-\delta)(x-T(x))=(1-\delta)|z-\hat T(z)|$ by Theorem~\ref{thm:P7}. Finally $\hat\mu(\hat A)=\mu(A)<\mu(C)^\delta=\hat\mu(\hat C)^\delta$.
+ \end{proof}
+ 
+-So in $\R^n$, too, Bobkov's argument with the Knothe or the Brenier plan cannot give \eqref{eq:main} for $\kappa=0$ from \eqref{eq:HT} and log-concavity alone, however the times are combined. For these product configurations the condition on the initial pieces of the segments does suffice (\S\ref{sec:single-knothe}). In general it does not: by Theorem~\ref{thm:highdim}, for $n\ge2$ and $\kappa\le\frac1n$ even \eqref{eq:I2}, and hence also \eqref{eq:HT}, is not enough for the uniform measure on a cube. For measures on the line and $\kappa\ne0$ see Problem~\ref{prob:other-kappa}.
++So in $\R^n$, too, Bobkov's argument with the Knothe or the Brenier plan cannot give \eqref{eq:main} for $\kappa=0$ from \eqref{eq:HT} and log-concavity alone, however the times are combined. For these product configurations the condition on the initial pieces of the segments does suffice (\S\ref{sec:single-knothe}). In general it does not: by Theorem~\ref{thm:highdim}, for $n\ge2$ and $\kappa\le\frac1n$ even \eqref{eq:I2}, and hence also \eqref{eq:HT}, is not enough for the uniform measure on a cube.
++
++\subsection{Whole segments for every measure on the line}\label{sec:obstruction-all}
++In Theorem~\ref{thm:P7} the set $K\setminus C$ is an interval and $\kappa=0$. If $K\setminus C$ may have many components, then \eqref{eq:HT} does not suffice for any $\kappa$ and any measure on the line, and for $\mu(C)\ge1-\delta$ it gives nothing better than the trivial bound $\mu(A)\ge\mu(C)$. The reason is that the plan can move the points of $C$ across many small gaps. Then \eqref{eq:HT} controls only the average density of $K\setminus A$ on long segments, and $K\setminus A$ can contain almost all of $K\setminus C$. (Accordingly, \eqref{eq:Bob07} is weaker than $\mu(F)\ge\mu(F_\delta)$ if $\mu(F_\delta)\ge1-\delta$, because its right-hand side is at most $c\le1-\delta$.)
++
++\begin{proposition}\label{prop:allkappa}
++Let $\mu$ be a probability measure on $\R$ that is concentrated on an open interval $K$ and has there a continuous positive density $p$; for instance, a $\kappa$-concave probability measure that is not a point mass. Let $\delta,s\in(0,1)$ and $\eps>0$. There are a relatively closed set $C\subset K$ with $\mu(C)=s$ and a Borel set $A$ with $C\subset A\subset K$ such that the increasing map $T$ from $\mu_C$ to $\mu$ satisfies
++\[
++|A\cap[x,T(x)]|\ \ge\ (1-\delta)\,|x-T(x)|\quad\text{for every }x\in C,\qquad\text{and}\qquad\mu(A)\ <\ \max\{s,1-\delta\}+\eps .
++\]
++In particular, for every $\kappa\le1$ and every $s\in[1-\delta,1)$ one can achieve that $\mu(A)<\varphi_{\kappa,\delta}(\mu(C))$.
++\end{proposition}
++
++\begin{proof}
++Let $F$ be the distribution function of $\mu$ on $K$, an increasing homeomorphism of $K$ onto $(0,1)$, and let $q=\min\{1-s,\delta\}$. We shall choose, in this order, a rational number $\eps'\in(0,\frac18)$, a number $\tau\in(0,\min\{\frac s4,1-s\})$ and a large integer $N$ such that $\eps'N$ is an integer. For $0\le j<N$ let
++\[
++\theta_j=1-s-\tau\ \text{ if }\eps'\le\tfrac jN<2\eps',\qquad\theta_j=1-s+\tau\ \text{ if }1-2\eps'\le\tfrac jN<1-\eps',\qquad\theta_j=1-s\ \text{ otherwise.}
++\]
++Let $C$ be the set of all $x\in K$ such that $F(x)$ lies in none of the intervals $(\frac{j+1-\theta_j}N,\frac{j+1}N)$, $0\le j<N$. Let $B$ be the set of all $x\in K$ such that $F(x)$ lies in one of the intervals $(\frac{j+1-\theta_j}N,\frac{j+1-\theta_j+(1-\eps')q}N)$ with $2\eps'\le\frac jN<1-2\eps'$, and let $A=K\setminus B$. Then $C$ is relatively closed, $C\subset A$, $\mu(C)=1-\frac1N\sum_j\theta_j=s$ and
++\[
++\mu(A)=1-(1-4\eps')(1-\eps')q\ \le\ 1-q+5\eps'=\max\{s,1-\delta\}+5\eps' .
++\]
++
++Let $x\in C$, $v=F(x)$ and $\frac jN\le v<\frac{j+1}N$. All points of $K$ with $\frac jN\le F\le v$ belong to $C$, so \eqref{eq:plan} gives
++\begin{equation}\label{eq:displacement}
++F(T(x))-F(x)=d_j+\frac{1-s}s\Bigl(v-\frac jN\Bigr),\qquad d_j=\frac1{sN}\sum_{i<j}(1-s-\theta_i).
++\end{equation}
++The number $d_j$ is $0$ for $\frac jN\le\eps'$, it grows by $\frac\tau{sN}$ in each step from $\frac jN=\eps'$ to $\frac jN=2\eps'$, it is equal to $d=\frac{\tau\eps'}s\le\frac{\eps'}4$ for $2\eps'\le\frac jN\le1-2\eps'$, and then it decreases to $0$. In particular $T(x)\ge x$.
++
++Suppose that $[x,T(x)]$ meets $B$; otherwise there is nothing to prove. Put $D=F(T(x))-F(x)$. We claim that $\frac d2\le D\le2d$ if $N$ is large. The upper bound follows from \eqref{eq:displacement}. Since $2\eps'<F<1-2\eps'$ on $B$, we have $v<1-2\eps'$ and $v+D>2\eps'$, hence $\frac jN>2\eps'-d-\frac1{sN}$, and therefore $D\ge d_j\ge d-\frac\tau s\bigl(d+\frac1{sN}\bigr)\ge\frac d2$, because $\tau\le\frac s4$. So $F$ maps $[x,T(x)]$ onto an interval of length $D$ in $[\eps',1-\eps']$. This interval meets at most $ND+2$ of the intervals $[\frac iN,\frac{i+1}N)$, and the mass of $B$ over each of them is at most $(1-\eps')\frac qN$. Let $\varrho$ be the supremum of $p(y)/p(y')$ over all $y,y'\in K$ with $F(y),F(y')\in[\eps',1-\eps']$ and $|F(y)-F(y')|\le2d$. Then
++\[
++|B\cap[x,T(x)]|\ \le\ \varrho\,\frac{\mu(B\cap[x,T(x)])}D\,|T(x)-x|\ \le\ \varrho\,(1-\eps')\Bigl(1+\frac4{Nd}\Bigr)q\,|T(x)-x| .
++\]
++Since $p$ is continuous and positive on the compact set $\{\eps'\le F\le1-\eps'\}$, we have $\varrho\to1$ as $\tau\to0$. So for given $\eps'$ we can choose first $\tau$ and then $N$ such that the right-hand side is at most $q\,|T(x)-x|\le\delta\,|T(x)-x|$ for all these $x$. With $5\eps'<\eps$ this proves the first assertion. The second one follows, because $\varphi_{\kappa,\delta}(s)=M_\kappa(s,1;\delta)>s$.
++\end{proof}
++
++For $\kappa=1$ an example needs at least two gaps: if $\mu$ is the uniform measure on $K=(0,1)$ and $C=K\setminus J$ with one interval $J$, then \eqref{eq:HT} implies $\mu(A)\ge\varphi_{1,\delta}(\mu(C))$. Indeed, both sides of \eqref{eq:HT} are continuous on $C$, so \eqref{eq:HT} holds at the endpoints of $J$ that lie in $K$, and since $T$ maps them to one point of $\overline J$, we get $|J\setminus A|\le\delta|J|$.
+ 
+ \section{One transference plan in dimension one}\label{sec:single}
+ In \S\S\ref{sec:single-plan}--\ref{sec:single-VT}, $\mu$ is a $\kappa$-concave probability measure on $\R$ with supporting interval $K=(\alpha,\beta)$ and density $p$, and $F(x)=\mu((\alpha,x))$ for $x\in[\alpha,\beta]$. Further, $C\subset K$ is relatively closed in $K$ with $s=\mu(C)\in(0,1)$, $A$ is a Borel set with $C\subset A\subset K$, $B=K\setminus A$, and $T$ is the monotone plan \eqref{eq:plan}. For $x,y\in\R$ let $\Delta_{x,y}$ be the closed interval with endpoints $x$ and $y$. In dimension one condition \eqref{eq:I2} says that $|A\cap\Delta_{x,y}|\ge(1-\delta)|x-y|$ for all $x\in C$ and all $y\in K\setminus\{x\}$ with $\min\{x,T(x)\}\le y\le\max\{x,T(x)\}$. In these subsections $T$ always denotes the plan \eqref{eq:plan}; the map of Lemma~\ref{lem:T} enters only through Proposition~\ref{prop:boundary}.
+@@ -715,7 +751,7 @@
+ (d) Let $C=K\setminus J$ with one gap $J=(a,b)$, $\alpha<a<b<\beta$, and let $z=z_J$. Then $a<z<b$: by the proof of Theorem~\ref{thm:R}, $z\le a$ would force $t\le u$, while $t=F(a)/s>F(a)=u$; and $z\ge b$ would force $F(a)/s\ge F(b)$, which fails because $F(a)=F(b)-m<F(b)(1-m)=F(b)s$. Let $B=(z,z+\delta(b-z))\subset J$. Then (ii) holds by Lemma~\ref{lem:I2reduction}: $B\cap(a,y)=\emptyset$ for $a<y\le z$, and for $z\le y<b$, $|B\cap(y,b)|=(z+\delta(b-z)-y)_+\le\delta(b-y)$, because $(1-\delta)z\le(1-\delta)y$. For $y'=z+\delta(b-z)$, however, $|B\cap(a,y')|=\delta(b-z)>\delta(y'-a)$ whenever $(1-\delta)(b-z)>z-a$, and then $a\notin\Ac$. This happens, for example, for the uniform distribution on $K=(0,1)$ and $J=(a,b)$ with $b$ fixed and $a>0$ small: then $z=a/(1-b+a)$, so $z-a=a(b-a)/(1-b+a)\to0$ as $a\to0$, while $b-z\to b$.
+ \end{proof}
+ 
+-So in dimension one the $\delta$-property along the transport segments gives the sharp form when it is read on initial pieces of the segments, and, for $\kappa=0$, not when it is read on whole segments only; we do not classify the information between these two readings.
++So in dimension one the $\delta$-property along the transport segments gives the sharp form when it is read on initial pieces of the segments, and not when it is read on whole segments only (Proposition~\ref{prop:allkappa}); we do not classify the information between these two readings.
+ 
+ \begin{remark}\label{rem:hierarchy-values}
+ The difference between (i) and (ii) is also quantitative. Let $\mu$ be the exponential distribution conditioned on $K=(0,10)$, $\kappa=0$, $\delta=\frac12$, and $C=(0,2]\cup[3,10)$, with the single gap $(2,3)$ and centre $z=F^{-1}(F(2)/s)\approx2.91064$. Since the density is decreasing, the integration by parts recalled in Remark~\ref{rem:transfer}(a) and the bathtub inequality (Lemma~\ref{lem:bathtub}) show that the supremum of $\mu(B)$ over the Borel sets $B\subset(2,3)$ for which $A=K\setminus B$ satisfies (i) is $\delta\mu((2,3))$, and that under (ii) it is $\delta\mu((2,z))+\mu((z,z+\delta(3-z)))$, since by Lemma~\ref{lem:I2reduction} the conditions (ii) decouple at $z$. Relative to $\chi(1-s)=1-\sqrt s$ these suprema are $0.978134\ldots$ and $0.979322\ldots$ (\texttt{code/h6\_hierarchy\_example.py}); both are smaller than $1$, as Theorem~\ref{thm:R} requires.
+@@ -1199,10 +1235,6 @@
+ Describe the sets $C=\{x\in K:x_2\ge h(x_1)\}$ in the plane for which the implication \eqref{eq:implication} holds for the Knothe map from $\mu_C$ to $\mu$. Under hypothesis (a) of Proposition~\ref{prop:K2}, hypothesis (b) is sufficient; by Proposition~\ref{prop:K2sharp} hypothesis (a) alone is not.
+ \end{problem}
+ 
+-\begin{problem}\label{prob:other-kappa}
+-Let $\kappa\le1$, $\kappa\ne0$. Is there an analogue of Theorem~\ref{thm:P7} on the line, for instance for the extremal measure $\nu_\kappa$? That is, does \eqref{eq:HT} for the increasing map from $\mu_C$ to $\mu$ fail to imply $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$? For $n\ge2$ and $\kappa\le\frac1n$ it does fail for the Knothe map and the Brenier map of the uniform measure on a cube, by Theorem~\ref{thm:highdim}, because \eqref{eq:I2} implies \eqref{eq:HT}.
+-\end{problem}
+-
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 

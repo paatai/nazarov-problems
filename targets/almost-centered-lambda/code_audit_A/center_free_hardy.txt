@@ -1,0 +1,5 @@
+(1) radial: I by the formula, I by the definition, normalized by int g^3
+   exp(-r^2) -0.44444444444444986 -0.44439015422775296
+   (1+r^2)^(-0.6) exp(-r/6) -0.15398739638570275 -0.09861574749299377
+(2) three-dimensional grid, I / int g^3
+   one Gaussian (exact value -0.4444) -0.4465

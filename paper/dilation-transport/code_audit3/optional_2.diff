@@ -1,0 +1,29 @@
+--- a/main.tex
++++ b/main.tex
+@@ -781,7 +781,7 @@
+ \]
+ so that $\lambda\mapsto\Phi(x_1,\lambda)$ runs through the segment from the boundary point $(x_1,h(x_1))$ of $C$ to its image. Assume:
+ \begin{itemize}
+-\item[(a)] $\Phi$ is locally Lipschitz and injective on $I\times(0,1)$, its image is contained in $U$ and has full measure in $U$, and on each vertical line the ray parameter $\lambda\circ\Phi^{-1}$ is a decreasing function of $x_2$;
++\item[(a)] $\Phi$ is injective on $I\times(0,1)$;
+ \item[(b)] for almost every $x_1\in I$, the function $\rho_{x_1}(\lambda)=p(\Phi(x_1,\lambda))\,|\det D\Phi(x_1,\lambda)|$ is nondecreasing on $(0,1)$.
+ \end{itemize}
+ If $B\subset U$ is a Borel set with $\mes(B\cap[x,T(x)])\le\delta|x-T(x)|$ for every boundary point $x=(x_1,h(x_1))$, $x_1\in I$, then $\mu(B)\le1-\varphi_{\kappa,\delta}(s)$; that is, $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ for $A=K\setminus B$.
+@@ -792,6 +792,8 @@
+ p(T(x))\,T_1'(x_1)\,\partial_2T_2(x)=\frac{p(x)}s\qquad\text{for almost every }x\in C .
+ \end{equation}
+ 
++Hypothesis (a) implies that $\Phi$ is a locally Lipschitz bijection of $I\times(0,1)$ onto $U$, and that on each vertical line the ray parameter $\lambda\circ\Phi^{-1}$ is a decreasing function of $x_2$. Indeed, let $p_1$ be the density of the first marginal of $\mu$. This marginal is $\kappa$-concave with supporting interval $I$, so $p_1$ is continuous and positive on $I$. Since $T_1'(x_1)\le p_1(x_1)/(s\,p_1(T_1(x_1)))$ almost everywhere, $T_1$ is locally Lipschitz, and so are $h$, the convex function $b$, and $\Phi$. Let $\xi\in I$. For $\lambda\in[0,1]$ the map $x_1\mapsto(1-\lambda)x_1+\lambda T_1(x_1)$ is an increasing bijection of $I$; let $u(\lambda)$ be the point that it maps to $\xi$, a continuous function of $\lambda$, and let $\mathcal H(\lambda)=(1-\lambda)h(u(\lambda))+\lambda\,b(T_1(u(\lambda)))$. Then $\Phi(u(\lambda),\lambda)=(\xi,\mathcal H(\lambda))$ for $0<\lambda<1$, and these are all points of the image of $\Phi$ over $\xi$. By (a), the continuous function $\mathcal H$ is injective on $(0,1)$, and $\mathcal H(0)=h(\xi)>b(\xi)=\mathcal H(1)$; so it decreases strictly from $h(\xi)$ to $b(\xi)$.
++
+ \begin{proof}
+ \emph{Step 1: the bathtub step.} By (a) and the area formula, $\mu(B)=\int_I\int_0^1\mathbf 1_B(\Phi(x_1,\lambda))\,\rho_{x_1}(\lambda)\,d\lambda\,dx_1$. For $x=(x_1,h(x_1))$ the map $\lambda\mapsto\Phi(x_1,\lambda)$ runs through $[x,T(x)]$ with constant speed $|T(x)-x|>0$, so $E_{x_1}=\{\lambda\in(0,1):\Phi(x_1,\lambda)\in B\}$ has $|E_{x_1}|\le\delta$. By (b) and Lemma~\ref{lem:bathtub}, applied to $\lambda\mapsto\rho_{x_1}(1-\lambda)$, we get $\int_{E_{x_1}}\rho_{x_1}\le\int_{1-\delta}^1\rho_{x_1}$. Hence $\mu(B)\le\mu(R_\delta)$, where $R_\delta=\Phi(I\times(1-\delta,1))$.
+ 
+@@ -1107,7 +1109,7 @@
+ \[
+ \mathcal H'(\lambda)=-h(u)+(1-\lambda)h'(u)u'(\lambda)=-\frac{(1+\lambda D'(u))h(u)+(1-\lambda)h'(u)D(u)}{1+\lambda D'(u)},\qquad u=u(\lambda).
+ \]
+-The numerator is positive where $h'\ge0$. Where $h'<0$, we have $b<u<1-b$, $h'=-\frac\eta{2w}$ and $h\ge\frac78\eta$, and by \eqref{eq:Drange} the numerator is at least $(1-2\eta)\frac78\eta-\frac12\eta(1+\eta)>0$, because $\eta\le\frac18$. So $\mathcal H$ decreases strictly from $h(\xi)$ to $0$. Hence $\Phi$ is a bijection of $(0,1)\times(0,1)$ onto $U$, and on every vertical line $\lambda$ is a decreasing function of $x_2$. This is hypothesis (a).
++The numerator is positive where $h'\ge0$. Where $h'<0$, we have $b<u<1-b$, $h'=-\frac\eta{2w}$ and $h\ge\frac78\eta$, and by \eqref{eq:Drange} the numerator is at least $(1-2\eta)\frac78\eta-\frac12\eta(1+\eta)>0$, because $\eta\le\frac18$. So $\mathcal H$ decreases strictly from $h(\xi)$ to $0$. Hence $\Phi$ is injective; this is hypothesis (a).
+ \end{proof}
+ 
+ \section{Further remarks}\label{sec:further}

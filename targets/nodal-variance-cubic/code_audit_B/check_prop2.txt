@@ -1,0 +1,16 @@
+(i) largest quotient in (3.1) over 300 random cases: 1.0000 (must be <= 1)
+(ii) n= 64 M= 2  max t_m/(M^3(1+log+(n/M^2)))= 11.68   max t_m/(M^2 n)=  1.38
+(ii) n= 64 M= 4  max t_m/(M^3(1+log+(n/M^2)))= 11.49   max t_m/(M^2 n)=  1.71
+(ii) n= 64 M= 8  max t_m/(M^3(1+log+(n/M^2)))= 13.25   max t_m/(M^2 n)=  1.66
+(ii) n= 64 M=16  max t_m/(M^3(1+log+(n/M^2)))=  3.21   max t_m/(M^2 n)=  0.80
+(ii) n=144 M= 2  max t_m/(M^3(1+log+(n/M^2)))= 11.42   max t_m/(M^2 n)=  0.73
+(ii) n=144 M= 4  max t_m/(M^3(1+log+(n/M^2)))= 10.89   max t_m/(M^2 n)=  0.97
+(ii) n=144 M= 8  max t_m/(M^3(1+log+(n/M^2)))= 11.63   max t_m/(M^2 n)=  1.17
+(ii) n=144 M=16  max t_m/(M^3(1+log+(n/M^2)))=  7.26   max t_m/(M^2 n)=  0.81
+(ii) n=144 M=32  max t_m/(M^3(1+log+(n/M^2)))=  1.79   max t_m/(M^2 n)=  0.40
+(ii) n=256 M= 2  max t_m/(M^3(1+log+(n/M^2)))= 11.27   max t_m/(M^2 n)=  0.45
+(ii) n=256 M= 4  max t_m/(M^3(1+log+(n/M^2)))= 10.62   max t_m/(M^2 n)=  0.63
+(ii) n=256 M= 8  max t_m/(M^3(1+log+(n/M^2)))= 10.92   max t_m/(M^2 n)=  0.81
+(ii) n=256 M=16  max t_m/(M^3(1+log+(n/M^2)))= 12.93   max t_m/(M^2 n)=  0.81
+(ii) n=256 M=32  max t_m/(M^3(1+log+(n/M^2)))=  3.18   max t_m/(M^2 n)=  0.40
+(iii) n=200, M in {1,4,16,40}: sup mass{r<=rho}/(rho+M) = 6.24

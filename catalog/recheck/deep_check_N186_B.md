@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Independent complete reading (reading B): C. D. Long, "Stopping-time moments of Bernoulli factories" (N186)
 
-Started 22 December 2026, 02:05 PT. FIRST VERSION. Read before the verdict: the section "Statement" and the section "Previous results" of the sheet N186, the preprint, and Section 7 of Holtz–Nazarov–Peres. Not read: the section "Our progress" of the sheet, `deep_check_N186_A.md`, `sweep2_*`, `targets/` on this problem, the project's paper `factory-moments`. Disclosure: while working on another task (N020) I saw the first lines of one entry of `PROGRESS.md` on that paper; it says that the local condition fails in both directions by this preprint and that a slightly stronger condition, with an iterated logarithm, is sufficient.
+Started 22 December 2026, 02:05 PT. First version 02:16 PT; final version FINALTIME PT. Read before the verdict: the section "Statement" and the section "Previous results" of the sheet N186, the preprint, and Section 7 of Holtz–Nazarov–Peres. Not read: the section "Our progress" of the sheet, `deep_check_N186_A.md`, `sweep2_*`, `targets/` on this problem, the project's paper `factory-moments`. Disclosure: while working on another task (N020) I saw the first lines of one entry of `PROGRESS.md` on that paper; it says that the local condition fails in both directions by this preprint and that a slightly stronger condition, with an iterated logarithm, is sufficient.
 
 ## 1. Verdicts
 
@@ -10,9 +10,9 @@ Started 22 December 2026, 02:05 PT. FIRST VERSION. Read before the verdict: the 
 |---|---|
 | (1) Are all proofs complete and correct? | **Yes.** Every numbered statement of the preprint is proved: Theorem 1.1, Propositions 1.2, 2.3, 2.4, 2.7, 2.8, Theorems 2.1, 2.2, 2.5, Lemma 2.6, and the remark on "D1". VALID, no repair needed. (The converse in Proposition 2.3 is quoted from the project's manuscript and was not checked here.) |
 | (2) Does Theorem 1.1 answer the question of the source? | **No. Referee verdict on Theorem 1.1: "reformulation".** It is the linear programming dual of the definition. **On the preprint as a whole: "partial answer"**: it proves that two natural smoothness criteria fail, and it has a sharp necessary condition; it gives no criterion. |
-| (3) Can the characterization be made concrete? | See Section 5. |
+| (3) Can the characterization be made concrete? | **Yes, by a theorem of mine with a complete proof (Section 5; not yet audited).** For $0<\alpha<1$ it is an exact criterion for all $f:[0,1]\to(0,1)$, in terms of the local approximation numbers $b_n(f;p)$ with the step $\Delta_n(p)$ of the source: the numbers $b_n(f;p)$ must have a majorant $M_n(p)$ that satisfies two explicit inequalities ("undecided mass is inert") and $\sup_p\sum_nn^\alpha M_n(p)<\infty$ (or $<\infty$ for every $p$). For $\alpha\ge1$ it is exact for all $f$ that are of class $C^\beta$, $\beta>2\alpha$, near $0$ and near $1$. The condition is always sufficient. |
 
-**N186 is not solved by this preprint.** Recommended status: PARTIALLY SOLVED (preprint).
+**N186 is not solved by this preprint.** Recommended literature status: PARTIALLY SOLVED (preprint). By the order of the task I did not open the report of reader A, so there is no comparison here. Since my verdict is not "answers the question", I did not prepare a record (sheet, yaml, log, progress).
 
 **Source.** Christopher D. Long, *Stopping-time moments of Bernoulli factories*, Hexagon preprint 2612.01357v1, 12 December 2026 (dated 11 December), 13 pages. PDF md5 `13b6742466687d3da21b047ac5db4dd2`, TeX (`main.tex`) md5 `8c7d18748a7522eb0c2018eb847fc31f`. Version 1 is the only version on 22 December 2026, 02:05 PT (the address of version 2 gives "not found").
 
@@ -91,6 +91,8 @@ be the *local approximation numbers* (uniform approximation by polynomials of de
 (a) (2) implies (1) for every $\alpha>0$. (b) If $0<\alpha<1$, then (1), (2), (3) are equivalent. (c) If $\alpha\ge1$ and $f$ is of class $C^\beta$ near $0$ and near $1$ for some $\beta>2\alpha$, then (1), (2), (3) are equivalent.
 The same is true if "$\sup_p\dots<\infty$" is replaced by "$\dots<\infty$ for every $p\in[0,1]$" in all three statements.
 
+*Continuity is no restriction.* If $f$ has an exact factory on $[0,1]$ with $N<\infty$ a.s. for every $p\in[0,1]$, then the polynomials $\mathbf P_p(N>n)$ decrease to $0$ at every point of $[0,1]$, hence uniformly (Dini), and $f$ is a uniform limit of polynomials. So Theorem A speaks about all functions $f:[0,1]\to(0,1)$, as in the source.
+
 **Corollary 1 (only the local approximation numbers matter).** Let $b_n(f_1;p)\le C\,b_n(f_2;p)$ for all $n,p$, and let $\alpha<1$, or let $f_1,f_2$ be as in (c). If $f_2$ has a factory with finite $\alpha$-th moments (uniformly bounded, or finite at every $p$), then so has $f_1$.
 
 **Corollary 2 (explicit sufficient condition).** Let $\alpha<1$, or let $f$ be as in (c). Put
@@ -142,7 +144,7 @@ $$\rho_n(p)\ge\mathbf E_y[1_{\tilde T>k}1_{\mathcal E}\Lambda]-\mathbf E_y[1_{k<
 
 *Case (i).* By symmetry let $y\le\frac12$.
 (I) $p\le\frac y4$. From $\log x\ge1-\frac1x$, $D(p\Vert y)\ge(y-p)-p\log\frac yp\ge0.4y$, and $\Lambda\le(\frac{1-p}{1-y})^n\le e^{2yn}\le e^{5nD}$. So $\mathcal E^c=\emptyset$ for $\beta_0\ge5$.
-(II) $\frac y4<p\le4y$. If $p>\frac34$, then $y\ge\frac3{16}$, $\log\Lambda\le n\log\frac{16}3$ and $D\ge(\vartheta(\frac34)-\vartheta(\frac12))^2>0.06$; so $\mathcal E^c=\emptyset$ for $\beta_0\ge30$. Let $p\le\frac34$. As $\vartheta(x)\le\frac\pi2\sqrt x$, $\lvert h\rvert\le\sigma(\vartheta(p)+\vartheta(y))\le\frac{3\pi}2\sigma\sqrt y$, and $v_y\ge\frac y2$, we have $h^2/v_y\le45\sigma^2\le45D$. So $\mathbf P_p(\tilde T>k,\mathcal E^c)\le e^{-\beta_0W+45nD}\rho_k(z)$ with $\lvert z-y\rvert\le2\lvert h\rvert+h^2/v_y\le8\lvert h\rvert\le64\Delta_k(y)$ (because $\lvert h\rvert\le3y\le6v_y$). By the comparison $\rho_k(z)\le C\rho_k(y)\le C\rho_k(p)$. Take $\beta_0$ large.
+(II) $\frac y4<p\le4y$. As $\vartheta(x)\le\frac\pi2\sqrt x$ on $[0,1]$, $\lvert h\rvert=\lvert p-y\rvert\le\sigma(\vartheta(p)+\vartheta(y))\le\frac{3\pi}2\sigma\sqrt y$, and $v_y\ge\frac y2$, we have $h^2/v_y\le45\sigma^2\le45D$. So $\mathbf P_p(\tilde T>k,\mathcal E^c)\le e^{-\beta_0W+45nD}\rho_k(z)$ with $\lvert z-y\rvert\le2\lvert h\rvert+h^2/v_y\le8\lvert h\rvert\le64\Delta_k(y)$ (because $\lvert h\rvert\le3y\le6v_y$). By the comparison $\rho_k(z)\le C\rho_k(y)\le C\rho_k(p)$. Take $\beta_0$ large.
 (III) $p>4y$. Then $\sigma\ge\sqrt p-\sqrt y\ge\frac12\sqrt p$, so $p\le16/k$. Also $D\ge p\log\frac py-(p-y)\ge0.45\,p\log\frac py$, and $\Lambda\le(p/y)^{S_n}$ with the number $S_n$ of heads. So $\mathcal E^c\subset\{S_n>0.45\beta_0np\}$. If $np\ge1$, then, tilting the law, $\mathbf P_p(\tilde T>k,\mathcal E^c)\le e^{-0.45\beta_0np}\,\mathbf E_p[1_{\tilde T>k}e^{S_n}]\le e^{-(0.45\beta_0-e+1)np}\rho_k(p_1)$, $p_1=\frac{pe}{1+p(e-1)}$, $\lvert p_1-p\rvert\le2p\le32\Delta_k(p)$; hence it is $\le\frac12\rho_k(p)$ for large $\beta_0$. If $np<1$, then $\lvert p-y\rvert\le\Delta_n(p)$ and $\rho_n(y)\le C\rho_n(p)$. In this case (M3) is seen directly: either $\rho_n(y)\ge\frac12\rho_k(y)$ and then $\rho_k(y)\le2C\rho_n(p)$, or $\rho_k(y)\le2(\rho_k(y)-\rho_n(y))$. $\square$
 
 **Lemma 2 (necessity).** Let $f$ have an exact factory on $[0,1]$ with $N$ tosses ($N\in\mathbb D$), $\gamma<\frac{q+1}2$, $\rho_n(p)=\mathbf P_p(GN>n)$. Then $b_n(f;p)\le C\rho_n(p)$ for all $n$, and for all $p\in[0,1]$ if $\gamma<1$; for all $p\in J=[a,1-a]$ (with $C$ depending on $a$) if $\gamma\ge1$.
@@ -181,7 +183,7 @@ Hence $\mathbf P_p(T_u\le\lambda m)\le\sum_{k\le m}\mathbf P_p(\mathcal F_k)\le6
 
 (b) If $B\ge B_0(C)$, $C_3M_k(p)\le B^{1/2}u$, $d\ge1$ is an integer and $B^du\le1$, then $\sup_y\mathbf P_y(T_{B^du}>\lambda k)\le B^{-11d}$.
 
-*Proof.* On $\{T_w>\lambda k\}$ we have $w\le C_3M_k(X_{\lambda k})\le C_3C^{2+\xi}M_k(p)$, where $\xi=\sqrt k\lvert\vartheta(X_{\lambda k})-\vartheta(y)\rvert$ and $\mathbf P_y(\xi\ge t)\le2e^{-\lambda t^2}\le2e^{-t^2}$. (a) With $H=C_3C^2M_k(p)$ the supremum is at most $\min\{1,2\exp(-(\log_C(u_j/H))_+^2)\}$. Multiply by $u_j$ and sum over the geometric sequence $u_j$: the result is at most $C_5H$. (b) $C^{2+\xi}\ge B^{d-1/2}$, so $\xi\ge\frac d4\log_CB$ if $\log_CB\ge8$, and $2\exp(-\frac{d^2}{16}(\log_CB)^2)\le B^{-11d}$ for large $B$. $\square$
+*Proof.* On $\{T_w>\lambda k\}$ we have $w\le C_3M_k(X_{\lambda k})\le C_3C^{2+\xi}M_k(p)$, where $\xi=\sqrt k\lvert\vartheta(X_{\lambda k})-\vartheta(y)\rvert$ and $\mathbf P_y(\xi\ge t)\le2e^{-\lambda t^2}\le2e^{-t^2}$. (a) With $H=C_3C^2M_k(p)$ the supremum is at most $\min\{1,2\exp(-(\log_C(u_j/H))_+^2)\}$. Multiply by $u_j$ and sum over the geometric sequence $u_j$: the result is at most $CH$, that is, at most $C_5M_k(p)$; divide by $u_0$. (b) $C^{2+\xi}\ge B^{d-1/2}$, so $\xi\ge\frac d4\log_CB$ if $\log_CB\ge8$, and $2\exp(-\frac{d^2}{16}(\log_CB)^2)\le B^{-11d}$ for large $B$. $\square$
 
 ### 5.5 Bernstein operators
 
@@ -212,21 +214,19 @@ Let $r=\Delta_{2m}(p)$ and $e_i=b'_{2m}(g_i;p)/A_i\le1$. In (5.4) the terms with
 $$\lvert g_{i+1}(p)\rvert\le C_{10}A_i\bigl(\varepsilon+e_i+\tau^{-\nu}\bigr)\le A_i\Bigl(\frac1{4B}+C_{10}e_i+\frac1{4B}\Bigr).$$
 It remains to show $e_i\le1/(4C_{10}B)$.
 
-*Step 4 (the remaining function is smooth at the scale $\Delta_{2m}(p)$).* $g_i=g_0-\sum_{j<i}\mathbf E_\cdot\Psi_j$. The first term contributes to $e_i$ at most $C_fM_{2m}(p)/A_i\le C_f\kappa$.
+*Step 4 (the remaining function is smooth at the scale $\Delta_{2m}(p)$).* Let $k_*\in\mathbb D$ be the largest $k\le m$ with $C_3M_k(p)\ge B^{1/2}u_i$; for small $\kappa$ it exists ($M_1\ge1/C$). By (M1) and (5.5), $B^{1/2}u_i/C_3\le M_{k_*}(p)\le(2m/k_*)^\gamma M_{2m}(p)<(2m/k_*)^\gamma u_i$, so
+$$\frac{k_*}m<2\bigl(C_3B^{-1/2}\bigr)^{1/\gamma}.\tag{5.6}$$
+Since $\tau\le CB^{1/\nu}\le CB^{1/(4\gamma)}$, for large $B$ we have $4\tau k_*\le m$. Let $k'$ be the smallest $k\in\mathbb D$ with $\tau k>m$. Then $k'>4k_*$, in particular $k'\ge2$, and $k'\le2m/\tau$ by minimality.
 
-Let $j<i$. $\mathbf E_x\Psi_j=\sum_{n\in\lambda\mathbb D}\mathbf E_x[1_{T^{(j)}=n}\Psi_j]$; the $n$-th term depends on at most $2Kn$ tosses, and $\lvert\Psi_j\rvert\le CA_j$. If $Kn\le m$, apply (F2) (degree $q'$) with $N=2Kn$, $N'=2m$. The terms with $Kn>m$ are approximated by $0$. Write $n=\lambda k$, $k\in\mathbb D$. We get
-$$e_iA_i\le C_f\kappa A_i+C\sum_{k:\,\tau k\le m}\Bigl(\frac{\tau k}m\Bigr)^{\frac{q'+1}2}\Pi_k+C\,\Pi_{k'},\qquad\Pi_k=\sum_{j<i}A_j\sup_y\mathbf P_y(T^{(j)}\ge\lambda k),\tag{5.6}$$
-where $k'$ is the smallest $k\in\mathbb D$ with $\tau k>m$; the supremum is over $\lvert y-p\rvert\le12\Delta_{2\tau k}(p)$ for $\tau k\le m$, and over $\lvert y-p\rvert\le\Delta_{2m}(p)$ for $k'\le2m/\tau$. By (G1), if the absolute constant $c_*\le\tau$ is large enough, in all cases $\lvert\vartheta(y)-\vartheta(p)\rvert\le(k/2)^{-1/2}$.
+$g_i=g_0-\sum_{j<i}\mathbf E_\cdot\Psi_j$. The first term contributes to $e_i$ at most $C_fM_{2m}(p)/A_i\le C_f\kappa$. Let $j<i$. $\mathbf E_x\Psi_j=\sum_{n\in\lambda\mathbb D}\mathbf E_x[1_{T^{(j)}=n}\Psi_j]$; the $n$-th term depends on at most $2Kn$ tosses, and $\lvert\Psi_j\rvert\le CA_j$. If $Kn\le m$, apply (F2) (degree $q'$) with $N=2Kn$, $N'=2m$. The terms with $Kn>m$ are approximated by $0$. Write $n=\lambda k$, $k\in\mathbb D$, so that $Kn=\tau k$. We get
+$$e_iA_i\le C_f\kappa A_i+C\sum_{k:\,\tau k\le m}\Bigl(\frac{\tau k}m\Bigr)^{\frac{q'+1}2}\Pi_k+C\,\Pi_{k'},\qquad\Pi_k=\sum_{j<i}A_j\sup_y\mathbf P_y(T^{(j)}\ge\lambda k),\tag{5.7}$$
+where the supremum is over $\lvert y-p\rvert\le12\Delta_{2\tau k}(p)$ if $\tau k\le m$, and over $\lvert y-p\rvert\le\Delta_{2m}(p)\le\Delta_{\tau k'}(p)$ if $k=k'$. By (G1), if the absolute constant $c_*\le\tau$ is large enough, in all cases $\lvert\vartheta(y)-\vartheta(p)\rvert\le(k/2)^{-1/2}$, so that Lemma 4 can be used with $k/2$ in place of $k$ when $k\ge2$.
 
-Let $k_*\in\mathbb D$ be the largest $k\le m$ with $C_3M_k(p)\ge B^{1/2}u_i$; for small $\kappa$ it exists ($M_1\ge1/C$). By (M1) and (5.5), $B^{1/2}u_i/C_3\le M_{k_*}(p)\le(2m/k_*)^\gamma M_{2m}(p)<(2m/k_*)^\gamma u_i$, so
-$$\frac{k_*}m<2\bigl(C_3B^{-1/2}\bigr)^{1/\gamma}.\tag{5.7}$$
-Since $\tau\le CB^{1/\nu}\le CB^{1/(4\gamma)}$, for large $B$ we have $4\tau k_*\le m$. So $\tau k\le m$ for $k\le2k_*$, and $k'\ge4k_*$.
-
-*The terms $k\le2k_*$.* For $k\ge2$, $T^{(j)}\ge\lambda k$ implies $T^{(j)}>\lambda k/2$. By Lemma 4(a) (with $k/2$ and $u_0=\kappa A$), (M1) and (5.5), $\Pi_k\le\frac C\kappa M_{k/2}(p)\le\frac C\kappa\bigl(\frac{4m}k\bigr)^\gamma u_i=C\bigl(\frac{4m}k\bigr)^\gamma A_i$. For $k=1$ the same bound holds, because $\Pi_1\le2A\le\frac C\kappa M_1(p)$. As $\frac{q'+1}2>\gamma$, by (5.7) these terms of (5.6) sum up to at most
+*The terms $k\le2k_*$.* For $k\ge2$, $T^{(j)}\ge\lambda k$ implies $T^{(j)}>\lambda k/2$. By Lemma 4(a) (with $k/2$ and $u_0=\kappa A$), (M1) and (5.5), $\Pi_k\le\frac C\kappa M_{k/2}(p)\le\frac C\kappa\bigl(\frac{4m}k\bigr)^\gamma u_i=C\bigl(\frac{4m}k\bigr)^\gamma A_i$. For $k=1$ the same bound holds, because $\Pi_1\le2A\le\frac C\kappa M_1(p)$. As $\frac{q'+1}2>\gamma$, by (5.6) these terms of (5.7) sum up to at most
 $$CA_i\,\tau^{\frac{q'+1}2}\Bigl(\frac{k_*}m\Bigr)^{\frac{q'+1}2-\gamma}\le CA_i\,B^{\frac{q'+1}{2\nu}-\frac1{2\gamma}\left(\frac{q'+1}2-\gamma\right)}\le CA_i\,B^{-\frac{q'+1}{8\gamma}+\frac12}\le CA_iB^{-3/2},$$
 since $\nu\ge4\gamma$ and $q'+1\ge16\gamma$.
 
-*The terms $k\ge4k_*$ (also $k=k'$).* Here $k_*<k/2\le m$, so $C_3M_{k/2}(p)<B^{1/2}u_i$. For $j<i$ we have $u_j=B^du_i$ with $d=i-j\ge1$, and Lemma 4(b) (with $k/2$) gives $\Pi_k\le\sum_{d\ge1}A_iB^d\,B^{-11d}\le2A_iB^{-10}$. Since $\sum_{\tau k\le m}(\tau k/m)^{(q'+1)/2}\le C$, these terms contribute at most $CA_iB^{-10}$ to (5.6).
+*The terms $k\ge4k_*$ (also $k=k'$).* Here $k_*<k/2\le m$, so, by the choice of $k_*$, $C_3M_{k/2}(p)<B^{1/2}u_i$. For $j<i$ we have $u_j=B^du_i$ with $d=i-j\ge1$, and Lemma 4(b) (with $k/2$) gives $\Pi_k\le\sum_{d\ge1}A_iB^d\,B^{-11d}\le2A_iB^{-10}$. Since $\sum_{\tau k\le m}(\tau k/m)^{(q'+1)/2}\le C$, these terms contribute at most $CA_iB^{-10}$ to (5.7).
 
 Altogether $e_i\le C_f\kappa+C(B^{-3/2}+B^{-10})$. Fix $B$ so large that the second summand is $\le1/(8C_{10}B)$ and that the finitely many conditions "for large $B$" above hold; then $\kappa$ so small that the first one is $\le1/(8C_{10}B)$ and that the conditions "for small $\kappa$" hold. This proves the claim.
 
@@ -252,15 +252,35 @@ So (3) holds. $\square$
 ### 5.8 What this settles and what it does not
 
 - *Settled, if the proof stands:* the question of the source for $0<\alpha<1$, in the uniform and in the pointwise version, for all continuous $f:[0,1]\to(0,1)$, with the boundary effects; and for $\alpha\ge1$ for all $f$ that are slightly smooth near the two end points ($C^\beta$, $\beta>2\alpha$; for example constant there). The criterion is a condition on the local approximation numbers of $f$. It contains the existence of a majorant with two explicit inequalities. This is natural in view of Theorem 2.5 of the preprint, and it can be checked in examples (Corollary 2).
-- *Consistency.* The cusp $\frac12+c\lvert x-\frac12\rvert^{2\alpha}$, $\alpha\notin\mathbb N$, has $n^\alpha b_n(f;\frac12)\asymp1$, so (2) fails. The example of Theorem 2.5 has bounded sums $\sum n^\alpha b_n$ and violates (2), because (M3) forces the charges of Lemma 2.6. For $\alpha\ge1$ the function $\frac12+\frac14p^\alpha$ has a factory with bounded $\alpha$-th moment, but $n^\alpha b_n(f;0)\asymp1$; this does not contradict (c), since it is not of class $C^\beta$ near $0$.
+- *Consistency.* The cusp $\frac12+c\lvert x-\frac12\rvert^{2\alpha}$, $\alpha\notin\mathbb N$, has $n^\alpha b_n(f;\frac12)\asymp1$, so (2) fails. The function of Theorem 2.5 has bounded sums $\sum n^\alpha b_n$ and no factory, so by (a) no inert majorant of its numbers $b_n$ has bounded sums; (M3) is the general form of the mechanism of Lemma 2.6. For $\alpha\ge1$, $\alpha\notin\mathbb N$, the function $\frac12+\frac14p^\alpha$ of Theorem 2.2 has a factory with bounded $\alpha$-th moment, but $n^\alpha b_n(f;0)$ is a positive constant, so (2) and (3) fail. This does not contradict (c), since $p^\alpha$ is not of class $C^\beta$, $\beta>2\alpha$, near $0$; it shows that some condition at the end points is needed in (c).
 - *Open:* $\alpha\ge1$ and functions that are rough at an end point (there the numbers $b_n(f;p)$ with $np(1-p)<1$ are not necessary, and (M2) is too strong); a formula for the smallest inert majorant.
 - *Where the preprint helped.* Theorem 2.1 (likelihood ratios), the circle estimate and the first-head decomposition of Proposition 2.4 are used here in modified form, and Lemma 2.6 suggested (M3).
-- *Numerical controls (no part of the proof).* (1) Smallest constant $C$ in (M2), (M3) for $\rho_n$ and adversarial stopping rules (tubes of constant and of $\sqrt{\log\log}$ width, one-sided killing, sudden stops; near $0$: stop at the first or second head, stop if no head has come) with $5,7,9,11$ dyadic scales: it stays bounded, at most $3.8$ in the interior and at most $7.0$ near the end point. (2) One stage of the construction for $f(x)=0.42+0.2\lvert x-0.47\rvert^{0.8}+0.05x^2$ with moderate parameters: the stopping scale varied in space by a factor $16$, and the error dropped from $0.0221$ to $0.0003$. This tests the mechanism, not the constants.
+- *Numerical controls:* Section 6. They are no part of the proof.
 
 ## 6. Numerical control (not used as an argument)
 
-Theorem 1.1: for 60 random data sets ($N\le8$, up to 4 biases, $s\in\{0.4,1,1.7,3\}$) the recursion (1) agrees with the minimum of the linear program over all rules ($8\cdot10^{-8}$), and the minimal budget of the primal program equals the functional (3) at the multipliers ($6\cdot10^{-15}$). Theorem 2.2: for $\alpha=\frac32$ the bound for $\mathbf E_pT^{3/2}$ stays below $2.3$ for $p$ from $0.3$ to $10^{-4}$; for integer $\alpha$ the function $F(t)/t^d$ oscillates between $0.4973$ and $0.5027$, so it is not constant.
+*The preprint.* Theorem 1.1: for 60 random data sets ($N\le8$, up to 4 biases, $s\in\{0.4,1,1.7,3\}$) the recursion (1) agrees with the minimum of the linear program over all rules ($8\cdot10^{-8}$), and the minimal budget of the primal program equals the functional (3) at the multipliers ($6\cdot10^{-15}$). Theorem 2.2: for $\alpha=\frac32$ the bound for $\mathbf E_pT^{3/2}$ stays below $2.3$ for $p$ from $0.3$ to $10^{-4}$; for integer $\alpha$ the function $F(t)/t^d$ oscillates between $0.4973$ and $0.5027$, so it is not constant.
+
+*Section 5.* All laws are exact binomial laws.
+
+1. *Lemma 1.* Smallest $C$ in (M2), (M3) for $\rho_n$ and adversarial stopping rules (tubes of constant and of $\sqrt{\log\log}$ width, one-sided killing, sudden stops; near $0$: stop at the first or second head, stop if no head has come), with $5,7,9,11$ dyadic scales: it stays bounded, at most $3.8$ in the interior ($\gamma=1$) and at most $7.0$ near the end point ($\gamma=0.7$).
+2. *Lemma 3.* $\sup_{p,u}\mathbf P_p(T_u\le\lambda m)$ for five families $\rho_n$ with $5,7,9$ scales and the constant $2$ in place of $C_3$: at most $0.033$ for $\lambda=2$, at most $0.0031$ for $\lambda=4$, no growth with the number of scales. A control family that satisfies (M1), (M2) and violates (M3) shows growth ($0.57,\,0.61,\,0.64$ for $\lambda=2$).
+3. *Theorem 1.* Two consecutive stages for $f(x)=0.35+0.25x^{0.6}+0.12\lvert x-0.3\rvert^{1.2}$ on $[0,1]$, $\nu=2$, $\lambda=2$, $K=4$: $\sup\lvert g_i\rvert=0.0099\to0.00041\to0.000022$, of the same order near $0$, near $0.3$ and elsewhere, while the stopping scale varies in space by a factor $8$ (stage 0) and $16$ (stage 1). This tests the mechanism, not the constants.
 
 ## 7. Provenance and reception
 
 Unrefereed preprint, one author. The record says that the text was primarily produced with automated tools, that the author checked and understood the statements and results, that "this declaration does not extend to every step of the proofs", and that independent review is pending. No objection, comment or review was found on 22 December 2026 (web search; the server; an index of preprints with a discussion page, empty). An online encyclopedia mentions the result in one paragraph.
+
+## 8. Proposed text for the sheet
+
+For "Previous results" (it replaces the item "Claimed solution"; status PARTIALLY SOLVED (preprint)):
+
+> *Dual characterization; failure of the natural local condition (unrefereed preprint, read completely by this project, no gap found).* C. D. Long [Lon] (12 December 2026; automated assistance disclosed by the author). Theorem 1.1 characterizes the attainable budgets $b(p)\ge\mathbf E_pN^\alpha$ by inequalities on finitely many target values. It is the linear programming dual of the definition (compare Le Cam [LeC]); it contains no condition on the smoothness of $f$ and decides none of the examples below. So it does not answer the question of [HNP], which asks for a criterion on $f$. The preprint also proves: a finite moment at one point $p$ forces $\sum_nn^\alpha b_n(f;p)<\infty$ for the local approximation numbers on the scale $\Delta_n(p)$, so the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (P) for every $\alpha\notin\mathbb N$ (Theorem 2.1); this local condition, uniformly in $p$, is not sufficient for (U), for any $\alpha$ (Theorem 2.5), and for $\alpha\ge1$ it is not necessary at the end points (Theorem 2.2); the orders of the numbers $E_k(f)$ do not decide (U) (last proposition). A criterion on $f$ is not known in the literature.
+
+Bibliography:
+
+- [Lon] C. D. Long, *Stopping-time moments of Bernoulli factories*, Hexagon preprint 2612.01357v1, 12 December 2026, https://hexagonmath.org/abs/2612.01357v1. Unrefereed.
+- [LeC] L. Le Cam, *An extension of Wald's theory of statistical decision functions*, Ann. Math. Statist. 26 (1955), no. 1, 69–81.
+- [HNP] O. Holtz, F. Nazarov, Y. Peres, *New coins from old, smoothly*, Constr. Approx. 33 (2011), no. 3, 331–363.
+
+If Section 5 passes a hostile audit and a blind reconstruction, then N186 is solved by this project for $0<\alpha<1$, and for $\alpha\ge1$ up to the behaviour at the two end points; this belongs to "Our progress".

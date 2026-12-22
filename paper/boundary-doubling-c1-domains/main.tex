@@ -28,6 +28,7 @@
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\cM}{\mathcal{M}}
 \newcommand{\cS}{\mathcal{S}}
+\newcommand{\cZ}{\mathcal{Z}}
 \newcommand{\sM}{\mathsf{M}}
 \newcommand{\sB}{\mathsf{B}}
 \newcommand{\sS}{\mathsf{S}}
@@ -51,7 +52,7 @@
 \keywords{Harmonic function, doubling index, unique continuation at the boundary, $C^1$ domain, Lipschitz domain, Dini condition, frequency function}
 
 \begin{abstract}
-Let $h$ be a nonzero harmonic function in a domain $\Omega\subset\mathbb R^d$ that vanishes continuously on an open piece of the boundary. If the boundary is of class $C^{1,\mathrm{Dini}}$, the doubling index of $h$ over balls centred on this piece is uniformly bounded. Logunov, Malinnikova, Nadirashvili and Nazarov asked whether this is still true for Lipschitz domains. We show that it is not, in any dimension $d\ge3$: there are $C^1$ domains, with arbitrarily small Lipschitz constant, and harmonic functions vanishing on the boundary whose doubling index at a boundary point tends to infinity at small scales. For $d=3$ the boundary can be smooth except at this point. The function vanishes to infinite order there, so strong unique continuation at boundary points fails for $C^1$ domains. On the other hand, the Dini condition is not necessary. In a $C^1$ domain whose normal has modulus of continuity $\omega$, the doubling index at a boundary point is either bounded or larger than $c/\omega(Cr)-C$ at all small scales $r$, and it is uniformly bounded if $\omega(r)\log(1/r)$ is smaller than an absolute constant for small $r$. The examples use two families of homogeneous harmonic functions in circular cones whose degrees react differently to a change of the aperture.
+Let $h$ be a nonzero harmonic function in a domain $\Omega\subset\mathbb R^d$ that vanishes continuously on an open piece of the boundary. If the boundary is of class $C^{1,\mathrm{Dini}}$, the doubling index of $h$ over balls centred on this piece is uniformly bounded. Logunov, Malinnikova, Nadirashvili and Nazarov asked whether this is still true for Lipschitz domains. We show that it is not, in any dimension $d\ge3$: there are $C^1$ domains, with arbitrarily small Lipschitz constant, and harmonic functions vanishing on the boundary whose doubling index at a boundary point tends to infinity at small scales. The function vanishes to infinite order there, so strong unique continuation at boundary points fails for $C^1$ domains. On the other hand, the Dini condition is not necessary. In a $C^1$ domain whose normal has modulus of continuity $\omega$, the doubling index at a boundary point is either bounded or larger than $c/\omega(Cr)-C$ at all small scales $r$, and it is uniformly bounded if $\omega(r)\log(1/r)$ is smaller than an absolute constant for small $r$. Finally, in every $C^1$ domain the set of boundary points near which $h$ changes sign has Minkowski dimension at most $d-2$. This set contains all points with unbounded doubling index. The bound answers a question of Gallegos for $C^1$ domains.
 \end{abstract}
 
 \maketitle
@@ -111,7 +112,25 @@ then $\sup\{N_h(p,r):p\in\partial\Omega\cap B_{1/4},\ 0<r<\frac1{16}\}\le\Phi(M(
 The conclusion of Theorem~\textup{\ref{thm:bdd}} holds if $\limsup_{r\to0}\omega(r)\log\frac1r<\frac1{C_*}$. Then $h$ vanishes to finite order at every point of $\partial\Omega\cap B_{1/4}$.
 \end{corollary}
 
-For example, $\omega(r)=c/\log(1/r)$ with small $c>0$ and $\omega(r)=1/(\log(1/r)\log\log(1/r))$, for small $r$, are admissible, although $\int_0\omega(t)\,dt/t=\infty$. Condition~\eqref{eq:cond} means that $\int_r^1\omega(t)\frac{dt}t-\frac1{C_*}\log\log\frac1r$ is not bounded below as $r\to0$ (Remark~\ref{rem:W}). As far as we know, Theorems~\ref{thm:main}--\ref{thm:bdd} are new.
+For example, $\omega(r)=c/\log(1/r)$ with small $c>0$ and $\omega(r)=1/(\log(1/r)\log\log(1/r))$, for small $r$, are admissible, although $\int_0\omega(t)\,dt/t=\infty$. Condition~\eqref{eq:cond} means that $\int_r^1\omega(t)\frac{dt}t-\frac1{C_*}\log\log\frac1r$ is not bounded below as $r\to0$ (Remark~\ref{rem:W}).
+
+Our last result concerns the size of the set of bad points. Let $\overline{\dim}_M$ be the upper Minkowski dimension. In this part $\Omega\subset\R^d$, $d\ge2$, is a domain with $\Omega\cap B_1=\{y\in B_1:y_d>f(y')\}$, where $f$ is Lipschitz on $\{|y'|<1\}$ and $f(0)=0$, and $h\in C(\overline\Omega)$, $h\not\equiv0$, is harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B_1$. Let
+\[
+\cZ(h)=\{p\in\partial\Omega\cap B_{1/4}:\ h\text{ has a zero in }\Omega\cap B(p,r)\text{ for every }r>0\}.
+\]
+This is the set of boundary points near which $h$ changes sign. Gallegos \cite[Theorem~1.1]{Ga} proved that $\overline{\dim}_M\cZ(h)\le d-1-\epsilon_1$ with a small $\epsilon_1=\epsilon_1(d)>0$ if the Lipschitz constant of $f$ is small. He asked whether the bound $d-2$ is true, and in particular whether it is true for $C^1$ domains \cite[Further questions]{Ga}.
+
+\begin{theorem}\label{thm:dim}
+\textup{(a)} If $f\in C^1$, then $\overline{\dim}_M\cZ(h)\le d-2$.
+
+\textup{(b)} For every $\eps>0$ there is $\tau_*>0$ depending only on $d$ and $\eps$ such that $\Lip f\le\tau_*$ implies $\overline{\dim}_M\cZ(h)\le d-2+\eps$.
+\end{theorem}
+
+\begin{corollary}\label{cor:bad}
+Let $f\in C^1$. Every $p\in\partial\Omega\cap B_{1/4}$ with $\limsup_{r\to0}N_h(p,r)=\infty$ belongs to $\cZ(h)$. So the set of these points has upper Minkowski dimension at most $d-2$.
+\end{corollary}
+
+The function $h=y_1y_d$ in a half-space shows that the bound in Theorem~\ref{thm:dim}(a) is sharp. As far as we know, Theorems~\ref{thm:main}, \ref{thm:dich}, \ref{thm:bdd} and~\ref{thm:dim} are new.
 
 \subsection{What was known}
 Bounded doubling at the boundary is known for $C^{1,\mathrm{Dini}}$ domains (Adolfsson and Escauriaza \cite{AE}, Kukavica and Nystr\"om \cite{KN}, Banerjee and Garofalo \cite{BG}) and for convex domains (Adolfsson, Escauriaza and Kenig \cite{AEK}). For quasiconvex Lipschitz domains, a class that contains all $C^1$ domains and all convex domains, Zhu and Zhuge \cite{ZZ} proved almost monotonicity of the doubling index, and they note that it is bounded if the modulus in their one-sided condition is of Dini type. Kriventsov and Li \cite[Theorem~1.3]{KL} proved that at a conical boundary point the doubling index has a limit, which is either one of the values of homogeneous solutions in the tangent cone or $+\infty$, and they noted that their theorem does not exclude the second case. Theorem~\ref{thm:main} shows that it occurs, with a half-space as the tangent cone. In Step~1 of their proof they show, by compactness, that the index cannot pass a value which is not attained by homogeneous solutions, below a scale that depends on this value and on the domain. Lemma~\ref{l:nocross} below is a quantitative version for flat boundary points, uniform in the degree.
@@ -119,6 +138,8 @@ Bounded doubling at the boundary is known for $C^{1,\mathrm{Dini}}$ domains (Ado
 The interior analogue of Theorem~\ref{thm:bdd} is known. Koch and Tataru \cite[Theorem~1]{KT} proved strong unique continuation at $0$ for equations $\partial_i(g^{ij}\partial_ju)=0$ under a condition that is satisfied, for example, if $|x||\nabla g(x)|\le\eps/\log(1/|x|)$ with a small $\eps$. Also there the exponents of the weights have to avoid the spectrum, and for the exponent $\kappa$ perturbations that are small compared with $1/\kappa$ are harmless \cite[Proposition~5.1]{KT}. Theorem~\ref{thm:bdd} does not follow from this result, because the flattening of a $C^1$ boundary gives coefficients without any bound for the gradient. For interior equations with continuous coefficients, Jiang and Wang \cite[Theorem~3.8]{JW} proved almost monotonicity of the doubling index under a condition on the modulus of continuity that is exponential in an a priori bound for the index. The condition in Lemma~\ref{l:nocross} is linear in the index and needs no such bound.
 
 Tolsa \cite{To} proved the following for $C^1$ domains and for Lipschitz domains with small constant: if $h$ vanishes on an open piece of the boundary and the normal derivative of $h$ vanishes on a subset of positive surface measure, then $h\equiv0$. He remarks that his proof does not show that the frequency function is bounded, not even at single points. By Theorem~\ref{thm:main} it can be unbounded at a point. There is no conflict with his theorem, because the set of bad points in our examples has surface measure zero. Kenig and Zhao \cite{KZ} showed that the Dini condition is sharp for another quantity, the $(d-2)$-dimensional measure of the set where the gradient vanishes; their functions are nonnegative, so their doubling index is bounded. The known failures of unique continuation at the boundary in $C^{1,\alpha}$ or smooth domains (Bourgain and Wolff \cite{BW} and later work) concern harmonic functions that do not vanish on an open piece of the boundary.
+
+Now we turn to the set $\cZ(h)$. The bound $d-1-\epsilon_1$ of Gallegos was extended to quasiconvex Lipschitz domains by Cai \cite{Cai}. For $d=2$ and a small Lipschitz constant the set $\cZ(h)$ is finite \cite[Theorem~1.1]{Ga}. In $C^{1,\mathrm{Dini}}$ domains it is the set of points of $\partial\Omega\cap B_{1/4}$ with $\nabla h=0$ \cite[Proposition~1.9]{Ga}, and it has finite $(d-2)$-dimensional measure by Kenig and Zhao \cite{KZ1}. (In $C^1$ domains $\{\nabla h=0\}$ can be larger. For the nonnegative functions of \cite{KZ} this set has infinite measure, while $\cZ(h)=\emptyset$.) If the doubling index of $h$ is uniformly bounded, Theorem~\ref{thm:dim}(a) follows in substance from two known results: $h$ extends across a $C^1$ boundary to a solution of an equation with continuous coefficients \cite[Section~4]{KZ3}, and for such equations Jiang and Wang \cite[Theorem~4.8]{JW} estimated the quantitative strata under a bound for the doubling index. By Theorem~\ref{thm:main} there is no such bound in general. The new point is an estimate that does not depend on the index, Proposition~\ref{p:convex}. In the interior, sets on which the gradient of a solution is small were studied by Foster and Gallegos \cite{FG} and by Teng, Wang and Zhu \cite{TWZ}, also with the threshold $d-2$; the simplex lemma of \cite{TWZ} is the interior counterpart of Proposition~\ref{p:convex} for large index.
 
 \subsection{The idea}
 For $d=3$ let $K_\gamma$ be the circular cone $\{\theta<\gamma\}$, where $\theta$ is the angle with the $y_3$-axis. The homogeneous harmonic functions in $K_\gamma$ with zero boundary values contain two families that react differently to a change of $\gamma$. The degree of the \emph{zonal} functions, which depend only on $|y|$ and $\theta$, is about $\pi j/\gamma$. The \emph{sectoral} functions, which contain the factor $\cos m\varphi$ and have no other zeros, have degree about $m/\sin\gamma$ if $\gamma<\frac\pi2$ and larger than $m$ for all $\gamma$. In the half-space, $\gamma=\frac\pi2$, take a zonal function $X$ of degree $N$ and a sectoral function $X'$ of degree $N+1$. In the cone $K_{\pi/2-\delta}$ their degrees are in the opposite order, for every fixed $\delta>0$ if $N$ is large; for a sectoral $X$ and a zonal $X'$ this happens in $K_{\pi/2+\delta}$.
@@ -129,8 +150,10 @@ In the plane, or for rotationally symmetric domains and one Fourier mode, the de
 
 For Theorems~\ref{thm:dich} and~\ref{thm:bdd} we show that the doubling index cannot pass the value that corresponds to the degree $k+\frac12$, $k\in\Z$, at scales where the boundary deviates from a plane by less than a small fraction of the wavelength $r/k$. The estimate is uniform in $k$.
 
+For Theorem~\ref{thm:dim} consider a set $E$ of boundary points at which the doubling index has nearly the same large value $2n\log2$ on a long range of scales. After a normalization $|h(x)|\le|x-w|^ne^{o(n)}$ for all $w\in E$, and for $q\in E$ and every large $\rho$ there is a point $x_*$ with $|x_*-q|=\rho$ and $|h(x_*)|\ge\rho^ne^{-o(n)}$. So $q$ is almost the point of $E$ nearest to $x_*$. If the projection of $q$ to $\R^{d-1}$ lies well inside the convex hull of the projection of $E$, then $x_*$ must lie almost vertically above $q$, far from the boundary, and near $x_*$ the function $h$ is concentrated near the vertical axis in all horizontal directions. This is impossible for a harmonic function that grows like $|x-q|^n$ in the vertical direction, by a Carleman inequality. So $E$ lies near the boundary of a convex set in $\R^{d-1}$, a set of dimension $d-2$. As the doubling index is almost monotone, it is nearly constant on long ranges of scales at most scales, and a counting argument gives the theorem.
+
 \subsection{Open questions}
-What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. How large can the set of boundary points with unbounded doubling index be in a $C^1$ domain? For $d\ge4$ it can have dimension $d-3$ (Remark~\ref{rem:set}).
+What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. What is the largest possible dimension of the set of boundary points with unbounded doubling index in a $C^1$ domain? By Corollary~\ref{cor:bad} and Remark~\ref{rem:set} it lies between $d-3$ and $d-2$. Is the bound $d-2$ in Theorem~\ref{thm:dim} true for Lipschitz domains with a fixed small constant? Is the $(d-2)$-dimensional measure of $\cZ(h)$ finite for $C^1$ domains?
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -571,6 +594,221 @@ By \eqref{eq:cond} there is $r_1\in(0,\rho_0]$, depending only on $d,L,\omega$ a
 
 If $\omega(r)\le\frac{c'}{\log(1/r)}$ for small $r$ with $C_*c'<1$, then $\int_r^1\omega(t)\frac{dt}t\le K+c'\log\log\frac1r$, so $\omega(r)\exp(C_*\int_r^1\omega\frac{dt}t)\le c'e^{C_*K}(\log\frac1r)^{C_*c'-1}\to0$. If $N_h(p,\cdot)\le S$, then $H_h(p,2^{-j}r)\ge e^{-jS}H_h(p,r)$, so $h$ vanishes to finite order at $p$. This proves Corollary~\ref{cor:log}. \qed
 
+\section{The set of boundary points near which \texorpdfstring{$h$}{h} changes sign}\label{s:dim}
+
+In this section we prove Theorem~\ref{thm:dim} and Corollary~\ref{cor:bad}. We use the notion of flatness and Lemmas~\ref{l:conv} and~\ref{l:one}. A function $u$ is \emph{admissible} in $B(p,s)$ if $D$ is a domain, $u\in C(\overline D)$, $u\not\equiv0$, $u$ is harmonic in $D$ and $u=0$ on $\partial D\cap B(p,s)$. We extend $u$ by $0$ to $B(p,s)\setminus D$. Then $u^2$ is subharmonic in $B(p,s)$, so
+\begin{equation}\label{eq:mv}
+u(x)^2\le\frac{C_d}{t^d}\int_{B(x,t)\cap D}u^2\qquad(B(x,t)\subset B(p,s)).
+\end{equation}
+$C_d$ denotes constants that depend only on $d$. We write $I_{d-1}$ for the diagonal matrix with entries $1,\dots,1,0$.
+
+\begin{lemma}\label{l:pure}
+Let $R\ge16$ and $a=16R\tau\le\frac18$, let $D$ be $\tau$-flat in $B(p,64R)$ and $u$ admissible there, let $w\in\partial D\cap B(p,1)$ and $x_w=w+ae_d$ in the frame of the flatness. Let $N>0$, $0<\eta\le\frac14$ and
+\[
+N_u(w,1)\ge(1-\eta)N,\qquad N_u(w,R)\le(1+\eta)N.
+\]
+Put $n=\frac N{2\log2}$ and $\eta_1=2\eta+10a$. Then for $3\le s_1\le s_2\le R$
+\begin{equation}\label{eq:pure}
+\Bigl|\log\frac{H_u(x_w,s_2)}{H_u(x_w,s_1)}-2n\log\frac{s_2}{s_1}\Bigr|\le2n\eta_1\log\frac{s_2}{s_1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:conv} at the point $w$ with $R_1=4R$ the function $G(t)=\log H_u(x_w,e^t)$ is convex on $(-\infty,\log4R)$. As $B(x_w,r-a)\subset B(w,r)\subset B(x_w,r+a)$, the increment of $G$ over $[\log(1-a),\log(2+a)]$ is at least $N_u(w,1)$, and the increment over $[\log(R+a),\log(2R-a)]$ is at most $N_u(w,R)$. The first interval has length at most $\log2+3a$, the second one at least $\log2-2a$. So the mean slopes of $G$ on them are at least $2n(1-\eta)(1-5a)\ge2n(1-\eta_1)$ and at most $2n(1+\eta)(1+5a)\le2n(1+\eta_1)$, respectively. By convexity the one-sided derivatives of $G$ on $[\log(2+a),\log(R+a)]$ lie between these two numbers.
+\end{proof}
+
+\subsection{Small index}
+
+\begin{lemma}\label{l:sign}
+There is $\delta\in(0,\frac1{16}]$ depending only on $d$ with the following property. Let $D\cap B_1=\{y\in B_1:y_d>g(y')\}$ with $g(0)=0$ and $\Lip g\le\frac1{10}$, and let $z(y)=y_d-g(y')$. Let $w\in C(\overline{D\cap B_1})$ be harmonic in $D\cap B_1$, $w=0$ on $\partial D\cap B_1$, $w\ge-\delta$ in $D\cap B_1$ and $w\ge1$ on $\{y\in D\cap B_1:z(y)\ge\delta\}$. Then $w>0$ in $D\cap B_{1/3}$.
+\end{lemma}
+\begin{proof}
+First we show that there is $\kappa=\kappa(d)\in(0,1)$ such that for every $q\in\partial D\cap B_{1/2}$
+\begin{equation}\label{eq:onestep}
+w\ge-\kappa\delta\ \text{ in }D\cap B(q,\tfrac18),\qquad w\ge\kappa\ \text{ on }\{y\in D\cap B(q,\tfrac18):z(y)\ge\tfrac\delta8\}.
+\end{equation}
+Let $V=\{y\in D\cap B(q,\frac14):0<z(y)<\delta\}$ and $y\in V\cap B(q,\frac18)$. Let $X_t$ be Brownian motion started at $y$ and $T$ its exit time from $V$. Let $P_1$ be the probability that $z(X_T)=\delta$, and $P_2$ the probability that $|X_T-q|=\frac14$ and $z(X_T)<\delta$. Then $w(y)=\mathbf E\,w(X_T)\ge P_1-\delta P_2$. For $x\in V$ the ball $B(x-2\delta e_d,\frac\delta2)$ lies in $\{z<0\}$. So Brownian motion started at $x$ leaves $V$ before it leaves $B(x,4\delta)$ with probability at least $c_0=c_0(d)>0$. To reach $\partial B(q,\frac14)$ from $y$ it has to leave at least $\frac1{32\delta}-1$ such balls one after the other. Hence $P_2\le(1-c_0)^{1/(32\delta)-1}$. If $z(y)\ge\frac\delta8$, then the tube $\{x:|x'-y'|<\frac\delta{20},-\frac\delta{20}<x_d-y_d<\delta\}$ lies in $\{z>0\}\cap B(q,\frac14)$, and $z>\delta$ on its top. So $P_1\ge c_1$, where $c_1=c_1(d)>0$ is the probability of leaving the tube through its top. Let $\kappa=\frac{c_1}2$ and choose $\delta$ so small that $(1-c_0)^{1/(32\delta)-1}\le\frac{c_1}2$. This proves \eqref{eq:onestep} for $y\in V$. If $z(y)\ge\delta$, then $w(y)\ge1$.
+
+By \eqref{eq:onestep} the function $\kappa^{-1}w(q+\frac y8)$ satisfies the hypotheses in the domain $8(D-q)$. Applying \eqref{eq:onestep} at $0$ again and again we get $w\ge\kappa^j$ on $\{y\in D\cap B(q,8^{-j}):z(y)\ge8^{-j}\delta\}$ for all $j\ge1$. Every $y\in D\cap B_{1/3}$ has the form $q+te_d$ with $q=(y',g(y'))\in B_{1/2}$ and $t=z(y)>0$. If $t\ge\delta$, then $w(y)\ge1$. If $t<\delta$, choose $j\ge1$ with $8^{-j}\delta\le t<8^{-j}$; so $w(y)\ge\kappa^j>0$.
+\end{proof}
+
+Let $\lambda_0=(d+3)\log2$. This number lies between the doubling indices $(d+2)\log2$ and $(d+4)\log2$ of the homogeneous solutions of degree $1$ and $2$ in a half-space.
+
+\begin{lemma}\label{l:small}
+There are $\theta\in(0,1)$ and $\tau_1>0$ depending only on $d$ such that: if $D$ is $\tau_1$-flat in $B(p,2r)$, $u$ is admissible there and $N_u(p,r)\le\lambda_0$, then $u$ has no zero in $D\cap B(p,\theta r)$.
+\end{lemma}
+\begin{proof}
+Let $p=0$ and $r=1$. If the lemma is false, there are $\tau_i\to0$, $\theta_i\to0$, domains $D_i$ that are $\tau_i$-flat in $B_2$ (in the standard frame, after a rotation) and admissible $u_i$ with $H_{u_i}(0,1)=1$, $H_{u_i}(0,2)\le e^{\lambda_0}$ and a zero in $D_i\cap B_{\theta_i}$. By \eqref{eq:mv} the $u_i$ are uniformly bounded on compact subsets of $B_2$. By the uniform exterior cone condition and interior estimates they are equicontinuous there. So for a subsequence $u_i\to v$ uniformly on compact subsets of $B_2$. The function $v$ is harmonic in $B_2\cap\{y_d>0\}$ and zero in $B_2\cap\{y_d\le0\}$, $H_v(0,1)=1$, and $H_v(0,2)\le e^{\lambda_0}$ by Fatou's lemma. The odd extension of $v$ from $\{y_d\ge0\}$ is harmonic in $B_2$. Let $\sum_{j\ge1}P_j$ be its expansion in homogeneous harmonic polynomials. They are odd in $y_d$ and hence orthogonal on half-spheres. So $H_v(0,s)=\sum_jb_js^{2j+d}$ with $b_j\ge0$. If $P_1=0$, then $H_v(0,2)\ge2^{d+4}H_v(0,1)>e^{\lambda_0}$, a contradiction. So $P_1=\alpha y_d$ with $\alpha\ne0$, say $\alpha>0$. As $v/y_d$ is continuous up to $\{y_d=0\}$ and equal to $\alpha$ at $0$, there is $\theta_0\in(0,1)$ with $v\ge\frac12\alpha y_d$ in $B_{\theta_0}\cap\{y_d>0\}$. Let $\delta$ be the number of Lemma~\ref{l:sign} and $w_i(y)=\frac4{\alpha\theta_0\delta}u_i(\theta_0y)$. For large $i$ the function $w_i$ satisfies the hypotheses of Lemma~\ref{l:sign} in $\theta_0^{-1}D_i$. Indeed, where $z\ge\delta$ we have $y_d\ge\frac34\delta$, so $w_i\ge\frac32-o(1)\ge1$, and $w_i\ge-o(1)\ge-\delta$ in $B_1$. So $u_i>0$ in $D_i\cap B_{\theta_0/3}$, which contradicts the zero in $B_{\theta_i}$.
+\end{proof}
+
+\subsection{A Carleman inequality}
+
+\begin{lemma}\label{l:carl}
+Let $U\subset\R^d$ be bounded and open, and let $\phi\in C^4(\overline U)$ be real with $\|\phi\|_{C^4}\le M_0$ and $|\nabla\phi|\ge m_0>0$. Let $\beta>0$ and suppose that at every point of $U$, with $\nu=\nabla\phi/|\nabla\phi|$,
+\begin{equation}\label{eq:pc}
+\phi''(\nu,\nu)+\phi''(\xi,\xi)\le-2\beta\qquad\text{for all unit vectors }\xi\perp\nu.
+\end{equation}
+Then there are $n_1$ and $c>0$ depending only on $d,M_0,m_0,\beta$ such that $\int|\Delta w|^2e^{-2n\phi}\ge cn^3\int w^2e^{-2n\phi}$ for all real $w\in C_c^\infty(U)$ and $n\ge n_1$.
+\end{lemma}
+\begin{proof}
+Let $w=e^{n\phi}g$. Then $e^{-n\phi}\Delta w=Sg+Ag$, where $S=\Delta+n^2|\nabla\phi|^2$ is symmetric and $A=2n\nabla\phi\cdot\nabla+n\Delta\phi$ is antisymmetric. So $\|Sg+Ag\|^2=\|Sg\|^2+\|Ag\|^2+\langle[S,A]g,g\rangle$ in $L^2$. A direct computation gives $[S,A]g=n(4\,\partial_j(\phi_{jk}\partial_kg)+(\Delta^2\phi)g)-4n^3\phi''(\nabla\phi,\nabla\phi)g$ and
+\[
+\langle[S,A]g,g\rangle=-4n\int\phi''(\nabla g,\nabla g)+n\int(\Delta^2\phi)g^2-4n^3\int\phi''(\nu,\nu)|\nabla\phi|^2g^2 .
+\]
+$C$ denotes constants that depend on $d,M_0,m_0,\beta$. Let $b=2\beta+\phi''(\nu,\nu)\in C^2(\overline U)$ and $g_\nu=\nu\cdot\nabla g$. By \eqref{eq:pc}, $\phi''(\zeta,\zeta)\le-b|\zeta|^2$ for $\zeta\perp\nu$, so $-\phi''(\nabla g,\nabla g)\ge b|\nabla g|^2-C|g_\nu||\nabla g|$. Integrating $bg\,Sg$ by parts we get $\int b|\nabla g|^2=n^2\int b|\nabla\phi|^2g^2+\frac12\int(\Delta b)g^2-\int bg\,Sg$. Hence
+\[
+\langle[S,A]g,g\rangle\ge8\beta n^3\int|\nabla\phi|^2g^2-4n\int bg\,Sg-Cn\|g\|^2-Cn\int|g_\nu||\nabla g| .
+\]
+Here $4n|\int bg\,Sg|\le\frac14\|Sg\|^2+Cn^2\|g\|^2$. Since $2n|\nabla\phi|g_\nu=Ag-n(\Delta\phi)g$, we have $n|g_\nu|\le C(|Ag|+n|g|)$ and therefore $Cn\int|g_\nu||\nabla g|\le\frac12\|Ag\|^2+C\|\nabla g\|^2+Cn^2\|g\|^2$. Finally, $C\|\nabla g\|^2=C(n^2\int|\nabla\phi|^2g^2-\int g\,Sg)\le\frac14\|Sg\|^2+Cn^2\|g\|^2$. Altogether $\|Sg+Ag\|^2\ge8\beta m_0^2n^3\|g\|^2-Cn^2\|g\|^2\ge4\beta m_0^2n^3\|g\|^2$ for $n\ge n_1$.
+\end{proof}
+
+\subsection{Points with the same index}
+The next proposition is the main step. Its constants do not depend on the index $N$.
+
+\begin{proposition}\label{p:convex}
+Let $c\in(0,1]$. There are $R=2^J\ge16$, $\eta\in(0,\frac14)$ and $\tau_0>0$ depending only on $d$ and $c$ with the following property. Let $D$ be $\tau_0$-flat in $B(p,64R)$, let $u$ be admissible there, $N\ge\lambda_0$ and
+\begin{equation}\label{eq:E}
+E\subset\{w\in\partial D\cap B(p,1):\ N_u(w,1)\ge(1-\eta)N,\ N_u(w,R)\le(1+\eta)N\}.
+\end{equation}
+Then for every $q\in E$ there is a unit vector $\xi\in\R^{d-1}$ such that $\xi\cdot(w'-q')\le c$ for all $w\in E$, in the coordinates of the frame of flatness.
+\end{proposition}
+
+So $E$ lies near the boundary of the convex hull of its projection to $\R^{d-1}$. For an exact half-space and large $N$ the content of the proposition follows by odd reflection from the simplex lemma of Teng, Wang and Zhu \cite{TWZ}, which concerns interior points.
+
+\begin{proof}[Proof for large $N$]
+We show that suitable $R$, $\eta$, $\tau_0$ work for $N\ge N_0$, where $N_0$ depends on $d$ and $c$.
+
+\emph{Parameters.} Let $\kappa=\frac{c^2}{576}$ and $\kappa'=\frac\kappa8$. Let $\rho$ be a large number depending on $c$ and $d$ with
+\begin{equation}\label{eq:rho}
+\rho\ge\frac{500}c,\qquad\rho^2\ge\frac{2000}{\kappa'} ;
+\end{equation}
+one more condition of this kind is imposed below. We fix, in this order, $\sigma=\frac1{(3d+8)\rho^2}$, $t=\frac\sigma5$, then $R=2^J\ge8\rho$ with $\frac{16}R\le\frac\sigma{10}$, then $\eta\in(0,\frac14)$ and $a\in(0,\frac18)$ with $a\le\frac\sigma5$ and $2(2\eta+10a)\log R\le\frac\sigma{10}$, and $\tau_0=\frac a{16R}$. At the end $N_0$ is chosen large. $C_\rho$ denotes constants that depend on $c$ and $d$. Let $D,u,N\ge N_0,E$ be as in the proposition, $n=\frac N{2\log2}$ and $x_w=w+ae_d$ for $w\in E$.
+
+Suppose that the conclusion fails for $q\in E$. We move the origin to $q$ and keep the directions of the frame. So $q=0$, $D=\{y_d>g(y')\}$ near the points considered, $g(0)=0$, $\Lip g\le\tau_0$, $|w|<2$ and $|w_d|\le2\tau_0$ for $w\in E$, and
+\begin{equation}\label{eq:all}
+\text{for every unit vector $\xi\in\R^{d-1}$ there is $w\in E$ with $\xi\cdot w'>c$.}
+\end{equation}
+
+\emph{All points of $E$ give the same power.} Let $H=H_u$. Every $w\in E$ satisfies \eqref{eq:pure}. As $B(x_w,R-2)\subset B(x_0,R)$, we get $\log H(x_w,R)\le\log H(x_0,R)+4n\log\frac R{R-2}\le\log H(x_0,R)+\frac{16n}R$, and the same with $w$ and $0$ exchanged. Let $A=\log H(x_0,R)-2n\log R$. Then for all $w\in E$ and $3\le s\le R$
+\begin{equation}\label{eq:same}
+|\log H(x_w,s)-A-2n\log s|\le\tfrac\sigma5n .
+\end{equation}
+Let $x\in D$ and $4\le|x-w|\le\frac R2$. As $B(x,t)\subset B(x_w,|x-w|+a+t)$, \eqref{eq:mv} and \eqref{eq:same} give for large $N_0$
+\begin{equation}\label{eq:upper}
+\log|u(x)|\le\tfrac A2+n\log|x-w|+\sigma n\qquad(x\in D,\ w\in E,\ 4\le|x-w|\le\tfrac R2).
+\end{equation}
+The maximum of $u^2$ on $\overline{B(x_0,\rho)\cap D}$ is at least $H(x_0,\rho)/|B_\rho|$. So there is $x_*\in D$ with $|x_*-x_0|\le\rho$ and
+\begin{equation}\label{eq:lower}
+\log|u(x_*)|\ge\tfrac A2+n\log\rho-\sigma n .
+\end{equation}
+
+\emph{The point $x_*$ lies almost vertically above $0$.} We have $|x_*|\le\rho+a$. If $|x_*|<4$, then \eqref{eq:mv} and \eqref{eq:same} with $s=6$ give $\log|u(x_*)|\le\frac A2+n\log6+\sigma n$, which contradicts \eqref{eq:lower}. So \eqref{eq:upper} with $w=0$ gives $|x_*|\ge\rho e^{-2\sigma}$. Now \eqref{eq:upper} and \eqref{eq:lower} give $|x_*-w|\ge\rho e^{-2\sigma}$ for all $w\in E$. Hence
+\[
+\rho^2(1-4\sigma)\le|x_*-w|^2\le(\rho+a)^2-2x_*'\cdot w'+4\tau_0(\rho+a)+4 ,
+\]
+and so $2x_*'\cdot w'\le5$ for all $w\in E$. If $x_*'\ne0$, we use \eqref{eq:all} with $\xi=x_*'/|x_*'|$ and get $|x_*'|\le\frac3c\le\frac\rho{100}$. Let $X=(x_*)_d$. As $x_*\in D$, $0.9\rho\le X\le1.1\rho$. Let
+\[
+\mathcal R=\bigl\{x:|x'|\le\tfrac{24}c,\ |x_d-X|\le\tfrac\rho{10}\bigr\},\qquad\mathcal R_0=\bigl\{x:|x'|\le\tfrac{12}c,\ |x_d-X|\le\tfrac\rho{20}\bigr\},
+\]
+so $x_*\in\mathcal R_0$. For $x$ in the $1$-neighbourhood of $\mathcal R$ we have $0.7\rho\le x_d\le|x|\le1.25\rho$. So $x\in D$ and \eqref{eq:upper} can be used for all $w\in E$. If $x'\ne0$, choose $w\in E$ with $x'\cdot w'>c|x'|$. Then $|x-w|^2\le|x|^2-2c|x'|+4\tau_0|x|+4\le|x|^2-2c|x'|+5$. Using also $w=0$ we obtain
+\begin{equation}\label{eq:conc}
+\log|u(x)|\le\tfrac A2+n\Psi(x)+\sigma n,\qquad\Psi(x)=\tfrac12\log\bigl(|x|^2-(2c|x'|-5)_+\bigr)\qquad(\operatorname{dist}(x,\mathcal R)\le1).
+\end{equation}
+
+\emph{The weight.} Let
+\[
+\phi(x)=\log|x|-\kappa\frac{|x'|^2}{\rho^2}+\kappa'\frac{(x_d-X)^2}{\rho^2}.
+\]
+In the variable $\hat x=x/\rho$ this is $\log\rho+\hat\phi(\hat x)$ with $\hat\phi(\hat x)=\log|\hat x|-\kappa|\hat x'|^2+\kappa'(\hat x_d-\hat X)^2$ and $\hat X=X/\rho\in[0.9,1.1]$. We claim that $\hat\phi$ satisfies \eqref{eq:pc} with $2\beta=\kappa$ on the set $\{|\hat x'|<\epsilon,\ |\hat x_d-\hat X|<\frac18\}$, $\epsilon=\frac{25}{c\rho}$, if $\rho$ is large. Indeed, the gradient of $\hat\phi$ has horizontal part $O(\epsilon)$ and vertical part at least $\frac12$. So $\nu=e_d+O(\epsilon)$ and $|\xi_d|=O(\epsilon)$ for unit vectors $\xi\perp\nu$. Moreover $\hat\phi''=|\hat x|^{-2}(I-2e\otimes e)-2\kappa I_{d-1}+2\kappa'e_d\otimes e_d$ with $e=\hat x/|\hat x|=e_d+O(\epsilon)$. Hence
+\[
+\hat\phi''(\nu,\nu)\le-|\hat x|^{-2}+2\kappa'+C_d\epsilon^2,\qquad\hat\phi''(\xi,\xi)\le|\hat x|^{-2}-2\kappa+C_d\epsilon^2 ,
+\]
+and the sum is at most $-2\kappa+\frac\kappa4+2C_d\epsilon^2\le-\kappa$ if $\epsilon$ is small, depending on $\kappa$ and $d$. This is the last condition on $\rho$. Also $\|\hat\phi\|_{C^4}\le C_d$.
+
+\emph{Comparison.} We claim that
+\begin{equation}\label{eq:gap}
+\Psi-\phi\le-\frac4{\rho^2}\qquad\text{on }\mathcal R\setminus\mathcal R_0 .
+\end{equation}
+If $\frac{12}c\le|x'|\le\frac{24}c$, then $2c|x'|-5\ge19$ and $|x|^2\le1.6\rho^2$, so $\Psi(x)\le\log|x|-\frac{19}{2|x|^2}\le\log|x|-\frac5{\rho^2}$, while $\log|x|-\phi(x)\le\kappa\frac{|x'|^2}{\rho^2}\le\frac1{\rho^2}$. If $\frac\rho{20}\le|x_d-X|\le\frac\rho{10}$ and $|x'|\le\frac{24}c$, then $\Psi(x)-\phi(x)\le\log|x|-\phi(x)\le\frac1{\rho^2}-\frac{\kappa'}{400}$ and $\frac{\kappa'}{400}\ge\frac5{\rho^2}$ by \eqref{eq:rho}. This proves \eqref{eq:gap}. As $|\nabla\Psi|\le\frac4\rho$ in the $1$-neighbourhood of $\mathcal R$ and $\frac{4t}\rho\le\sigma$, \eqref{eq:conc}, \eqref{eq:gap} and the interior estimate $|\nabla u(x)|\le\frac{C_d}t\sup_{B(x,t)}|u|$ give
+\begin{equation}\label{eq:ring}
+|u|+|\nabla u|\le C_\rho\,e^{\frac A2+n\phi}\,e^{n(2\sigma-\frac4{\rho^2})}\qquad\text{on }\mathcal R\setminus\mathcal R_0 .
+\end{equation}
+
+\emph{Contradiction.} Let $\chi$ be a smooth function with compact support in the interior of $\mathcal R$, $\chi=1$ on $\mathcal R_0$ and $0\le\chi\le1$, with derivatives bounded by $C_\rho$. As $u$ is harmonic, $\Delta(\chi u)=2\nabla\chi\cdot\nabla u+u\Delta\chi$ is supported in $\mathcal R\setminus\mathcal R_0$, and by \eqref{eq:ring}
+\[
+\int|\Delta(\chi u)|^2e^{-2n\phi}\le C_\rho\,e^{A+n(4\sigma-8/\rho^2)} .
+\]
+On the other hand, $\frac{a+2t}\rho\le\sigma$ and \eqref{eq:upper} give $|u|\le e^{A/2}\rho^ne^{2\sigma n}$ in $B(x_*,2t)$, so $|\nabla u|\le\frac{C_d}te^{A/2}\rho^ne^{2\sigma n}$ in $B(x_*,t)$. With \eqref{eq:lower} we get $|u|\ge\frac12e^{A/2}\rho^ne^{-\sigma n}$ in $B(x_*,r_*)$ with $r_*=C_d^{-1}te^{-3\sigma n}$. This ball lies in $\mathcal R_0$, and there $\phi\le\log\rho+\sigma$. So
+\[
+\int(\chi u)^2e^{-2n\phi}\ge C_\rho^{-1}r_*^d\,e^{A-4\sigma n}\ge C_\rho^{-1}e^{A-(3d+4)\sigma n} .
+\]
+By Lemma~\ref{l:carl} in the variable $\hat x$, $n^3\le C_\rho\exp\bigl(n((3d+8)\sigma-\frac8{\rho^2})\bigr)=C_\rho e^{-7n/\rho^2}$ if $n\ge n_1$. This is false if $n$ is large, depending on $c$ and $d$.
+\end{proof}
+
+\begin{proof}[Proof for all $N\ge\lambda_0$]
+Let $R_1,\eta_1',\tau_1',N_0$ be the parameters found above for the given $c$. If $R\ge R_1$ is a larger power of $2$, $\eta\le\frac14\eta_1'$ and $\tau_0$ is small depending on $R$, then the hypotheses with $R,\eta,\tau_0$ imply those with $R_1,\eta_1',\tau_1'$, because $N_u(w,R_1)\le(1+C_1\tau_0)^{\log_2(R/R_1)}N_u(w,R)$ by Lemma~\ref{l:one}. So it is enough to find parameters $R_2,\eta_2',\tau_2'$ for $\lambda_0\le N\le N_0$. The same remark applies to them, and $R=\max(R_1,R_2)$, $\eta=\frac14\min(\eta_1',\eta_2')$ and a small $\tau_0$ serve for all $N\ge\lambda_0$.
+
+Suppose that such parameters do not exist. Then there are $R_i=2^{J_i}\to\infty$, $\eta_i\to0$ and $\tau_i\to0$ with $R_i\tau_i\to0$, domains $D_i$ that are $\tau_i$-flat in $B(p_i,64R_i)$, admissible $u_i$, numbers $N_i\in[\lambda_0,N_0]$, sets $E_i$ as in \eqref{eq:E} and points $q_i\in E_i$ such that for every unit vector $\xi\in\R^{d-1}$ there is $w\in E_i$ with $\xi\cdot(w'-q_i')>c$. We may assume that $q_i=0$, that the frame of flatness is the standard one, that $H_{u_i}(0,1)=1$, that $N_i\to N_*\in[\lambda_0,N_0]$ and that $\overline{E_i}$ converges in the Hausdorff metric to a compact set $E_*\subset\{y_d=0\}$, $0\in E_*$. By Lemma~\ref{l:one} and \eqref{eq:E}, $N_{u_i}(w,2^j)\le(1+C_1\tau_i)^{J_i}(1+\eta_i)N_i\le2N_0$ for $0\le j\le J_i$ and large $i$. So $H_{u_i}(0,2^j)\le e^{2N_0j}$. As in the proof of Lemma~\ref{l:small} a subsequence converges uniformly on compact subsets of $\R^d$ to a function $v$, harmonic in $\{y_d>0\}$ and zero in $\{y_d\le0\}$, with $H_v(0,1)=1$. By Lemma~\ref{l:pure}, for every $w\in E_*$ and $3\le s_1\le s_2$
+\begin{equation}\label{eq:power}
+\log\frac{H_v(w,s_2)}{H_v(w,s_1)}=\frac{N_*}{\log2}\log\frac{s_2}{s_1}.
+\end{equation}
+So the odd extension of $v$ is a harmonic function of polynomial growth, hence a polynomial. We expand it at $w\in E_*$ in homogeneous harmonic polynomials of $y-w$, which are odd in $y_d$, and get $H_v(w,s)=\sum_{j=1}^mb_js^{2j+d}$ with $b_j\ge0$ and $b_m>0$. By \eqref{eq:power} only $b_m\ne0$, and $N_*=(2m+d)\log2$. Hence $v$ is homogeneous of degree $m$ about every point $w\in E_*$, and $m\ge2$ because $N_*\ge\lambda_0$. By Euler's identity $(y-w)\cdot\nabla v=mv$ for all $w\in E_*$, so $w\cdot\nabla v=0$ for all $w\in E_*$. If the vectors $w'$, $w\in E_*$, spanned $\R^{d-1}$, then $v$ would depend only on $y_d$, so $v=\alpha y_d$ and $m=1$, a contradiction. So there is a unit vector $\xi\in\R^{d-1}$ with $\xi\cdot w'=0$ for all $w\in E_*$. Then $\xi\cdot w'\le c$ for all $w\in E_i$ if $i$ is large, a contradiction.
+\end{proof}
+
+\subsection{Covering and counting}
+
+\begin{lemma}\label{l:cover}
+Let $F\subset\R^{d-1}$, $\operatorname{diam}F\le2$ and $c_0\in(0,1]$, and suppose that for each $q\in F$ there is a unit vector $\xi$ with $\xi\cdot(w-q)\le c_0$ for all $w\in F$. Then $F$ is covered by $C_dc_0^{-(d-2)}$ balls of radius $2c_0$.
+\end{lemma}
+\begin{proof}
+Let $K$ be the closed convex hull of $F$. For $q\in F$ and $\xi$ as above, $\xi\cdot y\le\xi\cdot q+c_0$ on $K$. So the ray $q+s\xi$ leaves $K$ at some $s\le c_0$, and the distance from $q$ to $\partial K$ is at most $c_0$. Let $z\in K$ and $\Sigma=\{y:|y-z|=3\}$. The nearest point projection $\pi$ onto $K$ is $1$-Lipschitz, and $\pi(\Sigma)\supset\partial K$: if $\nu$ is a unit outer normal of $K$ at $y\in\partial K$, then $\pi(y+s\nu)=y$ for all $s\ge0$, and $y+s\nu\in\Sigma$ for some $s$. We cover $\Sigma$ by $C_dc_0^{-(d-2)}$ balls of radius $c_0$ with centres on $\Sigma$ and replace each centre by its image under $\pi$.
+\end{proof}
+
+\begin{lemma}\label{l:common}
+Let $R=2^J\ge16$, $0<\eta\le\frac14$ and $\eta'=\frac\eta{20}$. There are $R'=2^{J'}\ge R$ and $\tau_2>0$ depending only on $R$ and $\eta$ such that: if $D$ is $\tau_2$-flat in $B(p_0,64R')$, $u$ is admissible there, $p\in\partial D\cap B(p_0,1)$ and $N_u(q,R')\le(1+\eta')N_u(q,1)$ for $q=p_0$ and $q=p$, then $N_u(p,1)\ge(1-\eta)N$ and $N_u(p,R)\le(1+\eta)N$ with $N=N_u(p_0,1)$.
+\end{lemma}
+\begin{proof}
+Let $a=16R'\tau_2$, $x_0=p_0+ae_d$ and $G(t)=\log H_u(x_0,e^t)$, a convex function on $(-\infty,\log4R')$ by Lemma~\ref{l:conv}. As $B(p,2R')\supset B(x_0,2R'-1-a)$ and $B(p,R')\subset B(x_0,R'+1+a)$, $N_u(p,R')$ is at least the increment of $G$ over $[\log(R'+1+a),\log(2R'-1-a)]$, an interval of length at least $\log2-\frac3{R'}$. By convexity the mean slope of $G$ there is at least its mean slope on $[\log(1-a),\log(2+a)]$, which is at least $\frac N{\log2+3a}$. So $N_u(p,R')\ge(1-2\eta')N$ if $R'$ is large and then $\tau_2$ small, and $N_u(p,1)\ge(1-3\eta')N$ by hypothesis. By symmetry $N\ge(1-3\eta')N_u(p,1)$. By Lemma~\ref{l:one}, $N_u(p,R)\le(1+C_1\tau_2)^{J'}N_u(p,R')\le(1+\eta')^2N_u(p,1)\le(1+\eta')^2(1-3\eta')^{-1}N\le(1+\eta)N$ if $\tau_2$ is small.
+\end{proof}
+
+\emph{Setting.} Let $\Omega$ and $h$ be as in Theorem~\ref{thm:dim}, and let $t(r)$ be a number such that $\Omega$ is $t(r)$-flat in $B(p,64r)$ for every $p\in\partial\Omega\cap B_{1/4}$. If $\Lip f\le\tau$, we can take $t(r)=\tau$ for $r\le\frac1{128}$. If $f\in C^1$, then by Lemma~\ref{l:flat} we can take, for small $r$, a nondecreasing function $t$ with $t(r)\to0$ as $r\to0$; only the values of $\nabla f$ on $\{|y'|\le\frac34\}$ enter in that lemma, and $\nabla f$ is uniformly continuous there.
+
+Let $c=2^{-l}$ with an integer $l\ge1$. Let $R,\eta,\tau_0$ be the parameters of Proposition~\ref{p:convex} for $\frac c8$ in place of $c$, let $R',\eta',\tau_2$ be those of Lemma~\ref{l:common} for these $R,\eta$, and let $\tau_1$ be the constant of Lemma~\ref{l:small}. Suppose that there is $r_*\in(0,\frac1{128}]$ with
+\begin{equation}\label{eq:rstar}
+t(r)\le\min(\tau_0,\tau_1,\tau_2,\tfrac1{128})\qquad(0<r\le r_*).
+\end{equation}
+Put $\rho_k=c^kr_*/R'$ for $k\ge0$. By Lemma~\ref{l:small},
+\begin{equation}\label{eq:big}
+N_h(p,r)>\lambda_0\qquad(p\in\cZ(h),\ 0<r\le r_*).
+\end{equation}
+We call $k$ \emph{good} for $p\in\cZ(h)$ if $N_h(p,R'\rho_k)\le(1+\eta')N_h(p,\rho_k)$, and \emph{bad} otherwise.
+
+\begin{lemma}\label{l:bad}
+Let $m=\lceil J'/l\rceil$ and $M_*=\sup\{N_h(p,\rho_k):p\in\partial\Omega\cap B_{1/4},\ 0\le k<m\}<\infty$. For every $p\in\cZ(h)$ and $K\ge1$ the number of bad $k\in\{0,\dots,K-1\}$ is at most
+\begin{equation}\label{eq:bad}
+m+\frac m{\log(1+\eta')}\Bigl(\log\frac{M_*}{\lambda_0}+C_1\sum_{i=0}^{lK+J'}t(2^{-i}r_*)\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:one}, $N_h(p,r)\le N_h(p,2^ir)\exp(C_1\sum_{i'<i}t(2^{i'}r))$ if $2^ir\le r_*$. Let $k\ge m$. Then $\rho_{k-m}=2^{lm}\rho_k\ge R'\rho_k$. Going from $\rho_{k-m}$ to $R'\rho_k$ and then to $\rho_k$ we see that $N_h(p,\rho_k)\le\gamma_kN_h(p,\rho_{k-m})e^{T_k}$, where $\gamma_k=(1+\eta')^{-1}$ if $k$ is bad, $\gamma_k=1$ if $k$ is good, and $T_k$ is $C_1$ times the sum of $t$ over the dyadic scales passed. We iterate this for $k$ in a fixed residue class modulo $m$, down to an index in $\{0,\dots,m-1\}$, and use \eqref{eq:big} on the left. If $b$ is the number of bad $k\in[m,K)$ in this class, then $\lambda_0\le M_*(1+\eta')^{-b}\exp(C_1\sum_{i\le lK+J'}t(2^{-i}r_*))$. We sum over the $m$ classes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dim}]
+Let $K\ge1$ and $\delta\in(0,1)$ be such that every $p\in\cZ(h)$ has at most $\delta K$ bad $k<K$. For $\sigma\in\{\text{good},\text{bad}\}^K$ let $\cZ_\sigma$ be the set of those $p\in\cZ(h)$ for which $k$ is of type $\sigma_k$ for all $k<K$. \emph{Claim: if $B$ is an open ball of radius $\frac{\rho_k}2$, $k<K$, then $\cZ_\sigma\cap B$ is covered by $C_dc^{-(d-2)}$ balls of radius $\frac{\rho_{k+1}}2$ if $\sigma_k$ is good, and by $C_dc^{-(d-1)}$ such balls if $\sigma_k$ is bad.} Let $p_0\in F:=\cZ_\sigma\cap B$. Then $F\subset B(p_0,\rho_k)$, and in the frame of flatness of $\Omega$ in $B(p_0,64R'\rho_k)$ the boundary is the graph of a function $g$ with $\Lip g\le\frac1{128}$. If $\sigma_k$ is bad, we cover the projection of $F$ to $\R^{d-1}$ by $C_dc^{-(d-1)}$ balls of radius $\frac c4\rho_k$ and lift them to the graph. Let $\sigma_k$ be good, $D=\rho_k^{-1}(\Omega-p_0)$, $u(y)=h(p_0+\rho_ky)$ and $E=\rho_k^{-1}(F-p_0)$. By Lemma~\ref{l:common}, applied to $p_0$ and each point of $F$, the set $E$ satisfies \eqref{eq:E} with $N=N_h(p_0,\rho_k)>\lambda_0$. By Proposition~\ref{p:convex} the projection of $E$ to $\R^{d-1}$ satisfies the hypothesis of Lemma~\ref{l:cover} with $c_0=\frac c8$. So it is covered by $C_dc^{-(d-2)}$ balls of radius $\frac c4$. The part of the graph of $g$ over a ball of radius $\frac c4\rho_k$ lies in a ball of radius $\frac{\rho_{k+1}}2$. This proves the claim.
+
+The set $\cZ(h)$ is covered by finitely many balls of radius $\frac{\rho_0}2$, say $C_h$. There are at most $2^K$ sequences $\sigma$, and $\cZ_\sigma\ne\emptyset$ only if $\sigma$ has at most $\delta K$ bad entries. Using the claim for $k=0,\dots,K-1$ we see that $\cZ(h)$ is covered by $C_h2^KC_d^Kc^{-(d-2)K}c^{-\delta K}$ balls of radius $\frac{\rho_K}2$. If this holds for all large $K$, then
+\begin{equation}\label{eq:dim}
+\overline{\dim}_M\cZ(h)\le d-2+\delta+\frac{\log(2C_d)}{l\log2}.
+\end{equation}
+
+(a) Let $l$ be given and choose $r_*$ with \eqref{eq:rstar}. As $t(r)\to0$, the number \eqref{eq:bad} is $o(K)$ as $K\to\infty$, uniformly in $p\in\cZ(h)$. So \eqref{eq:dim} holds for every $\delta>0$. Let $\delta\to0$ and then $l\to\infty$; the constant $C_d$ does not depend on $l$.
+
+(b) Let $\eps\in(0,1)$ and choose $l$ with $\frac{\log(2C_d)}{l\log2}\le\frac\eps2$. This fixes $R,\eta,\tau_0,R',\eta',\tau_2,m$. Let $\tau_*\le\min(\tau_0,\tau_1,\tau_2,\frac1{128})$ be so small that $\frac m{\log(1+\eta')}C_1l\tau_*\le\frac\eps4$. If $\Lip f\le\tau_*$, then \eqref{eq:rstar} holds with $r_*=\frac1{128}$ and $t(r)=\tau_*$, and \eqref{eq:bad} is at most $\frac\eps4K+C\le\frac\eps2K$ for large $K$. So \eqref{eq:dim} with $\delta=\frac\eps2$ gives the bound $d-2+\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bad}]
+Let $p\in(\partial\Omega\cap B_{1/4})\setminus\cZ(h)$. For small $r$ the set $\Omega\cap B(p,r)$ is contained in one component of $\Omega\cap B(p,2r)$. So $h$ has one sign in $\Omega\cap B(p,r)$ for some $r>0$, say $h>0$. By the Carleson estimate and Harnack's inequality for positive harmonic functions that vanish on the boundary of a Lipschitz domain, $\sup_{\Omega\cap B(p,2s)}h\le C\inf_{B(p+\frac s2e_d,c_Ls)}h$ for small $s$, where $c_L>0$ is so small that the last ball lies in $\Omega\cap B(p,s)$. So $N_h(p,s)\le C$ for small $s$.
+\end{proof}
+
 \section{The plane}\label{s:plane}
 
 \begin{proposition}\label{prop:plane}
@@ -657,11 +895,19 @@ By the maximum principle the closure of every nodal domain of the function $h$ c
 
 \bibitem{BW} J.~Bourgain and T.~Wolff, \emph{A remark on gradients of harmonic functions in dimension $\ge3$}, Colloq.\ Math.\ \textbf{60/61} (1990), no.~1, 253--260.
 
+\bibitem{Cai} Y.~Cai, \emph{Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains}, J.\ Math.\ Phys.\ \textbf{66} (2025), no.~2, Paper No.~021502.
+
+\bibitem{FG} B.~Foster and J.~Gallegos, \emph{Propagation of smallness near codimension two for gradients of harmonic functions}, unrefereed preprint, arXiv:2508.21214 (2025).
+
 \bibitem{Ga} J.~M.~Gallegos, \emph{Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant}, Calc.\ Var.\ Partial Differential Equations \textbf{62} (2023), no.~4, Paper No.~113.
 
 \bibitem{JW} W.~Jiang and J.~Wang, \emph{Geometric sets of elliptic equations with Dini coefficients}, unrefereed preprint, arXiv:2609.17224 (2026).
 
+\bibitem{KZ1} C.~Kenig and Z.~Zhao, \emph{Boundary unique continuation on $C^1$-Dini domains and the size of the singular set}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), no.~1, 1--88.
+
 \bibitem{KZ} C.~Kenig and Z.~Zhao, \emph{Examples of non-Dini domains with large singular sets}, Adv.\ Nonlinear Stud.\ \textbf{23} (2023), no.~1, Paper No.~20220058.
+
+\bibitem{KZ3} C.~Kenig and Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{378} (2025), no.~5, 3721--3754.
 
 \bibitem{KT} H.~Koch and D.~Tataru, \emph{Carleman estimates and unique continuation for second-order elliptic equations with nonsmooth coefficients}, Comm.\ Pure Appl.\ Math.\ \textbf{54} (2001), no.~3, 339--360.
 
@@ -674,6 +920,8 @@ By the maximum principle the closure of every nodal domain of the function $h$ c
 \bibitem{Mi} K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch.\ Rational Mech.\ Anal.\ \textbf{54} (1974), no.~2, 105--117.
 
 \bibitem{Pl} A.~Pli\'s, \emph{On non-uniqueness in Cauchy problem for an elliptic second order differential equation}, Bull.\ Acad.\ Polon.\ Sci.\ S\'er.\ Sci.\ Math.\ Astronom.\ Phys.\ \textbf{11} (1963), 95--100.
+
+\bibitem{TWZ} L.~Teng, Z.~Wang and J.~Zhu, \emph{Propagation of smallness for gradients from sets of dimension greater than $n-2$}, unrefereed preprint, arXiv:2612.35272 (2026).
 
 \bibitem{To} X.~Tolsa, \emph{Unique continuation at the boundary for harmonic functions in $C^1$ domains and Lipschitz domains with small constant}, Comm.\ Pure Appl.\ Math.\ \textbf{76} (2023), no.~2, 305--336.
 

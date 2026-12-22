@@ -68,3 +68,8 @@ for K ≥ K₀. So if ∫_T|f|² ≤ exp(C log^κ(2/|E|))∫_E|f|² held for all
 ## 6. Proposition 4: what is proved so far
 
 Let A be the compression of multiplication by 1_E to X: ⟨Af,f⟩ = ∫_E|f|². In the basis (e_n)_{n∈Λ₀} its matrix is (\hat 1_E(n−m)). A − |E|·Id is Hilbert–Schmidt: by (F2) its HS norm squared is ≤ RΣ_{d≠0}|\hat 1_E(d)|² ≤ R|E|. So below |E| the spectrum of A consists of eigenvalues, and V := the span of the eigenvectors with eigenvalues < |E|/2 is finite-dimensional, with ∫_E|g|² ≥ ½|E|‖g‖² for g ⊥ V, and dim V ≤ 4R/|E|. The claim is dim V ≤ D log(2/|E|). (In progress: a bound by a power of the logarithm follows from the Λ(p) property of the difference set Λ₀ − Λ₀ with a constant that is polynomial in p.)
+
+## 7. Numerical tests (evidence only)
+
+`code_blind_B/product_sets.py` (120 digits): Λ₀ = {2^k : 1 ≤ k ≤ K}, E = {θ : the binary digits ω_p of θ are 0 for p ∈ P}, |E| = 2^{−|P|}. The smallest eigenvalue λ of the Gram matrix (∫_E e_{n−m}) satisfies −log(λ/|E|)/L² ≈ 1.18 for an arc of length 2^{−8}, 1.52 for the union of 16 arcs of length 2^{−12} at the points j/16 (this is an arc in the variable 16θ), 0.52 for two separated runs of 4 constrained digits, and it tends to 0 when the constrained digits are pairwise non-adjacent. So the loss looks like exp(−c Σ(length of a run)²), and consecutive constrained scales (arcs) are the worst case.
+`code_blind_B/search_worst_set.py` (double precision): alternating minimisation over sets E that are unions of 2^{J−m} dyadic intervals of length 2^{−J} (J ≤ 10, m ≤ 4), started from arcs, periodic arrangements and random sets, found no set with −log(λ/|E|)/L² > 1.31; the worst sets found are periodic arrangements of arcs. No indication of a counterexample to Theorem 1.

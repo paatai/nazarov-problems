@@ -1,0 +1,3 @@
+(s,d)=(61,97): 27 coefficients, u_0=13/2, smallest index -5, deg P=15; P(0,0)=0: True; P(X_l,e)>0 on e>=0 for l=0..3 (l=1: P(0,e)/e): True; for all X>=X_4, e>=0: True (4835 triangles, depth 30); against the Gamma functions at 10 points: relative difference 2.5e-111  [9s]
+(s,d)=(101,202): 7 coefficients, u_0=52/3, smallest index -2, deg P=6; P(0,0)=0: True; P(X_l,e)>0 on e>=0 for l=0..3 (l=1: P(0,e)/e): True; for all X>=X_4, e>=0: True (51 triangles, depth 11); against the Gamma functions at 10 points: relative difference 1.9e-111  [9s]
+ALL VERIFIED

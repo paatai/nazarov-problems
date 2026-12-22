@@ -2,16 +2,16 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/positivity-volume-analytic
 
-**Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)** — 21 December 2026, 17:26 PT.
+**Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)** — 21 December 2026, 17:26 PT. Version 1.1 of 22 December 2026, 02:57 PT: only the statements on priority changed (`REVISIONS.md`); not read by the paper auditors.
 
 - Title: "The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three". 17 pages, `amsart`.
 - Target: `targets/positivity-volume-analytic` (problems N084 and N227). The checks of the results were not finished when the writing began. The results have since
-  passed the hostile audit and the blind reconstruction (`AUDIT.md` of the target, coordinator's verdict 16:12 PT: VERIFIED) and are recorded on the sheets N084 (partial) and N227 (solved).
+  passed the hostile audit and the blind reconstruction (`AUDIT.md` of the target, coordinator's verdict 16:12 PT: VERIFIED) and are recorded on the sheets N084 (partial) and N227 (solved). Since 22 December 2026 N227 and part (a) of N084 are recorded as solved in the literature (Z. Wang).
 
 | File | md5 |
 |---|---|
-| `main.tex` (785 lines) | 4c8b8b1e84ad0a6f42a653bd05bd97d3 |
-| `main.pdf` (17 pages) | 0520549dabf0e2fa9d4ee70a0f5202c1 |
+| `main.tex` (786 lines) | 8707491b9981c0f8728263f316f63218 |
+| `main.pdf` (17 pages) | 75b865f27196f6a55309f22d810ad5cd |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull
   boxes. No auxiliary files here. No code folder of the paper: it contains no computation.

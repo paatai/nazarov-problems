@@ -1,0 +1,10 @@
+(1) V_d(x)-V_d(z) = far + near + (chi(z)-chi(x))[S_rho(z) - int_{near}K_rho dmu]: max relative error 3.2e-15 (S_delta(z) has disappeared)
+(2) Lemma A: max of [P(t)-P(2t)-2int q dnu]/P = -5.41e-02 (<=0), positive linear terms: 0
+(3) exponents of the Schur test: True
+(4) k=2: 2k/(3s+3-2k) > s/2 up to s = 1.8081 ; value there 1.1e-16 ; at 3s/... (kappa+2s)/(s+3-kappa) equals it: True
+(4) k=3: 2k/(3s+3-2k) > s/2 up to s = 2.5616 ; value there 0.0e+00 ; at 3s/... (kappa+2s)/(s+3-kappa) equals it: True
+(4) k=4: 2k/(3s+3-2k) > s/2 up to s = 3.2885 ; value there -2.2e-16 ; at 3s/... (kappa+2s)/(s+3-kappa) equals it: True
+(5) admissible kappa_1 for s in (1,4/3): True
+(6) kappa=0.1: H/E for alpha = kappa - (.2,.05,.01,.001):  4.9 9.7 48.1 479.6
+(6) kappa=0.7: H/E for alpha = kappa - (.2,.05,.01,.001):  2.5 8.8 42.1 416.1
+(6) kappa=1.3: H/E for alpha = kappa - (.2,.05,.01,.001):  1.9 5.3 23.3 226.3

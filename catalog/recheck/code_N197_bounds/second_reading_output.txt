@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+
+N197, second reading, own programs, 22 December 2026.
+
+1. second_reading_exact.py, parameters of the text (decimals cut after 12 digits, in units 1e-12)
+d=3: rounds 51654, base 445256293664e-12, types {('del', 3): 1, ('del', 4): 200, ('del', 5): 1465, ('del', 6): 2751, ('del', 7): 3901, ('del', 8): 2977, ('del', 9): 1476, ('star', 1): 270, ('star', 2): 38613}

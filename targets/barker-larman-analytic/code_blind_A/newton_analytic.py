@@ -1,7 +1,6 @@
 """Numerical evidence for Theorem E / Theorem A (not part of the proof).
 
-Unknown: sigma = id + q, q a real trigonometric polynomial of degree J with q(pi-t) = q(t) (sin kt for odd k,
-cos kt for even k).  Equation: the pi-antiperiodic part of
+Unknown: sigma = id + q, q a real trigonometric polynomial of degree J.  Equation: the pi-antiperiodic part of
     E[sigma](t) = e(sigma(t)-t) - e(t-sigma^{-1}(t)),   e(x) = tan(beta + x/N),
 vanishes.  Gauss-Newton with minimal norm corrections, started from the formal solution
     q = eps sin t - (2 kappa/3) eps^2 sin^2 t + ...,  kappa = tan(beta)/N.
@@ -13,26 +12,25 @@ from scipy.optimize import brentq
 
 
 def basis(t, J):
-    k = np.arange(0, J + 1)
-    kt = np.outer(t, k)
-    return np.where(k % 2 == 0, np.cos(kt), np.sin(kt))
+    k = np.arange(1, J + 1)
+    return np.concatenate([np.ones((len(t), 1)), np.cos(np.outer(t, k)), np.sin(np.outer(t, k))], axis=1)
 
 
 def dbasis(t, J):
-    k = np.arange(0, J + 1)
-    kt = np.outer(t, k)
-    return np.where(k % 2 == 0, -k * np.sin(kt), k * np.cos(kt))
+    k = np.arange(1, J + 1)
+    return np.concatenate([np.zeros((len(t), 1)), -k * np.sin(np.outer(t, k)), k * np.cos(np.outer(t, k))], axis=1)
 
 
-def solve(N, p, eps, J=60, n=512, steps=14):
+def solve(N, p, eps, J=60, n=512, rcs=(1e-8, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-12)):
     beta = np.pi * p / N
     e = lambda x: np.tan(beta + x / N)
     de = lambda x: 1 / np.cos(beta + x / N) ** 2 / N
     kap = np.tan(beta) / N
-    c = np.zeros(J + 1)
-    c[1] = eps
+    c = np.zeros(2 * J + 1)                       # q = V + V V'/2, V = eps sin t - (2 kappa/3) eps^2 sin^2 t
+    c[J + 1] = eps
     c[0] = -(2 * kap / 3) * eps ** 2 / 2
     c[2] = +(2 * kap / 3) * eps ** 2 / 2
+    c[J + 2] = eps ** 2 / 4
 
     def inverse(t, c):
         h = t.copy()
@@ -51,28 +49,31 @@ def solve(N, p, eps, J=60, n=512, steps=14):
 
     t = 2 * np.pi * np.arange(n) / n
     half = n // 2
-    for it in range(steps):
+    best = (np.inf, c)
+    for it, rc in enumerate(rcs):
         v, Jm = residual(t, c, True)
         g = (v[:half] - v[half:]) / 2
+        if np.max(np.abs(g)) < best[0]:
+            best = (np.max(np.abs(g)), c)
         G = (Jm[:half] - Jm[half:]) / 2
         # weights penalise high frequencies, so that the minimal correction is smooth
-        k = np.arange(J + 1).astype(float)
+        k = np.r_[1, np.arange(1, J + 1), np.arange(1, J + 1)].astype(float)
         wgt = np.exp(-0.25 * k)
-        dc = wgt * np.linalg.lstsq(G * wgt, -g, rcond=1e-13)[0]
+        dc = wgt * np.linalg.lstsq(G * wgt, -g, rcond=rc)[0]
         c = c + dc
         print(f"   step {it}: residual {np.max(np.abs(g)):.2e}")
-        if np.max(np.abs(g)) < 3e-15:
-            break
+    c = best[1]
     tt = 2 * np.pi * (np.arange(4 * n) + 0.37) / (4 * n)
     v, _ = residual(tt, c, False)
     print(f"  N={N} p={p} eps={eps}: antiperiodic part on a finer grid {np.max(np.abs(v[:2*n]-v[2*n:]))/2:.2e}, "
           f"periodic part {np.max(np.abs(v)):.2e}")
-    print("  |q_k|, k=1,2,3,5,9,17,33:", " ".join(f"{abs(c[k]):.1e}" for k in (1, 2, 3, 5, 9, 17, 33)))
+    amp = np.hypot(c[1:J + 1], c[J + 1:])
+    print("  |q_k|, k=1,2,3,5,9,17,33:", " ".join(f"{amp[k - 1]:.1e}" for k in (1, 2, 3, 5, 9, 17, 33)))
     return beta, c
 
 
 def bodies(N, beta, c):
-    J = len(c) - 1
+    J = (len(c) - 1) // 2
     q = lambda t: (basis(np.array([t]), J) @ c)[0]
     P = 2 * np.pi / N
     phi = lambda th: beta + th + q(N * th / 2) / N
@@ -102,6 +103,6 @@ def bodies(N, beta, c):
 
 
 if __name__ == "__main__":
-    for N, p, eps in ((4, 1, 0.3), (4, 1, 0.8), (6, 1, 0.6), (8, 3, 0.15)):
+    for N, p, eps in ((4, 1, 0.3), (4, 1, 0.6), (6, 1, 0.5), (8, 3, 0.15)):
         beta, c = solve(N, p, eps)
         bodies(N, beta, c)

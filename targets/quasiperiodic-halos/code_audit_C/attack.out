@@ -3,3 +3,19 @@
 (2) one good exposed point: conditions of Theorem 1 after the change of coordinates (n = 2, 3)
    n=2 N=1e+04: max|p-Tx| 6.7e-16; wrong supports 0; -tau L/2n <= -0.104 (claim: <= 1); min a_m/(3/4)^n on low nodes 1.398; (5.2) quotient 0.066; low points >= 11
    n=2 N=1e+06: max|p-Tx| 4.4e-16; wrong supports 0; -tau L/2n <= -0.007 (claim: <= 1); min a_m/(3/4)^n on low nodes 1.479; (5.2) quotient 0.074; low points >= 474
+   n=3 N=1e+04: max|p-Tx| 6.7e-16; wrong supports 0; -tau L/2n <= -0.178 (claim: <= 1); min a_m/(3/4)^n on low nodes 1.575; (5.2) quotient 0.049; low points >= 60
+(3) thin sections of unions of 40 horns, n = 3, i = 1, 2: largest number / (lambda^i delta^alpha), lambda = 64, 128
+   alpha=1.0: i=1: 7.69, i=2: 9.56
+   alpha=0.5: i=1: 4.51, i=2: 2.70
+(4) Theorem C: free classes and the identity for the restricted sets
+   100 random cases, wrong points: 0
+(5) norms: ||Z^n cap (N W + b)|| / log^n N, random b
+   snowflake N=50: 0.793
+   snowflake N=200: 0.954
+   snowflake N=800: 1.301
+   union of 25 cubes in R^3, N=16: 0.524
+   union of 25 cubes in R^3, N=32: 0.497
+   union of 25 cubes in R^3, N=64: 0.481
+(6) Section 9(2),(3): S_a against the superlevel set of Phi_a, exact comparison (n = 2, 3)
+   n=2: N=1e+09, lambda=24, max|delta_i|=9.8e-07; points of S_a: 7219, wrong: 0
+   n=3: N=1e+09, lambda=12, max|delta_i|=1.1e-06; points of S_a: 13937, wrong: 0

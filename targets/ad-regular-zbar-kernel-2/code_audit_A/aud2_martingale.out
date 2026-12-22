@@ -1,0 +1,18 @@
+random Cantor, depth 3       N=    64 sigma^2=   0.08 V=    1.53 max|v|=  2.07 max|V_Q|=  2.07  max|h_Q|: 0.00 0.15 0.18 0.27
+     sum|dU|^2-sigma^2 = 0.0e+00, sum|dV|^2-V = 2.2e-16, drift formula error 1.7e-16, sum E|dh|^2 = 0.03, ratio to 1+sigma V^(1/2): 0.022
+random Cantor, depth 4       N=   256 sigma^2=   0.17 V=    2.02 max|v|=  2.78 max|V_Q|=  2.78  max|h_Q|: 0.00 0.17 0.19 0.23 0.34
+     sum|dU|^2-sigma^2 = -5.6e-17, sum|dV|^2-V = 0.0e+00, drift formula error 4.1e-16, sum E|dh|^2 = 0.04, ratio to 1+sigma V^(1/2): 0.026
+random Cantor, depth 5       N=  1024 sigma^2=   0.19 V=    2.60 max|v|=  3.48 max|V_Q|=  3.48  max|h_Q|: 0.00 0.15 0.24 0.23 0.24 0.37
+     sum|dU|^2-sigma^2 = -2.8e-17, sum|dV|^2-V = 0.0e+00, drift formula error 2.3e-15, sum E|dh|^2 = 0.04, ratio to 1+sigma V^(1/2): 0.026
+random Cantor, depth 6       N=  4096 sigma^2=   0.20 V=    3.02 max|v|=  4.18 max|V_Q|=  4.18  max|h_Q|: 0.00 0.15 0.21 0.22 0.24 0.24 0.36
+     sum|dU|^2-sigma^2 = 5.6e-17, sum|dV|^2-V = 0.0e+00, drift formula error 8.4e-15, sum E|dh|^2 = 0.05, ratio to 1+sigma V^(1/2): 0.027
+(u^i v^i)_Q - (kappa^i)_Q on one cell: 9.8e-18, size of (|u^i v^i|)_Q: 0.42
+rings + segment, level 4     N=    51 sigma^2=   4.62 V=   67.59 max|v|= 11.51 max|V_Q|= 11.51  max|h_Q|: 0.00 6.62 7.89 13.27 37.17
+     sum|dU|^2-sigma^2 = 0.0e+00, sum|dV|^2-V = 1.4e-14, drift formula error 1.1e-14, sum E|dh|^2 = 140.75, ratio to 1+sigma V^(1/2): 7.540
+rings + segment, level 5     N=   107 sigma^2=   4.46 V=   73.65 max|v|= 12.31 max|V_Q|= 12.31  max|h_Q|: 0.00 5.58 6.23 9.60 20.41 26.08
+     sum|dU|^2-sigma^2 = 8.9e-16, sum|dV|^2-V = -2.8e-14, drift formula error 9.1e-15, sum E|dh|^2 = 86.54, ratio to 1+sigma V^(1/2): 4.523
+rings + segment, level 6     N=   232 sigma^2=   4.72 V=   77.45 max|v|= 13.30 max|V_Q|= 13.30  max|h_Q|: 0.00 5.32 6.31 10.09 13.62 14.75 20.69
+     sum|dU|^2-sigma^2 = -1.8e-15, sum|dV|^2-V = -5.7e-14, drift formula error 1.2e-14, sum E|dh|^2 = 76.92, ratio to 1+sigma V^(1/2): 3.823
+rings + segment, level 7     N=   477 sigma^2=   5.22 V=   79.14 max|v|= 13.57 max|V_Q|= 13.57  max|h_Q|: 0.00 5.30 7.35 11.89 14.50 13.87 15.93 61.50
+     sum|dU|^2-sigma^2 = 2.7e-15, sum|dV|^2-V = -2.8e-14, drift formula error 1.7e-14, sum E|dh|^2 = 95.72, ratio to 1+sigma V^(1/2): 4.488
+Lemma 5.4 on 260 points: mu V - diagonal - S = -2.0e-13;  S = 114.10 <= (mu sigma^2 + 5F)/3 = 204.00, fat part F = 104.71

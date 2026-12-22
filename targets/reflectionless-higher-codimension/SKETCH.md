@@ -57,3 +57,7 @@ N14. Matrix form of R6 at a regular point x with tangent plane T: f.p. int w⊗w
 N15. No certificate of the form "positive semidefinite + pointwise non-negative" exists for a one-sided extremal problem with flat equality cases when n>=2 (any two points lie in an n-plane through 0), because out-of-plane charges change the density to first order.
 N16. Gap virial: a cluster separated by a large gap from the rest is contained in an n-plane: tensor virial identity E=(1/(n-1)) C D^2U_out, E>0, C>0, but D^2U_out has at most n positive eigenvalues (T1). AD-regularity excludes gaps, so this is only heuristic.
 N17. If u is convex, then mu is flat (Jensen for the L-martingale + Q>=0).
+
+## Plan of the write-up (03:00 PT)
+Unconditional (all 2<=n<=d-1): T1 with equality; Lemma F (flux / quasi-minimality mod 2): A bounded relatively open in Reg, Y an n-chain mod 2 with dY=d[A] ==> mu(A)<=C M(Y); corollaries: no compact regular part, mass >= c r^n of complete sheets; ACF criterion, also with a linear function added and with any second subharmonic function (half-space of E).
+Good pairs: identity Q_x(f mu)=-2(n-1) int f^2|y-x|^{-n-1}(u(y)-u(x))dmu+I_x(f), |I_x(f)|<=C, I_x -> 0 for slow ramps at conical ends (W_C= int_C (U(y)-U(0)) dsigma=0). Theorem F: affine support from below on Sigma ==> flat. Cones flat. Nearly uniform ==> flat. Porosity of S directly. Every component of Sigma, of {u<=c} and of S is unbounded. x in S ==> d[Sigma] has infinite mass near x, H^{n-1}(S∩B(x,r))=infty.
