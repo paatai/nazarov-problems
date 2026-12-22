@@ -45,8 +45,8 @@ There are an absolute constant c_* > 0 and N_0(L) such that for N >= N_0(L):
 
 Meaning: let B^+ = {z : sigma_z = -1}, B^- = {z : sigma_z = +1} (the negative places of a motif of type +1 or -1) and
 A^tau = Y + B^tau. Then P(l in A^+) - P(l in A^-) = -g_1(l) and P(l, l+D in A^+) - P(l, l+D in A^-) = -g_2(l, D)/2.
-If sigma has vanishing moments of orders 0, ..., s-1, then max_h |g_1(h)| <= C(L, s) N^{-(s+1)/2}; so for such patterns
-the bound is attained by the two-point term.
+If sigma has vanishing moments of orders 0, ..., s-1 (1 <= s <= L-1), then max_h |g_1(h)| <= C_{L,s} N^{-(s+1)/2} with
+C_{L,s} depending only on L and s; so for such patterns (s >= 2) the bound is attained by the two-point term.
 
 ### Lemma O2 [proved]
 For every word w of length m >= 1 and every integer k >= 1, the traces of w^k and w^{k+1} under deletion probability q satisfy
@@ -118,11 +118,12 @@ Delta_D lie in {0, +-1/2, +-1}, so a nonzero M_i(D) has |M_i(D)| >= 1/2; also |M
 *Binomial estimates.* (a) nabla^i phi(y) = (2pi)^{-1} Int_{-pi}^{pi} (1 - e^{i theta})^i ((1 + e^{i theta})/2)^N e^{-i y theta} d theta,
 and |(1 + e^{i theta})/2| = |cos(theta/2)| <= exp(-theta^2/8) for |theta| <= pi; so ||nabla^i phi||_inf <= K_i N^{-(i+1)/2} with
 K_i = (2pi)^{-1} Int_R |theta|^i e^{-theta^2/8} d theta. (b) phi(floor(N/2)) >= (4N)^{-1/2} (from C(2m,m) >= 4^m/(2 sqrt m)).
-(c) Let N >= 100, t = ceil(sqrt N) and y_1 = floor(N/2) + t. From phi(y-1)/phi(y) = y/(N-y+1),
+(c) Let N >= 400, t = ceil(sqrt N) and y_1 = floor(N/2) + t (so 5t/N <= 1/2). From phi(y-1)/phi(y) = y/(N-y+1),
 nabla phi(y) = phi(y) (N - 2y + 1)/(N - y + 1); at y_1, |N - 2y_1 + 1| >= 2 sqrt N - 2 >= sqrt N and N - y_1 + 1 <= N, so
 |nabla phi(y_1)| >= phi(y_1) N^{-1/2}. Further phi(y_1)/phi(floor(N/2)) = Prod_{i<t} (N - floor(N/2) - i)/(floor(N/2) + i + 1)
->= Prod_{i<t} (1 - 5(i+1)/N) >= exp(-10 Sum_{i<t} (i+1)/N) >= e^{-15}, using 1 - x >= e^{-2x} for x <= 1/2 and
-t(t+1) <= 3N. So |nabla phi(y_1)| >= c_1/N with c_1 = e^{-15}/2.
+>= Prod_{i<t} (1 - 5(i+1)/N) >= exp(-10 Sum_{i<t} (i+1)/N) >= e^{-15}, using (N - a - i)/(a + i + 1) >= 1 - (2i+1)/(a+1)
+>= 1 - 5(i+1)/N for a = floor(N/2), then 1 - x >= e^{-2x} for 0 <= x <= 1/2, and t(t+1) <= 3N. So |nabla phi(y_1)| >= c_1/N
+with c_1 = e^{-15}/2.
 
 *Conclusion.* If M_0(D) != 0, take h = floor(N/2): |Sum_z Delta_D phi(h-z)| >= (1/2)(4N)^{-1/2} - L^2 K_1/N - L 2^L K' N^{-3/2}
 >= N^{-1/2}/8 for N >= N_0(L), with K' = max_{i<L} K_i. If M_0(D) = 0, then M_1(D) != 0; take h = y_1:
@@ -130,7 +131,8 @@ t(t+1) <= 3N. So |nabla phi(y_1)| >= c_1/N with c_1 = e^{-15}/2.
 D >= 1 it bounds |g_2(h,D)|/2. So c_* = c_1/4 works (note N^{-1/2}/8 >= c_1/(4N)).
 
 *The remark.* If Sum_z sigma_z z^i = 0 for i < s (s <= L-1), Lemma 4.5 of part 1 (Newton's formula; with backward differences
-the proof is the same) gives |g_1(h)| <= ||sigma||_1 C(L-2,s-1) Sum_l |nabla^s phi(h-l)| <= L^2 C(L,s) K_s N^{-(s+1)/2}. []
+the proof is the same) gives |g_1(h)| <= ||sigma||_1 C(L-2,s-1) Sum_l |nabla^s phi(h-l)| <= L^2 C(L,s) K_s N^{-(s+1)/2}
+(here C(L,s) is the binomial coefficient), which is the claim with C_{L,s} = L^2 C(L,s) K_s. []
 
 ### 3.2 Proof of Lemma O2
 

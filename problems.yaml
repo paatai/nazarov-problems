@@ -3631,7 +3631,7 @@ problems:
   - Borell liftings
   - gamma mixtures
   recorded: '2026-12-07 08:14 PT'
-  recorded_commit: 'd13a234'
+  recorded_commit: 'c6917181'
 - id: N105
   slug: a-transport-proof-of-the-sharp-dilation-inequali
   title: a transport proof of the sharp dilation inequalities
@@ -6820,7 +6820,7 @@ problems:
   - entropy inequalities
   - computer-assisted proofs
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '2348306b'
+  recorded_commit: 'c6917181'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)

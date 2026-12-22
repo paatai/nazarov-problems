@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `sparse-information-loss-2/constructor_A.md` (N028)
 
-Audited file: md5 12e5317187600cdd4a09f6a8d7edd6a6 (05:18 PT); statements: md5 5de09e9833d86dedd9d0656c278e6651. Tuesday 22 December 2026. Of the `blind_*` files of the target only the statements were opened.
+Audited file: md5 12e5317187600cdd4a09f6a8d7edd6a6 (05:18 PT); statements: md5 5de09e9833d86dedd9d0656c278e6651. Tuesday 22 December 2026; final version, 06:35 PT. Of the `blind_*` files of the target only the statements were opened.
 Own programs: `code_audit_A/`. Notation as in the audited file: N = N_p(w), σ = w^{1−p′}, (E), (ND), (J), θ_p, λ_p.
 
 ## 0. Verdicts
@@ -120,7 +120,7 @@ A small point: the parenthesis after Theorem 5 ("If (ND) holds and N_p(w) < ∞,
 
 ## 4. The remark on Nieraeth's Theorem A
 
-*What is printed (version 3 of 15 September 2025).* For a weight w he writes ‖f‖_{L^2_w} = ‖fw‖_2 and [w]_2 = sup_Q⟨w²⟩_Q^{1/2}⟨w^{−2}⟩_Q^{1/2}, so [w]_2² = [w²]_{A_2}. Theorem A says: if X is an order-continuous Banach function space with the Fatou property and T: X → X is a non-degenerate linear operator, then all sparse operators are bounded on X
+*What is printed (arXiv version 3 of 15 September 2025, there called the final version, accepted by J. Funct. Anal.).* For a weight w he writes ‖f‖_{L^2_w} = ‖fw‖_2 and [w]_2 = sup_Q⟨w²⟩_Q^{1/2}⟨w^{−2}⟩_Q^{1/2}, so [w]_2² = [w²]_{A_2}. Theorem A says: if X is an order-continuous Banach function space with the Fatou property and T: X → X is a non-degenerate linear operator, then all sparse operators are bounded on X
 (with several equivalent conditions), and "moreover" sup_𝒮‖A_𝒮‖_{X→X} ≤ C‖T‖²_{X→X}. In the proof of (vi) ⇒ (iv) a weight w with ‖T‖_{L²_w} ≤ C‖T‖_X is taken from Theorem 3.26, and then the text says "by Proposition 3.4 we have X ∈ A and, for any w constructed as in (ii), [w]_2 ≲ ‖T‖_{L²_w→L²_w}", after which
 ‖A_𝒮‖_{L²_w} ≤ C[w]_2² is used. Proposition 3.4 gives [w]_2 ≤ C‖T‖²_{L²_w→L²_w}, with the square.
 
@@ -132,7 +132,7 @@ With Proposition 3.4 as it is stated, the printed argument gives sup_𝒮‖A_�
 *What is not affected.* All equivalences in Theorem A, and the second quantitative statement there (with condition (vii)).
 *Does the quantitative statement remain true?* For one Riesz transform: yes, by another argument, for X = L^p(w) by A3 (Theorem 5 of the file gives it up to a logarithm), and for all X by A3 and A1. For real-analytic kernels with the property (R) of A5 it is true as well. For other homogeneous kernels with zeros of Ω I know only the power 3 (A1), and no counterexample. So one must not write that the theorem is false; one may write that
 the proof of its quantitative part is incomplete for operators whose Ω has zeros.
-The journal version (J. Funct. Anal. 290 (2026), 111209) was not available to me; the statement should refer to the arXiv version.
+The printed journal version (J. Funct. Anal. 290 (2026), 111209) was not available to me; the statement on the sheet should refer to the arXiv version.
 
 ## 5. Corrections (credit and wording; no proof is changed)
 
@@ -254,7 +254,7 @@ Off D, Ψ_s is bounded on supp μ. For z ∈ supp μ∩D ⊂ Y_1 put y = z+ζ+O(
 
 *Remarks.* 1. In Lemma C′ (J) is used only for the normal spaces of the strata. So ‖A_𝒮‖_{L^p(w)} ≤ CN_p(w)² holds for all real-analytic families with the weaker property
 (R) *for every stratum and each of its points z some m_j is not constant on W_z∖0.* One Riesz transform has (R): the strata of its cone {x_1 = 0} are the vertex and {x_1 = 0}∖0, with W = ℝe_1 and m(e_1) ≠ m(−e_1). So A5 contains A3; I keep the proof of A3 because it is shorter.
-2. (R) fails, for instance, for even kernels with zeros, such as Ω = x_1x_2 for n = 2: T of the arclength on a line {x_1 = const} vanishes off the line. For such operators the power of the norm is between 2 and 3 (p = 2) as far as I know. Also open: the bounds of A5 for kernels that are only smooth.
+2. (R) fails, for instance, for even kernels with zeros, such as Ω = x_1x_2 for n = 2: T of the arclength on a line {x_1 = const} vanishes off the line. For such operators the power of the norm is between 2 and 3 (p = 2) as far as I know. (I expect 2 for n = 2: if all T_jσ′ vanish near R in the limit, then σ has a smooth density on a line there, and the averages of σ grow or decay geometrically along chains. I have no proof.) Also open: the bounds of A5 for kernels that are only smooth.
 
 ## 7. Numerical tests (own programs, not used in the proofs)
 
@@ -295,11 +295,12 @@ So ‖R_1‖ ≈ N, [w] ≈ N³, ‖A_𝒮‖ ≈ N², as A4 says; the quotient 
 
 ## 8. Literature and novelty
 
-*Read:* the sources in Section 3; the sheet N028; the openness file of the A_2 weights (block P103-Q1); the earlier paper and records of N028. *Searched (22 December 2026, about 05:30 PT):* web searches for lower bounds of the norm of one operator by the A_2 characteristic, one Riesz transform on one weight, sparse operators against the Hilbert transform on one weight, converse of
-sparse domination, necessity of A_p; abstracts of the results. *Found, related, not containing the claims:* arXiv:2611.22097 (Cen; weights v(x_1), H and R_1, logarithmic lower bounds), arXiv:2608.22988 (weighted bounds for one operator imply bounds for the sparse form in a weak sense), arXiv:2603.08446 (Conde Alonso, Lorist, Rey),
+*Read:* the sources in Section 3; the sheet N028; the openness file of the A_2 weights (block P103-Q1); the earlier paper and records of N028. *Searched (22 December 2026, 05:30 and 06:27 PT):* web searches for lower bounds of the norm of one operator by the A_2 characteristic, one Riesz transform on one weight, sparse operators against the Hilbert transform on one weight, converse of
+sparse domination, necessity of A_p; abstracts of the results. *Found, related, not containing the claims:* arXiv:2611.22097 (Cen; weights v(x_1), H and R_1, logarithmic lower bounds), arXiv:2608.22988 (bounds for *all* weights with control by the characteristic imply sparse form bounds; its author has announced an error in Theorem 1.6), arXiv:2603.08446 (Conde Alonso, Lorist, Rey), arXiv:2609.33560 (Bu, Yang, Yuan; the largest norm over all matrix weights with a given characteristic, for non-degenerate operators),
 Lacey–Sawyer–Uriarte-Tuero and Reguera–Scurry (idea of the example, credited), Fujii 1977/78 (A_∞ constant by all Riesz transforms, credited). Petermichl's, Buckley's and Hytönen's theorems bound N from above by [w]; the claims here go in the other direction.
 
 *Novelty verdict* (claims of the file). New as far as I can tell: Theorem 1 (a), (c); Theorem 2; Corollary 3 (a)–(c); Theorem 4 (b), (c); Theorem 5; Lemma 7; Lemmas 8–10 for general families with (J). Known: Theorem 1 (b) for one operator (F2), Lemma 3, Theorem 4(a), Corollary 3(d) (F1), for all Riesz transforms essentially the linear bound of the A_∞ constant (Fujii).
+For A1–A5 I found nothing in the literature either; A1 is a combination of [Nie] with the new bounds.
 *Does it answer what the sheet lists as open?* Yes for "one operator other than H on one weight, for instance one Riesz transform for n ≥ 2" (homogeneous smooth kernels; exponent of [w] settled for all p; power of the norm for R_1 settled up to one logarithm in the file, completely with A3) and for "Theorem t:H for p ≠ 2". With A4, A5 the case "(J) without (E)" is settled too for real-analytic kernels. The theorem on martingale transforms for p ≠ 2 stays open, as the file says.
 The result is not trivial: the exponent for one Riesz transform is different from the one for H.
 
@@ -351,3 +352,14 @@ Theorem~\ref{t:dich}(a) gives the power $3/2$ for all these spaces $X$, for inst
 ```
 
 Status of N028: partial, unchanged. The note "Later work" in the finished paper `paper/sparse-information-loss` and the sentence on open cases there become outdated; to be listed, not edited.
+
+## 10. For the second check of A1–A5
+
+Points to attack first.
+1. A3, bad cubes for g: the absorption is done in L^{p′}(σ) with the same number 𝔸; the constant C_1 must not depend on K_0; the decomposition depends on g, the bounds do not.
+2. Lemma C: the numbers κ_i (far masses) are not bounded a priori; the limit of the sets E_i; the identity theorem on P^±; the covering argument at the end, which needs μ ≥ 0 and dim H = n−1.
+3. A3, type 1: q(R), q′(R) lie in P_R and not in R; principal cubes, h and packing for the family {P_R} and the measure σ1_Q.
+4. A4 (iii): both sums over k are at the critical size N^q; the decay in |j−k| for j > k comes from Ω_j(u) = 0; δ = N^{−q}.
+5. Lemma C′: the choice of y_1 in a stratum of the largest dimension; the kernels k_j^z and the use of (J); the asymptotics of Ψ_s.
+6. A1: the form of [Nie, Theorem 3.26] (weights are written as ‖fv‖_2) and the use of Grothendieck's theorem for each T_j.
+7. Lemma S: the row and column sums of the matrix, for q ≠ 2.
