@@ -1,3 +1,11 @@
+## Version 1.3 (03:08 PT, 22 December 2026): the optimal exponent is known, p_* = 1; the paper stays FINAL
+
+The question that the paper leaves open has been answered: the optimal exponent in the exponential concentration of N(f_n)/n² is p_* = 1 (sheet N087, Theorem A; for n ≥ n₀(ε)). Changed: the last sentence of the abstract, the dated note after Corollary 1.3, two sentences of Section 1.5, two sentences before the list of questions in Section 9 (questions (1) and (2) are answered); reference [N087] added. The two theorems of the paper are true and unchanged. They are not contained in the new result, because their prefactors do not depend on ε and they hold for all n.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.3".
+Acknowledgments: standard acknowledgment sentence.
+19 pages. `main.tex` md5 `c98f13ae49a9e4fe396e260194cf1063`, `main.pdf` md5 `e52c6da9c9fd51483ac071cb3c76cddb`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `fb91b4fdaab8be9616b085a7202f8808`, `main.pdf` md5 `793b981e8fad5aec1381b3c84103a77e`; its record follows.
+
 ## Version 1.2 (03:01 PT, 22 December 2026): the bound for the variance is now C n^{5/2}; the paper stays FINAL
 
 The notes of version 1.1 (02:58 PT) had the bound C n³. One minute later the better bound c n ≤ Var N(f_n) ≤ C n^{5/2} was recorded (sheet N096, Theorem 3). Changed: the abstract, the dated note after Corollary 1.3, question (3) of Section 9. The two theorems on concentration are not affected.

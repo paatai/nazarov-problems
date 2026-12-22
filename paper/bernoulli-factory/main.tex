@@ -29,6 +29,7 @@
 
 \title[New coins from old at integer smoothness]{New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 41A10; Secondary 41A25, 65C10, 68W20}
 \keywords{Bernoulli factory, simulation rate, Bernstein polynomials, consistent approximation, Zygmund class, quasi-interpolant}
@@ -113,7 +114,7 @@ The sufficiency part of \cite[Theorem~8]{HNP} is proved in Sections~4 and~5 ther
 The families $g_n=f_n-DB_n\varphi_n$ and $h_n=f_n+DB_n\varphi_n$, with the barrier $\varphi_n$ of \cite{HNP}, are then consistent along the dyadic degrees $n=n_02^\ell$. There the defect of $(f_n)$ and the increment of the barrier are both of order $\Delta_n^\alpha$ (Proposition~\ref{prop:ABC}(B) and Lemma~\ref{lem:barrier}). The filling lemma of \cite{HNP} and a rounding step complete the proof. Between consecutive degrees this argument cannot work with a fixed $D$ (Remark~\ref{rem:consecutive}).
 
 \subsection*{Novelty}
-As far as we can tell, Theorem~\ref{thm:main} and Corollary~\ref{cor:char} are new. None of the works citing \cite{HNP} that we found proves Conjecture~34. A 2025 preprint \cite{KKLS}, revised in 2026, still refers to the integer case only through \cite[Section~7]{HNP}, as the natural extension that ``should involve generalised Lipschitz spaces''. The online notes \cite{Oc} (version of 5 December 2026) record no resolution. An unrefereed 2026 preprint \cite{Ta} characterizes tails of the form $\sup_p\Pb_p(N>n)=O(n^{-q})$ by best polynomial approximation, with a different convention for counting fair coin tosses. For $f$ with Zygmund $f^{(r)}$ this gives $\sup_p\Pb_p(N>n)=O(n^{-(r+1)/2})$, and the preprint separates this explicitly from the envelope $\Delta_n(p)^\alpha$. That bound is weaker than \eqref{eq:rate} because $\Delta_n\le n^{-1/2}$.
+As far as we can tell, Theorem~\ref{thm:main} and Corollary~\ref{cor:char} are new. None of the works citing \cite{HNP} that we found proves Conjecture~34. A 2025 preprint \cite{KKLS}, revised in 2026, still refers to the integer case only through \cite[Section~7]{HNP}, as the natural extension that ``should involve generalised Lipschitz spaces''. The online notes \cite{Oc} (version of 5 December 2026) record no resolution. An unrefereed 2026 preprint \cite{Ta} characterizes tails of the form $\sup_p\Pb_p(N>n)=O(n^{-q})$ by best polynomial approximation, with a different convention for counting fair coin tosses. For $f$ with Zygmund $f^{(r)}$ this gives $\sup_p\Pb_p(N>n)=O(n^{-(r+1)/2})$, and the preprint separates this explicitly from the envelope $\Delta_n(p)^\alpha$. That bound is weaker than \eqref{eq:rate} because $\Delta_n\le n^{-1/2}$. An unrefereed manuscript of He \cite{He}, dated 10~December 2026 and thus later than the first version of this paper (6~December 2026), also states that Conjecture~34 holds for every integer order. It uses a different construction; we have not checked it.
 
 \subsection*{Organization}
 Section~\ref{sec:prelim} collects facts about Bernstein polynomials, moments and the fair-coin form of Result~3. Section~\ref{sec:zyg} treats functions with a Zygmund derivative, Section~\ref{sec:mu} the Bernstein coefficients of powers, Section~\ref{sec:qi} the quasi-interpolant and Section~\ref{sec:barrier} the barrier of \cite{HNP}. Section~\ref{sec:proof} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:char}. Section~\ref{sec:remarks} contains remarks and exact computations; the computations are evidence only and are not used in the proofs.
@@ -643,11 +644,13 @@ $2$ & $102.4$ & $3.25$ & $16$ & $17.0$ & $1.822$ ($\gamma=0.914$) & $82.7$ & $15
 \end{table}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{KKLS}
 
 \bibitem[DL]{DL} R.~A.~DeVore and G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren Math. Wiss. 303, Berlin, 1993.
+
+\bibitem[He]{He} Z.~He, \emph{Integer-Zygmund Bernoulli factories with the full endpoint rate}, unrefereed manuscript, version~1.0, 10~December 2026, 8~pp., \url{https://worldresearchstate.com/research/papers/WRS-P005917/v/1/}.
 
 \bibitem[HNP]{HNP} O.~Holtz, F.~Nazarov and Y.~Peres, \emph{New coins from old, smoothly}, Constr. Approx. \textbf{33} (2011), no.~3, 331--363, \href{https://doi.org/10.1007/s00365-010-9108-5}{doi:10.1007/s00365-010-9108-5}; arXiv:0808.1936v3.
 

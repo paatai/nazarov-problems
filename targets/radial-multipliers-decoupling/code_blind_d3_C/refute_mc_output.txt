@@ -119,3 +119,4 @@ ray        extra=none s=4.0 p=1.450 N=  32 #P=   32 L=  128.0  ratio(c=1)=  0.92
 ray        extra=none s=4.0 p=1.450 N= 128 #P=  128 L=  512.0  ratio(c=1)=  0.919+-0.002  ratio(signs)=  0.939+-0.002
 ray        extra=none s=4.0 p=1.450 N= 512 #P=  512 L= 2048.0  ratio(c=1)=  0.918+-0.002  ratio(signs)=  0.940+-0.002
 bundle     extra=9 s=1.0 p=1.450 N=   8 #P=   72 L=   10.0  ratio(c=1)=  0.437+-0.004  ratio(signs)=  0.434+-0.002
+bundle     extra=9 s=1.0 p=1.450 N=  32 #P=  288 L=   32.0  ratio(c=1)=  0.403+-0.005  ratio(signs)=  0.419+-0.002

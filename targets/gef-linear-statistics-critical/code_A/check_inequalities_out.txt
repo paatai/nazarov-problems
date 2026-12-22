@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 N=2: Monte Carlo / closed formula
   a=-0.80 b=-0.70 rho=0.80  mc=2.3434  exact=2.3461
   a= 1.50 b=-0.80 rho=0.80  mc=1.0855  exact=1.0864

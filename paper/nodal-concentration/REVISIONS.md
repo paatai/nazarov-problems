@@ -90,3 +90,44 @@ Reason: order of the coordinator of 22 December 2026, 02:46 PT, part (3); record
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` fb91b4fdaab8be9616b085a7202f8808, `main.pdf` 793b981e8fad5aec1381b3c84103a77e. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (03:08 PT, 22 December 2026): the optimal exponent is known, p_* = 1; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT, part (3); record of N087 of 03:07 PT (`targets/nodal-concentration-exponent/AUDIT.md`); sheet N087, Theorem A.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.2, 22 December 2026}`
+   - New: `\date{Version 1.3, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `We explain heuristically why the exponent $3$ is a natural limit of this one-sided scheme; the optimal exponent remains open.`
+   - New: `We explain heuristically why the exponent $3$ is a natural limit of this one-sided scheme. The optimal exponent was open when this paper was written; it is $1$, by a different method (see the note after Corollary~\ref{cor:var}).`
+3. Section 1, dated note after Corollary 1.3, heading.
+   - Old: `\emph{Note added in versions~1.1 and~1.2 (December 2026).} Corollary~\ref{cor:var} is no longer the best bound:`
+   - New: `\emph{Note added in versions~1.1--1.3 (December 2026).} Corollary~\ref{cor:var} is no longer the best bound:`
+4. Section 1, dated note after Corollary 1.3, last sentence.
+   - Old: `The proof does not use concentration. Theorems~\ref{thm:main} and~\ref{thm:nine} are not affected.`
+   - New: `The proof does not use concentration. The optimal exponent has been determined as well: $p_*=1$ \cite{N087}. There are absolute constants $c,C>0$ such that for all small $\eps$ and all $n\ge n_0(\eps)$
+\[
+\Prob\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a\Bigr|>\eps\Bigr\}\le2\exp\Bigl(-\frac{c\,\eps\,n}{\log^{5/2}(1/\eps)}\Bigr),\qquad\Prob\Bigl\{\frac{N(f_n)}{n^2}<a-\eps\Bigr\}\ge e^{-C\eps n}.
+\]
+So \cite[Theorem~1.1]{NS09} holds with $c(\eps)=c_p\,\eps^p$ for every $p>1$ and for no $p<1$. The proof compares two laws of $f_n$ and not two functions. It does not contain Theorems~\ref{thm:main} and~\ref{thm:nine}, whose prefactors do not depend on $\eps$ and which hold for all $n\ge1$.`
+5. Section 1.5 (limitations), first two sentences.
+   - Old: `We do not determine $p_*$. Theorem~\ref{thm:main} gives $p_*\le3$, but we do not know whether the exponent $3$ itself is admissible.`
+   - New: `This paper does not determine $p_*$. Theorem~\ref{thm:main} gives $p_*\le3$, and the method does not decide whether the exponent $3$ itself is admissible. (Both points are settled by \cite{N087}, see the note after Corollary~\ref{cor:var}.)`
+6. Section 9, sentence on the trivial lower bound.
+   - Old: `Rigorously we only know that $p_*\ge0$:`
+   - New: `Our methods give rigorously only that $p_*\ge0$:`
+7. Section 9, sentence before the list of questions.
+   - Old: `We close with the questions that remain open.`
+   - New: `We close with the questions that this paper leaves open. Questions~(1) and~(2) have been answered since \cite{N087}: $p_*=1$, and for small $\eps$ one can take $c(\eps)=c\,\eps/\log^{5/2}(1/\eps)$.`
+8. Bibliography, new entry.
+   - Old: `\bibitem[N096]{N096}`
+   - New: `\bibitem[N087]{N087}
+Curated by Paata Ivanisvili, \emph{Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$}, problem sheet N087 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N096]{N096}`
+9. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` c98f13ae49a9e4fe396e260194cf1063, `main.pdf` e52c6da9c9fd51483ac071cb3c76cddb. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
