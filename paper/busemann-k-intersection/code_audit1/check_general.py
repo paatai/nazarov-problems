@@ -2,7 +2,7 @@
 """Independent check on bodies WITHOUT axial symmetry.
 
 rho_K^{n-k} = 1 + eps*P(theta), P a random even form (degree 2 or 4) or a signed mixture of ellipsoid terms.
-The candidate L is computed from Koldobsky's multipliers of T_k on harmonic components (paper: (2.5), Lemma 2.4), and the
+The candidate L is computed from Koldobsky's multipliers of T_k on harmonic components (paper: (2.3), Lemma 2.4), and the
 DEFINITION |L cap H| = |K cap H^perp| is then tested directly on random subspaces H by an exact cubature on the spheres
 S(H), S(H^perp) (products of Gauss rules).  Finally the volume ratio |I_kK|/|I_kB_K| is computed by Monte Carlo with
 exact control variates; its deviation from 1 is compared with the statistical error.

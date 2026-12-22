@@ -1,0 +1,88 @@
+--- a/main.tex
++++ b/main.tex
+@@ -64,7 +64,7 @@
+ \begin{equation}\label{eq:conj}
+ |I_kK|\le|I_kB_K|
+ \end{equation}
+-for every origin-symmetric star body $K$ for which $I_kK$ exists. For $k=1$ this is \eqref{eq:Bus}, and for $k=n/2$ there is always equality, by Parseval's formula. The question is printed in \cite{KPZ11} for all $1\le k\le n-1$. However, \eqref{eq:def} says that $K$ is the $(n-k)$-intersection body of $L$. So for $k>n/2$ one has to expect the reversed inequality, as Yaskin \cite{Yas24} pointed out, and by Theorem~\ref{thm:1}(b) below the answer to the question is negative when $k>n/2$ and $n-k$ divides $n$; for $k=n-1$ this is Busemann's inequality for the body $I_kK$. The restriction $k<n/2$ in the later formulations of the problem \cite{Yas24,ANRY23} is therefore needed. In the survey \cite[Section~4]{ANRY23} the inequality \eqref{eq:conj} is stated as a conjecture.
++for every origin-symmetric star body $K$ for which $I_kK$ exists. For $k=1$ this is \eqref{eq:Bus}, and for $k=n/2$ there is always equality, by Parseval's formula. The question is printed in \cite{KPZ11} for all $1\le k\le n-1$. However, \eqref{eq:def} says that $K$ is the $(n-k)$-intersection body of $L$. So for $k>n/2$ one has to expect the reversed inequality, as Yaskin \cite{Yas24} pointed out. His local theorem \cite[Theorem~5]{Yas24}, applied to $I_kK$ and $n-k$ in place of $K$ and $k$, shows that the answer to the question is negative for every $k>n/2$: \eqref{eq:conj} is false if $I_kK$ is sufficiently close to a ball and is not an ellipsoid, and there are such $K$ by Remark~\ref{rem:covered}(ii). If $n-k$ divides $n$, then \eqref{eq:conj} is false for all $K$ except centred ellipsoids, by Theorem~\ref{thm:1}(b) below; for $k=n-1$ this is Busemann's inequality for the body $I_kK$. The restriction to $k\le n/2$ in the later formulations of the problem \cite{Yas24,ANRY23} is therefore needed. In the survey \cite[Section~4]{ANRY23} the inequality \eqref{eq:conj} is stated as a conjecture.
+ 
+ Inequality \eqref{eq:conj} can also be written as $|I_kK|^k\le C_{n,k}|K|^{n-k}$ with $C_{n,k}=\kappa_n^{2k-n}\kappa_{n-k}^n\kappa_k^{-n}$. It is invariant under invertible linear maps (Lemma~\ref{lem:linear}); in particular, it is an equality for all centred ellipsoids.
+ 
+@@ -80,7 +80,7 @@
+ In both cases equality holds if and only if $K$ is a centred ellipsoid.
+ \end{lthm}
+ 
+-For $k=1$, part (a) is Busemann's inequality. For $k=2$ it covers all even $n\ge6$, and for $k=3$ the dimensions $n=9,12,15,\dots$. Neither $K$ nor $I_kK$ is assumed to be convex. Part (b) shows that the answer to the question of \cite{KPZ11} is negative when $k>n/2$ and $n-k$ divides $n$: take a body $L$ that is not an ellipsoid and for which $K=I_{n-k}L$ exists (see Remark~\ref{rem:covered}(ii)); then $I_kK=L$ and $|I_kK|>|I_kB_K|$.
++For $k=1$, part (a) is Busemann's inequality. For $k=2$ it covers all even $n\ge6$, and for $k=3$ the dimensions $n=9,12,15,\dots$. Neither $K$ nor $I_kK$ is assumed to be convex. To get bodies with strict inequality in (b), take any body $L$ that is not an ellipsoid and for which $K=I_{n-k}L$ exists (see Remark~\ref{rem:covered}(ii)); then $I_kK=L$ and $|I_kK|>|I_kB_K|$.
+ 
+ \begin{remark}[Which bodies are covered]\label{rem:covered}
+ (i) Let $K$ be an origin-symmetric convex body with $C^\infty$ boundary, and put $A_\xi(t)=|K\cap\{x:x\cdot\xi=t\}|$ for $\xi\in\sph$. In the notation of Section~\ref{s:prelim}, the formula of Gardner, Koldobsky and Schlumprecht \cite[Theorem~1]{GKS99} says that
+@@ -124,7 +124,7 @@
+ \end{equation}
+ \end{lthm}
+ 
+-Two bounds for the left side of \eqref{eq:thm3} were known: $c\min\{\log n,k\log k\}$ if $k\ge2$ and $I_kK$ is convex \cite[Theorem~1.3]{KPZ11}, and $\sqrt{n/(2k)}$ in general \cite[Theorem~3 and the remark after it]{Yas24}. The authors of \cite{KPZ11} ask before their Question~3 whether the convexity of $I_kK$ is needed for a bound of this kind; it is not. Neither of the two known bounds is $1+o(1)$ uniformly in $1\le k<n/2$. However, if $n/2-k\le2C\log n$, then $\sqrt{n/(2k)}\le\exp\bigl(\frac{n/2-k}{2k}\bigr)$ is at least as good as the second bound in \eqref{eq:thm3}. Note also that $|I_kK|\le e^{3k^2/n}|I_kB_K|$ by \eqref{eq:thm3}, so for $k=o(\sqrt n)$ the inequality \eqref{eq:conj} holds for the volumes themselves up to a factor $1+o(1)$.
++Two bounds for the left side of \eqref{eq:thm3} were known: $c\min\{\log n,k\log k\}$ if $k\ge2$ and $I_kK$ is convex \cite[Theorem~1.3]{KPZ11}, and $\sqrt{n/(2k)}$ in general \cite[Theorem~3 and the remark after it]{Yas24}. The authors of \cite{KPZ11} ask before their Question~3 whether the convexity of $I_kK$ is needed for a bound of this kind; for $k<n/2$ it is not (for $k\ge cn/\log^2n$ this already follows from Yaskin's bound). Neither of the two known bounds is $1+o(1)$ uniformly in $1\le k<n/2$. However, if $n/2-k\le2C\log n$, then $\sqrt{n/(2k)}\le\exp\bigl(\frac{n/2-k}{2k}\bigr)$ is at least as good as the second bound in \eqref{eq:thm3}. Note also that $|I_kK|\le e^{3k^2/n}|I_kB_K|$ by \eqref{eq:thm3}, so for $k=o(\sqrt n)$ the inequality \eqref{eq:conj} holds for the volumes themselves up to a factor $1+o(1)$.
+ 
+ In even dimensions we prove the sharp inequality for all $k<n/2$ under a symmetry assumption.
+ 
+@@ -163,7 +163,11 @@
+ 
+ For $0<q<1$ the bodies with radial functions $\rho(\theta)=(\int_K|x\cdot\theta|^{-q}\,dx)^{1/q}$ are the analogue of $I_kK$ with $q$ in place of $k$. Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorem~2.3]{APPS24} proved that their volume, for given $|K|$, is largest for balls if $n/q$ is an integer. The integrality is used there, as here, to write the volume as a multilinear integral. For $q\ge1$ the kernel $|x\cdot\theta|^{-q}$ is not locally integrable, and integers $k\ge2$ are not treated in \cite{APPS24}. See also Remark~\ref{rem:small}.
+ 
+-Haddad and Ludwig \cite{HL25} proved affine Hardy--Littlewood--Sobolev inequalities. They used Riesz's inequality for kernels whose superlevel sets are dilates of one body, together with Burchard's theorem. Our use of rearrangements is of the same kind, and in Section~\ref{s:remaining} we use their argument directly. For $k=1$, the idea of expressing the volume of the intersection body by multilinear integrals goes back to Busemann \cite{Bus53}.
++Haddad and Ludwig \cite{HL25} proved affine Hardy--Littlewood--Sobolev inequalities. They used Riesz's inequality for kernels whose superlevel sets are dilates of one body, together with Burchard's theorem. Our use of rearrangements is of the same kind, and in Section~\ref{s:remaining} we use their argument directly. For $k=1$, multilinear integrals already occur in Busemann's proof of \eqref{eq:Bus} \cite{Bus53}. A multilinear formula for the volume of the intersection body itself is due to Milman, Shabelman and Yehudayoff \cite[Theorem~1.9]{MSY25}:
++\[
++|IK|=\lim_{p\to-1^+}\frac{p+1}n\int_{K^n}|\det(x_1,\dots,x_n)|^p\,dx_1\cdots dx_n .
++\]
++They deduced \eqref{eq:Bus} from it by Steiner symmetrization. For $k=1$ and $K=-K$, \eqref{eq:method} is another form of this formula, because $(p+1)|t|^p\to2\delta(t)$ as $p\to-1^+$ and $2\delta(\det(x_1,\dots,x_n))=\int_{\sph}\delta(\theta_1x_1+\dots+\theta_nx_n)\,d\theta$.
+ 
+ Busemann and Straus \cite{BS60} and Grinberg \cite{Gri91} extended \eqref{eq:Bus} in another direction. For a convex body $K$ and $1\le m\le n-1$ they bound the mean value of $|K\cap E|^n$ over all $m$-dimensional subspaces $E$ by $\kappa_m^n\kappa_n^{-m}|K|^m$; see also \cite[(4)]{SW25}. For $m=n-k$ this is an estimate for the mean value of $|I_kK\cap H|^n$ over all $k$-dimensional subspaces $H$. For $k\ge2$ it does not imply \eqref{eq:conj}.
+ 
+@@ -350,7 +354,7 @@
+ \[
+ J(E_1,\dots,E_l)=\int_{(\R^n)^{l-1}}\one_{E_1}(x_2+\dots+x_l)\prod_{i=2}^l\one_{E_i}(x_i)\,dx_2\cdots dx_l .
+ \]
+-If $E_1=-E_1$, this is the integral of $\prod_{i=1}^l\one_{E_i}(x_i)$ over the subspace $\{x_1+\dots+x_l=0\}$, parametrized by any $l-1$ of the variables $x_i$. So $J$ is a symmetric function of its arguments if all $E_i$ are origin-symmetric. Let $E^*$ denote the centred ball with $|E^*|=|E|$. By the inequality of Brascamp, Lieb and Luttinger \cite{BLL74} (see also \cite[Theorem~3.8]{LL01}),
++If $E_1=-E_1$, this is the integral of $\prod_{i=1}^l\one_{E_i}(x_i)$ over the subspace $\{x_1+\dots+x_l=0\}$, parametrized by any $l-1$ of the variables $x_i$. So $J$ is a symmetric function of its arguments if all $E_i$ are origin-symmetric. Let $E^*$ denote the centred ball with $|E^*|=|E|$. By the inequality of Rogers \cite{Rog57} and Brascamp, Lieb and Luttinger \cite{BLL74} (see also \cite[Theorem~3.8]{LL01}),
+ \begin{equation}\label{eq:BLL}
+ J(E_1,\dots,E_l)\le J(E_1^*,\dots,E_l^*) ;
+ \end{equation}
+@@ -580,7 +584,7 @@
+ \]
+ 
+ \subsection{A bilinear identity}
+-For even $f,g\in C(S^{2N-1})$ let $F=f_{[k]}$ and $\Gamma=g_{[k]}$; these functions are homogeneous of degree $-(2N-k)$. For $e,\zeta\in S^{N-1}$ and $w\in\R^N$ put
++For even $f,g\in C(S^{2N-1})$ let $F=f_{[k]}$ and $\Gamma=g_{[k]}$; these functions are homogeneous of degree $-(2N-k)$. (In this section $\Gamma$ does not denote the gamma function.) For $e,\zeta\in S^{N-1}$ and $w\in\R^N$ put
+ \[
+ \ph_e(w)=F(e,w),\qquad\chi_\zeta(w)=\Gamma(w,\zeta) .
+ \]
+@@ -844,7 +848,7 @@
+ \[
+ \Bigl\|\int_0^\infty r^2\,|\widehat\chi(r\,\cdot)|^2\,dr\Bigr\|_{L^{4/3}(\sigma)}\le D_{4,3}\,\|\chi\|_{L^{8/5}(\R^4)}^2\qquad\text{for all nonnegative }\chi\in L^1(\R^4)\cap L^{8/5}(\R^4) .
+ \]
+-We do not know whether (M)$_{N,k}$ is true for $N/2<k<N$. For $k<N/2$, Proposition~\ref{prop:5}(b) reduces the pair $(2N,k)$ to the pair $(N,k)$ in the form (S); for example, $(14,3)$ is reduced to $(7,3)$. In favour of \eqref{eq:conj} in the open cases there are Yaskin's local theorem and Theorems~\ref{thm:3} and~\ref{thm:4}; numerical experiments for several pairs with $k\nmid n$, among them $(5,2)$ and $(8,3)$, gave no counterexample.
++We do not know whether (M)$_{N,k}$ is true for $N/2<k<N$. For $k<N/2$, Proposition~\ref{prop:5}(b) reduces the pair $(2N,k)$ to the pair $(N,k)$ in the form (S); for example, $(14,3)$ is reduced to $(7,3)$. In favour of \eqref{eq:conj} in the open cases there are Yaskin's local theorem and Theorems~\ref{thm:3} and~\ref{thm:4}; numerical experiments for several pairs with $k\nmid n$, among them $(5,2)$ and $(8,3)$, gave no counterexample. (We tested, for example, bodies of revolution for which $\rho_K^{\,n-k}$ is a polynomial in the cosine of the angle with the axis; then $\rho_{I_kK}^{\,k}$ is an explicit polynomial.)
+ 
+ Two natural approaches do not give the sharp inequality.
+ 
+@@ -924,12 +928,18 @@
+ \bibitem[Lut88]{Lut88}
+ E.~Lutwak, \emph{Intersection bodies and dual mixed volumes}, Adv. Math. \textbf{71} (1988), no.~2, 232--261, \href{https://doi.org/10.1016/0001-8708(88)90077-1}{doi:10.1016/0001-8708(88)90077-1}.
+ 
++\bibitem[MSY25]{MSY25}
++E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, \href{https://doi.org/10.1007/s00222-025-01342-z}{doi:10.1007/s00222-025-01342-z}.
++
+ \bibitem[Pet61]{Pet61}
+ C.~M.~Petty, \emph{Centroid surfaces}, Pacific J. Math. \textbf{11} (1961), no.~4, 1535--1547, \href{https://doi.org/10.2140/pjm.1961.11.1535}{doi:10.2140/pjm.1961.11.1535}.
+ 
+ \bibitem[Rie30]{Rie30}
+ F.~Riesz, \emph{Sur une in\'egalit\'e int\'egrale}, J. London Math. Soc. \textbf{5} (1930), no.~3, 162--168, \href{https://doi.org/10.1112/jlms/s1-5.3.162}{doi:10.1112/jlms/s1-5.3.162}.
+ 
++\bibitem[Rog57]{Rog57}
++C.~A.~Rogers, \emph{A single integral inequality}, J. London Math. Soc. \textbf{32} (1957), no.~1, 102--108, \href{https://doi.org/10.1112/jlms/s1-32.1.102}{doi:10.1112/jlms/s1-32.1.102}.
++
+ \bibitem[SW25]{SW25}
+ C.~Saroglou and T.~Wannerer, \emph{Complex and quaternionic analogues of Busemann's random simplex and intersection inequalities}, Math. Ann. \textbf{393} (2025), no.~2, 1797--1825, \href{https://doi.org/10.1007/s00208-025-03279-3}{doi:10.1007/s00208-025-03279-3}; \href{https://arxiv.org/abs/2409.01057}{arXiv:2409.01057}. Theorem and formula numbers refer to the arXiv version.
+ 

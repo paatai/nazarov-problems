@@ -1,5 +1,7 @@
-# Independent checks: (A) volume formula (4.1)/(4.3) from the geometric definition, no Fourier transform;
-# (B) the ellipsoid (Gaussian) form of the product formula; (C) the bilinear identity (6.4); (D) Fourier transform of phi_0.
+# Curated by Paata Ivanisvili.  Independent checks (evidence only):
+# (A) volume formula (4.1)/(4.2) from the geometric definition, no Fourier transform;
+# (B) the ellipsoid (Gaussian) form of the product formula; (C) the bilinear identity (6.4);
+# (D) the case k=1 of (4.2) against the determinant formula |IK| = (2/n) int_{K^n} delta(det).
 import numpy as np, math
 from numpy.polynomial.legendre import leggauss
 from scipy.special import gamma, kv
@@ -53,11 +55,11 @@ q *= np.sum(Z*Z, axis=1)**(n/2)
 print("(B) n=6, k=(2,1,3): determinant integral %.6f, Monte Carlo on the sphere %.6f +- %.6f" % (lhs, n*kap(n)*q.mean(), n*kap(n)*q.std()/math.sqrt(N)))
 
 # (C) identity (6.4) for F = q_A^{-(n-k)/2}, Gamma = q_C^{-(n-k)/2}, n=2N, N=2, k=1.3 (non-integer)
-def J(N, k, A, C, m=48, nr=120):
+def rhs64(N, k, A, C, m=48, nr=120):
     n = 2*N; be = (n-k)/2
     t = (np.arange(m)+.5)*2*np.pi/m; E = np.stack([np.cos(t), np.sin(t)], 1)
     nu = (N-k)/2; c0 = 2*math.pi**be/gamma(be)
-    def ft(P, Qm, R, X):   # w -> (P+2Q.w+w.Rw)^{-be}: returns modulus/phase data
+    def ft(P, Qm, R):      # w -> (P+2Q.w+w.Rw)^{-be}: centre, c^2, inverse matrix, det^{-1/2}
         Ri = np.linalg.inv(R); a = -Ri@Qm; c2 = P-Qm@Ri@Qm; return a, c2, Ri, abs(np.linalg.det(R))**-.5
     x, wx = leggauss(nr); r = np.exp(11*x-8.5); wr = 11*wx*r
     tot = 0
@@ -68,13 +70,16 @@ def J(N, k, A, C, m=48, nr=120):
         return c0*dt*(s/c)**nu*kv(nu, 2*np.pi*c*s)*np.exp(-2j*np.pi*r*(a@xi))
     # Bessel: int_0^inf t^{be-1-N/2} exp(-pi t c^2 - pi s^2/t) dt = 2 (s/c)^{be-N/2} K_{be-N/2}(2 pi c s)
     for e in E:
-        d1 = ft(e@A11@e, A12.T@e, A22, None)
+        d1 = ft(e@A11@e, A12.T@e, A22)
         for z in E:
-            d2 = ft(z@C22@z, C12@z, C11, None)
+            d2 = ft(z@C22@z, C12@z, C11)
             tot += np.sum(wr*r**(k-1)*hat(*d1, z, r)*hat(*d2, e, r))
     return tot*(2*np.pi/m)**2
 A, C = spd(4, .6), spd(4, .6); k = 1.3
-rhs = J(2, k, A, C); N = 4000000; Z = rng.normal(size=(N, 4)); r2 = np.sum(Z*Z, 1)
+rhs = rhs64(2, k, A, C); N = 4000000; Z = rng.normal(size=(N, 4)); r2 = np.sum(Z*Z, 1)
 Ai = np.linalg.inv(A)
 v = lam(4, k)*np.linalg.det(A)**-.5*np.einsum('ij,jk,ik->i', Z, Ai, Z)**(-k/2)*np.einsum('ij,jk,ik->i', Z, C, Z)**(-(4-k)/2)*r2**2
 print("(C) N=2, k=1.3: right side of (6.4) %.6f %+.1ei, left side (Monte Carlo) %.6f +- %.6f" % (rhs.real, rhs.imag, 4*kap(4)*v.mean(), 4*kap(4)*v.std()/math.sqrt(N)))
+
+# (D) unit ball, n=3: int_{B^3} delta(det(x,y,z)) = |B_2^2| int int_{B^2} dy dz/|y x z| = pi |B|^2 (E 1/|y|)^2 E(1/sin) = pi |B|^2 (3/2)^2 pi/2
+print("(D) n=3, unit ball: int delta(det) = %.8f, (n/2)|IB| = %.8f" % (math.pi*kap(3)**2*2.25*math.pi/2, 1.5*kap(3)*math.pi**3))

@@ -2,19 +2,35 @@ Curated by Paata Ivanisvili
 
 # Status — paper/busemann-k-intersection
 
-**Status: draft 1, before the paper audits.** Written 21 December 2026, 14:41–15:23 PT.
+**Status: FINAL.** Both paper audits passed (ACCEPT WITH FIXES), all fixes applied. Draft 21 December 2026, 14:41–15:23 PT; final version 21 December 2026, 16:26 PT.
 
-- Title: *Busemann's inequality for k-intersection bodies*. Problem N118 (question of Koldobsky, Paouris and Zymonopoulou). 19 pages.
-- The mathematical statements are those of the verified target `targets/busemann-k-intersection/` (hostile audit and blind reconstruction both passed). The paper itself has not been audited yet.
+- Title: *Busemann's inequality for k-intersection bodies*. Problem N118 (question of Koldobsky, Paouris and Zymonopoulou). 20 pages.
+- The mathematical statements are those of the verified target `targets/busemann-k-intersection/` (hostile audit and blind reconstruction both passed).
+
+## Paper audits
+
+Both audits read `main.tex` with md5 `fc68e67f6fcb7580990fcbfe304c78f0` (19 pages).
+
+| file | md5 | verdict |
+|---|---|---|
+| `AUDIT_paper_1.md` | `f27c7772ff09aca81b35327c1bf77c6e` | ACCEPT WITH FIXES (FATAL 0, MAJOR 1, MINOR 5) |
+| `AUDIT_paper_2.md` | `6d57b02e4544e8420f30e870408a10d3` | ACCEPT WITH FIXES (FATAL 0, MAJOR 0, MINOR 6) |
+
+**Applied:** F1–F6 of audit 1 and issues 1–6 of audit 2, that is: negative answer for every k > n/2 by Yaskin's local theorem and duality (abstract, Sections 1.1, 1.4, 7.3), convexity needed or not (after Theorem 3), credits to Milman–Shabelman–Yehudayoff, Rogers, Koldobsky (Corollary 4.9) and Grinberg, status of (M) (abstract, Section 1.2), Γ in Section 6, numerical experiments in Section 7.3. No theorem, lemma or proof was changed.
+
+- Same point, two wordings: for Busemann 1953 the text of audit 1 was taken (audit 2 keeps the old sentence, but formula (2) of that paper is for the product of the volumes of n − 1 bodies, not for |IK|); after Theorem 1 the shorter text of audit 2 (the sentence of audit 1 on strict inequality in (b) is now in Section 1.1).
+- Consequences of the fixes elsewhere: Rogers is also named in Section 1.3; the range 2 ≤ k < n/2 is stated in Section 1.4; in Section 7.3 the open cases are listed as k < n/2, k ∤ n (equivalently the reversed inequality for k > n/2, n − k ∤ n), and "(S)_{N,k} is false" is deduced from Section 1.1 for all integers k > N/2 instead of only (4,3).
+- `code_audit2/optional_young.diff` was **not** applied. One sentence at the end of Section 3.2 says that the sharp Young inequality gives another proof of Theorem 3.1 (derivation checked again; new entry [BL76]).
+- Corrections for the sheet N118 (credits; the negative answer for every k > n/2 by Yaskin's theorem and duality): applied on 21 December 2026.
 
 ## Files
 
 | file | md5 | size |
 |---|---|---|
-| `main.tex` | `fc68e67f6fcb7580990fcbfe304c78f0` | 947 lines, 90707 bytes |
-| `main.pdf` | `d468aef06d0ff36c29a2d5474c6265e2` | 19 pages |
+| `main.tex` | `b325bbf7a5dadd9e8de61b869269e0ba` | 963 lines, 94434 bytes |
+| `main.pdf` | `3578c7998309a4099af6d31616b40362` | 20 pages |
 
-Build: `TZ=America/Los_Angeles pdflatex`, three runs in a scratch folder in /tmp (TeX Live 2023). No errors, no LaTeX or package warnings, no undefined references or citations, no overfull boxes; two harmless underfull lines in the bibliography. The md5 of the PDF changes with every build (creation date). Metadata: title as above, author "Curated by Paata Ivanisvili", creator and producer empty.
+Build: `TZ=America/Los_Angeles pdflatex`, three runs in this folder (TeX Live 2023). No errors, no LaTeX or package warnings, no undefined references or citations, no overfull boxes; two harmless underfull lines in the bibliography. The md5 of the PDF changes with every build (creation date). Metadata: title as above, author "Curated by Paata Ivanisvili", creator and producer empty.
 
 ## Sources (read only)
 
@@ -63,7 +79,7 @@ C = `constructor_A.md`, B = `blind_reconstruction_A.md`, H = `audit_hostile_A.md
 ## Fixes and messages applied
 
 - F1 (Saroglou–Wannerer: k = 2 and unit complex numbers, k = 4 and unit quaternions): Section 1.4. F2 (Haddad–Ludwig for N/k = 2): after Corollary 7.2. F3 (approximation in L¹ and L^p): Section 7.1 and the proof of Lemma 7.1. F4 concerns the sheet only.
-- Coordinator's message of 14:50 PT: Question 3 is printed for all 1 ≤ k ≤ n−1 and has a negative answer for k > n/2, n−k | n (Section 1.1 and after Theorem 1); for k | n the corollary follows from Theorem 1 and Hölder (after Corollary 1.2, Remark 4.1).
+- Coordinator's message of 14:50 PT: Question 3 is printed for all 1 ≤ k ≤ n−1 and has a negative answer for k > n/2, n−k | n (Section 1.1; the final version has all k > n/2); for k | n the corollary follows from Theorem 1 and Hölder (after Corollary 1.2, Remark 4.1).
 
 ## Deviations from the sources
 
@@ -76,7 +92,7 @@ C = `constructor_A.md`, B = `blind_reconstruction_A.md`, H = `audit_hostile_A.md
 - D7. Theorem 4: no G-invariant regularization is needed, because f, h and g themselves are G-invariant.
 - D8. (M) is stated for all nonnegative χ in L¹∩L^p instead of positive smooth χ with decay. The two forms are equivalent by Fatou's lemma (add εφ_0). Lemma 7.1 contains both the case N/k integer of (M) and (8.1).
 - D9. Class (iii), k = 3: H's argument by the Hopf map is replaced by a direct computation from Lemma 6.1; the Hopf map is mentioned in a parenthesis. The constant was checked for f = g = 1: both sides are 2π⁵/9.
-- D10. "(S)_{N,k} is false for N/2 < k < N": a proof (random spherical harmonics) is written out; for (4,3) it also follows from Theorem 1(b).
+- D10. "(S)_{N,k} is false for N/2 < k < N": a proof (random spherical harmonics) is written out; for integers k it also follows from the negative answer in Section 1.1.
 - D11. Two sentences with credit to Busemann–Straus and Grinberg (sections of lower dimension) were added in Section 1.4; the facts are in H §5 and in formula (4) of Saroglou–Wannerer.
 
 ## Points in the sources that had to be made precise (no theorem affected)
@@ -84,16 +100,8 @@ C = `constructor_A.md`, B = `blind_reconstruction_A.md`, H = `audit_hostile_A.md
 1. C §8 "Ruled out": T_k^{(N)} is unbounded for k > N/2 only if N ≥ 2 (for N = 1 the statement (S) is trivial). The paper says N ≥ 2.
 2. The bound c·min{log n, k log k} of Koldobsky–Paouris–Zymonopoulou vanishes at k = 1 as printed; the paper quotes it for k ≥ 2.
 3. B §8: "the bound √(n/(2k)) is better if n/2−k = O(log n)" is replaced by the exact comparison: at least as good if n/2−k ≤ 2C log n.
-4. Observation, **not** in the paper: Yaskin's local theorem (his Theorem 5, applied to a body L close to a ball that is not an ellipsoid and for which I_{n−k}L exists) seems to give a negative answer to Question 3 for **every** k > n/2, not only when n−k divides n. The coordinator should decide whether to add this credit in Section 1.1.
+4. Yaskin's local theorem (his Theorem 5, applied to a body L close to a ball that is not an ellipsoid and for which I_{n−k}L exists) gives a negative answer to Question 3 for **every** k > n/2, not only when n−k divides n. Both audits confirmed this; it is in the final version (Section 1.1).
 
 ## Bibliography
 
-All entries were compared with Crossref (journal articles, books) or arXiv (Langharst–Manui–Zvavitch, v3). Theorem numbers were read in the arXiv versions of [KPZ11], [Yas24], [APPS24], [SW25], [HL25], [LMZ26], [GKS99]; section numbers of [LL01] in the table of contents. Not opened by the writer: [Bur96] (statement as quoted in H and in arXiv:2212.12194, Theorem 4), [Kol05] (Theorem 4.6 and Corollary 3.15 as quoted in [Yas24]), [Gar06], [Lie83], [Bec75], [BLL74], [SW71], [ANRY23] (as on the sheet). [APPS24] and [HL25] have no volume numbers on Crossref yet.
-
-## What an auditor should check first
-
-1. Lemma 2.3 (b) and the proof of (3.1): these two pages prove the inequality in Theorems 1 and 2.
-2. Lemma 2.4 (passage from the geometric definition to T_k for merely continuous radial functions) and the constant in (2.11).
-3. Section 3.1, Step 1, and Section 3.2 (two routes to the equality cases).
-4. Lemma 6.1 (new arrangement, D6) and the double use of transitivity in Section 6.3; the equality argument in Section 6.4.
-5. Lemma 5.2 (exponents of the splitting) and Lemma 7.1 (D8).
+All entries were compared with Crossref (journal articles, books) or arXiv (Langharst–Manui–Zvavitch, v3). Theorem numbers were read in the arXiv versions of [KPZ11], [Yas24], [APPS24], [SW25], [HL25], [LMZ26], [GKS99]; section numbers of [LL01] in the table of contents. Not opened by the writer: [Bur96] (statement as quoted in H and in arXiv:2212.12194, Theorem 4), [Kol05] (Theorem 4.6 and Corollary 3.15 as quoted in [Yas24]), [Gar06], [Lie83], [Bec75], [BLL74], [SW71], [ANRY23] (as on the sheet). [APPS24] and [HL25] have no volume numbers on Crossref yet. Added in the final version: [MSY25] (Crossref; Theorem 1.9 read in arXiv:2408.08171v4), [Rog57] (Crossref; credit as in arXiv:1712.00109, not opened), [BL76] (Crossref, not opened). [Bus53] was opened for the final version.

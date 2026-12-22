@@ -94,7 +94,7 @@ def optimise(n, k, deg, sign, starts=12):
 
 
 if __name__ == "__main__":
-    print("ellipsoids (must be 1):", [round(ellipsoid_test(n, k), 12) for n, k in [(3, 1), (3, 2), (4, 3), (5, 2), (6, 2), (8, 3), (9, 3)]])
+    print("ellipsoids (must be 1):", [float(round(ellipsoid_test(n, k), 12)) for n, k in [(3, 1), (3, 2), (4, 3), (5, 2), (6, 2), (8, 3), (9, 3)]])
     print("\nk < n/2, k | n: max of the ratio over random bodies must be <= 1")
     for n, k in [(3, 1), (4, 1), (5, 1), (6, 1), (6, 2), (8, 2), (10, 2), (9, 3), (12, 3), (12, 4), (15, 5), (16, 4), (20, 5)]:
         c, lo, hi = random_search(n, k, 5, 20000)
@@ -105,7 +105,8 @@ if __name__ == "__main__":
         print(f"  (n,k)=({n},{k}): {c:6d} bodies, min {lo:.9f}, max {hi:.6f}")
     print("\nk = n/2: the ratio must be 1")
     for n, k in [(4, 2), (6, 3), (8, 4), (10, 5)]:
-        print("  ", (n, k), random_search(n, k, 5, 5000))
+        c, lo, hi = random_search(n, k, 5, 5000)
+        print(f"  (n,k)=({n},{k}): {c:6d} bodies, max |ratio-1| = {max(abs(lo - 1), abs(hi - 1)):.1e}")
     print("\nk < n/2, k does not divide n (open cases): max over random bodies")
     for n, k in [(5, 2), (7, 2), (7, 3), (8, 3), (9, 2), (9, 4), (10, 3), (10, 4), (11, 5)]:
         c, lo, hi = random_search(n, k, 5, 20000)

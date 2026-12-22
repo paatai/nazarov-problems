@@ -1,7 +1,6 @@
-# Closed-form checks of constants printed in the paper (no Monte Carlo).
+# Curated by Paata Ivanisvili.  Closed-form checks of constants printed in the paper (no Monte Carlo).
 import math
-import numpy as np
-from mpmath import mp, mpf, gamma, pi, quad, exp, log, inf, factorial, rf, binomial, psi, loggamma
+from mpmath import mp, mpf, gamma, pi, quad, rf
 mp.dps = 30
 kap = lambda d: pi**(mpf(d)/2)/gamma(1+mpf(d)/2)
 lam = lambda n, z: pi**(mpf(n)/2-z)*gamma(mpf(z)/2)/gamma((n-mpf(z))/2)
@@ -23,7 +22,7 @@ for n in (4, 5, 6, 7):
     lhs3 = -3/(8*pi**2)*(-(n-1)*kap(n-1)); rhs3 = kap(n-3)/kap(3)
     print("   n=%d  k=2: %s %s   k=3: %s %s" % (n, mp.nstr(lhs2, 12), mp.nstr(rhs2, 12), mp.nstr(lhs3, 12), mp.nstr(rhs3, 12)))
 
-print("(c) the constant 1.12 for (n,k)=(5,2) from (5.5) and Lemma 2.6")
+print("(c) the constant 1.12 for (n,k)=(5,2) from (5.4) and Lemma 2.6")
 def interp(n, k):
     x = mpf(n)/k; m = 2*int(mp.floor(x/2)); s0 = mpf(n)/m; s1 = mpf(n)/(m+2); t = (s0-k)/(s0-s1)
     return lam(n, s0)**(1-t)*lam(n, s1)**t/lam(n, k), m, s0, s1, t

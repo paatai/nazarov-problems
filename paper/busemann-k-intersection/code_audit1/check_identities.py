@@ -1,13 +1,13 @@
 # Curated by Paata Ivanisvili
 """Independent checks of the analytic identities and constants of the paper.
 
-A. Product formula (2.9) and the volume formula (4.2)/(4.3) for n=3, k_i=1, l=3, three different non-constant f_i:
+A. Product formula (2.5), hence the volume formulas (4.1), (4.2), for n=3, k_i=1, l=3, three different non-constant f_i:
    left side with T_1 f(theta) = (1/2) * integral of f over the great circle theta^perp (geometry, no Fourier transform);
    right side by direct integration of the convolution in prolate spheroidal coordinates with foci 0 and x.
 B. Bilinear identity (Lemma 6.1) for N=2, k=1 (n=4), F, Gamma powers of two unrelated quadratic forms (no symmetry).
-C. Constants: (1.4), (2.5), (2.15), formulas of Remark 1.1 on the ball and on an ellipsoid, and the number 1.12 in Section 7.3.
+C. Constants: C_{n,k} (Section 1.1), (2.3), (2.11), formulas of Remark 1.1 on the ball and on an ellipsoid, and the number 1.12 in Section 7.3.
 D. Lemma 5.1: (5.4) versus exp(3k^3/n^2) for all n <= 1500.   E. Lemma 5.2: the exponent C in Lambda_k <= n^C.
-F. Multipliers mu_j of Section 7.3 against (2.12) for (N,k) = (4,3).
+F. Multipliers mu_j of Section 7.3 against (2.9) for (N,k) = (4,3).
 """
 import numpy as np
 from math import lgamma, pi, exp, log, sqrt, gamma
@@ -97,7 +97,7 @@ def part_B():
 def part_C():
     e1 = max(abs(k * kap(k) * lam(n, k) / ((n - k) * kap(n - k)) - 1) for n in range(2, 60) for k in range(1, n))
     e2 = max(abs(lam(n, k) * lam(n, n - k) - 1) for n in range(2, 60) for k in range(1, n))
-    # (1.4): |I_kB_K|^k = C_{n,k}|K|^{n-k}
+    # Section 1.1: |I_kB_K|^k = C_{n,k}|K|^{n-k}
     e3 = 0
     for n in range(2, 30):
         for k in range(1, n):
@@ -141,7 +141,7 @@ def part_E():
 
 
 def part_F():
-    # zonal Y of degree 2j on S^3: Gegenbauer C^1_{2j}(t) = U_{2j}(t); check (2.12) for k=3, H = v^perp: int_{S cap H} T_3 Y = 2 Y(v)
+    # zonal Y of degree 2j on S^3: Gegenbauer C^1_{2j}(t) = U_{2j}(t); check (2.9) for k=3, H = v^perp: int_{S cap H} T_3 Y = 2 Y(v)
     from scipy.special import eval_chebyu
     for j in range(1, 7):
         mu = (-1) ** j * exp((2 - 3) * log(pi) + lgamma(j + 1.5) - lgamma(j + 0.5))
