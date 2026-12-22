@@ -3054,7 +3054,7 @@ problems:
   - nonsingular nodal sets
   - two-scale construction
   recorded: '2026-12-08 12:31 PT'
-  recorded_commit: 'cc1701c6'
+  recorded_commit: '426bde77'
 - id: N090
   slug: upper-excursion-sets-f-n-have-no-macroscopic-com
   title: Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
@@ -3112,7 +3112,7 @@ problems:
   - lower bounds
   - tortuosity of random curves
   recorded: '2026-12-22 01:40 PT'
-  recorded_commit: '4939d739'
+  recorded_commit: '426bde77'
 - id: N092
   slug: nodal-components-of-high-energy-eigenfunctions-o
   title: Nodal components of high-energy eigenfunctions on a perturbed sphere
@@ -4080,7 +4080,7 @@ problems:
   - cosine transform
   - bodies of revolution
   recorded: '2026-12-09 07:29 PT'
-  recorded_commit: '41e6fac1'
+  recorded_commit: '426bde77'
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -5384,7 +5384,7 @@ problems:
   - Verblunsky coefficients
   - CMV matrices
   recorded: '2026-12-22 02:20 PT'
-  recorded_commit: '69232d67'
+  recorded_commit: '426bde77'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -6962,7 +6962,7 @@ problems:
   - entropy inequalities
   - computer-assisted proofs
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: 'fdfcab81'
+  recorded_commit: '426bde77'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
@@ -8008,7 +8008,7 @@ problems:
   - positivity of the limiting variance
   - concentration
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: '3948a8bd'
+  recorded_commit: '426bde77'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies

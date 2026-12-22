@@ -6,3 +6,10 @@ Claim B: deterministic re-linking lemma in the plane (Lemma 5.1; finite check of
 Claim C: the same theorem in Z^d, d >= 3, under one deterministic hypothesis (R_d) (re-linking in a cube). Conditional.
 Not covered: P(max) >= p_c^site (statement (Sat)).
 md5 of constructor_A.md: 5247ef067cedffb23f909ff2fe669e4f
+
+PART 2 (file constructor_A_part2.md, statements in blind_statements_A2.md), complete and re-read once as a hostile referee: 08:32 PT, 22 December 2026.
+Claim D: the statement (Sat) holds in the plane for site percolation with p >= 1-q_0 (q_0 > 0 absolute, not computed): P(1 <= N_n <= 2^{delta n}) <= e^{-delta n}, N_n = number of open self-avoiding paths with n sites from 0. The confined case is included.
+Claim D': with the verified equivalence (conjecture <=> (Sat)): the full conjecture in the plane for every finite law with P(max) >= 1-q_0.
+So in the plane the conjecture holds for P(max) < p_c^site(Z^2) (part 1) and for P(max) >= 1-q_0 (part 2). Open: p_c <= P(max) < 1-q_0, and d >= 3.
+Part 2 uses Lemma 5.1, Lemma 5.5 and the 5 x 5 core of part 1. Test of the domain version: code_A/domain_test.py (430 random cases, no failure).
+md5 of constructor_A_part2.md: acb0c711bc9ad7e0b564f587431ebb17

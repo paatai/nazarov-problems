@@ -23,7 +23,7 @@ computation was used.
 | Theorem 1' | **VALID** (needs c_0 < 1/14; 1/100 is fine) | 1 | Section 4 |
 | Corollary 2, (a), (b), (c) | **VALID** | 1 | Section 5 |
 
-**On the hints.** Hints 1, 2, 4 and 5 are correct (hint 4 with other constants, see 3.4). Hint 3 is false if "active child" means "child that
+**On the hints.** Hints 1, 2, 4 and 5 are correct (hint 4 with m_0 = pKS_{j-1}^2/(8k), see 3.4). Hint 3 is false if "active child" means "child that
 contains an element of T": Section 3.3 gives an odd term with |T| = 3 < 4 = 2^b in which no vertex has exactly one such child. It is correct, and
 it is what the proof needs, if a child of a vertex counts as active when its factor depends on its offset (symbol Z or S below): then every odd
 term has a vertex with exactly one S-child and no Z-child.
@@ -212,10 +212,10 @@ z_0 of |Delta^i f(l)| is at most ||Delta^i nu_{m_1}||_1, the sum over a_{max C +
 factor we use the sup norm, for g = 1 only i = s remains), and the sum over all other positions of the remaining factors is at most 1, since they are
 products of probabilities. There are at most L values of l. With i <= s <= m_0 and C(L-2, s-1) <= (2eL/s)^s we get
 
-    Sum_{lines of type tau} |Phi_l| |Sum_c sigma_c W_l(c)| <= L ||sigma||_1 C(L-2,s-1) Sum_i C(s,i) beta^i beta^{s-i}
-                                                         <= L^2 (32 e C_p L (k/(p s K))^{1/2})^s.                                   (3.4)
+    Sum_{lines of type omega} |Phi_l| |Sum_c sigma_c W_l(c)| <= L ||sigma||_1 C(L-2,s-1) Sum_i C(s,i) beta^i beta^{s-i}
+                                                           <= L^2 (32 e C_p L (k/(p s K))^{1/2})^s.                                 (3.4)
 
-The exceptional part of type tau is at most P(E_C) <= exp(-pK/10): every configuration has at most one labeling of type tau, and |val| <= 1.
+The exceptional configurations of type omega contribute at most P(E_C) <= exp(-pK/10), by (d) and |val| <= 1.
 
 ### 3.6 The count and the constant (part (iii))
 
