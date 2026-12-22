@@ -4,8 +4,10 @@ A  formula (3.2) at k = n/m: int_S (T_k f)^m = (2 pi)^n int_S f (F*...*F) for n 
 B  chain (3.6): Q(f)/Q(1) <= (l/l_1)^(2k) <= 1 for |f|_p = 1, n = 2, m = 5..8
 C  Lemma 1: |R_k(s w^(1-k/n)) - R_k'(s w^(1-k'/n))|/|k-k'| is bounded uniformly in w, s
 D  claim C2: R(T(f)) >= R(f), f real, with changes of sign
-E  claim C1: R_k(f) <= 1 for k near n/m, m = 4, 6"""
+E  claim C1: R_k(f) <= 1 for k near n/m, m = 4, 6
+F  Theorem 5 on the circle: R_k(f) <= exp(-c dist^2) for all f, also far from the functions f_E; m = 4, 6 with changes of sign, m = 3, 5 with T_k f >= 0"""
 import numpy as np
+from scipy.optimize import minimize
 from scipy.special import gammaln, eval_gegenbauer, roots_gegenbauer
 rng = np.random.default_rng(1183)
 
@@ -89,3 +91,22 @@ for n in (4, 5, 6, 8, 12):
         mx = 0
         for _ in range(500): k = n / m + rng.uniform(-.1, .1); mx = max(mx, R(X, weight(X, .03) ** (1 - k / n), k))
         print('   n=%2d m=%d (k near %.3f): max R = %.10f' % (n, m, n / m, mx))
+print('F. Theorem 5, n = 2: dist is bounded from above by minimization over a f_E, so the quotient is a lower bound for -log R/dist^2')
+C2 = Circle(1024); th = C2.th
+def dist(f, k):
+    p = 2 / (2 - k); f = f / nm(C2, f, p); best = 1.
+    for c0 in ((0, 0), (.8, 0), (-.4, .69), (-.4, -.69)):
+        for sg in (1, -1):
+            r = minimize(lambda v: nm(C2, f - v[0] * (1 + np.tanh(np.hypot(v[1], v[2])) * np.cos(2 * th - np.arctan2(v[2], v[1]))) ** (-(2 - k) / 2), p), (sg * .7, *c0), method='Nelder-Mead', options=dict(xatol=1e-5, fatol=1e-9, maxiter=400)); best = min(best, r.fun)
+    return best
+for m in (4, 6, 3, 5):
+    lo = 9; mx = 0; cnt = 0; far = 0; neg = 0
+    while cnt < 120:
+        k = 2 / m + rng.uniform(-.02, .02); f = weight(C2, .05) ** (1 - k / 2)
+        if m % 2 == 0 and rng.integers(2): f = f - rng.uniform(.2, 1.5) + rng.integers(2) * C2.smooth()
+        if m % 2:
+            f = f + rng.uniform(-.5, 0) * C2.spike(.3) * f.max(); f = f - rng.uniform(0, 1) * f.min(); u = Lam(C2, f, k)
+            if u.min() < 0: continue
+        r, d = R(C2, f, k), dist(f, k); cnt += 1; mx = max(mx, r); far = max(far, d); neg += f.min() < 0
+        if d > 1e-3: lo = min(lo, -np.log(r) / d ** 2)
+    print('   m=%d (k near %.3f): 120 functions (%d with changes of sign), max R = %.8f, max dist = %.3f, min -log R/dist^2 >= %.4f' % (m, 2 / m, neg, mx, far, lo))

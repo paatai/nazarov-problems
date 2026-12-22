@@ -1,0 +1,1 @@
+(s,d)=(31,91): 48 triples; exponents admissible: True; |value|/sum|terms| at (1,0): 1.19e-61; minimum of value/sum|terms| elsewhere (for l=1 divided by min(1,tau^2)): 2.07e-13 at l=1, tau=0.01

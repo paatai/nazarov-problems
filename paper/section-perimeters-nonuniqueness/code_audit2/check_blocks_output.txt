@@ -1,0 +1,8 @@
+1. first variation: largest relative difference 1.0e-11
+2. Lemma 4.1 (j=0,2,4,8): largest relative difference 5.3e-09
+3. Lemma 8.2, a=1       : relative moments i=0,1 (must vanish): 9.3e-07 3.6e-06 ; i=2 (need not): 4.5e-01
+3. Lemma 8.2, a=v       : relative moments i=0,1 (must vanish): 7.0e-07 3.2e-06 ; i=2 (need not): 4.9e-01
+3. Lemma 8.2, a=cos(3v) : relative moments i=0,1 (must vanish): 1.2e-03 6.7e-05 ; i=2 (need not): 8.7e-02
+3. Lemma 8.2, a=|v-6|   : relative moments i=0,1 (must vanish): -8.5e-06 -6.7e-05 ; i=2 (need not): 6.2e-01
+4. cylinder: smallest singular values [9.93e-01 9.68e-01 9.59e-01 4.97e-05 2.19e-08]
+   integrals of a basis: 0.622335 0.001452 ; A_*: zeros on (0,8): [0.816] ; values at 0.5,1,2,4,6: [ 0.4866 -0.1883 -0.2186 -0.0175 -0.0023]

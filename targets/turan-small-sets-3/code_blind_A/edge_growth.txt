@@ -8,3 +8,4 @@ n=10 a=0.02: max growth so far 6.5581, polynomial value 6.6967, ratio 0.979, bou
 n=4 a=0.05: max growth so far 2.1537, polynomial value 2.1536, ratio 1.000, bound 30n^2 e^{6 sqrt(2a) n}=9.49e+05, spread*len=0.00293, gaps [5.67e-04 2.34e-03 2.41e-05]
 n=8 a=0.05: max growth so far 13.1782, polynomial value 13.1749, ratio 1.000, bound 30n^2 e^{6 sqrt(2a) n}=7.51e+09, spread*len=1.27, gaps [0.32 0.11 0.55 0.01 0.11 0.13 0.05]
 n=10 a=0.02: max growth so far 7.0220, polynomial value 6.6967, ratio 1.049, bound 30n^2 e^{6 sqrt(2a) n}=4.88e+08, spread*len=0.148, gaps [0.03 0.   0.02 0.01 0.01 0.   0.   0.05 0.02]
+n=6 a=0.05: max growth so far 5.1971, polynomial value 5.2169, ratio 0.996, bound 30n^2 e^{6 sqrt(2a) n}=9.5e+07, spread*len=2.4, gaps [1.96e+00 9.87e-07 5.29e-02 3.88e-01 1.75e-05]
