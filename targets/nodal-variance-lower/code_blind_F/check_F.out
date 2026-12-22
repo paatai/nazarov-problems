@@ -1,8 +1,8 @@
-D,|J|,|U|,lambda,common = (400, 40, 200, 20, 0) {'minB': np.float64(-0.0), 'maxB': np.float64(0.2375), 'HS2_over_J': np.float64(0.0424), 'lam_trBAB_over_J': np.float64(0.0056), 'mean_Bvv': np.float64(0.1684), 'mean_lower_bound': np.float64(0.0657), 'mean_e': np.float64(1.922)}
-D,|J|,|U|,lambda,common = (400, 40, 200, 20, 0.3) {'minB': np.float64(-0.0), 'maxB': np.float64(0.0384), 'HS2_over_J': np.float64(0.0006), 'lam_trBAB_over_J': np.float64(0.0), 'mean_Bvv': np.float64(0.0244), 'mean_lower_bound': np.float64(0.0007), 'mean_e': np.float64(37.069)}
-D,|J|,|U|,lambda,common = (120, 40, 200, 50, 0) {'minB': np.float64(-0.0), 'maxB': np.float64(0.1224), 'HS2_over_J': np.float64(0.0025), 'lam_trBAB_over_J': np.float64(0.0034), 'mean_Bvv': np.float64(0.0286), 'mean_lower_bound': np.float64(0.0034), 'mean_e': np.float64(15.459)}
-D,|J|,|U|,lambda,common = (60, 50, 100, 5, 0.1) {'minB': np.float64(-0.0), 'maxB': np.float64(0.1959), 'HS2_over_J': np.float64(0.0087), 'lam_trBAB_over_J': np.float64(0.0053), 'mean_Bvv': np.float64(0.0811), 'mean_lower_bound': np.float64(0.014), 'mean_e': np.float64(6.915)}
+D,|J|,|U|,lambda,common = (400, 40, 200, 20, 0) {'minB': -0.0, 'maxB': 0.2375, 'HS2_over_J': 0.0424, 'lam_trBAB_over_J': 0.0056, 'mean_Bvv': 0.1684, 'mean_lower_bound': 0.0657, 'mean_e': 1.922}
+D,|J|,|U|,lambda,common = (400, 40, 200, 20, 0.3) {'minB': -0.0, 'maxB': 0.0384, 'HS2_over_J': 0.0006, 'lam_trBAB_over_J': 0.0, 'mean_Bvv': 0.0244, 'mean_lower_bound': 0.0007, 'mean_e': 37.069}
+D,|J|,|U|,lambda,common = (120, 40, 200, 50, 0) {'minB': -0.0, 'maxB': 0.1224, 'HS2_over_J': 0.0025, 'lam_trBAB_over_J': 0.0034, 'mean_Bvv': 0.0286, 'mean_lower_bound': 0.0034, 'mean_e': 15.459}
+D,|J|,|U|,lambda,common = (60, 50, 100, 5, 0.1) {'minB': -0.0, 'maxB': 0.1959, 'HS2_over_J': 0.0087, 'lam_trBAB_over_J': 0.0053, 'mean_Bvv': 0.0811, 'mean_lower_bound': 0.014, 'mean_e': 6.915}
 alpha=0.2: derivative of the crossing probability 0.2074, leading term theta*phi(theta) = 0.2259
 alpha=0.1: derivative of the crossing probability 0.2179, leading term theta*phi(theta) = 0.2259
 alpha=0.05: derivative of the crossing probability 0.2222, leading term theta*phi(theta) = 0.2259
-fraction of [-M0,M0]^2 in E: 0.264 ; lattice frequencies in E: 27889
+fraction of [-M0,M0]^2 in E: 0.272 ; lattice frequencies in E: 7225

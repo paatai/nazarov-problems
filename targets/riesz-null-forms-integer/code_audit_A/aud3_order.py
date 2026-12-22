@@ -83,5 +83,14 @@ def bhat(l,tau,j,d,N=1500):
     for k in range(0,60):
         n=l+2*k; A=np.log(2)+d/2*np.log(np.pi)+gammaln(n+1)-gammaln(k+1)-gammaln(l+k+d/2); S+=np.exp(A)*m_n(n,tau,j,N)[0]
     return S
+def test_new_pairs():
+    print('--- (c) multipliers of I_jB\' for new pairs (s,d), from Remark 3.6 and (2.8); minimum over l=0..4, tau=0.1,0.3,1,3,8 of bhat_l/tau^2; and the sign of b_0(0.1) for the kernel of [I]')
+    from mpmath import gamma as G, mpc
+    for s,d in ((6.0,12),(6.5,13),(7.5,15),(12.5,16),(12.5,40),(9.3,31),(3.7,60),(11.99,25)):
+        v=[bhat(l,ta,13-s,d,1200)/ta**2 for l in range(5) for ta in (.1,.3,1.,3.,8.)]
+        k=G((s+.1j)/2)*G((-1-.1j)/2)/(G((d-s-.1j)/2)*G((d+1+.1j)/2)); print(f'  (s,d)=({s},{d}): min {min(v):.3e} > 0: {min(v)>0};  kernel of [I]: b_0(0.1) {"negative" if k.imag<0 else "positive"}',flush=True)
 if __name__=='__main__':
-    t=time.time(); test_vertex(); test_series(); print(f'[{time.time()-t:.0f}s]')
+    t=time.time()
+    if len(sys.argv)>1: test_new_pairs()
+    else: test_vertex(); test_series()
+    print(f'[{time.time()-t:.0f}s]')

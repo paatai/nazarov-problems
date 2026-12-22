@@ -90,12 +90,15 @@ def bhat_direct(beta,H,d,ls,taus):
         bt=(B*(Pl*np.sin(h)**(d-2)*wh)[None,:]).sum(1)*S
         for ta in taus: out[(l,ta)]=2*float((bt*np.cos(ta*t)*wt).sum())
     return out
-def test_multipliers():
+def test_multipliers(cases=None):
     print('--- Lemmas 2.3, 2.4: direct quadrature of the kernel against (2.9); largest relative difference over l=0,1,2,3,5, tau=0.4,1.5,5')
-    for key,d in (((13,None),15),((13,None),17),((13,None),30),((15,56),56),((21,53),53),((27,53),53),((37,53),53),((43,57),57),((49,57),57)):
+    for key,d in cases or (((13,None),15),((13,None),17),((13,None),30),((15,56),56),((21,53),53),((27,53),53),((37,53),53),((43,57),57),((49,57),57)):
         beta,K=FORMS[key];H=(key[0]+1)//2; ls=(0,1,2,3,5);ts=(0.4,1.5,5.0); D=bhat_direct(beta,H,d,ls,ts); w=0;mn=1e99;sc=0
         for k,v in D.items():
             F=float(bhat_formula(beta,H,d,*k)); w=max(w,abs(v-F)/abs(F)); mn=min(mn,F); 
         print(f'  s={key[0]} d={d}: {w:.1e}; all positive: {mn>0}; examples (l,tau): (0,0.4) {D[(0,0.4)]:.6e} / {float(bhat_formula(beta,H,d,0,0.4)):.6e}; (3,5) {D[(3,5.0)]:.6e} / {float(bhat_formula(beta,H,d,3,5.0)):.6e}',flush=True)
 if __name__=='__main__':
-    t=time.time(); test_bounds(); test_multipliers(); print(f'[{time.time()-t:.0f}s]')
+    t=time.time()
+    if len(sys.argv)>1: test_multipliers([((int(a.split(',')[0]),int(a.split(',')[1])),int(a.split(',')[1])) for a in sys.argv[1:]])
+    else: test_bounds(); test_multipliers()
+    print(f'[{time.time()-t:.0f}s]')

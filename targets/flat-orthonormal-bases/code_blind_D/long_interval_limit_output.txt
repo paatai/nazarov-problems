@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Output of long_interval_limit.py (floating point)
+T=6N: heuristic limit of S: 1.22
+T=8N: heuristic limit of S: 1.37
+T=12N: heuristic limit of S: 1.37
+T=24N: heuristic limit of S: 1.37
+N= 20   T=6N: S = 0.817   T=24N: S = 0.838
+N= 40   T=6N: S = 0.925   T=24N: S = 0.967
+N= 80   T=6N: S = 1.011   T=24N: S = 1.070
+N=160   T=6N: S = 1.059   T=24N: S = 1.144
+N=320   T=6N: S = 1.099   T=24N: S = 1.213

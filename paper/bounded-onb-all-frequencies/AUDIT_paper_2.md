@@ -132,3 +132,37 @@ Each diff applies after `fixes.diff`, in any order and in any combination (all c
 - `code_audit2/optional_B.diff`: 5eacaea8796902dcbc50e670771054b7
 - `code_audit2/optional_C.diff`: c292360bae4b9f0f1a184f3375e06bfd
 - `code_audit2/checks.py`: 1fc2f3dcd469d3093b2040d981d72101
+
+## 9. Cross-check of the optional additions of paper audit 1 (02:14–02:21 PT, 22 December 2026)
+
+Order of the coordinator. Files read: `AUDIT_paper_1.md` (md5 143996844e44aa348addcb55dc776f57), `code_audit1/optional_1.diff` (48906ee1216c91c624636e692f9da24b), `code_audit1/optional_2.diff` (0114d38c6d11c3380996f06b926ca074). I derived every step again. I had found the same statements independently (`optional_A`, `optional_B`, `optional_C`), partly with other proofs. The two diffs apply to the audited text after `code_audit1/fixes.diff`, alone and together in both orders, and compile without warnings (18, 18 and 20 pages).
+
+| Statement | Verdict |
+|---|---|
+| `optional_1`: Theorem 4(a) with C(k+log K)^{1/2} | **VALID**, no change needed |
+| `optional_1`: Lemma `lem:endpoint` (Nikolskii inequality up to c/n² beyond the end points of 3I) | **VALID** |
+| `optional_1`: Lemma `lem:biggap` (cross terms ≤ CN²(1/g + e^{−g/N³})) | **VALID** |
+| `optional_1`: Theorem 4(b) with C(1+log⁺min{diam Ξ/N, N})^{1/2} | **VALID**, no change needed |
+| `optional_2`: Remark 2.7, sharpness for all B ≥ 1 and N ≥ 1+log B | **VALID** |
+| `optional_2`: new remark on subspaces of 𝔽ⁿ, with the negative answer to the question of 2014 | **VALID**; not new, see below |
+| `optional_2`: Proposition `prop:spaces` (norming set with a Bessel inequality ⇒ bounded orthonormal basis) | **VALID** |
+| `optional_2`: Proposition `prop:sections` (holomorphic sections; contains the conjecture of Shiffman) | **VALID** |
+
+**Theorem 4(a).** Lemma 5.2 allows every ℓ ≥ diam Λ_l, so T = (K+41)N may be used for all l, with one ρ and one net 𝒩; n_l ≤ N ≤ T and diam Λ_l ≤ (K+40)N ≤ T. Norm of a functional: |Φ|² ≤ C_4(Σn_l)(Σ‖v_(l)‖²) ≤ C_5N‖v‖². Bessel sum: the mean over ω of |Σω_lc_l|² is Σ|c_l|², because E ω_lω̄_l′ = 0; so the sum is ≤ 4^{k″}C_4T·C‖v‖² ≤ C4^kKN‖v‖², and B = C4^kK, 1+log B ≤ C(k+log K). The number q_0 enters no constant. Norming: a value c can be turned by some ω ∈ {1,i,−1,−i} into the sector |arg| ≤ π/4, hence s_{p,q} ≤ √2 max_ω|Φ|; the tail Σ_{q>q_0}4^{−q}C_Ξ ≤ 1/2 is absorbed; result 4√2.
+
+**Lemma `lem:endpoint`.** W = e^{σy}H(Λ) ⊂ L²(−∞,0) is invariant under D = d/dy, the eigenvalues are σ+iλ with the multiplicities of λ, and Σ_j|g_j(0)|² = 2Re tr D = 2nσ for every orthonormal basis; so |g(0)|² ≤ 2nσ‖g‖². With σ = C′n: the part in 3I gives 2C′n²‖f‖², the part in (2, 2+c_1n^{−2}] gives 2C′c_1S² = S²/8, and the part x−s < −1 has s ≥ 3/2 and gives at most 2C′n²S²∫_{3/2}^∞e^{−C′ns}ds = 2ne^{−3C′n/2}S² ≤ 2e^{−3}S² < S²/8. So S² ≤ (8/3)C′n²‖f‖². (My `optional_A` has the same inequality on a half-line with explicit rational functions; the trace is shorter.)
+
+**Lemma `lem:biggap`.** On ℝ, v·ū = e^{−igx}G_1G_2; the exponents in G_1 and G_2 are ≤ 0, so both are bounded, up to polynomials, in the lower half-plane, where |e^{−igz}| = e^{−gs}. The Poisson majorant at x−is, −1 ≤ x ≤ 2, s ≤ N^{−3}: log M from |t−x| ≤ c_1N^{−2}, and at most log M + CsN·N² from the rest. Contour: two vertical segments ≤ 1/g each, the horizontal one ≤ 3e^{−g/N³}. The bound N²/g is better by a factor N than my Lemma 7.1; numerically the norm of the cross terms is between 0.09 and 0.41 times N²/g.
+
+**Theorem 4(b).** Parts between gaps ≥ R = C_8N⁶ have diameter ≤ R·#Λ_i; the cross terms are ≤ C_7N²(R^{−1}+e^{−R/N³}) ≤ N^{−4}/2; ‖Γ−Id‖ ≤ N^{−3}/2; |(1+t)^{−1/2}−1| ≤ |t| for |t| ≤ 1/2; so the entries of Γ^{−1/2} differ from δ_ij by at most N^{−3}/2, and the bounds on I at most double.
+
+**Remark 2.7.** N_0 ≤ log_5B ≤ N, M = ⌊N/N_0⌋ ≥ N/(2N_0), trace MN_0 ≥ N/2, one projection of norm ≥ (2M)^{−1/2}, a net vector with the factor 7/8. The case B < 5 (an orthonormal basis as family) is right.
+
+**Remark on subspaces.** γ^{−1/2}a_k and B = 1/γ satisfy the hypotheses of Theorem 3(b). Counterexample: the completed family has Σb_k⊗b_k = M·Id, γ = 1/M, max_k|w(k)|² ≥ (7/8)²γ for every unit vector w ∈ W, so the sum is ≥ (49/64)Nγ. *Credit:* the same counterexample, a fine net on the sphere, is on a public web page about this question (reviewed 5 December 2026; found in my search at 01:20 PT). The remark claims no novelty; it should stay so.
+
+**Proposition `prop:sections`.** The linear part of φ is the real part of a holomorphic polynomial, so the frame exists, with constants uniform by compactness. |f| ≤ CS for |z| ≤ rk^{−1/2}; Cauchy's estimates for |z| ≤ (r/2)k^{−1/2}; |e^{−kφ/2}−1| ≤ Cδ². A point q with d(p,q) < r/C lies in the chart, because a path that leaves {|z| < r} meets {|z| = r}. The net gives S ≤ 2max_Y|s|, and disjoint balls give Σ_Y|s(y)|² ≤ Ck^m‖s‖² ≤ (C/c_L)·dim H⁰·‖s‖². The metric of L need not be positive; only the lower bound for the dimension is used. This is more general than my `optional_B`. My searches (01:20–01:55 PT) found no proof of Shiffman's conjecture outside projective space; I agree that a separate literature check is advisable before it is claimed.
+
+**Which text to use.** `optional_1` or `optional_A`, not both; the same for `optional_2` and `optional_B`, `optional_C`. For (b) and for the sections I recommend the versions of audit 1. If the decision is to include the theorem on L²(3I) with an absolute constant (STATUS.md, "Theorem U"), then `optional_1` and `optional_A` are superseded and should be dropped.
+
+**Revision 1** (`main.tex` md5 549b102c60c9370409dd01cd7f608efa) was compared word by word with the audited text: F1–F9 are applied (F6 in the wording of audit 1, which is correct), the other changes are those of audit 1, and nothing else changed. **Confirmed.**
+

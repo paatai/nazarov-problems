@@ -128,3 +128,15 @@ $C(1+\log(1+\log N))^4$. One can take $w_N(x)=\exp(-2e^{-2A}\cosh(2A(x-\frac12))
 Still open: a constant independent of $N$ in the weighted form. (For a general inner product between
 $C^{-1}\|\cdot\|^2_{L^2(I)}$ and $C\|\cdot\|^2_{L^2(3I)}$ there is no loss.)
 ```
+
+## 11. Errata after the audit (22 December 2026, 02:20 PT; wording and credits; no statement and no proof is changed)
+
+The hostile audit (`audit_hostile_A3.md`) and the blind reconstruction (`blind_reconstruction_C.md`, Section 2, own complete proof) found Theorem 9 correct as stated. It is superseded by Theorem U of `blind_reconstruction_C.md`, Section 1: the weight $\mathbf 1_{3I}$ works for all frequency sets with an absolute constant.
+
+**F1 ("Status", §7, §10).** The source does not mention weights; it asks for "a perturbation of the inner product of $H$". So the weighted form is a refinement made in this project, not the main formulation of the question. The text of §10 is not used on the sheet.
+
+**F2 (§8, credits).** The credits of Theorem 1 of part A and of Theorem 6 of part A2 (errata sections of the two files) belong to Theorem 9 too. For weights with double exponential decay that are analytic in a strip see H. Takahasi, M. Mori, *Double exponential formulas for numerical integration*, Publ. Res. Inst. Math. Sci. 9 (1974), 721–741.
+
+**F3 (exponent).** With $C_1(B)=C(1+\log B)^{1/2}$ from `blind_reconstruction_A.md` the exponent $4$ in Theorem 9 can be replaced by $\frac12$.
+
+**§6, last remark.** The question of a bound independent of $N$ is answered by Theorem U. As expected there, the proof uses the theorem of Carleson and Hunt; but it does not use groups of frequencies.

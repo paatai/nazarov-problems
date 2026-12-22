@@ -1,0 +1,8 @@
+n=80 samples 3600 grid 1006x2016 step 0.250 |sum p_m^2-1|<4.8e-14
+ E h_n=8.66 +- 84   E h_n^2/n^2=4012.43 +- 202.40   (576 log n=2524.05)
+ rho=5.5  EN/(4 pi n^2)=0.000906 +- 2.9e-06  VarN/n^2=0.02977  Cov(N,h)/n^2=  -2.6555 +- 0.2504  slope Cov/Var h=-0.000662 +- 0.000062  corr=-0.2429  (VarN-slope^2 Var h)/n^2=0.02802
+ rho=6    EN/(4 pi n^2)=0.002133 +- 4.7e-06  VarN/n^2=0.08135  Cov(N,h)/n^2=  -5.6210 +- 0.5665  slope Cov/Var h=-0.001401 +- 0.000141  corr=-0.3111  (VarN-slope^2 Var h)/n^2=0.07347
+ rho=7    EN/(4 pi n^2)=0.003085 +- 5.8e-06  VarN/n^2=0.12090  Cov(N,h)/n^2=  -7.4993 +- 0.4649  slope Cov/Var h=-0.001869 +- 0.000116  corr=-0.3405  (VarN-slope^2 Var h)/n^2=0.10688
+ rho=8    EN/(4 pi n^2)=0.003208 +- 5.9e-06  VarN/n^2=0.12526  Cov(N,h)/n^2=  -7.7206 +- 0.4521  slope Cov/Var h=-0.001924 +- 0.000113  corr=-0.3444  (VarN-slope^2 Var h)/n^2=0.11041
+ rho=10   EN/(4 pi n^2)=0.003229 +- 5.9e-06  VarN/n^2=0.12520  Cov(N,h)/n^2=  -7.6768 +- 0.4540  slope Cov/Var h=-0.001913 +- 0.000113  corr=-0.3425  (VarN-slope^2 Var h)/n^2=0.11051
+ rho=12   EN/(4 pi n^2)=0.003483 +- 5.9e-06  VarN/n^2=0.12650  Cov(N,h)/n^2=  -7.7076 +- 0.4900  slope Cov/Var h=-0.001921 +- 0.000122  corr=-0.3421  (VarN-slope^2 Var h)/n^2=0.11169

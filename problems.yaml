@@ -4735,7 +4735,7 @@ problems:
   year: 2003
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for weights A ≥ 0 whose zeros in [−2, 2] are at most double, the sum rule functional Λ_A(J) is finite if and only if the quadratic condition ⟨A(J_0)dj, dj⟩ < ∞ holds together with dj ∈ ℓ⁴. If A has an interior zero of multiplicity at least 4 (apart from one exceptional configuration of zeros), then no condition of this form is a characterization: the quadratic condition is not necessary, and together with dj ∈ ℓ^r, r > 4, it is not sufficient. For every A, if dj ∈ ℓ⁴, the functional is finite if and only if the quadratic condition holds. For zeros of every multiplicity there are exact conditions in two classes of slowly varying coefficients. If the first differences of p_n and q_n are in ℓ², then Λ_A(J) < ∞ if and only if 2(p_n − 1) + q_n ∈ ℓ^(μ₊ + 2) and 2(p_n − 1) − q_n ∈ ℓ^(μ₋ + 2), where μ₊ and μ₋ are the multiplicities of 2 and −2 as zeros of A; for A = (4 − x²)^(2k) this means dj ∈ ℓ^(2k+2), where the sufficiency is due to Kupin (2003, 2005). If the coefficients are of bounded variation modulo a period N, the condition is a sum over the gaps and the band edges of the local N-periodic matrices. If A vanishes at all points 2cos(πl/N), 0 ≤ l ≤ N, with multiplicities that are not all equal, for example A = x⁴(4 − x²)², then for no r is the quadratic condition together with dj ∈ ℓ^r a characterization. For A = x⁴, q = 0 and spectrum [−2, 2] the quadratic condition and dj ∈ ℓ⁶ suffice (a corollary of a theorem of Breuer, Simon and Zeitouni). On the circle Simon''s conjecture is true when all multiplicities are 1. Known before: A = U_l² (Theorem 6.4 of the source) and A = (4 − x²)² (Kupin 2004). New as far as we can tell. Open: a characterization for general J when A has a zero of multiplicity at least 4 in [−2, 2]'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for weights A ≥ 0 whose zeros in [−2, 2] are at most double, the sum rule functional Λ_A(J) is finite if and only if the quadratic condition ⟨A(J_0)dj, dj⟩ < ∞ holds together with dj ∈ ℓ⁴. If A has an interior zero of multiplicity at least 4 (apart from one exceptional configuration of zeros), then no condition of this form is a characterization: the quadratic condition is not necessary, and together with dj ∈ ℓ^r, r > 4, it is not sufficient. If 0 is the only zero of A in [−2, 2] and has multiplicity 4, for example A = x⁴, there is an exact condition for all J: Λ_A(J) < ∞ if and only if p_n − 1 ∈ ℓ⁶, q_n ∈ ℓ⁶, q_{n−1} + 2q_n + q_{n+1} ∈ ℓ² and p_n + 2p_{n+1} + p_{n+2} − 4 + q_n²/2 ∈ ℓ²; so the quadratic condition needs a quadratic correction. For every A, if dj ∈ ℓ⁴, the functional is finite if and only if the quadratic condition holds. For zeros of every multiplicity there are exact conditions in two classes of slowly varying coefficients. If the first differences of p_n and q_n are in ℓ², then Λ_A(J) < ∞ if and only if 2(p_n − 1) + q_n ∈ ℓ^(μ₊ + 2) and 2(p_n − 1) − q_n ∈ ℓ^(μ₋ + 2), where μ₊ and μ₋ are the multiplicities of 2 and −2 as zeros of A; for A = (4 − x²)^(2k) this means dj ∈ ℓ^(2k+2), where the sufficiency is due to Kupin (2003, 2005). If the coefficients are of bounded variation modulo a period N, the condition is a sum over the gaps and the band edges of the local N-periodic matrices. If A vanishes at all points 2cos(πl/N), 0 ≤ l ≤ N, with multiplicities that are not all equal, for example A = x⁴(4 − x²)², then for no r is the quadratic condition together with dj ∈ ℓ^r a characterization. On the circle Simon''s conjecture is true when all multiplicities are 1, and Lukic''s modified conjecture is true for two opposite critical points with multiplicities 2 and 1, for complex Verblunsky coefficients (sufficiency for real coefficients: Breuer, Simon and Zeitouni 2018). Known before: A = U_l² (Theorem 6.4 of the source) and A = (4 − x²)² (Kupin 2004). New as far as we can tell. Open: a characterization for general J for all other A with a zero of multiplicity at least 4 in [−2, 2]'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
   - label: the source itself — A = U_l² (Chebyshev weights)
@@ -4744,9 +4744,9 @@ problems:
   - label: S. Kupin, Proc. Amer. Math. Soc. 132 (2004) — A = (4 − x²)²
     url: https://doi.org/10.1090/S0002-9939-03-07244-7
     locator: Thm 0.1
-  - label: M. Lukic, Constr. Approx. 38 (2013) — disproves Simon's OPUC conjecture, which the question imitates
+  - label: M. Lukic, Constr. Approx. 38 (2013) — disproves Simon's OPUC conjecture, which the question imitates, and proposes a modified one
     url: https://doi.org/10.1007/s00365-013-9197-z
-    locator: Thm 1.3, Cor. 1.4
+    locator: Thm 1.3, Cor. 1.4, Conj. 1.2
   - label: A. Laptev, S. Naboko, O. Safronov, Comm. Math. Phys. 241 (2003) — characterization for A = x², and for A = U_l² if dj ∈ ℓ³
     url: https://doi.org/10.1007/s00220-003-0924-3
     locator: Thm 1.2, Thm 1.1
@@ -4756,26 +4756,30 @@ problems:
   - label: M. Lukic, Constr. Approx. 44 (2016) — on the circle, one critical point of any order, if the differences of the coefficients are in ℓ²
     url: https://doi.org/10.1007/s00365-015-9320-4
     locator: Thm 1.1
-  - label: J. Breuer, B. Simon, O. Zeitouni, Duke Math. J. 167 (2018) — on the circle, one half of the case of multiplicities 2, 1 for real coefficients
+  - label: J. Breuer, B. Simon, O. Zeitouni, Duke Math. J. 167 (2018) — on the circle, sufficiency for multiplicities 2, 1 and real coefficients
     url: https://doi.org/10.1215/00127094-2018-0027
     locator: Thm 9.1
+  - label: J. Yan, arXiv 2026 — Lukic's modified conjecture is false for multiplicities (3, 3) (preprint)
+    url: https://arxiv.org/abs/2607.26419
+    locator: Thm 1.1
   target: jacobi-simon-counterpart-2
   progress: partial
   result: partial
-  short_title: 'A Jacobi counterpart of Simon''s higher-order Szegő conjecture: complete for weights with at most double zeros; for zeros of higher order, exact conditions if the coefficients vary slowly'
+  short_title: 'A Jacobi counterpart of Simon''s higher-order Szegő conjecture: complete for weights with double zeros only, or with one zero, of order 4, at 0; else exact conditions for slowly varying coefficients'
   keywords:
   - Jacobi matrices
   - sum rules
   - higher-order Szegő theorem
   - Simon's conjecture
+  - Lukic's conjecture
   - Killip–Simon theorem
+  - discrete Schrödinger operators
   - periodic Jacobi matrices
-  - density of states
   - Lyapunov exponent
-  - orthogonal polynomials
-  - spectral measures
-  recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '2348306b'
+  - orthogonal polynomials on the unit circle
+  - Verblunsky coefficients
+  - CMV matrices
+  recorded: '2026-12-22 02:20 PT'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -7132,7 +7136,7 @@ problems:
   year: ''
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n implies dimension n−1; in the plane c ln² N holds whenever W has a fat extreme point in a lattice direction, or one clean corner or convex cap anywhere (by localization) — e.g. sets star-shaped with respect to a disc, Lipschitz domains, the square with four exponentially thin cusps, and all sets bounded by finitely many regular C² arcs (polygons and curved boundaries were known); a multiscale perturbation theorem shows that corners survive sparse protrusions, and quasi-periodic protrusions with a concave profile are harmless; third round: the paper''s missing lemma ML-B has a negative answer (the diamond and all doubly Lipschitz sets, and random halos), and the lattice statement holds uniformly for unions of boundedly many convex sets and, with an absolute constant, for rectilinear sets with boundedly many cuts (new in this uniformity); December 2026: for every Lipschitz function F: ℝ² → [0,1] with compact support that equals 1 on a disc, and every θ ∈ ℝ² with dist(lθ, ℤ²) ≥ c₀l^(−s) for all integers l ≥ 1, the sets {k ∈ ℤ² : {k·θ} < F(k/N)} (where {x} is the fractional part of x) have Lebesgue constant at least c ln² N for large N, and c depends only on s; so quasi-periodic protrusions with a Lipschitz profile, concave or not, are harmless too (new as far as we can tell); open: the conjecture itself, already in the plane, for example the planar lattice statement for protrusions of positive density near every corner at almost all scales that are not quasi-periodic in this sense'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n implies dimension n−1; in the plane c ln² N holds whenever W has a fat extreme point in a lattice direction, or one clean corner or convex cap anywhere (by localization) — e.g. sets star-shaped with respect to a disc, Lipschitz domains, the square with four exponentially thin cusps, and all sets bounded by finitely many regular C² arcs (polygons and curved boundaries were known); a multiscale perturbation theorem shows that corners survive sparse protrusions, and quasi-periodic protrusions with a concave profile are harmless; third round: the paper''s missing lemma ML-B has a negative answer (the diamond and all doubly Lipschitz sets, and random halos), and the lattice statement holds uniformly for unions of boundedly many convex sets and, with an absolute constant, for rectilinear sets with boundedly many cuts (new in this uniformity); December 2026: for every Lipschitz function F: ℝ² → [0,1] with compact support that equals 1 on a disc, and every θ ∈ ℝ² with dist(lθ, ℤ²) ≥ c₀l^(−s) for all integers l ≥ 1, the sets {k ∈ ℤ² : {k·θ} < F(k/N)} (where {x} is the fractional part of x) have Lebesgue constant at least c ln² N for large N, and c depends only on s; so quasi-periodic protrusions with a Lipschitz profile, concave or not, are harmless too (new as far as we can tell); also December 2026, in every dimension n: for every Hölder continuous function F ≥ 0 on ℝⁿ with compact support and almost every level u between 0 and max F, the set W = {F > u} satisfies the conjecture with the full order, L_N(W) ≥ c lnⁿ N for all large N, where c depends only on n and the Hölder exponent, also for all translates of NW; for example almost every neighbourhood {x : dist(x, E) < t} of any nonempty bounded set E (new as far as we can tell; the smallest admissible N depends on u, so no given set is settled); open: the conjecture itself, for given sets, already for bounded open sets in the plane, for example the planar lattice statement for protrusions of positive density near every corner at almost all scales that are not quasi-periodic in this sense'
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
   - label: A. E. Alsalem, arXiv preprint (2026, unrefereed; automated assistance disclosed by the author) — an inverse theorem for Littlewood’s problem; if it is correct, the Lebesgue constants grow faster than ln N for every bounded set in ℝⁿ, n ≥ 2, that contains a ball
@@ -7151,8 +7155,8 @@ problems:
   - McGehee–Pigno–Smith inequality
   - non-convex domains
   - quasi-periodic sets
-  recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  - superlevel sets of Hölder functions
+  recorded: '2026-12-22 02:20 PT'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)

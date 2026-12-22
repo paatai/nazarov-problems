@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+Target nodal-concentration-exponent (N087). Main proof complete and re-read by the constructor: 02:17 PT, Tuesday 22 December 2026.
+1. Theorem 1: P{|N(f_n)/n^2 - a| > eps} <= 2 exp(-c eps n / log^{5/2}(1/eps)) for n >= n_0(eps).
+2. Theorem 2: P{N(f_n)/n^2 < a - eps} >= exp(-C eps n) for n >= n_0(eps).
+3. Corollary 3: the optimal exponent of the sheet N087 is p_* = 1. (Open: whether c(eps) = c eps is admissible.)
+4. Theorem 4 (tool): H(Q|P) <= eta(2n+1) implies |E_Q N - E_P N| <= C eta log^{5/2}(1/eta) n^2 for n >= n_1(eta).
+Uses targets/nodal-variance-cubic/constructor_A.md (Lemmas 3.2, 4.2-4.4, Corollaries 3.3, 4.5, total length); not independent of that file.
+md5 constructor_A.md:      48223b161b2221c7a4430d0bf5717ac1
+md5 blind_statements_A.md: 106b948dd366440c957967209cd9dba5
+md5 blind_hints_A.md:      e7d18ec69268581ac41d2e4a374ef888

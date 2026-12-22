@@ -23,3 +23,15 @@ i*sigma, multiplicity 40, T=1, sigma=1000      N= 40  S: min 0.965 mean 0.968 ma
 5 clusters of multiplicity 8, spacing 10       N= 40  S: min 0.436 mean 0.502 max 0.552   largest single 0.67   chain basis 0.59 
 5 clusters of multiplicity 8, spacing 40       N= 40  S: min 0.452 mean 0.483 max 0.508   largest single 0.63   chain basis 0.70 
 5 clusters of multiplicity 8, spacing 200      N= 40  S: min 0.371 mean 0.466 max 0.535   largest single 0.61   chain basis 0.52 
+60 equally spaced real, spacing*T/2pi=0.02     N= 60  S: min 0.455 mean 0.527 max 0.580   largest single 0.67   chain basis 0.60 
+60 equally spaced real, spacing*T/2pi=0.3      N= 60  S: min 0.454 mean 0.521 max 0.569   largest single 0.66   chain basis 0.59 
+60 equally spaced real, spacing*T/2pi=0.7      N= 60  S: min 0.458 mean 0.494 max 0.522   largest single 0.63   chain basis 0.54 
+60 equally spaced real, spacing*T/2pi=0.95     N= 60  S: min 0.483 mean 0.491 max 0.499   largest single 0.60   chain basis 0.50 
+60 equally spaced real, spacing*T/2pi=1        N= 60  S: min 0.499 mean 0.500 max 0.501   largest single 0.50   chain basis 0.50 
+60 equally spaced real, spacing*T/2pi=1.05     N= 60  S: min 0.525 mean 0.525 max 0.525   largest single 0.61   chain basis 0.52 
+60 equally spaced real, spacing*T/2pi=1.5      N= 60  S: min 0.747 mean 0.758 max 0.767   largest single 0.80   chain basis 0.75 
+60 equally spaced real, spacing*T/2pi=5        N= 60  S: min 0.500 mean 0.503 max 0.511   largest single 0.50   chain basis 0.50 
+random, |Re|<100, |Im|<10, T=1                 N= 40  S: min 0.496 mean 0.500 max 0.506   largest single 0.62   chain basis 1.12 
+random, |Re|<100, |Im|<100, T=1                N= 40  S: min 0.677 mean 0.695 max 0.714   largest single 1.14   chain basis 1.61 
+random, |Re|<100, |Im|<1000, T=1               N= 40  S: min 0.813 mean 0.818 max 0.825   largest single 1.22   chain basis 0.87 
+lacunary i*2^j, j=0..19, T=1                   N= 20  S: min 0.544 mean 0.567 max 0.593   largest single 0.67   chain basis 0.40 
