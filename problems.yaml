@@ -7710,7 +7710,7 @@ problems:
   - Peierls argument
   - finite clusters
   recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '731647a8'
+  recorded_commit: '60b4ee3e'
 - id: N211
   slug: countable-value-sets-and-unbounded-weights
   title: Countable value sets and unbounded weights

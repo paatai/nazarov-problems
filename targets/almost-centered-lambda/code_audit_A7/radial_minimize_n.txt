@@ -12,3 +12,4 @@ n=5 lambda= 0.200: |x|^(2-n): J/lambda=7.62;  min J/lambda=3.720 (grow, a=3, per
 n=5 lambda= 0.100: |x|^(2-n): J/lambda=6.17;  min J/lambda=3.571 (grow, a=3, period 24); all: grow3:3.571 grow10:3.580 flat0:3.700 bumps8:3.956; growth from max/e to max over 0.005/lambda; 5 s
 n=5 lambda= 0.050: |x|^(2-n): J/lambda=5.53;  min J/lambda=3.609 (grow, a=10, period 19); all: grow3:3.633 grow10:3.609 grow30:3.811 flat0:3.655 bumps8:4.171 updown20:3.706; growth from max/e to max over 0.023/lambda; 8 s
 n=5 lambda= 0.020: |x|^(2-n): J/lambda=5.19;  min J/lambda=3.808 (grow, a=3, period 70); all: grow3:3.808 grow10:3.824 grow30:4.071 flat0:3.880 bumps8:4.237 updown20:4.070; growth from max/e to max over 0.134/lambda; 10 s
+n=5 lambda= 0.010: |x|^(2-n): J/lambda=5.09;  min J/lambda=3.875 (grow, a=3, period 120); all: grow3:3.875 grow10:3.909 grow30:4.322 flat0:4.222 bumps8:4.263 updown20:4.039; growth from max/e to max over 0.155/lambda; 24 s
