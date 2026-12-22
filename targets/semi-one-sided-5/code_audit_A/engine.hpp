@@ -41,9 +41,10 @@ static R Psi(int n, R s){ // Psi_n(s): t with D2(n,t) = s, then (sum E)^2
 // objective and gradient; variables: u_j (masses M e^{u_j}/sum), th_j
 struct Prob { R B=1; int mode; R M; std::vector<int> K; R logD; Eng e;
   Prob(int md, R M_, const std::vector<int>&K_):mode(md),M(M_),K(K_){ logD = .5L*logl(D2(K.size(),M)); }
-  void split(const std::vector<R>&x, std::vector<R>&th, std::vector<R>&ms){ int J=x.size()/2; th.resize(J); ms.resize(J); if(mode>=3){ for(int j=0;j<J;j++){ ms[j]=expl(x[j]); th[j]=x[J+j]; } return; } R mx=-1e300L; for(int j=0;j<J;j++) mx=std::max(mx,x[j]); R s=0; for(int j=0;j<J;j++){ ms[j]=expl(x[j]-mx); s+=ms[j]; th[j]=x[J+j]; } for(int j=0;j<J;j++) ms[j]*=M/s; }
+  void split(const std::vector<R>&x, std::vector<R>&th, std::vector<R>&ms){ int J=x.size()/2; th.resize(J); ms.resize(J); if(mode==3||mode==4){ for(int j=0;j<J;j++){ ms[j]=expl(x[j]); th[j]=x[J+j]; } return; } R mx=-1e300L; for(int j=0;j<J;j++) mx=std::max(mx,x[j]); R s=0; for(int j=0;j<J;j++){ ms[j]=expl(x[j]-mx); s+=ms[j]; th[j]=x[J+j]; } for(int j=0;j<J;j++) ms[j]*=M/s; }
   R val(const std::vector<R>&x){ std::vector<R> th,ms; split(x,th,ms); e.solve(th,ms,K); if(mode==0) return .5L*logl(e.cost2)-logD;
     if(mode==3){ R s=0; for(R w:ms) s+=w; return invD(K.size(),e.cost2)-s; } // mode 3: W = t - mu(T), D(t,n) = cost; Conjecture X says W <= 0
+    if(mode==5){ int k=K.back(); R n2=0,s=0; for(int i=0;i<k;i++) n2+=nrm(e.del[i]); for(size_t j=0;j<th.size();j++){ C w(cosl(th[j]),sinl(th[j])),p(1,0),t; for(int i=0;i<k;i++){ t=t+(1-(R)i/k)*(e.del[i]*p); p=p*w; } s+=ms[j]*nrm(t); } return logl(s/M/n2); } // mode 5: log of int |W_k/k|^2 dmubar / sum_{i<k} |delta(i)|^2 for K = {k}
     if(mode==4){ R m=0,s=0,w,d; for(size_t j=0;j<th.size();j++){ e.at(th[j],w,d); s+=ms[j]*w; m+=ms[j]; } R def=B*K.size()-.5L*logl(e.cost2); return s/m/e.cost2-1-(def>0?20*def*def+def:0); } // mode 4: U - 1 = int |v|^2 dmubar / |v|^2 - 1 under the condition cost >= e^{B|K|} (penalty)
     R s=0,w,d; for(size_t j=0;j<th.size();j++){ e.at(th[j],w,d); s+=ms[j]*w; } s/=M; R c=e.cost2; if(mode==1) return .5L*logl(s/Psi(K.size(),c));
     if(c<1+1e-9L) return -1; return (s-c)/(Psi(K.size(),c)-c)-1; } // mode 2: T - 1, where T = (int |v|^2 dmubar - |v|^2)/(Psi_n(|v|^2) - |v|^2); (S) says T <= 1

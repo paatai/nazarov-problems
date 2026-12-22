@@ -126,3 +126,15 @@ q_0 must satisfy finitely many conditions with absolute constants (Lemma 3.2, Le
 ## 10. Bearing on the question; literature
 In the plane the conjecture holds for P(max) < p_c^site and for P(max) >= 1-q_0. The range in between stays open: there the filling lemma (Section 3) and the good blocks (5.3) are not available; one needs a re-linking lemma inside the supercritical open cluster. The earlier verified results for this case (weak form with sqrt(n)/log n for P(max) >= 0.99; exponential count if 0 is joined to distance n/136) are contained in Claim D' for P(max) >= 1-q_0.
 Literature: nothing found on the number of longest open self-avoiding paths with exponential probability (sweep of 21 December 2026; the works of Lacoin, Garet-Gouere-Marchand, Fukushima-Junk treat other quantities). NEW AS FAR AS WE CAN TELL.
+
+---
+
+## Errata after the checks (22 December 2026, 10:14 PT)
+
+Hostile audit A2 (`audit_hostile_A2.md`) and blind reconstruction A2 (`blind_reconstruction_A2.md`) found no gap. Read the text above with these additions.
+
+- **G1 (Lemma 2.1 and 7.2).** The free regions in Lemma 2.1 must contain no end of s (if R contains an end of s, no path with both ends outside R has the trace of s, and R is "free" for an empty reason). In the claim of 7.2 count only squares Q that contain no end of s. The bound for |V'| does not change.
+- **G2 (Lemma 4.1 (ii)).** Ob also contains the corners that are end sites of half strands.
+- **G3 (Sections 1, 8, 10).** q_0 is absolute, very small and not computed. For 0.99 <= P(w_0 = max) < 1-q_0 the earlier results (weak form with sqrt(n)/log n; exponential count if 0 is joined to distance n/136) remain the best known.
+
+*Remark.* The second proof of Claim D re-routes the path along a longer open path and cuts off the surplus at the end; so it needs neither the exact lengths of Lemmas 4.2 and 5.5 nor free regions. It also proves Claim D' directly, without the reduction to (Sat).

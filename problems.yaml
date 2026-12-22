@@ -1908,6 +1908,7 @@ problems:
     url: https://doi.org/10.1093/imrn/rnv202
     locator: Thm 1.1
   papers:
+  - homogeneous-kernels-wolff-energy
   - riesz-square-function
   target: homogeneous-kernels-all-pairs
   progress: full

@@ -229,3 +229,19 @@ the re-linking lemma; the gadget with full 5 x 5 blocks. Verdict for Claims A, A
 \emph{Proof in brief.} Let $X(\pi)$ be the number of $K\times K$ squares in which $\pi$ has a second filling with the same length and weight. By concentration it suffices that $\max(W-hX)$ has a smaller linear rate than $\max W$. Replace the constraint $|\pi|=n$ by the price $\Lambda(k)=\mu k+\varepsilon|k-n|$, $\mu=\lim M_n/n$; since $\mu<1$ exactly below the percolation threshold, a site costs strictly between $0$ and $1$. In a square $Q$ put the value $1$ on a long path $H$
 that runs through $\asymp K^2$ full $5\times5$ blocks and $0$ elsewhere. A deterministic lemma re-links the parts of any path outside $Q$ in a boundary layer of $O(K)$ sites, so that all of $H$ can be inserted; hence a maximiser that visits $Q$ wastes only $O(K)$ sites and crosses one block cleanly, and the mirror image of the crossing is a second filling. Resampling one square at a time gives $\mathbb E X\ge cn$.
 \emph{Open:} laws whose top value has probability $\ge p_c^{\rm site}$ (equivalent to (Sat) when it percolates), and $d\ge3$ (only the re-linking lemma is missing).
+
+---
+
+## Errata after the checks (22 December 2026, 10:14 PT)
+
+Hostile audit A (`audit_hostile_A.md`) and blind reconstruction A (`blind_reconstruction_A.md`) found no gap in Claims A, A', B; Claim C holds with F1, F2, R1. No proof in the plane is changed. Read the text above with these corrections.
+
+- **R1 (Section 8, wording of (R_d); remark of the blind reader).** The words "(a) or (b) of Lemma 5.1 holds" include the last sentence of that lemma: *every step of s between two sites outside Q is a step of s^r.* This is a part of the hypothesis (R_d) and is used in the proof of Claim C: it controls the end of the path and the boxes that do not meet Q.
+- **R2 (Section 1).** T is the set of the values that w_0 takes with positive probability; otherwise the hypothesis P(w_0 = max T) < p_c^site can be empty.
+- **F1 (Section 8, constants).** Let |H| >= gamma_d K^d, gamma_d > 0. In dimension d take beta = (1-mu)/4 * min(gamma_d, 1/4), eps <= (1-mu) gamma_d / 8 (and eps <= lambda_0), h <= (2K)^{-d}. With the values of Section 7 Lemma 6.3 can fail for d >= 4.
+- **F2 (Section 8).** For this proof e_1 and e_2 must have different neighbours in D', for instance they must not lie on an edge of D. The second proof (`blind_reconstruction_A.md`, Section 3) does not need this.
+- **F3 (Sections 9, 12, "Open").** For d >= 3 only the re-linking lemma is missing if P(w_0 = max) < p_c^site(Z^d). For P(w_0 = max) >= p_c^site(Z^d) all dimensions are open here (for the plane see part 2).
+- **F4 (references).** 0.556 < p_c^site(Z^2): J. van den Berg, A. Ermakov, Random Structures Algorithms 8 (1996), no. 3, 199-212. Exponential decay in Lemma 3.5: Antunovic-Veselic, J. Stat. Phys. 130 (2008), 983-1009.
+- **F5 (Section 12, proof in brief).** "since mu < 1 exactly below the percolation threshold" should read "since mu < 1 if P(w_0 = max) < p_c^site".
+
+*Addition (not a correction).* In the plane alternative (a) of Lemma 5.1 always holds (`blind_reconstruction_A.md`, Section 2). In Case I this is easy: the last strand can be led from its effective end through Q \ D to e_1, because a port at a corner always has a free neighbour outside the kept strands.

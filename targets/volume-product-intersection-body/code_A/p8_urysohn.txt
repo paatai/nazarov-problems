@@ -1,9 +1,0 @@
-cube             true -0.155  CS 0.529  G 0.1519 |w| 0.345 |w|_* 0.107  (M-v)/M 0.1732  osc log A 0.334
-octahedron       true -0.212  CS 0.515  G 0.2012 |w| 0.394 |w|_* 0.122  (M-v)/M 0.1781  osc log A 0.384
-icosahedron      true 0.077  CS 0.156  G 0.0918 |w| 0.111 |w|_* 0.024  (M-v)/M 0.0764  osc log A 0.093
-dodecahedron     true 0.077  CS 0.237  G 0.0595 |w| 0.135 |w|_* 0.029  (M-v)/M 0.0746  osc log A 0.123
-rhombic dod.     true -0.029  CS 0.283  G 0.0996 |w| 0.168 |w|_* 0.046  (M-v)/M 0.0974  osc log A 0.181
-cylinder         true -0.174  CS 0.606  G 0.0832 |w| 0.283 |w|_* 0.089  (M-v)/M 0.1058  osc log A 0.305
-double cone      true -0.195  CS 0.459  G 0.1385 |w| 0.282 |w|_* 0.089  (M-v)/M 0.1128  osc log A 0.330
-hexagonal prism  true -0.125  CS 0.520  G 0.1113 |w| 0.289 |w|_* 0.089  (M-v)/M 0.1333  osc log A 0.312
-120 random symmetric polytopes: max true 0.012, max CS 0.523, max |w| 0.399, max G 0.202, max osc log A 0.428

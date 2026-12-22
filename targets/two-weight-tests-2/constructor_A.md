@@ -1,14 +1,14 @@
 Curated by Paata Ivanisvili
 
-# N017. The local tests on cubes imply the one-tailed Muckenhoupt conditions exactly for the kernels without zero directions
+# N017. The local tests on cubes imply the Muckenhoupt conditions: for all measures exactly if the kernel has no zero direction, for doubling measures if it is elliptic in one direction
 
 Problem: N017 (real-variable two-weight characterization for Calderón–Zygmund operators). Role: constructor A, folder `targets/two-weight-tests-2`. Started 22 December 2026, 09:00 PT; times of the versions in `MAIN_READY.txt`.
 
-**Status: PROVED** (Theorems 1, 2; unconditional, self-contained). Corollary 3 is conditional on Theorem 3.1 of the unrefereed preprint arXiv:2612.32079v1, through `targets/two-weight-t1-corollaries` (called **[T1C]**).
+**Status: PROVED** (Theorems 1, 2, 3; unconditional, self-contained). Corollary 4 is conditional on Theorem 3.1 of the unrefereed preprint arXiv:2612.32079v1, through `targets/two-weight-t1-corollaries` (called **[T1C]**).
 
-**What is proved.** The sheet asks whether, for n ≥ 2, the local tests on indicators of cubes imply the A_2 conditions for non-degenerate kernels. The answer is yes: for every dimension n, every 1 < p < ∞, every kernel with |k(x,y)| ≈ |x−y|^{−s} (s = n for Calderón–Zygmund kernels, any s > 0 is allowed) that is continuous in a scale invariant sense, and all pairs of measures. For homogeneous kernels Ω((x−y)/|x−y|)|x−y|^{−s} with continuous Ω this is false as soon as Ω has a zero; so the condition "Ω has no zero" is necessary and sufficient.
+**What is proved.** The sheet asks whether, for n ≥ 2, the local tests on indicators of cubes imply the A_2 conditions for non-degenerate kernels. The answer is yes: for every dimension n, every 1 < p < ∞, every kernel with |k(x,y)| ≈ |x−y|^{−s} (s = n for Calderón–Zygmund kernels, any s > 0 is allowed) that is continuous in a scale invariant sense, and all pairs of measures. For homogeneous kernels Ω((x−y)/|x−y|)|x−y|^{−s} with continuous Ω this is false as soon as Ω has a zero; so the condition "Ω has no zero" is necessary and sufficient. For *doubling* measures one direction in which the kernel does not vanish is enough (Theorem 3): each of the two local tests alone implies the classical A_p condition. So, conditionally on the preprint, for doubling measures and every smooth kernel that is elliptic in the sense of Stein, for instance one Riesz transform, the two local tests alone characterize boundedness (Corollary 4); in [T1C] and on the sheet A_2 was a separate hypothesis.
 
-**Not claimed.** That the tests on indicators imply the norm inequality for general non-degenerate kernels, n ≥ 2 (open; see Section 8). Explicit constants: one lemma is proved by compactness.
+**Not claimed.** That the tests on indicators imply the norm inequality for general non-degenerate kernels, n ≥ 2 (open; see Section 7). Explicit constants: one lemma is proved by compactness.
 
 ---
 
@@ -29,11 +29,14 @@ Problem: N017 (real-variable two-weight characterization for Calderón–Zygmund
 >
 > **Theorem 2.** Let Ω: S^{n−1} → ℝ^m be continuous (S⁰ = {−1,1}), k(x,y) = Ω((x−y)/|x−y|)|x−y|^{−s}. Equivalent are: (i) Ω(θ) ≠ 0 for all θ; (ii) there is C with 𝒜 ≤ C(𝒯+𝒯^t) for all σ, w; (iii) 𝒜 < ∞ for all σ, w with N < ∞.
 >
-> **Corollary 3** (conditional). Let p = 2, s = n, let k ∈ 𝒦 have continuous derivatives in x and in y up to order n+1, |D_x^jk|+|D_y^jk| ≤ C_0|x−y|^{−n−j}, and define N and the tests as on the sheet, with the truncations χ(|x−y|/a)χ(b/|x−y|), 0 < a < b < ∞. For doubling measures σ, w the two local tests alone characterize boundedness: N ∼ 𝒯_sh+𝒯_sh^t (the tests of the sheet).
+> **Theorem 3 (doubling measures).** Let σ, w be doubling: σ, w ≠ 0 and σ(2Q) ≤ C_dσ(Q), w(2Q) ≤ C_dw(Q) for all cubes Q. Let k satisfy (K1), (K2), but instead of (K3) only: there is a unit vector e with |k(x,x+re)| ≥ c_0r^{−s} for all x ∈ ℝⁿ, r > 0 (*Stein ellipticity*). Then
+> sup_Qσ(Q)^{1/p′}w(Q)^{1/p}ℓ(Q)^{−s} ≤ C min(𝒯,𝒯^t), C = C(n,m,s,p,ω,C_0,c_0,C_d,χ).
+>
+> **Corollary 4** (conditional). Let p = 2, s = n, let σ, w be doubling, and let k have continuous derivatives in x and in y up to order n+1 with |D_x^jk|+|D_y^jk| ≤ C_0|x−y|^{−n−j}, 0 ≤ j ≤ n+1, and be Stein elliptic (for example one Riesz transform, an iterated Riesz transform, the Beurling–Ahlfors transform). Define N and the tests as on the sheet, with the truncations χ(|x−y|/a)χ(b/|x−y|), 0 < a < b < ∞. Then N ∼ 𝒯_sh+𝒯_sh^t (the two local tests on indicators of cubes, as on the sheet).
 
-**Remarks.** (1) The tests on the sheet are the suprema over the truncations χ(|x−y|/a)χ(b/|x−y|), 0 < a < b < ∞. For b ≥ 2√nℓ(R) they agree with T_a on R×R. So the tests here are not larger, and Theorem 1 holds with the tests of the sheet. (2) If the tests are given for sharp truncations |x−y| > a, then they hold for T_a, because χ(r/a) = ∫_1²1_{r>at}χ′(t)dt and χ′ ≥ 0. (3) 𝒜 ≤ C N for k ∈ 𝒦 follows from Theorem 1; this was known.
+**Remarks.** (1) The tests on the sheet are the suprema over the truncations χ(|x−y|/a)χ(b/|x−y|), 0 < a < b < ∞. For b ≥ 2√nℓ(R) they agree with T_a on R×R. So the tests here are not larger, and Theorems 1 and 3 hold with the tests of the sheet. (2) If the tests are given for sharp truncations |x−y| > a, then they hold for T_a, because χ(r/a) = ∫_1²1_{r>at}χ′(t)dt and χ′ ≥ 0. (3) 𝒜 ≤ C N for k ∈ 𝒦 follows from Theorem 1; for p = 2, s = n this was known.
 
-**Ledger.** Theorem 1, Theorem 2 [proved]. Corollary 3 [conditional on Theorem 3.1 of arXiv:2612.32079v1]. Section 8: Example [proved], comments [heuristic, marked].
+**Ledger.** Theorems 1, 2, 3 [proved]. Corollary 4 [conditional on Theorem 3.1 of arXiv:2612.32079v1]. The remark after Lemma 1 [proved, not used]. The comment to (O1) in Section 7 [not checked in detail]. The two combinatorial identities in Lemma 1 (Step 4) and Lemma 5 were also checked numerically for n ≤ 4 (`code_A/check_decompositions.py`) [numerical, not used].
 
 ---
 
@@ -53,7 +56,7 @@ Let 𝐐 = [−1,1]ⁿ. For a set E ⊂ 𝐐, "relative" means relative to 𝐐,
 
 The point is that only cubes inside Q(x_0,r) that contain x are used. So nothing has to be known about σ outside Q(x_0,r).
 
-*Proof.* By (1.1) we may assume x_0 = 0, r = 1. Let (R_j,a_j), j = 1, 2, …, be an enumeration of all pairs of a closed cube R ⊂ 𝐐 with rational vertices and 0 ∈ int R and a rational a > 0. Suppose that the lemma is false for some ε. Then for every L (with K = L and a suitable η_L ≤ 1/L such that [−η_L,η_L]ⁿ ⊂ R_j for j ≤ L) there are k_L ∈ 𝒦, σ_L and x_L ∈ [−η_L,η_L]ⁿ with
+*Proof.* By (1.1) we may assume x_0 = 0, r = 1. Let (R_j,a_j), j = 1, 2, …, be an enumeration of all pairs of a closed cube R ⊂ 𝐐 with rational vertices and 0 ∈ int R and a rational a > 0. Suppose that the lemma is false for some ε. Then for every L (with K = L and a suitable η_L ≤ min(1/L,ε/2) such that [−η_L,η_L]ⁿ ⊂ R_j for j ≤ L) there are k_L ∈ 𝒦, σ_L and x_L ∈ [−η_L,η_L]ⁿ with
  σ_L(𝐐∖Q(0,ε)) > εσ_L(𝐐)+LΣ_{j≤L}|T^{(L)}_{a_j}1_{R_j}(x_L)|. (2.2)
 So σ_L(𝐐) > 0, and we normalize σ_L(𝐐) = 1.
 
@@ -66,7 +69,7 @@ Moreover 0 ≤ ν_j ≤ ν, ν_j is carried by R_j, and ν_j = ν on the relativ
 
 **Step 2 (general cubes).** Let 𝓡 be the set of the closed cubes R ⊂ 𝐐 with 0 ∈ int R and ν(∂_𝐐R) = 0. *For R ∈ 𝓡 and a > 0*
  ∫_Rχ(|y|/a)κ(y)dν(y) = 0. (2.6)
-Let R = ∏[α_i,β_i]. There are cubes R_{j(l)} = ∏[α_i^{(l)},β_i^{(l)}] of our sequence and a_{j(l)} → a with α_i^{(l)} → α_i, β_i^{(l)} → β_i, such that α_i^{(l)} = −1 if α_i = −1 and β_i^{(l)} = 1 if β_i = 1. (If R = 𝐐, take R_{j(l)} = 𝐐. Otherwise the side h of R is < 2, for no i are both faces of R in ∂𝐐, and we may take a rational h^{(l)} → h and rational α_i^{(l)} or β_i^{(l)}.) The sets R△R_{j(l)} and ∂_𝐐R_{j(l)} lie in the relative neighbourhoods {y ∈ 𝐐: dist(y,∂_𝐐R) ≤ δ_l}, δ_l → 0, whose ν-measures tend to ν(∂_𝐐R) = 0. By (2.5) the total variation of 1_Rν−ν_{j(l)} tends to 0, and (2.6) follows from (2.4).
+Let R = ∏[α_i,β_i]. There are cubes R_{j(l)} = ∏[α_i^{(l)},β_i^{(l)}] of our sequence and a_{j(l)} → a with α_i^{(l)} → α_i, β_i^{(l)} → β_i, such that α_i^{(l)} = −1 if α_i = −1 and β_i^{(l)} = 1 if β_i = 1. (If R = 𝐐, take R_{j(l)} = 𝐐. Otherwise the side h of R is < 2, for no i are both faces of R orthogonal to e_i in ∂𝐐, and we take a rational h^{(l)} → h and, for each i, a rational α_i^{(l)} → α_i or β_i^{(l)} → β_i, fixed equal to −1 or 1 where required; for large l these are cubes in 𝐐 with 0 in the interior.) The sets R△R_{j(l)} and ∂_𝐐R_{j(l)} lie in the relative neighbourhoods {y ∈ 𝐐: dist(y,∂_𝐐R) ≤ δ_l}, δ_l → 0, whose ν-measures tend to ν(∂_𝐐R) = 0. By (2.5) the total variation of 1_Rν−ν_{j(l)} tends to 0, and (2.6) follows from (2.4).
 
 **Step 3 (all functions of |y|).** *Let G = Σ_lc_l1_{R_l} be a finite sum with R_l ∈ 𝓡 and G = 0 on a neighbourhood B(0,δ) of 0. Then for every ψ ∈ C([0,∞))*
  ∫_{𝐐∖{0}}ψ(|y|)G(y)κ(y)dν(y) = 0. (2.7)
@@ -75,7 +78,7 @@ For ψ = χ(·/a), a > 0, this is (2.6). The set of the ψ with (2.7) is a vecto
 **Step 4 (ν = 0 off the origin).** Let μ = κν, an ℝ^m-valued measure on 𝐐∖{0}, finite off every neighbourhood of 0. For Z ⊊ {1,…,n} let H_Z = {y ∈ 𝐐: y_i = 0 ⟺ i ∈ Z}. These sets form a partition of 𝐐∖{0}. We prove |μ|(H_Z) = 0 by induction on #Z. Let |μ|(H_{Z′}) = 0 for all Z′ ⊊ Z (no assumption if Z = ∅). It is enough to find for every v ∈ H_Z a relative neighbourhood U of v with |μ|(U∩H_Z) = 0 (Lindelöf).
 Let W = {1,…,n}∖Z ≠ ∅, v^* = max_{i∈W}|v_i| ≤ 1, v_* = min_{i∈W}|v_i| > 0. The interval (v^*,1+v_*) is not empty. We choose h in it such that
  h·#I ≠ 2Σ_{i∈I}|v_i| for all ∅ ≠ I ⊂ W, (2.8)
-and such that the hyperplanes {y_i = ±h/2} (i ∈ Z) and, for the i ∈ W with |v_i| = 1, {y_i = v_i−h sgn v_i} are ν-null; only countably many h are excluded. Note h < 2. After reflections y_i ↦ −y_i (they map 𝐐, the family 𝓡 and the function |y| to themselves) we may assume v_i > 0 for i ∈ W.
+and such that the hyperplanes {y_i = ±h/2} (i ∈ Z) and, for the i ∈ W with |v_i| = 1, {y_i = v_i−h sgn v_i} are ν-null; only countably many h are excluded. Note h < 2. We may assume v_i > 0 for i ∈ W: apply the reflections y_i ↦ −y_i for the i with v_i < 0 to ν, κ and v; they preserve 𝐐, cubes, |y| and the sets H_Z, so (2.6), (2.7) and the induction hypothesis hold for the reflected ν, κ.
 For i ∈ W let v_i^− < v_i^+ ≤ 1 be close to v_i, and such that the hyperplanes {y_i = v_i^±−h} are ν-null, and also {y_i = v_i^±}, except that v_i^+ = 1 is allowed. For θ ∈ {+,−}^W let
  R_θ = {y: v_i^{θ_i}−h ≤ y_i ≤ v_i^{θ_i} (i ∈ W), |y_i| ≤ h/2 (i ∈ Z)}.
 If v_i^± is close to v_i, then −1 < v_i^±−h < 0 < v_i^± ≤ 1, because v^* < h < 1+v_*. So R_θ is a cube with side h, R_θ ⊂ 𝐐, 0 ∈ int R_θ, and R_θ ∈ 𝓡. For i ∈ W
@@ -138,9 +141,9 @@ We take p-th powers and integrate over X_ξ∩X with respect to w. Since X_ξ∩
  σ(Q)^p∫_{X_ξ∩X}|x|^{−sp}dw ≤ C𝒯^pσ(Q_{m′})+Ch^{−sp}σ(Q_{m′})^pw(Q_{m′}∖Q) ≤ C𝒯_*^pσ(Q),
 where the last term was estimated by (4.1): σ(Q)^{p−1}w(Q_{m′}∖Q) ≤ C𝒯_*^ph^{sp}. Divide by σ(Q) and sum over ξ. ∎
 
-*End of the proof.* Let i_0 = 0 and, as long as it exists, let i_{ν+1} be the smallest i > i_ν with σ(Q_i) > 2σ(Q_{i_ν}). Then σ(Q_{i_ν}) ≥ 2^νσ(Q). For i_ν ≤ i < i_{ν+1} (i_{ν+1} = ∞ if it does not exist) we have σ(Q_i) ≤ 2σ(Q_{i_ν}). Lemma 5 for the cube Q_{i_ν}, and (4.1) for the last index j = i_{ν+1}−1, give
- Σ_{i_ν≤j<i_{ν+1}}w(Q_{j+1}∖Q_j)(2^jℓ)^{−sp} ≤ C𝒯_*^pσ(Q_{i_ν})^{−(p−1)} ≤ C𝒯_*^p2^{−ν(p−1)}σ(Q)^{−(p−1)}.
-(If i_{ν+1} = ∞, apply Lemma 5 with every m′.) We sum over ν. As ℓ+|x| ≥ 2^{j−1}ℓ for x ∉ Q_j,
+*End of the proof.* Let i_0 = 0 and, as long as it exists, let i_{q+1} be the smallest i > i_q with σ(Q_i) > 2σ(Q_{i_q}). Then σ(Q_{i_q}) ≥ 2^qσ(Q). For i_q ≤ i < i_{q+1} (i_{q+1} = ∞ if it does not exist) we have σ(Q_i) ≤ 2σ(Q_{i_q}). Lemma 5 for the cube Q_{i_q}, and (4.1) for the last index j = i_{q+1}−1, give
+ Σ_{i_q≤j<i_{q+1}}w(Q_{j+1}∖Q_j)(2^jℓ)^{−sp} ≤ C𝒯_*^pσ(Q_{i_q})^{−(p−1)} ≤ C𝒯_*^p2^{−q(p−1)}σ(Q)^{−(p−1)}.
+(If i_{q+1} = ∞, apply Lemma 5 with every m′.) We sum over q. As ℓ+|x| ≥ 2^{j−1}ℓ for x ∉ Q_j,
  σ(Q)^{p−1}∫_{Q^c}(ℓ+|x|)^{−sp}dw(x) ≤ Cσ(Q)^{p−1}Σ_{j≥0}w(Q_{j+1}∖Q_j)(2^jℓ)^{−sp} ≤ C𝒯_*^p. ∎
 
 ## 5. Proof of Theorem 2
@@ -149,17 +152,27 @@ where the last term was estimated by (4.1): σ(Q)^{p−1}w(Q_{m′}∖Q) ≤ C�
 *(ii) ⇒ (iii).* 𝒯 ≤ N, and 𝒯^t ≤ CN, because T_a^tg = (T_a^*(ge_1),…,T_a^*(ge_m)) with the adjoint T_a^*: L^{p′}(w;ℝ^m) → L^{p′}(σ).
 *(iii) ⇒ (i).* Let Ω(θ_0) = 0; we construct σ, w with densities that are bounded on bounded sets, N < ∞ and 𝒜 = ∞. For j ≥ 1 let t_j = 2^{−j}, P_j = 2^{j+3}e_1. By continuity there is ϱ_j ∈ (0,t_j/(8n)] with |Ω(v/|v|)| ≤ 2^{−j}t_j^s whenever |v−t_jθ_0| ≤ 2ϱ_j. Let B_j = B(P_j,ϱ_j), B_j′ = B(P_j+t_jθ_0,ϱ_j),
  σ = Σ_j|B_j|^{−1}1_{B_j}dx, w = Σ_j|B_j′|^{−1}1_{B_j′}dx.
-All these balls have mass 1, and a bounded set meets only finitely many of them. For x ∈ B_j′, y ∈ B_j we have |x−y| ≥ t_j/2, so |k(x,y)| ≤ C2^{−j}. For x ∈ B_i′, y ∈ B_j, i ≠ j, |x−y| ≥ 2^{max(i,j)+1}, so |k(x,y)| ≤ C2^{−s·max(i,j)}. Hence |T_af| ≤ Σ_jb_{ij}∫_{B_j}|f|dσ on B_i′ with Σ_ib_{ij} ≤ C and Σ_jb_{ij} ≤ C. By Schur's test and ∫_{B_j}|f|dσ ≤ (∫_{B_j}|f|^pdσ)^{1/p} we get N ≤ C.
+All these balls have mass 1, and a bounded set meets only finitely many of them. For x ∈ B_j′, y ∈ B_j we have |x−y| ≥ t_j/2, so |k(x,y)| ≤ C2^{−j}. For x ∈ B_i′, y ∈ B_j, i ≠ j, |x−y| ≥ 2^{max(i,j)+1}, so |k(x,y)| ≤ C2^{−s·max(i,j)}. As |k_a| ≤ |k|, |T_af| ≤ Σ_jb_{ij}∫_{B_j}|f|dσ on B_i′ with Σ_ib_{ij} ≤ C and Σ_jb_{ij} ≤ C. By Schur's test and ∫_{B_j}|f|dσ ≤ (∫_{B_j}|f|^pdσ)^{1/p} we get N ≤ C.
 Let Q be the cube with centre P_j and side 2ϱ_j. Then σ(Q) ≥ 1, Q∩B_j′ = ∅ since (√n+1)ϱ_j < t_j, and ℓ(Q)+|x−c_Q| ≤ 2t_j on B_j′. So 𝒜^{(1)} ≥ (2t_j)^{−s} for all j. ∎
 
-## 6. Corollary 3
+## 6. Doubling measures: Theorem 3 and Corollary 4
 
-[T1C, Theorem C] (conditional on Theorem 3.1 of arXiv:2612.32079v1; sheet N017, Theorem 1(c)): for doubling σ, w and kernels with the stated bounds for the derivatives N ≤ C(A_2^{1/2}+𝒯_sh+𝒯_sh^t), A_2 = sup_Qσ(Q)w(Q)|Q|^{−2}; here N and the tests 𝒯_sh, 𝒯_sh^t are defined with the truncations χ(|x−y|/a)χ(b/|x−y|). By Remark (1), 𝒯 ≤ 𝒯_sh and 𝒯^t ≤ 𝒯_sh^t, so Theorem 1 gives 𝒜 ≤ C(𝒯_sh+𝒯_sh^t). The kernel is in 𝒦 with ω(t) = Ct (mean value theorem). For a cube Q let Q′ = Q+ℓ(Q)e_1 be the adjacent cube. Doubling measures do not charge the boundaries of cubes ([T1C, Lemma 7.1(c)]), Q ⊂ 3Q′, and ℓ(Q)+|x−c_Q| ≤ Cℓ(Q) on Q′; so the definition of 𝒜^{(1)} for Q gives σ(Q)w(Q) ≤ Cσ(Q)w(Q′∖Q) ≤ C(𝒜^{(1)})²|Q|². Hence A_2^{1/2} ≤ C(𝒯_sh+𝒯_sh^t), and N ≤ C(𝒯_sh+𝒯_sh^t). The converse 𝒯_sh+𝒯_sh^t ≤ (1+√m)N is trivial ([T1C, (4.1)]). ∎
-For one Riesz transform (n ≥ 2) and doubling measures A_2 is still needed as a hypothesis in this argument; Theorem 1 does not apply, since its kernel has zeros.
+Let 𝒦_S be the class of the kernels with (K1), (K2) and Stein ellipticity (constants C_0, c_0, modulus ω; the vector e may depend on k). It is invariant under the scaling of (1.1), and so is the class of the doubling measures with constant C_d.
+
+**Lemma 6.** *There are K, L ∈ ℕ, η ∈ (0,1), numbers a_1,…,a_L > 0 and closed cubes R_1,…,R_L ⊂ 𝐐 with [−η,η]ⁿ ⊂ R_j, depending only on n, m, s, ω, C_0, c_0, C_d, χ, such that for all k ∈ 𝒦_S, all doubling σ with constant C_d, all x_0 ∈ ℝⁿ, r > 0 and all x ∈ Q(x_0,ηr)*
+ σ(Q(x_0,r)) ≤ Kr^sΣ_{j≤L}|T_{a_jr}1_{x_0+rR_j}(x)|. (6.1)
+*Proof.* Let x_0 = 0, r = 1, and suppose that this is false. As in the proof of Lemma 1 there are k_L ∈ 𝒦_S with unit vectors e_L, doubling measures σ_L, normalized by σ_L(𝐐) = 1 (σ_L(𝐐) > 0, since σ_L is doubling), and points x_L → 0 with Σ_{j≤L}|T^{(L)}_{a_j}1_{R_j}(x_L)| ≤ 1/L. Steps 1–4 of the proof of Lemma 1 use (2.2) only through this last fact and through ν(𝐐) = 1, and they use (K3) only in their last sentence. So they give a limit kernel k with (K1), (K2) and a measure ν on 𝐐, ν(𝐐) = 1, such that κ = k(0,·) satisfies κν = 0 on 𝐐∖{0}, that is, κ = 0 ν-a.e. on 𝐐∖{0}. Passing to a subsequence, let e_L → e. By local uniform convergence |κ(ρe)| ≥ c_0ρ^{−s} for all ρ > 0. By (K2) |κ(y)−κ(|y|e)| ≤ C_0ω(|y/|y|−e|)|y|^{−s}; so κ ≠ 0 on the cone {y ≠ 0: |y/|y|−e| < δ_0} for some δ_0 > 0, and there is a closed cube Q ⊂ 𝐐∖{0} with side q > 0 on which κ ≠ 0. Since 𝐐 ⊂ (4/q)Q, the doubling property gives σ_L(Q) ≥ C_d^{−⌈log_2(4/q)⌉} for all L, and since Q is closed, ν(Q) ≥ limsup_Lσ_L(Q) > 0. This contradicts κ = 0 ν-a.e. on Q. ∎
+
+*Proof of Theorem 3.* Let Q = Q(x_0,r), so ℓ(Q) = 2r. We take p-th powers in (6.1) and integrate over Q(x_0,ηr) with respect to w. As Q(x_0,ηr) ⊂ x_0+rR_j ⊂ Q, the local tests give σ(Q)^pw(Q(x_0,ηr)) ≤ Cr^{sp}𝒯^pσ(Q). By doubling, w(Q) ≤ Cw(Q(x_0,ηr)), and 0 < σ(Q) < ∞. So σ(Q)^{p−1}w(Q) ≤ C𝒯^pℓ(Q)^{sp}. For the bound with 𝒯^t apply this to the transposed kernel k^t(y,x) = k(x,y), the measures (w,σ) and the exponent p′; k^t is Stein elliptic with the vector −e, because |k^t(y,y−re)| = |k(y−re,y)| ≥ c_0r^{−s}. ∎
+
+*Proof of Corollary 4.* [T1C, Theorem C] (conditional on Theorem 3.1 of arXiv:2612.32079v1): for doubling σ, w and kernels with the stated bounds for the derivatives N ≤ C(A_2^{1/2}+𝒯_sh+𝒯_sh^t), A_2 = sup_Qσ(Q)w(Q)|Q|^{−2}. By the mean value theorem (K2) holds with ω(t) = Ct. By Remark (1) 𝒯 ≤ 𝒯_sh, and Theorem 3 with p = 2, s = n gives A_2^{1/2} ≤ C𝒯 ≤ C𝒯_sh. The converse 𝒯_sh+𝒯_sh^t ≤ (1+√m)N is [T1C, (4.1)]. ∎
+
+*Remark.* For arbitrary measures a zero of Ω destroys the implication "local tests ⟹ one-tailed conditions" (Theorem 2). In the limit argument the measure ν may then live on the zero cone of κ; for doubling measures this is impossible.
 
 ## 7. Bearing on the sheet, and what stays open
 
-*Sheet, "What remains open":* "for n ≥ 2 and arbitrary measures, whether tests on indicators suffice in (a) …, and whether the local tests on cubes imply the A_2 conditions." The second question is answered: **yes** for every non-degenerate kernel (Theorem 1; for p = 2, s = n and the tests of the sheet, 𝒜_2 ≤ C(𝒯+𝒯^t)), and "non-degenerate" cannot be weakened for homogeneous kernels (Theorem 2). For the vector of Riesz transforms this was known (Lemma 2.1 of arXiv:2612.32079v1). Consequences: in the conditional Theorem 1(a) of the sheet (N ∼ B_n for non-degenerate kernels) and in (b) nothing changes; for doubling measures and non-degenerate kernels the A_2 condition in (c) is superfluous (Corollary 3).
+*Sheet, "What remains open":* "for n ≥ 2 and arbitrary measures, whether tests on indicators suffice in (a) …, and whether the local tests on cubes imply the A_2 conditions." The second question is answered. **Arbitrary measures:** yes for every non-degenerate kernel (Theorem 1; for p = 2, s = n this is 𝒜_2 ≤ C(𝒯+𝒯^t) with the tests of the sheet), and for homogeneous kernels only for these (Theorem 2). **Doubling measures:** yes for every Stein elliptic kernel, and then each of the two tests is enough (Theorem 3). For the vector of Riesz transforms and arbitrary measures this was known (Lemma 2.1 of arXiv:2612.32079v1).
+*Consequence for the sheet:* in Theorem 1(c) there (doubling measures, smooth Stein elliptic kernels, conditional on (H)) the A_2 condition can be omitted: N ∼ 𝒯+𝒯^t. For doubling measures this gives, conditionally, the full T1 theorem for every smooth Stein elliptic kernel, for example for a single Riesz transform; the T1 theorems for doubling measures that we found in the literature have a Muckenhoupt condition as a separate hypothesis.
 
 **Open.** (O1) Whether the two local tests on indicators characterize boundedness for non-degenerate kernels, n ≥ 2, arbitrary measures (T1 theorem; conditional on Theorem 3.1 of arXiv:2612.32079v1 it would be enough to bound the tests on polynomials by the tests on indicators). *Comment (not checked in detail):* in arXiv:2612.32079v1, after Lemma 2.1 and Theorem 3.1, the special form of the Riesz kernel seems to be used only in Section 7. There the normal component of the Riesz kernel near a smooth graph dominates the positive kernel (t_x+t_y)|x−y|^{−n−1}1_{|x−y|≥c·max(t_x,t_y)}, where t is the distance to the graph. For a general non-degenerate kernel, a bound for this positive operator by the tests of the kernel is missing. (O2) One Riesz transform and other degenerate kernels, arbitrary measures: which tests replace the A_2 conditions. (O3) p ≠ 2: Theorem 1 gives the scalar conditions 𝒜 for all p, but for p ≠ 2 scalar conditions and scalar tests are not sufficient (Alexis, Luna-Garcia, Sawyer and Uriarte-Tuero). (O4) Constants: C in Theorem 1 comes from a compactness argument.
 
@@ -177,7 +190,8 @@ For one Riesz transform (n ≥ 2) and doubling measures A_2 is still needed as a
 | Theorem 1, vector of Riesz transforms, p = 2 | KNOWN [LSVW, Lemma 2.1]. |
 | Theorem 1, all non-degenerate kernels, n ≥ 2, all p | NEW AS FAR AS WE CAN TELL. |
 | Theorem 2 | NEW AS FAR AS WE CAN TELL; that A_2 is not necessary for the norm inequality for one Riesz transform is in Sawyer–Shen–Uriarte-Tuero, arXiv:1310.4484v3, Remark 1 (measures on a line), and in [T1C, D1] (densities). |
-| Corollary 3 | conditional; the step from Theorem 1 is new as far as we can tell. |
+| Theorem 3 | NEW AS FAR AS WE CAN TELL. Known: for Stein elliptic kernels the tests with output in the tripled cube imply the A_p condition for doubling measures (offset condition of [SW, Theorem 1(1)]), and the norm inequality implies A_2 (M. Alexis, E. Sawyer, I. Uriarte-Tuero, arXiv:2111.06277v4, Lemma 10; [T1C, Theorem C]). |
+| Corollary 4 | conditional on Theorem 3.1 of [LSVW]; new as far as we can tell. The T1 theorem for doubling measures with A_2 as a hypothesis: [T1C, Theorem C] (conditional), for the vector of Riesz transforms Lacey and Wick. |
 
 Search (22 December 2026): arXiv abstracts "local testing" with "Muckenhoupt"/"two weight", "testing conditions" with "imply" and "Muckenhoupt", "elliptic" with "testing"; full texts of [LSVW], [S26], [SW], [SSU16] and of arXiv:1907.07571 for "local testing", "tripled", "necessity". No statement of Theorem 1 for general kernels was found.
 
@@ -191,7 +205,8 @@ Search (22 December 2026): arXiv abstracts "local testing" with "Muckenhoupt"/"t
 6. Proposition 4: the case distinction with i_*, j_*.
 7. Lemma 5: that x ∈ X_ξ∩X lies in *all* cubes R_θ, and that E vanishes near Q.
 8. Theorem 2, (iii) ⟹ (i): Schur's test and the size of k between different clusters.
-9. Corollary 3: the definitions of N and the tests (one or two truncations).
+9. Lemma 6: that Steps 1–4 of Lemma 1 do not use (K3); that ν charges every cube of 𝐐 (doubling), and that κ ≠ 0 on a cone (Stein ellipticity, limits of the vectors e_L).
+10. Corollary 4: the definitions of N and the tests (one or two truncations), and the statement of [T1C, Theorem C].
 
 ## 10. Proposed text for the sheet
 
@@ -210,9 +225,11 @@ Then for all positive locally finite measures $\sigma,w$ on $\R^n$
 +\sup_Qw(Q)^{1/p}\Bigl(\int_{\R^n\setminus Q}\frac{d\sigma(y)}{(\ell(Q)+|y-c_Q|)^{sp'}}\Bigr)^{1/p'}\le C(\mathcal T+\mathcal T^t).
 \end{multline*}
 For a homogeneous kernel $\Omega(\frac{x-y}{|x-y|})|x-y|^{-s}$ with continuous $\Omega$ such a bound holds if and only if $\Omega$ has no zero; if $\Omega(\theta_0)=0$ for some $\theta_0$, there are $\sigma,w$ for which $T_a$ is bounded uniformly in $a$, but the left side is infinite.
+
+If $\sigma$ and $w$ are doubling, the condition $|k(x,y)|\ge c_0|x-y|^{-s}$ can be replaced by Stein ellipticity, $|k(x,x+re)|\ge c_0r^{-s}$ for one unit vector $e$ and all $x$, $r>0$; then $\sup_Q\sigma(Q)^{1/p'}w(Q)^{1/p}\ell(Q)^{-s}\le C\min(\mathcal T,\mathcal T^t)$.
 \end{theorem}
 
-\noindent For $p=2$, $s=n$ this answers the question whether, for $n\ge2$, the local tests on cubes imply the $A_2$ conditions: yes for all non-degenerate kernels, and for homogeneous kernels only for these. No smoothness beyond continuity (in a scale invariant sense) is needed. \emph{Consequence (conditional on (H)):} for doubling measures and non-degenerate smooth kernels, $N\sim\mathcal T+\mathcal T^t$; the $A_2$ condition in Theorem~\ref{t:cond}(c) is superfluous.
+\noindent For $p=2$, $s=n$ this answers the question whether, for $n\ge2$, the local tests on cubes imply the $A_2$ conditions: yes for all non-degenerate kernels, and for homogeneous kernels only for these. No smoothness beyond continuity (in a scale invariant sense) is needed. \emph{Consequence (conditional on (H)):} in Theorem~\ref{t:cond}(c) the $A_2$ condition is superfluous: for doubling measures and every smooth Stein elliptic kernel, for instance one Riesz transform, $N\sim\mathcal T+\mathcal T^t$.
 
 \medskip\noindent\emph{Proof in brief.} \emph{One point.} For $\varepsilon>0$ there are finitely many cubes $R_j\subset[-1,1]^n$ with $0$ in the interior and numbers $a_j$ such that for all $\sigma$, $x_0$, $r$ and all $x$ near $x_0$
 \[
@@ -221,8 +238,8 @@ For a homogeneous kernel $\Omega(\frac{x-y}{|x-y|})|x-y|^{-s}$ with continuous $
 If not, a compactness argument gives a kernel $k$ and a measure $\nu\ne0$ on $[-1,1]^n\setminus\{0\}$ with $\int_R\chi(|y|/a)k(0,y)\,d\nu(y)=0$ for all cubes $R\ni0$ in $[-1,1]^n$ and all $a>0$. Linear combinations of the functions $\chi(|y|/a)$ approximate every function of $|y|$, so $|y|$ can be localized. The $2^n$ cubes $\prod_i[v_i^\pm-h,v_i^\pm]$ with alternating signs give the sum of the indicators of small boxes near the points with coordinates $v_i$ or $v_i-h$. For almost every $h$ the point $v$ is the only one of these points with its distance to $0$. So the measure $k(0,\cdot)\nu$ vanishes near every point $v$ (points on the coordinate planes by induction on the number of zero coordinates), and since $k\ne0$, $\nu=0$, a contradiction.
 \emph{One cube.} If $\sigma$ is not concentrated near $x_0$, that is, if $\sigma(Q(x_0,r)\setminus Q(x_0,\varepsilon r))>2\varepsilon\,\sigma(Q(x_0,r))$, then integration over $x$ and the tests give $\sigma(Q(x_0,r))^{p-1}w(Q(x_0,\eta r))\le C\mathcal T^pr^{sp}$ for some $\eta=\eta(\varepsilon)$. The exceptional points lie in one cube of half the size, and iteration gives $\sigma(E)^{1/p'}w(F)^{1/p}\le C(\mathcal T+\mathcal T^t)\ell(Q)^s$ for disjoint $E,F\subset Q$.
 \emph{Tails.} If $\sigma(2^mQ)\le2\sigma(Q)$, then $\mathbf 1_Q$ is, up to a function supported far from $Q$, a combination of $3^n$ cubes of side $2^{m-2}\ell(Q)$ that all contain a given point $x\notin Q$ (choose, for each coordinate, intervals to the left or to the right of $x_i$, or around it). So the tests bound $\sigma(Q)^{p-1}\int|x|^{-sp}dw$ over this range uniformly in $m$; then group the cubes $2^iQ$ by the growth of $\sigma$, as in \cite[Lemma~2.1]{LSVW}.
-\emph{Zeros.} If $\Omega(\theta_0)=0$, take unit masses at very small balls near points $P_j$ and $P_j+2^{-j}\theta_0$, $P_j\to\infty$. $\square$
+\emph{Zeros.} If $\Omega(\theta_0)=0$, take unit masses at very small balls near points $P_j$ and $P_j+2^{-j}\theta_0$, $P_j\to\infty$. \emph{Doubling measures.} In the compactness argument the limit $\nu$ of doubling measures charges every cube, and $k(0,\cdot)=0$ holds $\nu$-almost everywhere off the origin; so $k(0,\cdot)$ would vanish on a cube in the direction $e$, which contradicts Stein ellipticity. This gives $\sigma(Q(x_0,r))\le Kr^s\sum_j|T_{a_jr}\mathbf 1_{x_0+rR_j}(x)|$ for $x$ near $x_0$, and the test and the doubling property of $w$ give the $A_p$ condition. $\square$
 
-\noindent\emph{Credit.} Known: the Hilbert transform (Sawyer \cite{S26}), and the vector of Riesz transforms in every dimension \cite[Lemma~2.1]{LSVW}, whose proof uses the oddness of the kernel; for kernels that are elliptic in the sense of Stein, tests with output in the tripled cube imply a condition for pairs of nearby cubes \cite[Theorem~1(1)]{SW}. New as far as we can tell: the theorem for general non-degenerate kernels ($n\ge2$), and its converse.
+\noindent\emph{Credit.} Known: the Hilbert transform (Sawyer \cite{S26}), and the vector of Riesz transforms in every dimension \cite[Lemma~2.1]{LSVW}, whose proof uses the oddness of the kernel; for kernels that are elliptic in the sense of Stein, tests with output in the tripled cube imply a condition for pairs of nearby cubes \cite[Theorem~1(1)]{SW}. New as far as we can tell: the theorem for general non-degenerate kernels ($n\ge2$), its converse, and the statement for doubling measures.
 \emph{Open:} whether the two local tests on indicators characterize boundedness for non-degenerate kernels when $n\ge2$ (for the vector of Riesz transforms they do \cite{LSVW}).
 ```

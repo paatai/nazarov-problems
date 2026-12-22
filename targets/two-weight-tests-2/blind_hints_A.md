@@ -9,4 +9,6 @@ Curated by Paata Ivanisvili
 
 **Statement 2.** (i) ⟹ (ii): Statement 1. (iii) ⟹ (i): one unit mass of σ and one unit mass of w at distance t in the direction θ_0, on very small balls, for many t at once.
 
-**Statement 3.** Statement 1 and the definition of 𝒜 for two adjacent cubes.
+**Statement 3.** Repeat the compactness argument of (1). What happens to the limit measure ν if the measures are doubling? Where can k(0,·)ν = 0 then hold? This gives a stronger form of (1); use it for one cube and the doubling property of the other measure.
+
+**Statement 4.** Statement 3 with p = 2, s = n; compare the tests for the two kinds of truncations on one cube.

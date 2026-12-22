@@ -121,3 +121,36 @@ Replaces draft 1. New: `main.tex` 9fbc012852d9a26f7630fbd94134977d, `main.pdf` a
 | Theorem 5 (small and moderate M), Section 10 | left out; quoted in Remark 1.1 from version 2 |
 | Section 1 | credit, idea of the proofs and open questions rewritten; the question and the paragraphs on upper bounds, lower bounds and the inviscid equation are unchanged |
 | References | Constantin–Córdoba–Wu and Nadirashvili left out; Wang–Zuo and version 2 added |
+
+## Version 3, merged (10:13 PT, 22 December 2026): fixes of paper audits 3_1 and 3_2
+
+Before: `main.tex` md5 9fbc012852d9a26f7630fbd94134977d (draft 2, 22 pages; the text that both audits read). After: `main.tex` 21b2a50e3eb51f19a6d9735418e26d26, `main.pdf` 913e05b07e6c5e14881181fa4d9922cf, 23 pages.
+Both audits: ACCEPT WITH FIXES, 0 fatal, 0 major; 9 and 10 minor. No theorem, no lemma and no number changed. One formula inside a proof changed, (6.12); the bound that is used after it is the same.
+
+| Finding | Answer | New text or change |
+|---|---|---|
+| 3_1, M1 = 3_2, M8: Denisov (2009) is not cited; 3_2 also asks for Jeong, Yao and Zhou (Section 1.3) | applied; all four sources opened | text of 3_1, with one sentence on Jeong–Yao–Zhou; entries [De], [JYZ]. The last sentence differs from 3_1, see deviation 2 |
+| 3_1, M2: the inequality for p in Section 1.4 needs that Θ has its values between inf B and sup B | applied | "If the values of Θ lie between inf B and sup B everywhere, then …"; the exterior of the box gives additional small terms |
+| 3_1, M3: O is not exactly a hyperbolic point of u_b (Sections 1.4, 4.3) | applied, with a correction, see deviations 1 and 3 | "So the velocity u_c near O is that of a hyperbolic point, up to an error of the size b in the first component …" |
+| 3_1, M4: the entry [Sil] had lost the note on automated assistance | applied | "(not refereed; automated assistance disclosed by the author)", as in version 2 |
+| 3_1, M5 = 3_2, M6: α has two meanings | applied in the form of 3_1 | the order of the dissipation in the paper of Miao and Xue is called δ |
+| 3_1, M6: Remark 1.1 cites version 2 without numbers | applied; numbers compared with version 2 | [v2, Proposition 3.1], [v2, Theorem 3] |
+| 3_1, M7: "A larger power probably needs a repeated compression" has no support (Section 1.5) | applied | "For a larger power one would have to follow the change of the values ±b and the returning fluid more precisely, or to compress the front repeatedly. We have not tried this." |
+| 3_1, M8: date line | applied | "Version 3, 22 December 2026" |
+| 3_1, M9: C₂ has two meanings | applied | C₄ in Section 7.3 |
+| 3_2, M1: (6.12) is false for small t₁, where A < 0 | applied; the chain of inequalities was derived again | minimum with 1 in the two middle terms; the last bound κ^{1/3−18ε} is unchanged |
+| 3_2, M2: 7/10 ≤ λ ≤ 1 is not verified | applied | one sentence before the definition of R(t) |
+| 3_2, M3: (5.14) needs an absolute constant in front of √P | applied | "again with an absolute constant in front of √P" |
+| 3_2, M4: g(ψ) ∈ 𝒳 is used in Lemma 4.1 | applied | "Since g is odd, g(h) ∈ 𝒳 for h ∈ 𝒳." |
+| 3_2, M5: the value of χ_b for y ≤ 0 | applied | "This function vanishes for y ≤ ½y_b(t), in particular for y ≤ 0" |
+| 3_2, M7: p is formula (5.15) of Killworth and McIntyre, with the same sign | applied; page 478 seen | "It is the density of the finite-amplitude wave activity of Killworth and McIntyre [KM, (5.15)], and McIntyre and Shepherd [McS, (7.11)] interpret −p as the density of a pseudomomentum." |
+| 3_2, M9: the sentence on energy–Casimir functionals is true for sinusoidal flows only | applied, joined with the sentence before | "For sinusoidal flows on flat tori such functionals give stability if the frequency of the flow is the lowest one in the class of functions considered; see [WZ]." |
+| 3_2, M10: house style | applied | "new as far as we can tell" |
+| Hostile audit of the target, W2: that 2/3 is the limit of the construction is heuristic and must be marked | applied (Section 1.5) | "A heuristic count suggests that the exponent 2/3 is the limit of our construction; we do not suggest that it is the true order." |
+
+**Deviations from the audits**
+1. 3_1, M3: the replacement text said "No symmetry of 𝒦 fixes O". This is not right, because the reflection y ↦ −y fixes O. The paper says that the symmetries do not imply u_{c,1}(O) = 0, and that only the estimates (4.8)–(4.12) for u_c are used.
+2. 3_1, M1: instead of "Whether his argument can be used for the surface quasi-geostrophic equation is discussed in …" the paper says what Kiselev and Nazarov write in Section 1, Remark 3: Denisov's arguments can also be used for this equation. For a difficulty it refers to He and Kiselev, Section 1.
+3. The point of 3_1, M3 was applied to one more explanatory sentence, before Lemma 6.2 ("near which the flow is hyperbolic up to small errors").
+
+**Not used, because optional:** the references on linear Hamiltonian equations and on the cellular flow of the Euler equation (3_1, end of Section 3; hostile audit, Section 6). Hostile audit, W4, second part (t₁ has different meanings in Lemmas 6.2 and 6.4): both are local; not changed.

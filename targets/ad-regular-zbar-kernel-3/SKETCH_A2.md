@@ -47,3 +47,23 @@ Law (L) + steepest descent: for eps in L(phi):  gamma(t) sum eps_i alpha_i - sum
  => otherwise the directions split into two half circles, right: unbounded, left: bounded; special directions +-pi/2 (after rotation: gamma ~ e^{bt}, b > 0).
  If w has no other critical value on its level at phi = pi/2, then L(pi/2-0) = L(pi/2+0) = L(-pi/2+0)^perp, so alpha perp everything: contradiction. HENCE every critical value w has a partner w' != w with Im w' = Im w, and at phi = pi/2 the critical points lie on closed curves on which Im C is constant ("perfect cells").
  Then (to be done): perfect cells at all points and scales contradict osc C = O(1) on good curves (P5).
+
+## 5. How to finish (10:05 PT)
+Growth: gamma = -G/P (one cycle) is entire of exponential type; indicator diagram I. By duality for opposite directions not both gamma(t), gamma(-t) unbounded => I lies on a ray from 0; type 0 => gamma const = 0. Else gamma is exponentially unbounded on an OPEN HALF CIRCLE |arg t| < pi/2 (after rotation; b > 0).
+(alpha) Topological version: let w_1 be the RIGHTMOST critical value on its horizontal level {Im C = eta}. For phi = +-(pi/2 - delta) all other critical points of the level are strictly below w_1. So L_{w_1}(pi/2-delta) and L_{w_1}(-pi/2+delta) are the projections of L_eta(pi/2), L_eta(-pi/2) to the points over w_1; by duality at the level they span everything. gamma unbounded in both directions => alpha = 0 on w_1. CONTRADICTION. No perfect cells needed.
+   Gap: infinitely many critical points on one level (accumulating at E): finite duality may fail at points x of E where Im V_k(x) stays bounded.
+(beta) Analytic version (handles infinitely many points): Jacobian identity int phi dPhi_t ^ conj dPhi_s, t = ir, s = -ir', phi = cut-off at a level of Im C; stationary phase gives sum_p |alpha_p|^2 e^{i(r+r')Re C(p)} (u_p - gamma(ir)) conj(u_p - gamma(-ir')) = o(1)(...). E contributes nothing (cells of size e^{-Cr}, occupation time of a level by the martingale Im V_k is o(k)).
+   Highest multiplicity class m_* over all blow-up limits => dominated convergence.
+   gamma(ir) -> b_0 + c e^{ibr} with the same c, b_0 at both ends => sum |alpha_p|^2 |u_p - gamma_oo(r)|^2 = 0 for all r => gamma_oo constant => ... => contradiction.
+Multiplicities: hermitian pairing alpha_phi(conj alpha_{phi+pi}) = const(m) sum |a_p|^2 over the class of highest multiplicity.
+
+## 6. Positivity in arithmetic progressions (10:25 PT): replaces stationary phase sums and almost periodicity
+Identity (J), region D = U cut at a level of Im C, t = ir, s = -ir:
+   int_D e^{2ir Re C} [1 + r^2 (u - gamma(ir)) conj(u - gamma(-ir))] dA = small boundary term (E contributes nothing).
+If gamma(+-ir) = b_0 + c e^{+-ibr} + o(1), c != 0:
+   r in (2pi/b)Z:        (u-gamma(ir)) conj(u-gamma(-ir)) = |u - b_0 - c|^2,
+   r in (2pi/b)(Z+1/2):  ... = |u - b_0 + c|^2.
+ Summing over r against a positive definite weight gives a POSITIVE push-forward density in Re C, with a singularity at every critical point p unless u(p) = b_0 + c (first family) and u(p) = b_0 - c (second family). Contradiction. Only ONE critical point is needed for the lower bound; no control of the other ones.
+If gamma = const = b_0 (all directions): density of |u-b_0|^2: S = zbar + (u-b_0)/C' has no poles => entire => E in a line. Contradiction.
+If gamma(+-ir) ~ c(+-ir)^kappa e^{+-ibr}, kappa > 0: density of 1 alone: contradiction.
+Needed: (a) upper bound of the boundary term, uniform over all scales; (b) asymptotics of gamma on the special axis (exclude intermediate frequencies 0 < lambda < b).

@@ -25,3 +25,5 @@ The existence proof of this folder (Theorem 5, lattice) has no blind reconstruct
 `optional_lower_bound_and_entropy.tex` has not been audited and is not recorded.
 
 *Correction, 09:46 PT:* until now the table of files listed the md5 of the final version of `blind_reconstruction_A.md` for the version of 07:27 PT. See "Correction" in `../boltzmann-shock-profiles/AUDIT.md`.
+
+*Added, 10:16 PT:* the statement on every profile (Theorem 5 of `paper/boltzmann-shock-profiles`, Theorem 2 of the sheet N183; not Theorem 5 of `constructor_A.md`, which is the existence theorem) has one proof and three complete line-by-line readings (the reading of the recorder in the table above, `AUDIT_paper_1_v3.md` and `AUDIT_paper_2_v3.md` of the paper; the recorder and paper auditor 1 are the same reader), but no hostile audit and no blind reconstruction.

@@ -87,3 +87,12 @@ All of them are in draft 3, word for word (43 of 48 and 20 of 24 added lines) or
 - `check_inequalities.py`: Lemmas 2.1, 2.2, 5.2(i), 9.2, 10.4, 10.6, the mean over the angle in Section 11, the jump conditions. No violation.
 - `check_every_profile.py`: Section A.2, (A.10), (A.12), (A.13), the error in Step 3 of Lemma A.1, the first paragraph and the recursion of A.4; the two inequalities of the stronger form (B). No violation.
 - `lattice_shock.py`: finite systems with exact collisions as in Section 3 on small lattices (66–118 points, 15 000–86 000 collisions). There are exactly three collision invariants, the retraction of Section 4 has no violation, and for the Mach numbers 1.5, 2 and 3 the orbit between the two equilibria is found. Flux defect at most 1 percent, entropy balance up to 10, 7 and 5 percent (first order scheme), sup m_2/P = 2.2, 2.3, 2.5.
+
+## Corrections (22 December 2026, 10:15 PT, at the merge)
+
+The verdict, the results on the proofs, the minor points and the diffs are unchanged. Four sentences above say more than was checked:
+
+1. *Section 6, bibliography.* Also [Gr2] (Grad 1963, "Asymptotic theory of the Boltzmann equation. II") has no entry in Crossref; the search returns a different paper of the same year. So 48 of the 57 entries were compared, nine could not be. For [Po] only the English translation is in Crossref.
+2. *Section 7, `check_inequalities.py`.* "No violation" holds up to the Monte Carlo error: for Lemma 2.1 the sampled ratios are 0.990 (bound: at least 1), 1.002 and 1.004 (bound: at most 1).
+3. *Section 7, `lattice_shock.py`.* What was computed is a stationary solution on a finite interval with the two equilibria as boundary values, not an orbit on the whole line. The iteration was stopped after 3000 steps, when the change per step was about 5e-6; the tolerance 1e-9 was not reached. The flux defect is at most 1.1 percent. The entropy flux decreases only up to increases of at most 1e-3.
+4. *The same test, choice of the lattices.* They were chosen by a search such that both discrete Maxwellians with the given fluxes exist. On two coarser or shorter lattices that were tried before, the cold state does not exist for Mach number 2 and larger, and the first iteration failed there. For large n its existence is Proposition 6.3; the test says nothing about that.

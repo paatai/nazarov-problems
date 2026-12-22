@@ -1,0 +1,5 @@
+w=2.3000: D=106.92268, H_6(Z)=82.67885, lower bound 2 D H_6 = 17680.48802
+  with correction, eps=0.02: H/eps^7 = 5228.3567
+  with correction, eps=0.01: H/eps^7 = 8272.7614
+  with correction, eps=0.005: H/eps^7 = 751629.0263
+  with correction, eps=0.0025: H/eps^7 = 201232559.1227

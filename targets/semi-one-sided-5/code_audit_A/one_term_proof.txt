@@ -1,0 +1,13 @@
+k =  2: positive definite, smallest pivot 3.00000
+k =  3: positive definite, smallest pivot 5.00000
+k =  4: positive definite, smallest pivot 7.00000
+k =  5: positive definite, smallest pivot 9.00000
+k =  6: positive definite, smallest pivot 11.00000
+k =  7: positive definite, smallest pivot 8.78789
+k =  8: NOT positive, smallest pivot -76.74074
+k =  9: NOT positive, smallest pivot -3.30882
+k = 10: NOT positive, smallest pivot -17.89474
+k = 11: NOT positive, smallest pivot -38.10714
+k = 12: NOT positive, smallest pivot -64.69565
+identity: 0 failures in 300 random integer tests
+2000 random measures, k <= 7: relative error of the identity 7.7e-16, of (6.2) 7.0e-14; largest |d_k|^2/(4 M^2 G) = 1.000000

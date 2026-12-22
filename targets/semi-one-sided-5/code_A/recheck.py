@@ -3,7 +3,7 @@
 # the counterexamples of structure_test.py and gap_test.py, and random nontrivial cases of Conjecture X and of inequality (S).
 import math, random
 from flint import arb, acb, ctx
-from model import log_coeffs, delta_from_log, gram, cost_of, Head, mid
+from model import log_coeffs, delta_from_log, gram, cost_of, Head, mid, sq
 from random_test import logD
 from ode_test import Ecoef, Psi
 ctx.prec = 400
@@ -13,12 +13,12 @@ def cost_hp(atoms, K):
 
 def gap_hp(d, K):
     N = max(K); v = [acb(0)] * (N + 1); v[0] = acb(1); prev = 0; P2 = [arb(0)] * (N + 2)
-    for q in range(N + 1): P2[q + 1] = P2[q] + abs(d[q]) ** 2
+    for q in range(N + 1): P2[q + 1] = P2[q] + sq(d[q])
     for k in sorted(K):
         p = k - prev - 1; r = sum((d[k - m] * v[m] for m in range(prev + 1)), acb(0))
         for q in range(p + 1): v[k - q] = mid(v[k - q] - r / P2[p + 1] * d[q].conjugate())
         prev = k
-    return 0.5 * math.log(float(sum((abs(c) ** 2 for c in v), arb(0))))
+    return 0.5 * math.log(float(sum((sq(c) for c in v), arb(0))))
 
 def minimizer_hp(atoms, K):
     # returns (|v|^2, int |v|^2 dmubar) for the minimizer v, mubar = atoms normalized
@@ -34,8 +34,8 @@ def minimizer_hp(atoms, K):
     for m, x in atoms:
         z = (acb(0, 2) * pi * arb(x)).exp(); val = acb(0)
         for c in reversed(v): val = val * z + c
-        I += arb(m) / arb(M) * abs(val) ** 2
-    return float(sum((abs(c) ** 2 for c in v), arb(0))), float(I)
+        I += arb(m) / arb(M) * sq(val)
+    return float(sum((sq(c) for c in v), arb(0))), float(I)
 
 if __name__ == "__main__":
     # (i) structure_test: a fixed head for which a point mass is not the worst measure

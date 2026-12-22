@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+# python3 large_mass_climb.py X 150 61 5 40 7 60 (09:54 PT); python3 large_mass_climb.py UP 90 63 3 40 8 60 (10:06 PT); 22 December 2026
+X: 10743 climbs (seed 61, 150 s, 5 <= M <= 40, n <= 7, positions <= 60). Largest values (last column: 600-bit recheck):
+  +0.000000  M = 28.6577  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.40836)]  recheck +0.000000
+  +0.000000  M = 37.6423  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.09135)]  recheck +0.000000
+  +0.000000  M = 36.6390  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.84217)]  recheck +0.000000
+  +0.000000  M = 38.4016  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.68313)]  recheck +0.000000
+  +0.000000  M = 29.3576  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.51103)]  recheck +0.000000
+  +0.000000  M = 37.4441  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.19926)]  recheck +0.000000
+  +0.000000  M = 35.7974  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.66023)]  recheck +0.000000
+  +0.000000  M = 40.0000  K = [1, 2, 3, 4, 5, 6, 7]  atoms (weight, position) [(1.0, 0.6461)]  recheck +0.000000
+UP: 2014 climbs (seed 63, 90 s, 3 <= M <= 40, n <= 8, positions <= 60). Largest values (last column: 600-bit recheck):
+  +2.448399  M = 3.0000  K = [1, 2, 3, 4, 5, 6, 7, 8]  atoms (weight, position) [(1.0, 0.17604)]  recheck +2.448399
+  +2.448399  M = 3.0000  K = [1, 2, 3, 4, 5, 6, 7, 8]  atoms (weight, position) [(1.0, 0.8494)]  recheck +2.448399
+  +2.448399  M = 3.0000  K = [1, 2, 3, 4, 5, 6, 7, 8]  atoms (weight, position) [(1.0, 0.02933)]  recheck +2.448399
+  +2.448399  M = 3.0000  K = [1, 2, 3, 4, 5, 6, 7, 8]  atoms (weight, position) [(1.0, 0.55712)]  recheck +2.448399
+  +2.448399  M = 3.0000  K = [1, 2, 3, 4, 5, 6, 7, 8]  atoms (weight, position) [(1.0, 0.14845)]  recheck +2.448399
+  +2.448399  M = 3.0000  K = [1, 2, 3, 4, 5, 6, 7, 8]  atoms (weight, position) [(1.0, 0.63738)]  recheck +2.448399
+  +2.448398  M = 3.0000  K = [1, 2, 3, 4, 5, 6, 7, 8]  atoms (weight, position) [(0.9996, 0.34951)]  recheck +2.448398
+  +2.448398  M = 3.0000  K = [1, 2, 3, 4, 5, 6, 7, 8]  atoms (weight, position) [(0.999, 0.95196), (0.001, 0.95449)]  recheck +2.448398

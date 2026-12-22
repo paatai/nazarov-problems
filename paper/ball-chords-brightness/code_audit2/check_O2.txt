@@ -1,0 +1,33 @@
+ok    n=6 gamma 1.731777 (quadrature 1.731776), lambda <= 0.724958 (quadrature 0.723553)
+ok    n=12 gamma 2.001615 (quadrature 2.001615), lambda <= 0.710783 (quadrature 0.708819)
+ok    n=19 gamma 2.196214 (quadrature 2.196214), lambda <= 0.705609 (quadrature 0.703148)
+ok    integral of g against the entropy formula: 8.9e-15;  smallest (supersolution - exact radial solution) at the centre: 0.0106
+ok    n= 6 (E5) True, min log quotient about 0.7822, 69 balls; (5.5) True 1.428, 59 balls; Case 2 True
+ok    n= 7 (E5) True, min log quotient about 0.7253, 98 balls; (5.5) True 1.458, 79 balls; Case 2 True
+ok    n= 8 (E5) True, min log quotient about 0.6864, 106 balls; (5.5) True 1.584, 95 balls; Case 2 True
+ok    n= 9 (E5) True, min log quotient about 0.6643, 117 balls; (5.5) True 2.181, 123 balls; Case 2 True
+ok    n=10 (E5) True, min log quotient about 0.6385, 133 balls; (5.5) True 2.313, 133 balls; Case 2 True
+ok    n=11 (E5) True, min log quotient about 0.5703, 143 balls; (5.5) True 2.408, 149 balls; Case 2 True
+ok    n=12 (E5) True, min log quotient about 0.4973, 180 balls; (5.5) True 2.458, 166 balls; Case 2 True
+ok    n=13 (E5) True, min log quotient about 0.4408, 210 balls; (5.5) True 2.435, 185 balls; Case 2 True
+ok    n=14 (E5) True, min log quotient about 0.3870, 239 balls; (5.5) True 2.224, 217 balls; Case 2 True
+ok    n=15 (E5) True, min log quotient about 0.3113, 258 balls; (5.5) True 2.658, 239 balls; Case 2 True
+ok    n=16 (E5) True, min log quotient about 0.2441, 316 balls; (5.5) True 2.490, 258 balls; Case 2 True
+ok    n=17 (E5) True, min log quotient about 0.1663, 351 balls; (5.5) True 2.505, 275 balls; Case 2 True
+ok    n=18 (E5) True, min log quotient about 0.0899, 442 balls; (5.5) True 2.630, 291 balls; Case 2 True
+ok    n=19 (E5) True, min log quotient about 0.0109, 959 balls; (5.5) True 2.772, 315 balls; Case 2 True
+ok    n= 6 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.4477, at eta = 0.919
+ok    n= 7 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.2668, at eta = 0.923
+ok    n= 8 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.7202, at eta = 0.931
+ok    n= 9 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.5481, at eta = 0.935
+ok    n=10 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.9502, at eta = 0.355
+ok    n=11 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.8325, at eta = 0.346
+ok    n=12 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.7148, at eta = 0.336
+ok    n=13 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.5995, at eta = 0.329
+ok    n=14 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.4881, at eta = 0.322
+ok    n=15 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.3815, at eta = 0.319
+ok    n=16 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.2802, at eta = 0.312
+ok    n=17 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.1847, at eta = 0.309
+ok    n=18 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.0950, at eta = 0.301
+ok    n=19 direct minimisation: (min of (4.1) - upper bound)/(upper bound - 2) >= 0.0109, at eta = 0.298
+ALL OK

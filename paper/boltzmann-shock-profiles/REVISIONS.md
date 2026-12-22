@@ -2,6 +2,33 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/boltzmann-shock-profiles
 
+## Final version (22 December 2026, 10:16 PT)
+
+Basis: draft 3, `main.tex` md5 03a007e536143b4d3738753cb9642b74 (39 pages). Reason: the two paper audits of draft 3, both ACCEPT WITH FIXES, 0 fatal, 0 major, 3 minor. No theorem and no proof is changed; the numbers of all theorems, lemmas, propositions and formulas are those of draft 3. The bibliography has two new entries, [24] and [25]; the old [24]–[57] are now [26]–[59].
+
+Answers to `AUDIT_paper_1_v3.md`:
+
+| Point | Answer |
+|---|---|
+| m1, sentence after Theorem 5 on the number of proofs and readers | done: deleted. The status is in `STATUS.md` |
+| m2, sentence before Theorem 5 | done, in the words of the audit |
+| m3, Theorem 5(a), "with constants of the same kind" | done, in the words of the audit |
+| optional 1 (Theorem 5 without rho in L^2_loc) | not in the paper: optional, not part of the order for the merge. Checked line by line and correct; ready to apply (`STATUS.md`, "Not in the paper") |
+| optional 2 (weaker hypothesis on the energy) | the same |
+| optional 3 (Proposition 10.9: lower bound, total entropy production) | the same |
+
+Answers to `AUDIT_paper_2_v3.md`:
+
+| Point | Answer |
+|---|---|
+| m1 | the same point as m1 of audit 1 |
+| m2, Section 1.3, weak profiles for BGK models | done. In addition to the paper of 2010 on isentropic gas dynamics the survey of 2009 by the same authors is cited, because its Section 4 treats the BGK model of gas dynamics |
+| m3, (A.13), "one checks that" | done: the proof of the audit is printed after (A.13) |
+| optional (A) | the same statement as optional 1 of audit 1; same answer |
+| optional (B) (no hypothesis on the entropy production) | not in the paper: optional, and its proof needs a second reader (`STATUS.md`) |
+
+Both audits confirm that the fixes of the two audits of draft 1 are in the text. The last part of `AUDIT_paper_2_v3.md`, "Corrections", concerns that report, not the paper.
+
 ## Draft 3 (22 December 2026, 09:11 PT)
 
 Basis: draft 2, `main.tex` md5 88fb1e90853cec47e1b54d451094ccc9 (33 pages; in git). Reason: the results of N183 are recorded; order of the coordinator of 08:56 PT: status sentences as verified, part (2) of the sheet with the marking of the sheet. The numbers of Sections 1–12, of Theorems 1–4 and of all lemmas, propositions and formulas of draft 2 are unchanged. The proofs in Sections 2–9, 11 and 12 are unchanged.

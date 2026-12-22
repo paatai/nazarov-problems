@@ -57,8 +57,9 @@ def secII(K, dl, mu, r1, r2, sg):
         Hs = Hs+Hh[j]*(S_ if not K.f else fl(S_))
     z = r1*(2.*A2+s*A2s-.25)+2.*s*(r1*Gs+r2*Hs); E = r1*(dl*(2.*A1+s*A1s)-2.*s*A1)+(r1+r2-dl*r2)*(K.h*.25)
     perp = (a*sq(dl)+lin*(3.*s-2.*sq(s)))/(1.-th*K.mh)+T0; e1 = sg*E
+    # out = (|x|^2-1)/sg : |x|^2 = s^2 D, D = (1-mh th)^2+h^2 th^2 = 1 - 2 h m mu + h^2 (1+m^2) mu^2 (use (1-mh)^2 + h^2 = 1)
     # conditions: tau (2E + dl r1 tau) >= sg z^2 ; X = c - tau - al b ; Y = vv - e1 - dl^2 tau + (1-al) dl^2 b ; X Y > uv^2 ; perp - e1 - dl^2 (tau + al b) > 0
-    return dict(c1a=E, c1b=dl*r1, c1c=sg*sq(z), X=c, Y=vv-e1, e=sq(dl), uv2=sq(uv), pp=perp-e1, out=sq(s)*(sq(1.-th*K.mh)+sq(th)*(K.h*K.h))-1.)
+    return dict(c1a=E, c1b=dl*r1, c1c=sg*sq(z), X=c, Y=vv-e1, e=sq(dl), uv2=sq(uv), pp=perp-e1, out=r2*(mu*(K.h*K.h*(1.+K.m*K.m))-2.*K.mh)-r1*(2.-dl)*(sq(1.-th*K.mh)+sq(th)*(K.h*K.h)))
 
 def secL(K, dl, mu, r1, r2, sg):
     y = 1.-dl; t = -mu; o = ones(y); a, a_ = [poly2(co["al1"][:, :1], y, 0.*o, *q) for q in ((0, 0), (1, 0))]; b, b_ = [poly2(co["be1"][:, :1], y, 0.*o, *q) for q in ((0, 0), (1, 0))]
@@ -109,9 +110,14 @@ def secI(K, r, f):
     uu = Ga*S+aIf*(Co*dl)+20.*S*P1*r+(Co*(4.*r)+(1.-4.*r)*K.h)*.25; e1 = r*(aI*(2.*dl+g1)+aIr*rd)+P1*re; z = r*(bI*(2.*dl+g1)+bIr*rd)+P2*re+rq*z0
     uv = (Ga*Co-aIf*(S*dl)+Gb*S+bIf*(Co*dl)+20.*(Co*P1+S*P2)*r-6.*S*r*z0)*.5
     vv = dl*(Gb*Co-bIf*(S*dl))+Co*P2*(10.*r-12.*sq(r))-S*P2p*er-6.*Co*dl*r*z0+(K.h-r*Co)*.25
-    pp = ((1.-4.*r)*K.h+4.*Co*r)*.25+dl*(aR+a_*w)*fci*fs
+    # psi1/rho + (h-t)/4 = E/r Lam + (1-r) pp0, Lam = Psi1/sin(phi) + (h - cos phi)/4 >= 0 (Lemma 6), and 1/(1-r) >= 1 + r + ... + r^59
+    pp = ((1.-4.*r)*K.h+4.*Co*r)*.25+dl*(aR+a_*w)*fci*fs; geo = horner([o]*60, r)
+    pp = pp+er*geo*lam_term(P1, S, Co, K)
     # tau^2 >= e1^2 + z^2 ; X = uu - tau - al b ; Y = vv - dl tau + (1-al) dl b ; X Y > dl uv^2 ; pp - tau - al b > 0
     return dict(I=True, sqr=sq(e1)+sq(z), X=uu, Y=vv, e=dl, uv2=dl*sq(uv), pp=pp)
+def lam_term(P1, S, Co, K):                      # Lam on cells with phi >= 0.02, 0 (a valid lower bound) on the other cells
+    if K.f: return np.where(S > .02, P1/np.where(S > .02, S, 1)+(K.h-Co)*.25, 0.)
+    g = S.v.lo > .02; one_ = iv(np.where(g, 0., 1.)); S1 = Jet(S.v+one_, S.c+one_, S.g1, S.g2); J = P1/S1+(K.h-Co)*.25; k = np.where(g, 1., 0.); return J*iv(k)
 def third_h(K): return sixth if not K.f else 1/6
 sixth = of_arb(arb(1)/6)
 
@@ -129,23 +135,31 @@ def run(name, fun, chart, box, skip=None, n0=32, depth=9, budget=600.):
     """chart(x1,x2) -> arguments of fun"""
     t0 = time.time(); (a1, b1), (a2, b2) = box; g1, g2 = np.linspace(a1, b1, n0+1), np.linspace(a2, b2, n0+1); c1, c2 = [q.ravel() for q in np.meshgrid((g1[1:]+g1[:-1])/2, (g2[1:]+g2[:-1])/2)]; r1 = np.full(len(c1), (b1-a1)/n0/2); r2 = np.full(len(c1), (b2-a2)/n0/2); tot = 0; disc = 0; worst = 9.
     for lev in range(depth+1):
-        fail = []
+        fail = []; bad = np.zeros(6, int)
         for k in range(0, len(c1), 20000):
             u1, u2, s1, s2 = c1[k:k+20000], c2[k:k+20000], r1[k:k+20000]*(1+1e-12)+1e-15, r2[k:k+20000]*(1+1e-12)+1e-15
             F0 = lambda p, q: fun(FLC, *chart(FLC, p, q)); q0 = F0(u1, u2); ta = tau_float(q0); e_ = 1e-6; tx, ty = (tau_float(F0(u1+e_, u2))-tau_float(F0(u1-e_, u2)))/(2*e_), (tau_float(F0(u1, u2+e_))-tau_float(F0(u1, u2-e_)))/(2*e_)
             kap = np.zeros(len(u1))
             for g, l in ((1, 1), (1, -1), (-1, 1), (-1, -1)): kap = np.maximum(kap, tau_float(F0(u1+g*s1, u2+l*s2))-(ta+g*s1*tx+l*s2*ty))
-            be = beta_float(q0, ta)*(1-1e-9); ta = np.maximum(ta+1.5*kap+2e-6+.02*(s1+s2)**2, 1e-6+np.abs(tx)*s1*1.0001+np.abs(ty)*s2*1.0001)
-            J1, J2 = variables(u1, s1, u2, s2); Q = fun(IVC, *chart(IVC, J1, J2)); T = Jet(IV(dn(dn(ta-np.abs(tx)*s1*1.0001-np.abs(ty)*s2*1.0001)), up(up(ta+np.abs(tx)*s1*1.0001+np.abs(ty)*s2*1.0001))), iv(ta), iv(tx), iv(ty)); B = jet(iv(be)); L = lambda q: q.enc(s1, s2).lo
-            pos = T.v.lo > 0; I = "I" in Q
-            c_1 = sq(T)-Q["sqr"] if I else T*(2.*Q["c1a"]+Q["c1b"]*T)-Q["c1c"]; X = Q["X"]-T-B*al; Y = Q["Y"]-Q["e"]*T+Q["e"]*B*al1c; D = X*Y-Q["uv2"]; P = Q["pp"]-(T+B*al if I else Q["e"]*(T+B*al))
-            v = [L(c_1), L(X), L(Y), L(D), L(P)]; ok = pos & (v[0] >= 0) & (v[1] > 0) & (v[2] > 0) & (v[3] > 0) & (v[4] > 0)
+            ta = np.maximum(ta+1.5*kap+2e-6+.02*(s1+s2)**2, 1e-6+np.abs(tx)*s1*1.0001+np.abs(ty)*s2*1.0001)
+            J1, J2 = variables(u1, s1, u2, s2); Q = fun(IVC, *chart(IVC, J1, J2)); L = lambda q: q.enc(s1, s2).lo; I = "I" in Q; Bq = iv(1.) if I else None
+            affine = lambda ta: Jet(IV(dn(dn(ta-np.abs(tx)*s1*1.0001-np.abs(ty)*s2*1.0001)), up(up(ta+np.abs(tx)*s1*1.0001+np.abs(ty)*s2*1.0001))), iv(ta), iv(tx), iv(ty))
+            cond1 = lambda T: sq(T)-Q["sqr"] if I else T*(2.*Q["c1a"]+Q["c1b"]*T)-Q["c1c"]
+            for _ in range(4):                               # raise tau until tau^2 >= |eta|^2 is certified on the box
+                low = L(cond1(affine(ta))); slope = 2*ta if I else 2*np.asarray(q0["c1a"])+2*np.asarray(q0["c1b"])*ta; ta = np.where(low < 0, ta+1.3*np.maximum(-low, 0)/np.maximum(slope, 1e-3)+1e-9, ta)
+            if not I:                                        # near a zero of eta: a constant tau instead of an affine one
+                b0_, a0_ = L(Q["c1b"]), L(Q["c1a"]); k_ = (L(cond1(affine(ta))) < 0) & (b0_ > 1e-3)
+                tc = np.sqrt(np.maximum(-L(-Q["c1c"]), 0)/np.where(k_, b0_, 1))*1.000001+2*np.maximum(-a0_, 0)/np.where(k_, b0_, 1)+1e-7; ta, tx, ty = np.where(k_, tc, ta), np.where(k_, 0., tx), np.where(k_, 0., ty)
+            T = affine(ta); be = beta_float(q0, ta)*(1-1e-9); B = jet(iv(be))
+            pos = T.v.lo > 0
+            c_1 = cond1(T); X = Q["X"]-T-B*al; Y = Q["Y"]-Q["e"]*T+Q["e"]*B*al1c; D = X*Y-Q["uv2"]; P = Q["pp"]-(T+B*al if I else Q["e"]*(T+B*al))
+            v = [L(c_1), L(X), L(Y), L(D), L(P)]; bad = bad+np.array([(~pos).sum(), (v[0] < 0).sum(), (v[1] <= 0).sum(), (v[2] <= 0).sum(), (v[3] <= 0).sum(), (v[4] <= 0).sum()]); ok = pos & (v[0] >= 0) & (v[1] > 0) & (v[2] > 0) & (v[3] > 0) & (v[4] > 0)
             if "out" in Q: o = L(Q["out"]) > 0; disc += int((o & ~ok).sum()); ok |= o
             if skip is not None: ok |= skip(u1, u2, s1, s2)
             if ok.any(): worst = min(worst, float(np.min(np.where(ok & (v[3] > 0), v[3], 9))))
             tot += len(u1); f = ~ok; fail.append((u1[f], u2[f], s1[f], s2[f]))
         F = [np.concatenate(q) for q in zip(*fail)]
-        if os.environ.get("PROGRESS"): print("   ", name, "level", lev, "boxes", len(c1), "failed", len(F[0]), "%.0fs" % (time.time()-t0), [(round(float(a), 3), round(float(b), 3)) for a, b in list(zip(F[0], F[1]))[::max(1, len(F[0])//5)]], flush=True)
+        if os.environ.get("PROGRESS"): print("   ", name, "fails by condition", bad.tolist(), "level", lev, "boxes", len(c1), "failed", len(F[0]), "%.0fs" % (time.time()-t0), [(round(float(a), 3), round(float(b), 3)) for a, b in list(zip(F[0], F[1]))[::max(1, len(F[0])//5)]], flush=True)
         if len(F[0]) == 0: print("%-4s VERIFIED: %d boxes, %d outside the domain, depth %d, smallest lower bound of det %.1e (%.0fs)" % (name, tot, disc, lev, worst, time.time()-t0), flush=True); return True
         if lev == depth or time.time()-t0 > budget: break
         h1, h2 = F[2]/2, F[3]/2; c1 = np.concatenate([F[0]+a*h1 for a in (1, 1, -1, -1)]); c2 = np.concatenate([F[1]+a*h2 for a in (1, -1, 1, -1)]); r1 = np.tile(h1, 4); r2 = np.tile(h2, 4)

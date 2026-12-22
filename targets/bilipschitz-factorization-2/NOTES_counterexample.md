@@ -30,3 +30,19 @@ So the linearized question has a NEGATIVE answer. Next: nonlinear duality, to ex
   boundary); the source rho = grad(eta).grad(u) forces |FF| >= c lambda' on bh(E), if omega'(E) ~ omega(E) at all scales.
 * Diffusion heuristics: state n = p Im FF - Im F, dn = -Im(conj(F+in) dM), d log p = Re dM; under the measure conditioned on E, n is
   almost a martingale (drift <= C eps^{1/2}...), n_0 = lambda', but |n| <= C(L) lambda'' at the end. Contradiction for eps << 1.
+
+## Nonlinear step: a proof scheme that seems complete (saved during the work)
+Mismatch of fluxes. h L-bi-Lipschitz, U o h = u, v, V conjugates, v~ = V o h; on the boundary (x = conformal coordinate) n(x) = d(v~ - v)/dx,
+  F = 2(u o phi)_z,  p FF o bh = F + i n,  p = bh'.  |n| <= C_L |F|.
+Strategies = periodic pairs (b, g): phi' = e^b (sup 2y|b'| < 1/2), F = F_0 e^g.  N(F_0) = inf over strategies of the sup over all responses h
+  of the asymptotic mean of n. 0 <= N <= C_L |F_0|, homogeneous of degree 1.
+* Composition at a much smaller scale (compactness) => N is subharmonic in F_0, so N(re^{i t}) = r N(t), N'' + N >= 0, twice differentiable a.e.
+* One step: F_1 = F_0 + kappa G, b_1 = Lambda c G, |G| <= 1, Bloch norm of G <= c_0/Lambda. Extremality forces n = N(F_0) + kappa Re(conj(l) G) + O_{L^1}(kappa^2),
+  l = grad N(F_0). Two exact identities, phat = p/mean:
+  (E2) mean(phat log phat) <= mean(phat log(|F+in|/|mean(F+in)|))      (E1) mean(phat Re b_1) >= - C_L.
+  (E2) => ||q - kappa Re Y||_2 <= kappa ||Im Y||_2, Y = (G + i Re(conj(l)G))/(F_0 + i N(F_0)), phat = 1+q; Cauchy-Schwarz =>
+  mean(q Re(c_3 G)) >= (kappa/2) Re(c_2 conj c_3) mean|G|^2, c_3 = 1/FF_0 + i Re(1/FF_0) conj l, c_2 = -i conj(l)/conj(FF_0). For F_0 near i
+  Re(c_2 conj c_3) > 0 if N(i) > 0. Taking b_1 = -Lambda c_3 G/|c_3| contradicts (E1) as Lambda -> infinity. Hence N(i) = 0.
+* So for every eps there are boundary structures that force the flux ratio of U o h and u to be 1 + O(eps). Two such boundary pieces at places with
+  different values of phi^2 contradict the conservation of flux: flux(phi^2 grad u) is conserved, flux(grad U) is conserved.
+* G = S - S(0), S = exp(-Herglotz(Riesz product)).

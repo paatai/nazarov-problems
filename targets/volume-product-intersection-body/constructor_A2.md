@@ -125,7 +125,7 @@ As 0 ≤ ψ_K−φ_K ≤ 2ε, E(ψ_K−φ_K)² ≤ 2εe(K), hence
 
 **Lemma 4.** Let K_j be bodies with d_BM(K_j,B) → 1. There are T_j ∈ GL(n) such that the functions φ_j = φ_{T_jK_j} tend to 0 uniformly on S, Eφ_j = 0, and (φ_j)_2 = 0.
 
-*Proof.* Let K be a body and G_K(A) = ∫log‖Au‖_Kdσ(u), A ∈ SL(n). If rB is a ball contained in a multiple of K such that ‖x‖_K ≥ r|x|, and e is a unit vector with |A^Te'| = ‖A‖ for a unit vector e', e = A^Te'/‖A‖, then |Au| ≥ ⟨Au,e'⟩ = ‖A‖⟨u,e⟩, so G_K(A) ≥ log r + log‖A‖ + ∫log|⟨u,e⟩|dσ, and the last integral is a finite constant. So G_K has a minimum on SL(n), at A₀ say. Let K' = A₀^{−1}K. Then G_{K'} has its minimum at the identity. For a matrix N with trace 0, the substitution v = e^{tN}u/|e^{tN}u|, dσ(u) = |e^{−tN}v|^{−n}dσ(v), gives
+*Proof.* Let K be a body and G_K(A) = ∫log‖Au‖_Kdσ(u), A ∈ SL(n). Let r > 0 be such that ‖x‖_K ≥ r|x| for all x, let e' be a unit vector with |A^Te'| = ‖A‖ (operator norm), and e = A^Te'/‖A‖. Then |Au| ≥ |⟨Au,e'⟩| = ‖A‖|⟨u,e⟩|, so G_K(A) ≥ log r + log‖A‖ + ∫log|⟨u,e⟩|dσ, and the last integral is a finite constant. So G_K has a minimum on SL(n), at A₀ say. Let K' = A₀^{−1}K. Then G_{K'} has its minimum at the identity. For a matrix N with trace 0, the substitution v = e^{tN}u/|e^{tN}u|, dσ(u) = |e^{−tN}v|^{−n}dσ(v), gives
 
 G_{K'}(e^{tN}) = −∫φ_{K'}(v)|e^{−tN}v|^{−n}dσ(v) + ∫log|e^{tN}u|dσ(u).
 
@@ -177,7 +177,7 @@ which contradicts (6.1). If f = 0, then limsup 𝒟(IK_j)/N_j ≤ 0 by Step 3, w
 
 ## 7. Sharpness
 
-Let Y ≠ 0 be a spherical harmonic of degree 4 and let K_t be the star body with φ_{K_t} = tY. For small |t| it is convex, because ‖·‖_{K_t} is C²-close to |·| on S. For φ ∈ C²(S) the function ψ of the body with radial function e^{tφ} is tφ+½t²|∇φ|²+O(t³), uniformly. (In sup_{w'}[tφ(w')+log⟨w,w'⟩] only w' = exp_w(v) with |v| = O(t) matter, and there the bracket is tφ(w)+t⟨∇φ(w),v⟩−½|v|²+O(t³).) So by (4.2) 𝒟(K_t) = (n/2)t²Q(Y)+O(t³) = (n/2)(2n+8)t²‖Y‖²+O(t³). Further φ_{K_t*} = log R[e^{(n−1)tY}] = tMY+O(t²), where the error is t² times a function that is bounded in C². The same expansion gives 𝒟(IK_t) = (n/2)t²Q(MY)+O(t³) = (3/(n+1))²(n/2)(2n+8)t²‖Y‖²+O(t³). [The O(t²) part χ of φ_{K_t*}/1 enters 𝒟 only in the order t³: replacing tMY by tMY+t²χ changes Var and E|∇·|² by O(t³), and 𝒟 = n·½E|∇φ|²−n²Var φ+O(t³) for φ = O(t) in C².] So 𝒟(IK_t)/𝒟(K_t) → (3/(n+1))². ∎
+Let Y ≠ 0 be a spherical harmonic of degree 4 and let K_t be the star body with φ_{K_t} = tY. For small |t| it is convex, because ‖·‖_{K_t} is C²-close to |·| on S. For φ ∈ C²(S) the function ψ of the body with radial function e^{tφ} is tφ+½t²|∇φ|²+O(t³), uniformly. (In sup_{w'}[tφ(w')+log⟨w,w'⟩] only w' = exp_w(v) with |v| = O(t) matter, and there the bracket is tφ(w)+t⟨∇φ(w),v⟩−½|v|²+O(t³).) So by (4.2) 𝒟(K_t) = (n/2)t²Q(Y)+O(t³) = (n/2)(2n+8)t²‖Y‖²+O(t³). Further φ_{K_t*} = log R[e^{(n−1)tY}] = tMY+O(t²), where the error is t² times a function that is bounded in C². The same expansion gives 𝒟(IK_t) = (n/2)t²Q(MY)+O(t³) = (3/(n+1))²(n/2)(2n+8)t²‖Y‖²+O(t³). [The O(t²) part t²χ of φ_{K_t*} enters 𝒟 only in the order t³: replacing tMY by tMY+t²χ changes Var and E|∇·|² by O(t³), and 𝒟 = n·½E|∇φ|²−n²Var φ+O(t³) for φ = O(t) in C².] So 𝒟(IK_t)/𝒟(K_t) → (3/(n+1))². ∎
 
 ## 8. Proofs of the corollaries
 
@@ -195,9 +195,7 @@ C₁ⁿ|L|^{n+1} ≤ |K|ⁿ|K°|. (8.2)
 
 By Minkowski's first inequality and h_{L°} = 1/ρ_L on S, |K|^{(n−1)/n}|L°|^{1/n} ≤ (1/n)∫h_{L°}dS_K ≤ (C₂/n)∫ρ_L^n du = C₂|L|, that is |K|^{n−1}|L°| ≤ C₂ⁿ|L|ⁿ. Multiply by (8.2): C₁ⁿ|L|^{n+1}|K|^{n−1}|L°| ≤ C₂ⁿ|L|ⁿ|K|ⁿ|K°|, that is C₁ⁿ|L||L°| ≤ C₂ⁿ|K||K°|. This is (8.1). ∎
 
-**Corollary 3.** We may assume c < 1. Let δ = δ(n,c). The set of bodies K with B ⊂ K ⊂ √nB and d_BM(K,B) ≥ 1+δ is compact in the Hausdorff metric, and 𝒟 is continuous and positive on it; by John's theorem every body has a linear image in {B ⊂ K ⊂ √nB}. So there is η > 0 such that 𝒟(K) ≤ η implies d_BM(K,B) ≤ 1+δ. Choose δ' ≤ δ such that d_BM(K,B) ≤ 1+δ' implies 𝒟(K) ≤ η (possible since 𝒟(K) ≤ 2n log d_BM(K,B)). By induction 𝒟(I^mK) ≤ c^m𝒟(K) ≤ η, so Theorem 1 can be applied to I^mK. ∎
-
-[𝒟(K) ≤ 2n log d_BM: if 𝓔 ⊂ K ⊂ t𝓔, then |K||K°| ≥ |𝓔||(t𝓔)°| = t^{−n}κ_n²; so even n log t suffices.]
+**Corollary 3.** We may assume c < 1. Let δ = δ(n,c). The set of bodies K with B ⊂ K ⊂ √nB and d_BM(K,B) ≥ 1+δ is compact in the Hausdorff metric, and 𝒟 is continuous and positive on it; by John's theorem every body has a linear image in {B ⊂ K ⊂ √nB}. So there is η > 0 such that 𝒟(K) ≤ η implies d_BM(K,B) ≤ 1+δ. Choose δ' ≤ δ such that d_BM(K,B) ≤ 1+δ' implies 𝒟(K) ≤ η (possible since 𝒟(K) ≤ n log d_BM(K,B): if 𝓔 ⊂ K ⊂ t𝓔, then |K||K°| ≥ |𝓔||(t𝓔)°| = t^{−n}κ_n²). By induction 𝒟(I^mK) ≤ c^m𝒟(K) ≤ η, so Theorem 1 can be applied to I^mK. ∎
 
 **Corollary 4.** (b) ⇒ (a) is clear: 𝒟(IK) ≤ c_n𝒟(K) ≤ 𝒟(K), and equality in (a) gives 𝒟(K) = 0. (a) ⇒ (b): fix c = ½(1+(3/(n+1))²) and δ = δ(n,c). On the compact set {B ⊂ K ⊂ √nB, d_BM(K,B) ≥ 1+δ} the quotient 𝒟(IK)/𝒟(K) is continuous (K ↦ IK is continuous in the Hausdorff metric on this set, because A_K depends uniformly continuously on ρ_K), and it is < 1 by (a); so its maximum c' is < 1. Take c_n = max(c,c') and use the GL(n)-invariance. ∎
 

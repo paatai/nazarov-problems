@@ -1,0 +1,6 @@
+delta_1 + b = 0 ; delta_2 - 2(1-b^2)tan = 0
+b-hat at order 0 minus b: 0 ; X_2 - formula at three points: [True, True, True]
+X(first integral) = 0
+eps 0.020  F1 3.10440 (limit 3.10784)   F2 2.99168 (limit 2.99503)
+eps 0.010  F1 3.10698 (limit 3.10784)   F2 2.99419 (limit 2.99503)
+eps 0.005  F1 3.10762 (limit 3.10784)   F2 2.99482 (limit 2.99503)

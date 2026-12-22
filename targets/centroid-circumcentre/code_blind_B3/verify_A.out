@@ -1,0 +1,4 @@
+h in [0.79611002274572296, 0.79611002274572673], gamma = 3h/4 = 0.597082517059294
+II   VERIFIED: 113156 boxes, 0 outside the domain, depth 9, smallest lower bound of det 2.7e-09 (11s)
+IIa  VERIFIED: 35124 boxes, 0 outside the domain, depth 3, smallest lower bound of det 2.6e-08 (5s)
+IIb  VERIFIED: 56492 boxes, 0 outside the domain, depth 5, smallest lower bound of det 1.9e-10 (5s)

@@ -35,3 +35,11 @@ Notation: h = h_K, g = ‖·‖_K, A = |K ∩ u^⊥|, T K = (IK)°. Problem 5: h
 - **Main line: route (2), solutions only, n = 3.** Candidates for one scalar inequality that Problem 5 violates:
   (S_e) above; (V_∇) E_S|∇ log A_K|² ≤ E_S|∇ log h_K|² (equality for all K if n = 2); (COV) Cov_S(log ρ_K, log(h_K A_K)) > 0 if log ρ_K has no harmonic part of degree 2.
   All three hold in the tests so far with about 30 % to spare; none is proved.
+
+## 10:10 PT: what came out
+- Tests that killed candidates: (COV) and (V_∇) are false (balls cut by 12, respectively 6 planes; `code_A/cut_ball.py`, `code_A/cut_ball_energy.py`). S and S_e survive, with more than 30 % to spare.
+- **Conjecture S near ellipsoids** is proved, with the sharp factor (3/(n+1))² (`constructor_A2.md`).
+- **Problem 8 in ℝ³ is proved** (`constructor_A.md`). Way to it: for a solution of Problem 8 the surface area measure is known, so Minkowski's inequality can be used with *any* test body. With (IK)° it gives S;
+  with a ball it gives, after Hölder and Blaschke–Santaló, an isoperimetric deficit ≤ a Jensen gap of A_K. The gap is a variance of A_K = π·(mean of ρ² over great circles), and the deficit is an energy of ρ;
+  on harmonics of degree ≥ 4 the energy wins by a factor 8. In isotropic position everything can be bounded by one-dimensional facts, and one table with 13 rows finishes the proof.
+- Tried on the way and not used: a position with (ρ²)_2 = 0 (algebra slightly better, but the a priori bounds need planar convexity); minimal surface area position (|K∩u^⊥| ≤ |K|u^⊥|, cosine transform).

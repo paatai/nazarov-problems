@@ -29,3 +29,10 @@ Conditions per clopen piece: one identity (A) for all t, i.e. infinitely many sc
 
 ## 5. Bilinear relations (used by the other constructor; noted here only for the special case)
 int_Gamma Phi_s dPhi_t = ((s-t)/(s+t)) int_Gamma Phi_{s+t} d(conj z) - kappa(s,t) int_Gamma Phi_{s+t} dz, kappa(s,t) = (t-s)gamma(s+t) + s gamma(s) - t gamma(t). kappa = 0 iff gamma(t) = ct. So gamma = 0 and gamma = ct behave alike.
+
+## 6. Checks and details
+- Exact check of (A): a row of point masses D at the integers. L_s maps it to a row of spacing 1-s, so P_F(s;t) = (1-s) P_F(0; t/(1-s)), and P_F(0;t) = 2i sin(pi D t) (residues in w = e^{2 pi i z}). Hence d/ds log P_F at s=0 is pi D t cot(pi D t) - 1 = t gamma(t), the line type. (B) does not apply to the row: it has no linear growth, nu(F)/dist is not small.
+- Used in (B): linear growth gives nu(F) <= C_0 diam F, so nu(F)/dist -> 0; nu(F) >= c diam F makes the circle of radius sqrt(nu(F) dist) surround F.
+- (C), the composition: L_s L_{s'} z = (1 + s conj s') z - (s+s') conj z. With D_a z = az the pull-back of kappa_t under D_a is (1/conj a) kappa_{t/a}. The terms conj(s) s' cancel; s conj(s') has the coefficient kappa_t - t d/dt kappa_t.
+- Second variable: P_F(s;t) is holomorphic for |s| < 1. For |s| -> 1 the map L_s tends to a projection onto a line, so boundary values are given by projections of nu. For purely unrectifiable E almost all projections are singular and the boundary behaviour is wild (already the coefficient of t, which is constant, is not recovered from pointwise limits). Tried: Schwarz reflection in s = sigma^2, t = i sigma T; it only reproduces P_E = 2 pi i nu(E) t for a compact E without exterior field. No contradiction.
+- The moduli of the zeros of P_F, as functions on SL(2,R)/SO(2), are strictly subharmonic and by (A) critical at the identity. This is compatible with a minimum or a saddle. No contradiction.

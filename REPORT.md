@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 99 (81 answered positively or constructively, 18 disproved).
 - **Partially solved in this repository:** 63 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 179 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 180 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -64,7 +64,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N053 | partial | AD-regular purely unrectifiable sets and the kernel z̄/z²: Huovinen's set, self-similar sets and uniformly separated Moran sets are no examples; the question of Jaye and Nazarov stays open | partial. Let T_K be the singular integral with kernel K(z) = z̄/z². (A) If T_K is bounded on L²(μ), μ AD-regular and not uniformly rectifiable, then some blow-up limit ν of μ is reflectionless for K, has a constant density h, and its support is not contained … | [Singular integrals with kernel z̄/z^2 on self-similar and Moran sets](paper/ad-regular-zbar-kernel/main.pdf) |
 | N054 | partial | Measures whose principal-value Cauchy transform vanishes on them: all solutions without atoms are limits of explicit algebraic ones; on a line the positive ones are described completely | partial: all solutions without atoms are known as limits of explicit algebraic ones (complex solutions in total variation, positive ones after small motions of the plane); every solution is a sum of point masses and of a density on a rectifiable set, and a … | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf); [The structure of complex measures with vanishing principal-value Cauchy transform](paper/pv-cauchy-structure/main.pdf) |
 | N055 | partial | Nonzero reflectionless measures for the s-Riesz transform: mass at least R^(s/2+ε) in B(0,R) for 1 < s < 1.808 and 2 < s < 2.561, and a power lower bound for every s > 1 | partial: the answer to Question 10.4 of Jaye and Nazarov is yes for 1 < s < (1 + √97)/6 ≈ 1.808, for 2 < s < (1 + √17)/2 ≈ 2.561, and, if d ≤ 11, for 3 < s < (5 + √217)/6 ≈ 3.288: every nonzero measure μ on ℝᵈ with μ(B(x, r)) ≤ Λrˢ that is reflectionless for … | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) |
-| N056 | solved | If all operators with odd homogeneous kernels of non-integer degree −s are bounded on L²(μ), the Wolff energy condition holds, for every d and 1 < s < d; finitely many kernels suffice | solved: the answer is yes for every d and every non-integer s ∈ (1, d). If μ is a non-atomic locally finite measure on ℝ^d and all singular integral operators with odd homogeneous kernels Ω(x/\|x\|)\|x\|^(−s) are bounded on L²(μ), then the Wolff energy condition … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
+| N056 | solved | If all operators with odd homogeneous kernels of non-integer degree −s are bounded on L²(μ), the Wolff energy condition holds, for every d and 1 < s < d; finitely many kernels suffice | solved: the answer is yes for every d and every non-integer s ∈ (1, d). If μ is a non-atomic locally finite measure on ℝ^d and all singular integral operators with odd homogeneous kernels Ω(x/\|x\|)\|x\|^(−s) are bounded on L²(μ), then the Wolff energy condition … | [Homogeneous Calderón–Zygmund operators of non-integer dimension and the Wolff energy](paper/homogeneous-kernels-wolff-energy/main.pdf); [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
 | N058 | partial | If the square function of a measure is bounded on L², so are all singular integrals with odd kernels: direct proofs, without geometric energies, for all 0 < s < d if d ≤ 57, and for s ≤ 14 or s ≥ d−14 | partial: the question is answered for every s ∈ (0,d) if d ≤ 57 (for integers s also if d ≤ 59), and in every dimension d ≥ 2 for 0 < s ≤ 14 and for s ≥ d−14 (and for some further pairs). For these pairs let μ be a non-atomic locally finite measure on ℝᵈ. If … | [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf); [Square functions, Riesz transforms and all odd kernels of dimension greater than one](paper/square-function-riesz-all-odd-kernels/main.pdf) |
 | N059 | disproved | Structure of phi-symmetric measures - yes on the line, no in the plane | answer NO in every dimension d ≥ 2 and YES on the line. The expected structure (sums of flat pieces over a discrete set that is symmetric about each of its points) fails for every admissible cut-off: the vertex set of the honeycomb, and the triangular lattice … | [On the structure of φ-symmetric measures: the line, the honeycomb, and growth in the plane](paper/phi-symmetric-measures/main.pdf) |
 | N060 | partial | Reflectionless measures for Riesz transforms of codimension below one - rich product families and concentric spheres | partial: the reflectionless measures are much richer than the known examples (Lebesgue measure, one hyperplane, equally spaced hyperplanes with equal weights). For measures invariant under d−1 translations, reflectionless for R^s is equivalent to a … | [Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres](paper/reflectionless-products/main.pdf) |
@@ -163,7 +163,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N180 | solved | Degenerate evolution equation (Ax)′ = −x + 𝒢(x): small decaying solutions outside H¹(0,∞) exist exactly when the positive part of A has non-closed range (open: solutions of the bilinear model that are large in L^∞) | solved: for the bilinear model in the range of solutions that are small in L^∞. Let A₊ be the positive part of A (its restriction to the spectral subspace of (0,∞)). (a) If 𝒢 satisfies the condition (1.2) of the source, every bounded weak solution of (Ax)′ = … | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf); [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) |
 | N181 | disproved | Backward uniqueness fails for (Ax)′ = −x + 𝒢(x) with C^∞ nonlinearity 𝒢 of small derivative: two bounded solutions can coincide from some time on and differ at all earlier times | disproved: backward uniqueness fails in general under the smoothness condition (1.2) of the source. For every γ ∈ (0, 1/4] and every s > 1 there are a compact, injective, positive self-adjoint operator A and a C^∞ map 𝒢 with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ and all … | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf); [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) |
 | N182 | disproved | Failure of backward uniqueness for Lipschitz 𝒢 | answer: backward uniqueness can fail. For all γ, ε > 0 there are a bounded, self-adjoint, injective operator A on ℓ² without bounded inverse, a map 𝒢 with 𝒢(0) = 0 and Lipschitz constant at most γ, and a solution of (Ax)′ = −x + 𝒢(x) with sup norm at most ε … | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) |
-| N183 | solved | Boltzmann shock profiles exist at every Mach number: smooth and exponentially convergent for hard spheres; existence also for hard potentials and Maxwell molecules with bounded cut-off | solved: the Boltzmann equation has shock profiles at every Mach number larger than 1. Let M₋, M₊ be Maxwellians on ℝ³ that satisfy the Rankine–Hugoniot relations, the upstream state with Mach number larger than 1 (u₋ > 0, u₋² > (5/3)T₋); there is no smallness … | [Shock profiles of the Boltzmann equation at every Mach number](paper/boltzmann-shock-profiles/main.pdf) (in preparation) |
+| N183 | solved | Boltzmann shock profiles exist at every Mach number: smooth and exponentially convergent for hard spheres; existence also for hard potentials and Maxwell molecules with bounded cut-off | solved: the Boltzmann equation has shock profiles at every Mach number larger than 1. Let M₋, M₊ be Maxwellians on ℝ³ that satisfy the Rankine–Hugoniot relations, the upstream state with Mach number larger than 1 (u₋ > 0, u₋² > (5/3)T₋); there is no smallness … | [Shock profiles of the Boltzmann equation at every Mach number](paper/boltzmann-shock-profiles/main.pdf) |
 | N185 | solved | Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case) | answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) |
 | N186 | solved | Bernoulli factories with a finite α-th moment: the functions f are characterized by errors of local polynomial approximation, with a free ranking of the scales; no usual Besov condition is exact | solved: for every α > 0 a necessary and sufficient condition on f : [0,1] → (0,1) for a Bernoulli factory whose number N of tosses satisfies sup_p E_p N^α < ∞, and one for a factory with E_p N^α < ∞ at every p. The condition uses only the errors b_n(f; p) of … | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf); [Bernoulli factories with a finite moment: a characterization by local polynomial approximation](paper/factory-moments-characterization/main.pdf) |
 | N187 | solved | Every space of N exponentials has an orthonormal basis in L²(3I) that is bounded on I by an absolute constant | solved, in the strongest form: yes. There is an absolute constant C such that for every finite set of real frequencies ξ_1, …, ξ_N the space H = span{e^{iξ_j x}}, with the inner product of L²(3I) itself, has an orthonormal basis u_1, …, u_N with \|u_j\| ≤ … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf); [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) |
@@ -209,7 +209,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
 - `targets/ad-regular-zbar-kernel-3/`
-- `targets/ad-regular-zbar-kernel-4/`
+- `targets/ad-regular-zbar-kernel-4/` — N053: AD-regular purely unrectifiable sets and the kernel z̄/z²: Huovinen's set, self-similar sets and uniformly separated Moran sets are no examples; the question of Jaye and Nazarov stays open
 - `targets/basin-neighbour-tails/`
 - `targets/bilipschitz-factorization-2/`
 - `targets/boltzmann-shock-profiles-2/`
@@ -246,16 +246,17 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/odd-congruent-rectangle/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/p-harmonic-relaxation-2/`
+- `targets/packing-cantor-sums-3/`
 - `targets/pv-cauchy-measures-2/`
 - `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/random-sparse-zygmund-4/`
 - `targets/reflectionless-growth-3/`
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: A trigonometric polynomial with arbitrarily large gaps can have almost all of its L^p mass (0 < p < 2) on an arbitrarily short arc: there is no Salem–Ingham inequality in L^p
-- `targets/saw-maximal-paths-2/`
 - `targets/saw-maximal-paths-4/`
 - `targets/scalar-to-convex-body/`
 - `targets/semi-one-sided-5/`
+- `targets/semi-one-sided-6/`
 - `targets/separated-bumps/`
 - `targets/sqg-gradient-growth-3/`
 - `targets/sqg-gradient-growth-4/`
@@ -270,7 +271,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-179 final papers (each passed two independent paper audits), 3788 pages in total.
+180 final papers (each passed two independent paper audits), 3827 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -298,7 +299,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz](paper/bilipschitz-factorization/main.pdf) | N082 | 20 | final |
 | [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) | N150 | 24 | final |
 | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | N151 | 16 | final |
-| [Shock profiles of the Boltzmann equation at every Mach number](paper/boltzmann-shock-profiles/main.pdf) | N183 | 39 | in preparation |
+| [Shock profiles of the Boltzmann equation at every Mach number](paper/boltzmann-shock-profiles/main.pdf) | N183 | 39 | final |
 | [A negative answer to Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-counterexample/main.pdf) | N109 | 26 | final |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 16 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
@@ -362,7 +363,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Two-weight L^p inequalities for the Haar multiplier family: the copied list suffices](paper/haar-lp-two-weight/main.pdf) | N004 | 16 | final |
 | [The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra](paper/heat-smoothing-real/main.pdf) | N213 | 19 | final |
 | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) | N140 | 22 | final |
-| [Homogeneous Calderón–Zygmund operators of non-integer dimension and the Wolff energy](paper/homogeneous-kernels-wolff-energy/main.pdf) | — | 17 | final |
+| [Homogeneous Calderón–Zygmund operators of non-integer dimension and the Wolff energy](paper/homogeneous-kernels-wolff-energy/main.pdf) | N056 | 17 | final |
 | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) | N107 | 17 | final |
 | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) | N194 | 17 | final |
 | [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf) | N149 | 24 | final |
@@ -443,7 +444,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 44 | final |
 | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) | N089 | 23 | final |
 | [The number of nodal components of spherical harmonics](paper/spherical-harmonics-nodal-count/main.pdf) | N089 | 18 | final |
-| [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 22 | in preparation |
+| [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 23 | in preparation |
 | [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf) | N058 | 15 | final |
 | [Square functions, Riesz transforms and all odd kernels of dimension greater than one](paper/square-function-riesz-all-odd-kernels/main.pdf) | N058 | 30 | final |
 | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) | N146 | 12 | final |

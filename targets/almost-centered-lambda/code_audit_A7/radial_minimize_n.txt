@@ -1,0 +1,10 @@
+n=3 lambda= 0.200: |x|^(2-n): J/lambda=3.77;  min J/lambda=0.532 (grow, a=3, period 18); all: grow3:0.532 flat0:0.629; growth from max/e to max over 0.240/lambda; 1 s
+n=3 lambda= 0.100: |x|^(2-n): J/lambda=3.35;  min J/lambda=0.512 (grow, a=10, period 16); all: grow3:0.543 grow10:0.512 flat0:1.226 bumps8:0.701; growth from max/e to max over 0.130/lambda; 3 s
+n=3 lambda= 0.050: |x|^(2-n): J/lambda=3.15;  min J/lambda=0.570 (grow, a=10, period 19); all: grow3:0.608 grow10:0.570 grow30:0.720 flat0:1.544 bumps8:0.581 updown20:0.588; growth from max/e to max over 0.090/lambda; 6 s
+n=3 lambda= 0.020: |x|^(2-n): J/lambda=3.06;  min J/lambda=0.621 (grow, a=30, period 18); all: grow3:0.712 grow10:0.669 grow30:0.621 flat0:1.765 bumps8:0.631 updown20:0.669; growth from max/e to max over 0.066/lambda; 10 s
+n=3 lambda= 0.010: |x|^(2-n): J/lambda=3.02;  min J/lambda=0.691 (grow, a=30, period 24); all: grow3:1.150 grow10:1.069 grow30:0.691 flat0:2.108 bumps8:0.738 updown20:0.803; growth from max/e to max over 0.082/lambda; 15 s
+n=4 lambda= 0.200: |x|^(2-n): J/lambda=5.50;  min J/lambda=1.887 (grow, a=3, period 18); all: grow3:1.887 flat0:2.187; growth from max/e to max over 0.130/lambda; 1 s
+n=4 lambda= 0.100: |x|^(2-n): J/lambda=4.69;  min J/lambda=2.010 (grow, a=3, period 24); all: grow3:2.010 grow10:2.013 flat0:2.522 bumps8:2.086; growth from max/e to max over 0.105/lambda; 3 s
+n=4 lambda= 0.050: |x|^(2-n): J/lambda=4.31;  min J/lambda=2.169 (grow, a=3, period 35); all: grow3:2.169 grow10:2.169 grow30:2.190 flat0:2.640 bumps8:2.260 updown20:2.183; growth from max/e to max over 0.115/lambda; 6 s
+n=4 lambda= 0.020: |x|^(2-n): J/lambda=4.12;  min J/lambda=2.286 (grow, a=3, period 70); all: grow3:2.286 grow10:2.290 grow30:2.345 flat0:2.919 bumps8:2.367 updown20:2.327; growth from max/e to max over 0.135/lambda; 9 s
+n=4 lambda= 0.010: |x|^(2-n): J/lambda=4.05;  min J/lambda=2.392 (grow, a=10, period 47); all: grow3:2.393 grow10:2.392 grow30:2.460 flat0:3.187 bumps8:2.416 updown20:2.760; growth from max/e to max over 0.167/lambda; 22 s

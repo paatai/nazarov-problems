@@ -6,6 +6,9 @@
 from flint import acb, arb, acb_series, ctx
 import math
 
+def sq(x):                                          # |x|^2 without pow(): in python-flint a ball around 0 raised to ** 2 gives nan
+    return x.real * x.real + x.imag * x.imag if hasattr(x, 'imag') else x * x
+
 def log_coeffs(Q, atoms=(), arcs=(), depth=0.0):
     # s_q = -2 mu^(q), q = 1..Q
     pi = arb.pi(); s = [acb(0)] * (Q + 1)
@@ -53,7 +56,7 @@ class Head:
         x = [sum((self.inv[i][j] * g[j] for j in range(n)), acb(0)) for i in range(n)]
         num = self.d[k] - sum((g[i].conjugate() * self._y[i] for i in range(n)), acb(0)) if n else self.d[k]
         den = entry(self.G, k, k) - sum((g[i].conjugate() * x[i] for i in range(n)), acb(0))
-        return self.c2.real + abs(num) ** 2 / den.real, x, g, den, num
+        return self.c2.real + sq(num) / den.real, x, g, den, num
     def add(self, k):
         c2, x, g, den, num = self.gain(k); n = len(self.K); s = 1 / den
         inv = [[self.inv[i][j] + x[i] * x[j].conjugate() * s for j in range(n)] + [-x[i] * s] for i in range(n)]
@@ -72,4 +75,4 @@ def cost_of(d, G, K):
 
 def logP(d, x=None):
     x = len(d) - 1 if x is None else x
-    return 0.5 * math.log(float(sum((abs(d[q]) ** 2 for q in range(x + 1)), arb(0))))
+    return 0.5 * math.log(float(sum((sq(d[q]) for q in range(x + 1)), arb(0))))
