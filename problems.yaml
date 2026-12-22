@@ -3119,6 +3119,7 @@ problems:
   - spherical harmonics
   - Gaussian random fields
   recorded: '2026-12-22 05:15 PT'
+  recorded_commit: 'c9ea2cea'
 - id: N093
   slug: is-the-nodal-domain-containing-the-origin-a-s-of
   title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
