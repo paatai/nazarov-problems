@@ -2,15 +2,20 @@ Curated by Paata Ivanisvili
 
 # Status — paper/bernstein-extremal-structure
 
-**Status: draft 1, before the paper audits** (2026-12-21).
+**Status: FINAL** (21 December 2026, 16:24 PT).
 
 - Target: `targets/bernstein-extremal-structure` (problem N155, Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii, arXiv:0903.3652).
 - Paper: "The structure of the extremal entire function in Bernstein's approximation problem for |x|^p", author line "Curated by Paata Ivanisvili", 18 pages.
 - Verification of the content: `targets/bernstein-extremal-structure/AUDIT.md` (hostile audit A: VALID WITH FIXES; blind reconstruction A, level 1: VALID;
-  verdict VERIFIED). The paper itself has not been audited yet.
-- Files: `main.tex` (md5 c45c6a73aef07a2cc55b71aea1836215), `main.pdf` (md5 43fc567b718eebb9b2ad738e49f48472, 18 pages, one TikZ figure inside `main.tex`), `STATUS.md`.
-  Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull or underfull boxes; auxiliary
+  verdict VERIFIED).
+- Two independent paper audits of draft 1 (`main.tex` md5 c45c6a73aef07a2cc55b71aea1836215): `AUDIT_paper_1.md` (md5 19ec72cf54fd147446a37cea639c6638), ACCEPT WITH FIXES, fatal 0, major 0, minor 8;
+  `AUDIT_paper_2.md` (md5 30e86d79c491126e1f34a971918aa5d7), ACCEPT WITH FIXES, fatal 0, major 0, minor 8. No error in a theorem or in a proof was found.
+- Applied fixes: all of M1–M8 (audit 1) and m1–m8 (audit 2): [p/2], E and the constant L explained, arcsin extended in Section 4, credit and the new references [6] and [12], Remark 3.4 deleted,
+  Remark 9.3 clarified, wording. M8 is used without its numerical clause, as an open question; the optional text of audit 2 (its Section 8, item 1) is not in the paper.
+- Files: `main.tex` (md5 21f017d89147498db1ba82a7636f3c3d), `main.pdf` (md5 aadb8710a97f6eadb5c41cf16805476c, 18 pages, one TikZ figure inside `main.tex`), `STATUS.md`.
+  Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes; auxiliary
   files deleted.
+- The map and the deviations below hold for the final version. The last two sections describe draft 1 (before the audits).
 
 Short names of the sources: **C** = `constructor_A.md` (md5 bf0dca89…), **B** = `blind_reconstruction_A.md` (md5 270e7333…), **H** = `audit_hostile_A.md`
 (md5 fd700fe9…), **S** = `problems/N155-*/problem.tex`.
@@ -35,7 +40,6 @@ Short names of the sources: **C** = `constructor_A.md` (md5 bf0dca89…), **B** 
 | Lemma 3.1 (two families) | B Lemma 3; C Lemmas 4.2, 4.3 | B |
 | Lemma 3.2 (argument principle) | C Lemma 4.1 (variable t = z²); B Lemma 4 | C, written in the right half-plane |
 | Lemma 3.3 (comparison with arcsin) | B Lemma 5; C Lemma 7.1, Step 1 | B |
-| Remark 3.4 (strip identity) | H §4 (paragraph on Section 7) and R1 | stated, not used |
 | Proposition 4.1 (scaling limit) | B Lemma 6; C 5.3, 6.1, 6.2, 7.1 | B |
 | Lemma 5.1 (signs give v → 0 or π) | C Lemma 8.1, with the correction H F1 | C |
 | Lemma 5.2 (expansion at infinity) | C Lemma 8.2; B Lemma 7, (4) and (5) | decay as in C, derivative and expansion as in B |
@@ -60,11 +64,11 @@ Short names of the sources: **C** = `constructor_A.md` (md5 bf0dca89…), **B** 
    remark at the end of B §6. The relation ψ(z)/z → 1 in the closed half-plane is a conclusion in the paper.
 2. **Remark (a) of Lubinsky (2007).** H F3 and S say that Lubinsky's remark "this limit apparently fails" is wrong. In the author's version the condition is printed
    with e^{2y} in place of e^y (the form for exponential type 2, which is the normalization of Section 3 there). As printed, for type 1, it does fail; the
-   correct condition of Akhiezer for type 1 has e^y and holds. Remark 9.3 says this precisely. The sheet should be corrected in the same way.
+   correct condition of Akhiezer for type 1 has e^y and holds. Remark 9.3 says this precisely. The sheet has been corrected in the same way (`code_audit2/sheet_fixes.diff`).
 3. **Bibliography.** (a) Bernstein 1938: Math-Net gives pages 169–190 (S: 169–180); Lubinsky's papers cite pp. 181–190 for the French version. (b) Bernstein
    1914: the title is "… de degrés donnés" (Crossref; S: "des degrés"). (c) Peherstorfer–Yuditskii is published: J. Math. Phys. Anal. Geom. 3 (2007), no. 1,
    95–108; Theorem 7.1 is cited from the arXiv version. (d) Akhiezer, Engl. transl.: pages 1–30 as in H and in Lubinsky's paper; Crossref has 1–31, but the next article
-   of the volume starts on p. 31.
+   of the volume starts on p. 31. The data of S in (a)–(c) are those before the correction of the sheet on 21 December 2026.
 4. Remark 9.3 contains one short justification that is not in the sources: the points y_k are separated (Bernstein's inequality), so that Akhiezer's function Ω is
    of exponential type.
 5. Lemma 3.3: the maximum principle with the exceptional point ∞ is proved with the function log|z + 2| instead of a citation.
@@ -77,11 +81,12 @@ Crossref: NPVY, Lubinsky 2007, Bernstein 1914, Eremenko–Yuditskii 2007 and 201
 Math-Net: Bernstein 1938. Repository of Kharkiv University: Akhiezer 1965 (full text; Theorem 1 read, p. 113). Journal page and arXiv: Peherstorfer–Yuditskii. Boas: volume
 data from the review of the book in Crossref; Theorem 6.2.4 as in B. The quotations from NPVY were compared with the TeX source of arXiv:0903.3652v1, those from Lubinsky (2007)
 with the author's version of November 14, 2005; Problems 2.1 and 2.2 of Lubinsky (2017) with the author's version.
+Added after the audits: Eremenko–Yuditskii 2011 (arXiv:1008.3765, journal data 114 (2011), 285–315) and Ortega-Cerdà–Radchenko–Seip (arXiv:2612.21879, abstract and introduction read).
 
 ## Checks of the draft
 
 - Own numerical test of the transcribed formulas (30-digit arithmetic, outside the repository, evidence only), for p = 1/2, 1, 3, 3.7, 5.3 and m = 5, 6 or 7, both families: signs and
-  alternation in Lemma 3.1, number of zeros ℓ in Lemma 3.2 (c = −0.93, 0, 0.6), inequality (3.4) at 12 random points, the identity in Remark 3.4 (agreement to 10 digits or more), and, for family I,
+  alternation in Lemma 3.1, number of zeros ℓ in Lemma 3.2 (c = −0.93, 0, 0.6), inequality (3.4) at 12 random points, the identity in Remark 3.4 of the draft (now deleted; agreement to 10 digits or more), and, for family I,
   formulas (6.2)–(6.4) for the scaled polynomials with W ≥ p and v' > 0. All checks passed.
 - Names: the Acknowledgments subsection contains exactly the disclosure sentence of `targets/ROLES.md`; no other names of tools or companies.
 

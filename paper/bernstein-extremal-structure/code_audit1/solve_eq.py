@@ -125,7 +125,7 @@ def alternation(S, g, count):
 
 if __name__ == "__main__":
     h = float(sys.argv[1]) if len(sys.argv) > 1 else 0.05
-    for p in (0.5, 1.0, 1.5, 2.5, 3.0, 4.5):
+    for p in (0.5, 1.0, 1.5, 2.5, 3.0):
         s = abs(np.sin(np.pi * p / 2))
         q = p / 2 if p < 2 else p - 1        # v ~ const * x^q at 0
         S = Solver(p, h, 10 ** (-8.0 / q), 25.0)

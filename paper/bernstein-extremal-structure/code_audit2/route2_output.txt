@@ -1,0 +1,18 @@
+A. Stieltjes representation: (Delta - sigma c M)/X_c = kappa + (s/pi) int_0^inf x^(p/2) dx / (X_c(-x)(x+t)), both families
+   p=0.5 family 1: largest relative error 3.3e-51
+   p=0.5 family 2: largest relative error 1.5e-51
+   p=1 family 1: largest relative error 3.3e-50
+   p=1 family 2: largest relative error 4.8e-51
+   p=3 family 1: largest relative error 8.4e-50
+   p=3 family 2: largest relative error 6.7e-50
+   p=3.7 family 1: largest relative error 9.7e-49
+   p=3.7 family 2: largest relative error 1.4e-49
+B. For the extremal function: psi_0'(z) has positive imaginary part in the first quadrant; Re psi_0 > Re z; Im psi_0 - Im z in (0,pi)
+   p=0.5: min Im psi_0' = 0.00129, min(Re psi_0 - Re z) = 0.003786, points without admissible branch 0, with several 0
+   p=1: min Im psi_0' = 0.005329, min(Re psi_0 - Re z) = 0.01181, points without admissible branch 0, with several 0
+   p=3: min Im psi_0' = 0.002687, min(Re psi_0 - Re z) = 0.009972, points without admissible branch 0, with several 0
+C. sin v <= x^p/(L sinh x) for the extremal function (consequence of u > x), and phi_0(x_k) = k pi, x_k <= k pi
+   p=0.5: max of sin v * L sinh x / x^p = 0.806821
+   p=1: max of sin v * L sinh x / x^p = 0.676828
+   p=3: max of sin v * L sinh x / x^p = 0.422754
+

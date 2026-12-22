@@ -46,7 +46,7 @@ Let $p>0$ not be an even integer, and let $E_n(p)$ be the error of best uniform 
 \section{Introduction}\label{s:intro}
 
 \subsection{The problem}\label{ss:problem}
-Let $p>0$ be a number that is not an even integer. For $n\ge0$ let
+Let $p>0$ be a number that is not an even integer, and let $[p/2]$ denote the integer part of $p/2$. For $n\ge0$ let
 \[
 E_n(p)=\min_{\deg P\le n}\ \max_{-1\le x\le1}\bigl||x|^p-P(x)\bigr| ,
 \]
@@ -62,10 +62,10 @@ An entire function $G$ is of exponential type at most $1$ if for every $\eta>0$ 
 \begin{equation}\label{eq:conv}
 n^pP_n(z/n)\longrightarrow F(z)\qquad(n\to\infty)
 \end{equation}
-locally uniformly in $\C$. We call $F$ the \emph{extremal function}. It is even, and it is real on $\R$. Neither $F$ nor $\mu(p)$ is known explicitly. For $p=1$, Varga and Carpenter \cite{VC} computed $\mu(1)=0.2801694990\dots$ and disproved a guess of Bernstein about this number.
+locally uniformly in $\C$. We call $F$ the \emph{extremal function}. It is even, and it is real on $\R$. Neither $F$ nor $\mu(p)$ is known explicitly; for the norms of $L^1$ and $L^2$ in place of the uniform norm the corresponding constants and functions are known, see \cite[Section~2]{Lu17}. For $p=1$, Varga and Carpenter \cite{VC} computed $\mu(1)=0.2801694990\dots$ and disproved a guess of Bernstein about this number.
 
 \subsection{The conjecture}\label{ss:conj}
-Nazarov, Peherstorfer, Volberg and Yuditskii \cite{NPVY} studied the best polynomial approximation of $|x|^p$ on two intervals $[-1,-a]\cup[a,1]$, $0<a<1$. They represented the best polynomial with the help of a conformal map of a quadrant onto a region in a half-strip \cite[Theorem~5.1]{NPVY}. For $a=0$ and the extremal function $F$ they write, by analogy,
+Nazarov, Peherstorfer, Volberg and Yuditskii \cite{NPVY} studied the best polynomial approximation of $|x|^p$ on two intervals $[-1,-a]\cup[a,1]$, $0<a<1$. They represented the best polynomial with the help of a conformal map of a quadrant onto a region in a half-strip \cite[Theorem~5.1]{NPVY}. For $a=0$ and the extremal function $F$ they write, by analogy (here $E$ is the error, that is, $E=\mu(p)$),
 \[
 F(z)=z^p+(-1)^{[\frac p2]}E\cos\phi(z),\tag*{\cite[(7.1)]{NPVY}}
 \]
@@ -90,7 +90,7 @@ Second, the right-hand side of (7.6) is the one for $p=1$. Formula (7.5), which 
 \begin{equation}\label{eq:EQ}
 L\sin v(x)\sinh u(x)=\sgn(x)|x|^p,\qquad x\in\R .
 \end{equation}
-Proposition~\ref{prop:printed} below shows that for $p\ne1$ the printed equation is not possible. Third, after the conjecture the authors of \cite{NPVY} write: ``The curve has the asymptote $v\to\pi$, $x\to\infty$.'' This property is not among the conditions listed in the conjecture. We prove it, and we show that it is an essential condition: without it the map is not determined.
+Proposition~\ref{prop:printed} below shows that for $p\ne1$ the printed equation is not possible. Third, after the conjecture the authors of \cite{NPVY} write: ``The curve has the asymptote $v\to\pi$, $x\to\infty$.'' This property is not among the conditions listed in the conjecture, and the constant $L$ is not specified there. We prove the property, we find $L$, and we show that the property is an essential condition: without it neither $L$ nor the map is determined.
 
 \subsection{Results}\label{ss:results}
 We write $\HH=\{\Im z>0\}$ and $\ol\HH=\{\Im z\ge0\}$. For a function $\psi$ on $\ol\HH$ we always write $u(x)=\Re\psi(x)$ and $v(x)=\Im\psi(x)$, $x\in\R$. The function $z^p$ is the principal branch in $\{\Re z\ge0\}$, and $0^p=0$.
@@ -206,7 +206,7 @@ There are points $0=y_0<y_1<y_2<\cdots$ with $y_j\in((j-1)\pi,j\pi)$ for $j\ge1$
 Nevertheless $F_L$ is not a function of best approximation, because $L|\sin\frac{\pi p}2|>\mu(p)=A(p)$.
 \end{theorem}
 
-For the functions $F_L$ the numbers $y_j-(j-1)\pi$ tend to $\pi$, while for the extremal function they tend to $0$. This is the difference that matters.
+For the functions $F_L$ the numbers $y_j-(j-1)\pi$ tend to $\pi$, while for the extremal function they tend to $0$. By the next theorem this difference distinguishes the extremal function.
 
 \begin{theorem}[A sufficient condition; a case of Akhiezer's theorem]\label{thm:Akh}
 Let $F_1$ be an entire function of exponential type at most $1$ with $M_1:=\sup_\R||x|^p-F_1|<\infty$. Suppose that there are points $0=y_0<y_1<y_2<\cdots$ with
@@ -216,12 +216,12 @@ Let $F_1$ be an entire function of exponential type at most $1$ with $M_1:=\sup_
 Then $F_1=F$ and $M_1=\mu(p)$. Conversely, $F$ satisfies \eqref{eq:Akhcond}, and the upper limit is $0$.
 \end{theorem}
 
-The first part of Theorem~\ref{thm:Akh} is a case of a theorem of Akhiezer \cite[Theorem~1]{Ak65}; see Remark~\ref{rem:Akh}. Our proof is independent of his and uses Jensen's formula.
+For functions $F_1$ that are real on $\R$, the first part of Theorem~\ref{thm:Akh} is a case of a theorem of Akhiezer \cite[Theorem~1]{Ak65}; see Remark~\ref{rem:Akh}. Our proof is independent of his and uses Jensen's formula.
 
 \subsection{Earlier work, and what is new}\label{ss:credit}
-The existence of $\mu(p)$ and the identity $\mu(p)=A(p)$ are due to Bernstein. The uniqueness of $F$, the convergence \eqref{eq:conv} and the conditions \eqref{eq:Lub} for $F$ are due to Lubinsky. We do not use these results; proofs of them are contained in the proof of Theorem~\ref{thm:structure} (see Proposition~\ref{prop:extremal}). We read \cite{Lu07} in the author's version of November 2005 (dated November 14, 2005), and we did not have access to the printed version, so that the numbering and the quoted words may differ there.
+The existence of $\mu(p)$ and the identity $\mu(p)=A(p)$ are due to Bernstein. The uniqueness of $F$, the convergence \eqref{eq:conv} and the conditions \eqref{eq:Lub} for $F$ are due to Lubinsky. We do not use these results; proofs of them are contained in the proof of Theorem~\ref{thm:structure} (see Proposition~\ref{prop:extremal} and, for \eqref{eq:Lub}, Lemma~\ref{lem:FfromPsi}). We quote \cite{Lu07} from the author's version dated November 14, 2005; the numbering and the wording may be different in the printed version.
 
-For $0<a<1$ the representation of the best polynomial by a conformal map is \cite[Theorem~5.1]{NPVY}. Its proof uses Chebyshev's theorem and the argument principle, and a remark after it uses the rule of signs. For $a=0$ the authors say in their introduction that ``up to the last step in this problem, we can follow the same program'', where the last step is the explicit solution of the equation. Our treatment of polynomials in Section~\ref{s:poly} follows this program. We supply a complete proof for $a=0$, the passage to the limit, the behaviour at infinity, the monotonicity, the uniqueness and the classification. A model for representations of this kind is the theorem of Eremenko and Yuditskii \cite{EY07} on the approximation of $\sgn(x)$ by entire functions, in which the curve is explicit; see also their survey \cite{EY12}.
+For $0<a<1$ the representation of the best polynomial by a conformal map is \cite[Theorem~5.1]{NPVY}; the case $p=1$ is contained in the earlier paper \cite[Theorem~7.1]{PY}. The proof in \cite{NPVY} uses Chebyshev's theorem and the argument principle, and a remark after it uses the rule of signs. For $a=0$ the authors say in their introduction that ``up to the last step in this problem, we can follow the same program'', where the last step is the explicit solution of the equation. Our treatment of polynomials in Section~\ref{s:poly} follows this program. We supply a complete proof for $a=0$, the passage to the limit, the behaviour at infinity, the monotonicity, the uniqueness and the classification. A model for representations of this kind is the theorem of Eremenko and Yuditskii \cite[Theorem~3]{EY07} on the approximation of $\sgn(x)$ by entire functions, in which the curve is explicit; see also \cite{EY11} and their survey \cite{EY12}. In the recent preprint \cite{ORS} the minimizers of $\int_\R|f(x)|^q\,dx$, $0<q<\infty$, among the entire functions $f$ of exponential type at most $\pi$ with $f(0)=1$ are described by conformal maps of the half-plane onto explicit regions.
 
 As far as we know, Theorems \ref{thm:structure}, \ref{thm:unique}, \ref{thm:class} and \ref{thm:altern} are new, and so is Theorem~\ref{thm:points} except for the known inclusion $x_k\in[(k-1)\pi,k\pi]$. Proposition~\ref{prop:printed} is an immediate consequence of formula (7.5) of \cite{NPVY}. We do not find an explicit formula for $\psi_0$ or for $\mu(p)$; compare Problems~2.1 and~2.2 in \cite{Lu17}.
 
@@ -433,17 +433,9 @@ By Lemmas~\ref{lem:omit} and~\ref{lem:lift} there is an analytic $\Phi\colon Q\t
 \emph{Comparison.} Let $h(z)=\Re\Phi(z)-2\ell\,\Re\arcsin z$. As $z\to\infty$ in $\ol Q$, we have $|G|\to\infty$, hence $\Im\Phi\to\infty$ and $e^{-i\Phi}=2G-e^{i\Phi}=\frac{2\sigma a_m}Mz^{2m}(1+o(1))$. So $\Re\Phi(z)=-2m\arg z+\mathrm{const}+o(1)$ is bounded near infinity, and $h$ is bounded on $\ol Q$. Both $\Phi$ and $\arcsin$ are real on $(0,1)$. By reflection, $h(\bar z)=h(z)$ defines a bounded harmonic function in the domain $\Pi\setminus[1,\infty)$, which is continuous up to the boundary. Its boundary values are $\ell\pi-2\ell\frac\pi2=0$ on both sides of $[1,\infty)$ and $\Re\Phi(i|y|)\in[0,\pi)$ at the points $iy$ of the imaginary axis. For $\eps>0$ the maximum principle applies to $h-\pi-\eps\log|z+2|$ and to $-h-\eps\log|z+2|$, because $\log|z+2|$ is positive in $\ol\Pi$ and tends to infinity as $z\to\infty$. With $\eps\to0$ we get $0\le h\le\pi$.
 \end{proof}
 
-\begin{remark}\label{rem:strip}
-The substitution $z=\sin w$ maps the strip $\{0<\Re w<\frac\pi2\}$ onto $\Pi\setminus[1,\infty)$. The Poisson formula for the strip gives the identity
-\[
-\Phi(\sin a)-2\ell a=\frac1\pi\int_{-\infty}^\infty\Re\Phi(i\sinh|\tau|)\,\frac{\sin2a}{\cosh2\tau-\cos2a}\,d\tau\qquad\Bigl(0<a<\frac\pi2\Bigr),
-\]
-which refines \eqref{eq:compare} on the interval $(0,1)$. In the scaling limit of the next section it becomes the first formula in \eqref{eq:phireal}. We do not use it.
-\end{remark}
-
 \section{The scaling limit}\label{s:limit}
 
-For a pair $(P,M)$ from one of the two families, let $\Phi$ be the function of Lemma~\ref{lem:compare}. It is real on $(0,1)$, so by reflection, $\Phi(\bar z)=\ol{\Phi(z)}$, it extends to an analytic function in $\Pi\setminus[1,\infty)$. Let $n=2m$ and
+For a pair $(P,M)$ from one of the two families, let $\Phi$ be the function of Lemma~\ref{lem:compare}. It is real on $(0,1)$, so by reflection, $\Phi(\bar z)=\ol{\Phi(z)}$, it extends to an analytic function in $\Pi\setminus[1,\infty)$. We extend $\arcsin$ in the same way; then \eqref{eq:compare} holds in $\Pi\setminus[1,\infty)$. Let $n=2m$ and
 \begin{equation}\label{eq:scaling}
 \lambda_m=n^pM,\qquad P^*_m(z)=n^pP(z/n),\qquad \Phi_m(z)=\Phi(z/n).
 \end{equation}
@@ -794,7 +786,7 @@ For the weight $1$ and the type $1$, Akhiezer's theorem \cite[Theorem~1]{Ak65} i
 \end{equation}
 Then $\sup_\R|f-G|>e$ for every other entire function $G$ of exponential type at most $1$.
 
-In the situation of Theorem~\ref{thm:Akh} (with $F_1$ real on $\R$) the points are $0,\pm y_1,\pm y_2,\dots$, and one takes $\Omega(z)=z\prod_{k\ge1}(1-z^2/y_k^2)$. This function is of exponential type, because the differences $y_{k+1}-y_k$ are bounded from below: the derivative of $|x|^p-F_1$ is bounded on $[1,\infty)$, by \eqref{eq:repr}, because $\phi_0'$ is bounded there, and by Bernstein's inequality for the bounded function $F_1-F$. If $y_k\le\pi(k-1+a)$ for all large $k$, then a comparison with
+In the situation of Theorem~\ref{thm:Akh} (with $F_1$ real on $\R$) the points are $0,\pm y_1,\pm y_2,\dots$, and one takes $\Omega(z)=z\prod_{k\ge1}(1-z^2/y_k^2)$. This function is of exponential type, because the differences $y_{k+1}-y_k$ are bounded from below. Indeed, the derivative of $|x|^p-F_1$ is bounded on $[1,\infty)$: for $|x|^p-F$ this follows from \eqref{eq:repr}, since $\phi_0'$ is bounded there, and for the function $F-F_1$, which is bounded on $\R$, it is Bernstein's inequality. If $y_k\le\pi(k-1+a)$ for all large $k$, then a comparison with
 \[
 \prod_{k\ge1}\Bigl(1+\frac{y^2}{\pi^2(k+a)^2}\Bigr)=\Bigl|\frac{\Gamma(1+a)}{\Gamma(1+a+iy/\pi)}\Bigr|^2
 \]
@@ -804,7 +796,7 @@ For the extremal function, $x_{k+1}\ge k\pi$ and $x_{k+1}^2=(k\pi)^2+O(1)$ by Th
 \[
 |\Omega(iy)|=\Bigl(1+\frac{y^2}{x_1^2}\Bigr)\sinh y\prod_{k\ge1}\frac{(k\pi)^2}{x_{k+1}^2}\cdot\frac{x_{k+1}^2+y^2}{(k\pi)^2+y^2}\ge c\,y^2e^y\qquad(y\ge1).
 \]
-So \eqref{eq:Akhlimit} holds for $F$, and Akhiezer's theorem gives a second proof that $F$ is unique. In Remark~(a) after \cite[Theorem~1.2]{Lu07} Akhiezer's condition is printed with $e^{2y}$ in place of $e^y$, which is its form for exponential type $2$ (the normalization of Section~3 there), and it is said that it apparently fails for $|x|^p$. For exponential type $1$ the condition is \eqref{eq:Akhlimit}, and it is satisfied. For the functions $F_L$, $L>L_0$, we have $y_k<k\pi$ and $y_k=k\pi+O(1/k)$ by \eqref{eq:yj} and Lemma~\ref{lem:expansion}, and the same comparison gives $|\Omega(iy)|\le Ce^y$. So \eqref{eq:Akhlimit} fails for them, as it must.
+So \eqref{eq:Akhlimit} holds for $F$, and Akhiezer's theorem gives a second proof that $F$ is unique. In Remark~(a) after \cite[Theorem~1.2]{Lu07} Akhiezer's condition is written with $e^{2y}$ in place of $e^y$, which is its form for exponential type $2$ (the normalization of Section~3 there), and it is said that it apparently fails for $|x|^p$. For exponential type $1$ the condition is \eqref{eq:Akhlimit}, and it is satisfied. For the functions $F_L$, $L>L_0$, we have $y_k<k\pi$ and $y_k=k\pi+O(1/k)$ by \eqref{eq:yj} and Lemma~\ref{lem:expansion}, and the same comparison gives $|\Omega(iy)|\le Ce^y$. So \eqref{eq:Akhlimit} fails for them, as it must.
 \end{remark}
 
 \section{Complements and open questions}\label{s:open}
@@ -831,7 +823,7 @@ The following numbers are not used in the proofs. We solved \eqref{eq:EQ} with t
 \begin{enumerate}
 \item[1.] \emph{Explicit formula.} Find an explicit description of $\psi_0$ or of $\mu(p)$, for example for $p=1$. The authors of \cite{NPVY} write that they were ``unable to find a way to get'' an explicit solution of the equation. See also \cite[Problems~2.1 and~2.2]{Lu17}. Formula \eqref{eq:minL} is an implicit description of $\mu(p)$.
 \item[2.] \emph{Monotonicity of $u$.} Is $u$ increasing on $(0,\infty)$ for the map $\psi_0$? Equivalently, is $\gamma$ a graph over the $u$-axis? In the numerical solutions this is the case. We have proved $u'(x)>0$ only at the points with $v(x)\ge\frac\pi2$.
-\item[3.] \emph{Solutions without symmetry.} Does \eqref{eq:EQ} have solutions that are not symmetric, for example with $L>L_0$? By Theorem~\ref{thm:unique} there are none with $v\to\pi$.
+\item[3.] \emph{Solutions without symmetry.} Does \eqref{eq:EQ} have solutions that are not symmetric? By Theorem~\ref{thm:unique} there are none with $v\to\pi$. For $L>L_0$ the argument of Section~\ref{s:sameL} does not decide whether there are solutions with $v\to0$ and $\psi(z)=z+\beta+o(1)$ as $z\to\infty$, where $\beta\ne0$ is a real number.
 \end{enumerate}
 
 \subsection*{Acknowledgments}
@@ -852,7 +844,10 @@ S.~N.~Bernstein, \emph{On the best approximation of $|x|^p$ by means of polynomi
 R.~P.~Boas, Jr., \emph{Entire Functions}, Pure and Applied Mathematics \textbf{5}, Academic Press, New York, 1954.
 
 \bibitem{EY07}
-A.~Eremenko and P.~Yuditskii, \emph{Uniform approximation of $\operatorname{sgn}x$ by polynomials and entire functions}, J. Anal. Math. \textbf{101} (2007), 313--324; arXiv:math/0604324.
+A.~Eremenko and P.~Yuditskii, \emph{Uniform approximation of $\operatorname{sgn}x$ by polynomials and entire functions}, J. Anal. Math. \textbf{101} (2007), 313--324; arXiv:math/0604324 (the numbering is that of the arXiv version).
+
+\bibitem{EY11}
+A.~Eremenko and P.~Yuditskii, \emph{Polynomials of the best uniform approximation to $\operatorname{sgn}(x)$ on two intervals}, J. Anal. Math. \textbf{114} (2011), 285--315; arXiv:1008.3765.
 
 \bibitem{EY12}
 A.~Eremenko and P.~Yuditskii, \emph{Comb functions}, in: Recent Advances in Orthogonal Polynomials, Special Functions, and Their Applications, Contemp. Math. \textbf{578}, Amer. Math. Soc., Providence, RI, 2012, 99--118; arXiv:1109.1464.
@@ -861,13 +856,16 @@ A.~Eremenko and P.~Yuditskii, \emph{Comb functions}, in: Recent Advances in Orth
 J.~B.~Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007.
 
 \bibitem{Lu07}
-D.~S.~Lubinsky, \emph{On the Bernstein constants of polynomial approximation}, Constr. Approx. \textbf{25} (2007), no.~3, 303--366. (Read in the author's version dated November 14, 2005; the numbering of statements is that of this version.)
+D.~S.~Lubinsky, \emph{On the Bernstein constants of polynomial approximation}, Constr. Approx. \textbf{25} (2007), no.~3, 303--366.
 
 \bibitem{Lu17}
 D.~S.~Lubinsky, \emph{Scaling limits of polynomials and entire functions of exponential type}, in: Approximation Theory XV: San Antonio 2016, Springer Proc. Math. Stat. \textbf{201}, Springer, Cham, 2017, 219--238.
 
 \bibitem{NPVY}
 F.~Nazarov, F.~Peherstorfer, A.~Volberg and P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr. Approx. \textbf{29} (2009), no.~1, 23--39; arXiv:0903.3652 (the numbering of statements and formulas is that of the arXiv version).
+
+\bibitem{ORS}
+J.~Ortega-Cerd\`a, D.~Radchenko and K.~Seip, \emph{Paley--Wiener extremals via conformal maps}, preprint, December 2026; arXiv:2612.21879.
 
 \bibitem{PY}
 F.~Peherstorfer and P.~Yuditskii, \emph{Uniform approximation of $\operatorname{sgn}(x)$ by rational functions with prescribed poles}, J. Math. Phys. Anal. Geom. \textbf{3} (2007), no.~1, 95--108; arXiv:math/0608253 (the numbering is that of the arXiv version).
