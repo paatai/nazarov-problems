@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) of `blind_statements_A.md` and `blind_statements_A2.md`, target `spherical-harmonics-count-upper` (N089)
 
-Statements file: md5 ecba85f2b32b64f30466d7c84fecd2fd. Started 05:59 PT, 22 December 2026; first version 06:03 PT; complete proofs 06:10 PT.
+Statements file: md5 ecba85f2b32b64f30466d7c84fecd2fd. Started 05:59 PT, 22 December 2026; first version 06:03 PT; complete proofs 06:10 PT; final version 06:19 PT (both statements files).
 Second statements file `blind_statements_A2.md` (md5 e90ff9e308d809afbbb47a21657df384; Theorem 5): opened 06:11 PT, proof written 06:17 PT, see Section 11.
 Opened in the target folder: only these two statements files. The hints (level 2) were **not** used. No paper or target on the number of nodal domains of spherical harmonics was opened. No literature search before the proofs were written down.
 

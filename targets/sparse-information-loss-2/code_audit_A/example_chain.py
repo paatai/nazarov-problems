@@ -33,7 +33,9 @@ def run(N):
     def pot(sg):
         A = np.empty((len(TX), m))
         for i in range(m):
-            X0, X1, Y0, Y1 = TX-sg*x0[i], TX-sg*x1[i], TY-y0[i], TY-y1[i]; A[:, i] = sg*(F(X0, Y0)-F(X1, Y0)-F(X0, Y1)+F(X1, Y1))
+            X0, X1, Y0, Y1 = TX-sg*x0[i], TX-sg*x1[i], TY-y0[i], TY-y1[i]; v = sg*(F(X0, Y0)-F(X1, Y0)-F(X0, Y1)+F(X1, Y1))
+            Xc, Yc = (X0+X1)/2, (Y0+Y1)/2; r = np.hypot(Xc, Yc); far = r > 60*np.hypot(x1[i]-x0[i], y1[i]-y0[i])   # midpoint rule for small distant rectangles (cancellation)
+            A[:, i] = np.where(far, vol[i]*Xc/np.maximum(r, 1e-300)**3, v)
         return A
     P, M = pot(1), pot(-1); nr = 0
     for sg in (1, -1):

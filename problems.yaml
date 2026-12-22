@@ -2228,7 +2228,7 @@ problems:
   - large deviations
   - lattice animals
   recorded: '2026-12-22 05:36 PT'
-  recorded_commit: '585e34d3'
+  recorded_commit: 'e8fa5644'
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -2628,7 +2628,7 @@ problems:
   - overcrowding
   - Fock space
   recorded: '2026-12-22 03:52 PT'
-  recorded_commit: '69232d67'
+  recorded_commit: 'e8fa5644'
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)
@@ -4616,7 +4616,7 @@ problems:
   - Sidon sets
   - Hilbert–Schmidt operators
   recorded: '2026-12-06 17:45 PT'
-  recorded_commit: '9ad4009'
+  recorded_commit: 'e8fa5644'
 - id: N133
   slug: optimal-exponent-in-the-quantitative-zygmund-the
   title: Optimal exponent β* in the quantitative Zygmund theorem
@@ -5548,7 +5548,7 @@ problems:
   - bilinear interpolation
   - density decomposition
   recorded: '2026-12-22 00:51 PT'
-  recorded_commit: 'b86acbec'
+  recorded_commit: 'e8fa5644'
 - id: N158
   slug: sogge-s-local-smoothing-conjecture
   title: Sogge's local smoothing conjecture
@@ -5652,7 +5652,7 @@ problems:
   - square function estimate
   - contacts of spheres
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: 'b86acbec'
+  recorded_commit: 'e8fa5644'
 - id: N160
   slug: range-of-validity-of-hypothesis-sph-p-d
   title: Range of validity of Hypothesis Sph(p, d)
@@ -5706,7 +5706,7 @@ problems:
   - contacts of spheres
   - phase space
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: 'b86acbec'
+  recorded_commit: 'e8fa5644'
 - id: N161
   slug: spectrum-of-uniform-density-zero-for-a-function
   title: Spectrum of uniform density zero for a function supported on a set of finite measure
@@ -7455,7 +7455,7 @@ problems:
   - negative moments
   - Poisson environment
   recorded: '2026-12-22 01:52 PT'
-  recorded_commit: '15a8ccec'
+  recorded_commit: 'e8fa5644'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
@@ -7502,7 +7502,7 @@ problems:
   - Poisson environment
   - rate of convergence
   recorded: '2026-12-22 03:48 PT'
-  recorded_commit: 'e0c761d2'
+  recorded_commit: 'e8fa5644'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
@@ -7651,7 +7651,7 @@ problems:
   - atomic decomposition
   - contacts of spheres
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: 'b86acbec'
+  recorded_commit: 'e8fa5644'
 - id: N220
   slug: measurable-chromatic-number-of-the-free-group-sh
   title: Measurable chromatic number of the free-group shift graph

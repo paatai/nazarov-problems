@@ -61,3 +61,15 @@ In the plane the full SOS (all channels) is tight at the one-variable value for 
 In dimensions 3, 4 the true infimum for [1,3], [2,4] is still the one-variable value (dim_check.py).
 => A uniform analytic certificate with lambda >= c d for all d and D would prove the heat smoothing conjecture for p = 4 in Gauss space, all dimensions.
 To do: structure of the certificates; exact rational certificates for small windows.
+
+## 06:35 PT. Structure of uniform certificates (p = 4, Gauss space) - KEY LEAD
+Weights: P(k) (labelled pattern, s-channel vertices 1,2 | 3,4) must satisfy  P_s + P_t + P_u = 3(K/2 - lambda) on all patterns with n_i >= d,
+and P must be a PSD kernel in I = (n1, n2, k12) (j = 0 part) and in the channels j >= 1.
+Notation: L = cross edges k13+k14+k23+k24 = n1+n2-2k12; sigma_I = (n1+n2)/2; K = sigma_I + sigma_J.
+(a) lambda = 0: P = (3/4) L (rank one, ||grad f^2||^2) works.
+(b) First order in lambda, EXACT identity: for g(n1,n2,k12) = -(3/4) k12 (1/n1 + 1/n2) + psi(n1) + psi(n2) - 3 k12 (psi(n1)/n1 + psi(n2)/n2), psi arbitrary,
+    sum over the six pairs of vertices = -3 (since sum_j k_ij = n_i). So P = (3/4)L + lambda (g(I) + g(J)) satisfies the equations exactly.
+    With psi = -3/8: g = -(3/16) [L(n1+n2) - (n1-n2)^2]/(n1 n2), |g| <= (3/(4d)) L  (|n1-n2| <= L): g is O(L), also for small L.
+(c) Remaining: positivity: (3/4)L 1x1 + lambda(g+g) = (3/4)L Phi x Phi - (lambda^2/(3L/4)) g x g: second order, negative; needs a zero-sum PSD correction
+    (numerics: small j = 1 terms with a != b, and slightly smaller off-diagonal j = 0 terms do it; j <= 1 is enough at lambda = 0.6 d for d <= 8).
+Product form: prod_i (1 - lambda/(4 n_i)) x 2K = 2K - 4 lambda - (lambda/4) sum_{i<j} (n_i-n_j)^2/(n_i n_j) + O(lambda^2).
