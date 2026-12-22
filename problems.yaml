@@ -4151,7 +4151,7 @@ problems:
   - projection bodies
   - counterexample in dimension three
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '400d1a84'
+  recorded_commit: '1ab4fa4b'
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem
@@ -4201,7 +4201,7 @@ problems:
   - bodies of revolution
   - computer-assisted proof
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: 'fc62c880'
+  recorded_commit: '1ab4fa4b'
 - id: N114
   slug: gardner-s-problem-7-6-existence-constant-perimet
   title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
@@ -5609,7 +5609,7 @@ problems:
   - Verblunsky coefficients
   - Geronimus relations
   recorded: '2026-12-22 02:20 PT'
-  recorded_commit: 'fd824792'
+  recorded_commit: '1ab4fa4b'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
