@@ -1,0 +1,29 @@
+# N=13: row of 5, J=4, infinity 0, t=0.002, shift 0, F1/F=26.12 > 26, exponent 21
+# N=13: row of 3, J=5, infinity 0, t=0.002, shift 0, F1/F=26.19 > 26, exponent 21.7
+# N=13: row of 1, J=6, infinity 0, t=0, shift 0, F1/F=26.38 > 26, exponent 27.9
+# N=13: row of 1, J=6, infinity 0, t=0, shift 0.03, F1/F=26.38 > 26, exponent 27.9
+# N=14: row of 1, J=6, infinity 1, t=0, shift 0, F1/F=27.89 > 27.86, exponent 78.1
+# N=15: row of 5, J=5, infinity 0, t=0.004, shift 0.02, F1/F=30.54 > 30, exponent 15.3
+# N=15: row of 7, J=4, infinity 0, t=0.004, shift 0.03, F1/F=30.44 > 30, exponent 15.5
+# N=18: row of 9, J=4, infinity 1, t=0.004, shift 0.03, F1/F=36.51 > 35.89, exponent 17.2
+# N=21: row of 13, J=4, infinity 0, t=0.004, shift 0.05, F1/F=42.93 > 42, exponent 12.6
+# N=22: row of 13, J=4, infinity 1, t=0.004, shift 0.05, F1/F=44.91 > 43.91, exponent 14
+# N=21: row of 11, J=5, infinity 0, t=0.004, shift 0.05, F1/F=42.92 > 42, exponent 12.2
+M=2 S=13 loops=1 mult=111111111111 degG=1,1,1,1,1,1,2,2,2,2,2,2,8, degK=13,13,
+   LOOP saddle at -1.000000+0.000000i, both ends at point 0; ascending ends: maxima #8 #12
+M=2 S=13 loops=1 mult=111111111111 degG=1,1,1,1,1,1,2,2,2,2,2,2,8, degK=13,13,
+   LOOP saddle at -1.000000-0.000000i, both ends at point 0; ascending ends: maxima #11 #14
+M=2 S=13 loops=1 mult=111111111111 degG=1,1,1,1,2,2,2,2,2,2,2,2,6, degK=13,13,
+   LOOP saddle at -1.000000-0.000000i, both ends at point 0; ascending ends: maxima #5 #12
+M=3 S=14 loops=0 mult=11111111111111 degG=1,2,2,2,2,2,2,2,2,2,2,3,4, degK=7,7,14,
+M=2 S=14 loops=0 mult=11111111111111 degG=1,1,1,2,2,2,2,2,2,2,2,2,2,5, degK=9,19,
+M=3 S=16 loops=0 mult=1111111111111111 degG=1,1,2,2,2,2,2,2,2,2,2,2,2,2,6, degK=10,11,11,
+M=2 S=15 loops=1 mult=11111111111111 degG=1,1,1,1,1,1,2,2,2,2,2,2,2,2,8, degK=15,15,
+   LOOP saddle at -0.999993-0.003812i, both ends at point 0; ascending ends: maxima #7 #5
+M=2 S=18 loops=1 mult=11111111111111111 degG=1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,8, degK=17,19,
+   LOOP saddle at -0.945856-0.009691i, both ends at point 0; ascending ends: maxima #10 #1
+M=3 S=22 loops=0 mult=211111111111111111111 degG=1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,3,4,7, degK=3,20,21,
+M=2 S=22 loops=1 mult=111111111111111111111 degG=1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,3,4,5, degK=21,23,
+   LOOP saddle at -0.955500+0.007914i, both ends at point 0; ascending ends: maxima #5 #12
+M=2 S=21 loops=1 mult=11111111111111111111 degG=1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,4,4,4, degK=21,21,
+   LOOP saddle at -0.999997-0.002286i, both ends at point 0; ascending ends: maxima #4 #11

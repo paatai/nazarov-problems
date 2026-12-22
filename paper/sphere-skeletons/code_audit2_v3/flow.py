@@ -1,7 +1,6 @@
 # Curated by Paata Ivanisvili
 # Second paper audit of version 3: a small independent tool for the flow of -grad U_A on the sphere.
-# Critical points: zeros of U_A' found from the polynomial system conj(z) = R(z) (Theorem 1.7(a)) by
-# Newton's method from many starting points, with the count M - S = 2 - N as a completeness test.
+# Critical points: zeros of the field (10.1), found by Newton's method on the sphere from many starting points; the count M - S = 2 - N is used as a completeness test.
 # Separatrices: integration of the field in R^3 (unit speed, projected to the sphere).
 import numpy as np
 
@@ -36,19 +35,17 @@ def hessian(x, A):
     return 0.5 * (H + H.T), e
 
 
-def critical_points(A, rng, starts=4000, tol=1e-11):
+def critical_points(A, rng, starts=4000, near=-3):
     N = len(A)
     x = rng.normal(size=(starts, 3))
     # many starting points close to the points of A as well
     k = starts // 2
-    x[:k] = A[rng.integers(0, N, k)] + rng.normal(size=(k, 3)) * (10 ** rng.uniform(-3, 0, k))[:, None]
+    x[:k] = A[rng.integers(0, N, k)] + rng.normal(size=(k, 3)) * (10 ** rng.uniform(near, 0, k))[:, None]
     x /= np.linalg.norm(x, axis=1, keepdims=True)
-    # Newton in the chart of the tangent plane; the field is divided by |X| + const only through step control
+    # Newton's method in the tangent plane with a limited step
     for _ in range(60):
         F = -field(x, A)
-        # analytic derivative of grad U on the sphere: ambient formula
         d = 1 - x @ A.T
-        # basis
         t = np.where(np.abs(x[:, [2]]) < 0.9, np.array([[0, 0, 1.0]]), np.array([[1.0, 0, 0]]))
         e1 = np.cross(t, x)
         e1 /= np.linalg.norm(e1, axis=1, keepdims=True)
@@ -72,7 +69,7 @@ def critical_points(A, rng, starts=4000, tol=1e-11):
     good = np.linalg.norm(field(x, A), axis=1) < 1e-8
     pts = []
     for y in x[good]:
-        if all(np.linalg.norm(y - q) > 1e-6 for q in pts):
+        if all(np.linalg.norm(y - q) > 1e-3 * min(1e-3, np.linalg.norm(A - y, axis=1).min()) for q in pts):
             pts.append(y)
     maxima, saddles = [], []
     for y in pts:

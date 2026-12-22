@@ -45,7 +45,9 @@ answer is a theorem of Nazarov, Ryabogin and Zvavitch \cite{NRZ13}.\\
 $\R^3$, a convex body is \emph{not} determined up to isometries by its maximal section function and its projection function. So the answer to
 the question of the source, whether there are two non-congruent bodies with the same two functions, is \emph{yes}. There are such pairs among the
 bodies of revolution with $C^\infty$ boundary of positive curvature, and as close to the unit ball in $C^\infty$ as we like. Not settled: whether the
-central section functions can be equal as well when $d$ is odd. Older results for $\R^3$, kept below: uniqueness near the ball in classes of support
+central section functions can be equal as well when $d$ is odd; near the ball, pairs of bodies of revolution with this property can exist only if their differences oscillate more and more as
+the bodies approach the ball. A body of revolution with a real-analytic boundary of positive curvature is determined by the two functions, up to isometries, among all convex bodies with such boundaries. The negative answer extends to sections and projections of every dimension $k$,
+$1\le k\le d-1$, in $\R^d$, $d\ge3$. Older results for $\R^3$, kept below: uniqueness near the ball in classes of support
 functions of bounded degree, and a description of the partners of a body of revolution --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -197,13 +199,55 @@ them is linear.
 \noindent So $\varphi=\frac12(b+a)$ and $\psi=\frac12(b-a)$ satisfy $V_\varphi\equiv V_\psi$, although $\psi\ne\pm\varphi$ modulo $H_1$. For a given polynomial $a$ the condition $B(a,b)\equiv0$ is a singular Volterra equation for $b$. If, in the notation of step (3) with $A=a'$, the function $A-\bar A$ has a double zero at $y_0$ and has on $(y_0,1]$ the same sign as
 $A'(y_0)\ne0$, then there is a solution that is zero up to $y_0$ and starts there like $\exp(-\mathrm{const}/(y-y_0))$. This is the linear equation of step (2), divided by $\varepsilon$, in the limit $\varepsilon\to0$.
 
-\medskip\noindent\textbf{Earlier results} (verified; $d=3$ unless stated otherwise). They are not affected by the theorem and show where counterexamples cannot be found.
+\medskip\noindent\textbf{Complements.} A line-by-line audit and an independent proof from the statements alone confirmed the results of this part; for the first theorem the two proofs are different. The leading coefficient in
+\eqref{eq:equator} and the second-order formulas behind the second theorem were also compared with volumes computed numerically.
+\begin{theorem*}[the equator; real-analytic bodies]
+Let $d\ge3$, and let $K_1,K_2\subset\R^d$ be convex bodies of revolution about $\R e$ with $C^\infty$ boundaries of positive curvature, $h_{K_i}(v)=H_i(\langle v,e\rangle)$. Suppose that $P_{K_1}\equiv P_{K_2}$ on $S^{d-1}$ and
+that $M_{K_1}=M_{K_2}$ in a neighbourhood of $e$. Then there are $\sigma\in\{1,-1\}$ and $t\in\R$ such that the function $H_2(y)-H_1(\sigma y)-ty$ vanishes at $y=0$ together with all its derivatives. If the boundaries of $K_1$ and $K_2$ are
+real-analytic as well, then $K_2=\sigma K_1+te$.
+\end{theorem*}
+\noindent With (iii) below this gives: if $K_1$ is a body of revolution, if the boundaries of $K_1$ and $K_2$ are real-analytic with positive curvature, and if $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$, then $K_1$ and $K_2$ are congruent.
+So $C^\infty$ cannot be replaced by real-analytic in the theorem on non-uniqueness.
+
+\smallskip\noindent\emph{Idea of the proof.} By translations we get $H_i'(0)=0$. Let $a$ and $b$ be the difference and the sum of the odd parts of $H_1$ and $H_2$. If $a$ or $b$ vanishes to infinite order at $0$, then the condition on $P$ gives the claim. Otherwise
+$a=\alpha y^{2i+1}+\cdots$ and $b=\beta y^{2j+1}+\cdots$ with $\alpha\beta\ne0$ and $i,j\ge1$, and by the condition on $P$ the even parts of $H_1$ and $H_2$ differ only by $O(y^{2i+2j+2})$. If $\langle u,e\rangle^2=1-r^2$ and $r$ is small, then the maximal section orthogonal to $u$ meets the
+boundary in points whose normals have latitudes of size $O(r)$. We rescale by $r$ and expand:
+\begin{equation}\label{eq:equator}
+M_{K_1}(u)-M_{K_2}(u)=-C\alpha\beta\,\bigl(\E X^{2i+2j}-\E X^{2i}\,\E X^{2j}\bigr)\,r^{2i+2j}\,(1+o(1))\qquad(r\to0).
+\end{equation}
+Here $C>0$ does not depend on $r$, and $X\in[-1,1]$ is a random variable with density proportional to $(1-x^2)^{(d-4)/2}$. The bracket is the covariance of two increasing functions of $|X|$. So it is positive, and $M_{K_1}\ne M_{K_2}$ arbitrarily close to $e$.
+
+\begin{theorem*}[all three functions, odd $d$]
+Let $d\ge3$ be odd, and let $C_0,C_1,C_2,\dots$ be positive numbers. There is a $C^\infty$ neighbourhood of the unit ball, which depends on $d$ and on these numbers, with the following property. Let $K_1,K_2$ be bodies of revolution about $\R e$ in this
+neighbourhood, with $C^\infty$ functions $H_1,H_2$ as above, and let $a$ and $b$ be the difference and the sum of the odd parts of $H_1$ and $H_2$. If
+\[
+\|a\|_{C^k[-1,1]}\le C_k\|a\|_{C^0[-1,1]},\qquad\|b\|_{C^k[-1,1]}\le C_k\|b\|_{C^0[-1,1]}\qquad(k=0,1,2,\dots)
+\]
+and $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$, $P_{K_1}\equiv P_{K_2}$, then $K_2=K_1$ or $K_2=-K_1$.
+\end{theorem*}
+\noindent For even $d\ge4$ this is false, by the examples of \cite{NRZ13}. \emph{Corollary.} Let $d$ be odd, let $H_i(\varepsilon,y)$, $i=1,2$, be $C^\infty$ in both variables with $H_i(0,\cdot)=1$, and let the bodies $K_1(\varepsilon)$, $K_2(\varepsilon)$ have equal functions $A$, $M$ and $P$ for every $\varepsilon$. Then for one sign
+$\sigma$ the difference $H_2(\varepsilon,y)-H_1(\varepsilon,\sigma y)$ vanishes to infinite order at $\varepsilon=0$. If the family is real-analytic in $\varepsilon$, then $K_2(\varepsilon)=\sigma K_1(\varepsilon)$ for all small $\varepsilon$.
+
+\smallskip\noindent\emph{Idea of the proof.} Otherwise some sequence of such pairs tends to the ball, and along a subsequence $a/\|a\|_{C^0}$ and $b/\|b\|_{C^0}$ converge in $C^\infty$ to odd functions $a_*,b_*\ne0$. At second order at the ball, equal projections and equal central sections are two local conditions on
+$a_*$, $b_*$ and the limit of the normalized difference of the even parts. Eliminating this limit we get $y(1-y^2)w'=(1+(d-1)y^2)w$ for $w=a_*'b_*'$. The solutions are the multiples of $y(1-y^2)^{-d/2}$, which is unbounded at the pole; so $a_*'b_*'\equiv0$. The maximal sections give $Ja_*'\cdot Jb_*'\equiv0$ with
+$Jf(\varrho)=\int_0^\varrho f(y)(\varrho^2-y^2)^{(d-4)/2}\,dy$. For odd $d$ the exponent is not an integer, and then even functions $f,g\in C^\infty[-1,1]$ with $fg\equiv0$ and $Jf\cdot Jg\equiv0$ cannot both be different from $0$. This follows from two properties of Abel's integral: if $Jf=0$ on an interval in $(0,1)$, then $f$ is
+real-analytic there, up to the right end point; if $f=Jf=0$ on an interval, then $f=0$ between $0$ and this interval. So $a_*=0$ or $b_*=0$, a contradiction.
+
+\smallskip\noindent\emph{Sections and projections of lower dimension.} Let $d\ge3$ and $1\le k\le d-1$. \emph{There are non-congruent convex bodies $K_1,K_2\subset\R^d$, which depend on $k$, such that}
+\[
+\max_{x\in\R^d}\mathrm{vol}_k\bigl(K_1\cap(E+x)\bigr)=\max_{x\in\R^d}\mathrm{vol}_k\bigl(K_2\cap(E+x)\bigr)\quad\text{and}\quad\mathrm{vol}_k(K_1|E)=\mathrm{vol}_k(K_2|E)
+\]
+\emph{for every $k$-dimensional subspace $E$.} \emph{Proof.} For $k=1$ both numbers depend only on $K-K$, and we take a ball and another body of the same constant width. Let $k\ge2$, let $K$ be a body of revolution about $\R e$, and let $F$ be a subspace of dimension $k+1$ that contains $E$ and $e$. The reflection in $F$ maps
+$K$ to itself, so $K|F=K\cap F$. Hence $K|E=(K\cap F)|E$, and for $x\in\R^d$ with projection $x_F$ to $F$ a translation maps $K\cap(E+x)$ into $(K\cap F)\cap(E+x_F)$. So the two numbers for $K$ and $E$ are those of the body $K\cap F$ in $F\cong\R^{k+1}$, where $E$ is a hyperplane. $K\cap F$ is a body of revolution
+with the same meridian as $K$. So we can take two non-congruent bodies of revolution in $\R^{k+1}$ with the same functions $M$ and $P$ and rotate their meridians in $\R^d$: for even $k$ the bodies of the theorem on non-uniqueness, for odd $k\ge3$ those of \cite[Theorem~2]{NRZ13}. The rotated bodies are not congruent, because a body of revolution that is not a ball has only one axis. \hfill$\square$
+
+\medskip\noindent\textbf{Earlier results} (verified; $d=3$ unless stated otherwise). They are not affected by the theorems above and show where counterexamples cannot be found.
 \begin{itemize}
 \item[(i)] \emph{Second order, polynomials.} If $\varphi,\psi$ are odd spherical \emph{polynomials} with $V_\varphi\equiv V_\psi$, then $\psi=\pm\varphi$ modulo
 $H_1$. Equivalently, $B$ has no zero divisors on odd polynomials modulo $H_1$; the
-proof identifies the top-degree part of $B$ with multiplication of binary forms and uses unique factorization. By the theorem above this is false for smooth functions, even if one of the two factors is a polynomial.
+proof identifies the top-degree part of $B$ with multiplication of binary forms and uses unique factorization. By the theorem on zero divisors this is false for smooth functions, even if one of the two factors is a polynomial.
 \item[(ii)] \emph{Local uniqueness in finite dimension.} For every $L$ there is $\varepsilon_L>0$: if $h_{K_i}-1\in\bigoplus_{k\le L}H_k$,
-$\|h_{K_i}-1\|_{L^2}<\varepsilon_L$ and $M_{K_1}=M_{K_2}$, $P_{K_1}=P_{K_2}$, then $K_2=\pm K_1+x$. Real-analytic families in this class keep one sign. This does not contradict the first theorem: there $h_{K_2}$ is not a
+$\|h_{K_i}-1\|_{L^2}<\varepsilon_L$ and $M_{K_1}=M_{K_2}$, $P_{K_1}=P_{K_2}$, then $K_2=\pm K_1+x$. Real-analytic families in this class keep one sign. This does not contradict the theorem on non-uniqueness: there $h_{K_2}$ is not a
 polynomial, since it is equal to $h_{K_1}$ near the equator but not everywhere.
 \item[(iii)] \emph{Partners of bodies of revolution.} If $K_1$ is a body of revolution about an axis and $M_{K_2}=M_{K_1}$, $P_{K_2}=P_{K_1}$, then for
 $d\ge4$ a translate of $K_2$ is a body of revolution about the same axis; for $d=3$, after a translation, $h_{K_2}$ is a rotation-invariant function plus
@@ -211,16 +255,16 @@ an odd horizontal term, the top and bottom faces of $K_2$ are planar sets of con
 linear (in particular if $K_2$ is strictly convex). If $K_1$ has a mirror hyperplane with normal $u_0$, then $M_{K_2}(u_0)=P_{K_2}(u_0)$.
 \end{itemize}
 
-\noindent\emph{What remains open.} (a) The stronger version of the problem for odd $d$: are there non-congruent bodies with $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$? (Without the condition on $M$ this is possible in every dimension \cite{RY13}.) (b) Pairs with real-analytic boundaries: the boundary of $K_1$ above is
-real-analytic, that of $K_2$ is not. (c) The question of Bonnesen on bodies for which $M_K$ and $P_K$ are both constant (problem N110); no body of revolution other than the ball has this property.
+\noindent\emph{What remains open.} (a) The stronger version of the problem for odd $d$: are there non-congruent bodies with $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$? (Without the condition on $M$ this is possible in every dimension \cite{RY13}.) For bodies of revolution near the ball the theorem on all three functions leaves only pairs with stronger and stronger oscillations. (b) Pairs with real-analytic boundaries of which neither is
+a body of revolution. (c) The question of Bonnesen on bodies for which $M_K$ and $P_K$ are both constant (problem N110); no body of revolution other than the ball has this property.
 
-\noindent\emph{Credits.} Bodies of revolution were used for such counterexamples, with integral equations, in \cite{GRYZ12,NRZ13,NRZ14}. Cauchy's projection formula, Brunn's theorem and the Nash--Moser theorem are classical. The two
-theorems (the first one for odd $d$) and the statements (i)--(iii) are new as far as we can tell (searches in December 2026); the binary-form model of spherical harmonics is classical.
+\noindent\emph{Credits.} Bodies of revolution were used for such counterexamples, with integral equations, in \cite{GRYZ12,NRZ13,NRZ14}. Cauchy's projection formula, Brunn's theorem and the Nash--Moser theorem are classical. The
+theorem on non-uniqueness for odd $d$, the theorem on zero divisors, the complements and the statements (i)--(iii) are new as far as we can tell (searches in December 2026), except that the statement on $k$-dimensional sections and projections is elementary for $k=1$ and is a direct consequence of \cite{NRZ13} for odd $k\ge3$; the binary-form model of spherical harmonics is classical.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/constant-sections-projections/AUDIT.md} (the two theorems), \texttt{targets/bonnesen-klee-uniqueness/AUDIT.md} (earlier results).\\
+Audit records: \texttt{targets/constant-sections-projections/AUDIT.md} (non-uniqueness, zero divisors), \texttt{targets/bonnesen-complements/AUDIT.md} (complements), \texttt{targets/bonnesen-klee-uniqueness/AUDIT.md} (earlier results).\\
 Paper on the earlier results: Curated by Paata Ivanisvili, \emph{On Bonnesen's uniqueness question for maximal sections and projections}
 (\texttt{paper/bonnesen-klee-uniqueness/main.pdf}, 15~pp.; passed two independent paper audits). It was written before the theorems above and calls the question, and (i) for smooth functions, open.\par}
 

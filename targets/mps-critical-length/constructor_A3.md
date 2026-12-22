@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 - Problem N138, target mps-critical-length. Continues `constructor_A.md` (audited text md5 5a90e1890826f518d6e17c2c7e096356, with the recorder's
   errata appended) and `constructor_A2.md` (md5 3f5d3ff121896d91c6cd0200e65cef79). Neither file is changed here.
-- Started 02:24 PT, first complete version 03:07 PT, 22 December 2026. **Status: PARTIAL for N138. Theorem 7 and Corollaries 8–12 proved
+- Started 02:24 PT, first complete version 02:58 PT, corrected 03:01 PT, 22 December 2026. **Status: PARTIAL for N138. Theorem 7 and Corollaries 8–12 proved
   [own check only, not audited].**
 
 Notation. e(x) = e^{2πix}; weights are 1/rank, ranks counted from the smallest frequency; D⁺(Λ) = lim_{r→∞} sup_x #(Λ∩[x,x+r])/r (upper
@@ -179,3 +179,20 @@ N = 256. The proof needs errors ≤ 1/2; they do not grow with N.
 4. Step 4: the constant in the case l ≤ m-2 (D > γk/4), and the factor T^{-1/2} from Parseval.
 5. Corollary 9: Kahane's theorem as quoted (separated sets, D⁺ < length of the interval), and the union argument for uniformity.
 6. Corollary 12: ranks in Λ for the blocks of S, and the n = 0 terms at frequencies of R.
+
+## Errata after the audit (added by the recorder, 22 December 2026)
+
+The audited text has the md5 7a6858c7cdd3d6b8952fc1c04f35d8bc. After the audit the author corrected the times in the header line; everything else
+above this section is identical with the audited text (compared line by line; md5 of the text above this section: eab66525940b629fcbcc815cb919d248).
+No correction below changes an argument.
+
+- **F1** (Step 2 of Section 2). Read W := 2+π/(ργ) and W' := 2+πT/ρ, the upper bounds of the two suprema. With the suprema themselves C_1 and c
+  in (2.8), (2.9) would depend on the λ_j.
+- **F2** (Corollary 12 and the end of its proof; last paragraph of Section 1). The bound 260.1 for one lattice run in an arbitrary 1-separated set
+  is Theorem D of the paper, summed over the K runs; Corollary E assumes that Λ itself is a union of runs. For slowly drifting pieces cite
+  Theorem H (κ ≤ 10⁻³, constant 272.68 for each piece) instead of Corollary I.
+- **F3** (Corollary 8, Section 6). Jaming and Saba have the exponent 15/2, and 7+η for every η > 0 by the remark at the end of their Section 4.
+- **F4** (Corollary 11). The constant is expressed through T and the L² constant of the sequence on |t| ≤ T/4; the latter depends on the
+  sequence. It is not an estimate in terms of the gaps alone.
+- **Simplification** (from the blind reconstruction). For l ≥ m-1 the Cauchy–Schwarz inequality in L²(I) gives
+  |∫p_l(G_l-1)e(λ_k·)| ≤ ‖p_l‖‖G_l-1‖ ≤ κε2^{-l}/(A_0A) directly; B, W, W' are not needed for these terms.

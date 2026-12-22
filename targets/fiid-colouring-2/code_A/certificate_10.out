@@ -1,4 +1,4 @@
-d=10 J=100: largest relative width 4.16e-141, P_J=0.02980914
+Curated by Paata Ivanisvili
 d=10 q=4 J=100: 401 classes, 8 of them with probability zero; smallest other weight 2.54e-07, relative width at most 5.4e-13
   interval  20: [0.002016,0.002132]  kappa 0.79957  max v 1.1  component a_1 of the box [0.96444,0.96639]
   interval  40: [0.004494,0.004595]  kappa 0.75758  max v 1.6  component a_1 of the box [0.92259,0.92437]
@@ -8,3 +8,4 @@ d=10 q=4 J=100: 401 classes, 8 of them with probability zero; smallest other wei
   interval 120: [0.013098,0.013133]  kappa 0.97331  max v 12.2  component a_1 of the box [0.68516,0.68790]
   interval 140: [0.013547,0.013558]  kappa 0.97773  max v 20.6  component a_1 of the box [0.64178,0.64334]
   interval 160: [0.013721,0.013727]  kappa 0.98768  max v 31.1  component a_1 of the box [0.61268,0.61394]
+  interval 180: [0.013814,0.013817]  kappa 0.98825  max v 41.2  component a_1 of the box [0.59032,0.59120]

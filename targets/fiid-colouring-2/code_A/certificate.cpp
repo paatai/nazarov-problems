@@ -35,9 +35,11 @@ static inline Iv operator+(Iv a,Iv b){                          // a sum of doub
   double l=dn(a.lo+b.lo), h=a.hi+b.hi; if(a.lo>=0&&b.lo>=0&&l<0) l=0; return Iv(l,h==0?0:up(h)); }
 static inline Iv operator-(Iv a,Iv b){ return Iv(dn(a.lo-b.hi),up(a.hi-b.lo)); }
 static inline Iv operator*(Iv a,Iv b){                          // only for intervals of nonnegative numbers
-  if(a.lo<0||b.lo<0) fail("negative factor"); return Iv(max(0.0,dn(a.lo*b.lo)),(a.hi==0||b.hi==0)?0:up(a.hi*b.hi)); }
+  if(a.lo<0||b.lo<0) fail("negative factor");
+  return Iv(max(0.0,dn(a.lo*b.lo)),(a.hi==0||b.hi==0)?0:up(a.hi*b.hi)); }
 static inline Iv operator/(Iv a,Iv b){
-  if(a.lo<0||b.lo<=0) fail("bad division"); return Iv(max(0.0,dn(a.lo/b.hi)),a.hi==0?0:up(a.hi/b.lo)); }
+  if(a.lo<0||b.lo<=0) fail("bad division");
+  return Iv(max(0.0,dn(a.lo/b.hi)),a.hi==0?0:up(a.hi/b.lo)); }
 static inline Iv clip(Iv a){ return Iv(max(a.lo,0.0),a.hi); }   // for numbers that are known to be nonnegative
 static inline double clip(double a){ return a; }
 
@@ -56,10 +58,11 @@ static vector<char> dead;          // classes of probability zero; they do not o
 template<class T> struct Par{      // pi: activation probability, co=1-pi, w=p_n(i), P=P_n, phi: probability to lie in F (class d_n)
   vector<vector<T>> pi,co,w; vector<T> al,ga,be,dl,si,P,phi,nrm; };
 static int clampthr(int c,int i){ return min(1000,max(0,c-1000*i)); }
+static void header(FILE*f){ int c=fgetc(f); if(c=='#'){ while(c!='\n'&&c!=EOF) c=fgetc(f); } else ungetc(c,f); }   // skips a first line that starts with #
 static double readnumber(FILE*f){ char b[64]; if(fscanf(f,"%63s",b)!=1) fail("parameter file too short"); return strtod(b,0); }
 
 static void readpar(const char*name,Par<Iv>&p){
-  FILE*f=fopen(name,"r"); if(!f) fail("no parameter file");
+  FILE*f=fopen(name,"r"); if(!f) fail("no parameter file"); header(f);
   auto g=[&](){ double l=readnumber(f),h=readnumber(f); if(!(0<=l&&l<=h)) fail("bad enclosure"); return Iv(l,h); };
   p.pi.assign(J+1,vector<Iv>(d+1,Iv(0.0))); p.co=p.pi; p.w=p.pi; p.al.assign(J+1,Iv(0.0)); p.ga=p.be=p.dl=p.si=p.al; p.P.assign(J+1,Iv(1.0));
   p.w[0][d]=Iv(1.0);
@@ -111,11 +114,15 @@ template<class T,class S> static void evalG(const Par<T>&p,const vector<S>&x,T s
 
 int main(int argc,char**argv){
   if(argc<5) fail("usage: certificate d q thresholds_file parameters_file [grid_file]");
-  d=atoi(argv[1]); q=atoi(argv[2]); FILE*f=fopen(argv[3],"r"); if(!f||fscanf(f,"%d",&J)!=1) fail("thresholds"); thr.assign(J+1,0);
-  for(int n=1;n<=J;n++) if(fscanf(f,"%d",&thr[n])!=1) fail("thresholds"); fclose(f);
+  d=atoi(argv[1]); q=atoi(argv[2]); 
+  FILE*f=fopen(argv[3],"r"); if(!f) fail("no thresholds file");
+  header(f); if(fscanf(f,"%d",&J)!=1) fail("thresholds");
+  thr.assign(J+1,0); for(int n=1;n<=J;n++){ if(fscanf(f,"%d",&thr[n])!=1) fail("thresholds"); }
+  fclose(f);
   for(int i=0;i<24;i++){ Cb[i][0]=1; for(int j=1;j<=i;j++) Cb[i][j]=Cb[i-1][j-1]+(j<=i-1?Cb[i-1][j]:0); }
   N=4*J+1; Par<Iv> Q; Par<double> P; readpar(argv[4],Q); midpoints(Q,P); normalise(Q); normalise(P);
   dead.assign(N,0); int nd=0; double wid=0,mn=1; for(int i=0;i<N;i++){ if(Q.nrm[i].hi==0){ dead[i]=1; nd++; } else { if(!(Q.nrm[i].lo>0)) fail("weight not decided"); wid=max(wid,(Q.nrm[i].hi-Q.nrm[i].lo)/Q.nrm[i].lo); mn=min(mn,Q.nrm[i].lo); } }
+  puts("Curated by Paata Ivanisvili");
   printf("d=%d q=%d J=%d: %d classes, %d of them with probability zero; smallest other weight %.2e, relative width at most %.1e\n",d,q,J,N,nd,mn,wid);
 
   // candidates (no error control)
@@ -136,12 +143,14 @@ int main(int argc,char**argv){
       if(good){ vector<DI> X(N),a,b; for(int i=0;i<N;i++) X[i]= dead[i]? DI(Iv(0.0),Iv(0.0)) : DI(Iv(lo[i],top[i]),Iv(v[i]));       // (i)
         evalG<Iv,DI>(Q,X,Iv(last?0.0:dn(1-t1),up(1-t)),a,b); for(int i=0;i<N;i++) if(!dead[i]) kap=max(kap,up(up(a[i].b.hi-b[i].b.lo)/v[i])); good=(kap<=KAPPA); }
       if(good&&!last){ vector<Iv> Y(N),a,b; Iv s(dn(1-t1),up(1-t1));                                                               // (ii)
-        for(int i=0;i<N;i++) Y[i]=Iv(lo[i]); evalG<Iv,Iv>(Q,Y,s,a,b); for(int i=0;i<N;i++) if(!dead[i]&&!(dn(a[i].lo-b[i].hi)>=lo[i])) good=false;
-        for(int i=0;i<N;i++) Y[i]=Iv(hi[i]); evalG<Iv,Iv>(Q,Y,s,a,b); for(int i=0;i<N;i++) if(!dead[i]&&!(up(a[i].hi-b[i].lo)<=hi[i])) good=false; }
+        for(int i=0;i<N;i++){ Y[i]=Iv(lo[i]); }
+        evalG<Iv,Iv>(Q,Y,s,a,b); for(int i=0;i<N;i++) if(!dead[i]&&!(dn(a[i].lo-b[i].hi)>=lo[i])) good=false;
+        for(int i=0;i<N;i++){ Y[i]=Iv(hi[i]); }
+        evalG<Iv,Iv>(Q,Y,s,a,b); for(int i=0;i<N;i++) if(!dead[i]&&!(up(a[i].hi-b[i].lo)<=hi[i])) good=false; }
       if(!good){ dt*=0.6; if(dt<1e-9){ printf("NOT VERIFIED: stopped at t=%.8f\n",t); return 1; } continue; }
       steps++; if(kap>worst){ worst=kap; tw=t; } double vm=*max_element(v.begin(),v.end()); vmax=max(vmax,vm);
       if(steps%20==0||last){ printf("  interval %3d: [%.6f,%.6f]  kappa %.5f  max v %.1f  component a_1 of the box [%.5f,%.5f]\n",steps,t,t1,kap,vm,lo[0],top[0]); fflush(stdout); }
       grid.push_back(t1); if(!last){ t=t1; x=x1; v=v1; for(int i=0;i<N;i++) top[i]=min(hi[i],top[i]); dt*=1.25; } break; } }
   printf("VERIFIED: (i) and (ii) hold on %d intervals that cover [0,1); largest kappa %.6f (at t=%.6f); max v %.1f; %d trials\n",steps,worst,tw,vmax,trials);
-  if(argc>5){ FILE*o=fopen(argv[5],"w"); for(double z:grid) fprintf(o,"%.17g\n",z); fclose(o); }
+  if(argc>5){ FILE*o=fopen(argv[5],"w"); fprintf(o,"# Curated by Paata Ivanisvili\n"); for(double z:grid) fprintf(o,"%.17g\n",z); fclose(o); }
   return 0; }

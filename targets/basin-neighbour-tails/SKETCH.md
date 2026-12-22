@@ -19,3 +19,11 @@ Pin f in the disc of radius C sqrt N to a fixed function g with precision e^{-CT
 
 ## Upper bound for the probability
 (Z), (D), (S) are rigorous. (F) for N saddles at unit density is the crux.
+
+## Added 03:55 PT. How to prove (F) for N saddles at unit density
+Joint coincidences need no determinant. **Loomis–Whitney:** if G is a measurable subset of a product of m spaces with sigma-finite measures, then |G| <= prod_i sup |G ∩ (fibre in direction i)|. (From |G|^{m-1} <= prod |pi_i G| and |G| <= |pi_i G| * sup fibre.)
+Write f = sum_w v_w + g, w in a lattice of large spacing, v_w in the block E_w = span of the first J+1 coherent monomials at w; the coordinates have a bounded joint density C^m. So P(all m leaves have travel time >= T) <= C^m prod_w sup_g |{v_w : the leaf near w has travel time >= T}|.
+It remains to prove the **one-cell lemma**: with everything else fixed, the set of v in one block for which a saddle in the cell of w has a descending separatrix with travel time >= T has measure <= e^{-cT} (on the event that local norms are at most e^{cT}).
+Tool: exact variation formula. For X = -grad U, div X = 2, the normal displacement y along a curve satisfies (v y)' = 2 v y + v (dX.n), v = |grad U|. So the derivative of the splitting between a descending separatrix of s and an ascending curve that it follows is
+ L(psi) = 2 Im ∫ e^{-2t} [ (psi/f)(gamma(t)) - (psi/f)(s) ] dt.
+Consequence: P{N_z >= N} <= exp(-c N^{7/5}) if the one-cell lemma holds.

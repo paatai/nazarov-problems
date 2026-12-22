@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction E (level 1): a linear lower bound for the variance of the number of nodal components
 
-Work started 22 December 2026, 01:51 PT. From this repository only `blind_statements_E.md` was read. All proofs below were found without looking at any literature; the literature search (Section 10) came after the proofs were on file.
+Work started 22 December 2026, 01:51 PT. From this repository only `blind_statements_E.md` was read. Sections 1-7 (all proofs) were on file at 03:19 PT, before any literature was opened; the literature search (Section 10) began at 03:23 PT. Later changes in Sections 1-7 are small clarifications. No search result came from a copy of this repository.
 
 ## 1. Verdicts
 
@@ -19,7 +19,7 @@ Work started 22 December 2026, 01:51 PT. From this repository only `blind_statem
 - **(P)** $X=\mathbb R^2$, $f=F$, $K(x,y)=J_0(|x-y|)$, $\ell=R$, $N=N(R;F)$, $X_\ell=B_R=\{|x|<R\}$, $\Omega=\{|x|<R/2\}$.
 - **(S)** $\nu=\sqrt{n(n+1)}$, $X=\nu S^2$ (the sphere of radius $\nu$ with its Riemannian distance $d$ and area $dx$), $f(x)=f_n(x/\nu)$, $K(x,y)=P_n(\cos(d(x,y)/\nu))$, $\ell=n$, $N=N(f_n)$. Fix $o\in X$; $X_\ell$ is the open half sphere with centre $o$, $\Omega=\{d(x,o)<\nu/4\}$. $\mathcal H$ is the space of (rescaled) spherical harmonics of degree $n$; $h(-x)=(-1)^nh(x)$ for $h\in\mathcal H$.
 
-In both cases $f$ is a smooth centred Gaussian field with covariance $K$, invariant in law under the isometries of $X$, $\Delta f+f=0$, $\mathbb Ef(x)^2=1$, $\mathbb E|\nabla f(x)|^2=1$. We put $Y_x=(f(x),\nabla f(x))$; its covariance is $\operatorname{diag}(1,\frac12,\frac12)$. $N$ is bounded for fixed $\ell$: in (S) by Courant's theorem, in (P) by the Faber-Krahn inequality.
+In both cases $f$ is a smooth centred Gaussian field with covariance $K$, invariant in law under the isometries of $X$, $\Delta f+f=0$, $\mathbb Ef(x)^2=1$, $\mathbb E|\nabla f(x)|^2=1$. We put $Y_x=(f(x),\nabla f(x))$; its covariance is $\operatorname{diag}(1,\frac12,\frac12)$. For fixed $\ell$ the number $N$ is bounded, for $f$ and for all solutions $g$ of $\Delta g+g=0$ that have $0$ as a regular value: in (S) by Courant's theorem, in (P) by the Faber-Krahn inequality (every component of $\{g=0\}$ in $B_R$ is the outer boundary of a nodal domain in $B_R$, whose area is bounded below).
 
 Derivatives at a point are taken in normal coordinates. The curvature of $X$ in (S) is $\nu^{-2}$, so all local constants are uniform in $n$. $c,C>0$ denote constants that depend only on the objects $M,\chi,\chi_1,\Psi,C_1$ fixed in Sections 3 and 4, *not* on $\ell,\delta$ and not on points. Throughout
 $$\varepsilon=\delta/\ell,\qquad0<\delta\le1,$$
@@ -34,7 +34,7 @@ and $o(1)$ means: tends to $0$ as $\ell\to\infty$ for fixed $\delta$, uniformly 
 $$f(r,\vartheta)=\sum_{m}a_m(x)\,\mathcal J_m(r)\,e^{im\vartheta},\qquad a_{-m}=\overline{a_m},\tag{2.1}$$
 where in (P) $m\in\mathbb Z$, $\mathcal J_m=J_{|m|}$, and in (S) $|m|\le n$, $\mathcal J_m(r)=\big(\frac{(n-|m|)!}{(n+|m|)!}\big)^{1/2}|P_n^{|m|}(\cos\frac r\nu)|$ for small $r$, continued analytically. The coefficients $a_0(x)\in\mathbb R$, $a_m(x)\in\mathbb C$ ($m\ge1$) are independent standard Gaussian variables ($\mathbb E|a_m|^2=1$, $\mathbb Ea_m^2=0$ for $m\ge1$). In (S) $\mathcal J_m\to J_{|m|}$ for fixed $m$, with all derivatives, uniformly on compact sets. We have $\mathcal J_0(r)=K(x,\cdot)$, and $\mathcal J_m(r)=\gamma_mr^m(1+O(r^2))$ with $\gamma_m\to1/(2^mm!)$. Comparing Taylor coefficients,
 $$a_m(x)=c_m\,\big((\partial_1-i\partial_2)^mf\big)(x),\quad c_0=c_1=1,\ c_m\to1 ,\tag{2.2}$$
-because $(\partial_1-i\partial_2)^m$ applied to a homogeneous polynomial of degree $m$ picks out the component $(y_1+iy_2)^m$. In particular $f(x)=a_0(x)$, $|\nabla f(x)|=|a_1(x)|$, and
+because $(\partial_1-i\partial_2)^m$ applied to a homogeneous polynomial of degree $m$ picks out the component $(y_1+iy_2)^m$, and in the Taylor polynomial of degree $m$ of (2.1) this component comes only from the term with index $m$. In particular $f(x)=a_0(x)$, $|\nabla f(x)|=|a_1(x)|$, and
 $$\operatorname{Hess}f(x)=-\tfrac{a_0}2I+\tfrac{1+o(1)}2\begin{pmatrix}\operatorname{Re}a_2&-\operatorname{Im}a_2\\-\operatorname{Im}a_2&-\operatorname{Re}a_2\end{pmatrix}.\tag{2.3}$$
 So at a point with $f(x)=0$: $|\det\operatorname{Hess}f(x)|=\frac{1+o(1)}4|a_2(x)|^2$. (In (P) the terms $o(1)$ are $0$.)
 
@@ -163,7 +163,7 @@ Let $r_\ell=c_3(\log\ell)^{-1/2}$, where $c_3>0$ is so small that by Lemma 2.2 $
 
 *Proof.* $|K|\le1$ and $|v|\le C\varepsilon^{-1}$. By Hölder's inequality and Lemma 2.2 $\mathbb E_p[|\det\operatorname{Hess}f(p)||v(A(x))|]\le C\varepsilon^{-1}\mathbb P_p(v(A(x))\ne0)^{3/4}$, which for $\varrho<d(x,p)\le L$ is at most $C\varepsilon^{1/2}(\log\ell)^C+C\varepsilon^{-1}\ell^{-15}$ by Lemma 5.3. Multiply by the area $CL^2$. $\square$
 
-**5.3 The far part.** *Lemma 5.5. Let $w_1,w_2$ be bounded functions on $\mathbb R^{2M+1}$ with support in $\{|a|\le C_5\}$. Let $(Z_1,Z_2)$ be a centred Gaussian vector with covariance $\begin{pmatrix}I-E_1&\Gamma\\\Gamma^T&I-E_2\end{pmatrix}$, $|E_1|,|E_2|,|\Gamma|\le c_4$, where $c_4>0$ is small, and $Q=\mathbb E\,w_1(Z_1)w_2(Z_2)$.*
+**5.3 The far part.** *Lemma 5.5. Let $w_1,w_2$ be bounded functions on $\mathbb R^{2M+1}$ with support in $\{|a|\le C_5\}$. Let $(Z_1,Z_2)$ be a centred Gaussian vector with covariance $\begin{pmatrix}I-E_1&\Gamma\\\Gamma^T&I-E_2\end{pmatrix}$, $|E_1|,|E_2|,|\Gamma|\le c_4$, where $c_4>0$ is small (it depends on $M$ only; $C$ below depends on $M$ and $C_5$), and $Q=\mathbb E\,w_1(Z_1)w_2(Z_2)$.*
 - *(i) If $w_1,w_2$ are odd and $\int w_i(a)a\gamma(a)da=0$, then $|Q|\le C\|w_1\|_{L^1}\|w_2\|_{L^1}\big(|E_1||E_2||\Gamma|+|\Gamma|^3\big)$.*
 - *(ii) If $w_1,w_2$ are even, $E_1=E_2=0$ and $\int w_i\gamma\,da=0$, then $|Q|\le C\|w_1\|_{L^1}\|w_2\|_{L^1}|\Gamma|^2$.*
 
@@ -204,12 +204,25 @@ This proves Theorem G′ ($\ell=R$) and the first statement of Theorem G ($\ell=
 
 ## 8. Remarks
 
-To be completed.
+**8.1 Small $n$ and $R$.** The restriction to large $n,R$ is necessary. $\{f_1=0\}$ is a great circle, and $\{f_2=0\}$ is the intersection of $S^2$ with a quadratic cone given by a symmetric matrix of trace $0$, almost surely two closed curves. So $\operatorname{Var}N(f_1)=\operatorname{Var}N(f_2)=0$. By the Faber-Krahn inequality $N(R;F)=0$ if $R$ is smaller than the first zero of $J_0$.
 
-## 9. Numerical checks
+**8.2 Why the bound is linear, and where more is lost.** For a polynomial $G$ on $\mathbb R^{2M+1}$ we have $\mathbb E[\theta(A(x))G(A(x))]=\mathbb E[v(A(x))\,\partial_{a_0}G(A(x))]$. By (4.1) and since $\theta$ is even, $\theta(A(x))$ is orthogonal to all polynomials of degree $\le3$. So for $w_1=w_2=\theta$ one can replace $|\Gamma|^2$ by $|\Gamma|^4$ in Lemma 5.5(ii), and for $\ell^{-1}\le\varepsilon\le\ell^{-\kappa}$ with a fixed $\kappa>0$ the proof of Lemma 6.1 gives $\mathbb ET^2\le C\ell^2/\varepsilon$. The near part and the middle part of $V$ can also be treated for such $\varepsilon$. The only obstacle is the far part: part (a) of the proof of Lemma 5.6 is of order $\varepsilon\ell$, and not smaller (for points $x,y$ near the same saddle both factors have the same sign), so the Cauchy-Schwarz inequality is useful only for $\varepsilon\lesssim1/\ell$. If one could show for some larger $\varepsilon$ that the far part does not cancel the near part, i.e. $\int_{X_\ell}\mathbb E_p[|\det\operatorname{Hess}f(p)|\sigma(f,p)V_3(p)]dp\ge-\frac{c_1}2|\Omega|$, then $\operatorname{Var}N\ge c\,\varepsilon\,\ell^2$ would follow. This needs information on the dependence of the jump $\sigma(f,p)$, a global quantity, on the field far from $p$. I have no such information.
+
+Another choice of the directions does not help in this argument: among all $h\in\mathcal H$ with $h(x)=1$ the function $K(x,\cdot)$ has the smallest norm in $L^2(X)$, namely $(|X|/(2n+1))^{1/2}$. The number of saddle points with $|f|\le\varepsilon=\delta/n$ is of order $\delta n$, comparable with $\dim\mathcal H=2n+1$: one cannot move more saddle values independently of each other.
+
+**8.3 The role of the symmetries (4.1).** Without them $v(A(x))$ has a component of size $\varepsilon$ in the first Wiener chaos. Then in part (d) of the proof of Lemma 5.6 one only has $|\Gamma|$ instead of $|\Gamma|^3$, and absolute values give $\varepsilon^2\ell^{5/2}=\delta^2\ell^{1/2}$, which is too large.
+
+**8.4 No logarithm is lost,** because only second moments of $V_3(p)$ at the saddle points are used, never its supremum.
+
+## 9. Numerical checks (not used in the proofs)
 
 To be completed.
 
 ## 10. Literature
 
-To be completed.
+- F. Nazarov, M. Sodin, *Fluctuations in the number of nodal domains*, J. Math. Phys. 61 (2020), arXiv:2006.07730: $\operatorname{Var}N(f_n)\ge n^\sigma$ for some $\sigma>0$ that is not specified. According to the introduction "the rigorous bounds we are aware of are much weaker" than the conjectured order $n^{2\pm\epsilon}$, namely $n^\sigma\lesssim\operatorname{Var}N(f_n)\lesssim n^{4-\sigma}$. Their proof also starts from saddle points with small critical values, but then uses a comparison with random loops on planar graphs of degree 4.
+- D. Beliaev, M. McAuley, S. Muirhead, *Fluctuations of the number of excursion sets of planar Gaussian fields*, arXiv:1908.10708: for the random plane wave the variance is at least $cR^3$ at certain levels different from $0$; the level $0$ is excluded for the random plane wave.
+- D. Beliaev, M. McAuley, S. Muirhead, *A covariance formula for the number of excursion set components of Gaussian fields and applications*, arXiv:2303.07823: a covariance formula in terms of pivotal critical points (related to Proposition 4.1 in spirit), volume order of the variance for integrable correlations, and the upper bound $cR^{7/2}$ for the random plane wave. In the survey of known lower bounds only the power $R^\eta$ of the first paper is listed for the level $0$ of the random plane wave ("The exponent $\eta>0$ was not quantified but is small").
+- F. Nazarov, M. Sodin, *On the number of nodal domains of random spherical harmonics*, Amer. J. Math. 131 (2009), arXiv:0706.2409: $\mathbb EN(f_n)\sim an^2$ and exponential concentration.
+
+I searched arXiv by title and abstract (nodal domains, nodal components, variance, fluctuations, random plane wave, spherical harmonics) and found no linear lower bound at level $0$ for these two models. As far as this search shows, Theorem G and Theorem G′ are new.

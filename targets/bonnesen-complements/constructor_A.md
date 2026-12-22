@@ -185,3 +185,16 @@ to the ball with equal central sections, maximal sections and projections, whose
 $\|b\|_{C^k}\le C_k\|b\|_{C^0}$; then $K_2=\pm K_1$. In particular there are no non-trivial pairs in smooth one-parameter families through the ball. The question for all three
 functions remains open in odd dimensions.
 ```
+
+---
+
+## Errata after the audit (22 December 2026)
+
+Text above: md5 cd422922d22f4d7330a6902b01553231 (the audited version). No step of a proof changes. F1–F5 are the numbers of `audit_hostile_A.md`.
+
+* **E1 (F1).** Status paragraph, last words of the sentence on Theorem 4, and Section 8, (c), last but one sentence: the Corollary does not exclude non-trivial pairs in smooth one-parameter families. It says: *in a one-parameter family of such pairs that is smooth in (ε,y) and starts at the ball, K₂(ε) agrees with K₁(ε) or with −K₁(ε) to infinite order at ε = 0; if the family is real-analytic in ε, then K₂(ε) = ±K₁(ε), with one sign, for all small ε.* The same correction applies to claim 4 in `MAIN_READY.txt`.
+* **E2 (F2).** Section 8, (c): the neighbourhood of the ball depends on the sequence (C_k), as in Theorem 4.
+* **E3 (F3).** Ledger and Section 2: for odd k ≥ 3 the bodies of revolution of [NRZ13, Theorem 2] in ℝ^{k+1} suffice, so only even k uses [CSP]. The pair of bodies depends on k. [CSP, Theorem 1] is verified (`targets/constant-sections-projections/AUDIT.md`), so nothing in this file is conditional any more.
+* **E4 (F4).** Section 0, "Comparison", second half of the first sentence, and Section 5, first item, last sentence, are not proved here. For the pairs of [CSP] see remark R1 of the audit: they have different central sections if y₀ is close to 1.
+* **E5 (F5).** Lemma 4.1: y_f = sup{y ∈ [0,1] : f = 0 on [0,y)}, and y_g in the same way. "Sharp" in the status paragraph means: C^∞ cannot be replaced by real-analytic.
+* **E6 (from the blind reconstruction).** Theorem 4 holds with r₁ = 8 for every odd d. In the proof of the Corollary the constants C_k can be chosen independently of ε for |ε| ≤ ε₁, so Theorem 4 applies directly.

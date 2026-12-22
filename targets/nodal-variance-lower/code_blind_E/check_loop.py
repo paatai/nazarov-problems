@@ -14,10 +14,11 @@ def g0(x,y):
 th=2*np.pi*np.arange(256)/256
 def coeff(m,r=1.7): return (g0(r*np.cos(th),r*np.sin(th))*np.exp(-1j*m*th)).mean()/jv(m,r)
 b=np.array([coeff(m) for m in range(9)]); print("b_0,b_1 =",abs(b[0]),abs(b[1])); print("|b_m|, m=2..8:",np.round(abs(b[2:]),4))
-h=.02; X=np.arange(-9,9+h/2,h); xx,yy=np.meshgrid(X,X,indexing='ij'); R=np.hypot(xx,yy); TH=np.arctan2(yy,xx); disc=R<=9
+h=.05; X=np.arange(-9,9+h/2,h); xx,yy=np.meshgrid(X,X,indexing='ij'); R=np.hypot(xx,yy); TH=np.arctan2(yy,xx); disc=R<=9
 def coeffR(m):
     r=max(1.,.9*m); return (g0(r*np.cos(th),r*np.sin(th))*np.exp(-1j*m*th)).mean()/jv(m,r)
-def trunc(M): return sum((coeffR(m)*np.exp(1j*m*TH)).real*2*jv(m,R) for m in range(2,M+1))
+TERM={m:(coeffR(m)*np.exp(1j*m*TH)).real*2*jv(m,R) for m in range(2,21)}
+def trunc(M): return sum(TERM[m] for m in range(2,M+1))
 i0=int(round(9/h)); c=int(round((9+s*np.pi/2)/h)); o=i0-int(.5/h)                                 # 0, centre of S_0, point in the opposite sector
 def test(g,name):
     out=[]

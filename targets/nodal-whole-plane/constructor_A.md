@@ -32,7 +32,7 @@ Up to a null set the last event says that at least four components of $Z\cap A(0
 
 > **Theorem C (weak association).** Assume (G), that the law of $F$ is invariant under $(x_1,x_2)\mapsto(-x_1,x_2)$ and $(x_1,x_2)\mapsto(x_2,x_1)$, and
 > **(WA)** for all $k\in\mathbb N$, $q>0$ there are $\eta>0$, $s_0<\infty$ such that $\mathbb P(E_1\cap\dots\cap E_k)\ge\eta$ whenever $s\ge s_0$ and $E_1,\dots,E_k$ are connection events at scale $s$ with $\mathbb P(E_i)\ge q$.
-> Then almost surely all components of $\mathbb R^2\setminus Z$ are bounded. ($k\le68$ is enough.)
+> Then almost surely all components of $\mathbb R^2\setminus Z$ are bounded. ($k\le68$ is enough.) For instance, (WA) holds if $\rho$ is comparable to the spectral measure of a nonnegative covariance (`nodal-domain-bounded`, Lemma 4).
 
 Here a *connection event at scale $s$* is an event $\{$a component of $\{F>0\}\cap Q$ meets $I$ and $J\}$, where $Q\subset[-4s,4s]^2$ is a rectangle with sides parallel to the axes, of lengths in $[\frac s2,4s]$, and $I,J$ are closed segments, each contained in a side of $Q$.
 
@@ -42,6 +42,7 @@ Here a *connection event at scale $s$* is an event $\{$a component of $\{F>0\}\c
 > (i) $\mathbb P\{\text{a component of }\{x\in S_\varphi(t,Kt):F(x)\ne0\}\text{ meets both circles }|x|=t,\ |x|=Kt\}\le\varepsilon$;
 > (ii) there are $t\le t_1<t_2\le Kt$ with $t_2\ge\kappa t_1$ such that with probability $\ge1-\varepsilon$ at least $k$ disjoint arcs of $Z$ cross $A(0;t_1,t_2)$.
 > In particular, if $\limsup_{R\to\infty}a_4(R,\kappa R)<1$ for some $\kappa$, then the probability in (i) tends to $0$ as $K\to\infty$, uniformly in $t\ge1$, for every $\varphi\in(0,\pi)$.
+> Under the stronger hypothesis $\limsup_{R\to\infty}a_4(2R,(K-1)R)<\frac1m$ of Theorem B at all large scales, $\sup_{t\ge1}(1-p(t,K't))\to0$ as $K'\to\infty$: circuits exist at all scales with probability close to $1$ (Corollary 7.4).
 
 > **Proposition F (spherical harmonics).** Let $f_n$ be the random spherical harmonic of degree $n$ on $\mathbb S^2$. (i) Almost surely, for even $n$ exactly one component $\Omega_n$ of $\{f_n\ne0\}$ satisfies $-\Omega_n=\Omega_n$; it contains a simple closed curve $\gamma=-\gamma$, and $\gamma$ separates $p$ from $-p$ for every $p\notin\gamma$. For odd $n$ exactly one component of $\{f_n=0\}$ is invariant under $x\mapsto-x$. (ii) For the random plane wave, (a) holds if and only if $\lim_{R\to\infty}\limsup_{n\to\infty}\mathbb E\operatorname{area}\{x:\operatorname{diam}N_n(x)\ge R/n\}=0$, where $N_n(x)$ is the component of $\{f_n\ne0\}$ that contains $x$. So (a) implies that $\operatorname{area}(\Omega_n)\to0$ in probability.
 
@@ -51,7 +52,7 @@ Here a *connection event at scale $s$* is an event $\{$a component of $\{F>0\}\c
 |---|---|
 | Theorems A, B, D | [proved], Sections 3–5; self-contained |
 | Theorem C | [proved], Section 6; geometry of Tassion's argument, as in `nodal-domain-bounded`, Section 7 |
-| Theorem E | [proved], Section 7; uses the decorrelation lemma of `nodal-large-components` (Lemmas 3.1, 4.1, 4.2 there) and Ramsey's theorem |
+| Theorem E, Corollary 7.4 | [proved], Section 7; uses the decorrelation lemma of `nodal-large-components` (Lemmas 3.1, 4.1, 4.2 there) and Ramsey's theorem |
 | Proposition F | [proved], Section 8 |
 | four-arm bound of Theorem B, or (WA), for the random plane wave | [open] |
 | (a) for the random plane wave | [open] |
@@ -63,7 +64,7 @@ Assume (G). $F\in C^2$ a.s., $F(0)$ and $\nabla F(0)$ are independent and non-de
 
 **Lemma 3.1 (duality).** Almost surely exactly one of the following holds: $\{F<0\}$ crosses $A(z;r,R)$; or $\{F>0\}\cap A(z;r,R)$ contains a circuit around $\mathcal B(z,r)$.
 *Proof.* Both cannot hold, because a circuit meets every path in the annulus from one boundary circle to the other. Suppose that $\{F<0\}$ does not cross. Let $W$ be the union of $\mathcal B(z,r)$ and of the closures of all components of $\{F<0\}\cap A(z;r,R)$ that meet the inner circle. $W$ is compact and connected. It does not meet the outer circle: the closure of a component $U$ contains a point $x$ of the outer circle only if $x\in U$ or $x$ is a transversal
-intersection of $Z$ with the circle, and in the latter case $U$ contains points of the circle near $x$. Every point of $\partial W$ has a neighbourhood $N$ such that $F>0$ on $N\setminus W$ up to points of $Z\cap W$: for points on $Z$ this holds because $\nabla F\ne0$, for points of the inner circle that are not in the closure of a component as above it holds because $F>0$ there. Let $V$ be the unbounded component of $\mathbb R^2\setminus W$. As $W$ is compact and
+intersection of $Z$ with the circle, and in the latter case $U$ contains points of the circle near $x$. Every point of $\partial W$ has a neighbourhood $N$ such that $F>0$ on $N\setminus W$. For points of $Z$ this holds because $\nabla F\ne0$ and one side of $Z$ belongs to $W$. At all other points of $\partial W$, which lie on the inner circle, $F>0$, because a point of the inner circle with $F<0$ is an interior point of $W$. Let $V$ be the unbounded component of $\mathbb R^2\setminus W$. As $W$ is compact and
 connected, there is a Jordan curve in $V$, arbitrarily close to $W$, that surrounds $W$. It lies in $\{F>0\}\cap A(z;r,R)$. $\square$
 
 Hence, using stationarity and $F\sim-F$,
@@ -136,7 +137,7 @@ $\mathcal R$ in $\mathcal R$, so it meets the path of $E$; in the same way $\mat
 
 *End of the proof of Theorem C.* There are arbitrarily large $s$ with $\alpha_s\le2\alpha_{2s/3}$. Otherwise $\alpha_s>2\alpha_{2s/3}$ for all $s\ge u$; then $\alpha_{3u/2}>0$ and $\alpha_{(3/2)^ku}\ge2^{k-1}\alpha_{3u/2}$ for all $k\ge1$, which contradicts $\alpha_v\le\frac v4$. So $p(s,3s)\ge\mathbb P(\mathcal A_s)\ge c_2$ for arbitrarily large $s$, and Theorem A applies. $\square$
 
-*Remarks.* 1. For fields whose spectral measure is comparable to that of a nonnegative covariance (WA) holds (`nodal-domain-bounded`, Lemma 4). So for fields with the symmetries of the square Theorem C gives part (a) for them again, now without Severo's uniqueness theorem and without the condition on the spectral density near $0$.
+*Remarks.* 1. If $c_1\rho_0\le\rho\le c_2\rho_0$, where $\rho_0$ is the spectral measure of a covariance $\kappa_0\ge0$, then Lemma 4 of `nodal-domain-bounded` gives (WA) with $\eta=\eta(k,q,c_1/c_2)$ and arbitrary $s_0$. So for fields with the symmetries of the square Theorem C proves (a) under (G) and comparability only: neither Severo's uniqueness theorem nor a lower bound for the spectral density near $0$, which are used in Theorem 1 there, is needed.
 2. (WA) is restricted to connection events for a good reason. For the random plane wave the corresponding property for all increasing events is false: $\int_{\mathcal B(0,r)}F\,dx=2\pi rJ_1(r)F(0)$, so for $J_1(r)=0$ the increasing events $\{\int_{\mathcal B(0,r)\cap\{x_1>0\}}F>0\}$ and $\{\int_{\mathcal B(0,r)\cap\{x_1<0\}}F>0\}$ have probability $\frac12$ and are disjoint.
 
 ## 7. Proof of Theorem E
@@ -188,8 +189,15 @@ For $1\le t<t_0$ let $K=t_0K_0$. A crossing of $S_\varphi(t,Kt)$ contains a cros
 
 **Corollary 7.3 (almost circuits at all scales).** Let $\rho$ be as in Theorem E and $\limsup_Ra_4(R,\kappa R)<1$ for some $\kappa$. For all $\varphi\in(0,\pi)$, $\varepsilon>0$ there is $K$ such that for every $t\ge1$, with probability $\ge1-\varepsilon$, each of the sets $\{F>0\}$ and $\{F<0\}$ contains a path in $S_\varphi(t,Kt)$ from the ray $\arg x=\varphi$ to the ray $\arg x=-\varphi$. (Duality in the rectangle $S_\varphi(t,Kt)$.)
 
+**Corollary 7.4 (if the four-arm bound holds at all scales).** Let $\rho$ be as in Theorem E and suppose that $\limsup_{R\to\infty}a_4(2R,(K-1)R)<\frac1m$ for some $K>3$, $m=\lceil2\pi(K+1)\rceil$. Then for every $\varepsilon>0$ there is $K_\varepsilon<\infty$ such that $p(t,K_\varepsilon t)\ge1-\varepsilon$ for all $t\ge1$. For the random plane wave it follows (problem N091) that there are $c>0$, $C<\infty$ such that for every $t\ge1$
+$$\liminf_{n\to\infty}\,n^{-2}\,\mathbb E\#\{\text{components of }\{f_n=0\}\text{ with diameter in }[\tfrac tn,\tfrac{Ct}n]\}\ge c\,t^{-2}.$$
+*Proof.* By Corollary 5.2 there are $c_1>0$, $R_0$ with $p(R,(2K+1)R)\ge c_1$ for $R\ge R_0$. Let $\mathcal N(v;t,n)$ be the event that $A(v;t,n)$ is not crossed by $\{F>0\}$; its probability is $p(t,n)$. If $t\le t'<n'\le n$, then $\mathcal N(v;t',n')\subset\mathcal N(v;t,n)$; if $|v|\le\beta<t$, then $\mathcal N(v;t,n)\subset\mathcal N(0;t-\beta,n+\beta)$. We repeat 7.2 and 7.3 with the colours $\lfloor\frac1\delta p(t_i,t_j)\rfloor$, $9\delta<\min(c_1,\varepsilon)$ and $\kappa_1\ge2K+1$. For the homogeneous scales
+$T_1<\dots<T_8$ the events $\mathcal N(v;T_1,T_2)$ and $\mathcal N(v;T_5,T_6)$ are contained in $\mathcal N(v;T_1,T_8)$, and $\mathcal N(v;T_5,T_6)\subset\mathcal N(0;T_4,T_7)$ for $|v|\le\beta:=\frac12T_4$; all these events have the same probability up to $\delta$. So (7.5) holds for the indicator $X(v)$ of $\mathcal N(v;T_1,T_2)$, and the proof of Lemma 7.1 (b), (c) gives $\min(P,1-P)\le9\delta$ for $P=p(T_1,T_2)$, if $\kappa_1$ and $t\ge t_0$ are large. As
+$P\ge p(T_1,(2K+1)T_1)\ge c_1>9\delta$, $P\ge1-9\delta\geq1-\varepsilon$, and $p(t,\kappa_1^Nt)\ge P$. For $1\le t<t_0$ use a circuit around $\mathcal B(0,t_0)$.
+For the last statement take $\varepsilon=\frac18$. By local convergence, for fixed $t$ and large $n$ the probability that $\{f_n>0\}$ crosses $\{\frac tn\le d(x,\cdot)\le\frac{K_\varepsilon t}n\}$ is at most $\frac14$. Proposition 4 of `nodal-large-components` gives at least $\frac{c_0}2(\frac n{K_\varepsilon t})^2$ components with diameter in $[\frac tn,\frac{2K_\varepsilon t}n]$ on average. $\square$
+
 *Remarks.* 1. Lemma 7.1 is a zero–one law at finite scales. It replaces the ergodic theorem of `nodal-slit-plane`, which gives no uniformity in the scale. It is a property of the random plane wave in spite of the slow decay $|x|^{-1/2}$ of its covariance. 2. Muirhead, Rivera and Vanneuville (2023, Section 1.5) point out that an extension of their results to all scales would require control of nodal lines in the three-quarter plane. Theorem E with $\varphi\le\frac\pi4$ gives such control unless there are scales
-at which many arms are almost certain. We cannot exclude this alternative.
+at which many arms are almost certain. We cannot exclude this alternative. 3. The lower bound in Corollary 7.4 has the order $(n/t)^2$ that is conjectured in N091.
 
 ## 8. Proof of Proposition F
 

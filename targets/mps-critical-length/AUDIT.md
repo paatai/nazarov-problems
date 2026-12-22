@@ -8,6 +8,12 @@ Problem N138 (P007-Q1): is Δ = 1 allowed in Nazarov's extension of the McGehee�
 
 **Theorem A.** There is an absolute c_0 > 0 such that for all L > 0, all real λ_1 < … < λ_N (no separation), all |ω| = 1 and all a_j ∈ C with Re(ω̄a_j) ≥ 0: ∫_{-L/2}^{L/2}|Σa_je^{2πiλ_jt}|dt ≥ c_0 L Σ_j Re(ω̄a_j)/j.
 
+## Second verdict (22 December 2026, 03:31 PT): VERIFIED — Theorem B and its corollaries; N138 stays PARTIAL (stronger)
+
+**Theorem B** (Theorem 7 of `constructor_A3.md`). For L > 0, 0 < ρ < L/2, A > 0 there is c = c(L, ρ, A) > 0: if λ_1 < … < λ_N are real and ∫_{|t|≤L/2−ρ}|Σc_je^{2πiλ_jt}|²dt ≥ AΣ|c_j|² for all c ∈ ℂ^N, then ∫_{|t|≤L/2}|Σa_je^{2πiλ_jt}|dt ≥ cΣ|a_j|/j for all a ∈ ℂ^N.
+
+Consequences for **all complex coefficients**: (B1) Δ = 1 is allowed for all 1-separated sets with at most θR_0 points in every interval of length R_0 (θ < 1, R_0 fixed; constant c(R_0, θ)); (B2) the same for the union of such a set and K lattice runs (constant c(R_0, θ, K)); (B3) every length L > D⁺(Λ) for finite subsets of a separated set Λ. Checks, files and fixes: section "Second result" below.
+
 ## The question as printed, and what is settled
 
 F. L. Nazarov, Algebra i Analiz 7 (1995), no. 2, p. 107 (Russian original; the page image was read):
@@ -21,7 +27,8 @@ Last sentence: "Unfortunately, we do not know whether one can take Δ = 1." The 
 |---|---|
 | inequality (1) at Δ = 1 for all a_j ∈ ℂ with arguments in an arc of length 2α < π | **settled: yes**, constant c_0 cos α; separation is not needed; the same on every interval [-L/2, L/2], constant c_0 L cos α |
 | in particular a_j = 1 (Littlewood's case): ∫_{-1/2}^{1/2}\|Σe^{2πiλ_jt}\|dt ≥ c_0 log N | **settled: yes** |
-| inequality (1) at Δ = 1 for all a_j ∈ ℂ | **open**; equivalent to the case of real a_j of both signs (Proposition 6 of `constructor_A2.md`) |
+| inequality (1) at Δ = 1 for all a_j ∈ ℂ, 1-separated sets with at most θR_0 points in every interval of length R_0, also together with K lattice runs | **settled: yes**, constant c(R_0, θ, K) (Theorem B) |
+| inequality (1) at Δ = 1 for all a_j ∈ ℂ and all 1-separated sets | **open**; equivalent to the case of real a_j of both signs (Proposition 6 of `constructor_A2.md`) |
 
 Status **partial**, because (1) is stated for arbitrary a_j ∈ ℂ and the parenthesis asks for Δ = 1 in (1) as it stands. The source names no special case; the sentence "In particular, is ∫|Σe^{2πiλ_jt}|dt ≥ c log N" stood only in the restatement on our sheet and is now marked as ours.
 For L < 1 the theorem cannot hold for all complex coefficients (a_j = (-1)^{j-1}binom(n,j-1), λ_j = j).
@@ -55,9 +62,24 @@ F1–F5, F7: applied on the sheet; listed as errata at the end of `constructor_A
   M. Sababheh, Canad. Math. Bull. 54 (2011) (abstract only).
 - It does not follow from the case Δ > 1 by comparing intervals (Bonami–Révész 2008, Theorem 5).
 
+## Second result: Theorem B, (B1)–(B4)
+
+**Files (md5).** `constructor_A3.md`: audited version `7a6858c7cdd3d6b8952fc1c04f35d8bc` (03:00 PT); afterwards the author corrected the times in the header line (`eab66525940b629fcbcc815cb919d248`); with the section "Errata after the audit" `0ddb15358c248a2fe999d9362ffc7679`. `blind_statements_A3.md` `6eeade7d7c46205303bd535780eaa82f`. `audit_hostile_A3.md` `91ecade8ac7eb383ed5701dbe8bb52e2`, code `code_audit_A3/`. `blind_reconstruction_A3.md` `304d32d524e6b12e169ba2a4ebaa9c12`, code `code_blind_A3/`.
+
+**Checks.**
+1. *Hostile audit A3* (03:03–03:26 PT): Theorem 7, Corollaries 8 and 12 VALID WITH FIXES (F1–F3, wording and citations); Corollaries 9, 10, 11 VALID. Kahane's theorem and the statements of the survey and of the paper on sparse frequencies were compared with the originals. Numerical attempts to violate the inequalities failed.
+2. *Blind reconstruction A3, level 1* (statements only; first version 03:08 PT, final 03:15 PT): R5 (= Theorem 7), R6 (= Corollary 10), R7 (= Corollary 12) VALID, complete proofs. Differences: blocks of ratio 4 with constant weights in each block, Hardy space of the half-plane instead of Fourier series, and a **second proof of the uniform L² bound without Kahane's theorem** (its Section 5), so the constant in (B1), (B2) is effective.
+3. *Recorder*, who is also the hostile auditor: the audit was closed and its md5 taken before the blind report was opened. The blind proofs, including Section 5, were then read line by line: correct. The proof printed on the sheet combines both (Cauchy–Schwarz for the blocks q ≥ m−1, as in the blind reconstruction; Fourier series on the interval, as in the constructor's text).
+4. **One check only (hostile audit):** the exponent 3 in Corollary 8 (marked on the sheet, (B4)). Corollary 9 and the qualitative part of Corollary 11 are immediate from Theorem B and Kahane's theorem; the blind report states them in its Section 7.
+5. Used from earlier work: Theorem D of `paper/mps-inequality` (260.1 for one lattice run), audited in `targets/mps-inequality/AUDIT.md`.
+
+**Fixes.** F1–F4 are applied on the sheet and listed as errata at the end of `constructor_A3.md`. None changes an argument.
+
+**Known and new.** Known: the dual function (McGehee–Pigno–Smith, Nazarov); density < length of the interval gives the L² bound (Kahane 1957, Théorème 4); every length if the gaps tend to infinity, with a constant from a compactness argument (Jaming–Kellay–Saba–Wang). New as far as we can tell: exactly biorthogonal, spectrally localized functions in place of the cutoff; Theorem B, (B1)–(B3); the exponent 3 in place of 15/2 (7+η) as Δ ↓ 1. The step is short and may be known to specialists. Both readers searched independently. Not seen in full: C. Saba's thesis (Bordeaux 2024; abstract only, it mentions no density condition).
+
 ## What stays open
 
-C(1) > 0 for arbitrary complex coefficients; equivalently, for real coefficients of both signs. A family of sums with ∫_I|f|/Σ|a_j|/j → 0 needs coefficients whose arguments fill arcs of length → π or more (Theorem A) and frequency sets with unboundedly many fast changes of the fractional parts (paper, Corollary I).
+C(1) > 0 for all 1-separated sets and arbitrary complex coefficients; equivalently, for real coefficients of both signs. By Theorem B a negative answer needs sets that contain, for every M and δ > 0, M consecutive gaps < 1+δ, and that are not the union of a set as in (B1) with fixed R_0, θ and boundedly many lattice runs. A family of sums with ∫_I|f|/Σ|a_j|/j → 0 needs coefficients whose arguments fill arcs of length → π or more (Theorem A) and frequency sets with unboundedly many fast changes of the fractional parts (paper, Corollary I).
 
 ## Sentences that become outdated (not changed)
 
@@ -65,3 +87,4 @@ C(1) > 0 for arbitrary complex coefficients; equivalently, for real coefficients
   answer it in general"): true for general coefficients, incomplete. ll. 851, 919 and the end of the abstract ("compatible both with C(1) > 0 and with C(1) = 0"): the minimizers have coefficients of almost constant argument, so they cannot give C(1) = 0. ll. 184–188, 856–857 (Theorem 1.2(b)): true; the order of L_N(1) is now known to be log N.
 - `catalog/openness/E1_uncertainty.md`: l. 328 ("for T = 1 and real frequencies, nothing"), l. 339; a dated line was added at the end of the block. `catalog/papers/P007.md`: l. 18 (the bracket "In particular …" is not in the source and is answered), l. 20.
 - Sheets N132, N133: nothing.
+- *After Theorem B:* `paper/mps-inequality/main.tex` ll. 959 ff. (discussion of Question 9.4) is incomplete: in (a), sets in ℤ ∪ (ℤ+θ) whose runs have bounded length are covered by (B1), also together with boundedly many long runs; in (b), sets in which every M consecutive gaps contain one gap ≥ 1+δ are covered. "Sets with long runs and many junctions are covered by neither" stays true. Question 9.2 (dyadic chains) stays open.

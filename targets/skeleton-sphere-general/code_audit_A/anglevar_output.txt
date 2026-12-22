@@ -1,0 +1,8 @@
+point 1 weight 1.999: formula 0.350190, difference quotient 0.350255
+point 2 weight 1.255: formula 0.091273, difference quotient 0.091416
+point 3 weight 1.927: formula 0.521864, difference quotient 0.525779
+point 2 weight 0.976: formula 0.348288, difference quotient 0.350269
+point 3 weight 1.098: formula 0.080641, difference quotient 0.081062
+point 0 weight 1.125: formula 0.115741, difference quotient 0.115929
+point 3 weight 0.822: formula 0.132078, difference quotient 0.132045
+point 1 weight 1.060: formula -2.957606, difference quotient -2.957626

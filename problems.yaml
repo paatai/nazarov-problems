@@ -2195,7 +2195,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: complete answer for N = 3. For three independent uniform points exactly two skeletons are realized with positive probability: the figure-eight (one vertex with two loops), when the potential has one local maximum, and the theta graph (two vertices joined by three edges), when it has two; every Morse–Smale configuration of three points (all critical points nondegenerate, no trajectory joining two saddles) has one of these two skeletons. The reason: if the three mutual distances are different, the points do not lie on a great circle and all critical points are nondegenerate, then the two descending separatrices of every saddle end at the two points nearest to it, one at each; in particular no trajectory joins two saddles. They join the end points of the two shorter sides of the triangle if there is one maximum, and of all three sides if there are two. The proof is elementary: the great circle through a critical point and one of the three points is crossed by the flow in one direction only, up to one change that can be located. New as far as we can tell; that there are three or five critical points was known (Kidambi, 1999). For every N ≥ 2 and every Morse–Smale configuration every vertex of the skeleton, that is, every local maximum, has degree at least two, and if both descending separatrices of a saddle end at the same point a_i, each of the two domains that they bound contains another point of the configuration. This follows from a theorem on the Neumann problem: on a simply connected domain of the unit sphere of area at most 2π the solution of ΔV = −k with zero normal derivative and one point sink on the boundary has no critical point (false for spherical caps of area larger than 3π). The planar version, for the Gaussian entire function, is problem N068. Earlier results (paper): every skeleton of a Morse–Smale configuration is connected with N disc faces of equal area, and there are S = N + M − 2 saddles for M maxima; critical points are the fixed points of an anti-holomorphic rational map, so for N ≥ 3 there are at most 2N − 4 maxima and 5N − 10 critical points in total (sharp for N = 3, 4, 6, 12; partly known for N = 3, 4); for N = 1, 2 the realized skeletons are determined. Open: for N ≥ 4, whether almost every configuration is Morse–Smale, and the classification'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: complete answer for N = 3, and for every N the complete list of the skeletons with one vertex. N = 3: exactly two skeletons are realized with positive probability, the figure-eight (one vertex with two loops), when the potential has one local maximum, and the theta graph (two vertices joined by three edges), when it has two. The reason: for almost every triple the two descending separatrices of every saddle end at the two points nearest to it, one at each; so no trajectory joins two saddles. Every N (configurations are called Morse–Smale if all critical points are nondegenerate and no trajectory joins two saddles; their skeletons are realized with positive probability): the skeletons with exactly one vertex are exactly the duals of the plane trees with N vertices; a point of integer weight n can be replaced by n nearby points that form a prescribed plane tree; for every N ≥ 4 some skeleton has a vertex of degree exactly two and its dual graph has a double edge, so the dual graph is always simple if and only if N ≤ 3; for all large N some skeletons have an isthmus, and every finite plane multigraph is a subgraph of some skeleton; for every N ≥ 13 there is an open set of configurations for which both descending separatrices of a saddle end at the same point. Restrictions for Morse–Smale configurations: the skeleton is connected with N disc faces of equal area; there are S = N + M − 2 saddles for M maxima and M ≤ 2N − 4 for N ≥ 3; every vertex has degree at least two, because on a simply connected domain of the unit sphere of area at most 2π the solution of ΔV = −k with zero normal derivative and one point sink on the boundary has no critical point. For N = 3 these restrictions are not sufficient. New as far as we can tell; known were the count of the critical points for N = 3 (Kidambi, 1999), the equal areas (Holden, Peres and Zhai) and the realization of all plane trees by polynomials (Marin, 1987; Shub, Tischler and Williams, 1988). Open: for N ≥ 4 the list of all skeletons, and whether almost every configuration is Morse–Smale'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: N. A. Tyurin, preprint (2015); the skeleton for N = 2 and for N equally spaced points on a great circle (two vertices joined by N edges)
@@ -2214,12 +2214,20 @@ problems:
     locator: Thm 1.1
   - label: R. Kidambi, P. K. Newton, Phys. D 140 (2000); level lines of the stream function for three vortices on the sphere, a multiple of the potential for N = 3 and equal strengths (the count of the critical points is in Kidambi, Ph.D. dissertation, 1999, Proposition 4.3)
     url: https://doi.org/10.1016/S0167-2789(99)00233-X
+  - label: M. Shub, D. Tischler, R. F. Williams, SIAM J. Math. Anal. 19 (1988); every plane tree is the graph of the Newton flow of a polynomial (independently A. Marin, 1987); used here for clusters of points
+    url: https://doi.org/10.1137/0519018
+  - label: H. Th. Jongen, P. Jonker, F. Twilt, J. Combin. Theory Ser. B 51 (1991); the graphs of structurally stable Newton flows of rational functions (the sources are the poles, not the uniform measure)
+    url: https://doi.org/10.1016/0095-8956(91)90041-H
+    locator: Theorems A and B
+  - label: B. Fiedler, Japan J. Indust. Appl. Math. 42 (2025); every finite connected multigraph on the sphere occurs for a rational vector field (sources and sinks of free strength)
+    url: https://doi.org/10.1007/s13160-025-00749-8
+    locator: Theorem 2.3
   papers:
   - sphere-skeletons
-  target: skeleton-sphere-three
+  target: skeleton-sphere-general
   progress: partial
   result: partial
-  short_title: 'Skeletons of gravitational allocation for N random points on the sphere: complete answer for N = 3 (figure-eight and theta graph); no vertex of degree one for all N (Morse–Smale configurations)'
+  short_title: 'Skeletons of gravitational allocation for N random points on the sphere: complete answer for N = 3 and for one local maximum (all plane trees); isthmuses and arbitrary subgraphs for large N'
   keywords:
   - gravitational allocation
   - random points on the sphere
@@ -2228,13 +2236,12 @@ problems:
   - separatrices
   - Morse–Smale flows
   - embedded graphs
-  - three points on the sphere
+  - plane trees
+  - Newton flow of a polynomial
+  - saddle connections
   - Neumann problem
-  - point sink
-  - meromorphic functions
   - anti-holomorphic dynamics
-  recorded: '2026-12-22 02:35 PT'
-  recorded_commit: '2054cf3a'
+  recorded: '2026-12-22 03:33 PT'
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
@@ -4564,7 +4571,7 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the inequality holds at Δ = 1, and on every interval [−L/2, L/2], L > 0, for all coefficients in a common half-plane, for arbitrary real frequencies λ_1 < … < λ_N (no separation needed): ∫_{−L/2}^{L/2} |Σ a_j e^{2πiλ_j t}| dt ≥ c₀ L Σ_j Re(ω̄a_j)/j whenever |ω| = 1 and Re(ω̄a_j) ≥ 0 for all j, with an absolute constant c₀ > 0; so ≥ c₀ L cos α Σ|a_j|/j if the arguments of the a_j lie in an arc of length 2α < π. In particular ∫_{−1/2}^{1/2} |Σ_{j≤N} e^{2πiλ_j t}| dt ≥ c₀ log N (Littlewood''s case a_j = 1); the minimum over 1-separated sets of N frequencies has exactly the order log N. The proof is Nazarov''s scheme (after McGehee, Pigno and Smith) with one essential change, a cutoff with nonnegative Fourier transform instead of a diagonally dominant matrix; complete on the sheet; new as far as we can tell. The result is partial because the question is printed for arbitrary complex coefficients (Russian original, p. 107). For them it remains open; it is equivalent to the case of real coefficients of both signs (this reduction checked by the hostile audit only). The cutoff method alone cannot settle it: for λ_j = j, a_j = ±|a_j| with alternating signs no cutoffs with uniform decay satisfy the condition the method needs. Earlier results for arbitrary coefficients (paper, version 3, written before the theorem above): C(1) = lim_{Δ↓1} C(Δ) for the best constants; C(Δ) ≤ 1/(2π) for Δ ∈ [1,2); Nazarov''s condition on the cutoff cannot be satisfied at Δ = 1; the inequality holds at Δ = 1 for two blocks, each in one coset of the integers (constant 1/313.5), for unions of k lattice runs (constant 1/(260.1k)), and for frequencies whose fractional parts vary at most logarithmically in the rank; so a negative answer needs frequency sets with unboundedly many fast changes of the fractional parts.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the inequality holds at Δ = 1 in two large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies λ_1 < … < λ_N (no separation), every interval: ∫_{−L/2}^{L/2} |Σ a_j e^{2πiλ_j t}| dt ≥ c₀ L Σ Re(ω̄a_j)/j if |ω| = 1 and all Re(ω̄a_j) ≥ 0. In particular ∫_{−1/2}^{1/2} |Σ_{j≤N} e^{2πiλ_j t}| dt ≥ c₀ log N (Littlewood''s case a_j = 1), and this order is exact. (B) All complex coefficients, if the 1-separated frequencies are locally sparser than the integers: at most θR₀ of them in every interval of length R₀, with fixed θ < 1 and R₀ (for instance one gap ≥ 1 + δ among any M consecutive gaps). The same holds for the union of such a set and K runs of consecutive frequencies in one coset of ℤ. The constant depends only on θ, R₀ and K. (B) follows from a general theorem: a lower L² bound for the exponentials on a shorter interval implies ∫ |Σ a_j e^{2πiλ_j t}| dt ≥ c Σ|a_j|/j on the given interval. So Nazarov''s inequality holds on every interval longer than the upper uniform density of the (separated) frequencies. Both proofs (complete on the sheet) use the dual function of McGehee, Pigno and Smith in Nazarov''s form, (A) with a cutoff with nonnegative Fourier transform, (B) with functions biorthogonal to the exponentials. New as far as we can tell; (B) may be known to specialists. The result is partial because the question is asked for all 1-separated sets and all complex coefficients. In this generality it remains open; it is equivalent to the case of real coefficients of both signs (checked by the hostile audit only). Earlier results for all coefficients (paper, version 3): two blocks, each in one coset of ℤ (constant 1/313.5); k runs (1/(260.1k)); fractional parts that vary at most logarithmically in the rank. A negative answer needs sets with unboundedly many fast changes of the fractional parts and, for all M and δ > 0, with M consecutive gaps below 1 + δ.'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: F. L. Nazarov, Algebra i Analiz 7 (1995), no. 2, 106–120 (Russian original); the question is on p. 107
@@ -4585,12 +4592,15 @@ problems:
   - label: A. Bonami, Sz. Gy. Révész, C. R. Math. Acad. Sci. Paris 346 (2008); for nonnegative coefficients the L¹ norm on a short interval is not a fixed part of the norm on a longer one
     url: https://arxiv.org/abs/0711.0676
     locator: Theorem 5
+  - label: J.-P. Kahane, Ann. Inst. Fourier 7 (1957), 293–314; lower L² bounds for separated frequencies on intervals longer than the upper density
+    url: https://doi.org/10.5802/aif.72
+    locator: Théorème 4
   papers:
   - mps-inequality
   target: mps-critical-length
   progress: partial
   result: partial
-  short_title: 'McGehee–Pigno–Smith inequality for 1-separated real frequencies on an interval of length 1: true for coefficients in a half-plane (∫|Σe(λ_jt)| ≥ c log N); open for all complex coefficients'
+  short_title: 'McGehee–Pigno–Smith inequality for 1-separated real frequencies on an interval of length 1: true for coefficients in a half-plane, and for sets locally sparser than ℤ; open in general'
   keywords:
   - exponential sums
   - Littlewood conjecture
@@ -4602,8 +4612,9 @@ problems:
   - Hardy inequality
   - Ingham-type inequalities
   - sharp constants
-  recorded: '2026-12-22 02:49 PT'
-  recorded_commit: 'e152ea6b'
+  - upper uniform density
+  - Riesz sequences of exponentials
+  recorded: '2026-12-22 03:33 PT'
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?

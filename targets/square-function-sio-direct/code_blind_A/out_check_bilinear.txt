@@ -18,3 +18,14 @@ ratio with absolute values | ratio with signs | control (even kernel)
   curve, angle 1/sqrt j    N = 2048 : 0.0040 | +0.0004 | 0.105
   Cantor gaps 1/(j+2)      N =   64 : 0.0153 | -0.0023 | 0.052
   Cantor gaps 1/(j+2)      N =  256 : 0.0130 | -0.0018 | 0.082
+  Cantor gaps 1/(j+2)      N = 1024 : 0.0128 | -0.0016 | 0.131
+  Cantor gaps 1/(j+2)      N = 2048 : 0.0113 | -0.0014 | 0.139
+  Cantor gaps .3           N =   64 : 0.0142 | -0.0025 | 0.024
+  Cantor gaps .3           N =  256 : 0.0156 | -0.0031 | 0.035
+  Cantor gaps .3           N = 1024 : 0.0182 | -0.0039 | 0.046
+  Cantor gaps .3           N = 2048 : 0.0163 | -0.0032 | 0.046
+  four corners             N =   64 : 0.0309 | -0.0046 | 0.112
+  four corners             N =  256 : 0.0390 | -0.0048 | 0.200
+  four corners             N = 1024 : 0.0450 | -0.0048 | 0.314
+  lacunary segments        N =   86 : 0.0042 | +0.0009 | 0.086
+  lacunary segments        N =  342 : 0.0047 | +0.0013 | 0.199

@@ -48,10 +48,10 @@ def run(d,th):
         rows.append([al,ga,be,dl,a,P]+w[1:])
     return rows
 if __name__=="__main__":
-    d=int(sys.argv[1]); L=[int(x) for x in open(sys.argv[2]).read().split()]; J=L[0]; th=L[1:]; assert len(th)==J
+    d=int(sys.argv[1]); L=[int(x) for line in open(sys.argv[2]) if line[0]!="#" for x in line.split()]; J=L[0]; th=L[1:]; assert len(th)==J
     rows=run(d,th)
     width=max((x.b-x.a)/max(x.a,1) for r in rows for x in r if x.b>0)
     with open(sys.argv[3],"w") as f:
+        f.write("# Curated by Paata Ivanisvili\n")
         for r in rows: f.write(" ".join(low(x.a).hex()+" "+upp(x.b).hex() for x in r)+"\n")
-    dens=None
-    print("d=%d J=%d: largest relative width %.2e, P_J=%.8f"%(d,J,width,rows[-1][5].a/ONE))
+    print("phase1.py: d=%d J=%d, largest relative width %.2e, P_J=%.8f"%(d,J,width,rows[-1][5].a/ONE))

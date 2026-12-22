@@ -22,4 +22,4 @@ for n in range(1,J+1):
     a=sum(p[i]*(1-pi[i])*(1-ga)**(i-1) for i in range(1,d+1))
     e=1-ga-a
     p=[0.0]+[sum(p[i]*(1-pi[i])*comb(i-1,k-1)*a**(k-1)*e**(i-k) for i in range(k,d+1))/a for k in range(1,d+1)]
-print(J); print(*out)
+print("# Curated by Paata Ivanisvili"); print(J); print(*out)

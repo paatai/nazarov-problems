@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/radial-multipliers-decoupling
 
-**Status: draft 1, before the paper audits** (03:27 PT, Tuesday 22 December 2026).
+**Status: draft 1, before the paper audits** (03:30 PT, Tuesday 22 December 2026).
 
 - Title: "Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher". 23 pages, `amsart`.
 - Target: `targets/radial-multipliers-decoupling`; problems N157, N159, N160, N219 (Heo, Nazarov, Seeger, Acta Math. 206 (2011) and J. Geom. Anal. 21 (2011)).
@@ -10,8 +10,8 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
-| `main.tex` (1101 lines) | f6c3dcc96f4bf928e583c5a007cf8d2c |
-| `main.pdf` (23 pages) | c11c3d2642275734297ffc6a1e183549 |
+| `main.tex` (1101 lines) | a697081fd1c329b58531625483691d0a |
+| `main.pdf` (23 pages) | dc0f56fe42ffea223440231536c67955 |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
 
@@ -29,7 +29,7 @@ So far for d = 3: `audit_hostile_d3_C.md` (VALID, of the text on which Section 6
 | p < 2(d+1)/(d+3), q > 2(d+1)/(d−1) | refereed: Bourgain–Demeter, Theorem 1.2; Heo–Nazarov–Seeger 2011 (J. Geom. Anal.), Corollaries 1.3 and 1.4 |
 | 2(d+1)/(d+3) ≤ p < 2d/(d+1), 2d/(d−1) < q ≤ 2(d+1)/(d−1) | in addition two unrefereed preprints: (LS)_d = Theorem 1.2 of the manuscript of N158, rescaled; (RS)_d = Theorem 1 of F. Temur, arXiv:2611.07085 |
 
-The paper says this in the abstract, in Section 1.2 (convention on p_♯) and in Section 1.3. In the theorems the second range is conditional: "if (LS)_d and (RS)_d hold".
+The paper says this in the abstract, in Section 1.2 (convention on p_♯) and, with the exact ranges, in Section 1.3. In the theorems the second range is conditional: "if (LS)_d and (RS)_d hold".
 
 ## Sources (md5)
 
@@ -47,7 +47,7 @@ The paper says this in the abstract, in Section 1.2 (convention on p_♯) and in
 | `audit_hostile_d3_B.md` | 490dc7363bdee2c9ce7ec510b0e39fef |
 | `audit_hostile_d3_C.md` | c7c2c4efed47fe3cdb01d40bac815cb3 |
 
-Priority check of the two manuscripts on d = 3: `catalog/recheck/check_d3_priority.md` (6510f6838a1b93f12913019ea4937e4c): they contain neither an estimate without loss, nor Sph(p,3) for any p > 1, nor bounds for cone multipliers. They are cited in Section 1.3 as a second source of the inputs for d = 3.
+Priority check of the two earlier manuscripts on d = 3 (bc-04a3f297): `catalog/recheck/check_d3_priority.md` (6510f6838a1b93f12913019ea4937e4c): they contain neither an estimate without loss, nor Sph(p,3) for any p > 1, nor bounds for cone multipliers. They are cited in Section 1.3 as a second source of the inputs for d = 3.
 
 | Section | Source |
 |---|---|
@@ -82,6 +82,6 @@ Priority check of the two manuscripts on d = 3: `catalog/recheck/check_d3_priori
 
 ## References
 
-Checked on 22 December 2026 with Crossref or arXiv: all journal data. Statements compared with the sources: Bourgain–Demeter, Theorem 1.2; Heo–Nazarov–Seeger (Acta), Theorems 1.1, 1.2 and the quotation (arXiv v2, p. 2); Heo–Nazarov–Seeger (J. Geom. Anal.), Hypothesis Sph, Theorem 0.1, Corollaries 1.3, 1.4 and the quotation (arXiv, pp. 2–4); Problem 10 in arXiv:1701.06637; Cladek, Theorems 1.2, 1.4; Kim, arXiv:1511.00019, Theorem 1.1; the two preprints of Lai (section numbers); Temur, arXiv:2611.07085, Theorem 1; the manuscript of N158, Theorem 1.2.
+Checked on 22 December 2026 with Crossref or arXiv: all journal data. Statements compared with the sources: Bourgain–Demeter, Theorem 1.2; Heo–Nazarov–Seeger (Acta), Theorems 1.1, 1.2 and the quotation (arXiv v2, p. 2); Heo–Nazarov–Seeger (J. Geom. Anal.), Hypothesis Sph, Theorem 0.1, Corollaries 1.3, 1.4 and the quotation (arXiv, pp. 2–4); Problem 10 in arXiv:1701.06637; Roos–Seeger, arXiv:2511.11283v2, p. 26; Guth–Wang–Zhang, footnote 2; Cladek, Theorems 1.2, 1.4; Kim, arXiv:1511.00019, Theorem 1.1; the two preprints of Lai (section numbers); Temur, arXiv:2611.07085, Theorem 1; the manuscript of N158, Theorem 1.2.
 The journal versions of the two papers of Heo, Nazarov and Seeger were not accessible from here; page numbers of quotations are those of the arXiv versions.
 The title of X. Wang's text (arXiv:2611.30274) contains the name of a company and is therefore not printed. No computation is used in the paper, so there is no folder `code/`.

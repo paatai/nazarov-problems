@@ -1,0 +1,10 @@
+N=3:
+N=3 M=1: all maps 1, with all degrees of K >= 2: 1, without isthmus 1, G simple 1
+N=3 M=2: all maps 5, with all degrees of K >= 2: 3, without isthmus 2, G simple 1
+sum 4 3
+N=4:
+N=4 M=1: all maps 2, with all degrees of K >= 2: 2, without isthmus 2, G simple 2
+N=4 M=2: all maps 13, with all degrees of K >= 2: 9, without isthmus 7, G simple 2
+N=4 M=3: all maps 83, with all degrees of K >= 2: 28, without isthmus 16, G simple 1
+N=4 M=4: all maps 504, with all degrees of K >= 2: 76, without isthmus 37, G simple 1
+sum 115 62

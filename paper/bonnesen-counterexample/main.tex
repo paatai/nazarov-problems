@@ -116,6 +116,8 @@ Hence $\varphi=\frac12(b+a)$ and $\psi=\frac12(b-a)$ satisfy $V_\varphi\equiv V_
 
 \emph{Even dimensions.} The bodies in \cite[Theorem~2]{NRZ13} are bodies of revolution close to the ball. Their profiles differ only on two short intervals that are symmetric to each other, and there the reflection in the centre exchanges them. Then the projections and the central sections agree automatically, and the maximal sections agree in most directions. In the remaining directions one has to satisfy equations between integrals of the power $\frac{d-2}2$ of a quadratic expression in the profile. If $d$ is even, then this power is an integer, and finitely many moment equations are sufficient; they are solved with the help of the Borsuk--Ulam theorem (for $d=4$ one can use equimeasurable functions). If $d$ is odd, then the power is not an integer, and the problem does not reduce to finitely many equations in this way. Our construction is different. The two bodies differ near the poles of the axis, and the equality of the maximal sections comes from a balance between the two ends of each section.
 
+\emph{Reports on the question.} Gardner's update \cite[p.~5]{Gar26} lists part (i) of Problem~8.9 among the solved problems; its report on this problem names only \cite{NRZ13} and the even dimensions. The report \cite{BIRS26} of a workshop in 2026 mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a reference. We understand it in the same way.
+
 \emph{Constant functions.} Bonnesen also asked whether $K\subset\R^d$, $d\ge3$, must be a ball if $M_K$ and $P_K$ are constant; see \cite[\S4]{GRYZ12}, where \cite{Bon26b} is quoted, and \cite[\S7, Problem~1]{ANRY23}. This is open. If the two constants are equal, then $K$ is a ball; for $\R^3$ this is in \cite[p.~271]{Bon26}, see also the remark after Question~10 in \cite{RYZ12}. A body that is symmetric with respect to a hyperplane, in particular a body of revolution, is a ball if $M_K$ and $P_K$ are constant \cite[Theorem~A]{CS}. For other pairs of functions there are positive results: $K$ is a ball with centre $0$ if $A_K$ and $M_K$ are constant \cite[Theorem~3]{MM96}, and $K=-K$ if $A_K=M_K$ \cite[Corollary~3.2]{MMO00}; here $0$ is an interior point of $K$.
 
 \subsection{Relation to the companion paper}\label{ss:relation}
@@ -202,7 +204,7 @@ Let $p_H>0$ and $q_H>0$ on $[-1,1]$. Then $h(v)=H(\ip ve)$, $v\in\bS^{d-1}$, is 
 \end{lemma}
 
 \begin{proof}
-The gradient at $v$ of the positively $1$-homogeneous extension of $h$ is $H(y)v+H'(y)(e-yv)$, which is the stated point. Its differential at $v$ multiplies the vectors orthogonal to $e$ and $\omega$ by $p_H(y)$. In the direction of the meridian we have $\frac{dv}{dy}=e-\frac y{\sqrt{1-y^2}}\omega$, and by \eqref{e:pqX} the derivative of the stated point with respect to $y$ is $q_H(y)\frac{dv}{dy}$. So the second differential of the extension at $v$ is positive definite on $v^\perp$. Hence the extension is convex, and it is the support function of a convex body with a smooth boundary of positive curvature and with these radii of curvature \cite[Section~2.5]{Sch14}.
+The gradient at $v$ of the positively $1$-homogeneous extension of $h$ is $H(y)v+H'(y)(e-yv)$, which is the stated point. Its differential at $v$ multiplies the vectors orthogonal to $e$ and $\omega$ by $p_H(y)$. In the direction of the meridian we have $\frac{dv}{dy}=e-\frac y{\sqrt{1-y^2}}\omega$, and by \eqref{e:pqX} the derivative of the stated point with respect to $y$ is $q_H(y)\frac{dv}{dy}$. So the second differential of the extension at $v$ is positive definite on $v^\perp$, by continuity also for $v=\pm e$. Hence the extension is convex, and it is the support function of a convex body with a smooth boundary of positive curvature and with these radii of curvature \cite[Section~2.5]{Sch14}.
 \end{proof}
 
 \begin{lemma}\label{l:proj}
@@ -353,14 +355,14 @@ and for $\zeta\in\cU_0$ let
 \end{equation}
 
 \begin{lemma}\label{l:M}
-We have $\cM(\zeta)\in\cF$ for $\zeta\in\cU_0$, and $M_{K_\zeta}=M_{K_0}$ on $\bS^{d-1}$ if and only if $\cM(\zeta)=0$. The derivative of $\cM$ at $\zeta$ in the direction $\eta\in\cE$ is
+We have $\cM(\zeta)\in\cF$ for $\zeta\in\cU_0$, and $M_{K_\zeta}=M_{K_0}$ on $\bS^{d-1}$ if and only if $\cM(\zeta)=0$. The derivative of $\cM$ at $\zeta$ in the direction $\eta\in\cE$ exists and is
 \[
 D\cM(\zeta)\eta\,(x)=2m\kappa\,x^{\frac{3-d}2}\int_{-y_-}^{y_+}N_{H_\zeta}\big(x,\tau_{H_\zeta}(x),y\big)^{m-1}\,p_{H_\zeta}(y)\,q_{H_\zeta}(y)\,G_\eta(y)\dd y,\qquad y_\pm=y_\pm^{H_\zeta}(x).
 \]
 \end{lemma}
 
 \begin{proof}
-The right side of \eqref{e:M} is defined and smooth on $[\frac18,1]$. It vanishes on $[\frac18,x_0]$ by Lemma~\ref{l:far}. It also vanishes at $x=1$: by Lemma~\ref{l:proj}(ii), $S_{H_\zeta}(1,\cdot)$ is the value of $P_{K_\zeta}=P_{K_0}$ at the vectors $u\perp e$. So $\cM(\zeta)\in\cF$. The second statement follows from Lemma~\ref{l:far}, Proposition~\ref{p:max}(iv) and $M_K(-u)=M_K(u)$. For the last one we use Lemma~\ref{l:var} and the chain rule; the derivative of $\tau_{H_\zeta}(x)$ does not contribute, because $\partial_\tau S_{H_\zeta}(x,\tau_{H_\zeta}(x))=0$ by \eqref{e:dS}.
+The right side of \eqref{e:M} is defined and smooth on $[\frac18,1]$. It vanishes on $[\frac18,x_0]$ by Lemma~\ref{l:far}. It also vanishes at $x=1$: by Lemma~\ref{l:proj}(ii), $S_{H_\zeta}(1,\cdot)$ is the value of $P_{K_\zeta}=P_{K_0}$ at the vectors $u\perp e$. So $\cM(\zeta)\in\cF$. The second statement follows from Lemma~\ref{l:far}, Proposition~\ref{p:max}(iv) and $M_K(-u)=M_K(u)$. For the last one we use Remark~\ref{r:param} for the functions $H_{\zeta+r\eta}$, Lemma~\ref{l:var} and the chain rule; the derivative of $\tau_{H_\zeta}(x)$ does not contribute, because $\partial_\tau S_{H_\zeta}(x,\tau_{H_\zeta}(x))=0$ by \eqref{e:dS}.
 \end{proof}
 
 \section{The linearized equation}\label{s:lin}
@@ -531,7 +533,7 @@ where $C$ depends on $\bar\vartheta$, $\delta$, $n(\delta)$ and $\max w$. So for
 \begin{equation}\label{e:Ek}
 E^{(k)}=w_k\cdot E^{(k)}\circ T+R_k .
 \end{equation}
-For $k=0$ this is \eqref{e:lin}. Suppose that it is true for some $k$. Let $v=E^{(k)}$, let $v_0$ be the constant $v(1)$, and let $v_{n+1}=w_k\cdot v_n\circ T+R_k$. Then $v_n\in C^1(I)$, $v_n(1)=v(1)$, and
+For $k=0$ equation \eqref{e:Ek} is \eqref{e:lin}, and $R_0\in C^1(I)$ because $\LL E\in C^1(I)$ for $E\in C(I)$. Suppose that the claim is true for some $k$. Let $v=E^{(k)}$, let $v_0$ be the constant $v(1)$, and let $v_{n+1}=w_k\cdot v_n\circ T+R_k$. Then $v_n\in C^1(I)$, $v_n(1)=v(1)$, and
 \begin{equation}\label{e:vn}
 v_n(z)-v(z)=\prod_{i<n}w_k(T^i(z))\cdot(v_0-v)(T^n(z)).
 \end{equation}
@@ -839,19 +841,22 @@ Theorem~\ref{t:zero} is the limit case $\eps\to0$ of the linearized equation of 
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begingroup\raggedright
-\begin{thebibliography}{ANRY23}
+\begin{thebibliography}{GRYZ12}
 
 \bibitem[ANRY23]{ANRY23}
 M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[BF34]{BF34}
+T.~Bonnesen and W.~Fenchel, \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934; English translation: \emph{Theory of Convex Bodies}, BCS Associates, Moscow, Idaho, 1987.
+
+\bibitem[BIRS26]{BIRS26}
+A.~Koldobsky, D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{Applications of Harmonic Analysis to Convex Geometry}, report of the workshop 26w5574 (April~26--May~1, 2026), Banff International Research Station, \url{https://www.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
 
 \bibitem[Bon26a]{Bon26}
 T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann. \textbf{95} (1926), 267--276.
 
 \bibitem[Bon26b]{Bon26b}
 T.~Bonnesen, \emph{Om Minkowskis uligheder for konvekse legemer}, Mat. Tidsskr. B (1926), 74--80.
-
-\bibitem[BF34]{BF34}
-T.~Bonnesen and W.~Fenchel, \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934; English translation: \emph{Theory of Convex Bodies}, BCS Associates, Moscow, Idaho, 1987.
 
 \bibitem[CS]{CS}
 Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}, companion paper, 2026.

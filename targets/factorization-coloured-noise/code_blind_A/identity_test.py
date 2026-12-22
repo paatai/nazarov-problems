@@ -1,4 +1,4 @@
-# Exact test (rational numbers) of the two-path cluster identity (2.4) of the report, for toy variables.
+# Exact test (rational numbers) of the two-path cluster identity (2.2) of the report, for toy variables.
 # Noise: independent fair bits u_l, one per time block. Factor alpha has a base block k, a cover c(alpha) (interval of blocks)
 # and is an arbitrary function of the bits in its cover. "Class F" covers {k,k+1}; "class M" covers {k-i-1..k+i+1}, i = 0,1.
 from fractions import Fraction as Fr
