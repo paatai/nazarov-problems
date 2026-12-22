@@ -39,8 +39,10 @@ $\Lambda\le K(n-1)$, the inequality holds with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}
 with $\kappa\to0$ the optimal rate is $\log\frac{1+\sqrt x}{1-\sqrt x}$; the answer is also yes for any fixed number of polynomial-like
 clusters of frequencies at arbitrary positions and for any number of clusters of bounded size on a lattice; the sup form is equivalent to an
 $L^2$ concentration form; second pass: yes for progressions of clusters of size $s=o(n)$ at every spacing, including about $\sqrt n$ clusters of
-about $\sqrt n$ terms (the configuration left open in the paper), and for groups at arbitrary positions with gaps of order their size; yes also
-when $E$ is a union of at most $m$ intervals, $m$ fixed (by a theorem of Hal\'asz); the question remains open in general; paper version~2 final (passed two independent paper audits; version~2 contains the second pass) --- see the section \emph{Our progress} below.
+about $\sqrt n$ terms (the configuration left open in the first version of the paper), and for groups at arbitrary positions with gaps of order their size; yes also
+when $E$ is a union of at most $m$ intervals, $m$ fixed (by a theorem of Hal\'asz), and, with a linear rate $B(x)=Cx$, for all measurable
+$E\subset[\frac25,\frac35]$ (by a Tur\'an inequality across a gap in the middle of an interval, which Hal\'asz expected in 1983); the question remains
+open in general; paper final (version~2.1; versions~1 and~2 passed two independent paper audits each) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -117,17 +119,21 @@ $\operatorname{dist}(t,J)\le\varrho|J|$, where $\varrho\le1$, then the theorem o
 $\sup_I|P|\le30\,n^2e^{6n\sqrt\varrho}\sup_{I\setminus E}|P|$. This covers, for example, any number of equally spaced intervals of total length
 $x\le\frac12$, with $\varrho=x/(1-x)$. It does not cover sets $E$ for which all intervals of $I\setminus E$ are short compared with their
 distance from a maximum point of $|P|$, such as sets with structure at many scales.
-\item \emph{A gap in the middle.} Hal\'asz \cite[p.~260]{Hal83} also discusses the estimate of $|f(0)|$ by values on both sides,
+\item \emph{A gap in the middle (1983).} Hal\'asz \cite[p.~260]{Hal83} also discusses the estimate of $|f(0)|$ by values on both sides,
 $\max_{a\le|x|\le a+1}|f(x)|$: ``For small $a$ nothing better than Theorem~1 is known whereas $\sqrt a$ can probably be replaced by $a$ in this
-case which, if true, would be sharp.'' So for intervals $E$ in the middle of $I$ he expects a bound that is linear in $|E|$. For integer
-frequencies on the circle this is contained in \cite{Naz00} (see the periodic analogue above); for real frequencies we found no proof.
+case which, if true, would be sharp.'' So for intervals $E$ in the middle of $I$ he expects a bound that is linear in $|E|$. A footnote adds:
+``For this case of two intervals it was only shown by the author that Tur\'an type inequalities hold without any condition on $\lambda_j$''; it
+refers to Tur\'an's book \cite{Tur84}. The expected bound is contained in \cite{Naz00} for functions with period $1+a$ (see the periodic analogue
+above) and in a theorem of Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} for real exponents. For all complex exponents, in particular for real
+frequencies, it is proved in item~(vii) of the next section.
 \item \emph{Literature.} For general measurable $E$ no result with $B(0+)=0$ was found (searches of 6~Dec 2026 in arXiv and
 MathOverflow; re-check of 21~Dec 2026).
 \item \emph{Most recent confirmation of openness} (general $E$): the 1995 remark above; the December 2026 check found no proof of the
 expected bound $e^{A(n-1)\sqrt\varepsilon}$ for complex coefficients ($\varepsilon=|E|/|I|$), and the 2026 paper
 \cite{Fri} does not address it.
 \item \emph{Best known results now:} $2\sqrt x\,(1+o(1))\le B_{\mathrm{opt}}(x)\le\log A+O(x)$ with $A=316$ for general $E$;
-$B(x)=O(\sqrt x)$ when $E$ is an interval \cite{Hal83}; $B(x)=Ax$ in the periodic setting.
+$B(x)=O(\sqrt x)$ when $E$ is an interval \cite{Hal83}, and $B(x)=O(x)$ when $E\subset[\frac25,\frac35]$ (item~(vii) of the next section);
+$B(x)=Ax$ in the periodic setting.
 \end{itemize}
 
 \section{Our progress}
@@ -163,13 +169,41 @@ $\sup_I|P|\le30\,n^2e^{6\sqrt\eta\,n}\sup_{I\setminus E}|P|$. So for every fixed
 $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ and $\epsilon_n=\log(30n^2)$. This is an elementary deduction from the theorem of Hal\'asz
 \cite[Theorem~1]{Hal83} quoted in Section~\ref{sec:prev}. If $|P(t_*)|=\sup_I|P|$ and $t_*\in E$, some component $G$ of $I\setminus E$ has
 $\operatorname{dist}(t_*,G)\le\eta|G|$; otherwise the components of $I\setminus E$ on the longer side of $t_*$ would be too short to cover this
-side. Then the theorem is applied to $t_*$ and $G$. (In the paper this is Proposition~10.3, stated there under the hypothesis that an inequality
-from \cite{Zha26} holds; the theorem of Hal\'asz makes the hypothesis unnecessary.)
+side. Then the theorem is applied to $t_*$ and $G$. (This is Proposition~10.3 of the paper. For one interval see Proposition~10.2 there: if
+$E\subset[0,\delta]$ or $E\subset[1-\delta,1]$ with $0<\delta\le\frac12$, then $\sup_I|P|\le30\,n^2\exp\bigl(6n\sqrt{\delta/(1-\delta)}\,\bigr)\sup_{I\setminus E}|P|$; if
+$E\subset[b,b+\delta]\subset I$ with $0<\delta\le\frac13$, the same holds with $2\delta/(1-\delta)$ under the root.)
+\item[(vii)] \emph{A gap in the middle, and sets $E$ in the middle of $I$.} This concerns two questions. It confirms the expectation of Hal\'asz of
+1983 (``A gap in the middle'' in Section~\ref{sec:prev}), and it answers the question of this sheet (problem~6 of Nazarov's page and the closing
+remark of his preprint of 1995) for some sets $E$. By $C$ we denote absolute constants.
+
+(a) For every $f(x)=\sum_{j=1}^nb_je^{\lambda_jx}$ with complex $b_j$ and $\lambda_j$, and $0<a\le\frac12$,
+\[
+|f(0)|\ \le\ Cn\,e^{Cna}\max_{a\le|x|\le1}|f(x)| .
+\]
+By a dilation the same holds with the maximum over $a\le|x|\le a+1$, $0<a\le1$. The order $na$ of the exponent is sharp.
+
+(b) Let $M\subset I$ be an interval such that both components of $I\setminus M$ have length at least $2|M|$, and let $E\subset M$ be measurable. Then
+\[
+\sup_I|P|\ \le\ Cn\,e^{Cn|E|/|M|}\sup_{I\setminus E}|P| .
+\]
+So the problem has a positive answer, with a linear rate $B(x)=Cx$ and $\epsilon_n=\log(Cn)$, for all measurable sets $E\subset[\frac25,\frac35]$,
+without any condition on the structure of $E$ or on the frequencies. A proof of (a) and (b) is given below.
+
+\emph{Known before.} Hal\'asz knew that two-sided inequalities of this type hold without any condition on the exponents (see his footnote quoted in
+Section~\ref{sec:prev}; we have not seen the version in Tur\'an's book \cite{Tur84}). A theorem of his that is quoted in the Encyclopedia of
+Mathematics (article ``Tur\'an theory'', item~F) gives them with the constant $(8e(1+a))^n$; compare also \cite[Proposition~4.4]{Naz93}. For real
+exponents Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} have the exponent $Cna$, even for all measurable exceptional sets, by a method that needs
+real exponents. For $na\le\frac18$ inequality (a), with $\sqrt n$ in place of $n$, follows from another inequality of the same authors \cite{BE06}. For
+complex exponents and $na>\frac18$ the result is new as far as we can tell.
+
+\emph{Not covered:} general measurable sets $E$ that come near the ends of $I$, or that have positive density at all distances from a maximum
+point of $|P|$.
 \end{itemize}
 
 \noindent\emph{Open:} the question in general. By (i), (iii), (v) and (vi), a counterexample needs spread of order at least $n/|E|$, a
 number of clusters and a number of components of $E$ that tend to infinity as $|E|\to0$, and no scale separation of progression or well-separated-group type: for instance quadratic or
-Cantor-type frequency sets, or sparse clusters at intermediate spacing.
+Cantor-type frequency sets, or sparse clusters at intermediate spacing. By (vii), the sets $E$ of a family of counterexamples cannot lie in intervals
+$M$ as in (vii)(b) with $|E|/|M|\to0$; in particular they cannot lie in $[\frac25,\frac35]$.
 \end{quote}
 Mechanism: around a point where $|P|$ is maximal, on a window of length $h>x$, factor $P=Ce^{\beta z}QR$, where the polynomial $Q$ collects
 the zeros of $P$ near the window (at most $n-1+\Lambda h/(2\pi\theta)$ of them, $0<\theta\le\frac12$) and $Ce^{\beta z}R$ has no zeros near
@@ -178,11 +212,50 @@ window is at most $6.32\,\theta(n-1)+1.17\,\Lambda h$; choosing $h$ and $\theta$
 clusters with an induction on the number of clusters, in which groups of frequencies separated by large gaps are handled by a relative
 freezing lemma, and, on a lattice, with an estimate over the periods of $e^{iDt}$ that carry at least half of the $L^2$ mass.
 
+\medskip
+\noindent\emph{Proof of (vii).} Let $T_k$ be the Chebyshev polynomials; $T_k(\cosh z)=\cosh kz$ for $z\in\C$. Integrals are taken over $[-1,1]$ with
+respect to the image of the measure $d\theta/2\pi$ under $\theta\mapsto\cos\theta$. So for $R=\sum_{k\le N}r_kT_k$ with real $r_k$ we have $r_0=\int R$,
+$r_k=2\int RT_k$ for $k\ge1$, and $\int R^2=r_0^2+\frac12\sum_{k\ge1}r_k^2$. Let $\beta=128e/\pi$, let $N\ge8n$ be an integer, let $J$ be a set of $h$ positive
+integers that do not exceed $N-8n+2$, and let $g(x)=\frac12(f(x)+f(-x))$. We show that
+\[
+|f(0)|^2\ \le\ 128\,\beta^{4h}\sum_{1\le k\le N,\;k\notin J}|g(k/N)|^2 .\tag{$*$}
+\]
+We have $g(0)=f(0)$ and $g(k/N)=\sum_jb_j\cosh(k\lambda_j/N)=\sum_jb_jT_k(w_j)$ with $w_j=\cosh(\lambda_j/N)$. Hence $r_0f(0)=-\sum_{k=1}^Nr_kg(k/N)$ for every
+$R=\sum_{k\le N}r_kT_k$ that vanishes at all $w_j$. To find a suitable $R$, let $\varphi_1,\dots,\varphi_d$ be an orthonormal basis of the space of all complex
+polynomials of degree less than $4n$ that vanish at all $w_j$; so $d\ge3n$. Let $\kappa$ be the polynomial of degree at most $8n-2$ that is equal to
+$\sum_i|\varphi_i|^2$ on $[-1,1]$. It vanishes at all $w_j$, $\int\kappa=d\ge3n$, and $0\le\kappa\le1+2\sum_{1\le k<4n}T_k^2\le8n$ on $[-1,1]$. Let
+$D=1-\sum_{j\in J}q_jT_j$ be the projection of $1$, with respect to the weight $\kappa$, to the orthogonal complement of the real span of the $T_j$, $j\in J$, and
+let $R=\kappa D$. Then $R$ has degree at most $N$ and vanishes at all $w_j$; moreover $r_j=0$ for $j\in J$, $r_0=\int\kappa D=\int\kappa D^2=:\delta>0$, and
+$\frac12\sum_{k\ge1}r_k^2\le\int\kappa^2D^2\le8n\delta$. By the Cauchy--Schwarz inequality, $\delta^2|f(0)|^2\le16n\delta\sum_{k\le N,\,k\notin J}|g(k/N)|^2$. So it remains
+to show that $\delta\ge\frac n8\beta^{-4h}$. We measure sets of angles $\theta$ by $d\theta/2\pi$. As $3n\le\int\kappa$ and $\kappa\le8n$, the set where
+$\kappa(\cos\theta)\ge n$ has measure at least $\frac14$. The function $D(\cos\theta)$ is a trigonometric polynomial with at most $2h+1$ frequencies and constant
+coefficient~$1$; by Nazarov's Tur\'an lemma on the circle \cite[Theorem~1.4]{Naz93}, whose constant is $16e/\pi$, the set where
+$|D(\cos\theta)|\le\beta^{-2h}$ has measure at most $\frac18$. Hence $\delta\ge\frac18\,n\,\beta^{-4h}$, and $(*)$ is proved.
+
+(a) Take $N=16n$ and $J=\{k\ge1:k<aN\}$ in $(*)$. Then $h<16na$, and $a\le k/N\le1$ for the other $k\le N$. So
+$|f(0)|\le46\sqrt n\,\beta^{32na}\max_{a\le|x|\le1}|f(x)|$.
+
+(b) For $t\in I\setminus M$ there is nothing to prove. Let $t\in M$, $f(x)=P(t+2|M|x)$, $E'=\{x\in[-1,1]:t+2|M|x\in E\}$ and $N=32n$. Then
+$E'\subset[-\frac12,\frac12]$ and $|E'|=|E|/(2|M|)$. For $s\in[\frac34,1]$ let $J_s$ be the set of all $k\le N$ with $sk/N\in E'$ or $-sk/N\in E'$; these $k$ satisfy
+$k\le\frac23N\le N-8n$. The mean value of $|J_s|$ over $s$ is at most $2+4N|E'|=2+64n|E|/|M|$. (The indices $k\le2$ contribute at most $2$. For $k\ge3$ the
+probability of $k\in J_s$ is at most $\frac{4N}k$ times the measure of $(E'\cup(-E'))\cap[\frac{3k}{4N},\frac kN]$, and a point $x$ lies in at most
+$\frac{Nx}3+1\le Nx$ of these intervals, for which $\frac Nk\le\frac1x$; note that $|(E'\cup(-E'))\cap(0,1]|\le|E'|$.) So for some $s$ we can apply $(*)$ to $x\mapsto f(sx)$ and $J=J_s$ with $h\le2+64n|E|/|M|$. The
+points $t\pm2|M|sk/N$ with $k\le N$, $k\notin J_s$, lie in $I\setminus E$; hence $|P(t)|\le64\sqrt n\,\beta^{4+128n|E|/|M|}\sup_{I\setminus E}|P|$.
+
+\emph{Sharpness of the order $na$.} Let $n=2m+1$, $c=2\pi/(1+a)$ and $\alpha=ca<\pi$. The function $f(x)=T_m\bigl(\frac{2\cos cx+1-\cos\alpha}{1+\cos\alpha}\bigr)$ is a
+sum of $n$ exponentials with real frequencies, $|f(x)|\le1$ for $a\le|x|\le1$, and $f(0)=T_m\bigl(1+2\tan^2\frac\alpha2\bigr)\ge\frac12e^{\pi(n-1)a/(1+a)}$, because
+$\tan y\ge\sinh y$ for $0\le y<\frac\pi2$. \hfill$\square$
+
+\smallskip
+\noindent The statements (a) and (b) were proved twice, by different arguments; the proof above is the second one. It gives $\sqrt n$ in place of the factor $n$; this
+improvement has been checked by one further reader only.
+
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/turan-small-sets/AUDIT.md} (first and second pass; for item (vi) the last section).\\
+Audit records: \texttt{targets/turan-small-sets/AUDIT.md} (first and second pass; for item (vi) the last section),
+\texttt{targets/halasz-gap-inequality/AUDIT.md} (item (vii)).\\
 Paper: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}
-(\texttt{paper/turan-small-sets/main.pdf}, version~2, 30~pp.; paper final, passed two independent paper audits, both for version~1 and for version~2; version~2 contains the second pass, item (v)).
+(\texttt{paper/turan-small-sets/main.pdf}, version~2.1, 30~pp.; paper final; versions~1 and~2 passed two independent paper audits each; version~2 contains the second pass, item (v); in version~2.1 the results of item (vi) no longer depend on a hypothesis; item (vii) is not in the paper).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -199,6 +272,11 @@ closing remark (i).
 \bibitem{Hal83} G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure
 Mathematics. To the Memory of Paul Tur\'an (P.~Erd\H{o}s et al., eds.), Birkh\"auser, Basel, 1983, 259--269;
 DOI~10.1007/978-3-0348-5438-2\_24.
+\bibitem{Tur84} P.~Tur\'an, \emph{On a New Method of Analysis and its Applications}, John Wiley \& Sons, New York, 1984.
+\bibitem{BE00} P.~Borwein, T.~Erd\'elyi, \emph{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}, Math.\ Ann.\ \textbf{316}
+(2000), 39--60, DOI~10.1007/s002080050003.
+\bibitem{BE06} P.~Borwein, T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invariant function spaces}, Proc.\ Amer.\ Math.\ Soc.\
+\textbf{134} (2006), 3243--3246, DOI~10.1090/S0002-9939-06-08533-9.
 \bibitem{LR88} L.~Lorch, D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an power-sum theory, II}, in: Constructive Theory of
 Functions (Varna, 1987), Sofia, 1988, 297--304,
 \url{https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-1987/files_CTF-1987/CTF-1987-297-304.pdf}.

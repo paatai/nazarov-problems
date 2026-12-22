@@ -8,7 +8,7 @@ Times (PT): begun 01:02 on 22 December 2026; see the end of the file.
 **Status: PROVED for $0<s\le1$, all dimensions $d\ge2$.** For a non-atomic, locally finite measure $\mu$ on $\mathbb R^d$ and $0<s\le1$: if the square function $\mathcal S_\mu$ of [JNT18] is bounded on $L^2(\mu)$ (condition (iii)), then all singular integrals with smooth odd $s$-dimensional kernels are bounded on $L^2(\mu)$ (condition (i)).
 The proof is direct: the Wolff energy and the Jones energy (condition (iv)) do not occur, and no approximation by planes, graphs or corona decompositions is used. Together with the trivial implication (i)⇒(ii) and the standard random sign argument (ii)⇒(iii), this gives direct proofs of *all* implications between (i), (ii), (iii) in this range; in particular both
 implications asked for, (iii)⇒(ii) and (ii)⇒(i). For $s=1$ the argument contains a new proof of Tolsa's theorem (2004) that the boundedness of the Cauchy transform implies the boundedness of all odd one-dimensional singular integrals.
-**Not claimed:** anything for $s>1$. No computer assistance is used in the proof (two short scripts with numerical sanity checks are in `code_A/`).
+**Not claimed:** anything for $s>1$. No computer assistance is used in the proof (three short scripts with numerical sanity checks are in `code_A/`).
 
 **Origin of the ideas.** The case $0<s<1$ (Sections 3, 4) was proposed in `LEAD_null_forms.md` (coordinator's lead, 01:10 PT); it is checked, completed and written out here. The use of null forms is also from that lead and from `targets/riesz-square-function/`. The case $s=1$ (Sections 5–11) is new in this file; it does not use the linear programme of the lead.
 
@@ -409,6 +409,7 @@ For $d=2$ the first of these statements is Tolsa's theorem \cite{Tol04}; the pro
 
 ---
 
-**Code** (`code_A/`, sanity checks only, one thread): `check_s1_form.py` ((5.1)–(5.3)); `check_line_null_form.py` (Lemmas 8.2, 8.3: vanishing integrals, equality on collinear triples, decay, and the uniform bound $C\sin^2\theta\,(1+M)^{-4}$ for triangles).
+**Code** (`code_A/`, sanity checks only, one thread; no step of the proof depends on them): `check_s1_form.py` ((5.1)–(5.3)); `check_line_null_form.py` (Lemmas 8.2, 8.3: vanishing integrals, equality on collinear triples, decay, and the uniform bound $C\sin^2\theta\,(1+M)^{-4}$ for triangles);
+`check_antisymmetrization.py` (Proposition 9.1: Step 1 as an identity on random point sets, Step 2 the bound $C2^{-m}\sin^2\theta$).
 
-**Times (PT, 22 December 2026).** Lead and background read 01:02–01:17; proof for $s=1$ found 01:10–01:22; checks 01:23–01:25; written 01:27–01:32.
+**Times (PT, 22 December 2026).** Lead and background read 01:02–01:17; proof for $s=1$ found 01:10–01:22; checks 01:23–01:25 and 01:38; written 01:27–01:32; re-read line by line and corrected 01:33–01:38.

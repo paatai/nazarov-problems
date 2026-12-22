@@ -626,7 +626,7 @@ problems:
   - principal cubes
   - entropy bumps
   recorded: '2026-12-22 01:03 PT'
-  recorded_commit: '1a29f226'
+  recorded_commit: '33850f4c'
 - id: N021
   slug: can-the-integrability-restriction-in-theorem-3-1
   title: can the ε-integrability restriction in Theorem 3.1 be removed?
@@ -666,7 +666,7 @@ problems:
   - sparse operators
   - Bellman functions
   recorded: '2026-12-22 01:03 PT'
-  recorded_commit: '1a29f226'
+  recorded_commit: '33850f4c'
 - id: N022
   slug: does-the-bellman-function-b-with-properties-27-e
   title: does the Bellman function B with properties (27) exist?
@@ -4393,6 +4393,7 @@ problems:
   - C*-algebras
   - cotype 2
   recorded: '2026-12-22 01:38 PT'
+  recorded_commit: '33850f4c'
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -4429,6 +4430,7 @@ problems:
   - complex convexity
   - C*-algebras
   recorded: '2026-12-22 01:38 PT'
+  recorded_commit: '33850f4c'
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree
@@ -6554,6 +6556,7 @@ problems:
   - interpolation
   - square functions
   recorded: '2026-12-22 01:38 PT'
+  recorded_commit: '33850f4c'
 - id: N208
   slug: discrete-surface-measure-constant-p-is-1-1
   title: Discrete surface-measure constant σ(p) (is σ(1) = 1?)

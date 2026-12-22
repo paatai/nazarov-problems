@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**Superseded for $0<s\le1$ (22 December 2026, 01:38 PT):** direct proofs of all implications between (i), (ii), (iii) are in `constructor_A.md`. The obstruction below was found for methods that treat each vertex separately; it is avoided there by symmetrization and null forms. For $s>1$ the note stands.
+
 # N058: direct proof of (iii) ⇒ (ii) or (ii) ⇒ (i) in Theorem 1.3 of Jaye–Nazarov–Tolsa. OBSTRUCTION note (22 December 2026, 00:21 PT)
 
 **Outcome.** No proof was found. This note records where the direct argument stops (a loss of $\sqrt{\log N}$ for $N$ scales), what exactly is missing, one reformulation, and the special cases in which a direct proof is immediate. Nothing here answers the question of the sheet. The note was not audited, and no literature search was made for the small facts in it; some of them are certainly known.
