@@ -7,9 +7,12 @@ from tree_flow import build, analyse, flow
 h, n = 2.0, 1.5
 CASES = {
     "C: root 12, 2 children (8) at +-8, 4 grandchildren (4) at +-4": ([(12, .06, [-8, 8]), (8, .06, [-4, 4]), (4, .06, [])], 15, 12),
+    "C3: root 12, 2 children (14) at +-9, 4 grandchildren (5) at +-10": ([(12, .06, [-9, 9]), (14, .06, [-10, 10]), (5, .06, [])], 17, 17),
     "C2: root 15, 2 children (11) at +-10, 4 grandchildren (5) at +-7": ([(15, .06, [-10, 10]), (11, .06, [-7, 7]), (5, .06, [])], 18, 15),
 }
-for name, (lev, Rx, Ry) in CASES.items():
+for name, (lev, Rx, Ry) in list(CASES.items()):
+    if len(sys.argv) > 1 and not name.startswith(sys.argv[1] + ":"):
+        continue
     print(name)
     tr, a, nrm = build(lev, n, h, corr=True)
     for lam in (1e-5, 1e-4, 1e-3):

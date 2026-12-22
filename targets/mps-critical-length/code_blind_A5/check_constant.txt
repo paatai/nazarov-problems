@@ -2,3 +2,5 @@ integers                                                                    N=16
 integers, then half-integers from N/4 (R11, one run)                        N=16: 0.535  N=32: 0.504  N=64: 0.468  N=128: 0.451
 integers, then half-integers from sqrt N (R11, one run)                     N=16: 0.533  N=32: 0.513  N=64: 0.491  N=128: 0.462
 3k and 3k+3/2 (R10, K=1, eta=1)                                             N=16: 0.408  N=32: 0.370  N=64: 0.343  N=128: 0.322
+integers with a pair k+.25, k+1.25 in gaps at 2^i (R10, K=2, eta=1)         N=16: 0.561  N=32: 0.543  N=64: 0.517  N=128: 0.517
+random R10 set, K=2, eta=.5                                                 N=16: 0.494  N=32: 0.513  N=64: 0.472  N=128: 0.501

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Problem N125: a sum of n exponentials with frequencies in the unit disc has at most (n−1) + Cr zeros in every disc of radius r
 
-Constructor A. Tuesday 22 December 2026; started 04:36 PT, first complete version 05:05 PT.
+Constructor A. Tuesday 22 December 2026; started 04:36 PT, first complete version 04:50 PT, re-read 04:53 PT.
 
 **Status: PROVED (answer to the question of the sheet: yes).** There is an absolute constant δ > 0 as asked in Problem 1 of F. Nazarov (Zap. Nauchn. Sem. POMI 201 (1992), p. 120). The proof is elementary and self-contained: divided differences, Cauchy's estimates, Jensen's inequality for expectations, and the choice of two radii. It covers all n, all l and all centres at once; the known results for l = 1 and for l ≥ εn are not used. *Not claimed:* a good value of δ; anything on the question whether for r ≤ εn even one zero more than n−1 is possible (Section 5).
 

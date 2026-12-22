@@ -1657,7 +1657,7 @@ problems:
   - Lipschitz graphs
   - flat chains modulo 2
   recorded: '2026-12-22 03:59 PT'
-  recorded_commit: '07583bf0'
+  recorded_commit: 'e2046b93'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1709,7 +1709,7 @@ problems:
   - rotation-invariant measures
   - Lipschitz graphs
   recorded: '2026-12-22 03:59 PT'
-  recorded_commit: '576bd9be'
+  recorded_commit: 'e2046b93'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
