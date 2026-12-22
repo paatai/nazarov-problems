@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N169, first independent check: finite-time blow-up for the inviscid SQG equation from smooth data
 
-**Version 1 (first pass), Monday, December 21, 2026, 22:40 (Pacific time). The check continues; the verdict below is preliminary.**
+**Version 1 (first pass), Monday, December 21, 2026, 22:18 (Pacific time). The check continues; the verdict below is preliminary.**
 
 **Preliminary verdict: the manuscript contains a complete human-readable proof (56 pages, Sections 2-13); in the first line-by-line pass no gap was found.** Second pass (uniformity of constants, functional-analytic details, numerical spot checks) in progress.
 

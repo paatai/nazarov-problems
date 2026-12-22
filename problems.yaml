@@ -5292,17 +5292,28 @@ problems:
   source: 'Ivanisvili–Nazarov–Volberg, Square functions and the Hamming cube: Duality, Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018), arXiv:1706.01930'
   source_short: Ivanisvili–Nazarov–Volberg
   year: 2017
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: '(1) T. S. Tomar, "The L¹ Poincaré constant of the Hamming cube", self-archived preprint, October 2026 (DOI 10.5281/zenodo.23524863; unrefereed; automated assistance disclosed by the author), Theorem 1.1: first public proof. (2) B.-X. Han, Y.-H. Wang, "Fourier positivity and sharp Poincaré inequalities on graphs", arXiv:2611.09620v1 (6 Nov 2026; preprint, unrefereed; automated assistance disclosed by the authors), Corollary 6.1 with q = 2 (with Theorems 2.4, 4.2, 4.5, 5.2 and Proposition 5.1): E|f − Ef| ≤ √(π/2) E|∇f| for all n and all real f on {−1,1}ⁿ, with the smaller Beckmann boundary on the right side. The constant is sharp by the central limit theorem. So √(2/π) E|f − Ef| ≤ E|∇f|, i.e. T₁ = c₁ = √(2/π), as conjectured. The complete proof was checked independently twice by this project, line by line (2026-12-21; catalog/recheck/sweep2_G.md and catalog/recheck/second_check_N206.md); no gap found. The status does not rest on a computation or on the public machine-checked formalization (which was rebuilt in the second check). The curator is a co-author of the source and is not an author of (1) or (2).'
+  our_status: 'found already solved in the literature (Tomar, October 2026, and Han–Wang, November 2026, Corollary 6.1; preprints; proof checked independently twice by this project). For every n and every real f on {−1,1}ⁿ, E|f − Ef| ≤ √(π/2) E|∇f|, and the constant is sharp; so T₁ = c₁ = √(2/π). Before, only π/2 − 0.00013 in place of √(π/2) was known. A condensed complete proof is on the sheet. No result of our own. Open, but not part of the problem: the sharp constant for complex-valued f'
   openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: T. S. Tomar, unrefereed 2026 preprint; claims the sharp constant, with a formal proof
+  solution_refs:
+  - label: T. S. Tomar, The L¹ Poincaré constant of the Hamming cube (October 2026; self-archived preprint)
     url: https://doi.org/10.5281/zenodo.23524863
-    locator: Thm 1.1
-  - label: B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (unrefereed 2026 preprint); independent claimed proof
+    locator: Theorem 1.1
+  - label: B.-X. Han, Y.-H. Wang, Fourier positivity and sharp Poincaré inequalities on graphs, arXiv:2611.09620 (2026; preprint, version 1)
     url: https://arxiv.org/abs/2611.09620
-    locator: Thm 1.1 (Cor. 6.1)
+    locator: 'Corollary 6.1, q = 2 (proof: Thms 2.4, 4.2, 4.5, 5.2, Prop. 5.1)'
+  short_title: The sharp constant in the L¹ Poincaré inequality on the Hamming cube is √(2/π), as in Gauss space
+  keywords:
+  - L¹ Poincaré inequality
+  - Hamming cube
+  - sharp constants
+  - Cheeger constant
+  - heat semigroup
+  - Bernoulli sums
+  - Fourier positivity
+  - Hurwitz identity
+  - Gaussian Poincaré inequality
 - id: N207
   slug: best-constants-c-p-t-p-in-the-l-p-poincar-sobole
   title: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
