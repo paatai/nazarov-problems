@@ -30,3 +30,13 @@ Proof idea for p < 2: principal cubes F of sigma; random signs on the cubes R; i
 the martingale differences cost N^{1/q-1/2}, q = min(p,p'), so the mass at the zeros of H gamma must be smaller by the factor N^{q/2-1}.
 **D. To check.** Nieraeth's Theorem A claims sup ||A_S|| <= C||T||^2 for each non-degenerate T; in the proof [w]_2 <= C||T|| is used, the proposition quoted gives only [w]_2 <= C||T||^2, and for one Riesz transform
 the first inequality is false (idea 4 above). So for operators with zeros of Omega the quantitative part needs a proof.
+
+## Third stage (05:20 PT): the power of the norm for ONE Riesz transform (idea, to be checked)
+
+Claim: n >= 2, all p: ||A_S||_{L^p(w)} <= C N^2 (1 + log N), N = ||R_1||. (So the power 2 of the example with one-variable weights is right up to one logarithm; [w]_{A_p} may be as large as N^{2p}.)
+Take a cube R of S and a cube P of comparable size with 3R in P, and sigma' = sigma 1_Q (testing).
+* bad: <sigma'>_{2^k P} > K_0 2^{k/2} <sigma>_R for some k >= 0. Lerner's bound for f -> sum <f>_{2^k R} 1_R (growth k+1) lets us absorb them.
+* type 1: the w-heaviest small cube of R and some sigma-heavy small cube of P are separated in the direction x_1: random signs as in Lemma 7, cost N m_sigma^{1/2} <= C N^2.
+* type 2: sigma' in P sits in a thin slab |x_1 - t| < eps l. The kernel of R_1 has one sign on each side of the slab, so R_1(sigma' 1_slab) is >= C_1 <sigma>_R on one side and <= -C_1 <sigma>_R on the other side,
+  C_1 as large as we want; the far part varies only by C K_0 <sigma>_R. So |R_1 sigma'| >= <sigma>_R / 2 on a set F(R) in P minus smaller cubes, and w(R) <= C N^p w(F(R)). The sets F(R) are disjoint:
+  sum <sigma>_R^p w(R) <= C N^{2p} sigma(Q), without any packing constant. The passage from this to (sum <sigma>_R 1_R)^p costs a logarithm.

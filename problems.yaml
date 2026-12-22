@@ -3066,7 +3066,7 @@ problems:
   year: 2010
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: reading (ii) (individual eigenfunctions) has a negative answer for an open cone of small smooth potentials; perturbations of the metric are open, and the version “at least some portion of them” of 2020 is not decided. Theorem: let d₁ < d₂ < d₃ and V_ε = d₁x₁² + d₂x₂² + d₃x₃² + εx₁⁴ on the round sphere S². For every δ > 0 there is ε₀ > 0 such that for 0 < |ε| < ε₀ there are c > 0 and a C²-neighbourhood of V_ε in C^∞(S²) with this property: for all V in it, all t > 0 and all n ≥ n₀(V, t), at least c(2n + 1) of the 2n + 1 eigenvalues of −Δ + tV near n(n + 1) are such that every real eigenfunction has at most δn² nodal domains. Consequence: there is a non-empty C²-open set of smooth potentials, invariant under multiplication by t > 0 (so it contains arbitrarily small potentials), such that for each of its elements and every real orthonormal eigenbasis (φ_j) of −Δ + V a positive proportion of the φ_j have at most (2a/3)λ_j nodal components, a the Nazarov–Sodin constant of random spherical harmonics. So N(φ_j) = (a + o(1))λ_j fails along every subsequence of density one, and it cannot hold for generic small V. Reason: near most points these eigenfunctions are, on the scale 1/n, sums of two plane waves with different amplitudes, and such a sum has no closed nodal line (known: Kurlberg–Wigman 2018). Averaging over the closed geodesics is due to Weinstein, Guillemin and Colin de Verdière, the structure of the limit measures to Macià–Rivière; the drop of the nodal count was seen numerically by Aiba and Suzuki. The theorem is new as far as we can tell. Earlier results, reading (i) (Gaussian combinations of eigenfunctions). For every smooth metric g on S² of area 4π and every real V, the combination f of the eigenfunctions of −Δ_g + V with eigenvalues in [(√λ − η)², λ], η = η(λ) → ∞, η = o(√λ), satisfies E|N(f)/λ − a| → 0 and P{N(f) < (a − ε)λ} ≤ exp(−cη√λ) for all large λ, with c independent of η (N095, item (19); for V = 0 the law of large numbers was known). On the round sphere the same holds for single clusters of −Δ + V, for every smooth real V: E|N(f)/n² − a| → 0 and P{N(f) < (a − ε)n²} ≤ exp(−cn), also for nodal domains (law of large numbers known in substance; lower tail new as far as we can tell, no new method). Open: reading (ii) for generic metrics close to the round one; whether, for small potentials, some portion of the eigenfunctions has about aλ_j nodal components; potentials outside the cone; whether limsup N(φ_j) = ∞ for generic metrics or potentials (Sodin 2016, Question 8); in reading (i), windows of bounded width on perturbed metrics and the upper tail'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved for individual eigenfunctions (reading (ii)), for metrics and for small potentials. Metrics: for every δ > 0 there are an even polynomial f, a number ε₀ > 0 and an open set 𝒲 of smooth metrics on S² that contains e^{2εf}g₀ for 0 < ε < ε₀ (g₀ the round metric, which therefore lies in the closure of 𝒲) with this property: in the limit X → ∞ at least a portion 1 − δ of the eigenvalues λ ≤ X have only real eigenfunctions with at most δλ nodal domains, for e^{2εf}g₀ for almost every ε in (0, ε₀), and for e^{2tf}g for every g in 𝒲 and almost every small t; for all g in a dense G_δ subset of 𝒲 this holds along a sequence X → ∞. So, if δ < a/2, a the Nazarov–Sodin constant of random spherical harmonics, the law N(φ_j) = (a + o(1))λ_j (area 4π) fails along every subsequence of density one for these metrics, and there is no neighbourhood of the round metric in which it holds for generic metrics. Reason: by KAM theory almost the whole phase space is filled by invariant tori; for almost every parameter most eigenfunctions live on one torus and its image under time reversal; near most points they are, on the scale of the wavelength, sums of two plane waves with different amplitudes, and such a sum has no closed nodal line (known: Kurlberg–Wigman 2018). Known tools: KAM theorem (Moser, Salamon), quasimodes on tori (Lazutkin, Colin de Verdière, Popov), separation of quasi-eigenvalues by a parameter (Hassell, Gomes–Hassell), the counting argument of Asch and Knauf (1999), averaging (Weinstein, Guillemin). The theorem is new as far as we can tell. Potentials: there is a non-empty C²-open set of smooth potentials V on the round sphere, invariant under multiplication by t > 0 (so it contains arbitrarily small potentials), such that for each of them a positive proportion of the eigenfunctions of −Δ + V have at most (2a/3)λ_j nodal components; it contains d₁x₁² + d₂x₂² + d₃x₃² + εx₁⁴ for d₁ < d₂ < d₃ and small ε ≠ 0 (paper; it also has a version with a portion 1 − δ and at most δλ_j nodal domains). Earlier results, reading (i) (Gaussian combinations of eigenfunctions). For every smooth metric g on S² of area 4π and every real V, the combination f of the eigenfunctions of −Δ_g + V with eigenvalues in [(√λ − η)², λ], η = η(λ) → ∞, η = o(√λ), satisfies E|N(f)/λ − a| → 0 and P{N(f) < (a − ε)λ} ≤ exp(−cη√λ) for all large λ, with c independent of η (N095, item (19); for V = 0 the law of large numbers was known). On the round sphere the same holds for single clusters of −Δ + V, for every smooth real V: E|N(f)/n² − a| → 0 and P{N(f) < (a − ε)n²} ≤ exp(−cn), also for nodal domains (law of large numbers known in substance; lower tail new as far as we can tell, no new method). Open: generic metrics outside 𝒲, and all metrics of an open set; whether some portion of the eigenfunctions has about aλ_j nodal components (version of 2020); potentials outside the cone; whether limsup N(φ_j) = ∞ for generic metrics or potentials (Sodin 2016, Question 8); in reading (i), windows of bounded width on perturbed metrics and the upper tail'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: M. Sodin, Lectures on random nodal portraits, Proc. Sympos. Pure Math. 91 (2016) — the question for individual eigenfunctions; is limsup N(f_λ) = ∞?
@@ -3090,27 +3090,35 @@ problems:
   - label: J. Buckley, I. Wigman, Ann. Henri Poincaré 17 (2016), after J. Bourgain, Israel J. Math. 201 (2014) — unconditional counts for certain individual eigenfunctions of the flat torus
     url: https://doi.org/10.1007/s00023-016-0476-7
     locator: Thms 1.3, 1.6
+  - label: S. Gomes, A. Hassell, J. Eur. Math. Soc. 24 (2022) — for almost every parameter and almost every KAM torus there are eigenfunctions with positive mass on the torus
+    url: https://doi.org/10.4171/JEMS/1146
+    locator: Thm 1.1 (arXiv:1811.11346)
+  - label: 'J. Asch, A. Knauf, Comm. Math. Phys. 205 (1999) — periodic Schrödinger operators at high energies: on average most eigenfunctions are close to single KAM quasimodes; source of the counting argument'
+    url: https://doi.org/10.1007/s002200050670
+    locator: Section 2, Thm 4.1
+  - label: P. Kurlberg, I. Wigman, Adv. Math. 330 (2018) — two plane waves with different amplitudes have no closed nodal line
+    url: https://doi.org/10.1016/j.aim.2018.03.026
+    locator: Lemma 6.1
   papers:
   - nodal-count-small-potentials
-  target: nodal-count-small-potentials
-  progress: partial
-  result: partial
-  short_title: Nodal components on a perturbed sphere — for an open cone of small potentials a positive proportion of eigenfunctions violates the random-wave count; for random combinations the count holds
+  target: nodal-count-perturbed-metrics
+  progress: full
+  result: disproved
+  short_title: 'Nodal components on a perturbed sphere: the random-wave count fails for most eigenfunctions of generic metrics in open sets that reach the round metric, and for an open cone of small potentials'
   keywords:
   - nodal components
   - nodal domains
   - Laplace eigenfunctions
-  - Schrödinger operators
+  - generic metrics
   - perturbed sphere
-  - eigenvalue clusters
-  - averaging method
+  - KAM theory
+  - invariant tori
   - semiclassical measures
   - random wave conjecture
+  - Schrödinger operators
   - spherical harmonics
   - Gaussian random fields
-  - spectral windows
-  recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '0c266332'
+  recorded: '2026-12-22 05:15 PT'
 - id: N093
   slug: is-the-nodal-domain-containing-the-origin-a-s-of
   title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$

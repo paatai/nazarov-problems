@@ -50,7 +50,7 @@ Write $e(x)=e^{2\pi ix}$ and $I=[-\frac12,\frac12]$. For integers $\lambda_1<\do
 \begin{equation}\label{eq:mps}
 \int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j
 \end{equation}
-with an absolute constant $c>0$. The case $a_j=1$ is Littlewood's conjecture, which Konyagin \cite{Ko} proved independently. We call a finite set $\Lambda=\{\lambda_1<\dots<\lambda_N\}\subset\R$ \emph{$1$-separated} if $\lambda_{j+1}-\lambda_j\ge1$ for all $j$. Nazarov \cite{Na} proved that \eqref{eq:mps} remains true for all $1$-separated sets if $I$ is replaced by $[-\frac\Delta2,\frac\Delta2]$ with some $\Delta>1$; then $c$ depends on $\Delta$. He added \cite[p.~107]{Na}, in our translation: ``Unfortunately, we do not know whether one can take $\Delta=1$.'' So the question is this: \emph{is there an absolute constant $c>0$ such that \eqref{eq:mps} holds for all $1$-separated sets and all complex $a_j$?}
+with an absolute constant $c>0$. The case $a_j=1$ is Littlewood's conjecture, which Konyagin \cite{Ko} proved independently. We call a finite set $\Lambda=\{\lambda_1<\dots<\lambda_N\}\subset\R$ \emph{$1$-separated} if $\lambda_{j+1}-\lambda_j\ge1$ for all $j$. Nazarov \cite{Na} proved that \eqref{eq:mps} remains true for all $1$-separated sets if $I$ is replaced by $[-\frac\Delta2,\frac\Delta2]$ with any $\Delta>1$; then $c$ depends on $\Delta$. He added \cite[p.~107]{Na}, in our translation: ``Unfortunately, we do not know whether one can take $\Delta=1$.'' So the question is this: \emph{is there an absolute constant $c>0$ such that \eqref{eq:mps} holds for all $1$-separated sets and all complex $a_j$?}
 
 This is stated as an open question in \cite{JKS}, in \cite{JKSW} and in the survey \cite[Section~5, Question~2]{JS}. The length $1$ is critical for the corresponding $L^2$ inequality. Ingham \cite{In1} proved that for every $T>1$ there is $A>0$ such that
 \begin{equation}\label{eq:L2}
@@ -114,17 +114,17 @@ Let $\lambda_0<\lambda_1<\cdots$ be real numbers with $\lambda_{k+1}-\lambda_k\t
 From now on the interval is $I$. Elements of a finite set $\Lambda\subset\R$ are called \emph{consecutive} if there is no other element of $\Lambda$ between the smallest and the largest of them. The \emph{span} of a finite set is the difference of its largest and its smallest element. A \emph{lattice run} of $\Lambda$ is a nonempty set of consecutive elements of $\Lambda$ that is contained in one coset of $\Z$.
 
 \begin{theorem}\label{thm:main2}
-For all integers $K\ge1$ and $K'\ge0$ and all $0<\eta\le1$ there is a constant $c=c(K,K',\eta)>0$ with the following property. Let $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ be $1$-separated and $\theta\in\R$. Suppose that $\Lambda$ is the disjoint union of a set $\Lambda_0$ and of at most $K'$ lattice runs of $\Lambda$ that do not meet $\theta+\Z$, and that
+For every integer $K\ge1$ and every $0<\eta\le1$ there is a constant $c=c(K,\eta)>0$ with the following property. Let $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ be $1$-separated, let $\theta\in\R$, and let $K'\ge0$ be an integer. Suppose that $\Lambda$ is the disjoint union of a set $\Lambda_0$ and of at most $K'$ lattice runs of $\Lambda$, and that
 \begin{equation}\label{eq:span}
 \text{any $K+1$ consecutive elements of $\Lambda_0$, none of which lies in $\theta+\Z$, have span at least $K+\eta$.}
 \end{equation}
 Then
 \[
-\int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j\qquad\text{for all }a_1,\dots,a_N\in\C.
+\int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\ \ge\ \frac c{1+K'}\sum_{j=1}^N\frac{|a_j|}j\qquad\text{for all }a_1,\dots,a_N\in\C.
 \]
 \end{theorem}
 
-The constant does not depend on $N$, $\theta$ or the frequencies. The set $\Lambda_0\cap(\theta+\Z)$ is arbitrary: the number, the lengths and the positions of its runs do not matter. The other elements of $\Lambda_0$ form blocks between these runs. A block with at most $K$ elements is not restricted by \eqref{eq:span}. In a longer block the average of any $K$ consecutive gaps has to be at least $1+\frac\eta K$. The constant given by the proof tends to $0$ if $K/\eta\to\infty$ or $K'\to\infty$. We state two special cases.
+The constant does not depend on $N$, $\theta$ or the frequencies. The set $\Lambda_0\cap(\theta+\Z)$ is arbitrary: the number, the lengths and the positions of its runs do not matter. The other elements of $\Lambda_0$ form blocks between these runs. A block with at most $K$ elements is not restricted by \eqref{eq:span}. In a longer block the average of any $K$ consecutive gaps has to be at least $1+\frac\eta K$. The constant $c(K,\eta)$ given by the proof tends to $0$ if $K/\eta\to\infty$. We state two special cases.
 
 \begin{corollary}\label{cor:cases}
 \begin{enumerate}
@@ -155,29 +155,29 @@ The order $\log N$ is right even for $1$-separated sets: by \cite[Theorem~1.2]{I
 \subsection{What a counterexample must contain}\label{ss:counter}
 
 \begin{corollary}\label{cor:counter}
-Let $K\ge1$ and $K'\ge0$ be integers and $0<\eta\le1$. There is $\rho_0=\rho_0(K,K',\eta)>0$ with the following property. Let $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ be $1$-separated, let $a\in\C^N\setminus\{0\}$ and $0<\rho\le\rho_0$, and suppose that
+For all integers $K\ge1$ and $K'\ge0$ and all $0<\eta\le1$ there is $\rho_0=\rho_0(K,K',\eta)>0$ with the following property. Let $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ be $1$-separated, let $a\in\C^N\setminus\{0\}$ and $0<\rho\le\rho_0$, and suppose that
 \begin{equation}\label{eq:small}
 \int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd\ \le\ \rho\sum_{j=1}^N\frac{|a_j|}j .
 \end{equation}
 \begin{enumerate}
-\item[(a)] Let $\theta\in\R$, and remove from $\Lambda$ at most $K'$ lattice runs that do not meet $\theta+\Z$. Then the remaining set contains $K+1$ consecutive elements outside $\theta+\Z$ with span less than $K+\eta$.
+\item[(a)] Let $\theta\in\R$, and remove from $\Lambda$ at most $K'$ of its lattice runs. Then the remaining set contains $K+1$ consecutive elements that lie outside $\theta+\Z$ and have span less than $K+\eta$.
 \item[(b)] If the arguments of the nonzero $a_j$ lie in an arc of length $2\alpha<\pi$, then $\cos\alpha\le\rho/c_2$.
 \end{enumerate}
 \end{corollary}
 
-In (a) all gaps between the $K+1$ elements are less than $1+\eta$. So, if the answer to the question is negative, there are $1$-separated sets that contain, for every coset $\theta+\Z$, many long stretches of almost consecutive points outside this coset. The simplest sets of this kind are chains of long runs that lie alternately in $\Z$ and in $\frac12+\Z$. We cannot decide the question for them (Section~\ref{s:open}).
+In (a) all gaps between the $K+1$ elements are less than $1+\eta$. So, if the answer to the question is negative, there are $1$-separated sets that contain, for every coset $\theta+\Z$, long stretches of points outside this coset with gaps close to $1$, even after the removal of any bounded number of lattice runs. The simplest sets of this kind are chains of many long runs that lie alternately in $\Z$ and in $\frac12+\Z$. We cannot decide the question for them (Section~\ref{s:open}).
 
 \subsection{Ideas of the proofs}\label{ss:ideas}
 By duality one has to find a bounded function $F$ on the interval such that $\int F(t)e(\lambda_kt)\dd$ is close to $u_k/k$ for prescribed unimodular $u_k$. For integers this is the function of McGehee, Pigno and Smith: one takes the dyadic pieces $f_q=\sum_{2^q\le j<2^{q+1}}\frac{u_j}je(-\lambda_jt)$ and puts $F=\sum_qf_qG_q$, where the factors $G_q$ make the sum bounded and contain no negative frequencies. For real frequencies the exponentials are not orthogonal on the interval. Nazarov multiplies $F$ by a cutoff whose Fourier transform makes a certain matrix diagonally dominant, and here he uses $\Delta>1$.
 
 In the proof of Theorem~\ref{thm:main1} we replace the functions $e(-\lambda_jt)$ by functions $\psi_j$ that are exactly biorthogonal to the exponentials $e(\lambda_kt)$. The hypothesis \eqref{eq:hyp} provides such functions on the shorter interval, with good $L^2$ bounds. A convolution with $e(-\lambda_jt)g(t)$, where $g$ is a smooth bump, makes them bounded and localizes their Fourier transforms near $\lambda_j$, and it does not change the biorthogonality. Diagonal dominance is not needed.
 
-At the critical length this is not possible for sets that contain long pieces of $\Z$, because then \eqref{eq:hyp} fails. Let $R$ be the part of $\Lambda$ in $\theta+\Z$ and $S$ the rest. The function $F_R$ of McGehee, Pigno and Smith for $R$ has the right pairings with $e(\lambda t)$ for $\lambda\in R$. Its pairings with $e(\lambda t)$ for $\lambda\in S$ can be larger than $1/r(\lambda)$ by a factor of the order $\log r(\lambda)$, where $r(\lambda)$ is the rank of $\lambda$. We remove them. Suppose that there are enough free points of $\theta+\Z$ near $S$, that is, points that do not belong to $R$. Then there are functions $\Psi_\lambda$, $\lambda\in S$, with localized Fourier transforms, which are sums of exponentials $e(-nt)$ with free points $n$, are biorthogonal to the exponentials $e(\mu t)$, $\mu\in S$, and are orthogonal to those with $\mu\in R$. We subtract a suitable sum of these functions. Condition \eqref{eq:span} is used only to match $S$ with the free points: short and sparse blocks both leave enough of them. Finally, the pairings of the resulting function with the exponentials of boundedly many additional runs are not removed; they are summable up to terms that are controlled by the inequality for one run.
+At the critical length this is not possible for sets that contain long pieces of $\Z$, because then \eqref{eq:hyp} fails. Let $R$ be the part of $\Lambda$ in $\theta+\Z$ and $S$ the rest. The function $F_R$ of McGehee, Pigno and Smith for $R$ has the right pairings with $e(\lambda t)$ for $\lambda\in R$. Its pairings with $e(\lambda t)$ for $\lambda\in S$ can be larger than $1/r(\lambda)$ by a factor of the order $\log r(\lambda)$, where $r(\lambda)$ is the rank of $\lambda$. We cancel them. Near every element of $S$ there are free lattice points, that is, points of $\theta+\Z$ that do not belong to $R$. Condition \eqref{eq:span} says that there are slightly more of them than elements of $S$. This makes it possible to construct functions $\Psi_\lambda$, $\lambda\in S$, which are sums of exponentials $e(-nt)$ with free points $n$, whose Fourier transforms are localized near $\lambda$, and which are biorthogonal to the exponentials $e(\mu t)$, $\mu\in S$, and orthogonal to those with $\mu\in R$. A suitable sum of these functions removes the wrong pairings of $F_R$. Finally, the pairings of the resulting function with the exponentials of additional lattice runs are not cancelled. They are summable over each run, up to terms that are controlled by the inequality for a single run.
 
 For coefficients in a half-plane all $u_k$ can be equal. Then a cutoff with nonnegative Fourier transform suffices, and no dominance is needed.
 
 \subsection{Credit}
-The dual functions are those of McGehee, Pigno and Smith in the form given by Nazarov \cite{Na}. Products like \eqref{eq:P} below are standard in the theory of exponential Riesz bases, and conditions on averaged displacements like (M2) in Section~\ref{s:dual} occur in Avdonin's theorem \cite{Av}. As far as we know, Theorems~\ref{thm:main1}, \ref{thm:main2} and~\ref{thm:main3} are new.
+The dual functions are those of McGehee, Pigno and Smith in the form given by Nazarov \cite{Na}. Entire functions like \eqref{eq:Q} below are standard in the theory of exponential Riesz bases, and the cancellation of averaged displacements that we use in Section~\ref{s:local} occurs in Avdonin's theorem \cite{Av}. As far as we know, Theorems~\ref{thm:main1}, \ref{thm:main2} and~\ref{thm:main3} are new. The only result that we use without proof is Kahane's theorem, in Corollaries~\ref{cor:density} and~\ref{cor:gaps}.
 
 \section{Tools}\label{s:tools}
 
@@ -292,6 +292,24 @@ The set $R_q$ has at most $2^q$ elements, so $|f_q|\le1$ and $\norm{f_q}\le2^{-q
 Here $d\ge1$, because $y\ne n$ and $\Lambda$ is $1$-separated. The $n$ with $|n-y|\le r$ are integers, and they contribute at most $\frac4r\sum_{d\le|n-y|\le r}|n-y|^{-1}\le\frac8r(1+\log^+\frac rd)$. If $n>y+r$, let $j=r(n)-r\ge1$. By \eqref{eq:rank} both $r(n)$ and $n-y$ are at least $\max\{r,j\}$, and different $n$ have different $j$. So these $n$ contribute at most $\sum_{j\ge1}\max\{r,j\}^{-2}\le\frac2r$. Finally there are fewer than $r$ elements $n<y-r$ of $R$, and each of them contributes at most $\frac4r\cdot\frac1r$.
 \end{proof}
 
+The last tool is an inequality of Ingham for the critical length. We include a short proof.
+
+\begin{lemma}[Ingham \cite{In2}]\label{lem:ingham}
+Let $\Lambda$ be finite and $1$-separated and $f(t)=\sum_{\lambda\in\Lambda}a_\lambda e(\lambda t)$. Then $|a_\lambda|\le2\int_I|f|\dd$ for all $\lambda\in\Lambda$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\lambda=0$. Let $M$ be so large that $\Lambda\subset(-M-1,M+1)$. For $1\le k\le M$ let $\nu_k$ be the element of $\Lambda$ in $[k,k+1)$, or $\nu_k=k$ if there is none, and let $\nu_{-k}$ be the element of $\Lambda$ in $(-k-1,-k]$, or $\nu_{-k}=-k$. As $0\in\Lambda$ and $\Lambda$ is $1$-separated, these intervals contain at most one element of $\Lambda$ each, and every element of $\Lambda\setminus\{0\}$ is one of the $\nu_k$. Let
+\[
+P(\xi)=\frac{\sin\pi\xi}{\pi\xi}\prod_{0<|k|\le M}\frac{1-\xi/\nu_k}{1-\xi/k}.
+\]
+This is an entire function with $P(0)=1$ and $P=0$ on $\Lambda\setminus\{0\}$. The rational function $P(\xi)/\sin\pi\xi$ vanishes at infinity and has simple poles, which are integers $n$ with $|n|\le M$. Hence
+\[
+P(\xi)=\frac{\sin\pi\xi}\pi\sum_{|n|\le M}\frac{(-1)^nP(n)}{\xi-n}=\hat g(\xi)\qquad\text{with}\quad g(t)=\sum_{|n|\le M}P(n)e(-nt).
+\]
+We claim that $(-1)^nP(n)\le0$ for $0<|n|\le M$. Let $n>0$. At $\xi=n$ the function $\frac{\sin\pi\xi}{\pi\xi(1-\xi/n)}$ has the value $(-1)^{n+1}$, and $1-n/\nu_n\ge0$. For $k\ne n$ the quotient $(1-n/\nu_k)/(1-n/k)$ is positive: for $k>n$ and for $k<0$ both terms are positive, and for $0<k<n$ both are negative, because $\nu_k<k+1\le n$. The case $n<0$ is symmetric. If we multiply both expressions for $P(\xi)$ by $\pi\xi/\sin\pi\xi$ and let $\xi\to\infty$, we get $\sum_{|n|\le M}(-1)^nP(n)=\prod_{0<|k|\le M}k/\nu_k>0$. Therefore $\sum_{0<|n|\le M}|P(n)|<P(0)=1$ and $|g|\le2$. Since $a_0=\int_Ifg\dd$, the lemma follows.
+\end{proof}
+
 \section{\texorpdfstring{From $L^2$ to $L^1$: proof of Theorem~\ref{thm:main1}}{From L2 to L1: proof of Theorem 1.1}}\label{s:proof1}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main1}]
@@ -354,19 +372,17 @@ Hence $\int_{|t|\le T/2}|\sum_jc_je(\lambda_jt)|^2\dd\ge\int k\,|\sum_jc_je(\lam
 This is Theorem~\ref{thm:main1} with $\rho=\frac L4$; the rank of $\lambda_k$ in $\{\lambda_0,\dots,\lambda_N\}$ is $k+1$. By Kahane's theorem a suitable $A$ exists for every $L>0$.
 \end{proof}
 
-\section{The dual function for one coset and a matched set}\label{s:dual}
+\section{The dual function for one coset}\label{s:dual}
 
-In this section $\Lambda$ is a finite $1$-separated set, $r(\lambda)$ is the rank of $\lambda$ in $\Lambda$, and $\Lambda_0\subset\Lambda$. We put
+In this section $\Lambda$ is a finite $1$-separated set, $r(\lambda)$ is the rank of $\lambda$ in $\Lambda$, $\Lambda_0\subset\Lambda$ and
 \[
 R=\Lambda_0\cap\Z,\qquad S=\Lambda_0\setminus\Z .
 \]
-Let $K_1,K_2,K_3\ge1$. We assume that there is a strictly increasing map $m:S\to\Z\setminus R$ such that for all $\lambda\in S$
-\begin{itemize}
-\item[(M1)] $|m(\lambda)-\lambda|\le K_1$;
-\item[(M2)] $\bigl|\sum_{\mu\in S,\,\mu\le\lambda}(m(\mu)-\mu)\bigr|\le K_2$;
-\item[(M3)] there is $\sigma\in\Z\setminus(R\cup m(S))$ with $|\sigma-\lambda|\le K_3$.
-\end{itemize}
-So $m$ matches the elements of $S$ with free lattice points, the displacements are bounded and cancel on average, and near every element of $S$ one more lattice point is free. In this section $C$ denotes constants that depend only on $K_1$, $K_2$ and $K_3$.
+We assume that there are a number $C_0\ge1$ and Lipschitz functions $\Psi_\lambda$, $\lambda\in S$, on $\R/\Z$ such that for all $\lambda\in S$
+\begin{equation}\label{eq:Psi}
+\hat\Psi_\lambda(\mu)=\delta_{\lambda\mu}\quad(\mu\in\Lambda_0),\qquad|\hat\Psi_\lambda(y)|\le\frac{C_0}{1+(y-\lambda)^2}\quad(y\in\R).
+\end{equation}
+Such functions are constructed in Section~\ref{s:local}. In this section $C$ denotes constants that depend only on $C_0$.
 
 \begin{proposition}\label{prop:dual}
 Let $|u_\lambda|=1$ for $\lambda\in\Lambda_0$. There is a continuous function $F$ on $\R/\Z$ such that
@@ -375,63 +391,26 @@ Let $|u_\lambda|=1$ for $\lambda\in\Lambda_0$. There is a continuous function $F
 \item[(b)] $|\hat F(\lambda)-u_\lambda/r(\lambda)|\le1/(2r(\lambda))$ for all $\lambda\in\Lambda_0$;
 \item[(c)] if $Y$ is a set of consecutive elements of $\Lambda$ that contains no element of $\Lambda_0$ and no integer, then $|\hat F(y)|\le C/r(y)+e_y$ for $y\in Y$ with numbers $e_y\ge0$ such that $\sum_{y\in Y}e_y\le C$.
 \end{enumerate}
-In particular, if $\Lambda_0=\Lambda$, then \eqref{eq:mps} holds for $\Lambda$ and all complex $a_j$ with a constant $c>0$ that depends only on $K_1$, $K_2$ and $K_3$.
 \end{proposition}
-
-The last statement follows from (a) and (b) as at the end of the proof of Theorem~\ref{thm:main1}. For the proof of (a)--(c) we first construct functions that see only one point of $\Lambda_0$.
-
-\begin{lemma}[local functions]\label{lem:local}
-For every $\lambda\in S$ there is a trigonometric polynomial $\Psi_\lambda$ with integer frequencies such that
-\begin{enumerate}
-\item[(i)] $\hat\Psi_\lambda(n)=0$ for $n\in R$, and $\hat\Psi_\lambda(\mu)=\delta_{\lambda\mu}$ for $\mu\in S$;
-\item[(ii)] $|\hat\Psi_\lambda(y)|\le C(1+(y-\lambda)^2)^{-1}$ for all $y\in\R$;
-\item[(iii)] $|\Psi_\lambda|\le C$, and $\norm{\sum_{\lambda\in S}b_\lambda\Psi_\lambda}\le C|b|$ for all $b\in\C^S$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-Let $\lambda\in S$, and let $n_0$ be an integer nearest to $\lambda$. As $0<|\lambda-n_0|\le\frac12$ and $\Lambda$ is $1$-separated, $n_0\notin R$. If $n_0\notin m(S)$, let $\sigma=n_0$; otherwise let $\sigma$ be the integer in (M3). In both cases $\sigma\in\Z\setminus(R\cup m(S))$, $|\sigma-\lambda|\le K_3$ and $n_0\in m(S)\cup\{\sigma\}$. Put
-\begin{equation}\label{eq:P}
-P(\xi)=\frac{\sin\pi\xi}{(\xi-m(\lambda))(\xi-\sigma)}\prod_{\mu\in S\setminus\{\lambda\}}\frac{\xi-\mu}{\xi-m(\mu)}\qquad(\xi\in\C).
-\end{equation}
-The integers $m(\mu)$, $\mu\in S$, and $\sigma$ are different, so $P$ is an entire function. It vanishes on $S\setminus\{\lambda\}$, and it vanishes on $R$, because $R$ does not meet $m(S)\cup\{\sigma\}$. We claim that
-\begin{equation}\label{eq:Pbounds}
-|P(y)|\le\frac C{1+(y-\lambda)^2}\quad(y\in\R),\qquad|P(\lambda)|\ge\frac1C .
-\end{equation}
-
-\emph{The product.} Let $\xi=x+i\tau$ with $|\tau|=1$, or let $\xi=x=\lambda$. We write the factors as $1+z_\mu$, where $z_\mu=\delta_\mu/(\xi-m(\mu))$ and $\delta_\mu=m(\mu)-\mu$. We call $\mu\in S\setminus\{\lambda\}$ \emph{near} if $|m(\mu)-x|<2K_1$; there are at most $4K_1+1$ near $\mu$. If $\mu$ is not near, then $|z_\mu|\le\frac12$ and $|\log|1+z_\mu|-\re z_\mu|\le|z_\mu|^2$. The sum of $|z_\mu|^2$ over these $\mu$ is at most $C$, because the $m(\mu)$ are different integers. Let $\mu_1<\dots<\mu_p$ be the elements of $S\setminus\{\lambda\}$ with $m(\mu_i)\ge x+2K_1$. As $m$ is increasing, they form a final segment of $S$, from which at most $\lambda$ is missing. By (M1) and (M2), $|\delta_{\mu_1}+\dots+\delta_{\mu_i}|\le2K_2+K_1$ for all $i$. Let $\beta_i=(\xi-m(\mu_i))^{-1}$. Then
-\[
-|\beta_i-\beta_{i+1}|\le\frac1{m(\mu_i)-x}-\frac1{m(\mu_{i+1})-x},\qquad\text{so}\qquad|\beta_p|+\sum_{i<p}|\beta_i-\beta_{i+1}|\le\frac1{m(\mu_1)-x}\le1,
-\]
-and summation by parts gives $|\sum_i\delta_{\mu_i}\beta_i|\le2K_2+K_1$. The elements with $m(\mu)\le x-2K_1$ are treated in the same way. So the product of $|1+z_\mu|$ over all $\mu$ that are not near lies between $\frac1C$ and $C$.
-
-\emph{Upper bound.} Let $|\tau|=1$. Then the near factors are at most $1+K_1$ in modulus, and $|\sin\pi\xi|\le C$. As $|\xi-m(\lambda)|\ge1$ and $|m(\lambda)-\lambda|\le K_1$, we have $1+|x-\lambda|\le(2+K_1)|\xi-m(\lambda)|$, and similarly for $\sigma$. So $|P(\xi)|\le C(1+|x-\lambda|)^{-2}$ on the lines $|\im\xi|=1$. The function $P(\xi)(\xi-\lambda+2i)^2$ is bounded in the strip $|\im\xi|\le1$, because $P$ is the product of $\sin\pi\xi$ and a rational function that is $O(|\xi|^{-2})$ at infinity. By the maximum principle for bounded analytic functions in a strip it is bounded there by its supremum on the two lines, hence by $C$. This gives the first part of \eqref{eq:Pbounds}.
-
-\emph{Lower bound.} Let $\xi=\lambda$ and $d=|\lambda-n_0|$. Then $|\sin\pi\lambda|\ge2d$. For near $\mu$ we have $|\lambda-\mu|\ge1$ and $|\lambda-m(\mu)|\le2K_1$. Since $n_0\in m(S)\cup\{\sigma\}$, one of the numbers $|\lambda-\sigma|$, $|\lambda-m(\mu)|$, $\mu\in S$, is equal to $d$; if it is $|\lambda-m(\mu)|$ with $\mu\ne\lambda$, then $\mu$ is near. This denominator compensates $\sin\pi\lambda$. The other denominators $|\lambda-\sigma|$, $|\lambda-m(\lambda)|$ and $|\lambda-m(\mu)|$, $\mu$ near, are at most $C$. So $|P(\lambda)|\ge\frac1C$.
-
-\emph{The function $\Psi_\lambda$.} The rational function $P(\xi)/\sin\pi\xi$ is $O(|\xi|^{-2})$ at infinity, and its poles are simple and lie in the set $m(S)\cup\{\sigma\}$. So it is equal to $\sum_n\rho_n/(\xi-n)$ with numbers $\rho_n$, where $n$ runs through this set. As $\sin\pi\xi=(-1)^n\sin\pi(\xi-n)$, we get
-\[
-P(\xi)=\pi\sum_n(-1)^n\rho_n\,\frac{\sin\pi(\xi-n)}{\pi(\xi-n)}=\hat\Psi(\xi)\quad\text{for}\quad\Psi(t)=\pi\sum_n(-1)^n\rho_n\,e(-nt)\qquad(\xi\in\R).
-\]
-Let $\Psi_\lambda=\Psi/P(\lambda)$. Then (i) holds, and (ii) follows from \eqref{eq:Pbounds}. For $n\in\Z$ the coefficient of $e(-nt)$ in $\Psi_\lambda$ is $\hat\Psi_\lambda(n)$. So $|\Psi_\lambda|\le\sum_{n\in\Z}|\hat\Psi_\lambda(n)|\le C$, and $\norm{\sum_\lambda b_\lambda\Psi_\lambda}^2=\sum_{n\in\Z}|\sum_\lambda b_\lambda\hat\Psi_\lambda(n)|^2\le C|b|^2$ by (ii) and Schur's test, since $\Z$ and $S$ are $1$-separated.
-\end{proof}
-
-Since $P(\xi)/\sin\pi\xi=O(|\xi|^{-2})$, the sum of the $\rho_n$ is $0$; so $\Psi_\lambda$ vanishes at the end points $\pm\frac12$ of $I$. This is the role of the additional point $\sigma$. Without it the decay in (ii) would be of first order, and (iii) would fail.
 
 \begin{proof}[Proof of Proposition~\ref{prop:dual}]
 Let $F_R$ be the function of Lemma~\ref{lem:mps} for $R$ and $\eps=\frac1{64}$, and let $t_\lambda=\hat F_R(\lambda)$ for $\lambda\in S$. By Lemma~\ref{lem:mps}(ii) there is an absolute constant $C_1\ge1$ with
 \begin{equation}\label{eq:leak}
 \Bigl(\sum_{\lambda\in S,\ 2^q\le r(\lambda)<2^{q+1}}|t_\lambda|^2\Bigr)^{1/2}\le C_12^{-q/2}\qquad(q\ge0).
 \end{equation}
-By Lemma~\ref{lem:local} the functions $\Psi_\lambda$, $\lambda\in S$, satisfy \eqref{eq:psihyp} with $M=B=H=C$; for the third inequality note that $\sum_{s\ge0}(1+(D+s)^2)^{-2}\le CD^{-2}$ for $D>0$. By \eqref{eq:rank} we can take $\gamma=1$ in Lemma~\ref{lem:sums}. We apply this lemma twice, with a parameter $\eps'\in(0,1]$ in place of $\eps$: to the numbers $t_\lambda/C_1$, and to the numbers $u_\lambda/r(\lambda)$. After multiplication by $C_1$ in the first case, we obtain functions $F_1$ and $F_2$ with $|F_1|,|F_2|\le C/\eps'$ and
+We show that the functions $\Psi_\lambda$ satisfy \eqref{eq:psihyp} with $M=B=H=C$. For $n\in\Z$ the coefficient of $e(-nt)$ in the Fourier series of $\Psi_\lambda$ is $\hat\Psi_\lambda(n)$. So $|\Psi_\lambda|\le\sum_{n\in\Z}|\hat\Psi_\lambda(n)|\le C$, and
+\[
+\Bigl\|\sum_{\lambda\in S}b_\lambda\Psi_\lambda\Bigr\|_2^2=\sum_{n\in\Z}\Bigl|\sum_{\lambda\in S}b_\lambda\hat\Psi_\lambda(n)\Bigr|^2\le C|b|^2
+\]
+by \eqref{eq:Psi} and Schur's test, since $\Z$ and $S$ are $1$-separated. The third inequality in \eqref{eq:psihyp} holds because $\sum_{s\ge0}(1+(D+s)^2)^{-2}\le CD^{-2}$ for $D>0$. By \eqref{eq:rank} we can take $\gamma=1$ in Lemma~\ref{lem:sums}. We apply this lemma twice, with a parameter $\eps'\in(0,1]$ in place of $\eps$: to the numbers $t_\lambda/C_1$, and to the numbers $u_\lambda/r(\lambda)$. After multiplication by $C_1$ in the first case, we obtain functions $F_1$ and $F_2$ with $|F_1|,|F_2|\le C/\eps'$ and
 \begin{equation}\label{eq:F12}
 \Bigl|\hat F_1(y)-\sum_{\lambda\in S}t_\lambda\hat\Psi_\lambda(y)\Bigr|\le\frac{C\eps'}{r(y)},\qquad\Bigl|\hat F_2(y)-\sum_{\lambda\in S}\frac{u_\lambda}{r(\lambda)}\hat\Psi_\lambda(y)\Bigr|\le\frac{C\eps'}{r(y)}\qquad(y\in\Lambda).
 \end{equation}
-We choose $\eps'$, depending only on $K_1,K_2,K_3$, such that both right-hand sides are at most $1/(8r(y))$, and put $F=F_R-F_1+F_2$. Then (a) holds.
+We choose $\eps'$, depending only on $C_0$, such that both right-hand sides are at most $1/(8r(y))$, and put $F=F_R-F_1+F_2$. Then (a) holds.
 
 (b) If $\lambda\in R$, both sums in \eqref{eq:F12} vanish at $y=\lambda$, and $|\hat F_R(\lambda)-u_\lambda/r(\lambda)|\le1/(4r(\lambda))$ by Lemma~\ref{lem:mps}(i). If $\lambda\in S$, the first sum is $t_\lambda=\hat F_R(\lambda)$ and the second is $u_\lambda/r(\lambda)$. In both cases (b) follows. Thus the pairings of $F_R$ with the elements of $S$, which can be too large, are cancelled.
 
-(c) Let $Y=\{y_0<\dots<y_p\}$ and $y\in Y$. By \eqref{eq:F12} and Lemma~\ref{lem:local}(ii)
+(c) Let $Y=\{y_0<\dots<y_p\}$ and $y\in Y$. By \eqref{eq:F12} and \eqref{eq:Psi}
 \[
 |\hat F(y)|\le|\hat F_R(y)|+C\sum_{\lambda\in S}\frac{|t_\lambda|}{1+(y-\lambda)^2}+C\sum_{\lambda\in S}\frac1{r(\lambda)(1+(y-\lambda)^2)}+\frac1{4r(y)} .
 \]
@@ -451,16 +430,66 @@ In the first sum the terms with $j<r_0$ are at most $\frac1{r_0}\log\frac{2r_0}{
 \end{proof}
 
 \begin{remark}\label{rem:L2}
-If $\Lambda_0=\Lambda$, Lemma~\ref{lem:local} also gives $\int_I|\sum_{\lambda\in\Lambda}a_\lambda e(\lambda t)|^2\dd\ge\frac1C|a|^2$ for all $a$, that is, a lower $L^2$ bound on the critical interval itself. Indeed, let $f$ be the sum. For $\lambda\in S$ we have $a_\lambda=\int_If\Psi_\lambda$, so $(\sum_{\lambda\in S}|a_\lambda|^2)^{1/2}\le C\norm f$ by (iii) and duality. By Lemma~\ref{lem:bessel} the sum over $S$ has norm at most $C\norm f$, hence so has the sum over $R$, and $(\sum_{\lambda\in R}|a_\lambda|^2)^{1/2}\le C\norm f$ by orthogonality.
+Let $\Lambda_0=\Lambda$. By (a) and (b), and as at the end of the proof of Theorem~\ref{thm:main1}, the inequality \eqref{eq:mps} holds for $\Lambda$ and all complex $a_j$ with a constant $c>0$ that depends only on $C_0$. The assumption \eqref{eq:Psi} also implies a lower $L^2$ bound on the critical interval itself: $\int_I|\sum_{\lambda\in\Lambda}a_\lambda e(\lambda t)|^2\dd\ge\frac1C|a|^2$ for all $a$. Indeed, let $f$ be the sum. For $\lambda\in S$ we have $a_\lambda=\int_If\Psi_\lambda\dd$, so $(\sum_{\lambda\in S}|a_\lambda|^2)^{1/2}\le C\norm f$ by \eqref{eq:psihyp} and duality. By Lemma~\ref{lem:bessel} the part of $f$ with frequencies in $S$ has norm at most $C\norm f$. Hence so has the part with frequencies in $R$, and $(\sum_{\lambda\in R}|a_\lambda|^2)^{1/2}\le C\norm f$ by orthogonality.
 \end{remark}
+
+\section{Construction of the local functions}\label{s:local}
+
+\begin{lemma}\label{lem:local}
+Let $K\ge1$ be an integer and $0<\eta\le1$. Let $\Lambda_0$ be a finite $1$-separated set that satisfies \eqref{eq:span} with $\theta=0$, and let $R=\Lambda_0\cap\Z$ and $S=\Lambda_0\setminus\Z$. Then there are trigonometric polynomials $\Psi_\lambda$, $\lambda\in S$, with integer frequencies that satisfy \eqref{eq:Psi} with a constant $C_0$ depending only on $K$ and $\eta$.
+\end{lemma}
+
+\begin{proof}
+In this proof $C$ denotes constants that depend only on $K$ and $\eta$. Let $m=K\ceil{1/\eta}$.
+
+\emph{Clusters.} The integers $\floor\mu$, $\mu\in S$, are different, because $S$ is $1$-separated. Moreover
+\begin{equation}\label{eq:free}
+\floor\mu\notin R\quad\text{and}\quad\floor\mu+1\notin R\qquad(\mu\in S),
+\end{equation}
+since both numbers have distance less than $1$ from $\mu$. We divide the set of the integers $\floor\mu$, $\mu\in S$, into maximal sets of consecutive integers. Let $\{n,n+1,\dots,n+T\}$ be one of these sets, and let $B=\{\mu_0<\dots<\mu_T\}$ be the set of the corresponding elements of $S$. We call $B$ a \emph{cluster}. An element of $\Lambda_0$ between $\mu_i$ and $\mu_{i+1}$ would lie in $[\mu_i+1,\mu_{i+1}-1]$. This interval is empty, because $\mu_i+1>n+i+1>\mu_{i+1}-1$. So $\mu_0,\dots,\mu_T$ are consecutive elements of $\Lambda_0$. If $T\ge m$, we could apply \eqref{eq:span} to $\ceil{1/\eta}$ successive groups of $K$ gaps, and we would get $\mu_m-\mu_0\ge\ceil{1/\eta}(K+\eta)\ge m+1$, while $\floor{\mu_m}-\floor{\mu_0}=m$. Hence $T<m$, and every cluster has at most $m$ elements.
+
+For the cluster $B$ let $\varphi_B=n+T+1$ and $J_B=\{n,n+1,\dots,n+T+1\}$. As the set $\{n,\dots,n+T\}$ was maximal, $\varphi_B$ is none of the integers $\floor\mu$, $\mu\in S$. So the sets $J_B$ of different clusters are disjoint. By \eqref{eq:free} they do not meet $R$. Put $z_B=\varphi_B-\sum_{\mu\in B}(\mu-\floor\mu)+i$ and
+\begin{equation}\label{eq:Q}
+Q(\xi)=\sin(\pi\xi)\prod_B\rho_B(\xi),\qquad\rho_B(\xi)=(\xi-z_B)\prod_{\mu\in B}(\xi-\mu)\prod_{n\in J_B}(\xi-n)^{-1}\qquad(\xi\in\C),
+\end{equation}
+where $B$ runs through all clusters. The poles of the product of the $\rho_B$ are simple and are integers. So $Q$ is an entire function. It vanishes on $R$, on $S$ and at the points $z_B$. Note that $|z_B-\varphi_B|\le m+1$ and $\im z_B=1$.
+
+\emph{Clusters far from $\xi$.} Let $|\im\xi|\le1$. As $J_B$ consists of $\varphi_B$ and of the $\floor\mu$ with $\mu\in B$,
+\[
+\rho_B(\xi)=\Bigl(1-\frac{z_B-\varphi_B}{\xi-\varphi_B}\Bigr)\prod_{\mu\in B}\Bigl(1-\frac{\mu-\floor\mu}{\xi-\floor\mu}\Bigr).
+\]
+We call $B$ \emph{near} if $|\xi-\varphi_B|<4(m+1)$. Let $B$ not be near. We use $|\log|1-z|+\re z|\le|z|^2$ for $|z|\le\frac12$, and we replace the denominators $\xi-\floor\mu$ by $\xi-\varphi_B$. The errors are at most $C|\xi-\varphi_B|^{-2}$. By the choice of $z_B$ the main terms add up to
+\[
+-\re\frac{z_B-\varphi_B+\sum_{\mu\in B}(\mu-\floor\mu)}{\xi-\varphi_B}=-\re\frac i{\xi-\varphi_B}=-\frac{\im\xi}{|\xi-\varphi_B|^2}.
+\]
+So $|\log|\rho_B(\xi)||\le C|\xi-\varphi_B|^{-2}$. The $\varphi_B$ are different integers. Therefore the product of the numbers $|\rho_B(\xi)|$ over all $B$ that are not near lies between $\frac1C$ and $C$. At most $8(m+1)+1$ clusters are near.
+
+\emph{Upper bound for $Q$.} Let $|\im\xi|=1$, and let $B$ be near. The factors in the numerator of $\rho_B(\xi)$ are at most $C$ in modulus, and those in the denominator are at least $1$. So $|Q(\xi)|\le C$ on the two lines $|\im\xi|=1$. The function $Q$ is bounded in the strip $|\im\xi|\le1$, because the product of the $\rho_B$ tends to $1$ at infinity. By the maximum principle for bounded analytic functions in a strip, $|Q|\le C$ in the strip.
+
+\emph{Lower bound for $Q'$ on $S$.} Let $\lambda$ be an element of the cluster $B$, and $\delta=\lambda-\floor\lambda\in(0,1)$. Then
+\[
+|Q'(\lambda)|=|\sin\pi\lambda|\cdot|\lambda-z_B|\prod_{\mu\in B\setminus\{\lambda\}}|\lambda-\mu|\prod_{n\in J_B}|\lambda-n|^{-1}\cdot\prod_{B'\ne B}|\rho_{B'}(\lambda)| .
+\]
+Both $\floor\lambda$ and $\floor\lambda+1$ belong to $J_B$, and $|\sin\pi\lambda|\ge2\delta(1-\delta)$. The other factors $|\lambda-n|$ are at most $C$, while $|\lambda-z_B|\ge1$ and $|\lambda-\mu|\ge1$. For the near clusters $B'\ne B$ the factors in the numerator of $\rho_{B'}(\lambda)$ are at least $1$ and those in the denominator are at most $C$. So $|Q'(\lambda)|\ge\frac1C$.
+
+\emph{The functions $\Psi_\lambda$.} Let $\lambda$ be an element of the cluster $B$ and
+\[
+P_\lambda(\xi)=\frac{\lambda-z_B}{Q'(\lambda)}\cdot\frac{Q(\xi)}{(\xi-\lambda)(\xi-z_B)} .
+\]
+This is an entire function with $P_\lambda(\lambda)=1$ and $P_\lambda=0$ on $\Lambda_0\setminus\{\lambda\}$. We have $|\lambda-z_B|\le C$. For real $y$ the number $|y-z_B|$ is at least $1$ and at least $|y-\lambda|-C$, so $|y-z_B|\ge\frac1C(1+|y-\lambda|)$. Hence $|P_\lambda(y)|\le C(1+(y-\lambda)^2)^{-1}$ if $|y-\lambda|\ge\frac12$. On the circle $|\xi-\lambda|=\frac12$ we have $|\xi-z_B|\ge\frac12$, so $|P_\lambda|\le C$ there and, by the maximum principle, inside. Thus the last bound holds for all real $y$.
+
+The rational function $P_\lambda(\xi)/\sin\pi\xi$ is $O(|\xi|^{-2})$ at infinity, and its poles are simple and are integers. So it is a finite sum $\sum_nc_n/(\xi-n)$ with $n\in\Z$. As $\sin\pi\xi=(-1)^n\sin\pi(\xi-n)$, we get for real $\xi$
+\[
+P_\lambda(\xi)=\pi\sum_n(-1)^nc_n\,\frac{\sin\pi(\xi-n)}{\pi(\xi-n)}=\hat\Psi_\lambda(\xi)\qquad\text{with}\quad\Psi_\lambda(t)=\pi\sum_n(-1)^nc_n\,e(-nt).
+\]
+So the trigonometric polynomials $\Psi_\lambda$ satisfy \eqref{eq:Psi}.
+\end{proof}
+
+The free lattice points that are used here are the integers $\floor\mu$ for $\mu\in S$ and one more integer $\varphi_B$ for every cluster. The additional points make it possible to choose the zeros $z_B$. They have two effects. The displacements of the zeros of $Q$ from its poles add up to a purely imaginary number in every cluster, so that far clusters have a small influence. And $P_\lambda$ decays of second order; this means that $\sum_nc_n=0$, so that $\Psi_\lambda$ vanishes at the end points $\pm\frac12$ of $I$.
 
 \section{One lattice run in an arbitrary set}\label{s:run}
 
-The following inequality is \cite[Theorem~D]{Iv}, where the constant $260.1$ is obtained. We give a shorter proof without an explicit constant. It uses the critical case of an inequality of Ingham: for every $1$-separated set and all complex coefficients
-\begin{equation}\label{eq:ingham}
-\max_j|a_j|\ \le\ 2\int_I\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\dd .
-\end{equation}
-This is proved in \cite{In2}; see \cite[Theorem~1.4 and the paragraph after it]{JKSW}.
+The following inequality is \cite[Theorem~D]{Iv}, where the constant $260.1$ is obtained. We give a shorter proof without an explicit constant.
 
 \begin{proposition}\label{prop:run}
 There is an absolute constant $C_*$ such that for every finite $1$-separated set $\Lambda$, every lattice run $\Gamma$ of $\Lambda$ and all complex $a_\lambda$
@@ -486,7 +515,7 @@ For $|z|\le1$ we have $\re(1+z)\ge0$, so $|v|\le1$ and $|v(z)|\le|1+z|/\delta$. 
 \]
 and the sum over $i>M$ is at most $C$. Let now $i\le M$. We write $F=F_\Gamma+(v-1)F_\Gamma$. By Lemma~\ref{lem:bessel} the sum of $|\int_I(v-1)F_\Gamma e(y_it)\dd|$ over $i\le M$ is at most $(3M)^{1/2}\frac2\eps\norm{v-1}\le C$. If $y_i\in\Z$, then $\hat F_\Gamma(y_i)=0$. If $y_i\notin\Z$, then Lemma~\ref{lem:mps}(iii) gives $|\hat F_\Gamma(y_i)|\le\frac CM(1+\log\frac{2M}i)$, and the sum over $i\le M$ is at most $C$.
 
-So $\sum_{y\in\Lambda\setminus\Gamma}|\hat F(y)|\le C$. Let $f=\sum_\lambda a_\lambda e(\lambda t)$. By \eqref{eq:ingham}
+So $\sum_{y\in\Lambda\setminus\Gamma}|\hat F(y)|\le C$. Let $f=\sum_\lambda a_\lambda e(\lambda t)$. By Lemma~\ref{lem:ingham}
 \[
 \frac12\sum_{n\in\Gamma}\frac{|a_n|}{r(n)}\le\re\sum_{n\in\Gamma}a_n\hat F(n)=\re\int_IFf\dd-\re\sum_{y\in\Lambda\setminus\Gamma}a_y\hat F(y)\le C\int_I|f|\dd .\qedhere
 \]
@@ -494,55 +523,27 @@ So $\sum_{y\in\Lambda\setminus\Gamma}|\hat F(y)|\le C$. Let $f=\sum_\lambda a_\l
 
 \section{\texorpdfstring{Proof of Theorem~\ref{thm:main2}}{Proof of Theorem 1.5}}\label{s:proof2}
 
-\subsection{The matching}
-
-\begin{lemma}\label{lem:match}
-Let $K\ge1$ be an integer and $0<\eta\le1$, and let $\Lambda_0$ be a finite $1$-separated set such that any $K+1$ consecutive elements of $\Lambda_0$, none of which is an integer, have span at least $K+\eta$. Let $R=\Lambda_0\cap\Z$ and $S=\Lambda_0\setminus\Z$. Then there is a strictly increasing map $m:S\to\Z\setminus R$ with \textup{(M1)}, \textup{(M2)}, \textup{(M3)} for $K_1=1$, $K_2=3K/\eta$ and $K_3=7K/\eta$.
-\end{lemma}
-
-\begin{proof}
-A \emph{block} is a maximal set of consecutive elements of $\Lambda_0$ that contains no integer. The blocks are disjoint and their union is $S$. For a block $B$ let $H_B$ be the set of the integers in $[\floor{\min B},\ceil{\max B}]$. If $n\in R$ lies below $B$, then $n\le\min B-1<\floor{\min B}$; similarly for $n\in R$ above $B$, and no element of $R$ lies between two elements of $B$. So $H_B\cap R=\emptyset$. Two different blocks are separated by an element of $R$. So the sets $H_B$ are disjoint, and they are ordered like the blocks. Since $\ceil{\max B}-\floor{\min B}>\max B-\min B\ge|B|-1$, we have
-\begin{equation}\label{eq:HB}
-|H_B|\ge|B|+1 .
-\end{equation}
-
-\emph{Definition of $m$.} We define $m(\beta)=\floor\beta+b(\beta)$ with $b(\beta)\in\{0,1\}$ for the elements $\beta$ of $S$ in increasing order. Let $D(\beta)=\sum_{\mu\in S,\,\mu\le\beta}(m(\mu)-\mu)$, let $\beta^-$ be the preceding element of $S$, and let $D(\beta^-)=0$ if $\beta=\min S$.
-\begin{itemize}
-\item If $\beta$ is the smallest element of its block, put $b(\beta)=1$ if $D(\beta^-)\le0$, and $b(\beta)=0$ if $D(\beta^-)>0$.
-\item Otherwise put $b(\beta)=b(\beta^-)$, with two exceptions. If $b(\beta^-)=1$, $D(\beta^-)\ge1$ and $\floor\beta\ge\floor{\beta^-}+2$, put $b(\beta)=0$. If $b(\beta^-)=0$ and $D(\beta^-)\le-1$, put $b(\beta)=1$.
-\end{itemize}
-We have $m(\beta)\in\{\floor\beta,\ceil\beta\}\subset H_B$ for $\beta\in B$. So $m(S)\cap R=\emptyset$ and $|m(\beta)-\beta|<1$, which is (M1). If $\beta$ and $\beta^-$ belong to the same block, then $\floor\beta\ge\floor{\beta^-}+1$, and $b(\beta)<b(\beta^-)$ only if $\floor\beta\ge\floor{\beta^-}+2$. So $m(\beta)>m(\beta^-)$. Hence $m$ is strictly increasing in every block, and also from one block to the next, because the sets $H_B$ are ordered.
-
-\emph{\textup{(M2)}.} We have $D(\beta)-D(\beta^-)=b(\beta)-(\beta-\floor\beta)$; this number lies in $(0,1)$ if $b(\beta)=1$ and in $(-1,0)$ if $b(\beta)=0$. If $b(\beta)=0$, then $D(\beta^-)>-1$ by the rules. So $D>-2$ everywhere. For the upper bound let $G=K\ceil{1/\eta}$. Suppose that $D(\beta)\ge2$, and let $\beta'\le\beta$ be the largest element of $S$ with $D(\beta'^-)<1$. Then $D(\beta')<2$, and $D(\mu^-)\ge1$ for all $\mu\in S$ with $\beta'<\mu\le\beta$. By the rules such a $\mu$ has $b(\mu)=1$ only if it lies in the same block as $\mu^-$, $b(\mu^-)=1$ and $\floor\mu=\floor{\mu^-}+1$. So the elements $\mu\in(\beta',\beta]$ of $S$ with $b(\mu)=1$ are the first $j$ elements $\mu_1<\dots<\mu_j$ after $\beta'$, for some $j\ge0$; they lie in the block of $\beta'$, and $\floor{\mu_i}=\floor{\beta'}+i$. If $j\ge G$, then the $G$ gaps between $\beta'$ and $\mu_G$ split into $\ceil{1/\eta}$ groups of $K$ consecutive gaps, and by hypothesis $\mu_G-\beta'\ge\ceil{1/\eta}(K+\eta)\ge G+1$. This contradicts $\floor{\mu_G}=\floor{\beta'}+G$. So $j\le G-1$ and $D(\beta)<2+j\le G+1$. As $G+1\le K(\frac1\eta+1)+1\le\frac{3K}\eta$, this proves (M2).
-
-\emph{\textup{(M3)}.} Let $\beta\in B$ and $\rho=7K/\eta$. We look for $\sigma\in H_B\setminus m(B)$ with $|\sigma-\beta|\le\rho$. Such a $\sigma$ is not in $R$, and it is not in $m(S)$, because $m(S)\cap H_B=m(B)$. If $H_B\subset[\beta-\rho,\beta+\rho]$, then $\sigma$ exists by \eqref{eq:HB}. Otherwise $H_B$ contains all integers of $[\beta,\beta+\rho]$ or all integers of $[\beta-\rho,\beta]$; we consider the first case, the second is similar. The interval $[\beta,\beta+\rho]$ contains more than $\rho-1$ integers. Suppose that they all belong to $m(B)$. Then they are values $m(\beta')$ of different $\beta'\in B$ in an interval of length $\rho+2$. Let $n>\rho-1$ be the number of the elements of $B$ in this interval. They are consecutive elements of $\Lambda_0$, and by hypothesis and $1$-separation
-\[
-\rho+2\ \ge\ (n-1)+\eta\Bigl\lfloor\frac{n-1}K\Bigr\rfloor\ \ge\ (n-1)\Bigl(1+\frac\eta K\Bigr)-\eta .
-\]
-So $n-1\le(\rho+3)\frac K{K+\eta}$. But $(\rho+3)K\le(\rho-2)(K+\eta)$, because $\rho\eta=7K\ge5K+2\eta$. Hence $n-1\le\rho-2$, a contradiction.
-\end{proof}
-
-\subsection{End of the proof}
-
 \begin{proof}[Proof of Theorem~\ref{thm:main2}]
-We multiply the sum by $e(-\theta t)$; so we may assume $\theta=0$. Let $\Gamma_1,\dots,\Gamma_k$, $k\le K'$, be the given lattice runs, let $f=\sum_{\lambda\in\Lambda}a_\lambda e(\lambda t)$, and let $u_\lambda=\bar a_\lambda/|a_\lambda|$ ($u_\lambda=1$ if $a_\lambda=0$). In this proof $C$ denotes constants that depend only on $K$ and $\eta$. By Lemma~\ref{lem:match} the assumptions of Section~\ref{s:dual} hold for $\Lambda_0\subset\Lambda$. Let $F$ be the function of Proposition~\ref{prop:dual}. Every $\Gamma_i$ is a set of consecutive elements of $\Lambda$ that contains no element of $\Lambda_0$ and no integer. So by (a), (b) and (c)
+We multiply the sum by $e(-\theta t)$; so we may assume $\theta=0$. A lattice run that contains an integer is contained in $\Z$. We add these runs to $\Lambda_0$. This does not affect \eqref{eq:span}, because $K+1$ consecutive elements of the larger set that are not integers are also consecutive elements of $\Lambda_0$. So we may assume that the given lattice runs $\Gamma_1,\dots,\Gamma_k$, $k\le K'$, contain no integers.
+
+Let $f=\sum_{\lambda\in\Lambda}a_\lambda e(\lambda t)$ and $u_\lambda=\bar a_\lambda/|a_\lambda|$ ($u_\lambda=1$ if $a_\lambda=0$). In this proof $C$ denotes constants that depend only on $K$ and $\eta$. By Lemma~\ref{lem:local} the assumption \eqref{eq:Psi} holds for $\Lambda_0\subset\Lambda$ with $C_0\le C$. Let $F$ be the function of Proposition~\ref{prop:dual}. Every $\Gamma_i$ is a set of consecutive elements of $\Lambda$ that contains no element of $\Lambda_0$ and no integer. So
 \begin{align*}
 \frac12\sum_{\lambda\in\Lambda_0}\frac{|a_\lambda|}{r(\lambda)}&\le\re\sum_{\lambda\in\Lambda_0}a_\lambda\hat F(\lambda)=\re\int_IFf\dd-\re\sum_{i=1}^k\sum_{y\in\Gamma_i}a_y\hat F(y)\\
 &\le C\int_I|f|\dd+C\sum_{i=1}^k\Bigl(\sum_{y\in\Gamma_i}\frac{|a_y|}{r(y)}+\max_{y\in\Gamma_i}|a_y|\Bigr).
 \end{align*}
-By Proposition~\ref{prop:run} and \eqref{eq:ingham} the right-hand side is at most $C(1+K')\int_I|f|\dd$. The sum of $|a_y|/r(y)$ over all $\Gamma_i$ is at most $C_*K'\int_I|f|\dd$, again by Proposition~\ref{prop:run}. This proves the theorem.
+By Proposition~\ref{prop:run} and Lemma~\ref{lem:ingham} the right-hand side is at most $C(1+K')\int_I|f|\dd$. The sum of $|a_y|/r(y)$ over all $\Gamma_i$ is at most $C_*K'\int_I|f|\dd$, again by Proposition~\ref{prop:run}. This proves the theorem.
 \end{proof}
 
-If $K'=0$, neither Ingham's inequality \eqref{eq:ingham} nor Section~\ref{s:run} is needed.
+If $K'=0$, neither Lemma~\ref{lem:ingham} nor Section~\ref{s:run} is needed.
 
 \begin{remark}
-The proof uses two properties of the $\Gamma_i$: each of them is a set of consecutive elements of $\Lambda$ that contains no element of $\Lambda_0$ and no point of $\theta+\Z$, and the inequality of Proposition~\ref{prop:run} holds for it. Let $\|x\|$ be the distance of $x$ from $\Z$. By \cite[Theorem~H]{Iv} this inequality also holds for sets $\Gamma$ of consecutive elements of $\Lambda$ with $\|\lambda-\lambda'\|\le10^{-3}\,|\log(r(\lambda)/r(\lambda'))|$ for all $\lambda,\lambda'\in\Gamma$. If they do not meet $\theta+\Z$, such sets may be used in Theorem~\ref{thm:main2} in place of lattice runs.
+Besides being disjoint from $\Lambda_0\cup(\theta+\Z)$, the $\Gamma_i$ enter the proof only through two properties: each of them is a set of consecutive elements of $\Lambda$, and the inequality of Proposition~\ref{prop:run} holds for it. Let $\|x\|$ be the distance of $x$ from $\Z$. By \cite[Theorem~H]{Iv} this inequality also holds for sets $\Gamma$ of consecutive elements of $\Lambda$ with $\|\lambda-\lambda'\|\le10^{-3}\,|\log(r(\lambda)/r(\lambda'))|$ for all $\lambda,\lambda'\in\Gamma$. So sets of this kind that do not meet $\theta+\Z$ may be used in Theorem~\ref{thm:main2} in place of lattice runs.
 \end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{cor:cases}]
 (a) For $K\ge1$ take $\Lambda_0=\Lambda$; the hypothesis says that there are no $K+1$ consecutive elements outside $\theta+\Z$, so \eqref{eq:span} holds with $\eta=1$. The sets for $K=0$ satisfy the hypothesis also for $K=1$.
 
-(b) A subset of a set with at most $\kappa R_0$ elements in every interval of length $R_0$ has the same property. So we may assume that $\Lambda$ is the disjoint union of such a set $\Lambda_0$ and of at most $K'$ lattice runs of $\Lambda$. Choose $\theta$ such that $\Lambda$ does not meet $\theta+\Z$. If $\kappa R_0<1$, then $\Lambda_0=\emptyset$, and \eqref{eq:span} holds trivially, for instance with $K=\eta=1$. Otherwise let $K=\floor{\kappa R_0}\ge1$ and $\eta=\min\{1,R_0-K\}>0$. Any $K+1$ elements of $\Lambda_0$ have span at least $R_0\ge K+\eta$, since they do not lie in an interval of length less than $R_0$. So Theorem~\ref{thm:main2} applies.
+(b) If two lattice runs of $\Lambda$ have a common element, their union is a lattice run. A subset of a set with at most $\kappa R_0$ elements in every interval of length $R_0$ has the same property. So we may assume that $\Lambda$ is the disjoint union of such a set $\Lambda_0$ and of at most $K'$ lattice runs. Choose $\theta$ such that $\Lambda$ does not meet $\theta+\Z$. If $\kappa R_0<1$, then $\Lambda_0=\emptyset$, and \eqref{eq:span} holds trivially, for instance with $K=\eta=1$. Otherwise let $K=\floor{\kappa R_0}\ge1$ and $\eta=\min\{1,R_0-K\}>0$. Any $K+1$ elements of $\Lambda_0$ have span at least $R_0\ge K+\eta$, since they do not lie in an interval of length less than $R_0$. So Theorem~\ref{thm:main2} applies.
 \end{proof}
 
 \section{Coefficients in a half-plane}\label{s:halfplane}
@@ -580,7 +581,7 @@ So $\sum_ng_n|E(n)|\le16\eps\sum_i\frac5iB_i=80\eps W$. For $\eps=\frac1{40\pi^2
 \section{Counterexamples and the open case}\label{s:open}
 
 \begin{proof}[Proof of Corollary~\ref{cor:counter}]
-Let $\rho_0$ be smaller than the constant $c(K,K',\eta)$ of Theorem~\ref{thm:main2}. If (a) failed for some $\theta$ and some lattice runs, the remaining set would satisfy \eqref{eq:span}, and Theorem~\ref{thm:main2} would contradict \eqref{eq:small}, as $a\ne0$. If the arguments of the nonzero $a_j$ lie in an arc of length $2\alpha<\pi$ with midpoint $\arg\omega$, then $\re(\bar\omega a_j)\ge|a_j|\cos\alpha$, and Theorem~\ref{thm:main3} gives $\rho\ge c_2\cos\alpha$.
+Let $\rho_0<c(K,\eta)/(1+K')$ with the constant of Theorem~\ref{thm:main2}. If (a) failed for some $\theta$ and some lattice runs, which we may assume to be disjoint, then the remaining set would satisfy \eqref{eq:span}, and Theorem~\ref{thm:main2} would contradict \eqref{eq:small}, as $a\ne0$. If the arguments of the nonzero $a_j$ lie in an arc of length $2\alpha<\pi$ with midpoint $\arg\omega$, then $\re(\bar\omega a_j)\ge|a_j|\cos\alpha$, and Theorem~\ref{thm:main3} gives $\rho\ge c_2\cos\alpha$.
 \end{proof}
 
 \begin{remark}\label{rem:real}
@@ -597,7 +598,7 @@ Is there $c>0$ such that \eqref{eq:mps} holds with this $c$ for all $n$, $\Lambd
 
 The sets $\Lambda_n$ are $1$-separated. Every coset of $\Z$ is avoided by unboundedly many long lattice runs of $\Lambda_n$, so Theorem~\ref{thm:main2} gives no uniform constant. Proposition~\ref{prop:run} gives the constant $c/n$, where $n$ is about $\log_2N$. For coefficients in a half-plane the answer is positive by Theorem~\ref{thm:main3}.
 
-The method of Section~\ref{s:dual} cannot work for these sets. If the assumptions of that section were satisfied for $\Lambda_0=\Lambda=\Lambda_n$, or for translates of these sets, with $K_1,K_2,K_3$ independent of $n$, then Remark~\ref{rem:L2} would give a lower $L^2$ bound on $I$ that is uniform in $n$. There is no such bound. To see this, consider sums over the $i$-th and the $(i+1)$-st block only. If $\lambda$ and $\mu$ have the distances $x$ and $y$ from the ends of these blocks at the common junction, then $\lambda-\mu=x+y+g$ with $g\in\{\frac32,\frac52\}$ and $\int_Ie((\lambda-\mu)t)\dd=\pm\frac{(-1)^{x+y}}{\pi(x+y+g)}$. So the Gram matrix of these exponentials has the form $\bigl(\begin{smallmatrix}1&T\\T^*&1\end{smallmatrix}\bigr)$, and up to signs $T$ is a finite section of the Hilbert matrix $\frac1\pi(\frac1{x+y+g})_{x,y\ge0}$, whose norm is $1$. Hence the smallest eigenvalue tends to $0$ as $i\to\infty$. This is the mechanism of Ingham's example \cite{In1}. A jump by $\frac12$ is critical for $L^2$ methods, and it is not clear whether it is critical for the $L^1$ inequality.
+The method of Section~\ref{s:dual} cannot work for these sets. If there were functions as in \eqref{eq:Psi} for $\Lambda_0=\Lambda=\Lambda_n$, or for translates of these sets, with $C_0$ independent of $n$, then Remark~\ref{rem:L2} would give a lower $L^2$ bound on $I$ that is uniform in $n$. There is no such bound. To see this, consider sums over the $i$-th and the $(i+1)$-st block only. If $\lambda$ and $\mu$ have the distances $x$ and $y$ from the ends of these blocks at the common junction, then $\lambda-\mu=x+y+g$ with $g\in\{\frac32,\frac52\}$ and $\int_Ie((\lambda-\mu)t)\dd=\pm\frac{(-1)^{x+y}}{\pi(x+y+g)}$. So the Gram matrix of these exponentials has the form $\bigl(\begin{smallmatrix}1&T\\T^*&1\end{smallmatrix}\bigr)$, and up to signs $T$ is a finite section of the Hilbert matrix $\frac1\pi(\frac1{x+y+g})_{x,y\ge0}$, whose norm is $1$. Hence the smallest eigenvalue tends to $0$ as $i\to\infty$. This is the mechanism of Ingham's example \cite{In1}. A jump by $\frac12$ is critical for $L^2$ methods, and it is not clear whether it is critical for the $L^1$ inequality.
 
 \begin{remark}[a plan; nothing in this remark is proved]\label{rem:plan}
 We describe an approach that might give a weaker result for the sets $\Lambda_n$. Let $S=\{\frac12,\frac32,\dots,\ell-\frac12\}$ be a run between two long runs of integers. The free integers near $S$ are $0,1,\dots,\ell$, and there is exactly one system of functions $\Psi_\lambda$, $\lambda\in S$, with frequencies $0,-1,\dots,-\ell$ that is biorthogonal to the exponentials with frequencies in $S$ and vanishes at $\pm\frac12$. Numerically, the norm of the map $b\mapsto\sum_\lambda b_\lambda\Psi_\lambda$ from $\ell^2$ to $L^2(I)$ grows like $\log\ell$: it is $1.37$, $1.59$, $1.84$ and $2.10$ for $\ell=8$, $32$, $128$ and $512$. Suppose now that all integers at distance at most $\delta\ell$ from $S$ are removed from $\Lambda$, so that more lattice points are free. Then, numerically, the smallest possible norm of such a system stays bounded as $\ell\to\infty$, and it grows like $\log\frac1\delta$ as $\delta\to0$: for $\ell=2048$ it is $1.20$, $1.39$, $1.62$ and $1.85$ for $\delta=2^{-2}$, $2^{-4}$, $2^{-6}$ and $2^{-8}$. These numbers are evidence only; they were computed with the scripts \texttt{free\_points.py} and \texttt{cleared\_zones.py} that accompany this paper.

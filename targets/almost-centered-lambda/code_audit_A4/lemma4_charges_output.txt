@@ -1,0 +1,6 @@
+disc check: avg of -log|y-0.30| = 0.453711, exact 0.455000
+disc check: avg of -log|y-0.97| = 0.029548, exact 0.029550
+disc check: avg of -log|y-1.03| = -0.029559, exact -0.029559
+disc check: avg of -log|y-2.00| = -0.693147, exact -0.693147
+x^4+y^4<=1  v~(1, 0)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 4.56 / 0.78 (374 charges);  lam=0.0500: 4.81 / 4.31 (382 charges);  lam=0.0250: 5.02 / 5.73 (382 charges);  lam=0.0125: 5.16 / 1.89 (383 charges)
+x^4+y^4<=1  v~(1, 1)  S^2/lam^2 harmonic / superharmonic:  lam=0.1000: 6.05 / 0.10 (364 charges);  lam=0.0500: 6.41 / 3.70 (382 charges);  lam=0.0250: 6.69 / 3.61 (382 charges);  lam=0.0125: 6.86 / 3.15 (383 charges)

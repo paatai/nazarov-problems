@@ -1,0 +1,3 @@
+n=7 k=4: marked graphs 1893, flat patterns 18484, nodes 1560219, angle-feasible labellings 84735, of these side-feasible 1, different systems 1, angle spaces 309
+     1  A [1 0 0 0 | 1][0 1 0 0 | 1][0 0 1 0 | 2][0 0 0 1 | 2]  S [1 0 0 -1 | 0][0 1 0 -2 | 0][0 0 1 -1 | 0]
+      e.g. bcdef|afgc|abghd|achie|adijf|aejgb|bfjc|cjid|dhje|eihgf| flats: d(dhi) e(die) f(fjg) j(hji) labels: d:1234@acd,chd,die,ade e:2341@ade,eij,ejf,aef f:4321@aef,ejf,bfg,afb g:3412@bfg,fjg,cgjh,bgc j:3214@eij,cgjh,fjg,ejf h:1234@cgjh,hji,dhi,chd i:2341@dhi,hji,eij,die

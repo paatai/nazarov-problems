@@ -2,15 +2,15 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/nodal-upper-tail-every-dimension
 
-Status: draft 1, before the paper audits. It waits for the target checks (hostile audit A has verdicts, blind reconstruction A is running). Tuesday 22 December 2026, 05:10 PT.
+Status: draft 1, before the paper audits. It waits for the target checks (hostile audit A has verdicts, blind reconstruction A is running). Tuesday 22 December 2026, 05:14 PT.
 
 - **Title:** "The upper tail of the number of nodal components of analytic Gaussian fields in every dimension". 24 pages, `amsart`.
 - **Target:** `targets/nodal-upper-tail-high-dimension` (problem N095, catalogue P100-Q3, parts (a) and (b)).
 
 | File | md5 |
 |---|---|
-| `main.tex` | 80f29e5d3ca08eb6ec7515e98672d3ba |
-| `main.pdf` | e791497ea3829eb4da0bb31615c4bcf3 |
+| `main.tex` | c1d4c96543de82004cba2944bcaf7918 |
+| `main.pdf` | a07ee9004eb45052669bfe174b476497 |
 
 Sources: `constructor_A.md` 787f0bdc6da11fdc647491c8c8d28988; `audit_hostile_A.md` 5b8de4bd41a7f9f65f42ebca86887bc6 (version of 05:07 PT).
 
@@ -44,7 +44,7 @@ Sources: `constructor_A.md` 787f0bdc6da11fdc647491c8c8d28988; `audit_hostile_A.m
 
 ## Fixes of the hostile audit
 
-F1 (credit of McA26, with the hypothesis that excludes the level 0 of the Bargmann–Fock field), F2 (rarefaction results; Lakshmi Priya's overcrowding theorem for m = 1), F3 (which peaks are counted for (C)): included. F4 and E1, E2 concern the sheet and the report; the corresponding places of the paper are correct. The supplements S1, S2, S4 of the audit are not in the paper.
+F1 (credit of McA26, with the hypothesis that excludes the level 0 of the Bargmann–Fock field), F2 (rarefaction results; Lakshmi Priya's overcrowding theorem for m = 1), F3 (which peaks are counted for (C)): included. F4 and E1, E2 concern the sheet and the report; the corresponding places of the paper are correct. The supplements S1, S2, S4 of the audit are not in the paper. I checked all four and found them correct (`targets/nodal-upper-tail-high-dimension/constructor_A2.md`, md5 5bbc08042e1840b7170e61bd6ee8da2a, part 2); part 3 there has LaTeX text for S4 (joint tails) and the statement of S1 with the changes it needs, in case they are to be added before the paper audits.
 
 ## Points that a referee should check first
 

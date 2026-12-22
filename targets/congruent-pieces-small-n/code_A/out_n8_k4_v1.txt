@@ -1,0 +1,9 @@
+n=8 k=4: marked graphs 18040, flat patterns 421146, nodes 50890379, angle-feasible labellings 1702701, of these side-feasible 9, different systems 4, angle spaces 495
+     2  A [1 0 0 0 | 1/2][0 1 0 0 | 2][0 0 1 0 | 2][0 0 0 1 | 3/2]  S [1 0 -1 0 | 0][0 1 -1 0 | 0]
+      e.g. bcde|afgc|abhi|aije|adjf|bejg|bfkh|cgki|chkd|dkfe|gjih| flats: labels: d:1234@acid,dikj,dje,ade e:4321@ade,dje,ejf,aefb j:1432@dikj,fjkg,ejf,dje f:1234@aefb,ejf,fjkg,bfg g:4321@bfg,fjkg,gkh,bghc k:1432@fjkg,dikj,hki,gkh h:1234@bghc,gkh,hki,chi i:4321@chi,hki,dikj,acid
+     2  A [1 0 0 0 | 1][0 1 0 0 | 1][0 0 1 0 | 2][0 0 0 1 | 2]  S [1 0 0 -1/2 | 0][0 1 0 -1/2 | 0][0 0 1 -1/2 | 0]
+      e.g. bcdef|afghc|abhid|acie|adijk|akgb|bfkjh|bgjc|cjed|eihgk|ejgf| flats: j(eij) e(ejk) g(gjh) labels: d:1234@acd,cid,die,ade e:2341@ade,die,eij,aekf i:1234@chji,eij,die,cid j:1234@chji,gjh,gkj,ejk h:4321@bgh,gjh,chji,bhc g:2341@bfg,fkg,gkj,bgh f:1432@aekf,fkg,bfg,afb k:2341@ejk,gkj,fkg,aekf
+     4  A [1 0 0 0 | 1][0 1 0 0 | 1][0 0 1 0 | 2][0 0 0 1 | 2]  S [1 0 0 -3 | 0][0 1 0 -2 | 0][0 0 1 -3 | 0]
+      e.g. bcdefg|aghc|abhid|acie|adijkf|aekg|afkjb|bjic|chjed|eihgk|ejgf| flats: i(die) e(eij) e(ekf) g(fkg) j(hji) labels: d:1234@acd,cid,die,ade e:1234@ade,die,ejk,aef i:1234@chi,hji,eij,cid h:1432@bgjh,hji,chi,bhc j:1234@eij,bgjh,gkj,ejk g:4321@afg,gkj,bgjh,agb f:1432@aef,ekf,fkg,afg k:3412@ejk,gkj,fkg,ekf
+     1  A [1 0 0 0 | 1][0 1 0 0 | 2][0 0 1 0 | 2][0 0 0 1 | 1]  S [1 0 0 -2 | 0][0 1 0 -1 | 0][0 0 1 -1 | 0]
+      e.g. bcdef|afghc|abhid|acie|adij|ajgb|bfjkh|bgkc|cked|ekgf|gjih| flats: g(gkh) labels: d:1234@acd,cid,die,ade e:2341@ade,die,eikj,aejf i:1234@chki,eikj,die,cid f:1234@aejf,fjg,bfg,afb j:4321@eikj,gjk,fjg,aejf g:4321@bfg,fjg,gjk,bgh h:2341@bgh,gkh,chki,bhc k:3214@gjk,eikj,chki,gkh

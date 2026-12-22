@@ -54,6 +54,35 @@ class Sup:
         return best[1]
     def norm(s, F): return np.abs(F).max()
 
+class Frame:
+    """X = real l^2_m, x_j = rows of a random isometry R^m -> R^{2m} (a tight frame); for given b the first random f that
+    satisfies the dual condition with the constant c is taken, so that many coefficients of f are small"""
+    def __init__(s, m):
+        s.m = m; s.J = 2 * m; Q, _ = np.linalg.qr(rng.standard_normal((2 * m, m))); s.A = Q
+        s.c = 0.999 * np.linalg.norm(Q, axis=1).min()
+    def coef(s, F): return s.A @ F
+    def dual(s, b):
+        while True:
+            g = s.A.T @ (rng.choice([-1.0, 1.0], s.J) * b) + 0.3 * rng.standard_normal(s.m) / math.sqrt(s.m)
+            f = g / np.linalg.norm(g)
+            if b @ np.abs(s.A @ f) >= s.c: return f
+    def norm(s, F): return np.linalg.norm(F)
+
+def theorem2(sp, a, z, ss):
+    """first bound of Theorem 2 with the constants of the paper: |F| <= 9 c^-3 s^-1/2, bad mass <= s"""
+    c0 = (8 / 9) ** (1 / 3) * sp.c; R = 4 / c0 ** 2; mu = 2 * R; out = []
+    for s in ss:
+        F = np.zeros(sp.m); k = 0
+        while True:
+            u = z + sp.coef(F); bad = np.abs(u) < a; w = (a[bad] ** 2).sum()
+            if w <= s: break
+            b = np.where(bad, a, 0) / math.sqrt(w); h = R * c0 * math.sqrt(w) * sp.dual(b)
+            D = lambda G: (np.maximum(R * a - np.abs(z + sp.coef(G)), 0) ** 2).sum()
+            d0, dp, dm = D(F), D(F + h), D(F - h); assert min(dp, dm) <= d0 - mu * w + 1e-9
+            F = F + h if dp <= dm else F - h; k += 1
+        out.append(f"s={s:g}: |F|={np.linalg.norm(F):.2f} <= {9 * sp.c ** -3 * s ** -0.5:.0f}, steps {k}")
+    print("2b. Theorem 2, first bound (random frame): " + "; ".join(out))
+
 def iteration(sp, a, z, gamma, name):
     c = sp.c; g0 = 2 + 4 * math.log2(1 / c); assert gamma > g0
     # a choice with (2.2) and (2.6)
@@ -63,7 +92,7 @@ def iteration(sp, a, z, gamma, name):
         if 2 * math.log(R) / math.log(th) <= gamma: ok = (c0, R, th)
     c0, R, th = ok; mu = R * (R * c0 ** 2 - 2); C1 = R * R * c0 / mu; C2 = C1 * R / (R - 1)
     C3 = 2 / (2 - th) * (1 + math.log(1 + 2 * C2)); kappa = 0.5 * (2 * C3) ** (-gamma / 2)
-    F = np.zeros(sp.m if hasattr(sp, 'm') else sp.n, complex); steps = 0; worst_mass = worst_cost = 0.0
+    F = np.zeros(sp.m if hasattr(sp, 'm') else sp.n, float if isinstance(sp, Frame) else complex); steps = 0; worst_mass = worst_cost = 0.0
     u = lambda F: z + sp.coef(F)
     n = 0; total = 0.0
     while math.exp(-th ** n) > 1e-30 and n < 60:
@@ -118,6 +147,11 @@ if __name__ == '__main__':
     m = 400; a = 1 / (np.arange(1, 2 * m + 1) ** 0.55); a *= math.exp(-0.5) / np.linalg.norm(a); rng.shuffle(a)
     iteration(Doubled(m), a, np.zeros(2 * m, complex), 4.6, "l^2 with doubled coordinates, z=0")
     iteration(Doubled(m), a, 0.3 * (rng.standard_normal(2 * m) + 1j * rng.standard_normal(2 * m)) * a, 4.6, "the same, random shifts of size a_j")
+    fr = Frame(300); a = 1 / (np.arange(1, fr.J + 1) ** 0.55); a *= math.exp(-0.5) / np.linalg.norm(a); rng.shuffle(a)
+    g = 2 + 4 * math.log2(1 / fr.c) + 0.5
+    iteration(fr, a, np.zeros(fr.J), g, "real l^2_300, random tight frame of 600 functionals, z=0")
+    iteration(fr, a, 0.2 * a * rng.standard_normal(fr.J), g, "the same frame, random shifts")
+    theorem2(fr, a * math.exp(0.5), np.zeros(fr.J), (0.3, 0.1, 0.03, 0.01))
     n = 128; a = 1 / (np.arange(1, n + 1) ** 0.6); a *= math.exp(-0.5) / np.linalg.norm(a); rng.shuffle(a)
     iteration(Sup(n), a, np.zeros(n, complex), 5.2, "sup norm on Z/128 with the characters, z=0")
     theorem6(); prop7()

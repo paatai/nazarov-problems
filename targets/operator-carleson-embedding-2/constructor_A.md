@@ -358,4 +358,84 @@ Let I be an arc and |x| = 1. If |I| < 1/N_{d+2}, then μ(Q_I) = 0. Otherwise let
 
 So ‖J_μ^*(1_{Q_I}x)‖² ≤ C|I| ≤ C(μ(Q_I)x,x), that is, A(μ) ≤ C. ∎
 
-<!-- PART 5 -->
+### 3.7 Proof of Theorem 5
+
+**Construction.** Let n ≥ 1 and let 𝒱 be the full binary tree of depth n: the root has depth 0, there are 2^k vertices of depth k, the vertices of depth n are the leaves. v ≤ v' means that v = v' or v is an ancestor of v'. Number 𝒱 by 0,1,…,2^{n+1}−2 in two ways, a(·) and b(·): both orders visit a vertex before its descendants; after a vertex, a visits first the left and then the right subtree, b first the right and then the left subtree. Hence
+
+(14) if v < v', then a(v) < a(v') and b(v) < b(v'); if v, v' are incomparable, exactly one of a(v) < a(v'), b(v) < b(v') holds.
+
+Let q ≥ 2^{40n+40} be an integer and let 𝒟_i be the partition of 𝕋 into q^i equal arcs. For v ∈ 𝒱 of depth ≥ 1 a *v-cell* is a rectangle X×Y with X ∈ 𝒟_{a(v)+1}, Y ∈ 𝒟_{b(v)+1}. The v-cells form a partition of 𝕋²; for v < v' the partition into v'-cells is finer. For the root let 𝕋² be the only cell. Let ε_v(Q), depth(v) ≥ 1, Q a v-cell, be independent with P(ε = 0) = P(ε = 1) = ½. For a leaf u let
+
+E^u = {p ∈ 𝕋² : ε_v(Q) = 1 for all v ≤ u of depth ≥ 1, Q the v-cell that contains p}.
+
+Let θ = 1/(1000n), h_u = q^{−a(u)−3/2}, h_u' = q^{−b(u)−3/2}, and let I_u be the set of all p = (x,y) such that for every v ≤ u of depth ≥ 1 and the v-cell X×Y ∋ p the normalized distances of x from the endpoints of X and of y from the endpoints of Y are at least θ|X|, θ|Y|. For f ∈ L²(𝕋²) let 𝒫_uf(x,y) = f((1−h_u)x,(1−h_u')y) (harmonic extension in both variables); 𝒫_u is a self-adjoint contraction of L²(𝕋²). Let ν be the sum over the leaves u of the images of the measures 1_{E^u∩I_u}dm₂ under (x,y) ↦ ((1−h_u)x,(1−h_u')y), so
+
+∫|f|²dν = Σ_u∫_{E^u∩I_u}|𝒫_uf|²dm₂.
+
+ν lives on {|z|,|w| ≤ 1−q^{−2^{n+1}}}.
+
+**Lemma 8 (a fixed function).** Let f ∈ L²(𝕋²), ‖f‖ ≤ 1. Then P(∫|f|²dν > 4) ≤ n·exp(−q^{1/16}/(4n²)).
+
+*Step 1 (influential cells).* Let δ = q^{−1/16}. For a leaf u, v ≤ u and a v-cell Q let A_u(Q) = ∫_{Q∩I_u}|𝒫_uf|²dm₂, and let m(v,Q) = max_{u≥v}A_u(Q). Call (v,Q), depth(v) ≥ 1, influential if m(v,Q) > δ; let 𝒜 be the set of these pairs. If v < v' and Q' ⊂ Q, then m(v',Q') ≤ m(v,Q). So for a leaf u and a u-cell R the influential pairs among (v,Q_v(R)), v ≤ u (Q_v(R) is the v-cell that contains R), form an initial segment of the path; let i(u,R) be their number. Since Σ_QA_u(Q) ≤ ‖𝒫_uf‖² ≤ 1, for each v at most 2^n/δ cells are influential, and #𝒜 ≤ 2^{2n+1}/δ. Let ε_v*(Q) = 1 for influential pairs and ε_v*(Q) = ε_v(Q) for the others, and
+
+Y* = Σ_uΣ_{R u-cell}A_u(R)Π_{v≤u, depth(v)≥1}ε_v*(Q_v(R)) ≥ ∫|f|²dν.
+
+*Step 2 (EY* ≤ 3).* We have EY* = Σ_{u,R}A_u(R)2^{−n+i(u,R)}. The terms with i(u,R) = 0 give at most 2^{−n}Σ_u‖𝒫_uf‖² ≤ 1. For α = (v,Q) ∈ 𝒜 and a leaf u ≥ v let S_{α,u} be the intersection of I_u with the union of the u-cells R ⊂ Q for which i(u,R) = depth(v), and φ_{α,u} = 1_{S_{α,u}}𝒫_uf. There are 2^{n−depth(v)} leaves u ≥ v, so the terms with i(u,R) = depth(v), Q_v(R) = Q give
+
+Σ_{u≥v}2^{−n+depth(v)}‖φ_{α,u}‖² ≤ ‖φ_α‖², φ_α = φ_{α,u(α)}, S_α = S_{α,u(α)},
+
+where u(α) is a leaf for which ‖φ_{α,u}‖ is maximal. So EY* ≤ 1+X, X = Σ_{α∈𝒜}‖φ_α‖². Let ψ_α = 𝒫_{u(α)}φ_α. Then ‖φ_α‖² = (𝒫_{u(α)}f,φ_α) = (f,ψ_α), hence
+
+X = (f,Σ_αψ_α) ≤ ‖Σ_αψ_α‖ and X² ≤ Σ_α‖ψ_α‖²+Σ_{α≠β}|(ψ_α,ψ_β)| ≤ X+Σ_{α≠β}|(ψ_α,ψ_β)|.
+
+*Claim.* |(ψ_α,ψ_β)| ≤ 2q^{−1/4} for α ≠ β in 𝒜.
+
+The claim gives X² ≤ X+(2^{2n+1}q^{1/16})²·2q^{−1/4} = X+2^{4n+3}q^{−1/8} ≤ X+1, so X < 2 and EY* ≤ 3.
+
+*Step 3 (proof of the claim).* Let η = 8000nq^{−1/2}.
+
+(a) Let v ≤ u, depth(v) ≥ 1, u a leaf, let W be a union of v-cells and let φ ∈ L²(𝕋²) vanish outside I_u∖W. Then ‖1_W𝒫_uφ‖ ≤ η‖φ‖. Indeed, let p' = (x',y') ∈ I_u∖W lie in the v-cell X×Y and let p = (x,y) ∈ W. Then p ∉ X×Y, so |x−x'| ≥ θ|X| or |y−y'| ≥ θ|Y| (normalized distances). By (T5) and Schur's test the norm is at most 4h_u/(θ|X|)+4h_u'/(θ|Y|) ≤ 8q^{−1/2}/θ = η, because h_u ≤ q^{−1/2}|X| and h_u' ≤ q^{−1/2}|Y|. In particular ‖1_{𝕋²∖Q}ψ_α‖ ≤ η for α = (v,Q) (note ‖φ_α‖ ≤ 1).
+
+(b) Let u be a leaf, v' a vertex incomparable with u, Q' = X'×Y' a v'-cell. Then ‖1_{Q'}𝒫_uφ‖ ≤ 2^{1/2}q^{−1/4}‖φ‖ for all φ ∈ L²(𝕋²). By (14) and symmetry let a(u) < a(v'). For fixed y the function 𝒫_uφ(·,y) is the convolution of a Poisson kernel P with 1−|z| = h_u and a function φ^y with ∫‖φ^y‖²dm(y) ≤ ‖φ‖². By (T5), |𝒫_uφ(x,y)|² ≤ (2/h_u)‖φ^y‖², so ‖1_{Q'}𝒫_uφ‖² ≤ (2|X'|/h_u)‖φ‖², and |X'|/h_u = q^{a(u)−a(v')+1/2} ≤ q^{−1/2}.
+
+Now let α = (v,Q), β = (v',Q'), u = u(α).
+
+- Q∩Q' = ∅. Then |(ψ_α,ψ_β)| ≤ ‖1_{𝕋²∖Q}ψ_α‖+‖1_{𝕋²∖Q'}ψ_β‖ ≤ 2η by (a).
+- Q∩Q' ≠ ∅ and v' is incomparable with u. By (b) and (a), |(ψ_α,ψ_β)| ≤ ‖1_{Q'}ψ_α‖+‖1_{𝕋²∖Q'}ψ_β‖ ≤ 2^{1/2}q^{−1/4}+η. This covers the case that v and v' are incomparable: if v' ≤ u, then v and v' are both ≤ u and hence comparable.
+- Q∩Q' ≠ ∅ and v, v' are comparable. Then v ≠ v'; by symmetry let v < v', so Q' ⊂ Q. If v' is incomparable with u, see the previous case. Otherwise v' ≤ u. Let v⁺ ≤ v' be the child of v and Q⁺ the v⁺-cell with Q' ⊂ Q⁺ ⊂ Q. Since m(v⁺,Q⁺) ≥ m(v',Q') > δ, the pair (v⁺,Q⁺) is influential, and v⁺ ≤ u. So i(u,R) > depth(v) for every u-cell R ⊂ Q⁺, that is, S_α∩Q⁺ = ∅. By (a) with W = Q⁺, ‖1_{Q'}ψ_α‖ ≤ ‖1_{Q⁺}ψ_α‖ ≤ η, and |(ψ_α,ψ_β)| ≤ 2η.
+
+Since q^{1/4} ≥ 2^{10n+10} ≥ 28000n, all bounds are at most 2q^{−1/4}.
+
+*Step 4 (upper tail).* Let ℱ_k be generated by the ε_v(Q) with depth(v) ≤ k and Y_k = E(Y*|ℱ_k); Y_0 ≤ 3, Y_n = Y*. For v of depth k and a v-cell Q let s_v(Q) = Π_{w≤v, depth(w)≥1}ε_w*(Q_w(Q)) and W_v(Q) = Σ_{u≥v}Σ_{R⊂Q}A_u(R)Π_{v<w≤u}Eε_w*(Q_w(R)). Then Y_k = Σ_{depth(v)=k}Σ_Qs_v(Q)W_v(Q), and
+
+Y_{k+1}−Y_k = Σ s_v(Q)(ε_{v'}(Q')−½)W_{v'}(Q'),
+
+the sum over all v' of depth k+1 and all v'-cells Q' for which (v',Q') is not influential (v is the parent of v', Q ⊃ Q' the v-cell). For such a pair no (w,Q'') with w ≥ v', Q'' ⊂ Q' is influential, so W_{v'}(Q') = 2^{−(n−k−1)}Σ_{u≥v'}A_u(Q') ≤ m(v',Q') ≤ δ. Hence Σ(s_vW_{v'})² ≤ δΣs_vW_{v'} ≤ 2δY_k. Given ℱ_k, the variables ε_{v'}(Q') are independent; by (T4), on the event Y_k ≤ 4,
+
+P(Y_{k+1}−Y_k ≥ 1/n | ℱ_k) ≤ exp(−2n^{−2}/(2δY_k)) ≤ exp(−1/(4n²δ)).
+
+So with probability at least 1−n·exp(−q^{1/16}/(4n²)) we have Y_k ≤ 3+k/n for all k ≤ n, and ∫|f|²dν ≤ Y_n ≤ 4. ∎
+
+**Lemma 9 (mass and support).** Let G = ∪_uE^u. With probability at least 0.4: ½ ≤ ν(𝔻²) ≤ 2 and |G| ≤ 8/(n+4). In this case ∫|1_G|²dν ≥ 1/8 (1_G extended harmonically).
+
+*Proof.* Mass: ν(𝔻²) = Σ_u|E^u∩I_u| has expectation 2^{−n}Σ_u|I_u| ∈ [1−4nθ,1] ⊂ [0.99,1]. Consider the martingale Z_k = E(ν(𝔻²)|ℱ_k). As in Step 4 (with 1 in the place of f, and all pairs treated as not influential) its increments are sums of independent centred variables c(ε−½) with coefficients c ≤ |Q'| ≤ q^{−4} and with sum of coefficients at most 2^n. By (T4), P(|Z_{k+1}−Z_k| ≥ 1/(4n) | ℱ_k) ≤ 2exp(−q⁴2^{−n}/(8n²)), and the sum over k is less than 0.01.
+
+Support: for a fixed point p the variables ε_v(Q), Q ∋ p the v-cell, depth(v) ≥ 1, are independent, and p ∈ G iff they are all equal to 1 on some path from the root to a leaf. Let η_i be the probability that below a vertex at distance i from the leaves there is a path to a leaf with all variables equal to 1. Then η_0 = 1, η_{i+1} = 1−(1−η_i/2)² = η_i−η_i²/4, so 1/η_{i+1} ≥ 1/η_i+1/4 and η_n ≤ 4/(n+4). So E|G| ≤ 4/(n+4), and |G| ≤ 8/(n+4) with probability at least ½.
+
+Last statement: let p ∈ E^u∩I_u and let R = X×Y be the u-cell of p. Then R ⊂ E^u ⊂ G and, by (T5), 𝒫_u1_G(p) ≥ 𝒫_u1_R(p) ≥ (1−4h_u/(θ|X|))(1−4h_u'/(θ|Y|)) = (1−4000nq^{−1/2})² ≥ ½. So ∫|1_G|²dν ≥ ¼ν(𝔻²) ≥ 1/8. ∎
+
+**Symmetrization.** Let ν_s be the sum of ν and of its image under (z,w) ↦ (z,w̄). Decompose g = 1_G = g₁+g₂+g₃+g₄ according to the signs of the frequencies (s,t): s,t ≥ 0; s,t < 0; s ≥ 0 > t; s < 0 ≤ t. The functions g₁(z,w), \overline{g₂(z,w)}, g₃(z,w̄), \overline{g₄(z,w̄)} belong to H²(𝔻²), so ∫|g_i|²dν ≤ C₂(ν_s)‖g_i‖² for each i, and on the event of Lemma 9
+
+1/8 ≤ ∫|g|²dν ≤ 4Σ_i∫|g_i|²dν ≤ 4C₂(ν_s)|G|, so C₂(ν_s) ≥ (n+4)/256.
+
+(This use of the reflection is due to Chalmoukis and Dayan.)
+
+**Conclusion.** Let ε ∈ (0,1), n = ⌊(ε/4)log₂D⌋, q = ⌊exp(D^{1−ε/2})⌋. For D ≥ D₀(ε) we have n ≥ 1, q ≥ 2^{40n+40}, 2^{n+1}log q ≤ 2D^{1−ε/4} ≤ D, and exp(D^{1−ε})+log(200n) ≤ q^{1/16}/(4n²). Choose f₁,…,f_s ∈ T, s ≤ exp(exp(D^{1−ε})), such that every f ∈ T has distance at most 2 from one of them. By Lemma 8 for the 2s functions f_i(z,w), f_i(z,w̄) the probability that ∫|f_i|²dν_s > 8 for some i is at most 2sn·exp(−q^{1/16}/(4n²)) ≤ 0.01. So there is an outcome for which this does not happen and the event of Lemma 9 holds. For f ∈ T, ∫|f|²dν_s ≤ 2∫|f_i|²dν_s+2·4·ν_s(𝔻²) ≤ 48. The measure ν_s/48 has the properties stated in Theorem 5, with C₂ ≥ (n+4)/(48·256) ≥ c_εlog D. For D < D₀(ε) take the unit mass at 0: ∫|f|²dν = |f(0)|² ≤ ‖f‖², C₂ = 1. ∎
+
+**Corollary 5A.** Apply Theorem 5 to T = {|U|^{−1/2}1_U : U ∈ 𝒰}. If (z,w) ∈ Q_I×Q_J, I×J ⊂ U, then ∫_IP_zdm ≥ c and ∫_JP_wdm ≥ c, because P_z(ζ) ≥ h/(h+2πt)² with h = 1−|z| ≤ |I|, z/|z| ∈ I and t the normalized distance of ζ from z/|z|. So the extension of 1_U is at least c² on S(U), and ν(S(U)) ≤ c^{−4}|U|∫||U|^{−1/2}1_U|²dν ≤ c^{−4}|U|. Multiply ν by c⁴. ∎
+
+*Size.* As in Section 3.5 the whole unit ball of H²(𝔻²) can be covered by exp(exp(CD)) balls of radius 1 in the metric of Theorem 5 (polynomials of degree at most CDe^D in each variable). So here too the double exponent is sharp up to ε.
+
+*Reflections in the bidisc.* By Theorem 1.1 of Limani, Perfekt and Rydhe (arXiv:2612.24626, unrefereed announcement) there is ν with C₂(ν) < ∞ for which the functions g₁+g₂+g₃+g₄ above are not embedded. By the decomposition above the image of ν under (z,w) ↦ (z,w̄) then has C₂ = ∞. So, conditional on their theorem, no condition on ν that is invariant under this reflection (for instance a condition on the numbers ν(S(U)) and |U| for a symmetric family of sets U) characterizes the Carleson measures of H²(𝔻²). This is the analogue of Theorem 3.
+
+<!-- PART 6 -->

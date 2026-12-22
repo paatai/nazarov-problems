@@ -72,9 +72,9 @@ Nazarov's form of Tur\'an's lemma \cite[Theorem~1.5]{Na93} states that
 \end{equation}
 with an absolute constant $A$; $A=316$ is admissible. With $F=I\setminus E$ this gives \eqref{eq:Q} with $B(x)=\log\frac A{1-x}$, which does not tend to $0$. Limits of sums in $\cE_n$ with frequencies tending to $0$ are polynomials, and Chebyshev polynomials show that every admissible $B$ satisfies $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}\ge2\sqrt x$; see \cite[Theorem~B]{Iv1}.
 
-If $E$ is an interval, then the question has a positive answer with $B(x)$ of order $\sqrt x$. This is contained in an extrapolation theorem of Hal\'asz from 1983 \cite[Theorem~1]{Hal}, which we recall in Theorem~\ref{thm:halasz}. For real frequencies, Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent, and an unrefereed preprint of Zhang \cite{Zh} contains another proof. For sums $f(t)=a_0+\sum_{j=1}^na_je^{\lambda_jt}$ with real $a_j$ and real exponents $\lambda_j$, Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} proved the two-sided inequality $|f(0)|\le e^{cn|X|}\nrm f{[-1,1]\setminus X}$ for all measurable $X\subset[-1,1]$ with $|X|\le\frac12$, with an absolute constant $c$; their proof uses that the exponents are real. On the unit circle, Nazarov's complete version of Tur\'an's lemma \cite{Na00} states, for trigonometric polynomials with $n$ terms and $L^q$ norms with $q\le2$, a bound whose exponent is linear in the measure of the exceptional set.
+If $E$ is an interval, then the question has a positive answer with $B(x)$ of order $\sqrt x$. This is contained in an extrapolation theorem of Hal\'asz from 1983 \cite[Theorem~1]{Hal}, which we recall in Theorem~\ref{thm:halasz}. For real frequencies, Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent, and an unrefereed preprint of Zhang \cite{Zh} contains another proof. For sums $f(t)=a_0+\sum_{j=1}^na_je^{\lambda_jt}$ with real $a_j$ and real exponents $\lambda_j$, Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} proved the two-sided inequality $|f(0)|\le e^{cn|X|}\nrm f{[-1,1]\setminus X}$ for all measurable $X\subset[-1,1]$ with $|X|\le\frac12$, with an absolute constant $c$; their proof uses that the exponents are real. On the unit circle, Nazarov's complete version of Tur\'an's lemma \cite{Na00} states, for trigonometric polynomials with $n$ terms and $L^q$ norms with $q\le2$, a bound whose exponent is linear in the measure of the exceptional set. Friedland and Yomdin \cite{FY} replaced the measure of $F$ in \eqref{eq:TN} by a larger quantity, which can be positive for finite sets; the constant $A$ remains in the base. For further literature see \cite[Section~1.6]{Iv1}.
 
-For arbitrary real frequencies, \cite{Iv1} shows among other things that Problem~Q holds on the class of pairs with $\Lambda(P)|E|\le\varphi(n)$ for every fixed $\varphi(n)=o(n)$ (\cite[Corollary~3.2]{Iv1}, a consequence of \cite[Theorem~A]{Iv1}), on classes of sums whose frequencies form a bounded number of polynomial-like clusters or a progression of clusters of size $o(n)$, and on the class of pairs for which $E$ is a union of at most $m$ intervals, with $m$ fixed and $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ (\cite[Proposition~10.3]{Iv1}). For exceptional sets in the middle of $I$, a linear rate is known \cite{Iv2}; see Remark~\ref{rem:middle}.
+For arbitrary real frequencies, \cite{Iv1} shows among other things that Problem~Q holds on the class of pairs with $\Lambda(P)|E|\le\varphi(n)$ for every fixed $\varphi(n)=o(n)$ (\cite[Corollary~3.2]{Iv1}, a consequence of \cite[Theorem~A]{Iv1}), on classes of sums whose frequencies form a bounded number of polynomial-like clusters or a dense progression of clusters of size $o(n)$, and on the class of pairs for which $E$ is a union of at most $m$ intervals, with $m$ fixed and $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ (\cite[Proposition~10.3]{Iv1}). For exceptional sets in the middle of $I$, a linear rate is known \cite{Iv2}; see Remark~\ref{rem:middle}.
 
 \subsection{Results}\label{sec:results}
 The first result removes the ends of the interval from the question. For $\delta>0$ and $E\subset\R$ let
@@ -118,7 +118,7 @@ Consequently, let $\mathcal K$ be a class of pairs $(P,E)$ for which one can cho
 Then Problem~Q holds on $\mathcal K$, with $B(x)=C\omega(x)$ and $\eps_n=C\log(n+1)$ for an absolute constant $C$.
 \end{corollary}
 
-For example, let $K\subset I$ be a compact set of measure zero, and let $\psi\colon(0,1]\to(0,\frac14]$ be non-decreasing with $\psi(x)\to0$ as $x\to0$. Then Problem~Q holds on the class of all pairs $(P,E)$ such that $E\subset K_{\delta}$ and $|E|\le\delta^{3/2}$ for some $\delta\le\psi(|E|)$.
+For example, let $G\subset I$ be a compact set of measure zero, and let $\psi\colon(0,1]\to(0,\frac14]$ be non-decreasing with $\psi(x)\to0$ as $x\to0$. Then Problem~Q holds on the class of all pairs $(P,E)$ such that $E\subset G_{\delta}$ and $|E|\le\delta^{3/2}$ for some $\delta\le\psi(|E|)$. There is no condition on the number of components of $E$.
 
 \begin{corollary}\label{cor:intervals}
 There are absolute constants $c>0$ and $C$ such that, for all $n,m\ge1$, $P\in\cE_n$ and all sets $E\subset I$ that are unions of at most $m$ intervals with $m|E|\le c$,
@@ -144,19 +144,21 @@ There are absolute constants $c>0$ and $C$ such that for every $\varphi\colon\ma
 \[
 \nrm PI\le e^{C|E|^{1/6}n+\eps_n}\nrm P{I\setminus E}
 \]
-for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $0<|E|\le c$ and $\Lambda(P)|E|^2\le\varphi(n)$.
+for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $0<|E|\le c$ and $\Lambda(P)|E|^2\le\varphi(n)$. So Problem~Q holds on the class of pairs with $\Lambda(P)|E|^2\le\varphi(n)$.
 \end{corollary}
 
-In \cite[Corollary~3.2]{Iv1} the condition is $\Lambda(P)|E|\le\varphi(n)$. Finally, Theorems~\ref{thm:nbhd} and~\ref{thm:spread} restrict the exceptional sets in a family of counterexamples.
+In \cite[Corollary~3.2]{Iv1} the condition is $\Lambda(P)|E|\le\varphi(n)$. We did not try to find the best exponents in \eqref{eq:intervals} and \eqref{eq:spread}.
+
+Finally, Theorems~\ref{thm:nbhd} and~\ref{thm:spread} restrict the exceptional sets in a family of counterexamples. If Problem~Q has a negative answer, then there are $c_0\in(0,1]$, numbers $n_\nu\to\infty$, sums $P_\nu\in\cE_{n_\nu}$ and measurable sets $E_\nu\subset I$ with $0<|E_\nu|\to0$ such that $\nrm{P_\nu}I>e^{c_0n_\nu}\nrm{P_\nu}{I\setminus E_\nu}$ for all $\nu$, and conversely; see \cite[Lemma~1.1]{Iv1}. We call such a sequence a \emph{family of counterexamples with rate $c_0$}. The following theorem applies to all but finitely many of its members.
 
 \begin{theorem}\label{thm:constraints}
-For every $c_0\in(0,1]$ there are $\eta\in(0,\frac18]$, $r\in(0,\frac14]$, $\kappa\in(0,1)$ and $L\ge1$, which depend only on $c_0$, with the following property. Let $n\ge2$, $P\in\cE_n$, let $E\subset I$ be measurable with $0<|E|\le\kappa$ and $n\ge\kappa^{-1}\log\frac1{|E|}$, and suppose that
+For every $c_0\in(0,1]$ there are $\eta\in(0,\frac18]$, $r\in(0,\frac14]$, $\kappa\in(0,1)$, $L\ge1$ and $n_0\ge2$, which depend only on $c_0$, with the following property. Let $n\ge n_0$, $P\in\cE_n$, let $E\subset I$ be measurable with $0<|E|\le\kappa$, and suppose that
 \begin{equation}\label{eq:counter}
 \nrm PI>e^{c_0n}\nrm P{I\setminus E}.
 \end{equation}
 Then the following holds.
 \begin{enumerate}
-\item[(a)] $\Lambda(P)|E|^2\ge\kappa n$; in particular $h:=(n-1)/\Lambda(P)<|E|^2/\kappa<1$.
+\item[(a)] $\Lambda(P)|E|^2\ge\kappa n$; in particular $h:=(n-1)/\Lambda(P)<|E|^2/\kappa\le|E|$.
 \item[(b)] For $t\in I$ let $K_t\subset I$ be the closed interval of length $h$ whose centre is the point of $[\frac h2,1-\frac h2]$ closest to $t$, and let
 \begin{equation}\label{eq:S}
 S=\{t\in I:\ |E\cap K_t|>\eta h\}.
@@ -166,14 +168,16 @@ Then $|S_\delta|>\frac r{32}$ for all $\delta\in[L|E|,r]$.
 \end{enumerate}
 \end{theorem}
 
-The set $S$ consists of the points near which $E$ has density larger than $\eta$ at the scale $h$, which is about $n/\Lambda(P)$ and, by (a), much smaller than $|E|$. Points of $S$ in different components of $S_{\eta h/4}$ have distance at least $\frac{\eta h}2$. So, by (b) and (c), in a family of counterexamples with rate $c_0$ and $|E|\to0$ the set $E$ must be dense near at least a constant times $|E|^{-1}$ points at mutual distance at least $\frac{\eta h}2$, and these points must be spread over $I$ so widely that all $\delta$-neighbourhoods of $S$ with $L|E|\le\delta\le r$ have measure bounded from below. By (a), quadratic and Cantor-type frequency sets, named in \cite[Section~1.5]{Iv1} as open cases, can occur in such a family only if $\Lambda(P)|E|^2\ge\kappa n$.
+The set $S$ consists of the points near which $E$ has density larger than $\eta$ at the scale $h$, which is about $n/\Lambda(P)$ and, by (a), much smaller than $|E|$. Points of $S$ in different components of $S_{\eta h/4}$ have distance at least $\frac{\eta h}2$. So, by (b) and (c), in a family of counterexamples with rate $c_0$ and $|E|\to0$ the set $E$ must be dense near at least a constant times $|E|^{-1}$ points at mutual distance at least $\frac{\eta h}2$, and these points must be spread over $I$ so widely that all $\delta$-neighbourhoods of $S$ with $L|E|\le\delta\le r$ have measure bounded from below. Remark~\ref{rem:localdust} adds a local statement: around a point where $|P|$ is maximal, the set $E$ itself is spread out in this way at every scale.
+
+For quadratic and Cantor-type frequency sets, which are named in \cite[Section~1.5]{Iv1} as open cases, $\Lambda(P)/n$ tends to infinity with $n$. For them Theorem~\ref{thm:spread} covers only the sets with $|E|=o((n/\Lambda(P))^{1/2})$, for example with $|E|=o(n^{-1/2})$ for the frequencies $k(k+1)/2$, $0\le k<n$. For small fixed $|E|$ the question remains open for these frequencies.
 
 As far as we know, Theorems~\ref{thm:nbhd}, \ref{thm:spread} and~\ref{thm:constraints} and Corollaries~\ref{cor:oneparam}--\ref{cor:spread} are new. Proposition~\ref{prop:central} is an elementary combination of the theorem of Hal\'asz with a change of variables, and the lattice inequality (Proposition~\ref{prop:lattice}) is from \cite{Iv2}; we include its proof.
 
 \subsection{The ideas of the proofs}\label{sec:ideas}
 \emph{The ends.} By Hal\'asz's theorem, the maximum of $|P|$ over $I$ exceeds its maximum over $[r,1-r]$ by at most the factor $30n^2e^{6\sqrt{2r}\,n}$. So we may look at a point $s\in[r,1-r]$, which is the centre of a window $[s-w,s+w]\subset I$ of radius $w\le r$.
 
-\emph{Windows.} The lattice inequality (Proposition~\ref{prop:lattice}) bounds the value of a sum $f$ at $0$ by its values at the points $\pm k/N$, $1\le k\le N$, with $N$ of order $n$. One may leave out the values at any $h$ indices $k$, at the cost of a factor $e^{Ch}$, except that the $8n-2$ largest indices have to be used. We apply it to $x\mapsto P(s+w\sigma x)$ with a random $\sigma\in[\frac34,1]$. The expected number of indices $k$ for which $s\pm w\sigma k/N$ lies in $E$ is $O(N|E|/w+1)$. The largest indices correspond to points near the ends of the window, and these points sweep the outer part of the window as $\sigma$ varies; so they avoid $E$ with probability at least $\frac34$ if the $O(wn/N)$-neighbourhood of $E$ in the outer part of the window is small. With $w\approx r$ and $N\approx nr/\delta$ this leads to Theorem~\ref{thm:nbhd}.
+\emph{Windows.} The lattice inequality (Proposition~\ref{prop:lattice}) bounds the value of a sum $f$ at $0$ by its values at the points $\pm k/N$, $1\le k\le N$, where $N\ge8n$. One may leave out the values at the indices $k$ in any set $J$, at the cost of a factor $e^{C\#J}$, except that the $8n-2$ largest indices have to be used. We apply it to $x\mapsto P(s+w\sigma x)$ with $w\in[\frac r2,r]$, a random $\sigma\in[\frac34,1]$ and $N\approx16nr/\delta$. The expected number of indices $k$ for which $s+w\sigma k/N$ or $s-w\sigma k/N$ lies in $E$ is $O(N|E|/w+1)=O(n|E|/\delta+1)$. The $8n-2$ largest indices belong to points whose distance from the ends of $[s-w\sigma,s+w\sigma]$ is at most $8nw/N\le\frac\delta2$. As $\sigma$ varies, these points sweep the outer part of the window; so they avoid $E$ with probability at least $\frac34$ if $E_\delta$ fills only a small fraction of the outer part, and an average over $w$ gives such a window. This leads to Theorem~\ref{thm:nbhd}.
 
 \emph{The spread.} At the scale $h=(n-1)/\Lambda(P)$ the sum behaves like a polynomial of degree $O(n)$, and \cite[Theorem~A]{Iv1} bounds $|P(t)|$ by $e^{O(\eta^{1/3}n)}\nrm P{I\setminus E}$ if $E$ has density at most $\eta$ in an interval of length $h$ around $t$. The remaining points form the set $S$ in \eqref{eq:S}. Its neighbourhood $S_{\eta h/4}$ is a union of $O(|E|/(\eta^2h)+1)$ intervals, so that $S_\delta$ is small for $\delta$ up to a constant times $\eta^2h/|E|$, and Theorem~\ref{thm:nbhd} applies to $S$ in place of $E$. The cost is about $|S|\Lambda(P)|E|/n\approx\Lambda(P)|E|^2/n$ per term, which leads to Theorem~\ref{thm:spread}. The same two steps give Theorem~\ref{thm:constraints}.
 
@@ -214,14 +218,16 @@ In \cite{Iv1} this is stated for $K=I$; the general case follows by an affine ch
 Let $f(t)=\sum_{j=1}^na_je^{\lambda_jt}$ with $a_j,\lambda_j\in\CC$. Then $|f(y)|^2\le\frac n\rho\int_{y-\rho}^{y+\rho}|f(t)|^2\dd t$ for all $y\in\R$ and $\rho>0$.
 \end{theorem}
 
+We recall the short proof. Let $V$ be the span of the functions $e^{\lambda_jt}$, let $d\le n$ be its dimension, and for a compact interval $K$ of positive length let $k_K(y)=\max\{|g(y)|^2:g\in V,\ \int_K|g|^2\le1\}$. Then $k_K=\sum_i|\psi_i|^2$ for every orthonormal basis $\psi_1,\dots,\psi_d$ of $V$ in $L^2(K)$, so $\int_Kk_K=d$. If $K'\subset K$, then $k_K\le k_{K'}$. Since $V$ is invariant under translations, $k_{[y-\rho,y+\rho]}(y)\le k_{[y-z,y-z+\rho]}(y)=k_{[0,\rho]}(z)$ for $0\le z\le\rho$, and integration over $z$ gives $\rho\,k_{[y-\rho,y+\rho]}(y)\le d\le n$.
+
 \subsection{A lattice inequality with holes}\label{sec:lattice}
 
 \begin{proposition}[{\cite{Iv2}}]\label{prop:lattice}
-Let $f(x)=\sum_{j=1}^nb_je^{\lambda_jx}$ with $b_j,\lambda_j\in\CC$, let $g(x)=\frac12(f(x)+f(-x))$, let $N\ge8n$ be an integer, and let $J\subset\{1,\dots,N-8n+2\}$ be a set with $h$ elements. Put $\beta=128e/\pi$. Then
+Let $f(x)=\sum_{j=1}^nb_je^{\lambda_jx}$ with $b_j,\lambda_j\in\CC$, let $g(x)=\frac12(f(x)+f(-x))$, let $N\ge8n$ be an integer, and let $J\subset\{1,\dots,N-8n+2\}$. Put $\beta=128e/\pi$, and let $\#J$ be the number of elements of $J$. Then
 \begin{equation}\label{eq:lattice}
-|f(0)|^2\le128\,\beta^{4h}\sum_{1\le k\le N,\ k\notin J}|g(k/N)|^2 .
+|f(0)|^2\le128\,\beta^{4\#J}\sum_{1\le k\le N,\ k\notin J}|g(k/N)|^2 .
 \end{equation}
-In particular, $|f(0)|\le(128N)^{1/2}\beta^{2h}\max\{|f(k/N)|,|f(-k/N)|:\ 1\le k\le N,\ k\notin J\}$.
+In particular, $|f(0)|\le(128N)^{1/2}\beta^{2\#J}\max\{|f(k/N)|,|f(-k/N)|:\ 1\le k\le N,\ k\notin J\}$.
 \end{proposition}
 
 \begin{proof}
@@ -246,17 +252,17 @@ and $\frac12\sum_{k\ge1}r_k^2\le\int H^2D^2\dd\nu\le8n\vartheta$. By \eqref{eq:r
 \begin{equation}\label{eq:CS}
 \vartheta^2|f(0)|^2\le\sum_{k\ge1}r_k^2\sum_{1\le k\le N,\ k\notin J}|g(k/N)|^2\le16n\vartheta\sum_{1\le k\le N,\ k\notin J}|g(k/N)|^2 .
 \end{equation}
-It remains to prove that $\vartheta\ge\frac n8\beta^{-4h}$.
+It remains to prove that $\vartheta\ge\frac n8\beta^{-4\#J}$.
 
-\emph{Lower bound for $\vartheta$.} We measure sets of angles $\theta$ by $\frac{\dd\theta}{2\pi}$. Let $m$ be the measure of the set where $H(\cos\theta)\ge n$. Since $3n\le\int H\dd\nu\le n(1-m)+8nm$, we have $m\ge\frac27$. If $h=0$, then $\vartheta=\int H\dd\nu\ge3n$. Let $h\ge1$. The function
+\emph{Lower bound for $\vartheta$.} We measure sets of angles $\theta$ by $\frac{\dd\theta}{2\pi}$. Let $m$ be the measure of the set where $H(\cos\theta)\ge n$. Since $3n\le\int H\dd\nu\le n(1-m)+8nm$, we have $m\ge\frac27$. If $J=\emptyset$, then $\vartheta=\int H\dd\nu\ge3n$. Let $J\ne\emptyset$. The function
 \[
 D(\cos\theta)=1-\sum_{j\in J}\tfrac12q_j\bigl(e^{ij\theta}+e^{-ij\theta}\bigr)
 \]
-is a trigonometric polynomial with at most $2h+1$ terms, and its constant coefficient is $1$. Let $F$ be the set where $|D(\cos\theta)|\le\beta^{-2h}$. If its measure $\mu(F)$ were larger than $\frac18$, then Theorem~\ref{thm:circle}, applied to the coefficients of $D(\cos\theta)$, would give
+is a trigonometric polynomial with at most $2\#J+1$ terms, and its constant coefficient is $1$. Let $F$ be the set where $|D(\cos\theta)|\le\beta^{-2\#J}$. If its measure $\mu(F)$ were larger than $\frac18$, then Theorem~\ref{thm:circle}, applied to the coefficients of $D(\cos\theta)$, would give
 \[
-1\le\Bigl(\frac{16e}{\pi\mu(F)}\Bigr)^{2h}\beta^{-2h}<\Bigl(\frac{128e}\pi\Bigr)^{2h}\beta^{-2h}=1 .
+1\le\Bigl(\frac{16e}{\pi\mu(F)}\Bigr)^{2\#J}\beta^{-2\#J}<\Bigl(\frac{128e}\pi\Bigr)^{2\#J}\beta^{-2\#J}=1 .
 \]
-So $F$ has measure at most $\frac18$, and $H(\cos\theta)\ge n$ and $|D(\cos\theta)|>\beta^{-2h}$ hold on a set of measure at least $\frac27-\frac18\ge\frac18$. Hence $\vartheta\ge\frac n8\beta^{-4h}$, and \eqref{eq:CS} gives \eqref{eq:lattice}. The last statement follows from $|g(x)|\le\max\{|f(x)|,|f(-x)|\}$.
+So $F$ has measure at most $\frac18$, and $H(\cos\theta)\ge n$ and $|D(\cos\theta)|>\beta^{-2\#J}$ hold on a set of measure at least $\frac27-\frac18\ge\frac18$. Hence $\vartheta\ge\frac n8\beta^{-4\#J}$, and \eqref{eq:CS} gives \eqref{eq:lattice}. The last statement follows from $|g(x)|\le\max\{|f(x)|,|f(-x)|\}$.
 \end{proof}
 
 The condition $J\subset\{1,\dots,N-8n+2\}$ means that the $8n-2$ largest indices must be used. We come back to it in Section~\ref{sec:outer}.
@@ -323,13 +329,13 @@ Summing over $3\le k\le N$ and exchanging sum and integral, we obtain
 \[
 \mathbf E\,\#\{k\in J_\sigma:k\ge3\}=4N\int_F\Bigl(\sum_k\frac1k\Bigr)\dd y,
 \]
-where for given $y$ the sum runs over the integers $k\ge3$ with $Ny\le k\le\frac43Ny$. If there are such $k$, then $Ny\ge\frac94$, their number is at most $\frac13Ny+1\le\frac13Ny+\frac49Ny\le Ny$, and $\frac1k\le\frac1{Ny}$ for each of them. So the inner sum is at most $1$, and $\mathbf E|J_\sigma|\le2+4N\xi$.
+where for given $y$ the sum runs over the integers $k\ge3$ with $Ny\le k\le\frac43Ny$. If there are such $k$, then $Ny\ge\frac94$, their number is at most $\frac13Ny+1\le\frac13Ny+\frac49Ny\le Ny$, and $\frac1k\le\frac1{Ny}$ for each of them. So the inner sum is at most $1$, and $\mathbf E\,\#J_\sigma\le2+4N\xi$.
 
 \emph{(ii) The outermost indices.} Suppose that $k\in J_\sigma$ for some integer $k$ with $N-8n+2<k\le N$. Then $y=\sigma k/N\in F$ and $\frac kN>1-\eps$, so $y\le\sigma<\frac y{1-\eps}\le y+2\eps$, because $\eps\le\frac12$ and $y\le1$. By the definition of $F$ one of the points $s+wy$ and $s-wy$ lies in $X$. So one of the points $s+w\sigma$ and $s-w\sigma$ lies in $X_{2\eps w}$; both lie in $A_w(s)$, since $\frac34\le\sigma\le1$. For a measurable set $Y\subset A_w(s)$, the set of $\sigma\in[\frac34,1]$ with $s+w\sigma\in Y$ or $s-w\sigma\in Y$ has measure at most $|Y|/w$. With $Y=X_{2\eps w}\cap A_w(s)$ and \eqref{eq:outer}, the event that $J_\sigma$ contains an integer $k>N-8n+2$ has probability at most $4\cdot\frac1w\cdot\frac w{16}=\frac14$.
 
-\emph{(iii) Conclusion.} By Markov's inequality, $|J_\sigma|>2(2+4N\xi)$ has probability at most $\frac12$. So there is $\sigma\in[\frac34,1]$ with $J_\sigma\subset\{1,\dots,N-8n+2\}$ and $|J_\sigma|\le4+8N\xi$. For $1\le k\le N$ with $k\notin J_\sigma$, the points $s\pm w\sigma k/N$ lie in $W\setminus X$. Proposition~\ref{prop:lattice}, applied to $f_\sigma$ and $J=J_\sigma$, gives
+\emph{(iii) Conclusion.} By Markov's inequality, $\#J_\sigma>2(2+4N\xi)$ has probability at most $\frac12$. So there is $\sigma\in[\frac34,1]$ with $J_\sigma\subset\{1,\dots,N-8n+2\}$ and $\#J_\sigma\le4+8N\xi$. For $1\le k\le N$ with $k\notin J_\sigma$, the points $s\pm w\sigma k/N$ lie in $W\setminus X$. Proposition~\ref{prop:lattice}, applied to $f_\sigma$ and $J=J_\sigma$, gives
 \[
-|P(s)|=|f_\sigma(0)|\le(128N)^{1/2}\beta^{2|J_\sigma|}\nrm P{W\setminus X}\le(128N)^{1/2}\beta^{8+16N\xi}\nrm P{W\setminus X}.\qedhere
+|P(s)|=|f_\sigma(0)|\le(128N)^{1/2}\beta^{2\#J_\sigma}\nrm P{W\setminus X}\le(128N)^{1/2}\beta^{8+16N\xi}\nrm P{W\setminus X}.\qedhere
 \]
 \end{proof}
 
@@ -367,7 +373,7 @@ Put $r=\max\{32|E_\delta|,\delta\}\le\frac14$. Then $\delta\le r$ and $|E_\delta
 For the second statement, let $x_0\in(0,1)$ be so small that $\omega(x_0)\le\frac1{12}$; then $|E_{\delta(E)}|\le\frac1{128}$ and $|E|\le\delta(E)$ for all $(P,E)\in\mathcal K$ with $0<|E|\le x_0$. Let $n\ge2$ and let $c_1$ be the constant in Lemma~\ref{lem:tiny}. If $|E|\le c_1n^{-7}$, then \eqref{eq:Q} follows from Lemma~\ref{lem:tiny}. If $|E|>c_1n^{-7}$, then $\delta(E)\ge c_1n^{-7}$, and \eqref{eq:oneparam} with $\delta=\delta(E)$ gives \eqref{eq:Q} with $B(x)=C\omega(x)$ and $\eps_n=C\log(n+1)$.
 \end{proof}
 
-In the example after Corollary~\ref{cor:oneparam}, take for $\delta(E)$ the number $\delta$ given there. Then $E_{\delta(E)}\subset K_{2\delta(E)}\subset K_{2\psi(|E|)}$ and $|E|/\delta(E)\le\delta(E)^{1/2}\le\psi(|E|)^{1/2}$, so $\omega(x)\le|K_{2\psi(x)}|^{1/2}+\psi(x)^{1/2}$. This tends to $0$ as $x\to0$, because $K$ is compact and the sets $K_{2\delta}$ decrease to $K$ as $\delta\to0$, so that $|K_{2\delta}|\to|K|=0$.
+In the example after Corollary~\ref{cor:oneparam}, take for $\delta(E)$ the number $\delta$ given there. Then $E_{\delta(E)}\subset G_{2\delta(E)}\subset G_{2\psi(|E|)}$ and $|E|/\delta(E)\le\delta(E)^{1/2}\le\psi(|E|)^{1/2}$, so $\omega(x)\le|G_{2\psi(x)}|^{1/2}+\psi(x)^{1/2}$. This tends to $0$ as $x\to0$, because $G$ is compact and the sets $G_{2\delta}$ decrease to $G$ as $\delta\to0$, so that $|G_{2\delta}|\to|G|=0$.
 
 \begin{proof}[Proof of Corollary~\ref{cor:intervals}]
 If $|E|=0$, then $\nrm PI=\nrm P{I\setminus E}$ by continuity. Let $y=m|E|>0$, let $c=2^{-12}$, and suppose that $y\le c$. Put $r=64\,y^{2/3}\le\frac14$ and $\delta=\frac r{128m}\le r$. Then $|E|\le y\le y^{2/3}=\frac r{64}$. The set $E_\delta$ is a union of at most $m$ intervals, each of which is by at most $2\delta$ longer than an interval of $E$; hence $|E_\delta|\le|E|+2m\delta\le\frac r{64}+\frac r{64}=\frac r{32}$. In \eqref{eq:nbhd} we have $6\sqrt{2r}=48\sqrt2\,y^{1/3}$, $\frac{|E|}\delta=\frac{128y}r=2y^{1/3}$ and $(\frac r\delta)^{1/2}=(128m)^{1/2}$, and \eqref{eq:intervals} follows.
