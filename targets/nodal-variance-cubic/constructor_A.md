@@ -175,3 +175,49 @@ With $L=2^{-i}L_1$ the first term is at most $CR^{3/2}\sum_{i\ge0}2^{-i}(1+i)^{1
 Together $\|N(R)-\mathbb EN(R)\|_2\le CR^{3/2}$ for all $R\ge1$, since $p_L\le C$ (for bounded $R$, $N(R)\le C$ by Lemma 4.2). As $p_L\to0$, dominated convergence shows that the first term in (iii) and the bound in (i) are $o(R^{3/2})$; so $R^{-3}\operatorname{Var}N(R)\to0$. $\square$
 
 *Remark.* For $f_n$ the same argument gives $\operatorname{Var}N(f_n)=o(n^3)$ if almost surely $g$ has no unbounded nodal component (Question 5 on the sheet of N225): then $\sup_{L\ge M}m_n^\circ(L)/L$ is small for large $M$ and $n\ge n(M)$, because the nodal length in a unit disc that belongs to components of diameter $\ge M$ converges in $L^2$ as $n\to\infty$ (local convergence of $f_n$ to $g$). Without this input one has to exclude that nodal components of $f_n$ of diameter $\approx n^{-1/2}$ correspond to unbounded components of $g$.
+
+---
+
+## 8. Match with the sheets, literature, novelty
+
+*N096* conjectures $\operatorname{Var}N(f_n)=n^{2+o(1)}$; goal (a) is an upper bound $n^{4-\sigma}$ with $\sigma$ as large as possible. Theorem A gives $\sigma=1$; before, every $\sigma<\frac23$ was known (this project), $\sigma=\frac12$ (this project, $n^{7/2}$) and $\sigma=\frac2{15}$ (Nazarov–Sodin 2009). Theorem C reduces the upper half of the conjecture to a bound for the number of components of diameter $\approx L/n$ in a disc of radius $\approx L/n$, which is a form of problem N091. *N225, Question 2* asks for the asymptotics of the variance of $N(R;F)$; for the random plane wave Theorem B improves $R^{10/3+\gamma}$ to $o(R^3)$. *N088* is not settled; Theorem A gives the upper bound $Cn^3$ there.
+
+*What was known.* F. Nazarov, M. Sodin (Amer. J. Math. 131 (2009) 1337–1357): $n^{4-2/15}$. D. Beliaev, M. McAuley, S. Muirhead (Ann. Inst. H. Poincaré Probab. Stat. 61 (2025) 713–745, Corollary 2): $R^{7/2}$ for the plane wave at all levels, by a covariance formula and absolute values of the covariance; the chaos of order $2$ is not separated there, and the bound uses $|J_0|$ and not $J_0^4$. This project: $n^{10/3+\gamma}$ and $R^{10/3+\gamma}$, by concentration of measure (problems N087, N096, N225). D. Beliaev, M. McAuley, S. Muirhead (Probab. Math. Phys. 3 (2022) 105–144): lower bound $cR^3$ at most levels $\ell\ne0$. The vanishing of the second chaos for invariant functionals: arXiv:2512.17076.
+
+*New as far as we can tell:* Theorems A, B, C; the decomposition of the count by the size of the components combined with the truncation to $CL$ modes and the bound $\min(1,CLD^{-1/2})$ for the correlation of two local functionals of range $L$. The proof does not use concentration of measure, covariance formulas for topological events, or two-point Kac–Rice formulas. *Searches:* those of `catalog/recheck/sweep2_C2.md` (21 December 2026) for N088, N096, N225, which include the works citing Nazarov–Sodin 2020 and Kurlberg–Wigman; the full texts of arXiv:2303.07823 (its bound for the plane wave is $cR^{7/2}$, called there the best known), 2601.04002, 1908.10708 and 2501.07356 were searched on 22 December 2026 and contain no better upper bound for component counts of the plane wave. In 1908.10708, Question 2.26 asks for the order of the variance at the level $0$, and Conjecture 2.22 implies that it is of lower order than $R^3$ there; Theorem B proves this.
+
+*Sharpness of the method.* At a level $\ell\neq0$ the second chaos does not vanish and has variance of exact order $n^3$; the same proof gives the upper bound $n^3$ there. At the level $0$ the loss is only in the bound $m_n(L)\le CL$ for $L\approx\sqrt n$.
+
+## 9. Steps an auditor should attack hardest
+
+1. Corollary 3.3 with $K\approx L$: two functionals of range $L$ at a distance between $L$ and $L^2$ may be fully correlated; the bound is trivial there. The integral over this region gives the main term $n^2L^4\|\psi^L\|_2^2$.
+2. Lemma 5.1: the chaoses of order $1,2,3$ vanish for $N_L=\int\psi^L_x$, not for $\psi_x^L$. The invariance of $N_L$ (a function of the diameters of the components only) is essential.
+3. Lemma 4.3(c): $\|\psi^L\|_2\le CL^{-1}$ needs the second moment of the nodal length.
+4. Corollary 4.5: truncation error for $K\ge C_2L$, uniformly in $L\le\sqrt n$; $f_{\le K}$ is again a spherical harmonic of degree $n$, so Lemma 4.2 applies to it.
+5. Lemma 7.2(c) and Lemma 7.3: cancellation in the second chaos in the plane, for each $L$ separately; the uniformity in $L\le\sqrt R$ of the error $L^2\mathsf T^2D^{-2}$.
+6. Lemma 7.1: $\sum_Lp_L^2<\infty$. Unbounded nodal components of $g$ (if any) do not matter, since $N(R)$ counts only components contained in $B_R$.
+
+## 10. Proposed text for the sheets
+
+For N096 (and, with the obvious changes, N088 and N225):
+
+```latex
+\begin{quote}
+\textbf{Theorem.} There is an absolute constant $C$ such that the number $N(f_n)$ of nodal components (equivalently, nodal domains) of
+the random spherical harmonic of degree $n$ satisfies $\operatorname{Var}N(f_n)\le Cn^3$ for all $n\ge1$; that is, goal (a) holds with
+$\sigma=1$. For the random plane wave, the number $N(R)$ of nodal components contained in the disc of radius $R$ satisfies
+$\operatorname{Var}N(R)=o(R^3)$ as $R\to\infty$.
+
+\noindent\textbf{Reduction.} For $1\le L\le n/40$ let $m_n(L)$ be the $L^2$ norm of the number of nodal components of $f_n$ that are
+contained in a fixed disc of radius $4L/n$ and have diameter between $\frac L{4n}$ and $\frac{4L}n$ (always $m_n(L)\le CL$). If
+$m_n(L)\le AL^a$ for all these $L$, with some $a\in[0,1]$, then $\operatorname{Var}N(f_n)\le C_aA^2n^{2+a}$ for $a>0$ and
+$\operatorname{Var}N(f_n)\le CA^2n^2(\log n)^3$ for $a=0$. In critical percolation the corresponding quantity is bounded.
+\end{quote}
+\noindent\emph{Mechanism.} Split the components by diameter, $L/n$ with $L=1,2,4,\dots$. The number of components of size $L$ is the
+integral of a local functional that depends, up to exponentially small errors, on $CL$ Fourier--Bessel modes of the field at a point.
+Two such functionals at distance $D/n$ have correlation at most $(CL/\sqrt D)^q$ in the chaos of order $q$, and the chaoses of order
+$1,2,3$ vanish by invariance. Since a disc of radius $3L/n$ contains $O(L)$ such components (nodal length), the variance of their number
+is at most $Cn^2L^2(1+\log\frac n{L^2})$ for $L\le\sqrt n$, and there are at most $Cn^{3/2}$ larger components. In the plane the nodal length per unit area that belongs to
+components of diameter about $L$ is square summable over $L=1,2,4,\dots$, which gives $o(R^3)$. \emph{Open:} the conjectured order
+$n^{2+o(1)}$; by the reduction the upper half is a statement about large nodal components (problem N091).
+```

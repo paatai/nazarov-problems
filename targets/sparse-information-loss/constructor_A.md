@@ -11,7 +11,7 @@ Constructor A. Started 23:44 PT, 21 December 2026. Time and md5 of the final ver
 3. *How much.* In the two-weight $L^2$ inequality the loss for a sparse family is at most $C(1+r)$, if consecutive cubes of the family have ratio of sides at most $2^r$, or if each cube has at most $2^r$ children in the family; the order $r$ is sharp (Theorem 4).
 4. *One weight.* It is known that nothing is lost in the power of the $A_2$ characteristic; for an individual weight the loss against the operators with $T1=T^*1=0$ is at most $C(1+\log[w]_{A_2})$, and there are weights for which the logarithm is really lost (Theorem 5). A by-product: if all operators with $T1=T^*1=0$ are bounded in a two-weight $L^2$ inequality, then so is the maximal function (Theorem 6); for the Hilbert transform alone this is false.
 
-**Not claimed.** The strong type two-weight case of Theorem 1 is in print (Lacey, see Section 11), without proof of one direction; pointwise sparse domination and the other cited theorems are not ours. We do not characterize the pairs of weights for which the class $T1=T^*1=0$ is bounded, and we do not identify a family of positive operators equivalent to this class.
+**Not claimed.** The strong type two-weight case of Theorem 1 is in print (Lacey, see Section 11), without proof of one direction; for one Banach function space ($X\to X$) the equivalence is known in qualitative form (Rutsky; Nieraeth); pointwise sparse domination and the other cited theorems are not ours. We do not characterize the pairs of weights for which the class $T1=T^*1=0$ is bounded, and we do not identify a family of positive operators equivalent to this class.
 
 ---
 
@@ -464,7 +464,7 @@ The sheet asks which properties of $T$ are not captured by the domination. *Answ
 | Theorem 5 | NEW AS FAR AS WE CAN TELL (principal cubes and testing are standard, see [HP]; logarithmic effects of a different kind for $H$ in [Cen]; averaging dyadic operators over shifted lattices is the standard idea of Petermichl and Hytönen, here with arbitrary coefficients) |
 | Theorem 6 | not found in print for two weights. On one space it is known, even for one non-degenerate operator [Rut16, Nie]. For two weights and one operator the statement is false [RS, LSU12]; for the class of all Calderón–Zygmund operators it follows from Theorem 1. |
 
-Credit for the outline of Theorems 1–3 (smooth bumps; chains with constant averages; evenly spread intervals) belongs to the task description.
+The outline of Theorems 1–3 (smooth bumps; chains with constant averages; evenly spread intervals) was part of the task description.
 
 ## 12. What an auditor should attack
 

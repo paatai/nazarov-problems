@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target: N096 (upper bound), N225 Q2 (nodal level), N088 (upper bound).
+Theorem A: Var N(f_n) <= C n^3 for the number of all nodal components of the random spherical harmonic (before: n^{10/3+gamma}).
+Theorem B: Var N(R) <= C R^3 and Var N(R) = o(R^3) for the random plane wave at the nodal level, components contained in the disc of radius R.
+Theorem C (reduction): if a disc of radius 4L/n contains only L^a nodal components of diameter about L/n (second moment, all L <= n/40), then Var N(f_n) <= C n^{2+a}, and C n^2 (log n)^3 if a = 0.
+Not claimed: any exponent below 3 for f_n without hypothesis, lower bounds, limit theorems.
+Time: Tuesday 22 December 2026, 01:08 PT
+md5 of constructor_A.md: 462c9e57a3b615ca1e9f723850774ad1
+md5 of blind_statements_A.md: 484b58c992f6d0d50b0e121a333154b9

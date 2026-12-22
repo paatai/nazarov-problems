@@ -215,3 +215,15 @@ the Brenier map the example is explicit, by means of the representation of the s
 holomorphic functions.
 ```
 and in the paragraph "Open": *replace* "a transference-plan proof for $n\ge2$ in general (for example, the Knothe plan without the monotonicity of the density along its rays)" *by* "whether a proof through the Knothe or the Brenier map is possible if one also uses the $\delta$-property along segments that are not transport segments; with transport segments alone it is impossible by (v)".
+
+## 13. Errata after the audit (22 December 2026)
+
+Both checks are positive (`AUDIT.md`); no argument changes. The text above is left as it was audited (md5 329c37156c1a0f1fa22194b15d56dd92) and is to be read with these corrections. The status line in §0 ("not yet audited") is out of date.
+
+- **F1** (§6). "$\gamma(t)\in B'$ iff $\gamma'(t)\in B$" holds for $t<1$. For $t=1$ the point $\gamma(1)$ can lie on the boundary of $K$; this is one parameter, of measure $0$.
+- **F2** (§5.3). Reason for $|e^{ip}-1|\le3\cdot1.05\eta$: since $E=V(x)-v(\theta_1)$, the equation reads $e^{i\theta}-e^{i\theta_1}=(1-\lambda)v(\theta)-v(\theta_1)+uV(x)$, and each of the three terms is at most $1.05\eta$.
+- **F3** (§0, §1, §12). The answer to the two open problems of the paper holds for every $\kappa\le1/n$, since the uniform measure on a convex body in $\mathbb R^n$ is $\kappa$-concave only for these $\kappa$. For $1/n<\kappa\le1$ Corollary 3 is an inequality between the numbers $\mu(A)$ and $\varphi_{\kappa,\delta}(\mu(C))$ only.
+- **F4** (§9). Third open problem of the paper (`prob:other-kappa`): condition (I) contains the condition on whole segments ($y=T(x)$). So this weaker condition does not suffice either, for the Knothe map of the uniform measure on $(0,1)^n$, $n\ge2$, $\kappa\le1/n$. The part of that problem about measures on the line with $\kappa\ne0$ stays open.
+- **F5** (§0, §9, §12). The map that is optimal for $|x-y|$ is to be defined needle by needle for one fixed guiding function; the statement needs a smooth positive density and a finite first moment. It is known in substance and is a localization argument, so it is not an answer to the question of the source. "Impossible with transport segments alone" means: condition (I) is not enough. $c_\delta=c\min(\delta,1-\delta)$ with $c$ absolute; the constant in $O(\cdot)$ depends on $\kappa$ and $\delta$. The Knothe map is taken in the coordinates of the cube. Open are also proofs through other maps, not only through other segments.
+- **F6** (§6). $C_N$ is the closure of its interior, so the continuous representative of the map on $C_N$ is unique.
+- **Addition.** The Brenier map fails on the cube $(0,1)^n$ too: `blind_reconstruction_A.md`, Section 7. The text that is valid for the sheet is the one in `problems/N105-*/problem.tex`; §12 above is superseded.

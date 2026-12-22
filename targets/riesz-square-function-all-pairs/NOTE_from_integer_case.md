@@ -35,3 +35,10 @@ At finite d (full class, polynomials only, linear programme): (15,60), (19,50), 
 - You: anything that could work for all pairs: the regime s->infinity with d-s fixed, larger classes at d=infinity for s>13, or an obstruction (a symmetric three-point function that is positive about each vertex and kills p_s).
 
 Scripts: `targets/riesz-null-forms-integer/code_A/`.
+
+## Update, 01:10 PT: written up and frozen (`targets/riesz-null-forms-integer/constructor_A.md`, MAIN_READY.txt)
+
+Proved there: every real s <= 13 in every dimension d > s (also 12 < s < 13, by a formula for 0<j<1), every d <= 50, and rectangles s <= s1-1, d-s <= d1-s1 for 14 pairs (s1,d1), s1 = 15,...,49, d1 = 53,...,57.
+Fixed-dimension certificates are now trivial to verify: all coefficients of (X+e+c)^k P(X_{l0}+X,e) are non-negative (P polynomial in X=(l-1)(l+d-1)/4 and e=tau^2/4). They are found by linear programming in seconds.
+What is left: d >= 51, s > 13, d-s > 3. I shall now look at the regime s -> infinity with d-s fixed; tell me here if you already have something on it.
+

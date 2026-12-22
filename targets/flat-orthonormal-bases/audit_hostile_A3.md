@@ -11,7 +11,7 @@ Audited file: `constructor_A3.md`, md5 `7a198a087fa26c591d9c6aeedb9b3358` (as in
 | (2.1)–(2.3), Lemma 2.1 (growth), Lemma 2.2 (cross terms) | **VALID** |
 | Section 3 (coarse groups), Lemma 3.1, Lemma 4.1 | **VALID** |
 | **Theorem 9**: one weight $w_N$ for all sets of $N$ points, bound $C(1+\log(1+\log N))^4$ | **VALID** |
-| §6, remarks | first two correct; the last one is marked as heuristic by the constructor, not checked |
+| §6, remarks | $N=1$, origin of the loss, numerics: correct; the last remark is marked as heuristic by the constructor and was not checked |
 | §§1, 7, 10 (relation to the question) | VALID WITH FIXES (F1) |
 | Novelty | new as far as I can tell |
 
@@ -90,7 +90,11 @@ $$w_*(x)=\exp\bigl(-e^{q(x-1/2)}\bigr)\mathbf 1_{3I}(x),\qquad\text{so}\quad e^{
 
 *Conclusion.* Let $A=\log(C_0N)$ and $r_c=C_4''(n_c+A)\log^2(2+n_c+A)$. If $C_4''$ is a large absolute constant, then $D\ge r_c+r_{c'}$ implies $\omega(D)\ge C'(n_c+n_{c'}+2A)$ with $C'$ as large as needed. So Lemma 3.1 holds for $w_*$, and (3.2) becomes $\sum_j\ell_j\le CA^3N$. The rest of the proof, with R1, does not change. $\square$
 
-**R3 (what is left).** The loss comes only from fine groups whose distance, divided by their size, lies between a constant and a power of $\log N$. For large groups the entanglement at such distances is a boundary effect: two clusters of size $n$ at distance $Kn$ have an angle in $L^2(3I)$ that tends to $0$, but the projection of a normalized Legendre function of one cluster on the other one is at most $0.5(Kn)^{-1/2}$ on $I$ (computed for $K=4,8,16$, $n\le128$; `boundary_effect.py`). So a bound without loss is plausible. A possible way: split off from every group the functions that have a large part at local frequencies above $K_0n_c$ near the end points of $3I$. The remaining functions of different groups are almost orthogonal. One then needs that the reproducing kernel of the removed part is small on $I$. This is only a heuristic.
+**R3 (what is left).** The loss comes only from fine groups whose distance, divided by their size, lies between a constant and a power of $\log N$. Two observations may help to remove it.
+ - At such distances the entanglement of large groups is a boundary effect. Two clusters of size $n$ at distance $Kn$ have an angle in $L^2(3I)$ that tends to $0$ as $n\to\infty$. But the projection of a normalized Legendre function of one cluster on the other one is at most $0.5(Kn)^{-1/2}$ on $I$ (computed for $K=4,8,16$, $n\le128$; `boundary_effect.py`).
+ - If $y\in H(\Xi_c)$, $\|y\|_w=1$, has all but a part $\theta$ of its mass outside $I_2$, then $\sup_I|y|^2\le2e^2\theta n_c$ by (B5). So functions that live near the end points of $3I$ do no harm on $I$.
+
+What remains is the interaction of functions of one group that reach the end points with the groups at relative distance $2^s$, $1\le2^s\le(\log N)^C$. If it is estimated by absolute values, every $s$ contributes about the same amount. So the number of the $s$, about $\log\log N$, is lost again. This agrees with the constructor's remark in §6 that an argument of the type of Carleson's theorem seems to be needed. All this is heuristic.
 
 ## 6. Match with the sheet, and accepted wording
 

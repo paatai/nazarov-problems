@@ -49,7 +49,7 @@ The sheet prints the proof of Theorem C from the reconstruction (complete up to 
 - *Relation to the first pass* (`targets/bm-energy-real-variable/`): there it was shown that a majorant with (hΩ₁)′ bounded above does not exist for some weights of finite energy. This stands; the new proof does without that bound. The "missing lemma" (QN) of the first pass is now proved: take Ω₁ = −log|f|.
 
 ## What stays open
-Nothing of the question. Natural further questions: majorants that vanish on a discrete set (the second theorem of Beurling and Malliavin, N150) by the same method; a description of the weights that have one-sided majorants for every η.
+Nothing of the question. Two natural further questions were answered later in the same night, see problem N150 (`../bm-common-approach/`, `../beurling-malliavin-common-method/`): majorants that vanish on a discrete set (the second theorem of Beurling and Malliavin), and a description of the weights for which all e^(−P_ε*Ω) are fully admissible.
 
 ## Record
 Sheet N151 (status solved; new section, earlier results kept after it), openness file `catalog/openness/E2_approx_fourier.md` (P038-Q2), index entry N151.

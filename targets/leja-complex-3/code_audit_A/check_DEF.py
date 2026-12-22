@@ -16,7 +16,8 @@ def cantor(r, lev, corners):
 G = 8192; T = np.exp(2j*np.pi*(np.arange(G)+.5)/G); t = (np.arange(2048)+.5)/2048*2-1
 sq = np.concatenate([t-1j, 1+1j*t, -t+1j, -1-1j*t]); I = np.cos(np.pi*(np.arange(G)+.5)/G)+0j
 ring = np.concatenate([T]+[q*np.exp(2j*np.pi*np.arange(max(8, int(400*(1-q)**-.5)))/max(8, int(400*(1-q)**-.5))) for q in (0.3, .6, .8, .9, .95, .98, .99)])
-sets = {'ternary Cantor set': (cantor(1/3, 12, (0, 1)), None), 'planar Cantor 1/3': (cantor(1/3, 6, (0, 1, 1j, 1+1j)), None), 'planar Cantor 1/5': (cantor(1/5, 6, (0, 1, 1j, 1+1j)), None),
+ch = (1+np.cos(np.pi*(np.arange(256)+.5)/256))/2; acc = np.concatenate([[0j]]+[2.0**-k+4.0**-k/2*ch for k in range(13)])          # {0} and the intervals [2^-k, 2^-k + 4^-k/2]: not uniformly perfect
+sets = {'accumulating intervals': (acc, None), 'ternary Cantor set': (cantor(1/3, 12, (0, 1)), None), 'planar Cantor 1/3': (cantor(1/3, 6, (0, 1, 1j, 1+1j)), None), 'planar Cantor 1/5': (cantor(1/5, 6, (0, 1, 1j, 1+1j)), None),
         'square boundary': (sq, np.log(0.5901702995*2)), 'interval': (I, np.log(.5)), 'disc, inner nodes': (ring, 0.0), 'cross': (np.concatenate([I, 1j*I]), np.log(np.sqrt(2)/2))}
 def run(P, tau, mode):
     L = np.zeros(len(P)); X = []; free = np.ones(len(P), bool); W = [0.0]; D = []; l0 = np.log(1/tau); wp = np.zeros(0)
@@ -50,7 +51,7 @@ for name, (P, lc) in sets.items():
             if lc is not None: q = (a-(nm-n*lc))/np.log(n); rng1 = [min(rng1[0], q), max(rng1[1], q)]
             w = step if n > 20 else 1; s += w*a; cnt += w*np.array([(lL > u*np.log(N)).sum() for u in (.5, 1, 1.5)]); tot += w*n; big = max(big, lL.max())
         r = "[%.2f, %.2f]" % tuple(rng1) if lc is not None else "      -      "
-        print("%-20s %.1f %-6s | %6.2f | %7.2f | %5.2f | %s | %.3f | %.4f %.4f %.4f | %.2f" % (name, tau, mode, lo, hi, l1, r, s/(N*np.log(N)), *(cnt/tot), big/np.log(N)), flush=True)
+        print("%-22s %.1f %-6s | %6.2f | %7.2f | %5.2f | %s | %.3f | %.4f %.4f %.4f | %.2f" % (name, tau, mode, lo, hi, l1, r, s/(N*np.log(N)), *(cnt/tot), big/np.log(N)), flush=True)
 print("Theorem E.1, disc with nodes in the open disc:  smallest and largest value of [n log|z| + log||w_n|| - log|w_n(z)|]/(H M_n), n <= N, |z| = 1.05, 1.5, 3")
 for tau, mode in ((1.0, 'max'), (.3, 'inner'), (.1, 'low'), (.1, 'norm')):
     X, W, D = run(ring, tau, mode); x = ring[X]; out = []

@@ -120,6 +120,7 @@ New findings that change catalogue assessments:
   - MathOverflow/MSE as in P051-Q1.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium; key difficulty=A_δ is defined through Lebesgue measure on segments, which transport maps distort, so the dilation structure is not preserved;
   suggested angle=in dimension one, push μ to the extremal κ-affine density by the monotone map and prove the inequality for the image set via convexity of the quantile function. That would give a 1D transport proof, which Knothe maps could then lift.
+- 2026-12-22: status unchanged (STILL OPEN in the literature for n ≥ 2; no new paper found among the works citing Bobkov–Nazarov). Own results: for n = 1 the sharp inequality follows from one transference plan; for every n ≥ 2 the density of A on the transport segments of the Knothe map or of the Brenier map does not suffice (counterexamples with uniform measures, every δ, every κ ≤ 1/n). Open: a proof through these maps with more information, or through other maps. Sheet N105, `targets/dilation-transport-2/AUDIT.md`.
 
 ### P055-Q1: symmetric Mahler conjecture
 - Statement: For every origin-symmetric convex body K ⊂ R^n, vol(K)·vol(K°) ≥ 4^n/n!.

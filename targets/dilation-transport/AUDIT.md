@@ -102,3 +102,6 @@ C7 (counterexample: boundary rays alone do not suffice — some B satisfies (I2)
 [numerical] the same comb sets pass (I2) on 15,858 interior segments. Missing: the 'interior combs' lemma of §8. Coordinator's decision (2026-12-10 04:52 PT, under
 the owner directive to spend compute on main results): the results are modest and do not change the status of N105 (PARTIAL); recorded unaudited, no audit
 commissioned now (to be revisited only if capacity frees).
+
+## Later development (22 December 2026)
+Problem prob:K2, that is Proposition K2 without hypothesis (b) under (I2) along all Knothe rays, has a **negative** answer, and so has the general question for the Knothe map and for the Brenier map in every dimension n ≥ 2: `targets/dilation-transport-2/AUDIT.md` (verified). So the "missing lemma" named above is false.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction C (level 1): Theorem A of `audit_hostile_A.md`, Section 6 (`large-spaces-2`; N141, N142)
 
-Tuesday 22 December 2026. Start 01:02 PT.
+Tuesday 22 December 2026. Start 01:02 PT; complete proof saved at 01:07 PT; numerics and last reading until 01:09 PT. This file was closed before anything else of Section 6 was opened.
 
 **What was read.** The rules, and of `audit_hostile_A.md` (md5 9754edd8842b541754f14767432975a6) only the lines 113-122: the setting, the box "Theorem A" and the paragraph "Consequences". The lemma and the proof that follow, and all other sections, were not displayed. Of this folder I had read before only `blind_statements_A.md` and my own `blind_reconstruction_B.md`.
 
@@ -124,7 +124,7 @@ What is not covered: spaces $X$ for which the span $Z$ is not of this type, in p
 ## 6. Special and degenerate cases
 
 1. *$X$ reflexive or a dual space.* Then weak* compactness would replace Steps 2 and 3 of Proposition 1.
-2. *$X=c_0$.* $X^*=\ell^1$ has the Schur property, and $x_j\to0$ weakly (the images of the unit vectors of $\ell^2$). So $\|x_j\|\ge\beta$ is possible only for finite families. The theorem is not in conflict with this; for finite families it gives a bound on the number of elements that can carry $b_j=n^{-1/2}$: no contradiction, since $M\ge\beta$.
+2. *$X=c_0$.* $X^*=\ell^1$ has the Schur property, and $x_j\to0$ weakly (the $x_j$ are the images of the unit vectors of $\ell^2$ under a bounded operator). So $\|x_j\|\ge\beta$ is possible only for finite families, and nothing has to be proved for infinite ones.
 3. *Necessity of an $\ell^2$ condition.* $F\in X$ always has $\sum|x_j(F)|^2\le M^2\|F\|^2$. So $\sum b_j^2<\infty$ is necessary.
 4. *Order $\beta^{-2}$.* It cannot be improved in general already for $X=L^\infty$ on two points (example of Nazarov, 1997, Section 2, Remark 1).
 5. *$Z$ need not be reflexive in case (b).* For $X^*\supset L^1\oplus_1\ell^1$ the elements $r_j\oplus0$ and $r_j\oplus2^{-j}e_j$ ($r_j$ Rademacher functions) satisfy the hypotheses, and $Z$ contains $\ell^1$. So the case of subspaces of $L^1$ is not contained in the case of 2-uniformly convex norms.
@@ -132,5 +132,10 @@ What is not covered: spaces $X$ for which the span $Z$ is not of this type, in p
 
 ## 7. Remark on the scope of the method
 
-Proposition 1 does not use convexity properties of $X^*$ but only the existence of a convex functional with a quadratic gain (1.1) on the compact sets $K$. So for every $X$: *whenever largeness for finite families is proved by a functional of Bang's type with constants that do not depend on the family, it passes to countable families.* In this form the passage from finite to countable systems (N142) is not an obstacle; the obstacle in the general
-case is that finite largeness alone does not provide such a functional.
+Proposition 1 does not use convexity properties of $X^*$. It uses only that for the given sequence $(a_j)$ there is a convex functional on the compact set $K$ with bounded gradients and with the gain (1.1). If such functionals exist with constants that do not depend on $(a_j)$, then $X$ is large, for countable families as well as for finite ones. So for spaces that can be treated by Bang's method in this form the passage from
+finite to countable systems (N142) causes no loss except in the constant. This says nothing about spaces for which finite largeness is known by other methods.
+
+## 8. Numerical sanity checks (evidence only)
+
+40 random families of 2 to 7 vectors in $\ell^1_d$, $3\le d\le10$, scratch program outside the repository. Lemma 3: the best density gives at most $1.05\,\|u\|^2$ (proved: $3\|u\|^2$), where $\|u\|$ is the norm of $c\mapsto\sum c_jy_j$, $\ell^2\to\ell^1_d$. Section 4 with this density and $\sum a_j^2=2$: the gain in (1.1) divided by $\frac{\|Th\|_1^2}{2(1+Q^2)}$ is at least $2.11$; at the signs that maximize
+$\Phi$ the quotient $a_jx_j(F)/\kappa_j$ with $F=\arctan(TS/g)$ is at least $7.2$ (both must be $\ge1$).

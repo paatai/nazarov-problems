@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Target sparse-information-loss (N028). Main proof complete and re-read as a hostile referee.
+Time: 01:08 PT, 22 December 2026
+md5 of constructor_A.md: 8eec5c6097d149879e86f431f19c9113
+
+Claims (exact statements in constructor_A.md, Section 1; statements only in blind_statements_A.md):
+1. Class as a whole, nothing is lost: every monotone inequality holds uniformly for all normalized m-linear Calderon-Zygmund operators iff it holds uniformly for all m-linear sparse operators (Theorem 1); the same for
+   measures, with domination at every point for smooth truncations (Theorem 1'). Two-weight strong type case: stated in Lacey, arXiv:1310.3507, Theorem D; one space X -> X: Rutsky, Nieraeth.
+2. The exact difference between the classes "T1 = T*1 = 0" and "sparse" are the BMO paraproducts and their adjoints (Proposition 1).
+3. One pair of positive locally bounded weights for which all T with T1 bounded (all convolution operators at once), and all martingale transforms, are bounded L^2(sigma) -> L^2(w) with one constant, and a sparse operator is not (Theorems 2, 3); also weak type, all 1<p<infinity. T1 in BMO is not enough.
+4. Sparse forms with mean oscillations in both entries do not repair the loss (Proposition 4).
+5. Size of the loss for a sparse family in the two-weight L^2 inequality: at most C(1+r) if consecutive cubes have ratio of sides at most 2^r, or if each cube has at most 2^r children; the order is sharp (Theorem 4).
+6. One weight: loss at most C(1+log [w]_{A_2}) against the operators with T1 = T*1 = 0 and against martingale transforms; the logarithm is sharp (Theorem 5).
+7. If all operators with T1 = T*1 = 0 are bounded in a two-weight L^2 inequality, then the maximal function is bounded (Theorem 6).

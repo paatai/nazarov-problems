@@ -2409,7 +2409,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - MathOverflow/MSE as in P051-Q1.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium; key difficulty=A_δ is defined through Lebesgue measure on segments, which transport maps distort, so the dilation structure is not preserved;
   suggested angle=in dimension one, push μ to the extremal κ-affine density by the monotone map and prove the inequality for the image set via convexity of the quantile function. That would give a 1D transport proof, which Knothe maps could then lift.
-- Our progress (verified, from `problems.yaml`): N105 — partial; see [sheet](problems/N105-a-transport-proof-of-the-sharp-dilation-inequali/problem.pdf), `targets/dilation-transport/AUDIT.md`.
+- 2026-12-22: status unchanged (STILL OPEN in the literature for n ≥ 2; no new paper found among the works citing Bobkov–Nazarov). Own results: for n = 1 the sharp inequality follows from one transference plan; for every n ≥ 2 the density of A on the transport segments of the Knothe map or of the Brenier map does not suffice (counterexamples with uniform measures, every δ, every κ ≤ 1/n). Open: a proof through these maps with more information, or through other maps. Sheet N105, `targets/dilation-transport-2/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N105 — partial; see [sheet](problems/N105-a-transport-proof-of-the-sharp-dilation-inequali/problem.pdf), `targets/dilation-transport-2/AUDIT.md`.
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).

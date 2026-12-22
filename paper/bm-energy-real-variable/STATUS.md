@@ -12,11 +12,11 @@ Status: version 2, draft, waiting for two paper audits
 
 | File | md5 |
 |---|---|
-| `main.tex` | 2594eedb22728a5dd1df3f9ea9e3329b |
-| `main.pdf` (15 pages) | 552904fc2af7aa01b6c80f6c559eb280 |
+| `main.tex` | 3c787c1e06275e42922874860520dbb2 |
+| `main.pdf` (15 pages) | 62f9827ee89fd8b1b4c67b545e8b44c9 |
 | source: `beurling-malliavin-real-variable/constructor_A.md` | 40274c27c0fec6670e1699025f801aec |
 | source: `beurling-malliavin-real-variable/blind_reconstruction_A.md` | 4169e76b3f8163d27810e138c179dd25 |
-| `beurling-malliavin-real-variable/audit_hostile_A.md`, `AUDIT.md` | 96ab0d5fce16a8aa425369c3aa6bd1fe, 53c0cf35c73c268a416b562ae9be80b8 |
+| `beurling-malliavin-real-variable/audit_hostile_A.md`, `AUDIT.md` | 96ab0d5fce16a8aa425369c3aa6bd1fe, 708475bedfd56eccfdea77d20a67b37e |
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or
 underfull boxes; auxiliary files removed. No git command that writes was run.

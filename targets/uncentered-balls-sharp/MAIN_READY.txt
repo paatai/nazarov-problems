@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+N029, question (a), Euclidean balls, lambda=1. Claims: for every n and every f>=0, int_{Mf>t} f <= t|{Mf>t}|; the best constant in ||Mf||_p >= A||f||_p is exactly (p/(p-1))^(1/p) in every dimension;
+every bounded open set is an exact fractional union of balls touching its complement; for every symmetric convex body the best constant is at most (p/(p-1))^(1/p) (so the sheet's conjecture of growth with n is false).
+Time: 01:07 PT, December 22, 2026
+md5 constructor_A.md: e0cdf71e28cef33aaa24694a3c6dd682
+md5 blind_statements_A.md: ba297578b3f38eb54a80fbc2f7af3b37
+md5 constructor_A2.md (secondary addendum, not needed for the claims): 7eb73422a369abc922113f2908ff5b3a
