@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 15:15 PT: outdated status sentences corrected.** End of the abstract; Section "What stays open" (Problem 5 settled for n ≥ n₀; Problem 8 for n = 3, 4, 5 and n ≥ n₀); references [Iv3], [Iv4], [N113]. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 a7c05685c7a79d23f3b1d61b5303eeef, `main.pdf` md5 1d2a55ee70592c6f5fcba2402e23657f, 14 pages (other md5 sums in this file are older).
+
 # STATUS — paper/busemann-petty-revolution
 
 **Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)**, 21 December 2026, 17:24 PT. The results have passed the hostile audit and the blind

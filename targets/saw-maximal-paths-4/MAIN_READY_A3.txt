@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+N210, saw-maximal-paths-4, part A3. FROZEN 15:14 PT, 22 December 2026. PROVED, not yet audited. Read by a first reader (reader_A3.md: correct, no gap that needs a new idea); his corrections R1-R5 and W1-W7 are included.
+Theorem 1: for every d >= 2, p_c^site(Z^d) < p < 1 and pi > 0 there is M such that the one-box property (Pl) has probability >= 1-pi.
+Theorem 2: for every d >= 2 and every law with finite support and p_c^site(Z^d) < P(w_0 = max) < 1 there is delta > 0 with P(N_n <= 2^{delta n}) <= e^{-delta n} for all large n (N_n = number of maximal self-avoiding paths with n sites from 0), i.e. the conjecture of N210 for these laws.
+Imported: site percolation above p_c (Grimmett-Marstrand 1990, Theorem A and Section 5 (b), (5.7)), Lemma L (check_section6.md, copied in the Appendix), van den Berg-Kesten, Liggett-Schonmann-Stacey, Efron-Stein, Menger, Hall, De Giorgi, isoperimetric inequalities.
+Not covered: P(max) = p_c^site(Z^d) (saw-maximal-paths-2 part 4 for d = 2, saw-maximal-paths-5), P(max) < p_c^site(Z^d) (saw-maximal-paths-2, saw-maximal-paths-3).
+Files are not changed after this; corrections go into separate files.
+constructor_A3.md      md5 4c52391051dd5d65213fe21b9e245a00
+blind_hints_A3.md      md5 62fc6b4beb43dc0a2ee43b37cf4a4ceb
+blind_statements_A3.md md5 39344b6f9c7ff0f559a57c3dac4a0e61   (written by the coordinator)

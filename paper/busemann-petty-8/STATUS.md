@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 15:15 PT: outdated status sentences corrected.** Sections 1.4 and 1.6 (Problem 8 is settled for n = 5 and open for 6 ≤ n < n₀, also in the list "Open" of this file); reference [N113]. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 249c3cb604490790ecef0b73d5bd3153, `main.pdf` md5 945acffa89bc8055d82b84b30dc569a5, 20 pages (other md5 sums in this file are older).
+
 # STATUS: paper/busemann-petty-8
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

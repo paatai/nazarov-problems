@@ -184,31 +184,33 @@ def check(c):
     C, dl, th4 = mp.mpf(q.C), mp.mpf(q.dl), NU2 - NU4; Y2 = {2 * m: NU4, m: -2 * NU4, 0: NU4}; steps = [q.shi * (1 + .02 * j) for j in range(1, 61)]; X_ = XL(q.R); pts = steps + X_
 
     def broad(ct, scale):
-        """lower bound of E gamma(h/s_0) - gamma_0 as a step function of rho;  sum_j w_ij <= scale * (gamma_i - gamma_{i-1})"""
-        if len(ct) < 3: return lambda X: 0.0
-        d = np.diff(q.gam) * scale * (1 - 1e-13); w = {}
-        for i, j, x in ct[2]: w.setdefault(i, []).append((j, x))
-        jump = np.zeros(len(X_)); own = []
+        """(g0, Br): E gamma(h/s_0) * scale >= g0 + E Br(rho).  With w_i = sum_j w_ij, gamma*scale >= g0 + sum_{i <= j} w_i on [1+j/50, 1+(j+1)/50) for all j"""
+        w = {}
+        for i, j, x in (ct[2] if len(ct) > 2 else []): assert x >= 0; w.setdefault(i, []).append((j, x))
+        part = np.cumsum([0.0] + [sum(x for _, x in w.get(i, [])) for i in range(60)]); g0 = float((q.gam * scale - part).min()) - 1e-12; jump = np.zeros(len(X_)); own = []
         for i, l in w.items():
-            tot = sum(x for _, x in l); f = min(1.0, d[i] / tot) if tot > 0 else 0.0
             for j, x in l:
-                if j < 0: own.append((q.shi * (1 + .02 * (i + 1)), x * f))
-                elif X_[j] > steps[i] * (1 + 1e-9): jump[j] += x * f * levy(mu[j], math.acos(steps[i] / X_[j]) - 1e-12) / mu[j] * (1 - 1e-11)
+                if j < 0: own.append((steps[i], x))
+                elif X_[j] > steps[i] * (1 + 1e-9): jump[j] += x * levy(mu[j], math.acos(steps[i] / X_[j]) - 1e-12) / mu[j] * (1 - 1e-11)
+
         def st(X):
             r = np.zeros_like(X.a)
             for z, x in list(zip(X_, jump)) + own: r = r + np.where(X.a >= z * (1 - 1e-15), x, 0.0)
             return r * (1 - 1e-12)
-        return st
-    if c["broad"]: mu = [max(min(1.0, q.upper(c["mx%d" % j], zero, step=lambda X, Xj=Xj: (X.b > Xj * (1 + 1e-15)) * 1.0, pts=[Xj])), 1e-12) if "mx%d" % j in c else 1.0 for j, Xj in enumerate(X_)]
-    if c["broad"]: br = broad(c["T"], 1.0); gT = lambda X: q.dl - q.gam[0] - br(X) + 1e-13
+        return g0, st
+    if c["broad"]:                                                                       # mu[j] >= sigma{rho > X_j}
+        mu = []
+        for j, Xj in enumerate(X_):
+            f = lambda tol: q.upper(c["mx%d" % j], zero, step=lambda X: (X.b > Xj * (1 + 1e-15)) * 1.0, pts=[Xj], tol=tol); z = f(1e-7) if "mx%d" % j in c else 1.0; mu.append(max(min(1.0, z, f(1e-6 * z) if 0 < z < .1 else z), 1e-12))
+        g0, br = broad(c["T"], 1.0); gT = lambda X: q.dl - g0 - br(X) + 1e-13
     else: gT = lambda X: q.dl - q.gplain(X) + 1e-13
     T = q.upper(c["T"], {k: C * v for k, v in Y2.items()}, caps=[(hi(C * th4), F["Sy"], gy)], step=gT, pts=pts); lgV = lambda T: mp.mpf(m) / n * mp.log(N1) + mp.log(1 + mp.mpf(max(T, 0.0))); t = lgV(T); Dt = mp.exp(t) - 1
     D1 = max(0.0, -q.upper(c["D"], {0: -mp.mpf(L4) * b * bp}, lin=-L4 * (b + bp), sq=-float(L4), caps=[(float(L4 - L2), F["Sw"], gw)], step=lambda X: -q.zg(X), pts=pts))
     if D1 > Dt: return True, "D1"
     if "F" not in c: return False, "D1 %.6f Dt %.6f" % (D1, Dt)
-    N0, w0 = mp.mpf(c["fin"]["N0"]), mp.mpf(c["fin"]["w0"]); th = float((t - mp.log(1 + mp.mpf(D1))) / (Dt - D1)); al = min(mp.log(1 + mp.mpf(D1)) - th * mp.mpf(D1), t - th * Dt); sc = 1 / (1 + w0); scf = lo(sc); cst = al - mp.mpf(m) / n * (mp.log(N0) - 1) - mp.log(1 + w0) + w0 * sc - sc * dl
+    N0, w0 = mp.mpf(c["fin"]["N0"]), mp.mpf(c["fin"]["w0"]); th = c["fin"]["th"]; assert th > 0; al = min(mp.log(1 + mp.mpf(D1)) - th * mp.mpf(D1), t - th * Dt); sc = 1 / (1 + w0); scf = lo(sc); cst = al - mp.mpf(m) / n * (mp.log(N0) - 1) - mp.log(1 + w0) + w0 * sc - sc * dl
     poly = addp({k: sc * C * v for k, v in Y2.items()}, {n: mp.mpf(m) / n / N0, 0: -cst - th * mp.mpf(L4) * b * bp})
-    if c["broad"]: bf = broad(c["F"], scf); gF = lambda X: q.gam[0] * scf + bf(X)
+    if c["broad"]: g1, bf = broad(c["F"], scf); gF = lambda X: g1 + bf(X)
     else: gF = lambda X: q.gplain(X) * scf
     z = q.upper(c["F"], poly, lin=-th * L4 * (b + bp), sq=-th * L4, caps=[(hi(th * (L4 - L2)), F["Sw"], gw), (hi(sc * C * th4), F["Sy"], gy)], step=lambda X: -th * q.zg(X) - gF(X) + 1e-13, pts=pts, goal=0.0); return z < 0, "F"
 

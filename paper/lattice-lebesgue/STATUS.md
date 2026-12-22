@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 15:15 PT: outdated status sentences corrected.** Section 1.5, item 1 (exponentially thin cusps); one reference. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 aef668ea44178bb08130169a552b0d4e, `main.pdf` md5 d8394b61ccb71d93150d673d66b7ba8d, 15 pages (other md5 sums in this file are older).
+
 # STATUS — paper/lattice-lebesgue, version 4
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

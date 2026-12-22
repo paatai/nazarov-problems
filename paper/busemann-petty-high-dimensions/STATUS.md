@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 15:15 PT: outdated status sentences corrected.** Abstract, Sections 1.3 and 1.5 (Problem 8 is settled for n = 5 and open for 6 ≤ n < n₀; explicit neighbourhoods); references [N112], [N113]; this settles the two points of the last section of this file, and "5 ≤ n < n₀" above is now 6 ≤ n < n₀. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 7ce94df7435befac2685d279038b08d7, `main.pdf` md5 c7009123e0984ceccf7bddb8a863e990, 17 pages (other md5 sums in this file are older).
+
 # STATUS: `paper/busemann-petty-high-dimensions`
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

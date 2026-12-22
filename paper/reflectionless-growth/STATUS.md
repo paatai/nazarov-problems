@@ -1,5 +1,7 @@
 # Status — paper/reflectionless-growth
 
+**22 December 2026, 15:15 PT: outdated status sentences corrected.** Abstract, Sections 1.3, 1.4, 1.7 and 13 (Question 10.4 is answered for s in three intervals; both questions of the problem on larger exponents for most non-integer s); reference [Iva]; standard acknowledgment sentence. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 a6b5e4cc68ab8900a2a4a52286ed3897, `main.pdf` md5 10e73da216f9291d2362bf82cb93b6a6, 25 pages (other md5 sums in this file are older).
+
 **Current: version 2, revision 1 (2026-12-08), see "# Version 2" at the end of this file. Version 2 FINAL
 (10:10 PT; both confirmations of revision 1 PASS).** Everything between this paragraph and "# Version 2" is the version-1 record,
 unchanged.

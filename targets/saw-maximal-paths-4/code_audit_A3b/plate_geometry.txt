@@ -1,2 +1,5 @@
 d=2 a=120: 60 plates; max |S(Pi)|/(h a^(d-2))=6.25, |S(CC)|/(h a^(d-2))=14.25, |Pi|/(h a^(d-1))=3.15; walks via Lam0/S(CC)/top: [1743 1368  749]
-d=3 a=44: 14 plates; max |S(Pi)|/(h a^(d-2))=12.67, |S(CC)|/(h a^(d-2))=23.45, |Pi|/(h a^(d-1))=3.31; walks via Lam0/S(CC)/top: [213 662  42]
+d=3 a=44: 14 plates; max |S(Pi)|/(h a^(d-2))=12.57, |S(CC)|/(h a^(d-2))=23.38, |Pi|/(h a^(d-1))=3.29; walks via Lam0/S(CC)/top: [256 642  23]
+d=4 a=60 h=9: 20 plates, 114040 sampled sites of CC at the levels of Pi+z', all in Pi+z'; walks via Lam0/S(CC)/top: [181 661  25]
+d=5 a=80 h=10: 20 plates, 107332 sampled sites of CC at the levels of Pi+z', all in Pi+z'; walks via Lam0/S(CC)/top: [163 675  17]
+no failure

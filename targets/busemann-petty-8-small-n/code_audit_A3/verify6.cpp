@@ -47,9 +47,9 @@ struct Pl{vector<pair<int,I>> c;Pl(){}Pl(const Po&p){for(auto&t:p)c.push_back(t)
   T operator()(I x)const{T s=C(I(0));for(auto&t:c){int k=t.first;if(k==0){s.v=s.v+t.second;continue;}if(k==1){s.v=s.v+t.second*x;s.d=s.d+t.second;continue;}I p2=ipow(x,k-2),p1=p2*x;s.v=s.v+t.second*(p1*x);s.d=s.d+(I(k)*t.second)*p1;s.s=s.s+(I(k*(k-1)/2)*t.second)*p2;}return s;}};
 // ---- upper bound of the supremum of f + const over pieces
 struct Pc{double a,b,c;};
-template<class Fn> static double sup(const Fn&f,vector<Pc> st,double tol,long&cnt,double goal=INFINITY){
+template<class Fn> static double sup(const Fn&f,vector<Pc> st,double tol,long&cnt,double goal=INFINITY,bool dep=false){                         // dep: the majorant f(.,X) used on a box X depends on X
   double best=-INFINITY,res=-INFINITY;vector<Pc> nx;vector<double> hi;
-  while(!st.empty()){hi.assign(st.size(),0);for(size_t i=0;i<st.size();i++){auto&w=st[i];cnt++;double c=0.5*(w.a+w.b);I X(w.a,w.b),dx=X-I(c);T s=f(X,X),t=f(I(c),X);double h=min(s.v.b,min((t.v+s.d*dx).b,(t.v+t.d*dx+s.s*sq(dx)).b));hi[i]=up(h+w.c);best=max(best,t.v.a+w.c);}
+  while(!st.empty()){hi.assign(st.size(),0);for(size_t i=0;i<st.size();i++){auto&w=st[i];cnt++;double c=0.5*(w.a+w.b);I X(w.a,w.b),dx=X-I(c);T s=f(X,X),t=f(I(c),X);double h=min(s.v.b,min((t.v+s.d*dx).b,(t.v+t.d*dx+s.s*sq(dx)).b));hi[i]=up(h+w.c);best=max(best,(dep?f(I(c),I(c)).v.a:t.v.a)+w.c);}
     nx.clear();if(goal<INFINITY&&best>=goal)return INFINITY;double lim=goal<INFINITY?goal:best+tol;
     for(size_t i=0;i<st.size();i++){auto&w=st[i];if(hi[i]<lim||w.b-w.a<1e-12){res=max(res,hi[i]);continue;}double c=0.5*(w.a+w.b);nx.push_back({w.a,c,w.c});nx.push_back({c,w.b,w.c});}
     st.swap(nx);if(st.size()>4000000)die("too many boxes");}
@@ -102,6 +102,7 @@ struct Fun{const Cell*q;Pl P;bool w=false;I lin,sqc;vector<Cap> caps;           
 static vector<Pc> pieces(double a,double b,int k){vector<Pc> p;for(int i=0;i<k;i++)p.push_back({i?a+(b-a)*i/k:a,i<k-1?a+(b-a)*(i+1)/k:b,0});return p;}
 static double bound(const Cell&q,const Cert&c,const Po&f,double tol,const vector<Pc>*pc=0,bool w=false,I lin=I(0),I sqc=I(0),vector<Cap> caps={},double goal=INFINITY){
   Fun F;F.q=&q;Po p=f;add(p,q.comb(c),I(-1));F.P=Pl(p);F.w=w;F.lin=lin;F.sqc=sqc;F.caps=caps;return sup(F,pc?*pc:pieces(q.r,q.R,64),tol,NB,goal);}
+#ifndef PART_OF_REGION
 int main(){
   constants();trap();joint();printf("n = 6: phi_B = %.9f, M_6 = %.9f, Y_6 = %.9f; c_p:",PHB.a,MN.b,YN.a);for(int k=0;k<8;k++)printf(" %.6g",CP[k].b);printf("; chi_* up to %.6f, phi/phi_B up to %.6f; constants of Lemma 8 at s = 1: ",CH.back(),FI.back());for(int k=0;k<6;k++)printf(" %.5f",PJ[k]>2?jc(k,1.0):-jc(k,1.0));printf("\n");
   string tag,ty;long tot=0,good=0,nE=0,nD=0,nF=0,nBr=0;double minF=9,minD=9;typedef pair<double,double> K2;map<K2,vector<K2>> cov;map<K2,K2> rng;map<K2,bool> full;
@@ -116,7 +117,7 @@ int main(){
     auto Hh=[&](double a){return dn(q.kh*chi(dn(a*q.smin)));};V gam(61);
     for(int j=0;j<=60;j++){double yj=j?1+0.02*j:0;auto f=[&](I x,I X){double z=max(Hh(X.a),yj);Po p;for(auto&t:M)p[t.first]=-t.second;I Z(z);if(dn(X.a*z)>=1){add(p,n+1,I(1)-Z);add(p,0,(I(1)-I(1)/ipow(Z,n))/I(n));}                      // Gamma(a,z) for a z >= 1
         else{/* Gamma(a,z) <= Gamma(a,0) = G(a) */add(p,n+1,I(1));add(p,n,-(I(n+1)/I(n)));add(p,0,I(1)/I(n));}return Pl(p)(x);};
-      double u=sup(f,pieces(alo,ahi,48),1e-9,NA);if(j==0&&!(u<=0)){ok=false;printf("  M is not a majorant: %g\n",u);}gam[j]=max(j?gam[j-1]:0.0,-u);}
+      double u=sup(f,pieces(alo,ahi,48),1e-9,NA,INFINITY,true);if(j==0&&!(u<=0)){ok=false;printf("  M is not a majorant: %g\n",u);}gam[j]=max(j?gam[j-1]:0.0,-u);}
     int NP=3000;double x0=(I(q.r)/I(q.sb)).a;V xs(NP+1),P(NP);for(int i=0;i<=NP;i++)xs[i]=i<NP?x0+(1-x0)*i/NP:1.0;
     for(int i=0;i<NP;i++){double x1=xs[i],x2=xs[i+1];double lim=up(x2/q.kh);double am=ahi;if(lim<R3)am=-1;else{int t=int(upper_bound(CH.begin(),CH.end(),lim)-CH.begin());if(t<(int)CH.size())am=min(ahi,up(FI[t]/q.smin));}                 // H^(a) <= x2 implies a <= am
       double p=1.0;if(am>alo){Po z=M;add(z,0,-(I(gam[0])+(I(1)-I(1)/ipow(I(x2),n))/I(n)));Pl zz(z);auto f=[&](I a,I){I i7=I(1)/ipow(a,n+1);T h{i7,-(I(n+1)*i7/a),I((n+1)*(n+2)/2)*i7/sq(a)};T v=zz(a)*h;return T{-v.v,-v.d,-v.s};};p=dn(-sup(f,pieces(alo,am,8),1e-8,NA)-up(1-x1));}
@@ -154,3 +155,4 @@ int main(){
   for(auto&t:ks){auto k=t.first;if(k.first>last){cv=false;printf("GAP in lambda after %.17g\n",last);}last=max(last,k.second);if(full.count(k))continue;auto v=cov[k];sort(v.begin(),v.end());double x=rng[k].first;if(v.empty()||v[0].first>x){cv=false;printf("GAP in N at the lower end, lambda %.9g\n",k.first);}else x=v[0].first;for(auto&w:v)if(w.first<=x)x=max(x,w.second);if(x<rng[k].second){cv=false;printf("GAP in N: lambda [%.9g,%.9g], N = %.17g < %.17g\n",k.first,k.second,x,rng[k].second);}}
   printf("%ld of %ld records proved: %ld cells with D_1 > D_T (smallest difference of the logarithms %.2e), %ld with E F > 0 (smallest bound %.2e), %ld empty; %ld of them with the broad effect; lambda from %.17g to %.17g, N covered: %s; %ld boxes in x, %ld in a\n",good,tot,nD,minD,nF,minF,nE,nBr,first,last,cv?"yes":"NO",NB,NA);
   printf(good==tot&&cv?"ALL PROVED\n":"NOT PROVED\n");}
+#endif

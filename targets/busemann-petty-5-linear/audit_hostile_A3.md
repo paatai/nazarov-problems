@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A3 — `targets/busemann-petty-5-linear/constructor_A3.md` (problem N112, dimensions 5, 7, 8)
 
-**Status: first version, 15:10 PT, 22 December 2026.**
+**Status: final, 15:20 PT, 22 December 2026.** Later dimensions (folder `code_A4/`), if any, are appended as a table only.
 **Audited version:** md5 `24c481799e82734fc66de18c7af5d82f`, equal to `MAIN_READY_A3.txt`; the md5 values of all programs, certificates and outputs listed there were checked as well. Part A2 (Sections 1–4 are used here) was audited before: `audit_hostile_A2.md`.
 **Not read:** any `blind_*` file, `targets/volume-product-global/`.
 
@@ -50,13 +50,15 @@ Fixes: text only (Section 6).
 
 (For n = 6 see `audit_hostile_A2.md`: 124 of 124, all covered.)
 
-**One rounding step.** `check_cover.py` is the program of A2 with `vmax=float((C2**n).b)`, which is rounded to nearest. My covering does not have this step; with `vmax*(1+1e-14)` the author's program gives the same results (@@FIXED@@).
+**One rounding step.** `check_cover.py` is the program of A2 with `vmax=float((C2**n).b)`, which is rounded to nearest. My covering does not have this step; with `vmax*(1+1e-14)` the author's program gives identical outputs for n = 5, 7, 8 (124 518, 220 071 and 295 964 cells, all covered).
 
-**Tests of my verifier.** @@TR@@ Changed certificates (sign of σ or τ, Z·1.3, T¹·0.5, larger R, smaller r, no terms w_j, …) are rejected in most cases, and always if (S) is destroyed (`check_mutations3.py`). In particular some certificates become wrong if the terms w_j or the terms k_j are removed: both Lemma 1 and Proposition 2 of A2 are needed.
+**Tests of my verifier.** The polynomial forms agree with the definitions of the text at 6058 random points, a third of them with θ₂ > 0 (`check_translation3.py`). For n = 5, nine certificates were changed in 13 ways (`check_mutations3.py`). A wrong sign of σ or τ, Z·1.3 and T¹·0.5 are always rejected; R·1.08 and r·0.92 are rejected in 8 of 9 cases. In particular some certificates become wrong if the terms w_j or the terms k_j are removed: both Lemma 1 and Proposition 2 of A2 are needed.
 
 ## 4. Floating-point tests of the hand-written part (evidence only)
 
-@@TESTS@@
+- *Lemma 1* (`check_A3.py`): 8 bodies of revolution, n = 3, 5, 8, a = −10,…,10, k = 1, 2, 3, 5. The inequality holds with room to spare; for the ball with two caps cut off the left side is 0 up to the discretization error (relative size 3·10⁻³, and 6·10⁻⁸ with a four times finer grid), as it must be.
+- *Pointwise inequality:* the exact supremum of Ψ over all (y,z,s) with s ≥ D, s² ≤ yz, y ≤ A², z ≤ B², without θ and θ₂, at 10⁴ random points per certificate: for c₁ > 1 at most −1.0·10⁻⁶, −4.9·10⁻⁶, −2.7·10⁻⁶ (n = 5, 7, 8); near the ball at most −0.0147, −0.074, −0.069 times (ρ−1)²+(b−1)²+(c−1)².
+- *EΨ ≥ 0:* for 7 isotropic bodies of revolution that are not solutions (D and s from the true support function, b = Rρ^{n−1}) and all certificates; smallest values 2.3·10⁻⁵, 8.0·10⁻⁶, 1.8·10⁻⁷.
 
 ## 5. Remarks
 
@@ -67,4 +69,18 @@ Fixes: text only (Section 6).
 
 ## 6. Fixes (text only)
 
-(to be completed)
+1. Section 5, remark 1: add "(to second order at the ball; not used)", or delete the sentence "This works for every n ≥ 3 if [r,R] is short".
+2. `check_cover.py`: directed rounding of `vmax`, as in the audit of A2, fix 2. The results do not change.
+3. Section 5, item 4, and Section 6 mention files of another target; this is fine in the working file, but must not go to the sheet or to a paper.
+
+## 7. Novelty
+
+New as far as I can tell. The searches of today (reports A and A2) gave no result for Problem 5 in any fixed dimension n ≥ 3 without symmetry or closeness assumptions.
+
+## 8. Wording that I accept for the sheet
+
+> **Theorem (computer-assisted).** Let n ∈ {5, 6, 7, 8}. Every origin-symmetric convex body K ⊂ ℝⁿ satisfying (1) is an ellipsoid. No smoothness, further symmetry or closeness to an ellipsoid is assumed.
+>
+> The proof reduces the problem by hand to finitely many inequalities for explicit functions of three variables. They are verified in interval arithmetic with 150, 124, 152 and 204 sets of multipliers. A second verification with programs that were written independently confirms this.
+
+With the theorem for n ≥ n₀ the problem is open for n = 3, 4 and for 9 ≤ n < n₀. The status of the problem as stated (all n ≥ 3) stays "partial".

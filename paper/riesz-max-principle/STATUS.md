@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**22 December 2026, 15:15 PT: outdated status sentences corrected.** Abstract, Sections 1.2, 1.4 and 8 (the maximum principle holds for 1 < s < 4/3 + η_d; variant of the compactness step for 1 < s < d − 1; Question 6 is answered); references [Iva], [N047]; 17 pages instead of 16. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 7d603df298ad6d7356640daa99275472, `main.pdf` md5 20f9516aed3584f884d30f8c132451fa, 17 pages (other md5 sums in this file are older).
+
 ## Version 1.1 (00:27 PT, 22 December 2026): one passage on the state of two related questions; the paper stays FINAL
 
 Section 1.1 quotes the David–Semmes question for integers 1 < n < d−1, and the unboundedness of the s-Riesz transform for non-integer 1 < s < d−1, as questions that wait for a maximum principle. Three sentences are added: the first question is answered (unrefereed preprint of 24 September 2026; proof checked twice by this project, problem sheet N046), the second in part (problem sheet N045), both without a maximum principle; the maximum principle itself is not settled by this. References [N045], [UR26] added.

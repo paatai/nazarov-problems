@@ -1,3 +1,5 @@
+**22 December 2026, 15:15 PT: outdated status sentences corrected.** Abstract; Section 10, paragraph "The problem" and the end of the note (Problem 5 is settled for all n ≥ n₀, open for 3 ≤ n < n₀); reference [Iv26b]. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 1477964d56eea459edef2be824ebd8b7, `main.pdf` md5 a113ca44b0cfb095fd6715ea8c1a7514, 45 pages (other md5 sums in this file are older).
+
 ## Version 5.1 (02:15 PT, 22 December 2026): bodies of revolution are settled in every dimension; the paper stays FINAL
 
 Section 10 and three other places called the problem open, or not decided, for bodies of revolution in ℝ³ and in odd dimensions n ≥ 5. It has been settled since for all bodies of revolution, n ≥ 3, with a positive answer (`paper/busemann-petty-revolution`, Theorem 2; sheet N112, item (viii)). Changed: a sentence in the abstract, Remark 2.11, the end of Section 5.2, four paragraphs of Section 10; a dated note at the end of Section 10; reference [Iv26] added. For bodies without symmetry the problem is still open, and the paper says so.

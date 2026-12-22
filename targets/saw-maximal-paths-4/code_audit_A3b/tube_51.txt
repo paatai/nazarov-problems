@@ -1,0 +1,15 @@
+d=3 p=0.5 m=1 |x|=1e+02  P(some closed cross-section)=0.2076
+d=3 p=0.5 m=1 |x|=1e+03  P(some closed cross-section)=0.8582
+d=3 p=0.5 m=1 |x|=1e+06  P(some closed cross-section)=1
+d=3 p=0.5 m=1 |x|=1e+09  P(some closed cross-section)=1
+d=3 p=0.5 m=1 |x|=1e+12  P(some closed cross-section)=1
+d=3 p=0.5 m=2 |x|=2e+02  P(some closed cross-section)=7.123e-06
+d=3 p=0.5 m=2 |x|=1e+03  P(some closed cross-section)=2.977e-05
+d=3 p=0.5 m=2 |x|=1e+06  P(some closed cross-section)=0.02936
+d=3 p=0.5 m=2 |x|=1e+09  P(some closed cross-section)=1
+d=3 p=0.5 m=2 |x|=1e+12  P(some closed cross-section)=1
+d=3 p=0.7 m=1 |x|=1e+02  P(some closed cross-section)=0.00234
+d=3 p=0.7 m=1 |x|=1e+03  P(some closed cross-section)=0.01947
+d=3 p=0.7 m=1 |x|=1e+06  P(some closed cross-section)=1
+d=3 p=0.7 m=1 |x|=1e+09  P(some closed cross-section)=1
+d=3 p=0.7 m=1 |x|=1e+12  P(some closed cross-section)=1

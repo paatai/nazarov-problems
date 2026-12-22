@@ -20,7 +20,7 @@ def J(n,b,j):       # int_0^b x^j (1-x)^(n-1) dx, exact
     return sum(Fr((-1)**i*comb(n-1,i),i+j+1)*b**(i+j+1) for i in range(n))
 def Tmax_up(n,q):   # upper bound for T_max at the constant q (decreasing in q): use beta_- with Q(beta_-)<=q
     lo,hi=Fr(1,10**6),Fr(1)
-    assert lo/(2*J(n,lo,0))<=q
+    if lo/(2*J(n,lo,0))>q: return Fr(1,3)       # q close to 1/2 or smaller: T<=1/3 for every density that is non-increasing on [0,1]
     for _ in range(44):
         m=(lo+hi)/2; m=Fr(round(m*2**50),2**50)
         if m/(2*J(n,m,0))<=q: lo=m
@@ -118,7 +118,7 @@ def sigma(x,rho,D,c,w,ts,ks,r):
     for sg in (S+2*Zm*D/Ym,S+np.sqrt(np.maximum(-Y,0)*4*Zm),0*S,S):
         sg=np.maximum(sg,0); v=-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Zm)); k=v<best; best=np.where(k,v,best); arg=np.where(k,sg,arg)
     return arg
-def cells(x,c1,c2,v1,v2,w1,w2,n0=(28,12),maxdepth=11,excl=None,stat=None):
+def cells(x,c1,c2,v1,v2,w1,w2,n0=(28,12),maxdepth=30,maxcells=60000,stat=None):
     n=x['n']; r=rlo(n,c1,v2,w1); R=Rhi(n,c2,v1,w2)
     if r>=1: return True
     ts=np.array(x['ts'],float); ks=np.array(x['k'],float); l3=Fr(x['l'][3]); mv=iv(max(-l3*v1,-l3*v2)) if not x.get('near') else iv(-l3)
@@ -129,7 +129,6 @@ def cells(x,c1,c2,v1,v2,w1,w2,n0=(28,12),maxdepth=11,excl=None,stat=None):
         # drop cells outside the domain:  h>=rho1/(1-D1)=h1 ;  outside if h1>R or  (h1 rho1-r^2)>0 and (rho2^2-r^2)(R^2-r^2) < (h1 rho1-r^2)^2
         p1,p2,D1=I(X[:,0]),I(X[:,1]),I(X[:,2]); h1=p1/(1.-D1); z=h1*p1-r2; q=(p2.sq()-r2)*RR; out=(h1.lo>Rf)|((z.lo>0)&(z.sq().lo>q.hi))
         X=X[~out]
-        if excl is not None: X=X[~excl(X)]
         if len(X)==0: break
         tot+=len(X); mid=np.stack([(X[:,0]+X[:,1])/2,(X[:,2]+X[:,3])/2],1); rad=up(np.stack([np.maximum(mid[:,0]-X[:,0],X[:,1]-mid[:,0]),np.maximum(mid[:,1]-X[:,2],X[:,3]-mid[:,1])],1)); sg=sigma(x,mid[:,0],mid[:,1],cm,wm,ts,ks,r); ind=[(X[:,1]<=tj)*1. for tj in ts]
         N=len(X); one=np.ones(N)
@@ -139,7 +138,7 @@ def cells(x,c1,c2,v1,v2,w1,w2,n0=(28,12),maxdepth=11,excl=None,stat=None):
         c_=[up(mg(0)*rad[:,0]),up(mg(1)*rad[:,1]),up(mg(2)*cr),up(mg(3)*wr)]; bound=np.minimum(up(up(up(up(V.hi+c_[0])+c_[1])+c_[2])+c_[3]),G.v.hi)
         bad=~(bound<0); X=X[bad]; k0,k1=c_[0][bad]>.5*c_[1][bad],c_[1][bad]>.5*c_[0][bad]
         if len(X)==0: break
-        if len(X)>400000: return False
+        if len(X)>maxcells: return False
         def split(Z,a):       # halve the cells Z in the coordinate a (0: rho, 1: D)
             m_=(Z[:,2*a]+Z[:,2*a+1])/2; P_,Q_=Z.copy(),Z.copy(); P_[:,2*a+1]=m_; Q_[:,2*a]=m_; return np.concatenate([P_,Q_])
         X=np.concatenate([split(X[k0&~k1],0),split(X[k1&~k0],1),split(split(X[k0&k1],0),1),split(X[~k0&~k1],0)])
@@ -152,7 +151,7 @@ def verify_box(x,depth=4,stat=None):
     c1,c2,v1,v2,w1,w2=[Fr(z) for z in x['box']]; todo=[(c1-EPS,c2+EPS,w1-EPS,w2+EPS,0)]; v1-=EPS; v2+=EPS
     while todo:
         a,b,s,t,k=todo.pop()
-        if cells(x,a,b,v1,v2,s,t,stat=stat,maxdepth=12 if k<depth else 20): continue
+        if cells(x,a,b,v1,v2,s,t,stat=stat,maxcells=60000 if k<depth else 400000): continue
         if k>=depth: return False,'U at c in [%.5f,%.5f], w in [%.5f,%.5f]'%(a,b,s,t)
         if k%2==0: m=(a+b)/2; todo+=[(a,m,s,t,k+1),(m,b,s,t,k+1)]
         else: m=(s+t)/2; todo+=[(a,b,s,m,k+1),(a,b,m,t,k+1)]

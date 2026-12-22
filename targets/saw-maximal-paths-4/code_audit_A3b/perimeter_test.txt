@@ -1,0 +1,7 @@
+part 1 2 16 0.75 3 120 {'configurations': 72, 'landings': 14, 'balls': 26208, 'balls with contacts': 544, 'premise fails': 48, 'max 100*|UU|/m': 100, 'growth steps': 484}
+part 1 2 22 0.7 5 60 {'configurations': 100, 'landings': 24, 'balls': 58128, 'balls with contacts': 1473, 'premise fails': 80, 'max 100*|UU|/m': 100, 'growth steps': 996}
+part 2 2 18 0.7 4 60 {'balls': 25618, 'with contacts': 2862, 'radius>=1, contacts': 2413, 'max 100*|UU|/m': 100}
+part 2 3 9 0.4 5 40 {'balls': 31146, 'with contacts': 3484, 'radius>=1, contacts': 2657, 'max 100*|UU|/m': 100}
+part 2 3 10 0.5 8 30 {'balls': 38318, 'with contacts': 4686, 'radius>=1, contacts': 2987, 'max 100*|UU|/m': 150}
+part 2 3 11 0.35 9 14 {'balls': 44306, 'with contacts': 5205, 'radius>=1, contacts': 3314, 'max 100*|UU|/m': 150}
+no failure
