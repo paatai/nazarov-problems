@@ -1,1 +1,2 @@
 regular hexagon                    eta=1e-02  F(K1) from 7.1e-03 to 2.7e-02   F(K2)/F(K1): smallest 1.2787  median 1.3178  largest 1.3596
+hexagon with one short side        eta=1e-02  F(K1) from 4.4e-03 to 3.5e-02   F(K2)/F(K1): smallest 1.1914  median 1.2540  largest 1.3087

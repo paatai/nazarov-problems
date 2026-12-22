@@ -7942,7 +7942,7 @@ problems:
   - quasi-periodic sets
   - superlevel sets of Hölder functions
   recorded: '2026-12-22 03:29 PT'
-  recorded_commit: '876c7834'
+  recorded_commit: 'ae7d33b5'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)

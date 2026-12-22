@@ -1,3 +1,4 @@
+// Compile: g++ -O2 -march=native -frounding-math -ffp-contract=off -std=c++17 -o verify verify.cpp
 // Rigorous verification of the certificates in certificates.txt (interval arithmetic with outward rounding, branch and bound,
 // mean value form with first derivatives by automatic differentiation).  Notation: see blind_reconstruction_A.md, sections 4-7.
 // Usage: verify certificates.txt
