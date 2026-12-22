@@ -1,0 +1,2 @@
+U(0,1) = 22.029530198512401463
+E[U;open] = 16.035031309928381469   constant for P(open, chain reaches T) T^eta = 0.68342207693801950688   conditional on open: 1.3668441538760390138

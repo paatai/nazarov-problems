@@ -1,0 +1,1 @@
+eta=0.5 nu(0)=3.0718e-04  rel. errors: normalization 0.0033, weights 0.0063

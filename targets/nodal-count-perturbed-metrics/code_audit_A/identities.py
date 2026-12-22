@@ -26,8 +26,21 @@ et = sp.Matrix([e1, e2]); G2 = (et.T*Z*et)[0]/2; X = lambda K: sum(sp.diff(G2, x
 lin = W1*e1 + W2*e2; quad = sum(W*sp.diff(G2, t) for W, t in ((W1, th1), (W2, th2)))
 print("Lemma 3.1: X_{G2}(omega.eta) = -(1/2)<(omega.dZ)eta,eta>:", sp.expand(X(lin) + quad) == 0)
 
-# amplitude: great circle C_x and b_inf = cos 2phi: |d_tau b| = 2|sin 2phi| |x2|/(1-z2^2)
-print("Lemma 8.2 of [P] used in (H3): checked in the report by hand (x2^2 + (x1 cos p + x3 sin p)^2 = x2^2/(1-z2^2))")
+# (H3) for the limit function b_inf = cos 2phi (phi = longitude about e2): on C_x one has |d_tau b_inf| = 2|sin 2phi||x2|/(1-z2^2), and
+# x2^2/(1-z2^2) = x2^2 + (x1 cos phi + x3 sin phi)^2, so the two values at phi = +-phi0 differ by 4|sin 2phi0| |x1 x3 sin 2phi0|/|x2|.
+import numpy as np
+rng = np.random.default_rng(1); worst = 0.0
+for _ in range(2000):
+    x = rng.normal(size=3); x /= np.linalg.norm(x); E = rng.uniform(-.95, .95); p0 = .5*np.arccos(E)
+    if min(abs(x)) < .05: continue
+    vals = []
+    for ph in (p0, -p0):
+        w = x[0]*np.cos(ph) + x[2]*np.sin(ph); c = 1/np.sqrt(1 + (w/x[1])**2); z = np.array([c*np.cos(ph), -c*w/x[1], c*np.sin(ph)])
+        ta = np.cross(x, z); f_ = lambda s: (lambda q: (q[0]**2 - q[2]**2)/(q[0]**2 + q[2]**2))(np.cos(s)*z + np.sin(s)*ta)
+        d = (f_(1e-6) - f_(-1e-6))/2e-6; vals.append(abs(d)); worst = max(worst, abs(z @ x), abs(f_(0) - E))
+        worst = max(worst, abs(abs(d) - 2*np.sin(2*p0)*abs(x[1])/(1 - z[1]**2))/max(1, abs(d)))
+    worst = max(worst, abs(abs(vals[0] - vals[1]) - 4*np.sin(2*p0)**2*abs(x[0]*x[2])/abs(x[1]))/max(1, max(vals)))
+print("(H3) for cos 2phi: formulas for |d_tau b| and for the difference of the two values, largest relative error %.1e" % worst)
 
 # Proposition 6.1: exponents of R.  cell length s1, |J| = R^-9/10, partners R*rho*R^{1/10}, cells 1 + R^{-2}/(rho s1), measure R^-3/rho
 s1, Jl = Q(-19, 10), Q(-9, 10); best = None
@@ -38,5 +51,3 @@ for rho in (Q(-4, 5), Q(0)):
 print("Proposition 6.1: total exponent", 2 + (-Jl) + best, "= 2 - 3/10:", 2 + (-Jl) + best == 2 - Q(3, 10))
 print("Corollary 6.2: measure of the bad set R^%s (summable over R_n)" % (2 - Q(3, 10) - (2 - Q(1, 10))))
 print("quasimode error h*(h+varpi)^6 with varpi = h^{9/10}: h^%s <= h^4" % (1 + 6*Q(9, 10)))
-import math
-print("Step (C2), widths: sum over j in Z^2 of |j|^-3 converges:", sum(1/math.hypot(a, b)**3 for a in range(-60, 61) for b in range(-60, 61) if (a, b) != (0, 0)) < 10)

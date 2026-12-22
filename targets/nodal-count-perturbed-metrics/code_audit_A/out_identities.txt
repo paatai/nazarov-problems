@@ -2,10 +2,9 @@
 (4.2) dP/dI2 = -eps B'(r): True ; Euler I.dP/dI = P: True
 (C4) omega~.Delta = m omega.(s alpha' - alpha): True
 Lemma 3.1: X_{G2}(omega.eta) = -(1/2)<(omega.dZ)eta,eta>: True
-Lemma 8.2 of [P] used in (H3): checked in the report by hand (x2^2 + (x1 cos p + x3 sin p)^2 = x2^2/(1-z2^2))
+(H3) for cos 2phi: formulas for |d_tau b| and for the difference of the two values, largest relative error 4.3e-10
   rho = R^-4/5: partners R^3/10, cells R^7/10, measure per cell R^-11/5, product R^-6/5
   rho = R^0: partners R^11/10, cells R^0, measure per cell R^-3, product R^-19/10
 Proposition 6.1: total exponent 17/10 = 2 - 3/10: True
 Corollary 6.2: measure of the bad set R^-1/5 (summable over R_n)
 quasimode error h*(h+varpi)^6 with varpi = h^{9/10}: h^32/5 <= h^4
-Step (C2), widths: sum over j in Z^2 of |j|^-3 converges: True

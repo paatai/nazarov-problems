@@ -1,0 +1,23 @@
+Output of aud8_convert.py. A line 'l0=8: uniform piece' means that the coefficient test needs a larger l0; the smaller l are then treated one by one.
+(15,56): s = 15, exponents in [-8,1], d = 56, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED  [0s]
+   (17,56) l0=8: uniform piece
+(17,56): s = 17, exponents in [-9,1], d = 56, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED  [0s]
+   (19,56) l0=8: uniform piece
+(19,56): s = 19, exponents in [-10,1], d = 56, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED  [0s]
+   (21,53) l0=8: uniform piece
+(21,53): s = 21, exponents in [-11,1], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED  [0s]
+   (23,53) l0=8: uniform piece
+(23,53): s = 23, exponents in [-12,1], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED  [0s]
+   (25,53) l0=8: uniform piece
+(25,53): s = 25, exponents in [-13,1], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED  [0s]
+   (27,53) l0=8: uniform piece
+(27,53): s = 27, exponents in [-14,1], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED  [1s]
+   (29,53) l0=8: uniform piece
+(29,53): s = 29, exponents in [-15,1], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED  [1s]
+   (31,53) l0=8: uniform piece
+(31,53): s = 31, exponents in [-16,1], d = 53, l >= 16 in one piece and l = 0,...,15 one by one: VERIFIED  [1s]
+(33,53): s = 33, exponents in [-17,1], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED  [1s]
+(35,53): s = 35, exponents in [-18,1], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED  [2s]
+(37,53): s = 37, exponents in [-19,1], d = 53, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED  [2s]
+(43,57): s = 43, exponents in [-22,1], d = 57, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED  [4s]
+(49,57): s = 49, exponents in [-25,1], d = 57, l >= 8 in one piece and l = 0,...,7 one by one: VERIFIED  [8s]

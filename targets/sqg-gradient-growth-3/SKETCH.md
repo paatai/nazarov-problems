@@ -52,5 +52,14 @@ Class 𝒦: 2π-periodic, odd in y, invariant under z ↦ (π,π)−z.
 5. *Front near O.* Functional 𝒫 of 5a in the box |x| ≤ ρ, |y| ≤ Y = bM^ε, ρ between b^{1/2} and M^{-1/8}. Error at the top of the box: viscous tail κb/y; its deviation is controlled in L²_x by 𝒫 itself with the factor κ/b; the haze from upstream is x-independent up to negligible terms and is put into B.
 6. *Conclusion.* 𝒫(T) ≪ bκ²ρ forces a gradient ≥ c b/κ·M^{-ε}, ratio M^{1/2+η-ε}.
 
+## 5d. Two simplifications (about 05:00 PT)
+(1) *Pointwise dissipation inequality.* For z′ = z+(a,τ), θ = B(Z), θ′ = B(Z′):
+ (Z−y)(θ−θ′) − ∫_y^Z (B(s)−B(s+τ)) ds − [p(z)−p(z′)] = 𝔅(Z+τ) − 𝔅(Z′) − B(Z′)(Z+τ−Z′) ≥ 0 (𝔅′ = B increasing).
+Integrate against the kernel of Λ: (Z−y)Λθ − ∫_y^ZΛB ≥ Λp. Hence
+ **D_t p + κΛp ≤ −λp − w(u₂+λy).**
+No symmetrization is needed, and cut-offs are harmless.
+(2) *Better L² bound.* The plateau contributes the linear term 𝒢 = ∫_{N_s}(s|θ| − ψ_bθ) ≥ 0 to 𝒜(θ)−𝒜(θ_b). By the barrier the plateau fluid stays on its streamlines, so 𝒢(t) ≥ 𝒢(0) − C(bε_v + b²log + κ)T. Subtracting it gives ‖θ−θ_b‖₂ ≤ C b log(1/κ) instead of Cb^{1/2}. Then all upstream errors are far below the tolerance.
+(3) Top of the box: backward stochastic representation with jumps below Y/8; the source is estimated in L²_x by 𝒫.
+
 ## 6. Beyond M
 Active layers (Silvestre, December 2026, unrefereed): a layer with a slowly growing wave creates a new hyperbolic point with the much larger rate b/width. J generations would give M^{J-}; nested layers present at time 0 give at most exp(c log² M). Needs control of the unstable modes at each generation.

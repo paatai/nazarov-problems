@@ -1191,7 +1191,7 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the m-dimensional Riesz transform in ℝⁿ, 1 < m < n, two criteria are proved if n ≤ 11; for n ≥ 12 if min(m, n − m) ≤ 3, if min(m, n − m) = 4 and n ≤ 15, and if min(m, n − m) = 5 and n = 12. (1) The Riesz transform is bounded on L²(μ), μ non-atomic, if and only if μ has growth of degree m and the Jones energy condition (β-numbers) holds for all cubes; new is the necessity for 1 < m < n − 1 and measures that are not AD-regular. (2) The same with an explicit form in place of the Jones energy that plays the role of the total Menger curvature: for each fixed point it is a sum of squares, although no non-negative function of three points exists for m ≥ 2 (Farag). So the problem is answered completely for n ≤ 11. Open: the necessity in (1) for the other pairs (the first one is m = 6, n = 12), and there, by the solution of N046, only for measures that are not AD-regular'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the m-dimensional Riesz transform in ℝⁿ, 1 < m < n, two criteria are proved if n ≤ 52, and in every dimension if m ≤ 13 or n − m ≤ 3 (and for some further pairs). (1) The Riesz transform is bounded on L²(μ), μ non-atomic, if and only if μ has growth of degree m and the Jones energy condition (β-numbers) holds for all cubes; new is the necessity for 1 < m < n − 1 and measures that are not AD-regular. (2) The same with an explicit form in place of the Jones energy that plays the role of the total Menger curvature: for each fixed point it is a sum of squares, although no non-negative function of three points exists for m ≥ 2 (Farag). Open: the necessity in (1) for n ≥ 53, m ≥ 14 and n − m ≥ 4 (some of these pairs are also settled; the first open one is m = 20, n = 53), and there, by the solution of N046, only for measures that are not AD-regular. The method cannot cover all pairs: if m ≥ 62 and n − m ≥ 36, or m ≥ 32 and n − m ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates)'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634; codimension 1 solved
@@ -1206,10 +1206,10 @@ problems:
   - label: Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); necessity for AD-regular measures, all m (N046)
     url: https://doi.org/10.83295/x64v-efgw
     locator: Thm 1.3
-  target: riesz-square-function
+  target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: Criteria with β-numbers and of Menger curvature type for the L²-boundedness of the m-dimensional Riesz transform of a measure in ℝⁿ, if n ≤ 11, and if min(m, n−m) ≤ 3 in every dimension
+  short_title: Criteria with β-numbers and of Menger curvature type for the L²-boundedness of the m-dimensional Riesz transform of a measure in ℝⁿ, if n ≤ 52, and in every dimension if m ≤ 13 or n−m ≤ 3
   keywords:
   - Riesz transforms
   - Menger curvature
@@ -1218,6 +1218,7 @@ problems:
   - measures with polynomial growth
   - T1 theorem
   - square functions
+  - null forms
   recorded: '2026-12-22 00:15 PT'
   recorded_commit: 'ef60b151'
 - id: N038
@@ -1331,12 +1332,12 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture is proved in ℝ^d for all non-integer s ∈ (1, d) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs the boundedness of the s-Riesz transform in L²(μ), μ non-atomic, implies the Wolff energy bound for every cube, and γ_{s,+}(E) ≤ C · C_{2(d−s)/3, 3/2}(E) for every compact set E; so all seven formulations on the sheet are answered, completely for d ≤ 11. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions. New for 1 < s < d − 1 as far as we can tell; known before for s < 1 (Mateu–Prat–Verdera) and for d − 1 < s < d (Jaye–Nazarov–Reguera–Tolsa). Open: d ≥ 12 and s_d < s < d − s_d. An earlier verified result stays on the sheet: for every 0 < s < d the bound holds for balanced measures on Cantor-type sets in which every cell has many well-separated children'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture is proved in ℝ^d for all non-integer s ∈ (1, d) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs the boundedness of the s-Riesz transform in L²(μ), μ non-atomic, implies the Wolff energy bound for every cube, and γ_(s,+)(E) ≤ C · C_(2(d−s)/3, 3/2)(E) for every compact set E; so all seven formulations on the sheet are answered. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions. The simplest form of the identity works for d ≤ 11 or min(s, d − s) ≤ 3; for the other pairs a kernel is added that does not change the triple integral (rational functions of the squared distances with positivity proved in exact arithmetic for some odd s, and integration over additional variables for the rest). New for 1 < s < d − 1 as far as we can tell; known before for s < 1 (Mateu–Prat–Verdera) and for d − 1 < s < d (Jaye–Nazarov–Reguera–Tolsa). Open: d ≥ 51, s > 13 and d − s > 3 (some of these pairs are also settled). The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); this is no evidence against the conjecture. An earlier verified result stays on the sheet: for every 0 < s < d the bound holds for balanced measures on Cantor-type sets in which every cell has many well-separated children'
   openness_file: catalog/openness/B_riesz.md
-  target: riesz-square-function
+  target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: The Mateu–Prat–Verdera conjecture (a bounded s-Riesz transform implies finite Wolff energy, s not an integer) is true in ℝ^d for d ≤ 11, and for min(s, d−s) ≤ 3 in every dimension
+  short_title: The Mateu–Prat–Verdera conjecture (a bounded s-Riesz transform implies finite Wolff energy, s not an integer) is true in ℝ^d for d ≤ 50, and in every dimension for s ≤ 13 and for d−s ≤ 3
   keywords:
   - Riesz transforms
   - Wolff energy
@@ -1345,6 +1346,8 @@ problems:
   - square functions
   - spherical harmonics
   - Mellin transform
+  - null forms
+  - three-point kernels
   - Cantor sets
   recorded: '2026-12-22 00:15 PT'
   recorded_commit: 'ef60b151'
@@ -1415,12 +1418,12 @@ problems:
   year: 2011
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: proved in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs a finite measure μ with ℋ^s(supp μ) < ∞ is zero if it has growth μ(B(x, r)) ≤ Λr^s and a bounded s-Riesz transform on L²(μ), or if its s-Riesz transform is a bounded function; so both forms of the problem are answered, completely for d ≤ 11. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions; this gives finite Wolff energy, hence zero s-density almost everywhere. No maximum principle is used. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 12 and s_d < s < d − s_d. An earlier verified result stays on the sheet: for every 0 < s < d the statement holds for balanced measures on Cantor-type sets in which every cell has many well-separated children, also when the lower density vanishes everywhere'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: proved in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs a finite measure μ with ℋ^s(supp μ) < ∞ is zero if it has growth μ(B(x, r)) ≤ Λr^s and a bounded s-Riesz transform on L²(μ), or if its s-Riesz transform is a bounded function; so both forms of the problem are answered. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions (sheet of N041); this gives finite Wolff energy, hence zero s-density almost everywhere. No maximum principle is used. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 51, s > 13 and d − s > 3 (some of these pairs are also settled). The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates). An earlier verified result stays on the sheet: for every 0 < s < d the statement holds for balanced measures on Cantor-type sets in which every cell has many well-separated children, also when the lower density vanishes everywhere'
   openness_file: catalog/openness/B_riesz.md
-  target: riesz-square-function
+  target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: For non-integer s the s-Riesz transform of a nonzero s-dimensional measure in ℝ^d is unbounded, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
+  short_title: For non-integer s the s-Riesz transform of a nonzero s-dimensional measure in ℝ^d is unbounded, if d ≤ 50, and in every dimension if s ≤ 13 or d−s ≤ 3
   keywords:
   - Riesz transforms
   - Hausdorff measure
@@ -1428,6 +1431,7 @@ problems:
   - Wolff energy
   - density of measures
   - square functions
+  - null forms
   - Cantor sets
   recorded: '2026-12-22 00:15 PT'
   recorded_commit: 'ef60b151'
@@ -1563,7 +1567,7 @@ problems:
   year: 2012
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes for all integers 1 < n < d − 1 if d ≤ 11; for d ≥ 12 if min(n, d − n) ≤ 3, if min(n, d − n) = 4 and d ≤ 15, and if min(n, d − n) = 5 and d = 12. For these pairs every ℋⁿ-measurable set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ whose n-Riesz transform is bounded on L²(ℋⁿ|E) is n-rectifiable, without any assumption on the lower density; so the problem is answered completely for d ≤ 11. The proof bounds a square function by the Riesz transform through an exact identity, and then uses theorems of Jaye–Nazarov–Tolsa, Edelen–Naber–Valtorta and Azzam–Tolsa. It does not use the solution of N046 (AD-regular measures, all pairs). New for 1 < n < d − 1 as far as we can tell. Open: the other pairs (the first one is n = 6, d = 12), and there, by the solution of N046, only sets whose lower density vanishes almost everywhere'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes for all integers 1 < n < d − 1 if d ≤ 52, and in every dimension if n ≤ 13 or d − n ≤ 3 (and for some further pairs). For these pairs every ℋⁿ-measurable set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ whose n-Riesz transform is bounded on L²(ℋⁿ|E) is n-rectifiable, without any assumption on the lower density. The proof bounds a square function by the Riesz transform through an exact identity (sheet of N041), and then uses theorems of Jaye–Nazarov–Tolsa, Edelen–Naber–Valtorta and Azzam–Tolsa. It does not use the solution of N046 (AD-regular measures, all pairs). New for 1 < n < d − 1 as far as we can tell. Open: d ≥ 53, n ≥ 14 and d − n ≥ 4 (some of these pairs are also settled; the first open one is n = 20, d = 53), and there, by the solution of N046, only sets whose lower density vanishes almost everywhere. The method cannot cover all pairs: if n ≥ 62 and d − n ≥ 36, or n ≥ 32 and d − n ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates)'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); the AD-regular case only (N046)
@@ -1575,10 +1579,10 @@ problems:
   - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); the theorem is known for n = 1 and n = d − 1
     url: https://doi.org/10.1137/25M1804054
     locator: Thm 4.3
-  target: riesz-square-function
+  target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: A set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ and bounded n-Riesz transform is n-rectifiable, for 1 < n < d − 1 if d ≤ 11, and if min(n, d−n) ≤ 3 in every dimension
+  short_title: A set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ and bounded n-Riesz transform is n-rectifiable, for 1 < n < d − 1 if d ≤ 52, and in every dimension if n ≤ 13 or d−n ≤ 3
   keywords:
   - Riesz transforms
   - rectifiability
@@ -1587,6 +1591,7 @@ problems:
   - square functions
   - beta numbers
   - lower density
+  - null forms
   recorded: '2026-12-22 00:15 PT'
   recorded_commit: 'ef60b151'
 - id: N051
@@ -1805,12 +1810,12 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs the boundedness of the d Riesz kernels x_j/|x|^{s+1} on L²(μ), μ non-atomic, already implies the Wolff energy bound for every cube, and they are homogeneous odd kernels; so the problem is answered completely for d ≤ 11. This is the Mateu–Prat–Verdera conjecture (N041) for these pairs; the proof is on the sheet of N041. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 12 and s_d < s < d − s_d; there the other homogeneous kernels may help'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs the boundedness of the d Riesz kernels x_j/|x|^(s+1) on L²(μ), μ non-atomic, already implies the Wolff energy bound for every cube, and they are homogeneous odd kernels. This is the Mateu–Prat–Verdera conjecture (N041) for these pairs; the proof is on the sheet of N041. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 51, s > 13 and d − s > 3 (some of these pairs are also settled); there the other homogeneous kernels may help. The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates)'
   openness_file: catalog/openness/B_riesz.md
-  target: riesz-square-function
+  target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
+  short_title: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 50, and in every dimension if s ≤ 13 or d−s ≤ 3
   keywords:
   - Calderón–Zygmund operators
   - homogeneous odd kernels
@@ -1818,6 +1823,7 @@ problems:
   - Wolff energy
   - non-integer dimension
   - square functions
+  - null forms
   recorded: '2026-12-22 00:15 PT'
   recorded_commit: 'ef60b151'
 - id: N057

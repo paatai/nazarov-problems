@@ -14,10 +14,10 @@ Continuation of `riesz-square-function` ([I]). There ∫|R^sμ|²dμ is written 
 | `blind_statements_A.md`, `blind_hints_A.md` | be61797db73eff50d1673f2b5438c36b, d7f2c4764bbbb1fe0bfc57ada8705058 | statements and hints for the second reader (hints not opened) |
 | `blind_reconstruction_A.md` | d4c37c269b7c7468d7133c0bd0295f66 | blind reconstruction of Theorems 1–3, level 1 (statements only; final 03:31 PT) |
 | `blind_statements_A2.md`, `blind_hints_A2.md` | dfdfa85d7b6bb4fdda06310e07639ad6, a55e3abf99fbee6739d6390c278e83fc | the same for Theorems 4–6 (hints not opened) |
-| `blind_reconstruction_A2.md` | 616213b2edaaaf0e6b49859ab1056693 | blind reconstruction of Theorems 4–6, level 1 (final 04:07 PT) |
+| `blind_reconstruction_A2.md` | 616213b2edaaaf0e6b49859ab1056693 | blind reconstruction of Theorems 4–6, level 1 (verdict 04:07 PT; final 04:35 PT, with a literature section) |
 
-*Programs that belong to a proof* (positivity of explicit polynomials, exact integer or rational arithmetic): `code_A/verify_alldim.py`, `code_A/verify_fd.py`, `code_A2/verify_dual.py`; the same certificates again with other methods: `code_audit_A/aud1_exact.py`, `code_audit_A/aud4_dual.py`; other certificates, found and verified by the second reader: `code_blind_A/verify.py`, `code_blind_A/crosscheck.py`, `code_blind_A2/verify_certificates.py`, `code_blind_A2/second_check.py`.
-Everything else in the code folders is numerical evidence; no proof uses it.
+*Programs that belong to a proof* (positivity of explicit polynomials, exact integer or rational arithmetic): `code_A/verify_alldim.py`, `code_A/verify_fd.py`, `code_A2/verify_dual.py`; the same certificates again with other methods: `code_audit_A/aud1_exact.py`, `code_audit_A/aud4_dual.py`, `code_audit_A/aud8_convert.py`; other certificates, found and verified by the second reader: `code_blind_A/verify.py`, `code_blind_A/crosscheck.py`, `code_blind_A2/verify_certificates.py`, `code_blind_A2/second_check.py`.
+Everything else in the code folders is numerical evidence; no proof uses it. `code_A3/` is later work and not part of this record.
 
 ## Verdict (22 December 2026): VERIFIED
 Let 1 < s < d, d an integer, s real. (s,d) is *positive* if there is a kernel B_x+N_x, N_x a null form (its sum over the three vertices vanishes), with the size bound (A2) and with multipliers b_l(τ) ≥ c_lτ²(1+|τ|)^(−N_l), b_1(τ) ≥ c_1(1+|τ|)^(−N_1).
@@ -35,7 +35,7 @@ Let 1 < s < d, d an integer, s real. (s,d) is *positive* if there is a kernel B_
 | Statement | Audit | Blind |
 |---|---|---|
 | Theorem 1(a)–(c) | yes, own exact program for the certificates | yes, own certificates |
-| Theorem 1(d) | yes, own exact program for all 14 certificates | in part, with own certificates: integers d = 51, and d = 52 except n = 48; not the pairs with d₁ = 56, 57 |
+| Theorem 1(d) | yes, own exact program for all 14 certificates | in part, with own certificates: integers d = 51, and d = 52 except n = 48; not the pairs with d₁ = 56, 57. For the record all 14 certificates of the constructor were also verified with the program and the criterion of the blind reconstruction (`code_audit_A/aud8_convert.py`) |
 | Theorem 3 | yes | yes |
 | Theorem 2: Wolff energy, zero measures, rectifiability (N041(a), (b), N045(a), N050, N056), N046 | yes | yes |
 | Theorem 2: capacity form and bounded potentials (N041(c), N045(b)), criteria of N037 | yes: the proofs of [I] use only the properties of the kernel that every positive pair has | no; for the kernel of [I] see `riesz-square-function/AUDIT.md` (audit and third reading) |

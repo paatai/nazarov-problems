@@ -1,87 +1,90 @@
 Curated by Paata Ivanisvili
 
-# Reflectionless measures for the s-Riesz transform: the endpoint of the growth theorem, and notes on the open directions
+# Reflectionless measures for the s-Riesz transform: planarity at small scales and the endpoint of the growth theorem, for all non-integer s
 
-Constructor A, second part. Started Tuesday 22 December 2026, 04:35 PT. This file supplements `constructor_A.md` (md5 5b7bfee3ee863cacacdef634796fd4ee), which is not changed; "[A, 4.5]" means Section 4.5 of that file. The notation of [A] is used (nice, θ_μ, χ_R, ν=χ_Rμ, h_κ, κ_c=2(2-s), D_ν, δ_ν, W_τ, S_δ, J^0(κ,ε,R)).
+Constructor A, second part. Started Tuesday 22 December 2026, 04:35 PT; this version 22 December 2026, 05:30 PT. This file supplements `constructor_A.md` (md5 5b7bfee3ee863cacacdef634796fd4ee), which is not changed. "[A, 4.5]" means Section 4.5 of that file, "[A, (B.3)]" formula (B.3) of its Section 7B. The notation of [A] is used: nice, θ_μ, χ_R, ν=χ_Rμ, h_κ, H_κ, S_δ, J^0(κ,ε,R), (P), (NI).
 
-**Status: PARTIAL.** Proved: Theorem A2.1 below. The other sections are notes (computations and numerical experiments, tagged as such).
+**Status: PARTIAL (complete proofs of Theorems A2.1 and A2.2).** Section 4 contains notes that are not proofs; they are tagged.
 
 ---
 
-# 1. The endpoint of Theorem 2(b) for 1<s<2
+# 1. Claims
 
-**Theorem A2.1.** Let d>=3 and 4/3<=s<2, and let μ be a nice reflectionless measure for the s-Riesz transform in R^d. If
+Let k be an integer, 2<=k<=d-1. For a measure ν on R^d put ν^{x,r}(F)=r^{-k}ν(x+rF), M:=2k+6,
 
-    limsup_{R->∞} R^{-4/3} μ(B(0,R)) < ∞,
+    𝓕_k={f in C^2(R^d): |∂^αf(y)|<=(1+|y|)^{-M} for |α|<=2},  ||T||_*=sup{|∫f dT| : f in 𝓕_k},  N_ν(x,r)=∫(1+|y|)^{-M}dν^{x,r}(y),
 
-then μ=0. In other words, limsup_{R->∞}R^{-4/3}μ(B(0,R))=∞ for every non-zero nice reflectionless measure.
+    δ_ν(x,r)^2=inf_{L,c>=0}{ ||ν^{x,r}-cH^k|_L||_*^2 + N_ν(x,r)∫|y''|^2(1+|y|)^{-M-2}dν^{x,r}(y) },
 
-For s=4/3 this is contained in Theorem 5(a) of [A]. For 4/3<s<2 Theorem 2(b) of [A] gives limsup_{R->∞}R^{-g}μ(B(0,R))=∞ only for g<2k/3=4/3 (k=⌈s⌉=2). So the new point is the exponent 4/3 itself. By the same argument one gets the quantitative form
+the infimum over c>=0 and k-dimensional linear subspaces L, y'' the component of y orthogonal to L. For k=2 this is the δ_ν of [A, B.0] with the decay exponent 10 in place of 8 (this does not matter; see 2.0). (P) is the condition of [A]: s<=3, or s>=d-3, or d<=11.
 
-    (1.1)   ∫∫_0^∞ δ_μ(x,r)^2 (dr/r) dμ(x) <= C(d,s) ( limsup_{R->∞} R^{-4/3}μ(B(0,R)) )^3 ,
+**Theorem A2.1 (small scales are k-planar).** Let d>=3, let s in (1,d-1) be not an integer, k=⌈s⌉, and suppose (P). Let μ be a 1-nice reflectionless measure for the s-Riesz transform, R>0, ν=χ_Rμ. Then
 
-which is then used with the limit equal to a finite number; the conclusion is that this number is 0.
+    (1.1)   ∫∫_0^∞ δ_ν(x,r)^2 (dr/r) dν(x) <= C(d,s) R^{-2(k-s)} μ(B(0,2R)).
 
-**1.1. Conventions.** Let 4/3<s<2, κ_c=2(2-s), so 0<κ_c<4/3<s. After multiplication by a constant, μ is 1-nice. For R_0>=1 put M(R_0)=sup_{T>=R_0}T^{-4/3}μ(B(0,T)); this is finite for every R_0 (for R_0<=T<=T_0 it is at most a constant, because T^{-4/3}μ(B(0,T)) is bounded on bounded intervals of T>=1), non-increasing in R_0, and M(R_0)->M_*:=limsup_{R->∞}R^{-4/3}μ(B(0,R)) as R_0->∞.
-C denotes constants that depend only on d and s. κ' denotes a fixed number with
+In particular δ_μ(x,r)->0 as r->0 for μ-almost every x: at small scales μ is close to multiples of H^k on k-planes, in the normalization r^{-k}.
+For k=2 this is Theorem 5(b) of [A].
 
-    max(0,2κ_c-2)<κ'<κ_c   (possible, since κ_c<2),
+**Theorem A2.2 (growth at the endpoint).** Let d>=3, let s in (1,d-1) be not an integer, k=⌈s⌉, and suppose (P). If μ is a nice reflectionless measure for the s-Riesz transform with
 
-and τ_1>0 is so small that κ_c-2τ_1>=(κ'+κ_c)/2 and τ_1<=τ_0, where τ_0 is the number of [A, Lemma C]. We write κ=κ_c-2τ with 0<τ<=τ_1; then κ'<κ<κ_c and b:=2-2κ+κ' lies in a compact subinterval of (0,2) that depends only on s.
+    limsup_{R->∞} R^{-2k/3} μ(B(0,R)) < ∞,
 
-*Remark on homogeneity.* [A, 4.1(c)] and [A, Proposition 6.3(b)] are stated for C_1>=1, but their proofs give them for every C_1>0. Indeed all terms in [A, 4.5(ii)] are either η^2h_κ(4R), or a product of the form C_1^2R^{2(g-s)}·R^{-κ}·m with m<=CC_1R^g, that is at most CC_1^3η^{-2s}R^{3g-2s-κ}; and [A, 4.5(i)] is a qualitative statement that needs no lower bound for C_1. In Lemma 6.1 the number 𝔅 is only required to be positive.
+then μ=0. So limsup_{R->∞}R^{-2k/3}μ(B(0,R))=∞ for every μ != 0.
+For s<4/3 there is no such μ != 0 by [A, Theorem 1], for s=4/3 by [A, Theorem 5(a)]. For all other s, [A, Theorem 2(b)] gives this with R^{-g}, g<2k/3, in place of R^{-2k/3}; the new point is the exponent 2k/3 itself.
 
-**1.2. Lemma A2.2.** *Let μ be 1-nice and reflectionless, 4/3<s<2, and suppose that μ(B(0,t))<=C_1t^{4/3} for all t>=1, with some C_1>0. Then for all R>=1 and 0<τ<=τ_1*
+**Claim ledger.**
 
-    W_τ(χ_Rμ) <= C C_1^3 R^{2τ}.
+| Claim | Tag | Uses |
+|---|---|---|
+| Lemmas A, B, C of [A, 7B] for k-planes (Section 2) | [proved], as a list of the changes in [A, 7B] | [A, Sections 3–7B] |
+| Theorem A2.1 | [proved] | Section 2 |
+| Theorem A2.2 | [proved] | Section 2, [A, 4.5, 6.3, 7.2(b), B.4] |
+| Section 4 | notes: [computation], [numerical], [failed] | – |
 
-*Proof.* Put g=4/3<s. Note 3g-2s=κ_c.
+---
 
-*Step 1.* h_{κ'}(R)<=C(κ')C_1^3R^{κ_c-κ'} for R>=1. By [A, Proposition 6.3(b)] with κ' in place of κ (the hypotheses of [A, Section 6] hold: (P) since s<=3, (NI) since κ'<κ_c, and s+κ'<s+κ_c=4-s<3<=d), for every η in (0,1] and R>=1
+# 2. The lemmas of [A, 7B] for k-planes
 
-    h_{κ'}(R) <= C'{ η^2 h_{κ'}(4R) + C_1^3 η^{-2s} R^{κ_c-κ'} },      C'=C'(d,s,κ').
+The structure of [A, B.0–B.3] is kept. Every place where the dimension 2 or a numerical exponent of [A] enters is listed here with its new form. All other steps are literally the same (with "circle" read as "sphere of dimension k-1").
 
-Choose η so that C'η^2=4^{-s-1}. As 0<κ_c-κ'<s, iteration gives for all J>=1
+**2.0. Notation ([A, B.0]).** Let k-1<s<k, κ_c=2(k-s) in (0,2), 0<τ<=1/8 with 2τ<κ_c, κ=κ_c-2τ, σ=s+κ/2=k-τ, D_ν(x,r)=r^{-k}ν(B(x,r)). As 2k-2s=κ_c,
 
-    h_{κ'}(R) <= 4^{-(s+1)J}h_{κ'}(4^JR) + C'C_1^3η^{-2s}Σ_{0<=j<J}4^{-(s+1)j}(4^jR)^{κ_c-κ'} <= 4^{-(s+1)J}h_{κ'}(4^JR) + C(κ')C_1^3R^{κ_c-κ'}.
+    (2.1)   θ_ν(x,r)^2r^{-κ}=D_ν(x,r)^2r^{2τ},      W_τ(ν):=∫∫_0^∞δ_ν(x,r)^2r^{2τ}(dr/r)dν(x).
 
-By [A, Proposition 6.3(a)], h_{κ'}(4^JR)<=C(4^JR)^{s-κ'} (μ is 1-nice), so the first term tends to 0 as J->∞.
+L always denotes a k-dimensional linear subspace, H_L=H^k|_L. The facts (e1)–(e5) of [A] hold with these changes: in (e1) N_ν(x,r)<=CΣ_{j>=0}2^{-(k+6)j}D_ν(x,2^jr), because the annulus |y|~2^j has (1+|y|)^{-M}~2^{-Mj} and ν^{x,r}-mass at most 2^{k(j+1)}D_ν(x,2^{j+1}r); (e2) holds because (H_L)^{0,λ}=H_L in the normalization r^{-k}; in (e5), for a 1-nice ν, ∫_{|y|>T}(1+|y|)^{-M}dν^{x,r}<=Cr^{s-k}T^{s-M}. (For k=2, 8 may be replaced by M=10 in [A, B.0]: only the weight enters, and all estimates there use only that it is at least 8.)
 
-*Step 2.* |J^0(κ,ε,R)|<=CC_1^3R^{2τ} for all 0<ε<=R, R>=1 and κ=κ_c-2τ. By [A, 4.5(ii)] (applied with κ_1=κ_c; the first display there holds with a constant that does not depend on κ in (0,κ_c])
+**2.1. Lemma A for k-planes.** *Let ν be a finite measure with compact support and ∫∫_0^∞D_ν^2r^{2τ}(dr/r)dν<∞. Then ∫∫_0^∞D_ν(x,r)^2r^{2τ}(dr/r)dν(x)<=(C/τ)W_τ(ν), C=C(d).*
+Proof. As in [A, B.1], with χ_t(v)=(4πt)^{-k/2}e^{-|v|^2/(4t)}, the heat kernel of a k-plane, extended to R^d. For z in L, ∫_Lχ_t(y)χ_t(z-y)dH^k(y)=χ_{2t}(z). For k_t(y,z)=χ_t(y)[χ_t(y-z)-χ_{2t}(z)] we get for all y,z in R^d
 
-    |J^0(κ,ε,R)| <= (C/R) ∫dν(x)∫_ε^{16R} θ_ν(x,r) r^{1-κ} N_1(x,r) dr/r,     N_1(x,r)=∫_{r/4}^∞θ_μ(x,t)dt/t+r^{-1}∫_0^{6r}θ_μ(x,t)dt.
+    ∫_Lk_t(y,z)dH^k(z)=χ_t(y)(e^{-|y''|^2/(4t)}-1)<=0,
+    ∫_Lk_t(y,z)dH^k(y)=(8πt)^{-k/2}e^{-|z'|^2/(8t)}(e^{-|z''|^2/(4t)}-e^{-|z''|^2/(8t)})<=0,
 
-By the Cauchy–Schwarz inequality this is at most (C/R)·h_{κ'}(R)^{1/2}·S^{1/2} with S=∫dν(x)∫_0^{16R}r^bN_1(x,r)^2dr/r. Since b lies in a compact subinterval of (0,2), Hardy's inequalities give, with constants depending only on s,
+and both vanish on L. (For the second formula: χ_t(y-z)=e^{-|z''|^2/(4t)}χ_t(y-z') for y in L, and χ_{2t}(z)=e^{-|z''|^2/(8t)}χ_{2t}(z').) Moreover k_t(y,z)=t^{-k}k_1(y/√t,z/√t), and |∂_y^α∂_z^βk_1(y,z)|<=C(1+|y|)^{-M}(1+|z|)^{-M} for |α|,|β|<=2 (Gaussian decay; for |z|>=2|y| use χ_1(y-z)<=Ce^{-|z|^2/16}, otherwise χ_1(y)<=Ce^{-|y|^2/8-|z|^2/32}). So as in [A], q_t(x)<=Cδ_ν(x,√t)^2 with the normalization r^{-k}, r=√t. The rest of the proof is unchanged. QED
 
-    ∫_0^{16R}r^bN_1^2dr/r <= C{ ∫_0^{100R}θ_μ(x,t)^2t^bdt/t + R^b( ∫_{100R}^∞θ_μ(x,t)dt/t )^2 }
+**2.2. Lemma B for k-planes.** Let ψ_i=ψ_i^{κ_c}=φ_i^{κ_c}Y_i be the functions of [A, 5.2] for σ=k, so ∫_0^∞φ_i^{κ_c}(t)t^{k-1}dt=0 (these functions depend on k, not on s), and U_i(x,r)=r^{-k}∫ψ_i((y-x)/r)dν(y).
+*There are N and C, depending only on d and k (and the family), such that for 0<τ<=1/8 and every ν as in Lemma A*
 
-(for the first part of N_1 this needs b>0, for the second part b<2; the part of the first integral in N_1 over t>=100R does not depend on r).
-Let x in supp ν, so |x|<2R.
-- For t<=R the ball B(x,t) lies in B(0,3R), where χ_{4R}=1, so θ_μ(x,t)=θ_{χ_{4R}μ}(x,t), and ν<=χ_{4R}μ. So ∫dν∫_0^Rθ_μ^2t^bdt/t <= R^{b+κ'}h_{κ'}(4R) <= CC_1^3R^{b+κ_c} by Step 1.
-- For R<=t<=100R, θ_μ(x,t)<=R^{-s}μ(B(0,102R))<=CC_1R^{g-s}. Since m=ν(R^d)<=μ(B(0,2R))<=CC_1R^g, this part contributes at most CC_1^2R^{2(g-s)+b}m<=CC_1^3R^{3g-2s+b}=CC_1^3R^{κ_c+b}.
-- For t>=100R, θ_μ(x,t)<=CC_1t^{g-s}, so (∫_{100R}^∞θ_μdt/t)^2<=CC_1^2R^{2(g-s)}, and this part contributes at most CC_1^3R^{κ_c+b}.
-So S<=CC_1^3R^{κ_c+b}, and with Step 1
+    W_τ(ν) <= C Σ_{i<=N} ∫∫_0^∞ |U_i(x,r)|^2 r^{2τ} (dr/r) dν(x).
 
-    |J^0(κ,ε,R)| <= (C/R)( C_1^3R^{κ_c-κ'}·C_1^3R^{κ_c+2-2κ+κ'} )^{1/2} = CC_1^3R^{κ_c-κ} = CC_1^3R^{2τ}.
+Changes in the proof [A, B.2] (k in [A] is a sequence index there; it is called n here):
 
-*Step 3.* By the proof of [A, Lemma C] (the lines before the bound for J^0; they use only that μ is nice and reflectionless), for τ<=τ_0
+- *Step 1.* No change: the constant in [A, (5.2)] depends only on d.
+- *Step 2.* The claim (B.2) is negated with N=n, η_0=n^{-k-3}. In (B.3): ν_n(B(0,T))<=CT^{k+1/4}, because N_{ν_n}(0,T)>=cT^{-k}ν_n(B(0,T)). Then the second part of (B.4) is at most ν_n(B(0,n))n^{-k-3}δ_n^2<=Cn^{-11/4}δ_n^2=o(δ_n^2).
+- *Step 3.* If λ({p})=a>0, then for y in B(p,2^{-i}) and large n N_{ν_n}(y,2^{-i})>=c2^{ki}a/2, so ∫_{B(0,R')}N_{ν_n}(y,2^{-i})dν_n(y)>=ca^22^{ki}, against the bound C_{R'}2^{i/4}. [A, 5.1] is used with σ=k.
+- *Step 4.* w_{i,n}(y,t)=t^{-k}<τ_n,ψ_i((.-y)/t)>, Ψ_i(w)=∫_Lψ_i(v-w)dH^k(v); Ψ_i(0)=0 by the moment condition ∫φt^{k-1}dt=0.
+  (b) For ψ_i=φ(|u|)u.e/|u|, e in L^⊥, one has ∂''ψ_i(v)=φ(|v|)|v|^{-1}e on L, so m_i=|S^{k-1}|(∫_0^∞φ(t)t^{k-2}dt)e; choose φ with ∫φt^{k-1}dt=0 and ∫φt^{k-2}dt != 0 (possible, since these are two linearly independent functionals). So h.e:=tw_i(y',t)/(|S^{k-1}|c_∞∫φt^{k-2}dt).
+  (d) The tests are with φ such that ∫φt^{k-1}dt=0.
+  Y=1 and Y=u.e'/|u| (e' in L): with the radial weight t^{k-1} one gets as before that ϱ is harmonic on L and equal to its spherical means, and that the first-degree spherical coefficients of ϱ on spheres about y' do not depend on the radius; so ϱ is constant.
+  Y=u.e/|u|, e in L^⊥: the equation is ∫_0^∞φ(ρ)ρ^{k-2}[M(y',tρ)-h(y').e]dρ=0 for all φ with ∫φρ^{k-1}dρ=0, M(y',r) the mean of h.e over the sphere |z'-y'|=r in L. So M(y',r)-h(y').e=C(y')r, and as h is smooth, C(y')=0; so h is harmonic on L.
+  Y=(u.e)H_2(u')/|u|^3, H_2 a harmonic quadratic form on L (such forms exist because k>=2). The polynomial (u.e)H_2(u') is harmonic on R^d, because e is orthogonal to L; so Y is a spherical harmonic of degree 3. On L: ψ=0, ∂''ψ=φ(|v|)|v|^{-3}H_2(v)e and m=0, since H_2 has mean 0 on spheres. The equation says that the second-degree coefficients c_2(r) of h.e on the spheres about y' satisfy ∫φ(ρ)ρ^{k-2}c_2(tρ)dρ=0 for all φ with ∫φρ^{k-1}dρ=0; so c_2(r)=C(y')r, and as h is smooth, c_2=0. With Δh=0 all second derivatives of h vanish, and h is affine.
+  At y=0 the test with Y=u.e/|u| and ∫φt^{k-2}dt != 0 gives h(0)=0.
+- *Step 5.* (a) On {T<=|y|<=2T} a function of 𝓕_k is, in the variable y/T, at most CT^{2-M} in C^2. So sup_f|<ν_n-c_nH_L,(1-ζ(./R'))f>|<=CΣ_{T>=R'}T^k·T^{2-M}·T^{1/4}δ_n<=CR'^{-k-15/4}δ_n.
+  For the second part: ∫_{|y|<=2T}dist(y,L_T)^2dν_n<=CT^{k+2}δ_{ν_n}(0,T)^2<=CT^{k+5/2}δ_n^2, and ∫_{T<=|y|<=2T}|y''|^2dν_n<=C(T^{k+5/2}+T^{5/2}T^{k+1/4})δ_n^2<=CT^{k+11/4}δ_n^2. The larger T contribute at most C∫_{|y|>=cδ_n^{-4}}(1+|y|)^{2-M}dν_n<=Cδ_n^{4(k+15/4)}=o(δ_n^2) to ∫|y''|^2(1+|y|)^{-M}dν_n. So limsup_nδ_n^{-2}∫_{|y|>R'}|y''|^2(1+|y|)^{-M}dν_n<=CR'^{-k-13/4}.
+  (c) For y in B(p',8t), |<ν_n-c_nH_L,g_p>|<=C_{R'}t^{k+2}||(ν_n-c_nH_L)^{y,t}||_*, and for fixed t and large n, ν_n(B(p',8t))>=cc_∞t^k for the finitely many p with |p-p'|<2t and supp g_p != ∅. After averaging over y the sum over these p is at most C_{R'}c_∞^{-1}t^2∫_{B(0,5R')}{...}dν_n, as in [A].
 
-    W_τ(χ_Rμ) <= C liminf_{j->∞} |J^0(κ,ε_j,R)|     along some sequence ε_j->0.
+All other steps are unchanged. QED
 
-With Step 2 this proves the lemma. QED
+**2.3. Lemma C for k-planes.** *Let k-1<s<k<=d-1 and suppose (P). There are τ_0 in (0,1/8] and C, depending only on d and s, such that for every 1-nice reflectionless measure μ for the s-Riesz transform, every R>0 and 0<τ<=τ_0: W_τ(χ_Rμ)<=CR^{-κ_c+2τ}μ(B(0,2R)).*
+Proof. As in [A, B.3]. The hypotheses of [A, Sections 3–6] hold for κ=κ_c-2τ and for κ_1=κ_c: (P) is assumed; s+κ/2=k-τ lies in (s,k), so (NI) holds on [0,κ]; and s+κ_c=2k-s<k+1<=d. The change of the moment condition gives |U_i(x,r)|<=r^{s-k}|V^{ψ_i^κ}_rν(x)|+CτD_ν(x,2r) for i<=N, and r^{2(s-k)}r^{2τ}=r^{-κ}. By Lemmas A and B (2.1, 2.2), W_τ(ν)<=C𝒬+C'τW_τ(ν). The bound for 𝒬 and for J^0 is the one of [A] (with κ' in (0,κ_c), κ'>2κ_c-2, which is possible because κ_c<2). QED
 
-**1.3. Proof of (1.1) and of Theorem A2.1.** Let 4/3<s<2, M_*<∞.
-(a) *Let μ be as in Lemma A2.2. Then ∫∫_0^∞δ_μ^2(dr/r)dμ<=CC_1^3.* Fix R>=1. Let τ->0 in Lemma A2.2; by Fatou's lemma ∫∫_0^∞δ_{χ_Rμ}^2(dr/r)d(χ_Rμ)<=CC_1^3. Let R->∞. For fixed x and r, ||(χ_Rμ)^{x,r}-μ^{x,r}||_*<=r^{-2}∫_{|z|>=R}(1+|z-x|/r)^{-8}dμ(z)->0, so δ_{χ_Rμ}(x,r)->δ_μ(x,r). As χ_Rμ=μ on B(0,R), Fatou's lemma gives the claim.
-(b) *Scaling.* Let R_0>=1 and μ_0(F)=R_0^{-s}μ(R_0F). Then μ_0 is 1-nice and reflectionless, and μ_0(B(0,t))=R_0^{-s}μ(B(0,R_0t))<=R_0^{4/3-s}M(R_0)t^{4/3} for t>=1. By (a), ∫∫δ_{μ_0}^2(dr/r)dμ_0<=CR_0^{4-3s}M(R_0)^3.
-Since μ_0^{x,r}=R_0^{2-s}μ^{R_0x,R_0r}, δ_{μ_0}(x,r)=R_0^{2-s}δ_μ(R_0x,R_0r), and so ∫∫δ_{μ_0}^2(dr/r)dμ_0=R_0^{4-2s-s}∫∫δ_μ^2(dr/r)dμ. So ∫∫δ_μ^2(dr/r)dμ<=CM(R_0)^3 for every R_0>=1. Let R_0->∞: this is (1.1).
-(c) *M_*=0.* Suppose M_*>0, and let R_j->∞ with R_j^{-4/3}μ(B(0,R_j))->M_*. Put λ_j(F)=R_j^{-4/3}μ(R_jF). For t>=1, λ_j(B(0,t))=R_j^{-4/3}μ(B(0,R_jt))<=M(R_j)t^{4/3}; so the λ_j are uniformly bounded on bounded sets, with uniformly small tails in the sense that ∫_{|y|>T}(1+|y|)^{-8}dλ_j^{x,r}(y)->0 as T->∞, uniformly for (x,r) in compact sets. A subsequence converges weakly to a measure λ, and λ(closed B(0,1))>=M_*>0, λ(B(0,t))<=M_*t^{4/3} for all t>0 (for the open ball, weak limits give λ(B(0,t))<=liminf λ_j(B(0,t))<=M_*t^{4/3}).
-As in (b), δ_{λ_j}(x,r)=R_j^{2-4/3}δ_μ(R_jx,R_jr). So for every A>1
-
-    ∫_{B(0,A)}∫_{1/A}^A δ_{λ_j}(x,r)^2(dr/r)dλ_j(x) = R_j^{4/3-4/3}∫_{B(0,AR_j)}∫_{R_j/A}^{AR_j}δ_μ(x,r)^2(dr/r)dμ(x) -> 0,
-
-because the integral in (1.1) is finite. By the uniform bounds above, δ_{λ_j}->δ_λ uniformly on B(0,A)×[1/A,A] (the argument of [A, (e5)]; only local bounds and the tail bound are used). So δ_λ(x,r)=0 for λ-almost every x and all r>0, and, by continuity of δ_λ, for all x in supp λ. As in [A, B.4], λ=cH^2 on a 2-plane, which meets the closed ball B(0,1) because λ(closed B(0,1))>0. So λ(B(0,t))>=cπ(t^2-1) for t>=1, and this is at most M_*t^{4/3} for all t>=1 only if c=0. So λ=0, a contradiction to λ(closed B(0,1))>=M_*>0.
-(d) So M_*=0, and by (1.1) δ_μ=0. As in [A, B.4], μ is a multiple of H^2 on a 2-plane, and as μ is nice, μ=0. QED
-
-*Remarks.* 1. For k=⌈s⌉>=3 the same argument gives limsup_{R->∞}R^{-2k/3}μ(B(0,R))=∞ if (P) holds, once [A, Lemmas A and B] are written for k-planes ([A, B.6, Remark 1]). This is not written out here.
-2. The exponent 4/3 is the exponent at which the bound R^{3g-2s-κ} of [A, 4.1(c)] is scale-invariant for κ=κ_c. At an exponent g>4/3 the method gives no information. We do not know whether a nice reflectionless measure for 4/3<s<2 with growth R^{4/3}log R could exist.
-3. We could not prove the analogous endpoint for Theorem 2(a) (g=4/(3s-1), all large R): there the bound of [A, Proposition 6.3(a)] has a factor (1+log(1/a_*))^2 at the critical exponent, and a sequence of radii with small mass gives no control at the other radii.
+*Proof of Theorem A2.1.* Let τ->0 in 2.3 and use Fatou's lemma. For the last statement: by (1.1) and (e2), δ_ν(x,r)->0 as r->0 for ν-almost every x; and for |x|<R the difference between μ^{x,r} and ν^{x,r} is at most r^{-k}∫_{|z|>=R}(1+|z-x|/r)^{-M}dμ(z)<=C(R-|x|)^{s-M}r^{M-k} in the norm ||.||_*, while N_ν(x,r)<=Cr^{s-k}. QED

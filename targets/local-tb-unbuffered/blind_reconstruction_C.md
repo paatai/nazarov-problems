@@ -179,3 +179,48 @@ This proves **Claim A**. QED
 *Two companions.* b^2 must now be in L^q with q >= 2; for the symmetric walk operator a pair (h,B) in L^2 cannot exist (it would make T_0 bounded). So extra steps are added at the beginning of every phase (length D): M steps of size eta with M eta^2 = tau^2 D^2, tau = pi^theta,
 1/p' < theta < 1/q (possible because 1/p+1/q > 1), realized by smooth *paraproduct* kernels eta rho(x) phi(x-y): on b^1 they act as noise A += g eta zeta, on b^2 (through T_0^*) as pure drift B += eta beta if h += beta zeta. So b^2 can steer B to 0 at the start of every phase at a cost |h|/tau in L^q, while the noise is small enough for b^1 in L^p.
 *Exits.* T_1 b_Q^1 = -alpha_Q and T_1^* b_Q^2 = -alpha'_Q on P; at the exit of Q the compatibility condition is violated by the flux D_Q(P)|P|, D_Q = h_Q alpha_Q - g_Q alpha'_Q. Its sum over P in Q is zero, because <T_0 b_Q^1, b_Q^2> = <b_Q^1, T_0^* b_Q^2>, so it can be carried along horizontal necklaces inside Q between the exit points of different P.
+
+## 7. The modified walk with two companions (complete proof)
+
+Fix 1 < p < 2 <= q < infty with 1/p + 1/q > 1 (weaker than the hypothesis of Claim B), theta with 1/p' < theta < 1/q, and tau = pi^theta.
+
+**Modified walk.** As in Section 3, but every phase with D = delta(0,n) > 1 begins with a *block* of M = ceil(tau^2 D^2) extra steps with coefficient eta = tau D/sqrt(M) <= 1, so M eta^2 = tau^2 D^2. In an extra step an independent symmetric random variable zeta, |zeta| <= sqrt2, E zeta^2 = 1, is drawn; W, a, sigma, j, n do not change.
+ - *Type I* (for T_0 and b^1): runs and branchings as in Section 3; extra step: A += eta g zeta, g unchanged. A block gives A += g tau D Z with Z = M^{-1/2} sum zeta, E Z^2 = 1.
+ - *Type II* (for T_0^* and b^2): pair (h,B), runs and branchings as in Section 3; extra step with a parameter beta (known before the step): h += beta zeta, B += eta beta. In the phase in which the pair was started beta = 0. In every later phase beta = -B_0/(M eta), B_0 the value of B at the beginning of the block;
+   then B = 0 after the block and h becomes h - (B_0/(tau D)) Z = h + (sigma w/tau) Z, where w = -sigma B_0/D as in Section 3. E|Z|^q <= C_q (bounded independent symmetric summands).
+
+**Lemma 3.** There are nu and C depending on p, q, theta such that for pi = 2^{-nu}, every N and every reachable state (also inside runs and blocks): a type I pair started with g = 1, |A| <= 1 satisfies E(|g_end|^p + |A_end|^p) <= C, and a type II pair started with h = 1, |B| <= 1 satisfies E(|h_end|^q + |B_end|^q) <= C.
+
+*Proof, type I.* Put s = p. Let F_n(v,w) be the expected cost of a phase of depth n that begins (before its block) with v = g - w, w = -sigma A/D. If D <= 1 there is no block and F_n <= 2^s(|v|^s+|w|^s). If D > 1, the block replaces w by w_Z = w - sigma g tau Z and v by v_Z = v + sigma g tau Z (g = v+w is unchanged),
+and then the phase runs as in Section 3 (2), so F_n(v,w) <= E[2|v_Z|^s + pi F_{n+1}(w_Z/pi - v_Z, 2v_Z) + 4 pi^2 sup_{m>n} F_m(-v_Z, 2v_Z)].
+Since E|Z|^s <= 1: E|v_Z|^s <= C_0(|v|^s + tau^s|w|^s), E|w_Z|^s <= C_0(|w|^s + tau^s|v|^s), C_0 = 6. Claim: F_n <= M_0(|v|^s + K|w|^s) with K = 2^{s+1} C_0 pi^{1-s}, M_0 = 24. By induction the coefficient of |v|^s is at most
+ 2C_0 + M_0 C_0[2^{s-1} pi^{1-s} tau^s + 2^{s-1} pi + 2^s pi K + 4 pi^2(1+2^s K)],
+and the coefficient of |w|^s at most 2C_0 tau^s + M_0 (K/4) + M_0 C_0 tau^s [2^{s-1} pi + 2^s pi K + 4 pi^2 (1+2^s K)].
+Here pi^{1-s} tau^s = pi^{s theta - (s-1)} -> 0 **because theta > 1/p'**, and pi K = 2^{s+1} C_0 pi^{2-s} -> 0 because p < 2. So for pi small both are <= M_0 resp. M_0 K; the case D <= 1 is clear since 2^s <= 4. This proves the claim.
+Starts: in the first run, at the beginning or inside the block of a phase, |w| and |v| at the first branching are at most 3 + tau|Z'| with Z' as Z for the remaining steps; then the claim applies. A start later in a phase is treated as in Lemma 1 (5) (there is no block between the beginning of a phase and its end).
+
+*Proof, type II.* (a) As in Lemma 1 (1), if B = h(W-a) at some moment of a phase, then h stays constant until the next exit, h is not changed by it, and at the end |B_end| <= |h|. At such an exit B' = h sigma D_e and D' = D_e/2, so |w'| = 2|h| in the new phase.
+(b) After every block of a phase that began after the start of the pair, B = 0 at W = a, so the pair is aligned for the rest of that phase. Let h_1, h_2, ... be the values of h after the blocks of the successive later phases with D > 1. Then h_{i+1} = h_i (1 + 2 sigma_i Z_i/tau) with Z_i independent of the past, and a further phase follows
+with conditional probability at most pi + 4pi^2 <= 2pi. Since E|1 + 2Z/tau|^q <= C'_q tau^{-q}, E|h_end|^q <= E|h_1|^q sum_i (2 C'_q pi tau^{-q})^i <= 2 E|h_1|^q for pi small, **because pi tau^{-q} = pi^{1-q theta} -> 0 (theta < 1/q)**.
+If a phase with D <= 1 follows an exit of an aligned pair, it has no block and stops after one run: h_end = h, |B_end| <= 3|h|. So E|B_end|^q <= 3^q E|h_end|^q in all cases of (b).
+(c) *First phase of the pair* (beta = 0 in its block). As in Lemma 1 (4), (5), |h| and |B/(W-a)| at the branchings stay below a constant G = G(pi) until the pair is aligned, the walk stops or it exits. A stop costs at most (G+1)^q. An aligned pair has |h| <= G. An exit gives a new phase with |h'|, |w'| <= G/pi + 2G;
+if it has a block, then h_1 = h' +- (w'/tau) Z has E|h_1|^q <= C(pi, tau, q) and (b) applies; if not, the cost is at most C(pi,q). QED
+
+*Check.* `code_blind_C/two_companions.py` (exact recursion in the depth, Gauss quadrature for Z): for (p,q) = (1.1, 2.2), theta = 0.25 or 0.35, and (1.2, 2.5), theta = 0.3, both quantities are independent of N (N = 40, 120, 240) for pi = 2^{-nu} with nu = 20, 40, 60; for nu = 10 the L^q side of (1.2, 2.5) grows with N.
+
+## 8. The operator T_0 for Claim B
+
+The states are those of the modified walk; an extra step k of a cube R in D_{n_{k-1}} gives all cubes R' of D_{n_k}(R) the same state, with the value zeta(R') of the random variable chosen below. T_0 = T_walk + T_ext, T_walk as in Section 4 (runs), and for every extra step k of a cube R with coefficient eta
+ K_R^{ext}(x,y) = eta rho_k(x) chi_R(x) phi~_{m_k}(x-y) chi_R(y),  rho_k(x) = sqrt2 cos(2 pi 2^{m_k} x_1).
+Here phi~ = (1 + a_1 Laplace + a_2 Laplace^2) phi_0 with phi_0 in C_c^infty(B(0,1/4)) even, int phi_0 = 1, and a_1 = 5/(4|w|^2), a_2 = 1/(4|w|^4), w = 2 pi e_1. Its Fourier transform is phi_0^(xi)(1 - |xi|^2/|w|^2)(1 - |xi|^2/(4|w|^2)), so int phi~ = 1 and phi~^ vanishes at +-w and +-2w.
+Hence phi~_m * cos(2^m w.x) = 0 and phi~_m * cos^2(2^m w.x) = 1/2, so **phi~_{m_k} * rho_k = 0 and phi~_{m_k} * rho_k^2 = 1**. K_0 is real and in C_c^infty(int Q_0 x int Q_0); as in Section 4, |K_0| <= C|x-y|^{-d}, |grad K_0| <= C|x-y|^{-d-1}, C = C(d).
+Take zeta(R') = rho_k at the centre of R'. If n_k >= m_k + 2, these values run over full periods in every cube R (2^{-m_k} is a period and divides 2^{-n_{k-1}}), so for a uniformly distributed R' in D_{n_k}(R): zeta is symmetric, E zeta = 0, E zeta^2 = 1, |zeta| <= sqrt2.
+
+**Action on b^1.** At an extra step g does not change, so b^1 has the mean g on every cube of D_{n_k}(R), and T_ext b^1 = eta g rho_k(x) + (error) on R: exactly the type I rule A += eta g zeta (rho_k is constant up to O(2^{-(n_k-m_k)}) on the cubes R').
+**Action of T_0^* on b^2.** T_ext^* f(y) = eta chi_R(y) int phi~_{m_k}(x-y) chi_R(x) rho_k(x) f(x) dx. If b^2 has the means h + beta zeta(R') on the cubes R' of D_{n_k}(R), then T_ext^* b^2 = eta (h phi~_{m_k}*rho_k + beta phi~_{m_k}*rho_k^2)(y) + (error) = eta beta + (error): the type II rule B += eta beta, h += beta zeta, without noise.
+The errors are O(2^{-(n_k-m_k)} M) away from a collar of relative size C 2^{-(m_k-n_{k-1})} of R, and O(M) on the collar, as in Section 4.
+**Test functions.** b_Q^{0,1} = final values g of the type I pairs started with g = 1, A = 0 on the cubes of D_{n_k}(Q), k minimal with n_k >= n, and b_Q^{0,2} the same with type II pairs. As in Section 4, on Q: T_0 b_Q^{0,1} = A_Q + O(1) + E, T_0^* b_Q^{0,2} = B_Q + O(1) + E' (T_walk is symmetric), with errors as small as we like in L^p, L^q
+(gaps large depending on N). By Lemma 3
+ int_Q (|b_Q^{0,1}|^p + |T_0 b_Q^{0,1}|^p) <= C|Q|,  int_Q (|b_Q^{0,2}|^q + |T_0^* b_Q^{0,2}|^q) <= C|Q|, C = C(d,p,q), for all dyadic Q in Q_0 of side >= 2^{-n_K}; for smaller Q the function 1_Q works (|T_0 1_Q|, |T_0^* 1_Q| <= 1).
+**Norm.** Let h be the test function of Section 4 (h oscillates on the cubes of D_{n_{L'+1}}, L' the number of steps before the first branching; the first block and the first run come before it, so they contribute only small errors). Then T_walk h = h(W_end - L) + small and T_ext h = h S + small, S = sum of eta zeta over the extra steps after the first branching.
+E S^2 = E sum_{phases i >= 2} tau^2 D_i^2 <= tau^2 L^2 sum_{i >= 1} (2 pi)^i <= 4 pi tau^2 L^2 (every further phase needs an exit). So ||T_0 h||_2 >= (L-1)/sqrt2 - 1 - 2 sqrt(pi) tau L >= L/3 - 2 for pi small: **||T_0||_{2->2} >= L/3 - 2**.

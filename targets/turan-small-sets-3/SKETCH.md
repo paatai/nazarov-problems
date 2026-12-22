@@ -6,6 +6,8 @@ Started 02:35 PT, 22 December 2026. Main problem: N234 (second, only if blocked:
 ρ_k real, I = [0,1], E ⊂ I measurable, x = |E|, M = sup_I|P|, m = sup_{I∖E}|P|, spread Λ = max ρ − min ρ. Question: M ≤ e^{B(x)n+o(n)} m, B(0+) = 0?
 
 Status at 04:00 PT: no proof and no counterexample. One elementary reduction (item 0) and the exact points where the ideas below stop.
+Status at 04:45 PT: partial theorems in `constructor_A.md` (neighbourhood criterion, few components, spread Λ|E|² = o(n)); the general case is
+stopped, see "Why the general case stops" at the end.
 
 0. **Reduction to the centre of an interval (survives, elementary).** N234 is equivalent to the central version: |P(0)| ≤ e^{B_c(|E|)n+o(n)}
    sup_{[−1,1]∖E}|P| for all measurable E ⊂ [−1,1], B_c(0+) = 0. (Put r = √x; a maximum point in [r, 1−r] is the centre of a window of
@@ -34,3 +36,21 @@ Status at 04:00 PT: no proof and no counterexample. One elementary reduction (it
    sparse geometric train of small spikes". All constructions tried (products, sums of modulated clusters, unions of a cluster and a
    progression, quadratic frequencies as free Schrödinger evolution on the circle) fail: exponential concentration at rate e^{−cn} needs
    one structure with about n degrees of freedom (one cluster or one progression), and both types force |E| ≥ c'(c). Heuristic only.
+
+## Why the general case stops (04:45 PT)
+
+Remaining case: Λ(P)|E|² ≥ κn, and the set S of the points where E is dense at the scale h = n/Λ is spread like dust (Section 5 of `constructor_A.md`).
+
+- **The tools at hand cannot settle it.** Apply the window estimate (Lemma B of `constructor_A.md`) and the local bound (T) to the superlevel sets
+  S_j = {|P| ≥ e^{γ_jn}m}, γ_j = c(1−j/J), j = 0,…,J. Around every point of S_j, at every scale L, S_{j+1} must be dense or dust. The
+  cheapest configurations we found that satisfy all these constraints are √-combs: at distance L from a spike of level j, spikes of level j+1
+  with spacing about √(hL), and again √-combs around each of them. With J levels their measure is about h^{2^{−J}} (up to factors depending on J and c),
+  which tends to 0 with h. So these constraints alone do not exclude counterexamples; made rigorous, they would only force Λ to be larger than every power of
+  1/|E| times n (heuristic count, not proved).
+- **Absorbing outer holes** by the maximality of |P(t_*)| (values at holes ≤ M) needs the weights of the outer lattice points in (L) to be small. They are not: once
+  a positive fraction of interior points must be avoided, the weights grow exponentially, and even without holes only o(1) outer holes per dilation can be absorbed.
+  Soft (Gaussian) windows move the problem inside.
+- **No structure beyond growth was found that exponential sums have and dust-like configurations violate.** A proof seems to need a central
+  estimate for exceptional sets that reach the ends of the window with positive density (Proposition R), i.e. a genuinely new inequality.
+- **Direction of the answer.** Every heuristic and the search at the centre (rates at most about 1.3 times the relative measure of E, largest for one full period) point to "yes"; nothing suggests a
+  counterexample.
