@@ -7,7 +7,7 @@ Curated by Paata Ivanisvili
 The results passed the hostile audits and the blind reconstructions of both targets (coordinator's verdicts of 16:12 PT) and are recorded on the problem
 sheets: N128, and N127, items (6) and (7).
 
-- Title: "Small values of functions with lacunary spectrum: two counterexamples". 18 pages, `amsart`.
+- Title: "Small values of functions with lacunary spectrum: two counterexamples". 19 pages, `amsart`.
 - Targets: `targets/havin-log-integrability/` (problem N128) and `targets/lambda-p-direction-two/` (problem N127, part (ii)); for remarks only:
   `targets/lambda-p-log-integrability/` (N127, items (2) and (3) of the sheet).
 - Compilation: `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no
@@ -15,8 +15,8 @@ sheets: N128, and N127, items (6) and (7).
 
 | File | md5 |
 |---|---|
-| `main.tex` (881 lines) | 72b203f661c27b434b6aafef8780ce0b |
-| `main.pdf` (18 pages) | dbdab6ab058c5fb86ea1df6c06421323 |
+| `main.tex` | 979a36ff23eefc6f6f2171f444f70e67 |
+| `main.pdf` (19 pages) | b6e4d93a65432346ce3984cded22f021 |
 
 ## Paper audits
 
@@ -39,7 +39,10 @@ Wording that differs from the audits:
 - M13: "it works for every f"; M15: t/c on one line; M18: shorter, because C(E,Λ) is now the least constant.
 
 **Not in the paper** (no completed second check when this version was built): the B_s-version of Theorem 4 (`AUDIT_paper_1.md`, Section 6) and one set for all q > 4 (`AUDIT_paper_2.md`, Appendix A).
-The set in Theorem 4 depends on q. Whether one set works for all q > 4 is listed as open in Section 1.7(4), and a summary of the paper must not claim more.
+The set in Theorem 4 depends on q.
+
+**Change of 2026-12-21, 18:00 PT.** One Λ(4)-set for all q > 4 has passed a hostile audit (`targets/lambda-p-direction-two/audit_hostile_S.md`) and a blind reconstruction of level 2 (`blind_reconstruction_S.md`; level 1 failed) and is recorded on the sheet N127, item (6)(d). So item (4) of Section 1.7, which called this question open, now says that
+one set is enough if R(Λ) < ∞ is not required, with a sketch and the reference to Demeter, Jung and Ryou (text: `code_audit_S/paper_item4_S.tex`, variant B). It is a remark, not one of the numbered theorems. The question with R(Λ) < ∞ stays open. Nothing else was changed.
 
 ## Source reports used
 

@@ -20,3 +20,12 @@ P1–P3 are proved in the report; the literature part is still open (16:04 PT). 
 
 ## Coordinator's verdict (16:12 PT)
 **VERIFIED.** Recorded on N127 as item (6): direction (ii) of the conjecture is false for every p > 4. The sheet also gets item (7), from the target `havin-log-integrability`: in direction (i) the loss of ε is necessary, for every p > 2. Direction (i) itself and direction (ii) for exponents between 2 and 4 stay open, so the problem stays half-filled.
+
+## One Λ(4)-set for all q > 4: hostile audit S and blind reconstruction S
+Source of the claim: Appendix A of `paper/log-integrability-spectra/AUDIT_paper_2.md`.
+- **Hostile audit S** (bc-d2658fa5; `audit_hostile_S.md`, md5 4b881bd7963a5f5d9a48f9b9b63e6182; corrected proof with all details in `supplement_S.md`, md5 709ddf14cd14e2ae251cec6606ea7243): VALID WITH FIXES, 0 fatal, 0 major, 5 minor. The main estimate has two routes: a direct one, and Theorem 5.2(b) of Demeter, Jung and Ryou (Mathematika 71 (2025), e70026).
+- **Blind reconstruction S** (bc-ebe1abb5; `blind_reconstruction_S.md`, md5 6d768834927e208f60b344b472e705d3). **Level 1** (statement only): NOT RECONSTRUCTED; the missing step is a small-ball estimate for the blocks that does not degenerate when the alphabet grows. **Level 2** (the statement of Lemma F on random subsets of the cube given, no proof): VALID; the parts (ii), (iii) of the lemma are proved,
+  part (i) is taken from the published theorem, whose hypotheses are checked.
+
+## Coordinator's verdict (17:59 PT)
+**VERIFIED, level 2.** I read the proof in `supplement_S.md` line by line and found no gap. Recorded on N127 as item (6)(d) and in `paper/log-integrability-spectra`, Section 1.7, item (4) (as a remark). Not claimed: a bound for the number of representations R(Λ).
