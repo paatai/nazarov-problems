@@ -1,4 +1,4 @@
-"""Stress tests of the claims on long chains of cubes (depth up to 10^5), where a lost logarithm would be visible.
+"""Stress tests of the claims on long chains of cubes (depth up to 2*10^4), where a lost logarithm would be visible.
 
 Part 1.  A dynamic programme over a class of 'main chain + excursion' weights.
     State h: a cube F with <w>_F = 1 and kappa(F) = phi_h = phi(b^h), b = 4 (so h = log_b of the remaining height).
@@ -53,7 +53,7 @@ def dp(phi, rho, marks, forced_loss=True, grid=40):
             lev = x[:, None] * B ** (-np.arange(Imax, dtype=float))[None, :] if forced_loss else x[:, None]
             hp = np.searchsorted(Gall[:h], lev, side="right") - 1 if h else np.full(lev.shape, -1)
             Vx = np.where(hp >= 0, V[np.maximum(hp, 0)], 0.0)
-            Vx = Vx @ wt if forced_loss else Vx[:, 0]
+            Vx = Vx.dot(wt) if forced_loss else Vx[:, 0]
             val = gain0 * (1 + np.log(x) / math.log(B)) ** rho + (1 - x / G) * prev + x / G * Vx
             V[h] = max(gain0 + prev, float(val.max()))
         else:
@@ -228,8 +228,9 @@ def part2():
     fam = [
         ("t log (loglog)^{1.5}", lambda t: t * LG(t) * LL(t) ** 1.5),
         ("t log^{1.3}", lambda t: t * LG(t) ** 1.3),
-        ("t log  (divergent)", lambda t: t * LG(t)),
+        ("t log", lambda t: t * LG(t)),
     ]
+    in_class = {"t log (loglog)^{1.5}": lambda r: r >= 2, "t log^{1.3}": lambda r: 1.3 * (r - 1) > 1, "t log": lambda r: r > 2}
     print("Part 2: explicit weights, exact optimum in sigma:")
     print("  testing ratio without / with excursions (largest over the tried parameters); (Lemma A sum); [largest Lemma B sum, must be <= 2]")
     for name, Phi in fam:
@@ -245,14 +246,16 @@ def part2():
                         r = realise(Phi, rho, N, f)
                         best, lb = max(best, r[0]), max(lb, r[2])
                 line.append(f"N={N}: {base:.2f}/{best:.2f} ({la:.2f}) [{lb:.2f}]")
-            print(f"  rho={rho:3.1f} {name:22s} " + "  ".join(line), flush=True)
+            flag = "in (I_rho)    " if in_class[name](rho) else "NOT in (I_rho)"
+            print(f"  rho={rho:3.1f} {name:22s} {flag} " + "  ".join(line), flush=True)
 
 
 # ------------------------------------------------------------------ Part 3
 def part3():
     print("Part 3: int |Hv|^rho u dx / v(R) for v = 2^N 1_[0,2^-N), and the integral of (t/Phi)^{rho-1} dt/t up to 2^N")
     L = lambda t: np.log(math.e + t)
-    for name, Phi in [("t log (divergent)", lambda t: t * L(t)), ("t log^{1.5}", lambda t: t * L(t) ** 1.5), ("t^2", lambda t: t * t)]:
+    fam = [("t log", lambda t: t * L(t), 1.0), ("t log^{1.5}", lambda t: t * L(t) ** 1.5, 1.5), ("t^2", lambda t: t * t, math.inf)]
+    for name, Phi, power in fam:
         for rho in (2.0, 1.5, 3.0):
             res = []
             for N in (10, 40, 160, 640):
@@ -273,14 +276,17 @@ def part3():
                     hv = np.abs(np.log1p(-(2.0 ** -i) / z)) * 2.0 ** i / math.pi
                     tot += (2 * g[i] - 2.0 ** (-(rho - 1)) * g[i - 1]) * 0.5 * float((hv ** rho).mean())
                 t = np.geomspace(1, 2.0 ** N, 20001)
-                f = (t / Phi(t)) ** (rho - 1)
+                with np.errstate(over="ignore"):
+                    f = (t / Phi(t)) ** (rho - 1)
                 integ = float(((f[1:] + f[:-1]) / 2 * np.diff(np.log(t))).sum())
                 res.append(f"N={N}: {tot:7.3f} ({integ:7.3f})")
-            print(f"  rho={rho:3.1f} {name:20s} " + "  ".join(res), flush=True)
+            flag = "in (I_rho)    " if power * (rho - 1) > 1 else "NOT in (I_rho)"
+            print(f"  rho={rho:3.1f} {name:12s} {flag} " + "  ".join(res), flush=True)
 
 
 if __name__ == "__main__":
     part1()
     part1_random()
     part2()
-    part3()
+    with np.errstate(over="ignore"):  # t^2 overflows for t > 1e154; the quotient t/Phi(t) is then 0
+        part3()

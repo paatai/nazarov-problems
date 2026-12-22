@@ -21,9 +21,9 @@ def logN(x, b):
     return np.log(b) - np.log(-np.expm1(-2 * x) + r2 * b)
 
 
-def Rstar_log(delta, Lam):
+def Rstar_log(delta, Lam, logdelta=None):
     """log R_* where R (Lam + log R) = delta; with R = e^{-Lam+s}: s e^s = delta e^{Lam}, s = W(delta e^Lam)."""
-    y = np.log(delta) + Lam          # log of the argument of W
+    y = (np.log(delta) if logdelta is None else logdelta) + Lam          # log of the argument of W
     # Newton for s + log s = y
     s = np.where(y > 1, np.maximum(y - np.log(np.maximum(y, 1.0)), 0.3), np.exp(np.minimum(y, 1.0)) * 0.6)
     for _ in range(80):
@@ -116,8 +116,7 @@ def main():
 
     # Section 7 item 4: is Theorem 3(a) 'of the same order as the trivial bound' when log(Lam/delta) > Lam ?
     for L in (10., 100., 1000.):
-        d = 0.5 * L * exp(-L)
-        lRs, s = Rstar_log(np.array([d]), np.array([L]))
+        lRs, s = Rstar_log(None, np.array([L]), logdelta=np.array([log(0.5 * L) - L]))
         print("item 4: Lam=%g, delta=Lam e^{-Lam}/2: log(R_*/cap E) = %.4f, so R_*^{1-c}(cap E)^c / cap E = exp((1-c)*that) -> unbounded" % (L, s[0]))
 
 

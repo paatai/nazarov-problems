@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Verdict: SOLVED** (affirmatively, in every degree, with all cases of equality). The source is an unrefereed preprint; its complete proof has now been checked by us.
 
-Second independent check, Monday, December 21, 2026 (Pacific time), read-only. The verdict and sections 1–8 were written before the first check was opened (section 9 compares). Papers, programs and logs stayed outside the repository.
+Second independent check, Monday, December 21, 2026 (Pacific time), read-only. The verdict and sections 1–8 were written and saved before the first check was opened (section 9 compares); only the item on Eremenko's list in section 7 was added afterwards. Papers, programs and logs stayed outside the repository.
 
 Summary:
 1. **Match.** Theorem 1.3 of T. Zhang, arXiv:2611.12830v1, is the conjecture of the sheet word for word: every n ≥ 1, every monic p of degree n, full length of {|p| = 1}, comparison with zⁿ − 1. It also proves that equality holds only for p(z) = (z − z₀)ⁿ − e^{iθ}.
@@ -140,7 +140,7 @@ VALID. Normal form p_φ = z³ − 3c²z − cos φ with 2c³ = i sin φ, 0 ≤ �
 
 **Do the programs prove what the paper needs?** Yes. I compared the formulas in the programs with the text (coefficient caps, descent, contour bound, variance, Gram ratio, discriminant, second-derivative allowances, cover logic, area tests). They agree.
 
-**Re-run of the author's programs** (one process, Linux). All parts for n = 3, 4, 5, 8, 9–14, 15–27, 28–255, n ≥ 256 and both programs for n = 6, chart A, passed with the numbers printed in the paper. For n = 6 (chart B) and n = 7 I verified his certificate files (all 170 000 terminal boxes) with my own evaluator instead of his slow counter; his scalar programs for these charts: see the last line of this section.
+**Re-run of the author's programs** (one process, Linux). All parts for n = 3, 4, 5, 8, 9–14, 15–27, 28–255, n ≥ 256 and both programs for n = 6, chart A, passed with the numbers printed in the paper. For n = 6, 7 I also verified his certificate files for all four charts (169 026 terminal boxes, complete subdivision, least margin 0.007) with my own evaluator; this replaces the run of his slow counter for chart 6B and for n = 7.
 
 **My own programs** were written from the paper only: ball arithmetic for all scalar parts; double precision with safety terms far above the rounding error for the covers. Other meshes and other contour radii than the author's.
 
@@ -184,7 +184,7 @@ No mathematical repair is needed. Remarks for a referee (none affects the proof)
 
 - arXiv: v1 only, no withdrawal, no comment on an error. No published objection found (web search, the discussion page of problem 114 on the Erdős problems site, public code repositories).
 - The Erdős problems site: the main text credits only Tao's theorem for large n, the public data file still has the old status, and the last comment is from September 2026. The page has a heading "Recent developments" whose content I could not read.
-- A. Eremenko's list of unsolved problems (read today) says: solved completely by Teng Zhang, with automated assistance. (The disclosure in the paper is narrower; see section 1. Eremenko is thanked in the paper and has joint preprints with Zhang, so this is not an independent report.)
+- A. Eremenko's list of unsolved problems (web page, read today; found through the first check) says that the problem is solved completely by Teng Zhang with automated assistance. The disclosure in the paper is narrower (section 1). Eremenko is thanked in the paper and, according to the first check, has joint preprints with Zhang, so this is not an independent report.
 - Other work of 2025–2026 on the same conjecture: T. Tao, arXiv:2512.12455 (all large n; the threshold is effective but not computed; J. Anal. Math., to appear). Dahlke (n = 3, May 2026). A second write-up for n = 3 with a formal development whose hypothesis is reported to be false (not used here). A computer search for 3 ≤ n ≤ 14, withdrawn by its author on October 1, 2026, because its bounds were not rigorous. Research notes on n = 3, 4 on a problem website (cited by Zhang). None contradicts Theorem 1.3.
 
 ## 8. The five places where an error is most likely, checked a second time by another method

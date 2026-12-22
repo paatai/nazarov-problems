@@ -1,3 +1,80 @@
+Curated by Paata Ivanisvili
+
+# Status — paper/semi-one-sided, version 3
+
+**Status: draft 1, before the paper audits** (21 December 2026, 23:16 PT).
+
+- Title: *On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem*; 24 pages.
+- `main.tex` md5 `47ea70094b498a3a327ee1ddcc85a447`; `main.pdf` md5 `93a8c291b0c26b80d1e2375137b560ab`; three runs, no warnings, no overfull boxes.
+- Targets: `semi-one-sided` (versions 1 and 2) and `semi-one-sided-2` (new in version 3); problem N134. The question stays open.
+- Basis: version 2 (`main.tex` md5 `5082bc3013f94738230855b9a402ee97`, 21 pp., in the git history at commit 97a8c8df), which had passed two paper
+  audits. Version 3 is version 2 with the changes listed in `REVISIONS.md`, section "Version 3"; everything else is unchanged word for word.
+  Complete difference: `git diff 97a8c8df -- paper/semi-one-sided/main.tex`.
+
+## New in version 3
+1. **Theorem G** (Section 1.3; proof in Section 10): Statement (L\*) holds for every F when the distances k_1 < … < k_n of the head from N satisfy
+   gcd(k_{j+1},…,k_n) ∤ k_j for all j < n; |ĥ(N)| ≤ 4n^{1/8}ρ^{1/64} for |F| ≥ ½, and a bound with positive exponent for |F| ≥ ν, every ν > 0. The
+   lacunary head {N − 2^j} is included.
+2. **Proposition 8.1(c)**: for Problem Q it is enough to know (L\*) for |F| ≥ ν with one fixed ν < 1; constant 4 log C/((1−ν)ϑ), so 8 log C/ϑ for
+   (L\*) itself (was 32 log C/ϑ) and 16A for (L\*_A) (was 64A).
+3. Corrected sentences: the lacunary head is no longer called open or "the first open case" (Sections 1.3, 1.4, 8, 9.4, 11).
+4. Credits: Kozma and Olevskii (2013), end of § 4, for the device of Theorem G and for the question on Privalov spectra; Nakazi (1984) for full blocks.
+5. The acknowledgment is the sentence prescribed for new versions.
+
+## Statements: source and checks
+| Statement | Source | Checks |
+|---|---|---|
+| Theorem G(i) | Theorem R: `audit_hostile_A.md` § 3, second proof `blind_reconstruction_B.md` § 4 | blind reconstruction of level 1 VALID (constant 3); two readings of the auditor's proof (`AUDIT.md`; `second_look_printed_proofs.md`) |
+| Theorem G(ii) | `blind_reconstruction_B.md` § 5 (the "Addition"); `audit_hostile_A.md` § 3, note (a) | proved there with 5(1+√2)^J √n instead of 6(1+√2)^J (n/ν)^{1/2}, same exponent; read by the auditor: VALID |
+| Lemma 10.1 | Lemma 2.1 of `constructor_A.md` | audit and blind reconstruction A |
+| Remark 10.2 | Theorem 1, Corollary 1 | audit and blind reconstruction A; √n instead of n: blind reconstruction A § 9, second look § 5 |
+| Remark 10.3 | Theorem 2 | audit and blind reconstruction A |
+| Remark 10.4(a), (b) | `constructor_A.md` § 5; `audit_hostile_A.md` § 3, note (b); `blind_reconstruction_B.md` § 6 | elementary; proof in the text |
+| Remark 10.4(c), (d) | `audit_hostile_A.md` § 4; second look, C1 | (c) is an assessment, not a theorem; (d) has its proof in the text |
+| Proposition 8.1(c) | Theorem 4 with the constant 4 log C/(δϑ) | blind reconstruction A § 7 (own proof with 4), audit (proof with 16; the proof with 4 read line by line) |
+
+## Deviations from the reports (please check)
+- **Proof of Theorem G.** The printed proof takes the averaging identity of the auditor's proof and counts the exceptional indices by the ratio
+  u_{j−1}/u_j > 3/2, as reconstruction B does. This gives both parts with one proof and the logarithmic number J_ν of exceptional indices. The same
+  combination is described and checked in `second_look_printed_proofs.md`, § 5. The constant in (ii) comes from this proof.
+- **Proof of Proposition 8.1(c).** The argument is that of Theorem 4, but it is written with the paper's own Lemma 2.6, applied with a/(2(1−ν)) in place
+  of a. For this, Lemma 2.2(b) and Lemma 2.6 now say |{g ≠ 0}| ≤ ω|E| and |F| ≥ 1 − ω|E| (before: ≤ ωa and ≥ ½); their proofs give this without change.
+- Not in the paper: Theorem 3 of `constructor_A.md` (a combination of Remarks 10.2 and 10.3), and note (c) of the audit (partly structured heads; one
+  check only).
+- The conditional remark on N096/N088 (number of nodal components of random spherical harmonics) is not in the paper: it has no connection with
+  Problem Q, with (L\*) or with the methods used here.
+- The abstract lost three subordinate clauses and has 1912 characters.
+
+## Points that a referee should check first
+1. Section 10, Step 2: the lower bound 4u_j − 2u_{j−1} for the mean value, also when k_j ≡ −k_j (mod D_j).
+2. Step 3: the number of exceptional indices and the choice of t.
+3. Step 4: the order in which the exceptional terms are removed, and the case σ_r ≥ 1.
+4. Proposition 8.1(c): Lemma 2.6 with a'_k > a_k = the bound for |E_k|, the parameters u, u_3, and the constant.
+5. The sentences on what is open (Sections 1.3, 1.6, 9.4, 11) and Remark 10.4(d).
+6. The quotation from Kozma and Olevskii (Section 1.5; arXiv:1202.5538, end of § 4) and the parenthesis on Nakazi in Section 8 (his formula as quoted
+   in the introduction of arXiv:0708.3895, index sets S_n).
+
+## Checks by computer (evidence only; the paper does not use them)
+`code/check_v3.py` (standard library, about 2 s; output `code/check_v3_output.txt`, 20 of 20): the averages of Step 2 and the exceptional indices on 700
+pairs (head, F) with exact rational measures, all constants of Section 10, the examples of Remark 10.4, the constants of Proposition 8.1(c).
+`check_constants.py` and `check_v2.py` belong to versions 1 and 2 and are unchanged.
+
+## Sources (md5)
+`targets/semi-one-sided-2/`: `constructor_A.md` 40d92649e39f8bca42c3e9e06848db0a; `audit_hostile_A.md` 5de899da1c5ae6290a73a77e482b6029;
+`blind_reconstruction_A.md` b9c34a06607cd52322ac0d8f7bb3ae92; `blind_reconstruction_B.md` ba903a9d2b90a6291e7013f539a21ab9;
+`second_look_printed_proofs.md` 5f12d933ac49a0539cf97e583d5987be. New references: [KzO] and [Nk], bibliographic data checked on Crossref and arXiv.
+
+## Possible addition, not in the paper (nobody else has checked it)
+For an infinite sequence k_1 < k_2 < … put D_j = gcd(k_{j+1}, k_{j+2}, …). If D_j ∤ k_j for all large j, then a function f ∈ L²(𝕋) with spectrum in
+{−k_j} ∪ {0, 1, 2, …} that vanishes on a set A of positive measure is 0. Proof: D_{j−1} = gcd(k_j, D_j) is a proper divisor of D_j for large j, so
+D_j → ∞ and t = 1/D_j → 0; hence |A ∩ (A − t)| > 0 for large j. The function f(x+t) − f(x) vanishes on this set and has only finitely many negative
+frequencies, so it is 0. Its coefficient at −k_j is (e(−k_j t) − 1) f̂(−k_j) with k_j t ∉ ℤ, so f̂(−k_j) = 0 for all large j; then f has finitely many
+negative frequencies and is 0. This extends the example {−2^n} of Kozma and Olevskii to their question for all such sequences.
+
+---
+
+# Record of versions 1 and 2 (unchanged; `main.tex` and `main.pdf` in it mean the files of those versions)
+
 # Status — paper/semi-one-sided
 
 `main.tex` and `main.pdf` are now **version 2** (21 pp.); see the part "Version 2" at the end of this file. Everything before that

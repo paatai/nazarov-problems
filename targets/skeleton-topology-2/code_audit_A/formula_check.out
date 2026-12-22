@@ -1,4 +1,5 @@
 200 random polynomials Phi (degree 1..8, not nec. univalent), random sink and point:
+sum-of-squares identity: max relative error 9.7e-15; largest value of (derivative of v towards the sink along the geodesic)/(2S): -2.235e-02 (negative)
 max relative difference  |2 d v(zeta0) A'(0) - (T - 2 conj(s) S)|/(2S) = 8.97e-16
 sup of |T|/(2S) over sequences phi_1..phi_d (largest eigenvalue of a Jacobi matrix):
   d =     2   0.530330086   (1-value)*d^2 = 1.8787

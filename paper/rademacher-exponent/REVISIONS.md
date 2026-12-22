@@ -142,3 +142,44 @@ Applied with the auditors' exact texts (old → new in `AUDIT_paper_1_v3.md` / `
 - Optional (auditor 1): d = d_{Ω₁} pointer in the statement of the product-set theorem; "heuristically" in the matching sentence of the introduction; "reduces to Remark rem:atom up to the constant factor"; "where A ≥ 2 is the constant of Theorem thm:turanL2"; the roadmap sentence for Section sec:open.
 No other change. Clean build, 33 pp.
 
+## Version 4.1 (23:12 PT, 21 December 2026): the exponent 2 is attained
+
+Reason: it has been proved that the inequality holds with $\exp(C\log^2\frac2{\mu(E)})$ for all measurable $E$ and all random constants $b$ with $\|b\|_\infty<\frac1{20}\|f\|$; so $\kappa^*=2$ (sheet N080; `targets/rademacher-exponent-2/AUDIT.md`). Only sentences on what is open and on the limits of the method are changed. Places of `main.tex` that differ from version 4:
+
+1. Abstract.
+   - Old: "... $2\le\kappa^*\le3$; whether the power $3$ itself is admissible, and the exact value of $\kappa^*$, remain open."
+   - New: "... $2\le\kappa^*\le3$. (It has been proved since that the power $2$ is admissible for all sets, so $\kappa^*=2$; see the note in Section~\ref{sec:open}.)"
+   - Old: "so a counterexample to the power $\kappa>2$ needs a spectral spread"; "We discuss what a power below $3$ would require and what a counterexample to the power $2$ would look like."
+   - New: "so a counterexample to a power $\kappa>2$ would need a spectral spread"; "We discuss what a power below $3$ would require within the scheme of this paper, and what a counterexample to the power $2$ would have to look like; by the later result there is none."
+2. After Corollary 1.2.
+   - Old: "the exact value of $\kappa^*$ remains open (Section~\ref{sec:open})."
+   - New: "the exact value of $\kappa^*$ was open when this paper was written, and it is $2$ (see the note in Section~\ref{sec:open})."
+3. After Corollary 1.5.
+   - Old: "whether $(\mathrm{DI}_3)$ itself holds remains open (Problem~\ref{prob:three})."
+   - New: "whether $(\mathrm{DI}_3)$ itself holds was open when this paper was written (Problem~\ref{prob:three}). It has been proved since that even $(\mathrm{DI}_2)$ holds; see the note in Section~\ref{sec:open}."
+4. End of the overview in Section 1: new sentence "By the later proof of $(\mathrm{DI}_2)$, Problem~\ref{prob:DL} has a positive answer, there is no counterexample of the kind described here, and the limits suggested by the two heuristics are limits of the scheme of this paper only (see the note in Section~\ref{sec:open})."
+5. Section 7.
+   - Old: "What would be needed for a better exponent is a $\tau$"; "Thus a gain proportional to $\mu(E)$ in every step cannot be obtained from the quantity $\Delta$ alone."; "there it suggests that steps at a single scale cannot give an exponent below $3$."; "Both remain open."
+   - New: "What would be needed for a better exponent in this scheme is a $\tau$"; "Thus a gain proportional to $\mu(E)$ in every step of this scheme cannot be obtained from the quantity $\Delta$ alone."; "there it suggests that the steps of that scheme at a single scale cannot give an exponent below $3$."; "Both were open when this paper was written and have been answered since, in the affirmative (see the note in Section~\ref{sec:open})." After the second and the third sentence a remark in parentheses says how the later proof avoids the obstruction: a few points of each progression may lie outside the set.
+6. Section 8.
+   - Old: "neither is known." (Remark 8.7); "steps at a single scale with a cost of at least $e^{cn}$ per step cannot give a power below $3$" (Heuristic 8.8).
+   - New: "neither was known when this paper was written (see the note in Section~\ref{sec:open})."; "steps of this kind at a single scale with a cost of at least $e^{cn}$ per step cannot give a power below $3$", and at the end of the heuristic "(The later proof of the power~$2$ has such steps; see the note in Section~\ref{sec:open}.)"
+7. Section 9, remark on the dependence on $\ell$: added at the end "(Both are true by the later result \cite{N080}.)"
+8. Section 11.
+   - After Theorem 11.13 (label thm:varying): added "(If $s\ge c\log\frac2\nu$, then a bound of this form, with another constant in the exponent, holds with random constants by the later result \cite{N080}; for smaller $s$ the question is open.)"
+   - Sets with long arcs: "is open only for sets $G$ without long arcs" became "was left open only for sets $G$ without long arcs (it has been answered since, see the note in Section~\ref{sec:open})".
+   - After Problem 11.18: "The bilinear form \eqref{eq:worst} is open already for ..., and for nowhere dense $G$ even the power-$2$ form is open." became "When this paper was written, the bilinear form \eqref{eq:worst} was open already for ..., and for nowhere dense $G$ even the power-$2$ form was open. (The power-$2$ form has been proved since, see the note in Section~\ref{sec:open}.)"
+   - After Proposition 11.20 (label prop:noproduct): "are natural test cases for Problems~\ref{prob:twisted} and~\ref{prob:DLprime}" became "were natural test cases for Problems~\ref{prob:twisted} and~\ref{prob:DLprime} (both have been answered since, see the note in Section~\ref{sec:open})".
+9. Section 12.
+   - Old: "needs windows of length at least"; "which is where a counterexample would have to live."
+   - New: "would need windows of length at least"; "(By the later result there is no counterexample; see the note in Section~\ref{sec:open}.)"
+10. Section 13: new note of two paragraphs at the beginning (the statement above; Problems 13.1, 13.2, 13.4, 7.4 and 13.8 are answered, and the power-2 form of Problem 11.18; still open: Problem 13.9 and the bilinear bound).
+11. Section 13, after Problem 13.8.
+   - Old: "and we expect its loss to be necessary for general functions in the class $\Exp$; so a solution would probably have to use the structure of Rademacher Fourier series, as the proof of Theorem~\ref{thm:product} does."
+   - New: "and we expected its loss to be necessary for general functions in the class $\Exp$, so that a solution would have to use the structure of Rademacher Fourier series, as the proof of Theorem~\ref{thm:product} does; this expectation was wrong (see the note at the beginning of this section)."
+12. Bibliography: new entry [N080].
+13. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references; the one underfull line in the bibliography is that of version 4. 48 pages, metadata unchanged.
+md5: `main.tex` f0961995e78a35b92d36b70a62dbb3d4, `main.pdf` 29ef5a16ddaa0b3a640b2e3647864aeb.

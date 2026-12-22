@@ -1,3 +1,8 @@
+## Version 2.1 (2026-12-21 23:08 PT; the name of the theorem of [LMNN])
+
+**Version 2.1 (one phrase).** "The proof of the Landis conjecture in the plane" now reads "the proof of the weak form of Landis' conjecture for real potentials in the plane", because the exponential form is false (sheet N097). No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+`main.tex` md5 `87a61de3e0df339dd66791d991835510`, `main.pdf` md5 `3562a43efac7ce67dd0cebe8ba08a6dc`, 20 pages; clean log. The paper stays FINAL.
+
 ## Version 2: FINAL (2026-12-10 14:28 UTC) — both v2 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v2.md`): PASS — R1–R3 exactly; the other changes correct (Theorem D marker claim matches AUDIT.md and version 1's STATUS;

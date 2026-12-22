@@ -1,5 +1,7 @@
 # Status — paper/sphere-skeletons
 
+**Current version: 2.1 (credits to Tyurin added; see the last section).** The text down to that section describes versions 1 and 2.
+
 **Version 2: FINAL** (passed two independent version-2 paper audits; both re-reviews of revision 1 PASS on main.tex md5 60028d5b…,
 main.pdf md5 5022f862…, 34 pp.). Version 2 supersedes version 1 (commit ceb7129). Credit as recorded in `targets/sphere-skeletons/AUDIT.md`:
 Theorems 8.14, 8.19, 8.21 and Proposition 8.23 new as far as we can tell; Conjecture C and N ≥ 4 open (N069 PARTIAL). Marked final 2026-12-07 18:49 PT.
@@ -369,3 +371,19 @@ Items 2, 12, 14 and 15 are valid only with the fixes applied in revision 1, whic
     Remark 8.7). Revision 1 (audit 1, M1): the proof of Theorem 1.10 is written out. Part (c) goes from configurations to
     E = ∅ through Remark 8.7, Proposition 8.4(b) and Proposition 8.22.
 16. Remark 8.24: the counts were compiled from the four sources and were not re-run.
+
+## Version 2.1 (2026-12-21 23:15 PT): credits only
+- Current version: **2.1**, 34 pp., `main.tex` md5 1b3e96fe8ac357b976d45b2a1213bb2e, `main.pdf` md5 cab661f8554c5822f2b34371cc2fc433. Version 2 (revision 1): `main.tex` md5
+  60028d5b8ed80f9eea9f6fd60255381f, `main.pdf` md5 5022f8623b7a56da73436d5b706e79dc.
+- Added: the skeleton is the Weinstein skeleton of ℂP¹ minus N points, studied by Tyurin (arXiv:1508.06804; Izv. Math. 87 (2023); Russian Math. Surveys 80
+  (2025)). He describes it for N = 2 and for N equally spaced points on a great circle; so Theorem 1.8(b), the dipole of Theorem 1.9(a) and the theta graph
+  in Theorem 1.8(c) are his examples, and the sentence on novelty in §1.4 now excepts them. His statement on generic sections for N = 3 holds only
+  for a part of the configurations.
+- Read for this: arXiv:1508.06804 (Section 3) and arXiv:2104.12461 (Section 4) in full text, the published version of the Example of 2023, and
+  the passages on ℂP¹ of the survey of 2025.
+- Acknowledgment sentence replaced. Version and date on the first page.
+- Results, proofs, numerics and all numbers of sections, statements, equations, figures and tables are those of version 2 (the label tables of the two
+  builds agree).
+- Build: four runs of pdflatex, no warnings, no undefined references, no overfull or underfull boxes.
+- Status: **FINAL** (version 2 passed two independent paper audits; the new sentences were not read by the auditors). Old and new sentences:
+  `REVISIONS.md` and `catalog/recheck/paper_credit_updates_A.md`.

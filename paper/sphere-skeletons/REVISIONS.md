@@ -75,3 +75,12 @@ M1, in two parts). Every required fix is applied with the auditor's exact replac
 
 Not applied (optional): audit 1 O1–O4; audit 2 O1 and O2.
 
+## Version 2.1 (2026-12-21 23:15 PT): credits only
+| Location | Change |
+|---|---|
+| First page | version number and date |
+| §1.4, after the first paragraph | new paragraph: the skeleton is the Weinstein skeleton of ℂP¹ \ A; Tyurin's papers [Tyu15, Tyu23, Tyu25]; his examples N = 2 and N equally spaced points on a great circle; his statement on generic sections of O(3) holds only for a part of the configurations |
+| §1.4, sentence on novelty | "… Theorem 1.8(c) and Theorem 1.9 are new." → "… Theorem 1.8(c) and Theorem 1.9 are new, apart from the examples of Tyurin mentioned above." |
+| §7.1 | new first sentence: "For equally spaced points on the equator the following description of the skeleton is due to Tyurin [Tyu15, Section 3]." |
+| Acknowledgments | sentence replaced |
+| References | [Tyu15], [Tyu23], [Tyu25] added |

@@ -1,3 +1,8 @@
+## Version 2.2 (2026-12-21 23:08 PT; Problem 1.10 has been answered)
+
+**Version 2.2 (one sentence of the abstract, two notes, two references).** The abstract, §1.6 and §9 now say that Problem 1.10 has been answered, with p₀ = 4/3, by Theorem 1 of `paper/cube-poincare-duality`. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 2.2".
+`main.tex` md5 `77307757927cd193647b7a3a2926a38d`, `main.pdf` md5 `93c6bb43e6381ff7fc12255327690ece`, 22 pages; clean log. The paper stays FINAL.
+
 ## Version 2.1 (2026-12-21 22:45 PT; status of the case p = 1): FINAL
 
 **Version 2.1 (two sentences, two references, acknowledgment line).** §1.2 said that κ₁ = √(2/π) is widely believed and that the sharp constant at p = 1 for real-valued f is not known. The equality has been

@@ -399,3 +399,16 @@ table, prints the unrounded $2048^2$ values to four decimals and no rounded tabl
     unchanged.
   - `beltrami_fft_grid.py 4 8` 174.7 s and `beltrami_fft_grid.py 16 32` 190.0 s. Their combined output replaced the
     committed one (item 3).
+
+## Version 2.1 (23:08 PT, 21 December 2026): the name of the theorem of [LMNN]
+
+Reason: the paper spoke of "the proof of the Landis conjecture in the plane". Logunov, Malinnikova, Nadirashvili and Nazarov proved the weak form for real potentials; the exponential form is false (sheet N097). Places of `main.tex` that differ from version 2:
+
+1. §1, after the quotation from [LM].
+   - Old: "for instance in the proof of the Landis conjecture in the plane \cite{LMNN}."
+   - New: "for instance in the proof of the weak form of Landis' conjecture for real potentials in the plane \cite{LMNN}."
+2. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references. 20 pages, metadata unchanged.
+md5: `main.tex` 87a61de3e0df339dd66791d991835510, `main.pdf` 3562a43efac7ce67dd0cebe8ba08a6dc.

@@ -82,7 +82,7 @@ def M_one(G, f, u, p, iters=80):
     return 0.5 * (lo + hi)
 
 
-def solve(G, bvals, p, eta=0.0, f0=None, tol=1e-11, maxit=400000):
+def solve(G, bvals, p, eta=0.0, f0=None, tol=1e-11, maxit=2000):
     """Solve f = M f + eta on I, f = bvals on B.  Newton steps on the
     linearisation (weights |y - f_z|^{p-2}), safeguarded by fixed point steps."""
     n, N = G.n, G.N
@@ -90,20 +90,16 @@ def solve(G, bvals, p, eta=0.0, f0=None, tol=1e-11, maxit=400000):
     f[n:] = bvals
     f[:n] = bvals.mean() if f0 is None else f0
     scale = max(1e-300, np.abs(bvals).max(), eta)
-    res_old = None
     for it in range(maxit):
         y = M_all(G, f, p)
         r = y + eta - f[:n]
         res = np.abs(r).max()
-        if res <= tol * (eta if eta > 0 else scale):
+        if res <= (tol * eta if eta > 0 else tol * scale) + 3e-15 * scale:
             break
         # Newton candidate
         x = np.abs(y[:, None] - f[G.tab])
         with np.errstate(divide="ignore"):
-            if p >= 2:
-                w = np.where(G.mask, (x + 1e-14 * scale) ** (p - 2), 0.0)
-            else:
-                w = np.where(G.mask, (x + 1e-14 * scale) ** (p - 2), 0.0)
+            w = np.where(G.mask, (x + 1e-14 * scale) ** (p - 2), 0.0)
         P = w / w.sum(axis=1, keepdims=True)
         A = np.eye(n)
         rows = np.repeat(np.arange(n), G.tab.shape[1])

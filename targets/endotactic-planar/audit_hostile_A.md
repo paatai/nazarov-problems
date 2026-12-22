@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
 **Checked:** `constructor_A.md` (md5 ca4fdff67e01f158afa12ff605a5077a), all statements and proofs read once line by line (Lemmas 0–7, Proposition 5, Theorems 1–3), definitions compared with Craciun–Nazarov–Pantea and Pantea at the source.
-**Found:** no error in the proofs so far; two corrections of side remarks and credits (below). The numerical tests in `code_audit_A/` were not finished: only a first run on 10 random networks was completed (no failure); the longer run was interrupted and gives no result.
-**Stopped** at 22:34 PT, Monday 21 December 2026, by decision of the coordinator, because the full statement is proved in the literature according to a first independent reading (a second reading is under way); the partial result for dim S ≤ 2 would then not be new. This is not a completed audit and gives no final verdict.
+**Found:** no error in the proofs so far; two corrections of side remarks and credits (below). The numerical tests in `code_audit_A/` were not finished: `sides_test.py` completed one run on 10 random networks (no failure), its longer run was interrupted and gives no result; `polygon_test.py` and `adversary.py` were written but never run.
+**Stopped** at 22:34 PT, Monday 21 December 2026, by decision of the coordinator, because the full statement is proved in the literature: a first independent reading said so at that time, and the second reading (`catalog/recheck/deep_check_N199_N202_B.md`, same evening) confirmed it. The partial result for dim S ≤ 2 is therefore not new. This is not a completed audit and gives no final verdict.
 
 ## Notes from the part that was done
 

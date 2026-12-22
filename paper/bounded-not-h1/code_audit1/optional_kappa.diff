@@ -1,0 +1,69 @@
+--- a/main.tex
++++ b/main.tex
+@@ -125,4 +125,6 @@
+ \end{theorem}
+ 
++In general one cannot take $s_0=\frac12$, however small $\|D\cG(0)\|>0$ is (Proposition~\ref{prop:kappa}).
++
+ In particular, for the bilinear model \eqref{eq:bil} the statements (a)--(c) hold for all $s\in(\frac12,1)$. For $s=1$ and \eqref{eq:bil} the manifold is that of \cite{PZ1} (for injective $A$; see \cite[Remark~3.12]{NZ} for general $A$); there the parameter $\kappa(x)$ runs through a neighbourhood of $0$ in $\Ran(A_+^{1/2})$. If $\Ran A_+$ is not closed, there are elements of $\cK_1$ that are small in $\cK_s$ and large in $\cK_1$. They give solutions in $H^1(0,\infty)$ that are arbitrarily small in $L^\infty$ and arbitrarily large in $H^1(0,\infty)$; see \eqref{eq:twosided}.
+ 
+@@ -173,5 +175,5 @@
+ \emph{Large $H^1$ norm.} If ``not small in $H^1$'' is understood as ``of finite but arbitrarily large $H^1$ norm'', then under \eqref{eq:NZ} examples follow already from a contraction in $L^2(0,\infty)$ and the smoothing estimates of \cite{NZ}; see Remark~\ref{rem:easy}.
+ 
+-\emph{What is new.} As far as we know, the following is new: Theorems~\ref{thm:exist} and~\ref{thm:mfd} for operators $A$ whose spectrum accumulates at $0$ from both sides, Theorem~\ref{thm:conv}, Proposition~\ref{prop:large} and Theorem~\ref{thm:data}(b). The proof of Theorem~\ref{thm:conv} is the energy method of \cite{NZ}. A different question on \eqref{eq:main}, the regularity of bounded solutions at positive times for nonlinearities that are only Lipschitz, is treated in the companion preprint \cite{Iv}.
++\emph{What is new.} As far as we know, the following is new: Theorems~\ref{thm:exist} and~\ref{thm:mfd} for operators $A$ whose spectrum accumulates at $0$ from both sides, Theorem~\ref{thm:conv}, Theorem~\ref{thm:data}(b), and Propositions~\ref{prop:large} and~\ref{prop:kappa}. The proof of Theorem~\ref{thm:conv} is the energy method of \cite{NZ}. A different question on \eqref{eq:main}, the regularity of bounded solutions at positive times for nonlinearities that are only Lipschitz, is treated in the companion preprint \cite{Iv}.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+@@ -437,4 +439,45 @@
+ Let $s\in(\frac12,1)$ and $0<c<(1-m)/\alpha$. We choose $\gamma\in(m,1)$ with $c\le(1-\gamma)/\alpha$, and $s_1\in(s,1)$ with $s_1>s_0$. Let $\kappa_0\in\cK_{s_1}\setminus\cK_1$ be as in Lemma~\ref{lem:free}(iv). By Theorem~\ref{thm:mfd}(a), for every small $\beta>0$ there is $x_\beta\in\cM_{s_1,\eta}$ with $\kappa(x_\beta)=\beta\kappa_0$, and $\|x_\beta\|_{s_1}\to0$ as $\beta\to0$. By Theorem~\ref{thm:mfd}(b), $x_\beta\notin H^1(0,\infty)$. The function $x_\beta$ is continuous on $[0,\infty)$, and by \eqref{eq:sup} $\sup|x_\beta|\le C\|x_\beta\|_{s_1}<r$ for small $\beta$. So $x=x_\beta$ and $g=\cG\circ x_\beta$ satisfy the hypotheses of Lemma~\ref{lem:energy}. By part (iii) of this lemma $|x_\beta(t)|\le C\sup|x_\beta|\,e^{-ct}$ for $t\ge0$, and by part (ii) $x_\beta\in H^1(t_0,\infty)$ for every $t_0>0$. If $\int_0^1|x_\beta'|^2dt$ were finite, then $x_\beta$ would be in $H^1(0,\infty)$. As $\|x_\beta\|_s\le C\|x_\beta\|_{s_1}$, we can take $x=x_\beta$ with $\beta$ small.\qed
+ 
++\subsection{The restriction \texorpdfstring{$s>s_0$}{s>s0}}\label{ss:restr}
++\begin{proposition}\label{prop:kappa}
++For every $m\in(0,1)$ there are bounded self-adjoint operators $A$ and $L$, $A$ injective and $\|L\|=m$, a number $s\in(\frac12,1)$, and a solution $x\ne0$ in $H^s(0,\infty)$ of $(Ax)'=-x+Lx$ with $(x(0)-Lx(0))_+=0$. Moreover $x\notin H^1(0,\infty)$. So for $\cG(x)=Lx$ and this $s$ the statements \textup{(a)} and \textup{(b)} of Theorem~\ref{thm:mfd} are false for every $\eta>0$.
++\end{proposition}
++
++\begin{proof}
++\emph{Step 1: the operators.} Let $\HH=\ell^2(\{0,1,2,\dots\};\R^2)$, $J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$, $c=\operatorname{artanh}m$, and
++\[
++h(z)=\frac1\pi\log\frac{1+z}{1-z},\qquad\Phi(z)=e^{-ch(z)J}=\cos(ch(z))-\sin(ch(z))\,J\qquad(|z|<1).
++\]
++The Taylor coefficients of $\Phi$ are real matrices, and $h$ maps the disc conformally onto the strip $|\operatorname{Im}h|<\frac12$. As $J$ is normal with the eigenvalues $\pm i$, we have $|\Phi^{\pm1}|\le K:=e^{c/2}$. For a bounded analytic matrix function $\Psi(z)=\sum_{k\ge0}\Psi_kz^k$ and the shift $(Rx)_n=x_{n+1}$ let $(\Psi(R)x)_n=\sum_{k\ge0}\Psi_kx_{n+k}$. Then $\|\Psi(R)\|\le\sup|\Psi|$ and $(\Psi\widetilde\Psi)(R)=\Psi(R)\widetilde\Psi(R)$. Let $W=\Phi(R)$, so that $W^{-1}=\Phi^{-1}(R)$, let $\mu=(1-m^2)^{1/2}$ and $L=1-\mu WW^{\mathsf T}$. The operator $WW^{\mathsf T}$ is the block Toeplitz operator with the symbol $\Phi\Phi^*$ on the unit circle. Since $\operatorname{Im}h(e^{i\vartheta})=\frac12\operatorname{sgn}\vartheta$ for $0<|\vartheta|<\pi$,
++\[
++\mu\,\Phi\Phi^*(e^{i\vartheta})=\mu\,e^{-2ic\operatorname{Im}h(e^{i\vartheta})J}=\mu\bigl(\cosh c-i\operatorname{sgn}(\vartheta)\sinh c\,J\bigr)=1-im\operatorname{sgn}(\vartheta)J .
++\]
++So $L$ is self-adjoint, and $\|L\|=m$ is the supremum of its symbol. For $q\ge2$ let $(Dx)_n=q^{-n}x_n$, $\Sigma=\diag(1,-1)$ on $\R^2$, and $A=W\Sigma DW^{\mathsf T}$. This operator is bounded, self-adjoint and injective. Let $P$ and $P_0$ be the spectral projections of $A$ and of $\Sigma D$ for the interval $(0,\infty)$.
++
++\emph{Step 2: the solutions.} Let $\frac12<s<1$, let $f\in P_0\HH$ with $\sum_nq^{(2s-1)n}|f_n|^2<\infty$, $(E_tf)_n=e^{-\mu q^nt}f_n$ and $x(t)=(W^{\mathsf T})^{-1}E_tf$. Then $Ax=WDE_tf$ and $(Ax)'=-\mu WE_tf=-\mu WW^{\mathsf T}x=-x+Lx$. By Lemma~\ref{lem:free}(ii), applied to $\mu^{-1}\Sigma D$, we have $x\in H^s(0,\infty)$. Moreover $(x(0)-Lx(0))_+=\mu PWW^{\mathsf T}x(0)=\mu PWf$. We shall find $q$, $s$ and $f\ne0$ with $PWf=0$. Then $x\notin H^1(0,\infty)$, because otherwise $x=\cS Lx$ and $\|x'\|\le\|(Lx)'\|\le m\|x'\|$ by Lemmas~\ref{lem:equiv} and~\ref{lem:S}, and $x=0$.
++
++\emph{Step 3: a limit problem.} For $0<r<1$ let $\ell^2_r$ be the space of all real sequences $f$ with $|f|_r^2:=\sum_nr^{-2n}|f_n|^2<\infty$, identified with the sequences $(f_n,0)_n$ in $P_0\HH$. For $f\in\ell^2_r$ we have $P_0Wf=u(R)f$ with $u(z)=\cos(ch(z))$. The zeros of $u$ in the disc are $\pm z_k$, $z_k=\tanh\frac{(2k+1)\pi^2}{4c}$, $k\ge0$. We fix $r\in(z_0,z_1)$. Then $u(z)=(1-z^2/z_0^2)v(z)$, where $v$ and $1/v$ are analytic in a neighbourhood of $\{|z|\le r\}$. Since $R$ has norm $r$ on $\ell^2_r$, the operator $v(R)$ is bounded on $\ell^2_r$ with the bounded inverse $(1/v)(R)$. The kernel of $1-z_0^{-2}R^2$ contains the sequence $(z_0^n)\in\ell^2_r$. The shift $R_+$ to the right has norm $1/r$ on $\ell^2_r$, and $RR_+=1$; so $-z_0^2R_+^2(1-z_0^2R_+^2)^{-1}$ is a bounded right inverse of $1-z_0^{-2}R^2$. Hence $u(R)$ has on $\ell^2_r$ a nontrivial kernel and a bounded right inverse $Q$. Both do not depend on $q$.
++
++\emph{Step 4: the projections.} Let $q^{-\theta}=r$ and $s=\frac12+\theta$. For large $q$ we have $0<\theta\le\frac14$. Then $|f|_r=|D^{-\theta}f|$, and the condition in Step~2 is $f\in\ell^2_r$. We show that for $\vartheta\in\{0,\theta\}$
++\begin{equation}\label{eq:PP}
++\|D^{-\vartheta}(P-P_0)D^\vartheta\|\le Cq^{-1/4},
++\end{equation}
++where $C$ depends only on $m$. The Taylor coefficients of $\Phi^{\pm1}$ have norm at most $K$, and $\Phi(0)=1$. So the blocks of $E=A-\Sigma D$ satisfy $|E_{nj}|\le2K^2q^{-\max(n,j)}$ for $n\ne j$ and $|E_{nn}|\le2K^2q^{-n-1}$, and Schur's test gives $\|D^{-1/2-\vartheta}ED^{-1/2+\vartheta}\|\le Cq^{-1/4}$. Also $Dx=\bigl(D(W^{\mathsf T})^{-1}D^{-1}\bigr)\Sigma W^{-1}Ax$, and the blocks of $D(W^{\mathsf T})^{-1}D^{-1}$ have norm at most $Kq^{-(n-j)}$ for $n\ge j$ and vanish for $n<j$. So $|Dx|\le2K^2|Ax|$, and $|D^\alpha x|\le2K^2\bigl||A|^\alpha x\bigr|$ for $0\le\alpha\le1$ by the L\"owner--Heinz inequality. By duality, for every $\varphi\in\HH$ there is $\chi$ with $D^\vartheta\varphi=|A|^\vartheta\chi$ and $|\chi|\le2K^2|\varphi|$. The principal value of $\int_{-\infty}^\infty a(1+i\omega a)^{-1}d\omega$ is $\pi\operatorname{sgn}a$ for real $a\ne0$, and
++\[
++A(1+i\omega A)^{-1}-\Sigma D(1+i\omega\Sigma D)^{-1}=(1+i\omega\Sigma D)^{-1}E(1+i\omega A)^{-1}.
++\]
++Hence, for $\varphi\in\HH$ and finitely supported $\psi$,
++\[
++2\pi\ip{(P-P_0)D^\vartheta\varphi}{D^{-\vartheta}\psi}=\int_{-\infty}^\infty\ip{E(1+i\omega A)^{-1}|A|^\vartheta\chi}{(1-i\omega\Sigma D)^{-1}D^{-\vartheta}\psi}\,d\omega .
++\]
++We write $E=D^{1/2+\vartheta}(D^{-1/2-\vartheta}ED^{-1/2+\vartheta})D^{1/2-\vartheta}$ and use the Cauchy--Schwarz inequality and
++\[
++\bigl|D^{1/2-\vartheta}(1+i\omega A)^{-1}|A|^\vartheta\chi\bigr|\le2K^2\bigl||A|^{1/2}(1+i\omega A)^{-1}\chi\bigr|,\qquad\int_{-\infty}^\infty\bigl||A|^{1/2}(1+i\omega A)^{-1}\chi\bigr|^2d\omega=\pi|\chi|^2,
++\]
++and the last identity for $\Sigma D$ and $\psi$. This proves \eqref{eq:PP}.
++
++\emph{Step 5: conclusion.} The operator $D^{-\theta}WD^\theta=\Phi(rR)$ has norm at most $K$. By \eqref{eq:PP} we have $P_0PWf=u(R)f+R_1f$ for $f\in\ell^2_r$, where the norm of $R_1=P_0(P-P_0)W$ on $\ell^2_r$ is at most $CKq^{-1/4}$. Let $q$ be large, let $f_0\ne0$ be in the kernel of $u(R)$, and let $f=f_0-Q(1+R_1Q)^{-1}R_1f_0$. Then $f\ne0$ and $(u(R)+R_1)f=0$, that is, $P_0PWf=0$. So $v=PWf$ satisfies $v=(P-P_0)v$. As $\|P-P_0\|<1$ for large $q$ by \eqref{eq:PP}, $v=0$.
++\end{proof}
++
+ \section{Closed range, and large solutions}\label{s:conv}
+ 
+@@ -661,5 +704,5 @@
+ \emph{The set of traces.} Suppose that the spectrum of $A$ accumulates at $0$ from both sides. Which $h\in\HH_+$ are traces of small bounded solutions for all bounded $B$? Theorem~\ref{thm:mfd} gives solutions for all $\kappa(x)=(x(0)-\cG(x(0)))_+$ that are small in $\cK_s$ for some $s>\frac12$, and Theorem~\ref{thm:data}(b) shows that smallness in $\HH_+$ is not enough. We do not know the exact condition, even for $A=\diag(1;2^{-k};-2^{-n})$. We also do not know whether the reduced Boltzmann equation of Section~\ref{s:boltz} has a full stable manifold in the Hilbert space of \cite{PZ1}.
+ 
+-\emph{The parameter $\kappa(x)$.} If $D\cG(0)\ne0$ and $A$ is indefinite, we use $\kappa(x)$ as a parameter only for $s$ close to $1$. We do not know whether Theorem~\ref{thm:mfd}(a) holds for all $s\in(\frac12,1)$ in this case.
++\emph{The parameter $\kappa(x)$.} If $D\cG(0)\ne0$ and $A$ is indefinite, we use $\kappa(x)$ as a parameter only for $s$ close to $1$. By Proposition~\ref{prop:kappa} this is in general not possible for $s$ close to $\frac12$. We do not know the smallest admissible $s_0$ in Theorem~\ref{thm:mfd} as a function of $\|D\cG(0)\|$.
+ 
+ \subsection*{Acknowledgments}

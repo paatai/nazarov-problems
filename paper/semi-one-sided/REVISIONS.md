@@ -1,4 +1,35 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/semi-one-sided
+
+## Version 3 (draft 1, 21 December 2026, 23:16 PT)
+
+Basis: version 2, `main.tex` md5 `5082bc3013f94738230855b9a402ee97` (commit 97a8c8df). New `main.tex` md5 `47ea70094b498a3a327ee1ddcc85a447`, `main.pdf` md5 `93a8c291b0c26b80d1e2375137b560ab`, 24 pp.
+All changes are listed here; line numbers refer to `main.tex` of version 2 and of version 3. Reason for all of them: the results of
+`targets/semi-one-sided-2/` (see its `AUDIT.md`), which settle the lacunary head and improve the constant in Proposition 8.1(c).
+
+| Place | v2 line | v3 line | Change |
+|---|---|---|---|
+| Preamble | 22 | 23 | Environment for Theorem G. |
+| Subject classes, keywords | 54 | 55 | 42A55 and "lacunary spectrum" added. |
+| Abstract | 58 | 59 | One new sentence (the lemma for arbitrary F under the gcd condition; no new case of the question). Shortened elsewhere without change of content: "with any structure inside each scale", "here the earlier coefficients are removed by averaging over small rotations", "explicit", "on the disc", "for these results" are gone. |
+| § 1.3, after (L\*) | 192 | 193 | 8 log C/ϑ instead of 32 log C/ϑ; it is enough to know (L\*) for \|F\| ≥ ν; definition of the head; the lacunary head is no longer called open. |
+| § 1.3, new part | – | 230 | Theorem G with explanation and limits. |
+| § 1.4 | 228 | 243 | The head is defined in § 1.3 now; one sentence on Theorem G at the end of the section. |
+| § 1.5 | – | 252 | New paragraph: Kozma–Olevskii, Privalov spectra, what is new in Theorem G. |
+| § 1.6 | 238 | 255 | Theorem G and Section 10 added. |
+| Lemma 2.2(b) | 278 | 295 | ≤ ω\|E\| instead of ≤ ωa. |
+| Lemma 2.6 | 330 | 347 | \|F\| ≥ 1 − ω\|E\| ≥ ½ instead of \|F\| ≥ ½ (statement and proof). |
+| Proposition 8.1(c) | 695 | 712 | New statement (\|F\| ≥ ν, constant 4 log C/((1−ν)ϑ); 8 log C/ϑ and 16A as special cases) and correspondingly new proof. |
+| § 8, list of known cases | 710 | 727 | One sentence on (c); parenthesis on Nakazi; new item for Theorem G. |
+| Remark 8.2 | 719 | 737 | New title, first and last sentence: the operators of Sections 6 and 7 fail for the lacunary head, but Theorems E and G cover it. |
+| § 9.4, "The remaining case" | 847 | 865 | Theorem G added; the example of an uncovered head is now {N − ⌊(3/2)^j⌋}. |
+| Section 10 | – | 867 | New section: condition (10.1), Lemma 10.1, proof of Theorem G, Remarks 10.2–10.4. |
+| Section 11 (before: 10) | 849 | 959 | Last sentence of the summary; question (1). |
+| Acknowledgments | 862 | 972 | Sentence prescribed for new versions. |
+| References | – | 1008 | [KzO] and [Nk] added. |
+
+No other theorem, proof or constant changed. The summary is Section 11 now (before: Section 10). Script: `code/check_v3.py` (new), with output.
 
 ## Revision 1
 

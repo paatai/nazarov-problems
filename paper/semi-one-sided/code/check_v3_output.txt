@@ -1,0 +1,22 @@
+PASS  (10.3): nu^2 <= u_{n-1} <= ... <= u_0 <= nu  700 pairs (head, F), exact
+PASS  Step 2: mean of |e(k_j t)-1|^2 v(t) >= 4u_j - 2u_{j-1}  smallest difference -2.22e-16
+PASS  Step 3: (3/2)^b <= u_0/u_{n-1} <= 1/nu  pairs with b = 0,1,2,>=3: [398, 258, 27, 17]
+PASS  Step 3: b <= 1 if |F| >= 1/2  
+PASS  Step 3: a rotation with |e(k_j t)-1|^2 >= nu and v(t) >= nu^2/4 for every other j  
+PASS  J_{1/2} = 1  
+PASS  Theorem G(i): sqrt2 (1+sqrt2)^{1/2} (4 sqrt2)^{1/4} < 4  3.3888
+PASS  Step 4: 1 + 2 sqrt2 <= 4;  Theorem G(ii): 4 sqrt2 < 6  
+PASS  Step 5: right-hand side <= bound of Theorem G(ii) on a grid of nu, n, rho  
+PASS  Theorem G(i) gives (L*) with C = 4: 4 n^{1/8} <= 4^n  
+PASS  Remark 10.2: [q/2]/q in [1/3,1/2], so |e(k_j t)-1| >= sqrt3  
+PASS  Remark 10.2: 2 sqrt(2/3) < 1.64 and 1 + 1.64 sqrt(n) <= 3 sqrt(n)  
+PASS  Remark 10.2: sqrt2 3^{3/4} < 4 (nu = 3/4)  3.2237
+PASS  Remark 10.3: averaging over m rotations keeps the class of N modulo m  
+PASS  Remark 10.3: 3 divides no power of 2  
+PASS  Remark 10.4(b): every useful rotation moves F off itself  
+PASS  Remark 10.4(d): [(3/2)^j] is increasing, (10.1) fails for 3 <= n <= 120, at most 2 terms per dyadic scale  
+PASS  (10.1) implies k_n >= 2^{n-1} (random heads)  
+PASS  Proposition 8.1(c): |F| >= nu, head count 2(1+eta')ab/(1-nu), threshold 4(1+eta') log C/((1-nu) theta)  
+PASS  Proposition 8.1(c): nu = 1/2 gives 8 log C/theta; C = e^{2 eps}, theta = eps/A gives 16A  
+
+20 of 20 checks passed.

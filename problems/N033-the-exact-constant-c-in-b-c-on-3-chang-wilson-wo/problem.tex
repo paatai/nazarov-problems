@@ -64,6 +64,7 @@ Determine $c$: a closed form, or a characterization from which it can be compute
 \[
 1.2573\approx\frac1{2\Phi(1)}\le c\le\frac{1/4}{\Phi(\sqrt3)}\approx2.3956 .
 \]
+A better lower bound comes from the example $(\varepsilon_1+\varepsilon_2)/\sqrt2$: it gives $\mathbb B(\sqrt2)\ge\frac14$, hence $c\ge1/(4\Phi(\sqrt2))\approx1.2681$. By the theorem of \cite{BD15} constant weights give no better one.
 \item \emph{Numerics (non-rigorous, from the project's openness check, not a literature result):} value iteration gives $c\approx1.286$ ($1.2839$, then $1.2859$, as the grid step went from $\sqrt3/1200$ to $\sqrt3/4800$) and $\mathbb B(\sqrt3)\approx0.1342$.
 \item \emph{Nearby results on different problems:} sharp moment and exponential estimates for martingales with bounded square function in general filtrations \cite{SVZZ}; best constants in martingale Khintchine-type inequalities \cite{Ka}; a unified approach to Chang--Wilson--Wolff-type tails \cite{Wu}; multi-parameter and flag square functions with non-sharp constants \cite{LPW,HLWW}. None determines $c$.
 \item \emph{Most recent confirmation of openness:} the source itself, quoted above; no work citing \cite{NVV} was found (openness check, 2026-12-06).
@@ -81,14 +82,14 @@ verified (passed hostile audit and blind reconstruction)
 \end{itemize}
 Thus $1.286112477243\le c\le1.286114748407$, the upper bound being conditional as in (B). \emph{Open:} the exact value of $c$ (a closed form, or a characterization from which it can be computed exactly), and an upper bound of this precision that does not use the computer-assisted identity on $[0,1]$.
 \end{quote}
-Mechanism: each application of the Bellman inequality to known lower values of $\mathbb B$ gives new lower values, and the concavity of $\mathbb B\circ\Phi^{-1}$ \cite[\S2.4]{NVV} interpolates between finitely many nodes with no discretization error. For the upper bound, the dilation of the lower solution creates a margin of order $2^{-21}\tau^2$ for splittings with small parameter $\tau$, which overcomes the failure of the Bellman inequality for $\alpha\Phi+\beta$ at small $\tau$ on $(0,\sqrt3)$ (the mechanism behind (C)); small $\tau$ is handled by an explicit lemma, and the remaining compact region by an interval-arithmetic subdivision. For comparison, the previously known rigorous range was $1/(2\Phi(1))\le c\le e^{-3/2}/\Phi(\sqrt3)$, roughly $1.2573\le c\le2.1382$; the upper end comes from the tail bound $\mathbb B(x)\le e^{-x^2/2}$, $x\ge0$, of \cite[Theorem~3.1]{CWW}, which improves the value $2.3956$ quoted in Section~\ref{sec:prev}.
+Mechanism: each application of the Bellman inequality to known lower values of $\mathbb B$ gives new lower values, and the concavity of $\mathbb B\circ\Phi^{-1}$ \cite[\S2.4]{NVV} interpolates between finitely many nodes with no discretization error. For the upper bound, the dilation of the lower solution creates a margin of order $2^{-21}\tau^2$ for splittings with small parameter $\tau$, which overcomes the failure of the Bellman inequality for $\alpha\Phi+\beta$ at small $\tau$ on $(0,\sqrt3)$ (the mechanism behind (C)); small $\tau$ is handled by an explicit lemma, and the remaining compact region by an interval-arithmetic subdivision. For comparison, before this work the range $1/(4\Phi(\sqrt2))\le c\le e^{-3/2}/\Phi(\sqrt3)$, roughly $1.2681\le c\le2.1382$, followed at once from the literature; the lower end is implicit in \cite{BD15} (Section~\ref{sec:prev}), and the upper end comes from the tail bound $\mathbb B(x)\le e^{-x^2/2}$, $x\ge0$, of \cite[Theorem~3.1]{CWW}, which improves the value $2.3956$ quoted in Section~\ref{sec:prev}.
 
 \emph{Numerical evidence only:} lower bounds for $c$ given by finite chains of splittings with leaves in $\{1\}\cup[\sqrt3,\infty)$, evaluated in $50$-digit floating point but not certified, saturate at $1.28611247743893$, which suggests $c\approx1.2861124774$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 Audit record: \texttt{targets/cww-constant/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman function associated with the Chang--Wilson--Wolff theorem} (\texttt{paper/cww-constant/main.pdf}, 17~pp.; paper final, passed two independent paper audits).
+Paper: Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman function associated with the Chang--Wilson--Wolff theorem} (\texttt{paper/cww-constant/main.pdf}, version~1.1, 18~pp.; paper final, passed two independent paper audits; version~1.1 adds credits only).
 
 \begin{thebibliography}{99}
 \bibitem{NVV} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.

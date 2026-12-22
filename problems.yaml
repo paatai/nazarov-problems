@@ -476,22 +476,45 @@ problems:
   source: Nazarov–Reznikov–Treil–Volberg, A Bellman function proof of the $L^2$ bump conjecture, Journal d'Analyse Mathématique 121, no. , 255-277 (2013), arXiv:1202.2406
   source_short: Nazarov–Reznikov–Treil–Volberg
   year: 2012
-  literature_status: UNCLEAR
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the form of the precise restatement, by a short combination of published results; the source fixes no notion of bump. Write ⟨σ⟩_Q = σ(Q)/|Q|. For arbitrary locally finite measures μ, ν on R^n every operator T_μ: L²(μ) → L²(ν) that comes from a Calderón–Zygmund operator is bounded (uniform bounds for the smooth truncations) if sup_Q ⟨μ⟩_Q⟨ν⟩_Q (1 + |log⟨μ⟩_Q| + |log⟨ν⟩_Q|)^(1+ε) < ∞ for some ε > 0; for ε = 0 this is false. A second condition contains the Orlicz bump condition of the source: sup_Q ⟨μ⟩_Q⟨ν⟩_Q Λ_Q(μ)Λ_Q(ν) < ∞ with Λ_Q(σ) = min{ψ(⟨σ⟩_Q), ⟨σ⟩_Q/‖s^(1/2)‖²_(A,Q)}, where s is the density of the absolutely continuous part of σ, ψ ≥ 1 is monotone on both sides of 1 with Σ 1/ψ(2^k) < ∞, and ∫_1^∞ A(t)t^(−3)dt < ∞. Both conditions imply the A_2 condition. The bumps are known: Rahm–Spencer 2018, Lerner 2022 and Rahm 2023 (functions of the averages; sparse operators), K. Li 2017 (the quotient with the norm of s^(1/2); densities). New as far as we can tell are only the statements for T_μ and measures with a singular part, and one condition that covers both cases. Not claimed: that these conditions are the best or natural ones; both fail for critical singular pairs such as the Cantor measure and suitable point masses in its gaps'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
-  - label: F. Nazarov, S. Treil, A. Volberg, arXiv preprint (2010); pivotal condition for H with general measures
-    url: https://arxiv.org/abs/1003.1596
-    locator: §7.3; Thms 2.1–2.2
-  - label: S. Treil, A. Volberg, Adv. Math. 301 (2016); separated entropy bumps (absolutely continuous weights)
-    url: https://doi.org/10.1016/j.aim.2016.06.021
-    locator: Thm 2.5
+  - label: R. Rahm, S. Spencer, Israel J. Math. 223 (2018) — bumps that are functions of the averages, sparse operators
+    url: https://doi.org/10.1007/s11856-017-1613-9
+    locator: Thm 1.2
+  - label: K. Li, Collect. Math. 68 (2017) — a joint condition weaker than the Orlicz bumps, densities
+    url: https://doi.org/10.1007/s13348-016-0182-2
+    locator: Thm 5.5, Rem. 5.7
+  - label: A. K. Lerner, Proc. Amer. Math. Soc. 150 (2022) — separated conditions of this type for all Calderón–Zygmund operators, weights
+    url: https://doi.org/10.1090/proc/15712
+    locator: Thm 4.1
+  - label: R. Rahm, Analysis Math. 49 (2023) — the same bumps for general measures, sparse operators, p < q
+    url: https://doi.org/10.1007/s10476-023-0204-8
+    locator: Thm 1.3
+  - label: C. Liaw, S. Treil, Rev. Mat. Iberoam. 29 (2013) — boundedness for separated supports implies uniform bounds for smooth truncations
+    url: https://doi.org/10.4171/RMI/712
+    locator: Prop. 2.12, Thm 3.4
   - label: T. Hytönen, Proc. Lond. Math. Soc. 117 (2018); testing characterization for H with general measures
     url: https://doi.org/10.1112/plms.12136
     locator: Thm 1.1
   - label: A. Tkachman, MathOverflow 496561 (June 2025) — positive dyadic operators, arbitrary measures (sketch of a proof, not refereed)
     url: https://mathoverflow.net/q/496561
+  target: bumps-for-measures
+  progress: full
+  result: solved
+  short_title: 'Bumping general measures: the A_2 condition with a power 1+ε of a logarithm of the averages gives L²(μ) → L²(ν) bounds for all Calderón–Zygmund operators; a variant contains the Orlicz bumps'
+  keywords:
+  - two-weight inequalities
+  - bump conditions
+  - singular measures
+  - Calderón–Zygmund operators
+  - sparse domination
+  - Carleson embedding theorem
+  - Orlicz norms
+  - A_2 condition
+  recorded: '2026-12-21 23:20 PT'
 - id: N020
   slug: the-one-sided-separated-bump-conjecture
   title: the one-sided (separated) bump conjecture
@@ -1636,10 +1659,18 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R⁴ e^{−4R} (so 4R − 4 log R − C ≤ Λ(R) ≤ C R^{8/5}); the travel time τ_z ~ Exp(2) is independent of the sink environment; second pass (verified): Λ(R) ≤ C R^{3/2} (log R)^{1/4} (with C = 26 for R ≥ 5·10^11), by a pinned Archimedean-spiral crest, so the length tail is strictly heavier than the distance tail exp(−Θ(R^{8/5})); exact order open (conjecturally R^{3/2+o(1)}); paper final (version 2, final)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the exponent is settled, P(ℓ_z > R) = exp(−R^(3/2+o(1))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. More precisely, Λ(R) = −log P(ℓ_z > R) satisfies c R^(3/2)/log R ≤ Λ(R) ≤ 26 R^(3/2) (log R)^(1/4) for large R. The lower bound for Λ is new (third pass, December 2026) and has two independent proofs: in a unit disc the length of a gradient curve is bounded, up to logarithms, by the number of zeros nearby, so a long curve at depth M forces a connected region of area about R at this depth, which costs R·M, while a long travel time costs R²/M. The upper bound for Λ comes from a pinned crest of the potential along an Archimedean spiral (second pass). So long gradient curves are much more likely than long displacements, whose tail is exp(−Θ(R^(8/5))). Also proved: P(ℓ_z > R) ≤ C R⁴ e^(−4R) for all R ≥ 1; the travel time, whose law Exp(2) was known, is independent of the environment seen from the sink; the mean length is π/4. New as far as we can tell, with credits to the length and area estimate of the source and to the method of D''Acunto and Kurdyka for lengths of gradient curves. Open: the power of log R, and with it the order of Λ up to constants'
+  openness_file: catalog/openness/C1_random_zeros.md
+  status_refs:
+  - label: D. D'Acunto, K. Kurdyka, Ann. Polon. Math. 127 (2021), 13–50; lengths of gradient curves of polynomials (method)
+    url: https://doi.org/10.4064/ap200527-3-6
+    locator: abstract (bound for polynomials of degree d in a ball)
+  papers:
+  - gradient-curve-tail
+  target: gradient-curve-tail-3
   progress: partial
   result: partial
-  short_title: Tail of the gradient-curve length to the sink
+  short_title: 'Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−R^(3/2+o(1)))'
   keywords:
   - Gaussian entire function
   - random zeros
@@ -1647,10 +1678,8 @@ problems:
   - gravitational allocation
   - tail estimates
   - curve length
-  openness_file: catalog/openness/C1_random_zeros.md
-  target: gradient-curve-tail
-  recorded: 2026-12-06 11:07 PT
-  recorded_commit: 26a856d
+  - small-ball estimates
+  recorded: '2026-12-21 23:20 PT'
 - id: N065
   slug: en-z-8-3
   title: $\mathbb EN_z=8/3$
@@ -2031,10 +2060,18 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for t ≍ r the log-probability of a deviation of r·n̄(r,h) beyond t is of order −r² (with two-sided bounds on the rate function, sharp as t/r → ∞); for r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower deviations); at t = cr³ with small c it is of order r⁴; the exponential moments at speed r² have the threshold 4/max(−Δh), so the Gaussian asymptotics of Tsirelson fail at t = Kr for large K; the sharp constant uses the Seip–Wallstén interpolation theorem; follow-up (problem N077, verified): as t/r → κ → 0 the rate constants are asymptotic to κ²/(2σ²‖Δh‖²), and the Gaussian moderate deviations hold for all t with t/r → 0; second pass (verified): for λ = t/r ≫ r², log P{±n̄(r,h) > λ} = −(1+o(1))(λ/M)² log(√λ/r) uniformly in r ≥ 1, where M is the maximum of h (upper deviations) or of −h (lower deviations), with a complete uniform overcrowding bound and a rate
-    (the polynomial-scale case partly follows from Krishnapur 2006, and the large-c behaviour at t = cr³ from Ghosh and Nishry 2019); open: the exact rate function for t ≍ r and the fixed-c limit at t = cr³'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the exact first-order asymptotics of log P{±r·n̄(r,h) > t} in the three regimes with t/r → ∞, and the order of magnitude for t ≍ r. For r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower deviations); the sharp constant uses the Seip–Wallstén interpolation theorem. For t = cr³ with fixed c > 0 it equals −(J(c)+o(1))·r⁴ for every continuous compactly supported h ≠ 0 (third pass, December 2026). For upper deviations J(c) is the infimum of (1/2π)∫|∇v|² + (2/π)∫|v| over compactly supported v ≤ 0 with Δv ≥ −2 and (1/2π)∫hΔv ≥ c; for lower deviations h is replaced by −h. J is convex, continuous and strictly increasing; no closed formula is claimed; if h ≤ 0, the range is c < ‖h‖₁/π, and the probability is 0 beyond it. This limit is new as far as we can tell and is obtained from known tools: the large deviation principle for zeros of Weyl polynomials (Zeitouni–Zelditch, Butez), truncation (Ghosh–Nishry), the obstacle form of the rate function (Nishry–Wennman; Dinh–Ghosh–Wu); the proof does not depend on the unpublished source of the principle. For λ = t/r ≫ r², log P{±n̄(r,h) > λ} = −(1+o(1))(λ/M)² log(√λ/r) uniformly in r ≥ 1, if the maximum M of h (upper deviations) or of −h (lower deviations) is positive; the polynomial-scale case partly follows from Krishnapur 2006. For t ≍ r the log-probability is of order −r², with two-sided bounds on the rate, sharp as t/r → ∞ and, by problem N077, as t/r → 0; the exponential moments at speed r² have the threshold 4/max(−Δh), so the Gaussian asymptotics of Tsirelson fail at t = Kr for large K. Open: the exact rate function for t ≍ r'
   openness_file: catalog/openness/C1_random_zeros.md
-  target: gef-deviations
+  status_refs:
+  - label: R. Butez, thesis, Université Paris-Dauphine (2017); large deviation principle for the zeros of Weyl polynomials
+    url: https://theses.hal.science/tel-01827548
+    locator: Theorem 5.2
+  - label: A. Nishry, A. Wennman, Comm. Pure Appl. Math. 77 (2024); the obstacle problem behind the rate function, holes of general shape
+    url: https://doi.org/10.1002/cpa.22142
+    locator: Sections 1.5 and 9
+  papers:
+  - gef-deviations
+  target: gef-linear-statistics-2
   progress: partial
   result: partial
   short_title: Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function
@@ -2043,11 +2080,12 @@ problems:
   - random zeros
   - linear statistics
   - large deviations
+  - obstacle problem
+  - variational problem
   - Fock space
   - Seip–Wallstén interpolation
   - change of measure
-  recorded: 2026-12-07 09:54 PT
-  recorded_commit: 39edc9d
+  recorded: '2026-12-21 23:20 PT'
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)
@@ -2076,23 +2114,37 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the exponent improves from 6 to 3, so 2 <= kappa* <= 3 (with random constants). First step (exponent 4): the Rademacher Fourier series which are small on a set E form a space of dimension O(log(1/mu(E))) instead of O(log^2), by a trace argument and the Hanson-Wright inequality, and this is sharp. Second step (exponent 3, answering whether kappa* <= 3): in the spreading step the measure lost on black intervals is proportional to mu(E), so every step is either cheap or doubles the measure, giving log D(nu) <= C log^3(2/nu) log log(2/nu); exponent 2 for sets made of long arcs. Third step (exponent 2 for product sets): every product set Omega_1 x G (any event, any measurable G, random constants) satisfies the inequality with exponent 2, sharp within product sets, via a new Turan lemma for the distance from an exponential curve to a subspace (exponent 2d+1 for a d-dimensional subspace); the same holds for unions
-    of few product sets and for sets whose sections depend on few signs, so a counterexample to any exponent above 2 must have sections depending on many signs (all new as far as we can tell). Fourth pass: Rademacher Fourier series whose spectrum lies in N consecutive integers satisfy the inequality on every set with exponent 2 as long as N is polynomial in 1/mu(E) (and exponent 3 for log N of order log^2), so a counterexample to any exponent above 2 needs exponentially large spectral spread; sets whose sections depend on few signs varying with theta, sets with few distinct sections in either variable and threshold sets {F(omega) < H(theta)} also satisfy exponent 2 or 3; twisted fat Cantor sets contain no product sets, so the product method cannot work there (new as far as we can tell). Open: the sharp value, and the inequality with exponent exactly 3'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: κ* = 2, and the exponent 2 itself is admissible. There is an absolute constant C such that for every Rademacher Fourier series f, every random constant b with ‖b‖_∞ < ‖f‖₂/20 and every measurable E ⊂ Q = Ω × 𝕋 with μ(E) > 0 one has ∫_Q |f|² dμ ≤ exp(C log²(2/μ(E))) ∫_E |f − b|² dμ; the source has log⁶. By the example of the source this is sharp up to the value of C. Consequences, also sharp up to the constants: for ‖f‖₂ = 1 and ‖b‖_∞ < 1/20, μ{|f − b| < e^{−λ}} ≤ 2e^{−c√λ}, and ∫_Q |log|f − b||^p dμ ≤ (Cp)^{2p} for all p ≥ 1 (the source has (Cp)^{6p}). The question is answered completely. The theorem also answers an open problem in the thesis of A. Nishry (2013, Section 6): the optimal power of the logarithm is not larger than 2. Proof: the scheme of small shifts of Nazarov and of Nazarov–Nishry–Sodin with these changes. The series that are small on a set E form a space of dimension O(log(2/μ(E))), by the Hanson–Wright inequality. The linear relation between n + 1 shifts, n ≍ log(2/μ(E)), may use only a part of them, found by the pigeonhole principle. The approximate spectrum may have 2n + 1 frequencies instead of n, which reduces the loss from (Cn)^{4n} to C^n, and the loss M^n in the local approximation becomes e^M. So a constant factor in measure is gained at the cost exp(O(log(2/μ(E)))). A second, independent proof uses random shifts and a sampling inequality for exponential sums. New as far as we can tell; in print the exponent is still 6 (latest use: December 2026). The earlier results of this project (exponents 4 and 3; exponent 2 for special classes of sets) are contained in the theorem, except for finer bounds for product sets, for sets that depend on few signs and for functions with few frequencies. Open: whether more is true after an event of small probability is discarded; the bilinear bound exp(C log(2/p) log(2/g)) for twisted product sets. The value of C is not part of the problem'
   openness_file: catalog/openness/C1_random_zeros.md
-  target: rademacher-exponent
-  progress: partial
-  result: partial
-  short_title: The exponent in the distributional inequality for Rademacher Fourier series - 2 <= kappa* <= 3
+  status_refs:
+  - label: 'A. Nishry, Topics in the value distribution of random analytic functions, thesis, Tel Aviv 2013 — asks whether the optimal power is strictly larger than 2 (answer: no)'
+    url: https://arxiv.org/abs/1310.7542
+    locator: Section 6, p. 50; Theorem 5
+  - label: J. Angst, P. Mansanarez, V.-H. Pham, G. Poly, preprint, 18 December 2026 — still the exponent 6 (log⁶ and (Cp)^{6p})
+    url: https://arxiv.org/abs/2612.30202
+    locator: Theorem A.1, Corollary A.2
+  - label: 'F. Nazarov, unpublished 1995 preprint (archived copy) — the analogous question for Hadamard lacunary series: power 10, not less than 2; not covered by the theorem'
+    url: https://web.archive.org/web/20240918000148/https://users.math.msu.edu/users/fedja/Preprints/logp.tex
+    locator: remark after the proof of Theorem 2
+  papers:
+  - rademacher-exponent
+  target: rademacher-exponent-2
+  progress: full
+  result: solved
+  short_title: 'The distributional inequality for Rademacher Fourier series holds with the exponent 2 (instead of 6), and 2 is optimal: ∫|f|² ≤ exp(C log²(2/μ(E))) ∫_E|f|²'
   keywords:
   - Rademacher Fourier series
-  - random analytic functions
+  - random signs
   - log-integrability
-  - Hanson-Wright inequality
-  - Turan-type lemma
-  - spectral subspaces
-  - remez-type inequality
-  recorded: 2026-12-07 15:09 PT
-  recorded_commit: db3feb7
+  - small-ball estimates
+  - Turán-type lemma
+  - Remez-type inequality
+  - Hanson–Wright inequality
+  - small shifts
+  - approximate spectrum
+  - exponential sums
+  - random analytic functions
+  recorded: '2026-12-21 23:20 PT'
 - id: N081
   slug: remove-the-loss-in-the-local-asymmetry-bound-on
   title: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces
@@ -2381,25 +2433,15 @@ problems:
   year: 2010
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N095 (item (19)): reading (i) for windows of growing width, with an exponential lower tail and every potential. For every smooth metric g on S^2 of area 4π and every real V, the Gaussian combination f of the eigenfunctions of −Δ_g + V with eigenvalues in [(√λ − η)^2, λ], η = η(λ) → ∞, η = o(√λ), satisfies E|N(f)/λ − a| → 0 and P{N(f) < (a − ε)λ} ≤ exp(−cη√λ) for all large λ, with c independent of η, where a is the Nazarov–Sodin constant of random spherical harmonics. For V = 0 the law of large numbers was known (Sarnak–Wigman (1.4) in probability, Beliaev–Wigman (1.6) in mean); new are the exponential lower tail and the potential. The proof is Nazarov–Sodin''s 2009 lower-deviation step with Hörmander''s pointwise Weyl law at order zero. Also (verified later): on the round sphere, reading (i) holds for single clusters of −Δ + V, for every smooth real V, not necessarily small. For n > ‖V‖_∞ the n-th cluster has exactly 2n + 1 eigenvalues, and its Gaussian combination f satisfies E|N(f)/n^2 − a| → 0 and P{N(f) < (a − ε)n^2} ≤ exp(−cn), also for nodal domains; the key step is a C^r comparison of the cluster kernel with the spherical-harmonic kernel, with relative error O(1/n). The law of large numbers is known in substance (Nazarov–Sodin 2016 Theorem 3 with the Weinstein–Guillemin averaging; for Zoll metrics, Canzani–Galkowski–Keeler); the lower tail is new as far as we can tell; no new method. Open: windows of bounded width on perturbed metrics, in particular single clusters (the reading of the question; the law of large numbers is known in substance for Zoll metrics), the upper tail, and reading (ii)'
-  progress: partial
-  result: partial
-  target: bandlimited-lower-tail
-  short_title: Nodal components on a perturbed sphere — exponential lower tail for growing spectral windows (every metric and potential) and for single clusters of −Δ+V on the round sphere
-  keywords:
-  - nodal components
-  - Laplace eigenfunctions
-  - band-limited functions
-  - spectral windows
-  - Schrödinger operators
-  - concentration
-  - Gaussian random fields
-  - eigenvalue clusters
-  - spherical harmonics
-  recorded: '2026-12-21 10:01 PT'
-  recorded_commit: 8133dd70
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: reading (ii) (individual eigenfunctions) has a negative answer for an open cone of small smooth potentials; perturbations of the metric are open, and the version “at least some portion of them” of 2020 is not decided. Theorem: let d₁ < d₂ < d₃ and V_ε = d₁x₁² + d₂x₂² + d₃x₃² + εx₁⁴ on the round sphere S². For every δ > 0 there is ε₀ > 0 such that for 0 < |ε| < ε₀ there are c > 0 and a C²-neighbourhood of V_ε in C^∞(S²) with this property: for all V in it, all t > 0 and all n ≥ n₀(V, t), at least c(2n + 1) of the 2n + 1 eigenvalues of −Δ + tV near n(n + 1) are such that every real eigenfunction has at most δn² nodal domains. Consequence: there is a non-empty C²-open set of smooth potentials, invariant under multiplication by t > 0 (so it contains arbitrarily small potentials), such that for each of its elements and every real orthonormal eigenbasis (φ_j) of −Δ + V a positive proportion of the φ_j have at most (2a/3)λ_j nodal components, a the Nazarov–Sodin constant of random spherical harmonics. So N(φ_j) = (a + o(1))λ_j fails along every subsequence of density one, and it cannot hold for generic small V. Reason: near most points these eigenfunctions are, on the scale 1/n, sums of two plane waves with different amplitudes, and such a sum has no closed nodal line (known: Kurlberg–Wigman 2018). Averaging over the closed geodesics is due to Weinstein, Guillemin and Colin de Verdière, the structure of the limit measures to Macià–Rivière; the drop of the nodal count was seen numerically by Aiba and Suzuki. The theorem is new as far as we can tell. Earlier results, reading (i) (Gaussian combinations of eigenfunctions). For every smooth metric g on S² of area 4π and every real V, the combination f of the eigenfunctions of −Δ_g + V with eigenvalues in [(√λ − η)², λ], η = η(λ) → ∞, η = o(√λ), satisfies E|N(f)/λ − a| → 0 and P{N(f) < (a − ε)λ} ≤ exp(−cη√λ) for all large λ, with c independent of η (N095, item (19); for V = 0 the law of large numbers was known). On the round sphere the same holds for single clusters of −Δ + V, for every smooth real V: E|N(f)/n² − a| → 0 and P{N(f) < (a − ε)n²} ≤ exp(−cn), also for nodal domains (law of large numbers known in substance; lower tail new as far as we can tell, no new method). Open: reading (ii) for generic metrics close to the round one; whether, for small potentials, some portion of the eigenfunctions has about aλ_j nodal components; potentials outside the cone; whether limsup N(φ_j) = ∞ for generic metrics or potentials (Sodin 2016, Question 8); in reading (i), windows of bounded width on perturbed metrics and the upper tail'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
+  - label: M. Sodin, Lectures on random nodal portraits, Proc. Sympos. Pure Math. 91 (2016) — the question for individual eigenfunctions; is limsup N(f_λ) = ∞?
+    url: https://www.math.tau.ac.il/~sodin/SPB-Lecture-Notes.pdf
+    locator: §4.3, Question 8
+  - label: M. Sodin (joint work with F. Nazarov), slides, Les Diablerets, February 2020 — “Do they (or at least some portion of them) behave similarly to random spherical harmonics?”
+    url: https://www.unige.ch/math/mpseminar/Events/Diablerets2020/slides/LesDiablerets_2020_Sodin.pdf
+    locator: Question 4
   - label: P. Sarnak, I. Wigman, Comm. Pure Appl. Math. 72 (2019) — reading (i) for long spectral windows on every smooth metric, in probability (from Nazarov–Sodin 2016, Thm 3); no potential, no rate
     url: https://doi.org/10.1002/cpa.21794
     locator: (1.1)–(1.4)
@@ -2412,6 +2454,27 @@ problems:
   - label: Á. Romaniega, A. Sartori, J. Differential Equations 333 (2022) — nodal counts for monochromatic waves satisfying the random wave model (conditional)
     url: https://doi.org/10.1016/j.jde.2022.05.023
     locator: Thm 1.1
+  - label: J. Buckley, I. Wigman, Ann. Henri Poincaré 17 (2016), after J. Bourgain, Israel J. Math. 201 (2014) — unconditional counts for certain individual eigenfunctions of the flat torus
+    url: https://doi.org/10.1007/s00023-016-0476-7
+    locator: Thms 1.3, 1.6
+  target: nodal-count-small-potentials
+  progress: partial
+  result: partial
+  short_title: Nodal components on a perturbed sphere — for an open cone of small potentials a positive proportion of eigenfunctions violates the random-wave count; for random combinations the count holds
+  keywords:
+  - nodal components
+  - nodal domains
+  - Laplace eigenfunctions
+  - Schrödinger operators
+  - perturbed sphere
+  - eigenvalue clusters
+  - averaging method
+  - semiclassical measures
+  - random wave conjecture
+  - spherical harmonics
+  - Gaussian random fields
+  - spectral windows
+  recorded: '2026-12-21 23:20 PT'
 - id: N093
   slug: is-the-nodal-domain-containing-the-origin-a-s-of
   title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
@@ -5169,7 +5232,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact values for d = 4 and d = 6. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift of the free group F₂ on [0,1]^{F₂} has measurable chromatic number 3 (colourings defined almost everywhere). This answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative. By a theorem of L. Bowen on weak isomorphism of Bernoulli shifts it also answers Problem 1.1 of the AIM problem list "Descriptive graph theory", which asks for the measurable chromatic number of the shift of F₂ on 2^{F₂} with the coin-flip measure ("It is either 3 or 4"): it is 3. Moreover χ_IID(T_6) = 4, so the number for F₃ is 4 (Problem 6.61 of the Kechris–Marks survey asks for the number for every F_n), and χ_IID(T_5) ∈ {3, 4}. Method: the greedy rule with forced colours of Achlioptas–Moore, Shi–Wormald and Thornton, but with the vertices treated one after the other in the order of independent uniform times. On a tree this makes no errors, and it is well defined on the infinite tree if x·g′(x) < g(x) on (0,1] for an explicit polynomial g (for d = 4 and k = 3 this says 1 − 12x² + 20x³ > 0). Lower bounds: a factor-of-i.i.d. proper k-colouring of T_d, even an approximate one, needs k(1 − 1/k)^{d/2} ≥ 1, hence at least 4 colours for d ≥ 6, 5 for d ≥ 10 and 6 for d ≥ 15. This is the first moment bound of Molloy and Reed for random regular graphs (Shi–Wormald 2007, Theorem 1.3) in the setting of factors, and it is known in substance (for three colours: Aronesty, preprint of December 2026). The exact colourings are new as far as we can tell. Open: whether χ_IID(T_5) is 3 or 4, and the exact values for d ≥ 7; asymptotically χ_IID(T_d) = (1 + o(1)) d/ln d is known (Bernshteyn; Rahman–Virág)'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: A. Bernshteyn, Adv. Math. 353 (2019); upper bound (1 + o(1)) d/ln d, answering a question of Lyons and Nazarov
@@ -5181,6 +5244,30 @@ problems:
   - label: C. T. Conley, A. S. Marks, R. D. Tucker-Drob, Forum Math. Sigma 4 (2016); measurable Brooks theorem, so χ_IID(T_3) = 3
     url: https://doi.org/10.1017/fms.2016.14
     locator: Thm 1.2
+  - label: R. Thornton, preprint (2024); approximate 3-colourings of T_4, 5-colourings of T_6; asks for a measurable 3-colouring of F₂
+    url: https://arxiv.org/abs/2402.02575
+    locator: Thms 1.1, 1.2, Problem 4.1
+  - label: L. Shi, N. Wormald, Combin. Probab. Comput. 16 (2007); random 6-regular graphs have chromatic number 4 a.a.s.; lower bound of Molloy and Reed
+    url: https://doi.org/10.1017/S0963548306007954
+    locator: Thms 1.1, 1.3
+  - label: E. Aronesty, preprint (4 December 2026; unrefereed); no factor-of-IID proper 3-colouring for d = 6
+    url: https://arxiv.org/abs/2612.08173
+    locator: Section 1
+  target: fiid-three-colouring
+  progress: partial
+  result: partial
+  short_title: 'Factor-of-i.i.d. colourings of regular trees: the 4-regular tree needs exactly 3 colours (so the free group F₂ has a measurable 3-colouring), the 6-regular tree exactly 4'
+  keywords:
+  - factor of i.i.d. processes
+  - regular trees
+  - measurable chromatic number
+  - free groups
+  - Bernoulli shifts
+  - measurable combinatorics
+  - greedy colouring algorithms
+  - random regular graphs
+  - entropy inequalities
+  recorded: '2026-12-21 23:20 PT'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)

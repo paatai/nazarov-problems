@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <functional>
 #include <string>
+#include <cmath>
 using std::vector;
 typedef __float128 R;
 static R del, kap, lam;                 // delta, kappa, lambda = exp(-kappa)
@@ -43,8 +44,9 @@ struct Series {                          // coefficients of calY_s
         c[k] = rhs / ((1 - lp[k - 1]) * (1 - lp[k + 1])); }
     }
   }
-  R val(R z) const { R a = 0; for (int k = M; k >= 1; k--) a = (a + c[k]) * z; return a; }
-  R der(R z) const { R a = 0; for (int k = M; k >= 1; k--) a = a * z + k * c[k]; return a; }
+  static int top(R z) { double t = fabs((double)z); if (t < 1e-300) return 2; int k = (int)(-83.0 / log(t)) + 2; return k > M || k < 0 ? M : (k < 2 ? 2 : k); }   // |z|^k < 1e-36
+  R val(R z) const { R a = 0; for (int k = top(z); k >= 1; k--) a = (a + c[k]) * z; return a; }
+  R der(R z) const { R a = 0; for (int k = top(z) < M ? top(z) + 1 : M; k >= 1; k--) a = a * z + k * c[k]; return a; }
   R inv(R y) const { R z = y - c[2] * y * y; for (int i = 0; i < 12; i++) { R d = (val(z) - y) / der(z); z -= d; if (fabsq(d) < 1e-33Q * fabsq(z)) break; } return z; }
 };
 static Series SY[2];                     // SY[0] : type +,  SY[1] : type -
@@ -139,3 +141,27 @@ inline Pt arrive(const Side& A, R x, R* rdev = nullptr) {
   if (rdev) *rdev = p.q - Wx(A.s, pos(A.s, p.y)); return p; }
 // density E'(x) = r(x) Y'(x) of the arriving curve
 inline R Eprime(const Side& A, R x) { R r; arrive(A, x, &r); return r * dYx(A.s, x); }
+
+// a family of orbits with fixed labels xi (Chebyshev nodes of P panels of [xa,xa+len]); advanced step by step
+struct Track {
+  R xa, len; int P, m, n = 0; vector<R> xi; vector<Pt> p; Fun shift, Ex; R X = 0, X1 = 0, supEp = 0, supE = 0;
+  void start(int s, R xa_, R len_, int P_, int m_) {
+    xa = xa_; len = len_; P = P_; m = m_; n = 0; xi.clear(); p.clear(); R h = len / P;
+    for (int a = 0; a < P; a++) for (int i = 0; i < m; i++) { R t = xa + h * a + h / 2 * (1 + cosq(M_PIq * (i + 0.5Q) / m)); xi.push_back(t); p.push_back(leave(s, t)); } }
+  void advance(const Side& A, int k) { for (int j = 0; j < k; j++) { for (auto& q : p) step(A, q); n++; } }
+  static Fun fit(R a, R len, int P, int m, const vector<R>& v) {
+    size_t idx = 0; return Fun::build(a, a + len, P, m, [&](R) { return v[idx++]; }); }
+  // position shift, potential E as a function of the position x
+  void measure(int s) {
+    size_t N = p.size(); vector<R> sh(N), ed(N); supEp = 0;
+    for (size_t i = 0; i < N; i++) { R x = pos(s, p[i].y); sh[i] = x - xi[i] - n; }
+    shift = fit(xa, len, P, m, sh);
+    // E(x) = int r dY(x) : integrate in y-increments through d/dxi of the position; derivative of shift from the Chebyshev fit
+    for (size_t i = 0; i < N; i++) {
+      R x = xi[i] + n + sh[i], r = p[i].q - Wx(s, x), h = 1e-10Q;
+      R ds = (shift(xi[i] + (xi[i] + h < xa + len ? h : 0)) - shift(xi[i] - (xi[i] - h > xa ? h : 0))) / ((xi[i] + h < xa + len ? h : 0) + (xi[i] - h > xa ? h : 0));
+      R e1 = r * dYx(s, x); if (fabsq(e1) > supEp) supEp = fabsq(e1); ed[i] = e1 * (1 + ds); }
+    Fun Exi = fit(xa, len, P, m, ed).integral(); X = xa + n + shift(xa); X1 = xa + len + n + shift(xa + len - 1e-25Q);
+    Ex = Fun::build(X, X1, P, m, [&](R x) { R t = x - n - shift(xa + len / 2); for (int i = 0; i < 30; i++) { R t1 = x - n - shift(t); R d = t1 - t; t = t1; if (fabsq(d) < 1e-32Q) break; } return Exi(t); });
+    R lo = 1e30Q, hi = -1e30Q; for (int i = 0; i <= 600; i++) { R v = Ex(X + (X1 - X) * i / 600); if (v < lo) lo = v; if (v > hi) hi = v; } supE = (hi - lo) / 2; }
+};

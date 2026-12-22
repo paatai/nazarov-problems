@@ -169,3 +169,15 @@ d6f7827b034731367122892a8431c7b4  rf2f.npz
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (2026-12-21 23:15 PT): credits only
+| Location | Change |
+|---|---|
+| First page | version number and date |
+| Abstract | "Their results and the Chang–Wilson–Wolff inequality give 1.2572 ≤ c ≤ 2.1382" → "Their results, the Chang–Wilson–Wolff inequality and a known example for sums of independent random signs give 1.2681 ≤ c ≤ 2.1382" |
+| §1.2 | "We are not aware of other bounds in the literature" replaced by two paragraphs: "Constant coefficients" (𝔹 as a supremum over sums of random signs with coefficients that depend on the past; Pinelis 1994, Bobkov–Götze–Houdré 2001, Bentkus–Dzindzalieta 2015; c ≥ 1/(4Φ(√2)) = 1.26810…; the theorem for constant coefficients does not extend to 𝔹) and "What is contained in [BGH, BD15]" |
+| §2.2, (N6) | "(this inequality is already in [BGH, proof of Theorem 4.2])" |
+| §3, end of the first paragraph | the violation for 0 < x < √3 also follows from the computation in [BGH, proof of Theorem 4.2] |
+| Table 6 | placement option only |
+| Acknowledgments | sentence replaced |
+| References | [BD15], [BGH], [Pin94] added |

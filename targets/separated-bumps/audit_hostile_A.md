@@ -16,7 +16,7 @@ Audited file: `constructor_A.md`, md5 921c8fd713edf7754d0ffd481501bc64 (checked 
 | Prop. 5.5 / 6.5 (one-sided testing), Lemmas 3.1–3.3, 4.1–4.3, 5.1–5.3, 6.1–6.3, Prop. 5.4 / 6.4 | **VALID** | every inequality re-derived; also checked by independent code |
 | Lemma 7.1, Prop. 7.2, Section 8 | **VALID** | Lemma 7.1 is known; proof correct |
 | Section 9 (edge cases), Section 12.3 (relation to Conjectures 1, 2 of Cruz-Uribe–Reznikov–Volberg) | **VALID** | |
-| Sections 12.1, 12.2, 12.4 (literature, credit), 14 (sheet text) | **VALID WITH FIXES** | four textual fixes, Section 1 |
+| Sections 11 (open points), 12.1, 12.2, 12.4 (literature, credit), 14 (sheet text) | **VALID WITH FIXES** | five textual fixes, Section 1 |
 
 No mathematical gap was found, and no known counterexample is contradicted. All required fixes are textual.
 
@@ -40,6 +40,8 @@ No mathematical gap was found, and no known counterexample is contradicted. All 
    Zhou); X. Cen, arXiv:2611.22097 (17 November 2026; quotes and uses Zhou's Theorem 2.6); S. Kakaroumpas, *Two-weight estimates for sparse square functions and the separated bump
    conjecture*, Trans. Amer. Math. Soc. (2022), DOI 10.1090/tran/8524. Wu's result is the sharpest test of the new theorem: see Section 3.
 4. *Section 14.* Use the wording of Section 8 below ("unrefereed", "following his outline", the remark on the more general functions A of Cruz-Uribe–Reznikov–Volberg, the link to N022).
+
+5. *Section 11, "What stays open", (i).* Whether the Bellman function scheme of the source can avoid the ε-condition is problem N022, and it is settled in this project: a function B with the properties (27) does not exist (`targets/bellman-bump`, verified). Replace "(i) Whether the *method* of the source …" by this statement.
 
 Optional: in Section 9 the case 0 < Φ(0) < 1 is the case Φ(0) < 1 (negative values are possible for a "convex increasing function"; the same formula works).
 
@@ -73,7 +75,7 @@ potential G(r) = 1−r^{−(p−1)/2} has the exponent that makes both the gain 
 
 ## 3. Why the earlier arguments lost a factor, and why the new one does not
 
-**3.1 The exact place.** Let ρ_Q be the ratio (bump average)/(average). All older proofs use two facts only: (i) the size of u_Q^{p−1}v_Q in terms of ρ_Q (or of an extra penalty), (ii) the Carleson packing Σ_{Q∈S,Q⊂R}u(Q)ρ_Q^{−(p−1)} ≤ Cu(R). For the cubes with ρ_Q ≈ 2^k they get the
+**3.1 The exact place.** Let ρ_Q be the ratio (bump average)/(average). About ρ_Q the older proofs use two facts: (i) the bound of u_Q^{p−1}v_Q in terms of ρ_Q (with an extra penalty), (ii) the Carleson packing Σ_{Q∈S,Q⊂R}u(Q)ρ_Q^{−(p−1)} ≤ Cu(R). For the cubes with ρ_Q ≈ 2^k they get the
 sharp bound ‖Σu_Q1_Q‖^p_{L^p(v)} ≤ C sup(u_Q^{p−1}v_Q)Σu(Q), and then they must combine infinitely many values of k. There they lose:
 - Treil–Volberg 2016, Section 7.2: T = ΣT_{k,n} and the triangle inequality in L²(v); Σ_kα(2^k)^{−1} < ∞ needs α² in the hypothesis.
 - Lerner 2022, Proposition 3.1 (it contains the Orlicz bounds of Lacey and of K. Li): triangle inequality in L^p(v) over 2^k ≤ λ_Q < 2^{k+1}, then Hölder in k: factor φ^{1/p′}, ∫dt/(tφ(t)) < ∞.
@@ -82,7 +84,7 @@ sharp bound ‖Σu_Q1_Q‖^p_{L^p(v)} ≤ C sup(u_Q^{p−1}v_Q)Σu(Q), and then 
 - Nazarov–Reznikov–Volberg (the source), Section 7: ε is needed for the convergence of the integral that defines B_2.
 The packing gives an ℓ^p-sum over k of the norms of the pieces, the triangle inequality needs an ℓ¹-sum. In L² the pieces would have to be almost orthogonal; in general they are not.
 
-**3.2 With the packing alone the loss is real.** The following example is mine; it explains why no refinement of the older arguments could work.
+**3.2 With the packing alone the loss is real.** The following example is mine; it shows that an argument which uses only (i) and (ii) cannot give the theorem.
 
 > **Proposition A.** For every N ≥ 1 there are weights u, v in the plane, a finite ½-sparse family S of dyadic squares with top square R, and numbers ρ_Q ≥ 1 (Q ∈ S), max ρ_Q = 4^N, such that u_Qv_Q ≤ 1/ρ_Q for Q ∈ S and
 > Σ_{Q∈S,Q⊂Q′}u(Q)/ρ_Q ≤ 2u(Q′) for all Q′ ∈ S, but ∫_R(Σ_{Q∈S}u_Q1_Q)²v ≥ c(N+1)u(R), c > 0 absolute.
@@ -95,7 +97,7 @@ v(Q_j) ≤ 4^{−N}|Q_0|/λ = |Q_j|/(u_{Q_j}ρ_{Q_j}); induction from the last l
 for k ≤ K. Total ≥ (7/9)K(N+1)²4^{−N}u(R) ≥ (7/18)(N+1)u(R). ∎
 
 (Exact values by recursion, `value_function.py carleson`: N = 5, 8, 11: packing constant 1.73, 1.74, 1.74; testing constant 6.42, 9.11, 11.77.) So a factor log(max ρ) is lost: this is the factor φ in the p-th power of Lerner's
-bound for p = 2. For true weights the same phenomenon is known since last week: Wu (arXiv:2612.24322, Theorem 1.5) shows, with Reguera–Thiele weights, that for Li's ratio λ_Q(u) = ⟨u⟩_Q/‖u^{1/p}‖_{A,Q}^p, which satisfies the packing
+bound for p = 2. For true weights the same phenomenon is in the literature since 15 December 2026: Wu (arXiv:2612.24322, Theorem 1.5) shows, with Reguera–Thiele weights, that for Li's ratio λ_Q(u) = ⟨u⟩_Q/‖u^{1/p}‖_{A,Q}^p, which satisfies the packing
 condition for every A ∈ B_p, the logarithmic factor with exponent 1/p′ cannot be lowered.
 
 **3.3 What the new proof uses in addition.** Lemma 4.1(a): |Q|A_Q(u) is superadditive, i.e. ρ is a supermartingale for the measure u dx. In Proposition A this fails: the children of Q_j satisfy Σu(Q′)ρ_{Q′} ≥ (3/4)4^ju(Q_j)ρ_{Q_j}. For Li's ratio on the
@@ -128,13 +130,14 @@ Section 8 (all Φ; general p) and a disclosure of automated assistance added, mi
 
 | Item | Verdict | What was checked |
 |---|---|---|
+| Definitions (Section 2) | VALID WITH FIX | conditional Luxemburg norm: allow λ = ∞ on the set where v_n = 0 (otherwise the essential infimum may run over the empty set); irrelevant if v > 0 |
 | Lemma 3.2 (Orlicz ⇒ entropy bump) | VALID (cited) | = Lemma 3.3 of Treil–Volberg, Adv. Math. 301 (2016), same hypotheses; proof read (convex minorant of Ψ(e^{−t}), Jensen) |
 | u_n^M ≤ ‖u‖_{L log L}^{𝓕_n}; min{α_1,α_2} | VALID | ∫_0^1min(1,x/s)ds = x log(e/x); 1/(tα) ≤ 1/(tα_1)+1/(tα_2) |
 | ψ, C_ψ = 2α(1)C_α, t²ψ(t) increasing | VALID | recomputed; also numerically (`check_zhou.py`), including a staircase α |
 | Lemma 3.5, d(s,r) ≥ sψ(s)/48 | VALID | r > √2 s > 4s/3, then ∫_s^{4s/3}(9/16−1/2)ψ(s); r = ∞ by the limit rψ(r) → 0 |
 | Supermartingale, defects e_n, Corollary 3.7 | VALID WITH FIX | on {τ = ∞} the term G(ρ_τ) is not defined; replace τ by τ∧N, use the concavity of G and E_μ(ρ_{τ∧N}|𝓕_σ) ≤ ρ_σ, let N → ∞ |
 | Theorem 4.1, Lemma 4.2 (embedding) | VALID | Bellman function x²m(y) of Treil–Volberg, Lemma 4.3, re-derived: x²r/(r+y) is convex, −∂_y ≥ 1/(4r) for y ≤ r, constant 4C_φ |
-| Lemma 5.1 (testing on a general filtration, p = 2) | VALID | principal sets; 128S_u², 8√2S_u, 64S_u recomputed |
+| Lemma 5.1 (testing on a general filtration, p = 2) | VALID | stated as "if and only if"; only the sufficiency is proved and used; principal sets; 128S_u², 8√2S_u, 64S_u recomputed |
 | Lemma 6.2, Corollary 6.3, Lemma 6.4 | VALID | Corollary 6.3 is stated without proof: E_τ(v1_{σ_k<∞}) = E_τ(v_{σ_k}1_{σ_k<∞}) ≤ d2^{−(k−1)}P_τ(σ_1<∞) ≤ 2^{−(k−1)}(d/a)u_τ |
 | Lemma 6.5 (good λ), Prop. 7.1 | VALID | {γ_m < ∞} ⊂ {γ_m < τ}; ρ_{γ_{m+1}} < 2^{−1/2}ρ_{γ_m}; Σt_m ≤ λ; blocks inside {λ < s_n ≤ 4λ} |
 | Theorem 5.2 from Prop. 7.1 | VALID | stopping u_k > 4u_{τ_j} or Σa_i > 4K; ½-sparse by Doob and Carleson |

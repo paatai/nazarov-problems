@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second independent reading: N199, N200, N201, N202 (persistence, permanence, global attractor conjecture)
 
-**Verdict (first version, 21 December 2026): all four SOLVED (preprint).** I read the complete human-readable proofs line by line, re-derived them (Section 3), and found no gap. No formalization was used as an argument.
+**Verdict: all four SOLVED (preprint).** I read the complete human-readable proofs line by line, re-derived them (Sections 3, 4), and found no gap. No formalization was used as an argument. First version Monday 21 December 2026, 22:42 PT; last change see the end.
 
 | sheet | answer | proof that was read |
 |---|---|---|
@@ -19,7 +19,7 @@ Curated by Paata Ivanisvili
 - **[M2]** *Uniform permanence in weakly reversible mass-action systems*, manuscript without named human authors, 5 October 2026, DOI 10.83295/22ah-eh9h. PDF md5 1db8f22e…; read completely (TeX).
 - **[Mi]** M. Mislan, *Endotactic permanence and quantitative recovery with vanishing reverse rates*, 17 October 2026, version 1.0, DOI 10.5281/zenodo.23442568 (record 23442569). PDF md5 f1f1064f…; Part I read completely (TeX). Extensive automated assistance disclosed.
 - **[Co]** T. Correia, *Constructive quantitative permanence, …*, 13 December 2026, version 1.0, DOI 10.5281/zenodo.25154257 (record 25154258). PDF md5 64d5b683…; Sections 1.2 (Theorem 1), 2–5 and Proposition 6.1 read (TeX, compared with the PDF). Automated assistance disclosed; one named human author.
-- **[Cr]** G. Craciun, arXiv:1501.02860v3, 23 September 2026: used for comparison only.
+- **[Cr]** G. Craciun, arXiv:1501.02860v3, 23 September 2026: not used for the verdict; Section 8 read afterwards for the comparison (Section 10).
 
 [M2] and [Mi] use the affine lemma of [M1] (Lemma 2.1, Corollary 2.2); [M2] reproves it. [Co] is self-contained and constructs the same kind of barrier in a different, explicit way. So there are two independent proofs of the decisive step.
 
@@ -113,14 +113,20 @@ F2. [Co] quotes Gopalkrishnan–Miller–Shiu with wrong bibliographic data; cor
 
 ## 7. Attempts to refute
 
-*(in progress)*
+1. *Known non-persistent or unbounded systems violate the hypotheses.* Lotka–Volterra A → 2A, A+B → 2B, B → 0: for w = (1,0) the reaction A+B → 2B has w·v = −1, source level 1, and the only reaction with w·v > 0 (A → 2A) has source level 1, not lower; (W) fails. 2A → 3A (blow-up): (W) fails for w = −1. Rates without a positive lower or finite upper bound (A ⇌ 2A with both rates e^{−t}; 0 ⇌ A with birth rate 1+t) are not permanent and are excluded by the rate interval.
+2. *Two linkage classes where the entropy fails.* 3X ⇌ 2X+Y, X+2Y ⇌ 3Y, 4X ⇌ 4X+Y (Boros–Hofbauer 2020, Section 7.1; equilibrium at the origin; the entropy is not monotone in any neighbourhood of 0). At x = h^p with p₁ ≈ p₂ > 0 the rule (3.1) for v = (1,−1) forces r₁ = r₂ for every active slope: the four cubic reactions, whose sign is not controlled there, contribute exactly 0, and r·x′ = r₂x⁴(κ₅−κ₆y) > 0. This is the mechanism of the proof: near-ties are turned into exact ties. A smooth function with gradient p instead of r (the entropy) fails exactly here.
+3. *Can the rule (3.1) be satisfied by a finite concave family at all?* I built the family of Lemma A for d = 2 with the explicit radii ρ_t (exact rational slopes, cuts and radii; own program, kept in /tmp) and tested it.
+@@NUM@@
+4. *Constant H.* If H could only be chosen depending on h, the comparison h^H·const < 1 would fail. H is computed from the finite set of slopes, which is fixed before h; confirmed in the example.
+5. *Scales.* The argument gives no bound that is uniform over all classes, and it must not: for 0 ⇌ X+Y the equilibrium in the class x−y = c has min(x,y) ~ 1/|c|. The statement (one K for each class) is consistent with this.
 
 ## 8. Provenance, objections, later versions
 
-- **[M1], [M2].** Public since 6 October 2026, each in one version (1.0.0); the PDF files were not changed since then (repository history and landing pages checked on 21 December 2026, 22:50 PT). The repository marks withdrawn papers in their description files; these two carry no such notice. No named human authors, machine-generated text (disclosed), not refereed. A formalization of the theorem of [M1] exists; it was not used here.
+- **[M1], [M2].** Public since 6 October 2026, each in one version (1.0.0); the PDF files were not changed since then (repository history and landing pages checked on 21 December 2026). The repository marks withdrawn papers in their description files; these two carry no such notice. No named human authors, machine-generated text (disclosed), not refereed. A formalization of the theorem of [M1] exists; it was not used here.
 - **[Mi].** Version 1.0 of 17 October 2026; the same text in a preprint server, 2610.00321v1, 20 October 2026. No later version. Extensive automated assistance under human direction (disclosed), not refereed.
 - **[Co].** Version 1.0 of 13 December 2026, no later version. One named author, automated assistance disclosed, not refereed. It gives the priority for the qualitative theorem to [Mi] and proves everything again without using [M1], [M2], [Mi].
-- **Reactions.** E. Feliu (arXiv:2610.11679, 8 October 2026): the proofs "still await validation by the mathematical community". Liu–Huang (arXiv:2612.13307, 8 December 2026) use the theorem of [M1] and say that it is not refereed. A public list of such results (last update 16 December 2026): no expert review, no revision. **No objection, correction or withdrawal was found** (web searches with six phrasings; issue search of the repository, 0 hits for "permanence" and "mass-action"; landing pages of all four deposits).
+- **Reactions.** E. Feliu (arXiv:2610.11679, 8 October 2026): the proofs "still await validation by the mathematical community". D. Cappelletti, G. Cuniberti (arXiv:2611.32819v2, 1 December 2026; positive recurrence of weakly reversible stochastic networks) call [M2] a recently proposed proof; their Proposition 6.3 "adapts the affine approximation" of [M1], Lemma 2.1 and Corollary 2.2, with "a self-contained proof". So a variant of the decisive lemma was proved again by researchers of the field. Liu–Huang (arXiv:2612.13307, 8 December 2026) use the theorem of [M1] through its formalization and say that it is not refereed. A public list of such results (last update 16 December 2026): no expert review, no revision.
+- **No objection, correction or withdrawal was found.** Searches on 21 December 2026: four web searches on objections, gaps and verification; issue search of the repository of [M1], [M2] (0 hits for "permanence" and for "mass-action"); landing pages and version lists of all four deposits; arXiv, eight queries on weakly reversible, endotactic, complex-balanced and persistent mass-action systems, all titles since 1 October 2026 read.
 - **An older claim.** E. August, M. Barahona (IFAC Proceedings Volumes 43 (2010), no. 6, 42–47) stated boundedness and persistence with a wrong proof. The counterexample to their argument in [M1] is correct: for 2A ⇌ B with rates 1 at (a,b) = (T,T³), ab → ∞ but (a+b)′ = b−a² = T³−T² > 0.
 - The curator of the collection is not an author of any of these texts.
 
@@ -162,8 +168,8 @@ all trajectories, uniformly for compact sets of initial states and for all measu
 \item \textbf{Solution: the conjecture is true.} A complex-balanced system is weakly reversible, so by \cite[Theorem~1.1]{M1} (25 September
 2026) every positive trajectory stays in a compact subset of $(0,\infty)^d$. The entropy $\sum(x_i\log(x_i/x_i^*)-x_i+x_i^*)$ of Horn and
 Jackson is strictly decreasing except at equilibria, and every positive class contains exactly one positive equilibrium; hence every
-trajectory in the class converges to it \cite[Remark~3.5]{M1}. A different proof is proposed in \cite{Cra} (version~3, 23 September 2026);
-it was not needed and not checked for this verdict.
+trajectory in the class converges to it \cite[Remark~3.5]{M1}. A different approach is proposed in \cite{Cra} (version~3, 23 September 2026); as
+written, its construction for four or more species (Section~8, Step~2) is described but not proved, and it is not used here.
 ```
 **Bibliography.**
 ```latex
@@ -176,4 +182,13 @@ it was not needed and not checked for this verdict.
 
 ## 10. Comparison with report A
 
-*(to be written after the verdict)*
+Report A (`deep_check_N199_N202_A.md`, version of 22:45 PT) was opened at 23:00 PT, after Sections 1–9 were written (md5 of this file at that moment: d43f0ead1a97f34e25b68182adeaf5bc; later changes: test results in Section 7, the sentence on [Cr] in the N202 text, this section, the verdict line).
+
+- **Same verdicts for all four problems, and no gap found by either reader** in [M1], [M2], [Mi] (Part I), [Co] (Sections 2–5, Proposition 6.1).
+- **Found independently by both:** the explicit radius ρ_t in Lemma A (so the affine lemma does not need the compactness step of [M1]); the extension to real exponents of any sign; the one-line estimate (3.2) for endotactic networks with variable rates; the self-contained deduction of N202.
+- **Differences in presentation only:** A takes the plateau around (1,…,1), which contains {h^p : |p|_∞ < H} for all h < h₀; here it is taken around c. A proves weak reversibility of complex-balanced systems with the set of ancestors of a complex, here with the set of descendants.
+- **[Cr].** A read all of it and calls the proof incomplete for four or more species. After the verdict I read Section 8 and Section 6.2.2 of [Cr]. I agree on the decisive point: in Section 8, Step 2, the passage from the tiles to a closed polyhedral hypersurface in dimension ≥ 4 is described ("filling in … in lexicographic order"), but there is no statement or proof that the faces with the prescribed normals fit together and stay near their tiles; the three-dimensional case uses Lemma 9.10, for which no higher-dimensional version is given. I did not check A's other remarks on [Cr] (Sections 5–7 and 9). This is a missing proof, not a false statement.
+- **The repair is valid (checked here):** A's Theorem B′ and [Co], Proposition 6.2. If a slope r is active at x and the cone C is within distance δ of log x, then −r ∈ C for small h; so r·v ≥ 0 for all velocities of the toric differential inclusion, and the plateau argument applies. With the refereed embedding theorems this is a further derivation of N199, N200 and N202.
+- **To be corrected in report A:** in Section 7 the word "TESTS_3D" is a placeholder that was not filled in.
+
+**Conclusion.** The condition of the status policy (clarification of 21 December 2026) is met: complete human-readable proofs, no known objection, two independent line-by-line readings without a gap, no use of a formalization and no unverified computation. Proposal: N199, N200, N201, N202 → SOLVED (preprint).

@@ -1,6 +1,6 @@
 # Endpoint (ε = 0) local smoothing conjecture for the wave equation (Heo–Nazarov–Seeger)
 
-**Status: OPEN.** Known only for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\) (Heo–Nazarov–Seeger 2011). Roos–Seeger (2025): "no such endpoint bound is currently available in dimensions two and three".
+**Status: PARTIALLY SOLVED** (updated 2026-12-21; see sheet N219). For \(d=2\) the conjecture holds for all \(4<p<\infty\), by a theorem of Lai (preprint of December 2026; proof checked twice by this project) and the method of Heo–Nazarov–Seeger. For \(d\ge4\) it is known for \(p>\frac{2(d-1)}{d-3}\) (Heo–Nazarov–Seeger 2011). Open for \(d=3\) and for the rest of the range if \(d\ge4\). Before Lai's preprint: Roos–Seeger (2025): "no such endpoint bound is currently available in dimensions two and three".
 
 ## Origin
 Y. Heo, F. Nazarov, A. Seeger, *Radial Fourier multipliers in high dimensions*, Acta Math. 206 (2011). They refine Sogge's local smoothing conjecture to its endpoint form, and prove that form for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\).
@@ -24,7 +24,7 @@ For \(d\ge2\) and \(p>\frac{2d}{d-1}\),
 with no \(\varepsilon\)-loss. In GWZ's normalisation for \(d=2\): the planar local smoothing estimate holds with \(\alpha=\frac12-\frac2p\) for all \(p>4\).
 
 ## Known
-- **Endpoint (\(\varepsilon=0\)) form:** known for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\) (HNS, via Wolff-type \(\ell^p\) decoupling). Nothing is known for \(d=2,3\).
+- **Endpoint (\(\varepsilon=0\)) form:** known for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\) (HNS, via Wolff-type \(\ell^p\) decoupling), and for all \(4<p<\infty\) if \(d=2\) (see above). Nothing is known for \(d=3\).
 - **Sogge's \(\varepsilon\)-loss version:**
   - all \(p\) when \(d=2\) (Guth–Wang–Zhang 2020);
   - \(p\ge\frac{2(d+1)}{d-1}\) (Bourgain–Demeter decoupling);

@@ -133,7 +133,7 @@ random constants. The question of \cite[Section~6]{Ni13}, whether the optimal po
 
 \smallskip\noindent\textbf{Proof of (1).} Let $x=\mu(E)$, $L=\log\frac{12}x$, $I(E)=\int_E|f-b|^2\,d\mu$ and $\|\cdot\|=\|\cdot\|_2$. For $t\in\R$ let
 $f_t(\omega,\theta)=f(\omega,\theta+t)$, $E-t=\{(\omega,\theta):(\omega,\theta+t)\in E\}$ and $\Delta_t=\mu(E\setminus(E-t))$; the function $\Delta_t$ of $t$ is
-continuous, even and $1$-periodic. $C$ denotes absolute constants that may change from line to line.
+continuous, even and $1$-periodic. $C$ and $c$ denote positive absolute constants that may change from line to line.
 
 \emph{Step 1 (few bad directions).} Let $E'\subset Q$, $\mu(E')>0$, and let $W$ be the spectral subspace, for the interval $[0,\frac12\mu(E'))$, of the operator on
 $L^2_{\tt RF}$ with the quadratic form $\int_{E'}|g|^2\,d\mu$. If $g_1,\dots,g_d\in W$ are orthonormal and $K=\sum_j|g_j|^2$, then
@@ -222,8 +222,8 @@ exponentials satisfies $\sum_k|P(t_k)|^2\ge e^{-2Rn}\,\frac1\delta\int_0^\delta|
 in $\theta$ gives the local approximation. Both proofs use only the Hanson--Wright inequality and the Tur\'an-type lemma as external results.
 
 \smallskip\noindent\textbf{Credits.} The scheme (small shifts, functions whose small shifts are almost linearly dependent, local approximation by exponential polynomials, intervals in which the set is dense or sparse, iteration) is that of
-Nazarov \cite[Chapter~III]{Na93} and Nazarov--Nishry--Sodin \cite{NNS14}, where $n\asymp\log^2\frac2{\mu(E)}$, all $n+1$ shifts are used, $n$ frequencies are allowed, and the losses are $(Cn)^{4n}$ in \eqref{eq:spectrum} and $M^{2n}$ in \eqref{eq:spread}. The
-example for the lower bound is theirs. New, as far as we can tell, are: the bound $O(\log\frac2{\mu(E')})$ for $\dim W$ in Step~1 (an earlier result of this project; it is sharp up to the constant); the relation between a part of the shifts together with the count of the possible parts
+Nazarov \cite[Chapter~III]{Na93} and Nazarov--Nishry--Sodin \cite{NNS14}. In \cite{NNS14} one has $n\asymp\log^2\frac2{\mu(E)}$, all $n+1$ shifts are used, $n$ frequencies are allowed, and the losses are $(Cn)^{4n}$ in \eqref{eq:spectrum} and $M^{2n}$ in \eqref{eq:spread}. The
+example for the lower bound is also theirs. New, as far as we can tell, are: the bound $O(\log\frac2{\mu(E')})$ for $\dim W$ in Step~1 (an earlier result of this project; it is sharp up to the constant); the relation between a part of the shifts together with the count of the possible parts
 (Step~2); the approximate spectrum of $2n+1$ frequencies with the loss $C^n$ (Step~3); the factor $e^M$ in place of $M^n$ (Step~4); and the proportional count in Step~6. A constant factor in measure is now gained at the cost $e^{O(L)}$, and $O(L)$ such factors are needed; hence the power $2$.
 
 \smallskip\noindent\textbf{Earlier results of this project} (verified). Before the Theorem we had proved \eqref{eq:main} with $\log^4\frac2{\mu(E)}$ and then with $\log^3\frac2{\mu(E)}\max\{1,\log\log\frac2{\mu(E)}\}$ in the exponent, and with $\log^2\frac2{\mu(E)}$ for special
@@ -247,7 +247,7 @@ studied it.
 {\raggedright
 \smallskip\noindent Audit records: \texttt{targets/rademacher-exponent-2/AUDIT.md} (the Theorem) and \texttt{targets/rademacher-exponent/AUDIT.md} (earlier results).\\
 Paper with the earlier results: Curated by Paata Ivanisvili, \emph{An improved exponent in the distributional inequality for Rademacher Fourier series}
-(\texttt{paper/rademacher-exponent/main.pdf}, version~4, 48~pp.); it was written before the Theorem.\par}
+(\texttt{paper/rademacher-exponent/main.pdf}, version~4.1, 48~pp.); it was written before the Theorem, and notes in version~4.1 say what the Theorem settles.\par}
 
 \begin{thebibliography}{99}
 \bibitem{AMPP26} J.~Angst, P.~Mansanarez, V.-H.~Pham and G.~Poly, \emph{Roots of random trigonometric polynomials with heavy-tailed coefficients}, preprint

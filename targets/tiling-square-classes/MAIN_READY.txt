@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+N230, claims: for every odd m >= 3 the straight polyiamond with m cells tiles every sufficiently large equilateral triangle of side N with m | N^2 (iff), every sufficiently large lattice trapezoid of admissible area, and all sufficiently large scaled copies of itself (M. Reid's conjecture of 2007). Consequence: for every n >= 1 all but finitely many of the numbers n*j^2 are admissible (convex connected pieces). The set S itself (e.g. 7 in S?) stays open.
+Time: Mon Dec 21 11:01:56 PM PST 2026
+md5 of constructor_A.md: ae279d3082fc686225246da86132f565

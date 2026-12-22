@@ -1,3 +1,8 @@
+## Version 4.1 (2026-12-21 23:12 PT; the exponent 2 is attained)
+
+**Version 4.1 (status sentences, one note, one reference).** κ* = 2, and the exponent 2 is admissible for all measurable sets and random constants (sheet N080; `targets/rademacher-exponent-2/AUDIT.md`). The abstract, the introduction, Sections 7–9, 11 and 12 and the open problems of Section 13 now say so. The proof is on sheet N080. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 4.1".
+`main.tex` md5 `f0961995e78a35b92d36b70a62dbb3d4`, `main.pdf` md5 `29ef5a16ddaa0b3a640b2e3647864aeb`, 48 pages; clean log. The paper stays FINAL.
+
 # Version 4
 
 - **Status: Version 4: FINAL (2026-12-09 13:34 PT). Both version-4 paper audits passed with fixes and both confirmed version 4, revision 1 with PASS (`AUDIT_paper_1_v4.md`, `AUDIT_paper_2_v4.md`, sections "Confirmation round (version 4, revision 1)"); `main.tex` md5 `232e604bf36fbb851bd2d00c960f456e`, `main.pdf` md5 `9017d0848424b0975f32a36f3c125efb`, 48 pp.**

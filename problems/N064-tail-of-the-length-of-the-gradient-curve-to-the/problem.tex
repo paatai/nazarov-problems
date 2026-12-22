@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -35,12 +36,15 @@
 Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
 Section~12.2 ``Length of the gradient curve and the travel time'', Question~12.2 (p.~51 of the arXiv v3 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $\P\{\ell_z>R\}\le CR^4e^{-4R}$, and the
-travel time $\tau_z\sim\mathrm{Exp}(2)$ is independent of the environment seen from the sink; second pass (verified):
-$\P\{\ell_z>R\}\ge\exp(-26R^{3/2}(\log R)^{1/4})$ for $R\ge5\cdot10^{11}$, from a pinned crest of the potential along an Archimedean spiral;
-so $4R-4\log R-C\le\Lambda(R)\le CR^{3/2}(\log R)^{1/4}$ for $\Lambda(R)=-\log\P\{\ell_z>R\}$ and $R\ge2$, and the tail of $\ell_z$ is much
-heavier than the tail $e^{-\Theta(R^{8/5})}$ of the distance to the sink; the exact order is open (heuristically $\Lambda(R)=R^{3/2+o(1)}$);
-paper version~2 final (passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the exponent is settled, $-\log\P\{\ell_z>R\}=R^{3/2+o(1)}$. More
+precisely, for $\Lambda(R)=-\log\P\{\ell_z>R\}$ and large $R$,
+\[
+\frac{c\,R^{3/2}}{\log R}\;\le\;\Lambda(R)\;\le\;26\,R^{3/2}(\log R)^{1/4}.
+\]
+The lower bound for $\Lambda$ is new (third pass, December 2026); the upper bound comes from a pinned crest of the potential along an Archimedean spiral (second pass).
+So the tail of $\ell_z$ is much heavier than the tail $e^{-\Theta(R^{8/5})}$ of the distance to the sink. The travel time $\tau_z\sim\mathrm{Exp}(2)$ is independent of the
+environment seen from the sink. Open: the power of $\log R$, and with it the order of $\Lambda$ up to constants. Paper on the first two passes: version~2 final (passed two
+independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -89,57 +93,86 @@ Theorem numbers for~\cite{NSV07} refer to the arXiv v3 version.
   $\P\{\ell_z>R\}$ follows from them.
 \item \emph{Travel time} \cite[Section~12.2]{NSV07}: $\P\{\tau_z>t\}=e^{-2t}$ exactly, and $d\ell/d\tau=|\nabla U|$ with
   $\nabla U=\overline{f'/f}-z$ (quoted above).
-\item \emph{Heuristic upper bound} (sketch recorded in the project's openness check; unverified, not a published result).
-  Along the flow $dU/d\tau=-|\nabla U|^2$, so by Cauchy--Schwarz the length $\ell$ until the curve enters a small disc
-  $D(a_z,\delta)$ satisfies $\ell^2\le\tau_z\bigl(U(z)-\min_{\partial D(a_z,\delta)}U\bigr)$. Combined with the exact law of
-  $\tau_z$, Palm tails of $\log(|f'(a)|e^{-|a|^2/2})$ at zeros $a$, and a union bound over the zeros within distance $R$ of $z$,
-  this suggests $\P\{\ell_z>R\}\le Ce^{-cR}$. If this were made rigorous, $\log(1/\P\{\ell_z>R\})$ would lie between $cR$ and
-  $CR^{8/5}$ for large $R$.
+\item \emph{Lengths of gradient curves of polynomials.} D'Acunto and Kurdyka \cite{DK21} bound the length of a gradient curve of a polynomial of degree $d$ in a
+  ball of radius $r$ by $r$ times a constant that depends only on $d$ and on the dimension. They compare the curve with the set of points where
+  $|\nabla f|$ is minimal on the level sets of $f$. Their results also cover definable families. They do not treat random functions.
 \item \emph{Openness.} No later paper studies $\ell_z$ for the GEF. The 71 works citing~\cite{NSV07} in OpenAlex were screened
-  (2026-12-06). Gravitational allocation to Poisson points~\cite{CPPR10} and to uniform points on the sphere~\cite{HPZ21}
+  (2026-12-06; searches repeated on 2026-12-21). Gravitational allocation to Poisson points~\cite{CPPR10} and to uniform points on the sphere~\cite{HPZ21}
   study allocation distances and basin diameters, not lengths of gradient curves.
 \item \emph{Most recent confirmation of openness:} only the source, \cite[Question~12.2]{NSV07} (2007); the ICM survey of
   Nazarov--Sodin (2010) does not restate it, and no later mention was found.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result, strengthened in a second pass.
+verified (passed hostile audit and blind reconstruction) --- partial result. As above, $\Lambda(R)=-\log\P\{\ell_z>R\}$; it does not depend on $z$.
 
-\begin{quote}
-\textbf{Partial result.} Let $\Lambda(R)=-\log\P\{\ell_z>R\}$ (it does not depend on $z$). Then $4R-4\log R-C\le\Lambda(R)\le
-CR^{3/2}(\log R)^{1/4}$ for $R\ge2$; the exact order of decay remains open.
+\subsection*{The exponent $3/2$ (third pass)}
+\begin{theorem*}
+There are absolute constants $c>0$ and $R_0$ such that, for all $z\in\C$ and $R\ge R_0$,
+\[
+\P\{\ell_z>R\}\le\exp\Bigl(-\frac{c\,R^{3/2}}{\log R}\Bigr).
+\]
+With \textup{(iii)} below, $cR^{3/2}/\log R\le\Lambda(R)\le26R^{3/2}(\log R)^{1/4}$ for large $R$. In particular $\Lambda(R)=R^{3/2+o(1)}$ as $R\to\infty$.
+\end{theorem*}
+\noindent The theorem has two independent proofs by different methods. We describe the first one and say how the second one differs.
+
+\smallskip\noindent\emph{Proof (main steps).} Let $z=0$ and $M=R^{1/2}\log R$; $C,c>0$ are absolute constants that may change.
+
+(1) \emph{Time or depth.} Along the curve $dU/d\tau=-|\nabla U|^2$. If the part of the curve on which $U>-M$ is longer than $R/2$, then by the Cauchy--Schwarz inequality
+$R^2/4\le\tau_0\,(U(0)+M)\le2M\tau_0$ (the event $U(0)>M$ is negligible). Since $\P\{\tau_0>t\}=e^{-2t}$, this has probability at most $e^{-R^2/(4M)}=\exp(-R^{3/2}/(4\log R))$.
+Otherwise a piece $\Gamma'$ of length at least $R/2$, which ends at the sink, lies in $\{U\le-M\}$. Off an event of probability $e^{-cR^2}$ we may also assume that the curve stays in
+$|z|<R^2$ \cite[Theorem~1.4]{NSV07}, that $\tau_0\le R^2$, and that $f$ is not extremely large in $|z|<R^3$ and not extremely small at the points of $\Z[i]$ there.
+
+(2) \emph{Length in a unit disc.} For $w\in\Z[i]$ let $n_w$ be the number of zeros of $f$ in $|z-w|\le4$. \emph{Claim: the part of $\Gamma'$ in $|z-w|<1$ on which
+$|\nabla U|\ge R^{-3}$ has length at most $C(n_w+\log R)$.} Write $T_wf(\zeta)=f(w+\zeta)e^{-\zeta\bar w-|w|^2/2}=P(\zeta)k(\zeta)$, where $P$ is the monic polynomial with these zeros. On $|\zeta|\le1$
+the analytic function $k'/k$ is a polynomial $Q$ of degree at most $C\log R$ up to an error $R^{-30}$. So on the whole disc $U(w+\zeta)$ and its gradient agree up to $R^{-30}$ with
+$W_0(\zeta)=\log|P|+\operatorname{Re}\int_0^\zeta Q-\frac12|\zeta|^2+\mathrm{const}$ and $\nabla W_0$; the logarithmic poles are kept exactly. The curve meets every level of $U$ at most once, so up to a negligible error
+the length in question is at most $2\int dv/\mu(v)$, where $\mu(v)$ is the minimum of $|\nabla W_0|$ on $\{W_0=v\}$ in the closed unit disc. This minimum is attained on the unit circle or
+on the set where $\nabla|\nabla W_0|^2$ is parallel to $\nabla W_0$, which (after a small change of $Q$) is an algebraic curve of degree at most $6(n_w+C\log R)$. By the coarea formula $\int dv/\mu(v)$ is at most the
+length of these two curves in the disc, and Crofton's formula and B\'ezout's theorem bound it by $C(n_w+\log R)$. The remaining part of $\Gamma'$, where $|\nabla U|<R^{-3}$, has length at most $R^{-3}\tau_0\le1$.
+So if $\mathcal W$ is the set of all $w\in\Z[i]$ such that $\Gamma'$ meets $|z-w|<1$, then $\sum_{w\in\mathcal W}(n_w+1)\ge cR/\log R$.
+
+(3) \emph{Many cells or many zeros force a large deep region.} Let $T_zf(\zeta)=\sum_k\xi_k(z)\zeta^k/\sqrt{k!}$ and
+\[
+V(z)=\tfrac12\log\sum_k2^{-k}|\xi_k(z)|^2\ \ge\ \log|\xi_0(z)|=U(z).
+\]
+With $b=c'M/\log M$, $c'$ small, we may assume $\frac12\log\sum_k(2/3)^k|\xi_k|^2\le b$ in $|z|<R^3$. Then $|\nabla V|^2\le4(b-V)$ there: $|\nabla V|^2$ is at most half the mean of $k$ with respect to the weights
+$2^{-k}|\xi_k|^2$, and Jensen's inequality compares this mean with the last sum. So $\varrho=(b-V)^{1/2}$ is Lipschitz with constant $1$. By Jensen's formula $f$ has at most $120\varrho(z)^2$ zeros in the disc of radius $3\varrho(z)$ about $z$, if
+$\varrho(z)\ge4$. Finally, if $U\le-M$ on a connected subset of $\{|z-w|\le3\}$ of diameter at least $\frac12$, then the two-constants theorem gives $|T_wf|\le e^{-cM}$ on the unit disc; so the terms with
+$k\le cM/\log M$ in $V(w)$ are negligible, and $\varrho(w)^2\ge cM/\log M$. Suppose that $\Gamma'$ has diameter at least $1$. Then this holds for all $w\in\mathcal W$. Let $G$ be the union of the discs of radius
+$\frac12\varrho(w)$ about the points $w\in\mathcal W$. It is connected, $b-V\ge cM/\log M$ on $G$, and by a covering argument and the bound for the number of zeros
+\[
+\operatorname{area}(G)\ \ge\ c\sum_{w\in\mathcal W}(1+n_w)\ \ge\ \frac{cR}{\log R}:
+\]
+a cluster of zeros is paid for by the area of the region that it makes deep.
+
+(4) \emph{Probability.} So there is a connected set of at least $cR/\log R$ points $w$ of $\Z[i]$ in $|w|<R^3$ with $|\xi_0(w)|=e^{U(w)}\le e^{-m}$, $m=cM/\log M$. The standard Gaussian variables $\xi_0(w)$ have
+covariances $e^{-|w-w'|^2/2}$ in modulus. For $n$ given points at mutual distances at least $10$ the probability is therefore at most $(2e^{-2m})^n$; there are at most $CR^6e^{5N}$ connected sets of $N$ points, and each contains
+$N/100$ points at mutual distances at least $10$. Altogether we get $\exp(-cmR/\log R)=\exp(-cR^{3/2}/\log R)$. If $\Gamma'$ has diameter less than $1$, then $n_w\ge cR$ for some $w$, so $\varrho(w)^2\ge cR$, and a disc of area $cR$
+lies in $\{V\le-cR\}$; this has probability at most $e^{-cR^2}$. \qed
+
+\smallskip\noindent\emph{The second proof} gives the same bound and replaces (2) and (3). Let $F=(f'/f)'$. Off the zeros the Hessian of $U$ has the eigenvalues
+$-1\pm|F|$, so one of them is as large in modulus as its norm; this uses $\Delta U=-2$. Hence on a disc of radius $r$ on which $F$ is almost constant the set $\{|\nabla U|\le\delta\}$ is a thin strip and its image under $U$ has measure $O(r\delta)$.
+Since $U$ is monotone along the curve, the part of the curve in this disc with $\frac\delta2<|\nabla U|\le\delta$ has length $O(r)$. The unit disc about $w$ is covered, up to the zeros, by discs of this kind whose radii add up to at most $C(n_w+1)(\log R)^2$. Only few
+dyadic values of $\delta$ matter, because both the travel time and the drop of $U$ are bounded. Clusters of zeros are treated by a covering argument and a Gaussian estimate for many Taylor coefficients at well separated centres; an arc at depth $K$ then costs
+$K$ times the number of visited cells and nearby zeros, without a further logarithm.
+
+\smallskip\noindent\emph{Balance.} A long travel time costs $R^2/M$; a piece of length $R$ at depth $M$ costs $RM$, up to logarithms. For $M=R^{1/2}$ both are $R^{3/2}$.
+
+\subsection*{Earlier results (first and second pass)}
 \begin{itemize}
 \item[(i)] \emph{Travel time.} $\P\{\tau_z>t\}=e^{-2t}$ for all $t\ge0$; this is known (stated in \cite[Section~12.2]{NSV07}, quoted
-above). Moreover (Lemma~I) $\tau_z$ is independent of the environment seen from the sink, i.e.\ of the random function $U(a_z+\cdot\,)$.
-\item[(ii)] \emph{Upper bound for the tail} (Theorem~1$'$; Theorem~A of the paper). There is an absolute constant $C$ such that
-\[
-\P\{\ell_z>R\}\le C\,R^4e^{-4R}\qquad(R\ge1);
-\]
-the paper gives $C=1.5\cdot10^6$. This makes the heuristic upper bound of Section~\ref{sec:prev} rigorous, with rate $4$ (the first bound,
-Theorem~1, was $CRe^{-2R}$).
-\item[(iii)] \emph{Lower bound for the tail} (second pass, verified: Theorem~RS$'$ and Corollary~5.3$'$; Theorem~D of the paper). For
-$R\ge5\cdot10^{11}$,
+above). Moreover $\tau_z$ is independent of the environment seen from the sink, i.e.\ of the random function $U(a_z+\cdot\,)$.
+\item[(ii)] \emph{An explicit bound for all $R$.} $\P\{\ell_z>R\}\le1.5\cdot10^6\,R^4e^{-4R}$ for $R\ge1$. For large $R$ the theorem above is much stronger.
+\item[(iii)] \emph{Lower bound for the tail.} For $R\ge5\cdot10^{11}$,
 \[
 \P\{\ell_z>R\}\ge\exp\bigl(-26\,R^{3/2}(\log R)^{1/4}\bigr),
 \]
 and $\limsup_{R\to\infty}\Lambda(R)/\bigl(R^{3/2}(\log R)^{1/4}\bigr)\le4(6+\frac1\pi)<25.28$. The long gradient curves behind this bound wind:
-they follow an Archimedean spiral of length about $2R$ in a disc of radius of order $(R\sqrt{\log R})^{1/2}$.
-\item[(iv)] \emph{Window} (Corollary~1.1 of the paper). By (ii), (iii) and the monotonicity of $\Lambda$, for $R\ge2$
-\[
-4R-4\log R-C\;\le\;\Lambda(R)\;\le\;CR^{3/2}(\log R)^{1/4}
-\]
-with an absolute constant $C$. The upper side improves the bound $CR^{8/5}$ that follows from $\ell_z\ge|z-a_z|$ (Section~\ref{sec:prev}).
-Since $-\log\P\{|z-a_z|>R\}$ is of order $R^{8/5}$ \cite[Theorem~1.5]{NSV07}, $\P\{\ell_z>R\}/\P\{|z-a_z|>R\}\to\infty$ as $R\to\infty$: long
-gradient curves are much more likely than long displacements.
-\item[(v)] \emph{Mean length.} $\E\ell_z=\pi/4$, the analogue for the GEF of an identity of \cite{HPZ21} for the sphere.
+they follow an Archimedean spiral of length about $2R$ in a disc of radius of order $(R\sqrt{\log R})^{1/2}$. This improves the bound $\Lambda(R)\le CR^{8/5}$ that follows from
+$\ell_z\ge|z-a_z|$ (Section~\ref{sec:prev}). Since $-\log\P\{|z-a_z|>R\}$ is of order $R^{8/5}$ \cite[Theorem~1.5]{NSV07}, long gradient curves are much more likely than long displacements.
+\item[(iv)] \emph{Mean length.} $\E\ell_z=\pi/4$, the analogue for the Gaussian entire function of an identity of \cite{HPZ21} for the sphere.
 \end{itemize}
-\textbf{Still open:} the exact order of decay of $\P\{\ell_z>R\}$, i.e.\ the growth of $\Lambda(R)$ between $4R$ and $R^{3/2}(\log R)^{1/4}$.
-What is missing is a superlinear lower bound: is $\Lambda(R)/R\to\infty$? The route of (ii) cannot give one: by the verified lower bound
-$\P\{\mathrm{Dep}(a_z)>K\}\ge e^{-2K}/600$ for $K\ge9$ (Lemma~4.7 of the paper; $\mathrm{Dep}$ is defined below), the event that the
-Cauchy--Schwarz bound behind (ii) cannot exclude has probability $e^{-4R+O(\log R)}$. A heuristic suggests $\Lambda(R)=R^{3/2+o(1)}$, but it
-needs a packing statement for the turns of a gradient curve in a deep sublevel set of $U$ and a large-deviation bound for keeping $U\le-M$ on a
-region of large area, neither of which is proved. Also open: whether the factor $(\log R)^{1/4}$ in (iii) is needed.
-\end{quote}
 \noindent\emph{Proofs in brief.} (ii): along the flow $dU/d\tau=-|\nabla U|^2$, so by Cauchy--Schwarz
 \[
 \ell_z\le\sqrt{\tau_z\max\{0,U(z)+\mathrm{Dep}(a_z)\}}+1.
@@ -159,24 +192,35 @@ arm, the drift of $-\nabla U$ along the arm lies in $[0.9v,1.1v]$, and $-\nabla 
 argument (tentacle lemma) then gives a set of area at least $e^{-6L/v}/8$ of points whose gradient curves follow almost the whole arm. The
 total cost is $(6+\frac1\pi)\sqrt g\,L^{3/2}(1+o(1))=4(6+\frac1\pi)R^{3/2}(\log R)^{1/4}(1+o(1))$.
 
-\noindent\emph{Credit.} In (i) the exponential law is known \cite[Section~12.2]{NSV07}; the independence (Lemma~I) does not seem to have been
-stated before. The mechanism of (ii), a bound for the travel time combined with the Cauchy--Schwarz inequality along the curve, is that of the
-length and area estimate \cite[Proposition~8.2]{NSV07} and of the upper bounds in \cite[\S4]{CPPR10b}; (v) is the planar analogue of an
+\smallskip\noindent\emph{Credit.} \emph{Theorem.} Step (1) uses the mechanism of the length and area estimate \cite[Proposition~8.2]{NSV07}. The comparison with the points of minimal gradient on level lines in step (2) is the
+method of D'Acunto and Kurdyka \cite{DK21}. Small-ball estimates for Taylor coefficients and counting of connected sets are standard. As far as we can tell, the theorem, the use of the smoothed potential $V$ in (3) and the local length bounds are
+new. \emph{Earlier results.} In (i) the exponential law is known \cite[Section~12.2]{NSV07}; the independence does not
+seem to have been stated before. The mechanism of (ii), a bound for the travel time combined with the Cauchy--Schwarz inequality along the curve, is that of
+\cite[Proposition~8.2]{NSV07} and of the upper bounds in \cite[\S4]{CPPR10b}. (iv) is the planar analogue of an
 identity of \cite{HPZ21}. The method of (iii) is that of the proof of the lower bound for the distance to the sink \cite[\S9.2]{NSV07}: a crest
 of the potential with a drift along it, pinning of Taylor coefficients \cite[Lemma~9.5]{NSV07}, and a flux argument \cite[Lemma~9.3]{NSV07},
-which the tentacle lemma extends to curved strips; the spiral crest, the coherent-state model function and the robust spiral theorem are new.
-As far as we can tell, (ii), (iii) and the window (iv) are new (the 71 works citing \cite{NSV07} were screened).
+which the tentacle lemma extends to curved strips; the spiral crest, the coherent-state model function and the robust spiral theorem are new. As far as we can tell, (ii) and (iii) are new.
 
-\noindent Audit record: \texttt{targets/gradient-curve-tail/AUDIT.md} (first pass, and ``Second pass'').\\
-Paper: Curated by Paata Ivanisvili, \emph{Tails of the length of the gradient curve to the sink for the Gaussian entire function potential}
-(\texttt{paper/gradient-curve-tail/main.pdf}, version 2, 23~pp.; paper final, passed two independent paper audits, both for version 1 and for
-version 2).
+\smallskip\noindent\emph{Still open:} the power of $\log R$, i.e.\ the exact order of decay in the sense of the Problem: is $\Lambda(R)$ comparable to $R^{3/2}(\log R)^\theta$ for some $\theta\in[-1,\frac14]$? The proof of the
+theorem loses logarithms through the degree of $Q$ in (2) and through clusters of zeros in (3); the construction in (iii) loses $(\log R)^{1/4}$, because neighbouring turns of the spiral have a distance of order $\sqrt{\log R}$.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip
+{\raggedright\noindent
+Audit records: \texttt{targets/gradient-curve-tail-3/AUDIT.md} and \texttt{targets/gradient-curve-tail-2/AUDIT.md} (third pass);
+\texttt{targets/gradient-curve-tail/AUDIT.md} (first and second pass).\\
+Paper on the first and second pass: Curated by Paata Ivanisvili, \emph{Tails of the length of the gradient curve to the sink for the Gaussian entire function potential}
+(\texttt{paper/gradient-curve-tail/main.pdf}, version 2, 23~pp.; passed two independent paper audits, both for version 1 and for version 2). The theorem above replaces the lower
+bound for $\Lambda$ given there and confirms the exponent $3/2$ predicted there.\par}
 
 \begin{thebibliography}{99}
 \bibitem{CPPR10} S.~Chatterjee, R.~Peled, Y.~Peres and D.~Romik, \emph{Gravitational allocation to Poisson points}, Ann.\ of
 Math.\ (2) \textbf{172} (2010), 617--671; arXiv:math/0611886.
 \bibitem{CPPR10b} S.~Chatterjee, R.~Peled, Y.~Peres and D.~Romik, \emph{Phase transitions in gravitational allocation}, Geom.\ Funct.\
 Anal.\ \textbf{20} (2010), no.~4, 870--917; arXiv:0903.4647.
+\bibitem{DK21} D.~D'Acunto and K.~Kurdyka, \emph{Bounding the length of gradient trajectories}, Ann.\ Polon.\ Math.\ \textbf{127} (2021), 13--50;
+DOI 10.4064/ap200527-3-6.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\

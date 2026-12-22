@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Problem N214, almost sure uniqueness of global solutions in weak disorder (small coupling). Main proof complete: 23:19 PT, Monday 21 December 2026.
+Theorem 1 (beta <= beta_0(d,phi); one event of probability one, all velocities, every fixed realisation): existence with b.x+O(ln|x|); convergence of the Martin kernels Z^{y,t}_{x,s}/Z^{0,0}_{x,s}; every positive (ancient or global) solution is a unique mixture of the G_v; uniqueness up to a constant factor for every b, anticipating solutions included; almost sure pullback attraction for all b and all sublinear Psi at once. [proved]
+Theorem 2 (beta <= beta_0(d,phi,sigma)): almost sure attraction as t -> infinity for |Psi| <= A(1+|x|)^sigma, sigma < 1, all b at once. [proved]
+Corollary 3: exactly one one-sided polymer for every end point and every asymptotic velocity, on the same event; all others are mixtures. [proved]
+Corollary 4: the statement of the conjecture in Hamilton-Jacobi form. [proved]
+md5 of constructor_A.md: be4d7404cd2a91c26a6c875bdcd89669
+md5 of blind_statements_A.md: adb263a07bb35c8a515f7a27065f8db9

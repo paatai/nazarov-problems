@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -28,11 +29,16 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406. Location: \S5 ``Concluding remarks and open problems'', \S5.2 ``Estimates for general measures'', p.~22 (arXiv PDF).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}): for sparse operators, bumps for arbitrary measures are in the literature.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved in the form of the precise restatement below, by a short
+combination of published results; the source fixes no notion of bump. A function of the average $\mu(Q)/|Q|$ serves as a bump for every measure $\mu$. For
+arbitrary measures $\mu$, $\nu$, all operators $T_\mu\colon L^2(\mu)\to L^2(\nu)$ are bounded if, for some $\varepsilon>0$,
+$\sup_Q\langle\mu\rangle_Q\langle\nu\rangle_Q\bigl(1+|\log\langle\mu\rangle_Q|+|\log\langle\nu\rangle_Q|\bigr)^{1+\varepsilon}<\infty$, where
+$\langle\mu\rangle_Q=\mu(Q)/|Q|$; this fails for $\varepsilon=0$. A second condition of this kind contains the Orlicz bump condition of the source.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -55,18 +61,129 @@ Find a ``bump''-type condition on the pair $(\mu,\nu)$, defined for arbitrary me
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Absolutely continuous case.} If $d\mu=w\,dx$, $d\nu=v\,dx$ and $\sup_Q\|v\|_{L^{\Phi_1}(Q)}\|w\|_{L^{\Phi_2}(Q)}<\infty$ with $\int^\infty dt/\Phi_i(t)<\infty$, all CZOs are bounded for $p=2$ \cite{NRTV13} (all $1<p<\infty$: Lerner \cite{Le13}). Entropy bumps (Treil and Volberg \cite{TV}) give further sufficient conditions, but they are still stated through densities.
-\item \emph{General measures.} The available sufficient conditions are of other kinds: pivotal conditions (Nazarov, Treil and Volberg \cite{NTVpiv}), and energy and testing conditions, which characterize the Hilbert transform (Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L}, Hyt\"onen \cite{Hy} for general measures). No paper proposes an Orlicz- or entropy-type bump for singular measures.
-\item \emph{Positive dyadic operators.} A post of A.~Tkachman on MathOverflow (June 2025) \cite{Tk} states, with a sketch of a proof, a condition for arbitrary measures: for $\alpha_I\ge0$, the operator
+\item \emph{Absolutely continuous case.} If $d\mu=w\,dx$, $d\nu=v\,dx$ and $\sup_Q\|v\|_{L^{\Phi_1}(Q)}\|w\|_{L^{\Phi_2}(Q)}<\infty$ with $\int^\infty dt/\Phi_i(t)<\infty$, all CZOs are bounded for $p=2$ \cite{NRTV13} (all $1<p<\infty$: Lerner \cite{Le13}). K.~Li \cite[Theorem~5.5, Remark~5.7]{Li} replaced the Orlicz norms by smaller quantities: it is enough that
+\[
+\sup_Q\frac{\langle v\rangle_Q^2}{\|v^{1/2}\|^2_{L^{A_1}(Q)}}\,\frac{\langle w\rangle_Q^2}{\|w^{1/2}\|^2_{L^{A_2}(Q)}}<\infty,\qquad\int_1^\infty\frac{A_i(t)}{t^3}\,dt<\infty .
+\]
+\item \emph{Bumps without densities, for sparse operators.} Rahm and Spencer \cite[Theorem~1.2]{RS}: let $\alpha$ be decreasing on $(0,1)$ and increasing on $(1,\infty)$ with $\sum_{r\in\Z}\alpha(2^r)^{-1/2}<\infty$; if $\sup_Q\langle v\rangle_Q\langle w\rangle_Q\alpha(\langle w\rangle_Q)<\infty$ and the same holds with $v$ and $w$ exchanged, then $f\mapsto\mathcal A(fw)$ is bounded from $L^2(w)$ to $L^2(v)$ for all sparse operators $\mathcal A$ (they treat all $1<p<\infty$). Lerner \cite[Theorem~4.1]{Le22} relaxed the condition on $\alpha$ and stated the result for all CZOs. Both papers are written for weights, but only the averages of $v$ and $w$ enter. Rahm \cite{Ra} calls these conditions ``direct comparison bumps'' and says that his results ``apply to general measures, rather than to measures that are absolutely continuous and have a density''; they concern sparse operators from $L^p$ to $L^q$ with $p<q$. These conditions and the Orlicz bumps are not comparable. None of these papers treats $T_\mu$ for a singular $\mu$ or $\nu$, and none mentions the question of the source.
+\item \emph{Entropy bumps} (Treil and Volberg \cite{TV}) give further sufficient conditions for weights. They do not help for singular measures, because $\int_QM(\mathbf 1_Q\sigma)\,dx=\infty$ whenever the singular part of $\sigma$ charges $Q$.
+\item \emph{General measures and $T_\mu$.} The sufficient conditions stated in the literature are of other kinds: pivotal conditions (Nazarov, Treil and Volberg \cite{NTVpiv}), and energy and testing conditions, which characterize the Hilbert transform (Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L}, Hyt\"onen \cite{Hy} for general measures).
+\item \emph{Positive dyadic operators.} For these operators the testing conditions are necessary and sufficient for arbitrary measures (Nazarov, Treil and Volberg; Lacey, Sawyer and Uriarte-Tuero; see \cite[Theorem~1.2]{HHL}). A post of A.~Tkachman on MathOverflow (June 2025) \cite{Tk} states, with a sketch of a proof, a condition for arbitrary measures: for $\alpha_I\ge0$, the operator
 $f\mapsto\sum_{I}\alpha_I\bigl(\int_If\,d\mu\bigr)\mathbf 1_I$ is bounded from $L^p(\mu)$ to $L^p(\nu)$ if and only if there are sequences $(\mu_I)$ and $(\nu_I)$, Carleson with respect to $\mu$ and to $\nu$, such that
-$\alpha_I\,\mu(I)\nu(I)=\mu_I^{1/p}\nu_I^{1/p'}$ for all $I$. (The sufficiency is immediate from the Carleson embedding theorem.) For sparse operators this can be read as an $A_2$ condition that is bumped by Carleson
-sequences, without densities. The post is not refereed, and it does not treat Calder\'on--Zygmund operators for singular measures.
-\item \emph{Why UNCLEAR.} The question is vague: no notion of ``bump'' for singular measures is fixed, so ``solved'' has no precise meaning. Nobody claims an answer.
-\item \emph{Most recent confirmation of openness:} none found; the question is not restated after the source (openness check, 2026-12-06).
+$\alpha_I\,\mu(I)\nu(I)=\mu_I^{1/p}\nu_I^{1/p'}$ for all $I$. (The sufficiency is immediate from the Carleson embedding theorem.) The post is not refereed.
+\item \emph{Status.} The question is vague: no notion of ``bump'' for singular measures is fixed, so ``solved'' has a precise meaning only for the restatement. The question is not restated after the source (openness check, 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\smallskip\noindent\textbf{Answer to the precise restatement.} The source fixes no notion of bump. The two conditions below have the properties asked for in the
+restatement: they are defined for arbitrary measures, they are stronger than the $A_2$ condition and sufficient for all Calder\'on--Zygmund
+operators, and \eqref{eq:bump} contains the Orlicz bumps of the source, in the sense of (b). The bumps are known (see the credits).
+
+\smallskip\noindent\emph{Notation.} Cubes are half-open; cubes $Q$ with $\mu(Q)\nu(Q)=0$ are left out in the suprema. For a locally finite measure $\sigma\ge0$ let
+$\langle\sigma\rangle_Q=\sigma(Q)/|Q|$, and let $\sigma=s\,dx+\sigma_{\rm sing}$ be its Lebesgue decomposition. Let $\psi\colon(0,\infty)\to[1,\infty)$ be nonincreasing
+on $(0,1]$ and nondecreasing on $[1,\infty)$ with $\sum_{k\in\Z}1/\psi(2^k)<\infty$, for example $\psi(t)=(1+|\log t|)^{1+\varepsilon}$, let $A$ be a Young function with
+$\int_1^\infty A(t)t^{-3}\,dt<\infty$, and put
+\[
+\Lambda_Q(\sigma)=\min\Bigl\{\psi(\langle\sigma\rangle_Q),\ \langle\sigma\rangle_Q\big/\|s^{1/2}\|^2_{L^A(Q)}\Bigr\}.
+\]
+The second number is $+\infty$ if $s=0$ a.e.\ on $Q$; so $\Lambda_Q(\sigma)=\psi(\langle\sigma\rangle_Q)$ if $\sigma$ is singular. Calder\'on--Zygmund operators are bounded on $L^2(\R^n,dx)$,
+and their kernels have a modulus of continuity $\omega$ with $\int_0^1\omega(t)\,dt/t<\infty$. ``$T_\mu$ is bounded'' means that its smooth truncations are uniformly bounded from
+$L^2(\mu)$ to $L^2(\nu)$, as in the restatement.
+
+\begin{theorem*}
+Let $\mu$, $\nu$ be locally finite measures on $\R^n$.
+
+\emph{(a)} If
+\begin{equation}\label{eq:bump}
+\sup_Q\,\langle\mu\rangle_Q\langle\nu\rangle_Q\,\Lambda_Q(\mu)\Lambda_Q(\nu)<\infty ,
+\end{equation}
+then $T_\mu$ is bounded for every Calder\'on--Zygmund operator $T$.
+
+\emph{(b)} Condition \eqref{eq:bump} implies the $A_2$ condition. Let $\mu=w\,dx$, $\nu=v\,dx$, and let $\Phi_1$, $\Phi_2$ be Young functions with
+$\int^\infty dt/\Phi_i(t)<\infty$. If $\sup_Q\|v\|_{L^{\Phi_1}(Q)}\|w\|_{L^{\Phi_2}(Q)}<\infty$, then \eqref{eq:bump} holds for every $\psi$ and for $A=A_1+A_2$, where $A_i$ is the
+complementary function of $t\mapsto\Phi_i(t^2)$.
+
+\emph{(c)} Let $\mu=\delta_0$ and $\nu=v\,dx$ with $v\in A_\infty$, and suppose that $a_k=4^{-kn}\nu([-2^k,2^k)^n)$ is, up to a constant factor, nonincreasing for $k\ge0$ and
+nondecreasing for $k\le0$. Then the following are equivalent: $T_\mu$ is bounded for every Calder\'on--Zygmund operator $T$; $\int|x|^{-2n}d\nu<\infty$; condition
+\eqref{eq:bump} holds for some $\psi$ and $A$ \textup{(}$\psi$ depends on $\nu$\textup{)}. The summability of $1/\psi(2^k)$ cannot be dropped: for $\psi(t)=1+|\log t|$ statement
+\emph{(a)} is false.
+
+\emph{(d)} If, for some $\varepsilon>0$,
+\begin{equation}\label{eq:onelog}
+\sup_Q\,\langle\mu\rangle_Q\langle\nu\rangle_Q\bigl(1+|\log\langle\mu\rangle_Q|+|\log\langle\nu\rangle_Q|\bigr)^{1+\varepsilon}<\infty ,
+\end{equation}
+then $T_\mu$ is bounded for every Calder\'on--Zygmund operator $T$. For $\varepsilon=0$ this is false: take $\mu=\delta_0$ and $\nu=\sum_{k\ge1}4^{-kn}k^{-1}\delta_{2^{-k}e_1}$.
+\end{theorem*}
+
+\noindent\emph{Proof.} \emph{Step 1 (packing).} Let $S$ be a sparse family of cubes of a dyadic lattice: there are disjoint sets $E_Q\subset Q$, $Q\in S$, with $|E_Q|\ge\eta|Q|$, so that
+$\sum_{Q\in S,\,Q\subset P}|Q|\le\eta^{-1}|P|$ for all $P$. For every cube $R$ of the lattice and every $\sigma$,
+\begin{equation}\label{eq:pack}
+\sum_{Q\in S,\,Q\subset R}\sigma(Q)/\Lambda_Q(\sigma)\le C\sigma(R).
+\end{equation}
+Since $1/\min(x,y)\le1/x+1/y$, the two numbers can be treated separately. For the cubes with $2^k<\langle\sigma\rangle_Q\le2^{k+1}$, and with the maximal ones $Q_j$ among them,
+$\sum\sigma(Q)\le2^{k+1}\sum_j\sum_{Q\subset Q_j}|Q|\le2^{k+1}\eta^{-1}\sum_j|Q_j|\le2\eta^{-1}\sigma(R)$; there $\psi(\langle\sigma\rangle_Q)\ge\psi(2^k)$ if $k\ge0$ and
+$\psi(\langle\sigma\rangle_Q)\ge\psi(2^{k+1})$ if $k<0$, and the sum over $k$ converges. For the second number the terms are
+$|Q|\,\|s^{1/2}\|^2_{L^A(Q)}\le\eta^{-1}\int_{E_Q}\bigl(M_A(s^{1/2}\mathbf 1_R)\bigr)^2dx$, where $M_Af$ is the supremum of $\|f\|_{L^A(Q)}$ over the cubes $Q\ni x$ of the lattice. This maximal function
+is bounded on $L^2(dx)$, because $\int_1^\infty A(t)t^{-3}dt<\infty$ \cite{Pe}, so the sum is at most $C\int_Rs\,dx\le C\sigma(R)$.
+
+\emph{Step 2 (sparse forms).} Let $B$ be the supremum in \eqref{eq:bump}. The term of $Q$ in $\sum_{Q\in S}|Q|^{-1}\int_Q|f|\,d\mu\int_Q|g|\,d\nu$ is at most $B^{1/2}$ times the product of
+$\bigl(\mu(Q)/\Lambda_Q(\mu)\bigr)^{1/2}\mu(Q)^{-1}\int_Q|f|\,d\mu$ and the same expression for $g$ and $\nu$. By the Cauchy--Schwarz inequality, \eqref{eq:pack} and the Carleson embedding theorem, which holds
+for every measure, the sum is at most $CB^{1/2}\|f\|_{L^2(\mu)}\|g\|_{L^2(\nu)}$.
+
+\emph{Step 3 (from sparse forms to $T_\mu$).} \emph{Let the forms in Step~2 be bounded on $L^2(\mu)\times L^2(\nu)$ by $N$, for all dyadic lattices and all sparse $S$ with a certain small $\eta=\eta(n)$. Then $T_\mu$ is
+bounded for every Calder\'on--Zygmund operator $T$, with a norm at most $C_TN$.} A family that consists of one cube shows that $\mu(Q)\nu(Q)\le CN^2|Q|^2$, so $\mu$ and $\nu$ have no common atom. Let $f$, $g$ be bounded functions whose supports are compact and have
+distance $d>0$, and let $F$, $G$ be the convolutions of $f\,d\mu$ and $g\,d\nu$ with a smooth probability density supported in the ball of radius $\kappa\le d/(4\sqrt n)$. By the
+pointwise sparse domination theorem \cite[Theorem~3.1]{Le16}, applied to the function $F$,
+\[
+\Bigl|\iint K(x,y)F(y)G(x)\,dy\,dx\Bigr|=\Bigl|\int(TF)\,G\,dx\Bigr|\le C_T\sum_{Q\in S}\frac1{|Q|}\int_Q|F|\,dx\int_Q|G|\,dx
+\]
+for some sparse family $S$. Since the supports of $F$ and $G$ have distance at least $d/2$, only cubes of side $\ell(Q)\ge d/(2\sqrt n)\ge\kappa$ contribute, and for these the two integrals are at most $\int_{3Q}|f|\,d\mu$ and
+$\int_{3Q}|g|\,d\nu$. Each $3Q$ lies in a cube of comparable size of one of finitely many dyadic lattices, and these cubes again form sparse families. So the right side is at most
+$C_TN\|f\|_{L^2(\mu)}\|g\|_{L^2(\nu)}$, and $\kappa\to0$ gives this bound for $|\iint K(x,y)f(y)g(x)\,d\mu(y)d\nu(x)|$. By a theorem of Liaw and Treil \cite[Proposition~2.12, Theorem~3.4]{LT} a bound for functions
+with separated supports implies the uniform boundedness of the smooth truncations, if $\mu$ and $\nu$ have no common atom. This proves (a).
+
+\emph{(b)} We have $\Lambda_Q(\sigma)\ge c>0$, because $\psi\ge1$ and $A(t)\le C(1+t^2)$; so \eqref{eq:bump} implies the $A_2$ condition. Let $\sigma=s\,dx$. H\"older's inequality for the function $t\mapsto\Phi_i(t^2)$ and its complementary function
+gives $\langle s\rangle_Q^2\le4\|s\|_{L^{\Phi_i}(Q)}\|s^{1/2}\|^2_{L^{A_i}(Q)}$, hence $\langle\sigma\rangle_Q\Lambda_Q(\sigma)\le4\|s\|_{L^{\Phi_i}(Q)}$; and
+$\int_1^\infty A_i(t)t^{-3}\,dt\le t_0^{1/2}+\frac12\int_{t_0}^\infty dt/\Phi_i(t)$ if $\Phi_i(t_0)>0$.
+
+\emph{(c)} $L^2(\delta_0)$ is one-dimensional. The size of the kernel in one direction and the Riesz transforms in the other show that all $T_\mu$ are bounded if and only if
+$\int|x|^{-2n}d\nu<\infty$, that is, $\sum_ka_k<\infty$. Condition \eqref{eq:bump} for $[-2^k,2^k)^n$ gives $a_k\le C/\psi(2^{-(k+1)n})$, which is summable. Conversely, the second number in
+$\Lambda_Q(\nu)$ is bounded for $Q\ni0$ and $A(t)=t$, because $v\in A_\infty$, and on the interval $(2^{-kn},2^{-(k-1)n}]$ one can take $\psi=1/\theta_k$, where $\sum\theta_k<\infty$, $0<\theta_k\le1$, $a_k\le C\theta_k$, and $\theta_k$ is nonincreasing for $k\ge1$ and
+nondecreasing for $k\le0$. For $\psi(t)=1+|\log t|$ the measure $d\nu=|x|^n(1+|\log|x||)^{-1}dx$ satisfies \eqref{eq:bump}, but $\int|x|^{-2n}d\nu=\infty$.
+
+\emph{(d)} Let $M$ be the supremum in \eqref{eq:onelog}, let $S$ be a sparse family of cubes of a dyadic lattice, and for $m\in\Z$ let $S_m$ consist of the cubes $Q\in S$ with
+$2^{-m}\le\langle\mu\rangle_Q\langle\nu\rangle_Q<2^{1-m}$; $S_m$ is empty if $2^{-m}>M$. For $Q\in S_m$ both $|\log\langle\mu\rangle_Q|$ and $|\log\langle\nu\rangle_Q|$ are at most $X_m=(M2^m)^{1/(1+\varepsilon)}$. So at most $CX_m$ of the
+levels $2^k<\langle\mu\rangle_Q\le2^{k+1}$ occur in $S_m$, and Step~1 gives $\sum_{Q\in S_m,\,Q\subset R}\mu(Q)\le CX_m\mu(R)$ for every cube $R$ of the lattice. Hence
+\begin{align*}
+\int\Bigl(\sum_{Q\in S_m,\,Q\subset R}\langle\mu\rangle_Q\mathbf 1_Q\Bigr)^2d\nu&\le2\sum_{Q\in S_m,\,Q\subset R}\langle\mu\rangle_Q\sum_{Q'\in S_m,\,Q'\subset Q}\langle\mu\rangle_{Q'}\langle\nu\rangle_{Q'}|Q'|\\
+&\le C2^{-m}\sum_{Q\in S_m,\,Q\subset R}\mu(Q)\le C2^{-m}X_m\mu(R),
+\end{align*}
+and the same holds with $\mu$ and $\nu$ exchanged. By the testing theorem for positive dyadic operators, which holds for arbitrary measures \cite[Theorem~1.2]{HHL}, the form of Step~2 with $S_m$ in place of $S$ is bounded by
+$C(2^{-m}X_m)^{1/2}=CM^{1/(2+2\varepsilon)}2^{-m\varepsilon/(2+2\varepsilon)}$. The sum over all $m$ with $2^{-m}\le M$ is at most $C_\varepsilon M^{1/2}$, and Step~3 completes the proof. In the example let $Q\ni0$ and let $j$ be the least index with
+$2^{-j}e_1\in Q$. If $\ell(Q)\le1$, then $\langle\mu\rangle_Q\langle\nu\rangle_Q\le C/j$ and both logarithms are at most $Cj$; for larger cubes there is an additional factor $|Q|^{-2}$. So the supremum with $\varepsilon=0$ is finite, but
+$\int|x|^{-2n}d\nu=\sum1/k=\infty$. \hfill$\square$
+
+\smallskip\noindent\emph{Comparison of the two conditions.} For singular pairs \eqref{eq:onelog} is weaker, hence better, than \eqref{eq:bump}, which costs one logarithm for each measure. Indeed
+$\psi(t)\ge c(1+|\log t|)$, because $\psi$ is monotone on both sides of $1$ and $\sum1/\psi(2^k)$ converges. So \eqref{eq:bump} for singular $\mu$, $\nu$ gives $ab(1+|\log a|)(1+|\log b|)\le C$ for
+$a=\langle\mu\rangle_Q$, $b=\langle\nu\rangle_Q$. This implies \eqref{eq:onelog} with $\varepsilon=1$, because $ab\le C\max(a,\frac1a,b,\frac1b)^{-1/2}$ unless $|\log a|$ and $|\log b|$ are comparable. The converse is false, and \eqref{eq:bump} is not necessary, even if $\mu$ is a point mass. For $\mu=\delta_0$ and $\nu=\sum_{k\ge1}4^{-kn}\eta_k\delta_{2^{-k}e_1}$, with $\eta_k$ nonincreasing and
+$\eta_{k+1}\ge\eta_k/4$, all $T_\mu$ are bounded if and only if $\sum\eta_k<\infty$, but \eqref{eq:bump} implies $\sum\eta_k^{1/2}<\infty$ (use the cubes $[-2^{-k},2^{-k})^n$ and
+$(\psi(t)\psi(u))^{-1/2}\le1/\psi(t)+1/\psi(u)$). So for $\eta_k=k^{-2}$ condition \eqref{eq:bump} fails for all $\psi$, while \eqref{eq:onelog} holds with $\varepsilon=1$. On the other hand, for densities
+\eqref{eq:onelog} and the Orlicz bumps are not comparable, and only \eqref{eq:bump} contains the latter.
+
+\smallskip\noindent\emph{Credits and novelty.} The bump $\psi(\langle\sigma\rangle_Q)$ is due to Rahm and Spencer \cite{RS}; if $\Lambda_Q$ is replaced by $\psi(\langle\,\cdot\,\rangle_Q)$, then \eqref{eq:bump} implies the conditions of their theorem. Part~(d) is, for
+densities, contained in Lerner's refinement \cite[Theorem~4.1]{Le22} of that theorem. The second number in $\Lambda_Q$, the theorem for densities that uses it, and its comparison with the Orlicz norm are due to K.~Li \cite{Li}. The packing property \eqref{eq:pack} is, for each of
+the two numbers, in \cite[\S\S3, 5]{Le22}. In Step~3 we use the theorem of Liaw and Treil to which the source refers in the paragraph before the question. New as far as we can tell are only the statements for $T_\mu$ and measures with a singular part, the minimum of
+the two numbers, and part~(c); by the standards of the subject this is a corollary of the papers quoted.
+
+\smallskip\noindent\emph{What remains open.} Nothing in the restatement. The source asks for a notion, and we do not claim that these bumps are the best ones. Both conditions fail for every pair for which $\langle\mu\rangle_Q\langle\nu\rangle_Q$ does not tend to $0$ along the cubes that shrink to
+the points of a singular part. An example is the pair of the Cantor measure and point masses in its gaps in \cite[\S10]{LSU}, for which the Hilbert transform is bounded. A sufficient condition that sees the averages only up to constant factors cannot hold for this
+pair: if the point masses are moved inside the gaps in a suitable way, the averages stay comparable, but the Hilbert transform is unbounded \cite[\S10]{LSU}. Conditions that are necessary and sufficient are testing conditions; see problem N017.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit records: \texttt{targets/bumps-for-measures/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
@@ -76,6 +193,15 @@ No progress yet.
 \bibitem{LSSUT} M.~Lacey, E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math.\ J. \textbf{163} (2014), 2795--2820; DOI 10.1215/00127094-2826690; arXiv:1201.4319.
 \bibitem{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math.\ J. \textbf{163} (2014), 2821--2840; DOI 10.1215/00127094-2826799; arXiv:1301.4663.
 \bibitem{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{117} (2018), 483--526; DOI 10.1112/plms.12136; arXiv:1312.0843.
+\bibitem{RS} R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for the two-weight boundedness of sparse operators}, Israel J. Math.\ \textbf{223} (2018), 197--204; DOI 10.1007/s11856-017-1613-9; arXiv:1609.08214.
+\bibitem{Li} K.~Li, \emph{Two weight inequalities for bilinear forms}, Collect.\ Math.\ \textbf{68} (2017), 129--144; DOI 10.1007/s13348-016-0182-2; arXiv:1511.07250.
+\bibitem{Le22} A.~K. Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{150} (2022), 1197--1208; DOI 10.1090/proc/15712; arXiv:2008.05866.
+\bibitem{Ra} R.~Rahm, \emph{Off-diagonal two weight bumps for fractional sparse operators}, Anal.\ Math.\ \textbf{49} (2023), 253--259; DOI 10.1007/s10476-023-0204-8; arXiv:2101.02123.
+\bibitem{Le16} A.~K. Lerner, \emph{On pointwise estimates involving sparse operators}, New York J. Math.\ \textbf{22} (2016), 341--349; arXiv:1512.07247.
+\bibitem{LT} C.~Liaw and S.~Treil, \emph{Regularizations of general singular integral operators}, Rev.\ Mat.\ Iberoam.\ \textbf{29} (2013), 53--74; DOI 10.4171/RMI/712; arXiv:1010.6184.
+\bibitem{Pe} C.~P\'erez, \emph{On sufficient conditions for the boundedness of the Hardy--Littlewood maximal operator between weighted $L^p$-spaces with different weights}, Proc.\ London Math.\ Soc.\ (3) \textbf{71} (1995), 135--157; DOI 10.1112/plms/s3-71.1.135.
+\bibitem{HHL} T.~S. H\"anninen, T.~P. Hyt\"onen and K.~Li, \emph{Two-weight $L^p$-$L^q$ bounds for positive dyadic operators: unified approach to $p\le q$ and $p>q$}, Potential Anal.\ \textbf{45} (2016), 579--608; DOI 10.1007/s11118-016-9559-9; arXiv:1412.2593.
+\bibitem{LSU} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{A two weight inequality for the Hilbert transform assuming an energy hypothesis}, J. Funct.\ Anal.\ \textbf{263} (2012), 305--363; DOI 10.1016/j.jfa.2012.04.019; arXiv:1001.4043.
 \bibitem{Tk} A.~Tkachman, \emph{Necessary and sufficient condition for boundness of positive dyadic operator}, question 496561 on \url{https://mathoverflow.net/q/496561}, June 2025.
 \end{thebibliography}
 \end{document}

@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A: measurable perfect matchings in graphings of subexponential growth (N196)
 
 Target: `constructor_A.md`, md5 d2108486189dd923310617230281a21e (checked at the start and at the end); statements also in `blind_statements_A.md`. Read as well: the sheet `problems/N196-*/problem.tex`, the block N196 of `catalog/recheck/sweep2_G.md`, `code_A/`. Not read: `blind_reconstruction_*`, `code_blind_*`.
-Audit: 21:45 PT, Monday 21 December 2026, to 23:40 PT the same day. Code: `code_audit_A/`.
+Audit: 21:45 to 23:20 PT, Monday 21 December 2026. Code: `code_audit_A/`.
 
 ## 1. Verdicts
 
@@ -64,11 +64,11 @@ I tried to break the theorem at every point named in the task and did not succee
 
 ## 4. Computations (evidence, not proof)
 
-One process, `nice -n 10`. All matchings and Gallai–Edmonds sets are computed by an own implementation of Edmonds' algorithm, tested against the definition of D by deletion of vertices (15 481 vertices, no error).
+One process, `nice -n 10`. All matchings and Gallai–Edmonds sets are computed by my own implementation of Edmonds' algorithm, tested against the definition of D by deletion of vertices (15 481 vertices, no error).
 
 **Lemmas 2 and 3 (`lemma23_cuts.py`, `fg_cuts.py`; exact; 28 one-ended graphs and two two-ended controls).** For fixed a and r, Lemma 3 says that certain minimum cuts in the finite graph of edges with an end in B(a,r) are ≥ d and ≥ d+1. So the smallest admissible r₁ can be computed by maximum flow. Result: r₁ exists for all one-ended examples with (∗): 1 to 4 for the lattices, the Heisenberg group and the tricosm group, 9 for the Fabrykowski–Gupta group. It does not exist for 3.12.12 (second case of Lemma 2: triangles have 3 = d boundary edges) nor for the two-ended controls ℤ with ±1, ±2 and ℤ×ℤ/3 — as the text says.
 
-**Lemma 4 (`ballscan.cpp`, `contact.cpp`).** Lemma 4 is equivalent to: *no edge between D(G[C]) and A(G[C]) has both ends at distance ≥ r from V∖C.* Call the largest such distance the contact depth of C. For C = B(o,R) and random perturbations of the last layers, R ≤ 21:
+**Lemma 4 (`ballscan.cpp`, `contact.cpp`).** Lemma 4 is equivalent to: *no edge between D(G[C]) and A(G[C]) has both ends at distance ≥ r from V∖C.* Call the largest such distance the contact depth of C. For C = B(o,R) and random perturbations of the last two layers, R ≤ 21 or as far as about 5000 vertices allow:
 
 | Graph | r₀ | contact depth as a function of R |
 |---|---|---|
@@ -81,9 +81,9 @@ One process, `nice -n 10`. All matchings and Gallai–Edmonds sets are computed 
 | ℤ²×C_m, m = 5, 7, 9, 11, 15 | (m−1)/2 | min(R, m−1): saturates at 4, 6, 8, 10, 14 |
 | Fabrykowski–Gupta a,t (R ≤ 9) | 1 | ≤ 6 |
 
-The bound grows with the length of the shortest odd cycle, as the constants of the proof do, and disappears for bipartite graphs. Simulated annealing over C (`contact.cpp`, output `contact.out`) found no larger values in non-bipartite graphs, except depth 2 instead of 1 for the triangular lattice and 3 instead of 2 for ℤ²×ℤ/3 and the snub square lattice; the same search reaches the full depth in the bipartite controls.
+In the family ℤ²×C_m the bound grows with the length m of the shortest odd cycle, as the constants of the proof do, and for bipartite graphs there is no bound. Simulated annealing over C (`contact.cpp`, output `contact.out`; 28 graphs, 1.2·10⁷ sets C, R ≤ 8) found larger values only in three cases: 2 instead of 1 for the triangular lattice, 3 instead of 2 for ℤ²×ℤ/3 and for the snub square lattice. The same search reaches depth R = 4, 6, 8 for the square lattice. Beyond the contact depth no component ever contained two unmatched vertices. The test of the target (`code_A/keylemma_test.py`) was repeated with 3 trials per graph, with the same outcome as in its output file.
 
-**Steps (1)–(4) of Lemma 4 (`ballexplore.cpp`, output `ballexplore.out`).** The exploration was run literally, with the true r₁ and r₀, from every (at most 40 per set) sufficiently deep contact edge in balls of ℤ²×C₉, ℤ²×C₁₁, ℤ²×C₁₅, ℤ² with (4,0), the tricosm group, and (without step (4)) the square lattice, up to 6 steps and 5835 vertices: no violation of (1), (2), (3) or (4).
+**Steps (1)–(4) of Lemma 4 (`ballexplore.cpp`, output `ballexplore.out`).** The exploration was run literally, with the true r₁ and r₀, from every (at most 40 per set) sufficiently deep contact edge in balls of ℤ²×C₉, ℤ²×C₁₁, ℤ²×C₁₅, ℤ² with (4,0), the tricosm group, and (without step (4)) the square lattice, up to 6 steps and 5835 vertices, and on 5435 configurations found by the annealing: no violation of (1), (2), (3) or (4).
 
 **The construction of Section 6 (`construct.cpp`, output `construct.out`).** On finite quotients with up to 57 600 vertices the scheme "treat all pairs at distance ≤ 2^n" was run, with the smallest tube radius s that works for each pair. One-ended graphs (15 examples): s ≤ 4 always (s ≤ 1 for the triangular lattice, 0 for the line graphs), density of unmatched points below 1/|B_{2^{n−1}}|, change per stage decreasing (triangular lattice, period 240, stages 2–5: 0.053, 0.032, 0.021, 0.012, afterwards ≤ 0.005), total change at most 1.14 per vertex and independent of the size of the quotient. Two-ended controls: s ≤ 1, but the change per stage does not decrease (ℤ with ±1, ±2: between 0.045 and 0.09 in each of the stages 2–11), so the sum diverges. This is the behaviour the theorem predicts.
 

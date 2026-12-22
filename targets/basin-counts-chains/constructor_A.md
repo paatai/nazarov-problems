@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N067(b) and N066: exponential upper bounds for basin counts by chains of slow cells, and a lower bound exp(−Cm log m) for N067(b)
 
-Target `basin-counts-chains`. Constructor A. Started Monday 21 December 2026, 21:54 PT; this version 22:50 PT.
+Target `basin-counts-chains`. Constructor A. Started Monday 21 December 2026, 21:54 PT; this version 23:15 PT.
 
 **Status: PROVED (awaiting hostile audit and blind reconstruction); a partial answer to both questions.**
 (N067(b)) For the number M of basins that meet at a typical local maximum, exp(−C m log m) ≤ P⁰{M ≥ m} ≤ C e^{−cm} for m ≥ 2. So −log P⁰{M ≥ m} = m^{1+o(1)}, and only a factor log m is left open. Before: exp(−Cm²) ≤ P⁰{M ≥ m} ≤ C exp(−c√m (log m)^{3/2}).
@@ -130,7 +130,7 @@ Given m ≥ 2 choose the smallest integer R ≥ R_1 with 3R(log R)^{1/2} ≥ m+1
 4. *Loops* (a saddle with both descending separatrices ending at the same zero) and *double edges* do not matter: only distinct zeros b_k are counted, and a saddle is chosen for each of them.
 5. *Consistency of Theorem 3 with [NSV], Theorem 1.4:* a single gradient curve of diameter N is a chain of ≥ cN unit cells; Theorem 3 (with zeros replaced by cells) would give e^{−cN}, weaker than exp(−cN(log N)^{3/2}). The gain is that K may be a tree.
 6. *Consistency with simulations:* the project's simulation gives P⁰{M > m+1}/P⁰{M > m} decreasing slowly from 0.56 to 0.49 for m = 15,…,20, which fits both e^{−cm} and exp(−cm log m).
-7. *Numerics* (`code_A/check_crest.py`, evidence only): for f = F·(1+small) with R = 8, 12, 16 the ascending curves from a grid of points of S (d = √log R) all converge to one maximum near z = R, and the number of distinct zeros reached by descending curves from S is at least |S|/π.
+7. *Numerics* (`code_A/check_crest.py`, output `check_crest.txt`; evidence only): for f = F(1+h) with a random Laurent polynomial h of size ≤ R^{−3} on the annulus and R = 8, 12, 16, the ascending curves from 420 points of a grid of S (d = √log R) all approach one maximum p with |p−R| ≈ 1/(2R), as in Lemma 6.
 
 ## 10. Match with the sheets
 *N067.* [NSV], §12.3: "It is also interesting to look at the decay of the tails of M." The sheet asks to "Determine the order of decay of P⁰{M > m} as m → ∞". **Answered up to a factor log m in the exponent:** e^{−Cm log m} ≤ P⁰{M > m} ≤ Ce^{−cm}. This replaces e^{−Cm²} ≤ … ≤ C exp(−c√m(log m)^{3/2}) of the sheet; in particular the exponent is m^{1+o(1)}. *Open:* the exact order (m or m log m or between).

@@ -36,3 +36,23 @@ metadata unchanged (Author "Curated by Paata Ivanisvili", empty Creator/Producer
 
 Re-reviews round 2 (2026-12-07 09:51 PT): audit 1 PASS, audit 2 PASS. Change-log fix (audit 2): the sparse-sum lemma used in the Round 2 paragraph is Lemma 2.2 (was written "Lemma 2.4" above; corrected).
 
+## Version 1.1 (23:08 PT, 21 December 2026): the pointwise question has been answered
+
+Reason: version 2 of the preprint of Laukkarinen and Lorist (arXiv:2608.24802v2, 10 December 2026) answers (Q-pw) and gives a linear dependence on n (sheet N032; `catalog/recheck/second_check_N032.md`; `targets/scalar-to-convex-body/AUDIT.md`). Places of `main.tex` that differ from version 1 (the final text of 7 December 2026):
+
+1. Abstract.
+   - Old: "... was proved by Laukkarinen and Lorist with a constant $O(n^{1+1/r+1/s})$. We study"; "... grow like $n$ up to a logarithm."
+   - New: "... with a constant $O(n^{1+1/r+1/s})$; after this paper was written they proved it for these forms and pointwise with constants $O(n)$, which answers the question. We study"; "... grow like $n$ up to a logarithm; by the later result the logarithm is not needed."
+2. §1.3, end.
+   - Old: "As far as we know, (Q-pw) is open, and the growth rates in (Q-rate) have not been determined."
+   - New: "When this paper was written, (Q-pw) was open as far as we knew, and the growth rates in (Q-rate) had not been determined.", followed by the new paragraph "Note added in version 1.1" (what version 2 of the preprint proves; still not settled: the order of $\gamma^{\rm pw}_n(H)$ between $\sqrt n$ and $n$). The subsection has a label now.
+3. §6.1, first sentence.
+   - Old: "Question (Q-pw) remains open. The proof of Theorem~\ref{t:intro-czo-pw} isolates what is needed."
+   - New: "Question (Q-pw) was open when this paper was written; it has been answered since in the affirmative \cite[version~2, Theorem~A]{LL}, by a different method (see the note in \S\ref{ss:known}). The proof of Theorem~\ref{t:intro-czo-pw} isolates what is needed for the approach of this paper."
+4. §6.2: to the question "Is the logarithm necessary?" the answer "(No, by version~2 of \cite{LL}; see the note in \S\ref{ss:known}.)" is added; to "Is the optimal exponent equal to $1$?" the answer "(Yes, by version~2 of \cite{LL}, Theorem~A(i) and Remark~4.6, for each fixed sparseness parameter.)".
+5. Bibliography: [LL26] names both versions; the numbers of statements refer to version 1, unless version 2 is named.
+6. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references. 17 pages, metadata unchanged.
+md5: `main.tex` db902b9f2f096aa937f5e114800db33b, `main.pdf` b9e04681fd1534a71e0aeafcf34d5258.

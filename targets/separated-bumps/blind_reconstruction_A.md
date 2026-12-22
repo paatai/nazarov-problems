@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Separated bump theorem: blind reconstruction A (level 1)
 
-Written from `blind_statements_A.md` alone. No other file of the repository was opened. No text that claims, or discusses a proof of, a separated bump theorem for general Young functions was opened. All times are Pacific.
+Written from `blind_statements_A.md` alone. No other file of the repository was opened. No text that claims, or discusses a proof of, a separated bump theorem for general Young functions was opened. Started 21 December 2026, 21:47; finished 21 December 2026, 23:13 (Pacific time).
 
 ## 0. Verdicts
 
@@ -16,7 +16,7 @@ Written from `blind_statements_A.md` alone. No other file of the repository was 
 
 No correction of the statements is needed.
 
-**Route.**
+**Route.** (Imported: only the theorems (S), (L), (D) stated in Section 1.)
 1. Sparse domination and the three lattice theorem reduce T to finitely many operators A_S g = Σ_{Q∈S}⟨g⟩_Q 1_Q with S sparse and dyadic. Two-weight testing (short proofs in Section 3) reduces A_S to one testing inequality for each of the two bump conditions *separately*: Proposition 1 in Section 2. This proposition is the heart of the matter.
 2. In Proposition 1 let w be the bumped weight and σ the other one. Put κ(Q) = ‖w‖_{Φ,Q}/⟨w⟩_Q and a(Q) = ⟨σ⟩_Q⟨w⟩_Q^{ρ−1}. The hypothesis says a(Q) ≤ κ(Q)^{−(ρ−1)}, and ⟨w⟩_Q^ρ σ(Q) = a(Q)w(Q).
 3. Lemma A: Σ_F κ(F)^{−(ρ−1)} w(F) ≤ C w(R) over the principal cubes F of w. This uses exactly the integrability (I_ρ).
@@ -45,6 +45,14 @@ In particular φ(t) → ∞. Apart from Jensen's inequality in (1.4), the monoto
 
 *Proof.* For λ > ‖w‖_{Φ,Q}, Jensen gives Φ(w_Q/λ) ≤ ⟨Φ(w/λ)⟩_Q ≤ 1, so λ ≥ c_Φ w_Q. ∎
 
+**Imported theorems** (statements checked in the sources).
+
+- (S) *Sparse domination.* Lerner, arXiv:1512.07247, Theorem 3.1: let T be an ω-Calderón–Zygmund operator with ω satisfying the Dini condition; the definition there (Section 2.2) is the one of the statements file. For every compactly supported h ∈ L¹(R^n) there are a family S of cubes and pairwise disjoint sets E_Q ⊂ Q with |E_Q| ≥ η_n|Q|, such that |Th| ≤ c_nC_T Σ_{Q∈S}⟨|h|⟩_Q1_Q a.e. (The proof there gives η_n = 1/(2·3^n).)
+- (L) *Lattices.* Lerner–Nazarov, arXiv:1508.05639, Theorem 3.1 and Remark 3.2 with m = 1: there are 3^n dyadic lattices 𝒟^{(1)}, …, 𝒟^{(3^n)} such that every cube Q is contained in a cube Q̃ of one of them with |Q̃| ≤ 3^n|Q|.
+- (D) *Doob's inequality.* For a weight u, 1 < p < ∞ and M_uf(x) = sup{u(Q)^{−1}∫_Q|f|u dx : x ∈ Q ∈ 𝒟, u(Q) > 0} one has ‖M_uf‖_{L^p(u)} ≤ p′‖f‖_{L^p(u)}.
+
+Two-weight testing for positive dyadic operators is also in the literature; Section 3 contains full proofs of what is needed.
+
 ## 2. The testing inequality
 
 **Proposition 1.** Let 1 < ρ < ∞, Φ ∈ (I_ρ), Λ ≥ 1. Let S ⊂ 𝒟 be finite with Carleson constant Λ, and let σ, w be weights with
@@ -67,13 +75,13 @@ Then
 
   w_Q^ρ σ(Q) = a(Q) w(Q). (2.4)
 
-*Principal cubes.* Let 𝓕 ⊂ S_R be the smallest family that contains Max S_R and, with each F, all maximal cubes F′ ∈ S_R with F′ ⊊ F and w_{F′} > 2w_F. For Q ∈ S_R let π(Q) be the smallest cube of 𝓕 that contains Q, and 𝒬(F) = {Q ∈ S_R : π(Q) = F}. By construction
+*Principal cubes.* Let 𝓕_0 = Max S_R. Given 𝓕_i, let 𝓕_{i+1} consist of all cubes F′ which, for some F ∈ 𝓕_i, are maximal among the cubes F′ ∈ S_R with F′ ⊊ F and w_{F′} > 2w_F. Let 𝓕 = ∪𝓕_i. The cubes of one generation 𝓕_i are pairwise disjoint, and each cube of 𝓕_{i+1} lies in exactly one cube of 𝓕_i. For Q ∈ S_R let π(Q) be the smallest cube of 𝓕 that contains Q, and let 𝒬(F) = {Q ∈ S_R : π(Q) = F}. Then
 
   w_Q ≤ 2 w_{π(Q)} for Q ∈ S_R, (2.5)
 
   w_{F′} > 2 w_F for F, F′ ∈ 𝓕 with F′ ⊊ F. (2.6)
 
-(If w_Q > 2w_F with F = π(Q), then Q lies in one of the cubes F′ selected inside F, which contradicts the minimality of F.)
+(2.5): if w_Q > 2w_F with F = π(Q), then Q ⊊ F lies in one of the cubes selected inside F, which contradicts the minimality of F. (2.6): as generations consist of disjoint cubes, the cubes of 𝓕 strictly containing F′ are exactly its ancestors in the construction, and the average more than doubles at each step.
 
 ### 2.2 Lemma A
 
@@ -83,11 +91,11 @@ Then
 
   G_F = {x ∈ F : w(x) > w_F/4 and φ(w(x)/(2^{k+1}w_F)) ≤ 2^{k+2}} satisfies w(G_F) ≥ w(F)/4.
 
-Let T_k = sup{t > 0 : φ(t) ≤ 2^{k+2}} < ∞. If x ∈ G_F, then w(x)/(2^{k+1}T_k) ≤ w_F < 4w(x). The cubes F ∈ 𝓕^k with x ∈ G_F are nested, and by (2.6) the numbers w_F more than double along this chain. So their number is at most N_k = 1 + log_2^+(2^{k+3}T_k). Therefore
+Let T_k = sup{t > 0 : φ(t) ≤ 2^{k+2}} < ∞ (T_k > 0 if 𝓕^k ≠ ∅, since then G_F ≠ ∅). If x ∈ G_F, then w(x)/(2^{k+1}T_k) ≤ w_F < 4w(x). The cubes F ∈ 𝓕^k with x ∈ G_F are nested, and by (2.6) the numbers w_F more than double along this chain. So their number is at most N_k = 1 + log_2^+(2^{k+3}T_k). Therefore
 
   Σ_{F∈𝓕^k} w(F) ≤ 4 Σ_{F∈𝓕^k} w(G_F) = 4∫_R w(x) #{F ∈ 𝓕^k : x ∈ G_F} dx ≤ 4N_k w(R), (2.7)
 
-and the sum in the lemma is at most 4 Σ_{k≥k_0} 2^{−(ρ−1)k} N_k · w(R). This series converges: the terms 1 and k+3 are harmless, and since φ(t) ≤ 2^{k+2} for 1 ≤ t < T_k,
+and the sum in the lemma is at most 4 Σ_{k≥k_0} 2^{−(ρ−1)k} N_k · w(R). This series converges: N_k ≤ 1 + (k+3)^+ + log_2^+T_k, the first two terms are harmless, and since φ(t) ≤ 2^{k+2} for 1 ≤ t < T_k,
 
   Σ_{k≥k_0} 2^{−(ρ−1)k} ln^+T_k ≤ ∫_1^∞ Σ_{k≥k_0, 2^{k+2}≥φ(t)} 2^{−(ρ−1)k} dt/t ≤ C_ρ ∫_1^∞ min{2^{−(ρ−1)k_0}, (4/φ(t))^{ρ−1}} dt/t < ∞
 
@@ -188,23 +196,23 @@ For a finite S ⊂ 𝒟 and g ≥ 0 let A_S g = Σ_{Q∈S}⟨g⟩_Q 1_Q. Let u, 
 
 These are special cases of Lacey–Sawyer–Uriarte-Tuero, Theorem 1.11 (1.12) and Theorem 1.8 (1.9) with p = q, and (i) is also Treil's Theorem 2.1 (with α_Q = 1/|Q| for Q ∈ S). I checked the statements in the sources. For completeness here are short proofs in the present setting.
 
-*Proof of (i).* By duality it suffices to bound B = Σ_{Q∈S}⟨fu⟩_Q⟨gv⟩_Q|Q| for 0 ≤ g ∈ L^{p′}(v). Only cubes with u(Q), v(Q) > 0 matter; let S consist of such cubes. Let f_Q = u(Q)^{−1}∫_Qfu and g_Q = v(Q)^{−1}∫_Qgv. Let 𝒜 ⊂ S be the principal cubes for f: Max S, and with each A the maximal A′ ∈ S, A′ ⊊ A, with f_{A′} > 2f_A. Let ℬ be the principal cubes for g. Let α(Q), β(Q) be the smallest cubes of 𝒜, ℬ containing Q. They are nested. Consider the part B_1 of the sum with β(Q) ⊂ α(Q); the other part is symmetric. For A ∈ 𝒜 let ℬ(A) = {D ∈ ℬ : α(D) = A} and g_A = sup_{D∈ℬ(A)} g_D1_D. If α(Q) = A and D = β(Q) ⊂ A, then Q ⊂ D ⊂ A gives α(D) = A, so D ∈ ℬ(A). Then ⟨fu⟩_Q = f_Qu_Q ≤ 2f_Au_Q and ∫_Qgv = g_Qv(Q) ≤ 2g_Dv(Q) ≤ 2∫_Qg_Av. So by (3.1) and Hölder
+*Proof of (i).* By duality it suffices to show B := Σ_{Q∈S}⟨fu⟩_Q⟨gv⟩_Q|Q| = ∫A_S(fu) g v dx ≤ C_p(𝒯 + 𝒯′)‖f‖_{L^p(u)}‖g‖_{L^{p′}(v)} for 0 ≤ g ∈ L^{p′}(v). Only cubes with u(Q), v(Q) > 0 matter; let S consist of such cubes. Let f_Q = u(Q)^{−1}∫_Qfu and g_Q = v(Q)^{−1}∫_Qgv. Let 𝒜 ⊂ S be the principal cubes for f: Max S, and with each A the maximal A′ ∈ S, A′ ⊊ A, with f_{A′} > 2f_A. Let ℬ be the principal cubes for g. Let α(Q), β(Q) be the smallest cubes of 𝒜, ℬ containing Q. They are nested. Consider the part B_1 of the sum with β(Q) ⊂ α(Q); the other part is symmetric. For A ∈ 𝒜 let ℬ(A) = {D ∈ ℬ : α(D) = A} and g_A = sup_{D∈ℬ(A)} g_D1_D. If α(Q) = A and D = β(Q) ⊂ A, then Q ⊂ D ⊂ A gives α(D) = A, so D ∈ ℬ(A). Then ⟨fu⟩_Q = f_Qu_Q ≤ 2f_Au_Q and ∫_Qgv = g_Qv(Q) ≤ 2g_Dv(Q) ≤ 2∫_Qg_Av. So by (3.1) and Hölder
 
   B_1 ≤ 4 Σ_{A∈𝒜} f_A ∫_A (Σ_{Q∈S,Q⊂A}u_Q1_Q) g_A v dx ≤ 4𝒯 Σ_A f_A u(A)^{1/p} ‖g_A‖_{L^{p′}(v)} ≤ 4𝒯 (Σ_{A∈𝒜} f_A^pu(A))^{1/p} (Σ_{D∈ℬ} g_D^{p′}v(D))^{1/p′},
 
-because ‖g_A‖_{L^{p′}(v)}^{p′} ≤ Σ_{D∈ℬ(A)} g_D^{p′}v(D) and the sets ℬ(A) are disjoint. For fixed x the numbers f_A, x ∈ A ∈ 𝒜, more than double from one cube to the next. So Σ_{A∋x} f_A^p ≤ 2(M_uf(x))^p with the dyadic maximal function M_uf = sup_{Q∋x} f_Q, and Σ_A f_A^pu(A) ≤ 2‖M_uf‖_{L^p(u)}^p ≤ C_p‖f‖_{L^p(u)}^p by Doob's inequality. The same holds for g. So B_1 ≤ C_p𝒯‖f‖_{L^p(u)}‖g‖_{L^{p′}(v)}. The part with α(Q) ⊊ β(Q) is bounded in the same way by C_p𝒯′‖f‖‖g‖, using (3.2). ∎
+because ‖g_A‖_{L^{p′}(v)}^{p′} ≤ Σ_{D∈ℬ(A)} g_D^{p′}v(D) and the sets ℬ(A) are disjoint. For fixed x the numbers f_A, x ∈ A ∈ 𝒜, more than double from one cube to the next. So Σ_{A∋x} f_A^p ≤ 2(M_uf(x))^p with M_u from (D), and Σ_A f_A^pu(A) ≤ 2‖M_uf‖_{L^p(u)}^p ≤ C_p‖f‖_{L^p(u)}^p by (D). The same holds for g. So B_1 ≤ C_p𝒯‖f‖_{L^p(u)}‖g‖_{L^{p′}(v)}. The part with α(Q) ⊊ β(Q) is bounded in the same way by C_p𝒯′‖f‖‖g‖, using (3.2). ∎
 
-*Proof of (ii).* Let Ω_λ = {A_S(fu) > λ}. For x ∈ Ω_λ let R(x) be the largest cube R ∈ S containing x such that Σ_{Q∈S, Q⊇R}⟨fu⟩_Q > λ. Then R(x) ⊂ Ω_λ, and the distinct cubes R(x) are pairwise disjoint, so Ω_λ is a disjoint union of cubes R ∈ 𝓡_λ ⊂ S. If x ∈ R ∩ Ω_{2λ}, then Σ_{Q⊋R}⟨fu⟩_Q ≤ λ, so Σ_{Q∈S,Q⊂R}⟨fu⟩_Q1_Q(x) > λ. Hence
+*Proof of (ii).* Let Ω_λ = {A_S(fu) > λ}. For x ∈ Ω_λ let R(x) be the largest cube R ∈ S containing x such that Σ_{Q∈S, Q⊇R}⟨fu⟩_Q > λ. Then R(x) ⊂ Ω_λ, and the distinct cubes R(x) are pairwise disjoint, so Ω_λ is the disjoint union of the cubes R of a family 𝒫_λ ⊂ S. If x ∈ R ∩ Ω_{2λ}, then Σ_{Q⊋R}⟨fu⟩_Q ≤ λ, so Σ_{Q∈S,Q⊂R}⟨fu⟩_Q1_Q(x) > λ. Hence
 
   λ v(R ∩ Ω_{2λ}) ≤ ∫_R Σ_{Q∈S,Q⊂R}⟨fu⟩_Q1_Q v dx = ∫_R f (Σ_{Q∈S,Q⊂R}v_Q1_Q) u dx ≤ (∫_Rf^pu)^{1/p} 𝒯′ v(R)^{1/p′}.
 
-Let ε = 2^{−p−1}. If v(R ∩ Ω_{2λ}) > εv(R), this gives v(R) ≤ (𝒯′/(ελ))^p∫_Rf^pu. Summing over R ∈ 𝓡_λ (note Ω_{2λ} ⊂ Ω_λ), v(Ω_{2λ}) ≤ εv(Ω_λ) + (𝒯′/(ελ))^p∫f^pu. Multiply by (2λ)^p: with X = sup_λ λ^pv(Ω_λ) we get X ≤ X/2 + C_p(𝒯′)^p∫f^pu. X is finite, since A_S(fu) is bounded and vanishes outside a finite union of cubes. ∎
+Let ε = 2^{−p−1}. If v(R ∩ Ω_{2λ}) > εv(R), this gives v(R) ≤ (𝒯′/(ελ))^p∫_Rf^pu. Summing over R ∈ 𝒫_λ (note Ω_{2λ} ⊂ Ω_λ), v(Ω_{2λ}) ≤ εv(Ω_λ) + (𝒯′/(ελ))^p∫f^pu. Multiply by (2λ)^p: with X = sup_λ λ^pv(Ω_λ) we get X ≤ X/2 + C_p(𝒯′)^p∫f^pu. X is finite, since A_S(fu) is bounded and vanishes outside a finite union of cubes. ∎
 
 ## 4. Proofs of the theorems
 
 ### 4.1 From T to dyadic sparse operators
 
-Let f be bounded with compact support and g = |f|u. Then g ∈ L¹ has compact support. Lerner's Theorem 3.1, applied to fu, gives a family S of cubes and disjoint E_Q ⊂ Q, |E_Q| ≥ η_n|Q|, with |T(fu)| ≤ c_nC_T Σ_{Q∈S}⟨g⟩_Q1_Q a.e. By the Three Lattice Theorem (Lerner–Nazarov, Theorem 3.1 and Remark 3.2 with m = 1) there are 3^n dyadic lattices 𝒟^{(i)} such that every cube Q lies in a cube Q̃ of one of them with |Q̃| ≤ 3^n|Q|. Fix such a choice for each Q ∈ S. If m cubes Q ∈ S are assigned to the same P ∈ 𝒟^{(i)}, their sets E_Q are disjoint subsets of P of measure at least η_n3^{−n}|P|, so m ≤ 3^n/η_n. Let S_i ⊂ 𝒟^{(i)} be the set of all cubes P that occur. Choosing one E_Q for each P we see that S_i has Carleson constant Λ_n = 3^n/η_n. As ⟨g⟩_Q ≤ 3^n⟨g⟩_{Q̃},
+Let f be bounded with compact support and g = |f|u. Then g ∈ L¹ has compact support. Theorem (S), applied to h = fu, gives a family S of cubes and disjoint E_Q ⊂ Q, |E_Q| ≥ η_n|Q|, with |T(fu)| ≤ c_nC_T Σ_{Q∈S}⟨g⟩_Q1_Q a.e. For each Q ∈ S fix a cube Q̃ ∈ 𝒟^{(i)}, i = i(Q), as in (L). If m cubes Q ∈ S are assigned to the same P ∈ 𝒟^{(i)}, their sets E_Q are disjoint subsets of P of measure at least η_n3^{−n}|P|, so m ≤ 3^n/η_n. Let S_i ⊂ 𝒟^{(i)} be the set of all cubes P that occur. Choosing one E_Q for each P we see that S_i has Carleson constant Λ_n = 3^n/η_n. As ⟨g⟩_Q ≤ 3^n⟨g⟩_{Q̃},
 
   |T(fu)| ≤ C_n C_T Σ_{i=1}^{3^n} A_{S_i}(|f|u) almost everywhere (hence also v dx-almost everywhere). (4.1)
 
@@ -241,10 +249,10 @@ Let n = 1, T = H the Hilbert transform with kernel 1/(π(x−y)), ρ = p′, Φ_
 
   ∫|Hv|^ρu dx ≥ c_ρ Σ_{j<N} 2^{jρ}2^{−j}β_j = c_ρ Σ_{i=1}^N (2^{−i}Φ_2^{−1}(2^i))^{ρ−1} ≥ c_ρ′ ∫_{t_1}^{t_{N+1}} (t/Φ_2(t))^{ρ−1} dt/t, t_i = Φ_2^{−1}(2^i),
 
-  while v(R) = 1. (The last step uses t_{i+1} ≤ 2t_i and the monotonicity of t/Φ_2(t).)
-- By antisymmetry of H, the bound of Theorem 1 or 2 with a constant C gives ‖Hv‖_{L^{p′}(u)} ≤ C. The weak type bound of Theorem 3 with constant C gives ∫|H(fu)|v ≤ p′C‖f‖_{L^p(u)} (as v(R) = 1), hence ‖Hv‖_{L^{p′}(u)} ≤ p′C.
+  while ∫v dx = 1. (The last step uses t_{i+1} ≤ 2t_i and the monotonicity of t/Φ_2(t).)
+- By antisymmetry of H, the bound of Theorem 1 or 2 with a constant C gives ‖Hv‖_{L^{p′}(u)} ≤ C. The weak type bound of Theorem 3 with constant C gives ∫|H(fu)|v dx ≤ p′C‖f‖_{L^p(u)} (as ∫v dx = 1), hence ‖Hv‖_{L^{p′}(u)} ≤ p′C.
 
-So if Φ_2 ∉ (I_{p′}), no constant depending only on p, T, Φ_1, Φ_2 (and linearly on powers of K_1, K_2) can work in any of the three theorems, whatever Φ_1 is. By symmetry the same holds for Φ_1 and (I_p) in Theorems 1 and 2.
+So if Φ_2 ∉ (I_{p′}), then in none of the three theorems can the constant be bounded in terms of p, T, Φ_1, Φ_2, K_1, K_2 alone, whatever Φ_1 is: K_1 and K_2 stay bounded, but the best constants tend to ∞ as N → ∞. By symmetry the same holds for Φ_1 and (I_p) in Theorems 1 and 2.
 
 ### 5.3 Where the logarithm is saved
 
@@ -252,12 +260,34 @@ Let F be a principal cube with κ(F) ≈ 2^k and a(F) ≈ 2^{−(ρ−1)k}. Insi
 
 ### 5.4 Numerical tests
 
-Code in `code_blind_A/`; results in `code_blind_A/results.txt`. NUMERICS_PLACEHOLDER
+The proof does not depend on them. Code in `code_blind_A/`, output in `code_blind_A/results.txt`.
+
+- `check_lemmas.py`: random finite trees (n = 1, 2, depth up to 10), random sparse families, six Young functions (among them exp(t)−1, (t−1)_+² and a lacunary piecewise linear one), ρ ∈ {1.4, 2, 3.5}. For given w the weight σ is in most trials *extremal* (the optimum of a linear problem, computed exactly), otherwise a random admissible weight. Asserted with the explicit constants of the proof: (1.4), Lemma A, Lemma B, Lemma C, and that the classes of Section 2.5 are a partition. No violation in 720 trials.
+- `long_chains.py`, Part 1: a dynamic programme over weights built from a long chain of principal cubes with the "excursions" of Section 5.3, up to 20000 generations. A lost logarithm would show up here. For all seven convergent φ (four lacunary types among them) and ρ = 1.5, 2, 3 the optimal value V stays within a bounded distance of S = Σφ^{−(ρ−1)}, while the bound for each F separately (SL) keeps growing. Example: ρ = 2, φ(4^h) = h(log h)^{1.1}, depth 100, 1000, 20000: V = 3.86, 4.14, 4.40; S = 2.23, 2.51, 2.77; SL = 15.8, 28.3, 48.2. If the forced loss of w-mass is left out of the recursion, it returns SL. (My first version had this mistake; it is kept as a control.)
+- Part 2: explicit weights on squares with exact Luxemburg norms and the exact optimal σ, with many crossing cubes. The largest sum in Lemma B was 0.98 (bound: 2). For Φ = t log t (loglog t)^{1.5}, ρ = 2, the testing ratio saturates: 5.09, 5.65, 5.76, 5.79, 5.81 for N = 10, 40, 100, 160, 240.
+- Part 3: the example of Section 5.2. ∫|Hv|^ρu grows with N for Φ ∉ (I_ρ) and saturates for Φ ∈ (I_ρ).
 
 ## 6. Comments on the statements
 
-SECTION6_PLACEHOLDER
+The statements are correct as they stand. Remarks:
+
+1. *Relation to arXiv:1306.2653.* I checked the source. Its Section 1.2 states Theorem 1 with Φ_1 = Φ_2 = Φ and u, v > 0 a.e. as the one-sided bump conjecture (conditions (4), (5) and estimate (1) there, for f ∈ C_0^∞). The conclusion of its Theorem 3.1 therefore holds for every Young function Φ with ∫^∞dt/Φ < ∞. None of the extra hypotheses made there is needed: neither those on Φ_0 and ε nor the assumption that Φ is a "regular bump". Theorem 3.2 there (weak type for p = 2) is the case p = 2 of Theorem 3. The authors write (end of Section 1.2) that the conjecture for all such Φ "might be actually wrong". The proof above shows that it is true.
+2. *Remark after Theorem 2.* K_2^{p−1} = sup_Q⟨u⟩_Q^{p−1}‖v‖_{Φ_2,Q}, because (p−1)(p′−1) = 1. Correct.
+3. *Convexity is not needed.* Proposition 1 uses only that φ(t) = Φ(t)/t is nondecreasing and satisfies (1.1). Without convexity replace (1.4) by: if φ(t_1) ≥ 1 and λ > ‖w‖_{Φ,Q}, then w_Q|Q| ≤ t_1λ|Q| + ∫_Q wφ(w/λ)dx ≤ (t_1+1)λ|Q|.
+4. *What is used about the bump.* The Orlicz norm enters the proof of Proposition 1 only through (1.4), Lemma A and Step 2 of Lemma B. Monotonicity of φ is what makes Step 2 work.
+5. *Which cubes are used.* Only cubes of the 3^n lattices of Section 4.1. The constants have the form c(n, p, Φ_1, Φ_2)·C_T in Theorem 2 and c(n, p, Φ_2)·C_T^p in Theorem 3.
 
 ## 7. Literature
 
-SECTION7_PLACEHOLDER
+Consulted: the five papers named in the statements file, and the parts on separated bumps of arXiv:1112.0676 (Cruz-Uribe, Reznikov, Volberg), 1310.3507 (Lacey), 1408.0385 (Treil, Volberg), 1908.02867 (Kakaroumpas), 2008.05866 (Lerner). arXiv:2610.35949 was not opened.
+
+- *The statements are known conjectures.* Theorem 1 is the one-sided (separated) bump conjecture of 1306.2653, Section 1.2, and Conjecture 1.2 of 1908.02867. Theorems 2 and 3 correspond to Conjectures 1 and 2 of 1112.0676 (Theorem 2 also to Conjecture 1.6 of 1310.3507) under the dictionary A(t) = Φ_2(t^p), B(t) = Φ_1(t^{p′}). There the integrability is stated as Ā ∈ B_{p′}, B̄ ∈ B_p; for doubling functions this is (I_{p′}) for Φ_2 and (I_p) for Φ_1. One difference: those conjectures allow A for which A(t^{1/p})/t is not comparable to a nondecreasing function. Such A are not covered by the claims.
+- *Known partial results.* Log bumps for all p, and loglog bumps with a large exponent (1112.0676, Theorems 1.2–1.5 and Remark 4). For p = 2 the latter means Φ(t) = t log t (loglog t)^{1+δ} with δ > 1. The case p = 2 under an additional integrability of ε (1306.2653, Theorems 3.1, 3.2). All p with an additional factor ε_p(bump ratio) in the condition (1310.3507, Theorem 1.8), and variants surveyed in 2008.05866, Section 5. An entropy version for p = 2 with α² in place of α (1408.0385, (1.9)). In these results the extra factor (or the larger exponent) costs a power of the logarithm of the bump ratio. This is the loss described in Section 5.3.
+- *Status.* 2008.05866, Section 6.3 (August 2020), says of the conjecture "This conjecture is still open". 2103.06821 (2021) calls the sharpest separated bump conditions "still an active area of research", and 2208.08400 (2022) cites 2008.05866 for "the optimal result to date". A search of arXiv titles and abstracts (separated bump, one-sided bump, bump conjecture, bump condition, entropy bump), restricted to submissions up to 30 September 2026, showed no later paper on the general conjecture.
+
+**Literature verdict.** In the papers I read, Theorems 1–3 are not proved in the stated generality; already for p = 2 and Φ(t) = t log t (loglog t)^{1+δ}, 0 < δ ≤ 1, they go beyond the published results that I found. All tools used (sparse domination, testing, principal cubes) are standard. The step that I did not find in these papers is Lemma B together with the summation over levels in Section 2.5. I make no statement about the content of arXiv:2610.35949.
+
+## 8. Files
+
+- `blind_reconstruction_A.md` — this report.
+- `code_blind_A/check_lemmas.py`, `code_blind_A/long_chains.py` — numerical tests; `code_blind_A/results.txt` — their output.

@@ -51,7 +51,7 @@ def check(d, k, phases):
             for j in range(n): assert sum(S[i] * M[i][j] for i in range(n)) == -2 * S[j]         # S M = -2 S
             for i in range(n):
                 for j in range(n): assert i == j or i == i0 or M[i][j] >= 0                         # the fact F3 of the audit
-            for j in range(n): assert sum(M[i][j] for i in range(n)) <= 0 or T == types[j] or True
+            for j in range(n): assert sum(E.get(types[i], {}).get(types[j], Fr(0)) for i in range(n)) <= 0   # exposure never creates mass
             norm = max(sum(abs(M[i][j]) for i in range(n)) for j in range(n))
             logn = max(M[j][j] + sum(abs(M[i][j]) for i in range(n) if i != j) for j in range(n))
             D = 1

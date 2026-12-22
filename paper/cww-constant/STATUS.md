@@ -1,5 +1,7 @@
 # Status — paper/cww-constant
 
+**Current version: 1.1 (credits added; see the last section).** The text down to that section describes version 1.
+
 `main.tex` / `main.pdf` (17 pages, author line "Curated by Paata Ivanisvili"): "On the Gaussian constant of a Bellman function associated with
 the Chang–Wilson–Wolff theorem". It quotes the problem verbatim from Nazarov–Vasyunin–Volberg (St. Petersburg Math. J. 33 (2022),
 no. 4, 633–659; arXiv:2204.01336, Section 1, p. 4) and states that the exact value of c remains open. Theorem A (verified,
@@ -20,3 +22,16 @@ reconstruction (targets/cww-constant/AUDIT.md).
 - Paper audit 2 re-review: **PASS** (2026-12-06 07:12 PT; p22_failure.py matches its own check, D = −2.8207·10⁻¹⁰; monotonicity in λ and the
   first-strip artefact arguments correct). Paper audit 1 re-review: PASS WITH MINOR REVISIONS (conditional wording for p = 21) → round 2 **PASS** (2026-12-06 07:15 PT).
 - Status: **FINAL** (passed two independent paper audits).
+
+## Version 1.1 (2026-12-21 23:15 PT): credits only
+- Current version: **1.1**, 18 pp., `main.tex` md5 c0769d8f6f81997d8321eaab2377efe6, `main.pdf` md5 b5d7d6f2f2e40cb6758d73323b8a917f. Version 1 (17 pp., described above):
+  `main.tex` md5 f3c5741bf8a10db1aff05e9351b174ca, `main.pdf` md5 b0b7eed465be6fc4fdbd2162936ceea1.
+- Added: credits to Bobkov–Götze–Houdré (Bernoulli 7 (2001), proof of Theorem 4.2), Bentkus–Dzindzalieta (Bernoulli 21 (2015), Theorem 1.1) and Pinelis
+  (Ann. Statist. 22 (1994)), with a statement of what is contained there: the Bellman inequality for Φ, x ≥ √3 (N6), the computation behind
+  Proposition B, and implicitly the lower bound c ≥ 1.26810. Theorems A and C and Proposition B are not contained there.
+- The known lower bound quoted in the abstract is now 1.2681 (before: 1.2572). Acknowledgment sentence replaced. Version and date on the first page.
+- Results, proofs, computations, `code/` and all numbers of sections, statements, equations and tables are those of version 1 (the label tables of
+  the two builds agree). The table of Section 7 may now also be placed at the bottom of a page.
+- Build: three runs of pdflatex, no warnings, no undefined references, no overfull or underfull boxes.
+- Status: **FINAL** (version 1 passed two independent paper audits; the new sentences were not read by the auditors). Old and new sentences:
+  `REVISIONS.md` and `catalog/recheck/paper_credit_updates_A.md`.

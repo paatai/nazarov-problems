@@ -37,7 +37,7 @@
 
 \title{On the Gaussian constant of a Bellman function\\ associated with the Chang--Wilson--Wolff theorem}
 \author{Curated by Paata Ivanisvili}
-\date{}
+\date{Version 1.1, December 21, 2026}
 
 \begin{document}
 \maketitle
@@ -47,7 +47,8 @@ Let $\BB(x)$ be the largest possible measure of the set $\{f\ge x\}$ over functi
 whose dyadic square function is bounded by $1$. Nazarov, Vasyunin and Volberg proved that $\BB=c\Phi$ on
 $[\sqrt3,\infty)$, where $\Phi(x)=\int_x^\infty e^{-y^2/2}\,dy$ and $c$ is a constant ``whose exact value remains
 unknown'', found $\BB$ on $[0,1]$, and wrote that they had no clear idea of $\BB$ between $1$ and $\sqrt3$. Their
-results and the Chang--Wilson--Wolff inequality give $1.2572\le c\le 2.1382$. We prove $c\ge 1.286112477243$ by a
+results, the Chang--Wilson--Wolff inequality and a known example for sums of independent random signs give
+$1.2681\le c\le 2.1382$. We prove $c\ge 1.286112477243$ by a
 computer-assisted argument in interval arithmetic that uses only those parts of their work that are proved without a
 computer, and we construct an explicit function $W$ on $[1,\infty)$, piecewise linear in the variable $\Phi(x)$, with
 $W\le\BB$. We also show, without a computer, that $\BB$ coincides with a function $\alpha\Phi+\beta$ on no subinterval
@@ -99,7 +100,31 @@ in~\cite{SVZZ}; the dyadic problem~\eqref{eq:B} is different.
 The following bounds are immediate from~\cite{NVV} and~\cite{CWW}. Since $\BB(1)=\frac12$ and $\BB/\Phi$ is
 non-decreasing~\cite[\S\S2.4, 2.7]{NVV}, $c\ge \BB(1)/\Phi(1)=1/(2\Phi(1))=1.25726\ldots$. Since $\BB(x)\le
 1/(1+x^2)$ for $x\ge 0$~\cite[\S2.5]{NVV}, $c\le 1/(4\Phi(\sqrt3))=2.39563\ldots$, and \cite[Theorem~3.1]{CWW} improves
-this to $c\le e^{-3/2}/\Phi(\sqrt3)=2.13815\ldots$. We are not aware of other bounds in the literature.
+this to $c\le e^{-3/2}/\Phi(\sqrt3)=2.13815\ldots$.
+
+\emph{Constant coefficients.} In the language of probability,
+\[
+\BB(x)=\sup\,\mathbf P\Big\{\sum_iv_i\eps_i\ge x\Big\},
+\]
+where $\eps_1,\eps_2,\dots$ are independent random signs and the supremum is over all finite sums in which $v_i$ is a
+function of $\eps_1,\dots,\eps_{i-1}$ and $\sum_iv_i^2\le1$; here $v_i\eps_i$ is the part $\sum_{\mu(J)=2^{1-i}}a_Jh_J$ of the Haar
+expansion. Much more is known if the coefficients $v_i$ are constants. Let $\eta$ be a standard normal variable. Then
+$\mathbf P\{\sum_iv_i\eps_i\ge x\}\le K\,\mathbf P\{\eta\ge x\}$ for all $x\in\R$ with an absolute constant $K$ (Pinelis~\cite{Pin94}).
+Bobkov, G\"otze and Houdr\'e~\cite[Theorem~4.2]{BGH} gave a short proof by induction, and Bentkus and
+Dzindzalieta~\cite[Theorem~1.1]{BD15}, who also describe the history, found the best constant
+$K=c_*:=(4\,\mathbf P\{\eta\ge\sqrt2\})^{-1}=3.1786\ldots$, attained at $x=\sqrt2$ by $(\eps_1+\eps_2)/\sqrt2$. In our normalization $c_*$
+corresponds to $c_*/\sqrt{2\pi}=1/(4\Phi(\sqrt2))=1.26810\ldots$. The example gives $\BB(\sqrt2)\ge\frac14$ and hence $c\ge1.26810$, which is
+better than $1/(2\Phi(1))$; by the theorem of~\cite{BD15} constant coefficients give no better lower bound for $c$. By
+Theorem~\ref{thmA} below $c>c_*/\sqrt{2\pi}$, so coefficients that depend on the past do better than constant ones, and the upper bound
+of~\cite{BD15} does not extend to $\BB$. We are not aware of other bounds for $c$ stated in the literature.
+
+\emph{What is contained in~\cite{BGH,BD15}.} The induction in~\cite[proof of Theorem~4.2]{BGH} rests on the Bellman
+inequality~\eqref{eq:bellman} for $\Phi$ and $x\ge\sqrt3$ (see also~\cite[(1.2)]{BD15}). This is the inequality from which $\BB=c\Phi$ on
+$[\sqrt3,\infty)$ is derived in~\cite[\S2.6]{NVV}; we quote it in~\ref{N6}. The computation in~\cite{BGH} also shows that the
+inequality fails for small $\tau$ if $0<x<\sqrt3$; our proof of Proposition~\ref{propB} rests on this fact. The lower
+bound $c\ge1.26810$ is implicit in~\cite{BD15}, as just explained. Theorems~\ref{thmA} and~\ref{thmC} and Proposition~\ref{propB} are
+statements about $\BB$, that is, about coefficients that may depend on the past, and they are not contained in these papers.
+(These credits were added in version~1.1; the results and proofs are those of version~1.)
 
 \subsection{Results}
 Let $\Psi=\Phi^{-1}\colon(0,\sqrt{2\pi})\to\R$. For a function $B$ on $\R$ we write $V_B=B\circ\Psi$, that is, $B$ in
@@ -236,7 +261,8 @@ $[0,\infty)$. In particular $V_\BB(t)\to0$ as $t\to0^+$; we set $V_\BB(0)=0$, so
 continuous on $[0,\sqrt{2\pi})$.
 \item\label{N5} \cite[\S2.7, first paragraph]{NVV} $\BB(1)=\frac12$; the inequality $\BB(1)\ge\frac12$ comes from the
 test function $f=h_I$.
-\item\label{N6} \cite[\S2.6]{NVV} For $x\ge\sqrt3$ and $\tau\in(-1,1)$, the function $\Phi$ satisfies~\eqref{eq:bellman}.
+\item\label{N6} \cite[\S2.6]{NVV} For $x\ge\sqrt3$ and $\tau\in(-1,1)$, the function $\Phi$ satisfies~\eqref{eq:bellman}
+(this inequality is already in~\cite[proof of Theorem~4.2]{BGH}).
 Consequently, with $c:=\BB(\sqrt3)/\Phi(\sqrt3)$, $\BB=c\Phi$ on $[\sqrt3,\infty)$ and $\BB\le c\Phi$ on $\R$.
 \item\label{N7} \cite[\S2.7]{NVV}, \emph{computer-assisted}: $\BB=1-\cA^{-1}$ on $[0,1]$.
 \end{enumerate}
@@ -302,7 +328,8 @@ $\alpha h(\tau)\ge0$. This contradiction proves the main statement. (For $\Phi$ 
 in~\cite[\S2.6]{NVV} showing that $\Phi$ violates~\eqref{eq:bellman} for small $\tau$ when $0<x<\sqrt3$. There this
 is stated for $0\le x<\sqrt3$, but at $x=0$ the coefficient of $\tau^3$ vanishes, and $\Phi$
 satisfies~\eqref{eq:bellman} with equality for every $\tau$: $X(0,\pm\tau)=\pm u$ with $u=\tau/\sqrt{1-\tau^2}$, and
-$\Phi(-u)+\Phi(u)=\sqrt{2\pi}=2\Phi(0)$.)
+$\Phi(-u)+\Phi(u)=\sqrt{2\pi}=2\Phi(0)$. The violation for $0<x<\sqrt3$ also follows from the computation
+in~\cite[proof of Theorem~4.2]{BGH}, where the sign of $\tau^2(1+x^2)+x^2-3$ decides.)
 
 (a) On $(-\infty,0]$, $\BB/\Phi=1/\Phi$ is strictly increasing. On $[0,\sqrt3]$, $\BB/\Phi$ is non-decreasing
 by~\ref{N3}; if it took the same value $\kappa$ at two points $x_1<x_2$ of $[0,\sqrt3]$, then $\BB=\kappa\Phi$ on
@@ -926,7 +953,7 @@ SciPy, mpmath and python-flint (tested with Python 3.12.3, NumPy 2.5.5, SciPy 1.
 and uses $8$ worker processes in the three full runs of the box verifier. Table~\ref{tab:replay} lists the steps. The
 outputs of two complete replays agree in every printed result; only the run times differ.
 
-\begin{table}[ht]
+\begin{table}[!htb]
 \centering\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}%
 >{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
@@ -980,9 +1007,15 @@ of~\cite[\S4.5]{NVV}, or from upper bounds for $\BB$ on $[0,1]$ that do not use~
 
 \FloatBarrier
 \section*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+
+\bibitem{BD15} V. K. Bentkus, D. Dzindzalieta, A tight Gaussian bound for weighted sums of Rademacher random variables,
+\emph{Bernoulli} \textbf{21} (2015), no.~2, 1231--1237; arXiv:1307.3451.
+
+\bibitem{BGH} S. G. Bobkov, F. G\"otze, C. Houdr\'e, On Gaussian and Bernoulli covariance representations, \emph{Bernoulli}
+\textbf{7} (2001), no.~3, 439--451.
 
 \bibitem{CWW} S.-Y. A. Chang, J. M. Wilson, T. H. Wolff, Some weighted norm inequalities concerning the Schr\"odinger
 operators, \emph{Comment.\ Math.\ Helv.} \textbf{60} (1985), no.~2, 217--246.
@@ -999,6 +1032,9 @@ Comput.} \textbf{66} (2017), no.~8, 1281--1292.
 \bibitem{NVV} F. Nazarov, V. Vasyunin, A. Volberg, On a Bellman function associated with the Chang--Wilson--Wolff
 theorem: a case study, \emph{St.\ Petersburg Math.\ J.} \textbf{33} (2022), no.~4, 633--659, translated from
 \emph{Algebra i Analiz} \textbf{33} (2021), no.~4; arXiv:2204.01336.
+
+\bibitem{Pin94} I. Pinelis, Extremal probabilistic problems and Hotelling's $T^2$ test under a symmetry condition, \emph{Ann.\
+Statist.} \textbf{22} (1994), no.~1, 357--368.
 
 \bibitem{SVZZ} D. Stolyarov, V. Vasyunin, P. Zatitskiy, I. Zlotnikov, Sharp moment estimates for martingales with
 uniformly bounded square functions, \emph{Math.\ Z.} \textbf{302} (2022), no.~1, 181--217.

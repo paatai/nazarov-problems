@@ -2,6 +2,7 @@
 
 - **Title:** Spherical harmonics with more than n²/4 nodal components, and a conjecture of Leydold
 - **Author line:** Curated by Paata Ivanisvili
+- **Current version:** 1.1 (credits to Arnold and Karpushkin added; see the last section). The text down to that section describes version 1.
 - **Revision:** 2. Revision 1 was `main.tex` md5 `ce328ecf0a8d1824abc97c69d980093f`, `main.pdf` md5 `bb2f2701b1716cc2a0f94e0993d9d63c`, commit 836347e1. Revision 0 was `main.tex` md5 `0f062806d0c0de11eaf099c02b1d602a`, `main.pdf` md5 `48c6e199fd0bc269cc271523a44cd054`, commit 634bdbc9. Every change is listed in `REVISIONS.md`.
 - **Pages:** 22
 - **md5(main.tex):** `e76c8c302e3a933465bfd4e5ceb220d0`
@@ -148,3 +149,14 @@ All target files are in `targets/spherical-harmonic-components/`. Both paper aud
      - Audit 1 found the section-level citations correct: Zygmund, Hartman, Szegő and Courant–Hilbert.
      - All 13 DOIs and 6 arXiv identifiers resolve to the cited works. The 13th DOI, that of [BM82], was added and checked in revision 2.
 4. **Placement of the mandated final sentence.** Following the repository convention (e.g. `paper/nodal-concentration`), it is the only line of an unnumbered Acknowledgments subsection placed just before the bibliography. It is the last line of the text, but the reference list follows it in the PDF. It is unchanged in revisions 1 and 2.
+
+## Version 1.1 (2026-12-21 23:15 PT): credits only
+- Current version: **1.1**, 23 pp., `main.tex` md5 333df31b5515f96588efdbf7353b0ab1, `main.pdf` md5 b0da10a69d1b33ffef52b15cad4e2cc0. Version 1 is revision 2 above (22 pp.).
+- Added: the question for nodal domains is Problem 1 of the list of 1989, posed by V. I. Arnold (§1.1); Karpushkin's bounds for every n ≥ 2 and their form for
+  components (§1.2; Russian Math. Surveys 57 (2002), Corollary, read in the original; Eremenko–Jakobson–Nadirashvili 2007, Remark 1.2). They do not
+  change the asymptotic bounds quoted in the paper.
+- Acknowledgment sentence replaced. Version and date on the first page.
+- Results, proofs, `code/` and all numbers of sections, statements, equations and tables are those of version 1 (the label tables of the two builds agree).
+- Build: four runs of pdflatex, no warnings, no undefined references, no overfull or underfull boxes.
+- Status: **FINAL** (version 1 passed two independent paper audits; the new sentences were not read by the auditors). Old and new sentences:
+  `REVISIONS.md` and `catalog/recheck/paper_credit_updates_A.md`.

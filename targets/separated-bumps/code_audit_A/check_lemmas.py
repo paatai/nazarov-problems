@@ -1,13 +1,14 @@
 # Curated by Paata Ivanisvili
 # Hostile audit A: every claim of Sections 4-6 of constructor_A.md checked on random trees, with the WORST
 # admissible v (greedy linear programming: v maximises v(E_lambda) or int H^p v under (4.1)).
-# usage: nice -n 10 python3 check_lemmas.py [number of trees per (p, Phi)] [seed]
+# usage: nice -n 10 python3 check_lemmas.py [number of trees per (p, Phi)] [seed] [flat]
+# 'flat': long chains with almost constant averages (many nonempty sets E_lambda: aims at Lemma 4.3 and Prop. 6.4)
 import sys
 import numpy as np
 from tree_lib import (Tree, luxemburg, amemiya, best_v, phi_loglog, phi_log, phi_exp, phi_vanish, phi_stairs)
 
 
-def random_tree(rng, depth, flat, spikes):
+def random_tree(rng, depth, flat, spikes, jumps=0.1):
     """S-chains with comparable averages; the mass that leaves the chain sits in spikes of random height."""
     parent, meas, inS, val = [-1], [1.0], [True], [None]
 
@@ -32,7 +33,7 @@ def random_tree(rng, depth, flat, spikes):
             continue
         ns = 1 if (rng.random() < 0.6 or d > 7) else 2
         mult = np.exp(rng.normal(0, flat, ns))
-        if rng.random() < 0.1:
+        if rng.random() < jumps:
             mult[0] = rng.uniform(1.5, 3.5)
         tot = mult.sum()
         if tot > 3.9:
@@ -197,15 +198,20 @@ def check(t, u, Phi, p, rng, stats):
 if __name__ == '__main__':
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 6
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    flatmode = len(sys.argv) > 3 and sys.argv[3] == 'flat'
     rng = np.random.default_rng(seed)
     for p in (1.3, 2.0, 3.5):
-        fams = {'loglog(0.1)': phi_loglog(0.1) if p == 2 else phi_log(1.05 / (p - 1)),
-                'log critical+': phi_log(1.05 / (p - 1) if p <= 2 else 1.0 + 0.0 + max(0, 1.05 / (p - 1) - 1)) if p <= 2 else phi_log(1.0),
+        # t(1+log t)^beta is in (I_p) iff beta > 1/(p-1): beta = 1.05/(p-1) is just inside
+        fams = {('loglog(0.1)' if p == 2 else 'log, beta=%.2f' % (1.05 / (p - 1))): phi_loglog(0.1) if p == 2 else phi_log(1.05 / (p - 1)),
+                'log, beta=%.2f' % (1.05 if p == 2 else 1.0 if p > 2 else 2 / (p - 1)): phi_log(1.05 if p == 2 else 1.0 if p > 2 else 2 / (p - 1)),
                 'exp (not doubling)': phi_exp, 'vanishes on [0,1/2]': phi_vanish, 'stairs': phi_stairs(p)}
         for name, Phi in fams.items():
             st = {}
             for k in range(N):
-                t, u = random_tree(rng, int(rng.integers(11, 15)), rng.choice([0.02, 0.1, 0.3]), rng.choice([0.3, 0.7, 1.0]))
+                if flatmode:
+                    t, u = random_tree(rng, int(rng.integers(13, 18)), rng.choice([0.0, 0.02, 0.05]), rng.choice([0.5, 1.0]), jumps=0.0)
+                else:
+                    t, u = random_tree(rng, int(rng.integers(11, 15)), rng.choice([0.02, 0.1, 0.3]), rng.choice([0.3, 0.7, 1.0]))
                 assert t.sparse_ok()
                 check(t, u, Phi, p, rng, st)
             print('p=%.1f  %-20s' % (p, name), {k: (round(float(x), 4) if not isinstance(x, int) else x) for k, x in st.items()}, flush=True)

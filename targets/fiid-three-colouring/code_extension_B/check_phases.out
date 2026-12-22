@@ -1,0 +1,4 @@
+(d,k)=(9,5): 89 phases, 429 steps, 25 types, length 429/200: h >= 0.09177, z_T >= 0.0003115, S(end) = d exp(-2s) = 0.12334, B(end) <= -0.0003601, l1 error <= 2.0e-33
+   CONFIRMED
+(d,k)=(13,6): 114 phases, 496 steps, 47 types, length 62/25: h >= 0.02523, z_T >= 0.0003104, S(end) = d exp(-2s) = 0.09117, B(end) <= -0.0006092, l1 error <= 4.7e-30
+   CONFIRMED

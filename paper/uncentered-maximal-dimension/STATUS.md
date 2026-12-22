@@ -1,3 +1,8 @@
+## Version 5.1 (2026-12-21 23:08 PT; the centered inequality below the fixed-point range)
+
+**Version 5.1 (three status sentences, one reference).** The paper said that the centered inequality for n ≥ 3 is known only for p close to 1. It has been proved since for 1 < p < n/(n−2) and every symmetric convex body (sheet N023), which answers the first part of open problem 4 for these p. The sentences in §1.2, at the end of Section 11 and in Section 12 (problem 4) now say so. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 5.1".
+`main.tex` md5 `ac9d610cf84a235e88771040b0fb43d6`, `main.pdf` md5 `01d1b08bbde71f32658c3e4bebcc4289`, 42 pages; clean log. The paper stays FINAL.
+
 ## Version 5: FINAL (2026-12-11 02:24 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v5.md`): PASS — exactly the 14 replacements; R1, R2, R4, R5 verbatim, R3 with the standard error 0.016 (correct), S1–S4 as applied;

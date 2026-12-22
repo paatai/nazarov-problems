@@ -186,3 +186,8 @@ Revision 1 complete: 18 pp., clean build.
 **FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on main.tex md5 60eaa1b0…, main.pdf md5 a8f26972…, 18 pp.).
 Credit as recorded in `targets/zygmund-exponent/AUDIT.md`: the K-arc and bounded-span bounds and the Swiss-cheese theorem new as far as we can tell; Nazarov's
 periodic estimate credited to N93; the arc case known (Mandelbrojt, Belov–Mikheev); β* < 2 open (N133 PARTIAL). Marked final 2026-12-07 23:38 PT.
+
+## Version 1.1 (2026-12-21 23:12 PT; the exponent for Rademacher Fourier series)
+
+**Version 1.1 (one note, one reference).** §1.4 now says that the optimal power for Rademacher Fourier series is 2 and is attained (sheet N080). No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+`main.tex` md5 `d7d25f36a3fd1330b5278c2a12a3efaf`, `main.pdf` md5 `51dde0ad4428ee41ed3d20b603d604c5`, 18 pages; clean log. The paper stays FINAL.

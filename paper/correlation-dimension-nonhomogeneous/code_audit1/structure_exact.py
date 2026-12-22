@@ -234,8 +234,25 @@ for (sf, sg) in (({1: (half ** 3, Q(0)), 2: (half ** 5, Q(1, 2))}, {1: (half ** 
         t = comp(sf, u)[1] + ts * comp(sg, v)[1]
         merged[l, t] += pw_(wts, u) * pw_(wtg, v)
     tot = sum(x ** q * float(l) ** -(ta + tb) for (l, t), x in merged.items())
-    print(f'Theorem 5 (float), ratios 2^-{ex(sf,1)},2^-{ex(sf,2)} | 2^-{ex(sg,1)},2^-{ex(sg,2)}, rho = 2^-{best[0]}, t_* = {ts}:'
-          f' {len(st)} pairs, tilted mass {mass:.6f}, sum with merged weights {tot:.6f}')
+    # total tilted mass of the stopping set, up to ratio 2^-3000, by dynamic programming on (A, B)
+    a_ = {i: ex(sf, i) for i in (1, 2)}; b_ = {j: ex(sg, j) for j in (1, 2)}
+    PA = {i: wts[i - 1] ** q * 2.0 ** (a_[i] * ta) for i in (1, 2)}; PB = {j: wtg[j - 1] ** q * 2.0 ** (b_[j] * tb) for j in (1, 2)}
+    assert abs(sum(PA.values()) - 1) < 1e-9 and abs(sum(PB.values()) - 1) < 1e-9
+    level, full, T = {0: {0: 1.0}}, 0.0, best[0]       # level[min(A, B)][A - B]
+    for m in range(3001):
+        for d, x in level.pop(m, {}).items():
+            if d == 0 and m >= T: full += x; continue
+            for i in ((1, 2) if d <= 0 else (0,)):
+                for j in ((1, 2) if d >= 0 else (0,)):
+                    da, db = a_.get(i, 0), b_.get(j, 0)
+                    AA, BB = m + max(d, 0) + da, m + max(-d, 0) + db
+                    row = level.setdefault(min(AA, BB), {})
+                    row[AA - BB] = row.get(AA - BB, 0.0) + x * PA.get(i, 1.0) * PB.get(j, 1.0)
+    w1, w2 = pw_(wts, U1) * pw_(wtg, V1), pw_(wts, U2) * pw_(wtg, V2)
+    gain = ((w1 + w2) ** q - w1 ** q - w2 ** q) * float(rho) ** -(ta + tb)
+    assert full > 1 - 1e-6 and gain > 1e-4 and tot >= mass + gain - 1e-12
+    print(f'Theorem 5 (float), ratios 2^-{a_[1]},2^-{a_[2]} | 2^-{b_[1]},2^-{b_[2]}, rho = 2^-{T}, t_* = {ts}: tilted mass of S'
+          f' {full:.7f}, gain G {gain:.6f}; {len(st)} pairs with disjoint cylinders listed (mass {mass:.4f}, merged {tot:.4f})')
 
 # ---------------------------------------------------------------- Proposition 7 by brute force
 R = 7

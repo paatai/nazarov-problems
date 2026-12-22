@@ -1,0 +1,34 @@
+Part 1: symbolic difference of second derivatives = 0
+Part 2: Q=1        sup of rho*G''/e^2 = -20.0000  (must be <= 0)
+Part 2: Q=1.25     sup of rho*G''/e^2 = -18.1600  (must be <= 0)
+Part 2: Q=2        sup of rho*G''/e^2 = -15.2500  (must be <= 0)
+Part 2: Q=5        sup of rho*G''/e^2 = -12.1600  (must be <= 0)
+Part 2: Q=40       sup of rho*G''/e^2 = -10.2744  (must be <= 0)
+Part 2: Q=1000     sup of rho*G''/e^2 = -10.0110  (must be <= 0)
+Part 2: Q=1e+06    sup of rho*G''/e^2 = -10.0000  (must be <= 0)
+Part 3 (B1): Q=1        899500 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B1): Q=1.25     1158008 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B1): Q=2        1380021 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B1): Q=5        1496095 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B1): Q=40       1536230 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B1): Q=1000     1539414 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B1): Q=1e+06    1536879 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B): Q=1        19881 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B): Q=1.25     25830 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B): Q=2        30707 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B): Q=5        33222 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B): Q=40       34130 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B): Q=1000     34370 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 3 (B): Q=1e+06    34185 splittings, minimal gap/w = 0.000e+00  (must be >= -rounding)
+Part 5: Q=1         0<=B1<=w, B1=w on the obstacle, B1(.,lam=1)<=K F, B1 decreasing in m: ok;  K/(Q log(1+Q)) = 173.77
+Part 5: Q=1.25      0<=B1<=w, B1=w on the obstacle, B1(.,lam=1)<=K F, B1 decreasing in m: ok;  K/(Q log(1+Q)) = 156.13
+Part 5: Q=2         0<=B1<=w, B1=w on the obstacle, B1(.,lam=1)<=K F, B1 decreasing in m: ok;  K/(Q log(1+Q)) = 129.64
+Part 5: Q=5         0<=B1<=w, B1=w on the obstacle, B1(.,lam=1)<=K F, B1 decreasing in m: ok;  K/(Q log(1+Q)) = 103.03
+Part 5: Q=40        0<=B1<=w, B1=w on the obstacle, B1(.,lam=1)<=K F, B1 decreasing in m: ok;  K/(Q log(1+Q)) = 87.18
+Part 5: Q=1000      0<=B1<=w, B1=w on the obstacle, B1(.,lam=1)<=K F, B1 decreasing in m: ok;  K/(Q log(1+Q)) = 84.66
+Part 5: Q=1e+06     0<=B1<=w, B1=w on the obstacle, B1(.,lam=1)<=K F, B1 decreasing in m: ok;  K/(Q log(1+Q)) = 84.29
+Part 6 (mutations; negative values = violation detected):
+   42 -> 6 in the entropy term, worst second derivative: 26.000 (positive = violated)
+   42 -> 1, minimal gap: -3.535e-02
+   K -> 0.3 K, minimal gap: -3.167e+08
+ALL CHECKS PASSED

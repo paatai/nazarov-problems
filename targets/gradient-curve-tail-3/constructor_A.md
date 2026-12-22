@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N064: the tail of the length of the gradient curve to the sink has order exp(−R^{3/2+o(1)})
 
-Target `gradient-curve-tail-3`. Constructor A. Started Monday 21 December 2026, 21:54 PT; this version 23:20 PT.
+Target `gradient-curve-tail-3`. Constructor A. Started Monday 21 December 2026, 21:54 PT; this version 23:15 PT.
 
 **Status: PROVED (awaiting hostile audit and blind reconstruction).** For the length ℓ_z of the gradient curve from z to its sink, P{ℓ_z > R} ≤ exp(−cR^{3/2}/log R) for large R. With the project's verified lower bound P{ℓ_z > R} ≥ exp(−26R^{3/2}(log R)^{1/4}) this gives −log P{ℓ_z > R} = R^{3/2+o(1)}, more precisely c R^{3/2}/log R ≤ −log P{ℓ_z > R} ≤ 26 R^{3/2}(log R)^{1/4} for large R. The order is determined up to the factor (log R)^{5/4}; the exact power of log R is not claimed. The proof of the upper bound does not use the target `gradient-curve-tail-2` (exponent 4/3); two ideas are common (the Cauchy–Schwarz step and the use of the curve of slowest points on level lines).
 
@@ -175,3 +175,12 @@ $\sqrt{b-V}$ is Lipschitz, a disc of radius comparable to $\sqrt{b-V(z)}$ around
 its area of zeros. Hence $V\le-cM/\log M$ on a connected region of area at least $cR/\log R$, which has probability at most
 $\exp(-cMR/(\log R)^2)$ by a union bound over lattice animals.
 ```
+
+## Errata after the audit
+Added 21 December 2026, 23:10 PT, by the recorder. The text above is unchanged; no step of the proof is changed. Numbering as in `audit_hostile_A.md`.
+
+**T1 (Sections 5 and 11, credit).** The method of Lemma 5 is that of D. D'Acunto, K. Kurdyka, *Bounding the length of gradient trajectories*, Ann. Polon. Math. 127 (2021), 13–50, DOI 10.4064/ap200527-3-6. The article of 2006 treats linear projections restricted to algebraic sets.
+
+**T2 (Section 8, Case 2b).** The bound n_w ≥ c_3R follows from the first form of (8.1), R/2 ≤ 1+CΣ_{w∈𝒲}(n_w+log R), because |𝒲| ≤ 25; the second form is not enough.
+
+**T3 (header).** The file was written at 22:47 PT, not at 23:20 PT.

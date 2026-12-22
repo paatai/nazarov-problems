@@ -32,5 +32,5 @@ Only standard textbook facts are used. No theorem from the research literature o
 ## Not claimed
 
 * No bound for R_0, L_0, N_0, λ_0, k_0(n) is claimed.
-* The set S is not determined; in particular it is not claimed that 7 ∈ S, nor that any specific number n < n·k_0(n)² belongs to S.
+* The set S is not determined; in particular it is not claimed that 7 ∈ S or that any other specific small number belongs to S.
 * Nothing is claimed about N < N_0(m), and nothing about polyiamonds with an even number of cells.

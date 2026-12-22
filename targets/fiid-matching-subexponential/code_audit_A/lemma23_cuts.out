@@ -17,7 +17,7 @@ Z^2 x C_5                              d= 6 |B_n|=[1, 7, 25, 61, 117, 193, 289, 
 Z^2 x C_7                              d= 6 |B_n|=[1, 7, 25, 63, 127, 219, 339, 487, 663] r0=3 min|dF|: 6 (|F|>=1), 10 (F contains an edge); r1*=2
 Z^2 x C_9                              d= 6 |B_n|=[1, 7, 25, 63, 129, 229, 365, 537, 745] r0=4 min|dF|: 6 (|F|>=1), 10 (F contains an edge); r1*=2
 Z^2 x C_11                             d= 6 |B_n|=[1, 7, 25, 63, 129, 231, 375, 563, 795] r0=5 min|dF|: 6 (|F|>=1), 10 (F contains an edge); r1*=2
-Z^2 x C_15                             d= 6 |B_n|=[1, 7, 25, 63, 129, 231, 377, 575, 831] r0=None min|dF|: 6 (|F|>=1), 10 (F contains an edge); r1*=2
+Z^2 x C_15                             d= 6 |B_n|=[1, 7, 25, 63, 129, 231, 377, 575, 831] r0=7 min|dF|: 6 (|F|>=1), 10 (F contains an edge); r1*=2
 Z^2 x Petersen                         d= 7 |B_n|=[1, 8, 34, 94, 194, 334, 514] r0=2 min|dF|: 7 (|F|>=1), 12 (F contains an edge); r1*=2
 Z^2[K_3]                               d=14 |B_n|=[1, 15, 39, 75, 123, 183, 255] r0=1 min|dF|: 14 (|F|>=1), 26 (F contains an edge); r1*=1
 triangular[3K_1]                       d=18 |B_n|=[1, 19, 57, 111, 183, 273, 381] r0=1 min|dF|: 18 (|F|>=1), 34 (F contains an edge); r1*=1
@@ -27,7 +27,7 @@ Heisenberg x,y,xy                      d= 6 |B_n|=[1, 7, 31, 111, 297, 665, 1309
 tricosm group t,e1                     d= 4 |B_n|=[1, 5, 17, 53, 125, 247, 435] r0=3 min|dF|: 4 (|F|>=1), 6 (F contains an edge); r1*=4
 Z, +-1,+-2                             d= 4 |B_n|=[1, 5, 9, 13, 17, 21, 25, 29, 33, 37] r0=1 min|dF|: 4 (|F|>=1), 6 (F contains an edge); r1*=None
 Z x Z/3                                d= 4 |B_n|=[1, 5, 11, 17, 23, 29, 35, 41, 47, 53] r0=1 min|dF|: 4 (|F|>=1), 6 (F contains an edge); r1*=None
-Fabrykowski-Gupta group (intermediate growth), generators a,t of order 3; balls and cuts for growing r:
+Fabrykowski-Gupta group (intermediate growth), generators a,t of order 3; ball sizes and minimum cuts (fg_cuts.py):
 [1, 5, 13, 29, 61, 125, 253, 509, 1021, 2045, 4013, 7621, 14437, 27141]
 r 1 min cut (i) 2  min cut (ii) 2
 r 2 min cut (i) 2  min cut (ii) 2

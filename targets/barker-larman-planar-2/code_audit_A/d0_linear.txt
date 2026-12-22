@@ -1,0 +1,52 @@
+datum E = cos(2 pi 1 x)+0.3 sin(2 pi x), e^{-kappa X} = 5.00e-02
+  delta=3.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.233e+00  bhat(end)/sup=9.0e-28   sup|Enew+cE|/zeta_b=6.5350e+00  sup|Enew'|/zeta_b=7.7619e+01
+  delta=3.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.235e+00  bhat(end)/sup=-9.0e-28   sup|Enew+cE|/zeta_b=6.5391e+00  sup|Enew'|/zeta_b=7.7693e+01
+  delta=1.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.425e+00  bhat(end)/sup=3.1e-27   sup|Enew+cE|/zeta_b=5.0169e+00  sup|Enew'|/zeta_b=4.0233e+01
+  delta=1.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.431e+00  bhat(end)/sup=-3.1e-27   sup|Enew+cE|/zeta_b=5.0273e+00  sup|Enew'|/zeta_b=4.0884e+01
+  delta=3.0e-02 type +1  sup|bhat'|*kappa*zeta_b=1.521e+00  bhat(end)/sup=3.7e-27   sup|Enew+cE|/zeta_b=4.5517e+00  sup|Enew'|/zeta_b=2.9813e+01
+  delta=3.0e-02 type -1  sup|bhat'|*kappa*zeta_b=1.525e+00  bhat(end)/sup=-3.7e-27   sup|Enew+cE|/zeta_b=4.5581e+00  sup|Enew'|/zeta_b=3.0804e+01
+  delta=1.0e-02 type +1  sup|bhat'|*kappa*zeta_b=1.553e+00  bhat(end)/sup=3.8e-27   sup|Enew+cE|/zeta_b=4.4244e+00  sup|Enew'|/zeta_b=2.7906e+01
+  delta=1.0e-02 type -1  sup|bhat'|*kappa*zeta_b=1.555e+00  bhat(end)/sup=-3.8e-27   sup|Enew+cE|/zeta_b=4.4269e+00  sup|Enew'|/zeta_b=2.8396e+01
+  delta=3.0e-03 type +1  sup|bhat'|*kappa*zeta_b=1.565e+00  bhat(end)/sup=3.9e-27   sup|Enew+cE|/zeta_b=4.3804e+00  sup|Enew'|/zeta_b=2.7527e+01
+  delta=3.0e-03 type -1  sup|bhat'|*kappa*zeta_b=1.565e+00  bhat(end)/sup=-3.9e-27   sup|Enew+cE|/zeta_b=4.3813e+00  sup|Enew'|/zeta_b=2.7682e+01
+  delta=1.0e-03 type +1  sup|bhat'|*kappa*zeta_b=1.568e+00  bhat(end)/sup=3.9e-27   sup|Enew+cE|/zeta_b=4.3678e+00  sup|Enew'|/zeta_b=2.7444e+01
+  delta=1.0e-03 type -1  sup|bhat'|*kappa*zeta_b=1.568e+00  bhat(end)/sup=-3.9e-27   sup|Enew+cE|/zeta_b=4.3682e+00  sup|Enew'|/zeta_b=2.7495e+01
+datum E = cos(2 pi 1 x)+0.3 sin(2 pi x), e^{-kappa X} = 5.00e-03
+  delta=3.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.234e+00  bhat(end)/sup=9.0e-28   sup|Enew+cE|/zeta_b=6.5369e+00  sup|Enew'|/zeta_b=7.7667e+01
+  delta=3.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.234e+00  bhat(end)/sup=-9.0e-28   sup|Enew+cE|/zeta_b=6.5373e+00  sup|Enew'|/zeta_b=7.7674e+01
+  delta=1.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.427e+00  bhat(end)/sup=3.1e-27   sup|Enew+cE|/zeta_b=5.0229e+00  sup|Enew'|/zeta_b=4.0557e+01
+  delta=1.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.428e+00  bhat(end)/sup=-3.1e-27   sup|Enew+cE|/zeta_b=5.0240e+00  sup|Enew'|/zeta_b=4.0622e+01
+  delta=3.0e-02 type +1  sup|bhat'|*kappa*zeta_b=1.521e+00  bhat(end)/sup=3.7e-27   sup|Enew+cE|/zeta_b=4.5606e+00  sup|Enew'|/zeta_b=3.0333e+01
+  delta=3.0e-02 type -1  sup|bhat'|*kappa*zeta_b=1.521e+00  bhat(end)/sup=-3.7e-27   sup|Enew+cE|/zeta_b=4.5612e+00  sup|Enew'|/zeta_b=3.0432e+01
+  delta=1.0e-02 type +1  sup|bhat'|*kappa*zeta_b=1.551e+00  bhat(end)/sup=3.8e-27   sup|Enew+cE|/zeta_b=4.4349e+00  sup|Enew'|/zeta_b=2.8181e+01
+  delta=1.0e-02 type -1  sup|bhat'|*kappa*zeta_b=1.551e+00  bhat(end)/sup=-3.8e-27   sup|Enew+cE|/zeta_b=4.4350e+00  sup|Enew'|/zeta_b=2.8230e+01
+  delta=3.0e-03 type +1  sup|bhat'|*kappa*zeta_b=1.561e+00  bhat(end)/sup=3.9e-27   sup|Enew+cE|/zeta_b=4.3916e+00  sup|Enew'|/zeta_b=2.7662e+01
+  delta=3.0e-03 type -1  sup|bhat'|*kappa*zeta_b=1.561e+00  bhat(end)/sup=-3.9e-27   sup|Enew+cE|/zeta_b=4.3915e+00  sup|Enew'|/zeta_b=2.7677e+01
+  delta=1.0e-03 type +1  sup|bhat'|*kappa*zeta_b=1.565e+00  bhat(end)/sup=3.9e-27   sup|Enew+cE|/zeta_b=4.3793e+00  sup|Enew'|/zeta_b=2.7536e+01
+  delta=1.0e-03 type -1  sup|bhat'|*kappa*zeta_b=1.565e+00  bhat(end)/sup=-3.9e-27   sup|Enew+cE|/zeta_b=4.3791e+00  sup|Enew'|/zeta_b=2.7542e+01
+datum E = cos(2 pi 3 x)+0.3 sin(2 pi x), e^{-kappa X} = 5.00e-02
+  delta=3.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.749e+00  bhat(end)/sup=-1.2e-26   sup|Enew+cE|/zeta_b=1.9534e+01  sup|Enew'|/zeta_b=3.7367e+02
+  delta=3.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.751e+00  bhat(end)/sup=1.2e-26   sup|Enew+cE|/zeta_b=1.9548e+01  sup|Enew'|/zeta_b=3.7334e+02
+  delta=1.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.822e+00  bhat(end)/sup=-9.7e-27   sup|Enew+cE|/zeta_b=1.5254e+01  sup|Enew'|/zeta_b=2.7756e+02
+  delta=1.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.829e+00  bhat(end)/sup=9.7e-27   sup|Enew+cE|/zeta_b=1.5286e+01  sup|Enew'|/zeta_b=2.7753e+02
+  delta=3.0e-02 type +1  sup|bhat'|*kappa*zeta_b=1.869e+00  bhat(end)/sup=-8.6e-27   sup|Enew+cE|/zeta_b=1.4011e+01  sup|Enew'|/zeta_b=2.5149e+02
+  delta=3.0e-02 type -1  sup|bhat'|*kappa*zeta_b=1.874e+00  bhat(end)/sup=8.6e-27   sup|Enew+cE|/zeta_b=1.4032e+01  sup|Enew'|/zeta_b=2.5147e+02
+  delta=1.0e-02 type +1  sup|bhat'|*kappa*zeta_b=1.886e+00  bhat(end)/sup=-8.3e-27   sup|Enew+cE|/zeta_b=1.3635e+01  sup|Enew'|/zeta_b=2.4370e+02
+  delta=1.0e-02 type -1  sup|bhat'|*kappa*zeta_b=1.889e+00  bhat(end)/sup=8.3e-27   sup|Enew+cE|/zeta_b=1.3642e+01  sup|Enew'|/zeta_b=2.4370e+02
+  delta=3.0e-03 type +1  sup|bhat'|*kappa*zeta_b=1.893e+00  bhat(end)/sup=-8.1e-27   sup|Enew+cE|/zeta_b=1.3498e+01  sup|Enew'|/zeta_b=2.4083e+02
+  delta=3.0e-03 type -1  sup|bhat'|*kappa*zeta_b=1.894e+00  bhat(end)/sup=8.1e-27   sup|Enew+cE|/zeta_b=1.3500e+01  sup|Enew'|/zeta_b=2.4083e+02
+  delta=1.0e-03 type +1  sup|bhat'|*kappa*zeta_b=1.895e+00  bhat(end)/sup=-8.1e-27   sup|Enew+cE|/zeta_b=1.3458e+01  sup|Enew'|/zeta_b=2.4003e+02
+  delta=1.0e-03 type -1  sup|bhat'|*kappa*zeta_b=1.895e+00  bhat(end)/sup=8.1e-27   sup|Enew+cE|/zeta_b=1.3457e+01  sup|Enew'|/zeta_b=2.4003e+02
+datum E = cos(2 pi 3 x)+0.3 sin(2 pi x), e^{-kappa X} = 5.00e-03
+  delta=3.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.750e+00  bhat(end)/sup=-1.2e-26   sup|Enew+cE|/zeta_b=1.9542e+01  sup|Enew'|/zeta_b=3.7354e+02
+  delta=3.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.750e+00  bhat(end)/sup=1.2e-26   sup|Enew+cE|/zeta_b=1.9543e+01  sup|Enew'|/zeta_b=3.7351e+02
+  delta=1.0e-01 type +1  sup|bhat'|*kappa*zeta_b=1.825e+00  bhat(end)/sup=-9.7e-27   sup|Enew+cE|/zeta_b=1.5293e+01  sup|Enew'|/zeta_b=2.7798e+02
+  delta=1.0e-01 type -1  sup|bhat'|*kappa*zeta_b=1.826e+00  bhat(end)/sup=9.7e-27   sup|Enew+cE|/zeta_b=1.5294e+01  sup|Enew'|/zeta_b=2.7802e+02
+  delta=3.0e-02 type +1  sup|bhat'|*kappa*zeta_b=1.869e+00  bhat(end)/sup=-8.6e-27   sup|Enew+cE|/zeta_b=1.4131e+01  sup|Enew'|/zeta_b=2.5361e+02
+  delta=3.0e-02 type -1  sup|bhat'|*kappa*zeta_b=1.870e+00  bhat(end)/sup=8.6e-27   sup|Enew+cE|/zeta_b=1.4134e+01  sup|Enew'|/zeta_b=2.5360e+02
+  delta=1.0e-02 type +1  sup|bhat'|*kappa*zeta_b=1.884e+00  bhat(end)/sup=-8.3e-27   sup|Enew+cE|/zeta_b=1.3810e+01  sup|Enew'|/zeta_b=2.4694e+02
+  delta=1.0e-02 type -1  sup|bhat'|*kappa*zeta_b=1.884e+00  bhat(end)/sup=8.3e-27   sup|Enew+cE|/zeta_b=1.3813e+01  sup|Enew'|/zeta_b=2.4694e+02
+  delta=3.0e-03 type +1  sup|bhat'|*kappa*zeta_b=1.889e+00  bhat(end)/sup=-8.2e-27   sup|Enew+cE|/zeta_b=1.3700e+01  sup|Enew'|/zeta_b=2.4463e+02
+  delta=3.0e-03 type -1  sup|bhat'|*kappa*zeta_b=1.889e+00  bhat(end)/sup=8.1e-27   sup|Enew+cE|/zeta_b=1.3702e+01  sup|Enew'|/zeta_b=2.4464e+02
+  delta=1.0e-03 type +1  sup|bhat'|*kappa*zeta_b=1.891e+00  bhat(end)/sup=-8.0e-27   sup|Enew+cE|/zeta_b=1.3668e+01  sup|Enew'|/zeta_b=2.4398e+02
+  delta=1.0e-03 type -1  sup|bhat'|*kappa*zeta_b=1.891e+00  bhat(end)/sup=8.1e-27   sup|Enew+cE|/zeta_b=1.3670e+01  sup|Enew'|/zeta_b=2.4398e+02

@@ -1,0 +1,7 @@
+R= 8: 420 starting points, spread of the limits 4.16e-03, |p-R| = 0.063, |grad U(p)| = 3.2e-05, |S|/pi = 44.7
+R=12: 420 starting points, spread of the limits 6.05e-03, |p-R| = 0.042, |grad U(p)| = 2.1e-05, |S|/pi = 73.3
+R=16: 420 starting points, spread of the limits 7.97e-03, |p-R| = 0.032, |grad U(p)| = 1.6e-05, |S|/pi = 103.2
+
+real	0m27.234s
+user	0m3.828s
+sys	0m0.023s

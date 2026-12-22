@@ -146,7 +146,7 @@ Added 21 December 2026, 22:50 PT, by the recorder. The text above is unchanged; 
 
 **W1 (Sections 6 and 10, credit).** The method of Lemma 4 is that of D. D'Acunto, K. Kurdyka, *Bounding the length of gradient trajectories*, Ann. Polon. Math. 127 (2021), 13–50, DOI 10.4064/ap200527-3-6 (the published version of the preprint mentioned in Section 10). The article of 2006 treats linear projections restricted to algebraic sets.
 
-**W2 (statement).** With M = R^{2/3}log R the same proof gives exp(−cR^{4/3}/log R) (`constructor_A2.md`; checked in `audit_hostile_A.md`, Section 4). A different proof gives exp(−cR^{4/3}(log R)^{−1/3}) (`blind_reconstruction_A.md`; checked in `audit_hostile_B.md`). The last form is on the sheet.
+**W2 (statement).** With M = R^{2/3}log R the same proof gives exp(−cR^{4/3}/log R) (`constructor_A2.md`; checked in `audit_hostile_A.md`, Section 4). A different proof gives exp(−cR^{4/3}(log R)^{−1/3}) (`blind_reconstruction_A.md`; checked in `audit_hostile_B.md`). All these forms are superseded by the bound exp(−cR^{3/2}/log R) of the target `gradient-curve-tail-3`, which is the one on the sheet.
 
 **W3 (small corrections).** In the proof of Lemma 4, "for all but finitely many v" can be replaced by "for almost every v" (Sard's theorem). In Section 8, item 5, read "cost M²/(log R)³" in place of "cost M²/log".
 

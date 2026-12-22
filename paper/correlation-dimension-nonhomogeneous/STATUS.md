@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Status: draft 1, before the paper audits
 
 - Title: "Non-homogeneous self-similar measures whose convolutions lose correlation dimension". 15 pages, `amsart`.
-- Target: `targets/correlation-dimension-nonhomogeneous` (problem N188; question in Nazarov–Peres–Shmerkin, Israel J. Math. 187 (2012), Section 5). Target verdict: `AUDIT.md` there (md5 aea7c0435f4b01ac67bcd3f4ca624904), VERIFIED, 21 December 2026, 21:43 PT.
+- Target: `targets/correlation-dimension-nonhomogeneous` (problem N188; question in Nazarov–Peres–Shmerkin, Israel J. Math. 187 (2012), Section 5). Target verdict: `AUDIT.md` there (md5 f150d5e48615843c89bcbde761254d52), VERIFIED, 21 December 2026, first part 21:43 PT, second part 22:38 PT.
 - Written 21 December 2026, 21:45–22:30 PT.
 
 | File | md5 |
@@ -19,11 +19,11 @@ Status: draft 1, before the paper audits
 
 ## Source versions
 
-C = `constructor_A.md` (md5 695db88dd32cd87719bf6c2f197005ba, the audited version; the present file, md5 8131cddb14bcc04c4f295339b03c2dd8, differs only by the errata at the end); C2 = `constructor_A2.md` (md5 e39334126e63009335d01bc98ab52085); H = `audit_hostile_A.md` (md5 8198ae4e923b88cb39a6c89e42bd564f); B = `blind_reconstruction_A.md` (md5 a5a376da2a2c85cd13464f5c879de1f2).
+C = `constructor_A.md` (md5 695db88dd32cd87719bf6c2f197005ba, the audited version; the present file, md5 8131cddb14bcc04c4f295339b03c2dd8, differs only by the errata at the end); C2 = `constructor_A2.md` (md5 e39334126e63009335d01bc98ab52085); H = `audit_hostile_A.md` (md5 8198ae4e923b88cb39a6c89e42bd564f); B = `blind_reconstruction_A.md` (md5 a5a376da2a2c85cd13464f5c879de1f2); B2 = `blind_reconstruction_A2.md` (md5 9f0eabf408f7a98f862468c200aa1e58, finished after draft 1).
 
-## Map: statements of the paper, sources, number of checks
+## Map: statements of draft 1, sources, number of checks
 
-"Twice" means: hostile audit and blind reconstruction. **"One check before the paper audits"** means: hostile audit only (or, where stated, the auditor's own addition).
+"Twice" means: hostile audit and blind reconstruction. **"One check before the paper audits"** means: hostile audit only (or, where stated, the auditor's own addition). The table agrees with the target file `AUDIT.md` (state of 22:51 PT). Changed since draft 1 was written: Proposition 3, Theorems 4, 5, 8, Corollary 6 and the equivalence in Proposition 7 now have two checks.
 
 | Paper | Source | Checks |
 |---|---|---|
@@ -33,56 +33,44 @@ C = `constructor_A.md` (md5 695db88dd32cd87719bf6c2f197005ba, the audited versio
 | Theorem 2 (b)(i) | C Theorem 3; B Section 5 | twice |
 | Theorem 2 (b)(ii) | C Theorem 3′; B Extra 1 | twice |
 | Theorem 2 (c) | B Extra 2 (with the explicit bound); C2 Theorem B and Corollary D′ (strict drop) | twice for the strict drop; explicit bound: B, and the general computation in Proposition 9 |
-| Proposition 3 | C Proposition 4 | **one check before the paper audits** (for t = ±3^k, respectively ±24^k: twice) |
-| Theorem 4 | C2 Theorem A (i)–(iii) | **one check before the paper audits** |
-| Theorem 5 | C2 Theorem B | **one check before the paper audits** |
-| Corollary 6 | C2 Corollary D | **one check before the paper audits** |
-| Proposition 7, and the remark after its proof | C2 Proposition C; the shorter proof of the first part is H, Section 8 | **one check before the paper audits** |
-| Theorem 8 | C2 Theorem E | **one check before the paper audits** (B Extra 3 has another planar example for q = 2) |
+| Proposition 3 | C Proposition 4; B2 Fact B, Section 3 (iii), Lemma 4 | twice |
+| Theorem 4 | C2 Theorem A (i)–(iii); B2 Section 3 | twice |
+| Theorem 5 | C2 Theorem B; B2 Section 4 | twice |
+| Corollary 6 | C2 Corollary D; B2 Section 5 | twice |
+| Proposition 7, the equivalence | C2 Proposition C; H Section 8 (shorter proof); B2 Section 5 | twice |
+| Proposition 7, second assertion (different maps), and the remark after the proof | C2 Proposition C | **one check before the paper audits** |
+| Theorem 8 | C2 Theorem E; B2 Section 6 | twice; replaced by a sharper form in the next version, see below |
 | Remark 4.2 (ratios 1/20, 1/21, 1/420) | H Section 7 | **one check before the paper audits** (addition of the auditor; counts and constants recomputed for the paper in exact arithmetic) |
 | Remark 5.1 (slices) | C Proposition 5 | pairs of Theorem 1: twice; pairs of Theorem 2(b): **one check before the paper audits** |
-| Remark 7.1 | H, Section 6, optional addition | **one check before the paper audits** |
+| Remark 7.1 | H, Section 6, optional addition | **one check before the paper audits**; correct but superseded, dropped in the next version (the words 1122 and 2211 coincide as well) |
 | Lemmas 2.1, 2.2 | B Facts A, B | elementary; used in B, read again in the target audit |
-| Lemma 2.3 | C Lemma A | hostile audit; B uses its own version of the argument |
-| Lemma 2.4 | C (12), C2 proof of Theorem A(iii) | hostile audit |
+| Lemma 2.3 | C Lemma A; B2 Lemma 2 | twice |
+| Lemma 2.4 | C (12), C2 proof of Theorem A(iii); B2 Fact B | twice |
 | Lemma 2.5 | C Lemma B, B Lemma 1; part (b) and the bounds in (c) are standard | (a) twice |
 | Lemma 4.1, Proposition 9 | B Section 5 and Extras 1, 2 (pinned walk), written for general q and general weights | the stated cases: twice |
 
-The table shows the state when draft 1 was written. The blind reconstruction of the statements of C2 was finished later; see the next section.
+## Text for the next version: `additions.tex`
 
-## After draft 1: second blind reconstruction, and text for the next version
+`additions.tex` (md5 a11c1922e3899044b2d2994b8a682c93) contains the text that goes into `main.tex` together with the corrections of the two paper audits. `main.tex` is unchanged until both have reported. Marks in the file say what each block replaces. The file compiles on its own. A trial merge into a copy of draft 1 gives 17 pages without warnings.
 
-B2 = `blind_reconstruction_A2.md` (md5 9f0eabf408f7a98f862468c200aa1e58, final version of 22:38 PT): all statements of C2 that were given to it are VALID, with own proofs. `main.tex` is unchanged (it is with the paper auditors).
-
-**Checks, new state.**
-
-| Paper (draft 1) | Now |
-|---|---|
-| Theorem 4; Theorem 5; Corollary 6; Theorem 8 as stated in draft 1 | twice (B2, Sections 3, 4, 5, 6) |
-| Proposition 7, the equivalence | twice (B2, Section 5) |
-| Proposition 7, second assertion (different maps), and the remark after the proof | **one check** (not among the statements given to B2) |
-| Proposition 3 for general t | **one check** for these pairs; the two steps of the proof (comparison of affine copies, Baire) are Fact B and Lemma 4 of B2, used there for Theorem 4(c) |
-| Remark 4.2; Remark 5.1 for the pairs of Theorem 2(b) | **one check** |
-| Remark 7.1 | **one check**; correct but superseded, dropped in the next version (the words 1122 and 2211 coincide as well) |
-
-**`additions.tex`** (md5 8df5988179e9ced90f30663dbfb54f3b): text for the next version, with marks that say what each block replaces. It compiles on its own. A trial merge into a copy of draft 1 gives 16 pages without warnings.
+"Twice" means here: B2, and the hostile reading of B2 by the author of the hostile audit (`AUDIT.md`, "Further remark, two checks" and "Third reading of the second report").
 
 | Block | Content | Source | Checks |
 |---|---|---|---|
-| 1, 3 | Theorem 8 (a): D_q^+(Π_eμ) ≤ log(2^q−1)/(2(q−1)log(1/λ)), replaces the bound with z_q | B2, Section 8.1 (mirror symmetry) | B2, and the writer. The proof in the text is different and shorter: classes of words with equal maps, and Lemma 4.1 with θ = 2^{q−1} |
-| 1, 3 | (b): one dense G_δ set for all q > 1 | B2, Section 8.4 | B2, and the writer |
-| 1, 3 | (c): exact value for q = 2 and almost every γ | B2, Section 8.2, for λ ≤ 1/40 and e = e_0 | B2, and the writer. All constants were computed again; the same proof works for λ ≤ 1/10. The extension to all e = R_{kγ}e_0 (equation (7.2)) is by the writer |
-| 2 | Upper bound in Lemma 4.1 | writer, from the exact formula in the proof | writer; also compared with exact values for k < 60 |
-| 4a (optional) | the bound in Theorem 4(a) can be attained | B2, Section 8.5(a) | B2, and the writer |
-| 4b (optional) | Theorem 5 contains the strict inequalities in Theorem 2(b)(i) and (c) | target `AUDIT.md`, table of checks | recomputed by the writer |
+| 1, 3 | Theorem 8 (a): D_q^+(Π_eμ) ≤ log(2^q−1)/(2(q−1)log(1/λ)) for every q > 1 and e = R_{kγ}e_0; replaces the bound with z_q | B2 Section 8.1 | twice. The proof in the text counts words of fixed length in classes of 2^L words, as the second check does; Lemma 4.1 replaces the generating function |
+| 1, 3 | (b): the same bound for D_q^−, one dense G_δ set of directions for all q > 1 | B2 Sections 6, 8.4 | twice |
+| 1, 3 | (c): for q = 2, λ ≤ 1/40 and almost every γ the bound is the exact value | B2 Section 8.2 | twice for e = e_0. For the other e = R_{kγ}e_0 it follows from (7.2), which is the checked comparison of directions for k and −k |
+| 2 | Lemma 4.1 with an upper bound | writer, from the exact formula in the proof | by the writer only. It is used for P(N ≥ n) ≤ C·3^{−n/2} in the proof of (c); this estimate was checked twice, with another proof (eigenfunction 3^{−k/2}) |
+| 4a (optional) | the bound in Theorem 4(a) can be attained | B2 Section 8.5(a) | twice |
+| 4b (optional) | Theorem 5 contains the strict inequalities in Theorem 2(b)(i) and (c) | target `AUDIT.md`, table of checks | twice |
 
-None of the blocks has been seen by the hostile audit of the target. A referee should check first: the constants 31/90 and 499/810 and the arcs in the proof of (c); the number 2^{L(w)} of words in a class in the proof of (a).
+The statements are checked; the wording of the blocks has been read only by the writer. A referee should check first: the constants 0.08 and 0.14 in the proof of (c) (exact values at λ = 1/40: 121/1560 and 7999/60840), the 2k arcs, and the number 2^{L(w)} of words in a class.
 
-Numerical evidence (not in the paper): for four random parameter sets and all words with S = 0 of length at most 12, the classes of equal projected maps are exactly the classes of equal |S| (60 digits). Measured exponents for q = 2 at e_0 and R_γe_0 lie slightly below the bound and increase to it.
+Not claimed in (c), in agreement with `AUDIT.md`: any explicit γ, λ > 1/40, other q.
 
 **Lemma 3 of B2 (merging, countable alphabet).** Not used. It needs that the tilted weights of the resonant pairs have sum 1. For Theorem 1 this sum is less than 1 (0.993 in (a), 0.955 in (c) with c = 1/100), and the bound has to be compared with 1. For the Hausdorff measures in Theorem 2(b)(ii) it is 0.823. So the lemma gives only the strict inequalities in Theorem 2(b)(i) and (c), without the bounds, and these are contained in Theorem 5 (Block 4b). The proof of Theorem 5 would not become shorter.
 
-**At the merge:** insert the blocks, replace the last test in `code/constants.py` (the new line is in the header of `additions.tex`; tested), and apply the fixes of the paper audits.
+**At the merge:** insert the blocks, replace the last test in `code/constants.py` (the new line is in the header of `additions.tex`; tested), apply the corrections of the paper audits, and update this file.
 
 ## Corrections from the checks
 

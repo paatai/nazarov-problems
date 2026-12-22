@@ -14,8 +14,9 @@ Written 21 December 2026, Pacific time. Read for this work: the common rules fil
 
 Corrections to the statements: none is needed. The proof gives slightly more:
 
-> **Theorem B⁺.** For N ≥ 1 let V₀^{(N)} be the real polynomial of degree 2N on S² whose mean over the great circle ζ^⊥ is
+> **Theorem B⁺.** For N ≥ 1 let V₀^{(N)} be the even real polynomial (restricted to S², degree ≤ 2N, see Section 3) whose mean over the great circle ζ^⊥ is
 >   K_N(ζ) = (ζ₁²−ζ₂²)(1+ζ₃²+ζ₃⁴+…+ζ₃^{2N−2}).
+> For example V₀^{(1)} = 2(x₂²−x₁²), V₀^{(2)} = (8/3)(x₂⁴−x₁⁴).
 > For every δ ∈ (0,1) there are N, η > 0 and a compact set W ⊂ (−1,1)∖{0} such that for every V ∈ C^∞(S²;ℝ) with ‖V−V₀^{(N)}‖_{C¹} < η and every T₀ < ∞ there is n₀ = n₀(V,T₀) with the following property. For all n ≥ n₀ and **all t ∈ (0,T₀]**
 > (a) every eigenvalue λ of −Δ+tV in the n-th cluster with (λ−n(n+1))/t ∈ W is δ-poor;
 > (b) the n-th cluster contains at least (1−δ/2)(2n+1) such eigenvalues (with multiplicity).
@@ -67,6 +68,8 @@ The proofs of L3–L6 and P apply; besides L1, which is uniform by Step 1, the n
 Let Q_N(ζ) := (ζ₁²−ζ₂²)Σ_{i=0}^{N−1}ζ₃^{2i}, K_N := Q_N|_{S²} and V₀^{(N)} the polynomial from Lemma M1 with K_{V₀^{(N)}} = K_N. On S²∖{±e₃} use the coordinates (φ,ζ₃) ∈ (ℝ/2πℤ)×(−1,1), ζ = (ϱcosφ,ϱsinφ,ζ₃), ϱ² = 1−ζ₃². As ζ₁²−ζ₂² = (1−ζ₃²)cos2φ,
 
 (3.1) K_N = (1−ζ₃^{2N})cos2φ on S²∖{±e₃}, K_N(±e₃) = 0.
+
+(Example N = 2: the mean of x_j⁴ over γ_ζ is (3/8)(1−ζ_j²)², so the mean of (8/3)(x₂⁴−x₁⁴) is (1−ζ₂²)²−(1−ζ₁²)² = (ζ₁²−ζ₂²)(2−ζ₁²−ζ₂²) = (ζ₁²−ζ₂²)(1+ζ₃²) = K₂.)
 
 ## 4. Level curves
 
@@ -137,14 +140,40 @@ Let δ > 0, d₁ < d₂ < d₃ and let ε₀, ε, W, 𝒰, c be as in Section 9 
 2. **What is gained compared with Theorem 1.** For the potentials of file A only energies near the saddle value have level curves of length close to 2π (by the Crofton formula the great circles x^⊥ that meet a convex curve C∪(−C) fill the proportion length(C)/2π of all x). For large N the function K_N is flat near the saddles ±e₃, and the level curves for *all* E outside neighbourhoods of 0, ±1 have length close to 2π. This is why the proportion becomes 1−δ.
 3. **Excluded energies.** For E = 0 the set {K_N = 0} is a pair of great circles that cross at ±e₃, (T) fails. For E → ±1 the curves C_E and the two waves collapse (φ_E → 0) and J₁−J₂ → 0. These energies carry a proportion ≤ δ/4 of the eigenvalues.
 4. **One potential for all δ?** Not claimed and not obtained: S²∖𝒦_{r,κ} contains the belt |x₃| < r, and for a fixed smooth K_V the great circles that pass near ±e₃ see the smoothing of cos2φ. As δ → 0, N → ∞.
-5. **Triviality.** For δ > 0.7 the claim holds for every potential, because limsup D/n² ≤ 4/j₀² ≈ 0.69 by the Faber–Krahn argument of Pleijel. For small δ it is false for some potentials: if V depends on ζ₃ only and K_V, as a function of ζ₃², is strictly monotone, the clusters have a basis of functions of the form f(ζ₃)cos(mφ), f(ζ₃)sin(mφ), and in the limit t → 0 (fixed n) these are the Y_n^{±m} with 2m(n−m+1) nodal domains, which exceeds n²/4 for about 70% of the m. So the theorem is a statement about special open sets.
-6. **t → 0.** For fixed n and t → 0 the eigenfunctions converge to those of Π_nVΠ_n. The uniformity in t ∈ (0,1] says that nothing is lost in this limit. The two identities Π_n(E−V)ψ = 0 and ⟨[V,B]ψ,ψ⟩ = 0 are exact for every t > 0; approximate versions with an error O(h) before the division by t would not be enough.
+5. **The statement is not trivial and not true for all potentials.** For δ > 0.7 the claim holds for every potential, because limsup D/n² ≤ 4/j₀² ≈ 0.69 by the Faber–Krahn argument of Pleijel. For small δ it fails for every V that depends on ζ₃ only: H_t reduces in the sectors e^{±imφ} to singular Sturm–Liouville operators L_m on (−1,1). For n > t‖V‖_∞ and every |m| ≤ n the n-th cluster contains exactly one eigenvalue of L_m, by min–max the one with index n−|m| (counted from 0), so its eigenfunction f has exactly n−|m| zeros. Therefore D(f(ζ₃)cos(mφ)) = 2m(n−m+1) for 1 ≤ m ≤ n, which is > n²/4 for a proportion ≥ 0.70 of the eigenvalues, for every t > 0 and all large n. So Theorem B is a statement about special open sets of potentials.
+6. **t → 0.** The uniformity in t ∈ (0,1] says that nothing is lost for t → 0 at fixed n. In fact the limiting case itself is covered by the same proof: if ψ ∈ 𝓗_n is a real spherical harmonic with Π_nVψ = Eψ, then (−h²Δ−1)ψ = 0, L1(iii) follows from (3.2) of report A, ⟨[V,B]ψ,ψ⟩ = E⟨Bψ,ψ⟩−E⟨Bψ,ψ⟩ = 0 since B and B* map 𝓗_n into itself, and the rest is unchanged. So for V ∈ 𝒰 and large n at least (1−δ)(2n+1) elements of an orthonormal eigenbasis of Π_nVΠ_n in 𝓗_n are spherical harmonics with at most δn² nodal domains. (Not used.) The two identities Π_n(E−V)ψ = 0 and ⟨[V,B]ψ,ψ⟩ = 0 are exact for every t > 0; approximate versions with an error O(h) before the division by t would not be enough.
 7. **C¹ versus C².** Only first derivatives of V−V₀ are used. Higher derivatives of V enter only n₀.
 
 ## 9. Numerical checks (not part of the proof)
 
-(To be completed.)
+Folder `code_blind_B/`; eigenfunctions of Π_nV₀^{(N)}Π_n (the case t → 0, see 8.6).
+
+- `potentials_B.py`: the great-circle mean of the computed V₀^{(N)} equals K_N up to 10⁻¹³ for N = 1, 4, 12, 30.
+- `check_waves_B.py`, geometry: random x with |x₃| ≥ 0.3 and E ∈ (0.1,0.9). x^⊥ meets {K_N = E} in exactly four points in 196 of 210 cases for N = 4, in all 206 for N = 30 and all 222 for N = 100. The difference between |J₁−J₂| and 4(1−E²)|x₁x₂/x₃| has median 10⁻⁹ for N = 30 and maximum 10⁻⁴ for N = 100.
+- `check_waves_B.py`, waves: fit of the eigenfunctions near 50 random points by the two predicted plane waves, a_i² = 2c_*/(πJ_i), c_* = 1/(2T), without a free constant. For N = 8 the ratios a_i²(fitted)/a_i²(predicted) lie (10%–90% quantiles) in 0.97–1.02 for n = 100, 0.99–1.03 for n = 200, 0.98–1.01 for n = 400 (E ≈ 0.15, 0.5, 0.85), while the predicted a₁²/a₂² varies between 0.44 and 2.1.
+- `count_B.py`: D/n² for all eigenfunctions of the cluster with E ≥ 0 (E ↦ −E is a rotation); n = 192: every fourth one.
+
+| n | N | median of D/n² | maximum of D/n² | max D / n |
+|---|---|---|---|---|
+| 48 | 4 | 0.0200 | 0.0334 | 1.6 |
+| 48 | 12 | 0.0215 | 0.0326 | 1.6 |
+| 96 | 4 | 0.0105 | 0.0170 | 1.6 |
+| 96 | 12 | 0.0104 | 0.0170 | 1.6 |
+| 96 | 30 | 0.0106 | 0.0170 | 1.6 |
+| 192 | 12 | 0.0053 | 0.0084 | 1.6 |
+
+(Domains on which |φ| < 10⁻⁸max|φ| are omitted, near-crossings are resolved by the bilinear saddle value.) So here D is of order n for *all* eigenfunctions of the cluster, much less than the theorem claims.
+
+- `check_separable.py`: for N = 1 (separable case) and functions even in all coordinates the nodal set consists of i pairs and j = n/2−i pairs of ovals around two different axes with 8ij crossings, and Euler's formula gives D = 8ij+2 for i, j ≥ 1. This is confirmed for n = 24 (up to D = 290 = 0.50n²).
+
+**Erratum to a numerical remark in report A.** The counts for ε = 0 in Sections 11.2 and 12 of report A (D/n² ≈ 0.30–0.35 near the saddle value) are plain pixel counts. They are too low, because pixel connectivity merges domains at crossings that are diagonal to the grid. By the exact formula D = 8ij+2, i+j = n/2, the maximum of D/n² is about 0.50. The qualitative statement (order n² for ε = 0, largest near the saddle value) is unchanged, and no proof uses these numbers.
 
 ## 10. Literature and disclosures
 
-(To be completed after the proofs.)
+*Literature.* I found no publication that contains or implies Theorem B or its Corollary. Closest results:
+- J. Jung, S. Zelditch, *Boundedness of the number of nodal domains for eigenfunctions of generic Kaluza–Klein 3-folds*, Ann. Inst. Fourier 70, no. 3 (2020), p. 971 ff., Theorem 1.5 and Corollary 1.6: for generic Kaluza–Klein metrics on non-trivial circle bundles of dimension 3, eigenfunctions of a subsequence of density one have exactly two nodal domains. The mechanism (complex-valued sections, connected nodal sets in dimension 3) is different, and the authors stress that in dimension 2 the only known sequences of eigenfunctions with a bounded number of nodal domains are the special ones of Lewy and Stern.
+- G. Rivière, *Local L^p norms of Schrödinger eigenfunctions on S²* (arXiv:2012.08838), and F. Macià, G. Rivière (Comm. Math. Phys. 345 (2016), arXiv:1505.04945; and arXiv:1702.02066) use the mean over great circles for the concentration of eigenfunctions of −Δ+V; they contain no statement about nodal domains (checked).
+- The question about small potentials: F. Nazarov, M. Sodin, Proc. ICM 2010 (arXiv:1003.4237), Section 6.5.
+Verdict: apparently new; the tools are standard.
+
+*Disclosures.* (1) Web searches for report A were made between about 21:57 and 22:27 PT on 21 December, before the paragraph on web searches was added to the rules (22:35 PT); the route of report A had been saved at 21:47 PT, the full text was written afterwards. (2) For the present report two searches were made at 23:05 PT, after Sections 1–8 had been written down (22:52 PT). (3) In none of these searches a result or a text from a copy of this repository appeared. (4) At 22:43 PT, when I looked up the times of my own searches, I listed a temporary folder of saved outputs on this computer that also contains outputs of other work. I saw only file names and dates (one text search over the folder printed file names only) and opened none of the files of other work.

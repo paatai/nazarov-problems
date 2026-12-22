@@ -2,7 +2,8 @@
      Q = cap{u_K <= -c delta} / ((cap K)^c R_*^{1-c})           if delta <= Lambda,
      Q = cap{u_K <= -c delta} / min(1, e^{(1-c) delta} cap K)    if delta >= Lambda,
 over K (unions of discs), delta and c, with the extremal functions u_K (worst case for given K, delta).
-Several starts, random perturbations, greedy acceptance.   usage: climb.py seed starts steps tmax
+Several starts, random perturbations, greedy acceptance.   usage: climb.py seed starts steps tmax [regime]
+regime = small : only delta <= Lambda (Theorem 3(a)); regime = large : only delta >= Lambda (addition A1 of the report)
 """
 import sys
 import time
@@ -10,11 +11,16 @@ import numpy as np
 from envelope_attack import Env, random_K, log_Rstar
 
 
+REGIME = sys.argv[5] if len(sys.argv) > 5 else "all"
+
+
 def Q(comps, delta, c, eps=0.15, full=False):
     e = Env(comps, delta)
     if len(e.all) > 1500:
         return np.inf
     L = -np.log(e.capK)
+    if (REGIME == "small" and delta > L) or (REGIME == "large" and delta < L):
+        return np.inf
     ca = e.cap_level(c * delta, eps=eps)
     if not ca > 0:
         return np.inf
@@ -82,6 +88,8 @@ def main():
                 pass
         cand.sort(key=lambda x: x[0])
         q, comps, d, c = cand[0]
+        if not np.isfinite(q):
+            continue
         s = .6
         fail = 0
         for k in range(steps):

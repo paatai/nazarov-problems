@@ -1,0 +1,83 @@
+--- a/main.tex	2026-12-22 07:00:15.996794873 +0000
++++ b/main.tex	2026-12-22 07:00:16.004794865 +0000
+@@ -35,7 +35,7 @@
+ \keywords{centered maximal function, lower bounds, Lerner's inequality, fixed points, superharmonic functions, convex bodies, log-concave densities, random walks}
+ 
+ \begin{abstract}
+-For a symmetric convex body $K\subset\R^n$ let $M_Kf(x)$ be the supremum of the averages of $f\ge0$ over the sets $x+rK$, $r>0$. We prove that $\|f\|_p\le C\|M_Kf-f\|_p$ for all non-negative $f\in L^p(\R^n)$ if $n\ge3$ and $1<p<n/(n-2)$, where the constant $C$ depends only on $n$ and $p$. Hence $\|M_Kf\|_p\ge A\|f\|_p$ with a constant $A=A(n,p)>1$. This answers a question of Ivanisvili, Jaye and Nazarov. For balls the range of $p$ is optimal: the inequality fails for every $p\ge n/(n-2)$. For $n\le2$ the same proof gives the inequality for all $1<p<\infty$. This is known from work of P\'erez L\'azaro and of Zbarsky, for $n=2$ with a constant that depends on $K$. The proof is elementary: the iterates of $M_K$ are bounded from below by hitting probabilities of random walks with steps uniformly distributed in $sK$, and these are compared with expected numbers of visits. For general $K$ and $n\ge3$ we show that the inequality holds for some $p>n/(n-2)$ if and only if there is a $q>n/(n-2)$ such that $M_K$ has no non-zero fixed point in $L^q(\R^n)$. We also give an example, the product of a ball and an interval in high dimension, for which there is an interval of exponents $p$ such that $M_K$ has no non-zero fixed point in $L^p(\R^n)$ and the inequality fails.
++For a symmetric convex body $K\subset\R^n$ let $M_Kf(x)$ be the supremum of the averages of $f\ge0$ over the sets $x+rK$, $r>0$. We prove that $\|f\|_p\le C\|M_Kf-f\|_p$ for all non-negative $f\in L^p(\R^n)$ if $n\ge3$ and $1<p<n/(n-2)$, where the constant $C$ depends only on $n$ and $p$. Hence $\|M_Kf\|_p\ge A\|f\|_p$ with a constant $A=A(n,p)>1$. This answers a question of Ivanisvili, Jaye and Nazarov. For balls the range of $p$ is optimal: the inequality fails for every $p\ge n/(n-2)$. For $n\le2$ the same proof gives the inequality for all $1<p<\infty$. This is known from work of P\'erez L\'azaro and of Zbarsky, for $n=2$ with a constant that depends on $K$. The proof is elementary: the iterates of $M_K$ are bounded from below by hitting probabilities of random walks with steps uniformly distributed in a multiple of $K$, and these are compared with expected numbers of visits. For general $K$ and $n\ge3$ we show that the inequality holds for some $p>n/(n-2)$ if and only if there is a $q>n/(n-2)$ such that $M_K$ has no non-zero fixed point in $L^q(\R^n)$. We also give an example, the product of a ball and an interval in high dimension, for which there is an interval of exponents $p$ such that $M_K$ has no non-zero fixed point in $L^p(\R^n)$ and the inequality fails.
+ \end{abstract}
+ 
+ \maketitle
+@@ -53,7 +53,7 @@
+ \end{equation}
+ For complex-valued $f$ one defines $M_Kf=M_K|f|$, and \eqref{eq:lerner} for $|f|$ gives the same inequality for $f$.
+ 
+-Lerner \cite{Le} proved an inequality of this kind for the uncentered maximal operator on the real line, with $A=(p/(p-1))^{1/p}$. He asked about higher dimensions, and Ivanisvili, Jaye and Nazarov \cite{IJN13,IJN17} proved the inequality for the uncentered operator of every symmetric convex body in $\R^n$, for all $n\ge1$ and $1<p<\infty$, and for a family of operators between the uncentered and the centered one. For the centered operator they noted that it fails in general \cite[Remark~1]{IJN13}. Let $B$ be the closed Euclidean unit ball, $n\ge3$ and $p>\frac n{n-2}$. Then $f(x)=\min(1,|x|^{2-n})$ belongs to $L^p(\R^n)$ and is superharmonic, so $M_Bf=f$. They asked \cite[``Conclusions and Questions'']{IJN13}:
++Lerner \cite{Le} proved an inequality of this kind for the uncentered maximal operator on the real line, with $A=(p/(p-1))^{1/p}$. He asked about higher dimensions, and Ivanisvili, Jaye and Nazarov \cite{IJN13,IJN17} proved the inequality for the uncentered operator of every symmetric convex body in $\R^n$, for all $n\ge1$ and $1<p<\infty$, and for a family of operators between the uncentered and the centered one. For the centered operator they noted that it fails in general \cite[Remark~1]{IJN13}. Let $B$ be the closed Euclidean unit ball, $n\ge3$ and $p>\frac n{n-2}$. Then $f(x)=\min(1,|x|^{2-n})$ belongs to $L^p(\R^n)$ and is superharmonic, so $M_Bf=f$. They asked \cite[panel ``Conclusions and Questions'']{IJN13}:
+ \begin{quote}
+ Does Lerner's inequality hold for the centered maximal function operator when $n=1$? $n=2$? What about $1<p<\frac n{n-2}$ and $n\ge3$?
+ \end{quote}
+@@ -72,7 +72,7 @@
+ The two inequalities are equivalent: by the triangle inequality, \eqref{eq:lerner} implies \eqref{eq:main} with $C=1/(A-1)$. The next theorem says that for balls the range of $p$ in Theorem~\ref{thm:main} is optimal.
+ 
+ \begin{theorem}\label{thm:sharp}
+-Let $n\ge3$ and $p\ge\frac n{n-2}$, and let $K\subset\R^n$ be an ellipsoid with centre $0$, for example a ball. Then $\|M_Kf-f\|_p/\|f\|_p$ can be made arbitrarily small by the choice of $0\le f\in L^p(\R^n)$, $f\ne0$. So \eqref{eq:main} and \eqref{eq:lerner} fail for $K$ and $p$, for all constants $C<\infty$ and $A>1$.
++Let $n\ge3$ and $p\ge\frac n{n-2}$, and let $K\subset\R^n$ be an ellipsoid with center $0$, for example a ball. Then $\|M_Kf-f\|_p/\|f\|_p$ can be made arbitrarily small by the choice of $0\le f\in L^p(\R^n)$, $f\ne0$. So \eqref{eq:main} and \eqref{eq:lerner} fail for $K$ and $p$, for all constants $C<\infty$ and $A>1$.
+ \end{theorem}
+ 
+ Hence for balls Lerner's inequality holds if and only if $n\le2$ or $p<\frac n{n-2}$. For $p>\frac n{n-2}$ Theorem~\ref{thm:sharp} is the remark of Ivanisvili, Jaye and Nazarov described above. For $p=\frac n{n-2}$ it is \cite[Proposition~3.1]{Four}; Section~\ref{s:sharp} contains a short proof.
+@@ -137,7 +137,7 @@
+ 
+ Operator norms of centered maximal operators, that is, best constants in the opposite inequality, are a different subject; see the recent unrefereed preprints \cite{CHMNW,Ma,Wu}.
+ 
+-As far as we know, the following is new: Theorem~\ref{thm:main} for $n\ge3$, the uniformity in $K$ for $n=2$, Theorem~\ref{thm:sets}, and Propositions~\ref{prop:general}(b), \ref{prop:product} and~\ref{prop:cylinder}.
++As far as we know, the following is new: Theorem~\ref{thm:main} for $n\ge3$ in the whole range $1<p<\frac n{n-2}$, the uniformity in $K$ for $n=2$, Theorem~\ref{thm:sets}, and Propositions~\ref{prop:general}(b), \ref{prop:product} and~\ref{prop:cylinder}.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
+ Let $n\ge3$. By sublinearity it suffices to find $N=N(n,p)$ with $\|M_K^Nf\|_p\ge2\|f\|_p$ for all $f\ge0$ (Lemma~\ref{lem:telescope}). By monotonicity and integration over the level sets of $f$, it suffices to treat indicator functions: Theorem~\ref{thm:sets} gives $\|M_K^Nf\|_p^p\ge c\,\Lambda^{1-p(n-2)/n}\|f\|_p^p$. The exponent of $\Lambda$ is positive if and only if $p<\frac n{n-2}$, and then we take $\Lambda$ large.
+@@ -162,7 +162,7 @@
+ So \eqref{eq:main} and \eqref{eq:lerner} hold for $K$ if and only if they hold for $VK$, with the same constants, and $p_0(VK)=p_0(K)$, $q_0(VK)=q_0(K)$. Since $M_{\lambda K}=M_K$ for $\lambda>0$, the operator $M$ commutes with dilations. It also commutes with translations.
+ 
+ \begin{lemma}\label{lem:prelim}
+-\textup{(a)} Let $Q_i=x_i+r_iK$, $1\le i\le m$. There is a set $I\subset\{1,\dots,m\}$ such that the sets $Q_i$, $i\in I$, are pairwise disjoint and $Q_1\cup\dots\cup Q_m\subset\bigcup_{i\in I}(x_i+3r_iK)$.
++\textup{(a)} Let $Q_i=x_i+r_iK$ with $x_i\in\R^n$ and $r_i>0$, $1\le i\le m$. There is a set $I\subset\{1,\dots,m\}$ such that the sets $Q_i$, $i\in I$, are pairwise disjoint and $Q_1\cup\dots\cup Q_m\subset\bigcup_{i\in I}(x_i+3r_iK)$.
+ 
+ \textup{(b)} $|\{Mf>\lambda\}|\le3^n\lambda^{-1}\|f\|_1$ for $0\le f\in L^1(\R^n)$ and $\lambda>0$.
+ 
+@@ -174,7 +174,7 @@
+ \begin{proof}
+ (a) Go through the sets in the order of decreasing $r_i$, and keep a set if it is disjoint from all sets that were kept before. If $Q_l$ is not kept, then it meets a set $Q_i$ that is kept and has $r_i\ge r_l$. For $y\in Q_l$ we get $\|y-x_i\|_K\le2r_l+r_i\le3r_i$.
+ 
+-(b) Let $F$ be a compact subset of the open set $\{Mf>\lambda\}$. Every $x\in F$ is the centre of a set $Q_x=x+r_xK$ with $\int_{Q_x}f>\lambda|Q_x|$. The interiors of finitely many of these sets cover $F$. By (a) there are disjoint sets $Q_i$ among them with
++(b) Let $F$ be a compact subset of the open set $\{Mf>\lambda\}$. Every $x\in F$ is the center of a set $Q_x=x+r_xK$ with $\int_{Q_x}f>\lambda|Q_x|$. The interiors of finitely many of these sets cover $F$. By (a) there are disjoint sets $Q_i$ among them with
+ \[
+ |F|\le3^n\sum_i|Q_i|\le3^n\lambda^{-1}\sum_i\int_{Q_i}f\le3^n\lambda^{-1}\|f\|_1 .
+ \]
+@@ -199,7 +199,7 @@
+ Then $1\le H<\infty$, and $M^J\one_E\ge S_J/H$ almost everywhere.
+ \end{lemma}
+ 
+-The number $S_J(x)$ is the expected number of visits to $E$ at the times $0,1,\dots,J$ of a random walk that starts at $x$ and has independent steps with density $\psi$. The probability of at least one visit is at least $S_J(x)/H$ by the strong Markov property, and for almost every $x$ it is at most $M^J\one_E(x)$. The following proof does not use probability.
++The number $S_J(x)$ is the expected number of visits to $E$ at the times $0,1,\dots,J$ of a random walk that starts at $x$ and has independent steps with density $\psi(-\,\cdot\,)$; below, $\psi$ is even. For almost every $x$ the probability of at least one visit is at least $S_J(x)/H$, by the strong Markov property, and at most $M^J\one_E(x)$. The following proof does not use probability.
+ 
+ \begin{proof}
+ Since $0\le\psi^{*j}*\one_E\le1$, we have $1\le H\le J+1$. The functions $S_i$ increase with $i$, and $S_{i+1}=\one_E+\psi*S_i$. By Lemma~\ref{lem:prelim}(d), $\one_E\le M^i\one_E\le1$, so $M^i\one_E=1$ almost everywhere on $E$. We show by induction that $S_i\le H\,M^i\one_E$ almost everywhere for $0\le i\le J$. For $i=0$ this is clear. Suppose that it holds for some $i<J$. Almost everywhere on $E$ we have
+@@ -527,7 +527,7 @@
+ \]
+ Let $\chi$ increase to $\one_I$. As $n\to\infty$, $(1-\frac1{4n^2})(1+\frac1{2n})^{-n}\to e^{-1/2}>0.6$, and $\sigma(I)$ tends to $\Pb(1.1<|Z|<1.5)>0.13$ for a standard normal variable $Z$, because $\sqrt n$ times a coordinate of a random point of $\Sph^{n-1}$ converges in distribution to $Z$. Since $0.2\cdot0.6\cdot0.13>0.01$, we get $w(x)\ge1.01\,(|x|/R_*)^{2-n}$ for $|x|=2n$ if $n$ is large. Here $|x|/R_*=\Gamma$. So $v\ge1.01\,\Gamma^{2-n}$ on $\{|x|=\Gamma\}$, and (iv) follows from (ii).
+ 
+-\emph{Conclusion.} Let $n$ be large and $\beta=n-2-\frac{\log1.01}{\log\Gamma}$. By (iv) and (iii), $\mu(\Gamma^k)\ge\Gamma^{-\beta k}$ for $k\ge1$. If $|x|\ge1$, we choose $k\ge1$ with $\Gamma^{k-1}\le|x|<\Gamma^k$ and get $v(x)\ge\mu(\Gamma^k)\ge\Gamma^{-\beta}|x|^{-\beta}$. So $v\notin L^p(\R^n)$ if $\beta p\le n$. By Lemma~\ref{lem:v}(c), $q_0(K)\ge\frac n\beta$. The inequality $\frac n\beta>\frac{n-1}{n-3}$ is equivalent to $(n-1)\beta<n(n-3)=(n-1)(n-2)-2$, that is, to
++\emph{Conclusion.} Let $n$ be large and $\beta=n-2-\frac{\log1.01}{\log\Gamma}$. By (iv) and (iii), $\mu(\Gamma^k)\ge\Gamma^{-\beta k}$ for $k\ge1$. If $|x|\ge1$, we choose $k\ge1$ with $\Gamma^{k-1}\le|x|<\Gamma^k$ and get $v(x)\ge\mu(\Gamma^k)\ge\Gamma^{-\beta k}\ge\Gamma^{-\beta}|x|^{-\beta}$, because $\beta>0$. So $v\notin L^p(\R^n)$ if $\beta p\le n$. By Lemma~\ref{lem:v}(c), $q_0(K)\ge\frac n\beta$. The inequality $\frac n\beta>\frac{n-1}{n-3}$ is equivalent to $(n-1)\beta<n(n-3)=(n-1)(n-2)-2$, that is, to
+ \[
+ (n-1)\,\frac{\log1.01}{\log\Gamma}>2 .
+ \]
+@@ -548,7 +548,7 @@
+ Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and coauthors}, companion paper, 2026 (\path{paper/mini-observations/main.pdf} in the same repository).
+ 
+ \bibitem{IJN13}
+-P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013, formerly at \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}.
++P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, undated poster (PDF dated April 2015), Michigan State University and Kent State University, \url{https://web.archive.org/web/20150811005626/http://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}.
+ 
+ \bibitem{IJN17}
+ P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~8, 2464--2479; arXiv:1602.05895.

@@ -81,3 +81,15 @@ proof changes except the added last sentence of the proof of Proposition 6.5. `c
 Three pdflatex passes in /tmp (the PDF was copied here). The log has no warnings, no undefined references and no overfull or underfull
 boxes. There are no auxiliary files in this directory. The paper has 18 pp. (17 before); the bibliography now starts on p. 18. The PDF
 Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+
+## Version 1.1 (23:12 PT, 21 December 2026): the exponent for Rademacher Fourier series
+
+Reason: the paper compares its problem with the inequality for Rademacher Fourier series and quotes the power 4 of the companion paper; the optimal power there is 2 (sheet N080). Places of `main.tex` that differ from version 1 (revision 1, the final text of 7 December 2026):
+
+1. §1.4 (Related work), after "the companion paper \cite{Iv} lowers it to $4$ by a dimension bound for the exceptional subspace.": added "(Note added in version~1.1: in that setting the optimal power is $2$, and it is attained \cite{N080}; the proof uses this dimension bound.)"
+2. Bibliography: new entry [N080].
+3. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references. 18 pages, metadata unchanged.
+md5: `main.tex` d7d25f36a3fd1330b5278c2a12a3efaf, `main.pdf` 51dde0ad4428ee41ed3d20b603d604c5.

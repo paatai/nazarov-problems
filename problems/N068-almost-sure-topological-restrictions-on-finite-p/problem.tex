@@ -98,6 +98,10 @@ almost surely never occur? Equivalently, is every admissible finite configuratio
 \item \emph{Sphere.} For $N$ uniform points on the sphere, Holden, Peres and Zhai \cite[Theorem~4]{HPZ21} prove that the expected
   number of vertices (local maxima) of the skeleton is between $N/(C\log N)$ and $CN/\log N$; they give no description of
   which skeletons occur (see problem N069).
+\item \emph{Another name.} For a holomorphic section $s$ of a positive line bundle over a compact Riemann surface, the union of the
+  critical points and of the finite gradient lines of $-\log|s|$ is called the \emph{Weinstein skeleton} of the complement of the
+  zeros of $s$ (Tyurin \cite{Tyu23,Tyu25}). The skeleton in problem N069 is of this kind, and $\mathcal S$ is the analogous object in
+  the plane, with $|f(z)|e^{-|z|^2/2}$ in place of $|s|$. These papers do not treat $\mathcal S$.
 \item \emph{Numerical observation} (recorded in the project's openness check; unverified). Loops of $\mathcal{S}$ do occur in a
   numerical example: a saddle point whose two ascending gradient curves end at the same local maximum, around a basin bounded by
   a single saddle (square lattice of zeros with cells of area $\pi$, two adjacent zeros moved apart). The configuration seems
@@ -192,6 +196,7 @@ it removes a candidate restriction without cut edges, but it proves no restricti
 \end{quote}
 
 {\raggedright
+The proofs in this section were generated using Grok Bot using Grok Build.\\
 Audit record: \texttt{targets/skeleton-topology/AUDIT.md} (first pass, and ``Second pass'').\\
 Paper: Curated by Paata Ivanisvili, \emph{On the topology of the skeleton of the gradient flow of the Gaussian entire function potential}
 (\texttt{paper/skeleton-topology/main.pdf}, version~2, 33~pp.; paper final, passed two independent paper audits, both for version~1 and for
@@ -206,6 +211,10 @@ Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{Tyu23} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry: variations}, Izv.\ Math.\ \textbf{87} (2023), no.~3, 595--615;
+DOI 10.4213/im9374e; arXiv:2104.12461.
+\bibitem{Tyu25} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry}, Russian Math.\ Surveys \textbf{80} (2025), no.~2, 299--334;
+DOI 10.4213/rm10219e.
 \bibitem{Iva1} Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential},
 preprint (2026), \texttt{paper/gef-basins/main.pdf}.
 \end{thebibliography}

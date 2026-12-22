@@ -41,8 +41,9 @@ def main():
     best = {p: (0, None) for p in ps}
     cnt = 0
     fails = 0
+    only_small_p = len(sys.argv) > 2 and sys.argv[2] == "small-p"
     # structured graphs
-    for p in ps:
+    for p in ([] if only_small_p else ps):
         for n in (4, 8, 16, 32):
             for G, name in ((path(n), "path"), (lollipop(n, max(2, n // 2)), "lollipop"),
                             (chain_with_clique(n, max(2, n // 2)), "chain-clique")):
@@ -58,13 +59,13 @@ def main():
                         continue
                     if q > best[p][0]:
                         best[p] = (q, (name, n, amp, round(G.D, 2)))
-    print("structured graphs:", cnt, "solves, not converged:", fails)
+    print("structured graphs:", cnt, "solves, not converged:", fails, flush=True)
     for p in ps:
         print("  p=%.2f  largest ratio %.4f at %s" % (p, *best[p]))
     # random graphs, boundary data with many scales
     best = {p: (0, None) for p in ps}
     cnt = fails = 0
-    while time.time() - t0 < budget * 0.6:
+    while time.time() - t0 < budget * 0.6 and not only_small_p:
         n = int(rng.integers(1, 15))
         nb = int(rng.integers(1, 6))
         G = random_graph(rng, n, nb, rng.choice([0, 0.1, 0.5, 1.0]), rng.choice([0, 0.05, 0.3]))
@@ -79,14 +80,15 @@ def main():
             q = (g - h)[:n].max() / (n ** 2 * G.D ** theta(p))
             if q > best[p][0]:
                 best[p] = (q, ("random", n, nb, round(G.D, 2)))
-    print("random graphs:", cnt, "solves, not converged:", fails)
+    print("random graphs:", cnt, "solves, not converged:", fails, flush=True)
     for p in ps:
         print("  p=%.2f  largest ratio %.4f at %s" % (p, *best[p]))
     # 1 < p < 2
+    t0 = time.time()
     qs = [1.3, 1.6, 1.9]
     best = {p: (0, None) for p in qs}
     cnt = fails = 0
-    while time.time() - t0 < budget:
+    while time.time() - t0 < budget * 0.4:
         n = int(rng.integers(1, 13))
         nb = int(rng.integers(1, 6))
         kind = rng.integers(3)
@@ -104,8 +106,8 @@ def main():
             eta = (10 ** rng.uniform(-3, 0) / (n ** p * G.D)) ** (1 / (p - 1))
             if eta < 1e-8:
                 continue
-            h, r1, _ = solve(G, b, p, 0.0, maxit=3000, tol=1e-13)
-            g, r2, _ = solve(G, b, p, eta, f0=h[:n], maxit=3000, tol=1e-4)
+            h, r1, _ = solve(G, b, p, 0.0, maxit=300, tol=1e-13)
+            g, r2, _ = solve(G, b, p, eta, f0=h[:n], maxit=300, tol=1e-4)
             cnt += 1
             if r2 > 1e-2 * eta or r1 > 1e-11:
                 fails += 1

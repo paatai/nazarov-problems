@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit B: Theorem B (almost all eigenfunctions of a cluster have few nodal domains) and the uniformity in t
 
-Audited text: Section 6 of `audit_hostile_A.md` (md5 fc4e23b36c36bb722f30b177d257d1a9): Theorem B, its Corollary, the remark on uniformity as the potential tends to 0, and the sheet text (B) in Section 8. Statement also in `blind_statements_B.md` (md5 6ac71054183de4447f44b33c302fdfa6). Work: Monday 21 December 2026, 22:38–23:05 PT. I wrote `constructor_A.md`, not Theorem B. Not opened: `blind_reconstruction_B.md`. My code: `code_audit_B/` (nothing shared with `code_audit_A/`), output `code_audit_B/results_check.txt`, `results_clusters.txt`.
+Audited text: Section 6 of `audit_hostile_A.md` (md5 fc4e23b36c36bb722f30b177d257d1a9): Theorem B, its Corollary, the remark on uniformity as the potential tends to 0, and the sheet text (B) in Section 8. Statement also in `blind_statements_B.md` (md5 6ac71054183de4447f44b33c302fdfa6). Work: Monday 21 December 2026, 22:40–23:06 PT. I wrote `constructor_A.md`, not Theorem B. Not opened: `blind_reconstruction_B.md`. My code: `code_audit_B/` (nothing shared with `code_audit_A/`), output `code_audit_B/results_check.txt`, `results_clusters.txt`.
 
 ## 0. Verdicts
 
@@ -60,14 +60,25 @@ Together: n₀ depends on V and T only. (The route with the two first-order equa
 
 `check_theorem_B.py`: Section 1 (a), (c), (d), (e) as reported above. `cluster_counts_B.py`: number of nodal domains for the eigenfunctions of Π_nV_pΠ_n (limit t → 0), whole clusters, own Legendre recurrence, own treatment of near-crossings (sign of the bilinear saddle value; exact crossings are not joined), regions with |φ| ≤ 10⁻¹⁰max|φ| not counted:
 
-CLUSTER_TABLE
+| functions | n | number of functions | D/n²: mean | median | 90 % | largest | D/n: mean |
+|---|---|---|---|---|---|---|---|
+| Gaussian spherical harmonics | 60 / 120 | 12 / 6 samples | 0.060 / 0.061 | | | 0.073 / 0.064 | |
+| V_p, p = 2 | 60 | all 121 | 0.040 | 0.041 | 0.059 | 0.066 | 2.4 |
+| V_p, p = 2 | 120 | 81 of 241 | 0.020 | 0.022 | 0.028 | 0.030 | 2.4 |
+| V_p, p = 10 | 60 | all 121 | 0.040 | 0.041 | 0.059 | 0.066 | 2.4 |
+| V_p, p = 10 | 120 | 81 of 241 | 0.020 | 0.021 | 0.030 | 0.033 | 2.4 |
+| V_p, p = 30 | 120 | 81 of 241 | 0.020 | 0.021 | 0.030 | 0.033 | 2.4 |
+| V_p, p = 2 | 240 | 29 of 481 | 0.009 | 0.011 | 0.014 | 0.014 | 2.2 |
+| V_p, p = 10 | 240 | 29 of 481 | 0.010 | 0.010 | 0.015 | 0.016 | 2.4 |
 
-The count for V_p falls with n for all shifts, as Theorem B predicts, while the value for Gaussian harmonics stays at 0.060.
+(40 grid points per wavelength, 36 for n = 240; for p = 2, n = 240 on average 10 % of the sphere lies below the threshold and is not counted, in the other cases at most 1–5 %; the count depends little on the shift: D/n² = 0.016–0.022 in all bins of the shift for n = 120.)
+
+The count for V_p grows like n (about 2.4·n) for all shifts, so D/n² falls, as Theorem B predicts, while the value for Gaussian harmonics stays at 0.060. This is seen already for p = 2, while Theorem B is a statement for large p. (The rows for n = 240 were added at 23:15 PT.)
 
 ## 5. Required fixes (wording only)
 
 - **B1.** "So at most a δ-portion of the eigenfunctions can have the random-wave count aλ" (Section 0, item 2, and the last sentence of the sheet text (B)) is true only for δ < a, because "at most δλ" does not exclude aλ if δ ≥ a (a ≈ 0.06). Write: "for δ < a, every set of indices j along which N(φ_j)/λ_j → a has upper density at most δ".
-- **B2.** Table in Section 4 of `audit_hostile_A.md`: at the time of this audit it is a placeholder (`NUMERICS_TABLE`), and `code_audit_A/results.txt` does not exist. It is not used in the proofs.
+- **B2 (done).** In the version of `audit_hostile_A.md` that I audited the table in Section 4 was a placeholder. The version of 22:58 PT (md5 ec09149c9ae3857e594a64fb66f665b0) contains the table and the condition δ < a of B1; its Section 6 is unchanged.
 - **B3 (recommended).** State Theorem B with a C¹-neighbourhood: 𝒰 enters only through ‖V̄−b_p‖_{C¹} ≤ ‖V−V_p‖_{C¹}. State the uniformity in the theorem itself: n₀ = n₀(V,T) for all t ∈ (0,T].
 - **B4 (recommended).** Existence of V_p by Funk–Hecke in one line; give p = 2 as an example.
 

@@ -29,3 +29,18 @@ No theorem, proof or number changed. The lower bound κ₁ = T₁ ≥ 2/π in (1
 Not changed: the paper still states Problem 1.10 as open (abstract, §1.6, §9). It has been answered since by Theorem 1 of `paper/cube-poincare-duality`, which says so.
 Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references; the eight underfull lines in the file list of §10 are those of version 2. 21 pages, metadata unchanged.
 md5: `main.tex` cf47b0ab7aee2e222db0730f8a9303c8, `main.pdf` 7b46b3aeaecbc64b7099f16166f6e102.
+
+## Version 2.2 (23:08 PT, 21 December 2026): Problem 1.10 has been answered
+
+Reason: Problem 1.10 (is $\sup_np_n<2$?) is answered by Theorem 1 of `paper/cube-poincare-duality` (N205, N207): yes, with $p_0=\frac43$. So the answers to (Q1) and (Q2) are negative. Places of `main.tex` that differ from version 2.1:
+
+1. Abstract.
+   - Old: "Whether $\kappa_p=1$ for $p$ near $2$, uniformly in the dimension, remains open; it would show that $s_{p'}$ is not sharp near $p=2$, not even to first order."
+   - New: "Whether $\kappa_p=1$ for $p$ near $2$, uniformly in the dimension, is left open here. A companion paper has proved since that $\kappa_p=1$ for $\frac43\le p\le2$; so $s_{p'}$ is not sharp near $p=2$, not even to first order (see the note in \S\ref{sec:open-intro})."
+2. §1.6: new paragraph "Note added in version 2.2" at the end (Problem 1.10, (Q1), (Q2), $\kappa_p>s_{p'}$ for every $p\in(1,2)$; open: $1<p<\frac43$).
+3. §9: new paragraph "Note added in version 2.2" at the beginning (the discussion is that of version 2; for Problem 9.1 now $p_G\le\frac43$ and $p_G\le\frac87$).
+4. Bibliography: new entries [CPD26] (the companion paper) and [N205] (problem sheet, item (viii)).
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references; the eight underfull lines in the file list of §10 are those of version 2. 22 pages, metadata unchanged.
+md5: `main.tex` 77307757927cd193647b7a3a2926a38d, `main.pdf` 93c6bb43e6381ff7fc12255327690ece.

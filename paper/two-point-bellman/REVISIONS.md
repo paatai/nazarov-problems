@@ -198,3 +198,16 @@ Other new mathematical text, which does not strengthen a statement but should al
 | `code/exact_checks.py` | a43fc06b4bc3972c5a8a2ab0657b0562 | 54060e0c4b31f883deb32660d7f04fe2 |
 | `code/exact_checks.txt` | 6132b56be47124527c2fb57d3c757e2b | 9a974dae30e9f45d253619c504f6eed9 |
 | `STATUS.md` | ce24c0cab6b0783a10ba81704c0880e7 | ebb0e469d18dfe6c8df54730e9e15e62 |
+
+## Version 1.1 (23:08 PT, 21 December 2026): the L¹ constant, and open question (2)
+
+Reason: the sharp constant in the L¹ Poincaré inequality on the cube is known (sheet N206), and the first part of question (2) in §7.3 is answered for 4/3 ≤ p < 2 by `paper/cube-poincare-duality` (Corollary 1.1 and Section 6.3). Places of `main.tex` that differ from version 1 (the final text of 7 December 2026):
+
+1. §1, paragraph "Related work", after "the constant $\pi/2$ was improved in \cite{ILvHV}, an unrefereed preprint.": added "(Note added in version~1.1: the sharp constant is $\sqrt{\pi/2}$, by two preprints of 2026, Tomar \cite{Tom} and Han and Wang \cite{HW}.)"
+2. §7.3, open question (2), after "Is $\Lambda_{\rm 2pt}(p)=1/c_p$ for $1<p<2$?": added "(Note added in version~1.1: not for $\frac43\le p<2$. For these $p$ one has $c_p=1$ \cite[Corollary~1.1]{CPD}, while $\Lambda_{\rm 2pt}(p)\ge s_p^p>1$ by the case $b=0$ of the two-point inequality, where $s_p$ is the constant of Davis \cite[Section~6.3]{CPD}.)"
+3. Bibliography: new entries [CPD], [HW], [Tom].
+4. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references. 12 pages, metadata unchanged.
+md5: `main.tex` e3edec8517fc2b9d9d8ec3a23c0fdad1, `main.pdf` 2ea857a0425b562c9fc11e0aad7321d9.

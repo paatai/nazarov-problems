@@ -200,6 +200,7 @@
   - arXiv abstract pages: 2609.33890, 2601.19045.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=deciding χ_IID(T_4) needs either a new FIID 3-colouring or an obstruction beyond independence-ratio and correlation bounds;
   suggested angle=look for an entropy/correlation inequality for FIID processes on T_4 (Backhausz–Szegedy–Virág type) that rules out proper 3-colourings.
+- 2026-12-21: **partial result of this project** (sheet N193; hostile audit and blind reconstruction VALID, `targets/fiid-three-colouring/AUDIT.md`): χ_IID(T_4) = 3, χ_IID(T_6) = 4, χ_IID(T_5) ∈ {3, 4}. So F₂ has a measurable 3-colouring (Thornton, arXiv:2402.02575, Problem 4.1; also AIM problem list "Descriptive graph theory", Problem 1.1). Literature status unchanged: PARTIALLY SOLVED. Added from the second literature sweep: lower bound k(1 − 1/k)^{d/2} ≥ 1 for FIID proper k-colourings (Molloy–Reed for random regular graphs, in Shi–Wormald, Combin. Probab. Comput. 16 (2007) 459–494, Theorem 1.3; for three colours and d = 6 in Aronesty, arXiv:2612.08173, 4 Dec 2026). Open: the value for d = 5 and the values for d ≥ 7.
 
 ### P061-Q2: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
 - Statement: If G is a Cayley graph of a finitely generated group Γ with chromatic number χ < ∞, is there a Γ-invariant probability measure on the proper χ-colourings of G?

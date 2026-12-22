@@ -1,0 +1,548 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Factor of i.i.d. colourings of regular trees and the measurable chromatic number of F2},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\chif}{\chi_{\mathrm{FIID}}}
+\newcommand{\chiG}{\chi^{\Gamma}_{\mathrm{FIID}}}
+\newcommand{\none}{\varnothing}
+\newcommand{\tim}{\tau}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\title[Factor of i.i.d.\ colourings of regular trees]{Factor of i.i.d.\ colourings of regular trees\\ and the measurable chromatic number of $F_2$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 05C15, 60C05; Secondary 03E15, 05C80, 28D15, 37A50, 60G10}
+\keywords{Factor of i.i.d.\ process, regular tree, proper colouring, measurable chromatic number, Bernoulli shift, free group, greedy algorithm, random regular graph}
+
+\begin{abstract}
+We label the vertices of the $d$-regular tree $T_d$ by independent uniform random variables and study proper colourings of $T_d$ that are equivariant measurable functions of the labels. We prove that the least number of colours of such a colouring is $3$ for $d=4$ and $4$ for $d=6$. It is $3$ or $4$ for $d=5$, $4$ or $5$ for $7\le d\le9$, and $5$ or $6$ for $10\le d\le12$. The case $d=4$ shows that the Schreier graph of the Bernoulli shift of the free group $F_2$ has a measurable proper $3$-colouring almost everywhere; this answers a question of Thornton. The colourings come from a greedy rule: the vertices are treated in the order of independent uniform times, and a vertex takes its last colour as soon as only one colour is left. We prove that the rule is well defined on the infinite tree if an explicit polynomial in one variable satisfies an inequality on $[0,1]$. The lower bounds are the first moment bound of Molloy and Reed for random regular graphs, transferred to the tree.
+\end{abstract}
+
+\maketitle
+\enlargethispage{4pt}
+
+\section{Introduction}
+
+\subsection{The question}
+Let $d\ge3$, let $T_d$ be the $d$-regular tree and let $V$ be its vertex set. We give the vertices independent labels $\omega_v$, $v\in V$, with the uniform distribution on $[0,1]$. We write $\P$ for probability, $\E$ for expectation and $[k]$ for $\{1,\dots,k\}$. The automorphism group $\Aut(T_d)$ acts on $[0,1]^V$ and on $[k]^V$ by $(\gamma\omega)_v=\omega_{\gamma^{-1}v}$. Let $\Lambda$ be a subgroup of $\Aut(T_d)$ that acts transitively on $V$. A \emph{$\Lambda$-factor of i.i.d.\ proper $k$-colouring} of $T_d$ (for short: a \emph{$\Lambda$-FIID $k$-colouring}) is a measurable map $\ph\colon\Omega_1\to[k]^V$ with the following properties. The set $\Omega_1\subset[0,1]^V$ is measurable and invariant under $\Lambda$, and $\P(\Omega_1)=1$; for all $\omega\in\Omega_1$ and $\gamma\in\Lambda$ we have $\ph(\gamma\omega)=\gamma\ph(\omega)$; and for every $\omega\in\Omega_1$ adjacent vertices have different colours in $\ph(\omega)$. Let $\chif(T_d)$ be the least $k$ for which $T_d$ has an $\Aut(T_d)$-FIID $k$-colouring. Lyons and Nazarov asked for this number \cite[Section~5]{LN}:
+\begin{quote}
+What is the minimum number of colors for a proper coloring that is an IID factor?
+\end{quote}
+They recalled that $T_d$ has an ergodic invariant random proper $2$-colouring, but no mixing one. An FIID process is mixing. So $\chif(T_d)\ge3$.
+
+Let $\Gamma$ be a group that acts simply transitively on $V$ by automorphisms of $T_d$. Then $T_d$ is a Cayley graph of $\Gamma$. These groups are the free products of $a$ groups of order two and $b$ infinite cyclic groups with $a+2b=d$; the free group $F_n$ is an example for $d=2n$. Let $\chiG(T_d)$ be the least $k$ for which $T_d$ has a $\Gamma$-FIID $k$-colouring. Clearly $\chiG(T_d)\le\chif(T_d)$. The number $\chiG(T_d)$ is also the measurable chromatic number of the Schreier graph of the Bernoulli shift $\Gamma\curvearrowright[0,1]^\Gamma$; see Section~\ref{s:free}. In this language Thornton \cite{Th} speaks of ``a long-standing problem: what is the measurable chromatic number of the Bernoulli shift of $F_2$?'' and asks \cite[Problem~4.1]{Th}:
+\begin{quote}
+Does $F_2$ have a measurable $3$-coloring?
+\end{quote}
+For the shift of $F_2$ on $\{0,1\}^{F_2}$ the same question is Problem~1.1 of the list \cite{AIM}, with the remark ``It is either $3$ or $4$''. Kechris and Marks \cite[Problem~6.61]{KM} ask for the measurable chromatic number of the shift of $F_n$ for all $n$.
+
+\subsection{What was known}\label{ss:known}
+\emph{Large degree.} Rahman and Vir\'ag \cite[Theorem~2.1]{RV} proved that an FIID independent set in $T_d$ has density at most $(1+o(1))\frac{\log d}d$. Hence $\chif(T_d)\ge(1-o(1))\frac d{\log d}$; this improves a bound of Lyons and Nazarov \cite[Section~5]{LN} by a factor two. Bernshteyn \cite[Theorem~1.1]{Ber} proved $\chiG(T_d)\le(1+o(1))\frac d{\log d}$, and the same bound for much more general actions. For $\Gamma=F_n$ these bounds give $\chi^{F_n}_{\mathrm{FIID}}(T_{2n})=(2+o(1))\frac n{\log n}$; see \cite[Section~3]{Ber2}.
+
+\emph{Small degree.} Conley, Marks and Tucker-Drob \cite[Corollary~5.4]{CMT} proved that $d$ colours suffice for every $d\ge3$; see also Remark~\ref{r:brooks}. So $\chif(T_3)=3$ and $\chif(T_4)\in\{3,4\}$. Thornton \cite[Theorems~1.1, 1.2 and~2.18]{Th} found $\Aut(T_4)$-FIID $4$-colourings in which the fourth colour has arbitrarily small probability, and $\Aut(T_6)$-FIID $5$-colourings in which the fifth colour has arbitrarily small probability. So $\chif(T_6)\le5$, and there are approximate colourings of $T_4$ with $3$ colours and of $T_6$ with $4$ colours. An approximate colouring need not be close to an exact one: the $2$-regular tree has approximate FIID $2$-colourings, but no exact one.
+
+\emph{Random regular graphs.} Molloy and Reed proved that a random $d$-regular graph is asymptotically almost surely not $k$-colourable if $k(1-1/k)^{d/2}<1$; a proof is given in \cite[Theorem~1.3]{SW2}. Shi and Wormald \cite{SW1,SW2} proved that the chromatic number of a random $d$-regular graph is asymptotically almost surely $3$ for $d=4$, $4$ for $d=6$, $3$ or $4$ for $d=5$, $4$ or $5$ for $7\le d\le9$, and $5$ or $6$ for $d=10$. They used a greedy algorithm with forced colours and differential equations; such an algorithm was used before by Achlioptas and Moore \cite{AM} for random graphs of average degree four. Thornton's proof is based on the same algorithm.
+
+\emph{Lower bounds for factors.} Local rules can be applied to random regular graphs. So bounds like the one of Molloy and Reed carry over to FIID colourings. For three colours and $d=6$ this was done directly on the tree by Aronesty in an unrefereed preprint \cite[Section~1]{Aro}, with an entropy inequality for FIID processes \cite{BGH}; see Remark~\ref{r:entropy}.
+
+\subsection{Results}
+For $0\le x\le1$ and $m\ge0$ let $C_1,\dots,C_m$ be independent random variables. Each of them has the value $\none$ (``no colour'') with probability $x$ and each value $c\in[k]$ with probability $(1-x)/k$. Let $N_m(x)\subset[k]$ be the random set of the colours that occur among $C_1,\dots,C_m$. We put
+\begin{equation}\label{eq:g}
+g_{d,k}(x)=\P\bigl(|N_{d-1}(x)|\le k-2\bigr).
+\end{equation}
+This is a polynomial in $x$; formula \eqref{eq:formula} below is explicit.
+
+\begin{theorem}\label{t:criterion}
+Let $d,k\ge3$ and suppose that
+\begin{equation}\label{eq:H}
+x\,g_{d,k}'(x)<g_{d,k}(x)\qquad\text{for all }0<x\le1 .
+\end{equation}
+Then $T_d$ has an $\Aut(T_d)$-FIID $k$-colouring.
+\end{theorem}
+
+Condition \eqref{eq:H} says that the function $x/g_{d,k}(x)$ has a positive derivative on $(0,1]$. For $d=4$ and $k=3$ we have $9g_{4,3}(x)=1+6x+12x^2-10x^3$, and \eqref{eq:H} says that $1-12x^2+20x^3>0$ for $0<x\le1$. The minimum of this polynomial on $[0,1]$ is $\frac9{25}$.
+
+\begin{theorem}\label{t:small}
+The least number of colours satisfies
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$d$&$3$&$4$&$5$&$6$&$7,8,9$&$10,11,12$\\
+\midrule
+$\chif(T_d)$&$3$&$3$&$3$ or $4$&$4$&$4$ or $5$&$5$ or $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same is true for $\chiG(T_d)$, for every group $\Gamma$ that acts simply transitively on the vertices of $T_d$.
+\end{theorem}
+
+For $4\le d\le10$ these are the values and the ranges that Shi and Wormald found for random $d$-regular graphs.
+
+\begin{corollary}\label{c:free}
+Let $n\ge2$ and let $(K,\kappa)$ be a standard probability space such that $\kappa$ is not concentrated in one point. The Schreier graph of the Bernoulli shift $F_n\curvearrowright(K,\kappa)^{F_n}$ with respect to the free generators has measurable chromatic number $3$ for $n=2$ and $4$ for $n=3$. This number is $4$ or $5$ for $n=4$, and $5$ or $6$ for $n=5$ and $n=6$. The same statements hold for the approximate measurable chromatic number.
+\end{corollary}
+
+The definitions are recalled in Section~\ref{s:free}. In particular the answer to Thornton's question is yes, and the number in Problem~1.1 of \cite{AIM} is $3$. For the approximate number the value for $n=2$ and the upper bound for $n=3$ are due to Thornton \cite[Theorem~2.18]{Th}. The definition of the measurable chromatic number ignores null sets, and this is essential. By a theorem of Marks \cite{Mar} a Borel colouring of the Schreier graph on the whole free part of the shift of $F_n$ on $\mathbb N^{F_n}$ needs $2n+1$ colours.
+
+\begin{theorem}\label{t:lower}
+Let $\Gamma$ act simply transitively on $V$ by automorphisms of $T_d$, $d\ge3$. Suppose that for every $\delta>0$ there is a measurable map $\ph_\delta\colon[0,1]^V\to[k]^V$ such that $\ph_\delta(\gamma\omega)=\gamma\ph_\delta(\omega)$ for all $\gamma\in\Gamma$ and almost every $\omega$, and $\P(\ph_\delta(\omega)_u=\ph_\delta(\omega)_v)<\delta$ for every edge $uv$. Then
+\begin{equation}\label{eq:lower}
+k\Bigl(1-\frac1k\Bigr)^{d/2}\ge1 .
+\end{equation}
+In particular $\chiG(T_d)\ge3$ for $d\ge3$, $\chiG(T_d)\ge4$ for $d\ge6$, $\chiG(T_d)\ge5$ for $d\ge10$, and $\chiG(T_d)\ge6$ for $d\ge15$.
+\end{theorem}
+
+As far as we know, the exact colourings in Theorem~\ref{t:small} are new for all $d\ge4$. Theorem~\ref{t:lower} is known in substance, as explained in Section~\ref{ss:known}; we give a complete proof, because we need it for all groups $\Gamma$. Theorem~\ref{t:criterion} also gives the asymptotically optimal number of colours for large $d$, with the full symmetry group $\Aut(T_d)$; see Proposition~\ref{p:large}.
+
+\subsection{The rule}\label{ss:rule}
+The colourings in Theorem~\ref{t:criterion} come from the following rule. Give every vertex $v$ an independent uniform time $U_v\in[0,1]$ and an independent, uniformly random order of the $k$ colours. Treat the vertices in the order of their times. If $v$ has no colour yet when its time comes, give $v$ the first colour in its order that does not occur at its neighbours. Then, as long as there is an uncoloured vertex whose neighbours show $k-1$ different colours, give this vertex the remaining colour; we call this a \emph{forced} colouring. In a tree a chain of forced colourings reaches each vertex through one neighbour only. So the neighbours of an uncoloured vertex never show all $k$ colours, and no conflict arises. In \cite{Th} many vertices are treated at the same time, in many small steps. Then two chains can meet, and a small set of errors remains.
+
+An infinite tree has no first vertex, so one has to show that the rule makes sense. Without forced colourings this is easy: the colour of $v$ depends only on those vertices that can be reached from $v$ by a path along which the times decrease, and almost surely there are only finitely many of them. (See \cite[Section~3]{GG} for this argument in the case of greedy independent sets.) A chain of forced colourings, however, colours many vertices at the same time. Let $x(t)$ be the probability that a vertex is uncoloured at time $t$, seen from a neighbour that has no colour. The other $d-1$ neighbours of this vertex behave independently, and their colours are uniform by symmetry. This gives the closed equation
+\begin{equation}\label{eq:closed}
+x(t)=(1-t)\,g_{d,k}(x(t)).
+\end{equation}
+Suppose that a vertex $v$ is forced at time $t$ by the colour of one neighbour. Then the mean number of the other neighbours of $v$ that are forced by the colour of $v$ is $(1-t)g_{d,k}'(x(t))$; see \eqref{eq:dg}. By \eqref{eq:closed} this is $xg_{d,k}'(x)/g_{d,k}(x)$ with $x=x(t)$. So \eqref{eq:H} says that the chains of forced colourings are subcritical at all times. We show that in this case the outcome of the rule at a vertex, computed in a ball around it, does not change any more when the radius is large. The limit is an exact proper colouring, because every vertex $v$ is coloured at the latest at its own time $U_v<1$. The proof is in Section~\ref{s:criterion}. It uses messages between neighbours and does not use the rule on finite trees. In Section~\ref{s:check} we check condition \eqref{eq:H}, in Section~\ref{s:lower} we prove Theorem~\ref{t:lower}, and in Section~\ref{s:free} we derive Theorem~\ref{t:small} and Corollary~\ref{c:free}.
+
+\subsection{Open questions}
+(1) Is $\chif(T_5)$ equal to $3$ or to $4$? For $(d,k)=(5,3)$ the inequality \eqref{eq:lower} holds. But \eqref{eq:H} does not hold, and the rule of Section~\ref{ss:rule} has no limit in the sense described above (Remark~\ref{r:sharp}). (2) Which of the two values is right for $7\le d\le12$? One can let the order of the vertices depend on the number of the available colours, as in \cite{SW1,SW2,Th}. This leads to systems of differential equations in place of the single equation \eqref{eq:closed}; we do not pursue this here. (3) The colourings of Theorem~\ref{t:criterion} are not finitary if $d\ge k$ (Remark~\ref{r:finitary}): the colour of a vertex is not determined by the labels in any finite ball. We do not know whether $T_4$ has a finitary $\Aut(T_4)$-FIID $3$-colouring. (4) Does every free probability measure preserving action of $F_2$ have a measurable proper $3$-colouring almost everywhere? By \cite{CMT} four colours suffice.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\section{Proof of the criterion}\label{s:criterion}
+
+In this section $d,k\ge3$ are fixed, and $g=g_{d,k}$.
+
+\subsection{Notation}
+We write $u\sim v$ if the vertices $u$ and $v$ are adjacent, and $(u,v)$ for the directed edge from $u$ to $v$. For $u\sim v$ let $V(u,v)$ be the set of all vertices $w$ such that the path from $u$ to $w$ passes through $v$. Then
+\begin{equation}\label{eq:branch}
+V(u,v)=\{v\}\cup\bigcup_{w\sim v,\,w\ne u}V(v,w),
+\end{equation}
+and this union is disjoint. The sets $V(u,v)$ and $V(v,u)$ are disjoint.
+
+\subsection{The polynomial \texorpdfstring{$g$}{g}}
+\begin{lemma}\label{l:g}
+The function $g$ is nondecreasing on $[0,1]$, $g(0)>0$, $g(1)=1$, and
+\begin{equation}\label{eq:dg}
+g'(x)=(d-1)\cdot\frac2k\cdot\P\bigl(|N_{d-2}(x)|=k-2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Clearly $g(1)=1$. If all $C_i$ are equal to the same colour, then $|N_{d-1}|=1\le k-2$; so $g(0)>0$. Let $G(x_1,\dots,x_{d-1})$ be the probability of $|N_{d-1}|\le k-2$ if $C_i$ has the value $\none$ with probability $x_i$ and is uniformly distributed on $[k]$ otherwise. This function is affine in each variable. Its derivative with respect to $x_i$ is the probability of $|N_{d-1}|\le k-2$ given $C_i=\none$ minus the probability of $|N_{d-1}|\le k-2$ given $C_i\ne\none$. So it is the probability that the other variables show exactly $k-2$ colours and that a uniformly distributed colour is not one of them. This is $\frac2k$ times the probability that the other variables show exactly $k-2$ colours. We put $x_1=\dots=x_{d-1}=x$ and add the $d-1$ derivatives.
+\end{proof}
+
+\subsection{A local rule}\label{ss:local}
+A \emph{signal} is a pair $(t,c)\in(0,1)\times[k]$; we call $t$ its time and $c$ its colour. Let $E$ be a finite set of signals with pairwise different times. For $t\in(0,1)$ let $N_E(t)$ be the set of the colours of the signals in $E$ with times at most $t$, and let $t_E$ be the smallest $t$ with $|N_E(t)|\ge k-1$; if there is no such $t$, then $t_E=\infty$. The set $N_E(t)$ grows by at most one element at each time. So $|N_E(t)|\le k-2$ for $t<t_E$, and $|N_E(t_E)|=k-1$ if $t_E<\infty$.
+
+Let $S_k$ be the set of all permutations $\pi=(\pi(1),\dots,\pi(k))$ of $[k]$. Let $\pi\in S_k$, and let $U\in(0,1)$ be different from all times in $E$. We define a signal $\Psi(U,\pi;E)=(\tau,\kappa)$ by $\tau=\min(U,t_E)$ and
+\begin{itemize}
+\item[(i)] if $U<t_E$, then $\kappa$ is the first colour in the list $\pi(1),\dots,\pi(k)$ that is not in $N_E(U)$;
+\item[(ii)] if $t_E<U$, then $\kappa$ is the only colour that is not in $N_E(t_E)$.
+\end{itemize}
+Here one may think of a vertex with the time $U$ and the order $\pi$ whose neighbours are coloured as the signals in $E$ say. The following properties hold.
+\begin{itemize}
+\item[(R1)] $\kappa\notin N_E(\tau)$, and $\tau\le U$.
+\item[(R2)] Let $t\in(0,1)$, and let $E$ and $E'$ contain the same signals with times at most $t$. If one of the signals $\Psi(U,\pi;E)$ and $\Psi(U,\pi;E')$ has a time at most $t$, then the two signals are equal.
+\item[(R3)] For $\rho\in S_k$ let $\rho E=\{(s,\rho(c)):(s,c)\in E\}$ and $\rho\pi=(\rho(\pi(1)),\dots,\rho(\pi(k)))$. If $\Psi(U,\pi;E)=(\tau,\kappa)$, then $\Psi(U,\rho\pi;\rho E)=(\tau,\rho(\kappa))$.
+\end{itemize}
+(R1) and (R3) are clear. For (R2) let $\min(U,t_E)\le t$. The sets $N_E(s)$ and $N_{E'}(s)$ are equal for $s\le t$. If $t_E<U$, then $t_{E'}=t_E$, and we are in case (ii) for both sets, with the same colour. If $U<t_E$, then $|N_{E'}(U)|\le k-2$. So $U<t_{E'}$, and we are in case (i) for both sets, with the same colour.
+
+\subsection{Messages}\label{ss:messages}
+The space $[0,1]$ with Lebesgue measure is isomorphic, up to null sets, to $[0,1]\times S_k$ with the product of Lebesgue measure and the uniform measure on $S_k$. So we write $\omega_v=(U_v,\pi_v)$, where all these variables are independent, $U_v$ is uniform on $[0,1]$ and $\pi_v$ is uniform on $S_k$. Let $\Omega_0$ be the set of all $\omega$ such that the numbers $U_v$ lie in $(0,1)$ and are pairwise different. Then $\P(\Omega_0)=1$, and we work on $\Omega_0$.
+
+For every directed edge $(u,v)$ we define messages $Z_n(u,v)$, $n\ge0$. A message is a signal or $\none$. We put $Z_0(u,v)=\none$ and
+\begin{equation}\label{eq:Zn}
+Z_n(u,v)=\Psi\bigl(U_v,\pi_v;\{Z_{n-1}(v,w):w\sim v,\ w\ne u\}\bigr)\qquad(n\ge1),
+\end{equation}
+where messages $\none$ are omitted from the set. For $n\ge1$ the message $Z_n(u,v)$ is the time and the colour that $v$ gets in the rule of Section~\ref{ss:rule}, if $u$ and the vertices in $V(u,v)$ at distance at least $n$ from $v$ are never coloured. We do not use this interpretation. By induction on $n$ we have the following two facts.
+\begin{itemize}
+\item[(M1)] For $n\ge1$ the message $Z_n(u,v)$ is a signal, its time is at most $U_v$, and its time is one of the numbers $U_w$, $w\in V(u,v)$.
+\item[(M2)] $Z_n(u,v)$ is a function of the labels of the vertices of $V(u,v)$ at distance less than $n$ from $v$.
+\end{itemize}
+Indeed, by \eqref{eq:branch} and (M1) for $n-1$, the signals in \eqref{eq:Zn} have pairwise different times, and these times are different from $U_v$. So $\Psi$ can be applied. By \eqref{eq:branch} and (M2) the messages $Z_{n-1}(v,w)$, $w\sim v$, $w\ne u$, are independent of each other and of $\omega_v$.
+
+\subsection{The law of the messages}
+We write $\tim(Z)$ for the time of a signal $Z$ and put $\tim(\none)=\infty$. The recursion \eqref{eq:Zn} is the same for all directed edges. So the law of the pair $(Z_n(u,v),Z_{n+1}(u,v))$ does not depend on $(u,v)$. For $0\le t<1$ let
+\[
+x_n(t)=\P\bigl(\tim(Z_n(u,v))>t\bigr).
+\]
+The law of the labels does not change if we replace $\pi_v$ by $\rho\pi_v$ for all $v$, with a fixed $\rho\in S_k$. By (R3) and induction this keeps the time of $Z_n(u,v)$ and applies $\rho$ to its colour. Hence for $n\ge1$
+\begin{equation}\label{eq:uniform}
+\text{the colour of $Z_n(u,v)$ is uniformly distributed on $[k]$ and independent of its time.}
+\end{equation}
+By the definition of $\Psi$ the time of $Z_n(u,v)$ is larger than $t$ if and only if $U_v>t$ and the $d-1$ messages in \eqref{eq:Zn} with times at most $t$ show at most $k-2$ colours. Each of these messages has a time at most $t$ with probability $1-x_{n-1}(t)$, and then its colour is uniform. So
+\begin{equation}\label{eq:xn}
+x_0(t)=1,\qquad x_n(t)=(1-t)\,g(x_{n-1}(t))\quad(n\ge1).
+\end{equation}
+
+\begin{lemma}\label{l:law}
+Suppose that \eqref{eq:H} holds, and let $0<T<1$.
+\begin{itemize}
+\item[(a)] For every $t\in[0,T]$ the equation $x=(1-t)g(x)$ has exactly one solution $x(t)$ in $[0,1]$. It is positive, and $x_n\to x$ uniformly on $[0,T]$.
+\item[(b)] There are $M<1$ and $n_0$ such that $(1-t)g'(x_n(t))\le M$ for all $t\in[0,T]$ and $n\ge n_0$.
+\item[(c)] There is $L\ge1$ such that $|x_n(t)-x_n(s)|\le L|t-s|$ for all $n\ge0$ and $s,t\in[0,T]$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{l:g}, $g>0$ on $[0,1]$. The function $R(x)=x/g(x)$ has the derivative $(g-xg')/g^2$, which is positive on $(0,1]$ by \eqref{eq:H}, and $R(0)=0$, $R(1)=1$. So $R$ is an increasing homeomorphism of $[0,1]$. The unique solution is $x(t)=R^{-1}(1-t)$. It is continuous in $t$, and positive for $t<1$. Since $g$ is nondecreasing and $x_1\le1=x_0$, induction in \eqref{eq:xn} gives $x_n\le x_{n-1}$ for all $n\ge1$. Since $x_0\ge x(t)$, induction also gives $x_n(t)\ge x(t)$. So $x_n(t)$ decreases to a solution of the equation, that is, to $x(t)$. The functions $x_n$ and $x$ are continuous on $[0,T]$. By Dini's theorem the convergence is uniform.
+
+(b) By (a) the functions $(1-t)g'(x_n(t))$ converge uniformly on $[0,T]$ to $(1-t)g'(x(t))=x(t)g'(x(t))/g(x(t))$. By \eqref{eq:H} this limit is smaller than $1$ at every $t\in[0,T]$. It is continuous, so its maximum on $[0,T]$ is smaller than $1$.
+
+(c) By \eqref{eq:xn}, $x_n$ is a polynomial in $t$. Let $\lambda_n$ be the maximum of $|x_n'|$ on $[0,T]$. We have $x_n'=-g(x_{n-1})+(1-t)g'(x_{n-1})x_{n-1}'$. So $\lambda_n\le1+M\lambda_{n-1}$ for $n>n_0$, and the sequence $\lambda_n$ is bounded.
+\end{proof}
+
+\subsection{Convergence of the messages}
+For $0\le t<1$ and $n\ge0$ let
+\begin{equation}\label{eq:rho}
+\rho_n(t)=\E\bigl[\one\{\tim(Z)\le t,\,Z\ne Z'\}+\one\{\tim(Z')\le t,\,Z\ne Z'\}\bigr],\qquad Z=Z_n(u,v),\ Z'=Z_{n+1}(u,v).
+\end{equation}
+This does not depend on $(u,v)$. It is nondecreasing in $t$, and $\rho_n(0)=0$.
+
+\begin{lemma}\label{l:conv}
+Suppose that \eqref{eq:H} holds. Then $\sum_n\rho_n(T)<\infty$ for every $T<1$.
+\end{lemma}
+
+\begin{proof}
+Let $0<T<1$, and let $M$, $n_0$ and $L$ be as in Lemma~\ref{l:law}.
+
+\emph{Step 1: a recursive inequality.} Let $M_n$ be the maximum of $(1-s)g'(x_j(s))$ over $s\in[0,T]$ and $j\in\{n-1,n\}$, and let $K_1=2(d-1)(1+(d-2)L)$ and $K_2=(d-1)(d-2)$. We claim that for $n\ge1$ and $t\in[0,T]$
+\begin{equation}\label{eq:rec}
+\rho_n(t)\le M_n\,\rho_{n-1}(t)+K_1\int_0^t\rho_{n-1}(s)\,ds+K_2\,\rho_{n-1}(t)^2 .
+\end{equation}
+Here the first term comes from the differences that are passed on at once by a forced colouring. The second term comes from those that have an effect at a later time.
+Fix $(u,v)$, and let $w_1,\dots,w_{d-1}$ be the neighbours of $v$ other than $u$. Put
+\[
+A_i=Z_{n-1}(v,w_i),\quad B_i=Z_n(v,w_i),\quad A=\Psi(U_v,\pi_v;\{A_1,\dots,A_{d-1}\}),\quad B=\Psi(U_v,\pi_v;\{B_1,\dots,B_{d-1}\}).
+\]
+So $A=Z_n(u,v)$ and $B=Z_{n+1}(u,v)$. The pairs $(A_i,B_i)$ are independent of each other and of $(U_v,\pi_v)$, and each has the law of the pair in \eqref{eq:rho} with $n-1$ in place of $n$. Let $X$ be the sum of the two indicators in \eqref{eq:rho} for $Z=A$, $Z'=B$. Then $\rho_n(t)=\E X$ and $0\le X\le2$. Let $D_i=\min(\tim(A_i),\tim(B_i))$ if $A_i\ne B_i$, and $D_i=\infty$ if $A_i=B_i$. Then $\P(D_i\le t)\le\rho_{n-1}(t)$.
+
+\emph{Case 0: $D_i>t$ for all $i$.} The sets $\{A_i\}$ and $\{B_i\}$ contain the same signals with times at most $t$. By (R2) either both $A$ and $B$ have times larger than $t$, or $A=B$. So $X=0$.
+
+\emph{Case 1: $D_i\le t$ for exactly one $i$.} Put $s=D_i$. For $j\ne i$ the messages $A_j$ and $B_j$ are equal, or both have times larger than $t$. For $r\le t$ let $N(r)$ be the set of the colours of those messages $A_j$, $j\ne i$, whose times are at most $r$. Let $Q_i$ be the event that $U_v\in(s,t]$ or $\tim(A_j)\in(s,t]$ for some $j\ne i$. The variables $U_v$ and $A_j$, $j\ne i$, are independent of the pair $(A_i,B_i)$. So by Lemma~\ref{l:law}(c) the conditional probability of $Q_i$ given this pair is at most $(1+(d-2)L)(t-s)$ if $s=D_i\le t$. Therefore the contribution of $\{D_i\le t\}\cap Q_i$ to $\E X$ is at most
+\[
+2(1+(d-2)L)\,\E\bigl[(t-D_i)^+\bigr]=2(1+(d-2)L)\int_0^t\P(D_i\le r)\,dr\le2(1+(d-2)L)\int_0^t\rho_{n-1}(r)\,dr .
+\]
+The sum over $i$ is the second term in \eqref{eq:rec}.
+
+Suppose now that $Q_i$ does not occur. By (M1) the number $s$ is the time $U_w$ of a vertex $w\in V(v,w_i)$. So $s\ne U_v$, and no message $A_j$, $j\ne i$, has the time $s$. Hence $N$ is constant on $[s,t]$, and $U_v<s$ or $U_v>t$.
+
+If $U_v<s$ or $|N(s)|\ge k-1$, then $\tim(A)<s$ and $\tim(B)<s$; in the second case $|N(r)|\ge k-1$ already for some $r<s$. The sets $\{A_j\}$ and $\{B_j\}$ contain the same signals with times less than $s$. So $A=B$ by (R2), and $X=0$.
+
+If $U_v>t$ and $|N(s)|\le k-2$, then $\tim(A)\le t$ if and only if $\tim(A_i)\le t$, $|N(s)|=k-2$ and the colour of $A_i$ is not in $N(s)$. The same is true for $B$ and $B_i$. So $X\le\one_{F_i}+\one_{F_i'}$, where $F_i$ is the following event: $A_i\ne B_i$; $r:=\tim(A_i)\le t$; $U_v>r$; the messages $A_j$, $j\ne i$, with times at most $r$ show exactly $k-2$ colours; and the colour of $A_i$ is not one of them. The event $F_i'$ is defined in the same way, with $A$ and $B$ interchanged.
+
+We estimate $\P(F_i)$. We condition on $(A_i,B_i)$ and suppose that $A_i\ne B_i$ and $r=\tim(A_i)\le t$. By \eqref{eq:uniform} the set of the colours of the messages $A_j$, $j\ne i$, with times at most $r$ has the law of $N_{d-2}(x_{n-1}(r))$. It is independent of $U_v$ and of $(A_i,B_i)$, and its law is invariant under permutations of the colours. So the conditional probability of the last three conditions in $F_i$ is, by \eqref{eq:dg},
+\[
+(1-r)\cdot\P\bigl(|N_{d-2}(x_{n-1}(r))|=k-2\bigr)\cdot\frac2k=\frac{(1-r)\,g'(x_{n-1}(r))}{d-1}\le\frac{M_n}{d-1}.
+\]
+Hence $\P(F_i)\le\frac{M_n}{d-1}\P(\tim(A_i)\le t,A_i\ne B_i)$. In the same way $\P(F_i')\le\frac{M_n}{d-1}\P(\tim(B_i)\le t,A_i\ne B_i)$, now with $x_n$ in place of $x_{n-1}$. The sum of these two bounds is $\frac{M_n}{d-1}\rho_{n-1}(t)$. The sum over $i$ is the first term in \eqref{eq:rec}.
+
+\emph{Case 2: $D_i\le t$ for at least two $i$.} The probability of this is at most $\binom{d-1}2\rho_{n-1}(t)^2$, and $X\le2$. This gives the third term in \eqref{eq:rec}, and \eqref{eq:rec} is proved.
+
+\emph{Step 2: conclusion.} Put $q=\frac{1+M}2$, $\lambda=\frac{4K_1}{1-M}$ and $\eta=\frac{1-M}{4K_2}$. We claim: if $t\in[0,T]$ and $\rho_n(t)\le\eta$ for all large $n$, then $\rho_n(t)\to0$ exponentially fast. Let $\|\rho_n\|=\sup_{0\le s\le t}e^{-\lambda s}\rho_n(s)$. For all large $n$ we have $M_n\le M$, and $\rho_{n-1}(s)\le\rho_{n-1}(t)\le\eta$ for $s\le t$. So \eqref{eq:rec} gives, for $0\le s\le t$,
+\[
+e^{-\lambda s}\rho_n(s)\le M\|\rho_{n-1}\|+K_1\int_0^se^{-\lambda(s-r)}dr\,\|\rho_{n-1}\|+K_2\eta\|\rho_{n-1}\|\le\Bigl(M+\frac{K_1}\lambda+K_2\eta\Bigr)\|\rho_{n-1}\|=q\,\|\rho_{n-1}\| .
+\]
+Hence $\|\rho_n\|\le q\|\rho_{n-1}\|$ for all large $n$, and the claim follows.
+
+Let $h=\eta/(4L)$. Suppose that $\rho_n(t)\to0$ for some $t\in[0,T]$, and let $t'=\min(t+h,T)$. By Lemma~\ref{l:law}(c)
+\[
+\rho_n(t')\le\rho_n(t)+\bigl(x_n(t)-x_n(t')\bigr)+\bigl(x_{n+1}(t)-x_{n+1}(t')\bigr)\le\rho_n(t)+2Lh=\rho_n(t)+\frac\eta2\le\eta
+\]
+for all large $n$. So $\rho_n(t')\to0$ exponentially fast. We start with $t=0$, where $\rho_n(0)=0$, and reach $T$ after finitely many steps.
+\end{proof}
+
+\begin{corollary}\label{c:stable}
+Suppose that \eqref{eq:H} holds. Almost surely, for every directed edge $(u,v)$ the sequence $Z_n(u,v)$ is constant for all large $n$.
+\end{corollary}
+
+\begin{proof}
+Let $T_j=1-\frac1j$, $j\ge2$. By Lemma~\ref{l:conv} and the Borel--Cantelli lemma, almost surely for all $(u,v)$ and all $j$ there are only finitely many $n$ with $\tim(Z_n(u,v))\le T_j$ and $Z_n(u,v)\ne Z_{n+1}(u,v)$. By (M1) we have $\tim(Z_n(u,v))\le U_v<1$ for all $n\ge1$. We choose $j$ with $T_j\ge U_v$.
+\end{proof}
+
+\subsection{The colouring}
+\begin{proof}[Proof of Theorem~\ref{t:criterion}]
+Let $\Omega_1\subset\Omega_0$ be the set of all $\omega$ such that every sequence $Z_n(u,v)$ is constant for all large $n$. It is measurable, and $\P(\Omega_1)=1$ by Corollary~\ref{c:stable}. For $\omega\in\Omega_1$ let $Z(u,v)$ be the final value of the sequence $Z_n(u,v)$. We take $n$ large in \eqref{eq:Zn} and obtain
+\begin{equation}\label{eq:Z}
+Z(u,v)=\Psi\bigl(U_v,\pi_v;\{Z(v,w):w\sim v,\ w\ne u\}\bigr).
+\end{equation}
+By (M1), $Z(u,v)$ is a signal, and its time is one of the numbers $U_w$, $w\in V(u,v)$. So the times of the signals $Z(v,w)$, $w\sim v$, are pairwise different and different from $U_v$, and we can define $\tau_v$ and $\ph(\omega)_v$ by
+\begin{equation}\label{eq:phi}
+(\tau_v,\ph(\omega)_v)=\Psi\bigl(U_v,\pi_v;\{Z(v,w):w\sim v\}\bigr).
+\end{equation}
+
+\emph{The colouring $\ph(\omega)$ is proper.} Let $u\sim v$, $Z(u,v)=(a,\alpha)$ and $Z(v,u)=(b,\beta)$. The number $a$ is one of the $U_w$ with $w\in V(u,v)$, and $b$ is one of the $U_w$ with $w\in V(v,u)$. These sets are disjoint, so $a\ne b$. By symmetry we may suppose that $a<b$.
+
+The sets of signals in \eqref{eq:Z} and \eqref{eq:phi} differ only by the signal $Z(v,u)$, whose time is $b>a$. By \eqref{eq:Z} the signal $\Psi(U_v,\pi_v;\{Z(v,w):w\sim v,w\ne u\})=(a,\alpha)$ has the time $a$. So (R2) with $t=a$ shows that the signal in \eqref{eq:phi} is also $(a,\alpha)$. Hence $\ph(\omega)_v=\alpha$.
+
+Now let $E=\{Z(u,w):w\sim u,\ w\ne v\}$. By \eqref{eq:Z} the signal $\Psi(U_u,\pi_u;E)=Z(v,u)$ has the time $b>a$. The set of signals in \eqref{eq:phi} for the vertex $u$ is $E\cup\{(a,\alpha)\}$. For every $t<a$ it contains the same signals with times at most $t$ as $E$. By (R2) its signal $(\tau_u,\ph(\omega)_u)$ does not have a time at most $t$, for every $t<a$. So $\tau_u\ge a$. Therefore $\alpha$ is among the colours of the signals in $E\cup\{(a,\alpha)\}$ with times at most $\tau_u$, and $\ph(\omega)_u\ne\alpha$ by (R1).
+
+\emph{Equivariance.} Let $\gamma\in\Aut(T_d)$. The signal $\Psi(U,\pi;E)$ depends only on $U$, $\pi$ and the set $E$. So \eqref{eq:Zn} and induction on $n$ show that the message $Z_n(u,v)$ for the labelling $\gamma\omega$ is equal to the message $Z_n(\gamma^{-1}u,\gamma^{-1}v)$ for the labelling $\omega$. Hence $\Omega_1$ is invariant under $\Aut(T_d)$ and $\ph(\gamma\omega)_v=\ph(\omega)_{\gamma^{-1}v}$. Each message $Z_n(u,v)$ is a measurable function of finitely many labels, so $\ph$ is measurable.
+\end{proof}
+
+If we replace $\pi_v$ by $\rho\pi_v$ for all $v$, with a fixed $\rho\in S_k$, then $\ph(\omega)$ is replaced by $\rho\circ\ph(\omega)$, by (R3). So the law of the colouring $\ph$ is invariant under permutations of the colours. In particular every colour has the density $\frac1k$.
+
+\begin{remark}\label{r:sharp}
+For the rule of Section~\ref{ss:rule} condition \eqref{eq:H} is almost necessary. If $xg'(x)>g(x)$ for some $x\in(0,1)$, then the conclusion of Corollary~\ref{c:stable} is false. Suppose that it is true. Let $Z$ be the final value of the sequence $Z_n(u,v)$ for one directed edge, and let $F(t)=\P(\tim(Z)>t)$. By (M1) the time of $Z$ is one of the numbers $U_w$. So $\P(\tim(Z)=t)=0$ for every $t$, the function $F$ is continuous on $[0,1)$, and $x_n(t)\to F(t)$. Moreover $F(0)=1$, and $F(t)\le1-t$ because $\tim(Z)\le U_v$. Hence $F$ takes every value in $(0,1]$. If $y\in[0,1]$ is a solution of $y=(1-t)g(y)$, then $y\le x_n(t)$ for all $n$ by induction in \eqref{eq:xn}, since $g$ is nondecreasing. So $F(t)$ is the largest solution. Let $R(x)=x/g(x)$. Then $R(F(t))=1-t$, and $R(x)\ne1-t$ for $F(t)<x\le1$. Since $R(1)=1$ and $R$ is continuous, $R(x)>1-t=R(F(t))$ for $F(t)<x\le1$ and $t>0$. As $F$ takes every value in $(0,1]$, the function $R$ is strictly increasing on $(0,1]$. So $R'\ge0$, that is, $xg'\le g$ on $(0,1]$, a contradiction. (Simulations on random $5$-regular graphs with $k=3$ suggest that in this case one chain of forced colourings contains a positive proportion of all vertices.)
+\end{remark}
+
+\begin{remark}\label{r:finitary}
+Let $d\ge k$. The colouring $\ph$ is not finitary. More precisely, let $o\in V$, let $r\ge0$ and let $B$ be the ball of radius $r$ around $o$. For almost every choice of the labels in $B$ every colour $c\in[k]$ has positive conditional probability at $o$.
+
+To see this, let $m>0$ be the smallest of the times $U_v$, $v\in B$, and let $W$ be the set of the vertices at distance $r+1$ from $o$. Every vertex of $B$ has at least $d-1\ge k-1$ neighbours that are farther away from $o$. So there is a map $h\colon B\cup W\to[k]$ with $h(o)=c$ such that for every $v\in B$ the neighbours of $v$ that are farther away from $o$ show exactly the $k-1$ colours different from $h(v)$. Let $0<t<m$. Consider the event that for all $w\in W$ we have $U_w<t$, $\pi_w(1)=h(w)$, and $\tim(Z(w,w'))>t$ for the neighbours $w'$ of $w$ outside $B$. By (M2) this event depends only on labels outside $B$. It has positive probability, because these conditions are independent and $\P(\tim(Z(w,w'))>t)=\lim_nx_n(t)=x(t)>0$. Suppose that it occurs. For $w\in W$ and its neighbour $v\in B$ we have $Z(v,w)=(U_w,h(w))$ by \eqref{eq:Z}, and $U_w<t$. By induction on the distance from $o$, starting with the largest distance, every $v\in B\setminus\{o\}$ is forced: if $u$ is the neighbour of $v$ on the path to $o$, then $Z(u,v)$ has the colour $h(v)$ and a time less than $t$, since $U_v\ge m>t$. In the same way \eqref{eq:phi} gives $\ph(\omega)_o=h(o)=c$.
+\end{remark}
+
+\section{The condition \texorpdfstring{\eqref{eq:H}}{(1.2)}}\label{s:check}
+
+\subsection{A formula}
+\begin{lemma}\label{l:formula}
+For $d,k\ge3$
+\begin{equation}\label{eq:formula}
+g_{d,k}(x)=\sum_{j=2}^k(-1)^j(j-1)\binom kj\Bigl(1-\frac jk(1-x)\Bigr)^{d-1} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $I\subset[k]$ with $|I|=k-j$ we have $\P(N_{d-1}(x)\subset I)=(1-\frac jk(1-x))^{d-1}$. So the right side is the expectation of $\sum_{j=2}^k(-1)^j(j-1)\,\#\{I\supset N_{d-1}(x):|I|=k-j\}$. If $|N_{d-1}(x)|=k-r$, this sum is $\sum_{j=2}^r(-1)^j(j-1)\binom rj$. For $r\le1$ it is empty. For $r\ge2$ we have $\sum_{j=0}^r(-1)^j(j-1)\binom rj=0$. Here the term with $j=0$ is $-1$ and the term with $j=1$ is $0$, so the sum over $j\ge2$ is $1$.
+\end{proof}
+
+In particular
+\begin{equation}\label{eq:g34}
+g_{d,3}(x)=3\Bigl(\frac{1+2x}3\Bigr)^{d-1}-2x^{d-1},\qquad g_{d,4}(x)=6\Bigl(\frac{1+x}2\Bigr)^{d-1}-8\Bigl(\frac{1+3x}4\Bigr)^{d-1}+3x^{d-1}.
+\end{equation}
+
+\subsection{Degrees three to six}
+\begin{lemma}\label{l:small}
+Condition \eqref{eq:H} holds for $(d,k)=(3,3)$, $(4,3)$, $(5,4)$ and $(6,4)$.
+\end{lemma}
+
+\begin{proof}
+We expand $g-xg'$ with the help of \eqref{eq:g34}:
+\begin{align*}
+(d,k)=(3,3):&\quad3(g-xg')=1+2x^2,\\
+(d,k)=(4,3):&\quad9(g-xg')=1-12x^2+20x^3=\tfrac9{25}+20\bigl(x-\tfrac25\bigr)^2\bigl(x+\tfrac15\bigr),\\
+(d,k)=(5,4):&\quad32(g-xg')=11-18x^2+120x^3-81x^4,\\
+(d,k)=(6,4):&\quad128(g-xg')=23-150x^2+60x^3+855x^4-660x^5\\
+&\quad\phantom{128(g-xg')}=660x^4(1-x)+60\bigl(x-\tfrac35\bigr)^2\bigl(x+\tfrac3{10}\bigr)+195\bigl(x^2-\tfrac{16}{65}\bigr)^2+\tfrac{1529}{325}.
+\end{align*}
+In the first, second and fourth case the right side is positive on $[0,1]$. In the third case it is at least $11-18x^2+39x^3$ on $[0,1]$, because $x^4\le x^3$. For $x\ge0$ the function $18x^2-39x^3$ has its maximum at $x=\frac4{13}$, and this maximum is $\frac{96}{169}<11$.
+\end{proof}
+
+\subsection{Degrees nine and twelve}
+A polynomial of degree at most $n$ can be written as $\sum_{j=0}^nb_j\binom njy^j(1-y)^{n-j}$ with unique coefficients $b_j$, its \emph{Bernstein coefficients} on the interval $0\le y\le1$. If they are positive, then the polynomial is positive on $[0,1]$.
+
+\begin{lemma}\label{l:912}
+Condition \eqref{eq:H} holds for $(d,k)=(9,5)$ and $(12,6)$.
+\end{lemma}
+
+\begin{proof}
+Let $P=g_{d,k}-xg_{d,k}'$. By \eqref{eq:formula} we have for $(9,5)$
+\[
+78125\,P(x)=12101-100128x^2-69888x^3+383040x^4+666624x^5-248640x^6-1556352x^7+991368x^8 .
+\]
+The Bernstein coefficients of $y\mapsto2500000\,P(\frac y2)$ with $n=8$ are
+\[
+387232,\ 387232,\ 358624,\ 296416,\ 206560,\ 117856,\ 89416,\ 165052,\ 349873,
+\]
+and those of $y\mapsto2500000\,P(\frac{1+y}2)$ are
+\[
+349873,\ 534694,\ 828700,\ 1237000,\ 1726000,\ 2200000,\ 2500000,\ 2500000,\ 2500000 .
+\]
+All of them are positive, so $P>0$ on $[0,\frac12]$ and on $[\frac12,1]$. For $(12,6)$ we have
+\begin{align*}
+2519424\,P(x)={}&388339-3441625x^2-3466650x^3+11647350x^4+28819560x^5+9297750x^6\\
+&-45747900x^7-59176425x^8+20325800x^9+101081475x^{10}-57208250x^{11}.
+\end{align*}
+The Bernstein coefficients of $P(\frac y2)$ with $n=11$, rounded down to four decimals, are
+\[
+0.1541,\ 0.1541,\ 0.1479,\ 0.1344,\ 0.1135,\ 0.0867,\ 0.0580,\ 0.0345,\ 0.0260,\ 0.0411,\ 0.0845,\ 0.1549,
+\]
+and those of $P(\frac{1+y}2)$ are
+\[
+0.1549,\ 0.2253,\ 0.3228,\ 0.4462,\ 0.5885,\ 0.7356,\ 0.8668,\ 0.9594,\ 1,\ 1,\ 1,\ 1 .
+\]
+Again all of them are positive.
+\end{proof}
+
+The ancillary file \texttt{code/check.py} computes $g_{d,k}$ from the definition \eqref{eq:g}, compares it with \eqref{eq:formula} and checks all identities, coefficients and signs in Lemmas~\ref{l:small} and~\ref{l:912} in exact rational arithmetic. For $(d,k)=(5,3)$, $(7,4)$, $(10,5)$ and $(13,6)$ we have $g-xg'<0$ at $x=\frac25$. So for these pairs the conclusion of Corollary~\ref{c:stable} is false, by Remark~\ref{r:sharp}.
+
+\begin{remark}\label{r:brooks}
+For $k=d$ condition \eqref{eq:H} always holds. Indeed $|N_{d-1}|\le d-2$ fails only if $C_1,\dots,C_{d-1}$ are pairwise different colours. So $g_{d,d}(x)=1-c(1-x)^{d-1}$ with $c=d!/d^{d-1}<1$, and $g-xg'=1-c\bigl((1-x)^{d-1}+(d-1)x(1-x)^{d-2}\bigr)\ge1-c>0$. So $\chif(T_d)\le d$ for all $d\ge3$, as in \cite{CMT}.
+\end{remark}
+
+\subsection{Monotonicity in the degree}
+\begin{lemma}\label{l:mono}
+Let $d\ge3$. If $T_{d+1}$ has an $\Aut(T_{d+1})$-FIID $k$-colouring, then $T_d$ has an $\Aut(T_d)$-FIID $k$-colouring.
+\end{lemma}
+
+\begin{proof}
+Let $H$ be the rooted tree in which every vertex has $d$ children. We join every vertex $v$ of $T_d$ by an edge to the root of its own copy $H_v$ of $H$. In the new tree every vertex has degree $d+1$; so it is a copy of $T_{d+1}$. A uniform label $\omega_v$ yields independent uniform labels for $v$ and for all vertices of $H_v$, by a measurable map that does not depend on $v$. Let $\widehat\omega$ be the labelling of $T_{d+1}$ obtained in this way. Every $\gamma\in\Aut(T_d)$ extends to an automorphism $\widehat\gamma$ of $T_{d+1}$ that maps $H_v$ to $H_{\gamma v}$ by the identity of $H$, and the labelling obtained from $\gamma\omega$ is $\widehat\gamma\,\widehat\omega$. So, if $\ph$ is an $\Aut(T_{d+1})$-FIID $k$-colouring of $T_{d+1}$, the restriction of $\ph(\widehat\omega)$ to the vertices of $T_d$ is an $\Aut(T_d)$-FIID $k$-colouring of $T_d$.
+\end{proof}
+
+\subsection{Large degrees}
+\begin{proposition}\label{p:large}
+For every $\eps>0$ there is $d_0$ such that for all $d\ge d_0$ condition \eqref{eq:H} holds with $k=\lceil(1+\eps)\frac d{\log d}\rceil$. Hence $\chif(T_d)\le\lceil(1+\eps)\frac d{\log d}\rceil$ for $d\ge d_0$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu=k(1-\frac1k)^{d-1}$. Let $0\le x\le1$, let $m\in\{d-2,d-1\}$, and let $J=k-|N_m(x)|$ be the number of the colours that do not occur among $C_1,\dots,C_m$. A given colour does not occur with probability $(1-\frac{1-x}k)^m$, so $\E J=k(1-\frac{1-x}k)^m\ge\mu$. Two given colours do not occur with probability $(1-\frac{2(1-x)}k)^m\le(1-\frac{1-x}k)^{2m}$. Hence $\Var J\le\E J$. If $\mu\ge4$, then $\E J-2\ge\frac12\E J$, and Chebyshev's inequality gives
+\[
+\P(J\le2)\le\frac{\Var J}{(\E J-2)^2}\le\frac4{\E J}\le\frac4\mu .
+\]
+With $m=d-1$ we get $g(x)=\P(J\ge2)\ge1-\frac4\mu$. With $m=d-2$ and \eqref{eq:dg} we get $xg'(x)\le\frac{2d}k\P(J=2)\le\frac{8d}{k\mu}$. So \eqref{eq:H} holds if $\mu>\frac{8d}k+4$.
+
+Let $k=\lceil(1+\eps)\frac d{\log d}\rceil$, and let $d$ be large. Then $\frac dk\le\frac{\log d}{1+\eps}$ and $\frac1k\le\frac\eps2$. Since $\log(1-\frac1k)\ge-\frac1k-\frac1{k^2}$, we have
+\[
+\mu\ge k\exp\Bigl(-\frac dk\Bigl(1+\frac1k\Bigr)\Bigr)\ge k\,d^{-(1+\eps/2)/(1+\eps)}\ge\frac{d^{\,\eps/(2+2\eps)}}{\log d},
+\]
+and for large $d$ this is larger than $8\log d+4\ge\frac{8d}k+4$.
+\end{proof}
+
+For the groups $\Gamma$ the bound in Proposition~\ref{p:large} is due to Bernshteyn \cite{Ber}, who treats much more general actions. By the theorem of Rahman and Vir\'ag quoted in Section~\ref{ss:known} it is asymptotically optimal.
+
+\section{Lower bounds}\label{s:lower}
+
+\begin{proof}[Proof of Theorem~\ref{t:lower}]
+\emph{Step 1: the group.} We fix $o\in V$ and identify $\Gamma$ with $V$ by $\gamma\mapsto\gamma o$; so the identity $e$ of $\Gamma$ corresponds to $o$. Let $S=\{s\in\Gamma:so\sim o\}$. Then $|S|=d$, $S=S^{-1}$, and $\gamma\sim\gamma'$ if and only if $\gamma^{-1}\gamma'\in S$. Let $t_1,\dots,t_a$ be the elements of $S$ with $t_j^2=e$, and choose $s_1,\dots,s_b$ such that $S=\{t_1,\dots,t_a,s_1^{\pm1},\dots,s_b^{\pm1}\}$. So $a+2b=d$. We call a word $\sigma_1\sigma_2\cdots\sigma_m$ with $m\ge1$ and $\sigma_i\in S$ \emph{reduced} if $\sigma_{i+1}\ne\sigma_i^{-1}$ for all $i<m$. Since $T_d$ is connected and has no cycles, $S$ generates $\Gamma$, and no reduced word represents $e$. So $\Gamma$ is the free product of the cyclic groups generated by $t_1,\dots,t_a,s_1,\dots,s_b$. Hence arbitrary involutions $q_1,\dots,q_a$ and permutations $p_1,\dots,p_b$ of a finite set $Y$ define a right action of $\Gamma$ on $Y$ with $y\cdot t_j=q_j(y)$ and $y\cdot s_i=p_i(y)$.
+
+Let $\delta>0$ and $\ph=\ph_\delta$. Equivariance gives $\ph(\omega)_\gamma=\ph(\gamma^{-1}\omega)_e$ for all $\gamma\in\Gamma$ and almost every $\omega$, and $(\gamma^{-1}\omega)_\beta=\omega_{\gamma\beta}$. Let $B_r$ be the set of all products of at most $r$ elements of $S$. By the martingale convergence theorem there are $r$ and a measurable map $f\colon[0,1]^{B_r}\to[k]$ such that $f((\omega_\beta)_{\beta\in B_r})\ne\ph(\omega)_e$ with probability less than $\delta$. Hence for every $s\in S$
+\begin{equation}\label{eq:local}
+\P\bigl(f((\omega_\beta)_{\beta\in B_r})=f((\omega_{s\beta})_{\beta\in B_r})\bigr)<\P(\ph(\omega)_e=\ph(\omega)_s)+2\delta<3\delta .
+\end{equation}
+
+\emph{Step 2: finite models.} Let $n$ be even and $Y=[n]$. Let $q_1,\dots,q_a$ be uniformly random involutions of $[n]$ without fixed points and $p_1,\dots,p_b$ uniformly random permutations of $[n]$, all independent, and consider the right action of $\Gamma$ on $[n]$ that they define. For a map $\psi\colon[n]\to[k]$ let
+\[
+W(\psi)=\sum_{j=1}^a\#\{y:\psi(q_j(y))=\psi(y)\}+\sum_{i=1}^b\#\{y:\psi(p_i(y))=\psi(y)\}.
+\]
+We claim that for all large even $n$
+\begin{equation}\label{eq:exists}
+\P\bigl(\text{there is }\psi\colon[n]\to[k]\text{ with }W(\psi)\le8d\delta n\bigr)\ge\tfrac12 .
+\end{equation}
+Let $\zeta_y$, $y\in[n]$, be independent uniform labels, independent of the action, and let $\psi_0(y)=f((\zeta_{y\cdot\beta})_{\beta\in B_r})$. We call $y$ \emph{good} if the map $\beta\mapsto y\cdot\beta$ is injective on $B_{r+1}$. Let $y$ be good and $s\in S$. Then $\psi_0(y\cdot s)=f((\zeta_{y\cdot s\beta})_{\beta\in B_r})$ and $sB_r\subset B_{r+1}$. So, given the action, the pair $(\psi_0(y),\psi_0(y\cdot s))$ has the law of the pair in \eqref{eq:local}, and $\psi_0(y)=\psi_0(y\cdot s)$ has conditional probability less than $3\delta$. If the expected number of $y$ that are not good is $o(n)$, it follows that $\E W(\psi_0)\le d(3\delta n+o(n))\le4d\delta n$ for large $n$, and \eqref{eq:exists} follows from Markov's inequality.
+
+If $y\cdot\beta=y\cdot\beta'$ with $\beta\ne\beta'$ in $B_{r+1}$, then $y\cdot\beta$ is a fixed point of $\beta^{-1}\beta'\ne e$. There are finitely many pairs $(\beta,\beta')$, and for given $\beta$ the map $y\mapsto y\cdot\beta$ is a bijection of $[n]$. So it suffices to show that for every fixed reduced word $\sigma_1\cdots\sigma_m$ the expected number of the $y\in[n]$ with $y\cdot\sigma_1\cdots\sigma_m=y$ is $o(n)$. By symmetry this number is $n$ times the probability that $y_m=y_0$, where $y_0=1$ and $y_i=y_{i-1}\cdot\sigma_i$. We reveal $y_1,y_2,\dots$ one after the other. If $y_m=y_0$, there is a first $i\ge1$ with $y_i\in\{y_0,\dots,y_{i-1}\}$. Before step $i$ the points $y_0,\dots,y_{i-1}$ are different, and we know the values $y_{j-1}\cdot\sigma_j=y_j$ and $y_j\cdot\sigma_j^{-1}=y_{j-1}$ for $1\le j<i$. Among them only $y_{i-1}\cdot\sigma_{i-1}^{-1}=y_{i-2}$ is a value at the point $y_{i-1}$, and $\sigma_i\ne\sigma_{i-1}^{-1}$. So $y_i=y_{i-1}\cdot\sigma_i$ is not known yet. Given the past it is uniformly distributed on a set of at least $n-2m$ points, and it is one of the points $y_0,\dots,y_{i-1}$ with probability at most $\frac m{n-2m}$. Hence $\P(y_m=y_0)\le\frac{m^2}{n-2m}\to0$. This proves \eqref{eq:exists}.
+
+\emph{Step 3: first moment.} Let $\theta>0$ and $z=1-e^{-\theta}$. Fix $\psi\colon[n]\to[k]$, let $n_c$ be the number of the $y$ with $\psi(y)=c$, and let $p_c=n_c/n$. Then $\sum_cp_c^2\ge\frac1k$. Let $C_1,\dots,C_n$ be independent random colours with $\P(C_y=c)=p_c$, and let $G$ be the event that every colour $c$ occurs exactly $n_c$ times among them. Given $G$, the sequence $(C_1,\dots,C_n)$ is a uniformly random arrangement of the colours of $\psi$. Moreover
+\begin{equation}\label{eq:types}
+\P(G)\ge(n+1)^{-k}.
+\end{equation}
+Indeed, there are at most $(n+1)^k$ possible vectors $(m_c)$ of frequencies, and $(n_c)$ is the most likely one: since $\frac{n_c!}{m_c!}\le n_c^{\,n_c-m_c}$, the ratio of the probabilities of $(m_c)$ and $(n_c)$ is $\prod_c\frac{n_c!}{m_c!}p_c^{\,m_c-n_c}\le\prod_cn^{\,n_c-m_c}=1$, where the products are over the $c$ with $n_c>0$.
+
+Let $p$ be a uniformly random permutation of $[n]$. Then $(\psi(p(1)),\dots,\psi(p(n)))$ is a uniformly random arrangement of the colours of $\psi$. By \eqref{eq:types} and the inequality between the geometric and the arithmetic mean
+\[
+\E e^{-\theta\#\{y:\psi(p(y))=\psi(y)\}}\le(n+1)^k\prod_{y=1}^n\bigl(1-z\,p_{\psi(y)}\bigr)\le(n+1)^k\Bigl(1-z\sum_cp_c^2\Bigr)^n\le(n+1)^k\Bigl(1-\frac zk\Bigr)^n .
+\]
+Let $q$ be a uniformly random involution of $[n]$ without fixed points. It interchanges $h(2i-1)$ and $h(2i)$ for $1\le i\le\frac n2$, where $h$ is a uniformly random permutation of $[n]$. The number of the $y$ with $\psi(q(y))=\psi(y)$ is twice the number of the $i$ with $\psi(h(2i-1))=\psi(h(2i))$. So
+\[
+\E e^{-\theta\#\{y:\psi(q(y))=\psi(y)\}}\le(n+1)^k\Bigl(1-(1-e^{-2\theta})\sum_cp_c^2\Bigr)^{n/2}\le(n+1)^k\Bigl(1-\frac zk\Bigr)^{n/2}.
+\]
+The $q_j$ and $p_i$ are independent and $b+\frac a2=\frac d2$. By Markov's inequality $\P(W(\psi)\le8d\delta n)\le e^{8d\delta\theta n}\,\E e^{-\theta W(\psi)}\le e^{8d\delta\theta n}(n+1)^{kd}(1-\frac zk)^{nd/2}$. We add these bounds over all $k^n$ maps $\psi$ and compare with \eqref{eq:exists}:
+\[
+\tfrac12\le k^n\,e^{8d\delta\theta n}\,(n+1)^{kd}\Bigl(1-\frac{1-e^{-\theta}}k\Bigr)^{nd/2}\qquad\text{for all large even }n .
+\]
+We take $n$-th roots and let $n\to\infty$. This gives $1\le k\,e^{8d\delta\theta}\bigl(1-\frac{1-e^{-\theta}}k\bigr)^{d/2}$ for all $\delta>0$ and $\theta>0$. We let first $\delta\to0$ and then $\theta\to\infty$ and obtain \eqref{eq:lower}.
+
+\emph{Step 4: consequences.} An exact colouring satisfies the hypothesis of the theorem. The left side of \eqref{eq:lower} is nondecreasing in $k\ge1$, and for every $k$ it is nonincreasing in $d$. For $(k,d)=(2,3)$, $(3,6)$, $(4,10)$ and $(5,15)$ its square $k^2(1-\frac1k)^d$ is $\frac12$, $\frac{64}{81}$, $\frac{59049}{65536}$ and $\frac{4^{15}}{5^{13}}=0.879\ldots$, so \eqref{eq:lower} fails.
+\end{proof}
+
+\begin{remark}\label{r:entropy}
+For $\Aut(T_d)$-FIID colourings \eqref{eq:lower} follows in two lines from the inequality
+\[
+\tfrac d2\,H(\text{edge})\ge(d-1)\,H(\text{vertex})
+\]
+for the Shannon entropies of the states of a vertex and of the two ends of an edge in an $\Aut(T_d)$-FIID process with finitely many states \cite[inequality~(1)]{BGH}. According to \cite[Section~1.1]{BGH} this inequality is implicit in work of Bowen, was proved in a special case by Rahman and Vir\'ag \cite{RV}, and in general by Backhausz and Szegedy \cite{BS}. It says that the mutual information of the colours at the ends of an edge is at most $\frac2dH(\text{vertex})\le\frac2d\log k$. Let $p$ be the law of the colour of a vertex. For a proper colouring the law of the two colours of an edge gives no mass to the diagonal, and the product law $p\otimes p$ gives the mass $1-\sum_cp_c^2\le1-\frac1k$ to the complement of the diagonal. So the mutual information is at least $\log\frac k{k-1}$, and $\log\frac k{k-1}\le\frac2d\log k$. For $k=3$ and $d=6$ this is the argument of \cite[Section~1]{Aro}.
+\end{remark}
+
+\section{Small degrees and free groups}\label{s:free}
+
+\begin{proof}[Proof of Theorem~\ref{t:small}]
+By Theorem~\ref{t:criterion} and Lemmas~\ref{l:small} and~\ref{l:912} there are $\Aut(T_d)$-FIID $k$-colourings for $(d,k)=(4,3)$, $(6,4)$, $(9,5)$ and $(12,6)$. By Lemma~\ref{l:mono} the bounds $\chif(T_d)\le3$, $4$, $5$, $6$ hold for all $d\le4$, $6$, $9$, $12$, respectively. The lower bounds for $\chiG(T_d)\le\chif(T_d)$ are in Theorem~\ref{t:lower}.
+\end{proof}
+
+Let $\Gamma$ act simply transitively on $V$ by automorphisms of $T_d$. As in Section~\ref{s:lower} we fix $o\in V$, identify $\Gamma$ with $V$ by $\gamma\mapsto\gamma o$, and put $S=\{s\in\Gamma:so\sim o\}$. Let $\Gamma\curvearrowright(X,\mu)$ be a free probability measure preserving action. Its \emph{Schreier graph} has the vertex set $X$ and the edges $\{x,sx\}$, $x\in X$, $s\in S$. Every connected component is a copy of $T_d$. The \emph{measurable chromatic number} of this graph is the least $k$ for which there is a measurable map $c\colon X\to[k]$ such that $c(sx)\ne c(x)$ for all $s\in S$ and almost every $x$. (On the exceptional null set, which can be enlarged to an invariant one, $c$ can be replaced by any proper $2$-colouring. So it makes no difference whether one asks for a proper colouring on the whole space.) The \emph{approximate measurable chromatic number} is the least $k$ such that for every $\eps>0$ there are a measurable set $A\subset X$ with $\mu(A)>1-\eps$ and a measurable map $c\colon A\to[k]$ with $c(sx)\ne c(x)$ whenever $s\in S$ and $x,sx\in A$. For the Bernoulli shift $\Gamma\curvearrowright[0,1]^\Gamma$, $(\gamma\omega)_\beta=\omega_{\gamma^{-1}\beta}$, which is free almost everywhere, this number is $\chiG(T_d)$. Indeed, if $\ph$ is a $\Gamma$-FIID $k$-colouring, then $c(\omega)=\ph(\omega)_e$ satisfies $c(s\omega)=\ph(\omega)_{s^{-1}}\ne\ph(\omega)_e=c(\omega)$ for $s\in S$. Conversely, let $c$ be as above, and let $\Omega_1$ be the invariant set of all $\omega$ with $c(s\gamma\omega)\ne c(\gamma\omega)$ for all $s\in S$ and $\gamma\in\Gamma$. Then $\ph(\omega)_\gamma=c(\gamma^{-1}\omega)$ is a $\Gamma$-FIID $k$-colouring on $\Omega_1$, because $\ph(\omega)_{\gamma s}=c(s^{-1}\gamma^{-1}\omega)$.
+
+\begin{proof}[Proof of Corollary~\ref{c:free}]
+Let $\Gamma=F_n$, $d=2n$, and let $S$ consist of the free generators and their inverses. For the shift on $[0,1]^{F_n}$ and the measurable chromatic number the statement is the case $d=4,6,8,10,12$ of Theorem~\ref{t:small}. The approximate number is not larger. If it is at most $k$, we extend the maps $c\colon A\to[k]$ to $[0,1]^{F_n}$ by a constant and put $\ph(\omega)_\gamma=c(\gamma^{-1}\omega)$. Then $\P(\ph(\omega)_u=\ph(\omega)_v)\le2\eps$ for every edge $uv$, and $k$ satisfies \eqref{eq:lower} by Theorem~\ref{t:lower}. So the lower bounds are the same. By a theorem of Bowen \cite[Theorem~1.1]{Bow} any two Bernoulli shifts of $F_n$, $n\ge2$, with nontrivial base spaces are factors of each other. If $\pi\colon X\to X'$ is a factor map between two actions of $F_n$ and $c'$ is a measurable colouring of $X'$ with $c'(sx')\ne c'(x')$ for all $s\in S$ and almost every $x'$, then $c=c'\circ\pi$ has the same property on $X$; the same is true for maps on sets of measure larger than $1-\eps$. So all these shifts have the same measurable chromatic number and the same approximate number; compare \cite[Theorems~6.46 and~6.47]{KM}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{AM}
+D.~Achlioptas and C.~Moore, \emph{Almost all graphs with average degree $4$ are $3$-colorable}, J. Comput. System Sci. \textbf{67} (2003), no.~2, 441--471.
+
+\bibitem{AIM}
+American Institute of Mathematics, \emph{Descriptive graph theory}, problem list, available at \url{http://aimpl.org/descriptgraph}.
+
+\bibitem{Aro}
+E.~Aronesty, \emph{Dependence range in invariant three-colourings of regular trees}, unrefereed preprint, arXiv:2612.08173v1 (4 December 2026).
+
+\bibitem{BGH}
+\'A.~Backhausz, B.~Gerencs\'er and V.~Harangi, \emph{Entropy inequalities for factors of IID}, Groups Geom. Dyn. \textbf{13} (2019), no.~2, 389--414; arXiv:1706.04937.
+
+\bibitem{BS}
+\'A.~Backhausz and B.~Szegedy, \emph{On large-girth regular graphs and random processes on trees}, Random Structures Algorithms \textbf{53} (2018), no.~3, 389--416; arXiv:1406.4420.
+
+\bibitem{Ber}
+A.~Bernshteyn, \emph{Measurable versions of the Lov\'asz Local Lemma and measurable graph colorings}, Adv. Math. \textbf{353} (2019), 153--223; arXiv:1604.07349.
+
+\bibitem{Ber2}
+A.~Bernshteyn, \emph{Borel fractional colorings of Schreier graphs}, Ann. H. Lebesgue \textbf{5} (2022), 1151--1160; arXiv:2105.11557.
+
+\bibitem{Bow}
+L.~Bowen, \emph{Weak isomorphisms between Bernoulli shifts}, Israel J. Math. \textbf{183} (2011), no.~1, 93--102; arXiv:0812.2718.
+
+\bibitem{CMT}
+C.~T.~Conley, A.~S.~Marks and R.~D.~Tucker-Drob, \emph{Brooks' theorem for measurable colorings}, Forum Math. Sigma \textbf{4} (2016), e16; arXiv:1601.03361.
+
+\bibitem{GG}
+D.~Gamarnik and D.~A.~Goldberg, \emph{Randomized greedy algorithms for independent sets and matchings in regular graphs: exact results and finite girth corrections}, Combin. Probab. Comput. \textbf{19} (2010), no.~1, 61--85; arXiv:0807.1277.
+
+\bibitem{KM}
+A.~S.~Kechris and A.~S.~Marks, \emph{Descriptive graph combinatorics}, preliminary version of 9 October 2020, available at the authors' web pages.
+
+\bibitem{LN}
+R.~Lyons and F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J. Combin. \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+
+\bibitem{Mar}
+A.~S.~Marks, \emph{A determinacy approach to Borel combinatorics}, J. Amer. Math. Soc. \textbf{29} (2016), no.~2, 579--600; arXiv:1304.3830.
+
+\bibitem{RV}
+M.~Rahman and B.~Vir\'ag, \emph{Local algorithms for independent sets are half-optimal}, Ann. Probab. \textbf{45} (2017), no.~3, 1543--1577; arXiv:1402.0485.
+
+\bibitem{SW1}
+L.~Shi and N.~Wormald, \emph{Colouring random $4$-regular graphs}, Combin. Probab. Comput. \textbf{16} (2007), no.~2, 309--344.
+
+\bibitem{SW2}
+L.~Shi and N.~Wormald, \emph{Colouring random regular graphs}, Combin. Probab. Comput. \textbf{16} (2007), no.~3, 459--494.
+
+\bibitem{Th}
+R.~Thornton, \emph{Factor of iid colorings of trees}, preprint, arXiv:2402.02575 (2024).
+
+\end{thebibliography}
+
+\end{document}

@@ -12,6 +12,7 @@ Scope: 23 candidate IDs from P009, P011, P013, P018, P024, P032, P043, P077, P08
 | UNCLEAR | 8 | P009-Q2, P018-Q2, P024-Q1, P032-Q1, P032-Q2, P077-Q3, P087-Q1, P087-Q2 |
 
 - 2026-12-21: P032-Q1 and P032-Q2 are now SOLVED (preprint); see the last lines of their blocks. The table gives the counts of 2026-12-06.
+- 2026-12-21: P077-Q3 is now PARTIALLY SOLVED, and answered by this project in the form of the restatement; see the last line of its block.
 
 The UNCLEAR entries (2026-12-06) are of two kinds:
 - Claimed solved by AI-assisted unrefereed preprints (do not attack): P032-Q1, P087-Q1, P087-Q2.
@@ -340,7 +341,7 @@ WebSearch (5 results per query):
 
 ### P077-Q3: how can one bump general (non-absolutely-continuous) measures?
 - Statement: For arbitrary Radon measures μ, ν, find a "bump"-type strengthening of the two-weight A_2 condition that guarantees L²(μ) → L²(ν) boundedness of all CZOs T_μ.
-- Status: UNCLEAR (vague).
+- Status: PARTIALLY SOLVED (bumps for arbitrary measures, sparse operators), since 2026-12-21, and answered by this project in the form of the restatement on the sheet; see the last line of this block. Earlier: UNCLEAR (vague).
 - Evidence: no paper proposes Orlicz- or entropy-type bumps for singular measures. Entropy bumps (Treil–Volberg, Adv. Math. 301 (2016) 499–548) still use densities. For general measures the available sufficient conditions are of other kinds:
   - pivotal conditions: F. Nazarov, S. Treil and A. Volberg, "Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures", arXiv:1003.1596;
   - energy and testing conditions (LSSUT 2014; Hytönen 2018).
@@ -348,6 +349,7 @@ WebSearch (5 results per query):
 - Best known results now: pivotal/energy-type sufficient conditions for H; no bump theory for singular measures.
 - Searches done: OpenAlex "bump conditions general measures two weight singular integral non absolutely continuous" (1287, top 25 scanned), "two weight inequality Riesz transforms characterization general measures open problem" (2195, top 25 scanned); citing works of P077 (36). 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=no notion of "bump" for singular measures is fixed; suggested angle=none.
+- 2026-12-21: UNCLEAR → **PARTIALLY SOLVED in the literature; solved by this project in the form of the precise restatement** (sheet N019, `targets/bumps-for-measures/AUDIT.md`; hostile audit and blind reconstruction VALID). The sentence above that no paper proposes bumps for singular measures was wrong: bumps that are functions of the averages σ(Q)/|Q| are in R. Rahm, S. Spencer, Israel J. Math. 223 (2018), Theorem 1.2 (weights, sparse operators), A. K. Lerner, Proc. AMS 150 (2022), Theorem 4.1 (weights, all Calderón–Zygmund operators), and R. Rahm, Analysis Math. 49 (2023), Theorem 1.3 ("general measures", sparse operators, p < q). New statements of this project, a short combination of published results: for arbitrary measures, sup_Q⟨μ⟩_Q⟨ν⟩_Q(1+|log⟨μ⟩_Q|+|log⟨ν⟩_Q|)^{1+ε} < ∞ for one ε > 0 implies T_μ: L²(μ) → L²(ν) for all Calderón–Zygmund operators (false for ε = 0), and a second condition also contains the Orlicz bumps of the source. The source fixes no notion of bump, so "solved" refers to the restatement.
 
 ### P087-Q1: the one-sided (separated) bump conjecture
 - Statement: If Φ is a Young function with ∫^∞ dt/Φ(t) < ∞, and for all cubes ‖u‖_{L^Φ(Q)}⟨v⟩_Q ≤ C and ⟨u⟩_Q‖v‖_{L^Φ(Q)} ≤ C, is every CZO bounded in the sense ‖T(fu)‖_{L²(v)} ≤ C‖f‖_{L²(u)}?

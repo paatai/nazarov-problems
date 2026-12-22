@@ -87,7 +87,8 @@ int main(int argc, char **argv) {
         setrho(r); for (int i = 0; i < P; i++) g += OKAY(z + (long)i * D);
         if (g < keep * P) {
             double a = rho, b = r;
-            for (int it = 0; it < 12; it++) { double mid = (a + b) / 2; setrho(mid); g = 0; for (int i = 0; i < P; i++) g += OKAY(z + (long)i * D); if (g >= keep * P) a = mid; else b = mid; }
+            int stp = P > 300 ? P / 300 : 1, Q = (P + stp - 1) / stp; /* choose the next level on a subsample */
+            for (int it = 0; it < 12; it++) { double mid = (a + b) / 2; setrho(mid); g = 0; for (int i = 0; i < P; i += stp) g += OKAY(z + (long)i * D); if (g >= keep * Q) a = mid; else b = mid; }
             nw = a != rho ? a : b;
         }
         setrho(nw); rho = nw; g = 0;

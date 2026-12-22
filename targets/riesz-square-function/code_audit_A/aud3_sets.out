@@ -25,3 +25,9 @@ graph of z^2 over the unit disc (density dx dy), radial mean over x
    delta=0.2500  mean Q=  10.7372  2(s-1)mean|R|^2=   6.8478  difference=  3.8893  max S_1^2/(C_1 Q)=0.443  max S_0^2/(C_0 Q)=0.335  min Q=4.987
    delta=0.1250  mean Q=  12.7463  2(s-1)mean|R|^2=   8.5114  difference=  4.2349  max S_1^2/(C_1 Q)=0.486  max S_0^2/(C_0 Q)=0.299  min Q=5.224
    (556 s)
+Cantor set, 16 maps of ratio 1/4, generation 3 (4096 cells of side 1/64), 35 orbits; mean of 1/|a-b| = 1.2141
+   mean over all x
+   delta=0.6000  mean Q=   1.0330  2(s-1)mean|R|^2=   0.6319  difference=  0.4011  max S_1^2/(C_1 Q)=0.361  max S_0^2/(C_0 Q)=0.248  min Q=0.835
+   delta=0.1500  mean Q=   2.0515  2(s-1)mean|R|^2=   1.4649  difference=  0.5866  max S_1^2/(C_1 Q)=0.434  max S_0^2/(C_0 Q)=0.167  min Q=1.664
+   delta=0.0375  mean Q=   3.1062  2(s-1)mean|R|^2=   2.4863  difference=  0.6199  max S_1^2/(C_1 Q)=0.463  max S_0^2/(C_0 Q)=0.137  min Q=2.665
+   (1642 s)

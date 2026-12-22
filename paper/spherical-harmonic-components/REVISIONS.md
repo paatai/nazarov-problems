@@ -498,3 +498,12 @@ def frac(x):
 ### R2.5 Scope
 
 Revision 2 makes only the changes above: (a)–(g) in `main.tex`, R2.3 in `code/certify_intervals.py`, the rebuilt `main.pdf`, this section, and `STATUS.md`. A1's other confirmation-round findings and A2's verdict require nothing else.
+
+# Version 1.1 (2026-12-21 23:15 PT): credits only
+| Location | Change |
+|---|---|
+| First page | version number and date |
+| §1.1, end | new paragraph: the question for nodal domains is Problem 1 of the list [Arn89], posed by V. I. Arnold |
+| §1.2, upper bounds | new sentence: Karpushkin's bounds D(g) ≤ n² − 2n + 4 (n even), D(g) ≤ (n − 1)² + 4 (n odd), n ≥ 2, and the resulting bounds for N(g) |
+| Acknowledgments | sentence replaced |
+| References | [Arn89], [Kar89], [Kar02] added |

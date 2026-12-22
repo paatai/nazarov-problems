@@ -131,7 +131,7 @@ closed disc; then the stages cost no logarithm, and the substitution $z\mapsto z
 $\frac1{2q}$ when $E$ is a union of at most $q$ intervals, which gives (6).
 
 \emph{Proof of (7).} Let $\mathbb T=\R/\Z$, $e(x)=e^{2\pi ix}$ and $f(x)=e(-Nx)h(x)$. We use the following consequence of Jensen's inequality.
-(J) If $g\in H^2$, $\|g\|_2\le R$ and $\int_S|g|^2\le\sigma^2$, $0<\sigma\le R$, then $\log|g(0)|\le\int_{\mathbb T}\log|g|$ and the concavity of the
+(J) If $g\in H^2$, $\|g\|_2\le R$ and $\int_S|g|^2\le\sigma^2$, $0<\sigma\le R$, then $\log|g(0)|\le\int_{\mathbb T}\log|g|$, where $g(0)=\int_{\mathbb T}g$, and the concavity of the
 logarithm on $S$ and on $\mathbb T\setminus S$ give $|g(0)|\le\sqrt2\,R\,(\sigma/R)^\kappa$ for $0\le\kappa\le|S|$.
 
 (a) Let $a_j=\hat h(N-k_j)$ and $D_j=\gcd(k_{j+1},\dots,k_n)$, $0\le j<n$. Let $1\le j<n$ and $t\in\frac1{D_j}\Z$. Then $k_it\in\Z$ for all $i>j$, so
@@ -159,7 +159,7 @@ identity its norm in $L^2(F)$ is at most $\rho+4\sqrt n\,\rho^{1/16}\le\sigma_1:
 then (J) for $e(k_ix)f_1(x)$ gives $|a_i|\le\sqrt2\,\sigma_1^{1/2}$, and we subtract the term $a_ie(-k_ix)$ as well. What remains is in $H^2$, has the
 value $\hat h(N)$ at $0$, and its norm in $L^2(F)$ is at most $\sigma_2:=(1+\sqrt2)\sigma_1^{1/2}$. If $\sigma_2<1$, then (J) gives
 $|\hat h(N)|\le\sqrt2\,\sigma_2^{1/2}\le4n^{1/8}\rho^{1/64}$. If $\sigma_1\ge1$ or $\sigma_2\ge1$, this bound is trivial. For a general $\varphi>0$ the
-number of bad indices is still less than $2/\varphi$, and they are removed one after the other in the same way.
+number of bad indices is still less than $2/\varphi$, and they are removed in the same way, largest index first.
 
 \emph{The case $|F|\ge\frac34$.} Let $j<n$, $k_j/D_j=p/q$ in lowest terms, so $q\ge2$, and $t=s/D_j$ with $sp\equiv\lfloor q/2\rfloor\pmod q$. Then
 $|e(-k_jt)-1|\ge\sqrt3$ and $v(t)\ge2|F|-1\ge\frac12$, and \eqref{eq:shift} gives $|a_j|\le1.64\,\rho^{1/2}$ for every $j$. All head terms are subtracted at
@@ -168,7 +168,7 @@ once, and (J) gives $|\hat h(N)|\le\sqrt2\,(3n\rho^{1/2})^{3/4}\le5n\rho^{3/8}$ 
 (b) The function $\frac1m\sum_{i<m}e(-Ni/m)h(x+i/m)$ has the same coefficients as $h$ at the positions $k\equiv N\pmod m$ and no others; so it has no
 head. Its norm in $L^2$ of $\bigcap_{i<m}(F-i/m)$, a set of measure at least $1-m\beta$, is at most $\rho$. Divide by $z^N$ and use (J).
 
-(c) Let $|E|\le a$, and let $b$ be the measure of the exceptional spectral set on $\R_-$. In the reduction one periodizes $f\chi_E$ at a random scale
+(c) Let $|E|\le a$, and let $b$ be the measure of the exceptional spectral set on $\R_-$. In the reduction one periodizes $f\chi_E$ (now $f\in L^2(\R)$) at a random scale
 $\omega\in(\frac\delta{2a},\frac\delta a)$ instead of $(\frac1{4a},\frac1{2a})$. The periodized function vanishes on a set of measure at least
 $1-\delta$. The head has at most $2ab/\delta$ terms on average, hence by Markov's inequality at most $(1+\eta)2ab/\delta$ terms with positive probability, for
 every $\eta>0$, while the other quantities stay under control up to factors that depend only on $\eta$. The lemma then costs a factor
@@ -186,7 +186,7 @@ weight $\chi_F+\rho^2\chi_{\mathbb T\setminus F}$ it is a prediction problem tha
 logarithmic factor is known.
 
 \noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below and the
-head is spread over many scales without the arithmetic structure in (7), for instance $k_j=\lfloor\theta^j\rfloor$ with a fixed $\theta>1$, even for sets
+head is spread over many scales without the arithmetic structure in (7), for instance $k_j=\lfloor(3/2)^j\rfloor$, even for sets
 $F$ of measure close to $1$ (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
 $F$); the best constant in (1), which lies in $[\pi,32]$; Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
 factor $\log\log ab$ in (3).

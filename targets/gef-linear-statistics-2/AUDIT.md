@@ -40,3 +40,6 @@ The constructor quotes the large deviation principle for zeros of Weyl polynomia
 The rate function for t ≍ r. No closed formula for J_h; existence and uniqueness of minimizers were not studied. For h ≤ 0 the behaviour at the endpoint c = (1/π)‖h‖_{L¹} is not described.
 
 Recorded on the sheet N078 (stays partial), 21 December 2026.
+
+## Outdated sentences in an earlier paper (not changed)
+`paper/gef-deviations/main.tex` (version 2): line 1033 ("Problems … remain open") and the problem "Macroscopic deviations", lines 1043–1044, which this result answers.

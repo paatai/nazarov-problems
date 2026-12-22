@@ -209,3 +209,25 @@ also necessary (for some $\psi$), and $\psi(t)=1+|\log t|$ is not enough.
 compared, at the scale $\delta$ of the truncation, with $T_\delta$ acting on averages of $\mu$ and $\nu$ over cubes of side $c\delta$; the error is a sum of one-scale averages controlled by $A_2$.
 ```
 Bibliography: [RS] R. Rahm, S. Spencer, Israel J. Math. 223 (2018), 197–204, DOI 10.1007/s11856-017-1613-9, arXiv:1609.08214; [Ra] R. Rahm, Analysis Math. 49 (2023), DOI 10.1007/s10476-023-0204-8, arXiv:2101.02123.
+
+## 14. Errata after the audit (21–22 December 2026; credits, wording and the list of open points; no proof is changed)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found Theorems 1–3 correct as stated. The following texts replace or complete the places named in them.
+
+**F1 (paragraph "Credit", Section 11: credit for the second entry of Λ).** Replace "The Orlicz part is the classical argument of C. Pérez with the complementary function" by: "The Orlicz part, that is, the functional ⟨σ⟩_Q/‖s^{1/2}‖²_{A,Q}, the joint bump theorem for densities with it, and its comparison with the Orlicz norm (Theorem 2(ii), (iii)), is due to K. Li, *Two weight inequalities for bilinear forms*, Collect. Math. 68 (2017), 129–144, arXiv:1511.07250, Theorem 5.5 and Remark 5.7; the maximal theorem for M_A is due to C. Pérez. A. K. Lerner (Proc. AMS 150 (2022), arXiv:2008.05866) treats both functionals as examples of one packing property: Proposition 3.1, (3.1) there is Lemma 4.2 here, Proposition 3.3 is the first entry, Section 5.1 the second one." In Section 11 the list "New as far as I can tell" now reads: "(1) the minimum of the two functionals, which covers measures with both parts (one line, because 1/min(a,b) ≤ 1/a+1/b); (2) the statement for T_μ with arbitrary measures; (3) Theorem 3, which is elementary." Remark 5.4 is Lerner's Proposition 3.1 in joint form.
+
+**F2 (Lemma 5.1).** The average over the modulations e^{iξ·(x−y)/δ} is the argument of C. Liaw and S. Treil, *Regularizations of general singular integral operators*, Rev. Mat. Iberoam. 29 (2013), 53–74, arXiv:1010.6184 (Lemma 2.1, Corollary 2.11, Proposition 2.12), a paper which the source cites in the subsection of the question. With their theorem Section 5 can be replaced by a few lines (Proposition (A1) of the audit).
+
+**F3 (header, Theorem 3).** "for μ = δ_0 it is equivalent to boundedness when ν is regular" means: for μ = δ_0 and *absolutely continuous* ν with the hypotheses of Theorem 3(ii), all T_μ are bounded if and only if D(μ,ν) < ∞ for some admissible pairs, *which depend on ν*. For singular ν this is false: if ν = Σ_{k≥1}4^{−kn}k^{−2}δ_{2^{−k}e_1}, all T_μ are bounded, but D(μ,ν) = ∞ for all admissible pairs (Proposition (A2) of the audit).
+
+**F4 (Section 10, "What stays open").** Delete "a bump that is invariant under (μ,ν) → (tμ,t^{−1}ν) and finite for interesting singular pairs; separated versions with the functional Λ". The first exists trivially (Λ_Q = ψ_0(ℓ(Q)), Σ1/ψ_0(2^k) < ∞). Separated versions with the first entry follow from the theorems of Rahm–Spencer and Lerner for sparse operators by the transference of Section 5, for arbitrary measures; for singular pairs they are better than Theorem 1: sup_Q⟨μ⟩_Q⟨ν⟩_Q(1+|log⟨μ⟩_Q|+|log⟨ν⟩_Q|)^{1+ε} < ∞ for one ε > 0 is sufficient for all T_μ and arbitrary measures, and ε = 0 is not (Proposition (A3) of the audit; second proof in `blind_reconstruction_A2.md`).
+
+**F5 (Section 10).** For absolutely continuous measures D(μ,ν) < ∞ *is implied by* the Orlicz condition of the source; "reduces to" is to be read in this sense only.
+
+**F6 (Section 11).** Rahm's theorems (Analysis Math. 49 (2023)) are for fractional sparse operators from L^p to L^q with p < q.
+
+**F7 (Section 9).** The numbers belong to one run (seed 11); with seed 5 the program gives 0.92 instead of 0.64, 2.54 instead of 2.2, and 0.47, 0.22, 0.19, 0.16 in part (2), where D is taken over the intervals with end points at atoms. In the code, "Prop. 4.4" is Proposition 4.3.
+
+**F8 (Lemma 5.2, title).** The error is not positive; it is dominated by one-scale averages.
+
+**F9 (Section 13).** The proposed text is replaced by the text on the sheet N019. One pair (ψ,A) for both measures is no loss of generality: ψ = min(ψ_1,ψ_2) and A = A_1+A_2 are admissible and do not increase D.

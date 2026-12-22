@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # Numerical illustration (evidence only, not part of the proof) of section 7 of constructor_A.md:
-# f = F*(1+h), F = z^n e^{z/R}, n = R^2, with a random polynomial-type perturbation of relative size <= R^{-3}
+# f = F*(1+h), F = z^n e^{z/R}, n = R^2, with a random Laurent-polynomial perturbation of relative size <= R^{-3}
 # on the annulus; ascending curves from S = {| |z|-R | <= sqrt(log R), |arg z| <= pi-0.1} are followed to a critical point.
 import numpy as np
 
@@ -11,17 +11,18 @@ def run(R, ngrid=60):
     n = R * R
     d = np.sqrt(np.log(R))
     D = d + 1
-    ks = np.arange(-n // 2, n // 2 + 1)
+    ks = np.arange(-6, 7)
     amp = np.exp(-np.abs(ks) * D / R) / (1 + np.abs(ks)) ** 2      # keeps |h| bounded on the annulus
     co = amp * (rng.normal(size=ks.size) + 1j * rng.normal(size=ks.size))
-    th = np.linspace(0, 2 * np.pi, 4 * ks.size, endpoint=False)
+    th = np.linspace(0, 2 * np.pi, 400, endpoint=False)
 
     def series(z, der=0):
-        z = np.asarray(z)
-        w = z[..., None] / R
-        if der == 0:
-            return np.sum(co * w ** ks, axis=-1)
-        return np.sum(co * ks * w ** (ks - 1), axis=-1) / R
+        w = np.asarray(z) / R
+        c = co if der == 0 else co * ks / R
+        out = np.zeros_like(w)
+        for a in c[::-1]:                      # Horner, then the factor w^{-6} (or w^{-7})
+            out = out * w + a
+        return out * w ** (ks[0] - (1 if der else 0))
 
     sup = max(np.max(np.abs(series((R + s) * np.exp(1j * th)))) for s in (-D, D))
     scale = R ** -3.0 / sup
@@ -42,7 +43,7 @@ def run(R, ngrid=60):
     spread = np.max(np.abs(z - z[0]))
     area = (2 * np.pi - 0.2) * 2 * R * d
     print("R=%2d: %d starting points, spread of the limits %.2e, |p-R| = %.3f, |grad U(p)| = %.1e, |S|/pi = %.1f"
-          % (R, z.size, spread, abs(z[0] - R), np.max(np.abs(grad(z))), area / np.pi))
+          % (R, z.size, spread, abs(z[0] - R), np.max(np.abs(grad(z))), area / np.pi), flush=True)
 
 
 for R in (8, 12, 16):

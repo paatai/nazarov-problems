@@ -132,5 +132,8 @@ $$\Bigl|\log\frac{|W(\tau,y)|}{|W(\tau,y')|}+\sqrt{r_0}\operatorname{Im}(y-y')\B
 *Numerical check* (`code_A/check_nonvanishing.py`, $dn=du/\log^2u$ discretized, contour through the critical point, $r_0=10^8,10^{10}$, $\kappa=0.9,0.3$): the left side of the estimate in Step 1 divided by $\sqrt{r_0}|y-y'|(|\xi|+\max|z|)$ is at most $0.28$; $\log\bigl|\frac{W(\mathsf y(x))}{W(\mathsf y(x^\flat))}\bigr|/(\sqrt{r_0}s)\le-1.47$ and $-0.47$, also for $s=10^{-4}$;
 $|u|$ is at least $0.70$ times the larger of the two terms on the whole circle.
 
+*End-to-end check for actual classes* (`code_A/check_general_class.py`; constants of the paper: $\eta=\frac\kappa{80}$, $c=\frac\kappa6$, $\Lambda(\varrho)=\sup\{\mu:\omega(\mu)\le\frac\kappa6\varrho\}$): for $\lambda_l=\min(\lambda_1l^{3/2},l\log^2(l+2))$ (nearly critical) and $\lambda_l=l^{3/2}$, $\kappa=0.9,0.3$, $r_0=10^8,10^{10}$, complex $\tau$ on the circle $|\tau-\tau_0|=\eta\mathsf N_0/r_0$:
+$\mathsf N(r)\Lambda(\sqrt r)r^{-3/2}\ge15$ (needed: $\ge1$); $|\log|W(\tau,y')/W(\tau,y)||\le1.0$ for $|y'-y|\le r_0^{-1/2}$ (needed: $\le3$); $\log|W(\mathsf y(x))/W(\mathsf y(x^\flat))|/(\sqrt{r_0}s)\le-1.63\,\kappa$ (needed: $\le-\kappa$); $m!\,(\eta\mathsf N_0/r_0)^{-m}e^{-\frac\kappa6\sqrt{r_0}}\le(2e^{\kappa/6}/\eta)^mM_m$ for all $m\le4\cdot10^6$.
+
 The statements that are not covered by `blind_statements_A.md` and `blind_statements_A2.md` are in `blind_statements_A3.md`.
 

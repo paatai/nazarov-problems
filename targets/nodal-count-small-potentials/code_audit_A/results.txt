@@ -1,0 +1,319 @@
+Curated by Paata Ivanisvili
+Output of the scripts in this folder (hostile audit A, 21 December 2026).
+
+==================== test_count.py: calibration of the counter. For Y_l^m with crossings off the grid lines the crossings are exact and the counter joins some of them; for the potentials with epsilon != 0 the only exact crossings lie on the coordinate planes, between grid lines, and are recognised (see check_quarter.py)
+Y_12^0 count (13, {'cells': 0, 'changed': 0, 'crossings': 0, 'raw': 13, 'resolved': 13, 'unresolved_area': 0.0}) exact 13
+Y_12^5 count (80, {'cells': 70, 'changed': 50, 'crossings': 70, 'raw': 88, 'resolved': 80, 'unresolved_area': 0.0}) exact 80
+Y_12^12 count (24, {'cells': 0, 'changed': 0, 'crossings': 0, 'raw': 25, 'resolved': 24, 'unresolved_area': 0.012231025004070426}) exact 24
+Y_30^7 count (336, {'cells': 322, 'changed': 136, 'crossings': 322, 'raw': 360, 'resolved': 336, 'unresolved_area': 3.93462596534683e-05}) exact 336
+rotated Y_20^6 by 0.3 counts [(33, {'cells': 80, 'changed': 24, 'crossings': 4, 'raw': 105, 'resolved': 33, 'unresolved_area': 4.8179548075930005e-05}), (17, {'cells': 96, 'changed': 48, 'crossings': 0, 'raw': 121, 'resolved': 17, 'unresolved_area': 1.7983676092062432e-05})] exact 180 or fewer after rounding of crossings
+rotated Y_20^6 by 0.7 counts [(37, {'cells': 40, 'changed': 12, 'crossings': 0, 'raw': 69, 'resolved': 37, 'unresolved_area': 3.514969458896558e-05}), (23, {'cells': 32, 'changed': 20, 'crossings': 0, 'raw': 53, 'resolved': 21, 'unresolved_area': 2.2460692917877734e-05})] exact 180 or fewer after rounding of crossings
+rotated Y_20^6 by 1.1 counts [(29, {'cells': 44, 'changed': 20, 'crossings': 4, 'raw': 73, 'resolved': 29, 'unresolved_area': 0.0}), (25, {'cells': 32, 'changed': 12, 'crossings': 0, 'raw': 56, 'resolved': 25, 'unresolved_area': 1.555094421143969e-05})] exact 180 or fewer after rounding of crossings
+random, n = 40 D/n^2 (24 ppw, 48 ppw): [0.06604167 0.06604167] sd [0.00757486 0.007348  ] max |difference| 2
+random, n = 80 D/n^2 (24 ppw, 48 ppw): [0.05984375 0.05973958] sd [0.00401414 0.00398837] max |difference| 2
+
+==================== main_counts.py 320/160, compression, resolved domains (final run)
+n=320 L=0 t=1.0 eps=-2.0: 641 eigenvalues, saddle value of the average 0.2500, in window (0.02,0.15) above it: 62  [0.1s]
+  mu-saddle=0.0201 class=6 D=[1072] D/n^2=[0.0105] D/n=3.35 crossings=1070 (all labels 1072, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.0566 class=6 D=[1052] D/n^2=[0.0103] D/n=3.29 crossings=1050 (all labels 1052, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.0987 class=6 D=[838] D/n^2=[0.0082] D/n=2.62 crossings=836 (all labels 838, area fraction with |f|<1e-10 max: 0.006)
+  mu-saddle=0.1453 class=0 D=[425] D/n^2=[0.0042] D/n=1.33 crossings=0 (all labels 564, area fraction with |f|<1e-10 max: 0.021)
+mean D/n^2 [0.00827], max D/n^2 [0.01047], mean D/n [2.646]  [167.7s]
+n=160 L=0 t=1.0 eps=-2.0: 321 eigenvalues, saddle value of the average 0.2500, in window (0.02,0.15) above it: 30  [0.3s]
+  mu-saddle=0.0263 class=3 D=[424] D/n^2=[0.0166] D/n=2.65 crossings=420 (all labels 424, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.0406 class=3 D=[428] D/n^2=[0.0167] D/n=2.67 crossings=424 (all labels 428, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.0559 class=3 D=[432] D/n^2=[0.0169] D/n=2.70 crossings=428 (all labels 432, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.0721 class=3 D=[436] D/n^2=[0.017] D/n=2.73 crossings=432 (all labels 436, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.0891 class=3 D=[440] D/n^2=[0.0172] D/n=2.75 crossings=436 (all labels 440, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.1068 class=3 D=[444] D/n^2=[0.0173] D/n=2.77 crossings=440 (all labels 444, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.1253 class=5 D=[448] D/n^2=[0.0175] D/n=2.80 crossings=318 (all labels 448, area fraction with |f|<1e-10 max: 0.000)
+  mu-saddle=0.1443 class=3 D=[452] D/n^2=[0.0177] D/n=2.83 crossings=448 (all labels 452, area fraction with |f|<1e-10 max: 0.000)
+mean D/n^2 [0.01711], max D/n^2 [0.01766], mean D/n [2.738]  [84.6s]
+
+==================== main_counts.py 40, 80: full operator -Delta + tV, degrees n-8..n+8, t = 1; and n = 40, degrees n-12..n+12, t = 5
+n=40 L=8 t=1.0 eps=-2.0: 81 eigenvalues, saddle value of the average 0.2500, in window (0.02,0.15) above it: 8  [0.1s]
+  mu-saddle=0.0440 class=6 D=[132] D/n^2=[0.0825] D/n=3.30 crossings=130
+  mu-saddle=0.0451 class=0 D=[55] D/n^2=[0.0344] D/n=1.38 crossings=0
+  mu-saddle=0.0759 class=3 D=[108] D/n^2=[0.0675] D/n=2.70 crossings=104
+  mu-saddle=0.0761 class=5 D=[108] D/n^2=[0.0675] D/n=2.70 crossings=78
+  mu-saddle=0.1107 class=6 D=[128] D/n^2=[0.08] D/n=3.20 crossings=126
+  mu-saddle=0.1107 class=0 D=[57] D/n^2=[0.0356] D/n=1.43 crossings=0
+  mu-saddle=0.1480 class=3 D=[112] D/n^2=[0.07] D/n=2.80 crossings=108
+  mu-saddle=0.1480 class=5 D=[112] D/n^2=[0.07] D/n=2.80 crossings=78
+mean D/n^2 [0.06344], max D/n^2 [0.0825], mean D/n [2.538]  [0.5s]
+n=80 L=8 t=1.0 eps=-2.0: 161 eigenvalues, saddle value of the average 0.2500, in window (0.02,0.15) above it: 14  [0.2s]
+  mu-saddle=0.0321 class=3 D=[212] D/n^2=[0.0331] D/n=2.65 crossings=208
+  mu-saddle=0.0323 class=5 D=[212] D/n^2=[0.0331] D/n=2.65 crossings=158
+  mu-saddle=0.0468 class=6 D=[264] D/n^2=[0.0413] D/n=3.30 crossings=262
+  mu-saddle=0.0469 class=0 D=[109] D/n^2=[0.017] D/n=1.36 crossings=0
+  mu-saddle=0.0625 class=3 D=[216] D/n^2=[0.0338] D/n=2.70 crossings=212
+  mu-saddle=0.0625 class=5 D=[216] D/n^2=[0.0338] D/n=2.70 crossings=158
+  mu-saddle=0.0790 class=0 D=[111] D/n^2=[0.0173] D/n=1.39 crossings=0
+  mu-saddle=0.0962 class=3 D=[220] D/n^2=[0.0344] D/n=2.75 crossings=216
+  mu-saddle=0.0962 class=5 D=[220] D/n^2=[0.0344] D/n=2.75 crossings=158
+  mu-saddle=0.1142 class=6 D=[256] D/n^2=[0.04] D/n=3.20 crossings=254
+  mu-saddle=0.1142 class=0 D=[113] D/n^2=[0.0177] D/n=1.41 crossings=0
+  mu-saddle=0.1328 class=5 D=[224] D/n^2=[0.035] D/n=2.80 crossings=158
+mean D/n^2 [0.0309], max D/n^2 [0.04125], mean D/n [2.472]  [3.5s]
+n=40 L=12 t=5.0 eps=-2.0: 81 eigenvalues, saddle value of the average 0.2500, in window (0.02,0.15) above it: 9  [0.1s]
+  mu-saddle=0.0202 class=5 D=[104] D/n^2=[0.065] D/n=2.60 crossings=78
+  mu-saddle=0.0443 class=6 D=[132] D/n^2=[0.0825] D/n=3.30 crossings=130
+  mu-saddle=0.0455 class=0 D=[55] D/n^2=[0.0344] D/n=1.38 crossings=0
+  mu-saddle=0.0761 class=3 D=[108] D/n^2=[0.0675] D/n=2.70 crossings=104
+  mu-saddle=0.0763 class=5 D=[108] D/n^2=[0.0675] D/n=2.70 crossings=78
+  mu-saddle=0.1108 class=6 D=[128] D/n^2=[0.08] D/n=3.20 crossings=126
+  mu-saddle=0.1108 class=0 D=[57] D/n^2=[0.0356] D/n=1.43 crossings=0
+  mu-saddle=0.1480 class=3 D=[112] D/n^2=[0.07] D/n=2.80 crossings=108
+  mu-saddle=0.1480 class=5 D=[112] D/n^2=[0.07] D/n=2.80 crossings=78
+mean D/n^2 [0.06361], max D/n^2 [0.0825], mean D/n [2.544]  [0.6s]
+
+==================== generic_counts.py: potential without symmetries, seed 1, n = 40, 80
+n=40 L=6 t=1.0 eps=-2.0 eta=0.1 seed=1: saddle value 0.2245 at (y=[-0.005 -0.019]), 8 shifts in the window, eigenvalues in [-0.239,1.483] [0.5s]
+  mu-saddle=0.02023 gap=3.8e-03 D=25 D/n^2=0.0156 D/n=0.62 exact crossings=0
+  mu-saddle=0.02399 gap=3.8e-03 D=29 D/n^2=0.0181 D/n=0.72 exact crossings=0
+  mu-saddle=0.04980 gap=7.3e-04 D=27 D/n^2=0.0169 D/n=0.68 exact crossings=0
+  mu-saddle=0.05054 gap=7.3e-04 D=27 D/n^2=0.0169 D/n=0.68 exact crossings=0
+  mu-saddle=0.08203 gap=1.0e-04 D=28 D/n^2=0.0175 D/n=0.70 exact crossings=0
+  mu-saddle=0.08213 gap=1.0e-04 D=37 D/n^2=0.0231 D/n=0.93 exact crossings=0
+  mu-saddle=0.11707 gap=1.2e-05 D=35 D/n^2=0.0219 D/n=0.88 exact crossings=0
+  mu-saddle=0.11708 gap=1.2e-05 D=35 D/n^2=0.0219 D/n=0.88 exact crossings=0
+mean D/n^2 = 0.0190, max 0.0231, mean D/n = 0.76  [2.8s]
+n=80 L=4 t=1.0 eps=-2.0 eta=0.1 seed=1: saddle value 0.2245 at (y=[-0.005 -0.019]), 16 shifts in the window, eigenvalues in [-0.253,1.492] [0.5s]
+  mu-saddle=0.02364 gap=3.8e-04 D=34 D/n^2=0.0053 D/n=0.42 exact crossings=0
+  mu-saddle=0.02402 gap=3.8e-04 D=48 D/n^2=0.0075 D/n=0.60 exact crossings=0
+  mu-saddle=0.03769 gap=7.0e-05 D=36 D/n^2=0.0056 D/n=0.45 exact crossings=0
+  mu-saddle=0.05257 gap=1.1e-05 D=35 D/n^2=0.0055 D/n=0.44 exact crossings=0
+  mu-saddle=0.06842 gap=1.5e-06 D=45 D/n^2=0.0070 D/n=0.56 exact crossings=0
+  mu-saddle=0.08508 gap=1.8e-07 D=47 D/n^2=0.0073 D/n=0.59 exact crossings=0
+  mu-saddle=0.10249 gap=2.1e-08 D=47 D/n^2=0.0073 D/n=0.59 exact crossings=0
+  mu-saddle=0.10249 gap=2.1e-08 D=48 D/n^2=0.0075 D/n=0.60 exact crossings=0
+  mu-saddle=0.13935 gap=2.0e-10 D=55 D/n^2=0.0086 D/n=0.69 exact crossings=0
+  mu-saddle=0.13935 gap=2.0e-10 D=61 D/n^2=0.0095 D/n=0.76 exact crossings=0
+  random combination of the pair at mu-saddle=0.10249: D=55 D/n=0.69
+  random combination of the pair at mu-saddle=0.13935: D=47 D/n=0.59
+mean D/n^2 = 0.0071, max 0.0095, mean D/n = 0.57  [10.5s]
+
+==================== generic_counts.py: n = 160, and seeds 2, 3
+n=160 L=2 t=1.0 eps=-2.0 eta=0.1 seed=1: saddle value 0.2245 at (y=[-0.005 -0.019]), 30 shifts in the window, eigenvalues in [-0.259,1.497] [4.5s]
+  mu-saddle=0.02478 gap=7.0e-06 D=53 D/n^2=0.0021 D/n=0.33 exact crossings=0
+  mu-saddle=0.02479 gap=7.0e-06 D=45 D/n^2=0.0018 D/n=0.28 exact crossings=0
+  mu-saddle=0.05386 gap=4.5e-09 D=57 D/n^2=0.0022 D/n=0.36 exact crossings=0
+  mu-saddle=0.06175 gap=6.2e-10 D=59 D/n^2=0.0023 D/n=0.37 exact crossings=0
+  mu-saddle=0.09532 gap=0.0e+00 D=61 D/n^2=0.0024 D/n=0.38 exact crossings=0
+  mu-saddle=0.09532 gap=0.0e+00 D=67 D/n^2=0.0026 D/n=0.42 exact crossings=0
+  mu-saddle=0.14129 gap=0.0e+00 D=77 D/n^2=0.0030 D/n=0.48 exact crossings=0
+  mu-saddle=0.14129 gap=0.0e+00 D=65 D/n^2=0.0025 D/n=0.41 exact crossings=0
+  random combination of the pair at mu-saddle=0.09532: D=73 D/n=0.46
+  random combination of the pair at mu-saddle=0.14129: D=77 D/n=0.48
+mean D/n^2 = 0.0024, max 0.0030, mean D/n = 0.38  [314.9s]
+n=40 L=5 t=1.0 eps=-1.0 eta=0.1 seed=2: saddle value 0.5931 at (y=[ 0.007 -0.02 ]), 8 shifts in the window, eigenvalues in [0.132,1.449] [0.9s]
+  mu-saddle=0.02746 gap=1.2e-03 D=17 D/n^2=0.0106 D/n=0.42 exact crossings=0
+  mu-saddle=0.02866 gap=1.2e-03 D=25 D/n^2=0.0156 D/n=0.62 exact crossings=0
+  mu-saddle=0.05055 gap=1.9e-04 D=27 D/n^2=0.0169 D/n=0.68 exact crossings=0
+  mu-saddle=0.05074 gap=1.9e-04 D=25 D/n^2=0.0156 D/n=0.62 exact crossings=0
+  mu-saddle=0.07562 gap=2.5e-05 D=15 D/n^2=0.0094 D/n=0.38 exact crossings=0
+  mu-saddle=0.07565 gap=2.5e-05 D=29 D/n^2=0.0181 D/n=0.72 exact crossings=0
+  mu-saddle=0.10259 gap=2.6e-06 D=21 D/n^2=0.0131 D/n=0.53 exact crossings=0
+  mu-saddle=0.10259 gap=2.6e-06 D=33 D/n^2=0.0206 D/n=0.82 exact crossings=0
+mean D/n^2 = 0.0150, max 0.0206, mean D/n = 0.60  [13.6s]
+n=80 L=3 t=1.0 eps=-1.0 eta=0.1 seed=2: saddle value 0.5931 at (y=[ 0.007 -0.02 ]), 14 shifts in the window, eigenvalues in [0.121,1.458] [1.8s]
+  mu-saddle=0.02990 gap=4.1e-05 D=32 D/n^2=0.0050 D/n=0.40 exact crossings=0
+  mu-saddle=0.02994 gap=4.1e-05 D=43 D/n^2=0.0067 D/n=0.54 exact crossings=0
+  mu-saddle=0.04115 gap=6.4e-06 D=40 D/n^2=0.0063 D/n=0.50 exact crossings=0
+  mu-saddle=0.05302 gap=8.8e-07 D=35 D/n^2=0.0055 D/n=0.44 exact crossings=0
+  mu-saddle=0.06547 gap=1.1e-07 D=41 D/n^2=0.0064 D/n=0.51 exact crossings=0
+  mu-saddle=0.06547 gap=1.1e-07 D=47 D/n^2=0.0073 D/n=0.59 exact crossings=0
+  mu-saddle=0.07844 gap=1.2e-08 D=45 D/n^2=0.0070 D/n=0.56 exact crossings=0
+  mu-saddle=0.09189 gap=1.3e-09 D=33 D/n^2=0.0052 D/n=0.41 exact crossings=0
+  mu-saddle=0.10579 gap=1.2e-10 D=33 D/n^2=0.0052 D/n=0.41 exact crossings=0
+  mu-saddle=0.10579 gap=1.2e-10 D=61 D/n^2=0.0095 D/n=0.76 exact crossings=0
+  random combination of the pair at mu-saddle=0.06547: D=53 D/n=0.66
+  random combination of the pair at mu-saddle=0.10579: D=65 D/n=0.81
+mean D/n^2 = 0.0064, max 0.0095, mean D/n = 0.51  [92.4s]
+n=160 L=2 t=1.0 eps=-1.0 eta=0.1 seed=2: saddle value 0.5931 at (y=[ 0.007 -0.02 ]), 32 shifts in the window, eigenvalues in [0.115,1.462] [3.6s]
+  mu-saddle=0.02034 gap=3.1e-06 D=53 D/n^2=0.0021 D/n=0.33 exact crossings=0
+  mu-saddle=0.02034 gap=3.1e-06 D=65 D/n^2=0.0025 D/n=0.41 exact crossings=0
+  mu-saddle=0.04821 gap=2.7e-10 D=61 D/n^2=0.0024 D/n=0.38 exact crossings=0
+  mu-saddle=0.04821 gap=2.7e-10 D=75 D/n^2=0.0029 D/n=0.47 exact crossings=0
+  mu-saddle=0.07990 gap=0.0e+00 D=76 D/n^2=0.0030 D/n=0.47 exact crossings=0
+  mu-saddle=0.07990 gap=0.0e+00 D=73 D/n^2=0.0029 D/n=0.46 exact crossings=0
+  mu-saddle=0.11459 gap=0.0e+00 D=105 D/n^2=0.0041 D/n=0.66 exact crossings=0
+  mu-saddle=0.11459 gap=0.0e+00 D=83 D/n^2=0.0032 D/n=0.52 exact crossings=1
+  random combination of the pair at mu-saddle=0.04821: D=69 D/n=0.43
+  random combination of the pair at mu-saddle=0.07990: D=79 D/n=0.49
+  random combination of the pair at mu-saddle=0.11459: D=97 D/n=0.61
+mean D/n^2 = 0.0029, max 0.0041, mean D/n = 0.46  [257.5s]
+n=40 L=5 t=1.0 eps=0.5 eta=0.05 seed=3: saddle value 1.1782 at (y=[0.028 0.002]), 8 shifts in the window, eigenvalues in [0.697,1.466] [0.6s]
+  mu-saddle=0.03212 gap=3.9e-06 D=23 D/n^2=0.0144 D/n=0.57 exact crossings=0
+  mu-saddle=0.03212 gap=3.9e-06 D=13 D/n^2=0.0081 D/n=0.33 exact crossings=0
+  mu-saddle=0.04653 gap=1.9e-07 D=17 D/n^2=0.0106 D/n=0.42 exact crossings=0
+  mu-saddle=0.04653 gap=1.9e-07 D=41 D/n^2=0.0256 D/n=1.02 exact crossings=0
+  mu-saddle=0.06274 gap=6.6e-09 D=23 D/n^2=0.0144 D/n=0.57 exact crossings=0
+  mu-saddle=0.06274 gap=6.6e-09 D=13 D/n^2=0.0081 D/n=0.33 exact crossings=0
+  mu-saddle=0.08070 gap=1.8e-10 D=17 D/n^2=0.0106 D/n=0.42 exact crossings=0
+  mu-saddle=0.08070 gap=1.8e-10 D=39 D/n^2=0.0244 D/n=0.97 exact crossings=0
+  random combination of the pair at mu-saddle=0.04653: D=37 D/n=0.93
+  random combination of the pair at mu-saddle=0.06274: D=15 D/n=0.38
+  random combination of the pair at mu-saddle=0.08070: D=39 D/n=0.97
+mean D/n^2 = 0.0145, max 0.0256, mean D/n = 0.58  [16.1s]
+n=80 L=3 t=1.0 eps=0.5 eta=0.05 seed=3: saddle value 1.1782 at (y=[0.028 0.002]), 20 shifts in the window, eigenvalues in [0.691,1.474] [1.6s]
+  mu-saddle=0.02152 gap=1.1e-07 D=37 D/n^2=0.0058 D/n=0.46 exact crossings=0
+  mu-saddle=0.02152 gap=1.1e-07 D=61 D/n^2=0.0095 D/n=0.76 exact crossings=0
+  mu-saddle=0.03446 gap=3.5e-10 D=31 D/n^2=0.0048 D/n=0.39 exact crossings=0
+  mu-saddle=0.03446 gap=3.5e-10 D=55 D/n^2=0.0086 D/n=0.69 exact crossings=0
+  mu-saddle=0.04930 gap=5.3e-13 D=63 D/n^2=0.0098 D/n=0.79 exact crossings=0
+  mu-saddle=0.05739 gap=0.0e+00 D=15 D/n^2=0.0023 D/n=0.19 exact crossings=0
+  mu-saddle=0.06594 gap=0.0e+00 D=63 D/n^2=0.0098 D/n=0.79 exact crossings=0
+  mu-saddle=0.07492 gap=0.0e+00 D=23 D/n^2=0.0036 D/n=0.29 exact crossings=0
+  mu-saddle=0.09421 gap=0.0e+00 D=29 D/n^2=0.0045 D/n=0.36 exact crossings=0
+  mu-saddle=0.09421 gap=0.0e+00 D=25 D/n^2=0.0039 D/n=0.31 exact crossings=0
+  random combination of the pair at mu-saddle=0.02152: D=57 D/n=0.71
+  random combination of the pair at mu-saddle=0.03446: D=43 D/n=0.54
+  random combination of the pair at mu-saddle=0.09421: D=25 D/n=0.31
+mean D/n^2 = 0.0063, max 0.0098, mean D/n = 0.50  [110.3s]
+
+==================== eps_scan.py 40,80,160 0,-0.1,0.3,1 40 8
+eps=  0.00 n=  40:  8 functions, D/n^2 mean 0.3020 min 0.2725 max 0.3375;  D/n mean 12.08;  all labels: D/n^2 mean 0.3020; max fraction of the area with |f| < 1e-10 max: 0.000
+eps=  0.00 n=  80:  8 functions, D/n^2 mean 0.2887 min 0.2637 max 0.3294;  D/n mean 23.09;  all labels: D/n^2 mean 0.2887; max fraction of the area with |f| < 1e-10 max: 0.000
+eps=  0.00 n= 160:  8 functions, D/n^2 mean 0.2816 min 0.2543 max 0.3136;  D/n mean 45.06;  all labels: D/n^2 mean 0.2851; max fraction of the area with |f| < 1e-10 max: 0.077
+eps= -0.10 n=  40:  8 functions, D/n^2 mean 0.0571 min 0.0344 max 0.0750;  D/n mean 2.28;  all labels: D/n^2 mean 0.0571; max fraction of the area with |f| < 1e-10 max: 0.000
+eps= -0.10 n=  80:  8 functions, D/n^2 mean 0.0369 min 0.0338 max 0.0419;  D/n mean 2.95;  all labels: D/n^2 mean 0.0369; max fraction of the area with |f| < 1e-10 max: 0.001
+eps= -0.10 n= 160:  8 functions, D/n^2 mean 0.0115 min 0.0089 max 0.0189;  D/n mean 1.84;  all labels: D/n^2 mean 0.0208; max fraction of the area with |f| < 1e-10 max: 0.069
+eps=  0.30 n=  40:  8 functions, D/n^2 mean 0.0496 min 0.0256 max 0.0800;  D/n mean 1.98;  all labels: D/n^2 mean 0.0496; max fraction of the area with |f| < 1e-10 max: 0.000
+eps=  0.30 n=  80:  8 functions, D/n^2 mean 0.0254 min 0.0127 max 0.0387;  D/n mean 2.03;  all labels: D/n^2 mean 0.0254; max fraction of the area with |f| < 1e-10 max: 0.000
+eps=  0.30 n= 160:  8 functions, D/n^2 mean 0.0126 min 0.0066 max 0.0195;  D/n mean 2.01;  all labels: D/n^2 mean 0.0160; max fraction of the area with |f| < 1e-10 max: 0.094
+eps=  1.00 n=  40:  2 functions, D/n^2 mean 0.0650 min 0.0500 max 0.0800;  D/n mean 2.60;  all labels: D/n^2 mean 0.0650; max fraction of the area with |f| < 1e-10 max: 0.000
+eps=  1.00 n=  80:  4 functions, D/n^2 mean 0.0201 min 0.0106 max 0.0322;  D/n mean 1.61;  all labels: D/n^2 mean 0.0201; max fraction of the area with |f| < 1e-10 max: 0.088
+eps=  1.00 n= 160:  8 functions, D/n^2 mean 0.0093 min 0.0054 max 0.0129;  D/n mean 1.49;  all labels: D/n^2 mean 0.0550; max fraction of the area with |f| < 1e-10 max: 0.314
+
+==================== check_lemma83.py
+d=(0, 1, 2): (8.1) error 8.9e-16; (8.2) error 1.0e-15; (8.3) error 4.9e-08
+d=(-1.3, 0.2, 0.9): (8.1) error 2.5e-16; (8.2) error 8.9e-16; (8.3) error 4.7e-08
+d=(2.0, 2.4, 7.0): (8.1) error 3.6e-15; (8.2) error 4.0e-15; (8.3) error 1.8e-07
+eta0=0.01: complement of K has fraction 0.3542 of the area, eta1 = 0.0524; eps=2.6e-03: (g2) violations 0/4500, min (g3) gap/|eps| = 8.10e-03; eps=-2.6e-03: (g2) violations 0/4500, min (g3) gap/|eps| = 8.08e-03
+eta0=0.003: complement of K has fraction 0.2193 of the area, eta1 = 0.0298; eps=1.5e-03: (g2) violations 0/4500, min (g3) gap/|eps| = 1.66e-03; eps=-1.5e-03: (g2) violations 0/4500, min (g3) gap/|eps| = 1.75e-03
+eta0=0.001: complement of K has fraction 0.1165 of the area, eta1 = 0.0008; eps=3.8e-05: (g2) violations 0/4500, min (g3) gap/|eps| = 2.08e-05; eps=-3.8e-05: (g2) violations 0/4500, min (g3) gap/|eps| = 2.20e-05
+eta0=0.0001: complement of K has fraction 0.0297 of the area, eta1 = 0.0000; eps=3.8e-07: (g2) violations 0/4500, min (g3) gap/|eps| = 3.26e-07; eps=-3.8e-07: (g2) violations 0/4500, min (g3) gap/|eps| = 2.03e-07
+(g1) eps=-2.0, mu-saddle=0.02: components of {average > mu}: 2; each contains +-e1 (antipodal caps)
+(g1) eps=-2.0, mu-saddle=0.15: components of {average > mu}: 2; each contains +-e1 (antipodal caps)
+(g1) eps=-0.1, mu-saddle=0.02: components of {average > mu}: 2; each contains +-e1 (antipodal caps)
+(g1) eps=-0.1, mu-saddle=0.15: components of {average > mu}: 2; each contains +-e1 (antipodal caps)
+(g1) eps=0.1, mu-saddle=0.02: components of {average > mu}: 2; each contains +-e1 (antipodal caps)
+(g1) eps=0.1, mu-saddle=0.15: components of {average > mu}: 2; each contains +-e1 (antipodal caps)
+
+==================== check_amplitudes.py 80 -2 0 0 0.33 12
+n=80 eps=-2.0 eta=0.0 L=0: mu=0.32895, period T=4.6203 (steps 462)
+  x=[0.019 0.743 0.669]: |a1|^2/rho1=0.997 |a2|^2/rho2=0.995; rho1/rho2=0.997 fitted ratio 0.999; relative residual 0.014
+  x=[ 0.855 -0.287 -0.432]: |a1|^2/rho1=1.039 |a2|^2/rho2=1.046; rho1/rho2=0.907 fitted ratio 0.901; relative residual 0.081
+  x=[-0.892 -0.229  0.39 ]: |a1|^2/rho1=1.171 |a2|^2/rho2=1.164; rho1/rho2=1.052 fitted ratio 1.058; relative residual 0.146
+  x=[ 0.181 -0.713 -0.677]: |a1|^2/rho1=1.012 |a2|^2/rho2=1.011; rho1/rho2=1.025 fitted ratio 1.026; relative residual 0.015
+  x=[ 0.332 -0.647  0.687]: |a1|^2/rho1=1.005 |a2|^2/rho2=1.004; rho1/rho2=0.955 fitted ratio 0.956; relative residual 0.019
+  x=[-0.695 -0.692  0.194]: |a1|^2/rho1=0.999 |a2|^2/rho2=1.006; rho1/rho2=1.040 fitted ratio 1.033; relative residual 0.020
+  12 points: |a_i|^2/rho_i mean 1.016 sd 0.048; max |log(fitted ratio/predicted ratio)| 0.010 median 0.004; residual median 0.023
+
+==================== check_amplitudes.py 120 -1 0.15 3 0.75 12
+n=120 eps=-1.0 eta=0.15 L=3: mu=0.75240, period T=5.1965 (steps 519)
+  x=[0.019 0.743 0.669]: |a1|^2/rho1=1.001 |a2|^2/rho2=1.004; rho1/rho2=0.981 fitted ratio 0.978; relative residual 0.009
+  x=[ 0.855 -0.287 -0.432]: |a1|^2/rho1=1.050 |a2|^2/rho2=1.065; rho1/rho2=0.978 fitted ratio 0.964; relative residual 0.124
+  x=[-0.397 -0.686  0.61 ]: |a1|^2/rho1=1.003 |a2|^2/rho2=1.008; rho1/rho2=1.126 fitted ratio 1.121; relative residual 0.014
+  x=[-0.706 -0.663 -0.25 ]: |a1|^2/rho1=1.006 |a2|^2/rho2=0.998; rho1/rho2=0.929 fitted ratio 0.937; relative residual 0.022
+  x=[ 0.665 -0.651  0.366]: |a1|^2/rho1=0.999 |a2|^2/rho2=0.997; rho1/rho2=0.974 fitted ratio 0.976; relative residual 0.018
+  x=[-0.033 -0.647 -0.762]: |a1|^2/rho1=0.990 |a2|^2/rho2=0.990; rho1/rho2=1.023 fitted ratio 1.024; relative residual 0.012
+  12 points: |a_i|^2/rho_i mean 1.003 sd 0.020; max |log(fitted ratio/predicted ratio)| 0.020 median 0.003; residual median 0.015
+
+==================== check_quarter.py 40 -2 60 and 80 -2 40
+n=40 mu-saddle=0.0439 class=6 odd in x[2, 3]: quarter count 33, 4 x = 132; full-sphere counter 132
+n=40 mu-saddle=0.0759 class=3 odd in x[1, 2]: quarter count 27, 4 x = 108; full-sphere counter 108
+n=40 mu-saddle=0.0760 class=5 odd in x[1, 3]: quarter count 27, 4 x = 108; full-sphere counter 108
+n=40 mu-saddle=0.1107 class=6 odd in x[2, 3]: quarter count 32, 4 x = 128; full-sphere counter 128
+n=40 mu-saddle=0.1480 class=3 odd in x[1, 2]: quarter count 28, 4 x = 112; full-sphere counter 112
+n=40 mu-saddle=0.1480 class=5 odd in x[1, 3]: quarter count 28, 4 x = 112; full-sphere counter 112
+n=80 mu-saddle=0.0321 class=3 odd in x[1, 2]: quarter count 53, 4 x = 212; full-sphere counter 212
+n=80 mu-saddle=0.0322 class=5 odd in x[1, 3]: quarter count 53, 4 x = 212; full-sphere counter 212
+n=80 mu-saddle=0.0468 class=6 odd in x[2, 3]: quarter count 66, 4 x = 264; full-sphere counter 264
+n=80 mu-saddle=0.0625 class=3 odd in x[1, 2]: quarter count 54, 4 x = 216; full-sphere counter 216
+n=80 mu-saddle=0.0625 class=5 odd in x[1, 3]: quarter count 54, 4 x = 216; full-sphere counter 216
+n=80 mu-saddle=0.0789 class=6 odd in x[2, 3]: quarter count 65, 4 x = 260; full-sphere counter 260
+n=80 mu-saddle=0.0962 class=3 odd in x[1, 2]: quarter count 55, 4 x = 220; full-sphere counter 220
+n=80 mu-saddle=0.0962 class=5 odd in x[1, 3]: quarter count 55, 4 x = 220; full-sphere counter 220
+n=80 mu-saddle=0.1142 class=6 odd in x[2, 3]: quarter count 64, 4 x = 256; full-sphere counter 256
+n=80 mu-saddle=0.1328 class=3 odd in x[1, 2]: quarter count 56, 4 x = 224; full-sphere counter 224
+n=80 mu-saddle=0.1328 class=5 odd in x[1, 3]: quarter count 56, 4 x = 224; full-sphere counter 224
+
+==================== strengthening_counts.py (Section 6 of the report)
+p=2 n=40 L=0 t=1.0: 81 of 81 eigenfunctions; D/n^2 (domains with |f|>1e-10 max): mean 0.0597, quartiles 0.0381 0.0600 0.0725, 90% 0.0875, max 0.0975; mean D/n 2.39; functions with an unresolved region: 28 (largest area fraction 0.006); shifts in [-0.988,0.988] [35s]
+    shift in [-1,-0.9):   6 functions, D/n^2 mean 0.0504 max 0.0975, D/n mean 2.02, all labels D/n^2 mean 0.0504
+    shift in [-0.9,-0.5):  14 functions, D/n^2 mean 0.0608 max 0.0950, D/n mean 2.43, all labels D/n^2 mean 0.0608
+    shift in [-0.5,-0.1):  16 functions, D/n^2 mean 0.0619 max 0.0850, D/n mean 2.48, all labels D/n^2 mean 0.0619
+    shift in [-0.1,0.1):   9 functions, D/n^2 mean 0.0613 max 0.0750, D/n mean 2.45, all labels D/n^2 mean 0.0613
+    shift in [0.1,0.5):  16 functions, D/n^2 mean 0.0619 max 0.0850, D/n mean 2.48, all labels D/n^2 mean 0.0619
+    shift in [0.5,0.9):  14 functions, D/n^2 mean 0.0608 max 0.0950, D/n mean 2.43, all labels D/n^2 mean 0.0608
+    shift in [0.9,1):   6 functions, D/n^2 mean 0.0504 max 0.0975, D/n mean 2.02, all labels D/n^2 mean 0.0504
+p=4 n=40 L=0 t=1.0: 81 of 81 eigenfunctions; D/n^2 (domains with |f|>1e-10 max): mean 0.0597, quartiles 0.0381 0.0600 0.0725, 90% 0.0875, max 0.0975; mean D/n 2.39; functions with an unresolved region: 3 (largest area fraction 0.000); shifts in [-0.995,0.995] [41s]
+    shift in [-1,-0.9):   8 functions, D/n^2 mean 0.0563 max 0.0975, D/n mean 2.25, all labels D/n^2 mean 0.0563
+    shift in [-0.9,-0.5):  16 functions, D/n^2 mean 0.0591 max 0.0925, D/n mean 2.36, all labels D/n^2 mean 0.0591
+    shift in [-0.5,-0.1):  12 functions, D/n^2 mean 0.0623 max 0.0825, D/n mean 2.49, all labels D/n^2 mean 0.0623
+    shift in [-0.1,0.1):   9 functions, D/n^2 mean 0.0613 max 0.0750, D/n mean 2.45, all labels D/n^2 mean 0.0613
+    shift in [0.1,0.5):  12 functions, D/n^2 mean 0.0623 max 0.0825, D/n mean 2.49, all labels D/n^2 mean 0.0623
+    shift in [0.5,0.9):  16 functions, D/n^2 mean 0.0591 max 0.0925, D/n mean 2.36, all labels D/n^2 mean 0.0591
+    shift in [0.9,1):   8 functions, D/n^2 mean 0.0563 max 0.0975, D/n mean 2.25, all labels D/n^2 mean 0.0563
+p=8 n=40 L=0 t=1.0: 81 of 81 eigenfunctions; D/n^2 (domains with |f|>1e-10 max): mean 0.0597, quartiles 0.0381 0.0600 0.0725, 90% 0.0875, max 0.0975; mean D/n 2.39; functions with an unresolved region: 0 (largest area fraction 0.000); shifts in [-0.997,0.997] [49s]
+    shift in [-1,-0.9):  10 functions, D/n^2 mean 0.0533 max 0.0975, D/n mean 2.13, all labels D/n^2 mean 0.0533
+    shift in [-0.9,-0.5):  16 functions, D/n^2 mean 0.0600 max 0.0925, D/n mean 2.40, all labels D/n^2 mean 0.0600
+    shift in [-0.5,-0.1):  12 functions, D/n^2 mean 0.0633 max 0.0825, D/n mean 2.53, all labels D/n^2 mean 0.0633
+    shift in [-0.1,0.1):   5 functions, D/n^2 mean 0.0666 max 0.0750, D/n mean 2.67, all labels D/n^2 mean 0.0666
+    shift in [0.1,0.5):  12 functions, D/n^2 mean 0.0633 max 0.0825, D/n mean 2.53, all labels D/n^2 mean 0.0633
+    shift in [0.5,0.9):  16 functions, D/n^2 mean 0.0600 max 0.0925, D/n mean 2.40, all labels D/n^2 mean 0.0600
+    shift in [0.9,1):  10 functions, D/n^2 mean 0.0533 max 0.0975, D/n mean 2.13, all labels D/n^2 mean 0.0533
+p=4 n=40 L=8 t=1.0: 81 of 81 eigenfunctions; D/n^2 (domains with |f|>1e-10 max): mean 0.0597, quartiles 0.0381 0.0600 0.0725, 90% 0.0875, max 0.0975; mean D/n 2.39; functions with an unresolved region: 7 (largest area fraction 0.000); shifts in [-0.994,0.995] [68s]
+    shift in [-1,-0.9):   8 functions, D/n^2 mean 0.0563 max 0.0975, D/n mean 2.25, all labels D/n^2 mean 0.0563
+    shift in [-0.9,-0.5):  16 functions, D/n^2 mean 0.0591 max 0.0925, D/n mean 2.36, all labels D/n^2 mean 0.0591
+    shift in [-0.5,-0.1):  12 functions, D/n^2 mean 0.0623 max 0.0825, D/n mean 2.49, all labels D/n^2 mean 0.0623
+    shift in [-0.1,0.1):   9 functions, D/n^2 mean 0.0613 max 0.0750, D/n mean 2.45, all labels D/n^2 mean 0.0613
+    shift in [0.1,0.5):  12 functions, D/n^2 mean 0.0623 max 0.0825, D/n mean 2.49, all labels D/n^2 mean 0.0623
+    shift in [0.5,0.9):  16 functions, D/n^2 mean 0.0591 max 0.0925, D/n mean 2.36, all labels D/n^2 mean 0.0591
+    shift in [0.9,1):   8 functions, D/n^2 mean 0.0563 max 0.0975, D/n mean 2.25, all labels D/n^2 mean 0.0563
+p=2 n=80 L=0 t=1.0: 81 of 161 eigenfunctions; D/n^2 (domains with |f|>1e-10 max): mean 0.0242, quartiles 0.0164 0.0250 0.0319, 90% 0.0352, max 0.0437; mean D/n 1.93; functions with an unresolved region: 50 (largest area fraction 0.185); shifts in [-0.995,0.995] [189s]
+    shift in [-1,-0.9):   6 functions, D/n^2 mean 0.0193 max 0.0262, D/n mean 1.54, all labels D/n^2 mean 0.0193
+    shift in [-0.9,-0.5):  14 functions, D/n^2 mean 0.0246 max 0.0422, D/n mean 1.97, all labels D/n^2 mean 0.0246
+    shift in [-0.5,-0.1):  15 functions, D/n^2 mean 0.0245 max 0.0350, D/n mean 1.96, all labels D/n^2 mean 0.0245
+    shift in [-0.1,0.1):  11 functions, D/n^2 mean 0.0282 max 0.0369, D/n mean 2.26, all labels D/n^2 mean 0.0282
+    shift in [0.1,0.5):  15 functions, D/n^2 mean 0.0245 max 0.0350, D/n mean 1.96, all labels D/n^2 mean 0.0245
+    shift in [0.5,0.9):  14 functions, D/n^2 mean 0.0245 max 0.0437, D/n mean 1.96, all labels D/n^2 mean 0.0245
+    shift in [0.9,1):   6 functions, D/n^2 mean 0.0183 max 0.0262, D/n mean 1.46, all labels D/n^2 mean 0.1906
+p=4 n=80 L=0 t=1.0: 81 of 161 eigenfunctions; D/n^2 (domains with |f|>1e-10 max): mean 0.0241, quartiles 0.0161 0.0250 0.0312, 90% 0.0350, max 0.0488; mean D/n 1.93; functions with an unresolved region: 39 (largest area fraction 0.035); shifts in [-0.998,0.998] [192s]
+    shift in [-1,-0.9):   8 functions, D/n^2 mean 0.0224 max 0.0488, D/n mean 1.79, all labels D/n^2 mean 0.0224
+    shift in [-0.9,-0.5):  15 functions, D/n^2 mean 0.0217 max 0.0312, D/n mean 1.74, all labels D/n^2 mean 0.0217
+    shift in [-0.5,-0.1):  13 functions, D/n^2 mean 0.0261 max 0.0356, D/n mean 2.09, all labels D/n^2 mean 0.0261
+    shift in [-0.1,0.1):   9 functions, D/n^2 mean 0.0265 max 0.0369, D/n mean 2.12, all labels D/n^2 mean 0.0265
+    shift in [0.1,0.5):  13 functions, D/n^2 mean 0.0261 max 0.0356, D/n mean 2.09, all labels D/n^2 mean 0.0261
+    shift in [0.5,0.9):  15 functions, D/n^2 mean 0.0217 max 0.0312, D/n mean 1.74, all labels D/n^2 mean 0.0217
+    shift in [0.9,1):   8 functions, D/n^2 mean 0.0256 max 0.0472, D/n mean 2.05, all labels D/n^2 mean 0.0256
+p=8 n=80 L=0 t=1.0: 81 of 161 eigenfunctions; D/n^2 (domains with |f|>1e-10 max): mean 0.0232, quartiles 0.0158 0.0189 0.0306, 90% 0.0344, max 0.0369; mean D/n 1.86; functions with an unresolved region: 10 (largest area fraction 0.000); shifts in [-0.999,0.999] [252s]
+    shift in [-1,-0.9):  10 functions, D/n^2 mean 0.0198 max 0.0275, D/n mean 1.58, all labels D/n^2 mean 0.0198
+    shift in [-0.9,-0.5):  15 functions, D/n^2 mean 0.0222 max 0.0319, D/n mean 1.77, all labels D/n^2 mean 0.0222
+    shift in [-0.5,-0.1):  12 functions, D/n^2 mean 0.0258 max 0.0356, D/n mean 2.06, all labels D/n^2 mean 0.0258
+    shift in [-0.1,0.1):   7 functions, D/n^2 mean 0.0289 max 0.0369, D/n mean 2.31, all labels D/n^2 mean 0.0289
+    shift in [0.1,0.5):  12 functions, D/n^2 mean 0.0258 max 0.0356, D/n mean 2.06, all labels D/n^2 mean 0.0258
+    shift in [0.5,0.9):  15 functions, D/n^2 mean 0.0222 max 0.0319, D/n mean 1.77, all labels D/n^2 mean 0.0222
+    shift in [0.9,1):  10 functions, D/n^2 mean 0.0198 max 0.0275, D/n mean 1.58, all labels D/n^2 mean 0.0198
+p=8 n=160 L=0 t=1.0: 17 of 321 eigenfunctions; D/n^2 (domains with |f|>1e-10 max): mean 0.0089, quartiles 0.0075 0.0082 0.0090, 90% 0.0124, max 0.0141; mean D/n 1.42; functions with an unresolved region: 10 (largest area fraction 0.052); shifts in [-1.000,1.000] [158s]
+    shift in [-1,-0.9):   2 functions, D/n^2 mean 0.0090 max 0.0113, D/n mean 1.44, all labels D/n^2 mean 0.0090
+    shift in [-0.9,-0.5):   3 functions, D/n^2 mean 0.0098 max 0.0141, D/n mean 1.57, all labels D/n^2 mean 0.0098
+    shift in [-0.5,-0.1):   3 functions, D/n^2 mean 0.0086 max 0.0090, D/n mean 1.38, all labels D/n^2 mean 0.0086
+    shift in [-0.1,0.1):   1 functions, D/n^2 mean 0.0094 max 0.0094, D/n mean 1.51, all labels D/n^2 mean 0.0094
+    shift in [0.1,0.5):   3 functions, D/n^2 mean 0.0086 max 0.0090, D/n mean 1.38, all labels D/n^2 mean 0.0086
+    shift in [0.5,0.9):   3 functions, D/n^2 mean 0.0098 max 0.0141, D/n mean 1.57, all labels D/n^2 mean 0.0098
+    shift in [0.9,1):   2 functions, D/n^2 mean 0.0065 max 0.0067, D/n mean 1.05, all labels D/n^2 mean 0.0065
+
+==================== strengthening_symbolic.py
+p = 2 coefficients of V_p: ['-8/3', '8/3']  error of the average 4.4e-16
+p = 3 coefficients of V_p: ['-46/15', '88/15', '-16/5']  error of the average 4.4e-16
+p = 5 coefficients of V_p: ['-1126/315', '4048/315', '-2176/105', '4736/315', '-256/63']  error of the average 3.3e-16
+p = 8 coefficients of V_p: ['-182144/45045', '1077152/45045', '-1143104/15015', '6190336/45045', '-1335296/9009', '1429504/15015', '-217088/6435', '32768/6435']  error of the average 1.0e-15
+(2) relative error of the formula for the difference of the derivatives: 3.4e-09
+
+==================== strengthening_good.py
+r=0.2 eta=0.1 p=250: sphere outside K_r 0.658, shifts outside J 0.349; (g2) violations 0/2000; min |derivative| 0.197; min (g3) gap 0.2125 (limit bound 0.1520); gap/formula in [0.9999,1.0000]
+r=0.1 eta=0.05 p=1000: sphere outside K_r 0.387, shifts outside J 0.234; (g2) violations 0/2000; min |derivative| 0.069; min (g3) gap 0.0511 (limit bound 0.0390); gap/formula in [0.9997,1.0000]
+r=0.03 eta=0.02 p=12000: sphere outside K_r 0.142, shifts outside J 0.141; (g2) violations 0/2000; min |derivative| 0.027; min (g3) gap 0.0049 (limit bound 0.0048); gap/formula in [0.9999,1.0000]

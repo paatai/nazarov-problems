@@ -1,0 +1,14 @@
+closed form against T(0,H;0)+cyc(0,1,H-1): largest relative difference 1.8e-13
+max and min of phi_l/pi over l<=400, 1e-4<=eta<=2e4, for the bad pairs (step 0.05 in s, and the integers):
+d=12 s_d=5.3547:  14 values of s, max phi/pi = 0.5111 (at s=6, l=0, eta=2.14), min phi/pi = 6.47e-09, min slope kappa = 2.301  (3 s)
+d=13 s_d=4.5847:  41 values of s, max phi/pi = 0.5561 (at s=6.49, l=0, eta=2.32), min phi/pi = 6.55e-09, min slope kappa = 2.169  (10 s)
+d=14 s_d=4.2760:  58 values of s, max phi/pi = 0.6011 (at s=7, l=0, eta=2.49), min phi/pi = 6.80e-09, min slope kappa = 2.050  (20 s)
+d=15 s_d=4.0836:  72 values of s, max phi/pi = 0.6457 (at s=7.49, l=0, eta=2.67), min phi/pi = 7.10e-09, min slope kappa = 1.942  (34 s)
+d=16 s_d=3.9475:  86 values of s, max phi/pi = 0.6904 (at s=8, l=0, eta=2.84), min phi/pi = 7.41e-09, min slope kappa = 1.844  (44 s)
+d=17 s_d=3.8445:  98 values of s, max phi/pi = 0.7342 (at s=8.45, l=0, eta=3.02), min phi/pi = 7.74e-09, min slope kappa = 1.754  (55 s)
+d=18 s_d=3.7631: 111 values of s, max phi/pi = 0.7795 (at s=9, l=0, eta=3.2), min phi/pi = 8.08e-09, min slope kappa = 1.670  (67 s)
+d=19 s_d=3.6969: 122 values of s, max phi/pi = 0.8232 (at s=9.46, l=0, eta=3.37), min phi/pi = 8.42e-09, min slope kappa = 1.593  (78 s)
+d=20 s_d=3.6418: 134 values of s, max phi/pi = 0.8682 (at s=10, l=0, eta=3.55), min phi/pi = 8.76e-09, min slope kappa = 1.520  (90 s)
+d=21 s_d=3.5951: 145 values of s, max phi/pi = 0.9119 (at s=10.46, l=0, eta=3.72), min phi/pi = 9.10e-09, min slope kappa = 1.452  (104 s)
+d=22 s_d=3.5550: 157 values of s, max phi/pi = 0.9568 (at s=11, l=0, eta=3.9), min phi/pi = 9.45e-09, min slope kappa = 1.388  (118 s)
+d=23 s_d=3.5201: 168 values of s, max phi/pi = 1.0000 (at s=11.43, l=0, eta=4), min phi/pi = -1.00e+00, min slope kappa = 1.328  (140 s)

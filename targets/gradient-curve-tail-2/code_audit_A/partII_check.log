@@ -1,0 +1,7 @@
+(1) cases 14652 max |U(W)|/(126 rho delta) = 0.0159
+(2) [1, 1, 1] smallest eigenvalue 1.000000
+(2) [4, 4] smallest eigenvalue 1.000000
+(2) [9, 1] smallest eigenvalue 1.000000
+(2') the same at one quarter of the distance, k=[4,4]: 1.0000
+(3) segment [1,3]: v on E about 2.427 (<=2.71), min of v on D(0,1/2) = 0.945 (>=0.57)
+(4) 2q/(q^2-1) = 0.2490 <= 1/e = 0.3679, q^2 = 66.502 <= 67

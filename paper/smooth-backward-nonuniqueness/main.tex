@@ -13,6 +13,7 @@
 \numberwithin{equation}{section}
 \raggedbottom
 \emergencystretch=1.5em
+\allowdisplaybreaks[1]
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
@@ -70,7 +71,7 @@ We call a sequence $M=(M_l)_{l\ge0}$ of positive numbers \emph{strongly log-conv
 \begin{equation}\label{eq:qa}
 \sum_{l\ge1}\frac{M_{l-1}}{M_l}=\infty .
 \end{equation}
-In this case we call $M$ and $C\{M\}$ \emph{quasi-analytic}. For $M_l=(l!)^s$ this means $s=1$.
+We then call $M$ and $C\{M\}$ \emph{quasi-analytic}. For $M_l=(l!)^s$ this means $s=1$.
 
 \begin{theorem}\label{thm:main}
 Let $M$ be strongly log-convex and not quasi-analytic, for instance $M_l=(l!)^s$ with $s>1$, and let $0<\gamma\le\frac14$. There are a compact, injective, positive self-adjoint operator $A$ on $\ell^2$, a map $\cG\in C^\infty(\ell^2;\ell^2)$ of class $C\{M\}$ with $\cG(0)=0$ and $\sup\|D\cG\|\le\gamma$, a time $t_*>0$, and two solutions $x_1,x_2\in C^\infty([0,\infty);\ell^2)$ of \eqref{eq:main} such that
@@ -103,7 +104,7 @@ Here $(b\,\partial_x)^2u=b\,(b\,u_x)_x$. Equation \eqref{eq:pde} is strongly par
 \begin{equation}\label{eq:reb}
 \re b^2=\frac{1-\kappa^2\sin^2x}{(1+\kappa^2\sin^2x)^2}>0,\qquad|b^2-1|\le2\kappa,\qquad|bb'|\le\kappa .
 \end{equation}
-For the real and imaginary parts of $u$ it is a system of two real equations. Its terms of order two and one do not depend on $t$ and have real-analytic coefficients, as close to those of the heat equation as one likes. For a real-valued coefficient $b$ without zeros this cannot happen \cite[Theorem~1.1]{LM}.
+For the real and imaginary parts of $u$ it is a system of two real equations. The terms of order two and one in \eqref{eq:pde} do not depend on $t$, and their coefficients are real-analytic and as close to those of the heat equation as one likes. If $b$ is replaced by a real-valued function without zeros, such a solution does not exist \cite[Theorem~1.1]{LM}.
 
 If we only ask that $q$ be $C^\infty$, the example is elementary. Let
 \begin{equation}\label{eq:elem}
@@ -156,7 +157,7 @@ En particulier le th\'eor\`eme 1.1 est il encore vrai si l'on suppose que $a(t;u
 \end{quote}
 (In particular, is Theorem~1.1 still true if one assumes that $a(t;u,v)$ is sufficiently regular in $t$, but satisfies only the following condition: there is $\lambda$ such that \dots?) For forms that do not depend on $t$ the answer is yes \cite[Remark~11]{Jo}. Backward uniqueness for $u'=A(t)u$ with sectorial operators $A(t)$ is also posed in the problem list \cite[Problem~27]{OP}. Theorem~\ref{thm:LM} shows that for forms that are $C^\infty$, or of Gevrey order $s>1$, in $t$ the answer is no.
 
-\emph{Smooth coefficients.} For the Cauchy problem for elliptic equations with multiple complex characteristics, non-uniqueness with smooth coefficients is classical. For every finite $m$, Pli\'s \cite{Pl1} constructed an elliptic first order system in two variables without uniqueness, whose leading coefficients are constant Jordan blocks and whose other coefficients are of class $C^m$. The mechanism of our Section~\ref{s:many} is his: in each block the solution decays first slowly and then fast, and it is passed to faster and faster blocks by very small terms, infinitely often in finite time. In his example only positive frequencies occur. Therefore, after a change of notation, it contains an example for the linear equation \eqref{eq:lin} below, with $A>0$ and a coupling of class $C^m$; this is not stated there. Pli\'s \cite{Pl2} also constructed elliptic operators with $C^\infty$ coefficients without uniqueness. We could not consult this paper; it is described in \cite{Al} and \cite{Mat}. So a $C^\infty$ version, without Gevrey bounds, of our results on linear equations may be implicit there.
+\emph{Smooth coefficients.} For the Cauchy problem for elliptic equations with multiple complex characteristics, non-uniqueness with smooth coefficients is classical. For every finite $m$, Pli\'s \cite{Pl1} constructed an elliptic first order system in two variables without uniqueness, whose leading coefficients are constant Jordan blocks and whose other coefficients are of class $C^m$. The mechanism of our Section~\ref{s:many} is his: in each block the solution decays first slowly and then fast, and it is passed to faster and faster blocks by very small terms, infinitely often in finite time. As only positive frequencies occur in his example, it contains, after a change of notation, an example for the linear equation \eqref{eq:lin} below, with $A>0$ and a coupling of class $C^m$; this is not stated there. Pli\'s \cite{Pl2} also constructed elliptic operators with $C^\infty$ coefficients without uniqueness. We could not consult this paper; it is described in \cite{Al,Mat}. So a $C^\infty$ version, without Gevrey bounds, of our results on linear equations may be implicit there.
 
 \emph{Other results.} For parabolic equations with a symmetric principal part, backward uniqueness can fail if the coefficients are only H\"older continuous in time \cite{Mi}; the exact condition on the modulus of continuity is in \cite{DP}. Positive results are in \cite{AN1,AN2,BT,Gh,Ku}. For \eqref{eq:main}, backward uniqueness is known if $A$ has closed range or $A\le0$ and the Lipschitz constant of $\cG$ is less than $1$ (these cases are contained in Theorem~\ref{thm:A}(b)), and if $A\ge0$ is injective, \eqref{eq:G} holds and $D\cG(z)$ is self-adjoint for every $z$ \cite[Theorem~1.3]{Iv1}.
 
@@ -169,7 +170,7 @@ The difference $e=x_1-x_2$ of two solutions of \eqref{eq:main} satisfies
 \begin{equation}\label{eq:lin}
 \frac{d}{dt}(Ae)=-(I-P(t))e,\qquad P(t)=\int_0^1D\cG(x_2(t)+\vartheta e(t))\,d\vartheta .
 \end{equation}
-If $A\ge0$ is injective, and $P$ is constant or self-adjoint and $C^1$ in $t$, the decay rate of a solution cannot become infinite in finite time (see \cite[Section~6]{Iv1}). For general $P$ this can happen, and equation \eqref{eq:pde} shows it. Let $Y$ be as in \eqref{eq:elem}. As $Y'=1/b$, we have $(b\partial_x)^2[f(Y(x))]=f''(Y(x))$ for holomorphic $f$. So for every $r>0$ the function $e^{\ii\sqrt r\,Y(x)}$ is a solution of $(b\partial_x)^2f=-rf$. It is not periodic unless $\sqrt r$ is an integer, but its modulus is $e^{-\kappa\sqrt r(1-\cos x)}$, and this is much smaller at $x=\pm\pi$ than at $x=0$. Hence, up to an exponentially small error, every $r>0$ is an eigenvalue of $-(b\partial_x)^2$ on the circle, with an eigenfunction that is concentrated at $0$. By the symmetry $x\mapsto\pi-x$ there is a second one, concentrated at $\pi$. We take a superposition $W(t_*-t,Y(x))$ of the solutions $e^{-rt}e^{\ii\sqrt r\,Y(x)}$ in which the dominating value of $r$ tends to infinity as $t\to t_*$. After a cut-off, the error lives away from $x=0$. There it is exponentially small compared with the second copy, which is concentrated at $\pi$. So we can write the error as $qu$ with a small smooth function $q$. For the nonlinear equation, $e^{-t}$ is added as a new unknown. It serves as a clock, so that $P(t)$ becomes a function of the state.
+If $A\ge0$ is injective, and $P$ is constant or self-adjoint and $C^1$ in $t$, the decay rate of a solution cannot become infinite in finite time (see \cite[Section~6]{Iv1}). For general $P$ this can happen, and equation \eqref{eq:pde} shows it. Let $Y$ be as in \eqref{eq:elem}. As $Y'=1/b$, we have $(b\partial_x)^2[f(Y(x))]=f''(Y(x))$ for holomorphic $f$. So for every $r>0$ the function $e^{\ii\sqrt r\,Y(x)}$ is a solution of $(b\partial_x)^2f=-rf$. It is not periodic unless $\sqrt r$ is an integer, but its modulus is $e^{-\kappa\sqrt r(1-\cos x)}$, and this is much smaller at $x=\pm\pi$ than at $x=0$. Hence, up to an exponentially small error, every $r>0$ is an eigenvalue of $-(b\partial_x)^2$ on the circle, with an eigenfunction concentrated at $0$, and by the symmetry $x\mapsto\pi-x$ with a second one concentrated at $\pi$. We take a superposition $W(t_*-t,Y(x))$ of the solutions $e^{-rt}e^{\ii\sqrt r\,Y(x)}$ in which the dominating value of $r$ tends to infinity as $t\to t_*$. After a cut-off, the error lives away from $x=0$. There it is exponentially small compared with the second copy, which is concentrated at $\pi$. So the error is $qu$ with a small smooth function $q$. For the nonlinear equation we add $e^{-t}$ as a new unknown. It serves as a clock, so that $P(t)$ becomes a function of the state.
 
 For Theorem~\ref{thm:A}(a) we show that, if $N_k$ is not too large, the decay rate of $e$ needs a time of at least $ce^{-CN_k}$ to increase from $2^{k-1}$ to $2^{k+2}$. On a shorter time interval $P$ is constant up to an error that is small compared with $e^{-CN_k}$. The resolvent of the equation with constant $P$ is bounded by $e^{CN_k}$ on a suitable vertical line with real part between $2^k$ and $2^{k+1}$, and this excludes such an increase. As the total time is finite, $\sum_ke^{-CN_k}<\infty$ in every counterexample. For Theorem~\ref{thm:A}(c) we use Jordan blocks of length $d$. In such a block there are solutions whose decay rate increases slowly, at the cost of a coupling of size $e^{-d/4}$.
 
@@ -189,7 +190,7 @@ Inner products are linear in the first argument. The norm of a Hilbert space is 
 
 \section{A short proof that the answer is no}\label{s:short}
 
-In this section we prove Theorems~\ref{thm:pde} and~\ref{thm:main} without the bounds that define the classes $C\{M\}$. That is, we construct a function $q$ that is only $C^\infty$, and a map $\cG$ that satisfies \eqref{eq:G}. This answers the question of Nazarov and Zumbrun.
+In this section we prove Theorems~\ref{thm:pde} and~\ref{thm:main} without the bounds that define the classes $C\{M\}$: we construct $q\in C^\infty$ and $\cG$ with \eqref{eq:G}. This answers the question of Nazarov and Zumbrun.
 
 \subsection{The equation on the circle}\label{ss:circle}
 
@@ -364,7 +365,7 @@ For $|v|>2$ the left side is $0$. We use this for $v=\Pi x/r$, $w'=\Pi w$ and th
 
 \section{All classes that are not quasi-analytic}\label{s:classes}
 
-In this section we prove Theorems~\ref{thm:pde} and~\ref{thm:main} for every strongly log-convex $M$ that is not quasi-analytic. We repeat the construction of Subsection~\ref{ss:circle}, but we replace the elementary function $W$ by a function that depends on $M$.
+We prove Theorems~\ref{thm:pde} and~\ref{thm:main} for every strongly log-convex $M$ that is not quasi-analytic. We repeat the construction of Subsection~\ref{ss:circle}, but we replace the elementary function $W$ by a function that depends on $M$.
 
 \subsection{The construction with another function \texorpdfstring{$W$}{W}}
 We keep $b$, $Y$, $\zeta$, $\cS$ and $x^\flat$ from Subsection~\ref{ss:circle}. For $\frac\pi2\le|x|\le\frac{5\pi}6$ and $s=|x|-\frac\pi2$ we have
@@ -655,7 +656,7 @@ The conditions on $u$ in (ii) are the conditions (1.1)--(1.4) of \cite{LM}: if $
 
 \section{Operators with few eigenvalues near \texorpdfstring{$0$}{0}}\label{s:few}
 
-In this section we prove (a) and (b) of Theorem~\ref{thm:A}. $C$ denotes absolute constants, and we work in the complexification of $\HH$.
+We prove (a) and (b) of Theorem~\ref{thm:A}. $C$ denotes absolute constants, and we work in the complexification of $\HH$.
 
 \subsection{A resolvent estimate}
 Let $\mathcal Q=\{\xi\in\C:\frac12<\re\xi<\frac52,\ |\im\xi|<90\}$ and $\xi_0=\frac32+44\ii$.
@@ -750,7 +751,7 @@ Fix $s_1$, and choose $s_2<t_*$ so close to $t_*$ that the bracket is positive. 
 
 \section{Operators with many eigenvalues near \texorpdfstring{$0$}{0}}\label{s:many}
 
-In this section we prove (c) of Theorem~\ref{thm:A}. We construct a coupling $P(t)$ and a solution $e$ of $(Ae)'=-(I-P(t))e$ that vanishes exactly for $t\ge t_*$, and apply Proposition~\ref{prop:nonlinear}.
+We prove (c) of Theorem~\ref{thm:A}. We construct a coupling $P(t)$ and a solution $e$ of $(Ae)'=-(I-P(t))e$ that vanishes exactly for $t\ge t_*$, and apply Proposition~\ref{prop:nonlinear}.
 
 \subsection{Parameters and vectors}
 Let $h$, $\beta$ and $\Lambda$ be as in Section~\ref{s:short}; we fix them once and for all. Given $\gamma\in(0,\frac14]$, let
@@ -892,7 +893,7 @@ The $m$-th derivative of $a_k\chi_kv_k$ is at most $C_m\mu_k^m\,a_k\ell_k(t)$. S
 By \eqref{eq:f0}, $|f_0|/a_0+\Lambda\sup\|P\|\le\frac c8+\frac\gamma4<\gamma$. So Proposition~\ref{prop:nonlinear}, with $t_1=\max(t_*,\frac12T_{k_0})$, gives the map $\cG$ and the two solutions. This proves Theorem~\ref{thm:A}(c).\qed
 
 \subsection{The examples}
-We verify the examples given after Theorem~\ref{thm:A}. Here $\varrho>1$ is arbitrary. Let $A=\diag(e^{-n^p})$ with $p\ge1$, or $A=\diag(\varrho^{-n})$ with $\varrho>1$. The numbers $n^p$, or $n\log\varrho$, have gaps that are bounded from below, and $N_k$ counts those that lie in an interval of length $2\log11$. So $N_k$ is bounded, and (a) applies. Let $A=\diag(e^{-n^p})$ with $0<p<1$. The eigenvalue $e^{-n^p}$ lies in $(\varrho^{-k-1},\varrho^{-k}]$ if $k\log\varrho\le n^p<(k+1)\log\varrho$. This holds for at least $c'k^{1/p-1}-1$ integers $n$, with $c'>0$ depending on $p$ and $\varrho$. So \eqref{eq:many} holds for every $\varrho>1$. For $A=\diag(n^{-a})$ the condition is $\varrho^{k/a}\le n<\varrho^{(k+1)/a}$, and the number of these $n$ grows exponentially. If $(0,\eta)\subset\sigma(A)$, then for large $k$ the spectral projection for $(\varrho^{-k-1},\varrho^{-k}]$ has infinite rank.
+Here $\varrho>1$ is arbitrary. Let $A=\diag(e^{-n^p})$ with $p\ge1$, or $A=\diag(\varrho^{-n})$. The numbers $n^p$, or $n\log\varrho$, have gaps that are bounded from below, and $N_k$ counts those that lie in an interval of length $2\log11$. So $N_k$ is bounded, and (a) applies. Let $A=\diag(e^{-n^p})$ with $0<p<1$. The eigenvalue $e^{-n^p}$ lies in $(\varrho^{-k-1},\varrho^{-k}]$ if $k\log\varrho\le n^p<(k+1)\log\varrho$. This holds for at least $c'k^{1/p-1}-1$ integers $n$, with $c'>0$ depending on $p$ and $\varrho$. So \eqref{eq:many} holds for every $\varrho>1$. For $A=\diag(n^{-a})$ the condition is $\varrho^{k/a}\le n<\varrho^{(k+1)/a}$, and the number of these $n$ grows exponentially. If $(0,\eta)\subset\sigma(A)$, then for large $k$ the spectral projection for $(\varrho^{-k-1},\varrho^{-k}]$ has infinite rank.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.

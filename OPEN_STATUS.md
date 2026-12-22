@@ -5,10 +5,10 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 110, PARTIALLY SOLVED: 48, UNCLEAR: 39, SOLVED: 59 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 49, UNCLEAR: 38, SOLVED: 59 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 155 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -79,7 +79,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P086-Q1 | Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version | STILL OPEN | — |
 | P087-Q3 | does the Bellman function B with properties (27) exist? | STILL OPEN | N022: answered |
 | P089-Q2 | / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds? | STILL OPEN | N024: answered |
-| P090-Q2 | Sharp exponent in the distributional inequality for Rademacher Fourier series | STILL OPEN | N080: partial |
+| P090-Q2 | Sharp exponent in the distributional inequality for Rademacher Fourier series | STILL OPEN | N080: answered |
 | P091-Q1 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | STILL OPEN | N051: partial |
 | P094-Q1 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | STILL OPEN | N053: partial |
 | P096-Q1 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | STILL OPEN | N174: answered |
@@ -146,13 +146,14 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P058-Q1 | Dimension of convolutions of arbitrary self-similar measures (correlation dimension) | PARTIALLY SOLVED | N188: answered (disproved) |
 | P058-Q2 | Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ? | PARTIALLY SOLVED | — |
 | P058-Q3 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | PARTIALLY SOLVED | N190: partial |
-| P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED | — |
+| P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED | N193: partial |
 | P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | N196: partial |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED | — |
 | P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | — |
 | P065-Q2 | Range of validity of Hypothesis Sph(p, d) | PARTIALLY SOLVED | — |
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
+| P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | PARTIALLY SOLVED | N019: answered |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | — |
 | P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | N023: answered |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
@@ -203,7 +204,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 | P066-Q3 | Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems) | UNCLEAR | — |
 | P066-Q4 | Global Attractor Conjecture (Horn 1974) | UNCLEAR | — |
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | N092: partial |
-| P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | UNCLEAR | — |
 | P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | UNCLEAR | — |
 | P087-Q1 | the one-sided (separated) bump conjecture | UNCLEAR | — |
 | P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | UNCLEAR | — |
@@ -1750,7 +1750,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - surfaces: $C\lambda^{3/4-\beta}$ with small $\beta>0$ (Logunov–Malinnikova, arXiv:1605.02595, Oper. Theory Adv. Appl. 261 (2018)), improving the classical $C\lambda^{3/4}$ (Donnelly–Fefferman 1990, Dong 1992);
   - real-analytic metrics: sharp (Donnelly–Fefferman, Invent. Math. 93 (1988)).
   
-  Sharp upper bounds are known only for Dirichlet eigenfunctions of flat domains: $C^1$ and small-constant Lipschitz domains (LMNN, GAFA 31 (2021) = P132), quasiconvex Lipschitz domains (Zhu–Zhuge, Adv. Math. 2026, DOI 10.1016/j.aim.2026.111150) and polytopes (Cai–Zhuge, arXiv:2403.00279). For Gevrey and Denjoy–Carleman metrics only $C\lambda^{p_s/2}$ with $p_s\in(1,s)$ is known (Hezari, CMP 2023, DOI 10.1007/s00220-023-04853-z; Linfeng Li, arXiv:2611.37097, Nov 2026). Roy-Fortin (Anal. PDE 8 (2015), arXiv:1408.7101) proved the two-sided comparison between nodal length and mean growth exponent on surfaces, which justifies the P034-Q6 reformulation. The Steklov analogue on surfaces was recently claimed (Xie–Zhang, arXiv:2610.28391, Oct 2026), but it is a different problem.
+  Sharp upper bounds are known only for Dirichlet eigenfunctions of flat domains: $C^1$ and small-constant Lipschitz domains (LMNN, GAFA 31 (2021) = P132), quasiconvex Lipschitz domains (Zhu–Zhuge, Adv. Math. 2026, DOI 10.1016/j.aim.2026.111150) and polytopes (Cai–Zhuge, arXiv:2403.00279). For metrics of Gevrey class $G^s$, $s>1$, two bounds are known: $C\lambda^{s/2}$ (Hezari, CMP 404 (2023), DOI 10.1007/s00220-023-04853-z, Theorem 1.1) and $C\lambda^{p_s/2}$, where $p_s\in(1,s)$ stays bounded as $s\to\infty$ (Linfeng Li, arXiv:2611.37097, Nov 2026, Theorem 2.1). For some quasianalytic Denjoy–Carleman classes $C\sqrt\lambda$ holds up to a power of $\log\lambda$ (Hezari, Theorem 1.2; Li, Theorem 2.2). (Corrected 2026-12-21: an earlier version gave the second bound to both papers.) Roy-Fortin (Anal. PDE 8 (2015), arXiv:1408.7101) proved the two-sided comparison between nodal length and mean growth exponent on surfaces, which justifies the P034-Q6 reformulation. The analogous bound for Steklov eigenfunctions on smooth compact surfaces with boundary is proved in a preprint of Xie and Zhang (arXiv:2610.28391v2, 1 Nov 2026, Theorem 1.1); it is a different theorem and does not imply Yau's bound. For $d\ge4$ their introduction relies on the claimed counterexamples; they do not say that they checked the proofs.
 - Most recent confirmation of openness (before the claims of Oct 2026): Zhehui Wang, arXiv:2609.11444 v2 (Sep 2026): "The upper bound direction of Yau's conjecture remains open". Kenig–Zhao, La Matematica (Apr 2026), DOI 10.1007/s44007-026-00218-9: "Lower bound: c₁√λ, upper bound: λ^c (Logunov)".
 - Best known results now: $C\lambda^{\alpha(n)}$ in general; $C\lambda^{3/4-\beta}$ on surfaces; sharp $C\sqrt\lambda$ for real-analytic metrics and for Dirichlet eigenfunctions in $C^1$, quasiconvex or polytope domains.
 - Searches done: zbMATH "Yau conjecture nodal set" 12; arXiv `all:"Yau" AND all:"nodal" AND all:"upper bound"` 5 (newest is Xie–Zhang, Steklov); citing works of P034 (55), P067 (38), P132 (36); OpenAlex search "nodal sets Laplace eigenfunctions Gevrey class metrics upper bound" (top 4 read). Dec 6, 2026.
@@ -1812,7 +1812,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - Web: "gradient flow Gaussian entire function basins skeleton topology length of gradient curve tail number of neighbouring basins answer" → 5 (NSV, Abreu, ETH lecture notes, MaRDI).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=upper bounds must control winding and long thin tentacles, and the Cauchy–Schwarz route seems to lose the $8/5$;
   suggested angle=first make the $e^{-cR}$ upper bound rigorous via the travel-time law plus Palm small-derivative tails. Then test whether long curves need long basins: compare with the diameter tail $e^{-R(\log R)^{3/2}}$ and the NSV length–area machinery.
-- Our progress (verified, from `problems.yaml`): N064 — partial; see [sheet](problems/N064-tail-of-the-length-of-the-gradient-curve-to-the/problem.pdf), `targets/gradient-curve-tail/AUDIT.md`.
+- **Update 2026-12-21 (23:08 PT):** still open in the literature (searches repeated; no later work on $\ell_z$). Own results: $\Lambda(R)=-\log\mathbb P(\ell_z>R)$ satisfies $cR^{3/2}/\log R\le\Lambda(R)\le26R^{3/2}(\log R)^{1/4}$ for large $R$, so $\Lambda(R)=R^{3/2+o(1)}$ (`targets/gradient-curve-tail/AUDIT.md`, `targets/gradient-curve-tail-3/AUDIT.md`; sheet N064). Open: the power of $\log R$.
+- Our progress (verified, from `problems.yaml`): N064 — partial; see [sheet](problems/N064-tail-of-the-length-of-the-gradient-curve-to-the/problem.pdf), `targets/gradient-curve-tail-3/AUDIT.md`.
 
 ### P037-Q3 / P067-Q11 (first part): $\mathbb EN_z=8/3$
 - Statement: Prove that the expected number of basins neighbouring $B_z$ (sharing a boundary gradient curve) equals $8/3$.
@@ -2664,6 +2665,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - arXiv abstract pages: 2609.33890, 2601.19045.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=deciding χ_IID(T_4) needs either a new FIID 3-colouring or an obstruction beyond independence-ratio and correlation bounds;
   suggested angle=look for an entropy/correlation inequality for FIID processes on T_4 (Backhausz–Szegedy–Virág type) that rules out proper 3-colourings.
+- 2026-12-21: **partial result of this project** (sheet N193; hostile audit and blind reconstruction VALID, `targets/fiid-three-colouring/AUDIT.md`): χ_IID(T_4) = 3, χ_IID(T_6) = 4, χ_IID(T_5) ∈ {3, 4}. So F₂ has a measurable 3-colouring (Thornton, arXiv:2402.02575, Problem 4.1; also AIM problem list "Descriptive graph theory", Problem 1.1). Literature status unchanged: PARTIALLY SOLVED. Added from the second literature sweep: lower bound k(1 − 1/k)^{d/2} ≥ 1 for FIID proper k-colourings (Molloy–Reed for random regular graphs, in Shi–Wormald, Combin. Probab. Comput. 16 (2007) 459–494, Theorem 1.3; for three colours and d = 6 in Aronesty, arXiv:2612.08173, 4 Dec 2026). Open: the value for d = 5 and the values for d ≥ 7.
+- Our progress (verified, from `problems.yaml`): N193 — partial; see [sheet](problems/N193-factor-of-iid-chromatic-number-of-regular-trees/problem.pdf), `targets/fiid-three-colouring/AUDIT.md`.
 
 ### P061-Q2: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
 - Statement: If G is a Cayley graph of a finitely generated group Γ with chromatic number χ < ∞, is there a Γ-invariant probability measure on the proper χ-colourings of G?
@@ -3045,7 +3048,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low (deterministic version), medium (writing up the random-window version); key difficulty=no tools exist for individual deterministic eigenfunctions;
   suggested angle=state and prove the random-window version for generic metrics near the round one by checking the Canzani–Hanin hypotheses and applying NS16.
 - 2026-12-21: **Reading (ii) has a negative answer for an open cone of small smooth potentials (this project, verified; sheet N092, `targets/nodal-count-small-potentials/AUDIT.md`).** There is a non-empty $C^2$-open set of $V\in C^\infty(\mathbb S^2)$, invariant under multiplication by $t>0$, such that a positive proportion of the eigenfunctions of $-\Delta+V$ on the round sphere have at most $\frac{2a}3\lambda_j$ nodal components; so $N(\varphi_j)\sim a\lambda_j$ fails along every density-one subsequence. Open: perturbations of the metric; the later version "at least some portion of them" (M. Sodin, slides, Les Diablerets, February 2020, Question 4) and $\limsup N=\infty$ (M. Sodin, Lectures on random nodal portraits, Proc. Sympos. Pure Math. 91 (2016), §4.3, Question 8). Corrections to the lines above: "(ii) Nothing unconditional" is not right, since asymptotics for certain individual eigenfunctions of the flat torus are known (Bourgain, Israel J. Math. 201 (2014); Buckley–Wigman, Ann. Henri Poincaré 17 (2016)); reading (i) for single clusters of $-\Delta+V$ and with an exponential lower tail is now on the sheet N092. The status word stays UNCLEAR.
-- Our progress (verified, from `problems.yaml`): N092 — partial; see [sheet](problems/N092-nodal-components-of-high-energy-eigenfunctions-o/problem.pdf), `targets/bandlimited-lower-tail/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N092 — partial; see [sheet](problems/N092-nodal-components-of-high-energy-eigenfunctions-o/problem.pdf), `targets/nodal-count-small-potentials/AUDIT.md`.
 
 ### P067-Q4: Number of zeros conditioned on the hole event
 - Statement: find the asymptotics of $\mathbb E[n(R)\mid n(r)=0]$ for $R\ge r$ as $r\to\infty$, e.g. $R=\lambda r$.
@@ -3148,7 +3151,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (order of the exponent for $t\asymp r$); key difficulty=at $t\asymp r$ the deviation $\lambda\asymp1$ is microscopic in total charge but must be produced coherently over the support of $h$;
   suggested angle=a lower bound via an explicit Gaussian shift of the coefficients ($\log|F|\to\log|F|+$ a harmonic correction, with cost from Cameron–Martin). For the upper bound, run GN's truncated-polynomial argument unconditionally (the case $p=1$), with the $O(r^2\log^2r)$ error made local.
 - **Update 2026-12-21 (22:51 PT):** still open in the literature (searches repeated; nothing on unconditioned smooth linear statistics at $t=cr^3$ in Butez's thesis 2017, Nishry–Wennman, CPAM 77 (2024), 1766–1849, or Dinh–Ghosh–Wu, arXiv:2402.11672). Own results: first and second pass (sheet N078); third pass: for every continuous compactly supported $h\ne0$ and fixed $c>0$ (for $h\le0$: $c<\|h\|_1/\pi$) the limit of $r^{-4}\log\mathbb P\{\pm r\bar n(r,h)>cr^3\}$ exists and is given by a variational problem of obstacle type (`targets/gef-linear-statistics-2/AUDIT.md`). Open: the rate function for $t\asymp r$.
-- Our progress (verified, from `problems.yaml`): N078 — partial; see [sheet](problems/N078-large-and-huge-deviations-for-smooth-linear-stat/problem.pdf), `targets/gef-deviations/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N078 — partial; see [sheet](problems/N078-large-and-huge-deviations-for-smooth-linear-stat/problem.pdf), `targets/gef-linear-statistics-2/AUDIT.md`.
 
 ### P068-Q1 / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ)
 - Statement: For d ≥ 3, are there origin-symmetric star bodies L ⊂ R^d other than ellipsoids with I^m L = T L for some m ≥ 1 and T ∈ GL(d), that is, fixed or periodic points of I on star bodies modulo GL(d)?
@@ -3326,7 +3329,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 
 ### P077-Q3: how can one bump general (non-absolutely-continuous) measures?
 - Statement: For arbitrary Radon measures μ, ν, find a "bump"-type strengthening of the two-weight A_2 condition that guarantees L²(μ) → L²(ν) boundedness of all CZOs T_μ.
-- Status: UNCLEAR (vague).
+- Status: PARTIALLY SOLVED (bumps for arbitrary measures, sparse operators), since 2026-12-21, and answered by this project in the form of the restatement on the sheet; see the last line of this block. Earlier: UNCLEAR (vague).
 - Evidence: no paper proposes Orlicz- or entropy-type bumps for singular measures. Entropy bumps (Treil–Volberg, Adv. Math. 301 (2016) 499–548) still use densities. For general measures the available sufficient conditions are of other kinds:
   - pivotal conditions: F. Nazarov, S. Treil and A. Volberg, "Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures", arXiv:1003.1596;
   - energy and testing conditions (LSSUT 2014; Hytönen 2018).
@@ -3334,6 +3337,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
 - Best known results now: pivotal/energy-type sufficient conditions for H; no bump theory for singular measures.
 - Searches done: OpenAlex "bump conditions general measures two weight singular integral non absolutely continuous" (1287, top 25 scanned), "two weight inequality Riesz transforms characterization general measures open problem" (2195, top 25 scanned); citing works of P077 (36). 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=no notion of "bump" for singular measures is fixed; suggested angle=none.
+- 2026-12-21: UNCLEAR → **PARTIALLY SOLVED in the literature; solved by this project in the form of the precise restatement** (sheet N019, `targets/bumps-for-measures/AUDIT.md`; hostile audit and blind reconstruction VALID). The sentence above that no paper proposes bumps for singular measures was wrong: bumps that are functions of the averages σ(Q)/|Q| are in R. Rahm, S. Spencer, Israel J. Math. 223 (2018), Theorem 1.2 (weights, sparse operators), A. K. Lerner, Proc. AMS 150 (2022), Theorem 4.1 (weights, all Calderón–Zygmund operators), and R. Rahm, Analysis Math. 49 (2023), Theorem 1.3 ("general measures", sparse operators, p < q). New statements of this project, a short combination of published results: for arbitrary measures, sup_Q⟨μ⟩_Q⟨ν⟩_Q(1+|log⟨μ⟩_Q|+|log⟨ν⟩_Q|)^{1+ε} < ∞ for one ε > 0 implies T_μ: L²(μ) → L²(ν) for all Calderón–Zygmund operators (false for ε = 0), and a second condition also contains the Orlicz bumps of the source. The source fixes no notion of bump, so "solved" refers to the restatement.
+- Our progress (verified, from `problems.yaml`): N019 — answered; see [sheet](problems/N019-how-can-one-bump-general-non-absolutely-continuo/problem.pdf), `targets/bumps-for-measures/AUDIT.md`.
 
 ### P082-Q1 / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case)
 - Statement: for integers \(2\le n\le d-2\), is every \(n\)-AD-regular \(\mu\) on \(\mathbb R^d\) with \(L^2(\mu)\)-bounded \(n\)-Riesz transform uniformly \(n\)-rectifiable?
@@ -3579,7 +3584,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogu
   - Web: "Rademacher Fourier series distributional inequality exp(C log^6) exponent improved sharp log-integrability Nazarov Nishry Sodin solved 2026" → 5 (P090, NNS 2015, arXiv:2012.07453; none improve).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium (some improvement of 6) / low ($\kappa^*=2$); key difficulty=the Turán-type lemma for exponential sums (Nazarov's) with its $\log^{?}$ loss, plus the small-shift step, each cost powers of the logarithm;
   suggested angle=audit the exponent budget in NNS §3–§4 (Turán lemma, small shifts, union over scales). Replacing Nazarov's Turán lemma by a sharp one for random-sign sums, i.e. a Halász/Littlewood–Offord small-ball bound conditioned on $\theta$, may cut the exponent to 4 or less.
-- Our progress (verified, from `problems.yaml`): N080 — partial; see [sheet](problems/N080-sharp-exponent-in-the-distributional-inequality/problem.pdf), `targets/rademacher-exponent/AUDIT.md`.
+- **Update 2026-12-21 (22:59 PT):** still open in the literature (searches repeated; 27 citing works in the index used, the texts with an arXiv version searched for the exponent; latest use of $\log^6$ and $(Cp)^{6p}$: Angst–Mansanarez–Pham–Poly, arXiv:2612.30202, 18 December 2026, Theorem A.1 and Corollary A.2). **Solved here: $\kappa^*=2$, and the infimum is attained:** $\int_Q|f|^2\,d\mu\le\exp(C\log^2\frac2{\mu(E)})\int_E|f-b|^2\,d\mu$ for random constants $\|b\|_\infty<\frac1{20}\|f\|_2$, hence $\int_Q|\log|f||^p\,d\mu\le(Cp)^{2p}$, both sharp up to $C$ (two independent proofs; `targets/rademacher-exponent-2/AUDIT.md`). This also answers the first open problem in Section 6 of A. Nishry's thesis, arXiv:1310.7542 ("Proving that the constant is strictly larger than $2$ seems to be an interesting problem (in case it is true)"): it is not true. An older form of the question, for Hadamard lacunary series without random signs, is in Nazarov's unpublished 1995 preprint (power 10, not less than 2); it is not covered. Open: the variant after discarding an event of small probability; the bilinear bound for twisted product sets.
+- Our progress (verified, from `problems.yaml`): N080 — answered; see [sheet](problems/N080-sharp-exponent-in-the-distributional-inequality/problem.pdf), `targets/rademacher-exponent-2/AUDIT.md`.
 
 ### P091-Q1: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
 - Statement: is every nonzero "good" \(n\)-AD-regular measure in \(\mathbb R^d\) that is reflectionless for the \(n\)-Riesz transform of the form \(c\mathcal H^n|_L\), for an \(n\)-plane \(L\)?

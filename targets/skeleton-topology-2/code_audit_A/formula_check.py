@@ -56,7 +56,7 @@ def moebius_coeffs(phi, z0, N=4096, R=1.0):
     val = np.polyval(phi[::-1], w)
     return np.fft.fft(val)/N
 
-worst = 0
+worst = 0; worst2 = 0; dmax = -9
 for trial in range(200):
     d = rng.integers(1, 9)
     phi = np.concatenate([[0], (rng.normal(size=d)+1j*rng.normal(size=d))/np.arange(1, d+1)**rng.uniform(0, 1.5)])
@@ -74,7 +74,14 @@ for trial in range(200):
     err = abs(lhs-rhs)/(2*S)
     worst = max(worst, err, chk/S)
     assert abs(T) < 2*S
+    # auditor's sum-of-squares identity: 2S - Re(s T) = sum n|a_n-(a_{n-1}+a_{n+1})/2|^2 + (1/4) sum n|a_{n-1}-a_{n+1}|^2, a_n = s^n c_n
+    a = c*s1**n; a[0] = 0; nn = n[1:-1]
+    sos = np.sum(nn*abs(a[1:-1]-(a[:-2]+a[2:])/2)**2)+0.25*np.sum(nn*abs(a[:-2]-a[2:])**2)
+    worst2 = max(worst2, abs((2*S-(s1*T).real)-sos)/(2*S))
+    # derivative of v along the hyperbolic geodesic from z0 towards the sink
+    assert (s1*lhs).real < 0; dmax = max(dmax, (s1*lhs).real/(2*S))
 print("200 random polynomials Phi (degree 1..8, not nec. univalent), random sink and point:")
+print("sum-of-squares identity: max relative error %.1e; largest value of (derivative of v towards the sink along the geodesic)/(2S): %.3e (negative)" % (worst2, dmax))
 print("max relative difference  |2 d v(zeta0) A'(0) - (T - 2 conj(s) S)|/(2S) = %.2e" % worst)
 
 # Lemma 2: numerical supremum of |T|/(2S) for sequences of length d (top eigenvalue of the Jacobi matrix)

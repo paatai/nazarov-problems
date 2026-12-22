@@ -6,4 +6,4 @@ Claims (blind_statements_A.md, all proved in constructor_A.md):
 4: finitely C-large implies C'-large for characters and every homogeneous Banach space on the circle.
 5, 6: for homogeneous X, uniform solvability of finite systems (int|psi_j| >= beta; or (D) with constant c) implies largeness for infinite systems.
 7 (added): converse of 5 for U(T); so N139 is equivalent to its version for finite systems with a bound C(beta).
-md5 of constructor_A.md: 2b9088d7e3024d0027b87624f4bea59a
+md5 of constructor_A.md: 7917d7de2d61d227a11ff881c157e2e5

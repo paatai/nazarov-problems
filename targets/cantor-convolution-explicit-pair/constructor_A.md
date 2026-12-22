@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Problem:** N189 (Nazarov–Peres–Shmerkin, Israel J. Math. 187 (2012)); bears also on N190(a).
 **Role:** Constructor A, Target 2 ("a computable pair").
-**Times (Pacific):** first start 21:53 PT Monday 21 December 2026 (session interrupted); restarted 22:26 PT; this version written 23:05–00:30 PT, Tuesday 22 December 2026.
+**Times (Pacific):** first start 21:53 PT Monday 21 December 2026 (session interrupted); restarted 22:26 PT; this version completed 23:10 PT Monday 21 December 2026.
 
 ## Status: PROVED (pending hostile audit and blind reconstruction)
 
@@ -91,7 +91,7 @@ using t ≥ 1, φ ≥ φ_0. Hence φ ∈ F_N.
 
 (c) Each interval of F_N has length 2ρ_N = (1+A)φ_0^{1−N}. □
 
-**Corollary 1 (explicit exponential bound).** For all N ≥ 1,
+**Corollary 1 (explicit exponential bound).** For all N ≥ 2,
  #M_N ≤ P·exp(N[0.020445 + 0.003003·log(K+1)]), hence Leb(F_N) ≤ Q·e^{−cN},
 with Q = P(1+A)φ_0 and c = log φ_0 − 0.020445 − 0.003003·log(K+1).
 
@@ -153,8 +153,10 @@ Suppose θ* ∈ U. U is open, so (θ* − r, θ* + r) ⊂ U for some r > 0; θ* 
 ### 4.3 Cost
 For N ≤ 999 we have β_N = 0, so M_N^{(k)} consists of at most P_k "forced" sequences, each determined by (m_0, m_1) through m_{n+2} = nearest integer to m_{n+1}²/m_n. Since τ̄(L) ≈ 70e^{3.84 − 0.69(L+1)}, step i needs L_i ≈ 2.01i + 20, so the first ≈ 490 steps (≈ 147 decimal digits) use only forced sequences, and only the families k with 40·2^{k−1} ≤ L_i (k ≤ 5 for L_i ≤ 999). Beyond that, M_N contains sequences with a few free steps and the enumeration grows like N^{3β_N}(K+1)^{3β_N}. The algorithm is finite at every step but not efficient.
 
-### 4.4 Digits (numerical illustration)
-`code_A/compute_theta.py` implements §4.1 with exact rational arithmetic for k = 1, 2 and 300-bit interval arithmetic for k ≥ 3 (see the file for details and the run log `code_A/compute_theta_log.txt`). [numerical; see that log for the digits obtained and the step count.]
+### 4.4 Digits (numerical illustration) and what they do not show
+`code_A/compute_theta.py` implements §4.1 for all steps whose truncation level satisfies L_i ≤ L_MAX ≤ 999 (forced sequences only): forced sequences with exact integer arithmetic, endpoints (x ± 2ρ)^{2/k} enclosed by 1100-bit interval arithmetic and converted exactly to rationals, measures computed exactly with fractions, and the enclosure error checked against the slack 2^{−i−6}|J_i|. Run with L_MAX = 319 (families k = 1, 2, 3; 14000 intervals meet I; 79 s): **150 steps**, the computed part of the bad set never meets J_i, and the rule always keeps the left half. So θ* ∈ [17/4, 17/4 + 2^{−151}] (log: `code_A/compute_theta_log.txt`). [numerical]
+
+This is what one should expect and it carries no information about θ*. In the range accessible to direct computation (N ≤ 999) the bad set is a union of tiny neighbourhoods of the limits of finitely many forced sequences m_{n+2} = round(m_{n+1}²/m_n) (numbers such as 2+√6 = 4.449…, (5+√17)/2 = 4.561…, 2+√7 = 4.645…, reached with error ≈ φ^{−N}). None of them is near 17/4, so the rule "left half on ties" keeps the left endpoint. The algorithm moves away from 17/4 only if 17/4 ∈ U, which can be detected only at levels N where the sets M_N contain non-forced sequences (N ≥ 1000) and is out of reach computationally. **We do not know whether θ* = 17/4.** If it were, Theorem A would say that μ_{4/17} has power Fourier decay and that a* = 2/√17 ∉ E; we do not expect this and do not claim it. For a rational parameter φ = 17/4, runs of good indices force 4^L | m_s (§7.4), and it appears that witnesses t with only O(log N) bad indices exist, which would put 17/4 into F_N^{(2)} for N of order 10^7; this is a heuristic, not a proof. Theorem A does not depend on any of this: θ* is a well-defined computable real for which (1)–(3) hold.
 
 ## 5. Proof of Theorem A
 
@@ -187,7 +189,7 @@ Range of M: d_{a*} ≥ 2log 2/log(19/4) = 0.889708…, so d_{a*} + d_{1/M} > 1 i
 1. *Pisot and Salem.* If 1/a is a Pisot number, μ̂_a(ξ) ↛ 0; reciprocals of Salem numbers are in E as well ([Kah71], see [Shm14, after Prop. 2.3]).
 2. *Explicit power decay known so far is for absolutely continuous measures.* The explicit examples of power decay for homogeneous self-similar measures (Dai–Feng–Wang [DFW07]; Streck [Str26]) have maximal Garsia entropy h_λ(ν) = log M_λ, which forces absolute continuity [Str26, Cor. 1.8]. For μ_a with a < 1/2 and two digits, h ≤ log 2 < log(1/a) ≤ log M_a, so these criteria never apply.
 3. *An obstruction for algebraic a.* Let 1/a = θ > 2 be algebraic and suppose μ_a ∈ 𝒟. Evaluating at ξ_n = θ^n/(1−a) gives Π_{j=0}^{n}|cos(πθ^j)| ≤ C'θ^{−σn}, i.e. the sequence θ^j mod 1 stays away from ℤ at a positive rate. For θ = √6 (all conjugates outside the unit disk, θ² ∈ ℤ) this says that Π_{m≤n}|cos(π√6·6^m)| decays exponentially, a statement about the base-6 digits of √6: up to a sparse set of very long runs, a positive proportion of the windows of digits of √6 must differ from 00…0 and 55…5. The best known results on digits of algebraic irrationals give only ≫ n^{1/d} nonzero digits among the first n (Bailey–Borwein–Crandall–Pomerance and successors), so this is out of reach. For general algebraic θ the analogous statement about ‖θ^j‖ is a form of Mahler's problem. Only logarithmic decay is known for algebraic non-Pisot, non-Salem parameters (Varjú–Yu [VY22]; Bufetov–Solomyak). This is why the explicit pair is replaced by a computable one.
-4. *Rational a.* For a = p/q with gcd(p,q) = 1 and p ≥ 2, a run of good indices of length L starting at index s in the Erdős–Kahane recursion forces q^L | m_s (the recursion becomes q m_{n+1} = p m_n exactly), which gives at least logarithmic decay; power decay would again need control of the multiplicative behaviour of p^j modulo q^n (Mahler's 3/2 problem area). Not pursued.
+4. *Rational a.* For a = p/q with gcd(p,q) = 1 and p ≥ 2 (so 1/a = q/p), a run of good indices of length L starting at index s in the Erdős–Kahane recursion forces p^L | m_s (when ε_0(p+q) < 1 the relation p·m_{n+1} − q·m_n = qε_n − pε_{n+1} becomes p·m_{n+1} = q·m_n exactly), which gives at least logarithmic decay; power decay would again need control of the multiplicative behaviour of p^j modulo q^n (Mahler's 3/2 problem area). Not pursued.
 
 ## 8. Bearing on the sheet
 

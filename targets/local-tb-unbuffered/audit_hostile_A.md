@@ -6,7 +6,7 @@ Audit started Monday 21 December 2026, 21:08 PT. All times Pacific.
 
 Versions audited:
 - `constructor_A.md`: version 1, md5 `0c5eb61fa8dd79b01fb6e8008470afc0` (read first, 21:09), and version 2, md5 `886af4c809a60e1aaae291c803393457` (21:45). Version 2 withdraws Proposition B''; Lemma 1, Lemma 2, Propositions B and B' and their proofs are the same.
-- `constructor_A2.md`: md5 `fd9ab0c1402893e0e6bc044ae6742c45` (21:45). It contains one finished claim, Theorem 1 with Lemma 3 and Proposition 2.
+- `constructor_A2.md`: md5 `44f37eac111d98bb48ba23791712e2b5` (23:12), complete with proposed sheet text. **All verdicts on Part 2 are for this version.** I also read three earlier versions, `fd9ab0c1402893e0e6bc044ae6742c45` (21:45), `aa2728021618e4ab6287c329610aa6bb` (read at 22:55) and `ef08e7528709d3b3391d3863277e4d15` (22:57). Lemma 3, Proposition 2 and Theorem 1 with their proofs are the same in all four (checked by a file comparison; one sentence about `3R` in Proposition 2 was reworded); Proposition 4, a remark on the qualitative norm, Sections 5–8 and finally the numerical Section 9 were added.
 - Source used as a black box: Hytönen–Nazarov, arXiv:1206.0907v2 (TeX source, read in full), "HN" below. Numbers of HN are those of arXiv v2.
 
 ## 1. Verdicts
@@ -22,9 +22,10 @@ Versions audited:
 | Part 2, Proposition 2 (Cotlar inequality without buffer) | VALID |
 | Part 2, **Theorem 1**: no buffer needed for all `p,q ∈ (1,∞)` if `d = 1, 2`, and for `1/p+1/q <= d/(d-1)` if `d >= 3` | VALID, given HN Theorem 2.13 |
 | Part 2, truncations `T_δ` in the range of Theorem 1 | VALID |
-| Part 2, Remark "the lemma is sharp" | the **example is wrong** (its energy is zero); the conclusion is true, with another example (Section 5.4, repair mine). Not used in Theorem 1 |
+| Part 2, Proposition 4 (for `d >= 3`, `1/p+1/q > d/(d-1)` no cut-off satisfies the estimate of Lemma 3) | VALID. It is a limit of the method, not a counterexample to the theorem. (The first version had a remark with a wrong example instead; Section 5.4.) |
+| Part 2, proposed sheet text (Section 8 there) | theorem correct; the proof sketch has two slips and the credit is incomplete (Section 7) |
 
-Overall: **VALID WITH FIXES** (all fixes are minor; list in Section 7). Theorem 1 of Part 2 contains Proposition B, so the sheet should state Theorem 1.
+Overall: **VALID WITH FIXES** (all open fixes are minor and concern the sheet text and one remark; list in Section 7). Theorem 1 of Part 2 contains Proposition B, so the sheet should state Theorem 1.
 
 Novelty: new as far as I can tell; for `d = 1` the novelty is small (Section 6).
 
@@ -38,7 +39,7 @@ Novelty: new as far as I can tell; for `d = 1` the novelty is small (Section 6).
 - *Exponents.* HN Theorem 2.10: any `p,q ∈ (1,∞)`, buffered `(p,q')` and `(q,p')` systems. The condition `1/p+1/q <= 1+1/d` is symmetric in `(p,q)`, so Lemma 1 can be used for `T` and for `T*`. Correct.
 - *Maximal truncations.* HN Theorem 2.13: `(p,u)`-accretive systems for `T_#` and `(T*)_#`, only on `Q` (no buffer), the same `p` and `u` for both, `u ∈ [0,∞)`. In B' the common exponents are `min(p,q)` and some `u ∈ (1, min{p,q,p',q'})`. Correct.
 - *Version.* This matters: in arXiv **v1** the main theorem (there Theorem 2.14) has an additional hypothesis ("off-diagonal estimates"). In v2 (July 2020, the version that corresponds to the published abstract) it is gone; it is replaced by Lemma 2.18, which I checked. The citation must therefore be to the published version or to arXiv v2.
-- *A priori finiteness of `||T||`.* It is used in HN only in Lemma 2.15 (absorption). Here `u > 1`, and a `(p,u)` system with `1 < u <= p` is a `(u,u)` system, so Lemma 2.15 is not needed at all. Remark 3 (truncation at infinity) is correct but not necessary: `(T^{δ,N})_ε f = ∫ (-χ'(s)) (T^δ_ε f - T^δ_{max(ε,sN)} f) ds`.
+- *A priori finiteness of `||T||`.* It is used in HN only in Lemma 2.15 (absorption). Here `u > 1`, and a `(p,u)` system with `1 < u <= p` is a `(u,u)` system, so Lemma 2.15 is not needed at all. Remark 3 of Part 1 and the "Remark on the qualitative norm" in Part 2, Section 3 (truncation at infinity) are correct but not necessary: `(T^{δ,N})_ε f = ∫ (-χ'(s)) (T^δ_ε f - T^δ_{max(ε,sN)} f) ds`, hence `(T^{δ,N})_# <= 2(T^δ)_#`, and Fatou's lemma as `N → ∞`.
 - Because everything rests on it, I also checked the proof of HN Theorem 2.13 (Sections 2–5 there): the order of the parameters `δ, τ, ε, η`, the bound of `T_Φ b` on the primary stopping cubes, Lemma 2.18, the baby `Tb` theorem (algebra of `D_Q^b`, disjoint cubes, nested cubes, paraproduct, diagonal), and the passage from `T_Φ` to `T`. I found no error. An independent (unrefereed) proof of the maximal-truncation theorem is in Merlo–Mourgoglou–Puliatti, arXiv:2610.40135v2, Theorem 1.3.
 
 ### 2.2 Lemma 1
@@ -81,9 +82,10 @@ If `1/p+1/q <= 1` this is ordinary duality. If `1/p+1/q > 1` and the kernel is u
 **What is true (repair mine).** *Let `T` be bounded on `L^2`, associated with a standard, possibly unbounded kernel, with unbuffered systems as in Theorem 1 of Part 2. Assume in addition, qualitatively, that `b^1_Q ∈ L^{q'}` for every `Q`, or that `b^2_Q ∈ L^{p'}` for every `Q` (no bounds). Then `||T||_{2→2} <= C(d,α,p,q,C_K,A)`.* Proof: in Proposition 2 the function `ηβ_R` is in `L^q` (or `L^{p'}`) and `b1_{3R}` is in `L^{q'}` (or `L^p`), so (D) is the duality of `T` and `T*` on `L^{q'}` and `L^q` (or on `L^p` and `L^{p'}`); the same holds for `(T*,q,p)`. The formula `T*(ηβ) = ηT*β + ∫K(y,x)(η(y)-η(x))β(y)dy` a.e. for Lipschitz `η`, and the treatment of the multiplier part `m`, are correct as written in version 1. Without such an assumption B'' would follow from the theorem claimed in arXiv:1206.2861v1 (Theorem 1.3 there: a priori bounded `T`, `(u,u)` systems), which was withdrawn because of its use of Cotlar's inequality.
 
 **Evidence that B'' is false, not only unproved [numerical, perfect dyadic model; no verdict depends on it].**
-(a) In the dyadic theorem of Auscher–Hofmann–Muscalu–Tao–Thiele replace `1_QTb^1_Q ∈ L^{q'}`, `1_QT*b^2_Q ∈ L^{p'}` by `1_QTb^1_Q ∈ L^p`, `1_QT*b^2_Q ∈ L^q`. For `p = q < 2` the statement then seems to be false: there are symmetric perfect dyadic operators of finite depth with `|K(x,y)| <= 1/|x-y|` and bounded testing constants, but with unbounded norms. For a cube `J` let `G_J(M,X)` be the smallest value of `⨍_J|f|^p + ⨍_J|X+T_Jf|^p` with `⨍_Jf = M`; testing means `G_J(1,0) <= A_0^p` for all `J`. In a suitable regime `G_J <= A|M|^p + w^{-(p-1)}|X+cM|^p`. Combining two cubes averages `A` and `w` arithmetically, and combining two copies with constants `c(1±g)` raises `w` like the power `(p-1)^{-3} > 1` of `A`. Alternating the two steps makes `w` and `c` unbounded with bounded `A` and bounded testing constants. The step costs were computed by direct minimization for `p = 1.5` (`code_audit_A/nondual_dyadic_growth.py`); with the exponent `1` of the dual case `p = 2` the same recursion stays bounded, as it must.
+(a) In the dyadic theorem of Auscher–Hofmann–Muscalu–Tao–Thiele replace `1_QTb^1_Q ∈ L^{q'}`, `1_QT*b^2_Q ∈ L^{p'}` by `1_QTb^1_Q ∈ L^p`, `1_QT*b^2_Q ∈ L^q`. For `p = q < 2` the statement then seems to be false: there are symmetric perfect dyadic operators of finite depth with `|K(x,y)| <= 1/|x-y|` and bounded testing constants, but with unbounded norms. For a cube `J` let `G_J(M,X)` be the smallest value of `⨍_J|f|^p + ⨍_J|X+T_Jf|^p` with `⨍_Jf = M`; testing means `G_J(1,0) <= A_0^p` for all `J`. In a suitable regime `G_J <= A|M|^p + w^{-(p-1)}|X+cM|^p`. Combining two cubes averages `A` and `w` arithmetically, and combining two copies with constants `c(1±g)` raises `w` like the power `(p-1)^{-3} > 1` of `A`. Alternating the two steps makes `w` and `c` unbounded with bounded `A` and bounded testing constants. The step costs were computed by direct minimization for `p = 1.5` (`code_audit_A/nondual_dyadic_growth.py`), and the growth persists if the slack allowed for `A` is tripled and the one for `w^{-(p-1)}` is doubled; with the exponent `1` of the dual case `p = 2` the same recursion stays bounded, as it must.
 (b) On each finest cube `J ≅ [0,1)` of such an operator add `S_Jf = Σ_k 2^k(1_{J_k}∫_{I_{k+1}}f - 1_{I_{k+1}}∫_{J_k}f)`, `I_k = [0,2^{-k})`, `J_k = I_k∖I_{k+1}`. It is bounded on `L^2`, `S_J* = -S_J`, and `S_Jf = F_1` on `J` if `F_k = ∫_{I_k}f` satisfies `F_{k+2} = F_k/2`. So for all `m, X` there is `f ∈ L^p(J)`, `p < 2`, with mean `m` and `S_Jf = -X` on `J`. This gives a priori bounded perfect dyadic operators of infinite depth with `1_QTb^1_Q = 0`, `1_QT*b^2_Q = 0` for all `Q`, uniformly normalized in `L^p`, and with unbounded norms: the dyadic analogue of B'' fails.
-Consequences: the qualitative boundedness of the kernel (or testing of `T_δ`) is essential beyond duality and must be visible on the sheet; and the reduction of Auscher and Yang (`T` = operator bounded on all `L^r` + perfect dyadic operator) cannot be used for `d >= 3` beyond `d/(d-1)`, because it would need exactly the statement in (a).
+**This does not touch the problem as it was posed.** Hofmann's formulation assumes `K ∈ L^∞` qualitatively: arXiv:0705.0840, Theorem 1.3 ("generalized truncation condition `K(x,y) ∈ L^∞`", bound independent of `||K||_∞`), and the survey of 2011, Theorem 4.1 ("merely qualitative, and is satisfied, e.g., by smooth truncations"); Auscher–Yang and Auscher–Routin write "locally bounded kernel", HN "bounded, qualitatively".
+The qualitative boundedness of the kernel (or testing of `T_δ`) must stay visible on the sheet. If (a) is right, the reduction of Auscher and Yang (`T` = operator bounded on all `L^r` + perfect dyadic operator) cannot settle the case `d >= 3` beyond `d/(d-1)`, because it would need exactly the statement in (a).
 
 ---
 
@@ -114,19 +116,26 @@ Yes, for `1/p+1/q <= 1+1/d`, in particular completely for `d = 1`. It is superse
 - For `T_δ`: `|x-y| >= ℓ(R) > ε/(8√d) >= δ` if `ε >= 8√d δ`; the other `ε` by the crude bound; then (6) of Part 1 and HN Theorem 2.13 for `T^δ`. Correct.
 - *Second source for the last step.* By Hardy's inequality `T_#b_Q ∈ L^p(3Q∖Q)` always holds, so a dyadic system for `T_#` gives, after choosing a dyadic cube of comparable size inside each ball, a system for balls as required in arXiv:2610.40135v2, Theorem 1.3. So the conclusion does not depend on HN alone.
 
-### 5.4 The remark "the lemma is sharp"
-The example is wrong. `f` and `g` vanish off the `δ`-neighbourhood `N_δ` of boundedly many segments. Take a Lipschitz `η` that is `0` on a small fixed neighbourhood of the segments and off `R`, and `1` elsewhere up to small layers. It is admissible (`|{η≠1}| <= κ|R|`), and the left side of (1) is `0`, because `η = 0` wherever `f` or `g` is not `0`. So it is false that "every admissible `η` changes from `0` to `1` along one of the segments".
+### 5.4 Proposition 4 (limit of the method, `d >= 3`, `σ > d/(d-1)`)
+*Earlier versions.* The first version had a remark with boundedly many thin tubes. That example was wrong: a Lipschitz `η` that vanishes near the tubes is admissible and has energy zero. The constructor found the same error and replaced the remark by Proposition 4 (a grid of wires at distance `h` with the profile `F = (h/t)^a`, and a flow instead of a cut).
 
-*The conclusion is true (repair mine).* Let `d >= 3`, `σ > d/(d-1)`. Choose `a` with `d/σ < a < d-1` and `γ > 1/(aσ-d)`, let `r` be small, `ρ = r^{1+γ}`, let `t(x)` be the distance of `x = (x_1,x')` to the lines `{x' ∈ rZ^{d-1}}`, and `F = (r/max(t,ρ))^a`, `f = c_0F^{1/p}`, `g = c_0F^{1/q}1_R`, `R = [0,1)^d`. Then `⨍_{3R}F <= C(a,d)` and `F >= c(a,d) > 0`. By the coarea formula it is enough to bound from below, for every `U ⊂ R` with `V = R∖U`, `|V| <= κ_0(d)`, the cut `P(U) = ∫∫ f(x)g(y)|1_U(x)-1_U(y)||x-y|^{-d}`.
-(a) Suppose that half of the lines in the middle of `R` have a core piece (`t < ρ`, length `ρ`) that lies mostly in `U`. Pieces outside `R` do not. So on each such line two adjacent pieces are separated, at a cost `cρ^d(r/ρ)^{aσ}`. In total `P(U) >= c r^{1-d}ρ^d(r/ρ)^{aσ} = c r^{1-γ(aσ-d)} → ∞`.
-(b) Otherwise on half of the lines all core pieces lie mostly in `V`, although most of `R` lies in `U`. In most `r`-cells around these lines there is, for each position `x_1`, a first dyadic distance `t* = τr` at which the share of `V` drops below `1/4`. The pairs at that distance cost `cτ^{-(aσ-d+1)}` per unit volume. The part of `V` inside has `∫g >= cτ^{d-1-a/q}` per unit volume, and it is separated from `U` at all scales between `r` and `1/8` (in all cells that contain a point with `M1_V <= ε_d`; by the maximal theorem these are most cells), which costs `cτ^{d-1-a/q}log(1/r)`. The minimum over `τ` of the sum is at least a positive power of `log(1/r)`, so `P(U) → ∞` as `r → 0`.
-So for `d >= 3` no cut-off can give (1) beyond `d/(d-1)`. This is a statement about (1), where absolute values are taken, not about the theorem. (The number of lines must tend to infinity; a bounded number of tubes can always be cut out cheaply.)
+*Check of the current text.*
+- *Step 0.* `Φ` is bounded with bounded support, so Fubini is allowed; `η = 0` wherever the divergence of `Φ` is not `Λ`. (10) is correct. So is `∫_R ηg <= (∫_R η)^{1/q'}` (Hölder, `0 <= η <= 1`).
+- *Step 1.* The levels `t_{k+1} <= |x'-z| < t_k` and the dyadic axial intervals tile `R`; `∫_{3R}F <= CΣ_k 2^{k(a-d+1)} <= C` since `a < d-1`; `F >= c`. The constant `c_1` does not depend on `h, k_0, δ`. Correct.
+- *Step 2.* `|∪T_ℓ(B)| >= cℓ^dV` for `C_0h <= ℓ <= 1/8`; flow density over capacity is `CΛ/(L_hV(h/t_{k_0})^{a/q}) = CΛ(h/t_{k_0})^b/L_h`, with `b = d-1-a/q > 0`; every pair of blocks is used for at most two values of `ℓ` and in two directions. Inflow into a block `B'` of level `k_0`: at most `CΛ|B'|/V`, that is `CΛh^{d-1}` per unit length of the wire. Correct.
+- *Step 3.* Ratio `CΛh^{d-1}t_k^{1-2d}/(F_k^σt_k^{-d}) = CΛ(t_k/h)^A`, `A = aσ-(d-1) > 0`, largest at `k = k_0`. Correct.
+- *Step 4.* The total flow in a core is at most `CΛh^{d-1}`; ratio `CΛh^{d-1-aσ}δ^{aσ-d} → 0` as `δ → 0`, because `aσ > d`. The exit block lies in `3R∖R`, where `f` is positive, so the capacity `W(y,x)` is there. Correct.
+- *Step 5.* Every block in `R` (also those of level `k_0` and the cores) has net outflow `Λ|B|`; the three kinds of flow use different pairs of blocks; `h`, then `k_0`, then `δ`. `Λ >= cL_h^{A/(A+b)} → ∞`. Correct.
+- *Numerics.* `code_audit_A/prop4_capacity_check.py` recomputes the three fractions with all constants equal to one: they agree with (11)–(13) up to a factor less than `2`, and the best `Λ` grows like `L_h^{A/(A+b)}`.
+- *Independent confirmation.* Before I saw Proposition 4 I had sketched a direct lower bound for the cut with the same grid of wires: either many cores stay in `{η > s}` and must be cut inside `R`, or each core is removed with a tube of some radius and pays `log(1/h)` in the long-range interaction. It gives the same conclusion.
+
+What it means: with absolute values inside the integral no cut-off works beyond `d/(d-1)`. The functions in Proposition 4 are not shown to be test functions of an operator, so nothing follows about the theorem itself. The constructor says this correctly.
 
 ---
 
 ## 6. Literature and novelty
 
-*Read:* HN v1 and v2; Martikainen–Mourgoglou–Tolsa (MMT) arXiv:1512.02950 in full; Merlo–Mourgoglou–Puliatti (MMP) arXiv:2610.40135v2, Introduction and Section 3.1; Auscher–Routin (AR) arXiv:1011.1747v2, Sections 1–4, 8.2, 9, their erratum (J. Geom. Anal. 23 (2013), 375–376: two technical points in Section 7, nothing on exponents), and Routin's thesis (2011, chapter on local Tb); arXiv:1206.2861v1 (withdrawn; the quoted comment is correct); Hofmann–McIntosh, survey 2011, Section 5.1.2 (the open problem is stated there with dual exponents `p, p'`, `1 < p < 2`); arXiv:1511.00528, 1209.4161, 1401.5457, 1606.04309, 1506.01264, 2606.26401 (relevant parts); lecture notes of a 2013 summer school (summary of HN: "whether the word 'buffered' can be removed ... remains open"). *Searched:* all works citing HN, MMT, AR, Auscher–Yang, Hofmann 2010, Auscher–Hofmann–Muscalu–Tao–Thiele in a citation index (125 different works, all titles read, abstracts or texts of the relevant ones); arXiv title and abstract searches ("local Tb", "local T(b)", "Tb theorem", Cotlar with testing conditions; the newest relevant item is MMP); eight web searches (buffer, unbuffered, super-duality, cut-off of test functions, improved Cotlar inequality, dimension two, the survey, the thesis).
+*Read:* HN v1 and v2; Martikainen–Mourgoglou–Tolsa (MMT) arXiv:1512.02950 in full; Merlo–Mourgoglou–Puliatti (MMP) arXiv:2610.40135v2, Introduction and Section 3.1; Auscher–Routin (AR) arXiv:1011.1747v2, Sections 1–4, 8.2, 9, their erratum (J. Geom. Anal. 23 (2013), 375–376: two technical points in Section 7, nothing on exponents), and Routin's thesis (2011, chapter on local Tb); arXiv:1206.2861v1 (withdrawn; the quoted comment is correct); Hofmann–McIntosh, survey 2011, Section 5.1.2 (the open problem is stated there with dual exponents `p, p'`, `1 < p < 2`); arXiv:1511.00528, 1209.4161, 1401.5457, 1606.04309, 1506.01264, 2606.26401 (relevant parts); lecture notes of a 2013 summer school (summary of HN: "whether the word 'buffered' can be removed ... remains open"). *Searched:* all works citing HN, MMT, AR, Auscher–Yang, Hofmann 2010, Auscher–Hofmann–Muscalu–Tao–Thiele in a citation index (125 different works, all titles read, abstracts or texts of the relevant ones); arXiv title and abstract searches ("local Tb", "local T(b)", "Tb theorem", Cotlar with testing conditions; the newest relevant item is MMP, last check 21 December 2026, 23:17); ten web searches (buffer, unbuffered, super-duality, cut-off of test functions, improved Cotlar inequality, dimension two, the survey, the thesis).
 
 *Exact comparison.*
 - **AR.** Hardy's inequality for two disjoint dyadic cubes and **dual** exponents (Lemmas 2.4, 2.5); from it, for `1/p+1/q <= 1`, the buffer is automatic (Proposition 3.3). For `1/p+1/q > 1` their Theorem 3.1 assumes the buffered condition (3.3) *and* the extra conditions (3.4), (3.5). In the proof of Theorem 3.7 they replace `b_Q` by the function of a subcube far from the boundary; this needs `Tb_Q ∈ L^{q'}` on the whole space. No cut-off of a test function, no commutator.
@@ -134,20 +143,24 @@ So for `d >= 3` no cut-off can give (1) beyond `d/(d-1)`. This is a statement ab
 - **For `d = 1` the result was within reach.** For `p,q <= 2` it is known (MMT, antisymmetric; MMP, general; test functions on all intervals or balls). The restriction `p,q <= 2` in MMT, Theorem 3.1, is not needed for Lebesgue measure: by Hölder on each cube `P` of side `2^{-k}ℓ(R)` near `∂R` and `Σ_P ||p_R1_P||_q ||b_Q1_{5P}||_p <= C||p_R||_q (∫_{layer}|b_Q|^p)^{1/p}` (true for `1/p+1/q >= 1`) the scale `2^{-k}` contributes `2^{k(d(1/p+1/q-1)-1/p)}`, so the condition is `1/p+1/q < 1+1/(dp)` for all `p,q ∈ (1,∞)`, and for `d = 1` it always holds. Together with HN Theorem 2.13 (case `u = 0`, which absorbs the layer `Q∖(1-τ)Q`) this gives `d = 1` for all exponents, if test functions are given on all intervals. I found this nowhere in print, but the sheet should not present `d = 1` as the main novelty. New for `d = 1`: pairs with `max(p,q) > 2`, one dyadic grid, and the very short proof.
 - **`d = 2`, all exponents, and `d >= 3`, `1/p+1/q <= d/(d-1)`:** I found nothing of this kind. The known range is strictly smaller for every `d >= 2`.
 
-**Novelty verdict: NEW AS FAR AS I CAN TELL** (Theorem 1 of Part 2; Lemma 3 is the new idea). Part 1 is a two-line reduction, also new as far as I can tell.
+**Novelty verdict: NEW AS FAR AS I CAN TELL** (Theorem 1 of Part 2; Lemma 3 is the new idea; Proposition 4 belongs to it). Part 1 is a two-line reduction, also new as far as I can tell.
 
 ---
 
 ## 7. Required fixes
 
-1. *Part 1, B''.* Stay withdrawn (done in version 2), or state it with the extra qualitative assumption of Section 3. Nothing on the sheet about "a priori bounded" operators with unbounded kernel.
-2. *Part 2, Remark after Lemma 3.* Replace the example by the one in Section 5.4, or delete the remark. Say that it concerns the inequality (1), not the theorem.
-3. *Part 1, Remark after Lemma 1.* Add the example of Section 2.2, or write "estimate (4) cannot give more".
-4. *Citation of HN.* Give the version ("numbering of arXiv v2"), since v1 has a weaker main theorem (extra hypothesis). On the sheet the same results are called Theorem 2.2, Theorem 2.6 and Remark 2.3, also inside the verbatim quotation; in arXiv v2 they are Theorem 2.10, Theorem 2.13 and Remark 2.11. Use one numbering. (I could not open the publisher's file.)
-5. *Sheet.* State Theorem 1 of Part 2, not Proposition B; cite HN Theorem 2.13, not 2.10.
-6. *Sheet.* Keep the qualitative boundedness of `K` in the statement; for truncations say that the hypotheses are made on `T_δ`, `(T_δ)*`.
-7. *Sheet, credit.* Say that for `d = 1` the case `p,q <= 2` was known.
-8. *Part 2, status line.* "Hofmann's problem is solved affirmatively, as it was asked, in dimensions one and two": add "in the setting of HN (kernel bounded qualitatively, or truncations uniformly)". By Section 3 this is a real restriction beyond duality: for an unbounded kernel, testing conditions on `T` itself are a different hypothesis.
+*Already done in the current files:* B'' is withdrawn; the wrong sharpness example is replaced by Proposition 4; the proposed sheet text states Theorem 1 and cites HN Theorem 2.13; the status line of Part 2 says "`K` bounded qualitatively as in the source".
+
+*Open, all minor:*
+1. *Part 2, sheet text, proof sketch.* "Let `η` be a **small** multiple (cut off at `1`) of the distance to `R^c` ..." is wrong. In the proof `η = min(1,u/ϑ)` with `ϑ = C_d/L` small, so it is a **large** multiple. With a small multiple `η` would be small everywhere and the mean value of `ηb^2_R` would be lost.
+2. *Same place.* "Bad if `∫_{3P}F >= Lℓ(P)`" is correct only for `ℓ(R) = 1` (in general the right side is `Lℓ(P)ℓ(R)^{d-1}`), and "normalized" has to be explained: scale to `ℓ(R) = 1`, divide `b^1_Q` by `M_pb^1_Q(x_0)`. If `1/p+1/q <= 1`, the exponents are lowered first. Section 8 contains a corrected sketch.
+3. *Sheet, truncations.* Say that the hypotheses are made on `T_δ` and `(T_δ)*`. Beyond duality this is a different hypothesis from testing `T` (Section 3; Part 1, Remark 2).
+4. *Sheet, citation of HN.* The sheet calls the theorems of HN Theorem 2.2, Theorem 2.6 and Remark 2.3; the new text cites Theorem 2.13. In arXiv v2 they are Theorem 2.10, Theorem 2.13 and Remark 2.11. Use one numbering and name the version: in arXiv v1 the main theorem has an extra hypothesis. (I could not open the publisher's file. If theorems are counted there separately from equations, the TeX source gives 2.2 and 2.3 for the first two, but 2.5, not 2.6, for the main theorem. So 2.6 should be checked in any case.)
+5. *Sheet, credit.* "We found no earlier result without buffering beyond `p,q ∈ (1,2]`, ..." must say "beyond duality", since for `1/p+1/q <= 1` the buffer was known to be automatic. Say also that for `d = 1` the known region is all `p,q <= 2`.
+6. *Sheet, limit of the method.* "There are `b^1_Q, b^2_R` ... for which every cut-off" should be "there are nonnegative functions with normalized norms at most one ... for every cut-off with `∫_Rη >= |R|/2`", with the words "this is not a counterexample".
+7. *Part 1, Remark after Lemma 1.* Add the example of Section 2.2, or write only "estimate (4) cannot give more".
+8. *Part 2, Section 9 (numerics).* The table agrees with the logs, but it must also give `|{η≠1}|`: it is `0.49`–`0.51` for the adapted cut-off and `0.34` for the plain one. A small energy alone says nothing (`η = 0` has energy zero). Say also that `θ = 0.1` in the script is not the `ϑ` of the lemma (`0.85` for `L = 150`).
+9. *Sheet, technical.* `problem.tex` has no environment `theorem*`; add `\newtheorem*{theorem*}{Theorem}`. With this line the text of Section 8 compiles in the sheet (tested on a copy).
 
 ## 8. Wording that I accept for the sheet
 
@@ -160,15 +173,33 @@ In particular, for $d=1$ and $d=2$ the answer to the problem is yes for all $p,q
 The same holds for the truncations $T_\delta f(x)=\int_{|x-y|>\delta}K(x,y)f(y)\,dy$ (with $K$ not necessarily bounded) if
 $T_\delta$ and $(T_\delta)^*$ have such systems; the bound does not depend on $\delta$.
 \end{theorem*}
+\begin{proof}[Proof in brief]
+By \cite[Theorem~2.13 in arXiv~v2]{HN20} it suffices to show the Cotlar-type inequality
+$1_QT_\#b^1_Q\lesssim M_pb^1_Q+M_{q'}(1_QTb^1_Q)$ on every dyadic cube $Q$, and the dual one. Fix $x_0\in Q$ and a truncation
+level comparable to $\ell(R)$, $x_0\in R\subset Q$ dyadic, and test with $\eta b^2_R$ instead of $b^2_R$, where $0\le\eta\le1$
+vanishes outside $R$ and equals $1$ on most of $R$. The testing condition for $T^*b^2_R$ on $R$ controls everything except
+$\int_{3R}\int_R|b^1_Q(x)||b^2_R(y)||\eta(x)-\eta(y)||x-y|^{-d}dy\,dx$. Scale to $\ell(R)=1$, divide $b^1_Q$ by $M_pb^1_Q(x_0)$,
+and let $F=|b^1_Q|^p1_{3R}+|b^2_R|^q1_R$, so $\int F\lesssim1$ (if $\frac1p+\frac1q\le1$, lower $p$ and $q$ first). Call a dyadic
+cube $P$ with $\ell(P)\le1$ bad if $\int_{3P}F\ge L\ell(P)$. The triples of the bad cubes are contained in cubes whose diameters
+have sum $\lesssim1/L$. Let $u(x)$ be the distance from $x$ to $R^c$ measured along paths that may pass through these cubes for
+free, and $\eta=\min(1,c_dLu)$ with $L$ large. Then $\eta$ is constant on $3P$ for every bad $P$, and the good cubes of side
+$2^{-k}$ contribute $\lesssim2^{-ke}\int F\,\omega(2^{-k(d-1)}F)$ with $e=d-(d-1)(\frac1p+\frac1q)\ge0$ and
+$\omega(t)=\min(t,1/t)^c$, $c>0$. The sum over $k\ge0$ is bounded.
+\end{proof}
+\noindent\textbf{Limit of the method.} For $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ there are nonnegative functions with
+normalized norms at most one, concentrated near a fine grid of lines, for which this double integral is arbitrarily large for
+every cut-off $\eta$ with $\int_R\eta\ge\frac12|R|$. This is not a counterexample to the theorem.
+
 \noindent\textbf{Credit and novelty.} The proof replaces the Cotlar inequality of Hyt\"onen and Nazarov by one that needs no
-buffer, and then uses their local $Tb$ theorem for maximal truncations \cite[Theorem~2.13 in arXiv~v2]{HN20} as a black box.
-Known before without buffer: $p,q\in(1,2]$, $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$ (\cite{MMT18} for antisymmetric kernels,
-\cite{MMP26}, unrefereed, in general); for $d=1$ this is all $p,q\le2$. We found no earlier result in the larger range.
+buffer, and then uses their local $Tb$ theorem for maximal truncations \cite{HN20} as a black box. Known before without buffer:
+$\frac1p+\frac1q\le1$, and $p,q\in(1,2]$ with $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$ (\cite{MMT18} for antisymmetric kernels,
+\cite{MMP26}, unrefereed, in general); for $d=1$ the latter is all $p,q\in(1,2]$. We found no earlier result in the larger range.
+
 \noindent\textbf{What remains.} $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$.
 ```
 
-"Solved" may be used only in the form "solved for `d = 1` and `d = 2`; partial for `d >= 3`".
+"Solved" may be used only in the form "solved for `d = 1` and `d = 2`; partial for `d >= 3`". In this form it is correct also for the problem as Hofmann posed it, since his kernels are bounded qualitatively.
 
 ## 9. Code (`code_audit_A/`)
 
-`duality_gap.py` (failure of (D)), `nondual_dyadic_growth.py` (Section 3, evidence (a)), `good_cube_sum.py` (Steps 3–5 of Lemma 3), `lemma3_check.py` and `lemma3_spikes.py` (the construction of `η` in the plane against the Lipschitz cut-off). Numerics are sanity checks or evidence only; no verdict depends on them.
+`duality_gap.py` (failure of (D)), `nondual_dyadic_growth.py` (Section 3, evidence (a)), `good_cube_sum.py` (Steps 3–5 of Lemma 3), `lemma3_check.py` and `lemma3_spikes.py` (the construction of `η` in the plane against the Lipschitz cut-off), `prop4_capacity_check.py` (the exponents in (11)–(13)). Numerics are sanity checks or evidence only; no verdict depends on them.

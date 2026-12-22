@@ -93,3 +93,65 @@ Iterate with I′ instead of I. If Case 1 occurs at some step, the process ends;
 **Proof of B⁺.** R1 (𝔪 ≤ C(𝒯+𝒯^t)²) and R2 give 𝒜_2 ≤ C(𝒯+𝒯^t). Theorem B gives N ≤ C(𝒯+𝒯^t); the converse is (4.1). ∎
 
 *Remark.* The device in R1 (differences of nested intervals with a common end point are intervals) has no analogue for cubes in R^n, n ≥ 2. By R2, for non-degenerate kernels the one-tailed conditions may always be replaced (in the presence of the local tests) by the simpler off-diagonal condition sup_Q|Q|^{−2}(w×σ){(x,y) ∈ Q×Q: x ≠ y} < ∞.
+
+## 6. Novelty and the literature section
+
+*Corrigendum.* Crossref: M. Alexis, E. T. Sawyer, I. Uriarte-Tuero, *Corrigendum to "A T1 theorem for general Calderón–Zygmund operators with doubling weights, and optimal cancellation conditions, II" [J. Funct. Anal. 285 (2023) 110139]*, J. Funct. Anal. 287 (2024), no. 8, 110531, registered as an erratum of 110139. Its abstract (author's page of the university, read; the text itself is behind a paywall, not read): "We first give a precise description of an error in our paper … We then provide an overview of the correction needed, pointing to details appearing in the corrected (and retitled) paper 'A weak to strong type T1 theorem for general smooth Calderón–Zygmund operators with doubling weights, II' in arXiv:2111.06277v5." The comment on v5 says: "we thank a referee for pointing out an error in Lemma 4 of the previous version. The conclusion of our main theorem is thus weakened". (Lemma 4 of v4 is the Pivotal Lemma for a product R(x)T(φν) with a polynomial R; multiplication by R destroys vanishing moments.)
+*What exactly was weakened* (v4, September 2022, compared with v5, February 2024; both read): v4, Theorem 1: for doubling σ, ω and every smooth kernel, N ≤ C(A_2^{1/2}+𝔗_T+𝔗_{T*}) with the two *cube* tests, and equivalence for Stein elliptic kernels. This is Theorem C (there with α-fractional kernels, and with a number of derivatives that grows with the doubling constant). v5, Theorem 2 and Remark 8: one of the two cube tests is replaced by the stronger *indicator/cube test* sup_Qσ(Q)^{−1/2}sup_{E⊂Q}‖1_QT1_E‖ over all measurable E ⊂ Q; Corollary 4: weak type (2,2) and one cube test imply strong type (2,2). So the sentence of `constructor_A.md` ("the weak-type inequality is an additional hypothesis") is correct, but should name the second form as well.
+*Theorem C elsewhere.* arXiv:2308.15739, v1 and v2 (August, September 2023), Theorem 1, also stated the p = 2 case of Theorem C (all smooth kernels, scalar tests); from v3 (September 2024) on, and in the published version (J. Lond. Math. Soc. 2026), the theorem is restricted to the vector Riesz transform, and the introduction (v4, November 2025) speaks of "partial progress towards a T1 theorem for Calderón–Zygmund operators". arXiv:2309.03743v2 (18 October 2024), Section 5, calls the Stein elliptic case for doubling measures a conjecture (quotation checked). So C is not in the literature at present.
+*Theorem B.* arXiv:1607.06071v3, Theorem 5 and p. 4 (quotation checked; published as IMRN 2021, 16273–16358): T1 theorem on the line for kernels that are elliptic and gradient elliptic; without the latter "either the T1 theorem fails, or its proof requires a completely new idea". B and B⁺ cover all elliptic kernels with two derivatives. Two manuscripts cited in the preprint as "submitted" (Li, Shen, Wick, Wen, *Two-weight Cauchy integrals on Lipschitz graphs*; Li, Shen, Wick, Wu, *A full rank-one Dunkl–Riesz two-weight theorem*) are not public; an overlap with special cases of B cannot be excluded.
+*Theorem A.* Not stated in the preprint or elsewhere; immediate from (H) and the classical necessity argument.
+*D1.* The papers on necessity of A_2 assume ellipticity in all directions (e.g. arXiv:1505.07816v3, Theorem 1(2)); the failure for one zero direction is not stated there; it is folklore at most (two atoms on the zero direction suffice). *D2.* Not found.
+*Searches (21 December 2026):* arXiv listing abs:"two-weight" in math.CA (60 newest, titles read), web searches on: the preprint, the corrigendum, T1 theorems for doubling measures 2025–2026, elliptic kernels on the line without energy conditions, single Riesz transform and A_2, the two unpublished manuscripts; arXiv:2302.13920v14 (6 December 2026) opened: Hilbert transform only.
+
+## 7. Match with the sheet and status
+
+*Verbatim question (a):* for Calderón–Zygmund operators beyond the Hilbert transform "no 'real variable' necessary and sufficient condition is known"; "No generalization of this [Cotlar–Sadosky] condition to other Calderón–Zygmund operators is known". *(b):* "find a necessary and sufficient condition on the weights u and v such that a Calderón–Zygmund operator T: L^p(u) → L^p(v) is bounded".
+
+| Part of the question | State after this audit |
+|---|---|
+| p = 2, Hilbert transform | solved in the literature (refereed) |
+| p = 2, vector of Riesz transforms, all measures | solved in the preprint (Theorem 1.1); checked twice here |
+| p = 2, n = 1, every elliptic kernel | Theorem B (B⁺), conditional on (H) |
+| p = 2, doubling measures, every smooth Stein elliptic kernel | Theorem C, conditional on (H) |
+| p = 2, n ≥ 2, elliptic kernels, all measures | Theorem A (A⁺): tests on polynomials; indicator tests open |
+| p = 2, degenerate kernels (one Riesz transform), all measures | open; D1: A_2 is not the right condition |
+| p ≠ 2 | open beyond quadratic tests for doubling measures and the Riesz vector |
+| Cotlar–Sadosky analogue | open; nothing in this target |
+
+**Recommendation: half.** *Not yellow:* the question asks for general operators, all p, and an analogue of the Helson–Szegő type criterion; the preprint settles one operator for p = 2. *Not red:* the project has theorems that answer natural parts of the question (B, C), two unconditional negative remarks, and the literature has moved. The half status should carry the words "conditional on Theorem 3.1 of an unrefereed preprint, whose proof was checked twice in this project". If the coordinator's rule for "half" demands unconditional theorems only, the unconditional part (D1, D2 and the reductions 5.1, 6.1, 7.3) is too thin, and the sheet should stay red with an updated literature section until the preprint is refereed.
+
+## 8. Changes of the text
+
+*Required (wording only, no mathematics):*
+1. Section 2 (ledger), Section 11, Section 13: "(H) … needs its own audit" → "its proof was re-derived by two readers of this project; no gap found; the source is not refereed" (`catalog/recheck/sweep2_A.md`, `catalog/recheck/second_check_N017.md`).
+2. Section 1, after (H): add "The proof in the preprint uses only cubes with null boundary, so tests on closed cubes suffice."
+3. Section 12 and Section 14: describe the corrigendum as in Section 6 above ("one of the two cube tests is replaced by tests on all subsets of cubes, or by the weak-type inequality"); delete "bibliographic data only seen" or replace it by "abstract and arXiv v5 read"; add arXiv:2308.15739v1–v2 as a second place where C was stated and later restricted.
+4. Section 14, item *Limits*: "can only be expected for non-degenerate kernels" → "for arbitrary measures can only be expected for non-degenerate kernels" (for doubling measures one elliptic direction is enough by C).
+5. Section 12: mention the two unpublished manuscripts cited in the preprint.
+
+*Optional:* replace A by A⁺ (one line of proof), and B by B⁺ after an independent check of Lemmas R1, R2.
+
+## 9. Wording I accept for the sheet
+
+Status line: "**Literature status:** PARTIALLY SOLVED. **Our progress:** partial results for p = 2, conditional on Theorem 3.1 of arXiv:2612.32079 (unrefereed; its proof was checked twice in this project)."
+
+```latex
+\item \emph{$p=2$, vector of Riesz transforms, arbitrary measures (December 2026, unrefereed).} Li, Shen, Volberg and Wick \cite{LSVW} prove the two-weight $T1$
+theorem for the vector of Riesz transforms and arbitrary Radon measures: the norm of the truncations is comparable with the two testing constants on indicators
+of cubes. Their Theorem~3.1 bounds every truncated operator whose kernel has $n+1$ derivatives of Calder\'on--Zygmund type by the one-tailed $A_2$ constants and the
+tests on $p\mathbf 1_Q$, $\deg p\le n$. (The proof was checked twice in this project; no gap was found.)
+\item \emph{Corollaries (this project, conditional on that theorem), $p=2$.} (a) For kernels with $|k(x,y)|\ge c|x-y|^{-n}$ (e.g.\ Beurling--Ahlfors) the one-tailed
+$A_2$ condition and the tests on $p\mathbf 1_Q$, $\deg p\le n$, are necessary and sufficient. (b) For $n=1$ and all such kernels the one-tailed $A_2$ condition and the
+tests on indicators of intervals are necessary and sufficient. (c) For doubling measures, all smooth kernels and all $n$, the classical $A_2$ condition and the tests
+on indicators of cubes are sufficient; they are necessary if the kernel is Stein elliptic (e.g.\ one Riesz transform).
+\item \emph{Correction.} Statement (c) was announced in \cite{AST23}; a corrigendum (J.~Funct.\ Anal.\ \textbf{287} (2024), 110531; arXiv:2111.06277v5) replaces one of
+the two cube tests by tests on all subsets of cubes, or by the weak-type inequality.
+\item \emph{Limits (elementary).} If a homogeneous kernel vanishes in some direction (e.g.\ one Riesz transform, $n\ge2$), then the $A_2$ condition is not necessary for
+arbitrary measures; and there are smooth kernels, bounded on $L^2(dx)$, for which all tests on $p\mathbf 1_Q$, $\deg p\le d$, are bounded although the operator is not (there
+$A_2$ fails). So for arbitrary measures a characterization by $A_2$ and tests can only be expected for non-degenerate kernels.
+\item \emph{Open.} $p\ne2$ (beyond quadratic tests for doubling measures); indicator tests for non-degenerate kernels other than the Riesz vector in $\mathbb R^n$, $n\ge2$;
+degenerate kernels and arbitrary measures; a Cotlar--Sadosky type criterion.
+```
+If A⁺ and B⁺ are confirmed by a second reader, (a) and (b) may be shortened: "(a) … the tests on p1_Q, deg p ≤ n, alone are necessary and sufficient (the A_2 conditions follow). (b) For n = 1 and all such kernels the two local tests on indicators of intervals alone are necessary and sufficient."
+Bibliography: [LSVW] J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, *Two-weight T1 theorem for the Riesz transform*, arXiv:2612.32079v1 (2026), preprint. Add the corrigendum: M. Alexis, E. Sawyer, I. Uriarte-Tuero, J. Funct. Anal. 287 (2024), no. 8, 110531.

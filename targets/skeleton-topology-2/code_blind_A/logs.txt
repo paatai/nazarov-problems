@@ -1,0 +1,115 @@
+===== fd_corridors.py =====
+--- simply connected domains, one boundary sink (expected: int.crit = 0) ---
+corridor 10x1, sink end                        cells=  10240 sc=True  int.crit=  0 min|gradV|/dist=   2.0000 res=5.7e-12 []
+corridor 10x1, sink middle of long side        cells=  10240 sc=True  int.crit=  0 min|gradV|/dist=   2.0000 res=1.2e-12 []
+corridor 10x1, sink corner                     cells=  10240 sc=True  int.crit=  0 min|gradV|/dist=   2.0000 res=2.0e-11 []
+corridor 10x1, sink long side x=1.3            cells=  10240 sc=True  int.crit=  0 min|gradV|/dist=   1.8945 res=6.7e-12 []
+spiral corridor, sink outer end                cells=  13312 sc=True  int.crit=  0 min|gradV|/dist=   1.8906 res=4.1e-11 []
+spiral corridor, sink inner end                cells=  13312 sc=True  int.crit=  0 min|gradV|/dist=   1.9984 res=2.1e-11 []
+spiral corridor, sink half way                 cells=  13312 sc=True  int.crit=  0 min|gradV|/dist=   1.8906 res=2.2e-12 []
+spiral corridor, sink re-entrant corner        cells=  13312 sc=True  int.crit=  0 min|gradV|/dist=   1.8906 res=1.3e-11 []
+two rooms + neck, sink far wall                cells=  18944 sc=True  int.crit=  0 min|gradV|/dist=   1.9100 res=6.3e-11 []
+two rooms + neck, sink next to neck            cells=  18944 sc=True  int.crit=  0 min|gradV|/dist=   1.5357 res=4.8e-11 []
+two rooms + neck, sink in the neck             cells=  18944 sc=True  int.crit=  0 min|gradV|/dist=   1.9100 res=5.2e-12 []
+two rooms + neck, sink corner                  cells=  18944 sc=True  int.crit=  0 min|gradV|/dist=   1.9100 res=1.3e-10 []
+two rooms + neck, sink neck mouth              cells=  18944 sc=True  int.crit=  0 min|gradV|/dist=   1.8104 res=4.2e-11 []
+four rooms, sink room 1                        cells=  37632 sc=True  int.crit=  0 min|gradV|/dist=   1.5620 res=7.7e-10 []
+four rooms, sink room 4 top                    cells=  37632 sc=True  int.crit=  0 min|gradV|/dist=   1.5620 res=7.6e-10 []
+four rooms, sink room 3                        cells=  37632 sc=True  int.crit=  0 min|gradV|/dist=   1.5620 res=2.6e-10 []
+four rooms, sink neck                          cells=  37632 sc=True  int.crit=  0 min|gradV|/dist=   1.5620 res=2.3e-10 []
+comb with 8 teeth, sink tooth end              cells=  14336 sc=True  int.crit=  0 min|gradV|/dist=   1.5252 res=8.5e-12 []
+comb with 8 teeth, sink spine                  cells=  14336 sc=True  int.crit=  0 min|gradV|/dist=   1.5252 res=4.5e-11 []
+comb with 8 teeth, sink spine end              cells=  14336 sc=True  int.crit=  0 min|gradV|/dist=   1.9999 res=7.9e-11 []
+cross, sink arm end                            cells=   5376 sc=True  int.crit=  0 min|gradV|/dist=   1.9997 res=1.5e-11 []
+cross, sink crossing corner                    cells=   5376 sc=True  int.crit=  0 min|gradV|/dist=   1.9994 res=1.4e-13 []
+--- random simply connected polyominoes (blocks of 8x8 cells) ---
+60 random polyominoes: interior critical cells in total = 0, min |gradV|/dist = 1.4343
+--- positive controls (interior critical points must be detected) ---
+annulus with a neck (not simply connected)     cells=  16128 sc=False int.crit=  1 min|gradV|/dist=   0.1002 res=5.9e-12 [(150, 76, 'ext')]
+square, two sinks                              cells=   9216 sc=True  int.crit=  1 min|gradV|/dist=   0.0347 res=2.1e-13 [(48, 49, 'sad')]
+two rooms + neck, two bumps as source          cells=  18944 sc=True  int.crit=  1 min|gradV|/dist=   0.0067 res=5.3e-13 [(209, 64, 'ext')]
+
+===== identity_check.py =====
+max relative error of (I) at the origin          : 1.143156432567027e-15
+max relative error of (I) at random points zeta0 : 1.7441174572029017e-14
+weak form: lhs - rhs = -2.8066438062523957e-13   (lhs = -4.840667)
+weak form: lhs - rhs = -4.8405723873656825e-14   (lhs = -2.686420)
+weak form: lhs - rhs = -4.4853010194856324e-13   (lhs = 2.718839)
+
+===== loop_and_degree_two.py =====
+--- loop saddle: for which n does the explicit family work (scan over d)? ---
+n =  18 works for d in [0.69, 0.69]
+n =  20 works for d in [0.68, 0.74]
+n =  30 works for d in [0.64, 0.84]
+n =  50 works for d in [0.58, 0.91]
+n = 100 works for d in [0.49, 0.94]
+n = 200 works for d in [0.40, 0.96]
+n = 300 works for d in [0.35, 0.97]
+n <= 399 for which no d of the scan works: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+--- direct test on the circle |z| = R (no use of the formula for u) ---
+equal angles n= 20 d=0.70: max|U_r|=3.0e-09  min(-U_t/t)=0.0921  |L'(s)|=1.120 (saddle iff > 1)  |grad U(s)|=4e-15  zeros inside=20
+equal angles n= 40 d=0.60: max|U_r|=4.2e-10  min(-U_t/t)=-0.0013  |L'(s)|=2.555 (saddle iff > 1)  |grad U(s)|=9e-16  zeros inside=40
+equal angles n= 80 d=0.60: max|U_r|=5.6e-10  min(-U_t/t)=0.4041  |L'(s)|=3.584 (saddle iff > 1)  |grad U(s)|=7e-15  zeros inside=80
+equal angles n=200 d=0.60: max|U_r|=4.7e-10  min(-U_t/t)=0.6471  |L'(s)|=4.254 (saddle iff > 1)  |grad U(s)|=2e-14  zeros inside=200
+quantiles    n= 40 d=0.60: max|U_r|=4.2e-10  min(-U_t/t)=9.2465  |L'(s)|=1.112 (saddle iff > 1)  |grad U(s)|=1e-13  zeros inside=40
+quantiles    n= 80 d=0.55: max|U_r|=5.6e-10  min(-U_t/t)=20.6688  |L'(s)|=1.052 (saddle iff > 1)  |grad U(s)|=2e-13  zeros inside=80
+--- persistence: f = g exp(eta p), p random polynomial, |p| <= 1 on |z| <= R+1, n = 80, quantile angles ---
+eta=  0e+00: |L'(s)|=1.052, separatrices end at zeros [0 0] loop saddle, end zero 8.972+0.000j, zeros enclosed: 80
+eta=  1e-08: |L'(s)|=1.052, separatrices end at zeros [0 0] loop saddle, end zero 8.972+0.000j, zeros enclosed: 80
+eta=  1e-07: |L'(s)|=1.052, separatrices end at zeros [0 0] loop saddle, end zero 8.972+0.000j, zeros enclosed: 80
+eta=  1e-06: |L'(s)|=1.052, separatrices end at zeros [0 0] loop saddle, end zero 8.972+0.000j, zeros enclosed: 80
+eta=  1e-05: |L'(s)|=1.052, separatrices end at zeros [0 0] loop saddle, end zero 8.972+0.000j, zeros enclosed: 80
+eta=  1e-04: |L'(s)|=1.052, separatrices end at zeros [49 33] 
+eta=  1e-03: |L'(s)|=1.052, separatrices end at zeros [157  84] 
+--- degree two: g = (z^2-1) exp((1/2+eps) z^2 + z^4), perturbed by exp(eta p) ---
+eps=0.1 eta=0e+00: maximum 0.0000+0.0000j, two nearest saddles [0.+0.3037j 0.-0.3037j] (formula +-0.3037i), degree of m = 6; of 720 trajectories from m 360 end at +1, 360 at -1, 0 elsewhere
+eps=0.01 eta=0e+00: maximum 0.0000-0.0000j, two nearest saddles [ 0.+0.0995j -0.-0.0995j] (formula +-0.0995i), degree of m = 2; of 720 trajectories from m 360 end at +1, 360 at -1, 0 elsewhere
+eps=0.003 eta=0e+00: maximum -0.0000+0.0000j, two nearest saddles [ 0.+0.0547j -0.-0.0547j] (formula +-0.0547i), degree of m = 2; of 720 trajectories from m 360 end at +1, 360 at -1, 0 elsewhere
+eps=0.01 eta=1e-05: maximum 0.0000-0.0000j, two nearest saddles [-0.-0.0995j  0.+0.0995j] (formula +-0.0995i), degree of m = 2; of 720 trajectories from m 360 end at +1, 360 at -1, 0 elsewhere
+eps=0.01 eta=1e-04: maximum -0.0000-0.0004j, two nearest saddles [-0.-0.0993j -0.+0.0997j] (formula +-0.0995i), degree of m = 2; of 720 trajectories from m 360 end at +1, 360 at -1, 0 elsewhere
+eps=0.003 eta=1e-05: maximum 0.0000-0.0003j, two nearest saddles [0.-0.0546j 0.+0.0548j] (formula +-0.0547i), degree of m = 2; of 720 trajectories from m 360 end at +1, 360 at -1, 0 elsewhere
+(for eps = 0.1 four more saddles are joined to m: eps has to be small, as in the proof)
+
+===== gef_skeleton.py 1500 11 (stopped after 650 samples) =====
+setup 1.9s
+1 samples, 6s: {"('deg', 10)": 2, "('deg', 12)": 1, "('deg', 14)": 1, "('deg', 6)": 1, "('deg', 7)": 1, 'max edge half-length': 3.642, 'maxima in core': 6, 'saddles in core': 31, 'samples': 1, 'unfinished ascents (core saddles)': 0, 'unfinished descents (core saddles)': 0, 'zeros in core': 27}
+5 samples, 24s: {"('deg', 10)": 5, "('deg', 11)": 3, "('deg', 12)": 3, "('deg', 14)": 1, "('deg', 17)": 1, "('deg', 18)": 1, "('deg', 3)": 2, "('deg', 4)": 1, "('deg', 5)": 2, "('deg', 6)": 3, "('deg', 7)": 7, "('deg', 8)": 2, "('deg', 9)": 2, 'max edge half-length': 5.199, 'maxima in core': 33, 'saddles in core': 162, 'samples': 5, 'unfinished ascents (core saddles)': 0, 'unfinished descents (core saddles)': 0, 'zeros in core': 129}
+20 samples, 77s: {"('deg', 10)": 13, "('deg', 11)": 6, "('deg', 12)": 10, "('deg', 13)": 3, "('deg', 14)": 4, "('deg', 15)": 2, "('deg', 17)": 2, "('deg', 18)": 1, "('deg', 22)": 2, "('deg', 3)": 10, "('deg', 4)": 11, "('deg', 5)": 13, "('deg', 6)": 17, "('deg', 7)": 28, "('deg', 8)": 18, "('deg', 9)": 12, 'max edge half-length': 6.084, 'maxima in core': 152, 'saddles in core': 658, 'samples': 20, 'unfinished ascents (core saddles)': 0, 'unfinished descents (core saddles)': 0, 'zeros in core': 500}
+50 samples, 210s: {"('deg', 10)": 29, "('deg', 11)": 21, "('deg', 12)": 22, "('deg', 13)": 10, "('deg', 14)": 10, "('deg', 15)": 2, "('deg', 16)": 5, "('deg', 17)": 3, "('deg', 18)": 1, "('deg', 19)": 2, "('deg', 20)": 1, "('deg', 21)": 2, "('deg', 22)": 2, "('deg', 3)": 22, "('deg', 4)": 28, "('deg', 5)": 42, "('deg', 6)": 45, "('deg', 7)": 72, "('deg', 8)": 45, "('deg', 9)": 33, 'max edge half-length': 6.084, 'maxima in core': 397, 'saddles in core': 1653, 'samples': 50, 'unfinished ascents (core saddles)': 0, 'unfinished descents (core saddles)': 0, 'zeros in core': 1260}
+100 samples, 446s: {"('deg', 10)": 59, "('deg', 11)": 52, "('deg', 12)": 36, "('deg', 13)": 17, "('deg', 14)": 23, "('deg', 15)": 8, "('deg', 16)": 11, "('deg', 17)": 4, "('deg', 18)": 1, "('deg', 19)": 2, "('deg', 20)": 1, "('deg', 21)": 3, "('deg', 22)": 2, "('deg', 3)": 33, "('deg', 4)": 58, "('deg', 5)": 93, "('deg', 6)": 100, "('deg', 7)": 140, "('deg', 8)": 91, "('deg', 9)": 69, 'max edge half-length': 6.084, 'maxima in core': 803, 'saddles in core': 3246, 'samples': 100, 'skipped (count check failed)': 2, 'unfinished ascents (core saddles)': 0, 'unfinished descents (core saddles)': 0, 'zeros in core': 2442}
+150 samples, 704s: {"('deg', 10)": 86, "('deg', 11)": 84, "('deg', 12)": 51, "('deg', 13)": 29, "('deg', 14)": 27, "('deg', 15)": 16, "('deg', 16)": 12, "('deg', 17)": 7, "('deg', 18)": 2, "('deg', 19)": 3, "('deg', 20)": 2, "('deg', 21)": 3, "('deg', 22)": 2, "('deg', 3)": 45, "('deg', 4)": 84, "('deg', 5)": 131, "('deg', 6)": 163, "('deg', 7)": 198, "('deg', 8)": 143, "('deg', 9)": 104, 'max edge half-length': 6.084, 'maxima in core': 1192, 'saddles in core': 4846, 'samples': 150, 'skipped (count check failed)': 4, 'unfinished ascents (core saddles)': 0, 'unfinished descents (core saddles)': 0, 'zeros in core': 3644}
+200 samples, 896s: {"('deg', 10)": 121, "('deg', 11)": 105, "('deg', 12)": 67, "('deg', 13)": 41, "('deg', 14)": 40, "('deg', 15)": 21, "('deg', 16)": 15, "('deg', 17)": 9, "('deg', 18)": 2, "('deg', 19)": 4, "('deg', 20)": 2, "('deg', 21)": 3, "('deg', 22)": 2, "('deg', 3)": 64, "('deg', 4)": 108, "('deg', 5)": 170, "('deg', 6)": 224, "('deg', 7)": 255, "('deg', 8)": 190, "('deg', 9)": 149, 'max edge half-length': 6.084, 'maxima in core': 1592, 'saddles in core': 6416, 'samples': 200, 'skipped (count check failed)': 7, 'unfinished ascents (core saddles)': 2, 'unfinished descents (core saddles)': 0, 'zeros in core': 4820}
+250 samples, 1098s: {"('deg', 10)": 143, "('deg', 11)": 130, "('deg', 12)": 80, "('deg', 13)": 52, "('deg', 14)": 53, "('deg', 15)": 24, "('deg', 16)": 15, "('deg', 17)": 12, "('deg', 18)": 3, "('deg', 19)": 4, "('deg', 20)": 3, "('deg', 21)": 4, "('deg', 22)": 2, "('deg', 3)": 82, "('deg', 4)": 136, "('deg', 5)": 210, "('deg', 6)": 282, "('deg', 7)": 316, "('deg', 8)": 245, "('deg', 9)": 187, 'max edge half-length': 6.084, 'maxima in core': 1983, 'saddles in core': 7887, 'samples': 250, 'skipped (count check failed)': 13, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 5905}
+300 samples, 1325s: {"('deg', 10)": 169, "('deg', 11)": 161, "('deg', 12)": 96, "('deg', 13)": 60, "('deg', 14)": 59, "('deg', 15)": 32, "('deg', 16)": 18, "('deg', 17)": 16, "('deg', 18)": 3, "('deg', 19)": 4, "('deg', 20)": 3, "('deg', 21)": 4, "('deg', 22)": 2, "('deg', 3)": 97, "('deg', 4)": 170, "('deg', 5)": 264, "('deg', 6)": 326, "('deg', 7)": 366, "('deg', 8)": 314, "('deg', 9)": 230, 'max edge half-length': 6.084, 'maxima in core': 2394, 'saddles in core': 9532, 'samples': 300, 'skipped (count check failed)': 14, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 7126}
+350 samples, 1540s: {"('deg', 10)": 200, "('deg', 11)": 182, "('deg', 12)": 108, "('deg', 13)": 69, "('deg', 14)": 66, "('deg', 15)": 38, "('deg', 16)": 22, "('deg', 17)": 17, "('deg', 18)": 3, "('deg', 19)": 4, "('deg', 20)": 3, "('deg', 21)": 4, "('deg', 22)": 2, "('deg', 3)": 113, "('deg', 4)": 209, "('deg', 5)": 309, "('deg', 6)": 387, "('deg', 7)": 422, "('deg', 8)": 363, "('deg', 9)": 277, 'max edge half-length': 6.084, 'maxima in core': 2798, 'saddles in core': 11060, 'samples': 350, 'skipped (count check failed)': 19, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 8253}
+400 samples, 1761s: {"('deg', 10)": 233, "('deg', 11)": 199, "('deg', 12)": 125, "('deg', 13)": 83, "('deg', 14)": 74, "('deg', 15)": 47, "('deg', 16)": 25, "('deg', 17)": 20, "('deg', 18)": 4, "('deg', 19)": 6, "('deg', 20)": 3, "('deg', 21)": 4, "('deg', 22)": 3, "('deg', 3)": 132, "('deg', 4)": 231, "('deg', 5)": 357, "('deg', 6)": 456, "('deg', 7)": 477, "('deg', 8)": 416, "('deg', 9)": 312, 'max edge half-length': 6.084, 'maxima in core': 3207, 'saddles in core': 12701, 'samples': 400, 'skipped (count check failed)': 20, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 9466}
+450 samples, 2019s: {"('deg', 10)": 268, "('deg', 11)": 231, "('deg', 12)": 140, "('deg', 13)": 96, "('deg', 14)": 81, "('deg', 15)": 51, "('deg', 16)": 27, "('deg', 17)": 21, "('deg', 18)": 8, "('deg', 19)": 6, "('deg', 20)": 4, "('deg', 21)": 4, "('deg', 22)": 3, "('deg', 26)": 1, "('deg', 3)": 146, "('deg', 4)": 257, "('deg', 5)": 410, "('deg', 6)": 500, "('deg', 7)": 534, "('deg', 8)": 458, "('deg', 9)": 356, 'max edge half-length': 6.084, 'maxima in core': 3602, 'saddles in core': 14302, 'samples': 450, 'skipped (count check failed)': 22, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 10662}
+500 samples, 2278s: {"('deg', 10)": 307, "('deg', 11)": 260, "('deg', 12)": 153, "('deg', 13)": 102, "('deg', 14)": 90, "('deg', 15)": 55, "('deg', 16)": 32, "('deg', 17)": 21, "('deg', 18)": 9, "('deg', 19)": 7, "('deg', 20)": 4, "('deg', 21)": 5, "('deg', 22)": 3, "('deg', 24)": 1, "('deg', 26)": 1, "('deg', 3)": 159, "('deg', 4)": 286, "('deg', 5)": 464, "('deg', 6)": 549, "('deg', 7)": 587, "('deg', 8)": 507, "('deg', 9)": 388, 'max edge half-length': 6.084, 'maxima in core': 3990, 'saddles in core': 15829, 'samples': 500, 'skipped (count check failed)': 26, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 11817}
+550 samples, 2517s: {"('deg', 10)": 338, "('deg', 11)": 292, "('deg', 12)": 175, "('deg', 13)": 110, "('deg', 14)": 96, "('deg', 15)": 60, "('deg', 16)": 35, "('deg', 17)": 25, "('deg', 18)": 10, "('deg', 19)": 9, "('deg', 20)": 4, "('deg', 21)": 6, "('deg', 22)": 4, "('deg', 24)": 1, "('deg', 26)": 1, "('deg', 3)": 184, "('deg', 4)": 307, "('deg', 5)": 531, "('deg', 6)": 597, "('deg', 7)": 636, "('deg', 8)": 559, "('deg', 9)": 430, 'max edge half-length': 6.084, 'maxima in core': 4410, 'saddles in core': 17458, 'samples': 550, 'skipped (count check failed)': 27, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 13038}
+600 samples, 2743s: {"('deg', 10)": 378, "('deg', 11)": 316, "('deg', 12)": 190, "('deg', 13)": 116, "('deg', 14)": 105, "('deg', 15)": 61, "('deg', 16)": 39, "('deg', 17)": 25, "('deg', 18)": 11, "('deg', 19)": 10, "('deg', 20)": 6, "('deg', 21)": 6, "('deg', 22)": 6, "('deg', 24)": 1, "('deg', 26)": 1, "('deg', 3)": 204, "('deg', 4)": 337, "('deg', 5)": 576, "('deg', 6)": 647, "('deg', 7)": 683, "('deg', 8)": 615, "('deg', 9)": 479, 'max edge half-length': 6.084, 'maxima in core': 4812, 'saddles in core': 19010, 'samples': 600, 'skipped (count check failed)': 30, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 14202}
+650 samples, 3001s: {"('deg', 10)": 418, "('deg', 11)": 335, "('deg', 12)": 206, "('deg', 13)": 127, "('deg', 14)": 114, "('deg', 15)": 70, "('deg', 16)": 42, "('deg', 17)": 27, "('deg', 18)": 12, "('deg', 19)": 11, "('deg', 2)": 1, "('deg', 20)": 6, "('deg', 21)": 7, "('deg', 22)": 6, "('deg', 24)": 1, "('deg', 25)": 1, "('deg', 26)": 1, "('deg', 3)": 218, "('deg', 4)": 373, "('deg', 5)": 610, "('deg', 6)": 691, "('deg', 7)": 729, "('deg', 8)": 674, "('deg', 9)": 523, 'max edge half-length': 6.93, 'maxima in core': 5203, 'saddles in core': 20670, 'samples': 650, 'skipped (count check failed)': 31, 'unfinished ascents (core saddles)': 4, 'unfinished descents (core saddles)': 0, 'zeros in core': 15433}
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/skeleton-topology-2/code_blind_A/gef_skeleton.py", line 185, in <module>
+    run(M, C, rng, stats)
+  File "/agent/repos/nazarov-problems/targets/skeleton-topology-2/code_blind_A/gef_skeleton.py", line 121, in run
+    cr = uniq(newton(step, z, 40, 1e-8))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/skeleton-topology-2/code_blind_A/gef_skeleton.py", line 100, in newton
+    d = fun(z)
+        ^^^^^^
+  File "/agent/repos/nazarov-problems/targets/skeleton-topology-2/code_blind_A/gef_skeleton.py", line 119, in step
+    A = S.dL(w)
+        ^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/skeleton-topology-2/code_blind_A/gef_skeleton.py", line 78, in dL
+    q = self._horner(self.B1[i, j], h) / f
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/skeleton-topology-2/code_blind_A/gef_skeleton.py", line 60, in _horner
+    r = r * h + A[..., j]
+    ^
+KeyboardInterrupt
+
+===== degree_two_sample.py =====
+maximum (-2.77782+3.00598j)  |L'| = 0.9958 (< 1)  degree 2
+saddles [-2.7503+2.9929j -2.8688+3.0401j]  |L'| = [1.0058 1.0142] (> 1)
+their descending separatrices end at the zeros [-2.9968+4.2898j -2.9968+4.2898j -3.0886+2.0616j -3.0886+2.0616j]
+3600 trajectories from the maximum end at {'(-2.9968+4.2898j)': 1802, '(-3.0886+2.0616j)': 1798}  unfinished: 0

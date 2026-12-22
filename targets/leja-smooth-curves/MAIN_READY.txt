@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N162: if the outer boundary of a compact K in the plane is a finite union of disjoint C^infinity Jordan curves and arcs, then every Leja sequence of K (any start in K; also tau-Leja sequences with x_j on the outer boundary for j>=1) has ||w_n|| <= C n^C cap(K)^n, |w_n'(x_k)| >= C^-1 n^-C cap(K)^n and Lebesgue constants Lambda_n <= C n^C. Status: proved by constructor, not audited.
+Time: Mon Dec 21 11:00:14 PM PST 2026
+md5 constructor_A.md: 5e98f399862919f2932992b6e505db8c
+md5 blind_statements_A.md: 975df0f94b85a46e953cb77400ca98c1

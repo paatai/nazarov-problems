@@ -10,8 +10,10 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
-| `main.tex` | 4b7cba2fa516d0d57c72c6ca3aa6f630 |
-| `main.pdf` (8 pages) | be11dfe63d741ecc0079246839d91ba6 |
+| `main.tex` | c1936a1077a01b877520b88c93a67100 |
+| `main.pdf` (8 pages) | 28e4111916fb61016811cd8ad7097484 |
+
+**Change at 23:16 PT** (first version: `main.tex` 4b7cba2fa516d0d57c72c6ca3aa6f630, `main.pdf` be11dfe63d741ecc0079246839d91ba6). Only the first paragraph of Section 1.3 changed, as demanded by the final version of audit A (edd5490932bb33e0bff244b0d92f856d): for univalent functions the case 0 < p ≤ 1 was known for all β ≥ 0 (Pérez-González–Ramos Fernández 2009, Theorem 1.2; checked in the source), and their general problem of 2004, p. 18, is mentioned. No statement and no proof changed.
 
 Sources used: `constructor_A.md` 98323cd9d5dea122d06702be29531e0d; `constructor_A2.md` 881eda470691f54600fbd6818f74dd96; `audit_hostile_A.md` (second version, 22:40 PT) 6002b9a2938938a476e0b5e691a0476b; `blind_reconstruction_A.md` 435de9d77d2e1f5eb9f029ea15719d59.
 

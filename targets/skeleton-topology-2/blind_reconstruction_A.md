@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — target `skeleton-topology-2` (problem N068), level 1
 
-Version 2, 21 December 2026 (Pacific time). Version 1 (verdict table and key identity) was saved at 22:01 PT.
+Final version, 21 December 2026, 23:10 PT. Version 1 (verdict table and key identity) was saved at 22:01 PT, the full proofs at 22:22 PT.
 
 ## 0. Result
 
@@ -101,7 +101,7 @@ Let Φ ∈ C²(𝔻̄) and s_0 = 1, and put Ψ = Φ − Φ(0). Since Δ|Ψ|² = 
  −∂_xv(0) = (1/π)∫_𝕋(1−cosθ)k dθ = (1/2π)∫_𝕋|1−ζ|²Re(ζΨ′Ψ̄)|dζ|.
 With ψ = (1−ζ)Ψ and Re(1−ζ) = ½|1−ζ|² on 𝕋 one finds |1−ζ|²Re(ζΨ′Ψ̄) = Re(ζψ′ψ̄) − ½|ψ|². Therefore
  −∂_xv(0) = (1/π)∫_𝔻|ψ′|²dA − (1/4π)∫_𝕋|ψ|²|dζ| = Σ_{m≥1}(m−½)|c_m|², ψ = Σ_{m≥1}c_mζ^m,
-which is (I) again. Positivity is the inequality "Dirichlet integral ≥ H² norm" for functions vanishing at 0.
+which is (I) again. Positivity also follows from (1/π)∫_𝔻|ψ′|²dA ≥ (1/2π)∫_𝕋|ψ|²|dζ|, valid because ψ(0) = 0.
 
 ### 1.6 Special cases and necessity of the hypotheses
 
@@ -133,7 +133,7 @@ because η is smooth on 𝔻̄ and vanishes near s_0, so that (2.1) for v and (1
  ∫_{−π/2}^{π/2}|v|dφ ≤ C″(1+log t), since ∫log(1/cosφ)dφ < ∞.
 Next, v_1 ∈ L²(𝔻) by (1.1), and dA(ζ) = 4|1+ω|^{−4}dA(ω), so ∫_1^∞(∫_{−π/2}^{π/2}|v_1|²dφ)t^{−3}dt < ∞. Since ∫^∞dt/t = ∞, there are t_j → ∞ with ∫|v_1(t_je^{iφ})|²dφ = o(t_j²). Together ∫_0^{2π}|h̃(t_je^{iφ})|dφ = o(t_j). Write h̃ = Re Σ_{k≥0}γ_kω^k. For k ≥ 1, |γ_k|t^k ≤ (1/π)∫_0^{2π}|h̃(te^{iφ})|dφ; with t = t_j → ∞ we get γ_k = 0. So h̃ is constant. ∎
 
-*Remark.* If D has a thin cusp at a_0 (width x^β at distance x, β > 1), the potential of Theorem 1 behaves like −x^{1−β} there, so no V as in Theorem 1′ exists. The theorem is still true, and Step 4 shows how the hypothesis fixes V whenever it exists.
+*Remark.* If D has a thin cusp at a_0 (width x^β at distance x, β > 1), the potential of Theorem 1 behaves like −c·x^{1−β}, c > 0, there, so no V as in Theorem 1′ exists. The theorem is still true, and Step 4 shows how the hypothesis fixes V whenever it exists.
 
 ---
 
@@ -292,9 +292,9 @@ With R, ε′ from Lemma 8 for g = g_ε, the event {sup_{|z|≤R}|f−g| < ε′
 * `fd_corridors.py` — run before the proof was written. Five-point scheme with mirror boundary for ΔV = −2 and one sink in a boundary cell; critical cells are found with the piecewise-linear index. 22 simply connected cases (corridor 10×1, spiral corridor, two and four rooms joined by thin necks, comb, cross; sinks at ends, corners, in necks, in dead ends) and 60 random polyominoes: **no interior critical cell**, and min|∇V|/dist(z,∂D) ≥ 1.43, consistent with (1.7). Controls in which interior critical points must and do appear: annular corridor with a neck, two sinks in a square, two bumps as source.
 * `identity_check.py` — (I) for 200 random polynomials Φ (in general not injective), with v computed independently from the boundary condition: relative error ≤ 2·10⁻¹⁵ at 0 and ≤ 2·10⁻¹⁴ at random points ζ_0; the weak form (1.2) by quadrature: error < 10⁻¹².
 * `loop_and_degree_two.py` — the examples of §5.2 and §6.2. On the circle |U_r| < 10⁻⁸; with the free distance d = R−ρ ∈ (0,1) instead of ½ the family of §5.2 works for all n with 18 ≤ n ≤ 399. A variant with n = 80 keeps its loop saddle around 80 zeros under random perturbations of relative size up to 10⁻⁵. For g_ε the degree of m is 2 for ε = 0.01 and 0.003, also after perturbation; for ε = 0.1 four further saddles are joined to m and the degree is 6, so "ε small" in the Claim is really needed.
-* `gef_skeleton.py` — random samples of f: see below.
-
-[to be completed when the run has ended]
+* `gef_skeleton.py` — the skeleton of random samples of f. All zeros and critical points in |z| < 9 are found by Newton's method, the number of them is compared with the argument principle, and the separatrices are followed numerically. 650 samples (31 of them rejected by the count) gave in |z| < 5: 15433 zeros, 20670 saddles, 5203 local maxima (per zero 1.339 and 0.337; the known means are 4/3 and 1/3). Degrees of the maxima: mean 7.92 (expected 8), **minimum 2**, maximum 26; **no maximum of degree 0 or 1**, as Theorem 2(b) says; exactly one of degree 2. No loop saddle was met, so loops are rare; Theorem 3 does not rest on this run.
+* `degree_two_sample.py` — the maximum of degree 2 in sample 617, recomputed with steps five times finer: two saddles, both joined to the same two zeros, and all of 3600 trajectories from the maximum end at these two zeros. The maximum is nearly degenerate and one saddle is at distance 0.03, i.e. the picture of §6.2.
+* `skeleton_tools.py` — common routines. `logs.txt` — the output of all runs.
 
 ---
 

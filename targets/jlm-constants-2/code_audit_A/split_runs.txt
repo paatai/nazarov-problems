@@ -1,0 +1,7 @@
+# final lines of the runs of split.c
+RESULT r=2 m=7 mode=1 N=50 L=1024 P=4000 sweeps=8 levels=7 logP=-6.535 naive_sd=0.053
+RESULT r=2 m=8 mode=1 N=52 L=1024 P=4000 sweeps=8 levels=11 logP=-11.302 naive_sd=0.070
+RESULT r=3 m=0 mode=-1 N=54 L=1024 P=1000 sweeps=6 levels=103 logP=-106.815 naive_sd=0.434
+RESULT r=3 m=18 mode=1 N=73 L=1024 P=1000 sweeps=6 levels=42 logP=-44.013 naive_sd=0.279
+RESULT r=4 m=32 mode=1 N=99 L=1024 P=600 sweeps=6 levels=123 logP=-128.881 naive_sd=0.616
+RESULT r=4 m=8 mode=-1 N=69 L=1024 P=600 sweeps=6 levels=30 logP=-30.590 naive_sd=0.299

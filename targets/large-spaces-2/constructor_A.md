@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Large spaces and the coefficient problem: duality, finite subsystems, U(T) (problems N141, N142, N139)
 
-Target `large-spaces-2`, constructor A. Started 22:40 PT, main version complete 23:15 PT, Monday 21 December 2026. The claims were formulated by a colleague (21 December, 22:00 PT); this file contains complete proofs of all of them.
+Target `large-spaces-2`, constructor A. Started 22:40 PT, main version complete 22:54 PT, Monday 21 December 2026. The claims were formulated by a colleague (21 December, 22:00 PT); this file contains complete proofs of all of them.
 Source: F. L. Nazarov, *The Bang solution of the coefficient problem*, Algebra i Analiz 9 (1997), no. 2, 272–287 = [N97].
 
 **STATUS: all claims of `blind_statements_A.md` are PROVED (Theorems 1, 1', 2–7, Corollary 1; Theorem 7 was added by the constructor); for the three questions of the sheets the result is PARTIAL.**

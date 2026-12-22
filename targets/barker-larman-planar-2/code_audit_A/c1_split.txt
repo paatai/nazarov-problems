@@ -1,0 +1,12 @@
+delta=3.500e-01 type +1  sup|E'|=7.296e-04  sup|E'|*exp(pi^2/kappa)=1.280e+03  | E(X+1)-E(X)=nan sup|E(x+1)-E(x)|=0.00e+00  residual of W(ii)=8.27e-04
+delta=3.500e-01 type -1  sup|E'|=7.368e-06  sup|E'|*exp(pi^2/kappa)=1.293e+01  | E(X+1)-E(X)=-3.56e-09 sup|E(x+1)-E(x)|=3.38e-07  residual of W(ii)=7.68e-08
+delta=3.000e-01 type +1  sup|E'|=7.473e-05  sup|E'|*exp(pi^2/kappa)=1.324e+03  | E(X+1)-E(X)=-1.52e-06 sup|E(x+1)-E(x)|=2.94e-05  residual of W(ii)=4.67e-05
+delta=3.000e-01 type -1  sup|E'|=5.381e-07  sup|E'|*exp(pi^2/kappa)=9.533e+00  | E(X+1)-E(X)=-2.93e-10 sup|E(x+1)-E(x)|=2.24e-09  residual of W(ii)=1.46e-26
+delta=2.500e-01 type +1  sup|E'|=2.173e-06  sup|E'|*exp(pi^2/kappa)=9.940e+02  | E(X+1)-E(X)=-5.97e-09 sup|E(x+1)-E(x)|=2.65e-08  residual of W(ii)=4.11e-21
+delta=2.500e-01 type -1  sup|E'|=1.701e-08  sup|E'|*exp(pi^2/kappa)=7.783e+00  | E(X+1)-E(X)=-3.88e-13 sup|E(x+1)-E(x)|=1.87e-12  residual of W(ii)=2.15e-36
+delta=2.000e-01 type +1  sup|E'|=2.013e-08  sup|E'|*exp(pi^2/kappa)=1.231e+03  | E(X+1)-E(X)=-7.56e-13 sup|E(x+1)-E(x)|=2.55e-12  residual of W(ii)=3.94e-36
+delta=2.000e-01 type -1  sup|E'|=1.005e-10  sup|E'|*exp(pi^2/kappa)=6.143e+00  | E(X+1)-E(X)=-1.91e-17 sup|E(x+1)-E(x)|=6.18e-17  residual of W(ii)=1.19e-36
+delta=1.700e-01 type +1  sup|E'|=3.137e-10  sup|E'|*exp(pi^2/kappa)=1.457e+03  | E(X+1)-E(X)=-2.90e-17 sup|E(x+1)-E(x)|=7.59e-16  residual of W(ii)=6.84e-37
+delta=1.700e-01 type -1  sup|E'|=1.114e-12  sup|E'|*exp(pi^2/kappa)=5.174e+00  | E(X+1)-E(X)=-7.05e-22 sup|E(x+1)-E(x)|=9.12e-21  residual of W(ii)=8.23e-37
+delta=1.500e-01 type +1  sup|E'|=7.577e-12  sup|E'|*exp(pi^2/kappa)=1.661e+03  | E(X+1)-E(X)=-1.71e-19 sup|E(x+1)-E(x)|=4.30e-19  residual of W(ii)=9.20e-37
+delta=1.500e-01 type -1  sup|E'|=2.068e-14  sup|E'|*exp(pi^2/kappa)=4.535e+00  | E(X+1)-E(X)=-1.30e-24 sup|E(x+1)-E(x)|=3.15e-24  residual of W(ii)=1.07e-36

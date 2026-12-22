@@ -43,6 +43,7 @@ A *`(p,u)`-accretive system for `T` with constant `A`* is a family `{b_Q}_{Q∈D
 | Same statement for truncations `T_δ`, uniformly in `δ` | [proved], given [HN, Theorem 2.13] |
 | Proposition 4 | [proved] |
 | Theorem 1 for `d >= 3`, `1/p+1/q > d/(d-1)` | open (not claimed) |
+| Behaviour of the cut-off of Lemma 3 on discretized examples in `d = 2` | [numerical], Section 9 |
 
 ---
 
@@ -248,3 +249,17 @@ Hyt\"onen and Nazarov \cite{HN20} as a black box.
 ```
 
 Bibliography entries needed: [HN20], [MMT18], [MMP26], all already in `problem.tex`.
+
+## 9. Numerical check (evidence only)
+
+Script `code_A/lemma3_check.py`, logs `code_A/lemma3_check_concentrated_p115.log`, `code_A/lemma3_check_concentrated_p140.log` (first runs with less informative examples: `code_A/lemma3_check_p115.log`). In `d = 2`, on an `n×n` grid in `R`, the script computes the left side of (1) (coarea formula with 24 levels, FFT convolutions) for the plain cut-off `min(1, dist(x,R^c)/θ)` of Part 1 and for the cut-off of Lemma 3 (bad cubes with `L = 150`, Dijkstra's algorithm for the path distance, the same `θ = 0.1` in both).
+
+Example "balls": `f` and `g` are concentrated on two touching balls of radius `4/n` on the two sides of one boundary point (the obstruction to Part 1 when `1/p+1/q > 1+1/d = 3/2`).
+
+| `p = q` | `1/p+1/q` | `n` | plain cut-off | cut-off of Lemma 3 |
+|---|---|---|---|---|
+| 1.15 | 1.739 | 64 / 128 / 256 | 86 / 123 / 144 | 0.001 / 0.002 / 0.005 |
+| 1.40 | 1.429 | 64 / 128 / 256 | 15.7 / 14.5 / 11.1 | < 0.001 |
+
+So for `1/p+1/q > 3/2` the plain cut-off grows with the resolution, as Part 1 predicts, and the cut-off of Lemma 3 does not; for `1/p+1/q < 3/2` both stay bounded. Example "wirew" (a wire of width `8/n` that crosses the boundary) gives bounded values for both cut-offs in `d = 2` (for `p = q = 1.15` and `n = 32, …, 256` between 22.8 and 31.5 with decreasing increments; for `p = q = 1.40` decreasing), as it should, since `e = 2 - 1/p - 1/q > 0`. Limitations: finite grids, a discretized kernel near the diagonal, only 24 levels; the values are not used anywhere in the proofs.
+

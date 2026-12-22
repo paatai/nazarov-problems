@@ -1,0 +1,1004 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Riesz transforms of measures as sums of square functions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\wt}{\widetilde}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[Riesz transforms and square functions]{Riesz transforms of measures\\ as sums of square functions}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 28A75, 31B15, 33B15, 44A15}
+\keywords{Riesz transform, square function, Wolff potential, rectifiability, uniform rectifiability, Menger curvature, Mellin transform, digamma function}
+
+\begin{abstract}
+Let $1<s<d$. We prove an identity for the integral $\int|R^s\mu|^2\,d\mu$, where $R^s\mu=\mu*(x|x|^{-s-1})$ is the $s$-dimensional Riesz transform of a measure $\mu$ in $\R^d$. The integral is the average over $x$, with respect to $\mu$, of an explicit quadratic form in $\mu$ that is diagonalized by the Mellin transform in $|y-x|$ and spherical harmonics in $(y-x)/|y-x|$. All multipliers of this form are non-negative if and only if $\psi(\frac s2)+\psi(\frac{d-s}2)\le\psi(\frac32)+\psi(\frac{d+1}2)$, where $\psi$ is the digamma function. This holds for all $s$ if $d\le11$, and in every dimension if $\min(s,d-s)\le3$. For these pairs $\int|R^s\mu|^2\,d\mu$ is a sum of non-negative square functions, and we draw the following conclusions. If $s$ is not an integer, then the $L^2(\mu)$ norm of $R^s\mu$ is comparable with the Wolff energy of $\mu$. This proves, for these pairs, the conjecture of Mateu, Prat and Verdera on measures with bounded $s$-Riesz transform and the corresponding comparison of capacities; in particular, no non-zero measure without atoms whose support has finite $s$-dimensional Hausdorff measure has a bounded $s$-Riesz transform. If $s=n$ is an integer, then Ahlfors--David regular measures with bounded $n$-Riesz transform are uniformly rectifiable, sets of finite $\mathcal H^n$ measure with bounded $n$-Riesz transform are rectifiable, and the boundedness is characterized by the Jones energy and by a condition analogous to the one with Menger curvature for $n=1$. For the other pairs, which exist only for $d\ge12$, the quadratic form takes negative values and our method gives nothing.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The questions}\label{ss:questions}
+Let $d\ge2$ and $0<s<d$. In this paper a \emph{measure} is a non-negative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is the open ball with centre $x$ and radius $r$. Let $K(u)=u|u|^{-s-1}$ for $u\in\R^d\setminus\{0\}$. For a finite measure $\mu$ and $\eps>0$ let
+\[
+R^s_\eps\mu(x)=\int_{|x-y|>\eps}K(x-y)\,d\mu(y)\qquad(x\in\R^d).
+\]
+For a measure $\mu$ we say that $R^s_\mu$ is \emph{bounded on $L^2(\mu)$} if there is a constant $M$ such that $\|R^s_\eps(f\mu)\|_{L^2(\mu)}\le M\|f\|_{L^2(\mu)}$ for all $\eps>0$ and all $f\in L^2(\mu)$ with bounded support. The smallest such $M$ is denoted by $\|R^s_\mu\|$.
+
+The \emph{Wolff potential} of $\mu$ is
+\[
+W^\mu(x)=\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\,\frac{dr}r .
+\]
+Mateu, Prat and Verdera \cite{MPV05} proved for $0<s<1$ and measures without atoms that $R^s_\mu$ is bounded on $L^2(\mu)$ if and only if there is a constant $C$ such that
+\begin{equation}\label{eq:wolffcond}
+\int_QW^{\mu|_Q}\,d\mu\le C\mu(Q)\qquad\text{for every cube }Q\subset\R^d .
+\end{equation}
+For every $s\in(0,d)$ the condition \eqref{eq:wolffcond} is sufficient \cite{MPV05,ENV10,JN19}. If $s$ is an integer, it is not necessary, as the example of an $s$-plane shows. Jaye, Nazarov, Reguera and Tolsa \cite{JNRT20} proved the necessity for $d-1<s<d$. The authors of \cite{JN16} write on p.~3: ``It is an open problem whether the boundedness of the $s$-Riesz transform is equivalent to the Wolff energy condition \eqref{eq:wolffcond} if $s\in(1,d-1)\setminus\N$.'' There is an equivalent question on capacities. For a compact set $E\subset\R^d$ let
+\[
+\gamma_{s,+}(E)=\sup\bigl\{\mu(E):\ \supp\mu\subset E,\ \|K*\mu\|_{L^\infty(\R^d)}\le1\bigr\},\qquad
+C_{\alpha,p}(E)=\sup\Bigl\{\Bigl(\frac{\mu(E)}{\|I_\alpha*\mu\|_{L^{p'}(\R^d)}}\Bigr)^p:\ \supp\mu\subset E\Bigr\},
+\]
+where $0<\alpha<d$, $1<p<\infty$, $\frac1p+\frac1{p'}=1$ and $I_\alpha(x)=c_{d,\alpha}|x|^{\alpha-d}$ is the Riesz kernel. Eiderman, Nazarov and Volberg \cite[Section~11]{ENV10} proved that $\gamma_{s,+}(E)\ge c\,C_{\frac23(d-s),\frac32}(E)$ for all $0<s<d$, and they add: ``The question about validity of the inequality $\gamma_{s,+}(E)\le C\cdot C_{\frac23(d-s),\frac32}(E)$ for all non-integer $s\in(0,d)$ remains open. We believe that this is the case.''
+
+Let now $s=n$ be an integer. A measure $\mu$ is \emph{$n$-AD-regular} if there is a constant $C_0$ such that $C_0^{-1}r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in\supp\mu$ and $0<r\le\diam\supp\mu$. It is \emph{uniformly $n$-rectifiable} if moreover there are $\theta>0$ and $L<\infty$ such that for all these $x$ and $r$ there is a Lipschitz map $f$ from the ball $B_n(0,r)$ of $\R^n$ to $\R^d$ with Lipschitz constant at most $L$ and $\mu(B(x,r)\cap f(B_n(0,r)))\ge\theta r^n$. David and Semmes asked whether an $n$-AD-regular measure $\mu$ is uniformly $n$-rectifiable if $R^n_\mu$ is bounded on $L^2(\mu)$. This is known for $n=1$ \cite{MMV96} and for $n=d-1$ \cite{NToV14a}. A second question, without AD-regularity, is stated in the survey \cite[Section~4]{Tol26} of July 2026: ``for a set $E\subset\R^d$ with $\cH^n(E)<\infty$ and $\mu=\cH^n|_E$, does the $L^2(\mu)$ boundedness of $\mathcal R^n_\mu$ imply the $n$-rectifiability of $E$?'' It is known for $n=1$ \cite{Leg99} and for $n=d-1$ \cite{NToV14b}. In \cite{Tol26} both questions are called open for $1<n<d-1$.
+
+For $s=1$ the main tool is the identity of Melnikov \cite{Mel95} and Melnikov and Verdera \cite{MeV95}: the symmetrization of the triple integral $\int|R^1\mu|^2\,d\mu$ is the integral of a non-negative function of three points, the square of the Menger curvature. A similar formula holds for $0<s<1$ \cite{Pra04,MPV05}. For $s>1$ the symmetrized kernel changes sign (\cite{MPV05}; for integer $s$ and also for other powers of $R^s\mu$ see Farag \cite{Far99}), and \cite[p.~2]{ENV14} says: ``Unfortunately this tool is `cruelly missing' (by the expression of Guy David) for $s>1$, because the natural analog of the squared Menger curvature can be negative.''
+
+We show that $\int|R^s\mu|^2\,d\mu$ is nevertheless a sum of squares for many pairs $(s,d)$ with $s>1$, for all $s$ if $d\le11$. One has to symmetrize differently: the quadratic form in two of the three points is non-negative for every fixed position of the third point.
+
+\subsection{The identity}\label{ss:identity}
+Let $1<s<d$. For three points $x,y,z\in\R^d$ we write throughout
+\[
+p=|x-y|,\qquad q=|x-z|,\qquad r=|y-z| .
+\]
+For distinct $x,y,z$ let
+\begin{equation}\label{eq:B}
+B_x(y,z)=\frac{r^{1-s}-q^{1-s}}{p^{s+1}}+\frac{r^{1-s}-p^{1-s}}{q^{s+1}}+(s-1)\bigl[K(y-x)\cdot K(y-z)+K(z-x)\cdot K(z-y)\bigr].
+\end{equation}
+Let $S=S^{d-1}$ be the unit sphere with its surface measure $\sigma$, and for every integer $l\ge0$ let $\{Y_{lm}\}_m$ be an orthonormal basis in $L^2(\sigma)$ of the space of real spherical harmonics of degree $l$. For $\tau\in\R$, $\tau\ne0$, let
+\begin{equation}\label{eq:bl}
+b_l(\tau)=\frac{\pi^{\frac d2-1}\,\Gamma(\frac{d+1-s}2)}{\Gamma(\frac{s-1}2)}\;\tau\,\im k_l(\tau),\qquad
+k_l(\tau)=\frac{\Gamma\bigl(\frac{l+s+i\tau}2\bigr)\,\Gamma\bigl(\frac{l-1-i\tau}2\bigr)}{\Gamma\bigl(\frac{l+d-s-i\tau}2\bigr)\,\Gamma\bigl(\frac{l+d+1+i\tau}2\bigr)},
+\end{equation}
+and let $b_l(0)$ be the limit of $b_l(\tau)$ as $\tau\to0$.
+
+\begin{theorem}\label{thm:identity}
+Let $1<s<d$, and let $d\mu=\rho\,dx$ with a bounded real function $\rho$ of compact support. Then
+\begin{equation}\label{eq:identity}
+\int|K*\mu|^2\,d\mu=\frac1{2(s-1)}\int\cQ_x(\mu)\,d\mu(x),\qquad \cQ_x(\mu)=\iint B_x(y,z)\,d\mu(y)\,d\mu(z),
+\end{equation}
+where all integrals converge absolutely. For every $x\in\R^d$
+\begin{equation}\label{eq:mellin}
+\cQ_x(\mu)=\sum_{l\ge0}\sum_m\int_\R b_l(\tau)\,\Bigl|\int|y-x|^{-s-i\tau}\,Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)d\mu(y)\Bigr|^2d\tau .
+\end{equation}
+The functions $b_l$ are even, continuous and bounded, uniformly in $l$, and the series converges absolutely.
+\end{theorem}
+
+The proof of \eqref{eq:identity} is short. The first fraction in \eqref{eq:B} changes sign if $x$ and $y$ are exchanged, the second one if $x$ and $z$ are exchanged. So they do not contribute to the triple integral, and the last two terms contribute $2(s-1)\int|K*\mu|^2\,d\mu$. But the two fractions make the form $\cQ_x$ local and, in many cases, positive. For $s=d-1$ the identity \eqref{eq:identity} is an integrated version of the monotonicity formula of Weiss \cite{Wei99}; see Section~\ref{ss:weiss}.
+
+\subsection{The sign}\label{ss:sign}
+Let $\psi=\Gamma'/\Gamma$ be the digamma function.
+
+\begin{theorem}\label{thm:sign}
+Let $1<s<d$. The following statements are equivalent.
+\begin{enumerate}
+\item[(i)] $b_l(\tau)\ge0$ for all $l\ge0$ and $\tau\in\R$.
+\item[(ii)] $\cQ_x(\mu)\ge0$ for all $x\in\R^d$ and all measures $\mu$ with a density in $C_c^\infty(\R^d)$.
+\item[(iii)] We have
+\begin{equation}\label{eq:G}
+\psi\Bigl(\frac s2\Bigr)+\psi\Bigl(\frac{d-s}2\Bigr)\le\psi\Bigl(\frac32\Bigr)+\psi\Bigl(\frac{d+1}2\Bigr).
+\end{equation}
+\end{enumerate}
+In this case $b_l(\tau)>0$ for all $l\ge0$ and $\tau\ne0$.
+\end{theorem}
+
+We call the pair $(s,d)$ \emph{good} if \eqref{eq:G} holds.
+
+\begin{corollary}\label{cor:pairs}
+Let $1<s<d$.
+\begin{enumerate}
+\item[(a)] If $\min(s,d-s)\le3$, then $(s,d)$ is good.
+\item[(b)] If $d\le11$, then $(s,d)$ is good.
+\item[(c)] Let $d\ge12$. There is exactly one $s_d\in(3,\frac d2)$ for which equality holds in \eqref{eq:G}, and $(s,d)$ is good if and only if $\min(s,d-s)\le s_d$. Moreover $s_{d+1}<s_d$, and $s_d\to3$ as $d\to\infty$.
+\item[(d)] Let $s=n$ be an integer and $d\ge12$. Then $(n,d)$ is good if and only if $\min(n,d-n)\le3$, or $\min(n,d-n)=4$ and $d\le15$, or $\min(n,d-n)=5$ and $d=12$.
+\end{enumerate}
+\end{corollary}
+
+The first values are $s_{12}\approx5.355$, $s_{13}\approx4.585$, $s_{14}\approx4.276$, $s_{15}\approx4.084$ and $s_{16}\approx3.948$. By Theorem~\ref{thm:sign} the form $\cQ_x$ takes negative values, even on measures with smooth densities, if the pair is not good. The first integer pair that is not good is $n=6$, $d=12$.
+
+\subsection{Non-integer $s$}\label{ss:nonint}
+We say that $\mu$ has \emph{growth} $\Lambda$ if $\mu(B(x,r))\le\Lambda r^s$ for all $x\in\R^d$ and $r>0$.
+
+\begin{theorem}\label{thm:wolff}
+Let $(s,d)$ be good and $s\notin\Z$. There is a constant $C$ that depends only on $d$ and $s$ and has the following properties.
+\begin{enumerate}
+\item[(a)] Let $\mu$ be a finite measure that has growth $\Lambda$ for some $\Lambda<\infty$. Then the limit of $\int|R^s_\eps\mu|^2\,d\mu$ as $\eps\to0$ exists in $[0,\infty]$, and
+\[
+C^{-1}\int W^\mu\,d\mu\le\lim_{\eps\to0}\int|R^s_\eps\mu|^2\,d\mu\le C\int W^\mu\,d\mu .
+\]
+\item[(b)] If $\mu$ is a measure without atoms and $R^s_\mu$ is bounded on $L^2(\mu)$, then $\int_QW^{\mu|_Q}\,d\mu\le C\|R^s_\mu\|^2\mu(Q)$ for every cube $Q\subset\R^d$.
+\item[(c)] $\gamma_{s,+}(E)\le C\,C_{\frac23(d-s),\frac32}(E)$ for every compact set $E\subset\R^d$.
+\item[(d)] Let $\mu$ be a finite measure with $\cH^s(\supp\mu)<\infty$. If $\mu$ has no atoms and $R^s_\mu$ is bounded on $L^2(\mu)$, or if $\|K*\mu\|_{L^\infty(\R^d)}<\infty$, then $\mu=0$.
+\end{enumerate}
+\end{theorem}
+
+So for $d\le11$ and all non-integer $s\in(1,d)$ the questions quoted in Section~\ref{ss:questions} are answered positively. With the known converse, $R^s_\mu$ is bounded on $L^2(\mu)$, $\mu$ without atoms, if and only if \eqref{eq:wolffcond} holds, and $\gamma_{s,+}$ is comparable with $C_{\frac23(d-s),\frac32}$. Part (d) was known for $0<s<1$ \cite{Pra04} and $d-1<s<d$ \cite{ENV14}. Part (b) also answers, for good pairs, a question in \cite[p.~3]{JN16}: the boundedness of all operators with homogeneous odd kernels $\Omega(x/|x|)|x|^{-s}$ implies \eqref{eq:wolffcond}, since the components of $K$ are such kernels.
+
+\subsection{Integer $s$}\label{ss:int}
+For a measure $\mu$, an integer $n$ and a ball let
+\begin{equation}\label{eq:beta}
+\beta_{\mu}(x,r)^2=\inf_L\,\frac1{r^n}\int_{B(x,r)}\Bigl(\frac{\dist(y,L)}r\Bigr)^2d\mu(y),
+\end{equation}
+where $L$ runs through the affine $n$-planes in $\R^d$.
+
+\begin{theorem}\label{thm:integer}
+Let $1<n<d$ be an integer such that $(n,d)$ is good; that is, $d\le11$, or $\min(n,d-n)\le3$, or $\min(n,d-n)=4$ and $d\le15$, or $\min(n,d-n)=5$ and $d=12$.
+\begin{enumerate}
+\item[(a)] If $\mu$ is $n$-AD-regular and $R^n_\mu$ is bounded on $L^2(\mu)$, then $\mu$ is uniformly $n$-rectifiable, with constants that depend only on $d$, $n$, $C_0$ and $\|R^n_\mu\|$.
+\item[(b)] Let $E\subset\R^d$ be $\cH^n$-measurable with $\cH^n(E)<\infty$. If $R^n_\mu$ is bounded on $L^2(\mu)$ for $\mu=\cH^n|_E$, then $E$ is $n$-rectifiable; that is, $\cH^n$-almost all of $E$ is covered by countably many Lipschitz images of $\R^n$.
+\item[(c)] Let $\mu$ be a measure without atoms. Then $R^n_\mu$ is bounded on $L^2(\mu)$ if and only if there is a constant $C$ such that $\mu(B(x,r))\le Cr^n$ for all balls and
+\begin{equation}\label{eq:jones}
+\int_Q\int_0^\infty\beta_{\mu|_Q}(x,r)^2\,\frac{\mu(Q\cap B(x,r))}{r^n}\,\frac{dr}r\,d\mu(x)\le C\mu(Q)\qquad\text{for every cube }Q\subset\R^d .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In (c) the sufficiency is a theorem of Girela-Sarri\'on \cite{GS19}, valid for all integers $0<n<d$; we prove the necessity.
+
+\subsection{A criterion in the form of Menger curvature}\label{ss:menger}
+Let $c^2(\mu)$ denote the integral over $(\R^2)^3$ of the squared Menger curvature with respect to $\mu\otimes\mu\otimes\mu$. By \cite{NTV97,Tol99} the Cauchy transform is bounded on $L^2(\mu)$, $\mu$ without atoms, if and only if $\mu(B(x,r))\le Cr$ and $c^2(\mu|_Q)\le C\mu(Q)$ for all squares $Q$. Nazarov and Volberg \cite[p.~281]{NV08} write that ``the multi-dimensional analogs'' of the second condition ``are not known now (because they involve the notion of Menger's curvature that did not yet get multi-dimensional understanding)''. For a finite measure $\nu$ and $\delta>0$ let
+\begin{equation}\label{eq:Qdelta}
+\cQ_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\ |x-z|>\delta}B_x(y,z)\,d\nu(y)\,d\nu(z).
+\end{equation}
+
+\begin{theorem}\label{thm:menger}
+Let $(s,d)$ be good; $s$ may be an integer or not.
+\begin{enumerate}
+\item[(a)] Let $\nu$ be a finite measure with growth $\Lambda$ and let $\delta>0$. Then $\cQ_{x,\delta}(\nu)\ge0$ for every $x\in\R^d$, and
+\[
+\Bigl|\int\cQ_{x,\delta}(\nu)\,d\nu(x)-2(s-1)\int|R^s_\delta\nu|^2\,d\nu\Bigr|\le C(d,s)\,\Lambda^2\,\nu(\R^d).
+\]
+\item[(b)] Let $\mu$ be a measure without atoms. Then $R^s_\mu$ is bounded on $L^2(\mu)$ if and only if there is a constant $C$ such that $\mu(B(x,r))\le Cr^s$ for all balls and
+\[
+\sup_{\delta>0}\int_Q\cQ_{x,\delta}(\mu|_Q)\,d\mu(x)\le C\mu(Q)\qquad\text{for every cube }Q\subset\R^d .
+\]
+\end{enumerate}
+\end{theorem}
+
+For the Cauchy transform the analogue of (a) is the formula of Melnikov and Verdera \cite{MeV95}. The number $\cQ_{x,\delta}(\nu)$ is a sum of squares of moments of $\nu$ (Proposition~\ref{prop:squares}). In contrast to the squared Menger curvature, $B_x(y,z)$ itself changes sign.
+
+\subsection{What was known}\label{ss:known}
+\emph{Non-integer $s$.} The history for $0<s<1$ and $d-1<s<d$ is described above; for $d-1<s<d$ weaker potentials were treated before in \cite{JNV13,JN19}. For all non-integer $s$ Vihtil\"a \cite{Vih96} proved that $R^s_\mu$ is not bounded on $L^2(\mu)$ if the lower $s$-density of $\mu$ is positive on a set of positive measure. The condition \eqref{eq:wolffcond} is necessary for the simultaneous boundedness of all operators with odd kernels that satisfy the standard estimates \cite{JN16}, and even of those with kernels $K(x)\ph(|x|)$ \cite{JNT18}.
+
+\emph{Integer $s$.} If all singular integrals with smooth odd $n$-dimensional kernels are bounded on $L^2(\mu)$ and $\mu$ is $n$-AD-regular, then $\mu$ is uniformly $n$-rectifiable; this is due to David and Semmes \cite{DS91}. Jaye, Nazarov and Tolsa \cite{JNT18} extended it to general measures, with \eqref{eq:jones} in place of uniform rectifiability. For $n=d-1$ Theorem~\ref{thm:integer}(c) is due to Dabrowski and Tolsa \cite{DT26}.
+
+\emph{The role of square functions.} Let $\mathcal S_\mu f$ be the square function
+\[
+\mathcal S_\mu f(x)^2=\int_0^\infty\Bigl|\int\frac{x-y}{t^{s+1}}\,\ph_0\Bigl(\frac{|x-y|}t\Bigr)f(y)\,d\mu(y)\Bigr|^2\frac{dt}t ,
+\]
+$\ph_0$ a smooth bump function. In \cite[Theorems~1.1 and~1.2]{JNT18} it is proved that for a measure without atoms the boundedness of $\mathcal S_\mu$ on $L^2(\mu)$ implies \eqref{eq:wolffcond} if $s\notin\Z$ and \eqref{eq:jones} if $s=n$, and the authors say that they ``do not make any progress on the Riesz transform question''. Mayboroda and Volberg \cite{MV09} proved that a compact set $E$ with $0<\cH^s(E)<\infty$ is $s$-rectifiable, and $s$ is an integer, if a similar square function of $\cH^s|_E$ is finite almost everywhere; they add that in the presence of this theorem ``the problem of Guy David in all dimensions is essentially reduced to the passage'' from bounded truncations to a finite square function. For good pairs our identity gives this passage in $L^2$ (Proposition~\ref{prop:sf}): the kernel of $\mathcal S_\mu$ has degree $l=1$, and its Mellin transform is dominated by $b_1$. So Theorem~\ref{thm:integer}(c), and Theorem~\ref{thm:wolff}(a) with an additional term $\Lambda^2\mu(\R^d)$ on the right side, follow from our Proposition~\ref{prop:sf} and \cite[Theorems~3.1 and~3.2]{JNT18}. We use this route for Theorem~\ref{thm:integer}(b), (c). For Theorem~\ref{thm:wolff} and Theorem~\ref{thm:integer}(a) we give short direct proofs, which are possible because all degrees $l$ are at our disposal.
+
+\emph{Manuscripts of 2026.} An unrefereed preprint \cite{UR26} of September 2026 claims Theorem~\ref{thm:integer}(a) for all integers $2\le n\le d-2$. Its method is different: flatness is propagated from scale to scale by means of a fractional energy of the normalized heights over planes, and a packing argument follows. It treats only AD-regular measures. We do not use it; for the good pairs our proof of Theorem~\ref{thm:integer}(a) is independent of it, and for the other pairs our method gives nothing. The other recent preprints on Riesz transforms and rectifiability that we know concern the parabolic space \cite{Hof26}, the Heisenberg group \cite{Cao26}, and reflectionless measures under additional assumptions \cite{CLL26}.
+
+\emph{Positivity of quadratic forms.} Balodis and C\'ordoba \cite{BC07} used the Mellin transform and spherical harmonics about a fixed centre to prove the positivity of another quadratic form with Riesz transforms, for applications to transport equations. The inequality $\cQ_x\ge0$ can be written as $\int|X-x|^{-s-1}\bigl(V-(X-x)\cdot\nabla V\bigr)(-\Delta)^{\frac{d+1-s}2}V\,dX\ge0$. It is related to the weighted positivity of $(-\Delta)^\lambda$ in the work of Maz'ya on boundary regularity. For real $\lambda$ Eilertsen \cite{Eil00} proved that $\int u\,w\,(-\Delta)^\lambda u\,dx\ge0$, $w$ the fundamental solution of $(-\Delta)^\lambda$ in $\R^d$, holds for $0<\lambda\le1$ and $\frac d2-1\le\lambda<\frac d2$ and fails for some $\lambda$ in between if $d\ge8$; the picture in Theorem~\ref{thm:sign} is similar.
+
+As far as we know, the identity for $s\ne d-1$, Theorems~\ref{thm:sign} and~\ref{thm:menger}, Theorem~\ref{thm:wolff} for $1<s<d-1$ and Theorem~\ref{thm:integer}(b), (c) for $1<n<d-1$ are new.
+
+\subsection{What stays open}\label{ss:open}
+For $d\ge12$ and $s_d<s<d-s_d$ we have no result. The failure of $\cQ_x\ge0$ is a limit of the method and no evidence against the conjectures: other antisymmetric terms could be added to \eqref{eq:B}, and only the integral over $x$ has to be bounded from below. We also do not know whether the constants in Theorem~\ref{thm:wolff} stay bounded as $s$ approaches an integer from one side.
+
+\subsection{Plan of the paper}\label{ss:plan}
+Section~\ref{s:identity} contains the proof of \eqref{eq:identity} and two bounds for $B_x$. In Section~\ref{s:mult} we compute the multipliers. In Section~\ref{s:sign} we prove Theorem~\ref{thm:sign}: the argument of $k_l$ is a combination of four values of $\im\log\Gamma$, and a monotonicity property of the ratio of $\im\psi(a+i\eta)$ and $\psi'(a)$ shows that the case $l=0$, $\tau\to0$ decides about the sign. In Section~\ref{s:growth} we pass to measures with growth; there are no principal values, only sharp truncations with an error that is bounded by the growth condition. In Section~\ref{s:wolff} we use that a measure for which all the square functions vanish is homogeneous of degree $s$ about every point of its support; the composition of two dilations with inverse factors is a translation, so the measure is flat. A compactness argument then gives lower bounds for the square functions. Sections~\ref{s:bounded}--\ref{s:criterion} contain the consequences.
+
+\section{The identity}\label{s:identity}
+
+From now on $1<s<d$. The letter $C$ denotes positive constants that depend only on $d$ and $s$ and may change from line to line; other dependences are indicated. The letters $p,q,r$ have the meaning of Section~\ref{ss:identity} whenever three points $x,y,z$ are given. We use that $\nabla|u|^{1-s}=(1-s)K(u)$.
+
+\begin{proof}[Proof of \eqref{eq:identity}]
+Let $A=\sup_x\int|x-y|^{-s}|\rho(y)|\,dy$. It is finite, since $s<d$ and $\rho$ is bounded and integrable. By the mean value theorem and $|r-q|\le p$ we have $|r^{1-s}-q^{1-s}|\le(s-1)\,p\,(r^{-s}+q^{-s})$. So each of the four terms of $B_x(y,z)$ is bounded by a constant times a sum of products of two of the numbers $p^{-s},q^{-s},r^{-s}$, and its absolute value has an integral of at most $CA^2$ with respect to $|\rho(y)\rho(z)|\,dy\,dz$. Hence the four triple integrals converge absolutely. The function $p^{-s-1}(r^{1-s}-q^{1-s})$ changes sign if $x$ and $y$ are exchanged, because $p$ is unchanged and $q$ and $r$ are exchanged. So its integral with respect to $d\mu(x)d\mu(y)d\mu(z)$ is zero. Exchanging $x$ and $z$ we get the same for the second term. By Fubini's theorem
+\[
+\iiint K(y-x)\cdot K(y-z)\,d\mu(x)d\mu(y)d\mu(z)=\int|K*\mu(y)|^2\,d\mu(y),
+\]
+and the last term of $B_x$ gives the same.
+\end{proof}
+
+\begin{lemma}\label{lem:bounds}
+For distinct points $x,y,z$
+\begin{align}
+|B_x(y,z)|&\le C\,p^{-s-1}\,r^{1-s}&&\text{if }e^{-1}\le p/q\le e,\label{eq:near}\\
+|B_x(y,z)|&\le C\,(pq)^{-s}\min\{p/q,\,q/p\}&&\text{otherwise.}\label{eq:far}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $x=0$. As $(s-1)K(y)\cdot K(y-z)=-|y|^{-s-1}\,y\cdot\nabla_y|y-z|^{1-s}$, we have
+\begin{equation}\label{eq:J}
+B_0(y,z)=J(y,z)+J(z,y),\qquad J(y,z)=|y|^{-s-1}\bigl[(1-y\cdot\nabla_y)|y-z|^{1-s}-|z|^{1-s}\bigr].
+\end{equation}
+Let $|y|\le|z|/e$. The operator $1-y\cdot\nabla_y$ does not change constants and annihilates linear functions of $y$. So Taylor's formula for $|y-z|^{1-s}$ at $y=0$ gives
+\begin{equation}\label{eq:J1}
+|J(y,z)|\le C|y|^{1-s}|z|^{-s-1}\qquad\text{if }|y|\le|z|/e .
+\end{equation}
+If $|z|\le|y|/e$, then $|(1-y\cdot\nabla_y)|y-z|^{1-s}|\le C|y|^{1-s}\le C|z|^{1-s}$, because $s>1$. So
+\begin{equation}\label{eq:J2}
+|J(y,z)|\le C|y|^{-s-1}|z|^{1-s}\qquad\text{if }|z|\le|y|/e .
+\end{equation}
+These two bounds and \eqref{eq:J} give \eqref{eq:far}. Let $e^{-1}\le p/q\le e$. Then $r\le p+q\le4p$ and $r\le4q$, so $p^{1-s}+q^{1-s}\le Cr^{1-s}$, and the two fractions in \eqref{eq:B} are bounded by $Cp^{-s-1}r^{1-s}$. The sum of the other two terms is $(s-1)(K(y)-K(z))\cdot K(y-z)$. Here $|K(y)-K(z)|\le C\,r\,p^{-s-1}$; this follows from $|\nabla K(u)|\le C|u|^{-s-1}$ if $r\le p/(2e)$, and from $|K(y)|+|K(z)|\le Cp^{-s}$ otherwise. This proves \eqref{eq:near}.
+\end{proof}
+
+The bound \eqref{eq:near} is the reason why the identity can be used for singular measures: the kernel $r^{1-s}$ is locally integrable with respect to every measure with growth, while the separate terms $K(y-x)\cdot K(y-z)$ are only of size $p^{-s}r^{-s}$.
+
+\section{The multipliers}\label{s:mult}
+
+\subsection{The kernel on the cylinder}
+The function $J$ in \eqref{eq:J} is homogeneous of degree $-2s$ and invariant under rotations. So there is a function $j$ such that
+\begin{equation}\label{eq:j}
+J(e^t\omega,e^{t'}\eta)=e^{-s(t+t')}\,j(t-t',\omega\cdot\eta)\qquad(t,t'\in\R,\ \omega,\eta\in S).
+\end{equation}
+By \eqref{eq:J1} and \eqref{eq:J2} we have $|j(t,\cdot)|\le Ce^{-|t|}$ for $|t|\ge1$. If $e^{-1}\le|y|/|z|\le e$, then $|J(y,z)|\le C|y|^{-s}|y-z|^{-s}$; hence $|j(t,\omega\cdot\eta)|\le C|e^t\omega-\eta|^{-s}$ for $|t|<1$, which is integrable over $(-1,1)\times S$ uniformly in $\omega$, since $s<d$. Therefore
+\begin{equation}\label{eq:jint}
+\sup_{\omega\in S}\int_\R\int_Se^{\kappa|t|}\,|j(t,\omega\cdot\eta)|\,d\sigma(\eta)\,dt<\infty\qquad\text{for every }\kappa<1 .
+\end{equation}
+By the Funk--Hecke formula there is for every $l\ge0$ and $t\ne0$ a real number $j_l(t)$ with $\int_Sj(t,\omega\cdot\eta)Y(\eta)\,d\sigma(\eta)=j_l(t)Y(\omega)$ for all spherical harmonics $Y$ of degree $l$, and $|j_l(t)|\le\int_S|j(t,\omega\cdot\eta)|\,d\sigma(\eta)$. By \eqref{eq:jint} the function
+\[
+m_l(\zeta)=\int_\R j_l(t)\,e^{-\zeta t}\,dt
+\]
+is analytic in the strip $|\re\zeta|<1$. Let
+\[
+c_0=\frac{\pi^{d/2}\,\Gamma(\frac{d+1-s}2)}{\Gamma(\frac{s-1}2)},\qquad
+K_l(\zeta)=\frac{\Gamma\bigl(\frac{l+s+\zeta}2\bigr)\,\Gamma\bigl(\frac{l-1-\zeta}2\bigr)}{\Gamma\bigl(\frac{l+d-s-\zeta}2\bigr)\,\Gamma\bigl(\frac{l+d+1+\zeta}2\bigr)},
+\]
+so that $K_l(i\tau)=k_l(\tau)$.
+
+\begin{lemma}\label{lem:mult}
+$m_l(\zeta)=-c_0\,\zeta K_l(\zeta)$ for $|\re\zeta|<1$. (For $l=1$ the pole of $K_1$ at $\zeta=0$ is cancelled by the factor $\zeta$.)
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a classical formula.} Let $Y$ be a spherical harmonic of degree $l$ and $f_\zeta(z)=|z|^{s-d+\zeta}\,Y(z/|z|)$. We claim that for $-s<\re\zeta<-1$ and $y\ne0$
+\begin{equation}\label{eq:riesz}
+\int_{\R^d}|y-z|^{1-s}f_\zeta(z)\,dz=c_0K_l(\zeta)\,|y|^{1+\zeta}\,Y(y/|y|).
+\end{equation}
+The integral converges absolutely: at $0$ because $\re\zeta>-s$, at infinity because $\re\zeta<-1$, and at $y$ because $s-1<d$. Let $\hat f(\xi)=\int f(x)e^{-2\pi ix\cdot\xi}\,dx$. For $0<\re a<d$ and Schwartz functions $G$ we have
+\begin{equation}\label{eq:hecke}
+\int\frac{Y(x/|x|)}{|x|^{d-a}}\,\hat G(x)\,dx=\gamma_l(a)\int\frac{Y(\xi/|\xi|)}{|\xi|^{a}}\,G(\xi)\,d\xi,\qquad\gamma_l(a)=(-i)^l\,\pi^{\frac d2-a}\,\frac{\Gamma(\frac{l+a}2)}{\Gamma(\frac{l+d-a}2)};
+\end{equation}
+see \cite[Chapter~III, Section~3]{Ste70}. (Multiply Hecke's identity for the functions $|x|^lY(x/|x|)e^{-\pi u|x|^2}$ by $u^{(l+d-a)/2-1}$ and integrate over $u>0$.) Put $a_1=d+1-s$ and $a_2=s+\zeta$. The numbers $a_1$, $\re a_2$ and $\re(a_1+a_2)$ lie in $(0,d)$. By homogeneity and by the Funk--Hecke formula the left side of \eqref{eq:riesz} is equal to $\kappa|y|^{1+\zeta}Y(y/|y|)=\kappa|y|^{a_1+a_2-d}Y(y/|y|)$ with a constant $\kappa$. Let $G\in C_c^\infty(\R^d\setminus\{0\})$ and $G_1(\xi)=\gamma_0(a_1)|\xi|^{-a_1}G(\xi)$. Then $|\cdot|^{a_1-d}*\hat G=\hat G_1$ by \eqref{eq:hecke} with $l=0$, applied to translates of $\hat G$. Using \eqref{eq:hecke} twice more, we get
+\begin{align*}
+\kappa\,\gamma_l(a_1+a_2)\int\frac{Y(\xi/|\xi|)G(\xi)}{|\xi|^{a_1+a_2}}\,d\xi&=\int\bigl(|\cdot|^{a_1-d}*f_\zeta\bigr)\hat G\,dy=\int f_\zeta\,\hat G_1\,dz\\
+&=\gamma_l(a_2)\gamma_0(a_1)\int\frac{Y(\xi/|\xi|)G(\xi)}{|\xi|^{a_1+a_2}}\,d\xi .
+\end{align*}
+Hence $\kappa=\gamma_0(a_1)\gamma_l(a_2)/\gamma_l(a_1+a_2)=c_0K_l(\zeta)$.
+
+\emph{Step 2: the multiplier without subtraction.} The distributional gradient of $|u|^{1-s}$ is the locally integrable function $(1-s)K(u)$. So for $y\ne0$ we may apply $1-y\cdot\nabla_y$ to \eqref{eq:riesz} under the integral. The function $|y|^{1+\zeta}Y(y/|y|)$ is multiplied by $-\zeta$. The kernel $|y|^{-s-1}(1-y\cdot\nabla_y)|y-z|^{1-s}$ is equal to $J(y,z)+|y|^{-s-1}|z|^{1-s}$, and in the coordinates of \eqref{eq:j} it is $e^{-s(t+t')}\bigl[j(t-t',\omega\cdot\eta)+e^{-(t-t')}\bigr]$. Let $n_l(t)=j_l(t)$ for $l\ge1$ and $n_0(t)=j_0(t)+\sigma(S)e^{-t}$. We obtain
+\begin{equation}\label{eq:nl}
+\int_\R n_l(t)\,e^{-\zeta t}\,dt=-c_0\,\zeta K_l(\zeta)\qquad(-s<\re\zeta<-1).
+\end{equation}
+Here $n_l(t)=O(e^{-st})$ as $t\to\infty$, because $|(1-y\cdot\nabla_y)|y-z|^{1-s}|\le C|y|^{1-s}$ for $|z|\le|y|/e$, and $n_l(t)=O(e^{-t})$ as $t\to-\infty$.
+
+\emph{Step 3: continuation.} Let $l\ge1$. Then $n_l=j_l$ is $O(e^{-st})$ at $\infty$ and $O(e^t)$ at $-\infty$, so the left side of \eqref{eq:nl} is analytic for $-s<\re\zeta<1$. So is the right side: the only pole of $K_l$ in this strip is $\zeta=0$ for $l=1$, and it is simple. By uniqueness of the continuation \eqref{eq:nl} holds for $-s<\re\zeta<1$, which contains the assertion. Let $l=0$. For $-s<\re\zeta<-1$ the left side of \eqref{eq:nl} is
+\[
+\int_{-\infty}^0j_0(t)e^{-\zeta t}\,dt-\frac{\sigma(S)}{1+\zeta}+\int_0^\infty n_0(t)e^{-\zeta t}\,dt .
+\]
+The first integral is analytic for $\re\zeta<1$ and the second one for $\re\zeta>-s$. So the sum is the meromorphic continuation of the left side to $-s<\re\zeta<1$, and it equals $-c_0\zeta K_0(\zeta)$ there. If $-1<\re\zeta<1$, then $\sigma(S)/(1+\zeta)=\int_0^\infty\sigma(S)e^{-t}e^{-\zeta t}\,dt$, and the sum is $m_0(\zeta)$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:mellin}}{(1.7)}}
+We may assume $x=0$. Let $H(t,\omega)=e^{(d-s)t}\rho(e^t\omega)$. As $s<d$ and $\rho$ is bounded with compact support, $H\in L^1\cap L^2(\R\times S)$. In polar coordinates $dy=e^{dt}\,dt\,d\sigma(\omega)$, so by \eqref{eq:J} and \eqref{eq:j}
+\[
+\cQ_0(\mu)=\iint\!\!\iint\bigl[j(t-t',\omega\cdot\eta)+j(t'-t,\omega\cdot\eta)\bigr]H(t,\omega)H(t',\eta)\,dt\,d\sigma(\omega)\,dt'\,d\sigma(\eta).
+\]
+By \eqref{eq:jint} and Schur's test this is a bounded bilinear form on $L^2(\R\times S)$. We expand $H=\sum h_{lm}(t)Y_{lm}(\omega)$ and use the definition of $j_l$ and Plancherel's theorem on $\R$. With $\hat h(\tau)=\int h(t)e^{-i\tau t}\,dt$ we get
+\begin{equation}\label{eq:planch}
+\cQ_0(\mu)=\sum_{l,m}\frac1{2\pi}\int_\R\bigl[m_l(i\tau)+m_l(-i\tau)\bigr]\,|\hat h_{lm}(\tau)|^2\,d\tau .
+\end{equation}
+Since $j_l$ is real, $m_l(i\tau)+m_l(-i\tau)=2\re m_l(i\tau)=2c_0\,\tau\im k_l(\tau)=2\pi b_l(\tau)$ by Lemma~\ref{lem:mult}, and
+\[
+\hat h_{lm}(\tau)=\int_\R\int_Se^{(d-s-i\tau)t}\rho(e^t\omega)Y_{lm}(\omega)\,d\sigma(\omega)\,dt=\int|y|^{-s-i\tau}\,Y_{lm}(y/|y|)\,d\mu(y).
+\]
+This is \eqref{eq:mellin}. The functions $m_l(i\tau)$ are continuous and bounded by the constant in \eqref{eq:jint} with $\kappa=0$, uniformly in $l$, and $\sum\|h_{lm}\|_2^2=\|H\|_2^2$; so the series converges absolutely. This completes the proof of Theorem~\ref{thm:identity}. For later use we note that by Lemma~\ref{lem:mult}, for $l\ne1$ and $l=1$ respectively,
+\begin{equation}\label{eq:b0}
+b_l(0)=0\quad(l\ne1),\qquad b_1(0)=\frac{2c_0}\pi\cdot\frac{\Gamma(\frac{1+s}2)}{\Gamma(\frac{d+1-s}2)\,\Gamma(\frac{d+2}2)}>0 .
+\end{equation}
+
+\section{The sign of the multipliers}\label{s:sign}
+
+\subsection{The argument of \texorpdfstring{$k_l$}{k\_l}}
+Fix $\tau>0$ and put $\eta=\tau/2$. Let $\log\Gamma$ be the branch on $\mathbb C\setminus(-\infty,0]$ that is real on $(0,\infty)$. For $a\in\R$ let
+\[
+A(a)=\im\log\Gamma(a+i\eta),\qquad T(a)=\arg(a+i\eta)\in(0,\pi).
+\]
+From $\Gamma(z+1)=z\Gamma(z)$ and $\psi(z)=-\gamma+\sum_{n\ge0}\bigl(\frac1{n+1}-\frac1{n+z}\bigr)$, where $\gamma$ is Euler's constant, we get for all $a\in\R$
+\begin{equation}\label{eq:A}
+A(a+1)=A(a)+T(a),\qquad A'(a)=\im\psi(a+i\eta)=\sum_{n\ge0}\frac\eta{(a+n)^2+\eta^2}>0 .
+\end{equation}
+As $\Gamma(\bar z)=\overline{\Gamma(z)}$, the number
+\begin{equation}\label{eq:Theta}
+\Theta_l=A\bigl(\tfrac{l+s}2\bigr)+A\bigl(\tfrac{l+d-s}2\bigr)-A\bigl(\tfrac{l-1}2\bigr)-A\bigl(\tfrac{l+d+1}2\bigr)
+\end{equation}
+is an argument of $k_l(\tau)$. So $b_l(\tau)>0$ if $0<\Theta_l<\pi$.
+
+\begin{lemma}\label{lem:pos}
+$\Theta_l>0$ for all $l\ge0$ and $\tau>0$.
+\end{lemma}
+
+\begin{proof}
+Let $a=\frac{l-1}2\ge-\frac12$, $M=\frac{s+1}2>1$ and $M'=\frac{d-s+1}2>0$. Then
+\[
+\Theta_l=\bigl[A(a+M')-A(a)\bigr]-\bigl[A(a+M+M')-A(a+M)\bigr]=\int_a^{a+M'}\bigl[A'(u)-A'(u+M)\bigr]du .
+\]
+Let $u>a$, $n\ge0$ and $v=u+n$. Then $v>-\frac12$, so $-v<v+M$, and $|v|<v+M$. Hence each term of the series \eqref{eq:A} for $A'(u)$ is larger than the corresponding term for $A'(u+M)$.
+\end{proof}
+
+By \eqref{eq:A}, $A(a)=A(a+2)-T(a)-T(a+1)$. We insert this for $a=\frac{l-1}2$ into \eqref{eq:Theta} and get
+\begin{equation}\label{eq:piTheta}
+\pi-\Theta_l=\Bigl[\pi-T\bigl(\tfrac{l-1}2\bigr)-T\bigl(\tfrac{l+1}2\bigr)\Bigr]+E_l,\qquad
+E_l=A\bigl(\tfrac{l+3}2\bigr)+A\bigl(\tfrac{l+d+1}2\bigr)-A\bigl(\tfrac{l+s}2\bigr)-A\bigl(\tfrac{l+d-s}2\bigr).
+\end{equation}
+The bracket is $0$ for $l=0$, because $-\frac12+i\eta$ and $\frac12+i\eta$ are symmetric with respect to the imaginary axis. For $l\ge1$ it is positive, because then $T(\frac{l-1}2)\le\frac\pi2$ and $T(\frac{l+1}2)<\frac\pi2$.
+
+\begin{lemma}\label{lem:ratio}
+For every $c\ge0$ the function $\varrho(a)=A'(a+c)/\psi'(a)$ is strictly increasing on $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Since $\psi'(a)=\sum_{n\ge0}(a+n)^{-2}$, we have $\varrho(a)=\eta\sum_nw_n(a)g(a+n)/\sum_nw_n(a)$ with $w_n(a)=(a+n)^{-2}$ and $g(v)=v^2/((v+c)^2+\eta^2)$. As $1/g(v)=(1+\frac cv)^2+\frac{\eta^2}{v^2}$, the function $g$ is strictly increasing on $(0,\infty)$. Let $0<a<a'$. Then $w_n(a')=w_n(a)\lambda_n$, where $\lambda_n=\bigl(\frac{a+n}{a'+n}\bigr)^2$ increases with $n$. With $w_n=w_n(a)$ and $g_n=g(a+n)$ Chebyshev's inequality for the increasing sequences $\lambda_n$ and $g_n$ gives
+\[
+\frac{\varrho(a')}\eta>\frac{\sum w_n\lambda_ng_n}{\sum w_n\lambda_n}\ge\frac{\sum w_ng_n}{\sum w_n}=\frac{\varrho(a)}\eta .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:El}
+If \eqref{eq:G} holds, then $E_l>0$ for all $l\ge0$ and $\tau>0$. Hence $0<\Theta_l<\pi$ and $b_l(\tau)>0$ for all $l\ge0$ and $\tau\ne0$.
+\end{proposition}
+
+\begin{proof}
+Let $s_0=\min(s,d-s)$ and $c=\frac l2$. Then
+\[
+E_l=\bigl[A\bigl(\tfrac{d+1}2+c\bigr)-A\bigl(\tfrac{d-s_0}2+c\bigr)\bigr]-\bigl[A\bigl(\tfrac{s_0}2+c\bigr)-A\bigl(\tfrac32+c\bigr)\bigr].
+\]
+If $s_0\le3$, then $E_l>0$, since $A$ is strictly increasing. Let $s_0>3$. Then $\frac32<\frac{s_0}2\le\frac{d-s_0}2<\frac{d+1}2$, and \eqref{eq:G} says that $\int_{3/2}^{s_0/2}\psi'\le\int_{(d-s_0)/2}^{(d+1)/2}\psi'$. By Lemma~\ref{lem:ratio}
+\begin{align*}
+\int_{3/2}^{s_0/2}A'(a+c)\,da&\le\varrho\bigl(\tfrac{s_0}2\bigr)\int_{3/2}^{s_0/2}\psi'(a)\,da\le\varrho\bigl(\tfrac{d-s_0}2\bigr)\int_{(d-s_0)/2}^{(d+1)/2}\psi'(a)\,da\\
+&<\int_{(d-s_0)/2}^{(d+1)/2}A'(a+c)\,da .
+\end{align*}
+This is $E_l>0$. By \eqref{eq:piTheta} and Lemma~\ref{lem:pos} we have $0<\Theta_l<\pi$ for $\tau>0$, so $b_l(\tau)>0$; and $b_l$ is even.
+\end{proof}
+
+\begin{proposition}\label{prop:neg}
+If \eqref{eq:G} does not hold, then $b_0(\tau)<0$ for all sufficiently small $\tau>0$, and there is a non-negative function $\rho\in C_c^\infty(\R^d\setminus\{0\})$ such that $\cQ_0(\mu)<0$ for $d\mu=\rho\,dx$.
+\end{proposition}
+
+\begin{proof}
+For $a>0$ we have $\eta^{-1}\im\log\Gamma(a+i\eta)\to\psi(a)$ as $\eta\to0$. So $E_0/\eta$ tends to $\psi(\frac32)+\psi(\frac{d+1}2)-\psi(\frac s2)-\psi(\frac{d-s}2)<0$. By \eqref{eq:piTheta}, $\Theta_0=\pi-E_0\in(\pi,2\pi)$ for small $\tau>0$, and $b_0(\tau)<0$. Fix such a $\tau$ and call it $\tau_0$. Let $0\le\chi\in C_c^\infty(\R)$, $\chi\ne0$, and
+\[
+\rho(u)=|u|^{s-d}\bigl(1+\cos(\tau_0\log|u|)\bigr)\,\chi(\eps\log|u|).
+\]
+In the notation of the proof of \eqref{eq:mellin} only $h_{00}(t)=\sigma(S)^{1/2}(1+\cos\tau_0t)\chi(\eps t)$ is different from $0$. Its Fourier transform is $\sigma(S)^{1/2}\eps^{-1}\bigl[\hat\chi(\frac\tau\eps)+\frac12\hat\chi(\frac{\tau-\tau_0}\eps)+\frac12\hat\chi(\frac{\tau+\tau_0}\eps)\bigr]$. Since $b_0$ is bounded, continuous and even, $b_0(0)=0$, and $\hat\chi$ is rapidly decreasing,
+\[
+\lim_{\eps\to0}\eps\,\cQ_0(\mu)=\sigma(S)\,\|\hat\chi\|_{L^2}^2\bigl[b_0(0)+\tfrac14b_0(\tau_0)+\tfrac14b_0(-\tau_0)\bigr]=\tfrac12\,\sigma(S)\,\|\hat\chi\|_{L^2}^2\,b_0(\tau_0)<0 .\qedhere
+\]
+\end{proof}
+
+Theorem~\ref{thm:sign} follows: (iii) implies (i) and the last statement by Proposition~\ref{prop:El} and \eqref{eq:b0}; (i) implies (ii) by \eqref{eq:mellin}; (ii) implies (iii) by Proposition~\ref{prop:neg}.
+
+\subsection{Which pairs are good}
+\begin{proof}[Proof of Corollary~\ref{cor:pairs}]
+On $(0,\infty)$ the function $\psi$ is strictly increasing and strictly concave, and $\psi'$ is strictly decreasing to $0$. For real $d>1$ and $0<s<d$ let
+\[
+D_d(s)=\psi\bigl(\tfrac s2\bigr)+\psi\bigl(\tfrac{d-s}2\bigr)-\psi\bigl(\tfrac32\bigr)-\psi\bigl(\tfrac{d+1}2\bigr).
+\]
+So $(s,d)$ is good if and only if $D_d(s)\le0$. The function $D_d$ is symmetric about $\frac d2$ and strictly concave, so it is strictly increasing on $(0,\frac d2]$.
+
+(a) If $s_0=\min(s,d-s)\le3$, then $\psi(\frac{s_0}2)\le\psi(\frac32)$ and $\psi(\frac{d-s_0}2)<\psi(\frac{d+1}2)$.
+
+(b) It suffices to show that $D_d(\frac d2)<0$ for $d\le11$. The derivative of $D_d(\frac d2)$ with respect to $d$ is $\frac12\bigl[\psi'(\frac d4)-\psi'(\frac{d+1}2)\bigr]>0$, so we may take $d=11$. We have $\psi(\frac32)=2-\gamma-2\log2$, $\psi(6)=\frac{137}{60}-\gamma$, $\psi(\frac34)=-\gamma+\frac\pi2-3\log2$ and $\psi(\frac{11}4)=\psi(\frac34)+\frac43+\frac47$. Hence
+\[
+-D_{11}\bigl(\tfrac{11}2\bigr)=\psi\bigl(\tfrac32\bigr)+\psi(6)-2\psi\bigl(\tfrac{11}4\bigr)=4\log2-\pi+\tfrac{199}{420}>2.772-3.142+0.473>0 .
+\]
+
+(c) For $d=12$ we have $D_{12}(6)=2\psi(3)-\psi(\frac32)-\psi(\frac{13}2)=1+4\log2-\frac{13016}{3465}>1+2.772-3.757>0$. As $D_d(\frac d2)$ increases with $d$, it is positive for all $d\ge12$. By (a), $D_d(3)<0$. So $D_d$ has exactly one zero $s_d$ in $(3,\frac d2)$, and $D_d(s)\le0$ if and only if $\min(s,d-s)\le s_d$. For fixed $s$ the function $d\mapsto D_d(s)$ is strictly increasing, since $\psi'$ is decreasing. So $D_{d+1}(s_d)>0$ and $s_{d+1}<s_d$. For fixed $s>3$, $D_d(s)\to\psi(\frac s2)-\psi(\frac32)>0$ as $d\to\infty$; so $s_d\to3$.
+
+(d) By (a) and by symmetry we may assume $4\le n\le\frac d2$. For $n=4$ the inequality $D_d(4)\le0$ reads $2\log2-1\le\psi(\frac{d+1}2)-\psi(\frac{d-4}2)$. The right side decreases with $d$; it is $0.404\ldots$ for $d=15$ and $0.373\ldots$ for $d=16$, and the left side is $0.386\ldots$. For $n=5$ it reads $\frac23\le\psi(\frac{d+1}2)-\psi(\frac{d-5}2)$. The right side is $\frac27+\frac29+\frac2{11}=0.689\ldots$ for $d=12$ and $\frac14+\frac15+\frac16=0.616\ldots$ for $d=13$. Finally $D_{12}(6)>0$ shows that $s_{12}<6$, so $s_d<6$ for all $d\ge12$, and no $n\ge6$ with $n\le\frac d2$ is good.
+\end{proof}
+
+\subsection{The size of the multipliers}
+\begin{lemma}\label{lem:size}
+Let $(s,d)$ be good. For every $l\ge0$ there is $c_l>0$ such that $b_l(\tau)\ge c_l|\tau|^{-(d+1-s)}$ for $|\tau|\ge1$. For $|\tau|\le1$ we have $b_1(\tau)\ge c_1$, $b_l(\tau)\ge c_l\tau^2$ if $l\ge2$, and $b_0(\tau)\ge c_0'\tau^4$ with $c_0'>0$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:El} the functions $b_l$ are continuous and positive on $\R\setminus\{0\}$, and they are even. So it suffices to consider $\tau\to\infty$ and $\tau\to0$. Let $a,M,M'$ be as in the proof of Lemma~\ref{lem:pos}.
+
+\emph{Large $\tau$.} Stirling's formula gives, for fixed $a$ and $z=i\eta$, $\eta\to\infty$,
+\[
+\log\Gamma(a+z)=\bigl(a+z-\tfrac12\bigr)\log z-z+\tfrac12\log(2\pi)+\frac{a^2-a+\frac16}{2z}+O(|z|^{-2}).
+\]
+The real parts give $|k_l(\tau)|\,\eta^{d+1-s}\to1$. In the combination \eqref{eq:Theta} of the imaginary parts all terms that are constant or linear in $a$ cancel, and
+\[
+\Theta_l=\frac1{2\eta}\bigl[(a+M+M')^2+a^2-(a+M)^2-(a+M')^2\bigr]+O(\eta^{-2})=\frac{MM'}\eta+O(\eta^{-2}).
+\]
+So $b_l(\tau)\,\tau^{d+1-s}$ has a positive limit.
+
+\emph{Small $\tau$.} For $l=1$ see \eqref{eq:b0}. Let $l\ge2$. Then $k_l(0)>0$ and $\Theta_l/\eta\to\psi(a+M)+\psi(a+M')-\psi(a)-\psi(a+M+M')=\int_a^{a+M'}[\psi'(u)-\psi'(u+M)]\,du>0$. So $b_l(\tau)/\tau^2$ has a positive limit. Let $l=0$. Then $k_0(0)\ne0$ and $\im k_0(\tau)=|k_0(\tau)|\sin E_0$ by \eqref{eq:piTheta}. If the inequality \eqref{eq:G} is strict, then $E_0/\eta$ has a positive limit, and so has $b_0(\tau)/\tau^2$. Suppose that equality holds in \eqref{eq:G}. By the proof of Corollary~\ref{cor:pairs}(a) then $s_0=\min(s,d-s)>3$. Since $A'(a)=\eta\psi'(a)-\frac{\eta^3}6\psi'''(a)+O(\eta^5)$ for $a>0$,
+\[
+\lim_{\eta\to0}\frac{E_0}{\eta^3}=\frac16\Bigl[\int_{3/2}^{s_0/2}\psi'''(a)\,da-\int_{(d-s_0)/2}^{(d+1)/2}\psi'''(a)\,da\Bigr].
+\]
+The proof of Lemma~\ref{lem:ratio}, applied to the strictly decreasing function $g(v)=v^{-2}$, shows that $\psi'''/\psi'$ is strictly decreasing on $(0,\infty)$; recall that $\psi'''(a)=6\sum_n(a+n)^{-4}$. As $\int_{3/2}^{s_0/2}\psi'=\int_{(d-s_0)/2}^{(d+1)/2}\psi'$ and the first interval lies to the left of the second one, the limit is positive. So $b_0(\tau)/\tau^4$ has a positive limit.
+\end{proof}
+
+\section{Measures with growth}\label{s:growth}
+
+\subsection{Truncations}
+Let $\nu$ be a measure with growth $\Lambda$. Then $\nu$ has no atoms, closed balls of radius $r$ have measure at most $\Lambda r^s$, and for every $\kappa>0$ a decomposition into dyadic annuli gives
+\begin{equation}\label{eq:growth}
+\int_{|x-y|>r}|x-y|^{-s-\kappa}\,d\nu(y)\le C(\kappa)\Lambda r^{-\kappa},\qquad
+\int_{|x-y|\le r}|x-y|^{-s+\kappa}\,d\nu(y)\le C(\kappa)\Lambda r^\kappa .
+\end{equation}
+From Lemma~\ref{lem:bounds} and \eqref{eq:growth} with $\kappa=1$, on the three regions $q<p/e$, $p/e\le q\le ep$ and $q>ep$, we get
+\begin{equation}\label{eq:Bint}
+\int|B_x(y,z)|\,d\nu(z)\le C\Lambda|x-y|^{-s}\qquad(x\ne y).
+\end{equation}
+So for finite $\nu$ and $\delta>0$ the integral $\cQ_{x,\delta}(\nu)$ in \eqref{eq:Qdelta} converges absolutely.
+
+\begin{proposition}\label{prop:trunc}
+Let $1<s<d$, let $\nu$ be a finite measure with growth $\Lambda$, and let $\delta>0$. With the set of triples $E_\delta=\{p>\delta,\ q>\delta,\ r\le\delta\}$ we have
+\begin{equation}\label{eq:trunc}
+\int\cQ_{x,\delta}(\nu)\,d\nu(x)-2(s-1)\int|R^s_\delta\nu|^2\,d\nu=\iiint_{E_\delta}\bigl[B_x(y,z)-2(s-1)K(x-y)\cdot K(x-z)\bigr]d\nu(x)d\nu(y)d\nu(z),
+\end{equation}
+and the absolute value of the right side is at most $C\Lambda^2\nu(\R^d)$.
+\end{proposition}
+
+\begin{proof}
+Let $U_\delta=\{p>\delta,\ q>\delta,\ r>\delta\}$. This set is invariant under permutations of $x,y,z$, and on $U_\delta$ every term of $B_x$ is bounded. As in the proof of \eqref{eq:identity} the two fractions in \eqref{eq:B} have the integral $0$ over $U_\delta$ with respect to $\nu\otimes\nu\otimes\nu$, and each of the other two terms has the integral $(s-1)\iiint_{U_\delta}K(x-y)\cdot K(x-z)$. Since $\int|R^s_\delta\nu|^2\,d\nu$ is the integral of $K(x-y)\cdot K(x-z)$ over $\{p>\delta,\ q>\delta\}=U_\delta\cup E_\delta$, the equation \eqref{eq:trunc} follows. On $E_\delta$ we have $|p-q|\le r\le\delta<\min(p,q)$, hence $\frac12\le\frac pq\le2$. By \eqref{eq:near} and \eqref{eq:growth}
+\[
+\iiint_{E_\delta}|B_x(y,z)|\le C\iint_{p>\delta}p^{-s-1}\Bigl(\int_{r\le\delta}r^{1-s}\,d\nu(z)\Bigr)d\nu(y)\,d\nu(x)\le C\,\Lambda\delta\cdot\Lambda\delta^{-1}\,\nu(\R^d),
+\]
+and
+\begin{equation}\label{eq:E2}
+\iiint_{E_\delta}|K(x-y)||K(x-z)|\le2^s\iint_{p>\delta}p^{-2s}\,\nu(\{z:|y-z|\le\delta\})\,d\nu(x)\,d\nu(y)\le C\Lambda\int\delta^{-s}\nu(\{z:|y-z|\le\delta\})\,d\nu(y),
+\end{equation}
+which is at most $C\Lambda^2\nu(\R^d)$.
+\end{proof}
+
+\begin{proposition}\label{prop:finiteW}
+Let $1<s<d$, and let $\nu$ be a finite measure that has growth $\Lambda$ for some $\Lambda<\infty$ and satisfies $\int W^\nu\,d\nu<\infty$. Then
+\[
+\iiint|B_x(y,z)|\,d\nu(x)d\nu(y)d\nu(z)\le C\int W^\nu\,d\nu .
+\]
+For $\nu$-almost every $x$ the integral $\cQ_x(\nu)=\iint B_x\,d\nu\,d\nu$ converges absolutely and is the limit of $\cQ_{x,\delta}(\nu)$ as $\delta\to0$. Moreover
+\begin{equation}\label{eq:exact}
+\lim_{\delta\to0}\int|R^s_\delta\nu|^2\,d\nu=\frac1{2(s-1)}\int\cQ_x(\nu)\,d\nu(x).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $j\in\Z$ let $\theta_j(x)=2^{-js}\nu(B(x,2^{j+2}))$. Then $\sum_j\theta_j(x)^2\le CW^\nu(x)$. Consider first the triples with $e^{-1}\le p/q\le e$. There $r\le4p$. If $2^k\le p<2^{k+1}$ and $2^j\le r<2^{j+1}$, then $j\le k+2$ and $|B_x(y,z)|\le C2^{-k(s+1)}2^{-j(s-1)}$ by \eqref{eq:near}. For fixed $y$ the set of these $(x,z)$ has $\nu\otimes\nu$-measure at most $2^{ks}\theta_k(y)2^{js}\theta_j(y)$. So the integral over $x$ and $z$ is at most $C\sum_{j\le k+2}2^{j-k}\theta_j(y)\theta_k(y)\le C\sum_j\theta_j(y)^2$. For the other triples we fix $x$ and use \eqref{eq:far}: if $2^k\le p<2^{k+1}$ and $2^j\le q<2^{j+1}$, then $|B_x(y,z)|\le C2^{-(j+k)s}2^{-|j-k|}$, and the integral over $y$ and $z$ is at most $C\sum_{j,k}2^{-|j-k|}\theta_j(x)\theta_k(x)\le C\sum_j\theta_j(x)^2$. This proves the first statement; recall that $\nu$ has no atoms. The second one follows by Fubini's theorem and dominated convergence. The indicator function of $E_\delta$ tends to $0$ $\nu\otimes\nu\otimes\nu$-almost everywhere as $\delta\to0$, because $r>0$ almost everywhere. So the integral of $|B_x|$ over $E_\delta$ tends to $0$. As $W^\nu(y)<\infty$ for $\nu$-almost every $y$, $\delta^{-s}\nu(\{z:|y-z|\le\delta\})\to0$ for these $y$, and this quantity is bounded by $\Lambda$. So the right side of \eqref{eq:E2} tends to $0$, too, and \eqref{eq:exact} follows from \eqref{eq:trunc}.
+\end{proof}
+
+For integer $s$ the condition $\int W^\nu\,d\nu<\infty$ excludes the interesting measures. For them the error in Proposition~\ref{prop:trunc} need not tend to $0$; an example is the surface measure of a smooth compact $n$-dimensional surface.
+
+\subsection{Sums of squares}
+\begin{proposition}\label{prop:squares}
+Let $(s,d)$ be good, let $\nu$ be a finite measure with growth $\Lambda<\infty$, $x\in\R^d$ and $\delta>0$. Then
+\begin{equation}\label{eq:squares}
+\cQ_{x,\delta}(\nu)=\sum_{l\ge0}\sum_m\int_\R b_l(\tau)\,\Bigl|\int_{|y-x|>\delta}|y-x|^{-s-i\tau}\,Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu(y)\Bigr|^2d\tau\ \ge0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\nu'$ be the restriction of $\nu$ to $\{y:|y-x|>\delta\}$. Let $\phi_\eps(u)=\eps^{-d}\phi(u/\eps)$ with $0\le\phi\in C_c^\infty(B(0,1))$ radial, $\int\phi=1$. For $0<\eps<\delta/2$ and $R>\delta$ let $\nu_{R,\eps}=(\nu'|_{B(x,R)})*\phi_\eps$. This measure has a bounded density with compact support in $\{y:|y-x|\ge\delta/2\}$. We claim that
+\begin{equation}\label{eq:moll}
+\iint B_x\,d\nu_{R,\eps}\,d\nu_{R',\eps'}\to\iint B_x\,d\nu'\,d\nu'=\cQ_{x,\delta}(\nu)\qquad(R,R'\to\infty,\ \eps,\eps'\to0).
+\end{equation}
+The left side is the integral with respect to $d\nu'(y)\,d\nu'(z)$ of $\one_{B(x,R)}(y)\one_{B(x,R')}(z)$ times the average of $B_x(y+v,z+w)$ with the weight $\phi_\eps(v)\phi_{\eps'}(w)$. For $y\ne z$ this average tends to $B_x(y,z)$, because $B_x$ is continuous at $(y,z)$. The set $\{y=z\}$ is a null set, since $\nu'$ has no atoms. By Lemma~\ref{lem:bounds}, $|B_x(y,z)|\le C(\delta)(1+|y-z|^{1-s})$ if $|y-x|,|z-x|\ge\delta/2$. The average of $|y-z+v-w|^{1-s}$ is at most $C|y-z|^{1-s}$: this is clear if $|y-z|\ge4\max(\eps,\eps')$; otherwise the average is at most $C\max(\eps,\eps')^{1-s}$, because $s-1<d$. As $\iint|y-z|^{1-s}\,d\nu'\,d\nu'<\infty$ by \eqref{eq:growth}, \eqref{eq:moll} follows by dominated convergence.
+
+Let $M_{lm}^{R,\eps}(\tau)$ be the inner integral in \eqref{eq:mellin} for $\nu_{R,\eps}$, and let $M_{lm}(\tau)$ be the one in \eqref{eq:squares}. As $R\to\infty$ and $\eps\to0$, $M^{R,\eps}_{lm}(\tau)\to M_{lm}(\tau)$ for every $\tau$, because $\nu_{R,\eps}\to\nu'$ weakly with convergence of the total masses, and the functions $|y-x|^{-s-i\tau}Y_{lm}$ are bounded and continuous on $\{|y-x|\ge\delta/2\}$. By \eqref{eq:mellin} for the signed densities of $\nu_{R,\eps}-\nu_{R',\eps'}$ and by \eqref{eq:moll},
+\[
+\sum_{l,m}\int b_l\,\bigl|M^{R,\eps}_{lm}-M^{R',\eps'}_{lm}\bigr|^2d\tau=\cQ_x(\nu_{R,\eps}-\nu_{R',\eps'})\to0 .
+\]
+Since $b_l\ge0$, the families $(M^{R,\eps}_{lm})_{l,m}$ converge in the Hilbert space $\bigoplus_{l,m}L^2(b_l\,d\tau)$. The limit is $(M_{lm})_{l,m}$, and the squares of the norms $\cQ_x(\nu_{R,\eps})$ converge to $\cQ_{x,\delta}(\nu)$.
+\end{proof}
+
+\subsection{Square functions}
+Let $\cG$ be the set of all functions $g(u)=\ph(|u|)\,Y(u/|u|)$ on $\R^d\setminus\{0\}$, where $\ph\in C_c^\infty(0,\infty)$, $Y$ is a real spherical harmonic of some degree $l\ge0$, and
+\begin{equation}\label{eq:moments}
+\int_0^\infty\ph(t)\,t^{s-1}\,dt=0\ \text{ if }l\ge2,\qquad \int_0^\infty\ph(t)\,t^{s-1}\,dt=\int_0^\infty\ph(t)\,t^{s-1}\log t\,dt=0\ \text{ if }l=0 .
+\end{equation}
+There is no condition for $l=1$. If $g\in\cG$, then $g(\cdot/r)\in\cG$ for every $r>0$. We also fix a non-increasing function $\ph_0\in C^\infty([0,\infty))$ with $\ph_0=1$ on $[0,1)$ and $\supp\ph_0\subset[0,2)$, and let $g^\sharp(u)=u\,\ph_0(|u|)$. For a scalar or vector-valued $g$ let
+\[
+V^g_r\nu(x)=r^{-s}\int g\Bigl(\frac{y-x}r\Bigr)d\nu(y)\qquad(x\in\R^d,\ r>0).
+\]
+
+\begin{proposition}\label{prop:sf}
+Let $(s,d)$ be good, and let $g\in\cG$ or $g=g^\sharp$. There is a constant $C(g)$, which depends only on $d$, $s$ and $g$, such that for every finite measure $\nu$ with growth $\Lambda$
+\begin{equation}\label{eq:sf}
+\int\!\!\int_0^\infty|V^g_r\nu(x)|^2\,\frac{dr}r\,d\nu(x)\le C(g)\Bigl(\liminf_{\delta\to0}\int|R^s_\delta\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).
+\end{equation}
+If moreover $g\in\cG$ and $\int W^\nu\,d\nu<\infty$, then
+\begin{equation}\label{eq:sfW}
+\int\!\!\int_0^\infty|V^g_r\nu(x)|^2\,\frac{dr}r\,d\nu(x)\le C(g)\lim_{\delta\to0}\int|R^s_\delta\nu|^2\,d\nu .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The components of $g^\sharp$ have the form $\ph(|u|)Y(u/|u|)$ with $\ph(t)=t\ph_0(t)$ and a spherical harmonic $Y$ of degree $1$. In all cases let
+\[
+\wt\ph(\tau)=\int_0^\infty\ph(t)\,t^{s+i\tau}\,\frac{dt}t .
+\]
+Integration by parts shows that $\wt\ph$ decays faster than every power of $|\tau|$; for $\ph=t\ph_0$ no boundary terms appear, as $s+1>0$. By \eqref{eq:moments}, $\wt\ph(\tau)=O(\tau)$ for $l\ge2$ and $\wt\ph(\tau)=O(\tau^2)$ for $l=0$, as $\tau\to0$. So Lemma~\ref{lem:size} gives
+\begin{equation}\label{eq:dom}
+|\wt\ph(\tau)|^2\le C(g)\,b_l(\tau)\qquad(\tau\in\R).
+\end{equation}
+Fix $x\in\R^d$ and $\delta>0$, let $\nu'$ be the restriction of $\nu$ to $\{|y-x|>\delta\}$, and let $\nu_Y$ be the finite signed measure on $\R$ that is the image of $|y-x|^{-s}Y(\frac{y-x}{|y-x|})\,d\nu'(y)$ under the map $y\mapsto\log|y-x|$. With $\kappa(v)=e^{-sv}\ph(e^{-v})$ we have
+\[
+V^g_{e^v}\nu'(x)=e^{-sv}\int\ph\bigl(e^{-v}|y-x|\bigr)\,Y\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu'(y)=\int_\R\kappa(v-t)\,d\nu_Y(t).
+\]
+The Fourier transform of $\kappa\in L^2(\R)$ is $\int\kappa(v)e^{-i\tau v}\,dv=\wt\ph(\tau)$. So by Plancherel's theorem, \eqref{eq:dom} and Proposition~\ref{prop:squares}
+\begin{equation}\label{eq:point}
+\int_0^\infty|V^g_r\nu'(x)|^2\,\frac{dr}r=\frac1{2\pi}\int_\R|\wt\ph(\tau)|^2\,\Bigl|\int|y-x|^{-s-i\tau}\,Y\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu'(y)\Bigr|^2d\tau\le C(g)\,\cQ_{x,\delta}(\nu).
+\end{equation}
+If $g\in\cG$ and $\ph$ is supported in $[a_0,a_1]$, $a_0>0$, then $V^g_r\nu'(x)=V^g_r\nu(x)$ for $r>\delta/a_0$. For $g=g^\sharp$ and $r\ge\delta$ we have
+\[
+|V^g_r\nu'(x)-V^g_r\nu(x)|\le r^{-s}\,\frac\delta r\,\nu(\{|y-x|\le\delta\})\le\Lambda\Bigl(\frac\delta r\Bigr)^{s+1},
+\]
+and the integral of the square over $r\ge\delta$ with respect to $\frac{dr}r$ is at most $\Lambda^2$. So in both cases, with a constant $a_2=a_2(g)$ and by Proposition~\ref{prop:trunc},
+\[
+\int\!\!\int_{a_2\delta}^\infty|V^g_r\nu(x)|^2\,\frac{dr}r\,d\nu(x)\le C(g)\Bigl(\int\cQ_{x,\delta}(\nu)\,d\nu(x)+\Lambda^2\nu(\R^d)\Bigr)\le C(g)\Bigl(\int|R^s_\delta\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).
+\]
+Letting $\delta\to0$ along a suitable sequence we get \eqref{eq:sf}. If $g\in\cG$ and $\int W^\nu\,d\nu<\infty$, we let $\delta\to0$ in \eqref{eq:point} for fixed $x$. By Proposition~\ref{prop:finiteW}, $\int_0^\infty|V^g_r\nu(x)|^2\frac{dr}r\le C(g)\cQ_x(\nu)$ for $\nu$-almost every $x$, and \eqref{eq:sfW} follows from \eqref{eq:exact}.
+\end{proof}
+
+\section{Non-integer \texorpdfstring{$s$}{s}: comparison with the Wolff energy}\label{s:wolff}
+
+\subsection{Rigidity}
+\begin{lemma}\label{lem:rigid}
+Let $1<s<d$, and let $\nu\ne0$ be a measure such that
+\begin{equation}\label{eq:sym}
+\int g(z-y)\,d\nu(z)=0\qquad\text{for all }y\in\supp\nu\text{ and }g\in\cG .
+\end{equation}
+Then either $\nu$ is a point mass, or $s$ is an integer and $\nu=c\,\cH^s|_L$ with an affine $s$-plane $L$ and a constant $c>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We show that for all $y\in\supp\nu$, $\lambda>0$ and all Borel sets $F\subset\R^d\setminus\{0\}$
+\begin{equation}\label{eq:homog}
+\nu(y+\lambda F)=\lambda^s\,\nu(y+F).
+\end{equation}
+For $\ph\in C_c^\infty(0,\infty)$ let $T_{lm}(\ph)=\int\ph(|z-y|)Y_{lm}(\frac{z-y}{|z-y|})\,d\nu(z)$. By \eqref{eq:sym}, $T_{1m}=0$. For $l\ge2$ the functional $T_{lm}$ vanishes on the kernel of $\ph\mapsto\int\ph\,t^{s-1}dt$, so it is a multiple of this functional. For $l=0$ it vanishes on the common kernel of two functionals, and so $T_{00}(\ph)=\int\ph(t)(c+c'\log t)t^{s-1}\,dt$ with real $c,c'$. As $T_{00}$ is a positive functional times a constant, $c+c'\log t$ does not change sign on $(0,\infty)$; hence $c'=0$. So in all cases $T_{lm}(\ph(\cdot/\lambda))=\lambda^sT_{lm}(\ph)$. For $0<a_0<a_1$ the linear span of the functions $\ph(|u|)Y_{lm}(u/|u|)$ with $\ph\in C_c^\infty(a_0,a_1)$ is an algebra, because products of spherical harmonics are finite sums of spherical harmonics on $S$. By the Stone--Weierstrass theorem it is dense in the space of continuous functions on $\{a_0<|u|<a_1\}$ that vanish at the boundary. So $\int f(\frac{z-y}\lambda)\,d\nu(z)=\lambda^s\int f(z-y)\,d\nu(z)$ for all $f\in C_c(\R^d\setminus\{0\})$, and \eqref{eq:homog} follows.
+
+\emph{Step 2.} Suppose that $\supp\nu$ has more than one point. Then $\nu$ has no atoms: if $\nu(\{y_1\})>0$, choose $y\in\supp\nu$, $y\ne y_1$; by \eqref{eq:homog} all points $y+\lambda(y_1-y)$, $1\le\lambda\le2$, are atoms of mass at least $\nu(\{y_1\})$, and $\nu$ is not finite on a bounded set. So \eqref{eq:homog} holds for all Borel sets $F\subset\R^d$.
+
+\emph{Step 3.} Let $y,y'\in\supp\nu$ and $\lambda>0$. By \eqref{eq:homog} the dilation $z\mapsto y+\lambda(z-y)$ multiplies $\nu$ by $\lambda^s$, and the dilation $z\mapsto y'+\lambda^{-1}(z-y')$ multiplies it by $\lambda^{-s}$. Their composition is the translation $z\mapsto z+(1-\lambda^{-1})(y'-y)$, so $\nu$ is invariant under it. As $1-\lambda^{-1}$ takes all values in $(-\infty,1)$ and the translations that preserve $\nu$ form a group, $\nu$ is invariant under all translations by multiples of $y'-y$. Let $V\ne\{0\}$ be the linear span of all differences $y'-y$. Then $\nu$ is invariant under translations by vectors in $V$ and is carried by $y+V$. So $\nu=c\,\cH^k|_{y+V}$ with $k=\dim V\ge1$ and $c>0$. By \eqref{eq:homog} $\lambda^k=\lambda^s$, hence $s=k$.
+\end{proof}
+
+\subsection{Compactness}
+For every $l$ the functions $\ph\in C_c^\infty(0,\infty)$ that satisfy \eqref{eq:moments} and have support in $[\frac1j,j]$ form a separable metric space with the sup norm. So there is a sequence $g_1,g_2,\dots$ in $\cG$ such that for every $l$, $m$ and every $\ph$ with \eqref{eq:moments} the function $\ph(|u|)Y_{lm}(u/|u|)$ is a uniform limit of functions $g_{j_i}$ with supports in a fixed compact subset of $\R^d\setminus\{0\}$. We fix such a sequence; it depends only on $d$ and $s$.
+
+\begin{lemma}\label{lem:compact}
+Let $s\notin\Z$ and $A\ge1$. There are $N\in\N$ and $\eps_0>0$, which depend only on $d$, $s$ and $A$, with the following property. Let $\nu$ be a measure such that
+\begin{enumerate}
+\item[(i)] $\nu(B(0,1))=1$;
+\item[(ii)] $\nu(B(0,R))\le AR^{s+\frac12}$ for $R\ge1$;
+\item[(iii)] there is a Borel set $G\subset B(0,1)$ with $\nu(G)\ge\frac12$ and $\nu(B(y,t))\le At^{s-\frac12}$ for all $y\in G$ and $\frac1N\le t\le1$.
+\end{enumerate}
+Then
+\[
+\sum_{j=1}^N\int_{B(0,N)}\int_{1/N}^N|V^{g_j}_t\nu(y)|^2\,\frac{dt}t\,d\nu(y)\ge\eps_0 .
+\]
+\end{lemma}
+
+\begin{proof}
+If not, then for every $k\in\N$ there is a measure $\nu_k$ that satisfies (i)--(iii) with $N=k$ and for which the sum with $N=k$ is less than $\frac1k$. By (ii) a subsequence converges vaguely to a measure $\nu$. By (i), $\nu(\overline{B(0,1)})\ge1$. For fixed $j$, $V^{g_j}_t\nu_k(y)\to V^{g_j}_t\nu(y)$ uniformly for $(y,t)$ in compact subsets of $\R^d\times(0,\infty)$, because the functions $g_j(\frac{\cdot-y}t)$ form a compact set in the space of continuous functions with support in a fixed ball. Hence for $0\le\chi\in C_c(\R^d)$ and $R>1$
+\[
+\int\chi(y)\int_{1/R}^R|V^{g_j}_t\nu(y)|^2\,\frac{dt}t\,d\nu(y)=\lim_{k\to\infty}\int\chi(y)\int_{1/R}^R|V^{g_j}_t\nu_k(y)|^2\,\frac{dt}t\,d\nu_k(y)=0 .
+\]
+By continuity $V^{g_j}_t\nu(y)=0$ for all $j$, $t>0$ and $y\in\supp\nu$. With $t=1$ and the choice of the sequence $(g_j)$ we get \eqref{eq:sym}. As $s\notin\Z$, Lemma~\ref{lem:rigid} shows that $\nu$ is a point mass, $\nu=c\,\delta_{y_0}$, with $|y_0|\le1$ and $c\ge1$. Let $0<\varrho<\frac14$. The compact set $\overline{B(0,1)}\setminus B(y_0,\varrho)$ is a null set of $\nu$, so $\nu_k(B(0,1)\setminus B(y_0,\varrho))<\frac12$ for large $k$. Hence the set $G=G_k$ in (iii) contains a point $y_k\in B(y_0,\varrho)$, and for $k\ge\frac1{2\varrho}$
+\[
+\nu_k(B(y_0,\varrho))\le\nu_k(B(y_k,2\varrho))\le A(2\varrho)^{s-\frac12} .
+\]
+So $c=\nu(B(y_0,\varrho))\le A(2\varrho)^{s-\frac12}$ for every $\varrho\in(0,\frac14)$, which is impossible.
+\end{proof}
+
+\subsection{Absorption}
+For a finite measure $\nu$ let $\theta(x,r)=\nu(B(x,r))/r^s$. The next proposition holds for all $s\in(1,d)\setminus\Z$; the pair $(s,d)$ need not be good.
+
+\begin{proposition}\label{prop:absorb}
+Let $s\in(1,d)\setminus\Z$. There are $N\in\N$ and $C$, which depend only on $d$ and $s$, such that for every finite measure $\nu$ that has growth $\Lambda$ for some $\Lambda<\infty$, and for every $\delta>0$,
+\begin{equation}\label{eq:absorb}
+\int\!\!\int_\delta^\infty\theta(x,r)^2\,\frac{dr}r\,d\nu(x)\le C\int\!\!\int_\delta^{N\delta}\theta(x,r)^2\,\frac{dr}r\,d\nu(x)+C\sum_{j=1}^N\int\!\!\int_\delta^\infty|V^{g_j}_r\nu(x)|^2\,\frac{dr}r\,d\nu(x).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $W_\delta$ be the left side. It is finite, because $\theta(x,r)\le\min(\Lambda,\nu(\R^d)r^{-s})$. We use two simple facts. First, $\theta(x,t)\le2^s\theta(x,t')$ for $t\le t'\le2t$. Second, for all $y\in\R^d$, $r>0$ and $M\ge1$
+\begin{equation}\label{eq:cover}
+\int_{B(y,Mr)\cap\supp\nu}\frac{d\nu(x)}{\nu(B(x,r))}\le C(d)M^d .
+\end{equation}
+Indeed, we cover $B(y,Mr)$ by $C(d)M^d$ balls $B_i$ of radius $\frac r2$. If $x\in B_i$, then $B_i\subset B(x,r)$; so the integral over $B_i$ is at most $1$.
+
+Let $A\ge1$ be a number that will be chosen below, depending only on $d$ and $s$. Let $x\in\supp\nu$ and $r\ge\delta$. We call the pair $(x,r)$
+\begin{itemize}
+\item \emph{dominated from above} if $\theta(x,t)>A(\frac tr)^{1/2}\theta(x,r)$ for some $t\ge r$;
+\item \emph{dominated from below} if $\nu(G')>\frac12\nu(B(x,r))$, where $G'=G'_{x,r}$ is the set of all $y\in B(x,r)$ such that $\theta(y,t)>A(\frac rt)^{1/2}\theta(x,r)$ for some $t\in[\delta,r]$;
+\item \emph{normal} in all other cases.
+\end{itemize}
+These sets of pairs are Borel sets, since $(x,r)\mapsto\nu(B(x,r))$ is lower semicontinuous and countably many $t$ suffice.
+
+\emph{Domination from above.} Let $t$ be as in the definition. Then for all $t'\in[t,2t]$
+\[
+\theta(x,r)^2\le A^{-2}\,\frac rt\,\theta(x,t)^2\le CA^{-2}\,\frac r{t'}\,\theta(x,t')^2 ,\qquad\text{so}\quad \theta(x,r)^2\le CA^{-2}\int_r^\infty\frac r{t'}\,\theta(x,t')^2\,\frac{dt'}{t'} .
+\]
+We integrate over $r\in[\delta,\infty)$ with respect to $\frac{dr}r$ and use $\int_\delta^{t'}\frac r{t'}\frac{dr}r\le1$. So the pairs that are dominated from above contribute at most $C_1A^{-2}W_\delta$ to $W_\delta$.
+
+\emph{Domination from below.} In the same way $\sup_{\delta\le t\le r}\frac tr\theta(y,t)^2\le C\int_\delta^{2r}\frac tr\theta(y,t)^2\frac{dt}t$, and
+\[
+\tfrac12\,\nu(B(x,r))\,\theta(x,r)^2\le\int_{G'}\theta(x,r)^2\,d\nu(y)\le CA^{-2}\int_{B(x,r)}\int_\delta^{2r}\frac tr\,\theta(y,t)^2\,\frac{dt}t\,d\nu(y).
+\]
+We divide by $\nu(B(x,r))$, integrate over $x$ and $r$, exchange the order of integration and use \eqref{eq:cover} with $M=1$ and $\int_{t/2}^\infty\frac tr\frac{dr}r=2$. So the pairs that are dominated from below contribute at most $C_2A^{-2}W_\delta$. We fix $A$ such that $(C_1+C_2)A^{-2}\le\frac12$, and we let $N$ and $\eps_0$ be the numbers that belong to $A$ in Lemma~\ref{lem:compact}.
+
+\emph{Normal pairs.} Let $(x,r)$ be normal and $r\ge N\delta$. Let $\nu_{x,r}(F)=\nu(x+rF)/\nu(B(x,r))$. We check the hypotheses of Lemma~\ref{lem:compact}. (i) is clear. For $R\ge1$ we have $\nu_{x,r}(B(0,R))=R^s\theta(x,Rr)/\theta(x,r)\le AR^{s+\frac12}$. Let $G$ be the set of all $y\in B(0,1)$ with $x+ry\notin G'$; then $\nu_{x,r}(G)\ge\frac12$. If $y\in G$ and $\frac1N\le t\le1$, then $rt\in[\delta,r]$ and $\nu_{x,r}(B(y,t))=t^s\theta(x+ry,rt)/\theta(x,r)\le At^{s-\frac12}$. Moreover $V^g_t\nu_{x,r}(y)=V^g_{rt}\nu(x+ry)/\theta(x,r)$. So Lemma~\ref{lem:compact} gives
+\[
+\eps_0\,\theta(x,r)^2\le\frac1{\nu(B(x,r))}\int_{B(x,Nr)}\int_{r/N}^{Nr}\sum_{j=1}^N|V^{g_j}_t\nu(y)|^2\,\frac{dt}t\,d\nu(y).
+\]
+We integrate over the normal pairs with $r\ge N\delta$, where $t\ge\frac rN\ge\delta$, and use \eqref{eq:cover} with $M=N$ and $\int_{t/N}^{Nt}\frac{dr}r=2\log N$. So these pairs contribute at most $C\sum_{j\le N}\int\!\int_\delta^\infty|V^{g_j}_t\nu|^2\frac{dt}t\,d\nu$. The pairs with $\delta\le r\le N\delta$ contribute at most the first term on the right side of \eqref{eq:absorb}. Altogether, $W_\delta\le\frac12W_\delta+\dots$, and $W_\delta<\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wolff}(a)]
+Suppose first that $\int W^\mu\,d\mu=\infty$. We let $\delta\to0$ in \eqref{eq:absorb} for $\nu=\mu$. The left side tends to $\infty$, and the first term on the right side is at most $C\Lambda^2\mu(\R^d)\log N$. By \eqref{eq:sf} the other terms are at most $C\bigl(\liminf_{\delta\to0}\int|R^s_\delta\mu|^2\,d\mu+\Lambda^2\mu(\R^d)\bigr)$, since only finitely many functions $g_j$ occur. So $\int|R^s_\delta\mu|^2\,d\mu\to\infty$.
+
+Suppose now that $\int W^\mu\,d\mu<\infty$. By Proposition~\ref{prop:finiteW} the limit exists and is at most $C\int W^\mu\,d\mu$. If we let $\delta\to0$ in \eqref{eq:absorb}, the left side tends to $\int W^\mu\,d\mu$ and the first term on the right side tends to $0$ by dominated convergence. By \eqref{eq:sfW} the other terms are at most $C\lim_{\delta\to0}\int|R^s_\delta\mu|^2\,d\mu$.
+\end{proof}
+
+\section{Bounded operators, capacities, and supports of finite measure}\label{s:bounded}
+
+\begin{lemma}\label{lem:david}
+Let $1<s<d$, and let $\mu$ be a measure without atoms such that $R^s_\mu$ is bounded on $L^2(\mu)$. Then $\mu$ has growth $2^s\|R^s_\mu\|$.
+\end{lemma}
+
+\begin{proof}
+Let $B=B(x_0,r)$. By the antisymmetry of $K$
+\[
+\int_BR^s_\eps(\one_B\mu)(x)\cdot(x-x_0)\,d\mu(x)=\frac12\iint_{B\times B,\ |x-y|>\eps}|x-y|^{1-s}\,d\mu(x)\,d\mu(y)\ge\frac{(2r)^{1-s}}2\,(\mu\otimes\mu)\bigl(\{(x,y)\in B\times B:|x-y|>\eps\}\bigr).
+\]
+The left side is at most $r\,\mu(B)^{1/2}\|R^s_\eps(\one_B\mu)\|_{L^2(\mu)}\le r\,\|R^s_\mu\|\,\mu(B)$. As $\eps\to0$, the right side tends to $\frac12(2r)^{1-s}\mu(B)^2$, because $\mu$ has no atoms. So $\mu(B)\le2^s\|R^s_\mu\|r^s$.
+\end{proof}
+
+For all $0<s<d$ and more general kernels this is a result of David; the proof above needs $s>1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:wolff}(b)]
+By Lemma~\ref{lem:david} the finite measure $\mu|_Q$ has growth $2^s\|R^s_\mu\|$. We apply (a) to it and use $\int_Q|R^s_\eps(\one_Q\mu)|^2\,d\mu\le\|R^s_\mu\|^2\mu(Q)$.
+\end{proof}
+
+\begin{lemma}\label{lem:Linfty}
+Let $1<s<d$, and let $\mu$ be a finite measure with $\|K*\mu\|_{L^\infty(\R^d)}\le1$. Then $\mu$ has growth $C$, and $|R^s_\eps\mu(x)|\le C$ for all $x\in\R^d$ and $\eps>0$.
+\end{lemma}
+
+\begin{proof}
+The first statement is known for all $0<s<d$; see \cite[p.~217]{MPV05} and the remark at the beginning of \cite[Section~11]{ENV10}. For $s\le d-1$ here is a short proof. Let $0\le w\in C_c^\infty(\R^d)$ with $w\ge1$ on $B(0,2)$, and put $\Phi(y)=-\int K(x-y)\cdot\nabla w(x)\,dx$. The divergence of $K$ is the locally integrable function $(d-1-s)|u|^{-s-1}$ if $s<d-1$, and it is $\sigma(S)$ times the unit mass at $0$ if $s=d-1$. So $\Phi\ge0$ on $\R^d$ and $\Phi\ge c>0$ on $B(0,1)$. By scaling and Fubini's theorem, for every ball $B(x_0,r)$
+\[
+c\,\mu(B(x_0,r))\le\int\Phi\Bigl(\frac{y-x_0}r\Bigr)d\mu(y)=-r^{s-d}\int(K*\mu)(x)\cdot(\nabla w)\Bigl(\frac{x-x_0}r\Bigr)dx\le r^s\,\|\nabla w\|_{L^1} .
+\]
+For the second statement let $\phi_\eps$ be as in the proof of Proposition~\ref{prop:squares} and $K_\eps=K*\phi_\eps$. Then $|K_\eps|\le C\eps^{-s}$ on $B(0,2\eps)$, and $|K_\eps(u)-K(u)|\le C\eps|u|^{-s-1}$ for $|u|\ge2\eps$. If $\mu$ has growth $\Lambda$, then by \eqref{eq:growth} for every $x\in\R^d$
+\[
+|K_\eps*\mu(x)-R^s_\eps\mu(x)|\le C\eps^{-s}\mu(B(x,2\eps))+C\eps\int_{|x-y|\ge2\eps}|x-y|^{-s-1}\,d\mu(y)\le C\Lambda .
+\]
+Since $K_\eps*\mu=(K*\mu)*\phi_\eps$ is bounded by $1$, the assertion follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wolff}(c)]
+Let $\supp\mu\subset E$, $\|K*\mu\|_{L^\infty(\R^d)}\le1$ and $\mu(E)>0$. By Lemma~\ref{lem:Linfty} and (a), $\int W^\mu\,d\mu\le C\mu(E)$. Let $\alpha=\frac23(d-s)$ and $p=\frac32$; then $p'=3$ and $d-\alpha p=s$. By Wolff's inequality \cite[Theorem~4.5.4]{AH96}, $\|I_\alpha*\mu\|_{L^3}^3\le C\int W^\mu\,d\mu$. Hence
+\[
+C_{\alpha,p}(E)\ge\Bigl(\frac{\mu(E)}{\|I_\alpha*\mu\|_{L^3}}\Bigr)^{3/2}\ge\Bigl(\frac{\mu(E)}{(C\mu(E))^{1/3}}\Bigr)^{3/2}=C^{-1/2}\mu(E).
+\]
+Take the supremum over $\mu$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wolff}(d)]
+In the first case $\mu$ has growth by Lemma~\ref{lem:david}, and $\int|R^s_\eps\mu|^2\,d\mu\le\|R^s_\mu\|^2\mu(\R^d)$. In the second case Lemma~\ref{lem:Linfty}, applied to a multiple of $\mu$, shows that $\mu$ has growth and that $R^s_\eps\mu$ is bounded uniformly in $\eps$. So in both cases $\int W^\mu\,d\mu<\infty$ by (a). For $\mu$-almost every $x$ we have $W^\mu(x)<\infty$ and therefore $\mu(B(x,r))/r^s\to0$ as $r\to0$. By a density theorem \cite[Theorem~6.9(1)]{Mat95} this implies $\mu(\R^d)\le\kappa\,\cH^s(\supp\mu)$ for every $\kappa>0$. So $\mu=0$.
+\end{proof}
+
+\section{Integer \texorpdfstring{$s$}{s}: rectifiability}\label{s:integer}
+
+In this section $s=n$ is an integer, $1<n<d$, and $(n,d)$ is good.
+
+\subsection{The Jones energy}
+Let $\mathcal D$ be a dyadic lattice in $\R^d$. For a cube $Q\in\mathcal D$ with centre $x_Q$ and side length $\ell(Q)$ let $B_Q=B(x_Q,4\sqrt d\,\ell(Q))$ and $\ph_Q(y)=\ph_0\bigl(\frac{|y-x_Q|}{2\sqrt d\,\ell(Q)}\bigr)$, where $\ph_0$ is the function in the definition of $g^\sharp$, and let
+\[
+I_\mu(Q)=\int\ph_Q\,d\mu,\qquad D_\mu(Q)=\frac{I_\mu(Q)}{\ell(Q)^n},\qquad \beta_\mu(Q)^2=\frac1{I_\mu(Q)}\inf_L\int\Bigl(\frac{\dist(y,L)}{\ell(Q)}\Bigr)^2\ph_Q(y)\,d\mu(y).
+\]
+
+\begin{quoted}[Jaye, Nazarov, Tolsa {\cite[Theorem~3.2]{JNT18}}]\label{thm:JNT}
+There are constants $C$ and $A$, which depend only on $d$, $n$ and $\ph_0$, such that every measure $\mu$ on $\R^d$ with $\sup_{Q\in\mathcal D}D_\mu(Q)<\infty$ satisfies
+\[
+\sum_{Q\in\mathcal D}\beta_\mu(Q)^2D_\mu(Q)^2I_\mu(Q)\le C\sum_{Q\in\mathcal D}\int_{AB_Q}\int_{\ell(Q)/A}^{A\ell(Q)}|V^{g^\sharp}_t\mu(x)|^2\,\frac{dt}t\,d\mu(x).
+\]
+\end{quoted}
+
+For finite $\mu$ the left side is at least $c\,\cJ(\mu)$, where
+\[
+\cJ(\mu)=\int\!\!\int_0^\infty\beta_\mu(x,r)^2\,\frac{\mu(B(x,r))}{r^n}\,\frac{dr}r\,d\mu(x);
+\]
+this is \cite[(2.2)]{JNT18}. (There $\beta_\mu(x,r)^2$ is normalized by $\mu(B(x,r))^{-1}$ instead of $r^{-n}$ and multiplied by the square of $\mu(B(x,r))/r^n$.) The balls $AB_Q$ with $\ell(Q)=2^k$ have bounded overlap, and every $t$ lies in at most $C(A)$ of the intervals $[2^k/A,2^kA]$. So the right side is at most $C\int\!\int_0^\infty|V^{g^\sharp}_t\mu|^2\frac{dt}t\,d\mu$. If $\mu$ has growth $\Lambda$, the hypothesis of the theorem is satisfied. With \eqref{eq:sf} for $g=g^\sharp$ we obtain the following result.
+
+\begin{proposition}\label{prop:jones}
+For every finite measure $\mu$ with growth $\Lambda$
+\[
+\cJ(\mu)\le C\Bigl(\liminf_{\eps\to0}\int|R^n_\eps\mu|^2\,d\mu+\Lambda^2\mu(\R^d)\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integer}(c)]
+Let $R^n_\mu$ be bounded on $L^2(\mu)$. By Lemma~\ref{lem:david} $\mu$ has growth $2^n\|R^n_\mu\|$. Proposition~\ref{prop:jones} for $\mu|_Q$ gives \eqref{eq:jones} with the constant $C\|R^n_\mu\|^2$. The converse is \cite{GS19}; see \cite[Theorem~D]{JNT18} for this formulation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integer}(a)]
+Let $\mu$ be $n$-AD-regular. By (c) the condition \eqref{eq:jones} holds. Let $B$ be a ball with centre in $\supp\mu$ and radius $r(B)\le\diam\supp\mu$, and let $Q$ be the cube with the same centre and side length $4r(B)$. If $x\in B\cap\supp\mu$ and $r\le r(B)$, then $B(x,r)\subset Q$ and $\mu(B(x,r))\ge C_0^{-1}r^n$. So \eqref{eq:jones} gives
+\[
+\int_B\int_0^{r(B)}\beta_\mu(x,r)^2\,\frac{dr}r\,d\mu(x)\le C'\mu(B).
+\]
+By David and Semmes \cite{DS91,DS93} this is equivalent to the uniform $n$-rectifiability of $\mu$; see \cite[Section~1]{AT15}. Another proof, which does not use Theorem~\ref{thm:JNT}, is given in Section~\ref{ss:second}.
+\end{proof}
+
+\subsection{Sets of finite measure}
+Let $\theta(x,r)=\mu(B(x,r))/r^n$. For $\mu=\cH^n|_E$ Proposition~\ref{prop:jones} controls the $\beta$-numbers only with the weight $\theta(x,r)$, and a priori the lower density of $\cH^n|_E$ could vanish. The following lemma excludes this. We write $\beta_{\nu}(z,r)$ as in \eqref{eq:beta}.
+
+\begin{quoted}[Edelen, Naber, Valtorta {\cite[Theorem~2.11]{EdNV25}}]\label{thm:ENV}
+There is a constant $c(d)$ with the following property. Let $\nu$ be a finite measure that is carried by the unit ball $B(0,1)\subset\R^d$, let $F\supset\supp\nu$ be a closed set, and let $z\mapsto r_z\in(0,1]$ be a function on $F$. Suppose that there are numbers $M,b\ge0$ such that for all $z\in F$
+\[
+\int_{r_z}^2\beta_\nu(z,r)^2\,\frac{dr}r\le M\qquad\text{and}\qquad\nu\Bigl(\overline{B\bigl(z,\tfrac{r_z}{50}\bigr)}\Bigr)\le b\Bigl(\frac{r_z}{50}\Bigr)^n .
+\]
+Then $\nu(\R^d)\le c(d)(b+M)$.
+\end{quoted}
+
+This is the special case $\Gamma=0$, $\bar\epsilon_\beta=0$ of part U) of the theorem in \cite{EdNV25}.
+
+\begin{lemma}\label{lem:lower}
+Let $\mu$ be a finite measure such that for $\mu$-almost every $x$ we have $\limsup_{r\to0}\theta(x,r)>0$ and $\int_0^1\beta_\mu(x,r)^2\,\theta(x,r)\,\frac{dr}r<\infty$. Then $\liminf_{r\to0}\theta(x,r)>0$ for $\mu$-almost every $x$. Consequently, $\int_0^1\beta_\mu(x,r)^2\frac{dr}r<\infty$ for $\mu$-almost every $x$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\liminf_{r\to0}\theta(x,r)=0$ on a set of positive measure. By Egorov's theorem there are $a_0>0$ and a compact set $F_0$ with $\mu(F_0)>0$ such that for $x\in F_0$ we have $\liminf_{r\to0}\theta(x,r)=0$ and $\limsup_{r\to0}\theta(x,r)>a_0$, and $\int_0^\varrho\beta_\mu(x,r)^2\theta(x,r)\frac{dr}r\to0$ uniformly on $F_0$ as $\varrho\to0$. Choose $\kappa\in(0,1)$ with $\kappa<200^{-n}a_0$ and $2^{n+1}c(d)\kappa<\frac13100^{-n}a_0$. Choose $r_*\in(0,1]$ such that
+\begin{equation}\label{eq:kappa}
+\int_0^{r_*}\beta_\mu(x,r)^2\,\theta(x,r)\,\frac{dr}r\le\kappa^2\qquad(x\in F_0).
+\end{equation}
+Let $x_0\in F_0$ be a point of density of $F_0$ with respect to $\mu$. There is $r_0$ with $200r_0\le r_*$, $\theta(x_0,r_0)>a_0$ and $\mu(F_0\cap B(x_0,r_0))\ge\frac12\mu(B(x_0,r_0))$. Let $F_1\subset F_0\cap B(x_0,r_0)$ be compact with $\mu(F_1)\ge\frac13a_0r_0^n$, and let $R=100r_0$.
+
+Let $x\in F_1$. For $2r_0\le r\le2R$ we have $B(x_0,r_0)\subset B(x,r)$, hence $\theta(x,r)\ge a_0(r_0/r)^n\ge200^{-n}a_0>\kappa$. Let $\varrho(x)$ be the supremum of all $r\in(0,2R]$ with $\theta(x,r)\le\kappa$. Then $0<\varrho(x)\le2r_0=\frac R{50}$. As $r\mapsto\mu(B(x,r))$ is continuous from the left, $\theta(x,\varrho(x))\le\kappa$. For $\varrho(x)<r\le2R$ we have $\theta(x,r)>\kappa$, so \eqref{eq:kappa} gives $\int_{\varrho(x)}^{2R}\beta_\mu(x,r)^2\frac{dr}r\le\kappa$.
+
+We apply Theorem~\ref{thm:ENV} to $\nu(B)=R^{-n}\mu(F_1\cap(x_0+RB))$, $F=(F_1-x_0)/R$ and $r_z=25\varrho(x)/R\le\frac12$ for $z=(x-x_0)/R$. Since $\beta_\nu(z,r)\le\beta_\mu(x,Rr)$, the first hypothesis holds with $M=\kappa$. The closed ball with centre $x$ and radius $\frac12\varrho(x)$ is contained in $B(x,\varrho(x))$, so
+\[
+\nu\Bigl(\overline{B\bigl(z,\tfrac{r_z}{50}\bigr)}\Bigr)\le R^{-n}\mu(B(x,\varrho(x)))\le\kappa\Bigl(\frac{\varrho(x)}R\Bigr)^n=2^n\kappa\Bigl(\frac{r_z}{50}\Bigr)^n ,
+\]
+and the second one holds with $b=2^n\kappa$. Hence $\frac13100^{-n}a_0\le R^{-n}\mu(F_1)=\nu(\R^d)\le c(d)(2^n+1)\kappa\le2^{n+1}c(d)\kappa$, which contradicts the choice of $\kappa$. So the lower density is positive almost everywhere. For almost every $x\in\supp\mu$ then $\inf_{0<r\le1}\theta(x,r)>0$, and the last statement follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integer}(b)]
+The measure $\mu=\cH^n|_E$ is finite and has no atoms. By Lemma~\ref{lem:david} it has growth, and by Proposition~\ref{prop:jones} $\cJ(\mu)<\infty$. By a density theorem \cite[Theorem~6.2(1)]{Mat95}, $1\le\limsup_{r\to0}\theta(x,r)\le2^n$ for $\mu$-almost every $x$. So Lemma~\ref{lem:lower} applies, and $\int_0^1\beta_\mu(x,r)^2\frac{dr}r<\infty$ for $\mu$-almost every $x$. By a theorem of Azzam and Tolsa \cite[Theorem~1.1]{AT15} a finite measure with this property and with positive and finite upper $n$-density almost everywhere is $n$-rectifiable.
+\end{proof}
+
+Azzam and Tolsa also state their theorem with the weight $\theta(x,r)^p$, $p\ge0$, in the integral \cite[Theorem~7.1]{AT15}, with a sketch of the changes in the proof. Lemma~\ref{lem:lower} (whose proof works for every power $p$) reduces this to the case $p=0$.
+
+\subsection{A second proof of Theorem~\ref{thm:integer}(a)}\label{ss:second}
+This proof uses Lemma~\ref{lem:rigid} in place of Theorem~\ref{thm:JNT}. Let $\mu$ be $n$-AD-regular with the constant $C_0$, and let $E=\supp\mu$. For $x\in E$ and $t>0$ let
+\[
+b\beta(x,t)=\inf_P\frac1t\Bigl[\sup_{y\in E\cap B(x,t)}\dist(y,P)+\sup_{y\in P\cap B(x,t)}\dist(y,E)\Bigr],
+\]
+where $P$ runs through the affine $n$-planes. By a theorem of David and Semmes \cite[Part~II, Chapter~2]{DS93} (the \emph{bilateral weak geometric lemma}; see also \cite[Theorem~2.5]{Tol15}) $\mu$ is uniformly $n$-rectifiable if for every $\eps>0$ there is a constant $C(\eps)$ such that
+\begin{equation}\label{eq:bwgl}
+\int_{B(x_0,R)}\int_0^R\one_{\{b\beta(x,t)>\eps\}}\,\frac{dt}t\,d\mu(x)\le C(\eps)R^n\qquad(x_0\in E,\ 0<R\le\diam E).
+\end{equation}
+(In \cite{Tol15} AD-regularity is assumed for all $r>0$. If $D=\diam E<\infty$, one applies the theorem to the sum of $\mu$ and $\cH^n|_P$, where $P$ is an $n$-plane at distance $D$ from $E$.) Let $g_1,g_2,\dots$ be the sequence of Section~\ref{s:wolff}, for $s=n$. A ball that meets $E$ is contained in a ball with centre in $E$ and twice the radius, so $\mu$ has growth $\Lambda\le C(d)C_0$.
+
+\begin{lemma}\label{lem:nonflat}
+For every $\eps>0$ there are $N\in\N$ and $\eps_1>0$, which depend only on $d$, $n$, $C_0$ and $\eps$, such that
+\[
+\sum_{j=1}^N\int_{B(x,Nt)}\int_{t/N}^{Nt}|V^{g_j}_r\mu(y)|^2\,\frac{dr}r\,d\mu(y)\ge\eps_1t^n
+\]
+for all $x\in E$ and $0<t\le\diam E$ with $b\beta(x,t)>\eps$.
+\end{lemma}
+
+\begin{proof}
+If not, then after translations and dilations there are $n$-AD-regular measures $\mu_k$ with the constant $C_0$ and supports $E_k$ such that $0\in E_k$, $\diam E_k\ge1$, $b\beta_k(0,1)>\eps$, and the sum for $x=0$, $t=1$ and $N=k$ is less than $\frac1k$. A subsequence converges vaguely to a measure $\nu$ with growth $\Lambda$. As in the proof of Lemma~\ref{lem:compact}, \eqref{eq:sym} holds for $\nu$. For $0<\varrho\le1$ we have $\nu(\overline{B(0,\varrho)})\ge\limsup_k\mu_k(B(0,\varrho))\ge C_0^{-1}\varrho^n$, so $0\in\supp\nu$. By Lemma~\ref{lem:rigid} $\nu=c\,\cH^n|_L$ with an $n$-plane $L\ni0$, since $\nu$ has no atoms. We show that $b\beta_k(0,1)\to0$ along the subsequence, which is a contradiction. If $y_k\in E_k\cap B(0,1)$ and $\dist(y_k,L)\ge\varrho$ for infinitely many $k$, where $0<\varrho\le1$, let $y$ be a limit point of $(y_k)$. Then $\nu(\overline{B(y,\varrho/2)})\ge\limsup_k\mu_k(B(y_k,\varrho/4))\ge C_0^{-1}(\varrho/4)^n>0$ along a subsequence, but $\overline{B(y,\varrho/2)}$ does not meet $L$. If $y_k\in L\cap B(0,1)$ and $\dist(y_k,E_k)\ge\varrho$ for infinitely many $k$, let $y\in L$ be a limit point of $(y_k)$. Then $\nu(B(y,\varrho/2))\le\liminf_k\mu_k(B(y,\varrho/2))=0$ along a subsequence, but $y\in\supp\nu$.
+\end{proof}
+
+Let $\eps>0$, let $N,\eps_1$ be as in the lemma, and let $a_1$ be such that $\supp g_j\subset B(0,a_1)$ for $j\le N$. Let $x_0\in E$ and $0<R\le\diam E$. By the lemma and by Fubini's theorem, where for fixed $y$ and $r$ we use $\mu(B(y,Nt))\le C(N)t^n$ and $\int_{r/N}^{Nr}\frac{dt}t=2\log N$, the left side of \eqref{eq:bwgl} is at most
+\[
+C(N)\,\eps_1^{-1}\sum_{j=1}^N\int_{B(x_0,(N+1)R)}\int_0^{NR}|V^{g_j}_r\mu(y)|^2\,\frac{dr}r\,d\mu(y).
+\]
+For these $y$ and $r$ the number $V^{g_j}_r\mu(y)$ depends only on the restriction $\mu'$ of $\mu$ to $B'=B(x_0,(N+1+a_1N)R)$. So \eqref{eq:sf} for $\mu'$ and the boundedness of $R^n_\mu$ show that the last expression is at most $C'(\|R^n_\mu\|^2+\Lambda^2)\mu(B')\le C''R^n$. This is \eqref{eq:bwgl}.
+
+\section{The criterion of Menger curvature type}\label{s:criterion}
+
+\begin{quoted}[Nazarov, Treil, Volberg \cite{NTV97,NTV03}]\label{thm:T1}
+Let $0<s<d$, and let $\mu$ be a measure with growth $\Lambda$. Suppose that there is a constant $C_1$ such that $\int_Q|R^s_\eps(\one_Q\mu)|^2\,d\mu\le C_1\mu(Q)$ for all cubes $Q$ and all $\eps>0$. Then $R^s_\mu$ is bounded on $L^2(\mu)$, with a norm that depends only on $d$, $s$, $\Lambda$ and $C_1$.
+\end{quoted}
+
+In this form the theorem is quoted and used in \cite[Section~5]{ENV10}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:menger}]
+Part (a) is contained in Propositions~\ref{prop:trunc} and~\ref{prop:squares}. Let $R^s_\mu$ be bounded on $L^2(\mu)$. Then $\mu$ has growth $\Lambda=2^s\|R^s_\mu\|$ by Lemma~\ref{lem:david}, and by (a) for $\nu=\mu|_Q$
+\[
+\int_Q\cQ_{x,\delta}(\mu|_Q)\,d\mu(x)\le2(s-1)\int_Q|R^s_\delta(\one_Q\mu)|^2\,d\mu+C\Lambda^2\mu(Q)\le C\|R^s_\mu\|^2\mu(Q).
+\]
+Conversely, if the two conditions in (b) hold, then $\int_Q|R^s_\delta(\one_Q\mu)|^2\,d\mu\le C'\mu(Q)$ for all $\delta>0$ and all cubes $Q$ by (a), and Theorem~\ref{thm:T1} applies.
+\end{proof}
+
+The proof of (b) does not use the sign of $\cQ_{x,\delta}$, so the equivalence holds for all $1<s<d$. What is special for good pairs is that the condition is a bound for a non-negative quantity.
+
+\section{Codimension one}\label{ss:weiss}
+
+Let $s=d-1>1$. Then \eqref{eq:bl} and the functional equation of $\Gamma$ give
+\[
+k_l(\tau)=\frac4{(l-1-i\tau)(l+d-1+i\tau)},\qquad b_l(\tau)=\frac{4d\,\pi^{\frac d2-1}}{\Gamma(\frac{d-2}2)}\cdot\frac{\tau^2}{\bigl((l-1)^2+\tau^2\bigr)\bigl((l+d-1)^2+\tau^2\bigr)},
+\]
+and the positivity is obvious. Let $\mu$ be as in Theorem~\ref{thm:identity} and $U(X)=\int|X-y|^{2-d}\,d\mu(y)$, so that $\nabla U=-(d-2)K*\mu$ and $\Delta U=-(d-2)\sigma(S)\rho$. By \eqref{eq:J}, $\cQ_x(\mu)=2\int|X-x|^{-d}\bigl[V-(X-x)\cdot\nabla V\bigr]d\mu(X)$ with $V=U-U(x)$. In the coordinates $X=x+e^t\omega$ we write $V=e^tf(t,\omega)$. Then $V-(X-x)\cdot\nabla V=-e^t\partial_tf$ and $\Delta V=e^{-t}\bigl[\partial_t^2f+d\,\partial_tf+(d-1)f+\Delta_Sf\bigr]$, where $\Delta_S$ is the Laplace operator of the sphere. When we multiply and integrate over $\R\times S$, only the term $d(\partial_tf)^2$ survives; the boundary terms at $t\to-\infty$ cancel, because there $f\to\omega\cdot\nabla U(x)$, which is a spherical harmonic of degree $1$. So
+\[
+\int|K*\mu|^2\,d\mu=\frac d{(d-2)^2\,\sigma(S)}\int\Bigl(\int_{\R^d}\frac{\bigl[(X-x)\cdot\nabla U(X)-U(X)+U(x)\bigr]^2}{|X-x|^{d+2}}\,dX\Bigr)d\mu(x).
+\]
+The inner integral is the one that appears if the monotonicity formula of Weiss \cite{Wei99} for the homogeneity one,
+\[
+\frac d{d\varrho}\Bigl[\varrho^{-d}\int_{B(x,\varrho)}|\nabla V|^2\,dX-\varrho^{-d-1}\int_{\partial B(x,\varrho)}V^2\,d\sigma\Bigr]=2\varrho^{-d-2}\int_{\partial B(x,\varrho)}\bigl((X-x)\cdot\nabla V-V\bigr)^2d\sigma+\text{a term with }\Delta V,
+\]
+is integrated over $\varrho\in(0,\infty)$. So in codimension one Theorem~\ref{thm:integer} has a short proof that uses only this formula, the arguments of Sections~\ref{s:growth} and~\ref{s:wolff} and the geometric theorems quoted above.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AH96}
+D.~R.~Adams and L.~I.~Hedberg, \emph{Function Spaces and Potential Theory}, Grundlehren der mathematischen Wissenschaften \textbf{314}, Springer, Berlin, 1996.
+
+\bibitem{AT15}
+J.~Azzam and X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part II}, Geom. Funct. Anal. \textbf{25} (2015), no.~5, 1371--1412; arXiv:1501.01572.
+
+\bibitem{BC07}
+P.~Balodis and A.~C\'ordoba, \emph{An inequality for Riesz transforms implying blow-up for some nonlinear and nonlocal transport equations}, Adv. Math. \textbf{214} (2007), no.~1, 1--39.
+
+\bibitem{Cao26}
+M.~Cao, \emph{The David--Semmes problem in the Heisenberg group}, unrefereed preprint, arXiv:2612.21895 (2026).
+
+\bibitem{CLL26}
+L.~Chen, H.~Liu and H.~Liu, \emph{Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs}, unrefereed preprint, arXiv:2609.32179 (2026).
+
+\bibitem{DT26}
+D.~Dabrowski and X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem. Amer. Math. Soc. \textbf{321} (2026), no.~1634; arXiv:2402.08615.
+
+\bibitem{DS91}
+G.~David and S.~Semmes, \emph{Singular integrals and rectifiable sets in $\mathbf R^n$: Au-del\`a des graphes lipschitziens}, Ast\'erisque \textbf{193} (1991).
+
+\bibitem{DS93}
+G.~David and S.~Semmes, \emph{Analysis of and on Uniformly Rectifiable Sets}, Mathematical Surveys and Monographs \textbf{38}, Amer. Math. Soc., Providence, RI, 1993.
+
+\bibitem{EdNV25}
+N.~Edelen, A.~Naber and D.~Valtorta, \emph{Quantitative Reifenberg theorem for measures}, Math. Z. \textbf{310} (2025), no.~3, Paper No.~45; arXiv:1612.08052 (numbering as in the third arXiv version).
+
+\bibitem{ENV10}
+V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{Vector-valued Riesz potentials: Cartan-type estimates and related capacities}, Proc. Lond. Math. Soc. (3) \textbf{101} (2010), no.~3, 727--758; arXiv:0801.1855.
+
+\bibitem{ENV14}
+V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\mathbb R^2$ is unbounded for $1<s<2$}, J. Anal. Math. \textbf{122} (2014), 1--23; arXiv:1109.2260 (page numbers as in the arXiv version).
+
+\bibitem{Eil00}
+S.~Eilertsen, \emph{On weighted positivity and the Wiener regularity of a boundary point for the fractional Laplacian}, Ark. Mat. \textbf{38} (2000), no.~1, 53--75.
+
+\bibitem{Far99}
+H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ. Mat. \textbf{43} (1999), no.~1, 251--260.
+
+\bibitem{GS19}
+D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\mathbb R^d$}, J. Anal. Math. \textbf{137} (2019), no.~1, 339--372; arXiv:1505.07264.
+
+\bibitem{Hof26}
+J.~Hoffman, \emph{Riesz transform bounds imply parabolic uniform rectifiability of graphs}, unrefereed preprint, arXiv:2610.32534 (2026).
+
+\bibitem{JN16}
+B.~Jaye and F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, preprint, arXiv:1604.02014 (2016).
+
+\bibitem{JN19}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+
+\bibitem{JNRT20}
+B.~Jaye, F.~Nazarov, M.~C.~Reguera and X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem. Amer. Math. Soc. \textbf{266} (2020), no.~1293; arXiv:1602.02821.
+
+\bibitem{JNT18}
+B.~Jaye, F.~Nazarov and X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv. Math. \textbf{339} (2018), 60--112; arXiv:1612.04754 (numbering as in the arXiv version).
+
+\bibitem{JNV13}
+B.~Jaye, F.~Nazarov and A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St. Petersburg Math. J. \textbf{24} (2013), no.~6, 903--938; arXiv:1204.2135.
+
+\bibitem{Leg99}
+J.-C.~L\'eger, \emph{Menger curvature and rectifiability}, Ann. of Math. (2) \textbf{149} (1999), no.~3, 831--869.
+
+\bibitem{MPV05}
+J.~Mateu, L.~Prat and J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J. Reine Angew. Math. \textbf{578} (2005), 201--223.
+
+\bibitem{Mat95}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{MMV96}
+P.~Mattila, M.~S.~Melnikov and J.~Verdera, \emph{The Cauchy integral, analytic capacity, and uniform rectifiability}, Ann. of Math. (2) \textbf{144} (1996), no.~1, 127--136.
+
+\bibitem{MV09}
+S.~Mayboroda and A.~Volberg, \emph{Boundedness of the square function and rectifiability}, C. R. Math. Acad. Sci. Paris \textbf{347} (2009), no.~17--18, 1051--1056; arXiv:0906.2664.
+
+\bibitem{Mel95}
+M.~S.~Melnikov, \emph{Analytic capacity: a discrete approach and the curvature of measure}, Mat. Sb. \textbf{186} (1995), no.~6, 57--76; English transl. in Sb. Math. \textbf{186} (1995), no.~6, 827--846.
+
+\bibitem{MeV95}
+M.~S.~Melnikov and J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat. Math. Res. Notices \textbf{1995}, no.~7, 325--331.
+
+\bibitem{NToV14a}
+F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension $1$}, Acta Math. \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
+
+\bibitem{NToV14b}
+F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions}, Publ. Mat. \textbf{58} (2014), no.~2, 517--532; arXiv:1212.5431.
+
+\bibitem{NTV97}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{Cauchy integral and Calder\'on--Zygmund operators on nonhomogeneous spaces}, Internat. Math. Res. Notices \textbf{1997}, no.~15, 703--726.
+
+\bibitem{NTV03}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239.
+
+\bibitem{NV08}
+F.~Nazarov and A.~Volberg, \emph{On analytic capacity of portions of continuum and a question of T.~Murai}, Perspectives in Partial Differential Equations, Harmonic Analysis and Applications, Proc. Sympos. Pure Math. \textbf{79}, Amer. Math. Soc., Providence, RI, 2008, 279--293.
+
+\bibitem{Pra04}
+L.~Prat, \emph{Potential theory of signed Riesz kernels: capacity and Hausdorff measure}, Int. Math. Res. Not. \textbf{2004}, no.~19, 937--981.
+
+\bibitem{Ste70}
+E.~M.~Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton Mathematical Series \textbf{30}, Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem{Tol99}
+X.~Tolsa, \emph{$L^2$-boundedness of the Cauchy integral operator for continuous measures}, Duke Math. J. \textbf{98} (1999), no.~2, 269--304.
+
+\bibitem{Tol15}
+X.~Tolsa, \emph{Uniform measures and uniform rectifiability}, J. Lond. Math. Soc. (2) \textbf{92} (2015), no.~1, 1--18; arXiv:1310.0658 (numbering as in the arXiv version).
+
+\bibitem{Tol26}
+X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proceedings of the International Congress of Mathematicians 2026, Vol.~2, SIAM, 2026, 313--340; arXiv:2607.16457.
+
+\bibitem{UR26}
+\emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint, 24 September 2026. DOI~10.83295/x64v-efgw.
+
+\bibitem{Vih96}
+M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\mathbf R^n$}, Proc. Amer. Math. Soc. \textbf{124} (1996), no.~12, 3797--3804.
+
+\bibitem{Wei99}
+G.~S.~Weiss, \emph{Partial regularity for a minimum problem with free boundary}, J. Geom. Anal. \textbf{9} (1999), no.~2, 317--326.
+
+\end{thebibliography}
+
+\end{document}

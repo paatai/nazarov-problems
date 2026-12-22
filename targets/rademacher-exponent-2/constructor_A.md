@@ -170,3 +170,12 @@ $O(\log\frac2{\mu(E)})$ such steps.
 
 \emph{Still open:} the inequality with exponent exactly $2$.
 ```
+
+## Errata after the audit
+*Added by the recorder, 21 December 2026, 22:59 PT. Sections 1–13 above are unchanged; no step of a proof is affected.*
+
+1. **(F1)** Section 13, "Proof in brief": the sentence with "at cost exp(O(log(2/μ(E))·log log(2/μ(E))))" and "There are O(log(2/μ(E))) such steps" describes Case C only. In Case S the measure grows by the factor 2^{j/2} and the cost is exp(O(L(j+log L))), with j up to 2log₂(1/μ(E)). Correct form: the cost is exp(O(L log L)) per unit by which log μ(E) grows, and there are O(L) units.
+2. **(F2)** Same place: "has measure at least μ(E)e^{−n/8}/2" should read "at least ½μ(E)e^{−cn} with a small absolute c". Lemma 4 gives ½μ(E)e^{−h(2η)(n+1)}, and h(2η) ≤ 1/8.
+3. **(F3)** Section 10: "sharp up to C^p log^p(e+p) by the example in the source". The source does not state the lower bound (cp)^{2p}; it follows from its example by a one-line computation.
+4. **(F4) The factor log log is superfluous.** The inequality with exponent exactly 2 is proved: Theorem S in Section 8 of `audit_hostile_A.md` (audited in `audit_hostile_S.md`), and independently Theorem A of `blind_reconstruction_A.md`. So max{1, log log(2/μ(E))} in Theorem 1 and log^p(e+p) in Corollary 3 can be dropped. Outdated are: "Not claimed: the exponent exactly 2" in the header, the last row of the table in Section 2, item 7 of Section 9 (true for the proof above, not for the inequality), "Stays open: whether the infimum is attained" in Section 10, and "Still open" at the end of Section 13. In the proof only the lemma (LA) and Lemma 7 change: 2n+1 frequencies in place of n, and e^{O(n)} in place of M^{2n}(C_2n)^{4n}.
+5. **(from `constructor_A2.md`)** Section 11, "Read": Nazarov's 1993 paper was not opened by the constructor. Auditor A has checked (T) in the original (Chapter 3, Lemma 3.3, p. 44). Section 9, item 6 (heuristic): one step fills about ηn/log n levels, not "a constant proportion"; this multiplies the measure by about 1+η.
