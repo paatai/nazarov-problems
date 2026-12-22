@@ -44,7 +44,7 @@ N_u(0.6) ≤ (2 log(0.65/0.6))^(−1) log(H_u(0.65)/H_u(0.6)) by integration (co
 
 ## Sheets N084 and N227
 
-Neither audit asks for a correction of the sheets. The following replacements (a proposal, not applied) carry the decisions for the paper over to them. Every old text occurs exactly once.
+Neither audit asks for a correction of the sheets. The following replacements (applied to the sheets on 21 December 2026, 17:32 PT) carry the decisions for the paper over to them. Every old text occurs exactly once.
 
 - **N084, status line.** Old: `(claimed first in the unrefereed preprint \cite{Wang}; the proof here is complete and does not use` New: `(claimed first in the unrefereed preprint \cite{Wang}, which has priority; the proof here does not use`
 - **N227, status line.** Old: `proof here is complete and does not use it` New: `proof here does not use it`
