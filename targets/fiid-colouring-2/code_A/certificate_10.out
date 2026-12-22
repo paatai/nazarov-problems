@@ -9,3 +9,4 @@ d=10 q=4 J=100: 401 classes, 8 of them with probability zero; smallest other wei
   interval 140: [0.013547,0.013558]  kappa 0.97773  max v 20.6  component a_1 of the box [0.64178,0.64334]
   interval 160: [0.013721,0.013727]  kappa 0.98768  max v 31.1  component a_1 of the box [0.61268,0.61394]
   interval 180: [0.013814,0.013817]  kappa 0.98825  max v 41.2  component a_1 of the box [0.59032,0.59120]
+  interval 200: [0.013874,0.013876]  kappa 0.99045  max v 46.7  component a_1 of the box [0.57226,0.57314]

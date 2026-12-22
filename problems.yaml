@@ -2242,6 +2242,7 @@ problems:
   - Neumann problem
   - anti-holomorphic dynamics
   recorded: '2026-12-22 03:33 PT'
+  recorded_commit: '55a525c4'
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
@@ -4615,6 +4616,7 @@ problems:
   - upper uniform density
   - Riesz sequences of exponentials
   recorded: '2026-12-22 03:33 PT'
+  recorded_commit: '55a525c4'
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?

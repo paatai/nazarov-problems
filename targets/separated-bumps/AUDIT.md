@@ -52,19 +52,25 @@ Nothing in N020 and N021. The bumps ‖u^{1/p′}‖_{A,Q} with a general Young 
 ## Sentences elsewhere that called the conjecture open
 Corrected since (22 December 2026): the sheets N018 and N022, `paper/bellman-bump/main.tex`, `paper/mini-observations/main.tex`. Generated or older lists (`OPEN_STATUS.md`, `REPORT.md`, `README.md`, `catalog/papers/P087.md` with assessments of 6 December) are updated by scripts or are records of their date.
 
-## Extension: hostile audit positive, blind reconstruction pending (state of 22 December 2026, 03:10 PT)
-`constructor_A2.md` (audited version md5 3ee03e490d83e73cba629ecc74571124; now c54cd30b39737c1a6d1086a8349626ae, only Section 7, "Errata after the audit", was added). Statements for the blind reconstruction: `blind_statements_A2.md` (md5 0002c6036851663700709e9e8c68ca33). One principle for sparse sums, whose main step is an entropy estimate, gives:
+## Extension (part A2): VERIFIED (22 December 2026, 03:40 PT)
+**Files.** `constructor_A2.md` (audited version md5 3ee03e490d83e73cba629ecc74571124; now with "Errata after the audit", see Section 7 there), `audit_hostile_A2.md` (md5 eb867d221bfc1d348ba49fdeabc42bbf, 02:13 PT), `blind_statements_A2.md` (md5 0002c6036851663700709e9e8c68ca33), `blind_reconstruction_A2.md` (md5 05b8a177eacf126d21d3723af6f7ac2f, 03:29 PT). `code_A2/`, `code_audit_A2/`, `code_blind_A2/`: numerical evidence only.
 
-| Claim | Hostile audit A2 (`audit_hostile_A2.md`, md5 eb867d221bfc1d348ba49fdeabc42bbf, 02:13 PT) | Blind reconstruction | Credit |
+| Claim | Hostile audit A2 | Blind reconstruction A2 (level 1) | Credit |
 |---|---|---|---|
-| (1) the theorem for every nondecreasing Φ with the same integral condition, strong and weak type; Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg for all Young functions | VALID | pending | strong type for Young functions: Pavlov (priority, also for the idea of the entropy); weak type: follows from his Theorem 1.2 |
-| (2) constants linear in the integral; this is optimal | VALID (optimality: with fixes M3, M4) | pending | linear constant: Pavlov, Theorem 1.2; example: Treil–Volberg, Section 9; the quantitative form is ours |
-| (3) separated entropy bumps with the first power of the penalty, all 1 < p < ∞, strong and weak type | VALID (convention M1) | pending | p = 2: Zhou; penalty constant on [1,H], all p: Cen, arXiv:2611.22097, Lemma 2.3; the rest new as far as we can tell |
-| (4) bumps that depend on the averages: Lerner's conjecture (6.4) | VALID; second, shorter proof (R1) | pending | new as far as we can tell; case α = 0 of Rahm's Conjecture 2.1 |
+| Theorem A: strong and weak type for every nondecreasing Φ with the integral condition; constants linear in the integrals | VALID (conventions M1, M2) | VALID, no correction | strong type and linear constant for Young functions: Pavlov (priority, also for the idea of the entropy); weak type for Young functions: follows from his Theorem 1.2; other Φ: new in form |
+| Corollary A′: Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg for all Young functions | VALID | VALID, no correction | Conjecture 1: Pavlov; Conjecture 2: follows from his Theorem 1.2 |
+| Theorem B: separated entropy bumps, first power of the penalty, all 1 < p < ∞, strong and weak type | VALID (convention M1) | VALID, no correction | p = 2: Zhou; penalty constant on [1,H], all p: Cen, arXiv:2611.22097, Lemma 2.3; the rest new as far as we can tell |
+| Theorem C: bumps that depend on the averages (Lerner's conjecture (6.4)), strong and weak type | VALID; second, shorter proof (R1) | VALID, no correction; again a shorter proof | new as far as we can tell; case α = 0 of Rahm's Conjecture 2.1 |
+| Section 4: the factors 1+I_i have the right order | VALID WITH FIXES (M3, M4) | **not in the statements** | example: Treil–Volberg, Section 9; the quantitative form is ours. **One independent check** |
+| Rahm's conjecture is false for fractional sparse operators of positive order (R2 of the hostile audit) | found there | **not in the statements** | **one independent check** (recorder); analogue for Orlicz bumps: Z. He, WRS-P003052 (4 December 2026, unrefereed) |
 
-The audit also shows that Rahm's conjecture is false for fractional sparse operators of positive order (R2). Checked line by line by the recorder; a simpler version with complete proof is in the paper, Section 7.3. **These results are not on the sheets and not in the index until the blind reconstruction is final.**
+*The two proofs are different.* Constructor: principal cubes, classes by the size of ⟨u⟩_Q^{p−1}⟨v⟩_Q, labels, an entropy bound for the Carleson constant of the crossing cubes. Blind reconstruction: groups by the running maximum of the averages, generations inside a group, and a bound for the number of jumps of the proportion of one level of u (Jensen's inequality for −log of the proportion). Both give the same linear dependence on the integrals.
 
-Paper: `paper/separated-bumps/main.tex`, draft 2, contains the extension with complete proofs, the fixes M1–M5 and the credits C1–C6, and in its Section 6 the verified proof for Young functions. See its STATUS.md.
+*Third reading.* The recorder is the author of `constructor_A2.md`; he is not a check of that file. He read the hostile audit and the blind reconstruction completely and recomputed the latter line by line: 1.2–1.4, Theorem 2 with (2.1)–(2.5), 3.1–3.5 with Lemma 3 (a)–(c), and the verification of (H) in Sections 4 and 6, Sections 5 and 7. No gap.
+
+The fixes M1–M5 and the credits C1–C6 of the hostile audit are listed in Section 7 of `constructor_A2.md` and are applied on the sheets and in the paper.
+
+Paper: `paper/separated-bumps/main.tex`, draft 2, contains the extension with complete proofs and in its Section 6 the verified proof for Young functions. See its STATUS.md.
 
 ## Recorded
-Sheets N020 and N021, 22 December 2026, 00:02 PT; credit and status text corrected at 01:00 PT; status SOLVED (preprint) at 01:38 PT; credit of the weak type bound corrected at 03:10 PT. Paper draft: `paper/separated-bumps/`.
+Sheets N020 and N021, 22 December 2026, 00:02 PT; credit and status text corrected at 01:00 PT; status SOLVED (preprint) at 01:38 PT; credit of the weak type bound corrected at 03:05 PT; extension (part A2) recorded at 03:40 PT. Paper draft: `paper/separated-bumps/`.

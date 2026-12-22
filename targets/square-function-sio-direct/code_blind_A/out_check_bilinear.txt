@@ -29,3 +29,4 @@ ratio with absolute values | ratio with signs | control (even kernel)
   four corners             N = 1024 : 0.0450 | -0.0048 | 0.314
   lacunary segments        N =   86 : 0.0042 | +0.0009 | 0.086
   lacunary segments        N =  342 : 0.0047 | +0.0013 | 0.199
+  lacunary segments        N = 1366 : 0.0049 | +0.0015 | 0.381

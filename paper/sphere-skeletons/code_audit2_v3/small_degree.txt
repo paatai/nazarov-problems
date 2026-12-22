@@ -1,0 +1,20 @@
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:17: RuntimeWarning: divide by zero encountered in divide
+  v = 0.5 * (1 / d) @ A
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:17: RuntimeWarning: invalid value encountered in matmul
+  v = 0.5 * (1 / d) @ A
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:18: RuntimeWarning: invalid value encountered in subtract
+  return v - (v * x).sum(-1, keepdims=True) * x
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:55: RuntimeWarning: divide by zero encountered in divide
+  g = 0.5 * ((x @ A.T) / d).sum(1)
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:56: RuntimeWarning: divide by zero encountered in divide
+  h11 = -0.5 * (a1 * a1 / d ** 2).sum(1) + g
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:56: RuntimeWarning: invalid value encountered in add
+  h11 = -0.5 * (a1 * a1 / d ** 2).sum(1) + g
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:57: RuntimeWarning: divide by zero encountered in divide
+  h22 = -0.5 * (a2 * a2 / d ** 2).sum(1) + g
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:57: RuntimeWarning: invalid value encountered in add
+  h22 = -0.5 * (a2 * a2 / d ** 2).sum(1) + g
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:58: RuntimeWarning: divide by zero encountered in divide
+  h12 = -0.5 * (a1 * a2 / d ** 2).sum(1)
+/agent/repos/nazarov-problems/paper/sphere-skeletons/code_audit2_v3/flow.py:64: RuntimeWarning: invalid value encountered in sqrt
+  dist = np.sqrt(2 * d.min(1))
