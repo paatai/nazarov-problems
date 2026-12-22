@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B: target `volume-product-global` (fifth Busemann–Petty problem in high dimensions; volume product of intersection bodies)
 
-**Log (Pacific time, 22 December 2026).** 11:27 start. Read: the rules, `blind_statements_A.md` (md5 94b186d535f207cf6142cfe07d3f7a0c) and `blind_hints_A.md` (md5 277d0f44e7b6e21f467b96750b957636); level 2 from the start, as asked. No other file of the target folder and none of the forbidden files was opened. 11:36 proof plan for both theorems complete. 11:37–11:41 numerical checks. 11:43 writing of this report started. The literature was searched only after the proofs were written (Section 11).
+**Log (Pacific time, 22 December 2026).** 11:27 start. Read: the rules, `blind_statements_A.md` (md5 94b186d535f207cf6142cfe07d3f7a0c) and `blind_hints_A.md` (md5 277d0f44e7b6e21f467b96750b957636); level 2 from the start, as asked. No other file of the target folder and none of the forbidden files was opened. 11:36 proof plan for both theorems complete. 11:37–11:41 numerical checks. 11:44 first complete version of this report. 11:44–11:50 own second reading of all steps, additional checks, and the literature search (only after the proofs were written; see the disclosure in Section 11).
 
 ## 0. Verdicts
 
@@ -35,8 +35,8 @@ Let W, W′ be independent random points of S with the density r, and t = ⟨W,W
 **1.3. Tools.**
 - (T1) Borell: for a symmetric log-concave Y and p ≥ 1, E|⟨Y,θ⟩|^p ≤ C_p(E⟨Y,θ⟩²)^{p/2}.
 - (T2) An isotropic log-concave density on ℝ^m is at most C_m. A symmetric log-concave density f on ℝ with variance v satisfies c ≤ √v·f(0) ≤ C. Marginals of log-concave measures are log-concave.
-- (T3) Klartag: Var g(X) ≤ C log n·E|∇g(X)|² for isotropic log-concave X in ℝⁿ and locally Lipschitz g.
-- (T4) Carbery–Wright: for log-concave Y and a polynomial Q of degree ≤ k, (E|Q(Y)|^p)^{1/p} ≤ C_{k,p}E|Q(Y)|, p ≥ 1.
+- (T3) Klartag, *Logarithmic bounds for isoperimetry and slices of convex sets* (2023), Theorem 1.2 and (1.4): Var g(X) ≤ C log n·E|∇g(X)|² for isotropic log-concave X in ℝⁿ, n ≥ 2, and locally Lipschitz g with E|∇g(X)|² < ∞.
+- (T4) Carbery–Wright, Math. Res. Lett. 8 (2001), 233–248, Theorem 1 and its Corollary (stated for the uniform measure on a convex body, which is the case used here): for Y uniform in a convex body and a polynomial Q of degree ≤ k, (E|Q(Y)|^p)^{1/p} ≤ C_{k,p}E|Q(Y)|, p ≥ 1.
 - (T5) If P is a sum of spherical harmonics of even degrees ≤ k, k even, and q ≥ 2, then ‖P‖_q ≤ (q−1)^{k/2}‖P‖₂. *Proof.* Multiply the components by powers of |x|²: P is the restriction of a homogeneous polynomial of degree k. Let g be a standard Gaussian vector. Then E|P(g)|^q = E|g|^{kq}·‖P‖_q^q, and Gaussian hypercontractivity gives (E|P(g)|^q)^{1/q} ≤ (q−1)^{k/2}(E|P(g)|²)^{1/2} = (q−1)^{k/2}(E|g|^{2k})^{1/2}‖P‖₂. Since (E|g|^{kq})^{1/q} ≥ (E|g|^{2k})^{1/2}, the claim follows. ∎
 - (T6) Funk–Hecke: let dm(t) = const·(1−t²)^{(n−3)/2}dt be the law of ⟨w,w′⟩ under σ⊗σ, and P_k the Legendre polynomial of degree k in dimension n (P_k(1) = 1, |P_k| ≤ 1). If ∫|g|dm < ∞, the operator with the kernel g(⟨w,w′⟩) acts on ℋ_k as the number λ_k(g) = ∫gP_kdm.
 - Busemann's theorem, the Brunn–Minkowski theorem and the Blaschke–Santaló inequality.
@@ -197,16 +197,25 @@ See the second table in Section 0. In more detail:
 3. Correct for K in the position of step 1. Moments alone give only S ≤ C/n. The gain comes from two applications of the Poincaré inequality, to P_{kl} and to V_i.
 4. Correct. Without a bound for ∫δ|ΔG| the integration by parts does not close; S alone does not control this term.
 5. Correct. "Equality-free form" means the inequality of Blaschke–Santaló together with Jensen's inequality.
-6. Correct. Any power larger than about n^{−7} would be enough in place of n^{−20}.
+6. Correct. The order n^{−20} is more than enough: with η ≤ n^{−s} Step 1 gives |G−1| ≤ Cn^{(1−s)/2}, and Steps 2 and 3 work for every s > 3.
 
 ## 10. Special cases and numerical checks (evidence only)
 
 - *Theorem 1 is not trivially true or false.* Ellipsoids satisfy the hypothesis in every dimension. For n = 2 the theorem is false: A_K(u) = 2ρ(u′) with u′ ⊥ u, and the bodies with h_K(u)ρ(u′) constant (Radon curves) need not be ellipses. So a lower bound for n is necessary.
 - *Linearization.* For r = 1+εQ, Q ∈ ℋ_k, the equation h_KA_K = const reads 1 = −(n−1)μ_k to the first order. This holds for k = 2 (ellipsoids), and |(n−1)μ₄| = 3/(n+1) < 1. This agrees with the contraction D ≤ Cn^{−2}D in Section 8.
-- *Ball.* Equality in Theorem 2 holds for ellipsoids, since IK is an ellipsoid then.
+- *Ball.* For ellipsoids |IK|·|(IK)°| = κ_n², since IK is an ellipsoid then.
+- *The power of n in Theorem 2 is best possible (second-order computation, not proved).* The proof gives 1−CΛ²/n, where Λ is the Poincaré constant; a dimension-free Poincaré constant would give 1−C/n. For the cube the degree-4 part of G is about 1−0.15(Σu_i⁴−3/(n+2)), and for G = 1+(degree 4) the second-order expansion of the volume product is 1−n(n+4)Var ψ. This is about 1−0.54/n. The cube also shows that the order √n of ‖r₄‖₂ in Lemma 5 is right (‖r₄‖₂²/n ≈ 0.063 for n = 80; `second_order.py`).
 - `code_blind_B/identities.py`: the kernel identities of Lemma 3 and the value of λ_{4,2} (n = 7, 10, 20, 60; k ≤ 12): no failure; b_j > 0 for j ≤ 20000; Lemma 6 at 72 points of 12 random bodies in ℝ³: satisfied.
-- `code_blind_B/revolution.py`: bodies of revolution |x₁/A|^p+|x′|^p ≤ 1 in the position r₂ = 0; see `revolution.txt`.
+@@REV@@
 
 ## 11. Literature
 
-(To be written after the search.)
+Searched from 11:46 PT, after the proofs had been written down (first version of this report: 11:44 PT).
+
+*Disclosure.* The first web search (about 11:47 PT) returned, among other results, a snippet of an older public copy of this repository: the row on problem N112 of its overview table. It speaks of faces of solutions and of bodies of revolution in even dimensions, and says nothing about the two theorems or about a method for them. I did not open the page, stopped that search, and used only the arXiv interface and the named papers afterwards.
+
+- **The question** is Problem 5 of Busemann and Petty (1956), for n ≥ 3. M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin (arXiv:2101.08384) solve Problems 5 and 8 for bodies close to the ball in the Banach–Mazur distance. Their closeness depends on n, and the linearization is the contraction 3/(n+1) of Section 10. No global result in high dimensions was found on arXiv (queries: "Busemann–Petty" with "fifth"; "Busemann–Petty problems"; "intersection body/bodies" in titles, and with "polar" and "volume product" in abstracts).
+- E. Milman, S. Shabelman, A. Yehudayoff (arXiv:2408.08171) prove for n ≥ 3 that I²K = cK only for ellipsoids. This is another equation: Problem 5 is K = c(IK)°.
+- For Theorem 2 no lower bound of this kind was found. The upper bound |IK|·|(IK)°| ≤ κ_n² is the Blaschke–Santaló inequality.
+- **Verdict:** Theorems 1 and 2 are new as far as I can tell. The ingredients (Klartag's theorem, Carbery–Wright, hypercontractivity, Funk–Hecke, Blaschke–Santaló) are known. A copy of the original paper of 1956 was not consulted.
+- Checked in the sources: Klartag (arXiv:2303.14938v2), Theorem 1.2, (1.3), (1.4); Carbery–Wright, Theorem 1 with its Corollary. The other tools are textbook facts and were not looked up.

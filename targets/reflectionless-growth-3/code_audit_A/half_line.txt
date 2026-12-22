@@ -9,3 +9,7 @@ beta weights    n | harmonic G1, G2, G5 | relative differences of G_1..G_5: cube
   cr = np.cumsum((dif*right)[:, ::-1], 1)[:, ::-1]; cl = np.cumsum(dif*left, 1)
 /agent/repos/nazarov-problems/targets/reflectionless-growth-3/code_audit_A/gaps.py:37: RuntimeWarning: invalid value encountered in divide
   s = np.linalg.solve(b*np.eye(n)+J/R[:, None], e); t = min(1.0, 1.5/np.max(np.abs(s))); m0 = np.max(np.abs(e))
+
+real	1m40.022s
+user	0m16.231s
+sys	0m2.336s

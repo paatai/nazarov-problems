@@ -87,6 +87,7 @@ static long cnt[8];
 bool boxB(const Box &x) {
   I y[3]; for (int k = 0; k < 3; k++) y[k] = {x.lo[k], x.hi[k]};
   if (y[0].hi < y[1].lo || y[1].hi < y[2].lo) { cnt[0]++; return true; }                       // order y1>=y2>=y3
+  if (y[1].lo + y[2].lo > 1e-14) { cnt[0]++; return true; }                                     // y2+y3<=0 (constructor_A.md, (6.2))
   I d12 = {x.lo[3], x.hi[3]}, d23 = {x.lo[4], x.hi[4]}; if (d12.hi + d23.hi < PI - 1e-12) { cnt[0]++; return true; }
   I d31 = {max(2 * PI - d12.hi - d23.hi - 1e-14, 0.0), min(2 * PI - d12.lo - d23.lo + 1e-14, PI + 1e-14)};
   I one = {1, 1}, r[3]; for (int k = 0; k < 3; k++) r[k] = isqrt(one - sqr(y[k]));
