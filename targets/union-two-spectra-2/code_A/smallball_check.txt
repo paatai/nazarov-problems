@@ -1,0 +1,2 @@
+p=2 vertices=14 edges=21 avg degree=3.0: largest P(|f|<=eps) found for eps=(0.02, 0.1, 0.3): [0.0009 0.0206 0.1592]
+p=3 vertices=26 edges=52 avg degree=4.0: largest P(|f|<=eps) found for eps=(0.02, 0.1, 0.3): [0.0009 0.0187 0.1056]

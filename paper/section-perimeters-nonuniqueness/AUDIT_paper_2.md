@@ -61,3 +61,18 @@ They were written for this audit and use neither the scripts of the paper nor th
 ## 5. Status of the problem
 
 The paper supports "solved (negative answer)" for the question about two bodies in R^3. This should not be extended to constant perimeters (one body a ball) or to n >= 4. When I wrote this, the target folder contained no finished blind reconstruction.
+
+## Addendum (22 December 2026, 07:18 PT, at the merge): the parts that were rewritten after this audit
+
+The audit above refers to `main.tex` with md5 4ee8babfc10c378d333d80a5b9ac9eb8. The writer changed the text later (md5 d90d9ed5dfb36b0ecc43a28c4a4d3c7a; all six points of Section 1 are included there). I read the complete difference of the two files and checked the new proofs from the beginning, before I read the report of paper audit 1. Result: **all correct, no new issue.**
+
+| New or changed part | What I checked |
+|---|---|
+| Section 2.1, Lemmas 2.2 and 2.3 (weights of finite smoothness, all H^k) | the symmetries of the rotated weights; the sum over the two degrees; density of smooth functions; the index along the path to the weight 1 |
+| Lemma 2.4 (the perimeter map is analytic from H^k to H^(k+1/2)) | every product has at most one factor with more than k/2 rotations; the integration by parts moves the derivative along the circle to the other factors; c' is even in the direction (the parity of the derivatives of E in p compensates the number of factors with a derivative along the circle); c' contains derivatives of order at most k/2+2, so k-2 >= m_0+k/2+2 is what is needed, and this is k >= 2m_0+8; passage from smooth functions to H^k |
+| Proof of Proposition 3.1 without the theorem of Nash and Moser | Step 1: the implicit function theorem in H^k, D m = S at e = 0. Step 3: the bordered operator on the whole space of even functions is stable for weights close in C^(m_0+k_0+1), and k-2 >= m_0+k_0+3 gives this; in the differentiated identity all terms with at least two blocks lie in H^(k_0+3/2), so (3.6) gains one derivative; induction |
+| Proposition 3.2(ii) (local diffeomorphism) and the sentence on perimeter functions in Section 1.3 | inverse function theorem; H^k-closeness with k >= 4 gives closeness in C^2, hence convexity |
+| Theorem 1(a), last sentence, and Step 5 in Section 10 | the parameter tau_i is chosen before m; the value of the gauge function at the pole does not depend on tau, so no two pairs are dilates of each other |
+| Corrections in Lemma 5.1, Section 6.1, Lemma 6.3, Remark 7.2, Lemma 8.2 | correct |
+
+The defaults of `code/pair_aspect3.py` are now those of the stored output; a new run agrees with it.

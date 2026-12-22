@@ -6,10 +6,10 @@ Section 3. Weights w with w.m >= 0 at all half and full vertex types, w.m > 0 at
   angles ['60', '72', '78', '150'] weight None half and full types: [(3, 0, 0, 0), (0, 5, 0, 0), (1, 0, 0, 2), (1, 1, 1, 1), (1, 2, 2, 0), (6, 0, 0, 0)]
   angles ['60', '70', '80', '150'] weight None half and full types: [(3, 0, 0, 0), (0, 3, 0, 1), (0, 4, 1, 0), (1, 0, 0, 2), (1, 1, 1, 1), (1, 2, 2, 0), (2, 0, 3, 0), (6, 0, 0, 0)]
 Section 7.2. Real character (-1)^(theta/20): area at the zero of l, norm from F3
-  angles [20, 80, 120, 140] signs of the sides [1, -1, 1, 1] norm {2: 3, 3: 2}
-  angles [20, 80, 140, 120] signs of the sides [1, -1, -1, 1] norm {2: 3, 3: 2}
-  angles [20, 120, 80, 140] signs of the sides [1, -1, 1, 1] norm {2: 3}
-  angles [60, 40, 160, 100] signs of the sides [1, -1, 1, 1] norm {2: 3, 3: 2}
+  angles [20, 80, 120, 140] signs of the sides [1, -1, 1, 1] norm -72 {2: 3, 3: 2}
+  angles [20, 80, 140, 120] signs of the sides [1, -1, -1, 1] norm -72 {2: 3, 3: 2}
+  angles [20, 120, 80, 140] signs of the sides [1, -1, 1, 1] norm -8 {2: 3}
+  angles [60, 40, 160, 100] signs of the sides [1, -1, 1, 1] norm 72 {2: 3, 3: 2}
 Section 7.3. P l(s) + R conj(l)(s) = 0 at a null vector s: four quadratic forms in (P,R) over Q(zeta8); norms of their resultants
   angles [15, 90, 120, 135] norms [{3: 8, 2: -4}, {2: -8}, {3: 4, 2: -4}, {2: -4}, 'ZERO', {2: -4}]
   angles [15, 90, 135, 120] norms ['ZERO', {2: -8}, 'ZERO', {2: -4}, 'ZERO', {2: -4}]

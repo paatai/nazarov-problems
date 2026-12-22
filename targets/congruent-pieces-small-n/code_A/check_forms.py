@@ -30,7 +30,7 @@ show('60,90,60,150',(60,90,60,150),(g,h,R3*g-h,R3*h-g),(R3*h,-R3*g),2*R3*g*h-g**
 show('pentagon 60,90,120,150,120',(60,90,120,150,120),((1+mu)*(R3*g+h),g-R3*h,g+R3*h,mu*(R3*g+h),R3*g-h),(2*R3*g,2*R3*h),2*mu*(3*g**2-h**2)+4*(g**2-h**2))
 show('pentagon 60,90,150,120,120',(60,90,150,120,120),((c+1)*(a-R3*b),3*b,a-R3*b,c*a-(c+1)*R3*b,a+R3*b),(3*a,-3*b),(2*c+1)*a**2-(6*c+9)*b**2)
 show('pentagon 120,60,60,150,150',(120,60,60,150,150),(x,y,x-w,R3*w,y-x-w),(3*x,R3*w),x*(2*y-x)-w**2)
-# general solutions of the closure equations have the right dimension: check that the parametrisations are complete
+# identities for all angles (60,t,120,180-t)
 # (60,t,120,180-t): (a+c) sin(30-t/2) = (b-d) sin(30+t/2) and 3(ad+bc) = (a+d)^2-(b-c)^2 , area = ad+bc
 t=sp.symbols('t',real=True); A_,B_,C_,D_=sp.symbols('A B C D',real=True)
 z=sp.pi/6; th=[0,sp.pi-t,sp.pi-t+sp.pi/3,4*sp.pi/3]; s=[A_,B_,C_,D_]

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 — `paper/almost-centered-lower-bounds` (N029), draft 1
 
-Tuesday 22 December 2026, 06:59–07:30 PT. The report of the other auditor was not opened.
+Tuesday 22 December 2026, 06:59–07:19 PT. The report of the other auditor was not opened.
 Audited file: `main.tex`, md5 f7157c844c52eacd46ab63b4855bbe1e (938 lines, 18 pages), the same at the start and at the end.
 
 ## Verdict: ACCEPT WITH FIXES
@@ -55,9 +55,9 @@ I derived every step again. "Correct" means: complete and correct as printed. In
 6. *Theorem 2.* (6.1) uses only that S is convex and that the slabs are periodic in x₁: at most L intervals on every line, error Lδ, for every K. The limit δ → 0, then ε → 0, is right, since the sets {M1_G ≥ s} are bounded.
 7. *Theorem 3(a).* 2^p·16κ5ⁿ(8/5)^p = ½; both uses of Vitali's lemma are correct (radii bounded for fixed k; factors 4 → 20 and 2/5 → 2). F_k = f_k where f ≥ 2^{k+1}. c(n,p) does not depend on K, because (7.1) is a normalization by a linear map.
 8. *Balls.* Theorem 3(a) and (c) give the exact order λ² for p > n/(n−2). For p = n/(n−2): ∫u_R^p = |B|(1+n log R), the part |x| ≥ 2R is O(1), so ε* ≤ (1+λ)ⁿ − 1. The paper says correctly that the order at this exponent is open.
-9. *C³ boundary.* d ∈ C³ and T ∈ C², so Ψ = dTχ(d) is C² up to the boundary with inner normal derivative τ; the sign in (8.5) is right.
-10. *Polytopes.* Hoffman's theorem gives (8.6); the cut-off near the faces of dimension n−2 costs O(λs) → 0, so ΔΨ_t has no singular part there. Lemma 8.4: 1/D_t ≤ 1/dist(·,P), two-dimensional integral over |y″| < s; comparison of the potentials for |ξ| ≥ 2R and |ξ| ≤ 2R. Prop. 8.5: Λ is chosen after the constants, and C/Λ ≤ c_θ/2.
-11. *Compactness (8.4).* (8.12) at the point x_j outside Y_j; relative compactness in L¹(RK) from the self-adjointness of A_s; F̂(0) ≤ 1; the averages over v_j + K converge.
+9. *C³ boundary.* d ∈ C³ and T ∈ C², so Ψ = dTχ(d) is C² up to the boundary with inner normal derivative τ; the sign in (8.4) is right.
+10. *Polytopes.* Hoffman's theorem gives (8.5); the cut-off near the faces of dimension n−2 costs O(λs) → 0, so ΔΨ_t has no singular part there. Lemma 8.4: 1/D_t ≤ 1/dist(·,P), two-dimensional integral over |y″| < s; comparison of the potentials for |ξ| ≥ 2R and |ξ| ≤ 2R. Prop. 8.5: Λ is chosen after the constants, and C/Λ ≤ c_θ/2.
+11. *Compactness (Section 8.4).* (8.9) at the point x_j outside Y_j; relative compactness in L¹(RK) from the self-adjointness of A_s; F̂(0) ≤ 1; the averages over v_j + K converge.
 12. *Lemma 9.2.* Moments of ζ, exponent C₁ν/s², J₁ ≤ 3ν, J₂ ≤ 1 + 3C₂ν; J₃: values at the end points (4e^{C₁/2}ν/n)^{n/2} and e^{C₁}ν^{n/2}, ∫ds/s = ½log(n/4), and n·log n·2^{−n} is bounded. The case n = p = 3 is the only one that is excluded.
 
 **Tests with own code** (evidence only, `code_audit1/`). `check_lemma92.py`: the smallest constant in Lemma 9.2 for |y−z|^{2−n} and for (1+|y|²)^{−(n−2)/2}, three values of α, n = 3 to 160: bounded in n (α = 5/6: between 0.9 and 4.0). `check_cube.py`: Proposition 8.5 for the cube in ℝ³ and F = |x|^{−1/2}: the excess divided by λ² stays below 6 for λ from 0.2 to 0.0125.

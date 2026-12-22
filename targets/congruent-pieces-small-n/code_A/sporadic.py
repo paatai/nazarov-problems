@@ -88,7 +88,7 @@ class Shape:
         for f in range(2,s.k):
             v=[s.F.zero() for _ in range(s.k)]; v[f]=s.F.one(); v[1]=-(s.sin[f]/s.sin[1]); v[0]=-(v[1]*s.cos[1]+s.cos[f]); s.basis.append(v)
         for v in s.basis:                                                         # integral at all primes >= 5
-            assert all(set(sympy.factorint(x.denominator))<={2,3} for y in v for x in y.v)
+            assert all(set(sympy.factorint(x.denominator))<={2,3} for y in v for x in y.v) and set(factor(s.sin[1].norm()))<={2,3}
             assert sum((a*b for a,b in zip(v,s.cos)),s.F.zero()).iszero() and sum((a*b for a,b in zip(v,s.sin)),s.F.zero()).iszero()
     def B(s,v,w):
         r=s.F.zero()
@@ -118,7 +118,8 @@ print('Section 7.2. Real character (-1)^(theta/20): area at the zero of l, norm 
 for name,al,ps in [('20,80,120,140',(1,4,6,7),[(0,1,2,3),(0,1,3,2),(0,2,1,3)]),('60,40,160,100',(3,2,8,5),[(0,1,2,3)])]:
     for p in ps:
         o=tuple(al[i] for i in p); S=Shape(o,20); chi=[(-1)**t for t in S.th]; l=[dot(chi,b,S.F) for b in S.basis]
-        print('  angles',[20*x for x in o],'signs of the sides',chi,'norm',factor(S.A(zero_of(l,S.basis)).norm()))
+        nm=S.A(zero_of(l,S.basis)).norm(); f=factor(nm); assert f!='ZERO' and set(f)<={2,3}
+        print('  angles',[20*x for x in o],'signs of the sides',chi,'norm',nm,f)
 # ------------------------------------------------------------------ Section 7.3: multiples of 15, chi = zeta8^(theta/15)
 def zmul(i,j): v=[0]*4; e=i+j; v[e%4]=1 if e<4 else -1; return v
 Q8=Algebra(4,[[zmul(i,j) for j in range(4)] for i in range(4)])
@@ -157,6 +158,8 @@ for al in [(1,6,8,9),(1,6,9,8),(1,8,6,9),(2,3,8,11),(2,3,11,8),(2,8,3,11)]:
 print('Section 8.4 (a). Orders a b d e c and a b e d c, third side = kappa * second side, outer sides consist of ab and ca')
 def kernel(f,basis):
     piv=next(i for i in range(3) if not f[i].iszero()); out=[]
+    assert set(factor(f[piv].norm()))<={2,3}                    # the pivot is a unit at all primes >= 5; f has integral coefficients there
+    assert all(set(sympy.factorint(x.denominator))<={2,3} for y in f for x in y.v)
     for o in range(3):
         if o!=piv: c=f[o]/f[piv]; out.append([x-c*y for x,y in zip(basis[o],basis[piv])])
     return out

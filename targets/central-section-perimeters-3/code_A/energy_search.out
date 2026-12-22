@@ -10,3 +10,6 @@ prolate 3: total/D=0.6957 Zstar/D=0.0554 nonloc/D=-0.00267 D=0.474
 [91] best total/D=0.1974 D=0.4086 ratio=2.167 | min Zstar/D=0.0830 (D=0.108) | max |nonloc|/D=0.00765
 [182] best total/D=0.1955 D=0.3870 ratio=2.103 | min Zstar/D=0.0702 (D=0.170) | max |nonloc|/D=0.00765
 [195] best total/D=0.1880 D=0.4315 ratio=2.139 | min Zstar/D=0.0702 (D=0.170) | max |nonloc|/D=0.00765
+[546] best total/D=0.1852 D=0.4724 ratio=2.247 | min Zstar/D=0.0573 (D=0.683) | max |nonloc|/D=0.00878
+[559] best total/D=0.1783 D=0.5177 ratio=2.240 | min Zstar/D=0.0573 (D=0.683) | max |nonloc|/D=0.00878
+[806] best total/D=0.1652 D=1.1361 ratio=3.079 | min Zstar/D=0.0573 (D=0.683) | max |nonloc|/D=0.02089

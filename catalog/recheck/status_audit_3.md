@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 (recorded 06:09 PT), N115 (06:34 PT), N125 (06:40 PT) and N095 (07:10 PT) are included. N186 is still recorded as partial; it is looked at again at the end.
 
-Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exceptions: the short proof on the sheet N161, the proof of N125, and the proof for all cubes in N049).
+Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exceptions: the short proof on the sheet N161, the proof of N125, the proof for all cubes in N049, and Theorem 1 of N186).
 
 ## Table
 
@@ -12,7 +12,7 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 |---|---|---|---|
 | N029 | **B** | Answers the question that the source asks in words (how does the gain depend on the dimension): no decay. If the question is read as in the title of the sheet ("on n and on λ"), the order in λ is known only in part | `short_title` said "order λ²" without the restrictions: **applied** 06:41 PT; sheet and `our_status` are right |
 | N067 | **A** | Both points are answered: the mean is less than 8 (it is exactly 8 if a basin is counted once for each of its sectors), and −log P(M ≥ m) is of order m | none |
-| N235 | **B** | "u_j(t) ≤ 100, say": answered with an absolute constant; the literal number 100 is not proved | none: sheet, `our_status` and `short_title` say so |
+| N235 | **B** | "u_j(t) ≤ 100, say": answered with an absolute constant; the literal number 100 is not proved | none for the reading: sheet, `our_status` and `short_title` say so. The last sentence of `our_status` ("version 2 is in preparation") is outdated since 07:04 PT |
 | N049 | **B** | Every pair (p,q) is decided for test functions on the dyadic cubes, which is the setting of the source. With test functions on every cube, as the problem is stated by Martikainen–Mourgoglou–Tolsa, the negative half is recorded only for p, q < 2; for max(p,q) ≥ 2 a proof exists that waited for a second check | **A** if my second reading below is accepted (texts below); otherwise "dyadic" in `short_title` |
 | N181 | **A** | The counterexample is in the class of the question: A bounded and self-adjoint (even compact, injective, positive), 𝒢 with all conditions of (1.2), bounded and even small solutions (the question for Lipschitz 𝒢 is a separate problem, N182) | none |
 | N188 | **B** | The source does not say which condition replaces "log b/log a irrational" for several ratios. Disproved under two readings (irrational for some pair; for all pairs), open under a third one (no exact relation between products of ratios) | `short_title` should name the open case; sheet and `our_status` are right |
@@ -27,7 +27,7 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 
 No C. No earlier complete solution was found for any of these problems.
 
-N029 and N092 are applied. The other proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N188, N115, N095, two versions for N049, optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
+N029 and N092 are applied. The other proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N188, N115, N095, N235, two versions for N049, optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
 
 ## Details for B, with replacement texts
 
@@ -40,7 +40,8 @@ N029 and N092 are applied. The other proposals for the index are ready as files 
 > Lower bounds for uncentered and almost centered maximal functions do not decay with the dimension, for any symmetric convex body (solved); the order in the centring parameter λ is known only in part
 
 ### N235
-*Source* (archived page, problem 7): "Can one conclude that u_j(t) ≤ 100, say, for all j and for all t." The quotation is exact. "Say" makes the number an example, so an absolute constant is the natural reading. Under the literal reading the question is open; proved are u_k ≤ 100 for the sites k ≤ 6800 and growing explicit bounds. All three texts say this. No change.
+*Source* (archived page, problem 7): "Can one conclude that u_j(t) ≤ 100, say, for all j and for all t." The quotation is exact. "Say" makes the number an example, so an absolute constant is the natural reading. Under the literal reading the question is open; proved are u_k ≤ 100 for the sites k ≤ 6800 and growing explicit bounds. All three texts say this. *Only the last sentence of `our_status` is outdated:* version 2 of the paper is final since 07:04 PT. File `N235.yaml` replaces it by
+> Paper final (version 2: the theorem with proof; version 1 contains more explicit bounds and was written before the theorem)
 
 ### N049
 *Source* (arXiv:1206.0907v2): Definition 2.3 and Theorem 2.10 use systems "indexed by all dyadic cubes"; the abstract says "Every cube is assumed to support two non-degenerate functions". Martikainen–Mourgoglou–Tolsa (arXiv:1512.02950, p. 1) state the problem with a test function "for every cube Q". So the second reading is reasonable.
@@ -102,7 +103,7 @@ The `short_title` does not say that a case is open.
 ### N115
 *Source* (authors' preprint of the survey, Section 7, p. 22): "Problem 4. (Gardner [Ga, Problem 7.6]). Let K₁ and K₂ be two origin-symmetric convex bodies in ℝ³ whose central sections have equal perimeters. Does it follow that K₁ = K₂?" and, after Problem 5, "We do not know the answer to any of these questions even in a small neighborhood of the unit ball." Exact.
 *Reading used:* the question without the last sentence. Answered completely (no). The counterexample is inside the class: origin-symmetric, convex, dimension 3, all central sections; it is smooth with positive curvature, and the bodies need not be congruent.
-*The last sentence:* for bodies close to the ball the answer is yes in the C² sense (item (i) of the sheet), and open for bodies that are close only in the Hausdorff metric. The sheet ("What remains open", (2)) and `our_status` say this. In N109 and N116, where the same sentence of the survey applies, the examples are near the ball; here they are not, so the short title should not leave this open.
+*The last sentence:* near the ball the answer is yes if one of the two bodies is C²-close to the ball (since the update of 07:15 PT the other one may be close to it in the Hausdorff metric only), and open if both are close only in the Hausdorff metric. The sheet and `our_status` say this. In N109 and N116, where the same sentence of the survey applies, the examples are near the ball; here they are not, so the short title should not leave this open.
 *Replacement for `short_title`* (193 characters, file `N115.yaml`):
 > Origin-symmetric convex bodies in ℝ³ are not determined by the perimeters of their central sections: smooth counterexamples, far from the ball (for bodies C²-close to the ball uniqueness holds)
 
@@ -116,6 +117,14 @@ The `short_title` does not say that a case is open.
 > (Two further readers have checked the proofs, but there is no blind reconstruction, for: the joint tails, the statement on αn^m components, the upper bound for κ components of band-limited fields, and in part (a) the fields with compactly supported spectral density at levels ℓ ≠ 0 or in sets other than cubes.)
 
 *Literature.* arXiv (newest papers on nodal components, concentration, Kostlan), web search 07:12 PT: nothing beyond the works named on the sheet.
+
+### N186 (not yet recorded; state of 07:25 PT)
+The index still says partial. Hostile audit A: all claims valid. Blind reconstruction (07:16 PT): necessity, the equivalences 2 ⟺ 3 ⟺ 4, Theorem 2 and most corollaries valid; the sufficiency half of Theorem 1 not reconstructed.
+*Second reading.* I read the proof of Theorem 1 in `targets/bernoulli-factory-moments-2/constructor_A.md` (md5 9119fd8d710ef3ae6e020f95f2bda513) line by line, Sections 2–7, both directions. **VALID, no correction needed**, for (U) and (P) and every α > 0. Not read: Section 8 (Theorem 2) and Section 9 (corollaries). No own numerical test.
+*Verdict if it is recorded as solved:* **B**. The source asks "which functions f can be simulated with a finite α moment" and adds "We suspect that the precise criterion should involve the Besov smoothness of f, with proper attention to boundary effects". Theorem 1 answers "which functions" by a necessary and sufficient condition on f alone. But the condition contains a free ranking of the scales for every pair (scale, point); who reads the question as asking for a norm or an explicit formula will call it partly answered, and the suspected form (a usual Besov condition) is false.
+*What the texts must say then.* (1) Headline, `our_status` and `short_title`: "by local approximation numbers, with a free ranking of the scales". (2) Open: a criterion without a free choice, for example a formula for the best ranking. (3) B^{2α}_{∞,1} is sufficient and not necessary; B^{2α}_{∞,∞} is necessary and not sufficient. (4) Literature: the unrefereed preprint of C. D. Long (12 December 2026) has a dual characterization of the attainable moments and proves that the local condition fails in both directions; both complete readings of this project call its Theorem 1.1 correct but a reformulation. The literature status can then not stay "UNCLEAR"; "PARTIALLY SOLVED (preprint)" is what both readings recommend.
+*Possible `short_title`* (194 characters):
+> Bernoulli factories with a finite α-th moment: the functions f are characterized by errors of local polynomial approximation, with a free ranking of the scales; no usual Besov condition is exact
 
 ## Remarks on A
 

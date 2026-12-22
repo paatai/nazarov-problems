@@ -2,15 +2,19 @@ Curated by Paata Ivanisvili
 
 # STATUS — `paper/section-perimeters-nonuniqueness/` (N115; relation to N114)
 
-**Status: DRAFT 1, waits for the checks and for two paper audits.** (The checks of the target are recorded as VERIFIED in its `AUDIT.md` since 06:34 PT; hostile audit B was still open at that time.) Written on 22 December 2026, 05:20 PT to 06:53 PT.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Title: *Origin-symmetric convex bodies are not determined by the perimeters of their central sections* (amsart, 21 pages).
+Version 1, 22 December 2026, 07:18 PT (draft 1: 05:20 to 06:53 PT). The target is VERIFIED (`targets/central-section-perimeters-2/AUDIT.md`).
+
+Title: *Origin-symmetric convex bodies are not determined by the perimeters of their central sections* (amsart, 22 pages).
 Target: `targets/central-section-perimeters-2`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | `d90d9ed5dfb36b0ecc43a28c4a4d3c7a` |
-| `main.pdf` | `61ec19553bf0c3ca4de90f35f2d8c5c5` |
+| `main.tex` | `f5decf588d876648fbaec4827eb679f0` |
+| `main.pdf` | `c0ec3eab0fd36400e5083653e20e2bfb` |
+| `AUDIT_paper_1.md` | `50879eb700fb4e23b0215ac658afbbc3` |
+| `AUDIT_paper_2.md` (with an addendum) | `aac5ab5b95ad474ab1a008f020a57df2` |
 | `code/check_formulas.out` | `29ea395be98ba18a45d912bdbf81b690` |
 | `code/check_formulas.py` | `dc96037744fb864b77db74a6fee994b7` |
 | `code/constant_perimeters_search.out` | `c5f330eda6ae8798842bd9849d9db385` |
@@ -36,13 +40,16 @@ Sources used: `constructor_A.md` md5 `fc09eb04138bbc0236feb6e4db0fd3e3` (the fro
 3. **The Nash-Moser theorem is not used any more.** Following Section 1 of the blind reconstruction, Lemma 2.4 shows that the perimeter map is analytic from H^k to H^{k+1/2} (integration by parts along the circles), so the implicit function theorem in Banach spaces is sufficient in Proposition 3.1; the smoothness of the solutions is Step 3 of its proof. The text is written for gauge functions, and the smoothness is proved with a bordered operator instead of a calculus for weights of finite smoothness.
 4. Lemma 2.3 (ellipticity) is proved with the explicit kernel of the operator R T_omega on the projective plane, not with Egorov's theorem.
 5. Smoothing (Section 8.3): the second derivative is changed only inside (0, v_c), so the body coincides with the exact spherical ends for z/rho >= v_c. This simplifies Lemma 9.1.
-6. **New, not covered by the checks of the target; to be checked by the paper auditors:** Proposition 3.2 (for an open dense set of bodies the perimeter map is a local diffeomorphism; short complete proof; not used elsewhere); Remark 7.2 (why the mode 2 does not work; not used); in Section 1.3 the remark that the central section of a symmetric body has the largest perimeter among the parallel ones; in Section 1.5 the remark that a negative answer in dimension n implies one in dimension n-1 for the same k and i.
+6. **New, not covered by the checks of the target; checked and found correct by both paper auditors:** Proposition 3.2 (for an open dense set of bodies the perimeter map is a local diffeomorphism; short complete proof; not used elsewhere); Remark 7.2 (why the mode 2 does not work; not used); in Section 1.3 the remark that the central section of a symmetric body has the largest perimeter among the parallel ones; in Section 1.5 the remark that a negative answer in dimension n implies one in dimension n-1 for the same k and i.
 7. No theorem for dimensions n >= 4 or for other intrinsic volumes: the proof does not give one. Section 1.5 says what is missing.
 8. The change of sign (Sections 5 to 9) follows the report. The blind reconstruction has another proof of it (long ellipsoids of revolution); it is not in the paper.
 9. Two readers who saw only the draft found no error in the proofs; their minor points are included.
 
-## The paper audits and the present text
-Paper audit 2 (`AUDIT_paper_2.md`, 06:23 PT: ACCEPT WITH FIXES, 6 MINOR) and the start of paper audit 1 refer to an earlier state of the draft (`main.tex` md5 4ee8babfc10c378d333d80a5b9ac9eb8, 05:53 PT). All six points of audit 2 are included in the present text, so its `fixes.diff` must not be applied. **Changed since that state, to be read again by both auditors:** Section 2.1 (spaces W^m), Section 2.2 (Lemmas 2.2 to 2.4), Section 3.2 with the proof of Proposition 3.1 (no Nash-Moser theorem), Proposition 3.2(ii), Theorem 1(a) (last sentence) with Step 5 in Section 10, and the sentences in Sections 1.3 and 1.6 that belong to these changes. The other changes are corrections of single words and estimates (Lemma 5.1, Section 6.1, Lemma 6.3, Remark 7.2, Lemma 8.2).
+## The paper audits and the final text
+- **Paper audit 1** (07:04 PT, on draft 1 with md5 d90d9ed5dfb36b0ecc43a28c4a4d3c7a): ACCEPT WITH FIXES, 0 fatal, 0 major, 5 minor. All five applied exactly as in `code_audit1/fixes.diff`: coordinates of the harmonics and meaning of the accuracy in Section 11.2, the statement attributed to [He26] in Section 1.3, the letters of two numbers in Section 8.3, the choice of m_0 in Lemma 2.2.
+- **Paper audit 2** (06:23 PT, on an earlier state with md5 4ee8babfc10c378d333d80a5b9ac9eb8): ACCEPT WITH FIXES, 0 fatal, 0 major, 6 minor. All six were already included in draft 1 (checked again at the merge), so `code_audit2/fixes.diff` was not applied. The parts that were rewritten after this audit (Section 2, Section 3.2, Proposition 3.2(ii), Theorem 1(a), Step 5 in Section 10) were read by both auditors; see the addendum in `AUDIT_paper_2.md`. No new issue.
+- **Added at the merge, not in the audits** (ordered by the coordinator): one sentence in Section 1.3 on the local uniqueness theorem for convex bodies near the ball (N114, `targets/central-section-perimeters-3`, audit and blind reconstruction VALID; cited as [P2]), and the corresponding correction in Section 1.4 (constant perimeters: the answer is positive also near the ball in the Hausdorff metric). The label [P] is now [P1]. No theorem and no proof changed.
+- Deviations from the audits: none.
 
 ## What a referee should check first
 1. Lemma 6.3 (decay along the side, uniform in the length) and Lemma 9.2 (limit of the determinant).

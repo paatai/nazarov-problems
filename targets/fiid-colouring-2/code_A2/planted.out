@@ -1,0 +1,113 @@
+Curated by Paata Ivanisvili
+Output of planted.cpp (Section 5 of constructor_A2.md). Numerical experiment, not a proof. law 1: erasures; law 0: Gaussian channel.
+Populations: 80000/80 iterations for (8,4),(9,4),(5,3),(11,5),(12,5),(13,5); 60000/60 for (15,6),(17,6),(16,6) and the Gaussian runs;
+150000/250 for the finer (12,5) runs; 40000/50 for (20,7). The seed is fixed in the program.
+d=8 q=4 law 1 t=0.000: P(correct) free 0.2500 rec 0.2500   L2 0.7778  L1 2.3333
+d=8 q=4 law 1 t=0.030: P(correct) free 0.3529 rec 0.3505   L2 0.7937  L1 2.2042
+d=8 q=4 law 1 t=0.060: P(correct) free 0.4609 rec 0.4616   L2 0.8274  L1 2.0841
+d=8 q=4 law 1 t=0.090: P(correct) free 0.5836 rec 0.5838   L2 0.8695  L1 1.9413
+d=8 q=4 law 1 t=0.120: P(correct) free 0.7002 rec 0.7016   L2 0.8950  L1 1.7192
+d=8 q=4 law 1 t=0.150: P(correct) free 0.7837 rec 0.7837   L2 0.8618  L1 1.4692
+d=8 q=4 law 1 t=0.180: P(correct) free 0.8264 rec 0.8247   L2 0.8041  L1 1.2782
+d=8 q=4 law 1 t=0.220: P(correct) free 0.8566 rec 0.8592   L2 0.7366  L1 1.0998
+d=8 q=4 law 1 t=0.260: P(correct) free 0.8779 rec 0.8793   L2 0.6687  L1 0.9635
+d=8 q=4 law 1 t=0.320: P(correct) free 0.9005 rec 0.9007   L2 0.5745  L1 0.7976
+d=8 q=4 law 1 t=0.400: P(correct) free 0.9212 rec 0.9201   L2 0.4668  L1 0.6447
+d=8 q=4 law 1 t=0.550: P(correct) free 0.9477 rec 0.9487   L2 0.3109  L1 0.4284
+d=5 q=3 law 1 t=0.000: P(correct) free 0.3333 rec 0.4370 DIFFERENT  L2 1.0000  L1 2.0000
+d=5 q=3 law 1 t=0.030: P(correct) free 0.8053 rec 0.8223 DIFFERENT  L2 0.9536  L1 1.3314
+d=5 q=3 law 1 t=0.060: P(correct) free 0.8609 rec 0.8614   L2 0.8409  L1 1.0883
+d=5 q=3 law 1 t=0.090: P(correct) free 0.8795 rec 0.8798   L2 0.7670  L1 0.9681
+d=5 q=3 law 1 t=0.120: P(correct) free 0.8917 rec 0.8915   L2 0.7313  L1 0.8890
+d=5 q=3 law 1 t=0.150: P(correct) free 0.9000 rec 0.9024   L2 0.6616  L1 0.8256
+d=5 q=3 law 1 t=0.180: P(correct) free 0.9093 rec 0.9081   L2 0.6071  L1 0.7660
+d=5 q=3 law 1 t=0.220: P(correct) free 0.9168 rec 0.9173   L2 0.5657  L1 0.6996
+d=5 q=3 law 1 t=0.260: P(correct) free 0.9264 rec 0.9249   L2 0.5060  L1 0.6335
+d=5 q=3 law 1 t=0.320: P(correct) free 0.9358 rec 0.9358   L2 0.4413  L1 0.5561
+d=5 q=3 law 1 t=0.400: P(correct) free 0.9459 rec 0.9469   L2 0.3718  L1 0.4661
+d=5 q=3 law 1 t=0.550: P(correct) free 0.9644 rec 0.9647   L2 0.2530  L1 0.3206
+d=9 q=4 law 1 t=0.000: P(correct) free 0.2500 rec 0.8622 DIFFERENT  L2 0.8889  L1 2.6667
+d=9 q=4 law 1 t=0.030: P(correct) free 0.7657 rec 0.8842 DIFFERENT  L2 1.0209  L1 1.7586
+d=9 q=4 law 1 t=0.060: P(correct) free 0.8962 rec 0.8947   L2 0.7284  L1 0.9899
+d=9 q=4 law 1 t=0.090: P(correct) free 0.9040 rec 0.9048   L2 0.6874  L1 0.9149
+d=9 q=4 law 1 t=0.120: P(correct) free 0.9118 rec 0.9126   L2 0.6266  L1 0.8404
+d=9 q=4 law 1 t=0.150: P(correct) free 0.9177 rec 0.9187   L2 0.5848  L1 0.7879
+d=9 q=4 law 1 t=0.180: P(correct) free 0.9223 rec 0.9241   L2 0.5524  L1 0.7348
+d=9 q=4 law 1 t=0.220: P(correct) free 0.9309 rec 0.9315   L2 0.4968  L1 0.6675
+d=9 q=4 law 1 t=0.260: P(correct) free 0.9366 rec 0.9363   L2 0.4643  L1 0.6102
+d=9 q=4 law 1 t=0.320: P(correct) free 0.9432 rec 0.9452   L2 0.4017  L1 0.5402
+d=9 q=4 law 1 t=0.400: P(correct) free 0.9530 rec 0.9535   L2 0.3377  L1 0.4490
+d=9 q=4 law 1 t=0.550: P(correct) free 0.9685 rec 0.9687   L2 0.2283  L1 0.3103
+d=11 q=5 law 1 t=0.000: P(correct) free 0.2000 rec 0.2000   L2 0.6250  L1 2.5000
+d=11 q=5 law 1 t=0.030: P(correct) free 0.2669 rec 0.2662   L2 0.6525  L1 2.4282
+d=11 q=5 law 1 t=0.060: P(correct) free 0.3362 rec 0.3362   L2 0.6830  L1 2.3556
+d=11 q=5 law 1 t=0.090: P(correct) free 0.4086 rec 0.4096   L2 0.7138  L1 2.2755
+d=11 q=5 law 1 t=0.120: P(correct) free 0.4869 rec 0.4854   L2 0.7467  L1 2.1825
+d=11 q=5 law 1 t=0.150: P(correct) free 0.5655 rec 0.5659   L2 0.7797  L1 2.0665
+d=11 q=5 law 1 t=0.180: P(correct) free 0.6444 rec 0.6410   L2 0.7953  L1 1.9135
+d=11 q=5 law 1 t=0.220: P(correct) free 0.7316 rec 0.7330   L2 0.7848  L1 1.6715
+d=11 q=5 law 1 t=0.260: P(correct) free 0.7933 rec 0.7934   L2 0.7593  L1 1.4261
+d=11 q=5 law 1 t=0.320: P(correct) free 0.8491 rec 0.8475   L2 0.6733  L1 1.1381
+d=11 q=5 law 1 t=0.400: P(correct) free 0.8875 rec 0.8884   L2 0.6051  L1 0.8750
+d=11 q=5 law 1 t=0.550: P(correct) free 0.9312 rec 0.9309   L2 0.3774  L1 0.5513
+d=12 q=5 law 1 t=0.000: P(correct) free 0.2000 rec 0.2000   L2 0.6875  L1 2.7500
+d=12 q=5 law 1 t=0.030: P(correct) free 0.2826 rec 0.2832   L2 0.7327  L1 2.6613
+d=12 q=5 law 1 t=0.060: P(correct) free 0.3771 rec 0.3763   L2 0.7856  L1 2.5637
+d=12 q=5 law 1 t=0.090: P(correct) free 0.4947 rec 0.4937   L2 0.8504  L1 2.4244
+d=12 q=5 law 1 t=0.120: P(correct) free 0.6480 rec 0.6568 DIFFERENT  L2 0.9209  L1 2.1457
+d=12 q=5 law 1 t=0.150: P(correct) free 0.7824 rec 0.7814   L2 0.9010  L1 1.6857
+d=12 q=5 law 1 t=0.180: P(correct) free 0.8387 rec 0.8379   L2 0.8255  L1 1.3750
+d=12 q=5 law 1 t=0.220: P(correct) free 0.8686 rec 0.8679   L2 0.7372  L1 1.1500
+d=12 q=5 law 1 t=0.260: P(correct) free 0.8875 rec 0.8866   L2 0.6700  L1 1.0036
+d=12 q=5 law 1 t=0.320: P(correct) free 0.9051 rec 0.9079   L2 0.5966  L1 0.8437
+d=12 q=5 law 1 t=0.400: P(correct) free 0.9252 rec 0.9259   L2 0.4714  L1 0.6724
+d=12 q=5 law 1 t=0.550: P(correct) free 0.9512 rec 0.9517   L2 0.3061  L1 0.4421
+d=13 q=5 law 1 t=0.000: P(correct) free 0.2000 rec 0.2000   L2 0.7500  L1 3.0000
+d=13 q=5 law 1 t=0.030: P(correct) free 0.3112 rec 0.7090 DIFFERENT  L2 0.8283  L1 2.8822
+d=13 q=5 law 1 t=0.060: P(correct) free 0.5425 rec 0.8680 DIFFERENT  L2 0.9893  L1 2.6053
+d=13 q=5 law 1 t=0.090: P(correct) free 0.8860 rec 0.8860   L2 0.7787  L1 1.1538
+d=13 q=5 law 1 t=0.120: P(correct) free 0.8971 rec 0.8959   L2 0.7284  L1 1.0234
+d=13 q=5 law 1 t=0.150: P(correct) free 0.9058 rec 0.9057   L2 0.6884  L1 0.9425
+d=13 q=5 law 1 t=0.180: P(correct) free 0.9150 rec 0.9140   L2 0.6090  L1 0.8547
+d=13 q=5 law 1 t=0.220: P(correct) free 0.9214 rec 0.9221   L2 0.5464  L1 0.7815
+d=13 q=5 law 1 t=0.260: P(correct) free 0.9295 rec 0.9292   L2 0.5126  L1 0.7049
+d=13 q=5 law 1 t=0.320: P(correct) free 0.9391 rec 0.9391   L2 0.4487  L1 0.6165
+d=13 q=5 law 1 t=0.400: P(correct) free 0.9488 rec 0.9494   L2 0.3725  L1 0.5117
+d=13 q=5 law 1 t=0.550: P(correct) free 0.9657 rec 0.9656   L2 0.2486  L1 0.3438
+d=15 q=6 law 1 t=0.000: P(correct) free 0.1667 rec 0.1667   L2 0.5600  L1 2.8000
+d=15 q=6 law 1 t=0.100: P(correct) free 0.3816 rec 0.3834   L2 0.6953  L1 2.6003
+d=15 q=6 law 1 t=0.150: P(correct) free 0.5139 rec 0.5127   L2 0.7640  L1 2.4216
+d=15 q=6 law 1 t=0.200: P(correct) free 0.6582 rec 0.6552   L2 0.8183  L1 2.0951
+d=15 q=6 law 1 t=0.250: P(correct) free 0.7724 rec 0.7702   L2 0.7985  L1 1.6758
+d=15 q=6 law 1 t=0.300: P(correct) free 0.8313 rec 0.8319   L2 0.7277  L1 1.3554
+d=15 q=6 law 1 t=0.400: P(correct) free 0.8899 rec 0.8897   L2 0.5749  L1 0.9288
+d=17 q=6 law 1 t=0.000: P(correct) free 0.1667 rec 0.1667   L2 0.6400  L1 3.2000
+d=17 q=6 law 1 t=0.100: P(correct) free 0.5794 rec 0.8198 DIFFERENT  L2 0.9694  L1 2.6969
+d=17 q=6 law 1 t=0.150: P(correct) free 0.8783 rec 0.8811   L2 0.7832  L1 1.2325
+d=17 q=6 law 1 t=0.200: P(correct) free 0.9002 rec 0.9009   L2 0.6643  L1 1.0223
+d=17 q=6 law 1 t=0.250: P(correct) free 0.9137 rec 0.9126   L2 0.5935  L1 0.8761
+d=17 q=6 law 1 t=0.300: P(correct) free 0.9249 rec 0.9259   L2 0.5226  L1 0.7665
+d=17 q=6 law 1 t=0.400: P(correct) free 0.9412 rec 0.9418   L2 0.4148  L1 0.5897
+d=12 q=5 law 1 t=0.100: P(correct) free 0.5420 rec 0.5392   L2 0.8780  L1 2.3617
+d=12 q=5 law 1 t=0.115: P(correct) free 0.6171 rec 0.6252 DIFFERENT  L2 0.9097  L1 2.2201
+d=12 q=5 law 1 t=0.130: P(correct) free 0.7080 rec 0.7030 DIFFERENT  L2 0.9319  L1 1.9799
+d=12 q=5 law 1 t=0.145: P(correct) free 0.7742 rec 0.7694 DIFFERENT  L2 0.9042  L1 1.7245
+d=16 q=6 law 1 t=0.050: P(correct) free 0.2829 rec 0.2817   L2 0.6888  L1 2.9031
+d=16 q=6 law 1 t=0.100: P(correct) free 0.4319 rec 0.4283   L2 0.7885  L1 2.7487
+d=16 q=6 law 1 t=0.150: P(correct) free 0.6581 rec 0.6463 DIFFERENT  L2 0.9060  L1 2.2895
+d=16 q=6 law 1 t=0.200: P(correct) free 0.8232 rec 0.8196   L2 0.8428  L1 1.5597
+d=20 q=7 law 1 t=0.000: P(correct) free 0.1429 rec 0.1429   L2 0.5278  L1 3.1667
+d=20 q=7 law 1 t=0.100: P(correct) free 0.3633 rec 0.3615   L2 0.7072  L1 2.9962
+d=20 q=7 law 1 t=0.150: P(correct) free 0.5168 rec 0.5192   L2 0.8202  L1 2.7670
+d=20 q=7 law 1 t=0.200: P(correct) free 0.7312 rec 0.7328   L2 0.8996  L1 2.1086
+d=20 q=7 law 1 t=0.250: P(correct) free 0.8374 rec 0.8381   L2 0.7940  L1 1.4969
+d=8 q=4 law 0 t=0.000: P(correct) free 0.2500 rec 0.2500   L2 0.7778  L1 2.3333
+d=8 q=4 law 0 t=0.300: P(correct) free 0.5328 rec 0.5365   L2 0.8703  L1 2.0276
+d=8 q=4 law 0 t=0.600: P(correct) free 0.8038 rec 0.8029   L2 0.8502  L1 1.4317
+d=8 q=4 law 0 t=1.000: P(correct) free 0.8846 rec 0.8853   L2 0.6972  L1 1.0163
+d=8 q=4 law 0 t=1.500: P(correct) free 0.9212 rec 0.9215   L2 0.5606  L1 0.7555
+d=8 q=4 law 0 t=2.000: P(correct) free 0.9416 rec 0.9407   L2 0.4565  L1 0.6020
+d=8 q=4 law 0 t=2.500: P(correct) free 0.9546 rec 0.9541   L2 0.3786  L1 0.4877
+d=8 q=4 law 0 t=3.000: P(correct) free 0.9628 rec 0.9633   L2 0.3320  L1 0.4034
+d=8 q=4 law 0 t=4.000: P(correct) free 0.9750 rec 0.9754   L2 0.2414  L1 0.2948
+d=8 q=4 law 0 t=6.000: P(correct) free 0.9884 rec 0.9878   L2 0.1228  L1 0.1531

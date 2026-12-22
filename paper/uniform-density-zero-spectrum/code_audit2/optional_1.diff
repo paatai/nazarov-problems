@@ -1,5 +1,5 @@
---- a/main.tex	2026-12-22 15:16:50.940208849 +0000
-+++ b/main.tex	2026-12-22 15:16:50.940208849 +0000
+--- a/main.tex	2026-12-22 15:19:55.928320717 +0000
++++ b/main.tex	2026-12-22 15:19:55.928320717 +0000
 @@ -770,6 +770,20 @@
  where $\varphi_\tau(t)=\tau^{-1}\varphi(t/\tau)$ is a smooth pulse of small width $\tau$; the second formula is the Poisson summation formula. The term with $m=0$ reproduces $u_k$, up to a small error, and the other terms give intervals of length $2$. If the rates $\lambda_k$ form an arithmetic progression with suitable parameters, then these intervals have a small uniform density for all $k$ together. The result is weaker than Theorem~\ref{thm:omega} and the estimates are longer, so we do not give the details. The advantage of this construction is that all frequencies are given by simple formulas, and that the spectrum consists of consecutive blocks, one for each step.
  \end{remark}
@@ -15,7 +15,7 @@
 +\]
 +The rest of the proof does not change.
 +
-+(b) The construction does not apply to all continuous functions. In (a) and in the proof of Theorem~\ref{thm:omega} the function $F$ has an integrable Fourier transform. Indeed, by the proof of Proposition~\ref{prop:tree} $F$ is the sum of the functions $-h_p$. The Fourier transform of $h_p$ has an $L^1$ norm of at most $CK_p\alpha_p\le C\alpha_pT_p^2/\eta_p\le C\alpha_p\eta_p^{-2}$, and by \eqref{eq:alphasum} the sum of these numbers is at most $C\sum_r|c_r|\eta_r^{-2}<\infty$. But there is a H\"older continuous function on the circle that differs almost everywhere from every function with an absolutely convergent Fourier series \cite[Theorem~2.1]{Ol}.
++(b) The construction does not apply to all continuous functions. In (a) and in the proof of Theorem~\ref{thm:omega} the function $F$ has an integrable Fourier transform. Indeed, by the proof of Proposition~\ref{prop:tree} $F$ is the sum of the functions $-h_p$. The Fourier transform of $h_p$ has an $L^1$ norm of at most $CK_p\alpha_p\le C\alpha_pT_p^2/\eta_p\le C\alpha_p\eta_p^{-2}$, and by \eqref{eq:alphasum} the sum of these numbers is at most $C\sum_r|c_r|\eta_r^{-2}<\infty$. But there is a H\"older continuous function $h$ on the circle that differs almost everywhere from every function with an absolutely convergent Fourier series \cite[Theorem~2.1]{Ol}. Let $\chi\in C_c^\infty(\R)$ be equal to $1$ on $[0,2\pi]$. Then no function on $\R$ with an integrable Fourier transform is equal to $h\chi$ off a set of measure less than $2\pi$.
 +\end{remark}
 +
  The main open question is Problem~\ref{prob:ind}. Let $S$ be a set as in this problem. By Corollary~\ref{cor:skeleton}, whenever $\spec\one_S\subset\Lambda+[-W,W]$, there are two distinct elements of $\Lambda+\Lambda$ whose distance is at most $4W$. The components of $\{\wh{\one_S}\ne0\}$ have bounded lengths, since $\Dstar(\spec\one_S)<1$. By Remark~\ref{rem:rigid}(b) the approximate additive relations between them cannot be made exact by a bounded change of their centres. We do not know how to construct such a set, and we do not know how to exclude it. Two further questions are the following.
