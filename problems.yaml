@@ -1613,7 +1613,7 @@ problems:
   - blow-downs
   - David–Semmes problem
   recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  recorded_commit: 'd967807f'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1664,7 +1664,7 @@ problems:
   - rotation-invariant measures
   - Newton's shell theorem
   recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  recorded_commit: 'd967807f'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
