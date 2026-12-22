@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 2) of the statements in `blind_statements_A.md`
 
-Saved: Tuesday, December 22, 2026, 00:15 Pacific time. Complete proofs of all claims; self-check in progress.
+Saved: Tuesday, December 22, 2026, 00:20 Pacific time. Complete proofs of all claims; self-check in progress.
 
 ## 0. Verdicts and route
 
@@ -13,6 +13,7 @@ Saved: Tuesday, December 22, 2026, 00:15 Pacific time. Complete proofs of all cl
 | Theorem G ($d\ge2$, $(\mathrm{Ann}_{p_2})\Rightarrow$ global characterization for $p<p_2$) | VALID, complete proof | Section 10 |
 | Theorem S ($d\ge4$, arbitrary coefficients) | VALID, complete proof | Sections 1-6, 8, 9 |
 | Corollary W, parts 1 and 2 ($d\ge4$) | VALID, deduced from Theorem S and the published reductions | Section 11 |
+| *Supplement (not in the statements):* Theorem S and Corollary W for $d=3$, $1\le p<\frac43$, $q>4$, arbitrary coefficients | complete proof | Section 11b |
 
 No correction of the statements is necessary. Remarks on the wording are in Section 12.
 
@@ -23,7 +24,7 @@ No correction of the statements is necessary. Remarks on the wording are in Sect
 1. *Level sets.* By a density decomposition (Vitali) it is enough to show $|\{|G|>\lambda\}|\lesssim_\delta V^\delta M\lambda^{-p_0}$, $p_0=\frac{2(d+1)}{d+3}$, for sums $G=\sum a_PF_P$ of pieces of waves with $|a_P|\le1$, density $U$ and $V\sim\max(U,\lambda)$. Powers $V^\delta$ are harmless because $p<p_0$; losses in the radii are not allowed.
 2. *Local step.* On cubes of the parameter space whose side is a fixed power of $V$, decoupling (with its $\varepsilon$-loss) is harmless. A density decomposition in light-ray coordinates, iterated finitely many times, splits every $F_P$ by smooth angular masks into a part with small $L^1$ norm and parts whose local $L^2$ norms are under control. The masks are band-limited functions of $P$ in these coordinates, therefore decoupling still applies to the masked sums (Lemma 3). This is the main technical device.
 3. *Global step, $d\ge4$.* Different cubes are almost orthogonal: $|\langle F_P,F_{P'}\rangle|\lesssim(rr')^{\frac{d-1}2}|P-P'|^{-\frac{d-1}2}$ against at most $UR$ parameters at distance $R$. This proves Theorem S.
-4. *Global step, $d=3$.* Here step 3 fails by a logarithm. For coefficients dominated by a product $g(y)k(r)$: (a) parameters which are dominated by a much larger product coefficient nearby are absorbed; (b) for the others the number of light-like pairs at distance $R$ is $\lesssim R^{1-c}$ per parameter (either there are many radii, or few radii and then an incidence bound for equal distances in $\mathbb R^3$); (c) contacts of small spheres with much larger ones are deleted in phase space, at a small cost in $L^1$, which is counted by intersecting four planes.
+4. *Global step, $d=3$.* Here the estimate of step 3 has no decay in $R$ and loses a logarithm. For coefficients dominated by a product $g(y)k(r)$: (a) parameters which are dominated by a much larger product coefficient nearby are absorbed; (b) for the others the number of light-like pairs at distance $R$ is $\lesssim R^{1-c}$ per parameter (either there are many radii, or few radii and then an incidence bound for equal distances in $\mathbb R^3$); (c) contacts of small spheres with much larger ones are deleted in phase space, at a small cost in $L^1$, which is counted by intersecting four planes.
 5. *Theorem G.* Bilinear interpolation of $(\mathrm{Ann}_{p_2})$ with a trivial $L^1$ estimate gives a gain $L^{-\delta}$ for kernels in $|x|\ge L$; then a stopping time decomposition as in [HNS, Sections 7, 8].
 
 **Disclosure.** (1) A directory listing of the target folder was printed in the same command that printed the rules, before the rules were read; only names, sizes and dates were seen. No file of the folder except `blind_statements_A.md` was opened. (2) I know the literature on the planar case, including an unrefereed preprint of December 2026 on radial multipliers in the plane, which I checked for this project a few hours earlier; the ideas "masks", "deletion in phase space" and "list of tangent planes" are adapted from there. Everything used here is proved below; that preprint is not cited as a source of any statement. (3) A scratch folder with a similar name contained files of another process; they were not opened. (4) The proofs were written down before the literature search of Section 12.
@@ -129,30 +130,28 @@ Hence $\|w_ZV\|_{q_0}\le C_\varepsilon Z^\varepsilon\|g\|_{q_0}$. Finally $w_ZV$
 
 **Proposition 5.** Let $V\ge2$ be a power of two, $1\le\lambda\le V$, $E=\lambda^{2-p_0}$, $k\ge1$, $B\ge10$ an integer, and
 $$Z_0=1,\qquad D_i=(VZ_{i-1})^B,\quad X_i=D_i^2,\quad Z_i=V^2D_i^2\qquad(1\le i\le k), \tag{4.1}$$
-$$m_0=1,\qquad m_i=(m_{i-1}^2/E)^{1/q_0}. \tag{4.2}$$
+$$\nu_0=1,\qquad\nu_i=(\nu_{i-1}^2/E)^{1/q_0}. \tag{4.2}$$
 Let $\hat\phi\in C_c^\infty(\mathbb R\setminus\{0\})$. Let $\mathcal P\subset\mathbb R^{d+1}$ be 1-separated with $N<\infty$ elements and $|a_P|\le1$. For every $0<\varepsilon<1$ there are masks as in (3.2) with the scales $D_1,\dots,D_k$ and $0\le b_{i,\theta}\le1$ such that for $b_i=m_1\cdots m_i$ (products of the functions $m_i(P,\omega)$), $b_0=1$:
-$$\sum_{\ell(Q)=Z_k}\|\mathcal H_Q(\phi,b_k)\|_1\le CV^\varepsilon m_kN, \tag{4.3}$$
+$$\sum_{\ell(Q)=Z_k}\|\mathcal H_Q(\phi,b_k)\|_1\le CV^\varepsilon\nu_kN, \tag{4.3}$$
 $$\sum_{\ell(Q)=X_i}\|\mathcal H_Q(\phi,b_{i-1}-b_i)\|_2^2\le CV^\varepsilon EN\qquad(1\le i\le k), \tag{4.4}$$
 sums over dyadic cubes; $C=C(d,\varepsilon,k,B,\phi)$. Moreover $|\partial_\omega^\alpha b_i|\le C_{\alpha,k}D_i^{|\alpha|}$.
 
-*(In (4.2)-(4.4) the numbers $m_i$ and the functions $m_i(P,\omega)$ are different objects; only the numbers appear on the right sides.)*
-
-Remark on (4.2): the fixed point is $m_\infty=E^{-1/(q_0-2)}=\lambda^{1-p_0}$ and $m_i=m_\infty^{1-(2/q_0)^i}$, $2/q_0=\frac{d-1}{d+1}<1$. So $1\ge m_i\ge m_\infty\ge V^{-1}$ (as $p_0-1<1$), and
-$$m_k\le V^{(2/q_0)^k}\lambda^{1-p_0}. \tag{4.5}$$
+Remark on (4.2): the fixed point is $\nu_\infty=E^{-1/(q_0-2)}=\lambda^{1-p_0}$ and $\nu_i=\nu_\infty^{1-(2/q_0)^i}$, $2/q_0=\frac{d-1}{d+1}<1$. So $1\ge\nu_i\ge\nu_\infty\ge V^{-1}$ (as $p_0-1<1$), and
+$$\nu_k\le V^{(2/q_0)^k}\lambda^{1-p_0}. \tag{4.5}$$
 
 *Proof.* Let $\varepsilon_1=\varepsilon/4$. Put $\phi_k=\phi$ and choose $\phi_{k-1},\dots,\phi_0$ with $\hat\phi_i\in C_c^\infty$ supported in a fixed compact subset of $\mathbb R\setminus\{0\}$ and $\hat\phi_{i-1}=1$ on the $2c_0$-neighbourhood of $\operatorname{supp}\hat\phi_i\cup\operatorname{supp}\hat\phi$, where $c_0$ is so small that this is possible and that Lemma 3 holds for the band and all orders $\le k$. All $Z_i$ are fixed powers of $V$, so Lemma 3 (with a small exponent chosen after $B,k$) gives, whatever the masks will be,
 $$\sum_{\ell(Q)=Z_i}\|\mathcal H_Q(\phi_i,b_i)\|_{p_0}^{p_0}\le CV^{\varepsilon_1}N . \tag{4.6}$$
 We construct the masks and prove by induction
-$$\sum_{\ell(Q)=Z_i}\|\mathcal H_Q(\phi_i,b_i)\|_1\le CV^{\varepsilon_1}m_iN,\qquad 0\le i\le k. \tag{4.7}$$
-$i=0$ is the triangle inequality; $i=k$ is (4.3). *Step $i-1\to i$.* Write $Z=Z_{i-1}$, $D=D_i$, $X=D^2$, $m=m_{i-1}$,
-$$A=E/m\ (\ge1),\qquad W=100d\,V^{\varepsilon_1},\qquad Z/D\le V^{-1}\le m .$$
+$$\sum_{\ell(Q)=Z_i}\|\mathcal H_Q(\phi_i,b_i)\|_1\le CV^{\varepsilon_1}\nu_iN,\qquad 0\le i\le k. \tag{4.7}$$
+$i=0$ is the triangle inequality; $i=k$ is (4.3). *Step $i-1\to i$.* Write $Z=Z_{i-1}$, $D=D_i$, $X=D^2$, $\nu=\nu_{i-1}$,
+$$A=E/\nu\ (\ge1),\qquad W=100d\,V^{\varepsilon_1},\qquad Z/D\le V^{-1}\le\nu .$$
 
 *(i) A measure for each direction.* For each nonempty dyadic cube $\mathsf C$ of side $Z$ choose $P_{\mathsf C}\in\mathcal P\cap\mathsf C$. Fix $\theta\in\Theta_D$, write $\mathcal L=\mathcal L_{D,\theta}$, $\omega=\omega_\theta(v)$, and
 $$w_P(v)=\pi_\omega(P-P_{\mathsf C}),\qquad h_{\mathsf C}(v,x)=\sum_{P\in\mathsf C}a_Pb_{i-1}(P,\omega)\phi_{i-1}(x-w_P(v)).$$
 So $h_{\mathsf C}(v,x)=\mathcal H_{\mathsf C}(\phi_{i-1},b_{i-1})(\omega,x+\pi_\omega P_{\mathsf C})$. Let $\mathbf e=(0,1)\in\mathbb R^d\times\mathbb R$, $P_{\mathsf C,n}=P_{\mathsf C}+n\mathbf e$ ($n\in\mathbb Z$), $M_0=d+10$,
 $$\alpha_{\mathsf C,n,\theta}=\int_{|v|\le3}\int_{\mathbb R}\frac{|h_{\mathsf C}(v,x)|}{(1+|x-n|)^{M_0}}\,dx\,dv+\frac ZD\sum_{P\in\mathsf C}\frac1{(1+|n-\pi_\theta(P-P_{\mathsf C})|)^{M_0}},\qquad\mu_\theta=\sum_{\mathsf C,n}\alpha_{\mathsf C,n,\theta}\,\delta_{\mathcal LP_{\mathsf C,n}} .$$
 Since $d\omega\sim D^{-(d-1)}dv$, the arcs $|v|\le3$ have bounded overlap and $\#\Theta_D\le CD^{d-1}$, (4.7) for $i-1$ gives
-$$D^{-(d-1)}\sum_\theta\|\mu_\theta\|\le C\big(V^{\varepsilon_1}m+Z/D\big)N\le CV^{\varepsilon_1}mN . \tag{4.8}$$
+$$D^{-(d-1)}\sum_\theta\|\mu_\theta\|\le C\big(V^{\varepsilon_1}\nu+Z/D\big)N\le CV^{\varepsilon_1}\nu N . \tag{4.8}$$
 Moreover
 $$|\partial_v^\alpha\partial_x^jh_{\mathsf C}(v,x)|\le C_{\alpha,j}\,\alpha_{\mathsf C,n,\theta}\qquad(|v|\le5/2,\ |x-n|\le2). \tag{4.9}$$
 Indeed $w_P(v)-w_P(0)$ and all its $v$-derivatives are $O(Z/D)$ on $|v|\le3$, and each $v$-derivative of $b_{i-1}$ costs $CD_{i-1}/D\le CZ/D$. So for $\alpha\ne0$ the left side is at most the second term of $\alpha_{\mathsf C,n,\theta}$ times a constant, even for $|v|\le3$. For $\alpha=0$ write $\partial_x^jh_{\mathsf C}=\Psi^{(j)}*_xh_{\mathsf C}$ with a Schwartz function $\Psi$, $\hat\Psi=1$ on $\operatorname{supp}\hat\phi_{i-1}$. The average over $|v|\le3$ is bounded by the first term, and the difference from the average by the $v$-gradient.
@@ -162,9 +161,9 @@ $$b_{i,\theta}=\beta*\mathbf 1_{\bigcup5B'},\quad\text{union over the heavy cube
 Then $0\le b_{i,\theta}\le1$. In the $4$-neighbourhood of a heavy cube $1-b_{i,\theta}$ and its derivatives are $O_M(V^{-M})$ for all $M$, and outside $\bigcup7B'$ the same is true for $b_{i,\theta}$, since $W\ge100V^{\varepsilon_1}$ and $\beta$ is rapidly decreasing. The estimate for $\partial^\alpha_\omega b_i$ is clear.
 
 *(iii) The $L^1$ bound (4.7) for $i$.* For $\ell(Q)=Z_i$ let $\mathcal U_Q$ be the union of the strips $|\omega-\theta|\le2/D$, $|t-\pi_\omega P_{B'}|\le C_1W$ over all $\theta$ and all heavy $B'$ (for $\theta$) such that $Q$ meets $\mathcal L^{-1}(7B')$; $P_{B'}=\mathcal L^{-1}(\text{centre of }B')$. By (3.1), $|\pi_\omega(P-P_{B'})|\le C_1W/2$ on this arc if $\mathcal LP\in7B'$. Since $\|\mathcal L^{-1}\|\le CD^2$, $\mathcal L^{-1}(7B')$ has diameter $\le CD^2V\le CZ_i$ and meets boundedly many $Q$. Therefore
-$$\sum_Q|\mathcal U_Q|\le CD^{-(d-1)}\sum_\theta W\#\{\text{heavy}\}\le CV^{\varepsilon_1}(m/A)N .$$
+$$\sum_Q|\mathcal U_Q|\le CD^{-(d-1)}\sum_\theta W\#\{\text{heavy}\}\le CV^{\varepsilon_1}(\nu/A)N .$$
 Off the sets $\mathcal U_Q$ the $L^1$ norms of $\mathcal H_Q(\phi_i,b_i)$ sum up to $O_M(V^{-M}N)$: in the term of $P\in Q$ and $\theta$ either $b_{i,\theta}(\mathcal LP)=O(V^{-M})$, or $\mathcal LP\in7B'$ for a heavy cube and only the tail $|t-\pi_\omega P|\ge C_1W/2$ of $\phi_i$ is left. On $\mathcal U_Q$ use Hölder (also in $Q$) and (4.6):
-$$\sum_Q\int_{\mathcal U_Q}|\mathcal H_Q(\phi_i,b_i)|\le\big(CV^{\varepsilon_1}\tfrac mAN\big)^{1/q_0}\big(CV^{\varepsilon_1}N\big)^{1/p_0}\le CV^{\varepsilon_1}\big(m^2/E\big)^{1/q_0}N=CV^{\varepsilon_1}m_iN .$$
+$$\sum_Q\int_{\mathcal U_Q}|\mathcal H_Q(\phi_i,b_i)|\le\big(CV^{\varepsilon_1}\tfrac\nu AN\big)^{1/q_0}\big(CV^{\varepsilon_1}N\big)^{1/p_0}\le CV^{\varepsilon_1}\big(\nu^2/E\big)^{1/q_0}N=CV^{\varepsilon_1}\nu_iN .$$
 
 *(iv) The $L^2$ bound (4.4).* Fix $Q$, $\ell(Q)=X=D^2$, and $\theta$. $Q$ is a union of cubes $\mathsf C$ of side $Z$. Since $\sum_\theta\lambda_{D,\theta}=1$, $b_{i-1}-b_i=\sum_\theta\lambda_{D,\theta}(\omega)\,b_{i-1}\,\mathsf b_\theta(\mathcal LP)$ with $\mathsf b=\mathsf b_\theta=1-b_{i,\theta}$. Let $e_1=\mathcal L\mathbf e=(1,0,0)$ and $\Delta_P(v)=\mathcal L(P-P_{\mathsf C})-w_P(v)e_1$; with all $v$-derivatives $\Delta_P=O(Z/D)$. We claim that in the variable $x=t-\pi_\omega P_{\mathsf C}$
 $$\sum_{P\in\mathsf C}a_Pb_{i-1}(P,\omega)\,\mathsf b(\mathcal LP)\,\phi(x-w_P(v))=\phi*_xH_{\mathsf C}(v,x), \tag{4.10}$$
@@ -176,7 +175,7 @@ $$\operatorname{supp}u_\iota\subset\{|v|\le5/2\},\qquad\text{frequencies in }t\t
 Let $\iota,\iota'$ be two such indices in $Q$ and $(b',z',a')=\mathcal L(P_\iota-P_{\iota'})$. Then $|a'|=D^{-2}|\langle y_{\mathsf C}-y_{\mathsf C'},\theta\rangle|\le\sqrt d\,X/D^2=\sqrt d$. By Plancherel in $t$ the scalar product is $D^{-(d-1)}$ times an integral in $(\rho,v)$ with phase $\pm\rho(b'+\langle z',v\rangle-a'\kappa_D(v))$ and amplitude with bounded derivatives (times $\alpha_\iota\alpha_{\iota'}$). If $|b'|+|z'|$ is large, integrate by parts in $v$ when $|z'|\ge(|b'|+|z'|)/10$ and in $\rho$ otherwise. So the scalar product is at most
 $$CD^{-(d-1)}\alpha_\iota\alpha_{\iota'}\,(1+|\mathcal L(P_\iota-P_{\iota'})|)^{-(d+3)} .$$
 Every light cube $B'$ has $\mu_\theta(B')\le AW$, and $\sum_{B'}(1+\operatorname{dist}(x,B'))^{-(d+3)}\le C$ for all $x\in\mathbb R^{d+1}$. Summing first over $\iota'$, then over $\iota$, $Q$, $\theta$ and using (4.8) and the bounded overlap of the caps,
-$$\sum_{\ell(Q)=X}\|\mathcal H_Q(\phi,b_{i-1}-b_i)\|_2^2\le CAW\,D^{-(d-1)}\sum_\theta\|\mu_\theta\|+N\le CV^{2\varepsilon_1}A\,m\,N+N\le CV^{\varepsilon}EN .\qquad\square$$
+$$\sum_{\ell(Q)=X}\|\mathcal H_Q(\phi,b_{i-1}-b_i)\|_2^2\le CAW\,D^{-(d-1)}\sum_\theta\|\mu_\theta\|+N\le CV^{2\varepsilon_1}A\,\nu\,N+N\le CV^{\varepsilon}EN .\qquad\square$$
 
 ## 5. The level set estimate under an orthogonality property
 
@@ -219,7 +218,7 @@ Then $\mathcal P$ has property $O(X,V,M)$ for all $V$, with $M=\sum_Pr^{d-1}$ an
 *Proof.* Divide the pairs $(Q,L)$, $\ell(Q)=X$, into $2\cdot4^{d+1}$ classes: the position of $Q$ in the grid modulo 4 in each coordinate, and the parity of $\log_2L$. By Cauchy-Schwarz it is enough to treat one class. If $(Q,L)\ne(Q',L')$ are in one class and $P\in Q\cap S_L$, $P'\in Q'\cap S_{L'}$, then $|P-P'|\ge2X$: for $Q\ne Q'$ the cubes have distance $\ge3X$, and for $Q=Q'$ we have, say, $L'\ge4L$ and $r'-r\ge2L\ge2X$. So Lemma 7 applies with $D=\sqrt X$, and it suffices to show that for fixed $P'=(y',r')\in S_{L'}$
 $$\sum_{L\le L'}\ \sum_{P\in S_L,\ |P-P'|\ge2X}(rr')^{\frac{d-1}2}|P-P'|^{-\frac{d-1}2}(1+\Delta)^{-N}\le C\,U\,X^{\frac{3-d}2}\,r'^{\,d-1}\ \ (\le Cr'^{\,d-1}). \tag{6.2}$$
 
-*$L\ge L'/8$.* There are at most $CUR$ points $P\in S_L$ with $R\le|P-P'|<2R$ if $R\le100L'$, by (6.1) and a covering by boundedly many balls of radius $\le L$. The sum over these is at most $CL'^{d-1}\sum_{R\ge2X}UR^{1-\frac{d-1}2}\le CL'^{d-1}UX^{\frac{3-d}2}$, because $d\ge4$. If $R\ge100L'$, then $\Delta\ge R/2$, and there are at most $C(R/L)^dUL$ points; their contribution is $\le CL'^{d-1}UL'^{-1}$.
+*$L\ge L'/8$.* There are at most $CUR$ points $P\in S_L$ with $R\le|P-P'|<2R$ if $R\le100L'$, by (6.1) and a covering by boundedly many balls of radius $\le L$. The sum over these is at most $CL'^{d-1}\sum_{R\ge2X}UR^{1-\frac{d-1}2}\le CL'^{d-1}UX^{\frac{3-d}2}$, because $d\ge4$. If $R\ge100L'$, then $\Delta\ge R/2$, and there are at most $C(R/L)^dUL$ points; their contribution is $\le CL'^{d-1}UL'^{-d}$ if $N$ is large.
 
 *$L<L'/8$.* Then $r'-r\in[L'/2,2L']$, $|P-P'|\ge L'/2$ and the terms are $\le CL^{\frac{d-1}2}(1+\Delta)^{-N}$. If $\Delta\le L$, then $||y-y'|-r'|\le3L$. This annulus is covered by $C(L'/L)^{d-1}$ balls of radius $L$ in $\mathbb R^d$, and over each of them there are at most $CUL$ points of $S_L$. So these terms give at most $CUL\,(L'/L)^{d-1}L^{\frac{d-1}2}=CU\,L^{\frac{3-d}2}L'^{d-1}$. The terms with $\Delta\sim2^jL$, $j\ge0$, are smaller by $(2^jL)^{-N}2^{jd}$. The sum over the powers of two $L\ge L_0\ge X$ is $\le CUX^{\frac{3-d}2}L'^{d-1}$. $\square$
 
@@ -518,6 +517,91 @@ With Proposition 17, $\|T_m\|_{p\to p}\le C\mathfrak B_1$. **This proves Theorem
 $$\Big\|\int_L^\infty\!\!\int h(y,r)(\psi*\sigma_r)(\cdot-y)\,dy\,dr\Big\|_p\le CL^{-\varepsilon}\Big(\int_L^\infty\sum_{W\in\mathcal D_L}|W|\sup_{y\in W}|h(y,r)|^p\,r^{d-1}dr\Big)^{1/p}. \tag{11.1}$$
 Regard $h$ as a function of $(W,r)$ with values in $L^2(W,dy/|W|)$ and norm $n(W,r)=(|W|^{-1}\int_W|h(y,r)|^2dy)^{1/2}\le\sup_W|h(\cdot,r)|$, on the measure space with measure $|W|\,r^{d-1}dr$. For $p_1\in(p,p_0)$ Theorem S and $p_1\le2$ give the bound $C\|n\|_{L^{p_1}}$; for the exponent $1$ the computation in the proof of Lemma 16 gives $CL^{-\frac{d-1}2}\|n\|_{L^1}$. The Riesz-Thorin theorem for these $L^q(L^2)$ spaces gives (11.1) with $\varepsilon=\frac{d-1}2\cdot\frac{1/p-1/p_1}{1-1/p_1}$. Here $q=p'$ runs through $q>p_0'=\frac{2(d+1)}{d-1}$. $\square$
 
+## 11b. Supplement: Theorem S and Corollary W also hold for $d=3$ (more than claimed)
+
+The statements claim nothing for $d=3$ and arbitrary coefficients. The method gives it. This section is independent of Theorems U and G; nothing above depends on it.
+
+**Theorem 18.** Theorem 14(i) holds for $d=3$, $1<p<\frac43$. Consequently Theorem S and Corollary W hold for $d=3$ in the ranges $1\le p<\frac43$, $1<p<\frac43$ and $4<q<\infty$ respectively.
+
+Let $d=3$. The only place where $d\ge4$ was used is Proposition 8. In place of property $O$ we use the following variant $O^\sharp$ for all $X_1,\dots,X_k$ simultaneously: *there are a translate of the dyadic grid of $\mathbb R^4$ and a set $\mathcal P'\subset\mathcal P$ with $\sum_{P\in\mathcal P\setminus\mathcal P'}r^2\le V^{-10}M$ such that (O1), (O2) hold for $\mathcal P'$, the translated grid and every $X=X_i$.* Proposition 6 remains true: the terms with $P\notin\mathcal P'$ have $L^1$ norm $\le CV^{-10}M$, and Proposition 5 is applied to $S_L\cap\mathcal P'$ with the translated grid. In Proposition 6 the number $k$ is chosen first and depends only on $\delta$; so the constant $C_*$ may depend on $k$. With Propositions 13 and 6, Lemma 15 and Sections 9, 11, Theorem 18 follows from
+
+**Proposition 19.** Let $d=3$, $k\ge1$. There are $C_*=C_*(k)$ and absolute $C_O,J$ such that every finite 1-separated $\mathcal P=\bigcup_{L\ge L_0}S_L$ with (6.1), $U\le V$, has property $O^\sharp$ for $V^{C_*}\le X_1\le\dots\le X_k$, $L_0\ge X_k^{C_*}$ and $M\ge\sum_Pr^2$.
+
+*Parameters.* $\kappa=\gamma=\eta=10^{-4}$; $N_3$ a large absolute constant; then $J\ge100(N_3+4)/\kappa$; then $0<\tau\le\min(10^{-5},\gamma/100,\kappa/(8N_3),1/(20J))$. All sides $H$ below exceed $X_1$, hence any given constant.
+
+### Lost directions
+
+**Lemma 20.** Let $H^{(1-\tau)/2}\le A\le H^{1/2}$, let $\mathcal X\subset\mathbb R^4$ be contained in a cube of side $H$, $\#\mathcal X=N$ and $\#(\mathcal X\cap\mathsf B(x,h))\le H^\eta h$ for $1\le h\le4H$. Let $\mathcal M$ be a set of triples $(P,P',\theta)\in\mathcal X\times\mathcal X\times\Theta_A$ with
+$$|P-P'|\ge H^{1-4\gamma},\qquad|\pi_\theta(P-P')|\le H^{3\kappa},\qquad|(y-y')^\theta|\le AH^{3\kappa}, \tag{11.2}$$
+such that every pair $(P,\theta)$ belongs to at most one triple. Then $\#\mathcal M\le CNA^2H^{-1/100}$.
+
+*Proof.* Suppose $\#\mathcal M\ge NA^2H^{-0.01}$ and $H$ is large. Let $\mathcal X'$ be the set of those $P$ which are the first member of at least $\frac12A^2H^{-0.01}$ triples $(P,P'_\theta,\theta)$, $\theta\in\mathcal J_P$. As $\#\Theta_A\le CA^2$, $\#\mathcal X'\ge cNH^{-0.01}$.
+
+(1) Let (11.2) hold and $v=y-y'$, $t=r-r'$. Then $|v|\ge\frac13H^{1-4\gamma}$, $|v|-|\langle v,\theta\rangle|\le|v^\theta|^2/|v|\le3H^{6\kappa+4\gamma}$, so $||v|-|t||\le H^{0.002}$ and $|t|\ge\frac14H^{1-4\gamma}$. The point $\omega(P,P')=-\operatorname{sgn}(t)\,v/|v|\in S^2$ satisfies $|\omega(P,P')-\theta|\le H^{-\frac12+0.001}$. So for given $P,P'$ at most $CH^{0.002}$ directions $\theta\in\Theta_A$ are possible, and $\mathcal Q(P)=\{P'_\theta:\theta\in\mathcal J_P\}$ has at least $cn_0$ elements, $n_0=A^2H^{-0.012}\ge H^{0.987}$.
+
+(2) Let $\sigma=H^{-0.02}$ and call $(P_1',\dots,P_4')\in\mathcal Q(P)^4$ *good for $P$* if the points $\omega_i=\omega(P,P'_i)$ satisfy the conditions in the proof of Lemma 11 (mutual distances of $\omega_1,\omega_2,\omega_3$ at least $\sigma$, distance of $\omega_4$ from the circle through them at least $\sigma$). At most $C\sigma A^2\le CH^{-0.008}n_0$ elements of $\mathcal Q(P)$ have $\omega(P,P')$ in a given cap of radius $\sigma$ or in the $\sigma$-neighbourhood of a given circle, since different $P'\in\mathcal Q(P)$ have different $\theta$. So at least half of $\mathcal Q(P)^4$ is good for $P$.
+
+(3) *A fixed quadruple $(P'_1,\dots,P'_4)$ is good for at most $H^{0.32}$ points $P$.* Let it be good for $P_0$ and $P$, and $\delta=P-P_0=(\delta_y,\delta_r)$. Let $\mathsf q(v,t)=|v|^2-t^2$ and let $\mathsf B$ be the corresponding bilinear form. By (1) $\mathsf q(P_0-P'_i)$ and $\mathsf q(P-P_i')$ are $O(H^{1.002})$, hence $2\mathsf B(\delta,P_0-P_i')+\mathsf q(\delta)=O(H^{1.002})$. Write $P_0-P'_i=(v_i,t_i)$ and $\omega_i=\omega(P_0,P_i')$; then $v_i=-t_i\omega_i+O(H^{0.002})$ and $\mathsf B(\delta,P_0-P'_i)=-t_i\,\pi_{\omega_i}\delta+O(H^{1.002})$. Dividing by $2t_i$,
+$$\pi_{\omega_i}\delta=\mu_i\,\xi+O(H^{0.0024}),\qquad\xi=\mathsf q(\delta)/H,\quad\mu_i=H/(2t_i),\ |\mu_i|\le2H^{4\gamma},\qquad i=1,\dots,4 .$$
+The matrix with the rows $(\omega_i,1)$ has determinant of modulus $\ge c\sigma^5=cH^{-0.1}$ (proof of Lemma 11). Hence $\delta=\xi w+e$ with $w$ independent of $P$, $|w|\le H^{0.101}$, $|e|\le H^{0.103}$. Insert this in $H\xi=\mathsf q(\delta)$:
+$$H\xi=\xi^2\mathsf q(w)+2\xi\,\mathsf B(w,e)+\mathsf q(e).$$
+If $|\xi|\le1$ then $|\delta|\le2H^{0.103}$. If $|\xi|>1$ then $|\xi\,\mathsf q(w)-H|\le3H^{0.206}$; as $|\xi|\le16H$, $|\mathsf q(w)|\ge\frac1{32}$ and $\xi=H/\mathsf q(w)+O(H^{0.206})$, so $\delta$ is within $H^{0.31}$ of the point $(H/\mathsf q(w))w$, which does not depend on $P$. So all $P$ lie in two balls of radius $H^{0.31}$, and the density assumption gives the assertion.
+
+(4) Counting pairs ($P\in\mathcal X'$, good quadruple for $P$) in two ways, $cNH^{-0.01}n_0^4\le N^4H^{0.32}$. Since $N\le CH^{1+\eta}$, $n_0^4\le CH^{3.34}$. This contradicts $n_0^4\ge H^{3.94}$. $\square$
+
+### One merging step
+
+For a smooth amplitude put $S_J(A,h)^2=\sum_{j+|\alpha|\le J}A^{-2|\alpha|}\|\partial_\rho^j\partial_\omega^\alpha h\|^2_{L^2(d\rho\,d\omega)}$, nonincreasing in $A$.
+
+**Lemma 21.** Let $Q\subset\mathbb R^4$ be a cube of side $H$, $H^{(1-\tau)/2}\le A\le H^{1/2}$, $K=H^\kappa$. Let $\mathcal X\subset Q$ satisfy the density assumption of Lemma 20, $r\ge\max(1,A^2)$ on $\mathcal X$, and let $\mathcal X$ be partitioned into subsets ("children") $\mathsf C$ with $|P-P'|\ge H^{1-4\gamma}$ for $P,P'$ in different children. Let $h_P$, $P\in\mathcal X$, satisfy $S_J(A,h_P)\le H^{1/10}$, $\|h_P\|_\infty\le C_1$. Let $\Omega^+_\theta\subset\mathbb R^3$ be bounded sets. There are $\tilde g_P=g_P[\tilde h_P]$ with
+
+(a) $\big\|\sum_{P\in\mathcal X}\tilde g_P\big\|_2^2\le(1+H^{-1})\sum_{\mathsf C}\big\|\sum_{P\in\mathsf C}g_P[h_P]\big\|_2^2+H^{-1}\sum_{P\in\mathcal X}r^2$;
+
+(b) $S_J(A,\tilde h_P)\le C(1+H/A^2)^{2J}S_J(A,h_P)$; $\tilde h_P=\mathsf m_Ph_P+e_P$ with $0\le\mathsf m_P(\omega)\le1$, $|\partial_\omega^\alpha\mathsf m_P|\le C_\alpha A^{|\alpha|}$, $B_{N_3}(A,e_P)\le H^{-\kappa/2}(1+\|h_P\|_\infty)$; the $\rho$-support grows by at most $K^{-1}$;
+
+(c) if $B_{N_3}(A,h_P)\le C_1$, then
+$$\sum_{P\in\mathcal X}\|\mathcal R(g_P[h_P]-\tilde g_P)\|_1\le C\big(H^{-\kappa/2}+H^{-1/100}\big)\,N\max_{\mathcal X}r^2+C\max_{\mathcal X}r^2\,A^{-2}\sum_{P\in\mathcal X}l_P^+,$$
+$l_P^+=\#\{\theta\in\Theta_A:\operatorname{dist}(\beta_{P,\theta},\Omega_\theta^+)\le K^2\}$;
+
+(d) if $\mathsf B(\beta_{P,\theta},2K^2)\subset\Omega_\theta^+$ for all $\theta$ with $\lambda_\theta(\omega)\ne0$, then $|\tilde h_P(\rho,\omega)|\le H^{-N_3}$ for all $\rho$.
+
+*Proof.* Use the notation of 7.4 with $H$ in place of $T$. Tile $\mathbb R^3$ by cubes $\mathsf q$ of side $K^2$. If $100\mathsf q$ contains some $\beta_{P,\theta}$, $P\in\mathcal X$, let $\mathsf C(\theta,\mathsf q)$ be a child with the largest number of $P$ with $\beta_{P,\theta}\in100\mathsf q$. Let $\Omega_{\mathsf C,\theta}$ be the union of $\Omega_\theta^+$ and of all $10\mathsf q$ such that $\mathsf C(\theta,\mathsf q)$ exists and is different from $\mathsf C$. With $\mathsf b_{\mathsf C,\theta}=1-\zeta_K*\mathbf 1_{\Omega_{\mathsf C,\theta}}$ put
+$$\tilde g_P=\mathcal V^*\big(\mathsf b_{\mathsf C,\theta}(\mathcal Vg_P[h_P])_\theta\big)_\theta\qquad(P\in\mathsf C).$$
+
+(b) As in Lemma 12, $\tilde h_P=\sum_\theta\mathsf J^{-1/2}\lambda_\theta e(q_{P,\theta})\mathsf M_\theta v_\theta$. $\mathsf M_\theta$ commutes with derivatives in $(\rho,w)$ and has norm $\le1$ on $L^2$, so it is a contraction on $H^J(\mathbb R^3)$. By the chain rule, $dw\sim A^2d\omega$ and bounded overlap
+$$A^{-2}\sum_\theta\|v_\theta\|_{H^J}^2\le C(1+\tfrac H{A^2})^{2J}S_J(A,h_P)^2,\qquad S_J(A,\tilde h_P)^2\le C(1+\tfrac H{A^2})^{2J}A^{-2}\sum_\theta\|\mathsf M_\theta v_\theta\|_{H^J}^2 .$$
+This is the first assertion. In particular $\|v_\theta\|_{H^J}\le CAH^{\tau J}H^{1/10}\le H^{0.7}$, while $\|v_\theta\|_2\le C\|h_P\|_\infty$. Replacing $\mathsf M_\theta$ by the number $\mathsf b_{\mathsf C,\theta}(\beta_{P,\theta})$ costs in $C^{N_3}$, by interpolation of Sobolev norms with $\mu=(N_3+4)/J\le\kappa/100$,
+$$CK^{-1}\|v_\theta\|_{H^{N_3+4}}\le CK^{-1}\|v_\theta\|_2^{1-\mu}\|v_\theta\|_{H^J}^\mu\le CH^{-\kappa+\mu}(1+\|h_P\|_\infty);$$
+the change of coordinates costs $CH^{\tau N_3}\le CH^{\kappa/8}$. This gives the formula with $\mathsf m_P=\sum_\theta\lambda_\theta^2\,\mathsf b_{\mathsf C,\theta}(\beta_{P,\theta})$. (d) is proved as Lemma 12(iii), with $\int_{|u|>K^2}|\check v_\theta|\le CK^{-2(J-3)}\|v_\theta\|_{H^J}$.
+
+(a) Fix $\theta$ and $\mathsf q$. On $\mathsf q$ keep in $\sum_{\mathsf C}\mathsf b_{\mathsf C,\theta}\sum_{P\in\mathsf C}(\mathcal Vg_P[h_P])_\theta$ only the term of $\mathsf C(\theta,\mathsf q)$ (or nothing). Since $0\le\mathsf b_{\mathsf C,\theta}\le1$ and $\mathcal V$ is an isometry, the squared norm of what is kept, summed over $\mathsf q$ and $\theta$, is at most $\sum_{\mathsf C}\|\sum_{P\in\mathsf C}g_P[h_P]\|^2$. Let $P$ be in another child. If $\beta_{P,\theta}\in100\mathsf q$, then $10\mathsf q\subset\Omega_{\mathsf C,\theta}$ and $\mathsf b_{\mathsf C,\theta}=O(K^{-M})$ on $\mathsf q$. If $\beta_{P,\theta}\notin100\mathsf q$, then $|u-\beta_{P,\theta}|\ge K^2$ on $\mathsf q$ and we use $\|\mathbf 1_{\{|u|\ge K^2\}}\check v_\theta\|_2\le CK^{-2J}\|v_\theta\|_{H^J}\le H^{-20}$. Summing the squares over the disjoint $\mathsf q$ and over the $\le CA^2$ directions, with the factor $(r/A)^2$ from (7.7), the discarded part of one $P$ has norm $\le CrH^{-20}$. So the discarded part has norm at most $CH^{-20}\sum_Pr\le CH^{-20}N^{1/2}(\sum r^2)^{1/2}$. Use $|x+x'|^2\le(1+H^{-1})|x|^2+(1+H)|x'|^2$, $N\le H^2$ and $\|\mathcal V^*\|\le1$.
+
+(c) By (b) and Lemma 1(a), as in Lemma 12(ii), the cost of $P$ is $\le Cr^2(H^{-\kappa/2}+l_PA^{-2})$, where $l_P$ is the number of $\theta$ with $\operatorname{dist}(\beta_{P,\theta},\Omega_{\mathsf C,\theta})\le K^2$. If this is not caused by $\Omega^+_\theta$, there is $\mathsf q$ with $\beta_{P,\theta}\in100\mathsf q$ and $\mathsf C(\theta,\mathsf q)\ne\mathsf C\ni P$. For given $(\theta,\mathsf q)$ let $n$ be the number of $P\in\mathcal X$ with $\beta_{P,\theta}\in100\mathsf q$ and $n_*$ the number of those in $\mathsf C(\theta,\mathsf q)$. A maximal matching of these $n$ points by pairs from different children leaves unmatched points only in one child, so it has at least $(n-n_*)/2$ edges. For an edge $\{P,P'\}$, $|\beta_{P,\theta}-\beta_{P',\theta}|\le CK^2$, so (11.2) holds. Each $(P,\theta)$ occurs for boundedly many $\mathsf q$; hence the union of all these matchings contains a set $\mathcal M$ as in Lemma 20 with at least a fixed proportion of all edges. Therefore $\sum_{\theta,\mathsf q}(n-n_*)\le CNA^2H^{-1/100}$. $\square$
+
+### Proof of Proposition 19
+
+*Groups, ladder, translation.* Use the groups $\mathcal G$ (upper end $T$, (7.9)) and the classes of 7.5. For $X\in\{X_1,\dots,X_k\}$ and a group choose powers of two $X=H_0<H_1<\dots<H_m=T$ with $H_j^{1-2\gamma}\le H_{j-1}\le H_j^{1-\gamma/2}$ (divide the interval $[\log\log X,\log\log T]$, of length $\ge\log20$, into about $\gamma^{-1}\log(\log T/\log X)$ equal parts and round). The number of steps up to $H_j$ is $\le C_\gamma(1+\log\log H_j)$. Translate the dyadic grid by a random vector, uniformly distributed modulo the largest side in use. Discard $P\in\mathcal G$ if for some $X_i$ and some $1\le j\le m$ its distance from the boundary of the grid cubes of side $H_{j-1}$ is $\le H_{j-1}^{1-\gamma}$. For fixed $P$ this has probability $\le Ck\sum_jH_{j-1}^{-\gamma}\le C_\gamma kX_1^{-\gamma}\le V^{-10}$ if $C_*(k)$ is large. So for some translation the remaining set $\mathcal P'$ has $\sum_{\mathcal P\setminus\mathcal P'}r^2\le V^{-10}M$. Two points of $\mathcal P'\cap\mathcal G$ in one cube of side $H_j$ but in different cubes of side $H_{j-1}$ have distance $\ge H_{j-1}^{1-\gamma}\ge H_j^{1-4\gamma}$.
+
+*Density.* By 7.5(b), which holds under (6.1): in a cube of side $H_j<T$ there are points of at most two $S_L$, and $4H_j\le L$, so $\#(\cdot\cap\mathsf B(x,h))\le CUh\le H_j^\eta h$ for $h\le4H_j$; for $H_m=T$ the bound is $CUT^{2\tau}(\log T)h\le T^\eta h$.
+
+*The chain.* Fix $X=X_i$, amplitudes $h_P$ with $B_J(\sqrt X,h_P)\le1$, and a group. Put $h_P^{(0)}=h_P$, $A_0=\sqrt X$, $A_j=\sqrt{H_j}$ for $1\le j<m$ and $A_m=T^{(1-\tau)/2}$. Then $A_j^2\le r$ and $A_j\ge2A_{j-1}$. For $j=1,\dots,m$ apply Lemma 21 in every grid cube of side $H_j$, with the cubes of side $H_{j-1}$ as children, to the amplitudes $h^{(j-1)}_P$; this defines $h_P^{(j)}$. For $j<m$ take $\Omega^+_\theta=\emptyset$; for $j=m$ let $\Omega_\theta^+$ be the sets $\Omega_\theta$ of Step 2 in 7.5 (with $\mathcal P'$ in place of $\mathcal P$, $\kappa_3=\kappa$). The hypotheses are satisfied:
+
+– $S_J(A_j,h^{(j-1)}_P)\le S_J(A_{j-1},h_P^{(j-1)})\le C^{j}\le(\log H_j)^C\le H_j^{1/10}$, because $H_l/A_l^2=1$ for $l<m$.
+
+– $1+\|h_P^{(j)}\|_\infty\le(1+H_j^{-\kappa/2})(1+\|h_P^{(j-1)}\|_\infty)$, so all sup norms are $\le C$.
+
+– $B_{N_3}(A_j,h_P^{(j)})\le C$ uniformly in $j$: write $h^{(j)}=\mathsf m_jh^{(j-1)}+e_j$, so $h^{(j)}=h^{(0)}\prod_{l\le j}\mathsf m_l+\sum_{l\le j}e_l\prod_{l<l'\le j}\mathsf m_{l'}$. In a derivative of order $|\alpha|$ of a product of the $\mathsf m_l$ at most $|\alpha|$ factors are differentiated and the others are in $[0,1]$; so it is $\le C_\alpha(\sum_{l\le j}A_l)^{|\alpha|}\le C_\alpha A_j^{|\alpha|}$. The sum over the errors converges since $\sum_lH_l^{-\kappa/2}\le C$.
+
+Let $\tilde h_P=h_P^{(m)}$, $\tilde g_P=g_P[\tilde h_P]$.
+
+*(O1).* For $j<m$ the radii in a cube of side $H_j$ are comparable; by Lemma 21(c) the cost of the step $j$ is $\le CH_j^{-\kappa/2}\sum_{\mathcal G}r^2$. At the top the first term in (c) is $\le CT^{2\tau-\kappa/2}\sum_{\mathcal G}r^2$, and the terms with $l_P^+$ were estimated in 7.5, Step 2 (Lemma 11 needs only the density). The sum over the steps and over the groups is $\le CX^{-c}M\le V^{-10}M$.
+
+*(O2).* By Lemma 21(a), summed over the cubes of side $H_j$ and iterated, with $\prod_j(1+H_j^{-1})\le2$,
+$$\sum_{\ell(Q)=T}\Big\|\sum_{P\in Q\cap\mathcal G\cap\mathcal P'}\tilde g_P\Big\|_2^2\le C\sum_{\ell(Q)=X}\Big\|\sum_{P\in Q\cap\mathcal G\cap\mathcal P'}g_P[h_P]\Big\|_2^2+C\sum_{\mathcal G}r^2,$$
+and a cube of side $X$ meets at most two $S_L$. This replaces (7.10) and (7.13). Steps 3 and 4 of 7.5 use only $B_{N_3}(\sqrt r,\tilde h_P)\le C$, the density, and the smallness of $\tilde h_P$ near contacts, which is now Lemma 21(d). They give (O2) as before. $\square$
+
+*Comment.* For $d\ge4$ the bound of Lemma 20 with $A^{d-1}$ in place of $A^2$ is trivial (a pair $P,P'$ determines $\theta$ up to $H^{0.01}$ possibilities, so $\#\mathcal M\le N^2H^{0.01}$), and the same argument gives a second proof of Theorem S. For $d=2$ both Lemma 11 and Lemma 20 need deeper arguments.
+
 ## 12. Checks, special cases, remarks
 
 **Wording of the statements.** (1) In Theorem S the integral is absolutely convergent for bounded $h$ of compact support; for general $h$ with finite right side it is the extension by density. (2) In Theorem S vanishing of $\hat\psi$ of order $>d(1-1/p)$ at $0$ is enough. (3) In Theorem G and in Theorem U, part 2, the test function $\eta$ need not be radial. (4) In Theorem G it does not matter for which annulus $(\mathrm{Ann}_{p_2})$ is assumed (Step 1 of Section 10).
@@ -532,7 +616,7 @@ Regard $h$ as a function of $(W,r)$ with values in $L^2(W,dy/|W|)$ and norm $n(W
 - *Bochner-Riesz.* For a smooth cut-off to an annulus of width $\epsilon$, $\|\mathcal F^{-1}m\|_p\sim\epsilon^{-(d(\frac1p-\frac12)-\frac12)}$. For $p<\frac{2(d+1)}{d+3}$, the Stein-Tomas range, this is the known sharp bound.
 - *The ball multiplier.* $\mathcal F^{-1}[\eta\mathbf 1_{|\xi|\le1}]\sim|x|^{-(d+1)/2}$ is not in $L^p$ for $p\le\frac{2d}{d+1}$: both sides of Theorem U, part 2, are infinite, in agreement with Herz. For $m=1$ both sides are finite and positive, for $m=0$ both vanish.
 
-**Why $d=3$ needs an extra argument.** Take $n$ parameters $(y_0+j\omega_0,r_0+j)$, $1\le j\le n$, on a light ray, $d=3$. The density is $1$, all these spheres touch at one point, and $\|\sum F_P\|_2^2\sim r_0^2\sum_{j\ne l}|j-l|^{-1}\sim r_0^2n\log n$. So Proposition 8 is false for $d=3$. The same happens for $\{(y,0)\}\times\{(y',r')\}$ with $y$ on a circle in a plane and $(y',r')$ on the corresponding hyperbola over the axis: all pairs are light-like. Products $g(y)k(r)$ can produce such sets as level sets only if $g$ and $k$ vary exponentially along them; then the points are dominated, or if there are few radii, and this is excluded by (7.2). Both cases were used to test Lemma 10.
+**Why $d=3$ needs an extra argument.** For $d=3$ the row sums in (6.2) are bounded only by $CU$ for each dyadic distance $R$, and with absolute values this cannot be improved: (a) for $n$ parameters $(y_0+j\omega_0,r_0+j)$ on a light ray (density $1$) $|\langle F_{P_j},F_{P_l}\rangle|\sim r_0^2/|j-l|$; here the signs help, since the matrix is essentially $i/(j-l)$, a Hilbert matrix; (b) for $P=(y,0)+P_0$ with $y$ on a circle of radius $R$ in a plane and $P'=(0,s,\sqrt{R^2+s^2})+P_0$, $|s|\le R$, on the hyperbola over its axis, *all* pairs are light-like and all scalar products have size $r_0^2/R$ and the same argument, so that one scale $R$ contributes a fixed proportion of $M$. I do not know whether Proposition 8 holds for $d=3$ with a suitable proof; the argument given for $d\ge4$ does not show it. Products $g(y)k(r)$ can produce sets like (a), (b) as level sets only if $g$ and $k$ vary exponentially along them (then the points are dominated) or if there are only few radii (this is excluded by (7.2)). Both cases were used to test Lemma 10.
 
 **Degenerate cases checked.** Lemma 10: centres on one line (second divided difference), nearly equal centres (excluded by the density (ii)), a sphere with all partners on it (one vertex of large degree; the count is linear in $\tilde N$). Lemma 11: all points on a line (then the good quadruples are absent and only a circle of directions, $\lesssim A$ many, can be rich), all points in a plane (at most two rich directions), one small sphere touched by a long list of large spheres (the bound is charged to the list). Proposition 5: a full cube with random signs, a light ray, a single coherent plank.
 

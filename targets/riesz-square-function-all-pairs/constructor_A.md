@@ -2,7 +2,13 @@ Curated by Paata Ivanisvili
 
 # Riesz square-function identity for all pairs (s,d): constructor A (WORKING NOTES, started 21 December 2026, 21:04 PT; last save 23:50 PT)
 
-STATUS: in progress. Part (a) (s=5, every d>=6) is verified algebraically and has a complete proof outline below.
+STATUS: in progress.
+
+## STATE NOTE (22 December, 00:16 PT)
+- PROVED (algebra checked by computer algebra; write-up pending): s=5 and every d>=6 has a positive form (N1-N3 and part (a) below).
+- NUMERICAL: the null-form linear programme is feasible in all bad pairs tried so far (coordinator: d<=30); own family: d=12, 13 for all s; d=infinity for s=4,5,6,8.
+- OPEN: a proof for all pairs; a rigorous proof for non-integer s in the bad range.
+- An own mistake to avoid: a pure null form can never be strictly positive, so an "exponential scale" (max-plus) test does not decide existence.
 
 ## Working notes (to be replaced by the final report)
 

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `targets/leja-smooth-curves/constructor_A.md` (problem N162)
 
-Audited file: md5 5e98f399862919f2932992b6e505db8c. Audit: 21-22 December 2026, 23:38-00:10 PT. No `blind_*` file of the target was read. Read before: the sheet N162, `paper/leja-complex` (as described on the sheet), `targets/leja-complex-2/constructor_A.md`, the sweep block N162. Code and outputs: `code_audit_A/`.
+Audited file: md5 5e98f399862919f2932992b6e505db8c. Audit: 21-22 December 2026, 23:38-00:12 PT. No `blind_*` file of the target was read. Read before: the sheet N162, `paper/leja-complex` (as described on the sheet), `targets/leja-complex-2/constructor_A.md`, the sweep block N162. Code and outputs: `code_audit_A/`.
 
 Notation as in the report: M_m = log(||w_m||_K / cap(K)^m), lambda = max_{m<=n} M_m, l = log(e/tau), U_m = log|w_m| - m log cap K in the parameter in which the equilibrium measure is uniform.
 
@@ -87,15 +87,16 @@ If the outer boundary is one curve or one arc and x_0 lies on it, parts 1 and 2 
 
 ## 6. Numerical tests (evidence only)
 
-`leja.c` (Leja and tau-Leja sequences with refined maxima), `analyse.py` (capacity by a spectral solution of the equilibrium equation; exact cases reproduced to 1e-8 or better), `energy_check.py`.
+Programs: `leja.c` (Leja and tau-Leja sequences with refined maxima), `analyse.py` (capacity by a spectral solution of the equilibrium equation; exact cases reproduced to 1e-8 or better), `energy_check.py`.
 - *Leja sequences, n <= 1024* (`leja_1024.out`): ellipses with axis ratios 4 and 39, the curve w + .25/w + .15/w^2 + .05i/w^3, the arc |phi| <= 2.4 of the unit circle, [-2,2], a parabola arc, segment + circle, two discs. For n >= 64, lambda/log(en) lies between 0.53 and 0.76 without growth, |w_n'(x_k)| >= cap(K)^{n-1} n^{0.49}, and Lambda_n lies between n^{0.58} and n^{0.78}.
 - *Start inside or random on the boundary* (`start_512.out`): the same picture; the smallest exponent for |w_n'(x_k)| is 0.25, the largest for Lambda_n is 0.84.
 - *tau-Leja, tau = 0.5 and 0.1, five adversarial rules* (leftmost admissible point, random, nearest to the previous point, nearest to a fixed point, alternating; `tau_512.out`, circle, ellipse, arc, segment + circle): for n >= 64, lambda/(l log(en)) <= 0.50, |w_n'(x_k)| >= cap(K)^{n-1} n^{-0.31}, Lambda_n <= n^{1.8} (n^{1.38} at n = 512).
+- *Larger n* (`large_n.py`): ellipse up to n = 8192, arc and segment + circle up to n = 4096, also with a start inside and with tau = 0.1 (adversarial rules): lambda/(l log(en)) is flat or decreasing in n (0.59, 0.59, 0.62 for tau = 1; 0.28 for tau = 0.1), and |w_n'(x_k)| >= cap(K)^{n-1} in all these cases.
 - *Single lemmas:* the constant needed in Lemma 7 is <= 1.6 and in Lemma 6 <= 1.7, without growth in m; in Lemma 10 (r = 1/8, 1/32) C_6 = 0.56 suffices, all energies are >= 0; |V_m'| <= 1.25 (lambda+1+L/r); Lemma 12 holds with 0.55.
 
 ## 7. Novelty and accepted wording
 
-*Searches (21 December 2026).* arXiv "Leja" in CV, CA, NA (56 papers, titles and the closest abstracts read); web searches on Leja points and smooth curves, polynomial growth in the plane, greedy energy on curves, discrepancy of Leja points, and one preprint server outside arXiv. For compact sets in the plane other than the disc the literature has only Lambda_n^{1/n} -> 1 (Taylor-Totik 2010, Andrievskii 2017, Totik 2023); Pouchol (arXiv:2607.01836v2, September 2026) still says that an extension of polynomial bounds to complex sets requires significantly new ideas. Verdict: NEW AS FAR AS I CAN TELL. For K in R the statement is contained in [AN] with better exponents.
+*Searches (21 December 2026).* arXiv "Leja" in CV, CA, NA (56 papers, titles and the closest abstracts read); web searches on Leja points and smooth curves, polynomial growth in the plane, greedy energy on curves, discrepancy of Leja points, one Russian search, and one preprint server outside arXiv. For compact sets in the plane other than the disc the literature has only Lambda_n^{1/n} -> 1 (Taylor-Totik 2010, Andrievskii 2017, Totik 2023); Pouchol (arXiv:2607.01836v2, September 2026) still says that an extension of polynomial bounds to complex sets requires significantly new ideas. Verdict: NEW AS FAR AS I CAN TELL. For K in R the statement is contained in [AN] with better exponents.
 
 *Accepted text for the sheet* (N162 stays partial):
 

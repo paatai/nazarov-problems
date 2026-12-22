@@ -2,6 +2,26 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/semi-one-sided
 
+## Version 3, final (22 December 2026, 00:13 PT)
+
+Answers the two paper audits of draft 1 (`AUDIT_paper_1_v3.md`, points F1–F7; `AUDIT_paper_2_v3.md`, points 1–7). Draft 1: `main.tex` md5
+`47ea70094b498a3a327ee1ddcc85a447`. Now: `main.tex` md5 `98609c2c1706de8f09e42bdac34c0dfc`, 24 pp. Each change lies inside one source line, so the line
+numbers are those of draft 1.
+
+| Place | Line | Audit points | Change |
+|---|---|---|---|
+| § 1.3, after Theorem G | 238 | F2, 2 | "(part (ii) and Remark 10.2)": Remark 10.2 alone does not give a better exponent for \|F\| close to ½. |
+| § 1.4, last sentence | 245 | F5 | "at most one rotation". |
+| § 1.5, Kozma–Olevskii | 252 | F6, 3, 4 | The rotations are small there, not in Theorem G; small rotations also work when Q increases very fast. |
+| § 2.5, first sentence | 340 | 5 | "All results on Problem Q except Propositions 1.1 and 9.5". |
+| § 9.4, "The remaining case" | 865 | F3, 6 | Open "in general"; Remark 10.3 covers some heads when \|F\| is bounded below by a number larger than ½. |
+| Remark 10.2, first sentences | 934 | F1, 1 | The false reason "no index is exceptional" is gone; the exponent is better unless ν is close to ½. |
+| Remark 10.4(d) | 956 | F7 | Why Remark 10.3 does not cover the head {N − ⌊(3/2)^j⌋} (computation: `code/check_remark_10_4d.py`). |
+| § 11, question (1) | 965 | F4, 6 | Cases covered by Remark 10.3; for Problem Q only heads such that every m with 2 ≤ m < 1/(1−ν) divides one of the distances. |
+| Reference [KzO] | 1009 | 7 | "(quoted from this version)". |
+
+No theorem, lemma, constant or proof changed. Not taken: the optional additions of both audits (see `STATUS.md`).
+
 ## Version 3 (draft 1, 21 December 2026, 23:16 PT)
 
 Basis: version 2, `main.tex` md5 `5082bc3013f94738230855b9a402ee97` (commit 97a8c8df). New `main.tex` md5 `47ea70094b498a3a327ee1ddcc85a447`, `main.pdf` md5 `93a8c291b0c26b80d1e2375137b560ab`, 24 pp.

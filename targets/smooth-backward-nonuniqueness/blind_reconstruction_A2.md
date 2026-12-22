@@ -14,16 +14,16 @@ Read: `blind_statements_A2.md`, `blind_statements_A.md`, `blind_reconstruction_A
 | Theorem 6(b) (gaps) | **VALID**, complete proof; works for every `γ < 1` | Section 7 |
 | Remark 8 | **VALID**, complete proof | Section 8 |
 
-No correction to the statements is needed. Sections 9 and 10: literature, checks, points of least certainty.
+No correction to the statements is needed. Sections 9 and 10: literature, checks, points of least certainty. Version of December 22, 2026, 00:12 PT.
 
 **Routes in brief.** *Theorem 5:* blocks as in [R1], but all cut-offs are holomorphic (error functions of `Λ^{1/2}sinh(w−p)` in a new time variable `w`, `t = t(w)`), all blocks are alive for all times before `t_*`, and the coupling is one rank-one operator `Q = f⊗ℓ/⟨ℓ,e⟩`, where `ℓ` is glued from adjoint solutions of the blocks.
 Cauchy's estimate gives `‖Q^{(l)}‖ ≤ l!(C/T_k)^le^{−cN_kT_k}` at scale `N_k`, and `T_k = max(1/λ_{[q^{k/2}]},q^{−k/4})`, `λ_l = M_l/(lM_{l−1})`, is summable exactly because `ΣM_{l−1}/M_l < ∞`.
-*Theorem 6(a):* the probability measures `μ_r ∝ e^{2rt}‖e(t)‖²dt` have barycentres `s(r)` with `s' = 2Var(μ_r)`; if `s` moves by less than `e^{−CN_k}` for `r ∈ [2^k,(3/2)2^k]`, then some `μ_r` is concentrated where `P(t)` is almost constant, against the bound `e^{C(N_k+1)}` for the resolvent of `P ≡ const` on almost all lines `Re λ = r`.
+*Theorem 6(a):* the probability measures `μ_r ∝ e^{2rt}‖e(t)‖²dt` have barycentres `s(r)` with `s' = 2Var(μ_r)`; if `s` moves by less than `e^{−CN_k}` for `r ∈ [2^k,(3/2)2^k]`, then some `μ_r` is concentrated where `P(t)` is almost constant, against the bound `e^{C(N_k+1)}` for the resolvent with constant `P` on most lines `Re λ = r`.
 *Theorem 7:* blocks `ε(S+ρ_k(t)^{n_k}E)` with a nilpotent shift `S` and an exact solution whose decay rate increases; `A` not scalar is absorbed in `P`; a clock is made inside `H`. *Theorem 9:* one-sided regularity up to `t = T` in the class `C{M}`, and Theorem 5. *Theorem 6(b):* a monotone quadratic form. *Remark 8:* log-convexity.
 
 ## 0. Conventions
 
-`|·|`, `‖·‖` are Hilbert space norms or operator norms. On complexifications `⟨·,·⟩` in Sections 1–3 is the **bilinear** extension of the real inner product (so pairings of holomorphic functions are holomorphic); norms are Hermitian.
+`|·|`, `‖·‖` are Hilbert space norms or operator norms. On complexifications `⟨·,·⟩` in Sections 1–3 is the **bilinear** extension of the real inner product (so pairings of holomorphic functions are holomorphic); norms are Hermitian. `C(l,i)` is the binomial coefficient; `C` alone is a constant.
 For a weight sequence `M` put `m_l := M_l/l!` (`m_0 = 1`, log-convex) and `λ_l := m_l/m_{l−1}` (`l ≥ 1`), a non-decreasing positive sequence, `M_{l−1}/M_l = 1/(lλ_l)`. We use
 
     (W1) m_i m_j ≤ m_{i+j};      (W2) m_j ≤ ϰ^l m_l for 0 ≤ j ≤ l, with ϰ := max(1, 1/m_1);
@@ -396,13 +396,16 @@ Both are bounded and `C^∞` on `[0,∞)`; `x_1 = x_2` for `t ≥ t_*` and `x_1(
 
 *Examples.* For `A = diag(n^{−a})` the number of `n` with `q^{−k−1} < n^{−a} ≤ q^{−k}` is at least `q^{k/a}(q^{1/a}−1)−1`. The multiplication by `ξ_1/(1+|ξ|²)^{1/2}` on `L²(R³)` has infinite-dimensional spectral subspaces for all intervals in `(0,1)`. No sign of `A` is needed.
 
+**Remark (finite smoothness; how sharp is 6(a)).** If only `dim H_k ≥ C_m log k` for large `k`, with `C_m log 2 > 2m`, then (5.3) still tends to 0 for `l ≤ m`, and the same proof gives `G` with bounded derivatives up to order `m`, `sup‖DG‖ ≤ γ`, for which BU fails. Theorem 6(a) needs only that `D²G` is bounded.
+So for `G ∈ C^m`, `m ≥ 2`, the threshold is `log k` up to a constant factor: BU holds if `N_k ≤ c log k` for all large `k`, `cC_γ ≤ 1`, and it can fail if the dimensions are at least `C log k`. For `G ∈ C^∞` the range `N_k ≈ C log k`, `C` large, is not decided by Theorems 6 and 7.
+
 ## 6. Theorem 9
 
 In this section `⟨·,·⟩` is the (Hermitian) inner product of `H` (real or complex).
 
 **Lemma 8.** Let `J ⊂ R` be an open interval, `w ∈ L²(J;H)`, `Aw ∈ H^1(J;H)`. Let `B := Aj`, where `j = 1` or `j = sgn(A−α_0)` with `α_0 ∈ R∖σ(A)`. Then `t ↦ ⟨Bw(t),w(t)⟩` agrees a.e. with an absolutely continuous function, whose derivative is `2Re⟨(Aw)',jw⟩` a.e.
 
-*Proof.* For `κ > 0` let `E_κ := 1_{{|a|≥κ}}(A)`. `w_κ := E_κw = A^{−1}E_κAw ∈ H^1(J;H)`, and `Bw_κ = jE_κAw`. So `⟨Bw_κ,w_κ⟩` is absolutely continuous with derivative `2Re⟨(Bw_κ)',w_κ⟩ = 2Re⟨E_κ(Aw)',jw⟩`. Integrate over `[s,t]` and let `κ → 0`. As `Aw`, `(Aw)'` have values in the closure of `Ran A` and `B` vanishes on `ker A`,
+*Proof.* For `κ > 0` let `E_κ` be the spectral projection of `A` for `{a : |a| ≥ κ}`. `w_κ := E_κw = A^{−1}E_κAw ∈ H^1(J;H)`, and `Bw_κ = jE_κAw`. So `⟨Bw_κ,w_κ⟩` is absolutely continuous with derivative `2Re⟨(Bw_κ)',w_κ⟩ = 2Re⟨E_κ(Aw)',jw⟩`. Integrate over `[s,t]` and let `κ → 0`. As `Aw`, `(Aw)'` have values in the closure of `Ran A` and `B` vanishes on `ker A`,
 we get `⟨Bw,w⟩(t)−⟨Bw,w⟩(s) = ∫_s^t2Re⟨(Aw)',jw⟩` for a.e. `s, t`. ∎
 
 ### 6.1. (i) ⇒ (ii)
@@ -476,7 +479,7 @@ By Gronwall `N` is bounded on `[s,s_1)`, and `(log q)' = −2N` contradicts `q(s
 * **Cut-off functions** [H1, Theorem 1.3.5]: if `a_0 ≥ a_1 ≥ … > 0`, `a = Σa_j < ∞`, then `H_{a_0}*…*H_{a_k}` converges to some `u ∈ C_0^∞` with support in `[0,a]`, `∫u = 1`, `|u^{(k)}| ≤ 2^k/(a_0⋯a_k)`. Used in Section 0.
 * Jensen's formula, Harnack's inequality, the Riemann mapping theorem, Rouché's theorem, Plancherel's theorem. (Lemma 5 is a lemma of Cartan type; compare Levin, *Lectures on entire functions*, Lecture 11. A proof is given.)
 
-*Relation to known results* (web searches in English and French on December 21–22, 2026; the relevant pages of [B], [H2], [T], [Z] were read, of [KR] only the abstract):
+*Relation to known results* (web searches in English and French on December 21–22, 2026; the relevant passages of [B], [H2], [T], [Z] were read, of [KR] only the abstract; the two theorems of [H1] were compared with a text of the book):
 
 * The question "is non-quasi-analyticity the exact threshold?" has been asked for the Cauchy problem. [H2, Theorem 1] constructs `u, a ∈ C^∞`, `(D_t²−2D_xD_y)u+au = 0`, `supp u = {t ≥ 0}`, `|D^νu|+|D^νa| ≤ C^{ν+1}(νL_ν)^ν` if `Σ1/(νL_ν^{1/2}) < ∞`, and says that without the square root this would be the condition for non-quasi-analyticity and that it is not known whether the stronger condition is essential.
   In Theorem 5 (abstract parabolic equations) there is no such loss. I found no paper that contains Theorem 5, 6(a) or 7.
@@ -494,9 +497,10 @@ References. [B] T. Bang, The theory of metric spaces applied to infinitely diffe
 
 **Numerical checks** (`code_blind_A2/`, evidence only). `check_theorem5_identities.py`: all identities of 2.1 and 2.3 (block solutions, adjoint solutions, `⟨v_k^±,u_k⟩ = 1`, `S = Σg_kχ_k`, the equation) with the tensor products written out as matrices, residual below 1e-38.
 `check_theorem5_bounds.py`: `log‖Q(w)‖` in the complex strip, computed from the exact expressions, for `λ_l = (log(l+e))^{1.3}`, `γ = 1/4`, `Γ_0 = 10^8, 10^9` and the parameters `δ, K, c` of Section 2: `sup log‖Q‖/Γ_m = −1.4·10^{−4}` (the proof gives `−2.2·10^{−5}`), attained where the proof predicts it (at `w = m+δ`, on the edge of the strip); `|S−1| ≤ e^{−0.8Γ_m}`.
-`check_theorem7.py`: the equations for `e` and `x_1` of Section 5 with non-scalar `A_k`, random `F_k` and the clock, residual 3e-29. `check_lemma6.py`: `log R_k/(n+1)` stays bounded for Jordan blocks and random `P_0`, `n ≤ 16`.
+`check_section24.py`: (2.7) and Lemma 3 on a grid; they hold with factors 13, 2 and 1.4 to spare. `check_theorem7.py`: the equations for `e` and `x_1` of Section 5 with non-scalar `A_k`, random `F_k` and the clock, residual 3e-29. `check_lemma6.py`: `log R_k/(n+1)` stays bounded for Jordan blocks and random `P_0`, `n ≤ 16`.
 
 **Degenerate cases and consistency.** Theorem 6(a) and Theorem 7 do not contradict each other: `N_k ≫ log k` gives `Σe^{−C_γN_k} < ∞`; between them (`N_k ≈ C log k` with large `C`) nothing is claimed. `N_k = 0` for infinitely many `k`: 6(a) and 6(b) both apply. `N_k = ∞` for all `k`: 6(a) is empty. `A ≤ 0`, or `A` with positive part bounded below: `N_k = 0` for large `k`, BU holds.
+*Example at the threshold:* `M_l = l!(log(l+e))^{sl}`, `s > 0`, is a weight sequence with `λ_l ≈ (log l)^s`. The class is quasi-analytic for `s ≤ 1` (BU holds for all `A`), and for `s > 1` it is not (BU fails for some compact `A > 0`); [R1, Remark 8.3] reaches only `s = 4`. In finite dimension, or if `σ(A)` has a gap `(0,β)`, BU always holds, in agreement with 6(a), 6(b).
 In Theorem 9 the class of `𝓑` on the closed interval `[0,T]` is enough; no extension beyond `T` is needed. In Theorem 5 `M_l/l!` log-convex is used for products and compositions, and through `λ_l` non-decreasing in Lemma 1.
 
 **Where an error would most likely be, if there is one.**

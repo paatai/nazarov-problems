@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+Additions to target N112 (constructor_A.md itself is unchanged): constructor_A2.md, statements in blind_statements_A2.md.
+D (n >= 3): for a solution K of (1), int Phi(||x||_K) psi d Delta_M(||x||_K^{1-n}) = 0 for all M; so K is an ellipsoid if ||x||_K^{1-n} is strictly subharmonic for some Euclidean structure, e.g. if theta^{-1} G_0 <= D^2(||x||_K^2/2) <= theta G_0 with theta^2 < (n+1)/n.
+E: every solution satisfies E c K c sqrt(6) E for an ellipsoid E; in R^3, E c K c 1.3 E.
+Time: 22 December 2026, 00:11 PT
+md5 constructor_A2.md: dabb4612d7c3d35a241fcabe4fb2ce44
+md5 blind_statements_A2.md: 07d21fbd9fb4996a3e91fb941b20512c

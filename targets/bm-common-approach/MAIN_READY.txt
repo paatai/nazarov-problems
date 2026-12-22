@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Target bm-common-approach (N150). Main proof complete, written out in full and re-read as a hostile referee.
+Time: 00:14 PT, 22 December 2026 (first version 00:10 PT)
+md5 of constructor_A.md: ca55d539436cbf6f8b97245ffa05ea06
+
+Claims (exact statements in constructor_A.md, Section 1; statements only in blind_statements_A.md):
+A. Both classes at once: Lambda any locally finite real multiset, Omega >= 0 Lipschitz with finite logarithmic integral, sigma > D*(Lambda): there is f != 0 in L^2 with spectrum in [0,sigma], f = 0 on Lambda, |f| <= (1+|x|)^{-M} e^{-Omega}. One explicit formula; every zero t has its own scale L(t); no BM1, no multiplier theorem, for Omega = 0 no multiplier at all.
+H. The multiplier theorem with prescribed zeros: F of Cartwright class, sigma > D*(Lambda): there is f != 0 with spectrum in [0,sigma], f = 0 on Lambda, |f| max(1,|F|) <= (1+|x|)^{-M} (ten lines from the same construction).
+B. Easy half of BM2 (Jensen's formula averaged over centres). So BM1 and BM2 are proved from scratch in Sections 2-8.
+C. The hard half of BM2 implies BM1 by Jensen's formula and coverings.
+D. Structure: up to an arbitrarily small increase of the spectrum every admissible majorant dominates a product (BM1 majorant) x (softened BM2 majorant), and conversely.
+E. Criterion for majorants on the integers (sheet: derived from the type problem) with a direct proof.
+F, G. Finite energy with prescribed zeros, and the criterion by heavy cells: statements S4(b), S5 of targets/beurling-malliavin-common-method/blind_statements_A.md, proved by the same formula.

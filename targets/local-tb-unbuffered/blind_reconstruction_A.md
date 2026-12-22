@@ -2,16 +2,17 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): local Tb theorem without buffering
 
-Version 2 (22 December 2026, about 00:30 Pacific time).
+Version 3 (22 December 2026, about 00:45 Pacific time).
 
 ## 0. Verdict table
 
 | Claim | Verdict |
 |---|---|
-| Theorem (1/p+1/q <= 1+1/d implies L^2 boundedness without buffering; d=1: all p,q) | **VALID**, complete proof in Section 2 |
-| Second question: can the condition be weakened for d>=2? | **YES**: 1/p+1/q <= 1+1/(d-1) suffices for every d>=2 (Section 3). In particular **d=2: no condition at all**, all p,q in (1,infty) |
-| Second question: can it be removed for d>=3? | **NO**: for d>=3 and p,q in (1,2) the theorem is **false** whenever 1/p+1/q > 1+1/(d-1) (Theorem 3, Section 4, complete proof). So 1+1/(d-1) is the sharp constant for p,q<2 |
-| Remaining gap | d>=4, max(p,q)>=2, 1/p+1/q > 1+1/(d-1): open |
+| Theorem (1/p+1/q <= 1+1/d implies L^2 boundedness without buffering; d=1: all p,q) | **VALID**, complete proof in Section 2 (one page) |
+| Second question: can the condition be weakened for d>=2? | **YES**: 1/p+1/q <= 1+1/(d-1) suffices for every d>=2 (Theorem 2, Section 3, complete proof). In particular **for d=2 there is no condition at all**: all p,q in (1,infty) |
+| Second question: can it be removed for d>=3? | **NO**: for d>=3 the theorem is **false** whenever 1/p+1/q > 1+1/(d-1) (Theorem 3 in Section 4 for p,q<2; Theorem 4 in Section 5 for all p,q; complete proofs) |
+
+**Summary.** For systems indexed by dyadic cubes, as in the source paper, the unbuffered local Tb theorem holds for all p,q if d<=2, and for d>=3 exactly in the range 1/p+1/q <= 1+1/(d-1).
 
 ## 1. Setting and the imported theorem
 
@@ -93,13 +94,13 @@ and the estimate of the good slices was proved for E_1' and applies at s_-, s_+ 
 
 *Proof of Theorem 2.* By translation and dilation (the bound |K|<=C_K|x-y|^{-d} is invariant) let Q=[0,1]^d. Apply Lemma 2 with u=q' to b=b_Q^1; the condition 1/q' >= 1/p-1/(d-1) is 1/p+1/q <= 1+1/(d-1). Put delta := min{1/8, (2C_0)^{-p'}/(2d)} and phi(x) := prod_{j=1}^d phi_j(x_j). Then (i) holds, phi=1 on [delta,1-delta]^d gives (ii), and since all factors are in [0,1], |phi(x)-phi(y)| <= sum_j |phi_j(x_j)-phi_j(y_j)|, so E <= sum_j E_j and (iii) follows from Lemma 2. By Lemma 1 we obtain a buffered (p,q')-accretive system for T. In the same way (interchanging p,q) a buffered (q,p')-accretive system for T\*. The imported theorem finishes the proof. QED
 
-**Remarks.** (a) Section 2 is contained in Section 3 for d>=2, but its cut-off does not depend on b. (b) For d=2 the original problem (testing conditions only on Q, all p,q in (1,infty)) is therefore solved completely, given the imported theorem.
+**Remarks.** (a) Section 2 is contained in Section 3 for d>=2, but its cut-off does not depend on b. (b) For d=2 the original problem (testing conditions only on Q, all p,q in (1,infty)) is therefore solved completely, given the imported theorem. (c) The range is sharp, see Sections 4 and 5.
 
 ## 4. The condition cannot be removed for d>=3: 1+1/(d-1) is sharp when p,q<2
 
 **Theorem 3.** Let d>=3, p,q in (1,2) and 1/p+1/q > 1+1/(d-1). There is C\*=C\*(d,p,q) such that for every Lambda there is a kernel K in C_c^infty(R^d x R^d) which satisfies the standard estimates (size and Holder condition with alpha=1) with constant C\*, for which ||T||_{2->2} >= Lambda, and for which T has a (p,q')-accretive system and T\* has a (q,p')-accretive system (not buffered) with constants C\*.
 
-So for p,q<2 and d>=3 the unbuffered theorem holds **if and only if** 1/p+1/q <= 1+1/(d-1). (On the diagonal: iff p=q >= 2-2/d.)
+So for p,q<2 and d>=3 the unbuffered theorem holds **if and only if** 1/p+1/q <= 1+1/(d-1). (On the diagonal: iff p=q >= 2-2/d.) The restriction p,q<2 is removed in Section 5; the case p,q<2 is presented first because it is simpler.
 
 *Idea.* Step 1 constructs a symmetric multiscale operator T_0 with norm ~ L and functions b_Q^0 with b_Q^0 and T_0 b_Q^0 bounded in L^s, s=max(p,q)<2 (this is possible because products of two such functions need not be in L^1). Step 2 changes T_0 and b_Q^0 at much finer scales so that T b_Q becomes bounded on Q: the "surplus" T_0 b_Q^0 is carried out of Q through chains of tiny balls. This needs large values of b^1 in L^p and b^2 in L^q along curves, i.e. sets of codimension d-1, and is possible exactly when (d-1)(1/p+1/q) > d. Outside Q the function T b_Q is then huge near the exit points, so the system is not buffered.
 
@@ -248,7 +249,129 @@ By (4.4) the sum telescopes: for good P, sum_i T_{K_i^P}f_Q^1=-A_Q(P)chi_P+o(1) 
 
 (6) *Norm.* With P_0 of (B6) and (4.5), |T1_{P_0}|>=L-C on a set of measure >=|P_0|/2, so ||T||_{2->2}>=(L-C)/2. Since L=2^N is arbitrary and all other constants depend only on d,p,q, Theorem 3 is proved. QED
 
-### 4.6 What remains open
+## 5. All exponents: for d>=3 the condition 1/p+1/q <= 1+1/(d-1) is necessary
 
-* d>=4, max(p,q)>=2 and 1/p+1/q>1+1/(d-1) (then min(p,q)<2). The scheme of 4.1 cannot be used as it stands: for a symmetric T_0 and s>=2 the functions b_R^0 T_0 b_Q^0-b_Q^0 T_0 b_R^0 are integrable and T_0 is bounded.
-* For d>=3, the endpoint 1/p+1/q=1+1/(d-1) belongs to the positive result (Theorem 2).
+**Theorem 4.** The statement of Theorem 3 holds for all p,q in (1,infty) with 1/p+1/q > 1+1/(d-1), d>=3.
+
+After Theorem 3, and because the roles of T and T\* can be interchanged, let p<2<=q. We describe the changes in Section 4. Now T_0 is not symmetric, and there are different pairs (g,A) for T_0 and (h,B) for T_0\*. C denotes constants depending on d,p,q, u:=max(p',q').
+
+### 5.1 The mixed scheme
+
+Since 1/p+1/q>1, we have (p-1)(q-1)<1. Choose a rational theta in (0,1) with p-1<theta<1/(q-1), and integers k_1,k_2>=1 with k_2/(k_1+k_2)=theta, so large that
+
+ k_1(1-p)+k_2(2-p) = (k_1+k_2)(theta-(p-1)) > p/2, k_1+k_2(2-q) = (k_1+k_2)(1-theta(q-1)) > q/2. (5.1)
+
+The visits along a path are numbered 1,2,3,... A visit is *symmetric* if its number is congruent to one of 1,...,2k_2 modulo 2k_2+k_1, and *one-sided* otherwise. The scheme is the one of 4.1 (with pi=2^{-nu}, nu=nu(p,q) large), with one addition: at the entrance of a one-sided visit (there W=a; Lam=2^{N-n}), first t:=Lam^2 *extra steps* are made. In each of them W does not change and a number z in [-1,1] is drawn, independently of the past; the law of z is that of cos(2 pi U), U uniformly distributed on {(i-1/2)/M: i=1..M} for some even M>=4 (which may depend on the step); so E z=0, E z^2=1/2. The number of remaining extra steps belongs to the state.
+
+In runs and at branchings both pairs change as in 4.1 (for (h,B) replace (g,A) by (h,B) in (4.1)). In an extra step, if t' extra steps (including this one) remain,
+
+ g -> g, A -> A+zg; h -> h+ez, B -> B+e/2, where e:=-2B/t'. (5.2)
+
+Then e is constant during the extra steps of a visit, and B=0 after the last one. g and h are martingales.
+
+**Lemma A'.** For all states X that can be reached (also with remaining extra steps) and all |A_0|,|B_0|<=1, the pairs started at X with (1,A_0), (1,B_0) satisfy E(|g_end|^p+|A_end|^p)<=C, E(|h_end|^q+|B_end|^q)<=C, uniformly in N.
+
+*Proof.* Entrance data (at W=a, before the extra steps): w=-sigma A/Lam, v=g-w; w'=-sigma B/Lam, v'=h-w'. For V=(v,w) write |V|_p^p=|v|^p+|w|^p.
+
+*Symmetric visit.* With Phi_p:=|v|^p+pi^{-p/2}|w|^p, the computation (4.2) gives, for every p in (1,infty), E[Phi_p(next)]<=C pi^{1-p/2}Phi_p: indeed pi·2^{p-1}pi^{-p}|w|^p=2^{p-1}pi^{1-p/2}·pi^{-p/2}|w|^p, and the coefficient of |v|^p is 2^{p-1}pi+2^p pi^{1-p/2}+2pi^2+2^{p+1}pi^{2-p/2}. The same holds for (v',w') and q.
+
+*One-sided visit.* Let xi be the sum of the t=Lam^2 numbers z and G:=xi/Lam; E|G|^m<=C_m for all m. After the extra steps A has become A+g xi, so (v,w) is replaced by (v+sigma gG, w-sigma gG), g=v+w; and B=0, e=-2B/t=2sigma w'/Lam, so (v',w') is replaced by (h+2sigma w'G, 0). Now apply (a),(b),(c) of 4.1. For the first side this gives E|V_next|_p^p<=C pi^{1-p}|V|_p^p. For the second side, since the new w' is 0, the next data are in both cases (a),(b) equal to (-v',2v') with v'=h+2sigma w'G; the total probability is <=pi+2pi^2, so E|V'_next|_q^q<=C pi|V'|_q^q.
+
+*Super-cycle* = k_1 one-sided and 2k_2 symmetric visits. As |V|_p^p<=Phi_p<=pi^{-p/2}|V|_p^p, the expectation of |V|_p^p is multiplied by at most C^{k_1+2k_2}pi^{k_1(1-p)+k_2(2-p)-p/2}, and that of |V'|_q^q by at most C^{k_1+2k_2}pi^{k_1+k_2(2-q)-q/2}. By (5.1) both factors are <=1/2 if pi is small. Within a super-cycle all these expectations are at most multiplied by C(pi). Hence the sum over all visits of E(|V|_p^p+|V'|_q^q) is at most C times its value at the first entrance, and by (c) the end values are controlled.
+
+*First visit.* If X has no remaining extra steps, the argument of Lemma A applies to both pairs. If X has t'>=1 remaining extra steps, then after them A=A_0+xi' with E|xi'|^p<=C Lam^p, B=0 and |h-1|=|2B_0xi'/t'|<=2; so the data at the entrance have bounded moments. QED
+
+### 5.2 The operator T_0
+
+As in 4.2, with N_s:=(N+2)(L+2+L^2) and with a function phi that satisfies in addition int phi(x)cos(2 pi x_1)dx=int phi(x)cos(4 pi x_1)dx=0 (e.g. phi=phi_0 \* (uniform measure on {tau e_1:|tau|<=1/2}), phi_0 supported in B(0,1/2)). There is one more kind of step.
+
+* (E) P in D_{n_{k-1}} has a state with remaining extra steps: T_k^P has the kernel zeta_P(x)zeta_P(y)cos(2 pi 2^{m_k}x_1)2^{m_k d}phi(2^{m_k}(x-y)). The child P' in D_{n_k} is alive if it lies in a cube of D_{m_k} contained in (1-3eta)P; then it carries the number z_{P'}:=cos(2 pi 2^{m_k}(x_{P'})_1), x_{P'} the centre, and the corresponding state. The other children are dead.
+
+This is a 2^{-m_k}-kernel. For x in the core, T_k^P 1(x)=cos(2 pi 2^{m_k}x_1) and T_k^{P\*}1(x)=0, T_k^{P\*}(cos(2 pi 2^{m_k}·_1))(x)=1/2 (as cos^2=(1+cos(2·))/2). In every cube of D_{m_k} the numbers z_{P'} have the law described above; so sum_{P' in P}z_{P'}=0, and the values along a random path are independent.
+
+*Pairs.* In (E): g(P')=g(P), h(P')=h(P)+e z_{P'} for all children, A(P'):=A(P)+g(P)T_k^P 1(x_{P'}), and B(P'):=B(P)+e/2 for living children, B(P'):=B(P)+T_k^{P\*}(h(P)+e sum_{P''}z_{P''}1_{P''})(x_{P'}) for dead ones. In (R): as before for both pairs (T_k^P is symmetric there). G is a bound for |g|+|A|+|h|+|B|; it depends only on N,p,q. eta and the scales are chosen as in 4.2 with G^{q} and G^p in place of G^s.
+
+For Q in QQ start on S in D_{n_k}, S in Q (k=k(Q)), the pairs (1,A_0(S)), (1,B_0(S)) with A_0(S)=T_k^P 1_Q(x_S), B_0(S)=T_k^{P\*}1_Q(x_S). We get final values g_Q,A_Q,h_Q,B_Q on the cubes R in D_{n_\*} and b_Q^{1,0}:=sum g_Q(R)1_R, b_Q^{2,0}:=sum h_Q(R)1_R.
+
+**Lemma B'.** (B1) avg_Q b_Q^{1,0}=avg_Q b_Q^{2,0}=1. (B2) sum_{R in Q}|R|(|g_Q|^p+|A_Q|^p+|h_Q|^q+|B_Q|^q)<=C|Q|. (B3) |T_0b_Q^{1,0}-A_Q|<=C and |T_0\*b_Q^{2,0}-B_Q|<=C on Q. (B5) |T_01_Q|+|T_0\*1_Q|<=C if ell(Q)<2^{-n_\*}. (B6) as in Lemma B.
+
+*Proof.* As for Lemma B. The only new point is (B3) in a step (E). There b_Q^{1,0} equals g(P) plus a function with mean zero on every P' in D_{n_k}; so T_k^Pb_Q^{1,0}(x)=g(P)T_k^P1(x)+O(G2^{m_k-n_k}). And b_Q^{2,0} equals h(P)+e sum z_{P'}1_{P'} plus a function with mean zero on every P'; since z_{P'} differs from cos(2 pi 2^{m_k}x_1) on P' by O(2^{m_k-n_k}), T_k^{P\*}b_Q^{2,0}=e/2+O(G2^{m_k-n_k}) in the core. For (B6) note that the first visit is symmetric. QED
+
+*Normalisation.* Put alpha_Q:=|Q|^{-1}int_Q(g_QB_Q-h_QA_Q). Since int_Q(b_Q^{2,0}T_0b_Q^{1,0}-b_Q^{1,0}T_0\*b_Q^{2,0})=0, (B3) and (B2) give |alpha_Q|<=C. **From now on A_Q denotes the old A_Q plus the constant alpha_Q.** Then (B2),(B3) remain true, and since int_Q h_Q=|Q|,
+
+ int_Q N_Q=0, N_Q:=h_QA_Q-g_QB_Q. (5.3)
+
+(In Section 4, N_Q was identically 0.)
+
+### 5.3 The operator T_1: horizontal necklaces
+
+Everything in 4.4 up to (Li) is unchanged, except that eps is chosen so small that EE'rho_0^d=rho_0^{-c_0} with c_0=c_0(d,p,q)>0. Only the exit links have to be changed, because the coefficients of b_Q^1 and b_Q^2 at P are now g=g_Q(P), A=A_Q(P), h=h_Q(P), B=B_Q(P), and the flux N_Q(P)|P| need not vanish.
+
+*Horizontal necklaces.* For Q in QQ let P^1,...,P^M be the cubes of PP in Q, z^l the point where Gamma_{P^l} leaves Q, and F_l:=sum_{i<=l}|P^i|N_Q(P^i); so F_0=F_M=0 by (5.3), |F_l|<=2G^2. For 1<=l<M join z^l to z^{l+1} by a smooth curve Gamma^Q_l in the interior of Q (except for the end points). Since d>=3, all these curves (for all Q in QQ) and all curves Gamma_P can be chosen disjoint, except that Gamma^Q_{l-1}, Gamma^Q_l, Gamma_{P^l} meet at z^l, where they form a fixed configuration of three different directions; they avoid the balls B_i^P (i>=0) and the points x_P as in 4.4, and they do not depend on J. Put disjoint balls of radius rho along Gamma^Q_l as in 4.4 (from distance C rho of z^l to distance C rho of z^{l+1}); call them the balls of H^Q_l; add them to NN. On these balls define
+
+ b_Q^1:=E, b_Q^2:=E', and b_R^1=b_R^2:=0 for R in QQ, R≠Q (before the normalisation of the mean).
+
+For a ball H let theta_H be the bump, and s_l:=F_l/<theta_H,E'>; |s_l|<=C G^2/(E'rho^d)<=E if J is large (c_0>0).
+
+(H) *Links of H^Q_l.* For consecutive balls H,H' use Lemma C on U=H union H' with f_1=E1_U, f'_1=E'1_U and the targets -s_l theta_H+s_l theta_{H'} and 0. Compatibility: -F_l+F_l=0=0.
+
+(X') *Exit link of (P,Q), P=P^l.* Let i=i_Q(P), let H^- be the last ball of H^Q_{l-1} (if l>1) and H^+ the first ball of H^Q_l (if l<M), U:=B_i union B_{i+1} union H^- union H^+, diam U<=C rho. Put V:=g e_1+A e_2, V':=h e_1'+B e_2' and use the functions
+
+ f_1=e_1, f_2=e_2, f_3=V1_{B_i}+E1_{H^- union H^+}; f'_1=e_1', f'_2=e_2', f'_3=V'1_{B_i}+E'1_{H^- union H^+}
+
+(e_a,e'_b vanish on H^-,H^+) with the targets 0, beta_i, beta_3; 0, beta'_i, beta'_3, where
+
+ beta_3:=-A t_{i-1}theta_i - s_{l-1}theta_{H^-} + s_l theta_{H^+} + psi, beta'_3:=-B t'_{i-1}theta_i + psi',
+
+psi,psi' in C_c^infty(B_{i+1}), <psi,e_1'>=A|P|, <psi,e_2'>=-g|P|, <psi',e_1>=B|P|, <psi',e_2>=-h|P|.
+
+Compatibility (recall t_{i-1}<theta_i,e_1'>=|P|=t'_{i-1}<theta_i,e_1>, <theta_i,e_2>=<theta_i,e_2'>=0):
+<beta_3,f'_1>=-A|P|+<psi,e_1'>=0; 
+<beta_3,f'_2>=<psi,e_2'>=-g|P| and <f_3,beta'_i>=-t'_{i-1}<V1_{B_i},theta_i>=-g|P|;
+<f_1,beta'_3>=-B|P|+B|P|=0; <f_2,beta'_3>=-h|P| and <beta_i,f'_3>=-t_{i-1}<theta_i,V'>=-h|P|;
+<beta_3,f'_3>=-Ah|P|-F_{l-1}+F_l and <f_3,beta'_3>=-Bg|P|; these are equal because F_l-F_{l-1}=N_Q(P)|P|=(hA-gB)|P|.
+
+Dual functions: n_1,n_2 supported in B_{i+1}, dual to e_1,e_2 there (they annihilate f_3). If |V|:=(g^2+A^2)^{1/2}<=1, let n_3 be supported in H^+ or H^- with <n_3,E>=1; if |V|>1, let n_3:=|V|^{-2}(g(n_1^i-n_1)+A(n_2^i-n_2)), where n_1^i,n_2^i are supported in B_i and dual to e_1,e_2 there. In both cases <n_3,f_3>=1, <n_3,e_a>=0, and the size F_3=E(1+|V|) is admissible in Lemma C, because |A|t_{i-1}<=C|V|E, |s_l|<=E, |psi|<=C|V|/(E'rho_0^d)<=C|V|E. The same for f'_3.
+
+T_1 is the sum of all kernels of (L0),(Li),(X'),(H); it satisfies the standard estimates with constant C(d,p,q), and (4.5) holds.
+
+### 5.4 Conclusion
+
+Define b_Q^1,b_Q^2 as in 4.5, with coefficients (g_Q,A_Q) for b^1 and (h_Q,B_Q) for b^2, and with the additional values E, E' on the balls of H^Q_l, 1<=l<M (then normalise the mean). The additional contributions to the norms are o(1) as J->infty. The verification of 4.5 goes through:
+
+* b_Q^1 on Q: for P in Q the sum over the links telescopes to -A_Q(P)chi_P+o(1) on the balls B_i^P (in (X') the term psi lives in B_{i+1}^P, outside Q); on the balls of H^Q_l the terms s_l theta_H cancel (links (H) and the two adjacent exit links). In the same way T_1\*b_Q^2=-B_Q(P)chi_P+o(1), and on the balls of H^Q_l it is 0.
+* Balls of necklaces H^R_l, R≠Q: b_Q^1=0 there. If R is strictly contained in Q, then on the exit links of (P,R) b_Q^1=g_Qe_1+A_Qe_2 on B_i^P union B_{i+1}^P and 0 on H^+-, so T b_Q^1=A_Q(P)beta_i there: nothing is produced on the balls of H^R_l. If R is not contained in Q, then b_Q^1 vanishes on all balls of the links (H) and (X') of R: for R strictly containing Q, P in Q, because the chain of b_Q^1 stops at B_{i_Q}^P with i_Q<i_R; for R disjoint from Q this is clear.
+
+So ||1_QTb_Q^1||_{L^u}+||1_QT\*b_Q^2||_{L^u}<=C|Q|^{1/u} for all Q in QQ as in 4.5(4). The other cubes and the lower bound ||T||>=(L-C)/2 are treated as in 4.5(5),(6). QED
+
+**Corollary (complete answer).** Let d>=1, p,q in (1,infty). The local Tb theorem with unbuffered testing conditions on dyadic cubes ("T has a (p,q')-accretive system, T\* has a (q,p')-accretive system ==> ||T||_{2->2}<=C") is true if d<=2, and for d>=3 it is true if and only if 1/p+1/q<=1+1/(d-1).
+
+## 6. Remarks
+
+1. *Why 1+1/(d-1).* A cut-off phi_Q costs one derivative along the set where b is concentrated. If b is concentrated near points, phi_Q can be made constant there at no cost; the worst case is concentration along curves, which cannot be avoided by a function that has to pass from 0 to 1. Transversally to a curve one has the dimension d-1, hence the Sobolev exponent 1/q'=1/p-1/(d-1). The necklaces of Section 4 realise this worst case.
+
+2. *Degenerate cases and sanity checks.* For 1/p+1/q<=1 the theorem reduces to the known case (buffering is automatic by Hardy's inequality). For d=1 the cut-off lemma is trivial since [T,phi] has a bounded kernel. The counterexample is not in conflict with the buffered theorem: T b_Q is as large as E|V| on the balls B_{i_Q+1}^P just outside Q, and E^{q'}rho_0^{d}·(number of P) is unbounded as J->infty. It is not in conflict with Theorem 2.13 of Hytonen-Nazarov either: T_# b_Q>=cL on most of Q for suitable Q.
+
+3. *Range of validity of the negative result.* It is proved for the formulation of the source paper: one operator with a (qualitatively) bounded kernel, test functions indexed by the standard dyadic cubes, constants that do not depend on the qualitative bound. It is **not** claimed (a) for systems indexed by all cubes (or balls) of R^d, nor (b) under the stronger hypothesis that the same b_Q satisfy the testing conditions for all truncations T_eps uniformly in eps. The positive result (Theorem 2) of course covers these stronger hypotheses.
+
+4. *By-product.* T_0 of Section 4.2 shows, in every dimension d>=1 and for every s<2, that (s,s)-accretive systems for T and T\* (even buffered ones) do not imply the boundedness of T, while (s,s)-accretive systems for T_# and (T\*)_# do (Theorem 2.13 of the source paper). For s=2 they do imply it.
+
+## 7. Computer checks (folder code_blind_A)
+
+* check_walk.py: exact dynamic programming for the scheme of 4.1. The supremum over all birth states of E(|g_end|^s+|A_end|^s) is constant in N for N=20..120 for s=1.1,1.2,1.5,1.7,1.8 (with pi=2^{-5}..2^{-30}); for s=2 and s=2.2 it grows exponentially in N, as it must.
+* check_operator.py: the operator T_0 on the explicit probability tree (dyadic version): T_0b_Q=A_Q up to rounding errors for all birth positions; ||T_0|| ~ 0.54 L.
+* check_necklace.py: Lemma C, links (L0),(Li),(X) of 4.4 in a finite model: all identities hold up to rounding, also for several nested exit links; sizes |K_i|rho_i^d on the necklace.
+* check_mixed.py: growth factors of the super-cycle of 5.1; the powers of pi agree with the exponents in (5.1).
+* check_horizontal.py: links (H),(X') of 5.3 for two nested cubes, five cubes P and random data with (5.3): T b_Q^1=-A_Qchi_P and T\*b_Q^2=-B_Qchi_P on Q up to rounding errors.
+
+The checks are only a protection against algebraic mistakes; the proofs do not use them.
+
+## 8. Literature
+
+Checked: arXiv listing and web search on 21-22 December 2026.
+* Hytonen-Nazarov, arXiv:1206.0907 (Adv. Math. 372 (2020)): buffered theorem for all p,q; they state that their argument "still requires the buffering for general exponents".
+* Auscher-Yang (BCR algorithm and the T(b) theorem), Auscher-Routin, arXiv:1011.1747: 1/p+1/q<=1, and general exponents under additional weak boundedness type conditions.
+* Martikainen-Mourgoglou-Tolsa, arXiv:1512.02950: Cotlar type inequality without buffer if 1/p+1/q<1+1/(np) and 1/p+1/q<1+1/(nq), p,q in (1,2] (measures of order n; test functions on all cubes with small boundary). Together with Theorem 2.13 of Hytonen-Nazarov this covers d=1, and for Lebesgue measure in R^d the range 1/p+1/q<1+1/(d max(p,q)).
+* arXiv:2610.40135 (October 2026), Corollary 1.5: the same range for general kernels on geometrically doubling spaces; the authors write that they do not know whether the unbuffered theorem holds in the full range.
+
+I found neither the range 1/p+1/q<=1+1/d of the statement, nor the range 1/p+1/q<=1+1/(d-1) (in particular the full range for d=2), nor any counterexample to the unbuffered theorem in the literature. So Theorems 2, 3 and 4 appear to be new. (For d=1 the full range follows from the literature, at least with test functions on all intervals.)

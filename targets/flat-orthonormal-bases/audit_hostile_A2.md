@@ -2,9 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A2 — N187: `constructor_A2.md` (bounded orthonormal bases for arbitrary frequency sets)
 
-Audited file: `constructor_A2.md`, md5 `80e45797a6a337d2419abbbff9b737de` (as in `MAIN_READY_2.txt`), together with the results it uses from `constructor_A.md` (md5 `7d3526b3a95f3f037f1d00aa210f027b`, see `audit_hostile_A.md`). No `blind_*` file on A2 and no `code_blind_*` was read. Work: 21 December 2026, from 23:05 PT.
-
-**DRAFT 3 (23:55 PT): complete except for the numerical tables of §7.**
+Audited file: `constructor_A2.md`, md5 `80e45797a6a337d2419abbbff9b737de` (as in `MAIN_READY_2.txt`), together with the results it uses from `constructor_A.md` (md5 `7d3526b3a95f3f037f1d00aa210f027b`, see `audit_hostile_A.md`). No `blind_*` file on A2 and no `code_blind_*` was read. Work: 21 December 2026, 23:05 PT, to 22 December 2026, 00:25 PT.
 
 ## 0. Verdicts
 
@@ -38,7 +36,7 @@ I tried to break every step and found no error. All constants that matter are ab
  - An unrefereed preprint of December 2026 on weighted systems of clustered exponentials (Zenodo 24810800) has at most $R$ frequencies per cluster and constants that depend on $R$.
  - The credits of F1 in `audit_hostile_A.md` (Olevskii's problem, Liehr–Taylor–Yu, Ball–Prodromou, Kashin–Szarek, Pisier, Kashin) belong to Theorem 1 of part A and must accompany it here too.
 
-**F3 (§7, angle).** The statement that the angle between the two clusters in $L^2(3I)$ tends to $0$ is called numerical, but no numbers and no script are given. Use the numbers of §7 below (`code_audit_A2/extra_checks.py`), or delete it. It is not used.
+**F3 (§7, angle).** The statement that the angle between the two clusters in $L^2(3I)$ tends to $0$ is called numerical, but no numbers and no script are given. It is true: §7 below contains numbers and a short proof. Refer to them. The statement is not used.
 
 **F4 (notation).** $E_0$ is an entire function in §3 and a compact set in §4. Rename one of them.
 
@@ -90,16 +88,137 @@ I tried to break every step and found no error. All constants that matter are ab
 
 ## 7. The attack points of the task, and numerics
 
-NUMERICS-PLACEHOLDER
+| Attack point | Result |
+|---|---|
+| obstacle problem, closed set $E$, $\lvert\mathbb R\setminus E\rvert\le\pi N/a$ | correct, §2; numerically $0.65$–$0.90$ times the bound |
+| existence of $\Theta$; zeros on $\Xi$ with multiplicities; lower bound on vertical lines over $E$ | correct, §3; the lower bound needs the lines over $E^0$, that is, $E$ without $\frac1{8a}$-neighbourhoods of the $\lambda_k$, and only these lines are used |
+| $\sum\lvert m_i\rvert^2\le C$ on $\mathbb R$, $C$ absolute and independent of the number $r$ of groups | correct, §4: the sets $E_j$ are disjoint and have equal measure $\frac1a$ |
+| kernels supported in $[-2a,2a]$ | correct: exponential type $2a$, $m_i\in L^2(\mathbb R)$, Paley–Wiener |
+| both directions of almost orthogonality, with $J^\varepsilon$ | correct, §4; the loss from $J$ to $J^\varepsilon$ is necessary (below) |
+| average over the basis; does part A give $(1+\log B)^4$? | yes, §5 |
+| absorption | correct, §5 |
+| multiplicities | exact statements about jets; no limit argument |
+| very small and very large gaps | no estimate contains a gap. A gap of length at most $\frac1a$ is never open, a gap longer than $\frac65(\pi N+\frac43)\frac1a$ is always open by (4.1), and in between the measure of $E^0$ decides |
+
+**Theorem 6, best constants.** `obstacle.py` solves the obstacle problem on $\mathbb R$ (linear complementarity problem for the half-Laplacian, policy iteration). For one point of multiplicity $1,3,10$ and $a=\frac12$ it gives $|\mathbb R\setminus E|=3.98,\,11.98,\,39.95$ (exact: $4,12,40$) and the values of $V$ of the constructor's closed formula to four digits. `split_check.py` then cuts exactly by the recipe of §4 (atoms $\lambda_k$, set $E^0$, threshold $\frac1a$) and computes, with ball arithmetic at 450–1450 bits,
+$$A_1=\sup_v\frac{\sum_i\int_J|v_i|^2}{\int_{J^\varepsilon}|v|^2},\qquad A_2=\sup_v\frac{\int_J|v|^2}{\sum_i\int_{J^\varepsilon}|v_i|^2}.$$
+All runs have $\varepsilon=1$, $a=\frac12$. The columns for $J$ contain $A_1$ and $A_2$.
+
+| $\Xi$ | $N$ | groups | $\varepsilon\sum\operatorname{diam}\Xi_i/N$ (allowed 10) | $a\lvert\mathbb R\setminus E\rvert/(\pi N)$ (allowed 1) | $J=[0,1]$ | $J=[0,12]$ |
+|---|---|---|---|---|---|---|
+| all scales: $0$, and $2^i$ with multiplicity $2^i/3$ or $2^i/6$, $i\le4,6$ | 6–43 | 1 | 1.5–2.9 | 0.66–0.73 | 0.71–1.00 | 1.00 |
+| the same with multiplicity $2^i/12$ | 3–11 | 3–5 | 0 | 0.67–0.68 | 0.36–0.86 | 0.87–1.00 |
+| $\{\sum_kb_k\,g\,q^k:b_k=0,1\}$, $q=2$ (progressions) and $2.3$, $g=5$, $6.5$ | 8–32 | 1–16 | 3.3–6.3 | 0.71–0.86 | 0.35–0.52 | 0.87–0.91 |
+| the same with $g=8$, $10$ | 8–32 | 8–32 | 0 | 0.65–0.73 | 0.37–0.52 | 0.87–0.90 |
+| the same with $q=3$, $g=4,5,6.5$, and $g=9$ with double points | 8–32 | 3–16 | 2.3–4.0 | 0.69–0.77 | 0.36–0.58 | 0.88–0.92 |
+| 5 clusters of $n=2,4,8$ points at distance $4n,5n,6n,8n$ | 10–40 | 1 or 5 | 0–4.8 | 0.68–0.81 | 0.36–0.98 | 0.87–1.00 |
+| random points, mean gap 3, 6, 12 | 12–40 | 1–18 | 1.5–4.7 | 0.68–0.90 | 0.71–1.00 | 0.98–1.00 |
+| gaps from $10^{-7}$ to $260$ in one set, with double and triple points | 13 | 5 | 0.7 | 0.67 | 0.90 | 1.00 |
+| a cluster of 12 or 20 next to 8 or 10 single points | 20, 30 | 2, 1 | 3.6 | 0.79 | 1.00 | 1.00 |
+
+In all 123 runs no constant exceeds $1.00$, and nothing grows with $N$ or with the number of groups. (The script overestimates a constant by a factor of at most $N^{1/2048}\le1.003$.)
+
+*Negative control.* If the set $0$, $2^i$ with multiplicity $2^{i-1}$, $i\le3,4,5,6$, is cut at *every* gap, then $A_1=8.5$, $5.7\cdot10^3$, $2.4\cdot10^9$, $4.3\cdot10^{20}$. The recipe makes no cut there, and has $A_1\le1.00$. With multiplicity $2^i/3$ the values are $0.68$, $0.93$, $1.00$, $1.20$. So the test detects wrong cuts, and the constructor's warning about the naive rule is right.
+
+**The loss $\varepsilon$ is necessary** (see F3). For $\mathcal P_{n-1}$ and $e^{iKnx}\mathcal P_{n-1}$ in $L^2(3I)$ the cosine of the angle is $0.20,0.35,0.49,0.63,0.81$ for $K=8$ and $n=4,8,12,16,24$, and $0.10,0.18,0.26,0.34,0.49$ for $K=16$. It tends to $1$. *Proof.* Let $p_n$ be the normalized reproducing kernel of $\mathcal P_{n-1}\subset L^2(3I)$ at the end point $2$. In the variable $s=n^2(2-x)$ the densities $|p_n|^2$ converge to $\frac13(2J_1(u)/u)^2$, $u=(4s/3)^{1/2}$, which has total mass $2\int_0^\infty J_1(u)^2\frac{du}u=1$. So for every $\eta>0$ there is $A$ such that at most $\eta$ of the mass of $p_n$ lies outside $[2-An^{-2},2]$ for large $n$. On this interval $|e^{iKn(x-2)}-1|\le KA/n$. Hence $\|p_n-e^{iKn(x-2)}p_n\|_{L^2(3I)}\to0$. $\square$ With $I_1$ instead of $3I$ on the left the quotient stays at $1.00$ in all these cases.
+
+**Theorem 5.** `star_basis.py` takes the inner product of Theorem 5 with $\varepsilon=\frac14$ for 12 sets with $N=12$–$32$ (two clusters, all scales, self-similar sets with ratio $2.2$ and $3$, random sets near the critical density, progressions with step 22 and 28, gaps from $10^{-7}$ to $1300$; 1 to 16 groups, $\sum\operatorname{diam}\Xi_i/N\le21.1$, allowed 40). In all cases $\|v\|^2_{L^2(I)}\le1.00\,\langle v,v\rangle_*$ and $\langle v,v\rangle_*\le1.00\,\|v\|^2_{L^2(3I)}$. A descent method finds orthonormal bases with $\max_j\sup_I|u_j|$ between $0.57$ and $0.89$; for random orthonormal bases the value is between $1.29$ and $1.83$. All this is evidence only; no verdict depends on it.
 
 ## 8. Literature and novelty
 
-LITERATURE-PLACEHOLDER
+Searches (21–22 December 2026): arXiv full-text web search, a general web search, Crossref, and the lists of papers that cite the source (41 entries, checked by title). Search terms: the wording of the source; uniformly bounded orthonormal bases of exponentials; obstacle problem, subharmonic minorant or superharmonic majorant together with exponential type; groups or clusters of exponentials, Ingham-type inequalities, divided differences; partitions of arbitrary frequencies.
+
+- *Theorem 5.* No paper answers the question of the source or repeats it. Bounded orthonormal bases of *infinite*-dimensional subspaces are characterized by a theorem of Ovsepian and Pełczyński, after Olevskii (quoted in arXiv:1506.05694, Proposition 1); that theorem gives no bound that is uniform over finite-dimensional spaces and does not apply here.
+- *Theorem 6.* The closest results are those of F2. The Ingham-type theorems need groups of bounded size and give divided-difference bases with constants that depend on this size. The clusters of arXiv:2608.06385 are arbitrary, but their diameters are controlled only by powers of the number of frequencies. The new point of Theorem 6 is the linear bound $\sum\operatorname{diam}\Xi_i\le CN/\varepsilon$ with an absolute decoupling constant. This linearity is exactly what Theorem 5 needs.
+- *The method.* Extremal subharmonic functions and atomization are standard for the construction of entire multipliers (Beurling–Malliavin theory; Koosis 1983 is closest), and the $\bar\partial$-correction is standard in interpolation theory. New as far as I can tell: the use of the contact set to decide where a frequency set can be cut, with the estimate $V(\beta+iy)\le a|y|$, which makes $\Theta$ large on whole vertical lines.
+- *Theorem 7, Corollary 8.* New as far as I can tell. They contain the project's earlier results on two clusters, up to the value of the constant.
+
+**Novelty verdict:** Theorems 5, 6, 7 and Corollary 8 are new as far as I can tell.
 
 ## 9. Match with the question, and accepted wording
 
-WORDING-PLACEHOLDER
+*Verbatim question* (arXiv v1, p. 2): "find a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$ … we do not know a construction for such a basis in general". Theorem 5 gives an inner product on $H$ between $C^{-1}\|\cdot\|^2_{L^2(I)}$ and $C\|\cdot\|^2_{L^2(3I)}$ and such a basis, for every $N$ and all real $\xi_1<\dots<\xi_N$ (and with multiplicities), with one absolute constant; the norm is that of $L^\infty(I)$, as the source needs. The perturbation is admissible for the purpose of the source (F1). So the question is **answered: yes**, as an existence theorem.
+
+*The sheet.* The second form of the Question (any inner product between the two norms) is answered completely. The first form (a weight $w$) is answered by A2 only for frequencies in $k$ intervals of total length $\le KN$, with a constant that depends on $K$ and $k$. For general $\Xi$ it is not answered by A2. The sheet calls the weighted form "the natural reading"; this sentence should be changed, because the source allows any perturbation of the inner product. A further constructor file on weights (`constructor_A3.md`, 00:05 PT on 22 December) appeared after my check of A2; I have not read it, and nothing here refers to it.
+
+Accepted header line: "verified (passed hostile audit and blind reconstruction) --- solved in the form in which the source asks the question (a general perturbation of the inner product; existence): an absolute constant for every finite set of real frequencies; for inner products given by a weight: solved, with the weight $\mathbf 1_{3I}$, for frequencies in $k$ intervals of total length at most $KN$ (constant depending on $K$ and $k$), in particular for two polynomial clusters of any sizes at any distance; open: a weight for general frequency sets."
+
+Accepted text (test-compiled in a copy of the sheet, no overfull boxes, no undefined references):
+
+```latex
+\textbf{Answer: yes, for a perturbed inner product.} The source asks for ``a perturbation of the inner product'' and does not fix the
+class; (A) gives an absolute constant for every frequency set. For the narrower form with a weight the answer is yes for frequencies in
+boundedly many intervals of total length $O(N)$, by (C); a weight for general frequency sets is open. For a multiset $\Xi$ of real
+numbers, in which $\xi$ has multiplicity $m(\xi)$, let $H(\Xi)=\operatorname{span}\{x^re^{i\xi x}:\xi\in\Xi,\ 0\le r<m(\xi)\}$.
+\begin{itemize}
+\item[(A)] \emph{All frequency sets.} There is an absolute constant $C$ such that for every $N\ge1$ and every multiset $\Xi$ of $N$ real
+numbers there are an inner product on $H(\Xi)$ with
+\[
+C^{-1}\|v\|^2_{L^2(I)}\le\langle v,v\rangle_*\le C\,\|v\|^2_{L^2(3I)}\qquad(v\in H(\Xi))
+\]
+and a basis $u_1,\dots,u_N$ of $H(\Xi)$, orthonormal for $\langle\cdot,\cdot\rangle_*$, with $\sup_I|u_j|\le C$ for all $j$. One can take
+$\langle v,u\rangle_*=\sum_i\int_{-3/4}^{7/4}v_i\overline{u_i}\,dx$, where $\Xi$ is cut into suitable consecutive groups $\Xi_i$ and
+$v=\sum_iv_i$ with $v_i\in H(\Xi_i)$: this is the inner product of $L^2(-\frac34,\frac74)$ without the cross terms between different
+groups. The proof gives the existence of the basis, not an explicit basis.
+\item[(B)] \emph{Decoupling of frequency groups.} There is an absolute constant $C$ such that for every $0<\varepsilon\le1$ every multiset
+$\Xi$ of $N$ real numbers can be cut into consecutive groups $\Xi_i$ with $\sum_i\operatorname{diam}\Xi_i\le CN/\varepsilon$ and
+\[
+\sum_i\int_J|v_i|^2\le C\int_{J^\varepsilon}|v|^2,\qquad\int_J|v|^2\le C\sum_i\int_{J^\varepsilon}|v_i|^2,\qquad
+J^\varepsilon=J+[-\varepsilon,\varepsilon],
+\]
+for all $v\in H(\Xi)$ and all Borel sets $J\subset\R$. The constant depends neither on the multiplicities nor on the number of groups.
+\item[(C)] \emph{The inner product of $L^2(3I)$.} If $\Xi$ has $N$ points and lies in $k$ intervals of total length at most $KN$, then
+$H(\Xi)$ has a basis, orthonormal in $L^2(3I)$, that is bounded by $C(K)k$ on $I$. The case $k=1$ contains the localized case of the
+source. The case $k=2$ contains all pairs of polynomial clusters: for all $n,m\ge1$ and all real $D\ne0$ the space
+$\mathcal P_{n-1}\oplus e^{iDx}\mathcal P_{m-1}$ has a basis, orthonormal in $L^2(3I)$ and bounded on $I$ by an absolute constant.
+\item[(D)] \emph{A finite-dimensional theorem.} There is an absolute constant $C$ such that, if finitely many vectors $a_y\in\C^N$ satisfy
+$\sum_y|\langle v,a_y\rangle|^2\le B|v|^2$ for all $v\in\C^N$, then $\C^N$ has an orthonormal basis $(v_j)$ with
+$|\langle v_j,a_y\rangle|\le C(B/N)^{1/2}$ for all $j$ and $y$.
+\end{itemize}
+
+\emph{Main ideas.} Let $a=\varepsilon/2$. The largest subharmonic minorant $s_*$ of
+$\Psi(\zeta)=a|\operatorname{Im}\zeta|-\sum_{\xi\in\Xi}\log|\zeta-\xi|$ (an obstacle problem) touches $\Psi$ on a closed set $E\subset\R$
+with $|\R\setminus E|\le\pi N/a$, and $\Psi-s_*\le a|\operatorname{Im}\zeta|$ on the vertical lines over $E$. Atomizing the Riesz measure
+of $s_*+a|\operatorname{Im}\zeta|$ gives an entire function $\Theta$ of exponential type $2a$ that vanishes on $\Xi$ with multiplicities,
+is bounded on $\R$ and is at least $ce^{a|\operatorname{Im}\zeta|}$ on the vertical lines over most of $E$. The set $\Xi$ is cut in the gaps
+that contain enough of $E$. A $\bar\partial$-correction with division by $\Theta$ on these lines gives entire functions $m_i$ of type
+$2a=\varepsilon$ that are equal to $1$ on $\Xi_i$ and to $0$ on the other groups, with multiplicities, and satisfy $\sum_i|m_i|^2\le C$ on
+$\R$. By the Paley--Wiener theorem the map $v\mapsto v_i$ is a convolution with a kernel supported in $[-\varepsilon,\varepsilon]$, and (B)
+follows. In each group (D), applied to normalized point evaluations, gives a basis whose squared bounds are at most
+$C(1+\operatorname{diam}\Xi_i/\#\Xi_i)$. Since $\sum_i\operatorname{diam}\Xi_i\le CN$, these are bounded on average over all $N$ functions,
+and Haar matrices make them uniformly bounded (Olevskii's absorption). For (C) the set $\Xi$ is cut into at most $2k-1$ groups, and (D) is
+applied in $L^2(3I)$ to the point evaluations of all groups at once. In (D) the basis vectors are chosen one after the other from the part of
+the Gaussian measure where all inner products are small; a multi-scale argument shows that this can be done without avoiding any $a_y$.
+```
+
+Credit and open questions:
+
+```latex
+\emph{Credit.} New as far as we can tell: (A), (B), (C) and (D). (D) is a finite form of a problem of Olevskii (1975) on Gram matrices of
+uniformly bounded functions, which was solved in the preprint \cite{LTY} with a theorem of Ball and Prodromou \cite{BP}. Known ingredients:
+least superharmonic majorants in the construction of entire multipliers (Koosis \cite{Koo83}), $\bar\partial$-corrections from interpolation
+theory, Olevskii's absorption, \v{S}id\'ak's inequality, and the inequality of Borwein and Erd\'elyi \cite{BE}. Two-sided $L^2$ inequalities
+for groups of close frequencies were known for groups of bounded size, with constants that depend on this size (Vasyunin;
+Baiocchi--Komornik--Loreti; Avdonin--Ivanov \cite{AI}). For arbitrary sets of $N$ frequencies, almost orthogonal groups whose diameters
+are bounded by powers of $N$ occur in \cite{CCSW}.
+
+\noindent\emph{Still open:} the first form of the Question for general frequency sets, that is, an inner product given by a weight $w$ with
+$C^{-1}\mathbf 1_I\le w\le C\mathbf 1_{3I}$ and $C$ absolute; also an explicit construction of the bases in (A) and (C).
+```
+
+Bibliography (new entries):
+
+```latex
+\bibitem{LTY} L.~Liehr, M.~A.~Taylor, P.~Yu, \emph{Grothendieck's theorem for Bessel sequences}, arXiv:2608.12280 (Aug 2026).
+\bibitem{BP} K.~Ball, M.~Prodromou, \emph{A sharp combinatorial version of Vaaler's theorem}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{41}
+(2009), no.~5, 853--858.
+\bibitem{Koo83} P.~Koosis, \emph{La plus petite majorante surharmonique et son rapport avec l'existence des fonctions enti\`eres de type
+exponentiel jouant le r\^ole de multiplicateurs}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{33} (1983), no.~1, 67--107.
+\bibitem{AI} S.~A.~Avdonin, S.~A.~Ivanov, \emph{Exponential Riesz bases of subspaces and divided differences}, St.\ Petersburg Math.\ J.\
+\textbf{13} (2002), no.~3, 339--351; arXiv:math/0103160.
+\bibitem{CCSW} D.~Cai, X.~Chen, X.~Shao, Y.~Wang, \emph{Improved algorithms for learning Fourier-sparse signals}, arXiv:2608.06385 (2026).
+```
 
 ## 10. Files
 
-FILES-PLACEHOLDER
+`code_audit_A2/`: `obstacle.py` (obstacle problem), `split_check.py` (recipe of §4, best constants), `hard_examples.py/.txt` (table of §7), `extra_checks.py/.txt` (angle, negative control), `star_basis.py/.txt` with `hard_examples_sets.py` (Theorem 5). The numerics are evidence only.

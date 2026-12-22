@@ -59,3 +59,6 @@ Proof of necessity: Jensen's formula and maximal dyadic intervals J with average
 ## Points to check
 Kernel identity; sup of tails lemma (integrability, growth); rising sun lemma with atoms; atomization with bounded density;
 exceptional finite set of intervals; easy half by averaging Jensen's formula over centres.
+
+---
+*Added 00:14 PT, 22 December:* all points to check were settled as planned, see `constructor_A.md`. New compared with the sketch: the multiplier theorem with prescribed zeros (Theorem H), the criterion on the integers (Theorem E), and arbitrary weights (Theorems F, G; statements taken from the statements file of the parallel target).

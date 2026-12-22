@@ -1044,7 +1044,7 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the m-dimensional Riesz transform in ℝⁿ, 1 < m < n, two criteria are proved if n ≤ 11; for n ≥ 12 if min(m, n − m) ≤ 3, if min(m, n − m) = 4 and n ≤ 15, and if min(m, n − m) = 5 and n = 12. (1) The Riesz transform is bounded on L²(μ), μ non-atomic, if and only if μ has growth of degree m and the Jones energy condition (β-numbers) holds for all cubes; new is the necessity for 1 < m < n − 1 and measures that are not AD-regular. (2) The same with an explicit form in place of the Jones energy that plays the role of the total Menger curvature: for each fixed point it is a sum of squares, although no non-negative function of three points exists for m ≥ 2 (Farag). So the problem is answered completely for n ≤ 11. Open: the necessity in (1) for the other pairs (the first one is m = 6, n = 12), and there, by the solution of N046, only for measures that are not AD-regular'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634; codimension 1 solved
@@ -1059,6 +1059,19 @@ problems:
   - label: Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); necessity for AD-regular measures, all m (N046)
     url: https://doi.org/10.83295/x64v-efgw
     locator: Thm 1.3
+  target: riesz-square-function
+  progress: partial
+  result: partial
+  short_title: Criteria with β-numbers and of Menger curvature type for the L²-boundedness of the m-dimensional Riesz transform of a measure in ℝⁿ, if n ≤ 11, and if min(m, n−m) ≤ 3 in every dimension
+  keywords:
+  - Riesz transforms
+  - Menger curvature
+  - beta numbers
+  - Jones energy
+  - measures with polynomial growth
+  - T1 theorem
+  - square functions
+  recorded: '2026-12-22 00:15 PT'
 - id: N038
   slug: exact-rate-of-decay-of-fav-k-n
   title: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
@@ -1163,21 +1176,22 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for compact sets E with a Cantor-type cell structure in which every cell has at least n_0 well separated children, at arbitrary positions, and for measures that give every child at most a constant times its equal share, boundedness of the s-Riesz transform in L²(μ) implies the Wolff energy bound of the conjecture for every cube, for every 0 < s < d, integer or not. So for these measures the boundedness of the Riesz transform is equivalent to the Wolff energy condition, also in the open range 1 < s < d − 1. The class is special: inside a cell the measure looks d-dimensional down to the scale of the gaps, so different generations decouple. For 1 < s < d − 1 the result is new as far as we can tell (outside this range it is contained in known theorems; symmetric Cantor sets were treated by Mateu–Tolsa, Tolsa and Eiderman–Volberg). Open: sets with few children per cell, the capacity form for these sets, and general measures'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture is proved in ℝ^d for all non-integer s ∈ (1, d) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs the boundedness of the s-Riesz transform in L²(μ), μ non-atomic, implies the Wolff energy bound for every cube, and γ_{s,+}(E) ≤ C · C_{2(d−s)/3, 3/2}(E) for every compact set E; so all seven formulations on the sheet are answered, completely for d ≤ 11. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions. New for 1 < s < d − 1 as far as we can tell; known before for s < 1 (Mateu–Prat–Verdera) and for d − 1 < s < d (Jaye–Nazarov–Reguera–Tolsa). Open: d ≥ 12 and s_d < s < d − s_d. An earlier verified result stays on the sheet: for every 0 < s < d the bound holds for balanced measures on Cantor-type sets in which every cell has many well-separated children'
   openness_file: catalog/openness/B_riesz.md
-  target: riesz-wolff-separated
+  target: riesz-square-function
   progress: partial
   result: partial
-  short_title: 'The Mateu–Prat–Verdera conjecture for measures on Cantor-type sets with large branching, every 0 < s < d'
+  short_title: The Mateu–Prat–Verdera conjecture (a bounded s-Riesz transform implies finite Wolff energy, s not an integer) is true in ℝ^d for d ≤ 11, and for min(s, d−s) ≤ 3 in every dimension
   keywords:
   - Riesz transforms
   - Wolff energy
-  - Cantor sets
   - non-integer dimension
   - Riesz capacities
-  - almost orthogonality
-  recorded: '2026-12-21 15:58 PT'
-  recorded_commit: 'a9cb0f4e'
+  - square functions
+  - spherical harmonics
+  - Mellin transform
+  - Cantor sets
+  recorded: '2026-12-22 00:15 PT'
 - id: N042
   slug: is-the-pivotal-condition-necessary-for-two-weigh
   title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -1245,21 +1259,21 @@ problems:
   year: 2011
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for compact sets E with a Cantor-type cell structure in which every cell has at least n_0 well separated children, at arbitrary positions, and for measures that give every child at most a constant times its equal share, boundedness of the s-Riesz transform in L²(μ) implies the Wolff energy bound of the Mateu–Prat–Verdera conjecture (N041) for every cube, for every 0 < s < d, integer or not. Consequently such a measure has zero s-dimensional density almost everywhere, and it is zero if its support has finite s-dimensional Hausdorff measure. So on these sets the s-Riesz transform of a nonzero s-dimensional measure is unbounded, also for 1 < s < d − 1 and also when the lower density vanishes at every point. New for 1 < s < d − 1 as far as we can tell, for arbitrary positions of the children and unequal masses. Open: general measures with vanishing lower density, already on non-symmetric Cantor-type sets with few children per cell'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: proved in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs a finite measure μ with ℋ^s(supp μ) < ∞ is zero if it has growth μ(B(x, r)) ≤ Λr^s and a bounded s-Riesz transform on L²(μ), or if its s-Riesz transform is a bounded function; so both forms of the problem are answered, completely for d ≤ 11. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions; this gives finite Wolff energy, hence zero s-density almost everywhere. No maximum principle is used. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 12 and s_d < s < d − s_d. An earlier verified result stays on the sheet: for every 0 < s < d the statement holds for balanced measures on Cantor-type sets in which every cell has many well-separated children, also when the lower density vanishes everywhere'
   openness_file: catalog/openness/B_riesz.md
-  target: riesz-wolff-separated
+  target: riesz-square-function
   progress: partial
   result: partial
-  short_title: 'The s-Riesz transform of s-dimensional measures on Cantor-type sets with large branching is unbounded'
+  short_title: For non-integer s the s-Riesz transform of a nonzero s-dimensional measure in ℝ^d is unbounded, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
   keywords:
   - Riesz transforms
   - Hausdorff measure
-  - Cantor sets
   - non-integer dimension
   - Wolff energy
   - density of measures
-  recorded: '2026-12-21 15:58 PT'
-  recorded_commit: 'a9cb0f4e'
+  - square functions
+  - Cantor sets
+  recorded: '2026-12-22 00:15 PT'
 - id: N046
   slug: david-semmes-problem-in-codimension-1-ad-regular
   title: David–Semmes problem in codimension > 1 (AD-regular case)
@@ -1392,7 +1406,7 @@ problems:
   year: 2012
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes for all integers 1 < n < d − 1 if d ≤ 11; for d ≥ 12 if min(n, d − n) ≤ 3, if min(n, d − n) = 4 and d ≤ 15, and if min(n, d − n) = 5 and d = 12. For these pairs every ℋⁿ-measurable set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ whose n-Riesz transform is bounded on L²(ℋⁿ|E) is n-rectifiable, without any assumption on the lower density; so the problem is answered completely for d ≤ 11. The proof bounds a square function by the Riesz transform through an exact identity, and then uses theorems of Jaye–Nazarov–Tolsa, Edelen–Naber–Valtorta and Azzam–Tolsa. It does not use the solution of N046 (AD-regular measures, all pairs). New for 1 < n < d − 1 as far as we can tell. Open: the other pairs (the first one is n = 6, d = 12), and there, by the solution of N046, only sets whose lower density vanishes almost everywhere'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); the AD-regular case only (N046)
@@ -1404,6 +1418,19 @@ problems:
   - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); the theorem is known for n = 1 and n = d − 1
     url: https://doi.org/10.1137/25M1804054
     locator: Thm 4.3
+  target: riesz-square-function
+  progress: partial
+  result: partial
+  short_title: A set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ and bounded n-Riesz transform is n-rectifiable, for 1 < n < d − 1 if d ≤ 11, and if min(n, d−n) ≤ 3 in every dimension
+  keywords:
+  - Riesz transforms
+  - rectifiability
+  - Hausdorff measure
+  - higher codimension
+  - square functions
+  - beta numbers
+  - lower density
+  recorded: '2026-12-22 00:15 PT'
 - id: N051
   slug: flatness-of-ad-regular-reflectionless-measures-f
   title: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
@@ -1601,9 +1628,20 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs the boundedness of the d Riesz kernels x_j/|x|^{s+1} on L²(μ), μ non-atomic, already implies the Wolff energy bound for every cube, and they are homogeneous odd kernels; so the problem is answered completely for d ≤ 11. This is the Mateu–Prat–Verdera conjecture (N041) for these pairs; the proof is on the sheet of N041. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 12 and s_d < s < d − s_d; there the other homogeneous kernels may help'
   openness_file: catalog/openness/B_riesz.md
-  target: homogeneous-czo-wolff
+  target: riesz-square-function
+  progress: partial
+  result: partial
+  short_title: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
+  keywords:
+  - Calderón–Zygmund operators
+  - homogeneous odd kernels
+  - Riesz transforms
+  - Wolff energy
+  - non-integer dimension
+  - square functions
+  recorded: '2026-12-22 00:15 PT'
 - id: N057
   slug: integer-dimensional-analogue-is-the-girela-sarri
   title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
@@ -1922,24 +1960,36 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the skeleton is almost surely a connected, locally finite plane multigraph whose faces are exactly the basins; an edge with the same basin on both sides (an isthmus) is exactly a loop saddle, and a vertex of degree 1 forces a loop saddle with a zero-free bulb; a vertex carrying a loop has degree at least 4 or is incident to an isthmus; stable entire models make their configurations occur with positive probability, so vertices of every degree d >= 3, monogon faces and every finite patch of the square, hexagonal and triangular tilings occur; the configuration theta (a degree-3 vertex on two two-edge faces) occurs with positive probability (computer-assisted, rigorous; an explicit real polynomial of degree 199), so the degree of a maximum can exceed the number of adjacent basins by more than its number of loops (new as far as we can tell); whether isthmuses ever occur is open (reduced to a Neumann hot-spot problem
-    in one direction); open; paper final (version 2, final)'
-  progress: partial
-  result: partial
-  short_title: Topological restrictions on finite parts of the gradient-flow skeleton of the Gaussian entire function
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log|f| − |z|²/2, has degree at least two. So every configuration of basins with a vertex of degree one is excluded, for example a loop with a pendant edge inside whose inner face is a basin, although it satisfies all the trivial restrictions. The reason is a theorem on the Neumann problem: on a simply connected plane domain D of finite area the solution of ΔV = −2 with zero normal derivative and one point sink on the boundary has no critical point; it decreases strictly along every hyperbolic geodesic that ends at the sink, and |∇V(z)| ≥ ½ dist(z, ∂D). The proof is short: an explicit sum of squares in the coefficients of the conformal map. The restriction does not follow from plane topology or from a count of areas and fluxes, because the theorem fails for two sinks, for other source densities and for large domains on the sphere. What is not excluded: with positive probability, hence almost surely infinitely often, the skeleton has isthmuses (this refutes one half of a conjecture in the project''s earlier paper) and vertices of degree exactly two; so exactly the degrees ≥ 2 occur. If one forgets which faces are basins, there is no restriction: every finite plane multigraph occurs as a subgraph (proof checked by a second reader). New as far as we can tell; the configuration for degree two was known from the double edges in the project''s paper on neighbouring basins. The earlier results of the project (structure of the skeleton, realisation of stable configurations, wheels, tilings, the configuration Θ) remain valid; the paper on them was written before this result. Open: a complete description of the configurations that occur, in particular whether every admissible configuration without a vertex of degree one occurs'
+  openness_file: catalog/openness/C1_random_zeros.md
+  status_refs:
+  - label: F. Nazarov, M. Sodin, Proc. ICM 2010, Vol. III; repeats the question as open
+    url: https://doi.org/10.1142/9789814324359_0106
+    locator: §2.2.3
+  - label: D. S. Grebenkov, Phys. Rev. Lett. 117 (2016); exact formula, in terms of the conformal map, for the Neumann problem with a small sink on the boundary (critical points are not discussed)
+    url: https://doi.org/10.1103/PhysRevLett.117.260201
+  - label: Y. Li, preprint (2026), automated assistance disclosed by the author; no interior critical points for the first Neumann eigenfunctions on simply connected planar domains (a related theorem, much heavier proof)
+    url: https://arxiv.org/abs/2611.29324
+    locator: Thm 1.1
+  papers:
+  - skeleton-topology
+  target: skeleton-topology-2
+  progress: full
+  result: solved
+  short_title: 'Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (yes: no vertex has degree one)'
   keywords:
   - Gaussian entire function
   - gradient flow
   - random zeros
   - basins of attraction
   - planar graphs
-  - Morse theory
+  - topological restrictions
+  - critical points
+  - Neumann problem
+  - point sink
+  - conformal mapping
   - realisation with positive probability
-  - computer-assisted proof
-  openness_file: catalog/openness/C1_random_zeros.md
-  target: skeleton-topology
-  recorded: 2026-12-06 20:09 PT
-  recorded_commit: b97c4ec
+  recorded: '2026-12-22 00:15 PT'
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere
@@ -4598,16 +4648,40 @@ problems:
   source: Heo–Nazarov–Seeger, Radial Fourier multipliers in high dimensions, Acta Mathematica, 206, No 1 (2011), 55-92, arXiv:0902.0943
   source_short: Heo–Nazarov–Seeger
   year: 2009
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Positive answer in every dimension. "Local smoothing for the Euclidean wave equation", manuscript without named human authors, dated 25 October 2026, 59 pp., one version (preprint, unrefereed; automated generation disclosed by the authors; no DOI found; a link is in the bibliography of X. Wang, arXiv:2611.30274), Theorem 1.1: for all d ≥ 2, 2 ≤ q < ∞ and α > max{0, d(1/2 − 1/q) − 1/2} one has ‖e^{it√−Δ}f‖_{L^q(ℝ^d×[1,2])} ≤ C‖f‖_{L^q_α}; for q > 2d/(d−1) this is the conjecture, for every α > α(q). Theorem 1.2: for frequencies |ξ| ~ N and q = 2d/(d−1) the constant is C(log N)^{2/q}. The complete proof (Sections 2–7 and Appendix A) was read line by line, independently, by two readers of this project (2026-12-22; catalog/recheck/second_check_N158.md with second_check_N158_proof.md, and catalog/recheck/deep_check_N158_B.md; the second reader opened the first report only after writing the verdict); no gap found. One textbook theorem (the C^{2,β} estimate up to the boundary for concave elliptic equations) is cited in a local form that its statement does not contain; a short completion is on the sheet. The Dirichlet theorem used in the proof has an independent proof (X.-N. Ma, J. Zhu, arXiv:2611.03214, preprint). The status does not rest on a computation or on the machine-checked formalization that has been reported. No objection was found (22 December 2026), but no specialist has publicly reported a complete check. Not covered: the endpoint α = α(q) (N219). The curator is not an author.'
+  our_status: 'found already solved in the literature (manuscript of 25 October 2026 without named human authors, Theorem 1.1; proof checked independently twice by this project). For every d ≥ 2, every q > 2d/(d−1) and every α > α(q) = d(1/2 − 1/q) − 1/2: (∫_1^2 ‖e^{it√−Δ}f‖_q^q dt)^{1/q} ≤ C‖f‖_{L^q_α(ℝ^d)}, and the same on every compact time interval. Before, this was known for d = 2 (Guth–Wang–Zhang), for q ≥ 2(d+1)/(d−1) in every dimension (Bourgain–Demeter), and in a somewhat larger range (preprints of Gan–He–Li–Wu and of X. Wang). No result of our own on the question. Not covered: the endpoint α = α(q) (N219), equations with variable coefficients, and the sharp power of log N on one frequency annulus |ξ| ~ N at q = 2d/(d−1), which lies between 1/q and 2/q. Results for d ≥ 3 on the sheets N157, N159, N160 and N219 that are stated relative to the local smoothing theorem rest on this manuscript'
   openness_file: catalog/openness/E2_approx_fourier.md
-  status_refs:
-  - label: X. Wang, arXiv preprint (2026) — exposition of the claimed proof
+  solution_refs:
+  - label: Local smoothing for the Euclidean wave equation, manuscript without named human authors, 25 October 2026 (preprint, unrefereed); the link leads to the exposition by X. Wang (2026), which refers to the manuscript
     url: https://arxiv.org/abs/2611.30274
-  - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — proves d = 2 (sharp cone square function estimate)
+    locator: 'Theorem 1.1 of the manuscript (proof: Theorem 1.2, Sections 2–7, Appendix A)'
+  - label: X.-N. Ma, J. Zhu, arXiv preprint (2026); independent proof of the Dirichlet theorem that the proof uses
+    url: https://arxiv.org/abs/2611.03214
+    locator: Thm 1.1, Cor. 1.2, Section 6
+  status_refs:
+  - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020); the case d = 2 (sharp cone square function estimate)
     url: https://doi.org/10.4007/annals.2020.192.2.6
     locator: Thms 1.1–1.2
+  - label: J. Bourgain, C. Demeter, Ann. of Math. 182 (2015); the range q ≥ 2(d+1)/(d−1) in every dimension (decoupling)
+    url: https://doi.org/10.4007/annals.2015.182.1.9
+    locator: Thm 1.2
+  - label: S. Gan, D. He, X. Li, S. Wu, arXiv preprint (2025); a larger range for d ≥ 3, also on compact manifolds
+    url: https://arxiv.org/abs/2502.05973
+    locator: Thm 1.3
+  - label: X. Lai, S. Liu, arXiv preprint (2026); the same method for d = 2, also for operator-valued functions
+    url: https://arxiv.org/abs/2611.30520
+    locator: Thm 1.1
+  short_title: 'Sogge''s local smoothing conjecture for the wave equation is true in every dimension d ≥ 2: averaging in time gains almost 1/q derivatives in L^q for every q > 2d/(d−1)'
+  keywords:
+  - local smoothing
+  - wave equation
+  - half-wave propagator
+  - Bochner–Riesz means
+  - Fourier restriction
+  - Kakeya maximal function
+  - quaternionic Monge–Ampère equation
+  - superharmonic energy
 - id: N159
   slug: cone-bochner-riesz-conjecture-a-and-its-weak-typ
   title: Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b)
@@ -4704,30 +4778,41 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow polynomially on every regular compact subset of a circle (unit circle with any tau, arcs, unions of arcs, uniformly perfect Cantor sets; O(n^{13/4}) for Leja points on arcs shorter than a semicircle), and for Leja sequences (tau = 1) on the closed disc started at any interior point (exponent depending on the start); the original form of the Key Lemma fails in the complex plane (an exact identity with Sudler products, unbounded by a cited computer-assisted estimate), and so does the separated complex Key Lemma, unconditionally: binary Leja blocks of the circle stacked on concentric circles give I_1 = (2/3)^(p−1) 2^(p^2) against D/Delta = 2^p 3^(p−1), so no polynomial bound in D/Delta holds on the disc for any tau (new as far as we can tell); for tau < 1 these stacks are tails of tau-Leja sequences of suitable finite unions of discs, so a Key Lemma restricted to tau-Leja configurations fails with constants independent of K; open: general uniformly perfect sets and tau-Leja points on the disc, which need more of the tau-Leja property than separation'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, where C_τ depends only on τ; the points may lie inside the disc. For every compact K ⊂ ℂ with a Hölder continuous Green function, in particular every uniformly perfect K, and every τ: Λ_n ≤ exp(C√n log n), and the nodal polynomials satisfy (cap K)^m ≤ ‖w_m‖_K ≤ (cap K)^m exp(C log² m). Before, only Λ_n^(1/n) → 1 was known for such K (Totik 2023), and exp(C√m log m) for the nodal polynomials of Leja sequences (Pritsker 2011). Earlier results of this project: the bound of Andrievskii and Nazarov holds on every regular compact subset of a circle, because a Möbius map with the pole at the antipode of the base point sends the circle to a line without loss (Λ_n = O(n^(13/4)) for Leja sequences on arcs shorter than a semicircle); their Key Lemma fails in the plane, and so does its version for mutually separated points: on the closed disc, for every τ, no bound that is polynomial in the ratio of diameter and separation holds. All new as far as we can tell. Open: polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ'
   openness_file: catalog/openness/E2_approx_fourier.md
-  target: leja-complex
   status_refs:
-  - label: V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set
+  - label: V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set, all τ, no rate
     url: https://doi.org/10.1016/j.jat.2023.105863
+  - label: I. E. Pritsker, Ark. Mat. 49 (2011) — norms of Leja polynomials up to exp(C√n log n) for Hölder continuous Green functions
+    url: https://doi.org/10.1007/s11512-010-0124-2
+    locator: Thm 2.1, Cor. 2.3
+  - label: M. Ounaïes, J. Approx. Theory 213 (2017) — Λ_n ≤ n on the closed disc for τ = 1 and a start on the circle
+    url: https://doi.org/10.1016/j.jat.2016.10.004
   - label: J.-P. Calvi, V. M. Phung, J. Approx. Theory 163 (2011) — polynomial bound on the unit disk
     url: https://doi.org/10.1016/j.jat.2011.02.001
+  - label: L. Białas-Cież, J.-P. Calvi, Ann. Mat. Pura Appl. 191 (2012) — pseudo Leja sequences (τ-Leja sequences are those of constant growth)
+    url: https://doi.org/10.1007/s10231-010-0174-x
   - label: C. Pouchol, arXiv preprint (2026) — universal lower bound in ℂ; improved polynomial bounds on finite unions of intervals
     url: https://arxiv.org/abs/2607.01836
     locator: Thms 1.1–1.2
+  papers:
+  - leja-complex
+  target: leja-complex-2
   progress: partial
   result: partial
-  short_title: Polynomial Lebesgue constants of Leja points on circles and discs; the separated complex Key Lemma is false
+  short_title: Polynomial Lebesgue constants for all τ-Leja sequences of the disc and of subsets of circles; exp(C√n log n) for all uniformly perfect plane sets; the separated complex Key Lemma is false
   keywords:
   - Leja points
+  - pseudo Leja sequences
   - Lebesgue constants
   - Lagrange interpolation
-  - Moebius transformations
   - potential theory
   - Green function
+  - harmonic measure
+  - uniformly perfect sets
+  - Moebius transformations
   - Sudler products
-  recorded: '2026-12-21 01:42 PT'
-  recorded_commit: 74b249f2
+  recorded: '2026-12-22 00:15 PT'
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs
@@ -5437,18 +5522,35 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a computable pair. There is an algorithm that computes a real number a* between 0.4608 and 0.4832 outside the exceptional set E of Shmerkin''s theorem (Geom. Funct. Anal. 24 (2014)). So for every λ ≠ 0 the convolution of μ_{a*} with the λ-dilate of μ_b has a density in L², whenever b < 1/2, log b/log a* is irrational and d_{a*} + d_b > 1; this holds for b = 1/M with every integer M from 3 to 722, for example b = 1/3 and b = 1/4. The source asks about all pairs with d_a + d_b > 1 and log b/log a irrational, not for an explicit pair, so no single pair answers the question. Known before: absolute continuity for all pairs with a outside E (Shmerkin), without a specific number outside E. New as far as we can tell is only that a computable number is proved to lie outside E; the proof combines the counting argument of Erdős and Kahane with a principle of Schnorr on effective null sets. There is no formula for a*, and none of its non-trivial digits is known. Open: all pairs with a and b in E, which include all pairs of reciprocals of Pisot numbers such as (1/4, 1/3); and any pair in closed form'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); absolute continuity of the convolution for every pair with a or b outside a zero-dimensional, non-explicit exceptional set containing all Pisot reciprocals
     url: https://doi.org/10.1007/s00039-014-0285-4
     locator: Thm 1.3; remark after Prop. 2.3
+  - label: 'P. Shmerkin, Ann. of Math. 189 (2019); on such families of parameters: "we do not know how to find even one explicit parameter that is not exceptional"'
+    url: https://doi.org/10.4007/annals.2019.189.2.1
+    locator: Section 9
   - label: K. D. Nguyen, arXiv:2604.18875 (2026 preprint); for Pisot 1/a, 1/b with log b/log a irrational the Fourier transform of μ_a ∗ (λ-dilate of μ_b) tends to 0 for every algebraic λ ≠ 0
     url: https://arxiv.org/abs/2604.18875
     locator: Theorem 1.6
   - label: K. Jiang, L. Xi, arXiv:2612.30267 (2026 preprint); L² densities at every real algebraic irrational λ when both factors have the same integer base (two different bases remain open)
     url: https://arxiv.org/abs/2612.30267
     locator: Theorem 1.2
+  target: cantor-convolution-explicit-pair
+  progress: partial
+  result: partial
+  short_title: 'Convolutions of two Cantor measures of total dimension above 1: a computable contraction ratio for which absolute continuity is proved, for example with the middle-thirds Cantor measure'
+  keywords:
+  - Cantor measures
+  - convolutions
+  - absolute continuity
+  - Bernoulli convolutions
+  - Fourier decay
+  - Erdős–Kahane argument
+  - computable numbers
+  - Pisot numbers
+  recorded: '2026-12-22 00:15 PT'
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case

@@ -1,6 +1,6 @@
 // Curated by Paata Ivanisvili
 // Paper audit 1: the messages (2.4) sampled on the tree itself.  For one directed edge: P(tau(Z_n)>t) against the recursion
-// (2.6) x_n=(1-t)g(x_{n-1}), and r_n = P(Z_n != Z_{n+1}), which must decay exponentially if (1.2) holds (Lemma 2.3, T->1).
+// (2.6) x_n=(1-t)g(x_{n-1}), and r_n = P(Z_n != Z_{n+1}), which must tend to 0 if (1.2) holds (Lemma 2.3).
 // usage: messages d k depth samples seed
 #include <cstdio>
 #include <cstdlib>

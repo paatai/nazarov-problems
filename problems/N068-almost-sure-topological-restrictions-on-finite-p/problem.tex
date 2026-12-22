@@ -15,6 +15,10 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{thmA}{Theorem~A}
+\newtheorem*{thmB}{Theorem~B}
+\newtheorem*{thmC}{Theorem~C}
+\newtheorem*{thmD}{Theorem~D}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -22,7 +26,7 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 
-\title{N068. Almost-sure topological restrictions on finite parts of the skeleton}
+\title{\vspace{-2.5em}N068. Almost-sure topological restrictions on finite parts of the skeleton}
 \author{Curated by Paata Ivanisvili}
 \date{Status as of \today}
 
@@ -38,18 +42,14 @@ Section~12.4 ``The skeleton topology'', Question~12.5 (p.~53 of the arXiv v3 PDF
 Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.2.3 ``Comments and questions''
 (p.~14 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: almost surely the skeleton is a
-connected, locally finite plane multigraph whose faces are exactly the basins, its isthmuses are exactly the edges of loop saddles, a vertex
-of degree $1$ forces a loop saddle with a zero-free bulb, and a vertex carrying a loop has degree at least $4$ unless it is incident to an
-isthmus; every configuration of basins realised in a structurally stable way by an entire function occurs with positive probability, so
-vertices of every degree $d\ge3$, monogon faces and all finite patches of the square, hexagonal and triangular tilings occur; second
-pass: the configuration $\Theta$ (a vertex of degree $3$ on the boundary of two faces bounded by two edges each) occurs with positive
-probability (computer-assisted, rigorous: an explicit real polynomial of degree $199$ satisfies the hypotheses of the soft realisation
-theorem with patch $\Theta$), so with positive probability some local maximum $m$ has $\deg(m)-M(m)>\ell(m)$, where $M(m)$ is the number of
-basins whose closure contains $m$ and $\ell(m)$ the number of loops at $m$; this answers Question~12.4 of the project's earlier
-paper~\cite{Iva1} negatively (new as far as we can tell); open: whether isthmuses occur, the conjecture that the absence of cut edges is
-the only non-trivial almost sure restriction, and Question~12.5 itself; paper version~2 final (passed two independent paper audits) --- see the
-section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the answer to Question~12.5 is \emph{yes}, when a
+finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries (Section~1). Almost surely every
+vertex of the skeleton has degree at least two, so an admissible configuration with a vertex of degree one almost surely never occurs. The
+reason is a theorem on the Neumann problem: on a simply connected plane domain of finite area the solution of $\Delta V=-2$ with zero normal
+derivative and one point sink on the boundary has no critical point. On the other hand, with positive probability the skeleton has isthmuses
+and vertices of degree exactly two. If one forgets which faces are basins, there is no restriction: every finite plane multigraph occurs
+(Theorem~D below; its proof was checked by a second reader). Open: a complete description of the finite parts that occur --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -75,26 +75,31 @@ Let $f(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function ($\z
 $U(z)=\log|f(z)|-\frac12|z|^2$, and consider the basins of the zeros of $f$ under the gradient flow $\frac{dZ}{dt}=-\nabla U(Z)$;
 almost surely they are bounded, have area $\pi$, are bounded by finitely many smooth gradient curves and cover $\C$ up to
 measure zero \cite[Theorem~1.2]{NSV07}. The skeleton $\mathcal{S}$ is the infinite connected plane multigraph described above;
-its faces are the basins, each containing exactly one zero. A \emph{finite part} of $\mathcal{S}$ is a finite subgraph together
-with its embedding in the plane, considered up to orientation-preserving homeomorphisms of $\C$.
+its faces are the basins, each containing exactly one zero. The source does not say what a finite part of $\mathcal S$ is, nor which restrictions count as trivial. The survey
+\cite{NS10} introduces the question as one on ``the topology of our random partition of the plane'', and its finite counterpart, Question~12.6 of
+\cite{NSV07}, asks for all complete skeletons that occur on the sphere. We therefore read a finite part as a finite piece of the partition, a
+\emph{patch}: for a finite set $F$ of zeros, the plane graph formed by the boundaries of their basins, with the local maxima on it as vertices
+and the basins of the zeros in $F$ as marked faces, up to orientation-preserving homeomorphisms of $\C$. A finite plane multigraph with some
+marked bounded faces is called \emph{admissible} if every edge and every vertex lies on the boundary of a marked face and every marked face is
+simply connected. Almost surely every patch is admissible; these are the trivial restrictions.
 
 \begin{problem*}
-Describe the finite embedded plane multigraphs \textup{(}loops and multiple edges allowed\textup{)} that occur as finite parts of
-$\mathcal{S}$ with positive probability. In particular: does some finite configuration, not excluded for trivial reasons,
-almost surely never occur? Equivalently, is every admissible finite configuration realized with positive probability?
+Is some admissible configuration almost surely not a patch of $\mathcal{S}$? Describe the admissible configurations that occur as patches of
+$\mathcal{S}$ with positive probability.
 \end{problem*}
-\noindent The source does not specify which restrictions count as trivial; formalizing this is part of the problem.
+\noindent A weaker version of the question forgets the faces: which finite plane multigraphs are, up to homeomorphism, finite subgraphs of
+$\mathcal S$ with positive probability? In that version one does not see whether a vertex has further edges in $\mathcal S$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{No paper addresses realizability} of finite configurations. Known facts are the partition theorem
-  \cite[Theorem~1.2 in arXiv v3]{NSV07} and the remark in the source that the graph may have multiple edges and loops (stated
-  without proof).
-\item \emph{Averaged information only.} The intensities of local maxima, saddle points and zeros of $U$ are $\frac1{3\pi}$,
+\item \emph{Realizability.} As far as we know, the literature does not say which finite configurations occur. Known facts are the partition theorem
+  \cite[Theorem~1.2 in arXiv v3]{NSV07} and the remark in the source, stated without proof, that the graph may have multiple edges and
+  loops. (Both occur with positive probability; for loops see \cite[Theorem~B]{Iva1}, for multiple edges item~(vi) in Section~\ref{sec:own}.)
+\item \emph{Averages.} The intensities of local maxima, saddle points and zeros of $U$ are $\frac1{3\pi}$,
   $\frac4{3\pi}$ and $\frac1\pi$ (Abreu \cite[Theorem~1]{Ab22}), so ``vertices $-$ edges $+$ faces'' has density
-  $\frac13-\frac43+1=0$ per zero, as Euler's formula requires. Heuristically (each saddle point giving one edge between two
-  basins) the mean vertex degree of $\mathcal{S}$ is $8$ and the mean number of edges of a face is $8/3$; these averages are
-  exactly the open identities of problems N067 and N065 \cite[Remark~6]{Ab22}.
+  $\frac13-\frac43+1=0$ per zero, as Euler's formula requires. The mean degree of a typical vertex of $\mathcal S$ is $8$, and the mean number of
+  edges of a typical face is $\frac83$, where an edge with the same face on both sides counts twice; these two identities were discussed in
+  \cite[Remark~6]{Ab22} and are proved in \cite[Theorem~A]{Iva1} (problems N067 and N065).
 \item \emph{Sphere.} For $N$ uniform points on the sphere, Holden, Peres and Zhai \cite[Theorem~4]{HPZ21} prove that the expected
   number of vertices (local maxima) of the skeleton is between $N/(C\log N)$ and $CN/\log N$; they give no description of
   which skeletons occur (see problem N069).
@@ -102,120 +107,210 @@ almost surely never occur? Equivalently, is every admissible finite configuratio
   critical points and of the finite gradient lines of $-\log|s|$ is called the \emph{Weinstein skeleton} of the complement of the
   zeros of $s$ (Tyurin \cite{Tyu23,Tyu25}). The skeleton in problem N069 is of this kind, and $\mathcal S$ is the analogous object in
   the plane, with $|f(z)|e^{-|z|^2/2}$ in place of $|s|$. These papers do not treat $\mathcal S$.
-\item \emph{Numerical observation} (recorded in the project's openness check; unverified). Loops of $\mathcal{S}$ do occur in a
-  numerical example: a saddle point whose two ascending gradient curves end at the same local maximum, around a basin bounded by
-  a single saddle (square lattice of zeros with cells of area $\pi$, two adjacent zeros moved apart). The configuration seems
-  structurally stable, so by local approximation of entire functions by the GEF it should occur with positive probability;
-  this is consistent with the remark of Nazarov--Sodin--Volberg quoted above.
+\item \emph{The Neumann problem with a point sink.} The solution of $\Delta V=-2$ with zero normal derivative and a point sink on the boundary is a
+  multiple of the Neumann Green's function with pole on the boundary. It is the leading non-constant term of the mean first passage time to a small absorbing
+  window (narrow escape problem) \cite{SSH06,PWPK10}, and for simply connected planar domains there is an exact formula in terms of the conformal
+  map \cite{Gre16}. We found no statement on critical points for general domains in this literature. For the eigenfunctions of the first positive
+  Neumann eigenvalue the absence of interior critical points, a strong form of the hot spots conjecture, was proved in 2026, first on smooth simply connected
+  planar domains and then on simply connected H\"older domains, by a much heavier method (\cite{Li26} and the references there; preprints; automated assistance disclosed by the authors).
 \item \emph{Most recent confirmation of openness:} the ICM survey (2010) quoted above: ``We do not know whether there are any
   non-trivial topological restrictions on finite parts of the skeleton that hold almost surely.'' No later statement or result
-  was found (arXiv, zbMATH and web searches, 2026-12-06).
+  was found (arXiv, zbMATH and web searches of 2026-12-06; arXiv and web searches and the titles of all $71$ works that cite \cite{NSV07} in OpenAlex, 2026-12-21).
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+\section{Our progress}\label{sec:own}
+verified (passed hostile audit and blind reconstruction) --- solved: the answer to Question~12.5 is \emph{yes}, for finite parts as in Section~1.
 
-\begin{quote}
-\textbf{Answer (partial): Question~12.5 remains open. The configuration $\Theta$ of (v), which has no cut edge, occurs with positive
-probability (computer-assisted, second pass), so with positive probability the equality $\deg(m)-M(m)=\ell(m)$ (notation of (v)) asked
-about in \cite[Question~12.4]{Iva1} fails at some local maximum.} For a saddle point $s$ of $U$ the edge $e_s$ of $\mathcal S$ consists of $s$ and its
-two ascending gradient curves; $s$ is a \emph{loop saddle} if its two descending gradient curves end at the same zero $a$, and then they bound,
-together with $s$ and $a$, a bounded domain, the \emph{bulb} of $s$. Finite parts are read as \emph{patches}: for a finite set $F$ of zeros, the
-union of the boundaries of their basins, with the local maxima on it as vertices and the basins of the zeros in $F$ as marked faces, up to
-orientation-preserving homeomorphisms of $\C$. A configuration is \emph{admissible} if every edge and every vertex lies on the boundary of a
-marked face and every marked face is simply connected. The question is read as: is some admissible configuration excluded almost surely?
+\subsection*{Notation}
+We call the integral curves of $\frac{dZ}{dt}=-\nabla U(Z)$ trajectories; $U$ decreases along them. Almost surely the following holds
+\cite{NSV07,Iva1}. All zeros of $f$ are simple; all critical points of $U$ are nondegenerate, hence local maxima or saddles, because $\Delta U=-2$ away from
+the zeros; all trajectories are bounded; and no trajectory joins two saddles. So from a saddle $s$ two \emph{descending separatrices}
+$\delta_1,\delta_2$ lead to zeros, and two \emph{ascending separatrices} $\sigma_1,\sigma_2$ come to $s$ from local maxima. The edges of $\mathcal S$
+are the curves $e_s=\sigma_1\cup\{s\}\cup\sigma_2$. The \emph{degree} of a vertex $m$ is the number of ascending separatrices that come from $m$ (a loop
+counts twice). An \emph{isthmus} is an edge $e_s$ such that $\mathcal S\setminus e_s$ is not connected. A saddle $s$ is a \emph{loop saddle} if
+$\delta_1$ and $\delta_2$ end at the same zero $a$; the interior of the Jordan curve $J_s=\delta_1\cup\delta_2\cup\{s,a\}$ is then called the \emph{bulb} of $s$.
+
+\subsection*{Results}
+\begin{thmA}[one sink]
+Let $D\subset\C$ be a simply connected domain of finite area \textup{(}nothing is assumed about $\partial D$\textup{)}, let $\Phi:\mathbb D\to D$ be
+conformal and $s_0\in\partial\mathbb D$. There is a function $V\in C^\infty(D)$, unique up to a constant, such that $v=V\circ\Phi$ belongs to $W^{1,1}(\mathbb D)$ and
+\[
+\int_{\mathbb D}\nabla v\cdot\nabla\eta\,dA=2\int_{\mathbb D}\eta\,|\Phi'|^2\,dA-2|D|\,\eta(s_0)\qquad\text{for all }\eta\in C^1(\overline{\mathbb D});
+\]
+that is, in the weak sense, $\Delta V=-2$ in $D$, the normal derivative of $V$ vanishes on $\partial D$, and the whole flux $2|D|$ leaves through a point sink at the
+prime end $\Phi(s_0)$. This $V$ has \textbf{no critical point} in $D$. More precisely, $V$ is strictly decreasing along every hyperbolic geodesic of $D$ that ends at
+the sink, and $|\nabla V(z)|\ge\frac12\rho_D(z)\ge\frac12\operatorname{dist}(z,\partial D)$, where $\rho_D(z)$ is the conformal radius of $D$ at $z$.
+\end{thmA}
+
+\begin{thmB}[the restriction]
+Almost surely every vertex of $\mathcal S$ has degree at least two; equivalently, the bulb of every loop saddle contains a zero of $f$. Hence every
+admissible configuration whose graph has a vertex of degree one is excluded almost surely, for example a loop with one further edge from its base point to a
+vertex inside the loop, the inner face being marked.
+\end{thmB}
+
+\begin{thmC}[what is not excluded]
+\textup{(a)} The edge of a loop saddle is an isthmus. There is $n_0$ such that for every $n\ge n_0$, with positive probability, there is a loop saddle
+whose bulb contains exactly $n$ zeros of $f$. \textup{(b)} With positive probability $\mathcal S$ has a vertex of degree exactly two. Almost surely
+$\mathcal S$ has infinitely many isthmuses and infinitely many vertices of degree two.
+\end{thmC}
+
+\begin{thmD}[the version without faces]
+Every finite plane multigraph is, up to an orientation-preserving homeomorphism of $\C$, a finite subgraph of $\mathcal S$ with positive probability, and almost
+surely infinitely often.
+\end{thmD}
+
+So exactly the degrees $d\ge2$ occur (for $d\ge3$ see (iii) below), patches with cut edges occur, and in the weaker version of the question there is no restriction at all:
+the configuration in the last lines of Theorem~B never occurs as a patch, but its graph occurs as a subgraph of $\mathcal S$; there the end point of the pendant edge has further edges.
+The restriction in Theorem~B is not trivial: admissible configurations with a vertex of degree one exist, and neither topology nor a count of areas and
+fluxes excludes them, for Theorem~A fails for two sinks, for general positive densities in place of the constant~$2$, and for large domains on the sphere.
+
+Theorem~D was found during the check of Theorems~A--C and was then checked line by line by a second reader.
+
+\subsection*{Proofs}
+\emph{Theorem~A.} Up to a constant, $v(\zeta)=2\int_{\mathbb D}G(\zeta,w)|\Phi'(w)|^2dA(w)$ with
+$G(\zeta,w)=-\frac1{2\pi}\bigl(\log|\zeta-w|+\log|1-\bar w\zeta|\bigr)+\frac1\pi\log|\zeta-s_0|$; for the uniqueness one tests with harmonic polynomials $\eta$. Let
+$\Phi(w)=\sum_{n\ge0}a_nw^n$, so that $|D|=\pi\sum n|a_n|^2<\infty$, and put $b_0=0$, $b_n=a_ns_0^n$ for $n\ge1$. Since
+$2\partial_\zeta G(0,w)=\frac1{2\pi}(\frac1w+\bar w-2\overline{s_0})$, integration in polar coordinates gives
+\[
+2\partial_\zeta v(0)=\frac1\pi\int_{\mathbb D}\Bigl(\frac1w+\bar w-2\overline{s_0}\Bigr)|\Phi'|^2dA
+=\sum_{n\ge1}(2n+1)a_{n+1}\overline{a_n}-2\overline{s_0}\sum_{n\ge1}n|a_n|^2 ,
+\]
+and hence, multiplying by $s_0$, taking real parts and summing by parts,
+\begin{equation}\label{eq:sos}
+-\frac d{dt}v(ts_0)\Big|_{t=0}=2\sum_{n\ge1}n|b_n|^2-\sum_{n\ge1}(2n+1)\operatorname{Re}(b_{n+1}\overline{b_n})
+=\sum_{m\ge1}\Bigl(m-\frac12\Bigr)|b_m-b_{m-1}|^2\ \ge\ \frac12|\Phi'(0)|^2>0 .
+\end{equation}
+If $T$ is an automorphism of $\mathbb D$ with $T(0)=\zeta_0$, then $v\circ T$ is the solution for the map $\Phi\circ T$ and the sink $T^{-1}(s_0)$, by conformal
+invariance. So \eqref{eq:sos} applies at every point $\zeta_0$: $v$ is strictly decreasing along the geodesic through $\zeta_0$ that ends at $s_0$, and
+$|\nabla v(\zeta_0)|\ge\frac12|\Phi'(\zeta_0)|^2(1-|\zeta_0|^2)$. This is the estimate for $V$, since $\rho_D(\Phi(\zeta_0))=|\Phi'(\zeta_0)|(1-|\zeta_0|^2)$.
+
+\emph{Theorem~B.} Let $s$ be a loop saddle at $a$ whose bulb $\Omega$ contains no zero. In $\Omega$ we have $\Delta U=-2$. The curve $\partial\Omega\setminus\{a\}$ is
+smooth, also at $s$, and the normal derivative of $U$ vanishes on it, because $\nabla U$ is tangent to $\delta_1,\delta_2$ and vanishes at $s$; and $U-\log|z-a|$ is
+bounded near $a$. Let $\Phi:\mathbb D\to\Omega$ be conformal, $\Phi(s_0)=a$, and let $h$ be the difference of $U\circ\Phi$ and the function $v$ of Theorem~A. By Koebe's
+distortion theorem $h=O(1+\log\frac1{1-|\zeta|})$, and by reflection $h$ extends to a harmonic function on $(\C\cup\{\infty\})\setminus\{s_0\}$. The growth allows only a
+logarithmic singularity at $s_0$, and the total flux is zero; so there is no singularity, and $h$ is constant. By Theorem~A, $U$ has no critical point in $\Omega$. But one
+of the ascending separatrices of $s$ lies in $\Omega$, and it comes from a local maximum in $\Omega$: a contradiction.
+
+Now let $m$ be a vertex of degree at most one. The nonconstant trajectories that come from $m$ are parametrised by a small
+circle around $m$. Except for at most one of them, the ascending separatrix of a saddle $s$, they end at zeros, and the end point is locally constant; so they
+all end at one zero $a$. Let $W$ be the union of $\{m\}$ and of all trajectories from $m$; it is open and bounded and contains no zero. Without the exceptional trajectory
+one would have $\partial W\subset\{a\}$, which is impossible. The trajectories close to the exceptional one on its two sides follow $\delta_1$ and $\delta_2$. So $s$ is a
+loop saddle at $a$, $\partial W\subset J_s$, and $W$ is the bulb of $s$, which therefore contains no zero. This was just excluded.
+
+For the last statement of the theorem note that in an admissible configuration the only face at a vertex of degree one is marked, so that this vertex has degree one in $\mathcal S$.
+
+\emph{Theorem~C.} No edge and no vertex of $\mathcal S$ meets $J_s$ except $e_s$ at $s$, and $e_s$ leads from the inside of $J_s$ to the outside; so $e_s$ is an isthmus. The
+other statements follow from two explicit entire functions $g$ with the required configuration for the flow of $u=\log|g|-\frac12|z|^2$: such a configuration
+persists for all entire functions that are uniformly close to $g$ on a large disc, $f$ is close to $g$ with positive probability, and the law of $U$ is invariant and
+mixing under translations.
+
+(a) Let $R^2=n+\frac12$, $\rho=R-\frac12$, $N=n+1$, $z_j=-\rho e^{2\pi ij/N}$ and $g(z)=(z-R)\prod_{j=1}^n(z-z_j)(R^2-\bar z_jz)$. For
+$|z|=R$ the factor $z-R$ contributes $\frac12$ to $\operatorname{Re}(zg'/g)$ and each product $(z-z_j)(R^2-\bar z_jz)$ contributes $1$. So
+$\operatorname{Re}(zg'/g)=n+\frac12=R^2$, the radial derivative of $u$ vanishes on $|z|=R$, and this circle is invariant under the flow. Since
+$\prod_j(z-z_j)=\frac{z^N-(-\rho)^N}{z+\rho}$, one has with $q=(\rho/R)^N\le e^{-\sqrt n/2}$, up to a constant,
+\[
+u(-Re^{it})=\log\cos\tfrac t2+\log(1+q^2-2q\cos Nt)-\log(R^2+\rho^2-2R\rho\cos t),\qquad|t|<\pi .
+\]
+For $0<t<\pi$ the derivatives of the three terms are at most $-\frac t4$, $\frac{2N^2q}{(1-q)^2}t$ and $0$. So for large $n$ the function $u$ decreases on both half
+circles from $-R$ to the simple zero $R$. Moreover its second derivative in $t$ at $t=0$ is less than $-8R\rho$ (from the third term), so the second derivative of $u$ along the
+circle at $-R$ is less than $-8\rho/R<-2$, and the one in the normal direction is positive, because $\Delta u=-2$. Thus $-R$ is a nondegenerate loop saddle, its bulb is
+$\{|z|<R\}$, and it contains exactly the zeros $z_1,\dots,z_n$.
+
+(b) Let $g(z)=(2-z^2)\exp(\frac\delta2z^2+\frac3{16}z^4)$ with small $\delta>0$. The potential $u$ is even in $x$ and in $y$. Write $u_x=-x\ell$ and $u_y=yk$. Then
+$\ell(x,0)=\frac2{2-x^2}+1-\delta-\frac34x^2\ge\sqrt6-\frac12-\delta$ for $|x|<\sqrt2$; the function $k(0,y)=y^2\bigl(\frac34-\frac1{2+y^2}\bigr)-\delta$ increases for $y>0$ and vanishes at a
+point $y_\delta\le2\sqrt\delta$; and $k(x,y)\ge k(0,y)-\frac94x^2$ if $x^2+2y^2\le4$. So $0$ is a nondegenerate maximum, and $\pm iy_\delta$ are nondegenerate saddles
+with horizontal descending directions. Along the descending separatrix of $iy_\delta$ in $\{x>0\}$, as long as $\ell\ge1$, one has
+$\frac{d\log y}{dx}=-\frac k{x\ell}\le\frac94x$ wherever $y\ge y_\delta$, hence $y\le e^{9/4}y_\delta$. For small $\delta$ this curve therefore reaches a neighbourhood of $\sqrt2$ in which all
+trajectories end at $\sqrt2$. By symmetry the four descending separatrices of $\pm iy_\delta$ end at $\pm\sqrt2$, and they bound a domain in which $0$ is the only critical
+point. An ascending separatrix that comes from $0$ stays in this domain; so there are exactly two, from $0$ to $\pm iy_\delta$.
+
+\emph{Theorem~D, idea of the proof} (complete proof in the audit record). Draw the given graph $\Gamma$ with smooth edges that are straight near the vertices. Choose a function
+$G$ with $\Delta G\ge-2$ that equals $-\frac12|z-v|^2$ near every vertex $v$, whose normal derivative vanishes on the edges, and that has along every edge exactly one critical
+point, a nondegenerate minimum. Let $O_\eta$ be the union of small fixed discs around the vertices and of the $\eta$-neighbourhoods of the edges, and let $q$ solve $\Delta q=-2-\Delta G$ in
+$O_\eta$, $q=0$ outside $O_\eta$. Then $q\ge0$, and $W=G+q$ satisfies $\Delta W=-2$ in $O_\eta$ and $\Delta W\ge-2$ everywhere. So in a large disc $W+\frac12|z|^2$ is the sum of a
+harmonic function and of the logarithmic potential of a positive measure that does not charge $O_\eta$. Replacing this measure by many equal point masses one finds entire functions $g$ such
+that $\log|g|-\frac12|z|^2$, after a change of scale, is close to $W$ near $\Gamma$ together with its first two derivatives. For small $\eta$ the function
+$q\approx(1+\frac12\Delta G)(\eta^2-y^2)$, $y$ the distance to the edge, makes every edge a ridge of $W$: the ascending flow is trapped near the edge and leads from a
+saddle near the minimum to the two maxima at the ends. This is stable under small perturbations.
+
+\emph{Remark} (bulbs with few zeros). The bulbs in (a) contain many zeros. A variant of the construction, with a conformal image of the disc in place of the disc, gives
+explicit bulbs with exactly two and with exactly four zeros; the inequalities were verified in exact arithmetic and, independently, in interval arithmetic.
+
+\subsection*{Earlier results}
+The following results of this project (paper \cite{Iva3}; the numbers refer to version~2) remain valid; (iii) and (iv) are completed by Theorems~B and~C.
 \begin{itemize}
-\item[(i)] \emph{Structure} (Theorem~1.4 of the paper; numbers refer to version~1). Almost surely $\mathcal S$ is a closed, connected, locally finite plane multigraph whose
+\item[(i)] \emph{Structure} (Theorem~1.4). Almost surely $\mathcal S$ is a closed, connected, locally finite plane multigraph whose
 faces are exactly the basins; every basin is bounded and homeomorphic to a disc, and its boundary is connected and is a finite union of closed
 edges, so every patch is admissible. For every saddle $s$ the two sides of $e_s$ lie in the same basin if and only if $s$ is a loop saddle, and
-if and only if $e_s$ is an isthmus (an edge whose removal disconnects $\mathcal S$). If a vertex $m$ has degree $1$, its edge is $e_s$ for a loop
-saddle $s$ whose bulb contains $m$ and no zero of $f$. A vertex that carries a loop of $\mathcal S$ has degree at least $4$ or is incident to
-an isthmus.
+if and only if $e_s$ is an isthmus. A vertex that carries a loop of $\mathcal S$ has degree at least $4$ or is incident to an isthmus.
 \item[(ii)] \emph{Soft realisation} (Theorem~1.5). Let $g$ be an entire function and $F$ a finite set of zeros of $g$ such that the zeros in $F$
-are simple, their basins for the gradient flow of $\log|g|-\frac12|z|^2$ are bounded, all critical points in these basins are nondegenerate,
+are simple, their basins for the gradient flow of $\log|g|-\frac12|z|^2$ are bounded, all critical points in the closures of these basins are nondegenerate,
 and no saddle--saddle connection lies on their boundaries. Then the configuration of these basins is admissible and occurs in $f$ with positive
 probability.
 \item[(iii)] \emph{Examples} (Theorem~1.6). With positive probability there occur: for every $N\ge4$ the wheel with $N$ bounded faces, whose
 hub is a vertex of degree $N$ of $\mathcal S$ (from $z^N-1$); the monogon, a single vertex with a loop around one basin (from $ze^z$); and every
 finite patch of the tilings of the plane by squares, by regular hexagons and by equilateral triangles (from Jacobi theta and Weierstrass sigma
 functions; the triangular case is computer-assisted, in ball arithmetic). Hence vertices of every degree $d\ge3$, and faces bounded by $1$,
-$3$, $4$ and $6$ edges, occur with positive probability. Vertices of degree $1$ and $2$ are not covered.
-\item[(iv)] \emph{Vertices of degree one} (Theorem~1.8; beyond the target's verified list, each part re-derived independently in a paper
-audit). Almost surely the bulb of every loop saddle with a zero-free bulb contains a vertex of degree $1$, so $\mathcal S$ has a vertex of
-degree $1$ if and only if some loop saddle has a zero-free bulb. If every Jordan domain $D$ with a corner at a boundary point $a_0$ (and smooth
-boundary elsewhere) has the hot-spot property, namely that no solution of $\Delta V=-2$ in $D$ with $\partial_nV=0$ on $\partial D\setminus\{a_0\}$
-and $V-\log|z-a_0|$ bounded near $a_0$ has a critical point in $D$, then almost surely $\mathcal S$ has no vertex of degree $1$. The hot-spot
-property holds for convex domains; a zero-free bulb is neither convex nor star-shaped with respect to a critical point of $U$ in it.
-\item[(v)] \emph{Loop counts} (Proposition~1.9; beyond the target's first-pass verified list, re-derived independently in a paper audit and
-re-read in the second-pass hostile audit). For a local maximum $m$ let $M(m)$ be the number of basins whose closure contains $m$, and $\ell(m)$
+$3$, $4$ and $6$ edges, occur with positive probability.
+\item[(iv)] \emph{Vertices of degree one} (Theorem~1.8). Their absence had been reduced to the statement of Theorem~A for Jordan domains with a corner at the sink;
+that statement was proved there for convex domains only.
+\item[(v)] \emph{Loop counts} (Proposition~1.9). For a local maximum $m$ let $M(m)$ be the number of basins whose closure contains $m$, and $\ell(m)$
 the number of loops of $\mathcal S$ at $m$; almost surely $\deg(m)-M(m)\ge\ell(m)$. Almost surely, if a vertex $v$ of degree $3$ lies on the
 boundary of two faces each bounded by exactly two edges, then the three edges at $v$ join it to one vertex $m$, and $\deg(m)-M(m)>\ell(m)$. Let
 $\Theta$ be the admissible configuration formed by a triangle with vertices $m,u,w$ and three further edges from $m$ to a vertex $v$ inside it,
-with all three bounded faces marked; two of these faces are bounded by two edges each and the third by five. $\Theta$ has no cut edge, and in
-every occurrence of $\Theta$ the vertex $v$ is a vertex of this kind.
-\item[(vi)] \emph{The configuration $\Theta$ occurs} (Theorem~B and Corollary~B of the second pass; computer-assisted, rigorous; the blind
-reconstruction was an independent re-certification with separate code). An explicit polynomial $g$ of degree $199$ with real coefficients
-satisfies the hypotheses of (ii) at three of its zeros $a$, $\bar a$ and $b$ ($a\approx4.4658+0.7319i$, $b\approx6.2737$), and the
-configuration of their basins is $\Theta$. Hence $\Theta$ occurs with positive probability, and by (v), with positive probability $\mathcal S$
-has a local maximum $m$ with $\deg(m)-M(m)>\ell(m)$. This answers negatively Question~12.4 of the project's earlier paper~\cite{Iva1}, which
-asks whether $\deg(m)-M(m)=\ell(m)$ holds almost surely at every local maximum (numerically, the equality had held at all $25{,}734$ local
-maxima tested).
+with all three bounded faces marked. In every occurrence of $\Theta$ the vertex $v$ is of this kind.
+\item[(vi)] \emph{The configuration $\Theta$ occurs} (Theorem~1.11; computer-assisted, rigorous). An explicit polynomial of degree $199$ with real
+coefficients satisfies the hypotheses of (ii) at three of its zeros, and the configuration of their basins is $\Theta$. This is certified in ball arithmetic
+(interval Newton enclosures of the critical points and zeros, chains of flow tubes along the separatrices) and was certified a second time with independent code. Hence
+with positive probability $\mathcal S$ has a local maximum $m$ with $\deg(m)-M(m)>\ell(m)$; this answers Question~12.4 of \cite{Iva1} negatively.
 \end{itemize}
+Conjecture~1.10 of \cite{Iva3} says that every admissible configuration without cut edges occurs with positive probability, and that almost surely $\mathcal S$
+has no isthmus. The second half is false by Theorem~C; the first half is open.
 
-\noindent\emph{Proof in brief.} (i) is plane topology applied to the separatrices and sectors of the gradient flow, together with a quantitative
-absence of long gradient curves that follows from \cite[Theorem~1.4]{NSV07}. (ii) combines the fact that the Gaussian entire function
-approximates any given entire function on any compact set with positive probability with a structural stability argument for finitely many
-basins; the perturbed configuration is identified through rotation systems of plane graphs. In a zero-free bulb $U$ satisfies $\Delta U=-2$,
-its normal derivative vanishes on the boundary, which consists of two gradient curves, and $U-\log|z-a_0|$ is bounded near the zero $a_0$; by
-(iv) the bulb contains a local maximum of $U$, which is a critical point of this Neumann problem. This is how the hot-spot property would
-exclude vertices of degree $1$. (v) counts sectors at $m$: $\deg(m)-M(m)=\sum_b(r_b-1)$, where $r_b$ is the number of sectors at $m$ lying in
-the basin $b$; plane topology and the connectedness of $\mathcal S$ show that each loop at $m$ forces an extra sector of the basin outside it,
-and that the three edges from $v$ to $m$ force one more sector of the basin on their far side. (vi) is certified in ball arithmetic at
-$128$-bit precision for the exact coefficients of $g$: interval Newton (Krawczyk) enclosures of the three zeros and of the four local maxima
-and six saddles that form $\Theta$; invariant discs around the maxima; cones at the saddles and chains of flow tubes, on whose walls the
-gradient points inward, for the five ascending separatrices in the upper half-plane; and the exclusion of all other zeros and critical points
-from a region containing the closed triangle. The symmetry $g(\bar z)=\overline{g(z)}$ gives the remaining separatrices and puts the middle
-edge from $m$ to $v$ on the real axis, and a Jordan-curve argument identifies the faces with the basins. The hostile audit reproduced every
-certified fact with its own code; the re-certification used its own interval arithmetic and a second interval library. The polynomial, a
-truncation of $\sum_k\xi_kz^k/\sqrt{k!}$ with real standard Gaussian $\xi_k$ rounded to double precision, was found by a numerical search;
-by symmetry thetas are much more frequent in such samples than in samples of the GEF (none among $3018$ vertices of degree $3$).
+\subsection*{Credit and novelty}
+The partition into basins is \cite[Theorem~1.2]{NSV07}. That no trajectory joins two saddles is \cite[Theorem~3.1]{Iva1}; it is stated without proof in
+\cite[Section~12.3]{NSV07}. Theorems~A, B and D and the isthmuses in Theorem~C are new as far as we can tell (searches of December 2026). The idea to use the conformal
+coordinate comes from the recent proofs for Neumann eigenfunctions quoted in Section~\ref{sec:prev}; for a point sink it leads to the elementary identity \eqref{eq:sos}.
+Formally the absence of critical points in Theorem~A is a limit case of the theorem on eigenfunctions (join $D$ at the sink to a very large room by a very thin channel; on $D$ the
+first eigenfunction is then close to a constant multiple of $1+\frac\mu2V$, where $\mu$ is its small eigenvalue); we have not found it stated.
+The configuration in Theorem~C(b), two saddles that join the same two zeros and a maximum between them, is that of the double edge in \cite[Theorem~B]{Iva1}. Local approximation by
+$f$ combined with structural stability is the standard method for nodal sets of random functions. The earlier results (i)--(vi) are new as far as we can tell, up to the following:
+that vertices of large degree should occur was suggested in \cite[Section~12.3]{NSV07}, loops occur by \cite[Theorem~B]{Iva1}, and parts of (i) and (v) sharpen statements of \cite{Iva1}.
 
-\noindent\emph{Credit.} The partition into basins is \cite[Theorem~1.2]{NSV07}, and that vertices of large degree should occur was suggested
-in \cite[Section~12.3]{NSV07}; loops of $\mathcal S$ occur with positive probability by \cite[Theorem~B]{Iva1}, and parts of (i) and (v)
-sharpen statements of \cite{Iva1}. The method of (ii), local approximation by the GEF combined with structural stability, is standard for
-nodal sets of random functions; its version for configurations of basins is new as far as we can tell, and so are the other results,
-including the occurrence of $\Theta$ and the negative answer to \cite[Question~12.4]{Iva1} (searches on 2026-12-06 and 2026-12-08).
+\subsection*{What remains open}
+A complete description of the admissible configurations that occur; in particular, whether every admissible configuration without a vertex of degree one occurs with
+positive probability. The corresponding question for the finite model on the sphere is problem N069; Theorem~A fails there for large domains.
 
-\noindent\emph{Still open:} Question~12.5 itself. In particular it is open whether $\mathcal S$ has an isthmus with positive probability; a
-negative answer would be a non-trivial almost sure restriction (no patch has a cut edge). The hot-spot property is proved only for convex
-domains, and loop saddles whose bulbs contain zeros are not addressed. Also open: whether vertices of degree $2$ occur, and whether every
-admissible configuration without cut edges is realised by an entire function as in (ii). The paper conjectures (Conjecture~1.10) that every
-admissible configuration without cut edges occurs with positive probability and that almost surely $\mathcal S$ has no isthmus; then the
-absence of cut edges would be the only non-trivial almost sure restriction. The occurrence of $\Theta$ is consistent with this conjecture:
-it removes a candidate restriction without cut edges, but it proves no restriction and does not show that there is none.
-\end{quote}
-
-{\raggedright
+\medskip
+{\raggedright\noindent
 The proofs in this section were generated using Grok Bot using Grok Build.\\
-Audit record: \texttt{targets/skeleton-topology/AUDIT.md} (first pass, and ``Second pass'').\\
-Paper: Curated by Paata Ivanisvili, \emph{On the topology of the skeleton of the gradient flow of the Gaussian entire function potential}
-(\texttt{paper/skeleton-topology/main.pdf}, version~2, 33~pp.; paper final, passed two independent paper audits, both for version~1 and for
-version~2; version~2 contains the second pass).\par}
+Audit records: \texttt{targets/skeleton-topology-2/AUDIT.md} (Theorems~A--D), \texttt{targets/skeleton-topology/AUDIT.md} (earlier results).\\
+Paper on the earlier results: \cite{Iva3} (version~2, 33~pp.; written before Theorems~A--D).\par}
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
 Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
+\bibitem{Gre16} D.~S.~Grebenkov, \emph{Universal formula for the mean first passage time in planar domains}, Phys.\ Rev.\ Lett.\
+\textbf{117} (2016), 260201; DOI 10.1103/PhysRevLett.117.260201; arXiv:1612.05889.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
+\bibitem{Li26} Y.~Li, \emph{Strict hot spots and absence of interior critical points on simply connected planar H\"older domains}, preprint
+(2026); arXiv:2611.29324.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{PWPK10} S.~Pillay, M.~J.~Ward, A.~Peirce and T.~Kolokolnikov, \emph{An asymptotic analysis of the mean first passage time for narrow
+escape problems: Part~I: two-dimensional domains}, Multiscale Model.\ Simul.\ \textbf{8} (2010), no.~3, 803--835; DOI 10.1137/090752511.
+\bibitem{SSH06} A.~Singer, Z.~Schuss and D.~Holcman, \emph{Narrow escape, Part~II: the circular disk}, J.\ Stat.\ Phys.\ \textbf{122}
+(2006), no.~3, 465--489; DOI 10.1007/s10955-005-8027-5; arXiv:math-ph/0412050.
 \bibitem{Tyu23} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry: variations}, Izv.\ Math.\ \textbf{87} (2023), no.~3, 595--615;
 DOI 10.4213/im9374e; arXiv:2104.12461.
 \bibitem{Tyu25} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry}, Russian Math.\ Surveys \textbf{80} (2025), no.~2, 299--334;
 DOI 10.4213/rm10219e.
 \bibitem{Iva1} Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential},
 preprint (2026), \texttt{paper/gef-basins/main.pdf}.
+\bibitem{Iva3} Curated by Paata Ivanisvili, \emph{On the topology of the skeleton of the gradient flow of the Gaussian entire function
+potential}, preprint (2026), \texttt{paper/skeleton-topology/main.pdf}.
 \end{thebibliography}
 \end{document}

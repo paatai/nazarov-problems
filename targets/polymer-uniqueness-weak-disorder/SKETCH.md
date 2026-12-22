@@ -32,3 +32,12 @@ Outside small β the function b ↦ 𝒢_b (normalised to mean one) should be di
 For small β, on one event of probability one:
 (i) 𝒢_b exists for all b, with b·x+O(ln|x|); (ii) Z^{y,t}_{x,s}/Z^{0,0}_{x,s} → 𝒢_v(y,t)/𝒢_v(0,0) when s → −∞, x/s → v; (iii) *every* positive global solution for this ω is ∫𝒢_v μ(dv) with exactly one μ; (iv) so for all b at once uniqueness holds without any measurability assumption; (v) almost sure pullback attraction for all b and all sublinear Ψ at once; (vi) almost sure forward attraction for |Ψ| ≤ A(1+|x|)^σ, σ < 1 (β ≤ β₀(σ)).
 Then, if time permits, idea 4.
+
+## 5. Outcome (added 00:12 PT, Tuesday 22 December 2026)
+
+- Idea 3 (hypercontractivity) → `constructor_A.md`: small β, complete.
+- Idea 4 (many windows, badness measured against the later environment) → `constructor_A2.md`: Theorem 6(a) reduces everything to three estimates (W1)–(W3) for the point-to-point partition function; they hold in the whole L² region.
+- `constructor_A3.md`: (W1)–(W3) for every β < β_c, i.e. the whole weak disorder phase (p* ≥ 1+2/d for the continuous model, strictness by hypercontractivity, negative moments by a differential inequality in β).
+- Idea 6: the lattice Z^d with all b (`constructor_A4.md`, L² region; tilting makes the walk more transient, so one β works for all b) and Poissonian forcing with β > 0 (`constructor_A5.md`, L² region).
+- Section 3 above: the normalised solutions 𝒢_v may be discontinuous in v, but the quotients are not; so "one null set for all b" holds for all β < β_c. The dependence of β on σ in the forward statement was an artefact of idea 3; with idea 4 one β works for all σ < 1.
+- Not done: β = β_c; forcing correlated in time; repulsive Poisson points (negative moments).

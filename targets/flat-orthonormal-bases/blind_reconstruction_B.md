@@ -281,7 +281,7 @@ They are sanity checks; no proof depends on them.
 
 - `check_groups.py`: Section 3 step by step. The extremal function is computed from its obstacle problem (−u|_ℝ = w ≥ 0, |D|w ≥ πμ − α, minimal) on a grid; then G, the zeros s_k, W, the contour integrals S_b and the multipliers F_i. 18 sets Ξ with N ≤ 208: one cluster, two clusters at several distances, a cluster of multiplicity 40 near a single point, equally spaced points, points ±2^j with multiplicities c2^j (the example of Section 2), random points of several densities, random clusters with heavy-tailed multiplicities. Results: ∫η/N between 0.97 and 1 (the rest is outside the grid); |G|α/N ≤ 5.6 (proved 6π); h(b+it)/(αt/2) ≤ 0.57 at the tested points b ∉ G (proved 1); α·dist(b,Ξ) ≥ 1.45 (proved 1.15); |S_b| ≤ 1.2; (1+α|x−b′|)|S_b(x)−1_{x<b′}| ≤ 1.1; Σ_i|F_i|² ≤ 1.7. The formula for S_b gives the values 0 and 1 on Ξ up to 10^{−9}.
 - `check_split.py`: Theorem 6(b) directly, J = [0,1], ε = ¼ and ε = 1, N ≤ 15, Gram matrices in closed form with 60 digits. For the groups of Section 3 the best constants in both inequalities are ≤ 1.0001 in all 22 cases. For the partition into single points the constant can be large (278 in one case).
-- `check_theorem5.py`: Theorem 5 end to end for N ≤ 130 (random clusters with heavy-tailed multiplicities, up to 20 groups and more): mean of sup_I|f|² ≤ 0.7, final sup_I|u_j| ≤ 1.
+- `check_theorem5.py`: Theorem 5 end to end for 11 sets with N ≤ 192 and up to 20 groups (clusters with heavy-tailed multiplicities, random points): Σ_iT_i/N ≤ 40, mean of sup_I|f|² ≤ 0.7, final sup_I|u_j| ≤ 1.1. In these examples the recursively computed bases of the groups are already bounded, so the absorption step has nothing to do.
 
 ## 8. Literature
 

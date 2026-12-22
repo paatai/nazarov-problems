@@ -7,10 +7,10 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 ## Summary
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
-- **Solved before this project:** 61 (citations in the README).
-- **Solved in this repository:** 68 (54 answered positively or constructively, 14 disproved).
-- **Partially solved in this repository:** 81 (the question itself remains open).
-- **Open, with no verified result of this project:** 27 (8 still open in the literature, 10 partially solved by others, 9 of unclear status).
+- **Solved before this project:** 62 (citations in the README).
+- **Solved in this repository:** 69 (55 answered positively or constructively, 14 disproved).
+- **Partially solved in this repository:** 84 (the question itself remains open).
+- **Open, with no verified result of this project:** 22 (6 still open in the literature, 8 partially solved by others, 8 of unclear status).
 - **Papers:** 117 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -19,12 +19,12 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
-| SOLVED IN THE LITERATURE | 61 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 68 | answered by this project (54 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 81 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
-| OPEN — literature status STILL OPEN | 8 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status PARTIALLY SOLVED | 10 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 9 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| SOLVED IN THE LITERATURE | 62 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| SOLVED IN THIS REPO | 69 | answered by this project (55 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 84 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| OPEN — literature status STILL OPEN | 6 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 8 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 8 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -52,15 +52,18 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N033 | partial | Exact constant in the Chang–Wilson–Wolff Bellman function | partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper's computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774; paper final | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) |
 | N034 | partial | The Chang–Wilson–Wolff Bellman function on (1, √3) | partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the paper's … | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) |
 | N036 | solved | Mutual non-implications between four weak-boundedness conditions | answer: none of the twelve non-trivial implications holds in general between the conditions (W1) \|⟨T1_Q, 1_Q⟩\| ≤ Cμ(AQ) for all cubes Q, (W2) the same bound for the pairs 1_Q, 1_{aQ} with a fixed a > 1, and (W3), (W4) the same with balls in place of cubes: in … | [The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent](paper/weak-boundedness/main.pdf) |
-| N041 | partial | The Mateu–Prat–Verdera conjecture for measures on Cantor-type sets with large branching, every 0 < s < d | partial (modest): for compact sets E with a Cantor-type cell structure in which every cell has at least n_0 well separated children, at arbitrary positions, and for measures that give every child at most a constant times its equal share, boundedness of the … | — |
-| N045 | partial | The s-Riesz transform of s-dimensional measures on Cantor-type sets with large branching is unbounded | partial (modest): for compact sets E with a Cantor-type cell structure in which every cell has at least n_0 well separated children, at arbitrary positions, and for measures that give every child at most a constant times its equal share, boundedness of the … | — |
+| N037 | partial | Criteria with β-numbers and of Menger curvature type for the L²-boundedness of the m-dimensional Riesz transform of a measure in ℝⁿ, if n ≤ 11, and if min(m, n−m) ≤ 3 in every dimension | partial: for the m-dimensional Riesz transform in ℝⁿ, 1 < m < n, two criteria are proved if n ≤ 11; for n ≥ 12 if min(m, n − m) ≤ 3, if min(m, n − m) = 4 and n ≤ 15, and if min(m, n − m) = 5 and n = 12. (1) The Riesz transform is bounded on L²(μ), μ … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) (in preparation) |
+| N041 | partial | The Mateu–Prat–Verdera conjecture (a bounded s-Riesz transform implies finite Wolff energy, s not an integer) is true in ℝ^d for d ≤ 11, and for min(s, d−s) ≤ 3 in every dimension | partial: the conjecture is proved in ℝ^d for all non-integer s ∈ (1, d) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs the boundedness of the … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) (in preparation) |
+| N045 | partial | For non-integer s the s-Riesz transform of a nonzero s-dimensional measure in ℝ^d is unbounded, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension | partial: proved in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs a finite measure μ with ℋ^s(supp μ) < … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) (in preparation) |
 | N047 | partial | Sharp constants in the maximum principle for Riesz transforms | partial: the maximum principle sup over space of \|R^s mu\| <= C sup over supp mu of \|R^s mu\| (measures with continuous density, 1 <= s < d-1) is neither proved nor refuted, but its best constant C*(d,s) is pinned down on natural subclasses. For measures with … | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) |
 | N049 | partial | Local Tb theorem with L^p test functions: testing Tb_Q on the cube Q itself suffices for all exponents if d = 1, 2, and for 1/p + 1/q ≤ d/(d − 1) if d ≥ 3 | partial: solved for d = 1 and d = 2, for d ≥ 3 in the range 1/p + 1/q ≤ d/(d − 1). Let T be a Calderón–Zygmund operator on ℝᵈ whose standard kernel is bounded qualitatively, as in the source, and let 1 < p, q < ∞, with 1/p + 1/q ≤ d/(d − 1) if d ≥ 3. Suppose … | — |
+| N050 | partial | A set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ and bounded n-Riesz transform is n-rectifiable, for 1 < n < d − 1 if d ≤ 11, and if min(n, d−n) ≤ 3 in every dimension | partial: the answer is yes for all integers 1 < n < d − 1 if d ≤ 11; for d ≥ 12 if min(n, d − n) ≤ 3, if min(n, d − n) = 4 and d ≤ 15, and if min(n, d − n) = 5 and d = 12. For these pairs every ℋⁿ-measurable set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ whose n-Riesz … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) (in preparation) |
 | N051 | partial | AD-regular reflectionless measures for the n-Riesz transform are flat if n = d − 1, and for every n if one blow-down is close to an n-plane | partial: the answer is yes for n = d − 1, for every d ≥ 3. Every (d − 1)-AD-regular measure on ℝᵈ that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; the L²(μ) bound in the definition of a good measure is not needed. This answers … | — |
 | N052 | partial | Reflectionless measures for the s-Riesz transform: AD-regular ones with s = d − 1 are multiples of the surface measure of a hyperplane | partial: the answer to (b) is yes for s = d − 1. Every (d − 1)-AD-regular measure on ℝᵈ, d ≥ 2, that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; new for d ≥ 3 as far as we can tell. It also answers the Ahlfors regular case of … | — |
 | N053 | partial | AD-regular measures with bounded z-bar/z^2 singular integral - no self-similar or Moran example | partial (modest): no self-similar set answers the question. For every self-similar set generated by similarities with the strong separation condition and similarity dimension 1, not contained in a line, the singular integral with kernel z-bar/z^2 is unbounded … | [Singular integrals with kernel z̄/z^2 on self-similar and Moran sets](paper/ad-regular-zbar-kernel/main.pdf) |
 | N054 | partial | Principal-value Cauchy transform - complex measures vanish at zero linear density, and positive solutions are rectifiable | partial: for every finite complex measure ν, the points of zero linear density at which the principal-value Cauchy transform of ν exists and equals a given holomorphic function form a ν-null set, with no curvature or maximal-function hypothesis; so every … | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) |
 | N055 | partial | Power growth of reflectionless measures of non-integer dimension | partial: the first power lower bound. Every nonzero reflectionless measure for R^s with 1 < s < d−1 satisfies mu(B(0,R)) ≥ c R^b for all large R, for every b < (s−1)/(s+3) when s < 2, every b < 1/5 when s = 2, and an explicit b(s) > 0 when s > 2 (along a … | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) |
+| N056 | partial | Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension | partial: the answer is yes in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 11, and for d ≥ 12 if min(s, d − s) ≤ s_d, where s_d > 3 is the root of an explicit equation (s_12 = 5.35…, s_13 = 4.58…, decreasing to 3). For these pairs the boundedness of the d … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) (in preparation) |
 | N059 | disproved | Structure of phi-symmetric measures - yes on the line, no in the plane | answer NO in every dimension d ≥ 2 and YES on the line. The expected structure (sums of flat pieces over a discrete set that is symmetric about each of its points) fails for every admissible cut-off: the vertex set of the honeycomb, and the triangular lattice … | [On the structure of φ-symmetric measures: the line, the honeycomb, and growth in the plane](paper/phi-symmetric-measures/main.pdf) |
 | N060 | partial | Reflectionless measures for Riesz transforms of codimension below one - rich product families and concentric spheres | partial: the reflectionless measures are much richer than the known examples (Lebesgue measure, one hyperplane, equally spaced hyperplanes with equal weights). For measures invariant under d−1 translations, reflectionless for R^s is equivalent to a … | [Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres](paper/reflectionless-products/main.pdf) |
 | N061 | solved | Coarse equidistribution of the argument for entire functions of small order | answer YES: let κ*(ρ) be the supremum of all κ such that for every entire function f of order ρ there are arbitrarily large r for which, for every sector S with vertex 0 and opening α, the values of f lie in S on at least the fraction κα/(2π) of the disc \|z\| … | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) |
@@ -70,7 +73,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N065 | disproved | Mean number of neighbouring basins (is it 8/3?) | answer: NO, the mean number of basins that are neighbours of a given basin is less than 8/3; the value 8/3 is the exact mean number of gradient curves from saddle points to the zero in the basin, counted with multiplicity. Open: the exact mean number of … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
 | N066 | partial | Tails of the number of neighbouring basins | partial: exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}) (lower bound via a robust flower configuration; upper bound via the NSV long-gradient-curve theorem); exact order open; paper final | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) |
 | N067 | partial | Basins meeting at a local maximum: mean 8 and tails | (a) Palm E deg = 8 but E M < 8 (expected value 8 fails), paper final; (b) two-sided tail bounds exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2 (upper bound from the area-π basins and the long-gradient-curve theorem of Nazarov–Sodin–Volberg, with … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
-| N068 | partial | Topological restrictions on finite parts of the gradient-flow skeleton of the Gaussian entire function | partial: the skeleton is almost surely a connected, locally finite plane multigraph whose faces are exactly the basins; an edge with the same basin on both sides (an isthmus) is exactly a loop saddle, and a vertex of degree 1 forces a loop saddle with a … | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) |
+| N068 | solved | Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (yes: no vertex has degree one) | solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log\|f\| − \|z\|²/2, has … | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) |
 | N069 | partial | Skeletons of gravitational allocation for N random points on the sphere | partial: every skeleton is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly at loop saddles; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 … | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) |
 | N070 | solved | Asymptotic normality of linear statistics of GEF zeros for C¹ test functions | answer YES: for every real Lipschitz function h with compact support that is not identically zero, in particular for h in C¹, the sum of h(a/R) over the zeros a of the Gaussian entire function is asymptotically normal as R → ∞ (proof by bounds for the … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
 | N071 | solved | Normality for Hölder test functions when R^α σ → ∞ | answer YES: let h be real, of class C^α with compact support, 0 < α ≤ 1, and let σ(R)² be the variance of the sum of h(a/R) over the zeros a of the Gaussian entire function; if R^α σ(R) → ∞ as R → ∞, then this sum is asymptotically normal (proof by bounds for … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
@@ -137,7 +140,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N155 | solved | Structure of the extremal entire function in Bernstein's problem for \|x\|^p | answer YES, with a corrected right-hand side: Conjecture 7.1 holds for every p > 0 that is not an even integer if the equation of the boundary curve is read as L sin v(x) sinh u(x) = sgn(x)\|x\|^p. For p = 1, the approximation of \|x\|, this is the printed … | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) |
 | N156 | partial | The Bernstein constant μ(p) as a function of p - no algebraic expression in Gamma, zeta, sine and power functions on any interval of exponents | partial: no closed form is found, and nothing is proved about a single value such as μ(1). Proved: (1) μ(p) = 1/2 − (p/4) log(e/(2p)) + O(p² log²(1/p)) as p → 0. (2) R(p) = π μ(p)/(Γ(p)\|sin(πp/2)\|) extends to a positive real-analytic function on (0, ∞), also … | — |
 | N161 | partial | Sparse spectra excluded for functions supported on sets of finite measure | partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open. Verified: no indicator function of a set of finite positive measure has its spectrum in Lambda + [-W, W] when … | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) |
-| N162 | partial | Polynomial Lebesgue constants of Leja points on circles and discs; the separated complex Key Lemma is false | partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow … | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) |
+| N162 | partial | Polynomial Lebesgue constants for all τ-Leja sequences of the disc and of subsets of circles; exp(C√n log n) for all uniformly perfect plane sets; the separated complex Key Lemma is false | partial: let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, … | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) |
 | N163 | solved | Schwartz-convergent Fourier interpolation for supercritical pairs | verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 … | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) |
 | N165 | partial | Lower bounds for gradient growth in the critical SQG equation | partial: the first lower bound beyond the trivial one: for an explicit datum of size M the gradient starts to grow at the exact rate M/8 - 4/3, so G(M) > 1 for M > 32/3 (on the torus and on the plane); for M below 0.0608 nothing grows (known in substance); … | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) |
 | N166 | solved | The WAT conjecture for composition operators | answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {\|phi\| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of … | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) |
@@ -154,6 +157,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N186 | partial | Moments of Bernoulli factories are not determined by polynomial approximation | partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine … | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) (in preparation) |
 | N187 | partial | Bounded orthonormal bases of exponentials for all arithmetic progressions | partial: for every arithmetic progression of frequencies, of any step and any length, there is an admissible weight and an orthonormal basis bounded on I by an absolute constant (about 1.35, and about 1.03 with a better parameter), built from orthogonal … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) |
 | N188 | disproved | Convolutions of self-similar measures: the correlation dimension can be smaller than expected although all quotients of logarithms of contraction ratios are irrational | disproved: for the correlation dimension the answer is no under the usual non-resonance condition. Let D be the correlation dimension, and let μ and μ′ be self-similar measures of two systems of affine maps of the line with contraction ratios λ_i and λ′_j. … | [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) |
+| N189 | partial | Convolutions of two Cantor measures of total dimension above 1: a computable contraction ratio for which absolute continuity is proved, for example with the middle-thirds Cantor measure | partial: a computable pair. There is an algorithm that computes a real number a* between 0.4608 and 0.4832 outside the exceptional set E of Shmerkin's theorem (Geom. Funct. Anal. 24 (2014)). So for every λ ≠ 0 the convolution of μ_{a*} with the λ-dilate of … | — |
 | N190 | partial | Null sums C_a + λC_b for infinitely many non-integer Pisot pairs | partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If … | — |
 | N191 | partial | Positive packing measure of C_a + C_b for almost every pair | partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, … | [Packing measure of sums of Cantor sets: almost every pair, and the critical line](paper/packing-cantor-sums/main.pdf) |
 | N193 | partial | Factor-of-i.i.d. colourings of regular trees: exactly 3 colours for degree 4 (so the free group F₂ has a measurable 3-colouring), exactly 4 for degree 6, and k colours for all degrees ≤ 1 + k ln k | partial: exact values for d = 4 and d = 6, and an explicit upper bound for all d. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift … | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) (in preparation) |
@@ -185,11 +189,11 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-8 problems are still open in the literature as of December 2026 and have no verified result here; 10 are partially solved by others; 9 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+6 problems are still open in the literature as of December 2026 and have no verified result here; 8 are partially solved by others; 8 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
-- **Still open:** N010, N027, N050, N056, N088, N091, N164, N183
-- **Partially solved:** N026, N037, N093, N157, N159, N160, N189, N197, N203, N219
-- **Unclear:** N028, N038, N058, N101, N122, N150, N153, N158, N169
+- **Still open:** N010, N027, N088, N091, N164, N183
+- **Partially solved:** N026, N093, N157, N159, N160, N197, N203, N219
+- **Unclear:** N028, N038, N058, N101, N122, N150, N153, N169
 
 ## 4. What failed, or remains open after an attack
 
@@ -199,17 +203,16 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/bang-degree-2/`
 - `targets/barker-larman-planar-2/`
 - `targets/basin-counts-chains/`
-- `targets/bergman-angular-mass-2/`
 - `targets/beurling-malliavin-common-method/`
 - `targets/beurling-malliavin-real-variable/`
 - `targets/bm-common-approach/`
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/`
 - `targets/busemann-petty-5-reductions/`
-- `targets/cantor-convolution-explicit-pair/`
 - `targets/cantor-convolution-integers/`
 - `targets/cantor-sums-2/`
 - `targets/cantor-sums-measure/` — N190: Null sums C_a + λC_b for infinitely many non-integer Pisot pairs
+- `targets/coefficient-problem-u/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dilation-transport-2/`
@@ -217,13 +220,13 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/flat-orthonormal-bases/`
 - `targets/hadamard-log-power/`
 - `targets/halasz-gap-inequality/`
-- `targets/homogeneous-czo-wolff/` — N056: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
+- `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
 - `targets/jacobi-higher-order-criterion/`
 - `targets/jacobi-simon-counterpart-2/`
 - `targets/lambda-p-log-integrability-2/`
 - `targets/landis-split-potentials/`
 - `targets/large-spaces-2/`
-- `targets/leja-complex-2/`
+- `targets/leja-complex-3/`
 - `targets/leja-smooth-curves/`
 - `targets/lipschitz-cone-nodal-count/`
 - `targets/nodal-domain-tail/`
@@ -238,7 +241,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/scalar-to-convex-body/`
 - `targets/skeleton-configurations/`
 - `targets/skeleton-sphere-pendant/`
-- `targets/skeleton-topology-2/`
 - `targets/sqg-dissipative-blowup/`
 - `targets/sqg-gradient-growth-2/`
 - `targets/tiling-square-classes/`
@@ -337,6 +339,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf) | N180 | 25 | final |
 | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) | N120 | 14 | final |
 | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf) | N130 | 20 | final |
+| [Sharp worst-case bounds for asynchronous ℓ^p-relaxation with boundary values](paper/p-harmonic-relaxation-times/main.pdf) | — | 17 | in preparation |
 | [Packing measure of sums of Cantor sets: almost every pair, and the critical line](paper/packing-cantor-sums/main.pdf) | N191 | 15 | final |
 | [On the structure of φ-symmetric measures: the line, the honeycomb, and growth in the plane](paper/phi-symmetric-measures/main.pdf) | N059 | 19 | final |
 | [On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1<p<2](paper/poincare-cube-lp/main.pdf) | N205 | 22 | final |
@@ -353,7 +356,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) | N152 | 16 | final |
 | [A supermartingale proof of the reverse Jensen inequality for the conditional gauge](paper/reverse-jensen-gauge/main.pdf) | N174 | 13 | final |
 | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) | N047 | 16 | final |
-| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | — | 21 | in preparation |
+| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | N037, N041, N045, N050, N056 | 21 | in preparation |
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |

@@ -16,6 +16,11 @@ if mode == 'cantor':
     for base in (5.0, 6.5, 8.0, 10.0):
         for r in (2.0, 2.3):
             for m in (3, 4, 5): rep('Cantor 2^%d pts, base %g ratio %g' % (m, base, r), cantor(m, r, base))
+if mode == 'cantor3':                # ratio 2 above gives arithmetic progressions; here ratio 3 (standard Cantor set), also with double points
+    for base in (4.0, 5.0, 6.5):
+        for m in (3, 4): rep('Cantor3 2^%d pts, base %g ratio 3' % (m, base), cantor(m, 3.0, base))
+    rep('Cantor3 2^4 double pts, base 9 ratio 3', [(x, 2) for x, _ in cantor(4, 3.0, 9.0)])
+    report('Cantor3 2^5 pts, base 5 ratio 3 J=[0,1]', cantor(5, 3.0, 5.0), 1.0, (0.0, 1.0))
 if mode == 'clusters':
     for n in (2, 4, 8):
         for d in (4.0, 5.0, 6.0, 8.0): rep('5 clusters of %d at distance %g n' % (n, d), [(k*d*n, n) for k in range(5)])

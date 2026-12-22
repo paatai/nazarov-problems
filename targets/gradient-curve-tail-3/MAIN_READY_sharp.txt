@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+N064, target gradient-curve-tail-3, SHARP version (file constructor_A_sharp.md). Claim: there are absolute c > 0, R_0 with P{l_z > R} <= exp(-c R^{3/2} (log R)^{1/4}) for R >= R_0. With the project's verified lower bound exp(-26 R^{3/2} (log R)^{1/4}) the order of decay asked for in Question 12.2 is determined: -log P{l_z > R} is of exact order R^{3/2} (log R)^{1/4}. This settles the question as asked; the asymptotic constant is not claimed.
+The proof uses Lemmas 1, 2, 4, 8, 9 and section 8 of constructor_A.md (same folder) and the theorem of Khavinson and Neumann (Proc. AMS 134 (2006) 1077-1085).
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Tue Dec 22 12:12:22 AM PST 2026
+md5 constructor_A_sharp.md: 56709cb0397b53fc9f67c06cf9056f55
+md5 blind_statements_A_sharp.md: a6d6b66955de88fb50ff63b8cf7da533
+md5 constructor_A.md (used as [A]): bed636c5d45917800ca5bbdae63d96ca

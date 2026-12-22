@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # A Turán inequality across a gap in the middle of an interval (Halász's question of 1983; lead L8, context N234 and N129) — constructor A
 
-Times: work from 22:05 PT, 21 December 2026; this report written 23:40 PT, 21 December – 00:45 PT, 22 December 2026, followed by a
+Times: work from 22:05 PT, 21 December 2026; this report written 23:40 PT, 21 December – 00:15 PT, 22 December 2026, followed by a
 second reading as a hostile referee (changes recorded in §9).
 
 **Status: PROVED (Theorem 1, Corollary 1, Theorem 2, Corollary 3, Proposition 4); not yet audited.** For every exponential sum
@@ -302,7 +302,7 @@ uses the shift-invariance averaging of Borwein–Erdélyi; the Turán lemma on t
 6. Corollary 3: the averaging over $v$ (the bound $Ky\eta+1$ for the number of $k$, the role of $k_0$), and that holes stay below $K-8n$.
 7. Lemma 2 for complex exponents: $T_k(\cosh u)=\cosh(ku)$.
 
-## 9. Second reading (hostile referee), 00:40 PT
+## 9. Second reading (hostile referee), 00:10 PT, 22 December
 
 Checked again: the conjugations in $K_\eta$ and $H$; $\cosh$ is onto $\mathbb C$, so $u_\eta$ exists; Lemma 4(d) uses $\mathbb E|X|^2=\kappa$ (not
 only $\le1$); in Lemma 6(c) the factor $\sup\Psi=\sup|\Phi|^2\le(2D+1)\kappa\le2D+1$; in §4.8, $M-1<aK$ gives $|J|\le16na$ also when $aK$ is an

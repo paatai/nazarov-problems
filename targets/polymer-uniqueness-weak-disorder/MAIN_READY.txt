@@ -24,3 +24,8 @@ Fourth part (lattice Z^d, semidiscrete stochastic heat equation, whole L^2 regio
 Theorem 10: existence, uniqueness for every fixed realisation, classification, almost sure pullback attraction and almost sure t -> infinity attraction (|Psi| <= A(1+|x|)^sigma, sigma < 1), for all b in R^d at once. [proved; uses Theorem D of A and Section 4.2 of A2]
 md5 of constructor_A4.md: 15148269bd346e1e5a4cb717be70ba7f
 md5 of blind_statements_A4.md: 5038d283fe0557dd2356feb6e83c9925
+
+Fifth part (Poissonian forcing, beta > 0, whole L^2 region (e^beta-1)^2 < gamma_d, integer times). Proof complete: 00:11 PT, Tuesday 22 December 2026.
+Theorem 11: the same conclusions for the Brownian polymer in a Poisson environment. [proved; uses Theorem D of A and Section 4 of A2; new: negative moments by the convex distance inequality on Poisson space]
+md5 of constructor_A5.md: 02763f17d3cee26ffe3cc6e7f8e82159
+md5 of blind_statements_A5.md: a0443052ae5bd0df4f8b262febd4017c

@@ -33,4 +33,4 @@ U=rng.normal(size=(6000,3)); near=N[rng.integers(len(N),size=3000)]; near=near/n
 U=np.vstack([U,near]); U/=np.linalg.norm(U,axis=1)[:,None]
 q=np.array([np.max(V@u)*A(u)/vol for u in U]); cyl=np.array([.5*np.sum(abs(S@u))/np.max(N@u)/vol for u in U])
 print('random directions %d: min h_K A_K/|K| = %.6f (exact minimum 2191455/2921182 = %.6f), max = %.4f'%(len(U),q.min(),2191455/2921182,q.max()))
-print('min over directions t of rho_K(t)|K|t^perp|/|K| = %.6f (> 3/4: K0 also answers Problem 2 of Martini-Mustafaev 2012 for d=3)'%cyl.min())
+print('min over directions t of rho_K(t)|K|t^perp|/|K| = %.6f (no direction has a value below 3/4, compare Problem 2 of Martini-Mustafaev 2012)'%cyl.min())

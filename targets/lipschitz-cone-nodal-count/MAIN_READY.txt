@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Claims: N099 answered negatively for every d>=3: there are C^1 domains (small Lipschitz constant; d=3: smooth boundary except at one point) and harmonic h, zero on the boundary near 0, with doubling index N_h(0,r) -> infinity as r -> 0; h vanishes to infinite order at 0, so strong unique continuation at boundary points fails for C^1 domains.
+Time: Tue Dec 22 12:14:49 AM PST 2026
+md5 constructor_A.md: a2762fb7e256bba8d4102bc55e63f142
+md5 blind_statements_A.md: 83cf1be02ee86efe359810d882f2dd80
+constructor_A.md is frozen; later remarks go to constructor_A2.md.

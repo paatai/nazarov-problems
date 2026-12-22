@@ -113,6 +113,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Searches done: OpenAlex citing P049 (3); arXiv `abs:"Wolff energy" AND abs:Riesz` (3); zbMATH "Riesz transform Wolff energy" (2); WebSearch on Riesz transform / β-numbers / general measures characterization; Mattila survey grep; 2026-12-06.
 - Attack assessment: precision=semi (the form of the criterion is not prescribed); tractability=low; key difficulty=it contains the non-AD-regular David–Semmes problem and the ENV lower-density step in codimension > 1; suggested angle=none.
 - 2026-12-21: status unchanged (PARTIALLY SOLVED). For AD-regular \(\mu\) the criterion now holds for every \(m\), by the solution of P082-Q1 (preprint) and David–Semmes 1991 with Jaye–Nazarov–Tolsa 2018, Theorem 1.3. Open: necessity for \(1<m<n-1\) and measures that are not AD-regular.
+- 2026-12-22, 00:09 PT: literature status unchanged. **Result of this project** (hostile audit, blind reconstruction, third reading; `targets/riesz-square-function/AUDIT.md`): the Jones energy criterion, and a criterion of Menger curvature type, hold for all \(1<m<n\) if \(n\le11\); for \(n\ge12\) if \(\min(m,n-m)\le3\), if \(\min(m,n-m)=4\) and \(n\le15\), and if \(\min(m,n-m)=5\) and \(n=12\). Open: the necessity for the other pairs (first one \(m=6\), \(n=12\)), measures that are not AD-regular.
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).
@@ -195,6 +196,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
   - WebSearch (non-integer \(s\) / \(1<s<d-1\) / open problem 2024–2026); Tolsa's recent-papers page (nothing new).
   - All 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=for \(s<d-1\) there is no maximum principle and no positivity tool (MPV's curvature and JNRT's \((d-1,d)\) potential theory both fail); suggested angle=attack the easier gateways first: P118-Q1 (maximum principle), P108-Q2 (homogeneous kernels) and P104-Q1(a) (reflectionless \(\Rightarrow0\)).
+- 2026-12-22, 00:09 PT: literature status unchanged (STILL OPEN). **Result of this project** (hostile audit, blind reconstruction, third reading; `targets/riesz-square-function/AUDIT.md`): the conjecture is true for all non-integer \(s\) if \(d\le11\), and for \(\min(s,d-s)\le s_d\) if \(d\ge12\) (\(s_d>3\), \(s_{12}=5.35\ldots\), \(s_d\to3\)), in all seven formulations. Open: \(d\ge12\), \(s_d<s<d-s_d\).
 
 ### P075-Q1 / P092-Q1: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\)
 - Statement: for \(d\ge3\), \(s\in(1,d-1)\setminus\mathbb Z\) and a finite \(\mu\ne0\) with \(\mathcal H^s(\operatorname{supp}\mu)<\infty\), is \(R^s_\mu\) necessarily unbounded on \(L^2(\mu)\), equivalently \(\|R^s\mu\|_{L^\infty(m_d)}=\infty\)?
@@ -212,6 +214,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Best known results now: only the ranges \((0,1)\) and \((d-1,d)\).
 - Searches done: OpenAlex citing P075 (37) and P092 (2); arXiv and zbMATH as in the MPV block; WebSearch "s-Riesz transform unbounded s-dimensional measure non-integer 1<s<d-1 open problem 2024 2025 2026 …"; 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=the reduction to totally lower-irregular measures needs a maximum principle for \(R^*\) of vector measures; suggested angle=go through the Jaye–Nazarov reduction to P104-Q1(a), i.e. no nonzero reflectionless measures.
+- 2026-12-22, 00:09 PT: literature status unchanged (STILL OPEN). **Result of this project** (same records as P053-Q1): both forms are true for all non-integer \(s\) if \(d\le11\), and for \(\min(s,d-s)\le s_d\) if \(d\ge12\). Open: \(d\ge12\), \(s_d<s<d-s_d\).
 
 ### P082-Q1 / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case)
 - Statement: for integers \(2\le n\le d-2\), is every \(n\)-AD-regular \(\mu\) on \(\mathbb R^d\) with \(L^2(\mu)\)-bounded \(n\)-Riesz transform uniformly \(n\)-rectifiable?
@@ -249,6 +252,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Searches done: OpenAlex citing P086 (61); OpenAlex full text "David-Semmes problem" (24); grep of the unrefereed 2026 preprint for lower-density and non-AD-regular statements (none); 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=(b) needs a maximum principle for \(R^*\) in codimension > 1, or a new bypass; suggested angle=check whether an unrefereed 2026 preprint's bypass adapts to the ENV/Pajot reduction.
 - 2026-12-21: status unchanged (STILL OPEN). Ingredient (a) is now known (P082-Q1, SOLVED (preprint)); it covers AD-regular measures only. With the Main Lemma 2.1 of P086, which is proved in \(\mathbb R^d\) for every \(d\), it follows that \(E\) is \(n\)-rectifiable if, in addition, the lower density \(\theta^n_*(x,\mathcal H^n|_E)\) is positive for \(\mathcal H^n\)-a.e. \(x\in E\). So the question is now equivalent to ingredient (b), for sets whose lower density vanishes a.e. (remark on the sheet N050).
+- 2026-12-22, 00:09 PT: literature status unchanged (STILL OPEN). **Result of this project** (same records as P053-Q1): yes for all \(1<n<d-1\) if \(d\le11\); for \(d\ge12\) if \(\min(n,d-n)\le3\), if \(\min(n,d-n)=4\) and \(d\le15\), and if \(\min(n,d-n)=5\) and \(d=12\). Open: the other pairs (first one \(n=6\), \(d=12\)), and there only sets with vanishing lower density.
 
 ### P091-Q1: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
 - Statement: is every nonzero "good" \(n\)-AD-regular measure in \(\mathbb R^d\) that is reflectionless for the \(n\)-Riesz transform of the form \(c\mathcal H^n|_L\), for an \(n\)-plane \(L\)?
@@ -423,6 +427,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Best known results now: all odd CZOs, Mattila–Preiss kernels, or Riesz for \(s\in(0,1)\cup(d-1,d)\).
 - Searches done: OpenAlex citing P108 (1); OpenAlex full text "homogeneous Calderón-Zygmund operators" (41, none relevant); WebSearch "homogeneous odd Calderon-Zygmund kernels Omega(x/|x|)/|x|^s bounded L2(mu) implies Wolff energy …"; 2026-12-06.
 - Attack assessment: precision=precise; tractability=medium; key difficulty=classifying \(s\)-growth measures that are reflectionless for every odd homogeneous kernel (blow-up limits); suggested angle=such measures have, around each support point, an even \(|x-y|^{-s}\)-weighted angular distribution (all odd spherical harmonics vanish); combine this with Vihtilä-type tangent-measure arguments to force \(\mu=0\).
+- 2026-12-22, 00:09 PT: literature status unchanged (STILL OPEN). **Result of this project** (same records as P053-Q1): yes in the range of P053-Q1; the Riesz kernels alone suffice. Open: \(d\ge12\), \(s_d<s<d-s_d\).
 
 ### P108-Q3: Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?
 - Statement: for integer \(1\le n<d\), characterize the non-atomic measures with polynomial growth (not necessarily AD-regular) for which all odd \(n\)-dimensional CZOs are \(L^2(\mu)\)-bounded. In particular, is Girela-Sarrión's sufficient condition necessary?

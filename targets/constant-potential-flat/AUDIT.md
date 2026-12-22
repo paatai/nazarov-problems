@@ -22,14 +22,33 @@ Both questions are answered for `n = d-1`: every `(d-1)`-AD-regular measure on `
 | `constructor_A.md` | 1a49dee919d4feaf073ec4914068af4d | audited version 38a108a5d72ac70d57974ecd64f45e66 (22:51 PT); after that only the section "Errata after the audit" was added |
 | `audit_hostile_A.md` | b788d3655260a7b3d028cd628df54658 | finished 21 December 2026, 23:09 PT |
 | `blind_statements_A.md` | a097c7e099abce1b48e74f6f8d6d3444 | level 1: definitions and statements only |
-| `blind_reconstruction_A.md` | 71f21cd24cbeeb1fb0df4247ee0e3d44 | version of 21 December 2026, 23:46 PT |
+| `blind_reconstruction_A.md` | 71f21cd24cbeeb1fb0df4247ee0e3d44 | final, 21 December 2026, 23:46 PT |
 
-No proof depends on a computation. The numerical tests mentioned in the audit are not part of the proofs and are not stored here.
+No proof depends on a computation. The tests mentioned in the audit and below are not part of the proofs and are not stored here.
 
 ## The checks
 - **Hostile audit A.** Every lemma checked line by line; the definition of "reflectionless" was compared with arXiv:1507.08329 (Section 2.3), arXiv:1307.1156 and arXiv:1409.8556. Tested against parallel and crossing hyperplanes, half-hyperplanes, one-sided supports, cones, two-valued harmonic functions and one-phase free boundary solutions. No mathematical fix; three fixes of wording and credit and one caution.
-- **Blind reconstruction A.** All four statements proved from the statements alone; no correction needed. The end of the proof of Theorem 1 differs: `|grad u|^2` is extended as a subharmonic function across the regular points of the support, the other points form a closed set of `H^{d-1}`-measure zero with connected complement, and the strong maximum principle replaces the discussion of the component where the slope is maximal.
-- **Recorder.** The recorder is the author of the hostile audit (and of the first check of N046), so this is not a third independent check. He read the proofs of the blind reconstruction line by line and found no error.
+- **Blind reconstruction A.** All four statements proved from the statements alone; no correction needed. Only the end of the route is different; see below.
+- **Third reading.** Section "Third reading of the second proof" below. The reader is the recorder; he also wrote the hostile audit (and the first check of N046). So he is independent of the author of the second proof, but not of the audit.
+
+## How the two proofs differ
+1. *Theorem 2:* the same idea (heights divided by the flatness, energy estimate, affine limit); the second proof treats measures on an `n`-plane directly, by bounded truncations and a Liouville theorem for `(-Delta)^{1/2}`, while the first regards them as measures on a hyperplane of `R^{n+1}` and uses their potential.
+2. *Theorem 1:* the first proof shows that `u` is affine in a component of the complement where the slope is maximal, and then follows the distance of `u` to the functions `c + m|x.e - a|` from scale to scale; the second extends `|grad u|^2` as a subharmonic function across the support outside a closed set `S` with `H^{d-1}(S) = 0`, applies the strong maximum principle there, and follows the flatness of the support from scale to scale.
+3. *Theorem 3:* Weiss's monotonicity formula in the first proof, Almgren's frequency function in the second. Neither proof uses uniform rectifiability.
+
+## Third reading of the second proof (22 December 2026, finished 00:15 PT)
+Object: `blind_reconstruction_A.md`, md5 71f21cd24cbeeb1fb0df4247ee0e3d44. The four steps named by its author as the ones to check first, each with the lemmas it uses. **No gap and no error.**
+
+| Step | What was checked | Result |
+|---|---|---|
+| Lemma 1.6, first part (with 1.2, 1.3) | (1.2) and (1.3) do not depend on the set `E`; all error terms of Lemma 1.2 at a point of the support; the sign in Lemma 1.3 (`e` points to the centre of the ball); `e` is parallel to `L`; the shell has mass `>= c_0 s^n/2` because its centre lies in the support, and the slab has mass `<= C eta s^n` because the density on `L` is bounded; every shell contributes at least `eta c_0/4`, so the integral diverges | correct |
+| Lemma 2.3 (with 1.4, 1.5, 2.1, 2.2, Corollary 2.4) | the claim includes `s = r`; this is no conflict with `E <= sup`, because after normalization the supremum is reached only at scales that tend to infinity. Weak limit in `L^2_loc`; the averages `h_j^rho` (error `C_R rho`, denominators bounded below near `L`); strong convergence; order of the limits `j -> infty`, `rho -> 0`, `N -> infty`; tail `N^{-1/2}`; growth `R^{n+3/2}`, which is below `R^{n+2}`, so the limit is affine; the iteration in Corollary 2.4 | correct |
+| Lemma 4.1 (e)–(g) (and (a)–(d)) | (e) `N` steps of length at most `1.1\|y-q\|/N` with an error `kappa(s_N) -> 0` that is uniform in the centre; (f) the foot point, it suffices that `kappa < m_1/(1+m_1)`; (g) `v^+` and `v^-` are subharmonic, both rescalings converge uniformly, also in the strip `\|z.e\| <= kappa(s)`; the factor `s^{1-d}`; both limits are `m int chi` over the hyperplane, so the two densities agree almost everywhere | correct |
+| Section 5, Step 2 (with Step 1, Lemmas 4.2, 4.3) | `s_j` is an infimum, which gives both inequalities of (5.1); `eps_2`, `delta_0`, `eps` belong to the class and do not depend on `j`; `F` is invariant under rescaling and the points `y_j'` tend to `0` inside a fixed ball; `C^1` convergence gives `\|grad v_infty(0)\|^2 = M > 0`, so `0` is a regular point of the limit; `F_infty <= M` off its singular set by continuity. So no slope is lost between the scales `rho_j` and `s_j`, however large `s_j/rho_j` is | correct |
+
+Details that the text leaves to the reader, all routine: (i) in Lemma 2.3, `rho -> 0` needs that the limit `h` has finite energy on `B_N x B_N`; this follows from the strong convergence and Fatou's lemma; (ii) there `chi >= 0`; (iii) in Lemma 4.1(g) the quotient of the two limits may be formed because both densities are positive almost everywhere, by the lower bound `c > 0`.
+Sections 3 (Proposition 4) and 6 (Theorem 3) were read again line by line as well: correct.
+Tests by computer: independence of `E` in (1.2), (1.3) and the identity between the normal component of (1.2) and the form in the heights (discrete measures, exact rational arithmetic, `(d,n) = (2,1), (3,1), (4,3), (5,3), (6,5)`); the algebraic identity in Lemma 2.2; the flux identity in Lemma 4.1(g) for `d = 2, 3, 4`; the touching-ball inequality; `Delta F = 2|D^2 f|^2`. All agree.
 
 ## Fixes required by the audit (its Section 6)
 | No. | Fix | Where it is done |
@@ -60,3 +79,4 @@ The implication is known in one direction only. If all `n`-AD-regular reflection
 
 ## Recorded
 Sheets N051 and N052 (`problem.tex`, `problem.pdf`), status partial on both; one dated line each in `catalog/openness/B_riesz.md` (P091-Q1; P092-Q2/P104-Q1).
+First recorded at 00:04 PT, before the third reading in the form above was requested; the third reading changed no statement. Revised at 00:15 PT: the second proof is shorter (about 32,000 against 36,000 characters; for the end of Theorem 1 about 4,900 against 7,500), so the sheets now follow it for measures on a plane and for the end of Theorem 1. The last three steps are written out in full on the sheet N051; the first proof of this part is described there in one paragraph.

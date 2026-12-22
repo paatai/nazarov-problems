@@ -19,6 +19,7 @@ print('theta = 1, x0 =', x0, ' x0^2-2 =', y)
 W = {
     '(x-x0)^4                         (not exceptional)': [(x0, 4)],
     '(x-x0)^4 (4-x^2)^2               (not exceptional)': [(x0, 4), (2, 2), (-2, 2)],
+    '(x-x0)^4 (x^2-y^2)^2             (not exceptional)': [(x0, 4), (y, 2), (-y, 2)],
     '(x-x0)^4 (4-x^2)^2 (x^2-y^2)^2   (exceptional)    ': [(x0, 4), (2, 2), (-2, 2), (y, 2), (-y, 2)],
     '(x-x0)^2 (4-x^2)^2 (x^2-y^2)^2   (double zero)    ': [(x0, 2), (2, 2), (-2, 2), (y, 2), (-y, 2)],
 }
@@ -27,4 +28,4 @@ for name, rm in W.items():
     A = weight(rm)
     A = A / np.max(np.abs(np.polynomial.polynomial.polyval(np.linspace(-2, 2, 400), A)))
     for tau in (0.0, 0.8):
-        print(name, f'tau={tau}', ' '.join(f'{v:.5f}' for v in run(A, theta, tau)))
+        print(name, f'tau={tau}', ' '.join(f'{v:.7f}' for v in run(A, theta, tau)))

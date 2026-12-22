@@ -41,6 +41,9 @@ This is the exterior Beurling–Malliavin density; $D^*(\mathbb Z)=1$.
 >
 > **Theorem B (the threshold is exact).** If $f\in L^2(\mathbb R)$, $f\neq0$, has spectrum in an interval of length $\sigma$ and vanishes on $\Lambda$, then $D^*(\Lambda)\le\sigma$.
 >
+> **Theorem H (multiplier theorem with prescribed zeros).** Let $F$ be an entire function of exponential type with $\int\log^+|F|\,dP<\infty$, $D^*(\Lambda)<\sigma<\infty$, $M\ge1$. There is $f\in L^2(\mathbb R)$, $f\ne0$, with spectrum in $[0,\sigma]$, that vanishes on $\Lambda$ and satisfies
+> $|f(x)|\max(1,|F(x)|)\le(1+|x|)^{-M}$ on $\mathbb R$. ($\Lambda=\emptyset$ is the multiplier theorem.)
+>
 > **Theorem C (BM2 implies BM1).** Suppose that for all $\Lambda$ and $\sigma>D^*(\Lambda)$ there is a nonzero $f\in L^2$ with spectrum in $[0,\sigma]$ and $f|_\Lambda=0$ (hard half of BM2). Then, by Jensen's formula and
 > elementary covering arguments only: for every Lipschitz $\Omega\ge0$ in $L^1(P)$ and every $\sigma>0$ there is a nonzero $f\in L^2$ with spectrum in $[0,\sigma]$ and $|f|\le e^{-\Omega}$ (BM1).
 >
@@ -59,6 +62,7 @@ This is the exterior Beurling–Malliavin density; $D^*(\mathbb Z)=1$.
 |---|---|
 | Lemma 3.1 (scale function), Lemma 4.1 (rising sun), Theorem A′, Proposition 6.1 (test), Theorem A | [proved], self-contained except for textbook facts on $H^2$ and conjugate functions listed in §2 |
 | Theorem B | [proved], Jensen's formula |
+| Theorem H | [proved] from Lemma 8.2 and the proof of Theorem A |
 | Theorem C | [proved], Jensen's formula |
 | Theorem D | [proved] from Theorem A′, Proposition 6.1, Jensen's formula |
 | Theorem E | [proved] from Theorems A, D |
@@ -295,10 +299,13 @@ if $L_*$ is large. By (2.1), $hu+\pi\sigma'x-\pi n_\Lambda$ is a.e. nondecreasin
 $$u(x)\ge\tfrac12L(x)\qquad(x\in\mathbb R). \tag{7.4}$$
 On $J_i\notin\mathcal F$ this gives $u\ge\frac{|J_i|}{2\varepsilon}\ge8\,\Omega$. On the finitely many remaining $J_i$ the function $\Omega$ is bounded, and elsewhere it is $0$. So $u\ge8\,\Omega-C$. If $\Omega=0$, the term $dt$ and the family $\{J_i\}$ can be omitted: then (7.3) holds without the terms $\pi$ and $-(\pi+C_1\varepsilon)$. $\square$
 
-*Proof of Theorem A.* Take $u$ from Theorem A′ and apply Proposition 6.1 with $\eta=\pi\sigma'<\pi\sigma$. We get $f\ne0$ with spectrum in $[0,\sigma]$, vanishing on $\Lambda$, and $|f|\le C(1+|x|)^{-M}e^{-P_1*u}$ a.e. Since $P_1$ has mass $\frac12$ on $[-1,1]$, and $\Omega$ is Lipschitz,
-$P_1*u\ge8P_1*\Omega-C\ge4(\Omega-K_0)-C\geq\Omega-C'$. So $|f(x)|\le C''(1+|x|)^{-M}e^{-\Omega(x)}$ a.e., hence for all $x$ by continuity. Divide by $C''$. $\square$
+*Proof of Theorem A.* Take $u$ from Theorem A′ and apply Proposition 6.1 with $\eta=\pi\sigma'<\pi\sigma$. We get $f\ne0$ with spectrum in $[0,\sigma]$, vanishing on $\Lambda$, and $|f|\le C(1+|x|)^{-M}e^{-P_1*u}$ a.e., hence for all $x$ by continuity of both sides. $L$ is Lipschitz with constant $\le1$ and $P_1$ has mass $\frac12$ on $[-1,1]$, so by (7.4)
+$P_1*u(x)\ge\frac12P_1*L(x)\ge\frac14(L(x)-1)$; and $L\ge\frac{|J_i|}\varepsilon\ge16\,\Omega$ on $J_i\notin\mathcal F$, so $L\ge16\,\Omega-C$ on $\mathbb R$. Therefore $|f(x)|\le C'(1+|x|)^{-M}e^{-\Omega(x)}$ for all $x$. Divide by $C'$. $\square$
 
 **Corollary 7.2.** (BM1) $\Lambda=\emptyset$, $\sigma>0$ arbitrary. (Hard half of BM2) $\Omega=0$: for $\sigma>D^*(\Lambda)$ there is $f\neq0$, $|f(x)|\le(1+|x|)^{-M}$, spectrum in $[0,\sigma]$, $f|_\Lambda=0$.
+
+**Remark 7.3 (less regularity).** Of $\Omega$ only the conclusion of Lemma 7.1 for one $\delta>0$ was used: $\Omega\le\delta|J_i|$ on the intervals of a short disjoint family, $\Omega=0$ (or $\Omega\leq C$) elsewhere. (Then take $\varepsilon\le\frac1{16\delta}$.) This holds, for instance, if $\Omega\in L^1(P)$ is one-sided Lipschitz, $\Omega(y)\ge\Omega(x)-K_0(y-x)$ for $y>x$ (upward jumps are
+allowed): in the proof of Lemma 7.1 the interval on which $\Omega\ge\frac\delta8|J|$ is now $[x,x+\frac\delta{8K_0}|J|]\subset3J$, so $\int_{3J}\Omega\ge\gamma|J|^2$ for marked $J$, the maximal marked intervals exist as before, and they form a short family by Lemma 8.2 below. For $\Lambda=\emptyset$ much weaker conditions are known (Vasilyev), and §12 gives a criterion.
 
 ---
 
@@ -332,6 +339,15 @@ $$2R\,\nu_\Lambda(J)\le2\sigma R(|J|+2R)+\int_{J^+}u\,dx. \tag{8.2}$$
 Suppose $\sigma<d<D^*(\Lambda)$, and let $\{J_i\}$ be a long family of disjoint intervals with $\nu_\Lambda(J_i)\ge d|J_i|$. With $R=\gamma|J_i|$, $\gamma=\min(1,\frac{d-\sigma}{4\sigma})$, (8.2) gives $\int_{3J_i}u\ge2\gamma|J_i|^2(d-\sigma-2\sigma\gamma)\ge\gamma(d-\sigma)|J_i|^2$. By Lemma 8.2 the family is short, a contradiction. $\square$
 
 So for Lipschitz $\Omega\geq 0$ the majorant $e^{-\Omega}\mathbf 1_{\mathbb R\setminus\Lambda}$ is admissible for the spectral interval $[0,\sigma]$ if $\Omega\in L^1(P)$ and $\sigma>D^*(\Lambda)$, and it is not if $\Omega\notin L^1(P)$ (by (T3)) or $\sigma<D^*(\Lambda)$.
+
+### 8.3 The multiplier theorem with prescribed zeros (Theorem H)
+Let $\Omega=\log^+|F|$ on $\mathbb R$, a continuous function in $L^1(P)$. There is $A_0\geq 1$ with $\log^+|F(x+iy)|\le v(x+iy):=P_{|y|}*\Omega(x)+A_0|y|$ (textbook fact for functions of exponential type with finite logarithmic integral). With $v=\Omega$ on $\mathbb R$, the function $v$ is continuous in $\mathbb C$, harmonic off $\mathbb R$, and has the sub-mean value property at the points of
+$\mathbb R$, because $\log^+|F|$ is subharmonic, $\le v$, and equal to $v$ on $\mathbb R$. So $v$ is subharmonic, i.e. $A_0\,dx-|D|\Omega\ge0$, and, as in (2.2), $\partial_y(P_y*\Omega)=-P_y*(|D|\Omega)\ge-A_0$. Hence
+$$P_h*\Omega(x)\ge\Omega(x)-A_0h\qquad(x\in\mathbb R,\ h>0). \tag{8.3}$$
+If $\Omega(x)>0$, let $J(x)\ni x$ be the dyadic interval with $\frac{\Omega(x)}{4A_0}<|J(x)|\le\frac{\Omega(x)}{2A_0}$, $h=|J(x)|$. By (8.3) $P_h*\Omega(x)\ge\frac12\Omega(x)\ge A_0h$, and at the centre $c$ of $J(x)$ we have $P_h*\Omega(c)\ge\frac12P_h*\Omega(x)\ge\frac{A_0}2h$. By the part "Large $c$" of the proof of Lemma 8.2 (which does not use disjointness for the bound of the lengths) no point
+lies in arbitrarily long intervals of this kind; so each $J(x)$ is contained in a maximal one. The maximal ones $\{J_i\}$ are pairwise disjoint, and form a short family by Lemma 8.2. If $J(x)\subset J_i$, then $\Omega(x)<4A_0|J(x)|\le4A_0|J_i|$; so $\Omega\le4A_0|J_i|$ on $J_i$ and $\Omega=0$ off $\bigcup J_i$. By Remark 7.3 the proof of Theorem A works for this $\Omega$. $\square$
+
+(For $\Lambda=\emptyset$ the argument contains a short proof of Koosis's theorem that $\log^+|F|$ has a Lipschitz majorant in $L^1(P)$. The only property of $\Omega$ that was used is $|D|\Omega\le A_0$, $\Omega\in L^1(P)$.)
 
 ---
 
@@ -527,7 +543,7 @@ $\alpha_1\Omega$ the function $e^{-\alpha_1P_1*\Omega}\le e^{b_0}e^{-\Omega}$ is
 ## 13. Remarks: complex frequencies; what each term of the formula does
 
 **Remark 13.1 (complex $\Lambda$).** Let $\Lambda\subset\mathbb C$ be a multiset with $\sum_\Lambda\frac{|\operatorname{Im}\lambda|}{1+|\lambda|^2}<\infty$ and finitely many points in every compact set, and let $m_\Lambda=\sum_{\lambda\in\mathbb R}\delta_\lambda+\sum_{\lambda\notin\mathbb R}P_{|\operatorname{Im}\lambda|}(\cdot-\operatorname{Re}\lambda)dx$ (the non-real points are swept to $\mathbb R$).
-*If $\sigma>D^*(m_\Lambda)$, there is $f\ne0$ with spectrum in $[0,\sigma]$, $f=0$ on $\Lambda$, $|f|\le(1+|x|)^{-M}$ (and $|f|\le e^{-\Omega}$, as in Theorem A).* Lemma 4.1 and Proposition 5.1 hold for any measure, so (7.2) with $\nu_\Lambda$ replaced by $m_\Lambda$ gives $u$ with $|D|u\ge\pi m_\Lambda-\pi\sigma'$. Let $B_1,B_2$ be the Blaschke products with zeros
+*If $\sigma>D^*(m_\Lambda)$, there is $f\ne0$ with spectrum in $[0,\sigma]$, $f=0$ on $\Lambda$, $|f|\le(1+|x|)^{-M}$ (and $|f|\le e^{-\Omega}$, as in Theorem A).* Lemma 4.1 and Proposition 5.1 hold for any measure, so (7.2) with $\nu_\Lambda$ replaced by $m_\Lambda$ (and the scale $L_*$ for the finite measure $m_\Lambda|_{\bigcup_{\mathcal F}I_j}$) gives $u$ with $|D|u\ge\pi m_\Lambda-\pi\sigma'$. Let $B_1,B_2$ be the Blaschke products with zeros
 $\Lambda\cap\mathbb C_+$ and $\{\bar\lambda:\lambda\in\Lambda\cap\mathbb C_-\}$; then $\frac{d}{dx}\arg(B_1B_2)=2\pi m'$, $m'$ the density of the second sum. Take $\mu_0=\mu-m_\Lambda$ in the proof of Proposition 6.1. In place of (6.1) one gets $O=c\,e^{2\pi i\sigma_1x}\overline{B_1B_2}\,\overline O$, and $f=O\,B_1E$ satisfies
 $c'e^{2\pi i\sigma x}\bar f=O\,B_2E\in H^2$. So $f$ has spectrum in $[0,\sigma]$ and vanishes on $\Lambda\cap\mathbb C_+$, and by symmetry on $\Lambda\cap\mathbb C_-$. The estimates are unchanged.
 
@@ -560,18 +576,84 @@ length of its interval $I_j$. For $\Omega=0$ no function of small type, no major
 
 * **Source.** J. Mashreghi, F. Nazarov, V. Havin, St. Petersburg Math. J. 17 (2006), 699–744 (full text read again for §3.3): the hard half of BM2 is derived from a function of Cartwright class by the multiplier theorem; "Theorem BM1 interferes … only in an indirect way". Proposition 6.1 is their Theorem 1 with prescribed integer jumps of $\frac1\pi hu$; the use of a short family with cells of comparable
 neighbours for $\Lambda=\emptyset$ is theirs. There $R(\Lambda)=\mathrm{BM}(\Lambda)$ refers to $L^2(-r,r)$ and $e^{2\pi i\lambda x}$, so $\mathrm{BM}(\Lambda)=\frac12D^*(\Lambda)$ in the normalization used here.
-* **P. Koosis, *Construction of a certain superharmonic majorant*, Ann. Inst. Fourier 44 (1994), no. 3, 729–766, DOI 10.5802/aif.1416 (read).** The closest precedent for the case $\Lambda=\emptyset$. For a Lipschitz $F$ with small logarithmic integral he constructs, by iteration of a functional relation and with the Ahlfors–Carleman estimate, functions $H$ and $Y$ with
+* **P. Koosis, *Construction of a certain superharmonic majorant*, Ann. Inst. Fourier 44 (1994), no. 3, 729–766, DOI 10.5802/aif.1416 (introduction and §§2–3 read).** The closest precedent for the case $\Lambda=\emptyset$. For a Lipschitz $F$ with small logarithmic integral he constructs, by iteration of a functional relation and with the Ahlfors–Carleman estimate, functions $H$ and $Y$ with
 $\frac1\pi\int\frac{H(t)}{(x-t)^2+Y(x)^2}dt=\sigma$, $\frac{H}{4\sigma}\le Y\le H$, $Y\ge\frac{F}{16\sigma^2}$ ($\sigma$ a numerical constant), and uses the superharmonic function $\frac1\pi\int G_{\mathcal S}(z,t)dt$, $G_{\mathcal S}$ the Green function of the strip $|y|<Y(x)$. This is the idea of a variable scale and of the auxiliary zeros $dt$ in (7.2). New here: an explicit scale function with a one-page proof (Lemma 3.1), a compensation on the real line, and, mainly, the zeros of $\Lambda$
 in the same formula. Zeros are not considered in that paper.
 * **Proofs of BM2.** Beurling–Malliavin 1967, Koosis's books, Havin–Jöricke, Redheffer 1977 (the multiplier theorem is "indispensable for final determination of the completeness interval"), Krasichkov-Ternovskiĭ 1989, Khabibullin 1994 and 2024 (Izv. Math. 88, derivation of Theorem 4), Makarov–Poltoratski 2010 (BM1 "(so far) a necessary step"), Belov–Havin 2013 (survey),
-Poltoratski 2026 (survey): all of them pass through the multiplier theorem. No direct proof was found, except the parallel target of this project (`beurling-malliavin-common-method`), which claims one, found independently of this one.
+Poltoratski 2026 (survey): according to the texts opened here (Makarov–Poltoratski, Belov–Havin, Redheffer, Khabibullin 2024) and to the notes of the sheet on the others, all of them pass through the multiplier theorem. No direct proof was found, except the parallel target of this project (`beurling-malliavin-common-method`), which claims one, found independently of this one.
 One paper needs a separate remark: B. N. Khabibullin, G. R. Talipova, F. B. Khabibullin, St. Petersburg Math. J. 26 (2015), 319–340, DOI 10.1090/s1061-0022-2015-01340-x, Theorem 1, gives a dual criterion for the uniqueness sequences of the Bernstein spaces (a supremum over test functions; this is Idea 3 of `SKETCH.md` for $\Omega=0$), and says in one sentence of §6 that BM2 follows from it and that
 "the new proof of it is neither shorter, nor simpler than an earlier proof presented in [28]" (= Khabibullin 1994, which ends with the multiplier theorem). No derivation is given there, so it cannot be decided from the paper whether it would avoid the multiplier theorem.
 * **Rising sun.** The family $\{I_j\}$ of Lemma 4.1 is the family $BM(\gamma)$ of Makarov–Poltoratski and goes back to Kahane's exposition (1961/62) and to Beurling–Malliavin.
 * **Theorem C.** That the two *versions of BM1* (Lipschitz weights; weights $|F|$ with $F$ of Cartwright class) are equivalent is due to Koosis. The implication BM2 $\Rightarrow$ BM1 was not found.
 * **Theorem D.** Baranov–Havin, Funct. Anal. Appl. 40 (2006), 249–263, parametrize the admissible majorants of $K_\Theta$ by $\arg\Theta+2h\Omega=2h\log m+2\pi\kappa+\gamma$ with an arbitrary integer valued $\kappa$. A description by products of the two Beurling–Malliavin classes was not found.
-* **Theorem E.** The criterion was derived on the sheet from A. Poltoratski, Ann. of Math. 178 (2013), 983–1016, Theorem 4. For positive $\omega$ it is due to Koosis (via logarithmic sums, 1994–2001). The direct proof seems to be new.
+* **Theorem E.** The criterion was derived on the sheet from A. Poltoratski, Ann. of Math. 178 (2013), 983–1016, Theorem 4. For positive $\omega$ with convergent sum it goes back to Koosis's work on logarithmic sums over the integers. The direct proof seems to be new.
 * **Regularity of $\Omega$.** Theorem A needs only a Lipschitz majorant of $\Omega$ in $L^1(P)$; Vasilyev, Anal. PDE 17 (2024), 3355–3369, has weaker sufficient conditions for $\Lambda=\emptyset$. The condition in Theorem G(4) is that of Koosis, Ann. Sci. École Norm. Sup. (4) 16 (1983), 375–407.
 
 Verdicts: Theorem A as a statement: KNOWN (follows from BM1 and BM2 by multiplying two functions); its proof, in particular the direct proof of the hard half of BM2: NEW AS FAR AS WE CAN TELL (jointly with the parallel target). Theorem B: KNOWN. Theorem C, Theorem D: NEW AS FAR AS WE CAN TELL. Theorem E: statement known, direct proof new as far as we can tell. Theorems F, G: see the parallel target;
 F for $\Lambda=\emptyset$ is the energy theorem of Beurling and Malliavin.
+
+---
+
+## 16. Steps to attack hardest
+
+1. **Lemma 3.1.** (3.3) for all three cases, with the factor $\theta_j$; the integral over $N_2$; integrability of the tails near $0$ (3.2); the order of the choices $B$, $A'$, $\vartheta$. This is where a short proof of BM1 could hide an error: the classical difficulty is the unboundedness of $\sum_j\frac{|I_j|^2}{(x-c_j)^2+|I_j|^2}$ for a short family.
+2. **Sign and size of the bracket.** (2.5), (2.8), Proposition 5.1(B): the compensation has total mass exactly $\pi$ and the constant in front of $\rho$ is $\pi(1+O(\varepsilon))$, not $C$. Only this gives the sharp threshold $D^*(\Lambda)$.
+3. **Lemma 4.1** with atoms: equality $m(I_j)=\rho|I_j|$ for half-open intervals and $m\le\rho\,dx$ off them; unbounded components.
+4. **Proposition 6.1.** The estimate from below of $W=\pi hs$ when the measure $\mu_0$ has no bounded density: (6.2) uses that $u$ itself gains $\int_0^\varepsilon\mu_0(x,\tau)\frac{d\tau}\tau$ (2.4), which pays for $\int_0^\varepsilon\min(1,\mu_0(x,\tau))\frac{d\tau}\tau$. The identity (2.3) for measures $\mu$ that are only locally finite.
+5. **Finite exceptional sets.** $\mathcal F$, $\Lambda_0$ and the constant $L_*$ in (7.2); in §12 also the exceptional cells.
+6. **Lemma 8.1** (selection) and the passage from Poisson averages to shortness in Lemma 8.2.
+7. **Theorem D, Step 4,** and the restriction to zeros with $|b_j|\le4\ell_0(a_j)$: without it the projections of the zeros to $\mathbb R$ can have a larger density.
+8. **Lemma 12.2:** duality in $L^2(I)$, the pairing estimate, and the absorption argument for the largest cells in the proof of Theorem F.
+
+---
+
+## 17. Proposed sheet text (LaTeX)
+
+```latex
+\section{Our progress}
+\textbf{A single construction for both classes.} Normalization: $\hat f(\xi)=\int f(x)e^{-2\pi ix\xi}dx$; $D^*(\Lambda)$ is the exterior
+Beurling--Malliavin density with $D^*(\Z)=1$ (so $\mathrm{BM}(\Lambda)=\frac12D^*(\Lambda)$ in \cite{MNH}); $dP=\frac{dx}{\pi(1+x^2)}$.
+
+\begin{theorem*}
+Let $\Lambda\subset\R$ be a locally finite multiset, $\Omega\ge0$ a Lipschitz function with $\int\Omega\,dP<\infty$, and $\sigma>D^*(\Lambda)$.
+There is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$ (with multiplicities) and satisfies $|f|\le e^{-\Omega}$ on $\R$.
+\end{theorem*}
+
+For $\Lambda=\emptyset$ this is Theorem BM1, for $\Omega=0$ the hard half of Theorem BM2. As a statement it follows from the two theorems. The point is the
+proof, which treats both obstacles by one formula and uses neither BM1 nor the multiplier theorem.
+
+\emph{The construction.} Let $G_M(s)=\log\frac{M+\sqrt{M^2-s^2}}{|s|}$ for $|s|<M$, $G_M=0$ for $|s|\ge M$, and let $k$ be a smooth average of $G_M$ over
+$1<M<2$. Then $k\ge0$ has compact support, $k(s)=\log\frac1{|s|}+O(1)$ at $0$, and
+$(-\Delta)^{1/2}k(\tfrac{\cdot-t}L)=\pi\delta_t-\frac1Lb(\frac{\cdot-t}L)$ with $b\ge0$, $\int b=\pi$. For a positive function $L$ put
+\[u(x)=\int k\Big(\frac{x-t}{L(t)}\Big)\Big(\sum_{\lambda\in\Lambda}\delta_\lambda+dt\Big),\qquad
+(-\Delta)^{1/2}u\ \ge\ \pi\sum_{\lambda\in\Lambda}\delta_\lambda+\pi-\int\frac1{L(t)}b\Big(\frac{x-t}{L(t)}\Big)\Big(\sum_{\lambda\in\Lambda}\delta_\lambda+dt\Big).\]
+Every zero $t$ gets its own scale $L(t)$. By the rising sun lemma $\Lambda$ has density at most $\rho\in(D^*(\Lambda),\sigma)$ outside a family of disjoint intervals $I_j$ with
+$\#(\Lambda\cap I_j)=\rho|I_j|$ and $\sum|I_j|^2/(1+\operatorname{dist}(0,I_j)^2)<\infty$; $\Omega$ is dominated by a family of the same kind. The only lemma concerns such
+short families: with $l_j=|I_j|$ and centres $c_j$, the function
+\[L(x)=\tfrac1\varepsilon+\sup_j\,Al_j\Big(1+\frac{|x-c_j|}{A'l_j}\Big)^{-2}\min\Big(1,\frac{|x|}{|c_j|}\Big)^2\]
+(finitely many $j$ omitted, $A=2/\varepsilon$, $A'=A'(\varepsilon)$) satisfies $\int L\,dP<\infty$, $|L'|\le\varepsilon$ and
+$\int\frac1{L(t)}b(\frac{x-t}{L(t)})dt\le\pi+C\varepsilon$ for all $x$. This gives $u\ge2\Omega-C$, $u\in L^1(P)$ and
+$(-\Delta)^{1/2}u\ge\pi\sum_\Lambda\delta_\lambda-\pi\sigma'$ with $\sigma'<\sigma$. The real-variable test of \cite{MNH}, with jumps of $\frac1\pi\widetilde u$ prescribed on
+$\Lambda$, then produces $f$. If $\Omega=0$ the term $dt$ is not needed, and no function of small type occurs in the proof.
+
+\emph{Complements.} (a) The hard half of BM2 implies BM1 by Jensen's formula: put on the intervals $J_n$ of a short family zeros of a density that is
+three times larger than the type allows; a bounded function with these zeros is $\le e^{-c|J_n|}$ on $J_n$. So the two theorems are equivalent by elementary arguments.
+(b) For an arbitrary $\omega:\R\to[0,1]$ the following are equivalent: $\omega$ is admissible for all spectral intervals of length $>\sigma$; for every $\sigma'>\sigma$
+\[\omega(x)\ge c\,e^{-\ell(x)}\prod_{\lambda\in\Lambda,\,|x-\lambda|<\ell(x)}\frac{|x-\lambda|}{\ell(x)}\]
+with a Lipschitz $\ell\ge1$, $\int\ell\,dP<\infty$, and $D^*(\Lambda)\le\sigma'$. So products of the two classes of the question are cofinal among all admissible majorants.
+(c) The criterion on $\Z$ stated above has a direct proof by the same method.
+
+\emph{Credits.} The test is Theorem~1 of \cite{MNH}. For $\Lambda=\emptyset$ a variable scale and the auxiliary zeros $dt$ are in Koosis \cite{Koo94b}, who used the Green
+function of a strip of variable width. \emph{What remains:} nothing is claimed for $\sigma=D^*(\Lambda)$; (b) contains an existence statement.
+
+% \bibitem{Koo94b} P.~Koosis, \emph{Construction of a certain superharmonic majorant}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{44} (1994), no.~3, 729--766; DOI 10.5802/aif.1416.
+% \bibitem{BH06} A.~D.~Baranov, V.~P.~Havin, \emph{Admissible majorants for model subspaces, and arguments of inner functions}, Funct.\ Anal.\ Appl.\ \textbf{40} (2006), no.~4, 249--263; DOI 10.1007/s10688-006-0042-z.
+```
+
+---
+
+**Code** (`code_A/`, sanity checks only, no proof depends on them; run with one thread): `check_kernel.py` verifies (2.5) numerically; `check_scale_function.py` compares $\frac1\pi\int\frac{L(t)dt}{L(t)^2+(x-t)^2}$ for the function $L$ of Lemma 3.1 (at most $1+$ small, for every number of scales) and for a function that is only Lipschitz (grows linearly with the
+number of scales). `check_bracket.py`
+computes $g/\pi$ of Proposition 5.1(B) for a measure of density $1$ in which the mass of $20$ intervals of geometrically increasing length, accumulating at one point, is concentrated in single points (multiplicities up to $5\cdot10^5$): $g/\pi$ is between $0.87$ and $0.97$ at the tested points (the window of integration is truncated, which lowers it a little), so the bracket is positive for $\sigma'>1=D^*$.
+
+**Times (PT, 22 December 2026).** Sections 1–12 written 23:52 (21 December) – 00:04 and re-read; literature searches 00:05–00:10; Sections 13–17 00:07–00:09; Remark 7.3 00:12; §8.3 00:13; `check_bracket.py` 00:14.

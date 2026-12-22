@@ -1,7 +1,7 @@
-"""Exact comparison on finite trees: the greedy rule of Section 1.4 (event driven) against the messages (2.3), (2.11).
+"""Exact comparison on finite trees: the greedy rule of Section 1.4 (event driven) against the messages (2.3), (2.9).
 
 For balls in T_d with random times and orders the script computes the messages from the leaves (vertices outside the ball are
-never coloured) and the colour (2.11) of every vertex, and runs the rule itself.  It asserts that time and colour agree at every
+never coloured) and the colour (2.9) of every vertex, and runs the rule itself.  It asserts that time and colour agree at every
 vertex, that the colouring is proper, that no vertex ever sees k colours while uncoloured, and that it is equivariant under a
 random automorphism of the ball.  It also checks (R1)-(R3) on random sets of signals.
 """
@@ -56,7 +56,7 @@ def greedy(nb, U, pi, k):
 
 
 def messages(nb, U, pi, k):
-    """Z[(u,v)] for all directed edges, by recursion away from u; then (2.11)"""
+    """Z[(u,v)] for all directed edges, by recursion away from u; then (2.9)"""
     Z = {}
 
     def z(u, v):

@@ -88,3 +88,80 @@ pairs (box, parameter rectangle) accepted: 1692488; searches 2255362 (hints 1690
 every row has a cell of L: yes (minimum 628); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
 RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
 
+Q1_28140_37690:
+Q = [28140,28160]/100000 x [37690,37710]/100000; grid 5120 x 656, deleted 2492; part 0 of 1: cells of L 3356228, covered 3356228, failed 0
+pairs (box, parameter rectangle) accepted: 2075650; searches 2766201 (hints 2073583); candidates rejected by accept(): 174299; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 6, of Q <= 6; parameter rectangles 1369
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28140_37710:
+Q = [28140,28160]/100000 x [37710,37730]/100000; grid 5120 x 656, deleted 2390; part 0 of 1: cells of L 3356330, covered 3356330, failed 0
+pairs (box, parameter rectangle) accepted: 1978759; searches 2637027 (hints 1976638); candidates rejected by accept(): 158067; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 7, of Q <= 6; parameter rectangles 1365
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28140_37730:
+Q = [28140,28160]/100000 x [37730,37750]/100000; grid 5120 x 656, deleted 2300; part 0 of 1: cells of L 3356420, covered 3356420, failed 0
+pairs (box, parameter rectangle) accepted: 1735594; searches 2312827 (hints 1733580); candidates rejected by accept(): 74329; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 6, of Q <= 6; parameter rectangles 1269
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28140_37750:
+Q = [28140,28160]/100000 x [37750,37770]/100000; grid 5120 x 656, deleted 2220; part 0 of 1: cells of L 3356500, covered 3356500, failed 0
+pairs (box, parameter rectangle) accepted: 1765917; searches 2353259 (hints 1763929); candidates rejected by accept(): 10085; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 6, of Q <= 5; parameter rectangles 1293
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28140_37770:
+Q = [28140,28160]/100000 x [37770,37790]/100000; grid 5120 x 656, deleted 2144; part 0 of 1: cells of L 3356576, covered 3356576, failed 0
+pairs (box, parameter rectangle) accepted: 1681069; searches 2240148 (hints 1679124); candidates rejected by accept(): 62255; digits at most 7 of C_a, 11 of C_b; quarterings of a cell <= 7, of Q <= 6; parameter rectangles 1513
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28160_37690:
+Q = [28160,28180]/100000 x [37690,37710]/100000; grid 10240 x 1310, deleted 9045; part 0 of 1: cells of L 13405355, covered 13405355, failed 0
+pairs (box, parameter rectangle) accepted: 4512055; searches 6011345 (hints 4508636); candidates rejected by accept(): 151670; digits at most 8 of C_a, 11 of C_b; quarterings of a cell <= 6, of Q <= 7; parameter rectangles 2717
+every row has a cell of L: yes (minimum 1258); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.340088 to 0.659912, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28160_37710:
+Q = [28160,28180]/100000 x [37710,37730]/100000; grid 5120 x 656, deleted 2313; part 0 of 1: cells of L 3356407, covered 3356407, failed 0
+pairs (box, parameter rectangle) accepted: 1925985; searches 2566665 (hints 1923865); candidates rejected by accept(): 121617; digits at most 7 of C_a, 11 of C_b; quarterings of a cell <= 7, of Q <= 6; parameter rectangles 1433
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28160_37730:
+Q = [28160,28180]/100000 x [37730,37750]/100000; grid 5120 x 656, deleted 2232; part 0 of 1: cells of L 3356488, covered 3356488, failed 0
+pairs (box, parameter rectangle) accepted: 1775160; searches 2365579 (hints 1773192); candidates rejected by accept(): 81634; digits at most 7 of C_a, 11 of C_b; quarterings of a cell <= 7, of Q <= 6; parameter rectangles 1401
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28160_37750:
+Q = [28160,28180]/100000 x [37750,37770]/100000; grid 5120 x 656, deleted 2150; part 0 of 1: cells of L 3356570, covered 3356570, failed 0
+pairs (box, parameter rectangle) accepted: 1846543; searches 2460767 (hints 1844549); candidates rejected by accept(): 48691; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 6, of Q <= 5; parameter rectangles 1365
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28160_37770:
+Q = [28160,28180]/100000 x [37770,37790]/100000; grid 5120 x 656, deleted 2076; part 0 of 1: cells of L 3356644, covered 3356644, failed 0
+pairs (box, parameter rectangle) accepted: 1726599; searches 2300854 (hints 1724662); candidates rejected by accept(): 111881; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 6, of Q <= 5; parameter rectangles 1365
+every row has a cell of L: yes (minimum 630); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q2:
+Q = [28077,28079]/100000 x [37608,37610]/100000; grid 5120 x 656, deleted 3078; part 0 of 1: cells of L 3355642, covered 3355642, failed 0
+pairs (box, parameter rectangle) accepted: 93798; searches 123680 (hints 91870); candidates rejected by accept(): 6767; digits at most 7 of C_a, 11 of C_b; quarterings of a cell <= 7, of Q <= 3; parameter rectangles 49
+every row has a cell of L: yes (minimum 626); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.418411 to 4.228501
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q3:
+Q = [282565,282605]/1000000 x [375490,375520]/1000000; grid 10240 x 1310, deleted 7860; part 0 of 1: cells of L 13406540, covered 13406540, failed 0
+pairs (box, parameter rectangle) accepted: 826219; searches 1096861 (hints 823028); candidates rejected by accept(): 82740; digits at most 8 of C_a, 11 of C_b; quarterings of a cell <= 7, of Q <= 5; parameter rectangles 421
+every row has a cell of L: yes (minimum 1260); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.340088 to 0.659912, s from 0.418394 to 4.174117
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+ALL 27 RECTANGLES VERIFIED
+
+real	1m51.056s
+user	0m32.033s
+sys	0m0.196s

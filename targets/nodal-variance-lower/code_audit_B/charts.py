@@ -198,9 +198,13 @@ class Fast:
             act = a2
         return res
 
-    def count(self, cr=None, detail=False):
+    def count(self, cr=None, detail=False, extra=None):
         """N(f): number of components of {f=0}"""
-        cr = self.crit() if cr is None else cr
+        if cr is None:
+            for sp in (0.7, 0.45, 0.3):
+                cr = self.crit(sp, extra)
+                if (cr['typ'] != 0).sum() - (cr['typ'] == 0).sum() == 2:
+                    break
         x, v, typ = cr['x'], cr['v'], cr['typ']
         nM, nm, ns = (typ == 1).sum(), (typ == -1).sum(), (typ == 0).sum()
         euler = nM + nm - ns

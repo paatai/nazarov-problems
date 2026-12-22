@@ -3,4 +3,4 @@ octahedron             area/pi = 16/3 = 5.333333333 (Euclidean value 4);  h_K A_
 rhombic dodecahedron   area/pi = 4 = 4.000000000 (Euclidean value 4);  h_K A_K/|K| on the facet normals: ['3/4']
 K0                     area/pi = 466640/116723 = 3.997841042 (Euclidean value 4);  h_K A_K/|K| on the facet normals: ['2191455/2921182', '9060/12071']
 random directions 9000: min h_K A_K/|K| = 0.750242 (exact minimum 2191455/2921182 = 0.750195), max = 0.8495
-min over directions t of rho_K(t)|K|t^perp|/|K| = 0.750560 (> 3/4: K0 also answers Problem 2 of Martini-Mustafaev 2012 for d=3)
+min over directions t of rho_K(t)|K|t^perp|/|K| = 0.750560 (no direction has a value below 3/4, compare Problem 2 of Martini-Mustafaev 2012)

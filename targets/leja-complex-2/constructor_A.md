@@ -301,3 +301,23 @@ harmonic measure at least $99/100$ as seen from an interior node $x_j$. In the h
 
 \noindent\emph{What remains.} Polynomial growth for general uniformly perfect $K\subset\mathbb C$.
 ```
+
+## 12. Errata after the audit (22 December 2026; wording and credits; no statement and no proof is changed)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found Theorems A, B and C correct as stated. The following texts replace or complete the places named in them.
+
+**F1 (last lines of 6.3).** Replace "So Proposition 6 follows if such X_j can be chosen with S + sum_{j!=k} log(|xi_j-z_j|/|z_j|) <= C(1+N) log(4n/d)" by: "So Proposition 6 follows if such X_j can be chosen with the two bounds S <= C log(4n/d) and sum_{j!=k} log(|xi_j-z_j|/|z_j|) <= C(1+N) log(4n/d)." One bound for the sum of both is not enough,
+because the second quantity may be very negative and S enters (6.4) with the factor 100 l0. Section 6.7 proves the two bounds separately (S <= E for every path, Lemma 10; the average over the paths for the sum), and C_1 = C(1+N+l0) is as stated.
+
+**F2 (6.1(b)).** The statement on h_{x_m}(T \ G_m) follows from Chebyshev's inequality if l0 > 0, that is tau < 1. For tau = 1 it is empty when m >= 1, because then x_m lies on T, and G_0 = T for m = 0.
+
+**F3 (Section 9, credits).** Sequences with |w_m(x_m)| >= M_m^{-1} ||w_m||_K, with points allowed inside K, are the pseudo Leja sequences of L. Bialas-Ciez and J.-P. Calvi, *Pseudo Leja sequences*, Ann. Mat. Pura Appl. (4) 191 (2012), 53-75, DOI 10.1007/s10231-010-0174-x; tau-Leja is the case M_m = 1/tau. They remark that the argument of Taylor and Totik
+(IMA J. Numer. Anal. 30 (2010), 462-486) seems to give subexponential Lebesgue constants for constant M_m; V. Totik (J. Approx. Theory 287 (2023), 105863) proves this for all tau and all K of positive capacity, without a rate. For Theorem B: [P], Theorem 2.2 and Corollary 2.3, contain ||w_n||_K <= c^n exp(C n^{1/2} log n) for Leja sequences and two-sided bounds for |w_n| where g_K > 1/n;
+added in Section 5 are the lower bound for |w_n'(x_k)|, by the truncated test function and the separation of the nodes, and the conclusion for Lambda_n.
+
+**F4 (scope of Theorem C).** w_n is T_n minus its Lagrange interpolant at the nodes, where T_n is the monic Chebyshev polynomial of K; so ||w_n||_K <= (1+Lambda_n) ||T_n||_K. Under (H), ||T_n||_K <= n^C c^n (compare T_n with a Fekete polynomial F_n: log||F_n||_K <= (2/(n-1)) log V_n, V_n the maximal modulus of the Vandermonde determinant of n points of K, and use Lemma 2).
+So polynomial growth of Lambda_n implies polynomial growth of ||w_n||_K / c^n, and Theorem C is of interest where polynomial growth of Lambda_n is not known.
+
+**F5 (Section 11).** The proposed text is replaced by the text on the sheet N162. Proposition 6 takes the place of the Key Lemma only for sets K with T in K in D^: its reference points are points of T that need not be nodes, and it does not bound the quantity I_tau of [AN].
+
+**Addition to Section 8 (from the audit).** For T in K in D^ one has G(delta) = log(1+2 delta), so diam(K) e^{nG(delta)}/(tau delta) >= 4n/tau for every delta > 0. Hence Theorem A is, up to the value of the exponent, the bound Lambda_n <= C n [diam(K) e^{nG(delta)}/(tau delta)]^C asked for on the sheet, with constants that depend only on tau.

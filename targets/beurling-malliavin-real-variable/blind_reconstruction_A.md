@@ -42,7 +42,7 @@ In particular hf ∈ L²_loc, and if f_n → f in L¹(P) and in L²_loc, then hf
 
 **Lemma 1.2.** If s ∈ L²(P), then hs ∈ L²(P), ‖hs‖_{L²(P)} ≤ ‖s‖_{L²(P)}, ∫hs dP = 0 and h(hs) = −s + ∫s dP a.e.
 
-*Proof.* First let s ∈ L²(ℝ). Lemma 1.1 with G_1 = G_2 = s + iHs gives, after taking real parts, ∫s²dP − ∫(Hs)²dP = (∫s dP)² − (∫Hs dP)²; so Hs and s have the same variance with respect to P. As hs = Hs − ∫Hs dP, we get ∫hs dP = 0 and ‖hs‖²_{L²(P)} = ∫s²dP − (∫s dP)². Next h(hs) = h(Hs) = H²s − ∫H²s dP = −s + ∫s dP. In general take s_n = s1_{[−n,n]}; then s_n → s in L²(P), hs_n is Cauchy in L²(P), and hs_n → hs in L²_loc by (1.1). Pass to the limit. ∎
+*Proof.* First let s ∈ L²(ℝ). Lemma 1.1 with G_1 = G_2 = s + iHs gives, after taking real parts, ∫s²dP − ∫(Hs)²dP = (∫s dP)² − (∫Hs dP)²; so Hs and s have the same variance with respect to P. As hs = Hs − ∫Hs dP, we get ∫hs dP = 0 and ‖hs‖²_{L²(P)} = ∫s²dP − (∫s dP)². Next h(hs) = h(Hs) = H²s − ∫H²s dP = −s + ∫s dP. In general take s_n = s1_{[−n,n]}; then s_n → s in L²(P), hs_n is Cauchy in L²(P), and hs_n → hs in L²_loc by (1.1); so hs_n → hs in L²(P), and h(hs_n) → h(hs) in L²_loc, again by (1.1). Pass to the limit. ∎
 
 **Lemma 1.3.** Let |s| ≤ π/2. (a) For 0 < r < 1, ∫e^{r|hs|}dP ≤ 2/cos(πr/2). (b) For ε > 0, |P_ε*hs(x)| ≤ C_ε + 2log(2+|x|).
 
@@ -70,7 +70,7 @@ So ∫(w − P_ε*w)φ = ∫w(φ − P_ε*φ) = ∫wH(θ′) ≥ −τε∫φ fo
 
 *Proof.* λ_R = ∫_R^∞g_r dr with g_r(x) = 1/r − r/(x²+r²) = 1/r − πP_r(x) ≥ 0. As h1 = 0, HP_r = Q_r and ∫Q_rdP = 0, hg_r = −πQ_r = −x/(x²+r²). H is bounded on L², ‖g_r1_{[−3T,3T]}‖_2 ≤ C_Tr^{−3}, and the other two terms of (1.1) are absolutely convergent integrals of g_r ≥ 0 with λ_R ∈ L¹(P); so h and ∫dr may be interchanged and hλ_R(x) = −∫_R^∞x/(x²+r²)dr = −arctan(x/R). The last claim is Lemma 1.4 with w = −λ_R, τ = 0. ∎
 
-**Lemma 1.6 (spectrum).** Let w ∈ L¹(P)∩L²_loc be real, w ≥ −C_0, e^{−w} ∈ L²(ℝ). Then e^{−(w+i hw)} has spectrum in [0,∞).
+**Lemma 1.6 (spectrum).** Let w ∈ L¹(P)∩L²_loc be real, w ≥ −C_0 with C_0 ≥ 0, and e^{−w} ∈ L²(ℝ). Then e^{−(w+i hw)} has spectrum in [0,∞).
 
 *Proof.* Let w_n⁰ = w1_{\{|x|≤n, w≤n\}}. Then w_n⁰ → w in L¹(P) and L²_loc, so hw_n⁰ → hw in L²_loc. Let w_n = P_{δ_n}*w_n⁰ with δ_n so small that ‖w_n − w_n⁰‖_{L²} ≤ 1/n; then also hw_n − hw_n⁰ → 0 in L²_loc. Passing to a subsequence, w_n → w and hw_n → hw a.e., and w_n ≥ −C_0. The function G_n = w_n + iHw_n is bounded and in L², with spectrum in [0,∞). By Lemma 1.1, e^{−G_n} = 1 + g_n where g_n ∈ L² has spectrum in [0,∞). Let ψ be a Schwartz function with ψ̂ supported in a compact subset of (−∞,0). Then ∫e^{−G_n}ψ̄ dx = \overline{ψ̂(0)} + ⟨g_n,ψ⟩ = 0. As e^{−(w_n+ihw_n)} is e^{−G_n} times a constant, and |e^{−(w_n+ihw_n)}| ≤ e^{C_0}, dominated convergence gives ∫e^{−(w+ihw)}ψ̄dx = 0 for all such ψ. ∎
 
@@ -119,11 +119,11 @@ The increasing limit F^ε := lim F_n therefore lies in L¹∩L² with the same b
 
 *ε → 0.* 𝒦_ε ⊂ 𝒦_{2ε}, because P_{2ε}*G = P_ε*(P_ε*G) ≤ P_ε*G + ηε ≤ G + 2ηε for G ∈ 𝒦_ε. So with ε_k := 2^{−k} the functions F^{ε_k} increase with k. Their limit F is in L¹∩L² with the same bounds, and F ∈ 𝒦_{ε_j} for every j (let k → ∞ in F^{ε_k} ≥ P_{ε_j}*F^{ε_k} − ηε_j, k ≥ j). By Lemma 1.4, F ∈ 𝒦 and (hF)′ ≥ −η. If G ∈ 𝒦, then F^{ε_k} ≤ G for all k, so F ≤ G. ∎
 
-*Comment.* The iteration is explicit and monotone; no extremal problem is solved and no compactness is used. J_ε only serves to bound the integrals.
+*Comment.* The iteration is explicit and monotone; no extremal problem is solved and no compactness is used. J_ε only serves to bound the integrals. The least element property is used below only in the form: if G ∈ 𝒦, then all iterates F_n stay below G, by the induction above.
 
 **Lemma 3.2.** Let F be as in Lemma 3.1 and let f = 0 a.e. on (x_0−r, x_0+r). Then F ≤ (21/r)∫F a.e. on (x_0−r/2, x_0+r/2).
 
-*Proof.* Let m := ∫F > 0, λ := 21m/r and F*(b) := sup_{s>0}s^{−1}∫_{b−s}^{b+s}F. By Vitali's covering lemma |{F* > λ}| ≤ 10m/λ < r/2. So there are a ∈ (x_0−r, x_0−r/2) and b ∈ (x_0+r/2, x_0+r) with F*(a), F*(b) ≤ λ. In particular ∫_b^{b+s}F ≤ λs and ∫_{a−s}^aF ≤ λs for all s > 0. Let G := min(F,λ) on (a,b) and G := F elsewhere. *Claim: G ∈ 𝒦.* G ≥ f, since f = 0 on (a,b). Let ε > 0. Where G = F, G ≥ P_ε*F − ηε ≥ P_ε*G − ηε. Let x ∈ (a,b), G(x) = λ < F(x). The function t ↦ P_ε(x−t) is decreasing on (b,∞); writing it as an integral of indicators of intervals (b,b+s), we get ∫_b^∞F(t)P_ε(x−t)dt ≤ λ∫_b^∞P_ε(x−t)dt, and similarly on (−∞,a). So P_ε*G(x) ≤ λ = G(x). This proves the claim, and F ≤ G ≤ λ on (a,b). ∎
+*Proof.* If ∫F = 0 there is nothing to prove. Let m := ∫F > 0, λ := 21m/r and let m_F(b) := sup_{s>0}s^{−1}∫_{b−s}^{b+s}F (maximal function). By Vitali's covering lemma |{m_F > λ}| ≤ 10m/λ < r/2. So there are a ∈ (x_0−r, x_0−r/2) and b ∈ (x_0+r/2, x_0+r) with m_F(a), m_F(b) ≤ λ. In particular ∫_b^{b+s}F ≤ λs and ∫_{a−s}^aF ≤ λs for all s > 0. Let G := min(F,λ) on (a,b) and G := F elsewhere. *Claim: G ∈ 𝒦.* G ≥ f, since f = 0 on (a,b). Let ε > 0. Where G = F, G ≥ P_ε*F − ηε ≥ P_ε*G − ηε. Let x ∈ (a,b), G(x) = λ < F(x). The function t ↦ P_ε(x−t) is decreasing on (b,∞); writing it as an integral of indicators of intervals (b,b+s), we get ∫_b^∞F(t)P_ε(x−t)dt ≤ λ∫_b^∞P_ε(x−t)dt, and similarly on (−∞,a). So P_ε*G(x) ≤ λ = G(x). This proves the claim, and F ≤ G ≤ λ on (a,b). ∎
 
 **Lemma 3.3 (localization).** Let F be as in Lemma 3.1, f = 0 a.e. on (x_0−r, x_0+r), and ∫F ≤ ηr²/400. Then F = 0 a.e. on (x_0−r/8, x_0+r/8). Consequently, if f = 0 a.e. outside [α,β] and ∫F ≤ ηr²/400, then F = 0 a.e. outside [α−r, β+r].
 
@@ -133,7 +133,7 @@ So G ∈ 𝒦 and F ≤ G ≤ w; w = 0 for |x−x_0| ≤ r/8. For the last state
 
 ## 4. Blocks
 
-For j ≥ 0 let ℓ = 2^j, B_j^+ := [2^j, 2^{j+1}), S_j^+ := [2^{j−2}, 2^{j+2}]. Let X_j^+ be the piecewise linear function with X_j^+ = 1 on [ℓ,2ℓ], X_j^+ = 0 off [3ℓ/4, 9ℓ/4], linear in between; |(X_j^+)′| ≤ 4/ℓ. B_j^−, S_j^−, X_j^− are the reflections. We write j for a pair (j,±) when the sign does not matter.
+For j ≥ 0 let ℓ = 2^j, B_j^+ := [2^j, 2^{j+1}), S_j^+ := [2^{j−2}, 2^{j+2}]. Let X_j^+ be the piecewise linear function with X_j^+ = 1 on [ℓ,2ℓ], X_j^+ = 0 off [3ℓ/4, 9ℓ/4], linear in between; |(X_j^+)′| ≤ 4/ℓ. Put B_j^− := [−2^{j+1}, −2^j), and let S_j^−, X_j^− be the reflections of S_j^+, X_j^+. We write j for a pair (j,±) when the sign does not matter.
 
 **Lemma 4.1.** Let Ω ≥ 0 be measurable on S = S_j, k = Ω/x, A_S := ∫_SΩx^{−2}dx < ∞, E_S(k) < ∞. Then ΩX_j ∈ L¹∩L², ∫ΩX_j ≤ 16ℓ²A_S and E(ΩX_j) ≤ C_3ℓ²(E_S(k) + A_S²) with an absolute constant C_3. Also E_{B_j}(Ω) < ∞.
 
@@ -149,7 +149,7 @@ For j ≥ 0 let ℓ = 2^j, B_j^+ := [2^j, 2^{j+1}), S_j^+ := [2^{j−2}, 2^{j+2}
 
 ## 5. Proof of S5
 
-Let A := ∫Ωx^{−2}dx, η_0 := A + E(Ω/x)^{1/2}. If η_0 = 0, then Ω = 0 a.e. and u = 0 works. Let η_0 > 0. Apply Proposition 4.3 with j_0 = 0 and f_j = ΩX_j, and let u := ΣF_j. For a.e. x ∈ B_j, u ≥ F_j ≥ ΩX_j = Ω; the blocks cover {|x| ≥ 1} up to a point, and Ω = 0 a.e. on [−1,1]; so u ≥ Ω a.e. By Lemma 4.2, u ∈ L¹(P)∩L²_loc, (hu)′ ≥ −(7C_4 + 82C_5)η_0 and ∫u dP ≤ 6C_5η_0. So S5 holds with C := 7C_4 + 82C_5. (Even ∫u dP ≤ η.) No functional analysis was used. ∎
+Let A := ∫Ωx^{−2}dx, η_0 := A + E(Ω/x)^{1/2}. If η_0 = 0, then Ω = 0 a.e. and u = 0 works. Let η_0 > 0. Apply Proposition 4.3 with j_0 = 0 and f_j = ΩX_j, and let u := ΣF_j. For a.e. x ∈ B_j, u ≥ F_j ≥ ΩX_j = Ω; the blocks cover {|x| ≥ 1} up to a null set, and Ω = 0 a.e. on [−1,1]; so u ≥ Ω a.e. By Lemma 4.2, u ∈ L¹(P)∩L²_loc, (hu)′ ≥ −(7C_4 + 82C_5)η_0 and ∫u dP ≤ 6C_5η_0. So S5 holds with C := 7C_4 + 82C_5. (Even ∫u dP ≤ η.) No functional analysis was used. ∎
 
 ## 6. Proof of S2
 
@@ -160,7 +160,7 @@ Put Y_N := {|x| ≥ 2^{N−2}}. As the integrals converge, ∫_{Y_N}Ωx^{−2} �
 For the cells Q of a block B the sets Q′×Q″ and Q″×Q′ are pairwise disjoint, so 2ΣΔ_Q² ≤ E_B(Ω) < ∞ by Lemma 4.1. So for each j ≥ N there is n_j such that the sum of Δ_Q² over all cells Q of generation ≥ n_j of B_j^+ and of B_j^− is at most κ_j², and δ_j := 2^{j−n_j} ≤ min(κ_j, 2^{j−4}). Let 𝓛 consist of all cells of generation n_j of B_j^±, j ≥ N. They have length δ_j ≤ κ_j, and e_I ≤ κ_j.
 
 **The majorant.** Apply Proposition 4.3 with j_0 = N, η_0 = η, f_j := 2c_β^{−1}(ΩX_j)*β_{ρ_j}, ρ_j := 2δ_j ≤ 2^{j−3}. Let G_j := F_j*β_{δ_j/4} and Ω_1 := Σ_{j≥N,±}G_j. The G_j are in C_c^∞, G_j ≥ 0, G_j = 0 off S_j, ∫G_j = ∫F_j, and (hG_j)′ ≥ −η_1 by Lemma 1.4(iii). So Lemma 4.2 applies to the G_j: Ω_1 ∈ L¹(P) and (hΩ_1)′ ≥ −(7C_4+82C_5)η.
-*Regularity.* The sum is locally finite, so Ω_1 is continuous (even C^∞). On |x| ≤ T, the terms with 2^j > 16T satisfy |(hG_j)′(x)| = π^{−1}∫G_j(t)(x−t)^{−2}dt ≤ Cτ_j, and Στ_j < ∞; the other terms are finitely many, each with bounded (hG_j)′ = H(G_j′). As the partial sums of ΣG_j converge in L¹(P) and L²_loc, hΩ_1 = ΣhG_j by (1.1), up to a locally uniformly convergent series of derivatives. So hΩ_1 is C¹, hence locally Lipschitz.
+*Regularity.* The sum is locally finite, so Ω_1 is continuous (even C^∞). On |x| ≤ T, the terms with 2^j > 16T satisfy |(hG_j)′(x)| = π^{−1}∫G_j(t)(x−t)^{−2}dt ≤ Cτ_j, and Στ_j < ∞; the other terms are finitely many, each with bounded (hG_j)′ = H(G_j′). So the series Σ(hG_j)′ converges locally uniformly. The partial sums of ΣG_j converge in L¹(P) and in L²_loc, so by (1.1) the partial sums of ΣhG_j converge to hΩ_1 in L²_loc. Hence hΩ_1 coincides a.e. with a C¹ function, which is locally Lipschitz.
 *Majorization.* Let I ∈ 𝓛, I ⊂ B_j, and let y have distance ≤ δ_j/4 from I. For t ∈ I, |y−t| ≤ 5δ_j/4 ≤ (3/4)ρ_j, so β_{ρ_j}(y−t) ≥ c_β/(2δ_j). As X_j = 1 on I, f_j(y) ≥ 2c_β^{−1}·c_β(2δ_j)^{−1}∫_IΩ = ⟨Ω⟩_I. So F_j ≥ ⟨Ω⟩_I a.e. on the δ_j/4-neighbourhood of I, and Ω_1 ≥ G_j ≥ ⟨Ω⟩_I on I. This proves S2 with C = 7C_4 + 82C_5. ∎
 
 ## 7. Proof of S3
@@ -206,3 +206,18 @@ Then f/C″ has all the required properties. ∎
 * The one-sidedness is essential in S2 and S5: Ω may be unbounded near a point (for example Ω(x) = (log log(1/|x−2|))_+ cut off near 2, which has finite energy), and then no majorant with (hu)′ bounded from both sides exists, because such a u is locally bounded.
 * In S1(b) the restriction pθ < 1 comes from Lemma 1.3(a): |f| = e^{−w} with w = u + hs up to a weight, and e^{−hs} is in general locally integrable only to powers < 1. For the remaining power p − r of |f| one uses that f is bounded.
 * S3 needs both L(Ω) < ∞ and E(Ω/x) < ∞ only near infinity: S2 uses tails of the two integrals. On bounded sets the finiteness of E is used only for the exponential integrability of Ω.
+
+## 10. Numerical sanity check (not part of the proof)
+
+A private script (kept outside the repository) ran the iteration of Lemma 3.1 on a circle of length 48 with 4096 points, for three obstacles f (a hat; one and two spikes of the form c·log log(1/|x−a|)) and η ∈ {1, 0.3}. In all six cases the minimum of the slightly mollified (hF)′ was −η to within 1 %, ∫F was below the bound (3.2), and F vanished outside a small neighbourhood of supp f, much smaller than Lemma 3.3 allows. For u = F, η = 1, σ = 1 the function of S1 was formed from its zeros (the points where A = πk); log|f| agreed with −(u + hs) + const, and log|f| + P_ε*u exceeded this constant by at most 1.4 for ε ∈ {1, 0.1, 0.01}, although u reaches values above 10 at the spikes.
+
+## 11. Literature (searched only after §1–§9 were on file; no copy of this repository was met)
+
+* **Source of the question.** J. Mashreghi, F. L. Nazarov, V. P. Havin, *Beurling–Malliavin multiplier theorem: the seventh proof*, St. Petersburg Math. J. 17 (2006) 699–744. They prove S4 by real-variable means: for Lipschitz Ω there is a majorant Ω_1 with Ω_1 and hΩ_1 Lipschitz with small constants. In Subsection 3.4 they quote the general theorem of Beurling and Malliavin (1962), which is S3, and write that they "have not managed to prove it by using our elementary approach".
+* **S3** is classical with other tools: energy and duality (Beurling–Malliavin), and the least superharmonic majorant (P. Koosis, Ann. Inst. Fourier 33 (1983), no. 1, 67–107). I found no real-variable proof in print.
+* **S1.** The mechanism, solving hw = −πσx + πn + const with an integer-valued n, is known: the work of Havin and Mashreghi (2003) cited in the paper above, that paper itself, and A. D. Baranov, V. P. Havin, Funct. Anal. Appl. 40 (2006) 249–263, where "mainly increasing" arguments are treated by complex methods. In that form some control of the oscillation from above is assumed. I did not find S1 in the present form (only a lower bound for (hu)′, conclusions (a) and (b), real-variable proof).
+* **S2, S5.** The one-sided majorant is the real-line counterpart of Koosis's least superharmonic majorant. The iteration of Lemma 3.1 is in the spirit of Perron's method and of obstacle problems for the operator F ↦ (hF)′; what is specific here is that it is carried out on ℝ with averages only, and the localization to blocks. I. Vasilyev, Anal. PDE 17 (2024) 3355–3369, extends the Lipschitz majorant to other classes of Ω, not to finite energy.
+
+**Literature verdict.** S3 and S4 are classical theorems; S4 has a known real-variable proof; a real-variable proof of S3 (through S1 and S2) appears to be new and answers the wish expressed in the 2006 paper. This rests on a limited search.
+
+Completed on Tuesday 22 December 2026, 00:14 PT.

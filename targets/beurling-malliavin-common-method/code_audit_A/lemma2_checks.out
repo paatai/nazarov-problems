@@ -1,0 +1,2 @@
+(l1) max l/max{1,2 theta|x|} = 1.000 (claim <=1);  Lipschitz constant / (4 eps_1) = 0.971 (claim <=1)
+(l2) integral/delta = 0.052 (claim <=1);  (l3) integral/(4 delta+320 K^-2/5) = 0.0060 (claim <=1);  (l4) min l_*/|c| = 1.677 (claim >=1.6)

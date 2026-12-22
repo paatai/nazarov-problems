@@ -11,7 +11,7 @@ def bodies():
     yield 'unit ball', lambda y: np.sqrt(y[0]**2+y[1]**2+y[2]**2)
     yield 'ellipsoid', lambda y: np.sqrt(quad(y,Q))
     yield 'quartic body', lambda y: (y[0]**4+1.6*y[1]**4+.7*y[2]**4+.9*y[0]**2*y[1]**2+.4*y[1]**2*y[2]**2+.6*y[0]**2*y[2]**2)**.25
-    yield 'sum of two ellipsoidal norms', lambda y: np.sqrt(y[0]**2+.08*y[1]**2+.08*y[2]**2)+np.sqrt(.1*y[0]**2+y[1]**2+.05*y[2]**2)+np.sqrt(.06*y[0]**2+.1*y[1]**2+1.5*y[2]**2+.2*y[1]*y[2])
+    yield 'sum of three ellipsoidal norms', lambda y: np.sqrt(y[0]**2+.08*y[1]**2+.08*y[2]**2)+np.sqrt(.1*y[0]**2+y[1]**2+.05*y[2]**2)+np.sqrt(.06*y[0]**2+.1*y[1]**2+1.5*y[2]**2+.2*y[1]*y[2])
     yield 'l_4 ball', lambda y: (y[0]**4+y[1]**4+y[2]**4)**.25
 def cross(a,b): return np.array([a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]])
 NT=128; th=2*PI*np.arange(NT)/NT; c,s_=np.cos(th),np.sin(th)

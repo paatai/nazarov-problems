@@ -138,7 +138,7 @@ for $\psi(u)=\varphi(|u|)Y(u/|u|)$, $\varphi\in C_c^\infty(0,\infty)$, $Y$ a sph
 \noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md}.
 
 \subsection*{An earlier result for every $s\in(0,d)$: Cantor-type sets with large branching}
-For good pairs the following theorem is contained in the one above. It holds for all $0<s<d$, integer or not, so it also covers pairs that remain open. Let $0<c_1\le1$, $n_0\ge2$. A compact set $E\subset\R^d$ with $\operatorname{diam}E>0$ has an \emph{$(n_0,c_1)$-branching structure} if it is built from compact \emph{cells}: $E$ is a cell, and every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells $P_1,\dots,P_n$ (its \emph{children}), $n=n(P)\ge n_0$, with
+For good pairs and $s\notin\Z$ the following theorem is contained in the one above. It holds for all $0<s<d$, integer or not, so it also covers pairs that remain open. Let $0<c_1\le1$, $n_0\ge2$. A compact set $E\subset\R^d$ with $\operatorname{diam}E>0$ has an \emph{$(n_0,c_1)$-branching structure} if it is built from compact \emph{cells}: $E$ is a cell, and every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells $P_1,\dots,P_n$ (its \emph{children}), $n=n(P)\ge n_0$, with
 \[
 \operatorname{dist}(P_i,P_j)\ge c_1n^{-1/d}\operatorname{diam}P\quad(i\ne j),\qquad
 \operatorname{diam}P_i\le\tfrac{c_1}2\,n^{-1/d}\operatorname{diam}P .
@@ -148,7 +148,7 @@ The positions of the children are otherwise arbitrary, and $n(P)$ may change fro
 \textbf{Theorem.} Let $0<s<d$, $A\ge1$ and $0<c_1\le1$. There are $n_0$ and $C$, depending only on $d,s,A,c_1$, such that $\mathcal W(\mu,Q)\le C\|R^s_\mu\|^2\mu(Q)$ for every cube $Q$, whenever $\mu$ is a finite non-atomic $A$-balanced measure on a set $E$ with an $(n_0,c_1)$-branching structure and $R^s_\mu$ is bounded on $L^2(\mu)$.
 \end{quote}
 \noindent\emph{Idea.} Inside a cell such a measure looks $d$-dimensional down to the scale of the gaps. If every cell has many children, then the contributions of different cells to $R^s\mu$ are almost orthogonal in $L^2(\mu)$. By antisymmetry and a separating hyperplane the contribution of one cell $P$ has norm at least $c\,\mu(P)^{3/2}(\operatorname{diam}P)^{-s}$. The sum of the squares controls the Wolff energy. For integer $s$ the bound fails for general measures, for example on an $s$-plane, but balanced measures are far from planes.
-\emph{Credit.} The scheme is that of Mateu--Tolsa \cite{MT04}, Tolsa \cite{Tol11} and Eiderman--Volberg \cite{EV11} for natural measures on symmetric Cantor sets; see also Garnett--Prat--Tolsa \cite{GPT06} ($s=d-1$) and \cite{RT16} ($d-1<s<d$). New are the arbitrary positions of the children and the unequal masses. Audit records: \texttt{targets/riesz-wolff-separated/AUDIT.md}.
+\emph{Credit.} The scheme is that of Mateu--Tolsa \cite{MT04}, Tolsa \cite{Tol11} and Eiderman--Volberg \cite{EV11} for natural measures on symmetric Cantor sets; see also Garnett--Prat--Tolsa \cite{GaPrTo06} ($s=d-1$) and \cite{RT16} ($d-1<s<d$). New, for $1<s<d-1$ and as far as we can tell, are the arbitrary positions of the children and the unequal masses. Audit records: \texttt{targets/riesz-wolff-separated/AUDIT.md}.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
@@ -170,7 +170,7 @@ The positions of the children are otherwise arbitrary, and $n(P)$ may change fro
 \bibitem{EV11} V.~Eiderman, A.~Volberg, \emph{$L^2$-norm and estimates from below for Riesz transforms on Cantor sets}, Indiana Univ.\ Math.\ J.\ \textbf{60} (2011), no.~4, 1077--1112.
 \bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804.
 \bibitem{MT04} J.~Mateu, X.~Tolsa, \emph{Riesz transforms and harmonic $\mathrm{Lip}_1$-capacity in Cantor sets}, Proc.\ London Math.\ Soc.\ (3) \textbf{89} (2004), no.~3, 676--696. DOI~10.1112/S0024611504014790.
-\bibitem{GPT06} J.~Garnett, L.~Prat, X.~Tolsa, \emph{Lipschitz harmonic capacity and bilipschitz images of Cantor sets}, Math.\ Res.\ Lett.\ \textbf{13} (2006), no.~6, 865--884. DOI~10.4310/MRL.2006.v13.n6.a3.
+\bibitem{GaPrTo06} J.~Garnett, L.~Prat, X.~Tolsa, \emph{Lipschitz harmonic capacity and bilipschitz images of Cantor sets}, Math.\ Res.\ Lett.\ \textbf{13} (2006), no.~6, 865--884. DOI~10.4310/MRL.2006.v13.n6.a3.
 \bibitem{Far99} H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ.\ Mat.\ \textbf{43} (1999), no.~1, 251--260. DOI~10.5565/publmat\_43199\_11.
 \bibitem{Wei99} G.~S.~Weiss, \emph{Partial regularity for a minimum problem with free boundary}, J.\ Geom.\ Anal.\ \textbf{9} (1999), no.~2, 317--326. DOI~10.1007/BF02921941.
 \bibitem{BC07} P.~Balodis, A.~C\'ordoba, \emph{An inequality for Riesz transforms implying blow-up for some nonlinear and nonlocal transport equations}, Adv.\ Math.\ \textbf{214} (2007), no.~1, 1--39. DOI~10.1016/j.aim.2006.07.021.

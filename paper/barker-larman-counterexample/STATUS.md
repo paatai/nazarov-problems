@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/barker-larman-counterexample
 
-**Status: draft 1, before the paper audits; the results are under check** (21 December 2026, 23:26 PT).
+**Status: draft 1b, before the paper audits; the results are under check** (22 December 2026, 00:13 PT; draft 1: 21 December 2026, 23:26 PT).
 
 - Title: "Planar convex bodies are not determined by the lengths of their chords tangent to a disc". 20 pages, `amsart`.
 - Target: `targets/barker-larman-planar-2` (problem N116; Problem 5 in Section 7 of Alfonseca–Nazarov–Ryabogin–Yaskin, *Analysis and geometry near the unit ball*, 2023; the question is due to Barker and Larman, 2001).
@@ -10,13 +10,24 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
-| `main.tex` (912 lines) | b867804e741a0917d3acab4f5276bcb9 |
-| `main.pdf` (20 pages) | 91f07e2cadec2770d58e143e7355748f |
+| `main.tex` (914 lines), draft 1b | f644281a37d61300ba9492a4c1dc4cc7 |
+| `main.pdf` (20 pages), draft 1b | ae40f3bbbbf12b307c51b606d4247df6 |
+| `main.tex`, draft 1 | b867804e741a0917d3acab4f5276bcb9 |
 | source: `targets/barker-larman-planar-2/constructor_A.md` | b2d8467c4b6ea5c035b554d7821a1a6d |
 | source: `targets/barker-larman-planar-2/constructor_A2.md` | 6ad562e085db7346d10df98df710efd4 |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
 - No computation is used in the proofs, so there is no folder `code/`.
+
+## State of the checks of the source report
+
+| Check | State when this file was written | Used in the paper |
+|---|---|---|
+| `audit_hostile_B.md` (interim save 2, 00:15 PT; all sections present) | every claim VALID; "No mathematical fix is required"; editorial E1, E2 | E1 (two derivatives, not four): the introduction says "two derivatives". E2 (pairs near the unit disc are open according to the report): treated in Remark 11.1, see below. Optional suggestions: stable-manifold argument for the smoothness of R (Section 10.3), c_E is a normalization (Section 7, Step 1), why the two loops are independent (Section 10.2) |
+| `audit_hostile_A.md` | in progress | – |
+| `blind_reconstruction_A.md` | not present yet | – |
+
+**Changes from draft 1 to draft 1b** (three places, no statement changed): the half-sentence on c_E in Section 7, Step 1; four sentences after (10.3); the paragraph "Here is a second argument …" at the end of Section 10.3.
 
 ## Results
 

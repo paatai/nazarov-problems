@@ -139,6 +139,7 @@
   - Text of 2609.36035 grepped.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=almost-every-parameter methods cannot certify λ = 1, and the 2026 method needs nonlinearity;
   suggested angle=study the explicit pair a = 1/4, b = 1/3 at λ = 1: decide whether λ = 1 lies in the NPS singular G_δ via Fourier/L² estimates along frequencies 3^k and 4^k.
+- 2026-12-22 (00:10 PT): **partial result of this project** (sheet N189; hostile audit and blind reconstruction VALID, `targets/cantor-convolution-explicit-pair/AUDIT.md`): an algorithm computes a number a* ∈ (0.4608, 0.4832) outside Shmerkin's exceptional set E, so μ_{a*} ∗ (μ_b ∘ S_λ^{−1}) has an L² density for every λ ≠ 0, for example with b = 1/3 or 1/4. The source asks about all pairs, not for an explicit pair, so this is partial. Literature status unchanged: PARTIALLY SOLVED. Open: all pairs in E × E (all Pisot pairs, e.g. (1/4, 1/3)) and any pair in closed form. Added to the literature: P. Shmerkin, Ann. of Math. 189 (2019), Section 9: "we do not know how to find even one explicit parameter that is not exceptional".
 
 ### P058-Q3: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
 - Statement: (a) For 0 < a, b < 1/2 with d_a + d_b > 1 and log b/log a ∉ ℚ, is Leb(C_a + C_b) > 0? (b) If moreover 1/a and 1/b are Pisot (e.g. a = 1/4, b = 1/3), is there λ ≠ 0 with Leb(C_a + λC_b) = 0?

@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+# N099, addendum to `constructor_A.md` (the main file is frozen)
+
+Remarks from an internal reading of the frozen file (no error in the proofs of Theorems 1, 2 and Corollary 3 was found). They change nothing in the argument.
+
+1. **Lemma 3, order of the constants (Steps 5, 6).** Put $c_0=\frac12\min_{\gamma\in\Gamma}\|u_X^\gamma\|_{L^2(K_\gamma\cap B_{1/4})}=\frac12\min_\Gamma4^{-\nu_X-3/2}(2\nu_X+3)^{-1/2}>0$; it depends only on $\Gamma,X$. The lower bound for $\|H\|_{L^2(B_\varrho)}$, $\frac14\le\varrho\le1$, in Step 6 is used with $c=c_0$ and needs $\vartheta\le c_0$. The choices are, in this order: the constants $C$, $q_0$, $c_0$ (depending on $\Gamma,\mathcal L,X$ only); then $p_*\le\frac{q_0}2$ with $Cp_*\le\frac\varepsilon4$; then $\vartheta\le\min(\frac1{100},c_0)$ with $C\vartheta\le\frac{q_0}2$, $C^2\vartheta\le\frac\varepsilon4$ and $C(\vartheta+p_*\vartheta^{1/2}+\varpi(\vartheta))\le\frac34p_*$.
+2. **Lemma 3, Step 3.** $\varpi(\vartheta)\to0$: the maps $g\mapsto g\circ\mathsf S_\kappa$ are isometries of $L^2(\mathbb R^3)$ ($\det D\mathsf S_\kappa=1$) and converge strongly to the identity as $\kappa\to0$, hence uniformly on the compact set $\{m_Y^\gamma\}$. For $|\kappa|\le\frac12$, $\mathsf S_\kappa^{-1}(B_{1/4})\subset B_{1/2}$; this is used in the change of variables for $E_Y$.
+3. **Notation.** In Step 4 the letter $\omega$ stands both for the corrector in $W=\chi_\rho u_Y^{\gamma,*}+\omega$ and for points of the sphere; the cut-off called $k$ is $1$ near $0$ in the definition of "$W$ vanishes on the boundary" and $0$ near $0$ in Green's identity (there it should be read as $1-k$). No confusion arises in the formulas.
+4. **§6.** In the last line read $|\tilde h(y)|\le\sup\{|h(z)|:z\in\Omega_f,|z|\le|y|\}$.
+5. **§7, item 4 (not part of the proof).** The inequality is misprinted. Correct: $N_h(0,2^{-l})\le N_h(0,2^{-4})\prod_{i=5}^{l}(1+C\tau_i)$, $\tau_i$ the flatness of the boundary at scale $2^{-i}$ (sheet, item (3c)).
+6. **§11.** "prescribed values" means values that are small relative to the dominating mode, $|\tau|\le\vartheta$, as in Lemma 3.
+7. **Bounded domains with globally $C^1$ boundary.** Since $f=0$ for $|y'|\ge\frac14$, the edge $\{|y|=1\}\cap\{y_3=0\}$ of $\Omega_f$ can be rounded off: there is a bounded domain $\Omega'\subset\Omega_f$ with $\Omega'\cap B_{1/2}=\Omega_f\cap B_{1/2}$ whose boundary is $C^1$, and $C^\infty$ off $0$. The restriction of $h$ to $\Omega'$ is an example for this domain.
+8. **More bad points for $d\ge4$.** The function $\tilde h$ of §6 does not depend on $x\in\mathbb R^{d-3}$, so $N_{\tilde h}(p,r)\to\infty$ at every point $p=(0,0,x_0,0)$, $|x_0|<1$: the set of bad boundary points can have dimension $d-3$.
+9. **The number of nodal domains.** By the maximum principle every nodal domain of $h$ reaches the unit sphere, so $h$ has at most as many nodal domains as the datum $u_{X_1}^{\pi/2}$ has on the half-sphere (at most $j_1+1$), although $h$ vanishes to infinite order at $0$.

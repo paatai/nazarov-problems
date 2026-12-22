@@ -21,6 +21,10 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
 
 \title{N062. Marshall--Smith angular-mass inequality without univalence}
 \author{Curated by Paata Ivanisvili}
@@ -36,9 +40,9 @@ Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/041034
 Location: Section~1 ``Main results'', last paragraph before ``Organization of the paper'' (p.~3 of the arXiv v1 PDF). The
 question originates in D.~E.~Marshall and W.~Smith~\cite{MS99}, Section~1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest, incremental) --- an explicit
-positive answer for every sector of half-angle above $83.70^\circ$ (previously $85.91^\circ$); the question itself remains open --- see the
-section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes, for every sector. For every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
+$\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_\D|f|\,dA$ for every holomorphic $f$ in the unit disc $\D$ with $f(0)=0$; here $\Sigma_\eps=\{|\arg w|<\eps\}$, and univalence is not needed. With $|f|^p(1-|z|^2)^\beta$ in place of $|f|$, where $p>0$ and $\beta>-1$,
+the inequality holds if and only if $p(2-2\eps/\pi)<2+\beta$. Consequence: the conjecture of Ortel and Smith (1988) on the arguments of extremal dilatations is true --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -59,83 +63,166 @@ origin, $S=\{w\colon\theta_1<\arg w<\theta_1+\alpha\}$.
 
 \subsection*{Precise restatement}
 Let $L^1_a$ be the Bergman space of analytic functions $f$ in $\mathbb{D}$ with $\|f\|_1=\int_{\mathbb{D}}|f|\,dA<\infty$
-($dA$ = area measure), and for $\varepsilon\in(0,\pi)$ let $\Sigma_\varepsilon=\{w\colon|\arg w|<\varepsilon\}$ (opening
-$2\varepsilon$). Since $L^1_a$ is invariant under $f\mapsto e^{-i\theta}f$, it suffices to consider the sectors
-$\Sigma_\varepsilon$.
+($dA$ = area measure), and for $\eps\in(0,\pi)$ let $\Sigma_\eps=\{w\colon|\arg w|<\eps\}$ (opening
+$2\eps$). Since $L^1_a$ is invariant under $f\mapsto e^{-i\theta}f$, it suffices to consider the sectors
+$\Sigma_\eps$.
 
 \begin{question*}
-Is it true that for every $\varepsilon\in(0,\pi)$ there is $\delta(\varepsilon)>0$ such that
+Is it true that for every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that
 \[
-\int_{f^{-1}(\Sigma_\varepsilon)}|f|\,dA\;\ge\;\delta(\varepsilon)\,\|f\|_1\qquad\text{for every }f\in L^1_a\text{ with }f(0)=0\,?
+\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\;\ge\;\delta(\eps)\,\|f\|_1\qquad\text{for every }f\in L^1_a\text{ with }f(0)=0\,?
 \]
 \end{question*}
 \noindent For univalent $f$ the answer is yes \cite[Theorem~1.1]{MS99}; the question is whether univalence can be dropped.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Univalent case} (Marshall--Smith \cite[Theorem~1.1]{MS99}): for every $\varepsilon>0$ there is $\delta>0$ such
-  that $\int_{f^{-1}(\Sigma_\varepsilon)}|f|\,dA>\delta\|f\|_1$ for every univalent $f\in L^1_a$ with $f(0)=0$.
-\item \emph{Wide sectors, all $f$} \cite[(1.2)]{MS99}: there are positive constants $C$ and $\eta$ such that
-  $C\int_{f^{-1}(\Sigma_{\pi/2-\eta})}|f|\,dA\ge\|f\|_1$ for all $f\in L^1_a$ with $f(0)=0$. Thus the answer is positive for
-  sectors of opening $\ge\pi-2\eta$ (in particular for half-planes). Marshall and Smith deduce this from the theorem of Ortel
-  and Smith below by the duality argument described next; they state only the existence of $\eta$. (Reading of the project's
-  openness check, not stated in~\cite{MS99}: with Huang's version of the Ortel--Smith theorem the argument seems to give every
-  opening $\alpha>\pi-2\arcsin\frac1{2C_0-1}$, with $C_0$ as below.)
-\item \emph{Equivalence with a conjecture on extremal dilatations} \cite[Section~1]{MS99}. By the Hamilton--Reich--Strebel
-  characterization, a dilatation $\kappa$ ($\|\kappa\|_\infty<1$) is extremal iff either $\kappa=kf/|f|$ with $f\in L^1_a$,
+\item \emph{Univalent case} (Marshall--Smith \cite[Theorem~1.1]{MS99}): for every $\eps>0$ there is $\delta>0$ such
+  that $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA>\delta\|f\|_1$ for every univalent $f\in L^1_a$ with $f(0)=0$.
+\item \emph{Weights and powers, univalent case.} Consider the same inequality with $|f|^p(1-|z|^2)^\beta$ in place of $|f|$, where $p>0$ and $\beta>-1$. For univalent $f$ with $f(0)=0$ it holds for every $\eps>0$ if $p=1$, $\beta\ge0$
+  (Ramos Fern\'andez and P\'erez-Gonz\'alez \cite[Theorem~1.2]{RP04}), if $p\ge1$, $\beta>2p-1$ (\cite[Teorema~1.1]{PR04}; see also \cite{PR06}), and if $0<p\le1$, $\beta\ge0$ (\cite[Theorem~1.2]{PR09} with $\varphi(t)=t^p$; the normalization $|f'(0)|=1$ made there is no restriction in this case).
+\item \emph{Failure for small sectors, already for univalent functions:} $p>1$, $\beta=0$ (\cite[Example~4.3]{MS99}); $p=1$, $-1<\beta<0$ (\cite[Section~4]{RP04}); and $p\ge1$, $\beta>-1$, $0<\eps\le\pi\bigl(1-\frac{2+\beta}{2p}\bigr)$ (\cite[p.~18, formula~(2)]{PR04}, stated without details). The examples are the Riemann maps
+  of $\D$ onto the complements of the sectors $1+\Sigma_{\eps_n}$, where $\eps_n$ decreases to $\pi\bigl(1-\frac{2+\beta}{2p}\bigr)$.
+\item \emph{Functions that are not univalent.} There are positive constants $C$ and $\eta$ such that
+  $C\int_{f^{-1}(\Sigma_{\pi/2-\eta})}|f|\,dA\ge\|f\|_1$ for all $f\in L^1_a$ with $f(0)=0$ \cite[(1.2)]{MS99}. Marshall and Smith deduce this from the theorem of Ortel
+  and Smith below. More generally, for $p=1$ and every $\beta>-1$ there is an angle $\eps_0<\pi/2$, which depends on $\beta$, such that the weighted inequality holds for $\eps=\eps_0$ and all $f$ with $f(0)=0$ (\cite{PR06}, as quoted in \cite[Theorem~5]{CR07}).
+  For every $\eps$ the inequality was known for the functions with $|f'(0)|\ge c\|f\|_1$, with $\delta$ depending also on $c>0$ \cite[Observaci\'on~3.2]{PR04}.
+\item \emph{Equivalence with a conjecture on extremal dilatations} \cite[Section~1]{MS99}. A dilatation is a measurable function $\kappa$ on $\D$ with $\|\kappa\|_\infty<1$; it is extremal if the quasiconformal self-map of $\D$ with dilatation $\kappa$ has the least maximal dilatation among all quasiconformal maps with the same boundary values. By the theorem of Hamilton, Krushkal,
+  Reich and Strebel, $\kappa$ is extremal if and only if either $\kappa=k\overline f/|f|$ almost everywhere, with $f\in L^1_a$ and
   $k\in[0,1)$, or there are $f_n\in L^1_a$, $f_n\to0$ locally uniformly, $\|f_n\|_1=1$, with
-  $\int_{\mathbb{D}}f_n\kappa\,dA\to\|\kappa\|_\infty$. Ortel and Smith~\cite{OS88} proved: if
-  $\pi/2<\theta<\pi/2+\arctan\frac1{2C_0}$ and $\kappa(z)\in\Sigma_\theta\cup\{0\}$ a.e., then $\kappa$ is extremal iff it is
-  of the form $kf/|f|$; here $C_0$ is the best constant in $\int_{\mathbb{D}}|f|\,dA\le C\int_{\mathbb{D}}|\operatorname{Re}f|\,dA$
-  for $f\in L^1_a$ with $\operatorname{Im}f(0)=0$. X.~Huang~\cite{Hu93} replaced $\pi/2+\arctan\frac1{2C_0}$ by the larger
-  number $\pi/2+\arcsin\frac1{2C_0-1}$. Ortel and Smith conjectured that it can be replaced by $\pi$, i.e.\ that \emph{the
-  arguments of an extremal dilatation not of the form $kf/|f|$ are dense in the unit circle}. Marshall and Smith show that
+  $\int_\D f_n\kappa\,dA\to\|\kappa\|_\infty$ (\cite[Theorem~1.2]{MS99}; the bar over $f$ stands in the printed paper and is lost only if the text is copied from the PDF file). Ortel and Smith \cite[Theorem~1]{OS88} proved: if
+  $\pi/2<\theta<\pi/2+\arctan\frac1{2C_0}$ and $\kappa(z)\in\Sigma_\theta\cup\{0\}$ a.e., then $\kappa$ is extremal if and only if it is
+  of the form $k\overline f/|f|$; here $C_0$ is the best constant in $\int_\D|f|\,dA\le C\int_\D|\re f|\,dA$
+  for $f\in L^1_a$ with $\im f(0)=0$. Huang~\cite{Hu93} replaced $\arctan\frac1{2C_0}$ by the larger
+  number $\arcsin\frac1{2C_0-1}$; in his theorem $\kappa$ may also have values of modulus at most $k'<\|\kappa\|_\infty$ outside $\Sigma_\theta$ (see \cite[Theorem~3]{Hu94}). Ortel and Smith found it ``easy to conjecture that the number $\pi/2+\arctan(1/2C(\mathbf B))$ may be replaced by $\pi$ in Theorem~1, but a proof of this is not known to us''
+  \cite[p.~499]{OS88}. In the words of Marshall and Smith \cite[p.~95]{MS99}: the arguments of an extremal dilatation that is not of the form $k\overline f/|f|$ are dense in the unit circle. They show that
   this conjecture is \emph{equivalent} to the positive answer to the Question above.
-\item \emph{Powers $p>1$:} the analogue of the univalent theorem with $|f|^p$ and $\|f\|_p^p$, $p>1$, fails
-  \cite[Example~4.3]{MS99}.
-\item \emph{Unweighted analogue} \cite[Theorem~1.5]{NS04}: for every non-zero analytic $f$ in $\mathbb{D}$ with $f(0)=0$ and every
-  sector $S$ of opening $\alpha$, the relative area of $f^{-1}S$ in $\mathbb{D}$ is at least $c\alpha/\log\beta^*(\mathbb{D},f)$,
-  where $\beta(\mathbb{D},f)=\log\bigl(\sup_{\mathbb{D}}|f|/\max_{\frac12\mathbb{D}}|f|\bigr)$ is the doubling exponent,
-  $\beta^*=\max(\beta,2)$ and $c>0$ is numerical. The half-plane case $S=\{\operatorname{Re}w>0\}$ is
+\item \emph{Unweighted analogue} \cite[Theorem~1.5]{NS04}: for every non-zero analytic $f$ in $\D$ with $f(0)=0$ and every
+  sector $S$ of opening $\alpha$, the relative area of $f^{-1}S$ in $\D$ is at least $c\alpha/\log\beta^*(\D,f)$,
+  where $\beta(\D,f)=\log\bigl(\sup_\D|f|/\max_{\frac12\D}|f|\bigr)$ is the doubling exponent,
+  $\beta^*=\max(\beta,2)$ and $c>0$ is numerical. The half-plane case $S=\{\re w>0\}$ is
   \cite[Theorem~2.2]{NPS05}. This bound depends on the doubling exponent; no $|f|$-weighted bound for non-univalent $f$ is
   proved in~\cite{NS04}.
-\item \emph{Openness.} The later works citing~\cite{MS99} (12 in OpenAlex as of 2026-12-06) treat univalent functions or
-  weighted/Orlicz variants under the univalence assumption; the works citing~\cite{OS88} (9) do not settle the density
-  conjecture. The zbMATH review of~\cite{MS99} (Zbl 0936.30014) ends with ``The open problem remains\ldots''. arXiv, zbMATH,
-  OpenAlex and web searches (2026-12-06) found no result for non-univalent $f$.
-\item \emph{Most recent confirmation of openness:} Marshall--Smith (1999), where (1.1) is the inequality of the Question:
-  ``it is an open problem to prove (1.1) without the restriction that $f$ be univalent. This is equivalent to a conjecture
-  regarding quasiconformal mappings made by M.~Ortel and the second author''; Nazarov--Sodin (2004), quoted above. No later
-  paper claims progress.
+\item \emph{Open questions in the literature.} The Question is stated as open in \cite{MS99}, \cite{NS04}, \cite{PR09} (``It is another open question to see whether or not the univalence hypothesis in Theorem~A can be dropped'', p.~234), \cite{CR07} and \cite{CR11}. P\'erez-Gonz\'alez and Ramos Fern\'andez ask also, for given $\eps$, for which $p\ge1$ and $\beta>-1$
+  the weighted inequality holds for all $f$ with $f(0)=0$ \cite[p.~18]{PR04}, and what happens for univalent $f$ if $2p-2\le\beta\le2p-1$ \cite[p.~234]{PR09}. The section \emph{Our progress} answers all these questions. In the literature we found no answer
+  (works that cite \cite{MS99} and \cite{OS88}, arXiv, zbMATH and web searches, 6 and 21 December 2026).
 \end{itemize}
 
 \section{Our progress}
-Notation: $\Sigma_\varepsilon=\{|\arg w|<\varepsilon\}$, $\mu_f(E)=\int_{f^{-1}(E)}|f|\,dA$, $\delta(\varepsilon)$ the best constant in the question, and
-$C_{00}$ ($C_0$) the best constant in $\|f\|_1\le C\|\operatorname{Re}f\|_1$ for $f\in L^1_a$ with $f(0)=0$ (with $\operatorname{Im}f(0)=0$).
-\begin{itemize}
-\item[(i)] \emph{Explicit constants.} $C_{00}\le\frac{2(\alpha+1)\Gamma(\alpha)}{\Gamma(1+\alpha/2)^2}$ for every $\alpha>0$ (weighted Bergman reproducing
-kernels), so $C_{00}<5.0543$; also $C_0<5.0543$ (previously $C_0<7$ was the available bound).
-\item[(ii)] \emph{Wide sectors.} Since $\int f\,dA=0$ and $\|\operatorname{Re}(e^{i\beta}f)\|_1\ge\|f\|_1/C_{00}$ for every $\beta$, the linear-moment
-argument of Ortel and Smith gives $\mu_f(\Sigma_\varepsilon)\ge\frac{1-(2C_{00}-1)\cos\varepsilon}{2C_{00}(1-\cos\varepsilon)}\|f\|_1$ for $\varepsilon\le\pi/2$.
-With (i), $\delta(\varepsilon)>0$ explicitly for every $\varepsilon>83.70^\circ$ (e.g.\ $\delta(\pi/2)\ge0.0989$); the 1988 bound $C<7$ gave $85.91^\circ$.
-Also $\mu_f(\Sigma_\varepsilon\cup-\Sigma_\varepsilon)\ge\frac{1/C_{00}-\cos\varepsilon}{1-\cos\varepsilon}\|f\|_1$ (nontrivial for $\varepsilon>78.59^\circ$).
-\item[(iii)] \emph{Limits and special classes.} Arguments using only $\int f\,dA=0$ and the directional inequalities cannot give anything for
-$\varepsilon\le30^\circ$. For polynomials of bounded degree, and for functions with bounded $L^1$ doubling, the answer is positive (by compactness).
-Numerically no counterexample was found (polynomial minima at $30^\circ$ and $45^\circ$ decrease slowly).
-\end{itemize}
-\noindent\emph{Still open:} the question for every $\varepsilon\le83.6968975\ldots^\circ$ (where the bound in (ii) is trivial), in particular for small sectors; a necessary step is the half-plane version of the inequality.
+\noindent\textbf{Theorem 1.} \emph{For every $\eps\in(0,\pi)$ there is $\delta(\eps)>0$ such that $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\delta(\eps)\int_\D|f|\,dA$ for every holomorphic function $f$ in $\D$ with $f(0)=0$. If the right-hand side is infinite, so is the left-hand side.}
 
-\noindent\emph{Credits.} The linear-moment argument in (ii) is Ortel and Smith's (1988); the constants in (i), the range $83.70^\circ$, the two-sector
-bound and the limitation in (iii) are new as far as we can tell (incremental).
+\smallskip\noindent Applied to $e^{-i\tau}f$ this gives the same inequality for every open sector with vertex $0$ and opening $2\eps$. So (1.6) persists for all analytic $f$ with $f(0)=0$, with $\kappa(\alpha)=\delta(\alpha/2)$. The condition $f(0)=0$ cannot be omitted ($f=-1$).
 
-Audit record: \texttt{targets/bergman-angular-mass/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors}
-(\texttt{paper/bergman-angular-mass/main.pdf}, 11~pp.; paper final, passed two independent paper audits).
+\smallskip\noindent\textbf{Theorem 2.} \emph{Let $p>0$, $\beta>-1$ and $0<\eps<\pi$. For a holomorphic function $f$ in $\D$ and $E\subset\D$ put $m(f;E)=\int_E|f|^p(1-|z|^2)^\beta\,dA$.}
+
+\noindent(a) \emph{If $p(2-2\eps/\pi)<2+\beta$, then there is $\delta=\delta(p,\beta,\eps)>0$ such that $m(f;f^{-1}(\Sigma_\eps))\ge\delta\,m(f;\D)$ for every holomorphic $f$ with $f(0)=0$ and $m(f;\D)<\infty$.}
+
+\noindent(b) \emph{If $p(2-2\eps/\pi)\ge2+\beta$, then there is no such $\delta$, even for univalent functions.}
+
+\smallskip\noindent So for given $p$ and $\beta$ the inequality holds for every $\eps\in(0,\pi)$ if and only if $\beta\ge2p-2$, and for $\beta<2p-2$ it holds exactly for $\eps>\pi\bigl(1-\frac{2+\beta}{2p}\bigr)$. For $p=1$, $\beta=0$ the condition in (a) is $2\eps/\pi>0$: this is Theorem~1.
+
+\smallskip\noindent\textbf{Corollary 3.} \emph{Let $\kappa$ be an extremal dilatation of $\D$ and $k=\|\kappa\|_\infty>0$. Then either $\kappa=k\overline\varphi/|\varphi|$ almost everywhere for some $\varphi\in L^1_a$, $\varphi\not\equiv0$, or the essential range of $\kappa$ contains the circle $\{|w|=k\}$. In the second case the arguments of $\kappa$ are dense in the unit circle.}
+
+\smallskip\noindent This proves the conjecture of Ortel and Smith, also in the stronger form in which Huang stated his theorem. (That the dilatations $k\overline\varphi/|\varphi|$, $0\le k<1$, are extremal is known \cite{RS74}.)
+
+\smallskip\noindent\textbf{Proof of Theorem 1.} Let $\alpha=2-2\eps/\pi\in(0,2)$ and $\D_\rho=\{|z|<\rho\}$. By $C$ we denote constants that depend on $\eps$ only.
+
+\emph{Step 1 (functions that omit the sector).} Let $0<r<\rho\le1$, and let $G\not\equiv0$ be a holomorphic function in $\D_\rho$ that has no values in $\Sigma_\eps$. Then
+\begin{equation}\label{eq:omit}
+\frac1{2\pi}\int_0^{2\pi}|G(re^{i\theta})|\,d\theta\le C\Bigl(1-\frac r\rho\Bigr)^{-1+\eps/\pi}|G(0)| .
+\end{equation}
+$G$ has no zeros: otherwise $G$ is not constant, and $G(\D_\rho)$ is a neighbourhood of $0$ and meets $\Sigma_\eps$. So $-G$ takes its values in $\{w\ne0:|\arg w|\le\pi-\eps\}$, and $\varphi=(-G)^{1/\alpha}$ (principal branch) is holomorphic with $|\arg\varphi|\le(\pi-\eps)/\alpha=\pi/2$. Hence $\re\varphi\ge0$
+and $|G|=|\varphi|^\alpha$. If $\varphi$ is not constant, it is subordinate to the map $z\mapsto\re\varphi(0)\,\frac{\rho+z}{\rho-z}+i\im\varphi(0)$ of $\D_\rho$ onto the right half-plane, whose modulus is at most $4|\varphi(0)|\,|1-z/\rho|^{-1}$. By Littlewood's subordination theorem the left side of \eqref{eq:omit} is at most
+$C|G(0)|\int_0^{2\pi}|1-\frac r\rho e^{i\theta}|^{-\alpha}d\theta$. With $x=1-\frac r\rho$ this integral is at most $Cx^{1-\alpha}$, $C\log\frac ex$ or $C$, for $\alpha>1$, $\alpha=1$ and $\alpha<1$, respectively. As $1-\alpha=-1+2\eps/\pi$, and $\eps=\pi/2$ if $\alpha=1$, each of these numbers is at most $Cx^{-1+\eps/\pi}$.
+
+\emph{Step 2 (a local inequality).} There is $C_1$, depending on $\eps$ only, with the following property. Let $\frac12\le r<1$, $\rho=\frac{1+r}2$ and $\gamma>0$. There is $\eta=\eta(r,\gamma,\eps)>0$ such that for every holomorphic $G$ in $\D_\rho$ with $\int_{\D_\rho}|G|\,dA<\infty$
+\begin{equation}\label{eq:local}
+\frac1{2\pi}\int_0^{2\pi}|G(re^{i\theta})|\,d\theta\le C_1(1-r)^{-1+\eps/\pi}|G(0)|+\gamma\int_{\D_\rho}|G|\,dA+\frac1\eta\int_{\D_\rho\cap G^{-1}(\Sigma_\eps)}|G|\,dA .
+\end{equation}
+Suppose not. Then for some $r$ and $\gamma$ there are functions $G_j$ with $\int_{\D_\rho}|G_j|\,dA=1$ for which \eqref{eq:local} with $\eta=\frac1j$ fails (multiplication by positive constants does not change $G^{-1}(\Sigma_\eps)$). The $G_j$ are locally bounded, so we may assume that $G_j\to G$ locally uniformly. The left sides of \eqref{eq:local} are bounded. Hence
+$\int_{G_j^{-1}(\Sigma_\eps)}|G_j|\,dA\to0$, and in the limit
+\begin{equation}\label{eq:limit}
+\frac1{2\pi}\int_0^{2\pi}|G(re^{i\theta})|\,d\theta\ge C_1(1-r)^{-1+\eps/\pi}|G(0)|+\gamma .
+\end{equation}
+So $G\not\equiv0$. If $G$ had a value in $\Sigma_\eps$, it would map a closed disc $\Delta$ of positive radius into $\Sigma_\eps$; then $G_j(\Delta)\subset\Sigma_\eps$ for large $j$, and $\int_\Delta|G_j|\,dA\to\int_\Delta|G|\,dA>0$, a contradiction. So \eqref{eq:omit} holds for $G$. Since $1-\frac r\rho=\frac{1-r}{1+r}\ge\frac{1-r}2$, it contradicts \eqref{eq:limit}, if
+$C_1$ is twice the constant in \eqref{eq:omit}.
+
+\emph{Step 3 (the mass near the circle).} Let $f\in L^1_a$; the value $f(0)$ is arbitrary in this step. Put $F(w)=f(e^{iw})$ for $\im w>0$, and for $0<s\le1$
+\[
+M(s)=\int_0^s\!\int_0^{2\pi}|F(u+iv)|\,du\,dv,\qquad M_\Sigma(s)=\int_0^s\!\int_0^{2\pi}|F(u+iv)|\,\mathbf 1_{\{F(u+iv)\in\Sigma_\eps\}}\,du\,dv .
+\]
+For $z=e^{i(u+iv)}$ we have $dA(z)=e^{-2v}du\,dv$. So $\int_{e^{-s}<|z|<1}|f|\,dA\le M(s)$, $M(1)\le e^2\|f\|_1$ and $M_\Sigma(1)\le e^2\int_{f^{-1}(\Sigma_\eps)}|f|\,dA$.
+
+Let $\lambda(z)=i\frac{1+z}{1-z}$ and $v(z)=\im\lambda(z)=\frac{1-|z|^2}{|1-z|^2}$, let $r,\rho,\gamma,\eta$ be as in Step~2, and let $V=\frac{1+\rho}{1-\rho}$, $y_0=\frac1V$. Then $\frac1V\le v\le V$ in $\D_\rho$. We apply \eqref{eq:local} to $G(z)=F(x+y\lambda(z))$ for all $x\in[0,2\pi]$ and $y\in(0,y_0]$, with $G(0)=F(x+iy)$, and integrate over $x$ and $y$.
+Since $F$ is $2\pi$-periodic, the substitution $y'=yv(z)$ gives for every fixed $z$
+\[
+\int_0^{y_0}\!\int_0^{2\pi}|F(x+y\lambda(z))|\,dx\,dy=\frac{M(y_0v(z))}{v(z)},
+\]
+and the same is true for $M_\Sigma$. As $M$ and $M_\Sigma$ are non-decreasing and $y_0v\le1$ in $\D_\rho$, we obtain
+\begin{equation}\label{eq:av}
+\frac1{2\pi}\int_0^{2\pi}\frac{M(y_0v(re^{i\theta}))}{v(re^{i\theta})}\,d\theta\le C_1(1-r)^{-1+\eps/\pi}M(1)+\pi V\Bigl(\gamma M(1)+\frac1\eta M_\Sigma(1)\Bigr).
+\end{equation}
+If $\cos\theta\le0$, then $1\le|1-re^{i\theta}|\le1+r$, so $\frac{1-r}2\le v(re^{i\theta})\le2(1-r)$. Hence the left side of \eqref{eq:av} is at least $\frac{M(s_0)}{4(1-r)}$ with $s_0=\frac{y_0(1-r)}2$, and
+\[
+M(s_0)\le4C_1(1-r)^{\eps/\pi}M(1)+4\pi(1-r)V\Bigl(\gamma M(1)+\frac1\eta M_\Sigma(1)\Bigr).
+\]
+Now choose first $r$ with $4e^2C_1(1-r)^{\eps/\pi}\le\frac14$ and then $\gamma$ with $4\pi e^2(1-r)V\gamma\le\frac14$. With $\rho_0=e^{-s_0}<1$ we get
+\begin{equation}\label{eq:circle}
+\int_{\rho_0<|z|<1}|f|\,dA\le\frac12\|f\|_1+C\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\qquad\text{for every }f\in L^1_a ,
+\end{equation}
+where $\rho_0$ and $C$ depend on $\eps$ only.
+
+\emph{Step 4 (conclusion).} If Theorem~1 fails for functions in $L^1_a$, there are $f_j\in L^1_a$ with $f_j(0)=0$, $\|f_j\|_1=1$ and $\int_{f_j^{-1}(\Sigma_\eps)}|f_j|\,dA\to0$. By \eqref{eq:circle}, $\int_{|z|\le\rho_0}|f_j|\,dA\ge\frac14$ for large $j$. A subsequence converges locally uniformly in $\D$ to a function $f$ with $f(0)=0$ and
+$\int_{|z|\le\rho_0}|f|\,dA\ge\frac14$. So $f$ is not constant, $f(\D)$ is a neighbourhood of $0$, and $f$ maps a closed disc $\Delta$ of positive radius into $\Sigma_\eps$. As in Step~2, $\int_{f_j^{-1}(\Sigma_\eps)}|f_j|\,dA\ge\int_\Delta|f_j|\,dA\to\int_\Delta|f|\,dA>0$, a contradiction. If $f$ is not integrable, apply the result to
+$f(Rz)$, $0<R<1$, and let $R\to1$. \hfill$\square$
+
+\smallskip\noindent\textbf{Theorem 2: ideas of the proof.} (a) The proof is the same. In Step~1, $|G|^p=|\varphi|^q$ with $q=\alpha p$, and the exponent $-1+\eps/\pi$ is replaced by $-(1+\beta)+\sigma$; a number $\sigma>0$ with this property exists because $q-1<1+\beta$ (and $\beta>-1$), and this is the only use of the condition in (a). The function $|G|^p$ is subharmonic also for $p<1$. In Step~3 the measure is $v^\beta\,du\,dv$, and
+$v(z)^{-1}$ becomes $v(z)^{-1-\beta}$. (b) Let $q=\alpha p\ge2+\beta$, and for $0<r<1$ let
+\[
+f_r(z)=1-(1-rz)^{-\alpha}\qquad(|z|<1/r).
+\]
+Then $f_r$ is univalent, because $\alpha<2$, and $f_r(0)=0$. Write $1-rz=te^{i\phi}$, $|\phi|<\frac\pi2$, and $\omega=-(1-rz)^{-\alpha}$. The argument of $\omega$ has modulus $\pi-\alpha|\phi|>\eps$. So $f_r=1+\omega$ can lie in $\Sigma_\eps$ only because of the summand $1$, and a comparison of the arguments of $\omega$ and $1+\omega$ gives
+$\frac\pi2-|\phi|<\frac\pi\alpha t^\alpha$ if $f_r(z)\in\Sigma_\eps$ and $t^{-\alpha}\ge2$. Such points lie so close to the circle that $1-|z|^2\le Ct^{1+\alpha}$. With $1-|z|^2$ as a coordinate on the arcs $t=\mathrm{const}$ one finds, for a small constant $t_1$,
+\[
+m(f_r;f_r^{-1}(\Sigma_\eps))\le C+C\int_{(1-r^2)/2}^{t_1}t^{1+\beta-q}\,t^{\alpha(1+\beta)}\,dt,\qquad m(f_r;\D)\ge c\int_{2(1-r^2)}^{t_1}t^{1+\beta-q}\,dt .
+\]
+Since $q\ge2+\beta$, the second integral tends to $\infty$ as $r\to1$, and because of the factor $t^{\alpha(1+\beta)}$ the quotient of the two masses tends to $0$ (for $q=2+\beta$ only like $1/\log\frac1{1-r}$).
+
+\smallskip\noindent\textbf{Proof of Corollary 3.} Since $\kappa$ is extremal, $\sup\{|\int_\D\kappa\varphi\,dA|:\varphi\in L^1_a,\|\varphi\|_1=1\}=k$. This is a theorem of Hamilton \cite[Theorem~1]{Ha69}, which Krushkal \cite{Kr69} found independently; the converse, due to Reich and Strebel \cite{RS74}, is not needed. Choose $\varphi_j\in L^1_a$ with $\|\varphi_j\|_1=1$ and
+$\int_\D\kappa\varphi_j\,dA\to k$. We may assume that $\varphi_j\to\varphi$ locally uniformly; then $\varphi\in L^1_a$. The functions $k|\varphi_j|-\re(\kappa\varphi_j)$ are non-negative and their integrals tend to $0$, so $\re(\kappa\varphi)=k|\varphi|$ almost everywhere, by Fatou's lemma. If $\varphi\not\equiv0$, this is the first alternative.
+
+Let $\varphi\equiv0$, and suppose that $|\kappa-ke^{i\tau}|\ge\varrho$ almost everywhere for some $\tau\in\R$ and $\varrho\in(0,k)$. Since $|\kappa|\le k$, we have $\varrho^2\le2k^2-2k\re(\kappa e^{-i\tau})$, that is, $\re(\kappa e^{-i\tau})\le k-\frac{\varrho^2}{2k}$. Put $\psi_j=\varphi_j-\varphi_j(0)$; then $\psi_j(0)=0$, $\|\psi_j\|_1\to1$ and $\int_\D\kappa\psi_j\,dA\to k$. Let
+$\eps=\frac{\varrho^2}{4k^2}$ and $S=e^{-i\tau}\Sigma_\eps$. Where $\psi_j\in S$ we have $\bigl|\psi_j-|\psi_j|e^{-i\tau}\bigr|\le\eps|\psi_j|$ and therefore $\re(\kappa\psi_j)\le\bigl(k-\frac{\varrho^2}{4k}\bigr)|\psi_j|$. By Theorem~1, $k\|\psi_j\|_1-\re\int_\D\kappa\psi_j\,dA\ge\frac{\varrho^2}{4k}\,\delta(\eps)\,\|\psi_j\|_1$. The left side tends to $0$ and the right side does not, a contradiction.
+\hfill$\square$
+
+\smallskip\noindent The second part of this proof is the argument by which Marshall and Smith \cite[pp.~95--96]{MS99} deduce the conjecture from the inequality of Theorem~1; they also show the converse.
+
+\smallskip\noindent\textbf{Credits and novelty.} That a function without values in a sector is a power of a function with positive real part, and hence lies in Hardy and Bergman spaces, is classical (Smirnov; see \cite{Ha70}). The questions and the equivalence with the conjecture on dilatations are due to Marshall, Ortel and Smith; for the special cases that were known see Section~\ref{sec:prev}. Part (b) of Theorem~2 is known for
+$p\ge1$, with the same range of $\eps$, but stated without details \cite[p.~18]{PR04}; what is added here is a complete proof, with functions that are holomorphic across the circle, and the range $\frac12<p<1$. New, as far as we can tell: Theorem~1, Theorem~2(a) and Corollary~3, except for the special cases listed in Section~\ref{sec:prev} (univalent functions with $p\le1$, $\beta\ge0$ or $p\ge1$, $\beta>2p-1$; wide sectors for $p=1$; functions with $|f'(0)|\ge c\|f\|_1$).
+
+\smallskip\noindent\textbf{Earlier results of this project} (verified; they give explicit constants for wide sectors, which the proof above does not). Let $C_{00}$ be the best constant in $\|f\|_1\le C\|\re f\|_1$ for $f\in L^1_a$ with $f(0)=0$.
+(i) $C_{00}<5.0543$ and $C_0<5.0543$ (previously $C_0<7$). (ii) By a sharp form of the argument of Ortel and Smith, $\int_{f^{-1}(\Sigma_\eps)}|f|\,dA\ge\frac{1-(2C_{00}-1)\cos\eps}{2C_{00}(1-\cos\eps)}\|f\|_1$ if $f(0)=0$ and $\eps\le\pi/2$. This is positive for $\eps>83.70^\circ$; for a half-plane it gives $\delta(\pi/2)\ge0.0989$.
+Also $\int_{f^{-1}(\Sigma_\eps\cup-\Sigma_\eps)}|f|\,dA\ge\frac{1/C_{00}-\cos\eps}{1-\cos\eps}\|f\|_1$. (iii) Arguments that use only $\int_\D f\,dA=0$ and the inequalities $\|f\|_1\le C\|\re(e^{i\tau}f)\|_1$ give nothing for $\eps\le30^\circ$.
+
+\smallskip\noindent\textbf{What remains open.} Nothing in the Question. The constant $\delta(\eps)$ is obtained by compactness, and except for (ii) there is no explicit lower bound. The order of the best constant as $\eps\to0$ is not known. It is at most $24\eps^2$ for $\eps\le\frac18$, even for univalent functions: the norm of $1-(1-z)^{-\alpha}$, $\alpha=2-2\eps/\pi$, is at least $1/\eps$,
+and the sector $\Sigma_\eps$ carries at most $24\eps$ of it. Other domains were not considered.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright\smallskip\noindent Audit records: \texttt{targets/bergman-angular-mass-2/AUDIT.md} (Theorems~1 and~2, Corollary~3; the complete proof of Theorem~2 is in the files named there) and \texttt{targets/bergman-angular-mass/AUDIT.md} (earlier results).\\
+Paper on the earlier results: Curated by Paata Ivanisvili, \emph{The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors}
+(\texttt{paper/bergman-angular-mass/main.pdf}, 11~pp.; paper final, passed two independent paper audits). It was written before Theorem~1 and calls the Question open.\par}
 
 \small
 \begin{thebibliography}{99}
+\bibitem{CR07} R.~E.~Castillo and J.~C.~Ramos Fern\'andez, \emph{On the angular distribution of mass by Besov functions}, Bull.\ Belg.\ Math.\ Soc.\ Simon Stevin \textbf{14} (2007), 303--310; DOI 10.36045/bbms/1179839221.
+\bibitem{CR11} R.~E.~Castillo and J.~C.~Ramos Fern\'andez, \emph{Sampling-type sets and composition operators on Bloch-type spaces}, Bol.\ Mat.\ \textbf{18} (2011), no.~1, 39--54.
+\bibitem{Ha69} R.~S.~Hamilton, \emph{Extremal quasiconformal mappings with prescribed boundary values}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{138} (1969), 399--406; DOI 10.1090/S0002-9947-1969-0245787-3.
+\bibitem{Ha70} L.~J.~Hansen, \emph{Hardy classes and ranges of functions}, Michigan Math.\ J.\ \textbf{17} (1970), 235--248; DOI 10.1307/mmj/1029000471.
 \bibitem{Hu93} X.~Huang, \emph{The image domain of an extremal dilatation}, Adv.\ in Math.\ (China) \textbf{22} (1993),
 435--440.
+\bibitem{Hu94} X.~Huang, \emph{On conditions for Teichm\"uller mappings of the unit disk}, RIMS K\^oky\^uroku \textbf{882} (1994), 125--131.
+\bibitem{Kr69} S.~L.~Krushkal, \emph{Extremal quasiconformal mappings}, Siberian Math.\ J.\ \textbf{10} (1969), 411--418; DOI 10.1007/BF01078331.
 \bibitem{MS99} D.~E.~Marshall and W.~Smith, \emph{The angular distribution of mass by Bergman functions}, Rev.\ Mat.\
 Iberoam.\ \textbf{15} (1999), 93--116; DOI 10.4171/rmi/251.
 \bibitem{NPS05} F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
@@ -144,5 +231,10 @@ Amer.\ J.\ Math.\ \textbf{127} (2005), 879--910; arXiv:math/0402412.
 Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341.
 \bibitem{OS88} M.~Ortel and W.~Smith, \emph{The argument of an extremal dilatation}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{104}
 (1988), 498--502; DOI 10.1090/S0002-9939-1988-0962819-2.
+\bibitem{PR04} F.~P\'erez-Gonz\'alez and J.~C.~Ramos Fern\'andez, \emph{Im\'agenes inversas de sectores de funciones en el espacio de Bergman con peso}, Rev.\ Colombiana Mat.\ \textbf{38} (2004), 17--25.
+\bibitem{PR06} F.~P\'erez-Gonz\'alez and J.~C.~Ramos Fern\'andez, \emph{On dominating sets for Bergman spaces}, Contemp.\ Math.\ \textbf{404} (2006), 175--186; DOI 10.1090/conm/404/07642.
+\bibitem{PR09} F.~P\'erez-Gonz\'alez and J.~C.~Ramos Fern\'andez, \emph{Inverse images of sectors by functions in weighted Bergman--Orlicz spaces}, J.\ Aust.\ Math.\ Soc.\ \textbf{86} (2009), 233--247; DOI 10.1017/S1446788708000517.
+\bibitem{RP04} J.~C.~Ramos Fern\'andez and F.~P\'erez-Gonz\'alez, \emph{The angular distribution of mass by weighted Bergman functions}, Divulg.\ Mat.\ \textbf{12} (2004), 65--86.
+\bibitem{RS74} E.~Reich and K.~Strebel, \emph{Extremal quasiconformal mappings with given boundary values}, in: Contributions to Analysis, Academic Press, New York, 1974, 375--391.
 \end{thebibliography}
 \end{document}

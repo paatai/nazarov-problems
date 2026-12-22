@@ -1,0 +1,4 @@
+int rho/pi = 1.00000
+L=  8 eps1=3.8e-06  points 489879, heavy cells 207789 (max 512), cells 512, too full: 0,  l in [1017.13,1024],  max|S/(pi d)-1| = 0.0039  (times L: 0.03)
+L= 16 eps1=6.0e-08  points 979215, heavy cells 416072 (max 512), cells 1024, too full: 0,  l in [1023.78,1024],  max|S/(pi d)-1| = 0.0016  (times L: 0.03)
+L= 32 eps1=9.3e-10  points 979215, heavy cells 415416 (max 512), cells 1024, too full: 0,  l in [1024,1024],  max|S/(pi d)-1| = 0.0006  (times L: 0.02)

@@ -1,3 +1,6 @@
 arc |phi|<=2.4         rule=0 tau=1 start=0  lambda/(l log en) at n = 64: 0.610, 128: 0.616, 256: 0.614, 512: 0.626, 1024: 0.609, 2048: 0.638, 4096: 0.593;  min_k log(|w_n'(x_k)|/c^(n-1))/log n = 0.550
 segment+circle         rule=0 tau=1 start=0  lambda/(l log en) at n = 64: 0.655, 128: 0.654, 256: 0.629, 512: 0.626, 1024: 0.631, 2048: 0.626, 4096: 0.619;  min_k log(|w_n'(x_k)|/c^(n-1))/log n = 0.565
 segment+circle         rule=0 tau=1 start=1  lambda/(l log en) at n = 64: 0.591, 128: 0.636, 256: 0.651, 512: 0.624, 1024: 0.635, 2048: 0.617, 4096: 0.619;  min_k log(|w_n'(x_k)|/c^(n-1))/log n = 0.095
+ellipse w+0.6/w        rule=3 tau=0.1 start=0  lambda/(l log en) at n = 64: 0.326, 128: 0.329, 256: 0.332, 512: 0.304, 1024: 0.318, 2048: 0.292, 4096: 0.280;  min_k log(|w_n'(x_k)|/c^(n-1))/log n = 0.265
+arc |phi|<=2.4         rule=4 tau=0.1 start=0  lambda/(l log en) at n = 64: 0.359, 128: 0.329, 256: 0.311, 512: 0.303, 1024: 0.291, 2048: 0.282, 4096: 0.280;  min_k log(|w_n'(x_k)|/c^(n-1))/log n = 0.235
+segment+circle         rule=1 tau=0.1 start=0  lambda/(l log en) at n = 64: 0.337, 128: 0.349, 256: 0.329, 512: 0.322, 1024: 0.309, 2048: 0.300, 4096: 0.293;  min_k log(|w_n'(x_k)|/c^(n-1))/log n = 0.366

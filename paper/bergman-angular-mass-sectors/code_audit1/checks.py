@@ -43,12 +43,12 @@ for p, beta, eps in ((1.0, 0.0, 0.3), (1.0, 0.0, 1.5), (0.5, -0.5, 1.0), (2.0, 1
     s = q if q > 1 else 1 + 0.5 * min(1.0, (1 + beta) / max(q, 1e-9))
     sig = 1 + beta - q * (1 - 1 / s)
     out = []
-    for k in (1, 2, 4, 8, 16):
-        a = 1 - 2.0 ** (-k)
-        g = lambda th: np.abs((1 + a * np.exp(1j * th)) / (1 - a * np.exp(1j * th))) ** q
+    for k in (1, 4, 16, 64, 256):
+        d = 2.0 ** (-k)  # d = 1 - a
+        g = lambda th: ((4 * (1 - d) * np.cos(th / 2) ** 2 + d * d) / (d * d + 4 * (1 - d) * np.sin(th / 2) ** 2)) ** (q / 2)
         edges = [0] + [2.0 ** (-j) for j in range(k + 6, -2, -1)] + [pi]
         val = 2 * sum(quad(g, edges[i], edges[i + 1], 30) for i in range(len(edges) - 1)) / (2 * pi)
-        out.append(val * (1 - a) ** (1 + beta - sig))
+        out.append(val * d ** (1 + beta - sig))
     print("   p=%.1f beta=%.1f eps=%.1f q=%.3f sigma=%.3f:" % (p, beta, eps, q, sig), " ".join("%.4f" % o for o in out))
 
 print("== 3. implication (5.1) and identity (5.2), random points")

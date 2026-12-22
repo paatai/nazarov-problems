@@ -1,0 +1,3 @@
+m in [2, 3000] that divide none of the numbers with j <= 45259: none
+largest first index: j = 45259, for m = 2991
+PASS

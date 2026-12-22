@@ -199,7 +199,7 @@ def main(n, eps, nu1, nu2, seed, h=0.45, fac=3.5):
         for _ in range(nu2):
             w = At.S.random(rng)
             f = Fast(At, alpha * z + delta * w)
-            N, ok, d = f.count(detail=True)
+            N, ok, d = f.count(detail=True, extra=D['crit']['x'])
             cr = d['crit']
             sd = np.nonzero(cr['typ'] == 0)[0]
             dist, j = cKDTree(cr['x'][sd]).query(X)

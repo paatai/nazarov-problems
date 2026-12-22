@@ -101,15 +101,16 @@ Notation of the manuscript: n = space dimension, d = n−1, p_c = 2n/(n−1), h 
 
 | Citation | Where used | Opened? hypotheses |
 |---|---|---|
-| Gilbarg–Trudinger, Theorems 6.14, 6.19 | linear Dirichlet problem in App. A | The pages of 6.14 and 6.19 were missing in the electronic copy I could open. The same book, Theorem 8.14, repeats their content ("previously obtained in Chapter 6 (see Theorems 6.14 and 6.19)"): L strictly elliptic with C^∞(Ω̄) coefficients, c ≤ 0, ∂Ω ∈ C^∞: unique solution u ∈ C^∞(Ω̄) for smooth data. Theorem 6.6 (global Schauder estimate on C^{2,α} domains) was read. Hypotheses hold (no zero order term, smooth coefficients at a smooth solution); transfer to the flat quotient: Section 6.2. |
+| Gilbarg–Trudinger, Theorems 6.14, 6.19 | linear Dirichlet problem in App. A | The pages of 6.14 and 6.19 were missing in the electronic copy (OCR text) that I could open. The same book, Theorem 8.14, repeats their content ("previously obtained in Chapter 6 (see Theorems 6.14 and 6.19)"): L strictly elliptic with C^∞(Ω̄) coefficients, c ≤ 0, ∂Ω ∈ C^∞: unique solution u ∈ C^∞(Ω̄) for smooth data. Theorem 6.6 (global Schauder estimate on C^{2,α} domains) was read. Hypotheses hold (no zero order term, smooth coefficients at a smooth solution); transfer to the flat quotient: Section 6.2. |
 | Gilbarg–Trudinger, Theorem 17.14 | interior Evans–Krylov | Opened: "Let u ∈ C⁴(Ω) satisfy F[u] = 0 in Ω where F ∈ C²(Γ), F is elliptic with respect to u and satisfies (i)′ and (ii)′. Then for any Ω′ ⊂⊂ Ω we have the estimate [D²u]_{α;Ω′} ≤ C where α depends only on n, λ and Λ, and C depends in addition on \|u\|_{2;Ω}, dist(Ω′,∂Ω) and the first and second derivatives of F other than F_rr." (i)′, (ii)′: uniform ellipticity and concavity in r on the range of D²u. Satisfied by F = log det 𝓗(M)−log g_t on the compact convex set 𝒦. |
 | Gilbarg–Trudinger, Theorem 17.26′ | boundary estimate | Opened: "Let Ω be a bounded domain in ℝⁿ with boundary ∂Ω ∈ C³ and let φ ∈ C³(Ω̄). Suppose that u ∈ C³(Ω̄)∩C⁴(Ω) satisfies F[u] = 0 in Ω, u = φ on ∂Ω, where F ∈ C²(Γ), F is elliptic with respect to u and satisfies (i)′, (ii)′. Then we have the estimate \|u\|_{2,α;Ω} ≤ C where α depends only on n, λ and Λ and C depends in addition on \|u\|_{2;Ω} and the first and second derivatives of F other than F_rr." Uses Theorem 9.31 (opened). See Section 6.1. |
-| Evans (1982), Krylov (1982, 1983) | same estimates | Originals not accessible to me; the statements used are the two theorems above, which the book proves. |
+| Evans, CPAM 35 (1982); Krylov, Izv. 46 (1982), 47 (1983) | same estimates | Evans: not accessible (subscription). Krylov 1983: only the abstract was read (C^{2+α} estimates on the boundary for uniformly elliptic equations, concavity not needed there). The statements used are the two theorems above, which the book proves completely. |
 | Caffarelli–Nirenberg–Spruck, CPAM 37 (1984), Section 2 | method for mixed derivatives | Opened: (2.6) L(x_iu_k−x_ku_i) = (x_i∂_k−x_k∂_i)log ψ and the barrier argument for u_{αn}. Used as a model only; the proof is written out in App. A. |
 | Grafakos, *Classical Fourier Analysis* (2014), Theorem 1.3.4 | interpolation | Opened: linear operators between L^p spaces of two σ-finite measure spaces, 1 ≤ p₀,p₁,q₀,q₁ ≤ ∞, norm ≤ M₀^{1−θ}M₁^θ. Applies with X = ℝⁿ, Y = I×ℝⁿ. |
 | Grafakos, Theorem 6.2.7 | low frequencies, (6) above | Opened: \|∂^γm\| ≤ C_γ\|ξ\|^{−\|γ\|} for \|γ\| ≤ [n/2]+1 suffices, 1 < p < ∞. Theorem 6.1.2 (Littlewood–Paley) is needed only for Corollary 7.1, not for Theorem 1.1. |
 | Mörters–Peres, Theorem 3.18 | interpretation in Section 6 | Opened: exit probabilities from an annulus, d = 2: (log R−log\|x\|)/(log R−log r). Not used in the proof. |
-| Alesker (2003, 2013), Zhu (2016), Baouendi–Treves (1982), Friedrichs (1954), Mabuchi, Aubin, Serre, Wan, Åhag et al. | context | Not opened. Nothing is taken from them without proof: the facts on the Moore determinant, the cofactor and the slice energy are proved in the manuscript and were re-derived here. |
+| Alesker, arXiv:math/0104209, Theorems 1.1.8, 1.1.9 | conventions for the Moore determinant | Opened: det(ᴿA) = P(A)⁴, P(Id) = 1, P homogeneous of degree m; det(C*AC) = det A·det(C*C). Agrees with "product of the m eigenvalues". |
+| Alesker (2013), Zhu (2016), Baouendi–Treves (1982), Friedrichs (1954), Mabuchi, Aubin, Serre, Wan, Åhag et al. | context | Not opened. Nothing is taken from them without proof: the facts on the cofactor and the slice energy are proved in the manuscript and were re-derived here. |
 
 ## 9. Provenance and reception
 
@@ -129,4 +130,4 @@ Human accounts: X. Wang, expository paper, arXiv:2611.30274v2 (24 November 2026)
 (The first line presupposes that the other reader of this round agrees.)
 
 ---
-Last revision: 00:05 PT, December 22, 2026 (numbers of Section 5, equation numbers).
+Last revision: 00:16 PT, December 22, 2026 (numbers of Section 5, equation numbers, access to the cited papers).

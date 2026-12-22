@@ -174,3 +174,33 @@ small part of the mass near the box. Counting the boxes where this fails shows t
 mass in a fixed disc $\{|z|\le\rho_0\}$. A sequence violating the inequality would therefore converge to a non-zero limit vanishing at $0$,
 whose preimage of the sector is open and non-empty, a contradiction. The examples are $1-(1-rz)^{-\alpha}$, $r\to1$.
 ```
+
+## 14. Errata after the audit (22 December 2026; credits, references, wording and two remarks; no statement and no proof is changed)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found Theorems 1 and 2 and Corollary 3 correct as stated. The following texts replace or complete the places named in them.
+
+**E1 (Section 7, Section 9, item 5, and Section 11: credit for Theorem 2(b)).** For p ≥ 1 and β > −1 part (b) is in print, with the same range of ε and with equality: F. Pérez-González, J. C. Ramos Fernández, Rev. Colombiana Mat. 38 (2004), 17–25, p. 18, formula (2). They take the Riemann maps f_n onto ℂ∖(1+Σ_{ε_n}),
+ε_n = π(p−1)/p − πβ/(2p) + 1/n, and state without details that for 0 < ε ≤ ε_∞ = π(p−1)/p − πβ/(2p) the integrals over the inverse images of the sectors stay bounded while the norms tend to infinity; ε ≤ ε_∞ is the condition p(2−2ε/π) ≥ 2+β. New in Section 7: the complete proof, functions that are holomorphic across the closed disc, and the range ½ < p < 1.
+In Section 11 replace "the sharp threshold … NEW" by "Theorem 2(a), hence the threshold, is new; Theorem 2(b) is known for p ≥ 1".
+
+**E2 (Section 11: known cases of Theorem 2(a), and open questions that it answers).** Known for univalent f and every ε: 0 < p ≤ 1, β ≥ 0 (Pérez-González, Ramos Fernández, J. Aust. Math. Soc. 86 (2009), 233–247, Theorem 1.2 with φ(t) = t^p; for p = 1 already Divulg. Mat. 12 (2004), 65–86, Theorem 1.2), and p ≥ 1, β > 2p−1 (Rev. Colombiana Mat. 38 (2004), Teorema 1.1; also Contemp. Math. 404 (2006), 175–186).
+Known without univalence: for p = 1 and every β > −1, some angle ε_0 < π/2 that depends on β (Contemp. Math. 404 (2006), as quoted in Castillo, Ramos Fernández 2007, Theorem 5; for β = 0 already Marshall–Smith, (1.2)); and for every ε, functions with |f′(0)| ≥ c‖f‖, with a constant that depends on c (Rev. Colombiana Mat. 38 (2004), Observación 3.2). Questions stated as open: for given ε, which α > −1 and p ≥ 1 are such that the inequality holds for every f ∈ A^p_α with f(0) = 0 (2004, p. 18); the range 2p−2 ≤ β ≤ 2p−1 for univalent f, and whether univalence can be dropped
+(2009, p. 234; repeated in Castillo, Ramos Fernández, Bull. Belg. Math. Soc. Simon Stevin 14 (2007), 303–310, and Bol. Mat. 18 (2011), 39–54). Theorem 2 answers all of them: for β ≥ 2p−2 one has p(2−2ε/π) < 2p ≤ 2+β for every ε > 0.
+
+**E3 (Section 13, "Proof in brief").** After "a very small part of the mass near the box" add: "and the mass near the box is at most a fixed multiple of the mass of the box" (hypothesis I(B_0) ≤ A·I(Q_0) of Lemma 2). The text of Section 13 is replaced by the text on the sheet N062.
+
+**E4 (Section 13, weighted statement; Remark 1(b)).** The weighted inequality is stated for f ∈ A^p_β with f(0) = 0. Remark 1(b) (functions of infinite norm) extends word for word to β ≥ 0, since the weights (1−|z|²/ρ²)^β increase to (1−|z|²)^β as ρ → 1. For −1 < β < 0 it needs one more step: (1−|z|²/ρ²)^β ≥ (1−|z|²)^β, and the mean over ρ ∈ [1−2s,1−s] of (1−|z|²/ρ²)_+^β
+is at most C(β)(1−|z|²)^β; so if the sector mass of f were finite and its total mass infinite, some dilates f(ρz), ρ → 1, would violate Theorem 2(a).
+
+**E5 (Section 8: references for the theorem on extremal dilatations).** Necessity: R. S. Hamilton, Trans. Amer. Math. Soc. 138 (1969), 399–406, Theorem 1; found independently by S. L. Krushkal, *Extremal quasiconformal mappings*, Siberian Math. J. 10 (1969), 411–418. (The reference to Dokl. Akad. Nauk SSSR 187 in `blind_statements_A.md` is wrong.) Sufficiency: E. Reich, K. Strebel,
+Contributions to Analysis, Academic Press, 1974, 375–391. Corollary 3 needs only the necessity, for dilatations whose modulus need not be constant.
+
+**E6 (Section 8: the printed text of Marshall and Smith).** In the printed paper (pp. 94–95) the first alternative is κ = k·f̄/|f|, with the pairing ∫f_nκ dA in the second one; this is k|f|/f, as in Corollary 3. The bar is lost in the text layer of the PDF. The conjecture is on p. 499 of Ortel–Smith: "it is easy to conjecture that the number π/2 + arctan(1/2C(B)) may be replaced by π in Theorem 1,
+but a proof of this is not known to us"; Marshall and Smith (p. 95) restate it as density of the arguments.
+
+**E7 (notation).** κ stands for the density constant in (3.1)–(5.2) and in the choice of k, and for a dilatation in Section 8. In a text that contains both, rename the first one.
+
+**Complement 1 (stronger form of Corollary 3; two independent proofs: `audit_hostile_A.md`, Section 5, and the second audit of the paper `paper/bergman-angular-mass-sectors`).** If the first alternative fails, then the essential range of κ contains the whole circle {|w| = k}. Proof: suppose |κ − ke^{it_0}| ≥ ϱ a.e., 0 < ϱ < k. Then Re(κe^{−it_0}) ≤ k − ϱ²/(2k) a.e.
+In Case φ ≡ 0 of Section 8 take ε_1 = ϱ²/(4k²) and S_1 = e^{−it_0}Σ_{ε_1}. On ψ_n^{-1}(S_1) we have |ψ_n − |ψ_n|e^{−it_0}| ≤ ε_1|ψ_n|, so Re(κψ_n) ≤ (k − ϱ²/(4k))|ψ_n|, and Theorem 1 gives k‖ψ_n‖₁ − Re∫κψ_n ≥ (ϱ²/(4k))δ(ε_1)‖ψ_n‖₁, a contradiction.
+
+**Complement 2 (small sectors; second audit of the paper, checked by the recorder).** δ(ε) ≤ 24ε² for 0 < ε ≤ 1/8, even for univalent functions: f(z) = 1 − (1−z)^{−α}, α = 2 − 2ε/π, has norm ≥ 1/ε, and the sector carries at most 24ε.

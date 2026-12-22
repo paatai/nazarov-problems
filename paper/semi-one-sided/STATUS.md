@@ -2,14 +2,41 @@ Curated by Paata Ivanisvili
 
 # Status — paper/semi-one-sided, version 3
 
-**Status: draft 1, before the paper audits** (21 December 2026, 23:16 PT).
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem*; 24 pages.
-- `main.tex` md5 `47ea70094b498a3a327ee1ddcc85a447`; `main.pdf` md5 `93a8c291b0c26b80d1e2375137b560ab`; three runs, no warnings, no overfull boxes.
-- Targets: `semi-one-sided` (versions 1 and 2) and `semi-one-sided-2` (new in version 3); problem N134. The question stays open.
-- Basis: version 2 (`main.tex` md5 `5082bc3013f94738230855b9a402ee97`, 21 pp., in the git history at commit 97a8c8df), which had passed two paper
-  audits. Version 3 is version 2 with the changes listed in `REVISIONS.md`, section "Version 3"; everything else is unchanged word for word.
-  Complete difference: `git diff 97a8c8df -- paper/semi-one-sided/main.tex`.
+- Title: *On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem*; 24 pages, 16 references. Final version: 00:13 PT, 22 December 2026.
+- Problem N134; the question stays open. Targets: `semi-one-sided` (versions 1 and 2) and `semi-one-sided-2` (new in version 3).
+- Basis: version 2 (`main.tex` md5 `5082bc3013f94738230855b9a402ee97`, 21 pp., commit 97a8c8df), which had passed two paper audits.
+  All changes are listed in `REVISIONS.md`, sections "Version 3, final" and "Version 3 (draft 1 …)".
+
+| File | md5 |
+|---|---|
+| `main.tex` | 98609c2c1706de8f09e42bdac34c0dfc |
+| `main.pdf` (24 pages) | ea98f50d60bf360b84c1c99f697e2b2f |
+| `AUDIT_paper_1_v3.md` (fatal 0, major 0, minor 7) | c3e0ee0f2150801c6c30282bb55da90b |
+| `AUDIT_paper_2_v3.md` (fatal 0, major 0, minor 7) | b0ce8e8915386069fbb4b338479a62c6 |
+| `main.tex`, draft 1 of version 3 (read by both auditors) | 47ea70094b498a3a327ee1ddcc85a447 |
+
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or
+underfull boxes; auxiliary files removed. The md5 of the PDF changes with every build. No git command that writes was run.
+
+## Fixes of the two paper audits
+All 14 points are applied (F1–F7 of audit 1, 1–7 of audit 2). They change sentences around the results; no theorem, lemma, constant or proof changed.
+Wrong in draft 1, but not used in any proof: "no index is exceptional" in Remark 10.2; the claim, after Theorem G, that Remark 10.2 gives a better exponent
+for every |F| > ½; "all results" in Section 2.5; and the lists of open cases in Sections 9.4 and 11, which overlooked Remark 10.3.
+
+Where both audits treat the same point:
+- F2 and 2 (exponent for |F| > ½): text of audit 2, "part (ii) and Remark 10.2". It is true for every ν > ½, since ν^(J_ν+3)/4 > 1/64.
+- F1 and 1 (Remark 10.2): text of audit 1. The remark is better than Theorem G for ν ≥ 0.518, not for ν close to ½.
+- F6 and 4 (Kozma–Olevskii, fast increasing Q): place of audit 1, after the quotation, as in the source.
+- F3 and 6 (Section 9.4): "in general" from audit 1, because "all other heads" would say too much. F4 and 6 (Section 11, question (1)): both texts.
+
+**Deviations from the audits:** none in content. F7 (Remark 10.4(d)) rests on a computation; the text now says so and gives the range j ≤ 45259. The script
+is `code/check_remark_10_4d.py`.
+
+**Reading by the merger** (neither the writer nor an auditor; 22 December 2026): Section 10, Proposition 8.1(c), Lemmas 2.2(b) and 2.6 and all new
+sentences line by line, no error found; the rest of the paper once. Recomputed: both counterexamples to the false sentence in Remark 10.2, the comparison
+of the exponents, and the statement in Remark 10.4(d). The quotation from Kozma and Olevskii was compared with arXiv:1202.5538, end of § 4.
 
 ## New in version 3
 1. **Theorem G** (Section 1.3; proof in Section 10): Statement (L\*) holds for every F when the distances k_1 < … < k_n of the head from N satisfy
@@ -30,10 +57,10 @@ Curated by Paata Ivanisvili
 | Remark 10.2 | Theorem 1, Corollary 1 | audit and blind reconstruction A; √n instead of n: blind reconstruction A § 9, second look § 5 |
 | Remark 10.3 | Theorem 2 | audit and blind reconstruction A |
 | Remark 10.4(a), (b) | `constructor_A.md` § 5; `audit_hostile_A.md` § 3, note (b); `blind_reconstruction_B.md` § 6 | elementary; proof in the text |
-| Remark 10.4(c), (d) | `audit_hostile_A.md` § 4; second look, C1 | (c) is an assessment, not a theorem; (d) has its proof in the text |
+| Remark 10.4(c), (d) | `audit_hostile_A.md` § 4; second look, C1 | (c) is an assessment, not a theorem; (d) has its proof in the text, except the statement on the divisors m ≤ 3000: computations of audit 1 and of the merger (added in the final version) |
 | Proposition 8.1(c) | Theorem 4 with the constant 4 log C/(δϑ) | blind reconstruction A § 7 (own proof with 4), audit (proof with 16; the proof with 4 read line by line) |
 
-## Deviations from the reports (please check)
+## Deviations from the reports (checked by both paper audits)
 - **Proof of Theorem G.** The printed proof takes the averaging identity of the auditor's proof and counts the exceptional indices by the ratio
   u_{j−1}/u_j > 3/2, as reconstruction B does. This gives both parts with one proof and the logarithmic number J_ν of exceptional indices. The same
   combination is described and checked in `second_look_printed_proofs.md`, § 5. The constant in (ii) comes from this proof.
@@ -54,7 +81,9 @@ Curated by Paata Ivanisvili
 6. The quotation from Kozma and Olevskii (Section 1.5; arXiv:1202.5538, end of § 4) and the parenthesis on Nakazi in Section 8 (his formula as quoted
    in the introduction of arXiv:0708.3895, index sets S_n).
 
-## Checks by computer (evidence only; the paper does not use them)
+## Checks by computer
+The proofs do not use them. One sentence of Remark 10.4(d) states the result of a computation: `code/check_remark_10_4d.py` (exact integers, standard library,
+about 5 s; output `code/check_remark_10_4d_output.txt`). The other scripts are evidence only.
 `code/check_v3.py` (standard library, about 2 s; output `code/check_v3_output.txt`, 20 of 20): the averages of Step 2 and the exceptional indices on 700
 pairs (head, F) with exact rational measures, all constants of Section 10, the examples of Remark 10.4, the constants of Proposition 8.1(c).
 `check_constants.py` and `check_v2.py` belong to versions 1 and 2 and are unchanged.
@@ -64,12 +93,14 @@ pairs (head, F) with exact rational measures, all constants of Section 10, the e
 `blind_reconstruction_A.md` b9c34a06607cd52322ac0d8f7bb3ae92; `blind_reconstruction_B.md` ba903a9d2b90a6291e7013f539a21ab9;
 `second_look_printed_proofs.md` 5f12d933ac49a0539cf97e583d5987be. New references: [KzO] and [Nk], bibliographic data checked on Crossref and arXiv.
 
-## Possible addition, not in the paper (nobody else has checked it)
-For an infinite sequence k_1 < k_2 < … put D_j = gcd(k_{j+1}, k_{j+2}, …). If D_j ∤ k_j for all large j, then a function f ∈ L²(𝕋) with spectrum in
-{−k_j} ∪ {0, 1, 2, …} that vanishes on a set A of positive measure is 0. Proof: D_{j−1} = gcd(k_j, D_j) is a proper divisor of D_j for large j, so
-D_j → ∞ and t = 1/D_j → 0; hence |A ∩ (A − t)| > 0 for large j. The function f(x+t) − f(x) vanishes on this set and has only finitely many negative
-frequencies, so it is 0. Its coefficient at −k_j is (e(−k_j t) − 1) f̂(−k_j) with k_j t ∉ ℤ, so f̂(−k_j) = 0 for all large j; then f has finitely many
-negative frequencies and is 0. This extends the example {−2^n} of Kozma and Olevskii to their question for all such sequences.
+## Optional additions, correct, but not in the paper
+The rules for merging exclude optional additions, unless the task asks for them. Both have complete proofs and can be added at the end of Section 10.
+1. **Privalov spectra** (`code_audit2_v3/optional_privalov.diff`; second version in `code_audit1_v3/optional_addition.diff`). Let k_1 < k_2 < … and
+   D_j = gcd(k_{j+1}, k_{j+2}, …). If D_j ∤ k_j for all large j, then {−k_j} ∪ {0, 1, 2, …} is a Privalov spectrum. This extends the example {−2^n} of Kozma
+   and Olevskii and is a partial answer to their question. Found by the writer for f ∈ L²; proved for convergent series by both auditors independently;
+   read by the merger: correct.
+2. **A few violations of (10.1)** (`code_audit1_v3/optional_addition.diff`). Theorem G(ii) holds for every head with J_ν + r in place of J_ν, where r is the
+   number of indices j < n with D_j | k_j. Proved by audit 1; read by the merger: correct.
 
 ---
 
