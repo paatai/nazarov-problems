@@ -81,3 +81,4 @@ time 626 s
 5 clusters of 8 at distance 5 n J=[0,1]  N= 40 groups= 1 sizes=[40] | sum diam/(N/eps)=4.00 (<=10) |R-E| a/(pi N)=0.81 (<=1) | A1=0.977 A2=0.977 err=0e+00
 5 clusters of 8 at distance 5 n J=[0,12] N= 40 groups= 1 sizes=[40] | sum diam/(N/eps)=4.00 (<=10) |R-E| a/(pi N)=0.81 (<=1) | A1=1.001 A2=1.001 err=1e-265
 5 clusters of 8 at distance 6 n J=[0,1]  N= 40 groups= 5 sizes=[8, 8, 8, 8, 8] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=0.957 A2=0.965 err=0e+00
+5 clusters of 8 at distance 6 n J=[0,12] N= 40 groups= 5 sizes=[8, 8, 8, 8, 8] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=1.001 A2=1.001 err=1e-270

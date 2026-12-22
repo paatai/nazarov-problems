@@ -628,7 +628,7 @@ problems:
   - log-concave densities
   - convex bodies
   recorded: '2026-12-21 23:33 PT'
-  recorded_commit: 'c1dd45b7'
+  recorded_commit: '8be87f43'
 - id: N024
   slug: is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu
   title: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
@@ -1315,6 +1315,7 @@ problems:
   - Hardy–Littlewood–Sobolev inequality
   - cut-off functions
   recorded: '2026-12-21 23:47 PT'
+  recorded_commit: '8be87f43'
 - id: N050
   slug: rectifiability-from-a-bounded-n-riesz-transform
   title: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version
@@ -4225,6 +4226,7 @@ problems:
   - Green capacity
   - quasianalytic functions
   recorded: '2026-12-21 23:47 PT'
+  recorded_commit: '8be87f43'
 - id: N148
   slug: constructive-proof-and-sharp-quantitative-form-o
   title: Constructive proof and sharp quantitative form of Beurling's theorem
@@ -5084,6 +5086,7 @@ problems:
   - operator-valued Fourier multipliers
   - Dini continuity
   recorded: '2026-12-21 23:47 PT'
+  recorded_commit: '8be87f43'
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
   title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
@@ -6144,6 +6147,7 @@ problems:
   - shear invariance
   - rate of convergence
   recorded: '2026-12-21 23:47 PT'
+  recorded_commit: '8be87f43'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞

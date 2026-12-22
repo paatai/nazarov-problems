@@ -29,3 +29,5 @@ K=27  n~3^K  max F3F4 = 3.230e-07 at n=6779471136768  (bal.ternary nz=1)  below 
 K=28  n~3^K  max F3F4 = 1.870e-07 at n=15252357172392  (bal.ternary nz=1)  below threshold  (32s)
 K=29  n~3^K  max F3F4 = 2.003e-07 at n=38127987602082  (bal.ternary nz=1)  below threshold  (39s)
 K=30  n~3^K  max F3F4 = 7.767e-08 at n=190639894077954  (bal.ternary nz=1)  below threshold  (47s)
+K=31  n~3^K  max F3F4 = 5.422e-07 at n=618521115360600  (bal.ternary nz=1)  below threshold  (56s)
+K=32  n~3^K  max F3F4 = 5.350e-09 at n=1303977155583870  (bal.ternary nz=1)  below threshold  (65s)
