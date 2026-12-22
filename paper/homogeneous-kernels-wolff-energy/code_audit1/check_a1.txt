@@ -15,3 +15,7 @@ Lemma 3.2(a): sup of |B_x| divided by the printed bounds
    s=3.5: 29.313  9.865
    s=5.5: 29.096  9.909
    s=12.5: 27.809  9.988
+
+real	0m6.085s
+user	0m3.441s
+sys	0m0.076s

@@ -10,7 +10,7 @@ from scipy.integrate import quad
 rng = np.random.default_rng(1182026)
 
 # r-grid: r = e^v, trapezoidal rule in v (spectrally accurate for these integrands)
-v = np.linspace(-14, 3.2, 3001); dv = v[1] - v[0]; r = np.exp(v)
+v = np.linspace(-30, 3.2, 5201); dv = v[1] - v[0]; r = np.exp(v)
 xs, xw = np.polynomial.legendre.leggauss(60); xg, xgw = np.polynomial.legendre.leggauss(8)
 
 

@@ -53,7 +53,7 @@ def b_quot(c, s, x, p):
 def C4b():
     print('C4b. n = 2, mixtures of Gaussians')
     for p in (.3, .7, 1.):
-        m = max(b_quot(rng.exponential(size=3), 10 ** rng.uniform(-.7, .7, 3), rng.normal(size=(3, 2)), p) for _ in range(15)); v = np.linspace(-9, 3.4, 36); uu = np.exp(v); a = (4 - p) / 2; ex = b_quot(uu ** a * np.exp(-uu) / gamma(a) * (v[1] - v[0]), uu / np.pi, np.zeros((36, 2)), p); print('   p=%.1f: max of 40 mixtures %.6f, chi_0 as a mixture %.6f' % (p, m, ex))
+        m = max(b_quot(rng.exponential(size=3), 10 ** rng.uniform(-.7, .7, 3), rng.normal(size=(3, 2)), p) for _ in range(15)); v = np.linspace(-9, 3.4, 36); uu = np.exp(v); a = (4 - p) / 2; ex = b_quot(uu ** a * np.exp(-uu) / gamma(a) * (v[1] - v[0]), uu / np.pi, np.zeros((36, 2)), p); print('   p=%.1f: max of 15 mixtures %.6f, chi_0 as a mixture %.6f' % (p, m, ex))
 
 def c5(c, a, b, k, d):
     P, Q = (d + 1) / (d + 1 - k), (d + 1) / k; E = 16 if d == 1 else 9; m = 2401 if d == 1 else 1201; vv = np.linspace(-E, E, m); ss = np.sinh(vv); ws = np.cosh(vv) * 2 * E / (m - 1); x1, w1 = (ss, ws) if d == 1 else (xx, wx); dirs = [np.array([1.]), np.array([-1.])] if d == 1 else [np.array([np.cos(f), np.sin(f)]) for f in np.arange(40) * 2 * np.pi / 40]; tot = 0
@@ -63,7 +63,7 @@ def C5():
     print('C5. quotient of the two sides with the stated constant')
     for d, ks in ((1, (.2, .5, .8)), (2, (.4, 1., 1.3))):
         for k in ks:
-            m = max(c5(rng.normal(size=3) + 1j * rng.normal(size=3) * rng.integers(2), 10 ** rng.uniform(-.7, .7, 3), rng.normal(size=(3, d)), k, d) for _ in range(15)); v = np.linspace(-13 if d == 2 else -24, 3.4, 44 if d == 2 else 90); uu = np.exp(v); a = (d + 1 - k) / 2; ex = c5(uu ** a * np.exp(-uu) / gamma(a) * (v[1] - v[0]), uu / np.pi, np.tile(np.array([.7, -.4])[:d], (len(uu), 1)), k, d); print('   d=%d k=%.1f: max of 30 complex mixtures %.6f, shifted extremizer %.6f' % (d, k, m, ex))
+            m = max(c5(rng.normal(size=3) + 1j * rng.normal(size=3) * rng.integers(2), 10 ** rng.uniform(-.7, .7, 3), rng.normal(size=(3, d)), k, d) for _ in range(15)); v = np.linspace(-13 if d == 2 else -24, 3.4, 44 if d == 2 else 90); uu = np.exp(v); a = (d + 1 - k) / 2; ex = c5(uu ** a * np.exp(-uu) / gamma(a) * (v[1] - v[0]), uu / np.pi, np.tile(np.array([.7, -.4])[:d], (len(uu), 1)), k, d); print('   d=%d k=%.1f: max of 15 complex mixtures %.6f, shifted extremizer %.6f' % (d, k, m, ex))
 
 M = 2048; ph = np.arange(M) * np.pi / M
 ell = lambda v: np.exp(v[0]) / np.sqrt(np.cosh(v[1]) + np.sinh(v[1]) * np.cos(2 * (ph - v[2])))

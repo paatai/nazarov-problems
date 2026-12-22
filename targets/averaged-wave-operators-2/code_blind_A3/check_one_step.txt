@@ -1,0 +1,12 @@
+n = 4, r_k = 0.01: 1. eigenvalue error / height = 9.15e-01, other eigenvalues: max |lambda| = 0.8776
+   2. sup|phi| on the circle = 4.737, max on supp mu_k = 1.02e-08, |tr phi(S_k)|/n = 0.5000, max ||phi(S_k)e_j|| (|j|<=3) = 2.27e-02
+   3. r = 1e-05, N = 314159: |int g D_N(phi(S'))1 dmu'| = 0.3121 (2/pi*|tr|/n = 0.3183), max ||phi(S')e_j|| = 2.23e-02, max ||phi(S')^*(conj g e_j)|| = 9.81e-04
+n = 4, r_k = 0.001: 1. eigenvalue error / height = 9.15e-01, other eigenvalues: max |lambda| = 0.8776
+   2. sup|phi| on the circle = 4.738, max on supp mu_k = 1.00e-12, |tr phi(S_k)|/n = 0.5000, max ||phi(S_k)e_j|| (|j|<=3) = 2.27e-03
+   3. r = 1e-06, N = 3141592: |int g D_N(phi(S'))1 dmu'| = 0.0796 (2/pi*|tr|/n = 0.3183), max ||phi(S')e_j|| = 5.68e-04, max ||phi(S')^*(conj g e_j)|| = 2.50e-04
+n = 8, r_k = 0.001: 1. eigenvalue error / height = 8.81e-01, other eigenvalues: max |lambda| = 0.8835
+   2. sup|phi| on the circle = 15.420, max on supp mu_k = 1.61e-11, |tr phi(S_k)|/n = 0.5000, max ||phi(S_k)e_j|| (|j|<=3) = 2.88e-03
+   3. r = 1e-06, N = 3141592: |int g D_N(phi(S'))1 dmu'| = 0.2037 (2/pi*|tr|/n = 0.3183), max ||phi(S')e_j|| = 1.84e-03, max ||phi(S')^*(conj g e_j)|| = 6.40e-04
+n = 16, r_k = 0.0001: 1. eigenvalue error / height = 2.47e+00, other eigenvalues: max |lambda| = 0.9950
+   2. sup|phi| on the circle = 15.718, max on supp mu_k = 2.57e-14, |tr phi(S_k)|/n = 0.5000, max ||phi(S_k)e_j|| (|j|<=3) = 4.42e-04
+   3. r = 1e-07, N = 31415926: |int g D_N(phi(S'))1 dmu'| = 0.0061 (2/pi*|tr|/n = 0.3183), max ||phi(S')e_j|| = 8.40e-06, max ||phi(S')^*(conj g e_j)|| = 1.90e-05

@@ -1,2 +1,3 @@
 | Theorem 1, 3 ⇒ 2 (one c > 0, both versions) | VALID, own complete proof | 2 | Section 5.1 |
-| Theorem 1, 2 ⇒ 1 (hence 3 ⇒ 1 and 4 ⇒ 1 for one fixed c) | NOT RECONSTRUCTED: the missing step is stated in Section 5.2 | 2 | Section 5.2 |
+| Theorem 1, 2 ⇒ 1: the main step (from a regular rule that dominates the local errors to a factory with a comparable tail, end points excluded) | VALID, own complete proof (Proposition 5, Corollary 8) | 2 | Section 5.2 |
+| Theorem 1, 2 ⇒ 1 in full (hence 3 ⇒ 1, 4 ⇒ 1) | NOT RECONSTRUCTED: only the reduction at the end points p near 0, 1 is missing (Section 5.3) | 2 | Section 5.3 |

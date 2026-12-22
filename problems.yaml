@@ -21,8 +21,8 @@ problems:
   source_short: Nazarov–Treil'
   year: 1996
   literature_status: SOLVED
-  solution_citation: '- A. Melas, "The Bellman functions of dyadic-like maximal operators and related inequalities", Adv. Math. 192 (2005) 310–340, DOI 10.1016/j.aim.2004.04.013, found the formula by combinatorial arguments. - V. Vasyunin and A. Volberg, "Monge–Ampère equation and Bellman optimization of Carleson embedding theorems", Amer. Math. Soc. Transl. (2) 226 (2009) 195–238, DOI 10.1090/trans2/226/16, arXiv:0803'
-  our_status: No progress yet.
+  solution_citation: 'The exact Bellman function is known. A. Melas, "The Bellman functions of dyadic-like maximal operators and related inequalities", Adv. Math. 192 (2005), 310–340, DOI 10.1016/j.aim.2004.04.013, found the formula; V. Vasyunin, A. Volberg, "Monge–Ampère equation and Bellman optimization of Carleson embedding theorems", Amer. Math. Soc. Transl. (2) 226 (2009), 195–238, DOI 10.1090/trans2/226/16, arXiv:0803.2247, derived it again from the Monge–Ampère equation (both refereed): for f² ≤ F and 0 < M ≤ 1 it is MF/((1 − 2a)²(1 − 4a(1 − M))), where a ∈ [0, 1/4] is the root of f²/F = ((1 − 2a(1 − M))/(1 − 2a))²(1 − 4a)/(1 − 4a(1 − M)).'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
   - label: A. Melas, The Bellman functions of dyadic-like maximal operators and related inequalities, Adv. Math. 192 (2005)
@@ -75,8 +75,8 @@ problems:
   source_short: Nazarov–Treil'
   year: 1996
   literature_status: SOLVED
-  solution_citation: 'M. Bownik and D. Cruz-Uribe, "Extrapolation and factorization of matrix weights", arXiv:2210.09443, Math. Ann. 395 (2026), DOI 10.1007/s00208-026-03465-x. They prove a Rubio de Francia extrapolation theorem for matrix A_p weights, and a Jones-type factorization of matrix A_p weights in terms of matrix A_1 weights. D. Cruz-Uribe''s survey arXiv:2508.13352 says of these problems: "These problems were'
-  our_status: No progress yet.
+  solution_citation: 'Both analogues exist. M. Bownik, D. Cruz-Uribe, "Extrapolation and factorization of matrix weights", Math. Ann. 395 (2026), DOI 10.1007/s00208-026-03465-x (refereed; arXiv:2210.09443, version 4): a Jones factorization of matrix A_p weights in terms of matrix A_1 weights, and Rubio de Francia extrapolation for matrix A_p weights.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
   - label: M. Bownik and D. Cruz-Uribe, Extrapolation and factorization of matrix weights, Math. Ann. 395 (2026)
@@ -94,18 +94,7 @@ problems:
   year: 1997
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every 1 < p < ∞ the uniform two-weight estimate for the Haar multiplier family is equivalent to the list of conditions that is copied from the case p = 2 (joint A_p, the two square-function testing conditions and the two T₀ testing conditions, equivalently the Sawyer-type testing conditions), with comparable constants; the proof combines a characterization by the copied list plus a quadratic A_p condition and a Lai–Treil adjoint testing condition with proofs that the copied list implies both; this contradicts the authors'' unproved 1999 remark (the published counterexamples concern a single multiplier, the Hilbert transform or paraproducts); an expert reading is recommended before any public claim'
-  progress: full
-  result: solved
-  short_title: Two-weight L^p bounds for the Haar multiplier family
-  keywords:
-  - two-weight inequalities
-  - Haar multipliers
-  - martingale transforms
-  - dyadic square function
-  - testing conditions
-  - Bellman functions
-  - quadratic A_p
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for every 1 < p < ∞ the uniform two-weight estimate for the family of all Haar multipliers is equivalent to the list of conditions that is copied from the case p = 2 (joint A_p, the two square-function testing conditions and the two T₀ testing conditions, equivalently the Sawyer-type testing conditions), with comparable constants; the proof combines a characterization by the copied list plus a quadratic A_p condition and a Lai–Treil adjoint testing condition with proofs that the copied list implies both. The result is about the whole family of signs, not about a single multiplier. It runs against the expectation of the authors, which they stated without proof; the known counterexamples concern a single operator, the Hilbert transform or paraproducts. New as far as we can tell; an independent reading by an expert is especially desirable; paper final'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: E. Vuorinen, J. Fourier Anal. Appl. 22 (2016); reports Nazarov's unpublished counterexample, square-function testing
@@ -118,8 +107,19 @@ problems:
     url: https://doi.org/10.1007/s11854-025-0373-4
     locator: Remark 2
   target: haar-lp-two-weight
-  recorded_commit: ee71a66
-  recorded: 2026-12-07 04:58 PT
+  progress: full
+  result: solved
+  short_title: Two-weight L^p bounds for the Haar multiplier family
+  keywords:
+  - two-weight inequalities
+  - Haar multipliers
+  - martingale transforms
+  - dyadic square function
+  - testing conditions
+  - Bellman functions
+  - quadratic A_p
+  recorded: '2026-12-07 04:58 PT'
+  recorded_commit: 'ee71a66'
 - id: N005
   slug: are-the-five-conditions-independent
   title: are the five conditions independent?
@@ -183,8 +183,8 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 1997
   literature_status: SOLVED
-  solution_citation: '- M. Goldberg, "Asymptotic properties of the vector Carleson embedding theorem", Proc. Amer. Math. Soc. 130 (2002) 529–531, DOI 10.1090/S0002-9939-01-06109-3: "The dyadic Carleson embedding operator acting on ℂ^n-valued functions has norm at least C log n." - F. Nazarov, G. Pisier, S. Treil and A. Volberg, "Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts", J. Reine'
-  our_status: No progress yet.
+  solution_citation: 'The norm is of the order log n, n = dim H. Lower bound: M. Goldberg, "Asymptotic properties of the vector Carleson embedding theorem", Proc. Amer. Math. Soc. 130 (2002), 529–531, DOI 10.1090/S0002-9939-01-06109-3; F. Nazarov, G. Pisier, S. Treil, A. Volberg, "Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts", J. Reine Angew. Math. 542 (2002), 147–171, DOI 10.1515/crll.2002.004 (both refereed). The upper bound C log n was known.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
   - label: M. Goldberg, Asymptotic properties of the vector Carleson embedding theorem, Proc. Amer. Math. Soc. 130 (2002)
@@ -201,8 +201,8 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 1997
   literature_status: SOLVED
-  solution_citation: NPTV 2002 (above). The zbMATH review lists "Carleson measures in the upper half-plane" among its objects and says the paper finds "the sharp dimensional estimates for our objects"; the continuous embedding grows like log n. D. Rydhe, "Two more counterexamples to the infinite dimensional Carleson embedding theorem", Int. Math. Res. Not. IMRN 2018, 7655–7680, DOI 10.1093/imrn/rnx120, arXiv:1608.0672
-  our_status: No progress yet.
+  solution_citation: The growth is of the order log n, as for the dyadic operator. F. Nazarov, G. Pisier, S. Treil, A. Volberg, "Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts", J. Reine Angew. Math. 542 (2002), 147–171, DOI 10.1515/crll.2002.004 (refereed). E. Rydhe, "Two more counterexamples to the infinite dimensional Carleson embedding theorem", Int. Math. Res. Not. IMRN 2018, 7655–7680, DOI 10.1093/imrn/rnx120 (refereed; arXiv:1608.06728), Section 1, quotes the bound c log N for the harmonic embedding on H² as the sharp estimate of that paper, and gives an explicit measure with growth at least c(log N)^(1/2).
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
   - label: F. Nazarov, G. Pisier, S. Treil and A. Volberg, Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts, J. Reine Angew. Math. 542 (2002)
@@ -220,8 +220,8 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 1997
   literature_status: SOLVED
-  solution_citation: E. Rydhe, "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Geom. Funct. Anal. 27 (2017) 427–451, DOI 10.1007/s00039-017-0400-4, arXiv:1604.05505. His characterization of fractional-derivative Hankel boundedness by an antianalytic embedding condition yields that the analytic and antianalytic embeddings are not equivalent; the paper says "We answer this question in the negativ
-  our_status: No progress yet.
+  solution_citation: 'Such measures exist. E. Rydhe, "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Geom. Funct. Anal. 27 (2017), 427–451, DOI 10.1007/s00039-017-0400-4 (refereed; arXiv:1604.05505): if H is infinite-dimensional, there is a bounded analytic function φ: 𝔻 → B(H) such that the measure (Dφ)*(Dφ)(1 − |z|²)dA embeds the analytic functions in H²(H), but not the antianalytic ones.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
   - label: E. Rydhe, Vectorial Hankel operators, Carleson embeddings, and notions of BMOA, Geom. Funct. Anal. 27 (2017)
@@ -276,12 +276,12 @@ problems:
   area: Weighted inequalities, Bellman functions and dyadic analysis
   catalog_ids:
   - P018-Q1
-  source: 'Nazarov–Treil–Volberg, Bellman function in stochastic control and harmonic analysis, Borichev, A. A. (ed.) et al., Systems, approximation, singular integral operators, and related topics. Proceedings of the 11th international workshop '
+  source: 'F. Nazarov, S. Treil, A. Volberg, Bellman function in stochastic control and harmonic analysis, in: Systems, Approximation, Singular Integral Operators, and Related Topics (Bordeaux, 2000), Oper. Theory Adv. Appl. 129, Birkhäuser, Basel, 2001, 393–423, DOI 10.1007/978-3-0348-8362-7_16'
   source_short: Nazarov–Treil–Volberg
   year: 2001
   literature_status: SOLVED
-  solution_citation: 'V. Vasyunin and A. Volberg, "The Bellman functions for a certain two-weight inequality: a case study", Algebra i Analiz 18 (2006), no. 2, 24–56; St. Petersburg Math. J. 18 (2007) 201–222, DOI 10.1090/S1061-0022-07-00953-3. Vasyunin''s "Cincinnati lectures on Bellman functions", arXiv:1508.07668, §2, summarizes the result. - Setting: B(x;m,M) = sup |J|^{-1} Σ |(u,h_I)||(v,h_I)| under m² ≤ ⟨u⟩_I⟨v⟩_I'
-  our_status: No progress yet.
+  solution_citation: 'The Bellman function is 16√(uv) − 4uv for uv ≤ 1, so the supersolution of the source is exact and the constant 16 is sharp. V. Vasyunin, A. Volberg, "The Bellman functions for a certain two-weight inequality: a case study", St. Petersburg Math. J. 18 (2007), 201–222, DOI 10.1090/S1061-0022-07-00953-3 (refereed).'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
   - label: 'V. Vasyunin and A. Volberg, The Bellman functions for a certain two-weight inequality: a case study, St. Petersburg Math. J. 18 (2007)'
@@ -306,11 +306,12 @@ problems:
     url: https://doi.org/10.1016/j.aim.2015.11.048
   - label: P. Ivanisvili, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Mem. Eur. Math. Soc. (2026); Bellman functions on simple non-convex plane domains
     url: https://doi.org/10.4171/mems/30
-  papers: [bellman-equation-viscosity]
+  papers:
+  - bellman-equation-viscosity
   target: bellman-equation-solvability
   progress: full
   result: solved
-  short_title: 'Is solvability of the Bellman equation necessary or sufficient? — answered for the reading of the source (viscosity sense): both for convex state spaces with additive gains, where the Bellman function is the least solution; in general necessary (if all internal moves are admissible), but a solution need not give the estimate, and the Bellman function need not be a solution'
+  short_title: 'Solvability of the Bellman equation (viscosity sense): necessary and sufficient for convex state spaces with additive gains, where the Bellman function is the least solution; not sufficient in general'
   keywords:
   - Bellman function
   - viscosity solutions
@@ -397,8 +398,8 @@ problems:
   source_short: Nazarov–Volberg
   year: 2002
   literature_status: SOLVED
-  solution_citation: '- M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, "Two-weight inequality for the Hilbert transform: a real variable characterization, I", Duke Math. J. 163 (2014) 2795–2820, DOI 10.1215/00127094-2826690, arXiv:1201.4319. - M. Lacey, "Two-weight inequality for the Hilbert transform: a real variable characterization, II", Duke Math. J. 163 (2014) 2821–2840, DOI 10.1215/00127094-2826799, arXiv:'
-  our_status: No progress yet.
+  solution_citation: 'The conjecture is true. M. Lacey, E. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, "Two-weight inequality for the Hilbert transform: a real variable characterization, I", Duke Math. J. 163 (2014), 2795–2820, DOI 10.1215/00127094-2826690, and M. Lacey, part II, Duke Math. J. 163 (2014), 2821–2840, DOI 10.1215/00127094-2826799, for measures without common point masses; T. Hytönen, "The two-weight inequality for the Hilbert transform with general measures", Proc. Lond. Math. Soc. 117 (2018), 483–526, DOI 10.1112/plms.12136, for all measures (all refereed).'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
   - label: 'M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, Two-weight inequality for the Hilbert transform: a real variable characterization, I, Duke Math. J. 163 (2014)'
@@ -448,7 +449,7 @@ problems:
   source_short: Volberg–Nazarov
   year: 2004
   literature_status: SOLVED
-  solution_citation: 'A. Agazzi, K. Astala, R. Bañuelos, G. Bruno, G. Cassese, D. Faraco, A. Guerra, M. Hormozi, B. Kirchheim, A. Koski, V. Kovač, J. Kristensen, F. Pasqualotto, I. Prause, E. Saksman, V. Šverák, L. Székelyhidi, R. Tione, A. Volberg, H. Yang, "Sharp Higher Integrability Theory, Part I: The L^p-norm of the Beurling–Ahlfors transform", arXiv:2609.28311v2 (8 Oct 2026; v1 23 Sep 2026; preprint, unrefereed; automated assistance disclosed by the authors), Corollary 2: ∫ B_p(A + Dψ) ≥ ∫ B_p(A) for periodic ψ, where B_p is Burkholder''s function of (|∂f|, |∂̄f|). With A = 0 and φ = ∂̄f: ∫ b(Bφ, φ) ≤ 0 for Burkholder''s function b, every φ ∈ L^p(ℂ) and p ≥ 2, which gives ‖B‖_p ≤ p − 1. The question is methodological; this reaches its aim, without subordination and without heat extensions. A composition with heat extensions is not carried out in the paper. The complete proof was checked independently twice by this project, line by line (2026-12-21; catalog/recheck/sweep2_A.md and catalog/recheck/second_check_N015_N016.md); no gap found. The status does not rest on a computation or on a formalization. The curator is not an author.'
+  solution_citation: 'A. Agazzi, K. Astala, R. Bañuelos, G. Bruno, G. Cassese, D. Faraco, A. Guerra, M. Hormozi, B. Kirchheim, A. Koski, V. Kovač, J. Kristensen, F. Pasqualotto, I. Prause, E. Saksman, V. Šverák, L. Székelyhidi, R. Tione, A. Volberg, H. Yang, "Sharp Higher Integrability Theory, Part I: The L^p-norm of the Beurling–Ahlfors transform", arXiv:2609.28311v2 (8 Oct 2026; v1 23 Sep 2026; preprint, unrefereed; automated assistance disclosed by the authors), Corollary 2: ∫ B_p(A + Dψ) ≥ ∫ B_p(A) for periodic ψ, where B_p is Burkholder''s function of (|∂f|, |∂̄f|). With A = 0 and φ = ∂̄f: ∫ b(Bφ, φ) ≤ 0 for Burkholder''s function b, every φ ∈ L^p(ℂ) and p ≥ 2, which gives ‖B‖_p ≤ p − 1. The question is methodological; this reaches its aim, without subordination and without heat extensions. A composition with heat extensions is not carried out in the paper. The complete proof was checked independently twice by this project, line by line (2026-12-21; catalog/recheck/sweep2_A.md and catalog/recheck/second_check_N015_N016.md); no gap found. The status does not rest on a computation or on a formalization. The curator is not an author. The exact Bellman function was found since then: K. Domelevo, S. Petermichl, "The Bellman function of the Beurling–Ahlfors transform", arXiv:2612.35448 (21 December 2026; preprint, unrefereed; automated assistance disclosed by the authors), Theorem 1; it is the function of Burkholder for differentially subordinate martingales, and heat extensions are not used.'
   our_status: 'found already solved in the literature as to its aim (Agazzi–Astala–Bañuelos and 17 coauthors, 2026 preprint, version 2, Corollary 2; proof checked independently twice by this project): for p ≥ 2, Burkholder''s function b satisfies ∫ b(Bφ, φ) ≤ 0 for every φ ∈ L^p(ℂ), without subordination and without heat extensions, and this gives the sharp norm ‖B‖_p = p − 1 of the Beurling–Ahlfors transform. Not answered: a proof in which Burkholder''s function (or the exact Bellman function) is composed with heat extensions. On the sheet, a verified remark of this project (two independent proofs, both audited): along the heat flow the integral of Burkholder''s function of the pair (Bφ, φ) is in general not monotone, so the most direct proof of this kind is impossible. There is an explicit Lipschitz function f: ℂ → ℂ such that for every p ≠ 2, 1 < p < ∞, the integral ∫ B_p(D e^{tΔ}f) is 0 at t = 0, positive for every t > 0, and tends to 0 as t → ∞ (B_p(Df) = −b(∂f, ∂̄f) for p > 2)'
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
@@ -528,7 +529,9 @@ problems:
   year: 2012
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO to the question as it is written: a bump on one of the two weights is never sufficient, whatever the Young function is, already for the Hilbert transform (elementary example; folklore-level). The version with two one-sided conditions, the separated bump conjecture, is a different question; it is true, see N020; paper final'
+  openness_file: catalog/openness/A1_bellman.md
+  target: mini-observations
   progress: full
   result: disproved
   short_title: Bumping only one weight in two-weight inequalities
@@ -539,10 +542,8 @@ problems:
   - Calderón–Zygmund operators
   - weighted norm inequalities
   - counterexample
-  openness_file: catalog/openness/A1_bellman.md
-  target: mini-observations
-  recorded: 2026-12-06 01:48 PT
-  recorded_commit: 1a36a78
+  recorded: '2026-12-06 01:48 PT'
+  recorded_commit: '1a36a78'
 - id: N019
   slug: how-can-one-bump-general-non-absolutely-continuo
   title: how can one bump general (non-absolutely-continuous) measures?
@@ -585,7 +586,7 @@ problems:
   target: bumps-for-measures
   progress: full
   result: solved
-  short_title: 'Bumping general measures: the A_2 condition with a power 1+ε of a logarithm of the averages gives L²(μ) → L²(ν) bounds for all Calderón–Zygmund operators; a variant contains the Orlicz bumps (the source fixes no notion of bump)'
+  short_title: 'Bumping general measures: A_2 with a (1+ε)-power of a log of the averages suffices for all Calderón–Zygmund operators in L²; a variant contains the Orlicz bumps (the source fixes no notion of bump)'
   keywords:
   - two-weight inequalities
   - bump conditions
@@ -767,10 +768,12 @@ problems:
   - P107-Q2
   source: Ivanisvili–Jaye–Nazarov, Lerner's inequality in arbitrary dimension
   source_short: Ivanisvili–Jaye–Nazarov
-  year: 2013
+  year: 2015
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES, the constant in the lower bound ‖Mf‖_p ≥ (p/(p−1))^{1/p} ‖f‖_p for the uncentered maximal function M is the best possible, on the line and, in every dimension n, for parallelepipeds with sides parallel to n fixed vectors; paper final'
+  openness_file: catalog/openness/A2_weights.md
+  target: maximal-lower-bound
   progress: full
   result: solved
   short_title: Sharpness of (p/(p−1))^{1/p} for the uncentered maximal function
@@ -781,10 +784,8 @@ problems:
   - lower operator norm
   - sharp constants
   - parallelepipeds
-  openness_file: catalog/openness/A2_weights.md
-  target: maximal-lower-bound
-  recorded: 2026-12-06 02:07 PT
-  recorded_commit: ec61b8d
+  recorded: '2026-12-06 02:07 PT'
+  recorded_commit: 'ec61b8d'
 - id: N025
   slug: is-w-a-1-w-a-1-sharp-for-the-weighted-weak-type
   title: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)?
@@ -796,8 +797,8 @@ problems:
   source_short: Nazarov–Reznikov–Vasyunin–Volberg
   year: 2015
   literature_status: SOLVED
-  solution_citation: '- Hilbert transform: Lerner–Nazarov–Ombrosi (= P119), "On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture", Anal. PDE 13 (2020) 1939–1954, arXiv:1710.07700, doi 10.2140/apde.2020.13.1939. Theorem: "There exists \(c''>0\) such that for all \(t\ge1\), \(\varphi_H(t)\ge c''t\log(e+t)\)". - Martingale transforms: Osękowski, "Explicit counterexamples to the weak Muckenhoupt–Wheed'
-  our_status: No progress yet.
+  solution_citation: 'Yes, in both settings. Hilbert transform: A. K. Lerner, F. Nazarov, S. Ombrosi, "On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture", Anal. PDE 13 (2020), 1939–1954, DOI 10.2140/apde.2020.13.1939, Theorem 1.1. Dyadic martingale transforms with signs ±1: A. Osękowski, "Explicit counterexamples to the weak Muckenhoupt–Wheeden conjecture", Math. Z. 298 (2021), 1727–1734, DOI 10.1007/s00209-020-02656-9, Theorem 1.1 (both refereed). For martingale transforms also P. Ivanisvili, A. Volberg, arXiv:1711.10578 (2017, unrefereed), Theorem 3.2.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A2_weights.md
   solution_refs:
   - label: A. K. Lerner, F. Nazarov and S. Ombrosi, On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture, Anal. PDE 13 (2020)
@@ -1015,8 +1016,8 @@ problems:
   source_short: Nazarov–Petermichl–Treil–Volberg
   year: 2017
   literature_status: SOLVED
-  solution_citation: '- Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", Invent. Math. (online 15 Dec 2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961 (Feb 2024). - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\). - Lower bounds are also proved for a'
-  our_status: No progress yet.
+  solution_citation: 'No; the sharp exponent is 3/2. K. Domelevo, S. Petermichl, S. Treil, A. Volberg, "The matrix A_2 conjecture fails, i.e. 3/2 > 1", Invent. Math. (online 15 December 2026), DOI 10.1007/s00222-026-01466-w (refereed; arXiv:2402.06961), Theorem 1.1: for all large Q there are a real 2×2 weight W with [W] ≤ Q and a function g ≠ 0 with ‖Hg‖ ≥ cQ^(3/2)‖g‖ in L²(W), H the Hilbert transform. This matches the upper bound of F. Nazarov, S. Petermichl, S. Treil, A. Volberg, Adv. Math. 318 (2017), for all Calderón–Zygmund operators.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/A2_weights.md
   solution_refs:
   - label: K. Domelevo, S. Petermichl, S. Treil and A. Volberg, The matrix A_2 conjecture fails, i.e. 3/2 > 1, Invent. Math. (2026); arXiv:2402.06961
@@ -1157,8 +1158,8 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 2003
   literature_status: SOLVED
-  solution_citation: '- Jaye–Nazarov, "Three revolutions in the kernel are worse than one", IMRN 2018, doi 10.1093/imrn/rnx101, arXiv:1307.3678 (= P094), Thm 1.1 and §8. For \(K(z)=\bar z/z^2\) there is a purely unrectifiable probability measure with \(\mu(B(z,r))\le Cr\) and \(\mathcal H^1(\operatorname{supp}\mu)<\infty\). Its \(T_\mu\) is bounded on \(L^2(\mu)\), yet \(T_\mu(1)\) fails to exist as a principal value \'
-  our_status: No progress yet.
+  solution_citation: 'No. B. Jaye, F. Nazarov, "Three revolutions in the kernel are worse than one", Int. Math. Res. Not. IMRN 2018, DOI 10.1093/imrn/rnx101 (refereed; arXiv:1307.3678), Theorem 1.1 and Section 8: for the odd smooth kernel z̄/z² on ℂ there is a purely unrectifiable probability measure μ with μ(B(z,r)) ≤ Cr whose operator is bounded on L²(μ), although the principal values of T(μ) do not exist μ-almost everywhere. Analogues in other dimensions: J. Mateu, L. Prat, Ann. Fenn. Math. 46 (2021); B. Jaye, M. Vempati, Proc. Amer. Math. Soc. 152 (2024).'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/B_riesz.md
   solution_refs:
   - label: B. Jaye and F. Nazarov, Three revolutions in the kernel are worse than one, Int. Math. Res. Not. IMRN 2018
@@ -1286,8 +1287,8 @@ problems:
   source_short: Nazarov–Peres–Volberg
   year: 2008
   literature_status: SOLVED
-  solution_citation: 'Bateman–Volberg, "An estimate from below for the Buffon needle probability of the four-corner Cantor set", Math. Res. Lett. 17 (2010), no. 5, 959–967, doi 10.4310/MRL.2010.v17.n5.a12, proves \(\mathrm{Fav}(\mathcal K_n)\ge c\log n/n\). Dąbrowski (arXiv:2610.35502) notes the \(1/n\) rate "initially … was conjectured to be sharp. Surprisingly, Bateman and Volberg … found a geometric argument giving '
-  our_status: No progress yet.
+  solution_citation: 'No. M. Bateman, A. Volberg, "An estimate from below for the Buffon needle probability of the four-corner Cantor set", Math. Res. Lett. 17 (2010), no. 5, 959–967, DOI 10.4310/MRL.2010.v17.n5.a12 (refereed): Fav(K_n) ≥ c log n / n. By an unrefereed preprint of 2026 the exact order is log n / n, see N038.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/B_riesz.md
   solution_refs:
   - label: M. Bateman and A. Volberg, An estimate from below for the Buffon needle probability of the four-corner Cantor set, Math. Res. Lett. 17 (2010)
@@ -1380,8 +1381,8 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 2010
   literature_status: SOLVED
-  solution_citation: 'Lacey–Sawyer–Uriarte-Tuero, "A two weight inequality for the Hilbert transform assuming an energy hypothesis", J. Funct. Anal. 263 (2012), DOI 10.1016/j.jfa.2012.04.019, arXiv:1001.4043: a counterexample shows that the pivotal condition is not necessary. The final characterization (next block) uses energy conditions instead.'
-  our_status: No progress yet.
+  solution_citation: 'No. M. Lacey, E. Sawyer, I. Uriarte-Tuero, "A two weight inequality for the Hilbert transform assuming an energy hypothesis", J. Funct. Anal. 263 (2012), DOI 10.1016/j.jfa.2012.04.019 (refereed; arXiv:1001.4043), section "A Counterexample to the Pivotal Conditions": a pair of measures for which the Hilbert transform is bounded and the pivotal condition fails.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/B_riesz.md
   solution_refs:
   - label: M. Lacey, E. Sawyer and I. Uriarte-Tuero, A two weight inequality for the Hilbert transform assuming an energy hypothesis, J. Funct. Anal. 263 (2012)
@@ -1398,8 +1399,8 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 2010
   literature_status: SOLVED
-  solution_citation: '- Lacey–Sawyer–Shen–Uriarte-Tuero, Duke Math. J. 163 (2014) 2795–2820, doi 10.1215/00127094-2826690, and Lacey, Duke Math. J. 163 (2014) 2821–2840, doi 10.1215/00127094-2826799: the characterization for measures without common point masses. - Hytönen, "The two-weight inequality for the Hilbert transform with general measures", Proc. LMS 117 (2018) 483–526, doi 10.1112/plms.12136: general measures.'
-  our_status: No progress yet.
+  solution_citation: 'Yes. M. Lacey, E. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, "Two-weight inequality for the Hilbert transform: a real variable characterization, I", Duke Math. J. 163 (2014), 2795–2820, DOI 10.1215/00127094-2826690, and M. Lacey, part II, Duke Math. J. 163 (2014), 2821–2840, DOI 10.1215/00127094-2826799, for measures without common point masses; T. Hytönen, "The two-weight inequality for the Hilbert transform with general measures", Proc. Lond. Math. Soc. 117 (2018), 483–526, DOI 10.1112/plms.12136, for all measures, with the appropriate form of the A_2 condition (all refereed).'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/B_riesz.md
   solution_refs:
   - label: 'M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, Two-weight inequality for the Hilbert transform: a real variable characterization, I, Duke Math. J. 163 (2014)'
@@ -1418,13 +1419,14 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 2010
   literature_status: SOLVED
-  solution_citation: 'C. Grigoriadis, M. Paparizos, G. Psaromiligkos, "A direct proof of the equivalence of the A2 and the Helson–Szegő conditions", arXiv:2610.32922 (23 Oct 2026; preprint, unrefereed), Theorem 1; the direction A2 ⇒ HS is Proposition 3.1 (on the circle; the line follows by the Cayley map, §1.1). Direct (no weighted norm inequality for H): an explicit superharmonic function gives |∫ f log w| ≤ M‖f‖₁ + (π/2+η)‖Hf‖₁ (Prop. 2.8), and Hahn–Banach gives u, v with ‖v‖∞ ≤ α(Q_w) < π/2. Not constructive. Confirmed by two independent checks of the project (2026-12-20/21).'
-  our_status: found already solved in the literature (Grigoriadis–Paparizos–Psaromiligkos 2026 preprint, checked independently twice)
+  solution_citation: C. Grigoriadis, M. Paparizos, G. Psaromiligkos, "A direct proof of the equivalence of the A2 and the Helson–Szegő conditions", arXiv:2610.32922v1 (23 October 2026; preprint, unrefereed), Theorem 1; the direction A₂ ⇒ HS is Proposition 3.1, on the circle; the line follows by the Cayley map (§1.1). An explicit superharmonic function gives |∫ f log w| ≤ M‖f‖₁ + (π/2 + η)‖Hf‖₁ for real trigonometric polynomials f of mean zero (Proposition 2.8); with the reverse Hölder inequality and the Hahn–Banach theorem one gets log w = u + Hv with ‖v‖_∞ < π/2. The complete proof was read by two readers of this project (20 and 22 December 2026; catalog/recheck/second_check_N044.md and catalog/recheck/deep_check_N044_B.md); no gap found.
+  our_status: found already solved in the literature (Grigoriadis–Paparizos–Psaromiligkos 2026 preprint, version 1, Theorem 1 and Proposition 3.1; complete proof read by two readers of this project). There is a proof that A₂ implies the Helson–Szegő condition without any weighted norm inequality, neither for the Hilbert transform nor for a maximal operator. It is not constructive (Hahn–Banach theorem), but quantitative. No result of our own
   openness_file: catalog/openness/B_riesz.md
   solution_refs:
   - label: C. Grigoriadis, M. Paparizos, G. Psaromiligkos, A direct proof of the equivalence of the A2 and the Helson–Szegő conditions, arXiv:2610.32922 (2026; preprint)
     url: https://arxiv.org/abs/2610.32922
     locator: Theorem 1, Proposition 3.1
+  short_title: 'A₂ implies the Helson–Szegő condition: a direct proof without weighted bounds for the Hilbert transform'
 - id: N045
   slug: unboundedness-of-the-s-riesz-transform-of-s-dime
   title: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\)
@@ -1541,8 +1543,8 @@ problems:
   source_short: Jaye–Nazarov–Volberg
   year: 2012
   literature_status: SOLVED
-  solution_citation: '- JNRT, Mem. AMS 266 (2020), arXiv:1602.02821, Theorem 4.1. Let \(s\in(d-1,d)\) and let \(\mu\) be finite with growth. If \(|\langle\mathcal R(f\mu),1\rangle_\mu|\le\|f\|_{L^2(\mu)}\sqrt{\mu(\mathbb R^d)}\) for all mean-zero \(f\in\operatorname{Lip}_0\), then \(\sum_{Q\in\mathcal D}D_\mu(Q)^2\mu(Q)\le C\mu(\mathbb R^d)\) "where \(C>0\) depends only on \(s\) and \(d\)". - From \(\|R\mu\|_{L^\infty}'
-  our_status: No progress yet.
+  solution_citation: Yes, with κ = 1. B. Jaye, F. Nazarov, M. C. Reguera, X. Tolsa, "The Riesz transform of codimension smaller than one and the Wolff energy", Mem. Amer. Math. Soc. 266 (2020), no. 1293, DOI 10.1090/memo/1293 (refereed; arXiv:1602.02821), Theorem 4.1. If s ∈ (d − 1, d) and ‖Rμ‖_∞ ≤ 1, then μ has growth of order s and bounded truncations, so by antisymmetry the hypothesis of the theorem holds with a constant, and ∫W dμ ≤ C(s,d) μ(ℝ^d) for the Wolff energy W. Since W(x) ≥ Δ² ℒ(E(x,Δ)), Chebyshev's inequality gives μ{ℒ(E(x,Δ)) > T} ≤ CΔ^(−2)T^(−1)μ(ℝ^d). This short deduction is ours; the paper does not state it.
+  our_status: found already solved in the literature (immediate consequence of a refereed theorem that the paper does not state; the short deduction is ours)
   openness_file: catalog/openness/B_riesz.md
   solution_refs:
   - label: B. Jaye, F. Nazarov, M. C. Reguera and X. Tolsa, The Riesz transform of codimension smaller than one and the Wolff energy, Mem. Amer. Math. Soc. 266 (2020), no. 1293
@@ -1907,8 +1909,8 @@ problems:
   source_short: Jaye–Nazarov
   year: 2016
   literature_status: SOLVED
-  solution_citation: 'Jaye–Nazarov–Tolsa, "The measures with an associated square function operator bounded in \(L^2\)", Adv. Math. 339 (2018) 60–112, doi 10.1016/j.aim.2018.09.025, arXiv:1612.04754 (= P110), Theorem 1.3 (`equivalences`). For non-atomic \(\mu\) the following are equivalent: - (i) all CZOs with smooth odd \(s\)-dimensional kernels are bounded; - (ii) all Mattila–Preiss CZOs are bounded; - (iii) the squa'
-  our_status: No progress yet.
+  solution_citation: 'Yes. B. Jaye, F. Nazarov, X. Tolsa, "The measures with an associated square function operator bounded in L²", Adv. Math. 339 (2018), 60–112, DOI 10.1016/j.aim.2018.09.025 (refereed; arXiv:1612.04754), Theorem 1.3: for a non-atomic measure μ and an integer dimension s, all operators with smooth odd s-dimensional Calderón–Zygmund kernels are bounded on L²(μ) if and only if μ has growth of order s and satisfies the Jones energy condition whose sufficiency was proved by D. Girela-Sarrión.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/B_riesz.md
   solution_refs:
   - label: B. Jaye, F. Nazarov, X. Tolsa, The measures with an associated square function operator bounded in L², Adv. Math. 339 (2018)
@@ -2311,7 +2313,7 @@ problems:
   target: skeleton-topology-2
   progress: full
   result: solved
-  short_title: 'Skeleton of the gradient flow of the Gaussian entire function: almost sure topological restrictions on finite parts (finite sets of basins: yes, no vertex of degree one; finite subgraphs: none; induced subgraphs: open)'
+  short_title: 'Skeleton of the gradient flow of the Gaussian entire function: a.s. restrictions on finite parts (finite sets of basins: no vertex of degree one; finite subgraphs: none; induced subgraphs: open)'
   keywords:
   - Gaussian entire function
   - gradient flow
@@ -2508,8 +2510,8 @@ problems:
   source_short: Nazarov–Sodin
   year: 2010
   literature_status: SOLVED
-  solution_citation: '- Ghosh–Nishry, "Gaussian complex zeroes on the hole event: the emergence of a forbidden region", Comm. Pure Appl. Math. 72 (2019), DOI 10.1002/cpa.21800, arXiv:1609.00084, Zbl 1417.30002. - Thm 1: $\mathbb E[n(\varphi;r)\mid n(r)=0]=r^2\int\varphi\,d\mu_0+O(r\log^2r)$ for smooth $\varphi$, with $\mu_0=e\,m_{\{|w|=1\}}+\mathbf 1_{\{|w|\ge\sqrt e\}}\frac{dm}{\pi}$. - Thm 2: the annulus $r<|z|<\sqrt'
-  our_status: No progress yet.
+  solution_citation: 'Solved to leading order. S. Ghosh, A. Nishry, "Gaussian complex zeros on the hole event: the emergence of a forbidden region", Comm. Pure Appl. Math. 72 (2019), DOI 10.1002/cpa.21800 (refereed; arXiv:1609.00084), Theorems 1 and 2: for fixed λ > 1 the conditional mean number of zeros in the disc of radius λr, given that the disc of radius r has none, is (max(e, λ²) + o(1))r²; the annulus r < |z| < √e·r is asymptotically free of zeros.'
+  our_status: found already solved in the literature to leading order (refereed); no result of our own
   openness_file: catalog/openness/C1_random_zeros.md
   solution_refs:
   - label: 'S. Ghosh, A. Nishry, Gaussian complex zeros on the hole event: the emergence of a forbidden region, Comm. Pure Appl. Math. 72 (2019)'
@@ -2525,8 +2527,8 @@ problems:
   source_short: Nazarov–Sodin
   year: 2010
   literature_status: SOLVED
-  solution_citation: '- Nishry–Wennman, "The forbidden region for random zeros: appearance of quadrature domains", Comm. Pure Appl. Math. (2023/24), DOI 10.1002/cpa.22142, arXiv:2009.08774. - Main theorem: the asymptotics hold with $\kappa(G)$ given by an explicit potential-theoretic minimization (balayage / obstacle problem). The conditional zero-free "forbidden region" is a quadrature domain. - For "disk-like" domain'
-  our_status: No progress yet.
+  solution_citation: 'Solved for Jordan domains G with piecewise C² boundary without cusps. A. Nishry, A. Wennman, "The forbidden region for random zeros: appearance of quadrature domains", Comm. Pure Appl. Math. 77 (2024), DOI 10.1002/cpa.22142 (refereed; arXiv:2009.08774), Theorem 9.1: the probability that rG has no zeros is exp(−(κ(G) + o(1))r⁴), where κ(G) is given by an explicit extremal problem of potential theory (an obstacle problem). Not treated: domains with cusps and domains that are not Jordan domains.'
+  our_status: found already solved in the literature for Jordan domains with piecewise C² boundary without cusps (refereed); no result of our own
   openness_file: catalog/openness/C1_random_zeros.md
   solution_refs:
   - label: 'A. Nishry, A. Wennman, The forbidden region for random zeros: appearance of quadrature domains, Comm. Pure Appl. Math. 77 (2024)'
@@ -2664,7 +2666,7 @@ problems:
   target: gef-linear-statistics-critical
   progress: full
   result: solved
-  short_title: 'Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function: first-order asymptotics for all t except one boundary case (at t ≍ r: a free energy without closed formula)'
+  short_title: 'Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function: first-order asymptotics for all t except one boundary case (t ≍ r: a free energy, no closed formula)'
   keywords:
   - Gaussian entire function
   - random zeros
@@ -2690,13 +2692,14 @@ problems:
   source_short: Nazarov–Nishry–Sodin
   year: 2013
   literature_status: SOLVED
-  solution_citation: 'A. Nishry, E. Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380v2 (23 May 2024; v1 28 Mar 2024; preprint, unrefereed), Definition 1.3, Theorem 1.4, Remark 1.5: every unbounded critical-regular Gaussian analytic function satisfies F(D) = C almost surely. This answers Question 1.4 when "decaying regularly" is read as critical-regular (a_n = n^{-1/2}(log(n+1))^{-β}ω(log(n+1)), β ∈ [1/2,1], ω slowly varying); for this class the conditions (1.1) are those of Remark 1.5 and imply unboundedness. Confirmed by two independent checks of the project (2026-12-20).'
-  our_status: found already solved in the literature (Nishry–Paquette 2024 preprint, checked independently twice)
+  solution_citation: 'A. Nishry, E. Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380v2 (23 May 2024; v1 28 March 2024; preprint, unrefereed), Definition 1.3, Theorem 1.4, Remark 1.5: every unbounded critical-regular Gaussian analytic function satisfies F(𝔻) = ℂ almost surely. This answers Question 1.4 when "decaying regularly" is read as critical-regular (a_n = n^{-1/2}(log(n+1))^{-β}ω(log(n+1)), β ∈ [1/2,1], ω slowly varying); for this class the conditions (1.1) are those of Remark 1.5 and imply unboundedness. The proof was read by two readers of this project: with all estimates (22 December 2026; catalog/recheck/deep_check_N079_A.md, with repairs of several slips in print) and without redoing every constant (20 December 2026; catalog/recheck/second_check_N079.md); no gap found.'
+  our_status: 'found already solved in the literature (Nishry–Paquette 2024 preprint, version 2, Theorem 1.4; proof read by two readers of this project, by one of them with all estimates): yes, F(𝔻) = ℂ almost surely for a_n = n^{-1/2}(log(n+1))^{-β}ω(log(n+1)), β ∈ [1/2, 1], ω slowly varying, which is the natural meaning of "decaying regularly". Not covered: regular-looking sequences outside this class, general sequences (Kahane''s question), Rademacher coefficients. No result of our own'
   openness_file: catalog/openness/C1_random_zeros.md
   solution_refs:
   - label: 'A. Nishry, E. Paquette, The image of random analytic functions: coverage of the complex plane via branching processes, arXiv:2403.19380 (2024; preprint)'
     url: https://arxiv.org/abs/2403.19380
     locator: Definition 1.3, Theorem 1.4, Remark 1.5
+  short_title: Unbounded Gaussian Taylor series with regularly decaying coefficients in the critical regime take every complex value in the unit disc
 - id: N080
   slug: sharp-exponent-in-the-distributional-inequality
   title: Sharp exponent in the distributional inequality for Rademacher Fourier series
@@ -2811,8 +2814,11 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — both questions answered. (a) The wavelength is the slowest possible scale: if the positivity set occupies at most C/log λ_i of discs of radius r_i centred at zeros, then r_i sqrt(λ_i) stays bounded, on every smooth closed surface; on the round sphere a sequence of radii is admissible if and only if r_i sqrt(λ_i) is bounded. More precisely, for large λ, on discs of radius R ≥ λ^(-1/2) whose concentric half-disc meets the positivity set, the fraction is at least (b/log λ)(1 + (log min(R sqrt(λ), log λ))^2) (third pass, new as far as we can tell; the counting step is known on the square grid from the theory of optimal channel networks). (b) YES: for every c > 0 and all large n there is a nonzero spherical harmonic of degree n vanishing at the north pole whose positive set occupies at most 8.1k/log of the eigenvalue of the cap of radius c/n when c < j_{k,1}, the first zero of J_k (for c < j_{0,1}, about 2.405: at most 17/log n); the thresholds are sharp for the star-shaped sign patterns used, and radii c_n/n with c_n tending to infinity slowly give a fraction at most 4.04 max(1, log log n)/log n, which tends to 0 (first and second pass). Open: the exact order of the smallest fraction on discs of radius K wavelengths as a function of K (between (log K)^2 and K, divided by log λ)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — both questions answered. (a) The wavelength is the slowest possible scale: if the positivity set occupies at most C/log λ_i of discs of radius r_i centred at zeros, then r_i sqrt(λ_i) stays bounded, on every smooth closed surface; on the round sphere a sequence of radii is admissible if and only if r_i sqrt(λ_i) is bounded. More precisely, for large λ, on discs of radius R ≥ λ^(-1/2) whose concentric half-disc meets the positivity set, the fraction is at least (b/log λ)(1 + (log min(R sqrt(λ), log λ))^2) (new as far as we can tell; the counting step is known on the square grid from the theory of optimal channel networks). (b) YES: for every c > 0 and all large n there is a nonzero spherical harmonic of degree n vanishing at the north pole whose positive set occupies at most 8.1k/log of the eigenvalue of the cap of radius c/n when c < j_{k,1}, the first zero of J_k (for c < j_{0,1}, about 2.405: at most 17/log n); the thresholds are sharp for the star-shaped sign patterns used, and radii c_n/n with c_n tending to infinity slowly give a fraction at most 4.04 max(1, log log n)/log n, which tends to 0. Open: the exact order of the smallest fraction on discs of radius K wavelengths as a function of K (between (log K)^2 and K, divided by log λ)'
   openness_file: catalog/openness/C2_nodal.md
+  papers:
+  - quasisymmetry-scale
+  - local-asymmetry-sharp
   target: quasisymmetry-scale
   progress: full
   result: solved
@@ -2875,8 +2881,8 @@ problems:
   source_short: Nazarov–Polterovich–Sodin
   year: 2004
   literature_status: SOLVED
-  solution_citation: 'Chanillo, Logunov, Malinnikova, Mangoubi, "Local version of Courant''s nodal domain theorem", J. Differential Geom. 126 (2024), no. 1, 49–63, arXiv:2008.00677. Main theorem, verified in the source, for a $C^1$ metric: for any ball $B_{2r}$ and any component $\Omega_i$ of $B_{2r}\setminus Z_u$ meeting $B_r$, "$|\Omega_i|\ge c\min(\lambda^{-n/2}, r^n/(\sqrt\lambda\log\lambda)^{n-1})$". Components of '
-  our_status: No progress yet.
+  solution_citation: 'k = n/2, and this is sharp. S. Chanillo, A. Logunov, E. Malinnikova, D. Mangoubi, "Local version of Courant''s nodal domain theorem", J. Differential Geom. 126 (2024), no. 1, 49–63, DOI 10.4310/jdg/1707767334 (refereed; arXiv:2008.00677), Theorem 1.2: a component Ω of the complement of the nodal set in a ball of radius 2r that meets the concentric ball of radius r satisfies |Ω| ≥ c·min(λ^(−n/2), r^n/(√λ log λ)^(n−1)). Products of sines on the flat torus show that n/2 cannot be lowered (Section 1).'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/C2_nodal.md
   solution_refs:
   - label: S. Chanillo, A. Logunov, E. Malinnikova, D. Mangoubi, Local version of Courant's nodal domain theorem, J. Differential Geom. 126 (2024)
@@ -3090,8 +3096,8 @@ problems:
   source_short: Nazarov–Sodin
   year: 2010
   literature_status: SOLVED
-  solution_citation: 'Muirhead & Wigman, "The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration", Probab. Theory Related Fields (2025), DOI 10.1007/s00440-025-01367-8, arXiv:2406.09659. Proposition p:ce combined with Proposition p:lu(iii), verified in the source: for random spherical harmonics $T_\ell$, all $t\ge t''>0$ and $r\in[1/\ell,\pi]$, $\mathbb P(\'
-  our_status: No progress yet.
+  solution_citation: 'Yes. S. Muirhead, I. Wigman, "The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration", Probab. Theory Related Fields 194 (2026), DOI 10.1007/s00440-025-01367-8 (refereed; arXiv:2406.09659), Proposition 4.7 with Proposition 4.6(iii) (numbering of arXiv version 2): the probability that the excursion set above a fixed positive level crosses a given annulus of fixed size is O(n^(−1/2)(log n)^(2+δ)). The statement on diameters follows by a union bound over boundedly many annuli; the paper states the version for areas.'
+  our_status: found already solved in the literature (refereed; the last step, a union bound, is routine and is not stated in the paper); no result of our own
   openness_file: catalog/openness/C2_nodal.md
   solution_refs:
   - label: 'S. Muirhead, I. Wigman, The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration, Probab. Theory Related Fields 194 (2026)'
@@ -3645,34 +3651,35 @@ problems:
   area: Convex and geometric analysis
   catalog_ids:
   - P025-Q1
-  source: Bobkov–Nazarov, Large deviations of typical linear functionals on a convex body with conditional basis, Giné, Evariste (ed.) et al., Stochastic inequalities and applications. Selected papers presented at the Euroconference on ``Stochastic inequalities an
+  source: 'S. G. Bobkov, F. L. Nazarov, Large deviations of typical linear functionals on a convex body with unconditional basis, in: Stochastic Inequalities and Applications, Progr. Probab. 56, Birkhäuser, Basel, 2003, 3–13, DOI 10.1007/978-3-0348-8069-5_1'
   source_short: Bobkov–Nazarov
   year: 2003
   literature_status: SOLVED
-  solution_citation: '- B. Letwin, D. Mikulincer, "Dimension-free Gaussian tail estimates for linear functionals on convex bodies", arXiv:2605.10939 (May 2026). Every centered convex body K ⊂ R^n of volume 1 admits an orthonormal set Θ with |Θ| ≥ 9n/10 such that c√p‖⟨·,v⟩‖₂ ≤ ‖⟨·,v⟩‖_p ≤ C√p‖⟨·,v⟩‖₂ for all v ∈ Θ and p ≥ 1, so ‖⟨·,v⟩‖_{ψ₂} ≤ C′‖⟨·,v⟩‖₂. - For isotropic K, ‖⟨·,v⟩‖₂ = L_K ≤ C by B. Klartag, J. Lehec, "Af'
-  our_status: No progress yet.
+  solution_citation: 'Yes. B. Letwin, D. Mikulincer, "Dimension-free Gaussian tail estimates for linear functionals on convex bodies", arXiv:2605.10939v1 (11 May 2026; preprint, unrefereed), Theorem 1.1: every centered convex body K ⊂ ℝⁿ of volume one has at least 9n/10 orthonormal directions θ with ‖⟨·,θ⟩‖_{ψ₂} ≤ C‖⟨·,θ⟩‖₂, C universal. For isotropic K one has ‖⟨·,θ⟩‖₂ = L_K, which is bounded by B. Klartag, J. Lehec, Geom. Funct. Anal. 35 (2025), 1147–1168, DOI 10.1007/s00039-025-00718-w. The complete proof was checked independently twice by this project (2026-12-22; catalog/recheck/deep_check_N102_A.md and catalog/recheck/deep_check_N102_B.md); no gap found. Most directions do not have the property (normalized ℓ₁-ball, in the source). A variant that uses the same key estimate: A. Giannopoulos, M. Pafis, N. Tziotziou, Commun. Contemp. Math. (online 22 December 2026), DOI 10.1142/S0219199726501002 (refereed; arXiv:2608.10241), Theorem 1.1.'
+  our_status: 'found already solved in the literature (Letwin–Mikulincer 2026 preprint, version 1, Theorem 1.1; proof checked independently twice by this project): there is a universal constant C such that every isotropic convex body K ⊂ ℝⁿ has a direction θ with ‖⟨·,θ⟩‖_{ψ₂} ≤ C, even at least 9n/10 orthonormal ones. No result of our own'
   openness_file: catalog/openness/D_convex.md
   solution_refs:
-  - label: B. Letwin, D. Mikulincer, Dimension-free Gaussian tail estimates for linear functionals on convex bodies, arXiv:2605.10939 (2026)
+  - label: B. Letwin, D. Mikulincer, Dimension-free Gaussian tail estimates for linear functionals on convex bodies, arXiv:2605.10939 (2026; preprint)
     url: https://arxiv.org/abs/2605.10939
     locator: Theorem 1.1
   - label: B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's bound, Geom. Funct. Anal. 35 (2025)
     url: https://doi.org/10.1007/s00039-025-00718-w
-  - label: A. Giannopoulos, M. Pafis, N. Tziotziou, Geometry of the subgaussian body of an isotropic convex body, arXiv:2608.10241 (2026)
-    url: https://arxiv.org/abs/2608.10241
-    locator: Theorem 1.1 and the remark after it (second proof)
+  - label: A. Giannopoulos, M. Pafis, N. Tziotziou, Geometry of the subgaussian body of an isotropic convex body, Commun. Contemp. Math. (2026); a variant with the same key estimate
+    url: https://doi.org/10.1142/S0219199726501002
+    locator: Theorem 1.1
+  short_title: Every isotropic convex body has a subgaussian direction with a universal constant, even 9n/10 orthonormal ones
 - id: N103
   slug: 1-3-without-unconditionality
   title: (1.3) without unconditionality
   area: Convex and geometric analysis
   catalog_ids:
   - P027-Q1
-  source: 'Bobkov–Nazarov, On convex bodies and log-concave probability measures with unconditional basis, Milman, V. D. (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2001--2002. Berlin: Springer (ISBN 3-54'
+  source: 'S. G. Bobkov, F. L. Nazarov, On convex bodies and log-concave probability measures with unconditional basis, in: Geometric Aspects of Functional Analysis (2001–2002), Lecture Notes in Math. 1807, Springer, Berlin, 2003, 53–69'
   source_short: Bobkov–Nazarov
   year: 2003
   literature_status: SOLVED
-  solution_citation: '- G. Paouris, "Concentration of mass on convex bodies", Geom. Funct. Anal. 16 (2006) 1021–1049, DOI 10.1007/s00039-006-0584-5: vol{x ∈ K : |x| ≥ c₁t√n·L_K} ≤ e^{−t√n} for t ≥ 1, for every isotropic K. - With L_K ≤ C (Klartag–Lehec, GAFA 2025, DOI 10.1007/s00039-025-00718-w), this gives (1.3) with t₀ = c₁C and c = 1/(c₁C). - Conversely, (1.3) forces L_K = O(1), since |x| concentrates around √n·L_K.'
-  our_status: No progress yet.
+  solution_citation: 'Yes. G. Paouris, "Concentration of mass on convex bodies", Geom. Funct. Anal. 16 (2006), 1021–1049, DOI 10.1007/s00039-006-0584-5: the volume of {x ∈ K : |x| ≥ Ct√n·L_K} is at most e^(−t√n) for every isotropic K and t ≥ 1; and L_K is bounded by an absolute constant, by B. Klartag, J. Lehec, "Affirmative resolution of Bourgain''s slicing problem using Guan''s bound", Geom. Funct. Anal. 35 (2025), 1147–1168, DOI 10.1007/s00039-025-00718-w (both refereed). The two theorems together give the statement.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/D_convex.md
   solution_refs:
   - label: G. Paouris, Concentration of mass on convex bodies, Geom. Funct. Anal. 16 (2006)
@@ -3771,7 +3778,7 @@ problems:
   source_short: Nazarov–Petrov–Ryabogin–Zvavitch
   year: 2009
   literature_status: SOLVED
-  solution_citation: 'Positive answer in every dimension. "The symmetric Mahler conjecture and its equality cases", manuscript without named human authors, dated 22 September 2026, made public on 6 October 2026, version 1, 26 pp., DOI 10.83295/35f2-3xu3 (unrefereed; automated assistance disclosed by the authors), Theorem 1.1: for every integer n ≥ 1 and every origin-symmetric convex body K ⊂ ℝⁿ, |K||K°| ≥ 4ⁿ/n!, with equality if and only if K is an invertible linear image of a Hanner polytope. The complete proof (Sections 2–8) was read independently by two readers of this project, line by line, the inequality as well as the equality cases (2026-12-21; catalog/recheck/deep_check_N106_A.md and catalog/recheck/deep_check_N106_B.md); no gap found. The inequality uses only textbook facts; the equality cases use in addition Corollary 7.4 of A. B. Hansen and Å. Lima, Acta Math. 146 (1981), whose statement was compared with the source. The status does not rest on a computation or on the machine-checked formalization that accompanies the manuscript. No objection was found (December 2026). The curator is not an author.'
+  solution_citation: 'Positive answer in every dimension. "The symmetric Mahler conjecture and its equality cases", manuscript without named human authors, dated 22 September 2026, made public on 6 October 2026, version 1, 26 pp., DOI 10.83295/35f2-3xu3 (unrefereed; automated assistance disclosed by the authors), Theorem 1.1: for every integer n ≥ 1 and every origin-symmetric convex body K ⊂ ℝⁿ, |K||K°| ≥ 4ⁿ/n!, with equality if and only if K is an invertible linear image of a Hanner polytope. The complete proof (Sections 2–8) was read independently by two readers of this project, line by line, the inequality as well as the equality cases (2026-12-21; catalog/recheck/deep_check_N106_A.md and catalog/recheck/deep_check_N106_B.md); no gap found. The inequality uses only textbook facts; the equality cases use in addition Corollary 7.4 of A. B. Hansen and Å. Lima, Acta Math. 146 (1981), whose statement was compared with the source. The status does not rest on a computation or on the machine-checked formalization that accompanies the manuscript. No objection was found (December 2026). The curator is not an author. A more general theorem, with the same equality cases: M. Fradelizi, C. Lin, "On the symmetric Mahler conjecture in Funk geometry", arXiv:2612.35348 (21 December 2026; preprint, unrefereed; automated assistance disclosed by the authors), Theorem 1.1 with τ = 0; its proof of the inequality builds on the manuscript above, the equality cases are treated in another way.'
   our_status: 'found already solved in the literature (manuscript without named human authors, 22 September 2026, version 1, Theorem 1.1; proof checked independently twice by this project). For every n and every origin-symmetric convex body K ⊂ ℝⁿ, |K||K°| ≥ 4ⁿ/n!, with equality exactly for the invertible linear images of Hanner polytopes. Before, this was known for n ≤ 3, for unconditional bodies, for zonoids and near Hanner polytopes; for all symmetric K only |K||K°| ≥ (π/4)ⁿ·4ⁿ/n! (Kuperberg). No result of our own. Open, but not part of the problem: the conjecture for bodies without symmetry, |K||(K−z)°| ≥ (n+1)ⁿ⁺¹/(n!)², for n ≥ 4 (claimed in an unrefereed manuscript that was not checked here), and a stability estimate with an explicit constant for n ≥ 3'
   openness_file: catalog/openness/D_convex.md
   solution_refs:
@@ -3781,6 +3788,9 @@ problems:
   - label: A. B. Hansen, Å. Lima, Acta Math. 146 (1981), 1–23; the classification theorem used for the equality cases
     url: https://doi.org/10.1007/BF02392457
     locator: Corollary 7.4
+  - label: M. Fradelizi, C. Lin, On the symmetric Mahler conjecture in Funk geometry, arXiv:2612.35348 (2026; preprint); a more general theorem
+    url: https://arxiv.org/abs/2612.35348
+    locator: Theorem 1.1
   status_refs:
   - label: H. Iriyeh, M. Shibata, Duke Math. J. 169 (2020); the case n = 3
     url: https://doi.org/10.1215/00127094-2019-0072
@@ -3979,12 +3989,14 @@ problems:
   source_short: Meyer–Nazarov–Ryabogin–Yaskin
   year: 2017
   literature_status: SOLVED
-  solution_citation: '- S. Myroshnychenko, M. Stephen, N. Zhang, "Grünbaum''s inequality for sections", J. Funct. Anal. (2018), DOI 10.1016/j.jfa.2018.04.001, arXiv:1711.00998, prove c(n,k) = (k/(n+1))^k. The bound is sharp, with equality cases, and they also give a γ-concave functional version. - The hypotheses match FMY''s question exactly: P116 uses d for the ambient dimension and dim L = k. - Further generalization: '
-  our_status: No progress yet.
+  solution_citation: 'The sharp lower bound is ((d−n+1)/(d+1))^(d−n+1). S. Myroshnychenko, M. Stephen, N. Zhang, "Grünbaum''s inequality for sections", J. Funct. Anal. 275 (2018), no. 9, 2516–2537, DOI 10.1016/j.jfa.2018.04.001 (refereed; arXiv:1711.00998, Corollary 8): if K ⊂ ℝⁿ is a convex body with centroid at the origin, E is a k-dimensional subspace and θ ∈ E is a unit vector, then the part of K ∩ E where ⟨x, θ⟩ ≥ 0 has k-dimensional volume at least (k/(n+1))^k · vol(K ∩ E). The constant is best possible, and all cases of equality are described. In the notation of the question (ambient dimension d, L of codimension n−1) take k = d−n+1 and replace n+1 by d+1. Nothing remains open.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/D_convex.md
   solution_refs:
   - label: S. Myroshnychenko, M. Stephen, N. Zhang, Grünbaum's inequality for sections, J. Funct. Anal. 275 (2018)
     url: https://doi.org/10.1016/j.jfa.2018.04.001
+    locator: Corollary 8 (numbering of arXiv:1711.00998)
+  short_title: 'Sharp Grünbaum inequality for sections: on each side of the centroid of the body lies at least the fraction (k/(n+1))^k of every k-dimensional section through it'
 - id: N112
   slug: the-fifth-busemann-petty-problem
   title: the fifth Busemann–Petty problem
@@ -4167,7 +4179,7 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide, not even if their boundaries are real-analytic. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ exist?) is yes, and Conjecture 2 of Barker and Larman (2001) is false in the plane, already when the inner body is a disc. Exact statement: for every even N ≥ 4, every p < N/2 coprime to N, every k and ε > 0 there is a convex body K whose boundary is a real-analytic curve of positive curvature, ε-close in C^k to the disc of radius sec(πp/N) and invariant under the rotation by 4π/N, that differs from its rotation by 2π/N but has the same tangent chords; for N = 4 these are centrally symmetric bodies near the disc of radius √2 and their quarter turns. These radii are dense, so every C^k neighbourhood of every disc of radius r ≥ 1 contains two different centrally symmetric bodies with real-analytic boundaries and equal tangent chords, also near the unit disc itself, the case mentioned in the last sentence of the source. Two complete proofs, found independently of each other. Idea: the boundary is described by a map of the circle; two families of orbits, which join two fixed points, have to satisfy difference equations with one common right-hand side. In complex time the two families pass the same point at different times. So corrections with poles on two different arcs act separately on the two families, for every frequency; there are no small divisors, and a Newton iteration in complex strips converges. Two other proofs, found first, give C^∞ boundaries: an elementary one for N = 4, in which the step length is halved infinitely often (on the sheet), and one for all N and p with corrections that accumulate at a hyperbolic fixed point of a twist map (paper). New as far as we can tell; the chord map and the remark that the conjecture concerns two invariant curves of one map are due to Barker and Larman. The counterexamples of 2026 in dimensions 3 and 4 compare a body with a ball, which is impossible in the plane. Older results stay on the sheet: two bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N components; near the discs of radius sec(πp/q), q odd, uniqueness holds in every class with a bounded number of boundary intersections; explicit near-counterexamples with a defect below 2.44·10⁻⁹⁰ (computer-assisted). Open: a description of all pairs; pairs that are not rotations of each other; whether the boundary can be an algebraic curve'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide, not even if their boundaries are real-analytic. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ exist?) is yes, and Conjecture 2 of Barker and Larman (2001) is false in the plane, already when the inner body is a disc. Exact statement: for every even N ≥ 4, every p < N/2 coprime to N, every k and ε > 0 there is a convex body K whose boundary is a real-analytic curve of positive curvature, ε-close in C^k to the disc of radius sec(πp/N) and invariant under the rotation by 4π/N, that differs from its rotation by 2π/N but has the same tangent chords; for N = 4 these are centrally symmetric bodies near the disc of radius √2 and their quarter turns. These radii are dense, so every C^k neighbourhood of every disc of radius r ≥ 1 contains two different centrally symmetric bodies with real-analytic boundaries and equal tangent chords, also near the unit disc itself, the case mentioned in the last sentence of the source. Two complete proofs, found independently of each other. Idea: the boundary is described by a map of the circle; two families of orbits, which join two fixed points, have to satisfy difference equations with one common right-hand side. In complex time the two families pass the same point at different times. So corrections with poles on two different arcs act separately on the two families, for every frequency; there are no small divisors, and a Newton iteration in complex strips converges. Two other proofs, found first, give C^∞ boundaries: an elementary one for N = 4, in which the step length is halved infinitely often (on the sheet), and one for all N and p with corrections that accumulate at a hyperbolic fixed point of a twist map (paper). New as far as we can tell; the chord map and the remark that the conjecture concerns two invariant curves of one map are due to Barker and Larman. The counterexamples of 2026 in dimensions 3 and 4 (unrefereed manuscripts) compare a body with a ball, which is impossible in the plane. Older results stay on the sheet: two bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N components; near the discs of radius sec(πp/q), q odd, uniqueness holds in every class with a bounded number of boundary intersections; explicit near-counterexamples with a defect below 2.44·10⁻⁹⁰ (computer-assisted). Open: a description of all pairs; pairs that are not rotations of each other; whether the boundary can be an algebraic curve'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: J. Haddad, arXiv preprint (2026, unrefereed, computer-assisted; automated assistance disclosed by the author) — in ℝ⁴ a body of revolution that is not a ball and whose sections by the tangent hyperplanes of the unit ball all have the same volume; it does not concern the planar problem
@@ -4210,13 +4222,14 @@ problems:
   source_short: Alfonseca–Nazarov–Ryabogin–Yaskin
   year: 2023
   literature_status: SOLVED
-  solution_citation: '- MSY, Invent. Math. 241 (2025) 509–558, DOI 10.1007/s00222-025-01342-z, arXiv:2408.08171, Cor. 1.2: yes, even for star-shaped bounded Borel sets up to null sets. - Gardner''s update V3.0 (Sep 2026) reports this as a complete solution of the dilatate form of Problems 8.6/8.7. - See P068-Q1 / P076-Q1 for the periodic and GL-twisted versions.'
-  our_status: No progress yet.
+  solution_citation: 'There are no other bodies. E. Milman, S. Shabelman, A. Yehudayoff, "Fixed and periodic points of the intersection body operator", Invent. Math. 241 (2025), no. 2, 509–558, DOI 10.1007/s00222-025-01342-z (refereed; arXiv:2408.08171), Corollary 1.2: for n ≥ 3 a star body K ⊂ ℝⁿ satisfies IK = cK for some c > 0 if and only if K is a Euclidean ball centred at the origin. The same holds, up to null sets, for bounded star-shaped Borel sets (Remark 1.4), and the equation R(f^(n−1)) = c·f has only constant bounded solutions f ≥ 0 (Corollary 1.5). This answers Lutwak''s question completely. For periodic points of I and for the versions up to linear maps see N107.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/D_convex.md
   solution_refs:
   - label: E. Milman, S. Shabelman, A. Yehudayoff, Fixed and periodic points of the intersection body operator, Invent. Math. 241 (2025)
     url: https://doi.org/10.1007/s00222-025-01342-z
     locator: Cor. 1.2
+  short_title: 'Lutwak''s question: in dimension n ≥ 3 only centred balls satisfy IK = cK for the intersection body operator I'
 - id: N118
   slug: the-koldobsky-paouris-zymonopoulou-conjecture-bu
   title: the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies)
@@ -4278,13 +4291,14 @@ problems:
   source_short: Nazarov–Ryabogin–Yaskin
   year: 2023
   literature_status: SOLVED
-  solution_citation: '- Myroshnychenko, Ryabogin, Tatarko, Yaskin (MRTY), "The sharp bound on the distance between the centers of mass of a convex body and its boundary", arXiv:2611.11635 (Nov 8, 2026), Thm 1.1: |⟨c(∂K) − c(K), u⟩| ≤ D_n·w_K(u) and |c(∂K) − c(K)| ≤ D_n·diam K for all convex K ⊂ R^n, and both bounds are sharp. - Here D_n = max over affine ℓ ≥ 0 on [0,1] of I₂/I₁ − I₁/I₀, with I_j = ∫₀¹ t^j ℓ(t)^{n−2} dt'
-  our_status: No progress yet.
+  solution_citation: 'Yes, in every dimension. S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, "The sharp bound on the distance between the centers of mass of a convex body and its boundary", arXiv:2611.11635v1 (8 November 2026, the only version; preprint, unrefereed; automated assistance disclosed by the authors), Theorem 1.1: |⟨c(∂K) − c(K), u⟩| ≤ D_n·w_K(u) for every convex body K ⊂ ℝⁿ, n ≥ 2, and every direction u, hence |c(∂K) − c(K)| ≤ D_n·diam K, and D_n is optimal in both inequalities. Here D_n is the sharp constant for projections of centroids to hyperplanes (Myroshnychenko, Tatarko, Yaskin, Math. Ann. 390 (2024), 1155–1169; D₂ = 1/6, D₃ = 1 − √(2/3)). This is the conjecture exactly as stated. The complete proof was read line by line, independently, by two readers of this project (2026-12-22; catalog/recheck/deep_check_N119_A.md and catalog/recheck/deep_check_N119_B.md); no gap found. No objection was found. The curator is not an author.'
+  our_status: 'found already solved in the literature (Myroshnychenko–Ryabogin–Tatarko–Yaskin, 8 November 2026, Theorem 1.1; preprint, proof checked independently twice by this project): the conjectured constant is right in every dimension. No result of our own'
   openness_file: catalog/openness/D_convex.md
   solution_refs:
-  - label: S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, The sharp bound on the distance between the centers of mass of a convex body and its boundary, arXiv:2611.11635 (2026)
+  - label: S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, The sharp bound on the distance between the centers of mass of a convex body and its boundary, arXiv:2611.11635 (8 November 2026; preprint, unrefereed; proof checked twice by this project)
     url: https://arxiv.org/abs/2611.11635
     locator: Theorem 1.1
+  short_title: In every direction the centres of mass of a convex body in ℝⁿ and of its boundary differ by at most D_n times the width; D_n is sharp and is the constant of the projection problem
 - id: N120
   slug: the-sharp-constant-in-nry-s-auxiliary-inequality
   title: the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12)
@@ -4422,7 +4436,7 @@ problems:
   year: 2026
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with normal e at the level lambda h_K(e) has its midpoint at lambda X(e), where X(e) is the boundary point with normal e; hence for every quadratic form Q the derivative of Q along the boundary at X(e) is, up to a positive factor, the difference of the values of Q at the two ends of the chord. So the number of critical points of Q on the boundary cannot change when Q moves, and this forces an ellipse. Three independent proofs were found (constructor and two reconstructions). The same for the body of buoyancy: a planar convex body, symmetric or not, that is homothetic to its body of buoyancy for one density in (0, 1), with any centre of homothety and either sign of lambda, is an ellipse; this answers Question 2 of Zawalski in the plane. It is enough that for one density the body of buoyancy is an affine image of K. In dimension n = p + q >= 3 every convex body invariant under O(p) x O(q) (for q = 1: origin-symmetric bodies of revolution) that is homothetic to its body of flotation for one density is an ellipsoid; for the body of buoyancy this holds for all convex bodies in R^n with an unconditional linear image, and more generally for every K = −K such that the normals of the hyperplane reflections that preserve some linear image of K span R^n (for n >= 4: at least a hyperplane). New as far as we can tell, except for the body of buoyancy at density 1/2 (centroid body) and, for the body of flotation, the origin-symmetric bodies of revolution (in the plane: the symmetric bodies with an axis of symmetry). These were treated three days before our proof, by a different method, by A. Stancu (arXiv:2612.31613, 18 December 2026, unrefereed, Theorem 1); our proof is independent. Her theorem does not contain the planar symmetric bodies without an axis of symmetry, the case p, q >= 2, or the results on the body of buoyancy. The earlier partial results (rigidity in C^2 as D tends to 1/2, uniform C^3 rigidity near ellipses, with explicit constants) are special cases. Open: n >= 3 for other bodies; for the body of flotation, restricted versions for non-symmetric planar bodies'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with normal e at the level lambda h_K(e) has its midpoint at lambda X(e), where X(e) is the boundary point with normal e; hence for every quadratic form Q the derivative of Q along the boundary at X(e) is, up to a positive factor, the difference of the values of Q at the two ends of the chord. So the number of critical points of Q on the boundary cannot change when Q moves, and this forces an ellipse. Three independent proofs were found. The same for the body of buoyancy: a planar convex body, symmetric or not, that is homothetic to its body of buoyancy for one density in (0, 1), with any centre of homothety and either sign of lambda, is an ellipse; this answers Question 2 of Zawalski in the plane. It is enough that for one density the body of buoyancy is an affine image of K. In dimension n = p + q >= 3 every convex body invariant under O(p) x O(q) (for q = 1: origin-symmetric bodies of revolution) that is homothetic to its body of flotation for one density is an ellipsoid; for the body of buoyancy this holds for all convex bodies in R^n with an unconditional linear image, and more generally for every K = −K such that the normals of the hyperplane reflections that preserve some linear image of K span R^n (for n >= 4: at least a hyperplane). New as far as we can tell, except for the body of buoyancy at density 1/2 (centroid body) and, for the body of flotation, the origin-symmetric bodies of revolution (in the plane: the symmetric bodies with an axis of symmetry). These were treated three days before our proof, by a different method, by A. Stancu (arXiv:2612.31613, 18 December 2026, unrefereed, Theorem 1); our proof is independent. Her theorem does not contain the planar symmetric bodies without an axis of symmetry, the case p, q >= 2, or the results on the body of buoyancy. The earlier partial results (rigidity in C^2 as D tends to 1/2, uniform C^3 rigidity near ellipses, with explicit constants) are special cases. Open: n >= 3 for other bodies; for the body of flotation, restricted versions for non-symmetric planar bodies'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: 'A. Stancu, arXiv preprint (18 December 2026, unrefereed) — one δ: centrally symmetric convex bodies of revolution in ℝⁿ, n ≥ 3, and centrally symmetric planar convex bodies with an axis of symmetry; proved three days before our (independent) proof'
@@ -4537,20 +4551,25 @@ problems:
   source_short: Nazarov
   year: 1992
   literature_status: SOLVED
-  solution_citation: '- (a), negative, already before the question was asked: J. M. Marstrand, "The distribution of the logarithmic derivative of a polynomial", J. London Math. Soc. 38 (1963) 495–500. He constructed polynomials Q_N of degree N (so C_μ = Q_N′/Q_N with N unit masses and ‖μ‖ = N) for which the projection of {|Q_N′/Q_N| > P} onto the real axis has measure > cP^{−1}N(log N)^{1/2}(log log N)^{−1/2} (as quote'
-  our_status: No progress yet.
+  solution_citation: '(a) Projections: no. J. M. Anderson, V. Ya. Eiderman, "Cauchy transforms of point masses: the logarithmic derivative of polynomials", Ann. of Math. (2) 163 (2006), 1057–1076, DOI 10.4007/annals.2006.163.1057, Theorem 2.2: for all N > 1 and P > 0 there are N unit point masses such that the projection of {|C_μ| > P} onto some line is longer than c(N/P)√(log N); so no absolute constant A exists. For N atoms this order is sharp (Theorems 2.1 and 5.1). A slightly weaker example is older: J. M. Marstrand, J. London Math. Soc. 38 (1963), 495–500. (b) Capacity: yes for analytic capacity, γ({|C_μ| > y}) ≤ C‖μ‖/y, by X. Tolsa, Indiana Univ. Math. J. 51 (2002), Proposition 2.1, and Acta Math. 190 (2003), Theorem 1.1, for positive measures, and by M. Melnikov, X. Tolsa (2005), inequality (13), for complex ones. The source does not say which capacity is meant; for logarithmic capacity there is no such bound (unit masses at the N-th roots of unity). All these papers are refereed.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/E1_uncertainty.md
   solution_refs:
-  - label: J. M. Marstrand, The distribution of the logarithmic derivative of a polynomial, J. London Math. Soc. 38 (1963)
-    url: https://doi.org/10.1112/jlms/s1-38.1.495
-  - label: 'J. M. Anderson, V. Ya. Eiderman, Cauchy transforms of point masses: the logarithmic derivative of polynomials, Ann. of Math. 163 (2006)'
+  - label: 'J. M. Anderson, V. Ya. Eiderman, Cauchy transforms of point masses: the logarithmic derivative of polynomials, Ann. of Math. 163 (2006); part (a): no'
     url: https://doi.org/10.4007/annals.2006.163.1057
-    locator: Theorems 2.1 and 2.2
-  - label: X. Tolsa, On the analytic capacity γ+, Indiana Univ. Math. J. 51 (2002)
+    locator: 'Theorem 2.2 (sharpness: Theorems 2.1 and 5.1)'
+  - label: J. M. Marstrand, The distribution of the logarithmic derivative of a polynomial, J. London Math. Soc. 38 (1963); an earlier, slightly weaker example for part (a)
+    url: https://doi.org/10.1112/jlms/s1-38.1.495
+  - label: X. Tolsa, On the analytic capacity γ+, Indiana Univ. Math. J. 51 (2002); part (b) for analytic capacity
     url: https://doi.org/10.1512/iumj.2002.51.2202
-    locator: p. 321
+    locator: Proposition 2.1
   - label: X. Tolsa, Painlevé's problem and the semiadditivity of analytic capacity, Acta Math. 190 (2003)
     url: https://doi.org/10.1007/BF02393237
+    locator: Theorem 1.1
+  - label: M. Melnikov, X. Tolsa, Estimate of the Cauchy integral over Ahlfors regular curves, Oper. Theory Adv. Appl. 158 (2005); part (b) for complex measures
+    url: https://doi.org/10.1007/3-7643-7340-7_12
+    locator: inequality (13)
+  short_title: 'Level sets of Cauchy integrals: the weak-type bound fails for projections onto lines (loss √(log N) for N atoms) and holds for analytic capacity'
 - id: N127
   slug: kislyakov-type-conjecture-p-sets-versus-uniform
   title: 'Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability'
@@ -4874,7 +4893,9 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons without parallel sides whose irrational slopes have exponent 2 have limit (2/π³)(sides + irrational sides) (this extension rests on the inhomogeneous asymptotics; hostile-checked, and re-derived blind in the paper audits); paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons without parallel sides whose irrational slopes have exponent 2 have limit (2/π³)(sides + irrational sides) (this extension rests on an asymptotic formula for inhomogeneous sawtooth sums, which was checked in the hostile audit and derived again, independently, in the paper audits); paper final'
+  openness_file: catalog/openness/E1_uncertainty.md
+  target: polygon-lebesgue
   progress: full
   result: solved
   short_title: Lebesgue constants of polygonal Fourier sums with an irrational slope
@@ -4886,10 +4907,8 @@ problems:
   - irrationality exponent
   - Dirichlet kernel
   - golden ratio
-  openness_file: catalog/openness/E1_uncertainty.md
-  target: polygon-lebesgue
-  recorded: 2026-12-06 20:53 PT
-  recorded_commit: d2e7874
+  recorded: '2026-12-06 20:53 PT'
+  recorded_commit: 'd2e7874'
 - id: N136
   slug: do-the-almost-sure-liminf-and-limsup-coincide
   title: Do the almost-sure liminf and limsup coincide (ω = Ω)?
@@ -4928,7 +4947,9 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the indicator function of λW; there are no absolute constants c, C > 0 with c L̃_λ ≤ L_λ ≤ C L̃_λ for all convex domains W and all large λ. For the axis-parallel ellipses E_{a,b} = {x²/a² + y²/b² ≤ 1} the limits of λ^{−1/2}L_λ and λ^{−1/2}L̃_λ exist (an exact random-phase formula), and max{1, 0.0864 log(a/2b)} ≤ lim L_λ/L̃_λ ≤ 3.12 + 0.434 log⁺(a/2b), so L_λ ≤ C L̃_λ fails for every absolute C; for the disc this shows that lim L_λ/√λ exists for circular partial sums (a case of a problem of Babenko and Shapiro, open as far as we can tell); hostile-checked only: the limit formula for centred ellipses of every orientation, growth at least of order (a/b)^{1/4} for badly approximable orientations, and the lower inequality with constant 1 − o(1) for smooth positively curved boundaries and for boundaries made of segments and curved arcs; the lower inequality for general convex W remains open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the indicator function of λW; there are no absolute constants c, C > 0 with c L̃_λ ≤ L_λ ≤ C L̃_λ for all convex domains W and all large λ. For the axis-parallel ellipses E_{a,b} = {x²/a² + y²/b² ≤ 1} the limits of λ^{−1/2}L_λ and λ^{−1/2}L̃_λ exist (an exact random-phase formula), and max{1, 0.0864 log(a/2b)} ≤ lim L_λ/L̃_λ ≤ 3.12 + 0.434 log⁺(a/2b), so L_λ ≤ C L̃_λ fails for every absolute C; for the disc this shows that lim L_λ/√λ exists for circular partial sums (a case of a problem of Babenko and Shapiro, open as far as we can tell); checked by the hostile audit only, without a blind reconstruction: the limit formula for centred ellipses of every orientation, growth at least of order (a/b)^{1/4} for badly approximable orientations, and the lower inequality with constant 1 − o(1) for smooth positively curved boundaries and for boundaries made of segments and curved arcs; the lower inequality for general convex W remains open; paper final'
+  openness_file: catalog/openness/E1_uncertainty.md
+  target: dirichlet-convex
   progress: full
   result: solved
   short_title: Discrete versus continuous Lebesgue constants for convex domains
@@ -4941,10 +4962,8 @@ problems:
   - Poisson summation
   - random phases
   - circular partial sums
-  openness_file: catalog/openness/E1_uncertainty.md
-  target: dirichlet-convex
-  recorded: 2026-12-07 00:17 PT
-  recorded_commit: 8429a6e
+  recorded: '2026-12-07 00:17 PT'
+  recorded_commit: '8429a6e'
 - id: N138
   slug: littlewood-type-l-inequality-for-1-separated-rea
   title: Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1
@@ -5054,8 +5073,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: H^infinity of the disc is large in H^2, with a uniform constant. If psi_j in H^2 satisfy the Bessel inequality with constant 1 (for real coefficients, which is weaker than the complex condition) and each psi_j has norm at least beta as a functional on H^infinity, then for every positive sequence a_j with sum of squares 1 there is F in H^infinity with |(F, psi_j)| >= a_j for all j and sup norm of F less than 143 beta^(-4) (an independent proof gives 121.7 beta^(-4)). The disc algebra is large as well, with any constant above 142.1 beta^(-4). Method: minimize the smooth functional of Nazarov over the anti-analytic part, so that its gradient is analytic and bounded by pi/2, and bound the second-order term from below with a bounded analytic test function (a norming function times an outer cutoff); a weak-limit argument handles infinite systems. Also: a non-uniform version without the lower bound on the functional
-    norms, BMOA solutions with norm at most pi beta^(-2), and the lower bound C(beta) >= 1.144/beta. New as far as we can tell (the case psi_j = z^j is due to Kislyakov). Second pass (verified): the power of 1/beta can be lowered from 4 to 2, C(beta) <= 27.1 beta^(-2) (also for the disc algebra), using a new tail bound for the minimizers from their Euler–Lagrange equation and a functional of the type used by Nazarov for L^p (new as far as we can tell); for the real-part form of the statement this order beta^(-2) is sharp (known in substance). Open: the sharp power of 1/beta for the modulus form, which lies between 1 and 2.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: H^infinity of the disc is large in H^2, with a uniform constant. If psi_j in H^2 satisfy the Bessel inequality with constant 1 (for real coefficients, which is weaker than the complex condition) and each psi_j has norm at least beta as a functional on H^infinity, then for every positive sequence a_j with sum of squares 1 there is F in H^infinity with |(F, psi_j)| >= a_j for all j and sup norm of F less than 143 beta^(-4) (an independent proof gives 121.7 beta^(-4)). The disc algebra is large as well, with any constant above 142.1 beta^(-4). Method: minimize the smooth functional of Nazarov over the anti-analytic part, so that its gradient is analytic and bounded by pi/2, and bound the second-order term from below with a bounded analytic test function (a norming function times an outer cutoff); a weak-limit argument handles infinite systems. Also: a non-uniform version without the lower bound on the functional norms, BMOA solutions with norm at most pi beta^(-2), and the lower bound C(beta) >= 1.144/beta. New as far as we can tell (the case psi_j = z^j is due to Kislyakov). The power of 1/beta can be lowered from 4 to 2, C(beta) <= 27.1 beta^(-2) (also for the disc algebra), using a new tail bound for the minimizers from their Euler–Lagrange equation and a functional of the type used by Nazarov for L^p (new as far as we can tell); for the real-part form of the statement this order beta^(-2) is sharp (known in substance). Open: the sharp power of 1/beta for the modulus form, which lies between 1 and 2.'
   openness_file: catalog/openness/E1_uncertainty.md
   target: hinf-large
   progress: full
@@ -5069,8 +5087,8 @@ problems:
   - outer functions
   - disc algebra
   - convex minimization
-  recorded: 2026-12-07 17:29 PT
-  recorded_commit: c8d6af8
+  recorded: '2026-12-07 17:29 PT'
+  recorded_commit: 'c8d6af8'
 - id: N141
   slug: duality-characterization-of-large-spaces-believe
   title: Duality characterization of large spaces (believed false by the author)
@@ -5271,7 +5289,7 @@ problems:
   target: bang-degree-2
   progress: full
   result: solved
-  short_title: 'Bang degree under real-analytic changes of variable: for algebra weights and for monotone A(j)/j a linear bound holds exactly in the classes of analytic type; for other weights both answers occur (a criterion is open)'
+  short_title: 'Bang degree under real-analytic changes of variable: for algebra weights and for monotone A(j)/j a linear bound holds exactly in the classes of analytic type; for other weights both answers occur'
   keywords:
   - Bang degree
   - quasianalytic classes
@@ -5294,6 +5312,11 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for every c in (0,1), every epsilon > 0 and every delta_0 > 0 there is s_0 > 0 such that |{u <= -c delta}| >= |E|^{c+epsilon} whenever delta >= delta_0 and 0 < |E| <= s_0 (the bound expected by Borichev, Nazarov and Sodin; new as far as we can tell), while the ideal bound kappa(c)|E|^c fails even up to constants, the dependence of s_0 on delta_0 is necessary, and the logarithmically corrected bound kappa(c)|E|^c (log(e/|E|))^{c-1} fails. Moreover the sharp order is determined: for fixed c and delta >= delta_0 the minimal length of {u <= -c delta} is of exact order |E|^c (log(1/|E|))^{-2(1-c)} (lower constant depending on c and delta_0, upper on c and delta)'
+  openness_file: catalog/openness/E1_uncertainty.md
+  papers:
+  - sublevel-logarithmic-potentials
+  - mini-observations
+  target: mini-observations
   progress: full
   result: solved
   short_title: Level sets of logarithmic potentials - the sharp order |E|^c (log 1/|E|)^(-2(1-c))
@@ -5304,11 +5327,9 @@ problems:
   - Remez-type inequalities
   - potential theory
   - counterexample
-  openness_file: catalog/openness/E1_uncertainty.md
-  target: mini-observations
+  recorded: '2026-12-08 13:05 PT'
+  recorded_commit: 'c4f4405'
   paper: sublevel-logarithmic-potentials
-  recorded: 2026-12-08 13:05 PT
-  recorded_commit: c4f4405
 - id: N147
   slug: disc-version-with-capacity
   title: Disc version with capacity
@@ -5602,13 +5623,14 @@ problems:
   source_short: Fryntov–Nazarov
   year: 2008
   literature_status: SOLVED
-  solution_citation: 'T. Tao, arXiv:2512.12455 (2025; J. Anal. Math., to appear), Theorem 1.1: - (i) ℓ(∂E₁(p)) ≤ 2n + O(√n); - (ii) ℓ(∂E₁(p)) ≤ 2n + O(1); - (iii) ℓ(∂E₁(p)) ≤ 2n + 4 log 2 + o(1). Bound (iii) is sharp, because ℓ(∂E₁(zⁿ−1)) = 2n + 4 log 2 + O(1/n). Tao quotes the Fryntov–Nazarov sentence about 7/8 and 1/2.'
-  our_status: No progress yet.
+  solution_citation: 'Yes: the error term is O(1). T. Tao, "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree", accepted for publication in J. Anal. Math. (listed there among the articles in press, November 2026; arXiv:2512.12455v2, 22 December 2025), Theorem 1.1: for every monic polynomial p of degree n the curve |p(z)| = 1 has length at most 2n + O(√n) (part i), at most 2n + O(1) (part ii), and at most 2n + 4 log 2 + o(1) (part iii). Part (ii) replaces the exponent 7/8 of Fryntov and Nazarov by 0, so it is far below the 1/2 they ask for. Part (iii) is asymptotically sharp, since the length for zⁿ − 1 is 2n + 4 log 2 + O(1/n). For the exact maximum in every degree (preprint) see N153.'
+  our_status: found already solved in the literature (accepted for publication); no result of our own
   openness_file: catalog/openness/E2_approx_fourier.md
   solution_refs:
-  - label: T. Tao, The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree, arXiv:2512.12455 (2025)
+  - label: T. Tao, The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree, J. Anal. Math., to appear; arXiv:2512.12455 (2025)
     url: https://arxiv.org/abs/2512.12455
     locator: Theorem 1.1
+  short_title: The curve |p(z)| = 1 of a monic polynomial p of degree n has length at most 2n + O(1)
 - id: N155
   slug: structure-of-the-bernstein-extremal-entire-funct
   title: Structure of the Bernstein extremal entire function (Conjecture 7.1)
@@ -5704,7 +5726,7 @@ problems:
   target: radial-multipliers-decoupling
   progress: full
   result: solved
-  short_title: 'Radial L^p multipliers on ℝ^d are characterized by testing on dilates of one Schwartz function, for all d ≥ 2 and 1 < p < 2d/(d+1); for an annulus: iff the kernel is in L^p (in part based on unrefereed preprints)'
+  short_title: 'Radial L^p multipliers on ℝ^d, d ≥ 2, 1 < p < 2d/(d+1), are characterized by testing on dilates of one Schwartz function; for an annulus: kernel in L^p (in part based on unrefereed preprints)'
   keywords:
   - radial Fourier multipliers
   - Bochner–Riesz means
@@ -6163,12 +6185,13 @@ problems:
   source_short: Nazarov–Shapiro
   year: 2007
   literature_status: SOLVED
-  solution_citation: '- Ž. Čučković, M. Nikpour, "On the Toeplitzness of the adjoint of composition operators", JMAA 408 (2013) 541–546, DOI 10.1016/j.jmaa.2013.06.030, zbMATH 1322.47031. For every disc automorphism $\varphi_\alpha(z)=(\alpha-z)/(1-\bar\alpha z)$ with $\alpha\neq0$ (which is not a rotation), $C^*_{\varphi_\alpha}$ is not SAT. - zbMATH review (K. Zhu): "answers in the negative an open question raised by'
-  our_status: No progress yet.
+  solution_citation: 'No. Ž. Čučković, M. Nikpour, "On the Toeplitzness of the adjoint of composition operators", J. Math. Anal. Appl. 408 (2013), no. 2, 541–546, DOI 10.1016/j.jmaa.2013.06.030 (refereed): if φ is an automorphism of the unit disc that is not a rotation, for example φ(z) = (α − z)/(1 − ᾱz) with 0 < |α| < 1, then the adjoint of the composition operator C_φ on the Hardy space H² is not strongly asymptotically Toeplitz. The authors quote the question of Nazarov and Shapiro ("Perhaps they all are!"). They do not describe all φ with this property; this was not asked.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/F_operators_pde.md
   solution_refs:
   - label: Ž. Čučković, M. Nikpour, On the Toeplitzness of the adjoint of composition operators, J. Math. Anal. Appl. 408 (2013)
     url: https://doi.org/10.1016/j.jmaa.2013.06.030
+  short_title: The adjoint of the composition operator of a disc automorphism that is not a rotation is not strongly asymptotically Toeplitz
 - id: N169
   slug: finite-time-blow-up-for-inviscid-sqg-from-smooth
   title: Finite-time blow-up for inviscid SQG from smooth data
@@ -6180,7 +6203,7 @@ problems:
   source_short: Kiselev–Nazarov–Shterenberg
   year: 2008
   literature_status: SOLVED
-  solution_citation: 'Positive answer for smooth periodic data. L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version of 14 December 2026, 56 pages, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon preprint 2612.02082v1, same text; unrefereed, and the author writes that he does not intend to submit it to a journal; automated assistance disclosed by the author), Theorem 1.1: there is θ₀ ∈ C^∞(𝕋²) with zero average such that the maximal time of existence T_* of the smooth solution of θ_t + u·∇θ = 0, u = ∇^⊥(−Δ)^{−1/2}θ, is finite; in particular the integral of ‖∇θ(t)‖_∞ over [0, T_*) is infinite. One can take θ₀ even, with a strict maximum at 0, where all derivatives of positive order vanish. Hence limsup ‖θ(t)‖_{H^s} = ∞ as t → T_* for every s > 2. The complete proof was read line by line by two independent readers of this project (2026-12-21; catalog/recheck/deep_check_N169_A.md and catalog/recheck/deep_check_N169_B.md); no gap found, no statement had to be changed. The status does not rest on a computation or on the public machine-checked formalization. No objection was found. Compactly supported data on the plane are not treated there; two later manuscripts that claim this case (X. Xu; Z. Wang) are unrefereed and were not checked. The curator is not an author.'
+  solution_citation: 'Positive answer for smooth periodic data. L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version of 14 December 2026, 56 pages, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon preprint 2612.02082v1, same text; unrefereed; the author states that the text was generated automatically and that he does not intend to submit it to a journal), Theorem 1.1: there is θ₀ ∈ C^∞(𝕋²) with zero average such that the maximal time of existence T_* of the smooth solution of θ_t + u·∇θ = 0, u = ∇^⊥(−Δ)^{−1/2}θ, is finite; in particular the integral of ‖∇θ(t)‖_∞ over [0, T_*) is infinite. One can take θ₀ even, with a strict maximum at 0, where all derivatives of positive order vanish. Hence limsup ‖θ(t)‖_{H^s} = ∞ as t → T_* for every s > 2. The complete proof was read line by line by two independent readers of this project (2026-12-21; catalog/recheck/deep_check_N169_A.md and catalog/recheck/deep_check_N169_B.md); no gap found, no statement had to be changed. The status does not rest on a computation or on the public machine-checked formalization. No objection was found. Compactly supported data on the plane are not treated there; two later manuscripts that claim this case (X. Xu; Z. Wang) are unrefereed and were not checked. The curator is not an author.'
   our_status: 'found already solved in the literature (Silvestre, preprint, preliminary version of 14 December 2026, Theorem 1.1; proof checked independently twice by this project). There is a smooth periodic initial datum with zero average for which the solution of the inviscid surface quasi-geostrophic equation becomes singular in finite time; there are such data that are arbitrarily small in every C^m. The datum is not explicit, and neither the first singular time nor the place nor the profile of the singularity is determined. No result of our own. Not covered by the theorem: compactly supported data on the plane, for which two manuscripts of December 2026 claim the same (unrefereed, not checked by us)'
   openness_file: catalog/openness/F_operators_pde.md
   solution_refs:
@@ -6215,9 +6238,8 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO in the class of distributional solutions in C([0,T];L^p), for every p in (1,∞): the explicit unbounded stationary solution U(x) = (2/π) log tan(πx/2), which lies in every L^p and satisfies ½U² − H̃U = ½, and the solution of KNS Theorem 5.3 with datum U (bounded for t > 0) are two different solutions, and switching between them gives infinitely many; also: L² stationary solutions correspond to inner functions (bounded ones are constant), uniqueness for solutions of small oscillation, and uniqueness in the one-sided Lipschitz (Oleinik) class for every L^p datum; open: solutions bounded for t > 0 (reduced to one lemma) and the energy class; U itself appears formally in flame-front theory (Thual–Frisch–Hénon 1985, Joulin–Denet 2008)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — the answer depends on the class of solutions, which the source does not specify. NO in the class of distributional solutions in C([0,T];L^p), for every p in (1,∞): the explicit unbounded stationary solution U(x) = (2/π) log tan(πx/2), which lies in every L^p and satisfies ½U² − H̃U = ½, and the solution of KNS Theorem 5.3 with datum U (bounded for t > 0) are two different solutions, and switching between them gives infinitely many. YES among solutions that are classical for t > 0 and take the datum in L¹ (a standard L¹ contraction argument, not new). Also: L² stationary solutions correspond to inner functions (bounded ones are constant), uniqueness for solutions of small oscillation, and uniqueness in the one-sided Lipschitz (Oleinik) class for every L^p datum; open: distributional solutions that are bounded for t > 0 (reduced to one lemma), and the energy class; U itself appears formally in flame-front theory (Thual–Frisch–Hénon 1985, Joulin–Denet 2008)'
   openness_file: catalog/openness/F_operators_pde.md
-  target: rough-burgers
   status_refs:
   - label: N. Alibaud, B. Andreianov, A. Ouédraogo, Comm. Partial Differential Equations 45 (2020); uniqueness of kinetic (entropy) solutions with L¹ data
     url: https://doi.org/10.1080/03605302.2020.1768542
@@ -6227,9 +6249,10 @@ problems:
   - label: C. Miao, G. Wu, J. Differential Equations 247 (2009); global well-posedness in critical Besov spaces
     url: https://doi.org/10.1016/j.jde.2009.03.028
     locator: Thm 1.1
+  target: rough-burgers
   progress: full
   result: solved
-  short_title: Non-uniqueness of rough-data solutions of the critical fractal Burgers equation
+  short_title: 'Rough-data solutions of the critical fractal Burgers equation: not unique among distributional solutions in C([0,T]; L^p), unique among solutions that are classical for t > 0 (known argument)'
   keywords:
   - fractal Burgers equation
   - critical dissipation
@@ -6239,8 +6262,8 @@ problems:
   - conformal mapping
   - inner functions
   - Oleinik condition
-  recorded: 2026-12-07 06:48 PT
-  recorded_commit: 367c7ac
+  recorded: '2026-12-07 06:48 PT'
+  recorded_commit: '367c7ac'
 - id: N171
   slug: continuity-at-t-0-in-h-r-0-r-12-for-the-critical
   title: Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation
@@ -6278,13 +6301,14 @@ problems:
   source_short: Nazarov–Peller
   year: 2009
   literature_status: SOLVED
-  solution_citation: '- M. Caspers, D. Potapov, F. Sukochev, D. Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. - They prove $\|f(A)-f(B)\|_{1,\infty}\le c\|f''\|_\infty\|A-B\|_1$. - Thm 1.2: $\|T^{A,A}_{f^{[1]}}(V)\|_{1,\infty}\le c\|f''\|_\infty\|V\|_1$. - The two-measure version follows b'
-  our_status: No progress yet.
+  solution_citation: 'Yes. M. Caspers, D. Potapov, F. Sukochev, D. Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019), no. 3, 593–610, DOI 10.1353/ajm.2019.0019 (refereed; arXiv:1506.00778), Theorem 1.2: for a self-adjoint operator A and a Lipschitz function f the double operator integral of the divided difference of f maps V ∈ S₁ to weak S₁, with quasi-norm at most c‖f′‖_∞‖V‖₁, c an absolute constant. Two different spectral measures are reduced to one by 2×2 block operators. Hence f(A) − f(B) ∈ S_{1,∞} whenever A − B ∈ S₁ (Theorem 5.3 for bounded A, B; the general case follows from Theorem 1.2 and the formula of Birman and Solomyak). Both forms of the question are answered, and nothing remains open. (N224 is the same question.)'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/F_operators_pde.md
   solution_refs:
   - label: 'M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)'
     url: https://doi.org/10.1353/ajm.2019.0019
-    locator: Theorem 1.2
+    locator: Theorems 1.2 and 5.3
+  short_title: 'Nazarov–Peller conjecture: double operator integrals of Lipschitz functions map trace class to weak trace class'
 - id: N173
   slug: unbounded-growth-of-a-high-sobolev-norm-for-sqg
   title: Unbounded growth of a high Sobolev norm for SQG
@@ -6295,16 +6319,17 @@ problems:
   source_short: Kiselev–Nazarov
   year: 2011
   literature_status: SOLVED
-  solution_citation: '- S. He, A. Kiselev, "Small scale creation for solutions of the SQG equation", Duke Math. J. 170 (2021) 1027–1041, DOI 10.1215/00127094-2020-0064, arXiv:1903.07485. - Thm 1.1: there is smooth periodic data with $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$ while the solution exists. They note that they do not prove global regularity, and that solutions which blow up also '
-  our_status: No progress yet.
+  solution_citation: 'Yes, in the form "blow-up or unbounded growth". S. He, A. Kiselev, "Small-scale creation for solutions of the SQG equation", Duke Math. J. 170 (2021), no. 5, 1027–1041, DOI 10.1215/00127094-2020-0064 (refereed; arXiv:1903.07485), Theorem 1.1: on the torus there are smooth data such that the maximum of ‖∇²θ(t)‖_∞ over t ≤ T is at least exp(γT) for every T, as long as the solution stays smooth. So for every s > 3 the H^s norm is unbounded: the solution becomes singular in finite time, or it grows without bound. Not known: a solution that is smooth for all times and has an unbounded H^s norm. (Smooth data with finite-time blow-up exist by a preprint of December 2026, see N169.) T. D. Drivas, T. M. Elgindi, I.-J. Jeong, Invent. Math. 238 (2024), 331–370, prove the same alternative with linear growth of ‖∇θ(t)‖_{L¹} for suitable smooth data; their published argument was corrected by the authors in arXiv:2305.09582v3 (2 December 2026; the correction is not refereed), Theorem A.9.'
+  our_status: found already solved in the literature (refereed), in the form "finite-time blow-up or unbounded growth"; no result of our own
   openness_file: catalog/openness/F_operators_pde.md
   solution_refs:
-  - label: S. He, A. Kiselev, Small-scale creation for solutions of the SQG equation, Duke Math. J. 170 (2021)
+  - label: 'S. He, A. Kiselev, Small-scale creation for solutions of the SQG equation, Duke Math. J. 170 (2021): blow-up or unbounded growth'
     url: https://doi.org/10.1215/00127094-2020-0064
     locator: Theorem 1.1
-  - label: T. D. Drivas, T. M. Elgindi, I.-J. Jeong, Twisting in Hamiltonian flows and perfect fluids, Invent. Math. 238 (2024)
+  - label: T. D. Drivas, T. M. Elgindi, I.-J. Jeong, Twisting in Hamiltonian flows and perfect fluids, Invent. Math. 238 (2024), with the correction in arXiv:2305.09582v3 (2 December 2026, not refereed)
     url: https://doi.org/10.1007/s00222-024-01285-x
-    locator: Theorem 3.10
+    locator: 'Theorem 3.10; corrected form: Theorem A.9 of the arXiv version'
+  short_title: 'Inviscid SQG: there are smooth data whose solution becomes singular or has unbounded higher Sobolev norms'
 - id: N174
   slug: a-probabilistic-proof-of-the-conditional-gauge-u
   title: A probabilistic proof of the conditional-gauge upper bound (reverse Jensen)
@@ -6343,13 +6368,14 @@ problems:
   source_short: Aleksandrov–Nazarov–Peller
   year: 2015
   literature_status: SOLVED
-  solution_citation: 'A. B. Aleksandrov, V. V. Peller, "Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals", Bull. LMS 49 (2017), DOI 10.1112/blms.12034, arXiv:1603.04910, zbMATH 1441.47022. - Thm 3.1, with $m=3$: if $p,q\in[2,\infty]$, the integral lies in $\mathbf S_r$, $\frac1r=\frac1p+\frac1q$, with norm $\le\|\Psi\|_{\rm h}\|T\|_{\mathbf S_p}\|R\|_{\mathbf S_q}$. They cred'
-  our_status: No progress yet.
+  solution_citation: 'Answered for all p and q. A. B. Aleksandrov, V. V. Peller, "Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals", Bull. London Math. Soc. 49 (2017), no. 3, 463–479, DOI 10.1112/blms.12034 (refereed; arXiv:1603.04910). Theorem 3.1 with m = 3: if Ψ is in the Haagerup tensor product, T ∈ S_p, R ∈ S_q and p, q ∈ [2, ∞], then the triple operator integral lies in S_r, 1/r = 1/p + 1/q, with norm at most ‖Ψ‖·‖T‖·‖R‖. Theorem 4.1: in general the best possible ideal is S_r with 1/r = 1/max(p,2) + 1/max(q,2). So for 1/2 < 1/p + 1/q ≤ 1 the property holds if p, q ≥ 2 and fails if min(p,q) < 2. Nothing remains open.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/F_operators_pde.md
   solution_refs:
   - label: A. B. Aleksandrov, V. V. Peller, Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals, Bull. London Math. Soc. 49 (2017)
     url: https://doi.org/10.1112/blms.12034
     locator: Theorems 3.1 (m=3) and 4.1
+  short_title: Triple operator integrals with symbols in the Haagerup tensor product map S_p × S_q to S_r, 1/r = 1/p + 1/q, if p, q ≥ 2, and not in general if min(p, q) < 2
 - id: N176
   slug: hilbert-schmidt-lipschitz-estimate-for-lipschitz
   title: Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs
@@ -6360,8 +6386,8 @@ problems:
   source_short: Aleksandrov–Nazarov–Peller
   year: 2015
   literature_status: SOLVED
-  solution_citation: '- The published version of the paper itself, Aleksandrov–Nazarov–Peller, Adv. Math. 295 (2016) 1–52, DOI 10.1016/j.aim.2016.02.030, contains a construction, due to an anonymous referee, showing that no such estimate holds. arXiv:1505.07173 has only v1, which still poses the Problem (7.5). - Source: Aleksandrov–Peller, "Functions of perturbed pairs of noncommuting contractions", Izv. Math. 84 (2020'
-  our_status: No progress yet.
+  solution_citation: 'No. The journal version of the paper that poses the problem, A. B. Aleksandrov, F. L. Nazarov, V. V. Peller, "Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals", Adv. Math. 295 (2016), 1–52, DOI 10.1016/j.aim.2016.02.030 (refereed), contains a construction of the anonymous referee: for Lipschitz functions f on ℝ² and pairs of noncommuting self-adjoint operators there is no Lipschitz estimate in the Hilbert–Schmidt norm. The authors confirm this in A. B. Aleksandrov, V. V. Peller, Izv. Math. 84 (2020), no. 4, 659–682, DOI 10.1070/IM8876 (introduction and Section 8.2). The arXiv version 1505.07173 (2015) still poses the problem. So inequality (7.5) fails with every constant, already for operators of finite rank. Nothing remains open.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/F_operators_pde.md
   solution_refs:
   - label: A. B. Aleksandrov, F. L. Nazarov, V. V. Peller, Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals, Adv. Math. 295 (2016)
@@ -6369,6 +6395,7 @@ problems:
     locator: referee's construction (journal version only)
   - label: A. B. Aleksandrov, V. V. Peller, Functions of perturbed pairs of noncommuting contractions, Izv. Math. 84 (2020)
     url: https://doi.org/10.1070/IM8876
+  short_title: There is no Lipschitz estimate in the Hilbert–Schmidt norm for Lipschitz functions of pairs of noncommuting self-adjoint operators
 - id: N177
   slug: a-uniform-upper-bound-for-the-extremal-solution
   title: A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities
@@ -6380,13 +6407,14 @@ problems:
   source_short: Gordon–Moroz–Nazarov
   year: 2019
   literature_status: SOLVED
-  solution_citation: 'A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, "Gelfand-type problem for turbulent jets: sharp L^∞ bound on extremal solutions", arXiv:2607.22306v1 (24 Jul 2026; preprint, unrefereed; an undergraduate summer-programme project carried out under the guidance of P. Gordon and F. Nazarov), Theorem 1.1: u*_α(0) ≤ cA with f′(A) = C log α for every admissible f, φ, ψ and α ≥ α₀, without the growth-regularity hypothesis of GMN Theorem 1.3; Theorem 1.2: the matching lower bound u*_α(0) ≥ c̃Ã with f′(Ã) = C̃ log α. Both proofs confirmed by an independent line-by-line check of the project (2026-12-20).'
-  our_status: found already solved in the literature (Czemerinski–Mikheyenko–Tannas–Yao 2026 preprint, supervised by Gordon and Nazarov; both proofs checked independently)
+  solution_citation: 'Yes. A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, "Gelfand-type problem for turbulent jets: sharp L^∞ bound on extremal solutions", arXiv:2607.22306v1 (24 July 2026, the only version; preprint, unrefereed; an undergraduate research project carried out under the guidance of P. Gordon and F. Nazarov). Theorem 1.1: for all admissible f, φ, ψ and α ≥ α₀ one has u*_α(0) ≤ cA with f′(A) = C log α, without the growth-regularity hypothesis of Theorem 1.3 of the source; the proof gives c = 2. Theorem 1.2: a lower bound of the same form, u*_α(0) ≥ c̃Ã with f′(Ã) = C̃ log α. The complete proofs were read line by line, independently, by two readers of this project (2026-12-20 and 2026-12-22; catalog/recheck/second_check_N177.md and catalog/recheck/deep_check_N177_B.md); no gap found. Repairs of one line each: a harmless factor 2 in the proof of Lemma 4.2, two interchanged references, a few missing justifications. No objection was found. The curator is not an author.'
+  our_status: 'found already solved in the literature (Czemerinski–Mikheyenko–Tannas–Yao, 24 July 2026, Theorems 1.1 and 1.2; preprint of an undergraduate research project supervised by P. Gordon and F. Nazarov; both proofs checked independently twice by this project). For every admissible nonlinearity f and all large α one has f′(u*_α(0)/2) ≤ C log α and f′(2u*_α(0)) ≥ C̃ log α, with constants that do not depend on α. So u*_α(0) ≤ 2A with f′(A) = C log α, without the growth hypothesis of the source. If f′ grows very slowly, the two bounds do not determine u*_α(0) up to a constant factor. Our own is only a small remark on the sheet: the second conclusion of Theorem 1.3 of the source, ∫(u*_α)^p → 0 for 1 ≤ p < ∞, also holds for every admissible f'
   openness_file: catalog/openness/F_operators_pde.md
   solution_refs:
   - label: 'A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, Gelfand-type problem for turbulent jets: sharp L^∞ bound on extremal solutions, arXiv:2607.22306 (2026; preprint)'
     url: https://arxiv.org/abs/2607.22306
     locator: Thm 1.1 (upper bound), Thm 1.2 (lower bound)
+  short_title: 'The extremal solution of the Gelfand problem with strong advection: u*(0) ≤ 2A with f′(A) = C log α for every admissible nonlinearity f, with a lower bound of the same form'
 - id: N178
   slug: sharpness-of-the-chemotactic-half-time-bound-c-l
   title: Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$
@@ -6398,9 +6426,11 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer for radial data (eighth pass): the formula τ_C ≈ L²/max{γ, log(εM₀)} asked about holds whenever min{L², 1/(εθ)} is at most a power of εM₀ and fails in the complementary gap regime; the exact two-sided order, under the hypotheses of Theorem 1.1 of the source with ρ₁(·,0) supported in {L/2 ≤ |x| ≤ L} and η supported in B₂, is τ_C ≍ L²/max{γ, log min{εM₀L², M₀/θ}} up to an additive constant, and the additive log γ of Theorem 1.1 is never needed. History: partial: radial lower bound τ_C ≳ L²/γ in a nonempty regime. Second pass: the γ-uniform bound on the radial transition density at the rim asked for in the paper (a one-dimensional resistance argument), hence for radial data the plateau supremum of the Fokker-Planck flow is at most 320 + 34γ^(1/4) for t ≥ 1, and this order γ^(1/4) is attained (new as far as we can tell); paper final (version 2 with the second pass). Third pass: the Bessel-density bounds conjectured in the paper hold (one with the sharp constant), and for radial data the order γ^(1/4) holds at every radius: the supremum over t ≥ 1 of the radial L¹→L∞ norm of the flow is at most max{320, 10.7 + 9.7γ^(1/4)} for γ ≥ 100, which with the lower bound is the exact order; one of the conjectured auxiliary estimates of the paper is false as stated (new as far as we can tell). Fourth pass: for general (non-radial) data the L¹→L∞ norm of the flow at times t ≥ 2 is at most a constant times γ^(3/4), improving the factor γ of the source, while data supported in a fixed ball keep the radial order γ^(1/4); with the first-pass lower bound of order γ^(1/2), the non-radial exponent lies between 1/2 and 3/4 (new as far as we can tell). Fifth pass: for all data and t ≥ 2 the L¹→L∞ norm is at most a constant times γ^(1/2) log γ (the kernel from a circle, weighted by the angular spread accumulated before the path reaches it, has a logarithmic time integral), so with the first-pass lower bound the non-radial exponent is exactly 1/2 (new as far as we can tell). Sixth pass: the factor log γ is needed — for γ ≥ γ₀ and every 1 ≤ T ≤ γ^(1/2) some bounded compactly supported density gives ‖P_Tρ₀‖_∞ ≥ cγ^(1/2)T^(−1)log γ (mass arriving at the plateau rim through a narrow time window with a small angular spread), and the upper bound Cγ^(1/2) log γ holds from time 1, so the L¹→L∞ norm has exact order γ^(1/2) log γ for every t ∈ [1,2] (new as far as we can tell). Seventh pass: two-sided bounds for the half-time itself. Under the hypotheses of Theorem 1.1 of the source, with ρ₁(·,0) supported in {L/2 ≤ |x| ≤ L} and η supported in B₂, τ_C ≤ C(L²/max{γ, log(εM₀)} + 1): the additive log γ is not needed (known in substance from Theorem 7.3 of the source and the remark after it; proved here by a trapping lemma that replaces the convergence step), and in the diffusion-dominated regime τ_C ≲ L²/log(εM₀); and τ_C ≥ cL²/max{γ, log(εM₀) + min{2 log L, log⁺(1/(εθ))}} for all parameters (with an arrival constraint through log(M₀/θ)). Hence τ_C ≍ L²/max{γ, log(εM₀)}, the formula asked for, whenever min{L², 1/(εθ)} is at most a fixed power of εM₀ (new as far as we can tell); the regime where L² and 1/(εθ) are super-polynomial in εM₀ was left open in this pass and is settled by the next one. Eighth pass: trapped mass keeps reacting — with ρ₁ represented by particles of the linear flow in the actual time-dependent potential, a pathwise Itô identity for the depth of the potential well (consumption only makes the well shallower) and a dynamic Cramér–Rao inequality show that mass in B_(1/2) reacts at rate at least of order θ/γ per unit mass over windows of length γ/4 (a loss 1/log γ on unit windows); hence the upper bound τ_C ≤ L²/(log min{εM₀L², M₀/θ} − log(Cγ)) + γ/4 + O(1) in the gap regime, the two-sided formula in all regimes, and explicit admissible families on which τ_C·max{γ, log(εM₀)}/L² → 0 (new as far as we can tell); open beyond the question: non-radial data, the dependence on T for T > 2, and the delay question'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answered for radial data; the answer depends on what “sharp” means. Let τ_C be the half-time of the reaction, and let ρ₁(·,0) be supported in {L/2 ≤ |x| ≤ L}. Disproved as a statement about all data of Theorem 1.1 of the source: the bound τ_C ≲ L²/γ + log γ does not give the order of τ_C; for explicit admissible data with γ fixed one has τ_C γ/L² → 0, so no factor that depends only on γ can repair it. True as a statement about the best bound in terms of L and γ alone: for every large γ and every L ≥ γ^(1/2) there are admissible data with τ_C > L²/(128γ), and the additive log γ is not needed. The exact order is τ_C ≍ L²/max{γ, log min{εM₀L², M₀/θ}}, up to an additive constant. So the formula τ_C ≈ L²/max{γ, log(εM₀)} holds as long as min{L², 1/(εθ)} is at most a power of max{εM₀, e^γ}, and it fails when L² and 1/(εθ) both grow faster than every such power. For the Fokker–Planck flow used in the proof, the L¹→L^∞ norm at times t ∈ [1,2] has the exact order γ^(1/2) log γ, and γ^(1/4) for radial data (see N179). New as far as we can tell. Open: non-radial data; paper final'
+  openness_file: catalog/openness/F_operators_pde.md
+  target: chemotaxis-bound
   progress: full
-  result: disproved
+  result: solved
   short_title: Sharpness of the chemotactic half-time bound
   keywords:
   - chemotaxis
@@ -6409,10 +6439,8 @@ problems:
   - relaxation time
   - lower bounds
   - parabolic PDE
-  openness_file: catalog/openness/F_operators_pde.md
-  target: chemotaxis-bound
-  recorded: 2026-12-06 02:33 PT
-  recorded_commit: a320335
+  recorded: '2026-12-06 02:33 PT'
+  recorded_commit: 'a320335'
 - id: N179
   slug: free-l-1-l-bound-for-the-fokker-planck-flow-with
   title: $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential
@@ -6610,14 +6638,17 @@ problems:
   source_short: Nazarov–Podkorytov
   year: 2000
   literature_status: SOLVED
-  solution_citation: '- G. Zhang, "A positive solution to the Busemann–Petty problem in R^4", Ann. of Math. (2) 149 (1999), 535–543, DOI 10.2307/120974, arXiv:math/9903205 (Zbl 0937.52004). The answer in ℝ^4 is yes. - R. J. Gardner, A. Koldobsky, Th. Schlumprecht, "An analytic solution to the Busemann–Petty problem on sections of convex bodies", Ann. of Math. (2) 149 (1999), 691–703, DOI 10.2307/120978, arXiv:math/9903'
-  our_status: No progress yet.
+  solution_citation: 'Yes. G. Zhang, "A positive solution to the Busemann–Petty problem in ℝ⁴", Ann. of Math. (2) 149 (1999), no. 2, 535–543, DOI 10.2307/120974 (refereed; arXiv:math/9903205), Theorem 5: if K, L ⊂ ℝ⁴ are origin-symmetric convex bodies and every central hyperplane section of K has smaller volume than the same section of L, then vol₄(K) < vol₄(L). The reason is Theorem 3: every origin-symmetric convex body in ℝ⁴ is an intersection body. The earlier counterexample for n = 4 (Zhang 1994) was wrong, as the source reports. R. J. Gardner, A. Koldobsky, T. Schlumprecht, same volume, 691–703, DOI 10.2307/120978 (refereed), give one proof for all dimensions: yes for n ≤ 4, no for n ≥ 5. Nothing remains open.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/G_prob_comb.md
   solution_refs:
   - label: G. Zhang, A positive solution to the Busemann–Petty problem in R^4, Ann. of Math. 149 (1999)
     url: https://doi.org/10.2307/120974
+    locator: Theorem 5
   - label: R. J. Gardner, A. Koldobsky, T. Schlumprecht, An analytic solution to the Busemann–Petty problem on sections of convex bodies, Ann. of Math. 149 (1999)
     url: https://doi.org/10.2307/120978
+    locator: Theorem 3
+  short_title: The Busemann–Petty conjecture is true in ℝ⁴
 - id: N185
   slug: bernoulli-factory-rate-n-for-integer-zygmund-cas
   title: Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case)
@@ -6769,7 +6800,7 @@ problems:
   target: correlation-dimension-nonhomogeneous
   progress: full
   result: disproved
-  short_title: 'Convolutions of self-similar measures: the correlation dimension can be smaller than expected although all quotients of logarithms of contraction ratios are irrational'
+  short_title: 'Convolutions of self-similar measures: the correlation dimension can be too small although all quotients of logarithms of the ratios are irrational; open if the ratios satisfy no exact relation'
   keywords:
   - correlation dimension
   - L^q dimensions
@@ -6940,13 +6971,14 @@ problems:
   source_short: Nazarov–Peres–Shmerkin
   year: 2009
   literature_status: SOLVED
-  solution_citation: 'M. Hochman, "On self-similar sets with overlaps and inverse theorems for entropy", Ann. of Math. 180 (2014), 773–822, arXiv:1212.1873, Theorem 1.6. The projections are F_t = {Σ_k i_k 3^{−k} : i_k ∈ {0, 1, t}}, and dim F_t = 1 for every t ∉ ℚ. Hochman credits the derivation to Shmerkin and Solomyak. I checked the theorem in the arXiv text.'
-  our_status: No progress yet.
+  solution_citation: 'Yes. M. Hochman, "On self-similar sets with overlaps and inverse theorems for entropy", Ann. of Math. (2) 180 (2014), no. 2, 773–822, DOI 10.4007/annals.2014.180.2.7 (refereed; arXiv:1212.1873), Theorem 1.6: if t is irrational, the image of the one-dimensional Sierpiński gasket under (x, y) ↦ tx + y has Hausdorff dimension 1. Up to scaling this is the orthogonal projection in the direction (t, 1). So the dimension is preserved in every direction with irrational slope, exactly as in the question. Hochman credits the short derivation from his main theorem to B. Solomyak and P. Shmerkin. Nothing remains open.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/G_prob_comb.md
   solution_refs:
   - label: M. Hochman, On self-similar sets with overlaps and inverse theorems for entropy, Ann. of Math. 180 (2014)
     url: https://doi.org/10.4007/annals.2014.180.2.7
     locator: Theorem 1.6
+  short_title: Projections of the one-dimensional Sierpiński gasket in directions with irrational slope have Hausdorff dimension 1
 - id: N193
   slug: factor-of-iid-chromatic-number-of-regular-trees
   title: Factor-of-IID chromatic number of regular trees
@@ -7023,7 +7055,7 @@ problems:
   source_short: Lyons–Nazarov
   year: 2009
   literature_status: SOLVED
-  solution_citation: A. Ferudun, A Cayley graph with chromatic number three and no invariant random three-coloring, Zenodo, version 1.0 (12 October 2026), DOI 10.5281/zenodo.23309994, Theorem 1; unrefereed preprint, automated assistance disclosed by the author; proof checked independently twice by this project
+  solution_citation: 'No. A. Ferudun, "A Cayley graph with chromatic number three and no invariant random three-coloring", Zenodo, version 1.0 (12 October 2026, the only version), DOI 10.5281/zenodo.23309994 (preprint, unrefereed; automated assistance disclosed by the author), Theorem 1: a 7-regular Cayley graph of a finitely generated group with torsion has chromatic number 3, but it has no proper 3-colouring whose law is invariant under left multiplication. The complete proof was read by two independent readers of this project (targets/invariant-colouring-gap/audit_hostile_A.md, Section 5, and catalog/recheck/deep_check_N194_B.md); no gap found. No objection was found (22 December 2026). A later and stronger result of this project (21 December 2026, for the free group) is on the sheet. The curator is not an author.'
   our_status: 'found already solved in the literature (preprint; proof checked independently twice by this project): A. Ferudun, 12 October 2026, Theorem 1. The answer is no: there is a Cayley graph with chromatic number 3 (of a group with torsion) for which an invariant random proper colouring needs 4 colours. The credit for the answer belongs to A. Ferudun. A stronger result of this project (21 December 2026) stays on the sheet; it is verified (passed hostile audit and blind reconstruction) and new as far as we can tell: on the free group F₂ the pairs (chromatic number, least number of colours of an invariant random proper colouring) of the finite symmetric generating sets are exactly (2, 2) and all (k, K) with 3 ≤ k ≤ K. So the gap is unbounded, and the same holds for every finitely generated group that maps onto F₂. A finitely generated group that is amenable or contains a non-abelian free subgroup is amenable if and only if the two numbers agree for all finite generating sets. An infinite generating set of F₂ with chromatic number 3 has no invariant random proper colouring even with countably many colours; this answers Question 4.3 C of Bergelson and McCutcheon. Not settled (not part of the printed question): non-amenable groups without free subgroups, and planar graphs with 4 colours'
   openness_file: catalog/openness/G_prob_comb.md
   solution_refs:
@@ -7061,16 +7093,20 @@ problems:
   source_short: Lyons–Nazarov
   year: 2009
   literature_status: SOLVED
-  solution_citation: '- A. Marks, "A determinacy approach to Borel combinatorics", J. Amer. Math. Soc. 29 (2016), 579–600, arXiv:1304.3830: regular acyclic Borel bipartite graphs with no Borel perfect matching. - C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, "Hyperfiniteness and Borel combinatorics", arXiv:1611.02204: "for every d > 1 there is a d-regular acyclic hyperfinite Borel bipartite graph with no '
-  our_status: No progress yet.
+  solution_citation: 'No, in both versions. Borel perfect matchings: A. Marks, "A determinacy approach to Borel combinatorics", J. Amer. Math. Soc. 29 (2016), no. 2, 579–600, DOI 10.1090/jams/836 (refereed), Theorem 1.5: for every d ≥ 2 there is a d-regular acyclic Borel bipartite graph without a Borel perfect matching. Measurable perfect matchings, up to null sets: G. Kun, "The measurable Hall theorem fails for treeings", arXiv:2106.02013v3 (10 October 2024; preprint, unrefereed), Theorem 1.2: for every d ≥ 2 there is a d-regular acyclic bipartite graph that preserves a probability measure and has no measurable perfect matching. The complete proof was read by two independent readers of this project (2026-12-22; catalog/recheck/deep_check_N195_A.md and catalog/recheck/deep_check_N195_B.md). Both found that Lemma 3.1(6) there (limits of d-regular graphs are d-regular) is false as stated; for the sequence that is constructed the statement holds by a Borel–Cantelli argument of a few lines, and with it the proof is complete. The second report also contains a shorter complete proof. The curator is not an author.'
+  our_status: 'found already solved in the literature: the answer is no in both versions (Borel version refereed; measurable version a preprint whose proof was checked independently twice by this project and needs one repair). No result of our own on the question; the second reading contains a shorter complete proof of the measurable version, later than the preprint and with the same idea'
   openness_file: catalog/openness/G_prob_comb.md
   solution_refs:
-  - label: A. Marks, A determinacy approach to Borel combinatorics, J. Amer. Math. Soc. 29 (2016)
+  - label: 'A. Marks, A determinacy approach to Borel combinatorics, J. Amer. Math. Soc. 29 (2016): the Borel version'
     url: https://doi.org/10.1090/jams/836
-  - label: C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, Hyperfiniteness and Borel combinatorics, J. Eur. Math. Soc. 22 (2020)
+    locator: Theorem 1.5
+  - label: 'C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, Hyperfiniteness and Borel combinatorics, J. Eur. Math. Soc. 22 (2020): the Borel version, with hyperfinite examples'
     url: https://doi.org/10.4171/JEMS/935
-  - label: G. Kun, The measurable Hall theorem fails for treeings, arXiv:2106.02013 (2021)
+    locator: Theorem 1.4
+  - label: 'G. Kun, The measurable Hall theorem fails for treeings, arXiv:2106.02013 (version 3, 10 October 2024; preprint, unrefereed; proof checked twice by this project, with one repair): the measurable version'
     url: https://arxiv.org/abs/2106.02013
+    locator: Theorem 1.2
+  short_title: There are 3-regular bipartite Borel graphs without a Borel perfect matching, and measure-preserving ones without a measurable perfect matching
 - id: N196
   slug: is-the-cayley-graph-of-the-only-cayley-graph-wit
   title: Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching?
@@ -7185,14 +7221,20 @@ problems:
   source_short: Lyons–Nazarov
   year: 2009
   literature_status: SOLVED
-  solution_citation: '- D. Gamarnik, M. Sudan, "Limits of local algorithms over sparse random graphs", Ann. Probab. 45 (2017), arXiv:1304.1831: for large d, FIID (local) independent sets reach at most (1/2 + 1/(2√2) + o(1)) α_d*. - Rahman–Virág, Ann. Probab. 45 (2017), arXiv:1402.0485: at most (1/2 + o(1)) α_d*, while G_{n,d} contains independent sets of density α_d* ≈ 2 ln d/d. So the two sets differ for all large d.'
-  our_status: No progress yet.
+  solution_citation: 'The conjecture, made for all d, is false. D. Gamarnik, M. Sudan, "Limits of local algorithms over sparse random graphs", Ann. Probab. 45 (2017), no. 4, 2353–2376, DOI 10.1214/16-AOP1114 (refereed), Theorem 2.5: for large d, factor-of-i.i.d. independent sets of the d-regular tree have density at most (1/2 + 1/(2√2) + ε)α_d, where α_d ~ 2 ln d/d is the limiting independence ratio of random d-regular graphs. M. Rahman, B. Virág, "Local algorithms for independent sets are half-optimal", Ann. Probab. 45 (2017), no. 3, 1543–1577, DOI 10.1214/16-AOP1094 (refereed), Theorem 2.1: at most (1 + o(1)) ln d/d, half of α_d; this is sharp. B. Gerencsér, V. Harangi, arXiv:2510.12600v4 (10 December 2026; preprint, unrefereed), Theorem 12.1: the two sets of densities differ for every d ≥ 403. Not covered: small d; for example for d = 3 the question is open.'
+  our_status: 'found already solved in the literature (refereed): the conjecture, made for all d, is false for all large d; no result of our own'
   openness_file: catalog/openness/G_prob_comb.md
   solution_refs:
-  - label: D. Gamarnik, M. Sudan, Limits of local algorithms over sparse random graphs, Ann. Probab. 45 (2017)
+  - label: 'D. Gamarnik, M. Sudan, Limits of local algorithms over sparse random graphs, Ann. Probab. 45 (2017): false for all large d'
     url: https://doi.org/10.1214/16-AOP1114
-  - label: M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017)
+    locator: Theorem 2.5
+  - label: 'M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017): the sharp factor 1/2'
     url: https://doi.org/10.1214/16-AOP1094
+    locator: Theorem 2.1
+  - label: 'B. Gerencsér, V. Harangi, Revisiting the second moment method for the independence ratio of random regular graphs, arXiv:2510.12600 (version 4, 10 December 2026; preprint, unrefereed): false for every d ≥ 403; open for small d'
+    url: https://arxiv.org/abs/2510.12600
+    locator: Theorem 12.1
+  short_title: 'Szegedy''s conjecture fails for large d: factor-of-i.i.d. independent sets on the d-regular tree have asymptotically at most half the density of the largest independent sets in random d-regular graphs'
 - id: N199
   slug: persistence-conjecture-weakly-reversible-mass-ac
   title: Persistence Conjecture (weakly reversible mass-action systems are persistent)
@@ -7438,7 +7480,7 @@ problems:
   source_short: Ivanisvili–Nazarov–Volberg
   year: 2017
   literature_status: SOLVED
-  solution_citation: '(1) T. S. Tomar, "The L¹ Poincaré constant of the Hamming cube", self-archived preprint, October 2026 (DOI 10.5281/zenodo.23524863; unrefereed; automated assistance disclosed by the author), Theorem 1.1: first public proof. (2) B.-X. Han, Y.-H. Wang, "Fourier positivity and sharp Poincaré inequalities on graphs", arXiv:2611.09620v1 (6 Nov 2026; preprint, unrefereed; automated assistance disclosed by the authors), Corollary 6.1 with q = 2 (with Theorems 2.4, 4.2, 4.5, 5.2 and Proposition 5.1): E|f − Ef| ≤ √(π/2) E|∇f| for all n and all real f on {−1,1}ⁿ, with the smaller Beckmann boundary on the right side. The constant is sharp by the central limit theorem. So √(2/π) E|f − Ef| ≤ E|∇f|, i.e. T₁ = c₁ = √(2/π), as conjectured. The complete proof was checked independently twice by this project, line by line (2026-12-21; catalog/recheck/sweep2_G.md and catalog/recheck/second_check_N206.md); no gap found. The status does not rest on a computation or on the public machine-checked formalization (which was rebuilt in the second check). The curator is a co-author of the source and is not an author of (1) or (2).'
+  solution_citation: '(1) T. S. Tomar, "The L¹ Poincaré constant of the Hamming cube", self-archived preprint (version 2 of 21 October 2026, the first with the sharp constant; version 4 of 28 November 2026; DOI of all versions 10.5281/zenodo.23524863; unrefereed; automated assistance disclosed by the author), Theorem 1.1: first public proof. (2) B.-X. Han, Y.-H. Wang, "Fourier positivity and sharp Poincaré inequalities on graphs", arXiv:2611.09620v1 (6 Nov 2026; preprint, unrefereed; automated assistance disclosed by the authors), Corollary 6.1 with q = 2 (with Theorems 2.4, 4.2, 4.5, 5.2 and Proposition 5.1): E|f − Ef| ≤ √(π/2) E|∇f| for all n and all real f on {−1,1}ⁿ, with the smaller Beckmann boundary on the right side. The constant is sharp by the central limit theorem. So √(2/π) E|f − Ef| ≤ E|∇f|, i.e. T₁ = c₁ = √(2/π), as conjectured. The complete proof was checked independently twice by this project, line by line (2026-12-21; catalog/recheck/sweep2_G.md and catalog/recheck/second_check_N206.md); no gap found. The status does not rest on a computation or on the public machine-checked formalization (which was rebuilt in the second check). The curator is a co-author of the source and is not an author of (1) or (2).'
   our_status: 'found already solved in the literature (Tomar, October 2026, and Han–Wang, November 2026, Corollary 6.1; preprints; proof checked independently twice by this project). For every n and every real f on {−1,1}ⁿ, E|f − Ef| ≤ √(π/2) E|∇f|, and the constant is sharp; so T₁ = c₁ = √(2/π). Before, only π/2 − 0.00013 in place of √(π/2) was known. A condensed complete proof is on the sheet. No result of our own. Open, but not part of the problem: the sharp constant for complex-valued f'
   openness_file: catalog/openness/G_prob_comb.md
   solution_refs:
@@ -7511,15 +7553,23 @@ problems:
   source_short: Ivanisvili–Nazarov–Volberg
   year: 2017
   literature_status: SOLVED
-  solution_citation: '- P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; computer-assisted with interval arithmetic; verification code public). - Theorem 1.1: E√(h_A) ≥ |A| √(log₂(1/|A|)) for |A| ≤ 1/2. - Consequence (1.4): E√(s_f) ≥ 1 for balanced Boolean f, which is exactly σ(1) = 1 (s_f = w_A). - Refereed: P'
-  our_status: No progress yet.
+  solution_citation: 'Yes: σ(1) = 1, and σ(p) = 1 for every p ≥ 1. P. Durcik, P. Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462v1 (24 February 2026, the only version; preprint, unrefereed; computer-assisted with interval arithmetic), Theorem 1.1 and (1.4): E√w_A ≥ 1 for every A with |A| = 2^(n−1). As w_A has integer values, σ(p) ≥ 1 for p ≥ 1; the half-cube gives σ(p) ≤ 1. Refereed, for p ≥ 1.00114 only: P. Durcik, P. Ivanisvili, J. Roos, Adv. Math. 503 (2026), 111264, DOI 10.1016/j.aim.2026.111264, Theorem 1.1. Conflict of interest: the curator of this collection is a co-author of both papers and of the source; both checks were made by other readers. They read the complete proof independently and redid all computations with their own programs (2026-12-22; catalog/recheck/deep_check_N208_A.md and catalog/recheck/deep_check_N208_B.md): correct after additions of one line each. A machine-checked formal proof of Theorem 1.1, published by X. Xie in November 2026, was compiled here without error. Independent later proofs of stronger inequalities by other authors, which give σ(1) = 1 when the noise tends to zero (December 2026; unrefereed, computer-assisted, not checked by us): A. Javanmard, V. Mirrokni, D. P. Woodruff, arXiv:2612.11578, Theorem 1.1; J. Chen, S. Watanabe, L. Yu, arXiv:2612.13118, Theorem 1; Vu Khac Ky, arXiv:2612.22557, Theorem 1.1. No objection was found.'
+  our_status: 'found already solved in the literature (Durcik–Ivanisvili–Roos–Xie, February 2026, Theorem 1.1 and (1.4); computer-assisted preprint; the curator of this collection is a co-author; proof and computations checked independently twice by this project, by other readers): σ(p) = 1 for every p ≥ 1, in particular σ(1) = 1. For p ≥ 1.00114 this is refereed. No result of our own'
   openness_file: catalog/openness/G_prob_comb.md
   solution_refs:
-  - label: 'P. Durcik, P. Ivanisvili, J. Roos, X. Xie, Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent, arXiv:2602.20462 (2026)'
+  - label: 'P. Durcik, P. Ivanisvili, J. Roos, X. Xie, Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent, arXiv:2602.20462 (24 February 2026; preprint, unrefereed, computer-assisted; the curator is a co-author; proof and computations checked twice by other readers of this project)'
     url: https://arxiv.org/abs/2602.20462
     locator: Theorem 1.1 and (1.4)
-  - label: P. Durcik, P. Ivanisvili, J. Roos, Sharp isoperimetric inequalities on the Hamming cube near the critical exponent, Adv. Math. 503 (2026)
+  - label: 'P. Durcik, P. Ivanisvili, J. Roos, Sharp isoperimetric inequalities on the Hamming cube near the critical exponent, Adv. Math. 503 (2026): σ(p) = 1 for p ≥ 1.00114 (refereed)'
     url: https://doi.org/10.1016/j.aim.2026.111264
+    locator: Theorem 1.1
+  - label: 'A. Javanmard, V. Mirrokni, D. P. Woodruff, A proof of the symmetric q-stability conjecture for Boolean functions on [1/2,9], arXiv:2612.11578 (7 December 2026; preprint, unrefereed, computer-assisted, not checked by us): independent later proof of a stronger inequality; the zero-noise limit gives σ(1) = 1'
+    url: https://arxiv.org/abs/2612.11578
+    locator: Theorem 1.1
+  - label: 'J. Chen, S. Watanabe, L. Yu, Symmetric noise stability on the hypercube: order 1/2, arXiv:2612.13118 (8 December 2026; preprint, unrefereed, computer-assisted, not checked by us): independent later proof of the same stronger inequality'
+    url: https://arxiv.org/abs/2612.13118
+    locator: Theorem 1
+  short_title: Every set A of half the points of the Hamming cube satisfies E√w_A ≥ 1, so the discrete surface-measure constant σ(p) is 1 for all p ≥ 1
 - id: N209
   slug: is-the-two-point-bellman-condition-necessary-for
   title: Is the two-point Bellman condition necessary for gradient inequalities on the cube?
@@ -7774,13 +7824,13 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β in the L² region (which includes small β); the lower bound holds for every β — while the left-tail and moment predictions are false (P(Φ < −u) ≥ c e^{−Cu} and only finitely many moments of Z are finite; known in sharper form from Junk–Lacoin 2025); the upper bound uses paths spread to radius ≍ u and pushed outward by a slowly decaying random drift, so that two copies collide rarely, and Talagrand concentration; open: density versions and the rest of weak disorder'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β > 0 in the L² region (which contains all small β > 0); the lower bound holds for every β > 0 — while the left-tail and moment predictions are false (P(Φ < −u) ≥ c e^{−Cu} and only finitely many moments of Z are finite; known in sharper form from Junk–Lacoin 2025); the upper bound uses paths spread to radius ≍ u and pushed outward by a slowly decaying random drift, so that two copies collide rarely, and Talagrand concentration; open: density versions and the rest of weak disorder'
   openness_file: catalog/openness/G_prob_comb.md
-  target: polymer-tails
   status_refs:
   - label: S. Junk, H. Lacoin, Comm. Math. Phys. 406 (2025); power-law tail of the partition function, so the left-tail and moment predictions fail
     url: https://doi.org/10.1007/s00220-025-05246-0
     locator: Thm 2.1, Cor. 2.8
+  target: polymer-tails
   progress: full
   result: solved
   short_title: Tails of the free energy of directed polymers in weak disorder
@@ -7792,8 +7842,8 @@ problems:
   - tail estimates
   - Talagrand concentration
   - random walk collisions
-  recorded: 2026-12-07 09:36 PT
-  recorded_commit: b7d5e8b
+  recorded: '2026-12-07 09:36 PT'
+  recorded_commit: 'b7d5e8b'
 - id: N217
   slug: monotonicity-in-p-of-the-consensus-time-absolute
   title: Monotonicity in p of the ε-consensus time (absolute constant)
@@ -7922,18 +7972,22 @@ problems:
   source_short: attributed
   year: ''
   literature_status: SOLVED
-  solution_citation: '- Upper bound: Bernshteyn, Adv. Math. 353 (2019) 153–223, arXiv:1604.07349, via a measurable Lovász Local Lemma. The paper says it "answers a question of Lyons and Nazarov" up to a factor 2. - Matching lower bound: Rahman–Virág, Ann. Probab. 45 (2017), bound factor-of-i.i.d. independent sets of $T_{2n}$ by density $(1+o(1))\ln(2n)/(2n)$. - The details are in Bernshteyn, "Borel fractional colorings'
-  our_status: No progress yet.
+  solution_citation: 'Answered asymptotically: the measurable chromatic number of the free part of the shift graph of the free group F_n is (2 + o(1)) n/ln n. Upper bound: A. Bernshteyn, "Measurable versions of the Lovász Local Lemma and measurable graph colorings", Adv. Math. 353 (2019), 153–223, DOI 10.1016/j.aim.2019.06.031 (refereed), Corollary 1.2. Lower bound: A. Bernshteyn, "Borel fractional colorings of Schreier graphs", Ann. H. Lebesgue 5 (2022), 1151–1160, DOI 10.5802/ahl.145 (refereed), inequality (3.1): measurable independent sets have measure at most (1/2 + o(1)) ln n/n; this rests on M. Rahman, B. Virág, Ann. Probab. 45 (2017), 1543–1577, Theorem 2.1. A. Marks states the value in the erratum to his ICM 2022 survey. This settles the order of magnitude and the leading constant as n → ∞. Exact values for a given n are not covered; see N193.'
+  our_status: found already solved in the literature (refereed), as an asymptotic formula for n → ∞; no result of our own (for exact values with small n see N193)
   openness_file: catalog/openness/ATT_attributed.md
   solution_refs:
-  - label: A. Bernshteyn, Measurable versions of the Lovász Local Lemma and measurable graph colorings, Adv. Math. 353 (2019)
+  - label: 'A. Bernshteyn, Measurable versions of the Lovász Local Lemma and measurable graph colorings, Adv. Math. 353 (2019): upper bound'
     url: https://doi.org/10.1016/j.aim.2019.06.031
-  - label: M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017)
-    url: https://doi.org/10.1214/16-AOP1094
-  - label: A. Bernshteyn, Borel fractional colorings of Schreier graphs, Ann. Henri Lebesgue 5 (2022)
+    locator: Corollary 1.2
+  - label: 'A. Bernshteyn, Borel fractional colorings of Schreier graphs, Ann. H. Lebesgue 5 (2022): lower bound for the free group'
     url: https://doi.org/10.5802/ahl.145
+    locator: Section 3, inequality (3.1)
+  - label: 'M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017): the bound for independent sets behind it'
+    url: https://doi.org/10.1214/16-AOP1094
+    locator: Theorem 2.1
   - label: A. Marks, Erratum to 'Measurable graph combinatorics' (Proc. ICM 2022), author's web page
     url: https://math.berkeley.edu/~marks/errata/icm_errata.html
+  short_title: The measurable chromatic number of the shift graph of the free group F_n is (2 + o(1)) n/ln n
 - id: N221
   slug: partial-energy-without-total-energy-on-the-bi-tr
   title: Partial energy without total energy on the bi-tree
@@ -7944,13 +7998,14 @@ problems:
   source_short: attributed
   year: ''
   literature_status: SOLVED
-  solution_citation: Mozolyako–Volberg, "Essential differences of potential theories on a tree and on a bi-tree", C. R. Math. Acad. Sci. Paris (2022), DOI 10.5802/crmath.362, Zbl 1503.31015 (arXiv:2109.00021). The published text contains "Here is the question asked by Fedor Nazarov", and its abstract says that the third counterexample "disproves the estimate $\int_{T^2}\mathbb V^\nu_x\,d\nu\le F(x)$ for any $F$ whatso
-  our_status: No progress yet.
+  solution_citation: 'No. P. Mozolyako, A. Volberg, "Essential differences of potential theories on a tree and on a bi-tree", C. R. Math. Acad. Sci. Paris 360 (2022), 1039–1048, DOI 10.5802/crmath.362 (refereed; arXiv:2109.00021, with a slightly different title), Section 5, (11)–(13), where the question is quoted: for every large x and every M there is a probability measure μ on the unit square whose partial energy, the sum of μ(R)² over the dyadic rectangles R with V^μ(R) ≤ Cx, is at least c·x·(log x + M), with absolute constants C and c. So no function F of x alone bounds the partial energy on the bi-tree. On the simple tree F(x) = x works. Nothing remains open. (The bound (12) of the potential is proved there for all indices i, but tall and long rectangles are undercounted; it is true for the middle half of the indices, and these suffice for (13).)'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/ATT_attributed.md
   solution_refs:
   - label: P. Mozolyako, A. Volberg, Essential differences of potential theories on a tree and on a bi-tree, C. R. Math. Acad. Sci. Paris 360 (2022)
     url: https://doi.org/10.5802/crmath.362
-    locator: third counterexample
+    locator: Section 5, (11)–(13)
+  short_title: On the bi-tree the partial energy of a probability measure is not bounded by any function of the cut-off level of its potential
 - id: N222
   slug: square-function-of-density-differences-vs-wolff
   title: Square function of density differences vs. Wolff energy for non-integer $s$
@@ -7961,13 +8016,14 @@ problems:
   source_short: attributed
   year: ''
   literature_status: SOLVED
-  solution_citation: Chousionis–Prat–Tolsa, "Square functions of fractional homogeneity and Wolff potentials", IMRN 2016, DOI 10.1093/imrn/rnv202, arXiv:1410.5272, Theorem 1.1. It "answers a question of F. Nazarov (private communication)". The comparability fails for integer $s$. - The motivating problem, Wolff energy vs. $\|R^s\mu\|^2_{L^2(\mu)}$ for non-integer $s\in(1,d-1)$, is the Mateu–Prat–Verdera block of `B_ri
-  our_status: No progress yet.
+  solution_citation: 'Yes. V. Chousionis, L. Prat, X. Tolsa, "Square functions of fractional homogeneity and Wolff potentials", Int. Math. Res. Not. IMRN 2016, no. 8, 2295–2319, DOI 10.1093/imrn/rnv202 (refereed; arXiv:1410.5272), Theorem 1.1: for every Radon measure μ on ℝ^d and every non-integer s with 0 < s < d the square function of the density differences μ(B(x,r))/r^s − μ(B(x,2r))/(2r)^s, integrated against μ, is comparable to the Wolff energy of μ, with constants that depend only on d and s. The authors say that this answers a question of F. Nazarov (private communication; his own wording is not printed anywhere). It fails for integer s. The motivating problem on the s-Riesz transform is a different question and is not covered.'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/ATT_attributed.md
   solution_refs:
   - label: V. Chousionis, L. Prat, X. Tolsa, Square functions of fractional homogeneity and Wolff potentials, Int. Math. Res. Not. IMRN 2016
     url: https://doi.org/10.1093/imrn/rnv202
     locator: Theorem 1.1
+  short_title: For non-integer s the square function of the density differences of a measure is comparable to its Wolff energy
 - id: N223
   slug: lebesgue-constants-nn-for-dilates-of-any-bounded
   title: Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball
@@ -8016,12 +8072,14 @@ problems:
   source_short: attributed
   year: ''
   literature_status: SOLVED
-  solution_citation: 'Caspers–Potapov–Sukochev–Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. They prove $\|f(X)-f(Y)\|_{1,\infty}\le c_{abs}\|f''\|_\infty\|X-Y\|_1$ in semifinite von Neumann algebras, which contains the conjecture with matching hypotheses.'
-  our_status: No progress yet.
+  solution_citation: 'Yes. M. Caspers, D. Potapov, F. Sukochev, D. Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019), no. 3, 593–610, DOI 10.1353/ajm.2019.0019 (refereed; arXiv:1506.00778), Theorems 1.2 and 5.3: ‖f(X) − f(Y)‖_{1,∞} ≤ c‖f′‖_∞‖X − Y‖₁ with an absolute constant c, for every Lipschitz function f and self-adjoint X, Y in a semifinite von Neumann algebra with X − Y in L₁. Theorem 1.2 is the bound for double operator integrals; it allows unbounded operators and contains the question as Nazarov and Peller printed it in 2009. Nothing remains open. (This is the same question as N172.)'
+  our_status: found already solved in the literature (refereed); no result of our own
   openness_file: catalog/openness/ATT_attributed.md
   solution_refs:
   - label: 'M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)'
     url: https://doi.org/10.1353/ajm.2019.0019
+    locator: Theorems 1.2 and 5.3
+  short_title: 'Nazarov–Peller conjecture: f(A) − f(B) is of weak trace class if f is Lipschitz and A − B is of trace class'
 - id: N225
   slug: large-components-and-component-count-variance-fo
   title: Large components and component-count variance for random nodal sets (Sodin's lecture notes)
@@ -8093,12 +8151,14 @@ problems:
   source_short: attributed
   year: ''
   literature_status: SOLVED
-  solution_citation: 'Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: the supremum is asymptotically $C_pn^{3/4-1/p}$. The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball''s upper and Nazarov''s lower bound, $n^{1/4}$.'
-  our_status: No progress yet.
+  solution_citation: 'The order of growth is n^(3/4−1/p). G. Livshyts, "Maximal surface area of a convex set in ℝⁿ with respect to exponential rotation invariant measures", J. Math. Anal. Appl. 404 (2013), no. 2, 231–238, DOI 10.1016/j.jmaa.2013.03.014 (refereed; arXiv:1606.02129), Theorem 1: for every p > 0 the largest γ_p-surface area of a convex body in ℝⁿ lies between e^(−9/4)·n^(3/4−1/p) and C(p)·n^(3/4−1/p) for large n, where C(p) depends only on p. The problem was suggested by F. Nazarov and A. Zvavitch (acknowledgment of the paper; the exact wording is not printed). For p = 2 this is the order n^(1/4) of Ball (upper bound) and Nazarov (lower bound). Not determined: the leading constant and the dependence on p.'
+  our_status: found already solved in the literature (refereed), for the order of growth in n; no result of our own
   openness_file: catalog/openness/ATT_attributed.md
   solution_refs:
   - label: G. Livshyts, Maximal surface area of a convex set in R^n with respect to exponential rotation invariant measures, J. Math. Anal. Appl. 404 (2013)
     url: https://doi.org/10.1016/j.jmaa.2013.03.014
+    locator: Theorem 1
+  short_title: The largest surface area of convex bodies in ℝⁿ for the measure with density c·exp(−|y|^p/p) has the order n^(3/4−1/p)
 - id: N227
   slug: the-positivity-set-of-a-harmonic-polynomial-in-r
   title: The positivity set of a harmonic polynomial in R^3 is not polynomially small
@@ -8242,9 +8302,14 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the literal question is false (limit-periodic construction), and the natural bounded version holds: if f_k are in the disc algebra (k in Z), sup_k |f_k|_inf < inf, and (f_k(zeta))_k is Bohr almost periodic for every zeta on the circle, then (f_k(0))_k is Bohr almost periodic (new as far as we can tell); boundedness can be weakened to the integrability of log+ sup_k |f_k*| on the circle, which is sharp; the bounded Weyl and Besicovitch versions also hold, for k in Z and for k >= 0, without analyticity'
+  openness_file: catalog/openness/W001_unsolved_page.md
+  papers:
+  - almost-periodic-centre
+  - mini-observations
+  target: mini-observations
   progress: full
   result: solved
-  short_title: Almost periodicity at the centre - the natural bounded version holds
+  short_title: 'Almost periodicity at the centre: true for uniformly bounded sequences of functions, false without a uniform bound'
   keywords:
   - almost periodic sequences
   - bounded analytic functions
@@ -8254,11 +8319,8 @@ problems:
   - Hardy spaces
   - Bohr almost periodicity
   - F. and M. Riesz theorem
-  openness_file: catalog/openness/W001_unsolved_page.md
-  target: mini-observations
-  paper: almost-periodic-centre
-  recorded_commit: 0c078bd
-  recorded: 2026-12-08 14:53 PT
+  recorded: '2026-12-08 14:53 PT'
+  recorded_commit: '0c078bd'
 - id: N232
   slug: the-salem-ingham-inequality-in-l-p-0-p-2-for-spe
   title: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
@@ -8269,14 +8331,15 @@ problems:
   source_short: Nazarov (web page)
   year: 2008
   literature_status: SOLVED
-  solution_citation: 'A. Bonami and Sz. Gy. Révész, "Integral concentration of idempotent trigonometric polynomials with gaps", Amer. J. Math. 131 (2009), no. 4, 1065–1108, DOI 10.1353/ajm.0.0065, arXiv:0707.3023: Theorem 7, Propositions 9–10, Remark 15 — negative answer for every 0<p<2 (an idempotent with gaps >N concentrating any fraction c<1 of ∫|f|^p on an arbitrarily short arc).'
-  our_status: found already solved in the literature (Bonami–Révész 2009; our openness check had missed it); a possibly new m-term arc-concentration bound passed the hostile audit only (not pursued)
+  solution_citation: 'No, for every 0 < p < 2. A. Bonami, Sz. Gy. Révész, "Integral concentration of idempotent trigonometric polynomials with gaps", Amer. J. Math. 131 (2009), no. 4, 1065–1108, DOI 10.1353/ajm.0.0065 (refereed; arXiv:0707.3023), Proposition 10: for every c < 1, every N and every arc E with centre π there is a finite sum f of distinct exponentials e^{iht} with gaps larger than N and ∫_E|f|^p ≥ c∫|f|^p. So with arbitrarily large gaps almost all of the integral can lie on an arbitrarily short arc. For p = 2 the answer is yes (Ingham); for p > 2 it is no (Proposition 9). Nothing remains open.'
+  our_status: 'found already solved in the literature (Bonami–Révész, Amer. J. Math. 131 (2009), Proposition 10; refereed): the answer is no for every 0 < p < 2. For every c < 1 and every N there are sums of distinct exponentials with gaps larger than N that have at least the fraction c of ∫|f|^p on an arbitrarily short arc. A condensed complete proof is on the sheet. No result of our own'
   openness_file: catalog/openness/W001_unsolved_page.md
-  target: salem-lp
   solution_refs:
   - label: A. Bonami, Sz. Gy. Révész, Integral concentration of idempotent trigonometric polynomials with gaps, Amer. J. Math. 131 (2009)
     url: https://doi.org/10.1353/ajm.0.0065
     locator: Theorem 7, Propositions 9–10, Remark 15
+  target: salem-lp
+  short_title: 'A trigonometric polynomial with arbitrarily large gaps can have almost all of its L^p mass (0 < p < 2) on an arbitrarily short arc: there is no Salem–Ingham inequality in L^p'
 - id: N233
   slug: uniform-zygmund-type-inequality-for-random-spars
   title: Uniform Zygmund-type inequality for random sparse spectra, |A| = n^p, 1/2<p<1
@@ -8364,7 +8427,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, with an absolute constant. For the chain u_0′ = f(t) − u_0u_1, u_j′ = u_{j−1}² − u_ju_{j+1} (j ≥ 1) there is an absolute constant C such that u_j(t) ≤ C for all j ≥ 0 and t ≥ 0, for every measurable f with 0 ≤ f ≤ 1 and all data 0 ≤ u_j(0) ≤ 1. By scaling the bound is CM for 0 ≤ f ≤ M² and data in [0, M]; it holds also for the two-sided chain. Nazarov asks whether u_j(t) ≤ 100, "say". The value 100 is not proved: the constants of the two independent proofs are absolute but astronomically large (simulations never exceeded about 1.45). Method: the largest average A(ℓ) of u_k² over windows of at least ℓ sites satisfies A(ℓ) ≤ (1 + Cℓ^(−1/100)) max(A(2ℓ), 2) for large ℓ; this is a quantitative version, for the discrete chain, of the theorem that one convex entropy characterizes the entropy solutions of a convex scalar conservation law (Panov 1994; De Lellis, Otto, Westdickenberg 2004). New as far as we can tell. Earlier explicit bounds stay on the sheet: sup_j u_j(t) ≤ 3/4 + √(9/16 + 1.122t), and u_k(t) ≤ 1 + 1.2√(k+5) for all t, so u_k ≤ 100 at all sites k ≤ 6800. Open: an explicit bound of moderate size. The paper (version 1) contains the explicit bounds and calls the question open; version 2 is in preparation'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, with an absolute constant. For the chain u_0′ = f(t) − u_0u_1, u_j′ = u_{j−1}² − u_ju_{j+1} (j ≥ 1) there is an absolute constant C such that u_j(t) ≤ C for all j ≥ 0 and t ≥ 0, for every measurable f with 0 ≤ f ≤ 1 and all data 0 ≤ u_j(0) ≤ 1. By scaling the bound is CM for 0 ≤ f ≤ M² and data in [0, M]; it holds also for the two-sided chain. Nazarov asks whether u_j(t) ≤ 100, "say". The value 100 is not proved: the constants of the two independent proofs are absolute but astronomically large (simulations never exceeded about 1.45). Method: the largest average A(ℓ) of u_k² over windows of at least ℓ sites satisfies A(ℓ) ≤ (1 + Cℓ^(−1/100)) max(A(2ℓ), 2) for large ℓ; this is a quantitative version, for the discrete chain, of the theorem that one convex entropy characterizes the entropy solutions of a convex scalar conservation law (Panov 1994; De Lellis, Otto, Westdickenberg 2004). New as far as we can tell. Earlier explicit bounds stay on the sheet: sup_j u_j(t) ≤ 3/4 + √(9/16 + 1.122t), and u_k(t) ≤ 1 + 1.2√(k+5) for all t, so u_k ≤ 100 at all sites k ≤ 6800. Open: an explicit bound of moderate size. Paper final (version 2, with a complete proof); version 1, written before the theorem, contains the explicit bounds'
   openness_file: catalog/openness/W001_unsolved_page.md
   status_refs:
   - label: C. De Lellis, F. Otto, M. Westdickenberg, Quart. Appl. Math. 62 (2004) — one convex entropy suffices for a convex scalar conservation law (the method)
@@ -8399,8 +8462,8 @@ problems:
   source_short: Nazarov (web page)
   year: 2008
   literature_status: SOLVED
-  solution_citation: '- T. W. Körner, "The behavior of power series on their circle of convergence", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 54–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: "Theorem (Körner). There is a $G_\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 '
-  our_status: No progress yet.
+  solution_citation: 'No. T. W. Körner, "The behavior of power series on their circle of convergence", in: Banach Spaces, Harmonic Analysis, and Probability Theory, Lecture Notes in Math. 995, Springer, 1983, pp. 56–94, DOI 10.1007/BFb0061888, Theorem 6.2: some G_δ subset of the circle is not the set of convergence of any power series. The result is also credited to S. Yu. Lukashenko, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70. Every G_δ set is an F_σδ set, so the answer is no. We could not open the full texts, but the statement has a short proof (check of this project, 22 December 2026): every dense G_δ set of measure zero is an example, by Baire''s theorem, Rajchman''s localization principle and Carleson''s theorem. A characterization of the sets of convergence is not known to us; the source does not ask for it.'
+  our_status: found already solved in the literature (published before the question was archived); no result of our own
   openness_file: catalog/openness/W001_unsolved_page.md
   solution_refs:
   - label: T. W. Körner, The behavior of power series on their circle of convergence, Lecture Notes in Math. 995 (1983)
@@ -8409,6 +8472,7 @@ problems:
   - label: S. Yu. Lukashenko, On sets of divergence and non-summability for trigonometric series, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70 (zbMATH record; no DOI or online full text)
     url: https://zbmath.org/?q=an:0386.42002
     locator: an earlier proof that some G_δ set is not a set of convergence
+  short_title: 'Not every F_σδ subset of the circle is the set of convergence of a power series: some G_δ set is not'
 - id: N237
   slug: weak-1-1-bound-for-the-fancy-maximal-function-su
   title: Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t)

@@ -24,7 +24,7 @@ Let $W\subset\mathbb R^2$ be bounded and measurable, $\lvert W\rvert>0$, and let
 
 ## Theorem Y′
 
-Let $W\subset\mathbb R^2$ be bounded and measurable, $p_0,r_0,Q_0$ as in Theorem Y. Suppose (a) $g,\lambda,\Lambda,\Omega,B(x,h)$ are as in Theorem Y(a) and for every $\epsilon>0$ there is $s\in(0,\frac{r_0}{64}]$ with $\lvert Q_0\cap(W\triangle\Omega)\cap B(x,h)\rvert\le\epsilon xh$ for all $0<x\le s$, $0<h\le x^2$; or (b) $\Omega=\{p_0+(\xi,\eta)\in Q_0:\xi,\eta\ge0\}$ and for every $\epsilon>0$ there is $s\in(0,\frac{r_0}4]$ with $\lvert(W\triangle\Omega)\cap\{\lvert x_i-p_{0,i}\rvert\le\ell_i,i=1,2\}\rvert\le\epsilon\ell_1\ell_2$ for all $0<\ell_1,\ell_2\le s$. Then $\lvert\{z\in[0,1)^2:\lVert\mathbb Z^2\cap(NW+z)\rVert<10^{-3}\ln^2N\}\rvert\to0$.
+Let $W\subset\mathbb R^2$ be bounded and measurable, $p_0,r_0,Q_0$ as in Theorem Y. Suppose (a) $g,\lambda,\Lambda,\Omega,B(x,h)$ are as in Theorem Y(a) and for every $\epsilon>0$ there is $s\in(0,\frac{r_0}{64}]$ with $\lvert Q_0\cap(W\triangle\Omega)\cap B(x,h)\rvert\le\epsilon xh$ for all $0<x\le s$, $0<h\le x^2$; or (b) $\Omega=\{p_0+(\xi,\eta)\in Q_0:\xi,\eta\ge0\}$ and for every $\epsilon>0$ there is $s\in(0,\frac{r_0}4]$ with $\lvert(W\triangle\Omega)\cap\{\lvert x_i-p_{0,i}\rvert\le\ell_i,i=1,2\}\rvert\le\epsilon\ell_1\ell_2$ for all $0<\ell_1,\ell_2\le s$. Then $\lvert\{z\in[0,1)^2:\lVert\mathbb Z^2\cap(NW+z)\rVert<c\ln^2N\}\rvert\to0$, with $c=10^{-3}$ in case (a) and with every $c<\pi^{-2}$ in case (b).
 
 ## Theorem M
 
@@ -41,11 +41,3 @@ Let $W\subset\mathbb R^2$ be bounded and contain an open ball of radius $r$, $N_
 $K_0=10^4$, $\epsilon_0=10^{-2}$. Let $a,d\ge14$, $L_1=2^a,L_2=2^d\ge K_0^2$, $v\in\mathbb Z^2$, $R\subset\mathbb Z^2$, $\theta\in[0,1]$ with $\lvert\#(R\cap Q)-\theta\#(\mathbb Z^2\cap Q)\rvert\le\epsilon_0\#(\mathbb Z^2\cap Q)$ for every box $Q=v+[\frac{m_1L_1}{K_0},\frac{(m_1+1)L_1}{K_0})\times[\frac{m_2L_2}{K_0},\frac{(m_2+1)L_2}{K_0})$, $-10K_0\le m_i<10K_0$. Then $\delta_{a,d}(R\triangle S,v)\ge1$ for every quadrant and matched edge $S$ at $v$ for $(a,d)$.
 
 *Example.* Let $F\in C^1(\mathbb R^2)$, $F\not\equiv0$, have compact support and values in $[0,1]$, $\vartheta\in\mathbb R^2$ with $\operatorname{dist}(h\vartheta,\mathbb Z^2)\ge c_0h^{-s}$ for all integers $h\ge1$ (some $s\ge1$), $R=\{k:\{k\cdot\vartheta\}<F(\frac kN)\}$. For every $\varepsilon\in(0,\frac12)$ and large $N$ the hypothesis of Lemma S holds at every $v$ for all pairs with $N^\varepsilon\le2^a,2^d\le N^{1-\varepsilon}$; so the lower bound of Theorem X for $R$ (in every fixed lattice frame) is $\lesssim\varepsilon\ln^2N$.
-
-## Corollary Z* (addendum, `constructor_A3.md`)
-
-Setting and notation of Corollary Z in `blind_statements_A.md`: $\varphi(t)=te^{-1/t}$, data $(x_i,h_i,\epsilon_i)$ with $0<\lvert x_i\rvert<\frac14$, $0<h_i\le\frac1{64}$, condition (C1) with some $K\ge1$, the set $W_0$. Instead of (C2) assume
-
-(C2*) $\varphi(h_i)<\lvert x_i\rvert$ for all $i$, and there is a nondecreasing $\omega:(0,\frac14]\to[0,10]$ with $\omega(t)\to0$ as $t\to0$ such that $\varphi(h_i)\log_2^3\frac4{h_i}\le\omega(\lvert x_i\rvert)\lvert x_i\rvert$ for all but finitely many $i$.
-
-Then every bounded $W\subset\mathbb R^2$ that coincides with $W_0$ in $(0,1)+[-\frac12,\frac12]^2$ satisfies (N) with the constant $10^{-3}$. Moreover (C2) implies (C2*), and for a family with (C1) and all $x_i$ in a bounded interval, for almost every $q$ with $\lvert x_i-q\rvert>\varphi(h_i)$ for all $i$ the family $(x_i-q,h_i,\epsilon_i)$, restricted to $0<\lvert x_i-q\rvert<\frac14$, satisfies (C2*).

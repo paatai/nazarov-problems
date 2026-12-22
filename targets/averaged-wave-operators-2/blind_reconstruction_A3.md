@@ -7,22 +7,23 @@ Curated by Paata Ivanisvili
 All times are Pacific time, 22 December 2026.
 
 - Start 07:07 with `blind_statements_A3.md` only (level 1).
-- Partial version saved 08:15: Sections 1–4 are complete, Section 5 (the key direction) is open.
-- Level 1 ended 08:37 (90 minutes). State at that moment: Sections 1–4, the gluing Lemma 5.1, the exact Identity 5.2, the model case and the plan in Section 5 (all saved before 08:36, md5 01641028aaf9680600ace30c460b5795). The key claim (K) was not proved.
-- `blind_hints_A3.md` (level 2, md5 5ad404d4b8decd9dac2304199828ee8d) opened at 08:37.
-- First version (this one) 08:45.
-- Not opened: every other file of the folder (in particular `blind_hints_A.md`, which hint 1 mentions, and any other reconstruction), the sheet N013, the paper on almost intertwiners, git history. No literature search so far.
+- Level 1 lasted 90 minutes, until 08:37. State saved before that (last version 08:35, md5 01641028aaf9680600ace30c460b5795): Sections 3 and 4 complete; formulas (5.1), (5.2), the model case 5.5 and a first form of the gluing Lemma 5.3 (its complete proof, with the order of the choices, was written at 08:52). The key claim (K) was not proved at level 1.
+- `blind_hints_A3.md` (level 2, md5 5ad404d4b8decd9dac2304199828ee8d) opened at 08:37. Section 6 works out hints 1–4 as far as I got. Proposition 5.4 and the statement (OS) were found after 08:37 but do not use the hints.
+- First version 08:45, final version 09:14.
+- Not opened: every other file of the folder (in particular `blind_hints_A.md`, which hint 1 mentions, and any other reconstruction), the sheet N013, the paper on almost intertwiners, git history.
+- Literature: only after Sections 3–6 were written, see Section 7.
 
-## 1. Verdict table (partial version)
+## 1. Verdict table (final)
 
-| Claim | Verdict so far |
+| Claim | Verdict |
 |---|---|
-| (c) ⇒ (a) | VALID, proof in Section 3 |
-| (a) ⇒ (b₃) | trivial |
-| (b₃) ⇒ (c) | NOT RECONSTRUCTED in this version: reduced to the key claim (K) (Section 4), and (K) to a one-scale statement (Lemma 5.1); the one-scale statement is open |
-| A₃′ | conditional on (K) (Section 4.3), hence NOT RECONSTRUCTED in this version |
+| (c) ⇒ (a) | VALID; complete proof in Section 3 |
+| (a) ⇒ (b₃) | VALID (trivial) |
+| (b₃) ⇒ (c) | NOT RECONSTRUCTED. Reduced to the claim (K) (Section 4), and (K) rigorously to the one-scale statement (OS) (Lemma 5.3, Proposition 5.4). (OS) is the smallest missing step. |
+| A₃ | NOT RECONSTRUCTED (because of (b₃) ⇒ (c)); no sign that it is false |
+| A₃′ | NOT RECONSTRUCTED; follows from (K) for every r ≥ 3 (Section 4.3). Numerical evidence for (OS) in a lacunary Bernoulli model (Section 5) |
 
-Key claim (K): if μ is singular, has no atoms and (c) fails, then there is a bounded X on L²(μ) with rank(XU−UX) ≤ 3 such that D_N(X) does not tend to 0 weakly.
+No correction of the statements was found necessary. (K): if μ is singular, has no atoms and (c) fails, then there is a bounded X on L²(μ) with rank(XU−UX) ≤ 3 such that D_N(X) does not tend to 0 weakly.
 
 ## 2. Conventions
 
@@ -56,7 +57,7 @@ So if μ is singular and (c) fails for μ, then μ_c ≠ 0 and (c) fails for μ_
 
 **4.3. From rank ≤ 3 to every rank r ≥ 3.** Let X₀ be as in (K), C₀ = X₀U − UX₀. By the quoted theorem rank C₀ = 3. Let r > 3, let A, B be disjoint closed arcs of positive measure, let u_1, …, u_{r−3} ∈ L²(μ|_A) be linearly independent modulo Ran C₀ and v_1, …, v_{r−3} ∈ L²(μ|_B) linearly independent modulo Ran C₀* (possible, the spaces are infinite dimensional since μ has no atoms). The operator Y with the kernel Σu_j(x)v̄_j(y)/(e^{iy} − e^{ix}) is Hilbert–Schmidt, and YU − UY = Σu_j⊗v_j. Hence rank((X₀+Y)U − U(X₀+Y)) = r. For compact Y, D_N(Y) → 0 weakly: for Y = a⊗b, ⟨U^nYU^{−n}f,g⟩ is a product of Fourier coefficients of two measures without atoms, and Wiener's theorem gives the averages. So D_N(X₀+Y) does not tend to 0. So A₃′ follows from (K).
 
-## 5. The key claim (K): results of level 1
+## 5. The key claim (K)
 
 μ is a singular probability measure without atoms.
 
@@ -85,19 +86,22 @@ The averages. ⟨D_{N_{m_i}}(X)f₀,g₀⟩: the term Y_i gives at least c − 4
 
 So (K) follows from a one-scale statement for operators of the form in Lemma 5.3, for example X_m = g_m p_m(S) minus a multiplication operator.
 
-**Proposition 5.4 (reduction of (K) to one explicit inequality).** For φ analytic in a neighbourhood of the closed disc put L_N(φ) = ⟨D_N(φ(S))1,1⟩ (linear in φ), and for ζ = (1−δ)e^{ix} let κ_ζ(z) = ((1−|ζ|)/(1−ζ̄z))⁴. Suppose there are c > 0, δ_m → 0, N_m → ∞ and finite sets of points x_{m,1}, …, x_{m,q_m} with mutual distances ≥ δ_m, q_mδ_m → 0, such that with ζ_{m,j} = (1−δ_m)e^{ix_{m,j}}
-(LB) Σ_j|L_{N_m}(κ_{ζ_{m,j}})| ≥ c for all m.
+**Proposition 5.4 (reduction of (K) to one scale at a time).** Let μ be singular without atoms. Suppose there are C₀, c > 0, functions φ_m analytic in a neighbourhood of the closed unit disc with |φ_m| ≤ C₀ there, closed sets F_m with μ(𝕋∖F_m) → 0 and max_{F_m}|φ_m| → 0, Lipschitz functions g_m with |g_m| ≤ 1, and N_m → ∞ such that
+(i) |∫g_m·D_{N_m}(φ_m(S))1 dμ| ≥ c,
+(ii) φ_m(S)e^{ikx} → 0 and φ_m(S)*(ḡ_me^{ikx}) → 0 in L²(μ) for every k ∈ ℤ.
 Then (K) holds.
+Proof. Let p_m be polynomials with |p_m − φ_m| ≤ 2^{−m} on the closed disc, X_m = g_m(p_m(S) − p_m(U)). X_m has finite rank, ‖X_m‖ ≤ 2C₀+2, and [X_m,U] has the kernel e^{iy}g_m(x)(v_m(x) − v_m(y)), v_m = p_m(S)1 a trigonometric polynomial (5.2). |p_m| is small on F_m and bounded elsewhere, so p_m(U) → 0 and p_m(U)*ḡ_m → 0 strongly; with (ii), ‖φ_m(S)−p_m(S)‖ ≤ 2^{−m} and density, X_m → 0, X_m* → 0 strongly and v_m → 0 in L²(μ). D_N commutes with the multiplication g_m and D_N(p_m(U)) = 0, so |⟨D_{N_m}(X_m)1,1⟩| ≥ c − 2^{1−m}. Lemma 5.3 with f₀ = g₀ = 1. ∎
 
-Proof. (1) Choose |c_j| = 1 with c_jL_{N_m}(κ_{ζ_{m,j}}) ≥ 0 and φ_m = Σ_jc_jκ_{ζ_{m,j}}. For |z| ≤ 1, |κ_ζ(z)| ≤ C(δ/(δ+|arg z − x|))⁴, so ‖φ_m‖_∞ ≤ C₀ (separation), L_{N_m}(φ_m) ≥ c, and ∫_𝕋|φ_m|²dm ≤ C₀Σ_j∫|κ|dm ≤ C q_mδ_m → 0.
-(2) S is unitarily equivalent to the compressed shift S_θ on K_θ = H² ⊖ θH² for an inner function θ (Clark; μ singular), with φ(S_θ)F = P_θ(φF), φ(S_θ)*F = P_θ(φ̄F). For bounded F ∈ K_θ (dense), ‖φ_m(S_θ)F‖, ‖φ_m(S_θ)*F‖ ≤ ‖F‖_∞‖φ_m‖₂ → 0. So φ_m(S) → 0 and φ_m(S)* → 0 strongly.
-(3) Let F_m be closed with |F_m| = 0, μ(𝕋∖F_m) ≤ 2^{−m} (μ is singular), and let χ ∈ C^∞(𝕋), 0 ≤ χ ≤ 1, χ = 1 on F_m, ∫χ dm = ε_m. Let q_m = exp(−m∫(ξ+z)/(ξ−z)χ(ξ)dm(ξ)). Then q_m ∈ C^∞ on the closed disc, analytic inside, |q_m| ≤ 1, |q_m| = e^{−m} on F_m, and ‖q_m − 1‖₂² ≤ 2 − 2 Re q_m(0) ≤ 2mε_m. For fixed m and N_m, ⟨(φ_m(1−q_m))(S)e^{inx},e^{inx}⟩ = ∫φ_m(1−q_m)|E_n|²dm with E_n ∈ K_θ the image of e^{inx}; as ε_m → 0 these integrals tend to 0 for |n| ≤ N_m (convergence in measure, |1−q_m| ≤ 2). So for ε_m small |L_{N_m}(φ_mq_m) − L_{N_m}(φ_m)| ≤ 2^{−m}. Let p_m be a polynomial with |p_m − φ_mq_m| ≤ 2^{−m} on the closed disc.
-(4) X_m = p_m(S) − p_m(U) has finite rank, ‖X_m‖ ≤ 2C₀ + 2, and [X_m,U] has the kernel e^{iy}(v_m(x) − v_m(y)), v_m = p_m(S)1 a trigonometric polynomial (5.2). p_m(S) = φ_m(S)q_m(S) + O(2^{−m}) → 0 strongly, similarly the adjoints, by (2) and ‖q_m(S)‖ ≤ 1. |p_m| ≤ C₀e^{−m} + 2^{−m} on F_m and ≤ C₀+1 elsewhere, so p_m(U) → 0 strongly. Hence X_m, X_m* → 0 strongly, v_m → 0 in L²(μ), and |⟨D_{N_m}(X_m)1,1⟩| = |L_{N_m}(p_m)| ≥ c − 3·2^{−m} (since D_N(p_m(U)) = 0, |L_N(ψ)| ≤ 2‖ψ‖_∞). Lemma 5.3 with g_m = 1, f₀ = g₀ = 1 gives (K). ∎
+So the smallest missing step is
+**(OS)** For every singular μ without atoms that does not satisfy (c), find φ_m, F_m, g_m, N_m as in Proposition 5.4.
+Natural choice of g_m: a Lipschitz approximation of conj sgn D_{N_m}(φ_m(S))1, so that (i) becomes a lower bound for ‖D_{N_m}(φ_m(S))1‖_{L¹(μ)}. By (5.1) and (5.2), D_N(φ(S))1(x) = −∫Φ_N(x−y)(v(x) − v(y))dμ(y) with v = φ(S)1.
 
-L_N(κ_ζ) is explicit in terms of G(ζ) = ∫(ξ+ζ)/(ξ−ζ)dμ(ξ): with C_n(ζ) = ∫ξⁿ/(1−ζ̄ξ)dμ(ξ), the formula for the resolvent of the rank-one perturbation S = U − 1⊗U*1 gives
-(5.3) ⟨(1−ζ̄S)^{−1}e^{inx},e^{inx}⟩ = ½(1+conj G(ζ)) − 2ζ̄C_{n+1}C_{−n}/(1+conj G(ζ)),
-L_N(1/(1−ζ̄z)) = (2ζ̄/(1+conj G(ζ)))·(1/N)Σ_{n=1}^N[C_{n+1}C_{−n} − C_nC_{1−n}],
-and κ_ζ is a combination of ζ̄-derivatives of 1/(1−ζ̄z). So (LB) is a statement about the Herglotz function of μ near supp μ.
+Candidates and what the numerics show (Section 8):
+- φ = z^M, M, N ~ 1/r: (i) holds strongly (‖D_N(S^M)1‖_{L¹} ≈ 1 at six consecutive scales for the Cantor measure, ≈ 0.001 for a measure that satisfies (c) at the scale), but the second half of (ii) fails (‖S*^Mḡ‖ ≈ 0.9–1).
+- φ = q_a − q_b, q_a(z) = exp(−C∫(ξ+z)/(ξ−z)1_{V_a}dm), V_a = a-neighbourhood of (most of) supp μ, a ≈ r, b ≫ a, C large: |q_a| = e^{−C} on V_a, q_a ≈ 1 at heights ≫ a, so φ(S) behaves like "averages at scale a minus averages at scale b". For a lacunary Bernoulli measure with 4 levels all conditions hold at three consecutive scales: coefficient 0.50, 0.42, 0.36; ‖φ(S)1‖ = 0.69, 0.20, 0.007; ‖φ(S)*ḡ‖ ≤ 0.02. This is numerical evidence, not a proof, that A₃′ holds for such measures. Heuristic reason: let the level-j pairs have distance r_j with r_{j+1} ≪ r_j. For r_{k+1} → 0 with r_1, …, r_k fixed, S acts on functions that are equal on the level-(k+1) pairs like the operator S of the measure with k levels, and on functions that are odd on these pairs like U. So a function φ that is ≈ 1 near the eigenvalues of S that belong to level k, ≈ 0 near those of the levels < k and on supp μ, gives φ(S) ≈ E_k − E_{k−1} (E_j = averages over the level-j clusters). Then φ(S)1 ≈ 0, φ(S)*(ḡf) ≈ 0 for g = ±1 odd on the level-(k+1) pairs, and for N ~ 1/r_{k+1} the function D_N(φ(S))1 is of size 1 and odd on these pairs. A rigorous version for sufficiently lacunary (r_j) seems feasible; it would already refute the conjecture in Section 7 for rank 3. I did not complete it.
+- With fixed test functions f₀ = g₀ = 1 and no multiplier, sums of localized functions φ (reproducing-kernel powers with optimized phases) do not work: Σ|⟨D_N(κ_J(S))1,1⟩| decays from scale to scale (0.115, 0.032, 0.010, 0.0039, 0.0014 for the Cantor measure), because the contributions within one pair of clusters cancel.
+
+For the general case the obstacles seen so far are: at points where the conjugate part of G(ζ) = ∫(ξ+ζ)/(ξ−ζ)dμ dominates its real part (heavy masses far from x compared with the mass at scale r near x), the amplitude |1−θ(ζ)| = 2/|1+G(ζ)| of φ(S)1 is much smaller than r/μ(B(x,r)); and (ii) must be proved for a general structure of μ at scale r.
 
 **5.5. Model case.** Pairs of tight clusters C_j, C_j′ (diameter ≪ r) at distance r, mass 1/(2L) each, the pairs spaced 2π/L ≫ r. Let v = A on C_j′ and 0 on C_j (smooth in between), A = 2rLa. The operator with the kernel (v(x) − v(y))/(1 − e^{i(x−y)}) has norm ≈ a (between the clusters of a pair) + O(A) (rest, a discrete Hilbert transform), and by (5.1) with N = π/r, ⟨D_N(X)1_{∪C_j},1_{∪C_j′}⟩ ≈ −(2/π)a ≠ 0. This is the mechanism: at scale 1/N the measure has two separated parts of comparable mass.
 
@@ -114,9 +118,24 @@ Proof. (D_N(X)1,1) = (1/N)Σ_n[(Tψ_{−n},ψ_{−n}) − (Tψ_n,ψ_n)]. With E 
 So the coefficient is a positive quantity up to O(1/N): no cancellation can occur in it.
 
 **Lemma 6.3 (uniform bound at one scale).** Let a ≥ 1, let x_J (J = 1, …, q) be points of 𝕋 with mutual distances ≥ 2s, J ⊂ B(x_J,s) Borel sets, I_J = B(x_J,as). Let 0 ≤ α ≤ 1 vanish on ∪B(x_J,2as) and β = Σ_Jb_J1_{I_J}β_J with |β_J| ≤ 1 and b_J²ν(I_J) ≤ μ(J). Then the operator T of 6.2 satisfies ‖T‖ ≤ C_a, with C_a depending only on a (not on μ, s, q).
-Proof. (i) μ(J)·D_J ≤ C with D_J = ∫_{|w−x_J|≥2as}|w−x_J|^{−2}dν(w): for ζ = (1−s)e^{ix_J}, c s D_J ≤ Re G_ν(ζ) ≤ 1/|G_μ(ζ)| ≤ 1/Re G_μ(ζ) ≤ C s/μ(J). (ii) For f ∈ L²(ν), z ∈ I_J and μ-a.e. x ∈ J, by 6.1 (with μ ↔ ν), Φ(αf)(x) = 2∫αf/(1−e^{i(x−w)})dν(w), so ∫αf/(1−e^{i(z−w)})dν = ½Φ(αf)(x) + E_J, |E_J| ≤ C a s∫_{|w−x_J|≥2as}|αf|/|w−x_J|²dν. (iii) Average over x ∈ J: ‖Tf‖² ≤ C_aΣ_Jb_J²ν(I_J)[μ(J)^{−1}∫_J|Φ(αf)|²dμ + sup|E_J|²] ≤ C_a[‖Φ(αf)‖² + Σ_Jμ(J)sup|E_J|²]. By Cauchy–Schwarz and (i), μ(J)|E_J|² ≤ C a²s²∫_{|w−x_J|≥2as}|αf|²|w−x_J|^{−2}dν, and Σ_J1_{|w−x_J|≥2as}|w−x_J|^{−2} ≤ C/(a²s²). Since Φ is unitary, ‖Tf‖² ≤ C_a‖αf‖². ∎
+Proof. (i) μ(J)·D_J ≤ C with D_J = ∫_{|w−x_J|≥2as}|w−x_J|^{−2}dν(w): for ζ = (1−s)e^{ix_J}, c s D_J ≤ Re G_ν(ζ) ≤ 1/|G_μ(ζ)| ≤ 1/Re G_μ(ζ) ≤ C s/μ(J). (ii) For f ∈ L²(ν), z ∈ I_J and μ-a.e. x ∈ J, by 6.1 (with μ ↔ ν), Φ(αf)(x) = 2∫αf/(1−e^{i(x−w)})dν(w), so ∫αf/(1−e^{i(z−w)})dν = ½Φ(αf)(x) + E_J, |E_J| ≤ C a s∫_{|w−x_J|≥2as}|αf|/|w−x_J|²dν. (iii) Average over x ∈ J: ‖Tf‖² ≤ C_aΣ_Jb_J²ν(I_J)[μ(J)^{−1}∫_J|Φ(αf)|²dμ + sup|E_J|²] ≤ C_a[‖Φ(αf)‖² + Σ_Jμ(J)sup|E_J|²]. By Cauchy–Schwarz and (i), μ(J)|E_J|² ≤ C a²s²∫_{|w−x_J|≥2as}|αf|²|w−x_J|^{−2}dν, and Σ_J1_{|w−x_J|≥2as}|w−x_J|^{−2} ≤ C/(as²) (the points x_J are 2s-separated). Since Φ is unitary, ‖Tf‖² ≤ C_a‖αf‖². ∎
 
 So at each scale there are operators with commutators of rank ≤ 3 and norms ≤ C, and the amplitudes b_J are as large as (μ(J)/ν(I_J))^{1/2}, while ν(I_J) is very small: ν(I_J) ≤ C a s Re G_ν ≤ C a s²/μ(J) (hint 5).
 
-**6.4. What is missing.** (a) A lower bound ∬βα(P_N² + P_{N+1}²)dνdν ≥ cN at a scale s ≈ 1/N where (c) fails (hint 4: compare ‖[U^N,φ(V)]‖²_{HS} computed in L²(ν), where it equals 16∬P_N²|φ(z)−φ(w)|²dνdν, with its value in L²(μ), where the kernel of φ(V) is 2(Φφ(x)−Φφ(y))/(1−e^{i(x−y)})). Two difficulties remained: the transition zone of φ between supp β and supp α, and the size of D_J: it is bounded above by C/μ(J) (Lemma 6.3(i)) but a lower bound D_J ≥ c/μ(J) needs |G_μ| ≲ μ(J)/s at height s over J, i.e. no dominant conjugate part, for enough arcs J.
+**6.4. What is missing on this route.** (a) A lower bound ∬βα(P_N² + P_{N+1}²)dνdν ≥ cN at a scale s ≈ 1/N where (c) fails (hint 4: compare ‖[U^N,φ(V)]‖²_{HS} computed in L²(ν), where it equals 16∬P_N²|φ(z)−φ(w)|²dνdν, with its value in L²(μ), where the kernel of φ(V) is 2(Φφ(x)−Φφ(y))/(1−e^{i(x−y)})). Two difficulties remained: the transition zone of φ between supp β and supp α, and the size of D_J: it is bounded above by C/μ(J) (Lemma 6.3(i)) but a lower bound D_J ≥ c/μ(J) needs |G_μ| ≲ μ(J)/s at height s over J, i.e. no dominant conjugate part, for enough arcs J.
 (b) The sum over infinitely many scales with total rank ≤ 3 (hint 5). Lemma 5.3 does this for commutators of the form e^{iy}g(x)(v(x)−v(y)); the operators of 6.2 have a different form, and with a common α and β = Σβ_k the rank stays ≤ 3 but the uniform bound of Lemma 6.3 does not sum over the scales.
+
+## 7. Literature (searched 08:53, after Sections 3–6 were written)
+
+- R. V. Bessonov, The past and future wave operators on the singular spectrum, arXiv:1106.5203 (J. Math. Sci. 182 (2012), 587–594), Theorem 1: for singular unitary U₁, U₂ and rank(AU₁−U₂A) ≤ 2 the difference of the averaged future and past wave operators tends weakly to 0. This is the quoted theorem (for U₁ = U₂ = U, Cesàro means).
+- V. V. Kapustin, On wave operators on the singular spectrum, J. Math. Sci. 172 (2011), 207–214 (Conjecture 1.2), restated in arXiv:1504.03820 (2015): for singular spectral measures and any commutator of finite rank the Cesàro means of U₂ⁿXU₁⁻ⁿ − U₂⁻ⁿXU₁ⁿ tend to 0; the paper says the question is open for rank three and higher. **A₃′ would refute this conjecture already for rank 3, and A₃ would describe exactly the measures for which it holds for all bounded X.** This makes the missing step (OS) the decisive point.
+I did not find the statements A₃, A₃′ in the literature. No text from a copy of this repository appeared in the results.
+
+## 8. Numerical checks (evidence only)
+
+All in `code_blind_A3/` (discrete models, exact finite-dimensional formulas):
+- `check_identity.py`: (5.1) and (5.2), errors ≤ 10^{−14}; rank[p(S),U] = 2.
+- `check_nu_model.py`: G_μG_ν = 1, the formulas for ψ_n, (6.1) (differences ≤ 10^{−17}), rank[X,U] = 3.
+- `check_LB.py`: a resolvent formula for S and the decay of the version without multipliers (values above).
+- `check_L1.py`: ‖D_N(S^M)1‖_{L¹(μ)} at consecutive scales and the failure of the adjoint condition for φ = z^M.
+- `check_cutoff.py`: the operators g(q_a − q_b)(S).

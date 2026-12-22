@@ -109,3 +109,7 @@ Where the proofs of the later items are: Supplement A: `audit_hostile_A.md`, Sec
 3. **One-sided operators** (Remark 9.4 of the paper): for K(x,y) = 0, y > x, the loss on one weight in A₂ can be [w]^{1/2}, so item 5 does not hold for every single operator.
 
 *Credits added on the sheet and in the paper:* one-sided operators (Aimar, Forzani and Martín-Reyes 1997; Green, Petrov and Wick, arXiv:2511.23313; Lerner, arXiv:2612.03762; Wu and Xie, arXiv:2612.10151); the result of Rutsky (2016) for operators from X to Y.
+
+## Addendum (22 December 2026, 09:05 PT): parts 2, 3, 4
+
+Two points of the section "Open" are settled since, and one in part. *One operator other than H on one weight, and Theorem S for p ≠ 2:* settled for homogeneous singular integrals with smooth kernels, completely for the power of [w] if the kernels are real-analytic (`targets/sparse-information-loss-2/AUDIT.md`, `targets/sparse-information-loss-3/AUDIT.md`). *m-linear operators, m ≥ 2:* nothing is lost if two functions carry no weight; one free function costs at most the root of a logarithm; a power is lost if all functions carry the same weight (`targets/sparse-information-loss-4/AUDIT.md`). On the sheet these are Theorems 9 and 10; the numbers of the older statements have not changed.

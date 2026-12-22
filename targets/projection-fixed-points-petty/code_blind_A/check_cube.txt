@@ -1,0 +1,16 @@
+h=0.1000  int Psi = 1.255308  12*mins = 2.072501  difference/omega^2 = -3.483   identity (8/3) int Psi - lhs = -1.3e-15
+h=0.0500  int Psi = 0.824849  12*mins = 1.036251  difference/omega^2 = -3.604   identity (8/3) int Psi - lhs = 0.0e+00
+h=0.0250  int Psi = 0.465546  12*mins = 0.518125  difference/omega^2 = -3.586   identity (8/3) int Psi - lhs = -1.3e-15
+h=0.0125  int Psi = 0.246053  12*mins = 0.259063  difference/omega^2 = -3.549   identity (8/3) int Psi - lhs = 6.7e-16
+h=0.1000  int Psi = 1.670264  12*mins = 2.176292  difference/omega^2 = -1.603   identity (8/3) int Psi - lhs = -1.8e-15
+h=0.0500  int Psi = 0.960166  12*mins = 1.088146  difference/omega^2 = -1.621   identity (8/3) int Psi - lhs = -3.1e-15
+h=0.0250  int Psi = 0.512844  12*mins = 0.544073  difference/omega^2 = -1.582   identity (8/3) int Psi - lhs = -2.4e-15
+h=0.0125  int Psi = 0.264221  12*mins = 0.272036  difference/omega^2 = -1.584   identity (8/3) int Psi - lhs = -4.4e-16
+h=0.1000  int Psi = 2.373281  12*mins = 2.893243  difference/omega^2 = -2.047   identity (8/3) int Psi - lhs = -7.1e-15
+h=0.0500  int Psi = 1.329457  12*mins = 1.446621  difference/omega^2 = -1.845   identity (8/3) int Psi - lhs = 8.9e-16
+h=0.0250  int Psi = 0.694866  12*mins = 0.723311  difference/omega^2 = -1.792   identity (8/3) int Psi - lhs = -1.6e-15
+h=0.0125  int Psi = 0.354530  12*mins = 0.361655  difference/omega^2 = -1.796   identity (8/3) int Psi - lhs = -4.4e-16
+h=0.1000  int Psi = 1.959288  12*mins = 2.866001  difference/omega^2 = -1.997   identity (8/3) int Psi - lhs = -3.6e-15
+h=0.0500  int Psi = 1.200049  12*mins = 1.433001  difference/omega^2 = -2.052   identity (8/3) int Psi - lhs = -3.6e-15
+h=0.0250  int Psi = 0.658838  12*mins = 0.716500  difference/omega^2 = -2.031   identity (8/3) int Psi - lhs = -1.8e-15
+h=0.0125  int Psi = 0.344140  12*mins = 0.358250  difference/omega^2 = -1.988   identity (8/3) int Psi - lhs = -6.7e-16

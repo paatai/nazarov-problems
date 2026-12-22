@@ -1,5 +1,0 @@
-C5. quotient of the two sides with the stated constant
-   d=1 k=0.2: max of 30 complex mixtures 0.983711, shifted extremizer 1.000000
-   d=1 k=0.5: max of 30 complex mixtures 0.975936, shifted extremizer 0.999999
-   d=1 k=0.8: max of 30 complex mixtures 0.974780, shifted extremizer 0.999998
-   d=2 k=0.4: max of 30 complex mixtures 0.970026, shifted extremizer 0.999857

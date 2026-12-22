@@ -1,0 +1,5 @@
+(49,65): 76 coefficients, c_B=96, v>=0, u+v<=H, sum beta(u,0)=0; P: degree 24 in e, 24 in X; l<24 positive (depth 7); l>=24: all coefficients >= 0  [0.2 s]
+(61,76): 106 coefficients, c_B=120, v>=0, u+v<=H, sum beta(u,0)=0; P: degree 30 in e, 30 in X; l<30 positive (depth 7); l>=30: all coefficients >= 0  [0.3 s]
+(101,115): 151 coefficients, c_B=200, v>=0, u+v<=H, sum beta(u,0)=0; P: degree 50 in e, 50 in X; l<43 positive (depth 5); l>=43: all coefficients >= 0  [0.5 s]
+(201,214): 262 coefficients, c_B=400, v>=0, u+v<=H, sum beta(u,0)=0; P: degree 100 in e, 100 in X; l<55 positive (depth 7); l>=55: all coefficients >= 0  [6.6 s]
+(401,412): 256 coefficients, c_B=800, v>=0, u+v<=H, sum beta(u,0)=0; P: degree 200 in e, 200 in X; l<52 positive (depth 6); l>=52: all coefficients >= 0  [80.6 s]

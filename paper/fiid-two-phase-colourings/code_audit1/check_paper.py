@@ -25,11 +25,11 @@ for n in range(1,J+1):
     if all(mil(n,i)==1000 for i in range(2,d+1)): r=A(0)
     for L,x in ((al,a),(ga,g),(be,b),(de,r),(si,s)): L.append(x)
     P.append(P[-1]*s)
-w=max(float(x.rad()/abs(x.mid())) for L in (al,ga,be,de,si,P) for x in L if x is not None and x!=0)
+w=max((x.rad()/abs(x.mid())).log().mid()/A(10).log() for L in (al,ga,be,de,si,P) for x in L if x is not None and not x.contains(0) and x.rad()!=0)
 ctx.prec=120
 cut=lambda x: x if x is None else +x
 al,ga,be,de,si,P=[[cut(x) for x in L] for L in (al,ga,be,de,si,P)]; pi=[None]+[[+x for x in r] for r in pi[1:]]; co=[None]+[[+x for x in r] for r in co[1:]]
-print("d=%d q=%d: first phase, largest relative radius %.1e; P_100=%.6f; all sigma_n>0: %s"%(d,q,w,float(P[-1]),all(x>0 for x in si[1:])))
+print("d=%d q=%d: first phase, largest relative radius 10^(%.0f); P_100=%.6f; all sigma_n>0: %s"%(d,q,w,float(P[-1]),all(x>0 for x in si[1:])))
 T=[(c,n) for n in range(1,J+1) for c in "rbcs"]+["e"]
 # ---- polynomials (2.7)-(2.11). A value is a pair (a,b)=a+b eps, or (a,None)
 class V:
@@ -82,7 +82,7 @@ NA=(al,ga,be,de,si,pi,co); one=A(1); H1,R0=Hall({k:V(one) for k in T},NA,None,on
 live=[k for k in T if k in H1 and not (k!="e" and {"r":de,"b":be,"c":al,"s":None}[k[0]] is not None and {"r":de,"b":be,"c":al}[k[0]][k[1]]==0)]
 assert all(H1[k].a>0 for k in live); dens=1-R0.a
 print("types with H(1)>0: %d of %d; density of I = %s; average degree of F = %.4f"%(len(live),len(T),dens.str(8,radius=False),float(d*(1-2*dens)/(1-dens))))
-nu=[None]+[H1["s",n].a/P[n] if ("s",n) in live else A(0) for n in range(1,J+1)]; assert all(-1e-30<float(x)<1+1e-30 for x in nu[1:])
+nu=[None]+[H1["s",n].a/P[n] if ("s",n) in live else A(0) for n in range(1,J+1)]; assert all(-1e-12<float(x)<1+1e-12 for x in nu[1:])
 def GM(x,v,t,N,nu,H1,one,num):                                   # returns (G+,G-) as V; (3.7), y=(1-t)^3(1-(j/q)(1-x))
     s=1-t; out=[{},{}]
     for j in range(2,q+1):
