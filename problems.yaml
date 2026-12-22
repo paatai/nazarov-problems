@@ -1031,7 +1031,7 @@ problems:
   - superharmonic functions
   - fixed points
   recorded: '2026-12-22 05:03 PT'
-  recorded_commit: 'fc62c880'
+  recorded_commit: '6465d9df'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -4493,7 +4493,7 @@ problems:
   - contact points
   - interval arithmetic
   recorded: '2026-12-22 02:49 PT'
-  recorded_commit: '602e210a'
+  recorded_commit: '6465d9df'
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3
@@ -8235,7 +8235,7 @@ problems:
   - quasi-periodic sets
   - superlevel sets of Hölder functions
   recorded: '2026-12-22 03:29 PT'
-  recorded_commit: 'fc62c880'
+  recorded_commit: '6465d9df'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)

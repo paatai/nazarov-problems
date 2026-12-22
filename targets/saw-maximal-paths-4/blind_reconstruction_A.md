@@ -49,7 +49,8 @@ The map B -> t^B is injective: let B, B' be different and i the smallest element
 
 (a) If there is an open path with n sites from 0 without shortcuts and F_n does not occur, then Lemma 2 with O = {open sites} gives N_n >= 2^{k_n} >= 2^{n/(50d)}. So the probability in (a) is at most P(F_n) <= e^{-n} for c = 1/(50d) and large n.
 
-(b) Let N_n >= 1. Then the open cluster C(0) contains at least n sites. If it is finite, then no site of bC(0) is open, and |bC(0)| >= n^{(d-1)/d} by (3.1). By Lemma 3(b) this has probability at most exp(-n^{(d-1)/d}). If C(0) is infinite, then it contains a site at graph distance n-1 from 0 (C(0) is a locally finite connected graph), and a shortest path in C(0) to this site is an open path with n sites. It has no shortcuts: if |s_i-s_j|_1 = 1 and j > i+1, then the step from s_i to s_j would give a shorter path. So (a) applies. Together P( 1 <= N_n < 2^{n/(50d)} ) <= exp(-n^{(d-1)/d}) + e^{-n}. QED
+(b) Let N_n >= 1. Then the open cluster C(0) contains at least n sites. If it is finite, then no site of bC(0) is open, and |bC(0)| >= n^{(d-1)/d} by (3.1). By Lemma 3(b) this has probability at most exp(-n^{(d-1)/d}). If C(0) is infinite, then it contains a site at graph distance n-1 from 0 (C(0) is a locally finite connected graph), and a shortest path in C(0) to this site is an open path with n sites. It has no shortcuts: if |s_i-s_j|_1 = 1 and j > i+1, then the step from s_i to s_j would give a shorter path. So (a) applies. Together P( 1 <= N_n < 2^{n/(50d)} ) <= exp(-n^{(d-1)/d}) + e^{-n} <= 2 exp(-n^{(d-1)/d}), which is at most exp(-c n^{(d-1)/d}) for c = 1/(50d) and large n. QED
+Here d >= 3 is not needed; for d >= 3 only the moves (D) are used.
 
 ## 5. Statement 2, in a stronger form
 
@@ -84,6 +85,12 @@ Only the sites o and its neighbours have to be open. *Sharpness.* For d = 3 rand
 
 `check_statements.py`: Statement 3 on all paths with n <= 13 in Z^2 (no instance), on the spiral above (four neighbours), and on dense paths in small boxes of Z^3 (1205 instances with 3, 4, 5 or 6 neighbours, never fewer). Lemmas 1 and 2 on 600 random paths without shortcuts with 40 sites (every interior index has a free move; all subsets of up to 8 moves give different paths). The key step of Theorem R on 180 maximal paths with three weights: all paths in O are maximal.
 
-## 9. Literature
+## 9. Literature (searched only after the proofs were written, 12:33 PT)
 
-Not searched before the proofs above were written. See Section 10 of the final version.
+*Closest results.* H. Duminil-Copin, H. Kesten, F. Nazarov, Y. Peres, V. Sidoravicius, On the number of maximal paths in directed last-passage percolation, Ann. Probab. 48 (2020), arXiv:1801.05777: the directed case, for all laws with finitely many values, with probability of failure e^{-delta n}; the non-directed case is only announced as likely. S. Nakajima, arXiv:1709.03647: exponentially many optimal paths in first passage percolation (almost surely, end points fixed), under a hypothesis that excludes the supercritical regime. H. Lacoin, arXiv:1203.6051 and arXiv:1212.4641: the almost sure growth rate of the number of open self-avoiding paths on the infinite cluster, with strict inequality between the quenched and the annealed rate; no estimate for the probability that this number is small. I found no statement that contains Statements 1-4 or Theorem R. *Verdict: new as far as I can tell*; the tools (contour counting, Loomis-Whitney, local moves) are standard, and the argument is short.
+No search result showed text from a copy of this repository.
+
+## 10. Proposed change
+
+Replace Statement 2 by Theorem R (every d >= 2; exponentially many maximal paths; failure probability 2 exp(-n^{(d-1)/d}); no logarithm; constants depend only on d; the law need not have finitely many values). Since Theorem R goes beyond the text that I was asked to reconstruct, its proof (Lemmas 1-3 and Section 5) should be checked by somebody else before it is used.
+It does not settle the conjecture on the sheet, which asks for a failure probability e^{-delta n} and for all laws with finitely many values.
