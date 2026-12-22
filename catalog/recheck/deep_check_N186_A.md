@@ -2,11 +2,11 @@ Curated by Paata Ivanisvili
 
 # Deep reading A for N186: C. D. Long, "Stopping-time moments of Bernoulli factories"
 
-22 December 2026. Started 02:05 PT. The verdicts of Parts 1 and 2 were on file at 02:15 PT (first version), before I opened the section "Our progress" of the sheet and the sweep report; Part 3 and the comparison were written afterwards. Final version: 02:18 PT.
+22 December 2026. Started 02:05 PT. The verdicts of Parts 1 and 2 were on file at 02:15 PT (first version), before I opened the section "Our progress" of the sheet and the sweep report; Part 3 and the comparison were written afterwards. Final version: 02:19 PT.
 
-**Independence.** I am not a blind reader. In the night of 21–22 December, for the audit of `paper/factory-moments` (version 2), I had already read this preprint and its proofs, and I had seen parts of the sweep notes, a few lines of `catalog/recheck/sweep2_G.md`, and `targets/factory-moments/AUDIT.md`, `constructor_C.md`, `constructor_D.md`. The coordinator was told at 02:06 PT. For this report I read the TeX source again from the first to the last line and derived every step myself. I have not opened the report of the second reader.
+**Independence.** I am not a blind reader. In the night of 21–22 December, for the audit of `paper/factory-moments` (version 2), I had already read this preprint and its proofs, and I had seen parts of the sweep notes, a few lines of `catalog/recheck/sweep2_G.md`, and `targets/factory-moments/AUDIT.md`, `constructor_C.md`, `constructor_D.md`. The coordinator was told at 02:05 PT. For this report I read the TeX source again from the first to the last line and derived every step myself. I have not opened the report of the second reader.
 
-**Source.** Hexagon preprint 2612.01357, version 1, dated 11 December 2026, posted 12 December 2026, 13 pages. PDF md5 `13b6742466687d3da21b047ac5db4dd2`; `main.tex` md5 `8c7d18748a7522eb0c2018eb847fc31f` (489 lines). Versions 2 and 3 do not exist (HTTP 404 at 02:07 PT). The record shows no erratum, withdrawal or comment (checked again at 02:17 PT).
+**Source.** Hexagon preprint 2612.01357, version 1, dated 11 December 2026, posted 12 December 2026, 13 pages. PDF md5 `13b6742466687d3da21b047ac5db4dd2`; `main.tex` md5 `8c7d18748a7522eb0c2018eb847fc31f` (489 lines). Versions 2 and 3 do not exist (HTTP 404 at 02:05 PT). The record shows no erratum, withdrawal or comment (checked again at 02:17 PT).
 
 ## Answers in short
 
@@ -26,7 +26,7 @@ Notation: T = number of input tosses, R_n(p) = P_p(T > n), v = p(1−p), Δ_n(p)
 | Proposition 1.2 | VALID | all moments at each p, no Hölder order, coupling |
 | Theorem 2.1 | VALID | likelihood inequality, absorption, circle bound, Taylor remainders, cusp |
 | Theorem 2.2 | VALID | both examples, uniform moment, divergence at 0 for every q |
-| Proposition 2.3 | VALID | strip identity, Jackson, summation (not in the task; used on the sheet) |
+| Proposition 2.3 | VALID | strip identity, Jackson, summation (not in the task) |
 | Proposition 2.4 | VALID | uniformity in p at all scales, endpoint estimate for α < 1, passage to the weighted errors |
 | Section 2.5 (D1) | VALID | ratio bound, divergence of Σ1/j |
 | Lemma 2.6 | VALID | every constant and its dependence; see below |
@@ -50,7 +50,7 @@ Notation: T = number of input tosses, R_n(p) = P_p(T > n), v = p(1−p), Δ_n(p)
 
 ## 1.2. Proposition 1.2
 
-Σ_{j≥3}2^{−j²} < 1, so the mixture exists and f ∈ [1/2,3/4]. Gate j is the interval ½+[¾2^{−j}, (5/4)2^{−j}]. For p = ½ and for p < ½ its distance to p is at least ¾2^{−j}; for p > ½ it tends to p−½ > 0. So the distance is at least 2^{−j−1} for large j, and Hoeffding's inequality gives G_j(p) ≤ 2exp(−2·2^{4j}·2^{−2j−2}) = 2exp(−2^{2j−1}). Since 2^{2j−1} exceeds every multiple of j⁴, Σa_jG_j(p)n_j^s < ∞ for every s. For the lower bound: with x = x_j^−, x' = x_j^+,
+Σ_{j≥3}2^{−j²} < 1, so the mixture exists and f ∈ [1/2,3/4]. Gate j is the interval ½+[¾2^{−j}, (5/4)2^{−j}]. For p = ½ and for p < ½ its distance to p is at least ¾2^{−j}; for p > ½ it tends to p−½ > 0. So the distance is at least 2^{−j−1} for large j, and Hoeffding's inequality gives G_j(p) ≤ 2exp(−2·2^{4j}·2^{−2j−2}) = 2exp(−2^{2j−1}). Since 2^{2j−1} exceeds every fixed multiple of j⁴ for large j, Σa_jG_j(p)n_j^s < ∞ for every s. For the lower bound: with x = x_j^−, x' = x_j^+,
 Σa_i(G_iH_i(x')−G_iH_i(x)) = Σa_iG_i(x')(H_i(x')−H_i(x)) + Σa_iH_i(x)(G_i(x')−G_i(x)) ≥ (7/8)a_jG_j(x') − (x'−x)Σa_im_i,
 because the H_i are non-decreasing. Here x'−x = 4·2^{−j⁴/2} and a_j = 2^{−j²}, so no Hölder order survives. The coupling bound |f(q)−f(p)| ≤ E_p min(1, T(q−p)/(1−p)) ≤ M^{a/s}((q−p)/(1−p))^a, a = min(1,s), is correct (Jensen, a ≤ s). It uses exactness only on [1/3,2/3].
 
@@ -70,7 +70,7 @@ because the H_i are non-decreasing. Here x'−x = 4·2^{−j⁴/2} and a_j = 2^{
 ## 1.5. Proposition 2.4
 
 This is the step where uniformity matters. I checked all scales separately, with H = 1, A = 32.
-- *nv ≥ A² = 1024.* Then |h| ≤ AΔ_n(p) = A(v/n)^{1/2} ≤ v, the factor is at most e^{A²/2}, and the constants in M_n ≤ C(R_n(p)M_{n/16})^{1/2} do not depend on p. For 1 ≤ nv < 1024 there are at most 11 values of n and n^αM_n ≤ K.
+- *nv ≥ A² = 1024.* Then |h| ≤ AΔ_n(p) = A(v/n)^{1/2} ≤ v, the factor is at most e^{A²/2}, and the constants in M_n ≤ C(R_n(p)M_{n/16})^{1/2} do not depend on p. For 1 ≤ nv < 1024 there are at most 10 values of n and n^αM_n ≤ K.
 - *nv < 1, p ≤ ½.* Then p ≤ 2v < 2/n, Δ_n = 1/n and y ≤ (A+2)/n. On {first head at time i}, i ≤ n, the event T > n is contained in {T > i−1}, which is determined by the auxiliary variable and i−1 zeros. So R_n(y) ≤ R_n(0)+yΣ_{i<n}R_i(0). For α < 1, Σ_nn^{α−1}Σ_{i<n}R_i(0) ≤ CΣ_i(i+1)^{α−1}R_i(0) ≤ CK. For α ≥ 1 the inner sum over n diverges; this is where the restriction to nv ≥ 1 enters, in agreement with Theorem 2.2.
 - *Circle |z−p| = 4Δ_m(p), all m, all p ∈ [0,1].* If mv < 64, then Δ_m ≤ 8/m, s ≤ 1+2|z−p| ≤ 1+64/m, and ||z|/s−p| ≤ 3|z−p| = 12Δ_m. If mv ≥ 64, then |z−p| ≤ v/2, both real parts are at least half of p and of 1−p, s ≤ 1+|z−p|²/v = 1+16/m, and ||z|/s−p| ≤ 6Δ_m. In both cases |z|/s lies in the window 32Δ_{m/2}(p). (The preprint does not say this explicitly.) So the bound for b_n holds with constants that depend only on q.
 - *Double sum for mv < 2.* By Markov's inequality n^α(m/n)^{(q+1)/2}M_{m/2} ≤ 2^αK(m/n)^γ; the sum over m < 2/v is at most C(nv)^{−γ}, and the sum over nv ≥ 1 converges. Also sup n^αb_n ≤ CK.
@@ -118,11 +118,11 @@ For a node of tree i with height a_iA the three contributions to the error on it
 
 ## 1.11. The weakest points, and why they hold
 
-1. *Lemma 2.6, step 6.* The likelihood gain L^{1/4} from the truncation must not beat the entropy bound. It does not: the loss is O(L^{3/4}(log L)^{1/2}). This is why D has to be as small as (1/8)(log L)^{1/2}; D² ≤ c log L with small c is needed for the second moment.
+1. *Lemma 2.6, step 6.* The change from fresh tosses to the law conditioned on survival costs the truncation level L^{1/4} times a total variation distance, summed over j. This has to be o(L). It is: the sum is O(L^{3/4}(log L)^{1/2}). This is why D has to be as small as (1/8)(log L)^{1/2}; D² ≤ c log L with small c is needed for the second moment.
 2. *Lemma 2.6 for arbitrary witness points.* The averaging over descendants needs the lemma for every tuple. The proof uses only |λ_± ∓ D/√n_j| ≤ 1/(D√n_j), which holds on the whole witness intervals.
 3. *Theorem 2.5, the bound independent of L.* The path sum of the charges is at most 1 plus one more charge, and the constant in (\*) does not depend on L.
 4. *Proposition 2.4 near the endpoints.* The window for |z|/s and the equivalence of norms have to be uniform in p; see 1.5.
-5. *Theorem 1.1, passage to the infinite horizon.* A limit of factories could lose mass at infinity. It does not, because b(p) < ∞ forces termination; for b(p) = ∞ the statement would fail.
+5. *Theorem 1.1, passage to the infinite horizon.* A limit of factories could lose mass at infinity. It does not, because b(p) < ∞ forces termination; for budgets b(p) = ∞ the statement would fail. Example: f = ¼ on [0,½), f = ¾ on (½,1], f(½) = ½, b(½) = ∞; sequential tests satisfy all finite constraints for a suitable finite b off ½, but an exact factory at ½ would make f continuous there.
 
 ## 1.12. Attempts to refute
 
@@ -130,7 +130,11 @@ For a node of tree i with height a_iA the three contributions to the error on it
 - *Theorem 2.1 for polynomials:* for 2α ∈ 2ℕ the cusp is a polynomial and has a bounded factory; the obstruction vanishes because E_q(|t|^{2α}) = 0 for q ≥ 2α. Correct.
 - *Theorem 2.2 for α < 1:* p^α needs no gate, and the local condition at 0 fails for g = p^α. If (U) held, Proposition 2.4 would be violated. The factory "at least one head among K tosses" has E_pT^α of order Σn^{α−1}(1−p)ⁿn^{−α} ~ log(1/p), so (U) fails by a logarithm. Consistent.
 - *Theorem 1.1 with b(p) unbounded:* the target of Proposition 1.2 has a finite budget at every p, but 𝓜_s(f) = ∞ for all s. Consistent.
-- *Single bump:* a target with one tree of parameter L has local sum O(1) and moment at least cD^{2α} ~ (log L)^α, while 1/w ≥ L^{L+1}. The gain is only a power of log log(1/w), so there is no conflict with the sufficient conditions for smooth targets.
+- *Single bump:* a target with one tree of parameter L has local sum O(1) and moment at least cD^{2α} ~ (log L)^α, while 1/w ≥ L^{L+1}. The gain is only a power of log log(1/w), so there is no conflict with the sufficient conditions for smooth targets. The order is also the right one: for a bump of width w an explicit construction has the cost (w/δ)^{2α}(log log(δ/w))^α at distance δ (Proposition 7.9 of `paper/factory-moments`, version 2).
+
+## 1.13. Places where the text is too short
+
+None of these is a gap; the missing lines are given above. (a) Theorem 1.1: a mixture of pure rules is a point of the product space, and the constraints for uncountably many p. (b) Proposition 2.4: the location of |z|/s for A = 32, for mv < 64 and for mv ≥ 64, and the uniform equivalence of norms near the endpoints. (c) Theorem 2.5: countable subadditivity of e_n. (d) Proposition 2.7: comparison of C_Vw^{q+1} with Ar_i^{−γ}.
 
 ## Tests
 
@@ -152,7 +156,7 @@ Own programs, one process. (a) Recursion (1) equals the minimum over all pure ru
 | finite moment, uniformity not specified | any finite budget b(p) | covers (P) and (U) |
 | "which functions f", "the precise criterion", expected in terms of Besov smoothness | inequalities between values of f, with constants V_{0,0} that are values of optimal stopping problems | **not of the kind asked for** |
 
-**What it says.** Fix s and K, and let 𝓕_K be the set of targets f: D → [0,1] that have a factory with sup_pE_pT^s ≤ K. Randomization shows that 𝓕_K is convex, and compactness of the space of rules shows that it is closed for pointwise convergence. A closed convex set in the product space R^D is the intersection of the closed half-spaces that contain it, and each half-space involves finitely many points p_i. This is Theorem 1.1, once the support function of 𝓕_K is written as the value V_{0,0} of a finite optimal stopping problem. The proof uses convexity, compactness, separation in finite dimension and dynamic programming, and nothing else. The preprint notes that the theorem holds for every increasing unbounded cost. It holds as well for dice, for any family of laws on a finite alphabet, and for any set D. No property of polynomials, of the scale Δ_n or of the smoothness of f enters.
+**What it says.** Fix s and K, and let 𝓕_K be the set of targets f: D → [0,1] that have a factory with sup_pE_pT^s ≤ K. Randomization shows that 𝓕_K is convex, and compactness of the space of rules shows that it is closed for pointwise convergence. A closed convex set in the product space R^D is the intersection of the closed half-spaces that contain it, and each half-space involves finitely many points p_i. This is Theorem 1.1, once the support function of 𝓕_K is written, with multipliers w for the moment constraint, as the supremum of V_{0,0} − KΣw_i, where V_{0,0} is the value of a finite optimal stopping problem. The proof uses convexity, compactness, separation in finite dimension and dynamic programming, and nothing else. The preprint notes that the theorem holds for every increasing unbounded cost. It holds as well for dice, for any family of laws on a finite alphabet, and for any set D. No property of polynomials, of the scale Δ_n or of the smoothness of f enters.
 
 **Why this is not the criterion asked for.**
 1. *The source starts from an equivalent form.* Its Result 3 (due to Nacu and Peres) says that a factory with tails P_p(N > n) = h_n(p)−g_n(p) exists if and only if there are polynomials g_n ≤ f ≤ h_n with conditions on their Bernstein coefficients. The authors write: "This result reduces the original simulation question to a problem in approximation theory, which we address in this paper." With the moment condition this is an infinite system of linear inequalities for the coefficients. Theorem 1.1 is the dual form of the same system. The source had the primal form and still asked for "the precise criterion".
@@ -202,7 +206,7 @@ Sheet: md5 `e0ca29f84fca982929d37127f02e56f3`. (B), (L), (P), (U) and the item n
 **In the preprint, but not on the sheet:** (L) does not imply (P) (Proposition 2.7); for α ≥ 1, (U) still implies (L) on compact subintervals (Proposition 2.4); the converse for the supremum inside the sum (Proposition 2.3).
 
 **Corrections that the sheet needs.**
-1. *Paragraph "Credit" of the second pass: "and $C^2$ instead of $C^{1,1}$" is false.* The preprint does not claim it, and for α = 1 condition (U) does not imply f ∈ C²(0,1). Item (2) of the sheet with α = 1 is a counterexample: f_ε''(ξ_j+2^{−j}t) = εψ''(t) for all j, while f_ε''(½) = 0, because |f_ε'(x)| ≤ C|x−½|² near ½. (Also Proposition 2.8 with α = 1: E_k(f_1) ≍ k^{−2}, whereas C² would give o(k^{−2}).) What follows from Theorem 2.1 with α = 1, q = 2 is: *at every p ∈ (0,1) with E_pN < ∞, f has a second-order Taylor expansion with error o(|y−p|²)*. (The best quadratic polynomials at consecutive scales differ by at most 2b_n, and Σnb_n < ∞.)
+1. *Paragraph "Credit" of the second pass: "and $C^2$ instead of $C^{1,1}$" is false.* The preprint does not claim it, and for α = 1 condition (U) does not imply f ∈ C²(0,1). Item (2) of the sheet with α = 1 is a counterexample: f_ε''(ξ_j+2^{−j}t) = εψ''(t) for all j, while f_ε''(½) = 0, because |f_ε'(x)| ≤ C|x−½|² near ½. (Also Proposition 2.8 with α = 1: E_k(f_1) ≍ k^{−2}; f_1 is smooth away from ½, so f_1 ∈ C²(0,1) would give E_k(f_1) = o(k^{−2}).) The remark seems to come from `targets/factory-moments/audit_hostile_B.md`, line 345, which says that Proposition 2.4 "implies" C²(0,1); it does not, because bounded sums need not have uniformly small tails. What follows from Theorem 2.1 with α = 1, q = 2 is: *at every p ∈ (0,1) with E_pN < ∞, f has a second-order Taylor expansion with error o(|y−p|²)*. (The best quadratic polynomials at consecutive scales differ by at most 2b_n, and Σnb_n < ∞.)
 2. *Head of the sheet: "which claims a full solution".* The preprint does not claim this. It says that Theorem 1.1 "does not give a characterization by intrinsic smoothness".
 3. *"What remains true":* add that (U) implies (L) on compact subintervals for every α > 0, and that (L) does not imply (P).
 

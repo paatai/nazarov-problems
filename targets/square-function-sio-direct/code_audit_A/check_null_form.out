@@ -1,0 +1,6 @@
+kind 0: sup|G| 0.213 ; (iii) error 1.2e-04 ; (i) sym 8.3e-17 even 5.6e-17 ; (ii) max |int G du| 1.0e-16 ; max |G|(1+|w|)^4 on 5<|w|<35: 86.7, on 20<|w|<35: 33.3
+        Lemma 8.3: sup of |Sym G - Sym F|(1+M)^4/sin^2(theta): all 119.33 ; sin^2 in (1e-5,1e-3): 117.95 ; one side < M/100: 0.31 ; M > 8: 68.46 ; M < 0.3: 0.025
+kind 1: sup|G| 0.732 ; (iii) error 2.0e-04 ; (i) sym 2.2e-16 even 2.2e-16 ; (ii) max |int G du| 6.5e-16 ; max |G|(1+|w|)^4 on 5<|w|<35: 1291.9, on 20<|w|<35: 533.1
+        Lemma 8.3: sup of |Sym G - Sym F|(1+M)^4/sin^2(theta): all 1880.98 ; sin^2 in (1e-5,1e-3): 1880.98 ; one side < M/100: 1.47 ; M > 8: 1802.12 ; M < 0.3: 0.230
+kind 2: sup|G| 0.199 ; (iii) error 1.2e-04 ; (i) sym 5.6e-17 even 8.3e-17 ; (ii) max |int G du| 1.6e-17 ; max |G|(1+|w|)^4 on 5<|w|<35: 1.0, on 20<|w|<35: 0.4
+        Lemma 8.3: sup of |Sym G - Sym F|(1+M)^4/sin^2(theta): all 210.41 ; sin^2 in (1e-5,1e-3): 204.64 ; one side < M/100: 0.46 ; M > 8: 7.56 ; M < 0.3: 0.011

@@ -64,10 +64,32 @@ Optional: for an inner body `L` that is not a disc there are non-circular planar
 
 ## 4. Numerical tests (`code_audit1/`, evidence only; written independently of all other code of the project)
 
-STATUS_NUMERICS
+| Script | What it tests | Result |
+|---|---|---|
+| `t1_reduction.py` | Lemmas 2.1, 2.2 from the geometry (chords found by intersecting the curve with the line), (3.6), (3.8) for ten pairs `(N,p)`, up to (16,7) and (30,7) | identity (2.5) and chord formula: errors `≤ 3·10^{−15}`; positive curvature; conjugacy `≤ 5·10^{−16}` |
+| `t2_drift.py` | Lemma 4.1, (4.2), Lemma 4.2, (4.9) for nine pairs, `δ = 0.1, 0.01, 0.001`, 40 digits | (4.1), (4.2) exact; `α/((1−λ)ζσ tan β) → 0.666666`, between 0.624 and 0.667 for `|ζ| ≤ 0.8/N`, both signs |
+| `t3_one_step.py` | one correction (7.1) with the exact map, `(4,1), (6,1), (8,3), (10,3)`, both signs, `δ = 0.05, 0.02, 0.01`, two values of `ζ` | `e'/(eζ)` has a finite limit as `κ → 0` and is independent of `ζ`: no hidden negative power of `κ`; the new `E'` has mean value 0 over a period |
+| `t5_separatrix.py` | Lemma 9.2: `w_in+δ𝔰 = O(δ²)`, `τ` grows by `δ+O(δ²)`, `H_0` changes by `O(δ²)`, six pairs | all constants stable for `δ = 0.04, 0.02, 0.01` |
+| `t4_bodies.py` | Sections 7–10 together: true separatrices for `δ = 0.1`, two or three corrections on both sides, `R` from (10.4), chord lengths from (2.3) at 8 points, some of them in the corrected zones on both sides of both fixed points | see below |
+
+`t4_bodies.py`, `sup|E'|` in the successive windows (`σ = +`, then `σ = −`), and the final test:
+
+| `(N,p)` | radius | `σ = +` | `σ = −` | max `|ℓ(v+2π/N)−ℓ(v)|` | max `|R(v+2π/N)−R(v)|` |
+|---|---|---|---|---|---|
+| (4,1) | 1.41421 | 8.7e-19, 1.2e-19, 1.2e-20 | 1.0e-21, 1.3e-22, 1.3e-23 | 9e-47 | 0.20 |
+| (6,1) | 1.15470 | 6.7e-20, 6.3e-21, 2.7e-22, 2.0e-24 | 5.2e-21, 4.9e-22, 1.7e-23, 1.4e-25 | 7e-47 | 0.09 |
+| (8,1) | 1.08239 | 2.2e-20, 1.3e-21, 2.8e-23 | 5.7e-21, 3.2e-22, 6.2e-24 | 5e-47 | 0.06 |
+| (8,3) | 2.61313 | 4.4e-19, 7.4e-20, 7.6e-21 | 1.3e-22, 2.3e-23, 2.9e-24 | 1e-45 | 0.34 |
+| (10,3) | 1.70130 | 4.2e-20, 4.7e-21, 3.1e-22 | 1.1e-21, 1.2e-22, 5.7e-24 | 4e-46 | 0.12 |
+| (12,5) | 3.86370 | 2.2e-19, 4.1e-20, 4.1e-21 | 5.1e-23, 1.0e-23, 1.3e-24 | 5e-46 | 0.50 |
+| (14,3) | 1.27905 | 8.0e-21, 5.0e-22, 1.2e-23 | 1.8e-21, 1.1e-22, 2.3e-24 | 9e-47 | 0.05 |
+| (32,1) | 1.00484 | 7.7e-22, 2.8e-24, 3.4e-27 | 7.1e-22, 2.5e-24, 3.0e-27 | NCHORD | NASYM |
+
+The first column of numbers in each case is the gap of the unperturbed separatrices. The equality of the chords up to rounding (46 digits), with `f` changed on both sides, tests all signs in Sections 3 and 10; the decay in the windows tests Section 7. In all windows `|∫E'|` over a period is `≤ 2·10^{−6}` times `sup|E'|` for the first two corrections (quadratic, no constant).
 
 ## 5. Credit, literature, style
 
-* Read in the source: [BL01] (Conjecture 2, Theorems 1, 2, 4, Lemma 2), [ANRY23, §7] (Problem 5 and the sentence after it are quoted correctly), [FRSY26, §1] ("remains open even in the plane"), [BT19, §5] (two links, disjoint strips `I^a, I^b`, map `(x,y) ↦ (x,y+ψ(x))`: described correctly), abstracts of [HR26], [Had26a], [Had26b], [Che26], [YZ17]. Bibliographic data of the other entries agree with Crossref.
+* Read in the source: [BL01] (Conjecture 2, Theorems 1, 2, 4, Lemma 2), [ANRY23, §7] (Problem 5 and the sentence after it are quoted correctly), [FRSY26, §1] ("remains open even in the plane"), [BT19, §5] (two links, disjoint strips `I^a, I^b`, map `(x,y) ↦ (x,y+ψ(x))`: described correctly), abstracts of [HR26], [Had26a], [Had26b], [Che26], [YZ17]. Bibliographic data of the other journal articles agree with Crossref ([San51] is not listed there).
+* The statements about [Iv1] agree with the companion paper, and the promoted theorem agrees with its Theorem A (even denominators only) and Theorem B(b) (many common boundary points near discs with odd denominator).
 * Search for the planar problem (web, arXiv, October–December 2026): no other solution found. "As far as we know, Theorem 1 is new" is justified.
 * Author line, pdfauthor, Acknowledgments sentence: exact. No other tools, companies, e-mail addresses. Abstract and introduction claim nothing beyond the theorems. The text compiles without warnings.

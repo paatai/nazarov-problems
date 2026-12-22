@@ -1,0 +1,32 @@
+Curated by Paata Ivanisvili
+
+N197, check of T. Correia, DOI 10.5281/zenodo.25269244, Theorem 1. Own programs, 22 December 2026.
+
+1. recursion.py with the parameters of the text (exact integers; decimals cut, not rounded)
+d 3 rounds 51654 base 0.4452562936649483 left 0.0000024936011363
+   bonus 0.0002084893441111 total 0.4454647830090594
+d 4 rounds 7165 base 0.4004044000009851 left 0.0000184126173812
+   bonus 0.0004764305399899 total 0.4008808305409751
+d 5 rounds 9493 base 0.3646879843883112 left 0.0000147408614104
+   bonus 0.0005886271731864 total 0.3652766115614976
+d 6 rounds 12641 base 0.3355544973930326 left 0.0000120884027532
+   bonus 0.0004849886077810 total 0.3360394860008136
+
+2. recursion.py with coarse parameters
+d 3 D 400 C 60 : base 0.4400185961258561 bonus 0.0003222471293660 total 0.4403408432552222 (649 rounds)
+d 4 D 400 C 60 : base 0.3963556819010376 bonus 0.0006159753297288 total 0.3969716572307665 (907 rounds)
+d 5 D 400 C 60 : base 0.3609857505539734 bonus 0.0006992107257024 total 0.3616849612796759 (1078 rounds)
+d 3 D 4000 C 60 : base 0.4447684612645380 bonus 0.0002136273261247 total 0.4449820885906627 (5510 rounds)
+
+3. simulation.cpp (D 400, C 60). The schedule follows the actual counts, so the number of rounds differs a little from the recursion.
+d 3 n 4000000 seed 1 rounds 680 base 0.4402322 bonus 0.0003430 total 0.4405752 selected 0.4405752 conflicts 0 nodes 5730313
+d 3 n 4000000 seed 2 rounds 686 base 0.4402400 bonus 0.0003185 total 0.4405585 selected 0.4405585 conflicts 0 nodes 5730960
+d 3 n 4000000 seed 3 rounds 683 base 0.4401905 bonus 0.0003228 total 0.4405133 selected 0.4405133 conflicts 0 nodes 5730510
+d 4 n 3000000 seed 1 rounds 911 base 0.3964157 bonus 0.0006317 total 0.3970473 selected 0.3970473 conflicts 0 nodes 4171140
+d 4 n 3000000 seed 2 rounds 889 base 0.3964850 bonus 0.0006340 total 0.3971190 selected 0.3971190 conflicts 0 nodes 4171743
+
+4. simulation.cpp with trace, along_trajectory.py (n = 1000000, seed 1)
+d 3: base actual 0.4399000, predicted 0.4400298, difference -0.13/sqrt(n); bonus actual 0.0003270, predicted 0.0003229, difference 0.00/sqrt(n); conflicts 0
+d 4: base actual 0.3965400, predicted 0.3965140, difference 0.03/sqrt(n); bonus actual 0.0005980, predicted 0.0006092, difference -0.01/sqrt(n); conflicts 0
+d 5: base actual 0.3608880, predicted 0.3604941, difference 0.39/sqrt(n); bonus actual 0.0006580, predicted 0.0006952, difference -0.04/sqrt(n); conflicts 0
+d 6: base actual 0.3318800, predicted 0.3314829, difference 0.40/sqrt(n); bonus actual 0.0006470, predicted 0.0006138, difference 0.03/sqrt(n); conflicts 0

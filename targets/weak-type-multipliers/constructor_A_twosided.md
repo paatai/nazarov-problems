@@ -195,3 +195,14 @@ is a shorter proof by homogeneity.
 \bibitem{CIL} M.~G. Crandall, H.~Ishii and P.-L. Lions, \emph{User's guide to viscosity solutions of second order partial differential
 equations}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{27} (1992), no.~1, 1--67; arXiv:math/9207212.
 ```
+
+---
+
+## Errata after the audit (22 December 2026)
+
+Required by `audit_hostile_A.md` (F3, F4) and by `blind_reconstruction_A_twosided.md`. No change in the mathematics.
+
+* **E1.** Theorem 7 defines 𝐁^{(2)} by step functions φ, w; for general A_1 weights see E3 in `constructor_A.md`.
+* **E2.** §6: for w ≡ 1 the equality of the two constants for {|T_εφ| ≥ λ} is classical, both are 2 (Burkholder, Ann. Probab. 12 (1984), Theorem 1.3 and §8). The coordinates p, q are those of his zigzag martingales (§3 there).
+* **E3.** Theorem 5(a): "for every J there is J′" gives only [w̃]_{A_1(I)} ≤ [w]_{A_1(I)}. Equality holds because every node J′ also occurs for some J.
+* **E4.** The theorem on sums (black box of §§3.4, 3.5) is not needed: `blind_reconstruction_A_twosided.md`, Sections 4 and 5, has an elementary proof based on the same non-concavity property.

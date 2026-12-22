@@ -17,7 +17,6 @@
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newtheorem*{theorem*}{Theorem}
-\newtheorem*{corollary*}{Corollary}
 \newtheorem*{lemma*}{Lemma}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
@@ -37,9 +36,9 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710 [math.AP]. Location: \S3.4 ``A small improvement: from 1/5 to 2/7'', p.~16 (arXiv PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED in the literature (see Section~\ref{sec:prev}); the question is answered in \emph{Our progress} below.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes, it is the same. For every $Q\ge1$ the best constant in the weak-type
-estimate of the source, whose level sets are $\{T_\varepsilon\varphi>\lambda\}$, does not change if $\varepsilon_J=\pm1$ is replaced by $|\varepsilon_J|\le1$: $C_{[-1,1]}(Q)=C_\pm(Q)$. The Bellman
-functions of the two classes coincide. For the usual quasi-norm of $L^{1,\infty}(w)$, with the level sets $\{|T_\varepsilon\varphi|>\lambda\}$, this gives equality up to the factor $2$.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes, it is the same, for both forms of the weak-type norm. The source uses
+the one-sided level sets $\{T_\varepsilon\varphi>\lambda\}$; for every $Q\ge1$ the best constant $C_\pm(Q)$ in this estimate does not change if $\varepsilon_J=\pm1$ is replaced by $|\varepsilon_J|\le1$. The same is
+true for the usual quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. The corresponding Bellman functions of the two classes coincide.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -66,8 +65,8 @@ $\{|T_\varepsilon\varphi|>\lambda\}$: is $C^{(2)}_{[-1,1]}(Q)=C^{(2)}_{\pm}(Q)$,
 \[
 C^{(2)}_{\mathcal E}(Q)=\sup_{[w]_{A_1}\le Q}\ \sup_{\varepsilon_J\in\mathcal E}\|T_\varepsilon\|_{L^1(w)\to L^{1,\infty}(w)}\ ?
 \]
-Since $\{|g|>\lambda\}=\{g>\lambda\}\cup\{-g>\lambda\}$, we have $C_{\mathcal E}(Q)\le C^{(2)}_{\mathcal E}(Q)\le2\,C_{\mathcal E}(Q)$. (The constants in \eqref{weak} are the same on $\R$ and on dyadic
-intervals, see Section~\ref{sec:our}.)
+Since $\{|g|>\lambda\}=\{g>\lambda\}\cup\{-g>\lambda\}$, we have $C_{\mathcal E}(Q)\le C^{(2)}_{\mathcal E}(Q)\le2\,C_{\mathcal E}(Q)$. (The constants on $\R$ and on dyadic intervals are the same, see
+Section~\ref{sec:our}.) The source says ``weak norm'', but works with \eqref{weak}. Both forms are answered in Section~\ref{sec:our}.
 
 \section{Previous results}\label{sec:prev}
 Numbers of statements of \cite{NRVV18} are those of the arXiv version; the published version is organized differently and does not compare the two classes.
@@ -87,28 +86,34 @@ exact formula (``the fact of this coincidence is absolutely not evident''); see 
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-verified (passed hostile audit and blind reconstruction) --- solved: the answer to the Question is yes. For the second form we obtain equality up to the factor $2$.
+verified (passed hostile audit and blind reconstruction) --- solved: the answer is yes, for both forms.
 
 \begin{theorem*}
-For every $Q\ge1$ we have $C_{[-1,1]}(Q)=C_\pm(Q)$. Neither constant changes if in \eqref{weak} the interval $I$ is replaced by $\R$.
-\end{theorem*}
-\begin{corollary*}[second form]
-For every $Q\ge1$ we have $C^{(2)}_\pm(Q)\le C^{(2)}_{[-1,1]}(Q)\le2\,C_\pm(Q)\le2\,C^{(2)}_\pm(Q)$.
-\end{corollary*}
-
-\noindent\textbf{Stronger form of the Theorem.} \emph{Let $w>0$ and $\varphi$ be step functions on a dyadic interval $I$ (constant on the dyadic intervals of some generation), $|\varepsilon_J|\le1$, $y_0\in\R$,
-$\psi=y_0+\sum_{J\subset I}\varepsilon_J(\varphi,h_J)h_J$, and $\delta>0$. Then there are step functions $\tilde w>0$, $\tilde\varphi$ on $I$ and signs $\tilde\varepsilon_J=\pm1$ such that $\tilde w$ has the same
-distribution as $w$, $[\tilde w]_{A_1(I)}=[w]_{A_1(I)}$, the means of $\varphi$ and $\tilde\varphi$ over $I$ are equal, and, with $\tilde\psi=y_0+\sum_{J\subset I}\tilde\varepsilon_J(\tilde\varphi,h_J)h_J$,}
+For every $Q\ge1$
 \[
-\int_I|\tilde\varphi|\,\tilde w\le\int_I|\varphi|\,w+\delta\qquad\text{and}\qquad\tilde w\{\tilde\psi\ge1\}\ge w\{\psi\ge1\}-\delta .
+C_{[-1,1]}(Q)=C_\pm(Q)\qquad\text{and}\qquad C^{(2)}_{[-1,1]}(Q)=C^{(2)}_\pm(Q).
 \]
-The weight is rearranged; for one fixed weight $w$ we do not claim that the two best constants are equal.
+The first equality is about the estimate \eqref{weak} of the source, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, the second one about the usual quasi-norm of $L^{1,\infty}(w)$. All four constants are the same on
+$\R$ and on dyadic intervals.
+\end{theorem*}
 
-\smallskip\noindent\textbf{Bellman functions.} \emph{Let $x\in\R^5$, $x_3>|x_1|x_5$, $0<x_5\le x_4\le Qx_5$. The supremum of $\frac1{|I|}w\{\psi\ge0\}$ over all $\varphi$, $w$ and $\psi=x_2+\sum_{J\subset I}\varepsilon_J(\varphi,h_J)h_J$
-(finite sums) with $[w]_{A_1}\le Q$, $\langle\varphi\rangle_I=x_1$, $\langle|\varphi|w\rangle_I=x_3$, $\langle w\rangle_I=x_4$, $\inf_Iw=x_5$ (\cite{NRVV18}, (3.1)) is the same for $\varepsilon_J=\pm1$ and for
-$|\varepsilon_J|\le1$.} No formula for it is needed or obtained.
+\noindent\textbf{Stronger form.} \emph{Let $G=[1,\infty)$ or $G=\R\setminus(-1,1)$. Let $w>0$ and $\varphi$ be step functions on a dyadic interval $I$ (constant on the dyadic intervals of some generation),
+$|\varepsilon_J|\le1$, $y_0\in\R$, $\psi=y_0+\sum_{J\subset I}\varepsilon_J(\varphi,h_J)h_J$, and $\delta>0$. Then there are step functions $\tilde w>0$, $\tilde\varphi$ on $I$ and signs $\tilde\varepsilon_J=\pm1$ such that
+$\tilde w$ has the same distribution as $w$, $[\tilde w]_{A_1(I)}=[w]_{A_1(I)}$, the means of $\varphi$ and $\tilde\varphi$ over $I$ are equal, and, with
+$\tilde\psi=y_0+\sum_{J\subset I}\tilde\varepsilon_J(\tilde\varphi,h_J)h_J$,}
+\[
+\int_I|\tilde\varphi|\,\tilde w\le\int_I|\varphi|\,w+\delta\qquad\text{and}\qquad\tilde w\{\tilde\psi\in G\}\ge w\{\psi\in G\}-\delta .
+\]
 
-\smallskip\noindent\emph{Proof of the stronger form: preparations.} Let $w$, $\varphi$ be constant on the intervals of generation $N$ of $I$; we call these intervals leaves, and the dyadic subintervals of $I$ of generation
+\smallskip\noindent\textbf{Bellman functions.} \emph{Let $G_0=[0,\infty)$ or $G_0=\R\setminus(-1,1)$, and let $x\in\R^5$, $x_3>|x_1|x_5$, $0<x_5\le x_4\le Qx_5$. The supremum of $\frac1{|I|}w\{\psi\in G_0\}$ over all $\varphi$, $w$ and
+$\psi=x_2+\sum_{J\subset I}\varepsilon_J(\varphi,h_J)h_J$ (finite sums) with $[w]_{A_1}\le Q$, $\langle\varphi\rangle_I=x_1$, $\langle|\varphi|w\rangle_I=x_3$, $\langle w\rangle_I=x_4$, $\inf_Iw=x_5$ is the same for $\varepsilon_J=\pm1$ and
+for $|\varepsilon_J|\le1$.} For $G_0=[0,\infty)$ this is the Bellman function (3.1) of \cite{NRVV18}. No formula for it is needed or obtained.
+
+\smallskip\noindent\textbf{The weight has to be rearranged.} For $G=\R\setminus(-1,1)$ the stronger form is false with $\tilde w=w$. Let $w=1$ on the left half of $I$ and $w=2$ on the right half, $\langle\varphi\rangle_I=\frac14$,
+$y_0=-\frac5{12}$, and consider $\langle w1_{\{|\psi|\ge1\}}\rangle_I-5\langle|\varphi|w\rangle_I$. With signs this is at most $-\frac34$ for every $\varphi$; with $|\varepsilon_J|\le1$ every number below $-\frac{107}{144}=-\frac34+\frac1{144}$ can be
+exceeded (first multiplier $-\frac35$). So we do not claim that the two best constants are equal for one fixed weight.
+
+\smallskip\noindent\emph{Proof of the stronger form for $G=[1,\infty)$ (the form of the source).} Let $w$, $\varphi$ be constant on the intervals of generation $N$ of $I$; we call these intervals leaves, and the dyadic subintervals of $I$ of generation
 $\le N$ nodes. For a node $J$ let $w_J=\langle w\rangle_J$, $m_J=\min_Jw$. Let $T$ be the set of leaves on which $\psi\ge1$. We insert steps in which the mean of the weight does not change. Formally, let $\mathcal C_J$ be
 the smallest family of step weights on dyadic intervals $L$, with pieces labelled by leaves of $J$, such that (i) for a leaf $J$ the constant $w_J$ belongs to $\mathcal C_J$; (ii) a weight on $L$ belongs to
 $\mathcal C_J$ if its restrictions to the two halves $L_\pm$ belong to $\mathcal C_{J_\pm}$, respectively (a \emph{split}), or if both belong to $\mathcal C_J$ (a \emph{waiting step}). The members of
@@ -153,25 +158,48 @@ g_J(P)\le\alpha g_J(A)+\beta g_J(B)\le\tfrac12\Bigl(\frac\alpha{q_+}+\frac\beta{
 \eqref{goal}, and the stronger form follows. In words: a step with $|\varepsilon|<1$ is replaced by a random walk with $\pm1$ steps, during which the weight waits, followed by $\pm1$ steps that lead to
 \emph{rescaled} copies of the two old positions; the scaling factors have mean $1$, and both the cost and the set $\{\psi\ge1\}$ are compatible with scaling.
 
-\smallskip\noindent\emph{General functions and weights, and $\R$.} For step functions the Theorem follows from the stronger form with $y_0=0$ and $\delta\to0$. In general let $E_n$ be the averaging over the dyadic
+\smallskip\noindent\emph{The case $G=\R\setminus(-1,1)$ (quasi-norm): main ideas.} In the coordinates $p$, $q$ the set $|\varphi|+|\psi|<1$ is the square $S=(0,1)^2$; there is no homogeneity now, and we use a Lagrange multiplier. The pairs
+(cost, measure of the level set) that can be reached with signs from a given start form a set whose closure is convex (put two strategies on the two halves). So it suffices to show for every $C>0$ that the supremum $U_J(P)$ of
+$\langle\tilde w\,(1_{\{|\tilde\psi|\ge1\}}-C|\tilde\varphi|)\rangle$ over $\tilde w\in\mathcal C_J$ and all strategies with signs that start at $P$ is equal to the same supremum for all $|\varepsilon|\le1$. By induction over the steps of a strategy this
+follows from
+\begin{equation}\label{cone}
+U_J(P)\ge\tfrac12\bigl(U_J(P_+)+U_J(P_-)\bigr),\qquad U_J(P)\ge\tfrac12\bigl(U_{J_+}(P_+)+U_{J_-}(P_-)\bigr)\ \text{ ($J$ not a leaf)}
+\end{equation}
+for $P=\frac12(P_++P_-)$, $\Delta p\,\Delta q\le0$. If $\Delta p\,\Delta q=0$, this is clear; in particular $U_J$ is concave in $p$ and in $q$. Outside $S$ we have $U_J=w_J-Cm_J|q-p|$, as in (a), and \eqref{cone} can be checked directly if one of
+the three points is outside $S$. The key fact is
+
+\smallskip
+(T) \emph{at a point $P_0\in S$ no function $\ell-\epsilon|P-P_0|^2$, $\ell$ affine, $\epsilon>0$, touches $U_J$ from above.}
+
+\smallskip\noindent (It also holds outside $S$, except on the two rays $\varphi=0$, $|\psi|\ge1$, which do not meet the lines through $S$ parallel to the axes.) By (T), $U_J$ satisfies the maximum principle with respect to affine functions. Consequently, if $\ell$
+is affine and $U_J-\ell$ is smaller at $p=a$ and $p=b$ than its maximum over $a\le p\le b$, for $q$ near $q_0$, then this maximum is a convex function of $q$ near $q_0$.
+(T) passes from $J_\pm$ to $J$. If $U_J(P_0)$ is larger than the values of all splits at $P_0$ (if $J$ is a leaf: than the value of the constant strategy), then with the help of the touching function one can cut off the top of $U_J$ near $P_0$; this
+contradicts the minimality of $U_J$ among the functions that are concave in $p$ and in $q$ and not smaller than the splits. If $U_J(P_0)$ is the value of a split in the direction of $p$, subtract $\ell$; the maxima of $U_{J_+}$ and $U_{J_-}$ over
+$p$ near the two end points of the split are convex functions of $q$, but by the touching their sum has a strict maximum at $q(P_0)$, a contradiction.
+\emph{Proof of \eqref{cone} inside $S$.} Suppose that a step with $\Delta p\,\Delta q<0$ is better than $U_J$. Take the largest possible advantage and, among the steps with this advantage, one with the largest $q(P_+)$. Subtract a supporting line of
+$U_J$ in the direction of $p$ at $P$. The maxima over $p$ near $P_\pm$ are convex in $q$; so $\tau\mapsto\max_pU_{J_+}(p,q(P_+)+\tau)+\max_pU_{J_-}(p,q(P_-)-\tau)$ is convex and has a maximum at $\tau=0$. Hence it is constant, and $q(P_+)$ can be
+increased without loss, against the choice. (The same with $U_J$ in place of $U_{J_\pm}$.)
+
+\smallskip\noindent\emph{General functions and weights, and $\R$ (both forms).} For step functions the Theorem follows from the stronger form with $y_0=0$ and $\delta\to0$. In general let $E_n$ be the averaging over the dyadic
 subintervals of $I$ of generation $n$. Then $[E_nw]_{A_1}\le[w]_{A_1}\le Q$ and $E_nw\le Qw$, so $\int_I|E_n\varphi|E_nw\le\int_I|\varphi|E_nw\to\int_I|\varphi|w$. The level sets of the partial sums $T_\varepsilon E_n\varphi$ have the same measure for $w$ and
-for $E_nw$, and $T_\varepsilon E_n\varphi\to T_\varepsilon\varphi$ almost everywhere, because $\varphi\in L^1(I)$ (note that $w\ge\langle w\rangle_I/Q$). So Fatou's lemma gives the estimate for $\varphi$, $w$. To pass from $I$ to $\R$ extend $w$ periodically and $\varphi$ by $0$, and choose the signs of the dyadic ancestors of $I$ such that their terms are
-nonnegative on $I$. In the other direction, the ancestors of $[0,2^n)$ contribute on $[0,2^n)$ a constant that tends to $0$ as $n\to\infty$, because $|\langle\varphi\rangle_J|\,w(J)\le Q\int|\varphi|w$ and $w([0,2^n))$ grows
-geometrically; the same holds on $(-\infty,0)$. The Corollary follows from the Theorem and $C_{\mathcal E}\le C^{(2)}_{\mathcal E}\le2C_{\mathcal E}$.
+for $E_nw$, and $T_\varepsilon E_n\varphi\to T_\varepsilon\varphi$ almost everywhere, because $\varphi\in L^1(I)$ (note that $w\ge\langle w\rangle_I/Q$). So Fatou's lemma gives the estimate for $\varphi$, $w$. To pass from $I$ to $\R$ extend $w$ periodically and $\varphi$ by $0$, and take the sign $+$ for the first dyadic ancestor of $I$ and $-$ for the
+others: on $I$ they contribute $\langle\varphi\rangle_I(\frac12-\frac14-\frac18-\dots)=0$. In the other direction, the ancestors of $[0,2^n)$ contribute on $[0,2^n)$ a constant that tends to $0$ as $n\to\infty$, because $|\langle\varphi\rangle_J|\,w(J)\le Q\int|\varphi|w$ and $w([0,2^n))$ grows
+geometrically; the same holds on $(-\infty,0)$.
 
 \smallskip\noindent\emph{Bellman functions.} Let $\varphi$, $w$, $\psi$ have the data $x$, with $|\varepsilon_J|\le1$. We may assume that $w$ is a step function: replacing $w$ by $E_nw$, $n$ large, changes only $x_5$, to some $x_5'\ge x_5$, and the
-supremum does not increase in $x_5$ (put data that differ only in $x_5$ on the two halves of $I$). The stronger form, for $\psi+1$, gives $\tilde\varphi$, $\tilde w$ and signs with the same $x_1,x_2,x_4,x_5$, with almost the same
+supremum does not increase in $x_5$ (put data that differ only in $x_5$ on the two halves of $I$). The stronger form (for $\psi+1$ if $G_0=[0,\infty)$) gives $\tilde\varphi$, $\tilde w$ and signs with the same $x_1,x_2,x_4,x_5$, with almost the same
 measure of the level set, and with $\langle|\tilde\varphi|\tilde w\rangle_I\le x_3+\delta$. To lower this cost to at most $x_3$ divide $I$ into $2^k$ equal parts, put functions with the minimal cost $|x_1|x_5$ on one of them (as in (a)) and copies of
 $\tilde\varphi$, $\tilde w$ on the others; $2^{-k}\to0$ is possible as $\delta\to0$. To raise it to exactly $x_3$ add to $\tilde\varphi$ a multiple of the Haar function of a very small interval.
 
-\smallskip\noindent\textbf{Consequence.} Every lower bound for $C_{[-1,1]}(Q)$ holds for $C_\pm(Q)$. So the exponent $2/7$ of \cite[\S3.4]{NRVV15}, which is obtained there for $|\varepsilon_J|\le1$, holds for $\pm1$ transforms as
+\smallskip\noindent\textbf{Consequence.} Every lower bound for $C_{[-1,1]}(Q)$ holds for $C_\pm(Q)$, and the same for the quasi-norm. So the exponent $2/7$ of \cite[\S3.4]{NRVV15}, which is obtained there for $|\varepsilon_J|\le1$, holds for $\pm1$ transforms as
 well; this was the reason for the question. (Both are now superseded by the sharp order $Q\log Q$, see Section~\ref{sec:prev}.)
 
-\smallskip\noindent\textbf{Novelty.} New as far as we can tell. Known before: the comparison with the factor $4(1+\log2)$, and the case $w\equiv1$ (Section~\ref{sec:prev}); the proof above gives the coincidence of the unweighted
-Bellman functions without their formula. The coordinates $p$, $q$ and the use of extra steps are standard.
+\smallskip\noindent\textbf{Novelty.} New as far as we can tell, for both forms. Known before: the comparison with the factor $4(1+\log2)$, and the case $w\equiv1$ (Section~\ref{sec:prev}); the proof above gives the coincidence of the unweighted
+Bellman functions without their formula. The coordinates $p$, $q$ and the use of extra steps are standard; continuous functions
+with property (T) are the subaffine functions of Harvey and Lawson \cite{HL}.
 
-\smallskip\noindent\textbf{What remains open.} The Question is settled. In the second form (quasi-norm) we claim only the factor $2$, not exact equality: the proof uses that $\{\psi\ge1\}$ is invariant under the scaling of
-$(\varphi,1-\psi)$, and $\{|\psi|\ge1\}$ is not. Not addressed: whether the two best constants agree for each fixed weight. The value of $C_\pm(Q)$ is a different problem (N027).
+\smallskip\noindent\textbf{What remains open.} Nothing of the question, in either form. Not addressed: whether the two best constants agree for each fixed weight; the example above shows only that the method does not apply. The value of $C_\pm(Q)$ is
+a different problem (N027).
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
@@ -181,6 +209,7 @@ $(\varphi,1-\psi)$, and $\{|\psi|\ge1\}$ is not. Not addressed: whether the two 
 \bibitem{NRVV15} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
 \bibitem{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958.
 \bibitem{Bur84} D.~L. Burkholder, \emph{Boundary value problems and sharp inequalities for martingale transforms}, Ann.\ Probab.\ \textbf{12} (1984), no.~3, 647--702; DOI 10.1214/aop/1176993220.
+\bibitem{HL} F.~R. Harvey and H.~B. Lawson, Jr., \emph{Dirichlet duality and the nonlinear Dirichlet problem}, Comm.\ Pure Appl.\ Math.\ \textbf{62} (2009), no.~3, 396--443; DOI 10.1002/cpa.20265; arXiv:0710.3991.
 \bibitem{IV17} P.~Ivanisvili and A.~Volberg, \emph{Martingale transform and square function: some weak and restricted weak sharp weighted estimates}, preprint (2017), arXiv:1711.10578.
 \bibitem{SW} E.~M. Stein and N.~J. Weiss, \emph{On the convergence of Poisson integrals}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{140} (1969), 35--54.
 \bibitem{LOP} A.~K. Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math.\ Res.\ Lett.\ \textbf{16} (2009), no.~1, 149--156.

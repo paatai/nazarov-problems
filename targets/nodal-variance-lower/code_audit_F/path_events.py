@@ -26,7 +26,7 @@ A = 2.6 if d == 3 else 4.5    # half side / radius
 class Trig:
     def __init__(self, m, level):
         v = rng.normal(size=(m, d))
-        self.xi = v / np.linalg.norm(v, axis=1)[:, None] * rng.uniform(0.6, 1.8, m) * (1.0 if d == 3 else 1.5)[:, None]
+        self.xi = v / np.linalg.norm(v, axis=1)[:, None] * rng.uniform(0.6, 1.8, m)[:, None] * (1.0 if d == 3 else 1.5)
         self.a = rng.normal(size=m) / np.sqrt(m) * np.sqrt(2)
         self.ph = rng.uniform(0, 2 * np.pi, m)
         self.level = level
