@@ -9,3 +9,6 @@ l=2.0 L=0 k=[3, 4, 6, 9] r=4: after a local search over F, max K/(bound of Theor
 l=2.0 L=1 k=[2, 3, 5] r=3: after a local search over F, max K/(bound of Theorem 2) = 0.2015
 l=2.0 L=2 k=[3, 5, 8] r=3: after a local search over F, max K/(bound of Theorem 2) = 0.1457
 l=2.0 L=2 k=[5, 11] r=1: after a local search over F, max K/(bound of Theorem 2) = 0.1622
+l=2.0 L=3 k=[7, 15] r=1: after a local search over F, max K/(bound of Theorem 2) = 0.0838
+l=2.0 L=3 k=[4, 6, 9, 14] r=4: after a local search over F, max K/(bound of Theorem 2) = 0.0698
+l=5.0 L=0 k=[1] r=1: after a local search over F, max K/(bound of Theorem 2) = 0.7442

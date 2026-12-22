@@ -2904,7 +2904,7 @@ problems:
   - Gaussian random fields
   - Nazarov–Sodin theory
   recorded: '2026-12-22 03:10 PT'
-  recorded_commit: '993a2cf4'
+  recorded_commit: 'adae035d'
 - id: N088
   slug: variance-bn-2-and-gaussian-fluctuations-of-n-f-n
   title: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit)

@@ -15,3 +15,5 @@ multiprecision: M = 1, t = 6, 12 nodes in a cluster of size 1e-8: smallest singu
 multiprecision: M = 1, t = 10, 18 nodes in a cluster of size 0.05: smallest singular value at 3t/2 1.46e-29, largest quotient 1.857, bound 30.42
 multiprecision: M = 2, t = 2, 14 nodes in a cluster of size 1e-4: smallest singular value at 3t/2 3.07e-18, largest quotient 3.333, bound 76.96
 multiprecision: M = 2, t = 2, 14 nodes in a cluster of size 1e-9: smallest singular value at 3t/2 3.5e-38, largest quotient 3.333, bound 76.96
+multiprecision: M = 2, t = 4, 16 nodes in a cluster of size 1e-3: smallest singular value at 3t/2 2.07e-14, largest quotient 3.0, bound 133.3
+largest quotient / bound: 0.0835

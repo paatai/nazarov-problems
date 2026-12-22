@@ -28,14 +28,14 @@ C, H, B = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md` 
 | Lemmas 2.1–2.3, Proposition 2.4 | B, Lemmas 1–3 and Proposition 3.1, with a general ratio R > 2/c₀² and a general exponent θ < 2 (B, Remark 3.3) | B is a blind reconstruction, read line by line by H; the general R and θ: **B and one check (H, Section 10)** |
 | Theorem 1(b), γ ≥ 2 ln(2+16/c²)/ln(3/2) | as above | two independent proofs (C, audited by H; B) |
 | Theorem 1(b), every γ > 2 + 4 log₂(1/c) | as above | **B, Remark 3.3, and one check (H, Section 10)** |
-| Theorem 1(a) | equivalent form of (b); for 3/2 in place of θ it is inequality (3.1) ff. in B, Proposition 3.1 | contained in B; the normalization is written out here |
+| Theorem 1(a) | equivalent form of (b); with Σa_j² ≤ 1/e and θ = 3/2 it is the conclusion of B, Proposition 3.1 | B and H as for (b); **the passage from 1/e to 1 and the derivation of (b) from (a) are written new here** |
 | Theorem 2, first bound | B, Lemma 3 with F = 0 | sheet N141 (c); stated by H; **the text here has been read by its writer only** |
 | Theorem 2, second bound | B, inequality (i)_s | B; a second proof in H, Section 7 |
 | Section 3.1 (a), (b), (c) | C, Corollary 2; `ADDENDUM_A.md`; B, Section 4.1 | C, B, H; **(a) with the explicit dependence on Q is new in form** |
 | Corollary 3 | Theorem 1(a) | C and B have another short proof from Theorem 1(b); **the derivation from (a) is new** |
 | Corollaries 4 and 5 | B, Sections 4.1 and 4.3 | C, B, H |
 | Bound √m/d(V), Section 3.2 | Ball's plank theorem | H, Section 5; B, Section 7 |
-| Section 3.5 | Theorem 1 and `paper/coefficient-problem-u`, Section 8, (2) | **new here**; one reader (remark 2 in the target's `AUDIT.md`) |
+| Section 3.5 | Theorem 1 and `paper/coefficient-problem-u`, Section 8, (2) | **new here, no independent check**; it carries out remark 2 of the recorder in the target's `AUDIT.md`, and the recorder is the writer of this paper |
 | Theorem 6, complex scalars | B, Section 5 | C, B, H |
 | Theorem 6, real scalars | the same text, mean over ±1 | **new in form** |
 | Remark 4.1 | C, remark in Section 4, with the partition of unity written out | H (statement); **the details are new** |
@@ -57,7 +57,7 @@ C, H, B = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md` 
 
 ## Sources and bibliography
 
-- *Nazarov 1997:* the English text of the author (archived `coe.tex`) was read; both quotations were compared with it. The page numbers of the Russian original are those of `paper/coefficient-problem-u`, where they had been compared with the text at Math-Net.Ru; 272 is the first page of the article, and the page heads 273, 282 and 284 are visible in that text. Ball's theorem and the general form of the scheme of de Leeuw, Katznelson and Kahane are cited by parts (5 and 1), without pages.
+- *Nazarov 1997:* the English text of the author (archived `coe.tex`) was read; both quotations were compared with it. The page numbers of the Russian original are those of `paper/coefficient-problem-u`, where they had been compared with the text at Math-Net.Ru; 272 is the first page of the article, and the page heads 273, 282 and 284 are visible in that text. The scheme of de Leeuw, Katznelson and Kahane, the proof for C(T) and the remark on Ball's theorem are cited by parts (1, 3 and 5), without pages; the parts were compared with the English text.
 - *Read for this paper:* Ball 1991 (arXiv:math/9201218, Theorems 1 and 2); Ball's chapter, Section 3.4 (author's version); Lust-Piquard, last section; Kislyakov 1988, Part II, Section 1 ("Theorem on Massiveness", which refers to Kislyakov 1981, Section 2); MathOverflow 22587; Verreault's survey, Sections 3 and 5.3.
 - *Not seen by the writer:* Kislyakov 1981, de Leeuw–Katznelson–Kahane 1977, Davis–Garling–Tomczak-Jaegermann 1984 (cited as in `paper/coefficient-problem-u`), Bang 1951.
 - Bibliographic data compared with Crossref and zbMATH on 22 December 2026 (Kislyakov 1981: as in `paper/coefficient-problem-u`).
