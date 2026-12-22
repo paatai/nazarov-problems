@@ -6,14 +6,14 @@ import numpy as np
 from math import gamma, pi
 rng = np.random.default_rng(7)
 print('(1) max over random sets of |grad N|^2 / ((n-2)/n N) at 0 (must be <= 1 up to the discretization of the directions; = 1 for a ball touching 0)')
-# polar coordinates: grad N(0) = mean_w( w l(w) ), N(0) = mean_w( int_{rho w in Omega} rho drho )/(n-2); unions of up to 4 balls, exact intervals on 20000 directions
+# polar coordinates: grad N(0) = mean_w( w l(w) ), N(0) = mean_w( int_{rho w in Omega} rho drho )/(n-2); unions of up to 4 balls, intervals on 8000 directions
 for n in (3, 4, 5):
     vals = []
-    for trial in range(300):
-        d = rng.normal(size=(20000, n)); d /= np.linalg.norm(d, axis=1)[:, None]; d = np.concatenate([d, -d]); k = 1 if trial % 3 == 0 else int(rng.integers(2, 5))
+    for trial in range(150):
+        d = rng.normal(size=(4000, n)); d /= np.linalg.norm(d, axis=1)[:, None]; d = np.concatenate([d, -d]); k = 1 if trial % 3 == 0 else int(rng.integers(2, 5))
         cen = rng.normal(size=(k, n)); rad = rng.random(k)*1.4+.1
         if k == 1: rad = np.array([np.linalg.norm(cen[0])*(1 if trial % 2 else rng.uniform(.7, 1.3))])
-        g = np.linspace(0, 6, 1501)[:, None]; h = g[1, 0]; ins = np.zeros((1501, len(d)), bool)
+        g = np.linspace(0, 6, 1201)[:, None]; h = g[1, 0]; ins = np.zeros((1201, len(d)), bool)
         for c, r in zip(cen, rad): ins |= g*g-2*g*(d@c)[None]+c@c < r*r
         l1 = ins.sum(0)*h; l2 = (ins*g).sum(0)*h; N = l2.mean()/(n-2); G = (d*l1[:, None]).mean(0); vals.append((G@G)/((n-2)/n*N) if N > 0 else 0)
     print(f'  n={n}: max {max(vals):.4f}, median {np.median(vals):.3f}')

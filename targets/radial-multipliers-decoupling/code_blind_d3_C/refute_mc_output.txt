@@ -20,3 +20,4 @@ hyperbola  extra=1 s=1.0 p=1.200 N= 128 #P=  128 L=  128.0  ratio(c=1)=  0.636+-
 hyperbola  extra=1 s=1.0 p=1.200 N= 512 #P=  512 L=  512.0  ratio(c=1)=  0.619+-0.002  ratio(signs)=  0.685+-0.002
 hyperbola  extra=10 s=1.0 p=1.200 N=   8 #P=    8 L=   10.0  ratio(c=1)=  0.537+-0.003  ratio(signs)=  0.568+-0.002
 hyperbola  extra=10 s=1.0 p=1.200 N=  32 #P=   32 L=   32.0  ratio(c=1)=  0.542+-0.002  ratio(signs)=  0.620+-0.002
+hyperbola  extra=10 s=1.0 p=1.200 N= 128 #P=  128 L=  128.0  ratio(c=1)=  0.629+-0.002  ratio(signs)=  0.675+-0.002

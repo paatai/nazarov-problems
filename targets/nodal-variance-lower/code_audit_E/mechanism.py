@@ -6,7 +6,11 @@
 # returns to p inside the disc of radius 12 and has no second near-critical point (|f1|<=4 delta) on it (this replaces the fixed pattern of Lemma 4.1, which is far too rare for small n;
 # the sign rule and the second law are used exactly as in the text). Then f2 is sampled many times and
 #   D = N(U_1)-N(U_0)  is measured on a triangulated grid of the sphere and compared with  2 sum_p J_p.
-import sys, time
+# runs in this folder (nice -n 10, one core):
+#   mechanism.out:         30 1.5 3 250 .09 4 ;  30 1.5 5 250 .09 4 ;  30 1.5 3 250 .09 1
+#   mechanism_relaxed.out: RELAXED=1 ... 24 2 1 300      (without the condition on a second near-critical point; interrupted after the first f1)
+#   scaling.out:           n 1 s 0 .2 1 all (n=24,48; s=1..6) ;  96 c s 0 .2 1 all (c=.25,.5,1,2; s=1,2,3)
+import os, sys, time
 import numpy as np
 from scipy.ndimage import label
 from scipy.sparse import coo_matrix
@@ -112,7 +116,7 @@ else:
         if h:
             # as in Lemma 4.1 no second near-critical point may sit on the loop: exclude p if some q!=p with alpha|f1(q)|<=4 delta is within 1.5 of it
             dd = nu * np.linalg.norm(x[:, None] - path[None, :, h[0]], axis=2).min(1); dd[a] = 9
-            if ((dd < 1.5) & (alpha * np.abs(val) <= 4 * delta)).any(): excl += 1; continue
+            if not os.environ.get('RELAXED') and ((dd < 1.5) & (alpha * np.abs(val) <= 4 * delta)).any(): excl += 1; continue
             w = dirs[h[0]] + dirs[hit[h[0]]]; u, v = w @ et[a], w @ ep[a]; I.append(a); vs.append(np.sign(H11[a] * u * u + 2 * H12[a] * u * v + H22[a] * v * v))
     I, vs = np.array(I, int), np.array(vs); k = len(I)
     if k == 0: print(f'n={n} c1={c1} seed={seed}: no marked saddle, G=0'); sys.exit()
