@@ -1,0 +1,1 @@
+uniform                        saddles  5103  deviations 0  unresolved 0  {'1 max, G = path (figure-eight)': 2397, '2 max, G = triangle (theta)': 103}

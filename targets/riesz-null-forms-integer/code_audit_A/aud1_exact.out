@@ -17,3 +17,6 @@ s=31, d=53: vertex sum = 60 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..
 s=33, d=53: vertex sum = 64 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 15, depth 6, degree 16)  [210s]
 s=35, d=53: vertex sum = 68 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 7, depth 3, degree 17)  [211s]
 s=37, d=53: vertex sum = 72 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 1, depth 0, degree 18)  [212s]
+s=43, d=57: vertex sum = 84 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 1, depth 0, degree 21)  [215s]
+s=49, d=57: vertex sum = 96 p_s; Sum_u beta(u,0)=0; P(X_l,e)>0 on e>=0 for l=0..19 one by one: True; for all X>=X_8, e>=0: True (triangles 1, depth 0, degree 24)  [220s]
+ALL VERIFIED

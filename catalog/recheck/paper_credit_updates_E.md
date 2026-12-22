@@ -51,12 +51,12 @@ Method: all `main.tex` and all sheets were searched for `open`, `not known`, `un
 
 *Not false, left as it is:*
 - `basin-tails`: the order of decay in Question 12.4 is still open (N066 is partial). See Section 4 for its upper bound.
-- `rough-burgers`: the question on uniqueness there is a different one.
-- `small-order-argument`: the quantity κ*(ρ) there is not the one that was settled (N061).
+- `rough-burgers`: it calls uniqueness for rough initial data (Burgers, SQG) open. This is not the question of N169, which is blow-up in finite time.
+- `small-order-argument`: the order of 1 − κ*(ρ) is still open, as the sheet N061 says. Only the letter is the same as for the exponent κ* of N080, which is settled.
 - `large-spaces`: its three questions are still open (N141 and N142 are partial). The new positive cases of the second pass could be mentioned.
 - The lines "Literature status: STILL OPEN" on sheets that this project solved describe the literature.
 
-*Drafts, not touched:* `barker-larman-counterexample` (final since 01:42 PT), `bm-energy-real-variable`, `boundary-doubling-c1-domains`, `bounded-onb-all-frequencies`, `factory-moments` (final since 01:25 PT), `fiid-perfect-matchings`, `flat-reflectionless-measures`, `gradient-curve-tail` (version 3), `p-harmonic-relaxation-times`, `riesz-square-function`, `separated-bumps`, `skeleton-topology`, `smooth-backward-nonuniqueness` (final since 01:22 PT).
+*Drafts at the time of the search, not touched:* `barker-larman-counterexample`, `bm-energy-real-variable`, `boundary-doubling-c1-domains`, `bounded-onb-all-frequencies`, `factory-moments`, `fiid-perfect-matchings`, `flat-reflectionless-measures`, `gradient-curve-tail` (version 3), `p-harmonic-relaxation-times`, `riesz-square-function`, `separated-bumps`, `skeleton-topology`, `smooth-backward-nonuniqueness`. The first, the fifth and the last of them have become final since.
 
 ## 4. Outdated sentences about problems outside the list (not changed)
 
@@ -65,7 +65,7 @@ These papers are final. The line numbers are those of the target records; I did 
 | Paper | Problem | Lines of `main.tex` | Record |
 |---|---|---|---|
 | `dilation-transport` (version 2) | N105 | 93, 128, 156, 547, 799, 879–889 | `targets/dilation-transport-2/AUDIT.md` |
-| `sqg-gradient-growth` (version 1.1) | N165 | 46, 153, 180, 185, 606, 612, 621; line 180 makes an incorrect statement about a theorem of Guo and Luo | `targets/sqg-gradient-growth-2/AUDIT.md` |
+| `sqg-gradient-growth` (version 1.1) | N165 | 46, 153, 180, 185, 606, 612, 621; according to the record, line 180 makes an incorrect statement about a theorem of Guo and Luo (F1) | `targets/sqg-gradient-growth-2/AUDIT.md` |
 | `sphere-skeletons` (version 2.1) | N069 | 118–127, 213–252, 493, 1013–1030, 1072, 1101–1121, 1165 | `targets/skeleton-sphere-pendant/AUDIT.md` |
 | `busemann-petty-5` (version 5) | N112 | 594, 1339, 1343, 1349 | `targets/busemann-petty-5-reductions/AUDIT.md` |
 | `gef-basins` (version 1.1) | N066, N067 | 907 | `targets/basin-counts-chains/AUDIT.md` |
