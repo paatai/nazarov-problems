@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# Programs of hostile audit A (N110; `../audit_hostile_A.md`, `../audit_hostile_A2.md`)
+# Programs of hostile audit A (N110; `../audit_hostile_A.md`, `../audit_hostile_A2.md`, `../audit_hostile_A3.md`)
 
 Python 3 with numpy, scipy, sympy, mpmath; one core. Evidence only; the one exception is the exact rational arithmetic in `lemma6.py`, which recomputes the numbers of Lemma 6. Notation of `constructor_A.md`; m = 1, 2, 4, 8, d = 3m+2, n = 3m+1.
 
@@ -15,6 +15,8 @@ Python 3 with numpy, scipy, sympy, mpmath; one core. Evidence only; the one exce
 | `ratio_far.py m seconds` | exact bodies: U/E with E = ∫(P_K−M_K)dσ, U = −ℓ_m(M_K−A_K); a counterexample in the class needs U/E = 1. Fixed bodies, then a random search for the maximum | `ratio_far.out` |
 | `rough_m1.py` | Lemma 9 of `constructor_A2.md` for m = 1 and radii of curvature between 0.05 and 1.95 | `rough_m1.out` |
 | `groups.py` | Corollary 4: orbits are symmetric under x → −x for even g | `groups.out` |
+| `r8_check.py` | `constructor_A3.md`: (3.1), (4.1), Theorem 12 and the stronger statement of `../audit_hostile_A3.md`, Section 5, against direct geometry in ℝ⁸ | `r8_check.out` |
+| `r8_hull.py` | `constructor_A3.md`: exact check in ℚ(√3) for hulls of one orbit | `r8_hull.out` |
 | `lemma6_f.py` | auxiliary: P_k′(0) in floating point | |
 
 `bodies.out` was put together from several runs (different grids; the grid of the current program is the coarse one). The searches in `ratio_far.out` give lower bounds for the supremum of U/E, not upper bounds.

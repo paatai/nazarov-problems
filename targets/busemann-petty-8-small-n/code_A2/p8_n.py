@@ -92,7 +92,7 @@ class Trap:
         for i in range(K + 1):
             t = arb(i) / K; a, b = s.I(0, t), s.I(2, t); s.phi.append(up((b / a).sqrt() / (2 * a) / PHB)); s.chi.append(lo((a / b).sqrt()))
         s.pf = np.array([float(x) for x in s.phi]) * (1 + 1e-13)
-        s.cf = np.array([float(x) for x in s.chi]) * (1 - 1e-13)
+        s.cf = np.array([float(x) for x in s.chi]) * (1 - 1e-13); assert (np.diff(s.pf) > 0).all()
     def low(s, y):
         """lower bound of h/q if a s >= y (y float); y in units of phi_B"""
         i = np.searchsorted(s.pf, y, side="right") - 1
@@ -242,7 +242,8 @@ class Cell:
             u = q.r
             for j in range(1, 62):
                 v = q.c0 * (1 + arb(j) / 50) if j < 61 else q.R
-                if not v > u: continue
+                if v < u: continue
+                if not v > u: return False
                 if v > q.R or j == 61: v = q.R
                 if not positive(lambda x: g(x) + arb(q.st[j - 1]) * q.sc, u, v): return False
                 if v is q.R: return True
@@ -319,10 +320,10 @@ class Cell:
         D1 = q.sup(poly=e, lin=l, f=e.f(q.x) + l.f(q.x) * w - L2 * w ** 2, sq=arb(L2)); D1 = lo(-D1) if D1 is not None and -D1 > 0 else arb(0)                          # D >= D1
         T0 = 0.0
         for i, fr in enumerate(Tsplit):
-            Tb = top * fr; H = q.H + [U + one * -Tb] + ([one * T0 + U * -1] if i else []); ex = np.array([h.f(q.x) for h in H[len(q.H):]]); t = lv(Tb); Dt = t.exp() - 1; q.tangents((float(T0) + float(Tb)) / 2 if i else .85 * float(Tb)); T0 = Tb
+            Tb = top * fr; H = q.H + [U + one * -Tb] + ([one * T0 + U * -1] if i else []); ex = np.array([h.f(q.x) for h in H[len(q.H):]]); t = lv(Tb); Dt = up(t.exp() - 1); q.tangents((float(T0) + float(Tb)) / 2 if i else .85 * float(Tb)); T0 = Tb
             if Dt < D1:
                 small = 1.0 if small is None else small; continue
-            clog = arb(float((t - (1 + D1).log()) / (Dt - D1))) if Dt > D1 * arb("1.001") else 1 / (1 + Dt); al = min(lo((1 + D1).log() - clog * D1), lo(t - clog * Dt), key=float)     # log(1+D) >= al + clog D on [D1, Dt]
+            clog = arb(float((t - (1 + D1).log()) / (Dt - D1))) if Dt > D1 * arb("1.001") else 1 / (1 + Dt); al = min(lo((1 + D1).log() - clog * D1), lo((1 + Dt).log() - clog * Dt), key=float)     # log(1+D) >= al + clog D on [D1, Dt]
             b = q.choose(p, float(clog), ex, const=float(al))
             if b is None:
                 if q.nolaw(ex, H): continue
@@ -359,7 +360,7 @@ def region_one(l1, x0, s, sj, c, cq, kappa):
     W1 = SI(n - 2, PI); cn = W1 / SI(n - 3, PI); Ym = Y(q.R) - Y0; kF = None
     for i in range(4, 78):
         b0 = arb(i) / 50; t = cn * (BY / b0.sin() + Ym * 2 / W1 * (SI(n - 3, b0) - SI(n - 2, b0) / b0.sin())); kF = t if kF is None or float(up(t)) < float(up(kF)) else kF
-    d1 = (q.r / (q.r + 1)).sqrt(); Bw = q.Bw; k1 = (1 + 1 / s) * D2 * BQ; C = arb(q.C); g1, g2 = arb(q.g1), arb(q.g2)
+    d1 = (q.r / (q.r + 1)).sqrt(); Bw = q.Bw + d1 / m * BY; k1 = (1 + 1 / s) * D2 * BQ; C = arb(q.C); g1, g2 = arb(q.g1), arb(q.g2)
 
     def near(x):
         w = q.om(x); W = Y(x) * (d1 / m) - w
@@ -396,7 +397,7 @@ Cell.farsup = farsup
 
 def main():
     t0 = time.time(); print("n = %d, M_n = %s, Y_min = %s" % (n, MN.str(7), YMIN.str(7)), flush=True)
-    l1 = 1.01; region_one(l1, 1.50, 0.20, 0.17, 0.026, 0.26, 0.25)
+    l1, par = {5: (1.01, (1.50, 0.20, 0.17, 0.026, 0.26, 0.25)), 6: (1.003, (1.30, 0.34, 0.29, 0.033, 0.374, 0.25))}[n]; region_one(l1, *par)
     lam, wd, p, tot, small, lmax = l1, 0.0006, [.028, -.001, .24, -.002], 0, 9.0, (n + 2) / 3
     while lam < lmax - 1e-12:
         lb = min(lam + wd, lmax); base = Cell(lam, lb, 1.0)

@@ -2,6 +2,79 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `volume-product-global` (the fifth and the eighth Busemann–Petty problem in high dimensions, N112 and N113; 22 December 2026, PT)
 
+# Part A3: one inequality that contains both problems (N112, N113; recorded 22 December 2026, 12:41 PT)
+
+For origin-symmetric convex bodies let D(L) = −log(|L||L°|/κ_n²) ≥ 0 be the deficit in the Blaschke–Santaló inequality and δ(K,L) = log(V₁(K,L)ⁿ/(|K|^(n−1)|L|)) ≥ 0 the deficit in Minkowski's inequality for mixed volumes. **Results on record**, for n ≥ n₀, n₀ an absolute constant that is not computed:
+- **Theorem 4.** For every origin-symmetric convex body K ⊂ ℝⁿ: D((IK)°) ≤ (C(log n)⁵/n)·δ(K,(IK)°), with equality only for ellipsoids.
+- **Corollary 5.** Hence a second proof of Theorem 1 (fifth problem) and of Theorem 3 (eighth problem) below, and stability for the fifth problem: if C₁ ≤ h_K(u)|K∩u^⊥| ≤ C₂ for all u, then D((IK)°) ≤ C(log n)⁵·log(C₂/C₁).
+
+**The status of both problems does not change:** N112 is open for 3 ≤ n < n₀, N113 for 5 ≤ n < n₀. For n = 3 an inequality of this kind with a factor < 1 is false.
+
+## A3.1. Evidence
+
+| statement | proofs | checks |
+|---|---|---|
+| Theorem 4, Corollary 5 | two independent ones: `constructor_A3.md`; `blind_reconstruction_A3.md` (level 1) | hostile audit of the first proof, line by line; the second proof read line by line by the recorder |
+| **stronger form:** D((IK)°) ≤ n^(−1−1/40)·δ(K,(IK)°) for n ≥ n₀ | one: `blind_reconstruction_A3.md`, Sections 1–7 | read line by line by the recorder, who is also the hostile auditor. **There is no second independent proof** |
+| **small δ:** D((IK)°) ≤ (log n)^C·(δ/n²+δ²/n) if δ = δ(K,(IK)°) ≤ 1 | one: the same report, Section 9 | the same |
+
+The sheet N112 states Theorem 4 with the factor C(log n)⁵/n, mentions the two stronger forms after it, and says that only the second proof contains them.
+
+## A3.2. Files
+
+| file | md5 |
+|---|---|
+| `constructor_A3.md` | audited c8d513d7bf719ca0458b77bfa40eb6f7; with errata d43bed5c9c4e654998c568fd11716596 |
+| `audit_hostile_A3.md` | 0257050975bae24693dad5873fbf3123 (final, 12:33 PT); first version, 12:31 PT: e8354c3d3991bedfdedab6040b5484a4 |
+| `blind_statements_A3.md` | ffa4e49b02fb9f2c2a24da9a8ef7933e |
+| `blind_hints_A3.md` (not opened by the blind reconstruction) | 4e983c4d1bc63ac43a40c03b8ebe95f5 |
+| `blind_reconstruction_A3.md` | state read by the recorder, 12:33 PT: 70294bd52bac42b31dac21f50aa24ca5; state of 12:39 PT: 6d2f3775723f603ddedcfeca90a476be (only the section on tests was changed; its author may still complete this section) |
+
+`code_audit_A3/`, `code_blind_A3/`: numerical tests, evidence only.
+
+## A3.3. Verdicts
+
+- **Hostile audit A3** (12:14–12:33 PT): Theorem 4 and Corollary 5 VALID; Lemma 9 and Propositions 10, 11 VALID. One formal gap: in Lemma 9(c) one sentence is missing (erratum 1). The verdicts were fixed before the blind report was opened.
+- **Blind reconstruction A3** (level 1, from the statements alone; proofs on file at 12:30 PT): Theorem 4 and Corollary 5 VALID, in a stronger form. No correction of the statements.
+- **Third reading** (recorder, 12:33–12:38 PT): every step of Sections 1–9 of the blind report was checked: the truncated second moment of the displacement (Lemma A), the induction for the moments of trace-free tensors and the three events in Lemma B, the boundary terms in Lemma C, the powers of n in Sections 5, 6 and 9. No error. (Facts (F1)–(F4) there are quoted from `blind_reconstruction_B.md`; I checked them against the corresponding statements in `constructor_A.md`, not in that report.)
+
+## A3.4. The two proofs
+
+| | constructor | blind reconstruction |
+|---|---|---|
+| common | the position of part A; the Brenier map T from K to M = const·(IK)°, \|M\| = \|K\|; E Σ(μ_i−1−log μ_i) ≤ 2δ for the eigenvalues of DT; T odd; Klartag's isoperimetric inequality; nb and S of part A | the same |
+| comparison of means of g over K and M | Taylor's formula; the first order term by a Neumann problem on K, with a gradient bound from the heat equation | truncation: E min(\|T(X)−X\|,s)² ≤ C((log n)(δ+δ²)+(log n)^(1/2)sδ) |
+| derivatives of harmonic polynomials on K | carried over from M to K by induction (needs δ ≤ c/log n) | Poincaré inequality and induction on K alone (works for δ ≤ n^(1/30)) |
+| very small δ | the same comparison for all degrees up to max(n⁴, S^(−4/n)) | a second estimate from the boundary terms, linear in δ in all degrees |
+| large δ | δ ≥ c/log n by Theorem 2 | δ ≥ n^(1/30) by Theorem 2 |
+| result | C(log n)⁵/n | n^(−1−1/40) |
+
+## A3.5. Known and new
+
+- *Known:* the transport proof of Minkowski's inequality (Gromov, McCann) and its use for stability (Figalli–Maggi–Pratelli 2010; without loss in the dimension Eldan–Klartag 2014); stability of Minkowski's first inequality: Liu–Xiong–Yang, Adv. Math. 492 (2026), 110886 (seen only in abstracts). The inequality δ(K,(IK)°) ≤ D((IK)°)−D(K) for solutions of Problem 8 is in substance item (ii) of the sheet N113 (Lutwak 1986, Ivaki 2020).
+- *New as far as we can tell:* Theorem 4, its stronger forms, Corollary 5 (c). Searches: `audit_hostile_A3.md`, Section 5; `blind_reconstruction_A3.md`, Section 11.
+- *Order of magnitude.* For perturbations of the ball by harmonics of degree 4 the quotient D/δ tends to 6/((n+3)(n+4)) (both readers and the constructor, by hand; confirmed numerically). Numerical tests by two readers with different programs, bodies of revolution and O(p)×O(q)-invariant bodies, 4 ≤ n ≤ 200: n²D/δ ≤ 17. For n = 3 the quotient tends to 5/2 in degree 6.
+- *False alarms.* Both readers met values of n²D/δ that grew with n (thin slab, up to 93; double cone, 3·10⁴). Both were quadrature errors for very flat bodies or at a kink of the radial function, and disappeared with a better quadrature.
+
+## A3.6. The logarithms
+
+Every power of log n in this folder comes from Klartag's bound C log n for the Poincaré constant of isotropic log-concave measures (2023). Three preprints of October 2026 state that this constant is bounded: Z. Song, X. Zhang, arXiv:2610.01447v3; P. Bizeul, B. Klartag, J. Lehec, arXiv:2610.05474v2; K. Balasubramanian, S. Kasiviswanathan, arXiv:2610.07728v3 (unrefereed; automated assistance disclosed by the authors; not checked by us). If this is correct, |IK||(IK)°| ≥ (1−C/n)κ_n² in Theorem 2, and the logarithm in the estimate for small δ disappears. No result on record depends on these preprints.
+
+## A3.7. What stays open
+
+1. Both problems in the remaining dimensions; no value of n₀ is known.
+2. Whether D((IK)°) ≤ (C/n²)·δ(K,(IK)°) for all K and n ≥ n₀.
+3. A second, independent proof of the two stronger forms.
+4. *Leads, not proved and not on the sheets* (`audit_hostile_A2.md`, Section 5, no. 7): the equations h_K^(1−p)f_K = c|K∩u^⊥|^(n+p), p ≥ 1, are linearly invariant and connect the eighth problem (p = 1) with the fifth (p → ∞).
+
+## A3.8. Recorded
+
+22 December 2026, 12:41 PT. Sheet N112: new subsection "One inequality that contains Problems 5 and 8" (theorem, proofs of the consequences, stronger forms, outline of the second proof, checks, credits), one sentence in the head, one clause in "Still open", eight new references; 14 pages, `problem.tex` md5 d090f600a8ba05db6e08bb03082939de. Sheet N113: one paragraph at the end of "All sufficiently high dimensions"; 12 pages, md5 a0b3a47db48bf858327b3ad400bb03e4. `constructor_A3.md`: errata appended. `catalog/openness/D_convex.md` (two lines), `/tmp/coord/log/N112.md`, `/tmp/coord/progress/N112.md`, `/tmp/coord/yaml/N112.yaml`, `/tmp/coord/yaml/N113.yaml`. The recorder is the hostile auditor of parts A2 and A3. No statement in the papers `busemann-petty-5` and `busemann-petty-revolution` becomes outdated by part A3 beyond the lines named in Section 8.
+
+---
+
+# Parts A and A2 (recorded earlier on the same day)
+
 **Results on record.** Part A (Sections 1–8, N112): there are absolute constants n₀ and C₀ such that for every n ≥ n₀:
 - **Theorem 1.** Every origin-symmetric convex body K ⊂ ℝⁿ for which h_K(u)·|K∩u^⊥| does not depend on u is an ellipsoid. No smoothness and no closeness to an ellipsoid is assumed.
 - **Theorem 2.** |IK||(IK)°| ≥ (1−C₀(log n)²/n)·κ_n² for every origin-symmetric convex body K ⊂ ℝⁿ.
@@ -13,7 +86,7 @@ Part A2 (Section 9, N113): there is an absolute constant n₀ such that for ever
 
 **N113 stays partial:** open for 5 ≤ n < n₀ (n = 3 and n = 4: `../volume-product-intersection-body/AUDIT.md`, `../busemann-petty-8-small-n/AUDIT.md`).
 
-*Not recorded here:* `constructor_A3.md` with its statements, hints and checks (a stronger inequality). It is in checks.
+*Part A3* (`constructor_A3.md`, one inequality that contains Theorems 1 and 3) was recorded later: see the section on top.
 
 ## 1. Files
 

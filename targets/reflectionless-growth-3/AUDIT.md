@@ -19,16 +19,16 @@ Curated by Paata Ivanisvili
 | `audit_hostile_A2.md` | 02af293882df1cdb48772f6181b3cf41 | hostile audit of A2, fixes G1, G2, accepted wording |
 | `audit_hostile_A3.md` | ec9eb34c2e528c951ca2b90429d9adbb | hostile audit of A3, fixes H1–H3, accepted wording |
 | `blind_statements_A.md`, `_A2.md`, `_A3.md` | 771ed7856f2b994140d0403f9009df96, 78df3cf2151a930a4344f395cd4ded2e, 3fea3d49681bc2e55d0a2a3ffc222679 | statements given to the blind reader |
-| `blind_reconstruction_A.md` | 87bb9743a0d345c35111a44da613a024 | blind reconstruction of A (12:05 PT) |
-| `blind_reconstruction_A2.md` | cc8f3955bc37d15353e72c6d2cc9daa9 | blind reconstruction of A2 (12:14 PT) |
-| `blind_reconstruction_A3.md` | 8fb141e20b8fb0288ef5e6d23c9e8727 | blind reconstruction of A3 (12:32 PT) |
+| `blind_reconstruction_A.md` | f51c1615f720debea4461f9e05821bd8 | blind reconstruction of A (proofs 11:44, final version 12:37 PT) |
+| `blind_reconstruction_A2.md` | 4b5d203d4f08b6341e5a2824eb48ad08 | blind reconstruction of A2 (proofs 12:14, final version 12:37 PT) |
+| `blind_reconstruction_A3.md` | 0805b540f19a16e9ae39eaf03e7a2712 | blind reconstruction of A3 (proofs 12:31, revised 12:34, final version 12:37 PT) |
 
-The md5 values of the blind reconstructions are those of 12:33 PT; their sections on numerics and literature were still to be filled in then. Since the audits only the section "Errata after the audit" was added at the end of the three constructor files. `code_A/`, `code_audit_A/`, `code_blind_A/`: numerical checks; no proof depends on them.
+Since the audits only the section "Errata after the audit" was added at the end of the three constructor files. `code_A/`, `code_audit_A/`, `code_blind_A/`: numerical checks; no proof depends on them.
 
 ## Checks
 - **Hostile audits A, A2, A3** (11:30–12:13 PT): all theorems, corollaries, propositions and lemmas VALID. One sentence is needed in a proof (H1); the other fixes concern the wording. Own code: equilibria for several confinements, 298 random blocks with random exteriors for the squeezing inequality, 600 comparisons for the dilation response, 200 random configurations for the derivative formula; no violation.
-- **Blind reconstructions A, A2, A3** (level 1, from the statements only; hints not opened; 11:36–12:32 PT): all claims VALID, complete own proofs, no correction of a statement.
-- **Third reading** (recorder, who is the author of the audits, after his verdicts were on file): the three blind reconstructions read line by line, no error found.
+- **Blind reconstructions A, A2, A3** (level 1, from the statements only; hints not opened; 11:36–12:37 PT): all claims VALID, complete own proofs, no correction of a statement.
+- **Third reading** (recorder, who is the author of the audits, after his verdicts were on file): the three blind reconstructions read line by line, the passages of A3 that were revised at 12:34 PT in the final version; no error found.
 
 **The two proofs differ at the main points.**
 | Step | constructor | blind reader |
@@ -51,7 +51,7 @@ All are listed in the constructor files, "Errata after the audit", and applied o
 
 ## Known and new
 - *Known.* Convexity of the finite problems and of one-dimensional energies along monotone maps; uniqueness among periodic families with given weights (paper `reflectionless-products`, Theorem thm:discreteunique); comparison of forces at an extremal gap for equal particles: Georgakopoulos and Kolountzakis, Proc. Amer. Math. Soc. 145 (2017), who also recall Ulam's remark that unequal masses allow equilibria that are not equally spaced. For equal particles on the whole line and summable forces two unrefereed texts of 2026 prove equal spacing: arXiv:2610.06944 (d^{−s}, 1 < s ≤ 2) and Zenodo 24794508 (all strictly decreasing summable forces; only its abstract and introduction could be read). The force d^{−β}, 0 < β < 1, is not summable and not covered.
-- *New as far as we can tell*: items (30)–(32). Searches on 22 December: constructor (about 11:30 PT), auditor (11:46–12:11 PT; arXiv, full texts of the closest papers, web). The blind reader had not searched when this record was written.
+- *New as far as we can tell*: items (30)–(32). Searches on 22 December: constructor (about 11:30 PT), auditor (11:46–12:11 PT; arXiv, full texts of the closest papers, web), blind reader (12:35–12:36 PT, after his proofs; the same closest papers).
 
 ## What stays open
 Uniqueness for two-sided sequences that are not light; uniqueness up to affine maps for general mass structures on a half-line; non-periodic measures on the whole line with given ordered masses when atoms accumulate or a non-atomic part is present; measures that are not product measures.
@@ -63,7 +63,7 @@ Uniqueness for two-sided sequences that are not light; uniqueness up to affine m
 - **Monotonicity in n** (`blind_reconstruction_A.md`, remark after 7(d)): the normalized gaps of the confined equilibria of the first n particles decrease in n.
 
 ## Disclosures
-The auditor opened only the statements file named in his task and no hints; no search result came from a copy of this repository. The blind reader reports that he opened only the statements files and the rules.
+The auditor opened only the statements file named in his task and no hints; no search result came from a copy of this repository. The blind reader reports that he opened only the statements files and the rules, and that no search result came from a copy of this repository.
 
 ## Record
 12:39 PT. Sheet N060 (`problem.tex` md5 64511f637a873f71ee81b73c4ee9bcaa, 11 pages): progress partial (before and after), literature status STILL OPEN (unchanged). New: the summary at the head, items (30)–(32), a paragraph on equilibria of particles in "Previous results", "Still open", the line on the records, three references. Changed in older items: (5) (wording), (28) (irregular growth is settled by (29)), one remark on numerical evidence deleted (settled by (20)), and the labels of the passes removed.

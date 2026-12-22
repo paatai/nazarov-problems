@@ -163,3 +163,16 @@ for $n\ge n_0$ and every origin-symmetric convex body $K\subset\R^n$, with $M=(I
 $M$, so $\delta(K,M)=0$; for a solution of Problem~8 one has $\delta(K,M)\le D(M)$. It also gives stability for Problem~5: if $C_1\le h_K(u)|K\cap u^\perp|\le C_2$ for all $u$,
 then $D(M)\le C(\log n)^5\log(C_2/C_1)$. The proof combines the argument of item (xii) with a quantitative form of the transport proof of Minkowski's inequality.
 ```
+
+---
+
+# Errata after the audit (22 December 2026, 12:40 PT; appended by the recorder)
+
+The text above is the audited version (md5 c8d513d7bf719ca0458b77bfa40eb6f7); it was not changed. The hostile audit (`audit_hostile_A3.md`) and the blind reconstruction (`blind_reconstruction_A3.md`, level 1) confirm Theorem 4 and Corollary 5.
+
+1. *Lemma 9(c), one sentence is missing.* The functions v_i = ∂_ig do not satisfy the Neumann condition, so the theorem of Andrews and Clutterbuck, which is for smooth solutions with this condition, cannot be started at t = 0. Add: "On a convex domain the Neumann heat semigroup satisfies |∇P_tv| ≤ P_t|∇v|; so P_εv_i has a Lipschitz constant ≤ ℓ, and the theorem is applied from the time ε on. Then let ε → 0." The bound for ∇F_i is unchanged.
+2. *Stronger form.* The blind reconstruction proves D(M) ≤ n^(−1−1/40)·δ(K,M) for n ≥ n₀, and D(M) ≤ (log n)^C(δ/n²+δ²/n) for δ ≤ 1. Its proof does not need Lemma 9(c): the second moment of the displacement is truncated.
+3. *Section 7, item 3.* Correct: with erratum E1 of `constructor_A.md` the exponent 5 becomes 3. By item 2 this is no longer of interest.
+4. *Section 7, item 5* is a heuristic remark, not a result.
+5. *Section 8, literature.* Add: Y.-D. Liu, G. Xiong, K.-W. Yang, Adv. Math. 492 (2026), 110886 (stability of Minkowski's first inequality); R. Eldan, B. Klartag, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 13 (2014), 975–1007. Three preprints of October 2026 state that the Poincaré constants of isotropic log-concave measures are bounded by an absolute constant: arXiv:2610.01447, 2610.05474, 2610.07728 (unrefereed; automated assistance disclosed by the authors; not checked here). If this is correct, every power of log n in [A], [A2] and here can be replaced by a constant.
+6. *Section 10.* The sheet N112 has another text: the theorem with the consequences and their proofs, and an outline of the proof of the blind reconstruction. It is a subsection of its own, not an item (xiii).

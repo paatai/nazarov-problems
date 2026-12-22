@@ -80,3 +80,6 @@ mode abs d=4 M=42 N=2 parameter 0.020, |L_M|=197792
   seed 3 (partners on staircases): n_live 3955 1541 517 173 59 27 9 3 1  case I  levels 16  |A| 321093
   seed 4 (partners on staircases): n_live 3955 1331 507 171 57 23 9 3 1  case I  levels 16  |A| 319973
 verified: 2 paths in Case E, 4 in Case I, 0 without relevant strand; no failure
+
+## the same runs with statistics of the strands (counted for every path that was re-linked)
+## relink_audit saw 2 40 2 60 1
