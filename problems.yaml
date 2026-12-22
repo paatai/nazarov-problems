@@ -7900,7 +7900,7 @@ problems:
   year: ''
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Q2). (A) Random plane wave F (covariance J₀(|x−y|)); ν(ℓ) is the mean number of components of {F = ℓ} (or of {F ≥ ℓ}) per unit area. At every level ℓ ≠ 0 with ν′(ℓ) ≠ 0 their number in the disc of radius R has variance ~ (8/3)ℓ²ν′(ℓ)²R³ and is asymptotically normal; at all other levels the variance is o(R³). (Conjecture 2.22 of Beliaev–McAuley–Muirhead 2022, up to the finiteness of the exceptional set.) At the nodal level ℓ = 0 of the question, cR ≤ Var ≤ CR^{5/2} for large R (before: R^η with an unquantified η > 0, and R^{7/2}). (B) Every stationary Gaussian field on ℝ^d, d ≥ 2, with C³ paths whose spectral measure has an absolutely continuous part: at every level the number of components of {F = ℓ}, and of {F ≥ ℓ}, in a cube or ball of size R has variance at least cR^d. So for integrable covariance the constant σ² in Var = σ²R^d + o(R^d) (cubes; Beliaev–McAuley–Muirhead 2025) is always positive; this answers their Question 1 completely. (B′) If the spectral measure has a density ρ with Σ_{z∈ℤ^d} sup_{z+[0,1]^d} ρ < ∞, for instance bounded with compact support, then at every level the number of components in a cube or ball of size R has a variance of exact order R^d, equal to c²·Var∫F + σ_o²·volume + o(R^d), and satisfies a central limit theorem; for the nodal set, and at every level if ρ is continuous at 0, the variance is ~ σ²·volume with σ² > 0, as Question 2 expects; so Question 1 of Beliaev–McAuley–Muirhead 2025 has the answer yes for these fields too. The covariance need not be integrable. (C) For some plane waves with a smooth positive non-constant spectral density on the circle the nodal variance is at least cR³, and in squares it has exactly this order; so the assumptions of Theorem 1 of Sodin''s notes do not imply the volume order expected in Question 2. For every wave in ℝ^d whose spectral measure has a bounded density on the unit sphere (with full support) the variance in cubes is at most CR^{d+1} at every level (before, for the isotropic wave: R^{(3d+1)/2}). (D) White-noise fields with regularly varying covariance of index α ∈ (0,d): variance at least cR^{2d−α}L(R) at all sufficiently high levels, the exact order under mild extra conditions. (E) Random plane wave, nodal level: let N(R) be the number of components in the disc of radius R and κ = lim 𝔼N(R)/(πR²). For small ε and R ≥ R₀(ε), ℙ{|N(R)/(πR²) − κ| > ε} ≤ 2 exp(−cεR/log(1/ε)) and ℙ{N(R)/(πR²) < κ − ε} ≥ exp(−CεR); so the best power of ε is 1, up to the logarithm (before: 16, Priya 2026; the older bound with ε^{3+γ} holds for all R ≥ 1). For fixed ρ > 2j, j the first zero of J₀, the number of components of diameter at most ρ has variance at least c_ρR². New as far as we can tell; (D) was expected, and is essentially known in the plane (Beliaev–McAuley–Muirhead) and for the lattice Gaussian free field (McAuley–Muirhead). Open: the order of the variance for the random plane wave at the nodal level and at the other exceptional levels; the order for unbounded spectral densities in general; in (E) the logarithm and a lower bound for the upper tail; Question 5'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial. By the questions of the source: Question 2 (variance of the number of nodal components) is answered in part: the volume order that it expects is proved, with an asymptotic formula and a central limit theorem, for all fields with a bounded spectral density, see (C), and it is false under the assumptions of Theorem 1 of Sodin''s notes alone, even for isotropic fields, see (D), (E); the asymptotics are open where the leading terms vanish, above all for the random plane wave. Question 5 (no infinite nodal line of the random plane wave) is open. Question 6 is solved in the literature; Question 4 is not a precise question. In detail: F is a stationary Gaussian field on ℝ^d, d ≥ 2, with C³ paths; counted are the components of {F = ℓ}, or of {F ≥ ℓ}, in a cube or ball of size R; ν(ℓ) is their mean number per unit volume. (A) Random plane wave: at every level ℓ ≠ 0 with ν′(ℓ) ≠ 0 the variance in discs is ~ (8/3)ℓ²ν′(ℓ)²R³, with a central limit theorem; at all other levels it is o(R³) (Conjecture 2.22 of Beliaev–McAuley–Muirhead 2022, up to the finiteness of the exceptional set). At the nodal level cR ≤ Var ≤ CR^{5/2} for large R (before: R^η with an unquantified η > 0, and R^{7/2}). (B) If the spectral measure has an absolutely continuous part, the variance is at least cR^d at every level; so for integrable covariance the constant σ² of Beliaev–McAuley–Muirhead 2025 is always positive (their Question 1). (C) If the spectral density ρ satisfies Σ_{z∈ℤ^d} sup_{z+[0,1]^d} ρ < ∞, for instance bounded with compact support, the variance has the exact order R^d at every level, with a central limit theorem; for the nodal set it is ~ σ²·volume, σ² > 0. (D) If the covariance and its derivatives of order ≤ 2 tend to 0, the first two Wiener chaoses give the variance at every level up to o(B(R)R^d), where B(R)R^d is a general upper bound for its order: the first one is c²·Var∫F, c = −ν′(ℓ) for almost every ℓ, the second one is given by the derivative of the mean density with respect to the spectral measure. So for regularly varying covariances the variance is ~ c²·Var∫F, with a central limit theorem, wherever c ≠ 0, and for isotropic monochromatic waves in every dimension it is of exact order R^{d+1}, with a formula, at levels with ℓc ≠ 0. For the nodal components of the sum of two independent isotropic monochromatic waves with different wave numbers the variance has the exact order R^{d+1}, with a formula and a central limit theorem, for a set of positive measure of the ratio of the intensities. (E) Strongly correlated fields, K(x) ~ C|x|^{−α} with a regular spectral density: for α < 1 a two-term expansion of the count at every level; where ν′(ℓ) = 0 ≠ ν″(ℓ), which occurs for nodal sets of suitable fields, also isotropic ones, the variance has the exact order R^{2d−2α} and the limit law is not Gaussian; for 1 ≤ α < 2 the variance at levels with ν′(ℓ) = 0 is O(R^{2d−2+ε}), which is sharp up to R^ε in the plane. (F) Random plane wave, nodal level: with N(R) the number of components in the disc of radius R and κ = lim 𝔼N(R)/(πR²), ℙ{|N(R)/(πR²) − κ| > ε} ≤ 2 exp(−cεR/log(1/ε)) for small ε and R ≥ R₀(ε), and the power 1 of ε is best possible up to the logarithm (before: 16, Priya 2026). New as far as we can tell; the dichotomy in (E) was known for the lattice Gaussian free field at non-critical levels (McAuley–Muirhead). Open in Question 2: the asymptotics where the leading terms in (D) vanish, above all for the random plane wave at the nodal level; levels with ν′(ℓ) = 0 for covariances with α ≥ 1 in dimension d ≥ 3; fields whose paths are only C² or whose covariance does not tend to 0'
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
   - label: S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6; bounded level lines at every level ℓ ≠ 0
@@ -7924,26 +7924,29 @@ problems:
   - label: M. McAuley, arXiv:2601.04002v2 (2026); central limit theorem for the number of components for integrable covariances
     url: https://arxiv.org/abs/2601.04002
     locator: Theorem 2.3
+  - label: 'M. McAuley, S. Muirhead, arXiv:2501.14707 (v2, 2026); number of clusters of the lattice Gaussian free field: chaos expansion, orders of the variance, Gaussian and non-Gaussian limits at non-critical levels'
+    url: https://arxiv.org/abs/2501.14707
+    locator: Theorems 1.1, 1.2, 1.4
   papers:
   - nodal-count-variance-lower
   - nodal-count-variance-upper
-  target: level-count-clt
+  target: nodal-variance-general
   progress: partial
   result: partial
-  short_title: 'Number of components of level sets of Gaussian fields: volume-order variance and central limit theorem for bounded spectral densities; exact variance for the random plane wave off the nodal level'
+  short_title: 'Variance of the number of components of level sets of Gaussian fields: volume order for bounded spectral densities, larger orders in general, also for nodal sets of isotropic fields'
   keywords:
   - random plane wave
   - number of components
+  - nodal components
   - level sets and excursion sets
   - variance asymptotics
   - central limit theorem
-  - positivity of the limiting variance
-  - lower bound for the variance
-  - absolutely continuous spectral measure
-  - nodal components
-  - concentration
+  - non-Gaussian limit
+  - Wiener chaos expansion
   - long-range dependence
   - bounded spectral density
+  - positivity of the limiting variance
+  - concentration
   recorded: '2026-12-22 03:06 PT'
   recorded_commit: '59f446f7'
 - id: N226

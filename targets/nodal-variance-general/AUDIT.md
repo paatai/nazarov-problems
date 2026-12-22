@@ -96,9 +96,10 @@ F is a centred stationary Gaussian field on ℝ^m, m ≥ 2, with C³ paths, K an
 | Lemma 8.1, Theorem 21 | VALID | VALID (Claim 7) |
 | Theorem 22(a)–(e) | VALID | VALID, own proof (Claim 8): shifts of the level near two distant points at the same time, no factor (1−t)^(−1); the first and second chaos separately; (d) by the heat equation |
 | Corollary 17 | VALID, given Section 4 of `constructor_A3.md` and Theorem B | VALID, own short proof (Claim 9) |
-| R1 (audit, Section 6) | proved there | not considered; proof read again by the recorder |
+| R1 (audit, Section 6; last sentence of D(a)) | proved there | not considered. Read by its author only; the complete two-line proof, from facts that both proofs contain (0 ≤ W_R ≤ C B(R), Plancherel), is on the sheet |
 
 - *Disclosure of the blind reader:* one command showed the names of the files of the folder; no file but the statements was opened.
+- *Two additions on the sheet that are not word for word in both reports:* R1, and the angular factor Θ in D(c), a direct case of the first statement of Corollary 18.
 - *Fixes.* None in a proof. F1–F4 of the audit concern the wording on the sheet; all are applied. Editorial points and the improvements taken from the reconstruction are in the errata of `constructor_A4.md`.
 - *From the reconstruction, after a check by the recorder:* the error term O(R^(2m−3α+ε) + R^(2m−2+ε)) in Theorem E(a), which is the bound of the constructor in a simpler form; the short proof of the existence of examples with ν″(0) ≠ 0 (Section 10.7); the meaning of B(R) for compactly supported μ, R^m sup_θ μ(B(θ, 1/R)) up to constants (upper bound (7.1), lower bound Section 11; also tested numerically for the circle, the disc and the density |ξ|^(−3/2)).
 - *Third reading* by the recorder, who is the hostile auditor and opened the reconstruction only after his report was final: read completely. Followed step by step: Lemmas 1, 2, Section 5, Lemma 6, Proposition 7, Sections 10.5, 10.7 and 11. No error found.

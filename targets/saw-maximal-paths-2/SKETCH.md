@@ -47,3 +47,13 @@ Scheme (0 = min, 1 = max, mu = lim E M_n / n):
    price). Reflection of the core gives another path of the same length and weight: flexible.
 5. Resampling of one box Q: linear number of boxes for which the highway forces a visit. So E X(s^h) >= c n0.
 Not covered: p >= p_c (saturated case, (Sat)); there the price per site is 1 and nothing can be forced.
+
+## 22 Dec, morning: comparison with the second reader (catalog/recheck/reverse_audit_3.md, N210)
+Same functional (X = number of boxes with a second filling, M_n^h, concentration, one resampled box). Two differences:
+- the average over n is replaced by the Lagrangian Lambda(k) = mu k + eps|k - n|, so every n is reached directly and the price per site is
+  strictly between 0 and 1 for every local change;
+- the missing statement (V) (empty blocks along the path) is not needed: a deterministic CLEARING LEMMA re-links the pieces of the path outside
+  a box Q inside a thin boundary layer of Q (cost O(K^{d-1}) sites), for an arbitrary path, dense or not.
+Clearing lemma in d = 2: ports on the boundary ring in cyclic order, neighbours linked along ring 1 (around the corners as well), components merged by
+2-opt moves along ring 2. In d >= 3 the edges of the cube need more care (inward neighbours of ports next to an edge collide).
+Decision: write d = 2 completely first (all finite laws with P(top value) < p_c^site(Z^2), e.g. the fair coin); then d >= 3.

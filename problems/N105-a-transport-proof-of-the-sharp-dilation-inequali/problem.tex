@@ -94,7 +94,7 @@ including functional versions, by triangular (Knothe) maps \cite{Kno57}, followi
 polynomials on convex bodies \cite{Bou91}. In \cite[Remark~2.3, p.~156]{Bob03} he states the same question: ``We do not know whether the argument based on the
 transference plans can appropriately be modified to reach the sharp forms''.
 \item \textbf{Needle decompositions.} Klartag's needle decomposition \cite{Kla17}, built from $L^1$ optimal transport,
-replaces only the localization step; the one-dimensional sharp inequality still has to be proved separately. Among the applications
+replaces only the localization step; the one-dimensional sharp inequality still has to be proved separately. As one of the applications
 Klartag states the sharp inequality on geodesically convex weighted Riemannian manifolds with $\mathrm{Ric}_N\ge0$, $N\in(-\infty,0)\cup[n,\infty]$, and total mass one
 \cite[\S5.3, (2)]{Kla17}; this contains (1.5) for $\kappa=1/N\le\frac1n$. He writes that Bobkov suggested to him to consider dilations on manifolds, and that ``[a] direct generalization to the
 Riemannian setting of the proofs in'' \cite{BN07} and \cite{Fra09} shows the inequality. (The passage is in the published memoir, not in the arXiv version.) Tsuji
@@ -115,7 +115,7 @@ rearrangement); transport arguments give only non-sharp forms.
 \section{Our progress}\label{sec:own}
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
-\subsection*{The question behind both theorems}
+\subsection*{The question behind the theorems}
 Let $\mu$ be a $\kappa$-concave probability measure with a density and with supporting convex set $K\subset\R^n$. Let $C\subset K$ be relatively closed in $K$ with
 $0<\mu(C)<1$, and put $\mu_C=\mu(\,\cdot\cap C)/\mu(C)$. The \emph{Knothe map} from $\mu_C$ to $\mu$ is the map
 $(T_1(x_1),T_2(x_1,x_2),\dots,T_n(x_1,\dots,x_n))$, with each $T_i$ nondecreasing in $x_i$, that pushes $\mu_C$ to $\mu$. The \emph{Brenier map} is the gradient of a convex
@@ -129,9 +129,36 @@ kind is the condition
 that is, $A$ has density at least $1-\delta$ on every initial piece of every transport segment. (On an unbounded interval, $n=1$, the point $T(x)$ can be infinite, and then $[x,T(x)]$ is
 a half-line.) If $C\subset A_\delta$, then \eqref{e:I} holds for every map $T$. Put $\varphi(u)=(\delta u^\kappa+1-\delta)^{1/\kappa}$, and $\varphi(u)=u^\delta$ for $\kappa=0$. If \eqref{e:I}
 implies $\mu(A)\ge\varphi(\mu(C))$ for the maps $T$ of some kind, then (1.5) follows from one map of this kind: take for $C$ compact subsets of $A_\delta$. The implication is true for
-$n=1$, and it is false for the Knothe map and for the Brenier map in every dimension $n\ge2$.
+the increasing map if $n=1$ (Theorem~\ref{t:one}) and for Monge's map in every dimension $n\ge2$ (Theorem~\ref{t:three}); it is false for the Knothe map and for the Brenier map in every
+dimension $n\ge2$ (Theorem~\ref{t:two}).
 
-\subsection*{Dimension at least two}
+\subsection*{Dimension at least two: Monge's map}
+\begin{theorem}\label{t:three}
+Let $n\ge2$, $-\infty<\kappa\le1$, let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, and let $C$ be a Borel set with $\mu(C)>0$. There are a map $T$ with $T_\#\mu_C=\mu$ and a
+$1$-Lipschitz function $u$ with $|x-T(x)|=u(x)-u(T(x))$ for almost every $x\in C$, such that for all $\delta\in(0,1)$ and all Borel sets $A\supset C$ condition \eqref{e:I} implies
+$\mu(A)\ge\varphi(\mu(C))$. If $\int|x|\,d\mu<\infty$, then $T$ is optimal for the cost $|x-y|$ (Monge's problem).
+\end{theorem}
+Here $\mu$ need not have a density; $K$ is the relative interior of the support of $\mu$. A smooth density or a finite first moment is not needed. So \eqref{e:I} is sufficient for Monge's map,
+and by Theorem~\ref{t:two} it is not sufficient for the Knothe map and the Brenier map. With $C\subset A_\delta$ this gives (1.5) in every dimension from the segments of one transference plan.
+
+\emph{The map is determined by $\mu$ and $C$.} A \emph{transport ray} of $u$ is a maximal set $J\subset K$ with $|u(x)-u(y)|=|x-y|$ for all $x,y\in J$; it is a segment, possibly unbounded, or a
+point. The map $T$ of the theorem is nondecreasing on almost every transport ray, in the order given by $u$. If $\mu$ has a density and $\mu(C)<1$, then $u$ is unique on $K$ up to an additive
+constant, and $T$ is unique up to null sets among the maps with this monotonicity, with $T_\#\mu_C=\mu$, and with $|x-T(x)|=u(x)-u(T(x))$ almost everywhere on $C$ for a $1$-Lipschitz function $u$.
+
+\emph{Idea of the proof.} $T$ moves the mass along the transport rays of $u$ and is monotone on each ray. By Klartag's theorem \cite[Theorem~1.4]{Kla17}, applied to the Lebesgue measure on $K$, and
+H\"older's inequality for the density of $\mu$, the conditional measures of $\mu$ on the rays are again $\kappa$-concave. Mass balance shows that $C$ has the same proportion $\mu(C)$ on almost every
+ray and, if $\mu(C)<1$, that the rays that are points carry no mass. Theorem~\ref{t:one} on each ray gives the result. Without a first moment, $u$ is a limit of potentials for the restrictions of $\mu$
+to large balls.
+
+\emph{Credit and novelty.} So this is at the same time a localization argument. The sharp inequality, also on manifolds, was stated with these needles by Klartag \cite[\S5.3, (2)]{Kla17}, following a
+suggestion of Bobkov, and it was derived by Tsuji \cite[Remark~4.2]{Tsu21}; the one-dimensional step there is the rearrangement argument of the earlier proofs. Transport rays, and optimal
+maps that are monotone on them, are classical tools for Monge's problem \cite{EG99,TW01,CFM02,FM02,Amb03}. For densities with compact support the uniqueness of $T$ is a theorem of Feldman and McCann
+\cite[Theorem~1.2]{FM02}, and with a finite first moment the uniqueness of $u$ is due to Klartag \cite[Corollary~4.7]{Kla17}. New as far as we can tell is the statement about one map, that is, that
+condition \eqref{e:I} for one transference plan is sufficient, for every $n$, every $\kappa\le1$ and every Borel set $C$. It comes from Theorem~\ref{t:one}; the step from dimension one to dimension $n$ is
+standard. The uniqueness without a moment condition is a small addition. Theorem~\ref{t:three} and the uniqueness were proved twice, independently; the second proof also contains a proof of the
+decomposition of the Lebesgue measure along the rays.
+
+\subsection*{Dimension at least two: the Knothe map and the Brenier map}
 \begin{theorem}\label{t:two}
 There is an absolute constant $c>0$ such that the following holds for every $n\ge2$ and every $\delta\in(0,1)$. Let $K=(0,1)^n$, let $\mu$ be the Lebesgue measure on $K$, and choose one
 of the two kinds of maps, Knothe or Brenier. For every $\eta>0$ there are a compact set $C\subset K$ with $1-\eta<\mu(C)<1$ and a Borel set $A$ with $C\subset A\subset K$ such that the map of
@@ -147,7 +174,8 @@ $1-\mu(A)\le\delta(1-\mu(C))+O_{\kappa,\delta}\bigl((1-\mu(C))^2\bigr)$. So for 
 Brenier map does not imply $\mu(A)\ge\varphi(\mu(C))$; even the term of first order is lost.
 
 \emph{What this does not say.} In these examples $C$ is not contained in $A_\delta$; by (1.5) this is impossible. So Theorem~\ref{t:two} does not exclude a proof through the Knothe or the
-Brenier map. It says that such a proof needs more information on $A$ than its density on the segments between $x$ and $T(x)$. It says nothing about other maps.
+Brenier map. It says that such a proof needs more information on $A$ than its density on the segments between $x$ and $T(x)$. It says nothing about other maps; for Monge's map this information is
+sufficient (Theorem~\ref{t:three}).
 
 \emph{Idea of the proof.} Let $B=K\setminus A$, and replace $B$ by a density $\beta$ on $K\setminus C$ with values in $[0,1]$. Condition \eqref{e:I} becomes
 $\int_0^t\beta(x+r(T(x)-x))\,dr\le\delta t$ for $x\in C$, $0\le t\le1$. The constant $\beta=\delta$ satisfies it, with equality on the segments that start on the boundary of $C$. Since only
@@ -189,24 +217,23 @@ segments do not suffice for the uniform measure on a cube either, for every $n\g
 \item[(c)] \emph{Knothe maps in the plane.} Let $n=2$, let $\mu$ have a continuous positive density on $K$, and let $C=\{x\in K:x_2\ge h(x_1)\}$, where $h$ is locally Lipschitz and every vertical
 section of $K$ meets $C$ and $K\setminus C$. Suppose that the segments from the boundary points $(x_1,h(x_1))$ to their images do not cross and fill $K\setminus C$ up to a null set, and that on every vertical line the time parameter of the segments decreases with the height $x_2$. If the density of $\mu$ in the coordinates $(x_1,\text{time})$ given by these
 segments is nondecreasing in time, then \eqref{e:I} for the boundary points alone gives $\mu(A)\ge\varphi(\mu(C))$. By Theorem~\ref{t:two} (first proof) the last hypothesis cannot be dropped, even if \eqref{e:I} is required for all points of $C$.
-\item[(d)] \emph{Needles.} Klartag's needle decomposition \cite{Kla17} gives, for smooth positive densities with finite first moment, a map from $\mu_C$ to $\mu$ that is optimal for the cost $|x-y|$ and increasing
-on each needle. By Theorem~\ref{t:one} on each needle, \eqref{e:I} for this map implies $\mu(A)\ge\varphi(\mu(C))$ in every dimension. This route is known in substance \cite{Kla17,Tsu21}. It is a localization
-argument, so we do not count it as an answer to the question.
-\item[(e)] \emph{Smaller results.} (1.5) for cylindrical sets in $\R^n$, from the first coordinate of a Knothe map and dimension one; the example with one gap in (b) for the Knothe and the
+\item[(d)] \emph{Smaller results.} (1.5) for cylindrical sets in $\R^n$, from the first coordinate of a Knothe map and dimension one; the example with one gap in (b) for the Knothe and the
 Brenier maps of product measures; and the fact that for every increasing $C^2$ map $T$ with $T''\not\equiv0$ and every $\delta\in(0,1)$ the inclusion $T^{-1}(A_\delta)\subset(T^{-1}A)_\delta$ fails for some $A$.
 \end{itemize}
 
 \subsection*{What remains open}
-For $n\ge2$ it is open whether (1.5) can be proved by transport. By Theorem~\ref{t:two} the density of $A$ on the transport segments of the Knothe map or of the Brenier map from $\mu_C$ to $\mu$ is not enough. We
-do not know whether these maps suffice if one also uses the density of $A$ on other segments through the points of $C$, and whether other maps work, for example maps that are adapted to $C$, or maps from a model measure to $\mu$ as in (a).
+A proof of (1.5) for $n\ge2$ by a transference plan that does not decompose the measure into needles, for example by a map from a model measure to $\mu$ as in (a). We do not know whether the Knothe map or the
+Brenier map suffices if one also uses the density of $A$ on other segments through the points of $C$.
 
 \medskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\medskip\noindent Audit records: \texttt{targets/dilation-transport-2/AUDIT.md} (Theorem~\ref{t:two}),\\
+\medskip\noindent Audit records: \texttt{targets/dilation-needle-plan/AUDIT.md} (Theorem~\ref{t:three} and the uniqueness; the complete proofs are in the same folder),\\
+\texttt{targets/dilation-transport-2/AUDIT.md} (Theorem~\ref{t:two}),\\
 \texttt{targets/dilation-transport/AUDIT.md} (Theorem~\ref{t:one} and the further results),\\
 \texttt{paper/dilation-transport/SECOND\_CHECK\_problem\_11\_3.md} (item (b)).\\
 Paper: Curated by Paata Ivanisvili, \emph{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for
-transference plans} (\texttt{paper/dilation-transport/main.pdf}, version~3, 32~pp.; paper final, passed two independent paper audits). It contains all results of this section and their proofs.
+transference plans} (\texttt{paper/dilation-transport/main.pdf}, version~3, 32~pp.; paper final, passed two independent paper audits). It contains all results of this section and their proofs, except
+Theorem~\ref{t:three} and the uniqueness; Remark~8.12 there has the argument for smooth densities with a finite first moment.
 
 \begin{thebibliography}{NSV02}
 \bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
