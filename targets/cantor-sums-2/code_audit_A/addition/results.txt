@@ -70,3 +70,21 @@ pairs (box, parameter rectangle) accepted: 2144209; searches 2857621 (hints 2142
 every row has a cell of L: yes (minimum 628); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
 RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
 
+Q1_28120_37730:
+Q = [28120,28140]/100000 x [37730,37750]/100000; grid 5120 x 656, deleted 2368; part 0 of 1: cells of L 3356352, covered 3356352, failed 0
+pairs (box, parameter rectangle) accepted: 1961474; searches 2613991 (hints 1959437); candidates rejected by accept(): 193807; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 6, of Q <= 5; parameter rectangles 1365
+every row has a cell of L: yes (minimum 628); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28120_37750:
+Q = [28120,28140]/100000 x [37750,37770]/100000; grid 5120 x 656, deleted 2286; part 0 of 1: cells of L 3356434, covered 3356434, failed 0
+pairs (box, parameter rectangle) accepted: 1897440; searches 2528621 (hints 1895411); candidates rejected by accept(): 64642; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 6, of Q <= 5; parameter rectangles 1353
+every row has a cell of L: yes (minimum 628); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+
+Q1_28120_37770:
+Q = [28120,28140]/100000 x [37770,37790]/100000; grid 5120 x 656, deleted 2212; part 0 of 1: cells of L 3356508, covered 3356508, failed 0
+pairs (box, parameter rectangle) accepted: 1692488; searches 2255362 (hints 1690537); candidates rejected by accept(): 37727; digits at most 7 of C_a, 10 of C_b; quarterings of a cell <= 6, of Q <= 5; parameter rectangles 1245
+every row has a cell of L: yes (minimum 628); row with s=1 complete: yes; S_N/S_0 > max(1/a,1/b) on Q: yes; x from 0.339844 to 0.660156, s from 0.419500 to 4.250500
+RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q
+

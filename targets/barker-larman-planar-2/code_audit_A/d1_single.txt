@@ -3,3 +3,4 @@ delta=1.500e-01 kappa=2.9889e-01 type +1 D=3.0e+00 gap=6 w=4.0e-01
 start   zeta_X=4.20e-02  sup|E'|=7.581e-12  osc(E)/2=1.207e-12
 place 1 pass 1  zeta_b=1.09e-02  sup|bhat'|=4.94e-10  sup|nu|=3.86e-05  -> next window: sup|E'|=4.778e-13  osc(E)/2=6.474e-14  factor=5.37e-02  factor/zeta_b=4.91e+00  flux/osc=6.1e-07
 place 2 pass 1  zeta_b=1.82e-03  sup|bhat'|=1.56e-10  sup|nu|=3.80e-04  -> next window: sup|E'|=4.488e-15  osc(E)/2=6.022e-16  factor=9.30e-03  factor/zeta_b=5.11e+00  flux/osc=6.2e-10
+place 3 pass 1  zeta_b=3.03e-04  sup|bhat'|=9.38e-12  sup|nu|=7.18e-04  -> next window: sup|E'|=3.549e-17  osc(E)/2=1.754e-18  factor=2.91e-03  factor/zeta_b=9.62e+00  flux/osc=5.6e-08

@@ -465,6 +465,7 @@ problems:
   - doubling measures
   - polynomial testing
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N018
   slug: can-one-bump-only-one-weight
   title: can one bump only one weight?
@@ -584,6 +585,7 @@ problems:
   - principal cubes
   - entropy bumps
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N021
   slug: can-the-integrability-restriction-in-theorem-3-1
   title: can the ε-integrability restriction in Theorem 3.1 be removed?
@@ -621,6 +623,7 @@ problems:
   - sparse operators
   - Bellman functions
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N022
   slug: does-the-bellman-function-b-with-properties-27-e
   title: does the Bellman function B with properties (27) exist?
@@ -1440,6 +1443,7 @@ problems:
   - blow-downs
   - David–Semmes problem
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1488,6 +1492,7 @@ problems:
   - rotation-invariant measures
   - Newton's shell theorem
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -2167,6 +2172,7 @@ problems:
   - negative moments
   - circulant covariance matrix
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N077
   slug: tsirelson-s-moderate-deviations-under-the-natura
   title: Tsirelson's moderate deviations under the natural condition $t/r\to0$
@@ -5673,6 +5679,7 @@ problems:
   - two-ended groups
   - Borel matchings
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
   title: Limiting independence ratio of random regular graphs
@@ -6199,6 +6206,7 @@ problems:
   - pullback attraction
   - hypercontractivity
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
@@ -6329,6 +6337,7 @@ problems:
   - hitting times
   - effective resistance
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N219
   slug: endpoint-0-local-smoothing-for-the-wave-equation
   title: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
@@ -6436,6 +6445,7 @@ problems:
   - non-convex domains
   - quasi-periodic sets
   recorded: '2026-12-22 00:07 PT'
+  recorded_commit: 'd66f0307'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)
