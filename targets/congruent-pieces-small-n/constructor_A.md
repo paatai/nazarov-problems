@@ -6,7 +6,7 @@ Problem N230 (catalog id W001-Q2), constructor A. Started 04:34 PT, this version
 
 **Status: PROVED.** For every prime $p\ge5$ there is no dissection of an equilateral triangle into $p$ pairwise congruent convex polygons (reflected copies allowed, pieces need not meet
 edge to edge). In particular $7,11,13,17,19$ are not possible with convex pieces, and infinitely many numbers are not possible with convex pieces. The proof is by hand except for three finite
-computations in exact arithmetic (Sections 3.4, 7.3 and 8.4; scripts in `code_A/`, together about three minutes). For $n=7$ there is a second, independent proof by a complete enumeration (Section 9).
+computations in exact arithmetic (Sections 3.3, 7.2–7.3 and 8.4; scripts in `code_A/`, together about three minutes). For $n=7$ there is a second, independent proof by a complete enumeration (Section 9).
 *Not claimed:* anything about non-convex or disconnected pieces, or about composite numbers of convex pieces. For triangular pieces the result is a theorem of M. Beeson; Section 5 contains a short independent proof.
 
 ## Claims
@@ -30,7 +30,7 @@ computations in exact arithmetic (Sections 3.4, 7.3 and 8.4; scripts in `code_A/
 
 | claim | status |
 |---|---|
-| Claim 1 | [proved]; uses exact computations at Lemma 3.6 (pentagon angles), Lemma 7.3 and Lemma 8.5 |
+| Claim 1 | [proved]; uses exact computations at Proposition 3.3 (pentagon angles), Section 7.2 and Lemma 7.3, and Lemma 8.5 |
 | Claim 2, $k=3$ and $k=4$ | [proved] by hand (four small weight certificates can be checked by eye or by `sporadic.py`) |
 | Claim 2, $k=5$ | [proved], computer-assisted (`pentagon_angles.py`, exact rational arithmetic) |
 | Claim 3 | [proved], computer-assisted (`types.cpp`, `search.cpp`) |
@@ -273,7 +273,7 @@ at most four angles with $A_j\ne0$, because these angles are $\ge\frac32-\frac1{
 **Step 3.** At a corner vertex at most two different corners of $Q$ occur (three angles $\le1$ would leave $\ge6$ for the other two). For each family the program solves the equation $m\cdot\alpha(t)=1$ for all $m$ with at most two non-zero entries and $\sum m_j\le40$. This gives $365$ different sets of angles. For each of them it computes all half, full and corner types and looks for a rational vector $w$ with $w\cdot m\ge0$ for all half and
 full types, $w\cdot m\ge1$ for all corner types and $\sum w_j\le0$, and verifies these inequalities exactly. Such a vector contradicts (1.1), because $\sum_vw\cdot m(v)=n\sum w_j$. It is found for all sets except $\{30,90,120,135,165\}$, $\{60,90,105,135,150\}$ and four sets that contain $60$ and $120$ and belong to $\mathcal F_5$. $\square$
 
-Lemma 1.1 and Propositions 3.1–3.3 prove Claim 2. (As a test, all sets of angles that are multiples of $180/N$ degrees were checked by linear programming for $N\le120$ if $k=4$, $N\le60$ if $k=3$, and for thirteen values $N\le48$ if $k=5$: no other balanced sets were found.)
+Lemma 1.1 and Propositions 3.1–3.3 prove Claim 2. (As a test, the sets of angles that are multiples of $180/N$ degrees were checked by linear programming, for all $N\le120$ divisible by $3$ if $k=4$, for fifteen values $N\le60$ if $k=3$, and for thirteen values $N\le48$ if $k=5$: no other balanced sets were found.)
 
 ## 4. The sides of $\Delta$
 

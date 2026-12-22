@@ -2,15 +2,15 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `constructor_A.md` (N213, heat smoothing conjecture, p > 2: Gauss space and a norming form)
 
-Audited file: `constructor_A.md`, md5 6152e95cdb9cd64dd094e443388b18d1. Audit: 22 December 2026, 05:46 PT to (see the end). Sections 1 to 6 were written and saved at 06:32 PT, before any `blind_reconstruction` file was opened. Section 7 compares with the blind report.
+Audited file: `constructor_A.md`, md5 6152e95cdb9cd64dd094e443388b18d1. Audit: 22 December 2026, 05:46–@@ PT. Sections 1 to 6 were saved at 06:29 PT (md5 6363effd3e08c7cbf6d4073da6070120), before any `blind_reconstruction` file was opened. After that, on request, Sections 7 and 8 of `blind_reconstruction_A.md` were read; Sections 7 and 8 here are new, and in Sections 1, 3 and 6 only the sentences marked [later] were added or changed.
 
 ## 1. Verdict
 
 | Claim | Verdict |
 |---|---|
-| **Theorem 1** as an implication: (1D_p) ⟹ heat smoothing in Gauss space, constant one | **VALID**, but **EMPTY for p = 4 and p = 6: the hypothesis (1D_p) is false there** (exact counterexamples, Section 2). Numerically it is also false for p = 3, 5, 8, 12 |
+| **Theorem 1** as an implication: (1D_p) ⟹ heat smoothing in Gauss space, constant one | **VALID**, but **EMPTY: the hypothesis (1D_p) is false** for p = 4 and p = 6 (exact counterexamples, Section 2), and for every p > 2 (blind report, Theorem 11, checked in Section 7) [later] |
 | "Numerical observation" (status, item 1; Section 7): the best constant for degrees in [d, D] is the same in all dimensions | the listed values are right, the conclusion is **FALSE**. All tests used wide windows [d, D] |
-| Theorem 1 with the repaired hypothesis (Section 3; my repair) | **VALID**; but the weak form of the hypothesis is *equivalent* to the conjecture, and the strong form has no real numerical support |
+| Theorem 1 with the repaired hypothesis (Section 3; my repair) | **VALID**; but the weak form of the hypothesis is *equivalent* to the conjecture, and the strong form (no bound for the degree from above) is open |
 | **Theorem 2**, (HS_p) ⟺ (N_p), with the constants | **VALID** |
 | **Proposition 3** | **VALID**; superseded by the counterexample of Section 2 |
 | **Proposition 4** | **VALID**, routine |
@@ -55,7 +55,7 @@ So a comparison with one variable up to constants is a reformulation of the conj
 
 **(b) Equality.** Theorem 1 stays true, with the same proof, if (1D_p) is replaced by A_m(d,t) = A_1(d,t) for all m, d, t. This is open for p > 2.
 - For d = 1 it is true, for all p ≥ 1 and t: if E f = 0 and f* is the increasing rearrangement of f on the line, then E S_tf·g ≤ E S_tf*·g* (Borell's inequality), so ‖S_tf‖_p ≤ ‖S_tf*‖_p, and E f* = 0, ‖f*‖_p = ‖f‖_p.
-- *Numerical evidence is worthless here.* I computed A_1(d,t) and the corresponding suprema over Y_l(x)g(|x|) on R^m (no bound on the degree, `power_method.py`, `scan_inf.py`): for p = 3, 4, 6, d ≤ 24, m ≤ 20 one variable always gives more. But the same programs give the same answer for p = 1.5 (d ≤ 8) and, for general functions in the plane, for p = 4/3 with wide windows, [2,10] and [2,14]; and for 1 < p < 2 the equality is false, because it would imply the conjecture. So such tests do not see the failure when it is there.
+- *Local searches prove nothing here.* I computed A_1(d,t) and the corresponding suprema over Y_l(x)g(|x|) on R^m (no bound on the degree, `power_method.py`, `scan_inf.py`): for p = 3, 4, 6, d ≤ 24, m ≤ 20 one variable always gives more. But the same programs give the same answer for p = 1.5 (d ≤ 8) and, for general functions in the plane, for p = 4/3 with wide windows, [2,10] and [2,14]; and for 1 < p < 2 the equality is false, because it would imply the conjecture. So such tests do not see the failure when it is there. [later] The only real evidence is for p = 4: the semidefinite program of `constructor_A2.md`, solved with own code, bounds E f³Lf/E f⁴ from below in all dimensions; for the wide windows [2,8] and [3,9] the bound is within 0.1% of the one-variable constant (`audit_hostile_A2.md`, Section 4).
 - For the same reason the remark in Section 7, "(1D_{4/3}) fails, as it must", explains nothing: the difference 0.0645 against 0.0623 comes from the narrow window [2,6]; for [2,10] and [2,14] line and plane agree to five digits.
 
 ## 4. Line-by-line reading of the proofs
@@ -80,6 +80,33 @@ Tests: `audit_checks.py` (4000 random functions on cubes with n ≤ 6 for the in
 ## 6. What deserves a place on the sheet
 
 1. **Theorem 2:** yes, as a change of the last sentence of (vii)(c).
-2. **Theorem 1:** not in the present form. At most a short remark: the comparison with one variable up to constants is equivalent to the Gaussian conjecture; equality fails if the degrees are bounded from above.
+2. **Theorem 1:** not in the present form. At most a short remark: the comparison with one variable up to constants is equivalent to the Gaussian conjecture; equality fails, for every p > 2 [later], if the degrees are bounded from above.
 3. **Proposition 3:** no. The counterexample of Section 2 contains its message: the projections of f to lines have degrees 4 to 6, so all of them have a larger quotient than f.
 4. **Proposition 4:** no (routine).
+
+## 7. The blind report, Sections 7 and 8 (read after the verdict above)
+
+**Section 7.1 (p = 4, d = 4, D = 6, m = 2): correct.** It is the same mechanism as in my Section 2, found independently, with other coefficients. Recomputed with own code in exact arithmetic (`check_blind7.py`): the quotient of L_2 + (6/25)L_3 is 8728812/2564777 = 3.40334…; for large t, E f⁴/E P_2⁴ = 585144/4296875 = 0.13618… for f = P_2 − (3/25)P_3, while the one-variable quartic E(He_4 + bHe_6)⁴ − 0.142·E He_4⁴ is positive (all ten moments agree, no real root).
+
+**Section 7.2 (Theorem 11: (1D_p) is false for every p > 2, with D = d+2): correct.** I read the proof line by line and derived each formula again:
+- *Lemma 10.* As t → ∞, e^{dt}S_t tends to the projection onto the level d; so (1D_p) implies equality of the norms of these projections. The even part of f has a smaller norm. Correct.
+- *(b)–(d).* With u = 1+c+w+c/w one gets V = 1/(1+w), W_n → w, uΦ′ = (p−2)+(p−1)c/w−w, dw/du = w²/(w²−c), and the formula for Φ″(u_*). Checked symbolically.
+- *(e).* Laplace's method; Φ_n is concave to the right of the zeros (−p/u² + 1/(2nu²) < 0), which gives the uniform integrability.
+- *(f).* This is the critical step: the oscillating part must be negligible. The pointwise bound |P_n(s)| ≤ |P_n(0)|e^{s/2} (α ≥ 0) and its analogue for α = −½ give the exponent B(θ,b), increasing in b because p > 2. At θ = 0, b = 4 both exponents are p−4, and Φ̂_0 increases strictly up to u_*. Continuity gives small θ > 0. Correct; it is the place where p > 2 is used.
+- *(h).* e_p(0) = 1/(p−2), dw/dθ = (p−1)/p, du/dθ = 2, and d(ln e_p)/dθ = −(p−1)/p² at θ = 0. Checked symbolically.
+- *Numerical check with own code:* √n·δ for α = −½ and for α = n/2 at n = 320: 2.3227, 2.2151 (p = 2.2); 1.5417, 1.4720 (p = 2.5); 1.1694, 1.1194 (p = 3); 0.9306, 0.8957 (p = 4); 0.7849, 0.7620 (p = 6). The limits in the report are reproduced.
+
+**Section 8 (Theorem 1′): correct.** (b) ⟹ (a): one-variable decay at the time εt and tensor powers. (a) ⟹ (b): the right side is at least e^{−εdt} (take h_d) and ε = min(c,1). (a) ⟺ (c): integration in t, and the argument of Step 1 in dimension m. It is the statement of my Section 3(a) with K = 1.
+*One sentence is too strong:* "Theorem 1 does not reduce the dimension-free question to a hypothesis that could be true". Theorem 11 concerns windows [d, d+2]. The equality A_m(d,t) = A_1(d,t) without a bound for the degree from above is not refuted; it would imply the conjecture by the proof of Theorem 1; for d = 1 it is true (Section 3(b)). It is open, and it is only a possible hypothesis, not a result.
+
+## 8. What may be recorded
+
+1. **Yes, on the sheet, item (vii)(c), last sentence** (Theorem 2). Accepted wording:
+```latex
+It is enough to have this for one $\eta<1$. Equivalently, there are $c>0$ and $C$ such that for all $n\ge1$, $k\ge0$, all $g$ of degree at most $k$ and all $D\ge\max\{1,Ck\}$ the function $\operatorname{sgn}(g)|g|^{2/p}$ has $L^p$ distance at least $c\,\|g\|_2^{2/p}$ from the space of tail functions of level $D$.
+```
+   (One line of proof: if $\|h-Q\|_{p'}\le\eta$ and ‖g‖_2 = 1, then E Qu ≥ 1−η and ‖Q‖_{p′} ≤ 1+η; so the distance is at least (1−η)/(1+η). For the converse see Theorem 2.)
+2. **Yes, on the sheet, as a short part (a) of a new item (viii) on Gauss space:** the equivalence (Theorem 1′) in one sentence, the exact example for p = 4, and the statement for all p > 2 with a reference to the audit records. The wording is in `audit_hostile_A2.md`, Section 7.
+3. **In the audit record only:** Theorem 11 with its proof (it is in `blind_reconstruction_A.md`), Proposition 3, the remark on d = 1, the open equality without a bound for the degree.
+4. **Not to be recorded:** (1D_p) as a conjecture or as "supported by numerical tests"; Theorem 1 with this hypothesis; the proposed texts (viii) and (ix); Proposition 4.
+5. **Errata for `constructor_A.md`:** status paragraph, items 1 and 2; Section 2 (row "(1D_p) for p ≥ 2 … open"); Section 7 (first table: "equal" is right for the wide windows listed, not in general; the remark on p = 4/3); Section 8, second and third item; Section 11.

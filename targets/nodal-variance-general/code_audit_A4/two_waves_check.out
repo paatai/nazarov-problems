@@ -1,3 +1,4 @@
 lam=2.5 s=0.2 R=60 M=500: mean N/R^2=0.01235  D=s(1-s)nu'=0.0080(0.0001)  slopes G1: -0.0082(0.0004)  G_lam: 0.0082(0.0007)  Var N/R^2=0.023 (rel.err 0.06)  2D^2 iint/R^2=0.010  residual var/R^2=0.011  check Var int G^2: 1.06 0.98
 lam=2.5 s=0.2 R=120 M=500: mean N/R^2=0.01295  D=s(1-s)nu'=0.0080(0.0001)  slopes G1: -0.0076(0.0003)  G_lam: 0.0084(0.0005)  Var N/R^2=0.033 (rel.err 0.06)  2D^2 iint/R^2=0.020  residual var/R^2=0.012  check Var int G^2: 1.16 0.88
 lam=2.5 s=0.2 R=240 M=200: mean N/R^2=0.01334  D=s(1-s)nu'=0.0081(0.0001)  slopes G1: -0.0083(0.0004)  G_lam: 0.0086(0.0006)  Var N/R^2=0.052 (rel.err 0.10)  2D^2 iint/R^2=0.042  residual var/R^2=0.012  check Var int G^2: 0.96 0.95
+lam=2.5 s=0.65 R=120 M=400: mean N/R^2=0.02577  D=s(1-s)nu'=0.0018(0.0001)  slopes G1: -0.0017(0.0005)  G_lam: 0.0014(0.0007)  Var N/R^2=0.021 (rel.err 0.07)  2D^2 iint/R^2=0.001  residual var/R^2=0.021  check Var int G^2: 0.98 1.08

@@ -26,5 +26,3 @@ Section 8.4 (b). Orders a b e c d and a b d c e: s_ab = 0 modulo p, relations be
   order a b e c d : 65 difference vectors; vectors for which a prime > 3 divides the value: []
   order a b d c e : 65 difference vectors; vectors for which a prime > 3 divides the value: []
 Section 8.3. Exceptions to |g D4 - h D3| < 3|D5| for g < 200 (illustration of the proof): [(1, 0), (2, -1), (2, 1)]
-
-real	0m5.075s

@@ -9,6 +9,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - Paper audits: `AUDIT_paper_1.md` 5024acfa4435fb6c7abe577b8272db37 (0 fatal, 3 major, 17 minor), `AUDIT_paper_2.md` 9d8060ed9e8a299af383f93a583f1d5a (0 fatal, 1 major, 18 minor). Both read draft 1 (`main.tex` a7473b997ab2f9a40f497d79e80703d6) completely; every proof was found correct. The four major points concern the abstract, credits and one claim of priority.
 - Changes against draft 1: `REVISIONS.md` dc56e8346f30bf7ee71af0d0242edb29 (all points; 49 replacements with old and new text).
 - Compilation: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The text of the final PDF was read once completely, and all pages were looked at. No git command that writes was run.
+- Repaired proof steps: the proofs of Theorem 1 (signs), Theorem 6.1 (uniformity in k), Lemma 7.1 and Theorem 7.3 were read again line by line in the merged text; no error was found.
 
 | File | md5 |
 |---|---|

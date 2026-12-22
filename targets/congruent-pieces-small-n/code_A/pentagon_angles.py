@@ -9,7 +9,7 @@ so at most four types are needed.  We list all such families up to renaming, wit
 Step 2.  Families that do not force the angles 60 and 120 have one parameter t.  All corner relations (sum = 1) with at most RMAX
 corners are solved for t, and for every such t we look for a certificate w (rational vector) with w.m >= 0 for all half and full
 vertex types, w.m >= 1 for all corner types and sum w_j <= 0; it shows that the angles cannot be balanced.
-RMAX = 40 is enough: a corner with more than 24 pieces has an angle < 1/24 (Lemma 4.3 of constructor_A.md; the table of the ends
+RMAX = 40 is enough: a corner with more than 24 pieces has an angle < 1/24 (Proposition 3.3, Step 2, of constructor_A.md; the table of the ends
 of the parameter intervals that is used there is printed and checked here).
 """
 import itertools, sys

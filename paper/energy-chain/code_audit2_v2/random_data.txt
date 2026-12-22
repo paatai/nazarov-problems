@@ -18,7 +18,3 @@ n=400, T=60, 40 sample(s), data Bernoulli(p), p random, f=random 0/1 steps: larg
 n=400, T=60, 40 sample(s), data 0/1 blocks of random length, f=1: largest value 1.4073 at site 8, t=4.64
 n=400, T=60, 40 sample(s), data 0/1 blocks of random length, f=0: largest value 1.4024 at site 376, t=13.36
 n=400, T=60, 40 sample(s), data 0/1 blocks of random length, f=random 0/1 steps: largest value 1.4024 at site 82, t=13.36
-
-real	1m40.851s
-user	0m18.653s
-sys	0m0.035s

@@ -1,0 +1,4 @@
+h=lam=0.1963  sup|f|=4.82e-03  left side/lam^2 = -1.01400   nonlocal/lam^2 = -2.054e-04   ratio to sup|f|: -0.043   far part (r>8 lam)/lam^2: +0.00e+00
+h=lam=0.0982  sup|f|=1.20e-03  left side/lam^2 = -0.94821   nonlocal/lam^2 = -1.070e-04   ratio to sup|f|: -0.089   far part (r>8 lam)/lam^2: -2.40e-05
+h=lam=0.0491  sup|f|=3.01e-04  left side/lam^2 = -0.93236   nonlocal/lam^2 = -2.834e-05   ratio to sup|f|: -0.094   far part (r>8 lam)/lam^2: -5.37e-06
+h=lam=0.0245  sup|f|=7.53e-05  left side/lam^2 = -0.92842   nonlocal/lam^2 = -7.085e-06   ratio to sup|f|: -0.094   far part (r>8 lam)/lam^2: -1.20e-06

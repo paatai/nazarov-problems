@@ -99,7 +99,7 @@ where 𝐄_{ij} is the expectation over h, the two angles and σ. If ϵ is small
 𝒜₀ := {|ξ′|,|ξ′_*| ≥ 2η; |v′_⊥|,|v′_{*⊥}| ≥ 2η; |v′|²,|v′_*|² ≤ N²−1}.
 By (2.4) and (2.1)
 (3.3) P_σ(𝒜^c) ≤ 8η/r+2N^{−2}+2λ² if |v|,|v_*| ≤ N and min(|v|,|v_*|) ≤ λN.
-(The first four conditions cost at most 2η/r each. With H := (N²−1−𝓔/2)/(2r|V|), P_σ(|v′|² > N²−1) = ½(1−H)₊, and H ≥ (N²−1)/(𝓔/2)−1 ≥ 2(1−N^{−2})/(1+λ²)−1 ≥ 1−2λ²−2N^{−2}.) If |v_*| ≤ |v|/A the same proof gives (3.3) with λ = 1/A.
+(The first four conditions cost at most 2η/r each. With H := (N²−1−𝓔/2)/(2r|V|), P_σ(|v′|² > N²−1) = ½(1−H)₊, and H ≥ (N²−1)/(𝓔/2)−1 ≥ 2(1−N^{−2})/(1+λ²)−1 ≥ 1−2λ²−2N^{−2} if 𝓔/2 ≤ N²−1; if 𝓔/2 > N²−1, then λ² ≥ 1−2N^{−2} and (3.3) is trivial.) If |v_*| ≤ |v|/A the same proof gives (3.3) with λ = 1/A.
 
 **3.3. The system.** For F = (F_i) ∈ [0,∞)^𝖵 put ρ = ΣF_i, m_s = ΣF_i|v_i|^s (s > 0). Let φ_i := (1,ξ_i,e_i), J := (j,P,E),
 𝒦 = 𝒦_n := {F ∈ [0,∞)^𝖵: Σξ_iF_iφ_i = J}.
@@ -137,7 +137,7 @@ This is Theorem 2 of `../boltzmann-shock-profiles/constructor_A.md` (with credit
 
 *(4)* For F ∈ 𝖹 the ω-limit set is connected and consists of orbits in 𝒦 on which h is constant, i.e. of rest points. So 𝖹 is the disjoint union of A₋ and A₊, A_± := {F ∈ 𝖹: ϕ^t(F) → M_±}. Suppose that there is no orbit from M₋ to M₊.
 *Claim: A₋ and A₊ are closed.* Otherwise there are {a,b} = {+,−}, z_k ∈ A_a, z_k → z ∈ A_b. Let 𝖡 be a small closed ball around M_b, M_a ∉ 𝖡. For suitable t_k → ∞, ϕ^{t_k}(z_k) → M_b. The forward orbits of these points leave 𝖡; at the first exit times s_k → ∞ we have, along a subsequence, ϕ^{t_k+s_k}(z_k) → w ∈ ∂𝖡∩𝖹, and ϕ^{−t}(w) ∈ 𝖡∩𝒦 for all t ≥ 0. So the orbit of w lies in 𝒦, tends to M_b as t → −∞, and is not constant. As h decreases strictly on it, it tends to the other rest point as t → ∞ and h(M_b) > h(M_a). So b = −, a = +, and we have an orbit from M₋ to M₊. Contradiction.
-By excision H_*(𝒦,𝒦∖𝖹) is the direct sum of H_*(O,O∖A₋) and H_*(O′,O′∖A₊) for disjoint open neighbourhoods O, O′ of A₋, A₊ in 𝒦. So H_*(O,O∖A₋) = 0 for every small open neighbourhood O of A₋.
+By excision H_*(𝒦,𝒦∖𝖹) is the direct sum of H_*(O,O∖A₋) and H_*(O′,O′∖A₊) for disjoint open neighbourhoods O, O′ of A₋, A₊ in 𝒦. So H_*(O,O∖A₋) = 0 for every open neighbourhood O of A₋ in 𝒦 with O∩A₊ = ∅ (by excision this group does not depend on O).
 
 *(5)* Let T = T^s⊕T^u be the splitting of the tangent space at M₋, k = dim T^u. By the local stable manifold theorem there are an open neighbourhood 𝖴 ⊂ 𝒦° of M₋ and a C¹ map π: 𝖴 → T^u whose derivative at M₋ is the projection along T^s, such that for z ∈ 𝖴: π(z) = 0 if and only if ϕ^t(z) ∈ 𝖴 for all t ≥ 0, and then ϕ^t(z) → M₋. There is t₀ with ϕ^{t₀}(A₋) ⊂ 𝖴∩{π = 0}: otherwise there are z_k ∈ A₋ and times θ_k → ∞ with ϕ^{θ_k}(z_k) ∉ 𝖴, z_k → z ∈ A₋, and, as in (4), we get a nonconstant orbit in 𝒦 starting from M₋; it ends in M₊. Contradiction. As A₋∩𝒦⁻ = ∅, there is an open neighbourhood O of A₋ in 𝒦 with ϕ^{[0,t₀]}(O) ⊂ 𝒦, ϕ^{t₀}(O) ⊂ 𝖴, O∩A₊ = ∅. Let Φ := π∘ϕ^{t₀}: O → T^u. Then Φ^{−1}(0) = A₋. For a small ball 𝖡 ⊂ T^u around 0 and σ(b) := M₋+b, the map Φ∘σ has the invertible derivative e^{t₀L}|_{T^u} at 0 (L = linearization). So (𝖡,𝖡∖0) → (T^u,T^u∖0) induces an isomorphism of H_k = ℤ/2, which factors through H_k(O,O∖A₋) = 0. Contradiction. ∎
 
@@ -170,25 +170,29 @@ Now use (3.5) with φ_i = |ξ_i|. Replacing lattice values by the values at v,v_
 *Proof.* (i) (d/dx)Σξ_i|ξ_i|F_i = Σ𝒩_i|ξ_i|, and |Σξ_i|ξ_i|F_i| ≤ Σξ_i²F_i = P. Integrate Lemma 5.2 and use dy = ρdx.
 (ii) *Damping.* Let 𝖳 := {i ∈ 𝖵: |v_{i⊥}| ≥ max(|ξ_i|,1100η)}, |v_{i⊥}|² = e_i−ξ_i². We show
 (5.3) L_i ≥ c₃ρ|v_i| for i ∈ 𝖳, F ∈ 𝒦.
-If m₂ ≥ 2c_hρN², then β ≥ (ρm₂)^{1/2} ≥ cρN. Let m₂ ≤ 2c_hρN², so Σ_𝖲F_j ≥ 0.99ρ. For j ∈ 𝖲, by (3.3), Σ_{k,l}Γ_{ij}^{kl} = 𝐄_{ij}[g1_𝒜] ≥ ½𝐄_{ij}[g1_{g≥512η}] ≥ ½(𝐄_{ij}g−512η), and 𝐄_{ij}g ≥ 𝐄_{ij}|v_⊥−v_{*⊥}| ≥ 𝐄_{ij}|v_⊥| ≥ |v_{i⊥}|−η by Jensen's inequality for the angle of v_*. So L_i ≥ 0.99ρ·½(|v_{i⊥}|−513η) ≥ cρ|v_i|.
+If m₂ ≥ 2c_hρN², then β ≥ (ρm₂)^{1/2} ≥ cρN. Let m₂ ≤ 2c_hρN², so Σ_𝖲F_j ≥ 0.99ρ. For all i ∈ 𝖵 and j ∈ 𝖲, by (3.3),
+(5.8) Σ_{k,l}Γ_{ij}^{kl} = 𝐄_{ij}[g1_𝒜] ≥ ½𝐄_{ij}[g1_{g≥512η}] ≥ ½(𝐄_{ij}g−512η),
+and 𝐄_{ij}g ≥ 𝐄_{ij}|v_⊥−v_{*⊥}| ≥ 𝐄_{ij}|v_⊥| ≥ |v_{i⊥}|−η by Jensen's inequality for the angle of v_*. So L_i ≥ 0.99ρ·½(|v_{i⊥}|−513η) ≥ cρ|v_i|.
 *Gain.* Let ψ_τ(i) := (e_i/|ξ_i|)e^{−τ|v_i|/|ξ_i|}, τ > 0. We show
 (5.4) Σ_iψ_τ(i)𝖦_i ≤ CK(τ)ρm₂ for F ∈ 𝒦.
-The collision part is Σ_{k,l}F_kF_l𝐄_{kl}[g1_𝒜ψ_τ(i)], where i is the lattice point next to z(v′). On 𝒜, ψ_τ(i) ≤ 2(|v′|²/|ξ′|)e^{−τ|v′|/2|ξ′|} for ϵ small, since |ξ_i| ≥ η. By (2.3) and (2.6) gE_σ of this is ≤ C𝓔K(τ), and 𝓔 = e_k+e_l. So the collision part is ≤ 2CK(τ)ρm₂. The part with κ_n is ≤ κ_n(N²/η)e^{−τ}ρ ≤ K(τ)ρP. The second part of β is zero unless m₂ ≥ c_hρN²; it is ≤ (ρm₂)^{1/2} ≤ ρN; and by Lemma 5.1 Σψ_τ(i)M_i ≤ (C_Hρ/N)Σ_{ξ₀}(ϵ/|ξ₀|)sup_{|ξ₀|≤z≤N}z²e^{−τz/|ξ₀|} ≤ C(ρ/N)N²K(τ) (compare the sum with the integral in (2.6), 𝓔 = 4N²). So it contributes ≤ CN²ρ²K(τ) ≤ CK(τ)ρm₂.
+The collision part is Σ_{k,l}F_kF_l𝐄_{kl}[g1_𝒜ψ_τ(i)], where i is the lattice point next to z(v′). On 𝒜, ψ_τ(i) ≤ 2(|v′|²/|ξ′|)e^{−τ|v′|/2|ξ′|} for ϵ small, since |ξ_i| ≥ η. By (2.3) and (2.6) gE_σ of this is ≤ C𝓔K(τ), and 𝓔 = e_k+e_l. So the collision part is ≤ 2CK(τ)ρm₂. The part with κ_n is ≤ κ_n(N²/η)e^{−τ}ρ ≤ K(τ)ρP. The second part of β is zero unless m₂ ≥ c_hρN²; it is ≤ (ρm₂)^{1/2} ≤ ρN; and by Lemma 5.1 Σψ_τ(i)M_i ≤ (C_Hρ/N)Σ_{ξ₀}(ϵ/|ξ₀|)sup_{|ξ₀|≤z≤N}z²e^{−τz/|ξ₀|} ≤ C(ρ/N)N²K(τ) (compare the sum with the integral in (2.6), 𝓔 = 4N²; for |t−ξ₀| ≤ ϵ/2 the summand is, for all τ > 0, at most twice the value at t of the integrand in (2.6)). So it contributes ≤ CN²ρ²K(τ) ≤ CK(τ)ρm₂.
 *Conclusion.* If i ∉ 𝖳, then e_i ≤ Cξ_i² (recall |ξ_i| ≥ η), so Σ_{i∉𝖳}e_iF_i ≤ CP. If i ∈ 𝖳, then by (5.2), (5.3) and the boundedness of F_i
 F_i(y) ≤ ∫_ℝ|ξ_i|^{−1}e^{−c₃|v_i||y−y′|/|ξ_i|}(𝖦_i/ρ)(y′)dy′
 (for ξ_i > 0 only y′ < y is needed, for ξ_i < 0 only y′ > y). Multiply by e_i, sum over 𝖳 and use (5.4) with τ = c₃|y−y′|:
 (5.5) m₂(y) ≤ CP+C∫_ℝK(c₃|y−y′|)m₂(y′)dy′.
 The function K̃(y) := K(c₃|y|) satisfies Σ_{k∈ℤ}‖K̃‖_{L²[k,k+1]} ≤ C. By (i) the L¹ norms of m₂ on intervals of length 1 are ≤ CP. So by Young's inequality its L² norms on such intervals are ≤ CP, and then (5.5) and Cauchy–Schwarz give m₂ ≤ C₀P. Finally m₂/ρ ≤ C₀P/ρ_* < c_hN² for n ≥ n₀. ∎
 
-*Remark (S1).* For smooth rapidly decreasing solutions of (1) the same proof, with 𝒜 = everything, no β, 𝖳 = {|v_⊥| ≥ |ξ|}, gives ∫|v|²f ≤ C₀P. Then (5.3) is ν(f)(v) ≥ ρ|v_⊥|.
+*Remark (S1).* For smooth rapidly decreasing solutions of (1) the same proof, with 𝒜 = everything, no β, 𝖳 = {|v_⊥| ≥ |ξ|}, gives ∫|v|²f ≤ C₀P. Then (5.3) is ν(f)(v) ≥ ρ|v_⊥|, and Lemma 5.2 reads ∫Q(f,f)|ξ|dv ≥ ¼ρ∫|v|²f dv−(9/4)ρP: by (2.2) the production of a pair is ≥ g²/2−g(|ξ|+|ξ_*|) ≥ g²/4−(|ξ|+|ξ_*|)², and ∬ff_*g² = 2ρm₂−2j². So ∫_Iρ(∫|v|²f dv)dx ≤ P(8+9∫_Iρdx) for every interval I.
 
 **Proposition 5.4 (all moments).** *Let s ≥ 2, n ≥ n₀(s). For every orbit m_s(x) ≤ C_sPa^{s−2} for all x. For s > 2, with Ψ_s := Σξ_i|v_i|^sF_i,*
 (5.6) dΨ_s/dy ≤ −c_sm_{s+1}+C_sP(P/ρ)^{(s−1)/2}+ζ_n(s), ζ_n(s) → 0 *(n → ∞; ζ_n(s) depends on n, s, j, P, E only).*
 *Proof.* *Step 1: (5.6).* Let |v_*| ≤ |v|, z(v),z(v_*) ∈ D_n, 𝗉_s := E_σ[g1_𝒜(|v′|^s+|v′_*|^s−|v|^s−|v_*|^s)]. There is A = A_s ≥ 2 with 𝗉_s ≤ −c_s|v|^{s+1} if |v_*| ≤ |v|/A and |v| ≥ Aη. Indeed then g ≥ |v|/2, r ≥ |v|/4, by (3.3) P_σ(𝒜^c) ≤ 32/A+2N^{−2}+2A^{−2}, and by (2.5)
 𝗉_s ≤ g|v|^s[(4/(s+2))(1+A^{−2})^{s/2}−1+P_σ(𝒜^c)], where 4/(s+2) < 1. In all other cases 𝗉_s ≤ 2g𝓔^{s/2} ≤ C_s|v|^{s+1}.
-By (3.5), ΣQ_i|v_i|^s = Σ over unordered pairs. Fix v = v_i and sum over v_* with |v_*| ≤ |v|. By Proposition 5.3 Σ_{|v_j|>|v|/2A}F_j ≤ 4A²C₀P/|v|². So there is B = B_s such that for |v| ≥ B(P/ρ)^{1/2} and |v| ≥ Aη the good targets have mass ≥ ρ/2, and the bad ones have mass ≤ δ_sρ with δ_s as small as we like; the sum is ≤ −c_sρ|v|^{s+1}. For |v| < B(P/ρ)^{1/2} it is ≤ C_sρ|v|^{s+1} ≤ C_sρ(P/ρ)^{(s−1)/2}|v|². For |v| < Aη it is ≤ C_sρη^{s−1}|v|². Summing over v_i with the weights F_i, using m₂ ≤ C₀P, and dividing by ρ we get (5.6); ζ_n(s) contains the term with η^{s−1}, the term κ_nN^s from β, and the error of replacing lattice values, ≤ C_sϵN^{s+1}ρ ≤ C_sϵN^{s+3}P; all these tend to 0.
+By (3.5), ΣQ_i|v_i|^s = Σ over unordered pairs. Fix v = v_i and sum over v_* with |v_*| ≤ |v|. By Proposition 5.3 Σ_{|v_j|>|v|/2A}F_j ≤ 4A²C₀P/|v|². So there is B = B_s such that for |v_i| ≥ B(P/ρ)^{1/2} and |v_i| ≥ 2Aη the good targets have mass ≥ ρ/2, and the bad ones have mass ≤ δ_sρ with δ_s as small as we like; the sum is ≤ −c_sρ|v|^{s+1}. For |v| < B(P/ρ)^{1/2} it is ≤ C_sρ|v|^{s+1} ≤ C_sρ(P/ρ)^{(s−1)/2}|v|². For |v| < 2Aη it is ≤ C_sρη^{s−1}|v|². Summing over v_i with the weights F_i, using m₂ ≤ C₀P, and dividing by ρ we get (5.6); ζ_n(s) contains the term with η^{s−1}, the term κ_nN^s from β, and the error of replacing lattice values, ≤ C_sϵN^{s+1}ρ ≤ C_sϵN^{s+3}P; all these tend to 0.
 *Step 2.* Let B′ := (C_sPa^{s−1}+ζ_n(s))/c_s. By (5.1) and |Ψ_s| ≤ m_{s+1}, dΨ_s/dy ≤ −c_s(|Ψ_s|−B′). If Ψ_s(y₀) > B′ then Ψ_s(y)−B′ ≥ (Ψ_s(y₀)−B′)e^{c_s(y₀−y)} for y ≤ y₀; if Ψ_s(y₀) < −B′ then −Ψ_s(y)−B′ grows exponentially for y ≥ y₀. Both contradict the boundedness of the orbit. So |Ψ_s| ≤ B′, and integration of (5.6) gives ∫_Ym_{s+1}dy ≤ C_sPa^{s−1}(1+|Y|). With Hölder's inequality and m₂ ≤ C₀P: ∫_Ym_sdy ≤ C_sPa^{s−2}(1+|Y|) for all s ≥ 2.
-*Step 3.* For |v_i| ≥ 4a, L_i ≥ c₃ρ|v_i|. Indeed, the mean velocity of 𝖲 is u_𝖲e₁ with |u_𝖲| ≤ (ρP)^{1/2}/0.99ρ ≤ 1.02a by (5.1), and by Jensen's inequality Σ_{j∈𝖲}F_j𝐄_{ij}g ≥ 0.99ρ(|v_i|−1.1a); then argue as for (5.3). As for (5.4), with (2.6) for the exponent s and 𝓔^{s/2} ≤ C_s(|v_k|^s+|v_l|^s), Σ_i(|v_i|^s/|ξ_i|)e^{−τ|v_i|/|ξ_i|}𝖦_i ≤ C_sK(τ)ρm_s; here β = κ_n and its part is ≤ κ_n(N^s/η)e^{−τ}ρ ≤ K(τ)ρm_s for n ≥ n₀(s), since m_s ≥ ρ(m₂/ρ)^{s/2} ≥ Pn^{2−s}. So as in (5.5)
+*Step 3.* We have
+(5.7) L_i ≥ c₃ρ|v_i| for |v_i| ≥ 4a.
+Indeed, the mean velocity of 𝖲 is u_𝖲e₁ with |u_𝖲| ≤ (ρP)^{1/2}/0.99ρ ≤ 1.02a by (5.1), and by Jensen's inequality Σ_{j∈𝖲}F_j𝐄_{ij}g ≥ 0.99ρ(|v_i|−1.1a); then argue as for (5.3). As for (5.4), with (2.6) for the exponent s and 𝓔^{s/2} ≤ C_s(|v_k|^s+|v_l|^s), Σ_i(|v_i|^s/|ξ_i|)e^{−τ|v_i|/|ξ_i|}𝖦_i ≤ C_sK(τ)ρm_s; here β = κ_n and its part is ≤ κ_n(N^s/η)e^{−τ}ρ ≤ K(τ)ρm_s for n ≥ n₀(s), since m_s ≥ ρ(m₂/ρ)^{s/2} ≥ Pn^{2−s}. So as in (5.5)
 m_s(y) ≤ (4a)^{s−2}C₀P+C_s∫_ℝK(c₃|y−y′|)m_s(y′)dy′,
 and Step 2 gives the bound as in Proposition 5.3. ∎
 
@@ -256,7 +260,7 @@ By Lemma S μ is absolutely continuous or a multiple of a Dirac mass. The second
 
 *Step 4: the equation.* Let χ ∈ C_c¹(ℝ×𝒪) be symmetric in v. By (3.4) and (3.5)
 0 = ∫(Σξ_iG_i∂_xχ(x,i)+½ΣG_iG_j𝐄_{ij}[g1_𝒜(χ_k+χ_l−χ_i−χ_j)]+κ_nΣχ_i(M_i−G_i))dx.
-By (i), the first term converges to ∬ξf∂_xχ dvdx. The last one tends to 0. For a.e. x the second one converges to ½∬ff_*E_σ[g(χ′+χ′_*−χ−χ_*)]dvdv_* by (ii) and gP_σ(𝒜^c) → 0; and by Step 1 it is ≤ C_χρ_n(x_n+x), which converges in L¹_loc. So its integral converges. The estimates of Step 1 for f instead of g^n show that Q⁺(f,f) and ν(f)f are in L¹_loc(ℝ×𝒪), with ∫_I∫_{suppχ}(Q⁺+νf)dvdx ≤ C_χ∫_Iρdx. Hence ∬(ξf∂_xχ+Q(f,f)χ)dvdx = 0. As f and Q(f,f) are symmetric, this holds for all χ ∈ C_c¹(ℝ×𝒪). So ∂_xf = ξ^{−1}Q(f,f) ∈ L¹_loc(ℝ×𝒪) in the sense of distributions, and f is a mild solution.
+By (i), the first term converges to ∬ξf∂_xχ dvdx. The last one tends to 0. For a.e. x the second one converges to ½∬ff_*E_σ[g(χ′+χ′_*−χ−χ_*)]dvdv_* by (ii) and gP_σ(𝒜^c) → 0; and by Step 1 it is ≤ C_χρ_n(x_n+x), which converges in L¹_loc. So its integral converges. The estimates of Step 1 for f instead of g^n show that Q⁺(f,f) and ν(f)f are in L¹_loc(ℝ×𝒪), with ∫_I∫_{suppχ}(Q⁺+νf)dvdx ≤ C_χ∫_Iρdx. Hence ∬(ξf∂_xχ+Q(f,f)χ)dvdx = 0. As f and Q(f,f) are symmetric, this holds for all χ ∈ C_c¹(ℝ×𝒪). So ∂_xf = ξ^{−1}Q(f,f) ∈ L¹_loc(ℝ×𝒪) in the sense of distributions, and f is a mild solution. (The measure f(x,dv)dx on ℝ×𝒪 is absolutely continuous by Fubini's theorem; f(x,v) denotes its density, a measurable function of (x,ξ,|v_⊥|), and for a.e. x it is the density of f(x,dv).) Moreover ∫_I∫_𝖢|∂_xf|dvdx ≤ C_𝖢∫_Iρdx < ∞ for compact sets 𝖢 ⊂ 𝒪. So the version of f that is absolutely continuous in x belongs to C(ℝ;L¹(𝖢)), and with (i) f(x,dv) = f(x,v)dv holds on 𝒪 for *every* x. We use this version.
 
 *Step 5: bounds.* (a), (d), (f) and the bound for ∫|v|²f follow from (ii) and Section 5, for a.e. x; j² ≤ Pρ(x) by Cauchy–Schwarz. (e) follows from Proposition 5.5(ii), (6.2) and Fatou's lemma, (b) from (iii) with I = ℝ and (6.1). Finally f > 0 a.e. by Lemma 7.2(ii). ∎
 
@@ -264,7 +268,7 @@ By (i), the first term converges to ∬ξf∂_xχ dvdx. The last one tends to 0.
 
 ## 8. The limits at ±∞
 
-Let (ψ_m) be a dense sequence in the space of symmetric functions in C_c(𝒪), and d(μ,μ′) := Σ_m2^{−m}min(1,|∫ψ_mdμ−∫ψ_mdμ′|). For every n the map x ↦ f^n(x,·) is continuous for d. d(M₋,M₊) > 0. Let ϑ := d(M₋,M₊)/4.
+Let (ψ_m) be a sequence of symmetric functions in C_c(𝒪) with the following property: 𝒪 is the union of an increasing sequence of compact sets 𝖢_k contained in the interior of 𝖢_{k+1}, and for every k the ψ_m with support in 𝖢_{k+1} are dense, in the maximum norm, in the symmetric functions of C_c(𝒪) with support in 𝖢_k. Let d(μ,μ′) := Σ_m2^{−m}min(1,|∫ψ_mdμ−∫ψ_mdμ′|) for symmetric measures on 𝒪. For every n the map x ↦ f^n(x,·) is continuous for d. d(M₋,M₊) > 0. Let ϑ := d(M₋,M₊)/4.
 
 **Lemma 8.1.** *For every ϑ′ > 0 there are n(ϑ′) and 𝗁(ϑ′) > 0 such that for n ≥ n(ϑ′) and x₀ ∈ ℝ: if d(f^n(x₀,·),M_±) ≥ ϑ′ for both signs, then ∫_{x₀−1}^{x₀+1}𝔇(F^n)dx ≥ 𝗁(ϑ′).*
 *Proof.* Otherwise there are, for a sequence n → ∞, points x_n with d(f^n(x_n,·),M_±) ≥ ϑ′ and ∫_{x_n−1}^{x_n+1}𝔇(F^n)dx → 0. Apply Proposition 7.3. D(f(x,·)) = 0 for a.e. x ∈ (−1,1), so ff_* = f′f′_* and by Lemma 7.2 f(x,·) is a Maxwellian for a.e. x ∈ (−1,1). Hence Q(f,f) = 0 and ∂_xf = 0 on (−1,1)×𝒪. So f(x,·) = M does not depend on x ∈ (−1,1), and M has the fluxes (j,P,E), i.e. M ∈ {M₋,M₊}. But d(f(0,·),M_±) ≥ ϑ′ by (i). Contradiction. ∎
@@ -287,27 +291,27 @@ This proves (c). With Proposition 7.3, Theorems 5 and 6 are proved. ∎
 
 ## 9. Bounded density, Gaussian tails, strong limits (Theorem 7)
 
-In this section F = F^n is one of the orbits of Section 6 (so ∫𝔇dx ≤ H), except in 9.1, where F is any orbit. n ≥ n₀; constants c₈,c₉,… and R₂,R₃ depend on (j,P,E) only; o(1) → 0 as n → ∞, uniformly in the orbit and in x.
+In this section F = F^n is one of the orbits of Section 6 (so ∫𝔇dx ≤ H), except in 9.1 and 9.2, where F is any orbit. n ≥ n₀. In 9.1 and 9.3 the constants are absolute. In 9.2 and from 9.4 on, all constants (C, c, c₈, c₉, …, R₂, R₃) depend on (j,P,E) only, unless they are called absolute. o(1) → 0 as n → ∞, uniformly in the orbit and in x.
 
 **9.1. Gaussian tails.** *There are absolute constants c₄,C > 0 such that, with b₀ := c₄/a², Σ_iF_i(x)(e^{b₀e_i}−1) ≤ Cb₀P = Cc₄ρ_* for every orbit, all x and n ≥ n₀.*
-*Proof.* For an integer q ≥ 2 and b ∈ (0,b₀] let
+*Proof.* We assume c₄ ≤ 1 from the beginning, so that the constants below are absolute; at the end c₄ is made smaller. For an integer q ≥ 2 and b ∈ (0,b₀] let
 𝖾(t) := Σ_{p=1}^q(bt)^p/p!, 𝖾̂(t) := Σ_{p=2}^q(bt)^p/p!, 𝖤 := ΣF_i𝖾(e_i), 𝖨 := ΣF_i|v_i|𝖾(e_i), 𝖪 := ΣF_iξ_i𝖾̂(e_i).
 All constants below, and n₀, are independent of q and b. *Bootstrap hypothesis:* 𝖤(y) ≤ ρ(y)/16 for all y. We show that it implies
 (9.1) 𝖤(y) ≤ C₁₀bP for all y, C₁₀ absolute.
-Since P = a²ρ_* ≤ a²ρ, the right side is ≤ C₁₀c₄ρ ≤ ρ/32 if c₄ ≤ 1/(32C₁₀). The hypothesis holds for small b (F is bounded), sup_y𝖤/ρ is a continuous function of b; so (9.1) holds for b = b₀ and all q, and q → ∞ proves the claim.
+Since P = a²ρ_* ≤ a²ρ, the right side is ≤ C₁₀c₄ρ ≤ ρ/32 for c₄ := min(1,1/(32C₁₀)). The hypothesis holds for small b (F is bounded), sup_y𝖤/ρ is a continuous function of b; so (9.1) holds for b = b₀ and all q, and q → ∞ proves the claim.
 *Step 1.* Write z = |v|², z_* = |v_*|². By (2.5) with s = 2p, E_σ[𝖾̂(|v′|²)+𝖾̂(|v′_*|²)] ≤ Σ_{p=2}^q(2/(p+1))b^p(z+z_*)^p/p!. As (p−1)/(p+1) ≥ 1/3 and 2/(p+1) ≤ 2/3 for p ≥ 2, the binomial formula gives
 E_σ[𝖾̂(|v′|²)+𝖾̂(|v′_*|²)]−𝖾̂(z)−𝖾̂(z_*) ≤ −⅓(𝖾̂(z)+𝖾̂(z_*))+⅔𝖾(z)𝖾(z_*).
-Use (3.5) with φ_i = 𝖾̂(e_i). With g ≤ |v|+|v_*| the last term contributes at most ⅔𝖨𝖤 ≤ ρ𝖨/24. By Jensen's inequality Σ_jF_j𝐄_{ij}g ≥ ρ(|v_i|−a)−ϵρ ≥ ρ(½|v_i|−a1_{|v_i|<2a})−ϵρ. The set 𝒜^c contributes at most Σ_iF_i𝖾̂(e_i)Σ_jF_j𝐄_{ij}[gP_σ(𝒜^c)]; by (2.4) and the proof of (3.3), gP_σ(𝒜^c) ≤ 16η+C(1+min(z,z_*))/N, so this is ≤ o(1)ρ𝖤. The errors from the lattice and from κ_n are ≤ bPa·o(1)·ρ, because 𝖾̂ and 𝖾̂′ are bounded by b(1+N²)e^{b₀N²} on [0,N²] and ϵ,κ_n ≤ e^{−n³}. Finally 𝖾̂(t) ≤ C(ba²)bt for t ≤ 4a², |v|𝖾̂(z) = |v|𝖾(z)−b|v|³, m₃ ≤ CPa, and 𝖤 ≤ 𝖨/a+CbP. Dividing by ρ:
+Use (3.5) with φ_i = 𝖾̂(e_i). With g ≤ |v|+|v_*| the last term contributes at most ⅔𝖨𝖤 ≤ ρ𝖨/24. By Jensen's inequality Σ_jF_j𝐄_{ij}g ≥ ρ(|v_i|−a)−Cnϵρ ≥ ρ(½|v_i|−a1_{|v_i|<2a})−Cnϵρ. The set 𝒜^c contributes at most Σ_iF_i𝖾̂(e_i)Σ_jF_j𝐄_{ij}[gP_σ(𝒜^c)]; by (2.4) and the proof of (3.3), gP_σ(𝒜^c) ≤ 16η+C(1+min(z,z_*))/N, so this is ≤ o(1)ρ𝖤. The errors from the lattice and from κ_n are ≤ bPa·o(1)·ρ, because 𝖾̂ and 𝖾̂′ are bounded by b(1+N²)e^{b₀N²} on [0,N²] and ϵ,κ_n ≤ e^{−n³}. Finally 𝖾̂(t) ≤ C(ba²)bt for t ≤ 4a², |v|𝖾̂(z) = |v|𝖾(z)−b|v|³, m₃ ≤ CPa, and 𝖤 ≤ 𝖨/a+CbP. Dividing by ρ:
 d𝖪/dy ≤ −(1/12)𝖨+CbPa.
 As |𝖪| ≤ 𝖨, the argument of Step 2 of Proposition 5.4 gives |𝖪| ≤ CbPa and ∫_Y𝖨dy ≤ CbPa(1+|Y|). So ∫_Y𝖤dy ≤ CbP(1+|Y|).
-*Step 2.* For |v_i| ≥ 4a, L_i ≥ c₃ρ|v_i| (Step 3 of Proposition 5.4). By (2.6), whose constant does not depend on s, applied to every power, gE_σ[(𝖾(|v′|²)/|ξ′|)e^{−τ|v′|/2|ξ′|}] ≤ CK(τ)𝖾(𝓔), and 𝖾(z+z_*) ≤ (1+𝖾(z))(1+𝖾(z_*))−1. So, as for (5.4), Σ_i(𝖾(e_i)/|ξ_i|)e^{−τ|v_i|/|ξ_i|}𝖦_i ≤ CK(τ)(2ρ𝖤+𝖤²+bPρ) ≤ CK(τ)ρ(𝖤+bP). (Replacing 𝖾(e_i) by 𝖾(|v′|²) costs a factor ≤ 1+ϵe^{b₀N²+1}/η² ≤ 2.) With Duhamel's formula and Σ_{|v_i|<4a}F_i𝖾(e_i) ≤ CbP we get 𝖤(y) ≤ CbP+C∫_ℝK(c₃|y−y′|)𝖤(y′)dy′, and (9.1) follows from Step 1 as in the proof of Proposition 5.3. ∎
+*Step 2.* For |v_i| ≥ 4a we have (5.7). By (2.6), whose constant does not depend on s, applied to every power, gE_σ[(𝖾(|v′|²)/|ξ′|)e^{−τ|v′|/2|ξ′|}] ≤ CK(τ)𝖾(𝓔), and 𝖾(z+z_*) ≤ (1+𝖾(z))(1+𝖾(z_*))−1. So, as for (5.4), Σ_i(𝖾(e_i)/|ξ_i|)e^{−τ|v_i|/|ξ_i|}𝖦_i ≤ CK(τ)(2ρ𝖤+𝖤²+bPρ) ≤ CK(τ)ρ(𝖤+bP). (Replacing 𝖾(e_i) by 𝖾(|v′|²) costs a factor ≤ 1+Cnϵe^{b₀(N²+1)}/η² ≤ 2.) With Duhamel's formula and Σ_{|v_i|<4a}F_i𝖾(e_i) ≤ CbP we get 𝖤(y) ≤ CbP+C∫_ℝK(c₃|y−y′|)𝖤(y′)dy′, and (9.1) follows from Step 1 as in the proof of Proposition 5.3. ∎
 
 **9.2. Damping of all velocities.** *(i) L_i ≥ c₉ for all i ∈ 𝖵. (ii) L_i ≥ c₈ρ|v_i| if |v_i| ≥ 2400η.*
 *Proof.* Let δ, ℓ be as in Propositions 5.5, 5.6; ℓ ≥ c. First,
 (9.2) Σ_jF_j|v_j−w| ≥ 2c₁₁ for all w ∈ ℝ³ (v_j on its ring, average over the angle).
 Indeed c₀ ≤ Σξ_j|v_j−ue₁|²F_j ≤ (Σ|v_j−ue₁|F_j)^{1/2}(Σ|v_j|²|v_j−ue₁|³F_j)^{1/2}, and the last factor is bounded by the moment bounds; so Σ|v_j−ue₁|F_j ≥ 4c₁₁; and Σ|v_j−ue₁|F_j ≤ Σ|v_j−w|F_j+ρ|w−ue₁| ≤ 2Σ|v_j−w|F_j.
-(α) *|v_i| < δ/2.* Use only the targets with δ < |v_j| ≤ N/51. For them g ≥ |v_j|/2−ϵ, r ≥ δ/5, P_σ(𝒜) ≥ ½. So L_i ≥ ¼ℓ−o(1) ≥ c₁₂.
-(β) *All i.* For j ∈ 𝖲, Σ_{k,l}Γ_{ij}^{kl} ≥ ½𝐄_{ij}[g1_{g≥512η}], and Σ_{j∈𝖥}F_j(N+|v_j|) = o(1) by the moment bounds. So L_i ≥ ½Σ_jF_j𝐄_{ij}g−256ηρ−o(1) ≥ ½ρ|v_i−ue₁|−256ηρ−o(1).
+(α) *|v_i| < δ/2.* Use only the targets with δ < |v_j| ≤ N/51. For them g ≥ |v_j|/2−Cnϵ, r ≥ δ/5, P_σ(𝒜) ≥ ½. So L_i ≥ ¼ℓ−o(1) ≥ c₁₂.
+(β) *All i.* By (5.8), and since Σ_{j∈𝖥}F_j(N+|v_j|) = o(1) by the moment bounds, L_i ≥ ½Σ_jF_j𝐄_{ij}g−256ηρ−o(1) ≥ ½ρ|v_i−ue₁|−256ηρ−o(1).
 (γ) *|v_i| ≥ δ/2.* The targets with g < 512η have |v_j| ≥ δ/4, so their mass is ≤ C. So L_i ≥ ½Σ_jF_j𝐄_{ij}g−o(1) ≥ ½max(ρ|v_i−ue₁|,2c₁₁)−o(1).
 (α) and (γ) give (i). For (ii) let first |v_i−ue₁| ≥ ½|v_i|. If |v_i| ≥ δ/2, (γ) gives L_i ≥ ¼ρ|v_i|−o(1) ≥ ρ|v_i|/8. If 2400η ≤ |v_i| < δ/2, (β) gives L_i ≥ (¼−256/2400)ρ|v_i|−o(1); together with L_i ≥ c₁₂ this is ≥ cρ|v_i|. Now let |v_i−ue₁| < ½|v_i|. Then |v_i| ≤ 2u = 2j/ρ, so ρ|v_i| ≤ 2j and L_i ≥ c₉ ≥ (c₉/2j)ρ|v_i|. ∎
 
@@ -324,7 +328,7 @@ Choose X, depending only on (j,P,E), so large that the second and the fourth ter
 **9.5. The marginal in ξ.** *Σ_{i:ξ_i∈𝖩}F_i(x) ≤ R₃|𝖩| for every x and every interval 𝖩 with |𝖩| ≥ ϵ.*
 *Proof.* By 9.2(i), F_i(x) ≤ ∫₀^∞e^{−c₉t}𝖦_i(x−tξ_i)dt. If k is the lattice point belonging to z(v′), then ξ_k = ξ₀ means that ξ′ lies in a certain interval of length ϵ, so by (2.1) 𝐄[g1_{ξ_k=ξ₀}] ≤ ϵ. So Σ_{i:ξ_i=ξ₀}𝖦_i ≤ ϵρ²+κ_nρ ≤ 2ϵR₂² (κ_n ≤ ϵe^{−n³}, n ≥ n₀). Hence Σ_{i:ξ_i=ξ₀}F_i ≤ 2ϵR₂²/c₉. Sum over the ≤ 2|𝖩|/ϵ columns in 𝖩. ∎
 
-**9.6. Proof of Theorem 7(g)–(i).** Let f be the limit in 8.2. By Proposition 7.3(ii), 9.1, 9.4 and 9.5 the bounds in (g) and the first two bounds in (h) hold for a.e. x. The bound ν(f)(x,v) ≥ c(1+|v|) follows from ν(f) ≥ ρ|v−ue₁| ≥ ρ_*(|v|−a) and from (9.2) for f(x,·), whose proof uses only the fluxes and the moments.
+**9.6. Proof of Theorem 7(g)–(i).** Let f be the limit in 8.2. By Proposition 7.3(ii), 9.1, 9.4 and 9.5 the bounds in (g) and the first two bounds in (h) hold for a.e. x. The bound ν(f)(x,v) ≥ c(1+|v|) follows from ν(f) ≥ ρ|v−ue₁| ≥ ρ_*(|v|−a) and from (9.2) for f(x,·), whose proof uses only the fluxes and the moments; we decrease c₉ so that ν(f)(x,v) ≥ c₉(1+|v|).
 (i) By (h) and (g), ‖Q⁺(f,f)(x,·)‖_{L¹}+‖ν(f)f(x,·)‖_{L¹} ≤ C for a.e. x. As ∂_xf = ξ^{−1}Q(f,f), for a.e. x,x′ and every δ′ > 0
 ‖f(x,·)−f(x′,·)‖_{L¹} ≤ C|x−x′|/δ′+2·2δ′R₃,
 where the second term comes from {|ξ| ≤ δ′}. With δ′ = |x−x′|^{1/2}: ‖f(x,·)−f(x′,·)‖_{L¹(ℝ³)} ≤ C|x−x′|^{1/2} for |x−x′| ≤ 1. So after a change on a null set of x, f ∈ C^{1/2}(ℝ;L¹(ℝ³)), and all bounds hold for every x. If ‖f(x_k,·)−M₊‖_{L¹} ≥ ϵ′ for some x_k → ∞, then ‖f(x,·)−M₊‖_{L¹} ≥ ϵ′/2 on intervals of a fixed length around x_k, which contradicts (c). So f(x,·) → M_± in L¹(ℝ³) as x → ±∞. By (g), also ∫(e^{b₀|v|²}−1)M_±dv < ∞, and for b < b₀, R > 0
@@ -346,10 +350,11 @@ The mean of log₊(1/|V_⊥|) over the angle between v_⊥ and v_{*⊥} is ≤ C
 
 ## 10. Remarks
 
-1. *What the proof uses of the kernel.* The uniform law of ξ′ (three dimensions, isotropic scattering) enters in (2.1)–(2.3); the factor |v−v_*| is used three times: it cancels the density 1/g of ξ′, it makes the production of |ξ| quadratic in |v−v_*|, and it makes the dissipation of |v|^s control its flux. For Maxwell molecules with cut-off the first two points have analogues, the third one fails (the mean free path grows with |v|). For hard potentials |v−v_*|^γ, 0 < γ < 1, see the questions below.
+1. *What the proof uses of the kernel.* The uniform law of ξ′ (three dimensions, isotropic scattering) enters in (2.1)–(2.3); the factor |v−v_*| is used three times: it cancels the density 1/g of ξ′, it makes the production of |ξ| quadratic in |v−v_*|, and it makes the dissipation of |v|^s control its flux. For other kernels, for example cut-off Maxwell molecules or |v−v_*|^γ with 0 < γ < 1, at least one of these cancellations fails (for small relative velocities the gain term is then not bounded at fixed ξ; for Maxwell molecules the mean free path grows with |v|). We make no claim about them.
 2. *Relation to the known formulation.* An open-problem database (entry OP-00577, October 2026) asks for a nonnegative profile, continuous in x with values in L¹((1+|v|²)dv), with locally finite entropy, solving (1) in the sense of distributions, with f(x,·) → M_± in L¹((1+|v|²)dv). Theorem 7 gives this for every Mach number. (The kernel |(v−v_*)·ω|dω used there equals a constant times |v−v_*|dσ; the constant is removed by scaling x.)
 3. *The bound for the temperature.* By (g) the energy density and the tails are controlled by a² = (u₋+T₋/u₋)² alone, uniformly in the Mach number: ∫|v|²f ≤ C₀P. The constants are not computed.
-4. *Open:* uniqueness up to translation; monotonicity of ρ, u, T; smoothness and L^∞ bounds; rate of convergence for strong shocks; other kernels; stability.
+4. *Large Mach numbers.* The constants in (a)–(d), (g) that are called absolute are uniform in the Mach number. Those that depend on (j,P,E) are not: c₀/(Pa) behaves like Mach^{−2}.
+5. *Open:* uniqueness up to translation; monotonicity of ρ, u, T; smoothness and L^∞ bounds; rate of convergence for strong shocks; other kernels; stability.
 
 ---
 

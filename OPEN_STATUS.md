@@ -110,7 +110,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 173 catalogu
 | P135-Q1 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | STILL OPEN | N033: partial |
 | P135-Q2 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | STILL OPEN | N034: partial |
 | P137-Q3 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | STILL OPEN | N114: partial |
-| P137-Q4 | Gardner's Problem 7.6 (uniqueness) | STILL OPEN | N115: partial |
+| P137-Q4 | Gardner's Problem 7.6 (uniqueness) | STILL OPEN | N115: answered (disproved) |
 | P137-Q5 | the planar Barker–Larman problem | STILL OPEN | N116: answered (disproved) |
 | P137-Q7 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | STILL OPEN | N118: partial |
 | P139-Q2 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | STILL OPEN | N120: answered |
@@ -132,7 +132,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 173 catalogu
 | ATT-nazarov-sodin-nodal-component-questions | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | PARTIALLY SOLVED | N225: partial |
 | ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | PARTIALLY SOLVED | N084: partial |
 | ATT-nsv-allocation-basin-neighbours | / P037-Q3 / P037-Q5: Mean number of neighbouring basins ($8/3$) and of basins at a maximum ($8$) | PARTIALLY SOLVED | N065: answered (disproved); N067: answered |
-| P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED | N125: partial |
+| P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED | N125: answered |
 | P004-Q4 | Havin's question: log-integrability for Zygmund-lacunary spectra | PARTIALLY SOLVED | N128: answered (disproved) |
 | P011-Q1 | two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent? | PARTIALLY SOLVED | N004: answered |
 | P024-Q1 | operators that almost intertwine two singular unitary operators | PARTIALLY SOLVED | N013: partial |
@@ -857,7 +857,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 173 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the coefficient 1 in front of n−1 must survive when the frequencies fill the disc (Khovanskii–Yakovenko lose ℓ(Λ) ≍ √n, Tijdeman loses a factor 3 in front of n−1);
   suggested angle=first test numerically whether frequencies on a √n × √n grid can force (n−1) + K zeros in a disc of radius O(1) with K unbounded (this would disprove the conjecture); otherwise combine Hayman's local-valency method (l = 1) with a covering argument over scales.
 - 2026-12-22 (06:39 PT): literature status unchanged: PARTIALLY SOLVED. **Solved by this project** (sheet N125; hostile audit and blind reconstruction VALID, `targets/exponential-sum-zeros-2/AUDIT.md`): a sum of n exponentials with frequencies in a disc of radius Δ has at most (n−1) + CΔr zeros, counted with multiplicity, in every disc of radius r, C absolute (C = 3500 is admissible). So Problem 1 holds for all n, l with one absolute δ > 0; the form P005-Q2 (|z−z_j| ≥ γ(j−(n−1))/(n−1)) too; and the Chebyshev excess of Khovanskii and Yakovenko (1996, §3.4) stays bounded for bounded sets of frequencies and points. Open, and stronger than the problem: at most n−1 zeros in discs of radius εn (hypothesis (H), stable non-vanishing of the HCIZ integral). Corrections to the block above: the constant in Khovanskii–Yakovenko, Theorem 2, (1.10c), is (2/π)(√#Λ + 1), not 2(√#Λ + 1); Voorhoeve's δ = 1/8 is on p. 28, not p. 29, of van der Poorten's survey. Added: Voorhoeve (Math. Z. 151 (1976)): at most 2(n−1) + (4/π)r zeros.
-- Our progress (verified, from `problems.yaml`): N125 — partial; see [sheet](problems/N125-zeros-of-exponential-sums-with-bounded-complex-f/problem.pdf), `targets/exp-sum-zeros/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N125 — answered; see [sheet](problems/N125-zeros-of-exponential-sums-with-bounded-complex-f/problem.pdf), `targets/exponential-sum-zeros-2/AUDIT.md`.
 
 ### P004-Q2: Level sets of Cauchy integrals of measures: projections and capacity
 - Statement: Let Q_y = {z : |C_μ(z)| > y}. (a) Is m_1(P_ϰ(Q_y)) ≤ A‖μ‖/y for every finite complex measure μ on ℂ, every y > 0 and every line ϰ (P_ϰ = orthogonal projection onto ϰ)? (b) Can the capacity of Q_y be estimated in terms of ‖μ‖/y?
@@ -4878,7 +4878,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 173 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the same as for P137-Q3;
   suggested angle=none.
 - 2026-12-22 (06:34 PT): **answered by this project: NO.** Smooth origin-symmetric convex bodies K₁ ≠ K₂ of positive curvature in ℝ³ with equal perimeters of all central sections, K₁ of revolution and K₂ not; two different proofs; hostile audit and blind reconstruction (level 1) VALID (`targets/central-section-perimeters-2/AUDIT.md`). Searches of 22 December 2026 (arXiv 6 queries, OpenAlex: works citing the survey and the article of Ryabogin–Yaskin–Zvavitch, Zenodo, 8 web searches): no earlier answer in the literature. Open: constant perimeters (P137-Q3), convex bodies close to the ball only in the Hausdorff metric, ℝⁿ with n ≥ 4.
-- Our progress (verified, from `problems.yaml`): N115 — partial; see [sheet](problems/N115-gardner-s-problem-7-6-uniqueness/problem.pdf), `targets/central-section-perimeters/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N115 — answered (disproved); see [sheet](problems/N115-gardner-s-problem-7-6-uniqueness/problem.pdf), `targets/central-section-perimeters-2/AUDIT.md`.
 
 ### P137-Q5: the planar Barker–Larman problem
 - Statement: If convex bodies K₁, K₂ ⊂ R² contain the closed unit disc in their interiors, and every line tangent to the unit circle cuts chords of equal length from K₁ and K₂, must K₁ = K₂?

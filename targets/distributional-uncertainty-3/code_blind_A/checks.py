@@ -2,8 +2,7 @@
 # Blind reconstruction A (N131): numerical evidence only, no proof depends on it.
 #  1  delta(E,I) for E an interval: top eigenvalue of time-frequency limiting (Nystrom, high precision) vs. the bounds
 #  2  delta(E,I) for E a union of intervals (fragmented) vs. an interval of the same measure, and vs. exp(-pi b |E|)
-#  3  sup over G of the harmonic majorant h_G (= mean exit time of the Cauchy process) vs. |G|/2, G = random unions of intervals
-#  4  the test function of Section 5: closed form via Lommel's theorem, and the ratio tail/total vs. beta^(1/2) e^(-2 beta)
+#  3  the test function of Section 3 of the report (the mean exit times are tested in exit_time.py): closed form via Lommel's theorem, and the ratio tail/total vs. beta^(1/2) e^(-2 beta)
 import mpmath as mp, random, math
 mp.mp.dps = 25
 print('Curated by Paata Ivanisvili\n')
@@ -62,41 +61,7 @@ for a in (2, 3, 4):
         print('   a=%d pieces=%d gaps=%s  delta=%s  ratio to interval=%.4f  delta/exp(-pi a)=%.2f' % (a, k, [round(g, 3) for g in gaps], mp.nstr(d, 5), float(r), float(d / lb)))
     print('   a=%d smallest ratio %.4f' % (a, float(worst)))
 
-print('3. G = union of n intervals; h_G(x) = Im Phi(x), Phi\' = P/sqrt(R), P monic of degree n with vanishing gap periods and no 1/z term; sup h_G vs |G|/2')
-def hG_sup(ivs):
-    n = len(ivs); al = [mp.mpf(i[0]) for i in ivs]; be = [mp.mpf(i[1]) for i in ivs]
-    def Rabs(t):
-        p = mp.mpf(1)
-        for a_, b_ in zip(al, be): p *= (t - a_) * (t - b_)
-        return abs(p)
-    # unknowns p_0..p_{n-1}: P(t) = t^n + sum p_k t^k
-    rows, rhs = [], []
-    for k in range(n - 1):  # gap (be[k], al[k+1]): integral of P/sqrt|R| = 0
-        lo, hi = be[k], al[k + 1]
-        row = [mp.quad(lambda t: t ** j / mp.sqrt(Rabs(t)), [lo, hi]) for j in range(n)]
-        rows.append(row); rhs.append(-mp.quad(lambda t: t ** n / mp.sqrt(Rabs(t)), [lo, hi]))
-    # no 1/z term at infinity: P(z)/sqrt(R(z)) = 1 + 0/z + ...; sqrt(R) = z^n (1 - s1/(2z) + ...), s1 = sum of endpoints
-    s1 = sum(al) + sum(be)
-    row = [mp.mpf(0)] * n; row[n - 1] = mp.mpf(1); rows.append(row); rhs.append(-s1 / 2)
-    p = mp.lu_solve(mp.matrix(rows), mp.matrix(rhs))
-    P = lambda t: t ** n + sum(p[j] * t ** j for j in range(n))
-    best = mp.mpf(0)
-    for a_, b_ in zip(al, be):
-        F = lambda x: abs(mp.quad(lambda t: P(t) / mp.sqrt(Rabs(t)), [a_, x]))
-        for s in range(1, 40):
-            x = a_ + (b_ - a_) * s / 40
-            best = max(best, F(x))
-    return best
-random.seed(3)
-for trial in range(8):
-    n = random.choice([2, 3, 4]); ivs, pos = [], 0.0
-    for i in range(n):
-        l = random.random() * 2 + 0.1; ivs.append((pos, pos + l)); pos += l + random.choice([0.01, 0.2, 1.0, 5.0]) * random.random()
-    s = sum(i[1] - i[0] for i in ivs)
-    sup = hG_sup(ivs)
-    print('   n=%d |G|=%.3f  sup h_G=%.4f  |G|/2=%.4f  ratio=%.4f' % (n, s, float(sup), s / 2, float(sup) / (s / 2)))
-
-print('4. test function: f(x) = int_{-1}^1 (1-t^2)^(nu/2) I_nu(beta sqrt(1-t^2)) e^{ixt} dt vs sqrt(2 pi) beta^nu Lambda_{nu+1/2}(x^2-beta^2)')
+print('3. test function: f(x) = int_{-1}^1 (1-t^2)^(nu/2) I_nu(beta sqrt(1-t^2)) e^{ixt} dt vs sqrt(2 pi) beta^nu Lambda_{nu+1/2}(x^2-beta^2)')
 nu = mp.mpf(-1) / 4; mu = nu + mp.mpf(1) / 2
 def Lam(w):
     if w > 0: return mp.besselj(mu, mp.sqrt(w)) / w ** (mu / 2)

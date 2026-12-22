@@ -1,6 +1,6 @@
 """Second paper audit of version 2, Section 11: largest values of computed solutions (own code, RK4, copy closure, step 0.02).
 Part 1: the initial values of code/chain_numerics.py (record data), f = 1.  Part 2: the front.  Part 3: random initial values in [0,1]."""
-import re, sys, numpy as np
+import os, re, numpy as np
 def peak(u,f,T,dt,every=2):
     """u: (samples, sites); f(t): value or vector over samples. Returns the largest value per sample over sites < n-20, with site and time."""
     u=np.atleast_2d(u).astype(float); m,n=u.shape; pk=np.zeros(m); at=[(0,0.)]*m; t=0.
@@ -12,7 +12,7 @@ def peak(u,f,T,dt,every=2):
             for a in np.nonzero(x>pk)[0]: pk[a]=x[a]; at[a]=(int(j[a]),round(t,3))
         k1=F(u,t);k2=F(u+dt/2*k1,t+dt/2);k3=F(u+dt/2*k2,t+dt/2);k4=F(u+dt*k3,t+dt); u=u+dt/6*(k1+2*k2+2*k3+k4); t+=dt
     return pk,at
-src=open('../code/chain_numerics.py').read(); rec=np.array([float(x) for x in re.search(r'record = np\.array\(\[(.*?)\]',src,re.S).group(1).replace('\n',' ').split(',')])
+src=open(next(p for p in('../code/chain_numerics.py','../version_1/code/chain_numerics.py') if os.path.exists(p))).read(); rec=np.array([float(x) for x in re.search(r'record = np\.array\(\[(.*?)\]',src,re.S).group(1).replace('\n',' ').split(',')])
 u=np.zeros((1,160)); u[0,:len(rec)]=rec; p,a=peak(u,lambda t:1.,12,.001,1); print(f"record data, f=1, t<=12: {p[0]:.7f} at site {a[0][0]}, t={a[0][1]} (paper: 1.44614..., j=10, t=5.118)",flush=True)
 p,a=peak(np.zeros((1,140)),lambda t:1.,56,.002,1); print(f"front, f=1, zero data, t<=56: {p[0]:.7f} at site {a[0][0]}, t={a[0][1]} (paper: 1.40069...)",flush=True)
 rng=np.random.default_rng(12)

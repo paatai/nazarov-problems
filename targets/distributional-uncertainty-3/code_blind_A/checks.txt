@@ -29,16 +29,7 @@ Curated by Paata Ivanisvili
    a=4 pieces=2 gaps=[0.282]  delta=0.0038321  ratio to interval=66.9399  delta/exp(-pi a)=1098.86
    a=4 pieces=2 gaps=[0.953]  delta=0.0069588  ratio to interval=121.5590  delta/exp(-pi a)=1995.46
    a=4 smallest ratio 8.6923
-3. G = union of n intervals; h_G(x) = Im Phi(x), Phi' = P/sqrt(R), P monic of degree n with vanishing gap periods and no 1/z term; sup h_G vs |G|/2
-   n=2 |G|=2.593  sup h_G=1.3312  |G|/2=1.2966  ratio=1.0267
-   n=3 |G|=3.975  sup h_G=2.3838  |G|/2=1.9875  ratio=1.1994
-   n=4 |G|=2.808  sup h_G=1.4480  |G|/2=1.4038  ratio=1.0315
-   n=3 |G|=1.630  sup h_G=2.5587  |G|/2=0.8151  ratio=3.1392
-   n=4 |G|=5.118  sup h_G=2.3424  |G|/2=2.5592  ratio=0.9153
-   n=4 |G|=2.944  sup h_G=1.6539  |G|/2=1.4722  ratio=1.1234
-   n=2 |G|=1.875  sup h_G=0.9387  |G|/2=0.9376  ratio=1.0012
-   n=2 |G|=2.583  sup h_G=1.2932  |G|/2=1.2914  ratio=1.0014
-4. test function: f(x) = int_{-1}^1 (1-t^2)^(nu/2) I_nu(beta sqrt(1-t^2)) e^{ixt} dt vs sqrt(2 pi) beta^nu Lambda_{nu+1/2}(x^2-beta^2)
+3. test function: f(x) = int_{-1}^1 (1-t^2)^(nu/2) I_nu(beta sqrt(1-t^2)) e^{ixt} dt vs sqrt(2 pi) beta^nu Lambda_{nu+1/2}(x^2-beta^2)
    beta=3.0 x=0.5  direct=6.74682574551 closed=6.74682574551
    beta=3.0 x=2.0  direct=4.09256361839 closed=4.09256361839
    beta=3.0 x=3.3  direct=1.16588550305 closed=1.16588550305

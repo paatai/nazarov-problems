@@ -30,13 +30,13 @@ Notation: B_K = centred ball with |B_K| = |K|, V_k(K) = |{|(‖·‖_K^{−n+k})
 Part 2: the case dist = 0; one phrase in Lemma 2; two credits.
 
 **Known and new.** Known: the polar centroid inequality (Lutwak–Zhang), the affine fractional L² argument (Haddad–Ludwig), the sharp inequality on the sphere (Lieb, Beckner), the local theorem in the Banach–Mazur distance (Yaskin), the scheme of the stability proof (Bianchi–Egnell, Christ). New as far as two readers can tell (searches of 22 December 2026):
-Theorem A for k ≥ 2, the moment bound as a statement on I_kK, Theorem B for k ≥ 2, Theorem C, Corollary D.
+Theorem A for k ≥ 2, the moment bound as a statement on I_kK, Theorem B for k ≥ 2, Theorem C and Corollary D for n ≥ 3 and k ≠ 1. (Corrected 06:42 PT; the first version had Theorem C and Corollary D without a restriction. For k = 1 Theorem C is known, even for all star bodies: a central projection turns it into an inequality for the Radon transform on ℝ^{n−1}, and A. Drouot proved this inequality with a quadratic remainder, J. Funct. Anal. 268 (2015), 1241–1276, arXiv:1205.3251, Theorem 2; found by paper audit 1, read in the source by the recorder.)
 
 **Open.** The conjecture for k < n/2, k ∤ n, first case (5,2). Theorem C is local; δ and η are not explicit.
 
 **Numerics (evidence only).** Three independent sets of programs (`code_A2/`, `code_audit_A/`, `code_audit_A2/`, `code_blind_A/`, `code_blind_A2/`): no violation of any claim, nor of the conjecture.
 
-## Part 3: Theorem E and Proposition G VERIFIED (recorded 06:12 PT); Theorem H audited once
+## Part 3: Theorem E and Proposition G VERIFIED (recorded 06:12 PT); Theorem H: hostile audit and both paper audits, no blind reconstruction
 
 | File | md5 | |
 |---|---|---|
@@ -49,8 +49,14 @@ Theorem A for k ≥ 2, the moment bound as a statement on I_kK, Theorem B for k 
   For odd m ≥ 3 the same for all K with nonnegative transform: proof by the blind reader (Section 6), checked by the recorder; for m > n, where the condition always holds, also in the audit.
   Two proofs of the stability at k = n/m: with Christ's theorem on almost equality in Riesz's inequality (constructor); elementary for star-shaped sets, with compactness and Burchard's theorem (blind).
 - *Proposition G.* |I_k(I_kK)|/|I_kK|^{(n−k)/k} ≥ |I_kK|/|K|^{(n−k)/k}, with equality only if I_k(I_kK) is a dilate of K; the same for the iteration on functions.
-- *Theorem H* (the ellipsoids attract every K with small d(K) under K → I_kK, if all iterates exist): **audited once** (VALID with fix 1), not part of the blind reconstruction. Not on the sheet and not in the index.
-- The remark in Section 2 (Radon transform form of the conjecture) was checked by the auditor only; not on the sheet.
+- *Theorem H* (the ellipsoids attract every K with small d(K) under K → I_kK, if all iterates exist): audited (VALID with fix 1), not part of the blind reconstruction. Since then both paper audits have checked the proof line by line (Theorems 6(b) and 7.3(b) of the paper) and found it correct. It is in the paper; the sheet only says that the paper treats it, and it is not in the index. (06:42 PT)
+- The remark in Section 2 (Radon transform form of the conjecture) was checked by the auditor and by both paper audits (Remark 7.5 of the paper).
 
 **Fixes** (applied: `Errata after the audit` in `constructor_A3.md`): a false pointwise bound in the proof of Theorem H (the norm bound that is used is true), a sign in the same proof, two credits (Christ, arXiv:1506.00153, Theorem 2.6, for the scheme of E; class reduction of Schneider and Lutwak for G), the name of one inequality in Lemma 6.
-**New as far as two readers can tell:** Theorem E for n ≥ 3 (for n = 2 it is Lieb's inequality on the circle), Proposition G for k ≥ 2 as a statement on I_kK. **Open:** ε is not explicit; no pair of integers (n,k) with k ∤ n is reached; the first open case is still (5,2).
+**New as far as two readers can tell:** Theorem E for n ≥ 3, except for the inequality V_k(K) ≤ V_k(B_K) with k < 1 if n is a power of 2; Proposition G for k ≥ 2 as a statement on I_kK. (Corrected 06:42 PT. For n = 2^j and all real 0 < k < 1 the inequality was known: `paper/busemann-k-intersection`, Remark 7.3; for n = 2 it is Lieb's inequality on the circle. So the sentence "for n ≥ 3 these are the first real k with n/k not an integer" in `constructor_A3.md` is false for n = 4, 8, 16, …; found by paper audit 2.) **Open:** ε is not explicit; no pair of integers (n,k) with k ∤ n is reached; the first open case is still (5,2).
+
+## Paper (22 December 2026, 06:42 PT)
+
+`paper/busemann-k-intersection-local`, *Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids*: FINAL, 12 pages, `main.tex` f13bda29499191f064e7698a262c300b. Both paper audits: ACCEPT WITH FIXES (0 fatal; 3 and 1 major points, all about the abstract, credits and priority; 17 and 18 minor), all fixes applied. No theorem or proof was found wrong.
+It contains Theorems A, B, C, C′, Corollary D, the moment bound, Theorem E for even m (the inequality with its equality cases, without the remainder), Proposition G, Theorem H and the remark on the Radon transform. Not in the paper: the remainder in Theorem E and the case of odd m; both are on the sheet N118, item (9).
+The proof of Theorem E in the paper uses a theorem of Christ from an unrefereed preprint (arXiv:1506.00157), and the introduction says so. The proof on the sheet does not need it.

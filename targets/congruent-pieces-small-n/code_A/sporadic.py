@@ -87,7 +87,8 @@ class Shape:
         s.basis=[]                                                                # closed polygons: free sides 3..k
         for f in range(2,s.k):
             v=[s.F.zero() for _ in range(s.k)]; v[f]=s.F.one(); v[1]=-(s.sin[f]/s.sin[1]); v[0]=-(v[1]*s.cos[1]+s.cos[f]); s.basis.append(v)
-        for v in s.basis:
+        for v in s.basis:                                                         # integral at all primes >= 5
+            assert all(set(sympy.factorint(x.denominator))<={2,3} for y in v for x in y.v)
             assert sum((a*b for a,b in zip(v,s.cos)),s.F.zero()).iszero() and sum((a*b for a,b in zip(v,s.sin)),s.F.zero()).iszero()
     def B(s,v,w):
         r=s.F.zero()
@@ -147,6 +148,7 @@ for al in [(1,6,8,9),(1,6,9,8),(1,8,6,9),(2,3,8,11),(2,3,11,8),(2,8,3,11)]:
             for j in range(i+1,4): r=tadd(r,tmul(tadd(tmul(v[i],w[j]),tmul(w[i],v[j])),tk(S.w(S.th[j]-S.th[i])*Fr(1,2))))
         return r
     v1,v2=vec(1),vec(-1); a,b,c=B(v1,v1),[x*2 for x in B(v1,v2)],B(v2,v2); N=[]
+    assert all(set(sympy.factorint(x.denominator))<={2,3} for q in (a,b,c) for y in q for x in y.v)
     for i,j in itertools.combinations(range(4),2):
         r=(a[i]*c[j]-c[i]*a[j])*(a[i]*c[j]-c[i]*a[j])-(a[i]*b[j]-b[i]*a[j])*(b[i]*c[j]-c[i]*b[j]); N.append(factor(r.norm()))
     good=[f for f in N if f!='ZERO' and all(p in (2,3) for p in f)]; assert good

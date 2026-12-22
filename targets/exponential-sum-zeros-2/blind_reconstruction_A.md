@@ -8,7 +8,7 @@ All times are Pacific time, 22 December 2026.
 
 - Start 04:56 with `blind_statements_A.md` only (level 1).
 - Level 1 version saved 06:01. It had complete reductions of Corollaries 2, 3, 4 to Theorem 1, but NOT a proof of Theorem 1. What was proved of Theorem 1 at that moment is kept in Section 6.
-- `blind_hints_A.md` (level 2) opened at 06:11, 75 minutes after the start; the last 7 of these 75 minutes were a pause, not work. The proof of Theorem 1 in Section 3 was found after that and follows the hints. So Theorem 1 is a LEVEL 2 reconstruction. The hints give the plan (divided differences, Cauchy estimates on two circles, centring, Mρ a small multiple of n) and pose the choice of M and ρ as a question; the formulas, the estimates, the choice of M and ρ and the case N > 2n were worked out here.
+- `blind_hints_A.md` (level 2) opened at 06:11, 75 minutes after the start; the last 7 of these 75 minutes were a pause, not work. The proof of Theorem 1 in Section 3 was found after that (06:11–06:20), written out at 06:36, and follows the hints. So Theorem 1 is a LEVEL 2 reconstruction. The hints give the plan (divided differences, Cauchy estimates on two circles, centring, Mρ a small multiple of n) and pose the choice of M and ρ as a question; the formulas, the estimates, the choice of M and ρ and the case N > 2n were worked out here.
 - Not opened: every other file of the folder (in particular `blind_reconstruction_B.md`), the other folders on the subject, the sheet, papers of this project, git history.
 - Literature: see Section 8.
 
@@ -192,6 +192,19 @@ What was missing at level 1: a bound (n−1) + O(1 + Δr) for roots that are spr
 
 `code_blind_A/explore_excess.py`, output `explore_excess.txt` (from level 1): n ∈ {6, 10, 16, 24}, four root configurations, n−1 prescribed zeros in four patterns in |z| ≤ r, r ∈ {1, 3, 6}; all zeros in |z| ≤ r counted by the argument principle with 120 digits. The excess over n−1 is 0 except for n = 6, r = 6 (at most 2) and n = 10, r = 6 (at most 1). This is consistent with Theorem 1 and says nothing about the size of the best C.
 
-## 8. Literature
+## 8. Literature (searched 06:40–06:42, after the proofs of Sections 3 and 4 had been saved)
 
-Not searched yet; the search follows after this version has been saved.
+Ten web searches and the texts they returned. No text from a copy of this repository appeared in the results.
+
+Verdict: I did not find Theorem 1, that is (n−1) + CΔr with an absolute constant C, in the literature. This is a short search, not a proof of novelty. The closest results, with n the number of exponentials counted with multiplicity:
+
+- R. Tijdeman, On the number of zeros of general exponential polynomials, Indag. Math. 33 (1971): 3(n−1) + 4Δr (corollary (2.3)); at most n−1 zeros if Δr ≤ min(n^{−2}, 24^{−2}) (Theorem 2); at most (1+ε)n zeros if Δr/n is small in terms of ε (Theorem 3).
+- M. Waldschmidt (1974): 2(n−1) + 5Δr, and M. Voorhoeve, On the oscillation of exponential polynomials, Math. Z. 151 (1976), 277–294: 2(n−1) + (4/π)Δr. Both as quoted in A. J. van der Poorten, On the number of zeros of functions, Enseign. Math. 23 (1977); I did not see the originals.
+- W. K. Hayman, Differential inequalities and local valency, Pacific J. Math. 44 (1973), Theorem 7: at most n−1 zeros in a disc of radius Δ^{−1} max(0.025, 0.15 n^{−1/2}). This confirms the quotation in the statements file.
+- A. Khovanskii, S. Yakovenko, Generalized Rolle theorem in ℝⁿ and ℂ, J. Dynam. Control Systems 2 (1996), 103–123, Theorem 2: for a bounded convex domain U and a spectrum Λ, at most (n−1) + s zeros in U with the "Chebyshev excess" s ≤ (1/π) L(Λ) diam U ≤ (2/π)(√#Λ + 1) diam Λ diam U. This also confirms the quotation.
+- Later papers with a constant larger than 1 in front of n: A. Brudnyi, Bernstein type inequalities for quasipolynomials, J. Approx. Theory 112 (2001), quotes 4(n−1) + 3Δr; arXiv:2606.24823 (June 2026), Lemma B.1, has C(n + Δr).
+
+Two remarks for the record.
+
+1. Section 3.4 of the paper of Khovanskii and Yakovenko says: "It is not clear for the moment whether the Chebyshev excess indeed increases to infinity as #Λ → ∞." Corollary 4(a) answers this: the excess is at most C diam Λ diam U for every n. It does not increase to infinity when diam Λ and diam U stay bounded.
+2. A possible misreading. Formula (3.4) of the same paper quotes from Voorhoeve the bound (n−1) + (1/π) diam U diam Λ. This is a bound for the excess s, not for the number of zeros; for the number of zeros it means 2(n−1) + O(diam U diam Λ). So it is weaker than Theorem 1.
