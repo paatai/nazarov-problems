@@ -53,4 +53,4 @@ These results give nothing new on N142; the constructor says the same (Section 6
 ## Statements in earlier papers
 Nothing is wrong. `paper/large-spaces/main.tex`, line 499, explains why closeness in ℓ² "gives no lower bound for |v_j|" on small coordinates if d(K) ≥ 1−δ; Theorem 1 now gives such a bound in all dimensions with ln(em) ≤ exp(c_0/√δ). The sentence "We do not know whether φ*(c) < ∞ for some c < 1" stays true. Not changed.
 
-Recorded on the sheet N141 (partial) at 09:05 PT, 22 December 2026.
+Recorded on the sheet N141 (partial) at 09:04 PT, 22 December 2026.

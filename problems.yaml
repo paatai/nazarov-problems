@@ -1369,6 +1369,7 @@ problems:
   - Cantor sets
   - duality by the Fourier transform
   recorded: '2026-12-22 09:03 PT'
+  recorded_commit: '05f84263'
 - id: N042
   slug: is-the-pivotal-condition-necessary-for-two-weigh
   title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -1454,6 +1455,7 @@ problems:
   - null forms
   - Cantor sets
   recorded: '2026-12-22 09:03 PT'
+  recorded_commit: '05f84263'
 - id: N046
   slug: david-semmes-problem-in-codimension-1-ad-regular
   title: David–Semmes problem in codimension > 1 (AD-regular case)
@@ -1894,6 +1896,7 @@ problems:
   - three-point kernels
   - area of a triangle
   recorded: '2026-12-22 09:03 PT'
+  recorded_commit: '05f84263'
 - id: N057
   slug: integer-dimensional-analogue-is-the-girela-sarri
   title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
@@ -1959,6 +1962,7 @@ problems:
   - Jones energy
   - T1 theorem
   recorded: '2026-12-22 09:03 PT'
+  recorded_commit: '05f84263'
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures

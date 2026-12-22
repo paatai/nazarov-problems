@@ -69,4 +69,4 @@ New as far as we can tell (searches of 22 December 2026 by the constructor and t
 - C1 for parallelepipeds: can strictly convex solutions converge to a cube modulo linear maps?
 - d ≥ 4: the classification beyond polytopes and bodies of revolution. The first proof of C1 uses Π²K ⊂ 2^d|K|^{d−2}K for zonoids, which is open for d ≥ 4 (Saroglou, Conjecture 1.3).
 
-Recorded on the sheet N108 on 22 December 2026, 09:01 PT.
+Recorded on the sheet N108 on 22 December 2026, 09:04 PT.

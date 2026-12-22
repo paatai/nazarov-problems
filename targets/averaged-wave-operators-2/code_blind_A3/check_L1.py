@@ -55,3 +55,30 @@ for k in (1, 2):
 print("c. comparison: a measure satisfying (c) at the tested scale (tight clusters, no pairs at distance ~scale)")
 x = np.concatenate([np.linspace(0, 1e-5, 8) + 2 * np.pi * j / 8 for j in range(8)])
 run(x, np.ones(len(x)), 1e-2, "scale 0.01")
+
+print("d. adjoint condition: g = conj sign of D_N(S^M)1, ||S*^M (conj g)||_L2 and ||S^M 1||_L2 along the scales")
+
+
+def adj(x, w, scale, cM, cN, label):
+    w = np.asarray(w, float) / np.sum(w)
+    one = np.sqrt(w)
+    S = (np.eye(len(x)) - np.outer(one, one)) @ np.diag(np.exp(1j * x))
+    T = x[:, None] - x[None, :]
+    M = max(1, int(round(cM / scale)))
+    N = max(1, int(round(cN / scale)))
+    SM = np.linalg.matrix_power(S, M)
+    v = (SM @ one) / one
+    Dv = -(Phi(N, T) * (v[:, None] - v[None, :])) @ w
+    g = np.conj(Dv) / np.maximum(np.abs(Dv), 1e-300)
+    coef = np.sum(g * Dv * w)
+    a = np.linalg.norm(SM.conj().T @ (np.conj(g) * one))
+    print(f"   {label}: |<D_N(g S^M)1,1>| = {abs(coef):.4f}, ||S^M 1|| = {np.linalg.norm(SM @ one):.4f}, "
+          f"||S*^M conj(g)|| = {a:.4f}")
+
+
+x = cantor(9)
+for k in range(1, 7):
+    adj(x, np.ones(len(x)), 3.0 ** (-k), 3.0, 2.0, f"Cantor, scale 3^-{k}")
+x = np.sort(eps @ r)
+for k in (1, 2):
+    adj(x, np.ones(len(x)), r[k], 0.5, 2.0, f"Bernoulli, scale r_{k + 1}")
