@@ -4100,7 +4100,7 @@ problems:
   - Nash–Moser theorem
   - local uniqueness near the ball
   recorded: '2026-12-22 06:42 PT'
-  recorded_commit: '41e6fac1'
+  recorded_commit: 'ed4f9473'
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem

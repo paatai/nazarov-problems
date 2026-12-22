@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `paper/uniform-density-zero-spectrum` (problem N161), draft 1
 
-FIRST VERSION, 22 December 2026, 07:20 PT. Audited: `main.tex` md5 `f62bc7b28ce7e754944c16a339c26422`, `main.pdf` md5 `3d9182e1ba69e16d223ec37feca721cd`, 18 pages. The report of the other auditor was not opened. `main.tex` was not changed.
+FINAL VERSION, 22 December 2026, 07:20 PT. Audited: `main.tex` md5 `f62bc7b28ce7e754944c16a339c26422` (the same at the start and at the end), `main.pdf` md5 `3d9182e1ba69e16d223ec37feca721cd`, 18 pages. The report of the other auditor was not opened. `main.tex` was not changed.
 
 ## Verdict: ACCEPT WITH FIXES
 
@@ -34,7 +34,7 @@ I read every proof line by line and derived every estimate again.
 | Remarks 7.3, 8.1, 8.2 | writer only | correct, with the reasons given. 7.3(a): v(r) ≥ v(nr)/n and the continuity of v. 7.3(c): if every F_r were a translate of 1_S, then rα₀ ∈ 2πℤ for all r, so α₀ = 0 |
 | Remark 8.3 | no proof claimed | the formula is right; the description is plausible and marked as a description |
 
-The eight points of `STATUS.md`, "Points that a referee should check first", are in order.
+The seven points of `STATUS.md`, "Points that a referee should check first", are in order. I read Lemma 3.1, Section 4, Section 5 and Section 6.1 a second time after the report was written, and found nothing new.
 
 ## 3. Findings (all MINOR)
 
@@ -63,11 +63,15 @@ In order. Author line and PDF author are exactly "Curated by Paata Ivanisvili"; 
 
 ## 7. Optional: Theorem 2 for functions of class C⁴
 
-`code_audit2/optional_1.diff` (md5 `a9be3edf3aad85048dadaa7b04c66348`; after `fixes.diff`; compiled without warnings, 18 pages). **It needs a second check before it is used.** It answers a part of Problem 4 (which continuous functions with compact support can be corrected with an arbitrary ω → ∞).
+`code_audit2/optional_1.diff` (md5 `503a6563441975b692ca8c4cb49fdc26`; to be applied after `fixes.diff`; compiled without warnings, 18 pages): a new Remark 8.4 and one sentence after Problem 4. **It needs a second check before it is used.** It answers a part of Problem 4 (which continuous functions with compact support can be corrected with an arbitrary ω → ∞).
 
 > Theorem 2 holds for every f ∈ C⁴(ℝ) with compact support.
 
 *Proof.* Four integrations by parts give |c_{j,m}(f)| ≤ C_f(1+|j|)^{−12}(1+|m|)^{−4}, since κ̌ is a Schwartz function. f̂ is smooth, so the expansion (2.4) holds for f. Take η_{(j,m)} = cδ(1+|j|)^{−2}(1+|m|)^{−4/3} with 2Σ_rη_r ≤ δ. Then Ξ₀(t) ≤ C_fδ^{−2}(1+|t|)^{−6}Σ_{j,m}(1+|j|)^{−12+4+6}(1+|m|)^{−4+8/3}, and both exponents are less than −1. The rest of Section 5.1 uses only (5.2), 2Σ_rη_r ≤ δ and f ∈ C₀∩L¹. ∎
+
+> In Theorem 2 and in this extension F has an integrable Fourier transform. So the construction cannot give all continuous functions with compact support.
+
+*Proof.* F = −Σ_p h_p in the sense of tempered distributions, and the Fourier transform of h_p has an L¹ norm of at most CK_pα_p ≤ Cα_pη_p^{−2}. By (4.13) and η_p ≤ η_r for p ∈ 𝒫_r the sum over p is at most CΣ_r|c_r|η_r^{−2} < ∞. By Olevskii's Theorem 2.1 with p = 1 (opened: [Ol], p. 194) there is a function h in the Hölder class of order ½ on the circle that agrees with a function with an absolutely convergent Fourier series at most on a null set. Let χ ∈ C_c^∞ be 1 on [0,2π]. If F has an integrable Fourier transform and F = hχ off a set of measure less than 2π, multiply F by a smooth function that is supported in (0,2π) and equal to 1 on a large part of this interval, and make the product periodic. This gives a function with an absolutely convergent Fourier series that agrees with h on a set of positive measure, a contradiction. ∎
 
 ## 8. For the merge
 
