@@ -20,3 +20,7 @@ mutations (violations expected):
   theta = 0.72 < 4/(8-e)           (C4): 0 of 1999140 violated
   theta = 0.72 < 4/(8-e)           (C5): 19459 of 1778084 violated; worst 1.17e-01 at Q|x| = 9.59e+75, y = -0.984, sigma = 1.0000, X/x = -1.000, D = 0.6537
   C_2 = 3, too small               (C4): 34949 of 1999100 violated; worst 1.35e+00 at Q|x| = 0.000611, y = -0.076, sigma = 0.3842, X/x = 0.950, D = 0.2605
+  C_2 = 3, too small               (C5): 39499 of 1770928 violated; worst 1.67e+00 at Q|x| = 0.000725, y = -0.005, sigma = 0.9979, X/x = -1.000, D = 0.7311
+  b = 0                            (C4): 28593 of 1986653 violated; worst 5.00e-01 at Q|x| = 3.36e-10, y = -0.911, sigma = 0.4994, X/x = 0.002, D = 0.4960
+  b = 0                            (C5): 0 of 1770730 violated; largest excess/|x| -9.68e-05
+  theta replaced by 0.72 in Psi    (C4): 13017 of 1985728 violated; worst 3.64e-02 at Q|x| = 3.67e+03, y = -0.367, sigma = 0.4211, X/x = 0.998, D = 0.4189

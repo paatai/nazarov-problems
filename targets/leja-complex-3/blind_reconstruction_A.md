@@ -18,11 +18,11 @@ Key estimate, not stated in the file: **M_n ≤ C log² n for n ≥ 2** (Lemma 3
 
 c = cap K, D = diam K, ν_n = Σ_{j<n}δ_{x_j}. For z ∈ ℂ let U^σ(z) = ∫log|z−t|dσ(t). All logarithms are natural.
 
-(P1) By (H), g_K is continuous on ℂ: near K by (H), and it is harmonic in Ω. Hence g_K(z) = log(1/c) + U^μ(z) for all z ∈ ℂ, and U^μ = log c on K. In particular μ has no atoms.
+(P1) By (H), g_K is continuous on ℂ, and it is subharmonic there. By Frostman's theorem g_K = log(1/c) + U^μ outside a polar set; both sides are subharmonic in ℂ, so they agree everywhere. Hence U^μ = log c on K; in particular μ has no atoms.
 
 (P2) *Bernstein–Walsh.* If p is a polynomial of degree ≤ n, then |p(z)| ≤ ‖p‖_K e^{ng_K(z)} for all z ∈ ℂ. If p is monic of degree n, then ‖p‖_K ≥ cⁿ. So M_n ≥ 0 for all n.
 
-(P3) For m ≥ 0, cap{z : g_K(z) ≤ m} = ce^m. So, by (H), cap K_r ≤ c e^{Ar^b} for 0 < r ≤ 1, where K_r = {z : dist(z,K) ≤ r}.
+(P3) For m ≥ 0, cap{z : g_K(z) ≤ m} = ce^m. So, by (H), cap K_r ≤ c e^{Ar^b} for 0 < r ≤ 1, where K_r = {z : dist(z,K) ≤ r}. (The Green function of the complement of {g_K ≤ m} is g_K − m.)
 
 (P4) (H) gives c ≥ e^{−A}: choose z with dist(z,K) = 1; then A ≥ g_K(z) = log(1/c) + U^μ(z) ≥ log(1/c), because |z−t| ≥ 1 for t ∈ K.
 
@@ -129,3 +129,15 @@ If Λ_n ≤ n^{C₁} for n ≥ 2, the right-hand side is ≤ C₂ log n for n �
 
 F.1 and F.2 use only that the x_k are distinct points of K; the Leja condition is not needed.
 
+## 7. Remarks and tests
+
+1. *Constants.* In Theorem D the constant depends only on A, b, τ and cap K; diam K is not needed. It enters only in Proposition F.
+2. *The statements are not trivial.* For points of K without the Leja condition, M_n and a_n can grow linearly (let the x_j cluster at one point), so D and E really use it. M_n is not bounded in general: for the greedy sequence (τ = 1) on the unit circle x_0,…,x_{2^k−1} are the 2^k-th roots of a unimodular number, so for n = 2^k − 1 we have w_n(z) = (z^{n+1} − x_n^{n+1})/(z − x_n) and M_n = log(n+1).
+3. *Limit of the method.* The window inequalities of Lemma 2 alone do not give more than (3.1): for κ_j = 1 + ½ log j and n = 10, 20, 40, 80 the linear program "maximize M_n subject to M_0 = 0, M ≥ 0 and all window inequalities" has the value of the right-hand side of (3.1), up to 10^{−6}. To replace log² n by log n one needs more information on the points.
+4. *The parenthesis in (H)* ("every uniformly perfect compact set satisfies (H)") is correct. Short proof: let cap(K ∩ D̄(z₀,r)) ≥ γr for z₀ ∈ K, 0 < r ≤ diam K, let E = K ∩ D̄(z₀,r), L = 1 + (2/γ)² and m(r) = max_{|z−z₀|≤r}g_K. Then g_E ≤ log(2/γ) for |z−z₀| ≤ r and g_E ≥ log(L−1) = 2 log(2/γ) for |z−z₀| = Lr. The extended maximum principle in {|z−z₀| < Lr}∖E gives g_K ≤ m(Lr)g_E/log(L−1), so m(r) ≤ ½m(Lr). Iteration gives m(r) ≤ C r^b with b = log 2/log L, uniformly in z₀ ∈ K.
+5. *Degenerate cases.* For n = 1, F.1 says ‖z − x_0‖_K ≤ 2c·diam(K)e^A, which is true because ce^A ≥ 1. For diam K < 1 the term log(diam K) in F.1 is negative and the proof still gives it. In E.3, m = 0 is allowed (M_0 = 0).
+6. *Numerics* (`code_blind_A/check_leja.py`, `check_windows.py`, outputs in the same folder). Sets: circles of radius 1, 3, 0.4; [−2,2]; [−2,−1] ∪ [1,2] (cap = √3/2, A computed numerically); the closed disc with a two-dimensional grid, so that for τ < 1 the points may be interior. Sequences up to n = 3000: greedy (τ = 1), random among the points with |w_m| ≥ τ‖w_m‖ (τ = 0.3, 0.05), and adversarial (among these points the one farthest from a fixed target, to build a spike). In all 30 runs Lemma 2 (all s, 2 ≤ j ≤ 400), (3.1), Lemma 4, (4.1) and F.1 hold with explicit constants. For 100 ≤ n ≤ 3000, M_n/log n has maxima between 0.89 and 1.78; I saw no growth like log² n. E.3 with dλ = cos(mθ)dμ on the unit circle (m = 1, 2, 3, 7, all index pairs up to 600): the left side is at most 0.36 of the bound 2(M_m + M_n).
+
+## 8. Literature
+
+(Search started after Sections 1–7 were on file; to be completed.)

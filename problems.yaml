@@ -377,6 +377,7 @@ problems:
   - Rajchman measures
   - Kapustin conjecture
   recorded: '2026-12-22 01:17 PT'
+  recorded_commit: '6056c0e9'
 - id: N014
   slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
   title: the NTV conjecture for the two-weight Hilbert transform (background)
@@ -2106,6 +2107,7 @@ problems:
   - conformal mapping
   - realisation with positive probability
   recorded: '2026-12-22 01:17 PT'
+  recorded_commit: '6056c0e9'
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere

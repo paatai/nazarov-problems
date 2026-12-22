@@ -1,12 +1,17 @@
 # Curated by Paata Ivanisvili
 # Tests of the steps of the proof, in the coordinate with the saddle s at infinity:
 # P(w) = w^3 - 3 g w + d, g = f^2 > 1/2, Re d < 0, Im d < 0,  N(w) = w^2 - g + 2 g |w|^2 - d conj(w).
+# A case whose double precision test fails is repeated with 60 digits (recheck); only failures
+# that persist are counted as wrong.
 import sys
+import mpmath as mp
 import numpy as np
+
+mp.mp.dps = 60
 
 rng = np.random.default_rng(5)
 M = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
-cnt = dict(roots=0, order=0, crit=0, types=0, far=0, axes=0, gam=0, delt=0, wrong=0)
+cnt = dict(roots=0, crit=0, types=0, far=0, axes=0, gam=0, delt=0, rechecked=0, wrong=0)
 npts = {3: 0, 5: 0}
 
 
@@ -18,6 +23,41 @@ def bad(what, *a):
     cnt["wrong"] += 1
     if cnt["wrong"] < 20:
         print("WRONG", what, a)
+
+
+def recheck(g, a, b):
+    """Critical points and their types with 60 digits. Returns (ok, number of critical points incl. s)."""
+    g, a, b = mp.mpf(g), mp.mpf(a), mp.mpf(b)
+    d = mp.mpc(-a, -b)
+    # (4x^2-4ax+a^2)((2g+1)x^2+ax-g) + (2g-1)b^2x^2 + b^2 x(a-2x)
+    co = [4 * (2 * g + 1), 4 * a - 4 * a * (2 * g + 1),
+          -4 * g - 4 * a * a + a * a * (2 * g + 1) + (2 * g - 1) * b * b - 2 * b * b,
+          4 * a * g + a ** 3 + a * b * b, -g * a * a]
+    crit = []
+    for x in mp.polyroots(co, maxsteps=500, extraprec=400):
+        if abs(mp.im(x)) > mp.mpf(10) ** -30 * (1 + abs(x)):
+            continue
+        x = mp.re(x)
+        w = mp.mpc(x, b * x / (a - 2 * x))
+        assert abs(w * w - g + 2 * g * abs(w) ** 2 - d * mp.conj(w)) < mp.mpf(10) ** -20 * (1 + abs(w) ** 2) * (1 + g + abs(d))
+        C = mp.cos(2 * mp.arg(w))
+        h = 2 * C + g * (2 - 1 / abs(w) ** 2)
+        crit.append((w, abs(g - w * w) / (2 * abs(w) * abs(w + g * mp.conj(w))), h, C))
+    r = mp.polyroots([1, 0, -3 * g, d], maxsteps=500, extraprec=400)
+    w1 = [w for w in r if mp.re(w) > 0][0]
+    w2 = [w for w in r if mp.re(w) < 0 and mp.im(w) > 0][0]
+    w3 = [w for w in r if mp.re(w) < 0 and mp.im(w) < 0][0]
+    ch = lambda w, v: abs(w - v) ** 2 / (1 + abs(v) ** 2)
+    q = lambda sx, sy: [c for c in crit if mp.sign(mp.re(c[0])) == sx and mp.sign(mp.im(c[0])) == sy]
+    c1, c2, c3, c4 = q(1, 1), q(-1, 1), q(-1, -1), q(1, -1)
+    ok = mp.im(w1) > 0 and abs(w1) > abs(w2) > abs(w3)
+    ok = ok and len(c1) == 1 and len(c2) == 0 and len(c3) == 1 and len(c4) in (0, 2)
+    ok = ok and c1[0][1] > 1 and c1[0][2] < -1 and c3[0][1] < 1 and c3[0][2] > 1
+    ok = ok and all(abs(c[2]) < 1 for c in c4) and (len(c4) == 0 or (c4[0][1] - 1) * (c4[1][1] - 1) < 0)
+    ok = ok and all((c[1] < 1) == (4 * g * (c[2] + c[3]) > c[2] ** 2 - 2 * c[2] * c[3] - 3) for c in crit)
+    ok = ok and all(ch(c[0], w2) > max(ch(c[0], w1), ch(c[0], w3)) for c in c4 if c[1] < 1)
+    ok = ok and ch(c3[0][0], w1) > max(ch(c3[0][0], w2), ch(c3[0][0], w3))
+    return bool(ok), 3 + len(c4)
 
 
 for it in range(M):
@@ -65,29 +105,28 @@ for it in range(M):
     nq = lambda s, t: [c for c in crit if np.sign(c[0].real) == s and np.sign(c[0].imag) == t]
     c1, c2, c3, c4 = nq(1, 1), nq(-1, 1), nq(-1, -1), nq(1, -1)
     cnt["crit"] += 1
-    if not (len(c1) == 1 and len(c2) == 0 and len(c3) == 1 and len(c4) in (0, 2)):
-        if min([abs(c[1] - 1) for c in c4] + [1]) > 1e-3:
-            bad("number of critical points", g, d, crit)
-        continue
-    npts[3 + len(c4)] += 1
-    ok = c1[0][1] > 1 and c1[0][2] < -1 + 1e-9 and c3[0][1] < 1 and c3[0][2] > 1 - 1e-9
-    ok = ok and all(abs(c[2]) < 1 + 1e-9 for c in c4)
-    if len(c4) == 2:
-        ok = ok and (c4[0][1] - 1) * (c4[1][1] - 1) < 0
-    cnt["types"] += 1
-    if not ok:
-        bad("types", g, d, crit)
-    for (w, t, h, C) in crit:              # saddle iff 4g(h+C) > h^2 - 2hC - 3
-        lhs = 4 * g * (h + C) - (h * h - 2 * h * C - 3)
-        if abs(t - 1) > 1e-6 and (t < 1) != (lhs > 0):
-            bad("type formula", g, d, w, t, lhs)
-    for (w, t, h, C) in c4:
-        if t < 1:                          # third saddle: farthest point must be w2
-            cnt["far"] += 1
-            if not chord2(w, w2) > max(chord2(w, w1), chord2(w, w3)):
-                bad("farthest point of the third saddle", g, d, w)
-    if not chord2(c3[0][0], w1) > max(chord2(c3[0][0], w2), chord2(c3[0][0], w3)):
-        bad("farthest point of c3", g, d)
+    fail = not (len(c1) == 1 and len(c2) == 0 and len(c3) == 1 and len(c4) in (0, 2))
+    if not fail:
+        ok = c1[0][1] > 1 and c1[0][2] < -1 and c3[0][1] < 1 and c3[0][2] > 1
+        ok = ok and all(abs(c[2]) < 1 for c in c4)
+        if len(c4) == 2:
+            ok = ok and (c4[0][1] - 1) * (c4[1][1] - 1) < 0
+        for (w, t, h, C) in crit:          # saddle iff 4g(h+C) > h^2 - 2hC - 3
+            ok = ok and (t < 1) == (4 * g * (h + C) - (h * h - 2 * h * C - 3) > 0)
+        for (w, t, h, C) in c4:
+            if t < 1:                      # third saddle: farthest point must be w2
+                cnt["far"] += 1
+                ok = ok and chord2(w, w2) > max(chord2(w, w1), chord2(w, w3))
+        ok = ok and chord2(c3[0][0], w1) > max(chord2(c3[0][0], w2), chord2(c3[0][0], w3))
+        cnt["types"] += 1
+        fail = not ok
+    nc = 3 + len(c4)
+    if fail:
+        cnt["rechecked"] += 1
+        good, nc = recheck(g, a, b)
+        if not good:
+            bad("critical points (60 digits)", g, d)
+    npts[nc] = npts.get(nc, 0) + 1
     # barriers: P(w) = lam P(F), lam > 1
     for F, name in ((f, "gam"), (-f, "delt")):
         p = P(F)
