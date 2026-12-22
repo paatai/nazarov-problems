@@ -386,7 +386,7 @@ problems:
   - Kapustin conjecture
   - Cantor measures
   recorded: '2026-12-22 01:17 PT'
-  recorded_commit: '6056c0e9'
+  recorded_commit: 'a45601fe'
 - id: N014
   slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
   title: the NTV conjecture for the two-weight Hilbert transform (background)
