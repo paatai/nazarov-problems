@@ -1,15 +1,2 @@
-beta weights    n | harmonic G1, G2, G5 | relative differences of G_1..G_5: cube, root, push | theta_n (g_0=1) | decreasing in n | residual
-/agent/repos/nazarov-problems/targets/reflectionless-growth-3/code_audit_A/gaps.py:15: RuntimeWarning: divide by zero encountered in power
-  T = W*D**(-b)*(-np.expm1(-b*np.log1p(G/D)))
-/agent/repos/nazarov-problems/targets/reflectionless-growth-3/code_audit_A/gaps.py:15: RuntimeWarning: divide by zero encountered in divide
-  T = W*D**(-b)*(-np.expm1(-b*np.log1p(G/D)))
-/agent/repos/nazarov-problems/targets/reflectionless-growth-3/code_audit_A/gaps.py:16: RuntimeWarning: divide by zero encountered in power
-  far = W*b*(D+G)**(-1-b); dif = W*b*D**(-1-b)-far
-/agent/repos/nazarov-problems/targets/reflectionless-growth-3/code_audit_A/gaps.py:31: RuntimeWarning: invalid value encountered in multiply
-  cr = np.cumsum((dif*right)[:, ::-1], 1)[:, ::-1]; cl = np.cumsum(dif*left, 1)
-/agent/repos/nazarov-problems/targets/reflectionless-growth-3/code_audit_A/gaps.py:37: RuntimeWarning: invalid value encountered in divide
-  s = np.linalg.solve(b*np.eye(n)+J/R[:, None], e); t = min(1.0, 1.5/np.max(np.abs(s))); m0 = np.max(np.abs(e))
-
-real	1m40.022s
-user	0m16.231s
-sys	0m2.336s
+beta weights    n | harmonic G1, G2, G5 | relative differences of G_1..G_5: convex, concave, push | theta_n (g_0=1) | decreasing in n | residual
+0.30 equal       40 | 0.92011 0.87701 0.81156 | 2.2e-01 1.4e-01 5.5e-01 | 1.2e+00 | True | 3e-12

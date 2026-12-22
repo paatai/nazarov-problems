@@ -60,15 +60,15 @@ The sheet N121 was rewritten when these parts were recorded. Letters of theorems
 ## Files
 | File | md5 | Remark |
 |---|---|---|
-| `constructor_A_part2.md` (constructor bc-ccfb61b0, 08:36 PT) | bd134349351891dc0657dab928ea28c9 | audited version cf7009906170d4430ecc6682d08633e7; only "Errata after the audit" was added |
+| `constructor_A_part2.md` (constructor bc-ccfb61b0, 08:36 PT) | 5464ab9f31638d16e3f1ac836beb7dd7 | audited version cf7009906170d4430ecc6682d08633e7; only "Errata after the audit" was added |
 | `audit_hostile_A_part2.md` (bc-4267ccef) | 7cf0b893f4af5f872ecd6c5957faebd0 | final 09:29 PT |
-| `constructor_A_part3.md` (same constructor, 09:23 PT) | d5e4029050b5af1c504f012c596a0917 | audited version d3e017cb1c3247acf54d0c52caf0a259; only errata added |
+| `constructor_A_part3.md` (same constructor, 09:23 PT) | f34de7b3aece9e2c0e19366f30df4d2f | audited version d3e017cb1c3247acf54d0c52caf0a259; only errata added |
 | `audit_hostile_A_part3.md` (bc-bab3678a) | be655aa688e228df08f953b24d8ea061 | final 09:32 PT |
 | `blind_reconstruction_A_part3.md` (bc-f8afb62e) | 0002cb828f11bbd942be84ec23bfdbcc | level 1, final 09:34 PT |
 | `constructor_A_part4.md` (same constructor, 09:48 PT) | 2c9224100d200d8cd002af8d7c563810 | audited version eb9d497345980dec100d3d18d270fd9e; only errata added |
 | `audit_hostile_A_part4.md` (bc-4267ccef) | 569c957ad81d489fb9f9f2e48ff972e5 | final 10:25 PT |
 | `blind_reconstruction_A_part4.md` (bc-f8afb62e) | 345be612216106104fd0e1762cc39f96 | level 1, final 11:09 PT |
-| `constructor_A_part5.md` (same constructor, 10:06 PT) | 39ea5af60522c44f889e03ad1409abf3 | audited version c853ab3f54dcb1a8fcd78a91828120cb; only errata added |
+| `constructor_A_part5.md` (same constructor, 10:06 PT) | 6745ed485fe3af9a9af3245698d1d8fb | audited version c853ab3f54dcb1a8fcd78a91828120cb; only errata added |
 | `audit_hostile_A_part5.md` (bc-4267ccef) | d27f1939e71ca49fc22794fe8f8ba370 | final 10:25 PT |
 | `blind_reconstruction_A_part5.md` (bc-0b761883) | bf9ad89c9092de32dea5e1729d090863 | level 1, 10:24 PT, last change 11:19 PT; the proofs are in `../centroid-circumcentre-3/blind_reconstruction_A2.md` |
 

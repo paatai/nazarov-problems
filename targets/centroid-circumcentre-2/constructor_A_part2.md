@@ -355,3 +355,4 @@ The text above is unchanged. Hostile audit: VALID (`audit_hostile_A_part2.md`); 
 * **R2.** Section 10, (B2), item (3): the bound w_I ≤ b(Y−η) uses cos t ≤ cos u for u_1 ≤ t ≤ u ≤ u_0. This holds because u_0 < 0 for σ < 0; so C = cos u_1.
 * **R3.** Section 13 (b): w̄(K) ≥ 2γ_dR is a theorem of J. Linhart, Arch. Math. (Basel) 29 (1977), 558–560.
 * **R4.** Item (1) is now settled for every d ≥ 3 (verified) by Theorem 10 of `../centroid-circumcentre/constructor_A3.md`. So the sentences "for d ≥ 10 item (1) stays open" (header, Sections 13, 14, 17) are outdated. Theorem 4 is a second, independent proof for 3 ≤ d ≤ 9.
+* **References to the sheet** (added 11:51 PT). The sheet N121 was rewritten on 22 December 2026, 11:50 PT, and its labels changed. The constant c_d of "Theorem `t:go` of the sheet" is defined by equation (1) of the new sheet and in `../centroid-circumcentre/constructor_A.md`. The changes of the sheet proposed in this file refer to the old version.

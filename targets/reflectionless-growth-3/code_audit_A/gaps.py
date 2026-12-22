@@ -27,7 +27,7 @@ def solve(w, b, f=None, df=None, push=None, g0=None, tol=1e-12, itmax=300):
         return lw-b*u-np.log(R), R, g, far, dif, right, left, P
     e, R, g, far, dif, right, left, P = ev(u)
     for it in range(itmax):
-        if np.max(np.abs(e)) < tol: break
+        if not np.all(np.isfinite(e)) or np.max(np.abs(e)) < tol: break
         cr = np.cumsum((dif*right)[:, ::-1], 1)[:, ::-1]; cl = np.cumsum(dif*left, 1)
         J = -np.where(np.arange(n)[None, :] > np.arange(n)[:, None], cr[:, 1:], np.where(np.arange(n)[None, :] < np.arange(n)[:, None], cl[:, :-1], 0.0))*g[None, :]
         J[np.arange(n), np.arange(n)] = far.sum(1)*g
@@ -37,7 +37,7 @@ def solve(w, b, f=None, df=None, push=None, g0=None, tol=1e-12, itmax=300):
         s = np.linalg.solve(b*np.eye(n)+J/R[:, None], e); t = min(1.0, 1.5/np.max(np.abs(s))); m0 = np.max(np.abs(e))
         while True:
             new = ev(u+t*s)
-            if np.max(np.abs(new[0])) < m0 or t < 1e-7: break
+            if np.max(np.abs(new[0])) < m0 or t < 1e-7: break            # nan counts as "not smaller"
             t /= 2
         u = u+t*s; e, R, g, far, dif, right, left, P = new
     return g, np.max(np.abs(e))

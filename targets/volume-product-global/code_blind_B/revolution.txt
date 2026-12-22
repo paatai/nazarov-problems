@@ -11,3 +11,4 @@ Refinement test for the cylinder, n=40 (grid in theta, grid of the section integ
 Table; theta grid 4001; section grid 12001, for the cylinder (p=inf) finer: 24001 (n<=40), 120001 (n=80)
    n     p      A   cov.ratio   S(direct)   S(eigen)    n^2 S   int(psi-phi) int(1-e^-d)<=int<,>       |M||M°|/kappa^2  n(1-that)  min G max G
   10   1.0   2.299    1.057  4.2895e-03  4.2896e-03   0.4290  5.433e-03  5.194e-03 9.995e-03 ok   0.975424   0.2458   0.989 1.604
+  10   1.5   1.308    1.007  5.6156e-04  5.6156e-04   0.0562  3.549e-04  3.539e-04 7.085e-04 ok   0.997962   0.0204   0.996 1.161

@@ -4468,7 +4468,7 @@ problems:
   - contact points
   - interval arithmetic
   recorded: '2026-12-22 02:49 PT'
-  recorded_commit: '4155a39a'
+  recorded_commit: '602e210a'
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3
@@ -8443,7 +8443,7 @@ problems:
   - SAT solver
   - computer-assisted proof
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '80a2c751'
+  recorded_commit: '602e210a'
 - id: N231
   slug: almost-periodicity-at-the-centre-from-almost-per
   title: Almost periodicity at the centre from almost periodicity on the circle
