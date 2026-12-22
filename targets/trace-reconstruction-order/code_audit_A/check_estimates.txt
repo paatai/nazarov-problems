@@ -1,0 +1,3 @@
+Lemma 4.2/4.3: largest ratio of the two sides: {'b': 0.6258, 'c': 1.0, 'd': 0.3613, 'phi': 0.1564}
+Lemma 4.4: counting inequality holds for s <= 3000
+Lemma 4.5: largest ratio 0.5

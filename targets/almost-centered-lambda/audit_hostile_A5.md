@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A5 of `constructor_A5.md` (N029, question (b), the endpoint p₀ = n/(n−2) for balls, n ≥ 3)
 
-Final version, 06:19 PT, 22 December 2026. Audited: `constructor_A5.md`, md5 517fba90e3e18bc59567064b1558daa2. Of the `blind_*` files only `blind_statements_A5.md` (md5 a0a30f85a8c95f56cdc641a9ac390b88) was opened; its statements agree with the constructor's file.
+Final version, 06:20 PT, 22 December 2026. Audited: `constructor_A5.md`, md5 517fba90e3e18bc59567064b1558daa2. Of the `blind_*` files only `blind_statements_A5.md` (md5 a0a30f85a8c95f56cdc641a9ac390b88) was opened; its statements agree with the constructor's file.
 
 ## 1. Verdicts
 
@@ -37,8 +37,8 @@ Final version, 06:19 PT, 22 December 2026. Audited: `constructor_A5.md`, md5 517
 
 ## 3. Tests (evidence only; `code_audit_A5/`)
 1. `dual_function.py`: the three inequalities for 𝖫ψ, n = 3,4,5,6,8,12, four λ, four T: never violated (≤ 3·10⁻¹⁵). β/λ = 39.5 (n = 3) to 109 (n = 12).
-2. `radial_tests.py`: M_λ on radial functions as a supremum of convolutions in log|x|, n = 3, 4, 6. Corollary 2: gain/sup b^{p₀} ≥ 0.034, 0.12, 0.29. It stays bounded below when the flux decays over 100 units of log|x|; such functions show that the corollary has the right order. Theorem 3: gain/(λ‖f‖^{p₀}) ≥ 0.77, 2.4, 6.4 for λ = 0.2 … 0.003, always below ((1+λ)^{np₀}−1)/λ.
-3. `nonradial_test.py`: sums of 2–6 truncated poles in ℝ³, λ = 0: gain/sup³ ≥ 0.02, of the same size as for radial functions.
+2. `radial_tests.py`: M_λ on radial functions as a supremum of convolutions in log|x|, n = 3, 4, 6. Corollary 2: gain/sup b^{p₀} ≥ 0.034, 0.12, 0.29. It stays bounded below when the flux decays over 100 units of log|x|; such functions show that the corollary has the right order. Theorem 3: gain/(λ‖f‖^{p₀}) ≥ 0.77, 2.3, 6.4 for λ = 0.2, 0.05, 0.0125, 0.003 and twelve non-increasing profiles; the smallest values are below ((1+λ)^{np₀}−1)/λ, as they must be.
+3. `nonradial_test.py`: sums of 2–6 truncated poles in ℝ³, λ = 0: the smallest gain/sup³ is about 0.02, of the same size as for radial functions.
 
 ## 4. Literature
 Four web searches (fixed points and critical exponent; lower bounds for centred operators at the endpoint; quantitative Liouville theorems in L^{n/(n−2)}; recent work of the authors of the source), abstracts and texts of the hits. Korry 2001, the source (Section 1.1) and Zbarsky 2019 have only the qualitative statement at p₀. No quantitative version and no result on the order in λ at p₀ was found.

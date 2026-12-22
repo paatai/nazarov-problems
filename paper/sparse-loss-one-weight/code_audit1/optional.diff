@@ -1,0 +1,73 @@
+--- a/main.tex
++++ b/main.tex
+@@ -166,7 +166,7 @@
+ Let $\cT$ be a family of singular integrals with \ND.
+ \begin{enumerate}
+ \item[(a)] For every $w\in A_2$ we have $[w]_{A_2}\le C(n,\cT)\,\|\cT\|_{L^2(w)}^4$.
+-\item[(b)] Let $n\ge2$, and let $\Omega_j(u)=\Omega_j(-u)=0$ for all $j$ and some unit vector $u$. Then there are weights $w_i\in A_2$ with $\|\cT\|_{L^2(w_i)}\to\infty$ and
++\item[(b)] Suppose that \tEE{} fails, that is, $\Omega_j(u)=0$ for all $j$ and some unit vector $u$. Then there are weights $w_i\in A_2$ with $\|\cT\|_{L^2(w_i)}\to\infty$ and
+ \[
+ [w_i]_{A_2}\ge c\,\frac{\|\cT\|_{L^2(w_i)}^4}{(\log\|\cT\|_{L^2(w_i)})^2},\qquad c=c(n,\cT)>0 .
+ \]
+@@ -218,7 +218,7 @@
+ \begin{equation}\label{e:nie}
+ [W]_{A_2}\le C\,\|T\|_{L^2(W)}^2 .
+ \end{equation}
+-Proposition~3.4 of \cite{Nie}, applied to $L^2_w$, says that $[w]_2\le C\|T\|_{L^2_w\to L^2_w}^2$, that is, $[W]_{A_2}\le C\|T\|_{L^2(W)}^4$. This is Theorem~\ref{t:char}(a). By Theorem~\ref{t:char}(b) the stronger inequality \eqref{e:nie} is false for one Riesz transform in dimension $n\ge2$, and for every other single operator with \ND{} whose kernel vanishes on a line through the origin.
++Proposition~3.4 of \cite{Nie}, applied to $L^2_w$, says that $[w]_2\le C\|T\|_{L^2_w\to L^2_w}^2$, that is, $[W]_{A_2}\le C\|T\|_{L^2(W)}^4$. This is Theorem~\ref{t:char}(a). By Theorem~\ref{t:char}(b) the stronger inequality \eqref{e:nie} is false for one Riesz transform in dimension $n\ge2$, and for every other single operator with \ND{} that does not satisfy \tEE.
+ 
+ This concerns only the exponent $2$ in the first quotation, and only operators of this kind. The following is true.
+ \begin{enumerate}
+@@ -517,7 +517,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{r:E}
+-If $\cT$ satisfies \tEE, then $[w]_{A_p}\le C\nT w^p$ for all $w\in A_p$. Indeed, let $R$ be a cube, and let $q=q(R)$ and $q'=q'(R)$ be as in Step~1. The number $\av wR\av\sigma R^{p-1}$ does not decrease when we pass from $R$ to $R^\sharp$, and it is at most $C\av wq\av\sigma{q'}^{p-1}$ for the cube $R^\sharp$, because $R^\sharp$ splits. Finally Lemma~\ref{l:pairE}, applied to $f=\sigma\one_{q'}$, gives $c\,\av\sigma{q'}^pw(q)\le N^p\sigma(q')$, that is, $\av wq\av\sigma{q'}^{p-1}\le CN^p$. For $p=2$ this is \eqref{e:nie}. So for families with \tEE{} the exponent $4$ in Theorem~\ref{t:char}(a) can be replaced by $2$.
++If $\cT$ satisfies \tEE, then $[w]_{A_p}\le C\nT w^p$ for all $w\in A_p$. Indeed, let $R$ be a cube, and let $q=q(R)$ and $q'=q'(R)$ be as in Step~1. The number $\av wR\av\sigma R^{p-1}$ does not decrease when we pass from $R$ to $R^\sharp$, and it is at most $C\av wq\av\sigma{q'}^{p-1}$ for the cube $R^\sharp$, because $R^\sharp$ splits. Finally Lemma~\ref{l:pairE}, applied to $f=\sigma\one_{q'}$, gives $c\,\av\sigma{q'}^pw(q)\le N^p\sigma(q')$, that is, $\av wq\av\sigma{q'}^{p-1}\le CN^p$. For $p=2$ this is \eqref{e:nie}. So for families with \tEE{} the exponent $4$ in Theorem~\ref{t:char}(a) can be replaced by $2$. For all other families with \ND{} it cannot be lowered, by Theorem~\ref{t:char}(b).
+ \end{remark}
+ 
+ \section{Families that characterize \texorpdfstring{$H^1$}{H1}}\label{s:J}
+@@ -948,7 +948,7 @@
+ Theorem~\ref{t:char}(a) was proved in Section~\ref{s:ND}. In this section $p=2$, so $\sigma=w^{-1}$.
+ 
+ \subsection{Proof of Theorem~\ref{t:char}(b)}
+-Rotations change the $A_2$ characteristic at most by a factor $C_n$. So we may assume that $u=e_n$. We write $x=(x',x_n)$ with $x'\in\R^{n-1}$. Let
++If $n=1$, then \tEE{} holds; so $n\ge2$. Rotations change the $A_2$ characteristic at most by a factor $C_n$. So we may assume that $u=e_n$. We write $x=(x',x_n)$ with $x'\in\R^{n-1}$. Let
+ \[
+ L_-=\{x'=0,\ x_n\le0\},\qquad L_+=\{x'=0,\ x_n\ge4\},\qquad d_\pm(x)=\dist(x,L_\pm),
+ \]
+@@ -981,7 +981,7 @@
+ \[
+ \int_{\Pi_\pm}|T(f\one_{\Pi_\pm})|^2w\le\int|T(f\one_{\Pi_\pm})|^2w_\pm\le CB^2\int_{\Pi_\pm}|f|^2w .
+ \]
+-We consider $T(f\one_{\Pi_-})$ on $\Pi_+$. Let $f_1=f\one_{\Pi_-\cap\{d_-\ge1\}}$ and $f_2=f\one_{\{d_-<1\}}$; note that $\{d_-<1\}\subset\Pi_-$. On $\supp f_1$ we have $w=1=w_+$. So $\int_{\Pi_+}|Tf_1|^2w\le\int|Tf_1|^2w_+\le CB^2\int|f_1|^2w$. On $\Pi_+\cap\{d_+\ge1\}$ we have $w=1=w_-$. So the integral of $|Tf_2|^2w$ over this set is at most $\int|Tf_2|^2w_-\le CB^2\int|f_2|^2w$. There remains $Tf_2$ on $\{d_+<1\}$. If $d_+(x)<1$ and $d_-(y)<1$, then $x_n>3$, $y_n<1$, $|x'|<1$ and $|y'|<1$. Since $\Omega_j$ is smooth and vanishes at $\pm e_n$, we have $|K_j(z)|\le C|z'|\,|z|^{-n-1}$. Hence
++We consider $T(f\one_{\Pi_-})$ on $\Pi_+$. Let $f_1=f\one_{\Pi_-\cap\{d_-\ge1\}}$ and $f_2=f\one_{\{d_-<1\}}$; note that $\{d_-<1\}\subset\Pi_-$. On $\supp f_1$ we have $w=1=w_+$. So $\int_{\Pi_+}|Tf_1|^2w\le\int|Tf_1|^2w_+\le CB^2\int|f_1|^2w$. On $\Pi_+\cap\{d_+\ge1\}$ we have $w=1=w_-$. So the integral of $|Tf_2|^2w$ over this set is at most $\int|Tf_2|^2w_-\le CB^2\int|f_2|^2w$. There remains $Tf_2$ on $\{d_+<1\}$. If $d_+(x)<1$ and $d_-(y)<1$, then $x_n>3$, $y_n<1$, $|x'|<1$ and $|y'|<1$. Since $\Omega_j$ is smooth and vanishes at $e_n$, we have $|K_j(z)|\le C|z'|\,|z|^{-n-1}$ if $z_n>0$. We use this for $z=x-y$; then $z_n>2$. Hence
+ \[
+ |K_j(x-y)|\le C\,\frac{|x'|+|y'|}{(x_n-y_n)^{n+1}},\qquad w(y)^{-1}\le\frac C{(\delta+|y'|)^n},\qquad w(x)\le\frac C{(\delta+|x'|)^n},
+ \]
+@@ -991,11 +991,11 @@
+ \]
+ because $\int_{|x'|<1}|x'|^2(\delta+|x'|)^{-n}dx'\le C$ and $\int_{|x'|<1}(\delta+|x'|)^{-n}dx'\le C/\delta$ in $\R^{n-1}$. By the Cauchy--Schwarz inequality $\int_{\{d_+<1\}}|Tf_2|^2w\le C\delta^{-1}\int|f_2|^2w$.
+ 
+-The function $T(f\one_{\Pi_+})$ on $\Pi_-$ is treated in the same way. For the part of $f$ on $\Pi_+\cap\{d_+\ge1\}$ we have $w=1=w_-$, for $x\in\Pi_-\cap\{d_-\ge1\}$ we have $w=1=w_+$, and for $d_+(y)<1$, $d_-(x)<1$ the double integral of $|K_j(x-y)|^2w(y)^{-1}w(x)$ is at most $C$, since $w(y)^{-1}\le1$ and $w(x)\le1$. Altogether
++The function $T(f\one_{\Pi_+})$ on $\Pi_-$ is treated in the same way. For the part of $f$ on $\Pi_+\cap\{d_+\ge1\}$ we have $w=1=w_-$, for $x\in\Pi_-\cap\{d_-\ge1\}$ we have $w=1=w_+$, and for $d_+(y)<1$, $d_-(x)<1$ the double integral of $|K_j(x-y)|^2w(y)^{-1}w(x)$ is at most $C$, since $w(y)^{-1}\le1$ and $w(x)\le1$; here the values of $\Omega_j$ near $-e_n$ do not matter. Altogether
+ \begin{equation}\label{e:normw}
+ \|\cT\|_{L^2(w)}^2\le CB^2=\frac C\delta\log\frac1\delta .
+ \end{equation}
+-By \eqref{e:Qhat} $[w]_{A_2}\ge c\delta^{-2}\ge c\|\cT\|_{L^2(w)}^4(\log\frac1\delta)^{-2}$. Part (a) of the theorem gives $\|\cT\|_{L^2(w)}^4\ge c[w]_{A_2}\ge c\delta^{-2}$. So $\|\cT\|_{L^2(w)}\to\infty$ as $\delta\to0$, and $\log\frac1\delta\le C\log\|\cT\|_{L^2(w)}$ for small $\delta$. This proves the inequality in (b). One Riesz transform $R_k$ satisfies \ND, and $\Omega(\pm u)=0$ for every $u$ orthogonal to $e_k$. \qed
++By \eqref{e:Qhat} $[w]_{A_2}\ge c\delta^{-2}\ge c\|\cT\|_{L^2(w)}^4(\log\frac1\delta)^{-2}$. Part (a) of the theorem gives $\|\cT\|_{L^2(w)}^4\ge c[w]_{A_2}\ge c\delta^{-2}$. So $\|\cT\|_{L^2(w)}\to\infty$ as $\delta\to0$, and $\log\frac1\delta\le C\log\|\cT\|_{L^2(w)}$ for small $\delta$. This proves the inequality in (b). One Riesz transform $R_k$ satisfies \ND, and $\Omega(u)=0$ for every $u$ orthogonal to $e_k$. \qed
+ 
+ \subsection{Proof of Theorem~\ref{t:char}(c)}
+ For a cube $Q$ the norm of $f\mapsto\av fQ\one_Q$ on $L^2(w)$ is $(\av wQ\av{w^{-1}}Q)^{1/2}$. Let $w$ be the weight from the proof of (b), in the original coordinates. The rotated cube $\widehat Q$ lies in a cube $Q$ of side $10\sqrt n$ with sides parallel to the axes, and by \eqref{e:Qhat} $\av wQ\av{w^{-1}}Q\ge c\delta^{-2}$. So the norm is at least $c/\delta$. By \eqref{e:normw} this is at least $c\|\cT\|_{L^2(w)}^2/\log\frac1\delta$, and we use again that $\log\frac1\delta\le C\log\|\cT\|_{L^2(w)}$.
+@@ -1169,9 +1169,9 @@
+ \section{Open questions}\label{s:open}
+ 
+ \begin{enumerate}
+-\item[1.] \emph{Families with \tJ{} and \ND{} but without \tEE.} The best exponent of $[w]_{A_p}$ is not known for them. Let $p=2$. By \eqref{e:Jmix}, Lemma~\ref{l:good} and Theorem~\ref{t:char}(a) we have $\|\cA_\cS\|\le C[w]_{A_2}^{1/2}\|\cT\|^{1/2}\le C[w]_{A_2}^{3/8}\|\cT\|$ on $L^2(w)$. So by Theorem~\ref{t:sharp}(b) the best exponent lies in $[\frac14,\frac38]$. If moreover $\Omega_j(u)=\Omega_j(-u)=0$ for all $j$ and some unit vector $u$, then the first inequality in Theorem~\ref{t:up}(c) is false for the family, by Theorem~\ref{t:char}(c).
++\item[1.] \emph{Families with \tJ{} and \ND{} but without \tEE.} The best exponent of $[w]_{A_p}$ is not known for them. Let $p=2$. By \eqref{e:Jmix}, Lemma~\ref{l:good} and Theorem~\ref{t:char}(a) we have $\|\cA_\cS\|\le C[w]_{A_2}^{1/2}\|\cT\|^{1/2}\le C[w]_{A_2}^{3/8}\|\cT\|$ on $L^2(w)$. So by Theorem~\ref{t:sharp}(b) the best exponent lies in $[\frac14,\frac38]$. By Theorem~\ref{t:char}(c) the first inequality in Theorem~\ref{t:up}(c) is false for all these families. For some of them we know a little more. Let $\Omega_1(u)=u_1^3$ and $\Omega_2(u)=u_1^2u_2$ as in Section~\ref{s:char}. By Remark~\ref{r:sign}, applied to $T_1$, we have $\|\cA_\cS\|\le C\|\cT\|^2\log(e+\|\cT\|)$. The product of the power $\frac13$ of this bound and the power $\frac23$ of the bound $C[w]_{A_2}^{1/2}\|\cT\|^{1/2}$ is $C[w]_{A_2}^{1/3}\|\cT\|\,(\log(e+\|\cT\|))^{1/3}$, and $\|\cT\|\le C[w]_{A_2}$ by \eqref{e:mixedCZ}. So for this family every exponent larger than $\frac13$ is possible.
+ \item[2.] \emph{The logarithm.} Can the logarithm in Theorem~\ref{t:riesz} be omitted? By Remark~\ref{r:bfs} it is enough to consider $p=2$; a positive answer for $p=2$ would give the exponent $2$ in Theorem~A of \cite{Nie} for one Riesz transform on all spaces $X$.
+-\item[3.] \emph{Other operators with zeros.} For other single operators $T$ with \ND{} whose kernel vanishes on a line, Theorems~\ref{t:up}(a) and~\ref{t:char}(a) give $\|\cA_\cS\|_{L^2(w)}\le C\|T\|_{L^2(w)}^3$. The exponent cannot be smaller than $2$, by Theorem~\ref{t:char}(c). We do not know the best one, except for the operators in Remark~\ref{r:sign}.
++\item[3.] \emph{Other operators with zeros.} For other single operators $T$ with \ND{} but without \tEE, Theorems~\ref{t:up}(a) and~\ref{t:char}(a) give $\|\cA_\cS\|_{L^2(w)}\le C\|T\|_{L^2(w)}^3$. The exponent cannot be smaller than $2$, by Theorem~\ref{t:char}(c). We do not know the best one, except for the operators in Remark~\ref{r:sign}.
+ \item[4.] \emph{Other operators.} We have used that the kernels are smooth and homogeneous. For general Calder\'on--Zygmund operators we do not know what takes the place of condition \tJ. For degenerate operators the loss can be larger; for one-sided operators on the line the norms of the sparse operators are not bounded by any nondecreasing function of $\|T\|_{L^2(w)}$ alone \cite[Remark~9.4]{SIL}.
+ \item[5.] \emph{Two weights.} For two weights and one operator the loss can be infinite. For the Hilbert transform this was shown in \cite{RS}, with two measures; see also \cite[Theorem~2]{SIL}. For matrix weights we do not know analogues of the results of this paper.
+ \end{enumerate}

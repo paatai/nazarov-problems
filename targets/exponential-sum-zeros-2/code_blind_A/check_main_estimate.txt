@@ -1,0 +1,11 @@
+  identity n=4 N=4: |lhs|=0.0079828 rel.err=2.81e-28
+  identity n=5 N=5: |lhs|=0.0027178 rel.err=2.38e-29
+  identity n=4 N=5: |lhs|=0.010119 rel.err=2.03e-28
+1. identity, worst relative error: 2.81e-28
+2. |T_k/Q| / bound, max (must be <= 1): 0.0064
+3. log E exp<t,s> - sum s^2/(N+1)^2, max (Monte Carlo, must be <= noise): -0.0066
+4. sum lemma: max of sum/last term (must be <= 5): 1.1839
+
+real	1m21.590s
+user	0m24.415s
+sys	0m0.049s

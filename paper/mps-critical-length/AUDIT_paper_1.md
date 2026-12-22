@@ -2,7 +2,9 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 — `paper/mps-critical-length`, draft 1, and the changed passages of `paper/mps-inequality`, version 4
 
-**Verdict: ACCEPT WITH FIXES.** FATAL 0, MAJOR 1, MINOR 5.
+**Verdict: ACCEPT WITH FIXES.** FATAL 0, MAJOR 1, MINOR 5. All fixes are in the final versions of 06:12 PT (Section 5).
+
+**New (optional, needs a second check): Question 9.2 of the paper has a positive answer.** Section 6 describes the theorem; the complete proof is in `code_audit1/optional_chains.diff`.
 
 All theorems, corollaries, propositions and lemmas are correct as printed, and all proofs are complete and correct. The one major issue is a wording in the abstract, in Section 1.1 and in Section 9 (and in three places of the companion paper): it claims more than Theorem 1.7 proves, and read literally it claims an answer to the question that the paper calls open.
 
@@ -13,8 +15,9 @@ All theorems, corollaries, propositions and lemmas are correct as printed, and a
 | fixes for this paper | `code_audit1/fixes.diff` |
 | fixes for the companion | `code_audit1/fixes_mps_inequality.diff` (use inside `paper/mps-inequality`) |
 | tests | `code_audit1/check_local_functions.py/.txt`, `code_audit1/check_lattice_run.py/.txt` |
+| optional new theorem | `code_audit1/optional_chains.diff`, `code_audit1/optional_chains_mps_inequality.diff` (both for the final versions of 06:12 PT), test `code_audit1/check_chains.py/.txt` |
 
-Both diffs apply with `patch -p1`; the patched copies compile without warnings, undefined references or overfull lines (15 and 25 pages).
+Both fix diffs apply with `patch -p1` to the audited versions; the patched copies compile without warnings, undefined references or overfull lines (15 and 25 pages).
 
 ## 1. Statements and proofs
 
@@ -47,7 +50,7 @@ I derived every step again. "Twice" means: checked twice before this draft, acco
 
 The question of the source is quoted correctly: Nazarov, Algebra i Analiz 7 (1995), no. 2, p. 107, last sentence of the first paragraph of Section 1. The paper answers it for classes of sets and says in the abstract, in 1.1 and in Section 9 that it stays open in general.
 
-Theorems 1.5 and 1.8 and Corollary 1.6 hold for all complex coefficients, with constants that do not depend on N, θ, the frequencies or the coefficients. I checked this through all quantifiers.
+Theorem 1.5 and Corollaries 1.6 and 1.8 (a) hold for all complex coefficients, with constants that do not depend on N, θ, the frequencies or the coefficients. I checked this through all quantifiers.
 
 ## 2. Issues and exact replacements
 
@@ -119,3 +122,28 @@ I compared all changed passages with the statements of the new paper.
 - The two scripts of the paper reproduce their output files exactly; the numbers in Remark 9.3 are rounded correctly.
 - Own tests: Lemma 5.1 on 12 random sets (the relations hold up to rounding, C_0 ≤ 11 for K ≤ 3); Proposition 6.1 on 6 runs; Lemma 2.6 on 300 sets (largest sum 1.97 < 2); Theorem 1.7 on 200 examples.
 - Form: author line, `pdfauthor`, acknowledgment as required; no internal jargon; three runs of pdflatex without warnings, no overfull lines.
+
+## 5. The final versions of 06:12 PT
+
+`main.tex` md5 `ce163593cbfa70fa2cc21dce4a97a8a0`, companion md5 `619ac8a62f85a515aa32962bdaf48f16`. I compared both with the audited versions line by line. All fixes are applied, and nothing else is changed except for the points that `STATUS.md` lists. These are correct:
+
+- "on intervals of every length that are centred at 0" and the example λ_j = j, a_j = 1 on [1/4, 3/4]: there |Σ e(jt)| ≤ 1/|sin πt| ≤ √2, so the integral is at most 0.71 for all N.
+- "Real coefficients of both signs satisfy the hypothesis with ω = i, but then the right-hand side is 0": correct, and by Remark 9.1 this is the whole question.
+- The explicit L² bound is quoted from [JS, Section 2.3]: better than my reference to the corollary, because the constant is in its proof.
+- The scale change in the sentence on [BR, Theorem 5] is right.
+
+## 6. Optional: a positive answer to Question 9.2
+
+**Theorem.** There is an absolute constant c > 0 such that (1.1) holds for all n, all complex a_j and the chains Λ_n of Question 9.2 (runs {2^i, …, 2^{i+1} − 2} + θ_i, θ_i = 0 for even i, 1/2 for odd i). The proof uses only that θ_i = 1/2 never holds for two consecutive i.
+
+This is the case that the paper calls the simplest one it cannot decide, and the companion calls it the first open case. `optional_chains.diff` applies to the final `main.tex` (md5 `ce163593…`) and gives a version with 18 pages (md5 `7974bca6b6e703ca0639e5c3f55a17ca`), three runs without warnings. It adds Theorem 1.9 and the new Section 9 with the complete proof, replaces Question 9.2 by the question for all 1-separated subsets of Z ∪ (1/2 + Z), and removes Remark 9.3 (the plan), which is then obsolete, together with the two scripts in `code/`. The numbers of the other statements stay the same up to Section 8; the old Section 9 becomes Section 10. `optional_chains_mps_inequality.diff` changes three sentences of the companion.
+
+**Why the obstacle of the paper disappears.** For the jump 1/2 the functions Ψ_λ still exist, but the norm of b ↦ Σ b_λΨ_λ from ℓ² to L²(I) grows with the length of the run, since |Q| behaves like (distance to the junction)^{−1/2}. This exponent is critical for L² only. The proof uses three changes:
+
+1. Families of numbers on Λ are measured in ℓ² of each dyadic block with the weight D^{−1/4}, where D is the relative distance to the ends of the block. The numbers u_λ/r(λ) have bounded norm.
+2. The pieces p_i = Σ_{λ∈Γ_i} β_λΨ_λ satisfy |p_i| ≤ C and ‖p_i‖_3 ≤ C2^{−i/3} (weighted discrete Hilbert transform and the Hausdorff–Young inequality). The damping factors satisfy ‖G_i − 1‖_3 ≤ Cε2^{−i/3} (theorem of M. Riesz). Hölder's inequality with three functions in L³ bounds the errors in the weighted norm by Cε.
+3. The errors are small in this norm, not at every single frequency. So they are removed by iteration. The result is a bounded F with F̂(λ) = u_λ/r(λ) exactly.
+
+**Points for the second check:** Lemma 9.2 (bounds of Q; the factors ρ_j of higher blocks are not close to 1, only their ratios are controlled, and they cost the factor 2^{(i−m)/3}); (9.8) and (9.9) (weighted Hilbert transform); in 9.2 the pairings between neighbouring runs; in 9.4 the replacement of p_i by p_{i,m} for i ≤ m − 2.
+
+**Test** (`check_chains.txt`): for n = 11 the constants in |p_i| ≤ C, ‖p_i‖_3 ≤ C2^{−i/3} and in (9.8) stay below 1.1 for i = 1, …, 9, while 2^{i/2}‖p_i‖_2 grows from 1.08 to 1.60. The iteration of the proof with ε = 0.7 contracts with a factor at most 0.28 for n = 4, …, 10 (N up to 2036) and four choices of u; max |F| grows slowly from 4.1 to 5.9, with decreasing steps for n of the same parity.

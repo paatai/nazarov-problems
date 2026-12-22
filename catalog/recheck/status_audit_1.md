@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Status audit, group 1: N180, N023, N019, N080, N147, N196, N068, N062, N151, N187, N144, N145
 
-FIRST VERSION, 22 December 2026, 06:35 PT (work from 05:47 PT).
+FIRST VERSION, 22 December 2026, 06:20 PT (work from 05:47 PT).
 
-Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target, the passage of the source, and the `STATUS.md` of the paper if a statement comes from the paper. The proofs were not checked again; the only exceptions are three short arguments, named below (N023, N147, N019).
+Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target, the passage of the source, and the `STATUS.md` of the paper if a statement comes from the paper. The proofs were not checked again; the only exceptions are four short arguments, named below (N023, N147, N019, N187).
 
 ## Table
 
@@ -21,7 +21,7 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 | N151 | **A** | The general theorem of Beurling and Malliavin, for 1 ≤ p < ∞ and for p = ∞, has a real-variable proof; that the method in its original form cannot give it is also proved | none |
 | N187 | **A** | An orthonormal basis of the Hilbert space itself, not of a perturbation; bounded on I, and on all of 3I this is impossible | none |
 | N144 | **B** | "Results in that spirit" for combinations, products, quotients, derivatives: rules for all four. The source speaks of "(analytic) quotients", in which zeros may cancel; our rule needs a lower bound for the denominator | sheet corrected (done); `our_status`, `short_title` |
-| N145 | **B** | "A certain invariance": proved up to an exact change of a constant; a linear bound exactly for classes of analytic type, for algebra weights and for monotone A(j)/j. For other weights both answers occur and a criterion is open | `our_status`: the two families of the source; `short_title` |
+| N145 | **B** | "A certain invariance": in every class the degree of f∘φ is bounded by a function of that of f. For algebra weights and for monotone A(j)/j a linear bound holds exactly in the classes of analytic type; for other weights both answers occur, and a criterion is open | `our_status`: the two families of the source; `short_title` |
 
 **No C.** No earlier complete solution was found for any of the 12 problems. No status has to change.
 
@@ -71,7 +71,7 @@ All proposals are written out below. They are also in `/tmp/coord/status_audit_1
 
 *Other readings.* (1) A finite subgraph without the information which faces are basins: no restriction at all (proved). (2) An induced subgraph, with all edges between its vertices: open. The sheet and `our_status` name all of them. So the answer "yes" is right only together with its reading, and it stands in the same sentence.
 
-*The restated Problem on the sheet has two sentences.* The second one, "Describe the admissible configurations that occur as patches of 𝒮 with positive probability", is open. A problem with the status "solved" should not contain it. The source asks for a complete description only in the finite model on the sphere: "Question 12.6. Describe all possible skeletons of the gradient flow on Ĉ with random potential V that are realized with positive probability" (problem N069). I did not make this change myself, because it concerns the restated problem.
+*The restated Problem on the sheet has two sentences.* The second one, "Describe the admissible configurations that occur as patches of 𝒮 with positive probability", is open. A problem with the status "solved" should not contain it. The source asks for a complete description only in the finite model on the sphere: "Question 12.6. Describe all possible skeletons of the gradient flow on Ĉ of the potential V that are realized with positive probability" (problem N069). I did not make this change myself, because it concerns the restated problem.
 
 *Replacement* (`N068_sheet.diff`): the environment keeps only the first sentence, and after it comes
 > \noindent A further task is to describe all admissible configurations that occur as patches of $\mathcal{S}$ with positive probability. The source asks for a complete description only in the finite model on the sphere (Question~12.6, problem N069). This task is open, see the end of this sheet.
@@ -133,7 +133,7 @@ The question of Borel perfect matchings, defined at every point, is a different 
 
 **N151.** The two readings, "a real-variable proof" and "the method of the source as it stands", have different answers, yes and no. Both are proved, and both are in `our_status`.
 
-**N187.** The published version asks for an orthonormal basis of the Hilbert space or of a perturbation, the first version only for a perturbation. The theorem gives the stronger form. "Construction" is meant up to the choice of one real parameter; the sheet and `our_status` say it. The example with N^{1/4} was found in the blind reconstruction and checked in a hostile audit.
+**N187.** The published version asks for an orthonormal basis of the Hilbert space or of a perturbation, the first version only for a perturbation. The theorem gives the stronger form. "Construction" is meant up to the choice of one real parameter; the sheet and `our_status` say it. The example with N^{1/4} (an inner product for which no orthonormal basis is bounded) was found in a blind reconstruction and checked in a hostile audit. I checked the order N^{1/4} again by a trace argument: for lacunary frequencies and the form with the matrix 3/2 + H/(2√N), H a symmetric Hadamard matrix with trace 0, a basis with Σ_k|u_k| ≤ L for all its elements gives N/4 ≤ N·L²/√N.
 
 **N062.** Constants and their order as ε → 0 are not part of the question. The consequence for extremal dilatations rests on the theorem of Hamilton, Krushkal, Reich and Strebel, which is refereed and cited.
 

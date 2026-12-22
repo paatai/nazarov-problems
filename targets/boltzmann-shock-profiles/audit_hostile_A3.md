@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A3: shock profiles for hard cut-off potentials and Maxwell molecules at every Mach number (N183)
 
 Audited: `constructor_A3.md` (md5 7f5aa000f9332ac1f1e448bb27e1e33e) completely; from `constructor_A2.md` (md5 c901abeb73a17991e7e731b71d69dcaa) Sections 3 and 6–8, line by line for the changed kernel; from `constructor_A.md` (md5 64828a200904bbf791d64a00c727ae0e) Section 3 and Lemma 4.1.
-Started 22 December 2026, 05:38 PT. First version: 06:14 PT. Final: @@FINAL@@ PT. Of the `blind_*` files only `blind_statements_A3.md` was opened. `audit_hostile_A2.md` was read; no other report on this target was opened.
+Started 22 December 2026, 05:38 PT. First version: 06:14 PT. Final: 06:19 PT. Of the `blind_*` files only `blind_statements_A3.md` was opened. `audit_hostile_A2.md` was read; no other report on this target was opened.
 
 ## 1. Verdict
 
@@ -81,6 +81,9 @@ I found no use of the kernel that is not in the list. In 7.5 the linearized coll
 ### 2.8. End points
 $\gamma=1$: $L_l=1$, all windows are equal, $4^{-m(1-\gamma)}=1$, and the sum over $m$ still converges because of $4^{-2(m-l)}$. $\gamma=0$: $|\mathsf g|^0=1$ also at $\mathsf g=0$; $\alpha=1$ for the full equation; $L_l=4^l$; the only new point is the neighbourhood of the diagonal in Step 5. No constant is claimed to be uniform in $\gamma$, and none is needed.
 
+### 2.9. Uniformity in $n$
+The constants are chosen in this order. From $b$ alone: $b_1,c_b$; $\epsilon_2,C_2,r_0,c_1$ (4.1); $C_3$, $r$, $C_0$ (4.2); $\epsilon_1,c_5,c_*$, $N$, $C_6$, $q_0$, $C_4$ (5.1). Then for each $q$: $c_q$, $C_q$, $r(q)$. The number $n$ enters only through the conditions $n\ge n_0(J)$ and $n\ge n_0(J,q)$, and through terms that tend to $0$ ($\kappa_n$, $t_0$, the hole). The factor $\log n$ in $m_2\le C(\log n)X$ occurs only together with $\kappa_n=e^{-n}$. That $n_0(J,q)$ depends on $q$ is harmless: for a sequence $n_k\to\infty$ each bound (5.6) holds from some $k$ on, so the limit satisfies all of them.
+
 ## 3. Attempts to break the proof
 1. *Kernels that hardly mix* ($b$ supported near $|t|=1$, or on a thin band). All constants stay positive; they enter only through $b_1$ and $\int b(1-|t|)$.
 2. *Fast particles that cross the shock without collision* ($\gamma<1$: free path $|v|^{1-\gamma}$ in $s$). They are the reason for the windows. The estimate says that $Z_{l+1}$ is fed by $Z_l$ with the factor $\Lambda'4^{-2l}$, so the shells decay faster than every power of the speed. This agrees with Maxwellian tails and with the decay $e^{-|x|^{2/(3-\gamma)}}$ known for weak shocks.
@@ -109,7 +112,20 @@ The sheet asks for profiles "for hard spheres, or more generally hard cutoff pot
 
 *Accepted status line:* "verified … — solved (existence) for hard spheres and for all kernels $|v-v_*|^\gamma b(\cos\theta)$ with $0\le\gamma\le1$ and bounded $b\ge0$, $b\not\equiv0$ (hard potentials and Maxwell molecules with Grad's cut-off): for every Mach number $M>1$ the Boltzmann equation has a shock profile, a mild solution $f>0$ almost everywhere with constant fluxes that tends to $\mathcal M_\pm$ as $x\to\pm\infty$. There is no smallness condition. Open: soft potentials and kernels without cut-off at large amplitude, and the finer structure (uniform bound of the density, pointwise bounds, smoothness, uniqueness, monotonicity, stability)."
 
-The proposed theorem in Section 12 of the report is acceptable with W2 and W3.
+*Accepted text of the theorem* (Section 12 of the report with W1–W3):
+```latex
+\begin{theorem}
+Let $0\le\gamma\le1$ and let $b\ge0$ be bounded, measurable and not zero almost everywhere on $[-1,1]$ (Grad's cut-off). Let $M_\pm$ be
+Maxwellians on $\mathbb R^3$ with parameters $(\rho_\pm,u_\pm,T_\pm)$ and zero transverse velocity that satisfy the jump conditions,
+$u_->0$, $u_-^2>\frac53T_-$. Then the Boltzmann equation $v_1\partial_xf=Q(f,f)$ with the kernel $|v-v_*|^\gamma b(\cos\theta)$ has a
+mild solution $f$ on $\mathbb R\times\mathbb R^3$, $f>0$ almost everywhere, with constant fluxes $\int v_1(1,v_1,|v|^2)f\,dv=(j,P,E)$ and
+finite total entropy production, such that $f(x,\cdot)\to M_\pm$ as $x\to\pm\infty$ in the following sense:
+$\int\psi f(x,v)\,dv\to\int\psi M_\pm\,dv$ for every continuous $\psi$ with compact support in $\{v_1\ne0\}$, and for every $\epsilon>0$
+the measure of $\{x\in[y,y+1]:\|f(x,\cdot)-M_\pm\|_{L^1}>\epsilon\}$ tends to $0$ as $y\to\pm\infty$. For almost every $x$ we have
+$\int|v|^2f\,dv\le C_0(P/j)^2\int f\,dv$ with $C_0=C_0(\gamma,b)$, which does not depend on the Mach number, and $\int|v|^pf\,dv\le C_p$
+for every $p>2$.
+\end{theorem}
+```
 
 ## 6. Novelty and literature
 Searches of 22 December 2026: arXiv (7 queries on shock profiles, shock structure and existence for the Boltzmann equation, sorted by date), Crossref, four web searches, and the literature sections of arXiv:2411.00971 and arXiv:2608.23056. No existence theorem for strong shocks was found for any kernel of this class. OpenAlex was not available (daily limit), so I did not repeat the citation search of the audit of A2.

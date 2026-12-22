@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): complex measures whose principal-value Cauchy transform vanishes almost everywhere
 
-Target `pv-cauchy-measures-2` (N054). Started 22 December 2026, 05:20 PT. Read before the proofs were found: only `blind_statements_A.md` and the rules. FIRST VERSION; Parts III-V are being written.
+Target `pv-cauchy-measures-2` (N054). Started 22 December 2026, 05:20 PT. Read before the proofs were found: only `blind_statements_A.md` and the rules. FIRST VERSION with complete proofs (06:21 PT); a second reading and numerical tests follow.
 
 | Claim | Verdict | State of my proof |
 |---|---|---|
@@ -179,3 +179,32 @@ Let G_1=limsup_{n}G_{1/n}. Then m(G_1)>=m(B(x_0,R))/2>0, and by monotone converg
 ## Theorem 5(i)
 
 Let b(z)=int_E dt/(z-t). For Im z>0, Im b(z)=-int_E y((x-t)^2+y^2)^{-1}dt lies in (-pi,0). So P=e^{b/2} has its argument in (-pi/2,0), 1/P has it in (0,pi/2), and Fu:=2sinh(b/2)=P-1/P has negative imaginary part in the upper half plane, is real on R outside the closure of E and symmetric; z Fu(z)->|E| at infinity. By the theorem of Herglotz and Nevanlinna Fu=C rho with a positive measure rho of mass |E|, and -Im Fu(x+iy)dx/pi -> rho weakly as y->0. The functions P^2=e^b and P^{-2} have their arguments in (-pi,0) and (0,pi), so by Kolmogorov's theorem their L^q-norms on [-T,T]+iy are bounded for every q<1, uniformly in 0<y<1. Hence Fu(.+iy) is bounded in L^{2q}([-T,T]) with 2q>1, and rho is absolutely continuous with density -Im Fu(x+i0)/pi. For almost every x in E, b(x+i0)=h(x)-i pi, so Fu(x+i0)=-2i cosh(h/2); for almost every x outside E, b(x+i0)=h(x) is real. So rho=nu_E. Finally at almost every x in E the principal value of C(nu_E) is the real part of C nu_E(x+i0)=-2i cosh(h/2), that is 0. QED (Example: E=(-1,1) gives (2/pi)(1-x^2)^{-1/2}dx.)
+
+## Theorem 5(ii)
+
+Let w(t)=t+i gamma(t), let Om_+ and Om_- be the domains above and below Gamma, T_0 the projection of E to R, |T_0|>0, and I an interval with T_0 in I. For almost all points of Gamma b_pv exists and the nontangential limits of b from Om_+-, are b_pv -+ pi i 1_E (V.2; Coifman-McIntosh-Meyer).
+
+*Step 1. If kappa_0 is a small absolute constant, then exp((3/4)|Re b_pv|) is integrable over bounded parts of Gamma.* We write b_pv(w(x)) = h_0(x)+r(x), where h_0=p.v. int_{T_0}dt/(x-t) and r(x)=p.v. int_{T_0} (i gamma'(t)-iq)/((x-t)(1+iq)) dt with q=q(x,t)=(gamma(x)-gamma(t))/(x-t), |q|<=kappa_0. Expanding 1/(1+iq) in a series and using the bounds of Coifman, McIntosh and Meyer for the commutators (norms at most C(1+n)^C kappa_0^n on L^2), we see that the operator that maps 1_{T_0} to r has a norm at most C kappa_0 on L^2(R). Its kernel is at most C kappa_0/|x-t| and has an x-derivative of size at most C kappa_0/|x-t|^2. So ||r||_BMO<=C kappa_0, and the mean value of |r| over I is at most C kappa_0. By the inequality of John and Nirenberg exp(c|r|/kappa_0) is integrable over I. By the formula of Stein and Weiss |{|h_0|>l}|=2|T_0|/sinh(l), so exp(s|h_0|) is integrable over I for s<1. Hoelder's inequality gives the claim, also for every larger bounded interval.
+
+*Step 2. Cnu_E=2sinh(b/2).* Let g_1=(2/pi)cosh(b_pv/2)1_E, so |g_1|<=exp(|Re b_pv|/2) lies in L^{3/2}(Gamma), and nu_E=g_1dw is a finite measure. Let Fu=2sinh(b/2). We show that the nontangential maximal functions of Fu in Om_+ and Om_- are in L^{3/2}(Gamma). The function b is in the Hardy spaces of Om_+- with every exponent in (1,infinity), so Re b is in Om_+ the integral of its boundary values Re b_pv with respect to harmonic measure (pi i 1_E does not enter the real part). Let s=3/4. By Jensen's inequality exp((s/2)|Re b(z)|) <= 1+int H dom^z, where H=exp((s/2)|Re b_pv|)-1 and om^z is the harmonic measure. By Step 1 H^2 is integrable over bounded sets, and H=O(1/|x|) at infinity; so H is in L^2(Gamma), and by Dahlberg's theorem the maximal function of its harmonic extension is in L^2(Gamma). Hence exp(|Re b|/2) = (exp((s/2)|Re b|))^{1/s} has a maximal function that is locally in L^{2s}=L^{3/2}. Near infinity Fu=O(1/|z|). This proves the assertion.
+The same is true for Cnu_E, because g_1 is in L^{3/2}(Gamma). The jumps of the boundary values (above minus below) are equal: outside E both are 0, and on E we have 2sinh(b_pv/2-pi i/2)-2sinh(b_pv/2+pi i/2)=-4i cosh(b_pv/2)=-2 pi i g_1. So the difference Fu-Cnu_E has equal boundary values from both sides and maximal functions in L^1_loc. By Cauchy's formula in small Lipschitz domains on both sides of Gamma it extends to an entire function; it tends to 0 at infinity, so it is 0.
+
+*Step 3.* By (V.2) at a.e. point of E C(nu_E) is the mean of the two boundary values of Fu, (-2i cosh(b_pv/2)+2i cosh(b_pv/2))/2=0. So nu_E is a solution. It has no atoms. It is not 0, since zFu(z)->int_E dw at infinity and Re int_E dw=|T_0|>0. QED
+
+## Theorem 5(iii)
+
+If E is purely unrectifiable, a solution without atoms carried by E is 0 by Theorem 3. Let E not be purely unrectifiable. Then H^1(E in Gamma')>0 for a rectifiable curve Gamma', and almost all of Gamma' is covered by countably many C^1 curves. So there is a C^1 arc which meets E in positive length, and after a rotation and a restriction to a small piece this arc is a part of a graph as in (ii). Let E' be the intersection of this piece with E. If nu is a solution, then so is its image under a rotation z -> e^{i th}z (C is multiplied by e^{-i th}). So (ii) gives a solution that is not 0, has no atoms and is carried by E' in E. QED
+
+## Corollary 6
+
+nu_E is positive, its support lies in E, and its density cosh(h/2) is in L^p for every p<2 (Stein-Weiss), so the logarithmic energy is finite. Let P be a compact polar set, and suppose that mu=nu_E is critical with respect to P. Let h_1 in C_c^infinity(C) be 0 on P. For small |t| the quotient (h_1(z)-h_1(w))/(z-w) is bounded, so we may differentiate under the integral, and the derivative of the energy at 0 is -Re iint (h_1(z)-h_1(w))/(z-w)dmu dmu. With i h_1 in place of h_1 we see that the double integral is 0. From h_1(z)=pi^{-1}int dbar h_1(q)(z-q)^{-1}dA(q) we get (h_1(z)-h_1(w))/(z-w)=-pi^{-1}int dbar h_1(q) (z-q)^{-1}(w-q)^{-1}dA(q), hence
+
+0 = iint (h_1(z)-h_1(w))/(z-w) dmu dmu = -pi^{-1} int dbar h_1 (Cmu)^2 dA.
+
+(Fubini: iint int_{|q|<T}|z-q|^{-1}|w-q|^{-1}dA dmu dmu <= C iint(1+log^+(1/|z-w|))dmu dmu<infinity.) So (Cmu)^2 is holomorphic in C\P, after a change on a null set (Weyl's lemma). Now (Cmu)^2=4sinh^2(b/2) off E. A polar set has length 0, so there is a point x_0 in E\P that is a point of density of E. Let U be a disc about x_0 with closure in C\P, and Ho the holomorphic function in U that is equal to (Cmu)^2 off E. On (R\E) in U, which is dense in R in U because E has no interior points, Cmu is real, so Ho>=0; by continuity Ho>=0 on R in U. But for almost every x in E in U, Ho(x)=lim_{y->0}(Cmu(x+iy))^2=-4cosh^2(h(x)/2)<=-4. Contradiction. **Corollary 6 is proved.** QED
+
+# Part VI. Remarks on the statements
+
+1. Theorem 1: the exception nu({x}) not 0 is needed; every atom is a tame point (r C_r nu(x) -> 0 by dominated convergence), and Theta is infinite there. The proof uses (II.1) only, that is, exactly the definition of a tame point; o(Theta) cannot be replaced by O(Theta) in this proof.
+2. Theorems 1 and 2 do not use (P). Theorem 3 uses it only for the countably many values; without this hypothesis on the values the part mu_0 cannot be excluded by (P).
+3. Imported theorems: Besicovitch (coverings, differentiation, maximal function), Egorov, Vitali, density theorems for H^1, Leger 1999 (Theorem 0.1), Coifman-McIntosh-Meyer 1982, Dahlberg 1977, John-Nirenberg, Stein-Weiss (distribution of the Hilbert transform of an indicator function), Kolmogorov, Herglotz-Nevanlinna. Tolsa's structure theorem and T(1), T(b) theorems are not used.

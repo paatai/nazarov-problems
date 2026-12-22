@@ -9,8 +9,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
 - **Solved in this repository:** 91 (74 answered positively or constructively, 17 disproved).
-- **Partially solved in this repository:** 71 (the question itself remains open).
-- **Open, with no verified result of this project:** 2 (1 still open in the literature, 1 partially solved by others, 0 of unclear status).
+- **Partially solved in this repository:** 72 (the question itself remains open).
+- **Open, with no verified result of this project:** 1 (0 still open in the literature, 1 partially solved by others, 0 of unclear status).
 - **Papers:** 155 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -21,8 +21,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 91 | answered by this project (74 solved, 17 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 71 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
-| OPEN — literature status STILL OPEN | 1 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| PARTIALLY SOLVED IN THIS REPO | 72 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| OPEN — literature status STILL OPEN | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
@@ -152,6 +152,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N161 | solved | A nonzero function that vanishes off a set of finite measure can have a spectrum of uniform density zero, with arbitrarily slow growth (open for indicator functions) | solved: yes. For every function ω(R) → ∞ there is a nonzero real function F on ℝ, integrable, continuous and bounded, that vanishes off a set of finite measure and satisfies \|spec F ∩ (x−R, x+R)\| ≤ ω(R) for all real x and all R ≥ R₀. In particular the … | — |
 | N162 | partial | Leja points in the plane: polynomial Lebesgue constants on convex arcs with corners (turning ≤ π/4), for smooth outer boundaries and on the disc; exp(C√n log n) for all uniformly perfect sets | partial: on a convex arc Γ ⊂ ℂ (up to a rigid motion the graph of a convex function on a compact interval) whose chord directions lie in an angle of size at most π/4, with any number of corners, the Key Lemma of Andrievskii and Nazarov holds with other … | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) |
 | N163 | solved | Schwartz-convergent Fourier interpolation for supercritical pairs | verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 … | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) |
+| N164 | partial | Supercritical dissipative SQG equation with an arbitrarily small force bounded in C^{1,ε}: finite-time blow-up for all very small α > 0; without a force the question is open | partial, for the equation with a force: for all sufficiently small α > 0 and every κ > 0 there are T ≤ 1 and a solution of θ_t + u·∇θ + (−Δ)^α θ = f on the torus 𝕋², u = ∇^⊥(−Δ)^(−1/2)θ, that is smooth for t < T and blows up at the time T, with ∫_0^T ‖∇θ‖_∞ … | — |
 | N165 | partial | Critical SQG equation: for data of size M the gradient can grow by a factor c(M/log M)^{1/2}, on the torus and on the plane | partial: let G(M) be the largest factor by which ‖∇θ‖_∞ can grow for the critical SQG equation when ‖θ₀‖_∞ ≤ M. Then G(M) ≥ c(M/log M)^{1/2} for all large M, on the torus and on the plane (new as far as we can tell). With the known upper bound (Miao–Xue 2012 … | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) |
 | N166 | solved | The WAT conjecture for composition operators | answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {\|phi\| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of … | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) |
 | N167 | solved | Characterization of strongly asymptotically Toeplitz composition operators | answer: complete characterization. For a holomorphic self-map phi of the disc other than the identity, the composition operator C_phi on H^2 is strongly asymptotically Toeplitz if and only if beta < 1 at almost every point of E = {\|phi\| = 1}, i.e. at almost … | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) |
@@ -198,9 +199,9 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-1 problems are still open in the literature as of December 2026 and have no verified result here; 1 are partially solved by others; 0 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+0 problems are still open in the literature as of December 2026 and have no verified result here; 1 are partially solved by others; 0 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
-- **Still open:** N164
+- **Still open:** 
 - **Partially solved:** N203
 - **Unclear:** 
 
@@ -263,7 +264,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/sparse-information-loss-2/`
 - `targets/sparse-information-loss-3/`
 - `targets/spherical-harmonics-count-upper/`
-- `targets/sqg-dissipative-blowup/`
 - `targets/sqg-gradient-growth-3/`
 - `targets/trace-reconstruction-order/`
 - `targets/trace-reconstruction-worst-case/`

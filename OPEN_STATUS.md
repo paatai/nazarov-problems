@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 14, SOLVED: 81 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 173 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -49,7 +49,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
 | P037-Q6 | / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton | STILL OPEN | N068: answered |
 | P037-Q7 | Skeletons realized for $N$ uniform points on the sphere | STILL OPEN | N069: partial |
 | P038-Q2 | Real-variable proof of the Beurling–Malliavin "energy" theorem | STILL OPEN | N151: answered |
-| P039-Q1 | / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | STILL OPEN | — |
+| P039-Q1 | / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | STILL OPEN | N164: partial |
 | P040-Q1 | / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$ | STILL OPEN | N087: answered |
 | P040-Q2 | / P067-Q16: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit) | STILL OPEN | N088: partial |
 | P044-Q1 | The WAT conjecture | STILL OPEN | N166: answered |
@@ -2065,6 +2065,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogu
   - WebSearch "supercritical dissipative SQG global regularity large data open problem 2026": 5 links, all saying open.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no controlled quantity is critical or subcritical when $\alpha<\frac12$ (the $L^\infty$ maximum principle is supercritical); suggested angle=none realistic in 2 days (at most, widen the data-dependent window of Coti Zelati–Vicol).
 - 2026-12-22 (06:18 PT): status unchanged, STILL OPEN. Own partial result for the equation **with a force** (`targets/sqg-dissipative-blowup/AUDIT.md`; hostile audit and blind reconstruction, two different proofs, one of them elementary): for all sufficiently small α > 0 (α < 3·10⁻⁷ in the elementary proof) there are solutions of θ_t + u·∇θ + (−Δ)^αθ = f on 𝕋² that are smooth for t < T with ∫₀^T‖∇θ‖_∞dt = ∞, where f is smooth for t < T, continuous up to the time T with values in C^{1,ε}, and arbitrarily small there. Without a force nothing is known for any α ∈ (0,½). References added on the sheet: D. Li, J. Rodrigo, Comm. Math. Phys. 286 (2009), 111–124 (generalized SQG in which radial solutions move); D. Córdoba, L. Martínez-Zoroa, arXiv:2309.08495 (3D Euler with a force in C^{1,1/2−ε}); D. Córdoba, L. Martínez-Zoroa, F. Zheng, Arch. Ration. Mech. Anal. 250 (2026), 38 (hypodissipative Navier–Stokes with a force); arXiv:2608.17192 (forced generalized SQG, SQG itself excluded); P. Constantin, A. Tarfulea, V. Vicol, Comm. Math. Phys. 335 (2015), 93–141 (forced critical SQG); L. Silvestre's manuscript (N169).
+- Our progress (verified, from `problems.yaml`): N164 — partial; see [sheet](problems/N164-global-regularity-or-blow-up-for-supercritical-d/problem.pdf), `targets/sqg-dissipative-blowup/AUDIT.md`.
 
 ### P039-Q2: Sharpness of the KNV double-exponential gradient bound for critical SQG
 - Statement: For critical SQG ($\alpha=\frac12$), KNV prove $\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\exp(C\|\theta_0\|_\infty)$. What is the true growth of $G(M)=\sup\{\sup_t\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty:\ \|\theta_0\|_\infty\le M\}$? In particular, is the double exponential sharp?

@@ -5844,8 +5844,34 @@ problems:
   year: 2006
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, for the equation with a force: for all sufficiently small α > 0 and every κ > 0 there are T ≤ 1 and a solution of θ_t + u·∇θ + (−Δ)^α θ = f on the torus 𝕋², u = ∇^⊥(−Δ)^(−1/2)θ, that is smooth for t < T and blows up at the time T, with ∫_0^T ‖∇θ‖_∞ dt = ∞. The force f is smooth for t < T and continuous up to the time T with values in C^{1,ε}(𝕋²), with norm at most κ. Without the bound by κ the initial datum can be zero. An elementary proof gives this for 0 < α < 3·10^(−7), with ε = 1/400000. The question itself, without a force, stays open for every α in (0,1/2). For these small α no proof of global regularity can consist of estimates that survive such forces. New as far as we can tell; the scheme with infinitely many layers and a force in C^{1,ε} is due to Córdoba and Martínez-Zoroa (3D Euler) and Córdoba, Martínez-Zoroa and Zheng (Navier–Stokes with weak dissipation). Also recorded: a standard compactness argument by which blow-up without a force would follow from finite constructions. Open: the equation without a force; larger α with a force; forces that are smooth up to the time T.'
   openness_file: catalog/openness/F_operators_pde.md
+  status_refs:
+  - label: 'D. Córdoba, L. Martínez-Zoroa, F. Zheng, Arch. Ration. Mech. Anal. 250 (2026), 38 — related: blow-up for the Navier–Stokes equations with weak dissipation and a force in L¹_t C^{1,ε}'
+    url: https://doi.org/10.1007/s00205-026-02198-0
+    locator: Theorem 1
+  - label: 'D. Córdoba, Ó. Domínguez, J. Lucas-Manchón, L. Martínez-Zoroa, arXiv:2608.17192 (August 2026) — related: blow-up for forced generalized SQG equations with a more singular velocity, no dissipation; SQG itself is excluded'
+    url: https://arxiv.org/abs/2608.17192
+    locator: Theorem 1
+  - label: 'P. Constantin, A. Tarfulea, V. Vicol, Comm. Math. Phys. 335 (2015) — related: global regularity for the critical equation (α = 1/2) with a force that does not depend on time'
+    url: https://doi.org/10.1007/s00220-014-2129-3
+    locator: Section 4
+  target: sqg-dissipative-blowup
+  progress: partial
+  result: partial
+  short_title: 'Supercritical dissipative SQG equation with an arbitrarily small force bounded in C^{1,ε}: finite-time blow-up for all very small α > 0; without a force the question is open'
+  keywords:
+  - surface quasi-geostrophic equation
+  - supercritical dissipation
+  - fractional Laplacian
+  - finite-time blow-up
+  - external force
+  - singularity formation
+  - active scalar equations
+  - hyperbolic flow
+  - small-scale creation
+  - wave packets
+  recorded: '2026-12-22 06:20 PT'
 - id: N165
   slug: sharpness-of-the-knv-double-exponential-gradient
   title: Sharpness of the KNV double-exponential gradient bound for critical SQG
