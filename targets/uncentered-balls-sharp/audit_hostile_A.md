@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `targets/uncentered-balls-sharp` (problem N029, question (a) for Euclidean balls)
 
-22 December 2026, PT. Audited versions: `constructor_A.md` md5 8ee3c7cb52fe09b71a6939fafdad36af; addendum `constructor_A2.md` md5 7eb73422a369abc922113f2908ff5b3a. No `blind_*` file was opened. Read for this audit: the sheets N029, N024; `paper/uncentered-maximal-dimension` (version 5.1), `paper/maximal-lower-bound`; the source [IJN] = Ivanisvili–Jaye–Nazarov, arXiv:1602.05895 (complete); Lerner, arXiv:2601.19272 (complete); Pan–Dong, arXiv:2210.00526 (Sections 1, 3).
+22 December 2026, PT. Audited versions: `constructor_A.md` md5 e0cdf71e28cef33aaa24694a3c6dd682 (01:07 PT; it differs from the version that I read first, md5 8ee3c7cb52fe09b71a6939fafdad36af, in one number of §8, remark 4: 0.69 instead of 0.80, confirmed by my rerun); addendum `constructor_A2.md` md5 7eb73422a369abc922113f2908ff5b3a. Report complete at 01:37 PT. No `blind_*` file was opened. Read for this audit: the sheets N029, N024; `paper/uncentered-maximal-dimension` (version 5.1), `paper/maximal-lower-bound`; the source [IJN] = Ivanisvili–Jaye–Nazarov, arXiv:1602.05895 (complete); Lerner, arXiv:2601.19272 (complete); Pan–Dong, arXiv:2210.00526 (Sections 1, 3).
 Code and outputs: `code_audit_A/`.
 
 ## 1. Verdicts
@@ -77,7 +77,7 @@ So for a body K: 𝒲(K) = 1 ⟹ every bounded open set has an exact fractional 
 - `tiling_open_set.py`: a square with two holes, nets of 545, 1824, 6804 points, integration over the centres c instead of the directions: g_k between 0.996 and 1.003 (grid error), always above the lower bound of Lemma 2(c).
 - `levelset_plane.py`: Mμ computed exactly for sums of point masses, 24 cases: t|{Mμ>t}|/μ(ℝ²) ≥ 2.04. For A2.1: 300 cases, ratio ≤ 0.50.
 - `halo_plane.py`: stripes in the unit square, discs, θ = 0.75, t = 0.78, N = 8, 16, 32, 64: |{M1_E>t}|/|E| = 1.434, 1.381, 1.357, 1.345, decreasing to 1/θ = 1.333, always above 1/t = 1.282. This is the behaviour predicted by Theorem 3(b).
-- The constructor's programs were rerun; the numbers in the report are reproduced.
+- The constructor's three programs were rerun (other seeds); the numbers in the reports are reproduced (`tiling_identity.py`: 0.984–1.009; `sharpness_1d.py`: 2.02; `weaktype_rays.py`: at most 0.55).
 
 ## 5. Which question of N029 is answered
 
@@ -162,7 +162,7 @@ the balls $B\subset U$ that touch the complement of $U$ with $\int|B|^{-1}\mathb
 ```
 
 **(iv):** replace the last sentence by *"Numerically every tested family grows with n. The infimum over all f does not grow, see (ix)."*
-**(vii), optional addition:** *"For p ≥ 3 the order p^{−1}, which by (ix) is the right one for fixed n, holds with a constant that is polynomial in n: ‖M₁f‖_p^p ≥ (1+c/((n log(n+1))²p))‖f‖_p^p with an absolute c > 0 (Stein–Strömberg's bound for the centred operator)."*
+**(vii), optional addition:** *"For large p and fixed n the right order of ‖M₁f‖_p^p/‖f‖_p^p−1 is 1/p, by the source and (ix). The source has it with the Besicovitch constant, which is exponential in n; it also holds with a constant that is polynomial in n: ‖M₁f‖_p^p ≥ (1+c/((n log(n+1))²p))‖f‖_p^p for p ≥ 3 with an absolute c > 0 (from Stein–Strömberg's bound for the centred operator)."*
 **(viii), addition:** *"By (ix) the gain is also bounded above, so for balls and every fixed λ ∈ (0,1] the order in n is 1."*
 **Still open:** *"for λ = 1 the sharp value of ε\*(n,p,1) for cubes, n ≥ 2 (whether (p/(p−1))^{1/p}−1 is attained), and for other bodies that are not ellipsoids; the sharp constants for λ < 1; …"* (the other items as before, without "for balls, whether ε\* indeed tends to infinity").
 **Credits:** *"(ix): for n = 1 the inequality is Lerner's [Le10] (rising sun lemma). For n ≥ 2 the theorem is new as far as we can tell. A covering of {f>t} by disjoint balls with average t would give the same constant [PD, Theorem 3.6]; such coverings do not exist in general. Functions with many scales are extremal for dyadic maximal operators [MNS] and for boxes (N024)."*

@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+Problem N109 (Bonnesen's uniqueness question, odd dimensions). Status: PROVED (counterexample). Time: 2026-12-22 01:32 PT.
+
+Claims
+1. (Theorem 1) For every d >= 3, d != 4, and every C^infinity-neighbourhood of the unit ball there are two non-congruent convex bodies of revolution K_1, K_2 in it, with C^infinity
+   boundaries of positive curvature, such that M_{K_1} = M_{K_2} (maximal sections) and P_{K_1} = P_{K_2} (projections). K_1 can have h = 1 + odd polynomial of degree 9 in <v,e>;
+   K_2 runs through a one-parameter family. So the answer to Bonnesen's question (d = 3) is negative, and the same in every odd dimension.
+2. (Theorem 2) For d = 3 the bilinear form B of the second-order theory has zero divisors: B(a,b) = 0 with a an odd polynomial of degree 9 in <theta,e> and b odd, zonal, C^infinity, not linear.
+   So the "smallest missing step" on the sheet of N109 is false.
+Not claimed: equality of the central sections in addition; real-analytic pairs; N110.
+
+md5 of constructor_A.md: 8da2001cc291b891cc2573ad4fc3e2e9
+constructor_A.md is final; corrections, if any, go to constructor_A2.md.
+Level 2 hints for the blind reconstruction: blind_hints_A.md.

@@ -75,12 +75,12 @@ So nothing of N020 stays open. The theorem also contains Conjecture 1 of Cruz-Ur
 2. **Refinement in (17).** Everything depends on the fact that a principal child of $P$ is contained in $E_P$ or disjoint from it. This would be false for a union of cubes that do not belong to the stretch of $P$. It holds because the owner of a carrier is the smallest principal cube that contains it.
 3. **Uniform rank in Section 4.2.** Theorem 3.1 needs one rank $j$ and one level $m$ for all $P$ at the same time. The shift $D$ in (27) depends only on $(m,k)$, so $j=k-D$ is the same for all $P$. The price of the shift is the factor $2^{-D}$ against $k^p(1+m)^{2p}$ and against the number of ratio classes; (27) is chosen so that $\sum2^{-D}(1+D)^2k^p(1+m)^{2p}<\infty$. The estimate at the borderline is exactly where earlier methods lost a logarithm; here the loss is $\log(1+M_a)\lesssim1+a+\log(1+G)$, and only $\lesssim1+D$ classes $a$ matter.
 4. **Irregular Young functions.** $\gamma$ need not be monotone and $B$ need not be doubling. Only (8) and Lemma 2.1 are used. In Lemma 2.1 the passage from $\overline B\in B_p$ to $G<\infty$ is proved without doubling; the grouping of the $n$ with $t_n$ in one dyadic interval is necessary (for $B$ linear on long intervals many $t_n$ are comparable), and it is done correctly.
-5. **Too strong a conclusion?** Li's strengthening of the conjecture (a smaller quotient of norms in place of the Orlicz norm) is false (Y. Wu, arXiv:2612.24322). Does the proof also "prove" this? No. It uses Lemma 2.2: at least $7/8$ of the mass of $R$ lies in a window of $2M_a$ dyadic levels that is determined by $u_R$ and $a$. For Li's quotient $\langle\sigma\rangle_R^{1/p}/\|\sigma^{1/p}\|_{\overline B,R}$ this fails already in the class $a=0$: let half of the mass of $\sigma$ have density comparable with $u_R$ and let the other half be concentrated at an arbitrary height. So the proof stops at the right place. The proof is also consistent with the necessity of the integral condition (Treil and Volberg, Section 9 of arXiv:1408.0385): $G=\infty$ makes (24) empty.
+5. **Too strong a conclusion?** Li's strengthening of the conjecture (a smaller quotient of norms in place of the Orlicz norm) is false (Y. Wu, arXiv:2612.24322). Does the proof also "prove" this? No. It uses Lemma 2.2: at least $7/8$ of the mass of $R$ lies in a window of $2M_a$ dyadic levels that is determined by $u_R$ and $a$. For Li's quotient $\langle\sigma\rangle_R^{1/p}/\|\sigma^{1/p}\|_{\overline B,R}$ this fails already for bounded quotients: let half of the mass of $\sigma$ have density comparable with $u_R$ and let the other half be concentrated at an arbitrary height; the first half alone keeps the quotient bounded. So the proof stops at the right place. The proof is also consistent with the necessity of the integral condition (Treil and Volberg, Section 9 of arXiv:1408.0385): $G=\infty$ makes (24) empty.
 
 ## 5. Imported theorems
 
 - **Sparse domination.** A. K. Lerner, New York J. Math. 22 (2016), 341–349, Theorem 3.1: $\omega$-Calderón–Zygmund operators ($L^2$ bounded, size and smoothness conditions, $\omega$ increasing, subadditive, $\omega(0)=0$, Dini), $f\in L^1$ with compact support, $\lvert Tf\rvert\le c_n(\|T\|_{2\to2}+C_K+\|\omega\|_{\rm Dini})\mathcal A_S\lvert f\rvert$ a.e., $S$ is $\frac1{2\cdot3^n}$-sparse. Remark 4.3 passes to $3^n$ dyadic grids. The hypotheses are those of §1.3 of the preprint. (Passage to grids: every $Q\in S$ lies in a grid cube $R$ with $\lvert R\rvert\le c_n\lvert Q\rvert$; at most $c_n/\eta$ cubes $Q$ share the same $R$, since the sets $E_Q$ are disjoint.) Compared with arXiv:1512.07247; I also read the short proof.
-- **Testing theorem.** Quoted from T. S. Hänninen, T. P. Hytönen and K. Li, Potential Anal. 45 (2016), Theorem 1.1 there (due to Lacey, Sawyer and Uriarte-Tuero): for $1<p\le q<\infty$ and two locally finite measures the norm of $f\mapsto\sum_Q\lambda_Q\int_Qf\,d\sigma\,1_Q$ is comparable with $\mathfrak T+\mathfrak T^*$. Compared with arXiv:1412.2593 and arXiv:0911.3437. For complete certainty (arbitrary nested grids, constants) I re-proved the case that is needed:
+- **Testing theorem.** Quoted from T. S. Hänninen, T. P. Hytönen and K. Li, Potential Anal. 45 (2016), Section 1 (Theorem 1.2 of the arXiv version, due to Lacey, Sawyer and Uriarte-Tuero, Theorem 1.11 of their preprint): for $1<p\le q<\infty$ and two locally finite measures the norm of $f\mapsto\sum_Q\lambda_Q\int_Qf\,d\sigma\,1_Q$ is comparable with $\mathfrak T+\mathfrak T^*$. Compared with arXiv:1412.2593 and arXiv:0911.3437. For complete certainty (arbitrary nested grids, constants) I re-proved the case that is needed:
 
 *Claim.* Let $S$ be a finite family of cubes, any two of them nested or disjoint, $\lambda_R\ge0$, $1<p<\infty$. Then $\sum_{R\in S}\lambda_R\int_Rf\sigma\int_Rgw\le C_p(\mathfrak T+\mathfrak T^*)\|f\|_{L^p(\sigma)}\|g\|_{L^{p'}(w)}$ for $f,g\ge0$.
 
@@ -98,9 +98,18 @@ So nothing of N020 stays open. The theorem also contains Conjecture 1 of Cruz-Ur
 
 ## 7. Numerical control (not used as an argument)
 
-Own program, one process. Random strongly sparse trees in dimension one, up to several hundred cubes, among them long chains and trees with rare very dense small cubes; $p\in\{1.3,2,4\}$; $\Phi(t)=t\log^{1.5/q}$, a $\log\log$ bump at the borderline, two powers, and a $B$ that is linear on very long intervals ($\gamma$ not monotone). For every tree all objects of the proof were built (owners, levels, ranks, ratio classes, alphabets, roots, entropies), and every displayed inequality was tested with the explicit constants of Section 2: (3), (7), Lemma 2.2, (11)–(18), (21), (22), (24), the explicit form of (14), and (34) with the extremal $w$ allowed by the bump condition. No violation in 233 trees, with 53 restarts in the last run; largest difference left minus right in (17): $8\cdot10^{-15}$.
+Own programs, one process at a time.
 
-(Result of a hill climbing for (34) on long chains: to be added.)
+- **All displayed inequalities.** Random strongly sparse trees in dimension one, up to several hundred cubes, among them long chains and trees with rare, very dense, small cubes; $p\in\{1.3,2,4\}$; $\gamma(2^L)$ equal to $(1+L)^{1.5/q}$, to a borderline function with $\log\log$, to two powers of $2^L$, and to the function of a $B$ that is linear on very long intervals ($\gamma$ not monotone, $B$ not doubling). For every tree all objects of the proof were built (owners, levels, ranks, ratio classes, alphabets, roots, entropies). Tested with the explicit constants of Section 2: (3), (7), Lemma 2.2, the bound before (12), (12), (13), (16)–(18), (21), (22), the ownership claim of Step 5, (14) in its explicit form, (24), and (34) with the extremal $w$ allowed by the bump condition. @@TREES@@
+- **Attempt to refute Theorem 1.2.** Chains $S=\{[0,2^{-k}):k\le N\}$, $\sigma$ constant on each $[2^{-k-1},2^{-k})$, extremal $w$, the borderline $\log\log$ bump; hill climbing over $\sigma$. Largest value found of $\int(\mathcal A_{S,Q}\sigma)^pdw\,/\,((1+G)\sigma(Q))$:
+
+| $N$ | 10 | 20 | 40 | 80 | 160 |
+|---|---|---|---|---|---|
+| $p=1.5$ | 2.83 | 3.15 | 3.60 | 3.70 | 3.74 |
+| $p=2$ | 4.29 | 4.87 | 5.35 | 5.47 | 5.53 |
+| $p=3$ | 18.5 | 22.1 | 24.4 | 24.6 | 24.7 |
+
+  The values level off, as the theorem predicts. (For large $N$ the search is short; the numbers are lower bounds for the suprema.)
 
 ## 8. Date, versions, reception
 
@@ -108,6 +117,23 @@ Own program, one process. Random strongly sparse trees in dimension one, up to s
 - Earlier work: Y. Zhou, arXiv:2610.35949 (v1 of 24 October, v2 of 8 November 2026, no v3), quoted by the author as "Zhou studied the separated problem in $L^2$". Zhou proves the theorem for $p=2$ and a class of doubling $\Phi$, and in his Section 8 he proves the maximal estimate and the Carleson embedding for general $\Phi$ and states that he "outline[s] the remaining changes". So the first complete written proof for all $\Phi$ and all $p$ that I could find is Pavlov's.
 - Searches on 22 December 2026, 01:10–01:20 PT: Zenodo (six phrases), DataCite titles, arXiv (ten queries), HAL (five queries), Crossref, MathOverflow, two web searches. No objection, no comment, no other complete proof. (OpenAlex could not be used, its daily budget was exhausted. A Zenodo record of 4 December 2026 with "separated-bump" in the title, on fractional commutators, was deleted by Zenodo; it does not concern Calderón–Zygmund operators.) Nobody has cited the preprint yet; it is two days old.
 
-## 9. Comparison with the first reading
+## 9. Proposed text for the sheets (applied at 01:29 PT)
 
-(To be written after this version is on file.)
+N020: "Literature status: SOLVED (preprint): the conjecture is true; Pavlov [Pa, Theorem 1.1], for all Young functions and all $1<p<\infty$." Our progress: "found already solved in the literature [Pa]; the proof was checked independently twice by this project", followed by the credits for Zhou and the two things that stay on the sheet (shorter proof; weak type inequality, "not stated in these preprints"). N021: the same with "the restriction can be removed; case $p=2$". In the item on Pavlov's theorem the sentence on the pending second reading is replaced by "The proof was checked independently twice by this project, line by line, and no gap was found".
+
+Bibliography entry (unchanged): M. Pavlov, *Entropy packing and the separated Orlicz bump conjecture*, unrefereed preprint, version 1.0 (public since 20 December 2026), Zenodo, DOI 10.5281/zenodo.25449018.
+
+One correction of wording in the prepared index entries: the weak type inequality was called "new as far as we can tell". It is not stated in the literature as far as we can tell, but it follows in one line from Pavlov's Theorem 1.2 (public one day before our proof) and Theorem 1.8 of Lacey, Sawyer and Uriarte-Tuero. The entries now say this.
+
+## 10. Comparison with the first reading (opened at 01:26 PT, after the first version of this report was saved at 01:25 PT, md5 `0b6c0f074e2d05d4e1fec08d06d60cbc`)
+
+The verdicts agree in every row: no gap, no repair. The first reader is the author of a second proof with a similar idea and asked for a neutral second reader. Differences in content:
+
+- The first report states that $\overline B\in B_2$ is equivalent to $\int^\infty dt/\Phi<\infty$, without proof. The direction that N020 needs is proved here in Section 3, A, without doubling. (The converse follows from Lemma 2.1.)
+- Not discussed in the first report: local integrability and infinite averages (3, B), the meaning of $T(fu)$ (3, C), the test against Li's false conjecture (4, item 5).
+- The first report uses the testing theorem as published. Here it is also proved for finite families (Section 5).
+- Search: both found the same facts. The first report had access to OpenAlex, this one had not.
+
+## 11. Conclusion
+
+Both readings are positive and independent. By the status rule of 21 December 2026 (two independent complete readings without a gap, no objection known) **N020 and N021 are SOLVED (preprint)**. The proof uses no formalization and no computation. If a serious objection becomes known, the status goes back.

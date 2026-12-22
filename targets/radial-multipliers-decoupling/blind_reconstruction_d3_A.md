@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Reconstruction of `blind_statements_d3.md`: dimension three, arbitrary coefficients (N160, N159(b), N219)
 
-**Role:** reconstructor at level 2 (statements and hints). **Started** 00:59 PT, `blind_hints_d3.md` opened 01:00 PT, Tuesday 22 December 2026; end: last line.
+**Role:** reconstructor at level 2 (statements and hints; the hints were opened at once, as the task allowed). **Started** 00:59 PT, `blind_hints_d3.md` opened 01:00 PT, Tuesday 22 December 2026; end: last line.
 **Files read:** `blind_statements_d3.md`, `blind_hints_d3.md`, `blind_statements_A.md`, `constructor_A.md`, `constructor_B.md` (called [A], [B]; [B] is my own text). **Not opened before this file was closed:** `blind_reconstruction_A.md`, `audit_hostile_d3_A.md`, `AUDIT.md`, the sheets.
-**Independence:** not blind in the strict sense. I am the author of `sph_d3_notes.md` (closed 00:54 PT), which contains the counterexample to the $L^2$ step, the reduction to level sets and the statement (Inc); the proof of (Inc) and everything below was found after 00:59 PT. Hints 1 and 3 agree with those notes and with my plan; hint 2 (four partners, count quadruples) is used in Section 2.
+**Independence:** not blind in the strict sense. I am the author of `sph_d3_notes.md` (closed 00:54 PT), which contains the counterexample to the $L^2$ step, the reduction to level sets, the idea to remove discs of radius $V^{-1/2}$, and the statement (Inc) without proof; so hint 1 was known to me. Hints 2 (four partners in general position, count quadruples in two ways) and 3 (deletion in phase space, cell by cell, along a ladder of scales $H_{j-1}\approx H_j^{1-\gamma}$) were *not* in my notes; I read them before I had a proof, and both are used (Section 2; Section 5). The proofs are my own. *(This paragraph was corrected at 01:35 PT; the first version understated the role of hint 3. Nothing else was changed after 01:23 PT.)*
 
 ## Verdict table
 

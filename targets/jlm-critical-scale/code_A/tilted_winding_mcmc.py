@@ -40,7 +40,7 @@ print(f"L={L} chains={nch} modes={len(j)} grid={M} sweeps={nsweep}")
 print(" theta  delta=2pi*E[w]/L   se     2pi*p_1    J(delta)  d^2/(2c1)  (2/3)d^3   J_G(d)   d_Gauss  drift  acc")
 for th in thetas:
     dG, s = tilt(th)
-    z = np.sqrt(s)*cn((nch, len(k))) if z is None or th > 0 else z
+    if z is None: z = cn((nch, len(k)))     # later values of theta start from the previous state
     f = z@E; w = wind(f); inv = 1/s-1
     e = th*w + (np.abs(z)**2*inv).sum(axis=1)
     acc = 0.0; ms = []

@@ -25,12 +25,12 @@ Target `gef-linear-statistics-critical`. Constructor A, Tuesday 22 December 2026
 ## 2. Claim ledger
 | Claim | Tag |
 |---|---|
-| Lemmas 1–11, Propositions 7, 12, 13, Theorems 1–3 | [proved]; the finiteness of p on all of (−2/π,∞) uses the Seip–Wallstén theorem |
+| Lemmas 1–6, 8–11, 14, Propositions 7, 12, 13, Theorems 1–3 | [proved]; the finiteness of p on all of (−2/π,∞) uses the Seip–Wallstén theorem |
 | heuristics on p near −2/π (Section 12) | [heuristic], not used |
 
 *Black boxes.* (SW) Seip–Wallstén (K. Seip, J. Reine Angew. Math. 429 (1992) 91–106; K. Seip, R. Wallstén, ibid. 107–113), for square lattices: if L_1² > π there is c(L_1) > 0 such that for every finite set {z_1,…,z_N} in a translate of L_1ℤ² all eigenvalues of (K(z_j,z_k))_{j,k}, K(z,w) = exp(zw̄−|z|²/2−|w|²/2), are ≥ c(L_1). (The deduction from the interpolation theorem is written out in the project's paper `paper/gef-deviations/main.tex`, Lemma 3.4(b).) (GE) the Gärtner–Ellis theorem.
 
-*Notation.* C, c > 0: absolute constants that may change. g = Δh, g_r(z) = g(z/r), G = ‖g‖_∞, supp h ⊂ D(0,R_0), R_0 ≥ 1. g_± are the positive and negative parts, both not identically 0. θ_c := 2/(πA_+). F̂(z) = F(z)e^{−|z|²/2}, U = log|F̂|. By Green's formula and ∫g dA = 0, almost surely
+*Notation.* C, c > 0: absolute constants that may change. In Sections 6 and 7 the letter κ denotes a small parameter C_δε, not the size of the deviation, which is called x there. g = Δh, g_r(z) = g(z/r), G = ‖g‖_∞, supp h ⊂ D(0,R_0), R_0 ≥ 1. g_± are the positive and negative parts, both not identically 0. θ_c := 2/(πA_+). F̂(z) = F(z)e^{−|z|²/2}, U = log|F̂|. By Green's formula and ∫g dA = 0, almost surely
  (2.1) X_r := 2πr²n̄(r,h) = ∫g_rŪ dA = ∫g_r log|F̂|dA.
 So {r n̄ > κr} = {X_r > 2πκr²}. For ε ≥ 0 and v ∈ ℂ let ψ_ε(v) = ½log(|v|²+ε²), ψ̄_ε = ψ_ε+γ/2, R_ε(v) = ψ_ε(v)−log|v| = ½log(1+ε²/|v|²) ≥ 0.
 
@@ -118,7 +118,7 @@ As lim_La_L^ε(s) = p_ε(s) exists (Proposition 7(a)), limsup_La_L(s)−liminf_L
  (6.2) p(s) ≤ p_ε(s) ≤ p(s)+s(δ+½C_δ²ε²), s ≥ 0; in particular p_ε(s) → p(s) as ε → 0.
 **(b)** The a_L are convex, vanish at 0 and are ≥ 0; so is p. ∎
 
-We extend p to ℝ by p(s) = sup_La_L(s) ∈ [0,∞] for all s < 0. On (−∞,0] p is a supremum of continuous functions with values in (−∞,∞] (a_L(s) is continuous in s where finite; use a_L = sup_ε a_L^ε and the continuity of a_L^ε), so p is convex and lower semicontinuous on ℝ, and by (4.1)
+We extend p to ℝ by p(s) = sup_La_L(s) = lim_La_L(s) ∈ [0,∞] for all s < 0 (Corollary). As a limit of convex functions p is convex on ℝ. On (−∞,0] it is lower semicontinuous, because p = sup_{L,ε}a_L^ε there and each a_L^ε, ε > 0, is finite and continuous on (−∞,0]; on (−2/π,∞) it is finite and continuous. By (4.1)
  (6.3) p_ε(s) ↑ p(s) as ε ↓ 0 for every s < 0.
 
 **Lemma 10.** p(s)/|s| → 0 as s → 0.
@@ -143,14 +143,14 @@ By Minkowski's inequality and Lemma 1(b) the conditional variance of X_r'' given
 By Proposition 7(b), with Λ_{ε,κ} the function Λ for ε_1 = ε, ε_2 = κ, and since Λ*_{ε,κ} is finite and convex, hence continuous, liminf r^{−2}log P{X_r > xr²} ≥ −inf_{y>x+2τ}Λ*_{ε,κ}(y) ≥ −Λ*_{ε,κ}(x+2τ). Let ε → 0 with δ,τ fixed (κ = C_δε → 0) and use Lemma 11: the lower limit is ≥ −J_0(x+2τ). Let τ → 0. ∎
 
 ## 8. Wells of depth r^{1.2} do not matter
-**Lemma 12a.** There are absolute T_0 and c > 0 such that for T ≥ T_0, σ = e^{−T} and w ∈ ℂ, P{∫_{D(w,1)}R_σ(F̂)dA ≥ T^{−4}} ≤ exp(−cT²/log³T).
+**Lemma 14.** There are absolute T_0 and c > 0 such that for T ≥ T_0, σ = e^{−T} and w ∈ ℂ, P{∫_{D(w,1)}R_σ(F̂)dA ≥ T^{−4}} ≤ exp(−cT²/log³T).
 *Proof.* By (N3) let w = 0. Let η = 10^{−3}/log T and let 𝓗 be the event max_{|z|≤6}log|F(z)| ≤ ηT, max_{|z|≤1}log|F(z)| ≥ −ηT.
 *P(𝓗^c).* By subharmonicity of |F|² and Jensen's inequality P{max_{|z|≤6}|F| ≥ t} ≤ Ce^{−ct²}, and e^{2ηT} ≥ T³ for large T. If max_{|z|≤1}|F| < e^{−ηT}, Cauchy's inequalities give |ζ_k| ≤ √k!e^{−ηT} for all k; for n = ⌊ηT/log T⌋ this has probability ≤ Π_{k<n}k!e^{−2ηT} ≤ exp(n(n log n−2ηT)) ≤ e^{−nηT}. So P(𝓗^c) ≤ exp(−cT²/log³T).
 *On 𝓗.* Let |z_0| ≤ 1, log|F(z_0)| ≥ −ηT, and v = ηT−log|F| ≥ 0 on D(z_0,5) ⊂ D(0,6); v(z_0) ≤ 2ηT. Let ν be the counting measure of the zeros. By the Poisson–Jensen formula v = ∫g_5(·,ξ)dν(ξ)+h_0 in D(z_0,5), g_5 the Green function and h_0 ≥ 0 harmonic. As g_5(z_0,ξ) ≥ log(5/4) for |ξ−z_0| ≤ 4, m := ν(D(z_0,4)) ≤ 9ηT. For |z−z_0| ≤ 2 Harnack's inequality gives h_0(z) ≤ (7/3)2ηT, and the same inequality in D(z_0,4) for the potential of the zeros outside D(z_0,4) gives ≤ 3·2ηT; for |ξ−z_0| ≤ 4, g_5(z,ξ) ≤ log(10/|z−ξ|). So on D(0,1) ⊂ D(z_0,2)
  −log|F(z)| ≤ v(z) ≤ 11ηT+u(z), u(z) = ∫_{D(z_0,4)}log(10/|z−ξ|)dν(ξ) ≥ 0.
 By Jensen's inequality ∫_{D(0,1)}e^{u/m}dA ≤ sup_ξ∫_{D(0,1)}10|z−ξ|^{−1}dA ≤ 20π (if m = 0, u = 0), and ‖u‖_{L²(D(0,1))} ≤ Cm. Let E = {z ∈ D(0,1) : |F(z)| < e^{−T/2}} ⊂ {u ≥ T/4}. Then |E| ≤ 20πe^{−T/(4m)} ≤ 20πe^{−1/(36η)} ≤ CT^{−27}. On D(0,1), |F̂| ≥ e^{−1/2}|F|. Off E, R_σ(F̂) ≤ ½σ²e·e^T ≤ 2e^{−T}. On E, R_σ(F̂) ≤ ½log 2+log_+(σe^{1/2}/|F|) ≤ 1+v. So ∫_{D(0,1)}R_σ(F̂)dA ≤ 2πe^{−T}+|E|(1+11ηT)+|E|^{1/2}‖u‖_{L²} ≤ CT^{−12} < T^{−4}. ∎
 
-For r ≥ 1 let σ_r = exp(−r^{1.2}) and 𝓖_r = {∫_{D(0,R_0r)}R_{σ_r}(F̂)dA ≤ 1}. Covering D(0,R_0r) by C(R_0r)² unit discs, Lemma 12a with T = r^{1.2} gives, for r ≥ r_0(h),
+For r ≥ 1 let σ_r = exp(−r^{1.2}) and 𝓖_r = {∫_{D(0,R_0r)}R_{σ_r}(F̂)dA ≤ 1}. Covering D(0,R_0r) by C(R_0r)² unit discs, Lemma 14 with T = r^{1.2} gives, for r ≥ r_0(h),
  (8.1) P(𝓖_r^c) ≤ exp(−r^{2.3}).
 
 ## 9. Upper bound for the probabilities
@@ -190,21 +190,23 @@ Let θ_1 := 4/A_+, so that θ_1Δh/2π ≥ −2/π. For s in (−2/π,∞) let p
 *Attainment, κ < κ_c, or κ = κ_c with the supremum attained at some θ_0 < θ_1.* Let θ_0 be a maximum point; θ_0 > 0, because P_+(θ) = o(θ). Then D^−P_+(θ_0) ≤ κ ≤ D^+P_+(θ_0), so κ = ∫(g/2π)m dA with m = tm_{θ_0}^++(1−t)m_{θ_0}^− for some t ∈ [0,1]; m is bounded, and m(x) is a subgradient of p at θ_0g(x)/2π. So p*(m) = (θ_0g/2π)m−p(θ_0g/2π) pointwise, and ∫_Dp*(m)dA = θ_0κ−P_+(θ_0) = J_+(κ); take μ = 0.
 *Attainment, κ ≥ κ_c, κ_c < ∞.* Let m = lim_{θ↑θ_1}m_θ^− (monotone limit, finite or −∞). By monotone convergence ∫(g/2π)m dA = κ_c < ∞. Hence m is finite almost everywhere on {g ≠ 0}; where |g| ≥ A_+/2, |m| ≤ 2|gm|/A_+, and where |g| < A_+/2, θg/2π stays in a compact subset of (−2/π,∞) and m is bounded. So m ∈ L¹(D). Almost everywhere p*(m) = (θ_1g/2π)m−p(θ_1g/2π), where p(−2/π) := lim_{s↓−2/π}p(s): if θ_1g/2π > −2/π, then m is a subgradient there (one-sided derivatives are continuous from the corresponding side); if θ_1g/2π = −2/π, then m = p'_+(−2/π+) is finite, so p(−2/π) < ∞, and s ↦ sm−p(s) is non-increasing on (−2/π,∞), so that its supremum is the limit at −2/π. Integrate: ∫_Dp(θ_1g/2π)dA = P_+(θ_1) by monotone convergence (p(θg/2π) is non-decreasing in θ), so ∫_Dp*(m)dA = θ_1κ_c−P_+(θ_1). With μ = κ−κ_c the functional equals θ_1κ_c−P_+(θ_1)+θ_1(κ−κ_c) = θ_1κ−P_+(θ_1) = J_+(κ). ∎
 
-*Meaning of the two parts.* p* is the cost per unit area of a mean value m of Ū (over a region of area ≫ 1), and p*(m) ~ (2/π)|m| as m → −∞. In the minimizer the field Ū has mean m(z/r) near z: this is the spread deviation. The part μ stands for a region of area o(r²) near a point where −Δh is maximal, in which Ū is of order −r²μ/area: there |F| is much smaller than its typical size, and the zeros are displaced inwards (the region is surrounded by a zero-free layer, inside of which the zeros are crowded). The cost of this well is (2/π) per unit of ∫|Ū|, that is 4/A_+ per unit of n̄. The proof does not need this picture: the wells are produced automatically by the regularized functionals of Section 5 as ε_2 → 0, since p_{ε_2}(s) → ∞ for s < −2/π.
+*Meaning of the two parts.* p* is the cost per unit area of a mean value m of Ū (over a region of area ≫ 1), and p*(m) ~ (2/π)|m| as m → −∞. In the minimizer the field Ū has mean m(z/r) near z: this is the spread deviation. The part μ stands for one region of area o(r²) near a point where −Δh is maximal, over which ∫|Ū|dA = 2πμr²/A_+: there |F| is much smaller than its typical size (a well), and the zeros are displaced inwards (a layer without zeros around the region, and a crowd of zeros just inside). The well costs 2/π per unit of ∫|Ū|dA, that is (4/A_+)μr² in total, and adds μ to n̄. So for κ > κ_c the cheapest way is the critical spread deviation κ_c together with one well that carries the excess κ−κ_c; for κ ≤ κ_c no well is needed. The proof does not need this picture: the wells are produced automatically by the regularized functionals of Section 5 as ε_2 → 0, since p_{ε_2}(s) → ∞ for s < −2/π.
 
 ## 12. Edge cases, checks, heuristics
 1. *Consistency with the project's earlier (verified) results.* J_+(κ)/κ → 4/A_+ is the constant of Theorem 1.1(c) of `paper/gef-deviations`; J_±(κ) ≤ 4κ/A_± is its Corollary 4.7. By Theorem 1 of `paper/tsirelson-moderate`, |log E e^{λX_r}−½λ²Var X_r| ≤ C|λ|^{1/8}·½λ²Var X_r for r ≥ r_1, |λ| ≤ λ_0, and Var X_r/r² → (πζ(3)/4)‖Δh‖²_{L²}; so p(s) = (πζ(3)/8+o(1))s² as s → 0 (take, e.g., the bounds for Λ_0(λ) = lim r^{−2}log E e^{λX_r}), and J_±(κ) ~ κ²/(2σ²‖Δh‖²_{L²}), σ² = ζ(3)/16π, as κ → 0, in agreement with Corollary 3 there.
 2. *(9.1) is an equality.* The proof of Theorem 1 and Lemma 4 give the matching lower bound for the moment generating function; it is not needed.
 3. *Where s > −2/π is sharp.* For one-point lattices the condition would be sL_1² > −2 with L_1² > π.
 4. *Why ε_1 ≠ ε_2 in Section 7.* Averaging over an independent copy F' raises log|F̂| to at least ψ_ε where g_r > 0 and to at most ψ_κ where g_r < 0, κ = C_δε.
-5. *Behaviour of p at −2/π* [heuristic]. For Gaussian sections of degree N on a torus of area πN the scaling F ↦ tF gives E exp(s∫log|F̂|) = N^{−Nπs/2}… Γ(N(1+πs/2))/Γ(N) times a spherical average, which suggests that p(−2/π) is finite and that p'(s) ~ ½log(s+2/π) → −∞ logarithmically (entropic repulsion of a height function from a wall). If this is right, κ_c < ∞ when −Δh has only non-degenerate maxima, and κ_c = ∞ when −Δh = A_+ on a set of positive measure. We do not use or claim this.
+5. *Behaviour of p at −2/π* [heuristic]. For a Gaussian vector F of dimension N with values in the sections of degree N on a torus of area πN, polar coordinates give E exp(s∫log|F̂|dA) = Γ(N(1+πs/2))/Γ(N) times the average of exp(s∫log|F̂|dA) over the unit sphere. The first factor is finite exactly for s > −2/π, and per unit area it suggests a finite value at s = −2/π with a derivative that tends to −∞ like ½log(s+2/π) (entropic repulsion of a height function from a wall). If this is right, κ_c < ∞ when −Δh has only non-degenerate maxima, and κ_c = ∞ when −Δh = A_+ on a set of positive measure. We do not use or claim this.
 6. *h with Δh of one sign* does not occur, since ∫Δh = 0.
 
 ## 13. Match with the sheet
 Open items on the sheet: "the exact rate function for t ≍ r, and the existence and value of the limit of r^{−4}log P{±r n̄(r,h) > cr³} for fixed c". **The first item is settled here:** for every κ > 0 (t = κr; in the normalization of the source κ = Kσ‖Δh‖_{L²} for t = Kr) the limit exists, for both signs, and is given by a variational formula in terms of the thermodynamic function p. The second item is the target `gef-linear-statistics-2`. With both, the asymptotics of log P{±r n̄ > t} is known for all t ≫ 1: t ≪ r (Tsirelson; N077), t ≍ r (here), r ≪ t ≪ r³, t = cr³, t ≫ r³. *Stays open:* a closed formula or numerical values for p; smoothness of p; whether κ_c is finite.
 
 ## 14. Literature and novelty
-[to be completed below]
+*Read (22 December 2026):* F. Nazarov, M. Sodin, Proc. ICM 2010, vol. III, 1450–1484, arXiv:1003.4237, Section 1.4.4 (Tsirelson's theorem and the remark that nothing is known for t comparable with or larger than r). B. Tsirelson, arXiv:1909.03238, introduction (linear response and moderate deviations under λ log²r → 0); arXiv:math/0703289, *Moderate deviations for log-like functions of stationary Gaussian processes* (introduction; the logarithm is allowed, moderate deviations only). S. Ghosh, A. Nishry, Constr. Approx. 48 (2018) 101–136, arXiv:1810.03268 (large deviations at speed r⁴). W. Bryc, *Large deviations for quadratic functionals of Gaussian processes*, preprint version of 1993, Proposition 2.1: a large deviation principle for n^{−1}ΣF(X_k), X a stationary Gaussian sequence with continuous spectral density and ∫log f > −∞, F continuous with F(x) = o(x²); the logarithm is excluded, because it is unbounded below, and so are inhomogeneous weights. The project's papers `gef-deviations`, `tsirelson-moderate`.
+*Searched:* arXiv abstracts: "linear statistics" with zeros and "large deviations" (1 item, unrelated scale), "stationary Gaussian" with "large deviation principle" (3), "Bargmann–Fock" with "large deviation" (1, a hole-type estimate), "additive functionals" of "Gaussian fields" (4, limit theorems), "Gaussian entire function" (22, all titles), "Gaussian correlation inequality" (25); two web searches; the searches recorded in the sweep report for this problem. No statement at the scale t ≍ r was found.
+*Verdict:* Theorems 1, 2, 3: NEW AS FAR AS WE CAN TELL. *Credit.* The form of Theorem 2 was conjectured in lead 3 of the sweep; order r², slope 4/A_± at infinity and the threshold 4/A_+ are the project's earlier results. Jensen's inequality over lattices, the use of the Seip–Wallstén theorem and the well are from `paper/gef-deviations`. Lemma 4 is an elementary case of a correlation inequality: exp(s ψ_ε) is a mixture of centred Gaussian weights, for which Fischer's inequality is enough; for general symmetric quasi-concave functions one would use the Gaussian correlation inequality (T. Royen 2014). Blocks and exponentially good approximations are standard. New here: supermultiplicativity as the way to exchange the regularization and the thermodynamic limit, the transfer by an independent copy (Sections 6 and 7), the exclusion of wells of depth r^{1.2} (Section 8), and the variational form of the linear part (Theorem 3).
 
 ## 15. Steps an auditor should attack hardest
 1. Lemma 4: Riemann sums, the Laplace representation, Fischer's inequality for the matrix 1+M (points listed twice).
@@ -212,7 +214,7 @@ Open items on the sheet: "the exact rate function for t ≍ r, and the existence
 3. Lemma 5: the bound for the covariance of Ĝ and the choice of μ; that the constant is absolute.
 4. Lemma 11: the case θ_* = θ_c, and lower semicontinuity of M_0.
 5. Section 9: order of the choices σ, ρ, ℓ, p, q, P; uniformity in y and k; that no regularization error is left.
-6. Lemma 12a: the estimate of |E| and the choice η = 10^{−3}/log T.
+6. Lemma 14: the estimate of |E| and the choice η = 10^{−3}/log T.
 7. Theorem 3(b), points with −Δh = A_+.
 
 ## 16. Proposed sheet text

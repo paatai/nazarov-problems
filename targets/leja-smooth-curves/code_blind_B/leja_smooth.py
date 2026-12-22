@@ -37,7 +37,7 @@ SETS = {
 }
 
 
-def equilibrium(comps, n=128):
+def equilibrium(comps, n=256):
     """density p on each circle (w.r.t. dt/2pi), log capacity; trigonometric collocation with n points per component"""
     N = len(comps); t = 2*np.pi*np.arange(n)/n
     Z = [f(t) for _, f in comps]
@@ -80,16 +80,18 @@ class Param:
     """re-parametrisation in which the equilibrium measure is p_i dt/2pi on every component (Lemma 1)"""
     def __init__(self, comps):
         self.kind = [k for k, _ in comps]; dens, self.logc, self.res = equilibrium(comps)
-        self.p = [d.mean() for d in dens]; self.f = [f for _, f in comps]; self.tab = []
+        self.p = [d.mean() for d in dens]; self.f = [f for _, f in comps]; self.tab = []; self.co = []
         for d in dens:
             n = len(d); m = 8192; h = np.fft.rfft(d)/n; k = np.arange(len(h)); u = 2*np.pi*np.arange(m+1)/m
             prim = h[0].real*u+sum(2*(h[j]*(np.exp(1j*j*u)-1)/(1j*j)).real for j in range(1, len(h)-1))
-            self.tab.append((prim/h[0].real, u))
+            self.tab.append((prim/h[0].real, u)); self.co.append(h[:-1]/h[0].real)
         self.minden = min(d.min() for d in dens)
 
     def z(self, i, x):
-        g, u = self.tab[i]; x = np.mod(x, 2*np.pi)
-        return self.f[i](np.interp(x, g, u))
+        g, u = self.tab[i]; x = np.mod(x, 2*np.pi); u = np.interp(x, g, u); h = self.co[i]; j = np.arange(1, len(h))
+        for _ in range(3):                                        # Newton iteration for H(u) = x (H = distribution function)
+            E = np.exp(1j*np.multiply.outer(u, j)); u = u-(u+2*((E-1)@(h[1:]/(1j*j))).real-x)/(1+2*(E@h[1:]).real)
+        return self.f[i](u)
 
 
 def run(name, tau, x0, nmax, checks):

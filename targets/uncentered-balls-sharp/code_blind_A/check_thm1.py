@@ -17,19 +17,7 @@ rng = np.random.default_rng(1)
 sph = lambda n: 2 * pi ** (n / 2) / gamma(n / 2)
 
 
-def leave(z, i, w):
-    """distance at which z_i + r w leaves the Voronoi cell of z_i"""
-    v = np.delete(z, i, 0) - z[i]; c = w @ v.T; q = (v ** 2).sum(1)[None] / 2
-    with np.errstate(divide='ignore', invalid='ignore'):
-        return np.where(c > 0, q / c, np.inf).min(1)
-
-
-def bounded_cell(z, y):
-    """Omega_y bounded iff y is in the interior of conv F"""
-    from scipy.optimize import linprog
-    n = z.shape[1]; A = (z - y); s = linprog(np.zeros(len(z)), A_eq=np.vstack([A.T, np.ones(len(z))]), b_eq=np.r_[np.zeros(n), 1], bounds=[(1e-6, None)] * len(z))
-    return s.status == 0
-
+from check_thm1_lib import leave, bounded_cell
 
 print('(1) nu(Omega_y)/|S^(n-1)| for finite sets F')
 for n, N, M in ((2, 5, 400000), (2, 30, 400000), (3, 8, 400000), (3, 40, 200000), (4, 30, 200000), (5, 40, 200000)):

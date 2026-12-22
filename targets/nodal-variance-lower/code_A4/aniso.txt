@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of aniso.py 60 7
+window 404 x 404, 14 points per wavelength, 1400 directions, 60 samples per case
+density 1+0.0cos(0theta): 4 pi * density = 0.05803 +- 0.00026; difference to the isotropic case +0.00000 +- 0.00000
+density 1+0.5cos(2theta): 4 pi * density = 0.05057 +- 0.00041; difference to the isotropic case -0.00746 +- 0.00037; difference/eps^2 = -0.02986
+density 1+0.95cos(2theta): 4 pi * density = 0.03212 +- 0.00035; difference to the isotropic case -0.02591 +- 0.00036; difference/eps^2 = -0.02871
+density 1+0.5cos(4theta): 4 pi * density = 0.05409 +- 0.00033; difference to the isotropic case -0.00394 +- 0.00027; difference/eps^2 = -0.01576
+density 1+0.95cos(4theta): 4 pi * density = 0.04497 +- 0.00032; difference to the isotropic case -0.01306 +- 0.00033; difference/eps^2 = -0.01447
+density 1+0.95cos(6theta): 4 pi * density = 0.06348 +- 0.00042; difference to the isotropic case +0.00545 +- 0.00043; difference/eps^2 = +0.00604
+[179s]

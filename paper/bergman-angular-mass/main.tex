@@ -40,12 +40,13 @@
 \title[Angular mass of Bergman functions without univalence]{The angular distribution of mass by Bergman functions\\ without univalence: explicit bounds for wide sectors}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 30H20; Secondary 30C62, 33C05, 65G30}
 \keywords{Bergman space, angular distribution of mass, sectors, extremal dilatation, weighted Bergman kernel, Forelli--Rudin estimates, conjugate functions, computer-assisted proof}
 
 \begin{abstract}
-Let $L^1_a$ be the Bergman space of integrable analytic functions in the unit disk and $\Sigma_\eps=\{w:|\arg w|<\eps\}$. Marshall and Smith proved that for every $\eps>0$ there is $\delta_{\mathrm u}(\eps)>0$ with $\int_{f^{-1}(\Sigma_\eps)}|f|\dd A\ge\delta_{\mathrm u}(\eps)\|f\|_1$ for every univalent $f\in L^1_a$ with $f(0)=0$, and asked, as did Nazarov and Sodin, whether univalence can be dropped, that is, whether the best constant $\delta(\eps)$ over all $f\in L^1_a$ with $f(0)=0$ is positive. Through a theorem of Ortel and Smith the answer is known to be positive for sectors close to a half-plane, without an explicit range. We make this part explicit. The best constant $C$ in $\|f\|_1\le C\|\Rea f\|_1$ satisfies $C<5.0543$, both under $f(0)=0$ and under $\Ima f(0)=0$; the previous bound was $C<7$. The proof uses weighted Bergman reproducing kernels and the exact $L^1$ norms of their columns, and is computer-assisted in the second case. With the sharp form of the linear-moment argument of Ortel and Smith this gives $\delta(\eps)>0$, with explicit values, for every half-angle $\eps>83.70^\circ$; the Ortel--Smith argument with $C<7$ gives $85.91^\circ$. For instance $\delta(\pi/2)\ge0.098927$. We also prove a bound for pairs of opposite sectors, show that arguments using only $\int f\dd A=0$ and the inequalities $\|f\|_1\le C\|\Rea(e^{i\beta}f)\|_1$ cannot reach $\eps\le30^\circ$, and record the routine positive answers for polynomials of bounded degree and for functions of bounded $L^1$ doubling. These improvements are incremental, and the question remains open for every $\eps\le83.69^\circ$. Numerical experiments, which are evidence only, do not decide whether $\delta(\eps)$ vanishes.
+Let $L^1_a$ be the Bergman space of integrable analytic functions in the unit disk and $\Sigma_\eps=\{w:|\arg w|<\eps\}$. Marshall and Smith proved that for every $\eps>0$ there is $\delta_{\mathrm u}(\eps)>0$ with $\int_{f^{-1}(\Sigma_\eps)}|f|\dd A\ge\delta_{\mathrm u}(\eps)\|f\|_1$ for every univalent $f\in L^1_a$ with $f(0)=0$, and asked, as did Nazarov and Sodin, whether univalence can be dropped, that is, whether the best constant $\delta(\eps)$ over all $f\in L^1_a$ with $f(0)=0$ is positive. Through a theorem of Ortel and Smith the answer is known to be positive for sectors close to a half-plane, without an explicit range. We make this part explicit. The best constant $C$ in $\|f\|_1\le C\|\Rea f\|_1$ satisfies $C<5.0543$, both under $f(0)=0$ and under $\Ima f(0)=0$; the previous bound was $C<7$. The proof uses weighted Bergman reproducing kernels and the exact $L^1$ norms of their columns, and is computer-assisted in the second case. With the sharp form of the linear-moment argument of Ortel and Smith this gives $\delta(\eps)>0$, with explicit values, for every half-angle $\eps>83.70^\circ$; the Ortel--Smith argument with $C<7$ gives $85.91^\circ$. For instance $\delta(\pi/2)\ge0.098927$. We also prove a bound for pairs of opposite sectors, show that arguments using only $\int f\dd A=0$ and the inequalities $\|f\|_1\le C\|\Rea(e^{i\beta}f)\|_1$ cannot reach $\eps\le30^\circ$, and record the routine positive answers for polynomials of bounded degree and for functions of bounded $L^1$ doubling. These improvements are incremental, and they leave the question open for every $\eps\le83.69^\circ$; numerical experiments, which are evidence only, did not decide whether $\delta(\eps)$ vanishes. The question has been answered since, in the affirmative, for every sector (see the note in Section~\ref{sec:open}).
 \end{abstract}
 
 \maketitle
@@ -66,7 +67,7 @@ It remains an open question whether (1.6) persists for arbitrary analytic functi
 \begin{question*}
 Is $\delta(\eps)>0$ for every $\eps\in(0,\pi)$?
 \end{question*}
-The function $f(z)=z$ gives $\delta(\eps)\le\eps/\pi$, and $f\equiv-1$ shows that the condition $f(0)=0$ cannot be dropped. It enters through $\int_\D f\dd A=\pi f(0)=0$ and through the fact that $f$ covers a neighbourhood of $0$. By \cite[Example~4.3]{MS99} the analogue with $|f|^p$, $p>1$, fails even for univalent $f$, so a proof must use the exponent $1$.
+The Question was open when this paper was written. The answer is yes \cite[Theorem~1]{Iv26}; see the note in Section~\ref{sec:open}. The function $f(z)=z$ gives $\delta(\eps)\le\eps/\pi$, and $f\equiv-1$ shows that the condition $f(0)=0$ cannot be dropped. It enters through $\int_\D f\dd A=\pi f(0)=0$ and through the fact that $f$ covers a neighbourhood of $0$. By \cite[Example~4.3]{MS99} the analogue with $|f|^p$, $p>1$, fails even for univalent $f$, so a proof must use the exponent $1$.
 
 \subsection{What is known}\label{sec:known}
 Let $C_0$ be the best constant in
@@ -337,7 +338,7 @@ Since also $|\int_\D\kappa g_j\dd A|\le\frac12$, we get $\int_\D\kappa g_j\dd A\
 
 \section{Open problems and the half-plane model}\label{sec:open}
 
-The Question remains open for $\eps\le\eps_C=83.6968975\ldots^\circ$, the threshold of Theorem~\ref{thm2} with $C=\inf_\alpha g(\alpha)$, the best constant that Theorem~\ref{thm1}(a) allows; it agrees with the threshold for $C=g(\alpha_*)$ in all digits shown \newinpaper{} (\texttt{table\_thm2.py}). By Proposition~\ref{prop4} it needs new, nonlinear input for $\eps\le30^\circ$, and numerically (\S\ref{sec:prop4}) already below about $70.7^\circ$. A counterexample sequence must tend to $0$ locally uniformly (\S\ref{sec:duality}), so its mass escapes to the boundary. The simplest boundary model is the half-plane. Let $H=\{\Rea\zeta>0\}$, let $L^1_a(H)$ be the integrable analytic functions on $H$, and let $\delta_H(\eps)$ be the infimum of $\mu_F(\Sigma_\eps)/\|F\|_{L^1(H)}$ over $F\in L^1_a(H)\setminus\{0\}$.
+The results of this paper leave the Question open for $\eps\le\eps_C=83.6968975\ldots^\circ$, the threshold of Theorem~\ref{thm2} with $C=\inf_\alpha g(\alpha)$, the best constant that Theorem~\ref{thm1}(a) allows; it agrees with the threshold for $C=g(\alpha_*)$ in all digits shown \newinpaper{} (\texttt{table\_thm2.py}). By Proposition~\ref{prop4} it needs new, nonlinear input for $\eps\le30^\circ$, and numerically (\S\ref{sec:prop4}) already below about $70.7^\circ$. A counterexample sequence must tend to $0$ locally uniformly (\S\ref{sec:duality}), so its mass escapes to the boundary. The simplest boundary model is the half-plane. Let $H=\{\Rea\zeta>0\}$, let $L^1_a(H)$ be the integrable analytic functions on $H$, and let $\delta_H(\eps)$ be the infimum of $\mu_F(\Sigma_\eps)/\|F\|_{L^1(H)}$ over $F\in L^1_a(H)\setminus\{0\}$.
 
 \begin{proposition}\label{prop:halfplane}
 \auditonly{} \textup{(a)} $\int_HF\dd A=0$ for every $F\in L^1_a(H)$. \textup{(b)} $\delta(\eps)\le\delta_H(\eps)$. \textup{(c)} No $F\in L^1_a(H)\setminus\{0\}$ omits an open sector with vertex $0$.
@@ -356,6 +357,8 @@ Is there, for every $\eps\in(0,\pi)$, a constant $c(\eps)>0$ with $\mu_F(\Sigma_
 \end{problem}
 
 By Proposition~\ref{prop:halfplane}(b), a positive answer to the Question implies a positive answer to Problem~\ref{prob:L}, and Proposition~\ref{prop:halfplane}(c) is its qualitative version. A positive answer would not obviously suffice for the Question: one would also need to glue scales along the boundary, as the dominant Whitney squares do in \cite[\S3]{MS99}. Other natural intermediate problems are bounded valence (the proof of \cite{MS99} uses univalence through the Koebe distortion theorem and the comparison of hyperbolic and quasi-hyperbolic distance), an explicit constant in Proposition~\ref{prop5}(b), and the value of $C_{00}$, which lies in $(\pi/2,5.0543)$, numerically in $[2.1457,5.0543)$, and only affects the range of Theorem~\ref{thm2}.
+
+\emph{Note added in version~1.1 (December 2026).} The answer to the Question is yes: $\delta(\eps)>0$ for every $\eps\in(0,\pi)$ \cite[Theorem~1]{Iv26}. By Proposition~\ref{prop:halfplane}(b) the answer to Problem~\ref{prob:L} is yes, too. The conjecture of Ortel and Smith quoted in Section~\ref{sec:known} follows \cite[Corollary~3]{Iv26}. The proof there gives no explicit value of $\delta(\eps)$; so the explicit bounds of Theorem~\ref{thm2} are not contained in it.
 
 \section{Numerical evidence}\label{sec:numerics}
 The experiments below are evidence only, and nothing in the proofs depends on them. They come from the original write-up and were spot-checked by the hostile audit, which re-evaluated eight stored optimizers on two independent grids. All optimizers are local (L-BFGS from several starts), so their values are upper bounds for the minima within each class, up to quadrature error; the sector indicator is smoothed during optimization, and the reported values are the sharp ratios of the final functions on a finer grid.
@@ -410,7 +413,7 @@ The directory \texttt{code/} contains the scripts, their stored data and their o
 The certification scripts need Python~3 with \texttt{python-flint} (Arb) or \texttt{mpmath}; the searches also need \texttt{numpy} and \texttt{scipy}.
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{NPS05}
 
@@ -425,6 +428,8 @@ This work was done with Grok Bot and Cursor agents.
 \bibitem[Hu93]{Hu93} X.~Huang, \emph{The image domain of an extremal dilatation}, Adv. in Math. (China) \textbf{22} (1993), 435--440.
 
 \bibitem[Hu94]{Hu94} X.~Huang, \emph{On conditions for Teichm\"uller mappings of the unit disk}, RIMS K\^oky\^uroku \textbf{882} (1994), 125--131.
+
+\bibitem[Iv26]{Iv26} Curated by Paata Ivanisvili, \emph{The Marshall--Smith inequality for Bergman functions without univalence}, preprint, 2026.
 
 \bibitem[Liu15]{Liu15} C.~Liu, \emph{Sharp Forelli--Rudin estimates and the norm of the Bergman projection}, J. Funct. Anal. \textbf{268} (2015), no.~2, 255--277, doi:10.1016/j.jfa.2014.09.027.
 

@@ -1,0 +1,7 @@
+H_1 = 1+eps a, eps=0.050, y0=0.70, (mu,lam)=(-3.964e-06,4.508e-07), x0=0.49000000
+coefficients of H_1: [ 1.           -0.            0.            0.0659866486  0.
+ -0.1959199205  0.            0.2622845055  0.           -0.1326407845]
+K_1: min p,q = 0.861 0.861, max 1.139 1.139
+setup 57 s; 64 collocation points, 36 unknowns
+singular values of the linearization at zeta=0: 1.7e-02 1.0e-02 8.4e-03 6.9e-03 ... 4.6e-08 4.3e-09 2.3e-10 1.1e-11
+  iteration 0: max |M_zeta-M_1| = 1.33e-15, step 2.0e-02, zeta(1) = 0.0200, max|zeta| = 0.0197   (60 s)

@@ -1,0 +1,127 @@
+--- a/main.tex
++++ b/main.tex
+@@ -60,7 +60,7 @@
+ \begin{quote}
+ A different approach to proving these bounds is to find an (almost) orthonormal basis of the Hilbert space -- or an appropriate perturbation of the Hilbert space -- which consists of functions with universally bounded $L^\infty$ norm, independent of $N$. It is easy to construct such a basis in the well separated case, $\xi_j-\xi_{j-1}>|I|^{-1}$ for all $j$, [\,\dots] We can also construct such a basis in the well localized case when $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}|I|^{-1}$. However, we do not know a construction for such a basis in general [\,\dots]
+ \end{quote}
+-In the first arXiv version (arXiv:0912.3010v1, p.~2) the wording is ``to find a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$''. By translation and dilation we may take $I=[0,1]$ and $3I=[-1,2]$, and we do so from now on.
++In the arXiv version (arXiv:0912.3010v1, p.~2) the wording is ``to find a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$''. By translation and dilation we may take $I=[0,1]$ and $3I=[-1,2]$, and we do so from now on.
+ 
+ The authors of \cite{NOT} do not say which perturbations are allowed. For their purpose it is enough to have an inner product with $\ip vv_*\le C\|v\|_{L^2(3I)}^2$ and an orthonormal basis $u_1,\dots,u_N$ for it that is bounded by $C$ on $I$. Then the Cauchy--Schwarz inequality gives $|v(x)|\le(\sum_j|u_j(x)|^2)^{1/2}\ip vv_*^{1/2}\le C^{3/2}N^{1/2}\|v\|_{L^2(3I)}$ for $x\in I$, which is \eqref{eq:nikolskii}. We also require the lower bound $C^{-1}\|v\|_{L^2(I)}^2\le\ip vv_*$. So the new norm lies between the two norms that occur in the problem.
+ 
+@@ -143,13 +143,15 @@
+ \emph{Theorem~\ref{thm:main}.} We apply Theorem~\ref{thm:cut} with $\eps=\frac14$. For a group of $n$ frequencies in an interval of length $\ell$, normalized Taylor coefficients at the points of a net of spacing comparable to $1/\max(n,\ell)$ satisfy a Bessel inequality, and \eqref{eq:flatB} gives an orthonormal basis of the group whose elements are bounded on $I$ by $C(1+\ell/n)^{1/2}$. Single groups may be very sparse, that is, $\ell/n$ may be large. But by \eqref{eq:sumdiam} the average of the squares of the bounds over all $N$ functions is bounded, and Haar matrices finish the proof.
+ 
+ \subsection{Earlier work}\label{ss:earlier}
+-We found no paper that answers the question of \cite{NOT} or takes it up again, except the following. In \cite{P} explicit weights $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and explicit bases, orthonormal in $L^2(w)$ and bounded on $I$, are given for arithmetic progressions, for well separated frequencies, and for polynomial clusters that are far from each other or of which all but one have bounded size. For the well separated case see also Demeter \cite{De}.
++We found no paper that answers the question of \cite{NOT} or takes it up again, except the following. In \cite{P} explicit weights $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and explicit bases, orthonormal in $L^2(w)$ and bounded on $I$, are given for arithmetic progressions, for well separated frequencies, for polynomial clusters that are far from each other, and for two polynomial clusters one of which has bounded size. For the well separated case see also Demeter \cite{De}.
+ 
+ Two-sided $L^2$ inequalities on intervals for exponential sums with groups of close frequencies are classical in nonharmonic Fourier analysis and in control theory; see Avdonin and Moran \cite{AM}, Baiocchi, Komornik and Loreti \cite{BKL} and Avdonin and Ivanov \cite{AI}. In these results the number of the frequencies in a group is bounded, and the constants depend on this number or on the set. For arbitrary sets of $N$ frequencies, a partition into almost orthogonal clusters occurs in an unrefereed preprint by Cai, Chen, Shao and Wang \cite{CCSW} (Theorem~5.2 and Claim~5.4 there). The diameters of these clusters are bounded by powers of $N$ only, while Theorem~\ref{thm:main} needs the linear bound \eqref{eq:sumdiam}.
+ 
+-Theorem~\ref{thm:flat} is related to a problem of Olevskii \cite[p.~58]{Ol}, which in the form of \cite[Remark~3.7]{Pi} asks whether every positive semidefinite matrix $G\le\mathrm{Id}$ is the Gram matrix of functions on $(0,1)$ that are bounded by an absolute constant. The problem was repeated as open by Kashin and Szarek \cite{KS1,KS2} and by Kashin \cite{Ka}. An unrefereed preprint by Liehr, Taylor and Yu \cite{LTY} solves it, with the constant $1$, by means of a theorem of Ball and Prodromou \cite{BP}. Theorem~\ref{thm:flat} contains a finite form of this statement with some absolute constant (Remark~\ref{rem:olevskii}): if $G$ has rank $N$, then the functions can be taken constant on $N$ intervals of equal length. We do not see how to derive Theorem~\ref{thm:flat} from \cite{BP} or \cite{LTY}. For one vector in place of a basis, (a) follows from \cite[Theorem~3]{BP} with the constant $1$: every $N$-dimensional subspace of $\R^n$ contains a unit vector with coordinates of modulus at most $N^{-1/2}$. For $N$ vectors of norm at most $1$ in $\R^N$ without the hypothesis \eqref{eq:bessel}, the best general bound in (b) is of the order $(\log(N+1)/N)^{1/2}$; see \cite{KS2}.
++Theorem~\ref{thm:flat} is related to a problem of Olevskii \cite[p.~58]{Ol}, which in the form of \cite[Remark~3.7]{Pi} asks whether every positive semidefinite matrix $G\le\mathrm{Id}$ is the Gram matrix of functions on $(0,1)$ that are bounded by an absolute constant. The problem was repeated as open by Kashin and Szarek \cite{KS1,KS2} and by Kashin \cite{Ka}. An unrefereed preprint by Liehr, Taylor and Yu \cite{LTY} solves it, with the constant $1$, by means of a theorem of Ball and Prodromou \cite{BP}. Theorem~\ref{thm:flat} contains a finite form of this statement with some absolute constant (Remark~\ref{rem:olevskii}): if $G$ has rank $N$, then the functions can be taken constant on $N$ intervals of equal length. We do not see how to derive Theorem~\ref{thm:flat} from \cite{BP} or \cite{LTY}. For one vector in place of a basis, (a) follows from a theorem of Ball and Prodromou \cite{BP} with the constant $1$: every $N$-dimensional subspace of $\R^n$ contains a unit vector with coordinates of modulus at most $N^{-1/2}$. For $N$ vectors of norm at most $1$ in $\R^N$ without the hypothesis \eqref{eq:bessel}, the best general bound in (b) is of the order $(\log(N+1)/N)^{1/2}$; see \cite{KS2}. Orthonormal bases of subspaces of $\R^n$ with small coordinates were also asked for in \cite{MOv}.
+ 
+-The use of Haar matrices in Section~\ref{ss:absorption} is due to Olevskii; see also Ovsepian and Pe\l czy\'nski \cite{OP}. Least superharmonic majorants were used by Koosis \cite{Ko} for the construction of entire functions of small exponential type with a prescribed majorant on the real line. The $\dbar$-method for the construction of entire functions with prescribed values is standard in interpolation theory. As far as we know, Theorems~\ref{thm:main}--\ref{thm:3I}, Corollary~\ref{cor:two}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
++Uniformly bounded orthonormal bases have been studied in particular for spaces of polynomials on spheres. Rudin asked whether the homogeneous holomorphic polynomials of degree $k$ in $d$ variables have orthonormal bases, in $L^2$ of the unit sphere of $\C^d$, that are bounded uniformly in $k$. Bourgain constructed such bases for $d=2$ \cite{Bo1} and for $d=3$ \cite{Bo2}; two recent unrefereed preprints construct them for all $d$ \cite{GFR,WZZ}. For the holomorphic sections of the $k$-th power of a positive line bundle over a compact K\"ahler manifold, Shiffman \cite{Sh} found orthonormal systems that are bounded uniformly in $k$ and whose size is a fixed part of the dimension, and he conjectured that there are such bases. Marzo and Ortega-Cerd\`a \cite{MOC} obtained the part $1-\eps$ of the dimension for every $\eps>0$, for these spaces and for the polynomials of degree at most $k$ on a real sphere; for the latter an unrefereed preprint of Dai and Ran \cite{DR} contains full bases. All these constructions use the structure of the spaces. Theorem~\ref{thm:flat} uses only a Bessel inequality for the functionals that have to be bounded on the basis, but it gives only the existence of the basis. For infinite-dimensional subspaces of $L^2(\mu)$, $\mu$ a probability measure, Ovsepian and Pe\l czy\'nski \cite{OP} characterized the existence of a uniformly bounded orthonormal basis.
++
++The use of Haar matrices in Section~\ref{ss:absorption} is due to Olevskii; see also Ovsepian and Pe\l czy\'nski \cite{OP}. Least superharmonic majorants were used by Koosis \cite{Ko} for the construction of entire functions of small exponential type with a prescribed majorant on the real line. The replacement of a Riesz measure by point masses in Section~\ref{s:obstacle} is a standard method for the approximation of subharmonic functions by logarithms of moduli of entire functions; see \cite{Yu} and \cite{LM}. The $\dbar$-method for the construction of entire functions with prescribed values is standard in interpolation theory. As far as we know, Theorems~\ref{thm:main}--\ref{thm:3I}, Corollary~\ref{cor:two}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
+ 
+ \subsection{What stays open}\label{ss:open}
+ Theorem~\ref{thm:main} gives the existence of a basis. The authors of \cite{NOT} wrote about a construction, and we do not have an explicit basis for general frequencies: the choices in the proof of Theorem~\ref{thm:flat} are not explicit.
+@@ -158,7 +160,7 @@
+ 
+ \section{Flat orthonormal bases: proof of Theorem~\ref{thm:flat}}\label{s:flat}
+ 
+-In this section $g$ is a standard normal random variable. We use $\PP(|g|\ge t)\le e^{-t^2/2}$ for $t\ge0$. The letters $c$, $C$ and $C_0,C_1,\dots$ denote absolute positive constants; $c$ and $C$ may change from line to line. If $G$ is a subspace of a Hilbert space, $P_G$ is the orthogonal projection to $G$.
++In this section $g$ is a standard normal random variable. We use $\PP(|g|\ge t)\le e^{-t^2/2}$ for $t\ge0$. Here and in all later sections the letters $c$, $C$ and $C_0,C_1,\dots$ denote absolute positive constants; $c$ and $C$ may change from line to line. If $G$ is a subspace of a Hilbert space, $P_G$ is the orthogonal projection to $G$.
+ 
+ \subsection{Absorption}\label{ss:absorption}
+ The following lemma goes back to Olevskii.
+@@ -342,7 +344,7 @@
+ \begin{enumerate}
+ \item[(S1)] If a nonempty family of subharmonic functions is locally uniformly bounded above, then the upper semicontinuous regularization of its supremum is subharmonic.
+ \item[(S2)] Let $s\not\equiv-\infty$ be subharmonic on $\C$ and let $D$ be an open disc. The function that is equal to $s$ outside $D$ and to the Poisson integral of $s|_{\partial D}$ in $D$ is subharmonic, is harmonic in $D$, and is at least $s$.
+-\item[(S3)] Let $\mathcal M_s(z,r)$ be the mean of $s$ over the circle $|\zeta-z|=r$. For $0<r_1<r_2$,
++\item[(S3)] (Jensen's formula.) Let $\mathcal M_s(z,r)$ be the mean of $s$ over the circle $|\zeta-z|=r$. For $0<r_1<r_2$,
+ \[
+ \mathcal M_s(z,r_2)-\mathcal M_s(z,r_1)=\int_{r_1}^{r_2}\sigma_s(\{|\zeta-z|\le t\})\,\frac{dt}t .
+ \]
+@@ -531,11 +533,11 @@
+ \end{remark}
+ 
+ \begin{remark}\label{rem:naive}
+-\emph{Long gaps are not enough.} Let $K\ge1$ and $2^{j_0}\ge20K$. For $M>j_0$ let $\Xi_M$ consist of the point $0$ and of the points $2^j$, $j_0\le j\le M$, with multiplicities $m_j=\lfloor2^j/K\rfloor$. Every interval about $0$ of length $R\ge2^{j_0}$ contains at most $CR/K$ points of $\Xi_M$. So, if $K$ is large, the gap to the right of $0$ is long compared with the number of the points around it, at every scale. Let $\delta_M$ be the distance in $L^2(3I)$ from the constant function $1$ to the span of the functions $x^qe^{i2^jx}$, $q<m_j$, $j_0\le j\le M$. We show that $\delta_M\to0$ as $M\to\infty$. So the component of $v$ in $H(\{0\})$ is not controlled by $v$ uniformly in $M$, and one must not cut $\Xi_M$ at this gap. In fact one has to look at all scales at the same time, and this is what the obstacle problem does.
++\emph{Long gaps are not enough.} Let $K\ge1$ and $2^{j_0}\ge20K$. For $M>j_0$ let $\Xi_M$ consist of the point $0$ and of the points $2^j$, $j_0\le j\le M$, with multiplicities $n_j=\lfloor2^j/K\rfloor$. Every interval about $0$ of length $R\ge2^{j_0}$ contains at most $CR/K$ points of $\Xi_M$. So, if $K$ is large, the gap to the right of $0$ is long compared with the number of the points around it, at every scale. Let $\delta_M$ be the distance in $L^2(3I)$ from the constant function $1$ to the span of the functions $x^qe^{i2^jx}$, $q<n_j$, $j_0\le j\le M$. We show that $\delta_M\to0$ as $M\to\infty$. So the component of $v$ in $H(\{0\})$ is not controlled by $v$ uniformly in $M$, and one must not cut $\Xi_M$ at this gap. In fact one has to look at all scales at the same time, and this is what the obstacle problem does.
+ 
+-There is an $h\in L^2(3I)$ with $\|h\|=1/\delta_M$ that is orthogonal to these functions and satisfies $\int_{3I}h\,dx=1$. Let $F(z)=\int_{-1}^2\overline{h(x)}\,e^{izx}dx$ and $A=\sqrt3/\delta_M$. Then $F(0)=1$, $F$ vanishes at $2^j$ to the order $m_j$, and $|F(z)|\le Ae^{2|\im z|}$. By Bernstein's inequality and Taylor's formula $|F(t)|\le A(2|t-2^j|)^{m_j}/m_j!\le A2^{-m_j}$ for real $t$ with $|t-2^j|\le m_j/(4e)$. We insert this into the inequality $\log|F(x+iy)|\le2y+\frac y\pi\int_\R\frac{\log|F(t)|}{(x-t)^2+y^2}dt$ for $y>0$. In the disc $D'=\{|z-i|<\frac12\}$ it gives
++There is an $h\in L^2(3I)$ with $\|h\|=1/\delta_M$ that is orthogonal to these functions and satisfies $\int_{3I}h\,dx=1$. Let $F(z)=\int_{-1}^2\overline{h(x)}\,e^{izx}dx$ and $A=\sqrt3/\delta_M$. Then $F(0)=1$, $F$ vanishes at $2^j$ to the order $n_j$, and $|F(z)|\le Ae^{2|\im z|}$. By Bernstein's inequality and Taylor's formula $|F(t)|\le A(2|t-2^j|)^{n_j}/n_j!\le A2^{-n_j}$ for real $t$ with $|t-2^j|\le n_j/(4e)$. We insert this into the inequality $\log|F(x+iy)|\le2y+\frac y\pi\int_\R\frac{\log|F(t)|}{(x-t)^2+y^2}dt$ for $y>0$. In the disc $D'=\{|z-i|<\frac12\}$ it gives
+ \[
+-\log|F(z)|\le3+\log A-c\sum_{j=j_0}^M\frac{m_j^2}{4^j}\le3+\log A-\frac{c'(M-j_0)}{K^2}.
++\log|F(z)|\le3+\log A-c\sum_{j=j_0}^M\frac{n_j^2}{4^j}\le3+\log A-\frac{c'(M-j_0)}{K^2}.
+ \]
+ Since $\log|F|$ is subharmonic, $0=\log|F(0)|$ is at most the mean of $\log|F|$ over $\{|z|<2\}$. This mean is at most $4+\log A-c''(M-j_0)/K^2$, because $D'\subset\{|z|<2\}$. So $A\to\infty$, that is, $\delta_M\to0$.
+ \end{remark}
+@@ -676,9 +678,18 @@
+ \bibitem{BE}
+ P.~Borwein and T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invariant function spaces}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~11, 3243--3246.
+ 
++\bibitem{Bo1}
++J.~Bourgain, \emph{Applications of the spaces of homogeneous polynomials to some problems on the ball algebra}, Proc. Amer. Math. Soc. \textbf{93} (1985), no.~2, 277--283.
++
++\bibitem{Bo2}
++J.~Bourgain, \emph{On uniformly bounded bases in spaces of holomorphic functions}, Amer. J. Math. \textbf{138} (2016), no.~2, 571--584; arXiv:1506.05694.
++
+ \bibitem{CCSW}
+ D.~Cai, X.~Chen, X.~Shao and Y.~Wang, \emph{Improved algorithms for learning Fourier-sparse signals}, unrefereed preprint, arXiv:2608.06385 (2026).
+ 
++\bibitem{DR}
++F.~Dai and J.~Ran, \emph{Uniformly bounded real orthonormal bases of spherical harmonics and spherical polynomials}, unrefereed preprint, arXiv:2612.12442 (2026).
++
+ \bibitem{De}
+ C.~Demeter, \emph{On some maximal multipliers in $L^p$}, Rev. Mat. Iberoam. \textbf{26} (2010), no.~3, 947--964.
+ 
+@@ -688,6 +699,9 @@
+ \bibitem{Gar}
+ J.~B.~Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007.
+ 
++\bibitem{GFR}
++F.~Gon\c calves, J.~P.~Ferreira and M.~Radziwi\l\l, \emph{Uniformly bounded orthonormal bases of homogeneous polynomials on the complex sphere}, unrefereed preprint, arXiv:2610.14160 (2026).
++
+ \bibitem{Ka}
+ B.~S.~Kashin, \emph{An observation on the Gram matrices of systems of uniformly bounded functions and a problem of Olevskii}, Russian Math. Surveys \textbf{77} (2022), no.~1, 171--173.
+ 
+@@ -703,6 +717,15 @@
+ \bibitem{LTY}
+ L.~Liehr, M.~A.~Taylor and P.~Yu, \emph{Grothendieck's theorem for Bessel sequences}, unrefereed preprint, arXiv:2608.12280 (2026).
+ 
++\bibitem{LM}
++Yu.~Lyubarskii and E.~Malinnikova, \emph{On approximation of subharmonic functions}, J. Anal. Math. \textbf{83} (2001), 121--149.
++
++\bibitem{MOC}
++J.~Marzo and J.~Ortega-Cerd\`a, \emph{Uniformly bounded orthonormal polynomials on the sphere}, Bull. Lond. Math. Soc. \textbf{47} (2015), no.~5, 883--891; arXiv:1405.5417.
++
++\bibitem{MOv}
++MathOverflow question 156854, \emph{Orthonormal basis with small $\ell_\infty$ norm for a subspace} (2014), \url{https://mathoverflow.net/q/156854}.
++
+ \bibitem{Na}
+ F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+ 
+@@ -730,9 +753,18 @@
+ \bibitem{Ru}
+ W.~Rudin, \emph{Real and Complex Analysis}, third edition, McGraw-Hill, New York, 1987.
+ 
++\bibitem{Sh}
++B.~Shiffman, \emph{Uniformly bounded orthonormal sections of positive line bundles on complex manifolds}, in: Analysis, Complex Geometry, and Mathematical Physics, Contemp. Math. \textbf{644}, Amer. Math. Soc., Providence, RI, 2015, pp.~227--240; arXiv:1404.1508.
++
+ \bibitem{Tu}
+ P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+ 
++\bibitem{WZZ}
++P.~Wang, F.~Zhang and Z.~Zhu, \emph{Rudin's problem on uniformly bounded homogeneous orthonormal bases}, unrefereed preprint, arXiv:2610.29946 (2026).
++
++\bibitem{Yu}
++R.~S.~Yulmukhametov, \emph{Approximation of subharmonic functions}, Anal. Math. \textbf{11} (1985), no.~3, 257--282.
++
+ \end{thebibliography}
+ 
+ \end{document}

@@ -1,5 +1,5 @@
-# Lemma 4 fails without spectral mass near 0.  For psi >= 0 with psi^ = 0 on spt(rho): int psi F = 0 a.s., so the increasing
-# events {int_A psi F > 0} and {int_{A^c} psi F > 0} are disjoint.  Correlations of the two halves for some radial fields.
+# Lemma 4, for all events increasing in the field, fails without spectral mass near 0.  For psi >= 0 with psi^ = 0 on spt(rho):
+# int psi F = 0 a.s., so {int_A psi F > 0} and {int_{A^c} psi F > 0} are disjoint.  Correlations of the two halves for some radial fields.
 import numpy as np
 from scipy.special import j0, j1
 from numpy.polynomial.legendre import leggauss
@@ -21,7 +21,6 @@ def corr(R, L, dens, smax=9.0):
 
 print("correlation of the two complementary weighted averages (R=1.2 L):")
 for b in (2.0, 2.05, 2.5, 4.0):
-    th = (b - 2) / 1.0 if b < 3 else 1 / (b - 2)       # b-2+s^2 is between min(1,b-2)(1+s^2) and max(1,b-2)(1+s^2)
     print("  b=%.2f:" % b, " ".join("L=%d: %+.3f" % (L, corr(1.2 * L, L, lambda s: (b - 2 + s**2) * np.exp(-s**2 / 2))) for L in (1, 2, 4, 8, 16, 32)))
 print("plane wave: circle averages are J_0(r) F-hat_0 with the same variable: J_0(1)=%.3f, J_0(3)=%.3f, correlation -1" % (j0(1), j0(3)))
 print("sharp cut-off, density 1 on |s|<1:", " ".join("L=%d: %+.3f" % (L, corr(1.2 * L, L, lambda s: 1.0 * (s < 1), 1.0)) for L in (8, 16, 32, 64)))

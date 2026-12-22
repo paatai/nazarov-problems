@@ -35,3 +35,20 @@ for (b1,b2) in ((.1,.2),(.05,.45)):
         R=max(R,N/(1+L*h)); 
         if N: R2=max(R2,N/kmin/((1+L*h)/(1+L)))
     print("I=[%g,%g] m=%d: max #k/(1+Lambda|J|)=%.2f, max (sum 1/(m+k))/((1+Lambda|J|)/(1+Lambda)) <= %.2f"%(b1,b2,m,R,R2))
+# version B, Theorem 3: identities (3.2), exact monotonicity of truncated normalised masses, and c*(lambda a^i b^j) = c*(lambda)
+bad=bad2=0
+for _ in range(12):
+    a=Fr(random.randint(5,49),100); b=Fr(random.randint(5,49),100); lam=Fr(random.randint(20,300),100); N=5
+    om=[random.randint(0,1) for _ in range(N+2)]; op=[random.randint(0,1) for _ in range(N+2)]
+    X=lambda n:(1-a)*sum(d*a**i for i,d in enumerate(om[n:])); Y=lambda m:(1-b)*sum(d*b**i for i,d in enumerate(op[m:]))
+    L=lambda n,m:lam*b**m/a**n; z=lambda n,m:X(n)+L(n,m)*Y(m)
+    for n in range(3):
+        for m in range(3):
+            bad+= z(n,m)!=a*z(n+1,m)+om[n]*(1-a); bad+= z(n,m)!=z(n,m+1)+op[m]*L(n,m)*(1-b)
+    at=lambda l,p,q:[(1-a)*sum(d*a**i for i,d in enumerate(u))+l*(1-b)*sum(d*b**i for i,d in enumerate(v)) for u in digits(p) for v in digits(q)]
+    m1=at(lam,N,N); ma=at(lam/a,N-1,N); mb=at(lam*b,N,N-1)
+    for _ in range(40):
+        r=Fr(random.randint(1,300),1000); c=Fr(random.randint(0,1000),500); i=random.randint(0,1); C=lambda M,x,rr:sum(abs(t-x)<=rr for t in M)
+        # nu^lam(B(f_i c, r)) >= (1/2) nu^{lam/a}(B(c, r/a)) and nu^lam(B(c+i lam(1-b), r)) >= (1/2) nu^{lam b}(B(c, r)), in numbers of atoms
+        bad2+= C(m1,a*c+i*(1-a),r)<C(ma,c,r/a); bad2+= C(m1,c+i*lam*(1-b),r)<C(mb,c,r)
+print("identities (3.2), failures:",bad,"; monotonicity of truncated masses, failures:",bad2)

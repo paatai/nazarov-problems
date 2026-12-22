@@ -1,0 +1,13 @@
+(1) lambda(Omega_y)/(2n|Omega_y|)
+  n=2, #F=6: 1.0000, 1.0000, 1.0000
+  n=2, #F=25: 1.0000, 1.0000, 1.0000
+  n=3, #F=12: 0.9925, 1.0044, 0.9967
+  n=4, #F=25: 0.9941, 0.9952, 0.9983
+(2) unit square with strips of density 1/2, discs
+  period 1/8: 2.2852
+  period 1/16: 2.1479
+  period 1/32: 2.0764
+
+real	2m24.573s
+user	0m14.654s
+sys	0m4.103s

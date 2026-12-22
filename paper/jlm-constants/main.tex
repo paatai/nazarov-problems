@@ -38,7 +38,7 @@
 
 \title{Gaussian moderate deviations for the number of zeros\\ of the Gaussian entire function}
 \author{Curated by Paata Ivanisvili}
-\date{}
+\date{Version 1.1, 22 December 2026}
 
 \begin{document}
 \maketitle
@@ -114,7 +114,7 @@ For every $\alpha\in(\frac12,1)$ and every $\delta>0$,
 and each of the one-sided probabilities $\Prob\{n(R)-R^2>\delta R^\alpha\}$ and $\Prob\{n(R)-R^2<-\delta R^\alpha\}$ has the same limit.
 \end{corollary}
 
-Thus, for $\frac12<\alpha<1$, the limit in the question of Nazarov and Sodin exists, does not depend on $\alpha$, and equals the value one would get if $n(R)$ were a Gaussian random variable with variance $c_1R\sim\Var n(R)$; this confirms the heuristics in the remark of Nazarov, Sodin and Volberg quoted above. For $\delta=1$, \eqref{eq:cor} reads $\Prob\{|n(R)-R^2|>R^\alpha\}=\exp\bigl(-(\frac{1}{2c_1}+o(1))R^{2\alpha-1}\bigr)$, which removes the losses $R^{\pm\eps}$ in the exponents of \eqref{eq:JLM} on this range. At the endpoint $\alpha=\frac12$, where $\phi(\frac12)=0$, the limit in the question exists by the central limit theorem and \eqref{eq:var-intro}, and equals $\log\Prob\{|\xi|>\delta/\sqrt{c_1}\}$ for a standard Gaussian random variable $\xi$. The cases $\alpha=1$ and $\alpha>1$ remain open; see Section~\ref{sec:remarks}. We do not consider the point probabilities $\Prob\{n(R)=\lfloor R^2+\tau R^\alpha\rfloor\}$, which would require a local limit theorem at the moderate scale.
+Thus, for $\frac12<\alpha<1$, the limit in the question of Nazarov and Sodin exists, does not depend on $\alpha$, and equals the value one would get if $n(R)$ were a Gaussian random variable with variance $c_1R\sim\Var n(R)$; this confirms the heuristics in the remark of Nazarov, Sodin and Volberg quoted above. For $\delta=1$, \eqref{eq:cor} reads $\Prob\{|n(R)-R^2|>R^\alpha\}=\exp\bigl(-(\frac{1}{2c_1}+o(1))R^{2\alpha-1}\bigr)$, which removes the losses $R^{\pm\eps}$ in the exponents of \eqref{eq:JLM} on this range. At the endpoint $\alpha=\frac12$, where $\phi(\frac12)=0$, the limit in the question exists by the central limit theorem and \eqref{eq:var-intro}, and equals $\log\Prob\{|\xi|>\delta/\sqrt{c_1}\}$ for a standard Gaussian random variable $\xi$. This paper does not determine the limit for $1\le\alpha\le2$. For $1<\alpha\le2$ it has been found since \cite{N076}; for $\alpha=1$ see Section~\ref{sec:remarks}. We do not consider the point probabilities $\Prob\{n(R)=\lfloor R^2+\tau R^\alpha\rfloor\}$, which would require a local limit theorem at the moderate scale.
 
 \subsection{Relation to other work}
 \emph{The variance.} The constant $c_1$ is classical \cite{FH,SZ,KN}; Buckley and Sodin \cite[Thm.~1]{BS} showed that the increment of the argument of $f$ along a fixed curve dilated by $r$ has variance $\frac{\sqrt\pi}{2}\zeta(\frac32)=2\pi c_1$ per unit length, asymptotically. In Proposition~\ref{prop:var} we derive from the exact formula of Nazarov and Sodin \cite[Thm.~1.1]{NS11} the expansion $\Var n(R)=c_1R+c_2R^{-1}+O(R^{-3})$; we have not found it stated in the literature, and only the leading term is used in the proof of Theorem~\ref{thm:main}.
@@ -577,14 +577,14 @@ For $1<\alpha<2$ the exponent in \eqref{eq:JLM} is $\phi(\alpha)=3\alpha-2>2\alp
 \[
 \Prob\bigl\{n(R)=\lfloor R^2+\tau R^a\rfloor\bigr\}=\exp\Bigl(-\frac{2|\tau|^3}{3}\,R^{3a-2}\,(1+o(1))\Bigr);
 \]
-they indicate that it can be obtained by combining their results on the hole event with the approach of \cite{Kri}, but do not give the details. They also assert, without proof, that the lower bound in this asymptotics holds for all $a\in(1,2)$. If this assertion is granted, it gives
+they indicate that it can be obtained by combining their results on the hole event with the approach of \cite{Kri}, but do not give the details. They also assert, without proof, that the lower bound in this asymptotics holds for all $a\in(1,2)$. This has been proved since \cite{N076}, and it gives
 \[
 \liminf_{R\to\infty}\frac{\log\Prob\{n(R)-R^2>\delta R^\alpha\}}{R^{3\alpha-2}}\ge-\frac{2\delta^3}{3}\qquad(1<\alpha<2),
 \]
-and similarly for the lower tail. For $1<\alpha\le\frac43$ no matching upper bound is known, and the question of Nazarov and Sodin remains open. For $\frac43<\alpha<2$ the tail version would follow from a form of the point asymptotics that is uniform in $\tau$; we have not checked this. (For the $\beta$-Ginibre ensembles with $\beta\ne2$, the analogous range $a\in(1,\frac43]$ is described as open in \cite[\S6]{GN}.)
+and similarly for the lower tail. When this paper was written, no matching upper bound was known for $1<\alpha\le\frac43$, and we had not checked whether the tail version for $\frac43<\alpha<2$ follows from the point asymptotics. \emph{Note added in version~1.1 (December 2026).} Both have been settled since \cite{N076}: for every $\alpha\in(1,2)$ and every $\delta>0$ the quotient in the last display converges to $-\frac23\delta^3$, and so do the corresponding quotients for the lower tail and for $|n(R)-R^2|$. For $\alpha=2$ the limit in the question of Nazarov and Sodin exists as well; its value is contained in results of Ghosh and Nishry and is given in \cite{N076}. Together with Corollary~\ref{cor:main} and the central limit theorem, this gives the limit for every $\alpha\in[\frac12,2]$ except $\alpha=1$. (For the $\beta$-Ginibre ensembles with $\beta\ne2$, the analogous range $a\in(1,\frac43]$ is described as open in \cite[\S6]{GN}.)
 
 \section*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 {\small
 \begin{thebibliography}{99}
@@ -618,6 +618,9 @@ A.~Kiro and A.~Nishry, \emph{Fluctuations for zeros of Gaussian Taylor series}, 
 
 \bibitem{Kri}
 M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), no.~6, 1399--1423.
+
+\bibitem{N076}
+Curated by Paata Ivanisvili, \emph{Exact constants in the Jancovici--Lebowitz--Manificat law}, problem sheet N076 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem{NS10}
 F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, in: Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484; arXiv:1003.4237.

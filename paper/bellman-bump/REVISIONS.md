@@ -52,7 +52,8 @@ Curated by Paata Ivanisvili, \emph{The one-sided (separated) bump conjecture}, p
 M.~Pavlov, \emph{Entropy packing and the separated Orlicz bump conjecture}, unrefereed preprint, version~1.0 (public since 20 December 2026), Zenodo, DOI 10.5281/zenodo.25449018.
 
 \bibitem[RS]{RS}`
+6. (01:35 PT) Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
 
-No theorem, proof or number of a statement changed; the acknowledgment is unchanged.
+No theorem, proof or number of a statement changed.
 
-md5: `main.tex` 10faf478a3f6e4cd0f28fee89a8e3e57, `main.pdf` 8516e383c09c62cbd3a12e6b3be1b5f7. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+md5: `main.tex` 743e804a63ddb604a182d537a571eb91, `main.pdf` 7efe0844b29d7e018706783a04fcdd72 (before item 6: 10faf478a3f6e4cd0f28fee89a8e3e57, 8516e383c09c62cbd3a12e6b3be1b5f7). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

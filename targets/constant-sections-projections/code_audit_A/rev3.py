@@ -43,14 +43,41 @@ def clen(c, t):           # c: (deg+1, npts) coefficients gathered per point
     for a in c[:0:-1]: b1, b2 = 2*t*b1 - b2 + a, b1
     return t*b1 - b2 + c[0]
 
+class Weight:
+    """W = g^{3/2} E0, E0(z)=z exp(-int_z^1 gm), gm=z beta'(w)/(y0^2 delta(w)), w=z^2/y0^2, g=gm+1/z: leading behaviour of D^{3/2}E, where
+    E'/E = (nu-1)/(T-z) to first order in eps.  z=y0+u; everything is computed on geometrically graded panels in u."""
+    def __init__(S, y0, de, be):
+        S.y0 = LD(y0); S.u1 = 1 - S.y0; f = lambda c: np.array([ld(v) for v in c], LD); S.be1 = pder(f(be)); S.be2 = pder(S.be1)
+        r = [mpf(v) for v in de]                                   # delta=(w-1)^2 r(w): divide twice by (w-1)
+        for _ in range(2):
+            q = [mpf(0)]*(len(r) - 1); q[-1] = r[-1]
+            for i in range(len(q) - 2, -1, -1): q[i] = r[i + 1] + q[i + 1]
+            r = q
+        S.r = f(r); S.r1 = pder(S.r); S.c0 = pval(S.be1, np.array([LD(1)]))[0]*S.y0/(4*pval(S.r, np.array([LD(1)]))[0])
+        umin = S.c0/(S.c0/S.u1 + 80); ub = [umin]
+        while ub[-1]*LD(1.35) < S.u1*LD(0.9): ub.append(ub[-1]*LD(1.35))
+        ub.append(S.u1); S.ub = np.array(ub, LD); S.mid = (S.ub[1:] + S.ub[:-1])/2; S.hl = (S.ub[1:] - S.ub[:-1])/2
+        T = S.mid[None, :] + S.hl[None, :]*_th[:, None]; co = cheb_int(np.einsum('jk,kp->jp', _C, S.gm(T.ravel())[0].reshape(T.shape)))*S.hl[None, :]
+        tot = co.sum(axis=0); co[0] += np.concatenate([[LD(0)], np.cumsum(tot)[:-1]]) - tot.sum(); S.G = co      # int_{u1}^{u} gm  (negative)
+    def gm(S, u):
+        z = S.y0 + u; w1 = u*(2*S.y0 + u)/S.y0**2; w = 1 + w1; b1 = pval(S.be1, w); b2 = pval(S.be2, w); r = pval(S.r, w); r1 = pval(S.r1, w); D = w1*w1*r
+        g = z*b1/(S.y0**2*D); wz = 2*z/S.y0**2; dD = 2*w1*r + w1*w1*r1
+        return g, g/z + z*wz/S.y0**2*(b2/D - b1*dD/D**2)
+    def E0(S, u):
+        k = np.clip(np.searchsorted(S.ub, u, side='right') - 1, 0, len(S.hl) - 1); ok = u >= S.ub[0]; uu = np.where(ok, u, S.ub[0])
+        return np.where(ok, (S.y0 + uu)*np.exp(clen(S.G[:, k], (uu - S.mid[k])/S.hl[k])), 0)
+    def W(S, u):
+        """W and W'/W"""
+        ok = u >= S.ub[0]; uu = np.where(ok, u, S.u1); g, dg = S.gm(uu); z = S.y0 + uu; g = g + 1/z; dg = dg - 1/z**2
+        return np.where(ok, g*np.sqrt(g)*S.E0(uu)*S.u1**3, 0), LD(1.5)*dg/g + g
+
 class Body:
     """K2 = K1 + corrections by zeta(y)=W(y) P(v(y)), y0<=y<=1; zeta=None: K1 itself"""
-    def __init__(S, H1, y0=None, c=0, kap=0, coef=None, vmap=None):
-        S.H1 = np.asarray(H1, LD); S.D1 = pder(S.H1); S.D2 = pder(S.D1); S.y0 = y0; S.coef = coef
-        if y0 is None: return
-        S.u1 = 1 - y0; S.c = LD(c); S.kap = LD(kap); S.b = LD(vmap if vmap else 0.3)
-        umin = S.c/(S.c/S.u1 + 75) if S.c > 0 else S.u1*LD('1e-6')
-        ub = [LD(0), umin]
+    def __init__(S, H1, wt=None, coef=None, vmap=None):
+        S.H1 = np.asarray(H1, LD); S.D1 = pder(S.H1); S.D2 = pder(S.D1); S.wt = wt; S.y0 = None if wt is None else wt.y0; S.coef = coef
+        if wt is None: return
+        y0 = wt.y0; S.u1 = wt.u1; S.b = LD(vmap if vmap else 0.15)
+        ub = [LD(0), wt.ub[0]]
         while ub[-1]*LD(1.45) < S.u1*LD(0.93): ub.append(ub[-1]*LD(1.45))
         # refine the last panels
         last = ub[-1]; k = 3
@@ -59,6 +86,7 @@ class Body:
         S.mid = (S.br[1:] + S.br[:-1])/2; S.hl = (S.br[1:] - S.br[:-1])/2
         T = S.mid[None, :] + S.hl[None, :]*_th[:, None]                      # nodes (ND+1, panels)
         S.J = {}
+        if coef is None: return
         for sg in (1, -1):
             f = S.dp(T.ravel(), sg).reshape(T.shape)/T**2
             co = cheb_int(np.einsum('jk,kp->jp', _C, f))*S.hl[None, :]
@@ -67,7 +95,7 @@ class Body:
     def basis(S, y, n, der=False):
         """W(y) T_j(v(y)), j<n; and derivatives"""
         u = y - S.y0; pos = u > 0; uu = np.where(pos, u, S.u1)
-        W = np.where(pos, np.exp(-S.c*(1/uu - 1/S.u1))*(uu/S.u1)**S.kap, 0); v = np.clip(S.vv(uu), -1, 1)
+        W, dl = S.wt.W(np.where(pos, u, 0)); v = np.clip(S.vv(uu), -1, 1)
         T = np.zeros((n, len(y)), LD); T[0] = 1
         if n > 1: T[1] = v
         for j in range(2, n): T[j] = 2*v*T[j - 1] - T[j - 2]
@@ -76,7 +104,7 @@ class Body:
         if n > 1: U[1] = 2*v; dT[1] = 1
         for j in range(2, n): U[j] = 2*v*U[j - 1] - U[j - 2]; dT[j] = j*U[j - 1]
         dv = 2/np.log1p(1/S.b)/(S.b*S.u1 + uu)
-        return W*T, W*(dT*dv + T*(S.c/uu**2 + S.kap/uu))
+        return W*T, W*(dT*dv + T*dl)
     def zeta(S, y, der=False):
         n = len(S.coef)
         if der:
@@ -104,19 +132,13 @@ class Body:
     def ends(S, x, tau):
         r = []
         for sg in (1, -1):
-            lo, hi = LD(0.3)*np.sqrt(x), LD(1)
-            f = lambda t: S.N(x, tau, np.array([sg*t], LD))[0]
-            if f(hi) >= 0: r.append(LD(1)); continue
-            a, b, fa, fb = lo, hi, f(lo), f(hi)
-            for _ in range(200):                                   # bisection + secant (Illinois)
-                m = b - fb*(b - a)/(fb - fa)
-                if not (min(a, b) < m < max(a, b)): m = (a + b)/2
-                fm = f(m)
-                if fm == 0 or abs(b - a) < LD('1e-19'): break
-                if (fm > 0) == (fb > 0): b, fb = m, fm; fa = fa/2
-                else: a, fa = b, fb; b, fb = m, fm
-                if abs(fm) < LD('2e-20'): break
-            r.append(m)
+            if x == 1: r.append(LD(1)); continue
+            t = np.sqrt(x)
+            for it in range(60):                                   # Newton; dN/dy=-2xypq+2(1-x)(tau-X)q
+                y = np.array([sg*min(t, LD(1))], LD); p, q, X = [v[0] for v in S.pqX(y)]; y = y[0]
+                f = x*(1 - y*y)*p*p - (1 - x)*(tau - X)**2; d = -2*x*y*p*q + 2*(1 - x)*(tau - X)*q; e = -f/(sg*d); t = sg*y + e
+                if abs(e) < LD('3e-19') or it > 12 and abs(e) < LD('2e-18'): break
+            r.append(min(t, LD(1)))
         return r[1], r[0]
     def nodes(S, x, tau):
         ym, yp = S.ends(x, tau); c = (yp - ym)/2; h = (yp + ym)/2
@@ -139,7 +161,7 @@ class Body:
         a = LD(0) if t0 is None else t0; b = a + LD('1e-3'); fa, fb = S.AD(x, a)[1], S.AD(x, b)[1]
         for _ in range(30):
             c = b - fb*(b - a)/(fb - fa); a, fa = b, fb; b = c; fb = S.AD(x, b)[1]
-            if abs(b - a) < LD('1e-12'): break
+            if abs(b - a) < LD('1e-13') or fb == fa: break
         return b
     def M(S, x, t0=None):
         if x == 1: return S.AD(x, LD(0))[0], LD(0)

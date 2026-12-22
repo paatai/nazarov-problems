@@ -132,7 +132,7 @@ For A, B > 0 let α = B/(A+B), β = A/(A+B); so α+β = 1, αA = βB. For real �
 
 **Lemma 5.** (E1) Φ ≤ 0 if ξ ∉ (−e^{−κ}A, e^{−κ}B). (E2) Φ ≤ C[log(B/ξ)+log(min(A,B)/min(A,ξ))] if 0 < ξ < e^{−κ}B, and Φ ≤ C[log(A/|ξ|)+log(min(A,B)/min(|ξ|,B))] if −e^{−κ}A < ξ < 0. Here C is absolute, and all logarithms on the right are ≥ 0.
 
-*Proof.* (E1) If ξ > B or ξ < −A, then 1+A/ξ and 1−B/ξ are positive and α(1+A/ξ)+β(1−B/ξ) = 1, so Φ ≤ log 1 = 0 by concavity. If e^{−κ}B ≤ ξ ≤ B, let v = B/ξ ∈ [1,e^{κ}]; since α log(1+A/ξ) ≤ αA/ξ = βv, Φ ≤ β(v+log(v−1)) ≤ β(e^{1/5}+log(e^{1/5}−1)) < −0.28β < 0. The case −A ≤ ξ ≤ −e^{−κ}A follows from the symmetry.
+*Proof.* (E1) Φ(∞;A,B) = 0 by definition, and Φ = −∞ at ξ = −A, B. If ξ > B or ξ < −A, then 1+A/ξ and 1−B/ξ are positive and α(1+A/ξ)+β(1−B/ξ) = 1, so Φ ≤ log 1 = 0 by concavity. If e^{−κ}B ≤ ξ ≤ B, let v = B/ξ ∈ [1,e^{κ}]; since α log(1+A/ξ) ≤ αA/ξ = βv, Φ ≤ β(v+log(v−1)) ≤ β(e^{1/5}+log(e^{1/5}−1)) < −0.28β < 0. The case −A ≤ ξ ≤ −e^{−κ}A follows from the symmetry.
 (E2) By symmetry let 0 < ξ < e^{−κ}B; u = log(B/ξ) > κ, v = log(min(A,B)/min(A,ξ)) ≥ 0. First, β log(|ξ−B|/ξ) ≤ u. Secondly, if A ≤ ξ, then α log(1+A/ξ) ≤ log 2; if ξ < A ≤ B, it is ≤ log(2A/ξ) = log 2+v; if A > B, it is ≤ log 2+α log(A/B)+α log(B/ξ) ≤ log 2+(B/A)log(A/B)+u ≤ log 2+1+u. As u > κ, in all cases Φ ≤ C(u+v). ∎
 
 **3.1. Base point and excluded index.** Let x ∈ 𝕋_i, 1 ≤ m ≤ n, and k = ∅ or k ∈ {0,…,m−1}. U_m^{(k)} = Σ_{j<m, j≠k}∫𝖪(·,y)dν_j(y). d is the minimum of 1 and the distances of x to the positions p ∈ P_j∩𝕋_i, 1 ≤ j < m, j ≠ k. D = log^+(1/|z(x)−x_0|) if k ≠ 0 (or k = ∅), D = 0 if k = 0.
@@ -194,7 +194,7 @@ Let φ ∈ C_c^∞((−1,1)) be even, φ ≥ 0, ∫φ = 1, φ_r(t) = r^{−1}φ(
 **Lemma 8.** For 1 ≤ m ≤ n: (a) U_m ≤ V_m+C_4(r(λ+1)+L) and U_m ≤ V_m^{(2)}+C_4(r(λ+1)+L); (b) ‖V_m′‖_∞ ≤ C_4(λ+1+L/r).
 
 *Proof.* (a) Let y ∈ 𝕋_i. Lemma 7 with x_* = y, k = ∅ and the base points x = y+t, |t| < 2r ≤ ¼, gives for almost all t: U_m(y) ≤ U_m(y+t)+C[λ|t|+ℓ(1+log(1/d(y+t)))+D(y+t)]. Multiply by φ_r(t), respectively by (φ_r∗φ_r)(t), integrate and use (4.1). (Both kernels are even, supported in (−2r,2r) and ≤ C/r.)
-(b) Let y ∈ 𝕋_i, J = [y−r,y+r], S_J = sup_JU_m (finite). For almost every x ∈ J, Lemma 7 with all x_* ∈ J (|x−x_*| ≤ 2r) gives 0 ≤ S_J−U_m(x) ≤ C[λr+ℓ(1+log(1/d(x)))+D(x)]. By (4.1) with ω = (2r)^{−1}1_{(−r,r)}, ∫_J(S_J−U_m)dx ≤ Cr(λr+L). As ∫φ_r′ = 0 and |φ_r′| ≤ Cr^{−2},
+(b) Let y ∈ 𝕋_i, J = [y−r,y+r], S_J = sup_JU_m; it is finite, since U_m ≤ λ and U_m > −∞ off a finite set. For almost every x ∈ J, Lemma 7 with all x_* ∈ J (|x−x_*| ≤ 2r) gives 0 ≤ S_J−U_m(x) ≤ C[λr+ℓ(1+log(1/d(x)))+D(x)]. By (4.1) with ω = (2r)^{−1}1_{(−r,r)}, ∫_J(S_J−U_m)dx ≤ Cr(λr+L). As ∫φ_r′ = 0 and |φ_r′| ≤ Cr^{−2},
   |V_m′(y)| = |∫φ_r′(t)(U_m(y−t)−S_J)dt| ≤ Cr^{−2}·r(λr+L) = C(λ+L/r). ∎
 
 **Lemma 9.** For 0 ≤ m ≤ n, 𝒦(φ_r∗σ_m) = V_m+e_m with ‖e_m‖_{C¹} ≤ Cr²λ.
@@ -211,7 +211,7 @@ Let φ ∈ C_c^∞((−1,1)) be even, φ ≥ 0, ∫φ = 1, φ_r(t) = r^{−1}φ(
 
   (5.1) |∬𝖪(x,y)(φ_ρ∗ν)(x)(φ_ρ∗ν)(y)dxdy| ≤ C(1+log(1/ρ)).
 
-*Proof.* |𝖪| ≤ |s|+C, and since 0 ≤ φ_ρ∗ν ≤ C/ρ has mass 1, sup_x∫|log|e(x)−e(y)||(φ_ρ∗ν)(y)dy ≤ C+∫_{|t|<1}log(1/|t|)min-mass: the integral of log(1/|t|) against a density ≤ C/ρ and of mass ≤ 1 is largest if the mass is concentrated on |t| ≤ c′ρ, so it is ≤ C(1+log(1/ρ)). ∎
+*Proof.* |𝖪| ≤ |s|+C, and |log|e(x)−e(y)|| ≤ C+log^+(1/|x−y|). Let ω be a measure on 𝕋_i of mass ≤ 1 with a density ≤ C/ρ, and x ∈ 𝕋_i. On {|x−y| ≥ ρ} the function log^+(1/|x−y|) is ≤ log(1/ρ); on {|x−y| < ρ} its integral is ≤ (C/ρ)∫_{|t|<ρ}log(1/|t|)dt ≤ C(1+log(1/ρ)). So ∫|log|e(x)−e(y)||dω(y) ≤ C(1+log(1/ρ)). This applies to ω = φ_ρ∗ν on 𝕋_i, since 0 ≤ φ_ρ∗ν ≤ C/ρ, and to its image under y ↦ −y (for the second term of s on arcs). Integrate over x. ∎
 
 **Lemma 10.** C_6 can be chosen such that 𝓔_{m+1} ≤ 𝓔_m−2M_m+2E for 0 ≤ m < n.
 
@@ -219,13 +219,13 @@ Let φ ∈ C_c^∞((−1,1)) be even, φ ≥ 0, ∫φ = 1, φ_r(t) = r^{−1}φ(
 
 **Lemma 11.** If 0 ≤ m ≤ n and M_m ≤ E, then 𝓔_m ≤ C_7(E^{3/4}Q^{5/4}+r⁴λ²).
 
-*Proof.* Let m ≥ 1. V_m ≤ M_m ≤ E and ∫V_mdμ̃ = ∫U_mdμ̃ = 0, so ∫|V_m|dx ≤ CE as in (2.3). By Lemma 8(b) V_m is Lipschitz with constant Q. Let v = ‖V_m‖_∞ = |V_m(y)|; then |V_m| ≥ v/2 on an interval of length 2min(v/2Q,π), so min(v²/2Q,πv) ≤ CE. Since r(λ+1)+L ≤ λ+1+L/r, E ≤ (C_6/C_4)Q; so in both cases v ≤ C(EQ)^{1/2}. Hence ‖V_m‖_2² ≤ v∫|V_m|dx ≤ CE^{3/2}Q^{1/2} ≤ CQ², ‖V_m‖_{H¹} ≤ C(‖V_m‖_2+Q) ≤ CQ, and
+*Proof.* For m = 0, 𝓔_0 = 0. Let m ≥ 1. V_m ≤ M_m ≤ E and ∫V_mdμ̃ = ∫U_mdμ̃ = 0, so ∫|V_m|dx ≤ CE as in (2.3). By Lemma 8(b) V_m is Lipschitz with constant Q. Let v = ‖V_m‖_∞ = |V_m(y)|; then |V_m| ≥ v/2 on an interval of length 2min(v/2Q,π), so min(v²/2Q,πv) ≤ CE. Since r(λ+1)+L ≤ λ+1+L/r, E ≤ (C_6/C_4)Q; so in both cases v ≤ C(EQ)^{1/2}. Hence ‖V_m‖_2² ≤ v∫|V_m|dx ≤ CE^{3/2}Q^{1/2} ≤ CQ², ‖V_m‖_{H¹} ≤ C(‖V_m‖_2+Q) ≤ CQ, and
   ‖V_m‖²_{H^{1/2}} ≤ ‖V_m‖_2‖V_m‖_{H¹} ≤ CE^{3/4}Q^{5/4}.
 Let f = φ_r∗σ_m ∈ X_0. By Lemmas 3 and 9, c_0‖f‖²_{H^{−1/2}} ≤ 𝓔_m = −⟨V_m+e_m,f⟩ ≤ C‖V_m+e_m‖_{H^{1/2}}‖f‖_{H^{−1/2}}. So ‖f‖_{H^{−1/2}} ≤ C‖V_m+e_m‖_{H^{1/2}} and 𝓔_m ≤ C‖V_m+e_m‖²_{H^{1/2}} ≤ C(‖V_m‖²_{H^{1/2}}+‖e_m‖²_{C¹}) ≤ C(E^{3/4}Q^{5/4}+r⁴λ²). ∎
 
 **Lemma 12.** For 0 ≤ m ≤ n and 0 < ρ ≤ 1/8, max V_m ≤ C_8[(𝓔_m log(e/ρ))^{1/2}+ρQ+r²λ].
 
-*Proof.* Let m ≥ 1 and V_m(y) = max V_m, y ∈ 𝕋_i. Let ν = δ_y if Γ_i is a curve, ν = ½(δ_y+δ_{−y}) if it is an arc, and h = φ_ρ∗ν−μ̃; h is C^∞, even, of mass 0. As before 𝓔(h) = −⟨𝒦(φ_ρ∗ν),φ_ρ∗ν⟩ ≤ C log(e/ρ) by (5.1). With f = φ_r∗σ_m the Cauchy–Schwarz inequality for 𝓔 on X_0 gives |⟨𝒦f,h⟩| ≤ (𝓔_m𝓔(h))^{1/2}. On the other side ⟨𝒦f,h⟩ = ∫(V_m+e_m)(φ_ρ∗ν)dx ≥ V_m(y)−ρQ−Cr²λ, because V_m is even and has the Lipschitz constant Q. ∎
+*Proof.* For m = 0, V_0 = 0. Let m ≥ 1 and V_m(y) = max V_m, y ∈ 𝕋_i. Let ν = δ_y if Γ_i is a curve, ν = ½(δ_y+δ_{−y}) if it is an arc, and h = φ_ρ∗ν−μ̃; h is C^∞, even, of mass 0. As before 𝓔(h) = −⟨𝒦(φ_ρ∗ν),φ_ρ∗ν⟩ ≤ C log(e/ρ) by (5.1). With f = φ_r∗σ_m the Cauchy–Schwarz inequality for 𝓔 on X_0 gives |⟨𝒦f,h⟩| ≤ (𝓔_m𝓔(h))^{1/2}. On the other side ⟨𝒦f,h⟩ = ∫(V_m+e_m)(φ_ρ∗ν)dx ≥ V_m(y)−ρQ−Cr²λ, because V_m is even and has the Lipschitz constant Q. ∎
 
 ---
 
@@ -273,7 +273,7 @@ Since e^{Cℓ(ℓ+log n)} = e^{Cℓ²}n^{Cℓ}, all three items have the form st
 - *Starting point.* x_0 satisfies no extremal property. In Lemma 6 the index 0 is never used for a move; it is not needed, since U_0 = 0. It enters through D only, and D is averaged (4.1) or bounded by (F3).
 - *Small n.* n = 1 is included in Proposition 13 (λ = M_1), and items 2, 3 are trivial for n = 1. (F3) is used for n ≥ 2.
 - *Order of the constants.* C_4 (Lemma 8), C_6 (Lemma 10), C_7, C_8, C_9, C_{10} depend on K only; then ρ, then r, then Λ_*. The term L/r in Lemma 8(b) is harmless because it is ≤ λ under the assumption λ > Λℓ(1+log n). A term λ/r there would give Q ≈ λ/r and E^{3/4}Q^{5/4} ≈ r^{−1/2}λ², and the argument would not close.
-- *Where smoothness is used.* 𝗄 ∈ C⁴ would be enough in the Taylor formulas of Lemmas 6 and 9 and in Lemma 4; finite smoothness is not claimed.
+- *Smoothness.* Only finitely many derivatives of the maps z_i, F_i, hence of 𝗄, are used (in Lemma 4 and in the Taylor formulas of Lemmas 6 and 9). A statement for finite smoothness is not claimed; Lemma 1 would then have to be proved again with a count of derivatives at the end points.
 
 ## 8. Remarks on the hints and on the statement
 

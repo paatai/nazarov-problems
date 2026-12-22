@@ -58,10 +58,11 @@ for J, top in ((1, 10), (2, 6)):
     for N in range(3, top + 1):
         n, h, c = test(lambda p, l: report_block(p, l, N), J)
         print(f"  J={J} N={N:2d}: norm of H {n:6.3f}   quadratic mean of |H sigma|/a^j on P_N {h:6.3f}   (sparse sum {N+1}; {c} pieces)")
-print("(B) modified pair, chain of m=2^r cubes, ratio of consecutive cubes at most 2^(r+2)")
-for J, top in ((1, 8), (2, 4)):
-    for r in range(3, top + 1):
-        m = 2**r
-        if m > 40: m = min(m, 1000)
-        n, h, c = test(lambda p, l: modified_block(p, l, r, min(m, 45)), J) if m <= 45 else (float('nan'),) * 3
-        if m <= 45: print(f"  J={J} r={r} m={m:3d}: norm of H {n:6.3f}   quadratic mean of |H sigma|/a^j on E_P {h:6.3f}   (sparse sum >= {m}; {c} pieces)")
+print("(B) modified pair, chain of m cubes, ratio of consecutive cubes at most 2^(r+2)")
+for J, r, m in ((1, 3, 8), (1, 4, 16), (1, 5, 32), (2, 3, 8), (2, 4, 16)):
+    n, h, c = test(lambda p, l: modified_block(p, l, r, m), J)
+    print(f"  J={J} r={r} m={m:3d}: norm of H {n:6.3f}   quadratic mean of |H sigma|/a^j on E_P {h:6.3f}   (sparse sum >= {m}; {c} pieces)")
+print("    the same with m much larger than 2^r: |H sigma| grows like m/2^r")
+for r, m in ((3, 8), (3, 16), (3, 24), (3, 32), (3, 40), (4, 40), (5, 40)):
+    n, h, c = test(lambda p, l: modified_block(p, l, r, m), 1)
+    print(f"  J=1 r={r} m={m:3d}: quadratic mean of |H sigma|/a^j on E_P {h:6.3f}   m/2^r = {m/2**r:.2f}")

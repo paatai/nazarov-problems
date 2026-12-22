@@ -9,9 +9,20 @@ def H_from_beta(be, y0, amp):
     H = [mpf(0)]*(2*len(be) + 2); H[0] = mpf(1)
     for j, b in enumerate(be): H[2*j + 1] = -mpf(amp)*b/((2*j + 1)*mpf(y0)**(2*j))
     return np.array([ld(v) for v in H])
-def prof(th, extra=()):
-    th = mpf(th); de = [mpf(0), -th, 1 + 2*th, -(2 + th), mpf(1)]
-    return de, [mpf(0)] + [de[j]/(1 - cj(j)) for j in range(1, 5)]
+def prof(th, W=None):
+    """number: delta=w(w-1)^2(w-th).  string 'lp:deg:dd:B': linear programme, delta''(1)=dd, |delta|<=B on [0,W], delta>=(dd/4)(w-1)^2 and
+    beta'>=0 on [1,W], maximal sigma=beta'(1)"""
+    if isinstance(th, str):
+        from scipy.optimize import linprog
+        _, dg, dd, B = th.split(':'); dg = int(dg); dd = float(dd); B = float(B); J = np.arange(1, dg + 1); r = np.array([float(1/(1 - cj(j))) for j in J])
+        A = []; b = []
+        for w in np.linspace(0, W, 200): A += [w**J, -w**J]; b += [B, B]
+        for w in np.linspace(1, W, 120)[1:]: A += [-w**(J*1.0), -J*r*w**(J - 1.0)]; b += [-dd/4*(w - 1)**2, 0]
+        s = linprog(-J*r, A_ub=np.array(A), b_ub=b, A_eq=[np.ones(dg), J*1.0, J*(J - 1.0)], b_eq=[0, 0, dd], bounds=[(None, None)]*dg)
+        de = [mpf(0)] + [mpf(str(round(v, 6))) for v in s.x]; print('   lp profile delta_j =', [float(v) for v in de[1:]], ' sigma=%.4f' % -s.fun)
+    else:
+        th = mpf(th); de = [mpf(0), -th, 1 + 2*th, -(2 + th), mpf(1)]
+    return de, [mpf(0)] + [de[j]/(1 - cj(j)) for j in range(1, len(de))]
 def track(K, x, t0=None):
     """tau(x), y_+-(x), nu-data at x"""
     t = K.tau(x, t0); 
@@ -33,12 +44,12 @@ def local(H1, y0, x0g, h=0.006, n=9):
     a, b = x - LD(0.01), x + LD(0.01); fa, fb = g(a), g(b)
     for _ in range(60):
         c = b - fb*(b - a)/(fb - fa); a, fa = b, fb; b = c; fb = g(b)
-        if abs(b - a) < LD('1e-17'): break
+        if abs(b - a) < LD('1e-17') or fb == fa: break
     x0 = b; dx = [LD(h)*(i - n//2) for i in range(n)]; D = [track(K, x0 + d) for d in dx]
     ym = polyder_fit(dx, [d[1] for d in D], 5); yp = polyder_fit(dx, [d[2] for d in D], 5); nu = polyder_fit(dx, [d[3] for d in D], 4)
     return x0, D[n//2][0], ym, yp, nu
 def design(y0, th, amp):
-    de, be = prof(th); be = list(be); y0 = mpf(y0)
+    de, be = prof(th, float(y0)**-2); be = list(be); y0 = mpf(y0)
     F = lambda b: (lambda r: (r[3][0] - r[2][0], r[3][1] - r[2][1], r))(local(H_from_beta(b, y0, amp), y0, float(y0)**2))
     for it in range(8):
         f0 = F(be); e = mpf('1e-6'); J = np.zeros((2, 2))
@@ -54,7 +65,7 @@ def design(y0, th, amp):
     return dict(H1=H_from_beta(be, y0, amp), y0=ld(y0), x0=x0, tau0=t0, defect=(f0[0], f0[1]), t2=t2, t3=t3, n0=n0, n1=n1, c=c, kap=kap, be=be, amp=amp)
 if __name__ == '__main__':
     import sys, time
-    for y0, th, amp in ((0.7, 0.98, 0.05), (0.7, 0.98, 0.1), (0.7, 0.9, 0.1), (0.8, 0.98, 0.05)):
+    for y0, th, amp in ((0.7, 0.8, 0.05), (0.7, 'lp:5:0.5:3', 0.02), (0.7, 'lp:6:0.5:3', 0.02), (0.75, 'lp:6:0.5:3', 0.02)):
         t = time.time(); r = design(y0, th, amp); K = Body(r['H1']); yy = np.linspace(-1, 1, 2001).astype(LD); p, q, X = K.pqX(yy)
-        print('y0=%.2f theta=%.2f amp=%.3f: x0=%.10f defects %.1e %.1e  t2=%.5e t3=%.4e nu0-1=%.5e nu1=%.4e  flat exponent c=%.5f kappa=%.4f  min p %.3f min q %.3f  [%.1fs]' % (y0, th, amp, r['x0'], *map(abs, r['defect']), r['t2'], r['t3'], r['n0'] - 1, r['n1'], r['c'], r['kap'], p.min(), q.min(), time.time() - t), flush=True)
+        print('y0=%.2f profile %s amp=%.3f: x0=%.10f defects %.1e %.1e  t2=%.5e t3=%.4e nu0-1=%.5e nu1=%.4e  flat exponent c=%.5f kappa=%.4f  min p %.3f min q %.3f  [%.1fs]' % (y0, th, amp, r['x0'], *map(abs, r['defect']), r['t2'], r['t3'], r['n0'] - 1, r['n1'], r['c'], r['kap'], p.min(), q.min(), time.time() - t), flush=True)
         # first order formulas (5.1),(5.2): T-z and nu-1 at several z against -2(1-z^2)delta and -2(1-z^2)(A'/2+delta/z)

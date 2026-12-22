@@ -76,7 +76,7 @@ Fix small constants $\delta,\delta_1>0$ and constants $P>1$, $c>0$. Does there e
 \begin{itemize}
 \item \emph{Conditional non-existence} (\cite{NRV}, Theorem~9.1). Let $\Omega=\{0\le A\le1;\ u,v,L\ge0;\ uv\le1;\ P\sqrt{uv}\ge L\ge uv\}$ and $\Omega_0=\{0\le A\le1;\ u,v\ge0;\ uv\le1\}$. There is no smooth $B$ on $\Omega$ with $0\le B\le u$, $B'_A\ge c\,uL$ and $-d^2B\ge0$ that also satisfies (31): $B_0(u,v,A)=\sup_{uv\le L\le P\sqrt{uv}}B(u,v,L,A)$ is concave on $\Omega_0$. The proof: Lemma~9.2 turns such a $B$ into $B_0$ on $\Omega_0$ with $0\le B_0\le u$, $(B_0)'_A\ge c\,u^2v$, $-d^2B_0\ge0$; Lemma~9.3 shows that no such $B_0$ exists, by testing it on Carleson sequences $\{\alpha_I\}$ indexed by the dyadic subintervals of $[0,1]$.
 \item \emph{The remaining gap} (\cite{NRV}, Remark~6). A supremum of concave functions over one variable is concave when the domain is convex; $\Omega$ is not convex, ``and this is the only obstacle for deleteing the word `almost' above''. Thus the open point is to remove assumption (31).
-\item \emph{Relation to the bump conjecture.} The claimed proof of the separated bump theorem by Y.~Zhou \cite{Zh} (unrefereed, 2026; see N020) uses no Bellman function and does not decide this question. If that claim is right, the conjecture itself is no obstruction to the existence of $B$; non-existence would then only show that this Bellman route fails.
+\item \emph{Relation to the bump conjecture.} The conjecture is true for every convex increasing $\Phi$ with $\int^\infty dt/\Phi(t)<\infty$, in every dimension (problem N020). The first complete proof for all Young functions and all $1<p<\infty$ is due to M.~Pavlov \cite{Pa} (public since 20 December 2026). Before, Y.~Zhou \cite{Zh} (October and November 2026) proved the conjecture for a class of doubling $\Phi$ and outlined the general case. Both are unrefereed preprints. An independent and shorter proof of 21 December 2026 is on the sheet N020. None of these proofs uses a function with the properties (27), and none of them decides this question. So the conjecture is no obstruction to the existence of $B$, and non-existence only shows that this Bellman route fails.
 \item \emph{Most recent confirmation of openness:} the source itself, Remark~5: ``However, we are inconclusive whether $B$ as in (27) exists.'' No later work addresses (27); the seven citing works of \cite{NRV} were scanned (openness check, 2026-12-06).
 \end{itemize}
 
@@ -107,7 +107,7 @@ paper audits. The bound in (iv) was derived in the blind reconstruction and chec
 
 \noindent\emph{Open} (Section~8 of the paper): thresholds $K>4$ with $4c/K\le\delta_1<c$; the exact range of $\delta_1$ for which such
 functions exist (by (iv) it requires $\delta_1\ge4c/K$, i.e.\ $\delta_1\ge4c$ for $K=1$); and Theorem~9.1 of \cite{NRV} without the
-hypothesis (31). Nothing is claimed about the one-sided bump conjecture itself (problem N020).
+hypothesis (31). These results say nothing about the one-sided bump conjecture itself; it has been proved by other methods (problem N020).
 \end{quote}
 Mechanism: the proofs use only the bounds $0\le B\le u$, a gain $c\,uL(A-A')$ when $A$ increases from $A'$ to $A$ at a point with
 $L\ge K\,uv$, a loss of at most $\delta_1(L^2-L'^2)/(2v)$ when $L$ decreases from $L$ to $L'$, and concavity along segments, mostly in the form
@@ -119,11 +119,12 @@ $L=uv$, for which the dyadic sum that $B$ would have to control is unbounded. Th
 consistent with the conjecture.
 
 Audit record: \texttt{targets/bellman-bump/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Nonexistence of a Bellman function for one-sided bumps} (\texttt{paper/bellman-bump/main.pdf}, 13~pp.;
-paper final, passed two independent paper audits).
+Paper: Curated by Paata Ivanisvili, \emph{Nonexistence of a Bellman function for one-sided bumps} (\texttt{paper/bellman-bump/main.pdf}, version~1.1, 13~pp.;
+paper final, passed two independent paper audits; version~1.1 changes the sentences on the status of the conjecture).
 
 \begin{thebibliography}{99}
 \bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.
-\bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, preprint (2026), arXiv:2610.35949.
+\bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, unrefereed preprint (24 October 2026; version~2 of 8 November 2026), arXiv:2610.35949.
+\bibitem{Pa} M.~Pavlov, \emph{Entropy packing and the separated Orlicz bump conjecture}, unrefereed preprint, version~1.0 (public since 20 December 2026), Zenodo, DOI 10.5281/zenodo.25449018.
 \end{thebibliography}
 \end{document}

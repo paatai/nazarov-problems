@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # N058: a direct proof that the square function bounds all singular integrals, for dimensions 0 < s ≤ 1 (target `square-function-sio-direct`, constructor A)
 
-Problem: N058, the question after Theorem 1.3 of B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112 ([JNT18], arXiv:1612.04754, §1.5): "Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)"
-Times (PT): lead read 01:02 on 22 December 2026; written from 01:30; see the end of the file.
+Problem: N058, the question after Theorem 1.3 of B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112 ([JNT18], arXiv:1612.04754, §1.3; sheet `problems/N058-*/problem.tex`): "Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)"
+Times (PT): begun 01:02 on 22 December 2026; see the end of the file.
 
 **Status: PROVED for $0<s\le1$, all dimensions $d\ge2$.** For a non-atomic, locally finite measure $\mu$ on $\mathbb R^d$ and $0<s\le1$: if the square function $\mathcal S_\mu$ of [JNT18] is bounded on $L^2(\mu)$ (condition (iii)), then all singular integrals with smooth odd $s$-dimensional kernels are bounded on $L^2(\mu)$ (condition (i)).
 The proof is direct: the Wolff energy and the Jones energy (condition (iv)) do not occur, and no approximation by planes, graphs or corona decompositions is used. Together with the trivial implication (i)⇒(ii) and the standard random sign argument (ii)⇒(iii), this gives direct proofs of *all* implications between (i), (ii), (iii) in this range; in particular both
 implications asked for, (iii)⇒(ii) and (ii)⇒(i). For $s=1$ the argument contains a new proof of Tolsa's theorem (2004) that the boundedness of the Cauchy transform implies the boundedness of all odd one-dimensional singular integrals.
-**Not claimed:** anything for $s>1$. No computer assistance is used in the proof (three numerical sanity checks are in `code_A/`).
+**Not claimed:** anything for $s>1$. No computer assistance is used in the proof (two short scripts with numerical sanity checks are in `code_A/`).
 
 **Origin of the ideas.** The case $0<s<1$ (Sections 3, 4) was proposed in `LEAD_null_forms.md` (coordinator's lead, 01:10 PT); it is checked, completed and written out here. The use of null forms is also from that lead and from `targets/riesz-square-function/`. The case $s=1$ (Sections 5–11) is new in this file; it does not use the linear programme of the lead.
 
@@ -102,7 +102,7 @@ the proof if $\varepsilon$ is small. $\square$
 **Lemma 4.3.** *Let $0<s\le1$, $K\in\mathcal K(s,1)$. Then $|\operatorname{Sym}[K(x-y)K(x-z)]|\le CL^{-2s}$.*
 *Proof.* With $u,v,w,\alpha$ as above the sum is $K(u-v)[K(u-w)-K(v-w)]+K(w-u)K(w-v)$, since $K$ is odd. If $\alpha\le L/4$, this is $\le\alpha^{-s}C\alpha L^{-s-1}+CL^{-2s}\le CL^{-2s}$. If $\alpha>L/4$, all three terms are $\le CL^{-2s}$. $\square$
 
-*Proof of Theorem 2 for $0<s<1$.* By (1.2), Lemma 4.3, Lemma 4.2, again (1.2) (note $|F_\varepsilon|\le(pq)^{-s}$), and Lemma 3.1 with $\phi=\mathbf 1_{(\delta,\infty)}$,
+*Proof of Theorem 2 for $0<s<1$.* By (1.2), Lemma 4.3, Lemma 4.2, again (1.2) (note $|F_\varepsilon|\le(pq)^{-s}$), and Lemma 3.1 with $\phi=\mathbf 1_{(\delta,\infty)}$, $b=2$,
 $$\int|T_{K,\delta}\nu|^2d\nu\le C\iiint_{U_\delta}L^{-2s}d\nu^3+C\Lambda^2\nu(\mathbb R^d)\le C\iiint_{U_\delta}\operatorname{Sym}F_\varepsilon\,d\nu^3+C\Lambda^2\nu(\mathbb R^d)\le C\iiint_{p,q>\delta}F_\varepsilon\,d\nu^3+C\Lambda^2\nu(\mathbb R^d)\le C\int S_\nu^2d\nu+C\Lambda^2\nu(\mathbb R^d).\ \square$$
 
 ---
@@ -313,7 +313,7 @@ $\tilde T^{nm}\nu(x)=\int\phi(p)p^{-1}\psi_{nm}(p)Y_{nm}(\omega_y)d\nu(y)$ we ge
 $$\int|\tilde T^{nm}\nu|^2d\nu\le\sum_{m'=1}^{D_n}\int\Big|\int\phi(p)p^{-1}\psi_{nm}(p)Y_{nm'}(\omega_y)d\nu(y)\Big|^2d\nu(x)=D_n\sum_{t_j,t_k\ge64\delta}W^{(n)}_{jk}[\kappa_j,\kappa_k]\le CD_nn^{6-4A}(\mathcal C_\delta+\Lambda^2\nu(\mathbb R^d))$$
 by Proposition 9.1 and $\sum_m2^{-|m|/2}<\infty$. Since $D_n\le Cn^{d-2}$ and $|Y_{nm}|\le D_n^{1/2}$, for large $A$ the expansion of $\tilde T\nu$ converges absolutely and $\sum_{n,m}(D_nn^{6-4A})^{1/2}<\infty$. The triangle inequality in $L^2(\nu)$ gives the claim. $\square$
 
-*Theorem 2 for $s=1$* follows from Propositions 11.1 and 10.1. *Theorem 3:* $\mathcal C_\delta\le6\int|R_\delta\nu|^2d\nu+C\Lambda^2\nu(\mathbb R^d)$ and Proposition 11.1. (The second statement of Theorem 3 follows as in Section 12; the growth of $\mu$ is classical and follows also from the argument of Section 2 with $R^1_\delta$ in place of $\mathcal S_\mu$.) $\square$
+*Theorem 2 for $s=1$* follows from Propositions 11.1 and 10.1. *Theorem 3:* $\mathcal C_\delta\le6\int|R_\delta\nu|^2d\nu+C\Lambda^2\nu(\mathbb R^d)$ and Proposition 11.1. The second statement of Theorem 3 is proved in Section 12. $\square$
 
 ---
 
@@ -324,11 +324,17 @@ by Proposition 9.1 and $\sum_m2^{-|m|/2}<\infty$. Since $D_n\le Cn^{d-2}$ and $|
 *(c).* We use the non-homogeneous $T1$ theorem of Nazarov, Treil and Volberg [NTV97, NTV03] in the following form (it is quoted and used in this form, for the Riesz kernels, in [ENV10, §5, (5.3)]). *Let $s>0$, let $\mu$ be a measure on $\mathbb R^d$ with $\mu(B(x,r))\le\Lambda r^s$, and let $k(x,y)=-k(y,x)$ satisfy $|k(x,y)|\le A|x-y|^{-s}$ and
 $|k(x,y)-k(x',y)|\le A\frac{|x-x'|}{|x-y|^{s+1}}$ for $|x-x'|\le\frac12|x-y|$. If the truncated operators satisfy $\int_Q|T_\delta(\mathbf 1_Q\mu)|^2d\mu\le A\mu(Q)$ for all cubes $Q$ and all $\delta>0$, then they are bounded on $L^2(\mu)$, uniformly in $\delta$.* For $k(x,y)=K(x-y)$, $K\in\mathcal K(s,M)$, $M\ge1$, all hypotheses have been verified. $\square$
 
+*Remark (other testing conditions).* Theorem 2 with $\nu=\mathbf 1_E\mu$ gives (b) for every bounded Borel set $E$ in place of $Q$. If $E,F$ are disjoint, then $T_{K,\delta}(\mathbf 1_F\mu)=T_{K,\delta}(\mathbf 1_{E\cup F}\mu)-T_{K,\delta}(\mathbf 1_E\mu)$, so $\int_E|T_{K,\delta}(\mathbf 1_F\mu)|^2d\mu\le CN^2(\mu(E)+\mu(F))$; for instance
+$\int_{2Q}|T_{K,\delta}(\mathbf 1_Q\mu)|^2d\mu\le CN^2\mu(2Q)$. So the hypotheses of the other usual versions of the $T1$ theorem hold as well. The bound in (c) depends only on $d,s,\varphi,N$ and the kernel constants.
+
+*Second statement of Theorem 3.* Let $N$ be a bound for the norms of $f\mapsto R_\delta(f\mu)$ on $L^2(\mu)$. In the proof of the claim in Section 2 replace $\mathcal S_\mu$ by $R_\delta$ with $\delta<\ell/m$: for $x\in Q_2$ the $i$-th component gives $|R_\delta(\mathbf 1_{Q_1}\mu)(x)|\ge\frac\ell m(\sqrt d\,\ell)^{-2}\mu(Q_1)$. So $\mu$ has growth $CN$. Then
+$\int_Q|T_{K,\delta}(\mathbf 1_Q\mu)|^2d\mu\le CN^2\mu(Q)$ by the first statement with $\nu=\mathbf 1_Q\mu$, and the $T1$ theorem applies. $\square$
+
 ---
 
 ## 13. What is answered, and what is not
 
-**The question** (source, §1.5, and the sheet): a proof of (iii)⇒(ii), or of (ii)⇒(i), that does not go through (iv). Here (i) = all singular integrals with smooth odd kernels are bounded on $L^2(\mu)$; (ii) = all singular integrals of Mattila–Preiss type $\frac{x}{|x|^{s+1}}\psi(|x|)$ are bounded; (iii) = $\mathcal S_\mu$ is bounded; (iv) = the Wolff energy condition ($s\notin\mathbb Z$) or growth and the Jones
+**The question** (source, §1.3, and the sheet): a proof of (iii)⇒(ii), or of (ii)⇒(i), that does not go through (iv). Here (i) = all singular integrals with smooth odd kernels are bounded on $L^2(\mu)$; (ii) = all singular integrals of Mattila–Preiss type $\frac{x}{|x|^{s+1}}\psi(|x|)$ are bounded; (iii) = $\mathcal S_\mu$ is bounded; (iv) = the Wolff energy condition ($s\notin\mathbb Z$) or growth and the Jones
 energy condition ($s\in\mathbb Z$); $\mu$ non-atomic, locally finite.
 
 *For $0<s\le1$ the question is answered:* Theorem 1 proves (iii)⇒(i) directly. Since (i)⇒(ii) is trivial and (ii)⇒(iii) is the random sign argument given in the source, all implications between (i), (ii), (iii) now have direct proofs, in particular (iii)⇒(ii) and (ii)⇒(i). For (ii)⇒(i) only the kernel $\psi\equiv1$ is needed (Lemmas 4.1, 4.3 for $s<1$; Theorem 3 for $s=1$).
@@ -345,17 +351,17 @@ programme of `LEAD_null_forms.md` or by a perturbation argument like that of Sec
 
 ## 14. Literature
 
-Read for this report: [JNT18] (arXiv:1612.04754, introduction, §1.5–1.6); V. Chousionis, L. Prat, X. Tolsa, *Square functions of fractional homogeneity and Wolff potentials*, IMRN 2016, 2295–2319 (arXiv:1410.5272, introduction and outline); [Tol04] X. Tolsa, *$L^2$ boundedness of the Cauchy transform implies $L^2$ boundedness of all Calderón–Zygmund operators associated to odd kernels*, Publ. Mat. 48 (2004), 445–479
-(introduction, §4); P. Chunaev, J. Mateu, X. Tolsa, *A family of singular integral operators which control the Cauchy transform*, Math. Z. 294 (2020), 1283–1340 (arXiv:1803.02854, introduction, §2). Three web searches (01:31 PT), after the proofs were written; the sheet's list of the works citing [JNT18] was not repeated.
+Read for this report: [JNT18] (arXiv:1612.04754, introduction); V. Chousionis, L. Prat, X. Tolsa, *Square functions of fractional homogeneity and Wolff potentials*, IMRN 2016, 2295–2319 (arXiv:1410.5272, introduction and outline); [Tol04] X. Tolsa, *$L^2$ boundedness of the Cauchy transform implies $L^2$ boundedness of all Calderón–Zygmund operators associated to odd kernels*, Publ. Mat. 48 (2004), 445–479
+(introduction, §4); P. Chunaev, J. Mateu, X. Tolsa, *A family of singular integral operators which control the Cauchy transform*, Math. Z. 294 (2020), 1283–1340 (arXiv:1803.02854, introduction, §2). Also looked at: X. Tolsa's survey in the Proceedings of the ICM 2026 (vol. 2; the implication for $d-1$ dimensional measures is quoted there through square functions with $\beta$-coefficients). Five web searches (01:31–01:38 PT), after the proofs were written, found no direct proof; the sheet's list of the works citing [JNT18] was not repeated.
 
 * **$0<s<1$.** That the Wolff energy condition characterizes the boundedness of the $s$-Riesz transform is due to Mateu, Prat and Verdera (J. Reine Angew. Math. 578 (2005), 201–223); it rests on Prat's inequality (Lemma 4.1; IMRN 2004). The implication from the square function to the Wolff energy is [JNT18, Theorem 1.1] (all $s\notin\mathbb Z$, by compactness) and, for a.e. finiteness, Mayboroda–Volberg (C. R. Math. Acad. Sci. Paris 347 (2009)).
 The idea to insert a positive definite factor $h(\varepsilon\log\frac pq)$ and to symmetrize was not found; the resulting one-page proof of (iii)⇒(i) seems to be new.
 * **$s=1$.** That (iii) implies the Jones energy condition is [JNT18, Theorem 1.2]; that the latter implies (i) is Girela-Sarrión's theorem (J. Anal. Math. 137 (2019)). For $d=2$ Theorem 3 is Tolsa's theorem ([Tol04, Theorem 1.1 and Main Lemma 4.1]: $\|T_\mu1\|^2_{L^2(\mu)}\lesssim\mu(\mathbb C)+c^2(\mu)$); his proof, and all others that we know, use the corona decomposition of a measure with finite curvature. The proof here does not. Comparison of
-symmetrized kernels ("permutations") is the method of Melnikov, Melnikov–Verdera, Chousionis–Mateu–Prat–Tolsa and Chunaev–Mateu–Tolsa; there it is applied to kernels that are homogeneous of degree $-1$, for which the symmetrization vanishes on collinear triples. For general kernels $\frac{x}{|x|^2}\psi(|x|)$ it does not vanish there, and this is where the null form of Section 8 is needed.
+symmetrized kernels ("permutations") is the method of Melnikov, Melnikov–Verdera, Chousionis–Mateu–Prat–Tolsa and Chunaev–Mateu–Tolsa; there it is applied to kernels that are homogeneous of degree $-1$, for which the symmetrization vanishes on collinear triples. In particular [Tol04, §1] reports a simple argument of J. Verdera for Theorem 3 in the case of smooth *homogeneous* kernels. For general kernels $\frac{x}{|x|^2}\psi(|x|)$ (the class (ii) of the question) the symmetrization does not vanish on collinear triples, and this is where Sections 7–9, in particular the null form of Section 8, are needed.
 * **The form $B$.** For $1<s<d$ the analogous form and its multipliers are in `targets/riesz-square-function/constructor_A.md`; the case $s=1$, with the explicit expansion (5.2)–(5.3) valid in all dimensions at once, was not there.
 * **$T1$ theorem.** F. Nazarov, S. Treil, A. Volberg, IMRN 1997, no. 15, 703–726 [NTV97]; Acta Math. 190 (2003), 151–239 [NTV03]. For the form with the testing condition on $Q$ only: [Tol04, Remark 4.2], and V. Eiderman, F. Nazarov, A. Volberg, *Vector-valued Riesz potentials: Cartan-type estimates and related capacities*, Proc. Lond. Math. Soc. 101 (2010) [ENV10], §5, for the Riesz kernels in $\mathbb R^d$.
 
-Verdicts: the equivalence of (i)–(iv): KNOWN ([JNT18] with [MPV05], [GS19]). Direct proofs of (iii)⇒(i), (iii)⇒(ii), (ii)⇒(i) for $0<s\le1$: NEW AS FAR AS WE CAN TELL. Theorem 3 as a statement: KNOWN for $d=2$ (Tolsa), known for $d\geq 3$ through the Jones energy; its proof: new as far as we can tell.
+Verdicts: the equivalence of (i)–(iv): KNOWN ([JNT18] with [MPV05], [GS19]). Direct proofs of (iii)⇒(i), (iii)⇒(ii), (ii)⇒(i) for $0<s\le1$: NEW AS FAR AS WE CAN TELL. Theorem 3 as a statement: KNOWN for $d=2$ (Tolsa); for $d\ge3$ it follows from known results through the Jones energy; for homogeneous kernels a direct proof was known (Verdera). Its proof for general kernels: new as far as we can tell.
 
 ---
 

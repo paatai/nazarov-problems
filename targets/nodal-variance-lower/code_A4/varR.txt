@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Output of varR.py 240 11 after 200 samples (the run was stopped there)
+200 samples, 14 points per wavelength, 1400 directions  [623s]
+  a=1            side   101: 4 pi mean/area 0.05016; difference to a=1: +0.00000 +- 0.00000; Var/side^2 = 0.00373 +- 0.00008
+  a=1            side   202: 4 pi mean/area 0.05531; difference to a=1: +0.00000 +- 0.00000; Var/side^2 = 0.00455 +- 0.00024
+  a=1            side   404: 4 pi mean/area 0.05816; difference to a=1: +0.00000 +- 0.00000; Var/side^2 = 0.00502 +- 0.00055
+  a=1+0.5cos2t   side   101: 4 pi mean/area 0.04361; difference to a=1: -0.00655 +- 0.00022; Var/side^2 = 0.00427 +- 0.00011
+  a=1+0.5cos2t   side   202: 4 pi mean/area 0.04857; difference to a=1: -0.00674 +- 0.00023; Var/side^2 = 0.00631 +- 0.00034
+  a=1+0.5cos2t   side   404: 4 pi mean/area 0.05131; difference to a=1: -0.00686 +- 0.00023; Var/side^2 = 0.00995 +- 0.00105
+  a=1+0.95cos2t  side   101: 4 pi mean/area 0.02627; difference to a=1: -0.02389 +- 0.00022; Var/side^2 = 0.00317 +- 0.00009
+  a=1+0.95cos2t  side   202: 4 pi mean/area 0.03027; difference to a=1: -0.02504 +- 0.00023; Var/side^2 = 0.00494 +- 0.00029
+  a=1+0.95cos2t  side   404: 4 pi mean/area 0.03261; difference to a=1: -0.02555 +- 0.00023; Var/side^2 = 0.00838 +- 0.00085

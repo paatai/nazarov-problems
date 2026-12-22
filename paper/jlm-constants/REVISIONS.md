@@ -54,3 +54,31 @@ Both audits: PASS WITH MINOR REVISIONS. Every required change from both reports 
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (01:34 PT, 22 December 2026): status sentences on the range 1 < α ≤ 2; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026 (status sentences that recent results made outdated), item 1; `targets/jlm-constants-2/AUDIT.md`; sheet N076.
+
+1. Version line on the first page.
+   - Old: `\date{}`
+   - New: `\date{Version 1.1, 22 December 2026}`
+2. Section 1.3, paragraph after Corollary 1.2.
+   - Old: `The cases $\alpha=1$ and $\alpha>1$ remain open; see Section~\ref{sec:remarks}.`
+   - New: `This paper does not determine the limit for $1\le\alpha\le2$. For $1<\alpha\le2$ it has been found since \cite{N076}; for $\alpha=1$ see Section~\ref{sec:remarks}.`
+3. Section 6.4, the assertion of Ghosh and Nishry.
+   - Old: `holds for all $a\in(1,2)$. If this assertion is granted, it gives`
+   - New: `holds for all $a\in(1,2)$. This has been proved since \cite{N076}, and it gives`
+4. Section 6.4, last sentences before the remark on the $\beta$-Ginibre ensembles.
+   - Old: `and similarly for the lower tail. For $1<\alpha\le\frac43$ no matching upper bound is known, and the question of Nazarov and Sodin remains open. For $\frac43<\alpha<2$ the tail version would follow from a form of the point asymptotics that is uniform in $\tau$; we have not checked this.`
+   - New: `and similarly for the lower tail. When this paper was written, no matching upper bound was known for $1<\alpha\le\frac43$, and we had not checked whether the tail version for $\frac43<\alpha<2$ follows from the point asymptotics. \emph{Note added in version~1.1 (December 2026).} Both have been settled since \cite{N076}: for every $\alpha\in(1,2)$ and every $\delta>0$ the quotient in the last display converges to $-\frac23\delta^3$, and so do the corresponding quotients for the lower tail and for $|n(R)-R^2|$. For $\alpha=2$ the limit in the question of Nazarov and Sodin exists as well; its value is contained in results of Ghosh and Nishry and is given in \cite{N076}. Together with Corollary~\ref{cor:main} and the central limit theorem, this gives the limit for every $\alpha\in[\frac12,2]$ except $\alpha=1$.`
+5. Bibliography, new entry.
+   - Old: `\bibitem{NS10}`
+   - New: `\bibitem{N076}
+Curated by Paata Ivanisvili, \emph{Exact constants in the Jancovici--Lebowitz--Manificat law}, problem sheet N076 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem{NS10}`
+6. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 7131acadc779e19bd5352fe584b6601a, `main.pdf` 996fec94738679a28d66f86b66d84341. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

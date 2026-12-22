@@ -1,11 +1,11 @@
 # Curated by Paata Ivanisvili
-# Hostile audit of N069 for three points: the algebraic tests in 40-digit arithmetic (evidence only, no proof), separatrices in double precision.
+# Hostile audit of N069 for three points: the algebraic tests in 40-digit (or 80-digit) arithmetic (evidence only, no proof), separatrices in double precision.
 # A configuration is given by three stereographic coordinates z_i (exact double numbers); everything else is computed from them with 40 digits.
 # Tests: number of critical points and Lemma 2; Lemma 1 (sign and formula (3.4)); Lemma 3; identities (1), (2), the order lemma (3) and the
 # index count (5) of the audit report, Section 4; Theorem 1 by integration of both descending separatrices of every saddle; zero graph (Theorem 2).
 import sys, numpy as np, mpmath as mp
 from three_check import families, rot, end
-mp.mp.dps = 40
+mp.mp.dps = int(sys.argv[2]) if len(sys.argv) > 2 else 40      # digits; the roots cluster if the points nearly collide, then use 80
 rng = np.random.default_rng(6902)
 dot = lambda a, b: a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 cross = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
@@ -22,7 +22,7 @@ def critical_mp(z):
     out = []
     for w in mp.polyroots(pol, maxsteps=400, extraprec=300):
         N = (3 * w - 2 * e1) * w + e2; D = (-e1 * w + 2 * e2) * w - 3 * e3
-        if abs(mp.conj(N) - w * mp.conj(D)) < mp.mpf(10) ** (-22) * (abs(N) + abs(w * D)): out.append(w)
+        if abs(mp.conj(N) - w * mp.conj(D)) < mp.mpf(10) ** (-22 * mp.mp.dps // 40) * (abs(N) + abs(w * D)): out.append(w)
     return out
 def test(A, st, name, integrate=True):
     B = A @ rot(rng); z = [mp.mpc(complex((b[0] + 1j * b[1]) / (1 - b[2]))) for b in B]; A = [sph(w) for w in z]; Af = np.array([[float(t) for t in a] for a in A])
@@ -74,7 +74,8 @@ def test(A, st, name, integrate=True):
 if __name__ == '__main__':
     num = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     keys = ['triples', 'saddles', 'M=1', 'M=2', 'no conclusion', 'integration failed', 'equilibrium', 'id', '(3.4)', 'sign tests', 'BAD endpoints', 'BAD zero graph', 'BAD count', 'BAD lune', 'BAD order at a maximum', 'BAD saddle position', 'BAD Lemma 3', 'BAD sign']
-    for name in ('uniform', 'near a great circle', 'two points close', 'three points close', 'nearly isosceles', 'nearly equilateral', 'nearly antipodal pair'):
+    names = ('uniform', 'near a great circle', 'two points close', 'three points close', 'nearly isosceles', 'nearly equilateral', 'nearly antipodal pair')
+    for name in names if len(sys.argv) < 4 else [names[int(k)] for k in sys.argv[3]]:
         st = {k: 0 for k in keys}
         for _ in range(num): test(families(name), st, name)
         print(name + ':', ', '.join('%s %s' % (k, ('%.0e' % st[k]) if k in ('id', '(3.4)', 'equilibrium') else st[k]) for k in keys if not (k.startswith('BAD') and st[k] == 0)), '| violations:', sum(st[k] for k in keys if k.startswith('BAD')), flush=True)

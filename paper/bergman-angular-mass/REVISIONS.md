@@ -1,0 +1,38 @@
+Curated by Paata Ivanisvili
+
+# Revisions: paper/bergman-angular-mass
+
+## Version 1.1 (01:34 PT, 22 December 2026): the Question of the paper is answered; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026 (status sentences that recent results made outdated), item 5 (search of the other papers); `targets/bergman-angular-mass-2/AUDIT.md`; sheet N062; paper `bergman-angular-mass-sectors`.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+2. Abstract, last sentences.
+   - Old: `These improvements are incremental, and the question remains open for every $\eps\le83.69^\circ$. Numerical experiments, which are evidence only, do not decide whether $\delta(\eps)$ vanishes.`
+   - New: `These improvements are incremental, and they leave the question open for every $\eps\le83.69^\circ$; numerical experiments, which are evidence only, did not decide whether $\delta(\eps)$ vanishes. The question has been answered since, in the affirmative, for every sector (see the note in Section~\ref{sec:open}).`
+3. Section 1.1, after the Question.
+   - Old: `\end{question*}
+The function $f(z)=z$ gives`
+   - New: `\end{question*}
+The Question was open when this paper was written. The answer is yes \cite[Theorem~1]{Iv26}; see the note in Section~\ref{sec:open}. The function $f(z)=z$ gives`
+4. Section 7, first sentence.
+   - Old: `The Question remains open for $\eps\le\eps_C=83.6968975\ldots^\circ$,`
+   - New: `The results of this paper leave the Question open for $\eps\le\eps_C=83.6968975\ldots^\circ$,`
+5. Section 7, note at the end.
+   - Old: `and only affects the range of Theorem~\ref{thm2}.`
+   - New: `and only affects the range of Theorem~\ref{thm2}.
+
+\emph{Note added in version~1.1 (December 2026).} The answer to the Question is yes: $\delta(\eps)>0$ for every $\eps\in(0,\pi)$ \cite[Theorem~1]{Iv26}. By Proposition~\ref{prop:halfplane}(b) the answer to Problem~\ref{prob:L} is yes, too. The conjecture of Ortel and Smith quoted in Section~\ref{sec:known} follows \cite[Corollary~3]{Iv26}. The proof there gives no explicit value of $\delta(\eps)$; so the explicit bounds of Theorem~\ref{thm2} are not contained in it.`
+6. Bibliography, new entry [Iv26].
+   - Old: `\bibitem[Liu15]{Liu15}`
+   - New: `\bibitem[Iv26]{Iv26} Curated by Paata Ivanisvili, \emph{The Marshall--Smith inequality for Bergman functions without univalence}, preprint, 2026.
+
+\bibitem[Liu15]{Liu15}`
+7. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` cf5b481513b24cc4bb4581ed39f45e4b, `main.pdf` df39acf2cdfda6b14cced67e166e1426. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; two slightly underfull lines in the list of programs in Section 9, the same as in version 1; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

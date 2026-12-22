@@ -5,7 +5,7 @@ For Leja sequences on several sets, with f_m = phi_r * sigma_m on a grid in the 
   K = s + k (Lemma 2); s is applied exactly in the Fourier basis, the smooth kernel k by the trapezoidal rule on two shifted grids.
   E_m = -<K f_m, f_m>.
 Printed: the size of int k(x,y) dmu(y) (Lemma 2(b)); min and max of E_m, m <= n; the largest [E_{m+1}-E_m+2M_m]/(1+log(1/r)) (Lemma 10);
-the largest max(|e_m|,|e_m'|)/(r^2 lambda), e_m = K f_m - V_m (Lemma 9); sup|V_m'|/(lambda+1+L/r) (Lemma 8(b));
+the largest |e_m| and |e_m'| over r^2 lambda, e_m = K f_m - V_m (Lemma 9); sup|V_m'|/(lambda+1+L/r) (Lemma 8(b));
 the largest |int psi d sigma_m|/(|psi|_{C^2} lambda) for trigonometric psi on single components (Lemma 4);
 and the smallest eigenvalue of the form E on even trigonometric polynomials of mass 0, relative to the norm of H^{-1/2} (Lemma 3)."""
 import numpy as np
@@ -56,9 +56,9 @@ if __name__ == '__main__':
                 F[l, l] += (2 if P.kind[i] == 'arc' else 1)*2*np.pi**2*.5/q
         s = 1/np.sqrt(norm); A = F*s[:, None]*s[None]; mass = np.array([1. if q == 0 else 0. for _, i, q in basis])*s; mass /= np.linalg.norm(mass)
         Q = np.linalg.svd(mass[None])[2][1:]; print('    Lemma 3: smallest quotient E(f)/|f|^2_{H^-1/2} on even f of mass 0, degree <= %d: %.3f' % (kmax, np.linalg.eigvalsh(Q@A@Q.T).min()))
-        for r in (.12, .06, .03):
+        for r in (.12, .06, .03, .015):
             ker = np.where(x0 < r, np.exp(-1/np.maximum(1-(x0/r)**2, 1e-12)), 0); kh = np.fft.fft(ker).real/ker.sum()     # Fourier coefficients of phi_r
-            fh = np.zeros((N, g), complex); En = [0.]; es = 0.; sl = 0.; L = 1+np.log(n)+np.log(1/r)
+            fh = np.zeros((N, g), complex); En = [0.]; es = 0.; ds = 0.; sl = 0.; L = 1+np.log(n)+np.log(1/r)
             for m, (i, th) in enumerate(pos, 1):
                 fh[i] += (np.cos(k*th) if P.kind[i] == 'arc' else np.exp(-1j*k*th))*kh/(2*np.pi)
                 gh = fh.copy(); gh[:, 0] -= m*np.array(P.p)/(2*np.pi)
@@ -81,10 +81,10 @@ if __name__ == '__main__':
                         e[q] = (KK@f1*h)[q*g:(q+1)*g]-np.fft.ifft(np.fft.fft(u)*np.exp(-1j*k*dl)*kh).real
                     V = Kf.reshape(N, g)-e; dV = np.fft.ifft(1j*k*np.fft.fft(V, axis=1), axis=1).real
                     de = np.fft.ifft(1j*k*np.fft.fft(e, axis=1), axis=1).real
-                    es = max(es, np.abs(e).max(), np.abs(de).max()); sl = max(sl, np.abs(dV).max())
+                    es = max(es, np.abs(e).max()); ds = max(ds, np.abs(de).max()); sl = max(sl, np.abs(dV).max())
             En = np.array(En); inc = En[1:]-En[:-1]+2*M[:n]
-            print('    r=%.2f: E_m in [%.4f, %.3f], min over m>=1 %.3f; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=%.3f; max(|e_m|,|e_m\'|)/(r^2 lambda)=%.3f; sup|V_m\'|/(lambda+1+L/r)=%.3f'
-                  % (r, En.min(), En.max(), En[1:].min(), inc.max()/(1+np.log(1/r)), es/(r*r*lam), sl/(lam+1+L/r)))
+            print('    r=%.2f: E_m in [%.4f, %.3f], min over m>=1 %.3f; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=%.3f; |e_m|, |e_m\'| over r^2 lambda: %.3f, %.3f; sup|V_m\'|/(lambda+1+L/r)=%.3f'
+                  % (r, En.min(), En.max(), En[1:].min(), inc.max()/(1+np.log(1/r)), es/(r*r*lam), ds/(r*r*lam), sl/(lam+1+L/r)))
         st = 0.
         for i in range(N):
             th = np.array([t if q == i else np.nan for q, t in pos])

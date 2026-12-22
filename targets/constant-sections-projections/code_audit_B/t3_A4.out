@@ -1,0 +1,32 @@
+paper d=3
+  h=1e-01  min q1/(n+X^) = +0.242 at rho=0.4500   [n=2.94e-02 X^=2.28e-02, last two terms 2.82e-03 2.54e-02]   |L1(z,z)|<=2.92  max|l|/(1-z)=26.60   all z ok: True
+  h=3e-02  min q1/(n+X^) = +0.352 at rho=0.2000   [n=9.94e-04 X^=2.63e-03, last two terms 4.16e-05 9.92e-04]   |L1(z,z)|<=2.71  max|l|/(1-z)=6.37   all z ok: True
+  h=1e-02  min q1/(n+X^) = +0.424 at rho=0.0700   [n=4.68e-05 X^=3.18e-04, last two terms 5.84e-07 5.04e-05]   |L1(z,z)|<=2.65  max|l|/(1-z)=3.48   all z ok: True
+  h=3e-03  min q1/(n+X^) = +0.469 at rho=0.0200   [n=2.35e-06 X^=2.89e-05, last two terms 4.55e-09 2.12e-06]   |L1(z,z)|<=2.63  max|l|/(1-z)=2.66   all z ok: True
+  h=1e-03  min q1/(n+X^) = +0.488 at rho=0.0020   [n=6.42e-08 X^=3.24e-06, last two terms 1.70e-11 7.14e-08]   |L1(z,z)|<=2.63  max|l|/(1-z)=2.47   all z ok: True
+  h=3e-04  min q1/(n+X^) = +0.496 at rho=0.0003   [n=2.68e-09 X^=2.89e-07, last two terms 6.83e-14 2.45e-09]   |L1(z,z)|<=2.63  max|l|/(1-z)=2.42   all z ok: True
+  h=1e-04  min q1/(n+X^) = +0.500 at rho=0.0001   [n=2.91e-10 X^=3.20e-08, last two terms 8.41e-16 1.37e-10]   |L1(z,z)|<=2.63  max|l|/(1-z)=2.37   all z ok: True
+paper d=5
+  h=1e-01  min q1/(n+X^) = -0.170 at rho=0.6000   [n=1.98e-01 X^=3.81e-02, last two terms 7.60e-03 2.50e-01]   |L1(z,z)|<=3.47  max|l|/(1-z)=236.00   all z ok: False
+  h=3e-02  min q1/(n+X^) = -0.149 at rho=0.3000   [n=1.22e-02 X^=8.31e-03, last two terms 2.36e-04 1.91e-02]   |L1(z,z)|<=3.22  max|l|/(1-z)=91.41   all z ok: False
+  h=1e-02  min q1/(n+X^) = -0.060 at rho=0.2000   [n=1.03e-03 X^=1.09e-03, last two terms 6.81e-06 1.69e-03]   |L1(z,z)|<=3.16  max|l|/(1-z)=68.31   all z ok: False
+  h=3e-03  min q1/(n+X^) = +0.107 at rho=0.1200   [n=8.36e-05 X^=1.14e-04, last two terms 1.28e-07 1.19e-04]   |L1(z,z)|<=3.13  max|l|/(1-z)=61.50   all z ok: True
+  h=1e-03  min q1/(n+X^) = +0.268 at rho=0.0400   [n=5.98e-06 X^=1.48e-05, last two terms 1.86e-09 7.82e-06]   |L1(z,z)|<=3.13  max|l|/(1-z)=59.64   all z ok: True
+  h=3e-04  min q1/(n+X^) = +0.400 at rho=0.0050   [n=1.77e-07 X^=1.43e-06, last two terms 6.70e-12 2.50e-07]   |L1(z,z)|<=3.13  max|l|/(1-z)=59.23   all z ok: True
+  h=1e-04  min q1/(n+X^) = +0.459 at rho=0.0010   [n=1.08e-08 X^=1.60e-07, last two terms 4.99e-14 1.24e-08]   |L1(z,z)|<=3.13  max|l|/(1-z)=60.23   all z ok: True
+paper d=6
+  h=1e-01  min q1/(n+X^) = -0.343 at rho=0.6000   [n=2.66e-01 X^=3.81e-02, last two terms 7.30e-03 3.82e-01]   |L1(z,z)|<=3.33  max|l|/(1-z)=387.52   all z ok: False
+  h=3e-02  min q1/(n+X^) = -0.368 at rho=0.3000   [n=1.67e-02 X^=8.31e-03, last two terms 2.26e-04 2.99e-02]   |L1(z,z)|<=3.09  max|l|/(1-z)=147.83   all z ok: False
+  h=1e-02  min q1/(n+X^) = -0.252 at rho=0.2000   [n=1.50e-03 X^=1.09e-03, last two terms 6.53e-06 2.69e-03]   |L1(z,z)|<=3.03  max|l|/(1-z)=109.77   all z ok: False
+  h=3e-03  min q1/(n+X^) = -0.025 at rho=0.0700   [n=8.01e-05 X^=1.27e-04, last two terms 8.01e-08 1.49e-04]   |L1(z,z)|<=3.01  max|l|/(1-z)=98.57   all z ok: False
+  h=1e-03  min q1/(n+X^) = +0.198 at rho=0.0200   [n=5.25e-06 X^=1.55e-05, last two terms 9.28e-10 8.88e-06]   |L1(z,z)|<=3.00  max|l|/(1-z)=95.55   all z ok: True
+  h=3e-04  min q1/(n+X^) = +0.366 at rho=0.0050   [n=3.28e-07 X^=1.43e-06, last two terms 6.43e-12 3.99e-07]   |L1(z,z)|<=3.00  max|l|/(1-z)=94.56   all z ok: True
+  h=1e-04  min q1/(n+X^) = +0.447 at rho=0.0010   [n=2.06e-08 X^=1.60e-07, last two terms 4.79e-14 1.98e-08]   |L1(z,z)|<=3.00  max|l|/(1-z)=94.20   all z ok: True
+theta=0.97, d=3
+  h=1e-01  min q1/(n+X^) = +0.255 at rho=0.3000   [n=1.91e-02 X^=2.29e-02, last two terms 1.86e-03 1.80e-02]   |L1(z,z)|<=2.92  max|l|/(1-z)=20.95   all z ok: True
+  h=3e-02  min q1/(n+X^) = +0.430 at rho=0.0700   [n=2.41e-04 X^=1.27e-03, last two terms 7.03e-06 2.19e-04]   |L1(z,z)|<=2.71  max|l|/(1-z)=3.24   all z ok: True
+  h=1e-02  min q1/(n+X^) = +0.494 at rho=0.0020   [n=1.22e-06 X^=8.42e-05, last two terms 4.42e-09 1.09e-06]   |L1(z,z)|<=2.65  max|l|/(1-z)=0.84   all z ok: True
+  h=3e-03  min q1/(n+X^) = +0.501 at rho=0.0001   [n=1.63e-08 X^=5.27e-06, last two terms 4.15e-12 3.32e-09]   |L1(z,z)|<=2.63  max|l|/(1-z)=0.18   all z ok: True
+  h=1e-03  min q1/(n+X^) = +0.505 at rho=0.0001   [n=5.37e-09 X^=5.15e-07, last two terms 1.35e-13 2.93e-10]   |L1(z,z)|<=2.63  max|l|/(1-z)=0.09   all z ok: True
+  h=3e-04  min q1/(n+X^) = +0.516 at rho=0.0001   [n=1.61e-09 X^=4.41e-08, last two terms 3.47e-15 5.92e-11]   |L1(z,z)|<=2.63  max|l|/(1-z)=0.11   all z ok: True
+  h=1e-04  min q1/(n+X^) = +0.548 at rho=0.0001   [n=5.35e-10 X^=4.83e-09, last two terms 1.27e-16 1.01e-11]   |L1(z,z)|<=2.63  max|l|/(1-z)=0.23   all z ok: True

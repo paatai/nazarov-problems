@@ -69,4 +69,4 @@ if __name__ == '__main__':
     sets['clusters, big gaps'] = np.cumsum(np.concatenate([[0.0], g]))
     for name, l in sets.items():
         print(f"{name}: N={N}, eps={eps}, L={L}, span={l[-1]-l[0]:.1f}")
-        run(l, L=L, eps=eps, logM=16 if l[-1] < 2000 else 17)
+        run(l, L=L, eps=eps, logM=14 if l[-1] < 1000 else 16)

@@ -62,7 +62,7 @@ for r in (3, 4, 5):
 
 
 # ---------- (2)
-def lemma7(i1, fine=4):
+def lemma7(i1, wild, fine=4):
     # lattices u+2^i Z, 0<=i<=i1, u in (1/fine)Z cap [0,2^i1); T^u = sum eps_I(u) Delta_I
     U = 2**i1 * fine; pts = (np.arange(3 * U) + 0.5) / fine - 2**i1; m = min(40, U // 2); K = np.zeros((m, len(pts)))
     ys = np.sort(rng.choice(np.arange(U + U // 4, 2 * U - U // 4), m, replace=False)); Y = pts[ys]
@@ -71,7 +71,9 @@ def lemma7(i1, fine=4):
             L = 2.0**i; c = np.floor((pts - u) / L); cy = np.floor((Y - u) / L); h = np.floor((pts - u) / (L / 2)); hy = np.floor((Y - u) / (L / 2))
             mode = i % 3                                    # coefficients that depend on u in a wild way
             for a in range(m):
-                e = rng.choice([-1, 1]) if mode else np.sign(np.sin(1 + 7.3 * u * (i + 1) + cy[a]))
+                left = u + cy[a] * L                          # left end point of the interval that contains y
+                if wild: e = rng.choice([-1, 1]) if mode else np.sign(np.sin(1 + 7.3 * u * (i + 1) + cy[a]))
+                else: e = 1 if np.sin(12.9898 * left + 78.233 * i) * 43758.5453 % 1 > 0.5 else -1   # depends on I only
                 K[a] += e * ((h == hy[a]) * 2 / L - (c == cy[a]) / L)
     K /= U
     D = np.abs(pts[None] - Y[:, None]); size = np.max(np.where(D > 0, np.abs(K) * D, 0)); lip = 0
@@ -82,7 +84,9 @@ def lemma7(i1, fine=4):
 
 
 print("(2) Lemma 7: sup |K||x-y|, sup |K(x,y)-K(x',y)||x-y|^2/|x-x'|, max |int K dx|")
-for i1 in (3, 4, 5, 6, 7): print("   %d scales: %.3f  %.3f  %.1e" % ((i1,) + lemma7(i1)))
+for wild in (True, False):
+    print("   coefficients", "that change with u" if wild else "that depend on the interval only")
+    for i1 in (3, 4, 5, 6, 7): print("   %d scales: %.3f  %.3f  %.1e" % ((i1,) + lemma7(i1, wild)))
 
 
 # ---------- (3)
