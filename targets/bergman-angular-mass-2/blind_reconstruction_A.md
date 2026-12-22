@@ -53,7 +53,7 @@ A_t is a compact subset of the open disc D_t.
 
 ## 2. Four lemmas
 
-**Lemma 1 (averages over hyperbolic discs).** For 0 < t ≤ 1/4 there is C(t) = C(t,β) such that for every measurable h : 𝔻 → [0,∞]
+**Lemma 1 (averages over hyperbolic discs).** For 0 < t ≤ 1/4 there is C(t) = C(t,β) such that for every Borel function h : 𝔻 → [0,∞]
 
 ∫_𝔻 (1−|a|²)^β [∫_{D_t} h(φ_a(z)) dA(z)] dA(a) ≤ C(t) ∫_𝔻 h(w)(1−|w|²)^β dA(w).
 
@@ -65,7 +65,7 @@ By Tonelli's theorem and (1.2) the left side is at most
 In the inner integral (1−|a|²)^β ≤ K^{|β|}(1−|w|²)^β by (1.3), and the area of {a : |φ_{−w}(a)| < ρ} = φ_w({|z|<ρ}) is
 ∫_{|z|<ρ} |φ_w'|² dA ≤ π (K(1−|w|²)/(1−ρ²))² by (1.1) and (1.3). So C(t) = π K^{|β|+2}(1−ρ²)^{−2} works. ∎
 
-**Lemma 2 (going down by the factor t).** There is C_1 = C_1(β) such that for 0 < t ≤ 1/4 and every measurable h : 𝔻 → [0,∞]
+**Lemma 2 (going down by the factor t).** There is C_1 = C_1(β) such that for 0 < t ≤ 1/4 and every Borel function h : 𝔻 → [0,∞]
 
 ∫_{1−t/4<|w|<1} h(w)(1−|w|²)^β dA(w) ≤ C_1 t^β ∫_𝔻 (1−|a|²)^β [∫_{A_t} h(φ_a(z)) dA(z)] dA(a).
 
@@ -108,7 +108,7 @@ every γ > 0 there is η = η(t,γ,p,ε) > 0 such that every holomorphic g on D_
 
 The point is that C_3 does not depend on t.
 
-*Proof.* Let C_3 := 2C_2C_4 with C_2 from Lemma 3 and C_4 := sup_{0<t≤1/4} ω(t/72)/ω(t) < ∞. Suppose that for some t and γ no η exists. Then for every k ∈ ℕ
+*Proof.* Let C_3 := 2C_2C_4 with C_2 from Lemma 3 and C_4 := sup_{0<t≤1/4} ω(t/72)/ω(t) (≤ 72^{q−1}, 1+log 72, 1 in the three cases of ω). Suppose that for some t and γ no η exists. Then for every k ∈ ℕ
 there is g_k for which (2.1) with η = 1/k fails; g_k ≢ 0. Both sides are homogeneous of degree p under multiplication of g by positive numbers, so we may assume
 ∫_{D_t}|g_k|^p dA = 1. Then
 
@@ -166,6 +166,9 @@ substitute w = rz and cancel r^{−2}: ∫_{|w|<r, f(w)∈Σ_ε}|f|^p(1−|w|²/
 holomorphic f with f(0) = 0. In particular, for p = 1, β = 0: if ∫_{f^{-1}(S)}|f|dA < ∞ for one open sector S with vertex 0, then f ∈ L¹_a.
 
 **Remark 2 (critical angle).** For given p, β the inequality holds for all admissible f if and only if ε > ε_c, where ε_c := π(1 − (2+β)/(2p)) if 2p > 2+β; if 2p ≤ 2+β it holds for every ε ∈ (0,π). By (b) the threshold is the same in the class of univalent functions.
+
+**Remark 3 (dyadic form of the argument).** For a dyadic Whitney square Q let S_n(Q) be the mass of f in the n-th generation descendants of Q and B(Q) a large hyperbolic disc about Q. Lemma 4 says (for q > 1)
+S_n(Q) ≤ C 2^{−n(2+β−q)} m(f;Q) + γ m(f;B(Q)) + η^{−1} m(f;B(Q)∩f^{−1}(Σ_ε)), with C independent of n. Every square of generation ≥ n has exactly one n-th ancestor and the discs B(Q) have bounded overlap, so summation over Q gives (3.1) for n large, then γ small. Lemmas 1 and 2 are the continuous version of this summation.
 
 ## 4. Proof of Theorem 2(b)
 
@@ -226,8 +229,9 @@ Marshall–Smith (1999, Theorem 1.2); the three original papers were not read. W
 
 ## 6. Attempts at refutation and numerical tests
 
-**Why the natural candidates fail.** *Mass at the boundary:* (3.1) has no normalization, so concentration at the circle does not help. *Avoiding the sector on most of the disc:* where f avoids Σ_ε on a large hyperbolic disc, |f| can still grow, but only like F^α, and the mass carried down by a factor t
-decreases by C t^{2−α}, α < 2. *Many scales:* to keep the mass alive over many scales f must regain this factor again and again, and each time a fixed share of the local mass lies in f^{−1}(Σ_ε). Exact cases: f = z^n gives the share ε/π for every radial weight.
+**Why the natural candidates fail.** *Mass at the boundary:* (3.1) has no normalization, so concentration at the circle does not help. *Avoiding the sector on most of the disc:* where f avoids Σ_ε on a large hyperbolic disc, |f| can still grow, but only like F^α in the mean, so the mass carried down by a factor t
+is at most C t ω(t) times the mass above, and C t ω(t) → 0 because α < 2. *Many scales:* to keep the mass alive over many scales f must regain this factor again and again, and each time a fixed share of the local mass lies in f^{−1}(Σ_ε).
+*Not trivially true:* the same inequality is false for p > 1, β = 0 and small ε, so a proof has to use the exact exponent α < 2. *Exact case:* f = z^n gives the share ε/π for every radial weight.
 
 **Threshold** (`threshold_test.py`; exact coordinates log w_r, quadrature checked against the weighted area and by Monte Carlo). Share m(f_r;f_r^{−1}(Σ_ε))/m(f_r;𝔻) for the functions of §4 (for q < 2+β as well):
 
@@ -265,15 +269,16 @@ stayed ≥ 0.16 for ε = π/4 and ≥ 0.056 for ε = π/8 (equidistribution woul
 ## 7. Literature
 
 * M. Ortel, W. Smith, *The argument of an extremal dilatation*, Proc. AMS 104 (1988), 498–502 (read). Theorem 1: if κ/|κ| lies in a sector of half-opening θ < π/2 + arctan(1/(2C(B))) a.e., then κ is extremal only if κ = k|f|/f. They write that it is "easy to conjecture" that the bound may be
- replaced by π, "but a proof of this is not known to us". **This conjecture is Corollary 3.** X. Huang (Adv. in Math. (China) 22 (1993), 435–440; seen only as quoted) replaced arctan(1/(2C)) by arcsin(1/(2C−1)).
+ replaced by π, "but a proof of this is not known to us". **This conjecture is Corollary 3** (the converse, that κ = k|f|/f is extremal, is trivial from the criterion). X. Huang (Adv. in Math. (China) 22 (1993), 435–440; seen only as quoted) replaced arctan(1/(2C)) by arcsin(1/(2C−1)).
 * D. E. Marshall, W. Smith, Rev. Mat. Iberoam. 15 (1999), 93–116 (read). Univalent case of Theorem 1; "it is an open problem to prove (1.1) without the restriction that f be univalent"; the inequality for all f ∈ L¹_a, f(0) = 0, is known there only for some half-opening slightly below π/2; the full
  inequality is shown to be *equivalent* to the Ortel–Smith conjecture; the inequality fails for p > 1, β = 0 and small ε (Example 4.3, consistent with (b)).
 * F. Nazarov, M. Sodin, Mat. Fiz. Anal. Geom. 11 (2004), 492–506, arXiv:math/0410341 (read). Section 1: "It remains an open question whether (1.6) persists for arbitrary analytic functions f in 𝔻 vanishing at the origin." **Theorem 1 with 2ε = α, for all rotations, together with Remark 1 answers this question affirmatively**, with κ(α) = δ(α/2) depending only on α.
-* J. C. Ramos Fernández, F. Pérez-González, Divulg. Mat. 12 (2004), 65–86 (read): univalent f, p = 1, β ≥ 0, all ε; failure for −1 < β < 0 and small ε. F. Pérez-González, J. C. Ramos, Contemp. Math. 404 (2006), 175–186 (seen only as quoted): univalent f, p ≥ 1, β > 2p−1; failure for β < 2p−2; for all f ∈ A¹_β with f(0) = 0
- only some angle ε_0 < π/2. The same authors, J. Aust. Math. Soc. 86 (2009), 233–247 (introduction read), and the survey of R. E. Castillo and J. C. Ramos Fernández, Bol. Mat. (2011) (relevant part read) state as open: (1) the range 2p−2 ≤ β ≤ 2p−1 for univalent f, (2) whether univalence can be dropped.
+* J. C. Ramos Fernández, F. Pérez-González, Divulg. Mat. 12 (2004), 65–86 (introduction and Section 4 read): univalent f, p = 1, β ≥ 0, all ε; failure for −1 < β < 0 and small ε. F. Pérez-González, J. C. Ramos, Contemp. Math. 404 (2006), 175–186 (seen only as quoted): univalent f, p ≥ 1, β > 2p−1; failure for β < 2p−2; for all f ∈ A¹_β with f(0) = 0
+ only some angle ε_0 < π/2. The same authors, J. Aust. Math. Soc. 86 (2009), 233–247 (introduction read), and the survey R. E. Castillo, J. C. Ramos Fernández, *Sampling-type sets and composition operators on Bloch-type spaces*, Bol. Mat. (2011) (relevant part read) state as open: (1) the range 2p−2 ≤ β ≤ 2p−1 for univalent f, (2) whether univalence can be dropped.
  **Theorem 2 settles both**: the inequality holds for every ε exactly when β ≥ 2p−2, and for a single ε exactly when p(2−2ε/π) < 2+β, for univalent and for arbitrary f with f(0) = 0 alike.
-* Searches: papers citing Marshall–Smith (13 items) and Ortel–Smith (6 items) in a citation index, arXiv and web searches for the key terms up to December 2026. The latest citing papers either repeat the question as open (2011) or do not touch it (C. Karafyllia, N. Karamanlis, arXiv:2109.10752). I found no source containing Theorem 1, Theorem 2 for non-univalent
- functions, the exact threshold, or Corollary 3. The dominating-set theorem of Luecking for Bergman spaces does not give Theorem 1: it needs a set that is uniformly dense at all hyperbolic positions, and f^{−1}(Σ_ε) is not (e.g. for lim f_r near boundary points where the limit has its value outside the closed sector).
+* Searches: papers citing Marshall–Smith (13 items) and Ortel–Smith (6 items) in a citation index, arXiv and web searches for the key terms up to December 2026. The citing papers up to 2011 repeat the question as open; the only later one (C. Karafyllia, N. Karamanlis, arXiv:2109.10752; text searched) does not discuss it. I found no source containing Theorem 1, Theorem 2 for non-univalent
+ functions, the exact threshold, or Corollary 3. Luecking's dominating-set theorem (a set G ⊂ 𝔻 satisfies ∫_G|f|² ≥ c∫_𝔻|f|² for all f ∈ A² if and only if |G∩S| ≥ c'|S| for all Carleson boxes S; quoted from E. Fricain, A. Hartmann, W. T. Ross, arXiv:1601.00226, Theorem 3.2) does not give Theorem 1: G = f^{−1}(Σ_ε) need not have this density.
+ For f = 1−((1+z)/(1−z))^α its relative area in the Carleson box of size s at the point 1 is O(s^α), by (4.2).
 
 **Literature verdict:** Theorem 1 answers the question on the sheet (yes) and, with Corollary 3, proves the Ortel–Smith conjecture; as far as I could find, neither is in print. The tools (normal families, subordination, hyperbolic averaging) are all standard.
 
@@ -283,7 +288,7 @@ stayed ≥ 0.16 for ε = π/4 and ≥ 0.056 for ε = π/8 (equidistribution woul
 2. Nazarov–Sodin quote the univalent theorem without the hypothesis f(0) = 0; it is needed there too (1 + z/10), as the statements file says for constants.
 3. The proof gives δ only by compactness. For small ε necessarily δ(ε) → 0, since δ(ε) ≤ ε/π by f = z.
 4. The hypothesis f(0) = 0 is used only in Step 2 of §3; (3.1) holds for every f ∈ A^p_β.
-5. The set where |f| and the sector enter: only the following properties of Σ_ε are used in (a): it is an open cone, 0 is in its closure, and functions omitting it are powers F^α, up to a constant factor, of functions with Re F ≥ 0.
+5. About Σ_ε the proof of (a) uses only this: it is an open cone (so 0 is in its closure), and a zero-free function omitting it is, up to a unimodular factor, a power F^α with Re F ≥ 0.
 
 ## 9. Files
 
