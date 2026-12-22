@@ -4121,7 +4121,7 @@ problems:
   - isotropic constant
   - stability of sharp inequalities
   recorded: '2026-12-21 14:40 PT'
-  recorded_commit: 'aaeca029'
+  recorded_commit: 'e01818a7'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
