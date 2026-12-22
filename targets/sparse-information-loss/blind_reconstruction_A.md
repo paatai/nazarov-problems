@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) of target `sparse-information-loss` (N028)
 
-* Statements file: `blind_statements_A.md`, md5 `6e8cceec1b10277dee4f7c8bfd5d1300`. Nothing else in the target folder was opened. The only outside source used for the proofs is [LN] = arXiv:1508.05639v1 (Definition 2.1, Theorem 3.1, Lemmas 6.3 and 6.6, Section 8, Theorem 13.2, Section 14; read in the arXiv version).
-* Start: Tuesday, December 22, 2026, 01:06 PT. First complete version (all proofs, before any literature search): 01:33 PT. Final version: 02:05 PT.
+* Statements file: `blind_statements_A.md`, md5 `6e8cceec1b10277dee4f7c8bfd5d1300`. Nothing else in the target folder was opened. (Disclosure: at 01:06 PT, in the same step in which I read the rules, I listed the file names of the target folder once; I saw the names `SKETCH.md`, `constructor_A.md`, `code_A` and opened none of them.) The only outside source used for the proofs is [LN] = arXiv:1508.05639v1 (Definition 2.1, Theorem 3.1, Lemmas 6.3 and 6.6, Section 8, Theorem 13.2, Section 14; read in the arXiv version).
+* Start: Tuesday, December 22, 2026, 01:06 PT. First complete version (all proofs, before any literature search): 01:33 PT. Final version: 02:07 PT.
 
 ## 1. Verdicts
 

@@ -43,3 +43,37 @@ Reason: the inviscid blow-up problem N169 is solved in the literature; see `cata
 8. Version line "Version 1.1, 22 December 2026" on the first page.
 
 md5: `main.tex` c298a207fe5145f01176eb02fbdff34a, `main.pdf` 2edb35d5b32502779cff7c0ab7ba9a42. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2 (02:06 PT, 22 December 2026): new main theorem, new text; draft, before the paper audits
+
+Reason: the lower bound c(M/log M)^{1/2} for G on the torus and on the plane, verified in `targets/sqg-gradient-growth-2` (see `AUDIT.md` there). The paper is written anew; title and question are unchanged.
+New md5: `main.tex` 9ca76a92bc0a7fef49f1805d487f8345, `main.pdf` fa3261f73559cc1c24cdaec0110e6596, 11 pages.
+Version 1.1 stays citable as commit 0c266332, `main.tex` md5 c298a207fe5145f01176eb02fbdff34a, `main.pdf` md5 2edb35d5b32502779cff7c0ab7ba9a42 (15 pages).
+
+### What became of the results of version 1.1
+Numbers and notation as in version 1.1; G_𝕋, G_ℝ as in version 2.
+
+| Version 1.1 | Statement | In version 2 |
+|---|---|---|
+| Theorem A | θ₀ = (M/2)(f(x₁) − f(x₂)), f(x) = sin x + ¼cos 2x: ‖θ₀‖_∞ = M, ‖∇θ₀‖_∞ = (3√6/8)M, attained exactly at {−π/6, −5π/6}²; the right derivative of log‖∇θ(t)‖_∞ at t = 0 equals M/8 − 4/3. So G_𝕋(M) > 1 and G_ℝ(M) > 1 for M > 32/3. | absorbed in Theorem 3(b), with the same datum and a short proof of G > 1. **Only in version 1.1:** the exact derivative of the norm, the list of all maximum points, the cut-off on the plane (Propositions 3.2, 3.4). |
+| Theorem B | If ½osc θ₀ ≤ m_* = (2π^{3/2}/(171√3))^{2/3} = 0.1122…, then ‖∇θ(t)‖_∞ is non-increasing (𝕋² and ℝ²). So G = 1 for M ≤ m_*. | absorbed in Theorem 3(a) with an absolute constant m₀. **Only in version 1.1:** the explicit constant, and the hypothesis on the oscillation. |
+| Theorem C | Θ inviscid on 𝕋², smooth on [0,S], ‖Θ(0)‖_∞ ≤ 1, a = ‖∇Θ(0)‖_∞ > 0, ‖∇Θ(S)‖_∞ ≥ 2Ka. With L = ∫₀^S‖∇Θ‖_∞, P = max‖∇Θ(s)‖₂, H = ‖∇²Θ(S)‖_∞ and M ≥ M_K = C₀ S P e^L H²/(Ka)³, C₀ = (27/4)√(6/π), the datum MΘ(0) gives ‖∇θ(S/M)‖_∞ ≥ K‖∇θ₀‖_∞. | dropped; not contained in version 2. |
+| Corollary 5.5 | lim G_𝕋(M) ≥ sup of the inviscid ratios ‖∇Θ(S)‖_∞/‖∇Θ(0)‖_∞. | dropped; its use (G_𝕋 → ∞) is contained in Theorem 1. |
+| Theorem D | G_𝕋(M) → ∞ if some smooth inviscid solution on 𝕋² has unbounded Lipschitz norm (conditional). | superseded by Theorem 1, which is unconditional and has a rate. |
+| Corollary E | A blow-up of the inviscid equation on 𝕋² with c₁/(T*−s) ≤ ‖∇Θ(s)‖_∞ ≤ c₂/(T*−s) and ‖∇²Θ(s)‖_∞ ≤ c₃/(T*−s)² gives G_𝕋(M) ≥ (M/C_*)^{1/(2+c₂)} for large M; exponent 1/(1+c₂) if ‖∇Θ(s)‖₂ is bounded. By Remark 5.3 there the exponent 1/(1+c₂) holds without this extra assumption. | dropped. It would be better than Theorem 1 only if c₂ ≤ 1. |
+| Section 7 | numerical growth ratios (Table 1), evidence only | dropped |
+| Section 8 | Problems 8.1–8.4, heuristics, remark on the saddle mechanism | see below; heuristics and remark dropped |
+
+### Sentences of version 1.1 that were wrong or are outdated
+Line numbers of `main.tex`, version 1.1.
+1. **Line 180, wrong.** About Guo and Luo: "This concerns ‖∇θ‖_{L²}, not ‖∇θ‖_∞, and gives no information on G." The statement of their theorem is about H¹, but the estimates in its proof, (3.27), (3.28) with q = ∞ and (4.12), for β = 1, also give an arbitrarily large growth factor of ‖∇θ‖_∞, on both domains and without a rate in terms of ‖θ₀‖_∞. So G → ∞ follows from them. Corrected in Section 1.3.
+2. Line 46 (abstract): "As far as we can tell, no lower bound beyond the trivial $G(M)\ge1$ was known." Not correct in view of item 1, in the sense that unboundedness follows from estimates in print, although nobody stated it. "Consequently, $G(M)\to\infty$ on the torus, conditionally on a corrected theorem of Drivas, Elgindi and Jeong": outdated by Theorem 1.
+3. Line 153: "We therefore state the consequence as a conditional result." Outdated by Theorem 1.
+4. Line 185: "there is no explicit lower bound tending to infinity", and "$G_\R(M)\to\infty$ is not proved". Outdated by Theorem 1.
+5. Line 606, Problem "An explicit rate": it was posed as a way to a rate for G. The rate is now proved without it; the problem on the inviscid equation itself is not treated.
+6. Line 612, Problem "The plane": answered, G_ℝ(M) ≥ c(M/log M)^{1/2}.
+7. Line 621, Problem "Upper bounds", first question (is G(M) ≤ Ce^{CM}?): answered in the literature before version 1. On ℝ²: Miao and Xue, J. Differential Equations 252 (2012), Theorem 1.1 with α = 1. On 𝕋²: from Dabkowski, Kiselev, Silvestre and Vicol, Anal. PDE 7 (2014), Section 3, or from the plane by Theorem 2. Version 1.1 cited neither paper. The second question (a polynomial bound) stays open.
+8. The heuristic order M^{1/2} for twisting (Section 8 there) agrees with Theorem 1 up to the logarithm.
+
+### References
+Added: Dabkowski–Kiselev–Silvestre–Vicol, Miao–Xue, Nadirashvili. Removed, because the text that used them is gone: Caffarelli–Vasseur, Constantin–Lai–Sharma–Tseng–Wu, Constantin–Majda–Tabak, Córdoba (1998), Córdoba–Martínez-Zoroa, Kiselev–Nazarov (2010), Wu (1997, 2002), the sheet N169. Kept: the preprint of Silvestre, now only in the survey of known results.

@@ -17,11 +17,12 @@ def setup(L, M):
     psi = bump(4*t/L); psi /= psi.sum()*dt                                            # support [-L/4,L/4]
     phi = np.convolve(psi, psi)*dt                                                    # psi*psi at the points t_a+t_b = -L+(a+b+1)dt ; support [-L/2,L/2]
     x = -L+(np.arange(2*M-1)+1)*dt; phi = np.interp(t, x, phi)
-    psih = lambda y: np.array([np.sum(psi*np.cos(2*np.pi*v*t))*dt for v in np.atleast_1d(y)])
-    yy = np.concatenate([np.linspace(1e-3, 60/L, 6001)]); K = np.max(yy**.75*np.abs(psih(yy)))    # sup |y|^{3/4}|psi_L^(y)| = K L^{-3/4}
+    n = 4096; u = ((np.arange(n)+.5)/n-.5)*L/2; w = bump(4*u/L); w /= w.sum()                      # own grid on [-L/4,L/4]: exact up to rounding for |y| < n/L
+    psih = lambda y: np.cos(2*np.pi*np.outer(np.atleast_1d(y), u))@w
+    yy = np.linspace(1e-3, 60/L, 3001); K = np.max(yy**.75*np.abs(psih(yy)))    # sup |y|^{3/4}|psi_L^(y)| = K L^{-3/4}
     return t, dt, phi, psih, phi.max(), K**2
 
-def run(name, lam, L, eps, M=2**15, rng=np.random.default_rng(0)):
+def run(name, lam, L, eps, M=2**14, rng=np.random.default_rng(0)):
     lam = np.asarray(lam, float); lam = lam-lam[0]; N = len(lam); j = np.arange(1, N+1); assert np.diff(lam).min() >= 1-1e-12
     t, dt, phi, psih, A, B = setup(L, M); kap = 2+2**.5
     D = 8*A*(L+1)*kap+kap**2*L**-.5*(L+1)**.5*(8+2*L)**.5*B

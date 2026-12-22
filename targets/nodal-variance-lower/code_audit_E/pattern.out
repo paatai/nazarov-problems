@@ -3,3 +3,7 @@ interpolation matrix (23, 120): singular values 15.7 .. 0.000234; residual 1.1e-
 
  eta   critical points in |y|<=9 | with |u|<=c (c=eta/2) | max value at corners | loop: end, length, max|y|, min|grad| off 0.3-disc
  0.10    23  1 at [[-0.0, 0.0]] det [-1.]   -0.0526 (n=6)   returns 16.52 6.052 0.3031  returns along [ 0.707 -0.707]
+ 0.05    31  3 at [[-7.4586, 0.0], [7.4586, 0.0], [-0.0, 0.0]] det [-0.615 -0.615 -1.   ]   +0.1769 (n=12)   returns 16.77 6.091 0.3073  returns along [ 0.707 -0.707]
+ 0.02    35  1 at [[-0.0, 0.0]] det [-1.]   +0.0288 (n=12)   returns 17.06 6.140 0.2001  returns along [ 0.707 -0.707]
+
+perturbations v = u + (random plane wave with sup norm rho on |y|<=9), eta = 0.05

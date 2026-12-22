@@ -507,6 +507,7 @@ problems:
   - doubling measures
   - polynomial testing
   recorded: '2026-12-22 02:05 PT'
+  recorded_commit: '49fb2e26'
 - id: N018
   slug: can-one-bump-only-one-weight
   title: can one bump only one weight?

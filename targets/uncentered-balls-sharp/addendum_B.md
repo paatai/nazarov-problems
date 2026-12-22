@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Addendum B: the exact formula in short form, almost centred operators, other norms
 
 22 December 2026, PT. Problem N029. Author: the recorder (auditor A), written after the audit was frozen and after the blind reconstruction was final.
-**Status:** Section 1 is a shortened form of Section 2 of `blind_reconstruction_A.md`; the statement for s = 1 has passed both checks. **Section 1 for s ≠ 1 and Sections 2, 3 have not been checked by a second reader.** They are not on the sheet.
+**Status:** Section 1 is a shortened form of Section 2 of `blind_reconstruction_A.md`; the statement for s = 1 has passed both checks. **Section 1 for s ≠ 1 and Sections 2, 3, 4 have not been checked by a second reader.** They are not on the sheet.
 
 Notation: σ = |S^{n−1}| (n = 1: σ = 2). U ⊂ ℝⁿ is open, 0 < |U| < ∞, d(a) = dist(a, ℝⁿ∖U), so d is bounded, 1-Lipschitz, d = 0 outside U and |∇d| = 1 a.e. in U. ⟨f⟩_B is the average over a ball, ⟨f⟩_{∂B} the average over a sphere. "λ" is the centring parameter: M_λf(x) = sup{⟨f⟩_{B(a,r)} : |x−a| ≤ λr}, 0 < λ ≤ 1.
 
@@ -71,7 +71,15 @@ So m_K = (1/n)div π is a nonnegative measure and ∫_U∫_{∂K}φ(a+dω)(1+e·
 
 For cubes C(K) = ∞, in accordance with item (ii) of the sheet. By item (vii) of the sheet every body has a gain that does not depend on n, so Theorem B4 is of interest near ellipsoids only: there the constant is close to p/(p−1), for ℓ_q^n uniformly in n.
 
-## 4. Numerics
+## 4. Attainment on the line and for parallelepipeds (problem N024)
+
+For Euclidean balls in every dimension the infima are not attained: `blind_reconstruction_A.md`, Section 7. For n = 1 there is a short proof, and it settles Problem 6.1 ("Attainment") of `paper/maximal-lower-bound`.
+
+**Proposition B5.** For n = 1 the infimum p/(p−1) of ‖Mf‖_p^p/‖f‖_p^p is not attained. For the maximal function over all parallelepipeds with sides parallel to n fixed vectors it is not attained either, for every n.
+
+*Proof.* n = 1: let 0 ≤ f ∈ L^p, f ≠ 0, with equality. Since ‖Mf‖_p^p ≥ ∫_0^∞ pt^{p−2}∫_{Mf>t}f dt = (p/(p−1))∫f(Mf)^{p−1} ≥ (p/(p−1))‖f‖_p^p, there is t ∈ (0,‖Mf‖_∞) with ∫_U f = t|U|, U = {Mf > t}, 0 < |U| < ∞. For a component (a,b) of U and a < x < b the intervals [a,x] and [x,b] contain points where Mf ≤ t, so ∫_a^x f ≤ t(x−a) and ∫_x^b f ≤ t(b−x). The sum over all components is an equality, so both are equalities for every x, and f = t a.e. on U. Outside U, f ≤ Mf ≤ t a.e. So f ≤ t a.e., Mf ≤ t everywhere and U = ∅, a contradiction. n ≥ 2: by the slicing lemma of that paper (Lemma 5.1 there: M_S f(x₁,x') ≥ M[f(·,x')](x₁) for a.e. x' and all x₁), equality for f would give equality for almost every slice f(·,x'); so all slices vanish and f = 0. ∎
+
+## 5. Numerics
 
 `code_record/check_formula.py`, output `.txt` (plane; an irregular region with two holes on a 900×900 grid, exact distance transform, five-point Laplacian of ψ, exact lens and arc formulas): the two sides of (1) agree within 1.6 per cent (grid error) for s = 0.5, 1, 1.25, 1.6, 2.5, 6 and five discs, some of them partly outside U; m(U)/|U| = 1.003; Lemma B2 holds with room.
 `code_record/gamma_q.py`: γ(1.8) = 1.31, γ(1.9) = 1.13, γ(2.1) = 1.12, γ(2.2) = 1.24, γ(3) = 2.30, γ(4) = 3.73.
