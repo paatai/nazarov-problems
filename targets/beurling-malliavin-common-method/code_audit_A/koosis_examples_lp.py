@@ -9,9 +9,10 @@ def mc(D,k):
     x=np.unique(x[(x>=0)&(x<=k*D)]); dist=abs((x/D-np.floor(x/D)-.5)*D); g=np.log(D/np.maximum(1,dist)).clip(0)
     K=np.log(4*k*D/np.maximum(abs(x[:,None]-x[None,:]),np.exp(-1)))         # kernel averaged over unit intervals near the diagonal
     r=linprog(np.ones(len(x)),A_ub=-K,b_ub=-g,bounds=(0,None),method='highs'); return r.fun
-for D in (2.0**8,2.0**12,2.0**16):
-    print("D=2^%d, log D=%.1f: "%(np.log2(D),np.log(D))+", ".join("k=%d: m_c/(kM)=%.3f"%(k,mc(D,k)/k) for k in (1,2,4,8,16,32,64)),flush=True)
-print("so m_c/|c| = (M/D) * (these numbers): for M = D the delta-heavy cells reach k of order (log D)/delta, for M = o(D) every delta-heavy cell has |c| <= M/(delta log 4)*log D/k^0 only if k < 1, i.e. |c| = O(M/delta)")
+for D,kk in ((2.0**8,(1,2,4,8,16,32)),(2.0**12,(1,2,4,8,16)),(2.0**16,(1,2,4,8,16))):
+    print("D=2^%d, log D=%.1f: "%(np.log2(D),np.log(D))+", ".join("k=%d: m_c/(kM)=%.3f"%(k,mc(D,k)/k) for k in kk),flush=True)
+print("m_c/|c| = (M/D)*(numbers above), and the numbers behave like const*log D/(k+const*log D).  M = D: a cell is delta-heavy up to k ~ (log D)/delta clusters.")
+print("M = o(D): for large D no cell with k >= 1 clusters is delta-heavy; delta-heavy cells lie inside one cluster and have |c| = O(M/delta) = o(D).")
 # summation of |c|^2/x^2 over the maximal heavy cells, D(x) = x/(3 (log x)^2) [x_p = exp(p^(1/3))]
 L=np.log(10.0)*np.array([3,6,12,24,48,96,200]); lx=lambda a,b:np.linspace(a,b,200001)
 def S(f,b): t=lx(np.log(1e3),b); return np.trapezoid(f(t),t)

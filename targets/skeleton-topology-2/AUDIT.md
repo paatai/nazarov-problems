@@ -10,15 +10,15 @@ Curated by Paata Ivanisvili
 3. (Theorem 3.) The edge of a loop saddle is an isthmus of K; for every n ≥ n₀, with positive probability, there is a bulb with exactly n zeros; almost surely K has infinitely many isthmuses.
 4. (Theorem 4.) With positive probability K has a vertex of degree exactly two; almost surely infinitely many.
 
-On the sheet: Theorem A = Theorem 1 with the sharper form of both checks; Theorem B = Theorem 2; Theorem C = Theorems 3 and 4; Theorem D = Theorem U of the audit.
+On the sheet: Theorem A = Theorem 1 with the sharper form of both checks; Theorem B = Theorem 2; Theorem C = Theorems 3 and 4.
 
-**Reading.** A finite part is a finite set of basins with the graph formed by their boundaries, basins marked, up to orientation-preserving homeomorphisms (patch; `paper/skeleton-topology`, Question 1.3). The source does not define "finite part"; reasons for this reading: `audit_hostile_A.md`, §3 (the survey of 2010 speaks of "the topology of our random partition", and the finite counterpart, Question 12.6, asks for complete skeletons). The blind reader arrived independently at an equivalent reading (a finite plane graph together with the information which vertices are shown with all their edges; §7 of his report). The former "Precise restatement" of the sheet used finite subgraphs without marked faces; it was the project's own text and has been replaced. In that weaker version nothing is excluded (Theorem U).
+**Reading.** A finite part is a finite set of basins with the graph formed by their boundaries, basins marked, up to orientation-preserving homeomorphisms (patch; `paper/skeleton-topology`, Question 1.3). The source does not define "finite part"; reasons for this reading: `audit_hostile_A.md`, §3 (the survey of 2010 speaks of "the topology of our random partition", and the finite counterpart, Question 12.6, asks for complete skeletons). The blind reader arrived independently at an equivalent reading (a finite plane graph together with the information which vertices are shown with all their edges; §7 of his report). The former "Precise restatement" of the sheet used finite subgraphs without marked faces; it was the project's own text and has been replaced. It is kept on the sheet as a second, weaker question. Theorem 2 excludes nothing there, and this target does not settle it.
 
 ## Files
 | File | md5 | Time (PT) |
 |---|---|---|
 | `constructor_A.md` (audited version) | 2edb8324ee63c6ec35be81d88c0f107d | 21 Dec, 21:37 |
-| `constructor_A.md` (with §14, errata) | e86caa19bb28a2d95a1d3d8ae81ac521 | 22 Dec, 00:07 |
+| `constructor_A.md` (with §14, errata) | 62598a9171a91e8aebcc757efc83ccaa | 22 Dec, 00:17 |
 | `constructor_A2.md` (sources, reading of the question, second example for Theorem 4) | 4e0a785bd746db824cff2a4cd15385fc | 21 Dec, 21:59 |
 | `blind_statements_A.md` | 64b9a6a7eff0e286bd73fbbbe61ee6ab | 21 Dec, 21:16 |
 | `blind_reconstruction_A.md` | 92d5f964661754bacca014c898b9fc6f | 21 Dec, 23:06 (dated 23:10) |
@@ -52,17 +52,17 @@ All applied in `constructor_A.md`, §14, and on the sheet: F1 (reading), F2 (cre
 ## Additions made during the checks
 | Statement | Proof | Second reader |
 |---|---|---|
-| **Theorem U** (Theorem D of the sheet): every finite plane multigraph is, up to homeomorphism, a finite subgraph of K with positive probability, almost surely infinitely often | `audit_hostile_A.md`, §7 (complete) | `check_additions_B.md`: VALID, all six steps |
+| Theorem U: every finite plane multigraph is, up to homeomorphism, a finite subgraph of K with positive probability | proposed in `audit_hostile_A.md`, §7 | `check_additions_B.md`: no error found in the six steps. **Not recorded as proved and not on the sheet:** the same statement is the claim of the target `skeleton-configurations`, which is under hostile audit and blind reconstruction |
 | A zero in a bulb must lie at hyperbolic distance > log(1+√2) from the geodesic between the saddle and the zero on the boundary (for at least one zero of the bulb) | audit §5.3 | VALID |
 | Explicit bulbs with exactly two and with exactly four zeros | audit §6.3 | VALID, recomputed in interval arithmetic |
 | An explicit bulb with exactly **one** zero, so Theorem 2(a) is sharp | audit §6.3, `code_audit_A/one_zero_check.py`, `bulb1.txt` | **not yet checked; not on the sheet** |
 
-Theorem U had a line-by-line check but no blind reconstruction; the sheet says so. Optional clarifications from check B, for a later text: (C1) F constant outside a large disc; (C2) order of choice ε, ς, η; (C3) the closed strip in Step 3(i) includes the caps between the chord and the circle; (C4) D²q_η = O(η²) in D(v,ρ/2) gives the concavity; (C5) isolated vertices; (C6) in §5.3 read "uniqueness as in the proof of Theorem 1′"; (C7) in the symmetric case the symmetry of the bulb alone is enough. A separately written proof of Theorem U, with the addition that every bounded face contains at least M zeros, is the subject of the target `skeleton-configurations` (its checks were pending when this record was written; not read by the recorder).
+Optional clarifications from check B, for a later text: (C1) F constant outside a large disc; (C2) order of choice ε, ς, η; (C3) the closed strip in Step 3(i) includes the caps between the chord and the circle; (C4) D²q_η = O(η²) in D(v,ρ/2) gives the concavity; (C5) isolated vertices; (C6) in §5.3 read "uniqueness as in the proof of Theorem 1′"; (C7) in the symmetric case the symmetry of the bulb alone is enough.
 
 ## What is known and what is new
 Known: the partition into basins (Nazarov–Sodin–Volberg 2007); no saddle connections (this project, `paper/gef-basins`, Theorem 3.1); maxima of degree two between the two saddles of a double edge (this project, see F2); the problem of Theorem 1 as the Neumann Green's function with pole on the boundary, with an exact formula in terms of the conformal map (Grebenkov 2016) and asymptotics (narrow escape problem); absence of critical points for the first Neumann eigenfunctions (preprints of 2026, much heavier method; automated assistance disclosed by the authors). A deposit of 9 December 2026 on Question 12.3 (DOI 10.5281/zenodo.25026503, since removed by the repository) uses, by its abstract, (w²−A)exp(w⁴/4) for two saddles that join the same two zeros; this is the mechanism of Theorem 4. It does not speak of vertices of degree two or of Question 12.5.
 Formally the absence of critical points in Theorem 1 is a limit case of the theorem on first Neumann eigenfunctions: join the domain at the sink to a very large room by a very thin channel (blind reconstruction, §7). It is stated nowhere as far as we can tell; the proof here is elementary and gives a quantitative form. A paper has to say this.
-New as far as we can tell (searches of 21 December 2026 by the constructor, the auditor and the blind reader; titles of all 71 works that cite the source): Theorem 1 in every form, Theorem 2, the isthmuses in Theorem 3, Theorem U; for Theorem 4 the first complete analytic proof.
+New as far as we can tell (searches of 21 December 2026 by the constructor, the auditor and the blind reader; titles of all 71 works that cite the source): Theorem 1 in every form, Theorem 2, the isthmuses in Theorem 3; for Theorem 4 the first complete analytic proof.
 
 *Why the restriction is not trivial:* admissible configurations with a vertex of degree one exist, and Theorem 1 fails for two sinks, for general positive densities in place of the constant 2, and for large domains on the sphere; so it is not a consequence of plane topology or of a count of areas and fluxes.
 
@@ -71,6 +71,7 @@ Solved (answer: yes), with the reading in the same line. Literature status uncha
 
 ## What stays open
 - A complete description of the patches that occur; in particular, whether every admissible configuration without a vertex of degree one occurs. This contains the first half of Conjecture 1.10 of `paper/skeleton-topology`.
+- The weaker version of the question (finite subgraphs without marked faces): not settled by this target; see `skeleton-configurations`.
 - A second reading of the example with exactly one zero.
 - The sphere (N069): Theorem 1 fails there for large domains; see the target `skeleton-sphere-pendant`.
 
@@ -79,4 +80,4 @@ Solved (answer: yes), with the reading in the same line. Literature status uncha
 - `paper/gef-basins/main.tex`: lines 155, 877–881, 892, 910.
 - `problems/N065-…/problem.tex`: lines 125–126 (loop saddles "remain open").
 
-Recorded on the sheet N068 (solved) on 22 December 2026, 00:20 PT.
+Recorded on the sheet N068 (solved, for finite sets of basins) on 22 December 2026, 00:17 PT.

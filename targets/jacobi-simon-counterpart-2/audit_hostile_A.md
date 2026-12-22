@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: target `jacobi-simon-counterpart-2` (problem N149)
 
-Audited file: `constructor_A.md`, md5 2669600b730d0cdb0784d2b82c5e7e5b, claims of `MAIN_READY.txt`. Audit: 22:50 PT, 21 December 2026, to 00:45 PT, 22 December 2026. No `blind_*` file of the target was opened. Own programs and their outputs: `code_audit_A/`.
+Audited file: `constructor_A.md`, md5 2669600b730d0cdb0784d2b82c5e7e5b, claims of `MAIN_READY.txt`. Audit: 23:36 PT, 21 December 2026, to 00:30 PT, 22 December 2026. No `blind_*` file of the target was opened. Own programs and their outputs: `code_audit_A/`.
 
 ## 1. Verdicts
 
@@ -37,21 +37,21 @@ Section 7 contains an extension that I found during the audit (it narrows part (
 3. *Uniformity for differences only in ℓ².* The density h of H_A is one fixed real-analytic function of 2K+1 pairs. The second-order Taylor remainder is O(Σ|DY|²) with a constant that depends only on A, on the convex set |p−1|+|q| ≤ δ. The terms of first order are not small individually.
    They cancel only between J and its reflection, and the reflection moves p against q by one place; this gives the symmetrized sum ½Σ[F_1(p_n,q_n)+F_1(p_{n+1},q_n)]. I redid this computation and found no gap. The one-sided formula is really false (Section 3, test c), see fix F1.
 4. *Odd multiplicities.* They do not occur: A ≥ 0 on ℝ, as in the source and in the problem of the sheet, so real zeros have even multiplicity, also at ±2. Weights that are nonnegative only on [−2,2] (for example A = 4−x², i.e. Kupin's (4−x²)^{m−1/2} with m even) are outside the source and outside all claims.
-   For them the eigenvalue sum enters with the opposite sign and Lemma 3 fails (for A = 4−x², p = 1, F_1(1,q) is O(q⁴), not of order |q|³). No fix needed; the text says "A ≥ 0 on ℝ".
+   For them the eigenvalue sum enters with the opposite sign and Lemma 3 fails (for A = 4−x² one finds F_1(1,q) = −q⁴/4, not a positive quantity of order |q|³). No fix needed; the text says "A ≥ 0 on ℝ".
 5. *What the source conjectured.* Nothing precise: "We believe that related to this quadratic form condition (47) ⟨A(J_0)dj,dj⟩ < ∞, should play an important role in a counterpart of Simon's conjecture formulated for the unit circle in several talks" (p. 17). The precise problem is the one of the sheet.
    Claims 1 and 4 answer it in two classes of J; claims 2 and 5(a) say that for some A there is no answer of the form "(r2) and dj ∈ ℓ^r"; claim 3 is one implication in a third class. So the answer is partial, as the constructor says.
 6. *Known results.* Section 4.
 
 **Other delicate points that I recomputed.**
 - Lemma 2: branch of √(z²−4) on ℝ+i0; U is constant on [−2,2] and equals c_0+F_A on both sides; (4.2) also on the spectrum (the density (4.1) has only inverse square root singularities, or none at closed gaps, so its potential is continuous); a band edge with a closed gap is no problem.
-- Lemma 3: the two zeros of Δ_Y∓2 near x_l are real because Δ_Y−w has only real zeros for w ∈ [−2,2] (self-adjointness), so a_l ≤ b_l are well defined also for double zeros. Lower bound for the gap integral when x_l lies in the gap: the set |t−x_l| < g_l/16 has length g_l/8, and the weight ((t−a)(b−t))^{1/2} on the rest is ≥ cg². Both sides of the edges: exponent μ_±+2.
+- Lemma 3: the two zeros of Δ_Y∓2 near x_l are real because Δ_Y−w has only real zeros for w ∈ [−2,2] (self-adjointness), so a_l ≤ b_l are well defined also for double zeros. Lower bound for the gap integral when x_l lies in the gap: the set |t−x_l| < g_l/16 has length g_l/8, and the integral of ((t−a_l)(b_l−t))^{1/2} over the rest of the gap is ≥ cg_l². Both sides of the edges: exponent μ_±+2.
 - Lemma 6: with (7.1) the entry of V from e^{iθ_in} to e^{−iθ_in} is ½e^{iθ_l}(1+cos(θ_i+θ_l)) if θ_i+θ_l = π, which is 0, and e^{−iθ_l} if i = l. So a wave with the angle θ_l opens only the gap at x_l in first order, not the one at −x_l. Confirmed numerically for N ≤ 5.
 - Theorem 5(a): r' = min(μ_l+2, 2(μ_*+2)) > μ_*+2 because μ_* ≥ 2 > −2; the choice s = 1/r is allowed because (r2) holds for every s > 0. The proof excludes every r ∈ (0,∞], not only r ∈ [1,∞).
 - Theorem 5(b): A must vanish at all x_l, so μ ≥ 2 (used for (r2)); g_i = 4|ξ_i|+O(|x|²), E_+−2 = 2ξ_0+O(|x|²), E_-+2 = −2ξ_N+O(|x|²): recomputed and checked numerically.
 - Theorem 3: Step 1 (1/α^{(k)} = 1/α^{(0)}−k contradicts |1/α^{(k)}| ≥ 1), the identity (1+t_{n+1})² = (1+d_n)²−g_n², (8.4), the telescoping with w_n (constants 1/8, 4, 3), and the rotation by π (α~_n = (−1)^{n+1}α_n, so S−1 becomes −(S+1)).
 
 **Consistency with verified results.** Theorem 1 with A ≡ 1 is Killip–Simon, with A = (4−x²)² Kupin 2004. If all zeros of A are double, Theorem 1 and Theorem 5(b) agree with Theorem 2 of the sheet. For A = x⁴, N = 2, Theorem 4 explains Theorem 3 of the sheet: the wave with phase π/4 has E_± = ±(4+h²/2)^{1/2}, so the edges cost h⁴; the wave with phase 0 has E_± = ±2 and costs only h⁶;
-p-mean 1−h²/8 corrects the edges and destroys (r2), which is part (b) there.
+lowering the mean of p to 1−h²/16 puts the edges back to ±2 up to O(h⁴) and destroys (r2), which is part (b) there.
 
 ## 3. Numerical tests (own code; double precision; evidence, not proof)
 
@@ -59,22 +59,23 @@ p-mean 1−h²/8 corrects the edges and destroys (r2), which is part (b) there.
 - `test_slow.py`: (c) Lemma 4 on closed loops of length scale M = 20,…,160: (H_A−symmetrized sum)/E tends to a constant for seven weights, while (H_A−ΣF_1(p_n,q_n))/E doubles when M doubles. (c') Sequences n^{−0.15}cos(n^{0.6}), not of bounded variation, differences in ℓ²: H_A minus the symmetrized sum stays bounded up to n = 20000.
 - `test_gaps.py`: (d) F_N(Y)/𝒬(Y) stays between positive constants for 300 random anisotropic Y at each of three scales and seven multiplicity patterns (N ≤ 4); Lemma 6 for N ≤ 5; the first-order formulas of Theorem 5(b).
 - `test_bvperiod.py`: Lemma 5 and Theorem 4 for N = 2, 3, 4: H_A minus ΣF_N(Y_k) converges.
-- `test_waves.py`: (e) A = x⁴(4−x²)²: the waves l = 0, 2 have bounded H_A only for s > 1/4, the wave l = 1 also for s = 0.21 and 0.25. (f) A = x⁴: phase 0 bounded, phases π/4 and π/2 growing for s ≤ 1/4.
+- `test_waves.py`: (e) A = x⁴(4−x²)²: for the waves l = 0, 2 H_A grows like a power for s < 1/4 and like log n for s = 1/4 and settles for s = 0.3; for the wave l = 1 it settles also for s = 0.21 and 0.25. (f) A = x⁴: phase 0 settles for s ≥ 0.2, phases π/4 and π/2 grow for s ≤ 1/4. All as predicted by Theorem 4 (n ≤ 60000).
 - `test_two_exponents.py`: A = (2−x)⁴(2+x)²: exponents 6 for 2(p−1)+q and 4 for 2(p−1)−q, also for slowly oscillating sequences.
 - `test_circle.py`: (g) (8.1), the relation of the densities, the formula for Λ_A in Step 0 of Theorem 3 (both sides 4.4899886312), (8.3), (8.4).
+- `test_bsz.py`: conclusion of Theorem 3 for α_n = 0.4(−1)^n n^{−s}+0.4n^{−t}: H_A settles in three cases with s > 1/6, t > 1/4 and grows like a power in two cases with t < 1/4 and two cases with s < 1/6 (n ≤ 256000).
 
 ## 4. Literature
 
-Searched on 21–22 December 2026: arXiv (about 35 queries in math.SP, math.CA, math-ph, among them "Killip–Simon" 8 hits, "higher order Szegő" 2, "Lukic conjecture" 7, Jacobi + "sum rules", Jacobi + "bounded variation", "gap lengths"; the listing of math.SP for 5–22 December 2026 and all Jacobi-matrix titles since June 2026), the works that cite the source (39), Kupin 2005 (20), Lukic 2016 (16), Breuer–Simon–Zeitouni (20), and seven web searches.
+Searched on 21–22 December 2026: arXiv (about 30 queries in math.SP, math.CA, math-ph, among them "Killip–Simon" 8 hits, "higher order Szegő" 2, "Lukic conjecture" 7, Jacobi + "sum rules", Jacobi + "bounded variation", "gap lengths"; the listing of math.SP for 5–22 December 2026 and all Jacobi-matrix titles since June 2026), the works that cite the source (39), Kupin 2005 (20), Lukic 2016 (16), Breuer–Simon–Zeitouni (20), and eight web searches.
 Nothing found that contains Theorem 1, 4 or 5, and nothing that answers the question of the sheet. The preprint arXiv:2601.12332 (circle, all multiplicities) is withdrawn. Relevant papers opened:
 
 - **S. Kupin**, C. R. Math. Acad. Sci. Paris 336 (2003), 611–614, Theorem 1.1, and J. Funct. Anal. 227 (2005), 1–29, Theorem 3 (full text read): if a−1, b ∈ ℓ^{m+1}, ∂a, ∂b ∈ ℓ² and γ_k(a) ∈ ℓ¹ for 3 ≤ k ≤ [m/2+1], then ∫log σ'(4−x²)^{m−1/2} > −∞ and Σ(x_j²−4)^{m+1/2} < ∞. By his Corollary 4 the convergence of Σ_jγ_k(a)_j is enough,
   and for ∂a ∈ ℓ² this series telescopes up to O(Σ|∂a|²). So the sufficiency in Corollary 1 is completely contained in his paper (m = 2k+1). He writes that the inverse implication is left out and (Section 6.2) "we still do not know the necessary and sufficient conditions for (0.5)". The necessity for k ≥ 2 is new.
 - **S. Kupin**, Proc. Amer. Math. Soc. 132 (2004), 1377–1383: a−1, b ∈ ℓ⁴, ∂²a, ∂²b ∈ ℓ² is the exact condition for the weight (4−x²)^{5/2}; contains Corollary 1 for k = 1.
-- **M. Lukic**, Constr. Approx. 44 (2016), 283–296, Theorem 1.1: if (S−1)α ∈ ℓ², then ∫(1−cos θ)^m log w > −∞ iff α ∈ ℓ^{2m+2}. He expects "that the ideas used here can be extended … also for Jacobi and Schrödinger operators". Theorem 1 does this for Jacobi matrices and all polynomial weights. Compare C. Du, arXiv:2312.01323, Theorem 5.15 (circle, other weights under an algebraic condition).
+- **M. Lukic**, Constr. Approx. 44 (2016), 283–296, Theorem 1.1: if (S−1)α ∈ ℓ², then ∫(1−cos θ)^m log w > −∞ iff α ∈ ℓ^{2m+2}. He expects "that the ideas used here can be extended … also for Jacobi and Schrödinger operators". Theorem 1 does this for Jacobi matrices and all polynomial weights. Compare Z. Du, arXiv:2312.01323, Theorem 5.15 (circle, other weights under an algebraic condition).
 - **M. Lukic**, Constr. Approx. 38 (2013), 161–169: on the circle one exponent for zeros of different multiplicities is not enough. Theorems 2 and 5(a) are the counterpart on the line.
 - **B. Simon, A. Zlatoš**, Comm. Math. Phys. 242 (2003), 393–423, Section 6: the edges ±2 are governed by 2(a_n−1)±b_n (Szegő condition, coefficients of order 1/n).
-- **Y. Kreimer, Y. Last, B. Simon**, J. Approx. Theory 157 (2009), 144–171: for p_n = 1−½n^{−s}, q = 0, −log σ'_ac is of order (2−|x|)^{1/2−1/s}; this gives part (a) of Theorem 2 for A without the general theorem, and confirms it.
+- **Y. Kreimer, Y. Last, B. Simon**, J. Approx. Theory 157 (2009), 144–171: density for monotone coefficients. For p_n = 1−½n^{−s}, q = 0 (computation in Lukic 2016, Section 4) −log σ'_ac is of order (2−|x|)^{1/2−1/s}, so ∫(2−|x|)^{μ+1/2}|log σ'_ac| < ∞ iff s(μ+2) > 1. This is an independent confirmation of part (a) of Theorem 2.
 - **U. Kaluzhny, M. Shamis**, Constr. Approx. 35 (2012), 89–105, and **Y. Last, M. Lukic**, Comm. Math. Phys. 359 (2018), 101–119: differences modulo a period in ℓ²; they prove absolutely continuous spectrum and local integrability of log σ'_ac away from the gaps; no weighted integral at the critical points.
 - **F. Gamboa, J. Nagel, A. Rouault**, J. Funct. Anal. 282 (2022), 109307: the sum rule of the source by large deviations, Theorems 3.1 and 3.3; no periodic matrices, no ℓ^p conditions. **P. Yuditskii**, Adv. Math. 323 (2018); **J. Yan** (2018; arXiv:2607.26419); **D. Piao**, arXiv:2604.23032, 2605.06722; **B. Missaoui**, arXiv:2612.15714: nothing on this question.
 - **E. Korotyaev, A. Kutsenko**, arXiv:0710.2833 (gap data of periodic Jacobi matrices, fixed period): no weight, no local periodic matrices.
@@ -154,16 +155,17 @@ In particular all zeros in (−2,2) are of the form 2cos(πρ) with rational ρ.
 
 *Proof.* "Theorem 1–3" are those of the sheet, "new Theorem 1" that of the audited file.
 (1) By Theorem 3(b) every zero x_0 ∈ (−2,2) of multiplicity ≥ 4 is exceptional: otherwise there is J' with Λ_A(J') < ∞ for which (r2) fails. So A(2) = A(−2) = A(±(x_0²−2)) = 0.
-(2) Let p_n = 1+n^{−s}/8, q_n = n^{−s}/4, s > 0. Then 2(p_n−1)+q_n = n^{−s}/2, 2(p_n−1)−q_n = 0, dj is slowly varying and b(1) = 0, so (r2) holds. By the new Theorem 1 Λ_A(J) < ∞ iff s(μ(2)+2) > 1, while dj ∈ ℓ^r iff sr > 1. Hence r = μ(2)+2. With −q_n in place of q_n: r = μ(−2)+2.
+(2) Let p_n = 1+n^{−s}/8, q_n = n^{−s}/4, s > 0. Then 2(p_n−1)+q_n = n^{−s}/2, 2(p_n−1)−q_n = 0, dj is slowly varying and b(1) = 0, so (r2) holds. By the new Theorem 1 Λ_A(J) < ∞ iff s(μ(2)+2) > 1, while dj ∈ ℓ^r iff sr > 1. Hence r < ∞ and r = μ(2)+2. With −q_n in place of q_n: r = μ(−2)+2.
 (3) Let x_0 = 2cos θ be a zero of multiplicity ≥ 4 and dj_j = (j+1)^{−1/4}cos θj, j ≥ 1. (r2) holds. In the proof of Theorem 3(a) (`targets/jacobi-simon-counterpart/constructor_A.md`, Sections 7 and 9; that computation uses only A(x_0) = 0) the truncations satisfy H_A = ½L_4 log n+O(1), ½L_4 = F+½Σ_ωa(ω)|b_ω|², where ω runs over 0, π, ±2θ, ±2θ+π.
 There a(ω) ∈ {A(2), A(−2), A(x_0²−2), A(2−x_0²)} = {0}, and F = ½A''(x_0)|ζ_0|⁴ = 0 by Lemma 9.1 there. So H_A = O(1) and Λ_A(J) < ∞. But dj ∉ ℓ⁴. Hence r > 4, and r ≥ 6 because r−2 = μ(2) is even.
 (4) Let y = 2cos η ∈ (−2,2) be a double zero. For the wave dj_j = (j+1)^{−1/4}cos ηj the same formula has ½L_4 ≥ F ≥ ½A''(y)|ζ_0|⁴ > 0 (Proposition 7.1 there), so Λ_A(J) = ∞, although (r2) holds and dj ∈ ℓ⁶ ⊂ ℓ^r. Contradiction. So all zeros in (−2,2) have multiplicity ≥ 4 and are exceptional by (1).
 (5) The finite set of angles ±θ of the zeros in [−2,2] is therefore mapped into itself by θ ↦ 2θ (mod 2π). So 2^kθ takes finitely many values mod 2π, and θ/π is rational. ∎
 
-Numerical test (`test_exceptional.py`): θ = 1, A = (x−x_0)⁴(4−x²)²(x²−(x_0²−2)²)²: H_A of the truncations of the wave with s = 1/4 is constant to 3 digits from n = 16000 to 256000, while it grows linearly in log n if one of the factors is removed or if x_0 is a double zero.
+Numerical test (`test_exceptional.py`): θ = 1, A = (x−x_0)⁴(4−x²)²(x²−(x_0²−2)²)². The energy per site of the wave h cos θj with constant amplitude is O(h⁶) (e/h⁴ = 1.5·10⁻⁴, 1.9·10⁻⁵, 3·10⁻⁶, 1·10⁻⁶ for h = 0.4, 0.2, 0.1, 0.05), while e/h⁴ tends to a positive constant if one of the last two factors is removed or if x_0 is a double zero. H_A of the truncations of (j+1)^{−1/4}-waves
+stays bounded in the first case and grows like log n in the others (n ≤ 256000).
 
 If this proposition gets a second check, item (iii) of "What remains" can be replaced by: "(iii) By Theorems 3 and 7 and … the counterpart can only be true for a weight with an interior zero of multiplicity at least 4 if μ(2) = μ(−2) ≥ 4, all zeros in (−2,2) have multiplicity at least 4 and form a set invariant under x ↦ ±(x²−2) (up to the values ±2); if they are all points 2cos(πl/N), the multiplicities must be equal. Open: these cases."
 
 ## 8. What stays open
 
-The condition for interior zeros of multiplicity ≥ 4 for general J (also for waves with angles that are not rational multiples of π, and for differences modulo a period only in ℓ²); zeros of multiplicity ≥ 4 at ±2 without the assumption on the differences; the case of equal multiplicities on a full grid for general J; the converse in Theorem 3 (the other half of the (2,1) case on the circle is also open in the refereed literature).
+The condition for interior zeros of multiplicity ≥ 4 for general J (also for waves with angles that are not rational multiples of π, and for differences modulo a period only in ℓ²); zeros of multiplicity ≥ 4 at ±2 without the assumption on the differences; the case of equal multiplicities on a full grid for general J; the converse in Theorem 3 (as far as I know the other half of the case (2,1) on the circle is also open without further assumptions).

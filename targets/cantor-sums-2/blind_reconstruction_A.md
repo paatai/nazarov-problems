@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): sums of two central Cantor sets (N190)
 
-First version saved 22 December 2026, 00:10 PT. Only `blind_statements_A.md` was read. No literature was searched before the proofs below were written down. Work started 21 December 2026, 23:26 PT.
+Work started 21 December 2026, 23:26 PT. First version with complete proofs (Sections 2-6 and the program) saved 22 December 2026, 00:03 PT. From this repository only `blind_statements_A.md` was read. The source of the quoted density theorem was opened at 00:12 PT and the literature search started at 00:13 PT, both after the proofs were on file. No search result came from a copy of this repository.
 
 ## 1. Verdicts
 
@@ -11,9 +11,9 @@ First version saved 22 December 2026, 00:10 PT. Only `blind_statements_A.md` was
 | Theorem 1 (i) | **VALID** | by hand (Section 3) |
 | Theorem 1 (ii) | **VALID** | recurrent set, exact integer arithmetic (Sections 2, 4). Much more is true: `C_a + C_b` contains `[0.0002, 1.9998]` |
 | Theorem 1 (iii) | **VALID** | same recurrent set and rescaling (Section 5) |
-| Theorem 2 | **VALID**, given the quoted density theorem | upper semicontinuity, a scaling inequality and Baire (Section 6) |
+| Theorem 2 | **VALID**, without any black box | upper semicontinuity, a scaling inequality and Baire (Section 6); the quoted density theorem was checked in its source and is proved in Section 6.1 |
 
-No correction of the statements is needed.
+No correction of the statements is needed. **Novelty:** Theorem 2 is already in the literature (preprints of 1 and 7 December 2026), and the phenomenon of Theorem 1 (iii) is known for a neighbouring pair (2015). See Section 8.
 
 ## 2. Notation and the recurrence lemma
 
@@ -49,14 +49,16 @@ All numbers are multiples of `1/D`, `D = 10^8`. The program below fixes integers
 
 *How (P) is checked.* For slab `k` let `S_A` be the intersection of the `R_j` over all `j` for which `[M_j,M_{j+1}]/D` meets `[M_k/(aD), M_{k+1}/(aD)]`; it is used only if the latter interval lies in `[M_0/D, M_K/D]`. If `[l,r]` is an interval of `S_A` and `c` lies in `[s alpha + a l, s alpha + a r]`, then `A_s(mu,c)` has second coordinate in `[l,r]`, so it lies in `R`, for every `mu` of the slab. Let `S_B` be the same intersection for `[b M_k/D, b M_{k+1}/D]`. If `[l,r]` is an interval of `S_B` and `l + t beta mu <= c <= r + t beta mu` for all `mu` of the slab, then `B_t(mu,c)` lies in `R`. The program forms these intervals with endpoints rounded inwards to integers (`a = 1413/5000`, `alpha = 3587/10000`, `beta = 1249/4000`; floor and ceiling of quotients of integers), takes their union, and tests whether every interval of `R_k` lies in this union. The set `R` itself is found by starting from the strip `|c| <= (1+mu)/2` and removing repeatedly what is not covered; all operations are on integers, so the procedure stops after finitely many steps (22 rounds). The final test is a separate line and does not depend on how `R` was found.
 
-Output of the program:
+Output of the program (Section 9):
 
 ```
 slabs 9602 mu range 0.30119421 3.32057938 rounds 22 intervals 16907
-(P) every slab interval is covered by preimages: True
-slabs containing mu=1: [4800] [[(-0.99982323, 0.99982323)]]  contains [-0.3,0.3]: True
-every slab has a nondegenerate interval and mu range covers a factor 1/b: True  shortest longest interval: 0.20167534
+check 1 of (P): True  [-0.3,0.3] in the slabs of mu=1: True [[(-0.99982323, 0.99982323)]]
+every slab has a nondegenerate interval, range covers a factor 1/b: True
+check 2 of (P): boxes 136397 boxes without an image inside R: 0
 ```
+
+*Second check.* It uses only the numbers `D, M, R` and works in the opposite direction, with exact fractions. Every interval of `R_k` is cut at all points where the image of a box could touch an endpoint of `R`. For each of the resulting 136397 boxes `[M_k/D, M_{k+1}/D] x [u,v]` the program finds one of the four maps such that the smallest box containing the image lies in `R`. This again proves (P).
 
 By (P) and Lemma 1, `c` lies in `K_a + mu K_b` for all `(mu,c)` in `R`. For `mu = 1` this gives `[-0.99982323, 0.99982323]` inside `K_a + K_b`, so `C_a + C_b = 1 + K_a + K_b` contains `[0.00017677, 1.99982323]`, in particular `[0.7, 1.3]`.
 
@@ -94,9 +96,44 @@ Let `e > 0`. Since the lower density of `S` is 0, there are arbitrarily large `N
 
 **Step 6: conclusion.** By Steps 1, 2, 5 the sets `G_k = {lambda != 0 : f(lambda) < 1/k}` are open and dense in the real line. By Baire's theorem `Z = {lambda != 0 : f(lambda) = 0}`, the intersection of the `G_k`, is a dense `G_delta` set. `Z n (0,infinity)` is uncountable: otherwise the sets `(0,infinity) minus {z}`, `z` in `Z`, together with the `G_k` would be countably many dense open sets with empty intersection in `(0,infinity)`. Since `C_{1/4} + lambda C_{1/3} = lambda K_{1/lambda}`, we have `Leb(C_{1/4} + lambda C_{1/3}) = 0` if and only if `1/lambda` is in `Z`; the map `lambda -> 1/lambda` is a bijection of `(0,infinity)`. Finally `d_{1/3} + d_{1/4} = log 2/log 3 + 1/2 > 1`, because `log 2/log 3 > 1/2` (`4 > 3`). QED
 
-## 7. Program for Theorem 1
+### 6.1 The density theorem (so that no black box is needed)
 
-Python 3, standard library only, about one second.
+The statement was compared with the source (Appendix B.4 of arXiv:2605.22763v2, "Erdos #125"): same sets `A`, `B`, same conclusion. The proof there is elementary. I read it after my proof of Theorem 2 was on file, checked it, and rewrite it here.
+
+**Lemma 2.** For every `N_0 >= 1` there is `N > N_0` with `#(S n [0,N))/N <= (9/10) #(S n [0,N_0))/N_0`.
+
+*Proof.* Let `k, m >= 1` and `M = min(3^k, 4^m)`. Let `x` be in `S`, `x < M N_0`, and write `x = a+b` with `a = 3^k a' + a''`, `b = 4^m b' + b''`, where `a'` is in `A`, `b'` in `B`, `0 <= a'' <= (3^k-1)/2`, `0 <= b'' <= (4^m-1)/3`. Put `y = a'+b'`, an element of `S`. Then `M y <= x < M N_0`, so `y < N_0`, and also `a', b' < N_0`. The integer `c = x - M y = (3^k-M) a' + (4^m-M) b' + a'' + b''` satisfies
+
+  `0 <= c <= C := |4^m-3^k| N_0 + (3^k-1)/2 + (4^m-1)/3`.
+
+Since `x = M y + c` is determined by `(y,c)`, we get `#(S n [0,M N_0)) <= (C+1) #(S n [0,N_0))`. As `log 3/log 4` is irrational, there are `k, m -> infinity` with `4^m/3^k -> 1`; then `(C+1)/M -> 1/2+1/3 = 5/6 < 9/10`. Take `N = M N_0`. QED
+
+Iterating Lemma 2 gives `N_r -> infinity` with `#(S n [0,N_r))/N_r <= (9/10)^r`. So the lower density of `S` is 0.
+
+*Remark.* The only property of the pair (3,4) used in Section 6 is multiplicative independence and `1/2 + 1/3 < 1`. The same proof works for `C_{1/m} + lambda C_{1/n}` with multiplicatively independent `m, n >= 3`, `1/(m-1) + 1/(n-1) < 1`. The sum of the dimensions exceeds 1 also for the pairs (3,5) and (3,6). (This generality is known, see Section 8.)
+
+## 7. Tests of the program (not part of the proof)
+
+- *Finer partitions.* With 12002 and 19203 slabs (`Q = 5000, 8000`) check 1 holds again, and the interval at `mu = 1` grows to `[-0.99983, 0.99983]` and `[-0.99996, 0.99996]`. With 2402 slabs (`Q = 1000`) the method finds nothing: the partition is too coarse.
+- *Explicit digits.* For 60 random `t` in `[0.7,1.3]` and for `t = 0.7, 1, 1.3, 0.0002, 1.9998`, following the maps inside `R` for 40 steps produced digits with `|t-(x+y)| < 3*10^{-10}`; the identity in the proof of Lemma 1 was checked exactly in each case. The same test for `lambda = 1/1000, 37/1000, 9/20, 22/7, 733/100, 5000, -5/2` (after the rescaling of Section 5, 11 points of the interval each) gave no failure.
+- *Controls.* For the pair (1/3, 1/4) the same program finds no recurrent set (722 and 2402 slabs), as it must by Theorem 2: a slab with a nondegenerate interval would give positive measure on an open set of `lambda`. For (1/5, 1/5), where the sum of the dimensions is below 1, it finds nothing. For (0.34, 0.34), where the gap lemma applies, it finds a set at once. The method is one-sided: a set that passes check 1 or check 2 is a proof, but finding nothing proves nothing.
+
+## 8. Literature
+
+**Theorem 1.** M. Pourbarat, *Stable intersection of middle-alpha Cantor sets*, Commun. Contemp. Math. 17 (2015), DOI 10.1142/S0219199715500303, arXiv:1306.5879, Theorem 2 and Proposition 3: for `a = 1.0321^{-40} = 0.282571839...`, `b = 1.0321^{-31} = 0.375512917...` the product of the thicknesses is 0.98006, the pair has a stable intersection, and `C_a - lambda C_b` contains an interval for every `lambda != 0`. Here `log b/log a = 31/40` is rational. Y. Takahashi (*Sums of two homogeneous Cantor sets*, arXiv:1710.10066, introduction) quotes this result as giving a nonempty open set of pairs with thickness product below 1 for which `C_a + C_b` has interior. The pair of Theorem 1 is this pair rounded to four decimals (differences `2.8*10^{-5}` and `-1.3*10^{-5}`). So the phenomenon is known, and by stability it holds for some pairs with irrational `log b/log a` near Pourbarat's pair, but I found no explicit size of that neighbourhood and no source that covers the named pair. What Theorem 1 adds: explicit rational ratios with irrational `log b/log a`, an explicit interval, and an exact certificate.
+Consistency: by M. Pourbarat, *On the arithmetic difference of middle Cantor sets*, Discrete Contin. Dyn. Syst. 38 (2018), DOI 10.3934/dcds.2018186, Theorem 2 (i), `C_a + lambda C_b` is never the full interval `[0,1+lambda]` when the thickness product is below 1 and `log b/log a` is irrational. This agrees with the interval `[0.00018, 1.99982]` found here.
+
+**Theorem 2 is not new.** F. Nazarov, Y. Peres, P. Shmerkin, *Convolutions of Cantor measures without resonance*, Israel J. Math. 187 (2012), 93-116, arXiv:0905.3850, prove for (1/3, 1/4) that the convolution of the natural measures is singular for a dense `G_delta` set of `lambda` (Theorem 4.1), and write in Section 5: "Theorem 4.1 suggests that C_a + lambda C_b may have zero Lebesgue measure for some nonzero values of lambda if 1/a and 1/b are Pisot numbers, but we do not have a proof." This was answered by
+- J. Branch, *Zero-length projections of independent Cantor sets*, preprint, version 1.0.1, 1 December 2026. According to the next item, its Theorem 1(1) gives a dense `G_delta` set of positive `lambda` with `Leb(C_{1/3} + lambda C_{1/4}) = 0`, and the same for digits `0,...,d` in base `p` and `0,...,e` in base `q` with `d/(p-1) + e/(q-1) < 1`. I did not find the text itself, only this description.
+- *Zero-length projections of multiplicatively invariant sets*, anonymous preprint (automated assistance disclosed), aiXiv 2612.02339v3, 7 December 2026, Theorems 1.1 and 3.2. I read this proof. It is short and complete, and different from Section 6: if `|lambda 3^n - 4^m|` tends to 0 along a sequence `n, m -> infinity`, then `3^n` times the (rescaled) sum set avoids a fixed interval modulo 1 up to a small error, so the set has measure 0; such `lambda` form a dense `G_delta` set.
+
+Both preprints are earlier than this report and must be cited if Theorem 2 is used. The density theorem quoted in the statements file does not mention the consequence for Cantor sets.
+
+Not claimed and not found: anything about `Leb(C_{1/3} + C_{1/4})`.
+
+## 9. Program for Theorem 1
+
+Python 3, standard library only. Check 1 takes about one second, check 2 about half a minute.
 
 ```python
 # Exact integer certificate for Theorem 1.  Unit of length 1/D.  a=1413/5000, b=751/2000.
@@ -164,14 +201,39 @@ while any(dirty):
             n=meet(R[k],preimage(R,k))
             if n!=R[k]: R[k]=n; new[k]=True
     dirty=[any(new[j] for j in dep[k]) for k in range(K)]
-# ---------- the verification proper (independent of how R was found) ----------
+# ---------- check 1 of (P): preimages, integers only ----------
 ok=all(meet(R[k],preimage(R,k))==R[k] for k in range(K))
 one=[k for k in range(K) if M[k]<=D<=M[k+1]]
 ii =all(any(l<=-3*D//10 and r>=3*D//10 for l,r in R[k]) for k in one)
 def cover(k): return max((r-l for l,r in R[k]),default=-1)
 iii=all(cover(k)>0 for k in range(K)) and 751*M[K]>=2000*M[0]
 print("slabs",K,"mu range",M[0]/D,M[K]/D,"rounds",rounds,"intervals",sum(map(len,R)))
-print("(P) every slab interval is covered by preimages:",ok)
-print("slabs containing mu=1:",one,[[(l/D,r/D) for l,r in R[k]] for k in one]," contains [-0.3,0.3]:",ii)
-print("every slab has a nondegenerate interval and mu range covers a factor 1/b:",iii," shortest longest interval:",min(cover(k) for k in range(K))/D)
+print("check 1 of (P):",ok," [-0.3,0.3] in the slabs of mu=1:",ii,[[(l/D,r/D) for l,r in R[k]] for k in one])
+print("every slab has a nondegenerate interval, range covers a factor 1/b:",iii)
+# ---------- check 2 of (P): forward images of small boxes, exact fractions; uses only D, M, R ----------
+from fractions import Fraction as F
+from bisect import bisect_left
+a,b=F(2826,10000),F(3755,10000); mu=[F(x,D) for x in M]; S=[[(F(l,D),F(r,D)) for l,r in x] for x in R]
+def touched(m0,m1):                                       # slabs that meet [m0,m1]
+    j=max(bisect_left(mu,m0)-1,0)
+    while j<K and mu[j]<=m1:
+        if mu[j+1]>=m0: yield j
+        j+=1
+def inside(m0,m1,c0,c1):                                  # is the box [m0,m1]x[c0,c1] contained in R ?
+    return m0>=mu[0] and m1<=mu[K] and all(any(l<=c0 and c1<=r for l,r in S[j]) for j in touched(m0,m1))
+def images(m0,m1,c0,c1):                                  # smallest boxes containing the four images of a box
+    for s in (1,-1): yield m0/a,m1/a,(c0-s*(1-a)/2)/a,(c1-s*(1-a)/2)/a
+    for t in (1,-1):
+        v=[c-t*(1-b)/2*m for c in (c0,c1) for m in (m0,m1)]; yield b*m0,b*m1,min(v),max(v)
+boxes=bad=0
+for k in range(K):
+    P=set()                                               # cut points where an image box can touch an endpoint of R
+    for s in (1,-1):
+        for j in touched(mu[k]/a,mu[k+1]/a): P|={a*e+s*(1-a)/2 for I in S[j] for e in I}
+        for j in touched(mu[k]*b,mu[k+1]*b): P|={e+s*(1-b)/2*m for I in S[j] for e in I for m in (mu[k],mu[k+1])}
+    for l,r in S[k]:
+        c=[l]+sorted(p for p in P if l<p<r)+[r]
+        for u,v in zip(c,c[1:]):
+            boxes+=1; bad+=not any(inside(*x) for x in images(mu[k],mu[k+1],u,v))
+print("check 2 of (P): boxes",boxes,"boxes without an image inside R:",bad)
 ```

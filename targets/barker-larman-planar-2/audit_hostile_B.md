@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Object:** `constructor_A.md`, md5 b2d8467c4b6ea5c035b554d7821a1a6d (checked before and after reading). Not opened: every `blind_*` file, `audit_hostile_A.md`, `code_audit_A/`.
 **Time:** started 21 December 2026, 22:47 PT. **Code:** `code_audit_B/` (own code, ball arithmetic rounded to midpoints, one process at low priority).
 
-STATUS: INTERIM SAVE 2 (00:15 PT, 22 December). All sections are present; the final reading is still to come.
+STATUS: INTERIM SAVE 3 (00:25 PT, 22 December). All sections are present; the final reading is still to come.
 
 ## 0. Verdicts
 
@@ -114,7 +114,7 @@ Hence 𝖤_n = −c_E − 𝖫 + Q with ‖Q‖ ≤ CΔ^{−4}μ^{−4}e², and 
 
 This is (6.1) with p = 7 (one power of Λ is spent on the constant). There is no hidden negative power of κ in the linear term. *Numerical check of the quadratic term* (`one_stage.py B`, full nonlinear orbits, amplitudes e and e/1000, δ = 0.2, 0.1, 0.05, ζ from 2·10⁻² to 3·10⁻⁴): sup|Q|/e² is the same for both amplitudes, it behaves like μ^{−3.0}, and μ⁴·sup|Q|/e² ≤ 9.5·10². So the bound μ^{−4} is right and even not sharp.
 
-I also checked the logic of Steps 1–6 line by line: supports ([X+5.8, X+7.2] for b̂', [X+4.8, X+6.2] for ν̃, [X+4.8, X+7.2] for φ₁); 2 ≤ i ≤ 7 in (6.8); only m = −1, 0, 1 in (6.11); 𝖶(ii) is applied at x and at x−1 with all points in [X, X+3]; the two descriptions n = 9 and n = 11 of the new window overlap near X+11.5; the definition of Ē and r̄ does not depend on n, by the *exact* invariance of the initial curve (here l ∈ {1,2}); 𝖶(ii) for the new window is exact because φ₁ = 0 at positions ≥ X+10. All correct.
+The budget of radii is respected: b̂' in ϱ₀, ν̃ in ϱ₁, v₁ in ϱ₂, v₁' in ϱ₃, φ₁∘Y in ϱ₄, orbits and 𝖫 in ϱ₅, the inverse positions in ϱ₆, the composition in ϱ₇, the last derivative in ϱ₈ = ϱ − Δ/2. I also checked the logic of Steps 1–6 line by line: supports ([X+5.8, X+7.2] for b̂', [X+4.8, X+6.2] for ν̃, [X+4.8, X+7.2] for φ₁); 2 ≤ i ≤ 7 in (6.8); only m = −1, 0, 1 in (6.11); 𝖶(ii) is applied at x and at x−1 with all points in [X, X+3]; the two descriptions n = 9 and n = 11 of the new window overlap near X+11.5; the definition of Ē and r̄ does not depend on n, by the *exact* invariance of the initial curve (here l ∈ {1,2}); 𝖶(ii) for the new window is exact because φ₁ = 0 at positions ≥ X+10. All correct.
 
 **2.2. Lemma 8 for every j.** Put t = κj. For (7.1): κζ_j ≥ ½δ⁷e^{−10t}, Δ_j ≥ cδe^{−2t}, ΣΔ_j ≤ (ϱ_*/8)(κ+1) ≤ ϱ_*/4.
 
@@ -151,14 +151,14 @@ The mean frequency grows like j² and the factor like a power of j, exactly as t
 
 *Test with everything switched on together* (`two_loops.py`): f = f₀ + corrections on both sides, only the map F_f in the coordinates (u,S) is iterated, and both departing branches start deep below all corrections. sup|rY'| at the windows (10 units of time apart, as in the proof):
 
-| | start | stage 1 | 2 | 3 | 4 |
-|---|---|---|---|---|---|
-| δ = 0.08, loop L (left side) | 4.9·10⁻²⁴ | 2.9·10⁻²⁵ | 4.7·10⁻²⁷ | 4.5·10⁻²⁹ | 2·10⁻³⁰ |
-| δ = 0.08, loop U (right side) | 3.6·10⁻²⁷ | 2.1·10⁻²⁸ | 3.6·10⁻³⁰ | 3.1·10⁻³² | 1.2·10⁻³³ |
-| δ = 0.06, loop L | 7.9·10⁻³³ | 3.3·10⁻³⁴ | 7.6·10⁻³⁶ | 1.1·10⁻³⁷ | |
-| δ = 0.06, loop U | 3.1·10⁻³⁶ | 1.3·10⁻³⁷ | 3.0·10⁻³⁹ | 4.7·10⁻⁴¹ | |
+| | start | stage 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| δ = 0.08, loop L (left side) | 4.9·10⁻²⁴ | 2.9·10⁻²⁵ | 4.7·10⁻²⁷ | 4.5·10⁻²⁹ | 2.2·10⁻³¹ | 4.7·10⁻³⁴ |
+| δ = 0.08, loop U (right side) | 3.6·10⁻²⁷ | 2.1·10⁻²⁸ | 3.6·10⁻³⁰ | 3.1·10⁻³² | 1.5·10⁻³⁴ | 2.8·10⁻³⁷ |
+| δ = 0.06, loop L | 7.9·10⁻³³ | 3.3·10⁻³⁴ | 7.6·10⁻³⁶ | 1.1·10⁻³⁷ | | |
+| δ = 0.06, loop U | 3.1·10⁻³⁶ | 1.3·10⁻³⁷ | 3.0·10⁻³⁹ | 4.7·10⁻⁴¹ | | |
 
-Both loops improve at the same time and with the same factors as in the one-sided test. Above the corrections the departing branches agree with the unperturbed unstable curves to a relative error 2·10⁻⁹⁷, although they are changed by a relative amount of 10⁻¹⁶ to 10⁻¹⁹ inside.
+(256 and 96 nodes; the last entries are values on the grid, harmonics beyond the grid are not corrected.) The factors for δ = 0.08 are 0.060, 0.016, 0.0095, 0.0049, 0.0021 for L and 0.059, 0.017, 0.0088, 0.0048, 0.0018 for U: both loops improve at the same time, faster and faster. Above the corrections the departing branches agree with the unperturbed unstable curves to a relative error 2·10⁻⁹⁷, although they are changed by a relative amount of 10⁻¹⁶ to 10⁻¹⁹ inside.
 
 ---
 
@@ -188,9 +188,11 @@ Both loops improve at the same time and with the same factors as in the one-side
 4. *Rotation number and Barker–Larman's Lemma 2.* Rotation number 1/4 for both bodies, N = 4, even. K and Rot K have exactly four common boundary points, the vertices √2e^{i(π/4+kπ/2)} of the square circumscribed about the unit circle, and the sign of R − R* alternates. This is the minimal configuration allowed.
 5. *Multipliers at the common Poncelet square.* The chord map T of ℓ has two transversal invariant curves ∂K, ∂Rot K through a 4-cycle; along ∂K the multiplier of T⁴ is λ^{-1}·λ·λ^{-1}·λ = 1, and the same along ∂Rot K. So DT⁴ must be the identity, which forces ℓ'(kπ/2) = 0. I checked that this holds: ℓ'(π/2) = R'(0) + R'(π/2) + f'(0) = (λ^{-1} − 1) + (λ − 1) − 4δ² = 0. This was the most promising way to a contradiction, and it is satisfied exactly.
 6. *Barker–Larman's uniqueness for all lines at distance in (1−ε, 1), Yaskin–Zhang's theorem for two discs, and their Corollary 3.5 for origin-symmetric bodies.* No conflict: we control one centred disc only; the corollary needs D and −D to be different discs neither of which contains the other.
-7. *Does the method prove too much?* For discs sec(πp/q)B with q odd a counterexample of this simple type cannot exist (N must be even). The reduction uses R(u+π) = R(u) and N = 4 to replace the orientation-reversing map S ↦ ℓ − S by the translation S ↦ S + f(u); for odd N the corresponding map reverses orientation, a loop above the fixed point is sent below it, and the reduction does not exist. For odd kinetic functions K the stage is impossible by (5). So the argument does not prove a false statement in the neighbouring cases that I know.
+7. *Does the method prove too much?* For discs sec(πp/q)B with q odd a counterexample of this simple type cannot exist (N must be even). The chord map (v,S) ↦ (…, ℓ(v) − S) reverses orientation. For N = 4 the symmetry R(u+π) = R(u) replaces it by the orientation-preserving map F_f with S ↦ S + f(u). For odd N the N-th iterate of the chord map reverses orientation and exchanges the two sides of ∂K, and there is no such reduction. For odd kinetic functions K the stage is impossible by (5). So the argument does not prove a false statement in the neighbouring cases that I know.
 8. *Direct construction of the body* (`body_check.py`): R is computed from the orbits of F_f with the corrections of four stages on both sides, δ = 0.08, and the chords of {(1+iR(u))e^{iu}} are found by intersecting tangent lines with the curve, without using Theorem 2. For five random v and for eight v inside the corrections (each stage, each side) |ℓ_K(v+π/2) − ℓ_K(v)| ≤ 7·10⁻⁸¹ (working precision and stopping rule), while R(v) − R(v+π/2) is up to 0.15. The only remaining defect is where the last window is glued to the stable curve (10⁻³⁰ at v = 4.2·10⁻⁵), and it decreases from stage to stage. Hence there is no obstruction of finite size.
 9. *The splitting scale.* The certified near-counterexample of the sheet with c₂ = 0.08 has R − 1 of size about 0.11, so its natural splitting scale is e^{−π²/0.23} ≈ 10⁻¹⁹; its defect 2.4·10⁻⁹⁰ is far below this. This also speaks for exact solutions near it.
+
+10. *Aubry–Mather theory.* F_f is an exact twist map of the cylinder, and the graphs of R and R* are two essential invariant curves with the same rational rotation number. All orbits on such curves are action-minimising (for the sign of the action adapted to the twist), so every common periodic point must be minimising. Here the common points are exactly the copies of the hyperbolic fixed point P, which is the minimising one; the elliptic point (π/4, 1) lies between the curves. No conflict.
 
 I found no invariant that forbids two different bodies with equal chord functions near √2B.
 
@@ -215,7 +217,9 @@ I found no invariant that forbids two different bodies with equal chord function
 
 **Does it answer the sheet?** Yes: Problem 5 asks whether two different convex bodies K₁, K₂ ⊂ ℝ² with the unit disc in their interiors can have equal chords on all tangent lines of the unit circle. K and Rot K are such bodies.
 
-**Wording that I accept:** the theorem and the text of Section 14 of the report as they stand, with one addition to "Still open": *pairs in small neighbourhoods of the unit disc itself* (the last sentence of the quotation of Problem 5). The words "C^∞" and "near the disc of radius √2" must stay in the statement. Not to be claimed: analytic bodies, explicit bodies, other discs, dimension ≥ 3.
+**Wording that I accept:** the theorem and the text of Section 14 of the report as they stand, with two additions to "Still open": *pairs in small neighbourhoods of the unit disc itself* (the last sentence of the quotation of Problem 5), and *an exact pair near the certified bodies of item (4) of the sheet*. The words "C^∞" and "near the disc of radius √2" must stay in the statement. Not to be claimed: analytic bodies, explicit bodies, other discs, dimension ≥ 3.
+
+*Consistency of the sheet.* When the new theorem is inserted, these passages of `problem.tex` become false or outdated and have to be changed: the header line "STILL OPEN"; in the header and in the quoted answer "An exact counterexample is not proved … the question itself remains open"; the beginning of the last paragraph, "Still open: the question itself … The smallest missing step is a tame right inverse". One part of that paragraph stays true and should be kept: whether the minimum of sup|ℓ_K − ℓ_{Rot K}| over the class with ρ_K(0) − ρ_K(π/2) ≥ 0.1599 is 0. Theorem 1 does not decide this, because its bodies have ρ_K − √2 of size δ with an unspecified small δ.
 
 ---
 

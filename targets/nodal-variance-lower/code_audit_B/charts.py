@@ -171,8 +171,8 @@ class Fast:
             if near.any():
                 # accept if f increases along the segment to the extremum
                 k = np.nonzero(near)[0]
-                good = np.ones(len(k), bool); last = v[k]
-                for lam in (0.25, 0.5, 0.75, 1.0):
+                good = np.sum(G[k] * (ext[j[k]] - x[act[k]]), 1) > 0; last = v[k]
+                for lam in np.arange(1, 13) / 12:
                     y = (1 - lam) * x[act[k]] + lam * ext[j[k]]
                     y /= np.linalg.norm(y, axis=1)[:, None]
                     w = self.ev(y) * sgn

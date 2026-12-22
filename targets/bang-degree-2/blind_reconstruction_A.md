@@ -2,17 +2,26 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — target `bang-degree-2` (problems N144, N145)
 
-Level 1: written from `blind_statements_A.md` and [NSV] (arXiv:math/0208233v2) alone. Started 23:33 PT, 21 December 2026. WORK IN PROGRESS (saved in pieces).
+Level 1: written from `blind_statements_A.md` and [NSV] (arXiv:math/0208233v2) alone; no other file of the folder or of the repository was opened. Started 23:33 PT, 21 December 2026; all proofs on file 00:16 PT, finished 00:18 PT, 22 December 2026.
+The two comparison papers were opened after that (00:17 PT, arXiv only). No web search was made and no web copy of the repository was seen.
 
-## Verdict table (preliminary)
+## Verdict table
 
-| Claim | Verdict | Where |
-|---|---|---|
-| Theorem 1 (flat points, both parts) | VALID, complete proof | §1 |
-| Theorem 2 (zeros) (a), (b), (c) | VALID, complete proof | §2 |
-| Theorem 3 (Remez) | VALID, complete proof | §3 |
-| Theorem 4 (products) | VALID, complete proof | §4 |
-| Theorems 9, 10, 7, 8, 5, 11, 6 | in work | – |
+| Claim | Verdict | Where | Remark |
+|---|---|---|---|
+| Theorem 1 (flat points, both parts) | **VALID**, complete proof | §1 | the first part is sharp for N = k = 1 |
+| Theorem 2 (zeros) (a), (b), (c) | **VALID**, complete proof | §2 | |
+| Theorem 3 (Remez with the unrounded degree) | **VALID**, complete proof | §3 | uses Theorem 1 (second part) in place of [NSV, Cor. 2.3] |
+| Theorem 4 (products) | **VALID**, complete proof | §4 | |
+| Theorem 5 (quotients) (a)–(d) | **VALID**, complete proof | §9 | |
+| Theorem 6 (derivatives) (a), (b) | **VALID**, complete proof | §11 | |
+| Theorem 7 (algebra weights) | **VALID**, complete proof | §7 | |
+| Theorem 8 (lower bound for every weight, and (+)) | **VALID**, complete proof | §5 | φ ≠ x, 1−x is not needed; in (+) even 2(κ/2)^jM_j (j ≥ 1) |
+| Theorem 9 (large weights) (a), (b) | **VALID**, complete proof | §6 | in (b) κ > 2+2/(ec) is enough |
+| Theorem 10 (no dichotomy) (a), (b) | **VALID**, complete proof | §8 | (b) with φ = x+x(1−x)/10, liminf A(j)/j = 1/8 |
+| Theorem 11 (linear combinations) | **VALID**, complete proof | §10 | |
+
+No correction of the statements is needed. From [NSV] only the interpolation estimate (4.1) and V. A. Markov's inequality are used as black boxes; other textbook facts: Rolle, Faà di Bruno, Chebyshev, Landau, Fekete, Riesz theory of compact operators.
 
 Throughout a_j := 1/A(j) (nonincreasing), M_j = A(1)…A(j), log-convexity in the form M_iM_j ≤ M_{i+j}.
 
@@ -231,3 +240,13 @@ Let Σ|c_i| = 1, g = Σc_if_i. Then ||g^{(j)}|| ≤ M_j, g ∈ C_A. Applying Lan
 If p/M_2 ≤ 1/2: ||f|| ≥ p²/(4M_2) > (A(1)/(4A(2)))e^{−2(n+1)}. If p/M_2 > 1/2: ||f|| ≥ (p/2−M_2/8)/2 ≥ p/8 > (A(1)/8)e^{−(n+1)}. So log(1/||f||) ≤ l, and n_f ≤ N_A(e^{−l}). ∎
 
 **(b)** ||f'|| ≥ w, so with u = f'/A(1), l_u := log(1/||u||) ≤ log A(1)+log(1/w) ≤ l−1. If N is the Bang degree of u for the weight A(·+1), then e > Σ_{l_u<j≤N}1/A(j+1) = S_A(l_u+1,N+1), so N+1 ≤ N_A(e^{−(l_u+1)}) ≤ N_A(e^{−l}). (If N = ∞, then also N_A(e^{−l}) = ∞.) ∎
+
+## 12. Remarks and checks
+
+1. *Where [NSV] loses the rounding.* [NSV, Cor. 2.3] gives for a zero of order N only Σ_{l+1≤j≤N}1/A(j) < e, i.e. for non-integer l the term j = [l]+1 is lost. Theorem 1 gains exactly this step: |f| is one factor e smaller than Bang's norm B_f near a flat point. In the printed proof of [NSV, Theorem A] the general case adds two sums
+ with N_1−K and N_2−K terms (K = [l]) and compares them with N_1+N_2−K terms; K terms are missing. The path argument in §2 (go to the nearer end and back) repairs this at the price of the length 1+d, and (c) is what the two one-sided estimates give directly. Whether N ≤ n_f holds without a condition on x_0 is not decided here (and not claimed in the statements).
+2. *Special cases.* A ≡ a constant: S_A(l,N) = (N−[l])/a, so N_A(e^{−l}) is the largest integer < [l]+ea; no composition question arises from large A(j)/j, and 7(iii) gives a linear bound. A(j) = j/r: Theorem 5(b), (c), and again 7(iii). Theorem 9(b) with A(j)/j → ∞: every c is allowed, so for κ > 2 no linear bound; Theorem 9(a) covers every κ > 1. Theorem 10(b) is consistent with Theorem 9: there c = 1/8 and κ = 1.1 < 2+2/(ec) = 7.9.
+3. *Theorem 8 and [FK].* The affine map S^{−1} and the contradiction "compact operator, fixed point with derivative 1" are the idea of the proof of [Feinstein–Kamowitz, Theorem 1.2] (endomorphisms of D([0,1],M) for non-analytic algebra weights have ||φ'|| ≤ 1). §5.2 has no hypothesis on M and gives the factor q^j; compactness comes from the factor δ^j.
+4. *Theorem 5 and Gröchenig–Klotz, Theorem 2.14:* that theorem is a norm control for inversion under a condition of the type of a_j → ∞; no Bang degrees occur there. Siddiqi's paper was not read; it is needed only for the comment that (d) is optimal.
+5. *Numerics (evidence only).* Theorem 1: extremal system D_j = min(1,D_j(0)+A(j+1)∫D_{j+1}) for 1500 random weights, N ≤ 8: max of e^kD_0(h_{k−1}) is 1.0000 under the first hypothesis (equality for N = k = 1) and 0.993 under the second. The two scalar inequalities of Lemma 1.1 on grids; Lemma 6.1 on 4000 random pairs (A,A');
+ Theorem 10(b) with J_1 = 2000, R_1 = 10: A, A' nondecreasing, E_j ≥ log 8, N' ≤ 58(N+1) for l < 20000. No violation.

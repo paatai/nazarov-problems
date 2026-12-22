@@ -471,3 +471,16 @@ with $\liminf_jA(j)/j>0$.
 ```
 
 New bibliography entry: `\bibitem{Sid} J.~A.~Siddiqi, \emph{Inverse-closed Carleman algebras of infinitely differentiable functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{109} (1990), no.~2, 357--367, DOI 10.1090/S0002-9939-1990-1007512-4.`
+
+---
+
+## 14. Errata after the audit (22 December 2026)
+
+From `audit_hostile_A.md`, Section 3; the text above is unchanged. No proof is affected.
+- **E1 (Theorem 11).** Delete the sentence "Conversely, ‖W‖ ≤ C(min …)^{2^{1−m}}", the last paragraph of the proof, and in Section 10 the clause "and it is the right one, by the converse inequality". The second inequality is the first one rewritten, not a converse. What is true: in a quasianalytic class W ≢ 0 if and only if f_1, …, f_m are linearly independent, so the theorem applies to every linearly independent system. In the sheet text (4) delete "and ‖W‖ ≤ C min_c‖g‖^{2^{1−m}}".
+- **E2 (Theorem 5 (d), arbitrary A).** The class C_{λA^↑} can be non-quasianalytic although C_A is quasianalytic; then the bound may be +∞ (example in the audit, F2). So Section 10 should say: the third item is settled for all classes closed under division; for the others the quotient need not lie in a multiple of any C_{λA}.
+- **E3 (scope of the quotient rule).** The rule is for denominators bounded away from 0 on [0,1]; quotients in which zeros of the denominator cancel (the "(analytic) quotients" of the source) are not covered. A reduction by dividing out the zeros is sketched in the audit (F3).
+- **E4 (credits).** Theorem 6 (a): in the usual regular classes a bound of n_f by the Bang degree of f′ follows also from A. Rainer, arXiv:2606.08183, Corollary 1.15 (inequality of Markov type). The counterparts of Theorems 4, 5, 6, 11 for the Bernstein degree are in D. Novikov, S. Yakovenko, J. London Math. Soc. 56 (1997), Lemmas 3, 4, Theorems 4, 4′. Bruna's paper is Studia Math. 69 (1981), 59–68. Siddiqi's theorem is cited without a number (the paper was not accessible); the auditor checked its necessity part for the classes used here.
+- **E5 (wording).** Section 9, third bullet: the remark on φ(x) = x² belongs to the tests of Theorem 8. Section 10, N144: necessity of the additional data is shown by examples for the denominators, for the oscillation and for sums.
+- **E6 (stronger constants, from the blind reconstruction and checked by the auditor).** Theorem 8 (+): the supremum is at least 2(κ/2)^jM_j for j ≥ 1 (functions M_jA(j)^{−j}cos(σy+τ), |σ| ≤ A(j), and Chebyshev's theorem for the polynomial in σ given by the j-th derivative of e^{iσφ}). With q = κ/2 in Proposition 8, Theorem 9 (b) holds for κ > 2+2/(ec).
+- **E7 (a bound in every class).** For every nondecreasing A and every φ the weight K·max(A(j),j), K = K(φ), is admissible (blind reconstruction, Section 8.1; audit, F7), and it is quasianalytic if A is (condensation test). So n_{f∘φ} is bounded by a function of n_f in every quasianalytic class.

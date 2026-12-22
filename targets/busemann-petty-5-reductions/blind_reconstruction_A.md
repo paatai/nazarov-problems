@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): reductions for Busemann–Petty Problem 5
 
-Started 2026-12-21, 23:40 PT. First version 2026-12-22, 00:20 PT.
+Started 2026-12-21, 23:40 PT. First version saved 2026-12-22, about 00:09 PT; proof of (F) added 00:16 PT.
 Input: `blind_statements_A.md` (md5 dbcdeac84346d286d93166d97962df0b) and nothing else of the target folder.
 
 ## Verdict table
@@ -15,7 +15,7 @@ Input: `blind_statements_A.md` (md5 dbcdeac84346d286d93166d97962df0b) and nothin
 | (B1) (F) ⇒ C(C−¾|K|) ≥ ∫_K ψ ≥ 0, equality case | VALID, proved | §4 |
 | (B2) C < (9π²/128)^{1/3}|K| | VALID, proved | §4 |
 | (B3) equivalence with C ≤ ¾|K| | VALID, proved | §4 |
-| (B4) inequality (F) itself | OPEN IN THIS REPORT so far (see §6) | §6 |
+| (B4) inequality (F) itself | VALID, proved (new route: exact formula for 1 − ∫_K h_{ΠT} as an integral of squares; also the equality case) | §6 |
 | Theorem C, polytope K₀ | VALID, exact arithmetic + proof of the reduction to facet normals | §5 |
 
 Notation. |·| is volume in the dimension that fits, or the Euclidean norm; ω_m is the volume of the unit ball of ℝ^m; A_K(u) = |K∩u^⊥|; S_K is the surface area measure; ν is the outer unit normal of ∂K (exists for a.e. boundary point); h_{ΠK}(x) = |x||K|x^⊥| = ½∫|⟨x,v⟩|dS_K(v). Equation (1): h_K(u)A_K(u) = C for all unit u.
@@ -81,7 +81,7 @@ n = 3. Suppose (1). The body IK has radial function A_K = C/h_K, so IK = C·K° 
 
 and ∫_Kψ ≥ 0 by (A1). So C ≥ ¾|K|. If C = ¾|K| then ∫_Kψ = 0, ψ ≥ 0 is continuous, so ψ = 0 on K and everywhere by homogeneity, and K is an ellipsoid by (A3). For an ellipsoid C = π|det L| = ¾·(4π/3)|det L| = ¾|K|. ∎
 
-**(B2)** |IK| = C³|K°|. Busemann 1953: |IK| ≤ (3π²/4)|K|² (n = 3), equality only for ellipsoids. Iriyeh–Shibata: |K||K°| ≥ 32/3. So C³·32/(3|K|) ≤ C³|K°| ≤ (3π²/4)|K|², i.e. C³ ≤ (9π²/128)|K|³. Equality would need an ellipsoid, but then |K||K°| = 16π²/9 > 32/3. So the inequality is strict; (9π²/128)^{1/3} = 0.88540… < 0.886. (F) is not used. ∎
+**(B2)** |IK| = C³|K°|. Busemann 1953: |IK| ≤ (3π²/4)|K|² (n = 3), equality only for ellipsoids. Iriyeh–Shibata: |K||K°| ≥ 32/3. So C³·32/(3|K|) ≤ C³|K°| ≤ (3π²/4)|K|², i.e. C³ ≤ (9π²/128)|K|³. Equality would need an ellipsoid, but then |K||K°| = 16π²/9 > 32/3. So the inequality is strict; (9π²/128)^{1/3} = 0.88534… < 0.886. (F) is not used. ∎
 
 **(B3)** Assume (F). If every solution of (1) in ℝ³ is an ellipsoid, then every solution has C = ¾|K|. Conversely, if every solution has C ≤ ¾|K|, then by (B1) C = ¾|K| and K is an ellipsoid. ∎
 
@@ -98,12 +98,108 @@ and ∫_Kψ ≥ 0 by (A1). So C ≥ ¾|K|. If C = ¾|K| then ∫_Kψ = 0, ψ ≥
 
 So min_u h_KA_K/|K₀| = 2191455/2921182 = ¾ + 1137/5842364 > ¾, and twice this number is 2191455/1460591 > 3/2. For ellipsoids h_KA_K/|K| ≡ ¾ by §4. ∎
 
-## 6. (B4): inequality (F)
+## 6. (B4): inequality (F) is true — proof with an exact deficit formula
 
-Status in this version: not proved, not refuted. Partial results are listed below and will be extended.
+**Theorem.** Let K = −K ⊂ ℝ³ be a convex body, T = (IK)°. Then ∫_K h_{ΠT}(y)dy ≤ 1, with equality iff K is an ellipsoid.
+More precisely, 1 − ∫_K h_{ΠT} is an explicit integral of squares, formula (6.6).
 
-* Φ(K) = ∫_K h_{ΠT}, T = (IK)°, is GL(3)-invariant and Φ(ball) = 1.
-* Φ(K) = ¼∫_{S²}ρ_K(θ)⁴ |T|θ^⊥| dθ.
-* Numerically Φ ≤ 1 in all tests (cube 0.957, octahedron 0.955, cylinder 0.977, double cone 0.979).
-* Second variation at the ball: ≤ 0, with kernel exactly the directions of ellipsoids.
-* Rigorous weaker bound: Φ(K) ≤ π²/8.
+The proof is a null-Lagrangian argument: an explicit tangent vector field M on S² (the space of central planes), whose divergence equals the integrand up to a nonnegative term; the nonnegative term is Wirtinger's inequality in each central plane.
+
+### 6.0 Notation
+
+g ∈ C^∞(S²) is even and positive (later g = ρ_K²). For u∈S² let C_u = S²∩u^⊥, parametrised by θ = θ_ψ = cosψ e₁ + sinψ e₂, where (e₁,e₂,u) is a positively oriented orthonormal basis; θ' = dθ/dψ = u×θ, and ' = d/dψ for functions on C_u; avg f = (1/2π)∫_0^{2π} f dψ. For functions on C_u put
+
+* p(ψ) = the derivative of g at the point θ_ψ in the direction u. Since g is even, g(ψ+π) = g(ψ) and p(ψ+π) = −p(ψ). A function with the last property is called *odd*; its Fourier series Σp_je^{ijψ} has only odd j.
+* G(u) = avg g, q = q(u) = avg(pθ) ∈ u^⊥, q̂ = q/G.
+* ϑ = the π-periodic function with ϑ' = G − g, avg ϑ = 0. Explicitly ϑ(ψ) = (1/2π)∫_0^{2π}V(t−ψ)g(θ_t)dt, where V is π-periodic and V(s) = π/2 − s on (0,π). [Integrate by parts: (1/π)∫_0^π(π/2−s)g'(ψ+s)ds = (1/π)(−(π/2)(g(ψ+π)+g(ψ)) + πG) = G − g(ψ); and ∫V = 0.]
+* (Rp)(ψ) = (1/2π)∫_0^{2π}V(t−ψ)sin(t−ψ)p(t)dt.
+
+### 6.1 The functional
+
+Let K have a C^∞ radial function ρ_K and g = ρ_K². Then A_K(u) = ½∫_{C_u}ρ_K²dψ = πG(u), and h_T = 1/ρ_{IK} = 1/(πG) on S²; this is a C^∞ support function (IK is convex by Busemann 1949). In polar coordinates
+
+  ∫_K h_{ΠT} = ∫_{S²}∫_0^{ρ_K(θ)} r·r² |T|θ^⊥| dr dθ = ¼∫_{S²}ρ_K(θ)⁴ |T|θ^⊥| dθ.
+
+T|θ^⊥ is a planar convex body with support function h_T restricted to θ^⊥, so |T|θ^⊥| = ½∫(h_T² − (∂h_T)²)dφ over u∈S²∩θ^⊥, where ∂ is the derivative when u rotates in θ^⊥, i.e. in the direction ±θ' (θ' = u×θ). With ∂h_T = −⟨∇G,±θ'⟩/(πG²) and the symmetry dθ dφ(u) = du dψ(θ) of the flag measure,
+
+(6.1)  ∫_K h_{ΠT} = (1/4π)∫_{S²} Q(u)du,  Q = avg(g²)/G² − avg(g²⟨θ',∇G⟩²)/G⁴.
+
+The right side makes sense for every even g > 0; from now on no convexity is used.
+
+### 6.2 Derivatives along rotations
+
+Fix u and a unit vector w∈u^⊥; let R_s be the rotation in the plane span(u,w) with R_su = u_s = cos s u + sin s w. It maps C_u to C_{u_s}, and d/ds R_sθ|_{s=0} = −⟨θ,w⟩u for θ∈u^⊥. Extend g to ℝ³∖0 homogeneously of degree 0 (so ∇g(θ) ⊥ θ), and let r(ψ) = D²g(θ)[u,u]. At s = 0:
+
+ (a) d/ds g(R_sθ_ψ) = −⟨θ_ψ,w⟩p(ψ); hence d/ds G(u_s) = −⟨q,w⟩, i.e. **∇G = −q**;
+ (b) d/ds ϑ_{u_s}(R_sθ_ψ) = −(1/2π)∫V(t−ψ)⟨θ_t,w⟩p(t)dt (V is bounded, g smooth: differentiate under the integral);
+ (c) p_{u_s}(R_sθ_ψ) = ⟨∇g(R_sθ_ψ),u_s⟩, so its derivative is −⟨θ_ψ,w⟩r(ψ) + ⟨∇g(θ_ψ),w⟩ = −⟨θ_ψ,w⟩r(ψ) + ⟨θ'_ψ,w⟩g'(ψ).
+
+### 6.3 The vector field
+
+M(u) = −G(u)^{−2} avg(ϑ p θ') ∈ u^⊥.
+
+It does not depend on the choice of (e₁,e₂) and it is a smooth tangent field on S². Its covariant derivative in the direction w is the projection to u^⊥ of d/ds M(u_s), and d/ds R_sθ' = −⟨θ',w⟩u is projected to 0. Take w = e₁, e₂, take the scalar product with w and add. Because
+
+ Σ_i⟨θ_t,e_i⟩⟨θ'_ψ,e_i⟩ = ⟨θ_t,θ'_ψ⟩ = sin(t−ψ), ⟨θ_ψ,θ'_ψ⟩ = 0, |θ'_ψ| = 1,
+
+the second derivative r drops out, and (a), (b), (c) give
+
+  div M = −G^{−2}avg(−p·Rp + ϑg') − 2G^{−3}avg(ϑp⟨θ',q⟩).
+
+Since −avg(ϑg') = avg(ϑ'g) = avg((G−g)g) = G² − avg(g²),
+
+(6.2)  div M = 1 − avg(g²)/G² + G^{−2}avg(p Rp) − 2G^{−2}avg(ϑp⟨θ',q̂⟩),  and ∫_{S²}div M du = 0.
+
+### 6.4 The operator R
+
+The kernel V(s)sin s is even and changes sign under s→s+π. Its Fourier coefficients for odd j are c_j = (1/π)∫_0^π(π/2−s) sin s cos(js)ds. Because ∫_0^π(π/2−s)sin(ms)ds = π/m for even m ≠ 0,
+
+ c_{±1} = ¼, c_j = ½(1/(j+1) − 1/(j−1)) = −1/(j²−1) for odd |j| ≥ 3.
+
+The part of p with j = ±1 is 2⟨θ,q⟩ (because avg(pθ) = q), and |p_1|² = |p_{−1}|² = |q|². Let η = −Σ_{|j|≥3}p_je^{ijψ}/(j²−1). Then
+
+(6.3)  η''+η = p − 2⟨θ,q⟩, Rp = ½⟨θ,q⟩ + η, avg(pRp) = ½|q|² + avg(η² − η'²).
+
+### 6.5 Completing the square
+
+Let ζ = −ϑ⟨θ',q̂⟩; it is odd. As ⟨θ',q̂⟩' = −⟨θ,q̂⟩ and ⟨θ',q̂⟩'' = −⟨θ',q̂⟩, we have ζ''+ζ = −ϑ''⟨θ',q̂⟩ + 2ϑ'⟨θ,q̂⟩ = g'⟨θ',q̂⟩ + 2⟨θ,q⟩ − 2g⟨θ,q̂⟩. So χ = η + ζ satisfies
+
+(6.4)  χ''+χ = P, P := p − 2g⟨θ,q̂⟩ + g'⟨θ',q̂⟩.
+
+(P is the derivative at θ, in the direction a(u) = u + q̂(u), of the extension of g that is homogeneous of degree −2.)
+
+**Claim.** (6.5)  avg(g²⟨θ',q̂⟩²) − avg(pRp) + 2avg(ϑp⟨θ',q̂⟩) = avg(χ'² − χ²).
+
+Proof. Write b = ⟨θ',q̂⟩, b' = −⟨θ,q̂⟩, g = G − ϑ'.
+ 1. avg(g²b²) = G²avg(b²) − 2G avg(ϑ'b²) + avg(ϑ'²b²). Here G²avg(b²) = ½|q|². Next −2G avg(ϑ'b²) = 4G avg(ϑbb') = −4avg(ϑb⟨θ,q⟩) = 4avg(ζ⟨θ,q⟩). Last, ζ' = −ϑ'b − ϑb', so ζ'² = ϑ'²b² + 2ϑϑ'bb' + ϑ²b'² = ϑ'²b² + (ϑ²bb')' − ϑ²bb'' = ϑ'²b² + (ϑ²bb')' + ϑ²b², hence avg(ϑ'²b²) = avg(ζ'² − ζ²).
+ 2. By (6.3), −avg(pRp) = −½|q|² + avg(η'² − η²).
+ 3. 2avg(ϑpb) = −2avg(ζp) = −4avg(ζ⟨θ,q⟩) − 2avg(ζ(η''+η)) = −4avg(ζ⟨θ,q⟩) + 2avg(ζ'η' − ζη).
+The sum is avg(ζ'²−ζ²) + avg(η'²−η²) + 2avg(ζ'η'−ζη) = avg(χ'²−χ²). ∎
+
+### 6.6 End of the proof
+
+By (6.1) (with ∇G = −q), (6.5) and (6.2), at every u
+
+  Q = avg(g²)/G² − G^{−2}avg(g²⟨θ',q̂⟩²) = 1 − div M − G^{−2}avg(χ'² − χ²).
+
+χ is odd, so its Fourier series has only odd frequencies and avg(χ'²−χ²) = Σ_j(j²−1)|χ_j|² ≥ 0 (Wirtinger). By (6.4), P_{±1} = 0 and χ_j = −P_j/(j²−1) for |j| ≥ 3. Integrating over S²:
+
+(6.6)  ∫_K h_{ΠT}(y)dy = 1 − (1/4π)∫_{S²} G(u)^{−2} Σ_{|j|≥3, j odd} |P_j(u)|²/(j²−1) du ≤ 1.
+
+This proves (F) for K with ρ_K∈C^∞.
+
+*General K.* Symmetric convex bodies with C^∞ radial function are dense in the Hausdorff metric. If K_i → K, then ρ_{K_i} → ρ_K uniformly, so A_{K_i} → A_K uniformly, IK_i → IK, T_i → T, |T_i|θ^⊥| → |T|θ^⊥| uniformly in θ, and by the polar formula of 6.1 ∫_{K_i}h_{ΠT_i} → ∫_K h_{ΠT}. So (F) holds for every K. ∎
+
+### 6.7 Equality in (F) (not needed for (B1)–(B3))
+
+(6.6) holds for every K = −K convex, with p, g', P defined a.e.: for K_i → K as above ρ_{K_i} are uniformly Lipschitz and ∇ρ_{K_i} → ∇ρ_K a.e. (convergence of gradients of convex functions, applied to the gauges), so P^{(i)} → P boundedly a.e. on the flag manifold, G_i → G, q_i → q for a.e. u, and Σ|P_j|²/(j²−1) is continuous in L²(C_u).
+
+If ∫_K h_{ΠT} = 1, then for a.e. u we have P = 0 a.e. on C_u. The (−2)-homogeneous extension of g is ‖x‖_K^{−2}, so ⟨∇‖·‖_K(x),a(u)⟩ = 0 for a.e. x∈∂K∩u^⊥: the support plane of K at x is parallel to a(u). The support lines of K∩u^⊥ at a dense set of boundary points cut out K∩u^⊥, so K ⊂ (K∩u^⊥) + ℝa(u), i.e. the projection onto u^⊥ along a(u) = u + q̂(u) maps K into K. |q̂| is bounded, so by compactness every plane u^⊥ is the range of a linear projection of norm 1. By the theorem of Blaschke and Kakutani a three-dimensional normed space in which every two-dimensional subspace is the range of a projection of norm 1 is Euclidean. So K is an ellipsoid. For ellipsoids P = 0: by GL(3)-invariance of the left side of (6.6) it is enough to look at the ball. ∎
+
+### 6.8 Numerical control
+
+`code_blind_A/identity_check.py` evaluates both sides of (6.6), the pointwise identity Q = 1 − div M − G^{−2}avg(χ'²−χ²) and ∫div M = 0 for 8 random even positive polynomials g of degree up to 10 (star bodies, not all convex) and one ellipsoid. All agree to 1e−14 (`identity_check.out`). The right side of (6.1) takes values between 0.892 and 0.986 there; for the ellipsoid it is 1 and the deficit is 3e−33.
+
+### 6.9 Consequences
+
+(B1) and (B3) hold without any hypothesis: every solution of (1) in ℝ³ satisfies C ≥ ¾|K| with equality iff K is an ellipsoid, and Problem 5 has a positive answer in ℝ³ iff every solution satisfies C ≤ ¾|K|. With (B2): ¾|K| ≤ C < (9π²/128)^{1/3}|K|.

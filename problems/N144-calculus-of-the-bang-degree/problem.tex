@@ -18,6 +18,7 @@
 \author{Curated by Paata Ivanisvili}
 \date{Status as of \today}
 
+\makeatletter\@beginparpenalty=10000\makeatother
 \begin{document}
 \maketitle
 \sloppy
@@ -25,10 +26,11 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: quasianalytic Remez-type inequalities).\\
 \textbf{Source:} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233 \cite{NSV}. \S1 (``Motivation and the results''), paragraph after Theorem~B, p.~5 of arXiv v2.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial. A derivative rule, and a
-product rule: in every regular class for the Bang degree computed from $\lceil\log\|f\|^{-1}_{[0,1]}\rceil$, and for
-$\mathfrak n_f$ itself, with a linear bound, in the Cauchy classes. Sums and quotients are not addressed there; for quotients
-of functions in many classes a rule follows from a published theorem (Section~\ref{sec:prev}).
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved in the natural reading (the source asks for
+``results in that spirit'' and fixes no statement): rules for the Bang degree of products (in regular classes), quotients (in classes
+closed under division, for denominators bounded away from $0$), derivatives (in both directions) and linear combinations (through the
+Wronskian). Examples show that lower bounds for the denominator and for the oscillation, and some measure of linear independence,
+cannot be omitted --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -46,96 +48,118 @@ Estimate $\mathfrak n_{f+g}$, $\mathfrak n_{fg}$, $\mathfrak n_{f/g}$ (when the 
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{Bernstein degree.} Roytvarf \cite{Roy} and Novikov--Yakovenko \cite{NYa} estimate the Bernstein degree $\mathfrak B_f(K,G)=\log(\|f\|_G/\|f\|_K)$ of linear combinations, products, analytic quotients and derivatives (as summarized in \cite{NSV}).
+\item \textbf{Bernstein degree.} For $\mathfrak B_f(K,G)=\log(\|f\|_G/\|f\|_K)$ Novikov and Yakovenko \cite{NYa} prove
+$\mathfrak B_{fg}\le C(\mathfrak B_f+\mathfrak B_g)$ (corollary of Lemma~3), a bound of Rolle type of $\mathfrak B_f$ by $\mathfrak B_{f'}$
+(Theorem~4, for slightly different pairs of domains), a lower bound for $\mathfrak B_{fg}$, which is an upper bound for analytic quotients
+(Lemma~4), and a lower bound for $\mathfrak B_{f'g-fg'}$ (Theorem~4$'$). Further estimates are in the thesis of Roytvarf \cite{Roy} (as
+quoted in \cite{NSV}; we have not seen it).
 \item \textbf{Bang degree: a shift rule.} Rainer \cite[Lemma~2.8]{Rai1}, for his variant $D_\mu(b)$ of the Bang degree and the shifted weight $\mu_{+i}$ (the class of $i$-th derivatives), proves $D_{\mu+i}(b)=D_\mu(e^{-i}b)-i$. This is a bookkeeping rule, not a bound of $\mathfrak n_{f'}$ by $\mathfrak n_f$; for the norms from which the degree is derived the same shift is formula~(25) of Bang \cite{Ban53}. Rainer \cite{Rai2} also uses the Bang degree but contains no such calculus.
+\item \textbf{An inequality of Markov type.} Rainer \cite[Corollary~1.15]{Rai1}: $\|f'\|\le2C_N(N+1)^2\|f\|$ on $[0,1]$, where $N$ is twice the Bang degree of $f'$ (in his normalization) and $C_N$ is explicit and, for the usual classes, exponential in $N$. For these classes this bounds $\mathfrak n_f$ in terms of the Bang degree of $f'$.
 \item \textbf{Zeros of derivatives.} Bang \cite[Theorem~VI]{Ban53}: let $f\not\equiv0$, $|f^{(n)}|\le M_n$ on an interval of length $l$ for all $n$, and let $N_n$ be the number of zeros of $f^{(n)}$ there. Then $\liminf_{n\to\infty}\sum_{n<j\le n+N_n}M_{j-1}/M_j\le el$. This concerns derivatives of high order along a sequence, not $\mathfrak n_{f'}$.
-\item \textbf{Quotients: a consequence of norm-controlled inversion.} Let $A(j)=M_j/M_{j-1}$ and $a_j=A(j)/j$, and suppose that $a_j$ increases to $\infty$; examples are $A(j)=j\log^b(j+e)$ with $b>0$. Then $\|u\|_D=\sum_k\|u^{(k)}\|_{[0,1]}/(2^kM_k)$ is a Banach algebra norm (a Dales--Davie algebra), and a theorem of Gr\"ochenig and Klotz \cite[Theorem~2.14, (29)]{GK14} gives, for $\|u\|_D\le1$ and $|u|\ge\delta>0$ on $[0,1]$,
-\[
-\|1/u\|_D\le\delta^{-1}+\sum_{m\ge1}\delta^{-m-1}\frac{a_1^m}{a_1a_2\cdots a_m} .
-\]
-Let $f,g\in\mathcal C_A([0,1])$, $f\not\equiv0$, $|g|\ge b>0$, and let $\Lambda_b$ be the right side with $\delta=b/2$. Then $f/(\Lambda_bg)$ lies in the normalized class with the weights $2^jM_j$, and its Bang degree there is at most the largest $N$ with
-\[
-\sum_{\mathfrak n_f+1+\log\Lambda_b<j\le N}\frac{M_{j-1}}{M_j}<2e .
-\]
-(Apply the theorem to $u=g/2$; note $\|g/2\|_D\le1$, $\|f\|_D\le2$ and $\|f/g\|_{[0,1]}\ge\|f\|_{[0,1]}>e^{-(\mathfrak n_f+1)}$.) In the Cauchy classes $M_j=j!\,r^{-j}$, $r\le1$, Cauchy's estimates in the $\frac{br}4$-neighbourhood of $[0,1]$ show that $\frac b2f/g$ lies in the Cauchy class with $\frac{br}4$ in place of $r$ and has Bang degree less than $e^{4e/(br)}(\mathfrak n_f+\log\frac2b+2)$ there. Some lower bound for $|g|$ is necessary: for $M_j=j!$, $f=\frac12$ and $g=\frac14(x^2+t^2)$ the Bang degrees of $f$ and $g$ stay bounded as $t\to0$, but the normalized quotient $t^2/(x^2+t^2)$ has derivatives of order $2k$ of size $(2k)!\,t^{-2k}$ at $0$, and its Bang degree tends to infinity in every normalized class that contains it.
+\item \textbf{Quotients.} A class $\bigcup_{C,\lambda}\{f:\|f^{(j)}\|\le C\lambda^jM_j\ \forall j\}$ is closed under division by functions
+bounded away from $0$ if and only if $(M_j/j!)^{1/j}$ is almost increasing, that is, $(M_i/i!)^{1/i}\le H(M_k/k!)^{1/k}$ for $1\le i\le k$ and
+some $H$ (Rudin, Bruna, Siddiqi \cite{Sid}; see also \cite[Theorem~1]{RS16}). A quantitative form, in Banach algebras of smooth elements and for
+$A(j)/j$ increasing to $\infty$, $A(j)=M_j/M_{j-1}$, is the theorem of Gr\"ochenig and Klotz on norm-controlled inversion
+\cite[Theorem~2.14]{GK14}. These results do not mention Bang degrees.
 \item \textbf{Why the status is UNCLEAR} (remarks from the project's openness check, re-derived here, in the Cauchy class $M_j=j!\,r^{-j}$, $r\le1$). The naive forms fail because of cancellation. For $f=\frac12+\varepsilon x$, $\mathfrak n_f$ is bounded independently of $\varepsilon$, while $f'\equiv\varepsilon$ has Bang degree $\approx e^{e/r}\log(1/\varepsilon)\to\infty$ (in the same class, or after renormalizing by $M_1$). For $f=x$ and $g=-x+\varepsilon x^2$ both Bang degrees are bounded, while $\mathfrak n_{f+g}=\mathfrak n_{\varepsilon x^2}\to\infty$. So any calculus must use additional normalized information, such as lower bounds for $\|f\|_{[0,1]}$; the source does not say which. This is why the problem is not counted as open or solved.
-\item \textbf{Most recent confirmation.} Rainer (2026) \cite{Rai1} has only the shift rule above; no other work on the calculus of the Bang degree was found (openness check of 6 December 2026).
+\item \textbf{Most recent search.} No other work on the calculus of the Bang degree was found (6 and 21 December 2026).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial.
+verified (passed hostile audit and blind reconstruction) --- solved in the natural reading.
 
-\noindent Notation:
+\smallskip\noindent\textbf{Notation.} $A(j)=M_j/M_{j-1}$, a nondecreasing sequence. $N_A^{(\theta)}(\varepsilon)$ is the largest $N$ with
+$\sum_{\log(1/\varepsilon)<j\le N}1/A(j)<\theta$, and $N_A=N_A^{(e)}$; so $\mathfrak n_f=N_A(\|f\|)$. All norms are sup norms on $[0,1]$, and
+functions are real-valued. $\mathcal C_{\lambda A}$ is the class with $\lambda^jM_j$ in place of $M_j$. The class is \emph{regular} if
+$\gamma=\sup_{s\ge1}sA'(s)/A(s)<\infty$ \cite[\S1]{NSV}. The Bang degree depends only on $\|f\|$ and on the class; so each rule consists of a
+class for the new function and a lower bound for its norm.
+
+\smallskip\noindent\textbf{Results.}
 \begin{itemize}
-\item $A(j)=M_j/M_{j-1}$, extended to $[1,\infty)$ as in \cite[(1.7)]{NSV}; the class is \emph{regular} if
-$\gamma:=\sup_{s\ge1}sA'(s)/A(s)<\infty$;
-\item $N^{(\kappa)}_A(\varepsilon)$ is the largest $N$ with $\sum_{\log(1/\varepsilon)<j\le N}1/A(j)<\kappa$, and
-$N_A=N^{(e)}_A$, so that $\mathfrak n_f=N_A(\|f\|_{[0,1]})$;
-\item $\mathcal C_{2A}$ is the class with $M_j$ replaced by $2^jM_j$, and $\mathfrak n^{(2A)}$ is the Bang degree in it;
-\item $L_f=\log\|f\|^{-1}_{[0,1]}$, and $\mathfrak n^{\lceil\rceil}_f:=N_A(e^{-\lceil L_f\rceil})$ is the Bang degree computed
-from the integer level $\lceil L_f\rceil$ (the normalization of \cite{Rai1}); $\mathfrak n_f\le\mathfrak n^{\lceil\rceil}_f$,
-with equality when $L_f\in\Z$.
-\end{itemize}
-\begin{itemize}
-\item[(1)] \emph{Derivatives.} Let $f\in\mathcal C_A$, $f\not\equiv0$, vanish somewhere on $[0,1]$. Then $f'/A(1)$ lies in
-the class of the shifted weight $A(\cdot+1)$, and its Bang degree in that class is at most
-$N_A\big(e^{-(\mathfrak n_f+2+\log^+A(1))}\big)-1$.
-\item[(2)] \emph{Products in regular classes.} For nonzero $f,g\in\mathcal C_A$ in a regular class, $fg\in\mathcal C_{2A}$ and
+\item[(1)] \emph{Products.} Let $\mathcal C_A$ be regular. There is $C=C(\gamma)$ such that for all nonzero $f,g\in\mathcal C_A$ with finite Bang
+degrees, $fg\in\mathcal C_{2A}$ and
 \[
-\mathfrak n^{(2A)}_{fg}\le N^{(2e)}_A\big(e^{-C_\gamma(\mathfrak n^{\lceil\rceil}_f+\mathfrak n^{\lceil\rceil}_g+1)}\big),
+\log\frac1{\|fg\|}\le C(\mathfrak n_f+\mathfrak n_g+1),\qquad
+\mathfrak n^{(2A)}_{fg}\le N_A^{(2e)}\bigl(e^{-C(\mathfrak n_f+\mathfrak n_g+1)}\bigr),
 \]
-with $C_\gamma$ depending only on $\gamma$.
-\item[(3)] \emph{Products in the Cauchy classes.} For $M_j=j!\,r^{-j}$, $0<r\le1$, the bound in (2) holds with
-$\mathfrak n_f,\mathfrak n_g$ in place of $\mathfrak n^{\lceil\rceil}_f,\mathfrak n^{\lceil\rceil}_g$ and an absolute constant,
-and it is linear:
+where $\mathfrak n^{(2A)}$ is the Bang degree in $\mathcal C_{2A}$. In the Cauchy classes $M_j=j!\,r^{-j}$, $r\le1$, the constant is absolute and
+the second bound is linear: $\mathfrak n^{(2A)}_{fg}<e^{2e/r}(C(\mathfrak n_f+\mathfrak n_g+1)+1)$. The proof uses, for intervals $I\subset[0,1]$ and
+measurable $E\subset I$ with $|E|>0$,
 \[
-\mathfrak n^{(2A)}_{fg}<e^{2e/r}\big(C(\mathfrak n_f+\mathfrak n_g+1)+1\big),\qquad C\ \text{absolute}.
+\|f\|_I\le\Bigl(\frac{C|I|}{|E|}\Bigr)^{2(\mathfrak n_f+C)}\|f\|_E ,
 \]
+which is \cite[Theorem~B]{NSV} in a normalization that is correct for every $f$ (see the remark on Theorem~B in N143).
+\item[(2)] \emph{Quotients.} Let $(M_i/i!)^{1/i}\le H(M_k/k!)^{1/k}$ for $1\le i\le k$; by Section~\ref{sec:prev} these are the classes closed
+under division. If $f,g\in\mathcal C_A$, $f\not\equiv0$ and $|g|\ge b$ on $[0,1]$, $0<b\le1$, then $\frac b2f/g\in\mathcal C_{\lambda A}$ with
+$\lambda=2H/b$, and its Bang degree there is at most $N_A^{(\lambda e)}\bigl(\frac b2e^{-(\mathfrak n_f+1)}\bigr)$. In the Cauchy classes this is a linear
+bound. The number $b$ cannot be omitted: for $M_j=j!$, $f=\frac12$ and $g=\frac14(x^2+t^2)$ the Bang degrees of $f$ and $g$ stay bounded as
+$t\to0$, but in every normalized class that contains it the function $t^2/(x^2+t^2)$ has Bang degree at least $e^{c/t}$ for small $t$, with an absolute $c>0$.
+\item[(3)] \emph{Derivatives.} Let $f\in\mathcal C_A$ and $\omega=\max f-\min f>0$. Then $f'/A(1)$ lies in the class of the shifted weight
+$A(\cdot+1)$, and its Bang degree $n$ there satisfies
+\[
+n\le N_A(e^{-l})-1,\qquad l=1+\log^+A(1)+\log^+\tfrac1\omega .
+\]
+If $f$ has a zero in $[0,1]$, then $\omega\ge\|f\|$ and $\log\frac1\omega<\mathfrak n_f+1$. In the other direction, if $n<\infty$, then
+$\mathfrak n_f\le N_A(e^{-l'})$ with $l'=\max\bigl\{0,\ 2(n+1)+\log\frac{4A(2)}{A(1)},\ n+1+\log\frac8{A(1)}\bigr\}$.
+\item[(4)] \emph{Linear combinations.} Let $f_1,\dots,f_m\in\mathcal C_A$, $m\ge2$, and let $W=\det(f_i^{(j-1)})$ be their Wronskian,
+$W\not\equiv0$. (In a quasianalytic class this means that $f_1,\dots,f_m$ are linearly independent: if $W\equiv0$, choose a maximal subfamily with
+Wronskian $\not\equiv0$; on an interval where that Wronskian has no zero the other functions are linear combinations of the subfamily, by uniqueness
+for a linear differential equation, and by quasianalyticity this holds on $[0,1]$.) There is a constant $C$ depending only on $m,A(1),\dots,A(m)$
+such that for all $c_1,\dots,c_m$ with $\sum|c_i|=1$ the function $g=\sum c_if_i\in\mathcal C_A$ satisfies
+\[
+\log\frac1{\|g\|}\le2^{m-1}\Bigl(\log^+\frac1{\|W\|}+C\Bigr),\qquad\text{hence}\qquad
+\mathfrak n_g\le N_A\Bigl(e^{-2^{m-1}(\log^+(1/\|W\|)+C)}\Bigr).
+\]
+Bounds for $\mathfrak n_{f_1},\dots,\mathfrak n_{f_m}$ alone do not suffice (Section~\ref{sec:prev}).
+\item[(5)] \emph{Zeros.} The multiplicity of each zero of $f$ in $[0,1]$ is at most $\mathfrak n_f$. The number of all zeros, counted with
+multiplicity, is at most $\mathfrak n_f$ if $|f|$ attains its maximum at an end-point of $[0,1]$, and at most $2\mathfrak n_f$ in general. (For the
+proof of Theorem~A in \cite{NSV} see the remark in N145.)
 \end{itemize}
 
-\noindent\emph{Proofs in brief.}
+\noindent\emph{Main ideas of the proofs.}
 \begin{itemize}
-\item (1) Rainer's shift rule \cite[Lemma~2.8]{Rai1} gives the Bang degree of $f'/A(1)$ as $N_A(e^{-(\tilde L+1)})-1$ with
-$\tilde L=\log(A(1)/\|f'\|_{[0,1]})$. Since $f$ vanishes somewhere, $\|f\|_{[0,1]}\le\|f'\|_{[0,1]}$, and $L_f<\mathfrak n_f+1$.
-\item (2) The Leibniz rule and log-convexity give $|(fg)^{(j)}|\le2^jM_j$, so everything reduces to a lower bound for
-$\|fg\|_{[0,1]}$. Theorem~B of \cite{NSV} shows that the sets $\{|f|\le\tau\|f\|\}$ and $\{|g|\le\tau\|g\|\}$ have measure at
-most $1/4$ for $\tau=(16e^{4+\gamma})^{-2n}$, $n=\max(\mathfrak n^{\lceil\rceil}_f,\mathfrak n^{\lceil\rceil}_g,1)$, so
-$\|fg\|\ge\tau^2\|f\|\|g\|$ (if $\mathfrak n^{\lceil\rceil}_f=0$, the mean value theorem gives this for $f$). Theorem~B is used in the form its proof establishes, with the exponent
-$2\mathfrak n^{\lceil\rceil}_f$ (apply the proof to $e^{L_f-\lceil L_f\rceil}f$; cf.\ \cite[Theorem~B.1]{Rai1}). On this
-normalization see the remark on Theorem~B in N143.
-\item (3) In the Cauchy classes a direct computation of the Bang sums gives $\mathfrak n^{\lceil\rceil}_f\le6(\mathfrak n_f+1)$
-uniformly in $r$, and $N^{(2e)}_A(e^{-L})<e^{2e/r}(L+1)$.
+\item \emph{A sharper form of Bang's lemma.} If $f\in\mathcal C_A$ vanishes at $y$ together with its derivatives of order less than $N$, then
+$|f|\le e^{-k}$ at all points of $[0,1]$ at distance at most $\frac1e\sum_{j=k}^N1/A(j)$ from $y$, $1\le k\le N$. This is better by a factor $e$ than
+the bound for $|f|$ that follows from \cite[Lemma~2.1]{NSV}. For the proof let $\varphi_j(h)$ be the supremum of $|f^{(j)}|/M_j$ at distance at most $h$ from
+$y$; then $\varphi_j(h)\le A(j+1)\int_0^h\varphi_{j+1}$ and $\varphi_j\le1$, and downward induction on $j$ compares $\varphi_j$ with an explicit piecewise
+exponential function. There is a version for small, nonzero derivatives at $y$. The lemma removes the rounding of
+$\log\|f\|^{-1}$ in the proofs of \cite{NSV}: no point of $[0,1]$ is flat of order $\mathfrak n_f+1$. The same recursion works along a path that starts at a
+maximum point of $|f|$ and meets zeros of $f,f',f'',\dots$ in this order; with Rolle's theorem this gives (5).
+\item \emph{(1).} The Remez-type inequality is proved as in \cite[\S4]{NSV}. It shows that $|f|$ and $|g|$ are not small outside a set of measure at most $\frac23$.
+\item \emph{(2).} For the $k$-th Taylor coefficients of $1/g$ one has $\sum_mb^{-m-1}\sum_{l_1+\dots+l_m=k}\prod_iM_{l_i}/l_i!$, and each product is at most
+$H^kM_k/k!$. Moreover $\|f/g\|\ge\|f\|>e^{-(\mathfrak n_f+1)}$.
+\item \emph{(3).} The mean value theorem gives $\|f'\|\ge\omega$; Landau's inequality gives
+$\|f\|\ge\min\{\|f'\|^2/(4M_2),\|f'\|/8\}$.
+\item \emph{(4).} At a maximum point of $|W|$ Cramer's rule gives $\|W\|\le C\sum_{j<m}|g^{(j)}|$; so some derivative $g^{(j)}$, $j<m$, is not small, and
+Landau's inequality passes from $g^{(j)}$ to $g$.
 \end{itemize}
 
-\noindent\emph{Novelty and credit.}
-\begin{itemize}
-\item We did not find product rules, or bounds of $\mathfrak n_{f'}$ by $\mathfrak n_f$, in print.
-\item Rainer's shift rule \cite[Lemma~2.8]{Rai1} (compare \cite[(25)]{Ban53}) is the bookkeeping step in (1). (2) and (3) rest on \cite[Theorem~B]{NSV},
-in the normalization of \cite{Rai1}.
-\end{itemize}
+\noindent\emph{Novelty and credit.} For the Bernstein degree the counterparts of (1)--(4) are in \cite{NYa} (Section~\ref{sec:prev}). The inclusion in (2)
+is classical, and for $A(j)/j$ increasing to $\infty$ the rule follows from \cite{GK14}. The first bound in (3) uses the shift rule
+\cite[Lemma~2.8]{Rai1}, \cite[(25)]{Ban53}; in the usual classes a bound of $\mathfrak n_f$ by the Bang degree of $f'$ also follows from
+\cite[Corollary~1.15]{Rai1}. The bound $2n$ for the number of zeros, with a rounded degree $n\ge\mathfrak n_f$, is \cite[Proposition~10.1]{Rai1}. As far as we can tell the
+other statements are new.
 
-\noindent\emph{What remains open.}
+\noindent\emph{What remains open} (beyond the question of the source).
 \begin{itemize}
-\item Whether (2) holds with $\mathfrak n_f,\mathfrak n_g$ in place of $\mathfrak n^{\lceil\rceil}_f,\mathfrak n^{\lceil\rceil}_g$
-and a constant depending only on $\gamma$. The two degrees are not comparable uniformly over regular classes: there are
-regular classes with $\gamma\le5$ and constant functions $f$ with $\mathfrak n_f=1$ and $\mathfrak n^{\lceil\rceil}_f$
-arbitrarily large. What is missing is Theorem~B of \cite{NSV} in its stated normalization when $\mathfrak n_f\ge1$, in the
-weaker form $|\{|f|\le\tau\|f\|\}|\le\Gamma'\tau^{1/(C_\gamma(\mathfrak n_f+1))}$.
-\item Sums, which need additional information such as a lower bound for $\|f+g\|_{[0,1]}$ (Section~\ref{sec:prev}).
-\item Quotients in classes for which $A(j)/j$ is unbounded and does not increase to $\infty$ (for the other classes see
-Section~\ref{sec:prev}).
+\item Good constants; products with constants that do not depend on $\gamma$.
+\item Quotients in classes that are not closed under division; there $f/g$ need not lie in a multiple of any $\mathcal C_{\lambda A}$. Quotients in which
+zeros of $g$ in $[0,1]$ cancel are not treated above.
+\item The bound $\mathfrak n_f$ for the number of zeros when $|f|$ has its maximum only inside $(0,1)$.
 \end{itemize}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/bang-degree/AUDIT.md} (hostile audit and blind reconstruction, December 2026).
+\noindent Audit records: \texttt{targets/bang-degree-2/AUDIT.md} and \texttt{targets/bang-degree/AUDIT.md} (hostile audits and blind reconstructions, December 2026).
 
 \begin{thebibliography}{99}
 \bibitem{NSV} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233.
 \bibitem{Ban53} Th.~Bang, \emph{The theory of metric spaces applied to infinitely differentiable functions}, Math.\ Scand.\ \textbf{1} (1953), 137--152, DOI 10.7146/math.scand.a-10374.
 \bibitem{GK14} K.~Gr\"ochenig, A.~Klotz, \emph{Norm-controlled inversion in smooth Banach algebras, II}, Math.\ Nachr.\ \textbf{287} (2014), 917--937, DOI 10.1002/mana.201200312, arXiv:1211.2974.
 \bibitem{Roy} N.~Roytvarf, \emph{Bernstein type inequalities and finiteness properties of analytic functions}, Ph.D.\ Thesis, Weizmann Institute of Science, Rehovot, 1996.
-\bibitem{NYa} D.~Novikov, S.~Yakovenko, \emph{A complex analog of the Rolle theorem and polynomial envelopes of irreducible differential equations in the complex domain}, J.\ London Math.\ Soc.\ (2) \textbf{56} (1997), 305--319.
+\bibitem{NYa} D.~Novikov, S.~Yakovenko, \emph{A complex analogue of the Rolle theorem and polynomial envelopes of irreducible differential equations in the complex domain}, J.\ London Math.\ Soc.\ (2) \textbf{56} (1997), 305--319, DOI 10.1112/S002461079700536X.
+\bibitem{Sid} J.~A.~Siddiqi, \emph{Inverse-closed Carleman algebras of infinitely differentiable functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{109} (1990), no.~2, 357--367, DOI 10.1090/S0002-9939-1990-1007512-4.
+\bibitem{RS16} A.~Rainer, G.~Schindl, \emph{Equivalence of stability properties for ultradifferentiable function classes}, Rev.\ R.\ Acad.\ Cienc.\ Exactas F\'is.\ Nat.\ Ser.\ A Mat.\ RACSAM \textbf{110} (2016), no.~1, 17--32, DOI 10.1007/s13398-014-0216-0, arXiv:1407.6673.
 \bibitem{Rai1} A.~Rainer, \emph{Effective quasianalytic Remez inequalities on tame sets}, arXiv:2606.08183 (2026).
 \bibitem{Rai2} A.~Rainer, \emph{B\'ezout bounds and rational points on quasianalytic graphs}, arXiv:2610.21725 (2026).
 \end{thebibliography}

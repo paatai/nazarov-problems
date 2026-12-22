@@ -30,9 +30,9 @@
 \maketitle
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
-\textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Counterexample to the infinite dimensional Carleson embedding theorem}, C.~R. Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{325} (1997), no.~4, 383--388; DOI 10.1016/S0764-4442(97)85621-2; zbMATH 0892.42013 (no arXiv version). Location: \S4 ``Open questions'', item~4, p.~6 of the compiled archived \TeX{} draft \texttt{carl.tex} (page numbers refer to that compilation).\\
+\textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Counterexample to the infinite dimensional Carleson embedding theorem}, C.~R. Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{325} (1997), no.~4, 383--388; DOI 10.1016/S0764-4442(97)85621-2; zbMATH 0892.42013 (no arXiv version). Location: \S4 ``Open questions'', item~4, p.~6 of the compiled archived \TeX{} draft \texttt{carl.tex} (page numbers refer to that compilation); the wording in the final version is the same.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: an \emph{abstract} characterization, of the type of the Nehari--Page theorem for vectorial Hankel operators, with constants that do not depend on $\dim H$. Let $D(z)$ be the pseudohyperbolic disc of radius $\frac12$ about $z$. A positive operator measure $\mu$ embeds $H^2(H)$ if and only if $\mu(D(z))\le(1-|z|^2)^3\,\Psi'(z)^*\Psi'(z)$ on $\mathbb D$ for some bounded analytic operator function $\Psi$; if and only if a certain curvature (Riccati) inequality has a bounded solution; if and only if $\mu$ embeds all $H$-valued conformal martingales (Theorem~1 in Section~\ref{sec:our}). A condition on $\mu$ itself that can be tested is still not known.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -48,29 +48,126 @@ Give a checkable characterization of those $\mu$ for which
 \[
 \int_{\mathbb D}\bigl(d\mu(z)f(z),f(z)\bigr)_H\le C\|f\|^2_{H^2(H)}\qquad\text{for all }f\in H^2(H),
 \]
-i.e.\ an operator analogue of Carleson's embedding theorem for analytic functions. In the scalar case the answer is $\|\mu\|_C<\infty$; for $\dim H=\infty$ this condition is necessary but not sufficient. The word ``checkable'' is not defined in the source, so the problem is not fully precise.
+i.e.\ an operator analogue of Carleson's embedding theorem for analytic functions. In the scalar case the answer is $\|\mu\|_C<\infty$; for $\dim H=\infty$ this condition is necessary but not sufficient. The word ``checkable'' is ours: the source does not say what kind of characterization is wanted, so the problem is not fully precise.
 \end{problem*}
+\noindent For a general $f\in H^2(H)$ the integral against an operator measure needs a definition. It is enough to consider polynomials $f=\sum_{k\le N}z^kx_k$, for which $\int(d\mu f,f)=\sum_{j,k}\int z^j\bar z^k\,d(\mu x_j,x_k)$; an estimate for them extends the embedding to $H^2(H)$ by density.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{In the source.} For the dyadic embedding $Af=\sum_I\langle f\rangle_I\chi_{T_I}$ and $n\times n$ matrix measures, $c(\log n)^{1/2}\le\sup_\mu\|A\|/\|\mu\|_C\le C\log n$ (Theorems 1.2 and 1.1 of \cite{NTV97}; the upper bound was obtained independently by N.~H.~Katz). Corollary 1.3: in infinite dimensions finite Carleson intensity does not imply a bounded (dyadic) embedding.
 \item \emph{Sharp growth.} The dimensional growth is $\asymp\log n$: the lower bound $c\log n$ is due to Goldberg \cite{Go} and to Nazarov, Pisier, Treil and Volberg \cite{NPTV}; the latter also covers the harmonic (Poisson) extension and vector paraproducts.
-\item \emph{Partial characterizations.} Rydhe \cite{Ry17} characterizes the boundedness of vectorial (fractional-derivative) Hankel operators by an antianalytic embedding condition and shows that the analytic and antianalytic embeddings are not equivalent. Rydhe \cite{Ry18} gives further explicit infinite-dimensional counterexamples (measures with tensor-square density), showing that the reproducing-kernel thesis fails. No real-variable characterization of analytic embedding measures is known.
-\item \emph{A scalar special case that is open: Carleson measures on the bidisc.} Take $H=H^2(\mathbb D)$ in a second variable $w$, let $\nu$ be a finite positive measure on $\mathbb D^2$ whose projection to the variable $w$ is a Carleson measure, and put $(\mu(E)g,h)=\int_{E\times\mathbb D}g(w)\overline{h(w)}\,d\nu(z,w)$. Then $H^2(H)=H^2(\mathbb D^2)$ and $\int_{\mathbb D}(d\mu f,f)_H=\int_{\mathbb D^2}|f|^2\,d\nu$. So $\mu$ has the embedding property if and only if $\nu$ is a Carleson measure for $H^2(\mathbb D^2)$ (an immediate observation, which we did not find in print), and an answer to the problem would characterize these measures as well. No such characterization is known (Chalmoukis and Dayan \cite{CD25}, 2025): ``a complete characterization of Carleson measures for the holomorphic Hardy spaces in higher dimensions has yet to emerge''. For \emph{separately harmonic} functions on $\mathbb D^2$ the measures are characterized by Chang's condition on open sets \cite{Ch79}, which is therefore sufficient for $H^2(\mathbb D^2)$. According to a preliminary announcement of Limani, Perfekt and Rydhe \cite[Theorems~1.1 and~1.2]{LPR26} (December 2026, unrefereed; automated assistance disclosed by the authors; not checked by this project) it is not necessary: there is a measure that is Carleson for $H^2(\mathbb D^2)$ but not for the separately harmonic functions.
-\item \emph{Most recent confirmation of openness:} \cite{CD25} for the special case above. For the general problem: Rydhe \cite{Ry17}, abstract of the arXiv version: ``Obtaining concrete characterizations of $\mathrm{BMOA}_{\mathcal{NP}}(\mathcal L)$ has proven to be notoriously hard'' ($\mathcal{NP}$ for Nehari--Page). This is the space of symbols of bounded Hankel operators on $H^2(H)$, which Rydhe relates to operator Carleson embedding conditions.
+\item \emph{The embedding as a Hankel operator, and an abstract criterion.} Treil \cite{Tr89} observed in 1989 that embedding operators of this kind are in essence vectorial Hankel operators (his Remark~4.1 treats $H^2(H)$ with $\dim H<\infty$; see also \cite[\S3.1]{Tr15}). For a finite sum $\mu=\sum_j(1-|z_j|^2)A_j\delta_{z_j}$, $A_j\ge0$, this reads $\int(d\mu f,f)=\|(I-P_+)(\Omega f)\|^2$, where $P_+$ is the projection of $L^2$ onto $H^2$, $\Omega=(\overline{b_j}\,A_j^{1/2})_j$ and $b_j(z)=\frac{z-z_j}{1-\bar z_jz}$. By Page's theorem \cite{Pa70} (a vectorial Hankel operator is bounded if and only if it has a bounded symbol, with the same bound) the embedding holds with constant $C$ if and only if there are analytic $\Theta_j:\mathbb D\to B(H)$ with
+\[
+\Theta_j(z_j)=A_j^{1/2}\quad\text{and}\quad\sum_j\Theta_j(z)^*\Theta_j(z)\le C\,I\ \text{ on }\mathbb D .
+\]
+So a criterion of the form ``there is a bounded analytic function \dots'' was within reach before 1997. We did not find this statement in print. It is also a case of the operator Nevanlinna--Pick theorem \cite[Theorem~2.1]{FHK18}; the Pick matrix is, up to a diagonal congruence, $C$ times the identity minus the Gram matrix of the embedding.
+\item \emph{Partial characterizations.} Rydhe \cite{Ry17} characterizes the boundedness of vectorial (fractional-derivative) Hankel operators by an antianalytic embedding condition and shows that the analytic and antianalytic embeddings are not equivalent. Rydhe \cite{Ry18} gives further explicit infinite-dimensional counterexamples (measures with tensor-square density), showing that the reproducing-kernel thesis fails. No real-variable characterization of analytic embedding measures is known. For \emph{Bergman} spaces the situation is different: there Constantin and G\u{a}vru\c{t}a \cite{CG15} characterize the operator densities that give an embedding by a condition on Carleson squares, with constants independent of $\dim H$.
+\item \emph{A scalar special case that is open: Carleson measures on the bidisc.} Take $H=H^2(\mathbb D)$ in a second variable $w$, let $\nu$ be a finite positive measure on $\mathbb D^2$ whose projection to the variable $w$ is a Carleson measure, and put $(\mu(E)g,h)=\int_{E\times\mathbb D}g(w)\overline{h(w)}\,d\nu(z,w)$. Then $H^2(H)=H^2(\mathbb D^2)$ and $\int_{\mathbb D}(d\mu f,f)_H=\int_{\mathbb D^2}|f|^2\,d\nu$. So $\mu$ has the embedding property if and only if $\nu$ is a Carleson measure for $H^2(\mathbb D^2)$ (an immediate observation, which we did not find in print), and an answer to the problem would characterize these measures as well. No such characterization is known (Chalmoukis and Dayan \cite{CD25}, 2025): ``a complete characterization of Carleson measures for the holomorphic Hardy spaces in higher dimensions has yet to emerge''. For \emph{separately harmonic} functions on $\mathbb D^2$ the measures are characterized by Chang's condition on open sets \cite{Ch79}, which is therefore sufficient for $H^2(\mathbb D^2)$. According to a preliminary announcement of Limani, Perfekt and Rydhe \cite[Theorems~1.1 and~1.2]{LPR26} (December 2026, unrefereed; automated assistance disclosed by the authors; not checked by this project) it is not necessary: there is a measure that is Carleson for $H^2(\mathbb D^2)$ but not for the separately harmonic functions. (The conditions of Section~\ref{sec:our} apply to all measures $\nu$ of this kind, but they are not of the geometric type that is asked for there.)
+\item \emph{Most recent confirmation of openness:} \cite{CD25} for the special case above. For the general problem: Rydhe \cite[p.~2 of the arXiv version]{Ry18}: ``It is of interest to characterize the class of measures $\mu$ for which such embeddings are bounded.'' A closely related class is $\mathrm{BMOA}_{\mathcal{NP}}$ ($\mathcal{NP}$ for Nehari--Page), the space of symbols of bounded Hankel operators on $H^2(H)$. By Page's theorem it consists of the analytic parts of bounded functions; Rydhe calls this description ``of an abstract nature'' and writes that ``finding concrete conditions'' has ``proven to be notoriously difficult'' \cite[p.~4 of the arXiv version]{Ry17}.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+\textbf{Setting.} $H$ is a Hilbert space, $\dim H\le\infty$; $B(H,H')$ is the space of bounded operators from $H$ to $H'$. $A$ is the area measure with $A(\mathbb D)=1$; $\rho(z,w)=\bigl|\frac{z-w}{1-\bar wz}\bigr|$, $D_r(z)=\{w:\rho(z,w)<r\}$, $D(z)=D_{1/2}(z)$; $\partial=\frac12(\partial_x-i\partial_y)$ and $\bar\partial=\frac12(\partial_x+i\partial_y)$. A \emph{positive operator measure} $\mu$ assigns to every Borel set $E$ with compact closure in $\mathbb D$ a bounded operator $\mu(E)\ge0$ on $H$ such that all set functions $(\mu(\cdot)x,y)$ are countably additive. Put
+\[
+m_\mu(z)=(1-|z|^2)^{-3}\,\mu(D(z)),\qquad z\in\mathbb D .
+\]
+If $d\mu=M(z)(1-|z|^2)\,dA$ and $M$ varies little on the discs $D(z)$, then $m_\mu$ is comparable with $M$.
+
+\smallskip\noindent\textbf{Theorem 1.} \emph{For a positive operator measure $\mu$ the following are equivalent.}
+\begin{itemize}
+\item[(a)] \emph{$\int_{\mathbb D}(d\mu f,f)\le C\|f\|^2_{H^2(H)}$ for all polynomials $f$ with coefficients in $H$.}
+\item[(b)] \emph{There are a Hilbert space $H'$ and a bounded analytic $\Psi:\mathbb D\to B(H,H')$ with $m_\mu(z)\le\Psi'(z)^*\Psi'(z)$ for all $z\in\mathbb D$.}
+\item[(c)] \emph{There are $c>0$ and a bounded function $\varphi:\mathbb D\to B(H)$ of class $C^2$ with self-adjoint values such that $\ \partial\bar\partial\varphi\ge(\partial\varphi)^*(\partial\varphi)+c\,m_\mu\ $ on $\mathbb D$.}
+\item[(d)] \emph{\textup{(}$H$ separable.\textup{)} For all conformal martingales $F_t=x+\int_0^{t\wedge\tau}G_s\,dB_s$ with values in $H$ we have
+\[
+\E\int_0^\tau(m_\mu(B_t)F_t,F_t)\,dt\le C\,\E\|F_\tau\|^2 .
+\]
+Here $x\in H$, $B$ is a complex Brownian motion with respect to some filtration, $B_0=0$, $\tau$ is its exit time from $\mathbb D$, and $G$ is progressively measurable with $\E\int_0^\tau\|G_s\|^2ds<\infty$.}
+\end{itemize}
+\emph{Let $C_a$, $C_d$ be the best constants in \textup{(a)}, \textup{(d)}, let $C_b=\inf_\Psi\sup_{\mathbb D}\|\Psi\|^2$, and let $C_c=\inf1/c$ over the pairs $(\varphi,c)$ in \textup{(c)} with $0\le\varphi\le I$. Any two of these numbers are comparable with absolute constants; nothing depends on $\dim H$.}
+
+\smallskip\noindent The radius $\frac12$ may be replaced by any fixed number in $(0,1)$, with constants that depend on it.
+
+\smallskip\noindent\textbf{Theorem 2} (discrete measures, constant one). \emph{Let $z_1,z_2,\dots$ be finitely or infinitely many distinct points of $\mathbb D$, $A_j\in B(H)$, $A_j\ge0$. If $\sum_j(1-|z_j|^2)(A_jf(z_j),f(z_j))\le\|f\|^2$ for all polynomials $f$ with coefficients in $H$, then there is an analytic $\Psi:\mathbb D\to B(H,\ell^2(H))$ with $\|\Psi(z)\|\le1$ on $\mathbb D$ and $A_j\le(1-|z_j|^2)^2\,\Psi'(z_j)^*\Psi'(z_j)$ for every $j$.}
+
+\smallskip\noindent\textbf{Theorem 3} (an explicit solution of (c)). \emph{Let $\mu$ satisfy \textup{(a)} and $M(z)=(1-|z|^2)^{-3}\mu(D_{7/8}(z))$. There is $\lambda>0$ with $\lambda\int_{\mathbb D}(Mf,f)(1-|z|^2)\,dA\le\frac12\|f\|^2$ on $H^2(H)$. For every such $\lambda$ the formula
+\[
+(Q(z)x,x)=\frac1{1-|z|^2}\,\min\Bigl\{\|f\|^2-\lambda\int_{\mathbb D}(Mf,f)(1-|w|^2)\,dA(w)\,:\ f\in H^2(H),\ f(z)=x\Bigr\}
+\]
+defines a real-analytic function with $\frac12I\le Q\le I$ and $\partial\bar\partial Q-(\bar\partial Q)Q^{-1}(\partial Q)\ge c_0\lambda\,m_\mu$, where $c_0>0$ is absolute; so $\varphi=Q$ satisfies \textup{(c)}.} In other words, $(Q(z)x,x)$ is a Hermitian metric on the trivial bundle $\mathbb D\times H$, equivalent to the flat one, whose curvature is at most $-c_0\lambda m_\mu$ as a quadratic form.
+
+\smallskip\noindent\textbf{Complements.} (1) Without the quadratic term $(\partial\varphi)^*(\partial\varphi)$, condition (c) is equivalent to finite Carleson intensity, $\|\mu\|_C<\infty$ (known in substance), which is not sufficient if $\dim H=\infty$. (2) For antianalytic polynomials $\sum\bar z^kx_k$ the conditions are $m_\mu\le(\bar\partial\Psi)^*(\bar\partial\Psi)$ with a bounded antianalytic $\Psi$, and $\partial\bar\partial\varphi\ge(\partial\varphi)(\partial\varphi)^*+c\,m_\mu$; for harmonic polynomials both sets of conditions are needed. (3) Let $\phi:\mathbb D\to B(H)$ be analytic, $H$ separable, $\Gamma_\phi$ the Hankel operator with symbol $\phi$, $D^\alpha$ the multiplication of the $n$th Taylor coefficient by $(1+n)^\alpha$, and $\alpha>0$. By a theorem of Rydhe \cite[Theorem~1.4]{Ry17} and Theorem~1, $D^\alpha\Gamma_\phi$ is bounded on $H^2(H)$ if and only if $\|(D^{1+\alpha}\phi)(\bar z)x\|\le\|\Psi'(z)x\|$ for all $x$, $z$ and some bounded analytic $\Psi$.
+
+\smallskip\noindent\textbf{Proof of Theorem 1.} Let $b_a(z)=\frac{z-a}{1-\bar az}$, and let $d\lambda=(1-|z|^2)^{-2}dA$ be the M\"obius invariant measure. $C$ denotes absolute constants, $C_r$ constants that depend on $r$. We use that $\int_{\mathbb D}\|f'\|^2(1-|z|^2)\,dA\le\|f\|^2$ on $H^2(H)$.
+
+\emph{Averaging.} If (a) holds and $0<r<1$, then
+\begin{equation}\label{eq:av}
+\int_{\mathbb D}\bigl(\mu(D_r(z))f(z),f(z)\bigr)\,d\lambda(z)\le C_r\,C_a\|f\|^2\qquad(f\in H^2(H)).
+\end{equation}
+Conversely, $\int(d\mu f,f)\le C\int(m_\mu f,f)(1-|z|^2)\,dA$ for all polynomials $f$ and all $\mu$. To see this, choose a maximal set $\{a_j\}\subset\mathbb D$ with $\rho(a_i,a_j)\ge\frac18$ for $i\ne j$ and divide $\mathbb D$ into Borel sets $\Delta_j\subset D_{1/8}(a_j)$. For $s<1$ every point lies in at most $C_s$ of the discs $D_s(a_j)$. Expand $f$ in powers of $b_{a_j}$; these powers are orthogonal on $D_s(a_j)$ with respect to $\lambda$, and $|b_{a_j}|<\frac18$ on $\Delta_j$. By the Cauchy--Schwarz inequality
+\begin{align*}
+\int_{\Delta_j}(d\mu f,f)&\le30\int_{D_{1/4}(a_j)}(\mu(\Delta_j)f,f)\,d\lambda,\\
+\int_{D_s(a_j)}(\mu(\Delta_j)f,f)\,d\lambda&\le C_s\int_{\Delta_j}(d\mu f,f)+C_s\,\|\mu(\Delta_j)\|\int_{D_s(a_j)}\|f'\|^2\,dA\qquad(\tfrac12\le s<1).
+\end{align*}
+The first line gives the second claim, since $\Delta_j\subset D(z)$ for $z\in D_{1/4}(a_j)$. If (a) holds, normalized Szeg\H{o} kernels give $\|\mu(\Delta_j)\|\le C\,C_a(1-|a_j|^2)$, so the sum over $j$ of the last terms in the second line is at most $C_sC_a\int\|f'\|^2(1-|z|^2)\,dA$; and $\mu(D_r(z))$ is at most the sum of those $\mu(\Delta_j)$ for which $\rho(z,a_j)<s$, $s=\max\{\frac12,\frac{r+1/8}{1+r/8}\}$. This proves \eqref{eq:av} for polynomials, and Fatou's lemma gives the rest.
+
+\emph{(a)$\Rightarrow$(b).} Let $D_j=D_{1/4}(a_j)$ and $N_j=\mu(D_{3/4}(a_j))$. Let $\mathcal K_j$ be the space of analytic functions $u:D_j\to H$ with $\int_{D_j}\|u\|^2d\lambda<\infty$, let $\mathcal K=\bigoplus_j\mathcal K_j$, and let $Z$ be the multiplication by the independent variable on $\mathcal K$. By \eqref{eq:av} with $r=\frac78$ the operator $Rf=(N_j^{1/2}f|_{D_j})_j$ from $H^2(H)$ to $\mathcal K$ is bounded, $\|R\|^2\le C\,C_a$, and $R$ intertwines the multiplication by $z$ with $Z$. The operator $Z$ is a contraction, and $Z^{*n}\to0$ strongly, because $\sup_{D_j}|z|<1$ for each $j$. Hence, with $D_*=(I-ZZ^*)^{1/2}$, the operator $W:H^2(\mathcal K)\to\mathcal K$, $W\bigl(\sum z^ng_n\bigr)=\sum Z^nD_*g_n$, satisfies $WW^*=I$, and it intertwines the multiplication by $z$ with $Z$. By the commutant lifting theorem \cite[Section~II.2]{SNF} there is a bounded analytic $\Theta=(\Theta_j)_j:\mathbb D\to B(H,\mathcal K)$ with $Rf=W(\Theta f)$ and $\sup\|\Theta\|=\|R\|$. For $w\in D_j$ let $e_w:\mathcal K_j\to H$, $e_wu=u(w)$. Since $e_wZ=we_w$ on $\mathcal K_j$, the $j$th component of $Rx=W(\Theta x)$, $x\in H$, has at $w$ the value
+\[
+N_j^{1/2}x=e_wD_*\Theta_j(w)x,\qquad\text{and}\qquad\|e_wD_*\|^2=\|e_w(I-ZZ^*)e_w^*\|=(1-|w|^2)\|e_w\|^2 .
+\]
+Let $w\in D_{1/8}(a_j)$. Then $D_{1/8}(w)\subset D_j$, so $\|e_w\|^2\le64$ by subharmonicity, and $N_j\le64(1-|w|^2)\,\Theta_j(w)^*\Theta_j(w)$. Put $\Psi=(\Theta,B\Theta)$, $B(z)=\bigoplus_jb_{a_j}(z)I$; this is a bounded analytic function, $\|\Psi\|^2\le2\|R\|^2$. From $b_{a_j}'\Theta_j=(b_{a_j}\Theta_j)'-b_{a_j}\Theta_j'$, $|b_{a_j}|\le1$ and $|b_{a_j}'(w)|\ge\frac{63}{64}(1-|w|^2)^{-1}$ we get
+\[
+\mu(D(w))\le N_j\le C(1-|w|^2)^3\,\Psi'(w)^*\Psi'(w),\qquad w\in D_{1/8}(a_j).
+\]
+The discs $D_{1/8}(a_j)$ cover $\mathbb D$, so a multiple of $\Psi$ satisfies (b).
+
+\emph{(b)$\Rightarrow$(c).} Let $\beta=\sup\|\Psi\|^2>0$ and $\varphi=\frac1{2\beta}\Psi^*\Psi$. Then $\partial\varphi=\frac1{2\beta}\Psi^*\Psi'$, $\partial\bar\partial\varphi=\frac1{2\beta}\Psi'^*\Psi'$ and $(\partial\varphi)^*(\partial\varphi)=\frac1{4\beta^2}\Psi'^*\Psi\Psi^*\Psi'\le\frac12\,\partial\bar\partial\varphi$. So (c) holds with $c=\frac1{4\beta}$, and $0\le\varphi\le\frac12I$.
+
+\emph{(c)$\Rightarrow$(d).} Let $0\le\varphi\le I$ (this can be achieved by replacing $\varphi$ by $\varepsilon(\varphi+\text{const})$) and $Q=I+\varphi$. Then $\partial\bar\partial Q\ge(\partial Q)^*Q^{-1}(\partial Q)+c\,m_\mu$, and by completing the square
+\[
+((\partial\bar\partial Q)x,x)+2\operatorname{Re}((\partial Q)x,y)+(Qy,y)\ge c\,(m_\mu x,x)\qquad(x,y\in H).
+\]
+By It\^o's formula the drift of $(Q(B_t)F_t,F_t)$ is twice the left side at $z=B_t$, $x=F_t$, $y=G_t$. (If $\dim H=\infty$, apply this to $PF$ with projections $P$ of finite rank, and let $P\to I$.) After the usual localization, $2c\,\E\int_0^\tau(m_\mu(B_t)F_t,F_t)\,dt\le\E(Q(B_\tau)F_\tau,F_\tau)\le2\,\E\|F_\tau\|^2$, where the middle term is understood as a limit.
+
+\emph{(d)$\Rightarrow$(a).} Take $F_t=f(B_{t\wedge\tau})$, $G_t=f'(B_t)$. Since $\E\int_0^\tau h(B_t)\,dt=\int_{\mathbb D}h\log\frac1{|z|}\,dA$ for $h\ge0$ and $\log\frac1{|z|}\ge\frac12(1-|z|^2)$, (d) gives $\int(m_\mu f,f)(1-|z|^2)\,dA\le2C\|f\|^2$, and the second averaging claim gives (a). (If $H$ is not separable, (c)$\Rightarrow$(a) follows in the same way on a finite-dimensional subspace.) \hfill$\square$
+
+\smallskip\noindent\textbf{Proof of Theorem 2.} Let $\mathcal K=\ell^2(H)$, $Z=\operatorname{diag}(z_j)$, $Rf=\bigl((1-|z_j|^2)^{1/2}A_j^{1/2}f(z_j)\bigr)_j$ and $Wg=\bigl((1-|z_j|^2)^{1/2}g_j(z_j)\bigr)_j$ for $g=(g_j)_j\in H^2(\mathcal K)$. Again $\|R\|\le1$, $WW^*=I$, and $R$ and $W$ intertwine the multiplication by $z$ with $Z$. Commutant lifting gives analytic $\Theta_j$ with $\Theta_j(z_j)=A_j^{1/2}$ and $\sum_j\Theta_j(z)^*\Theta_j(z)\le I$. The function $\Psi=(b_{z_j}\Theta_j)_j$ is contractive, and $\Psi'(z_j)^*\Psi'(z_j)\ge|b_{z_j}'(z_j)|^2\,\Theta_j(z_j)^*\Theta_j(z_j)=(1-|z_j|^2)^{-2}A_j$. \hfill$\square$
+
+\smallskip\noindent\textbf{On the proof of Theorem 3.} The existence of $\lambda$ is \eqref{eq:av}. Let $\|f\|_*^2=\|f\|^2-\lambda\int(Mf,f)(1-|w|^2)\,dA$. In this norm the multiplication by $z$ is expansive: $\|zf\|_*^2-\|f\|_*^2=\lambda\int(1-|w|^2)^2(Mf,f)\,dA$. Let $(Sx,x)=\min\{\|zg\|_*^2:g(0)=x\}$. A computation with the reproducing kernel of the norm $\|\cdot\|_*$ shows that at $z=0$ the expression $\partial\bar\partial Q-(\bar\partial Q)Q^{-1}(\partial Q)$ equals $Q(Q^{-1}-S^{-1})Q$, and $S\ge Q(0)+c\lambda\,m_\mu(0)$ by the expansion formula and subharmonicity. Other points are moved to $0$ by automorphisms of $\mathbb D$, under which the construction is covariant. This gives a second proof of (a)$\Rightarrow$(c). The reproducing kernel $L$ of $\|\cdot\|_*$ also gives an explicit function $\Psi$ in (b): with $h_a(z)=\frac{(1-|a|^2)^{1/2}}{1-\bar az}$ one can take
+\[
+\Psi(z)x=C\Bigl(h_a(z)L(a,0)L(z,0)^{-1}x\,,\ b_a(z)h_a(z)L(a,0)L(z,0)^{-1}x\Bigr)_{a\in\mathbb D}
+\]
+with values in two copies of the $L^2$ space of $H$-valued functions of $a$ with respect to $M(a)(1-|a|^2)\,dA(a)$.
+
+\smallskip\noindent\textbf{In which sense this answers the question.} Each of the conditions (b), (c), (d) is necessary and sufficient, for all operator measures, with constants that do not depend on $\dim H$. But the characterization is ``of an abstract nature'', in the words that Rydhe uses for the theorem of Nehari and Page: it asks for an auxiliary function. To prove that $\mu$ embeds $H^2(H)$ one can exhibit $\Psi$ or $\varphi$, and by the theorem this is always possible. The conditions are not tests for a given $\mu$: for a discrete measure the functions $\Theta_j$ exist if and only if a Pick matrix is positive, and its positivity is the embedding itself. The source starts from Carleson's condition and most likely asks for a condition on $\mu$; in this sense the problem remains open. The content of (d) is that the embedding for the functions $f(B_t)$, $f$ analytic, implies the embedding for all conformal martingales; for the latter class the existence of $\varphi$ in (c) is a standard fact of the theory of Bellman functions.
+
+\smallskip\noindent\textbf{Credits.} It is known that $\Psi'^*\Psi'(1-|z|^2)\,dA$ embeds $H^2(H)$ if $\Psi$ is bounded and analytic (product rule; see the proof of \cite[Corollary~1.11]{Ry17}). The necessity of (b) and Theorem~2 are short consequences of commutant lifting and close to Treil's observation (Section~\ref{sec:prev}); we did not find them in print. For scalar functions $\varphi$ the step from (c) to (a) is Uchiyama's lemma, see \cite[Lemma~1.1]{PTW07}. Bounded subharmonic functions whose Laplacian dominates a curvature term are used in \cite{KT09} for similarity problems of finite multiplicity; Hermitian metrics on Hilbert bundles are studied as noncommutative potentials in \cite{Le17}. New, as far as we can tell: the criterion (c) with operator-valued $\varphi$ and its explicit solution, and the equivalence with conformal martingales.
+
+\smallskip\noindent\textbf{What remains open.} A condition on $\mu$ itself that can be tested, for example a packing condition, with constants independent of $\dim H$. This is open already for the Carleson measures $\nu$ of $H^2(\mathbb D^2)$ (Section~\ref{sec:prev}), for which (b) reads $\int_{D(z)\times\mathbb D}|g(w)|^2\,d\nu(\zeta,w)\le(1-|z|^2)^3\|\Psi'(z)g\|^2$ for all $g\in H^2(\mathbb D)$, $z\in\mathbb D$. A concrete description of the bounded vectorial Hankel operators (the case $\alpha=0$ in Complement~(3)) is open as well.
+
+\smallskip\noindent Full proofs: \texttt{targets/operator-carleson-curvature/constructor\_A.md} (with another proof of (a)$\Rightarrow$(b), by duality and factorization) and \texttt{blind\_reconstruction\_A.md} (the explicit function $\Psi$).
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit record: \texttt{targets/operator-carleson-curvature/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NTV97} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Counterexample to the infinite dimensional Carleson embedding theorem}, C.~R. Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{325} (1997), no.~4, 383--388; DOI 10.1016/S0764-4442(97)85621-2.
 \bibitem{Go} M.~Goldberg, \emph{Asymptotic properties of the vector Carleson embedding theorem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{130} (2002), 529--531; DOI 10.1090/S0002-9939-01-06109-3.
 \bibitem{NPTV} F.~Nazarov, G.~Pisier, S.~Treil and A.~Volberg, \emph{Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts}, J. Reine Angew.\ Math.\ \textbf{542} (2002), 147--171; DOI 10.1515/crll.2002.004.
-\bibitem{Ry17} D.~Rydhe, \emph{Vectorial Hankel operators, Carleson embeddings, and notions of BMOA}, Geom.\ Funct.\ Anal.\ \textbf{27} (2017), 427--451; DOI 10.1007/s00039-017-0400-4; arXiv:1604.05505.
-\bibitem{Ry18} D.~Rydhe, \emph{Two more counterexamples to the infinite dimensional Carleson embedding theorem}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2018}, 7655--7680; DOI 10.1093/imrn/rnx120; arXiv:1608.06728.
+\bibitem{Ry17} E.~Rydhe, \emph{Vectorial Hankel operators, Carleson embeddings, and notions of BMOA}, Geom.\ Funct.\ Anal.\ \textbf{27} (2017), 427--451; DOI 10.1007/s00039-017-0400-4; arXiv:1604.05505.
+\bibitem{Ry18} E.~Rydhe, \emph{Two more counterexamples to the infinite dimensional Carleson embedding theorem}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2018}, 7655--7680; DOI 10.1093/imrn/rnx120; arXiv:1608.06728.
 \bibitem{Ch79} S.-Y.~A. Chang, \emph{Carleson measure on the bi-disc}, Ann.\ of Math.\ (2) \textbf{109} (1979), no.~3, 613--620; DOI 10.2307/1971229.
 \bibitem{CD25} N.~Chalmoukis and A.~Dayan, \emph{Simply interpolating and Carleson sequences for Hardy spaces in the polydisc}, J. Geom.\ Anal.\ \textbf{35} (2025), no.~10, 319; DOI 10.1007/s12220-025-02155-5; arXiv:2412.09099.
 \bibitem{LPR26} A.~Limani, K.-M. Perfekt and E.~Rydhe, \emph{Carleson embeddings, weak factorisation and Hankel forms in the bidisc}, preliminary announcement, 15 December 2026, arXiv:2612.24626; unrefereed.
+\bibitem{Tr89} S.~R. Treil, \emph{Hankel operators, embedding theorems and bases of co-invariant subspaces of the multiple shift operator}, Algebra i Analiz \textbf{1} (1989), no.~6, 200--234 (Russian); English transl., Leningrad Math.\ J.\ \textbf{1} (1990), no.~6, 1515--1548.
+\bibitem{Tr15} S.~Treil, \emph{A remark on the reproducing kernel thesis for Hankel operators}, St.\ Petersburg Math.\ J.\ \textbf{26} (2015), no.~3, 479--485; DOI 10.1090/S1061-0022-2015-01347-2; arXiv:1201.0063.
+\bibitem{Pa70} L.~B. Page, \emph{Bounded and compact vectorial Hankel operators}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{150} (1970), 529--539; DOI 10.1090/S0002-9947-1970-0273449-3.
+\bibitem{FHK18} A.~E. Frazho, S.~ter Horst and M.~A. Kaashoek, \emph{All solutions to an operator Nevanlinna--Pick interpolation problem}, in: Operator Theory in Different Settings and Related Applications, Oper.\ Theory Adv.\ Appl., Birkh\"auser, Cham, 2018, 139--220; DOI 10.1007/978-3-319-62527-0\_5; arXiv:1804.08498.
+\bibitem{SNF} B.~Sz.-Nagy, C.~Foias, H.~Bercovici and L.~K\'erchy, \emph{Harmonic Analysis of Operators on Hilbert Space}, 2nd ed., Springer, New York, 2010; DOI 10.1007/978-1-4419-6094-8.
+\bibitem{CG15} O.~Constantin and L.~G\u{a}vru\c{t}a, \emph{Embeddings of vector-valued Bergman spaces}, J. Math.\ Anal.\ Appl.\ \textbf{422} (2015), no.~1, 667--674; DOI 10.1016/j.jmaa.2014.09.021; arXiv:1409.3810.
+\bibitem{PTW07} S.~Petermichl, S.~Treil and B.~D. Wick, \emph{Carleson potentials and the reproducing kernel thesis for embedding theorems}, Illinois J. Math.\ \textbf{51} (2007), no.~4, 1249--1263; DOI 10.1215/ijm/1258138542; arXiv:math/0701851.
+\bibitem{KT09} H.-K. Kwon and S.~Treil, \emph{Similarity of operators and geometry of eigenvector bundles}, Publ.\ Mat.\ \textbf{53} (2009), 417--438; DOI 10.5565/PUBLMAT\_53209\_06; arXiv:0712.0114.
+\bibitem{Le17} L.~Lempert, \emph{Noncommutative potential theory}, Anal.\ Math.\ \textbf{43} (2017), no.~4, 603--627; DOI 10.1007/s10476-017-0505-x; arXiv:1610.03523.
 \end{thebibliography}
 \end{document}

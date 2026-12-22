@@ -53,7 +53,9 @@ static bool find(const Box&B,const Par&P,int maxs){ nfind++; for(int k=0;k<nh;k+
       if(lo<-1e-9||hi>1+1e-9||hi-lo>xr-xl) continue; L.push_back(r);
       if(lo>=xl&&hi<=xr){ if(good(B,P,r.d)){ hint[ph]=r.d; ph=(ph+1)%8; nh=min(nh+1,8); return true; } nrej++; } }
     if(L.empty()||L.size()>4000) return false; } return false; }
-static bool cover(const Box&B,Par&P,int d,int q,int DM,int QM){ maxd=max(maxd,d); maxq=max(maxq,q); if(find(B,P,24)) return true;
+static const long long PARMAX=200000;   // cap on the number of stored parameter rectangles (memory: about 6 kB each); beyond it the program gives up
+static bool cover(const Box&B,Par&P,int d,int q,int DM,int QM){ if(npar>PARMAX){ printf("NOT VERIFIED (more than %lld parameter rectangles needed)\n",PARMAX); exit(3); }
+  maxd=max(maxd,d); maxq=max(maxq,q); if(find(B,P,24)) return true;
   double f=1.0/ONE; double s=B.s2*f; double pe=1.7*(P.A2-P.A1)+1.7*s*(P.B2-P.B1), be=(B.x2-B.x1)*f*(1+s)+0.3*(B.s2-B.s1)*f;
   bool sq=(pe>be&&q<QM)||d>=DM; if(sq){ if(q>=QM) return false; if(!P.ch[0]){ i64 am=P.a1+(P.a2-P.a1)/2,bm=P.b1+(P.b2-P.b1)/2; P.ch[0]=mk(P.a1,am,P.b1,bm);P.ch[1]=mk(am,P.a2,P.b1,bm);P.ch[2]=mk(P.a1,am,bm,P.b2);P.ch[3]=mk(am,P.a2,bm,P.b2); }
     for(int k=0;k<4;k++) if(!cover(B,*P.ch[k],d,q+1,DM,QM)) return false; return true; }
@@ -73,4 +75,4 @@ int main(int c,char**v){ FILE*fh=fopen(v[1],"r"); if(!fh||fscanf(fh,"%d %d %d %d
   printf("pairs (box, parameter rectangle) accepted: %lld; searches %lld (hints %lld); candidates rejected by accept(): %lld; digits at most %d of C_a, %d of C_b; quarterings of a cell <= %d, of Q <= %d; parameter rectangles %lld\n",nacc,nfind,nhint,nrej,maxm,maxn,maxd,maxq,npar);
   bool range=(i128)S[Ns]*a1>(i128)S[0]*ONE&&(i128)S[Ns]*b1>(i128)S[0]*ONE; printf("every row has a cell of L: %s (minimum %d); row with s=1 complete: %s; S_N/S_0 > max(1/a,1/b) on Q: %s; x from %.6f to %.6f, s from %.6f to %.6f\n",minrow>0?"yes":"NO",minrow,one?"yes":"no",range?"yes":"NO",x0d,1-x0d,Sd[0],Sd[Ns]);
   if(ff&&!failed.empty()){ FILE*g=fopen(ff,"w"); for(auto&z:failed) fprintf(g,"%d %d\n",z.first,z.second); fclose(g); }
-  bool ok=covered==want&&failed.empty()&&minrow>0&&range; printf(ok?"RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q\n":"NOT VERIFIED\n"); return ok?0:2; }
+  bool ok=covered==want&&failed.empty()&&minrow>0&&range&&one; printf(ok?"RETURN PROPERTY VERIFIED FOR ALL (a,b) IN Q\n":"NOT VERIFIED\n"); return ok?0:2; }

@@ -1775,21 +1775,39 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, incremental): explicit bounds C < 5.0543 for the Bergman constants in ||f||_1 ≤ C||Re f||_1, hence, by the Ortel–Smith linear-moment argument in sharp form, the angular-mass inequality without univalence with an explicit constant for every sector of half-angle above 83.70° (previously explicit: 85.91°); a symmetric two-sector bound; linear-moment arguments cannot reach half-angles ≤ 30° (new as far as we can tell); open: small sectors (missing: the half-plane lemma)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, for every sector. For every ε in (0, π) there is δ(ε) > 0 such that ∫_{f⁻¹(Σ_ε)} |f| dA ≥ δ(ε) ∫_𝔻 |f| dA for every holomorphic f in the unit disc 𝔻 with f(0) = 0, where Σ_ε = {|arg w| < ε}; univalence is not needed. More generally, for p > 0 and β > −1 the inequality with |f|^p (1 − |z|²)^β in place of |f| holds, for all f with f(0) = 0 and finite right-hand side, if and only if p(2 − 2ε/π) < 2 + β. Consequence: the conjecture of Ortel and Smith (1988). An extremal dilatation κ of the disc is either of the form k|φ|/φ with a constant k and an integrable holomorphic function φ, or its essential range contains the circle |w| = ‖κ‖_∞, so that its arguments are dense in the unit circle. Method: a function without values in the sector is −φ^α with Re φ ≥ 0 and α = 2 − 2ε/π < 2, so it has little mass near the circle; normal families and an average over all points and scales extend this to functions that have little mass in the sector. New as far as we can tell, except for special cases: univalent f (Marshall and Smith; Ramos Fernández and Pérez-González), wide sectors. The failure for p(2 − 2ε/π) ≥ 2 + β, p ≥ 1, was stated by Pérez-González and Ramos Fernández in 2004; two questions of their paper of 2009 are answered. The earlier result of this project, explicit constants for half-angles above 83.70°, stays on the sheet. Open: the order of the best δ(ε) as ε → 0 (it is at most 24ε²)'
   openness_file: catalog/openness/C1_random_zeros.md
-  target: bergman-angular-mass
-  progress: partial
-  result: partial
-  short_title: Angular mass in the Bergman space without univalence - explicit range of sectors
+  status_refs:
+  - label: D. E. Marshall, W. Smith, Rev. Mat. Iberoam. 15 (1999); univalent case, the question, equivalence with the conjecture of Ortel and Smith
+    url: https://doi.org/10.4171/rmi/251
+    locator: Thm 1.1, pp. 94–96
+  - label: M. Ortel, W. Smith, Proc. Amer. Math. Soc. 104 (1988); the conjecture on the arguments of extremal dilatations
+    url: https://doi.org/10.1090/S0002-9939-1988-0962819-2
+    locator: p. 499
+  - label: F. Pérez-González, J. C. Ramos Fernández, Rev. Colombiana Mat. 38 (2004); univalent case for p ≥ 1, β > 2p − 1, and the examples of failure
+    url: https://revistas.unal.edu.co/index.php/recolma/article/view/94307
+    locator: p. 18, (2); Teorema 1.1
+  - label: F. Pérez-González, J. C. Ramos Fernández, J. Aust. Math. Soc. 86 (2009); the question restated, and the open range 2p − 2 ≤ β ≤ 2p − 1
+    url: https://doi.org/10.1017/S1446788708000517
+    locator: p. 234; Thm 1.2
+  papers:
+  - bergman-angular-mass
+  target: bergman-angular-mass-2
+  progress: full
+  result: solved
+  short_title: 'Bergman functions with f(0) = 0: every sector with vertex 0 carries a fixed part of ∫|f|dA, without univalence; the Ortel–Smith conjecture on extremal dilatations'
   keywords:
   - Bergman space
-  - angular mass
-  - Marshall-Smith inequality
-  - Ortel-Smith
-  - reproducing kernels
-  - sectors
-  recorded: 2026-12-09 10:01 PT
-  recorded_commit: 6b24b6b
+  - angular distribution of mass
+  - Marshall–Smith inequality
+  - preimages of sectors
+  - weighted Bergman spaces
+  - univalent functions
+  - normal families
+  - extremal quasiconformal mappings
+  - extremal dilatation
+  - Ortel–Smith conjecture
+  recorded: '2026-12-22 00:19 PT'
 - id: N063
   slug: matching-or-transport-to-gef-zeros-and-to-s-g-wi
   title: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$
@@ -1965,7 +1983,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log|f| − |z|²/2, has degree at least two. So every configuration of basins with a vertex of degree one is excluded, for example a loop with a pendant edge inside whose inner face is a basin, although it satisfies all the trivial restrictions. The reason is a theorem on the Neumann problem: on a simply connected plane domain D of finite area the solution of ΔV = −2 with zero normal derivative and one point sink on the boundary has no critical point; it decreases strictly along every hyperbolic geodesic that ends at the sink, and |∇V(z)| ≥ ½ dist(z, ∂D). The proof is short: an explicit sum of squares in the coefficients of the conformal map. The restriction does not follow from plane topology or from a count of areas and fluxes, because the theorem fails for two sinks, for other source densities and for large domains on the sphere. What is not excluded: with positive probability, hence almost surely infinitely often, the skeleton has isthmuses (this refutes one half of a conjecture in the project''s earlier paper) and vertices of degree exactly two; so exactly the degrees ≥ 2 occur. If one forgets which faces are basins, there is no restriction: every finite plane multigraph occurs as a subgraph (proof checked by a second reader). New as far as we can tell; the configuration for degree two was known from the double edges in the project''s paper on neighbouring basins. The earlier results of the project (structure of the skeleton, realisation of stable configurations, wheels, tilings, the configuration Θ) remain valid; the paper on them was written before this result. Open: a complete description of the configurations that occur, in particular whether every admissible configuration without a vertex of degree one occurs'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log|f| − |z|²/2, has degree at least two. So every configuration of basins with a vertex of degree one is excluded, for example a loop with a pendant edge inside whose inner face is a basin, although it satisfies all the trivial restrictions. The reason is a theorem on the Neumann problem: on a simply connected plane domain D of finite area the solution of ΔV = −2 with zero normal derivative and one point sink on the boundary has no critical point; it decreases strictly along every hyperbolic geodesic that ends at the sink, and |∇V(z)| ≥ ½ dist(z, ∂D). The proof is short: an explicit sum of squares in the coefficients of the conformal map. The restriction does not follow from plane topology or from a count of areas and fluxes, because the theorem fails for two sinks, for other source densities and for large domains on the sphere. What is not excluded: with positive probability, hence almost surely infinitely often, the skeleton has isthmuses (this refutes one half of a conjecture in the project''s earlier paper) and vertices of degree exactly two; so exactly the degrees ≥ 2 occur. This is a restriction on finite parts whose faces are known: for finite subgraphs without the information which faces are basins it excludes nothing. New as far as we can tell; the configuration for degree two was known from the double edges in the project''s paper on neighbouring basins. The earlier results of the project (structure of the skeleton, realisation of stable configurations, wheels, tilings, the configuration Θ) remain valid; the paper on them was written before this result. Open: a complete description of the configurations that occur, in particular whether every admissible configuration without a vertex of degree one occurs. The weaker version of the question, for finite subgraphs without marked faces, is not settled by this result'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: F. Nazarov, M. Sodin, Proc. ICM 2010, Vol. III; repeats the question as open
@@ -1994,8 +2012,7 @@ problems:
   - point sink
   - conformal mapping
   - realisation with positive probability
-  recorded: '2026-12-22 00:15 PT'
-  recorded_commit: 'ef60b151'
+  recorded: '2026-12-22 00:19 PT'
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere
@@ -4479,28 +4496,36 @@ problems:
   year: 2006
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, negative): the two-step real-variable method of Mashreghi-Nazarov-Havin and Vasilyev (find a majorant whose Hilbert transform has derivative bounded above, then apply the real-variable admissibility theorem) cannot prove the Beurling-Malliavin energy theorem: there are weights of finite energy and finite logarithmic integral with no such majorant (new as far as we can tell); a one-sided extension of Vasilyev''s class of admissible weights (known in substance). Open: a real-variable proof of the energy theorem; a quantized replacement for the majorant step is identified'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. The energy theorem of Beurling and Malliavin has a proof in the pattern of Mashreghi, Nazarov and Havin by real-variable means only. If Ω = |log ω| ≥ 0 has a finite logarithmic integral and Ω/x has finite energy, then for every σ > 0 and every q < ∞ there is a non-zero f ∈ L² with spectrum in [0, σ] such that f/ω ∈ L^p for all 1 ≤ p ≤ q and |f| ≤ C_ε ω_ε for every ε > 0; so every regularized majorant ω_ε is fully admissible. The proof consists of an explicit majorant Ω₁ of Ω (dyadic cells, a finite recursion in each cell, logarithmic caps) whose Hilbert transform satisfies (hΩ₁)′ ≥ −η, a bound from below only; of a test for such majorants that needs no bound from above, because Ω₁ exceeds its Poisson averages exactly where that bound fails; and of the formula of the source for f. No function of a complex variable, harmonic extension, potential theory, Dirichlet integral or compactness argument is used. New as far as we can tell; one-sided majorants were known in potential-theoretic form (Koosis 1983; Makarov and Poltoratski 2010). Theorem BM1 for Lipschitz Ω follows as well. Earlier results that stay on the sheet: for some weights of finite energy no majorant has (hΩ₁)′ bounded above, so the method in its original form cannot prove the energy theorem; and a one-sided extension of Vasilyev''s class of admissible weights (known in substance)'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
+  - label: P. Koosis, Ann. Inst. Fourier 33 (1983) — for even continuous weights of finite energy the least superharmonic majorant is finite, and the Hilbert transform of its boundary values has derivative bounded from below (potential theory)
+    url: https://doi.org/10.5802/aif.905
+    locator: § 2, Lemma 5; § 5
+  - label: N. Makarov, A. Poltoratski, Invent. Math. 180 (2010) — one-sided majorants from an extremal problem in the Dirichlet space (complex analysis)
+    url: https://doi.org/10.1007/s00222-010-0234-2
+    locator: § 5.1–5.2
   - label: L. Jin, R. Zhang, Math. Ann. 376 (2020) — effective form of the real-variable argument for weights whose Hilbert transform has a small Lipschitz constant
     url: https://arxiv.org/abs/1710.00250
     locator: Thm 3.2
   - label: P. Lissy, arXiv preprint (2025) — explicit multipliers for weights with Hölder continuous logarithm
     url: https://arxiv.org/abs/2502.04859
     locator: Thm 1.3
-  target: bm-energy-real-variable
-  progress: partial
-  result: partial
-  short_title: Real-variable Beurling-Malliavin energy theorem - the two-step method cannot reach finite energy
+  target: beurling-malliavin-real-variable
+  progress: full
+  result: solved
+  short_title: Real-variable proof of the Beurling–Malliavin energy theorem
   keywords:
   - Beurling-Malliavin theorem
+  - energy theorem
   - admissible majorants
   - Hilbert transform
+  - real-variable methods
   - logarithmic integral
   - Dirichlet energy
   - Paley-Wiener spaces
-  recorded: '2026-12-08 15:54 PT'
-  recorded_commit: 'aaeca029'
+  - dyadic decomposition
+  recorded: '2026-12-22 00:19 PT'
 - id: N152
   slug: does-the-set-of-respectable-matrix-functions-hav
   title: Does the set of respectable matrix functions have nonempty interior in L^p?
@@ -4879,13 +4904,13 @@ problems:
   year: 2006
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the first lower bound beyond the trivial one: for an explicit datum of size M the gradient starts to grow at the exact rate M/8 - 4/3, so G(M) > 1 for M > 32/3 (on the torus and on the plane); for M below 0.0608 nothing grows (known in substance); and G(M) tends to infinity on the torus, without a rate, by rescaling to vanishing viscosity and transferring inviscid gradient growth of Drivas, Elgindi and Jeong (this step depends on their corrected 2026 version, which is unrefereed); a Type-I inviscid blow-up would give polynomial growth of G; open: the true growth of G'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a lower bound beyond the trivial one: for an explicit datum of size M the gradient starts to grow at the exact rate M/8 - 4/3, so G(M) > 1 for M > 32/3 (on the torus and on the plane); for M below 0.0608 nothing grows (known in substance); and G(M) tends to infinity on the torus, without a rate, by rescaling to vanishing viscosity. For the last statement there are two independent routes: from the gradient growth theorem of Drivas, Elgindi and Jeong for the inviscid equation (this route depends on their corrected 2026 version, which is unrefereed), and from the finite-time blow-up theorem of Silvestre for the inviscid equation (N169; preprint of December 2026, unrefereed, proof checked twice by this project); a Type-I inviscid blow-up would give polynomial growth of G; open: the true growth of G'
   openness_file: catalog/openness/F_operators_pde.md
-  target: sqg-gradient-growth
   status_refs:
   - label: H. Choi, Nonlinearity 36 (2023); single-exponential gradient bound on ℝ², so the double exponential is not sharp
     url: https://doi.org/10.1088/1361-6544/acc2a6
     locator: Main Theorem 2
+  target: sqg-gradient-growth
   progress: partial
   result: partial
   short_title: Lower bounds for gradient growth in the critical SQG equation
@@ -4897,8 +4922,7 @@ problems:
   - small-scale creation
   - nonlinear maximum principle
   - lower bounds
-  recorded: 2026-12-07 14:41 PT
-  recorded_commit: 7bfec4e
+  recorded: '2026-12-22 00:19 PT'
 - id: N166
   slug: the-wat-conjecture
   title: The WAT conjecture
@@ -4983,20 +5007,31 @@ problems:
   source: Kiselev–Nazarov–Shterenberg, Blow up and regularity for fractal Burgers equation, Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008), arXiv:0804.3549
   source_short: Kiselev–Nazarov–Shterenberg
   year: 2008
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Positive answer for smooth periodic data. L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version of 14 December 2026, 56 pages, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon preprint 2612.02082v1, same text; unrefereed, and the author writes that he does not intend to submit it to a journal; automated assistance disclosed by the author), Theorem 1.1: there is θ₀ ∈ C^∞(𝕋²) with zero average such that the maximal time of existence T_* of the smooth solution of θ_t + u·∇θ = 0, u = ∇^⊥(−Δ)^{−1/2}θ, is finite; in particular the integral of ‖∇θ(t)‖_∞ over [0, T_*) is infinite. One can take θ₀ even, with a strict maximum at 0, where all derivatives of positive order vanish. Hence limsup ‖θ(t)‖_{H^s} = ∞ as t → T_* for every s > 2. The complete proof was read line by line by two independent readers of this project (2026-12-21; catalog/recheck/deep_check_N169_A.md and catalog/recheck/deep_check_N169_B.md); no gap found, no statement had to be changed. The status does not rest on a computation or on the public machine-checked formalization. No objection was found. Compactly supported data on the plane are not treated there; two later manuscripts that claim this case (X. Xu; Z. Wang) are unrefereed and were not checked. The curator is not an author.'
+  our_status: 'found already solved in the literature (Silvestre, preprint, preliminary version of 14 December 2026, Theorem 1.1; proof checked independently twice by this project). There is a smooth periodic initial datum with zero average for which the solution of the inviscid surface quasi-geostrophic equation becomes singular in finite time; there are such data that are arbitrarily small in every C^m. The datum is not explicit, and neither the first singular time nor the place nor the profile of the singularity is determined. No result of our own. Not covered by the theorem: compactly supported data on the plane, for which two manuscripts of December 2026 claim the same (unrefereed, not checked by us)'
   openness_file: catalog/openness/F_operators_pde.md
-  status_refs:
-  - label: L. Silvestre, preliminary version, Dec 2026 (also Hexagon 2612.02082v1); produced using AI, not to be submitted, unrefereed; claims a C^∞ zero-mean datum on the torus with finite-time blow-up
+  solution_refs:
+  - label: L. Silvestre, Formation of singularities for the surface quasi-geostrophic equation (14 December 2026; preprint, preliminary version, unrefereed; also Hexagon 2612.02082v1)
     url: https://math.uchicago.edu/~luis/sqg.pdf
-    locator: Thm 1.1; §1.3
-  - label: X. Xu, preprint, version 1.1 (21 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author); claims finite-time blow-up on the plane from compactly supported smooth data, using the strip estimates of Silvestre
+    locator: Theorem 1.1
+  status_refs:
+  - label: 'X. Xu, preprint, version 1.1 (21 December 2026; claimed, unrefereed, not checked by this project; automated assistance disclosed by the author): finite-time blow-up on the plane from compactly supported smooth data'
     url: https://doi.org/10.5281/zenodo.25499189
     locator: Theorem 1
-  - label: Z. Wang, preprint (21 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author); the same claim for the plane, and short lifespan near every even Schwartz function
-    url: https://doi.org/10.5281/zenodo.25473357
+  - label: 'Z. Wang, preprint, version of 22 December 2026 (claimed, unrefereed, not checked by this project; automated assistance disclosed by the author): the same for the plane, and arbitrarily short lifespan near every even Schwartz function'
+    url: https://doi.org/10.5281/zenodo.25514305
     locator: Theorems 1.1, 1.2
+  short_title: 'Finite-time blow-up for the inviscid surface quasi-geostrophic (SQG) equation: there are smooth periodic initial data whose solution becomes singular in finite time'
+  keywords:
+  - surface quasi-geostrophic equation
+  - finite-time blow-up
+  - singularity formation
+  - active scalar equations
+  - small-scale creation
+  - shear flow instability
+  - continuation criterion
+  - fixed point argument
 - id: N170
   slug: uniqueness-of-rough-data-l-p-solutions-of-the-cr
   title: Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation

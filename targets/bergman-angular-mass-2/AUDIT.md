@@ -8,7 +8,7 @@ The question (Marshall–Smith 1999; Nazarov–Sodin 2004, Section 1): does ∫_
 | File | md5 | Time |
 |---|---|---|
 | `constructor_A.md` (audited version) | 98323cd9d5dea122d06702be29531e0d | 21:23 PT, 21 Dec |
-| `constructor_A.md` (with Section 14, errata) | 23a4219df722bff233d7e025e2a22a97 | 00:14 PT, 22 Dec |
+| `constructor_A.md` (with Section 14, errata) | c626b9304a56593724f6d386258a52b4 | 00:19 PT, 22 Dec |
 | `constructor_A2.md` (additions, corrected after the audit) | 881eda470691f54600fbd6818f74dd96 | 22:47 PT, 21 Dec |
 | `blind_statements_A.md` (its reference for Krushkal is wrong, see E5) | 6f3feaf7061566018c356f67e867fce4 | 21:15 PT, 21 Dec |
 | `blind_reconstruction_A.md` | 435de9d77d2e1f5eb9f029ea15719d59 | 22:30 PT, 21 Dec |
@@ -19,10 +19,10 @@ The question (Marshall–Smith 1999; Nazarov–Sodin 2004, Section 1): does ∫_
 ## Verdict (22 December 2026, 00:14 PT): VERIFIED
 - **Blind reconstruction A, level 1 (22:30 PT, 21 Dec): VALID**, all claims (Theorems 1, 2(a), 2(b), Corollary 3), from the statements alone, with complete own proofs. The step that excludes the escape of mass to the circle is different: a local inequality with an error term, averaged over all hyperbolic discs, in place of the count of bad boxes; subordination in place of Kolmogorov's inequality; other functions in (b), 1 − ((1+rz)/(1−rz))^α. It answers "yes" to the question whether Theorem 1 settles the sheet.
 - **Hostile audit A (23:46 PT, 21 Dec): VALID**, all claims, equality in (b) included; VALID WITH FIXES for the sections on credits, literature and sheet text (seven fixes). A second proof of Lemma 1(i). No counterexample: explicit families, optimized polynomials up to degree 64, functions with infinitely many separated scales; the threshold of Theorem 2 is visible for p = 2 and for β = −1/2.
-- **Third reading** (at the recording; the recorder is the hostile auditor, who opened the blind reconstruction only after the audit was final): the complete blind reconstruction read line by line, no gap, same statements. The proof on the sheet is a third variant (the average is taken over the affine maps of the half-plane, where it is an exact change of variables, as in the draft of the paper). It was checked line by line by the recorder and by the auditors of the paper.
+- **Third reading** (at the recording; the recorder is the hostile auditor, who opened the blind reconstruction only after the audit was final): the complete blind reconstruction read line by line, no gap, same statements. The proof on the sheet is a third variant (the average is taken over the affine maps of the half-plane, where it is an exact change of variables, as in the draft of the paper). It was checked line by line by the recorder and by the second auditor of the paper.
 
 ## Fixes (all applied: Section 14 of `constructor_A.md`, E1–E7, and the sheet)
-E1 credit for Theorem 2(b), p ≥ 1. E2 known cases of Theorem 2(a), open questions of the literature that it answers. E3 a hypothesis in the short proof. E4 class of functions in the weighted inequality. E5 references for the theorem on extremal dilatations (Hamilton; Krushkal, Siberian Math. J. 10 (1969)). E6 the printed text of Marshall and Smith has κ = k·f̄/|f|. E7 notation.
+E1 credit for Theorem 2(b), p ≥ 1. E2 known cases of Theorem 2(a), open questions of the literature that it answers. E3 a hypothesis in the short proof. E4 class of functions in the weighted inequality. E5 references for the theorem on extremal dilatations (Hamilton; Krushkal, Siberian Math. J. 10 (1969), for constant modulus). E6 the printed text of Marshall and Smith has κ = k·f̄/|f|. E7 notation.
 **Complement 1** (stronger Corollary 3: the essential range of κ contains the circle {|w| = ‖κ‖_∞}) has two independent proofs, by the hostile auditor (`audit_hostile_A.md`, Section 5) and by the second auditor of the paper, who had not seen that report; it is on the sheet. **Complement 2** (δ(ε) ≤ 24ε² for ε ≤ 1/8) is due to the second auditor of the paper and was checked by the recorder.
 
 ## What is known and what is new

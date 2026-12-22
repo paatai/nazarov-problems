@@ -8,6 +8,11 @@ reconstruction in `blind_statements_A.md`, ideas in `SKETCH.md`, numerical check
 sampling lattice (Theorem 2) and a version for measurable exceptional sets away from the ends (Corollary 3). For real exponents the
 result was known (Borwein–Erdélyi, Math. Ann. 316 (2000)); this should also be recorded on the sheets N234 and N129.
 
+**Addendum (00:50 PT).** `constructor_A2.md`: an $L^1$ form of Theorem 1 ($|f(0)|\le Cn^{3/2}e^{Cna}\int_{E_a}|f|$), the bound
+$|f(0)|\le Cn\sup_{[-1,1]\setminus E}|f|$ for every measurable $E$ with $|E|\le1/(256n)$, an example showing that Theorem 2 needs a
+condition on the holes, and two related results (Nazarov's interpolation Turán lemma, Proposition 4.4 of the 1993 paper; a two-sided
+power-sum theorem of Halász quoted in the Encyclopedia of Mathematics) that do not affect novelty.
+
 **Next step for other workers.** Hostile audit and blind reconstruction of this target.
 
 **Where it stops (relevant for N234).** The multiplier $|\Phi|^2$ that carries the $n$ prescribed zeros has spectral width about $8n$, and the

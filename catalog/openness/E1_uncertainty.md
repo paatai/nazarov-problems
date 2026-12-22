@@ -353,6 +353,7 @@
   - WebSearch "Nazarov Bang solution coefficient problem U(T) large space" (5, paraphrased); "coefficient problem uniformly convergent Fourier series Bessel system Kislyakov correction" (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Bang's argument needs a metric projection onto the unit ball of the target space, which is not explicit for U(𝕋), and the correction theorem loses |log a_j|^{γ/2};
   suggested angle=run Bang's functional with the L^∞ truncation and correct to U(𝕋) with a loss that is summable over dyadic blocks of (a_j).
+- 2026-12-22 (project result, `targets/large-spaces-2/AUDIT.md`): status word unchanged, STILL OPEN. Asked for all β > 0, the question is equivalent to its version for finite systems with a bound C(β), and it has the same answer for U(𝕋) and for the space of functions with bounded partial sums. No bound for finite systems is known. Earlier positive cases of the project: `targets/u-large-bang/AUDIT.md`.
 
 ### P014-Q2: Is H^∞(𝔻) large in H²(𝔻)?
 - Statement: Let ψ_j ∈ H² be a Bessel system with constant 1 and ‖ψ_j‖_{(H^∞)*} ≥ β > 0, and let (a_j) satisfy Σ a_j² = 1. Is there F ∈ H^∞ with |(F, ψ_j)_{H²}| ≥ a_j for all j?
@@ -374,6 +375,7 @@
 - Searches done (all 2026-12-06): as for P014-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (finite-dimensional counterexample search); key difficulty=one needs spaces where the averaged dual condition holds uniformly but no single f handles all coordinates;
   suggested angle=search families of finite-dimensional normed spaces (ℓ^∞-sums, polytopal norms) numerically, using convex optimisation for the dual constant and combinatorial search for the coefficient constant.
+- 2026-12-22 (project result, second pass, `targets/large-spaces-2/AUDIT.md`): status word unchanged, STILL OPEN. For complex scalars the conjecture is true if X = Y*, ψ_j ∈ Y and Y is 2-uniformly PL-convex (L^p, 2 ≤ p ≤ ∞, von Neumann algebras); for all X the dual condition gives largeness outside a set of indices of arbitrarily small mass; for homogeneous spaces on 𝕋 only the finite-dimensional core is left. For H^∞ and the disc algebra the conjecture holds by the answer to N140 (`targets/hinf-large/AUDIT.md`). Searches of 21–22 December 2026 (arXiv, Crossref, web, the list of works citing Ball's complex plank paper, one server for unrefereed preprints): no later work on the conjecture. Related, not cited before: K. M. Ball, Bull. London Math. Soc. 33 (2001), 433–442 (complex Hilbert spaces, best constant); W. J. Davis, D. J. H. Garling, N. Tomczak-Jaegermann, J. Funct. Anal. 55 (1984), 110–150.
 
 ### P014-Q4: Is largeness determined by finite subsystems?
 - Statement: Let X ↪ L²(T) be a Banach space and {ψ_j} an orthonormal system. Suppose there is C such that for every finite J and every (a_j)_{j∈J} with Σ a_j² = 1, some F ∈ X with ‖F‖_X ≤ C satisfies |(F, ψ_j)| ≥ a_j for j ∈ J. Must X be large for the whole system?
@@ -387,6 +389,7 @@
 - Searches done (all 2026-12-06): as for P014-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=passing from the L²-closure of the ball (e.g. L^∞ for C(T)) back to X needs an approximation principle specific to X;
   suggested angle=adapt the C(T) argument of P014 (finite convex hulls of the truncation ball plus a weighted Bang functional) to U(𝕋) and the disc algebra; or build a counterexample in a space whose ball is L²-dense in a larger L²-closed ball but lacks a uniform approximation property.
+- 2026-12-22 (project result, second pass, `targets/large-spaces-2/AUDIT.md`): status word unchanged, STILL OPEN. For homogeneous Banach spaces on 𝕋 finite largeness implies largeness if it is stable under small perturbations of the system; so a uniform constant for all finite Bessel systems with ∫|ψ_j| ≥ β′ gives largeness for all infinite ones with ∫|ψ_j| ≥ β > β′. For the disc algebra the answer is yes for all Bessel systems, by the answer to N140; for the characters it is yes in every homogeneous space (known argument, on the sheet). Open for a single general system, already for U(𝕋).
 
 ### P022-Q1: Bounding the Bang degree by the degree or by the Bernstein degree
 - Statement: Bound the Bang degree 𝔫_f of a polynomial of degree d (in a suitable Denjoy–Carleman normalization) by a function of d. Likewise, bound the Bang degree of a function analytic and bounded in a neighbourhood G of [0, 1] by a function of its Bernstein degree 𝔅_f([0,1], G) = log(‖f‖_G/‖f‖_{[0,1]}).

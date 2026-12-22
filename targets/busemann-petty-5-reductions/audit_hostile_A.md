@@ -3,9 +3,10 @@ Curated by Paata Ivanisvili
 # Hostile audit A of `constructor_A.md` (N112, the fifth Busemann–Petty problem: three reductions)
 
 **Target:** `targets/busemann-petty-5-reductions/constructor_A.md`, md5 3443450b81a223a15113c9b6a61c394a (unchanged at the end of the audit).
-**Time:** 21 December 2026, 23:40 PT, to 22 December 2026, 00:15 PT.
+**Time:** 21 December 2026, 23:40 PT, to 22 December 2026, 00:18 PT.
 **Read:** the target, `MAIN_READY.txt`, `code_A/`, the sheet N112, the N112 part of `catalog/recheck/sweep2_D.md`, and item S1 of `targets/bonnesen-constant-sections/audit_hostile_A.md`. No `blind_*` file of the target was opened.
 **Own programs:** `code_audit_A/` (independent of `code_A/`).
+**Not covered:** `constructor_A2.md`, which appeared in the folder at 00:11 PT.
 
 ## 1. Verdicts
 
@@ -33,17 +34,17 @@ I found no mathematical error in Sections 1–4. The problem N112 stays open.
 - *2006.* Z. Mustafaev, J. Inequal. Pure Appl. Math. 7 (2006), Art. 19, pp. 8–9. Problem 5.1: is r(B) ≤ 1 for the Busemann isoperimetrix, with equality only for ellipsoids? Problem 5.2: "a) Does there exist a centered convex body K in ℝ^d such that λ_{d−1}(K∩u^⊥)λ₁(K|l_u)/λ(K) > 2ε_{d−1}/ε_d for each u ∈ S^{d−1}? b) Is it true that … = 2ε_{d−1}/ε_d holds for each u ∈ S^{d−1} only when K is an ellipsoid?"
 - *2010.* H. Martini, Z. Mustafaev, J. Inequal. Appl. 2010, Art. 697954, Problem 5: the same question as a), followed by "Our guess is that such a body does not exist."
 - *2011.* Theorem 4 and Corollary 5 of Colloq. Math. 123 claim the negative answer. *2012:* Proposition 7 of Colloq. Math. 127 uses it.
-- *2019–2025.* The later papers (J. Math. Inequal. 13 (2019), Theorem 6; Math. Inequal. Appl. 25 (2022), before Theorem 4.4; Aequationes Math. 99 (2025), Section 1) treat the question as open again. I found no published correction.
+- *2019–2025.* The paper J. Math. Inequal. 13 (2019) no longer uses the claim (its Theorem 6 is only an equivalence). The papers Math. Inequal. Appl. 25 (2022), before Theorem 4.4, and Aequationes Math. 99 (2025), Section 1, call the question open. I found no published correction.
 
 For d = 3 the quotient is 2h_KA_K/|K| and the right-hand side is 3/2. So Theorem C answers 5.2 a) and Problem 5 of 2010 with **yes**, and 5.1 with **no**. The equality case of Fei's Theorem 1 (or (B1)) answers 5.2 b) for d = 3 with **yes**.
 
-**S3. A related deposit is not cited.** E. Badalov, *Busemann self-area below the Euclidean value in dimension three*, figshare, 2 December 2026, DOI 10.6084/m9.figshare.35184340 (unrefereed, automated assistance disclosed by the author). It gives analytic bodies near the ball with π∫_{∂K}dS/A_K < 4π, against the conjectured lower bound (Thompson; Álvarez Paiva–Thompson 2004, Section 6.2; Martini–Mustafaev 2012, Conjecture 9).
+**S3. A related deposit is not cited.** E. Badalov, *Busemann self-area below the Euclidean value in dimension three*, figshare, 2 December 2026, DOI 10.6084/m9.figshare.35184340 (unrefereed, automated assistance disclosed by the author). It gives analytic bodies near the ball with π∫_{∂K}dS/A_K < 4π, against the conjectured lower bound (Álvarez Paiva–Thompson 2004, Section 6.2; Martini–Mustafaev 2012, Conjecture 9).
 - *It does not contain Theorem C.* If h_KA_K ≥ m|K| for all u, then π∫dS_K/A_K ≤ (π/(m|K|))∫h_KdS_K = 3π/m, which is < 4π for m > ¾. So Theorem C implies such an area statement. The converse fails, because an area below 4π controls only an average of 1/(h_KA_K). Indeed the bodies of the deposit, with the radial function 1+tP₆, do not have the property of K₀: the first-order term of h_KA_K/(¾|K|) − 1 is t(1+2r₆)P₆ = (3/8)tP₆ (r₆ = P₆(0) = −5/16), which changes its sign. So min_uh_KA_K < ¾|K| for small t ≠ 0.
 - For K₀ the exact value is (466640/116723)π = 3.99784…π. This remark is mine. By hand: 3(6968/9060 + 5103·242/2191455), from the cone volumes 5103/800 (24 triangles) and 6968/800 (12 hexagons).
 
 ### Minor
 
-**m1. Limits of Theorem A (remark mine).** (A1)–(A3) use (1) only for S_K-almost every direction. So they hold for every polytope whose product h_KA_K is constant on the facet normals. Exact checks: the cube [−1,1]³ has C = 4, ψ = 4(Σ|x_i| − max|x_i|) ≥ 0, D²ψ(rK) = 0 and ψ ≠ 0. The octahedron and the rhombic dodecahedron (C = ¾|K|) behave in the same way. Hence (A1) and (A2) alone can never give ψ = 0; a proof must use (1) at other directions. This should be said next to the claim.
+**m1. Limits of Theorem A (remark mine).** The inequality ψ ≥ 0, (A2) and the equivalences (A3) need (1) only for S_K-almost every direction (for ψ ≥ 0 and (ii) ⇒ (i) one passes to limits of boundary points). So they hold for every symmetric polytope whose product h_KA_K is constant on the facet normals. Exact checks: the cube [−1,1]³ has C = 4, ψ = 4(Σ|x_i| − max|x_i|) ≥ 0, D²ψ(rK) = 0 and ψ ≠ 0. The octahedron and the rhombic dodecahedron (C = ¾|K|) behave in the same way. Hence ψ ≥ 0 and (A2) alone can never give ψ = 0; a proof must use (1) at other directions. This should be said next to the claim.
 
 **m2. State the trap explicitly.** Theorem 4 of the 2011 paper (min ≤ ¾|K|) together with Fei's Theorem 1 (max ≥ ¾|K|, equality only for ellipsoids) would "solve" Problem 5 in ℝ³ in one line. Theorem C shows that the first ingredient is false.
 
@@ -67,7 +68,7 @@ For d = 3 the quotient is 2h_KA_K/|K| and the right-hand side is 3/2. So Theorem
 - *(B1).* T = C^{−1}K, h_{ΠT} = C^{−2}h_{ΠK}, ∫_K‖y‖_Kdy = ¾|K|. Correct. Equality: ∫_Kψ = 0 and ψ ≥ 0 continuous give ψ = 0. Correct.
 - *(B2).* Busemann (1953): |IK| ≤ (κ₂³/κ₃)|K|² = (3π²/4)|K|², equality only for centred ellipsoids. Iriyeh–Shibata, Theorem 1.1: |K||K°| ≥ 32/3, equality only if K or K° is a parallelepiped. So the two equality cases exclude each other and the inequality is strict; 9π²/128 = 0.69396, cube root 0.8853.
 - *(F) against its source.* Proposition 3 of Fei (Zenodo 25217521, one version, read completely) is the same statement. Section 3 uses the same frame (U,V,Z) and the same forms with the same signs. It adds the submanifold and disintegration details, the orientation in Lemma 1 and the smoothing step.
-- *Section 3, own derivation.* I recomputed: the dual basis; (3.1) y×(z×v) = z; (3.3) z×(x×y) = −y; the period 2; (3.4) with the determinants ±1; (3.5) and (3.6) with θ decreasing; (3.7); (3.8); (3.9) and (3.10) from Uv = ⟨Uv,x⟩z + ks; (3.11); the parity under φ₁; (3.12); Lemma 2. In Lemma 1 both fibre orientations are given by (3.1), and det(z,s,v−az) = −1 in both cases, so Φ preserves the orientation. In 3.1 the smoothing over SO(3) gives even smooth gauges, and all four operations are monotone, so the limits are uniform. No gap found. (F) is also invariant under GL(3), as it must be.
+- *Section 3, own derivation.* I recomputed: the dual basis; (3.1) y×(z×v) = z; (3.3) z×(x×y) = −y; the period 2; (3.4) with the determinants ±1; (3.5) and (3.6) with θ decreasing; (3.7); (3.8); (3.9) and (3.10) from Uv = ⟨Uv,x⟩z + ks; (3.11); the parity under φ₁; (3.12); Lemma 2. In Lemma 1 both fibre orientations are given by (3.1), and det(z,s,v−az) = −1 in both cases, so Φ preserves the orientation. In 3.1 the smoothing over SO(3) gives even smooth gauges, and K ↦ IK, L ↦ L°, T ↦ ΠT preserve or reverse inclusions and are homogeneous, so the limits are uniform. No gap found. (F) is also invariant under GL(3), as it must be.
 - *Numerical test of the exact identity* (`fei_identity.py`; floating point, not a proof): 8 − 8∫_Kh_{ΠT} against the remainder ∫_M[(Uf)² − kf²]Ω, where f is obtained from the ODE (3.11), and ∫_Mω∧dω computed from D²H.
 
 | Body | 8∫_Kh_{ΠT} (from D²H) | 8∫_Kh_{ΠT} (from projections) | 8 − 8∫ | remainder |
@@ -133,8 +134,8 @@ checked. In the other direction $C<0.886\,|K|$, by Busemann's intersection inequ
 product \cite{IS20}.
 (c) The inequality $\min_uh_K(u)\,|K\cap u^\perp|\le\frac34|K|$, which would settle the problem in $\R^3$, is \emph{false} for general
 origin-symmetric convex bodies: for the convex hull of $(\pm40,\pm40,\pm40)$ and of all permutations of $(\pm70,0,0)$ and $(\pm53,\pm27,\pm27)$ the
-minimum is $\frac{2191455}{2921182}|K|>\frac34|K|$ (proved by hand and in exact arithmetic). This answers for $d=3$ a question of Mustafaev
-\cite[Problem~5.2\,a)]{Mus06} and of Martini and Mustafaev \cite[Problem~5]{MM10}, who expected that no such body exists. It contradicts
+minimum is $\frac{2191455}{2921182}|K|>\frac34|K|$ (proved by hand and in exact arithmetic). For dimension $3$ this answers a question of Mustafaev
+\cite[Problem~5.2\,a)]{Mus06} and of Martini and Mustafaev \cite[Problem~5]{MM10}, who expected that no such body exists, and it contradicts
 Theorem~4 and Corollary~5 of \cite{MM11} and the expectation in \cite[\S1]{MMZ25}. (Theorem~4 of \cite{MM11} and Fei's theorem together would
 settle Problem~5 in $\R^3$; this route is closed.) In the norm with this unit ball the unit sphere has the Busemann area $\frac{466640}{116723}\pi$,
 less than the value $4\pi$ for ellipsoids; that $4\pi$ is not the minimum was shown before, with another body, by Badalov \cite{Bad26}.
@@ -170,7 +171,7 @@ DOI 10.6084/m9.figshare.35184340.
 1. **S1:** credit "ψ ≥ 0, and ψ = 0 iff ellipsoid" to Petty and Martini (1989) in Sections 0, 5, 6 and 9; drop the claim that the target makes item (a) independent of a preprint by a new argument.
 2. **S2:** cite Mustafaev 2006 (Problems 5.1 and 5.2) and Martini–Mustafaev 2010 (Problem 5) as the source of the question in Theorem C; mention Proposition 7 of the 2012 paper.
 3. **S3:** cite Badalov 2026 and state the relation (area below 4π is implied by C, not conversely).
-4. **m1:** add the remark that the cube satisfies (A1) and (A2) with ψ ≠ 0.
+4. **m1:** add the remark that the cube satisfies ψ ≥ 0 and (A2) with ψ ≠ 0.
 5. **m2–m4:** the trap, the credit for the rhombic dodecahedron, the two wordings.
 
 All fixes are specified above. None of them changes a proof. If the sheet text of Section 8 is used, fixes 1–5 are done for the sheet; for the target file an errata section in `AUDIT.md` is enough.

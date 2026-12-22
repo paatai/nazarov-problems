@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+delta=0.08 kappa=0.1598  zeta0=0.03 X0=21.75 stages=5 gap=10 nodes=256 bits=340
+side +1 stage 0 X=21.75 zeta=3.09e-02 sup|rho|=4.8799e-24 mean=2.0e-44 tail=3.6e-45 quad=e/(kap zeta)^4=8.2e-15 [3s]
+side -1 stage 0 X=21.75 zeta=3.09e-02 sup|rho|=3.5632e-27 mean=5.5e-52 tail=4.3e-52 quad=e/(kap zeta)^4=6.0e-18 [7s]
+side +1 stage 1 X=31.75 zeta=6.25e-03 sup|rho|=2.9403e-25 mean=1.8e-39 tail=2.9e-33 quad=e/(kap zeta)^4=2.9e-13 [36s]
+side -1 stage 1 X=31.75 zeta=6.25e-03 sup|rho|=2.0875e-28 mean=1.0e-42 tail=1.8e-36 quad=e/(kap zeta)^4=2.1e-16 [60s]
+side +1 stage 2 X=41.75 zeta=1.26e-03 sup|rho|=4.7093e-27 mean=1.8e-39 tail=2.9e-33 quad=e/(kap zeta)^4=2.8e-12 [118s]
+side -1 stage 2 X=41.75 zeta=1.26e-03 sup|rho|=3.5759e-30 mean=1.1e-42 tail=2.1e-36 quad=e/(kap zeta)^4=2.1e-15 [170s]
+side +1 stage 3 X=51.75 zeta=2.56e-04 sup|rho|=4.5108e-29 mean=1.8e-39 tail=5.8e-34 quad=e/(kap zeta)^4=1.6e-11 [257s]
+side -1 stage 3 X=51.75 zeta=2.56e-04 sup|rho|=3.1361e-32 mean=1.1e-42 tail=4.1e-37 quad=e/(kap zeta)^4=1.1e-14 [355s]
+side +1 stage 4 X=61.75 zeta=5.17e-05 sup|rho|=2.2089e-31 mean=1.8e-39 tail=2.3e-35 quad=e/(kap zeta)^4=4.7e-11 [498s]
+side -1 stage 4 X=61.75 zeta=5.17e-05 sup|rho|=1.5025e-34 mean=1.1e-42 tail=1.7e-38 quad=e/(kap zeta)^4=3.2e-14 [566s]
+side +1 stage 5 X=71.75 zeta=1.05e-05 sup|rho|=4.7110e-34 mean=1.8e-39 tail=1.9e-37 quad=e/(kap zeta)^4=6.0e-11 [644s]
+side -1 stage 5 X=71.75 zeta=1.05e-05 sup|rho|=2.7652e-37 mean=1.1e-42 tail=1.4e-40 quad=e/(kap zeta)^4=3.5e-14 [735s]
+total time 735s

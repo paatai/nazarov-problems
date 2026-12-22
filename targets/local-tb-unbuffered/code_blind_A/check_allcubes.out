@@ -1,0 +1,2 @@
+T e_a - target, T* e'_a - target (away from the end): 2.0e-15 1.3e-15
+cuts tested: 14; max |T(V 1_{<=c}) + A chi| outside ball c+2: 7.1e-15 ; size on ball c+2: 29.6

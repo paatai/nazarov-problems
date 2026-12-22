@@ -1,0 +1,8 @@
+a=1 b=1 L=1 N=  8: max over the square of (cost +-1) - (cost |eps|<=1) = 0.04167 at p=0.250 q=0.250 (costs 0.54167, 0.50000)
+a=1 b=1 L=1 N= 16: max over the square of (cost +-1) - (cost |eps|<=1) = 0.04167 at p=0.250 q=0.250 (costs 0.54167, 0.50000)
+a=1 b=1 L=1 N= 24: max over the square of (cost +-1) - (cost |eps|<=1) = 0.04167 at p=0.250 q=0.250 (costs 0.54167, 0.50000)
+a=1 b=3 L=1 N=  8: max over the square of (cost +-1) - (cost |eps|<=1) = 0.16667 at p=0.750 q=0.750 (costs 0.66667, 0.50000)
+a=1 b=3 L=1 N= 16: max over the square of (cost +-1) - (cost |eps|<=1) = 0.16667 at p=0.750 q=0.750 (costs 0.66667, 0.50000)
+a=1 b=3 L=1 N= 24: max over the square of (cost +-1) - (cost |eps|<=1) = 0.16667 at p=0.750 q=0.750 (costs 0.66667, 0.50000)
+a=1 b=10 L=1 N=  8: max over the square of (cost +-1) - (cost |eps|<=1) = 0.87500 at p=0.500 q=0.500 (costs 1.87500, 1.00000)
+a=1 b=10 L=1 N= 16: max over the square of (cost +-1) - (cost |eps|<=1) = 0.87500 at p=0.500 q=0.500 (costs 1.87500, 1.00000)

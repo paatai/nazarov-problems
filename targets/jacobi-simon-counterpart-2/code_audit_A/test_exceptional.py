@@ -29,3 +29,25 @@ for name, rm in W.items():
     A = A / np.max(np.abs(np.polynomial.polynomial.polyval(np.linspace(-2, 2, 400), A)))
     for tau in (0.0, 0.8):
         print(name, f'tau={tau}', ' '.join(f'{v:.7f}' for v in run(A, theta, tau)))
+
+print()
+print('energy per site e(h) of the pure wave h cos(theta j), constant amplitude (smooth average over 40000 sites)')
+
+
+def density(A, theta, h, M=40000):
+    n = np.arange(1, M + 1)
+    x = lambda j: h * np.cos(theta * j)
+    p, q = 1 + x(2.0 * n) / 2, x(2.0 * n + 1)
+    d = H_density(A, p, q)
+    K = (len(d) - M) // 2
+    d = d[K:K + M]
+    w = np.sin(np.pi * (n - 0.5) / M) ** 8
+    return np.sum(w[60:-60] * d[60:-60]) / np.sum(w[60:-60])
+
+
+for name, rm in W.items():
+    A = weight(rm)
+    A = A / np.max(np.abs(np.polynomial.polynomial.polyval(np.linspace(-2, 2, 400), A)))
+    es = [density(A, theta, h) for h in (0.4, 0.2, 0.1, 0.05)]
+    print(name, 'e/h^4:', ' '.join(f'{e / h ** 4:.6f}' for e, h in zip(es, (0.4, 0.2, 0.1, 0.05))),
+          '  e/h^6:', ' '.join(f'{e / h ** 6:.4f}' for e, h in zip(es, (0.4, 0.2, 0.1, 0.05))))
