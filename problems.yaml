@@ -4519,6 +4519,7 @@ problems:
   - Hilbert cubes
   - random sets
   recorded: '2026-12-22 07:22 PT'
+  recorded_commit: 'cdbd8933'
 - id: N128
   slug: havin-s-question-log-integrability-for-zygmund-l
   title: 'Havin''s question: log-integrability for Zygmund-lacunary spectra'

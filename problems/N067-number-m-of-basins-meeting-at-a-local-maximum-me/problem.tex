@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -84,7 +77,7 @@ its Palm probability and expectation (the law seen from a typical local maximum)
   local maximum is $2\,\frac{\text{saddles}}{\text{local maxima}}=2\cdot\frac{4/3}{1/3}=8$, and writes \cite[Remark~6]{Ab22}:
   ``To provide an answer for the questions in [NSV] it is necessary to show the identities (1) and (2).'' (Identity (1) is
   the analogue for $\E N_z=8/3$, problem N065.)
-\item \emph{Reduction for the mean} (observation recorded in the project's openness check; not refereed). If almost surely no
+\item \emph{Reduction for the mean} (elementary observation, not from the literature). If almost surely no
   gradient curve joins two saddle points, then the two ascending gradient curves of each saddle end at local maxima, and these
   curves are the boundary curves of the basins (the edges of the skeleton, problem N068). Mass transport then gives that the
   mean number of boundary curves ending at a typical maximum is exactly $2\cdot\frac{4/(3\pi)}{1/(3\pi)}=8$. These curves cut
@@ -200,9 +193,9 @@ inequality $M(p)\ge|A(p)|/\pi$ and its use, the trees of crests, and cheap branc
 
 \smallskip\noindent\emph{Not asked, and open:} whether $\frac1m\log\P^0\{M\ge m\}$ has a limit as $m\to\infty$. The constants $C$ and $c$ in (b) are absolute but not explicit; the proofs give extremely bad values. The exact value of $\E^0M$ is not known either (simulations give about $7.922$).
 
-The proofs in this section were generated using Grok Bot using Grok Build.
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit records: \texttt{targets/gef-basins/AUDIT.md} for (a);\\
+\noindent Audit records (the complete proofs of (b) are in the same folders): \texttt{targets/gef-basins/AUDIT.md} for (a);\\
 \texttt{targets/basin-counts-chains/AUDIT.md} for the upper bound in (b);\\
 \texttt{targets/maxima-tail-exponential/AUDIT.md} for the lower bound in (b);\\
 \texttt{targets/basins-at-maximum-order/AUDIT.md} for the third proof and cheap branching;\\
