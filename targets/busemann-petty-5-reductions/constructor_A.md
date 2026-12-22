@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Problem:** N112 (sheet `problems/N112-the-fifth-busemann-petty-problem/`), Problem 5 of Busemann and Petty (1956).
 **Working time:** 21 December 2026, 23:27 PT to the time in `MAIN_READY.txt`. Constructor A of `targets/busemann-petty-5-reductions/`.
 
-**STATUS: PARTIAL (all statements below proved; not yet audited).** The problem itself stays open. Proved are: (A) in every dimension n ≥ 3, exact identities for a solution K and the equivalence "K is an ellipsoid ⇔ ΠK = C·K° ⇔ the function ψ = h_{ΠK} − C‖·‖_K is sub- or superharmonic for some Euclidean structure"; this makes item (a) of the sheet independent of an unrefereed preprint. (B) In ℝ³ every solution satisfies ¾ ≤ C/|K| < 0.886, with equality on the left only for ellipsoids, so Problem 5 in ℝ³ is equivalent to C ≤ ¾|K|; the main input is an inequality of F. D. Fei (unrefereed deposit), whose proof is written out here with all details and with credit. (C) The hoped-for general inequality min_u h_K(u)|K∩u^⊥| ≤ ¾|K| in ℝ³, which would finish the proof, is false: an explicit polytope with 38 vertices, checked by hand and in exact arithmetic. Not claimed: any solution of Problem 5, anything about the maximin problem in dimension n ≥ 4.
+**STATUS: PARTIAL (the statements below are proved; not yet audited).** The problem itself stays open. Proved are: (A) in every dimension n ≥ 3, exact identities for a solution K and the equivalence "K is an ellipsoid ⇔ ΠK = C·K° ⇔ the function ψ = h_{ΠK} − C‖·‖_K is sub- or superharmonic for some Euclidean structure"; this makes item (a) of the sheet independent of an unrefereed preprint. (B) In ℝ³ every solution satisfies ¾ ≤ C/|K| < 0.886, with equality on the left only for ellipsoids, so Problem 5 in ℝ³ is equivalent to C ≤ ¾|K|; the main input is an inequality of F. D. Fei (unrefereed deposit), whose proof is written out here with all details and with credit. (C) The hoped-for general inequality min_u h_K(u)|K∩u^⊥| ≤ ¾|K| in ℝ³, which would finish the proof, is false: an explicit polytope with 38 vertices, checked by hand and in exact arithmetic. Not claimed: any solution of Problem 5, anything about the maximin problem in dimension n ≥ 4.
 
 ## 0. Claims
 
@@ -42,7 +42,7 @@ Curated by Paata Ivanisvili
 
 ### 1.1. Preparations
 
-*Ellipsoids solve (1), and ψ = 0 for them.* For the unit ball B, h = 1, A_B = κ_{n−1} (volume of the unit ball of ℝ^{n−1}), so C = κ_{n−1}, h_{ΠB}(x) = κ_{n−1}|x| and ψ = 0. Let T ∈ GL(n), K = TB, and w ∈ ℝⁿ∖{0}. Then h_K(w) = |T*w|. The volume |K∩w^⊥| is computed from B∩(T*w)^⊥ = T^{−1}(K∩w^⊥): for a linear bijection T and a hyperplane with normal T*w one has |T(M)| = |det T|·(|w|/|T*w|)·|M| for M ⊂ (T*w)^⊥. (Take a cylinder over M with height in the direction of any vector e: |M|·|⟨e,T*w⟩|/|T*w| is its volume, and the image has the volume |T(M)|·|⟨Te,w⟩|/|w|, with ⟨Te,w⟩ = ⟨e,T*w⟩.) So for |w| = 1, h_K(w)A_K(w) = |det T|κ_{n−1} = C. Moreover Π(TB) = |det T|·T^{−*}ΠB [the same computation, or Gardner, *Geometric Tomography*, 2nd ed., Theorem 4.1.5] and (TB)° = T^{−*}B, so ΠK = |det T|κ_{n−1}K° = C·K°.
+*Ellipsoids solve (1), and ψ = 0 for them.* For the unit ball B, h = 1, A_B = κ_{n−1} (volume of the unit ball of ℝ^{n−1}), so C = κ_{n−1}, h_{ΠB}(x) = κ_{n−1}|x| and ψ = 0. Let T ∈ GL(n), K = TB, and w ∈ ℝⁿ∖{0}. Then h_K(w) = |T*w|. The volume |K∩w^⊥| is computed from B∩(T*w)^⊥ = T^{−1}(K∩w^⊥): for a linear bijection T and a hyperplane with normal T*w one has |T(M)| = |det T|·(|w|/|T*w|)·|M| for M ⊂ (T*w)^⊥. (Take a cylinder over M with height in the direction of any vector e: |M|·|⟨e,T*w⟩|/|T*w| is its volume, and the image has the volume |T(M)|·|⟨Te,w⟩|/|w|, with ⟨Te,w⟩ = ⟨e,T*w⟩.) So |K∩w^⊥| = |det T|κ_{n−1}|w|/|T*w|, and for |w| = 1, h_K(w)A_K(w) = |det T|κ_{n−1} = C. Moreover, for every convex body K and every vector x, h_{ΠK}(x) = |x|·|K|x^⊥| = |K+[0,x]| − |K| (integrate over the lines parallel to x: each line that meets K meets K+[0,x] in a segment that is longer by |x|). Hence h_{Π(TB)}(x) = |det T|·(|B+[0,T^{−1}x]| − |B|) = |det T|·h_{ΠB}(T^{−1}x) = |det T|κ_{n−1}|T^{−1}x| = C‖x‖_{TB}, that is ψ = 0.
 
 *Regularity.* h_{ΠK} and ‖·‖_K are convex, even and positively homogeneous of degree 1 (h_{ΠK} by Cauchy's formula below). So ψ is a continuous difference of convex functions; its second distributional derivatives are locally finite signed Borel measures. For ℋ^{n−1}-almost every q ∈ ∂K there is exactly one outer unit normal ν(q); S_K is the image of ℋ^{n−1}⌞∂K under ν (surface area measure).
 
@@ -82,7 +82,7 @@ Let g = ‖·‖_K, a Lipschitz function. For φ ∈ C_c^∞, ∫φ d∂_i∂_jg
 
 (i) ⇒ (ii): Section 1.1. (ii) ⇒ (iii): the measure is 0.
 
-(iii) ⇒ (ii): Let M = (m_{ij}) be positive definite and let μ = Σm_{ij}∂_i∂_jψ be nonnegative (otherwise replace M by M and ψ by −ψ in what follows). By (A2) μ(rK) = 0 for all r > 0. So μ = 0. Let S = M^{1/2} and ψ̃ = ψ∘S. Then Δψ̃ = Σ_{i,j}(SS*)_{ij}(∂_i∂_jψ)∘S = 0 in the sense of distributions. So ψ̃ is a harmonic function on ℝⁿ with |ψ̃(x)| ≤ c|x|, and by Liouville's theorem it is affine. It is even, hence constant, and ψ̃(0) = 0. So ψ = 0.
+(iii) ⇒ (ii): Let M = (m_{ij}) be positive definite and let μ = Σm_{ij}∂_i∂_jψ be nonnegative. (If it is nonpositive, replace ψ by −ψ in the following argument; it uses only (A2) and that ψ is continuous, even and homogeneous of degree 1.) By (A2) μ(rK) = 0 for all r > 0. So μ = 0. Let S = M^{1/2} and ψ̃ = ψ∘S. Then Δψ̃ = Σ_{i,j}(SS*)_{ij}(∂_i∂_jψ)∘S = 0 in the sense of distributions. So ψ̃ is a harmonic function on ℝⁿ with |ψ̃(x)| ≤ c|x|, and by Liouville's theorem it is affine. It is even, hence constant, and ψ̃(0) = 0. So ψ = 0.
 
 (ii) ⇒ (i): Let ψ = 0, let x ∈ ∂K and let u be an outer unit normal at x. By (A1) |P_{x,u}K| = |K∩u^⊥|. Both sets are convex bodies in u^⊥ and the second one is contained in the first one, so P_{x,u}K = K∩u^⊥. Let y ∈ u^⊥, t ∈ ℝ and s = ‖y+tx‖_K. If s > 0, then (y+tx)/s ∈ K and P_{x,u}((y+tx)/s) = y/s ∈ K, that is ‖y‖_K ≤ s; if s = 0, then y = −tx, and y ∈ u^⊥, ⟨x,u⟩ ≠ 0 give t = 0, y = 0. So
 ‖y + tx‖_K ≥ ‖y‖_K for all y ∈ u^⊥ and t ∈ ℝ. (1.1)
@@ -179,11 +179,11 @@ Fix y ∈ ∂K. For z ∈ y^⊥ the point X := x|y^⊥ (orthogonal projection of
 Let φ_τ be the flow of U and β = ½∫₀²φ_τ^*ω dτ. By the periodicity β is invariant under the flow, L_Uβ = 0, and β(U) = 1, since φ_τ preserves U and ω(U) = 1. Hence ι_Udβ = L_Uβ − d(β(U)) = 0, and dβ is invariant; so dβ is the pullback of a two-form on ∂L under π₁(z,y) = z (π₁ is a circle bundle whose fibres are the U-orbits).
 
 **Lemma 1.** ∫_Mβ∧dβ = 8.
-*Proof.* Let M₀, U₀, ω₀, β₀ be the objects for the unit ball B. There H₀(z) = |z|/π, x = z/(π|z|), v = y (|y| = 1), so a = ⟨v,x⟩ = 0. By (3.10) below (with a = 0) ω₀ is invariant, so β₀ = ω₀. By (3.7) with T = π^{−1}B, h_{ΠT}(y) = |y|·π·π^{−2} = |y|/π, we get ∫β₀∧dβ₀ = 8∫_B|y|/π dy = 8·π/π = 8. Let Φ: M → M₀, Φ(z,y) = (πz/|z|,y/|y|). It maps the fibre over z diffeomorphically onto the fibre over πz/|z|; it preserves the orientation of the fibres given by U and U₀, because both are described by (3.1). It covers the radial diffeomorphism ∂L → ∂(πB), which preserves the orientation as boundary; and in both cases the frame (V,Z), projected to the base, has det(z,s,v−az) = det(z,s,v) = −1. So Φ preserves the orientations given by Ω and Ω₀. Put β₁ = Φ^*β₀. Then dβ₁ = π₁^*κ₁ for a two-form κ₁ on ∂L, and the integral of β₁ over every fibre is 2, as is that of β. Since dβ₁∧β = β∧dβ₁,
+*Proof.* Let M₀, U₀, ω₀, β₀ be the objects for the unit ball B. There H₀(z) = |z|/π, x = z/(π|z|), v = y (|y| = 1), so a = ⟨v,x⟩ = 0. By (3.10) below (with a = 0) ω₀ is invariant, so β₀ = ω₀. By (3.7) with T = π^{−1}B, h_{ΠT}(y) = |y|·π·π^{−2} = |y|/π, we get ∫β₀∧dβ₀ = 8∫_B|y|/π dy = 8·π/π = 8. Let Φ: M → M₀, Φ(z,y) = (πz/|z|,y/|y|). It maps the fibre over z diffeomorphically onto the fibre over πz/|z|; it preserves the orientation of the fibres given by U and U₀, because both are described by (3.1). It covers the radial diffeomorphism ∂L → ∂(πB), which preserves the orientation as boundary; and in both cases the frame (V,Z), projected to the base, has det(z,s,v−az) = det(z,s,v) = −1. So Φ preserves the orientations given by Ω and Ω₀. Put β₁ = Φ^*β₀. Then dβ₁ = π₁^*κ₁ for a two-form κ₁ on ∂L, and the integral of β₁ over every fibre is 2, as is that of β. For any two one-forms on M
 
-β∧dβ − β₁∧dβ₁ = (β−β₁)∧(dβ+dβ₁) + d((β−β₁)∧β₁)·(+1). (3.8)
+β∧dβ − β₁∧dβ₁ = (β−β₁)∧(dβ+dβ₁) + d((β−β₁)∧β₁). (3.8)
 
-[Check: d((β−β₁)∧β₁) = d(β∧β₁) = dβ∧β₁ − β∧dβ₁, and (β−β₁)∧(dβ+dβ₁) = β∧dβ + β∧dβ₁ − β₁∧dβ − β₁∧dβ₁.] By Stokes the last term has integral 0. The first one is (β−β₁)∧π₁^*κ, and its integral is 0 by integration along the fibres, because ∮(β−β₁) = 0. So ∫_Mβ∧dβ = ∫_Mβ₁∧dβ₁ = ∫_{M₀}β₀∧dβ₀ = 8. ∎
+[Check: d((β−β₁)∧β₁) = d(β∧β₁) = dβ∧β₁ − β∧dβ₁ and dβ∧β₁ = β₁∧dβ, while (β−β₁)∧(dβ+dβ₁) = β∧dβ + β∧dβ₁ − β₁∧dβ − β₁∧dβ₁. Add.] By Stokes the last term has integral 0. The first one is (β−β₁)∧π₁^*κ, and its integral is 0 by integration along the fibres, because ∮(β−β₁) = 0. So ∫_Mβ∧dβ = ∫_Mβ₁∧dβ₁ = ∫_{M₀}β₀∧dβ₀ = 8. ∎
 
 ### 3.5. Derivatives along U
 
@@ -267,9 +267,6 @@ h_P(w₁) = 2 (attained at (1,1,1)) and h_P(w₂) = a (attained at (a,0,0)), by 
 
 *The section with w^⊥, w = (1,c,0), c ∈ {1,m}.* Its points are (−cs,s,z). The projection to the coordinates (s,z) multiplies areas by 1/√(1+c²). By symmetry it is enough to look at s,z ≥ 0 and to multiply the area by 4. The inequalities (4.1) for (cs,s,z) are:
  (1+c)s ≤ 2; cs+z ≤ 2; s+z ≤ 2; cs+ms ≤ a; s+mcs ≤ a; cs+mz ≤ a; z+mcs ≤ a; s+mz ≤ a; z+ms ≤ a.
-
-Since 0 < m ≤ c... we treat the two cases separately.
-
 *Case c = 1.* The list reduces to s ≤ 1, s+z ≤ 2, (1+m)s ≤ a (implied by s ≤ 1 and (4.2)), s+mz ≤ a, z+ms ≤ a.
 *Case c = m.* The list is: (1+m)s ≤ 2; (1+m²)s ≤ a; s+z ≤ 2 (it implies ms+z ≤ 2); s+mz ≤ a (it implies ms+mz ≤ a); z+ms ≤ a (it implies z+m²s ≤ a); and 2ms ≤ a, which is implied by (1+m²)s ≤ a.
 So in both cases the conditions are 0 ≤ s ≤ Y and z ≤ min(2−s, a−ms, (a−s)/m) with
@@ -298,7 +295,7 @@ p = 27/40, q = 1/4: q/p = 10/27, m = 17/27, a = 7/4, 2/(1+m) = 54/44 = 27/22, a/
 
 - |P| = 16 − 729/800 = 12071/800, so |K₀| = 40³·12071/800 = 80·12071 = 965680.
 - (4.4): (3 − 27/160)/(4 − 729/3200) = (453/160)/(12071/3200) = 9060/12071 = 0.750559….
-- (4.5): 4Y−Y²−pq = 54/11 − 729/484 − 27/160 = (95040 − 29160 − 3267)/19360 = 62613/19360, and 8 − 4p²q = 12071/1600; so the value is (7/4)(62613/19360)(1600/12071) = 7·62613·20/(968·12071)... computed: 7·62613·1600/(4·19360·12071) = 701265600/934778240 = 2191455/2921182 = 0.750194….
+- (4.5): 4Y−Y²−pq = 54/11 − 729/484 − 27/160 = (95040 − 29160 − 3267)/19360 = 62613/19360, and 8 − 4p²q = 12071/1600; so the value is (7/4)(62613/19360)(1600/12071) = (7·62613·1600)/(4·19360·12071) = 701265600/934778240 = 2191455/2921182 = 0.750194….
 
 Check of the last reduction: 2191455·320 = 701265600 and 2921182·320 = 934778240. Finally 4·2191455 = 8765820 > 8763546 = 3·2921182, so the value exceeds ¾, and it is smaller than 9060/12071 (cross products: 2191455·12071 = 26453053305 < 26465908920 = 9060·2921182). The quotient h_KA_K/|K| does not change under dilations. By Lemma 5 the minimum for K₀ is 2191455/2921182. For ellipsoids h_KA_K = C = ¾|K| (Section 2). ∎
 
@@ -322,14 +319,14 @@ Check of the last reduction: 2191455·320 = 701265600 and 2921182·320 = 9347782
 *Searched (21 December 2026):* arXiv API ("isoperimetrix" 3 hits, "Radon curves" 18, "characterization of ellipsoids" 25, "Busemann–Petty problems" 40), works that cite the source papers, all postings of 14–22 December 2026 in 19 categories, Zenodo and figshare for December 2026.
 
 *Verdicts.*
-- (A1) is elementary; the inclusion CK° ⊂ ΠK, i.e. ψ ≥ 0, was known (it is on the sheet). (ii) ⇒ (i): the last step, P_{x,u}K = K∩u^⊥ ⇒ ellipsoid by James's theorem, is the last step of Zhang's proof of the stronger statement "ΠK = λK° ⇒ ellipsoid"; his first step contains the trace-free scalar relative of (A2). (A2) in matrix form and the criterion (iii): NEW AS FAR AS WE CAN TELL, but short.
+- (A1) is elementary; the inclusion CK° ⊂ ΠK, i.e. ψ ≥ 0, was known (it is on the sheet). (ii) ⇒ (i): the last step, P_{x,u}K = K∩u^⊥ ⇒ ellipsoid by James's theorem, is the last step of Zhang's proof of the stronger statement "ΠK = λK° for some λ ⇒ ellipsoid"; the scalar identity ∫A_KdS_K = λ∫h_K^{−1}dS_K in his first step is the trace of the identity that is behind (A2). (A2) in matrix form and the criterion (iii): NEW AS FAR AS WE CAN TELL, but short.
 - (B4) is Fei's theorem. (B1) and (B3) are short consequences that he does not state (he treats Problem 6): NEW AS FAR AS WE CAN TELL. (B2): a combination of two known inequalities.
 - Theorem C: NEW AS FAR AS WE CAN TELL.
 
 ## 7. Sanity checks
 
 1. (A1) for the cube [−1,1]³ (not a solution; the formula h_{ΠK}(x) = h_K(u)|P_{x,u}K| holds for all bodies): x = (1,1,1), u = e₁: P_{x,u}K is the hexagon {(y₂−y₁,y₃−y₁)} with area 12, and h_{ΠK}(1,1,1) = 4(1+1+1) = 12.
-2. (F), numerically (`code_A/check_F.py`, output `check_F.txt`; quadrature in floating point, not a proof): for an ellipsoid the integral is 1; for the other bodies tested it is smaller than 1.
+2. (F), numerically (`code_A/check_F.py`, output `check_F.txt`; quadrature in floating point, not a proof): ∫_Kh_{Π(IK)°} = 1.00000 for an ellipsoid, 0.965 (cube), 0.959 (octahedron), 0.991 (K₀ of Theorem C), 0.990 (ℓ₄ ball), 0.965 (a random polytope with 18 facets), 0.967 (cylinder).
 3. Theorem C: `code_A/exact_certificate.py` (rational arithmetic; output `exact_certificate.txt`) builds K₀ from the 38 points: 36 facets (12 hexagons and 24 triangles), 72 edges, every edge in exactly two facets, volume 965680, the values 9060/12071 (12 facets) and 2191455/2921182 (24 facets). The convex hull routine is used only to propose the facets; that each proposed plane supports K₀ and that the surface is closed is checked exactly.
 4. For q → 0 (the rhombic dodecahedron D) both (4.4) and (4.5) tend to ¾ (Y = 1): D is a second body with min_u h_KA_K/|K| = ¾, as noted by Martini and Mustafaev (2011, Remark after Corollary 5: r(D) = 1).
 
@@ -344,7 +341,7 @@ Check of the last reduction: 2191455·320 = 701265600 and 2921182·320 = 9347782
 ## 9. Proposed text for the sheet
 
 ```latex
-\item[(ix)] \emph{Reductions (seventh pass).} Let $K$ satisfy (1) with the constant $C$ and put
+\item[(ix)] \emph{Reductions.} Let $K$ satisfy (1) with the constant $C$ and put
 $\psi=h_{\Pi K}-C\|\cdot\|_K$. (a) For $x\in\partial K$ with outer unit normal $u$, $\psi(x)=h_K(u)\,(|P_{x,u}K|-|K\cap u^\perp|)\ge0$,
 where $P_{x,u}$ is the projection onto $u^\perp$ along $x$; moreover $\int F(\|x\|_K)\,dD^2\psi=0$ for all test functions $F$,
 so $D^2\psi(rK)=0$ for all $r>0$. The following are equivalent: $K$ is an ellipsoid; $\psi=0$, i.e.\ $\Pi K=C\,K^\circ$;

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Bounded orthonormal bases for arbitrary frequency sets (problem N187, full question) — constructor A2
 
-Written 23:25–23:45 PT, 21 December 2026, including a second reading of the whole text (no change of the claims). This file continues `constructor_A.md` (called "part A" below; not changed).
+Written 23:23–23:36 PT, 21 December 2026, including a second reading of the whole text (no change of the claims). This file continues `constructor_A.md` (called "part A" below; not changed).
 
 **Status: PROVED (not yet audited) for the question with a general inner product; PARTIAL for the version with a weight.** The question of Nazarov, Oberlin and Thiele asks for "a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$". Theorem 5 below gives this for *every* finite set (multiset) of real frequencies, with an absolute constant: the perturbed inner product lies between $C^{-1}\|\cdot\|^2_{L^2(I)}$ and $C\|\cdot\|^2_{L^2(3I)}$. This is the second (parenthetical) form of the question on the sheet. The first form on the sheet asks for an inner product given by a weight $w$ with $C^{-1}\mathbf 1_I\le w\le C\mathbf 1_{3I}$; for this form we prove Theorem 7 (constant $C(K)k$ if the frequencies lie in $k$ intervals of total length $\le KN$; in particular two polynomial clusters of any sizes at any distance), and the general case stays open.
 

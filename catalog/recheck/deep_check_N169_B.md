@@ -3,12 +3,12 @@ Curated by Paata Ivanisvili
 # N169 (finite-time blow-up for inviscid SQG from smooth data): second independent reading (B) of the claimed solution
 
 **Verdict: VALID. The claimed solution is correct as far as I can see; no gap.** Theorem 1.1 of the manuscript (blow-up on
-$\mathbb T^2$ from $C^\infty$ data) is proved completely. I read all 56 pages three times (twice from the PDF, once from the TeX source),
+$\mathbb T^2$ from $C^\infty$ data) is proved completely. I read all 56 pages from the PDF and Sections 2-13 once more, line by line, from the TeX source,
 re-derived every estimate that the theorem needs, and tested the critical formulas numerically (Section 8). The points in Section 6 are
 additions of one or two lines, not corrections. The proof is human-readable and self-contained: from outside it uses only textbook facts
 (Riesz transforms on $L^p$, commutator estimates in $H^m$, min-max principle, Arzela-Ascoli, Schauder-Tychonoff).
 
-*Independence.* Started Monday, 21 December 2026, 22:35 PT; first version saved 22:56 PT; this version (with the verdict) 23:50 PT.
+*Independence.* Started Monday, 21 December 2026, 22:35 PT; first version saved 22:56 PT; the verdict and Sections 1-10 were on file at 23:34 PT.
 Reading A, the sweep files and `targets/` were not opened before that.
 
 ## 1. Citation and versions
@@ -19,7 +19,7 @@ L. Silvestre, *Formation of singularities for the surface quasi-geostrophic equa
   this is the file read by reader A.
 - Preprint server: Hexagon 2612.02082, only version v1 (14 December 2026), md5 of the PDF `704af46384e5e65a285f1ae8836a874f`. A word-by-word
   comparison shows the same text (the only difference is the stamp on page 1). The TeX source there (zip, md5
-  `4451b23c3dceccdc9c54eb1d7bc60290`) was used for the third reading.
+  `4451b23c3dceccdc9c54eb1d7bc60290`) was used for the second reading.
 - Unrefereed. Section 1.3: the outline, the proof and the text were produced with automated assistance; the author writes "I have no
   intention to submit this paper for publication to a peer-reviewed journal."
 
@@ -106,7 +106,7 @@ is a trigonometric polynomial in $x$ with $C^\infty$ coefficients on $E$. $W$ is
 need only $|\nabla W|\le Q^{100}$.
 
 **Moving frame, parameters.** There are no modulation equations that could break down. $F$ solves a *linear* equation with a continuous matrix that is already known from the previous strips;
-$g=|Fe_1|>0$ because $\det F=1$; $\delta,a,\nu,\lambda,s$ are explicit functions of $g$. The only nonlinear equation is the Riccati equation for the slope; it has an invariant interval on all of $[s_e,0]$.
+$g=|Fe_1|>0$ because $\det F=1$; $\delta,a,\nu,\lambda,s$ are explicit functions of $g$. The only nonlinear equation is the Riccati equation for the slope; its solution stays in the explicit interval $[-L^{-30},K(\sqrt r+L^{-30})]$ on all of $[s_e,0]$.
 The signs that matter are $\beta>0$ (each strip is a hump, so the shears of all strips have the same sign and $B\ge0$) and $\zeta>0$ (8.3).
 
 **Torus against plane.** Only the difference of the kernels enters; it is odd and smooth near 0 and costs $Ca_jr_j^2$ in (5.7). Everything else uses the bound (2.4) for $k-k_d$, which holds on both.
@@ -130,7 +130,7 @@ $C\|\nabla\theta\|_\infty\log(1/r_j)+o(1)$, so $\|\nabla\theta\|_\infty\ge cH_j/
 - Deng-Hou-Li-Yu (arXiv:math/0601427, Theorem 1): needs $L(t)\ge c/\log\log\Omega$ and curvature times $L(t)$ bounded. The level lines of strip $j$ have curvature $\gtrsim r_0/\delta_j$, so the second condition forces $L(t)\le C\delta_j/r_0\le e^{-cL_{j-1}}$.
 - $L^p$ norms, $\|\theta\|_{\dot H^{-1/2}}$: conserved; the construction uses only $\|\theta\|_\infty\le C$. The gradient $H_j=a_j/\delta_j(T)$ comes from the width, not from the amplitude.
 - Kiselev-Nazarov and He-Kiselev give lower bounds for growth; they do not bound growth from above.
-- Rate: $\|\nabla\theta\|\approx H_j$ at distance $\approx L_j^{12}/H_j$ from $T$, slightly above $1/(T-t)$, as $\dot G\lesssim G^2\log G$ requires.
+- Rate: at distance $\approx L_j^{12}/H_j$ from $T$ the velocity gradient is $\approx H_j$, slightly above $1/(T-t)$. This is compatible with the lower bound for blow-up rates that follows from $\dot G\le CG^2\log G$, $G=\|\nabla\theta\|_\infty$.
 
 ## 6. Additions (one or two lines each)
 
@@ -152,7 +152,7 @@ $C\|\nabla\theta\|_\infty\log(1/r_j)+o(1)$, so $\|\nabla\theta\|_\infty\ge cH_j/
 
 | Test | Result |
 |---|---|
-| Forms $\mathcal D,\mathcal K$ on the strip, $\epsilon_0=.3,.1,.03$ | $\mathcal K\varphi=0$ at $\kappa\to0$ (to $10^{-11}$); one crossing, $\lambda_c=.6194,.6776,.7008$, consistent with the limit $.7113$; maximal rate $\approx.064$ |
+| Forms $\mathcal D,\mathcal K$ on the strip, $\epsilon_0=.3,.1,.03$ | $\mathcal K\varphi=0$ at $\kappa\to0$ (to $10^{-11}$); one crossing, $\lambda_c=.6194,.6776,.7008$, consistent with the limit $.7113$; maximal rate $\approx.06$ |
 | Constants of (7.6), (7.7), (7.10), (7.12), (9.7), $10^{-12}\le\kappa\le10^2$, $0\le B\le10^2$, $\epsilon_0=.05$ | all uniform: $\mathcal K/\mathfrak b$ between $.23$ and $1.97$ times $\vartheta\Pi+I-\Pi$; $\mathcal D/\mathfrak b\ge1.0$ on $P^\perp$ and $\mathcal K/\mathfrak b\ge1.0$ on $q^\perp$; $0\le-\mathcal K_s\le1.88\,\eta\mathcal K$ |
 | (7.13), (7.15), (7.17) | constants $\le1.0$; $\sigma/(\kappa^2\log\frac1\kappa)=.5046$ at $\kappa=10^{-4}$, limit $.5177$ |
 | (9.8), (9.11), (9.13) along paths $(\kappa,B)(s)$ | identities hold up to the finite difference error; $\ell_\kappa/\mathfrak b\in[1.48,1.80]$ at the crossing for $0\le B\le20$ |
@@ -175,7 +175,7 @@ These tests support single steps. They are not used as arguments.
 
 > **Literature status:** SOLVED (preprint, unrefereed): finite-time blow-up occurs for smooth periodic data.
 > L. Silvestre \cite{Sil26}, Theorem 1.1 (preliminary version, 14 December 2026): there is $\theta_0\in C^\infty(\mathbb T^2)$ with zero average whose smooth
-> solution has a finite maximal time $T_*$, and $\int_0^{T_*}\|\nabla\theta\|_{L^\infty}dt=\infty$; so $\limsup_{t\uparrow T_*}\|\theta(t)\|_{H^s}=\infty$ for every $s>2$. One can take $\theta_0$ even with a strict maximum at $0$ where all derivatives vanish.
+> solution has a finite maximal time $T_*$, and $\int_0^{T_*}\|\nabla\theta\|_{L^\infty}dt=\infty$; so $\limsup_{t\uparrow T_*}\|\theta(t)\|_{H^s}=\infty$ for every $s>2$. One can take $\theta_0$ even with a strict maximum at $0$ where all derivatives of positive order vanish.
 > Method: infinitely many nested thin strips; a slowly growing wave on each strip stretches the next one; the data are found by a fixed point theorem.
 > Proof checked independently twice by this project (complete, no gap). Automated assistance disclosed by the author; he does not intend to submit the paper.
 > The theorem is stated on the torus; compactly supported data on $\mathbb R^2$ are not treated.

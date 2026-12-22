@@ -8,7 +8,7 @@ Where things are: log in PROGRESS.md, section "Third run"; second literature swe
 (rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
 and `AUDIT.md` once both checks have passed.
 
-Snapshot 2026-12-21 23:50 PT (237 problems: 63 solved here (49 solved, 14 disproved), 82 partial, 57 solved in the literature, 35 open):
+Snapshot 2026-12-21 23:35 PT (237 problems: 63 solved here (49 solved, 14 disproved), 82 partial, 57 solved in the literature, 35 open):
 - Recorded in this run, solved here: N180, N023, N019, N080 (solved), N181, N188 (disproved). Solved in the literature after two independent checks: N032, N040, N015, N016, N206, N212, N097, N098, N046, N086, N106. Partial progress: N064, N078, N092, N193, N038, N213, N134, N096, N160, N219, N203.
 - Being recorded (both checks positive): N199-N202 (literature), N062, N049 (d = 1, 2; partial for d >= 3), N147, N196, the Riesz group N041, N045, N050, N056, N037 (good pairs (s, d)), N068, N076, N218, N020 and N021 (theorem of Zhou, complete proof here), N017, N215.
 - Under review (hostile audit and blind reconstruction running): `flat-orthonormal-bases` part A2 (N187, full question), `constant-potential-flat` (N051, N052(b), codimension one), `sqg-gradient-growth-2` Theorem B+ (N165), `quasiperiodic-halos` (N223), `barker-larman-planar-2` (N116, counterexample), `leja-complex-2` and `leja-smooth-curves` (N162),

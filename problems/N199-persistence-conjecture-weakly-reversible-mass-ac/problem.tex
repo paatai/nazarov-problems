@@ -7,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,8 +25,8 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; polynomial dynamical systems on the positive orthant).\\
 \textbf{Source:} (1) G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}, Section~1 (Introduction) with footnote, pp.~1--2 of arXiv v2. (2) Grouped twin, the persistence and (extended) permanence conjectures as attributed to Craciun--Nazarov--Pantea in: M.~Gopalkrishnan, E.~Miller, A.~Shiu, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), 758--797, arXiv:1305.5303, Introduction \cite{GMS}; B.~Boros, J.~Hofbauer, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{19} (2020), 352--365, arXiv:1903.03071, Introduction \cite{BH}; C.~Xu, arXiv:2409.01598 \cite{Xu}; E.~Feliu, arXiv:2610.11679 \cite{Fel}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): the conjecture is true, with boundedness and permanence \cite[Theorem~1.1]{M1}, \cite[Theorem~1.1]{M2}; also for time-dependent rates between two positive constants \cite{Mis,Cor26} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} none; the problem was found already solved in the literature \cite{M1}; the proof was checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -57,31 +58,61 @@ For every $d$, every weakly reversible network on $d$ species and every $\kappa\
 \end{conjecture*}
 
 \section{Previous results}\label{sec:prev}
-\begin{itemize}
-\item \textbf{What is claimed, and by whom.}
-\begin{itemize}
-\item Two preprints without named human authors, \emph{Boundedness and persistence of weakly reversible mass-action systems} (25 Sep 2026) \cite{AI1} and \emph{Uniform permanence in weakly reversible mass-action systems} (5 Oct 2026) \cite{AI2}: claimed, unrefereed; they are declared as machine-generated and come with a machine-checked formalization. \cite[Theorem~1.1]{AI1}: for every weakly reversible network with positive constant rates and every positive initial state the solution exists for all $t\ge0$, and $\varepsilon\le c_i(t)\le1/\varepsilon$ for all $i$ and $t$ with one $\varepsilon\in(0,1)$. This is boundedness plus persistence and matches the conjecture. \cite[Theorem~1.1]{AI2} claims permanence on each class.
-\item G.~Craciun, arXiv:1501.02860 v3 (23 Sep 2026, ``a major revision'') \cite{Cra}: claimed, unrefereed. Its Theorem~C (``Toric dynamical systems are persistent'') covers complex-balanced systems. The final remark of its Section~8 claims persistence for \emph{bounded} trajectories of $\kappa$-variable weakly reversible (and also endotactic) systems. Boundedness in general is claimed only in \cite{AI1,AI2}.
-\end{itemize}
-\item \textbf{Why it is not counted as solved.} Neither claim has been refereed or independently validated, and the community says so explicitly. E.~Feliu \cite{Fel} (Oct 2026): ``Theorem~A does not follow from the recently proposed proof of the GAC by Craciun [12] or the AI-generated proofs of the persistence and permanence conjectures [32, 33], all of which still await validation by the mathematical community.'' This is also the most recent confirmation of openness. The axioms used in the formalization would also have to be checked.
-\item \textbf{Refereed results.}
+\subsection*{Before the solution}
 \begin{itemize}
 \item \emph{Two species:} \cite[Theorems~6.2, 6.4]{CNP} prove permanence, even for endotactic networks with $\kappa$-variable rates (rates that depend on time and stay between two positive constants).
 \item \emph{Strongly endotactic networks} are permanent in every dimension, also with $\kappa$-variable rates (Gopalkrishnan--Miller--Shiu \cite[Theorem~1.1]{GMS}). This includes all weakly reversible networks in which every linkage class has the same stoichiometric subspace as the whole network \cite[Corollary~8.9]{GMS}, in particular those with a single linkage class, for which Boros--Hofbauer \cite{BH} give a shorter proof; Anderson \cite{And11} had proved boundedness and the Global Attractor Conjecture in that case.
 \item \emph{Stoichiometric subspace $S$ of small dimension, any number of species.} If $\dim S=1$, every endotactic network is strongly endotactic (a direction that is not orthogonal to $S$ sees all reactions), so it is permanent. If $\dim S=2$, every bounded trajectory of a weakly reversible $\kappa$-variable system is persistent (Pantea \cite[Corollary~5.1]{Pan}); so the conjecture holds for $\dim S=2$ if there is a positive conservation law. For any $\dim S$, a bounded trajectory with an $\omega$-limit point on a face of codimension two of its compatibility class has one also on the relative boundary of that face \cite[Theorem~6.2]{Pan}.
 \item \emph{Conditions on siphons} (sets of species whose absence is preserved by the reactions). If every siphon contains the support of a nonnegative conservation law, then all bounded trajectories are persistent, for constant rates in networks with a positive conservation law \cite[Theorem~2]{ADS1} and also for time-dependent rates in general \cite[Theorem~2]{ADS2} (Angeli--De Leenheer--Sontag). Weakly reversible networks that are not catalytic satisfy this condition (Gopalkrishnan \cite[Theorem~4.1, Corollary~4.2]{Gop}). If all trajectories of a weakly reversible network are bounded and the face of every siphon is empty or a facet of the compatibility class, the network is persistent, in every dimension (Anderson--Shiu \cite[Theorem~3.4]{AS}).
 \item \emph{Reduction to the origin} (Gopalkrishnan--Miller--Shiu \cite[Corollary~6.4]{GMS13}). If, for all weakly reversible networks and all rates with values in a compact subset of $(0,\infty)$, the trajectories are bounded and the origin is repelling, then all these systems are persistent. The same holds with ``endotactic'' instead of ``weakly reversible''.
-\item Feliu \cite{Fel} (preprint): bounded trajectories of positively transverse networks have no $\omega$-limit points on the boundary.
+\item \emph{A wrong proof in print.} August and Barahona \cite[Theorem~6]{AB} state the full conjecture, with boundedness, in a conference proceedings volume of 2010. The proof uses that $\dot x_i+\dot x_r<0$ whenever the product $x_ix_r$ is large (their (11)). This is false: for $2A\rightleftharpoons B$ with rates $1$ one has $\dot a+\dot b=b-a^2=T^3-T^2>0$ at $(a,b)=(T,T^3)$, $T>1$, although $ab=T^4$ (example from \cite{M1}). The refereed papers of the following years treated the conjecture as open.
 \end{itemize}
-\item \textbf{A wrong proof in print.} August and Barahona \cite[Theorem~6]{AB} state the full conjecture, with boundedness, in a conference proceedings volume of 2010. The proof uses that $\dot x_i+\dot x_r<0$ whenever the product $x_ix_r$ is large (their (11)). This is false: for $2A\rightleftharpoons B$ with rates $1$ one has $\dot a+\dot b=b-a^2=T^3-T^2>0$ at $(a,b)=(T,T^3)$, $T>1$, although $ab=T^4$ (example from \cite{AI1}). The refereed papers of later years treat the conjecture as open.
-\item \textbf{Relation to other problems.} A proof would imply the Global Attractor Conjecture (N202), since complex-balanced systems are weakly reversible. The extended persistence and permanence conjectures for endotactic $\kappa$-variable systems (N200, N201) contain it; they are not stated in \cite{AI1,AI2} (for other claims see there).
+
+\subsection*{The solution}
+\begin{theorem*}[{\cite[Theorem~1.1]{M1}}, 25~September 2026, version~1]
+Let $d\ge1$, let the network be weakly reversible with complexes in $\Z^d_{\ge0}$, and let all rate constants be positive (and independent of time). For every $c(0)\in\R^d_{>0}$ the solution exists for all $t\ge0$. There is a number $\varepsilon\in(0,1)$, which depends on the network, the rates and $c(0)$, such that
+\[
+\varepsilon\le c_i(t)\le1/\varepsilon\qquad(t\ge0,\ 1\le i\le d).
+\]
+\end{theorem*}
+\begin{theorem*}[{\cite[Theorem~1.1]{M2}}, 5~October 2026, version~1]
+Under the same hypotheses every positive stoichiometric class $\mathcal P=(c^0+\mathrm{span}\{P'-P\})\cap\R^d_{>0}$, $c^0\in\R^d_{>0}$, contains a nonempty compact convex set $K$ such that every solution that starts in $\mathcal P$ enters $K$ in finite time, and no solution leaves $K$.
+\end{theorem*}
+\noindent The first theorem is the Persistence Conjecture, with boundedness and global existence in addition; no assumption on the class or on the number of linkage classes is made. The second one is the Permanence Conjecture of the twin. For \emph{rates that depend on time}, measurable with values in $[\eta,1/\eta]$, the same conclusions hold, with a set $K$ that does not depend on the rate functions: Mislan \cite[Theorem~2.2]{Mis} (17~October 2026) and, by an independent proof, Correia \cite[Theorem~1]{Cor26} (13~December 2026), both for all endotactic networks. Weakly reversible networks are endotactic \cite[Lemma~4.4]{CNP}. The sheet of N201 contains a complete proof of this general theorem.
+
+\smallskip
+\noindent\emph{Outline of the proof} \cite{M1,M2}.
+\begin{itemize}
+\item[(1)] \emph{A concave function with few slopes} \cite[Lemma~2.1, Corollary~2.2]{M1}. For small $h>0$ there is a function $F_h(x)=\min_\lambda(w_\lambda\cdot x+b_\lambda(h))$ with finitely many slopes $w_\lambda$, which do not depend on $h$, and with the following property. Let $x=(h^{p_1},\dots,h^{p_d})$, $\max_i|p_i|\le1$, and let $w$ be a slope for which the minimum is attained at $x$. If $u$ is a coordinate vector or a difference of two complexes, and $w\cdot u\ne0$, then $p\cdot u$ has the sign of $w\cdot u$ and $|p\cdot u|\ge H$, where $H>0$ does not depend on $h$. In particular, if $w\cdot P<w\cdot Q$ for two complexes, then $x^Q\le h^Hx^P$. This is the main point: monomials that are nearly equal at $x$ have the same level $w\cdot P$, and then their order does not matter.
+\item[(2)] \emph{Weak reversibility} \cite[Lemma~3.1]{M1}. Order the values $w\cdot P$ of the complexes and consider the gap between two consecutive values. If a reaction leads down through the gap, its return path contains a reaction that leads up through the same gap, and the source of the latter lies below the gap, hence below the sources of all reactions that lead down through it. By (1), for small $h$ the flux of this one reaction is larger than the total flux down through the gap. Summation over the gaps gives $w\cdot\dot c\ge0$ at $c=x$, with strict inequality if $w$ is not orthogonal to all reaction vectors.
+\item[(3)] \emph{Invariant polytopes} \cite[Proposition~3.3]{M1}. So $F_h(c(t))$ is nondecreasing while $c(t)$ is in the box $[h,1/h]^d$. The set $K_h=\{F_h=\max F_h\}$ is a compact convex polytope in the interior of $[\sqrt h,1/\sqrt h]^d$, and it contains any given positive point if $h$ is small. A solution that starts in $K_h$ stays there. This proves the first theorem.
+\item[(4)] \emph{Absorption} \cite[Section~3]{M2}. If $h$ is small, depending on the class, then $F_h(c(t))$ grows at least at a constant rate as long as $c(t)$ is in the box and not in $K_h$. Since $K_{h^2}\subset[h,1/h]^d$, a solution passes from $K_{h^2}$ to $K_h$ in finite time. Finitely many such steps lead from any initial point to one set $K_{h_0}$ that depends only on the class. This proves the second theorem.
 \end{itemize}
+
+\smallskip
+\noindent\emph{What was checked, and repairs.} Two readers of this project read both manuscripts completely, line by line and independently of each other, and derived the proofs again. They found no gap, and no repair is needed (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). A machine-checked formalization of the first theorem exists; it was not used.
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The two manuscripts are not refereed; they have no named human authors and are declared as machine-generated. E.~Feliu \cite{Fel} wrote in October 2026 that these proofs ``still await validation by the mathematical community''; therefore they were checked here with special care. The proofs are complete and human-readable, and passed two independent complete checks. The central statement has a second, independent proof \cite{Cor26} (automated assistance disclosed by the author), which was checked in the same way. A variant of the lemma in (1) was proved again by Cappelletti and Cuniberti \cite[Proposition~6.3]{CC}. No objection was found (December 2026). The status should be revisited if a critique appears. The curator of this collection is not an author of any of these texts.
+
+\smallskip
+\noindent\emph{Relation to other problems.} The theorem implies the Global Attractor Conjecture (N202). It is contained in the theorems on endotactic networks with time-dependent rates (N200, N201). For bounded trajectories of another class of networks (positively transverse ones) see Feliu \cite{Fel} (preprint, not checked here).
+
+\smallskip
+\noindent\emph{What remains open.} Nothing of the question or of its strengthening. Not part of them: bounds of a realistic size (\cite{M1,M2} give no explicit $\varepsilon$; the explicit bounds of \cite{Cor26} have exponents that are doubly exponential in the number of species, see N200), and the behaviour of the solutions inside $K$ if the system is not complex balanced.
 
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{M1,M2}; the contribution of this project is the two independent checks of the proof.
 
-\begin{thebibliography}{99}
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
+\bibitem{M1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, manuscript without named human authors, 25~September 2026, version~1, DOI 10.83295/uqxj-jw3d (not refereed; declared as machine-generated).
+\bibitem{M2} \emph{Uniform permanence in weakly reversible mass-action systems}, manuscript without named human authors, 5~October 2026, version~1, DOI 10.83295/22ah-eh9h (not refereed; declared as machine-generated).
+\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, preprint, 17~October 2026, version~1.0, DOI 10.5281/zenodo.23442568 (not refereed; automated assistance disclosed by the author).
+\bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, preprint, 13~December 2026, version~1.0, DOI 10.5281/zenodo.25154257 (not refereed; automated assistance disclosed by the author).
+\bibitem{CC} D.~Cappelletti, G.~Cuniberti, \emph{Positive recurrence of weakly reversible stochastic reaction networks with mass-action kinetics}, arXiv:2611.32819 (version~2, 1~December 2026; preprint).
+\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (October 2026; preprint).
 \bibitem{Fei87} M.~Feinberg, \emph{Chemical reaction network structure and the stability of complex isothermal reactors~I. The deficiency zero and deficiency one theorems}, Chem.\ Eng.\ Sci.\ \textbf{42} (1987), no.~10, 2229--2268.
 \bibitem{GMS} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A geometric approach to the Global Attractor Conjecture}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), no.~2, 758--797; arXiv:1305.5303.
 \bibitem{BH} B.~Boros, J.~Hofbauer, \emph{Permanence of weakly reversible mass-action systems with a single linkage class}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{19} (2020), no.~1, 352--365; arXiv:1903.03071.
@@ -93,10 +124,6 @@ No progress yet.
 \bibitem{Gop} M.~Gopalkrishnan, \emph{Catalysis in reaction networks}, Bull.\ Math.\ Biol.\ \textbf{73} (2011), no.~12, 2962--2982; arXiv:1006.3627.
 \bibitem{GMS13} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A projection argument for differential inclusions, with applications to persistence of mass-action kinetics}, SIGMA \textbf{9} (2013), 025; arXiv:1208.0874.
 \bibitem{AB} E.~August, M.~Barahona, \emph{Solutions of weakly reversible chemical reaction networks are bounded and persistent}, IFAC Proc.\ Vol.\ \textbf{43} (2010), no.~6, 42--47.
-\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
-\bibitem{AI1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, preprint without named human authors (25 Sep 2026), DOI 10.83295/uqxj-jw3d; machine-generated, unrefereed.
-\bibitem{AI2} \emph{Uniform permanence in weakly reversible mass-action systems}, preprint without named human authors (5 Oct 2026), DOI 10.83295/22ah-eh9h; machine-generated, unrefereed.
-\bibitem{Cra} G.~Craciun, \emph{Toric differential inclusions and a proof of the global attractor conjecture}, arXiv:1501.02860 (v3, 23 Sep 2026).
 \bibitem{And11} D.~F.~Anderson, \emph{A proof of the global attractor conjecture in the single linkage class case}, SIAM J.\ Appl.\ Math.\ \textbf{71} (2011), no.~4, 1487--1508.
 \end{thebibliography}
 \end{document}

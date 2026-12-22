@@ -8,5 +8,5 @@ two-sided L^2 decoupling. (Theorem 7, Corollary 8) with the inner product of L^2
 intervals of total length <= KN; two polynomial clusters of any sizes at any distance.
 Not claimed: an inner product given by a weight for general frequency sets.
 Time: 23:35 PT, 21 December 2026
-md5 of constructor_A2.md: 777db0aa67a753666ae9e4253c9feb68
+md5 of constructor_A2.md: 80e45797a6a337d2419abbbff9b737de
 md5 of blind_statements_B.md: c6e8db13a94ab8db7a9777f863947d28
