@@ -17,4 +17,16 @@ Claim: a planar convex body with centroid 0 that is a multiple of its body of bu
 - Blind reconstruction B, level 2 (md5 5c9e606b347e0d7e1a9a0fc5cd77418c at the time of the verdict): all lemmas and both theorems VALID.
 
 Recorded on the sheet N123: a planar convex body with centroid 0 that is a multiple of its body of buoyancy for one density in (0, 1) is an ellipse. Known before: density 1/2 (announced by Petty 1955, proved by Balestro, Martini and Shonoda 2019), and bodies close to the disc (announced by Shaw 2026).
-Open: homotheties whose centre is not the centroid; dimension at least three without symmetry.
+Open at that time: homotheties whose centre is not the centroid (settled below); dimension at least three without symmetry.
+
+## Any centre of homothety: verdict of the coordinator, 2026-12-21 18:13 PT: VERIFIED
+
+Theorem. Let K be a convex body in the plane, 0 < delta < |K|, and B_delta(K) = lambda K + a for some real lambda != 0 and some vector a. Then K is an ellipse. No symmetry, no smoothness, no condition on the centre of the homothety. This answers Question 2 of Zawalski (arXiv:2507.11850) for n = 2.
+
+- Proof: `blind_reconstruction_A.md`, Sections 1–5 (md5 c3ba58c93c4911c38060e651d582b208). The coordinator read it line by line.
+- Hostile audit C: `audit_hostile_C.md` (md5 848fd9d7b51f3d711fb292cd55be34ec): every step VALID; fixes of wording only, applied on the sheet. Numerical tests with 420 random non-symmetric bodies (2940 cases) found no violation of the two inequalities.
+- Blind reconstruction D, level 2 (`blind_statements_D.md`: the theorem and the statements of the two inequalities): `blind_reconstruction_D.md` (md5 1f7aa9d019c4f3b0be31aa62c891c967 at the time of the verdict): the theorem and both inequalities VALID, with complete proofs. The final step differs: the origin is put at the Santaló point of K instead of the centre of the homothety. The coordinator read this proof, too.
+- Blind reconstruction C, level 1 (`blind_statements_C.md`: the theorem alone): still running at the time of the verdict; its outcome is added below when it arrives.
+
+Known before: density 1/2 (centroid bodies; Petty, Balestro–Martini–Shonoda); bodies close to the disc, for positive lambda (announced by Shaw 2026).
+Open: dimension at least three without enough symmetry.

@@ -8,8 +8,8 @@ Curated by Paata Ivanisvili
 **Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
 **md5**
-- `main.tex`: 55de7aaa7304175e9055eaabc38eaf39
-- `main.pdf`: 7626e79c0df76b6013efb59e753867ab
+- `main.tex`: c1e865e7e6d24d6a09a52c8d29e9c9d4
+- `main.pdf`: 1d34c86763f1ef1df875d3a0e8bf5b73
 
 ## State of the results
 All numbered theorems have passed a hostile audit and at least one independent blind reconstruction, and they are recorded on the problem sheet N123.
@@ -31,7 +31,7 @@ All numbered theorems have passed a hostile audit and at least one independent b
 4. F2a: same content, shorter sentence, with the theorem number of [Ch2]. F3b: the address of the workshop report is the public one (`www.birs.ca`); its Theorem 18 was read.
 5. Not in the audits: one sentence at the end of the paragraph on the body of buoyancy (Section 1.3) and the reference [ARSY] (Acta Math. Sci. 45 (2025), 280-290). `audit_hostile_A.md` of the second target and `blind_reconstruction_U.md` of the first one point to this paper, and it is on the problem sheet. Only its abstract and key words were accessible, so the sentence names the subject and no theorem.
 
-**Not in the paper, on purpose:** the other proof of Theorem 1.2 in `blind_reconstruction_A.md`, and the stronger statement there (any centre of homothety), which had no audit of its own at 17:50 PT. If it is verified, it answers the second problem of Section 9, and that paragraph has to be changed.
+**Not in the paper, on purpose:** the other proof of Theorem 1.2 in `blind_reconstruction_A.md`, and the stronger statement there (any centre of homothety), which had no audit of its own at 17:50 PT. It was verified later (`targets/buoyancy-homothety-planar/AUDIT.md`, second verdict); it answers the second problem of Section 9, and that paragraph was changed at 18:14 PT (the only change after the paper audits).
 
 ## Relation to the earlier paper `paper/flotation-homothety`
 That paper calls three questions open: one density without closeness to an ellipse; C^2 neighbourhoods that do not shrink as D -> 1/2; non-smooth limits. Theorem 1.1 answers all three. Replacements: `code_audit1/companion_open_question.diff` (10 places). Tested on copies: it applies to `main.tex` md5 867f75fbdd2441e1a88525390ec90663, the result has md5 dbc6860d8e7e8891045cbbc40e026b5e, 46 pages as before, no warnings. The paper itself was not edited.

@@ -38,7 +38,7 @@ conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina
 depending on $K$).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: if $K\subset\R^2$ is an origin-symmetric convex body
 and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is assumed.
-For the body of buoyancy in place of the body of flotation the same is proved for every planar convex body, symmetric or not, if the homothety is centred at the centroid.
+For the body of buoyancy in place of the body of flotation the same is proved for every planar convex body, symmetric or not, and for every centre of the homothety.
 In $\R^n$, $n=p+q\ge3$, the same is proved for all convex bodies that are invariant under $O(p)\times O(q)$, in particular for origin-symmetric convex bodies
 of revolution. For the body of buoyancy it is also proved, for one density, for all linear images of unconditional convex bodies
 in $\R^n$, $n\ge3$. The earlier partial results on this sheet (rigidity in $C^2$ as $D\to\frac12$, uniform local rigidity near ellipses) are special cases of the planar theorem;
@@ -179,8 +179,7 @@ In both parts $K=-K$; so a homothety between $K$ and $K_\delta$ or $B_\delta(K)$
 For $q=1$, $n\ge3$ they are the origin-symmetric convex bodies of revolution. Part (b) answers Question~2 of \cite{Zaw25} positively for all convex bodies with an
 unconditional linear image.
 For $n=2$, (a) is contained in the theorem above (it concerns the bodies with an axis of symmetry); the proof given here is independent of it.
-For $n=2$, (b) is contained in the theorem on the body of buoyancy of planar bodies, which needs no symmetry if the centre of the homothety is the centroid of $K$. Together: the
-answer to Question~2 of \cite{Zaw25} is positive for $n=2$ if the homothety has this centre, in particular for all $K=-K$, and for $n\ge3$ if $K$ has an unconditional linear image.
+For $n=2$, (b) is contained in the theorem on the body of buoyancy of planar bodies, which needs no symmetry. Together: the answer to Question~2 of \cite{Zaw25} is positive for $n=2$, and for $n\ge3$ if $K$ has an unconditional linear image.
 
 \emph{Outline of (a).} For unit vectors $\xi\in\R^p$, $\eta\in\R^q$ put $\theta_\varphi=(\xi\sin\varphi,\eta\cos\varphi)$,
 $\theta_\varphi'=\frac{d}{d\varphi}\theta_\varphi$; by symmetry $h(\varphi)=h_K(\theta_\varphi)$ and $\rho(\varphi)=\rho_K(\theta_\varphi)$ do not depend on
@@ -240,30 +239,27 @@ new as far as we can tell. Alfonseca, Ryabogin, Stancu and Yaskin (Acta Math.\ S
 conditions of infinitesimal type; we have seen the abstract only.
 
 \noindent\emph{Still open:} in $\R^n$, $n\ge3$, a single $\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in part (a) of the last theorem; for
-the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$, for $n\ge3$ for origin-symmetric bodies no linear image of which is preserved by hyperplane reflections whose normals span $\R^n$, and for $n=2$ for homotheties whose centre is not the centroid; and restricted versions for planar bodies that are not origin-symmetric: the
+the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$ and $n\ge3$, for bodies that are not centrally symmetric and for origin-symmetric bodies no linear image of which is preserved by hyperplane reflections whose normals span $\R^n$; and, for the body of flotation, restricted versions for planar bodies that are not origin-symmetric: the
 counterexamples of \cite{ANRSY26} have densities that accumulate at $\frac12$, and we do not know whether there are counterexamples with small $D$.
 \end{quote}
 
 \begin{quote}
-\textbf{The body of buoyancy in the plane, one density} (on Question~2 of \cite{Zaw25} for $n=2$; verified, 21 December 2026). For a convex body $K\subset\R^2$ and
-$0<\delta<\mathrm{vol}_2(K)$ let $B_\delta(K)$ be the convex body whose boundary consists of the centroids of the caps
-$\{y\in K:\langle y,e(\varphi)\rangle\ge t(\varphi)\}$ of area $\delta$. Zawalski asked whether $K$ is an ellipse if $K$ and $B_\delta(K)$ are homothetic.
-\emph{If the centroid of $K$ is $0$ and $B_\delta(K)=\lambda K$ for one $\delta\in(0,\mathrm{vol}_2(K))$ and some real $\lambda\ne0$, then $K$ is an ellipse.} No
-symmetry or smoothness is assumed. The centre of the homothety is automatically the centroid if $K$ is centrally symmetric or if $\delta=\frac12\mathrm{vol}_2(K)$.
-Open: other centres.
+\textbf{The body of buoyancy in the plane, one density} (answers Question~2 of \cite{Zaw25} for $n=2$; verified, 21 December 2026). Let $K\subset\R^2$ be a convex body, $0<\delta<|K|:=\mathrm{vol}_2(K)$, and let $B_\delta(K)$ be the
+convex body whose boundary consists of the centroids of the caps $\{y\in K:\langle y,e(\varphi)\rangle\ge t(\varphi)\}$ of area $\delta$. \emph{If $B_\delta(K)=\lambda K+a$ for one $\delta\in(0,|K|)$, some real $\lambda\ne0$ and some
+$a\in\R^2$, then $K$ is an ellipse.} No symmetry or smoothness is assumed, and the centre of the homothety is arbitrary.
 
-\emph{Proof in brief.} We may assume $\lambda>0$ (complementary caps). Let $X(\varphi)$ be the boundary point with the outer normal $e(\varphi)$; then
-$\lambda X(\varphi)$ is the centroid of the cap. For a quadratic form $Q$ let $G_Q=Q(X,e')$, half the derivative of $Q$ along $\partial K$. By the divergence theorem
-$2\lambda\delta\,G_Q=\int_Aw\,dQ$ and $2\lambda\delta\,G_Q'=\int_Av\,dQ$, where $A\subset\partial K$ is the arc of the cap, $w$ is the height above its chord and $v$
-the position along the chord, measured from its midpoint $c$; and $\int_{\partial K}L\,dQ=0$ for all affine functions $L$, as the centroid is $0$. So if
-$G_Q(\varphi)=G_Q'(\varphi)=0$, then $\int_AL\,dQ=L(c)\int_AdQ$ for all affine $L$, also with the complementary arc $A^*$ in place of $A$. If $Q$ is constant on no arc
-and $G_Q$ has at most four sign changes, affine functions that vanish at sign changes show that $A$ and $A^*$ contain two of them each and that $\int_AdQ$ and
-$\int_{A^*}dQ$ have the same sign, although their sum is $0$: a contradiction. So on a path of forms that starts at $\langle y,e(0)\rangle^2$ and avoids the forms that
-are constant on an arc (countably many up to factors), $G_Q$ always has exactly four zeros, all simple. But for every $\varphi$ exactly one form $Q^\varphi$, up to a
-factor, satisfies $G_Q(\varphi)=G_Q'(\varphi)=0$. All $Q^\varphi$ belong to the countable set; by continuity they are multiples of one form, which is constant on
-$\partial K$.
-
-A second proof, by two sharp inequalities for averages of the first moments of the caps and the planar Blaschke--Santal\'o inequality, is in the audit record.
+\emph{Proof in brief.} By complementary caps we may assume $\delta\le\frac12|K|$. Let $0$ be the fixed point of $x\mapsto\lambda x+a$; it is an interior point of $K$. Let $h$, $h_B$ be the support functions of $K$, $B_\delta(K)$. By
+Dupin $h_B+h_B''=\ell^3/(12\delta)$, $\ell$ the length of the chord; so $h\in C^2$, $h+h''>0$. Put $M(\varphi,\delta)=\delta h_B(\varphi)/h(\varphi)$, the integral of $\langle y,e(\varphi)\rangle/h(\varphi)$ over the cap. Let $A$,
+$A^\circ$ be the averages with the weights $h(h+h'')$, $h^{-2}$ (cone measures of $K$ and of its polar body $K^\circ$), $E$ the disc with centre $0$ and area $\pi(|K|/|K^\circ|)^{1/2}$, and $M_*(\delta)$ the constant value of
+$M(\cdot,\delta)$ for $E$. For all such $K$ and all $\delta\in(0,|K|)$: (I) $A[M(\cdot,\delta)]\ge M_*(\min\{\delta,|K|-\delta,\frac12|E|\})$; (II) $A^\circ[M(\cdot,\delta)]\le M_*(\min\{\delta,\frac12|E|\})$, with equality only for
+ellipses with centre $0$.
+(I): $m(\delta)=A[M(\cdot,\delta)]$ is concave and tends to $0$ at both ends of $(0,|K|)$, and $m'=A[r]$, $r=t/h$. Each end $q$ of the chord runs once around $\partial K$, so $\oint\det(q,dq)=2|K|$; with Minkowski's inequality in the
+plane (for $r$), H\"older's inequality and the formula for $h_B+h_B''$ this gives $m'^2\ge1-c\,m^{2/3}$, where $c$ depends on $|K^\circ|/|K|=|E^\circ|/|E|$ only, with equality for $E$; integrate from $0$ or from $|K|$. (II):
+$M(\varphi,\delta)\le\delta\rho+\int_K(\langle y,e(\varphi)\rangle/h(\varphi)-\rho)_+dy$ for every $\rho$; take for $\rho$ the level of the cap of $E$ of area $\min\{\delta,\frac12|E|\}$. For the chords at a fixed relative level,
+$\oint\det(q,dq)=2|K|$ says that $A^\circ[\det(X,q)^2]$, $X(\varphi)$ the support point, is the same as for $E$; so by Cauchy--Schwarz the $A^\circ$-average of $\ell h$ is at most that for $E$. If equality holds, then near each of its
+points $\partial K$ is an arc of an ellipse with centre $0$ and area $|E|$; so $K$ is an ellipse.
+If $\lambda>0$, then $M(\cdot,\delta)=\delta\lambda$ is constant, and (I), (II) are equalities. If $\lambda<0$, then $M(\varphi,\delta)=\delta|\lambda|h(\varphi+\pi)/h(\varphi)$ has an $A^\circ$-average $\ge\delta|\lambda|$ (H\"older),
+and $A[M(\cdot,|K|-\delta)]=\delta|\lambda|$; so (II) for $\delta$ and (I) for $|K|-\delta$ are equalities. Another proof (quadratic forms on $\partial K$), for homotheties centred at the centroid, is in the audit record.
 
 \emph{Credit.} For $\delta=\frac12\mathrm{vol}_2(K)$ (then $K=-K$) this is the planar case of the eighth Busemann--Petty problem: announced by Petty (Riv.\ Mat.\ Univ.\
 Parma \textbf{6} (1955), p.~279), proved by Balestro, Martini and Shonoda (Expo.\ Math.\ \textbf{37} (2019), Theorem~6.2). V.~Shaw announced a positive answer for bodies
