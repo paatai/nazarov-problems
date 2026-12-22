@@ -22,3 +22,4 @@
    inclusion [x,x+r/2] in D_eta F, r(x) computed exactly: 30000 points checked, 0 failures
    |[x,x+r] minus F| = (eta/2) r: 0 failures; |(U cap [x,x+r]) minus F| / (min(eta/2,1/32) r): smallest value 1.0000000 (must be >= 1 up to rounding; equality occurs)
 5. Proposition B, growth step of the auditor
+   eta = 0.9: 121 sets (129 more with F_1 = circle at once), smallest max(|H-F|/|F|, |U-H|/|H|) = 208.9 gamma (must be >= 1)

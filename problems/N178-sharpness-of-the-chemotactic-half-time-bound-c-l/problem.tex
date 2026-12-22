@@ -73,9 +73,9 @@ verified (passed hostile audit and blind reconstruction)
 \textbf{The answer (radial data).} Let $c>0$, let the hypotheses of Theorem~1.1 hold with $B$ large enough in terms of $c$, and let $\operatorname{supp}\eta\subset B_2$,
 $\operatorname{supp}\rho_1(\cdot,0)\subset\{L/2\le|x|\le L\}$, $\|\rho_1(\cdot,0)\|_1=M_0$ and $L\ge8$.
 \begin{itemize}
-\item[(i)] With $m:=\log\min\{\epsilon M_0L^2,M_0/\theta\}$ one has $\dfrac{L^2}{1152\max\{\gamma,m\}}<\tau_C\le\dfrac{4L^2}{\max\{\gamma,m\}}+2$.
-\item[(ii)] The bound of Theorem~1.1 is not sharp for all such data: for $\gamma=\chi=B$, $\theta=1$, $\epsilon=e^{-N}$, $M_0=B^2e^N$ and $L=e^{N/2}$, $N\to\infty$, all hypotheses hold and
-$\tau_C\,\gamma/L^2\to0$.
+\item[(i)] Let $m:=\log\min\{\epsilon M_0L^2,M_0/\theta\}$ and $Q_*:=\max\{\gamma,m\}$. Then $L^2/(1152\,Q_*)<\tau_C\le4L^2/Q_*+2$.
+\item[(ii)] The bound of Theorem~1.1 is not sharp for all such data: for $\gamma=\chi=B$, $\theta=1$, $\epsilon=e^{-N}$, $M_0=B^2e^N$ and $L=e^{N/2}$, all hypotheses hold and $\tau_C\,\gamma/L^2$
+tends to $0$ as $N\to\infty$.
 \item[(iii)] It is sharp as a bound in terms of $L$ and $\gamma$: for $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$ and $M_0=B\gamma$ all hypotheses hold and $L^2/(128\gamma)<\tau_C\le6L^2/\gamma$, for every large
 $\gamma$ and every $L$ with $L^2\ge\gamma$.
 \end{itemize}
@@ -96,7 +96,7 @@ $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$, $M_0=B\gamma$ and $\max\{303,\gamma\lo
 
 \textbf{Third pass: every radius.} The two Bessel-density bounds conjectured in the second version of our paper hold (via a Poisson--Gamma mixture formula for the time-one density of the squared Bessel process; one with the sharp constant), and so does the arrival-density estimate. For $\gamma\ge100$ and every radial probability density $\rho_0$, $\sup_{t\ge1}\|P_t\rho_0\|_\infty\le\max\{320,\,10.7+9.7\gamma^{1/4}\}$: with the lower bound above, the exact order is $\gamma^{1/4}$ at every radius. The proof does not use the transit estimate conjectured in the same version, which is false as stated (its excess decays only like $a^{-2}$, by scaling).
 
-\textbf{Fourth pass: non-radial data.} Conditionally on its radius, the angle of the underlying diffusion is a Brownian motion run with the clock $\int_0^tR_u^{-2}du$; splitting the path at an intermediate time and using the radial bound of the third pass gives, for $\gamma\ge100$ and $t\ge2$: data supported in a ball $B_\rho$ satisfy $\|P_t\rho_0\|_\infty\le C\gamma^{1/4}(1+\rho)\|\rho_0\|_1$ (the radial order), and for all data $\|P_t\|_{L^1\to L^\infty}\le C\gamma^{3/4}$ (far starting points by first-passage estimates), instead of $C\gamma$ in the source. With the lower bound of order $\gamma^{1/2}$ of the first pass, the exponent of $\sup_{t\ge2}\|P_t\|_{L^1\to L^\infty}$ lies between $\frac12$ and $\frac34$.
+\textbf{Fourth pass: non-radial data.} Conditionally on its radius, the angle of the underlying diffusion is a Brownian motion run with the clock $\int_0^tR_u^{-2}du$; splitting the path at an intermediate time and using the radial bound of the third pass gives, for $\gamma\ge100$ and $t\ge2$: data supported in a ball $B_\rho$ satisfy $\|P_t\rho_0\|_\infty\le C\gamma^{1/4}(1+\rho)\|\rho_0\|_1$ (the radial order), and for all data $\|P_t\|_{L^1\to L^\infty}\le C\gamma^{3/4}$ (far starting points by first-passage estimates), instead of $C\gamma$ in the source. With the lower bound of order $\gamma^{1/2}$ of the first pass (see the sheet of N179), the exponent of $\sup_{t\ge2}\|P_t\|_{L^1\to L^\infty}$ lies between $\frac12$ and $\frac34$.
 
 \textbf{Fifth pass: the exponent is $\frac12$.} For $\gamma\ge100$ and $t\ge2$, $\|P_t\|_{L^1\to L^\infty}\le C\gamma^{1/2}\log\gamma$ for all data. The path is cut at its first hit of a circle just outside the target: before the hit the angle has spread by at least a fixed multiple of $|x|^{-2}$, the kernel from the circle weighted by that angular spread has a logarithmic time integral, and the hitting time has density $O(\gamma^{1/2})$. With the lower bound of the first pass, $\log\sup_{t\ge2}\|P_t\|_{L^1\to L^\infty}/\log\gamma\to\frac12$.
 

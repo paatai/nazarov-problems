@@ -1227,7 +1227,7 @@ problems:
   - square functions
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: '71ad6e1b'
+  recorded_commit: '9884a5ee'
 - id: N038
   slug: exact-rate-of-decay-of-fav-k-n
   title: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
