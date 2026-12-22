@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Status audit, group 3: N029, N067, N235, N049, N181, N188, N116, N099, N109, N092; later N161, N125, N115, N186, N095
 
-FIRST VERSION, 22 December 2026, 06:05 PT, corrected 06:20 PT (work from 05:48 PT). Of the later problems N161 was recorded at 06:09 PT and is included. N125, N115, N186, N095 are still recorded as partial; they are looked at again at the end.
+FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:13 PT (work from 05:48 PT). Of the later problems N161 was recorded at 06:09 PT and is included. N125, N115, N186, N095 are still recorded as partial; they are looked at again at the end.
 
-Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again.
+Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exception: the short proof on the sheet N161).
 
 ## Table
 
@@ -23,6 +23,8 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 | N161 | **B** | The question asks for a function F ∈ L²(ℝ), F ≠ 0, on a set of finite measure with a spectrum of uniform density zero; the answer is yes, with arbitrarily slow growth. If one reads it for indicator functions (the source has them in its theorem as an additional property), it is open | none: sheet, `our_status` and `short_title` say so |
 
 No C. No earlier complete solution was found for any of these problems.
+
+The proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N029, N049, N188, N092; optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
 
 ## Details for B, with replacement texts
 
@@ -77,11 +79,11 @@ The `short_title` does not say that a case is open.
 - **N099.** Source (arXiv:2104.09012, p. 6): exact. The source does not say whether the Lipschitz constant is small; both cases are covered.
 - **N109.** Sources: exact (the emphasis of "every" is in the original). The version with equal central sections in addition is open for odd d and is named in all texts; the question of Bonnesen does not contain it. The first author of the 2013 paper describes Bonnesen's question in the same way on MathOverflow (question 70391, answer of 4 January 2012: "the possibility to recover a convex body from the volumes of its maximal sections and projections in odd dimensions").
 
-## Literature (05:51–06:18 PT)
+## Literature (05:51–06:13 PT)
 
 No earlier complete solution was found for any of the ten problems.
 
-- *Queries for each problem.* arXiv (phrase queries; the newest papers since June 2025 for 14 groups of words), Crossref, zbMATH, DataCite (two queries per problem, 2025–2026), Hexagon, one web search or more. OpenAlex: the works since 2025 that cite the sources; for N067 the newest twelve of 75. (Several Crossref and zbMATH queries returned errors; they were not all repeated.)
+- *Queries for each problem.* arXiv (phrase queries; the newest papers since June 2025 for 14 groups of words), Crossref, zbMATH, DataCite (two queries per problem, 2025–2026), Hexagon, one web search or more (three for N181, two for N109). OpenAlex: the works since 2025 that cite the sources; for N067 the newest twelve of 75. (Several Crossref and zbMATH queries returned errors; they were not all repeated.)
 - *World Research State.* The site has no search page, and its robots file excludes the index. I searched the copy of the index that the third sweep had saved (12,195 titles, 17,678 questions; the same size at 06:02 PT) with patterns for each problem. The only near ones are the known text on N065 and a text on maximal section perimeters (N109: other quantity), both already in `sweep3_G_he.md` and `sweep3_B.md`.
 - *Earlier sweeps.* `sweep3_C.md` to `sweep3_F.md` (last night) searched complete lists for the same ten problems, also the 734 texts with the DOI prefix 10.83295; no hit.
 - *Looked at more closely because of their titles.* arXiv:2608.01683: harmonic functions in a half-space whose boundary jet vanishes on a set of positive measure; the function does not vanish on an open part of the boundary, so it does not concern N099. arXiv:2610.10247: norms of maximal operators, not lower bounds for all functions; it does not concern N029. Z. He, DOI 10.5281/zenodo.25026503 (9 December 2026, cites the source of N067): neighbours of a basin, not basins at a maximum; it belongs to N065 and is cited there.

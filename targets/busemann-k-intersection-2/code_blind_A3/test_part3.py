@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 """N118 part 3, blind reconstruction A3: numerical tests (evidence only).
 A  formula (3.2) at k = n/m: int_S (T_k f)^m = (2 pi)^n int_S f (F*...*F) for n = 2, m = 3, 4; the convolution F*F is computed by direct quadrature in the plane
-B  chain (3.6): Q(f)/Q(1) <= (l/l_1)^(2k) <= 1 for |f|_p = 1, n = 2, m = 5..8
+B  chain (3.5): Q(f)/Q(1) <= (l/l_1)^(2k) <= 1 for |f|_p = 1, n = 2, m = 5..8
 C  Lemma 1: |R_k(s w^(1-k/n)) - R_k'(s w^(1-k'/n))|/|k-k'| is bounded uniformly in w, s
 D  claim C2: R(T(f)) >= R(f), f real, with changes of sign
 E  claim C1: R_k(f) <= 1 for k near n/m, m = 4, 6
@@ -64,7 +64,7 @@ for m in (3, 4):
     k = 2 / m
     for name, f in fs.items():
         ph = np.arange(40) * np.pi / 40; FF = np.array([conv2(f, k, p) for p in ph]); rhs = (2 * np.pi) ** 2 * np.mean(FF ** 2 if m == 4 else f(ph) * FF); lhs = np.mean(C.T(f(C.th), k) ** m); print('   m=%d f=%-8s int (T_k f)^m = %.8f, convolution form = %.8f' % (m, name, lhs, rhs))
-print('B. chain (3.6), n = 2, |f|_p = 1')
+print('B. chain (3.5), n = 2, |f|_p = 1')
 for m in (5, 6, 7, 8):
     k = 2 / m; mx = [0, 0]; bad = 0
     H = lambda f: C.T(C.T(f, k) ** (m - 2), 2 * k) / (2 * np.pi) ** 2

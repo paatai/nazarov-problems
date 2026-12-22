@@ -8,7 +8,11 @@
 import numpy as np, sys, time
 from scipy.special import betainc
 from scipy.optimize import minimize
-from exact_sharp import *
+from exact_sharp import Mu
+from fast_sharp import core, xkj
+def quotient(B, delta, mu, refine=True):
+    c = core(B, delta, refine); mc = sum(mu.mass(a, b) for a, b in c)
+    return ((1-sum(mu.mass(p, q) for p, q in B))/mc**delta if mc > 0 else np.inf), [t for t in c if t[1]-t[0] > 1e-9]
 U = Mu([(0.0, 0.0)])
 def one_sided(delta, u, M):
     """geometric cells r_j = u+(1-u)(1-1/M)^j as in Section 4.1 of the paper, stopped when beta(r_j) < delta/3; the last cell is (u,r_J]"""
@@ -20,7 +24,11 @@ def one_sided(delta, u, M):
     for lo, hi in zip(c, c[1:]):
         r = lo+(hi-lo)*(np.sin(np.pi*g/2)+1)/2; ww = w*(hi-lo)*np.cos(np.pi*g/2)*np.pi/4       # clustering at the ends (singular derivative)
         m0 = (ww*beta(r)).sum(); m1 = (ww*r*beta(r)).sum()/m0; B.append([m1-m0/2, m1+m0/2]); tot += m0
-    k = (1-u**delta-tot); B[-1][0] -= k                          # removes the quadrature error, so that |B| = 1-u^delta
+    k = (1-u**delta-tot); l = B[-1][1]-B[-1][0]+k                # k: quadrature error; now |B| = 1-u^delta
+    M1 = sum((q*q-p*p)/2 for p, q in B); B[-1] = [1-l, 1.0]        # the last piece touches 1 (otherwise a shorter interval is a stricter test)
+    ex = (B[-1][1]**2-B[-1][0]**2)/2+sum((q*q-p*p)/2 for p, q in B[:-1])-M1; w = np.array([q-p for p, q in B[:-1]]); g = np.array([B[i][0]-(B[i-1][1] if i else u) for i in range(len(B)-1)])
+    sh = np.minimum(g*.45, g*.45*ex/(w*g*.45).sum()) if len(w) else 0
+    for i in range(len(B)-1): B[i] = [B[i][0]-sh[i], B[i][1]-sh[i]]
     return [tuple(map(float, x)) for x in B], k
 res = []
 for delta in (.1, .25, .5, .75, .9):
@@ -43,13 +51,12 @@ for r in eq:
 two.sort(key=lambda z: z[0])
 if two: print("(2) two-sided sets:", len(two), " smallest quotient - 1: %.2e" % (two[0][0]-1), "; equality:", sum(abs(z[0]-1) < 1e-9 for z in two), "; example core", [(round(float(a), 9), round(float(b), 9)) for a, b in two[0][5]])
 # (4) coarse grid
-def grid_core_right_end(B, delta, S, u):                          # largest x in (0,p_1) that passes only for the listed s and y = right ends of B
-    R = [(1-q, 1-p) for p, q in reversed(B)]; e = 1-B[0][0]; best = e
-    for j in range(len(R)): best = max(best, float(np.max(xj(np.array(S, float), R[j][0], R[j:], e, delta))))
-    return 1-best
-r = eq[len(eq)//2]
-for name, S in (("s in {-4,4}", [-4., 4.]), ("s in {-1,1}", [-1., 1.]), ("s in {-0.1,0.1}", [-.1, .1]), ("s in {-0.1,0,0.1}", [-.1, 0., .1])):
-    x = grid_core_right_end(r[6], r[0], S, r[1]); print("(4) delta %.2f u %.2f, only %-18s: apparent core (0,%.6f], apparent quotient %.6f" % (r[0], r[1], name, x, (r[1]**r[0])/x**r[0]))
+def grid_core_right_end(B, delta, S):                             # largest x in (0,p_0) that passes only for the listed s and z = right ends of the pieces
+    P = np.array([p for p, q in B]); Q = np.array([q for p, q in B]); return min([P[0]]+[float(np.min(xkj(np.array(S, float), P, Q, 0, j, delta))) for j in range(len(P))])
+if eq:
+    r = eq[len(eq)//2]
+    for name, S in (("s in {-4,4}", [-4., 4.]), ("s in {-1,1}", [-1., 1.]), ("s in {-0.1,0.1}", [-.1, .1]), ("s in {-0.1,0,0.1}", [-.1, 0., .1])):
+        x = grid_core_right_end(r[6], r[0], S); print("(4) delta %.2f u %.2f, condition tested only for %-18s: apparent core (0,%.6f], apparent quotient %.6f" % (r[0], r[1], name, x, (r[1]**r[0])/x**r[0]))
 # (3)
 rng = np.random.default_rng(7); t0 = time.time(); best = []
 def unpack(v, m):

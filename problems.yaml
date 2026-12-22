@@ -5733,6 +5733,7 @@ problems:
   - Riesz products
   - zero divisors
   recorded: '2026-12-22 06:12 PT'
+  recorded_commit: 'd268581c'
 - id: N162
   slug: lebesgue-constants-of-leja-points-in-the-complex
   title: Lebesgue constants of Leja points in the complex plane

@@ -108,7 +108,7 @@ Proof. Let P = 2π/T, h_t(x) = Σ_nF̂(x+nT)e^{inTt} for |x| ≤ W, and H_t(u) =
 
 ---
 
-## 6. Addendum: Theorem 1, version 2 (added 22 December 2026, 06:15 PT, at the request of the coordinator)
+## 6. Addendum: Theorem 1, version 2 (added 22 December 2026, 06:13 PT, at the request of the coordinator; Sections 0–5 are unchanged)
 
 Source of the statement: `MAIN_READY_A2.txt` (md5 b5f9326d9787376024e643485ca34497), read at 06:10 PT; no other file was opened for it.
 
