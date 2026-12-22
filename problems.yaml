@@ -1031,7 +1031,7 @@ problems:
   - superharmonic functions
   - fixed points
   recorded: '2026-12-22 05:03 PT'
-  recorded_commit: 'd11e46a9'
+  recorded_commit: 'fc62c880'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -4186,7 +4186,7 @@ problems:
   - bodies of revolution
   - computer-assisted proof
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '3fb61cf3'
+  recorded_commit: 'fc62c880'
 - id: N114
   slug: gardner-s-problem-7-6-existence-constant-perimet
   title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
@@ -5149,7 +5149,7 @@ problems:
   - upper uniform density
   - Riesz sequences of exponentials
   recorded: '2026-12-22 04:10 PT'
-  recorded_commit: 'ef1e800e'
+  recorded_commit: 'fc62c880'
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
@@ -5592,7 +5592,7 @@ problems:
   - Verblunsky coefficients
   - Geronimus relations
   recorded: '2026-12-22 02:20 PT'
-  recorded_commit: '49c955e7'
+  recorded_commit: 'fc62c880'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -8234,7 +8234,7 @@ problems:
   - quasi-periodic sets
   - superlevel sets of Hölder functions
   recorded: '2026-12-22 03:29 PT'
-  recorded_commit: 'e77cf220'
+  recorded_commit: 'fc62c880'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)

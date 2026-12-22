@@ -230,7 +230,7 @@ class Cell:
                 v = q.c0 * (1 + arb(j) / 50) if j < 61 else q.R
                 if not v > u: continue
                 if v > q.R or j == 61: v = q.R
-                if not positive(lambda x: g(x) + arb(q.st[j - 1]), u, v): return False
+                if not positive(lambda x: g(x) + arb(q.st[j - 1]) * q.sc, u, v): return False
                 if v is q.R: return True
                 u = v
         if gam_ and q.c0 < q.R: return positive(g, q.r, q.c0) and positive(gg, q.c0, q.R)
@@ -271,49 +271,53 @@ class Cell:
     def U(q, cq, k2):
         z = Y + Q * -cq + one * -k2; return Y * Y * NU4 + z * z * (NU2 - NU4)
 
-    # ------------ floating point choice of (c, k, c', k') by cutting planes
+    def tangents(q, w0):
+        """log v <= (m/n)(log N0 - 1 + E x^n/N0);  log(1 + w) <= log(1 + w0) + (w - w0)/(1 + w0),  w = E(C' U - gamma)"""
+        N0 = arb((float(q.Na) + q.N1) / 2); w0 = arb(w0); q.sc = 1 / (1 + w0); q.Ce = arb(q.C) * q.sc
+        q.LV = Xp(n, 1 / N0) * (arb(m) / n) + one * (arb(m) / n * (N0.log() - 1) + (1 + w0).log() - w0 * q.sc)
+
     def choose(q, p, clog, extra=None, iters=12, const=0.0):
-        x = q.x; w = q.omf(x); y = x ** m - 1; Qf = x ** (n + 2) - 1; v = VOL.f(x); C, B, n2, n4 = q.C, F_(q.Bl), F_(NU2), F_(NU4); const += clog * L4 * F_(q.B0); a1, a2 = clog * (L4 - L2), C * (n2 - n4); W = []; best = (-1e9, p)
+        """floating point choice of (c, k, c', k') by cutting planes: maximise the minimum over laws of E F"""
+        x = q.x; w = q.omf(x); y = x ** m - 1; Qf = x ** (n + 2) - 1; gf = q.gf * F_(q.sc) - q.LV.f(x); C, B, n2, n4 = F_(q.Ce), F_(q.Bl), F_(NU2), F_(NU4); const += clog * L4 * F_(q.B0); a1, a2 = clog * (L4 - L2), C * (n2 - n4); W = []; best = (-1e9, p)
         for _ in range(iters):
-            f = clog * (L4 * (w * w + B * w) - (L4 - L2) * (w - p[0] * Qf - p[1]) ** 2) - C * (n4 * y * y + (n2 - n4) * (y - p[2] * Qf - p[3]) ** 2) + q.gf - v + const; o = q.lp(-f, extra)
+            f = clog * (L4 * (w * w + B * w) - (L4 - L2) * (w - p[0] * Qf - p[1]) ** 2) - C * (n4 * y * y + (n2 - n4) * (y - p[2] * Qf - p[3]) ** 2) + gf + const; o = q.lp(-f, extra)
             if o is None: return None
             if -o[0] > best[0]: best = (-o[0], list(p))
-            W.append(o[3]); P = np.array(W); M = lambda g: P @ g; c0 = M(clog * L4 * (w * w + B * w) - C * n4 * y * y + q.gf - v + const); A = [M(g) for g in (w * w, w, w * Qf, Qf, Qf * Qf, y * y, y, y * Qf)]
+            W.append(o[3]); P = np.array(W); M = lambda g: P @ g; c0 = M(clog * L4 * (w * w + B * w) - C * n4 * y * y + gf + const); A = [M(g) for g in (w * w, w, w * Qf, Qf, Qf * Qf, y * y, y, y * Qf)]
             vals = lambda z: c0 - a1 * (A[0] + z[0] ** 2 * A[4] + z[1] ** 2 - 2 * z[0] * A[2] - 2 * z[1] * A[1] + 2 * z[0] * z[1] * A[3]) - a2 * (A[5] + z[2] ** 2 * A[4] + z[3] ** 2 - 2 * z[2] * A[7] - 2 * z[3] * A[6] + 2 * z[2] * z[3] * A[3])
             s = minimize(lambda z: -1e3 * z[4], np.r_[p, vals(p).min()], constraints=[{"type": "ineq", "fun": lambda z: 1e3 * (vals(z) - z[4])}], method="SLSQP", options=dict(maxiter=150, ftol=1e-10)); p = list(s.x[:4])
             if s.x[4] - best[0] < 1e-6 + 3e-3 * abs(s.x[4]): break
         return best
 
-    def main(q, p, Tsplit=(1.0,), infl=(1.0,)):
+    def main(q, p, Tsplit=(1.0,)):
         """E F >= m > 0 in the cell; returns (status, smallest m, parameters)"""
-        best = None
-        for f in infl:
-            q.table(f); b = q.choose(p, 0.95 if q.la < 1.4 else .86)
-            if b is None: return ("nolaw" if q.nolaw() else "fail"), None, p
-            if best is None or b[0] > best[0]: best = (b[0], b[1], f)
-        q.table(best[2]); p = best[1]; small = None; lv = lambda u: arb(m) / n * arb(q.N1).log() + (1 + u).log()          # log V <= lv(sup of C' E U)
+        lv = lambda u: arb(m) / n * arb(q.N1).log() + (1 + u).log()                                        # log V <= lv(sup of C' E U)
+        q.tangents(0.0); b = q.choose(p, 0.95 if q.la < 1.4 else .86); small = None
+        if b is None: return ("nolaw" if q.nolaw() else "fail"), None, p
+        p = b[1]
         for rnd in range(2):
             U = q.U(arb(p[2]), arb(p[3])) * arb(q.C); top = q.sup(poly=U, f=U.f(q.x))
             if top is None: return "fail", None, p
             if rnd == 0:
-                t = float(lv(top)); b = q.choose(p, t / math.expm1(t))
+                t = float(lv(top)); q.tangents(.85 * float(top)); b = q.choose(p, t / math.expm1(t))
                 if b: p = b[1]
         c, k = arb(p[0]), arb(p[1]); z = Q * c + one * k; e = z * z * (L4 - L2) + one * (-L4 * q.B0); l = one * (-L4 * q.Bl) + z * (-2 * (L4 - L2)); w = q.omf(q.x)
         D1 = q.sup(poly=e, lin=l, f=e.f(q.x) + l.f(q.x) * w - L2 * w ** 2, sq=arb(L2)); D1 = lo(-D1) if D1 is not None and -D1 > 0 else arb(0)                          # D >= D1
         T0 = 0.0
         for i, fr in enumerate(Tsplit):
-            Tb = top * fr; H = q.H + [U + one * -Tb] + ([one * T0 + U * -1] if i else []); ex = np.array([h.f(q.x) for h in H[len(q.H):]]); t = lv(Tb); Dt = t.exp() - 1; T0 = Tb
-            if Dt < D1: continue
+            Tb = top * fr; H = q.H + [U + one * -Tb] + ([one * T0 + U * -1] if i else []); ex = np.array([h.f(q.x) for h in H[len(q.H):]]); t = lv(Tb); Dt = t.exp() - 1; q.tangents((float(T0) + float(Tb)) / 2 if i else .85 * float(Tb)); T0 = Tb
+            if Dt < D1:
+                small = 1.0 if small is None else small; continue
             clog = arb(float((t - (1 + D1).log()) / (Dt - D1))) if Dt > D1 * arb("1.001") else 1 / (1 + Dt); al = min(lo((1 + D1).log() - clog * D1), lo(t - clog * Dt), key=float)     # log(1+D) >= al + clog D on [D1, Dt]
             b = q.choose(p, float(clog), ex, const=float(al))
             if b is None:
                 if q.nolaw(ex, H): continue
                 return "fail", None, p
             if b[0] <= 0: return "neg", b[0], p
-            c, k, cq2, k22 = [arb(t) for t in b[1]]; U2 = q.U(cq2, k22); z = Q * c + one * k; A = z * z * (-clog * (L4 - L2)) + U2 * -arb(q.C) + VOL * -1 + one * (al + clog * L4 * q.B0); B = (z * 2 * (L4 - L2) + one * (L4 * q.Bl)) * clog
-            f = (A.f(q.x) + B.f(q.x) * q.omf(q.x) + float(clog) * L2 * q.omf(q.x) ** 2 + q.gf); o = q.lp(-f, ex); m0 = 0.4 * (-o[0])
+            c, k, cq2, k22 = [arb(t) for t in b[1]]; z = Q * c + one * k; A = z * z * (-clog * (L4 - L2)) + q.U(cq2, k22) * -q.Ce + q.LV * -1 + one * (al + clog * L4 * q.B0); B = (z * 2 * (L4 - L2) + one * (L4 * q.Bl)) * clog
+            f = (A.f(q.x) + B.f(q.x) * w + float(clog) * L2 * w ** 2 + q.gf * F_(q.sc)); o = q.lp(-f, ex); m0 = 0.4 * (-o[0])
             if m0 <= 0: return "neg", -o[0], p
-            if not q.cert(-m0, o[1], o[2], H, poly=A, lin=B, sq=clog * L2, gam_=(arb(q.g1), arb(q.g2))): return "fail", m0, p
+            if not q.cert(-m0, o[1], o[2], H, poly=A, lin=B, sq=clog * L2, gam_=(arb(q.g1) * q.sc, arb(q.g2))): return "fail", m0, p
             small = m0 if small is None else min(small, m0)
         return ("ok" if small is not None else "nolaw"), small, p
 
