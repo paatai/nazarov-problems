@@ -1,5 +1,5 @@
 # End-to-end check of Sections 8 and 9: for the long bodies with exact spherical ends (profile of longbody_B.py) the zero of the 2x2 determinant of the
-# pole conditions is compared with the zero of the smallest eigenvalue of the full mode-4 block on the sphere (Galerkin method of pairs_B.py, no
+# pole conditions is compared with the change of sign of the determinant of the full mode-4 block on the sphere (Galerkin method of pairs_B.py, no
 # condition at the pole is used). The bodies are only C^{1,1}, so the Galerkin method converges algebraically.
 import numpy as np
 from scipy.special import erf
@@ -43,6 +43,6 @@ if __name__ == '__main__':
         Capsule.c, pb.ETA = c, eta
         for lmax in (40, 60, 80, 120, 160):
             P = Capsule(1., 1., [4], lmax, nz=lmax + 40, M=12 * lmax + 400, single=True)
-            f = lambda w: (lambda e: e[np.argsort(np.abs(e))][0].real)(np.linalg.eigvals(P.linear(w)))
-            print('c = %4.1f lmax = %3d: smallest eigenvalue changes sign at w = %.4f   (pole conditions: %.4f);  values at w = 0.4, 1.1: %+.4f %+.4f'
+            f = lambda w: (lambda A: np.linalg.slogdet(A)[0] * np.linalg.svd(A)[1][-1])(P.linear(w))
+            print('c = %4.1f lmax = %3d: determinant changes sign at w = %.4f   (pole conditions: %.4f);  sign(det)*smallest singular value at w = 0.4, 1.1: %+.4f %+.4f'
                   % (c, lmax, brentq(f, 0.4, 1.1, xtol=1e-6), target, f(0.4), f(1.1)), flush=True)

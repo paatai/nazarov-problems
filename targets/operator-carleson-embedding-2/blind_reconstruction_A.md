@@ -142,9 +142,39 @@ Summing over s, ∫(dμ̄ f,f) ≤ CΣ_sΣ_j|a_{j,s−n_j}|² ≤ C‖f‖². So
 
 ## 6. S7
 
+### 6.1 c·Int ≤ A ≤ C
 J_μ^* is the adjoint of J_μ: ⟨J_μf,g⟩_{L²(μ)} = ∫⟨f(z),μ(dz)g(z)⟩ = ⟨f,∫k_z μ(dz)g(z)⟩_{H²}. So ‖J_μ^*‖² = ‖J_μ‖² = C(μ), and
 ‖J_μ^*(1_{Q_I}x)‖² ≤ C(μ)‖1_{Q_I}x‖²_{L²(μ)} = C(μ)(μ(Q_I)x,x), that is, A(μ) ≤ C(μ).
 **c·Int ≤ A.** Let |x| = 1, h = k_{z_I}x. Then ⟨h,J_μ^*(1_{Q_I}x)⟩ = ⟨J_μh,1_{Q_I}x⟩_{L²(μ)} = ∫_{Q_I}k_{z_I}(z)(dμ(z)x,x), and (dμ x,x) ≥ 0. For z ∈ Q_I, Re(1−z̄_Iz) ≥ |I| and |1−z̄_Iz| ≤ 6|I| (Section 1); so Re k_{z_I}(z) = Re(1−z̄_Iz)/|1−z̄_Iz|² ≥ 1/(36|I|). Hence (μ(Q_I)x,x)/(36|I|) ≤ ‖h‖‖J_μ^*(1_{Q_I}x)‖ ≤ |I|^{−1/2}(A(μ)(μ(Q_I)x,x))^{1/2}, that is, (μ(Q_I)x,x) ≤ 36²|I|A(μ). So Int(μ) ≤ 1296·A(μ).
-*Missing: C(μ) ≤ C log(d+1)·A(μ).*
+
+### 6.2 C(μ) ≤ C log(d+1)·A(μ) (level 2)
+Notation: L(z) = log(1/|z|), dA = dxdy/π, ∂ = ∂_z, ∂̄ = ∂_{z̄}, G(z,w) = log|(1−w̄z)/(z−w)|. Tools: Green's formula φ(0) = ∫_𝕋φdm − 2∫∂∂̄φ·L dA for φ ∈ W^{2,p}(𝔻), p > 2; ⟨g,h⟩_{H²} − ⟨g(0),h(0)⟩ = 2∫⟨∂g,∂h⟩L dA; ∂∂̄G(·,w)dA = −½δ_w. Let A(μ) < ∞, N ≥ 3 and ν = μ|_{|z|<1−2^{−N}}. We show C(ν) ≤ C log(d+1)A(μ); then N → ∞ gives the claim by monotone convergence.
+
+**Step 0 (smoothing).** For a finite M_d-valued measure ν' with compact support in 𝔻 write ν' = Ndτ, τ = tr ν', and let D(z) = {|w−z| < (1−|z|)/4}, ν̃' = m̃'dA, m̃'(w) = ∫1_{D(z)}(w)|D(z)|^{−1}N(z)dτ(z). For f ∈ H²(ℂ^d), |N(z)^{1/2}f|² is subharmonic, so
+∫(dν' f,f) ≤ ∫(dν̃' f,f). (6.1)
+For h ∈ H² the mean value property gives ∫⟨dν̃'x,h⟩ = ∫⟨dν'x,h⟩, that is, J_{ν̃'}^*x = J_{ν'}^*x. Moreover ν̃'(𝔻) = ν'(𝔻), and ‖m̃'(w)‖ ≤ C Int(ν')/(1−|w|) for |w| ≥ ½, ‖m̃'(w)‖ ≤ C‖ν'(𝔻)‖ for |w| ≤ ½ (6.2), because the z with w ∈ D(z) lie in one box of size C(1−|w|) and |D(z)| ≥ c(1−|w|)².
+
+**Step 1 (potential).** Let M' = 2∫G(·,w)m̃'(w)L(w)^{−1}dA(w). Then M' ≥ 0, M' ∈ W^{2,p}, M' = 0 on 𝕋, and −∂∂̄M' = m̃'/L, that is, dν̃' = −(∂∂̄M')L dA. We have ‖M'‖_∞ ≤ C Int(ν') (6.3): for |w−z| ≥ (1−|z|)/8, G(z,w) ≤ C(1−|z|²)(1−|w|²)|1−w̄z|^{−2} and (1−|w|²)/L(w) ≤ 2, so this part is at most C‖∫(1−|z|²)|1−w̄z|^{−2}dν̃'(w)‖ ≤ C Int(ν') (sum over the boxes of size 2^k(1−|z|)); for |w−z| < (1−|z|)/8 we use (6.2) and ∫G(z,w)dA(w) ≤ C(1−|z|)². Also ‖∂M'‖ is bounded, since |∂_zG(z,w)| = (1−|w|²)/(2|1−w̄z||z−w|).
+
+**Step 2 (quadratic form).** Let M be the potential of ν and f a polynomial. For φ = (Mf,f), ∂∂̄φ = f^*(∂∂̄M)f+(∂f)^*M∂f+2Re f^*(∂̄M)∂f, and (∂̄M)^* = ∂M. Green's formula gives
+∫(dν̃ f,f) = ∫(∂f)^*M∂f L dA + 2Re∫⟨∂f,(∂M)f⟩L dA + ½φ(0) ≤ C Int(ν)‖f‖² + √2‖f‖(∫(dκ f,f))^{1/2}, κ := (∂M)^*(∂M)L dA, (6.4)
+because ∫|∂f|²L dA ≤ ½‖f‖² and φ(0) ≤ C Int(ν)|f(0)|².
+
+**Step 3: Int(κ) ≤ C·A(μ)·Int(μ).**
+*(a) Analytic part.* Let P be the orthogonal projection of L²(L dA;ℂ^d) onto its analytic functions. *For compactly supported ν' with potential M' and x ∈ ℂ^d, P((∂M')x) = 2∂J_{ν'}^*x; so ‖P((∂M')x)‖² ≤ 2‖J_{ν'}^*x‖².* Let h be a polynomial with h(0) = 0 and φ = h^*M'x. Then φ = 0 on 𝕋 and at 0, and ∂∂̄φ = h^*(∂∂̄M')x+(∂h)^*(∂M')x. So
+∫⟨(∂M')x,∂h⟩L dA = −∫h^*(∂∂̄M')xL dA = ∫⟨dν̃'x,h⟩ = ⟨J_{ν'}^*x,h⟩ = 2∫⟨∂J_{ν'}^*x,∂h⟩L dA.
+The functions ∂h are all polynomials, which are dense in the analytic functions of L²(L dA). The last inequality is ∫|∂g|²L dA ≤ ½‖g‖².
+*(b) The rest.* *‖(∂M')x−P((∂M')x)‖² ≤ C Int(ν')(ν'(𝔻)x,x).* The function u₀ = (I−P)((∂M')x) is the solution of ∂̄u = g := −m̃'x/L of least norm in L²(L dA). On Ω = 𝔻∖{0} let φ = −log L; then e^{−φ} = L and φ_{zz̄} = ¼Δφ = 1/(4|z|²L²) > 0. By Hörmander's theorem (L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, Theorem 4.4.2, for C² weights on an open set of ℂ) there is u with ∂̄u = g on Ω and ∫|u|²L dA ≤ ∫|g|²L/φ_{zz̄}dA = 4∫|g|²|z|²L³dA = 4∫|m̃'x|²|z|²L dA. Since u ∈ L²_loc(𝔻), the equation holds on 𝔻 (a point is removable). By (6.2) and |m̃'x|² ≤ ‖m̃'‖(m̃'x,x), the last integral is at most C Int(ν')∫(m̃'x,x)dA = C Int(ν')(ν'(𝔻)x,x).
+*(c) Truncated boxes.* *Let E be an arc that is a union of dyadic arcs D_i of length δ = 2^{−N}, or E = 𝕋. Then ‖J_μ^*(1_{Q_E∩{|z|<1−δ}}x)‖² ≤ C·A(μ)(μ(Q_E)x,x) (for E = 𝕋 replace Q_E by 𝔻).* Since Q_E∩{|z| ≥ 1−δ} = ∪Q_{D_i}, it is enough to show ‖Σφ_i‖² ≤ C·A(μ)Σa_i, φ_i = J_μ^*(1_{Q_{D_i}}x), a_i = (μ(Q_{D_i})x,x). We have ‖φ_i‖² ≤ A(μ)a_i. Let ζ_i be the centre of D_i, b_i = μ(Q_{D_i})x; |b_i|² ≤ ‖μ(Q_{D_i})‖a_i ≤ Int(μ)δa_i. Let i−i' denote the cyclic difference. For |i−i'| ≤ 8 use |⟨φ_i,φ_{i'}⟩| ≤ ½A(μ)(a_i+a_{i'}). For |i−i'| ≥ 9, ⟨φ_i,φ_{i'}⟩ = ∬_{Q_{D_i}×Q_{D_{i'}}}(1−z̄w)^{−1}⟨dμ(z)x,dμ(w)x⟩. Write z = ζ_i+α, w = ζ_{i'}+β, |α|,|β| ≤ 8δ; then 1−z̄w = (1−ζ̄_iζ_{i'})−(ᾱζ_{i'}+ζ̄_iβ+ᾱβ), |1−ζ̄_iζ_{i'}| ≥ 4|i−i'|δ, and the geometric series in the second bracket is a sum of products p(z)q(w) with Σ sup|p|sup|q| ≤ Σ_{m≥1}|1−ζ̄_iζ_{i'}|^{−m−1}(17δ)^m ≤ C/(δ(i−i')²) for the terms m ≥ 1. For scalar p, |∫_Ep dμ x| ≤ sup|p|·(‖μ(E)‖(μ(E)x,x))^{1/2}. So
+⟨φ_i,φ_{i'}⟩ = (1−ζ̄_iζ_{i'})^{−1}⟨b_i,b_{i'}⟩+E_{ii'}, |E_{ii'}| ≤ C(i−i')^{−2}Int(μ)(a_ia_{i'})^{1/2},
+and Σ|E_{ii'}| ≤ C Int(μ)Σa_i. With ζ_i = ζ_0e^{2πiiδ}, (1−ζ̄_iζ_{i'})^{−1} = ½+(i/2)cot(π(i'−i)δ), which for |i'−i|δ ≤ ½ (cyclic difference) is i/(2πδ(i'−i))+O(1). The matrix [1/(i'−i)]_{|i'−i|≥9} is bounded on ℓ² (Hilbert's inequality minus finitely many diagonals), so the first part contributes at most (C/δ)Σ|b_i|² ≤ C Int(μ)Σa_i, and the bounded part at most C(Σ|b_i|)² ≤ Cδ^{−1}Σ|b_i|² ≤ C Int(μ)Σa_i. Finally Int(μ) ≤ 1296A(μ).
+*(d) Boxes.* Let I be a dyadic arc with 2^{−N} ≤ |I| ≤ ⅛, and I^* the union of I and its three dyadic neighbours of the same length on each side; |I^*| = 7|I|. Let ν_in = ν|_{Q_{I^*}}, ν_out = ν−ν_in, with potentials M_in+M_out = M.
+By (a), (b) and (c) with E = I^*, ∫_𝔻|(∂M_in)x|²L dA ≤ 4‖J_μ^*(1_{Q_{I^*}∩{|z|<1−2^{−N}}}x)‖²+C Int(μ)(μ(Q_{I^*})x,x) ≤ C·A(μ)Int(μ)|I||x|².
+For z ∈ Q_I and w' ∉ Q_{I^*} we have |w'−z| ≥ 6|I| (w' has another argument, or |w'| < 1−7|I|), so |w−z| ≥ 4|I| for w ∈ D(w'), and |∂_zG(z,w)|/L(w) ≤ |z−w|^{−2}. Hence ‖∂M_out(z)‖ ≤ C‖∫|z−w|^{−2}dν̃_out(w)‖ ≤ CΣ_{k≥1}(2^k|I|)^{−2}·Int(μ)2^k|I| ≤ C Int(μ)/|I|, and ∫_{Q_I}‖∂M_out‖²L dA ≤ C Int(μ)²|I|, because ∫_{Q_I}L dA ≤ 2|I|³. So ‖κ(Q_I)‖ ≤ C·A(μ)Int(μ)|I|.
+If |I| < 2^{−N}, then every point of supp ν̃ has distance ≥ ¼2^{−N} from Q_I; the same estimate gives ‖∂M‖ ≤ C2^NInt(μ) on Q_I and ‖κ(Q_I)‖ ≤ C Int(μ)²|I|. For |I| > ⅛ use (a), (b), (c) for ν and E = 𝕋: ‖κ(𝔻)‖ ≤ C·A(μ)Int(μ). A general arc is covered by two dyadic arcs of length ≤ 2|I|. So Int(κ) ≤ C·A(μ)Int(μ).
+
+**Step 4.** The theorem that may be used gives C(κ) ≤ C log²(d+1)Int(κ) ≤ C log²(d+1)A(μ)Int(μ). By (6.4), (6.1) and Int(μ) ≤ 1296A(μ), for every polynomial f
+∫(dν f,f) ≤ ∫(dν̃ f,f) ≤ C(Int(μ)+log(d+1)(A(μ)Int(μ))^{1/2})‖f‖² ≤ C log(d+1)A(μ)‖f‖².
+So C(ν) ≤ C log(d+1)A(μ) for all N. **S7 is VALID.**
 
 **S8 gives the sharpness.** Let Z = Z(d,ε) be the set of S8 and n = |Z|. When I runs through all arcs, Q_I∩Z changes only when an end point of I passes the argument of a point of Z or |I| passes 1−|z|, z ∈ Z. So there are at most C(n+1)³ sets Q_I∩Z. For g = 1_{Q_I∩Z}x, |x| = 1, choose y from a net of the unit sphere of ℂ^d and c ∈ ℂ with |x−cy| ≤ |cy|/d; the net has (Cd)^{2d} elements. So the family {1_{Q_I∩Z}x} satisfies the hypothesis on 𝒢 if C(n+1)³(Cd)^{2d} ≤ exp(exp(d^{1−ε})), for example if n ≤ exp(exp(d^{1−ε})/4) and d ≥ d₀(ε). The measure of S8 (with T = ∅) then has A(μ) ≤ 1 and C(μ) ≥ c_εlog d. (S8 does not state a bound for |Z|; this is needed here.)

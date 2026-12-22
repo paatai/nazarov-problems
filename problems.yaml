@@ -587,7 +587,7 @@ problems:
   - Orlicz norms
   - A_2 condition
   recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '21c21d4b'
+  recorded_commit: '5ecb7404'
 - id: N020
   slug: the-one-sided-separated-bump-conjecture
   title: the one-sided (separated) bump conjecture
@@ -1576,7 +1576,7 @@ problems:
   - cut-off functions
   - Cotlar inequality
   recorded: '2026-12-22 05:38 PT'
-  recorded_commit: '97beab0e'
+  recorded_commit: '5ecb7404'
 - id: N050
   slug: rectifiability-from-a-bounded-n-riesz-transform
   title: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version
@@ -2274,7 +2274,7 @@ problems:
   - conformal mapping
   - realisation with positive probability
   recorded: '2026-12-22 01:17 PT'
-  recorded_commit: '6056c0e9'
+  recorded_commit: '5ecb7404'
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere
@@ -5082,7 +5082,7 @@ problems:
   - Wronskian
   - Bernstein degree
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: 'b86acbec'
+  recorded_commit: '5ecb7404'
 - id: N145
   slug: invariance-of-the-bang-degree-under-real-analyti
   title: Invariance of the Bang degree under real-analytic diffeomorphisms
@@ -5115,7 +5115,7 @@ problems:
   - Faà di Bruno formula
   - Dales–Davie algebras
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: 'b86acbec'
+  recorded_commit: '5ecb7404'
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
   title: Level sets of logarithmic potentials and the "ideal" bound |E|^c
@@ -5172,7 +5172,7 @@ problems:
   - Green capacity
   - quasianalytic functions
   recorded: '2026-12-21 23:47 PT'
-  recorded_commit: '6b2e505e'
+  recorded_commit: '5ecb7404'
 - id: N148
   slug: constructive-proof-and-sharp-quantitative-form-o
   title: Constructive proof and sharp quantitative form of Beurling's theorem
@@ -6300,7 +6300,7 @@ problems:
   - operator-valued Fourier multipliers
   - Dini continuity
   recorded: '2026-12-21 23:47 PT'
-  recorded_commit: '8be87f43'
+  recorded_commit: '5ecb7404'
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
   title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
@@ -6909,7 +6909,7 @@ problems:
   - two-ended groups
   - Borel matchings
   recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'e152ea6b'
+  recorded_commit: '5ecb7404'
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
   title: Limiting independence ratio of random regular graphs
