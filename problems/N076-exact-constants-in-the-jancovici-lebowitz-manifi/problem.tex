@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -127,15 +120,15 @@ verified (passed hostile audit and blind reconstruction) --- solved. The answer,
 \hline
 $\alpha$ & $L(\alpha,\delta)$ & source\\ \hline
 $\frac12$ & $\log\P\{|\xi|>\delta/\sqrt{c_1}\}$, $\xi$ standard normal & known: central limit theorem \cite{NS10,FH99}\\
-$(\frac12,1)$ & $-\delta^2/(2c_1)$ & new: first pass, below\\
-$1$ & $-J(\delta)$, see the next subsection & new: third pass, below; no closed formula for $J$\\
-$(1,\frac43]$ & $-\frac23\delta^3$ & new: second pass, below\\
+$(\frac12,1)$ & $-\delta^2/(2c_1)$ & new, see below\\
+$1$ & $-J(\delta)$, see the next subsection & new, see below; no closed formula for $J$\\
+$(1,\frac43]$ & $-\frac23\delta^3$ & new, see below\\
 $(\frac43,2)$ & $-\frac23\delta^3$ & constant known from \cite{GN19,GN18}; proof below\\
 $2$ & $-Z_{1+\delta}$ & known: contained in \cite{GN19}; second proof below\\ \hline
 \end{tabular}
 \end{center}
 
-\subsection*{The critical scale $\alpha=1$ (third pass, December 2026)}
+\subsection*{The critical scale $\alpha=1$}
 For real $x$ let $X(x)=F(x)e^{-x^2/2}$. This is a stationary complex Gaussian process with $\E X(x)\overline{X(y)}=e^{-(x-y)^2/2}$, and almost surely it has no zeros. Let $\nu_T$ be $\frac1{2\pi}$ times
 the increment of $\arg X$ along $[0,T]$, that is, the number of turns of $X$ around~$0$.
 \begin{theorem*}[large deviation principle]
@@ -222,7 +215,7 @@ with a lower bound for the mass that does not depend on $\lambda$. This is impos
 
 \smallskip\noindent\emph{Remark} (simulation, not used in any proof). $J(\delta)$ is larger than $\delta^2/(2c_1)$ by about $5\,\%$ for $\delta=1$ and by about $15\,\%$ for $\delta=1.7$.
 
-\subsection*{The range $1<\alpha<2$ (second pass, December 2026)}
+\subsection*{The range $1<\alpha<2$}
 Put $\psi(x)=x\log x-x+1$ for $x>0$ and $\psi(0)=1$. Then $\psi'=\log$, and $p$ and $q(p)$ are the endpoints of the interval $\{x\ge0:\psi(x)<\psi(p)\}$. Integration by parts gives
 \[
 Z_p=\int_0^\infty\bigl(\psi(p)-\psi(x)\bigr)_+\,dx\qquad(p\ge0,\ p\ne1).
@@ -297,7 +290,7 @@ $t=o(r^2)$ this is $-(\frac23+o(1))\,t^3/r^2$.
 so $Z_{1+\delta}<Z_{1-\delta}$: for large $r$ an excess of zeros is more likely than a deficiency of the same size. For $\delta\ge1$ the event $\{n(r)-r^2<-\delta r^2\}$ is empty. The two tails are
 contained in~\cite{GN19}, see Section~\ref{sec:prev}; the proof above is a second proof.
 
-\subsection*{The range $\frac12<\alpha<1$ (first pass)}
+\subsection*{The range $\frac12<\alpha<1$}
 \begin{quote}
 \textbf{Theorem.} Let $n(R)$ be the number of zeros of the Gaussian entire function in $\{|z|<R\}$. Then $\operatorname{Var}n(R)=c_1R+O(1)$ with
 $c_1=\zeta(3/2)/(4\sqrt\pi)$, and for every scale $t_R$ with $t_R/\sqrt R\to\infty$ and $t_R(\log R)^{15}/R\to0$, and every $x>0$,

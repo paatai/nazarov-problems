@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -97,10 +90,10 @@ $t\to\infty$, the question is whether the Gaussian moderate deviation principle 
   fields \cite[(1.2)--(1.3)]{Ts19}, applied to $X_z=\log|F(z)|-\frac12|z|^2+\frac12\gamma_{\rm Euler}$.
 \item \emph{Asymptotic normality} ($t$ bounded) for $h\in C^2_0$ was proved earlier by Sodin and Tsirelson \cite{ST04}; the
   variance asymptotics go back to Forrester and Honner \cite{FH99} (see \cite[Sections~1.3.1--1.3.2]{NS10}).
-\item \emph{Window $r/\log^2r\lesssim t\ll r$:} no asymptotics are known. Sodin's general Offord-type estimate
+\item \emph{Window $r/\log^2r\lesssim t\ll r$:} no asymptotics in the literature. Sodin's general Offord-type estimate
   \cite[Theorem~3]{So00}, $\P\{|\bar n(r,h)|\ge\lambda\}\le3e^{-2\pi\lambda/\|\Delta h\|_{L^1}}$, gives only $\exp(-ct/r)$ in
   the present normalization ($\lambda=t\sigma\|\Delta h\|_{L^2}/r$), which is trivial when $t/r\to0$. The JLM law \cite[Theorem~1.3]{NS10} concerns
-  $n(r)$, i.e.\ indicator functions, not $h\in C^2_0$. The verified result of this project now gives the Gaussian asymptotics in this window (see the
+  $n(r)$, i.e.\ indicator functions, not $h\in C^2_0$. Our result gives the Gaussian asymptotics in this window (see the
   section \emph{Our progress}).
 \item \emph{Most recent confirmation of openness:} Tsirelson V \cite{Ts19} (2019), the latest paper of the series, still assumes
   $(c\log^2r)/r\to0$. No later moderate-deviation result for smooth linear statistics of GEF zeros was found (OpenAlex full-text,
@@ -156,7 +149,9 @@ in (1) is of order $|\lambda|$; linear response without a condition of the form 
 ensembles. (The rate functions at speed $r^2$ for fixed $\kappa$ and at speed $r^4$, Problems~7.1 and~7.3 of the companion paper, are on the sheet of problem N078.)
 \end{quote}
 
-{\raggedright
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright\noindent
 Audit record: \texttt{targets/tsirelson-moderate/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range $t=o(r)$} (\texttt{paper/tsirelson-moderate/main.pdf}, version~1.2, 16~pp.; paper final, passed two independent paper audits; versions~1.1 and~1.2 only change a sentence on the companion paper and add a note on the rate function at $t=\kappa r$, problem N078).\par}
 

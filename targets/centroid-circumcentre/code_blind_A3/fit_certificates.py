@@ -32,8 +32,8 @@ def monomial(cs, ms):                                          # exact conversio
     return r
 
 
-def fit(d, gamma, s1sq, s2sq, D, nt=48, nR=32):
-    f = np.linspace(0, np.pi, nt + 1); r = np.sin(np.linspace(0, np.pi / 2, nR + 1)); F, Rr = np.meshgrid(f, r); t = (Rr * np.cos(F)).ravel(); R = (Rr * np.sin(F)).ravel(); w = R ** 2
+def fit(d, gamma, s1sq, s2sq, D, nt=36, nR=18, nb=120):
+    r = np.sin(np.linspace(0, np.pi / 2, nR + 1)); pts = [(x * np.cos(f), x * np.sin(f)) for x in r for f in np.linspace(0, np.pi, (nb if x > .93 else nt) + 1)]; t, R = np.array(pts).T; w = R ** 2      # denser near the sphere
     ms = mons(D); V, Vt, Vw = feat(t, w, ms); n = len(ms); a, b1, bb, l1, l2 = (cp.Variable(n) for _ in range(5)); dl = cp.Variable()
     al = V @ a; B1 = V @ b1; E = cp.multiply(t, Vt @ a) + cp.multiply(2 * w, Vw @ a); L1 = V @ l1; L2 = V @ l2 if s2sq < 1 else 0 * (V @ l2)
     base = -d * al - E - t + gamma + s1sq * L1 - s2sq * L2; P = Vt @ b1 - L1 + L2; X = cp.multiply(R, 2 * Vw @ b1 + Vt @ bb); W = V @ bb; Y = W + cp.multiply(2 * w, Vw @ bb)

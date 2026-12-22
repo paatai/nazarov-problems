@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `paper/uniform-density-zero-spectrum` (problem N161), draft 1
 
-FINAL VERSION, 22 December 2026, 07:20 PT. Audited: `main.tex` md5 `f62bc7b28ce7e754944c16a339c26422` (the same at the start and at the end), `main.pdf` md5 `3d9182e1ba69e16d223ec37feca721cd`, 18 pages. The report of the other auditor was not opened. `main.tex` was not changed.
+FINAL VERSION, 22 December 2026, 07:24 PT. Audited: `main.tex` md5 `f62bc7b28ce7e754944c16a339c26422` (the same at the start and at the end), `main.pdf` md5 `3d9182e1ba69e16d223ec37feca721cd`, 18 pages. The report of the other auditor was not opened. `main.tex` was not changed.
 
 ## Verdict: ACCEPT WITH FIXES
 
@@ -48,9 +48,10 @@ Exact texts are in the appendix.
 
 ## 4. Citations
 
-- *Opened:* Nazarov–Olevskii (quotation, Theorem, Remark, (1) of the source); Nazarov 1993, English version (inequality (2.1); §3.5 with condition (3.3) and the intervals I_k); Kozma–Olevskii (Theorem 1, Definition 1); Amit–Olevskii (Theorem 1); Jaming–Kolountzakis (Lemma 2.1, Proposition 2.7, Problem 2(b)); Kislyakov–Perstneva (introduction, Theorems 1.3 and 1.8, references); Olevskii 1985 (Section 1); Aleksandrov, Russian original (Theorem 5.12 with its proof, for Π = ℝ); Bourgain–Brezis–Mironescu, HAL version (Theorem B.1). Numbers and contents are right, except M3. The sentence on Men'shov's method and the one on Arutyunyan agree with Olevskii's Section 1.
+- *Opened, 15 of the 21 items (besides the companion paper):* Nazarov–Olevskii (quotation, Theorem, Remark, (1) of the source); Nazarov 1993, English version (inequality (2.1); §3.5 with condition (3.3) and the intervals I_k); Kozma–Olevskii (Theorem 1, Definition 1); Amit–Olevskii (Theorem 1); Jaming–Kolountzakis (Lemma 2.1, Proposition 2.7, Problem 2(b)); Kislyakov–Perstneva (introduction, Theorems 1.3 and 1.8, references); Olevskii 1985 (Section 1, Theorem 2.1); Aleksandrov, Russian original (Theorem 5.12 with its proof, for Π = ℝ); Bourgain–Brezis–Mironescu, HAL version (Theorem B.1); Kargaev–Volberg (introduction, Theorem 3.1 with §3.3: the Fourier transform vanishes on intervals of infinite total length); Ivanishvili–Kislyakov, Russian original (introduction, §1, Theorem 1); both papers of Kislyakov of 2018, Russian originals (the theorem on indicator functions; Theorem 1 on ℝⁿ); Bourgain–Dyatlov, arXiv version (Theorem 4 and (1.5)); Jaye–Mitkovski, arXiv version (introduction).
+- Numbers and contents are right, except M3. In [IK] and [Ki3] the sets that contain the spectrum contain a translate of every finite or bounded set, so the remark on their uniform density in Section 1.3 is right. The sentences on Men'shov's method and on Arutyunyan agree with Olevskii's Section 1.
 - *Companion paper* [Iv]: Theorem 1 (separation means "more than 4W"), Problem 1: right; Problem 3: M2.
-- *Not opened:* Kargaev, Kargaev–Volberg, Benedicks, Amrein–Berthier, Bourgain–Dyatlov, Jaye–Mitkovski, Kislyakov 1984 and 2018, Ivanishvili–Kislyakov (zbMATH review: compact abelian groups). What the paper says about them agrees with the descriptions in the opened papers and with `paper/density-zero-spectrum`, where they were checked.
+- *Not opened, 5 items:* Kargaev, Benedicks, Amrein–Berthier, Arutyunyan, Kislyakov 1984. The sentences on them agree with the introductions of Kargaev–Volberg (p. 1144), Ivanishvili–Kislyakov (pp. 25–26) and Kislyakov 2018 (p. 116).
 - *Bibliographic data* of all 17 entries with a DOI agree with Crossref (for [Al] Crossref has the last page 375, Math-Net.Ru 374).
 
 ## 5. Novelty

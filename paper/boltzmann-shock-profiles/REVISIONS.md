@@ -1,0 +1,69 @@
+Curated by Paata Ivanisvili
+
+# Revisions: paper/boltzmann-shock-profiles
+
+## Draft 2 (22 December 2026, 07:30 PT)
+
+Basis: draft 1, `main.tex` md5 eaa968fa52acedb366a12fa7c5580f9f (26 pages; it is the committed version in git). Reasons: `AUDIT_paper_1.md` (ACCEPT WITH FIXES: 0 fatal, 1 major, 7 minor), `AUDIT_paper_2.md` (ACCEPT WITH FIXES: 12 minor), part A5 of the target (`constructor_A5.md`, hostile audit VALID, blind reconstruction VALID).
+
+Numbers have moved. The new Section 10 contains the proof of the new Theorem 3. So:
+
+| Draft 1 | Draft 2 |
+|---|---|
+| Theorem 3 (other kernels), Section 10, Lemmas 10.1–10.5, Proposition 10.4 | Theorem 4, Section 11, Lemmas 11.1–11.5, Proposition 11.4 |
+| Section 11 (remarks), Proposition 11.1 | Section 12, Proposition 12.1 |
+
+No proof of draft 1 was replaced. Theorems 1 and 2 and Theorem 4 (old 3) have the same content as before.
+
+### A. Audit 1, the major point (credits)
+
+1. Section 1.3, profiles of every amplitude: Vasseur 2001 (a kinetic scheme of isentropic gas dynamics), Kaźmierczak–Piechór 2000/2002 (index argument, four velocities) and the sentence of Golse 2005, Section 12, are added. The quotation was compared with the text of the chapter.
+2. Section 1.3, large data in the slab: the variable y with dy = rho dx is credited to Krook 1955 (draft 1 cited a different paper of Krook) and Cercignani 1998; compactness from the entropy production to Arkeryd–Nouri 1995; their half-space problem (2000) is named.
+3. Section 7, after (7.2): Erbar 2024, DiPerna–Lions 1991, Arkeryd 2004, Mischler–Wennberg 1999.
+
+### B. Audit 1, minor points
+
+4. (1) Section 1.3: the sentence on Duan–Li–Zhang says that they treat mixtures and that the method works for one gas. [ABN] has appeared.
+5. (2) Section 9.4, Step 2: one sentence on the passage from z(v') to the lattice point, uniform in q and b (also audit 2, m3).
+6. (3) Section 5.3: Povzner 1962.
+7. (4) Section 12.3: the threshold is T_+ = 2T_-; the Mach number in Holway's paper was corrected by Weiss.
+8. (5) Section 12.1: "We do not give the details, and nothing in this paper depends on this second proof."
+9. (6) Section 7.3, Step 5: the bound of the entropy production is H_infinity.
+10. (7) Section 12.3, Step 2: Pulvirenti–Wennberg 1997.
+
+### C. Audit 2
+
+11. m1, Section 8.2: "the number and the types of these intervals are constant".
+12. m2, Section 8.4: the Dirac case is excluded in words.
+13. m3: see item 5.
+14. m4, Section 11.4: lambda is at most delta_1/(8 b_1^{1/2}) for large rho.
+15. m5, Section 12.1: "a second proof of the existence of the profile, with the properties (a), (c), (d) of Theorem 1 and with (b) for s = 2".
+16. m6, abstract, Section 1.2, Section 1.5: "Grad's angular cut-off and a bounded angular factor"; unbounded b is not treated.
+17. m7, Theorem 1(d) and Section 8.3: the continuous representative of f(.,v).
+18. m8, Section 1.1: Problem 4.3 (D. Wynter) of the list of the American Institute of Mathematics.
+19. m9: reference [ABN] with doi.
+20. m10, Section 1.3: Palczewski–Schneider–Bobylev 1997 and Mischler 1997 on discrete velocity approximations.
+21. m11, Lemma 3.2: the hypothesis z(v)+z(v_*) in hZ x hZ.
+22. m12, Lemma 9.1 and Section 9.4: the errors are nh and nh rho instead of h and h rho.
+
+### D. New: Theorem 3 and Section 10 (part A5)
+
+23. Theorem 3: the hard-sphere profile is in C^infinity, and it converges to M_- and M_+ exponentially with all derivatives and with a Gaussian weight. Abstract, Section 1.4 (one paragraph) and Section 12.3 (half a sentence) are adapted. The text is that of `targets/boltzmann-shock-profiles/paper_draft2_A5.diff` with these changes:
+    - F1 of `audit_hostile_A5.md`: the derivatives of the gain term in x only (Proposition 10.7, (1)).
+    - F2: Remark 10.8(ii), polynomial weights, with the changed step of Proposition 10.5.
+    - W2: Remark 10.8(i) and one sentence after Theorem 3: the estimate holds for every solution with the listed properties.
+    - W3: the sentence "for weak shocks such statements are known" is replaced by what Métivier–Zumbrun, Theorem 1.1, contains (all derivatives in x, nearly Maxwellian weight). The theorem was read in arXiv:0907.1525.
+    - W4: Section 1.5.
+    - Written out: the L^1 bound of the gain term in (10.2); the value of delta_M; why the boundary terms vanish in Step 2 of Proposition 10.2; why the kernel is small for bounded v_* in Step 1; the L^p norms in Section 10.4; Lemma 10.6 for functions of arbitrary sign.
+    - The solution operator is called U instead of T, because T is a set of lattice points in Section 5.
+
+### E. Other changes of the writer
+
+24. Section 7.3, Step 3: the density f(x,v) can be chosen measurable in (x,v).
+25. Section 8, first paragraph: what "dense" means for the test functions (supports in one compact set).
+26. Section 9.4: c_0 is at most 1 from the beginning, so C_1 does not depend on the choice of c_0.
+27. Section 1.4: first sentence, where each theorem is proved.
+28. Section 1.5 is now "What is proved and what remains open". New open points: a temperature above T_+ inside the layer (asked in the list of the American Institute of Mathematics); whether for weak shocks our profile is the one of Caflisch and Nicolaenko.
+29. Bibliography: 21 new entries and the corrected entry [Kr], sorted by author. The data were compared with Crossref, DataCite, Math-Net, arXiv, the page of the problem list, or (Grad 1963) the reference list of Métivier–Zumbrun.
+
+md5 of the result: see `STATUS.md`. No git command that writes was run.

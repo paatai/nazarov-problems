@@ -1,0 +1,27 @@
+/agent/repos/nazarov-problems/targets/ball-chords-brightness/code_audit_A/tests_general_d.py:38: RuntimeWarning: divide by zero encountered in divide
+  f = Phi(a, x, eta, n, n); r = (f-2)/(n*eta**2); print('(B) n=%d: min (Phi-2)/(n eta^2) = %.4f, proved %.4f, needed > 1' % (n, r[eta > 1e-3].min(), (n+1)*kn))
+Curated by Paata Ivanisvili
+
+(A) 210 points, d=3..6: largest errors of h_K(N), s_K(N), (3.4), s_L(n_1): 3.0e-14 6.3e-10 1.0e-10 5.9e-10;  smallest slack of the lower bound for s_L: 8.0e-06
+(B) n=2: min (Phi-2)/(n eta^2) = 1.8010, proved 1.8000, needed > 1
+(B) n=3: min (Phi-2)/(n eta^2) = 1.8841, proved 1.8824, needed > 1
+(B) n=4: min (Phi-2)/(n eta^2) = 1.9255, proved 1.9231, needed > 1
+(B) n=7: min (Phi-2)/(n eta^2) = 1.9740, proved 1.9692, needed > 1
+(B) n=12: min (Phi-2)/(n eta^2) = 1.9962, proved 1.9882, needed > 1
+(B) n=30: min (Phi-2)/(n eta^2) = 2.0184, proved 1.9979, needed > 1
+(B) n=100: min (Phi-2)/(n eta^2) = 2.0683, proved 1.9998, needed > 1
+(C) n=3 p=2: min (Phi-2)/eta^2 = 8.953;  n(1+p) = 9 > n(1+n-p) = 6
+(C) n=4 p=3: min (Phi-2)/eta^2 = 15.877;  n(1+p) = 16 > n(1+n-p) = 8
+(C) n=5 p=3: min (Phi-2)/eta^2 = 19.807;  n(1+p) = 20 > n(1+n-p) = 15
+(C) n=5 p=4: min (Phi-2)/eta^2 = 24.771;  n(1+p) = 25 > n(1+n-p) = 10
+(C) n=8 p=5: min (Phi-2)/eta^2 = 47.260;  n(1+p) = 48 > n(1+n-p) = 32
+(C) n=8 p=6: min (Phi-2)/eta^2 = 55.154;  n(1+p) = 56 > n(1+n-p) = 24
+(C) n=8 p=7: min (Phi-2)/eta^2 = 63.015;  n(1+p) = 64 > n(1+n-p) = 16
+(C) n=11 p=6: min (Phi-2)/eta^2 = 75.392;  n(1+p) = 77 > n(1+n-p) = 66
+(C) n=11 p=7: min (Phi-2)/eta^2 = 86.143;  n(1+p) = 88 > n(1+n-p) = 55
+(C) n=11 p=8: min (Phi-2)/eta^2 = 96.912;  n(1+p) = 99 > n(1+n-p) = 44
+(C) n=11 p=9: min (Phi-2)/eta^2 = 107.653;  n(1+p) = 110 > n(1+n-p) = 33
+(C) n=11 p=10: min (Phi-2)/eta^2 = 118.433;  n(1+p) = 121 > n(1+n-p) = 22
+(D) d=3: int_{C_u} = 2.4166, half cosine transform of D = 2.5161 +- 0.1007;  mean of D - mean of |grad|^2 = 0.0248
+(D) d=4: int_{C_u} = 0.6872, half cosine transform of D = 0.6568 +- 0.0499;  mean of D - mean of |grad|^2 = -0.0146
+(D) d=5: int_{C_u} = 20.6930, half cosine transform of D = 19.9121 +- 0.7100;  mean of D - mean of |grad|^2 = -0.1880

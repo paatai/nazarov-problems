@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 — paper/nodal-variance-manifolds
 
-*The variance of the number of nodal components of Gaussian ensembles on closed manifolds* (N094). Final version, 22 December 2026, 07:23 PT; it replaces the short version of 07:15 PT.
+*The variance of the number of nodal components of Gaussian ensembles on closed manifolds* (N094). Final version, 22 December 2026, 07:24 PT; it replaces the short version of 07:15 PT.
 
-**Audited file:** `main.tex`, md5 e56711e62a6feaad9b203b918933a06c at the start (06:58 PT) and at the end (07:23 PT); 31 pages; it compiles without warnings and overfull boxes.
+**Audited file:** `main.tex`, md5 e56711e62a6feaad9b203b918933a06c at the start (06:58 PT) and at the end (07:24 PT); 31 pages; it compiles without warnings and overfull boxes.
 
 ## Verdict: ACCEPT WITH FIXES — FATAL 0, MAJOR 0, MINOR 8
 
@@ -20,7 +20,7 @@ Every statement and every proof of Sections 2–10 was read line by line and the
 
 All diffs were tested on a copy of the audited file; every variant was compiled three times.
 
-**Disclosure.** The auditor is the author of the reports [I] and [II] on which the paper is based, and of an alternative write-up (`targets/nodal-variance-general/alternative_writeup`). He did not write this text, and most of the printed proofs differ from those in [I] and [II]. But some passages follow [I] or [II] closely: the example in Section 7.6, the choice of the approximating functions in Lemma 5.3, Lemma 9.1, Lemma 10.3 and parts of Sections 7.3–7.5. For them this reading is not independent. All of them except Section 7.6 were checked twice before; **for Section 7.6 (seven lines; one hostile audit so far) the independent second reading has to come from paper audit 2.**
+**Disclosure.** The auditor is the author of the reports [I] and [II] on which the paper is based, and of an alternative write-up (`targets/nodal-variance-general/alternative_writeup`). He did not write this text, and most of the printed proofs differ from those in [I] and [II]. But some passages follow [I] or [II] closely: Lemma 5.3, Section 7.6, Lemma 9.1, Lemma 10.3 and parts of Sections 7.3–7.5. For them this reading is not independent. Lemma 9.1, Lemma 10.3 and Sections 7.3–7.5 were checked twice before (hostile audit and blind reconstruction). Lemma 5.3 (from [I], Lemma 8.2; the blind reconstruction uses mollified marks instead) and Section 7.6 (from [I], Section 12) were checked by one hostile audit only. **For these two passages the independent second reading has to come from paper audit 2:** Lemma 5.3 with its proof (about one page) and Section 7.6 (nine lines).
 
 ## 1. The eight fixes
 
@@ -54,7 +54,7 @@ All diffs were tested on a copy of the audited file; every variant was compiled 
 | Lemma 3.1, Lemma 3.2 (one cell), Lemma 3.3 (duality), Proposition 3.4, Theorem 1 | correct. The proof of Lemma 3.2 without determinants, p₁p₂p₃ ≤ C λ^{−1}(λ+ϱ)^{−m}, was derived again and tested numerically (Section 5) |
 | Lemma 3.5 (ellipticity) | correct |
 | Section 4: Proposition 7 = Proposition 4.1, Lemmas 4.2–4.4, Remark 4.5 | correct. Checked separately: measurability and invariance of the chains, positive density of bridges, the mass transport identity, the four steps after it. That y₁, y₂ lie in the two different parts is elementary: the hyperplane orthogonal to the positive eigenvector separates them; no change of the text is needed |
-| Lemmas 5.1–5.3 — new combination | correct. The order of the choices (ε, then R, then the functions h_i, then L → ∞) is respected; the constants C_* never depend on L |
+| Lemmas 5.1–5.3 — new combination; Lemma 5.3 follows [I], so for it this is not an independent reading (see the disclosure) | correct. The order of the choices (ε, then R, then the functions h_i, then L → ∞) is respected; the constants C_* never depend on L |
 | Lemma 6.1, Lemma 6.2, Proposition 6.3, Lemma 6.6 and the end of the proof of Theorem 2 — new combination | correct, for coverings and nodal domains as well |
 | Proposition 6.4 (the constant is the limiting variance in cubes) — adaptation | correct. It uses Lemmas 2.2, 2.4 and Theorem 4 of the companion paper [IvL]; numbers and hypotheses were compared with its current text (md5 44aec370…); the condition on components inside the cube is in Step 4 of the proof of its Lemma 2.2 |
 | Lemma 7.1, Lemma 7.2, proofs of Theorem 3(a)–(d) | correct: quotient by the antipodal map for (a); normalization of the curvature metric and of the Bergman kernel for (b); heat kernel and Stone–Weierstrass argument, convergence of measures at points of continuity for (c); all powers of 2π |
@@ -94,7 +94,3 @@ The old condition implies the new one, so Theorem 2 becomes stronger. If (H4) ho
 ## 5. Numerical test (evidence only)
 
 `check_cell.py`: for the fields with covariance e^{−|x|²/2} (m = 2, 3, 4) and for the isotropic plane waves (m = 2, 3) the density at 0 of (U_x(g¹), U_y(g²)), multiplied by λ(λ+|x−y|)^m, stays bounded for λ from 0.5 to 10^{−4} and |x−y| from 1 to 10^{−5}; without the factor λ it grows like 1/λ. This agrees with the proof of Lemma 3.2.
-
-## 6. A link to be corrected elsewhere
-
-`REPORT.md`, line 392, still links `paper/nodal-variance-general/main.pdf`. That folder is now `targets/nodal-variance-general/alternative_writeup/`.

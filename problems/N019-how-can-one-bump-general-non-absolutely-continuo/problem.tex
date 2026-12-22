@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -62,7 +55,7 @@ Find a ``bump''-type condition on the pair $(\mu,\nu)$, defined for arbitrary me
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Absolutely continuous case.} If $d\mu=w\,dx$, $d\nu=v\,dx$ and $\sup_Q\|v\|_{L^{\Phi_1}(Q)}\|w\|_{L^{\Phi_2}(Q)}<\infty$ with $\int^\infty dt/\Phi_i(t)<\infty$, all CZOs are bounded for $p=2$ \cite{NRTV13} (all $1<p<\infty$: Lerner \cite{Le13}). K.~Li \cite[Theorem~5.5, Remark~5.7]{Li} replaced the Orlicz norms by smaller quantities: it is enough that
+\item \emph{Absolutely continuous case.} For a Young function $\Phi$ let $\|\cdot\|_{L^\Phi(Q)}$ be the Luxemburg norm on $Q$ with respect to the normalized measure $dx/|Q|$. If $d\mu=w\,dx$, $d\nu=v\,dx$ and $\sup_Q\|v\|_{L^{\Phi_1}(Q)}\|w\|_{L^{\Phi_2}(Q)}<\infty$ with $\int^\infty dt/\Phi_i(t)<\infty$, all Calder\'on--Zygmund operators (CZOs) are bounded for $p=2$ \cite{NRTV13} (all $1<p<\infty$: Lerner \cite{Le13}). K.~Li \cite[Theorem~5.5, Remark~5.7]{Li} replaced the Orlicz norms by smaller quantities: it is enough that
 \[
 \sup_Q\frac{\langle v\rangle_Q^2}{\|v^{1/2}\|^2_{L^{A_1}(Q)}}\,\frac{\langle w\rangle_Q^2}{\|w^{1/2}\|^2_{L^{A_2}(Q)}}<\infty,\qquad\int_1^\infty\frac{A_i(t)}{t^3}\,dt<\infty .
 \]

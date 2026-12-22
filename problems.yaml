@@ -5879,6 +5879,7 @@ problems:
     url: https://arxiv.org/abs/2607.01836
     locator: Thms 1.1–1.2
   papers:
+  - leja-plane
   - leja-complex
   target: leja-complex-3
   progress: partial

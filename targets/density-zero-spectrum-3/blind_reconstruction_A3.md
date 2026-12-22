@@ -56,6 +56,11 @@ If F is a Schwartz function, then for every N there is C_N with ∫_{|ξ|≥R}|F
 - *Density.* Therefore f ∈ X_S + L²(E) holds iff f is orthogonal to every u ∈ L² with û = 0 a.e. on S and u = 0 a.e. on E. In particular the whole L² problem holds for (S, E) iff no non-zero function with spectrum in the closure of ℝ ∖ S vanishes on E.
 - *A necessary condition.* If u has spectrum in an interval J ⊂ ℝ ∖ S of length ℓ and is concentrated on {f ≠ 0} ∖ E with small leakage to E, then |⟨f,u⟩| ≤ ‖g‖‖u|_E‖ forces f̂ to be small on J. This links the gaps of S to the decay of f̂ and to the geometry of E. E must be unbounded and spread out (a fine net at many scales) for gaps as long as in B and D.
 
+**A rigorous partial step: the comb lemma (for (iii) and for positive density).** Let h ∈ L¹ ∩ L² have spec h ⊂ [−b, b], let M > 2b and 0 < ε < 1. Put C_M = ε^{−1}·Σ_{j∈ℤ}1_{[j/M, (j+ε)/M)}, a 1/M-periodic comb of mean 1, and F = h·(1 − C_M).
+- *Values.* F = h off the comb, which has density ε, and F = (1 − 1/ε)h on it.
+- *Spectrum.* C_M = Σ_k γ_k e(kMx) with γ₀ = 1 and γ_k = e^{−iπkε}·sin(πkε)/(πkε), so F̂(ξ) = −Σ_{k≠0}γ_k ĥ(ξ − kM). Hence spec F ⊂ ∪_{k≠0}[kM − b, kM + b], and F̂ = 0 on (−(M − b), M − b).
+So a modification of a band-limited function on a sparse comb removes all low frequencies, at the price of values of size 1/ε on the comb; compare §1. The resulting spectrum has density 2b/M, small but positive. The lemma does not apply to functions with unbounded spectrum: then the copies kM + spec h fill a set of positive density.
+
 **Missing.** The construction of a set S of zero density together with the exceptional set E for which the density condition holds (or a direct construction of F). I have not found it. This is the core of A, B, C and D. C (the indicator version with values in [−δ, 1+δ]) looks like the building block: with it, A for continuous f would follow by approximating f uniformly by step functions and summing building blocks of geometrically decreasing size. The exceptional sets have summable measures, and the spectra lie in disjoint far-out parts of one zero-density set. (iii) needs an extra correction on the exceptional set (see §1).
 
 ## 4. Literature

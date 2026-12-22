@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Merged on Tuesday 22 December 2026, 07:26 PT. Draft 1 (06:48 PT, `main.tex` f7157c844c52eacd46ab63b4855bbe1e, 18 pages) is the version that was audited; `REVISIONS.md` lists all ten changes with old and new text.
+Merged on Tuesday 22 December 2026, 07:24 PT. Draft 1 (06:48 PT, `main.tex` f7157c844c52eacd46ab63b4855bbe1e, 18 pages) is the version that was audited; `REVISIONS.md` lists all ten changes with old and new text.
 
 - Title: *Lower bounds for almost centered maximal operators that do not decay with the dimension*. 18 pages, `amsart`.
 - Problem N029 (questions (a) and (b)); targets `targets/almost-centered-lambda` and, for Theorem 2, `targets/uncentered-balls-sharp`.
@@ -53,10 +53,10 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | `targets/almost-centered-lambda/constructor_A.md` | 69b2b2d989201ca1b0866fe9699d1fbf | Theorem 3(a): **proof used** (its Sections 3, 4) |
 | `targets/almost-centered-lambda/blind_reconstruction_A.md` | 0856a143f4ceba0744a13f61ea265c67 | Theorem 3(c) and the case p = n/(n−2): **proofs used** (its Sections 4, 5) |
 | `targets/almost-centered-lambda/audit_hostile_A.md` | 8a1c8e808784e80befe6c9905ea6d54e | audit of `constructor_A.md` |
-| `targets/almost-centered-lambda/constructor_A4.md` | ea1641d0172aafbf69b53a937e2ee4a0 | Theorem 4: **proof used** |
+| `targets/almost-centered-lambda/constructor_A4.md` | ea1641d0172aafbf69b53a937e2ee4a0; since 06:53 PT with errata at the end (wording only), 4460088d6bce4118b809ee8c16002331 | Theorem 4: **proof used** |
 | `targets/almost-centered-lambda/audit_hostile_A4.md` | cd81ce2760cf92b8a0bcd52581743323 | audit of `constructor_A4.md`; its Section 4, A2: Remark 8.6 |
-| `targets/almost-centered-lambda/blind_reconstruction_A4.md` | 5796fba2f64003be544c13c2fca43651 | Theorem 4: second proof |
-| `targets/almost-centered-lambda/AUDIT.md` | 93a589c71bb567fb7c55d8d27d08dab5 | record of the target |
+| `targets/almost-centered-lambda/blind_reconstruction_A4.md` | read as 5796fba2f64003be544c13c2fca43651; final (06:48 PT) 36c071e417c33377c25db4029ee4360b | Theorem 4: second proof |
+| `targets/almost-centered-lambda/AUDIT.md` | 97b17cb2e54b91e45967fad921d93fdc | record of the target, Parts 1–5 |
 | `targets/uncentered-balls-sharp/blind_reconstruction_A.md` | 38370c24ffc346e43ee2f6b65c3b75a5 | Theorem 2: **proof used** (its Section 5, Lemmas 4–6) |
 
 ## Deviations from the reports

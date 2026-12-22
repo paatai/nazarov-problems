@@ -1,6 +1,7 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
+\usepackage{tikz}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The number of nodal components of spherical harmonics},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
@@ -46,7 +47,7 @@
 \keywords{Spherical harmonics, nodal set, nodal domains, nodal length, Faber--Krahn inequality, isoperimetric inequality, Pleijel's theorem, Leydold's conjecture}
 
 \begin{abstract}
-Let $N(f)$ be the number of connected components of the nodal set of a real spherical harmonic $f\not\equiv0$ of degree $n$ on the two-dimensional sphere. Nazarov and Sodin asked for the sharp asymptotic upper bound for $N(f)$. We prove that $N(f)\le n/\sin\theta_n$, where $\theta_n$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$. Hence $\kN=\limsup_{n\to\infty}n^{-2}\max_fN(f)$ is at most $1/\jz=0.4158\ldots$, where $\jz$ is the first zero of the Bessel function $J_0$, and we show that $\kN<1/\jz$. For large $n$ only the bound $0.69\,n^2$ was known, which holds for the number of nodal domains. The proof compares the length of the nodal set, which is at most $2\pi n$, with the length of one component, which is at least $2\pi\sin\theta_n$. It follows that nodal components and nodal domains have different constants: for nodal domains the constant is at least $\frac12$. It also follows that a spherical harmonic of degree $n\ge2$ with the maximal number of nodal domains always has singular zeros. In the other direction we prove that $\kN>\frac14$. For all large $n=2m$ divisible by $28$ there are nonsingular spherical harmonics of degree $n$ with more than $m^2+m+1$ nodal domains; this disproves a conjecture in Leydold's thesis of 1993. On the other hand, every spherical harmonic in a neighbourhood of the separable harmonic $P_n^m(\cos\theta)\cos m\varphi$ has at most $m(n-m+1)$ nodal components. Similar upper bounds hold on spheres of higher dimension and on flat tori. The value of $\kN$ remains unknown.
+Let $N(f)$ be the number of connected components of the nodal set of a real spherical harmonic $f\not\equiv0$ of degree $n$ on the two-dimensional sphere. Nazarov and Sodin asked for the sharp asymptotic upper bound for $N(f)$. We prove that $N(f)\le n/\sin\theta_n$, where $\theta_n$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$. Hence $\kN=\limsup_{n\to\infty}n^{-2}\max_fN(f)$ is at most $1/\jz=0.4158\ldots$, where $\jz$ is the first zero of the Bessel function $J_0$, and we show that $\kN<1/\jz$. For large $n$ only the bound for the number of nodal domains was known, about $0.69\,n^2$. The proof compares the length of the nodal set with the length of one component. It follows that nodal components and nodal domains have different constants, since the constant for nodal domains is at least $\frac12$, and that a spherical harmonic of degree $n\ge2$ with the maximal number of nodal domains always has singular zeros. In the other direction we prove that $\kN>\frac14$. For all large $n=2m$ divisible by $28$ there are nonsingular spherical harmonics of degree $n$ with more than $m^2+m+1$ nodal domains; this disproves a conjecture in Leydold's thesis of 1993. On the other hand, all spherical harmonics in a neighbourhood of $P_n^m(\cos\theta)\cos m\varphi$ have at most $m(n-m+1)$ nodal components. Similar upper bounds hold on spheres of higher dimension and on flat tori. The value of $\kN$ remains unknown.
 \end{abstract}
 
 \maketitle
@@ -134,16 +135,16 @@ N(f)\le\Bigl(\frac{\Theta(K)}{\jz}+o(1)\Bigr)n^2\quad(n\to\infty),\qquad\Theta(K
 \end{theorem}
 
 \subsection{Lower bounds}
-Leydold \cite[Theorem~1]{Ley93} constructed nonsingular spherical harmonics of degree $n=2m$ with $m^2+m$ nodal components, that is, with $m^2+m+1$ nodal domains, and he conjectured that this is the maximal number of nodal domains of a nonsingular harmonic of even degree \cite[p.~66]{Ley93}. In terms of $\kN$ this would mean $\kN=\frac14$ if only even degrees are considered. Let
+Leydold \cite[Theorem~1]{Ley93} constructed nonsingular spherical harmonics of degree $n=2m$ with $m^2+m$ nodal components, that is, with $m^2+m+1$ nodal domains, and he conjectured that this is the maximal number of nodal domains of a nonsingular harmonic of even degree \cite[p.~66]{Ley93}. By Proposition~\ref{p:nonsing} below, this would mean that $\max_{\Hn}N=m^2+m$ for $n=2m$, so that $\kN$ would be $\frac14$ if only even degrees were considered. Let
 \[
-\Phi(\theta)=\int_\theta^{\pi/6}\Bigl(\frac1{4\sin^2t}-1\Bigr)^{1/2}dt\quad(0<\theta\le\tfrac\pi6),\qquad\Phi(\theta_*)=\log2,\qquad c_0=\frac1{14\pi}\int_{\arcsin\frac1{28}}^{\theta_*}\Bigl(1-\frac1{784\sin^2t}\Bigr)^{1/2}dt .
+\Phi(\theta)=\int_\theta^{\pi/6}\Bigl(\frac1{4\sin^2t}-1\Bigr)^{1/2}dt\qquad(0<\theta\le\tfrac\pi6).
 \]
-The function $\Phi$ is decreasing from $+\infty$ to $0$, so $\theta_*$ is well defined.
+This function decreases from $+\infty$ to $0$. Let $\theta_*\in(0,\frac\pi6)$ be the point with $\Phi(\theta_*)=\log2$.
 
 \begin{theorem}\label{t:lower}
-We have $\theta_*>\arcsin\frac1{28}$, hence $c_0>0$, and
+We have $\theta_*>\arcsin\frac1{28}$, and
 \[
-\liminf_{\substack{n\to\infty\\ 28\mid n}}\ \frac1{n^2}\max_{0\ne f\in\Hn}N(f)\ \ge\ \frac14+c_0 .
+\liminf_{\substack{n\to\infty\\ 28\mid n}}\ \frac1{n^2}\max_{0\ne f\in\Hn}N(f)\ \ge\ \frac14+c_0,\qquad c_0=\frac1{14\pi}\int_{\arcsin\frac1{28}}^{\theta_*}\Bigl(1-\frac1{784\sin^2t}\Bigr)^{1/2}dt>0 .
 \]
 In particular $\kN\ge\frac14+c_0>\frac14$. Numerically, $0.00108<c_0<0.00109$.
 \end{theorem}
@@ -152,9 +153,9 @@ In particular $\kN\ge\frac14+c_0>\frac14$. Numerically, $0.00108<c_0<0.00109$.
 For all sufficiently large $n=2m$ divisible by $28$ there is a nonsingular spherical harmonic of degree $n$ with more than $m^2+m+1$ nodal domains. So the conjecture in \cite[p.~66]{Ley93} is false for these degrees.
 \end{corollary}
 
-The proof below gives no explicit bound for the degrees in Corollary~\ref{c:leydold}. A version of the construction with explicit constants is carried out in the companion paper \cite{SH}; there $n\ge2128$ is sufficient. The later conjecture of Leydold \cite{Ley96}, that $\max_{\Hn}D=M_n$, concerns all spherical harmonics and is not affected.
+Theorem~\ref{t:lower}, Corollary~\ref{c:leydold} and Theorem~\ref{t:local} below are also contained in the companion paper \cite{SH}. There the construction is carried out with explicit constants, and $n\ge2128$ is sufficient in Corollary~\ref{c:leydold}. The proof of Theorem~\ref{t:lower} in the present paper is shorter, but it gives no explicit bound for $n$. The later conjecture of Leydold \cite{Ley96}, that $\max_{\Hn}D=M_n$, concerns all spherical harmonics and is not affected.
 
-The harmonics in Theorem~\ref{t:lower} are perturbations of the separable harmonic $P_n^{n/2}(\cos\theta)\cos\frac n2\varphi$ at two very different scales. Very small perturbations of separable harmonics cannot do better than the examples in \cite{Ley93}.
+The harmonics in Theorem~\ref{t:lower} are perturbations of the separable harmonic $P_n^{n/2}(\cos\theta)\cos\frac n2\varphi$ at two very different scales. For even $n$, very small perturbations of separable harmonics cannot do better than the examples in \cite{Ley93}.
 
 \begin{theorem}\label{t:local}
 Let $1\le m\le n$. There is a neighbourhood $U$ of $Y_{n,m}=P_n^m(\cos\theta)\cos m\varphi$ in $\Hn$ such that $N(g)\le m(n-m+1)$ for all $g\in U$. The same is true near every rotation of $Y_{n,m}$.
@@ -169,7 +170,7 @@ The largest value of $m(n-m+1)$ is the integral part of $\frac14(n+1)^2$, and fo
 
 \emph{Lower bounds.} Besides \cite{Ley93}, the bound $\kN\ge\frac14$ follows from \cite[Theorem~2.1]{EJN07}, where separable harmonics are perturbed by rotated ones, for all degrees. Lewy \cite{Lew77} constructed spherical harmonics of every degree $n$ whose nodal sets have one component ($n$ odd) or two components ($n$ even).
 
-\emph{Nodal domains.} How many domains the zeros of a spherical harmonic can cut out of the sphere is a question of Arnold \cite[Problem~1]{Arn89}. Leydold \cite{Ley96} proved $\max_{\Hn}D=M_n$ for $n\le6$ and conjectured it for all $n$. The asymptotic form $\kD=\frac12$ is also open; see \cite{BH16,BJ26}. The equality in \eqref{e:euler} is \cite[Lemma~8]{Ley96}, and the existence of a unique nodal component that is invariant under the antipodal map, for odd $n$, is stated in \cite[Section~2]{Ley96}; see also \cite[Introduction]{EJN07}. By Harnack's bound, the first statement in Theorem~\ref{t:domains}(b) was known for $n\le6$ and the values in (c) for $n\le3$. A harmonic of degree $4$ with six nodal components is in \cite{Ley93}.
+\emph{Nodal domains.} How many domains the zeros of a spherical harmonic can cut out of the sphere is a question of Arnold \cite[Problem~1]{Arn89}. Leydold \cite{Ley96} proved $\max_{\Hn}D=M_n$ for $n\le6$ and conjectured it for all $n$. The asymptotic form $\kD=\frac12$ is also open; see \cite{BH16,BJ26}. The equality in \eqref{e:euler} is \cite[Lemma~8]{Ley96}, and the existence of a unique nodal component that is invariant under the antipodal map, for odd $n$, is stated in \cite[Section~2]{Ley96}; see also \cite[Introduction]{EJN07}. Harnack's bound implies the first statement in Theorem~\ref{t:domains}(b) for $n\le6$ and the values in (c) for $n\le3$. A harmonic of degree $4$ with six nodal components is in \cite{Ley93}.
 
 As far as we know, all other statements in Theorems~\ref{t:length}--\ref{t:local} are new. The ingredients of the proof of Theorem~\ref{t:length} are classical.
 
@@ -190,13 +191,13 @@ A spherical harmonic $f\in\Hn$ is the restriction to $\Sph$ of a homogeneous har
 
 (F1) \emph{Crofton's formula.} If $\Gamma\subset\Sph$ is rectifiable and $\len(\Gamma)<\infty$, then the mean number of points of $\Gamma$ on a random great circle is $\len(\Gamma)/\pi$.
 
-(F2) \emph{Isoperimetric inequality on $\Sph$} \cite{Sch43}. A set $U\subset\Sph$ of finite perimeter $P(U)$ satisfies $P(U)^2\ge|U|(4\pi-|U|)$. If $U$ is open and $\len(\partial U)<\infty$, then $U$ has finite perimeter and $P(U)\le\len(\partial U)$ \cite[Proposition~3.62]{AFP}.
+(F2) \emph{Isoperimetric inequality on $\Sph$} \cite{Sch43}. A set $U\subset\Sph$ of finite perimeter $P(U)$ satisfies $P(U)^2\ge|U|(4\pi-|U|)$. If $U$ is open and $\len(\partial U)<\infty$, then $U$ has finite perimeter and $P(U)\le\len(\partial U)$; this follows from \cite[Proposition~3.62]{AFP} in local coordinates.
 
 (F3) \emph{Faber--Krahn inequality on $\Sph$} \cite{Spe73,FH76}. Among all open subsets of $\Sph$ with a given area, the geodesic disc has the smallest first Dirichlet eigenvalue $\lambda_1$.
 
 (F4) \emph{Signs.} Every $0\ne f\in\Hn$ takes both signs in every neighbourhood of each of its zeros. Indeed, if $f\ge0$ in a disc about a zero, then $-\Delta f=n(n+1)f\ge0$ there, and $f$ has an interior minimum; so $f=0$ in this disc by the strong maximum principle, and $f=0$ everywhere because $f$ is real-analytic.
 
-(F5) \emph{Nodal sets.} $Z(f)$ is a compact real algebraic set with empty interior. So it has finitely many components \cite{Whi57}, is rectifiable and has finite length. If $f$ vanishes at $x$ to the order $m\ge1$, then near $x$ the set $Z(f)$ consists of $m$ smooth arcs that cross at $x$ at equal angles \cite{Ber55,Che76}. In particular the singular zeros ($m\ge2$) are isolated, and there are only finitely many of them.
+(F5) \emph{Nodal sets.} $Z(f)$ is a compact real algebraic set with empty interior. So it has finitely many components \cite{Whi57}, is rectifiable and has finite length. If $f$ vanishes at $x$ to the order $m\ge1$, then near $x$ the set $Z(f)$ consists of $m$ smooth arcs that cross at $x$ at equal angles \cite{Ber55,Che76}. In particular the singular zeros ($m\ge2$) are isolated, and there are only finitely many of them. Moreover $\log|f|$ is integrable, because near $x$ the leading term of $f$ is of the form $ar^m\cos(m\varphi-\beta)$, $a\ne0$, in suitable polar coordinates $(r,\varphi)$.
 
 The function $P_n(\cos\theta)$ is positive on $[0,\theta_n)$ and vanishes at $\theta_n$. So it is the first Dirichlet eigenfunction of the disc of radius $\theta_n$, and $\lambda_1(B(\theta_n))=n(n+1)$. We have $\theta_n\le\frac\pi2$ and $n\theta_n\to\jz$ \cite[Theorem~8.1.2]{Sze75}. Put
 \begin{equation}\label{e:An}
@@ -237,7 +238,7 @@ The graph is finite by (F5) and Lemma~\ref{l:area}. Let $K$ and $V$ be as above.
 
 \emph{No cycles.} If a nodal domain $\Omega$ and a component $K'\ne K$ are adjacent, then $\Omega\cup K'$ is connected and disjoint from $K$, so it lies in one component of $\Sph\setminus K$. Therefore a path in $\Gamma(f)$ that avoids $K$ stays in one component of $\Sph\setminus K$, and it cannot join two different neighbours of $K$. So no cycle passes through $K$. Every cycle contains a vertex of this type.
 
-\emph{Connectedness.} Take a connected component of the graph. Let $X_1$ be the union of the closures of its nodal domains and $X_2$ the union of the closures of all other nodal domains. These sets are closed and $X_1\cup X_2=\Sph$. If $x\in X_1\cap X_2$, then $x$ lies on a component of $Z(f)$ that is adjacent to nodal domains of both groups, which is impossible. So $X_2=\emptyset$.
+\emph{Connectedness.} Take a connected component of the graph. Let $X_1$ be the union of the closures of its nodal domains and $X_2$ the union of the closures of all other nodal domains. These sets are closed and $X_1\cup X_2=\Sph$. If $x\in X_1\cap X_2$, then $x$ lies on a component of $Z(f)$ that is adjacent to nodal domains of both groups, which is impossible. So $X_1\cap X_2=\emptyset$, and since $\Sph$ is connected and $X_1\ne\emptyset$, we have $X_2=\emptyset$.
 \end{proof}
 
 \begin{proposition}\label{p:nonsing}
@@ -353,7 +354,7 @@ For every $\psi$ the polynomial $(x_3+i(x_1\cos\psi+x_2\sin\psi))^n$ is harmonic
 \item[(iii)] $u_k(\theta)=\binom nk2^{-k}\sin^k\theta\,\bigl(1+O(\theta^2)\bigr)$ as $\theta\to0$. This follows from the binomial formula, since $\int_0^\pi\cos^l\psi\cos k\psi\,d\psi$ is zero for $l<k$ and for $l=k+1$, and $2^{-k}\pi$ for $l=k$.
 \item[(iv)] If $4\rho\le k\le n$ and $0<\theta_1<\theta_2\le2\rho/n\le1$, then $0<u_k(\theta_1)\le(\theta_1/\theta_2)^{k/2}\,u_k(\theta_2)$.
 \end{enumerate}
-\emph{Proof of} (iv). In the variable $t=\log\tan\frac\theta2$ the equation for $u=u_k$ is $u_{tt}=(k^2-n(n+1)\sin^2\theta)\,u$. For $\theta\le2\rho/n$ we have $n(n+1)\sin^2\theta\le2n^2\theta^2\le8\rho^2\le\frac12k^2$. Let $\kappa=k/\sqrt2$ and $v=u_t/u$. By (iii), $u>0$ for small $\theta$ and $v\to k>\kappa$ as $t\to-\infty$. As long as $u>0$, we have $v_t=k^2-n(n+1)\sin^2\theta-v^2\ge\kappa^2-v^2$. So $v$ cannot become smaller than $\kappa$, because $v_t>0$ where $0<v<\kappa$. Hence $v\ge\kappa$, the function $u$ is increasing, and it stays positive up to $\theta=2\rho/n$. Integration gives $u(\theta_1)/u(\theta_2)\le\bigl(\tan\frac{\theta_1}2/\tan\frac{\theta_2}2\bigr)^\kappa\le(\theta_1/\theta_2)^\kappa$, since $\tan x/x$ is increasing.
+\emph{Proof of} (iv). In the variable $t=\log\tan\frac\theta2$ the equation for $u=u_k$ is $u_{tt}=(k^2-n(n+1)\sin^2\theta)\,u$. For $\theta\le2\rho/n$ we have $n(n+1)\sin^2\theta\le2n^2\theta^2\le8\rho^2\le\frac12k^2$. Let $\beta=k/\sqrt2$ and $v=u_t/u$. By (iii), $u>0$ for small $\theta$ and $v\to k>\beta$ as $t\to-\infty$. As long as $u>0$, we have $v_t=k^2-n(n+1)\sin^2\theta-v^2\ge\beta^2-v^2$. So $v$ cannot become smaller than $\beta$, because $v_t>0$ where $0<v<\beta$. Hence $v\ge\beta$, the function $u$ is increasing, and it stays positive up to $\theta=2\rho/n$. Integration gives $u(\theta_1)/u(\theta_2)\le\bigl(\tan\frac{\theta_1}2/\tan\frac{\theta_2}2\bigr)^\beta\le(\theta_1/\theta_2)^\beta$, since $\tan x/x$ is increasing.
 
 By (iii) the $2n+1$ functions $u_{|k|}(\theta)e^{ik\varphi}$ are linearly independent. So
 \[
@@ -361,21 +362,21 @@ f=\sum_{|k|\le n}c_ku_{|k|}(\theta)e^{ik\varphi} .
 \]
 Let $M=\max_{\overline{B(p,1/n)}}|f|$. In the following, $C$ denotes numbers that depend only on $\rho$ and $L$; they may change from line to line.
 
-\emph{A circle with few zeros.} The function $\theta$ is Lipschitz with constant $1$. So $\int_{3\rho/2n}^{2\rho/n}\#(Z(f)\cap\{\theta=t\})\,dt\le\len(Z(f)\cap B(p,2\rho/n))\le L/n$, and there is $\theta_2\in(\frac{3\rho}{2n},\frac{2\rho}n)$ such that $F(\varphi)=f(\theta_2,\varphi)$ has at most $2L/\rho$ zeros on the circle. Let $\varphi_1,\dots,\varphi_{2m}$ be the points at which $F$ changes sign; $2m\le2L/\rho$. Let $K$ be the smallest integer with $K\ge4\rho$ and $K\ge L/\rho$. Then $m\le K$.
+\emph{A circle with few zeros.} The function $\theta$ is Lipschitz with constant $1$. So $\int_{3\rho/2n}^{2\rho/n}\#(Z(f)\cap\{\theta=t\})\,dt\le\len(Z(f)\cap B(p,2\rho/n))\le L/n$, and there is $\theta_2\in(\frac{3\rho}{2n},\frac{2\rho}n)$ such that $F(\varphi)=f(\theta_2,\varphi)$ has at most $2L/\rho$ zeros on the circle. Let $\varphi_1,\dots,\varphi_{2m}$ be the points at which $F$ changes sign; $2m\le2L/\rho$. Let $k_0$ be the smallest integer with $k_0\ge4\rho$ and $k_0\ge L/\rho$. Then $m\le k_0$.
 
-\emph{Low frequencies.} By (ii), $u_k(1/n)\ge\frac12J_k(1)$ for $0\le k\le K$ if $n\ge n_0$. The Fourier coefficients of $f$ on the circle $\{\theta=1/n\}$ are $c_ku_{|k|}(1/n)$, and they are at most $M$ in absolute value. So $|c_k|\le CM$ for $|k|\le K$. By (i) the Fourier coefficients $\hat F(k)=c_ku_{|k|}(\theta_2)$ satisfy
+\emph{Low frequencies.} By (ii), $u_k(1/n)\ge\frac12J_k(1)$ for $0\le k\le k_0$ if $n\ge n_0$. The Fourier coefficients of $f$ on the circle $\{\theta=1/n\}$ are $c_ku_{|k|}(1/n)$, and they are at most $M$ in absolute value. So $|c_k|\le CM$ for $|k|\le k_0$. By (i) the Fourier coefficients $\hat F(k)=c_ku_{|k|}(\theta_2)$ satisfy
 \begin{equation}\label{e:low}
-|\hat F(k)|\le CM\qquad(|k|\le K).
+|\hat F(k)|\le CM\qquad(|k|\le k_0).
 \end{equation}
 
-\emph{A polynomial with the signs of $F$.} Let $T(\varphi)=\pm\prod_{j=1}^{2m}\sin\frac{\varphi-\varphi_j}2$, and $T=\pm1$ if $m=0$, with the sign such that $FT\ge0$. This is a trigonometric polynomial of degree $m\le K$ with $|T|\le1$. By \eqref{e:low}
+\emph{A polynomial with the signs of $F$.} Let $T(\varphi)=\pm\prod_{j=1}^{2m}\sin\frac{\varphi-\varphi_j}2$, and $T=\pm1$ if $m=0$, with the sign such that $FT\ge0$. This is a trigonometric polynomial of degree $m\le k_0$ with $|T|\le1$. By \eqref{e:low}
 \begin{equation}\label{e:FT}
 \int_0^{2\pi}|F|\,|T|\,d\varphi=\int_0^{2\pi}FT\,d\varphi=2\pi\sum_{|k|\le m}\hat F(k)\hat T(-k)\le CM .
 \end{equation}
 
-\emph{High frequencies.} Let $x$ be a point with the coordinates $(\theta_1,\varphi_0)$, $0<\theta_1\le\rho/n$. By (iv), $u_{|k|}(\theta_2)\ne0$ for $|k|>K$. So
+\emph{High frequencies.} Let $x$ be a point with the coordinates $(\theta_1,\varphi_0)$, $0<\theta_1\le\rho/n$. By (iv), $u_{|k|}(\theta_2)\ne0$ for $|k|>k_0$. So
 \[
-f(x)=\sum_{|k|\le K}c_ku_{|k|}(\theta_1)e^{ik\varphi_0}+\frac1{2\pi}\int_0^{2\pi}F(\varphi)G(\varphi)\,d\varphi,\qquad G(\varphi)=\sum_{K<|k|\le n}r_ke^{ik(\varphi_0-\varphi)},\quad r_k=\frac{u_{|k|}(\theta_1)}{u_{|k|}(\theta_2)} .
+f(x)=\sum_{|k|\le k_0}c_ku_{|k|}(\theta_1)e^{ik\varphi_0}+\frac1{2\pi}\int_0^{2\pi}F(\varphi)G(\varphi)\,d\varphi,\qquad G(\varphi)=\sum_{k_0<|k|\le n}r_ke^{ik(\varphi_0-\varphi)},\quad r_k=\frac{u_{|k|}(\theta_1)}{u_{|k|}(\theta_2)} .
 \]
 The first sum is at most $CM$. Since $\theta_1/\theta_2\le\frac23$, (iv) gives $0<r_k\le(\frac23)^{|k|/2}$. So there is an absolute constant $h>0$ such that $G$, as a function of $w=e^{i\varphi}$, is analytic in the annulus $e^{-2h}<|w|<e^{2h}$ and bounded there by an absolute constant. Let
 \[
@@ -395,7 +396,7 @@ So $|f(x)|\le CM$.
 \subsection{Proof of (a)}
 Suppose that (a) is false for some $\eta\in(0,1)$. Then there are $n=n_k\to\infty$ and $0\ne f_k\in\Hn$ such that the set $\mathcal K_k$ of all components $K$ of $Z(f_k)$ with $\len(K)\le(1+\frac1k)\,2\pi\sin\theta_n$ has more than $\eta n^2$ elements. All statements below hold for large $k$, and $o(1)$ refers to $k\to\infty$, uniformly in all other data. $C_1$ and $C_2$ are absolute constants. Let $a=2\pi\jz+1$.
 
-\emph{Step 1: small domains.} Let $K\in\mathcal K_k$. Since $n\sin\theta_n\to\jz$, we have $\len(K)\le a/n$, so $\diam K\le a/n$. Fix $x\in K$. The set $\Sph\setminus\overline{B(x,a/n)}$ is connected and does not meet $K$, so it lies in one component of $\Sph\setminus K$. By Lemma~\ref{l:sep} there is another component. We denote it by $U_K$. Then $U_K\subset\overline{B(x,a/n)}$ and $\partial U_K\subset K$. By Lemma~\ref{l:area} and (F2)
+\emph{Step 1: small domains.} Let $K\in\mathcal K_k$. Since $n\sin\theta_n\to\jz$, we have $\len(K)\le a/n$, so $\diam K\le a/n$. Let $x\in K$. The set $\Sph\setminus\overline{B(x,a/n)}$ is connected and does not meet $K$, so it lies in one component of $\Sph\setminus K$. By Lemma~\ref{l:sep} there is another component. We choose one and denote it by $U_K$. Then $\partial U_K\subset K$, and $U_K\subset\overline{B(x,a/n)}$ for every $x\in K$, since the large component does not depend on $x$. By Lemma~\ref{l:area} and (F2)
 \begin{equation}\label{e:UK}
 |U_K|\ge A_n,\qquad|U_K|(4\pi-|U_K|)\le\len(K)^2\le(1+\tfrac1k)^2A_n(4\pi-A_n),\qquad\text{so}\quad|U_K|=(1+o(1))A_n<2A_n .
 \end{equation}
@@ -406,7 +407,7 @@ Suppose that (a) is false for some $\eta\in(0,1)$. Then there are $n=n_k\to\inft
 \[
 \sum_i\len\bigl(Z(f_k)\cap B(p_i,2\rho/n)\bigr)\le2\pi C_1n .
 \]
-For every $K\in\mathcal K_k$ choose an index $i$ such that $K$ meets $B(p_i,R/n)$. In Step 1 we can take $x$ in this disc; so $K\cup U_K\subset B(p_i,\frac{R+a}n)$. The sets $U_K$ are disjoint and have area at least $A_n$. So every index is chosen at most $C_2R^2$ times. Let $L>0$. Call an index $i$ bad if $\len(Z(f_k)\cap B(p_i,2\rho/n))>L/n$. There are at most $2\pi C_1n^2/L$ bad indices, and together they are chosen at most $2\pi C_1C_2R^2n^2/L$ times. First choose $R$, and then $L$, depending only on $\eta$, such that $C_1/R^2\le\frac\eta3$ and $2\pi C_1C_2R^2/L\le\frac\eta3$. Then the indices that are not bad are chosen more than $\frac23\eta n^2$ times, and there are at most $\frac13\eta n^2$ of them. So one of them is chosen by two different $K_k^1,K_k^2\in\mathcal K_k$. Let $p_k$ be the corresponding point.
+For every $K\in\mathcal K_k$ choose an index $i$ such that $K$ meets $B(p_i,R/n)$. By Step 1, applied to a point $x$ of $K$ in this disc, $K\cup U_K\subset B(p_i,\frac{R+a}n)$. The sets $U_K$ are disjoint and have area at least $A_n$. So every index is chosen at most $C_2R^2$ times. Let $L>0$. Call an index $i$ bad if $\len(Z(f_k)\cap B(p_i,2\rho/n))>L/n$. There are at most $2\pi C_1n^2/L$ bad indices, and together they are chosen at most $2\pi C_1C_2R^2n^2/L$ times. First choose $R$, and then $L$, depending only on $\eta$, such that $C_1/R^2\le\frac\eta3$ and $2\pi C_1C_2R^2/L\le\frac\eta3$. Then the indices that are not bad are chosen more than $\frac23\eta n^2$ times, and there are at most $\frac13\eta n^2$ of them. So one of them is chosen by two different $K_k^1,K_k^2\in\mathcal K_k$. Let $p_k$ be the corresponding point.
 
 \emph{Step 4: a limit.} By Lemma~\ref{l:doubling}, $\max|f_k|$ on $\overline{B(p_k,\rho/n)}$ is at most $C$ times its maximum on $\overline{B(p_k,1/n)}$, with $C$ independent of $k$. We normalize $f_k$ such that the second maximum is $1$. Let $g_k(y)=f_k(\exp_{p_k}(y/n))$ for $y\in\R^2$, $|y|<\rho$. In these coordinates $n^2$ times the metric of $\Sph$ converges to the Euclidean metric with all derivatives. If $\Delta_k$ is the Laplace operator of this rescaled metric, then $\Delta_kg_k+(1+\frac1n)g_k=0$, and $|g_k|\le C$. By interior elliptic estimates a subsequence converges, with all derivatives and locally uniformly in $\{|y|<\rho\}$, to a function $g$ with
 \[
@@ -414,7 +415,7 @@ For every $K\in\mathcal K_k$ choose an index $i$ such that $K$ meets $B(p_i,R/n)
 \]
 We denote the images of $K_k^i$ and $U_{K_k^i}$ in the $y$-plane by $K_k^i$ and $U_k^i$, $i=1,2$. They are contained in $\{|y|<R+a\}$, and $R+a=\rho-1$.
 
-\emph{Step 5: two circles.} The Euclidean length of $K_k^i$ is at most $(1+o(1))2\pi\jz$, and the Euclidean area of $U_k^i$ is $(1+o(1))\pi\jz^2$ by \eqref{e:UK}. So the perimeters satisfy $P(U_k^i)\le(1+o(1))2\pi\jz$. By the compactness theorem for sets of finite perimeter \cite[Theorem~3.39]{AFP}, for a subsequence, $U_k^i$ converges in $L^1$ to a set of area $\pi\jz^2$ and perimeter at most $2\pi\jz$. By the case of equality in the isoperimetric inequality in the plane this set is, up to a null set, a disc $B(a_i,\jz)$. Let $x\in\partial B(a_i,\jz)$ and $\delta>0$. Then $K_k^i$ meets $B(x,\delta)$ for large $k$: otherwise $\partial U_k^i\cap B(x,\delta)=\emptyset$ for infinitely many $k$, so the indicator function of $U_k^i$ is constant on $B(x,\delta)$, and so is that of the limit, which is false. Hence there are points $y_k\in K_k^i$ with $y_k\to x$, and $g(x)=\lim g_k(y_k)=0$. So $g=0$ on $\partial B(a_i,\jz)$, and this closed disc is contained in $\{|y|\le R+a\}$, where $g$ is defined. The first Dirichlet eigenvalue of a disc of radius $\jz$ is $1$, and it is simple with the eigenfunction $J_0(|y-a_i|)$. So $g=b_iJ_0(|y-a_i|)$ in this disc and, by analyticity, for all $|y|<\rho$; $b_i\ne0$ because $g\not\equiv0$. If $a_1\ne a_2$, then the distances of the points of $\partial B(a_2,\jz)$ from $a_1$ fill an interval, and $J_0$ would vanish on this interval. So $a_1=a_2=a_0$.
+\emph{Step 5: two circles.} The Euclidean length of $K_k^i$ is at most $(1+o(1))2\pi\jz$, and the Euclidean area of $U_k^i$ is $(1+o(1))\pi\jz^2$ by \eqref{e:UK}. So the perimeters satisfy $P(U_k^i)\le(1+o(1))2\pi\jz$. By the compactness theorem for sets of finite perimeter \cite[Theorem~3.39]{AFP}, for a subsequence, $U_k^i$ converges in $L^1$ to a set of area $\pi\jz^2$ and perimeter at most $2\pi\jz$. By the isoperimetric inequality in the plane and its case of equality \cite[Theorem~14.1]{Mag12}, this set is a disc $B(a_i,\jz)$, up to a null set. Let $x\in\partial B(a_i,\jz)$ and $\delta>0$. Then $K_k^i$ meets $B(x,\delta)$ for large $k$: otherwise $\partial U_k^i\cap B(x,\delta)=\emptyset$ for infinitely many $k$, so the indicator function of $U_k^i$ is constant on $B(x,\delta)$, and so is that of the limit, which is false. Hence there are points $y_k\in K_k^i$ with $y_k\to x$, and $g(x)=\lim g_k(y_k)=0$. So $g=0$ on $\partial B(a_i,\jz)$, and this closed disc is contained in $\{|y|\le R+a\}$, where $g$ is defined. The first Dirichlet eigenvalue of a disc of radius $\jz$ is $1$, and it is simple with the eigenfunction $J_0(|y-a_i|)$. So $g=b_iJ_0(|y-a_i|)$ in this disc and, by analyticity, for all $|y|<\rho$; $b_i\ne0$ because $g\not\equiv0$. If $a_1\ne a_2$, then the distances of the points of $\partial B(a_2,\jz)$ from $a_1$ fill an interval, and $J_0$ would vanish on this interval. So $a_1=a_2=a_0$.
 
 \emph{Step 6: contradiction.} On the circle $|y-a_0|=\jz$ the radial derivative of $g$ is $b_1J_0'(\jz)\ne0$. Let $\delta>0$ be small. By convergence of the first derivatives, for large $k$ the function $g_k$ is strictly monotone on every radial segment of the annulus $\{||y-a_0|-\jz|\le\delta\}$, with different signs at its ends. So the zero set of $g_k$ in this annulus is a closed curve $\gamma_k$, a graph over the circle. By Step 5, both $K_k^1$ and $K_k^2$ meet the annulus, hence $\gamma_k$. Since $\gamma_k$ is a connected subset of the nodal set, $\gamma_k\subset K_k^1$ and $\gamma_k\subset K_k^2$. So $K_k^1=K_k^2$, a contradiction. This proves Theorem~\ref{t:strict}.\qed
 
@@ -426,15 +427,15 @@ Let $d\ge2$, let $\Hm^{d-1}$ be the Hausdorff measure and $\sigma_{d-1}=\Hm^{d-1
 Let $f\ne0$ be a real spherical harmonic of degree $n$ on $\mathbb S^d$; its eigenvalue is $n(n+d-1)$. On a great circle that is not contained in $Z(f)$ it has at most $2n$ zeros, and the great circles contained in $Z(f)$ have measure zero, because otherwise $Z(f)$ would have positive volume. So $\Hm^{d-1}(Z(f))\le n\sigma_{d-1}$; this is \cite[Theorem~3]{Gic09}. A hemisphere has the first Dirichlet eigenvalue $d\le n(n+d-1)$; so $\theta_{n,d}\le\frac\pi2$. Lemma~\ref{l:area} holds with $|B(\theta_{n,d})|$ in place of $A_n$, and Lemma~\ref{l:sep} holds because $H_1(\mathbb S^d)=0$. So, as in Lemma~\ref{l:one}, every component $K$ of $Z(f)$ satisfies $\Hm^{d-1}(K)\ge\sigma_{d-1}(\sin\theta_{n,d})^{d-1}$. Division gives the bound in (a). The number $\theta_{n,d}$ is the smallest zero of the Gegenbauer polynomial $C_n^{((d-1)/2)}(\cos\theta)$, and $n\theta_{n,d}\to j_{\frac d2-1,1}$ by \cite[Theorem~8.1.2]{Sze75}.
 
 \subsection{Flat tori: the length of the nodal set}
-Let $f(x)=\sum_{\xi\in\Xi}a_\xi e^{i\xi\cdot x}$ with a finite set $\Xi$ of vectors of length $\lambda$, and let $A=\sum|a_\xi|$. Let $\omega\in\R^2$ be a unit vector. For $x\in\T$ the function $F_x(z)=f(x+z\omega)$ is entire, and $|F_x(z)|\le Ae^{\lambda|\im z|}$. Let $\nu_x(\sigma)$ be the number of zeros of $t\mapsto f(x+t\omega)$ in $(-\sigma,\sigma)$. If $f(x)\ne0$, Jensen's formula gives for all $\tau>0$
+Let $f(x)=\sum_{\xi\in\Xi}a_\xi e^{i\xi\cdot x}$ with a finite set $\Xi$ of vectors of length $\lambda$, and let $A=\sum|a_\xi|$. Let $\omega\in\R^2$ be a unit vector. For $x\in\T$ the function $F_x(z)=f(x+z\omega)$ is entire, and $|F_x(z)|\le Ae^{\lambda|\im z|}$. Let $z_x(\sigma)$ be the number of zeros of $t\mapsto f(x+t\omega)$ in $(-\sigma,\sigma)$. If $f(x)\ne0$, Jensen's formula gives for all $\tau>0$
 \[
-\int_0^\tau\nu_x(\sigma)\,\frac{d\sigma}\sigma\le\frac1{2\pi}\int_0^{2\pi}\log|F_x(\tau e^{i\alpha})|\,d\alpha-\log|f(x)|\le\log A+\frac2\pi\lambda\tau-\log|f(x)| .
+\int_0^\tau z_x(\sigma)\,\frac{d\sigma}\sigma\le\frac1{2\pi}\int_0^{2\pi}\log|F_x(\tau e^{i\alpha})|\,d\alpha-\log|f(x)|\le\log A+\frac2\pi\lambda\tau-\log|f(x)| .
 \]
-We integrate over $x\in\T$. The function $\log|f|$ is integrable, by the local structure of the zeros, (F5), which holds here too. Let $\nu(y)$ be the unit normal of $Z(f)$ at $y$. The map $(y,t)\mapsto y-t\omega$ from $Z(f)\times(-\sigma,\sigma)$ to $\T$ has the Jacobian $|\nu(y)\cdot\omega|$. So $\int_\T\nu_x(\sigma)\,dx=2\sigma\len_\omega$ with $\len_\omega=\int_{Z(f)}|\nu\cdot\omega|\,d\len$, and
+We integrate over $x\in\T$. The function $\log|f|$ is integrable, by the local structure of the zeros, (F5), which holds here too. Let $\mathbf n(y)$ be a unit normal of $Z(f)$ at $y$. The map $(y,t)\mapsto y-t\omega$ from $Z(f)\times(-\sigma,\sigma)$ to $\T$ has the Jacobian $|\mathbf n(y)\cdot\omega|$. So $\int_\T z_x(\sigma)\,dx=2\sigma\len_\omega$ with $\len_\omega=\int_{Z(f)}|\mathbf n\cdot\omega|\,d\len$, and
 \[
 2\tau\len_\omega\le|\T|\Bigl(\log A+\frac2\pi\lambda\tau\Bigr)-\int_\T\log|f|\,dx .
 \]
-Divide by $2\tau$ and let $\tau\to\infty$: $\len_\omega\le\lambda|\T|/\pi$. The mean of $|\nu\cdot\omega|$ over all $\omega$ is $\frac2\pi$. So $\frac2\pi\len(Z(f))\le\lambda|\T|/\pi$.
+Divide by $2\tau$ and let $\tau\to\infty$: $\len_\omega\le\lambda|\T|/\pi$. The mean of $|\mathbf n\cdot\omega|$ over all $\omega$ is $\frac2\pi$. So $\frac2\pi\len(Z(f))\le\lambda|\T|/\pi$.
 
 \subsection{Flat tori: the length of one component}
 Let $K$ be a component of $Z(f)$. By (F5) and (F4), $K$ is a finite connected graph in which every vertex has an even degree $\ge2$, or a closed curve; so it contains a simple closed curve. Let $\pi:\R^2\to\T$ be the covering map and $\tilde f=f\circ\pi$. The inclusion $K\to\T$ induces a homomorphism of the fundamental group of $K$ to that of $\T$, which is $\Lambda$.
@@ -536,28 +537,17 @@ has a constant sign, which we denote by $\sgn\mathcal C$. The rectangle $[i\pi-\
 
 \begin{figure}[ht]
 \centering
-\setlength{\unitlength}{0.9mm}
-\begin{picture}(92,52)
-\put(20,12){\framebox(52,28){}}
-\put(20,2){\line(0,1){48}}
-\put(72,2){\line(0,1){48}}
-\put(4,12){\line(1,0){84}}
-\put(4,40){\line(1,0){84}}
-\thicklines
-\put(13,17){\line(0,1){18}}
-\put(79,17){\line(0,1){18}}
-\put(27,7){\line(1,0){38}}
-\put(27,45){\line(1,0){38}}
-\put(13,17){\line(7,-5){14}}
-\put(65,7){\line(7,5){14}}
-\put(13,35){\line(7,5){14}}
-\put(65,45){\line(7,-5){14}}
-\put(43,25){$\mathcal C$}
-\put(80,42){\footnotesize$\varphi=\varphi_{l+1}$}
-\put(80,8){\footnotesize$\varphi=\varphi_l$}
-\put(9,-1){\footnotesize$\psi=i\pi$}
-\put(66,-1){\footnotesize$\psi=(i+1)\pi$}
-\end{picture}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\draw[gray] (0,-0.9)--(0,3.7) (5,-0.9)--(5,3.7) (-1.6,0)--(6.6,0) (-1.6,2.8)--(6.6,2.8);
+\draw[gray,dashed] (-0.7,-0.5) rectangle (5.7,3.3);
+\draw[thick] (-0.7,0.5)--(-0.7,2.3)--(0.7,3.3)--(4.3,3.3)--(5.7,2.3)--(5.7,0.5)--(4.3,-0.5)--(0.7,-0.5)--cycle;
+\fill (0,0) circle (1.2pt) (5,0) circle (1.2pt) (0,2.8) circle (1.2pt) (5,2.8) circle (1.2pt);
+\node at (2.5,1.4) {$\mathcal C$};
+\node[below] at (0,-0.9) {$\psi=i\pi$};
+\node[below] at (5,-0.9) {$\psi=(i+1)\pi$};
+\node[right] at (6.6,0) {$\varphi=\varphi_l$};
+\node[right] at (6.6,2.8) {$\varphi=\varphi_{l+1}$};
+\end{tikzpicture}
 \caption{A cell $\mathcal C$ and its octagon.}\label{f:oct}
 \end{figure}
 
@@ -732,7 +722,7 @@ Finally, let $g\in U$ be arbitrary. By Proposition~\ref{p:nonsing}(i), (ii) ther
 
 (1) \emph{The value of $\kN$.} This is the question of Nazarov and Sodin. We know that $\frac14+c_0\le\kN<1/\jz$. We do not know whether $n^{-2}\max_{\Hn}N$ converges.
 
-(2) \emph{An explicit upper bound below $1/\jz$.} The proof of Theorem~\ref{t:strict} gives none. By Theorem~\ref{t:flat} one can restrict attention to harmonics for which $q(f)$ is large.
+(2) \emph{An explicit upper bound below $1/\jz$.} The proof of Theorem~\ref{t:strict} gives none. By Theorem~\ref{t:flat}, harmonics for which $q(f)$ is bounded satisfy a better bound.
 
 (3) \emph{Nodal domains.} We know that $\frac12\le\kD\le4/\jz^2-\delta$ with a tiny $\delta>0$. Leydold's conjecture $\max_{\Hn}D=M_n$ is open for $n\ge7$. By Theorem~\ref{t:domains}(b) only singular harmonics have to be considered.
 
@@ -813,6 +803,9 @@ J.~Leydold, \emph{Nodal properties of spherical harmonics}, Ph.D. thesis, Univer
 
 \bibitem[Ley96]{Ley96}
 J.~Leydold, \emph{On the number of nodal domains of spherical harmonics}, Topology \textbf{35} (1996), no.~2, 301--321.
+
+\bibitem[Mag12]{Mag12}
+F.~Maggi, \emph{Sets of finite perimeter and geometric variational problems}, Cambridge Studies in Advanced Mathematics, Vol.~135, Cambridge University Press, Cambridge, 2012.
 
 \bibitem[Mae84]{Mae84}
 R.~Maehara, \emph{The Jordan curve theorem via the Brouwer fixed point theorem}, Amer. Math. Monthly \textbf{91} (1984), no.~10, 641--643.

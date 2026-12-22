@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -97,8 +90,8 @@ and explain the JLM law.
   for large $r$. The question asks for a structural explanation of this law.
 \item \emph{A factor allocation.} The gradient-flow allocation of Lebesgue measure to $\mathcal{Z}$ is a translation-equivariant
   function of $F$, with $ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}$ for the distance to the sink
-  \cite[Theorem~1.5 in arXiv v3]{NSV07}. It allocates area rather than lattice points, and the decay of its correlations has not
-  been quantified (project's openness check).
+  \cite[Theorem~1.5 in arXiv v3]{NSV07}. It allocates area rather than lattice points, and as far as we know the decay of its correlations has not
+  been quantified.
 \item \emph{Perturbed lattices.} For i.i.d.\ perturbations of a lattice no proof that factor matchings with optimal tails exist is available:
   Elboim--Spinka--Yakir~\cite{ESY26} construct an invariant perfect matching attaining the hole probability, which is not a
   factor, and write: ``We do not know whether it is possible to construct a perfect factor matching between $\mathbb{Z}^d$ and
@@ -187,11 +180,11 @@ scales, defined by a supremum, are used in \cite{ST06,ESY26}; in \cite{ESY26} th
 (unrefereed manuscript; see the sheet of N063); our construction was found later and is different. Changes of Gaussian measure under non-linear shifts go back to Ramer \cite{Ra74}. New, as far as we can tell, are the integer flow of Step~2, the quasi-local dependence on independent labels in Theorem~1(c), and Theorem~2.
 
 \smallskip\noindent\textbf{What remains.} The best rate of decorrelation (the covariance of $F$ would allow $e^{-cd^2}$); bounds in total variation for infinite sets; the same decay for a matching that is a function of the zero set alone (without a rate, see the remark in
-Section~\ref{sec:prev}); the JLM law for $\alpha<1$, and its lower bounds, from the field $\xi$. Full proofs: \texttt{targets/weakly-correlated-lattice/constructor\_A.md}, with the remarks in \texttt{audit\_hostile\_A.md}.
+Section~\ref{sec:prev}); the JLM law for $\alpha<1$, and its lower bounds, from the field $\xi$.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\smallskip\noindent Audit record: \texttt{targets/weakly-correlated-lattice/AUDIT.md}.
+\smallskip\noindent Audit record: \texttt{targets/weakly-correlated-lattice/AUDIT.md}. Paper with complete proofs: Curated by Paata Ivanisvili, \emph{Zeros of the Gaussian entire function as a weakly correlated perturbation of the lattice} (\texttt{paper/gef-zeros-weakly-correlated-lattice/main.pdf}, 17~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{ESY26} D.~Elboim, Y.~Spinka and O.~Yakir, \emph{Optimal matchings of randomly perturbed lattices}, Int.\ Math.\ Res.\

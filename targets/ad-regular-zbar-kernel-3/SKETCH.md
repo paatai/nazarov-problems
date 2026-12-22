@@ -78,3 +78,15 @@ Left side converges and is holomorphic for |t + conj s| < t_1 (u is bounded!), a
 No geometric assumption on E besides AD-regularity.
 Singular set Sigma := points of E near which F = e^C is not holomorphic. x in Sigma => e^{C}, e^{-C} not in L^1(B(x,r)) for all r. Outside Sigma, E is locally one horizontal segment of density 1. Sigma empty => E = line.
 Missing for line type with flat parts: a robust version of "no critical points in {Re C > c}" + "horoball" near Sigma when E has flat pieces and debris at all scales (epsilon-regularity near flat points).
+
+## Uniformly non-flat case, general gamma: what positivity gives
+
+(J')  forms e^{tC}(g'+gamma(t))dz are exact on Omega (X_t' = t e^{tC}(g'+gamma(t))). For t+conj(s) = 0 (or Re((t+conj s)C) bounded above on the region) E is negligible, so
+      int_W e^{2 i Im(tC)} (g'+gamma(t)) conj(g'+gamma(-t)) dA = boundary term.
+Deep points: choose z_i -> E with Re(e^{i phi}C(z_i)) -> +infinity and blow up at z_i. In the limit EVERY critical point p lies in a region W = {Re(e^{i phi}C) > c}, so
+      sum over p with the same critical value of |C''(p)|^{-1}(u(p)-a) conj(u(p)-b) = 0,   a = lim gamma(r e^{i phi}), b = lim gamma(-r e^{i phi}).
+* a = b (in particular gamma = 0): u(p) = a at all critical points, S_a = conj(z) + (u-a)/C' is holomorphic, conj(z)+O(d): entire, affine, E in a line. Contradiction. RIGOROUS PLAN, short.
+* line type (gamma odd, poles at all nonzero integers): (J_n) => no critical points at all => contradiction. RIGOROUS PLAN, short.
+* two types a != b not of line type ("Bessel type", for example poles at +-(k-1/4)q): positivity only gives pairs p_a, p_b with C(p_a)-C(p_b) = i h and equal weights. NOT excluded so far. (This is the remaining gap in the uniformly non-flat case.)
+Further exact relations: int_Gamma X_t dX_s = 0 for |t+s| small, all cycles Gamma (bilinear period relations).
+General fact for uniformly non-flat E: 1/C' and S_c extend continuously to E up to discrete poles; 1/C'(z) = affine + sum_p 1/(C''(p)(z-p)), and it vanishes on E.

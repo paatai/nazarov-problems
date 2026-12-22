@@ -1,0 +1,27 @@
+% Curated by Paata Ivanisvili
+% OPTIONAL, NOT part of paper/boltzmann-shock-profiles (draft 2, 22 December 2026).
+% The two statements are those of paper/boltzmann-shock-profiles/code_audit1/optional_entropy.diff.
+% With Theorem 3 (smoothness, exponential convergence) their proof becomes short. Place: end of Section 10, after Remark 10.8.
+\subsection{A lower bound and the total entropy production}\label{ss:lower}
+
+\begin{proposition}\label{p:lower}
+There are $c_f,C_f'>0$ with $f(x,v)\ge c_f\,e^{-C_f'|v|^2}$ for all $x\in\R$ and $v\in\R^3$. Moreover
+\begin{equation}\label{eq:entid}
+\int_\R D(f(x,\cdot))\,dx=\int\xi M_-\log M_-\,dv-\int\xi M_+\log M_+\,dv .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We use the smooth representative of $f$; for it \eqref{eq:B} holds for all $x$ and $v$.
+
+\emph{Positivity.} Let $\xi\ne0$. By \eqref{eq:B} $f(x,v)\ge f(x-\xi t,v)\exp\bigl(-\int_0^t\nu(x-\xi\tau,v)\,d\tau\bigr)$ for $t>0$. If $f(x,v)=0$, then $f(x-\xi t,v)=0$ for all $t>0$, but $f(x-\xi t,v)$ tends to $M_-(v)$ or to $M_+(v)$ as $t\to\infty$. So $f(x,v)>0$. If $\xi=0$, then $\nu(x,v)f(x,v)=Q^+(f,f)(x,v)>0$ by \eqref{eq:B}, because $\xi'\ne0$ and $\xi_*'\ne0$ for almost all $(v_*,\sigma)$.
+
+\emph{Small velocities.} By Theorem~\ref{thm:smooth} $f(x,\cdot)\to M_\pm$ uniformly as $x\to\pm\infty$. Since $f$ is continuous and positive, there is $\alpha_0\in(0,1)$ with $f(x,v)\ge\alpha_0$ for all $x\in\R$ and $|v|\le2$.
+
+\emph{Iteration.} Suppose that $f(x,v)\ge\alpha$ for all $x\in\R$ and $|v|\le\varrho$, and let $0<\delta\le\frac12$. If $|v|^2\le2(1-\delta)\varrho^2-1$ and $|v_*|\le1$, then $S\le2(1-\delta)\varrho^2$, and by Lemma~\ref{l:coll}(i) $|v'|,|v_*'|\le\varrho$ with $\sigma$-probability at least $\delta$. So $Q^+(f,f)(x,v)\ge c\,\delta\alpha^2\langle v\rangle$ for all $x$. As $f=\cU Q^+(f,f)$ and $\nu\le C\langle v\rangle$, this gives $f(x,v)\ge c_7\,\delta\alpha^2$ with a constant $c_7\in(0,1)$. We iterate this as in \cite{PW}, starting from $\varrho_0=2$ and $\alpha_0$, with $\delta_k=2^{-k-2}$, $\varrho_{k+1}^2=2(1-\delta_k)\varrho_k^2-1$ and $\alpha_{k+1}=c_7\delta_k\alpha_k^2$. Then $\varrho_k^2\ge2^k$ and $\log\frac1{\alpha_k}\le C2^k$. If $|v|>2$ and $k$ is the least number with $|v|\le\varrho_k$, then $2^k\le2|v|^2$. This proves the lower bound.
+
+\emph{Entropy.} By the lower bound and the boundedness of $f$ we have $|\log f(x,v)|\le C\langle v\rangle^2$ for all $x$ and $v$, and $|Q(f,f)|=|\xi\,\partial_xf|\le C\langle v\rangle e^{-b|v|^2}$ by Theorem~\ref{thm:smooth} with some $b\in(0,b_0)$. So we may differentiate under the integral sign:
+\[
+\frac d{dx}\int\xi f\log f\,dv=\int Q(f,f)\,(1+\log f)\,dv=-D(f(x,\cdot)).
+\]
+The second equality is the usual symmetrization; all integrals converge absolutely, because $\iiint g\,(ff_*+f'f_*')(1+|v|^2+|v_*|^2)\,d\sigma\,dv\,dv_*<\infty$. By dominated convergence $\int\xi f\log f\,dv\to\int\xi M_\pm\log M_\pm\,dv$ as $x\to\pm\infty$. This proves \eqref{eq:entid}.
+\end{proof}

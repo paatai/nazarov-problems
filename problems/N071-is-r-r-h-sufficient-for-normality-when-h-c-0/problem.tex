@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -88,9 +81,8 @@ contains problem N070.
   abnormal fluctuations.
 \item \emph{Bounded test functions} (the case $\alpha=0$): normality holds for bounded compactly supported $h$ whose variance grows
   at least as a positive power of $R$ \cite{NS12}, \cite[Theorem~1.2]{NS10}.
-\item \emph{What remains:} nothing is known when $R^\alpha\sigma(R,h)\to\infty$ more slowly than every power of $R$; no
-  counterexample with $R^\alpha\sigma\to\infty$ is known either. (The project's openness check suggests looking for a
-  counterexample built from sparse superpositions $\sum_jc_j|x-x_j|^\alpha\psi_j$; this is only a suggestion.)
+\item \emph{Open in the literature:} the case in which $R^\alpha\sigma(R,h)\to\infty$ more slowly than every power of $R$. We found neither a proof nor a
+  counterexample. The next section settles this case.
 \item \emph{Most recent confirmation of openness:} Krishnapur--Yogeshwaran \cite[Theorem~4.5]{KY26} prove a CLT for H\"older
   statistics ($\alpha\in[0,1]$) of general stationary point processes, again assuming $\operatorname{Var}\ge
   CL^{-2\alpha+\varepsilon}$, and note that for zeros of the GEF one of their conditions remains to be verified and that ``The
@@ -127,6 +119,8 @@ cumulants of the two pieces by $L^k$ norms without loss, and the two-sided $L^2$
 $\sigma(R,h)^2$ times powers of $[h]_\alpha R^{-\alpha}$; no block decomposition is needed, so no power gain $R^\varepsilon$ is
 lost. The blind reconstruction proved the cumulant bound by a different route (sum rules for the cumulants of the zero
 process).
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit record: \texttt{targets/gef-normality/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Asymptotic normality of linear statistics of random complex zeroes for rough test functions} (\texttt{paper/gef-normality/main.pdf}, 18~pp.; paper final, passed two independent paper audits).

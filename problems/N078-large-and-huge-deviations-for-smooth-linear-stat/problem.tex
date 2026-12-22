@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -93,7 +86,7 @@ as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\in
   $\P\{|\bar n(r,h)|\ge\lambda\}\le3e^{-2\pi\lambda/\|\Delta h\|_{L^1}}$ (stated for $C^\infty_0$ test functions; the
   $L^1$ norm of the Laplacian is invariant under the scaling $z\mapsto z/r$). In the normalization above this is
   $\exp\bigl(-2\pi\sigma\frac{\|\Delta h\|_{L^2}}{\|\Delta h\|_{L^1}}\,\frac tr\bigr)$ up to the factor $3$: an upper bound
-  only, with exponent linear in $t/r$. It predates the survey; no matching lower bound or sharp rate is known.
+  only, with exponent linear in $t/r$. It predates the survey; no matching lower bound or sharp rate was known.
 \item \emph{Conditional deviation inequalities} (Ghosh--Nishry \cite{GN19}). Let $\mathfrak D(\varphi)=\|\nabla\varphi
   \|_{L^2}^2$. For fixed $C'>0$, large $r$ and $\lambda\in(0,C'r^2)$, \cite[Theorem~3]{GN19} gives, conditionally on the hole
   event $H_r=\{n(r)=0\}$,
@@ -159,6 +152,7 @@ r^4\,J_{\pm h}(c)&\text{if }t=cr^3,\ c>0\text{ fixed},\\[1ex]
 with the functions $J$ and $J_h$ defined below. If $M_\pm=0$, the fourth line requires $c<\frac1\pi\|h\|_{L^1}$, and the probability is $0$ for $t\ge\frac{r^3}\pi\|h\|_{L^1}$. The first
 line is due to Tsirelson for $t\log^2r\ll r$ and to problem N077 in general. The five lines are special cases of one formula, which is uniform in $t$.
 \end{quote}
+\noindent (The words ``first'' to ``fourth pass'' below give the order in which the results were found; the papers and audit records at the end of the section are arranged in the same way.)
 
 \subsection*{Large deviations: the limit at $t=\kappa r$ (fourth pass)}
 Let $\bar U(z)=\log|F(z)|-\frac12|z|^2+\frac\gamma2$, where $\gamma$ is Euler's constant. The law of $\bar U$ is invariant under translations, $\E\bar U=0$, and by Green's formula
