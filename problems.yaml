@@ -4062,7 +4062,7 @@ problems:
   - local rigidity
   - bodies of revolution
   recorded: '2026-12-09 05:14 PT'
-  recorded_commit: 'e0125f7d'
+  recorded_commit: '78051ddf'
   paper: bonnesen-sections
 - id: N111
   slug: gr-nbaum-s-inequality-for-sections-fradelizi-mey
@@ -5026,7 +5026,7 @@ problems:
   - pseudocontinuation
   - prediction theory
   recorded: '2026-12-21 22:56 PT'
-  recorded_commit: '80a2c751'
+  recorded_commit: '78051ddf'
 - id: N135
   slug: can-l-log-converge-for-a-polygon-with-an-irratio
   title: Can L_λ/log²λ converge for a polygon with an irrational slope?
