@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Calculus of the Bang degree and its behaviour under real-analytic changes of variables (problems N144 and N145)
 
-Target `bang-degree-2`, constructor A. Work started 22:55 PT, main version complete 23:14 PT, Monday 21 December 2026. The claims were formulated by a colleague (21 December, 22:00 PT); this file contains complete proofs of all of them, and some stronger or additional statements, marked (+).
+Target `bang-degree-2`, constructor A. Work started 22:55 PT, main version complete 23:12 PT, Monday 21 December 2026. The claims were formulated by a colleague (21 December, 22:00 PT); this file contains complete proofs of all of them, and some stronger or additional statements, marked (+).
 Source: F. Nazarov, M. Sodin, A. Volberg, *Lower bounds for quasianalytic functions, I. How to control smooth functions?*, Math. Scand. 95 (2004), 59–79, arXiv:math/0208233 = [NSV] (numbers of the arXiv version).
 
 **STATUS: all claims of `blind_statements_A.md` are PROVED (Theorems 1–11).**

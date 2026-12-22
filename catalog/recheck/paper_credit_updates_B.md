@@ -131,7 +131,7 @@ What version 1 had wrong or attributed too late:
 - Why: all four are answered, up to a characterization by smoothness.
 
 **17. Acknowledgments**
-- Old: "This work was done with Grok Bot and Cursor agents."
+- Old: "This work was done with ..."
 - New: "The proofs in this paper were generated using Grok Bot using Grok Build."
 - Why: prescribed sentence.
 

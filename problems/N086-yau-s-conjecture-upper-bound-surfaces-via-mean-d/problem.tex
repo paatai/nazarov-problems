@@ -93,7 +93,7 @@ quoted above (checked against the arXiv v2 source); the attribution to Nazarov, 
 \cite[\S3.5]{LM19}.
 
 \subsection*{Precise restatement}
-Let $(M,g)$ be a closed $C^\infty$ Riemannian manifold of dimension $n$ and $\Delta_gu+\lambda u=0$, $u\not\equiv0$,
+Let $(M,g)$ be a closed connected $C^\infty$ Riemannian manifold of dimension $n$ and $\Delta_gu+\lambda u=0$, $u\not\equiv0$,
 $Z(u)=\{u=0\}$.
 \begin{conjecture*}[Yau, upper bound]
 $\mathcal H^{n-1}(Z(u))\le C(M,g)\sqrt\lambda$ for every eigenfunction $u$ with eigenvalue $\lambda\ge1$.
@@ -124,11 +124,11 @@ $s\asymp\lambda^{-1/2}$ with centres $x_q$, and let $D_r(x)$ be the disc of radi
 \[
 \log\frac{\|u\|_{L^2(D_{1000s}(x_q))}}{\|u\|_{L^2(D_s(x_q))}}
 \]
-over these squares is at most $C(M,g)$. It follows that every question of this sheet has a positive answer for $n=2$:
+over these squares is at most $C(M,g)$. It follows that every question of this sheet has a positive answer for $n=2$, with constants that depend on $(M,g)$:
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item[--] $B_1(\lambda)=O_g(1)$, the bounded mean doubling exponent asked for in \cite[\S7.3]{NPS};
-\item[--] the covering conjecture of \cite[\S3.5]{LM19} and its weak form, with bounds that depend on $(M,g)$, on the radius constant $C$ and on~$C_1$;
-\item[--] quasi-symmetry, $c<\operatorname{Area}\{u>0\}/\operatorname{Area}\{u<0\}<C$ with $c,C>0$ depending on $(M,g)$, on every closed smooth surface (it follows from the
+\item[--] the covering conjecture of \cite[\S3.5]{LM19} and its weak form, with bounds that depend also on the radius constant $C$ and on~$C_1$;
+\item[--] quasi-symmetry, $c<\operatorname{Area}\{u>0\}/\operatorname{Area}\{u<0\}<C$ with $c,C>0$, on every closed smooth surface (it follows from the
 weak form \cite[\S3.5]{LM19}; it had been announced by Logunov and Nazarov \cite{LN});
 \item[--] with the lower bound of \cite{Bru78}, both inequalities of Yau's conjecture.
 \end{itemize}
@@ -137,8 +137,8 @@ weak form \cite[\S3.5]{LM19}; it had been announced by Logunov and Nazarov \cite
 depend on the metric is impossible. Let $S_L$ be a surface of revolution that is obtained from the unit sphere by attaching two arms at the poles, that is, two thin closed-off
 cylinders of radius $1/L$ and length~$L$. Its area is about $8\pi$ for every large~$L$. Fix $L$ and let $m\to\infty$. The lowest eigenfunction of the form
 $f(z)\cos m\theta$ has eigenvalue $\lambda\sim m^2$, because the largest circle has radius~$1$. Here $f$ has no zeros except at the poles, so the nodal set consists of $2m$ meridians, each longer than $2L$. Hence
-$\operatorname{Length}(Z)\ge(4-o(1))L\sqrt\lambda$. In the arms, that is on about half of the area, $f$ grows like $e^{\sqrt\lambda L|z|}$, and the doubling index of discs of radius $C/\sqrt\lambda$ is of
-order~$L$. The formulation of \cite[\S7.3]{NPS}, with a constant ``depending only on the Riemannian metric'', is the right one.
+$\operatorname{Length}(Z)\ge(4-o(1))L\sqrt\lambda$. In the arms, that is on about half of the area, $f$ decays exponentially, at a rate comparable to $L\sqrt\lambda$; so the doubling index of discs of radius $C/\sqrt\lambda$ is
+of order~$L$ there. The formulation of \cite[\S7.3]{NPS}, with a constant ``depending only on the Riemannian metric'', is the right one.
 
 \item \emph{Dimensions $n\ge3$: the upper bound is false (preprints).}
 \begin{itemize}\setlength{\itemsep}{0pt}

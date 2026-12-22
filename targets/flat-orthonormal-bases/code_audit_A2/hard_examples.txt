@@ -1,0 +1,24 @@
+0, 2^i (mult 2^i/3), i<=4 J=[0,1]        N= 11 groups= 1 sizes=[11] | sum diam/(N/eps)=1.45 (<=10) |R-E| a/(pi N)=0.66 (<=1) | A1=0.993 A2=0.993 err=6e-191
+0, 2^i (mult 2^i/3), i<=4 J=[0,12]       N= 11 groups= 1 sizes=[11] | sum diam/(N/eps)=1.45 (<=10) |R-E| a/(pi N)=0.66 (<=1) | A1=1.000 A2=1.000 err=2e-163
+0, 2^i (mult 2^i/3), i<=6 J=[0,1]        N= 43 groups= 1 sizes=[43] | sum diam/(N/eps)=1.49 (<=10) |R-E| a/(pi N)=0.66 (<=1) | A1=1.001 A2=1.001 err=0e+00
+0, 2^i (mult 2^i/3), i<=6 J=[0,12]       N= 43 groups= 1 sizes=[43] | sum diam/(N/eps)=1.49 (<=10) |R-E| a/(pi N)=0.66 (<=1) | A1=1.001 A2=1.001 err=3e-172
+0, 2^i (mult 2^i/6), i<=4 J=[0,1]        N=  6 groups= 1 sizes=[6] | sum diam/(N/eps)=2.67 (<=10) |R-E| a/(pi N)=0.73 (<=1) | A1=0.711 A2=0.711 err=2e-157
+0, 2^i (mult 2^i/6), i<=4 J=[0,12]       N=  6 groups= 1 sizes=[6] | sum diam/(N/eps)=2.67 (<=10) |R-E| a/(pi N)=0.73 (<=1) | A1=0.998 A2=0.998 err=4e-144
+0, 2^i (mult 2^i/6), i<=6 J=[0,1]        N= 22 groups= 1 sizes=[22] | sum diam/(N/eps)=2.91 (<=10) |R-E| a/(pi N)=0.73 (<=1) | A1=0.996 A2=0.996 err=4e-258
+0, 2^i (mult 2^i/6), i<=6 J=[0,12]       N= 22 groups= 1 sizes=[22] | sum diam/(N/eps)=2.91 (<=10) |R-E| a/(pi N)=0.73 (<=1) | A1=1.001 A2=1.001 err=3e-164
+0, 2^i (mult 2^i/12), i<=4 J=[0,1]       N=  3 groups= 3 sizes=[1, 1, 1] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.67 (<=1) | A1=0.364 A2=0.445 err=2e-137
+0, 2^i (mult 2^i/12), i<=4 J=[0,12]      N=  3 groups= 3 sizes=[1, 1, 1] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.67 (<=1) | A1=0.873 A2=0.881 err=1e-136
+0, 2^i (mult 2^i/12), i<=6 J=[0,1]       N= 11 groups= 5 sizes=[1, 1, 1, 3, 5] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.68 (<=1) | A1=0.864 A2=0.864 err=2e-190
+0, 2^i (mult 2^i/12), i<=6 J=[0,12]      N= 11 groups= 5 sizes=[1, 1, 1, 3, 5] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.68 (<=1) | A1=1.000 A2=1.000 err=5e-167
+time 60 s
+Cantor 2^3 pts, base 5 ratio 2 J=[0,1]   N=  8 groups= 1 sizes=[8] | sum diam/(N/eps)=4.38 (<=10) |R-E| a/(pi N)=0.83 (<=1) | A1=0.492 A2=0.492 err=5e-172
+Cantor 2^3 pts, base 5 ratio 2 J=[0,12]  N=  8 groups= 1 sizes=[8] | sum diam/(N/eps)=4.38 (<=10) |R-E| a/(pi N)=0.83 (<=1) | A1=0.907 A2=0.907 err=1e-170
+Cantor 2^4 pts, base 5 ratio 2 J=[0,1]   N= 16 groups= 1 sizes=[16] | sum diam/(N/eps)=4.69 (<=10) |R-E| a/(pi N)=0.84 (<=1) | A1=0.500 A2=0.500 err=4e-228
+Cantor 2^4 pts, base 5 ratio 2 J=[0,12]  N= 16 groups= 1 sizes=[16] | sum diam/(N/eps)=4.69 (<=10) |R-E| a/(pi N)=0.84 (<=1) | A1=0.909 A2=0.909 err=7e-227
+Cantor 2^5 pts, base 5 ratio 2 J=[0,1]   N= 32 groups= 1 sizes=[32] | sum diam/(N/eps)=4.84 (<=10) |R-E| a/(pi N)=0.84 (<=1) | A1=0.500 A2=0.500 err=0e+00
+Cantor 2^5 pts, base 5 ratio 2 J=[0,12]  N= 32 groups= 1 sizes=[32] | sum diam/(N/eps)=4.84 (<=10) |R-E| a/(pi N)=0.84 (<=1) | A1=0.910 A2=0.910 err=0e+00
+Cantor 2^3 pts, base 5 ratio 2.3 J=[0,1] N=  8 groups= 2 sizes=[4, 4] | sum diam/(N/eps)=4.12 (<=10) |R-E| a/(pi N)=0.85 (<=1) | A1=0.409 A2=0.427 err=2e-172
+Cantor 2^3 pts, base 5 ratio 2.3 J=[0,12] N=  8 groups= 2 sizes=[4, 4] | sum diam/(N/eps)=4.12 (<=10) |R-E| a/(pi N)=0.85 (<=1) | A1=0.896 A2=0.901 err=1e-170
+Cantor 2^4 pts, base 5 ratio 2.3 J=[0,1] N= 16 groups= 4 sizes=[4, 4, 4, 4] | sum diam/(N/eps)=4.12 (<=10) |R-E| a/(pi N)=0.86 (<=1) | A1=0.422 A2=0.456 err=2e-229
+Cantor 2^4 pts, base 5 ratio 2.3 J=[0,12] N= 16 groups= 4 sizes=[4, 4, 4, 4] | sum diam/(N/eps)=4.12 (<=10) |R-E| a/(pi N)=0.86 (<=1) | A1=0.905 A2=0.904 err=9e-228
+Cantor 2^5 pts, base 5 ratio 2.3 J=[0,1] N= 32 groups= 8 sizes=[4, 4, 4, 4, 4, 4, 4, 4] | sum diam/(N/eps)=4.12 (<=10) |R-E| a/(pi N)=0.86 (<=1) | A1=0.425 A2=0.465 err=0e+00

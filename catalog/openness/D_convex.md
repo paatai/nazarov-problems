@@ -15,6 +15,8 @@ All searches and checks were run on 2026-12-06. Tools used: arXiv API (abstract 
 
 By ID: 5 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 3 UNCLEAR.
 
+- 2026-12-21: P055-Q1 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block. The counts above and the labelling note below are those of the earlier checks.
+
 Labelling note. P001-Q1 and P055-Q1 rest on unrefereed 2026 proofs that are formally verified in Lean 4; under the status policy for unrefereed claims (catalog/INSTRUCTIONS_openness.md) they are UNCLEAR, as in their blocks. P139-Q1 rests on an unrefereed Nov 2026 arXiv preprint by the group that posed the question. P025-Q1 rests on an unrefereed May 2026 preprint that a second group has already re-proved. If unrefereed claims should always count as UNCLEAR, reclassify these; none of them is worth attacking.
 
 New findings that change catalogue assessments:
@@ -120,7 +122,7 @@ New findings that change catalogue assessments:
 
 ### P055-Q1: symmetric Mahler conjecture
 - Statement: For every origin-symmetric convex body K ⊂ R^n, vol(K)·vol(K°) ≥ 4^n/n!.
-- Status: UNCLEAR (claimed solved in an unrefereed AI-produced 2026 preprint with a machine-checked Lean formalization; no refereed proof yet)
+- Status: SOLVED (preprint), positive answer in every dimension, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved in an unrefereed 2026 preprint with a machine-checked formalization)
 - Evidence:
   - An unrefereed 2026 preprint, "The symmetric Mahler conjecture and its equality cases", dated Sep 22, 2026 and made public Oct 6, 2026, was produced by an AI system. It proves the inequality for all n, with equality exactly for linear images of Hanner polytopes.
   - It comes with a machine-checked Lean 4 formalization. I checked that the formal main theorem states the inequality faithfully and that an automated statement-versus-proof comparator accepted it.
@@ -136,6 +138,7 @@ New findings that change catalogue assessments:
   - Read the manuscript and its formal statement.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
   suggested angle=none (at most an independent human check).
+- 2026-12-21: **SOLVED (preprint).** "The symmetric Mahler conjecture and its equality cases", manuscript without named human authors, dated 22 September 2026, public since 6 October 2026, version 1, DOI 10.83295/35f2-3xu3 (unrefereed; automated assistance disclosed by the authors), Theorem 1.1: vol(K)·vol(K°) ≥ 4^n/n! for every n ≥ 1 and every origin-symmetric convex body K ⊂ R^n, with equality exactly for the invertible linear images of Hanner polytopes. Complete proof read line by line, independently, by two readers, the inequality and the equality cases, no gap (`catalog/recheck/deep_check_N106_A.md`, `catalog/recheck/deep_check_N106_B.md`; sheet N106). Nothing of the question remains open; not settled by it: bodies without symmetry for n ≥ 4 (claimed in an unrefereed manuscript, DOI 10.83295/gypt-9jav, not checked here) and stability with an explicit constant for n ≥ 3.
 
 ### P068-Q1 / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ)
 - Statement: For d ≥ 3, are there origin-symmetric star bodies L ⊂ R^d other than ellipsoids with I^m L = T L for some m ≥ 1 and T ∈ GL(d), that is, fixed or periodic points of I on star bodies modulo GL(d)?

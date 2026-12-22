@@ -10,7 +10,7 @@ Curated by Paata Ivanisvili
 
 Let $p_1=\frac{2(d+1)}{d+3}$ and $p_c=\frac{2d}{d+1}$; $p_1$ is the Stein–Tomas exponent and $\frac{2(d-1)}{d+1}<p_1<p_c$.
 
-* **Unconditional** (inputs: the Bourgain–Demeter decoupling theorem for the cone; for $d=3$ also the elementary incidence part of the manuscript, its Lemma 6.4 and estimate (7.16)): for $1<p<p_1$ and $d\ge3$ the characterization of radial multipliers asked for in N157, for *all* bounded radial $m$; for $d\ge4$ also Hypothesis $\mathrm{Sph}(p,d)$ (N160), the weak-type endpoint for cone multipliers (N159(b)), and the endpoint local smoothing estimate (N219) for $q>p_1'=\frac{2(d+1)}{d-1}$. The ranges known before are $\frac{2(d-1)}{d+1}$ for $d\ge4$ and essentially nothing for $d=3$ (restricted strong type for $p<\frac{13}{12}$ in one annulus).
+* **Unconditional** (input: the Bourgain–Demeter decoupling theorem for the cone; for Theorem 4 also a corollary of Heo–Nazarov–Seeger. For $d=3$ the elementary incidence estimates of the manuscript are needed; they are proved in Appendix A): for $1<p<p_1$ and $d\ge3$ the characterization of radial multipliers asked for in N157, for *all* bounded radial $m$; for $d\ge4$ also Hypothesis $\mathrm{Sph}(p,d)$ (N160), the weak-type endpoint for cone multipliers (N159(b)), and the endpoint local smoothing estimate (N219) for $q>p_1'=\frac{2(d+1)}{d-1}$. The ranges known before are $\frac{2(d-1)}{d+1}$ for $d\ge4$ and essentially nothing for $d=3$ (restricted strong type for $p<\frac{13}{12}$ in one annulus).
 * **Conditional** on (LS)$_d$ and (RS)$_d$ (defined below; (LS)$_d$ is Sogge's conjecture at the critical exponent, problem N158): the same statements with $p_1$ replaced by $p_c$, i.e. in the full conjectured range.
 * **Conditional** on (LS)$_d$ alone: N159(a), the cone multiplier theorem in $\mathbb R^{d+1}$, for all $d\ge2$ and $1<p<p_c$.
 
@@ -46,7 +46,7 @@ $$\Big\|\int_{\mathbb R^d}\int_1^\infty h(y,r)\,\sigma_r*\psi(\cdot-y)\,dr\,dy\B
 
 **The central estimate (Theorem 8.2)** is a discrete inequality with a gain for dense sets; Theorems 1–5 follow from it.
 
-**Allowed black boxes.** Bourgain–Demeter, Ann. of Math. 182 (2015), Theorem 1.2 (cone); for $d=3$ only: Lemma 6.4 and (7.16) of the manuscript (quoted as Lemma M in Section 7; elementary, no exponent $p$ in them); for Theorem 4: Corollary 1.3 of Heo–Nazarov–Seeger, J. Geom. Anal. 21 (2011); standard facts (Bessel asymptotics, maximal function and Littlewood–Paley theorems of Fefferman–Stein, Khinchin's inequality, sampling of band-limited functions).
+**Allowed black boxes.** Bourgain–Demeter, Ann. of Math. 182 (2015), Theorem 1.2 (cone); for Theorem 4: Corollary 1.3 of Heo–Nazarov–Seeger, J. Geom. Anal. 21 (2011); standard facts (Bessel asymptotics, maximal function and Littlewood–Paley theorems of Fefferman–Stein, Khinchin's inequality, sampling of band-limited functions).
 
 ---
 
@@ -59,9 +59,9 @@ $$\Big\|\int_{\mathbb R^d}\int_1^\infty h(y,r)\,\sigma_r*\psi(\cdot-y)\,dr\,dy\B
 | L3 | Iteration in the flat model (Prop. 5.1) | [proved] for every $q>2$ with (L$_q$), $d\ge3$ |
 | L4 | Scalar products of smoothed spheres (Lemma 6.2) | [proved] |
 | L5 | Distant parameters, $d\ge4$, arbitrary sets (Prop. 7.1) | [proved] |
-| L6 | Distant parameters, $d=3$, product sets (Prop. 7.2) | [proved] from Lemma M (manuscript, unrefereed; its proof was checked line by line in `catalog/recheck/second_check_N157_annulus_B.md`) |
+| L6 | Distant parameters, $d=3$, product sets (Prop. 7.2) | [proved]; the incidence estimates (Lemma M) are proved in Appendix A, following Sections 6–7 of the manuscript |
 | L7 | Level sets and discrete inequality with gain (Prop. 8.1, Theorem 8.2) | [proved] given (L$_q$), (S$_q$) |
-| T1, T2 | Theorems 1, 2 for $p<p_1$ | [proved]; for $d=3$ using Lemma M |
+| T1, T2 | Theorems 1, 2 for $p<p_1$ | [proved] |
 | T3, T5 | Theorems 3, 5 for $p<p_1$, $q>q_1$ | [proved] |
 | T4 | Theorem 4 for $p<p_1$ | [proved] from T3 and HNS II, Cor. 1.3 |
 | T1–T5 | for $p<p_c$ | [conditional on (LS)$_d$, (RS)$_d$] |
@@ -69,18 +69,37 @@ $$\Big\|\int_{\mathbb R^d}\int_1^\infty h(y,r)\,\sigma_r*\psi(\cdot-y)\,dr\,dy\B
 
 | Problem | $d$ | Range | Rests on | Known before |
 |---|---|---|---|---|
-| N157, one annulus | $3$ | $1<p<\frac43$ | decoupling, Lemma M | $p<\frac{13}{12}$, restricted strong type (Cladek) |
+| N157, one annulus | $3$ | $1<p<\frac43$ | decoupling | $p<\frac{13}{12}$, restricted strong type (Cladek) |
 | N157, one annulus | $4$ | $1<p<\frac{10}7$ | decoupling | $p<\frac{36}{29}$ (Cladek) |
 | N157, one annulus | $\ge5$ | $1<p<\frac{2(d+1)}{d+3}$ | decoupling | $p<\frac{2(d-1)}{d+1}$ (HNS I) |
-| N157, all radial $m$ | $3$ | $1<p<\frac43$ | decoupling, Lemma M | nothing |
+| N157, all radial $m$ | $3$ | $1<p<\frac43$ | decoupling | nothing |
 | N157, all radial $m$ | $\ge4$ | $1<p<\frac{2(d+1)}{d+3}$ | decoupling | $p<\frac{2(d-1)}{d+1}$ (HNS I) |
 | N160 | $\ge4$ | $1\le p<\frac{2(d+1)}{d+3}$ | decoupling | $p<\frac{2(d-1)}{d+1}$ (HNS I) |
 | N159(b) | $\ge4$ | $1<p<\frac{2(d+1)}{d+3}$ | decoupling, HNS II | $p<\frac{2(d-1)}{d+1}$ (HNS II) |
 | N219 | $\ge4$ | $\frac{2(d+1)}{d-1}<q<\infty$ | decoupling | $q>\frac{2(d-1)}{d-3}$ (HNS I) |
-| N157 (both questions) | $\ge3$ | $1<p<\frac{2d}{d+1}$ (all) | (LS)$_d$, (RS)$_d$; $d=3$: Lemma M | – |
+| N157 (both questions) | $\ge3$ | $1<p<\frac{2d}{d+1}$ (all) | (LS)$_d$, (RS)$_d$ | – |
 | N160, N159(b) | $\ge4$ | $p<\frac{2d}{d+1}$ (all) | (LS)$_d$, (RS)$_d$ | – |
 | N219 | $\ge4$ | $q>\frac{2d}{d-1}$ (all) | (LS)$_d$, (RS)$_d$ | – |
 | N159(a) | $\ge2$ | $1<p<\frac{2d}{d+1}$, $\lambda>d(\frac1p-\frac12)-\frac12$ (all) | (LS)$_d$ | $d=2$ all; $d\ge3$: $p<\frac{2(d+1)}{d+3}$ (decoupling) |
+
+**Relation to the manuscript.** For the reader who wants to compare: 
+
+| Manuscript | Here | Change |
+|---|---|---|
+| Lemma 2.1 | (3.4) | – |
+| Section 3.3 | (8.1)–(8.3) | arbitrary dominating function for $d\ge4$ |
+| Lemmas 4.1, 4.2 (from (LS), (RS)) | Prop. 4.2 | loss $Z^\varepsilon$ instead of logarithms |
+| – | **Prop. 4.1** (from decoupling) | new |
+| Prop. 5.1 | Prop. 5.1 | general $q$, recursion with fixed point $E^{-1/(q-2)}$, losses $Z^\varepsilon$; proof written out |
+| Sections 6, 7 ($d=3$) | Lemma M, Appendix A | none; proof written out |
+| (8.1), (8.2), Lemma 8.1 | Lemmas 6.1, 6.2 | none; proofs written out |
+| Lemma 8.2 | Props. 7.1, 7.2 | Prop. 7.1: arbitrary sets for $d\ge4$ |
+| Lemma 9.1 | (S$_q$), Prop. 4.1, Steps 5, 6 | from decoupling |
+| (9.2)–(9.6), Section 9.3 | Prop. 8.1, Theorem 8.2 | general $q$; gain $u_0^{-\kappa}$ |
+| Theorem A | Theorem 1, $p_\sharp=p_c$ | – |
+| – | Cor. 8.3, Prop. 9.1, Theorems 2–6 | new |
+
+So no statement of the manuscript is used without proof.
 
 ---
 
@@ -201,7 +220,7 @@ $$\Big|\int\!\!\int u_1(v,t-\mathsf P_{\ell_1}(v))\overline{u_2(v,t-\mathsf P_{\
 
 ### 5.2. Set-up of one step
 
-Let $\mathrm{supp}\,\hat\phi\subset\{c\le|\rho|\le C\}$. Choose profiles $\phi_k=\phi,\phi_{k-1},\dots,\phi_0$ and $c_2>0$ with all $\hat\phi_i$ supported in $\{\frac c2\le|\rho|\le2C\}$ and $\hat\phi_{i-1}=1$ on the $c_2$-neighbourhood of $\mathrm{supp}\,\hat\phi_i\cup\mathrm{supp}\,\hat\phi$. Let $c_1\le c_2$ be admissible in (L$_q$) for this band and $k$. Let $\varepsilon_1>0$ be small, depending on $\delta,k,\Gamma$ (chosen at the end of 5.5), and let $H_0$ be the least dyadic number $\ge100U^{\delta/8}$. $K$ denotes an arbitrarily large number; $O(U^{-K})$ means $\le C_KU^{-K}$ for every $K$, with $C_K$ depending also on $\delta$. We take $M\ge100d+\varsigma+1$.
+Let $\mathrm{supp}\,\hat\phi\subset\{c\le|\rho|\le C\}$. Choose profiles $\phi_k=\phi,\phi_{k-1},\dots,\phi_0$ and $c_2>0$ with all $\hat\phi_i$ supported in $\{\frac c2\le|\rho|\le2C\}$ and $\hat\phi_{i-1}=1$ on the $c_2$-neighbourhood of $\mathrm{supp}\,\hat\phi_i\cup\mathrm{supp}\,\hat\phi$. Let $c_1\le c_2$ be admissible in (L$_q$) for this band and $k$. Let $\varepsilon_1>0$ be small, depending on $\delta,k,\Gamma$ (chosen at the end of 5.4), and let $H_0$ be the least dyadic number $\ge100U^{\delta/8}$. $K$ denotes an arbitrarily large number; $O(U^{-K})$ means $\le C_KU^{-K}$ for every $K$, with $C_K$ depending also on $\delta$. We take $M\ge100d+\varsigma+1$.
 
 We construct the masks inductively and prove
 $$\sum_{\ell(Q)=Z_i}\|\mathcal H_{Q}(\phi_i,\mathbf b_i)\|_{L^1}\le\mathsf A_i\mu_iN\qquad(0\le i\le k)\tag{5.3}$$
@@ -322,7 +341,7 @@ The sum over all these pairs is therefore at most $CC_1^2D^{2J_1}u(X^{-1/2}+L_0^
 $$E_L^i=\{(y,r)\in Y\times(\mathcal R\cap[L,2L)):2^i\le|g(y)h(r)|<2^{i+1}\},\quad\widetilde E_L=\bigcup_{|i-j|\le3}E_L^i,\quad W_L=\sum_{i\ge j-3}2^{(i-j)/10}\#E_L^i,\quad M_L=L^2W_L.\tag{7.4}$$
 For $u=1,2,4,\dots$ let $\mathcal S_L=\mathcal S_{L,j,u}$ be the set of $P\in E_L^j$ for which $\sup\{\#(\widetilde E_L\cap\mathcal B)/H:\mathcal B\ni P\text{ a ball of radius }H\in[1,L]\}\in[u,2u)$. Let $K_1(P,P')=\frac{rr'}{1+D_0}\sum_{\pm,\pm}(1+|r\pm r'\pm D_0|)^{-20}$ and $\mathfrak l(v)=1+\log(2+v)$.
 
-**Lemma M (manuscript, Lemma 6.4 with $w=1$, (7.4), (7.5) and (7.16)).** There are absolute constants $C$, $C_0$, $c_*,\beta_0\in(0,1)$ such that:
+**Lemma M** (Lemma 6.4 with $w=1$, (7.4), (7.5) and (7.16) of the manuscript; proved in Appendix A)**.** There are absolute constants $C$, $C_0$, $c_*,\beta_0\in(0,1)$ such that:
 (i) $\sum_{P,P'\in\mathcal S_L,\,V\le|P-P'|<2V}K_1(P,P')\le CuV^{-1/40}\mathfrak l(uV)^2M_L$ for $1\le V\le20L$, and $\sum_{P,P'\in\mathcal S_L,|P-P'|>20L}K_1\le CuL^{-20}M_L$;
 (ii) $\sum_{P\in\mathcal S_L,P'\in\mathcal S_t}K_1(P,P')\le Cu\,\mathfrak l(uL)^2L^{-1/40}(L/t)^4(M_L+M_t)$ if $L^{1-1/1000}\le t\le L/100$;
 (iii) the dyadic scales $\ge T_0=(C_0(2+u))^{100/\beta_0}$ can be divided into $C$ colour classes, and each class into groups (of consecutive scales), such that $t\ge L^{1-1/1000}$ if $t\le L$ belong to the same group, and for every $t$ in the class
@@ -455,7 +474,7 @@ With (10.1) the long range part has norm $\le C\sum_\ell2^{-\varepsilon\ell}B_p\
 
 ## 12. N219: proof of Theorem 5
 
-Let $d\ge4$, $1<p<p_\sharp$, $q=p'$, $\alpha=\frac{d-1}2-\frac dq=\frac dp-\frac{d+1}2$. In our normalization $\sqrt{-\Delta}=2\pi|D|$; after a change of the time variable we may prove the estimate for $e^{2\pi it|D|}$, $t\in[1,2]$ (a finite number of intervals $[a,2a]$, $a\asymp1$, is treated in the same way). $\mathscr W^{j}$, $j\in\mathbb Z$, are the dyadic cubes of side $2^j$.
+Let $d\ge4$, $1<p<p_\sharp$, $q=p'$, $\alpha=\frac{d-1}2-\frac dq=\frac dp-\frac{d+1}2$. In our normalization $\sqrt{-\Delta}=2\pi|D|$, so $e^{it\sqrt{-\Delta}}=e^{2\pi it|D|}$. $\mathscr W^{j}$, $j\in\mathbb Z$, are the dyadic cubes of side $2^j$.
 
 **Lemma 12.1.** Let $\chi\in C_c^\infty(\mathbb R^d\setminus0)$ be radial. There is $\varepsilon>0$ such that for $k\ge0$, $0\le\ell\le k$ and all bounded $g$ on $\mathbb R^d\times[1,2]$ with bounded support
 $$\Big\|\int_1^2e^{2\pi it|D|}\chi(2^{-k}D)g(\cdot,t)\,dt\Big\|_{L^p(\mathbb R^d)}\le C2^{k\alpha}2^{-\varepsilon\ell}\Big(\int_1^2\sum_{W\in\mathscr W^{\ell-k}}|W|\sup_{y\in W}|g(y,t)|^pdt\Big)^{1/p}.$$
@@ -528,14 +547,14 @@ in the last step $(\sum_j\|f_j\|_q^q)^{1/q}\le\|(\sum_j|f_j|^2)^{1/2}\|_q\le C\|
 * **N160.** For $d\ge4$: $1\le p<p_1$ unconditionally, the full range under (LS)$_d$, (RS)$_d$. For $d=3$ only product functions $h(y,r)=g(y)\kappa(r)$ are covered (Proposition 9.1(b)). The place where the proof fails for $d=3$ and general $h$ is the logarithm in Section 7, (i) and (ii) with $s=1$ (see `sph_d3_notes.md`).
 * **N159.** (b) for $d\ge4$ as N160. (a) for all $d\ge2$ under (LS)$_d$ alone.
 * **N219.** For $d\ge4$: $q>q_1$ unconditionally, $q>q_c$ under (LS)$_d$, (RS)$_d$. $d=2,3$: nothing here.
-* **Optimality.** For $p\ge p_c$ Theorem 1 fails (test $K$ with $\kappa(r)=r^{-(d+1)/2}e^{2\pi ir}$, $1\le r\le R$), hence also Theorems 2, 3. The exponent $p_1$ is the exponent at which $\ell^2$ decoupling for the cone is critical; the proof gives nothing between $p_1$ and $p_c$ without a stronger local estimate (L$_q$), $q_c\le q<q_1$. Any such estimate with $\varepsilon$-loss improves all results at once (Theorem 8.2 is stated for general $q$).
+* **Optimality.** For $p_c\le p\le2$ Theorem 1 fails (test $\check\chi*K$ with $\kappa(r)=r^{-(d+1)/2}e^{2\pi ir}$, $1\le r\le R$: its $L^p$ norm is $O((\log R)^{1/p})$, and its Fourier transform has size $\log R$ on $|\xi|=1$), hence also Theorems 2, 3. The exponent $p_1$ is the exponent at which $\ell^2$ decoupling for the cone is critical; the proof gives nothing between $p_1$ and $p_c$ without a stronger local estimate (L$_q$), $q_c\le q<q_1$. Any such estimate with $\varepsilon$-loss improves all results at once (Theorem 8.2 is stated for general $q$).
 
 ## 15. Literature
 
 * *Read:* Heo–Nazarov–Seeger I (arXiv:0902.0943v2; Sections 2–10) and II (arXiv:1001.2789; Introduction, Section 1, Proposition 3.1); Cladek (arXiv:1610.03201; Section 1, Theorems 1.2 and 1.4); Bourgain–Demeter (arXiv:1403.5335; Theorems 1.1, 1.2); the manuscript (v1 = v2; completely); Temur (arXiv:2611.07085; Sections 1–7); the proof file of N158.
 * *Searched (21 December 2026):* arXiv listings of math.CA July–December 2026 (all titles) and of nine further categories for November–December 2026; arXiv search for "radial Fourier multipliers", "endpoint local smoothing", "local smoothing wave endpoint decoupling", "radial Fourier multipliers characterization", "Heo Nazarov Seeger"; the preprint server of the manuscript ("local smoothing", "radial Fourier", "cone multiplier", "endpoint wave"). The first literature sweep (`catalog/recheck/sweep2_F.md`) searched the same question independently.
 * *Verdict.* Theorems 1–5 for $p<p_1$: NEW AS FAR AS WE CAN TELL (for $p\ge\frac{2(d-1)}{d+1}$, $d\ge4$; for $d=3$ beyond Cladek's restricted strong type for $p<\frac{13}{12}$ in one annulus). The conditional Theorem 1 is the main theorem of the manuscript. The conditional Theorems 2–5: the lead for Theorem 2 is recorded in `sweep2_F.md` (L6); otherwise new as far as we can tell. Theorem 6: that local smoothing implies the cone multiplier theorem is folklore (stated in the introduction of HNS I); the proof here is written for completeness. An unrefereed claim of N159(a) for all $d$ from the same input is mentioned in `sweep2_F.md`; it was not used.
-* *Credit.* The decisive idea, to split sums of spheres by smooth angular masks that survive the local $L^p$ estimate, and the treatment of $d=3$ (Lemma M), are due to the manuscript of X. Lai. The density decomposition, the passage to all multipliers and the wave equation argument are due to Heo, Nazarov and Seeger. The local input is the theorem of Bourgain and Demeter.
+* *Credit.* The decisive idea, to split sums of spheres by smooth angular masks that survive the local $L^p$ estimate, and the treatment of $d=3$ (Appendix A), are due to the manuscript of X. Lai. The density decomposition, the passage to all multipliers and the wave equation argument are due to Heo, Nazarov and Seeger. The local input is the theorem of Bourgain and Demeter.
 
 ## 16. What an auditor should attack first
 
@@ -544,7 +563,7 @@ in the last step $(\sum_j\|f_j\|_q^q)^{1/q}\le\|(\sum_j|f_j|^2)^{1/2}\|_q\le C\|
 3. Section 5.4: that the exceptional sets $\mathcal U_Q$ really contain all parameters where the mask is not negligible, and that each occurs for $O(1)$ cubes.
 4. The order of the choices: $\delta\to k\to(B,\Gamma)\to\varepsilon_1,L_0$; no constant may depend on $U,u,\lambda$, the scales $L$ or their number.
 5. Proposition 7.1 (ii): the count of small spheres near a large one, and that $s>1$ is needed.
-6. For $d=3$: Lemma M is quoted. It is the only unrefereed ingredient of the unconditional statements.
+6. For $d=3$: Appendix A, in particular Lemma A.4 (the two bounds for a pair of groups) and the induction in Proposition A.5 (that the constant $A_0$ closes, and that nothing depends on the number of scales).
 7. Proposition 9.1, Step 3: the terms $k<-\ell$.
 
 ## 17. Proposed sheet texts (LaTeX)
@@ -585,3 +604,105 @@ Bibliography entries:
 \bibitem{BD} J.~Bourgain, C.~Demeter, \emph{The proof of the $\ell^2$ decoupling conjecture}, Ann.\ of Math.\ (2) \textbf{182} (2015), 351--389.
 \bibitem{HNS2} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), 96--117.
 ```
+
+---
+
+## Appendix A. Proof of Lemma M ($d=3$)
+
+With this appendix the case $d=3$ does not depend on the unrefereed manuscript. The argument is that of its Sections 6 and 7, with the details filled in. Notation of (7.4): $j,u$ are fixed, and $\mathcal S_L,\widetilde E_L,W_L,M_L$ are the sets and numbers there. $\mathfrak l(v)=1+\log(2+v)$. Constants $C$ are absolute. For a box $Q$ (a cube in $\mathbb R^3$ times an interval) put $W_L(Q)=\sum_{i\ge j-3}2^{(i-j)/10}\#(E_L^i\cap Q)$. We use (8.1): a ball $\mathcal B$ of radius $H\in[1,L]$ which meets $\mathcal S_L$ contains at most $2uH$ points of $\widetilde E_L$. For $P=(y,r)$, $P'=(y',r')$, $D_0=|y-y'|$ and $w\ge1$ let
+$$K_w(P,P')=\frac{rr'}{w+D_0}\sum_{\pm,\pm}\Big(1+\frac{|r\pm r'\pm D_0|}w\Big)^{-20}\le\frac{C\,rr'}{w+D_0+|r-r'|}\sum_{\pm,\pm}\Big(1+\frac{|r\pm r'\pm D_0|}w\Big)^{-19}.\tag{A.1}$$
+(The inequality holds because $|r-r'|\le D_0+|r\pm r'\pm D_0|$ for all signs.)
+
+### A.1. Groups
+
+Divide $\mathcal S_L\cap Q$ into groups according to $(a,b)=(\lfloor\log_2|g(y)|\rfloor,\lfloor\log_2|h(r)|\rfloor)$. Since $2^j\le|g(y)h(r)|<2^{j+1}$, $a+b\in\{j-1,j\}$. For a nonempty group $\mathfrak g$ let $Y_{\mathfrak g},N_{\mathfrak g}$ be the numbers of different centres and of different radii in it, and $B_{\mathfrak g}=Y_{\mathfrak g}N_{\mathfrak g}$. The *completed group* (all centres times all radii) consists of points of $Y\times\mathcal R$ in $Q$ with $2^{j-1}\le|gh|<2^{j+2}$, so it lies in $\widetilde E_L\cap Q$; completed groups are disjoint. Hence $\sum_{\mathfrak g}B_{\mathfrak g}\le CW_L(Q)$.
+
+**Lemma A.1.** Let $Q,Q'$ be boxes, $B_{\mathfrak g}$ the numbers for $\mathcal S_L\cap Q$, $B'_{\mathfrak g'}$ those for $\mathcal S_{L'}\cap Q'$, all $\le P_0$, $P_0\ge2$. Then $\sum_{\mathfrak g,\mathfrak g'}\max(B_{\mathfrak g},B'_{\mathfrak g'})\le C\mathfrak l(P_0)^2(W_L(Q)+W_{L'}(Q'))$.
+
+*Proof.* Let $m_0$ be the larger of the two numbers of groups, say that of $Q$. If $m_0\le C'\mathfrak l(P_0)$, use $\max\le B_{\mathfrak g}+B'_{\mathfrak g'}$. Let $m_0>C'\mathfrak l(P_0)$. Each $a$ occurs in at most two groups, so $a_{\max}-a_{\min}\ge\frac{m_0}2-1$. Take a centre $y$ from a group with $a=a_{\max}$ and a radius $r$ from a group with $a=a_{\min}$; then $\lfloor\log_2|h(r)|\rfloor\ge j-1-a_{\min}$ and $|g(y)h(r)|\ge2^{j+m_0/2-2}$. As $(y,r)\in Q$, $W_L(Q)\ge2^{(m_0/2-3)/10}\ge m_0^2P_0$, if $C'$ is large; and the left side is $\le m_0^2P_0$. $\square$
+
+### A.2. Incidences of shells
+
+**Lemma A.2.** There are absolute $C_1,C$ such that for $V\ge C$, $C_1\sqrt V\le l\le V$, $0\le T\le20V$ and three points of $\mathbb R^3$ with mutual distances $\ge l$, every separated set contains at most $CV^{7/2}l^{-3}$ points $x$ whose distances to the three points lie in $[T-1,T+1]$.
+
+*Proof.* It suffices to bound the volume of the set of $x$ with distances in $[T-2,T+2]$. Let the points be $0$, $(\alpha,0,0)$, $(\beta_1,\beta_2,0)$, $\alpha$ the largest distance, so $0\le\beta_1\le\alpha$, and $\beta_2\ge0$. For $x=(x_1,x_2,x_3)$ in the set the three squared distances are $T^2+O(V)$. Subtracting, $2\alpha x_1=\alpha^2+O(V)$ and $2\beta_2x_2=\beta_2^2-\beta_1(\alpha-\beta_1)+O(V)$. If $\beta_2<l/10$, then $\beta_1,\alpha-\beta_1\ge0.9\,l$, so $|2\beta_2x_2|\ge0.8\,l^2-O(V)\ge l^2/2$ for large $C_1$, and $|x_2|\le CV$ gives $\beta_2\ge cl^2/V$; this holds trivially if $\beta_2\ge l/10$. So $(x_1,x_2)$ lies in a set of area $\le C\frac V\alpha\cdot\frac V{\beta_2}\le CV^3l^{-3}$. For fixed $(x_1,x_2)$, $|x_3^2-(T^2-x_1^2-x_2^2)|\le CV$ restricts $x_3$ to a set of length $\le C\sqrt V$. $\square$
+
+**Lemma A.3.** Let $V,l,T$ be as in Lemma A.2, $\mathcal X,\mathcal Z\subset\mathbb R^3$ finite separated sets, and suppose that every ball of radius $l$ centred in $\mathcal X$ contains at most $\nu$ points of $\mathcal X$. Then
+$$\#\{(x,z)\in\mathcal X\times\mathcal Z:||x-z|-T|\le1\}\le C\big(\nu\#\mathcal Z+V^{7/6}l^{-1}\#\mathcal X(\#\mathcal Z)^{2/3}\big).$$
+
+*Proof.* Colour $\mathcal X$ with $\nu$ colours so that points of one colour have distances $\ge l$. For a colour class with $A$ points let $d_z$ be the number of its points $x$ with $||x-z|-T|\le1$. By Lemma A.2, $\sum_z\binom{d_z}3\le CA^3V^{7/2}l^{-3}$. The $z$ with $d_z\le2$ contribute $\le2\#\mathcal Z$ to $\sum d_z$; for the others $d_z^3\le27\binom{d_z}3$ and Hölder's inequality give $\le CAV^{7/6}l^{-1}(\#\mathcal Z)^{2/3}$. Sum over the colours. $\square$
+
+### A.3. Pairs at equal or nearby scales
+
+**Lemma A.4.** Let $1\le w\le t\le L$.
+(a) If $t=L$ and $w\le V\le20L$, then $\sum_{P,P'\in\mathcal S_L,\,V\le|P-P'|<2V}K_w(P,P')\le CwuV^{-1/40}\mathfrak l(uV)^2M_L$; moreover $\sum_{P,P'\in\mathcal S_L,\,|P-P'|>20L}K_w(P,P')\le Cu(w/L)^{20}M_L$.
+(b) If $L^{1-1/1000}\le t\le L/100$ and $S=L/t$, then $\sum_{P\in\mathcal S_L,P'\in\mathcal S_t}K_w(P,P')\le Cwu\,\mathfrak l(uL)^2L^{-1/40}S^4(M_L+M_t)$.
+
+*Proof.* In (a) put $S=1$; in (b) put $V=L$ and consider first the pairs with $D_0\le10L$. If $V\le C$, (a) is trivial, since a point has at most $CuV$ partners and $K_w\le CL^2$. Let $V$ be large. Cover: in (a) both points by boxes which are cubes of side $V/100$ in $\mathbb R^4$; in (b) $P$ by boxes of spatial side $L/100$ and radial length $L/100$, $P'$ by boxes of spatial side $L/100$ and radial length $t/4$. Each box has at most $C$ partners. Fix a pair of boxes $Q,Q'$ and a pair of groups in $\mathcal S_L\cap Q$, $\mathcal S_t\cap Q'$, with numbers $Y_1,N_1,B_1$ and $Y_2,N_2,B_2$. Then
+$$B_1\le CuV,\qquad B_2\le CuVS^2.\tag{A.2}$$
+The first bound (and the second one in case (a)) follows from (8.1): the completed group lies in $\widetilde E_L\cap Q$, and $Q$, whose diameter is $\le V/50\le L$, lies in a ball of radius $V/50$ about a point of $\mathcal S_L\cap Q$. In case (b) divide the spatial cube of $Q'$ into $CS^3$ cubes of side $\le t/4$. If such a cube contains a centre $z$ of the second group, there is $\rho$ with $(z,\rho)\in\mathcal S_t\cap Q'$; the small cube times the radial interval of $Q'$ has diameter $\le t$, so by (8.1) it contains at most $2ut$ points of $\widetilde E_t$. So $B_2\le CS^3ut=CuVS^2$.
+
+*Incidence bound.* Let $\mathcal X,\mathcal Z$ be the sets of centres of the two groups. For $x\in\mathcal X$ choose $r_x$ with $(x,r_x)\in\mathcal S_L$ in the group; $\mathcal X\times\{r_x\}$ lies in the completed group, so by (8.1) a ball of radius $l:=V^{19/20}$ about $x$ contains at most $\nu=Cul$ points of $\mathcal X$ (if $l>L$, cover it by $O(1)$ balls of radius $\frac L2$ about points of $\mathcal X$). By Lemma A.3, for every $T\le20V$ the number of pairs with $D_0\in[T,T+1]$ is
+$$\le C\big(uV^{19/20}Y_2+V^{\frac76-\frac{19}{20}}Y_1Y_2^{2/3}\big)\le CuV^{19/20}S^2\max(Y_1,Y_2),$$
+because $Y_2\le CuVS^2$ and $\frac76-\frac{19}{20}+\frac23=\frac{53}{60}<\frac{19}{20}$. For the pairs considered $w+D_0+|r-r'|\ge cV$. For fixed radii $r,r'$ sum (A.1) over $D_0$ in unit intervals; the sum of the suprema of the decay factors is $\le Cw$. Hence, with $B_{\max}=\max(B_1,B_2)$, $N_{\max}=\max(N_1,N_2)$, and $N_1N_2\max(Y_1,Y_2)\le B_{\max}N_{\max}$, the sum of $K_w$ over the pair of groups is at most
+$$C\frac{Lt}Vw\cdot uV^{19/20}S^2\cdot B_{\max}N_{\max}=C\,Lt\,wuS^2\,V^{-1/20}N_{\max}B_{\max} .$$
+*Second bound.* Sum first over the radii on the side with $N_{\max}$ radii: for fixed centres and a fixed radius on the other side this gives $\le Cw$. The side with $N_{\max}$ radii has at most $CuVS^2/N_{\max}$ centres by (A.2), the other side at most $B_{\max}$ points. So the sum is at most $C\frac{Lt}Vw\cdot\frac{uVS^2}{N_{\max}}B_{\max}=C\,Lt\,wuS^2N_{\max}^{-1}B_{\max}$. As $\min(V^{-1/20}N_{\max},N_{\max}^{-1})\le V^{-1/40}$ and $Lt=L^2/S$, the sum over the pair of groups is $\le CL^2wuSV^{-1/40}B_{\max}$. By Lemma A.1 with $P_0=CuVS^2$, and summing over the pairs of boxes, we get $CL^2wuSV^{-1/40}\mathfrak l(uVS)^2(W_L+W_t)$. Since $L^2W_t=S^2M_t$ this proves the first part of (a), and (b) (even with $S^3$) for the pairs with $D_0\le10L$.
+*Large distances.* For fixed $P\in\mathcal S_L$ and dyadic $V'$ there are at most $Cut(V'/t)^3$ points $P'\in\mathcal S_t$ with $D_0\le V'$, if $V'\ge t$. If $D_0\asymp V'\ge10L$, then $K_w\le C\frac{Lt}{V'}(w/V')^{20}$. The sum over $V'\ge10L$ is $\le CuL^3t^{-1}(w/L)^{20}=CuSL^2(w/L)^{20}$; as $w\le L$, summation over $P$ gives $CuS(w/L)^{20}M_L$, which is admissible in (b) and (with $S=1$; $|P-P'|>20L$ implies $D_0>10L$) proves the second part of (a). $\square$
+
+(a) and (b) with $w=1$ are (i) and (ii) of Lemma M.
+
+### A.4. Contacts of small spheres with much larger ones
+
+Constants: $\alpha=10^{-4}$, $\beta_0=\alpha/16$, $c_*=\alpha/4$, $\mathsf B=10^4$, $\omega_0=10^{-3}$, $T_0=(C_0(2+u))^{100/\beta_0}$ with a large absolute $C_0$. So $u\le t^{\beta_0/100}$ and $\mathfrak l(t)\le t^{\beta_0/100}$ for $t\ge T_0$. Let $\varkappa=(1-\omega_0)^{-1}$; divide the dyadic scales $L\ge T_0$ into groups according to the interval $[\varkappa^m,\varkappa^{m+1})$, $m\in\mathbb Z$, which contains $\log_2L$, and colour the groups by $m$ modulo $J$, $\varkappa^{J-1}\ge \mathsf B$. Then $t\ge L^{1-\omega_0}$ if $t\le L$ are in one group, and $L\ge t^{\mathsf B}$ if $L$ is in a later group of the same colour as $t$. Fix a colour; from now on all scales have this colour. For a scale $t$ let $\mathcal I_>(t)$ be the set of scales in later groups, and $M_>=\sum_{L\in\mathcal I_>(t)}M_L$. Let $\mathcal A\subset\bigcup_{L\in\mathcal I_>(t)}\mathcal S_L$, $\mathcal Z\subset\mathcal S_t$ be arbitrary subsets. For $P=(Y,r)\in\mathcal A$, $Q=(z,\rho)\in\mathcal Z$, $\epsilon=\pm1$, we call $(P,Q)$ a *contact of sign $\epsilon$* if $||Y-z|-r+\epsilon\rho|\le t^{\beta_0}$, and let $I_t(\mathcal A,\mathcal Z)$ be the number of contacts of sign $+1$ plus the number of contacts of sign $-1$.
+
+**Elementary counts.** Let $P=(Y,r)\in\mathcal S_L$, $L\ge t^{\mathsf B}$. A cube of side $t$ times $[t,2t)$ contains at most $Cut$ points of $\mathcal S_t$. Covering by such cubes we see that the number of $Q=(z,\rho)\in\mathcal S_t$ is
+$$\le CuL^2/t\ \text{ if }||Y-z|-r|\le6t;\qquad\le CuL^2V/t^2\ \text{ if }||Y-z|-r|\le V,\ 5t\le V\le24L;\qquad\le Cut(V/t)^3\ \text{ if }|Y-z|\le V,\ V\ge t.\tag{A.3}$$
+
+**Proposition A.5.** There is an absolute constant $A_0$ with $t\,I_t(\mathcal A,\mathcal Z)\le A_0t^{-c_*}(M_>+M_t)$ for all $t$, $\mathcal A$, $\mathcal Z$ as above.
+
+*Proof.* Induction on the number of (nonempty) groups later than that of $t$; if there is none, $\mathcal A=\emptyset$. Suppose the estimate holds, with a constant $A_0\ge1$ to be determined, for all scales $v$ in later groups.
+
+**Step 1: large spheres with many neighbours.** Let $H=t^{1/2}$, and let $\mathcal A_1$ be the set of $P\in\mathcal A\cap\mathcal S_L$, $L\in\mathcal I_>(t)$, for which at least $t^\alpha$ points $P'\in\mathcal A\cap\mathcal S_L$ satisfy $|P-P'|\le H$. We show
+$$t\,I_t(\mathcal A_1,\mathcal Z)\le Ct^{-c_*}M_> .\tag{A.4}$$
+For $P=(Y,r)\in\mathcal A\cap\mathcal S_L$, $\theta\in S^2$, $\tau\ge1$ let $d_P^\tau(\theta)$ be the number of $P'=(Y',r')\in\mathcal A\cap\mathcal S_L$ with $|P'-P|\le3H$, $|\langle Y'-Y,\theta\rangle+r'-r|\le\tau$. For $e\in\mathbb R^3$, $|\{\theta:|\langle e,\theta\rangle+a|\le\tau\}|\le C\min(1,\tau/|e|)$. If $|P'-P|\asymp V\ge C\tau$, the condition can hold for some $\theta$ only if $|Y'-Y|\ge cV$. By (8.1), $\int d^\tau_P\,d\sigma\le Cu\tau+\sum_{\tau\le V\le3H}CuV\cdot\frac\tau V\le Cu\tau\,\mathfrak l(t)$. Call $\theta$ *bad* for $P$ if $d_P^{20t^{\beta_0}}(\theta)>t^{\alpha/2}$. If $|\theta-\theta'|\le Ct/L$ and $\theta'$ is bad, then $d_P^{21t^{\beta_0}}(\theta)>t^{\alpha/2}$, since $3H\cdot Ct/L\le t^{\beta_0}$. So the $Ct/L$-neighbourhood of the set of bad directions has measure $\le Cut^{\beta_0-\alpha/2}\mathfrak l(t)$, and this set is covered by $C(L/t)^2ut^{\beta_0-\alpha/2}\mathfrak l(t)$ caps of radius $t/L$. The contacts $(P,Q)$ satisfy $||Y-z|-r|\le5t$; those with direction $\frac{z-Y}{|z-Y|}$ in a given cap of radius $t/L$ have $z$ in $O(1)$ cubes of side $t$, so there are at most $Cut$ of them. Hence $P$ has at most $Cu^2t^{\beta_0-\alpha/2}\mathfrak l(t)L^2/t$ contacts in bad directions.
+Now fix $\epsilon$ and let $\mathcal G$ be the number of contacts $(P,Q)$ of sign $\epsilon$ with $P\in\mathcal A_1\cap\mathcal S_L$ and a good direction. The number of triples $(P,Q,P')$ with $P'\in\mathcal A\cap\mathcal S_L$, $|P-P'|\le H$, is $\ge t^\alpha\mathcal G$. For given $P'$ the points $Q$ which occur satisfy $||Y'-z|-r'|\le6t$, so by (A.3) there are at most $CuL^2/t$ of them. For given $P',Q$ let $P_*=(Y_*,r_*)$ be one of the admissible $P$, with direction $\theta_*=\frac{z-Y_*}{|z-Y_*|}$. For any other one, $|P-P_*|\le2H$ and $|z-Y|=|z-Y_*|-\langle Y-Y_*,\theta_*\rangle+O(H^2/L)$; subtracting the two contact conditions, $|\langle Y-Y_*,\theta_*\rangle+r-r_*|\le2t^{\beta_0}+O(H^2/L)\le20t^{\beta_0}$. As $\theta_*$ is good for $P_*$, there are at most $t^{\alpha/2}$ such $P$. So $t^\alpha\mathcal G\le CuL^2t^{-1}t^{\alpha/2}\#(\mathcal A\cap\mathcal S_L)$. Since $L^2\#\mathcal S_L\le M_L$, adding up,
+$$t\,I_t(\mathcal A_1,\mathcal Z)\le C\big(ut^{-\alpha/2}+u^2t^{\beta_0-\alpha/2}\mathfrak l(t)\big)M_>\le Ct^{-\alpha/4}M_> .$$
+
+**Step 2: two $L^2$ estimates at low frequency.** Let $\mathcal A_2=\mathcal A\setminus\mathcal A_1$. For $\eta\in C_c^\infty((\frac14,4))$ (from a bounded family) and $w\ge1$ let $U^\pm_{P,w}(\xi)=\frac r{|\xi|}e^{2\pi i(-\langle Y,\xi\rangle\pm r|\xi|)}\eta(w|\xi|)$, $\xi\in\mathbb R^3$. Then
+$$|\langle U^\pm_{P,w},U^\pm_{P',w}\rangle_{L^2(\mathbb R^3)}|\le CK_w(P,P').\tag{A.5}$$
+In polar coordinates the integral is $rr'\int_0^\infty\frac{2\sin(2\pi D_0\varrho)}{D_0\varrho}e^{\pm2\pi i(r-r')\varrho}|\eta(w\varrho)|^2d\varrho$. If $D_0\ge w$ expand the sine and integrate by parts in $w\varrho$; if $D_0<w$ the quotient and its derivatives in $w\varrho$ are bounded, and the integral is $O(\frac1w(1+\frac{|r-r'|}w)^{-20})$.
+Let $W=t^{4\alpha}$ and $V_0=2^nW$ with $t^{8\alpha}\le V_0<2t^{8\alpha}$. *For $W\le w\le V_0$*
+$$\Big\|\sum_{P\in\mathcal A_2}U^\pm_{P,w}\Big\|_2^2\le C(1+A_0)t^{-2\alpha}M_>,\qquad\Big\|\eta(w|\xi|)\sum_{(z,\rho)\in\mathcal Z}e^{2\pi i(-\langle z,\xi\rangle\pm\rho|\xi|)}\Big\|_2^2\le Cw^{-2}u\,\mathfrak l(t)\,\#\mathcal Z.\tag{A.6}$$
+
+*Second estimate.* As in (A.5) the scalar products are $\le Cw^{-2}(w+|Q-Q'|)^{-1}$, with an additional factor $(w/|Q-Q'|)^{16}$ if $|Q-Q'|>10t$ (the two factors $r/|\xi|$ are absent, and $|\xi|^2\asymp w^{-2}$). By (8.1) a row sum is at most $Cw^{-2}\big(uw\cdot w^{-1}+\sum_{w\le V\le10t}uV\cdot V^{-1}+\dots\big)\le Cw^{-2}u\,\mathfrak l(t)$, the rest coming from $|Q-Q'|>10t$ by (A.3).
+
+*First estimate.* We bound $\sum_{P,P'\in\mathcal A_2}K_w(P,P')$.
+– *Equal scales $L$.* A point of $\mathcal A_2\cap\mathcal S_L$ has at most $t^\alpha$ points $P'\in\mathcal A_2\cap\mathcal S_L$ with $|P-P'|\le H$, and $K_w\le CL^2/w$; this gives $Ct^\alpha w^{-1}M_L\le Ct^{-3\alpha}M_L$. For $|P-P'|>H$, Lemma A.4(a) gives $C(wuH^{-1/40}\mathfrak l(uH)^2+u(w/L)^{20})M_L\le Ct^{-2\alpha}M_L$, as $H^{-1/40}=t^{-1/80}$ and $w\le2t^{8\alpha}$.
+– *Scales $\frac L{100}<v<L$.* By Cauchy–Schwarz for the functions $\sum_{P\in\mathcal A_2\cap\mathcal S_L}U_{P,w}$ these scalar products are controlled by the previous case (each scale has at most 7 such partners on either side).
+– *Different scales $v\le\frac L{100}$ of one group.* Here $v\ge L^{1-\omega_0}$, and Lemma A.4(b) gives the coefficient $wu\,\mathfrak l(uL)^2L^{-1/40}(L/v)^4\le CL^{-1/100}$, because $(L/v)^4\le L^{4/1000}$ and $w\le2t^{8\alpha}\le2L^{8\alpha/\mathsf B}$. Summing over the at most $1+\log_2L$ scales $v$ for fixed $L$, and over $L$ for fixed $v$, we get at most $Ct^{-2\alpha}M_>$, since $L\ge t^{\mathsf B}$.
+– *Scales $v<L$ in different groups.* Then $v\ge t^{\mathsf B}$, $L\ge v^{\mathsf B}$. Let $P=(Y,r)\in\mathcal A_2\cap\mathcal S_L$, $Q=(z,\rho)\in\mathcal A_2\cap\mathcal S_v$. If $(P,Q)$ is a contact (with $v$ in place of $t$), then $|Y-z|\ge L/2$ and $K_w(P,Q)\le Cv$. By the induction hypothesis for the scale $v$, applied to the sets $\mathcal A_2\cap\bigcup_{L\in\mathcal I_>(v)}\mathcal S_L$ and $\mathcal A_2\cap\mathcal S_v$, the sum over all contacts with all $L\in\mathcal I_>(v)$ is $\le CA_0v^{-c_*}M_>$. For the other pairs: *for $P\in\mathcal S_L$, $L\ge v^{\mathsf B}$, $1\le w\le v^{\beta_0}$,*
+$$\sum_{Q\in\mathcal S_v\text{, no contact}}K_w(P,Q)\le Cu\Big(\frac w{v^{\beta_0}}\Big)^{16}L^2 .\tag{A.7}$$
+Indeed, by (A.3) and (A.1) (whose denominator is $\ge|r-\rho|\ge L/2$): the region $||Y-z|-r|\le5v$ contributes at most $Cu\frac{L^2}v\cdot v(\frac w{v^{\beta_0}})^{16}$; the regions $||Y-z|-r|\asymp V\in[5v,24L]$ at most $\sum_VCu\frac{L^2V}{v^2}\cdot v(\frac wV)^{16}\le CuL^2(\frac wv)^{16}$; and $|Y-z|\asymp V'>10L$ at most $\sum_{V'}Cuv(\frac{V'}v)^3\frac{Lv}{V'}(\frac w{V'})^{20}\le CuL^2\frac Lv(\frac wL)^{20}$. As $w\le v^{\beta_0}\le v\le L$, all are $\le Cu(w/v^{\beta_0})^{16}L^2$. Here $w\le2t^{8\alpha}\le2v^{8\alpha/\mathsf B}$, so $w/v^{\beta_0}\le2v^{-\beta_0/2}$. Altogether the pairs of scales in different groups contribute at most
+$$C\sum_{v\ge t^{\mathsf B}\text{ dyadic}}\big(A_0v^{-c_*}+uv^{-8\beta_0}\big)M_>\le C(1+A_0)t^{-2\alpha}M_>,$$
+because $\mathsf Bc_*=\frac14>2\alpha$ and $8\mathsf B\beta_0=\frac12$. This proves (A.6).
+
+**Step 3: an identity, and conclusion.** Let $\phi\ge0$ be an even Schwartz function on $\mathbb R$ with $\phi\ge1$ on $[-1,1]$, $\mathrm{supp}\,\hat\phi\subset[-1,1]$. Fix $\epsilon$; for $P=(Y,r)\in\mathcal A_2$, $Q=(z,\rho)\in\mathcal Z$ let $D_0=|Y-z|$, $a_0=r-\epsilon\rho$, and for $b>0$ and an even real Schwartz function $\varphi$
+$$J_b^\varphi(P,Q)=\frac r{D_0}\Big[\varphi\Big(\frac{D_0-a_0}b\Big)-\varphi\Big(\frac{D_0+a_0}b\Big)\Big]=-2b\,\mathrm{Im}\int_{\mathbb R^3}\frac r{|\xi|}e^{2\pi i(\langle z-Y,\xi\rangle-a_0|\xi|)}\hat\varphi(b|\xi|)d\xi .\tag{A.8}$$
+To verify the identity, integrate over $|\xi|=\varrho$: the integral of $e^{2\pi i\langle z-Y,\xi\rangle}$ is $2\varrho\sin(2\pi D_0\varrho)/D_0$, so the right side is $\frac{4br}{D_0}\int_0^\infty\sin(2\pi D_0\varrho)\sin(2\pi a_0\varrho)\hat\varphi(b\varrho)d\varrho$; use the product formula for sines and Fourier inversion. ($J$ is extended continuously to $D_0=0$.)
+*We claim*
+$$t\,\#\{(P,Q)\in\mathcal A_2\times\mathcal Z:|D_0-a_0|\le t^{\beta_0}\}\le Ct\Big|\sum_{P,Q}J_W^\phi(P,Q)\Big|+Ct^{-2}M_>,\qquad t\sum_{P,Q}|J^\varphi_{V_0}(P,Q)|\le CuM_>,\tag{A.9}$$
+the second for $\varphi$ in a bounded set of Schwartz functions. For $\frac r2\le D_0\le2r$ the first term of $J_W^\phi$ is $\ge0$, and it is $\ge\frac12$ at a contact, because $t^{\beta_0}\le W$; the second one is $O((W/L)^N)$. For $D_0<\frac r2$ the difference is $\frac r{D_0}\cdot O(\frac{D_0}W)(W/L)^{N+1}$ by evenness and the mean value theorem; for $D_0>2r$ it is $O((W/D_0)^N)$. By (A.3) all these errors, multiplied by $t$ and summed over $Q$, are $\le Cu\frac{L^3}t(\frac WL)^{N}\le t^{-2}L^2$ for $N=30$, as $L\ge t^{\mathsf B}$. This is the first estimate. For the second one use the same bounds off $\frac r2\le D_0\le2r$; in this region the shell $|D_0-r|\le5t$ contains $\le CuL^2/t$ points $Q$, and the shells $|D_0-r|\asymp V\ge5t$ contain $\le CuL^2V/t^2$ points with $|J|\le C(V_0/V)^{N}$, and $V_0\le t$.
+Let $\zeta\in C_c^\infty(-2,2)$ be even, $\zeta=1$ on $[-1,1]$. As $\zeta(W\varrho)=1$ on the support of $\hat\phi(W\varrho)$,
+$$\hat\phi(W\varrho)=\hat\phi(W\varrho)\zeta(V_0\varrho)+\sum_{w=W,2W,\dots,V_0/2}\hat\phi(W\varrho)\big(\zeta(w\varrho)-\zeta(2w\varrho)\big).$$
+Insert this in (A.8) with $b=W$. The first term gives $\frac W{V_0}J^{\varphi}_{V_0}$ with $\hat\varphi(\varrho)=\hat\phi(\frac W{V_0}\varrho)\zeta(\varrho)$, and by (A.9) contributes at most $Cu\frac W{V_0}M_>\le Ct^{-3\alpha}M_>$ to $t|\sum J_W^\phi|$. In the term with $w$ the multiplier is $\eta(w\varrho)$ with $\eta$ from a bounded family in $C_c^\infty([\frac12,2])$ (as $W\le w$); multiply it by $\eta_1(w\varrho)$, $\eta_1\in C_c^\infty((\frac14,4))$, $\eta_1=1$ on $[\frac12,2]$, and factor the exponential:
+$$e^{2\pi i(\langle z-Y,\xi\rangle-(r-\epsilon\rho)|\xi|)}=e^{2\pi i(-\langle Y,\xi\rangle-r|\xi|)}\cdot e^{2\pi i(\langle z,\xi\rangle+\epsilon\rho|\xi|)} .$$
+By Cauchy–Schwarz in $\xi$ and (A.6) its contribution to $t|\sum J_W^\phi|$ is at most
+$$CtW\big((1+A_0)t^{-2\alpha}M_>\big)^{1/2}\big(w^{-2}u\,\mathfrak l(t)\#\mathcal Z\big)^{1/2}\le C\frac Ww(1+A_0)^{1/2}t^{-\alpha}(u\,\mathfrak l(t))^{1/2}(M_>M_t)^{1/2},$$
+since $t^2\#\mathcal Z\le M_t$. Sum over $w$ and $\epsilon$: $t\,I_t(\mathcal A_2,\mathcal Z)\le C(1+A_0)^{1/2}t^{-c_*}(M_>+M_t)$. With (A.4), $t\,I_t(\mathcal A,\mathcal Z)\le C_2(1+(1+A_0)^{1/2})t^{-c_*}(M_>+M_t)$ with an absolute $C_2$. Choose $A_0$ with $C_2(1+(1+A_0)^{1/2})\le A_0$. This completes the induction. $\square$
+
+**Proof of Lemma M(iii).** At a contact of $P\in\mathcal S_L$ and $Q\in\mathcal S_t$, $|Y-z|\ge L/2$ and $K_1(P,Q)\le Ct$; so Proposition A.5 with $\mathcal A=\bigcup_{L\in\mathcal I_>(t)}\mathcal S_L$, $\mathcal Z=\mathcal S_t$ bounds the sum over the contacts by $Ct^{-c_*}(M_>+M_t)$. For the other pairs use (A.7) with $w=1$, $v=t$: at most $\sum_{L}\sum_{P\in\mathcal S_L}Cut^{-16\beta_0}L^2\le Cut^{-16\beta_0}M_>$. $\square$
+
+
+---
+
+**End.** Finished 23:45 PT, Monday 21 December 2026. When the text above was complete (23:32 PT) I saw the list of claims of constructor A in `MAIN_READY.txt` (statements only); nothing was changed because of it. `constructor_A.md` was opened only after this file was closed.

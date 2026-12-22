@@ -65,7 +65,7 @@ $C,C',c$ are absolute positive constants unless a dependence is shown.
 | 6 | Theorem 3, (3)⇒(2), (3)⇒(4) | [proved] | 8.2 |
 | 7 | Theorem 3, (1)⇒(3), (4)⇒(1) | [proved], given the classical facts (F) | 8.3 |
 | 8 | Remark on the easy half of BM2 | [sketch], known | 8.4 |
-| 9 | $S/(\pi d)$ in Section 6 on a random example | [numerical], not used | 6 |
+| 9 | Sanity checks of Theorem 4 (periodic model) and of $S/(\pi d)$ in Section 6 | [numerical], not used | 4, 6 |
 
 ## 3. What is used from [R1]
 
@@ -97,6 +97,9 @@ $$-hs(x)\le\frac1\pi\int_0^1\min\{\pi,\mu'((x-r,x+r))\}\frac{dr}r+C_3\log(2+|x|)
 * *Zeros.* By (3.3) for $u_0$ (with $\pi\sigma$, $\mu_0$, $\varepsilon=1$), $P_1*u_0\ge0$ and (4.1), for a.e. $x$
 $$F(x)\le\pi\sigma-\frac1\pi\int_0^1\big(\pi\,dn_\Lambda+\mu'\big)((x-r,x+r))\frac{dr}r+\frac1\pi\int_0^1\min\{\pi,\mu'((x-r,x+r))\}\frac{dr}r+C_3\log(2+|x|)\le\pi\sigma+C_3\log(2+|x|)-\int_0^1\#\big(\Lambda\cap(x-r,x+r)\big)\frac{dr}r .$$
  If $\lambda\in\Lambda$ has multiplicity $k$ and $|x-\lambda|<1$, the last integral is $\ge k\log\frac1{|x-\lambda|}$. So $|f(x)|\le C_\lambda|x-\lambda|^k$ for a.e. $x$ near $\lambda$, hence for all such $x$ by continuity, and $f$ vanishes at $\lambda$ to order $\ge k$. ∎
+
+*Numerical illustration* (not used; `code_A/check_test_periodic.py`): in the periodic model ($T=64$, $\sigma T=64$, $u$ a sum of 0–34 periodic logarithmic singularities, some of them clustered, some prescribed as zeros) the function $f$ had relative energy $<10^{-6}$ outside the band $[0,\sigma]$ (discretization error), vanished at the prescribed points,
+and $\max(F+P_\varepsilon*u)\le1.6$ for $\varepsilon=1,0.3,0.1,0.03$.
 
 ## 5. The kernel and the scale function
 
@@ -173,7 +176,7 @@ $S_2:=\sum_{\lambda\in\Lambda_0}\rho_{R_0}(x-\lambda)\le\pi\varepsilon$; then $\
 $$\int u|D|\phi\,dx+\eta\int\phi\,dx=\int\phi\,d\mu,\qquad\mu=\pi\nu+\pi\sum_{\lambda\in\Lambda_0}\delta_\lambda+(\eta-S-S_2)dx\ \ge\ \pi\,dn_\Lambda .$$
 By (3.1), $hu+\eta x$ is a.e. nondecreasing with derivative $\mu$, and so is $hu+\eta x-\pi n_\Lambda$. Adding $(\pi\sigma'-\eta)x$ gives Theorem 5. ∎
 
-*Numerical illustration* (not used): for a random $\Lambda$ with clusters on a window of length $2^{15}$ and $L=8$, $S/(\pi d)$ was in $[0.65,1.31]$, $[0.81,1.12]$, $[0.90,1.02]$ for $\varepsilon_1=0.01,0.003,0.001$.
+*Numerical illustration* (not used; `code_A/check_density.py`): for a random $\Lambda$ with clusters on a window of length $2^{15}$ and $L=8$, $S/(\pi d)$ was in $[0.65,1.31]$, $[0.81,1.12]$, $[0.90,1.02]$ for $\varepsilon_1=0.01,0.003,0.001$.
 
 ## 7. Proofs of Theorems 1 and 2
 
@@ -268,7 +271,7 @@ $m_c(\Omega^\flat)\le C\big(\frac1{|c|}\int_c\Omega+e_c\big)$, $e_c^2\le\frac12\
 ## 10. Literature
 
 *Read*: [MNH] §§0–1, 3.1–3.5; [BeH] §§1–2; [MP] §§1, 5 and the statement there that BM1 is a step in the proof of BM2; Koosis, Ann. Sci. École Norm. Sup. (4) 16 (1983), 375–407, introduction and §3; A. Bergman, arXiv:2509.21229v4; the sheet N150 and the block on N150 in `catalog/recheck/sweep2_E2.md` (which records the reading of Krasichkov-Ternovskii 1989 and Khabibullin 1994: both use the multiplier theorem). *Searched* (21 December 2026): web searches for proofs of the completeness theorem without the
-multiplier theorem, and for criteria of full admissibility; nothing found beyond the works listed.
+multiplier theorem, and for criteria of full admissibility; nothing found beyond the works listed. (Baranov, Belov and Ulanovskii, arXiv:1509.01030, derive the gap theorem for separated sequences from BM2; the book of Olevskii and Ulanovskii, AMS 2016, has a one-page section on BM2 without a proof, according to its table of contents and references.)
 
 * *Known and credited.* BM1, BM2: Beurling–Malliavin 1962, 1967. The formula for $f$: [MNH]; prescribing zeros through integer jumps of the phase is standard (e.g. [BeH, Theorem 2.1], [MP]). For the *uniform* upper density Bergman constructs functions with prescribed zeros directly, without the multiplier theorem (arXiv:2509.21229, Theorem 2); the Beurling–Malliavin density is not treated there. The equivalence of full admissibility with the existence of a one-sided majorant
  (for weights with a minimal local regularity) is due to Koosis (Ann. Sci. ENS 1983, Théorème of §3; *The Logarithmic Integral II*, Section XI.E). In Remark 2 after his theorem he writes that one would like a condition "qui se rapporterait directement au comportement de $W$"; Theorem 3 is such a condition. [MNH, §3.4] say of the description of full admissibility by the "level behavior" of $\omega$ that it is hardly possible in reasonable terms.

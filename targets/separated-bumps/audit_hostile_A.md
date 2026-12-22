@@ -166,9 +166,21 @@ this inside the scheme of the source does not exist (N022, this project); no con
 **Not covered (must be said on the sheet):** Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg bump u^{1/p′} by an arbitrary Young function A with complementary function in B_p. If A(t^{1/p′}) is equivalent to a convex function near infinity (all log and loglog bumps), this is Theorem 2. For other A (possible, since only A(t)/t is
 monotone) superadditivity fails and the question is open as far as I know. The first check says that the L^p version *is* that conjecture; this is slightly too strong.
 
-## 7. Numerical tests (my own code, `code_audit_A/`)
+## 7. Numerical tests (my own code in `code_audit_A/`; evidence only, no part of a proof)
 
-TO BE COMPLETED
+1. **All steps of Sections 4–6** (`check_lemmas.py`, `tree_lib.py`). Random ½-sparse trees with 11–17 generations; p = 1.3, 2, 3.5; Φ: t(1+log⁺t)^β with β just inside (I_p) and loglog type for p = 2, e^t−1 (not doubling), (t−½)₊² (vanishes near 0), a convex staircase (not doubling, Φ/(t log t) not monotone). v is the *worst* admissible weight: maximising ∫H^pv, or v(E_λ) for each
+   λ, under (4.1) is a linear programme with nested constraints, solved exactly by the greedy algorithm. The cubes of 𝒫_λ, 𝒞(Z), 𝒩(Z), 𝒯(Z) are built explicitly and every claim of Lemmas 4.1–4.3, 6.1–6.3 and Prop. 6.4 is asserted: no violation (NNN trees, EEE nonempty sets E_λ, up to 11 nested principal cubes). Largest ratios to the proved bounds: weak estimate 0.022,
+   Lemma 6.2 0.20, Prop. 6.4 (without C_4) 0.005; the worst testing constants are of size 1 (p = 1.3, 2) and 6 (p = 3.5).
+2. **The core inequality as an optimal control problem** (`value_function.py`, p = 2). For ALL ½-sparse trees, sup of ∫H²v−κΣ_Su(Q)/ρ_Q per unit of u(R) under u_Qv_Q ≤ 1/ρ_Q, by value iteration in the state (ρ, (partial sum)/u_Q, u_Qv_Q); the number of steps is the depth of S; every printed value is attained by a tree (tangent lines, no interpolation in favour of the adversary).
+   *With superadditivity* of u(Q)ρ_Q: κ = 4, ρ ≤ 4: converges exponentially to −1.333, 1.490, 4.678 (ρ = 1, 2, 4); κ = 4, ρ ≤ 8: increment 0.043 at depth 60 and falling; κ = 8, ρ ≤ 8 and ρ ≤ 32: converged at depth 20. *Without it:* κ = 4, ρ ≤ 8: the value grows by 0.336 per generation in every state, ρ = 1 included, without end; κ = 4, ρ ≤ 16: by 0.352.
+   So the bounded constant is due to superadditivity, exactly as in Section 3. (κ > 3 is necessary: for ρ ≡ 1 the best ratio of ∫H²v to the packing sum is 3.)
+3. **True Orlicz norms, adversarial search** (`chain_opt.py`, p = 2). Chains of M cubes with free averages, sizes and heights of the lost mass, v optimal; maximum of ∫H²v/u(R) over all parameters for M = 3, 6, 12, 24: Φ = t(1+log⁺t)²: 6.5, 10.7, 14.2, 16.3; exponent 1.5: 6.6, 11.0, 15.8, 18.7; Φ = e^t−1: 6.8, 11.4, 15.5, 16.6. The maxima saturate together with the packing sum (ratio 2.4 to 3.9).
+4. **Cantor sets** (`examples_p2.py cantor`), Φ = t log t(loglog t)^{1+ε}, v maximal, depth 10 … 10⁵: ε = 1: 8.3, 9.4, 9.7, 9.8, 9.9; ε = 0.1: 9.4, 12.5, 13.9, 14.8, 15.5; ε = 0 (outside the theorem): 9.6, 13.0, 14.7, 15.8, 16.8, unbounded like logloglog. The ratio to Σu(Q)/ρ_Q is 3.
+5. **Reguera–Thiele / Wu weights** (`examples_p2.py rt`), p = 2, k = 3 … 12. Needed by Theorem 1: K_1+K_2 ≥ ck² (k²/27 = 0.33 … 5.3). Computed on I = P_K ∪ K′: K_1 ≥ 8.6, 37, 149, …, 8.6·10⁵ (growth 3^k). Li's ratio on the same interval stays at 1.4 … 1.9, and Σu(Q′)λ_{Q′}/(u(I)λ_I) for its two halves grows from 1.5 to 1.6·10⁴: superadditivity fails.
+6. **One condition only** (`examples_p2.py weak`): u = 1_{[0,1)}, v(x) = x: weak constant 1.65 … 2.00, strong constant 5.1, 12.5, 27.5, …, 477.5 for M = 5, 10, 20, …, 320.
+7. **Lemma 7.1 and Prop. 7.2** (`check_norms.py`): exact norms on random trees, p = 2: norm/(B_1^{1/2}+B_2^{1/2}) ≤ 0.74 (proved: 32), norm² ≤ 2.7(K_1+K_2), weak constant (search over sets) ≤ 1.7B_2.
+8. **The Hilbert transform itself** (`check_hilbert.py`, 512 cells, cascades, powers, a point mass; K_1, K_2 over intervals of all lengths): ‖H‖² ≤ 9.4(K_1+K_2) for all four Φ.
+9. **Zhou's objects** (`check_zhou.py`): ψ, C_ψ = 2α(1)C_α, Lemma 3.5 (best constant ≥ 0.087 instead of 1/48), supermartingale property of u^M/u, embedding, testing constant ≤ 0.55C_ψ with the worst v; four functions α, one of them a staircase.
 
 ## 8. Wording I would accept
 

@@ -56,6 +56,7 @@ def bernstein(a, lo, hi):
     return [sum(F(comb(j, i), comb(n, i)) * q[i] for i in range(j + 1)) for j in range(n + 1)]
 def sturm_roots(a, lo, hi):
     """number of different roots in (lo,hi]"""
+    if len(trim(a)) == 1: return 0                      # nonzero constant
     def rem(u, v):
         u = u[:]
         while len(u) >= len(v) and any(u):
@@ -90,7 +91,7 @@ def exact(m, k, r):
             if i < k: new[i + 1] = padd(new.get(i + 1, [F(0)]), pmul(p, scal(F(k - i, k), ONEMX)))
         st = new
     return trim(st.get(r, [F(0)]))
-check("(2.2) derivative formula", all(trim([i * c for i, c in enumerate(g(d, k))][1:]) == trim(scal(F(2 * (d - 1), k), exact(d - 2, k, k - 2))) for d in range(3, 11) for k in range(3, 7)))
+check("(2.2) derivative formula", all(trim(padd([i * c for i, c in enumerate(g(d, k))][1:], [F(0)])) == trim(scal(F(2 * (d - 1), k), exact(d - 2, k, k - 2))) for d in range(3, 11) for k in range(3, 7)))
 check("9 g_{4,3}", scal(F(9), g(4, 3)) == [1, 6, 12, -10])
 check("minimum 9/25 at 2/5", ev(scal(F(9), P(4, 3)), F(2, 5)) == F(9, 25))
 check("(3,3)", scal(F(3), P(3, 3)) == [1, 0, 2])
@@ -123,5 +124,7 @@ for (d, k) in [(5, 3), (7, 4), (10, 5), (13, 6)]:
 # Theorem 1.6, Step 4
 for (k, d, v) in [(2, 3, F(1, 2)), (3, 6, F(64, 81)), (4, 10, F(59049, 65536)), (5, 15, F(4 ** 15, 5 ** 13))]:
     s = F(k) ** 2 * (1 - F(1, k)) ** d; check(f"k^2(1-1/k)^d at {(k,d)} = {s} = {float(s):.4f}, and >=1 at d-1", s == v and s < 1 and (d == 3 or F(k) ** 2 * (1 - F(1, k)) ** (d - 1) >= 1))
-print("largest degree with (1.2), by Sturm, k=3..8:", {k: max(d for d in range(3, 26) if sturm_roots(P(d, k), 0, 1) == 0 and ev(P(d, k), F(0)) > 0 and ev(P(d,k),F(1)) > 0) for k in range(3, 9)}, " 1+k log k:", {k: round(1 + k * log(k), 2) for k in range(3, 9)})
+for k, dmax in ((3, 4), (4, 6), (5, 9), (6, 12)):
+    good = [d for d in range(3, dmax + 3) if sturm_roots(P(d, k), 0, 1) == 0 and ev(P(d, k), F(0)) > 0]
+    check(f"(1.2) with k = {k} holds exactly for d <= {dmax} (Sturm, 3 <= d <= {dmax + 2})", good == list(range(3, dmax + 1)))
 print("ALL OK" if ok else "SOME CHECK FAILED")

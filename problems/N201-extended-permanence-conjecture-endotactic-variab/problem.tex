@@ -7,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,8 +25,8 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; polynomial and power-law dynamical systems with time-dependent rates).\\
 \textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~1 (Introduction), p.~2, and Section~4 ``Endotactic networks'', displayed conjecture with footnote (p.~10 of arXiv v2).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): the conjecture is true, also for power-law systems with real exponents; Mislan \cite[Theorem~2.2]{Mis} and, by an independent proof, Correia \cite[Theorem~1, Proposition~6.1]{Cor26} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} none; the problem was found already solved in the literature \cite{Mis,Cor26}; the proofs were checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -55,39 +56,104 @@ with a finite set of sources $\mathcal{SC}\subset\R^d$ (real exponents), reactio
 \noindent The conjecture implies the Extended Persistence Conjecture (N200), the Persistence Conjecture (N199) and the Global Attractor Conjecture (N202); Gopalkrishnan--Miller--Shiu \cite{GMS} call it the ``extended permanence conjecture''.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
-\item \textbf{In the source.} True for $d=2$ \cite[Theorem~6.4]{CNP}, including power-law systems with real exponents \cite[Section~8.2]{CNP}. A consequence for $d=2$: autonomous endotactic systems with $\kappa=\kappa(c)$ have a positive equilibrium (remark after Theorem~6.4, via Brouwer's theorem).
-\item \textbf{Strongly endotactic networks, also with real exponents.} Gopalkrishnan--Miller--Shiu \cite[Theorem~1.1]{GMS}: strongly endotactic networks with $\kappa$-variable (``tempered'') rates are permanent in every dimension. The complexes may be arbitrary real vectors \cite[Section~3.1]{GMS}, so this covers power-law systems. It contains all weakly reversible networks in which every linkage class has the same stoichiometric subspace as the whole network \cite[Corollary~8.9]{GMS}. For weakly reversible networks with one linkage class, real exponents and $\kappa$-variable rates, Boros--Hofbauer \cite[Theorem~4.2]{BH} give a short proof, with a compact forward invariant set in every positive class that all solutions enter in finite time.
-\item \textbf{One-dimensional stoichiometric subspace.} If $\dim\mathrm{span}\{P'-P\}=1$, every endotactic network is strongly endotactic (a direction $v$ that is not orthogonal to this line sees all reactions), so the conjecture holds, for any number of species and real exponents.
-\item \textbf{Bounded trajectories.} Persistence of the bounded trajectories is known in further cases, for example for weakly reversible $\kappa$-variable systems with a two-dimensional stoichiometric subspace (Pantea \cite[Corollary~5.1]{Pan}); see N200. This gives permanence only if boundedness, with a bound that is uniform for each class, is known as well.
-\item \textbf{First-order networks with constant rates.} C.~Xu \cite[Theorem~6.5]{Xu}: a first-order endotactic mass-action system with constant rates has a globally asymptotically stable positive equilibrium in every class, hence is permanent.
-\item \textbf{Weakly reversible networks with constant rates.} For this subclass permanence is claimed in a preprint without named human authors of 5 October 2026 (claimed, unrefereed; see N199); the claim awaits validation (Feliu \cite{Fel}).
-\item \emph{Claimed solution (why UNCLEAR).} The full statement is claimed only in unrefereed work (automated assistance disclosed by the authors) and in a machine-checked formalization:
-\begin{itemize}
-\item M.~Mislan \cite{Mis} claims a compact convex invariant absorbing set in every positive stoichiometric class for finite endotactic networks with arbitrary real complexes and measurable rate coefficients bounded above and away from zero, which contains both the $\kappa$-variable mass-action and the power-law versions of the question. The same statement is formalized in Lean~4 and registered in a public registry of machine-checked proofs (9 Oct 2026); the Hexagon version (2610.00321v1, 20 Oct 2026) is labelled ``Primarily AI-generated'', with only some parts checked by a human.
-\item T.~Correia \cite{Cor26} (13 Dec 2026; AI-assisted, ``Independent human specialist peer review remains pending'') claims a constructive quantitative version for ordinary endotactic networks with measurable rates in a fixed positive interval, in every dimension, and credits the qualitative theorem to the formalization above.
-\item S.~Shimizu \cite{Shi} (11 Oct 2026): the claim is conditional on inputs from unvalidated machine-generated preprints, and the record disclaims peer review, formal verification and resolution of the general problem.
-\item Related: K.~Hu \cite{Hu26} (12 Dec 2026; written with substantial assistance from language models, with a machine-checked formalization) claims uniform persistence of bounded trajectories for lower-endotactic networks in every dimension, and exhibits a three-dimensional lower-endotactic network with finite-time blow-up; this concerns bounded trajectories only.
+\item \emph{In the source.} True for $d=2$ \cite[Theorem~6.4]{CNP}, including power-law systems with real exponents \cite[Section~8.2]{CNP}.
+\item \emph{Strongly endotactic networks, also with real exponents.} Gopalkrishnan--Miller--Shiu \cite[Theorem~1.1]{GMS}: strongly endotactic networks with $\kappa$-variable (``tempered'') rates are permanent in every dimension. The complexes may be arbitrary real vectors \cite[Section~3.1]{GMS}, so this covers power-law systems. It contains all weakly reversible networks in which every linkage class has the same stoichiometric subspace as the whole network \cite[Corollary~8.9]{GMS}. For weakly reversible networks with one linkage class, real exponents and $\kappa$-variable rates, Boros--Hofbauer \cite[Theorem~4.2]{BH} give a short proof, with a compact forward invariant set in every positive class that all solutions enter in finite time.
+\item \emph{One-dimensional stoichiometric subspace.} If $\dim\mathrm{span}\{P'-P\}=1$, every endotactic network is strongly endotactic (a direction $v$ that is not orthogonal to this line sees all reactions), so the conjecture holds, for any number of species and real exponents.
+\item \emph{First-order networks with constant rates.} C.~Xu \cite[Theorem~6.5]{Xu}: a first-order endotactic mass-action system with constant rates has a globally asymptotically stable positive equilibrium in every class, hence is permanent. In November 2025 Xu still described the general case as open: ``To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species.''
+\item For the persistence of bounded trajectories see N200.
 \end{itemize}
-Under our literature policy the problem is therefore UNCLEAR, as N199 and N200; the refereed partial results above stand.
-\item \textbf{Most recent confirmation of openness (before the claims above).} Feliu \cite{Fel} (Oct 2026) writes that the AI-generated proofs of the persistence and permanence conjectures ``still await validation by the mathematical community''. Xu \cite{Xu} (Nov 2025): ``To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species.'' Xu \cite{Xu26} (Jan 2026) restates the conjecture; Feliu \cite{Fel} (Oct 2026) still lists the (extended) permanence conjecture as a conjecture.
-\item \textbf{What remains open in refereed work.} Endotactic but not strongly endotactic systems with $d\ge3$ species and a stoichiometric subspace of dimension at least two, except first-order systems with constant rates; the same for power-law systems.
+
+\subsection*{The solution}
+A reaction is written here as a pair $(P,v)$ of a source $P\in\R^d$ and a reaction vector $v\in\R^d\setminus\{0\}$; for mass-action systems $v=P'-P$. The number $w\cdot P$ is called the level of $(P,v)$ for the direction $w\in\R^d$.
+\begin{theorem*}[Mislan {\cite[Theorem~2.2]{Mis}}, 17~October 2026; Correia {\cite[Theorem~1, Proposition~6.1]{Cor26}}, 13~December 2026]
+Let $\mathcal R$ be a finite endotactic set of reactions: for every $w\in\R^d$, every reaction of the lowest level among the reactions with $w\cdot v\ne0$ has $w\cdot v>0$. Let $0<\eta<1$, $c^0\in\R^d_{>0}$, $S=\mathrm{span}\{v:(P,v)\in\mathcal R\}$ and $\mathcal P=(c^0+S)\cap\R^d_{>0}$. There is a nonempty compact convex set $K\subset\mathcal P$ such that for every measurable $\kappa:[0,\infty)\to[\eta,1/\eta]^{\mathcal R}$ the solutions of
+\[
+\dot c(t)=\sum_{(P,v)\in\mathcal R}\kappa_{P,v}(t)\,c(t)^P\,v
+\]
+have the following properties.
+\begin{itemize}
+\item[(i)] For every $c(0)\in\mathcal P$ there is exactly one solution; it exists for all $t\ge0$ and stays in $\mathcal P$.
+\item[(ii)] A solution that is in $K$ at some time stays in $K$.
+\item[(iii)] For every compact $Q\subset\mathcal P$ there is $T_Q\ge0$, the same for all $\kappa$, such that every solution with $c(0)\in Q$ is in $K$ for all $t\ge T_Q$.
+\end{itemize}
+\end{theorem*}
+\noindent This is the Extended Permanence Conjecture, for mass-action and for power-law systems, with one set $K$ for all rate functions; the piecewise differentiable $\kappa$ of the source are admissible. \emph{Who proved what:}
+\begin{itemize}
+\item \emph{Complexes $P$ and $P+v$ in $\R^d_{\ge0}$:} \cite[Theorem~2.2]{Mis}. The proof rests on an approximation lemma \cite[Lemma~2.1, Corollary~2.2]{M1} (25~September 2026) that was found for weakly reversible networks with constant rates; see N199.
+\item \emph{Complexes in $\Z^d_{\ge0}$, with explicit constants:} \cite[Theorem~1]{Cor26}. The proof does not use \cite{M1,Mis} and constructs the function $F_h$ below in a different way. Correia attributes the theorem without the constants to Mislan.
+\item \emph{Arbitrary real exponents and reaction vectors:} \cite[Proposition~6.1]{Cor26}. The proof of \cite{Mis} also gives them after one small change, made in (2) below: the exponent in the lower bound for the monomials is $\max|P|_1$.
+\end{itemize}
+
+\begin{proof}[Proof \textup{(condensed from \cite[Section~2]{M1} and \cite[Sections~3--5]{Mis})}]
+For $0<h<1$ and $p\in\R^m$ let $h^p=(h^{p_1},\dots,h^{p_m})$, and let $B_h=[h,1/h]^d=\{h^p:p\in[-1,1]^d\}$. A \emph{label} $\lambda=(w_\lambda,b_\lambda)$ consists of a vector $w_\lambda$, its slope, and a function $b_\lambda(h)$, its offset. For a finite set $\Lambda$ of labels let $F_h(x)=\min_{\lambda\in\Lambda}(w_\lambda\cdot x+b_\lambda(h))$. The labels that attain the minimum are called \emph{active} at $x$.
+
+\smallskip
+\noindent\textbf{Lemma} \cite[Lemma~2.1, Corollary~2.2]{M1}. \emph{Let $\alpha<\beta$ and let $E:[\alpha,\beta]^m\to(0,\infty)$ be any function. There are a finite set $\Lambda$ of labels with slopes in $[\alpha,\beta]^m$ and $h_1>0$ such that $|p-w_\lambda|_\infty<E(w_\lambda)$ whenever $0<h<h_1$, $p\in[\alpha,\beta]^m$ and $\lambda\in\Lambda$ is active at $h^p$.}
+
+\smallskip
+\noindent\emph{Step 1: the constants.} Let $D$ consist of the coordinate vectors $e_1,\dots,e_d$ and of all differences $P-Q\ne0$ of sources. For $w\in[-1,1]^d$ put
+\[
+E(w)=\min\Bigl(\bigl\{\tfrac12\bigr\}\cup\Bigl\{\frac{|w\cdot u|}{2|u|_1}:u\in D,\ w\cdot u\ne0\Bigr\}\Bigr)>0 .
+\]
+The lemma with $m=d$ and $[\alpha,\beta]=[-1,1]$ gives $\Lambda$ and $h_1$. Let $H>0$ be the minimum of $1$ and of all nonzero numbers $\frac12|w_\lambda\cdot u|$, $\lambda\in\Lambda$, $u\in D$. It does not depend on~$h$. Let $h<h_1$, $x=h^p\in B_h$, and let $w$ be the slope of a label that is active at $x$. If $u\in D$ and $w\cdot u\ne0$, then $|(p-w)\cdot u|<E(w)|u|_1\le\frac12|w\cdot u|$, hence
+\begin{equation*}\tag{1}
+p\cdot u\ \text{ has the sign of }\ w\cdot u\quad\text{and}\quad|p\cdot u|\ge H .
+\end{equation*}
+So $w\cdot P<w\cdot Q$ implies $x^Q\le h^Hx^P$ for sources $P,Q$, and $|p_i|<H$ implies $w_i=0$.
+
+\smallskip
+\noindent\emph{Step 2: the velocity along active slopes.} Let $x$ and $w$ be as in Step~1, $\kappa\in[\eta,1/\eta]^{\mathcal R}$ and $f=\sum_{\mathcal R}\kappa_{P,v}x^Pv$. If $w\perp S$, then $w\cdot f=0$. Otherwise let $(P_0,v_0)$ have the lowest level among the reactions with $w\cdot v\ne0$. Since $\mathcal R$ is endotactic, $w\cdot v_0>0$, and $w\cdot P>w\cdot P_0$ for all reactions with $w\cdot v<0$. Let $g$ be the smallest nonzero number $|w_\lambda\cdot v|$, and $G=\max_\lambda\sum_{\mathcal R}|w_\lambda\cdot v|$. By (1) and since $x^P=h^{p\cdot P}\ge h^{|P|_1}$,
+\begin{equation*}\tag{2}
+w\cdot f\ \ge\ x^{P_0}\bigl(\eta g-\eta^{-1}h^HG\bigr)\ \ge\ \tfrac12\eta g\,h^{\max|P|_1}=:\delta_h>0
+\end{equation*}
+for all small $h$.
+
+\smallskip
+\noindent\emph{Step 3: the plateau.} By (1) only labels with slope $0$ are active at the points $h^p$ with $|p|_\infty<H$. Let $M_h$ be the smallest offset of a label with slope $0$. Then $F_h\le M_h$ on $\R^d$, and $K_h=\{F_h=M_h\}$ is a closed convex set that contains all $h^p$ with $|p|_\infty<H$. If $h^p\in K_h\cap B_h$, then a label with slope $0$ is active there, and $|p|_\infty<E(0)=\frac12$. So $K_h$ does not meet $\partial B_h$. As it is convex and contains $(1,\dots,1)$, it lies in the interior of $B_{\sqrt h}$; in particular it is compact. Now let $c^0\in K_h$. A label with $w_\lambda\perp S$ is constant on $c^0+S$, with a value $\ge F_h(c^0)=M_h$. So it is not active at the points of $(\mathcal P\cap B_h)\setminus K_h$.
+
+\smallskip
+\noindent\emph{Step 4: invariance.} On compact subsets of $\R^d_{>0}$ the right side of the equation is measurable in $t$, bounded, and Lipschitz in $c$ uniformly in $t$. So there is a unique local solution; it stays in $c^0+S$ if $c(0)\in\mathcal P$, and it exists as long as it remains in a compact subset of $\R^d_{>0}$. While $c(t)\in B_h$, the function $\varphi(t)=F_h(c(t))$ is Lipschitz. At almost every $t$ the functions $c$ and $\varphi$ are differentiable and the equation holds. If $\lambda$ is active at $c(t)$, then $w_\lambda\cdot c+b_\lambda-\varphi$ is nonnegative and vanishes at the time $t$, so $\dot\varphi(t)=w_\lambda\cdot\dot c(t)$. By (2), $\dot\varphi\ge0$ almost everywhere. If $c^0\in K_h$ and $c(0)\in\mathcal P$, then by Step~3 also $\dot\varphi\ge\delta_h$ at almost every $t$ with $c(t)\notin K_h$. If $c(t_0)\in K_h$, then $\varphi$ has its largest possible value $M_h$ from $t_0$ on, as long as $c$ stays in $B_h$. So $c$ stays in $K_h$, never reaches $\partial B_h$, and exists for all $t\ge t_0$.
+
+\smallskip
+\noindent\emph{Step 5: absorption.} Let $h_0$ be so small that Steps 1--4 apply for all $h\le h_0$ and $|\log c^0|_\infty<H|\log h_0|$; then $c^0\in K_h$ for $h\le h_0$. Put $h_n=h_0^{2^n}$ and $K=K_{h_0}\cap(c^0+S)$. By Step~3, $K_{h_{n+1}}\subset B_{h_n}$. So a solution in $\mathcal P$ that is in $K_{h_{n+1}}$ at some time stays in $B_{h_n}$; by Step~4 it enters $K_{h_n}$ after a time of at most $(M_{h_n}-\min_{B_{h_n}}F_{h_n})/\delta_{h_n}$ and stays there. A compact set $Q\subset\mathcal P$ is contained in some $K_{h_n}$, since $|\log c|_\infty$ is bounded on $Q$. So the solutions that start in $Q$ exist for all times and are in $K$ after a time that depends only on~$n$. The set $K$ is compact, convex, contained in $\mathcal P$, and invariant.
+
+\smallskip
+\noindent\emph{Proof of the lemma.} It is enough to construct $\Lambda$ with the following property. $(\ast)$ \emph{If $h_\nu\to0$, $\R^m\ni p^\nu\to p\in[\alpha,\beta]^m$, and a fixed $\lambda\in\Lambda$ is active at $h_\nu^{p^\nu}$ for all $\nu$, then $|p-w_\lambda|_\infty<E(w_\lambda)$.} Indeed, if the lemma failed for $\Lambda$, there would be a sequence of counterexamples with a fixed $\lambda$ and convergent $p^\nu\in[\alpha,\beta]^m$, and in the limit $|p-w_\lambda|_\infty\ge E(w_\lambda)$. We use induction on $m$. All offsets will be finite sums of terms $-h^\gamma$ with $\gamma>\alpha$. Write $h$ for $h_\nu$, $\mu(p)=\min_ip_i$ and $\mathbf 1=(1,\dots,1)$. Along the sequence, $h^{p_i^\nu}=o(h^\gamma)$ if $p_i>\gamma$, and $h^{p_i^\nu}/h^\gamma\to\infty$ if $p_i<\gamma$.
+
+(a) \emph{Local families.} Let $t\in[\alpha,\beta]$. If $m=1$ or $t=\beta$, let $\Lambda_t=\{(t\mathbf 1,0)\}$. Otherwise start with the label $(t\mathbf 1,0)$. For $k=1,\dots,m-1$ choose $\beta_k\in(t,\beta)$ such that $\beta_k<\beta_{k-1}$ (if $k>1$) and $\beta_k-t<E(w)$ for the finitely many slopes $w$ constructed so far that have exactly $k-1$ entries different from~$t$. For every set $U$ of $k$ coordinates apply the induction hypothesis to $[\beta_k,\beta]^U$ and to the function $s\mapsto E(s\text{ on }U,\,t\text{ off }U)$; every label $(s,b)$ of the family obtained gives a label of $\Lambda_t$ with slope $(s\text{ on }U,\,t\text{ off }U)$ and offset $-h^{\beta_k}+b(h)$. Choose $\rho_t>0$ smaller than all $\beta_k-t$ and than $E(w)$ for all slopes $w$ of $\Lambda_t$.
+
+(b) \emph{$\Lambda_t$ has the property $(\ast)$ for all $p$ with $|\mu(p)-t|<\rho_t$.} This is clear if $m=1$ or $t=\beta$. Let $(w,b)$ be active along the sequence, $U=\{i:w_i\ne t\}$ and $k=|U|$. If $k\ge1$, comparison with $(t\mathbf 1,0)$ gives $\sum_{i\in U}(w_i-t)h^{p_i^\nu}\le(1+o(1))h^{\beta_k}$, where $w_i-t\ge\beta_k-t>0$; so $p_i\ge\beta_k$ for $i\in U$. The labels with the same $U$ differ only in $(s,b)$; so the induction hypothesis gives $|p_i-w_i|<E(w)$ for $i\in U$. If $k\le m-2$ and $i\notin U$, then $p_i\le\beta_{k+1}$. Otherwise a label with the set $U\cup\{i\}$ has the value $-(1+o(1))h^{\beta_{k+1}}$ relative to $(t\mathbf 1,0)$, while the active label has at least $-(1+o(1))h^{\beta_k}$ (or $0$, if $k=0$), which is larger. So $-\rho_t<p_i-t\le\beta_{k+1}-t$. If $k=m-1$, then $\mu(p)<t+\rho_t<\beta_k$, so the only $i\notin U$ has $p_i=\mu(p)$. In both cases $|p_i-w_i|=|p_i-t|<E(w)$ for $i\notin U$.
+
+(c) \emph{Gluing.} Finitely many intervals $I_t=(t-\rho_t,t+\rho_t)$ cover $[\alpha,\beta]$, and we may assume that none is contained in another one. Let $t_1<\dots<t_N$ be their centres. Then consecutive intervals overlap, and there are $q_j\in I_{t_j}\cap I_{t_{j+1}}$ with $t_j<q_j<t_{j+1}$, $1\le j<N$. With $q_0=\alpha$ and $q_N=\beta$ we have $[q_{j-1},q_j]\subset I_{t_j}$. Let $\Lambda$ be the union of the families $\Lambda_{t_j}$, with $-\sum_{1\le l<j}h^{q_l}$ added to all offsets of $\Lambda_{t_j}$. Let a label from $\Lambda_{t_j}$ be active in $\Lambda$ along a sequence as in $(\ast)$. If $\mu(p)>q_j$, its value exceeds the value of the label from $(t_{j+1}\mathbf 1,0)$ in the next family by $(1+o(1))h^{q_j}$. If $\mu(p)<q_{j-1}$, its value exceeds the value of the label from $(t_{j-1}\mathbf 1,0)$ in the previous family by at least $(t_j-t_{j-1})\sum_ih^{p_i^\nu}-(1+o(1))h^{q_{j-1}}>0$. Both contradict the activity. So $\mu(p)\in[q_{j-1},q_j]\subset I_{t_j}$, and (b) applies.
+\end{proof}
+
+\smallskip
+\noindent\emph{What was checked, and repairs.} Two readers of this project read \cite{M1}, \cite[Sections~2--5]{Mis} and \cite[Theorem~1, Sections~2--5, Proposition~6.1]{Cor26} line by line, independently of each other, and found no gap (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). The only repair is the small change for negative exponents in \cite{Mis} described above. In the proof above the explicit choice of $\rho_t$ replaces a compactness argument of \cite{M1}, which is also correct. Machine-checked formalizations of some of these results exist; they were not used.
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The manuscripts are not refereed. Mislan and Correia disclose automated assistance; \cite{M1} has no named human authors and is declared as machine-generated. But the proofs are complete and human-readable, there are two different constructions of the decisive function $F_h$, and both passed two independent complete checks. A variant of the lemma was proved again by Cappelletti and Cuniberti \cite[Proposition~6.3]{CC}. No objection to these manuscripts was found (December 2026). The status should be revisited if a critique appears. The curator of this collection is not an author of any of them.
+
+\smallskip
+\noindent\emph{What remains open.} Nothing of the question. Not part of it:
+\begin{itemize}
+\item[(i)] \emph{Quantitative bounds of a realistic size.} The proof above gives no explicit constants. For integer exponents \cite[Theorem~1]{Cor26} gives an absorbing set that contains $\mathcal P\cap[\frac1C,C]^d$ and is contained in $[C^{-R},C^R]^d$, with an explicit constant $C$ that depends on the network, $\eta$ and the class (see N200), and with $R=(4L)^{2^d-1}$. Here $L$ is the largest of $1$ and of the $\ell^1$ norms of the reaction vectors and of the differences of the sources. The entry time is at most $\frac{4dR}\eta X^{2R(\Delta+1)}$, where $\Delta$ is the largest $|P|_1$ of a source and $X$ is the largest of the numbers $C$ and $c_i(0)^{\pm1}$. So the exponents are doubly exponential in the number of species. We do not know whether much better bounds hold. For real exponents no explicit constants are known to us.
+\item[(ii)] \emph{Networks that are not endotactic.} The theorem says nothing about them. The hypothesis cannot simply be dropped: the $\kappa$-variable Lotka--Volterra system is not persistent \cite[Section~8.3]{CNP}.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{Mis,Cor26,M1}; the contribution of this project is the two independent checks of the proofs.
 
-\begin{thebibliography}{99}
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
+\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, preprint, 17~October 2026, version~1.0, DOI 10.5281/zenodo.23442568 (not refereed; automated assistance disclosed by the author).
+\bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, preprint, 13~December 2026, version~1.0, DOI 10.5281/zenodo.25154257 (not refereed; automated assistance disclosed by the author).
+\bibitem{M1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, manuscript without named human authors, 25~September 2026, version~1, DOI 10.83295/uqxj-jw3d (not refereed; declared as machine-generated).
+\bibitem{CC} D.~Cappelletti, G.~Cuniberti, \emph{Positive recurrence of weakly reversible stochastic reaction networks with mass-action kinetics}, arXiv:2611.32819 (version~2, 1~December 2026; preprint).
 \bibitem{GMS} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A geometric approach to the Global Attractor Conjecture}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), no.~2, 758--797; arXiv:1305.5303.
 \bibitem{BH} B.~Boros, J.~Hofbauer, \emph{Permanence of weakly reversible mass-action systems with a single linkage class}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{19} (2020), no.~1, 352--365; arXiv:1903.03071.
-\bibitem{Pan} C.~Pantea, \emph{On the persistence and global stability of mass-action systems}, SIAM J.\ Math.\ Anal.\ \textbf{44} (2012), no.~3, 1636--1673; arXiv:1103.0603.
 \bibitem{Xu} C.~Xu, \emph{First-order endotactic reaction networks}, J.\ Math.\ Biol.\ \textbf{92} (2026), no.~5, 74; arXiv:2409.01598.
-\bibitem{Xu26} C.~Xu, \emph{Exponential ergodicity of first order endotactic stochastic reaction systems}, arXiv:2601.00176 (Jan 2026).
-\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
-\bibitem{Shi} S.~Shimizu, \emph{Permanence of finite endotactic mass-action systems with uniformly bounded measurable rates}, Zenodo deposit (11 Oct 2026), DOI 10.5281/zenodo.23252813.
-\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, Zenodo deposit (17 Oct 2026), DOI 10.5281/zenodo.23442568; also Hexagon preprint 2610.00321v1 (20 Oct 2026).
-\bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, Zenodo deposit (13 Dec 2026), DOI 10.5281/zenodo.25154258.
-\bibitem{Hu26} K.~Hu, \emph{Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotactic reaction networks}, Zenodo deposit (12 Dec 2026), DOI 10.5281/zenodo.25106402.
 \end{thebibliography}
 \end{document}

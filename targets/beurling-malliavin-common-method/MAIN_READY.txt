@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Target beurling-malliavin-common-method (N150). Main proof complete and re-read as a hostile referee.
+Time: 23:32 PT, 21 December 2026
+md5 of constructor_A.md: 79b88e7bccd9a26f580f83c854483ab9
+Uses Section 3 and formulas of Section 4 of targets/beurling-malliavin-real-variable/constructor_A.md (md5 4c347a17a64c7c11d5eeb56123bdc0cb).
+
+Claims (exact statements in constructor_A.md, Section 1; statements only in blind_statements_A.md):
+1. Hard half of Theorem BM2: if sigma > D*(Lambda) there is f != 0 in L^2 with spectrum in [0,sigma] that vanishes on Lambda; direct real-variable proof, no BM1, no multiplier theorem.
+2. Both classes at once: the same with |f| <= exp(-Omega) (Omega Lipschitz, finite logarithmic integral), and the L^p / omega_eps version for finite energy. This answers N150 (P038-Q1): yes.
+3. Criterion: omega_eps is fully admissible (for one, equivalently every eps > 0) iff for every delta > 0 the maximal delta-heavy dyadic cells form a short family; under a mild local regularity also for omega
+   itself. A condition expressed directly by the weight, as asked by Koosis in 1983.
+4. Tools: one-sided test with prescribed zeros (Theorem 4) and explicit majorant for prescribed zeros (Theorem 5).

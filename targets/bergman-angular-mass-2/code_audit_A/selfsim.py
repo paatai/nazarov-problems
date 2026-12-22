@@ -1,10 +1,12 @@
 """Hostile audit A, N062: self-similar competitors with infinitely many separated scales at one boundary point.
-On the upper half-plane take G(w)=w^{-2} h(log w), h(zeta)=sum_k c_k exp(2 pi i (k+s) zeta/T), 0<Im zeta<pi.
+On the upper half-plane take G(w)=w^{-2} h(log w), h(zeta)=sum_k c_k exp(2 pi i k zeta/T), 0<Im zeta<pi, so that h(zeta+T)=h(zeta).
 Then |G|dA=|h| dxi deta (zeta=xi+i eta) is invariant under w -> e^T w: every scale carries the same mass, the total mass diverges
 logarithmically, so after truncation (exponent 2-, transplanted to the disc, value at 0 subtracted) the ratio of Theorem 1 tends to
    R(h)=int_cell |h| 1{arg(e^{-2 i eta}h) in sector of half-opening eps} / int_cell |h| .
 Hence inf_h R(h) >= delta(eps): these are test functions with unboundedly many generations.  Theorem 1 predicts inf_h R(h)>0.
-We minimise R over the coefficients c_k, |k|<=K, for several T and s (L-BFGS on a smoothed indicator, values recomputed with the
+(The multiplier must be 1.  If h(zeta+T)=e^{2 pi i s}h(zeta), one cell is not representative: the sector has to be averaged over the
+rotations by 2 pi s j.  For s=1/2 this is the case s=0 with period 2T; for irrational s the average is eps/pi.  So only s=0 is run.)
+We minimise R over the coefficients c_k, |k|<=K, for several T (L-BFGS on a smoothed indicator, values recomputed with the
 sharp indicator on a finer grid)."""
 import numpy as np, sys, time
 from scipy.optimize import minimize
@@ -36,11 +38,11 @@ if __name__=="__main__":
     print("gradient test",max(abs((o.fg(x+d,.1)[0]-o.fg(x-d,.1)[0])/2e-6-g[i]) for i,d in enumerate(1e-6*np.eye(14))),flush=True)
     c=np.zeros(7,complex); c[3]=1; print("h=const, s=0:",Cell(3,2.0,0,eps,Ne=400).val(c)/(eps/np.pi),"(expected 1)",flush=True)
     for T in (2.0,4.0,8.0):
-        for s in (0.0,0.5):
+        for s in (0.0,):
             prev=None; res=[]
-            for K in ((1,2,4,8) if T<4 else (1,2,4,8,16)):
+            for K in (1,2,4,8,16,32):
                 o=Cell(K,T,s,eps); of=Cell(K,T,s,eps,Ne=max(200,3*o.Ne+1),Nx=4*o.Nx); bv=9; t0=time.time(); tr=0
-                while time.time()-t0<bud or tr<3:
+                while time.time()-t0<bud or tr<2:
                     n=2*K+1; c=np.zeros(n,complex)
                     if prev is not None and tr%3!=2:
                         d=(n-len(prev))//2; c[d:n-d]=prev; amp=0.0 if tr==0 else 0.2
@@ -49,4 +51,4 @@ if __name__=="__main__":
                     c=opt(o,c,hs); v=of.val(c); tr+=1
                     if v<bv: bv=v; bc=c
                 prev=bc; res.append(bv/(eps/np.pi))
-            print("eps=%g deg T=%.1f s=%.1f  R/(eps/pi) for K=1,2,4,8(,16): "%(deg,T,s)+" ".join("%.4f"%v for v in res),flush=True)
+            print("eps=%g deg T=%.1f  R/(eps/pi) for K=1,2,4,8,16,32: "%(deg,T)+" ".join("%.4f"%v for v in res),flush=True)

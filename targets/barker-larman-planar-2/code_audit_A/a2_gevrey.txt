@@ -1,0 +1,7 @@
+m! prod i!^{m_i} / k! : max over all partitions of k<=26 : 1.0 ( 11731 partitions )
+(G1) max ||fg||/(||f|| ||g||)                      0.9901735059502993
+(G2) max ||f'||_{r'} (r-r')^2/||f||_r              0.2699991470966622
+(G3) max ||f o u||_{r'}/||f||_r (extremal xi)      0.9983828282495403
+(G3') max ratio                                    0.9617645520529676
+(G4) max ||inverse displacement||_{r'}/||xi||_r    0.9949257102834429
+(G7) max_k<25 sup|d^k e^{-1/t}|/(9^k k!^2)         0.8825

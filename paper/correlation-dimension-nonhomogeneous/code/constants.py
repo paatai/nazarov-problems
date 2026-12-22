@@ -2,8 +2,8 @@
 
 Every number is enclosed in an interval [lo, hi] with rational end points.
 log and exp are computed from their series with explicit remainder bounds, and
-all roundings go outwards.  The script prints the enclosures and stops with an
-error if one of the asserted decimal expansions or inequalities is not certified.
+all roundings go outwards.  The script prints the certified digits and stops with
+an error if one of the asserted decimal expansions or inequalities is not certified.
 """
 from fractions import Fraction as Q
 
@@ -116,8 +116,9 @@ al = 2 * pw(16, -s)
 show('(b)(ii) s', s, '0.44121'); show('(b)(ii) alpha', al, '0.58850')
 assert Q(1, 3) < al.lo and al.hi < Q(2, 3)
 show('(b)(ii) D(mu)+D(mu\')', s + l2 / l24, '0.65932')
-bd = s + l2 / l24 - log(Q(9, 2) * al * (1 - al)) / (2 * l24)
-show('(b)(ii) upper bound', bd, '0.64579'); assert bd.hi < Q(6458, 10000)
+bd = 2 * s - log(Q(9, 2)) / (2 * l24)
+show('(b)(ii) upper bound 2s-log(9/2)/(2 log 24)', bd, '0.64579')
+assert bd.hi < (s + l2 / l24).lo
 
 print('Remark after Theorem 2 (ratios 1/20, 1/21, 1/420)')
 s = root(lambda x: Q(1, 3) - pw(20, -x) - pw(21, -x), Q(1, 10), 1)
@@ -125,5 +126,5 @@ show('s+s\'', s + log(9) / l420, '0.95707')
 show('upper bound', 2 * s - log(Q(361, 81)) / l420, '0.93920')
 
 print('Theorem 8 (q = 2, lambda = 1/4)')
-show('s-log((1+sqrt 2)/2)/(2 log 4)', Q(1, 2) - log((1 + exp(l2 / 2)) / 2) / (4 * l2), '0.43211')
+show('d_2 = log 3/(2 log 4)', l3 / (4 * l2), '0.39624')
 print('all values certified')

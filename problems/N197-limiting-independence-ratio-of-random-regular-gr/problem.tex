@@ -7,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,7 +25,7 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: random regular graphs; independent sets; replica symmetry breaking).\\
 \textbf{Source:} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}. Section~1 (Introduction), p.~3 of arXiv v3 (background open question, not posed by the authors).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED: for every $d\ge3$ there is an exact variational formula for $\alpha^*_d$ (Coja-Oghlan--Perkins \cite{CP}, refereed), and for $d\ge d_0$, with a constant $d_0$ that is not explicit, there is an explicit formula (Ding--Sly--Sun \cite{DSS}). The value of $\alpha^*_d$ is open for $3\le d<d_0$ (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -45,18 +46,64 @@ Determine $\alpha^*_d$ for each fixed $d\ge3$ (in particular $\alpha^*_3$).
 \noindent In \cite{LN} this is background for factor-of-i.i.d.\ independent sets on the $d$-regular tree, whose densities can be realized on random regular graphs; Frieze and \L{}uczak \cite{FL} showed $\alpha^*_d\sim2\log d/d$ as $d\to\infty$.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Large $d$: an explicit formula}
+Let
+\begin{equation*}\tag{1}
+\alpha^{(1)}_d=\inf_{\Lambda>1,\;0\le\theta\le1}\;\frac1{\log\Lambda}\Bigl[\log\bigl(1+(\Lambda-1)(1-\theta)^d\bigr)-\frac d2\log\Bigl(1-\bigl(1-\tfrac1\Lambda\bigr)\theta^2\Bigr)\Bigr].
+\end{equation*}
+This is the value predicted by one-step replica symmetry breaking (1RSB) in statistical physics.
 \begin{itemize}
-\item \textbf{Large $d$: solved.} J.~Ding, A.~Sly, N.~Sun \cite{DSS}: for $d\ge d_0$ ($d_0$ an absolute but non-explicit constant), $\alpha^*_d$ equals the explicit one-step replica-symmetry-breaking (1RSB) formula of statistical physics.
-\item \textbf{Upper bounds for small $d$.} By the interpolation method the 1RSB formula is an upper bound for every $d\ge3$. V.~Harangi \cite{Har} (v4, Dec 2022) obtains rigorous $r$-RSB upper bounds ($r=2,3,4,5$) for each $3\le d\le19$; for $d=3$,
-\[
-\alpha^*_3\le0.45078521\quad(5\text{-RSB}),\qquad\text{compared with the 1RSB bound }0.45085966,
-\]
-and he conjectures $\alpha^*_3=0.45078\ldots$. His abstract: ``For $d\le19$ this bound is not tight and full-RSB is expected'' (``this bound'' being the 1RSB bound); 1RSB is conjectured for $d\ge20$.
-\item \textbf{Lower bounds for small $d$.} For $d=3$: $\alpha^*_3\ge0.4361$ rigorously (Cs\'oka--Gerencs\'er--Harangi--Vir\'ag \cite{CGHV}); $0.4453$ (Cs\'oka \cite{Cso}), a bound that Harangi's Table~3 marks as not fully rigorous because it requires computer simulation or estimation. B.~Gerencs\'er and V.~Harangi \cite{GH} (2025) give explicit lower bounds for every given $d$ by a direct second-moment method boosted by local modifications, beating the previous best bounds for every $d\ge10$.
-\item \emph{Claimed solution (why UNCLEAR).} D.~Goel \cite{Goe26} (Hexagon preprint, 15~December 2026), Theorem~1.2(iii), claims that for every fixed $d\ge3$ the limit $\alpha^*_d$ exists and equals an explicit variational infimum, the Mézard--Parisi hierarchical cavity formula (its (1.16)): ``setting $p=2$ determines the exact independence ratio $\alpha^*(d)$ of $G_{\mathrm{simple}}(N,d)$ for every fixed $d\ge3$ and establishes tightness of the Lelarge--Oulamara full-RSB variational upper bound''. No numerical value is given. The record labels the text ``A mix of human-written and AI-generated text'', and its provenance statement says the work ``was done overwhelmingly by AI models, steered by the author''; it is unrefereed. Under our literature policy the problem is therefore UNCLEAR.
-\item \textbf{Most recent confirmation of openness (before the claim above).} Gerencs\'er--Harangi \cite{GH} (Oct 2025; the abstract is unchanged in v4, 10 December 2026): ``Determining the asymptotic independence ratio of random regular graphs is a key challenge in the area of sparse random graphs.'' No later determination of $\alpha^*_d$ for any $d<d_0$ was found (December 2026).
-\item \textbf{What remains open.} The exact value of $\alpha^*_d$ for $3\le d<d_0$, in particular $0.4361\le\alpha^*_3\le0.45078521$. For $d\le19$ the answer is expected to be given by a full-RSB formula, which is beyond current rigorous methods.
+\item \textbf{Upper bound for all $d$.} By the interpolation method $\alpha^*_d\le\alpha^{(1)}_d$ for every $d\ge3$ (Lelarge--Oulamara \cite{LO}; in this form \cite[(2)]{Har}).
+\item \textbf{Large $d$: solved.} J.~Ding, A.~Sly, N.~Sun \cite[Theorem~1]{DSS}: $\alpha^*_d=\alpha^{(1)}_d$ for $d\ge d_0$, where $d_0$ is an absolute constant that is not explicit.
 \end{itemize}
+
+\subsection*{Every $d\ge3$: a variational formula}
+For $\lambda>0$ let $Z_\lambda(G)=\sum_I\lambda^{|I|}$, where $I$ runs over the independent sets of the graph $G$ (the partition function of the hard-core model).
+\begin{theorem*}[Coja-Oghlan--Perkins {\cite[Theorem~1.4 and Corollary~1.5]{CP}}]
+For all $d\ge3$ and $\lambda>0$,
+\[
+\lim_{n\to\infty}\frac1n\,\E\log Z_\lambda(G_{n,d})=\Phi_{d,\lambda}:=\min_{\pi\in\mathcal D^*_\lambda}\int\mathcal B_{d,\lambda}(\mu)\,\pi(d\mu)
+\qquad\text{and}\qquad
+\alpha^*_d=\lim_{\lambda\to\infty}\lambda\,\bigl(\Phi_{d,\lambda+1}-\Phi_{d,\lambda}\bigr).
+\]
+\end{theorem*}
+\noindent Here $\mu$ runs over the measurable functions $[0,1]^2\to[0,\frac\lambda{1+\lambda}]$, where two functions at cut distance $0$ are identified, and
+\[
+\mathcal B_{d,\lambda}(\mu)=\E\Bigl[\log\Bigl(1+\lambda\int_0^1\prod_{j=1}^d\bigl(1-\mu(s,x_j)\bigr)\,ds\Bigr)-\frac d2\log\Bigl(1-\int_0^1\mu(s,x_1)\,\mu(s,x_2)\,ds\Bigr)\Bigr]
+\]
+with independent uniform $x_1,\dots,x_d\in[0,1]$. The set $\mathcal D^*_\lambda$ consists of the laws $\pi$ of random functions $\mu$ that are invariant, for all integers $N,M\ge0$, under the following operation: the variable $s$ is re-weighted with density proportional to
+\[
+\prod_{i=1}^N\Bigl(1+\lambda\prod_{j=1}^d\bigl(1-\mu(s,x_{i,j})\bigr)\Bigr)\prod_{i=1}^M\bigl(1-\mu(s,y_i)\,\mu(s,y'_i)\bigr),
+\]
+where $x_{i,j},y_i,y'_i$ are new independent uniform variables. One can think of $s$ as a pure state of the model and of $\mu(s,x)$ as the probability, in this state, that a vertex with one edge removed belongs to the random independent set. The density describes the effect of $N$ new vertices and $M$ new edges.
+\begin{itemize}
+\item \emph{A simpler form.} For $\lambda>1$ and every graph $G$ on $n$ vertices, $\alpha(G)\log\lambda\le\log Z_\lambda(G)\le n\log2+\alpha(G)\log\lambda$. So $|\Phi_{d,\lambda}/\log\lambda-\alpha^*_d|\le\log2/\log\lambda$, and $\alpha^*_d=\lim_{\lambda\to\infty}\Phi_{d,\lambda}/\log\lambda$.
+\item \emph{Relation to \textup{(1)}.} Laws built from Poisson--Dirichlet weights belong to $\mathcal D^*_\lambda$. As $\lambda\to\infty$ they give again $\alpha^*_d\le\alpha^{(1)}_d$.
+\item \emph{Misprint.} The formulas above are those of the accepted version of \cite{CP}. In arXiv:1808.03440 the second term of $\mathcal B_{d,\lambda}$ has the wrong sign.
+\item \emph{Why only partially solved.} The question asks for the value of the limit (``the existence of this limit, but not its value''). The formula is exact, but we do not know of a number for any $d$ that was derived from it. The authors write: ``The formula in Corollary~1.5 may not be easy to evaluate; in particular, it may be difficult to obtain a numerical estimate for a given value of~$d$.''
+\end{itemize}
+The statement, its match with the question and the deduction of the formula for $\alpha^*_d$ from the first formula were checked independently twice by this project (record: \texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_N197.md}).
+
+\subsection*{Small $d$: bounds}
+\begin{itemize}
+\item \textbf{Upper bounds.} For every $d\ge3$ and $r\ge1$ the $r$-step replica-symmetry-breaking formula is an upper bound for $\alpha^*_d$ \cite[Theorem~3]{LO} (explicitly in \cite[Theorem~2.2]{Har}). V.~Harangi \cite{Har} obtains rigorous bounds from it, with $r$ between $2$ and $5$, for each $3\le d\le19$. They are smaller than $\alpha^{(1)}_d$, so $\alpha^*_d<\alpha^{(1)}_d$ for these $d$. For $d=3$,
+\[
+\alpha^*_3\le0.45078521\quad(r=5),\qquad\text{compared with the one-step bound }0.45085966,
+\]
+and he conjectures $\alpha^*_3=0.45078\ldots$. For $d\ge20$ the equality $\alpha^*_d=\alpha^{(1)}_d$ is conjectured.
+\item \textbf{Lower bounds.} For $d=3$: $\alpha^*_3\ge0.4361$ rigorously (Cs\'oka--Gerencs\'er--Harangi--Vir\'ag \cite{CGHV}); $0.4453$ (Cs\'oka \cite{Cso}), a bound that Harangi's Table~3 marks as not fully rigorous because it requires computer simulation or estimation. B.~Gerencs\'er and V.~Harangi \cite{GH} give explicit lower bounds for every given $d$ by the second moment method and local improvements; they are the best known ones for every $d\ge10$. By an inequality of J.~Salez \cite[Proposition~1]{Sal} the mean independence ratio of finite random graphs (in the configuration model) is a lower bound for $\alpha^*_d$ up to an explicit error of order $\sqrt{d\log(1+dn)/n}$.
+\end{itemize}
+
+\subsection*{Claimed, unrefereed (not counted)}
+D.~Goel \cite{Goe26} (preprint of 15~December 2026; automated assistance disclosed by the author), Theorem~1.2(iii), claims the hierarchical formula of M\'ezard and Parisi for every $d\ge3$: then $\alpha^*_d$ would be the infimum of the $r$-step bounds over all $r$. No numerical value is given. This project has not checked the proof. For related models with Poisson degrees (random $K$-SAT, the antiferromagnetic Potts model on Erd\H{o}s--R\'enyi graphs) D.~Panchenko \cite{Pan,PanP} proves the hierarchical formula for the free energy in two recent preprints (automated assistance disclosed by the author). They do not treat random regular graphs.
+
+\subsection*{What remains open}
+\begin{itemize}
+\item[(i)] The value of $\alpha^*_d$ for every $3\le d<d_0$. In particular, for $d=3$ only $0.4361\le\alpha^*_3\le0.45078521$ is known.
+\item[(ii)] Whether $\alpha^*_d$ is the infimum of the $r$-step bounds over all $r$ (called ``a challenging open problem'' in \cite{LO}, claimed in \cite{Goe26}). For $d\ge d_0$ this follows from \cite{DSS}.
+\item[(iii)] Whether $\alpha^*_d=\alpha^{(1)}_d$ for $20\le d<d_0$, and an explicit value of $d_0$.
+\end{itemize}
+\noindent\emph{Statements of openness after \cite{CP}.} Harangi \cite{Har} (2023) mentions that ``a variational formula is obtained for $\alpha^*_d$'' in \cite{CP} and writes: ``Determining $\alpha^*_d$ is a major challenge of the area.'' Gerencs\'er and Harangi \cite{GH} (version of 10~December 2026): ``Determining the asymptotic independence ratio of random regular graphs is a key challenge in the area of sparse random graphs.''
 
 \section{Our progress}
 No progress yet.
@@ -66,10 +113,15 @@ No progress yet.
 \bibitem{BGT} M.~Bayati, D.~Gamarnik, P.~Tetali, \emph{Combinatorial approach to the interpolation method and scaling limits in sparse random graphs}, Proc.\ 42nd ACM Symposium on Theory of Computing (2010), 105--114; journal version Ann.\ Probab.\ \textbf{41} (2013), no.~6, 4080--4115.
 \bibitem{FL} A.~M.~Frieze, T.~\L{}uczak, \emph{On the independence and chromatic numbers of random regular graphs}, J.\ Combin.\ Theory Ser.\ B \textbf{54} (1992), 123--132.
 \bibitem{DSS} J.~Ding, A.~Sly, N.~Sun, \emph{Maximum independent sets on random regular graphs}, Acta Math.\ \textbf{217} (2016), no.~2, 263--340; arXiv:1310.4787.
-\bibitem{Har} V.~Harangi, \emph{Improved replica bounds for the independence ratio of random regular graphs}, arXiv:2204.01353 (v4, 2022).
+\bibitem{CP} A.~Coja-Oghlan, W.~Perkins, \emph{Spin systems on Bethe lattices}, Comm.\ Math.\ Phys.\ \textbf{372} (2019), no.~2, 441--523, DOI 10.1007/s00220-019-03544-y; arXiv:1808.03440.
+\bibitem{LO} M.~Lelarge, M.~Oulamara, \emph{Replica bounds by combinatorial interpolation for diluted spin systems}, J.\ Stat.\ Phys.\ \textbf{173} (2018), no.~3--4, 917--940; arXiv:1708.02457.
+\bibitem{Har} V.~Harangi, \emph{Improved replica bounds for the independence ratio of random regular graphs}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~3, Paper No.~60; arXiv:2204.01353.
 \bibitem{CGHV} E.~Cs\'oka, B.~Gerencs\'er, V.~Harangi, B.~Vir\'ag, \emph{Invariant Gaussian processes and independent sets on regular graphs of large girth}, Random Structures Algorithms \textbf{47} (2015), no.~2, 284--303.
 \bibitem{Cso} E.~Cs\'oka, \emph{Independent sets and cuts in large-girth regular graphs}, arXiv:1602.02747 (2016).
-\bibitem{GH} B.~Gerencs\'er, V.~Harangi, \emph{Boosted second moment method in random regular graphs}, arXiv:2510.12600 (2025).
-\bibitem{Goe26} D.~Goel, \emph{M\'ezard--Parisi's (2001) spin-glass formula holds and gives exact Max-Cut on random regular graphs}, Hexagon preprint 2612.02323v1 (15 Dec 2026), \url{https://hexagonmath.org/abs/2612.02323v1}; also Zenodo, DOI 10.5281/zenodo.25230913 (v2, 17 Dec 2026). Overwhelmingly AI-generated by its own statement; unrefereed.
+\bibitem{GH} B.~Gerencs\'er, V.~Harangi, \emph{Revisiting the second moment method for the independence ratio of random regular graphs}, arXiv:2510.12600 (2025; version~4 of 10~December 2026; earlier title: \emph{Boosted second moment method in random regular graphs}).
+\bibitem{Sal} J.~Salez, \emph{The interpolation method for random graphs with prescribed degrees}, Combin.\ Probab.\ Comput.\ \textbf{25} (2016), no.~3, 436--447; arXiv:1404.6647.
+\bibitem{Goe26} D.~Goel, \emph{M\'ezard--Parisi's (2001) spin-glass formula holds and gives exact Max-Cut on random regular graphs}, Hexagon preprint 2612.02323v1 (15~December 2026), \url{https://hexagonmath.org/abs/2612.02323v1}; also DOI 10.5281/zenodo.25230913. Not refereed; automated assistance disclosed by the author.
+\bibitem{Pan} D.~Panchenko, \emph{The M\'ezard--Parisi formula}, arXiv:2610.39545 (2026); preprint.
+\bibitem{PanP} D.~Panchenko, \emph{The M\'ezard--Parisi formula for diluted Potts models}, arXiv:2611.20345 (2026); preprint.
 \end{thebibliography}
 \end{document}

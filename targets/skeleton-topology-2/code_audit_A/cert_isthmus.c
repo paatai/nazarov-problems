@@ -10,8 +10,8 @@
    two open half circles, both end at the simple zero 1, the bulb is the unit disc and contains exactly b_1..b_n.
    Steps: (i) on [0,t0]: S >= -t0*sup L1 and cot is large; (ii) on [t0,pi-t1]: grid, q >= q(grid) - L1*h;
    (iii) on [pi-t1,pi]: S' <= S'(pi) + t1*sup L2 < 0 and the cot term decreases, q(pi) = 0.
-   Rounding: every term is computed with relative error < 1e-14, so a sum of n terms has an absolute error
-   < 1e-12 * (sum of absolute values); this is subtracted.  The b_j are the doubles read from the file (exact dyadics);
+   Rounding: a term 2q/d2 is computed with an absolute error < 1e-14 (|2q/d2| + 2 rho/d2), so the sum has an absolute
+   error < 1e-12 (sum of absolute values + L1); this is subtracted.  The b_j are the doubles read from the file (exact dyadics);
    the lower half of the set is DEFINED as the conjugate of the upper half.                                          */
 #include <stdio.h>
 #include <stdlib.h>
@@ -44,7 +44,7 @@ int main(int argc, char **argv) {
   /* (ii) */
   double th = t0, mn = INFINITY; long cnt = 0; double h = 1e-3;
   while (th < pi - t1) { 
-    for (;;) { ev(th, h); double v = S - 1e-12 * Sa + (0.5 / tan((th + h) / 2)) * 1.0 - 1e-12; if (th + h > pi) v = S - 1e-12 * Sa - 1e-12 - 1.0 * h; double low = v - L1 * h; if (low > 0) { if (v - L1 * h < mn) mn = v - L1 * h; break; } h /= 2; if (h < 1e-12) { printf("FAILED at theta = %.12f\n", th); return 1; } }
+    for (;;) { ev(th, h); double er = 1e-12 * (Sa + L1 + 1), v = S - er + 0.5 / tan((th + h) / 2); if (th + h > pi) v = S - er - h; double low = v - L1 * h; if (low > 0) { if (v - L1 * h < mn) mn = v - L1 * h; break; } h /= 2; if (h < 1e-12) { printf("FAILED at theta = %.12f\n", th); return 1; } }
     th += h * (1 - 1e-9); h *= 1.6; cnt++; }
   printf("(ii)  q > 0 on [t0,pi-t1]: yes, %ld steps, smallest certified lower bound %.3e\n", cnt, mn);
   printf("%s\n", ok ? "VERIFIED: loop saddle at -1 with exactly n zeros in the bulb" : "NOT VERIFIED"); return 0;

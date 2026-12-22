@@ -596,7 +596,7 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally symmetric convex body K; C does not depend on K. Hence ‖M₀f‖_p ≥ A‖f‖_p with A = A(n,p) > 1 (Lerner''s inequality). The same proof covers n = 1, 2 and all 1 < p < ∞. For balls and n ≥ 3 the range is sharp: the inequality fails for every p ≥ n/(n−2); so for balls it holds if and only if n ≤ 2 or p < n/(n−2). Proof: if a set has density δ in a ball, then a number of iterates of M₀ that depends only on n and δ makes its indicator function at least c·δ^((n−2)/n) on the whole ball (number of visits of a random walk; averages over the heat kernel, or over small copies of K); a covering argument and integration over level sets give ‖M₀^N f‖_p ≥ 2‖f‖_p for some N = N(n,p), and subadditivity passes from the iterates to M₀. Known before: n = 1 (Ivanisvili–Zbarsky for p < 2, Pérez Lázaro), n = 1, 2 for every K, with constants depending on K (Zbarsky), n ≥ 3 with p close to 1, and the failure for p > n/(n−2) (the source; Korry). New as far as we can tell: the whole range 1 < p < n/(n−2) for n ≥ 3; for n = 2 the independence of K, which Zbarsky called likely; and the failure at p = n/(n−2) (an earlier remark of this project). Open: for n ≥ 3 and bodies K other than ellipsoids, the supremum of the exponents for which the inequality holds (a question of Zbarsky; it is at least n/(n−2))'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally symmetric convex body K; C does not depend on K. Hence ‖M₀f‖_p ≥ A‖f‖_p with A = A(n,p) > 1 (Lerner''s inequality). The same proof covers n = 1, 2 and all 1 < p < ∞. For balls and n ≥ 3 the range is sharp: the inequality fails for every p ≥ n/(n−2); so for balls it holds if and only if n ≤ 2 or p < n/(n−2). Proof: if a set has density δ in a ball, then a number of iterates of M₀ that depends only on n and δ makes its indicator function at least c·δ^((n−2)/n) on the whole ball (number of visits of a random walk; averages over the heat kernel, or over small copies of K); a covering argument and integration over level sets give ‖M₀^N f‖_p ≥ 2‖f‖_p for some N = N(n,p), and subadditivity passes from the iterates to M₀. Other bodies K, n ≥ 3 (also verified): let p₀(K) be the supremum of the exponents for which the inequality holds, and q₀(K) the infimum of the exponents p for which M₀ has a nonzero fixed point in L^p (both introduced by Zbarsky). The inequality holds if and only if p < p₀(K), and 1 + (2/n)q₀(K) ≤ p₀(K) ≤ q₀(K); so p₀(K) > n/(n−2) if and only if q₀(K) > n/(n−2), for example for the cube. The two exponents can differ: for the cylinder K = B^{n−1}×[−1,1] and n ≥ 20000, p₀(K) ≤ (n−1)/(n−3) < q₀(K), so on an interval of exponents there are no fixed points and the inequality fails. Known before: n = 1 (Ivanisvili–Zbarsky for p < 2, Pérez Lázaro), n = 1, 2 for every K (Zbarsky), n ≥ 3 with p close to 1, the failure for p > n/(n−2) (the source; Korry), and q₀(K) ≥ n/(n−2), with strict inequality for generic K (Zbarsky). For n = 2 a constant independent of K follows from Zbarsky''s theorem by compactness. New as far as we can tell: the whole range 1 < p < n/(n−2) for n ≥ 3; the failure at p = n/(n−2) (an earlier remark of this project); the results on other bodies. Open: p₀(K) for any K with q₀(K) > n/(n−2), for example for the cube; whether p₀(K) = q₀(K) for the cube, or for all K in ℝ³; whether q₀(K) = n/(n−2) only for ellipsoids (Zbarsky)'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: S. Zbarsky, J. Geom. Anal. 31 (2021); proves n = 1, 2 for all p and all symmetric convex K
@@ -620,13 +620,13 @@ problems:
   - Lerner's inequality
   - lower norm bounds
   - iterated maximal functions
+  - fixed points of maximal operators
   - superharmonic functions
+  - Harnack inequality
   - random walks
-  - hitting probabilities
   - log-concave densities
   - convex bodies
-  recorded: '2026-12-21 22:10 PT'
-  recorded_commit: '23d0bfc4'
+  recorded: '2026-12-21 23:33 PT'
 - id: N024
   slug: is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu
   title: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
@@ -1200,20 +1200,33 @@ problems:
   source: 'Nazarov–Tolsa–Volberg, On the uniform rectifiability of AD regular measures with bounded Riesz transform operator: the case of codimension 1, Acta Mathematica 213, no. 2, 237-321 (2014), arXiv:1212.5229'
   source_short: Nazarov–Tolsa–Volberg
   year: 2012
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: '"Riesz transforms and uniform rectifiability in higher codimension", DOI 10.83295/x64v-efgw (dated 24 Sep 2026, released 6 Oct 2026, one version, 56 pp.; preprint, unrefereed; no human author is named; automated assistance disclosed by the authors), Theorem 1.3: let d ≥ 4 and 2 ≤ n ≤ d − 2 be integers and let μ be an n-AD-regular Radon measure on ℝ^d whose hard truncations of the n-Riesz transform are bounded on L²(μ) with one constant C_R; then μ is uniformly n-rectifiable, with constants that depend only on d, n, C_AD and C_R. This answers the question completely. The complete proof was checked independently twice by this project, line by line (2026-12-21; catalog/recheck/deep_check_N046_A.md and catalog/recheck/deep_check_N046_B.md); no gap found. The status does not rest on a computation or on the machine-checked formalization of the theorem, which was not used. The only deep external input is the theorem of David and Semmes (1993) that the bilateral weak geometric lemma implies uniform rectifiability. No objection is known (21 Dec 2026). The curator is not an author.'
+  our_status: 'found already solved in the literature (preprint of September 2026 without named human authors, Theorem 1.3; proof checked independently twice by this project). For integers 2 ≤ n ≤ d − 2, every n-AD-regular measure μ on ℝ^d whose n-Riesz transform is bounded on L²(μ) is uniformly n-rectifiable, with constants that depend only on the data. No result of our own. Not covered: measures without lower regularity (N050, N037) and the classification of reflectionless measures (N051, N052)'
   openness_file: catalog/openness/B_riesz.md
-  status_refs:
-  - label: '''Riesz transforms and uniform rectifiability in higher codimension'', unrefereed 2026 preprint; claims a solution'
+  solution_refs:
+  - label: Riesz transforms and uniform rectifiability in higher codimension, DOI 10.83295/x64v-efgw (2026; preprint, no human author named)
     url: https://doi.org/10.83295/x64v-efgw
-    locator: Thm 1.3
+    locator: 'Theorem 1.3 (proof: Propositions 2.2, 2.3, Theorem 6.4, Proposition 7.2)'
+  status_refs:
   - label: A. Mas, X. Tolsa, J. Eur. Math. Soc. 16 (2014); all n, assuming the ρ-variation of the Riesz transform is bounded
     url: https://doi.org/10.4171/jems/487
     locator: Thm 1.3
-  - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists the problem as open just before the claim
+  - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists the problem as open, before the solution
     url: https://doi.org/10.1137/25M1804054
     locator: Question 4.4
+  - label: M. Cao, arXiv preprint (December 2026); extends the method to Heisenberg groups
+    url: https://arxiv.org/abs/2612.21895
+  short_title: 'The David–Semmes problem in codimension > 1: an AD-regular measure with bounded n-Riesz transform is uniformly n-rectifiable'
+  keywords:
+  - David–Semmes problem
+  - Riesz transforms
+  - uniform rectifiability
+  - AD-regular measures
+  - higher codimension
+  - bilateral weak geometric lemma
+  - blow-up
+  - fractional Laplacian
 - id: N047
   slug: maximum-principle-for-riesz-transforms-below-cod
   title: Maximum principle for Riesz transforms below codimension 1
@@ -2302,20 +2315,44 @@ problems:
   source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
   source_short: Nazarov–Polterovich–Sodin
   year: 2004
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Three manuscripts without named human authors, dated 23 Sep 2026 and public since 6 Oct 2026 (preprints, unrefereed; automated assistance disclosed by the authors). (1) "Sharp nodal length on smooth surfaces", DOI 10.83295/hjra-nn68, Theorem 1.1: on every closed connected C^∞ surface (M,g) the nodal set Z of every real Laplace eigenfunction with eigenvalue λ > 0 has length at most C(M,g)√λ; Theorem 5.5: the mean growth exponent at the scale λ^{−1/2} is bounded, which gives the bounded mean doubling asked for by Nazarov, Polterovich and Sodin, with a constant depending on the metric. (2) "Smooth counterexamples to Yau''s nodal upper bound in dimensions three and four", DOI 10.83295/duty-da3s, Theorem 1.1: every C^∞ neighbourhood of the round metric on S³ contains a metric with eigenfunctions u_j, λ_j → ∞, such that H²(Z(u_j))/√λ_j → ∞; products with closed manifolds give a counterexample in every dimension n ≥ 3; Theorem 1.2: S²×T². (3) "Power-law violations of Yau''s nodal upper bound", DOI 10.83295/pfjx-26d3, Theorem 1.1 and Corollary 5.6: in every dimension n ≥ 5 there are a metric and ε₀ > 0 with H^{n−1}(Z(u_j))/λ_j^{1/2+ε₀} → ∞. Each proof was read line by line, independently, by two readers of this project (2026-12-21; catalog/recheck/deep_check_N086_A.md for all parts, deep_check_N086_B2.md for n = 2, deep_check_N086_B3.md for n ≥ 3); no gap found. For n = 2 a refereed theorem of Roy-Fortin (Anal. PDE 8 (2015), Theorem 2.1.1) is used; one step of its printed proof needs a repair, which is given in deep_check_N086_B2.md together with an independent proof of the bound that is used. The proofs do not rest on a computation or on a formalization. No specialist has publicly reported a check (December 2026).'
+  our_status: 'found already solved in the literature (three preprints of 2026 without named human authors; proofs checked independently twice by this project). Yau''s upper bound H^{n−1}(Z) ≤ C(M,g)√λ for the nodal set Z of a Laplace eigenfunction is true on every closed smooth surface, where also the mean doubling exponent at the wavelength scale is bounded (with a constant that has to depend on the metric), and it is false for smooth metrics in every dimension n ≥ 3; for n ≥ 5 even λ^{1/2+ε₀} is exceeded, with a tiny ε₀ > 0. Open for smooth metrics in dimension n ≥ 3: the optimal power of λ (for n = 3, 4 also whether any power is lost), metrics of Gevrey class, generic metrics, and which manifolds carry counterexamples'
   openness_file: catalog/openness/C2_nodal.md
-  status_refs:
-  - label: manuscript without named human authors, 6 October 2026 (unrefereed; automated assistance disclosed); claims Yau's upper bound on every closed smooth surface
+  solution_refs:
+  - label: Sharp nodal length on smooth surfaces, manuscript without named human authors, 6 October 2026 (preprint; automated assistance disclosed by the authors)
     url: https://doi.org/10.83295/hjra-nn68
-    locator: Thm 1.1
-  - label: manuscripts from the same source, 6 October 2026 (unrefereed; automated assistance disclosed); claim counterexamples to Yau's upper bound in every dimension n ≥ 3
+    locator: 'n = 2: Theorem 1.1; Theorem 5.5 (mean growth)'
+  - label: Smooth counterexamples to Yau's nodal upper bound in dimensions three and four, same source, 6 October 2026 (preprint; automated assistance disclosed by the authors)
     url: https://doi.org/10.83295/duty-da3s
-    locator: Thms 1.1–1.2 (dimensions 3, 4); DOI 10.83295/pfjx-26d3 (dimension 5 and higher)
-  - label: G. Xie, C. Zhang, arXiv preprint (2026); the analogous bound for Steklov eigenfunctions on smooth surfaces, a different theorem; the introduction relies on the claimed counterexamples
+    locator: 'n ≥ 3: Theorem 1.1 (S³) and products; Theorem 1.2 (S²×T²)'
+  - label: Power-law violations of Yau's nodal upper bound, same source, 6 October 2026 (preprint; automated assistance disclosed by the authors)
+    url: https://doi.org/10.83295/pfjx-26d3
+    locator: 'n ≥ 5: Theorem 1.1 (S⁴×S¹), Corollary 5.6'
+  status_refs:
+  - label: A. Logunov, Ann. of Math. 187 (2018), 221–239; the bound Cλ^{α(n)} for smooth metrics in every dimension (the best known upper bound for n ≥ 3)
+    url: https://doi.org/10.4007/annals.2018.187.1.4
+    locator: Thm 6.2 of arXiv:1605.02587
+  - label: G. Roy-Fortin, Anal. PDE 8 (2015), 223–255; nodal length and mean growth on surfaces; the local length bound used for n = 2
+    url: https://doi.org/10.2140/apde.2015.8.223
+    locator: Thm 2.1.1
+  - label: L. Li, arXiv preprint (2026, version 2); Gevrey metrics of order s, bound Cλ^{p/2} with p < min(s, P_n); improves H. Hezari, Comm. Math. Phys. 404 (2023)
+    url: https://arxiv.org/abs/2611.37097
+    locator: Thms 2.1, 2.2
+  - label: G. Xie, C. Zhang, arXiv preprint (2026); the analogous bound for Steklov eigenfunctions on smooth surfaces, a different theorem
     url: https://arxiv.org/abs/2610.28391
     locator: Thm 1.1
+  short_title: Yau's upper bound C√λ for nodal sets of Laplace eigenfunctions - true on every closed smooth surface, false for smooth metrics in every dimension n ≥ 3
+  keywords:
+  - nodal sets
+  - Yau's conjecture
+  - Laplace eigenfunctions
+  - nodal length
+  - doubling exponent
+  - smooth metrics
+  - counterexamples
+  - Carleman estimates
+  - quasi-symmetry
 - id: N087
   slug: improve-c-15-in-the-exponential-concentration-of
   title: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$
@@ -2916,17 +2953,38 @@ problems:
   source: 'Nazarov–Petrov–Ryabogin–Zvavitch, A remark on the Mahler conjecture: local minimality of the unit cube, Duke Math. J. 154, no. 3 (2010), 419-430, arXiv:0905.0867'
   source_short: Nazarov–Petrov–Ryabogin–Zvavitch
   year: 2009
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Positive answer in every dimension. "The symmetric Mahler conjecture and its equality cases", manuscript without named human authors, dated 22 September 2026, made public on 6 October 2026, version 1, 26 pp., DOI 10.83295/35f2-3xu3 (unrefereed; automated assistance disclosed by the authors), Theorem 1.1: for every integer n ≥ 1 and every origin-symmetric convex body K ⊂ ℝⁿ, |K||K°| ≥ 4ⁿ/n!, with equality if and only if K is an invertible linear image of a Hanner polytope. The complete proof (Sections 2–8) was read independently by two readers of this project, line by line, the inequality as well as the equality cases (2026-12-21; catalog/recheck/deep_check_N106_A.md and catalog/recheck/deep_check_N106_B.md); no gap found. The inequality uses only textbook facts; the equality cases use in addition Corollary 7.4 of A. B. Hansen and Å. Lima, Acta Math. 146 (1981), whose statement was compared with the source. The status does not rest on a computation or on the machine-checked formalization that accompanies the manuscript. No objection was found (December 2026). The curator is not an author.'
+  our_status: 'found already solved in the literature (manuscript without named human authors, 22 September 2026, version 1, Theorem 1.1; proof checked independently twice by this project). For every n and every origin-symmetric convex body K ⊂ ℝⁿ, |K||K°| ≥ 4ⁿ/n!, with equality exactly for the invertible linear images of Hanner polytopes. Before, this was known for n ≤ 3, for unconditional bodies, for zonoids and near Hanner polytopes; for all symmetric K only |K||K°| ≥ (π/4)ⁿ·4ⁿ/n! (Kuperberg). No result of our own. Open, but not part of the problem: the conjecture for bodies without symmetry, |K||(K−z)°| ≥ (n+1)ⁿ⁺¹/(n!)², for n ≥ 4 (claimed in an unrefereed manuscript that was not checked here), and a stability estimate with an explicit constant for n ≥ 3'
   openness_file: catalog/openness/D_convex.md
-  status_refs:
-  - label: '''The symmetric Mahler conjecture and its equality cases'', unrefereed 2026 preprint with Lean 4 formalization — claims all dimensions, equality only for Hanner polytopes'
+  solution_refs:
+  - label: The symmetric Mahler conjecture and its equality cases (2026; manuscript without named human authors, version 1, unrefereed)
     url: https://doi.org/10.83295/35f2-3xu3
-    locator: Thm 1.1
-  - label: H. Iriyeh, M. Shibata, Duke Math. J. 169 (2020) — proves the case n = 3
+    locator: 'Theorem 1.1 (proof: Lemmas 3.1, 4.1, 5.1, 5.2, Prop. 6.1, Cor. 6.2; equality: Props. 7.1, 8.1, 8.4)'
+  - label: A. B. Hansen, Å. Lima, Acta Math. 146 (1981), 1–23; the classification theorem used for the equality cases
+    url: https://doi.org/10.1007/BF02392457
+    locator: Corollary 7.4
+  status_refs:
+  - label: H. Iriyeh, M. Shibata, Duke Math. J. 169 (2020); the case n = 3
     url: https://doi.org/10.1215/00127094-2019-0072
     locator: Thm 1.1
+  - label: J. Kim, J. Funct. Anal. 266 (2014); strict local minimality of every Hanner polytope, with a linear gain
+    url: https://doi.org/10.1016/j.jfa.2013.08.008
+    locator: Main theorem
+  - label: S. Chen, Y. Li, D. Xi, Z.-F. Xu, The Mahler conjecture in three dimensions, arXiv:2605.09334 (2026; preprint); bodies without symmetry, n = 3
+    url: https://arxiv.org/abs/2605.09334
+  short_title: 'Mahler''s conjecture for symmetric convex bodies is true: |K||K°| ≥ 4ⁿ/n! in every dimension, with equality exactly for linear images of Hanner polytopes'
+  keywords:
+  - Mahler conjecture
+  - volume product
+  - polar body
+  - Hanner polytopes
+  - reverse Blaschke–Santaló inequality
+  - Bourgain–Milman inequality
+  - conformal map
+  - Lelong number
+  - complex Monge–Ampère mass
+  - three-ball intersection property
 - id: N107
   slug: fixed-and-periodic-points-of-the-intersection-bo
   title: fixed and periodic points of the intersection body operator (Lutwak; FNRZ)
@@ -5350,7 +5408,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact values for d = 4 and d = 6. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift of the free group F₂ on [0,1]^{F₂} has measurable chromatic number 3 (colourings defined almost everywhere). This answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative. By a theorem of L. Bowen on weak isomorphism of Bernoulli shifts it also answers Problem 1.1 of the AIM problem list "Descriptive graph theory", which asks for the measurable chromatic number of the shift of F₂ on 2^{F₂} with the coin-flip measure ("It is either 3 or 4"): it is 3. Moreover χ_IID(T_6) = 4, so the number for F₃ is 4 (Problem 6.61 of the Kechris–Marks survey asks for the number for every F_n), and χ_IID(T_5) ∈ {3, 4}. Method: the greedy rule with forced colours of Achlioptas–Moore, Shi–Wormald and Thornton, but with the vertices treated one after the other in the order of independent uniform times. On a tree this makes no errors, and it is well defined on the infinite tree if x·g′(x) < g(x) on (0,1] for an explicit polynomial g (for d = 4 and k = 3 this says 1 − 12x² + 20x³ > 0). Lower bounds: a factor-of-i.i.d. proper k-colouring of T_d, even an approximate one, needs k(1 − 1/k)^{d/2} ≥ 1, hence at least 4 colours for d ≥ 6, 5 for d ≥ 10 and 6 for d ≥ 15. This is the first moment bound of Molloy and Reed for random regular graphs (Shi–Wormald 2007, Theorem 1.3) in the setting of factors, and it is known in substance (for three colours: Aronesty, preprint of December 2026). The exact colourings are new as far as we can tell. Open: whether χ_IID(T_5) is 3 or 4, and the exact values for d ≥ 7; asymptotically χ_IID(T_d) = (1 + o(1)) d/ln d is known (Bernshteyn; Rahman–Virág)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact values for d = 4 and d = 6, and an explicit upper bound for all d. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift of the free group F₂ on [0,1]^{F₂} has measurable chromatic number 3 (colourings defined almost everywhere). This answers Problem 4.1 of R. Thornton (2024), "Does F2 have a measurable 3-coloring?", in the affirmative. By a theorem of L. Bowen on weak isomorphism of Bernoulli shifts it also answers Problem 1.1 of the AIM problem list "Descriptive graph theory", which asks for the measurable chromatic number of the shift of F₂ on 2^{F₂} with the coin-flip measure ("It is either 3 or 4"): it is 3. Moreover χ_IID(T_6) = 4, so the number for F₃ is 4 (Problem 6.61 of the Kechris–Marks survey asks for the number for every F_n), and χ_IID(T_5) ∈ {3, 4}. For all degrees: χ_IID(T_d) ≤ k whenever k ≥ 3 and 3 ≤ d ≤ 1 + k ln k; moreover χ_IID(T_d) ∈ {4, 5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5, 6} for 10 ≤ d ≤ 13. Method: the greedy rule with forced colours of Achlioptas–Moore, Shi–Wormald and Thornton, but with the vertices treated one after the other in the order of independent uniform times. On a tree this makes no errors, and it is well defined on the infinite tree if x·g′(x) < g(x) on (0,1] for an explicit polynomial g (for d = 4 and k = 3 this says 1 − 12x² + 20x³ > 0); the bound for d = 13 uses a second method with a certificate in exact arithmetic. Lower bounds: a factor-of-i.i.d. proper k-colouring of T_d, even an approximate one, needs k(1 − 1/k)^{d/2} ≥ 1, hence at least 4 colours for d ≥ 6, 5 for d ≥ 10 and 6 for d ≥ 15. This is the first moment bound of Molloy and Reed for random regular graphs (Shi–Wormald 2007, Theorem 1.3) in the setting of factors, and it is known in substance (for three colours: Aronesty, preprint of December 2026). The exact colourings are new as far as we can tell. Open: whether χ_IID(T_5) is 3 or 4, which of the two values is right for 7 ≤ d ≤ 13, and the exact values for d ≥ 14; asymptotically χ_IID(T_d) = (1 + o(1)) d/ln d is known (Bernshteyn; Rahman–Virág)'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: A. Bernshteyn, Adv. Math. 353 (2019); upper bound (1 + o(1)) d/ln d, answering a question of Lyons and Nazarov
@@ -5374,7 +5432,7 @@ problems:
   target: fiid-three-colouring
   progress: partial
   result: partial
-  short_title: 'Factor-of-i.i.d. colourings of regular trees: the 4-regular tree needs exactly 3 colours (so the free group F₂ has a measurable 3-colouring), the 6-regular tree exactly 4'
+  short_title: 'Factor-of-i.i.d. colourings of regular trees: exactly 3 colours for degree 4 (so the free group F₂ has a measurable 3-colouring), exactly 4 for degree 6, and k colours for all degrees ≤ 1 + k ln k'
   keywords:
   - factor of i.i.d. processes
   - regular trees
@@ -5385,8 +5443,7 @@ problems:
   - greedy colouring algorithms
   - random regular graphs
   - entropy inequalities
-  recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '6cd191ba'
+  recorded: '2026-12-21 23:33 PT'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
@@ -5492,23 +5549,26 @@ problems:
   source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
   source_short: Lyons–Nazarov
   year: 2009
-  literature_status: UNCLEAR
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'No progress by this project yet. Literature: for every d ≥ 3 the limit α*_d is given by an exact variational formula, α*_d = lim_{λ→∞} λ(Φ_{d,λ+1} − Φ_{d,λ}), where Φ_{d,λ} is the free energy density of the hard-core model with fugacity λ, written as a minimum over laws of random functions on [0,1]² with an invariance property (Coja-Oghlan–Perkins, Comm. Math. Phys. 2019, refereed, Theorem 1.4 and Corollary 1.5; match with the question and deduction checked independently twice by this project). We do not know of a number for any d that was derived from it, and the question asks for the value. An explicit formula (one-step replica symmetry breaking) is proved for d ≥ d_0, where d_0 is not explicit (Ding–Sly–Sun, Acta Math. 2016). Open: the value of α*_d for 3 ≤ d < d_0, in particular α*_3, for which only 0.4361 ≤ α*_3 ≤ 0.45078521 is known; whether α*_d is the infimum of the r-step bounds over all r (claimed in an unrefereed preprint of December 2026, not checked by this project); whether the one-step formula is exact for 20 ≤ d < d_0'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: D. Goel, Hexagon preprint 2612.02323v1 (15 Dec 2026; overwhelmingly AI-generated by its own statement, unrefereed); claims the exact variational formula for every d ≥ 3
-    url: https://hexagonmath.org/abs/2612.02323v1
-    locator: Thm 1.2(iii), (1.16)
-  - label: J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); exact limit for d ≥ d_0
+  - label: A. Coja-Oghlan, W. Perkins, Comm. Math. Phys. 372 (2019); exact variational formula for every d ≥ 3, without a numerical value
+    url: https://doi.org/10.1007/s00220-019-03544-y
+    locator: Thm 1.4, Cor. 1.5
+  - label: J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); explicit formula for d ≥ d_0
     url: https://doi.org/10.1007/s11511-017-0145-9
     locator: Thm 1
   - label: V. Harangi, J. Stat. Phys. 190 (2023); replica-symmetry-breaking upper bounds for 3 ≤ d ≤ 19
     url: https://doi.org/10.1007/s10955-022-03062-7
     locator: Thm 2.2, Table 1
-  - label: E. Csóka, B. Gerencsér, V. Harangi, ..., Random Structures Algorithms 47 (2015); lower bound 0.4361 for d = 3
+  - label: E. Csóka, B. Gerencsér, V. Harangi, B. Virág, Random Structures Algorithms 47 (2015); lower bound 0.4361 for d = 3
     url: https://doi.org/10.1002/rsa.20547
     locator: Thm 1
+  - label: 'D. Goel, Hexagon preprint 2612.02323v1 (15 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author; not checked by this project): claims that α*_d is the infimum of the r-step bounds for every d ≥ 3'
+    url: https://hexagonmath.org/abs/2612.02323v1
+    locator: Thm 1.2(iii), (1.16)
 - id: N198
   slug: szegedy-s-conjecture-independent-set-densities-i
   title: 'Szegedy''s conjecture: independent-set densities in G_{n,d} = FIID densities on T_d'
@@ -5656,17 +5716,23 @@ problems:
   year: 2016
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'No progress by this project yet. Literature: T(n) is not bounded by a polynomial. For every fixed deletion probability q in (0,1), every error probability δ in (0,1) and every c < 1/(4 log 2), T(n) ≥ n^{c log log n} for all large n (manuscript without named human authors, 24 September 2026, Theorem 1.1; not refereed, automated assistance disclosed; complete proof checked independently twice by this project, no gap). On the other side T(n) is at most quasipolynomial: exp((1 − q)^{−7/3} (log₂ n)^C) traces suffice for every q < 1, with an absolute constant C (Burudgunte–Valiant–Wang, preprint of July 2026, Theorem 43; not refereed; complete proof checked independently twice by this project, correct up to routine additions). Open: the order of growth of log T(n), which lies between a multiple of (log n)(log log n) and a power of log n. A better upper bound, exp(O((log n)³ (log log n)⁶)) for fixed q, is stated in another manuscript without named human authors (5 October 2026); its proof has had only one reading by this project and is not counted'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: Z. Chase, Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021); lower bound Ω̃(n^{3/2})
-    url: https://doi.org/10.1214/20-aihp1089
-    locator: Thm 1
-  - label: Z. Chase, Proc. STOC 2021; upper bound exp(Õ(n^{1/5}))
-    url: https://doi.org/10.1145/3406325.3451118
-  - label: A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073 (unrefereed 2026 preprint); quasipolynomial upper bound
+  - label: 'Quantitative lower bounds for trace reconstruction, manuscript without named human authors (24 September 2026; not refereed; automated assistance disclosed; proof checked twice by this project): T(n) ≥ n^{c log log n} for every fixed q in (0,1) and every c < 1/(4 log 2), so T(n) is not polynomial'
+    url: https://doi.org/10.83295/x4x9-capg
+    locator: Thm 1.1
+  - label: 'A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073v1 (preprint of July 2026; not refereed; proof checked twice by this project): quasipolynomial upper bound for every q < 1'
     url: https://arxiv.org/abs/2607.04073
     locator: Thm 43
+  - label: 'A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction, manuscript without named human authors (5 October 2026; not refereed; automated assistance disclosed; only one reading by this project, not counted): exp(O((log n)³ (log log n)⁶)) traces for fixed q'
+    url: https://doi.org/10.83295/argy-99np
+    locator: Thm 1
+  - label: Z. Chase, Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021); best refereed lower bound Ω̃(n^{3/2})
+    url: https://doi.org/10.1214/20-aihp1089
+    locator: Thm 1
+  - label: Z. Chase, Proc. STOC 2021; best refereed upper bound exp(Õ(n^{1/5}))
+    url: https://doi.org/10.1145/3406325.3451118
 - id: N204
   slug: improved-beckner-inequalities-on-the-hamming-cub
   title: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2}

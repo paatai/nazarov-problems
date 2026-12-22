@@ -435,3 +435,14 @@ inequality fails for $p\ge\frac d{d-2}$. On the other hand every fixed point in 
 radii in suitable directions give $v(x)\ge c|x|^{-\beta}$ with $\beta<n-2-\frac2{n-1}$, so $v\notin L^p$ for $p\le\frac n\beta$, where $\frac n\beta>\frac{n-1}{n-3}$.
 The questions about $p_0(K)$ and $q_0(K)$ are from \cite{Zb}. Whether $p_0(K)=q_0(K)$ for all $K\subset\R^3$, or for the cube, is open.
 ```
+
+## Errata after the audit (21 December 2026, 23:31 PT)
+
+The hostile audit (`audit_hostile_A.md`, Part II) and the blind reconstruction (`blind_reconstruction_A2.md`, level 1) found no mathematical error. The text above is unchanged (md5 before this section: 7ede316cf8f14b9b45417c6c9f6b222d); it is to be read with the following corrections. The status line "not yet audited" is superseded by `AUDIT.md`.
+
+- **G1.** Lines 10, 25, 34, 55, 68, 77, 89, 101, 112, 269, 278, 289, 298, 309, 319, 329 and 339 of the raw file begin with a stray line number and a bar. These are not part of the text or of the formulas.
+- **G2.** Theorem 1(b): that the limit of the iterates M_0^N 1_K is a fixed point, and that it is minimal up to a factor, is due to Zbarsky (arXiv:1908.08487, Section 2). The exponents p_0(K), q_0(K) and the inequality q_0(K) ≥ n/(n−2), with strict inequality for generic K, are his as well.
+- **G3.** Section 11: to the works that cite Zbarsky's paper add J. Wu, arXiv:2612.32660v1 (19 December 2026), which cites it in passing.
+- **G4.** Sheet text: q_0(K) = ∞ if M_0 has no nonzero fixed point in any L^p, p < ∞ (that this never happens is not claimed); "is open" in the last sentence reads "is not known to us".
+- **G5.** The paragraph "What remains" of `constructor_A.md`, Section 15, is replaced on the sheet by the questions on p_0(K) for bodies with q_0(K) > n/(n−2), on p_0 = q_0 for the cube and for n = 3, and by Zbarsky's Question 4.
+- **Addition (blind reconstruction, 2.3).** The set of exponents for which the inequality holds is open. So the inequality holds if and only if p < p_0(K).

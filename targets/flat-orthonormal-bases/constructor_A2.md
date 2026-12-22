@@ -174,4 +174,56 @@ By (6.1), $\|b_{i,y}\|\le1$, and
 $$\sum_{i,y}|\langle v,b_{i,y}\rangle|^2\le C_6^{-2}\sum_i\frac{n_i}NC(K_i+1)\|v_i\|^2_{L^2(I_1)}\le C\max_i\frac{2n_i+L_i}N\,\|v\|^2\le C(K+1)\|v\|^2 .$$
 By (A1) $\mathcal H$ has an orthonormal basis $u_1,\dots,u_N$ with $|\langle u_j,b_{i,y}\rangle|\le C(K)N^{-1/2}$ for all $i,y,j$, i.e. $n_i^{1/2}|\langle(u_j)_i,a_{i,y}\rangle|\le C_6C(K)$. By (6.1) also $\|(u_j)_i\|_{L^2(I_1)}\le C_6$. So (6.2) gives $\sup_I|(u_j)_i|\le C'(K)$ for all $i$, and $\sup_I|u_j|\le r'C'(K)\le2kC'(K)$. This proves Theorem 7. Corollary 8 is the case $k=2$, $A_1=\{0\}$, $A_2=\{D\}$, $K=1$, $N=n+m$. $\square$
 
-*Remark 6.1.* The same proof with $b_{i,y}$ normalized by $\theta_i(n_i/N)^{1/2}$, $\theta_i\ge1$ as large as (6.1) and the Bessel bound allow, gives $\sup_I|u_j|\le C\sum_i((n_i+L_i)/N)^{1/2}\le C\sqrt{r}$ for the partition of Theorem 6 itself, for all $\Xi$. This is bounded if the sizes $n_i+L_i$ decay geometrically, but not for many groups of equal size.
+*Remark 6.1.* The same proof with $b_{i,y}$ normalized by $C_6^{-1}(K_i+1)^{-1/2}$ instead of $C_6^{-1}(n_i/N)^{1/2}$ gives, for every $\Xi$ and the partition of Theorem 6 into $r$ groups, an orthonormal basis in $L^2(3I)$ with $\sup_I|u_j|\le C\sum_i(\|(u_j)_i\|_{L^2(I_1)}+((n_i+L_i)/N)^{1/2})\le C'\sqrt r$. This is not bounded when there are many groups; for the inner product of $L^2(3I)$ the basis functions would have to be localized in few groups.
+
+## 7. Edge cases and sanity checks
+
+- $N=1$, $r=1$: $M_0$, $M_1$ come from the sets $E_0$, $E_1$ to the left and to the right of $\Xi$; $m_1=M_1-M_0$; everything is as in the general case.
+- *Multiple points.* They are treated exactly: $\Theta$ vanishes to order $\ge m(\xi)$, and (4.4), (4.7) are statements about jets. No limit argument is used.
+- *One multiple point.* $\Xi=\{0\}$ with multiplicity $n$: $\mathbb R\setminus E=(-\frac na,\frac na)$, of length $\frac{2n}a\le\frac{\pi n}a$; the density $g=\frac a\pi(1-\frac{n^2}{a^2t^2})^{1/2}$ for $|t|>\frac na$ satisfies (iii) and $\int q\,dt=\frac{2n}\pi+\frac{2n}\pi\int_1^\infty(1-(1-\tau^{-2})^{1/2})d\tau=\frac{2n}\pi+\frac{2n}\pi(\frac\pi2-1)=n$, in agreement with Step 6 of Proposition 2.1. Up to elementary factors $\Theta$ is then a Bessel function $J_n(a\zeta)$ times a function without influence on the picture. This is the phase-space picture of $\mathcal P_{n-1}$: local frequencies $\lesssim n$ in the interior of the interval.
+- *Two clusters $n=m$, $D=Kn$.* For $K\ge K_0$ the theorem gives the groups $\{0^{(n)}\}$, $\{D^{(n)}\}$ and the inequality $\|v_1\|^2_{L^2(I_1)}+\|v_2\|^2_{L^2(I_1)}\le C\|v_1+v_2\|^2_{L^2(3I)}$ with an absolute constant. The interval on the left cannot be replaced by $3I$: numerically the cosine of the angle between the two summands in $L^2(3I)$ tends to $1$ as $n\to\infty$ with $K$ fixed (boundary layers of width $\sim K^{-2}$ at the end points). So the loss of $\varepsilon$ in (b) is necessary.
+- *Why the groups must be allowed to have small density.* For $\Xi=\{0\}\cup\{2^i\text{ with multiplicity }\lfloor2^i/K\rfloor,\ i\le M\}$ the distance in $L^2(3I)$ from $1$ to the span of the other functions tends to $0$ as $M\to\infty$ for fixed $K$, although every gap is $\gtrsim K$ times the number of neighbouring points. So a rule that cuts at every gap which is long compared with the sizes of its two neighbours is wrong. Here the obstacle problem does the bookkeeping: (4.2) bounds only the *sum* of the diameters, and single groups may have $\operatorname{diam}\Xi_i\gg\#\Xi_i$; these are compensated by the logarithmic growth of $C_3(K)$ and by absorption.
+- *Numerics* (`code_A2/split_check.py`, not used). The obstacle problem was solved numerically for $a=\frac18$ ($\varepsilon=\frac14$), $\Xi$ was cut at the open gaps (without the correction by the $\lambda_k$), and the best constants in (b) were computed with 60 digits: for two clusters of 8 points at distances 200 and 400, for 26 random points in $[0,2600]$ and for 9 clusters of sizes $6,1,4,1,1,7,2,1,3$ with random gaps the constants for $J=I_1$ and $J=I$ were at most $1.000$, and $|\mathbb R\setminus E|$ was between $0.63$ and $0.68$ times the bound $\pi N/a$. For one point of multiplicity 12 the computed length of $\mathbb R\setminus E$ is $191.8$ (exact value $192$).
+
+## 8. Match with the sheet and what stays open
+
+Sheet N187, "Precise restatement": *Is there an absolute constant $C$ such that for every $N$ and all $\xi_1<\dots<\xi_N$ there exist a weight $w$ with $C^{-1}\mathbf 1_I\le w\le C\mathbf 1_{3I}$ and a basis of $H$ that is orthonormal in $L^2(w)$ and bounded by $C$ on $I$? (More generally one may allow any inner product $\langle\cdot,\cdot\rangle_*$ on $H$ with $C^{-1}\|v\|^2_{L^2(I)}\le\langle v,v\rangle_*\le C\|v\|^2_{L^2(3I)}$.)*
+
+- **Second form (any inner product): answered, yes** (Theorem 5), for all multisets. The source only speaks of "a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm", and it uses only the two inequalities; Theorem 5 gives exactly this. Same normalization ($e^{i\xi x}$, $I=[0,1]$).
+- **First form (a weight):** proved for frequency sets in $k$ intervals of total length $\le KN$ with constant $C(K)k$ and $w=\mathbf 1_{3I}$ (Theorem 7; $k=1$ is Theorem 3 of part A). In particular the "smallest open test case" of the sheet, two polynomial clusters, is settled for all sizes and all distances (Corollary 8). *Open:* a weight for general $\Xi$ (many groups).
+- The general inner product here is far from exotic: it is $\int_{I_1}|v|^2$ with the cross terms between different groups removed.
+
+## 9. Literature and novelty
+
+- The question: F. Nazarov, R. Oberlin, C. Thiele, Math. Res. Lett. 17 (2010), 529–545, §1. No later paper that treats it was found (searches of the first and second sweep in `catalog/recheck/`; see also part A, §10).
+- The obstacle problem for subharmonic functions/partial balayage is classical (for example B. Gustafsson, M. Sakai, and the theory of quadrature domains). Its use for entire functions of exponential type with a majorant is in the circle of ideas of the Beurling–Malliavin multiplier theorem (P. Koosis, *The Logarithmic Integral* I, II). Entire functions with prescribed zeros and a $\bar\partial$-correction are standard in interpolation theory (K. Seip, *Interpolation and Sampling in Spaces of Analytic Functions*, AMS 2004).
+- "Clustered" Ingham inequalities with divided differences (C. Baiocchi, V. Komornik, P. Loreti, Acta Math. Hungar. 97 (2002); S. Avdonin, W. Moran, 2001) assume a uniform bound for the number of points per unit length and have constants depending on it. We did not find a statement like Theorem 6, in which the constant is independent of the multiplicities and of $N$.
+- Theorem 1 and Theorem 2 of part A: see part A, §10.
+
+## 10. Steps an auditor should attack hardest
+
+1. Proposition 2.1, Step 4: the inequality $V(\beta+iy)\le a|y|$ at every contact point (sub-mean value property in circles of all radii plus the Herglotz formula). Everything rests on it.
+2. Proposition 2.1, Step 6: $\int q\,dt\le N$ (the only place where maximality of $s_*$ is used quantitatively, through the competitor $s_0$).
+3. Proposition 2.1, Step 5: absolute continuity and the bound $g\le a/\pi$ (needed for the lower bound of the density of $\omega$ and for the uniform atomization).
+4. Proposition 3.1: the identity (3.2) off the real line and its use on vertical lines.
+5. §4: $M_j$ is entire although $\chi_j'$ is only a bounded measurable function; the zeros of $M_j-\mathbf 1_{l\le j}$ with multiplicity; the bound (4.6) uses that all $|E_j|$ are equal to $1/a$ and that the $E_j$ are disjoint.
+6. (4.2): only the sum of the diameters is bounded; §5 uses it only through $\sum_in_i\max(1,L_i/n_i)\le41N$.
+7. (A1): the growth $C_1(B)=O(\log^4B)$ claimed in a remark of part A; §5 needs only $C_1(B)^2\le CB$.
+
+## 11. Proposed sheet text (LaTeX)
+
+```latex
+\textbf{Answer: yes, if a general inner product is allowed (constructor, audit pending).}
+There is an absolute constant $C$ such that for every $N$ and every multiset $\Xi$ of $N$ real
+frequencies the space $H(\Xi)$ carries an inner product with
+$C^{-1}\|v\|^2_{L^2(I)}\le\langle v,v\rangle_*\le C\|v\|^2_{L^2(3I)}$ and an orthonormal basis for it that is
+bounded by $C$ on $I$. This is the perturbation of the inner product asked for in the source. The inner
+product is $\sum_i\int_{I_1}v_i\bar u_i$, $I\subset I_1\subset3I$, for a partition of $\Xi$ into consecutive
+groups $\Xi_i$ with $\sum_i\operatorname{diam}\Xi_i\le CN$ for which
+$\sum_i\|v_i\|^2_{L^2(J)}\le C\|v\|^2_{L^2(J^\varepsilon)}$ and
+$\|v\|^2_{L^2(J)}\le C\sum_i\|v_i\|^2_{L^2(J^\varepsilon)}$, $\varepsilon=\frac14$.
+The groups come from the largest subharmonic minorant of $a|\mathrm{Im}\,\zeta|-\sum_{\xi\in\Xi}\log|\zeta-\xi|$.
+For the version with a weight: if $\Xi$ lies in $k$ intervals of total length $\le KN$, then $L^2(3I)$ itself has
+an orthonormal basis of $H(\Xi)$ bounded by $C(K)k$ on $I$; in particular two polynomial clusters of any sizes at
+any distance have a $C$-good pair with $w=\mathbf 1_{3I}$. A weight for general $\Xi$ is still open.
+```

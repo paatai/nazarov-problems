@@ -4,7 +4,3 @@ n = 300 zeros in the disc, max |b_j| = 0.980000
 (i)   q > 0 on (0,t0], t0 = 1.250e-03
 (ii)  q > 0 on [t0,pi-t1]: yes, 529 steps, smallest certified lower bound 6.103e-03
 VERIFIED: loop saddle at -1 with exactly n zeros in the bulb
-
-real	0m0.015s
-user	0m0.004s
-sys	0m0.000s

@@ -7,11 +7,11 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 ## Summary
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
-- **Solved before this project:** 54 (citations in the README).
+- **Solved before this project:** 57 (citations in the README).
 - **Solved in this repository:** 63 (49 answered positively or constructively, 14 disproved).
 - **Partially solved in this repository:** 82 (the question itself remains open).
-- **Open, with no verified result of this project:** 38 (8 still open in the literature, 11 partially solved by others, 19 of unclear status).
-- **Papers:** 114 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Open, with no verified result of this project:** 35 (8 still open in the literature, 12 partially solved by others, 15 of unclear status).
+- **Papers:** 115 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -19,12 +19,12 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
-| SOLVED IN THE LITERATURE | 54 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| SOLVED IN THE LITERATURE | 57 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 63 | answered by this project (49 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
 | PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 8 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status PARTIALLY SOLVED | 11 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 19 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 12 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 15 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -149,10 +149,10 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N185 | solved | Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case) | answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) |
 | N186 | partial | Moments of Bernoulli factories are not determined by polynomial approximation | partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine … | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) (in preparation) |
 | N187 | partial | Bounded orthonormal bases of exponentials for all arithmetic progressions | partial: for every arithmetic progression of frequencies, of any step and any length, there is an admissible weight and an orthonormal basis bounded on I by an absolute constant (about 1.35, and about 1.03 with a better parameter), built from orthogonal … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) |
-| N188 | disproved | Convolutions of self-similar measures: the correlation dimension can be smaller than expected although all quotients of logarithms of contraction ratios are irrational | disproved: for the correlation dimension the answer is no under the usual non-resonance condition. Let D be the correlation dimension, and let μ and μ′ be self-similar measures of two systems of affine maps of the line with contraction ratios λ_i and λ′_j. … | [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) (in preparation) |
+| N188 | disproved | Convolutions of self-similar measures: the correlation dimension can be smaller than expected although all quotients of logarithms of contraction ratios are irrational | disproved: for the correlation dimension the answer is no under the usual non-resonance condition. Let D be the correlation dimension, and let μ and μ′ be self-similar measures of two systems of affine maps of the line with contraction ratios λ_i and λ′_j. … | [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) |
 | N190 | partial | Null sums C_a + λC_b for infinitely many non-integer Pisot pairs | partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If … | — |
 | N191 | partial | Positive packing measure of C_a + C_b for almost every pair | partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, … | [Packing measure of sums of Cantor sets: almost every pair, and the critical line](paper/packing-cantor-sums/main.pdf) |
-| N193 | partial | Factor-of-i.i.d. colourings of regular trees: the 4-regular tree needs exactly 3 colours (so the free group F₂ has a measurable 3-colouring), the 6-regular tree exactly 4 | partial: exact values for d = 4 and d = 6. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift of the free group F₂ on [0,1]^{F₂} has … | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) (in preparation) |
+| N193 | partial | Factor-of-i.i.d. colourings of regular trees: exactly 3 colours for degree 4 (so the free group F₂ has a measurable 3-colouring), exactly 4 for degree 6, and k colours for all degrees ≤ 1 + k ln k | partial: exact values for d = 4 and d = 6, and an explicit upper bound for all d. χ_IID(T_4) = 3: the 4-regular tree has a proper 3-colouring that is a factor of i.i.d. labels and is equivariant under all automorphisms of the tree. Hence the Bernoulli shift … | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) (in preparation) |
 | N194 | disproved | Invariant random colourings of Cayley graphs - on the free group every pair 3 ≤ χ ≤ χ_inv occurs | answer NO, in a strong form: on the free group F₂ the pairs (chromatic number, least number of colours of an invariant random proper colouring) of the finite symmetric generating sets are exactly (2, 2) and all (k, K) with 3 ≤ k ≤ K. So the gap is unbounded, … | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) |
 | N196 | partial | FIID perfect matchings for every Cayley graph of the 17 wallpaper groups, of the 10 closed flat 3-manifold groups, of every group with a (Z/2)^2 quotient, and of every two-ended group other than Z ⋉ (odd); Borel matchings for the standard generators of finite-order mapping tori with det(I − ρ) odd | partial: every Cayley graph of each of the 17 wallpaper groups has an FIID perfect matching; for the one-ended, amenable, non-abelian group p3 this answers Bowen–Kun–Sabok Question 1.5 (new as far as we can tell). Every Cayley graph of an infinite group … | — |
 | N204 | solved | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) | answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,\|∇f\|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2); paper final | [Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2](paper/beckner-cube/main.pdf) |
@@ -181,11 +181,11 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-8 problems are still open in the literature as of December 2026 and have no verified result here; 11 are partially solved by others; 19 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+8 problems are still open in the literature as of December 2026 and have no verified result here; 12 are partially solved by others; 15 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N010, N027, N050, N056, N088, N091, N164, N183
-- **Partially solved:** N017, N026, N037, N049, N093, N157, N159, N160, N189, N203, N219
-- **Unclear:** N020, N021, N028, N038, N046, N058, N086, N101, N106, N122, N150, N153, N158, N169, N197, N199, N200, N201, N202
+- **Partially solved:** N017, N026, N037, N049, N093, N157, N159, N160, N189, N197, N203, N219
+- **Unclear:** N020, N021, N028, N038, N058, N101, N122, N150, N153, N158, N169, N199, N200, N201, N202
 
 ## 4. What failed, or remains open after an attack
 
@@ -225,6 +225,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/leja-smooth-curves/`
 - `targets/lipschitz-cone-nodal-count/`
 - `targets/local-tb-unbuffered/`
+- `targets/nodal-domain-tail/`
+- `targets/nodal-large-components/`
 - `targets/operator-carleson-curvature/`
 - `targets/p-harmonic-relaxation-2/`
 - `targets/poincare-cube-lp-2/`
@@ -249,7 +251,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-114 final papers (each passed two independent paper audits), 2454 pages in total.
+115 final papers (each passed two independent paper audits), 2471 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -287,7 +289,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
 | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) | N215 | 12 | final |
 | [On the dimension dependence of convex body domination](paper/convex-body-domination/main.pdf) | N032 | 17 | final |
-| [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) | N188 | 15 | in preparation |
+| [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) | N188 | 17 | final |
 | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf) | N205, N207 | 18 | final |
 | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) | N033, N034 | 18 | final |
 | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) | N161 | 22 | final |

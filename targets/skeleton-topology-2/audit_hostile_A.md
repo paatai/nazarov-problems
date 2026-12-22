@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `skeleton-topology-2` (problem N068)
 
-Third version, NOT FINAL (Monte Carlo still running), Monday 21 December 2026, 23:20 PT.
+Fourth version, Monday 21 December 2026, 23:36 PT. Final except for §6.5 (the Monte Carlo run is still going).
 Object: `constructor_A.md`, md5 2edb8324ee63c6ec35be81d88c0f107d, and `constructor_A2.md`, md5 4e0a785bd746db824cff2a4cd15385fc. No `blind_reconstruction_*` and no `code_blind_*` was read. Code of this audit: `code_audit_A/` (own programs, nothing taken from the earlier Monte Carlo study).
 
 ## 1. Verdicts
@@ -20,7 +20,7 @@ Object: `constructor_A.md`, md5 2edb8324ee63c6ec35be81d88c0f107d, and `construct
 
 There is no gap in a proof. The errors are one false side remark (F3), one formula in the proposed sheet text (F4), and wording. Theorems 3 and 4, which had no other check so far, were re-derived line by line and also confirmed on explicit examples by independent programs (§6).
 
-Additions of this audit, all of them **not yet checked by anybody else**: a sum-of-squares form of Theorem 1 (§5.1); a necessary condition on the zeros in a bulb (§5.3); a bulb with only four zeros (§6.3); and **the answer in the unmarked reading: there is no restriction at all** (§7).
+Additions of this audit, all of them **not yet checked by anybody else**: a sum-of-squares form of Theorem 1 (§5.1); a necessary condition on the zeros in a bulb (§5.3); bulbs with exactly two and exactly four zeros (§6.3); and **the answer in the unmarked reading: there is no restriction at all** (§7).
 
 ## 2. Required fixes (all minor, fully specified)
 
@@ -34,7 +34,7 @@ Additions of this audit, all of them **not yet checked by anybody else**: a sum-
 
 **F5 (Lemma 5, one word).** h_f must be zero-free on D(a,3δ), not only on D̄(a,2δ), because D(a_f,2δ) is not contained in D̄(a,2δ). True for the δ chosen there.
 
-**F6 (delete the "natural conjecture").** "Exactly those without a vertex of degree one" (§10) should not go to the sheet. Nothing is known for bulbs with few zeros, and there are further necessary conditions (§5.3): for instance, a bulb that is symmetric about a line through s and a does not contain exactly one zero, and my search found no bulb with one zero (§6.3). If one zero is impossible, then configurations such as Figure 1(c) of the earlier paper are excluded too, although they have no vertex of degree one.
+**F6 (delete the "natural conjecture").** "Exactly those without a vertex of degree one" (§10) should not go to the sheet. It would imply that a bulb can contain exactly one zero (Figure 1(c) of the earlier paper is such a configuration). There are further necessary conditions on bulbs (§5.3); a bulb that is symmetric about a line through s and a never contains exactly one zero, and my searches found none at all, while bulbs with exactly two and four zeros exist (§6.3). So a second restriction is well possible.
 
 **F7 (attributions).** (A2) is not only absent as a theorem from [NSV]: §12.3 there asserts it in passing ("since almost surely each saddle point is connected with two sinks") without proof. Add to the literature list the items marked * in §9.
 
@@ -48,8 +48,9 @@ Additions of this audit, all of them **not yet checked by anybody else**: a sum-
 
 **Ruling.** The words alone allow both readings. The context favours the reading with faces:
 1. the survey says that the question is about "the topology of our random *partition*"; a finite part of a partition is a finite set of cells with their boundaries;
-2. the finite counterpart asks for *complete* skeletons, where the degree of every vertex and all faces are known; "no vertex of degree one" would be a restriction there, and Question 12.5 is its local version;
+2. the finite counterpart asks for *complete* skeletons, where the degree of every vertex and all faces are known; statements on degrees and faces are exactly the restrictions one can meet there, and Question 12.5 is the local version;
 3. a restriction on bare subgraphs can only be of the form "this graph never appears"; it cannot even express a statement on degrees or on faces.
+4. the other natural readings of "finite part" (what one sees of 𝒮 in a bounded window; the neighbourhood of a vertex; a finite set of cells) all show the degree of an interior vertex. Only the bare-subgraph reading forgets it.
 
 So **patches with marked faces (the reading of `paper/skeleton-topology`) are the faithful formalisation**, and the "Precise restatement" of the sheet, which is the project's own text and not the source's, is too weak and should be replaced. The unmarked version is a natural second question and should be recorded next to it.
 
@@ -117,7 +118,7 @@ entire function approximates every entire function uniformly on compact sets wit
 \emph{Credit.} The configuration for degree two is that of the double edge in \cite{Iva1}, two saddles with a maximum between them.
 
 \emph{Still open:} a complete description of the configurations that occur; for instance, how many zeros the bulb of a loop saddle must
-contain.
+contain (at least one by the theorem).
 ```
 In the itemised list, (iv) becomes unconditional (the hot-spot property holds for every pair in the class), and the paragraph "Still open" and the sentence on Conjecture 1.10 must be deleted or replaced by the text above.
 
@@ -149,7 +150,7 @@ All estimates of §8 re-derived: U_x(x,0) = −x[2/(2−x²)+1−δ−¾x²]; U_
 
 ### 5.5. Theorem 3
 - (a) K∩J_s = {s}, and σ_1, σ_2 leave s to different sides: correct; "isthmus" is then immediate and does not need the connectedness of K.
-- (b) For |z| = 1 each factor (z−β_j)(1−β̄_jz) contributes 1 to Re(zP'/P) and z−1 contributes ½, so R² = n+½ makes 𝕋∖{1} invariant for **every** choice of β_j ∈ 𝔻. (7.1): signs checked. h'(π) = −rF'(−r), F'(−r) = (1+r)^{−3/2}(1−r)^{−1/2}: correct; c(r) > 2 needs r ≥ 0.97. (7.2) correct. Quadrature: Σ_je^{2πim(j−½)/n} = (−1)^ln for m = ln: correct; the Fourier coefficients of G_z∘Ψ decay uniformly for |z| ≤ 1+κ; ĉ_0 = H(ρz) = F(rz) by the Schwarz–Herglotz formula. {β_j} is invariant under conjugation, so E_n is real on ℝ and e_n vanishes at 0 and π; this is what makes |e_n| ≤ C n e^{−κn} sin θ. At s = −1: ∂_θ²u = −¼−nc+o(1), Δ_zu = −(2n+1), ∂_ru = ∂_θ∂_ru = 0, hence ∂_r²u = n(c−2)−¾−o(1) > 0. The bulb is the inside {|w| < R}, and 1/β̄_j lie outside.
+- (b) For |z| = 1 each factor (z−β_j)(1−β̄_jz) contributes 1 to Re(zP'/P) and z−1 contributes ½, so R² = n+½ makes 𝕋∖{1} invariant for **every** choice of β_j ∈ 𝔻. (7.1): signs checked. h'(π) = −rF'(−r), F'(−r) = (1+r)^{−3/2}(1−r)^{−1/2}: correct; c(r) > 2 needs r > 0.9692. (7.2) correct. Quadrature: Σ_je^{2πim(j−½)/n} = (−1)^ln for m = ln: correct; the Fourier coefficients of G_z∘Ψ decay uniformly for |z| ≤ 1+κ; ĉ_0 = H(ρz) = F(rz) by the Schwarz–Herglotz formula. {β_j} is invariant under conjugation, so E_n is real on ℝ and e_n vanishes at 0 and π; this is what makes |e_n| ≤ C n e^{−κn} sin θ. At s = −1: ∂_θ²u = −¼−nc+o(1), Δ_zu = −(2n+1), ∂_ru = ∂_θ∂_ru = 0, hence ∂_r²u = n(c−2)−¾−o(1) > 0. The bulb is the inside {|w| < R}, and 1/β̄_j lie outside.
 - *Lemma 5*: correct with F5. The two winding-number steps (homotopy outside N; zeros of f near zeros of g) are right; multiplicities are allowed. *Lemma 6*: covariance and the powers T_w^k = T_{kw} checked; mixing ⇒ ergodic ⇒ infinitely many disjoint translates. (c) correct.
 - *Size of the effect.* On the circle the flow is transversally expanding, so the radius ε of Lemma 5 is exponentially small in n (for n = 300 the loop survives relative perturbations 10^{−11} of the zeros and is destroyed by 10^{−7}). The probability in Theorem 3 obtained this way is positive but absurdly small; this is consistent with the absence of loop saddles in all samples.
 
@@ -172,13 +173,14 @@ See 5.1. Largest |T|/2S for sequences of length d: 0.530, 0.885, 0.9913, 0.99965
 - *The report's polynomial.* For r = 0.975, ρ = 0.985 and n = 500, 1000, …, 8000 the circle is invariant to 10^{−12}, q > 0 on (0,π), ∂_r²u(−1) > 0, and q'(π)/n → −c(r) = −2.222 (−2.2404 at n = 8000), as predicted. n = 200 is too small for these parameters; n = 300 works with ρ = 0.98.
 - *Verified instance.* For the 300 explicit zeros in `beta300.txt` the two inequalities q > 0 on (0,π) and −q'(π) = 868.85 > 2n+1 = 601 are verified with Lipschitz bounds and an a-priori rounding error bound (529 steps). Since the invariance of the circle is an exact identity for every symmetric set {β_j}, this proves Theorem 3(b) for n = 300 without the asymptotic argument.
 - *Tracing without using the invariance:* both descending separatrices of the saddle end at the zero 1 and enclose exactly the 300 zeros β_j. In extended precision the loop survives when all 601 zeros are moved by up to 10^{−11} and the polynomial is multiplied by a random exponential of that size (Lemma 5).
-- *Few zeros (addition).* The construction works for every bulb Φ(𝔻), not only for discs. With conformal maps of degree ≤ 10 an optimisation finds symmetric bulbs with exactly 4 zeros (exact verification in progress) and none with exactly 1 zero.
+- **Few zeros (addition).** The construction is not tied to a disc. Let Φ(ζ) = Σ_{j≤d}φ_jζ^j have real coefficients and be univalent on 𝔻̄, S = Σjφ_j² = n+½, let {β_1,…,β_n} ⊂ 𝔻 be symmetric, T_m = Σ_b(2b+m)φ_{b+m}φ_b, G_0(ζ) = (ζ−1)∏_j(ζ−β_j)(1−β̄_jζ)·exp(Σ_{m≥1}T_mζ^m/m) and g = G_0∘Φ^{−1}. On |ζ| = 1, Re(ζG_0'/G_0) = n+½+Re ΣT_mζ^m = Re(ζΦ'Φ̄), so U_g has zero normal derivative on ∂Φ(𝔻) (Φ(ζ) = Rζ is the report's case). If q := ∂_θ(U_g∘Φ)(e^{iθ}) > 0 on (0,π) and −q'(π) > 2Φ'(−1)², then Φ(−1) is a loop saddle at Φ(1) with bulb Φ(𝔻), which contains exactly n zeros. g is holomorphic near the closed bulb; by Runge's theorem and the (local) proof of Lemma 5 the same holds for entire functions, hence with positive probability for the GEF. With x = cos θ, q/sin θ is a rational function of x. For explicit rational data the conditions are verified in exact arithmetic (Sturm sequence; univalence by a grid with a Lipschitz bound) for **n = 2** (`bulb2.json`) and n = 4 (`bulb4.json`); n = 3 was found numerically. **So a bulb can contain exactly two zeros.** (These loops are extremely unstable: for n = 2 a deviation from the boundary is amplified by about e^{2000} along it. Positive probability, but hopeless in a simulation.)
+- *Exactly one zero:* impossible for symmetric bulbs (5.3). Two searches over non-symmetric bulbs (conformal maps of degree 6 with angle π at a, 213 starts; degree 8 with arbitrary angle, 128 starts) found none; the optimiser always runs into the degenerate limit in which the zero merges with a. This is numerical evidence only.
 
 ### 6.4. Degree two (`models.c`)
 g_δ for δ = 0.003, …, 0.03: 0 is a maximum of degree exactly two, with saddles ±iy_δ (for example y_δ = 0.27319 for δ = 0.02) whose separatrices end at ±√2; for δ ≥ 0.04 the degree is 6. For f = g_{0.02}+η·(GEF sample), 40 samples each: degree two in 40, 40, 40, 37 cases for η = 10^{−5}, 10^{−4}, 10^{−3}, 3·10^{−3} (in the other three cases the maximum has disappeared). No maximum of degree one in any run.
 
 ### 6.5. Monte Carlo for the GEF (`sim.c`)
-(running)
+(running; first 600 samples: 180 159 saddles, no loop saddle; 21 932 maxima, none of degree ≤ 2)
 
 ## 7. Supplement: in the unmarked reading there is no restriction
 
@@ -216,7 +218,7 @@ So {m_v}∪{s_e' and its ascending branches} is a plane graph Γ_η in a compact
 
 *Step 6 (GEF).* If f is close to g_M on a large disc, R^{−2}U_f(R·) is C²-close to W_η on E; for f in the almost sure set the maxima and the saddles with their ascending separatrices are vertices and edges of K. By Lemma 6 of the report this has positive probability and happens infinitely often. ∎
 
-*Illustration* (`ridge_demo.c`): a 4-cycle with a pendant edge, η = 0.1, ρ = 0.3, 78 468 weighted points. The zero-free set contains exactly 10 critical points: 5 maxima within 0.004 of the vertices and 5 saddles near the midpoints, and the ten ascending separatrices realise exactly the prescribed incidences, at distance < 0.002 from the edges.
+*Illustration* (`ridge_demo.c`; weighted point masses, η = 0.1, ρ = 0.3). (1) A 4-cycle with a pendant edge pointing outwards, 78 468 points: the zero-free set contains exactly 10 critical points, 5 maxima within 0.004 of the vertices and 5 saddles near the midpoints. (2) A **6-cycle with a pendant edge pointing inwards**, 48 446 points: exactly 14 critical points, 7 maxima within 0.005 of the vertices and 7 saddles. In both cases all ascending separatrices realise exactly the prescribed incidences, at distance < 0.004 from the edges. As a patch with its inner face marked, graph (2) is excluded almost surely by Theorem 2; as an unmarked subgraph it occurs.
 
 ## 8. Check of `constructor_A2.md`
 
@@ -229,7 +231,7 @@ So {m_v}∪{s_e' and its ascending branches} is a plane graph Γ_η in a compact
 
 ## 9. Novelty (own search, 21 December 2026)
 
-- *Question 12.5.* No answer, partial answer or discussion found in: web searches with the wording of the question and with "skeleton", "degree one", "isthmus", "loop saddle", "Gaussian entire function"; arXiv listings (abstract search for "Gaussian entire function" + gradient, "gravitational allocation", "random zeros" + basins). A deposit of 9 December 2026 on the mean number of neighbouring basins (Question 12.3), since removed by the repository, does not concern Question 12.5. The citation search in OpenAlex was blocked by a rate limit in my session; the earlier recheck (`catalog/recheck/C.md`) covers it.
+- *Question 12.5.* No answer, partial answer or discussion found in: web searches with the wording of the question and with "skeleton", "degree one", "isthmus", "loop saddle", "Gaussian entire function"; arXiv listings (abstract search for "Gaussian entire function" + gradient, "gravitational allocation", "random zeros" + basins). OpenAlex: all 71 works citing [NSV] (titles read; none concerns the skeleton, apart from the works already on the sheets). A deposit of 9 December 2026 on the mean number of neighbouring basins (Question 12.3), since removed by the repository, does not concern Question 12.5.
 - *Theorem 1.* The problem is the Neumann (surface) Green's function with pole on the boundary. Known and to be cited: D. S. Grebenkov, Phys. Rev. Lett. 117 (2016) 260201, arXiv:1612.05889* (exact formula for the mean first passage time to a connected window in terms of the conformal map with φ(0) = x_0; critical points are not discussed); S. Pillay, M. J. Ward, A. Peirce, T. Kolokolnikov (2010) and A. Singer, Z. Schuss, D. Holcman (2006) (asymptotics; no statement on critical points). For the first Neumann eigenfunction: a manuscript of 24 September 2026 (smooth simply connected domains), Y. Li, arXiv:2611.29324, K. Burdzy, arXiv:2610.12622, R. Bañuelos, arXiv:2611.41068* and arXiv:2611.41035*. I searched these texts for point sinks, passage times and Green functions with boundary pole: nothing. Their proofs (reciprocal kernels, multipliers) are much heavier. *Verdict: new as far as I can tell.*
 - *Theorem 3:* nothing found; the project had it as an open question. *Theorem 4:* F2.
 

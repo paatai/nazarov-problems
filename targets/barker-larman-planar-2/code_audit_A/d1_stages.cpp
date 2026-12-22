@@ -10,7 +10,8 @@ int main(int argc, char** argv) {
   init(strtoflt128(argv[1], nullptr)); int s = atoi(argv[2]); R zX = strtoflt128(argv[3], nullptr), D = strtoflt128(argv[4], nullptr); int gap = atoi(argv[5]);
   stepw = strtoflt128(argv[6], nullptr);
   R X = -logq(zX) / kap; Side A; A.s = s; int n0 = (int)ceilq(X + 3 - xibase());
-  Track T; T.start(s, X - n0, 3, 24, 26); T.advance(A, n0); T.measure(s);
+  int P = getenv("PANELS") ? atoi(getenv("PANELS")) : 24, m = getenv("NODES") ? atoi(getenv("NODES")) : 26;
+  Track T; T.start(s, X - n0, 3, P, m); T.advance(A, n0); T.measure(s);
   printf("delta=%s kappa=%s type %+d D=%s gap=%d w=%s\nstart   zeta_X=%s  sup|E'|=%s  osc(E)/2=%s\n", S(del, 3).c_str(), S(kap, 4).c_str(), s, S(D, 1).c_str(), gap, S(stepw, 1).c_str(), S(expq(-kap * T.X), 2).c_str(), S(T.supEp, 3).c_str(), S(T.supE, 3).c_str());
   fflush(stdout);
   for (int j = 0; j + 7 < argc; j++) {
@@ -24,7 +25,7 @@ int main(int argc, char** argv) {
       printf("place %d pass %d  zeta_b=%s  sup|bhat'|=%s  sup|nu|=%s  -> next window: sup|E'|=%s  osc(E)/2=%s  factor=%s  factor/zeta_b=%s\n", j + 1, k + 1, S(zb, 2).c_str(), S(mb, 2).c_str(), S(nu, 2).c_str(), S(T.supEp, 3).c_str(), S(T.supE, 3).c_str(), S(T.supE / prev, 2).c_str(), S(T.supE / prev / zb, 2).c_str());
       fflush(stdout); prev = T.supE;
       if (k + 1 < np) {                        // transport the new potential back to the same place by a translation
-        Fun F = T.Ex; R sh = T.X - T0.X; E = Fun::build(T0.X, T0.X1 - 0.02Q, 24, 26, [&](R x) { return F(x + sh > F.b ? F.b : x + sh); }); }
+        Fun F = T.Ex; R sh = T.X - T0.X; E = Fun::build(T0.X, T0.X1 - 0.02Q, P, m, [&](R x) { return F(x + sh > F.b ? F.b : x + sh); }); }
     }
   }
 }

@@ -7,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,8 +25,8 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; polynomial dynamical systems with time-dependent rates).\\
 \textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~4 ``Endotactic networks'', end of the section after Lemma~4.4 (p.~10 of arXiv v2).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): the conjecture is true, with permanence; Mislan \cite[Theorem~2.2]{Mis} and, by an independent proof, Correia \cite[Theorem~1]{Cor26} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} none; the problem was found already solved in the literature \cite{Mis,Cor26}; the proofs were checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -50,43 +51,61 @@ For every $d$, every endotactic network on $d$ species and every rate function $
 \end{conjecture*}
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
-\item \textbf{In the source.} True for $d=2$ \cite[Theorem~6.2]{CNP}, in fact with permanence (Theorem~6.4). The $\kappa$-variable Lotka--Volterra system, which is not endotactic, is not persistent \cite[Section~8.3]{CNP}, so the endotactic hypothesis cannot simply be dropped for $\kappa$-variable rates.
-\item \textbf{Strongly endotactic networks.} M.~Gopalkrishnan, E.~Miller, A.~Shiu \cite[Theorem~1.1]{GMS}: strongly endotactic networks (a subclass of endotactic networks) with $\kappa$-variable (``tempered'') rates are permanent, hence persistent, in every dimension. The class contains all weakly reversible networks in which every linkage class has the same stoichiometric subspace as the whole network \cite[Corollary~8.9]{GMS}; for one linkage class a shorter proof is in Boros--Hofbauer \cite[Theorem~4.2]{BH}.
-\item \textbf{Stoichiometric subspace $S=\mathrm{span}\{P'-P\}$ of small dimension, any number of species.} If $\dim S=1$, every endotactic network is strongly endotactic (a direction that is not orthogonal to $S$ sees all reactions), so the conjecture holds, with permanence. If $\dim S=2$, C.~Pantea \cite[Theorem~5.1]{Pan} proves that all \emph{bounded} trajectories of a $\kappa$-variable system are persistent, provided that each of the subnetworks obtained by collecting the reactions whose complexes lie in one translate of $S$ is lower-endotactic (it passes the sweep test for all directions that point into the nonnegative part of its plane); this is the case for all weakly reversible networks \cite[Corollary~5.1]{Pan}.
-\item \textbf{Siphons.} D.~Angeli, P.~De~Leenheer, E.~D.~Sontag \cite[Theorem~2]{ADS2}: if every siphon of the network contains the support of a nonnegative conservation law, then all bounded trajectories are persistent, also for time-dependent rates; the network need not be endotactic.
-\item \textbf{First-order networks with constant rates.} C.~Xu \cite[Theorem~6.5]{Xu}: a first-order endotactic mass-action system with constant rates has a globally asymptotically stable positive equilibrium in every stoichiometric class.
-\item \textbf{The weakly reversible claims of 2026.} The two preprints without named human authors of September and October 2026 (claimed, unrefereed; see N199) state their results for weakly reversible networks with constant rates only. Craciun's revision of September 2026 \cite{Cra} (claimed, unrefereed) goes further: by the final remark of its Section~8 every \emph{bounded} trajectory of a $\kappa$-variable weakly reversible system is persistent, and a footnote extends this to $\kappa$-variable endotactic systems, because these embed into toric differential inclusions by a refereed theorem of Craciun and Deshpande \cite[Theorem~5.2]{CD}. Boundedness is not claimed there. E.~Feliu \cite{Fel}: ``Nor would Theorem~A follow from the extended permanence conjecture [14], which concerns endotactic networks''.
-\item \emph{Claimed solution (why UNCLEAR).} Several unrefereed deposits claim the statement (claimed, unrefereed; automated assistance disclosed by the authors):
-\begin{itemize}
-\item T.~Correia \cite{Cor26} (13 Dec 2026) claims constructive quantitative permanence for every finite ordinary endotactic mass-action network with measurable rate coefficients in a fixed positive interval, in every dimension, which contains the conjecture; the record discloses ``AI-assisted mathematical development, verification, and exposition''.
-\item M.~Mislan \cite{Mis} (Oct 2026) claims a compact convex invariant absorbing set in every positive stoichiometric class for rates in a fixed positive compact box; the Hexagon version (2610.00321v1) is labelled ``Primarily AI-generated text'', and a machine-checked formalization is now claimed; it builds on the construction of the AI-generated preprints of Sep/Oct 2026.
-\item S.~Shimizu \cite{Shi} (Oct 2026): the claim is ``conditional on'' inputs taken from the machine-generated preprints, and the record disclaims external peer review, formal verification and resolution of the general problem.
-\item K.~Hu \cite{Hu26} (12 Dec 2026; produced through human--AI collaboration, with a machine-checked formalization) claims uniform persistence of bounded trajectories for lower-endotactic networks in every dimension, which covers only bounded trajectories.
+\item \emph{In the source.} True for $d=2$ \cite[Theorem~6.2]{CNP}, in fact with permanence (Theorem~6.4). The $\kappa$-variable Lotka--Volterra system, which is not endotactic, is not persistent \cite[Section~8.3]{CNP}, so the endotactic hypothesis cannot simply be dropped for $\kappa$-variable rates.
+\item \emph{Strongly endotactic networks.} M.~Gopalkrishnan, E.~Miller, A.~Shiu \cite[Theorem~1.1]{GMS}: strongly endotactic networks (a subclass of endotactic networks) with $\kappa$-variable (``tempered'') rates are permanent, hence persistent, in every dimension. The class contains all weakly reversible networks in which every linkage class has the same stoichiometric subspace as the whole network \cite[Corollary~8.9]{GMS}; for one linkage class a shorter proof is in Boros--Hofbauer \cite[Theorem~4.2]{BH}.
+\item \emph{Stoichiometric subspace $S=\mathrm{span}\{P'-P\}$ of small dimension, any number of species.} If $\dim S=1$, every endotactic network is strongly endotactic (a direction that is not orthogonal to $S$ sees all reactions), so the conjecture holds, with permanence. If $\dim S=2$, C.~Pantea \cite[Theorem~5.1]{Pan} proves that all \emph{bounded} trajectories of a $\kappa$-variable system are persistent, provided that each of the subnetworks obtained by collecting the reactions whose complexes lie in one translate of $S$ is lower-endotactic (it passes the sweep test for all directions that point into the nonnegative part of its plane); this is the case for all weakly reversible networks \cite[Corollary~5.1]{Pan}.
+\item \emph{Siphons.} D.~Angeli, P.~De~Leenheer, E.~D.~Sontag \cite[Theorem~2]{ADS2}: if every siphon of the network contains the support of a nonnegative conservation law, then all bounded trajectories are persistent, also for time-dependent rates; the network need not be endotactic.
+\item \emph{First-order networks with constant rates.} C.~Xu \cite[Theorem~6.5]{Xu}: a first-order endotactic mass-action system with constant rates has a globally asymptotically stable positive equilibrium in every stoichiometric class.
 \end{itemize}
-Under our literature policy the problem is therefore UNCLEAR, as N199.
-\item \textbf{Most recent confirmation of openness (before the claims above).} Xu \cite{Xu} (Nov 2025): ``To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species.'' Xu \cite{Xu26} (Jan 2026) restates the conjecture of \cite{CNP} that every endotactic ($\kappa$-variable) mass-action system is permanent.
-\item \textbf{What remains open in refereed work.} Endotactic networks with $d\ge3$ species and $\dim S\ge2$ that are not strongly endotactic, apart from the classes above: for $\dim S=2$ the case of unbounded trajectories, and for $\dim S\ge3$ already the case of bounded ones.
+
+\subsection*{The solution}
+\begin{theorem*}[Mislan {\cite[Theorem~2.2]{Mis}}, version~1.0 of 17~October 2026]
+Let the network be endotactic, with complexes in $\R^d_{\ge0}$, let $0<\eta<1$, and let $\mathcal P=(c^0+\mathrm{span}\{P'-P\})\cap\R^d_{>0}$ with $c^0\in\R^d_{>0}$. There is a nonempty compact convex set $K\subset\mathcal P$ with the following properties for every measurable $\kappa:[0,\infty)\to[\eta,1/\eta]^{\mathcal R}$. For every $c(0)\in\mathcal P$ there is exactly one solution; it exists for all $t\ge0$ and stays in $\mathcal P$. A solution that is in $K$ at some time stays in $K$. For every compact $Q\subset\mathcal P$ there is $T_Q\ge0$, the same for all $\kappa$, such that every solution with $c(0)\in Q$ is in $K$ for all $t\ge T_Q$.
+\end{theorem*}
+\begin{theorem*}[Correia {\cite[Theorem~1]{Cor26}}, version~1.0 of 13~December 2026]
+Let the network be endotactic, with $m$ reactions and complexes in $\Z^d_{\ge0}$, let $0<\eta<1$, and let $\kappa:[0,\infty)\to[\eta,1/\eta]^{\mathcal R}$ be measurable. Let $L$ be the largest of the numbers $1$, $|P'-P|_1$ for $P\to P'\in\mathcal R$, and $|P-Q|_1$ for sources $P,Q$. Put $X(c)=\max_i\max\{c_i,1/c_i\}$,
+\[
+R=(4L)^{2^d-1},\qquad C_0=\max\Bigl\{\bigl(2R^2(3dR^2+2d+1)\bigr)^{8R},\ 2mLR\,\eta^{-2}\Bigr\}.
+\]
+For every $c(0)\in\R^d_{>0}$ there is exactly one solution; it exists for all $t\ge0$, and
+\[
+X(c(t))<\max\{C_0,X(c(0))\}^R\qquad(t\ge0).
+\]
+\end{theorem*}
+\noindent Each of these theorems contains the conjecture; the piecewise differentiable $\kappa$ of the source are admissible. In the second one $c_i(t)>\max\{C_0,X(c(0))\}^{-R}$ is an explicit lower bound. The first one gives permanence on every class, that is, the Extended Permanence Conjecture (N201). The first proof uses an approximation lemma \cite[Lemma~2.1, Corollary~2.2]{M1} (25~September 2026) that was found for weakly reversible networks with constant rates, see N199. The second proof is independent of \cite{M1,Mis}; Correia attributes the theorem without the constants to Mislan.
+
+\smallskip
+\noindent\emph{Outline of the proof.} (A complete proof of the first theorem is on the sheet of N201; Steps~1--4 there are enough for persistence.) For small $h>0$ there is a concave function $F_h(x)=\min_\lambda(w_\lambda\cdot x+b_\lambda(h))$ with finitely many slopes $w_\lambda$, which do not depend on $h$, and with the following property. Let $x=(h^{p_1},\dots,h^{p_d})$, $\max_i|p_i|\le1$, and let $w$ be a slope for which the minimum is attained at $x$. If $u$ is a coordinate vector or a difference of two sources, and $w\cdot u\ne0$, then $p\cdot u$ has the sign of $w\cdot u$ and $|p\cdot u|\ge H$, where $H>0$ does not depend on $h$. So two monomials that are nearly equal at $x$ have sources of the same level $w\cdot P$, and if $w\cdot P<w\cdot Q$, then $x^Q\le h^Hx^P$. Consider now the reactions with $w\cdot(P'-P)\ne0$ and among them one whose source $P_0$ has the lowest level. Since the network is endotactic, $w\cdot(P_0'-P_0)>0$, and all reactions with $w\cdot(P'-P)<0$ have sources of a higher level. So their monomials are at most $h^Hx^{P_0}$, and for small $h$ the positive term with $x^{P_0}$ dominates: $w\cdot\dot c\ge0$ at $c=x$. It follows that $F_h(c(t))$ is nondecreasing as long as $c(t)\in[h,1/h]^d$. The set $\{F_h=\max F_h\}$ is a compact convex polytope in the interior of this box, and it contains $c(0)$ if $h$ is small. So the solution never leaves it.
+
+\smallskip
+\noindent\emph{What was checked, and repairs.} Two readers of this project read \cite{M1}, \cite[Sections~2--5]{Mis} and \cite[Theorem~1, Sections~2--5]{Cor26} line by line, independently of each other, and found no gap (\texttt{catalog/recheck/deep\_check\_N199\_N202\_A.md} and \texttt{\ldots\_B.md}, 21~December 2026). No repair is needed for complexes in $\R^d_{\ge0}$. Machine-checked formalizations of some of these results exist; they were not used.
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The manuscripts are not refereed. Mislan and Correia disclose automated assistance; \cite{M1} has no named human authors and is declared as machine-generated. But the proofs are complete and human-readable, there are two different constructions of the function $F_h$, and both passed two independent complete checks. No objection to these manuscripts was found (December 2026). The status should be revisited if a critique appears. The curator of this collection is not an author of any of them.
+
+\smallskip
+\noindent\emph{What remains open.} Nothing of the question. Not part of it:
+\begin{itemize}
+\item[(i)] \emph{Bounds of a realistic size.} The exponent $R$ above is doubly exponential in the number of species. We do not know whether much better bounds hold.
+\item[(ii)] \emph{Networks that are not endotactic.} If the sweep test is required only for directions $v\in\R^d_{\ge0}$ (``lower-endotactic'' networks), solutions can blow up in finite time, as for $2A\to3A$. But bounded trajectories are still persistent, for all measurable $\kappa$ with values in $[\eta,1/\eta]$ \cite[Corollary~4]{Cor26}: scale the trajectory into $(0,1]^d$ and repeat the argument with exponents and slopes in $[0,1]^d$ instead of $[-1,1]^d$. We do not know a condition on the network that is necessary and sufficient.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{Mis,Cor26,M1}; the contribution of this project is the two independent checks of the proofs.
 
-\begin{thebibliography}{99}
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
+\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, preprint, 17~October 2026, version~1.0, DOI 10.5281/zenodo.23442568 (not refereed; automated assistance disclosed by the author).
+\bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, preprint, 13~December 2026, version~1.0, DOI 10.5281/zenodo.25154257 (not refereed; automated assistance disclosed by the author).
+\bibitem{M1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, manuscript without named human authors, 25~September 2026, version~1, DOI 10.83295/uqxj-jw3d (not refereed; declared as machine-generated).
 \bibitem{Fei79} M.~Feinberg, \emph{Lectures on chemical reaction networks}, lecture notes, Mathematics Research Center, University of Wisconsin (1979).
 \bibitem{GMS} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A geometric approach to the Global Attractor Conjecture}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), no.~2, 758--797; arXiv:1305.5303.
 \bibitem{BH} B.~Boros, J.~Hofbauer, \emph{Permanence of weakly reversible mass-action systems with a single linkage class}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{19} (2020), no.~1, 352--365; arXiv:1903.03071.
 \bibitem{Pan} C.~Pantea, \emph{On the persistence and global stability of mass-action systems}, SIAM J.\ Math.\ Anal.\ \textbf{44} (2012), no.~3, 1636--1673; arXiv:1103.0603.
 \bibitem{ADS2} D.~Angeli, P.~De~Leenheer, E.~D.~Sontag, \emph{Persistence results for chemical reaction networks with time-dependent kinetics and no global conservation laws}, SIAM J.\ Appl.\ Math.\ \textbf{71} (2011), no.~1, 128--146.
-\bibitem{Cra} G.~Craciun, \emph{Toric differential inclusions and a proof of the global attractor conjecture}, arXiv:1501.02860 (v3, 23 Sep 2026), unrefereed.
-\bibitem{CD} G.~Craciun, A.~Deshpande, \emph{Endotactic networks and toric differential inclusions}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{19} (2020), no.~3, 1798--1822; arXiv:1906.08384.
 \bibitem{Xu} C.~Xu, \emph{First-order endotactic reaction networks}, J.\ Math.\ Biol.\ \textbf{92} (2026), no.~5, 74; arXiv:2409.01598.
-\bibitem{Xu26} C.~Xu, \emph{Exponential ergodicity of first order endotactic stochastic reaction systems}, arXiv:2601.00176 (Jan 2026).
-\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
-\bibitem{Shi} S.~Shimizu, \emph{Permanence of finite endotactic mass-action systems with uniformly bounded measurable rates}, Zenodo deposit (11 Oct 2026), DOI 10.5281/zenodo.23252813.
-\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, Zenodo deposit (17 Oct 2026), DOI 10.5281/zenodo.23442568; also Hexagon preprint 2610.00321v1.
-\bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, Zenodo deposit (13 Dec 2026), DOI 10.5281/zenodo.25154257.
-\bibitem{Hu26} K.~Hu, \emph{Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotactic reaction networks}, Zenodo deposit (12 Dec 2026), DOI 10.5281/zenodo.25106401.
 \end{thebibliography}
 \end{document}

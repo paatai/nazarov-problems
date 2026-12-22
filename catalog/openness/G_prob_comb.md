@@ -12,6 +12,7 @@
   - UNCLEAR: 10 (P047-Q2, P061-Q2, P061-Q5, P066-Q1, P066-Q2, P066-Q3, P066-Q4, P120-Q1, P125-Q1, P125-Q2). All are claimed solved, wholly or in part, in unrefereed 2026 work. P047-Q2, P061-Q5, P066-Q2 and P066-Q3 moved from PARTIALLY SOLVED, and P125-Q2 from STILL OPEN, in the re-check of 2026-12-20.
   - 2026-12-21: P120-Q1 and P125-Q1 are now SOLVED (preprint); see the last lines of their blocks. The counts above are those of 2026-12-20.
   - 2026-12-21: P125-Q2 is now PARTIALLY SOLVED (preprints; false for 1 < p < 2, open for p > 2); see the last line of its block.
+  - 2026-12-21: P061-Q5 is now PARTIALLY SOLVED (refereed variational formula for every d ≥ 3; the value is open for small d); P112-Q1 stays PARTIALLY SOLVED, but the polynomial question is answered (no; preprint); see the last lines of their blocks.
 - Borderline case P066-Q4 (global attractor conjecture): the claimed proof is a human preprint by an established researcher (G. Craciun, v3 of Sep 2026) and nobody disputes it. I kept it UNCLEAR because the most recent expert statement (Feliu, Oct 2026) says it still awaits validation. The persistence claim of P066-Q1, which would also imply it, is AI-generated. Reclassify as SOLVED (preprint) if the policy is meant literally; it is not a target either way.
 - Note on P142-Q1: it is open in the literature, but an elementary star-graph argument (sketched in its block, with simulations) appears to answer the literal question negatively.
 
@@ -266,7 +267,7 @@
 
 ### P061-Q5: Limiting independence ratio of random regular graphs
 - Statement: For fixed d ≥ 3, determine α_d* = lim α(G_{n,d})/n (in probability), where G_{n,d} is the uniform random d-regular graph on n vertices.
-- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: large d solved, small d open).
+- Status: PARTIALLY SOLVED (exact variational formula for every d ≥ 3; explicit formula for d ≥ d_0), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20, because of the claim below); before that PARTIALLY SOLVED (large d solved, small d open).
 - Claimed solution: D. Goel, "Mézard–Parisi's (2001) Spin-Glass Formula Holds and Gives Exact Max-Cut on Random Regular Graphs", Hexagon preprint 2612.02323v1 (15 Dec 2026), https://hexagonmath.org/abs/2612.02323v1; Zenodo DOI 10.5281/zenodo.25230913 (v2, 17 Dec 2026). Thm 1.2(iii): for every fixed d ≥ 3, α*_d equals the variational infimum (1.16); "setting p = 2 determines the exact independence ratio α*(d) ... for every fixed d ≥ 3". Record: "A mix of human-written and AI-generated text"; provenance: "This work was done overwhelmingly by AI models, steered by the author". Unrefereed. Found by re-check batch H1; PDF and record checked by the coordinator.
 - Evidence:
   - J. Ding, A. Sly, N. Sun, "Maximum independent sets on random regular graphs", Acta Math. 217 (2016), arXiv:1310.4787: for d ≥ d_0 the limit equals the explicit 1RSB formula.
@@ -280,6 +281,7 @@
   - Texts of 2204.01353 and 2510.12600 grepped.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=small d needs full replica symmetry breaking, beyond current rigorous methods;
   suggested angle=none for a short effort (at most, computer-assisted improvement of FIID lower bounds for d = 3).
+- 2026-12-21: UNCLEAR → **PARTIALLY SOLVED (refereed).** A. Coja-Oghlan, W. Perkins, "Spin systems on Bethe lattices", Comm. Math. Phys. 372 (2019), no. 2, 441–523, DOI 10.1007/s00220-019-03544-y, Theorem 1.4 and Corollary 1.5: for every d ≥ 3, α_d* = lim_{λ→∞} λ(Φ_{d,λ+1} − Φ_{d,λ}), where Φ_{d,λ} (the free energy density of the hard-core model) is an exact minimum over laws of random functions on [0,1]² (cite the journal version; arXiv:1808.03440 has a wrong sign in the functional). Match and deduction checked independently twice by this project (`catalog/recheck/sweep2_G.md`, block N197; `catalog/recheck/second_check_N197.md`). No number for any d follows from the formula, and the question asks for the value. The unrefereed claim above concerns a finer statement (hierarchical form of the formula); it was not checked and does not change the status. Open: the value of α_d* for 3 ≤ d < d_0, in particular α_3* ∈ [0.4361, 0.45078521]; whether α_d* is the infimum of the r-step bounds; whether the one-step formula is exact for 20 ≤ d < d_0.
 
 ### P061-Q6: Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d
 - Statement: For each d, does the set of densities of independent sets achievable a.a.s. in G_{n,d} equal the set of densities P(o ∈ I) of factor-of-i.i.d. independent sets I on T_d?
@@ -361,7 +363,7 @@
 
 ### P112-Q1: Sample complexity of worst-case trace reconstruction
 - Statement: For fixed deletion probability q ∈ (0,1), what is the growth of T(n), the least number of i.i.d. traces from which every x ∈ {0,1}^n can be recovered with probability ≥ 1 − δ? In particular, is it polynomial?
-- Status: PARTIALLY SOLVED. A human preprint (Jul 2026) brings the upper bound down to quasipolynomial, against a refereed lower bound Ω̃(n^{3/2}). Whether T(n) is polynomial is open; AI-generated preprints claim that it is not.
+- Status: PARTIALLY SOLVED; since 2026-12-21 the polynomial question is answered (no; preprint), see the last line of this block. Earlier (2026-12-06): a preprint of July 2026 brings the upper bound down to quasipolynomial, against a refereed lower bound Ω̃(n^{3/2}); polynomiality was undecided.
 - Evidence:
   - Refereed:
     - Z. Chase, "New lower bounds for trace reconstruction", Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021), arXiv:1905.03031: T(n) ≥ Ω̃(n^{3/2}).
@@ -381,6 +383,7 @@
   - Keyword scan of the AI-preprint repository index (one family on trace reconstruction; its Lean statement file was inspected).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=closing the gap between polynomial lower bounds and a quasipolynomial upper bound; the superpolynomial lower bound is claimed only by AI-generated preprints (its formal statement looks faithful), so that part is excluded from attack;
   suggested angle=none for a short effort.
+- 2026-12-21: status stays PARTIALLY SOLVED; **the polynomial question is answered: NO (preprint).** *Quantitative lower bounds for trace reconstruction*, manuscript without named human authors (24 Sep 2026, version 1, DOI 10.83295/x4x9-capg; not refereed; automated assistance disclosed), Theorem 1.1: for every fixed q ∈ (0,1), δ ∈ (0,1) and c < 1/(4 log 2), T(n) ≥ n^{c log log n} for all large n. Upper bound: Burudgunte–Valiant–Wang, arXiv:2607.04073v1 (preprint), Theorem 43: exp((1−q)^{−7/3}(log₂ n)^C) traces suffice for every q < 1. Both complete proofs were checked independently twice by this project (`catalog/recheck/deep_check_N203_A.md`, `catalog/recheck/deep_check_N203_B.md`); no gap in the lower bound, routine additions to the upper bound. The bound exp(O(log³ n (log log n)⁶)) of a second manuscript of the same family (5 Oct 2026, DOI 10.83295/argy-99np) has had one reading only and is not counted. Open: the order of growth of log T(n) between (log n)(log log n) and a power of log n.
 
 ### P117-Q1: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2}
 - Statement: For p ∈ (1,2) \ {3/2}, does the improved Beckner inequality E M_p(f, |∇f|) ≤ M_p(Ef, 0) hold on {−1,1}^n uniformly in n? Here M_p is the Hermite-function majorant that Paata Ivanisvili and A. Volberg used in Gauss space. Equivalently, does M_p satisfy the paper's cube two-point inequality (8)?

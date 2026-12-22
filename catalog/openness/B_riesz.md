@@ -7,17 +7,17 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 
 | Status | Count | IDs |
 |---|---|---|
-| SOLVED | 9 | P052-Q3 (preprint; moved from UNCLEAR on 2026-12-21), P030-Q1 (negative), P052-Q2 (negative), P069-Q1 (negative), P069-Q2, P069-Q3 (preprint; moved from UNCLEAR in the re-check of 2026-12-20), P083-Q2 (immediate corollary of JNRT), P097-Q1 (as stated, for \(s\in(d-1,d)\)), P108-Q3 |
+| SOLVED | 11 | P082-Q1 and P110-Q1 (preprint; moved from UNCLEAR on 2026-12-21), P052-Q3 (preprint; moved from UNCLEAR on 2026-12-21), P030-Q1 (negative), P052-Q2 (negative), P069-Q1 (negative), P069-Q2, P069-Q3 (preprint; moved from UNCLEAR in the re-check of 2026-12-20), P083-Q2 (immediate corollary of JNRT), P097-Q1 (as stated, for \(s\in(d-1,d)\)), P108-Q3 |
 | PARTIALLY SOLVED | 7 | P049-Q1, P053-Q1, P083-Q1, P104-Q2, P085-Q1, P092-Q2, P104-Q1 |
 | STILL OPEN | 17 | P030-Q2, P108-Q1, P110-Q2, P111-Q1, P075-Q1, P092-Q1, P086-Q1, P091-Q1, P082-Q2, P083-Q3, P118-Q1, P111-Q2, P104-Q3, P097-Q2, P094-Q1, P108-Q2, P110-Q4 |
-| UNCLEAR | 4 | P082-Q1 and P110-Q1 (claimed solved in unrefereed 2026 work, Lean-verified), P110-Q3 (methodological question), P052-Q1 (claimed in an AI-assisted unrefereed preprint of Dec 2026; moved from STILL OPEN in the re-check of 2026-12-20) |
+| UNCLEAR | 2 | P110-Q3 (methodological question), P052-Q1 (claimed in an AI-assisted unrefereed preprint of Dec 2026; moved from STILL OPEN in the re-check of 2026-12-20) |
 
 Labelling note. Three entries (P052-Q3, P082-Q1, P110-Q1) rest on proofs that are unrefereed but formally verified in Lean 4/Mathlib.
 I checked that each formal statement matches the catalogue problem. I also rebuilt the P052-Q3 proof locally and printed its axioms.
-Under the status policy for unrefereed claims (catalog/INSTRUCTIONS_openness.md) they are UNCLEAR, as in their blocks below; nobody should spend effort attacking them in any case.
+Under the status policy for unrefereed claims (catalog/INSTRUCTIONS_openness.md) they were UNCLEAR; nobody should spend effort attacking them in any case. (2026-12-21: P082-Q1 and P110-Q1 are now SOLVED (preprint), because two readers of this project checked the human-readable proof; P052-Q3 is SOLVED (preprint) by another paper. See the last lines of the blocks.)
 
 New findings that change catalogue assessments:
-- David–Semmes in codimension > 1 is claimed solved in an unrefereed 2026 preprint (Sept/Oct 2026), with the main theorem formalized in Lean.
+- David–Semmes in codimension > 1 is claimed solved in an unrefereed 2026 preprint (Sept/Oct 2026), with the main theorem formalized in Lean. (2026-12-21: proof checked twice, SOLVED (preprint).)
 - \(\mathrm{Fav}(\mathcal K_n)\le Cn^{-156307/625000}\) (\(>1/4\)) is machine-checked (Sept 2026).
 - A direct proof of \(A_2\Rightarrow\) Helson–Szegő is claimed (arXiv:2610.32922, Oct 2026).
 - P108-Q3 was already answered by P110 (JNT 2018).
@@ -112,6 +112,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Best known results now: a full characterization for \(m=1\) (curvature) and \(m=n-1\) (Dąbrowski–Tolsa); only \(\lesssim\) for \(1<m<n-1\).
 - Searches done: OpenAlex citing P049 (3); arXiv `abs:"Wolff energy" AND abs:Riesz` (3); zbMATH "Riesz transform Wolff energy" (2); WebSearch on Riesz transform / β-numbers / general measures characterization; Mattila survey grep; 2026-12-06.
 - Attack assessment: precision=semi (the form of the criterion is not prescribed); tractability=low; key difficulty=it contains the non-AD-regular David–Semmes problem and the ENV lower-density step in codimension > 1; suggested angle=none.
+- 2026-12-21: status unchanged (PARTIALLY SOLVED). For AD-regular \(\mu\) the criterion now holds for every \(m\), by the solution of P082-Q1 (preprint) and David–Semmes 1991 with Jaye–Nazarov–Tolsa 2018, Theorem 1.3. Open: necessity for \(1<m<n-1\) and measures that are not AD-regular.
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).
@@ -215,7 +216,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 ### P082-Q1 / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case)
 - Statement: for integers \(2\le n\le d-2\), is every \(n\)-AD-regular \(\mu\) on \(\mathbb R^d\) with \(L^2(\mu)\)-bounded \(n\)-Riesz transform uniformly \(n\)-rectifiable?
 - How each formulation differs: P082-Q1 asks for uniform rectifiability. P110-Q1 asks for the \(\beta^2\)-Carleson condition \(\int_Q\int_0^{\ell(Q)}\beta_{\mu|Q}(B(x,r))^2\frac{dr}{r}d\mu\le C\mu(Q)\). These are equivalent for AD-regular measures (David–Semmes), so it is the same problem.
-- Status: UNCLEAR (claimed solved; unrefereed; the main theorem is formally verified in Lean).
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved; unrefereed; the main theorem is formally verified in Lean).
 - Evidence:
   - Unrefereed preprint, "Riesz transforms and uniform rectifiability in higher codimension". Preprint dated 2026-09-24, released 2026-10-06, DOI 10.83295/x64v-efgw; [public code repository], `preprints/Riesz-transforms-and-uniform-rectifiability-in-higher-codimension-September-24-2026/paper.pdf`.
   - Theorem 1.3: "Let \(d\ge4\) and \(2\le n\le d-2\) be integers. Let \(\mu\) be an \(n\)-Ahlfors–David regular Radon measure on \(\mathbb R^d\) satisfying (1.2). Then \(\mu\) is uniformly \(n\)-rectifiable … Its constants \(\theta\) and \(M\) can be chosen in terms of \(d,n,C_{AD}\) and \(C_R\) alone."
@@ -235,6 +236,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Best known results now: the full range is claimed. Refereed results: \(n=1\) (Mattila–Melnikov–Verdera 1996), \(n=d-1\) (Nazarov–Tolsa–Volberg, Acta Math. 2014), and for all \(n\) under variation hypotheses (Mas–Tolsa).
 - Searches done: OpenAlex citing P082 (148) and P110 (9); OpenAlex full text "David-Semmes problem" (24); arXiv `all:"David-Semmes" AND abs:Riesz` (3), `abs:"Riesz transform" AND abs:codimension` (4); zbMATH "Riesz transform uniform rectifiability codimension" (5) and "BAUPP BWGL" (1); WebSearch (including MathOverflow phrasing); a public code repository; WebFetch of the mathcommunity page; 2026-12-06.
 - Attack assessment: precision=precise; tractability=n/a (closed modulo refereeing); key difficulty=none left for the project; suggested angle=if useful, audit how the an unrefereed 2026 preprint proof bypasses the maximum principle (relevant to P082-Q2 and P086-Q1).
+- 2026-12-21: **SOLVED (preprint).** "Riesz transforms and uniform rectifiability in higher codimension", dated 24 Sep 2026, released 6 Oct 2026, DOI 10.83295/x64v-efgw (56 pp.; unrefereed; no human author is named; automated assistance disclosed by the authors), Theorem 1.3: for \(d\ge4\) and \(2\le n\le d-2\), an \(n\)-AD-regular \(\mu\) with uniformly bounded hard truncations of the \(n\)-Riesz transform on \(L^2(\mu)\) is uniformly \(n\)-rectifiable, with constants depending only on \(d,n,C_{AD},C_R\). The complete proof was read line by line by two readers of this project, independently of each other; no gap (`catalog/recheck/deep_check_N046_A.md`, `catalog/recheck/deep_check_N046_B.md`). The status does not rest on the formalization. Not covered: measures without lower regularity (P086-Q1, P049-Q1). No objection known.
 
 ### P086-Q1: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version
 - Statement: for integers \(1<n<d-1\) and \(E\subset\mathbb R^d\) with \(0<\mathcal H^n(E)<\infty\), does \(L^2(\mathcal H^n|_E)\)-boundedness of the \(n\)-Riesz transform imply that \(E\) is \(n\)-rectifiable?
@@ -246,6 +248,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Best known results now: \(n=1\) and \(n=d-1\) only, plus the claimed AD-regular case.
 - Searches done: OpenAlex citing P086 (61); OpenAlex full text "David-Semmes problem" (24); grep of the unrefereed 2026 preprint for lower-density and non-AD-regular statements (none); 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=(b) needs a maximum principle for \(R^*\) in codimension > 1, or a new bypass; suggested angle=check whether an unrefereed 2026 preprint's bypass adapts to the ENV/Pajot reduction.
+- 2026-12-21: status unchanged (STILL OPEN). Ingredient (a) is now known (P082-Q1, SOLVED (preprint)); it covers AD-regular measures only. With the Main Lemma 2.1 of P086, which is proved in \(\mathbb R^d\) for every \(d\), it follows that \(E\) is \(n\)-rectifiable if, in addition, the lower density \(\theta^n_*(x,\mathcal H^n|_E)\) is positive for \(\mathcal H^n\)-a.e. \(x\in E\). So the question is now equivalent to ingredient (b), for sets whose lower density vanishes a.e. (remark on the sheet N050).
 
 ### P091-Q1: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
 - Statement: is every nonzero "good" \(n\)-AD-regular measure in \(\mathbb R^d\) that is reflectionless for the \(n\)-Riesz transform of the form \(c\mathcal H^n|_L\), for an \(n\)-plane \(L\)?
@@ -263,6 +266,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Best known results now: \(n=1\) in full; special classes (Chen–Liu–Liu) for all \(n\).
 - Searches done: OpenAlex citing P091 (8); OpenAlex full text "reflectionless measures" (50); arXiv `abs:reflectionless AND abs:Riesz` (4); zbMATH "reflectionless Riesz" (9) and "Riesz transform reflectionless" (7); WebSearch; 2026-12-06.
 - Attack assessment: precision=precise; tractability=low (medium for subclasses); key difficulty=no curvature or monotonicity identity for \(n\ge2\); suggested angle=remove the finite-\(\dot H^{1/2}\) assumption in Chen–Liu–Liu's graph rigidity.
+- 2026-12-21: status unchanged (STILL OPEN). The solution of P082-Q1 (preprint) gives uniform rectifiability of good AD-regular measures, not flatness. Its Theorem 6.4 and Lemma 3.3 give, for every \(n\): an AD-regular reflectionless measure whose support is flat at infinity is flat (short derivation on the sheet N051; not stated in the preprint).
 
 ### P082-Q2 / P083-Q3 / P118-Q1: Maximum principle for Riesz transforms below codimension 1
 - Statement: common core. Is there \(C=C(d,s)\) with \(\sup_{\mathbb R^d}|R^s\mu|\le C\sup_{\operatorname{supp}\mu}|R^s\mu|\) for positive \(\mu\) with continuous compactly supported density and \(1\le s<d-1\)? More broadly: is there any substitute usable in the ENV/NToV scheme?
@@ -280,6 +284,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Best known results now: \(0<s<1\), radial measures, and \(s\ge d-1\).
 - Searches done: OpenAlex citing P118 (0 + 0) and P083 (10); OpenAlex full text "maximum principle for the Riesz transform" (3); arXiv `abs:"maximum principle" AND abs:"Riesz transform"` (2), `abs:"Riesz transforms" AND abs:"maximum principle"` (2); zbMATH "maximum principle Riesz transform" (13, only Eiderman–Nazarov relevant); WebSearch (maximum principle / Riesz transform / open); 2026-12-06.
 - Attack assessment: precision=precise for P118-Q1, semi for P082-Q2 and P083-Q3; tractability=medium for P118-Q1 (numerical counterexample search or special classes), low for the others; key difficulty=for \(s<d-1\), \(R^s\mu\) is not the gradient of a potential with a comparison principle; suggested angle=first search numerically for counterexamples in \(d=3\), \(s\in[1,2)\) (densities on shells and annuli), then try superharmonic majorants as in the radial proof.
+- 2026-12-21: status unchanged (STILL OPEN). P082-Q1 is solved (preprint) without a maximum principle, for AD-regular measures; this does not concern the maximum principle itself. A substitute is still missing for measures with vanishing lower density (P086-Q1, P075-Q1).
 
 ### P083-Q2: Power-type instead of logarithmic dependence on the number of large-density scales
 - Statement: for \(s\in(d-1,d)\) and finite \(\mu\) with \(\|R^s\mu\|_{L^\infty(m_d)}\le1\), is \(\mu\{x:\mathcal L(E(x,\Delta))>T\}\le C(\Delta)T^{-\kappa}\mu(\mathbb R^d)\) for some \(\kappa>0\)? Here \(E(x,\Delta)=\{r:\mu(B(x,r))>\Delta r^s\}\) and \(\mathcal L=dr/r\).
@@ -353,6 +358,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 - Best known results now: as listed.
 - Searches done: OpenAlex citing P092 (2) and P104 (15); OpenAlex full text "reflectionless measures" (50); arXiv `abs:reflectionless AND abs:Riesz` (4); zbMATH "reflectionless Riesz" (9); WebSearch; 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=no rigidity tool for \(1<s<d-1\), or for integer \(s\ge2\); suggested angle=(a) for restricted classes, e.g. measures invariant under a lattice or supported on product sets.
+- 2026-12-21: status unchanged (PARTIALLY SOLVED). As for P091-Q1: by Theorem 6.4 and Lemma 3.3 of the preprint that solves P082-Q1, an AD-regular reflectionless measure (integer \(s\)) whose support is flat at infinity is flat. Nothing new for non-integer \(s\).
 
 ### P111-Q2: Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition
 - Statement: classify all diffuse measures with restricted growth at infinity (\(\int_{|x|\ge1}|x|^{-s-1}d\mu<\infty\)) that are reflectionless for \(R^s\), \(s\in(d-1,d)\). JNRT list as examples (not as a conjectured complete list) \(m_d\), \(\mathcal H^{d-1}|_L\), and \(\sum_j\mathcal H^{d-1}|_{L+jv}\), and call a full description an open problem. (Correction of 2026-12-08: an earlier version of this block called this list "conjectural"; the project's target `targets/reflectionless-products/` shows that the reflectionless measures are much richer — two-weight lattices, non-equally-spaced periodic families, no finite list even among product measures.)
