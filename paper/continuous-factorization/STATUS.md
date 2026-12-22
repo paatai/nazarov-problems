@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (00:22 PT, 22 December 2026): one credit and status sentences; the paper stays FINAL
+
+Credit to V. Vargas (2006), Theorem 2.9, made exact: for the Brownian polymer in a Poisson environment the factorization for |y−x| ≤ A√(t−s) without a rate, in the whole L² region; with shear invariance and the Cameron–Martin formula it gives the versions without a rate for |y−x| = o(t−s) and, with tilted limits, for all endpoints. The Poisson part of Problem 7.2 is answered, with the rates of this paper, on the problem sheet N215 (`targets/polymer-factorization-poisson/AUDIT.md`). Changed: the last sentence of the abstract, one sentence of Section 1.3, two of Section 1.5, one of Section 7; a dated note after Problem 7.2. Reference [N215] added.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+12 pages. `main.tex` md5 `5c16ff2e15ba917f5043f457f3422e22`, `main.pdf` md5 `3b4d706f64bcc3b8a58fa290681c9dbd`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the audited text: `main.tex` md5 `8c3d1489d0c29255d154da5416a74263`, `main.pdf` md5 `07fde04473a6e4750103690818990db1`; its record follows.
+
 # Status — paper/continuous-factorization
 
 - Target: continuous-factorization (P131-Q2; problem N215). The question is whether the factorization formula of Hurth, Khanin,

@@ -29,3 +29,24 @@ metadata unchanged.
 
 Not applied: audit 2's optional renaming of the paragraph header "Conditional deviation inequalities". Build: three passes, clean; 17 pp.
 
+## Version 2.1 (00:21 PT, 22 December 2026): status sentences
+
+Reason: Problem 7.3 is answered on the problem sheet N078; see `catalog/recheck/paper_credit_updates_C.md`.
+
+1. Section 1.2, last sentence.
+   - Old: `Still open are the exact rate function for $t\asymp r$ and the limits for fixed $c$ at $t=cr^3$ (Problems~\ref{prob:rate} and~\ref{prob:macro}).`
+   - New: `Still open is the exact rate function for $t\asymp r$ (Problem~\ref{prob:rate}). The limits for fixed $c$ at $t=cr^3$ are not determined in this paper; they have been found since \cite{N078} (see the note after Problem~\ref{prob:macro}).`
+2. Section 7, first paragraph.
+   - Old: `by Corollary~3 and Theorem~2 there; Problems~\ref{prob:rate} and~\ref{prob:macro} remain open.`
+   - New: `by Corollary~3 and Theorem~2 there. Problem~\ref{prob:macro} has been answered in \cite{N078}; see the note after it. Problem~\ref{prob:rate} remains open.`
+3. Problem 7.3.
+   - Old: `for intermediate $c$ we only know that they are positive and finite.`
+   - New: `for intermediate $c$ this paper shows only that they are positive and finite.`
+4. Note after Problem 7.3. Inserted: `\emph{Note added in version 2.1 (December 2026).} The limits exist \cite{N078}. Let $h\not\equiv0$ be real-valued, continuous and compactly supported, and let $c>0$; if $h\le0$, let $c<\frac1\pi\|h\|_{L^1}$. Then \[ \lim_{r\to\infty}r^{-4}\log\Prob\{r\,\nbar(r,h)>cr^3\}=-J_h(c), \] where $J_h(c)$ is the infimum of $\frac1{2\pi}\int_\C|\nabla v|^2\dd m+\frac2\pi\int_\C|v|\dd m$ over all compactly supported $v\in W^{1,2}(\C)$ with $v\le0$, $\Delta v\ge-2$ in the sense of distributions and $\frac1{2\pi}\int h\,\Delta v\ge c$. On this range of $c$ the function $J_h$ is finite, positive, convex, continuous and strictly increasing. For lower deviations replace $h$ by $-h$. No closed formula for $J_h$ is given there.`
+5. Acknowledgment.
+   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
+6. Reference [N078]. Inserted: `\bibitem[N078]{N078} Curated by Paata Ivanisvili, \emph{Large and huge deviations for smooth linear statistics ($t\gtrsim r$)}, problem sheet N078 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+7. Version line "Version 2.1, 22 December 2026" on the first page.
+
+md5: `main.tex` f7da614e565ae626093e489143507dbe, `main.pdf` ba15e55293b2520f77bb423bb499bdb9. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

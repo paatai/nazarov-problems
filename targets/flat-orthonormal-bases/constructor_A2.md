@@ -227,3 +227,19 @@ For the version with a weight: if $\Xi$ lies in $k$ intervals of total length $\
 an orthonormal basis of $H(\Xi)$ bounded by $C(K)k$ on $I$; in particular two polynomial clusters of any sizes at
 any distance have a $C$-good pair with $w=\mathbf 1_{3I}$. A weight for general $\Xi$ is still open.
 ```
+
+## 12. Errata after the audit (22 December 2026, 00:21 PT; credits, wording and one proof added; no statement and no proof is changed)
+
+The hostile audit (`audit_hostile_A2.md`) and the blind reconstruction of level 2 (`blind_reconstruction_B.md`, own complete proofs) found Theorems 5, 6, 7 and Corollary 8 correct as stated. The following texts replace or complete the places named in them.
+
+**F1 (§8, what the source asks).** The published version (p. 530), where $H$ is a subspace of $L^2(3I)$, says: "find an (almost) orthonormal basis of the Hilbert space - or an appropriate perturbation of the Hilbert space - which consists of functions with universally bounded $L^\infty$ norm, independent of $N$". No version fixes the class of perturbations; the weight is a reading of this project. Instead of "it uses only the two inequalities" read: "its purpose needs only the upper inequality and the bound on $I$". Theorem 5 gives existence; it is not a construction.
+
+**F2 (§9, literature to be added).** P. Koosis, *La plus petite majorante surharmonique et son rapport avec l'existence des fonctions entières de type exponentiel jouant le rôle de multiplicateurs*, Ann. Inst. Fourier 33 (1983), no. 1, 67–107 (the closest precedent for §§2–3); Y. Domar, Ark. Mat. 3 (1958), 429–440 (largest subharmonic minorants); V. I. Vasyunin, Trudy Mat. Inst. Steklov 130 (1978), 5–49, and S. A. Avdonin, S. A. Ivanov, St. Petersburg Math. J. 13 (2002), 339–351, arXiv:math/0103160 (groups of close frequencies, finite unions of separated sets); D. Cai, X. Chen, X. Shao, Y. Wang, arXiv:2608.06385 (2026), Theorem 5.2 and Claim 5.4 (almost orthogonal groups of arbitrary frequencies, diameters bounded by powers of the number of frequencies). The credits of F1 in §13 of `constructor_A.md` belong to Theorem 1 of part A.
+
+**F3 (§7, angle).** The angle between the two clusters in $L^2(3I)$ does tend to $0$ for fixed $K$: numbers and a short proof are in `audit_hostile_A2.md`, §7. The statement is not used.
+
+**F4 (notation).** The entire function $E_0$ in the proof of Proposition 3.1 is not the compact set $E_0$ of §4.
+
+**F5 (§11).** The proposed text is replaced by the text on the sheet N187.
+
+**Remark.** In Theorem 7 the bound can be improved to $C((1+K)k)^{1/2}$ with an absolute constant $C$ (audit, §1, and blind reconstruction, Section 6, by two different arguments). Theorem 6 holds for every $\varepsilon>0$, by scaling.

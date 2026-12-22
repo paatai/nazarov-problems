@@ -14,3 +14,69 @@ Source before the round saved as /tmp/dc_before_rev.tex (md5 be9c19e6c1839627949
 
 Not applied (optional): audit 1 O1–O11, audit 2 O8–O12 (wording). Build: three pdflatex passes, 0 warnings, no over/underfull boxes; 11 pp.;
 metadata unchanged.
+
+## Version 1.1 (00:20 PT, 22 December 2026): the disc question has been answered
+
+Reason: the precise form (Q_δ) of the disc question and its logarithmically corrected form (Q_log) have been proved (sheet N147; `targets/disc-capacity-2/`). Places of `main.tex` that differ from version 1 (round 1, 7 December 2026):
+
+1. Abstract.
+   - Old: "where $\cpt$ is logarithmic capacity? This remains open. We prove the following."; "The open case is that of sets $E$ near the unit circle."
+   - New: "where $\cpt$ is logarithmic capacity? (The answer is yes; this has been proved since, see the note in Section~\ref{sec:open}.) We prove the following."; "The case that is not covered here is that of sets $E$ near the unit circle."
+2. End of §1.3.
+   - Old: "The question \Qdelta\ remains open; the open case is that of sets $E$ near $\T$ (Section~\ref{sec:open})."
+   - New: "The results of this paper leave \Qdelta\ open for sets $E$ near $\T$; it has been proved since for all $E$ (see the note in Section~\ref{sec:open})."
+3. §3.
+   - Old: "The statements \Qdelta\ and \Qlog\ are open."
+   - New: "The statements \Qdelta\ and \Qlog\ were open when this paper was written; both have been proved since (see the note in Section~\ref{sec:open})."
+4. §8: new paragraph "Note added in version 1.1" at the beginning (the inequality with an absolute constant; Problems 1 and 2 are answered, Problems 3 and 4 are not needed).
+5. Bibliography: new entry [N147].
+6. Acknowledgments: the sentence prescribed for new versions (`targets/ROLES.md`, lines 7–9) replaces the earlier one.
+
+No theorem, proof or number changed.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull or underfull boxes, no undefined references. 12 pages, metadata unchanged.
+md5: `main.tex` 53a14741988065fdde452ed1f3354500, `main.pdf` 85d838069d264e7ddd688680935dd40f.
+
+## Version 1.2 (00:22 PT, 22 December 2026): two false sentences and further status sentences
+
+Reason: solved on the problem sheet N147; list of the sentences in Section 9 of `targets/disc-capacity-2/audit_hostile_A.md`; see `catalog/recheck/paper_credit_updates_C.md`.
+
+1. Section 1.1, last sentence.
+   - Old: `by a factor at least of order $(\log(1/|E|))^{1-c}$, and, as far as we know, the asymptotic bound $|E|^{c+\eps}$ has not been proved \cite[\S2, Theorem~2.2 and Corollary~2.3]{Iv}.`
+   - New: `by a factor at least of order $(\log(1/|E|))^{1-c}$ \cite[\S2, Theorem~2.2 and Corollary~2.3]{Iv}. The asymptotic bound $|E|^{c+\eps}$ has been proved since, and for fixed $\delta$ the sharp order of the best lower bound is $|E|^c(\log(1/|E|))^{-2(1-c)}$ \cite[Theorem~1.1 and Corollary~1.2]{Iv2}.`
+2. Section 1.2, last sentence.
+   - Old: `We also state a stronger, logarithmically corrected conjecture \Qlog.`
+   - New: `We also state a stronger, logarithmically corrected form \Qlog, which is now a theorem (see the note in Section~\ref{sec:open}).`
+3. Section 3, last sentence.
+   - Old: `and all three are false; \Qlog\ is a strengthening proposed here.`
+   - New: `and all three are false; \Qlog\ is a strengthening proposed here, and it is true (see the note in Section~\ref{sec:open}).`
+4. Remark after Theorem A, last sentence.
+   - Old: `It settles the variant \QG\ completely, but not the question \Qdelta: it ignores the mass bound and gives nothing in logarithmic capacity near $\T$, where Proposition~\ref{prop:C} shows a genuine loss.`
+   - New: `It settles the variant \QG\ completely, but by itself it does not answer \Qdelta: it does not use the mass bound and gives nothing in logarithmic capacity near $\T$, where Proposition~\ref{prop:C} shows a genuine loss.`
+5. Section 8, note.
+   - Old: `\emph{Note added in version 1.1 (December 2026).} Both statements have been proved since. There is an absolute constant $k>0$ with \[ \cpt A_{c\delta}\ge k\,(\cpt E)^c\min\Bigl\{1,\frac\delta{\log(1/\cpt E)}\Bigr\}^{1-c} \] for all $c\in(0,1)$ and all $(u,E,\delta)\in\cA$ \cite{N147}. This is \Qlog\ with a constant that does not depend on $c$, and it implies \Qdelta\ (Lemma~\ref{lem:relations}). It answers Problems~\ref{prob:main} and~\ref{prob:log}, also for sets $E$ near $\T$. The proof compares $u$ with the logarithmic equilibrium potential of $E$ on a slightly larger disc and does not need Problems~\ref{prob:ML} and~\ref{prob:stop}. The rest of this section is the text of version~1.`
+   - New: `\emph{Note added in December 2026.} Problems~\ref{prob:main} and~\ref{prob:log} have been solved since, both positively. There is an absolute constant $k>0$ with \[ \cpt A_{c\delta}\ge k\,(\cpt E)^c\min\Bigl\{1,\frac\delta{\log(1/\cpt E)}\Bigr\}^{1-c} \] for all $c\in(0,1)$ and all $(u,E,\delta)\in\cA$ \cite{N147}. This is \Qlog\ with a constant that does not depend on $c$, and it implies \Qdelta\ (Lemma~\ref{lem:relations}), also for sets $E$ near $\T$. The proof compares $u$ with the logarithmic equilibrium potential of $E$ on a slightly larger disc. It uses only the total mass of $\mu$, through the inequality $u\le\log^+|z|$, and it does not need Problems~\ref{prob:ML} and~\ref{prob:stop}. Version~1 of this paper said that the mass near $E$ must enter any proof and that a proof near $\T$ has to interpolate between small and large mass near $E$; both statements are wrong and have been corrected below. Otherwise the rest of this section is the text of version~1, with a few sentences brought up to date.`
+6. Section 8, after Problem 1.
+   - Old: `So the open case is that of sets $E$ near $\T$: sets in discs $\overline D(a,\eta/2)$ with $\eta\ll(\cpt E)^{\eps/(1-c)}$, and sets whose diameter is large compared with their distance to $\T$. Heuristically, in the last case the sublevel sets near an atom close to $\T$ resemble half-discs, and the question contains a circle analogue of the interval question \cite[\S2]{Iv}.`
+   - New: `So the case that is not covered by these results is that of sets $E$ near $\T$: sets in discs $\overline D(a,\eta/2)$ with $\eta\ll(\cpt E)^{\eps/(1-c)}$, and sets whose diameter is large compared with their distance to $\T$.`
+7. Section 8, after Problem 2.
+   - Old: `Even the separated case $E\subset\overline D(a,\eta/2)$ with $\eta\ll\delta/\log(1/\cpt E)$ is open.`
+   - New: `The results of this paper do not give \Qlog\ even in the separated case $E\subset\overline D(a,\eta/2)$ with $\eta\ll\delta/\log(1/\cpt E)$.`
+8. Section 8, false sentence 1.
+   - Old: `The mass near $E$ must enter any proof. In the M\"obius family`
+   - New: `The loss depends on the mass near $E$. In the M\"obius family`
+9. Section 8, false sentence 2.
+   - Old: `A proof of \Qdelta\ near $\T$ therefore has to interpolate between the regime of small mass near $E$`
+   - New: `One way to prove \Qdelta\ near $\T$ would be to interpolate between the regime of small mass near $E$`
+10. Section 8, before Problem 3.
+   - Old: `The following lemma, if true, would be the key local step. For $z_0\in\D$`
+   - New: `The following lemma, if true, would be the local step of such a proof. For $z_0\in\D$`
+11. Section 8, after Problem 3.
+   - Old: `so that a two-constants argument localized to a disc around $z_0$ that leaves $\D$ cannot be used directly.`
+   - New: `so that a two-constants argument localized to a disc around $z_0$ that leaves $\D$ cannot be used directly. In \cite{N147} this difficulty is met for the whole set $E$: the part of an extremal measure that lies outside $\D$ is moved into $\D$ at a bounded cost.`
+12. Section 8, last sentence.
+   - Old: `a step of the same kind would be needed in the interval version.`
+   - New: `in the interval version a stopping time of this kind is used in \cite{Iv2}.`
+13. Reference [Iv2]. Inserted: `\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{Sublevel sets of logarithmic potentials on an interval: the sharp order}, companion preprint, 2026.`
+14. Version line "Version 1.2, 22 December 2026" on the first page.
+
+md5: `main.tex` 454531e23b04aaa07b1c672614cb32b5, `main.pdf` 9ff57913cdb5343409593fbf0cde3625. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

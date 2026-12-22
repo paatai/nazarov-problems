@@ -201,3 +201,19 @@
   - `\author` and `pdfauthor` are unchanged.
   - The acknowledgment line is unchanged and is still the only mention of software tools in the paper.
   - No e-mail address and no company name was added.
+
+## Version 1.1 (00:21 PT, 22 December 2026): status sentences
+
+Reason: the disc version is solved on the problem sheet N147; see `catalog/recheck/paper_credit_updates_C.md`.
+
+1. Section 1.4, scope.
+   - Old: `and we do not consider the version of the Problem for the disc suggested in~\cite[p.~58]{BNS}. See Section~\ref{sec:questions}.`
+   - New: `and we do not treat the version of the Problem for the disc suggested in~\cite[p.~58]{BNS}, which has been solved since~\cite{N147}. See Section~\ref{sec:questions}.`
+2. Note at the end of Section 7. Inserted: `\emph{Note added in version 1.1 (December 2026).} The last question has been answered~\cite{N147}. Let $\mathbb D$ be the open unit disc, let $u=U^\mu+C$ with $\mu(\C)\le1$ and $u\le0$ on $\mathbb D$, let $\delta>0$, and let $E\subset\mathbb D$ be a Borel set of positive logarithmic capacity with $u\le-\delta$ on $E$. Then \[ \operatorname{cap}\{z\in\mathbb D:u(z)\le-c\delta\}\ \ge\ k\,(\operatorname{cap}E)^c\,\min\Big\{1,\frac{\delta}{\log(1/\operatorname{cap}E)}\Big\}^{1-c} \] for all $c\in(0,1)$, with an absolute constant $k>0$ (the minimum is $1$ if $\operatorname{cap}E=1$). For fixed $c$ and $\delta$ this order is sharp as $\operatorname{cap}E\to0$. So the power of the logarithm is $1-c$ for the capacity in the disc, against $2(1-c)$ for the length on the interval. The difference comes from the growth of $u$: at distance $R$ from the disc the upper bound for $u$ is of order $R$, and at distance $R$ from the interval it is of order $\sqrt R$.`
+3. Acknowledgment.
+   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
+4. Reference [N147]. Inserted: `\bibitem[N147]{N147} Curated by Paata Ivanisvili, \emph{Disc version with capacity}, problem sheet N147 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+5. Version line "Version 1.1, 22 December 2026" on the first page.
+
+md5: `main.tex` bd288f777b535d9d055f91abf015f6d3, `main.pdf` c123a46b7121e4a392875bde25f1ec2c. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

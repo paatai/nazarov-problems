@@ -8,9 +8,9 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 63 (citations in the README).
-- **Solved in this repository:** 71 (57 answered positively or constructively, 14 disproved).
-- **Partially solved in this repository:** 82 (the question itself remains open).
-- **Open, with no verified result of this project:** 21 (6 still open in the literature, 8 partially solved by others, 7 of unclear status).
+- **Solved in this repository:** 74 (60 answered positively or constructively, 14 disproved).
+- **Partially solved in this repository:** 80 (the question itself remains open).
+- **Open, with no verified result of this project:** 20 (5 still open in the literature, 8 partially solved by others, 7 of unclear status).
 - **Papers:** 118 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -20,9 +20,9 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 63 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 71 | answered by this project (57 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
-| OPEN — literature status STILL OPEN | 6 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| SOLVED IN THIS REPO | 74 | answered by this project (60 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 80 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| OPEN — literature status STILL OPEN | 5 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 8 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 7 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
@@ -37,6 +37,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N004 | solved | Two-weight L^p bounds for the Haar multiplier family | answer YES: for every 1 < p < ∞ the uniform two-weight estimate for the Haar multiplier family is equivalent to the list of conditions that is copied from the case p = 2 (joint A_p, the two square-function testing conditions and the two T₀ testing conditions, … | [Two-weight L^p inequalities for the Haar multiplier family: the copied list suffices](paper/haar-lp-two-weight/main.pdf) |
 | N005 | disproved | Independence of the five NTV two-weight conditions for Haar multipliers | answer NO: the five conditions are not independent; the joint A₂ condition (1.1), with constant Q, and the first testing condition (T0-1) for the positive operator T₀, with constant T, imply the Carleson-type condition (1.2) with constant (16/3)Q + 3T, and … | [The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent](paper/five-conditions/main.pdf) |
 | N006 | solved | The Green-potential conditions of NTV are not necessary for the two-weight Hilbert transform | answer NO: boundedness of H: L²(w^{-1}) → L²(v) forces only the joint A₂ condition for Poisson averages (8.1); the Green-potential conditions (8.2), (8.3) and both conditions of Theorem 8.3 of the source fail for explicit pairs with H bounded (also with … | [On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight Hilbert transform](paper/green-potential/main.pdf) |
+| N010 | partial | Operator measures that embed the vector Hardy space H²(H): an abstract characterization by bounded analytic operator functions and by a curvature inequality, in every dimension | partial: an abstract characterization, of the type of the Nehari–Page theorem for vectorial Hankel operators, with constants independent of dim H; a condition on μ itself that can be tested is still not known. For a positive operator measure μ on the unit … | — |
 | N012 | solved | Is solvability of the Bellman equation necessary or sufficient? — answered for the reading of the source (viscosity sense): both for convex state spaces with additive gains, where the Bellman function is the least solution; in general necessary (if all internal moves are admissible), but a solution need not give the estimate, and the Bellman function need not be a solution | answered for the interpretation proposed in the source: the supremum in the Bellman equation is 0 and is attained at a non-zero control, in the viscosity sense for functions that are not smooth. If the admissible moves are exactly those that run inside the … | [The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense](paper/bellman-equation-viscosity/main.pdf) |
 | N013 | partial | Operators that almost intertwine singular unitary operators - Kapustin's conjecture on averaged wave operators fails for every rank ≥ 3 | partial: the question is open-ended. The precise conjecture that was later made about it is false for every rank ≥ 3. Kapustin's conjecture: if U_1, U_2 are singular unitary operators and XU_1 − U_2X has finite rank, then the averages of U_2^n X U_1^(−n) and … | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) |
 | N017 | partial | Two-weight L² bounds for singular integrals: characterization by A₂ and tests for all elliptic kernels on the line and for doubling measures (conditional on a preprint of 2026) | partial, only for p = 2. Conditional on Theorem 3.1 of the unrefereed preprint of Li, Shen, Volberg and Wick (arXiv:2612.32079, December 2026), whose proof was checked twice here: (a) for every smooth kernel on ℝⁿ with \|k(x,y)\| ≥ c\|x−y\|^(−n), for example the … | — |
@@ -71,8 +72,8 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N063 | solved | Matching and transport to the GEF zeros and to the Ginibre process with tails exp(−cR⁴) | solved: yes in all three parts. There are a translation-invariant matching between the lattice √π Z² and the zeros of the Gaussian entire function, and a transportation of the measure m/π to the zeros, with tails C exp(−cR⁴), and the same holds for the … | [Zeros of the Gaussian entire function as a weakly correlated perturbation of the lattice](paper/gef-zeros-weakly-correlated-lattice/main.pdf) |
 | N064 | partial | Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−R^(3/2+o(1))) | partial: the exponent is settled, P(ℓ_z > R) = exp(−R^(3/2+o(1))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. More precisely, Λ(R) = −log P(ℓ_z > R) satisfies c R^(3/2)/log R ≤ Λ(R) ≤ 26 R^(3/2) (log … | [Tails of the length of the gradient curve to the sink for the Gaussian entire function potential](paper/gradient-curve-tail/main.pdf) |
 | N065 | disproved | Mean number of neighbouring basins (is it 8/3?) | answer: NO, the mean number of basins that are neighbours of a given basin is less than 8/3; the value 8/3 is the exact mean number of gradient curves from saddle points to the zero in the basin, counted with multiplicity. Open: the exact mean number of … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
-| N066 | partial | Tails of the number of neighbouring basins | partial: exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}) (lower bound via a robust flower configuration; upper bound via the NSV long-gradient-curve theorem); exact order open; paper final | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) |
-| N067 | partial | Basins meeting at a local maximum: mean 8 and tails | (a) Palm E deg = 8 but E M < 8 (expected value 8 fails), paper final; (b) two-sided tail bounds exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2 (upper bound from the area-π basins and the long-gradient-curve theorem of Nazarov–Sodin–Volberg, with … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
+| N066 | partial | Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail is at most C exp(−cN) | partial: exp(−½N² log N − 4N²) ≤ P(N_z ≥ N) ≤ C exp(−cN) for N ≥ 100, with absolute constants C, c > 0. The upper bound is new (December 2026; two independent proofs; before: C exp(−c √N (log N)^(3/2))): the gradient curves from the N boundary saddles to the … | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) |
+| N067 | partial | Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exp(−m^(1+o(1))) | partial: (a) the expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 (paper final). (b) The exponent of the … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
 | N068 | solved | Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (yes: no vertex has degree one) | solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log\|f\| − \|z\|²/2, has … | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) |
 | N069 | partial | Skeletons of gravitational allocation for N random points on the sphere | partial: every skeleton is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly at loop saddles; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 … | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) |
 | N070 | solved | Asymptotic normality of linear statistics of GEF zeros for C¹ test functions | answer YES: for every real Lipschitz function h with compact support that is not identically zero, in particular for h in C¹, the sum of h(a/R) over the zeros a of the Gaussian entire function is asymptotically normal as R → ∞ (proof by bounds for the … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
@@ -129,8 +130,8 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N141 | partial | Duality characterisation of large subspaces (Banach-space version) | partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is … | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) |
 | N142 | partial | Is largeness determined by finite subsystems? | partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); for systems of characters in homogeneous … | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) |
 | N143 | solved | Bang degree of polynomials and analytic functions | answered under the two natural normalizations (the source fixes none). The Bang degree of a function f on [0, 1] with \|f^(j)\| ≤ M_j for all j is a number that is computed from the sequence M_j and from max \|f\| and bounds the number of zeros of f. (a) Among … | — |
-| N144 | partial | Product and derivative rules for the Bang degree | partial: derivative rule (if f vanishes somewhere, f′/A(1) has Bang degree ≤ N_A(e^{−(𝔫_f+2+log⁺A(1))}) − 1 in the shifted class); product rule fg ∈ C_{2A} with 𝔫^{(2A)}_{fg} ≤ N_A^{(2e)}(e^{−C_γ(𝔫_f+𝔫_g+1)}) in every regular class for the Bang degree … | — |
-| N145 | partial | Bang degree under real-analytic changes of variable | partial: answered under the natural reading when A(j)/j is bounded or tends to ∞. Under a real-analytic diffeomorphism φ the Bang degree is invariant exactly up to the change of threshold e ↦ κe, κ = max\|φ′\| (sharp in both directions when A(j)/j → ∞); a … | — |
+| N144 | solved | Rules for the Bang degree of products, quotients, derivatives and linear combinations | solved in the natural reading (the source asks for results in the spirit of those for the Bernstein degree and fixes no statement). The Bang degree 𝔫_f of a function f on [0, 1] with \|f^(j)\| ≤ M_j = A(1)⋯A(j) (A nondecreasing) is computed from the sequence … | — |
+| N145 | solved | Bang degree under real-analytic changes of variable: linear bound exactly for analytic-type classes (algebra weights) | solved in the natural reading (the source states an expectation without a precise form). Question: is the Bang degree of f∘φ, in a suitable normalized logarithmically convex class that contains all f∘φ, at most C times that of f plus C′ (a linear bound), for … | — |
 | N146 | solved | Level sets of logarithmic potentials - the sharp order \|E\|^c (log 1/\|E\|)^(-2(1-c)) | solved: for every c in (0,1), every epsilon > 0 and every delta_0 > 0 there is s_0 > 0 such that \|{u <= -c delta}\| >= \|E\|^{c+epsilon} whenever delta >= delta_0 and 0 < \|E\| <= s_0 (the bound expected by Borichev, Nazarov and Sodin; new as far as we can tell), … | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) |
 | N147 | solved | Capacity of sublevel sets of logarithmic potentials in the disc: the bound (cap E)^(c+ε) and its exact order | solved in the precise form: let u be the logarithmic potential of a positive measure of mass at most 1, minus a constant, with u ≤ 0 on the unit disc 𝔻 and u ≤ −δ on a Borel set E ⊂ 𝔻 of positive logarithmic capacity. Then cap{z ∈ 𝔻 : u(z) ≤ −cδ} ≥ k (cap … | [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) |
 | N148 | solved | Constructive proof and a quantitative form of Beurling's theorem | solved in the following sense: (a) a proof of Beurling's theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor's formula); (b) a quantitative version for arbitrary sequences, an inequality between two … | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) |
@@ -155,7 +156,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N182 | disproved | Failure of backward uniqueness for Lipschitz 𝒢 | answer: backward uniqueness can fail. For all γ, ε > 0 there are a bounded, self-adjoint, injective operator A on ℓ² without bounded inverse, a map 𝒢 with 𝒢(0) = 0 and Lipschitz constant at most γ, and a solution of (Ax)′ = −x + 𝒢(x) with sup norm at most ε … | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) |
 | N185 | solved | Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case) | answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) |
 | N186 | partial | Moments of Bernoulli factories are not determined by polynomial approximation | partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine … | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) (in preparation) |
-| N187 | partial | Bounded orthonormal bases of exponentials for all arithmetic progressions | partial: for every arithmetic progression of frequencies, of any step and any length, there is an admissible weight and an orthonormal basis bounded on I by an absolute constant (about 1.35, and about 1.03 with a better parameter), built from orthogonal … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) |
+| N187 | solved | Uniformly bounded orthonormal bases for exponentials with arbitrary real frequencies, after a perturbation of the inner product | solved, in the form in which the source asks the question (a perturbation of the inner product; no class is fixed there): yes. There is an absolute constant C such that for every finite set of real frequencies ξ_1, …, ξ_N, multiplicities allowed, the space H … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) |
 | N188 | disproved | Convolutions of self-similar measures: the correlation dimension can be smaller than expected although all quotients of logarithms of contraction ratios are irrational | disproved: for the correlation dimension the answer is no under the usual non-resonance condition. Let D be the correlation dimension, and let μ and μ′ be self-similar measures of two systems of affine maps of the line with contraction ratios λ_i and λ′_j. … | [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) |
 | N189 | partial | Convolutions of two Cantor measures of total dimension above 1: a computable contraction ratio for which absolute continuity is proved, for example with the middle-thirds Cantor measure | partial: a computable pair. There is an algorithm that computes a real number a* between 0.4608 and 0.4832 outside the exceptional set E of Shmerkin's theorem (Geom. Funct. Anal. 24 (2014)). So for every λ ≠ 0 the convolution of μ_{a*} with the λ-dilate of … | — |
 | N190 | partial | Null sums C_a + λC_b for infinitely many non-integer Pisot pairs | partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If … | — |
@@ -189,9 +190,9 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-6 problems are still open in the literature as of December 2026 and have no verified result here; 8 are partially solved by others; 7 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+5 problems are still open in the literature as of December 2026 and have no verified result here; 8 are partially solved by others; 7 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
-- **Still open:** N010, N027, N088, N091, N164, N183
+- **Still open:** N027, N088, N091, N164, N183
 - **Partially solved:** N026, N093, N157, N159, N160, N197, N203, N219
 - **Unclear:** N028, N038, N058, N101, N122, N150, N153
 
@@ -201,7 +202,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 - `targets/almost-intertwiners-rank-r/`
 - `targets/barker-larman-planar-2/`
-- `targets/basin-counts-chains/`
 - `targets/beurling-malliavin-common-method/`
 - `targets/bm-common-approach/`
 - `targets/burkholder-heat-flow/`
@@ -215,7 +215,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dilation-transport-2/`
 - `targets/endotactic-planar/`
-- `targets/flat-orthonormal-bases/`
 - `targets/hadamard-log-power/`
 - `targets/halasz-gap-inequality/`
 - `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
@@ -228,7 +227,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/lipschitz-cone-nodal-count/`
 - `targets/nodal-domain-tail/`
 - `targets/nodal-large-components/`
-- `targets/operator-carleson-curvature/`
 - `targets/poincare-cube-lp-2/`
 - `targets/radial-multipliers-decoupling/`
 - `targets/reflectionless-square-function/`
@@ -240,14 +238,16 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/skeleton-sphere-pendant/`
 - `targets/sqg-dissipative-blowup/`
 - `targets/sqg-gradient-growth-2/`
+- `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
 - `targets/tiling-square-classes/`
 - `targets/u-large-bessel/` — N139: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Duality characterisation of large subspaces (Banach-space version); N142: Is largeness determined by finite subsystems?
+- `targets/uncentered-balls-order-p/`
 - `targets/weak-type-multipliers/`
 - `targets/weak-type-supersolution/`
 
 ## 5. Papers
 
-118 final papers (each passed two independent paper audits), 2514 pages in total.
+118 final papers (each passed two independent paper audits), 2515 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -292,7 +292,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf) | N104 | 21 | final |
 | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 24 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
-| [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) | N147 | 11 | final |
+| [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) | N147 | 12 | final |
 | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
 | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 21 | in preparation |
@@ -329,7 +329,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) | N237 | 19 | final |
 | [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) | N087 | 19 | final |
 | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf) | N095 | 15 | final |
-| [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) | N092 | 17 | in preparation |
+| [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) | N092 | 18 | in preparation |
 | [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) | N095 | 23 | final |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
 | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | N096 | 12 | final |
@@ -353,7 +353,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) | N152 | 16 | final |
 | [A supermartingale proof of the reverse Jensen inequality for the conditional gauge](paper/reverse-jensen-gauge/main.pdf) | N174 | 13 | final |
 | [The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds](paper/riesz-max-principle/main.pdf) | N047 | 16 | final |
-| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | N037, N041, N045, N050, N056 | 22 | in preparation |
+| [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | N037, N041, N045, N050, N056 | 21 | in preparation |
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |

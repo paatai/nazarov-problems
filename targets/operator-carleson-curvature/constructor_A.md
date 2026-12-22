@@ -319,3 +319,15 @@ condition) is not known, not even for the diagonal measures that correspond to t
 ```
 
 Bibliography entries for the sheet: \[Ry17\] as on the sheet; N. Wiener, P. Masani, *The prediction theory of multivariate stochastic processes, I*, Acta Math. 98 (1957), 111--150; H. Helson, D. Lowdenslager, *Prediction theory and Fourier series in several variables*, Acta Math. 99 (1958), 165--202; H.-K. Kwon, S. Treil, *Similarity of operators and geometry of eigenvector bundles*, Publ. Mat. 53 (2009), 417--438, arXiv:0712.0114; L. Lempert, *Noncommutative potential theory*, Anal. Math. 43 (2017), 603--627, arXiv:1610.03523.
+
+## 17. Errata after the audit (22 December 2026)
+
+No statement and no argument of Sections 1--11 changes. Corrections of credit, status and wording (hostile audit A, Section 6; blind reconstruction A, Section 8):
+
+- E1. *Credit* (status paragraph, items 1 and 2; Section 2; Section 14). "The converse is the new point" is replaced by: the necessity of (b), and Theorem 2, are short consequences of the commutant lifting theorem of Sz.-Nagy and Foiaş; we did not find them in print. For discrete measures the embedding with constant $C$ holds if and only if there are analytic $\Theta_j$ with $\Theta_j(z_j)=A_j^{1/2}$ and $\sum_j\Theta_j(z)^*\Theta_j(z)\le C$ on $\mathbb D$ (operator Nevanlinna--Pick theorem; or the observation of Treil, Algebra i Analiz 1 (1989), no. 6, 200--234, that such embeddings are vectorial Hankel operators, with the theorem of Page, Trans. Amer. Math. Soc. 150 (1970), 529--539); then $\Psi=(b_{z_j}\Theta_j)_j$. A half-page proof of (a)⟹(b) for all measures and all $z$ is in `audit_hostile_A.md`, Section 2.2; it is the proof on the sheet. A third proof, with an explicit $\Psi$, is in `blind_reconstruction_A.md`, Section 5.
+- E2. *Status.* The theorems are proved; the *problem* N010 is recorded as partial: an abstract characterization, of the type of the Nehari--Page theorem. In Section 13 the argument for "checkable" ("by the theorem this method never fails", "simple tests cannot suffice") is withdrawn. Conditions (b) and (c) are certificates, not tests for a given $\mu$. The failure of the reproducing kernel thesis excludes one test, not all.
+- E3. In statements for the sheet, (a) is for polynomials $f$ with coefficients in $H$. For a general $f\in H^2(H)$ the integral against an operator measure needs a definition.
+- E4. The radius $\frac12$ in $D(z)$ can be replaced by any fixed radius in $(0,1)$, with constants that depend on it.
+- E5. Section 11, last paragraph: that finite Carleson intensity does not imply the *analytic* embedding if $\dim H=\infty$ is due to Nazarov, Pisier, Treil and Volberg (2002); see Rydhe, arXiv:1608.06728, Proposition 1.2. The example of the source is dyadic.
+- E6. Section 14: the source was read by the auditor in two versions; the quotation on the sheet is correct. Rydhe's first name is Eskil.
+- E7. (a)⟺(b)⟺(c) holds for every Hilbert space $H$; separability is used only in (d). In Theorem 3 the choice $\lambda=c/C_a$ presupposes $C_a>0$.

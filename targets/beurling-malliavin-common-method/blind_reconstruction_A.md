@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (N150, target `beurling-malliavin-common-method`)
 
-Statements file: `blind_statements_A.md`, md5 c2b73b3f4d4bd9d692c94f8f5e298617. Complete proofs: `targets/bm-common-approach/constructor_A.md` (called **[C]** below), md5 ca55d539436cbf6f8b97245ffa05ea06.
+Statements file: `blind_statements_A.md`, md5 c2b73b3f4d4bd9d692c94f8f5e298617. Complete proofs: `targets/bm-common-approach/constructor_A.md` (called **[C]** below), md5 d3bf150fa4f1064f016aeb75ddeba596.
 Level 1 (hypotheses and conclusions only). First version of this report: 22 December 2026, 00:11 PT; final time at the end of the file.
 
 ## 1. Verdicts
@@ -88,4 +88,4 @@ zero sets), are in [C] §15. For S5 I did not find the criterion in the texts op
 ## 7. Weakest points of this reconstruction
 The proofs of S1–S5 in [C] have been re-read once by me and by nobody else. The steps to check first are listed in [C] §16; for the present statements the most important ones are Lemma 3.1(d) (all other parts are routine once it is true), the inequality for $-w_0$ in S1, and Lemma 12.2 with the absorption in S4(b).
 
-**Final version:** 00:14 PT, 22 December 2026. No code was written for this report (`code_blind_A/` is not needed); three numerical sanity checks of the kernel identity, of Lemma 3.1(d) and of the sign of the bracket are in `targets/bm-common-approach/code_A/`.
+**Final version:** 00:21 PT, 22 December 2026. No code was written for this report (`code_blind_A/` is not needed); three numerical sanity checks of the kernel identity, of Lemma 3.1(d) and of the sign of the bracket are in `targets/bm-common-approach/code_A/`.

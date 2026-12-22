@@ -25,12 +25,14 @@
 \noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
 \textbf{Source:} V.~Andrievskii, F.~Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J.\ Approx.\ Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607, DOI 10.1016/j.jat.2022.105699 \cite{AN}. Location: \S2 ``Main results'', paragraph after Theorem~1, p.~5 of the arXiv version.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: polynomial Lebesgue constants for Leja and
-$\tau$-Leja points on the closed disc, for every $\tau\in(0,1]$ and every starting point, with an exponent that depends only on $\tau$, and on every
-regular compact subset of a circle; for every compact set with a H\"older continuous Green function, in particular for every uniformly perfect
-$K\subset\C$, the explicit bound $\Lambda_n\le\exp(C\sqrt n\log n)$; the natural planar substitute for the Key Lemma, a Key Lemma for mutually
-separated points, is false on the closed disc (all new as far as we can tell). Open: polynomial growth for general uniformly perfect $K\subset\C$. See the
-section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial.
+% one clause per result; see the comment at the beginning of the section "Our progress"
+(\ref{it:disc})~Polynomial growth of $\Lambda_n$ for all $\tau$-Leja sequences of every compact set between a circle and the closed disc bounded by it, for every
+$\tau\in(0,1]$ and every starting point, with an exponent that depends only on $\tau$;
+(\ref{it:rate})~$\Lambda_n\le\exp(C\sqrt n\log n)$ for every compact set with a H\"older continuous Green function, in particular for every uniformly perfect $K\subset\C$;
+(\ref{it:circ})~the bound of \cite{AN}, with twice the exponent, on every regular compact subset of a circle, hence polynomial growth on the uniformly perfect ones;
+(\ref{it:key})~the natural planar substitute for the Key Lemma, a Key Lemma for mutually separated points, is false on the closed disc.
+All new as far as we can tell. Open: polynomial growth for general uniformly perfect $K\subset\C$. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -66,21 +68,32 @@ Extend these bounds to compact sets $K\subset\C$: for Leja and $\tau$-quasi Leja
 verified (passed hostile audit and blind reconstruction) --- partial
 
 \begin{quote}
-\textbf{Discs, all $\tau$.} \emph{Let $K$ be compact, $\{|z|=1\}\subset K\subset\{|z|\le1\}$, and $\tau\in(0,1]$. Every $\tau$-Leja sequence of $K$, with
-any starting point and with points allowed in the open disc, satisfies $\Lambda_n\le n^{C_\tau}$ for all $n\ge2$, where $C_\tau$ depends only on $\tau$.}
-
-For such $K$ we have $G(\delta)=\log(1+2\delta)$, so $\operatorname{diam}(K)\,e^{nG(\delta)}/(\tau\delta)\ge4n/\tau$ for every $\delta>0$. Hence for these sets, and by similarity for
-every compact set between a circle and the closed disc bounded by it, the theorem is, up to the value of the exponent, the bound asked for in the Problem.
-
-\textbf{A rate for general $K$.} \emph{Let $K\subset\C$ be a compact set of positive capacity $c$ whose Green function satisfies $g(z)\le A\operatorname{dist}(z,K)^b$ whenever
-$\operatorname{dist}(z,K)\le1$, for some $A\ge1$ and $b\in(0,1]$; every uniformly perfect $K$ has this property. Let $\tau\in(0,1]$, let $(x_j)$ be a $\tau$-Leja sequence of $K$ and
-$w_m(z)=\prod_{j<m}(z-x_j)$. Then, for all $m,n\ge2$,}
+% How to add a result: one \item in the list below (the letters adjust), its proof before the paragraph "Moebius transfer",
+% one clause in the head line, and changes in "Still open", in "Audit records" and in the bibliography.
+\textbf{Results.} Let $K\subset\C$ be compact, $\tau\in(0,1]$, let $(x_j)$ be a $\tau$-Leja sequence of $K$ with an arbitrary starting point $x_0\in K$, and
+$w_m(z)=\prod_{j<m}(z-x_j)$.
+\begin{enumerate}\renewcommand{\theenumi}{\alph{enumi}}\renewcommand{\labelenumi}{\textbf{(\theenumi)}}\setlength{\itemsep}{3pt}
+\item\label{it:disc} \textbf{Discs, all $\tau$.} \emph{If $\{|z|=1\}\subset K\subset\{|z|\le1\}$, then $\Lambda_n\le n^{C_\tau}$ for all $n\ge2$, where $C_\tau$ depends only on
+$\tau$.} The points $x_j$ may lie in the open disc. For such $K$ we have $G(\delta)=\log(1+2\delta)$, so $\operatorname{diam}(K)\,e^{nG(\delta)}/(\tau\delta)\ge4n/\tau$ for every
+$\delta>0$. Hence for these sets, and by similarity for every compact set between a circle and the closed disc bounded by it, this is, up to the value of the exponent, the bound asked for in
+the Problem.
+\item\label{it:rate} \textbf{A rate for general $K$.} \emph{Let $K$ have positive capacity $c$ and a Green function with $g(z)\le A\operatorname{dist}(z,K)^b$ whenever
+$\operatorname{dist}(z,K)\le1$, for some $A\ge1$ and $b\in(0,1]$; every uniformly perfect $K$ has this property. Then, for all $m,n\ge2$,}
 \[
 c^m\le\|w_m\|_K\le c^m\exp(C\log^2m),\qquad\Lambda_n\le\exp(C\sqrt n\,\log n),
 \]
 \emph{where $C$ depends only on $A$, $b$, $\tau$, $c$ and $\operatorname{diam}K$.} The bound for $\Lambda_n$ is weaker than the polynomial growth asked for.
+\item\label{it:circ} \textbf{Subsets of circles.} \emph{If $K$ is regular and contained in a circle, then}
+\[
+\Lambda_n\le C_\tau\,n\Bigl[\frac{\operatorname{diam}K}{\tau\delta}\,e^{nG(\delta)}\Bigr]^{2\kappa}\quad(n\ge2,\ \delta>0),\qquad\kappa=\frac98+\frac2\lambda\log\frac1\tau,
+\]
+\emph{where $C_\tau$ depends only on $\tau$.} For $K\subset\R$ this is the bound of \cite{AN}, with $\kappa$ in place of $2\kappa$. If $K$ contains no pair of antipodal points, $2\kappa$ can be replaced by $\kappa$, with a constant that depends also on $K$. Consequently $\Lambda_n$ grows at most polynomially on the
+circle, on arcs, on finite unions of arcs and on all uniformly perfect subsets of circles; for Leja sequences on an arc shorter than a semicircle, $\Lambda_n=O(n^{13/4})$.
+\item\label{it:key} \textbf{No Key Lemma for separated points of the plane.} \emph{For every $\tau\in(0,1]$, $A\ge0$ and $C>0$ there are points $y_0,\dots,y_q$ of the closed unit disc with mutual distances
+at least $\Delta$ and with $|y_j-y_0|\le D$ for all $j$ such that $I_\tau(y_0,\dots,y_q)>C(D/\Delta)^A$.} So a proof for general $K$ that bounds $I_\tau$, as in \cite{AN}, has to use more than the separation of the nodes.
+\end{enumerate}
 
-\emph{Main steps for discs.} Let $\mathbb T=\{|z|=1\}$, let $h_x$ be harmonic measure on $\mathbb T$ seen from a point $x$ of the open disc, and let $\|\cdot\|$ be the maximum norm on $\mathbb T$.
+\textbf{Proof of (\ref{it:disc}), main steps.} Let $\mathbb T=\{|z|=1\}$, let $h_x$ be harmonic measure on $\mathbb T$ seen from a point $x$ of the open disc, and let $\|\cdot\|$ be the maximum norm on $\mathbb T$.
 \begin{enumerate}\setlength{\itemsep}{2pt}
 \item[(1)] If $x_m$ lies in the open disc, the $\tau$-Leja property $|w_m(x_m)|\ge\tau\|w_m\|$ and the Poisson--Jensen formula at $x_m$ give
 \[
@@ -108,7 +121,7 @@ $\|w_n/(z-x_k)\|\le en\|w_n\|$ gives the theorem.
 A second proof bounds $L_{k,n}$ directly, as in \cite{AN}, for the nodes at distance $O(\log n/n)$ from $\mathbb T$, and reaches the other nodes $x_k$ by duality, with polynomials of degree less than $n$
 that are $1$ at $x_k$, bounded on the disc, and small at the other nodes of this kind.
 
-\emph{Proof for general $K$.} Put $V=\log(1/c)$, let $\mu$ be the equilibrium measure of $K$ and $I(\nu)=\iint\log\frac1{|z-t|}\,d\nu\,d\nu$. For $0<r\le1$ let $\sigma_a$ be the uniform
+\textbf{Proof of (\ref{it:rate}).} Put $V=\log(1/c)$, let $\mu$ be the equilibrium measure of $K$ and $I(\nu)=\iint\log\frac1{|z-t|}\,d\nu\,d\nu$. For $0<r\le1$ let $\sigma_a$ be the uniform
 probability measure on the circle $|z-a|=r$; its potential is $\min(\log\frac1{|z-a|},\log\frac1r)$. By comparison of the Green functions the $r$-neighbourhood of $K$ has capacity at most
 $ce^{Ar^b}$. So for distinct $y_1,\dots,y_k\in K$ the measure $\frac1k\sum_i\sigma_{y_i}$ has energy at least $V-Ar^b$, and therefore
 \begin{equation}\label{eq:block}
@@ -128,33 +141,26 @@ total mass zero; so, by the Cauchy--Schwarz inequality, $\sum_{j<n}\iint\log\fra
 $\log\frac1{|a-x_j|}$. If $a=x_k$, they are equal to it for $j\ne k$, and the term with $j=k$ is $\log\frac1r$. Hence $\|w_n\|_K\le c^n\exp(C\sqrt n\log n)$ and
 $|w_n'(x_k)|\ge c^n\exp(-C\sqrt n\log n)$. Finally $\|w_n/(z-x_k)\|_K\le Cn^{1/b}\|w_n\|_K$ by the Bernstein--Walsh inequality, and $\Lambda_n\le n\max_k\|L_{k,n}\|_K$.
 
-\emph{Credit.} New as far as we can tell. The two-sided switching of reference points and Elementary Inequality~1 are from \cite{AN}, the energy argument for $\Lambda_n$ is that of \cite{Pr}, and the
+\textbf{Credit for (\ref{it:disc}) and (\ref{it:rate}).} New as far as we can tell. The two-sided switching of reference points and Elementary Inequality~1 are from \cite{AN}, the energy argument for $\Lambda_n$ is that of \cite{Pr}, and the
 averaged inequality for $a=0$ is Steinerberger's \cite{St}. New are the use of reference points that are not nodes, which exist near every interior node by the Poisson--Jensen formula, and the
 use of all windows in the averaged inequality. If $\Lambda_n$ grows polynomially, so does $\|w_n\|_K/c^n$, because $\|w_n\|_K\le(1+\Lambda_n)\|T_n\|_K$ for the monic Chebyshev
 polynomial $T_n$ and $\|T_n\|_K\le n^Cc^n$ for these $K$; so the bound for $w_m$ is of interest where polynomial growth of $\Lambda_n$ is not known.
 
-\medskip
-\textbf{M\"obius transfer.} The ratio $I_\tau(y_0,\dots,y_q)$ of \cite{AN} changes under a M\"obius map $\varphi$ by the factor
+\textbf{Proof of (\ref{it:circ}): M\"obius transfer.} The ratio $I_\tau(y_0,\dots,y_q)$ of \cite{AN} changes under a M\"obius map $\varphi$ by the factor
 $\prod_{i\ge1}(|\varphi'(y_0)|/|\varphi'(y_i)|)^{e_i/2}$ with integers $e_i\ge0$, $\sum e_i=q-1$. For points on a circle, putting the pole at the antipode
-of $y_0$ maps the circle to a line and the factor is at most $1$, so the real Key Lemma of \cite{AN} applies without loss.
-
-\textbf{Circles.} For every regular compact $K$ contained in a circle and every $\tau$-Leja sequence in $K$,
-$\Lambda_n\le C_\tau\,n\,[\operatorname{diam}K\,e^{nG(\delta)}/(\tau\delta)]^{2\kappa}$ for all $\delta>0$, with the exponent $\kappa=\kappa_{AN}(\tau)$ of
-\cite{AN}; if $K$ contains no pair of antipodal points the exponent is $\kappa$. Consequently the Lebesgue constants grow polynomially for
-$\tau$-Leja sequences on the unit circle (any $\tau\in(0,1]$), on arcs, finite unions of arcs and uniformly perfect Cantor subsets of circles; for
-Leja points on an arc shorter than a semicircle, $\Lambda_n=O(n^{13/4})$.
+of $y_0$ maps the circle to a line and the factor is at most $1$, so the real Key Lemma of \cite{AN} applies. If the nodes can come close to this antipode, the pole is moved to a
+nearby point of the circle that is far enough from all nodes; this doubles the exponent.
 
 \textbf{Leja sequences of the disc, explicit exponent.} For a Leja sequence ($\tau=1$) on the closed unit disc (or an annulus, or the circle with finitely many interior
-points added) started at a point $x_0=a$ of the open disc, the M\"obius transfer gives $\Lambda_n=O(n^{A(a)})$ with the explicit exponent
-$A(a)=(1+2\kappa_{AN}(\tau_a))/\tau_a$, $\tau_a=(1-|a|)/(1+|a|)$. This bound came first; it degenerates as $|a|\to1$, whereas the exponent in the theorem for discs above does not depend on $a$ but is not
-computed. For $|a|=1$, $\Lambda_n\le n$ by \cite{Ou}.
+points added) started at a point $x_0=a$ of the open disc, the M\"obius transfer gives $\Lambda_n=O(n^{A(a)})$ with the explicit
+exponent $A(a)=(1+2\kappa_a)/\tau_a$. Here $\tau_a=(1-|a|)/(1+|a|)$, and $\kappa_a$ is the number $\kappa$ in (\ref{it:circ}) for $\tau=\tau_a$. It degenerates as $|a|\to1$; the exponent in (\ref{it:disc}) does not depend on $a$, but is not computed. For $|a|=1$, $\Lambda_n\le n$ by \cite{Ou}.
 
-\textbf{The obstruction.} The Key Lemma of \cite{AN} in its original form (without mutual separation of the points) fails in $\mathbb C$: for
+\textbf{Details of (\ref{it:key}): the original form.} The Key Lemma of \cite{AN} in its original form (without mutual separation of the points) fails in $\mathbb C$: for
 $y_0=0$ and points $e^{2\pi i(j-1)\alpha}$ on the unit circle, $I_1$ is a minimum of products of Sudler products, and it is unbounded for the golden
 ratio $\alpha$ (by a cited computer-assisted estimate; numerically $I_1\approx q^{0.9}$).
 
-\textbf{The separated Key Lemma fails as well.} Call $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ the statement that $I_\tau(y_0,\dots,y_q)\le C(D/\Delta)^A$
-whenever $y_0,\dots,y_q$ are distinct, $|y_i-y_j|\ge\Delta$ for $0\le i<j\le q-1$ and $|y_i-y_0|\le D$ for $1\le i\le q$; it would imply polynomial
+\textbf{Details of (\ref{it:key}): separated points.} Let $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ be the statement that
+$I_\tau(y_0,\dots,y_q)\le C(D/\Delta)^A$ whenever $y_0,\dots,y_q$ are distinct, $|y_i-y_j|\ge\Delta$ for $0\le i<j\le q-1$ and $|y_i-y_0|\le D$ for $1\le i\le q$; it would imply polynomial
 growth of $\Lambda_n$ for every uniformly perfect $K$, and it holds on lines and circles (by \cite{AN} and the M\"obius transfer). It fails on the closed
 unit disc, and hence in $\mathbb C$, for every $\tau\in(0,1]$, $A\ge0$ and $C>0$. For $k\ge0$ let $v_k=e^{2\pi i\phi_2(k)}$, where $\phi_2(k)$ reverses
 the binary digits of $k$ behind the binary point, so that $v_0,\dots,v_{2^p-1}$ are the $2^p$-th roots of unity in bit-reversal order. For $p,L\ge1$
@@ -164,8 +170,8 @@ These points lie in the closed disc, are mutually separated by $\Delta=3^{1-L}2^
 I_\tau\ \ge\ I_1\ =\ (2/3)^{L-1}\,2^{pL},\qquad \frac D\Delta=2^p3^{L-1}.
 \]
 Taking $L>A$ and $p\to\infty$ violates every bound $C(D/\Delta)^A$; with $L=p$, $I_1\ge\exp(c(\log(D/\Delta))^2)$ with $c=\log2/(2(\log6)^2)$. For
-$3^{1-L}<\tau$ these configurations are not tails of $\tau$-Leja sequences of the disc, so they do not contradict the theorem for discs. What fails is every route
-that uses only mutual separation; a proof for general $K$ must use more of the $\tau$-Leja property, as the proof for discs above does in step~(1). On the centre
+$3^{1-L}<\tau$ these configurations are not tails of $\tau$-Leja sequences of the disc, so they do not contradict (\ref{it:disc}). What fails is every
+route through $I_\tau$ that uses only mutual separation. The proof of (\ref{it:disc}) does not use $I_\tau$, and it uses more of the $\tau$-Leja property, in step~(1). On the centre
 plus $L$ concentric circles any admissible exponent is at least $L$. For $\tau<1$ the set matters: for every $L$ and all large $p$ the stack is a tail of a
 $\tau$-Leja sequence of some regular compact set $K$, a finite union of small discs depending on $L$, $p$ and $\tau$. So a Key Lemma restricted to the configurations generated by
 $\tau$-Leja sequences cannot hold with constants independent of $K$.
@@ -183,18 +189,18 @@ polynomial in $D/\Delta$. The ingredients are classical: the bit-reversal Leja s
 (\cite{CP}; \cite[Theorem~2.2]{Ch}), and the quotient $I_\tau$ of \cite{AN}. A second proof, with golden-ratio rotations on the circles in place of
 binary blocks, works under the Sudler-product hypothesis used above.
 
-\noindent\emph{Still open:} polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$. A Key Lemma for mutually separated points is
+\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$. A Key Lemma for mutually separated points is
 proved here on lines and circles and is false on the disc; it is open on two circles and on analytic curves. Restricted to the configurations generated by
-$\tau$-Leja sequences, it is open for $\tau=1$, and for $\tau<1$ with constants depending on $K$; the theorem for discs does not decide it, because its reference points are not nodes.
+$\tau$-Leja sequences, it is open for $\tau=1$, and for $\tau<1$ with constants depending on $K$; (\ref{it:disc}) does not decide it, because the reference points in its proof are not nodes.
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit records: \texttt{targets/leja-complex-2/AUDIT.md} (discs for all $\tau$, the rate for general $K$);\\
-\texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (circles, separated Key Lemma, $\tau$-Leja tails).\\
+\noindent Audit records: \texttt{targets/leja-complex-2/AUDIT.md} (results (\ref{it:disc}) and (\ref{it:rate}));\\
+\texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (results (\ref{it:circ}) and (\ref{it:key})).\\
 Paper: Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
-(\texttt{paper/leja-complex/main.pdf}, 20~pp.; passed four independent paper audits). It was written before the theorem for discs and the rate for general $K$; Problem~10.4 and the
-second question of Problem~10.5 there are answered (positively) by the theorem for discs and its proof.
+(\texttt{paper/leja-complex/main.pdf}, 20~pp.; passed four independent paper audits). It was written before (\ref{it:disc}) and (\ref{it:rate}); Problem~10.4 and the second question
+of Problem~10.5 there are answered (positively) by (\ref{it:disc}) and its proof.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

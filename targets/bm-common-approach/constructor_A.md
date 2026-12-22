@@ -16,6 +16,7 @@ Not claimed: anything at the critical value $\sigma=D^*(\Lambda)$; novelty of th
 
 **Independence.** The route (one scale for every zero, the scale function with quadratic tails, Theorems C and D) was fixed in `SKETCH.md` (23:39 PT) before anything in `targets/beurling-malliavin-common-method/` or
 `targets/beurling-malliavin-real-variable/` was opened. After that exactly two files of the first folder were read: `MAIN_READY.txt` (23:39 PT; one line per claim) and `blind_statements_A.md` (23:41 PT; statements only).
+Before the sketch, at about 22:45 PT, the older note `targets/bm-energy-real-variable/NOTE.md` (N151, 8–11 December) was read; it describes the method of the source and mentions a test in which $hu$ may jump by multiples of $\pi$ at real zeros, so the idea of Proposition 6.1 is not claimed as new here.
 The test is written below in the form of statement S1 of that file (Proposition 6.1), and the statements S4(b), S5 (§12) are taken from it; all proofs are independent.
 
 ---

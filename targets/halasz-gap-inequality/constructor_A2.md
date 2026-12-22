@@ -21,6 +21,19 @@ $E_a=[-1,-a]\cup[a,1]$, $C_2=\sqrt{5\beta}$, $\beta=(128e/\pi)^4$.
 > sum $f$ with $q$ real frequencies such that $f(0)=q$ and $f(k/K)=0$ for every $k\in\{1,\dots,K\}$ not divisible by $q$. Hence Theorem 2
 > fails, for every constant, if the hypothesis $J\subset\{1,\dots,K-8n+2\}$ is dropped (take $n=q$ and $J=\{k\le K:\ q\mid k\}$).
 
+> **Corollary 3′** (a little mass near the ends is allowed). There is an absolute constant $C_3'$ such that for all $n\ge1$, $\eta\in(0,1]$,
+> every measurable $E\subset[-1,1]$ with $|E\cap\{x:1-\eta\le|x|\le1\}|\le\frac\eta{64n}$ and all $f$,
+> $$|f(0)|\le\frac{C_3'\,n}{\sqrt\eta}\exp\Bigl(\frac{C_3'(1+n|E|)}\eta\Bigr)\sup_{[-1,1]\setminus E}|f| .$$
+> (Corollary 3 is the case of measure $0$ near the ends; Corollary 6 is, up to constants, the case $\eta=1$.)
+
+*Proof of Corollary 3′.* Take $K=\lceil16n/\eta\rceil$, $v$ uniform on $[1-\frac\eta2,1]$, $E_+=\{|x|:x\in E\}$ and $J_v=\{1\le k\le K:kv/K\in E_+\}$
+as in §4.9 of `constructor_A.md`. (i) For $k>K-8n$ we have $k\ge(1-\frac\eta2)K$ (as $\eta K\ge16n$), so $kv/K\ge(1-\frac\eta2)^2\ge1-\eta$, and
+$\mathbb P(k\in J_v)=\frac{2K}{k\eta}|E_+\cap I_k|\le\frac4\eta|E_+\cap[1-\eta,1]|\le\frac4\eta|E\cap\{1-\eta\le|x|\le1\}|$; summing over the $8n$
+values $k\in(K-8n,K]$, the probability that $J_v$ meets $(K-8n,K]$ is $\le\frac{32n}\eta\cdot\frac\eta{64n}=\frac12$. (ii) As in §4.9(iii),
+$\mathbb E|J_v|\le\frac1\eta+4K|E|$, so $\mathbb P(|J_v|>4(\frac1\eta+4K|E|))\le\frac14$. Hence some $v$ has $J_v\subset\{1,\dots,K-8n\}$ and
+$|J_v|\le4(\frac1\eta+4K|E|)\le\frac{4+272n|E|}\eta$. Theorem 2 for $g_v(x)=f(vx)$ gives the claim, with $C_3'=\max(\sqrt{17}C_2,\,272\log C_2)$
+(the lattice points $\pm kv/K$, $k\notin J_v$, lie in $[-1,1]\setminus E$). $\square$
+
 ## Proof of Theorem 5
 
 Let $K=16n$ and, for $v\in[\frac12,1]$, $J_v=\{k\ge1:\ kv/K<a\}$. Then $\max J_v<aK/v\le2aK\le8n$ (as $a\le\frac14$), so

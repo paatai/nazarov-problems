@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (00:21 PT, 22 December 2026): one status sentence; the paper stays FINAL
+
+One sentence of Section 1.3 called Problem 7.3 of the companion paper `gef-deviations` open; it is answered on the problem sheet N078. Reference [N078] added.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+15 pages. `main.tex` md5 `994bba9535433371382395c82f38ffde`, `main.pdf` md5 `c84fd657bdbd07a2a9dd055de23ba6ed`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the audited text: `main.tex` md5 `94f51e1b4918b052832beadaa7f03975`, `main.pdf` md5 `c94f4001f50685b806638e0fef3f5413`; its record follows.
+
 # Status — paper/tsirelson-moderate
 
 - Target: tsirelson-moderate (P067-Q7; problem N077). The question is the sentence of Nazarov and Sodin, *Random complex zeroes and

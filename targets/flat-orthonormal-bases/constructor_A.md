@@ -246,3 +246,21 @@ that such vectors can be chosen so that no $a_y$ is avoided; so the reproducing 
 \emph{average} of $\max_y|\langle v_j,a_y\rangle|^2$ is $O_B(1/N)$, and Haar matrices (Olevskii's absorption) make the bound uniform.
 Open: frequency sets whose spread is much larger than their number.
 ```
+
+## 13. Errata after the audit (22 December 2026, 00:21 PT; credits, wording and remarks; no statement and no proof is changed)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction of level 1 (`blind_reconstruction_A.md`, own complete proofs) found Theorems 1–3 and Corollary 4 correct as stated. The following texts replace or complete the places named in them.
+
+**F1 (§10, literature to be added).** *Olevskii's problem.* For $B=1$ Theorem 1 says: every matrix $0\le G\le I$ of rank $N$ is the Gram matrix of functions on $(0,1)$ that are constant on the intervals $((j-1)/N,j/N)$ and bounded by an absolute constant. A. M. Olevskii (*Fourier Series with Respect to General Orthogonal Systems*, Springer 1975, p. 58) asked whether *some* functions in $L^\infty(0,1)$, bounded by an absolute constant, have the Gram matrix $G$. The question was repeated by B. S. Kashin and S. J. Szarek (C. R. Acad. Sci. Paris 336 (2003), 931–936; Proc. Steklov Inst. Math. 243 (2003), 227–233), G. Pisier (Bull. Amer. Math. Soc. 49 (2012), 237–323, Remark 3.7) and B. S. Kashin (Russian Math. Surveys 77 (2022), 171–173), and it was solved with the constant 1 in the preprint L. Liehr, M. A. Taylor, P. Yu, *Grothendieck's theorem for Bessel sequences*, arXiv:2608.12280 (August 2026). *Flat vectors that see every direction:* K. Ball, M. Prodromou, *A sharp combinatorial version of Vaaler's theorem*, Bull. London Math. Soc. 41 (2009), 853–858, Theorems 1 and 3; so one flat vector is known with the constant 1, and new in Proposition 4.1 is the logarithmic dependence on $B'$. The last sentence of the third bullet of §10 should read: "A whole orthonormal basis (equivalently: $N$ atoms in Olevskii's problem) was not found in the literature."
+
+**F2 (§10, first bullet).** As stated, both questions (MathOverflow 156854, Mathematics Stack Exchange 5082593) have a negative answer: nets of spheres in dimension about $\log d$ (this is the lower bound of Kashin and Szarek 2003). Theorem 1 gives positive results: for families with a bounded Bessel constant, and $\sum_j\|v_j\|_\infty^2\le C$ for every subspace. The same nets show that $C_1(B)\ge c(\log B)^{1/2}$.
+
+**F3 (§8.4).** Read: a Haar-random orthonormal basis gives $C(\log(2N\#Y))^{1/2}N^{-1/2}$.
+
+**F4 (§8.7).** For $n=24$ and $n=48$ the script works with the numerically visible part of the space, of dimension 46 and 83 instead of 48 and 96.
+
+**F5 (references).** Gluskin: *Extremal properties of orthogonal parallelepipeds and their applications to the geometry of Banach spaces*, Math. USSR-Sb. 64 (1989), 85–96. Giannopoulos (Studia Math. 122 (1997), 225–234) treats signed sums, not one flat vector in a subspace; for the latter cite Ball–Prodromou, Theorem 3.
+
+**F6 (§12).** The proposed text is replaced by the text on the sheet N187.
+
+**Remarks.** (a) Hypothesis (i) of Theorem 1 follows from (ii) up to the factor $B^{1/2}$. So the case $B=1$ gives, with an absolute constant: if $\sum_y|\langle v,a_y\rangle|^2\le B|v|^2$ for all $v$, there is an orthonormal basis with $|\langle v_j,a_y\rangle|\le C(B/N)^{1/2}$. (b) The bound in part (A1) of `constructor_A2.md`, $C_1(B)\le C(1+\log B)^4$, was checked by the audit, whose second proof of Lemma 4.2 gives $O(\log^2(8B))$; the blind reconstruction proves $C_1(B)=C(1+\log B)^{1/2}$, which is the exact order, and $C_3(K)=C(1+\log K)^{1/2}$. (c) The statement of §9 that the question itself stays open is superseded by `constructor_A2.md`.

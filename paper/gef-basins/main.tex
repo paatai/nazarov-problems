@@ -152,7 +152,7 @@ and $N(a)=S(a)$ unless one of the following occurs at $a$.
 \item[(L)] A \emph{loop saddle}: both descending separatrices of a saddle $s$ end at $a$. Then $s$ contributes $2$ to $S(a)$ and nothing to $N(a)$.
 \item[(D)] A double edge with endpoint $a$: two saddles contribute $2$ to $S(a)$ but only one neighbour.
 \end{itemize}
-The fourth sentence of the quotation asserts that $N(a)$ equals the number of saddles connected with $a$, which fails at (D). The heuristic ``each saddle point is connected with two sinks'' counts the sinks with multiplicity, which is how (A2) treats them. Theorem~B(i) shows that (D) happens with positive probability. We do not know whether (L) does (Section~\ref{sec:open}). For maxima, $M(m)\le\deg(m)$ always (Lemma~\ref{lem:sectors}), with strict inequality at a bridge (Lemma~\ref{lem:bridge}); double edges do not lower $M$.
+The fourth sentence of the quotation asserts that $N(a)$ equals the number of saddles connected with $a$, which fails at (D). The heuristic ``each saddle point is connected with two sinks'' counts the sinks with multiplicity, which is how (A2) treats them. Theorem~B(i) shows that (D) happens with positive probability. We do not know whether (L) does (it does, as has been proved since; see the note in Section~\ref{sec:open}). For maxima, $M(m)\le\deg(m)$ always (Lemma~\ref{lem:sectors}), with strict inequality at a bridge (Lemma~\ref{lem:bridge}); double edges do not lower $M$.
 
 The two graphs behind these counts are dual to each other. Let $G$ be the plane graph whose vertices are the zeros and whose edges are the saddles, each saddle joining the endpoints of its descending separatrices. Let $K$ be the \emph{skeleton} of \cite[\S12.4]{NSV07}: its vertices are the local maxima, and its edges are the boundary curves of the basins, that is, the saddles together with their ascending separatrices. By (A1) both are well-defined locally finite plane graphs. Informally, the faces of $G$ correspond to the maxima and the faces of $K$ to the basins (compare Lemmas~\ref{lem:sides} and~\ref{lem:sectors}); we do not prove this, and it is not used in the proofs. In these terms $S(a)$ is the degree of $a$ in $G$, $\deg(m)$ is the degree of $m$ in $K$, $N(a)$ is the number of distinct neighbours of $a$ in $G$, and $M(m)$ is the number of distinct vertices on the boundary of the face of $G$ that contains $m$. A loop saddle is a loop of $G$; a double edge is a pair of parallel edges of $G$, that is, a $2$-edge cut of $K$; and a bridge is a loop of $K$, that is, an isthmus (in graph-theoretic language, a bridge) of $G$. Nazarov, Sodin and Volberg remark that the skeleton ``may have multiple edges and loops'' and ask whether finite parts of the skeleton obey non-trivial topological restrictions almost surely \cite[Question~12.5]{NSV07}. Theorem~B shows that loops and $2$-edge cuts of the skeleton occur with positive probability.
 
@@ -878,7 +878,7 @@ loop saddles per saddle & $0$ in $2{,}506{,}802$ (one-sided $95\%$ bound $1.2\cd
 \begin{question}
 Does $U$ have a loop saddle with positive probability?
 \end{question}
-If so, the argument of Section~\ref{sec:B} gives a second reason for $\E N_0<\frac83$. An explicit $g$ with a robust loop saddle could be certified by the methods of Section~\ref{sec:robust}, but we did not find one. The following lemma restricts loops.
+If so, the argument of Section~\ref{sec:B} gives a second reason for $\E N_0<\frac83$. An explicit $g$ with a robust loop saddle could be certified by the methods of Section~\ref{sec:robust}, but we did not find one. (Note added in version~1.1: the answer is yes \cite{N068}.) The following lemma restricts loops.
 
 \begin{lemma}\label{lem:maxmod}
 Let $f\in\cP_0$ and let $s$ be a saddle whose two descending separatrices terminate at the same zero $a$. Then some point $z$ on them satisfies $U(s)-U(z)\le\frac12|z-s|^2$.
@@ -901,16 +901,16 @@ The bounds of Theorem~\ref{thm:B} are extremely small, while the simulations sug
 Is $\deg(m)-M(m)$ almost surely equal to the number of bridges at $m$?
 \end{question}
 
-If so, the mass transport principle gives $8-\E^0_\cM[M]=4p$, where $p$ is the probability that a typical saddle is a bridge.
+If so, the mass transport principle gives $8-\E^0_\cM[M]=4p$, where $p$ is the probability that a typical saddle is a bridge. (Note added in version~1.1: the answer is no; with positive probability $\deg(m)-M(m)$ is larger than the number of bridges at $m$ for some local maximum $m$, by a computer-assisted proof \cite[Corollary~1.12]{Iva1}.)
 
 \subsection{Tails}
-Question~12.4 of \cite{NSV07} remains open. Every saddle $s$ with $n(s,a_0)\ge1$ lies in the closure of $B(a_0)$, which contains $0$, so $N_0\le S_0\le2\#(\cS_f\cap\bar D(0,\diam B(a_0)))$. Hence $\P(N_0>n)\le\P(\diam B(a_0)>\rho)+\P(\#(\cS_f\cap\bar D(0,\rho))>n/2)$ for $\rho\ge1$, and the first term is at most $Ce^{-c\rho(\log\rho)^{3/2}}$ by \cite[Theorem~1.3]{NSV07}. With $\rho$ a small multiple of $\sqrt n$, the second term concerns saddle counts far above their mean $\frac43\rho^2$, so a large deviation estimate of the same strength for the number of saddles in a disk would give $\P(N_0>n)\le Ce^{-c\sqrt n(\log n)^{3/2}}$. The simulations suggest much faster decay. We have no lower bound. For $M$, Nazarov, Sodin and Volberg suggest that a lower bound may come from perturbations of $z^n-1$, and the simulated tail of $M$ is indeed much heavier than that of $N$.
+Question~12.4 of \cite{NSV07} remains open. Every saddle $s$ with $n(s,a_0)\ge1$ lies in the closure of $B(a_0)$, which contains $0$, so $N_0\le S_0\le2\#(\cS_f\cap\bar D(0,\diam B(a_0)))$. Hence $\P(N_0>n)\le\P(\diam B(a_0)>\rho)+\P(\#(\cS_f\cap\bar D(0,\rho))>n/2)$ for $\rho\ge1$, and the first term is at most $Ce^{-c\rho(\log\rho)^{3/2}}$ by \cite[Theorem~1.3]{NSV07}. With $\rho$ a small multiple of $\sqrt n$, the second term concerns saddle counts far above their mean $\frac43\rho^2$, so a large deviation estimate of the same strength for the number of saddles in a disk would give $\P(N_0>n)\le Ce^{-c\sqrt n(\log n)^{3/2}}$. The simulations suggest much faster decay. We have no lower bound. (Note added in version~1.1: it has been proved since that $\exp(-\frac12n^2\log n-4n^2)\le\P(N_0\ge n)\le C\exp(-c\sqrt n(\log n)^{3/2})$ for $n\ge100$ \cite{Iva2}; the order of decay is still open.) For $M$, Nazarov, Sodin and Volberg suggest that a lower bound may come from perturbations of $z^n-1$, and the simulated tail of $M$ is indeed much heavier than that of $N$.
 
 \subsection{The skeleton}
-Theorem~B answers a part of \cite[Question~12.5]{NSV07}: loops and $2$-edge cuts of the skeleton occur with positive probability, so neither is excluded by an almost sure topological restriction. More generally, the proof of Theorem~\ref{thm:B} shows that every configuration of finitely many critical points and separatrices that can be certified, as in Section~\ref{sec:robust}, for all $f$ in a set $\{\sup_{|z|\le R}|f-g|\le\eps\}$ occurs with positive probability. The almost sure restrictions found here are that every local maximum has degree at least $1$ (Lemma~\ref{lem:sectors}) and that the maximum of a bridge has degree at least $3$ (Lemma~\ref{lem:bridge}); by the Remark above, the absence of loop saddles would imply that every local maximum has degree at least $2$.
+Theorem~B answers a part of \cite[Question~12.5]{NSV07}: loops and $2$-edge cuts of the skeleton occur with positive probability, so neither is excluded by an almost sure topological restriction. More generally, the proof of Theorem~\ref{thm:B} shows that every configuration of finitely many critical points and separatrices that can be certified, as in Section~\ref{sec:robust}, for all $f$ in a set $\{\sup_{|z|\le R}|f-g|\le\eps\}$ occurs with positive probability. The almost sure restrictions found here are that every local maximum has degree at least $1$ (Lemma~\ref{lem:sectors}) and that the maximum of a bridge has degree at least $3$ (Lemma~\ref{lem:bridge}); by the Remark above, the absence of loop saddles would imply that every local maximum has degree at least $2$. (Note added in version~1.1: loop saddles occur with positive probability; nevertheless, almost surely every local maximum has degree at least $2$ \cite{N068}.)
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{HKPV09}
 
@@ -956,6 +956,12 @@ B.~R. Hunt, T. Sauer and J.~A. Yorke, \emph{Prevalence: a translation-invariant 
 \bibitem[Irw70]{Irw70}
 M.~C. Irwin, \emph{On the stable manifold theorem}, Bull. London Math. Soc. \textbf{2} (1970), 196--198.
 
+\bibitem[Iva1]{Iva1}
+Curated by Paata Ivanisvili, \emph{On the topology of the skeleton of the gradient flow of the Gaussian entire function potential}, companion paper, 2026.
+
+\bibitem[Iva2]{Iva2}
+Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}, companion paper, 2026.
+
 \bibitem[Joh17]{Joh17}
 F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
 
@@ -973,6 +979,9 @@ J. Mecke, \emph{Station\"are zuf\"allige Ma{\ss}e auf lokalkompakten Abelschen G
 
 \bibitem[Mil65]{Mil65}
 J.~W. Milnor, \emph{Topology from the differentiable viewpoint}, Charlottesville, VA, 1965.
+
+\bibitem[N068]{N068}
+Curated by Paata Ivanisvili, \emph{Almost-sure topological restrictions on finite parts of the skeleton}, problem sheet N068 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[NS10]{NS10}
 F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484.

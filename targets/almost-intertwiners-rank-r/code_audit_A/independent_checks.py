@@ -82,4 +82,18 @@ def T5():
             PA = (A.conj().T*((1-abs(z)**2)/abs(al-z)**2))@A; PB = (B.conj().T*((1-abs(z)**2)/abs(be-z)**2))@B
             m = max(m, np.sqrt(max(np.linalg.eigvals(PA@PB).real.max(), 0))/x)
     print('T5  Corollary 4 (a): largest ||P[M_A]^(1/2)P[M_B]^(1/2)||/||X|| found: %.4f (must be <= 2)' % m)
-for f in (T1, T2, T3, T4, T5): f()
+def T6():
+    # Remark (Clark operators), section 6 of constructor_A.md: Phi = (F-I)(F+I)^{-1}.  With T = W1 (I - 2 a (F0* + I)^{-1} a*):  T is a contraction, W1 - T and W2 - T have
+    # rank r, and the characteristic function of T coincides with Phi (compare singular values at random points).  So W1, W2 are two Clark operators of the same Phi.
+    e = 0
+    for _ in range(40):
+        r = rng.integers(1, 4); n = r+rng.integers(1, 6); W1 = np.diag(np.exp(2j*np.pi*rng.uniform(size=n))); a = cn(n, r)/2; N0 = H(cn(r, r)); F0 = a.conj().T@a+1j*N0; I = np.eye(r); E = np.eye(n)
+        W2 = W1@(E-a@(2*inv(F0.conj().T))@a.conj().T); T = W1@(E-2*a@inv(F0.conj().T+I)@a.conj().T); assert nrm(T) < 1+1e-10
+        assert (np.linalg.svd(W1-T, compute_uv=False) > 1e-9).sum() == r and (np.linalg.svd(W2-T, compute_uv=False) > 1e-9).sum() == r
+        def root(M): w, Q = np.linalg.eigh(H(M)); return Q@np.diag(np.sqrt(np.maximum(w, 0)))@Q.conj().T
+        DT, DS = root(E-T.conj().T@T), root(E-T@T.conj().T)
+        for _ in range(5):
+            z = disc()*.95; F = F0+2*z*a.conj().T@np.linalg.solve(W1-z*E, a); Phi = (F-I)@inv(F+I); q, s, _ = np.linalg.svd(DT); D = q[:, :r]; q, s, _ = np.linalg.svd(DS); Ds = q[:, :r]
+            Th = Ds.conj().T@(-T+z*DS@inv(E-z*T.conj().T)@DT)@D; e = max(e, np.abs(np.linalg.svd(Th, compute_uv=False)-np.linalg.svd(Phi, compute_uv=False)).max())
+    print('T6  40 random F: W1 - T, W2 - T have rank r; max difference of the singular values of Theta_T(z) and Phi(z): %.1e' % e)
+for f in (T1, T2, T3, T4, T5, T6): f()

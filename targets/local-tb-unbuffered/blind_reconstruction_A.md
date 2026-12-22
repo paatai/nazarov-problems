@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): local Tb theorem without buffering
 
-Version 3 (22 December 2026, about 00:45 Pacific time).
+Version 4 (22 December 2026, 00:40 Pacific time).
 
 ## 0. Verdict table
 
@@ -10,7 +10,7 @@ Version 3 (22 December 2026, about 00:45 Pacific time).
 |---|---|
 | Theorem (1/p+1/q <= 1+1/d implies L^2 boundedness without buffering; d=1: all p,q) | **VALID**, complete proof in Section 2 (one page) |
 | Second question: can the condition be weakened for d>=2? | **YES**: 1/p+1/q <= 1+1/(d-1) suffices for every d>=2 (Theorem 2, Section 3, complete proof). In particular **for d=2 there is no condition at all**: all p,q in (1,infty) |
-| Second question: can it be removed for d>=3? | **NO**: for d>=3 the theorem is **false** whenever 1/p+1/q > 1+1/(d-1) (Theorem 3 in Section 4 for p,q<2; Theorem 4 in Section 5 for all p,q; complete proofs) |
+| Second question: can it be removed for d>=3? | **NO**: for d>=3 the theorem is **false** whenever 1/p+1/q > 1+1/(d-1) (Theorem 3 in Section 4 for p,q<2; Theorem 4 in Section 5 for all p,q; complete proofs). For p,q<2 it is false even if test functions are given on **all** cubes (Theorem 5, Section 6) |
 
 **Summary.** For systems indexed by dyadic cubes, as in the source paper, the unbuffered local Tb theorem holds for all p,q if d<=2, and for d>=3 exactly in the range 1/p+1/q <= 1+1/(d-1).
 
@@ -189,13 +189,13 @@ Let m_\*>n_\* (chosen in 4.5), ell:=2^{-m_\*}, PP:={P in D_{m_\*}: P in Q_0}. Fi
 
  alpha:=d/p-eps, alpha':=d/q-eps, E:=rho_0^{-(d-1)/p+eps}, E':=rho_0^{-(d-1)/q+eps}
 
-we have alpha+alpha'>=d, eps<1/2 and EE'rho_0^d>=1 for all rho_0 in (0,1). **The last condition is possible because (d-1)(1/p+1/q)>d.** Then also E<=rho_0^{-alpha}, E'<=rho_0^{-alpha'}. Let J be a large integer (chosen last), rho_0:=2^{-J-4}.
+we have alpha,alpha'>0, alpha+alpha'>=d and EE'rho_0^d>=1 for all rho_0 in (0,1). **The last condition is possible because (d-1)(1/p+1/q)>d.** Then also E<=rho_0^{-alpha}, E'<=rho_0^{-alpha'}. Let J be a large integer (chosen last), rho_0:=2^{-J-4}.
 
 *Balls in the cubes.* For P in PP with centre x_P let B_0^P:=B(x_P-ell e_d/4, ell/16), B_i^P:=B(x_P+2^{-i-1}ell e_d, 2^{-i-4}ell), 1<=i<=J: disjoint balls. Let chi_P(x)=chi((x-x_P)/ell), chi in C_c^infty((-5/8,5/8)^d), sum_{z in Z^d}chi(.-z)=1; so chi_P=1 on all these balls, and chi_{P'}=0 there for P'≠P. On every ball B let u_B:=sign of (x-centre)·e_1.
 
 *Functions on P.* e_1^P:=varpi on P minus the balls B_i^P (1<=i<=J), e_1^P:=kappa 2^{i alpha} on B_i^P, 1<=i<=J; e_2^P:=u_B on B=B_0^P, kappa 2^{i alpha}u_B on B=B_i^P (1<=i<=J), and 0 elsewhere. Here kappa=kappa(d,p,q)>0 is small and varpi in [1/2,2] is such that avg_P e_1^P=1; avg_P e_2^P=0. As alpha p<d, ||e_1^P||_p+||e_2^P||_p<=C|P|^{1/p}. Let e_1'^P,e_2'^P be defined in the same way with alpha',varpi' (norms in L^q).
 
-*Curves and necklaces.* For P in PP let R_1,...,R_m=Q_0 be the cubes of QQ that contain P, increasing. Let Gamma_P be a smooth embedded curve that starts at x_P in the direction e_1, leaves P, and leaves R_1, R_2,..., R_m one after the other: it crosses the boundary of each R_i exactly once, transversally, at a point z_i, the points z_i are different, and it ends outside Q_0 (inside 2Q_0). This is possible: R_i has faces in the interior of R_{i+1}, and R_{i+1} minus R_i is connected. Since d>=3 we may choose the curves Gamma_P (P in PP, a finite set) pairwise disjoint and such that Gamma_P does not meet the balls B_i^{P'}, nor x_{P'} for P'≠P. (The balls B_i^P, i=0,...,J, lie in a convex neighbourhood of a segment, on the line x_P+R e_d; the initial segment of Gamma_P in the direction e_1 does not meet them.) The curves do not depend on J. For J large, choose balls B_{J+1}^P,...,B_{M_P}^P of radius rho:=rho_0 ell with centres on Gamma_P, with consecutive distances between 3rho and 6rho, the first one at distance <=C rho from x_P, such that all balls B_i^P (P in PP, i>=0) are disjoint, no ball B_i^P, i>J, meets the boundary of a cube R_1,..,R_m of QQ containing P, and only the last ball is outside Q_0. On these balls put e_1^P:=E, e_2^P:=E u_B, e_1'^P:=E', e_2'^P:=E'u_B. Let NN be the union of all balls B_i^P, i>J.
+*Curves and necklaces.* For P in PP let R_1,...,R_m=Q_0 be the cubes of QQ that contain P, increasing. Let Gamma_P be a smooth embedded curve that starts at x_P in the direction e_1, leaves P, and leaves R_1, R_2,..., R_m one after the other: it crosses the boundary of each R_i exactly once, orthogonally to a face, at a point z_i, the points z_i are different, and it ends outside Q_0 (inside 2Q_0). This is possible: R_i has faces in the interior of R_{i+1}, and R_{i+1} minus R_i is connected. Since d>=3 we may choose the curves Gamma_P (P in PP, a finite set) pairwise disjoint and such that Gamma_P does not meet the convex hull of the balls B_i^{P'} (all i>=0) for P'≠P, nor the balls B_i^P themselves. (These hulls are disjoint compact convex sets in the interiors of the cubes P', so they do not separate anything; the initial segment of Gamma_P in the direction e_1 does not meet the balls B_i^P, whose centres are on the line x_P+R e_d.) The curves do not depend on J. For J large, choose balls B_{J+1}^P,...,B_{M_P}^P of radius rho:=rho_0 ell with centres on Gamma_P, with consecutive distances between 3rho and 6rho, the first one at distance <=C rho from x_P, such that all balls B_i^P (P in PP, i>=0) are disjoint, no ball B_i^P, i>J, meets the boundary of a cube R_1,..,R_m of QQ containing P, and only the last ball is outside Q_0. On these balls put e_1^P:=E, e_2^P:=E u_B, e_1'^P:=E', e_2'^P:=E'u_B. Let NN be the union of all balls B_i^P, i>J.
 
 *Links.* Fix P and omit it. Let theta_i in C_c^infty(B_i), 0<=theta_i<=1, be a fixed radial profile (rescaled). Then <theta_i,e_2>=<theta_i,e_2'>=0. Put t_i:=|P|/<theta_{i+1},e_1'>, t'_i:=|P|/<theta_{i+1},e_1>,
 
@@ -346,27 +346,91 @@ So ||1_QTb_Q^1||_{L^u}+||1_QT\*b_Q^2||_{L^u}<=C|Q|^{1/u} for all Q in QQ as in 4
 
 **Corollary (complete answer).** Let d>=1, p,q in (1,infty). The local Tb theorem with unbuffered testing conditions on dyadic cubes ("T has a (p,q')-accretive system, T\* has a (q,p')-accretive system ==> ||T||_{2->2}<=C") is true if d<=2, and for d>=3 it is true if and only if 1/p+1/q<=1+1/(d-1).
 
-## 6. Remarks
+## 6. Test functions on all cubes (p,q<2)
+
+In other papers the test functions are given for all cubes, not only for the dyadic ones. For p,q<2 the counterexample survives.
+
+**Theorem 5.** Let d>=3, p,q in (1,2), 1/p+1/q>1+1/(d-1). In Theorem 3 one can achieve in addition that functions b_Q^1,b_Q^2 with supp b_Q^i in Q, avg_Q b_Q^i=1, ||b_Q^1||_p<=C\*|Q|^{1/p}, ||b_Q^2||_q<=C\*|Q|^{1/q}, ||1_QTb_Q^1||_{L^u}+||1_QT\*b_Q^2||_{L^u}<=C\*|Q|^{1/u}, u=max(p',q'), exist for **every** cube Q in R^d with sides parallel to the axes.
+
+*Difficulty.* If the chains of P are cut at two consecutive links for two cubes Q,Q', the coefficient vectors of b_Q and b_{Q'} at P must be parallel (otherwise the flux of (b_Q^1,b_{Q'}^2) cannot be absorbed). So the vector must be a function of the place of the exit. This is possible because for a given P only N_s+1 different vectors occur, and because the scales are extremely lacunary.
+
+**6.1 Step 1.** T_0 is as in 4.2. For S in D_{n_k}, S in Q_0, let (g_S,A_S) be the final values (functions on S, constant on the cubes R in D_{n_\*}) of the pair started at S with (1,0). Let G>=N_s bound all |g_S|+|A_S|, and put M_0:=C_4G^u with C_4=C_4(d,p,q) large. The scales are chosen with the additional condition 2^{n_k-m_k}>=M_0 for all k. By Lemma A and (B1),(B2): avg_S g_S=1 and ||g_S||_s^s+||A_S||_s^s<=C|S|.
+
+(6.1) *Let F be bounded with local averages |avg_B F|<=C, suppose that on S in D_{n_k} either F=g_S, or F=sum of g_{S'} over the S' in D_{n_{k+1}}, S' in S. Then sum_{l>k}T_lF=A_S+O(1) on S in the first case, and sum_{l>k}T_lF=A_{S'}+O(1) on every S' in the second case.* This is the computation in the proof of (B3); in the second case the step l=k+1 contributes only O(1), because F has mean 1 on every S'.
+
+**6.2 Geometry.** Let omega:=d^{-1/2}(1,...,1) and let e' be a unit vector orthogonal to omega. In 4.4 replace e_d by e' and shrink the balls B_i^P (0<=i<=J) by a factor c_5=c_5(d): B_0^P=B(x_P-c_5 ell e'/4,c_5 ell/16), B_i^P=B(x_P+2^{-i-1}c_5 ell e',2^{-i-4}c_5 ell), rho_0:=c_5 2^{-J-4}, rho=rho_0 ell. Only constants change. Let the curves be
+
+ Gamma_P(tau)=x_P+tau omega+eta_P(tau), tau>=0, eta_P(tau) orthogonal to omega, |eta_P|<=c ell, |eta_P'|<=c with c=c(d) so small that every coordinate of Gamma_P increases with speed >=1/(2 sqrt d).
+
+The projections of the centres x_{P'} to omega^perp lie in a translate of a lattice with minimal distance >=c_d ell, since omega has a rational direction. So if c_5 is small, we can let eta_P(tau) be a constant vector eta_P for tau>=ell/2, chosen such that the line x_P+eta_P+R omega has distance >=2c_5 ell from all centres; for different P we choose different lines, and since d>=3 also the initial pieces can be made disjoint from all other curves and from the balls B(x_{P'},c_5 ell), P'≠P. So the Gamma_P are pairwise disjoint and avoid all balls B_i^{P'}, i>=0.
+
+For a cube Q containing x_P the set {tau: Gamma_P(tau) in Q} is an interval [0,D) or its closure, with D=D(P,Q)=sqrt d·min_i(f_i-(x_P)_i)+O(ell), where f_i are the upper faces of Q (the coordinates increase, so only upper faces can be crossed). In particular D(P,Q)<=2 sqrt d·ell(Q) if ell(Q)>=C ell, and |D(P,Q)-D(P',Q)|<=C|x_P-x_{P'}|+C ell.
+
+Necklace balls B_i^P, J<i<=M_P: radius rho, centres on Gamma_P with consecutive tau-distances C_6 rho, C_6=C_6(d) so large that all coordinates of consecutive centres differ by at least 3rho; tau runs from C_6 rho to 2C_3M_02^{-n_1}. If B_{c+1}^P (c>=J) is the first necklace ball that is not contained in Q (Q contains x_P), then **B_i^P is in Q for J<i<=c, and B_i^P is disjoint from Q for i>=c+2**: B_{c+1}^P exceeds an upper face f_i by definition, and the i-th coordinate of the next centre is larger by 3rho.
+
+**6.3 Zones.** Put C_3:=2 sqrt d, tau_kappa:=C_3M_02^{-n_{kappa-1}} for 2<=kappa<=N_s, tau_{N_s+1}:=0, tau_1:=infty. *Zone kappa* (1<=kappa<=N_s) consists of the necklace balls of P with tau in [tau_{kappa+1},tau_kappa). To it we attach the vector V_kappa(P):=(g_S(P),A_S(P)), where S in D_{n_kappa} contains P.
+
+**6.4 The kernels.** Keep the links (L0) and (Li), 1<=i<J. Their sum maps e_1 to 0, e_2 to -chi_P+t_{J-1}theta_J, and its transpose maps e_1' to 0, e_2' to -chi_P+t'_{J-1}theta_J.
+
+*Zone kernel.* Let (v_1,v_2) be a unit vector parallel to V_kappa(P) (arbitrary if V_kappa(P)=0), f_V:=v_1e_1+v_2e_2, f_U:=-v_2e_1+v_1e_2, f'_V:=v_1e_1'+v_2e_2', f'_U:=-v_2e_1'+v_1e_2'. For a necklace ball B_j let n_j^V,n_j^U in C_c^infty(B_j) be dual to f_V,f_U on B_j, and m_j^V,m_j^U dual to f'_V,f'_U (sizes 1/(E rho^d), 1/(E'rho^d)). If B_a,...,B_b are the balls of the zone, let
+
+ K_kappa(x,y):=|P| sum_j { m_j^U(x)[n_{j-1}^V(y)-n_{j-2}^V(y)] + m_j^V(x)[n_{j+1}^U(y)-n_{j+2}^U(y)] }, (6.2)
+
+where terms with an index outside [a,b] are omitted. This is a rho-kernel, since |P|/(EE'rho^{2d})=rho^{-d}/(EE'rho_0^d)<=rho^{-d}. By telescoping, for a<=c<=b,
+
+ T_{K_kappa}(f_V1_{B_a u...u B_c})=|P|(m_{a+1}^U-m_{c+2}^U), T_{K_kappa}\*(f'_V1_{B_a u...u B_c})=|P|(n_{a+1}^U-n_{c+2}^U), (6.3)
+
+ T_{K_kappa}(f_U)=|P|m_{b-1}^V, T_{K_kappa}\*(f'_U)=|P|n_{b-1}^V, (6.4)
+
+where m_{c+2}^U, n_{c+2}^U are to be omitted if c+2>b.
+
+*Connecting kernels.* At the beginning of zone N_s (balls B_J,B_{J+1},B_{J+2}) and between zone kappa+1 and zone kappa (the last two balls of zone kappa+1 and the first two of zone kappa) we add the kernel of Lemma C with the functions e_1,e_2;e_1',e_2' and the targets -(sum of the terms produced there by the neighbouring kernels, i.e. t_{J-1}theta_J, and the terms at a+1 and b-1 in (6.3),(6.4)). Compatibility: for functions X=span(e_1,e_2), X'=span(e_1',e_2') define for the terms r(X), r'(X') produced at a place the *flux* Phi(X,X'):=<r(X),X'>-<X,r'(X')>. For the end of the links (Li): Phi(e_2,e_1')=|P|, Phi(e_1,e_2')=-|P|, Phi(e_1,e_1')=Phi(e_2,e_2')=0, i.e. Phi(X,X')=|P|·(x_2x'_1-x_1x'_2) in coordinates. For the end of a zone, (6.4) gives Phi(f_U,f'_V)=|P|, Phi(f_V,f'_U)=-|P|, Phi(f_V,f'_V)=Phi(f_U,f'_U)=0: this is the same form (it is invariant under rotations). For the beginning of a zone, (6.3) with c=b gives the negative of this form. So the sum of the fluxes is 0 at every connection, which is the compatibility condition. The sizes are admissible since |P|/(E'rho^d)<=CE, |P|/(E rho^d)<=CE'.
+At the end of the necklace (outer end of zone 1) nothing is added.
+
+Let T_P be the sum of all these operators and T_1:=sum_P T_P, T:=T_0+T_1. As before T_1 satisfies the standard estimates with a constant C(d,p,q), and (4.5).
+
+**Lemma D.** *Let c be an index in zone kappa which is not among the first 5 or the last 5 indices of the zone (in zone 1 the last indices are allowed), and (g,A)=V_kappa(P). Then T_P maps (g e_1+A e_2)1_{B_i, i<=c} (bulk part on 2P periodic as in (L0)) to -A chi_P+psi, psi in C_c^infty(B_{c+2}^P), psi=0 if c+2>M_P; and T_P\* maps (g e_1'+A e_2')1_{B_i, i<=c} to -A chi_P+psi', psi' in C_c^infty(B_{c+2}^P).* 
+*Proof.* On the zones kappa'>kappa and at the connections before zone kappa nothing is cut, and there T_P e_1=0, T_Pe_2=-chi_P by construction. In zone kappa the function is a multiple of f_V, and (6.3) gives in addition only the term at c+2. The connection after zone kappa and the later zones do not see the function. The transposed statement is symmetric. QED
+
+**6.5 The test functions.** *Small cubes*, ell(Q)<M_02^{-n_\*}: b_Q^i:=1_Q. Since 2^{-m_l}>=M_02^{-n_l}>ell(Q) for all l, |T_01_Q|<=C sum_l 2^{m_ld}|Q|<=C; and |T_11_Q|<=C by (4.5).
+
+Let ell(Q)>=M_02^{-n_\*}. Let k=k(Q):=1 if ell(Q)>=M_02^{-n_1}, and otherwise let k be such that M_02^{-n_k}<=ell(Q)<M_02^{-n_{k-1}}. For P in PP, P in Q, let c(P,Q)+1 be the index of the first necklace ball not contained in Q, and kappa(P,Q) the zone of this ball; if all balls are in Q, put c(P,Q)=M_P, kappa(P,Q)=1. Then kappa(P,Q)>=k, because for k>=2 we have D(P,Q)<=C_3 ell(Q)<tau_k. For S in D_{n_k}, S in Q (and in Q_0):
+
+* if kappa(P,Q)>=k+1 for all P in S, let F_Q:=sum_{S' in D_{n_{k+1}},S' in S}g_{S'} on S, and (g_Q(P),A_Q(P)):=V_{k+1}(P);
+* otherwise F_Q:=g_S on S, and (g_Q(P),A_Q(P)):=V_k(P).
+
+On Q minus Q_0 let F_Q:=1, on the rest of Q let F_Q:=0. Call P in PP *regular for Q* if P in S for one of these S, the index (k or k+1) used equals kappa(P,Q), c(P,Q) satisfies the condition of Lemma D, D(P,Q)>=C ell, and all cubes of D_{m_\*} meeting 2P are in the same cube R in D_{n_\*} as P. Define
+
+ f_Q^1:=sum_{P regular}(g_Q(P)e_1^P+A_Q(P)e_2^P)(1_{P minus NN}+sum_{J<i<=c(P,Q)}1_{B_i^P}) + sum_{P in S in Q, P not regular}g_Q(P)1_{P minus NN} + 1_{Q minus (Q_0 u NN)},
+
+f_Q^2 likewise with e_1',e_2', and b_Q^i:=f_Q^i/avg_Q f_Q^i.
+
+*Few irregular cubes.* The irregular P, and the part of Q intersected with Q_0 not covered by the S, have together measure <=C|Q|/M_0. Indeed they are contained in the union of the following sets. (1) Points at distance <=C2^{-n_k} from the boundary of Q. (2) S that contain P,P' with kappa(P,Q)=k, kappa(P',Q)>=k+1: then |D(.,Q)-tau_{k+1}|<=C2^{-n_k} on S; this set has measure <=C2^{-n_k}ell(Q)^{d-1}. (3) kappa(P,Q)>=k+2: D(P,Q)<tau_{k+2}=C_3M_02^{-n_{k+1}}, measure <=C M_02^{-n_{k+1}}ell(Q)^{d-1}<=C2^{n_k-n_{k+1}}|Q|. (4) c(P,Q) close to the end of a zone, or D(P,Q)<=C ell: |D(P,Q)-tau_kappa|<=C ell for one of at most N_s+1 numbers; measure <=C N_s ell·ell(Q)^{d-1}. (5) 2P meets the boundary of a cube R: measure <=C2^{n_\*-m_\*}|Q|. For (1),(2) use ell(Q)>=M_02^{-n_k}; the others are smaller than |Q|/M_0 if m_\* is large.
+
+*Verification.* Sizes: as before by 6.1; avg_Q f_Q^i=1+O(1/M_0)+o(1). T_0: for l<k (k>=2) sum_{l<k}|T_lF_Q|<=C sum_{l<k}2^{m_ld}|Q|<=C(M_02^{m_{k-1}-n_{k-1}})^d<=C, and |T_kF_Q|<=C; so by (6.1) T_0f_Q^1=A_Q(P)+O(1) on P in S in Q, and T_0f_Q^1=O(1) on the rest of Q. T_1: if P and all its neighbours are regular (with the same R they have the same coefficients, as they lie in the same S), Lemma D gives T_Pf_Q^1=-A_Q(P)chi_P+psi+o(1) with psi=0 on Q by 6.2. If P is irregular or has an irregular neighbour, then T_Pf_Q^1=O(G) on 3P, and on the balls B_i^P, i>J+2, it is again 0 or outside Q. Hence |Tf_Q^1|<=C on Q outside a set of measure <=C|Q|/M_0, where |Tf_Q^1|<=C G. Since M_0=C_4G^u, ||1_QTf_Q^1||_{L^u}<=C|Q|^{1/u}. The transposed statement is symmetric. The lower bound for ||T|| is that of 4.5(6). QED
+
+## 7. Remarks
 
 1. *Why 1+1/(d-1).* A cut-off phi_Q costs one derivative along the set where b is concentrated. If b is concentrated near points, phi_Q can be made constant there at no cost; the worst case is concentration along curves, which cannot be avoided by a function that has to pass from 0 to 1. Transversally to a curve one has the dimension d-1, hence the Sobolev exponent 1/q'=1/p-1/(d-1). The necklaces of Section 4 realise this worst case.
 
 2. *Degenerate cases and sanity checks.* For 1/p+1/q<=1 the theorem reduces to the known case (buffering is automatic by Hardy's inequality). For d=1 the cut-off lemma is trivial since [T,phi] has a bounded kernel. The counterexample is not in conflict with the buffered theorem: T b_Q is as large as E|V| on the balls B_{i_Q+1}^P just outside Q, and E^{q'}rho_0^{d}·(number of P) is unbounded as J->infty. It is not in conflict with Theorem 2.13 of Hytonen-Nazarov either: T_# b_Q>=cL on most of Q for suitable Q.
 
-3. *Range of validity of the negative result.* It is proved for the formulation of the source paper: one operator with a (qualitatively) bounded kernel, test functions indexed by the standard dyadic cubes, constants that do not depend on the qualitative bound. It is **not** claimed (a) for systems indexed by all cubes (or balls) of R^d, nor (b) under the stronger hypothesis that the same b_Q satisfy the testing conditions for all truncations T_eps uniformly in eps. The positive result (Theorem 2) of course covers these stronger hypotheses.
+3. *Range of validity of the negative results.* They are proved for the formulation of the source paper: one operator with a (qualitatively) bounded kernel, constants that do not depend on the qualitative bound. Theorem 4 (all p,q) is for test functions indexed by the standard dyadic cubes; for p,q<2 Theorem 5 allows all cubes. It is **not** claimed (a) for systems indexed by all cubes if max(p,q)>=2, nor (b) under the stronger hypothesis that the same b_Q satisfy the testing conditions for all truncations T_eps uniformly in eps (in the examples T_#b_Q is large). The positive Theorem 2 of course applies when test functions are given for all cubes.
 
 4. *By-product.* T_0 of Section 4.2 shows, in every dimension d>=1 and for every s<2, that (s,s)-accretive systems for T and T\* (even buffered ones) do not imply the boundedness of T, while (s,s)-accretive systems for T_# and (T\*)_# do (Theorem 2.13 of the source paper). For s=2 they do imply it.
 
-## 7. Computer checks (folder code_blind_A)
+## 8. Computer checks (folder code_blind_A)
 
 * check_walk.py: exact dynamic programming for the scheme of 4.1. The supremum over all birth states of E(|g_end|^s+|A_end|^s) is constant in N for N=20..120 for s=1.1,1.2,1.5,1.7,1.8 (with pi=2^{-5}..2^{-30}); for s=2 and s=2.2 it grows exponentially in N, as it must.
 * check_operator.py: the operator T_0 on the explicit probability tree (dyadic version): T_0b_Q=A_Q up to rounding errors for all birth positions; ||T_0|| ~ 0.54 L.
 * check_necklace.py: Lemma C, links (L0),(Li),(X) of 4.4 in a finite model: all identities hold up to rounding, also for several nested exit links; sizes |K_i|rho_i^d on the necklace.
 * check_mixed.py: growth factors of the super-cycle of 5.1; the powers of pi agree with the exponents in (5.1).
+* check_allcubes.py: the zone kernels (6.2) and the connecting kernels of 6.4 for three zones with random directions: T e_a, T\*e'_b and the statement of Lemma D for all admissible cuts, up to rounding errors.
 * check_horizontal.py: links (H),(X') of 5.3 for two nested cubes, five cubes P and random data with (5.3): T b_Q^1=-A_Qchi_P and T\*b_Q^2=-B_Qchi_P on Q up to rounding errors.
 
 The checks are only a protection against algebraic mistakes; the proofs do not use them.
 
-## 8. Literature
+## 9. Literature
 
 Checked: arXiv listing and web search on 21-22 December 2026.
 * Hytonen-Nazarov, arXiv:1206.0907 (Adv. Math. 372 (2020)): buffered theorem for all p,q; they state that their argument "still requires the buffering for general exponents".
@@ -374,4 +438,4 @@ Checked: arXiv listing and web search on 21-22 December 2026.
 * Martikainen-Mourgoglou-Tolsa, arXiv:1512.02950: Cotlar type inequality without buffer if 1/p+1/q<1+1/(np) and 1/p+1/q<1+1/(nq), p,q in (1,2] (measures of order n; test functions on all cubes with small boundary). Together with Theorem 2.13 of Hytonen-Nazarov this covers d=1, and for Lebesgue measure in R^d the range 1/p+1/q<1+1/(d max(p,q)).
 * arXiv:2610.40135 (October 2026), Corollary 1.5: the same range for general kernels on geometrically doubling spaces; the authors write that they do not know whether the unbuffered theorem holds in the full range.
 
-I found neither the range 1/p+1/q<=1+1/d of the statement, nor the range 1/p+1/q<=1+1/(d-1) (in particular the full range for d=2), nor any counterexample to the unbuffered theorem in the literature. So Theorems 2, 3 and 4 appear to be new. (For d=1 the full range follows from the literature, at least with test functions on all intervals.)
+I found neither the range 1/p+1/q<=1+1/d of the statement, nor the range 1/p+1/q<=1+1/(d-1) (in particular the full range for d=2), nor any counterexample to the unbuffered theorem in the literature. So Theorems 2-5 appear to be new. (For d=1 the full range follows from the literature, at least with test functions on all intervals.)

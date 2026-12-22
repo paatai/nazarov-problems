@@ -237,13 +237,36 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: an abstract characterization, of the type of the Nehari–Page theorem for vectorial Hankel operators, with constants independent of dim H; a condition on μ itself that can be tested is still not known. For a positive operator measure μ on the unit disc let D(z) be the pseudohyperbolic disc of radius 1/2 about z and m(z) = (1−|z|²)^(−3) μ(D(z)). Then ∫(dμ f, f) ≤ C‖f‖² for all analytic polynomials f with values in H if and only if m ≤ Ψ′*Ψ′ on the disc for some bounded analytic operator function Ψ; if and only if there are c > 0 and a bounded self-adjoint C² function φ with ∂∂̄φ ≥ (∂φ)*(∂φ) + c·m (a curvature or Riccati inequality; without the quadratic term it is equivalent to finite Carleson intensity, which is not sufficient in infinite dimension); if and only if the embedding holds for all H-valued conformal martingales. For discrete measures the first condition holds with constant 1. Known: the sufficiency of the first condition; its necessity is a short consequence of the commutant lifting theorem, close to the remark of Treil (1989) that such embeddings are vectorial Hankel operators. New as far as we can tell: the curvature criterion with an explicit solution, and the equivalence with conformal martingales. The conditions ask for an auxiliary function and give no test for μ. Open: a packing or testing condition on μ, also in the special case of the Carleson measures of H² of the bidisc'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: N. Chalmoukis, A. Dayan, J. Geom. Anal. 35 (2025) — no characterization is known of the Carleson measures of H² of the bidisc, a scalar special case of the problem
     url: https://doi.org/10.1007/s12220-025-02155-5
-  - label: D. Rydhe, Geom. Funct. Anal. 27 (2017) — operator Carleson embeddings and Hankel operators; concrete characterizations called notoriously hard
+  - label: E. Rydhe, Geom. Funct. Anal. 27 (2017) — operator Carleson embeddings and Hankel operators; the Nehari–Page description is called "of an abstract nature", concrete conditions "notoriously difficult"
     url: https://doi.org/10.1007/s00039-017-0400-4
+  - label: E. Rydhe, Int. Math. Res. Not. IMRN 2018 — "it is of interest to characterize the class of measures" for this embedding; explicit examples where finite Carleson intensity is not sufficient
+    url: https://doi.org/10.1093/imrn/rnx120
+  - label: S. Treil, St. Petersburg Math. J. 26 (2015) — embeddings of this kind as vectorial Hankel operators (after Treil, 1989)
+    url: https://doi.org/10.1090/S1061-0022-2015-01347-2
+    locator: Section 3.1
+  - label: L. B. Page, Trans. Amer. Math. Soc. 150 (1970) — a vectorial Hankel operator is bounded if and only if it has a bounded symbol
+    url: https://doi.org/10.1090/S0002-9947-1970-0273449-3
+  target: operator-carleson-curvature
+  progress: partial
+  result: partial
+  short_title: 'Operator measures that embed the vector Hardy space H²(H): an abstract characterization by bounded analytic operator functions and by a curvature inequality, in every dimension'
+  keywords:
+  - operator-valued Carleson measures
+  - vector-valued Hardy space
+  - Carleson embedding theorem
+  - vectorial Hankel operators
+  - commutant lifting
+  - Nevanlinna–Pick interpolation
+  - Riccati inequality
+  - curvature of Hermitian metrics
+  - conformal martingales
+  - infinite-dimensional Hilbert space
+  recorded: '2026-12-22 00:22 PT'
 - id: N011
   slug: solve-the-bellman-equation-for-the-two-weight-in
   title: solve the Bellman equation for the two-weight inequality (3.1)
@@ -1919,16 +1942,18 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}) (lower bound via a robust flower configuration; upper bound via the NSV long-gradient-curve theorem); exact order open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exp(−½N² log N − 4N²) ≤ P(N_z ≥ N) ≤ C exp(−cN) for N ≥ 100, with absolute constants C, c > 0. The upper bound is new (December 2026; two independent proofs; before: C exp(−c √N (log N)^(3/2))): the gradient curves from the N boundary saddles to the zeros form a connected set in which every point is joined to one zero by at most two gradient curves, and the probability that such a set contains N zeros is at most C exp(−cN). The lower bound comes from a robust flower configuration, one zero surrounded by N zeros (paper final; the paper has the older upper bound). New as far as we can tell, with credit to the long gradient curve theorem of the source. Open: the order of decay; even the power of N in the exponent, between 1 and 2, is not known'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); density of saddle points; the identity for the mean of N_z is left open, no tail bound
     url: https://doi.org/10.1007/s00041-022-09979-7
     locator: Thm 1; Remark 6
-  target: basin-tails
+  papers:
+  - basin-tails
+  target: basin-counts-chains
   progress: partial
   result: partial
-  short_title: Tails of the number of neighbouring basins
+  short_title: 'Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail is at most C exp(−cN)'
   keywords:
   - Gaussian entire function
   - gradient flow
@@ -1936,8 +1961,8 @@ problems:
   - random zeros
   - tail estimates
   - large deviations
-  recorded: '2026-12-06 08:03 PT'
-  recorded_commit: '731647a8'
+  - lattice animals
+  recorded: '2026-12-22 00:22 PT'
 - id: N067
   slug: number-m-of-basins-meeting-at-a-local-maximum-me
   title: 'Number $M$ of basins meeting at a local maximum: mean $8$ and tails'
@@ -1950,7 +1975,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — (a) Palm E deg = 8 but E M < 8 (expected value 8 fails), paper final; (b) two-sided tail bounds exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2 (upper bound from the area-π basins and the long-gradient-curve theorem of Nazarov–Sodin–Volberg, with the Palm conversion via Gass–Stecconi; lower bound from a robust perturbed star z^N − R^N with R ≍ √N); the order of decay is open
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (a) the expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 (paper final). (b) The exponent of the tail is settled up to a logarithm: exp(−C m log m) ≤ P⁰(M ≥ m) ≤ C exp(−c m) for all m ≥ 2, so −log P⁰(M ≥ m) = m^(1+o(1)) (new, December 2026; two independent proofs; before: exp(−C m²) and C exp(−c √m (log m)^(3/2))). Upper bound: the m gradient curves from the maximum to the zeros form a connected set; on every large cell that it crosses, the gradient of e^U is small along a long curve, which is unlikely, almost independently for separated cells. Lower bound: all basins have area π, so M is at least the area of the set of points whose gradient curve starts at the maximum, divided by π, and a flat crest of the potential makes this area large. New as far as we can tell, with credits to the long gradient curve theorem and the crest construction of the source, and to Gass and Stecconi for the second moment of the number of maxima. Open: the factor log m in the exponent'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open
@@ -1959,10 +1984,12 @@ problems:
   - label: S. Codis, D. Pogosyan, C. Pichon, Mon. Not. R. Astron. Soc. 479 (2018); the same count for real Gaussian fields in the plane (mean 4), distribution simulated
     url: https://doi.org/10.1093/mnras/sty1643
     locator: §3.1.2
-  target: gef-basins
+  papers:
+  - gef-basins
+  target: basin-counts-chains
   progress: partial
   result: partial
-  short_title: 'Basins meeting at a local maximum: mean 8 and tails'
+  short_title: 'Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exp(−m^(1+o(1)))'
   keywords:
   - Gaussian entire function
   - gradient flow
@@ -1970,8 +1997,9 @@ problems:
   - basins of attraction
   - Palm measure
   - random zeros
-  recorded: '2026-12-21 01:57 PT'
-  recorded_commit: '731647a8'
+  - tail estimates
+  - lattice animals
+  recorded: '2026-12-22 00:22 PT'
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -2710,6 +2738,8 @@ problems:
   - label: J. Buckley, I. Wigman, Ann. Henri Poincaré 17 (2016), after J. Bourgain, Israel J. Math. 201 (2014) — unconditional counts for certain individual eigenfunctions of the flat torus
     url: https://doi.org/10.1007/s00023-016-0476-7
     locator: Thms 1.3, 1.6
+  papers:
+  - nodal-count-small-potentials
   target: nodal-count-small-potentials
   progress: partial
   result: partial
@@ -4286,30 +4316,37 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: derivative rule (if f vanishes somewhere, f′/A(1) has Bang degree ≤ N_A(e^{−(𝔫_f+2+log⁺A(1))}) − 1 in the shifted class); product rule fg ∈ C_{2A} with 𝔫^{(2A)}_{fg} ≤ N_A^{(2e)}(e^{−C_γ(𝔫_f+𝔫_g+1)}) in every regular class for the Bang degree computed from ⌈log(1/‖f‖)⌉, and for 𝔫_f itself (linear, uniformly in r) in the Cauchy classes. Open: the floor-normalized product rule in general regular classes (needs NSV Theorem B in its stated normalization for 𝔫_f ≥ 1); sums; quotients in classes where A(j)/j is unbounded but does not increase to ∞ (if A(j)/j increases to ∞, a rule follows from a theorem of Gröchenig and Klotz 2014, and in the Cauchy classes from Cauchy’s estimates)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the natural reading (the source asks for results in the spirit of those for the Bernstein degree and fixes no statement). The Bang degree 𝔫_f of a function f on [0, 1] with |f^(j)| ≤ M_j = A(1)⋯A(j) (A nondecreasing) is computed from the sequence and from max |f| and bounds the number of zeros. There are now rules for the four operations named in the source. Products, in every regular class: log(1/‖fg‖) ≤ C(𝔫_f + 𝔫_g + 1), so the Bang degree of fg in the class with 2^j M_j is at most N_A^(2e)(e^(−C(𝔫_f+𝔫_g+1))), linear in 𝔫_f + 𝔫_g for M_j = j!/r^j. Quotients, in every class closed under division: if |g| ≥ b > 0, then (b/2)f/g lies in the class with λ^j M_j, λ = 2H/b, and its Bang degree there is at most N_A^(λe)((b/2)e^(−(𝔫_f+1))). Derivatives: bounds in both directions between the Bang degrees of f and f′, in terms of the oscillation of f. Linear combinations: log(1/‖Σc_i f_i‖) ≤ 2^(m−1)(log⁺(1/‖W‖) + C) for Σ|c_i| = 1, where W is the Wronskian of f_1, …, f_m. Examples show that a lower bound for the denominator, the oscillation and some measure of independence are needed. Also: at most 2𝔫_f zeros, and at most 𝔫_f if |f| is maximal at an end-point. The counterparts for the Bernstein degree are due to Novikov and Yakovenko (1997); closedness under division is classical (Rudin, Siddiqi). Open: constants, classes not closed under division, products with constants independent of the regularity constant'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
-  - label: A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)
+  - label: D. Novikov, S. Yakovenko, J. London Math. Soc. 56 (1997) — the corresponding rules for the Bernstein degree
+    url: https://doi.org/10.1112/S002461079700536X
+    locator: Thms 4, 4′, Lemmas 3, 4
+  - label: J. A. Siddiqi, Proc. Amer. Math. Soc. 109 (1990) — Carleman classes closed under division
+    url: https://doi.org/10.1090/S0002-9939-1990-1007512-4
+  - label: A. Rainer, arXiv preprint (2026) — shift rule for derivatives; inequality of Markov type
     url: https://arxiv.org/abs/2606.08183
-    locator: Lemma 2.8
+    locator: Lemma 2.8, Cor. 1.15
   - label: K. Gröchenig, A. Klotz, Math. Nachr. 287 (2014) — norm-controlled inversion, which gives a rule for quotients when A(j)/j increases to ∞
     url: https://doi.org/10.1002/mana.201200312
     locator: Thm 2.14, (29)
   - label: Th. Bang, Math. Scand. 1 (1953) — the shift formula for the underlying norms; zeros of derivatives
     url: https://doi.org/10.7146/math.scand.a-10374
     locator: (25), Thm VI
-  target: bang-degree
-  progress: partial
-  result: partial
-  short_title: Product and derivative rules for the Bang degree
+  target: bang-degree-2
+  progress: full
+  result: solved
+  short_title: Rules for the Bang degree of products, quotients, derivatives and linear combinations
   keywords:
   - Bang degree
   - Denjoy-Carleman classes
+  - quasianalytic functions
   - Remez inequality
   - product rule
-  - quasianalytic functions
-  recorded: '2026-12-21 01:30 PT'
-  recorded_commit: 'aaeca029'
+  - division in Carleman classes
+  - Wronskian
+  - Bernstein degree
+  recorded: '2026-12-22 00:22 PT'
 - id: N145
   slug: invariance-of-the-bang-degree-under-real-analyti
   title: Invariance of the Bang degree under real-analytic diffeomorphisms
@@ -4321,24 +4358,25 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: answered under the natural reading when A(j)/j is bounded or tends to ∞. Under a real-analytic diffeomorphism φ the Bang degree is invariant exactly up to the change of threshold e ↦ κe, κ = max|φ′| (sharp in both directions when A(j)/j → ∞); a linear bound holds in some admissible class iff sup A(j)/j < ∞ (yes for analytic-type classes, no for every quasianalytic class with A(j)/j → ∞ and φ not affine). For A(j) = j log j the sharp exponent is exp(e(κ−1)). Open: classes with A(j)/j unbounded but liminf A(j)/j < ∞'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the natural reading (the source states an expectation without a precise form). Question: is the Bang degree of f∘φ, in a suitable normalized logarithmically convex class that contains all f∘φ, at most C times that of f plus C′ (a linear bound), for a real-analytic diffeomorphism φ of [0, 1]? Let M_j = A(1)⋯A(j), Σ1/A(j) = ∞, φ not x or 1 − x, κ = max|φ′|. In the class with K·max(A(j), j) in place of A(j), which is admissible and quasianalytic for K = K(φ), the Bang degree of f∘φ is always bounded by a function of that of f. A linear bound is a stronger property. For all weights with M_(i+j)/(i+j)! ≥ (M_i/i!)(M_j/j!), and whenever A(j)/j is bounded or tends to ∞, the answer is: yes if and only if A(j)/j is bounded; if A(j)/j → ∞, the exact law is the change of the threshold e to κe in the definition (for A(j) = j log j the sharp exponent is exp(e(κ−1))). For the other weights both answers occur, for every φ: no linear bound if A(j) ≥ C₁(φ)j for large j and A(j)/j is unbounded; a linear bound for certain quasianalytic weights with (M_k/k!)^(1/k) unbounded. For every weight and every q < κ composition with φ is not bounded by Cq^j M_j on the j-th derivatives; for logarithmically convex weights the loss is at least 2(κ/2)^j for every j ≥ 1. For algebra weights that last fact (first part) follows from a theorem of Feinstein and Kamowitz (2004). Open: a criterion for weights with A(j)/j unbounded and liminf A(j)/j < C₁(φ)'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: 'J. F. Feinstein, H. Kamowitz, J. London Math. Soc. 69 (2004), after H. Kamowitz (1998) — compositions in algebras of infinitely differentiable functions: max|ψ′| ≤ 1 is necessary, max|ψ′| < 1 is sufficient for analytic ψ'
     url: https://doi.org/10.1112/S0024610703005131
     locator: Thms A, 1.2
-  target: bang-degree
-  progress: partial
-  result: partial
-  short_title: Bang degree under real-analytic changes of variable
+  target: bang-degree-2
+  progress: full
+  result: solved
+  short_title: 'Bang degree under real-analytic changes of variable: linear bound exactly for analytic-type classes (algebra weights)'
   keywords:
   - Bang degree
   - quasianalytic classes
   - Denjoy–Carleman classes
-  - composition
+  - composition operators
   - change of variables
-  recorded: '2026-12-21 00:48 PT'
-  recorded_commit: 'aaeca029'
+  - Faà di Bruno formula
+  - Dales–Davie algebras
+  recorded: '2026-12-22 00:22 PT'
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
   title: Level sets of logarithmic potentials and the "ideal" bound |E|^c
@@ -5486,7 +5524,7 @@ problems:
   recorded_commit: '20496663'
 - id: N187
   slug: uniformly-bounded-orthonormal-basis-of-span-e-i
-  title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density
+  title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a perturbation of the inner product
   area: Probability, combinatorics and the Hamming cube
   catalog_ids:
   - P054-Q1
@@ -5495,23 +5533,34 @@ problems:
   year: 2009
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every arithmetic progression of frequencies, of any step and any length, there is an admissible weight and an orthonormal basis bounded on I by an absolute constant (about 1.35, and about 1.03 with a better parameter), built from orthogonal polynomials on the unit circle with constant Verblunsky coefficients (Geronimus polynomials) transplanted to 3I (new as far as we can tell). The source covers progressions only in its separated and localized cases. Also: separated frequencies with explicit constants (the source case), subsets of coarse lattices and polynomials (constant 1), stability under limits of frequency sets, and clusters of polynomial type separated by gaps of order n^(9/4) (new, modest; gaps of order n^2 by two separate arguments, each checked once). Second pass: a point of multiplicity n together with one further frequency at any distance D has an admissible weight and an orthonormal basis
-    bounded by 3.31 for every n (new as far as we can tell; via a uniform bound for partial sums of the Jacobi-Anger expansion), and for two clusters at distance D >= 1.56n the functions of the second cluster stay bounded after projection onto the first. Fourth pass: for every fixed size m of the second cluster, P_{n-1} ⊕ e_D P_{m-1} has a good pair with a constant depending only on m, uniformly in n and D (explicitly 8.88 for m = 2), hence a constant depending only on min(n, m) (new as far as we can tell). Open: the general case; the smallest open test case is two clusters of comparable large sizes at distance comparable to their size'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved, in the form in which the source asks the question (a perturbation of the inner product; no class is fixed there): yes. There is an absolute constant C such that for every finite set of real frequencies ξ_1, …, ξ_N, multiplicities allowed, the space H = span{e^{iξ_j x}} carries an inner product between C^{-1}‖·‖²_{L²(I)} and C‖·‖²_{L²(3I)} and an orthonormal basis for it that is bounded by C on I. The inner product is that of L² on an interval between I and 3I without the cross terms between suitable groups of consecutive frequencies. Two theorems are behind it. (1) N arbitrary frequencies can be cut into groups whose diameters have sum at most CN/ε, such that the L² norm of an exponential sum on a set J and the L² norms of its parts from the single groups control each other with an absolute constant, after an ε-enlargement of J; the places of the cuts come from an obstacle problem for subharmonic functions. (2) Every N-dimensional subspace of ℂ^n has an orthonormal basis of vectors whose coordinates are at most CN^{-1/2}. For frequencies in k intervals of total length at most KN/|I| the inner product of L²(3I) itself has a basis with the constant C(Kk)^{1/2}; in particular two polynomial clusters of any sizes at any distance are settled. The proofs give existence, not an explicit basis. New as far as we can tell. Earlier results with explicit weights and bases stay valid: arithmetic progressions of any step and length (constant about 1.35, and about 1.03 by one proof only; Geronimus polynomials), separated frequencies, subsets of coarse lattices, polynomial clusters with large gaps, a cluster and one further frequency (3.31). Open: the refinement in which the inner product is given by a weight w with C^{-1}1_I ≤ w ≤ C1_{3I}, for general frequency sets; explicit bases'
   openness_file: catalog/openness/G_prob_comb.md
-  target: bounded-onb-exponentials
-  progress: partial
-  result: partial
-  short_title: Bounded orthonormal bases of exponentials for all arithmetic progressions
+  status_refs:
+  - label: L. Liehr, M. A. Taylor, P. Yu, arXiv preprint (2026); solves a problem of Olevskii on Gram matrices of uniformly bounded functions, related to the finite-dimensional theorem used here
+    url: https://arxiv.org/abs/2608.12280
+  - label: P. Koosis, Ann. Inst. Fourier 33 (1983); least superharmonic majorants and entire multipliers of exponential type
+    url: https://doi.org/10.5802/aif.905
+  - label: D. Cai, X. Chen, X. Shao, Y. Wang, arXiv preprint (2026); almost orthogonal groups of arbitrary frequencies, with diameters bounded by powers of N
+    locator: Thm 5.2
+    url: https://arxiv.org/abs/2608.06385
+  papers:
+  - bounded-onb-exponentials
+  target: flat-orthonormal-bases
+  progress: full
+  result: solved
+  short_title: Uniformly bounded orthonormal bases for exponentials with arbitrary real frequencies, after a perturbation of the inner product
   keywords:
   - exponential sums
   - bounded orthonormal bases
-  - change of density
-  - Geronimus polynomials
-  - orthogonal polynomials on the unit circle
-  - Verblunsky coefficients
+  - perturbation of the inner product
+  - obstacle problem
+  - entire functions of exponential type
+  - decoupling of frequency clusters
+  - flat orthonormal bases of subspaces
+  - Olevskii absorption
   - Nikolskii inequality
-  recorded: 2026-12-08 12:14 PT
-  recorded_commit: '9506559'
+  - Geronimus polynomials
+  recorded: '2026-12-22 00:22 PT'
 - id: N188
   slug: dimension-of-convolutions-of-arbitrary-self-simi
   title: Dimension of convolutions of arbitrary self-similar measures (correlation dimension)

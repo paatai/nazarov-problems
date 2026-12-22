@@ -324,3 +324,33 @@ Copies of the scripts in `/tmp/rev1/code`, run at `nice -n 10`, each under `time
 0e6c3cdcc603470080140c6b762ecfec), `code/sim_flow.py` (md5 44c654e42ac159b0b2f98ff3809358ac), `code/check_grid.py` (md5
 10bbd58318923b6673b1ffb05e73cd8b), `STATUS.md` (part "Version 2" only) and this file (this section appended). The other files of
 `code/` are unchanged. No git command that writes was used.
+
+## Version 2.1 (00:21 PT, 22 December 2026): status sentences
+
+Reason: the bound with the exponent 3/2 is proved on the problem sheet N064; see `catalog/recheck/paper_credit_updates_C.md`.
+
+1. Abstract, last sentence.
+   - Old: `The order of decay remains open: we expect that $-\log\P\{\ell_z>R\}=R^{3/2+o(1)}$, but we do not know whether it grows faster than linearly.`
+   - New: `The methods of this paper do not show that $-\log\P\{\ell_z>R\}$ grows faster than linearly. The lower bound $cR^{3/2}/\log R$ for large $R$ has been proved since, so that $-\log\P\{\ell_z>R\}=R^{3/2+o(1)}$ (see the note in Section~\ref{sec:gap}).`
+2. Section 1.2, after Corollary 1.1.
+   - Old: `Thus $\Lambda(R)$ grows at least linearly and at most like $R^{3/2}(\log R)^{1/4}$. We do not know its order, and Question~12.2 remains open; Section~\ref{sec:gap} discusses what is missing.`
+   - New: `Thus, by the results of this paper, $\Lambda(R)$ grows at least linearly and at most like $R^{3/2}(\log R)^{1/4}$. It has been proved since that $\Lambda(R)\ge cR^{3/2}/\log R$ for large $R$ \cite{N064}, so that $\Lambda(R)=R^{3/2+o(1)}$; see the note in Section~\ref{sec:gap}.`
+3. Section 8, first paragraph, and note.
+   - Old: `and the order of decay of $\P\{\ell_z>R\}$ remains open. What is missing is a superlinear lower bound.`
+   - New: `and the methods of this paper give no superlinear lower bound for $\Lambda$. \emph{Note added in version 2.1 (December 2026).} Such a bound has been proved since. There are absolute constants $c>0$ and $R_0$ with \[ \P\{\ell_z>R\}\le\exp\Bigl(-\frac{c\,R^{3/2}}{\log R}\Bigr)\qquad(z\in\C,\ R\ge R_0) \] \cite{N064}. Together with Theorem~D this gives $\Lambda(R)=R^{3/2+o(1)}$, the order predicted at the end of this section. These two bounds do not determine the power of $\log R$; for the present state of this question see \cite{N064}. The rest of this section is the text of version~2, apart from the sentences that refer to \cite{N064} or to this note.`
+4. Section 8, expected order, first sentence.
+   - Old: `\emph{The expected order.} We expect that $\Lambda(R)=R^{3/2+o(1)}$, but the following argument is heuristic. Let $\ell_z>2R$`
+   - New: `\emph{The expected order.} The following heuristic argument predicts $\Lambda(R)=R^{3/2+o(1)}$, which is now a theorem \cite{N064}. Let $\ell_z>2R$`
+5. Section 8, expected order, last sentence.
+   - Old: `We can prove neither the packing statement nor the large deviation bound for regions of large area.`
+   - New: `We prove neither the packing statement nor the large deviation bound for regions of large area; the proof in \cite{N064} is based on the same balance and replaces both by estimates that lose powers of $\log R$.`
+6. Section 8, open problems.
+   - Old: `\emph{Open problems.} Is $\Lambda(R)/R\to\infty$, that is, is the tail of $\ell_z$ lighter than every exponential? Is $\Lambda(R)=R^{3/2+o(1)}$, and is the factor $(\log R)^{1/4}$ in Theorem~D needed?`
+   - New: `\emph{Open problems.} Version~2 asked whether $\Lambda(R)/R\to\infty$, that is, whether the tail of $\ell_z$ is lighter than every exponential, and whether $\Lambda(R)=R^{3/2+o(1)}$. By the bound in the note above both answers are positive. It also asked whether the factor $(\log R)^{1/4}$ in Theorem~D is needed; the bound in the note does not answer this.`
+7. Acknowledgment.
+   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
+8. Reference [N064]. Inserted: `\bibitem[N064]{N064} Curated by Paata Ivanisvili, \emph{Tail of the length of the gradient curve to the sink}, problem sheet N064 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+9. Version line "Version 2.1, 22 December 2026" on the first page.
+
+md5: `main.tex` 5d03a52ef1cda1dde27bce5a13a30aba, `main.pdf` a35427bc5a03c7b254ffaf128b18e514. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 1.2 (00:22 PT, 22 December 2026): two false sentences and further status sentences; the paper stays FINAL
+
+Version 1.1 (00:20 PT) corrected the abstract, the end of §1.3 and §3 and added a note to §8, since (Q_δ₀) and (Q_log) are proved on the problem sheet N147 (`targets/disc-capacity-2/AUDIT.md`). Version 1.2 corrects what was left. **Two sentences of version 1 in Section 8 were false** ("The mass near E must enter any proof"; a proof near the circle "has to interpolate" between small and large mass near E): the proof on the sheet uses only the total mass. They are changed, and the note says so. Brought up to date: §1.1, last sentence (the interval version is solved in the companion paper `sublevel-logarithmic-potentials`); §1.2 and §3, last sentences; the last sentence of the remark after Theorem A; five sentences in §8. Reference [Iv2] added; the version line is printed on the first page.
+
+No theorem, proof or number changed.  **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+12 pages. `main.tex` md5 `454531e23b04aaa07b1c672614cb32b5`, `main.pdf` md5 `9ff57913cdb5343409593fbf0cde3625`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Before: version 1.1, `main.tex` md5 `53a14741988065fdde452ed1f3354500`, `main.pdf` md5 `85d838069d264e7ddd688680935dd40f`; the audited text is version 1, `main.tex` md5 `96191c6350debf3cba7814361d8c1290`, `main.pdf` md5 `ac44d2f3dc635eb4cbe85c6f58227730`. Their records follow.
+
 # Status — paper/disc-capacity
 
 - Target: disc-capacity (P026-Q2; problem N147).
@@ -184,3 +194,8 @@ Both scripts run single-threaded. Their outputs are `code/check_numbers_output.t
 **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 96191c63…, main.pdf md5 ac44d2f3…, 11 pp.).
 All required changes of both audits are applied (see `REVISIONS.md`). Credit as recorded: Theorem A known in substance (Kołodziej 2005), Theorem B
 routine, Proposition C and Lemma S new as far as we can tell; N147 remains open in the precise form Q-δ₀. Marked final 2026-12-07 15:19 PT.
+
+## Version 1.1 (2026-12-22 00:20 PT; the disc question has been answered)
+
+**Version 1.1 (status sentences only).** (Q_δ) and (Q_log) have been proved (sheet N147; `targets/disc-capacity-2/`). The abstract, §1.3, §3 and §8 now say so. The remarks above that (Q_δ) is open describe version 1. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+`main.tex` md5 `53a14741988065fdde452ed1f3354500`, `main.pdf` md5 `85d838069d264e7ddd688680935dd40f`, 12 pages; clean log. The paper stays FINAL.

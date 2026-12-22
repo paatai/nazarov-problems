@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N139 (full affirmative answer): for every finite or countable real Bessel system (constant 1) with int |psi_j| >= beta and all a_j >= 0 with sum a_j^2 <= 1 there is F in U(T) with |(F,psi_j)| >= a_j for all j and ||F||_U <= C_0 beta^(-3) log(2/beta); so U(T) is large iff inf_j int |psi_j| > 0.
+More generally every Banach space X in L^2 in which bounded functions can be approximated in L^2 with error d at a cost A d^(-theta), theta < 1, is large with respect to all such systems.
+Time: Tuesday 22 December 2026, 00:22 PT
+md5 of constructor_A.md: 618c398a63025bb3033657e63d37c143

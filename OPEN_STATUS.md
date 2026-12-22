@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 26, SOLVED: 69 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 164 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -32,7 +32,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 | P007-Q1 | Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1 | STILL OPEN | N138: partial |
 | P011-Q2 | are the five conditions independent? | STILL OPEN | N005: answered (disproved) |
 | P011-Q3 | are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary? | STILL OPEN | N006: answered |
-| P013-Q4 | characterize the measures that embed analytic vector functions | STILL OPEN | — |
+| P013-Q4 | characterize the measures that embed analytic vector functions | STILL OPEN | N010: partial |
 | P014-Q1 | Is U(𝕋) large for Bessel systems with ∫/ψ_j/ ≥ β? | STILL OPEN | N139: partial |
 | P014-Q2 | Is H^∞(𝔻) large in H²(𝔻)? | STILL OPEN | N140: answered |
 | P014-Q3 | Duality characterization of large spaces (believed false by the author) | STILL OPEN | N141: partial |
@@ -58,7 +58,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 | P046-Q4 | Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation | STILL OPEN | N171: answered |
 | P051-Q2 | a transport proof of the sharp dilation inequalities | STILL OPEN | N105: partial |
 | P053-Q1 | / P083-Q1 / P097-Q1 / P104-Q2 / P108-Q1 / P110-Q2 / P111-Q1: Mateu–Prat–Verdera conjecture for non-integer \(s\) | STILL OPEN | N041: partial |
-| P054-Q1 | Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density | STILL OPEN | N187: partial |
+| P054-Q1 | Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density | STILL OPEN | N187: answered |
 | P057-Q1 | Structure of the Bernstein extremal entire function (Conjecture 7.1) | STILL OPEN | N155: answered |
 | P057-Q2 | Closed form of the Bernstein constant μ(p) | STILL OPEN | N156: partial |
 | P058-Q4 | Packing measure of C_a + C_b in the subcritical case | STILL OPEN | N191: partial |
@@ -181,8 +181,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 | P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR | — |
 | P018-Q2 | is solvability of the (interpreted) Bellman equation necessary or sufficient? | UNCLEAR | N012: answered |
 | P022-Q1 | Bounding the Bang degree by the degree or by the Bernstein degree | UNCLEAR | N143: answered |
-| P022-Q2 | Calculus of the Bang degree | UNCLEAR | N144: partial |
-| P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR | N145: partial |
+| P022-Q2 | Calculus of the Bang degree | UNCLEAR | N144: answered |
+| P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR | N145: answered |
 | P024-Q1 | operators that almost intertwine two singular unitary operators | UNCLEAR | N013: partial |
 | P026-Q2 | Disc version with capacity | UNCLEAR | N147: answered |
 | P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR | N148: answered |
@@ -734,7 +734,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-high; key difficulty=deciding on an open set of configurations whether two zeros can be joined by two distinct saddles, and whether skeleton loops occur;
   suggested angle=find explicit entire functions $g$ whose $\log|g|-|z|^2/2$ shows either configuration in a structurally stable way, then transfer to the Gaussian entire function by local approximation with positive probability. If no such $g$ exists, prove simplicity via the flux identity (area of a mountain equals half the sum of the zero-corner angles).
 - Our progress (verified, from `problems.yaml`): N065 — answered (disproved); see [sheet](problems/N065-en-z-8-3/problem.pdf), `targets/gef-basins/AUDIT.md`.
-- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/gef-basins/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/basin-counts-chains/AUDIT.md`.
 
 ### ATT-nsv-allocation-maxima-graph / P037-Q7: Skeletons of the gravitational allocation for $N$ uniform points on the sphere (NSV Question 12.6)
 - Statement: Let $a_1,\dots,a_N$ be i.i.d. uniform on $\widehat{\mathbb C}$ and $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$. Describe all skeletons of the gradient flow of $V$ that occur with positive probability. Vertices are the local maxima of $V$, and edges are the basin-boundary curves.
@@ -1258,6 +1258,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 - Best known results now: no real-variable characterization; Carleson intensity is necessary but not sufficient.
 - Searches done: OpenAlex "operator-valued Carleson measure characterization Hardy space vector-valued embedding infinite dimensional" (230), "Carleson potentials and the reproducing kernel thesis for embedding theorems" (91); citing works of P013 (44); zbMATH "analytic operator Carleson measure characterization" (48, all scalar). 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=contains the notoriously hard BMOA_NC characterization; suggested angle=none for a short effort.
+- 2026-12-22, 00:20 PT: status unchanged (STILL OPEN); **new partial result of this project** (sheet N010, `targets/operator-carleson-curvature/AUDIT.md`; hostile audit and blind reconstruction VALID): an abstract characterization with constants independent of dim H. The embedding holds iff μ(D(z)) ≤ (1−|z|²)³Ψ′(z)*Ψ′(z) for a bounded analytic operator function Ψ (D(z): pseudohyperbolic disc of radius 1/2), iff ∂∂̄φ ≥ (∂φ)*(∂φ) + c·(1−|z|²)^{−3}μ(D(z)) has a bounded self-adjoint solution φ, iff the embedding holds for all H-valued conformal martingales. This is of the type of the Nehari–Page theorem and gives no test for μ. Added to the literature: S. Treil, Algebra i Analiz 1 (1989), no. 6, 200–234 (such embeddings are vectorial Hankel operators), and L. B. Page, Trans. AMS 150 (1970), 529–539; together they give, for discrete measures, a criterion with a bounded analytic function. Rydhe (IMRN 2018, p. 2 of the arXiv version) still calls it "of interest to characterize the class of measures". (Rydhe's first name is Eskil.)
+- Our progress (verified, from `problems.yaml`): N010 — partial; see [sheet](problems/N010-characterize-the-measures-that-embed-analytic-ve/problem.pdf), `targets/operator-carleson-curvature/AUDIT.md`.
 
 ### P014-Q1: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
 - Statement: Suppose real ψ_j ∈ L²(𝕋) form a Bessel system with constant 1 and ∫_𝕋 |ψ_j| dμ ≥ β > 0 for all j. Does every positive sequence (a_j) with Σ a_j² = 1 admit F ∈ U(𝕋) (uniformly convergent Fourier series) with |∫ Fψ_j dμ| ≥ a_j for all j?
@@ -1416,7 +1418,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 - Searches done (all 2026-12-06): as for P022-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=cancellation makes sums and derivatives uncontrollable without lower bounds on norms;
   suggested angle=formulate the calculus for normalized quantities (e.g. relative to ‖f‖_{[0,1]}), where the Remez-type inequality of P022 (Theorem B) controls cancellation.
-- Our progress (verified, from `problems.yaml`): N144 — partial; see [sheet](problems/N144-calculus-of-the-bang-degree/problem.pdf), `targets/bang-degree/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N144 — answered; see [sheet](problems/N144-calculus-of-the-bang-degree/problem.pdf), `targets/bang-degree-2/AUDIT.md`.
 
 ### P022-Q3: Invariance of the Bang degree under real-analytic diffeomorphisms
 - Statement: For a real-analytic diffeomorphism φ of [0, 1], is 𝔫_{f∘φ} ≤ C(φ)𝔫_f + C′(φ), with f∘φ taken in a suitably modified Denjoy–Carleman class?
@@ -1427,7 +1429,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 - Searches done (all 2026-12-06): as for P022-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium once made precise (Faà di Bruno estimates); key difficulty=choosing the modified class so that both sides are comparable;
   suggested angle=use the Cauchy-class normalization of P022-Q1 (ii), where 𝔫 is comparable to 𝔅, and the Bernstein degree is quasi-invariant under analytic changes of variable (G ↦ φ(G)).
-- Our progress (verified, from `problems.yaml`): N145 — partial; see [sheet](problems/N145-invariance-of-the-bang-degree-under-real-analyti/problem.pdf), `targets/bang-degree/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N145 — answered; see [sheet](problems/N145-invariance-of-the-bang-degree-under-real-analyti/problem.pdf), `targets/bang-degree-2/AUDIT.md`.
 
 ### P024-Q1: operators that almost intertwine two singular unitary operators
 - Statement: For unitary U1, U2 with purely singular spectra, describe the bounded Z with ZU1 − U2Z compact (or of rank one); this is a "singular" substitute for wave operators.
@@ -1859,7 +1861,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
   - Use positive-probability local approximation of any entire $g$ by the GEF, plus structural stability of saddle-to-sink connections. Then a single explicit entire $g$ whose $\log|g|-|z|^2/2$ has a lens "zero–saddle–zero–saddle" around a maximum disproves $8/3$.
   - Otherwise prove that $D$ is a.s. simple, perhaps via the flux identity $\operatorname{Area}(M(p))=\frac12\sum(\text{angles at zero corners})$.
 - Our progress (verified, from `problems.yaml`): N065 — answered (disproved); see [sheet](problems/N065-en-z-8-3/problem.pdf), `targets/gef-basins/AUDIT.md`.
-- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/gef-basins/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/basin-counts-chains/AUDIT.md`.
 
 ### P037-Q4: Tails of the number $N_z$ of neighbouring basins
 - Statement: find the order of decay of $\mathbb P(N_z>N)$ as $N\to\infty$.
@@ -1875,7 +1877,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 - Searches done (2026-12-06): as in P037-Q3, plus the web search "gradient flow … tail number of neighbouring basins answer" → 5, none relevant.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=upper bound: one must show that many boundary saddles force a long or large-perimeter basin;
   suggested angle=check whether NSV's long-basin construction (§9) has $\gtrsim$ diameter-many neighbours. If so, the lower bound $e^{-CN(\log N)^{3/2}}$ is rigorous, and the conjectural answer becomes "same as the diameter tail".
-- Our progress (verified, from `problems.yaml`): N066 — partial; see [sheet](problems/N066-tails-of-the-number-n-z-of-neighbouring-basins/problem.pdf), `targets/basin-tails/AUDIT.md`.
+- **Update 2026-12-22 (00:19 PT):** still open in the literature (searches repeated on 2026-12-21; no tail bound for $N_z$). Own results: $e^{-\frac12N^2\log N-4N^2}\le\mathbb P(N_z\ge N)\le Ce^{-cN}$ for $N\ge100$ (`targets/basin-tails/AUDIT.md` for the lower bound, `targets/basin-counts-chains/AUDIT.md` for the upper bound; sheet N066). Open: the order; even the power of $N$ in the exponent.
+- Our progress (verified, from `problems.yaml`): N066 — partial; see [sheet](problems/N066-tails-of-the-number-n-z-of-neighbouring-basins/problem.pdf), `targets/basin-counts-chains/AUDIT.md`.
 
 ### P037-Q5 / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails
 - Statement: for a Palm-typical local maximum $p$ of $U$, show $\mathbb EM=8$, where $M$ is the number of basins whose closures contain $p$, and find the decay of $\mathbb P(M>m)$.
@@ -1891,7 +1894,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
 - Searches done (2026-12-06): as in P037-Q3.
 - Attack assessment: precision=semi (the mean is precise; "tails" is open-ended); tractability in a 2-day intense effort=medium (mean) / low (tails); key difficulty=excluding cut vertices or bridges of $S$ a.s., or exhibiting one stably;
   suggested angle=same explicit-configuration and structural-stability approach as P037-Q3 (the two are dual).
-- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/gef-basins/AUDIT.md`.
+- **Update 2026-12-22 (00:19 PT):** nothing new in the literature (searches repeated on 2026-12-21). Own results: $\mathbb EM<8$, while the mean number of boundary curves at a maximum is $8$ (`targets/gef-basins/AUDIT.md`); $e^{-Cm\log m}\le\mathbb P(M\ge m)\le Ce^{-cm}$ for $m\ge2$ under the Palm law (`targets/basin-counts-chains/AUDIT.md`; sheet N067). Open: the factor $\log m$ in the exponent.
+- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/basin-counts-chains/AUDIT.md`.
 - Our progress (verified, from `problems.yaml`): N065 — answered (disproved); see [sheet](problems/N065-en-z-8-3/problem.pdf), `targets/gef-basins/AUDIT.md`.
 
 ### P037-Q6 / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton
@@ -2500,7 +2504,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 163 catalogu
   - WebSearch (bounded orthonormal basis, span of exponentials, change of density): 5, nothing new.
 - Attack assessment: precision=semi (the class of admissible inner products is not fixed by the paper); tractability in a 2-day intense effort=low-medium; key difficulty=an absolute constant for arbitrary frequency configurations, where clusters behave like polynomials and gaps like separated exponentials;
   suggested angle=split the frequencies into separated clusters, apply the two known cases cluster by cluster and glue with a bounded change of density; or adapt the 2026 discrepancy-type constructions for Rudin's problem.
-- Our progress (verified, from `problems.yaml`): N187 — partial; see [sheet](problems/N187-uniformly-bounded-orthonormal-basis-of-span-e-i/problem.pdf), `targets/bounded-onb-exponentials/AUDIT.md`.
+- 2026-12-22: literature status unchanged (STILL OPEN; searches repeated on 2026-12-21 and 2026-12-22: 41 citing entries, arXiv, web; nothing on this question). **Solved by this project in the form in which the source asks** (sheet N187; hostile audits and blind reconstructions VALID, `targets/flat-orthonormal-bases/AUDIT.md`): for every finite set of real frequencies there are an inner product between C^{−1}‖·‖²_{L²(I)} and C‖·‖²_{L²(3I)} and an orthonormal basis for it bounded by C on I, C absolute (existence). The statement at the top of this block, with a weight w, is a reading of this project and not in the source; it is proved for frequencies in k intervals of total length ≤ KN/|I| (w = 1_{3I}, constant C(Kk)^{1/2}) and stays open in general.
+- Our progress (verified, from `problems.yaml`): N187 — answered; see [sheet](problems/N187-uniformly-bounded-orthonormal-basis-of-span-e-i/problem.pdf), `targets/flat-orthonormal-bases/AUDIT.md`.
 
 ### P055-Q1: symmetric Mahler conjecture
 - Statement: For every origin-symmetric convex body K ⊂ R^n, vol(K)·vol(K°) ≥ 4^n/n!.

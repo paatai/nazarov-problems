@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Problem N049: Hofmann's local Tb problem without buffering (Hytönen–Nazarov, Adv. Math. 372 (2020), 107306; "HN" below, numbers of arXiv version 2).
 
-## Verdict (22 December 2026, 00:18 PT): VERIFIED — partial
+## Verdict (22 December 2026, 00:22 PT): VERIFIED — partial
 Solved for `d = 1` and `d = 2` (all `p, q ∈ (1,∞)`); for `d >= 3` in the range `1/p + 1/q <= d/(d-1)`. In these cases unbuffered accretive systems for `T` and `T*` imply that `T` is bounded on `L^2(R^d)`.
 
 | Statement | Hostile audit A | Blind reconstruction A |
@@ -25,7 +25,7 @@ Proposition 4 is therefore **not** on the sheet. The second reader was asked for
 | `constructor_A2.md` | 007022e6a748b0c914a58fe91845d3ba | audited version 44f37eac111d98bb48ba23791712e2b5; then only the section "Errata after the audit" was added |
 | `audit_hostile_A.md` | 03d97d99536834e0e3c827c2f67aed86 | finished 21 December 2026, 23:17 PT; code in `code_audit_A/` |
 | `blind_statements_A.md` | 50b44ad6daad877acf38352183a87c35 | level 1: statement for `1/p + 1/q <= 1 + 1/d`, and the question whether this condition can be weakened |
-| `blind_reconstruction_A.md` | 47275fdc32dd689c157985be99924e25 | version 3 (file of 22 December 2026, 00:13 PT); version 1 (21 December, 21:58 PT) had md5 c756378ddd94ab85de0d2bee1c990e35, version 2 (23:57 PT) a16bb52de756f337530b37fe40411faf |
+| `blind_reconstruction_A.md` | f74f787e9f2e98b89969ccaadc7c07de | version 4 (file of 22 December 2026, 00:21 PT); version 1 (21 December, 21:58 PT) had md5 c756378ddd94ab85de0d2bee1c990e35, version 3 (00:13 PT) 47275fdc32dd689c157985be99924e25. The author still works on this file |
 
 `code_A/` and `code_audit_A/` are evidence only; no statement depends on them.
 
@@ -57,11 +57,11 @@ Proposition 4 is therefore **not** on the sheet. The second reader was asked for
 `d >= 3` and `1/p + 1/q > d/(d-1)`. The verified results say nothing about this range; see the next section.
 
 ## New claim, NOT recorded: claimed, audit pending
-Version 3 of `blind_reconstruction_A.md` (file of 22 December 2026, 00:13 PT; Theorem 3 was already in version 2) contains a counterexample beyond the range of the theorem. *Theorems 3 and 4: for `d >= 3` and all `p, q ∈ (1,∞)` with `1/p + 1/q > d/(d-1)` the theorem without buffer is false.* There are kernels in `C_c^∞` with uniform Calderón–Zygmund constants and uniform unbuffered systems for `T` and `T*`, but with arbitrarily large norms. Theorem 3 is the case `p, q < 2`, Theorem 4 the rest.
+Since version 2 (21 December 2026, 23:57 PT) `blind_reconstruction_A.md` contains a counterexample beyond the range of the theorem; version 3 (22 December, 00:13 PT) extends it to all exponents. *Theorems 3 and 4: for `d >= 3` and all `p, q ∈ (1,∞)` with `1/p + 1/q > d/(d-1)` the theorem without buffer is false.* There are kernels in `C_c^∞` with uniform Calderón–Zygmund constants and uniform unbuffered systems for `T` and `T*`, but with arbitrarily large norms. Theorem 3 is the case `p, q < 2`, Theorem 4 the rest.
 
-If this is right, N049 is answered completely, in the formulation of the source (test functions for the dyadic cubes, one operator with a kernel that is bounded qualitatively): *yes if `d <= 2`; for `d >= 3` yes if and only if `1/p + 1/q <= d/(d-1)`.* The author does not claim the counterexample for systems on all cubes, nor for test functions that work for all truncations at once. Proposition 4 would then be superseded.
+If this is right, N049 is answered completely, in the formulation of the source (test functions for the dyadic cubes, one operator with a kernel that is bounded qualitatively): *yes if `d <= 2`; for `d >= 3` yes if and only if `1/p + 1/q <= d/(d-1)`.* Version 4 (00:21 PT) adds Theorem 5: for `p, q < 2` the counterexample also works with test functions on all cubes. Nothing is claimed for test functions that work for all truncations at once. Proposition 4 would then be superseded.
 
-State of the checks: one reading of Sections 4 and 5 by the author of the hostile audit, 22 December 2026, 00:18 PT: no gap found. This is **one** check. A formal hostile audit report and a second independent check are missing. Until then nothing of it goes on the sheet. Sections 1–3 of the file, on which the record rests, are the same in all versions (one remark was added in Section 3).
+State of the checks: one reading of Sections 4 and 5 by the author of the hostile audit, 22 December 2026, 00:18 PT: no gap found (Theorems 3 and 4; Theorem 5 has not been read). This is **one** check. A formal hostile audit report and a second independent check are missing. Until then nothing of it goes on the sheet. Sections 1–3 of the file, on which the record rests, are the same in all versions (one remark was added in Section 3).
 
 ## Recorded
 Sheet N049 (`problem.tex`, `problem.pdf`), status partial; one line in `catalog/openness/B_riesz.md` (P085-Q1).

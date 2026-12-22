@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 2.1 (00:21 PT, 22 December 2026): status sentences; the paper stays FINAL
+
+Problem 7.3 (macroscopic deviations, t = cr³) is answered on the problem sheet N078 (third pass, `targets/gef-linear-statistics-2/AUDIT.md`): the limits exist and are given by a variational problem. Changed: the last sentence of Section 1.2, the first paragraph of Section 7, half a sentence in Problem 7.3; a dated note after Problem 7.3 states the result. Reference [N078] added.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+25 pages. `main.tex` md5 `f7da614e565ae626093e489143507dbe`, `main.pdf` md5 `ba15e55293b2520f77bb423bb499bdb9`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 2, the audited text: `main.tex` md5 `651452d602bd0da754ebadf5fa41aa6a`, `main.pdf` md5 `265c3497a206b8c226c717a07fed5b65`; its record follows.
+
 # Status — paper/gef-deviations
 
 - Target: gef-deviations (P067-Q8; problem N078). The question is the remark of Nazarov and Sodin, *Random complex zeroes and random

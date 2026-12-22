@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 2.1 (00:21 PT, 22 December 2026): status sentences; the paper stays FINAL
+
+The sentences that called the order of decay of P{ℓ_z > R} open are corrected. The lower bound −log P{ℓ_z > R} ≥ cR^{3/2}/log R for large R is proved on the problem sheet N064 (third pass, `targets/gradient-curve-tail-3/AUDIT.md`), so the exponent in Question 12.2 is 3/2. Changed: the last sentence of the abstract, one sentence in Section 1.2, and Section 8 (first paragraph, a dated note, two sentences on the expected order, the open problems). Reference [N064] added.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+23 pages. `main.tex` md5 `5d03a52ef1cda1dde27bce5a13a30aba`, `main.pdf` md5 `a35427bc5a03c7b254ffaf128b18e514`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 2, the audited text: `main.tex` md5 `e20ec8df9d1dafe4cf089f5d8d2c8849`, `main.pdf` md5 `dca6fb2e08963f6475e011c4b2317c2c`; its record follows.
+
 # gradient-curve-tail (P037-Q2): paper status
 
 `main.tex` and `main.pdf` are now **version 2** (23 pp.); see the part "Version 2" at the end of this file. Everything before that

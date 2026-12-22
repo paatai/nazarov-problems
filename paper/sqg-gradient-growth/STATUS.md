@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (00:22 PT, 22 December 2026): one credit and status sentences; the paper stays FINAL
+
+The theorem of L. Silvestre (preliminary version, December 2026, unrefereed; proof checked twice by this project, problem sheet N169) on finite-time blow-up for the inviscid equation on 𝕋² gives Hypothesis 6.2, so Theorem D has a second source that does not depend on the corrected theorem of Drivas, Elgindi and Jeong. Changed: one sentence each in the abstract and in Sections 1.3, 1.4, 1.5; a dated note after the proof of Theorem D. References [N169], [Sil26] added. No rate follows. Not included: the lower bound with a rate of the second pass on N165 (`targets/sqg-gradient-growth-2`), which was not yet recorded when this version was made.
+
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+15 pages. `main.tex` md5 `c298a207fe5145f01176eb02fbdff34a`, `main.pdf` md5 `2edb35d5b32502779cff7c0ab7ba9a42`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the audited text: `main.tex` md5 `789568179059fe732748b9a504e182c2`, `main.pdf` md5 `bfac5afdbcd44bb65dc91663e45a762c`; its record follows.
+
 # Status — paper/sqg-gradient-growth
 
 - Target: sqg-gradient-growth (P039-Q2; problem N165). The question is the true order of growth of

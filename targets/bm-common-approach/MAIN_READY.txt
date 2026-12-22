@@ -1,7 +1,7 @@
 Curated by Paata Ivanisvili
 Target bm-common-approach (N150). Main proof complete, written out in full and re-read as a hostile referee.
-Time: 00:14 PT, 22 December 2026 (first version 00:10 PT)
-md5 of constructor_A.md: ca55d539436cbf6f8b97245ffa05ea06
+Time: 00:21 PT, 22 December 2026 (first version 00:10 PT)
+md5 of constructor_A.md: d3bf150fa4f1064f016aeb75ddeba596
 
 Claims (exact statements in constructor_A.md, Section 1; statements only in blind_statements_A.md):
 A. Both classes at once: Lambda any locally finite real multiset, Omega >= 0 Lipschitz with finite logarithmic integral, sigma > D*(Lambda): there is f != 0 in L^2 with spectrum in [0,sigma], f = 0 on Lambda, |f| <= (1+|x|)^{-M} e^{-Omega}. One explicit formula; every zero t has its own scale L(t); no BM1, no multiplier theorem, for Omega = 0 no multiplier at all.

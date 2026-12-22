@@ -1,1 +1,1 @@
-samples 63 (skipped, not resolved: 46 ) with a pole of psi in the disc: 0  max |M|/(2 pi lambda) = 0.9897904846808413  min of (2 lambda-|M|/pi) - delta(P) = 0.010129039476826085
+samples 216 (not resolved: 0 ) with a pole of psi in the disc: 63  max |M|/(2 pi lambda) = 0.9837735934012238  min of (2 lambda-|M|/pi) - delta(P) = 0.005821916474006955  rotation invariance error 7.791361360319881e-16

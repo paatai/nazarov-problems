@@ -185,3 +185,31 @@ and $FG=\sum_nI_n(\sum_{k+m=n}g_k\otimes h_m)$ in $L^2(Q)$. Indeed, the partial 
   - So the numbering of every theorem, proposition, lemma, corollary, remark, problem, equation and section is unchanged.
 - A name scan of `main.tex`, `STATUS.md`, `REVISIONS.md` and `code/` finds no company, product or AI-lab name, apart from the
   required acknowledgment line in `main.tex`.
+
+## Version 1.1 (00:22 PT, 22 December 2026): one credit and status sentences
+
+Reason: credit and results recorded on the problem sheet N215; see `catalog/recheck/paper_credit_updates_C.md`.
+
+1. Abstract, last sentence.
+   - Old: `and the annealed point-to-point kernel must replace the heat kernel, non-Gaussian fields, and weak disorder beyond the $L^2$ region remain open.`
+   - New: `and the annealed point-to-point kernel must replace the heat kernel, non-Gaussian fields (see the note in Section~\ref{sec:open}), and weak disorder beyond the $L^2$ region are not treated.`
+2. Section 1.3, scope.
+   - Old: `\emph{Fields correlated in time, non-Gaussian fields, and the part of the weak-disorder region outside the $L^2$ region are not treated here and remain open} (Section~\ref{sec:open}).`
+   - New: `\emph{Fields correlated in time, non-Gaussian fields, and the part of the weak-disorder region outside the $L^2$ region are not treated here} (Section~\ref{sec:open}); for the Poisson environment see the note after Problem~\ref{prob:nonG}.`
+3. Section 1.5, credit to Vargas.
+   - Old: `Vargas \cite[Theorem~2.9]{Va06} proved a local limit theorem at the diffusive scale, without a rate, in the whole $L^2$ region, for the Brownian polymer in a Poisson environment.`
+   - New: `Vargas \cite[Theorem~2.9]{Va06} proved a local limit theorem in the whole $L^2$ region for the Brownian polymer in a Poisson environment, $d\ge3$: the factorization for $|y-x|\le A\sqrt{t-s}$, for every $A>0$, without a rate. Together with the shear invariance of the Poisson environment \cite[(4.1.3)--(4.1.5)]{CC18} and the Cameron--Martin formula this gives in a few lines, still without a rate and in the $L^2$ region, the tilted factorization for all endpoints and the untilted one for $|y-x|=o(t-s)$.`
+4. Section 1.5, what is new.
+   - Old: `its analogue for the Poisson environment, without a rate, is in \cite{Sh26}.`
+   - New: `its analogue for the Poisson environment, without a rate, follows in the same way from the theorem of Vargas quoted above (see also \cite{Sh26}).`
+5. Section 7, first paragraph.
+   - Old: `in the whole open $L^2$ region and for $d\ge3$. The following cases are open.`
+   - New: `in the whole open $L^2$ region and for $d\ge3$. The following cases are not covered.`
+6. Note after Problem 7.2. Inserted: `\emph{Note added in version 1.1 (December 2026).} For the Poisson environment of \cite{Va06,CC18}, with unit intensity and balls of volume one, this has been written out \cite{N215}, and the answer is positive for $d\ge3$ in the whole $L^2$ region. For $t-s\ge1$ the tilted factorization holds for all endpoints with $L^1$ error at most $C(t-s)^{-(d-2)/(d+2)}$. The untilted one holds for $|y-x|\le t-s$ with $L^1$ error at most $C(t-s)^{-(d-2)/(d+2)}+C(|y-x|/(t-s))^{(d-2)/d}$, and for $\beta\ne0$ it fails along every ballistic ray. Other non-Gaussian environments are not treated there.`
+7. Acknowledgment.
+   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
+8. Reference [N215]. Inserted: `\bibitem[N215]{N215} Curated by Paata Ivanisvili, \emph{Factorization formula in the fully continuous setting}, problem sheet N215 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+9. Version line "Version 1.1, 22 December 2026" on the first page.
+
+md5: `main.tex` 5c16ff2e15ba917f5043f457f3422e22, `main.pdf` 3b4d706f64bcc3b8a58fa290681c9dbd. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
