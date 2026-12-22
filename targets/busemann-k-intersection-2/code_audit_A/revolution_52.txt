@@ -2,3 +2,4 @@ ellipsoids of revolution (all ratios with equality must be 1), then random bodie
 (n,k)=(5,2) beta=1.0 eig.err 1.6e-16 | ellipsoids |A-1|<=2.2e-16 | max A=1.00000000  max A3=0.99997229  max C=1.00000000  max B=1.00000000 (I_kK exists: 233), sign changes: 167 of 400
 (n,k)=(7,3) beta=1.0 eig.err 1.2e-16 | ellipsoids |A-1|<=4.4e-16 | max A=1.00000000  max A3=0.99999803  max C=1.00000000  max B=1.00000000 (I_kK exists: 203), sign changes: 197 of 400
 (n,k)=(5,1.8) beta=1.4 eig.err 1.7e-16 | ellipsoids |A-1|<=2.2e-16 | max A=1.00000000  max A3=0.99999821  max C=1.00000000  max B=nan (I_kK exists: 0), sign changes: 161 of 400
+(n,k)=(5,2.3) beta=0.4 eig.err 1.3e-11 | ellipsoids |A-1|<=2.2e-16 | max A=1.00000000  max A3=0.99999775  max C=1.00000000  max B=nan (I_kK exists: 0), sign changes: 173 of 400

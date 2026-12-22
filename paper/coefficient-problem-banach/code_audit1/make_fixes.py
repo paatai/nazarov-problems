@@ -94,6 +94,18 @@ Let $a_j>0$. If we let $\lambda$ tend to $0$ in \eqref{eq:levels}, we see that $
 \begin{remark}\label{rem:hereditary}
 For a given family $(a_j)$ the proofs in this section use the dual condition only in the following form: for every finite set $B\subset J$ and every $c'<c$ there is $f\in X$ with $\|f\|=1$ and $\sum_{j\in B}a_j|x_j(f)|\ge c'(\sum_{j\in B}a_j^2)^{1/2}$. So this is sufficient for Theorem~\ref{thm:main}(a), Theorem~\ref{thm:almost} and Proposition~\ref{prop:one}.
 \end{remark}
+
+\begin{remark}\label{rem:random}
+Let $J$ be finite. Then there are random solutions that are good for every single index: for all $a_j\ge0$ with $\sum_ja_j^2\le1$ and all $z_j\in\K$ there is a probability measure $\nu$ with finite support in the ball $\{F\in X:\|F\|\le C_4\}$ such that
+\[
+\nu\bigl\{F:\ |z_j+x_j(F)|<\lambda a_j\bigr\}\le C_5\exp\bigl(-\kappa_2\lambda^{-2/\gamma}\bigr)\qquad(j\in J,\ 0<\lambda\le1),
+\]
+where $\kappa_2=2^{-1/\gamma}\kappa_1$ and $C_5=2(C_4+e^{\kappa_1})+1$. To see this let $\varphi_j(F)=\exp(\kappa_2(a_j/|z_j+x_j(F)|)^{2/\gamma})$ if $a_j>0$, and $\varphi_j(F)=1$ if $a_j=0$. Let $q_j\ge0$ and $\sum_jq_j=1$. We apply Proposition~\ref{prop:one} to the numbers $A_j=(\frac12\max(a_j^2,q_j))^{1/2}$. Since $q_j\le2A_j^2$ and $\kappa_2a_j^{2/\gamma}\le\kappa_1A_j^{2/\gamma}$, we obtain $F$ with $\|F\|\le C_4$ and
+\[
+\sum_{j\in J}q_j\varphi_j(F)\le2\sum_{A_j>0}A_j^2\exp\biggl(\kappa_1\Bigl(\frac{A_j}{|z_j+x_j(F)|}\Bigr)^{2/\gamma}\biggr)\le C_5-1 .
+\]
+All numbers $\varphi_j(F)$ are finite. So by the separation theorem in $\R^J$ there are such elements $F_i$ and $t_i>0$ with $\sum_it_i=1$ and $\sum_it_i\varphi_j(F_i)\le C_5$ for all $j\in J$. We take $\nu=\sum_it_i\delta_{F_i}$ and use Chebyshev's inequality. In the same way one sees that for finite $J$ the dual condition says the following: if $\sum_ja_j^2\le1$ and $c'<c$, then there is a probability measure $\nu$ on the unit ball of $X$ with $\int|x_j(F)|\,d\nu(F)\ge c'a_j$ for all $j\in J$.
+\end{remark}
 """)
 q = rep(q, "\\bibitem{MO}\n",
         "\\bibitem{GOP}\nD.~Galicer, O.~Ortega-Moreno, D.~Pinasco, \\emph{Strong polarization and entropy}, preprint, 2026, arXiv:2606.02567.\n\n\\bibitem{MO}\n")

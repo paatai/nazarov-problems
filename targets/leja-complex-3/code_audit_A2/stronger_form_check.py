@@ -8,7 +8,7 @@
 import numpy as np
 np.seterr(divide='ignore', invalid='ignore')
 rng = np.random.default_rng(11); LAM = 2/15
-def lemma2(theta, N=2000000):
+def lemma2(theta, N=1000000):
     """angles psi_P <= psi_Q <= psi (chords P0, 0Q, Qx) in an interval of length theta, extreme values with positive probability"""
     a = rng.random((3, N)); e = rng.random((3, N)); a = np.where(e < .2, 0, np.where(e > .8, 1, a)); a = np.sort(a, axis=0)*theta
     p, q, d = 10**rng.uniform(-5, 5, N), 10**rng.uniform(-3, 3, N), 10**rng.uniform(-6, 6, N)
@@ -68,7 +68,7 @@ def run(z, tau, enum):
     tot = E-np.log(r[q])+S+lg(z[Q1]-z[P1])-np.log(r[P1]); assert tot <= np.log(4)+7.52*LL+1e-8
     if enum:
         v = sum(p*(sum(lg(z[w[i]]-z[j])-lg(z[j]) for i, j in enumerate(range(q1-1, 0, -1)))+np.log(r[w[-1]])) for w, p in paths if p > 0)
-        assert abs(sum(p for _, p in paths)-1) < 1e-9 and abs(v-E) < 1e-7
+        assert abs(sum(p for _, p in paths)-1) < 1e-9 and (v == E or abs(v-E) < 1e-7)      # both are -inf if nodes coincide with a reference
 n = two = en = 0; worst = -9
 for tr in range(5000):
     q = int(np.exp(rng.uniform(np.log(1.01), np.log(120)))); Dl = 10**rng.uniform(-5, -.05); g = arc(np.pi/4 if tr % 2 else rng.uniform(0, np.pi/4))

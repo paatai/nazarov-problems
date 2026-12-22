@@ -4061,7 +4061,7 @@ problems:
   - rotation number
   - computer-assisted proof
   recorded: '2026-12-22 03:02 PT'
-  recorded_commit: '6275a413'
+  recorded_commit: '34033edc'
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK
