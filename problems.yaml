@@ -7825,7 +7825,7 @@ problems:
   - finite clusters
   - surface-order bound
   recorded: '2026-12-21 22:49 PT'
-  recorded_commit: 'b0ae44b6'
+  recorded_commit: '26055c3d'
 - id: N211
   slug: countable-value-sets-and-unbounded-weights
   title: Countable value sets and unbounded weights
