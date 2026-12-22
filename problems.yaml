@@ -237,7 +237,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: an abstract characterization, of the type of the Nehari–Page theorem for vectorial Hankel operators, with constants independent of dim H; a condition on μ itself that can be tested is still not known. For a positive operator measure μ on the unit disc let D(z) be the pseudohyperbolic disc of radius 1/2 about z and m(z) = (1−|z|²)^(−3) μ(D(z)). Then ∫(dμ f, f) ≤ C‖f‖² for all analytic polynomials f with values in H if and only if m ≤ Ψ′*Ψ′ on the disc for some bounded analytic operator function Ψ; if and only if there are c > 0 and a bounded self-adjoint C² function φ with ∂∂̄φ ≥ (∂φ)*(∂φ) + c·m (a curvature or Riccati inequality; without the quadratic term it is equivalent to finite Carleson intensity, which is not sufficient in infinite dimension); if and only if the embedding holds for all H-valued conformal martingales. For discrete measures the first condition holds with constant 1. Known: the sufficiency of the first condition; its necessity is a short consequence of the commutant lifting theorem, close to the remark of Treil (1989) that such embeddings are vectorial Hankel operators. New as far as we can tell: the curvature criterion with an explicit solution, and the equivalence with conformal martingales. The conditions ask for an auxiliary function and give no test for μ. Open: a packing or testing condition on μ, also in the special case of the Carleson measures of H² of the bidisc'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: criteria for the embedding ∫(dμ f, f) ≤ C(μ)‖f‖² on H²(H) that hold in every dimension but need an auxiliary function, and exact statements on what natural types of tests and conditions can do. (1) Criteria, with constants independent of d = dim H: μ embeds if and only if (1−|z|²)^(−3) μ(D(z)) ≤ Ψ′(z)*Ψ′(z) for a bounded analytic operator function Ψ (D(z) the pseudohyperbolic disc of radius 1/2); if and only if a curvature inequality has a bounded solution; if and only if μ embeds all H-valued conformal martingales. (2) Tests: it suffices to test all bounded analytic functions on Carleson boxes. But every family of at most exp(exp(d^(1−ε))) functions that is fixed in advance loses a factor log² d, as much as the reproducing kernels; the double exponent is sharp up to ε. (3) A condition that does not distinguish μ from its transpose, or from its mirror image under z ↦ z̄, loses at least c log² d, so Carleson''s box condition is the best one of this kind. (4) Testing the adjoint operator on the functions 1_Q x, Q a Carleson box, loses exactly a factor log d. (5) For the Carleson measures of H² of the bidisc the adjoint test on rectangles is not sufficient. Known before: the sharp loss log² d of the reproducing kernels (Nazarov, Treil, Volberg, Katz, Goldberg, Pisier); that the transposed measure can behave differently in infinite dimension (Rydhe 2017); the sufficiency of the first criterion in (1). New as far as we can tell: the curvature criterion, the equivalence with conformal martingales, the statement on small families in (2), the order log² d in (3), the upper bound in (4). Open: a condition on μ itself that can be tested, with constants independent of dim H'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: N. Chalmoukis, A. Dayan, J. Geom. Anal. 35 (2025) — no characterization is known of the Carleson measures of H² of the bidisc, a scalar special case of the problem
@@ -251,21 +251,23 @@ problems:
     locator: Section 3.1
   - label: L. B. Page, Trans. Amer. Math. Soc. 150 (1970) — a vectorial Hankel operator is bounded if and only if it has a bounded symbol
     url: https://doi.org/10.1090/S0002-9947-1970-0273449-3
-  target: operator-carleson-curvature
+  target: operator-carleson-embedding-2
   progress: partial
   result: partial
-  short_title: 'Operator measures that embed the vector Hardy space H²(H): an abstract characterization by bounded analytic operator functions and by a curvature inequality, in every dimension'
+  short_title: 'Operator measures that embed the vector Hardy space H²(H): criteria valid in every dimension, and the exact losses, log² d and log d, of natural tests in dimension d'
   keywords:
   - operator-valued Carleson measures
   - vector-valued Hardy space
   - Carleson embedding theorem
   - vectorial Hankel operators
+  - reproducing kernel thesis
+  - test functions
+  - T(1) theorem
+  - dimensional growth
   - commutant lifting
-  - Nevanlinna–Pick interpolation
   - Riccati inequality
-  - curvature of Hermitian metrics
   - conformal martingales
-  - infinite-dimensional Hilbert space
+  - Carleson measures on the bidisc
   recorded: '2026-12-22 00:22 PT'
   recorded_commit: '0c266332'
 - id: N011

@@ -1,0 +1,9 @@
+per 10  T2: 32.9839543022 vs 32.9839543022   T3: 24.5061126864 vs 24.5061126864
+per 14  T2: -78.3612041201 vs -78.3612041201   T3: 19.4007772718 vs 19.4007772718
+Lemma 2.6 with frequencies +-1 included: <T_3>= -51.079811170, symbol sum -51.079811170
+Lemma 4.2: min over 60 random cases of (Q_A-lower)/lower = -1.161e-12, max 2.247e-13
+Lemma 5.1(a) theta=2 pi/5 mu=4: Q_A = 0.00e+00 (T_4 mean 0.499);  (5.1) error 1.7e-16
+Lemma 5.1(a) theta=3 pi/7 mu=4: Q_A = -5.55e-16 (T_4 mean 0.514);  (5.1) error 2.8e-16
+Lemma 5.1(a) theta=1 pi/4 mu=6: Q_A = 1.15e-14 (T_4 mean 0.558);  (5.1) error 7.8e-16
+Lemma 5.1(a) theta=3 pi/6 mu=4: Q_A = 4.44e-16 (T_4 mean 1.003);  (5.1) error 8.3e-17
+Lemma 5.1(a) theta=2 pi/6 mu=4: Q_A = -6.66e-16 (T_4 mean 0.413);  (5.1) error 2.1e-16

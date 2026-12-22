@@ -1,0 +1,20 @@
+Lemma 4.5: T_3(x)-sum K#.a(S)x against T_res (ratio should tend to 1)
+   interior zero with V_1, V_-1   60: 1.0202  120: 1.0159  240: 1.0096
+   only V_1                       60: 0.9723  120: 0.9890  240: 0.9952
+   only V_-1                      60: 1.0131  120: 1.0088  240: 1.0049
+Lemma 6.4: H_A=14.2914204976  Q/2=14.2914204976
+(6.4) mean of l: max error 1.1e-16
+Lemma 8.1: |q_h/Pi - P|v_h-N_h||/t^5 for critical part ~t, noncritical part ~t^3 (bounded as t->0)
+   N=4 K=(0, 4, 1, 7):  23.329  23.408  23.428
+   N=5 K=(0, 5, 2, 8):  177.117  177.704  177.851
+   N=6 K=(0, 6, 2, 10, 1, 11):  252.466  253.470  253.721
+   N=7 K=(0, 7, 3, 11, 2, 12):  148.059  148.298  148.358
+(9.3): 7.7e-17 1.1e-15
+Thm 6(a) theta0=1 pi/4: q/t^3 = 4.0161 4.0040 4.0010 ; corrected q/t^5 = 0.003 0.001
+Thm 6(a) theta0=2 pi/5: q/t^3 = 2.7768 2.7671 2.7647 ; corrected q/t^5 = 3.250 3.240
+Thm 6(a) theta0=3 pi/7: q/t^3 = 3.6963 3.6858 3.6832 ; corrected q/t^5 = 4.476 4.463
+Thm 6(a) theta0=1 pi/5: q/t^3 = 7.2490 7.2393 7.2369 ; corrected q/t^5 = 1.247 1.239
+Thm 6(b) theta0=1 pi/3 (tt=t^1.4): q/(t tt^2) = 12.2359 12.0567 12.0090 ; corrected q/tt^3 = 0.305 0.100 0.023
+Thm 6(b) theta0=1 pi/4 (tt=t^1.4): q/(t tt^2) = 27.4998 27.3836 27.3284 ; corrected q/tt^3 = 0.525 0.197 0.049
+Thm 6(b) theta0=2 pi/5 (tt=t^1.4): q/(t tt^2) = 15.9788 15.3956 15.0632 ; corrected q/tt^3 = 3.144 2.881 2.790
+Thm 6(b) theta0=3 pi/5 (tt=t^1.4): q/(t tt^2) = 7.8157 7.6794 7.6454 ; corrected q/tt^3 = 0.285 0.080 0.016

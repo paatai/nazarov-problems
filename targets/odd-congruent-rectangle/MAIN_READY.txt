@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+By-product of N230: an odd number of congruent convex pieces in a rectangle. Report complete and frozen: constructor_A.md (later remarks go to constructor_A2.md).
+
+Claim 1. If a rectangle is divided into an odd number of congruent convex polygons (reflections allowed, not edge to edge), then the polygons are rectangles. (Conjecture of Yuan, Zamfirescu, Zamfirescu 2016 for primes and of Rao, Ren, Wang 2020 for odd numbers.)
+Claim 2. If a polygon whose sides cancel in opposite directions (rectangle, centrally symmetric polygon) is divided into an odd number of polygons congruent to Q, convex or not, then in every class of sides of Q whose directions differ by plus or minus a root of unity of odd order the signed sum of the lengths is 0.
+Corollary 3. A square can be divided into n >= 2 congruent convex polygons that are not rectangles if and only if n is even.
+Corollary 4. For a prime p >= 3 the only division of a square into p congruent convex pieces is the one into p equal parallel strips.
+
+Not claimed: non-convex pieces beyond Claim 2; even numbers beyond the trivial examples.
+
+Time: 08:14 PT, 22 December 2026
+md5 of constructor_A.md: cb05b766a2ceba3a3733bc6aa6a40927
