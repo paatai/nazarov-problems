@@ -588,14 +588,14 @@ Since $p\ge0$, we may assume that $\tau$ is small. Let $N=\lceil\tau^{-6}\rceil$
 \[
 \beta=\frac{|s||D|}2=(1-\tau)^3N,\qquad K=N-\beta,\qquad\text{so that}\quad\tau N\le K\le3\tau N .
 \]
-We use the notation of Section~\ref{ssec:upper}. In particular $F_N=\alpha T$ with a monic polynomial $T$ with the zeros $z_1,\dots,z_n$. Let $\widehat T(z)=T(z)e^{-|z|^2/2}$.
+As in Section~\ref{ssec:upper} we write $F_N=\alpha T$ with a monic polynomial $T$ of degree $n$, $z_1,\dots,z_n$ for its zeros, and $\|T\|$ for its norm; $V$ is the function defined there. Let $\widehat T(z)=T(z)e^{-|z|^2/2}$.
 
 \emph{Step 1: the tail.} The function $F-F_N$ is independent of $F_N$, and for $|z|\le R$ the variance of $\Fh(z)-\Fh_N(z)$ is at most $\PP\{\Poi(R^2)\ge N\}\le v:=e^{-c\tau^2N}$. By Lemma~\ref{lem:psi}(b) the mean of $\log|\Fh(z)|$ over $F-F_N$ is at most $\frac12\log(|\Fh_N(z)|^2+v)$. Since $s<0$, Jensen's inequality gives
 \begin{equation}\label{eq:tail}
 \cL(s\one_D)\ge\frac{s\gamma|D|}2+\log\E\exp\Bigl(s\int_D\log|\Fh_N|\,dA-Y\Bigr),\qquad Y=\frac{|s|}2\int_D\log\bigl(1+v|\Fh_N|^{-2}\bigr)dA .
 \end{equation}
 
-\emph{Step 2: the critical process.} Let $\mu$ be the probability measure on the set $B_N=\{(z_1,\dots,z_n)\in\C^n:|z_i|^2\le4N\}$ with the density proportional to $\prod_{i<j}|z_i-z_j|^2\prod_ie^{-V(z_i)}$, with $V$ from Section~\ref{ssec:upper}, and let
+\emph{Step 2: the critical process.} Let $\mu$ be the probability measure on the set $B_N=\{(z_1,\dots,z_n)\in\C^n:|z_i|^2\le4N\}$ with the density proportional to $\prod_{i<j}|z_i-z_j|^2\prod_ie^{-V(z_i)}$, and let
 \[
 \Sigma_N'=\pi^{-n}\prod_{k=0}^nk!\ e^{N^2/2}\int_{B_N}\prod_{i<j}|z_i-z_j|^2\prod_ie^{-V(z_i)}dA(z_i).
 \]
@@ -625,12 +625,13 @@ For $0\le k\le n$ let $h_k'=\int_{D_{2\sqrt N}}|w|^{2k}e^{-V(w)}dA$, let $w_k$ b
 (ii) By the orthogonality of the monomials $\E_\mu|T(z)|^2=h_n'\sum_{k\le n}|z|^{2k}/h_k'$. So $\E_\mu\|T\|^2=h_n'\sum_{k\le n}k!/h_k'\le CN\,N^Ne^{-N}h_n'$, and $h_n'\le\pi(e^NN^{-N}n!+\log4)$.
 
 (iii) Let $y=|z|^2$. The sum of the densities of the points $w_k$, $k<n$, is the density of the expected number of the points $z_i$, and the mean of $\log|z-w|$ over the argument of $w$ is $\log\max(|z|,|w|)$. Hence, by \eqref{eq:gammacomp},
-\[
-\E_\mu\log|T(z)|=\frac12\sum_{k<n}\E\log\max(y,|w_k|^2)\ge\frac12\sum_{k<n}\Bigl(\log N-\int_y^N\PP\{|w_k|^2\le t\}\,\frac{dt}t\Bigr)\ge\frac12\bigl(n\log N-(1+2e^{-cN})(N-y)\bigr).
-\]
+\begin{align*}
+\E_\mu\log|T(z)|&=\frac12\sum_{k<n}\E\log\max(y,|w_k|^2)\ge\frac12\sum_{k<n}\Bigl(\log N-\int_y^N\PP\{|w_k|^2\le t\}\,\frac{dt}t\Bigr)\\
+&\ge\frac12\bigl(n\log N-(1+2e^{-cN})(N-y)\bigr).
+\end{align*}
 We subtract $\frac12y$.
 
-(iv) For every Borel function $u\ge0$ the expectation of $\prod_iu(z_i)$ is the determinant of the positive semidefinite matrix with the entries $(h_j'h_k')^{-1/2}\int_{D_{2\sqrt N}}u\,w^j\bar w^ke^{-V}dA$, $j,k<n$. By Hadamard's inequality it is at most $\prod_{k<n}\E\,u(w_k)$. Let $u(w)=|z-w|^{-2\sigma}$. The mean of $u$ over the argument of $w$ is at most $(1+C\sigma^2)\max(|z|,|w|)^{-2\sigma}$. Let $X_k=\log\max(y,\min(g_k,N))$. By \eqref{eq:gammacomp} we have $\E\max(y,|w_k|^2)^{-\sigma}\le(1+2e^{-cN})\,\E\,e^{-\sigma X_k}$. The variable $X_k$ is a Lipschitz function of $\log g_k$ with the constant $1$, and the moments of $g_k/(k+1)$ of the orders $\pm\frac12$ are bounded independently of $k$; so $\E\,e^{-\sigma X_k}\le(1+C\sigma^2)e^{-\sigma\E X_k}$. As in (iii), $\sum_{k<n}\E X_k\ge n\log N-(N-y)$. Together $\E_\mu|T(z)|^{-2\sigma}\le C\exp(-\sigma(n\log N-N+y)+C\sigma^2N)$. We multiply this by $e^{\sigma y}$.
+(iv) For every Borel function $u\ge0$ the expectation of $\prod_iu(z_i)$ is the determinant of the positive semidefinite matrix with the entries $(h_j'h_k')^{-1/2}\int_{D_{2\sqrt N}}u\,w^j\bar w^ke^{-V}dA$, $j,k<n$. By Hadamard's inequality it is at most $\prod_{k<n}\E\,u(w_k)$. Let $u(w)=|z-w|^{-2\sigma}$. The mean of $u$ over the argument of $w$ is at most $(1+C\sigma^2)\max(|z|,|w|)^{-2\sigma}$. Let $X_k=\log\max(y,\min(g_k,N))$. By \eqref{eq:gammacomp} we have $\E\max(y,|w_k|^2)^{-\sigma}\le(1+2e^{-cN})\,\E\,e^{-\sigma X_k}$. The variable $X_k$ is a Lipschitz function of $\log g_k$ with the constant $1$, and the moments of $g_k/(k+1)$ of the orders $\pm\frac12$ are bounded independently of $k$. So, if $X_k'$ is an independent copy of $X_k$, then $\E\,e^{-\sigma(X_k-\E X_k)}\le\E\,e^{-\sigma(X_k-X_k')}=\E\cosh(\sigma(X_k-X_k'))\le1+C\sigma^2$. As in (iii), $\sum_{k<n}\E X_k\ge n\log N-(N-y)$. Together $\E_\mu|T(z)|^{-2\sigma}\le C\exp(-\sigma(n\log N-N+y)+C\sigma^2N)$. We multiply this by $e^{\sigma y}$.
 
 \emph{Step 4: $\E_\mu Y\le1$ if $\tau$ is small.} Let $0<\sigma\le\frac14$. We have $\log(1+x)\le\frac2\sigma x^{\sigma/2}$ for $x\ge0$, and $|\Fh_N|^{-\sigma}=(|\alpha|\|T\|)^{-\sigma}\,\|T\|^\sigma\,|\widehat T|^{-\sigma}$. The first factor is independent of the other two and has a bounded mean. By the Cauchy--Schwarz inequality, (ii) and (iv) we get $\E_\mu|\Fh_N(z)|^{-\sigma}\le C\exp(C\sigma\log N+C\sigma^2N)$ for $z\in D$, and therefore
 \[

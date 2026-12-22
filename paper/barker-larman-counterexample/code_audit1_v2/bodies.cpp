@@ -93,8 +93,12 @@ struct Problem{ int N,K,Q; double DH; R beta,kappa,nc,tb,cb,lam,c0,c2,xc[2]; vec
     for(int i=0;i<2;i++)for(int j=0;j<Q;j++){ Z x(xc[i].d()+re0[i]+(j+.5)/Q,-H[i]); vector<Z> o=D.orb(x,i,D.len(x.real())); Z c=o.back(),S=sin(c); s[i].push_back(S*S); minim=min(minim,fabs(c.imag())); }
     auto amp=[&](int i,int k,int j){return -exp(Z(0,tp*k*(re0[i]+(j+.5)/Q)))/(tp*Q*s[i][j]);};
     vector<vector<double>> J(n,vector<double>(n,0.)); int m=192;
-    for(int f=0;f<2;f++){ double h=H[f]-DH/2; for(int r=0;r<m;r++){ double fr=double(r)/m; Z x(xc[f].d()+fr,-h),x2(xc[f].d()-fr,h),dx(1e-5,0); vector<Z> P(n,Z(0));
-        for(int side=0;side<2;side++){ Z y=side?x2:x; int L=D.len(y.real()); vector<Z> o=D.orb(y,f,L),u=D.orb(y+dx,f,L),v=D.orb(y-dx,f,L); for(int q=0;q<L-side;q++){ Z th=o[q],d=(u[q]-v[q])/2e-5,S=sin(th),X=S*S,pre=S*cos(th)*X*d*(side?-1.:1.);
+    for(int f=0;f<2;f++){ double h=H[f]-DH/2; for(int r=0;r<m;r++){ double fr=double(r)/m; Z x(xc[f].d()+fr,-h),Y(xc[f].d()-fr,h),dx(1e-5,0),S0,D0; vector<Z> P(n,Z(0));
+        // the right half of the orbit is pi - S(Y-n), n>=1, where S(Y) = pi - S(x). For complex x the time Y is not 2 xc - x: S is normalized at the
+        // fixed point 0, and this parametrization differs from the symmetric one by a function of period 1 that is negligible only on the real line
+        for(int side=0;side<2;side++){ if(side){int L=D.len(Y.real()+.3); for(int it=0;it<12;it++){Z g=D.orb(Y,f,L).back()-(M_PI-S0),st=g/((D.orb(Y+dx,f,L).back()-D.orb(Y-dx,f,L).back())/2e-5);Y-=st;if(abs(st)<1e-13)break;}}
+          Z y=side?Y:x; int L=D.len(y.real()); vector<Z> o=D.orb(y,f,L),u=D.orb(y+dx,f,L),v=D.orb(y-dx,f,L); Z fac=1; if(!side){S0=o.back();D0=(u.back()-v.back())/2e-5;} else fac=-D0/((u.back()-v.back())/2e-5);
+          for(int q=0;q<L-side;q++){ Z th=o[q],d=(u[q]-v[q])/2e-5,S=sin(th),X=S*S,pre=S*cos(th)*X*d*fac;
             for(int i=0;i<2;i++)for(int j=0;j<Q;j++){ Z g1=pre/(X-s[i][j]),g2=pre/(X-conj(s[i][j])); for(int k=0;k<K;k++){Z a=amp(i,k+1,j);P[i*K+k]+=a*g1+conj(a)*g2;} } } }
         for(int c=0;c<n;c++)for(int q=0;q<K;q++)J[f*K+q][c]+=(P[c]*exp(Z(0,-tp*(q+1)*fr))).imag()*exp(tp*(q+1)*(H[f]-h))/m; } }
     double dg=0,sm=0,ot=0;nrm=0; for(int r=0;r<n;r++){double z=0;for(int c=0;c<n;c++){double v=fabs(J[r][c]-(r==c));z+=v;if(r==c)dg=max(dg,v);else if(r/K==c/K)sm=max(sm,v);else ot=max(ot,v);}nrm=max(nrm,z);}

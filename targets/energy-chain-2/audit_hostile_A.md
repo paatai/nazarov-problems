@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `targets/energy-chain-2/constructor_A.md` (problem N235)
 
-22 December 2026. Start 04:03 PT. FIRST VERSION 04:40 PT (the numerical table is completed in the final version).
+22 December 2026. Start 04:03 PT. FINAL VERSION 04:45 PT.
 **Audited file:** `constructor_A.md`, md5 `38b65aa95ec11266d085a15616fd5f90`. No blind reconstruction was opened.
 
 ## 1. Verdicts
@@ -17,7 +17,7 @@ Curated by Paata Ivanisvili
 | Answer to the question of the sheet | **Yes**, in the form of the precise restatement (an absolute constant). The value 100 is **not** proved |
 | Novelty | new as far as I can tell |
 
-**Required fixes: none.** Optional remarks: Section 6.
+**Required fixes: none.** Optional remarks: Section 6. **Addition of the auditor (Section 8, needs a second check before use):** the 2 in Proposition 5.1 can be replaced by 1, so that every window of \(n\) sites has energy at most \(n+Cn^{99/100}\) at all times. This settles the open point (b) in Section 14 of the constructor.
 
 I tried to break the proof at every step. Every inequality of Sections 4–12 was derived again by hand, all identities were checked by exact algebra, and the two central lemmas were tested numerically with independent code. I found no gap.
 
@@ -83,11 +83,12 @@ So the proof uses exactly the structure that distinguishes this chain: exact ene
 | `lemma91.py` | Step 2, (9.6), Step 3 of Lemma 9.1 on random states with huge values | no violation |
 | `omega.py` | the weight \(\omega\) | agrees |
 | `cone.py` | cone estimate for six solutions, \(\tau=5,\dots,80\) | error at most 1.06, no growth in \(\tau\) |
-| `windows.c` | 107 runs (constant, periodic, random, sine, bang-bang feedback, energy-regulating forcing; ordered, random, block, ramp and cosine data; 2600 sites, \(t\le600\)) | \(\max\sum_{n\text{ sites}}u_k^2-n\) is at most 1.47 for all \(n=1,2,4,\dots,1024\) |
-| `adjoint.c` | gradient ascent with exact adjoint over all forcings and data | largest excess found 1.18; it does not grow with \(n\) |
+| `windows.c` | 104 runs (constant, periodic, random, sine, bang-bang feedback, energy-regulating forcing; ordered, random, block, ramp and cosine data; 2600 sites, \(t\le600\)) | \(\max\sum_{n\text{ sites}}u_k^2-n\) is at most 1.47 for all \(n=1,2,4,\dots,1024\) |
+| `adjoint.c` | gradient ascent with exact adjoint over all forcings and data, window and time fixed, \(n\le128\), \(t\le100\) | largest excess 1.18; it does not grow with \(n\) or \(t\). Largest \(\int_0^t(fu_0-1)\): 0.4109 for all \(t=10,20,\dots,160\) |
+| `inflow.py` | Lemma I of Section 8 | exact identity; no violation in \(4\cdot10^6\) states and 7 solutions |
 | `related_chains.py` | modified chains, point (6) | see there |
 
-So the key inequality (5.2) is far from being violated: in all runs \(\mathcal A(n)\le1+1.5/n\).
+So the key inequality (5.2) is far from being violated: in all runs \(\mathcal A(n)\le1+1.5/n\). (The search with `adjoint.c` finds local maxima only; the simple runs of `windows.c` reach slightly more for small \(n\).)
 
 ## 5. Literature and novelty
 
@@ -99,7 +100,7 @@ So the key inequality (5.2) is far from being violated: in all runs \(\mathcal A
 
 ## 6. Optional remarks (no fix is required)
 
-* **O1.** The number 2 in (5.2) can be replaced by any \(A_0\ge(3/\sqrt2)^{2/3}=1.651\); only \(fu_0\le A_0^{3/2}\) is needed in (G2). If \(f\equiv0\), or for the two-sided chain with data at most \(M\), it can be replaced by 1 (by \(M^2\)), so long windows have average energy at most \(M^2(1+C\ell^{-1/100})\) for all times.
+* **O1.** See Section 8: the number 2 in (5.2) can be replaced by 1.
 * **O2.** Section 12: "Periodic Volterra and Toda lattices have nonconstant periodic orbits": say "with at least three sites".
 * **O3.** In Section 13 the file `check_pointwise.py` still refers to "Section 5" and to the constant 26 of an earlier version. This does not matter.
 
@@ -108,3 +109,45 @@ So the key inequality (5.2) is far from being violated: in all runs \(\mathcal A
 > **Our progress:** verified (passed hostile audit and blind reconstruction) — solved (yes): there is an absolute constant \(C\) with \(\sup_{j\ge0,\,t\ge0}u_j(t)\le C\) for every measurable \(f\colon[0,\infty)\to[0,1]\) and all data \(0\le u_j(0)\le1\). The constant is not explicit in a useful sense; the value 100 named in the source is not proved.
 
 The LaTeX text proposed in Section 17 of the constructor is acceptable. Not acceptable: any statement that \(u_j(t)\le100\) is proved.
+
+## 8. Addition: long windows have average energy at most \(1+o(1)\) (auditor's own; needs a second check before use)
+
+**Lemma I (energy inflow).** Let \(u\) be a solution with \(0\le f\le1\), \(u_j\ge0\), bounded on finite time intervals, and put
+\[
+B(t)=\tfrac12\sum_{k\ge0}(-\tfrac12)^ku_k(t)+\sum_{k\ge0}2^{-k}(u_k(t)-1)^2 .
+\]
+Then \(B'\le1-fu_0\) for almost every \(t\). If the data are in \([0,1]\), then \(\int_s^tfu_0\,dr\le(t-s)+7\) for all \(0\le s\le t\).
+
+*Proof.* Write \(\rho=-\frac12\), \(w_k=u_k-1\ge-1\), \(S=\sum_{k\ge0}2^{-k}w_k^2\), \(L=fu_0-1+B'\). The series can be differentiated term by term. With \(u_{-1}^2=f\),
+\[
+\Bigl(\tfrac12\sum\rho^ku_k\Bigr)'=\tfrac12\Bigl[f+\sum_{k\ge0}\rho^{k+1}u_k^2-\sum_{k\ge0}\rho^ku_ku_{k+1}\Bigr],\qquad
+\Bigl(\sum2^{-k}w_k^2\Bigr)'=2(u_0-1)(f-1)-\sum_{k\ge0}2^{-k}(1+u_{k+1})w_k^2 ;
+\]
+the second formula is the computation in (F2) with \(c=1\). \(L\) is affine in \(f\) with \(\partial_fL=3u_0-\frac32\). For \(f=1\) insert \(u_k=1+w_k\). The constant terms cancel, because \(\sum\rho^{k+1}-\sum\rho^k=-1\). The linear terms cancel, because the coefficient of \(w_0\) is \(1+\frac12(2\rho-1)=0\) and the coefficient of \(w_k\), \(k\ge1\), is \(\frac12\rho^{k-1}(2\rho^2-\rho-1)=0\). Hence
+\[
+L=R+(1-f)\bigl(\tfrac32-3u_0\bigr),\qquad R=\tfrac12\sum_{k\ge0}\rho^k\bigl(\rho w_k^2-w_kw_{k+1}\bigr)-\sum_{k\ge0}2^{-k}(1+u_{k+1})w_k^2 .
+\]
+From \(|w_kw_{k+1}|\le\frac{\sqrt2}2w_k^2+\frac1{2\sqrt2}w_{k+1}^2\) and \(\sum_{k\ge0}2^{-k}w_{k+1}^2\le2S\) we get \(\sum2^{-k}|w_kw_{k+1}|\le\sqrt2\,S\). Therefore \(R\le\bigl(\frac14+\frac{\sqrt2}2-1\bigr)S\le0\).
+If \(u_0\ge\frac12\), then \(L\le R\le0\). Let \(u_0<\frac12\) and \(x=1-u_0\in(\frac12,1]\). In the same way the terms of \(R\) with \(k\ge1\) have a sum \(\le0\). The terms with \(k=0\) are \(-\frac14x^2+\frac12xw_1-(2+w_1)x^2=-\frac94x^2+w_1x(\frac12-x)\le-\frac94x^2+x(x-\frac12)\), because \(w_1\ge-1\) and \(x(\frac12-x)\le0\). So
+\[
+L\le-\tfrac94x^2+x^2-\tfrac x2+3x-\tfrac32=-\tfrac54(1-x)^2-\tfrac14<0 .
+\]
+This proves \(B'\le1-fu_0\). By (F2), \(\sum2^{-k}(u_k-c)^2\le2\) with \(c=2^{-1/2}\). By the triangle inequality \(\sum2^{-k}w_k^2\le2(2-c)^2\le3.35\) and \(\frac12\sum2^{-k}u_k\le\frac1{\sqrt2}\bigl(\sum2^{-k}u_k^2\bigr)^{1/2}\le\frac1{\sqrt2}(\sqrt2+1)\le1.71\). So \(-1.71\le B\le5.06\), and \(B(s)-B(t)\le7\). ∎
+
+**Theorem 1′.** There is an absolute constant \(C\) such that for all \(f\) and data as in Theorem 1
+\[
+\sum_{k=i+1}^{i+n}u_k(t)^2\le n+C\,n^{99/100}\qquad\text{for all }n\ge1,\ i\ge-1,\ t\ge0 .
+\]
+The leading term is sharp (\(u\equiv1\)).
+
+*Proof.* In Proposition 5.1 replace (H3) by
+(H3′) \(v_{-1}\le1\), \(v_0\le3\), and \(\int_s^{s'}v_{-1}^2v_0\,dr\le(s'-s)+7\) for \(0\le s\le s'\le t_0\).
+The proof needs only the following changes. (G2) becomes \(G(-1,s')\ge G(-1,s)-14\) for \(s\le s'\), because \(\partial_sG(-1,s)=2-2v_{-1}^2v_0\). (G2) is used only for lower bounds of \(G(-1,\cdot)\) and \(G(0,\cdot)\): in (10.5) if \(k_1=0\), at the end of (10.9), and in Section 11 (left end if \(X<2\ell\); the case \(i=-1\)). There \(E_1+1\) and \(E_3+1\) are replaced by \(E_1+15\) and \(E_3+15\), which changes nothing in the exponents. In the estimate of \(I_1\) the bound \(\frac23(\frac32)^3\le3\) becomes \(\frac23\cdot27=18\). Lemma 6.1 uses only \(v_{-1}\le1\). Section 9 is not affected.
+In Section 5 put \(A=\max(\mathcal A(2\ell),1)\). Then (H1), (H2) hold as before, \(v_{-1}^2=f/A\le1\), \(v_0\le3/\sqrt2\le3\), and by Lemma I
+\(\int_\sigma^{\sigma'}v_{-1}^2v_0\,d\tau=A^{-1}\int fu_0\,dt\le A^{-1}\bigl(A^{-1/2}(\sigma'-\sigma)+7\bigr)\le(\sigma'-\sigma)+7\). So
+\[
+\mathcal A(\ell)\le(1+C_1\ell^{-1/100})\max(\mathcal A(2\ell),1)\qquad(\ell\ge\ell_0).
+\]
+Since \(\limsup_{\ell\to\infty}\mathcal A(\ell)\le1\), the iteration gives \(\mathcal A(\ell)\le\prod_{i\ge0}\bigl(1+C_1(2^i\ell)^{-1/100}\bigr)\le1+C\ell^{-1/100}\) for \(\ell\ge\ell_0\), for every \(t_*\). For \(n<\ell_0\) use Theorem 1. ∎
+
+By scaling, \(0\le f\le M^2\) and \(0\le u_j(0)\le M\) give \(\sum u_k^2\le M^2(n+Cn^{99/100})\), also for the two-sided chain.

@@ -168,3 +168,15 @@ positive definite in $(y,z)$ for each vertex $x$ and orthogonal to $p_s$; it was
 ```
 
 Remark: the size condition in the text is |B| ≤ C(Mμ)^{−s}, written with the three sides.
+
+---
+
+# Errata after the audit (22 December 2026, 04:35 PT)
+
+From `audit_hostile_A2.md`, Section 1, and the third reading for the record. No proof changes.
+1. *Lemma 2, second paragraph.* The gauge N is used with N = |y|², which vanishes for y = 0. Read "positive outside a null set of Σ".
+2. *Theorem 4(ii).* For d = 2 use O(d) instead of SO(d). (Irrelevant for Table 3.)
+3. *Section 1, last paragraph.* The method is neither proved nor disproved for d ≥ 51 and: s ≥ 62, 3 < d−s < 36; 32 ≤ s < 62, 3 < d−s < 60; 13 < s < 32, d−s > 3 (minus the pairs of Table 2 of [A] and minus s = 31, d ≥ 91 and s = 61, d ≥ 97).
+4. *Sections 1, 7, 9 (scope).* "Positive semi-definite" means ≥ 0 for all real ρ, of any sign. For the applications it would be enough that ∬B_xdνdν ≥ 0 (with a lower bound by square functions) for *positive* measures ν. Theorems 4–6 do not exclude kernels with this weaker property. So in Section 9 write "positive semi-definite", not "non-negative on measures".
+5. *Section 6, item 4.* The numerical remark on (21,121) was not reproduced by the auditor. No theorem uses it.
+6. *Credit.* The form of the argument (a symmetric function of the triangle that is positive definite for each vertex and orthogonal to p_s) is the duality of three-point bounds (Bachoc–Vallentin 2008, Cohn–Woo 2012).

@@ -1,0 +1,25 @@
+K_1 principal radii of curvature: p in [0.6931, 1.3069], q in [0.6931, 1.3069]
+K_2 principal radii of curvature: p in [0.6931, 1.3069], q in [0.6931, 1.3069]
+(A) 72 directions: max |M_2 - M_1| = 7.12e-19 (at x = 0.8113);  with the change near one pole only: max |M_3 - M_1| = 4.892e-08
+    x = 0.07054  M_1 = 3.140531244046074  M_2-M_1 = -1.2e-31   one-sided change +0.00e+00
+    x = 0.56250  M_1 = 3.140345611994842  M_2-M_1 = +0.0e+00   one-sided change +0.00e+00
+    x = 0.59286  M_1 = 3.140384230103172  M_2-M_1 = +4.5e-21   one-sided change -3.93e-09
+    x = 0.65842  M_1 = 3.140455881039575  M_2-M_1 = +3.8e-21   one-sided change -1.71e-08
+    x = 0.74750  M_1 = 3.140511550727602  M_2-M_1 = -8.7e-20   one-sided change -2.82e-08
+    x = 0.77944  M_1 = 3.140496826555510  M_2-M_1 = +1.8e-19   one-sided change -3.14e-08
+    x = 0.87418  M_1 = 3.140144889160940  M_2-M_1 = -4.4e-20   one-sided change -3.97e-08
+    x = 0.93513  M_1 = 3.139651784444800  M_2-M_1 = +8.8e-20   one-sided change -4.44e-08
+    x = 0.95613  M_1 = 3.139508015158253  M_2-M_1 = +7.1e-20   one-sided change -4.59e-08
+(B) projections
+    x = 0.60  P_1 = 3.1409432432276701821  P_2-P_1 = -1.82e-24
+    x = 0.80  P_1 = 3.140800647304357575  P_2-P_1 = -2.33e-22
+    x = 0.95  P_1 = 3.1403109306919191706  P_2-P_1 = 7.64e-21
+    x = 1.00  P_1 = 3.1395976747670092183  P_2-P_1 = 1.6e-21
+(C) raw geometry (polar coordinates in the cutting plane)
+    x = 0.40  M_1 = 3.1400341310909150 (formula of Lemma 2.3: 3.1400341310909150)  M_2-M_1 = +0.0e+00   one-sided +0.000e+00
+    x = 0.62  M_1 = 3.1404157309724523 (formula of Lemma 2.3: 3.1404157309724523)  M_2-M_1 = -2.2e-19   one-sided -1.028e-08
+    x = 0.75  M_1 = 3.1405114687213942 (formula of Lemma 2.3: 3.1405114687213942)  M_2-M_1 = +4.3e-19   one-sided -2.845e-08
+    x = 0.90  M_1 = 3.1399469599699774 (formula of Lemma 2.3: 3.1399469599699774)  M_2-M_1 = -6.5e-19   one-sided -4.177e-08
+    x = 0.98  M_1 = 3.1394525104760085 (formula of Lemma 2.3: 3.1394525104760085)  M_2-M_1 = -4.3e-19   one-sided -4.755e-08
+(D) max |H_2 - H_1| = 3.998e-08
+    distance of H_2(y) - H_1(y) from the linear functions b y: 1.850e-08;  of H_2(y) - H_1(-y): 2.166e-02

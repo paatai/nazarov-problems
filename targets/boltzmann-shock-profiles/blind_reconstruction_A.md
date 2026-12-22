@@ -243,10 +243,18 @@ Apply this to the components of G = φ₀M: W ∈ C^{1,γ′}, so α ∈ C^{1,γ
 - *A trivial solution is excluded.* The normalisation H(0) = H_m, strictly between H(M_+) and H(M_−), excludes the constant solutions.
 - *The bound near ξ = 0.* For fixed fluxes ρ can be arbitrarily large for general f ≥ 0 (put mass at ξ ≈ 0). Prop. A uses the equation and the entropy flux; it is not a consequence of the fluxes alone.
 
-## 9. Numerical checks
+## 9. Numerical checks (evidence only; no proof depends on them)
 
-To be added.
+`code_blind_A/profile_check.py`, outputs `profile_check.out` (d = 1) and `profile_check_d3.out` (d = 3). One process, low priority. The finite systems of Section 2 (weights, symmetric grid in ξ, radial grid in |v′|, exact discrete moments; 60 velocities for d = 1, 36×9 for d = 3) are solved by relaxation in time with inflow data M_−, M_+, for the Mach numbers 1.5 and 3. In all four cases
 
-## 10. Literature
+- the three fluxes are constant in x up to a relative error ≤ 6·10^{−4} (residual of the equation ≤ 10^{−5});
+- H decreases in x (no increase between neighbouring points): d = 1: −3.687 → −3.790 and −7.370 → −9.453; d = 3: −8.405 → −8.535 and −17.196 → −20.785;
+- ρa/j ≥ 1.03, and max T/(a²/4) is 0.934, 0.996 (d = 1) and 0.981, 0.847 (d = 3), in agreement with (c); for d = 1, Mach 3 the bound a²/4 is almost attained.
 
-To be added after the search.
+## 10. Literature (after the first version, @@LIT@@)
+
+- *Boltzmann equation, weak shocks.* R. Caflisch, B. Nicolaenko, *Shock profile solutions of the Boltzmann equation*, Comm. Math. Phys. (1982); G. Métivier, K. Zumbrun, arXiv:0907.1525; A. Pogan, K. Zumbrun, arXiv:1612.05676, 1612.06489 (they call the existence of large-amplitude Boltzmann shocks perhaps the fundamental open problem of the theory); Landau equation: arXiv:2402.01581; non-cutoff Boltzmann equation: arXiv:2411.00971. All these results are for small amplitude.
+- *BGK models.* C. Cuesta, S. Hittmeir, C. Schmeiser, *Kinetic shock profiles for nonlinear hyperbolic conservation laws* (survey): large amplitudes are treated for scalar conservation laws (first F. Golse for the Perthame–Tadmor model); "for systems of nonlinear conservation laws only results for small amplitude shock waves are available". S. Ukai, Transport Theory Statist. Phys. 21 (1992): stationary BGK equation on a finite interval with large boundary data.
+- *Discrete velocity models.* C. Bose, R. Illner, S. Ukai, Transport Theory Statist. Phys. 27 (1998), and N. Bernhoff, A. Bobylev, Commun. Math. Sci. 5 (2007), 815–832: weak shocks. The Conley index was used by B. Kaźmierczak and K. Piechór (Math. Comput. Modelling 31 (2000) and part II, 2003) for phase boundaries in model kinetic equations with discrete velocities (only the abstracts were seen).
+
+**Literature verdict.** Theorems 1–4 were not found in print; the known results for systems with several conservation laws are for small amplitude. The search was short (web and arXiv) and cannot exclude an unnoticed source. No text from a public copy of the repository was seen.

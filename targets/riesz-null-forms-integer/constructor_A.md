@@ -342,3 +342,15 @@ theorem holds for these pairs with the same proof.
 ```
 
 References: [I] and the audit record in `targets/riesz-square-function/`; no new entries in the bibliography are needed.
+
+---
+
+# Errata after the audit (22 December 2026, 04:35 PT)
+
+From `audit_hostile_A.md`, Section 1, and `blind_reconstruction_A.md`, Section 6 (item 1 was found by both). No proof changes.
+1. *Theorem 3(ii) and Lemma 3.4.* Add the hypothesis s′−j < d. (Without it (s′−j,d) is not an admissible pair; example (s′,d′) = (10,11), d = 2, j = 1.) In Section 6 it always holds.
+2. *After (2.7).* "v ≥ −K for all pairs" is no extra assumption; it follows from (K2).
+3. *Sections 9 and 12.* For d ≥ 51 the pairs with 3 < d−s ≤ s_d of [I] are also settled (s_51 = 3.19…; no integers). The open range is d ≥ 51, s > 13, d−s > s_d, minus the rectangles of Theorem 1(d). For integers s = n the rectangles cover all pairs with d ≤ 52; the first open one is (20,53).
+4. *Section 12, sheets.* For the new pairs the identity of N041 and the criterion of Menger curvature type of N037 hold with the kernel B_x+N_x, not with B_x.
+5. *Section 8, item 5.* The remark that the class of kernels ends between s = 13 and s = 15 concerns integer exponents u, v only. Where the method ends is treated in `constructor_A2.md`: no pair with s ≥ 62, d−s ≥ 36, or with s ≥ 32, d−s ≥ 60, is positive.
+6. *Credit.* Operations that change the dimension of positive definite functions by integration are classical (Matheron's "montée" and "descente").

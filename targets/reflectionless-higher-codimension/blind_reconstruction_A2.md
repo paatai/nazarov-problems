@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Statements file: `blind_statements_A2.md`, md5 `f0595527cb33a290e104120588591f0f`. Tuesday 22 December 2026, start 04:21 PT. Files opened in this folder: this statements file, the statements file `blind_statements_A.md` of part 1 and my own report on part 1, `blind_reconstruction_A.md` (md5 `3b515c8de2fe4e03f2dd819b9acf6901`), quoted below as **[P1]**. I opened no hints file and none of the forbidden files. Programs: `code_blind_A2/`.
 
+*Versions of the statements file.* I read it at 04:21 PT. I was told that it was replaced at 04:29 PT by a version with one more statement, and later that the first version is valid again. When I looked at 04:33 PT the file had again the md5 `f0595527cb33a290e104120588591f0f` and the text that I knew. I have not seen the other version. The proofs of Sections 1–6 were on file at 04:32 PT.
+
 ## 0. Verdicts
 
 | Claim | Verdict | Where |
@@ -199,5 +201,10 @@ $$b\,\mu(A\setminus Y)\le\int_{Y\setminus\Sigma}|\nabla u|\,dH^n .$$
 
 ---
 
-## 8. Literature
-(to be completed)
+## 8. Literature on part 2
+Search from 04:34 to 04:37 PT, after Sections 1–6 were on file. No result came from an older copy of this repository.
+
+* **Correction of the literature verdict of [P1], Section 11.** There I wrote that I found no source for Theorem 1. The first statement of Theorem 1 is known. In the terminology of F. R. Harvey and H. B. Lawson a function with $\operatorname{tr}_ED^2u\ge0$ for all $p$-dimensional $E$ is *$p$-plurisubharmonic*. *Removable singularities for nonlinear subequations* (arXiv:1303.0437), Propositions 10.2 and 10.3: the Riesz kernel $-|x|^{2-p}$, $p>2$, is $p$-plurisubharmonic on $\mathbb R^d$, with the formula for its Hessian, and so are the Riesz potentials of compactly supported positive measures. With $p=n+1$ this is the kernel $\Phi$. What remains of Theorem 1 is the renormalization at infinity and the case of equality (flatness).
+* **The mechanism of Theorems 2 and 11** (a $p$-plurisubharmonic function is subharmonic on minimal submanifolds and has $\operatorname{tr}_TD^2u\ge0$ on minimal currents) is also theirs: *$p$-convexity, $p$-plurisubharmonicity, and the Levi problem* (arXiv:1111.3895), the restriction theorem and the corollaries on minimal currents. The inequalities themselves, that is, the use of the corner of $u$ along $\mathrm{Reg}$ to bound the mass, I did not find there. These papers should be quoted for Theorems 1, 2, 3 and 11.
+* *Theorem 11 in codimension one* has a well-known relative: for a conductivity equation the equipotential surfaces minimize the area weighted by the current density $|J|$ (A. Nachman, A. Tamasan, A. Timonov, Inverse Problems 23 (2007), Theorem 2.1, for critical surfaces; SIAM J. Appl. Math. (2010), Theorem 2.6, for minimizers). There the gradient field is a calibration. In higher codimension there is no calibration, and the minimal filling $T$ replaces it.
+* For Theorems 8, 9, 10 I found no source. The method for the dimension in Theorem 8(a) (separated points at one scale, then a Cantor set) and the bound for porous sets are standard.

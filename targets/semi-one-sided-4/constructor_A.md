@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Constructor report A — N134: lacunary heads and lacunary spectral intervals without the logarithm (semi-one-sided-4)
 
-Tuesday 22 December 2026. Started 02:15 PT; this version 04:50 PT. "[SOS, …]" refers to the project paper
+Tuesday 22 December 2026. Started 02:15 PT; this version 04:36 PT. "[SOS, …]" refers to the project paper
 `paper/semi-one-sided/main.tex` (version 3), which contains the reduction and the earlier results; its numbering is used.
 
 **Status: PARTIAL (all claims below PROVED; not yet audited).** We prove the missing lemma (L*) of [SOS] for every lacunary head
@@ -226,6 +226,10 @@ library; those runs were discarded, and all outputs below are from the repeated 
   about 1.3–1.8, the random ones also with a near block L = 3, 6; |𝕋∖F| = 0.15; log(1/ρ) = 10, 40. In all models the conditions
   (δv)^(k) = 0 hold, and least norm ≤ ‖v_n‖ ≤ S_0ΠP(k_i)/P(P_i) ≤ S_0P(k_n)^r. The construction can be far from optimal: in one random
   model with log(1/ρ) = 40, log(least norm) = 0.56 and log‖v_n‖ = 2.60.
+* `end_to_end.py`, `end_to_end.out`: independent of the certificate code. For three lacunary heads, F^c a union of six arcs, |F| between
+  0.80 and 0.86, log(1/ρ) = 3, 5, the maximum of |ĥ(N)| over h with these head distances and frequencies ≤ N+400 and ∫|h|²|Ω|² ≤ 1 was
+  computed directly from the Gram matrix of exponentials. It lies between 0.94 and 1 times ρ^ν·(least norm), as it should (the
+  truncation gives a lower bound), and below the bound of Theorem 2; the maximizer satisfies ‖h‖ ≤ 1 and ∫_F|h|² ≤ ρ².
 * `run1.py`, `run1.out`: exact costs for heads ⌊4·1.5^j⌋, Fibonacci from 3, 2^j and the dense block {1,…,n}, n ≤ 10, |𝕋∖F| = 0.25,
   log(1/ρ) = 2n, 4n: for the lacunary heads log(cost)/n decreases for n ≥ 4 (for example from 0.79 at n = 2 to 0.18 at n = 10 for
   ⌊4·1.5^j⌋ and log(1/ρ) = 4n); for the dense block and log(1/ρ) = 4n it stays between 1.13 and 1.22.

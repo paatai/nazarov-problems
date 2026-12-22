@@ -40,7 +40,8 @@ DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.4 ``Moderate deviations
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: for every real $h\in C^2_0$, $h\not\equiv0$, the first-order
 asymptotics of $\log\P\{\pm r\,\bar n(r,h)>t\}$ are known for all $t$, with one formula that is uniform in $t\ge t_0$. Let $A_+=\max(-\Delta h)$, $A_-=\max\Delta h$ and
 $M_\pm=\max(\pm h)$. For $t=\kappa r$ with fixed $\kappa>0$ the value is $-J(\pm\kappa)\,r^2$ (fourth pass, December 2026): $J$ is the Legendre transform of
-$\theta\mapsto\int_\C p(\theta\Delta h/2\pi)\,dA$, and $p$ is a universal function of one variable, the free energy of $\log|F|$, for which no closed formula is known. For
+$\theta\mapsto\int_\C p(\theta\Delta h/2\pi)\,dA$, and $p$ is a universal function of one variable, the free energy of $\log|F|$, for which no closed formula is known. It is
+also known exactly when $J$ has a linear part. For
 $r\ll t\ll r^3$ the value is $-4rt/A_\pm$. For $t=cr^3$ it is $-J_{\pm h}(c)\,r^4$, the value of an explicit convex variational problem of obstacle type (third pass). For
 $t\gg r^3$ it is $-\frac{t^2}{2M_\pm^2r^2}\log\frac t{r^3}$ if $M_\pm>0$. For $t\ll r$ the asymptotics are Gaussian (Tsirelson; problem N077). One case is excluded: $\pm h\le0$ and
 $t/r^3\to\frac1\pi\|h\|_{L^1}$, the largest possible value. Part of the results for $t\gtrsim r^3$ follows from Krishnapur (2006) and from Ghosh--Nishry (2019). See the section
@@ -166,8 +167,14 @@ $s\ge-\frac2\pi$ and infinite for $s<-\frac2\pi$. With $\tau=1+\frac{\pi s}2$, t
 $[-\frac2\pi,\infty)$, and it has its minimum, $0$, at $s=0$. In particular $p$ is strictly convex, $p(0)=p'(0)=0$, and the one-sided derivatives of $p$ are
 $\le\frac12\log(1+\frac{\pi s}2)$ for $-\frac2\pi<s<0$ and $\ge\frac12\log(1+\frac{\pi s}2)$ for $s>0$. Moreover, for $-\frac2\pi\le s\le0$,
 \[
-0\le p(s)-\frac1\pi(\tau\log\tau-\tau+1)\le\frac{|s|}2(\log2\pi-1-\gamma)<0.084 .
+0\le p(s)-\frac1\pi(\tau\log\tau-\tau+1)\le\frac{|s|}2(\log2\pi-1-\gamma)<0.084 ,
 \]
+and the second inequality is an equality for $s=-\frac2\pi$; so $p(-\frac2\pi)=\frac1\pi(\log2\pi-\gamma)=0.401\ldots$ On $(-\frac2\pi,0)$ the function $p$ is continuously
+differentiable, $p'$ is locally Lipschitz, and
+\[
+p'(s)\ge-C\Bigl(1+\log\frac1{1+\pi s/2}\Bigr)\qquad\Bigl(-\frac2\pi<s<0\Bigr)
+\]
+with an absolute constant $C$. So $p'$ tends to $-\infty$ at $-\frac2\pi$ exactly like the logarithm of the distance.
 \end{theorem*}
 \begin{theorem*}[large deviations, $t=\kappa r$]
 Let $h\in C^2_0$ be real, $h\not\equiv0$, and $P(\theta)=\int_\C p\bigl(\frac{\theta\,\Delta h}{2\pi}\bigr)dA$; this is finite exactly for
@@ -185,9 +192,13 @@ J(\kappa)\le\max_{-4/A_-\le\theta\le4/A_+}\Bigl(\theta\kappa-\frac1\pi\int_\C\Bi
 \end{theorem*}
 \begin{theorem*}[linear part]
 Let $\kappa_+\in(0,\infty]$ be the left derivative of $P$ at $\frac4{A_+}$. For $\kappa>0$, $J'(\kappa)=\frac4{A_+}$ if and only if $\kappa\ge\kappa_+$; so
-$J(\kappa)=\frac{4\kappa}{A_+}-P(\frac4{A_+})$ for $\kappa\ge\kappa_+$. One has $\kappa_+\ge\frac1{4\pi}\int_\C\Delta h\,\log(1+\frac{\Delta h}{A_+})\,dA>0$. If
-$|\{-\Delta h\ge A_+-\delta\}|\le C\delta$ for small $\delta>0$, then $\kappa_+<\infty$; this holds if $h\in C^4$ and all maximum points of $-\Delta h$ are
-non-degenerate. If $-\Delta h=A_+$ on a set of positive measure, then $\kappa_+=\infty$. For lower deviations replace $h$ by $-h$.
+$J(\kappa)=\frac{4\kappa}{A_+}-P(\frac4{A_+})$ for $\kappa\ge\kappa_+$. One has $\kappa_+\ge\frac1{4\pi}\int_\C\Delta h\,\log(1+\frac{\Delta h}{A_+})\,dA>0$. Moreover
+\[
+\kappa_+<\infty\qquad\Longleftrightarrow\qquad\int_{\{\Delta h<-A_+/2\}}\log\frac{A_+}{A_++\Delta h}\,dA<\infty .
+\]
+So $\kappa_+<\infty$ if $|\{-\Delta h\ge A_+-\delta\}|\le C\delta^\alpha$ for some $C,\alpha>0$ and all small $\delta>0$, for example if $-\Delta h$ is real-analytic near the set where it
+is maximal, or if $h\in C^4$ and all maximum points of $-\Delta h$ are non-degenerate; and $\kappa_+=\infty$ if $-\Delta h=A_+$ on a set of positive measure. If the set $\{\Delta h=c\}$
+has measure $0$ for every $c>0$, then $J$ is strictly convex on $[0,\kappa_+)$. For lower deviations replace $h$ by $-h$.
 \end{theorem*}
 \noindent\emph{Interpretation} (not proved as a statement on the field conditioned on the event): for $\kappa\le\kappa_+$ the deviation is spread over the support of
 $\Delta h$; beyond $\kappa_+$ the excess is produced by one region of area $o(r^2)$ near a maximum point of $-\Delta h$ in which $|F|$ is very small.
@@ -248,11 +259,28 @@ convex duality.
 
 (7) \emph{All $t$.} If the formula failed for a sequence $(r_j,t_j)$ with $r_j,t_j\to\infty$, pass to a subsequence along which $t_j/r_j$ and $t_j/r_j^3$ converge in $[0,\infty]$; each of
 the five cases of the Answer is covered by one of the theorems on this sheet or on the sheet of N077, and $r^2J(t/r)$ and $r^4J_h(t/r^3)$ are both asymptotic to $4rt/A_+$ for
-$r\ll t\ll r^3$. \qed
+$r\ll t\ll r^3$.
+
+(8) \emph{The derivative of $p$ on $(-\frac2\pi,0)$.} \emph{Size.} When the norm has cancelled in (2), the zeros $z_i$ form a determinantal point process with a rotation-invariant weight. Its
+one-dimensional integrals show that the means of $\log\|q\|^2$ and of $\log|q(z)|^2-|z|^2$ for $|z|^2\le N$ are $\le N\log N-N+C\log N$ and $\ge N\log N-N-C\log N$, respectively. With this
+process as a trial measure Jensen's inequality gives, for $s$ close to $-\frac2\pi$ and $N\approx\tau^{-6}$,
+\[
+p(s)\ge\frac1\pi(\log2\pi-\gamma)-C\tau\Bigl(1+\log\frac1\tau\Bigr).
+\]
+So the bound in (2) is attained at $-\frac2\pi$, and by convexity $p'(s)\ge\frac{p(s)-p(-2/\pi)}{s+2/\pi}\ge-C(1+\log\frac1\tau)$. By duality
+$\kappa_+=\frac1{2\pi}\int\Delta h\;p'\bigl(\frac{2\Delta h}{\pi A_+}\bigr)dA$, and here $\tau=1+\frac{\Delta h}{A_+}$ where $\Delta h<0$. The two bounds for $p'$ give the condition for
+$\kappa_+<\infty$. \emph{Regularity.} Let $\P_s$ be the law with density proportional to $e^{s\int_Q\bar U}$, $Q$ a large square. In the variables $\zeta_k$ its potential is plurisubharmonic and
+invariant under $\zeta\mapsto e^{i\varphi}\zeta$. For functions with the same invariance H\"ormander's theorem for $\bar\partial$ gives a Poincar\'e inequality, and an integration by parts
+shows that $\operatorname{Var}_{\P_s}(\int_Q\bar U)\le\frac C{|s|}\int_Q\rho_s\,dA$, where $\rho_s(z)$ is the density of $\hat F(z)$ at $0$ under $\P_s$. The first inequality in (1), with
+additional point masses at the points of a sparse lattice, and an interpolation argument in the Fock space show that $\rho_s$ is bounded, uniformly in $Q$ and for $s$ in a compact subset of
+$(-\frac2\pi,0)$. So the second derivatives of $|Q|^{-1}\log\E e^{s\int_Q\bar U}$ are locally bounded, and $p$ is locally $C^{1,1}$. The strict convexity of $J$ follows by duality, since
+$p$ has at most countably many corners on $(0,\infty)$. (There is a second proof of the bound for $p'$, by the same Poincar\'e inequality for averages of $\log|\hat F|$ at two scales.) \qed
 
 \smallskip\noindent\emph{Credit.} The order $r^2$, the slope $4/A_\pm$ and the threshold are from the first pass; the asymptotics as $\kappa\to0$ are from problem N077. For finite Gaussian vectors and
 negative exponents the first inequality in (1) with $w=0$ is due to Wei \cite{Wei14}; the second one is the complex form of an inequality of Lan, Ouimet and Sun \cite{LOS25}. The first
-inequality rests on the FKG inequality \cite{FKG71}. The splitting of $F$ by cutting the white noise is due to Tsirelson \cite{Ts08,Ts19}. For large deviations of other additive
+inequality rests on the FKG inequality \cite{FKG71}. For exponents of one sign, $s>0$, the exponential moments are supermultiplicative too, by an inequality of Barthe and Cordero-Erausquin
+\cite{BCE25}; this is not used above. The Poincar\'e inequality in (8) is the argument of Berndtsson \cite{Ber98} and Cordero-Erausquin \cite{CE05} for the complex form of Pr\'ekopa's theorem.
+The splitting of $F$ by cutting the white noise is due to Tsirelson \cite{Ts08,Ts19}. For large deviations of other additive
 functionals see Section~\ref{sec:prev}. The theorems of this subsection are new as far as we can tell.
 
 \subsection*{Macroscopic deviations: the limit at $t=cr^3$ (third pass)}
@@ -343,7 +371,7 @@ complete proof, including the uniform overcrowding bound, the two-circle event f
 
 \smallskip\noindent\emph{Still open:} a closed formula for $p$ (and for $J_h$); differentiability of $p$ for $s>0$; the behaviour of the zeros conditioned on the deviation;
 asymptotics of the probabilities themselves; and, if $\pm h\le0$, the case $t/r^3\to\frac1\pi\|h\|_{L^1}$. There the event approaches the hole event for the set $\{h\ne0\}$, and the
-answer can depend on the regularity of its boundary. (Exactly when $\kappa_+<\infty$, and the differentiability of $p$ for $s<0$, are the subject of a further note that is still being checked.)
+answer can depend on the regularity of its boundary.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
@@ -353,14 +381,19 @@ Audit records: \texttt{targets/gef-linear-statistics-critical/AUDIT.md} ($t=\kap
 Paper on the first and second pass: Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function} (\texttt{paper/gef-deviations/main.pdf}, version~2.4, 25~pp.; versions~1 and~2 passed two independent paper audits each). The theorems above answer two questions in its list of open problems, on the rate function at speed $r^2$ and on macroscopic deviations; version~2.1 adds a note on the second one, versions~2.2 and~2.3 add a sentence on the deviations of $n(r)$ (problem N076), and version~2.4 adds a note on the first one.\par}
 
 \begin{thebibliography}{99}
+\bibitem{BCE25} F.~Barthe and D.~Cordero-Erausquin, \emph{A Gaussian correlation inequality for plurisubharmonic functions}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025),
+2911--2920; DOI 10.1214/24-AIHP1492; arXiv:2207.03847.
 \bibitem{BGR97} B.~Bercu, F.~Gamboa and A.~Rouault, \emph{Large deviations for quadratic forms of stationary Gaussian processes}, Stochastic Process.\ Appl.\ \textbf{71} (1997),
 75--90; DOI 10.1016/S0304-4149(97)00071-9.
+\bibitem{Ber98} B.~Berndtsson, \emph{Prekopa's theorem and Kiselman's minimum principle for plurisubharmonic functions}, Math.\ Ann.\ \textbf{312} (1998), 785--792;
+DOI 10.1007/s002080050246.
 \bibitem{BD97} W.~Bryc and A.~Dembo, \emph{Large deviations for quadratic functionals of Gaussian processes}, J.\ Theoret.\ Probab.\ \textbf{10} (1997), 307--332;
 DOI 10.1023/A:1022656331883.
 \bibitem{But16} R.~Butez, \emph{Large deviations for the empirical measure of random polynomials: revisit of the Zeitouni--Zelditch theorem},
 Electron.\ J.\ Probab.\ \textbf{21} (2016), no.~73; DOI 10.1214/16-EJP5; arXiv:1509.09136.
 \bibitem{But17} R.~Butez, \emph{Random polynomials, Coulomb gas and random matrices}, thesis, Universit\'e Paris-Dauphine (PSL), 2017;
 \url{https://theses.hal.science/tel-01827548}.
+\bibitem{CE05} D.~Cordero-Erausquin, \emph{On Berndtsson's generalization of Pr\'ekopa's theorem}, Math.\ Z.\ \textbf{249} (2005), 401--410; DOI 10.1007/s00209-004-0704-6.
 \bibitem{DGW24} T.-C.~Dinh, S.~Ghosh and H.~Wu, \emph{Hole event for random holomorphic sections on compact Riemann surfaces}, preprint (2024);
 arXiv:2402.11672.
 \bibitem{DV85} M.~D.~Donsker and S.~R.~S.~Varadhan, \emph{Large deviations for stationary Gaussian processes}, Comm.\ Math.\ Phys.\ \textbf{97} (1985), 187--210;

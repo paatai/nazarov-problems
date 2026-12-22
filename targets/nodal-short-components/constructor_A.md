@@ -255,3 +255,21 @@ modes $2\le k\le K\sim\log(1/\eta)/(2\log\log(1/\eta))$ are pinned near $0$ and 
 scaling identity gives $3b_\eta/\nu_\eta(0)=-\tfrac12K^2+O(K)$. \emph{Open:} the sign of $b$ for all size
 cut-offs (simulations: negative), and the number of all components.
 ```
+
+---
+
+## 12. Errata after the audit (22 December 2026)
+
+*Status now:* Theorem 1 passed the hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`, level 1); see `AUDIT.md`. The text above is unchanged. No argument has to be changed. The following points correct wording, constants and statements about earlier work.
+
+1. **Earlier work (Section 1, "Not claimed"; 8.2, last sentence; Section 9).** For the components selected by their *diameter* the sign is known near the threshold: Proposition N in `targets/nodal-small-components-clt/AUDIT.md`, recorded at 03:02 PT ($b_\rho<0$ for $2j<\rho<2j+\delta$, and $b_\rho=-(\frac7{48}+o(1))K^2\nu_\rho(0)$ with $K=\frac{\log(1/D)}{\log\log(1/D)}$, $D=\rho-2j\downarrow0$). So "for the diameter $b_\rho\ne0$ remains unproved also for $\rho$ close to $2j$" (8.2) and "the first unconditional statement of this kind" (Section 9) are outdated. Theorem 1 is the analogue for the length.
+2. **Theorem 1(a), two-sided form.** Propositions 6.2 and 6.4 are two-sided (with $\inf_t$ in place of $\sup_t$ for the lower bound). So $\frac{3b_\eta}{\nu_\eta(0)}=-\frac12K(\eta)^2+O(K(\eta))$ and
+$$b_\eta=-\Big(\frac1{24}+o(1)\Big)\Big(\frac{\log(1/\eta)}{\log\log(1/\eta)}\Big)^2\nu_\eta(0)\qquad(\eta\downarrow0).$$
+The reconstruction proves the same asymptotics independently (its (10.3): $b_\eta=-(\frac16+o(1))K(\eta)^2\nu_\eta(0)$ with $K(\eta)=(\frac12+o(1))\frac{\log(1/\eta)}{\log\log(1/\eta)}$).
+3. **Theorem 1(b), the word "Hence".** From $\mathbb ER_n^2\le C_\eta n^2$ alone one gets the variance only up to $O_\eta(n^2\sqrt{\log n})$. The error $O_\eta(n^2)$ is part of Proposition 3.1: in [S, Theorem 1(c)] it is proved from the chaos expansion ($\operatorname{Var}N=\|J_4N\|^2+\sum_{q\ge6}\|J_qN\|^2$). A direct proof of $\mathbb E[h_nR_n]=O_\eta(n^2)$ is in Section 5.6 of the reconstruction.
+4. **Range of $\eta$.** Existence of $b_\eta$, statement (b), and statement (c) under the condition $b_\eta\ne0$ hold for every $\eta>0$ (Proposition 3.1; reconstruction, Sections 4–6). Only the sign needs small $\eta$.
+5. **Proposition 4.4.** $:\!X_{\varphi,m}^q\!:$ is not the Wick power with respect to $\mathsf P$, because $2Y_{\varphi,m}=\operatorname{Var}X_{\varphi,m}+2w_1^2$. With the Wick powers $W_q$ of $X_{\varphi,m}$ one has $\sum_q\frac{T^q}{q!}:\!X^q\!:\,=e^{-T^2w_1^2}\sum_q\frac{T^q}{q!}W_q$; for example $:\!X^4\!:\,=W_4-12w_1^2W_2+12w_1^4$. So $\|:\!X^q\!:\|_2=\sqrt{q!}(2Y)^{q/2}$ has to be replaced by an upper bound with a constant $C^q$. The estimate for $q\ge6$ and the orthogonality arguments for $q=2,4$ are not affected.
+6. **Lemma 4.3.** The probability of the failure of (3) is at most $C\delta^{1/5}r_0^{-C}\le\delta^{1/6}$ (not $\delta^{1/5}$). The uniqueness of the curve is used at the level $\eta+C\delta^{0.4}$; so $\eta_1$ has to be slightly smaller than the constant of Lemma 4.1.
+7. **Lemma 5.3(a).** The first bound is $\mathcal Q\le C\eta^{1/2}$ (not $2\eta^{1/2}$).
+8. **Proposition 6.2.** In the last part read $\mathsf E[\mathfrak D_t\Phi]=(\langle\Phi\rangle_t+O(K_1^C\eta^{0.1}))\,\mathsf E\mathfrak D_t$; the final error $\eta^{1/20}$ is right.
+9. **Section 11.** The proposed text is replaced by the text on the sheet N088 (Proposition 2 there).

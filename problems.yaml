@@ -3116,6 +3116,8 @@ problems:
   - label: 'F. R. Klausen, N. Kravitz, arXiv preprint (2026) — percolation on ℤ² with finitely many infinite clusters, without positive association: no coexistence in half-planes'
     url: https://arxiv.org/abs/2602.12261
     locator: Thm 1.2
+  papers:
+  - nodal-domains-bounded
   target: nodal-slit-plane
   progress: partial
   result: partial

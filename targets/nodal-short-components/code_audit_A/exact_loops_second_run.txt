@@ -1,0 +1,6 @@
+eta=1 (proposal t=1.25*eta, modes 2..12, 400000 samples, mean weight 0.211); exact excess/Q on the event: min 0.8306, median 1.1886, max 2.8075; largest Q/t on the event 0.924
+   second-order coefficient -0.026+-0.018;  3b/nu = -4.59+-0.19;  E|a_0|^2 = 7.51
+   nu(T)/nu(0)-1: T=0.5: -0.0332+-0.0023, T=0.7: -0.1051+-0.0059, T=1.0: -0.3158+-0.0248
+eta=1.5 (proposal t=1.25*eta, modes 2..12, 400000 samples, mean weight 0.189); exact excess/Q on the event: min 0.8315, median 1.2255, max 2.6968; largest Q/t on the event 0.927
+   second-order coefficient -0.007+-0.020;  3b/nu = -3.74+-0.22;  E|a_0|^2 = 7.30
+   nu(T)/nu(0)-1: T=0.5: -0.0266+-0.0026, T=0.7: -0.0918+-0.0066, T=1.0: -0.3191+-0.0178

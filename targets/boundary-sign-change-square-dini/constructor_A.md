@@ -209,3 +209,22 @@ As $B(p,\frac12)\subset B_{3/4}$, $\tilde\Omega\cap B_1=\{y\in B_1:y_d>\tilde f(
 - [KZ2] C. Kenig, Z. Zhao, Examples of non-Dini domains with large singular sets, arXiv:2212.01541.
 - [NV] A. Naber, D. Valtorta, Rectifiable-Reifenberg and the regularity of stationary and minimizing harmonic maps, Ann. of Math. (2) 185 (2017), 131–227; arXiv:1504.02043.
 - Companion reports in this project: `targets/boundary-doubling-modulus` (Lemmas 1.1 and 4), `targets/boundary-singular-set-dimension` (Lemma 2.2), `targets/boundary-sign-change-lipschitz` (Theorems 1 and 2).
+
+---
+
+## Errata after the audit
+
+*Added on 22 December 2026, 04:36 PT. The version that was audited and is quoted in the reports has the md5 35b5dd7962ad732486f97401bbbb2a16; nothing above this line was changed.*
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction of level 1 (`blind_reconstruction_A.md`, a different complete proof) confirm all claims. No step of a proof changes. The status line at the top ("not yet audited") is superseded: the results are **verified**. R1–R6 are the numbers of the audit.
+
+1. **R1 (credit; §0 and §8).** P. Mattila, M. Vuorinen, *Linear approximation property, Minkowski dimension, and quasiconformal spheres*, J. London Math. Soc. (2) 42 (1990), no. 2, 249–266, Theorem 4.16: if for all $p\in E$ and all small $r$ the set $E\cap B(p,r)$ lies in the $\delta r$-neighbourhood of a $k$-plane through $p$, then $\overline{\dim}_ME\le k+C(k)\delta^2$. By Lemmas 2.1 and 3.1 the points of one degree have this property with $\delta=C\tau$. So the square in Theorem 3 comes from a known principle.
+2. **R2 (§7.4).** "For all $q\in\partial\Omega_f$ with $|q'|\le\frac12$" is to be read "for all $q\in S_f$ with $|q'|\le\frac12$" (item 1 of `constructor_A2.md`).
+3. **R3 (scope).** The second of the "Further questions" of [G] (is the set $(d-2)$-rectifiable?) has the answer yes under the hypotheses of Theorem 1. Corollary 4 holds with the further equivalent condition (d) of `constructor_A2.md`, item 2.
+4. **R4 (remarks after Corollary 4).** Instead of "that theorem concerns the larger set $\{h=0,\nabla h=0\}$, for which the Dini condition is sharp [KZ2]" read: "that theorem also treats the interior singular set; on the boundary of a Dini domain $\{\nabla h=0\}=\mathcal Z(h)$ [G, Proposition 1.9]. For the set $\{\nabla h=0\}$ the Dini condition is sharp [KZ2]."
+5. **R5 (§8, Remark 2).** The sentence that $\mathcal Z(h)$ need not have tangent planes in the sense of a $C^1$ manifold is a heuristic remark; it is not proved here.
+6. **R6 (§10).** [ENV]: Paper No. 45. [G]: no. 4, Paper No. 113. [KZ1]: no. 1, 1–88, with a correction on pp. 373–374. [KZ2]: Adv. Nonlinear Stud. 23 (2023), no. 1, Paper No. 20220058.
+7. **Theorem 1, the constant.** $C$ depends only on $d$, $\omega$, $\sup|\nabla f|$ and $S(h)$, since the radius $R$ in 7.1 is fixed by conditions on $\omega$, $\sup|\nabla f|$ and $m$ only (audit, Section 2).
+8. **Theorem 2, a stronger form (from the second proof; checked by the recorder; used on the sheet).** *$\mathcal B(h)$ is relatively closed in $\partial\Omega\cap B_{1/4}$, and for every compact $K\subset(\partial\Omega\cap B_{1/4})\setminus\mathcal B(h)$ the set $\mathcal Z(h)\cap K$ is $(d-2)$-rectifiable with finite $\mathcal H^{d-2}$ measure.* Proof: let $N_h(p,r)\le\mu_l-1$ for $0<r<\frac1{16}$, and let $r_0$ be so small that (Q2) applies with $\mu_l$ at all boundary points near $p$ and radii $\le r_0$. By continuity $N_h(p',r_0)\le\mu_l-\frac12$ for $p'\in\partial\Omega$ near $p$, so $N_h(p',2^{-i}r_0)\le\mu_l$ for all $i\ge0$. Hence $p'\notin\mathcal B(h)$, and $(H_l)$ holds for $(p,R,t)$ with a small $R$ and all $t$. Proposition 6.1 gives the finite measure near $p$, and Theorem 2 the rectifiability.
+
+Not checked by a second reader, and not used on the sheet: Theorem U in Section 7 of the audit (one estimate that contains Theorems 1 and 3).
