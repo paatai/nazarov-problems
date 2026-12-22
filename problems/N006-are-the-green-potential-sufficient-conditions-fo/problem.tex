@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -28,6 +21,7 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209. Location: \S8, p.~29 of the arXiv PDF (the question), Theorems~8.2 and 8.3 on p.~30.\\
@@ -62,7 +56,7 @@ Let $\mathbb T$ be the unit circle and $\mathbb D$ the unit disc. For a function
 \text{(8.1) } \sup_{z\in\mathbb D}w(z)v(z)<\infty;\qquad \text{(8.2) } G(|v'|^2w)\le Cv;\\
 \text{(8.3) } G(|w'|^2v)\le Cw;\qquad \text{(8.4) } \|H_0\|_{L^2(w^{-1})\to L^2(v)}<\infty
 \end{gather*}
-together are sufficient for $H:L^2(w^{-1})\to L^2(v)$ to be bounded. \emph{Theorem 8.3} (proof ``left to the reader''): with $K=G(|w'v'|)$, $M=G\bigl(Kw\frac{|w'v'|}{wv}\bigr)$ and $N=G\bigl(Kv\frac{|w'v'|}{wv}\bigr)$, the conditions $M\le Cw$ and $N\le Cv$ ``together are sufficient for the boundedness of $H$ from $L^2(w^{-1})$ to $L^2(v)$''; the preceding Remark presents them as an imitation of Theorem~0.3 (the testing conditions for a positive dyadic operator) for $H_0$.
+together are sufficient for the boundedness of $H$ from $L^2(w^{-1})$ to $L^2(v)$. \emph{Theorem 8.3} (its proof is left to the reader): with $K=G(|w'v'|)$, $M=G\bigl(Kw\frac{|w'v'|}{wv}\bigr)$ and $N=G\bigl(Kv\frac{|w'v'|}{wv}\bigr)$, the conditions (8.5) $M\le Cw$ and (8.6) $N\le Cv$ ``together are sufficient for the boundedness of $H$ from $L^2(w^{-1})$ to $L^2(v)$''; the preceding Remark presents them as an imitation of Theorem~0.3 (the testing conditions for a positive dyadic operator) for $H_0$.
 \begin{question*}
 Are these conditions necessary? That is, does boundedness of $H:L^2(w^{-1})\to L^2(v)$ imply (8.2), (8.3) and (8.4) (or the conditions of Theorem 8.3)? A negative answer requires a pair $(w,v)$ with $H$ bounded for which one of these conditions fails. The authors expect a negative answer.
 \end{question*}
@@ -72,7 +66,7 @@ Are these conditions necessary? That is, does boundedness of $H:L^2(w^{-1})\to L
 \item \emph{Sufficiency only.} Theorems 8.2 and 8.3 of \cite{NTV}; no later paper addresses these conditions (all 273 citing works of \cite{NTV} recorded in a bibliographic citation index were scanned in the openness check).
 \item \emph{Earlier sufficient conditions in the same circle.} Zheng's condition with $\eta>0$ \cite{Zh}; Nazarov's counterexample \cite{N96} shows that $\eta=0$ is not enough; Treil, Volberg and Zheng \cite{TVZ} replace $L^{1+\eta}$ by Orlicz norms.
 \item \emph{The two-weight Hilbert transform problem is solved}: boundedness is characterized by the Poisson-$A_2$ condition together with the two Sawyer-type testing conditions (Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}; Lacey \cite{L}; Hyt\"onen \cite{Hy} for general measures with common point masses). This gives a practical way to verify boundedness of $H$ for a candidate counterexample.
-\item \emph{Observation from the project's openness check} (elementary, not from the literature): for harmonic $v$ one has $|\nabla v|^2/v=\Delta(v\log v)$. In the one-weight case $w=1/v$ (where $P[1/v]\approx 1/P[v]$ for $A_2$ weights) condition (8.2) therefore becomes a Poisson-entropy (Fujii--Wilson-type $A_\infty$) bound, which $A_2$ weights satisfy. So necessity can only fail for genuinely two-weight pairs.
+\item \emph{Elementary observation} (not from the literature): for harmonic $v$ one has $|\nabla v|^2/v=\Delta(v\log v)$. In the one-weight case $w=1/v$ (where $P[1/v]\approx 1/P[v]$ for $A_2$ weights) condition (8.2) therefore becomes a Poisson-entropy (Fujii--Wilson-type $A_\infty$) bound, which $A_2$ weights satisfy. So necessity can only fail for genuinely two-weight pairs.
 \item \emph{Most recent confirmation of openness:} the J. Amer.\ Math.\ Soc.\ version of \cite{NTV} (1999): ``However these conditions are most probably not necessary.'' No later mention was found.
 \end{itemize}
 
@@ -114,7 +108,9 @@ small positive function to both weights makes them positive almost everywhere. C
 necessary condition for (8.4), a global sum over the point masses of $w$, which diverges for the Cantor-type pair; truncation, smearing and
 gluing of rescaled copies then give absolutely continuous weights.
 
-Audit record: \texttt{targets/green-potential/AUDIT.md}.\\
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/green-potential/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight
 Hilbert transform} (\texttt{paper/green-potential/main.pdf}, version~2, 27~pp.; paper final, passed two independent paper audits).
 

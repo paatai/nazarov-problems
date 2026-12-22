@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+8 2 rank K 2 error of X = m(U)+sum b_j(U) alpha_j(V): 6.183627040905171e-14   sum b_j Phi alpha_j: 6.95021123930683e-14
+12 2 rank K 2 error of X = m(U)+sum b_j(U) alpha_j(V): 8.6684917894136e-14   sum b_j Phi alpha_j: 2.37964800114931e-13
+12 3 rank K 3 error of X = m(U)+sum b_j(U) alpha_j(V): 7.289610042769896e-14   sum b_j Phi alpha_j: 8.3617397155641e-14
+12 5 rank K 5 error of X = m(U)+sum b_j(U) alpha_j(V): 4.702449446135936e-13   sum b_j Phi alpha_j: 1.0703579570615091e-12
+20 4 rank K 4 error of X = m(U)+sum b_j(U) alpha_j(V): 1.1784057103795356e-12   sum b_j Phi alpha_j: 3.965593710963954e-12

@@ -1,0 +1,31 @@
+Curated by Paata Ivanisvili
+
+# REVISIONS — paper/leja-plane
+
+| Version | `main.tex` | Remark |
+|---|---|---|
+| draft 1 | 9768b8df218b76df8e8c6421f9f3c640 | 714 lines, 15 pages (22 December 2026, 06:42 PT); read completely by both paper auditors |
+| **final** | 5bd2263e3be08b1728266aa3595c13e1 | 714 lines, 15 pages; this version (22 December 2026, 07:19 PT) |
+
+## Changes against draft 1
+
+A1 = `AUDIT_paper_1.md` (findings 1–8, `code_audit1/fixes.diff`), A2 = `AUDIT_paper_2.md` (fixes 1–7, `code_audit2/fixes.diff`). These are all changes (16 replacements). No theorem, no proof step and no constant in a theorem changed.
+
+| Place | Change | Source | Text used |
+|---|---|---|---|
+| Section 1.1 | the name "τ-quasi Leja" of Andrievskii–Nazarov is mentioned | A2-1 | A2 |
+| Section 1.3 | "He also proves" → "The same preprint proves, for all τ, that" | A2-2 | A2 |
+| Section 1.3 | the averages of log‖w_n‖ on the circle are a step in the proof of Steinerberger's Theorem 2, not its statement | A1-3, A2-3 | A1 |
+| **Section 1.3, last paragraph (novelty)** | the known special cases are named: for Theorem 1, K = 𝕋 for every τ and τ = 1 with a start in 𝔻 (Theorems B and C of [9]) besides τ = 1 with a start on the circle; for Theorem 2(ii), subsets of segments and of circular arcs. Theorem 1 answers Problem 10.4 of [9]; (5.9) with k = 0 answers the second question of Problem 10.5 there | A1-1, A2-7 | combined; the clause on Theorem 2(ii) is new |
+| Section 1.4 | Andrievskii–Nazarov take a weighted geometric mean over the admissible choices; the form with random choices is due to Pouchol, Section 3.1 | A1-2, A2-4 | combined |
+| Section 1.5 (d) | circles are excluded, "two disjoint circles", the numbers 10.3 and 10.2 of the problems in [9], and what is known (circles; convex arcs of turning at most π/4) | A1-4 | A1; order of the two numbers corrected |
+| After Proposition 6 | Pritsker's results are for Leja points (τ = 1), the first one uniformly for g(z) > 1/n | A1-5 | A1 |
+| (F6) and the proof of Lemma 5.4 | y²/s², as proved, in place of 4y²/s²; accordingly 100, 0.04, 400, 1/4 in place of 400, 0.16, 1600, 1 | A2-5 | A2 |
+| Proof of Lemma 5.7 | the number log(20/19) is called κ_0 (κ is the exponent in (1.3)) | A1-6 | A1 |
+| Section 5.8 | n_0 ≥ max(4, 4e²/τ) suffices | A1-7 (optional in A2) | A1 |
+| Bibliography | arXiv:2607.01836v2 | A1-8, A2-6 | — |
+
+## Other files changed at the merge
+
+- `paper/leja-complex` (revision 3.5): dated note on the results of this paper; two sentences that called now settled questions open are replaced (Remark 8.9(1), (2)); pointers at Remark 6.1 and at Problems 10.3–10.5. See `REVISIONS.md` there.
+- Sheet N162: link to this paper.

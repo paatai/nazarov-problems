@@ -163,8 +163,13 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**FINAL (revision 3.4: acknowledgments only)** (2026-12-21 02:55 PT). Paper audits 3 and 4 both confirmed revision 3.3;
-revision 3.4 changes only the acknowledgments sentence (no mathematical change, no re-audit needed).
+**FINAL (revision 3.5: dated note on later results)** (2026-12-22 07:23 PT). Paper audits 3 and 4 both confirmed revision 3.3;
+revision 3.4 changes only the acknowledgments sentence, and revision 3.5 adds only the note and the sentences that point to it (no
+mathematical change; `REVISIONS.md`, Revision 3.5). main.tex md5 6a2bb6d10cb8ed0e24014af23028b4a3, main.pdf md5 c56144059b7b47d508a4185ee5cc3f0e, 21 pp.
+- **What has been settled since** (details in the note, Section 1.4): Question 1.1 for 𝕋 ⊂ K ⊂ 𝔻̄, Problem 10.4 and the second question of
+  Problem 10.5 (`paper/leja-plane`, Theorem 1); Problem 10.3 for analytic convex arcs of turning at most π/4 (Theorem 2 there). Still open:
+  Question 1.1 and Problem 10.1 for general K, Problem 10.2, and Problem 10.3 for other curves. The section "Answer" at the top of this
+  file describes the state before these results.
 - **Revision 2** (2026-12-20 23:27 PT; `REVISIONS.md`, Round 2): main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp.
   - The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for every τ, A, C) is recorded in the new
     §8, with complete proofs.

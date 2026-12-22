@@ -109,6 +109,7 @@
   - arXiv abs:"Lambda(p)" AND abs:"positive measure" (0); abs:"log-integrability" (21; Sartori is the relevant hit).
 - Attack assessment: precision=semi (several variants); tractability in a 2-day intense effort=low; key difficulty=no known mechanism turns an L^p–L² inequality into uniform lower bounds for |f| on arbitrary sets of positive measure;
   suggested angle=look for a counterexample to (ii) among random sets where a Turán-type argument gives uniform log-integrability but the Λ(p) constant blows up.
+- 2026-12-22 (07:22 PT): **this project: the conjecture is false as printed for every p > 4, while part (i) is open for every pair of exponents** (sheet N127; `targets/lambda-p-direction-two/AUDIT.md`; hostile audit and blind reconstruction VALID). Part (ii) fails: one Λ(4)-set has uniform log^s-integrability for every s > 0 and is not a Λ(q)-set for any q > 4, so uniform log^{(p−2)/2}-integrability does not imply Λ(p−ε) if ε < p − 4. Still open: part (i), that is, Λ(p) ⇒ uniform log^{(q−2)/2}-integrability for 2 < q < p; and uniform log^{(p−2)/2}-integrability ⇒ Λ(q) for 2 < q ≤ 4, q < p. The literature status is unchanged (STILL OPEN).
 
 ### P004-Q4: Havin's question: log-integrability for Zygmund-lacunary spectra
 - Statement: If R(Λ) = sup_{r≠0} #{(λ, λ′) ∈ Λ² : λ − λ′ = r} < ∞ and f ∈ L²(𝕋) ∖ {0} has spec f ⊂ Λ, is log|f| ∈ L¹(𝕋)?

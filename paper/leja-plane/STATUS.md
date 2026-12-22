@@ -1,49 +1,50 @@
 Curated by Paata Ivanisvili
 
-# Status — paper/leja-plane
+# STATUS — paper/leja-plane
 
-**Status: draft 1, before the paper audits.** Written 22 December 2026, 06:28–06:42 PT.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets", 15 pages, amsart.
-- Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2). Targets: `targets/leja-complex-2` (parts B, C and the disc for all τ) and `targets/leja-complex-3` (part A: most fundamental polynomials, criterion, asymptotics off K; part A2: convex arcs). A separate paper: `paper/leja-complex` (final, four audits) is not changed; it is cited as [9].
-- md5 of `main.tex`: 9768b8df218b76df8e8c6421f9f3c640; of `main.pdf`: 3d1016d8f56ebd4c8c2059c0481e05d9.
-- Build: pdflatex, three runs, TZ=America/Los_Angeles, in /tmp; no errors, warnings, undefined references or overfull boxes.
+- Title: *Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets*. Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2). 15 pages, 19 references. 22 December 2026, 07:19 PT.
+- Paper audits: `AUDIT_paper_1.md` 6dcd1835fde278bf6c0bb1d6a5d72bca (0 fatal, 1 major, 7 minor), `AUDIT_paper_2.md` 248bedb0ffa820e2e46830fda331d9ad (0 fatal, 0 major, 7 minor). Both read draft 1 (`main.tex` 9768b8df218b76df8e8c6421f9f3c640) completely and independently of each other; every proof was found complete and correct. The major point of audit 1 is a sentence of credit (fix 7 of audit 2): special cases of Theorem 1 that are contained in `paper/leja-complex` were not named.
+- Changes against draft 1: `REVISIONS.md` 1c8a850638031bedb4e28941b33435c0.
+- Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The merged PDF was read once completely. No git command that writes was run.
+
+| File | md5 |
+|---|---|
+| `main.tex` (714 lines) | 5bd2263e3be08b1728266aa3595c13e1 |
+| `main.pdf` (15 pages) | e9f4dbe21f4fa5c25fcd41ed5b4bd428 (changes with every build) |
+
+## Deviations from the audits
+No point of the audits was left out. Where both audits treat the same point, the texts were combined (`REVISIONS.md`). Two small additions: the sentence on novelty also names the known cases of Theorem 2(ii) (subsets of segments and of circular arcs), and the two problem numbers in open question (d) are in the order of the question.
 
 ## Theorems
-1. (disc) T ⊂ K ⊂ closed unit disc: Λ_n ≤ n^{C_τ} for every τ-Leja sequence, every τ ∈ (0,1], every starting point, nodes allowed inside.
-2. (convex arcs, corners allowed, turning ≤ π/4) Key Lemma I_τ ≤ (4/τ²)(D/Δ)^{8+15 log(1/τ)}; Λ_n ≤ (4n/τ²)[diam(K)e^{nG(δ)}/(τδ)]^{8+15 log(1/τ)}; polynomial growth for uniformly perfect K.
+1. (disc) 𝕋 ⊂ K ⊂ closed unit disc: Λ_n ≤ n^(C_τ) for every τ-Leja sequence, every τ ∈ (0,1], every starting point, nodes allowed inside.
+2. (convex arcs, corners allowed, turning ≤ π/4) Key Lemma I_τ ≤ (4/τ²)(D/Δ)^(8+15 log(1/τ)); Λ_n ≤ (4n/τ²)[diam(K)e^(nG(δ))/(τδ)]^(8+15 log(1/τ)); polynomial growth for uniformly perfect K.
 3. (general K with Hölder continuous Green function) c^m ≤ ‖w_m‖ ≤ c^m exp(C log² m); Λ_n ≤ exp(C√n log n); C depends only on A, b, τ, c.
-4. (same K) geometric mean of ‖L_{k,n}‖ over k < n equals ‖w_n‖/c^n up to factors n^{±C}; all but εN² pairs k < n ≤ N have ‖L_{k,n}‖ ≤ N^{C/ε}.
-Propositions 5 (criterion for polynomial growth; necessary norm bound) and 6 (asymptotics off K, power sums); Proposition 7 is the main estimate for Theorem 1.
+4. (same K) the geometric mean of ‖L_(k,n)‖ over k < n equals ‖w_n‖/c^n up to factors n^(±C); all but εN² pairs k < n ≤ N have ‖L_(k,n)‖ ≤ N^(C/ε).
 
-## Sources and which proof is used
-| Statement | Proof in the paper | Source (md5) | Checks of the result |
+Proposition 5: criterion for polynomial growth, and a necessary bound for the norms. Proposition 6: asymptotics off K, power sums. Proposition 7: the main estimate for Theorem 1.
+
+## Sources and checks
+| Statement | Proof in the paper | Source | Checks |
 |---|---|---|---|
-| Theorem 1 | constructor's proof, Section 6 | `leja-complex-2/constructor_A.md` (cc7965a500fd99ddf66e74f697ae0e51) | hostile audit; blind reconstruction with a different proof |
-| Theorem 2 | blind reader's proof (turning ≤ π/4) | `leja-complex-3/blind_reconstruction_A2.md` (25d72eb5d93ceed82cbd1cd7840e4bdd) | for turning ≤ arctan(1/6): two independent proofs; for ≤ π/4: this proof, read line by line by the recorder, and numerics |
-| Theorem 3, norms | averages over windows that end at n | `leja-complex-3/blind_reconstruction_A.md` (ff220d46203512d00dc9f9c2970a0124), and the sheet | audit and blind reconstruction of `leja-complex-2` |
-| Theorem 3, Λ_n | circles instead of points, Cauchy–Schwarz for the energy | `leja-complex-2/blind_reconstruction_A.md` (93766e237884f3a62dfe7ec1405c844e), and the sheet | audit and blind reconstruction of `leja-complex-2` |
-| Theorem 4 | constructor's proof with the two-sided form of the audit | `leja-complex-3/constructor_A.md` (99d81bdc9ee8a1792cd14c28ce4c4780) | audit and blind reconstruction of `leja-complex-3` |
-| Propositions 5, 6 | constructor's proofs; for 6 the shorter proof by Harnack's inequality (audit, F2) | same | same |
+| Theorem 1 | constructor's proof, Section 6 | `targets/leja-complex-2/constructor_A.md` | hostile audit; blind reconstruction with a different proof; both paper audits |
+| Theorem 2 | blind reader's proof (turning ≤ π/4) | `targets/leja-complex-3/blind_reconstruction_A2.md` | for turning ≤ arctan(1/6): two independent proofs; for ≤ π/4: one proof, read line by line by three readers independently of each other (the recorder of the target and both paper auditors), and three independent numerical tests |
+| Theorem 3, norms | averages over windows that end at n | `targets/leja-complex-3/blind_reconstruction_A.md` | audit and blind reconstruction of `leja-complex-2`; both paper audits |
+| Theorem 3, Λ_n | circles instead of points, Cauchy–Schwarz for the energy | `targets/leja-complex-2/blind_reconstruction_A.md` | same |
+| Theorem 4, Propositions 5, 6 | constructor's proofs, two-sided form of the audit; Proposition 6 by Harnack's inequality | `targets/leja-complex-3/constructor_A.md` | audit and blind reconstruction of `leja-complex-3`; both paper audits |
 
-Sheet N162 (md5 786ca3c540c7d25bc2836cabdd7e9264) was used for wording and credits. The paper claims nothing beyond the sheet.
+The paper claims nothing beyond the sheet N162.
 
-## Corrections from the checks that are included
-- `leja-complex-2`, F1: both bounds in (5.7) are required for the same path, and Section 5.7 proves both. F2: (b) in Section 5.1 treats m = 0 and uses ℓ > 0 only for τ < 1. F3: credits to Pritsker, Steinerberger, Białas-Cież–Calvi.
-- `leja-complex-3`, part A: F1 (credit for the product formula, Pouchol (12)), F2 (Harnack; power sums known with a weaker error), F3 (no new bound for Λ_n from Theorem 4, said after the theorem). Part A2: F1 (the averaging over choices is from [AN]; Section 1.4), F2–F4 in the wording of the limits.
-
-## Deviations from the sources
-- Section 5.6: the states are written [q] and [−a,b] (in the report S(c), P(−a,b)), to avoid a clash with the polynomial P. (F6) is proved with the sharper bound y²/s².
-- The proof of Theorem 1 uses n^{−4} for the cut-off in the sum over interior nodes, as in the report.
-- Section 4 has its own proof of the reduction to I_τ (Lemma 4.1), also for k = 0.
+## What the paper says about novelty and sources
+- Known before, with credit in Sections 1.1 and 1.3: subsets of the line (Andrievskii–Nazarov; Pouchol 2026, a preprint); subexponential growth for all nonpolar K (Totik; Taylor–Totik); the disc for τ = 1 with a start on the circle (Calvi–Phung, Chkifa, Ounaïes, Irigoyen); ‖w_n‖ ≤ c^n exp(C√n log n) (Pritsker); averages on the circle (in a proof of Steinerberger); subsets of circles, and τ = 1 with a start in the open disc (`paper/leja-complex`).
+- New as far as we know: Theorems 1–4, apart from these cases.
+- Not opened in the original by the paper auditors: Saff–Totik, Lemma I.1.8 (standard); Totik 2023, Taylor–Totik 2010 and Götz 2001 were checked by abstracts and by quotations in other papers.
 
 ## Not in the paper
-- The theorem for sets whose outer boundary is a finite union of disjoint smooth curves and arcs (`targets/leja-smooth-curves`). The list of open questions therefore names only sets that are open according to the sheet, and says nothing about smooth boundaries.
-- Anything on larger turning, corners of closed curves, cusps, general uniformly perfect K beyond Theorems 3 and 4.
+- The theorem for sets whose outer boundary is a finite union of disjoint smooth curves and arcs (`targets/leja-smooth-curves`, sheet item (b)). The open questions name only sets that are open according to the sheet, and say nothing about smooth boundaries.
+- Larger turning, corners of closed curves, cusps, general uniformly perfect K beyond Theorems 3 and 4 (open).
 
-## What a referee should check first
-1. Lemma 4.3, case |x| > |Q| (concavity needs turning ≤ π/4; convexity enters through (4.1)), and in Section 4.3 the law of the reference point after a change of the pair.
-2. (3.3) ⇒ (1.6): the recursion for the means over windows that end at n.
-3. Lemma 5.4 (sum of the comparison function over kept nodes), case a > 512b, and Section 5.7 (expectation = cost; both bounds in (5.7) for one path).
-4. Section 5.8, Case 2: the density 2/h < 2n³ and the sum over interior nodes.
-5. The citations of [AN] (Elementary Inequality 1, Lemma 1), Saff–Totik Lemma I.1.8, Carleson–Totik Theorem 1.7 and pp. 562–563, Siciak (2.12), Pritsker Theorem 2.2 and Corollaries 2.3, 2.5.
+## Other files changed at the merge
+- `paper/leja-complex`: revision 3.5, dated note on the results of this paper.
+- Sheet N162: links to both papers.

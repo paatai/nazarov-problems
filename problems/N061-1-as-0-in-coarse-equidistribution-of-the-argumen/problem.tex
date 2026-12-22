@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -60,7 +53,7 @@ where $\kappa(\rho)>0$ depends only on $\rho$, and $\kappa(\rho)\sim\mathrm{cons
 Plausibly, the statement of Theorem~1.1 can be complemented by $\kappa(\rho)\to1$ as $\rho\to0$. For entire functions of
 order zero the equidistribution pattern is more visible since they behave like monomials $z^n$ on a sequence of wide annuli.
 \end{quote}
-\noindent\hfill--- Nazarov--Sodin~\cite[Section~1, p.~2]{NS04}.
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1, pp.~1--2]{NS04}.
 
 \subsection*{Precise restatement}
 For a non-constant entire function $f$, $r>0$ and a sector $S=\{w\ne0\colon\theta_1<\arg w<\theta_1+\alpha\}$ with vertex at
@@ -132,7 +125,9 @@ distribution of $\arg f$ there by $O(\mu)$ plus a small error. For a function of
 counts over $\log r$ then yields radii at which the weighted mean deficiency is at most $C_A\rho+\varepsilon$. Theorem B tests
 Fryntov's function $f=1+\prod_k(1-z/T^k)^{\lfloor T^{k\rho}\rfloor}$ on the complement of a thin sector around the positive axis.
 
-Audit record: \texttt{targets/small-order-argument/AUDIT.md}.\\
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/small-order-argument/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On the coarse equidistribution of the argument of entire functions of small order} (\texttt{paper/small-order-argument/main.pdf}, 13~pp.; paper final,
 passed two independent paper audits).
 

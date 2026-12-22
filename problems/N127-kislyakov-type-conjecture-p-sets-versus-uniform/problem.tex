@@ -28,10 +28,12 @@
 
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary Fourier series, $\Lambda(p)$-sets).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. ``\foreignlanguage{russian}{ГИПОТЕЗА} (\foreignlanguage{russian}{осторожный вариант})'' (Conjecture, cautious version), p.~122 of the Russian original; attributed there to S.~V.~Kislyakov.\\
-\textbf{Literature status:} STILL OPEN in the literature (see Section~\ref{sec:prev}); part (ii) is refuted for $p>4$ in \emph{Our progress} below.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- direction (ii) is false for every $p>4$: there is
-one $\Lambda(4)$-set that satisfies (c)$_p$ for every $p>2$ and is not a $\Lambda(q)$-set for any $q>4$. Direction (i) remains open, and so does (c)$_p\Rightarrow{}$(b)$_q$ for
-$2<q\le4$, $q<p$; the loss of $\varepsilon$ in (i) cannot be avoided (see the section \emph{Our progress} below).
+\textbf{Literature status:} STILL OPEN in the literature (see Section~\ref{sec:prev}); part (ii) is refuted for $p>4$ in \emph{Our progress} below, part (i) is not settled.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved as printed: the conjecture is false for every $p>4$, because the uniform
+log-integrability (c)$_p$ (defined below) does not imply that $\Lambda$ is a $\Lambda(p-\varepsilon)$-set if $\varepsilon$ is small ($\varepsilon<p-4$); the other implication, from
+$\Lambda(p)$-sets to log-integrability, is open for every pair of exponents, and it is open whether (c)$_p$ implies the $\Lambda(q)$ property for some $2<q\le4$, $q<p$.
+The counterexample is one $\Lambda(4)$-set that satisfies (c)$_p$ for every $p>2$ and is not a $\Lambda(q)$-set for any $q>4$. In the open implication the loss of
+$\varepsilon$ cannot be avoided (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -80,12 +82,18 @@ Let $2<p<\infty$ and $0<\varepsilon<p-2$. (i) If $\Lambda$ is a $\Lambda(p)$-set
 \item \textbf{Zygmund spectra} ($R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda^2:\lambda-\lambda'=r\}<\infty$; a special class of $\Lambda(4)$-sets). Announced in \cite[p.~121]{N92}: $C(E)\le\exp(A_\varepsilon/|E|^{4+\varepsilon})$, hence $\log^{1/4-\varepsilon}$-summability. Proved and improved in \cite[Theorem~3.6, Corollary~3.7]{N93}: $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$, hence $\int_{\mathbb T}\log^{1/2-\varepsilon}(1+1/|f|)\,d\mu<\infty$. (The $\varepsilon$ in the bounds for $C(E,\Lambda)$, here and in the next item, can be dropped, see problem N133.) For $p=4$ the conjecture would predict $\log^{1-\varepsilon}$.
 \item \textbf{Difference-set hypothesis.} Nazarov's unpublished 1995 preprint \cite{N95}, Theorem~2: if $R(\Lambda)<\infty$ and the difference set $D\Lambda=\{\lambda-\lambda':\lambda\ne\lambda'\in\Lambda\}$ is a $\Lambda(p)$-set, then $C(E)\le\exp\{B/\mu(E)^{4/p+\varepsilon}\}$, hence uniform $\log^{p/4-\varepsilon}$-integrability; the author adds that the power $-4/p-\varepsilon$ ``cannot be replaced by $-1/(2p-1)+\varepsilon$''. A refereed proof is in Sartori \cite{Sar} (Theorem~4.3 with proof in Appendix~A of arXiv v3, stated there for integer $p>2$). The hypothesis is on $D\Lambda$, not on $\Lambda$, and the exponent $p/4$ is far from what the conjecture predicts.
 \item \textbf{Best known results now.} $R(\Lambda)<\infty$ and $D\Lambda\in\Lambda(p)$: uniform $\log^{p/4-\varepsilon}$-integrability; Zygmund spectra: $\log^{1/2-\varepsilon}$; general $\Lambda(p)$-sets: qualitative finiteness of $C(E,\Lambda)$ only. For direction (ii), that is, for pairs $q<p$, we found no earlier result. Outside this range one case follows from known theorems: for $p<3$ and $q>4$, (c)$_p$ does not imply (b)$_q$. Indeed, the set $E$ of \cite[Theorem~4.8]{Rud} with $s=2$ has $R(E)=1$ and is not a $\Lambda(q)$-set for any $q>4$, but $K_p(E)<\infty$ for $p<3$ by the bound of \cite{N93} for Zygmund spectra. A counterexample to direction (ii) for $p>4$ and consequences of (c)$_p$ are given in \emph{Our progress} below.
-\item \textbf{Most recent confirmation of openness.} No paper restating the conjecture was found (openness check of 6 December 2026). Sartori (2023) still needs the difference-set hypothesis, which indicates that no implication from the $\Lambda(p)$ property alone was available.
+\item \textbf{Most recent confirmation of openness in the literature.} No paper restating the conjecture was found (openness check of 6 December 2026). Sartori (2023) still needs the difference-set hypothesis, which indicates that no implication from the $\Lambda(p)$ property alone was available.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction); partial result --- finite form, link with the $\Lambda(2)$-set problem, necessary conditions, and
-one set that refutes direction (ii) for all $p>4$, see (6); the loss of $\varepsilon$ in direction (i) is necessary, see (7). Direction (i) remains open, and so does (c)$_p\Rightarrow{}$(b)$_q$ for $2<q\le4$, $q<p$.
+verified (passed hostile audit and blind reconstruction) --- disproved as printed for every $p>4$, because direction (ii) fails, see (6); direction (i) is open for
+every pair of exponents, that is, (b)$_p\Rightarrow{}$(c)$_q$ for all $2<q<p$, and so is (c)$_p\Rightarrow{}$(b)$_q$ for $2<q\le4$, $q<p$.
+
+The source prints one conjecture that consists of two implications. If one of them fails, the conjecture as printed is false, but this says nothing about the other
+one. The author himself treats the two implications as separate unknowns (last sentence of the quotation). For $p\le4$ neither of them is decided.
+
+Further results: a finite form of both directions (1), the link with the $\Lambda(2)$-set problem (2), necessary conditions for (c)$_p$ (3), general orthonormal
+systems (4), a test family for exponents at most $4$ (5), and the necessity of the loss of $\varepsilon$ in direction (i) (7).
 
 \begin{quote}
 \textbf{Notation.} Let $\lambda_p(\Lambda)$ be the best constant in $\|f\|_p\le\lambda\|f\|_2$, $\mathrm{spec}\,f\subset\Lambda$. So (b)$_p$ means

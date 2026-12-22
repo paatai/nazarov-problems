@@ -4495,7 +4495,7 @@ problems:
   year: 1992
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: direction (ii) of the conjecture (uniform log-integrability with exponent (p−2)/2 implies Λ(p−ε)) is false for every p > 4. For every q > 4 there is a set Λ of positive integers with all differences distinct that satisfies the uniform log-integrability condition for every exponent, even with μ{|f| ≤ e^(−u)} ≤ C e^(−c√u) for all normalized f with spectrum in Λ, but is not a Λ(q)-set. There is also one Λ(4)-set with these two bounds that is not a Λ(q)-set for any q > 4 (random subsets of cubes at the critical density; the statement for these subsets is a case of a theorem of Demeter, Jung and Ryou). Tool: a power small-ball estimate, uniform in the dimension, for polynomials on the torus whose frequencies are pairwise far apart in the Hamming distance and form a set with bounded Λ(4)-constant. In direction (i) the loss of ε is necessary: for every p > 2 there is a Λ(p)-set that carries a smooth function f ≠ 0 with divergent integral of log^((p−2)/2)(1 + 1/|f|). Earlier results of the sheet: for all p, q > 2 each direction is equivalent to a uniform statement for finite sets of frequencies; the uniform condition for some p > 2 forces a Λ(2)-set; necessary conditions (arithmetic progressions, Hilbert cubes); for general orthonormal systems direction (ii) is false. New as far as we can tell, with credits to Hajela, Hare, Mikheev, Fournier, Astashkin and Mandelbrojt. Open: direction (i), and direction (ii) for exponents between 2 and 4'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved as printed for every p > 4: uniform log-integrability (c)_p does not imply Λ(p−ε) if ε is small; the other implication, from Λ(p)-sets to log-integrability, is open for every pair of exponents, and so is (c)_p ⇒ Λ(q) for 2 < q ≤ 4, q < p. Here (c)_p means that the integral of log^((p−2)/2)(1 + 1/|f|) is bounded over all f with ‖f‖₂ = 1 and spectrum in Λ. The source prints one conjecture with two implications, each with a loss of ε; it is false as printed because one of them fails, and this says nothing about the other one. For every q > 4 there is a set Λ of positive integers with all differences distinct that satisfies (c)_p for every p > 2, even with μ{|f| ≤ e^(−u)} ≤ C e^(−c√u) for all these f, but is not a Λ(q)-set. There is also one Λ(4)-set that satisfies the same bound for μ{|f| ≤ e^(−u)}, hence (c)_p for every p > 2, and is not a Λ(q)-set for any q > 4 (random subsets of cubes at the critical density; the boundedness of the Λ(4)-constant of these subsets is a case of a theorem of Demeter, Jung and Ryou). Tool: a power small-ball estimate, uniform in the dimension, for polynomials on the torus whose frequencies are pairwise far apart in the Hamming distance and form a set with bounded Λ(4)-constant. In the open implication the loss of ε is necessary: for every p > 2 there is a Λ(p)-set that carries a smooth function f ≠ 0 with divergent integral of log^((p−2)/2)(1 + 1/|f|). Further results: for all p, q > 2 each implication is equivalent to a uniform statement for finite sets of frequencies; (c)_p for some p > 2 forces a Λ(2)-set; necessary conditions for (c)_p (arithmetic progressions, Hilbert cubes); for general orthonormal systems the implication from (c)_p to Λ(q) is false for all p, q > 2. New as far as we can tell, with credits to Hajela, Hare, Mikheev, Fournier, Astashkin and Mandelbrojt. Open: Λ(p) ⇒ (c)_q for every pair 2 < q < p, and (c)_p ⇒ Λ(q) for every pair 2 < q < p with q ≤ 4'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: J. J. F. Fournier, Colloq. Math. 51 (1987) — Λ(2)-sets, uniform integrability and sets of large measure (qualitative)
@@ -4507,9 +4507,9 @@ problems:
   papers:
   - log-integrability-spectra
   target: lambda-p-direction-two
-  progress: partial
-  result: partial
-  short_title: 'Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary'
+  progress: full
+  result: disproved
+  short_title: 'Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p'
   keywords:
   - Λ(p)-sets
   - log-integrability
@@ -4518,8 +4518,7 @@ problems:
   - Λ(2)-set problem
   - Hilbert cubes
   - random sets
-  recorded: '2026-12-21 17:59 PT'
-  recorded_commit: 'aaeca029'
+  recorded: '2026-12-22 07:22 PT'
 - id: N128
   slug: havin-s-question-log-integrability-for-zygmund-l
   title: 'Havin''s question: log-integrability for Zygmund-lacunary spectra'

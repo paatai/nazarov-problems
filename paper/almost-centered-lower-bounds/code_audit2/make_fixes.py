@@ -1,6 +1,7 @@
 # Curated by Paata Ivanisvili
 """Paper audit 2: writes fixes.diff (unified, for `patch -p1` inside the paper folder) from the replacements below.
-Every old text must occur exactly once in the audited main.tex."""
+Every old text must occur exactly once in the audited main.tex (draft 1; the final main.tex already contains the fixes,
+and REVISIONS.md shows how to restore draft 1)."""
 import difflib, hashlib, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 src = (HERE.parent/'main.tex').read_text(encoding='utf8')

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1), statements A3, items A–E (N161)
 
-22 December 2026. Started 06:59 PT. This version: 07:40 PT (first version).
+22 December 2026. Started 06:59 PT. This version: 07:33 PT (first version).
 
 **Read:** `/tmp/work/RULES_BLIND2.md` and `targets/density-zero-spectrum-3/MAIN_READY_A3.txt` (items A–E only; I did not open `MAIN_READY_A2.txt`). No paper, sheet, constructor, audit or blind file of this target was opened.
 
@@ -22,6 +22,7 @@ Curated by Paata Ivanisvili
 
 - *Benedicks.* In A, {F ≠ 0} ⊂ {f ≠ 0} ∪ {F ≠ f} has finite measure, so by Benedicks' theorem spec F has infinite measure. The claims only ask for zero *density*, so there is no conflict. The same holds in B–D.
 - *A (iii) forces large values.* F ∈ L¹, so F̂ is continuous; (iii) gives ∫F = F̂(0) = 0. If f = 1_{[0,1]}, then ∫_{E}F = −(1 − |E ∩ [0,1]|) on the exceptional set E, |E| ≤ δ, so F takes values of size ≳ 1/δ there. In C, where values in [−δ, 1+δ] are required, (iii) must be dropped: ∫F ≥ |S| − δ − δ(1+δ) > 0 for |S| > 3δ, so 0 ∈ spec F. The statements are consistent with this.
+- *The second sentence of D needs a hypothesis.* "Every f with |f(t)| + |f̂(t)| ≤ C exp(−c|t|^{1/2}) can be changed on a set of measure δ into such an F" is false if "such an F" includes "vanishes off a set of finite measure", unless one adds |{f ≠ 0}| < ∞. Counterexample: f(t) = exp(−√(1+t²)). It satisfies |f(t)| ≤ e·e^{−|t|^{1/2}}; it is holomorphic and decaying in the strip |Im t| < 1, so |f̂(ξ)| ≤ C_η e^{−2πη|ξ|} for every η < 1. And f > 0 everywhere. If F = f off a set of measure δ, then F ≠ 0 on a set of infinite measure. With |{f ≠ 0}| < ∞ added (for example f of compact support in a Gevrey class), or if "such" refers only to the spectral bound, there is no conflict.
 - *B against E.* B allows ω(R) = o(log R). By E, the function F of B then lies in no Sobolev space H^s with s > 0. B only asserts F ∈ C₀ ∩ L¹, so there is no conflict. D (Schwartz F, (log R)^C) and E (lower bound c·log R, and ≫ log R for Schwartz F) are consistent.
 
 ## 2. Item E: complete proof

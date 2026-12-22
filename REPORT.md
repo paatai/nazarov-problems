@@ -8,10 +8,10 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
-- **Solved in this repository:** 94 (76 answered positively or constructively, 18 disproved).
-- **Partially solved in this repository:** 69 (the question itself remains open).
+- **Solved in this repository:** 95 (76 answered positively or constructively, 19 disproved).
+- **Partially solved in this repository:** 68 (the question itself remains open).
 - **Open, with no verified result of this project:** 1 (0 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 163 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 165 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 94 | answered by this project (76 solved, 18 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 69 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 95 | answered by this project (76 solved, 19 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 68 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -118,7 +118,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N123 | solved | Origin-symmetric planar bodies homothetic to a body of flotation are ellipses | solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with … | [The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution](paper/flotation-homothety-symmetric/main.pdf); [Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in C3 and C2 limits as the density tends to one half](paper/flotation-homothety/main.pdf) |
 | N124 | solved | A continuum of non-elliptic bodies homothetic to their bodies of flotation | answer YES: for every l = 4k + 1 ≥ 5 the construction of the source gives a family of convex planar bodies K_s, 0 < s ≤ s_0, that are not ellipses and are homothetic to their bodies of flotation (for a density that depends on s). The family is continuous … | [A continuous family of pairwise affinely non-equivalent planar bodies homothetic to their convex bodies of flotation](paper/flotation-continuum/main.pdf) |
 | N125 | solved | Exponential sums with n complex frequencies in the unit disc have at most n − 1 + Cr zeros in every disc of radius r | solved: yes. There is an absolute constant C such that every nonzero sum p(z) = Σ_{k=1}^n c_k e^{iλ_k z} with complex frequencies \|λ_k\| ≤ 1 has at most (n − 1) + Cr zeros, counted with multiplicity, in every disc of radius r, for all n and all r (C = 3500 is … | [The number of zeros of an exponential polynomial in a disc](paper/exponential-polynomial-zeros/main.pdf); [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) |
-| N127 | partial | Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary | partial: direction (ii) of the conjecture (uniform log-integrability with exponent (p−2)/2 implies Λ(p−ε)) is false for every p > 4. For every q > 4 there is a set Λ of positive integers with all differences distinct that satisfies the uniform … | [Small values of functions with lacunary spectrum: two counterexamples](paper/log-integrability-spectra/main.pdf) |
+| N127 | disproved | Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p | disproved as printed for every p > 4: uniform log-integrability (c)_p does not imply Λ(p−ε) if ε is small; the other implication, from Λ(p)-sets to log-integrability, is open for every pair of exponents, and so is (c)_p ⇒ Λ(q) for 2 < q ≤ 4, q < p. Here (c)_p … | [Small values of functions with lacunary spectrum: two counterexamples](paper/log-integrability-spectra/main.pdf) |
 | N128 | disproved | Havin's question: a function whose spectrum has distinct differences and whose logarithm is not integrable | answer NO: there are a set Λ of integers in which all non-zero differences are distinct and an infinitely differentiable function f ≠ 0 with spectrum in Λ such that the integral of log(1 + 1/\|f\|) diverges. So φ(x) = log(1 + x) is not allowed for all spectra … | [Small values of functions with lacunary spectrum: two counterexamples](paper/log-integrability-spectra/main.pdf) |
 | N129 | partial | Sharp constant in Turán's lemma for exponential sums | partial: the sharp constant 4 in the regime of small frequency spread, lim_{κ→0} A_∞(κ) = 4 for Λ\|I\| ≤ κ(n−1) (new for ratios \|I\|/\|J\| > 2), with the sharp growth rate for each fixed ratio; A_2 = 2 for two terms; the exact Chebyshev–Remez value M_n(r) = … | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) |
 | N130 | partial | One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution | partial. (1) The form with e^(Cab): for f ∈ L²(ℝ), f ≢ 0, let α_f(a) be the infimum of ∫\|f\|² over the negative half-line minus a set of measure at most a, and σ_f(b) = ∫_{−∞}^{−b}\|f̂\|² with f̂(ξ) = ∫f(x)e^{−2πixξ}dx. Then limsup (1/(ab)) log(1/(α_f(a) + … | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf); [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) |
@@ -222,15 +222,16 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/congruent-pieces-small-n/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
-- `targets/dense-random-spectra/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N233: Uniform Zygmund-type inequality for random sparse spectra
+- `targets/dense-random-spectra/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/endotactic-planar/`
 - `targets/ginibre-lattice-matching/`
 - `targets/hciz-stable-nonvanishing/` — N125: Exponential sums with n complex frequencies in the unit disc have at most n − 1 + Cr zeros in every disc of radius r
 - `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 51, and in every dimension if s ≤ 13 or d−s ≤ 13
+- `targets/homogeneous-kernels-all-pairs/`
 - `targets/invariant-colouring-gap/`
 - `targets/jacobi-higher-order-criterion/`
-- `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets
-- `targets/lambda-p-log-integrability-3/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N128: Havin's question: a function whose spectrum has distinct differences and whose logarithm is not integrable; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N
+- `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets
+- `targets/lambda-p-log-integrability-3/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N128: Havin's question: a function whose spectrum has distinct differences and whose logarithm is not integrable; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N
 - `targets/landis-split-potentials/`
 - `targets/large-components-lower/`
 - `targets/large-spaces-4/`
@@ -244,7 +245,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-concentration-log/` — N087: Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1; N225: Variance of the number of components of level sets of Gaussian fields: volume order for bounded spectral densities, larger orders in general, also for nodal sets of isotropic fields
 - `targets/nodal-small-diameter-components/`
 - `targets/nodal-whole-plane/`
-- `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
+- `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/operator-carleson-embedding-2/`
 - `targets/p-harmonic-relaxation-2/`
 - `targets/pv-cauchy-measures-3/`
@@ -268,14 +269,14 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-163 final papers (each passed two independent paper audits), 3391 pages in total.
+165 final papers (each passed two independent paper audits), 3425 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
 | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) | N131 | 7 | final |
 | [Singular integrals with kernel z̄/z^2 on self-similar and Moran sets](paper/ad-regular-zbar-kernel/main.pdf) | N053 | 33 | final |
 | [Tail estimates for the basins of the gradient flow of a Gaussian entire function](paper/allocation-tails/main.pdf) | — | 29 | in preparation |
-| [Lower bounds for almost centered maximal operators that do not decay with the dimension](paper/almost-centered-lower-bounds/main.pdf) | — | 18 | in preparation |
+| [Lower bounds for almost centered maximal operators that do not decay with the dimension](paper/almost-centered-lower-bounds/main.pdf) | — | 18 | final |
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
@@ -361,8 +362,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 25 | final |
 | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) | N141, N142 | 13 | final |
 | [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) | N223 | 15 | final |
-| [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) | N162 | 20 | final |
-| [Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets](paper/leja-plane/main.pdf) | — | 15 | in preparation |
+| [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) | N162 | 21 | final |
+| [Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets](paper/leja-plane/main.pdf) | — | 15 | final |
 | [The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces](paper/local-asymmetry-sharp/main.pdf) | N081 | 21 | final |
 | [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) | N049 | 27 | final |
 | [Small values of functions with lacunary spectrum: two counterexamples](paper/log-integrability-spectra/main.pdf) | N127, N128 | 19 | final |

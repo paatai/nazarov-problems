@@ -70,5 +70,12 @@ No symmetrization is needed, and cut-offs are harmless.
 - target 𝒫(T) ≤ κ^{5ϵ} bκ²ρ.
 Check of the constraints: ρ⁴ ≤ κ^{1/2+η}, b²/ρ² ≤ κ^{1/2+η}, κ^{2m−2} ≤ κ^{1/2+η}, 3/2−3η > m: each one is equivalent to η < 1/14 up to multiples of ϵ.
 
+## 5f. Simplified architecture (07:25 PT): only a maximum principle at the top of the box
+Trivial bounds at the top of the box give exactly the barrier 1/2 again (haze κbR_T·y against the response κbY₀/y² of the unknown front). What helps: the response of the tail to the front is controlled by 𝒫 itself, even in L^∞:
+ |w|(y~Y) ≤ haze + κY^{−7/2}Y₀(b𝒫)^{1/2}, and the inflow is then ρκ^{2η+4ϵ}𝒫 ≪ 𝒫.
+So no L² estimate and no stochastic representation: one maximum principle with cut-offs whose material derivative has the good sign.
+Steps: (1) background, exact functional 𝒜 = ∫ s|θ| + θ²/(2√2μ) − ½θΛ^{-1}θ (Legendre transform explicit, no regularity of θ_b needed); (2) L² stability; (3) barrier with thresholds (|θ|−(2+i)b)₊ and nested cut-offs, no splitting into transported parts; (4) improved L² bound; (5) crude plateau lemma for |x|, y ≤ ℓ₁ = κ^{1/6+}, all backward trajectories stay near the axis; (6) refined lemma at y ~ Y; (7) functional 𝒫 with nested cut-offs in x.
+Constraint from (5),(6): κb/ℓ₁ ≤ κ^{5/4+η/2+}, that is η < 1/22, exponent a < 6/11. (Going round the corners of the cell would give 4/7.)
+
 ## 6. Beyond M
 Active layers (Silvestre, December 2026, unrefereed): a layer with a slowly growing wave creates a new hyperbolic point with the much larger rate b/width. J generations would give M^{J-}; nested layers present at time 0 give at most exp(c log² M). Needs control of the unstable modes at each generation.

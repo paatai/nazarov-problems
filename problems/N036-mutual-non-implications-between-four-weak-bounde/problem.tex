@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -28,6 +21,7 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, S.~Treil, A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math.\ \textbf{190} (2003), no.~2, 151--239, DOI~10.1007/BF02392690 (no arXiv version), \S0.3.3 ``A priori boundedness'', last paragraphs (pp.~166--167 of the journal) \cite{NTV03}.\\
@@ -97,7 +91,9 @@ the key lemmas).
 \noindent\emph{Open refinements:} cubes versus balls when $N-1<d\le N$; explicit examples for general $N\ge2$ and $d\le N-1$.
 \end{quote}
 
-Audit record: \texttt{targets/weak-boundedness/AUDIT.md}.\\
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/weak-boundedness/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The four weak boundedness conditions of Nazarov, Treil and Volberg are mutually independent}
 (\texttt{paper/weak-boundedness/main.pdf}, 21~pp.; paper final, passed two independent paper audits).
 

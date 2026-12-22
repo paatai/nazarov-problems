@@ -1,0 +1,14 @@
+(1) N * max(|g_1|, |g_2|) minimized over sigma (L <= 6, sigma_0 != 0)
+  N=400: global min 0.964 at (1, -1);  min over sigma of max_D min_(h in J_N) N|g| = 0.752 at (1, -1)
+  N=1600: global min 0.967 at (1, -1);  min over sigma of max_D min_(h in J_N) N|g| = 0.729 at (1, -1)
+  N=6400: global min 0.968 at (1, -1);  min over sigma of max_D min_(h in J_N) N|g| = 0.717 at (1, -1)
+(2) 'moreover': N^{(s+1)/2} max|g_1| for Thue-Morse words of length 2^s (s vanishing moments)
+  s=1 L=2: 0.952  0.967  0.968  0.968
+  s=2 L=4: 6.062  6.350  6.380  6.383
+  s=3 L=8: 59.761  69.327  70.356  70.464
+  s=4 L=16: 1185.193  2272.041  2432.492  2449.233
+(3) N sup|Delta b_N| and N^{3/2} sup|Delta^2 b_N| (bounds in the proof: 2/pi * ... and 3.2)
+  N=10: 0.8789  2.5941
+  N=100: 0.9522  3.1211
+  N=1000: 0.9667  3.1844
+  N=10000: 0.9677  3.1908
