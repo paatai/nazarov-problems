@@ -16,12 +16,12 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 16:33 PT:
-- Disks: 46 yellow, 51 green, 85 half, 55 red (counts of the README index). At the start of the run they were 43, 42, 65, 87.
-- Recorded after 15:50 PT: N128, N227, N205 (green); N113, N084, N156, N207, N214, N149 (red -> half); N108, N112, N127, N013, N139, N041, N045 (half). See PROGRESS.md.
-- In their two checks since 16:17/16:25 PT, not recorded: N148 (`targets/beurling-constructive`), N190(b) (`cantor-sums-pisot`), N097/N098 (`landis-split-potentials`), N174 (`reverse-jensen`), N095 (`upper-tail-finite-smoothness`), N073 (`weakly-correlated-lattice`),
-  N123 (`flotation-homothety-revolution`), N052/N051 (`reflectionless-liouville`), N012 (`bellman-equation-solvability`), N054 for complex measures (`cauchy-pv-zero-density`).
-- Papers final today: `local-asymmetry-sharp`, `invariant-colouring-gap`, `bernstein-extremal-structure`, `busemann-k-intersection`, `cube-poincare-duality`. In the paper audits: `nodal-upper-tail-plane`, `nodal-upper-tail-ensembles` (since 16:32 PT), `almost-intertwiners-singular`, `positivity-volume-analytic`, `busemann-petty-revolution`, `log-integrability-spectra`. A folder in `paper/` whose STATUS.md does not say FINAL is a draft.
+Status at 2026-12-21 17:15 PT:
+- Disks: 46 yellow, 55 green, 87 half, 49 red (counts of the README index). At the start of the run they were 43, 42, 65, 87.
+- Recorded after 16:30 PT: N174, N123, N073, N012 (green); N063, N148 (red -> half); N190 (b), N054 (all complex measures), N095 item (29), N052 item (4) and N051 (half, stronger); a remark on N097/N098 (status unchanged). See PROGRESS.md.
+- In their two checks, not recorded: the sharp form of N148 (`targets/beurling-sharp`), planar bodies homothetic to their body of buoyancy (`targets/buoyancy-homothety-planar`, belongs to N123), and hostile audit B of the half-space theorem for
+  reflectionless measures (`targets/reflectionless-liouville`, Section 5 of `audit_hostile_A.md`; belongs to N052/N051).
+- Papers final today: `local-asymmetry-sharp`, `invariant-colouring-gap`, `bernstein-extremal-structure`, `busemann-k-intersection`, `cube-poincare-duality`, `cauchy-pv-zero-density`. In the paper audits: `nodal-upper-tail-plane`, `nodal-upper-tail-ensembles`, `almost-intertwiners-singular`, `positivity-volume-analytic`, `busemann-petty-revolution`, `log-integrability-spectra`. Being written: `flotation-homothety-symmetric` (N123). A folder in `paper/` whose STATUS.md does not say FINAL is a draft.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
   - N081, red → green: the double logarithm is removed from the local asymmetry bound (`targets/local-asymmetry-sharp/`, 14:26 PT).
