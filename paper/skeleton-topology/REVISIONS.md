@@ -588,3 +588,65 @@ required statement that every check is rigorous.
 - Unchanged: the rest of `code/`; the part of `STATUS.md` before "# Version 2"; the earlier sections of `REVISIONS.md`; the audit
   reports and the auditors' scratch folders.
 - Kept in /tmp only: the build, the two certification runs and the three negative controls.
+
+# Version 3 (22 December 2026, PT): new version
+
+Version 2 is in the git history: `git show b80cef96:paper/skeleton-topology/main.tex` (md5 dfc8bf41a9472a4df3626cd78c689622, 33 pp.). Version 3 has 43 pp.
+Reason: Question 12.5 of Nazarov, Sodin and Volberg, which version 2 left open, is answered, and the second half of Conjecture 1.10 of version 2 (no isthmuses)
+is false. Sources and checksums: `STATUS.md`.
+
+## New in version 3 (numbers of version 3)
+- Theorem 1.5 (Neumann problem with one point sink), Section 2: Lemma 2.1, Proposition 2.2 (identity), Remark 2.3 (other metrics), Proposition 2.4 (classical form),
+  Proposition 2.5 (limits: two sinks, other densities, spherical caps), Remark 2.6 (the constant 1/2 is best possible).
+- Theorem 1.6 (every vertex has degree at least two; no bulb without zeros), Section 4.2 and the proof of the last statement in Section 6.
+- Theorem 1.7 (isthmuses and vertices of degree two occur), Section 5: Lemmas 5.1–5.3 (persistence), Propositions 5.4 and 5.5 (explicit functions), Lemma 5.6,
+  Remark 5.7 (multiply connected domains), Remark 5.8 (a bulb with exactly one zero, computer-assisted; `code/cert_bulb.py`, `code/bulb_one_zero.txt`, `code/cert_bulb.txt`).
+- Theorem 1.13 (every finite plane multigraph is a finite subgraph of K), Section 11.
+- Abstract, Section 1, Section 12 (open problems) are rewritten.
+
+## Removed from version 2 (numbers of version 2)
+- Theorem 1.4(c) (degree one forces a loop saddle), Lemma 3.2(ii), (iii), Proposition 3.3 (zero-free bulbs are trees): replaced by the direct proof of Theorem 1.6 in Section 4.2.
+- Question 1.7 and Conjecture 1.10: Question 1.7 is answered (Theorem 1.7); the second half of the conjecture is false; its first half is now part of the question in Section 12(1).
+- Theorem 1.8 (conditional exclusion of degree one) and all of Section 7 (class of domains, property (H), vector field criterion, star-shaped bulbs): superseded by Theorem 1.5.
+- References [Arn88], [GT01], [Per01].
+
+## Old and new numbers
+| Version 2 | Version 3 |
+|---|---|
+| Definitions 1.1, 1.2, Question 1.3 | the same |
+| Theorem 1.4(a), (b) | the same |
+| Theorem 1.4(c) | removed (contained in Theorem 1.6) |
+| Theorem 1.4(d) | Theorem 1.4(c) |
+| Theorem 1.5 (soft realisation) | Theorem 1.8 |
+| Theorem 1.6 (families) | Theorem 1.9 |
+| Question 1.7 | answered by Theorem 1.7 |
+| Theorem 1.8 | superseded by Theorems 1.6 and 1.7 |
+| Proposition 1.9 | Proposition 1.10 |
+| Conjecture 1.10 | removed; Section 12(1) |
+| Theorem 1.11, Corollary 1.12 | the same |
+| Section 2 (2.1–2.3) | Section 3 (3.1–3.3) |
+| Section 3: Lemma 3.1, Lemma 3.2(i) | Section 4: Lemma 4.1, Lemma 4.2 |
+| Section 4 (4.1–4.3) | Section 6 (6.1–6.3) |
+| Section 5 (5.1–5.4) | Section 7 (7.1–7.4) |
+| Section 6 (6.1–6.8) | Section 8 (8.1–8.8) |
+| Section 7 | removed |
+| Section 8 (8.1–8.10) | Section 9 (9.1–9.10) |
+| Section 9 (numerical evidence) | Section 10 |
+| Section 10 (open problems) | Section 12 |
+
+## Text that is taken over from version 2
+Copied line by line (checked with a program that compares the two files): Section 3; in Section 4 Lemma 4.1, the proof of Theorem 1.4(a), the paragraph after it, the step (iii) ⇒ (ii) of the
+proof of Theorem 1.4(b), and the proof of Theorem 1.4(c); in Section 6 the first paragraph, Lemmas 6.1 and 6.2; Sections 7 and 8; Section 9 except for the edits below; in Section 1 the statements that keep their
+content (Theorems 1.8, 1.9, 1.11, Proposition 1.10, Corollary 1.12).
+
+Edits inside this text:
+- Section 4: a subsection heading; Lemma 4.2 is Lemma 3.2(i) of version 2 with a last sentence and its proof ("In particular, e_s is an isthmus of K"); the proof of (i) ⇔ (ii) ⇒ (iii) of Theorem 1.4(b) now refers to it.
+- Section 6: the proof of the last statement of Theorem 1.6 is inserted before Lemma 6.2; Remark 6.3 is rewritten.
+- Section 9: Figure 1(d) is now Figure 1(e) (three places); "Theorem 1.4(d)" is "Theorem 1.4(c)" (one place); two sentences that related Θ to cut edges are deleted.
+- Section 10: first paragraph (what the theorems now say about the observations), items (i) and (ii) and the last paragraph shortened. No number is new; all numbers were in version 2.
+
+## Code
+- New: `cert_bulb.py`, `bulb_one_zero.txt`, `cert_bulb.txt`.
+- `cert_theta.py`, `cert_theta_W.py`, `cert_tilings.py`, `cert_triangular_theta.py`, `constants.py` and the three programs in `numerics/`: only section and theorem numbers in
+  comments and docstrings are changed (`git diff b80cef96 -- paper/skeleton-topology/code`). `cert_theta.py` (which uses `cert_theta_W.py`), `cert_tilings.py`, `cert_triangular_theta.py` and `constants.py` were run
+  again on 22 December 2026; the outputs agree with the stored ones up to running times. The programs in `numerics/` were not run again.

@@ -759,7 +759,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - NSV §12.4 wording checked in `papers/P037.md`.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for small $N$, low for a full characterization; key difficulty=a realizability theorem needs local surgery of gradient flows of $\log|p|$ minus the spherical weight, with $p$ a polynomial;
   suggested angle=enumerate the skeletons numerically for $N\le6$, formulate the candidate characterization, and prove realizability by structurally stable perturbations of degenerate configurations.
-- Our progress (verified, from `problems.yaml`): N069 — partial; see [sheet](problems/N069-skeletons-realized-for-n-uniform-points-on-the-s/problem.pdf), `targets/sphere-skeletons/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N069 — partial; see [sheet](problems/N069-skeletons-realized-for-n-uniform-points-on-the-s/problem.pdf), `targets/skeleton-sphere-pendant/AUDIT.md`.
 
 ### ATT-ntv-analytic-vs-antianalytic-carleson / P013-Q3: Analytic vs. anti-analytic operator Carleson embeddings
 - Statement: Let $\phi:\mathbb D\to B(H)$ be analytic, with $\dim H=\infty$. Do the analytic and anti-analytic Carleson embedding conditions on $\phi$ (the two operator BMOA classes) coincide?
@@ -1939,7 +1939,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - Web: "gravitational allocation uniform points sphere skeleton possible graphs characterization Question 12.6 Nazarov Sodin Volberg resolved" → 5 (HPZ, PNAS, ICM, ETH notes).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (small $N$) / low (full characterization); key difficulty=finite-dimensional, but the configuration space is large and the answer may be "all connected sphere multigraphs with $N$ faces";
   suggested angle=exhaustive numerics for $N\le6$ (sample configurations, compute critical points and separatrices). Conjecture a characterization, then prove sufficiency by explicit perturbative constructions.
-- Our progress (verified, from `problems.yaml`): N069 — partial; see [sheet](problems/N069-skeletons-realized-for-n-uniform-points-on-the-s/problem.pdf), `targets/sphere-skeletons/AUDIT.md`.
+- 2026-12-22 (PT): status unchanged (STILL OPEN); partial result of this project: for every N ≥ 2 and every Morse–Smale configuration every vertex of the skeleton has degree at least two; for N = 3 the skeleton is almost surely the figure-eight, the theta graph or the digon with a loop (`targets/skeleton-sphere-pendant/AUDIT.md`; earlier: `paper/sphere-skeletons`). Open: whether the digon with a loop occurs for N = 3; N ≥ 4.
+- Our progress (verified, from `problems.yaml`): N069 — partial; see [sheet](problems/N069-skeletons-realized-for-n-uniform-points-on-the-s/problem.pdf), `targets/skeleton-sphere-pendant/AUDIT.md`.
 
 ### P038-Q1: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
 - Statement: Find a single method, ideally the real-variable Hilbert-transform method of Havin–Mashreghi–Nazarov, that proves both:

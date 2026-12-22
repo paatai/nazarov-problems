@@ -12,7 +12,7 @@ Level 1 (statements only). Written in the night of 21–22 December 2026, Pacifi
 | 23:40, 21 Dec | `targets/nodal-variance-lower/blind_statements_B.md` |
 | 23:42, 21 Dec | `targets/nodal-variance-lower/blind_statements_C.md` (second task) |
 
-No other file of the target folder and no other file about nodal counts was opened.
+No other file of the target folder and no other file about nodal counts was opened. The literature search (Section 8) was made after the first complete version of this report and of report C had been saved (01:15 PT, 22 December).
 
 | Claim | Verdict | What is proved here |
 |---|---|---|
@@ -158,9 +158,9 @@ Here 𝕏 is the sphere, |𝕏| = 4πκ². Recall M = ακ² = εκ/L and w = 2�
 (5.1) w²κ³ = 4A₁²α²Lκ³ = 4A₁²ε·M, and wκ² = 2A₁L^{1/2}M.
 
 **The sets.** As h(−x) = (−1)ⁿh(x), the set W is invariant under x ↦ −x. Let W₊ contain exactly one point of every pair {p,−p} ⊂ W (measurably chosen). Let
-J⁰ = {p ∈ W₊ : |h(p)| ≤ α, 𝓜_p}, J = {p ∈ J⁰ : d_±(p,q) ≥ R₀ for all q ∈ W₊∖{p}},
+J⁰ = {p ∈ W₊ : |h(p)| ≤ α, and 𝓜_p or 𝓜_{−p} holds}, J = {p ∈ J⁰ : d_±(p,q) ≥ R₀ for all q ∈ W₊∖{p}},
 B = {p ∈ W₊∖J : d_±(p,q) < R₀ for some q ∈ W₊∖{p}}, I₀ = W₊∖(J∪B).
-Any two different points of J∪I₀ have d_±-distance at least R₀. Let Σ\* = Σ_{p≠q; p,q∈J∪I₀}K(p,q)².
+(For odd n the function h is ≈ −u\* near −p if it is ≈ u\* near p; therefore the "or" in J⁰. At least half of the points counted in Lemma 8(6) correspond to points of J⁰.) Any two different points of J∪I₀ have d_±-distance at least R₀. Let Σ\* = Σ_{p≠q; p,q∈J∪I₀}K(p,q)².
 
 **Lemma 9.** There are absolute constants c₃, c₄ > 0, C_\* and ε₀ ∈ (0,1) such that for ε = ε₀ and all large κ the following event 𝓗 (for f₁) has probability at least c₄: (H1) and (H2) hold, |J| ≥ c₃M, |B|+Σ\* ≤ ε₃|J|, |W₊| ≤ C_\*wκ² and Σ_{p∈W₊}1/λ_p ≤ C_\*wκ².
 
@@ -178,7 +178,7 @@ Choose ε = ε₀ so small that ℙ(Σ\* > ½ε₃c₃M) ≤ c₄. Also ℙ(|B| 
 
 **Conclusion.** Let 𝓗 hold. Fix f₁. Let X_p = g(p) for p ∈ W₊. These are Gaussian variables with 𝔼X_pX_q = K(p,q), 𝔼X_p² = 1. Let σ̂_p = sign(h(p)+αX_p) for p ∈ W₊ and σ̂_{−p} = (−1)ⁿσ̂_p, and
 N̂ = 𝒩_h(σ̂).
-By the Corollary to Lemma 5 all points of J and −J are special. The map x ↦ −x maps Z(h), the discs D(p,s_p) and the arcs of Z(h)∩𝓡 to objects of the same kind. So σ̂_p = τ_p if and only if σ̂_{−p} = τ_{−p}. Hence Lemma 3 gives
+The map x ↦ −x maps Z(h), the discs D(p,s_p) and the arcs of Z(h)∩𝓡 to objects of the same kind. So p is special if and only if −p is special, and by the Corollary to Lemma 5 all points of J and −J are special. As h(−x) = (−1)ⁿh(x), we have τ_{−p} = (−1)ⁿτ_p, so σ̂_p = τ_p if and only if σ̂_{−p} = τ_{−p}. Hence Lemma 3 gives
 (5.2) N̂ = Ψ((X_p)_{p∈I₀∪B}) + 2Σ_{p∈J}1{τ_p(X_p−θ_p) > 0}, θ_p = −h(p)/α ∈ [−1,1].
 Lemma 6, applied to the vectors v_p that represent the variables X_p, gives
 (5.3) Var(N̂ | f₁) ≥ 4c₅|J| ≥ 4c₅c₃M.
@@ -211,10 +211,16 @@ So on an event of probability at least c₄/2 the variables f₁ satisfy (H1)–
 
 **What the method gives.** Exactly n/log n and R/log R. The condition is 𝔼Σ\* ~ (wκ²)²/κ ≤ small·ακ². With the height w = 2A₁α(log κ)^{1/2}, which is needed because the maximum of g has the order (log κ)^{1/2}, this gives ακ log κ ≤ small. If only heights w ~ α had to be controlled, the same proof would give c·n. The number of low saddles that can be used is at most of the order of the dimension 2n+1 of the space of spherical harmonics in any case, because all g(p) are conditioned except those with p ∈ J. So this method cannot give more than order n.
 
-**Where the statements could fail and do not.** (a) On the sphere the saddles come in antipodal pairs with fully dependent signs. This is why d_± and W₊ are used; it only changes constants. (b) Close pairs of low saddles are rare: their expected number is at most a power of log n. (c) First-order (linear) parts of the sum over J could cancel against the other saddles. The proof does not use them. (d) In the plane the boundary circle has near-tangencies with probability O(ε), not o(1); a small probability is enough.
+**Where the statements could fail and do not.** (a) On the sphere the saddles come in antipodal pairs with fully dependent signs. This is why d_± and W₊ are used; it only changes constants. (b) Close pairs of low saddles are rare. The bound used here for the points with a close partner is o(n/log n). (c) First-order (linear) parts of the sum over J could cancel against the other saddles. The proof does not use them. (d) In the plane the boundary circle has near-tangencies with probability O(ε), not o(1); a small probability is enough.
 
 **Numerical checks** (`code_blind_B/check_B.py`, output `check_B.out`; illustration only): the linear system in Lemma 5 has full rank (20 crossing points in the disc of radius 10), and for s₀ = 0.02 the positive cell next to 0 is isolated for h(0) < 0 and joined to the opposite cell for h(0) > 0; the lower bound of Lemma 6 is below Monte Carlo values of 𝔼Var(S|X_I) in three random examples; the variance s² in Lemma 7(b) for n = 5, 20, 60.
 
 **Points to check first.** Lemma 6 (Steps 1 and 3), the order of the constants in Lemma 9 and (5.4), Step 1 of the proof of Lemma 2 (αΛ³η^{-3} → 0 with η = κ^{-3/10}, while κ²Λ²η⁷ → 0).
 
+**Possible refinements (not proved here).** The bad directions in Step 1 of Lemma 6 are counted with the second moment of G−I. With the correlation functions of the low saddles of a higher fixed order one could use higher moments and would lose a smaller power of log n, but not less than (log n)^{1/2} in this way.
+
 **External results used.** Kac–Rice formula with marks and for pairs; interior elliptic estimates; |P_n(cosθ)| ≤ (2/(πn sinθ))^{1/2}; Ehresmann's theorem for manifolds with boundary; Courant's theorem (sphere) and the Faber–Krahn inequality (plane) for a trivial upper bound on an event of tiny probability; the addition theorem for J₀.
+
+## 8. Literature
+
+Searches on 22 December 2026, 01:16–01:18 PT: arXiv (title and abstract; 19 queries around nodal domains, nodal components, component counts of Gaussian fields, variance, random plane waves, random spherical harmonics) and one web search. No result came from a copy of this repository. The closest papers were opened: F. Nazarov, M. Sodin (arXiv:2006.07730): Var N(f_n) ≥ n^σ with an unquantified σ > 0, for regular ensembles on the sphere and for spherical harmonics; D. Beliaev, M. McAuley, S. Muirhead (arXiv:2303.07823, version 2 of October 2025): their survey of known results states for the level 0 of the random plane wave only the lower bound R^η with a small unquantified η; M. McAuley (arXiv:2601.04002, February 2026): the same statement in its introduction. No paper with an explicit exponent at level 0 was found. **Verdict: new as far as I can tell.** The idea to use low saddles and an independent small perturbation is that of Nazarov and Sodin; I knew this idea before. The use of saddles with a small loop, and Lemma 6 in place of a bound for the operator norm of the correlation matrix, are what gives the exponent 1.

@@ -177,12 +177,16 @@ On the sphere |Ω₀| = 4πκ² ≥ 4πn², in the plane |Ω₀| = πR²/4. This
 
 **On the condition ρ > 2j.** It is used in Lemma 5 only. For ρ < 2j there are no such curves: |Ω_γ| ≥ πj²(1−O(κ^{-2})) and the isodiametric inequality give diam γ ≥ 2j−O(κ^{-2}).
 
-**On the size of the upper bound.** The proof gives n² log n. The only possible source of the logarithm is the fourth chaos. If the coefficient E[N_ρ :f(x₀)⁴:] of this chaos does not tend to zero, then log n is sharp. I did not decide this.
+**On the size of the upper bound.** The proof gives n² log n. The only possible source of the logarithm is the fourth chaos. It is a multiple of an integral of type n²∫:f⁴: plus similar terms with derivatives, whose variance has the order n² log n; whether the coefficients combine to a nonzero main term I did not decide.
 
 **On the lower bound for the number of all components.** Section 7 uses that N_ρ is a sum of local terms. For N(f_n) itself the changes at the low saddles are not local, and the argument does not apply.
 
 **Points to check first.** Lemma 3(c); Lemma 4 (the exponent 1/5 in Lemma 2 for the condition (S2)); Lemma 5, both types; Lemma 6(b); the balance in (7.4) (a power of α is gained in both terms of (7.3)).
 
-**Numerical checks** (`code_blind_B/check_C.py`, output `check_C.out`; illustration only): monotonicity of c(r) and the diameters of the loops Γ₁ for four values of ρ; the bounds in Lemma 3(a), (b) for n = 60 and n = 200; sample variances of N_ρ(f_n)/n for ρ = 7 and small n.
+**Numerical checks** (`code_blind_B/check_C.py`, output `check_C.out`; illustration only): monotonicity of c(r) and the diameters of the loops Γ₁ for four values of ρ; the bounds in Lemma 3(a), (b) for n = 60 and n = 200; sample variances of N_ρ(f_n) for ρ = 7 (300 samples each): Var/n² ≈ 0.13, 0.10, 0.11 for n = 16, 24, 36.
 
 **External results used.** The Cauchy–Schwarz type bound for chaos of two subspaces (S. Janson, *Gaussian Hilbert Spaces*, Chapter IV); the addition theorems; interior elliptic estimates; the Faber–Krahn inequality. The Kac–Rice formula is not used in this part.
+
+## 9. Literature
+
+The searches of [B], Section 8, cover this part too. For local functionals (nodal length, number of critical points) of random spherical harmonics variances of the order n² log n in the present scaling are known (I. Wigman; V. Cammarota, D. Marinucci, M. Rossi, I. Wigman), and they come from the fourth chaos. No paper on the variance of the number of nodal components of bounded size was found. **Verdict: new as far as I can tell**; the upper bound is an application of the standard method (chaos decomposition of a local functional), with the truncation in angular modes as the additional point.

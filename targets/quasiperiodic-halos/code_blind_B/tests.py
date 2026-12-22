@@ -13,7 +13,7 @@ rng = np.random.default_rng(7)
 
 def norm(mask, over=4):
     sh = [int(2 ** np.ceil(np.log2(over * s))) for s in mask.shape]
-    f = np.fft.rfftn(mask.astype(float), s=sh)
+    f = np.fft.rfftn(mask.astype(float), s=sh, axes=tuple(range(mask.ndim)))
     w = np.full(f.shape[-1], 2.0); w[0] = 1; w[-1] = 1                      # rfft: weights of the last axis
     return float((np.abs(f) * w).sum() / np.prod(sh))
 
@@ -82,3 +82,33 @@ for name, F, us in (('fractal a=0.3', fractal(0.3), None), ('fractal a=0.6', fra
         v = [(norm(X > u), tree(X > u), tree((X > u).T)) for u in lev if (X > u).any()]
         L2 = log(N) ** 2; row.append(f'N={N}: ' + ' '.join(f'{min(t[i] for t in v) / L2:.3f}' for i in range(3)))
     print('  ', name, '|', ' | '.join(row))
+
+
+print('(C) steps (2), (3): F = max_j (h_j - |x-p_j|)_+ (a = H = 1; the partial maxima G_i are explicit), random shift y')
+for n, N0, J in ((2, 300, 400), (3, 60, 150)):
+    viol2 = viol3 = nodes = 0; worst = 0.0; tight = 9e9
+    for tr in range(12):
+        N = N0 * (1 + rng.random()); y = rng.random(n); p = rng.random((J, n)); h = 0.4 * rng.random(J) ** 5 + 0.01
+        u = float(rng.random() * 0.15 + 0.005); rho = sqrt(n) / N; delta = float(2 * rho + rng.random() * 0.1)
+        rad = int(np.ceil((h.max() + 1) * N)) + 2; ax = np.arange(-int(np.ceil(h.max() * N)) - 2, rad + 1)
+
+        def G(pts, i):                                                     # exact partial maximum
+            out = np.zeros(len(pts))
+            for q, hh in zip(p[:, :i], h): out = np.maximum(out, hh - np.sqrt(((pts - q) ** 2).sum(axis=1)))
+            return out
+        grids = {}
+        for i in range(1, n + 1):
+            g = np.stack(np.meshgrid(*[(ax - y[t]) / N for t in range(i)], indexing='ij'), -1).reshape(-1, i)
+            grids[i] = G(g, i).reshape((len(ax),) * i)
+        S = grids[n] > u; T = {n: S}
+        for i in range(n - 1, 0, -1): T[i] = T[i + 1].any(axis=-1)
+        for i in range(1, n):
+            R = T[i + 1].sum(axis=-1); good = grids[i] > u + delta; nodes += int(T[i].sum())
+            assert not (T[i] & ~(grids[i] > u)).any()                      # step (1)
+            need = 2 * N * delta / 2 - 1
+            if good.any(): viol2 += int((R[good] < need).sum()); tight = min(tight, float(R[good].min() / max(need, 1)))
+            thin = int(((grids[i] > u) & (grids[i] <= u + delta)).sum())
+            M = 400000; lo, hi = -h.max(), 1 + h.max(); X = lo + (hi - lo) * rng.random((M, i)); g = G(X, i)
+            vol = ((g >= u - rho) & (g <= u + delta + rho)).mean() * (hi - lo) ** i
+            err = 5 * (hi - lo) ** i / sqrt(M); viol3 += thin > N ** i * (vol + err); worst = max(worst, thin / (N ** i * vol))
+    print(f'   n={n}: {nodes} nodes; violations of (2): {viol2} (smallest quotient {tight:.3f}); violations of (3): {viol3} (largest quotient {worst:.3f})')

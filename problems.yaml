@@ -2120,7 +2120,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every skeleton is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly at loop saddles; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 critical points in total (sharp for N = 3, 4, 6, 12; partly known for N = 3, 4); for N = 1, 2 the realized skeletons are determined, and for N = 3 the figure-eight and the theta both occur with positive probability; second pass (verified): for N = 3 almost every configuration is Morse–Smale (the no-persistent-saddle-connection lemma holds), the dumbbell never occurs, so the realized skeletons lie within five candidate maps, and one maximum forces the figure-eight; open: whether only the figure-eight and the theta occur for N = 3 (reduced to the absence of saddle connections on an explicit connected parameter region; supported by sampling), and N ≥ 4'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a skeleton never has a vertex of degree one. Let N ≥ 2 and let the configuration be Morse–Smale (all critical points of the potential are nondegenerate and no trajectory joins two saddles). Then every vertex of the skeleton, that is, every local maximum, has degree at least two; and if both descending separatrices of a saddle end at the same point a_i, each of the two domains that they bound contains another point of the configuration (third pass, December 2026). For N = 3 almost every configuration is Morse–Smale, and the skeleton is almost surely one of three maps: the figure-eight, the theta graph or the digon with a loop; the first two occur with positive probability. The reason is a theorem on the Neumann problem: on a simply connected domain of the unit sphere of area at most 2π the solution of ΔV = −k with zero normal derivative and one point sink on the boundary has no critical point (for spherical caps of area larger than 3π this is false). It follows from the inequality |∫(1/η + η̄)ρ dA| < 2∫ρ dA in the unit disc for ρ = |ψ′|²/(1 + |ψ|²)², ψ meromorphic and not constant, ∫ρ dA ≤ π/2. The planar version, for the Gaussian entire function, is problem N068; on the sphere the inequality and the condition on the area are new as far as we can tell. Earlier results (paper final): every skeleton of a Morse–Smale configuration is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly where both descending separatrices of a saddle end at the same point; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 critical points in total (sharp for N = 3, 4, 6, 12; partly known for N = 3, 4); for N = 1, 2 the realized skeletons are determined; for N = 3 all critical points are located, and the dumbbell never occurs. Open: for N = 3, whether the digon with a loop occurs (random samples do not show it); for N ≥ 4, whether almost every configuration is Morse–Smale, and the classification'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: N. A. Tyurin, preprint (2015); the skeleton for N = 2 and for N equally spaced points on a great circle (two vertices joined by N edges)
@@ -2131,20 +2131,31 @@ problems:
     locator: §4, Example
   - label: N. A. Tyurin, Russian Math. Surveys 80 (2025); survey, the cases N = 2 and N = 3
     url: https://doi.org/10.4213/rm10219e
-  target: sphere-skeletons
+  - label: A. Singer, Z. Schuss, D. Holcman, J. Stat. Phys. 122 (2006); asymptotics of the Neumann problem with a small sink on the boundary, on the sphere with a small cap removed (critical points are not discussed)
+    url: https://doi.org/10.1007/s10955-005-8028-4
+    locator: Section 6
+  - label: H. Deng, X. Jiang, X. Yang, J. Zou, preprint (2026), automated assistance disclosed by the authors; no interior critical points for first Neumann eigenfunctions on simply connected domains in an open hemisphere, under a condition on the eigenvalue (a different problem)
+    url: https://arxiv.org/abs/2611.38451
+    locator: Thm 1.1
+  papers:
+  - sphere-skeletons
+  target: skeleton-sphere-pendant
   progress: partial
   result: partial
-  short_title: Skeletons of gravitational allocation for N random points on the sphere
+  short_title: 'Skeletons of gravitational allocation for N random points on the sphere (no vertex of degree one for Morse–Smale configurations; N = 3: at most three maps)'
   keywords:
   - gravitational allocation
   - random points on the sphere
   - basin boundaries
   - critical points
-  - anti-holomorphic dynamics
   - Morse–Smale flows
   - embedded graphs
-  recorded: '2026-12-07 11:07 PT'
-  recorded_commit: 'aaeca029'
+  - Neumann problem
+  - point sink
+  - spherical area
+  - meromorphic functions
+  - anti-holomorphic dynamics
+  recorded: '2026-12-22 01:20 PT'
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$

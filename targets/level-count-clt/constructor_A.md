@@ -21,7 +21,7 @@ $$\mathcal I(\Omega)=\frac1{2\pi}\iint_{\Omega\times\Omega}\frac{dx\,dy}{|x-y|},
 > (c) For $\ell\ne0$: $\displaystyle\lim_{R\to\infty}R^{-3}\operatorname{Var}N_\star(R,\ell)=\mathcal I(\Omega)\,\ell^2\,\nu_\star'(\ell)^2$. For $\ell=0$ the limit is $0$.
 > (d) Let $\ell_1,\dots,\ell_m\in\mathbb R$. The vector $R^{-3/2}\big(N_\star(R,\ell_i)-\mathbb EN_\star(R,\ell_i)\big)_{i\le m}$ converges in law to $2\sqrt{\mathcal I(\Omega)}\,(c_\star(\ell_i))_{i\le m}\,Z$ with one standard normal variable $Z$. In particular, if $\ell\ne0$ and $\nu_\star'(\ell)\neq0$, then $N_\star(R,\ell)$ is asymptotically normal.
 
-*Comments.* (i) For which $\ell$ is $\nu_\star'(\ell)\ne0$? By D. Beliaev, M. McAuley, S. Muirhead (quoted as Proposition 2.20 of their earlier paper in arXiv:1908.10708, before Corollary 2.17) one-sided Dini derivatives of $\nu_{ES}$ are non-zero for $\ell\in(-\infty,0)\cup(0,0.87)\cup[1,\infty)$, and those of $\nu_{LS}$ for $|\ell|\ge1$. So for these levels the variance is of exact order $R^3$ and the central limit theorem holds. (ii) By (d) the counts at different levels are asymptotically fully correlated: all fluctuations of order $R^{3/2}$ come from the single random variable $\int_{R\Omega}(g^2-1)$, the local energy of the wave.
+*Comments.* (i) For which $\ell$ is $\nu_\star'(\ell)\ne0$? By D. Beliaev, M. McAuley, S. Muirhead (Electron. J. Probab. 25 (2020), no. 93, Proposition 2.20, as quoted in arXiv:1908.10708 before Corollary 2.17) the density $\nu_{ES}$ has a positive lower or a negative upper Dini derivative at every $\ell\in(-\infty,0)\cup(0,0.87)\cup[1,\infty)$, and $\nu_{LS}$ at every $\ell$ with $|\ell|\ge1$. By (a) the derivative is then different from $0$. So for these levels the variance is of exact order $R^3$ and the central limit theorem holds. (ii) By (d) the counts at different levels are asymptotically fully correlated: all fluctuations of order $R^{3/2}$ come from the single random variable $\int_{R\Omega}(g^2-1)$, the local energy of the wave.
 
 ## 2. Claim ledger and idea
 
@@ -185,3 +185,59 @@ $$\operatorname{Var}\int_{R\Omega}(g^2-1)dx=2\iint_{(R\Omega)^2}J_0(|x-y|)^2dxdy
 By Proposition 7.4, $\frac12\sum_{L\le L_1}s_L(\ell)\to c_\star(\ell)$. This and (i)–(iii) prove (b). *(c)* follows from (b) and (8.1): the limit is $4\mathcal I(\Omega)c_\star(\ell)^2=\mathcal I(\Omega)\ell^2\nu_\star'(\ell)^2$. For the unit disc $\iint|x-y|^{-1}dxdy=\frac{16\pi}3$ (the electrostatic energy of a uniformly charged disc).
 
 *(d)* By (b) it is enough to show that $R^{-3/2}\int_{R\Omega}(g^2-1)dx$ converges in law to $N(0,4\mathcal I(\Omega))$. The quadratic form $h\mapsto\int_{R\Omega}h^2dx$ on the real part of $\mathcal H$ is of trace class with trace $R^2|\Omega|$; let $\tau_1\ge\tau_2\ge\dots\geq0$ be its eigenvalues. Diagonalizing, $\int_{R\Omega}(g^2-1)dx=\sum_i\tau_i(\zeta_i^2-1)$ in $L^2$ with independent standard normal $\zeta_i$. By Lemma 3.1(e), $\tau_1\le CR$, and $\sum_i\tau_i^2=\frac12\operatorname{Var}\int_{R\Omega}(g^2-1)\sim2\mathcal I(\Omega)R^3$. So $\tau_1^2/\sum_i\tau_i^2\to0$, and the central limit theorem follows from Lyapunov's condition. $\square$
+
+
+---
+
+## 9. Remarks (not part of the claims)
+
+**9.1. The nodal level.** At $\ell=0$ Theorem 1 gives only $\operatorname{Var}N_\star(R,0)=o(R^3)$; for $\star=LS$ this is Theorem B of `targets/nodal-variance-cubic/constructor_A.md`. For the components of bounded size the order is $R^2\log R$ or smaller (`targets/nodal-small-components-clt/`, for spherical harmonics).
+
+**9.2. Random spherical harmonics.** The same proof should give for $f_n$ and $\ell\ne0$ that $\operatorname{Var}N(f_n,\ell)\sim4\pi^2\ell^2\nu_{LS}'(\ell)^2n^3$, with a central limit theorem if $\nu_{LS}'(\ell)\neq0$. There $J_2N$ is exactly $\beta_n(|f_n|^2-2n-1)$, by irreducibility. The estimates for components of size up to $\sqrt n$ then need the local convergence of $f_n$ to $g$ together with the boundedness of the level lines of $g$. This is not written out and not claimed.
+
+**9.3. Universality class.** L. Gass, G. Peccati, M. Stecconi (arXiv:2606.07842v3, December 2026) show that many local observables of the random plane wave (squared field, critical points, geometry of level and excursion sets at non-zero levels), after centering and normalization, converge as random distributions to one fractional Gaussian field. By Theorem 1(b), applied to all convex $\Omega$ at once, the component counts at the levels with $\nu_\star'(\ell)\ne0$ behave in the same way at the scale $R^{3/2}$, although they are not local.
+
+## 10. Match with the sheet, literature, novelty
+
+*N225, Question 2* asks for the asymptotics of the variance of the number of components of the zero set; the sheet also treats the levels $\ell\ne0$ of the random plane wave, where it records $cR^3\le\operatorname{Var}\le C_\gamma R^{10/3+\gamma}$ and asks for the order. Theorem 1 gives the exact asymptotics for every $\ell\neq0$ with $\nu_\star'(\ell)\ne0$, and $o(R^3)$ at the remaining levels. It also removes from the list of open points on the sheet the upper tail question only in the $L^2$ sense: no exponential concentration is claimed.
+
+*Comparison with the questions in* D. Beliaev, M. McAuley, S. Muirhead, *Fluctuations of the number of excursion sets of planar Gaussian fields*, Probab. Math. Phys. 3 (2022) 105–144, arXiv:1908.10708. (Conjecture 2.22, last sentence) for the random plane wave there should be a finite set $\mathcal L$ of levels such that $\operatorname{Var}N(R,\ell)\sim c_{var}(\ell)\,\mathrm{Area}^{3/2}R^3$ with $c_{var}(\ell)>0$ for $\ell\notin\mathcal L$, and $\operatorname{Var}\ll R^3$ for $\ell\in\mathcal L$: true with $\mathcal L=\{0\}\cup\{\ell\ne0:\nu_\star'(\ell)=0\}$; finiteness of $\mathcal L$ is not proved here. The constant depends on the shape of the domain, through $\mathcal I(\Omega)$. (Question 2.23(2)) $\mathcal L$ is exactly the set of critical points of the density together with $0$. (Question 2.24) $c_{var}(\ell)$ is proportional to $(\ell\nu_\star'(\ell))^2$: yes. (Question 2.25) asymptotic normality: yes for $\ell\notin\mathcal L$. (Question 2.26) the order at level $0$: only $o(R^3)$ is shown.
+
+*What was known.* The lower bound $cR^3$ under a condition on Dini derivatives (loc. cit., Theorem 2.15); the upper bound $cR^{7/2}$ (D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. H. Poincaré Probab. Stat. 61 (2025) 713–745, Corollary 2) and $C_\gamma R^{10/3+\gamma}$ (this project). Differentiability of the densities was known under decay of arm probabilities (Electron. J. Probab. 25 (2020), no. 93), which was not available for the plane wave as far as we know. For local functionals (length, area, Euler characteristic, critical points) the analogues of (b)–(d) are known: V. Cammarota, D. Marinucci, I. Wigman (spherical harmonics), L. Gass (arXiv:2501.07356), L. Gass, G. Peccati, M. Stecconi (arXiv:2606.07842). In the introduction of the 2025 paper of Beliaev, McAuley and Muirhead: "one might expect that for the monochromatic random wave the variance has super-volume scaling … for most levels … Again it is unclear whether a CLT holds in this case."
+
+*New as far as we can tell:* Theorem 1. *Searches* (22 December 2026): full texts of arXiv:1908.10708, 2010.11770, 2303.07823, 2601.04002, 2501.07356, 2606.07842; the searches of `catalog/recheck/sweep2_C2.md` for N088, N093, N096, N225 (21 December 2026).
+
+## 11. Steps an auditor should attack hardest
+
+1. Lemma 7.2: the analysis of the jumps at saddle points, for both counts, including components that leave the disc $B_r$, and the use of the *length* (not the diameter) as size, which makes the smooth part of the derivative integrable.
+2. Lemma 7.3: the transfer of the theorem of Muirhead, Rivera and Vanneuville to the field conditioned to have a critical point at height $t$, and the uniformity in $t\in I$.
+3. Lemma 7.1: the identity $s_L(\ell)=-\ell\mu_L'(\ell)$ and its sign.
+4. Proposition 6.2: the second chaos; the comparison of $\int(|a_k|^2-|a_0|^2)$ with $0$; the uniformity in $L\le\sqrt R$.
+5. Lemma 5.1(b): $\sum p_L^2<\infty$, which gives $o(L)$ curves of length $\approx L$ in a disc of radius $L$. This does not use the boundedness of the level lines.
+6. Lemma 4.2: moments of order $\frac52$ of the number of small level curves (no Faber–Krahn bound for islands).
+7. The constants: $\mathcal I(\text{disc})=\frac83$, and (8.1).
+
+## 12. Proposed text for the sheet N225
+
+```latex
+\begin{quote}
+\textbf{Theorem (Q2, random plane wave, levels $\ell\ne0$).} Let $F$ be the random plane wave, $\mathbb E F(x)F(y)=J_0(|x-y|)$, let
+$\Omega$ be a bounded convex open set, and let $N(R,\ell)$ be the number of components of $\{F=\ell\}$, or of $\{F\ge\ell\}$, contained in
+$R\Omega$, with mean density $\nu(\ell)$ per unit area. Then $\nu$ is continuously differentiable on $\mathbb R\setminus\{0\}$, and for
+$\ell\neq0$, as $R\to\infty$,
+\[
+N(R,\ell)-\mathbb EN(R,\ell)=-\frac{\ell\,\nu'(\ell)}2\int_{R\Omega}(F^2-1)\,dx+o_{L^2}(R^{3/2}),\qquad
+\frac{\operatorname{Var}N(R,\ell)}{R^3}\to\frac{\ell^2\nu'(\ell)^2}{2\pi}\iint_{\Omega\times\Omega}\frac{dx\,dy}{|x-y|}.
+\]
+For the unit disc the limit is $\frac83\ell^2\nu'(\ell)^2$. If $\nu'(\ell)\ne0$, then $N(R,\ell)$ is asymptotically normal. At $\ell=0$,
+$\operatorname{Var}N(R,0)=o(R^3)$.
+\end{quote}
+\noindent This proves Conjecture~2.22 of \cite{BMM22} for the random plane wave, except for the finiteness of the exceptional set of levels,
+which is $\{0\}\cup\{\nu'=0\}$, and answers Questions~2.24 and~2.25 there (yes, for the levels outside this set). By \cite{BMM20,BMM22},
+$\nu'(\ell)\ne0$ for $\{F\ge\ell\}$ if $\ell\in(-\infty,0)\cup(0,0.87)\cup[1,\infty)$ and for $\{F=\ell\}$ if $|\ell|\ge1$.
+\emph{Mechanism.} The level curves are split by length, $L=1,2,4,\dots$. The part of size $L\le\sqrt R$ depends locally on about $L$
+Fourier--Bessel modes, so its chaoses of order $\ge3$ contribute $o(R^{3/2})$ to the standard deviation. The second chaos is a multiple of
+$\int(F^2-1)$ up to $o(R^{3/2})$; the coefficients sum up to $-\frac12\ell\nu'(\ell)$ by scaling, and the sum converges by the Kac--Rice formula
+for saddle points with long level components and the boundedness of the level lines at $\ell\ne0$ \cite{MRV23}.
+\emph{Open:} the order of the variance at the exceptional levels, in particular at the nodal level.
+```

@@ -8,3 +8,4 @@ near a great circle: triples 800, saddles 1672, M=1 728, M=2 72, no conclusion 0
 two points close: triples 800, saddles 1296, M=1 648, M=2 0, no conclusion 152, id 8.9e-08, (3.4) 6.7e-05, sign tests 15552, BAD Lemma 3 42, BAD sign 82 | violations: 124
 three points close: triples 800, saddles 1542, M=1 771, M=2 0, no conclusion 29, id 9.9e-10, (3.4) 1.6e-04, sign tests 18504 | violations: 0
 nearly isosceles: triples 1600, saddles 3399, M=1 1401, M=2 199, no conclusion 0, id 1.4e-10, (3.4) 8.0e-08, sign tests 43176 | violations: 0
+nearly equilateral: triples 800, saddles 2102, M=1 298, M=2 502, no conclusion 0, id 3.6e-14, (3.4) 1.6e-11, sign tests 31248 | violations: 0

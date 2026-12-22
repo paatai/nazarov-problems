@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 78 (64 answered positively or constructively, 14 disproved).
 - **Partially solved in this repository:** 83 (the question itself remains open).
 - **Open, with no verified result of this project:** 11 (4 still open in the literature, 3 partially solved by others, 4 of unclear status).
-- **Papers:** 119 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 120 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -77,7 +77,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N066 | partial | Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail is at most C exp(−cN) | partial: exp(−½N² log N − 4N²) ≤ P(N_z ≥ N) ≤ C exp(−cN) for N ≥ 100, with absolute constants C, c > 0. The upper bound is new (December 2026; two independent proofs; before: C exp(−c √N (log N)^(3/2))): the gradient curves from the N boundary saddles to the … | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) |
 | N067 | partial | Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exp(−m^(1+o(1))) | partial: (a) the expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 (paper final). (b) The exponent of the … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
 | N068 | solved | Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (finite sets of basins: yes, no vertex of degree one; finite subgraphs alone: no) | solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log\|f\| − \|z\|²/2, has … | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) (in preparation) |
-| N069 | partial | Skeletons of gravitational allocation for N random points on the sphere | partial: every skeleton is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly at loop saddles; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 … | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) |
+| N069 | partial | Skeletons of gravitational allocation for N random points on the sphere (no vertex of degree one for Morse–Smale configurations; N = 3: at most three maps) | partial: a skeleton never has a vertex of degree one. Let N ≥ 2 and let the configuration be Morse–Smale (all critical points of the potential are nondegenerate and no trajectory joins two saddles). Then every vertex of the skeleton, that is, every local … | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) |
 | N070 | solved | Asymptotic normality of linear statistics of GEF zeros for C¹ test functions | answer YES: for every real Lipschitz function h with compact support that is not identically zero, in particular for h in C¹, the sum of h(a/R) over the zeros a of the Gaussian entire function is asymptotically normal as R → ∞ (proof by bounds for the … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
 | N071 | solved | Normality for Hölder test functions when R^α σ → ∞ | answer YES: let h be real, of class C^α with compact support, 0 < α ≤ 1, and let σ(R)² be the variance of the sum of h(a/R) over the zeros a of the Gaussian entire function; if R^α σ(R) → ∞ as R → ∞, then this sum is asymptotically normal (proof by bounds for … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
 | N072 | solved | Normality for rough test functions of negative smoothness | the answer depends on the meaning of the class C^α for −1 < α < 0, which the source does not define. Let p = 2/\|α\|, and let σ(R)² be the variance of the sum of h(a/R) over the zeros a of the Gaussian entire function. If C^α is replaced by L^p, the sum is … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
@@ -211,6 +211,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/almost-centered-lambda/`
 - `targets/barker-larman-planar-2/`
 - `targets/boundary-doubling-modulus/`
+- `targets/boundary-singular-set-dimension/`
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/` — N118: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
 - `targets/cantor-sums-pisot-2/`
@@ -260,7 +261,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-119 final papers (each passed two independent paper audits), 2502 pages in total.
+120 final papers (each passed two independent paper audits), 2523 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -378,7 +379,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The separated bump theorem: a short proof and extensions](paper/separated-bumps/main.pdf) | N020, N021 | 14 | in preparation |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 43 | in preparation |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |
-| [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) | N181 | 21 | in preparation |
+| [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) | N181 | 21 | final |
 | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) | N181 | 26 | final |
 | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) | N031 | 23 | final |
 | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 34 | final |

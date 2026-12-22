@@ -58,3 +58,14 @@ not analytic in s because of the moduli |f_l| in its damping factor. **Fails.**
 junction. Near a junction the leakage is relatively unbounded (log), so it cannot be absorbed by the MPS weight itself, and
 Ingham absorption of the part within distance r/M of the junction costs (1+log M)/M per junction, while the rest needs
 log M ≤ π(1-ρ₀). So every absorption scheme is linear in the number of junctions. **Fails for unboundedly many junctions.**
+
+## Turning point (about 02:20 PT): the Littlewood part is easy for sets with bounded gaps
+
+**Idea 7 (positive, nonnegative coefficients; test with a windowed sign function).** The function h(t) = sign(t)(1 - 2|t|) on I has
+∫_I h(t) e(μt) dt = (i/(πμ)) (1 - sinc μ), and 1 - sinc μ >= 0 for every real μ. Hence for a_j >= 0 and ANY real frequencies
+λ_1 < ... < λ_N, testing f against -i h(t) e(-λ_1 t) gives
+  ∫_I |Σ a_j e(λ_j t)| dt >= (1/π) Σ_{j>=2} a_j (1 - sinc(λ_j - λ_1)) / (λ_j - λ_1).
+So for 1-separated sets with gaps <= G the Littlewood sum satisfies ∫_I|f| >= (c/G) log N: the "tends to infinity" and
+"c log N" questions are settled on bounded-gap sets (dyadic chains, interleaved cosets, tapered dilations, ...). What remains for
+the Littlewood part is sets with unbounded gaps (where Σ 1/(λ_j - λ_1) can stay bounded). **Survives.** To be checked against the
+literature (JKS, JKSW, JS) and pushed further.

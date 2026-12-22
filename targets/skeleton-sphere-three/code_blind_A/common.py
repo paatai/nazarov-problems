@@ -71,9 +71,10 @@ def normal_form(al, s):
     return w, abs(S2) / 6, -np.prod(w)
 
 
-def separatrix(w_roots, g, d, sign, xi0=None, rtol=1e-11, atol=1e-13, smax=60.0, dense=False):
+def separatrix(w_roots, g, d, sign, xi0=None, rtol=1e-10, tmax=400.0):
     """Descending separatrix of the saddle at infinity (sign=+1: along +R, -1: along -R).
-    Spherical unit speed. Returns (index of the end point or None, trajectory)."""
+    Spherical speed = harmonic mean type distance to A (smooth, exponential approach to the sinks).
+    Returns (index of the end point or None, trajectory)."""
     dmin = min(chord(w_roots[i], w_roots[j]) for i in range(3) for j in range(i))
     if xi0 is None:
         xi0 = 1e-4 * min(1.0, 1.0 / (1 + abs(d)), 1 / (1 + np.max(abs(w_roots))))
@@ -86,15 +87,17 @@ def separatrix(w_roots, g, d, sign, xi0=None, rtol=1e-11, atol=1e-13, smax=60.0,
         N = w * w - g + 2 * g * abs(w) ** 2 - d * np.conj(w)
         P = w ** 3 - 3 * g * w + d
         V = -P * np.conj(N)
-        V = V / abs(V) * (1 + abs(w) ** 2) / 2
+        q = (1 + abs(w) ** 2) / 2
+        speed = 1 / sum(1 / chord(w, r) for r in w_roots)
+        V = V / abs(V) * q * speed
         return [V.real, V.imag]
 
     def hit(t, y):
         w = y[0] + 1j * y[1]
         return min(chord(w, r) for r in w_roots) - 1e-3 * dmin
     hit.terminal = True
-    sol = solve_ivp(rhs, (0, smax), [w0.real, w0.imag], method="DOP853", rtol=rtol, atol=atol,
-                    events=hit, max_step=0.05)
+    sol = solve_ivp(rhs, (0, tmax), [w0.real, w0.imag], method="DOP853", rtol=rtol,
+                    atol=rtol * 1e-3 * min(1.0, dmin), events=hit)
     w = sol.y[0] + 1j * sol.y[1]
     if len(sol.t_events[0]) == 0:
         return None, w
