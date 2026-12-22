@@ -23,6 +23,8 @@ Known and to be used without proof: if T_d has a Gamma-FIID k-colouring, or only
     delta_n = 1 - alpha_n - sigma_n,
     p_n(k) = sum_{i>=k} p_{n-1}(i) (1-pi_n(i)) C(i-1,k-1) sigma_n^{k-1} (beta_n+delta_n)^{i-k}.
 
+We assume that all sigma_n are positive (then all P_n are positive).
+
 *Polynomials.* The set of classes is K={a_n,b_n,c_n,d_n : 1<=n<=J} u {L}. (The class a_n should not be confused with a number.) For y in [0,1]^K and numbers phi_n in [0,1] put
 
     e_n = delta_n y_{a_n} + beta_n y_{b_n},    h_n = 1 - phi_n + phi_n y_{d_n},

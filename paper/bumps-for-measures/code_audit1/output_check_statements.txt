@@ -18,3 +18,18 @@
 4. mu = delta_0, eta_k = 1/k^2, eps = 1: supremum over cubes with k < 400: 7.166
    Cantor pair: sigma(I)/(2/9)^k = 1.800000, <omega>_I<sigma>_I = 1.800000 (9/5 = 1.8)
 5. Lemma 2.5, p = 2: norm / max(B_1, B_2) at most 1.446 in 200 random examples
+6. p = 1.25  depth  5  testing constants (p-th powers) <= 1.108, 1.653
+6. p = 1.25  depth  7  testing constants (p-th powers) <= 1.933, 2.051
+6. p = 1.25  depth  9  testing constants (p-th powers) <= 0.650, 0.746
+6. p = 1.25  depth 11  testing constants (p-th powers) <= 1.341, 1.417
+6. p = 1.50  depth  5  testing constants (p-th powers) <= 0.778, 0.674
+6. p = 1.50  depth  7  testing constants (p-th powers) <= 0.916, 1.044
+6. p = 1.50  depth  9  testing constants (p-th powers) <= 0.726, 1.075
+6. p = 1.50  depth 11  testing constants (p-th powers) <= 1.540, 1.549
+6. p = 1.80  depth  5  testing constants (p-th powers) <= 2.017, 1.760
+6. p = 1.80  depth  7  testing constants (p-th powers) <= 1.145, 1.809
+6. p = 1.80  depth  9  testing constants (p-th powers) <= 0.819, 1.163
+6. p = 1.80  depth 11  testing constants (p-th powers) <= 1.173, 1.449
+   point mass, p = 1.5, theta = 1 + log^+:   10 atoms, condition 1.452, norm^p = 2.605
+   point mass, p = 1.5, theta = 1 + log^+:  100 atoms, condition 1.538, norm^p = 5.698
+   point mass, p = 1.5, theta = 1 + log^+: 1000 atoms, condition 1.546, norm^p = 8.995

@@ -1,0 +1,126 @@
+--- a/main.tex
++++ b/main.tex
+@@ -40,7 +40,7 @@
+ \keywords{Two-weight inequalities, singular measures, bump conditions, Calder\'on--Zygmund operators, sparse operators, testing conditions}
+ 
+ \begin{abstract}
+-Nazarov, Reznikov, Treil and Volberg asked how one can bump general measures in the two-weight problem for Calder\'on--Zygmund operators. The known bump conditions use Orlicz norms of densities, and they make no sense for singular measures. We show that it is enough to bump the averages. Let $\mu$ and $\nu$ be locally finite measures on $\R^n$, possibly singular, and let $\ave\mu_Q=\mu(Q)/|Q|$. If for some $\eps>0$ the numbers $\ave\mu_Q\ave\nu_Q(1+|\log\ave\mu_Q|+|\log\ave\nu_Q|)^{1+\eps}$ are bounded, then every Calder\'on--Zygmund operator is bounded from $L^2(\mu)$ to $L^2(\nu)$. For $\eps=0$ this is false, even if $\mu$ is a point mass. A second condition of this kind contains the Orlicz bumps for densities. For weights and sparse operators such bumps are due to Rahm and Spencer, Li, and Lerner. The main step for measures is a reduction of bounds for Calder\'on--Zygmund operators to bounds for sparse forms, which holds for all locally finite measures and all $1<p<\infty$. The last two sections contain complements: the exact integral condition on the function of the averages, conditions in which only one of the measures is bumped, other exponents, and a converse of the reduction.
++Nazarov, Reznikov, Treil and Volberg asked how one can bump general measures in the two-weight problem for Calder\'on--Zygmund operators. The classical bump conditions use Orlicz norms of densities, and they make no sense for singular measures. We show that it is enough to bump the averages. Let $\mu$ and $\nu$ be locally finite measures on $\R^n$, possibly singular, and let $\ave\mu_Q=\mu(Q)/|Q|$. If for some $\eps>0$ the numbers $\ave\mu_Q\ave\nu_Q(1+|\log\ave\mu_Q|+|\log\ave\nu_Q|)^{1+\eps}$ are bounded, then every Calder\'on--Zygmund operator is bounded from $L^2(\mu)$ to $L^2(\nu)$. For $\eps=0$ this is false, even if $\mu$ is a point mass. A second condition of this kind contains the Orlicz bumps for densities. For weights and sparse operators such bumps are due to Rahm and Spencer, Li, and Lerner. The main step for measures is a reduction of bounds for Calder\'on--Zygmund operators to bounds for sparse forms, which holds for all locally finite measures and all $1<p<\infty$. The last two sections contain complements: the exact integral condition on the function of the averages, conditions in which only one of the measures is bumped, other exponents, and a converse of the reduction.
+ \end{abstract}
+ 
+ \maketitle
+@@ -56,7 +56,7 @@
+ \begin{equation}\label{eq:A2}
+ \sup_Q\ave\mu_Q\ave\nu_Q<\infty
+ \end{equation}
+-is necessary for the boundedness of the vector of the Riesz transforms \cite[Theorem~5.1]{LT}, but it is not sufficient. Therefore one replaces the averages by larger quantities; one ``bumps'' them. For a Young function $\Phi$ let
++is necessary for the boundedness of the vector of the Riesz transforms \cite[Theorem~5.1]{LT}, but it is not sufficient; see Theorem~\ref{thm:onelog}(b) below. Therefore one replaces the averages by larger quantities; one ``bumps'' them. For a Young function $\Phi$ let
+ \[
+ \|f\|_{\Phi,Q}=\inf\Bigl\{\lambda>0\colon\frac1{|Q|}\int_Q\Phi\Bigl(\frac{|f|}\lambda\Bigr)\,dx\le1\Bigr\}.
+ \]
+@@ -163,15 +163,15 @@
+ \end{theorem}
+ 
+ \subsection{Known results}\label{ss:known}
+-\emph{Orlicz bumps.} The sufficiency of \eqref{eq:orlicz} was proved in \cite{NRTV} and, independently and for all $1<p<\infty$, by Lerner \cite{Le13}. Li \cite[Theorem~5.5 and Remark~5.7]{Li} showed that one can replace the Orlicz norms by quotients that are, up to constants, smaller. For $p=2$ these are the numbers $\ave s_Q^2/\|s^{1/2}\|_{A,Q}^2$. So Theorem~\ref{thm:joint} for densities, with the second number in \eqref{eq:Lambda} in place of $\Lambda_Q$, and the comparison with \eqref{eq:orlicz} are due to him. One can also try to bump only one weight at a time. This is the separated bump conjecture of Cruz-Uribe, Reznikov and Volberg \cite{CURV}, which for $p=2$ is the one-sided bump conjecture of \cite{NRV}. Partial results are contained in \cite{CURV,NRV} and in papers of Lacey \cite{La}, Treil and Volberg \cite{TV}, Lacey and Spencer \cite{LS}, and Lerner \cite{Le22}. Recently Zhou \cite{Zh} proved the conjecture for $p=2$ and a class of doubling Young functions, and Pavlov \cite{Pa} proved it for all Young functions and all $1<p<\infty$; both papers are unrefereed preprints. Wu \cite{Wu} (unrefereed preprint) showed that in the separated conditions one cannot use Li's quotients in place of the Orlicz norms. So, for suitable $A$, the product $\Lambda_Q(\mu)\Lambda_Q(\nu)$ in \eqref{eq:joint} cannot be replaced by the sum $\Lambda_Q(\mu)+\Lambda_Q(\nu)$. All these results are for weights, that is, for measures with densities.
++\emph{Orlicz bumps.} The sufficiency of \eqref{eq:orlicz} was proved in \cite{NRTV} and, independently and for all $1<p<\infty$, by Lerner \cite{Le13}. Li \cite[Theorem~5.5 and Remark~5.7]{Li} showed that one can replace the Orlicz norms by quotients that are, up to constants, smaller. For $p=2$ these are the numbers $\ave s_Q^2/\|s^{1/2}\|_{A,Q}^2$. So Theorem~\ref{thm:joint} for densities, with the second number in \eqref{eq:Lambda} in place of $\Lambda_Q$, and the comparison with \eqref{eq:orlicz} are due to him. One can also try to bump only one weight at a time. This is the separated bump conjecture of Cruz-Uribe, Reznikov and Volberg \cite{CURV}, which for $p=2$ is the one-sided bump conjecture of \cite{NRV}. Partial results are contained in \cite{CURV,NRV} and in papers of Lacey \cite{La}, Treil and Volberg \cite{TV}, Lacey and Spencer \cite{LS}, and Lerner \cite{Le22}. Recently Zhou \cite{Zh} proved the conjecture for $p=2$ and a class of doubling Young functions and outlined the general case, and Pavlov \cite{Pa} proved it for all Young functions and all $1<p<\infty$; both papers are unrefereed preprints. Wu \cite{Wu} (unrefereed preprint) showed that in the separated conditions one cannot use Li's quotients in place of the Orlicz norms. So, for suitable $A$, the estimate in Theorem~\ref{thm:joint}(a) fails if the product $\Lambda_Q(\mu)\Lambda_Q(\nu)$ in \eqref{eq:joint} is replaced by the sum $\Lambda_Q(\mu)+\Lambda_Q(\nu)$. All these results are for weights, that is, for measures with densities.
+ 
+ \emph{Entropy bumps} \cite{TV,LS} are defined with the number $\mu(Q)^{-1}\int_QM(\one_Q\mu)\,dx$, where $M$ is the maximal operator. They do not help for singular measures, because this number is infinite if $\mu_\sing(Q)>0$. Indeed, for $t>\ave\mu_Q$ the maximal dyadic subcubes $R$ of $Q$ with $\ave\mu_R>t$ cover $\mu_\sing$-almost all of $Q$ and satisfy $\mu(R)\le2^nt|R|$. So $M(\one_Q\mu)>t$ on a subset of $Q$ of measure at least $\mu_\sing(Q)/(2^nt)$, and this is not integrable in $t$.
+ 
+ \emph{Bumps by the averages.} For weights and sparse operators, conditions with $\psi(\ave\mu_Q)$ were introduced by Rahm and Spencer \cite[Theorem~1.2]{RS}. Lerner \cite[Theorem~4.1]{Le22} relaxed the assumptions on $\psi$ and stated the result for all Calder\'on--Zygmund operators; for measures with densities, Theorem~\ref{thm:onelog}(a) follows from his theorem. He also discusses both numbers in \eqref{eq:Lambda} as examples of one packing property \cite[\S\S3, 5, 6]{Le22}, which is our Lemma~\ref{lem:carleson}. Rahm \cite[\S1]{Ra} points out that such results ``apply to general measures, rather than to measures that are absolutely continuous and have a density''. His theorems are about fractional sparse operators from $L^p$ to $L^q$ with $p<q$. The question of \cite{NRTV} is not mentioned in these papers.
+ 
+-\emph{General measures.} The conditions for $T_\mu$ and arbitrary measures that we found in the literature are of other types. For positive dyadic operators the testing conditions are necessary and sufficient \cite{NTV99,LSUd,Tr,HHL}. For the Hilbert transform there are characterizations by testing conditions and an $A_2$ condition with tails, due to Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSU}, Lacey \cite{L14} and Hyt\"onen \cite{Hy}, after earlier work of Nazarov, Treil and Volberg \cite{NTV10} under a pivotal condition. For positive dyadic operators a post on MathOverflow \cite{Tk} describes, with a sketch of a proof, a characterization by a factorization into two Carleson sequences; \eqref{eq:joint} gives such a factorization.
++\emph{General measures.} The conditions for $T_\mu$ and arbitrary measures that we found in the literature are of other types. For positive dyadic operators the testing conditions are necessary and sufficient \cite{NTV99,LSUd,Tr,HHL}. For the Hilbert transform there are characterizations by testing conditions and an $A_2$ condition with tails, due to Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSU}, Lacey \cite{L14} and Hyt\"onen \cite{Hy}, after earlier work of Nazarov, Treil and Volberg \cite{NTV10} under a pivotal condition. For the vector of the Riesz transforms Li, Shen, Volberg and Wick \cite[Theorem~1.1]{LSVW} (unrefereed preprint of 19~December 2026) characterize the boundedness for all pairs of measures by the two testing conditions on cubes. For positive dyadic operators a post on MathOverflow \cite{Tk} describes, with a sketch of a proof, a characterization by a factorization into two Carleson sequences, and it points out that this leads to many bump conditions; \eqref{eq:joint} gives such a factorization.
+ 
+-\emph{Doubling measures.} If $\mu$ and $\nu$ are doubling, more is known about testing conditions. Together with an $A_2$ condition with tails they characterize the boundedness of the Hilbert transform by the results of \cite{NTV10}, see \cite[\S1]{LSU}, and the boundedness of the vector of the Riesz transforms by a theorem of Lacey and Wick \cite[Theorem~1.4]{LW}. For other elliptic operators with smooth kernels Alexis, Sawyer and Uriarte-Tuero \cite[Theorem~2]{ASU} proved a similar characterization, in which one of the two testing conditions is replaced by a stronger one. Doubling does not make \eqref{eq:A2} sufficient: there are pairs of weights with doubling constants arbitrarily close to that of the Lebesgue measure that satisfy \eqref{eq:A2}, but for which the Hilbert transform is unbounded (Kakaroumpas and Treil \cite[Theorem~1.4]{KT}). Alexis, Luna-Garcia, Sawyer and Uriarte-Tuero \cite[\S7.3]{ALSU} show that a quantity which controls the norms of all sparse operators cannot be equivalent to the norm of an individual Riesz transform in $\R^n$, $n\ge2$, not even for doubling measures.
++\emph{Doubling measures.} If $\mu$ and $\nu$ are doubling, characterizations by testing conditions and an $A_2$ condition with tails were known before: for the Hilbert transform by the results of \cite{NTV10}, see \cite[\S1]{LSU}, and for the vector of the Riesz transforms by a theorem of Lacey and Wick \cite[Theorem~1.4]{LW}. For other elliptic operators with smooth kernels Alexis, Sawyer and Uriarte-Tuero \cite[Theorem~2]{ASU} proved a similar characterization, in which one of the two testing conditions is replaced by a stronger one. Doubling does not make \eqref{eq:A2} sufficient: there are pairs of weights with doubling constants arbitrarily close to that of the Lebesgue measure that satisfy \eqref{eq:A2}, but for which the Hilbert transform is unbounded (Kakaroumpas and Treil \cite[Theorem~1.4]{KT}). Alexis, Luna-Garcia, Sawyer and Uriarte-Tuero \cite[\S7.3]{ALSU} show that a quantity which controls the norms of all sparse operators cannot be equivalent to the norm of an individual Riesz transform in $\R^n$, $n\ge2$, not even for doubling measures.
+ 
+ \emph{Reduction to sparse forms.} Theorem~\ref{thm:transfer} rests on Lerner's pointwise sparse domination theorem \cite{Le16}. For weights, the equivalence of bounds for all Calder\'on--Zygmund operators and bounds for all sparse operators is stated in \cite[Theorem~D]{La}. For doubling measures the reduction is used in \cite[\S7.3]{ALSU}. The pointwise theorem holds almost everywhere with respect to the Lebesgue measure, so singular measures need an additional argument, which we give in Section~\ref{s:transfer}. With the theorem of Liaw and Treil \cite[Proposition~2.12 and Theorem~3.4]{LT} on regularizations of singular integrals this argument can be shortened.
+ 
+@@ -182,7 +182,7 @@
+ 
+ Section~\ref{s:dyadic} contains the dyadic tools. Theorems~\ref{thm:transfer}, \ref{thm:onelog}(a) and \ref{thm:joint} are proved in Sections~\ref{s:transfer}, \ref{s:onelog} and~\ref{s:joint}. Section~\ref{s:examples} contains the examples and the proofs of Theorems~\ref{thm:point} and~\ref{thm:onelog}(b). The complements in Sections~\ref{s:exact} and~\ref{s:converse} are not used for the theorems above.
+ 
+-Constants $C$ may change from line to line; $C(\dots)$ depends only on the quantities in the brackets.
++Constants $C$ may change from line to line; $C(\dots)$ depends only on the quantities in the brackets. The numbers of theorems, formulas and sections of papers that are available on arXiv refer to the arXiv versions.
+ 
+ \section{Dyadic tools}\label{s:dyadic}
+ 
+@@ -538,7 +538,7 @@
+ \end{example}
+ 
+ \begin{remark}\label{rem:invariant}
+-\emph{Why the bump depends on the scale.} Condition \eqref{eq:A2} is invariant under dilations, but the bumps $\psi(\ave\mu_Q)$ are not. This cannot be avoided. Let $\Lambda_Q(\sigma)\in[1,\infty]$ be defined for all measures and cubes with $\sigma(Q)>0$, and suppose that $\sum_{Q\in\cS,\,Q\subset R}\sigma(Q)/\Lambda_Q(\sigma)\le C\sigma(R)$ for all sparse families, as in \eqref{eq:carleson}. If $\Lambda$ is invariant under dilations, then $\Lambda_Q(\delta_0)=L$ for all cubes $Q=[0,2^{-m})^n$, $m\in\Z$. Any $N$ consecutive cubes of this sequence form a sparse family. So $N/L\le C$ for all $N$, and $L=\infty$.
++\emph{Why the bump depends on the scale.} For $t>0$ let $\sigma_t$ be the image of the measure $\sigma$ under $x\mapsto tx$. Condition \eqref{eq:A2} holds for $\mu$ and $\nu$ if and only if it holds for $\mu_t$ and $\nu_t$, but $\ave{\mu_t}_{tQ}=t^{-n}\ave\mu_Q$, and so the bumps $\psi(\ave\mu_Q)$ depend on the scale. This cannot be avoided. Let $\Lambda_Q(\sigma)\in[1,\infty]$ be defined for all measures and cubes with $\sigma(Q)>0$, and suppose that $\sum_{Q\in\cS,\,Q\subset R}\sigma(Q)/\Lambda_Q(\sigma)\le C\sigma(R)$ for all sparse families, as in \eqref{eq:carleson}. If $\Lambda_{tQ}(\sigma_t)=\Lambda_Q(\sigma)$ for all $t$, $Q$ and $\sigma$, then $\Lambda_Q(\delta_0)=L$ for all cubes $Q=[0,2^{-m})^n$, $m\in\Z$. Any $N$ consecutive cubes of this sequence form a sparse family. So $N/L\le C$ for all $N$, and $L=\infty$.
+ \end{remark}
+ 
+ \section{The exact condition on the averages, and other exponents}\label{s:exact}
+@@ -581,7 +581,7 @@
+ 
+ For densities, the testing inequality behind Proposition~\ref{thm:separated}(a), which is Proposition~\ref{prop:sep} below, was conjectured by Lerner \cite[(6.4)]{Le22}. He proved it for the cubes with $\ave\mu_Q\ge1$ if $\psi(t)\le Ce^{\sqrt t}$, and with an additional factor for the other cubes \cite[Theorem~4.1]{Le22}. Before, Rahm and Spencer \cite[Theorem~1.2]{RS} proved it under the stronger assumption $\sum_k\psi(2^k)^{-1/p}<\infty$. For sparse operators and general measures, Proposition~\ref{thm:separated}(a) is the case $\alpha=0$ of \cite[Conjecture~2.1]{Ra}. A different proof for densities is contained in the companion paper \cite{Sep}.
+ 
+-Part (b) of Proposition~\ref{thm:separated} has no analogue for Orlicz bumps. If $\mu=\delta_0$ and $d\nu=|x|^ndx$, then even the numbers $\ave\mu_Q\,\||x|^n\|_{L^\infty(Q)}$ are bounded, but by Theorem~\ref{thm:point}(a) not all $T_\mu$ are bounded, because $\int|x|^{-2n}\,d\nu=\infty$. So a bump on the density of one of the two measures is not sufficient. The averages are different, because \eqref{eq:A2} relates a large average of one measure to a small average of the other one.
++Nazarov, Reznikov, Treil and Volberg also ask whether it is enough to bump one of the two weights \cite[\S5.1]{NRTV}. For $p=2$ and bumps by the averages this is true, by part (b) of Proposition~\ref{thm:separated}. For Orlicz bumps it is false. If $\mu=\delta_0$ and $d\nu=|x|^ndx$, then even the numbers $\ave\mu_Q\,\||x|^n\|_{L^\infty(Q)}$ are bounded, but by Theorem~\ref{thm:point}(a) not all $T_\mu$ are bounded, because $\int|x|^{-2n}\,d\nu=\infty$. The densities $\one_{[0,1)^n}$ of $\mu$ and $(1+|x|)^n$ of $\nu$ have the same properties, because the first Riesz transform of $\one_{[0,1)^n}$ is at least $c|x|^{-n}$ if $2x_1\ge|x|$ and $|x|$ is large; see also \cite{Rem}. So a bump on the density of one of the two measures is not sufficient. The averages are different, because \eqref{eq:A2} relates a large average of one measure to a small average of the other one.
+ 
+ \subsection{The testing inequality}
+ 
+@@ -684,13 +684,13 @@
+ \end{corollary}
+ 
+ \begin{proof}
+-If \eqref{eq:sparsetesting} holds, then $N_p(\mu,\nu)<\infty$ by Lemma~\ref{lem:testing}, and we can apply Theorem~\ref{thm:transfer}. Conversely, let $N_p(\mu,\nu)<\infty$. If we take $f=\one_R$ and the supremum over $g$ in \eqref{eq:form}, we get the first inequality in \eqref{eq:sparsetesting}. The second one follows in the same way.
++If \eqref{eq:sparsetesting} holds, then $N_p(\mu,\nu)<\infty$ by Lemma~\ref{lem:testing}, and we can apply Theorem~\ref{thm:transfer}. Conversely, if all $T_\mu$ are bounded, then $N_p(\mu,\nu)<\infty$ by Proposition~\ref{prop:converse}. If we take $f=\one_R$ and the supremum over $g$ in \eqref{eq:form}, we get the first inequality in \eqref{eq:sparsetesting}. The second one follows in the same way.
+ \end{proof}
+ 
+ \emph{All operators and one operator.} Lacey, Sawyer and Uriarte-Tuero \cite[\S10]{LSU} study the natural probability measure $\omega$ on the middle-third Cantor set and the measures $\sigma=\sum_I(2/9)^{k(I)}\delta_{z_I}$. Here $I$ runs through all construction intervals, $3^{-k(I)}$ is the length of $I$, and $z_I$ is a point in the gap in the middle of $I$. For a suitable choice of the points $z_I$ the Hilbert transform is bounded from $L^2(\sigma)$ to $L^2(\omega)$, and for another choice it is not bounded. For every choice $\omega(I)=2^{-k(I)}$ and $\sigma(I)=\frac95(2/9)^{k(I)}$, so $\ave\omega_I\ave\sigma_I=\frac95$ for all $I$. It follows that $N_2(\omega,\sigma)=\infty$. Indeed, each $I$ lies in a cube $P_I$ of one of the lattices of Lemma~\ref{lem:lattices} with $|P_I|<6|I|$. Since the construction intervals in $I$ have total length $3|I|$, the cubes $P_I$ in one of the lattices form a union of a bounded number of sparse families, up to a bounded multiplicity. So with $f=\one_{[0,1]}$ we would have $\int(\sum_I\ave\omega_I\one_I)^2\,d\sigma\le C\,N_2(\omega,\sigma)^2$. But this integral is at least $\sum_I\ave\omega_I^2\,\sigma(I)=\sum_I\ave\omega_I\ave\sigma_I\,\omega(I)=\frac95\sum_{k\ge0}1$. By Proposition~\ref{prop:converse} not all Calder\'on--Zygmund operators are bounded for these pairs, although the Hilbert transform is bounded for one of them. A sufficient condition for the Hilbert transform alone that covers this pair must use the cancellation of its kernel.
+ 
+ \subsection{Common atoms}
+-If $\mu$ and $\nu$ have a common atom, then \eqref{eq:A2} fails, and none of the conditions above holds. But the truncated operators do not see the diagonal, and this case can be reduced to measures without common atoms. (For the Hilbert transform, general measures with common atoms were treated by Hyt\"onen \cite{Hy}.)
++If $\mu$ and $\nu$ have a common atom, then \eqref{eq:A2} fails, and none of the conditions above holds. But the truncated operators do not see the diagonal, and this case can be reduced to measures without common atoms. (See also \cite[\S3.3]{LT}. For the Hilbert transform, general measures with common atoms were treated by Hyt\"onen \cite{Hy}, and for the vector of the Riesz transforms in \cite{LSVW}.)
+ 
+ \begin{proposition}\label{prop:atoms}
+ Let $1<p<\infty$, let $\mu$ and $\nu$ be measures, and let $T$ be a Calder\'on--Zygmund operator. Suppose that $\sup_{\delta>0}\|T_{\mu',\delta}\|_{L^p(\mu')\to L^p(\nu')}\le N$ for all restrictions $\mu'=\mu|_Y$ and $\nu'=\nu|_Z$ to Borel sets $Y$, $Z$ that have no common atoms. Then $\sup_{\delta>0}\|T_{\mu,\delta}\|_{L^p(\mu)\to L^p(\nu)}\le6N$.
+@@ -707,7 +707,7 @@
+ So Theorem~\ref{thm:onelog}(a) holds for all measures if $K_\eps(\mu,\nu)$ is replaced by the supremum of $K_\eps(\mu|_Y,\nu|_Z)$ over all pairs of Borel sets $Y$, $Z$ for which $\mu|_Y$ and $\nu|_Z$ have no common atoms.
+ 
+ \subsection{Open points}\label{ss:open}
+-(1) If the condition of Theorem~\ref{thm:onelog}, Theorem~\ref{thm:joint} or Proposition~\ref{thm:theta} holds, then $\ave\mu_Q\ave\nu_Q$ tends to $0$ along the dyadic cubes $Q$ that shrink to $x$, for almost every $x$ with respect to $\mu_\sing$ and $\nu_\sing$. By Corollary~\ref{cor:testing}, a pair for which all Calder\'on--Zygmund operators are bounded from $L^2(\mu)$ to $L^2(\nu)$ satisfies
++(1) If the condition of Theorem~\ref{thm:onelog}, Theorem~\ref{thm:joint} or Proposition~\ref{thm:theta} holds, then $\ave\mu_Q\ave\nu_Q$ tends to $0$ along the dyadic cubes $Q$ that shrink to $x$, for almost every $x$ with respect to $\mu_\sing$ and $\nu_\sing$. By Corollary~\ref{cor:testing}, a pair without common atoms for which all $T_\mu$ are bounded from $L^2(\mu)$ to $L^2(\nu)$ satisfies
+ \[
+ \sum_{Q\in\cS,\,Q\subset R}\ave\mu_Q\ave\nu_Q\,\mu(Q)\le C\,\mu(R)
+ \]
+@@ -734,6 +734,9 @@
+ \bibitem{Sep}
+ Curated by Paata Ivanisvili, \emph{The separated bump theorem: a short proof and extensions}, companion preprint, 2026.
+ 
++\bibitem{Rem}
++Curated by Paata Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and coauthors}, companion preprint, 2026.
++
+ \bibitem{HHL}
+ T.~S.~H\"anninen, T.~P.~Hyt\"onen, and K.~Li, \emph{Two-weight $L^p$-$L^q$ bounds for positive dyadic operators: unified approach to $p\le q$ and $p>q$}, Potential Anal. \textbf{45} (2016), no.~3, 579--608, \href{https://doi.org/10.1007/s11118-016-9559-9}{doi:10.1007/s11118-016-9559-9}; arXiv:1412.2593.
+ 
+@@ -771,11 +774,14 @@
+ A.~K.~Lerner, \emph{On pointwise estimates involving sparse operators}, New York J. Math. \textbf{22} (2016), 341--349; arXiv:1512.07247.
+ 
+ \bibitem{Le22}
+-A.~K.~Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc. Amer. Math. Soc. \textbf{150} (2022), no.~3, 1197--1208, \href{https://doi.org/10.1090/proc/15712}{doi:10.1090/proc/15712}; arXiv:2008.05866. The numbers of formulas and sections refer to the arXiv version.
++A.~K.~Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc. Amer. Math. Soc. \textbf{150} (2022), no.~3, 1197--1208, \href{https://doi.org/10.1090/proc/15712}{doi:10.1090/proc/15712}; arXiv:2008.05866.
+ 
+ \bibitem{Li}
+ K.~Li, \emph{Two weight inequalities for bilinear forms}, Collect. Math. \textbf{68} (2017), no.~1, 129--144, \href{https://doi.org/10.1007/s13348-016-0182-2}{doi:10.1007/s13348-016-0182-2}; arXiv:1511.07250.
+ 
++\bibitem{LSVW}
++J.~Li, C.-Y.~Shen, A.~Volberg, and B.~D.~Wick, \emph{Two-weight {$T1$} theorem for the {R}iesz transform}, unrefereed preprint (2026), arXiv:2612.32079.
++
+ \bibitem{LT}
+ C.~Liaw and S.~Treil, \emph{Regularizations of general singular integral operators}, Rev. Mat. Iberoam. \textbf{29} (2013), no.~1, 53--74, \href{https://doi.org/10.4171/RMI/712}{doi:10.4171/RMI/712}; arXiv:1010.6184.
+ 
+@@ -798,7 +804,7 @@
+ C.~P\'erez, \emph{On sufficient conditions for the boundedness of the Hardy--Littlewood maximal operator between weighted $L^p$-spaces with different weights}, Proc. London Math. Soc. (3) \textbf{71} (1995), no.~1, 135--157, \href{https://doi.org/10.1112/plms/s3-71.1.135}{doi:10.1112/plms/s3-71.1.135}.
+ 
+ \bibitem{Ra}
+-R.~Rahm, \emph{Off-diagonal two weight bumps for fractional sparse operators}, Anal. Math. \textbf{49} (2023), no.~1, 253--259, \href{https://doi.org/10.1007/s10476-023-0204-8}{doi:10.1007/s10476-023-0204-8}; arXiv:2101.02123. The numbers of statements refer to the arXiv version.
++R.~Rahm, \emph{Off-diagonal two weight bumps for fractional sparse operators}, Anal. Math. \textbf{49} (2023), no.~1, 253--259, \href{https://doi.org/10.1007/s10476-023-0204-8}{doi:10.1007/s10476-023-0204-8}; arXiv:2101.02123.
+ 
+ \bibitem{RS}
+ R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for the two-weight boundedness of sparse operators}, Israel J. Math. \textbf{223} (2018), no.~1, 197--204, \href{https://doi.org/10.1007/s11856-017-1613-9}{doi:10.1007/s11856-017-1613-9}; arXiv:1609.08214.

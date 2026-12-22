@@ -1,0 +1,6 @@
+s=1.200 kappa=1.600: Q direct = 0.551422, Mellin sum (l<=11) = 0.420708, ratio 0.76295; first parts [0.18619 0.15345 0.05642 0.018  ]
+s=1.300 kappa=1.000: Q direct = 0.579478, Mellin sum (l<=11) = 0.423202, ratio 0.73032; first parts [0.15225 0.19194 0.05749 0.01618]
+s=1.100 kappa=0.400: Q direct = 0.683196, Mellin sum (l<=11) = 0.463408, ratio 0.67829; first parts [0.1507  0.24254 0.0539  0.01267]
+s=1.250 kappa=1.450: Q direct = 0.554185, Mellin sum (l<=11) = 0.414579, ratio 0.74809; first parts [0.17076 0.16255 0.05714 0.01774]
+    P: min over grid of normalised beta_l(xi) = 2.912e-22 at d=30 s=1.020 kappa=0.020
+ notP: min over grid of normalised beta_l(xi) = -1.000e+00 at d=13 s=6.056 kappa=0.020

@@ -1,0 +1,59 @@
+--- a/main.tex
++++ b/main.tex
+@@ -187,7 +187,7 @@
+ This is known in substance; see Remark~\ref{rem:known}. In Corollary~\ref{cor:inner} we derive from it bounds for the logarithmic capacity that hold without a bound for the mass, for sets $E$ that are not too close to the circle.
+ 
+ \subsection{Idea of the proof, and the interval}\label{sec:idea}
+-Let $K\subset E$ be compact, let $L=\log(1/\cpt K)$, and let $p$ be the equilibrium potential of $K$. So $p(z)=\int\log\frac1{|z-y|}\,dw(y)$ with a probability measure $w$ on $K$, and $p\le L$ on $\C$.
++Let $K\subset E$ be compact with $\cpt K>0$, let $L=\log(1/\cpt K)$, and let $p$ be the equilibrium potential of $K$. So $p(z)=\int\log\frac1{|z-y|}\,dw(y)$ with a probability measure $w$ on $K$, and $p\le L$ on $\C$.
+ 
+ The bound $\mu(\C)\le1$ is used only once: it gives $u(z)\le\log^+|z|$ for all $z\in\C$. So $u\le R$ on the circle $|z|=1+R$, and $p\le\log(1/R)$ there. By the maximum principle, $u\le-c\delta$ at all points of $\D$ at which $p\ge T$, where $T$ is $cL+(1-c)\log(1/R)$ plus an error term. This term is bounded if $R$ is at most of the order $\delta/L$.
+ 
+@@ -411,7 +411,7 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:poly}]
+-Let $\zeta_1,\dots,\zeta_j$, $j\le n$, be the zeros of $P$ and $b\ne0$ its leading coefficient. Then $\frac1n\log|P|=U_\mu-M$, where $\mu=\frac1n\sum_i\delta_{\zeta_i}$ has mass $j/n\le1$ and $M=-\frac1n\log|b|$. Apply Theorem~\ref{thm:main}.
++Let $\zeta_1,\dots,\zeta_j$, $j\le n$, be the zeros of $P$, counted with multiplicity, and let $b\ne0$ be its leading coefficient. Then $\frac1n\log|P|=U_\mu-M$, where $\mu=\frac1n\sum_i\delta_{\zeta_i}$ has mass $j/n\le1$ and $M=-\frac1n\log|b|$. Apply Theorem~\ref{thm:main}.
+ \end{proof}
+ 
+ \section{The examples}\label{sec:examples}
+@@ -480,7 +480,7 @@
+ \[
+ G(z,y)=\log\Bigl|\frac{1-\bar yz}{z-y}\Bigr|>0
+ \]
+-be the Green function of $\D$. For a measure $\lambda$ on a compact subset of $\D$ let $G\lambda(z)=\int G(z,y)\,d\lambda(y)$ and $I_G(\lambda)=\int G\lambda\,d\lambda$. For a compact set $K\subset\D$ let $\VD(K)$ be the infimum of $I_G(\lambda)$ over the probability measures on $K$, and let $\capD K=e^{-\VD(K)}$. For an arbitrary set $F\subset\D$ let $\capD F=\sup\{\capD K:K\subset F\text{ compact}\}$. The number $1/\VD(K)$ is, up to normalization, the capacity of the condenser $(\D,K)$. We use the following facts.
++be the Green function of $\D$. For a measure $\lambda$ on a compact subset of $\D$ let $G\lambda(z)=\int G(z,y)\,d\lambda(y)$ and $I_G(\lambda)=\int G\lambda\,d\lambda$. For a compact set $K\subset\D$ let $\VD(K)$ be the infimum of $I_G(\lambda)$ over the probability measures on $K$, and let $\capD K=e^{-\VD(K)}$. For an arbitrary set $F\subset\D$ let $\capD F=\sup\{\capD K:K\subset F\text{ compact}\}$ and $\VD(F)=\log(1/\capD F)$; for compact sets this agrees with the first definition. The number $1/\VD(K)$ is, up to normalization, the capacity of the condenser $(\D,K)$. We use the following facts.
+ \begin{enumerate}
+ \item[(G1)] A compact set $K\subset\D$ with $\VD(K)<\infty$ carries a probability measure $\lambda$ with $I_G(\lambda)=\VD(K)$ and $G\lambda\le\VD(K)$ on $\D$ \cite[Chapter~II, \S5]{ST}.
+ \item[(G2)] Let $\lambda$ be a measure on a compact subset of $\D$. Then $G\lambda$ is a positive superharmonic function on $\D$, it is harmonic outside $\supp\lambda$, $-\frac1{2\pi}\Delta(G\lambda)=\lambda$, and $G\lambda(z)\to0$ as $|z|\to1$. If $\supp\lambda\subset\Dc(0,s)$, $0<s<1$, then the mean of $G\lambda$ over the circle $|z|=s$ is $\lambda(\D)\log(1/s)$. (By (F4) the mean of $\log|z-y|$ over this circle is $\log s$ for $|y|\le s$, and the mean of the harmonic function $\log|1-\bar yz|$ is its value $0$ at $z=0$.)
+@@ -509,7 +509,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{rem:known}
+-Theorem~\ref{thm:green} says that $t\mapsto t/\VD(A_t)$ is a nonincreasing function on $(0,\infty)$. Inequalities of this type are known in pluripotential theory. For a bounded hyperconvex domain $\Omega\subset\C^n$, a function $\psi$ in Cegrell's class $\mathcal F(\Omega)$ and $s,t>0$,
++Theorem~\ref{thm:green} says that $t\mapsto t/\VD(A_t)$ is a nonincreasing function on $(0,\infty)$ with values in $[0,\infty]$. Inequalities of this type are known in pluripotential theory. For a bounded hyperconvex domain $\Omega\subset\C^n$, a function $\psi$ in Cegrell's class $\mathcal F(\Omega)$ and $s,t>0$,
+ \[
+ t^n\,\mathrm{Cap}_\Omega\{\psi<-s-t\}\le s^n\,\mathrm{Cap}_\Omega\{\psi<-s\},
+ \]
+@@ -561,7 +561,7 @@
+ If $(u,E,\delta)$ is an admissible triple and $0<\lambda\le1$, then $(\lambda u,E,\lambda\delta)$ is an admissible triple with the same set $\{\lambda u\le-c\lambda\delta\}=A_{c\delta}$. So small values of $\delta$ correspond to large masses. If no bound for $\mu(\C)$ were assumed, then one could take every $\lambda>0$, and by Corollary~\ref{cor:ideal}(ii) no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ would hold, for any fixed value of $\delta$.
+ 
+ \subsection{One atom}\label{sec:atom}
+-The following observation shows how the mass limits the depth of $u$ near a point. Let $u=U_\mu-M$ with $\mu(\C)\le1$ and $u\le0$ on $\D$, and suppose that $\mu$ has an atom of mass $m>0$ at a point $a\in\D$. Then the subharmonic function $v(z)=u(z)-m\log|z-a|$ satisfies
++The following observation shows how the mass limits the depth of $u$ near a point. Let $u=U_\mu-M$ with $\mu(\C)\le1$ and $u\le0$ on $\D$, and suppose that $\mu$ has an atom of mass $m>0$ at a point $a\in\D$. Let $v=U_{\mu-m\delta_a}-M$. This function is subharmonic on $\C$, $u(z)=m\log|z-a|+v(z)$, and
+ \[
+ v(a)\le m\log\frac em .
+ \]
+@@ -573,9 +573,9 @@
+ 
+ \emph{Constants.} For fixed $c$ and $\delta$ let $\Phi(\eps)$ be the infimum of $\cpt A_{c\delta}$ over all admissible triples $(u,E,\delta)$ with $\cpt E=\eps$. By Theorem~\ref{thm:order}, the quotient of $\Phi(\eps)$ and $\eps^c(\delta/\log(1/\eps))^{1-c}$ lies between two positive absolute constants if $\eps$ is small in terms of $c$ and $\delta$. Does this quotient have a limit as $\eps\to0$, and what is the limit? For the functions of Section~\ref{sec:examples} in place of the infimum the limit is $4^{1-c}$, by \eqref{eq:capAt}.
+ 
+-If $c\delta<\rho(\delta,\eps)$, then the two bounds in Theorem~\ref{thm:order} differ by a factor of the order $1/c$. For the functions of Section~\ref{sec:examples} this factor is really present, for example if $\delta=m\le c$. We expect that it can be removed with other examples, in which many small atoms near the circle replace the single atom, but we have not carried this out.
++If $c\delta<\rho(\delta,\eps)$, then the two bounds in Theorem~\ref{thm:order} differ by a factor of the order $1/c$. For the functions of Section~\ref{sec:examples} this factor is really present, for example if $\delta=m\le c$. We expect that it can be removed with other examples, in which many small atoms near the circle replace the single atom, but we do not prove this here.
+ 
+-\emph{Area.} Suppose that $E$ has positive area $|E|$. What is the best lower bound for the area of $A_{c\delta}$? Since the sets $A_t$ of Section~\ref{sec:examples} are discs, these examples lose a factor of the order $(\delta/\log(1/|E|))^{2(1-c)}$ against $|E|^c$, for fixed $c$ and $\delta$. Proposition~\ref{prop:spread} and the stopping time argument of \cite[Section~3]{Iv} suggest that this is the right order. We have not carried this out either.
++\emph{Area.} Suppose that $E$ has positive area $|E|$. What is the best lower bound for the area of $A_{c\delta}$? Since the sets $A_t$ of Section~\ref{sec:examples} are discs, these examples lose a factor of the order $(\delta/\log(1/|E|))^{2(1-c)}$ against $|E|^c$, for fixed $c$ and $\delta$. Proposition~\ref{prop:spread} and the stopping time argument of \cite[Section~3]{Iv} suggest that this is the right order. We do not prove this here either.
+ 
+ \emph{Other sets.} The proof of Theorem~\ref{thm:main} uses two properties of the set $\Omega=\overline\D$. First, the Green function $g_\Omega$ of $\C\setminus\Omega$ with pole at infinity satisfies $g_\Omega(z)\le\operatorname{dist}(z,\Omega)$. Second, mass near $\Omega$ can be moved into $\Omega$ at a bounded cost. For which compact sets $\Omega$ is there an inequality like \eqref{eq:main}, with $\Omega$ in place of $\D$, with a constant $k(\Omega)$ and with the exponent $\beta(1-c)$ in place of $1-c$, and what is the best number $\beta$? If $g_\Omega(z)\le C\operatorname{dist}(z,\Omega)^\alpha$, then the first part of the proof leads to $\beta=1/\alpha$. For length on an interval and fixed $\delta$, where $\alpha=\frac12$, the number $\beta=2$ is the right one \cite{Iv}. One can ask the same question for the unit ball of $\C^n$ and plurisubharmonic functions of logarithmic growth.
+ 

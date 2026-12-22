@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 - Audited file: `main.tex`, draft 1, 14 pages, md5 `3cad5455de7355e494a0af7f3a149263` (the same at the start and at the end of the audit). Tuesday 22 December 2026, 03:01–03:37 PT.
 - **Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 12.** No theorem, no proof and no number has to be changed. The findings concern credit (1–5), precision of three statements in the introduction and the abstract (6, 7), locators and wording (8–12).
 - `code_audit2/fixes.diff` (md5 `372d3d244b58a3cfed43ec64a541c91d`) contains all replacements; use it with `patch -p1` in the paper folder. Tested on a copy: 15 pages, three runs, no warnings, no undefined references, no overfull or underfull boxes.
-- Three optional additions with complete proofs, each in its own diff, relative to the text after `fixes.diff` (Section 5). They need a second check before they are used.
+- Four optional additions with complete proofs (Section 5). They need a second check before they are used. **The most important one is number 4: for one-sided level sets, the form of the source, the two constants are equal for every single weight.** The paper asks this in Section 1.5 and says "We do not know the answer"; the proof is one page and uses no rearrangement.
 - Not opened: the report and the folder of the first paper auditor.
 
 ## 1. Theorems and proofs, line by line
@@ -111,23 +111,35 @@ Search for earlier work on the question with weights: citations of [NRVV15], [NR
 - Theorem 1 for complements of open intervals and half-lines: the change of variables multiplies φ by the same factor, and for (a, ∞) one also replaces ε by −ε.
 - Lemma 4.1: the infimum in the definition of V_J is taken over a non-empty set, because −m_J|ξ| belongs to 𝒢_J.
 - "The value functions" in the abstract: the paper proves only g_J ≤ −V_J, and calls V the negative of the smallest cost "roughly speaking". In fact g_J = −V_J (optional addition 3), so the word is correct.
-- Section 1.5 is accurate. For two-piece weights and one-sided level sets the two constants of a single weight agree (numerically, and by a short monotonicity argument); I did not look at more general weights systematically.
+- Section 1.5: the question about a single weight has a positive answer for one-sided level sets (optional addition 4). For the quasi-norm I found no difference between the two classes for two-piece weights (numerically); this part stays open.
+- Two numbered displays, (1.8) and (2.4), are never referred to; harmless.
 
 ## 5. Optional additions (each needs a second check)
 
-All three were compiled separately and together (16 pages, no warnings).
+`code_audit2/optional_additions.py IN.tex OUT.tex 1 2 3 4` applies any subset to the text after `fixes.diff` by exact replacement; the order does not matter. The diffs show the single additions and all four together, relative to the text after `fixes.diff`; some of them change the same line, so use the script to combine them. Every version was compiled without warnings (15 or 16 pages; all together 18 pages).
 
-1. `optional_1_onesided_example.diff`: **the weight also has to be rearranged for one-sided level sets**, that is, for the form of the question in the source. New Proposition 7.2: w = 1 on I₋, w = 3/2 on I₊, means ⟨φ⟩ = 2, ⟨ψ⟩ = −3, Π₁ = |I|⁻¹(w{ψ ≥ 1} − ∫|φ|w). With signs Π₁ ≤ −9/16 − 3√6/8 = −1.4810…; with multipliers in [−1,1] (first multiplier 1/3) every number below −59/40 = −1.475 is exceeded. The proof has the pattern of Proposition 7.1 with f₁ = 1 − (b−a) for a ≤ 0, (1−a)(1−b) for 0 < a, b ≤ 1, (b−a)(1/b − 1) for a > 0, b > 1, where a = min(p,q), b = max(p,q). With this addition the original sentence of the abstract is correct for both kinds of level sets.
-2. `optional_2_boundary_points.diff`: **Theorem 3 on the whole domain of [NRVV18], including x_3 = |x_1|x_5.** One paragraph: at such points φ ≥ 0 (for x_1 > 0) lives on {w = x_5}; Theorem 1 gives signs with a cost that is too large by δ; one removes the part of φ̃ of mass O(δ) that is negative or lies on {w̃ > x_5}, which changes ψ̃ by less than √δ outside a set of measure O(√δ) (weak-type inequality for the Lebesgue measure), and one uses that the Bellman function for signs is continuous in (x_1, x_2) on this part of the boundary, because it is separately concave in x_2 ± x_1. It replaces finding 6.
-3. `optional_3_value_function.diff`: remark after Lemma 4.1 that **g_J = −V_J**, with a proof by induction (nine lines). It justifies the word "value functions" in the abstract.
+**4. A single weight, one-sided level sets** (`optional_4_single_weight.diff`; new Theorem 4 and new Section 6). *Let w be a weight on I with [w]_{A_1(I)} < ∞, and let c_ℰ(w) be the best constant in (1.1) for this w. Then c_{[−1,1]}(w) = c_{±1}(w). The same holds on the line for every dyadic A_1 weight.* This contains the first half of Theorem 2, with a proof that needs neither the rearrangement nor convexity.
+- Idea: for a node J and a linear functional ℓ(P) = αp + βq with α + β ≥ 0 let h_J(ℓ) be the supremum of ℓ(P) over the starts P of strategies with signs (without waiting steps), cost at most 1 and defect tending to 0. Claim: ℓ(P_J) ≤ h_J(ℓ)⟨|φ|w⟩_J for every pair (φ, ψ) with multipliers in [−1,1]; for J = I and ℓ(P) = p + q = 1 − y this is the theorem. Induction step: if ℓ(P) > hc for the parent, then ℓ(P_±) − hc_± have a positive sum; the child with the positive term has both coordinates positive, so one can rescale it until the two end points have the same second (or first) coordinate q; for a common coordinate q the positivity of the sum is a statement ℓ′(P_+) > qhc_+ with another functional ℓ′ of the same kind, so the induction hypothesis gives a strategy with signs for one child, and then for the other.
+- Control: exact linear programs for random weights with 2, 4 and 8 pieces, random sets T and random ℓ (`single_weight_lp.py`, 180 cases): the values for signs and for multipliers agree up to 10⁻¹⁵. If both means are prescribed, they differ in 19 of 80 random cases, by up to 15 percent (`single_weight_control.py`); so the theorem does not contradict the examples.
+- If it is accepted, the sheet N026 ("Not addressed: whether the two best constants agree for each fixed weight") and Section 1.5 change.
 
-## 6. Files
+**1. The weight also has to be rearranged for one-sided level sets** (`optional_1_onesided_example.diff`), if both means are prescribed as in Theorem 1. New Proposition 7.2: w = 1 on I₋, w = 3/2 on I₊, ⟨φ⟩ = 2, ⟨ψ⟩ = −3, Π₁ = |I|⁻¹(w{ψ ≥ 1} − ∫|φ|w). With signs Π₁ ≤ −9/16 − 3√6/8 = −1.4810…; with multipliers in [−1,1] (first multiplier 1/3) every number below −59/40 = −1.475 is exceeded. The proof has the pattern of Proposition 7.1 with the function 1 − (b−a) for a ≤ 0, (1−a)(1−b) for 0 < a, b ≤ 1, (b−a)(1/b − 1) for a > 0, b > 1, where a = min(p,q), b = max(p,q). With this addition the original sentence of the abstract is correct for both kinds of level sets.
 
-| File | md5 |
+**2. Theorem 3 on the whole domain of [NRVV18], including x_3 = |x_1|x_5** (`optional_2_boundary_points.diff`). One paragraph: at such points φ ≥ 0 (for x_1 > 0) lives on {w = x_5}; Theorem 1 gives signs with a cost that is too large by δ; one removes the part of φ̃ of mass O(δ) that is negative or lies on {w̃ > x_5}, which changes ψ̃ by less than √δ outside a set of measure O(√δ) (weak-type inequality for the Lebesgue measure), and one uses that the Bellman function for signs is continuous in (x_1, x_2) on this part of the boundary, because it is separately concave in x_2 ± x_1. It replaces finding 6.
+
+**3. Remark after Lemma 4.1: g_J = −V_J** (`optional_3_value_function.diff`), with a proof by induction. It justifies the word "value functions" in the abstract.
+
+## 6. Files in `code_audit2/`
+
+| File | md5 or content |
 |---|---|
-| `code_audit2/fixes.diff` | 372d3d244b58a3cfed43ec64a541c91d |
-| `code_audit2/optional_1_onesided_example.diff` | 30bf2fbff04caa63e77db76243098415 |
-| `code_audit2/optional_2_boundary_points.diff` | 03eb8d2453377b5114e244323273bfbf |
-| `code_audit2/optional_3_value_function.diff` | 4e4d7e84be985b5e4248483c9a475f36 |
-| `code_audit2/check_examples.py`, `check_examples.log` | exact checks for Proposition 7.1 and for optional addition 1 |
-| `code_audit2/lattice_prop46.c`, `lattice_prop46.log` | lattice test of Proposition 4.6 |
+| `fixes.diff` | 372d3d244b58a3cfed43ec64a541c91d |
+| `optional_additions.py` | 3b51e554245296086b6e8321a9058ccd |
+| `optional_1_onesided_example.diff` | 30bf2fbff04caa63e77db76243098415 |
+| `optional_2_boundary_points.diff` | 03eb8d2453377b5114e244323273bfbf |
+| `optional_3_value_function.diff` | 4e4d7e84be985b5e4248483c9a475f36 |
+| `optional_4_single_weight.diff` | d9a80f65053d4445cf4c869a9609f206 |
+| `optional_all.diff` | 1bbaa195b00c22819bd9eecff6d8d9c2 |
+| `check_examples.py`, `.log` | exact checks for Proposition 7.1 and for optional addition 1 |
+| `lattice_prop46.c`, `.log` | lattice test of Proposition 4.6 |
+| `single_weight_lp.py`, `single_weight_control.py`, `single_weight_lp.log` | linear programs for optional addition 4 |

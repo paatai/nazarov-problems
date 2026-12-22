@@ -8,8 +8,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
-- **Solved in this repository:** 80 (64 answered positively or constructively, 16 disproved).
-- **Partially solved in this repository:** 80 (the question itself remains open).
+- **Solved in this repository:** 81 (65 answered positively or constructively, 16 disproved).
+- **Partially solved in this repository:** 79 (the question itself remains open).
 - **Open, with no verified result of this project:** 4 (2 still open in the literature, 2 partially solved by others, 0 of unclear status).
 - **Papers:** 124 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 80 | answered by this project (64 solved, 16 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 80 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 81 | answered by this project (65 solved, 16 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 79 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 2 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -83,7 +83,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N073 | solved | GEF zeros as a perturbed lattice with exponentially decaying correlations | solved, for two explicit notions of weak correlation (the source fixes none). There is a field ξ on the lattice Λ = √π Z², invariant in law under shifts, such that λ + ξ_λ runs through the zeros of the Gaussian entire function (a bijection), P(\|ξ_λ\| > R) ≤ C … | [Zeros of the Gaussian entire function as a weakly correlated perturbation of the lattice](paper/gef-zeros-weakly-correlated-lattice/main.pdf) |
 | N076 | solved | Exact constants in the Jancovici–Lebowitz–Manificat law for zeros of the Gaussian entire function (solved for all α in [1/2, 2]; at α = 1 a large deviation principle, no closed formula) | solved: the limit exists for every α in [1/2, 2], the whole range of the question, and every δ > 0, and at the critical scale α = 1 the answer is a large deviation principle, whose rate function is given by a limit and by a variational formula; no closed … | [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) (in preparation) |
 | N077 | solved | Moderate deviations for smooth linear statistics of Gaussian entire zeros under t/r -> 0 | answer YES: the assumption t log^2 r / r -> 0 in the moderate deviation theorem of Tsirelson (Theorem 1.4 of the ICM survey) can be replaced by the natural condition t/r -> 0. For every real h in C^2_0, h not identically 0, and every t = t(r) > 0 with t/r -> … | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) |
-| N078 | partial | Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function | partial: the exact first-order asymptotics of log P{±r·n̄(r,h) > t} in the three regimes with t/r → ∞, and the order of magnitude for t ≍ r. For r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower … | [Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function](paper/gef-deviations/main.pdf) |
+| N078 | solved | Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function: first-order asymptotics for all t (at t ≍ r in terms of a free energy without closed formula) | solved: for every real h ∈ C²₀, h ≢ 0, the first-order asymptotics of log P{±r·n̄(r,h) > t} are known for all t, with one formula that is uniform in t ≥ t₀. Here n̄(r,h) is the centred sum of h(a/r) over the zeros a of the Gaussian entire function F, A₊ = … | [Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function](paper/gef-deviations/main.pdf) |
 | N080 | solved | The distributional inequality for Rademacher Fourier series holds with the exponent 2 (instead of 6), and 2 is optimal: ∫\|f\|² ≤ exp(C log²(2/μ(E))) ∫_E\|f\|² | solved: κ* = 2, and the exponent 2 itself is admissible. There is an absolute constant C such that for every Rademacher Fourier series f, every random constant b with ‖b‖_∞ < ‖f‖₂/20 and every measurable E ⊂ Q = Ω × 𝕋 with μ(E) > 0 one has ∫_Q \|f\|² dμ ≤ exp(C … | [An improved exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-exponent/main.pdf); [The sharp exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-fourier-exponent-two/main.pdf) |
 | N081 | solved | Local asymmetry of Laplace eigenfunctions on surfaces without the double logarithm | answer YES: the factor sqrt(log log λ) can be removed. On every smooth closed surface there is a = a(g) > 0 such that for every λ ≥ 3, every eigenfunction and every metric disc D whose concentric half-disc meets the positivity set, that set occupies at least … | [The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces](paper/local-asymmetry-sharp/main.pdf) |
 | N082 | partial | The NPS quasiconformal factorization map is not uniformly Lipschitz | partial (modest, negative for the natural construction): the quasiconformal map constructed by Nazarov, Polterovich and Sodin is not uniformly bi-Lipschitz on the half disc, already for constant potentials q, so no bound depending only on the norm of q holds … | [The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz](paper/bilipschitz-factorization/main.pdf) |
@@ -224,7 +224,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/endotactic-planar/`
 - `targets/energy-chain-2/`
 - `targets/fiid-colouring-2/`
-- `targets/gef-linear-statistics-critical/`
 - `targets/ginibre-lattice-matching/`
 - `targets/hciz-stable-nonvanishing/` — N125: Zeros of exponential sums in discs of radius δl
 - `targets/heat-smoothing-p-above-2/`

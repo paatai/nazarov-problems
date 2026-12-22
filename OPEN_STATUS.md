@@ -69,7 +69,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P067-Q14 | Sharp asymptotic upper bound for the number of nodal components of spherical harmonics | STILL OPEN | N089: partial |
 | P067-Q18 | (Question 6.2): Mean number of large nodal components (diameter $\asymp n^{-\alpha}$) | STILL OPEN | N091: partial |
 | P067-Q7 | Tsirelson's moderate deviations under the natural condition $t/r\to0$ | STILL OPEN | N077: answered |
-| P067-Q8 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | STILL OPEN | N078: partial |
+| P067-Q8 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | STILL OPEN | N078: answered |
 | P068-Q2 | / P076-Q2: fixed points of the projection body operator | STILL OPEN | N108: partial |
 | P073-Q1 | / P137-Q2 / P137-Q9: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions | STILL OPEN | N109: answered (disproved) |
 | P073-Q2 | / P137-Q1: constant maximal sections together with constant projections | STILL OPEN | N110: partial |
@@ -3239,7 +3239,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 
 ### P067-Q8: Large and huge deviations for smooth linear statistics ($t\gtrsim r$)
 - Statement: For $h\in C^2_0$, determine the order (ideally the rate function) of $\log\mathbb P\{r|\bar n(r,h)|>t\}$ when $t\asymp r$ and when $t\gg r$.
-- Status: STILL OPEN
+- Status: STILL OPEN in the literature; solved by this project, see the last line of this block.
 - Evidence:
   - No unconditional large-deviation result for smooth linear statistics of GEF zeros was found.
   - Ghosh–Nishry CPAM 2019 (Thms 3 and 8, arXiv v2 numbering) prove only **conditional** deviation inequalities, given the hole event $H_r$ or $\{n(r)=\lfloor pr^2\rfloor\}$ with $p\ne1$: $\mathbb P(|n(\varphi;r)-r^2\!\int\!\varphi\,d\mu_p|\ge\lambda\mid\cdot)\le\exp(-C_p\lambda^2/\|\nabla\varphi\|_2^2+C_\varphi r^2\log^2r)$ for $\lambda<C'r^2$.
@@ -3258,7 +3258,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (order of the exponent for $t\asymp r$); key difficulty=at $t\asymp r$ the deviation $\lambda\asymp1$ is microscopic in total charge but must be produced coherently over the support of $h$;
   suggested angle=a lower bound via an explicit Gaussian shift of the coefficients ($\log|F|\to\log|F|+$ a harmonic correction, with cost from Cameron–Martin). For the upper bound, run GN's truncated-polynomial argument unconditionally (the case $p=1$), with the $O(r^2\log^2r)$ error made local.
 - **Update 2026-12-21 (22:51 PT):** still open in the literature (searches repeated; nothing on unconditioned smooth linear statistics at $t=cr^3$ in Butez's thesis 2017, Nishry–Wennman, CPAM 77 (2024), 1766–1849, or Dinh–Ghosh–Wu, arXiv:2402.11672). Own results: first and second pass (sheet N078); third pass: for every continuous compactly supported $h\ne0$ and fixed $c>0$ (for $h\le0$: $c<\|h\|_1/\pi$) the limit of $r^{-4}\log\mathbb P\{\pm r\bar n(r,h)>cr^3\}$ exists and is given by a variational problem of obstacle type (`targets/gef-linear-statistics-2/AUDIT.md`). Open: the rate function for $t\asymp r$.
-- Our progress (verified, from `problems.yaml`): N078 — partial; see [sheet](problems/N078-large-and-huge-deviations-for-smooth-linear-stat/problem.pdf), `targets/gef-linear-statistics-2/AUDIT.md`.
+- **Update 2026-12-22 (03:51 PT):** literature status unchanged (STILL OPEN; searches repeated: arXiv, works that cite Nazarov–Sodin 2010, Tsirelson 2008/2019, Krishnapur 2006, Nishry–Wennman 2024; nothing on unconditioned smooth linear statistics for $t\gtrsim r$). **Solved by this project** (sheet N078; hostile audit and blind reconstruction VALID, `targets/gef-linear-statistics-critical/AUDIT.md`): for every real $h\in C^2_0$, $h\not\equiv0$, and every $\kappa>0$, $r^{-2}\log\mathbb P\{\pm r\,\bar n(r,h)>\kappa r\}\to-J(\pm\kappa)$, $J$ the Legendre transform of $\theta\mapsto\int p(\theta\Delta h/2\pi)\,dA$, $p$ the free energy of $\log|F|$ (finite exactly for $s\ge-2/\pi$; no closed formula). With the earlier passes one formula gives the first-order asymptotics of $\log\mathbb P$ for all $t$; excluded: $\pm h\le0$ and $t/r^3\to\frac1\pi\|h\|_{L^1}$. Open: a closed formula for $p$.
+- Our progress (verified, from `problems.yaml`): N078 — answered; see [sheet](problems/N078-large-and-huge-deviations-for-smooth-linear-stat/problem.pdf), `targets/gef-linear-statistics-critical/AUDIT.md`.
 
 ### P068-Q1 / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ)
 - Statement: For d ≥ 3, are there origin-symmetric star bodies L ⊂ R^d other than ellipsoids with I^m L = T L for some m ≥ 1 and T ∈ GL(d), that is, fixed or periodic points of I on star bodies modulo GL(d)?

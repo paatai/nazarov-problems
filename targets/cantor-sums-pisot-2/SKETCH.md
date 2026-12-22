@@ -28,3 +28,9 @@ Notation as on the sheet: C_a = {(1−a)Σω_ja^j}, θ = 1/a Pisot, Λ(θ), crit
 1. 00:30–01:15: K3 computation (one process, a few minutes); K2 statement and proof.
 2. 01:15–03:30: if K3 succeeds, Theorem (refined criterion) + certificate + exact statement for the new pair(s); search a few further uncovered pairs with the same program.
 3. 03:30–05:00: blind statements, report, re-read as a hostile referee, MAIN_READY. If K3 fails: NOTE.md with K1, K2 and the exact limits of the H-set method.
+
+## Results after 01:30 PT (22 December 2026)
+- (1+√2, 5): the rational model b̃ = a^{42/23} (error 3·10^{−5}) shows no recurrent family with single-move margin ≥ 10^{−5} (code_A/robust_1d.py) and an eroding one with words of length ≤ 24 and margin 10^{−3} (code_A/robust_words_1d.py). A certificate at grid resolution is out of reach.
+- Screening of Pisot pairs of degree ≤ 4 just below the thickness line with simplified models (code_A/screen_words.cpp: exact scale classes; code_A/semi2d.cpp: rows in s, landing rows rounded): several pairs looked stable, e.g. (1+√2, root of x³−4x²−x−4), ((3+√5)/2, root of x³−3x²−2x−1), (root of x³−3x²+x−1, (3+√13)/2). These models are too optimistic: they do not see configurations close to the tips of the holes (e.g. s = 1/(1−2b), x = 1/2, and its preimage s = a/(1−2b), x ≈ 1/3), where escaping needs arbitrarily long words.
+- True grid search (code_A/search_words_ab.cpp, adapted from targets/cantor-sums-2): the control pair (0.2826, 0.3755) stabilizes in 3 rounds at 5120 × 640 (middle strip x ∈ [0.34, 0.66], s from about 1−2a to 1/(1−2b)), but dies at 2560 × 320; at 5120 × 640 the Pisot pairs above lose more and more cells (see constructor_A.md, Section 5.2).
+- Main result instead: **zero–one law** (constructor_A.md, Theorem 1): the null scalings form an empty set or a dense G_δ. K1 becomes a theorem (Corollary 4).

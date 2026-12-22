@@ -1,0 +1,21 @@
+--- a/main.tex
++++ b/main.tex
+@@ -83,7 +83,7 @@
+ \]
+ \end{definition}
+ 
+-The measure $\mu$ may charge the disc, the circle and the exterior. The sets $A_t$ are Borel sets, because $u$ is upper semicontinuous. By the Riesz decomposition theorem, the functions $u$ in the quotation are the sums of $U_\mu$ and a harmonic function on $\C$. We take this harmonic function to be a constant. One reason is that the quotation speaks of logarithmic potentials of measures. Another one is that the question has a trivial negative answer if every harmonic function is allowed; this is shown in Proposition~\ref{prop:harmonic}.
++We work with the open disc. For sets $E\subset\overline\D$ the lower bounds are the same, see Section~\ref{sec:closed}. The measure $\mu$ may charge the disc, the circle and the exterior. The sets $A_t$ are Borel sets, because $u$ is upper semicontinuous. By the Riesz decomposition theorem, the functions $u$ in the quotation are the sums of $U_\mu$ and a harmonic function on $\C$. We take this harmonic function to be a constant. One reason is that the quotation speaks of logarithmic potentials of measures. Another one is that the question has a trivial negative answer if every harmonic function is allowed; this is shown in Proposition~\ref{prop:harmonic}.
+ 
+ The question is now: \emph{given $c\in(0,1)$, estimate $\cpt A_{c\delta}$ from below in terms of $\cpt E$ and $\delta$.} The ideal lower bound would be $(\cpt E)^c$. It is true in the limiting cases $c=0$ and $c=1$, because $\cpt\D=1$ and $E\subset A_\delta$. For every $c\in(0,1)$ we have $E\subset A_\delta\subset A_{c\delta}$, hence
+ \begin{equation}\label{eq:trivial}
+@@ -560,6 +560,9 @@
+ \subsection{The mass and the size of \texorpdfstring{$\delta$}{delta}}
+ If $(u,E,\delta)$ is an admissible triple and $0<\lambda\le1$, then $(\lambda u,E,\lambda\delta)$ is an admissible triple with the same set $\{\lambda u\le-c\lambda\delta\}=A_{c\delta}$. So small values of $\delta$ correspond to large masses. If no bound for $\mu(\C)$ were assumed, then one could take every $\lambda>0$, and by Corollary~\ref{cor:ideal}(ii) no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ would hold, for any fixed value of $\delta$.
+ 
++\subsection{The closed disc}\label{sec:closed}
++Let $u=U_\mu-M$ with $\mu(\C)\le1$ and $u\le0$ on $\D$, and let $E$ be a Borel subset of $\overline\D$ with $\cpt E>0$ and $u\le-\delta$ on $E$. Then \eqref{eq:main} holds, with the same constant $k$ and with the same set $A_{c\delta}\subset\D$. To see this, let $K\subset E$ be compact with $\cpt K>0$, and let $0<\eta<(1-c)\delta$. Since $u$ is upper semicontinuous, $\{u<-\delta+\eta\}$ is an open set. It contains $K$, hence it contains $sK\subset\D$ if $s<1$ is sufficiently close to $1$. So $(u,sK,\delta-\eta)$ is an admissible triple. We apply Theorem~\ref{thm:main} to it, with $\frac{c\delta}{\delta-\eta}$ in place of $c$. Since $\cpt(sK)=s\cpt K$, the claim follows if we let $s\to1$, then $\eta\to0$ and then $\cpt K\to\cpt E$. The same argument applies to Theorem~\ref{thm:order}(a) and to Proposition~\ref{prop:large}.
++
+ \subsection{One atom}\label{sec:atom}
+ The following observation shows how the mass limits the depth of $u$ near a point. Let $u=U_\mu-M$ with $\mu(\C)\le1$ and $u\le0$ on $\D$, and suppose that $\mu$ has an atom of mass $m>0$ at a point $a\in\D$. Let $v=U_{\mu-m\delta_a}-M$. This function is subharmonic on $\C$, $u(z)=m\log|z-a|+v(z)$, and
+ \[

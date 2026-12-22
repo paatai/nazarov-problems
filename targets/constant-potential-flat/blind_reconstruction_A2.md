@@ -2,18 +2,23 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1): AD-regular reflectionless measures in higher codimension
 
-Version 1 (22 December 2026, about 02:30 Pacific time). Work in progress; Sections 6 and 7 are incomplete.
+Version 2 (22 December 2026, 03:55 Pacific time). Complete proofs of all claims; see the table.
 
-## 0. Verdict table (version 1)
+## 0. Verdict table
 
-| Claim | Verdict |
-|---|---|
-| Potential: existence of the Lipschitz function u, uniqueness, A well defined | **VALID**, complete proof (Section 3) |
-| Regular points: E(x,r)<eps_1 for one r implies x regular, G a C^1 manifold near x, u constant on G near x | **PARTLY RECONSTRUCTED**: proved (Section 4): x and all points of G near x are regular, with uniform rates that depend only on d,n,c_0,C_0; G is a topological n-manifold near x; u is constant on G near x. **Not reconstructed**: the C^1 property |
-| Theorem A | **VALID**, complete proof (Section 2), immediate from Theorem 1 |
-| Theorem B | reduced to the case mu(B(x,r))=r^n (x in G, r>0) (Section 6); the uniform case is not yet reconstructed |
-| Theorem C | **VALID**, complete proof (Section 5); it does not need the C^1 property |
-| Theorem D | not yet reconstructed (Section 7) |
+| Claim | Verdict | Where |
+|---|---|---|
+| Potential: existence of the Lipschitz function u, uniqueness, A well defined | **VALID** | Section 3 |
+| Regular points: E(x,r)<eps_1 for one r implies x regular, G a C^1 submanifold near x, u constant on it | **VALID** (even C^{1,alpha}) | Section 4 |
+| Theorem A | **VALID** | Section 2 |
+| Theorem B (all pairs n<d) | **VALID** | Section 6 |
+| Theorem C | **VALID** | Section 5 |
+| Theorem D(a)-(e) (good pairs) | **VALID**, given Theorems 2 and 2' of `riesz-square-function/constructor_A.md` | Section 7 |
+| Good pairs: all n if d<=11, all d if min(n,d-n)<=3 | consistent with a numerical check for d<=40 (`code_blind_A2/good_pairs.py`); contained in Theorem 1 of the quoted file | - |
+
+Black boxes used: Theorems 1 and 2 of `blind_statements_A.md` (codimension one; eps-flat at infinity), for D the quoted square-function identity with its positivity, for B Kirchheim-Preiss, for C and D standard facts on flat chains mod 2 (listed in 5.0).
+
+**Route.** *Potential*: antisymmetry shows that A is well defined, and comparison of F(x) with the weak value on a bump of size dist(x,G) gives |F-A|<=C. *Regular points*: compactness and Theorem 2 give flatness at all small scales; the reflectionless identity tested with the height function gives a Caccioppoli inequality in H^{1/2}, the blow-ups solve (-Delta)^{1/2}h=const and are affine, so the excess decays like a power. *Theorem B*: by compactness mu is uniformly distributed; then the mean curvature vector H(x) at a smooth point satisfies H(x).grad g_s(x)=4s^2int|pi_{N_x}(x-y)|^2e^{-s|x-y|^2}dmu(y) for all Gaussian averages g_s, and integration over s contradicts the reflectionless condition unless G is in x+T_xG. *Theorem C and D(d),(e)*: u is subharmonic on (n+1)-dimensional minimal surfaces; testing the first variation of a minimal filling V of a level cycle with X=h(u)grad u gives the flux inequality H^n(M cap Omega)<=C M(D) (Proposition 5.2) for every level set M of u which is closed up by a chain D. With D=0 this is Theorem C; for non-compact level cycles it gives lower n-regularity, hence u has finitely many values on G and D(b) applies. *Theorem D(a)-(c)*: the square function at x equals int|x-y|^{-n-1}(u(x)-u(y))dmu(y) up to bounded errors; where this is bounded, tangent measures are conical, and conical measures have constant u on G and vanishing square function about every point.
 
 ## 1. Conventions and preliminaries
 

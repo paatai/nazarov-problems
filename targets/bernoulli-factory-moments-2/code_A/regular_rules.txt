@@ -9,18 +9,3 @@ tube at .2, width 2                beta 0.0 gamma 2.0  (R2) const 6.20   (3.2) c
 tube at .01, width 1.5             beta 0.0 gamma 2.0  (R2) const 5.42   (3.2) const 20.83
 kill inside tube .05 (w 1)         beta 0.0 gamma 2.0  (R2) const 6.83   (3.2) const 33.08
 kill left of .1                    beta 0.0 gamma 2.0  (R2) const 12.65   (3.2) const 94.45
-kill right of .1                   beta 0.0 gamma 2.0  (R2) const 11.28   (3.2) const 84.45
-sudden stop at 256 except .3       beta 0.0 gamma 2.0  (R2) const 5.08   (3.2) const 18.97
-random kill 0                      beta 0.0 gamma 2.0  (R2) const 6.61   (3.2) const 32.93
-random kill 1                      beta 0.0 gamma 2.0  (R2) const 6.35   (3.2) const 32.75
-random kill 2                      beta 0.0 gamma 2.0  (R2) const 6.82   (3.2) const 33.52
-random kill 3                      beta 0.0 gamma 2.0  (R2) const 6.42   (3.2) const 32.58
-never stop                         beta 1.0 gamma 3.0  (R2) const 5.87   (3.2) const 20.11
-alive only if k>=1 (n>=2)          beta 1.0 gamma 3.0  (R2) const 2.45   (3.2) const 5.10
-alive only if k in {1,2}           beta 1.0 gamma 3.0  (R2) const 4.44   (3.2) const 14.88
-alive only if k=2 at n=1024        beta 1.0 gamma 3.0  (R2) const 5.30   (3.2) const 15.42
-tube at .2, width 1                beta 1.0 gamma 3.0  (R2) const 16.83   (3.2) const 161.30
-tube at .2, width 2                beta 1.0 gamma 3.0  (R2) const 8.26   (3.2) const 46.80
-tube at .01, width 1.5             beta 1.0 gamma 3.0  (R2) const 9.41   (3.2) const 63.87
-kill inside tube .05 (w 1)         beta 1.0 gamma 3.0  (R2) const 47.86   (3.2) const 200.00
-kill left of .1                    beta 1.0 gamma 3.0  (R2) const 35.06   (3.2) const 200.00

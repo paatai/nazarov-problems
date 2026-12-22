@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Problem N190 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Section 5). Constructor A, second wave, 22 December 2026.
 Start 00:20 PT; this version: see the end of the file.
 
-**Status: PARTIAL.** Proved: for every pair 0 < a, b < 1/2 with log b/log a irrational, the set of λ ≠ 0 with Leb(C_a+λC_b) = 0 is either empty or a dense G_δ, and the same holds for the set of λ for which C_a+λC_b has empty interior and for the set of λ for which the natural measure ν^λ is singular (Theorem 1). Consequences: one null λ gives a dense G_δ of null λ; positive measure (or an interval) for λ in one nonempty open set gives it for every λ ≠ 0; and for every pair with one null λ, in particular for all independent integer pairs with (p−2)(q−2) > 1, no recurrent-set certificate can exist, at any λ, including λ = 1 (Corollaries 2–4). Not claimed: a decision of the open case of (b) (Pisot pairs with (1/a−2)(1/b−2) > 1 and Λ*(1/a)+Λ*(1/b) ≥ 1) for any single pair; the numerical experiments of Section 5 prove nothing.
+**Status: PARTIAL.** Proved: for every pair 0 < a, b < 1/2 with log b/log a irrational, the set of λ ≠ 0 with Leb(C_a+λC_b) = 0 is either empty or a dense G_δ, and the same holds for the set of λ for which C_a+λC_b has empty interior and for the set of λ for which the natural measure ν^λ is singular (Theorem 1). Consequences: one null λ gives a dense G_δ of null λ; positive measure (or an interval) for λ in one nonempty open set gives it for every λ ≠ 0; and for every pair with one null λ, in particular for all multiplicatively independent integers p, q ≥ 3, no recurrent compact set in the sense of Moreira and Yoccoz exists, so this method cannot give intervals at any λ, including λ = 1 (Corollaries 2–4). Not claimed: a decision of the open case of (b) (Pisot pairs with (1/a−2)(1/b−2) > 1 and Λ*(1/a)+Λ*(1/b) ≥ 1) for any single pair; the numerical experiments of Section 5 prove nothing.
 
 ---
 
@@ -22,7 +22,7 @@ Start 00:20 PT; this version: see the end of the file.
 
 **Corollary 3 (question N190(b)).** For a pair as in Theorem 1, the answer to "is there λ ≠ 0 with Leb(C_a+λC_b) = 0?" is yes if and only if the set of such λ is a dense G_δ of ℝ∖{0}.
 
-**Corollary 4 (no certificates for pairs with a null scaling).** Let 0 < a, b < 1/2, log b/log a ∉ ℚ, and suppose Leb D(λ_0) = 0 for some λ_0 ≠ 0. Then there is no set L ⊂ ℝ² with nonempty interior such that C_a ∩ (sC_b + t) ≠ ∅ for every (s,t) ∈ L. In particular no recurrent compact set (in the sense of Moreira and Yoccoz, for C_a and sC_b+t) has nonempty interior. This applies to all pairs a = 1/p, b = 1/q with multiplicatively independent integers p, q ≥ 3 and (p−2)(q−2) > 1, for example (1/3, 1/4), by Theorem B(i) of the sheet.
+**Corollary 4 (no certificates for pairs with a null scaling).** Let 0 < a, b < 1/2, log b/log a ∉ ℚ, and suppose Leb D(λ_0) = 0 for some λ_0 ≠ 0. Then there is no set L ⊂ ℝ² with nonempty interior such that C_a ∩ (sC_b + t) ≠ ∅ for every (s,t) ∈ L. In particular there is no nonempty recurrent compact set in the sense of Moreira and Yoccoz, that is, no compact L ⊂ (0,∞)×ℝ, L ≠ ∅, such that every (s,t) ∈ L is mapped into the interior of L by some nonempty word in the maps M_0(s,t) = (s/a, t/a), M_1(s,t) = (s/a, (t−1+a)/a), M_2(s,t) = (bs, t), M_3(s,t) = (bs, t+(1−b)s). This applies to all pairs a = 1/p, b = 1/q with multiplicatively independent integers p, q ≥ 3, for example (1/3, 1/4), by Theorem B(i) of the sheet.
 
 ---
 
@@ -82,7 +82,9 @@ In each case, replacing λ by λ/b and by aλ gives invariance under b^{−1} an
 
 *Corollary 3* is Theorem 1(a). ∎
 
-*Corollary 4.* If L has an interior point (s_0, t_0) with s_0 ≠ 0 (interior points with s_0 ≠ 0 exist, because the interior of L is open), choose ε > 0 with (s_0−ε, s_0+ε)×(t_0−ε, t_0+ε) ⊂ L and 0 ∉ (s_0−ε, s_0+ε). For these s the set C_a − sC_b = D(−s) contains (t_0−ε, t_0+ε). So N_0 does not meet the open set −(s_0−ε, s_0+ε); by Theorem 1(b) N_0 = ∅. But D(λ_0) is a null set and has empty interior, so λ_0 ∈ N_0, a contradiction. For independent integers p, q ≥ 3 with (p−2)(q−2) > 1 we have Λ(p)+Λ(q) = 1/(p−1)+1/(q−1) < 1 (the inequalities are equivalent), so Theorem B(i) of the sheet gives λ_0. ∎
+*Corollary 4.* If L has an interior point (s_0, t_0) with s_0 ≠ 0 (interior points with s_0 ≠ 0 exist, because the interior of L is open), choose ε > 0 with (s_0−ε, s_0+ε)×(t_0−ε, t_0+ε) ⊂ L and 0 ∉ (s_0−ε, s_0+ε). For these s the set C_a − sC_b = D(−s) contains (t_0−ε, t_0+ε). So N_0 does not meet the open set −(s_0−ε, s_0+ε); by Theorem 1(b) N_0 = ∅. But D(λ_0) is a null set and has empty interior, so λ_0 ∈ N_0, a contradiction. *Recurrent compact sets.* Let L be as in the last part of the corollary. Some point of L is mapped into int L, so L has nonempty interior; by the first part it is enough to show C_a ∩ (sC_b+t) ≠ ∅ for every (s,t) ∈ L. Choose nonempty words w_1, w_2, … such that w_1 maps (s,t) to a point (s_1,t_1) ∈ L, w_2 maps (s_1,t_1) to (s_2,t_2) ∈ L, and so on. The letters M_0, M_1 of w_1…w_k select a piece P_k of C_a (P_k is similar to C_a with ratio a^{m_k}, where m_k is the number of these letters) and the letters M_2, M_3 a piece Q_k of sC_b+t (similar to sC_b with ratio b^{n_k}); the pieces decrease with k, and the similarity that maps P_k to C_a (ratio a^{−m_k}) maps Q_k to s_kC_b+t_k. Since s_k = s a^{−m_k}b^{n_k} stays in a compact subset of (0,∞) and m_k+n_k ≥ k, both m_k and n_k tend to ∞, so the diameters of P_k and Q_k tend to 0. The convex hulls of P_k and Q_k intersect for every k: if they had distance δ > 0, then for j > k the hulls of P_j ⊂ P_k and Q_j ⊂ Q_k would have distance ≥ δ, and after the rescaling the distance between [0,1] and [t_j, t_j+s_j] would be ≥ δa^{−m_j} → ∞, which is impossible because (s_j,t_j) ∈ L and L is bounded. The intervals conv P_k ∩ conv Q_k are compact, nonempty and decreasing, so they have a common point; since diam P_k, diam Q_k → 0 and C_a, sC_b+t are closed, it lies in C_a ∩ (sC_b+t).
+
+For multiplicatively independent integers p, q ≥ 3 one of them is ≥ 4, so (p−2)(q−2) ≥ 2 and Λ(p)+Λ(q) = 1/(p−1)+1/(q−1) < 1 (the two inequalities (p−2)(q−2) > 1 and 1/(p−1)+1/(q−1) < 1 are equivalent), so Theorem B(i) of the sheet gives λ_0. ∎
 
 **Remark (what the corollaries are good for).** (1) The proof of the certificate theorem in `targets/cantor-sums-2` covers a range of s with ratio larger than max(1/a, 1/b), so that every λ can be moved into it. By Corollary 2 this is not needed: one row of cells of a recurrent set is enough. (2) By Corollary 2, positivity for λ in an arbitrarily short interval already gives Leb(C_a+C_b) > 0, that is, a positive answer to N190(a) for the pair. (3) Theorem 4.1 of the source gives a dense G_δ of λ with singular ν^λ for Pisot pairs; Theorem 1(c) shows that for this conclusion a single λ is enough.
 
@@ -90,4 +92,66 @@ In each case, replacing λ by λ/b and by aλ gives invariance under b^{−1} an
 
 ## 5. Computations for the open Pisot pairs (floating point; nothing in this section is proved)
 
-FILLED IN BELOW AFTER THE RUNS.
+**5.1. The pair 1/a = 1+√2, 1/b = 5** (the test case named on the sheet; thickness product 0.805).
+ * Intervals for every λ look plausible: outer approximations of D(λ) at level (15,8) for 65 logarithmically spaced λ ∈ [1,5] have a component of length ≥ 0.146 (`code_A/survey.py`); for λ = 3.42885 this component is unchanged from level (25,14) to level (35,19), i.e. down to pieces of length about 10^{−13} (`code_A/deep_outer.py`). For q = 6, 7 the longest components are 0.0097 and 0.0035, and the sets fragment into tens of thousands of components.
+ * But a recurrent-set proof is out of reach for q = 5: in the rational model b̃ = a^{42/23} (|b̃/0.2 − 1| < 3·10^{−5}), where the scales form finite cycles and the recurrence can be iterated with exact intervals, the largest family in which every point has a single move landing at distance ≥ ε inside the family is empty for ε = 10^{−5} (in each of the 4 scale classes tested) and for ε = 10^{−6} (one class); with words of length ≤ 24 and margin 10^{−3} it dies or keeps eroding (`code_A/robust_1d.py`, `code_A/robust_words_1d.py`; for Pourbarat's pair (1.0321^{−40}, 1.0321^{−31}) the word version finds a recurrent family at once). So a certificate for q = 5 would need a very fine resolution, if one exists at all.
+
+**5.2. Pisot pairs close to the thickness line.** [RESULTS TABLE]
+
+**5.3. Reading.** [INTERPRETATION]
+
+---
+
+## 6. What this means for N190
+
+ * *Part (b), for every pair with log b/log a ∉ ℚ.* The question has only two possible answers: no λ ≠ 0 is null, or a dense G_δ of λ is (Corollary 3). To answer it positively for a pair one null λ is enough; to answer it negatively, positive measure for λ in one arbitrarily short interval is enough (Corollary 2).
+ * *The open question of the sheet* (Pisot pairs with (1/a−2)(1/b−2) > 1 and Λ*(1/a)+Λ*(1/b) ≥ 1) is not decided for any single pair. For such a pair a recurrent set with interior exists only if the answer is "no λ" (Corollary 4).
+ * *Part (a), λ = 1.* For independent integers p, q ≥ 3 the recurrent-set method (with a recurrent set whose points are mapped into its interior) cannot work at λ = 1 or at any other λ (Corollary 4); it was the natural candidate for enlarging the set of explicit pairs in (a). For a pair without null λ, on the other hand, positivity on a short interval of λ already gives λ = 1 (Corollary 2).
+ * *Not claimed:* anything about λ = 1 for a specific pair; any new explicit pair in (a) or (b).
+
+## 7. Literature and credit
+
+*Read (statements checked in the texts, 22 December 2026):* Nazarov–Peres–Shmerkin, arXiv:0905.3850, Section 4 (Theorem 4.1: a dense G_δ of λ with ν^λ singular for Pisot pairs; Lemma 4.2: the set {λ : |λa^{−n} − b^{−m}| < ε infinitely often} is a dense G_δ) — no statement about invariance or a zero–one law; Anonymous, *Zero-length projections of multiplicatively invariant sets*, 2612.02339 (dense G_δ of null t for sets with aA ⊂ A+ℤ, bB ⊂ B+ℤ and A+B ≠ ℝ mod 1) — no such statement; keyword scans of arXiv:2609.03400, 1303.3992, 1406.0204, 1710.10066. *Searched:* web (zero–one law, dichotomy, dense G_δ of scalings, sums of Cantor sets). *Not opened in this session:* J. Branch's preprint (read earlier in `targets/cantor-sums-pisot`), Moreira–Yoccoz.
+
+*Verdict.* Theorem 1 and Corollaries 2–4: NEW AS FAR AS WE CAN TELL, but the proof is short and elementary, and the statement may be folklore; it should be presented as an observation. *Credit:* the orbit {a^m b^n λ_0} and the Baire category argument are in the spirit of Lemma 4.2 of the source; recurrent compact sets are due to Moreira and Yoccoz; the certificate method for explicit pairs is that of `targets/cantor-sums-2` (after Pourbarat).
+
+## 8. What an auditor should attack
+
+ 1. Section 3(c): that the set of singular probability measures is a G_δ in the weak topology, and the continuity of λ ↦ ν^λ.
+ 2. Section 2(b): that a union of two closed sets with empty interior has empty interior (used for N_0), and that D(λ) is closed.
+ 3. Section 4, Corollary 4: the passage from "every (s,t) in an open set" to "D(λ) contains an interval for an open set of λ", and the use of Theorem B(i) of the sheet for integers.
+ 4. Relation (2′), where a dilation by a appears.
+ 5. Whether Theorem 1 is stated in the literature on arithmetic sums of Cantor sets (projections of product sets, "zero–one law").
+
+## 9. Proposed sheet text (LaTeX)
+
+To be placed in the section "Our progress" (or after Theorem B), and in "What remains open" the question of part (b) can be completed by: "By the zero--one law above, the answer for a pair is either `no $\lambda$' or `a dense $G_\delta$ of $\lambda$'."
+
+```latex
+\subsection*{C. A zero--one law for the scalings}
+\begin{quote}
+\textbf{Proposition C.} Let $0<a,b<\frac12$ and $\frac{\log b}{\log a}\notin\mathbb Q$. Then the set
+$\{\lambda\neq0:\mathrm{Leb}(C_a+\lambda C_b)=0\}$ is either empty or a dense $G_\delta$ subset of $\R\setminus\{0\}$.
+The same holds for $\{\lambda\neq0: C_a+\lambda C_b\text{ contains no interval}\}$ and for
+$\{\lambda\neq0:\nu^\lambda_{a,b}\text{ is singular}\}$.
+\end{quote}
+
+\noindent\emph{Proof.} Put $D(\lambda)=C_a+\lambda C_b$. Splitting off the first digit gives
+$D(\lambda)=D(b\lambda)\cup(D(b\lambda)+\lambda(1-b))$, $D(\lambda)=aD(\lambda/a)\cup(aD(\lambda/a)+1-a)$ and, since $C_b=1-C_b$,
+$D(-\lambda)=D(\lambda)-\lambda$. Hence the three sets are invariant under multiplication by $a^{\pm1}$, $b^{\pm1}$ and $-1$ (a finite
+union of closed sets with empty interior has empty interior; a sum of two positive measures is singular if and only if both are).
+They are $G_\delta$: $\lambda\mapsto\mathrm{Leb}(D(\lambda))$ is upper semicontinuous, the sets $\{\lambda:D(\lambda)\text{ contains an
+interval of length }1/n\}$ are closed in $\R\setminus\{0\}$, and the singular probability measures form a weak $G_\delta$, while
+$\lambda\mapsto\nu^\lambda_{a,b}$ is weakly continuous. If $\lambda_0$ belongs to one of the sets, then so does
+$\pm a^mb^n\lambda_0$ for all $m,n\in\Z$, and these numbers are dense because $\log b/\log a\notin\mathbb Q$. $\square$
+
+\smallskip\noindent\emph{Consequences.} (1) For (b), one $\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$ gives a dense $G_\delta$ of such
+$\lambda$; and if $C_a+\lambda C_b$ contains an interval (or has positive measure) for all $\lambda$ in some nonempty open set, then
+this holds for every $\lambda\neq0$, in particular for $\lambda=1$. (2) If $\mathrm{Leb}(C_a+\lambda C_b)=0$ for some $\lambda\neq0$,
+then there is no set of pairs $(s,t)$ with nonempty interior such that $C_a\cap(sC_b+t)\neq\emptyset$ for all its elements. So for
+multiplicatively independent integers $p,q\ge3$ there is no recurrent compact set in the sense of \cite{MY} (every point is mapped into
+the interior), and this method cannot show that $C_{1/p}+\lambda C_{1/q}$ contains an interval, for any $\lambda$, in particular not for
+$C_{1/3}+C_{1/4}$. The proposition is elementary; we have not found it in the literature.
+```
+
+(The disclosure sentence at the end of the section stays: "The proofs in this section were generated using Grok Bot using Grok Build.")

@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 — "One force, one solution in weak disorder" (N214), draft 1
 
-22 December 2026, 03:20–04:00 PT (Pacific time).
+22 December 2026, 03:20–03:55 PT (Pacific time).
 
 - Audited file: `main.tex`, md5 88484f9aa789c6062d1587f9d00fdb3f at the start and at the end (760 lines, 19 pages).
-- Fixes: `code_audit1/fixes.diff`, md5 c85852163c15f475a7a438fa257b9796 (4 hunks; `patch -p1` inside the paper folder; tested on a fresh copy; three runs of pdflatex, 19 pages, no warnings, no overfull or underfull boxes).
+- Fixes: `code_audit1/fixes.diff`, md5 a83285ff29648b803fda9ee81ea79bcc (6 hunks; `patch -p1` inside the paper folder; tested on a fresh copy; three runs of pdflatex, 19 pages, no warnings, no overfull or underfull boxes).
 
-**Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 7.**
+**Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 8.**
 
-All proofs of Sections 2–6 were read line by line, twice, and every step was derived again. They are complete and correct. The MINOR items concern wording, credits and one implicit condition; no statement changes.
+All proofs of Sections 2–6 were read line by line, twice, and every step was derived again. They are complete and correct. The MINOR items concern wording, credits and one implicit condition; no theorem changes.
 
 ## 1. Issues
 
@@ -42,6 +42,14 @@ Each old text occurs exactly once in `main.tex`.
 **M7 (proof of Lemma 5.3).** Lemma 5.2 has two sets G_1, G_2; only G_1 is defined here.
 - Old: `is at most $C(D\la V\ra)^C$. Use Lemma~\ref{lem:compare}.`
 - New: `is at most $C(D\la V\ra)^C$. Use the upper bound of Lemma~\ref{lem:compare}, with $G_2=\R^d$.`
+
+**M8 (Section 1.4 and Remark 7.2, missing credit).** The factorization formula for the parabolic Anderson model on ℤ^d, which the source announces ("will be published elsewhere"), has appeared: T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.09377 (May 2026), Theorem 2.4 (small β, |x−y| < (t−s)^σ for every σ < 1, with a polynomial rate). The sheet cites it, the paper does not. It is the closest result to (W2) by the authors of the conjecture and should be cited.
+- Old: `were proved in \cite{Kif,Var06,HKNN}, and in our setting in`
+- New: `were proved in \cite{Kif,Var06,HKNN}, for the parabolic Anderson model on $\Z^d$ with small $\beta$ in \cite{HKN26b} (unrefereed preprint), and in our setting in`
+- Old: `this is the model of \cite{NL20,HKN26}.`
+- New: `this is the model of \cite{NL20,HKN26,HKN26b}.`
+- Old: `\emph{On global solutions to the semidiscrete stochastic heat equation}, preprint (unrefereed), arXiv:2605.23222 (2026).`
+- New: the same, followed by an empty line and `\bibitem{HKN26b} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, preprint (unrefereed), arXiv:2605.09377 (2026).`
 
 ## 2. The items that had not been checked twice
 
@@ -91,13 +99,13 @@ The paper does not claim more than the sheet except in the four points of STATUS
 
 ## 5. Citations
 
-Checked in the originals: [HKNN] Section 1; [BK18] Section 2 (Conjectures 1 and 2, "also can be proved", the pullback form as the real meaning of the principle), Section 3; [HKN26] quotation, Theorems 2, 3 and the remarks on extensions; [BLM24] Theorem 2.3, Remark 4 (open problem in the full weak disorder regime: answered by (W3)); [CCM20] Theorem 1.3; [CNN22] Section 1.2, Theorem B.1; [MSZ16] Theorems 2.1, 2.2; [JunJ] Corollaries 1.5, 1.6; [JL25] Theorem 2.1, Corollary 2.8; [JL26] Theorem 1, Section 1.3; [JL26b] Section 1.4 and Proposition 1.1; [JN25] Theorem 1.2; [Li26] Theorems 3.1, 3.2; [Ch26] Theorems 1.2, 1.7, Conjecture 1.16; [JKKM26]; [He26] Theorem 1 (the bound p* ≥ 1+2/d does not occur in the text); [He26b]; [Dun20] Theorem 1.1; [Kif] Theorem 2.7 (stationary square integrable data independent of the noise, convergence in probability). All are cited correctly up to M3–M5. Bibliographic data were compared with the publishers' records where these exist; no error found. Not seen in the original: [Wid63] (the theorem is quoted in the same form in [LZ19]), [Sin] (quoted in the same way in [HKNN]), [NL20] (quoted in the same way in [HKN26]).
+Checked in the originals: [HKNN] Section 1; [BK18] Section 2 (Conjectures 1 and 2, "also can be proved", the pullback form as the real meaning of the principle), Section 3; [HKN26] quotation, Theorems 2, 3 and the remarks on extensions; arXiv:2605.09377 (M8), Theorem 2.4; [BLM24] Theorem 2.3, Remark 4 (open problem in the full weak disorder regime: answered by (W3)); [CCM20] Theorem 1.3; [CNN22] Section 1.2, Theorem B.1; [MSZ16] Theorems 2.1, 2.2; [JunJ] Corollaries 1.5, 1.6; [JL25] Theorem 2.1, Corollary 2.8; [JL26] Theorem 1, Section 1.3; [JL26b] Section 1.4 and Proposition 1.1; [JN25] Theorem 1.2; [Li26] Theorems 3.1, 3.2; [Ch26] Theorems 1.2, 1.7, Conjecture 1.16; [JKKM26]; [He26] Theorem 1 (the bound p* ≥ 1+2/d does not occur in the text); [He26b]; [Dun20] Theorem 1.1; [Kif] Theorem 2.7 (stationary square integrable data independent of the noise, convergence in probability). All are cited correctly up to M3–M5 and M8. Bibliographic data were compared with the publishers' records where these exist; no error found. Not seen in the original: [Wid63] (the theorem is quoted in the same form in [LZ19]), [Sin] (quoted in the same way in [HKNN]), [NL20] (quoted in the same way in [HKN26]).
 
-All entries are cited, all references are defined.
+All entries are cited, all references are defined, also after the fixes.
 
 ## 6. Novelty
 
-About 18 searches on arXiv on 22 December 2026 (uniqueness of global solutions, one force one solution in d ≥ 3, Martin boundary and stochastic heat equation, negative moments in weak disorder, factorization and local limit theorems for continuum polymers, and the recent work of the authors cited) found no text that contains Theorem 1 (ii)–(vii), Theorem 2, or (W2), (W3) for all β < β_c in this model. The sentence "As far as we know … are new" is adequate, and the nearest recent preprints are cited and called unrefereed.
+About 18 searches on arXiv on 22 December 2026 (uniqueness of global solutions, one force one solution in d ≥ 3, Martin boundary and stochastic heat equation, negative moments in weak disorder, factorization and local limit theorems for continuum polymers, and the recent work of the authors cited) found no text that contains Theorem 1 (ii)–(vii), Theorem 2, or (W2), (W3) for all β < β_c in this model. The sentence "As far as we know … are new" is adequate, and the nearest recent preprints are cited and called unrefereed, except arXiv:2605.09377, see M8.
 
 ## 7. House style
 

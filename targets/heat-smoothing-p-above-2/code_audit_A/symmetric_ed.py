@@ -1,7 +1,8 @@
 """Stress test of (ED_s) with C = 1 (open inequality; numerical evidence only): symmetric R > 0 on {-1,1}^n.
 D_s(R) = sum_i i c_i^2, c_i the coefficients of R^(1-s) in the orthonormal polynomials of the weight 2^-n binom(n,k) R_k^(2s) (Lanczos with
-full reorthogonalization).  Maximizes D_s(R)/E RNR over log R by L-BFGS with an exact gradient obtained from the block formula
-d/ds-type perturbation: here simply finite differences for n <= 24, and the family R^2 = 1-eta+eta prod(1+beta x_i) for larger n."""
+full reorthogonalization).  Maximizes D_s(R)/E RNR over log R (finite differences, n <= 16) and over the family R^2 = 1-eta+eta prod(1+beta x_i), n <= 80.
+WARNING: double precision fails for n = 160 (it shows ratios up to 4.8; the true values at these points, with 120 and 200 digits, are
+0.937 and 0.292).  See high_precision.py for n = 160."""
 import sys
 import numpy as np
 from math import lgamma, log
@@ -47,7 +48,7 @@ if __name__ == '__main__':
     print('family R^2 = 1-eta+eta prod(1+beta x_i): maximum over eta, beta')
     for s in (.1, .25, .5, .75):
         out = []
-        for n in (10, 20, 40, 80, 160):
+        for n in (10, 20, 40, 80):
             k = np.arange(n + 1)
             def g(p):
                 be = 1 / (1 + np.exp(-p[1])); lp = (n - k) * np.log1p(-be) + k * np.log1p(be); return -ratio(.5 * np.logaddexp(np.log1p(-1 / (1 + np.exp(-p[0]))), -np.logaddexp(0, -p[0]) + lp), n, s)

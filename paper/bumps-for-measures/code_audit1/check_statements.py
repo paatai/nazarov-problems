@@ -9,6 +9,9 @@ two-weight problem". They are not part of any proof.
 3. Lemma 2.1 (lattices) and Lemma 2.2 (splitting) on random intervals and random families.
 4. Theorem 1.4(d) and (6.3); the Cantor pair in Section 8.1.
 5. Lemma 2.5 for p = 2: norm of the sparse form against the testing constants for random data.
+6. The extension of Proposition 7.2 to all exponents (optional_1_all_exponents.diff): both testing
+   constants for pairs with sup_Q a_Q theta(max(<mu>_Q, <nu>_Q)) = 1, where theta(t) = (1 + log^+ t)^(1.5);
+   and the point mass for theta(t) = 1 + log^+ t, for which the condition holds but the sum diverges.
 """
 import numpy as np
 from math import log, floor, log2
@@ -222,8 +225,71 @@ def part5():
     print('5. Lemma 2.5, p = 2: norm / max(B_1, B_2) at most %.3f in 200 random examples' % worst)
 
 
+def averages(mu):
+    out = [mu * mu.size]
+    while out[-1].size > 1:
+        out.append(out[-1].reshape(-1, 2).mean(1))
+    return out[::-1]
+
+
+def testing(av_mu, mu_nu, depth, S, p):
+    """sup over R in S of int (sum_{Q in S, Q in R} <mu>_Q 1_Q)^p dnu / mu(R); mu_nu = (mu, nu) on the cells."""
+    mu, nu = mu_nu
+    best = 0
+    for (g, j) in S:
+        w = 1 << (depth - g)
+        sl = slice(j * w, (j + 1) * w)
+        if mu[sl].sum() <= 0:
+            continue
+        f = np.zeros(w)
+        for (g2, j2) in S:
+            if g2 >= g and j2 >> (g2 - g) == j:
+                w2 = 1 << (depth - g2)
+                o = j2 * w2 - j * w
+                f[o:o + w2] += av_mu[g2][j2]
+        best = max(best, (f ** p * nu[sl]).sum() / mu[sl].sum())
+    return best
+
+
+def part6():
+    for p in (1.25, 1.5, 1.8):
+        q = p / (p - 1)
+        for depth in (5, 7, 9, 11):
+            t1 = t2 = 0
+            for t in range(24):
+                mu = cascade(depth, rng.uniform(.2, .9)) * 10 ** rng.uniform(-3, 3)
+                N = mu.size
+                nu = [(mu * N) ** (1 - p) / N, cascade(depth, rng.uniform(.2, .9)), heavy_tail(depth, .8)][t % 3]
+                amu, anu = averages(mu), averages(nu)
+
+                def M(c):
+                    return max((x ** (p - 1) * c * y * (1 + np.log(np.maximum(1, np.maximum(x, c * y)))) ** 1.5).max()
+                               for x, y in zip(amu, anu))
+                lo, hi = -80.0, 80.0
+                for _ in range(80):
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if M(np.exp(mid)) <= 1 else (lo, mid)
+                c = np.exp(lo)
+                nu, anu = c * nu, [c * y for y in anu]
+                S = sparse_family(depth, 'heavy' if t % 2 else 'light', mu)
+                t1 = max(t1, testing(amu, (mu, nu), depth, S, p))
+                t2 = max(t2, testing(anu, (nu, mu), depth, S, q) ** (p - 1))
+            print('6. p = %.2f  depth %2d  testing constants (p-th powers) <= %.3f, %.3f' % (p, depth, t1, t2))
+    p = 1.5
+    for K in (10, 100, 1000):
+        eta = [1 / (1 + k * log(2)) for k in range(1, K + 1)]
+        # p-th powers of the norm of f -> f(0)|x|^{-1} on the atoms, and the supremum over intervals [0, 2^{-k}u)
+        best = 0
+        for k in range(1, K + 1):
+            nuQ = sum(2.0 ** (-(j - k) * p) * eta[j - 1] for j in range(k, min(K, k + 60) + 1))
+            for u in np.geomspace(1 + 1e-9, 64, 60):
+                best = max(best, nuQ * u ** (-p) * (1 + max(0, k * log(2) - log(u))))
+        print('   point mass, p = 1.5, theta = 1 + log^+: %4d atoms, condition %.3f, norm^p = %.3f' % (K, best, sum(eta)))
+
+
 part1()
 part2()
 part3()
 part4()
 part5()
+part6()

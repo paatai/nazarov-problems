@@ -1,0 +1,4 @@
+beta= 4 zeros of G on [-6,6]: 1 at -3.350; critical points right of it: 1 at 0.0000 (1/sqrt(1+beta)=0.447); U_xx=-5.90; ascending strip invariant: True; max U_x on [0.5,6]: -1.78
+beta= 8 zeros of G on [-6,6]: 1 at -3.320; critical points right of it: 1 at 0.0000 (1/sqrt(1+beta)=0.333); U_xx=-9.90; ascending strip invariant: True; max U_x on [0.5,6]: -1.44
+beta=16 zeros of G on [-6,6]: 1 at -3.270; critical points right of it: 1 at 0.0000 (1/sqrt(1+beta)=0.243); U_xx=-17.90; ascending strip invariant: True; max U_x on [0.5,6]: -1.12
+beta=40 zeros of G on [-6,6]: 1 at -3.210; critical points right of it: 1 at 0.0000 (1/sqrt(1+beta)=0.156); U_xx=-41.90; ascending strip invariant: True; max U_x on [0.5,6]: -0.79

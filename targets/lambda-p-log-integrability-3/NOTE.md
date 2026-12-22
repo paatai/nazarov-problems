@@ -100,6 +100,7 @@ The conjecture predicts the third possibility: K_q(F_r) bounded exactly for q < 
 - Exact alignment (tau_j = 1) at a step means that f = (1 + lambda(z_{>j}) z_j) h with |lambda| = 1. If lambda is constant or a monomial, the
   spectrum of h and a translate of it both lie in the fibres over z_j = 0 and z_j = 1; k such steps need a set of density 2^{−eps r 2^k},
   so k <= log_2(1/eps) + o(1). This matches the largest Hilbert cubes in F_r (dimension about log_2(1/eps)); they cost only a bounded gap.
+- The bound G(eps) cannot stay finite as eps -> 0: a Hilbert cube of dimension k in F_r gives a function with log(1/M(f)) >= (k/2) log 2.
 - Point zeros are irrelevant in high dimension (a zero of any order at a point gives smallness on a set of measure e^{−cr}).
 - Restrictions of structured functions to F_r are noise-dominated: g restricted to F_r equals rho g + (noise of L^2-norm about sqrt(rho)||g||).
 - Removing the exponentially rare close pairs makes F_r separated at scale kappa r with H(kappa) < eps, so 2.4 applies (k-wise uniformity).

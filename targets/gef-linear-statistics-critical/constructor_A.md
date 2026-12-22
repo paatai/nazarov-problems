@@ -233,3 +233,11 @@ functionals are compared with sums of independent blocks built from the white no
 An independent copy of $F$ with a small coefficient transfers the lower bound to $\log|\cdot|$. For the upper bound wells of depth $r^{1.2}$ are
 excluded, at a cost $r^{2.4-o(1)}\gg r^2$, and blocks of side $r^{0.9}$ separated by corridors of width $r^{0.7}$ are decoupled.
 ```
+
+## Errata after the audit (22 December 2026; nothing above was changed)
+From `audit_hostile_A.md`, Section 4. No statement of Theorems 1–3 and no proof changes.
+- **F1 (Section 13, scope).** "The asymptotics of log P{±r n̄ > t} is known for all t ≫ 1" has one exception: if ±h ≤ 0 (M_± = 0) and t/r³ tends to the largest possible value ‖h‖_{L¹}/π, the event approaches a hole event, and the answer can depend on the boundary of {h ≠ 0}. See `constructor_A3.md`, Section 10, item 3.
+- **F2 (end point).** p(s) < ∞ exactly for s ≥ −2/π, and P_+(4/A_+) < ∞ for every h (`constructor_A2.md`, Theorem 4). The black box (SW) is then not needed.
+- **F3 (Section 11, "Meaning of the two parts").** "One well carries the excess κ−κ_c" is an interpretation of the formula for the rate, not a proved statement on the field conditioned on the event.
+- **F4 (Section 12, item 1).** The cited theorem gives J_±(κ) ~ κ²/(2σ²‖Δh‖²_{L²}) directly. For p(s) = (πζ(3)/8+o(1))s² one more step is needed: put q(s) = p(s)/s², c = πζ(3)/8, and take functions g close to a step function with the values 1 and −M on sets of areas proportional to M and 1; then q(λ)+Mq(−Mλ) = c(1+M)+o(1) for M = 1, 2, so q(λ)−c = 2(q(2λ)−c)+o(1), and q → c because q is bounded.
+- **F5 (Section 14, credit).** Add M. D. Donsker, S. R. S. Varadhan, Comm. Math. Phys. 97 (1985), 187–210; W. Bryc, A. Dembo, J. Theoret. Probab. 10 (1997), 307–332; B. Bercu, F. Gamboa, A. Rouault, Stochastic Process. Appl. 71 (1997), 75–90. For quadratic functionals of stationary Gaussian processes the principle with the Legendre transform, and rate functions with a linear part, are known there.

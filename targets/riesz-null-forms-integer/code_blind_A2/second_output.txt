@@ -1,0 +1,4 @@
+(s,d)=(31,91): h(1,0)=0; h>0 for 0<=l<160 (root isolation), all coefficients of h(160+x,t) >=0: OK; 8 s
+(s,d)=(61,97): h(1,0)=0; h>0 for 0<=l<280 (root isolation), all coefficients of h(280+x,t) >=0: OK; 4 s
+(s,d)=(101,202): h(1,0)=0; h>0 for 0<=l<220 (root isolation), all coefficients of h(220+x,t) >=0: OK; 29 s
+ALL VERIFIED (second check)

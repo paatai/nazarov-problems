@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # Smallest constants in (R2) (windows |theta|<=n^(-1/2)) and in (3.2) for 15 adversarial rules, beta=0,1,2, 11 dyadic scales.
-# Exact dynamic programming in floating point, control only.
+# Exact dynamic programming in floating point, control only. (For k=n, (3.2) is (R2) for windows of double size, so its constant is about the square of the first one.)
 # alive fraction s_n(k) given k heads in n tosses; at dyadic times multiply by keep(n,k) in [0,1]
 import numpy as np, sys
 from math import lgamma
@@ -41,14 +41,13 @@ def test(name,keep,beta,gam):
         near=sig<=2/np.sqrt(k)
         for n in dy[a:]:
             # smallest C with M_k(y) <= C M_n(p) + e^{C(1+nD)} (M_k(y)-M_n(y))
-            Mk=M[k][None,:]; Mn=M[n][None,:]; Mp=M[n][:,None]; lo=np.zeros_like(sig); hi=np.full_like(sig,200.0)
-            for _ in range(22):
-                c=.5*(lo+hi); ok=Mk<=c*Mp+np.exp(np.minimum(c*(1+n*DD),600))*np.maximum(Mk-Mn,0)
+            Mk=M[k][None,:]; Mn=M[n][None,:]; Mp=M[n][:,None]; lo=np.full_like(sig,1e-2); hi=np.full_like(sig,1e7)
+            for _ in range(30):
+                c=np.sqrt(lo*hi); ok=Mk<=c*Mp+np.exp(np.minimum(c*(1+n*DD),600))*np.maximum(Mk-Mn,0)
                 hi=np.where(ok,c,hi); lo=np.where(ok,lo,c)
             c34=max(c34,(hi*near).max())
     print("%-34s beta %.1f gamma %.1f  (R2) const %.2f   (3.2) const %.2f"%(name,beta,gam,c32,c34),flush=True)
 for beta,gam in ((0,2.),(1.,3.),(2.,3.)):
-    bf=lambda n: 1.0
     test("never stop",lambda n,k:np.ones(len(k)),beta,gam)
     test("alive only if k>=1 (n>=2)",lambda n,k:(k>=1)*1.0 if n>=2 else np.ones(len(k)),beta,gam)
     test("alive only if k in {1,2}",lambda n,k:((k>=1)&(k<=2))*1.0 if n>=2 else np.ones(len(k)),beta,gam)

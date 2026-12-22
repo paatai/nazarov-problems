@@ -2530,7 +2530,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the exact first-order asymptotics of log P{±r·n̄(r,h) > t} in the three regimes with t/r → ∞, and the order of magnitude for t ≍ r. For r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower deviations); the sharp constant uses the Seip–Wallstén interpolation theorem. For t = cr³ with fixed c > 0 it equals −(J(c)+o(1))·r⁴ for every continuous compactly supported h ≠ 0 (third pass, December 2026). For upper deviations J(c) is the infimum of (1/2π)∫|∇v|² + (2/π)∫|v| over compactly supported v ≤ 0 with Δv ≥ −2 and (1/2π)∫hΔv ≥ c; for lower deviations h is replaced by −h. J is convex, continuous and strictly increasing; no closed formula is claimed; if h ≤ 0, the range is c < ‖h‖₁/π, and the probability is 0 beyond it. This limit is new as far as we can tell and is obtained from known tools: the large deviation principle for zeros of Weyl polynomials (Zeitouni–Zelditch, Butez), truncation (Ghosh–Nishry), the obstacle form of the rate function (Nishry–Wennman; Dinh–Ghosh–Wu); the proof does not depend on the unpublished source of the principle. For λ = t/r ≫ r², log P{±n̄(r,h) > λ} = −(1+o(1))(λ/M)² log(√λ/r) uniformly in r ≥ 1, if the maximum M of h (upper deviations) or of −h (lower deviations) is positive; the polynomial-scale case partly follows from Krishnapur 2006. For t ≍ r the log-probability is of order −r², with two-sided bounds on the rate, sharp as t/r → ∞ and, by problem N077, as t/r → 0; the exponential moments at speed r² have the threshold 4/max(−Δh), so the Gaussian asymptotics of Tsirelson fail at t = Kr for large K. Open: the exact rate function for t ≍ r'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for every real h ∈ C²₀, h ≢ 0, the first-order asymptotics of log P{±r·n̄(r,h) > t} are known for all t, with one formula that is uniform in t ≥ t₀. Here n̄(r,h) is the centred sum of h(a/r) over the zeros a of the Gaussian entire function F, A₊ = max(−Δh), A₋ = max Δh, M₊ = max h, M₋ = max(−h). For t = κr with fixed κ > 0 the value is −J(±κ)·r² (fourth pass, December 2026). J is the Legendre transform of θ ↦ ∫p(θΔh/2π)dA, and p is a universal function of one variable, the free energy of log|F|: p(s) = lim L⁻² log E exp(s∫_{[0,L]²}(log|F| − E log|F|)dA). It is finite exactly for s ≥ −2/π, and it equals (1/π)(τ log τ − τ + 1), τ = 1 + πs/2, plus a convex function with minimum 0 at s = 0, which is less than 0.084 for s ≤ 0; no closed formula is known. J is convex and continuously differentiable, quadratic at 0 with the constant of Tsirelson, and its slope tends to 4/A_±; if −Δh has only non-degenerate maxima, J is linear beyond a finite point. For r ≪ t ≪ r³ the value is −4rt/A_±. For t = cr³ it is −r⁴ times the value of a convex variational problem of obstacle type (third pass). For t ≫ r³ it is −(t²/(2M_±²r²))·log(t/r³) if M_± > 0. For t ≪ r the asymptotics are Gaussian (Tsirelson; problem N077). One case is excluded: ±h ≤ 0 and t/r³ → ‖h‖₁/π, the largest possible value. The source asks no precise question; it says that nothing is known when t is comparable with or larger than r. New as far as we can tell. Tools: the FKG inequality, a complex form of an inequality of Lan, Ouimet and Sun for products of Gaussian variables, the large deviation principle for zeros of Weyl polynomials (third pass); parts of the case t ≳ r³ follow from Krishnapur 2006 and Ghosh–Nishry 2019. Open: a closed formula for p, and the behaviour of the zeros conditioned on the deviation'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: R. Butez, thesis, Université Paris-Dauphine (2017); large deviation principle for the zeros of Weyl polynomials
@@ -2539,24 +2539,32 @@ problems:
   - label: A. Nishry, A. Wennman, Comm. Pure Appl. Math. 77 (2024); the obstacle problem behind the rate function, holes of general shape
     url: https://doi.org/10.1002/cpa.22142
     locator: Sections 1.5 and 9
+  - label: W. Bryc, A. Dembo, J. Theoret. Probab. 10 (1997); large deviations for quadratic functionals of Gaussian processes, rate functions with a linear part
+    url: https://doi.org/10.1023/A:1022656331883
+    locator: Theorem 2.1
+  - label: G. Lan, F. Ouimet, W. Sun, preprint (2025); an inequality for products of Gaussian variables with exponents of both signs
+    url: https://arxiv.org/abs/2505.09976
+    locator: Theorem 2
   papers:
   - gef-deviations
-  target: gef-linear-statistics-2
-  progress: partial
-  result: partial
-  short_title: Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function
+  target: gef-linear-statistics-critical
+  progress: full
+  result: solved
+  short_title: 'Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function: first-order asymptotics for all t (at t ≍ r in terms of a free energy without closed formula)'
   keywords:
   - Gaussian entire function
   - random zeros
   - linear statistics
-  - large deviations
+  - large deviation principle
+  - rate function
+  - free energy
+  - FKG inequality
+  - Gaussian product inequalities
   - obstacle problem
   - variational problem
+  - overcrowding
   - Fock space
-  - Seip–Wallstén interpolation
-  - change of measure
-  recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '6cd191ba'
+  recorded: '2026-12-22 03:52 PT'
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)

@@ -1,2 +1,6 @@
 Curated by Paata Ivanisvili
 front   l=  25  A=1.0210  a/l=0.038  b/l=0.038  c/l=0.018
+front   l=  50  A=1.0105  a/l=0.011  b/l=0.011  c/l=0.001
+front   l= 100  A=1.0053  a/l=0.005  b/l=0.005  c/l=0.000
+front   l= 200  A=1.0026  a/l=0.001  b/l=0.001  c/l=-0.002
+random  l=  25  A=1.0000  a/l=0.018  b/l=0.017  c/l=0.001

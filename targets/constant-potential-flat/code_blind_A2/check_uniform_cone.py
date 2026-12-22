@@ -2,12 +2,12 @@
 H(x).grad g_s(x) = 4 s^2 int |pi_N(x-y)|^2 exp(-s|x-y|^2) dmu(y) at x=(1,0,0,1).
 mu=H^3 on the cone; surface element sqrt2 r^2 dr dS^2 on each nappe x4=+-r."""
 import numpy as np
-from numpy.polynomial.legendre import leggauss
+from scipy.special import roots_legendre as leggauss
 def quad_nodes(a, b, m):
     x, w = leggauss(m); return 0.5*(b-a)*x+0.5*(b+a), 0.5*(b-a)*w
 def integrate(F, s):
     R = 1+9/np.sqrt(s)
-    r, wr = quad_nodes(0, R, 400); c, wc = quad_nodes(-1, 1, 400)
+    r, wr = quad_nodes(0, R, 200); c, wc = quad_nodes(-1, 1, 200)
     r, c = np.meshgrid(r, c, indexing='ij'); W = np.outer(wr, wc)*np.sqrt(2)*r**2*2*np.pi
     tot = 0
     for sg in (1, -1):                      # after averaging over the azimuth, y=(r c, perp part of length r sqrt(1-c^2), sg r)

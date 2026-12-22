@@ -59,9 +59,9 @@ Another choice changes $F_{L,p}$ to $\pm F_{L,p}\circ O$, $O\in O(m)$; nothing b
 | 4 | Lemmas 5.1–5.4: local jump, good event, localisation, coverings | §5 | [proved] |
 | 5 | Lemmas 6.1, 6.2: convergence of the conditioned local fields | §6 | [proved] |
 | 6 | Lemmas 7.1–7.3: the smoothed count and its gradient | §7 | [proved] |
-| 7 | Theorem 2 | §8, §9 | [proved]; the positivity of $\sigma^2$ uses the verified Theorem H of `nodal-variance-lower` |
+| 7 | Theorem 2 | §8, §9 | [proved]; the positivity of $\sigma^2$ uses the verified Theorem H of `nodal-variance-lower` (for the ensembles of Section 11), in general Theorem 8 of `constructor_A2.md` |
 | 8 | Theorem 3(a) | §10.1 | [proved] from [Sev] |
-| 9 | Theorem 3(b) | §10.2–10.5 | [proved] |
+| 9 | Theorem 3(b) | §10.2–10.4 | [proved] |
 | 10 | Corollaries 4, 5 | §11 | [proved] from the kernel estimates of the verified files [AV], [BV] |
 
 ---

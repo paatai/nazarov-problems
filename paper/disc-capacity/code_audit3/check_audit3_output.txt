@@ -7,3 +7,5 @@ A: 20000 configurations with 1 to 12 atoms, small sublevel sets
 B: collocation test: disc of radius .3: 0.3000; ellipse with half-axes 1 and .1: 0.5500 (exact .55)
    147 configurations: min of cap A over (1.2): 1.071, over Theorem 1.4(a): 1.043, over Proposition 1.6: 1.037
 C: Proposition 3.3: smallest cap B * e^T found: 0.216 (proved: k_0 = 0.0114)
+D: Proposition 1.7: 7519 cases with E in D(z0,r), r = B/40; violations: 0; smallest constant that occurs: 0.96 (proved: 1/40)
+E: violations of v(a) <= m log(e/m): 0

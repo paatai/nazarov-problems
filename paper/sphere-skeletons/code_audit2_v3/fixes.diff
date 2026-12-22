@@ -18,6 +18,15 @@
  
  \subsection{Setting}\label{sec:setting}
  Let $S^2\subset\R^3$ be the unit sphere with its round metric, area measure $\Area$, gradient $\nabla_S$ and Laplacian $\Delta_S$. We identify $S^2$ with $\Chat$ by the stereographic projection $x\mapsto(x_1+ix_2)/(1-x_3)$, which maps the north pole $e_3$ to $\infty$. Rotations of $S^2$ act on $\Chat$ by M\"obius maps, and the chordal distance satisfies
+@@ -247,7 +247,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-Almost every configuration of three points satisfies the hypotheses. The proof is elementary. It uses that the great circle through a critical point and a point of $A$ is crossed by the gradient curves in one direction only, except for one change that can be located. If $A$ does not lie on a great circle, this gives, for every saddle $s$, two invariant spherical triangles with the vertex $s$, each of which contains one descending separatrix of $s$ and exactly one point of $A$. If $A$ lies on a great circle, then the descending separatrices of all saddles run along this circle (Lemma~\ref{lem:circle}). If two of the distances are equal and larger than the third one, there may be a saddle connection (Remark~\ref{rem:isosceles}). In Section~\ref{sec:pos} we also describe the positions of the critical points for $N=3$.
++Almost every configuration of three points satisfies the hypotheses. The proof is elementary. It uses that the gradient curves cross the great circle through a critical point and a point of $A$ in one direction only, except that the direction changes at the critical point and at one further point, which can be located. If $A$ does not lie on a great circle, this gives, for every saddle $s$, two invariant spherical triangles with the vertex $s$, each of which contains one descending separatrix of $s$ and exactly one point of $A$. If $A$ lies on a great circle, then the descending separatrices of all saddles run along this circle (Lemma~\ref{lem:circle}). If two of the distances are equal and larger than the third one, there may be a saddle connection (Remark~\ref{rem:isosceles}). In Section~\ref{sec:pos} we also describe the positions of the critical points for $N=3$.
+ 
+ \subsection{Vertices of small degree}\label{sec:introdeg}
+ A vertex of degree one is compatible with plane topology and with the areas of the basins, but it does not occur.
 @@ -276,7 +276,7 @@
  \end{enumerate}
  \end{theorem}
@@ -90,6 +99,15 @@
  \end{proof}
  
  \subsection{A family with a loop saddle}\label{sec:loopfamily}
+@@ -1058,7 +1058,7 @@
+ 
+ \section{Three points: the separatrices}\label{sec:three}
+ 
+-In this section $N=3$ and $A=(a_1,a_2,a_3)$; we prove Theorems~\ref{thm:three} and~\ref{thm:small}(c). The proof is elementary. Its main point is that the great circle through a critical point and a point of $A$ is crossed by the flow in one direction only, except for one change that can be located.
++In this section $N=3$ and $A=(a_1,a_2,a_3)$; we prove Theorems~\ref{thm:three} and~\ref{thm:small}(c). The proof is elementary. Its main point is that the flow crosses the great circle through a critical point and a point of $A$ in one direction only, except that the direction changes at the critical point and at one further point, which can be located.
+ 
+ \subsection{A critical point at infinity}
+ Since $\log|x-a|=\frac12\log(2-2x\cdot a)$, we have
 @@ -1516,7 +1516,7 @@
  \label{tab:mc}
  \end{table}

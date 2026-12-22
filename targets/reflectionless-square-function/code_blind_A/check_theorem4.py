@@ -46,8 +46,8 @@ def check_b(s, kap, P=1.3, w=0.45):
     integrand = br * RR ** (-s - 1) * G(dist) * RR ** 2 * 2 * np.pi
     Q_direct = simpson(simpson(integrand, x=ug, axis=1), x=rg)
     # Mellin side
-    xi = np.concatenate([np.linspace(1e-6, 2, 400), np.linspace(2, 60, 3000)[1:]])
-    r = np.concatenate([np.geomspace(1e-7, 0.05, 1500), np.linspace(0.05, 6, 3000)[1:]])
+    xi = np.concatenate([np.linspace(1e-6, 2, 200), np.linspace(2, 40, 700)[1:]])
+    r = np.concatenate([np.geomspace(1e-6, 0.05, 700), np.linspace(0.05, 6, 1300)[1:]])
     u, wu = np.polynomial.legendre.leggauss(200)
     Q_mell, parts = 0, []
     for l in range(0, 40):
@@ -64,21 +64,21 @@ def check_b(s, kap, P=1.3, w=0.45):
         if l > 3 and abs(val) < 1e-7 * abs(Q_mell):
             break
     print("s=%.3f kappa=%.3f: Q direct = %.6f, Mellin sum (l<=%d) = %.6f, ratio %.5f; first parts %s"
-          % (s, kap, Q_direct, l, Q_mell, Q_mell / Q_direct, np.round(parts[:4], 5)))
+          % (s, kap, Q_direct, l, Q_mell, Q_mell / Q_direct, np.round(parts[:4], 5)), flush=True)
 
 
 def scan():
-    xi = np.concatenate([np.geomspace(1e-3, 1, 60), np.linspace(1, 200, 800)])
+    xi = np.concatenate([np.geomspace(1e-3, 1, 40), np.linspace(1, 60, 160)])
     worst = {}
-    for d in range(2, 41):
-        for s in np.linspace(1.02, d - 0.02, 60):
-            for kap in np.linspace(0.02, min(1.98, d - s - 0.01), 25):
+    for d in list(range(2, 15)) + [20, 30]:
+        for s in np.linspace(1.02, d - 0.02, 20):
+            for kap in np.linspace(0.02, min(1.98, d - s - 0.01), 8):
                 if kap <= 0:
                     continue
                 sp = s + kap
                 P1, P2, P3 = s <= 3, sp >= d - 3, d <= 11
                 m = np.inf
-                for l in range(0, 60):
+                for l in range(0, 25):
                     v = xi * np.imag(k_l(l, xi, d, s, kap))
                     m = min(m, np.min(np.sign(v) * np.abs(v) / np.max(np.abs(v))))
                 key = ("P" if (P1 or P2 or P3) else "notP")

@@ -1,0 +1,71 @@
+--- a/main.tex
++++ b/main.tex
+@@ -39,7 +39,7 @@
+ \keywords{Logarithmic capacity, sublevel set, logarithmic potential, Bernstein--Walsh inequality, two-constants theorem, Green capacity}
+ 
+ \begin{abstract}
+-Let $u$ be the logarithmic potential of a positive measure of total mass at most one, plus a constant, such that $u\le0$ on the unit disc $\D$, and let $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity. Borichev, Nazarov and Sodin asked for a lower bound for the capacity of $\{z\in\D:u(z)\le-c\delta\}$, $0<c<1$, as a version of their question on the length of sublevel sets on an interval. We prove that this capacity is at least $k\,(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$, with an absolute constant $k>0$, for all $c$, $\delta$ and $E$. Consequently it is at least $(\cpt E)^{c+\eps}$ if $\delta\ge\delta_0$ and $\cpt E$ is small in terms of $\eps$ and $\delta_0$. We find the order of the best lower bound for all values of $\delta$ and $\cpt E$, up to a factor that depends only on $c$. In particular, the `ideal' bound $(\cpt E)^c$ is false for every fixed $\delta$, even up to a constant factor, and no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta>0$. The examples are the functions $m\log|\ph_a|$, where $\ph_a$ is a M\"obius automorphism of the disc. For the Green capacity of the disc the ideal bound is true, for all subharmonic functions $u\le0$ on $\D$.
++Let $u$ be the logarithmic potential of a positive measure of total mass at most one, plus a constant, such that $u\le0$ on the unit disc $\D$, and let $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity. Borichev, Nazarov and Sodin asked for a lower bound for the capacity of $\{z\in\D:u(z)\le-c\delta\}$, $0<c<1$, as a version of their question on the length of sublevel sets on an interval. We prove that this capacity is at least $k\,(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$, with an absolute constant $k>0$, for all $c$, $\delta$ and $E$. Consequently it is at least $(\cpt E)^{c+\eps}$ if $\delta\ge\delta_0$ and $\cpt E$ is small in terms of $\eps$ and $\delta_0$. We find the order of the best lower bound for all values of $\delta$ and $\cpt E$, up to a factor that depends only on $c$. In particular, the `ideal' bound $(\cpt E)^c$ is false for every fixed $\delta$, even up to a constant factor, and no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta>0$. The examples are the functions $m\log|\ph_a|$, where $\ph_a$ is a M\"obius automorphism of the disc. We also prove a sharp bound of the same kind for the area. For the Green capacity of the disc the ideal bound is true, for all subharmonic functions $u\le0$ on $\D$.
+ \end{abstract}
+ 
+ \maketitle
+@@ -174,6 +174,16 @@
+ \]
+ \end{corollary}
+ 
++There is a similar bound for the area. We write $|F|$ for the area of a Borel set $F\subset\C$.
++
++\begin{theorem}[area]\label{thm:area}
++There are absolute constants $k_2,C_2>0$ with the following properties. Let $(u,E,\delta)$ be an admissible triple with $|E|>0$. Then for every $c\in(0,1)$
++\[
++|A_{c\delta}|\ \ge\ k_2\,|E|^c\,\min\Bigl\{1,\frac\delta{\log(1/|E|)}\Bigr\}^{2(1-c)},
++\]
++where the minimum is $1$ if $|E|\ge1$. For fixed $c\in(0,1)$ and $\delta>0$ this order is sharp: for all sufficiently small $\eta>0$ there is an admissible triple $(u,E,\delta)$ with $|E|=\eta$ and $|A_{c\delta}|\le C_2\,\eta^c(\delta/\log(1/\eta))^{2(1-c)}$.
++\end{theorem}
++
+ For the Green capacity $\capD$ of the disc, which is defined in Section~\ref{sec:green}, the ideal bound is true. No bound for the mass is needed.
+ 
+ \begin{theorem}[Green capacity]\label{thm:green}
+@@ -410,6 +420,33 @@
+ because $4k_1e^{3/2}<1$. So there is a compact set $K\subset E$ with $\cpt K>0$ such that $T=c'L+(1-c')\ell$ is smaller than $\log\frac1{2r}$, where $L=\log(1/\cpt K)$. As $K\subset D(z_0,r)$, we have $L\ge\log\frac1r>\log\frac1{2r}>T$, so $(1-c')(L-\ell)=L-T>0$. Since $c'\le1$, this gives $\ell<L$. Let $p$ be the equilibrium potential of $K$. If $z\in\D\cap D(z_0,r)$, then $|z-y|<2r$ for all $y\in K$, so $p(z)>\log\frac1{2r}>T$, and $u(z)\le-c\delta$ by Lemma~\ref{lem:two}.
+ \end{proof}
+ 
++\begin{proof}[Proof of Theorem~\ref{thm:area}]
++For $0<s\le1$ let
++\[
++f(s)=s^c\min\Bigl\{1,\frac\delta{\log(e^2/s)}\Bigr\}^{2(1-c)} .
++\]
++This function is nondecreasing, and $f\le1$. The quotient $f(s)/s$ is nonincreasing and tends to $\infty$ as $s\to0$, because it is the power $2(1-c)$ of $\min\{s^{-1/2},\delta s^{-1/2}/\log(e^2/s)\}$, and $s^{1/2}\log(e^2/s)$ is nondecreasing on $(0,1]$ and tends to $0$ as $s\to0$. Hence, for finitely or countably many numbers $s_i\in(0,1]$ and for $0<s\le1$,
++\begin{equation}\label{eq:subadd}
++\sum_if(s_i)\ge f(s)\qquad\text{if }\sum_is_i\ge s .
++\end{equation}
++This is clear if $s_i\ge s$ for some $i$. Otherwise $f(s_i)\ge\frac{s_i}sf(s)$ for all $i$.
++
++For a Borel set $F\subset\D$ let $\alpha(F)=|F|/\pi\in[0,1]$. If $\alpha(F)>0$, then $\cpt F\ge\alpha(F)^{1/2}$ \cite[Theorem~5.3.5]{Ra}. The upper bound for $r$ in Proposition~\ref{prop:spread} is a nondecreasing function of $\cpt E$. So this proposition contains the following statement: if $F\subset E$ is a Borel set with $\alpha(F)>0$, $F\subset D(z_0,r)$ and $r\le k_1f(\alpha(F))^{1/2}$, then $u\le-c\delta$ on $\D\cap D(z_0,r)$.
++
++Let $E'$ be the set of all points of $E$ that are density points of $E$. Then $|E\setminus E'|=0$. For $x\in E'$ let $r(x)$ be the supremum of the numbers $r>0$ with $\alpha(E\cap D(x,r))>0$ and $r\le k_1f(\alpha(E\cap D(x,r)))^{1/2}$. All small $r>0$ have this property, because $\alpha(E\cap D(x,r))\ge\frac{r^2}2$ for small $r$ and $f(\frac{r^2}2)/r^2\to\infty$ as $r\to0$. So $0<r(x)\le k_1$. By the statement above, $u\le-c\delta$ on $\D\cap D(x,r(x))$.
++
++By Vitali's covering lemma there are finitely or countably many points $x_i\in E'$ such that, with $r_i=r(x_i)$, the discs $D(x_i,r_i)$ are disjoint and the discs $D(x_i,5r_i)$ cover $E'$. Let $s_i=\alpha(E\cap D(x_i,5r_i))$. Then $s_i>0$ and $\sum_is_i\ge\alpha(E)$. Since $5r_i>r(x_i)$, we have $25r_i^2>k_1^2f(s_i)$. The set $\D\cap D(x_i,r_i)$ contains a disc of radius $r_i/2$. By \eqref{eq:subadd},
++\[
++|A_{c\delta}|\ge\sum_i|\D\cap D(x_i,r_i)|\ge\frac\pi4\sum_ir_i^2\ge\frac{\pi k_1^2}{100}\sum_if(s_i)\ge\frac{\pi k_1^2}{100}\,f(\alpha(E)) .
++\]
++If $|E|\le e^{-1}$, then $\log(e^2/\alpha(E))=\log(1/|E|)+2+\log\pi\le5\log(1/|E|)$, so
++\[
++f(\alpha(E))\ge\frac1{25\pi}\,|E|^c\min\Bigl\{1,\frac\delta{\log(1/|E|)}\Bigr\}^{2(1-c)} .
++\] If $|E|>e^{-1}$, then the trivial bound $|A_{c\delta}|\ge|E|\ge e^{-1}|E|^c$ is sufficient. This proves the lower bound.
++
++For the second statement we use Theorem~\ref{thm:order}(b), which is proved in the next section. In its proof the sets $E$ and $A_{c\delta}$ are discs. So $|E|=\pi\eps^2$, and if $\eps$ is small, then $|A_{c\delta}|\le\pi C^2\eps^{2c}\rho(\delta,\eps)^{2(1-c)}$ and $\rho(\delta,\eps)\le\frac{2\delta}{\log(1/\eps)}\le\frac{4\delta}{\log(1/|E|)}$ by Lemma~\ref{lem:rho}(iii). Hence we can take $C_2=16\pi C^2$.
++\end{proof}
++
+ \begin{proof}[Proof of Corollary~\ref{cor:poly}]
+ Let $\zeta_1,\dots,\zeta_j$, $j\le n$, be the zeros of $P$, counted with multiplicity, and let $b\ne0$ be its leading coefficient. Then $\frac1n\log|P|=U_\mu-M$, where $\mu=\frac1n\sum_i\delta_{\zeta_i}$ has mass $j/n\le1$ and $M=-\frac1n\log|b|$. Apply Theorem~\ref{thm:main}.
+ \end{proof}
+@@ -575,8 +612,6 @@
+ 
+ If $c\delta<\rho(\delta,\eps)$, then the two bounds in Theorem~\ref{thm:order} differ by a factor of the order $1/c$. For the functions of Section~\ref{sec:examples} this factor is really present, for example if $\delta=m\le c$. We expect that it can be removed with other examples, in which many small atoms near the circle replace the single atom, but we do not prove this here.
+ 
+-\emph{Area.} Suppose that $E$ has positive area $|E|$. What is the best lower bound for the area of $A_{c\delta}$? Since the sets $A_t$ of Section~\ref{sec:examples} are discs, these examples lose a factor of the order $(\delta/\log(1/|E|))^{2(1-c)}$ against $|E|^c$, for fixed $c$ and $\delta$. Proposition~\ref{prop:spread} and the stopping time argument of \cite[Section~3]{Iv} suggest that this is the right order. We do not prove this here either.
+-
+ \emph{Other sets.} The proof of Theorem~\ref{thm:main} uses two properties of the set $\Omega=\overline\D$. First, the Green function $g_\Omega$ of $\C\setminus\Omega$ with pole at infinity satisfies $g_\Omega(z)\le\operatorname{dist}(z,\Omega)$. Second, mass near $\Omega$ can be moved into $\Omega$ at a bounded cost. For which compact sets $\Omega$ is there an inequality like \eqref{eq:main}, with $\Omega$ in place of $\D$, with a constant $k(\Omega)$ and with the exponent $\beta(1-c)$ in place of $1-c$, and what is the best number $\beta$? If $g_\Omega(z)\le C\operatorname{dist}(z,\Omega)^\alpha$, then the first part of the proof leads to $\beta=1/\alpha$. For length on an interval and fixed $\delta$, where $\alpha=\frac12$, the number $\beta=2$ is the right one \cite{Iv}. One can ask the same question for the unit ball of $\C^n$ and plurisubharmonic functions of logarithmic growth.
+ 
+ \subsection*{Acknowledgments}

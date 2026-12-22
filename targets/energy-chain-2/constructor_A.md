@@ -425,8 +425,8 @@ $$\frac d{dt}\sum_ku_k=\sum_k(u_k^2-u_ku_{k+1})=\frac12\sum_k(u_k-u_{k+1})^2=:\f
 and $\sum_ku_k\le(N\sum_ku_k^2)^{1/2}$ is bounded. So $\int_0^\infty D\,dt<\infty$. $D$ is Lipschitz, because $u$ and $u'$ are bounded; hence $D(t)\to0$, and $\max_ku_k-\min_ku_k\to0$. With $c^2=\frac1N\sum_ku_k(0)^2=\frac1N\sum_ku_k(t)^2$ we have
 $\min_ku_k(t)\le c\le\max_ku_k(t)$, so $u_k(t)\to c$. A recurrent orbit that converges is constant. ∎
 
-*Consequence for the integrability question.* Periodic Volterra and Toda lattices have nonconstant periodic and quasi-periodic orbits. By Proposition 3 the flow of our chain on a ring is not conjugate, by any homeomorphism and even after a change of time along orbits, to a flow that has a nonconstant recurrent orbit. So there is
-no substitution to a lattice of that type. The chain is a dissipative scheme (one conserved density, one entropy with production of one sign), not a dispersive one in the sense of Goodman and Lax, for which an additional conservation law is present.
+*Consequence for the integrability question.* Periodic Volterra and Toda lattices have nonconstant periodic orbits. A homeomorphism that maps orbits to orbits maps closed orbits to closed orbits, and by Proposition 3 every closed orbit of our chain on a ring (nonnegative states) is a single point. So the flow is not conjugate to such a lattice, not even
+after a change of time along the orbits: there is no substitution of that type. The chain is a dissipative scheme (one conserved density, one entropy with production of one sign), not a dispersive one in the sense of Goodman and Lax, for which an additional conservation law is present.
 
 ## 13. Numerical checks (evidence only; nothing in the proof depends on them)
 
@@ -436,7 +436,8 @@ no substitution to a lattice of that type. The chain is a dissipative scheme (on
 - `code_A/check_functional.py`: along a computed solution, (9.7) without the boundary terms agrees with a finite difference of $J$ up to a relative error $5\cdot10^{-4}$.
 - `code_A/check_pointwise.py` (output `check_pointwise.txt`): Lemma 8.1 on $2.4\cdot10^7$ random points for each of twelve pairs $(\kappa,\Lambda)$, $10^{12}\le\kappa\le10^{30}$, $10^3\le\Lambda\le10^6$. Largest values: $\Lambda F_1\le4.9$ for $b<B$ (the proof gives $120$; near $a=b=1$ the
   true supremum is about $\frac92$); $F_{-9}\le113\Lambda$ for $b<B$ (proof: $C\Lambda$); $F_\xi\le2.02\,\Lambda\mathcal Kb$ for $b\ge B$ (proof: $91$).
-- `code_A/window_averages.py` (output `window_averages.txt`): for five choices of forcing and data ($1500$ sites, $t\le500$) the largest average of $u_k^2$ over windows of $n=1,2,4,\dots,512$ sites decreases to $1$ roughly like $1+1/n$: $1.96,1.65,1.25,1.13,1.07,1.03,1.02,1.01,\dots$ for a front. This is the behaviour that (5.2) quantifies.
+- `code_A/window_averages.py` (output `window_averages.txt`): for five choices of forcing and data ($1500$ sites, $t\le500$) the largest average of $u_k^2$ over windows of $n=1,2,4,\dots,512$ sites is, for $n\ge4$, at most about $1+1/n$: $1.96,1.65,1.25,1.13,1.07,1.03,1.02,1.01,\dots$ for a front. This is the behaviour that (5.2) quantifies.
+- `code_A/check_two_halves.py` (output `check_two_halves.txt`): the quantities $\max(-G)$ on the backward characteristic (cone estimate), on the moving window $K(s)$ (comparison with the plane) and at time $t_0$, divided by $\ell$, for $\ell=25,50,100,200$, many $(X,t_0)$ and three forcings: they are small and decrease with $\ell$ (for a front $0.038,0.011,0.005,0.001$).
 
 ## 14. How the result bears on the question of the sheet, and what stays open
 

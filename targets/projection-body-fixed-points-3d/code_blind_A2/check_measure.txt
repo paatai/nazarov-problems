@@ -1,6 +1,16 @@
 multipliers of |x-z|^{-3/4}: largest relative error of the formula 1.4e-08;  gamma_k (1+k)^{5/4} between 4.523 and 11.955 for k <= 2000
-degrees <= 80.   N                 eta   |grad h|   |mu|_{H^-5/4}/|grad h|   |G|_{H^5/4}/|grad h|   |grad G|/|grad h|   part of the 2nd column from degrees >= 40
-random points, M=10            0.2292    1.5280         0.4806                   0.8008               0.3707               0.2167
-random points, M=20            0.1799    1.0487         0.4178                   0.7085               0.3276               0.2001
-random points, M=40            0.1276    0.8060         0.3936                   0.6698               0.3058               0.2020
-random points, M=80            0.0638    0.5500         0.3424                   0.5747               0.2497               0.1929
+degrees <= 120.   N                 eta   |grad h|   |mu|_{H^-5/4}/|grad h|   |G|_{H^5/4}/|grad h|   |grad G|/|grad h|   part of the 2nd column from degrees >= 60
+random points, M=10            0.2292    1.5280         0.5140                   0.8540               0.3845               0.2097
+random points, M=20            0.1799    1.0487         0.4488                   0.7567               0.3393               0.1955
+random points, M=40            0.1276    0.8060         0.4237                   0.7165               0.3167               0.1981
+random points, M=80            0.0638    0.5500         0.3745                   0.6249               0.2617               0.1934
+random points, M=160           0.0360    0.3880         0.2929                   0.4817               0.1890               0.1760
+random points, M=320           0.0257    0.2724         0.2422                   0.3983               0.1540               0.1540
+random points, M=640           0.0094    0.1941         0.2046                   0.3337               0.1216               0.1542
+random points, M=1280          0.0056    0.1396         0.1693                   0.2755               0.0977               0.1383
+M=640, 6 peaks of height 0.10   0.0746    0.7813         0.2862                   0.5249               0.2734               0.0790
+M=640, 6 peaks of height 0.03   0.0291    0.3088         0.2372                   0.4131               0.1927               0.1063
+M=640, 6 peaks of height 0.01   0.0112    0.2163         0.2155                   0.3550               0.1372               0.1457
+M=640, radii 1-0.10*u          0.0384    0.4421         0.2756                   0.4524               0.1816               0.1489
+M=640, radii 1-0.03*u          0.0193    0.3288         0.2529                   0.4132               0.1580               0.1520
+M=640, radii 1-0.01*u          0.0114    0.2520         0.2110                   0.3440               0.1285               0.1376

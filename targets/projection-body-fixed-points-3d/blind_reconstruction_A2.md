@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1): comparison of solutions of Π²K = cK in R³, and bodies near an ellipsoid
 
-Source of the claims: `blind_statements_A2.md`, md5 876f0ae15515ac9bd0b06b39f8104959. Work: 22 December 2026, from 03:16 PT. First version, with complete proofs of all claims: 03:22 PT. Final version: TIME_FINAL PT.
+Source of the claims: `blind_statements_A2.md`, md5 876f0ae15515ac9bd0b06b39f8104959. Work: 22 December 2026, from 03:16 PT. First version, with complete proofs of all claims: 03:22 PT. Final version: 03:51 PT.
 Read in this folder: only that file. The sheet N108, the papers `projection-body-*`, the audit files and the git history were not opened. The proofs were on file before the literature search (Section 8) and before the numerical tests (Section 7). The only later change in the proofs: Lemma 5.1 is now proved by hand; the first version used Morrey's inequality, the maximal function and a Sobolev embedding at this place.
 Disclosure: in other work of the same night I had seen the abstract and Theorems 1–3 of `paper/busemann-petty-revolution` (bodies of revolution), a truncated index line with the content of the quoted fact (2), commit titles that mention N108, and a status listing with names of some files of this folder. None of this concerns Theorems 6 and 7, Proposition 8 or their proofs.
 
@@ -12,7 +12,7 @@ Disclosure: in other work of the same night I had seen the abstract and Theorems
 |---|---|---|---|
 | Theorem 6, inequality | **VALID**, complete proof | Section 3 | not found |
 | Theorem 6, equality if K is not a prism | **VALID**, complete proof from the two quoted facts | Section 3 | not found |
-| Theorem 6, special case of ellipsoids (3π²/4) | **VALID** | Section 3 | the inequality also follows from two known results |
+| Theorem 6, special case of ellipsoids (3π²/4) | **VALID** | Section 3 | also follows from known results |
 | Theorem 6, special case of prisms (8) | **VALID** | Section 3 | not found |
 | Proposition 8 | **VALID**, complete proof, with the rate ε = Cη^{1/10} | Sections 4, 5 | not found |
 | Theorem 7 (a), (b) | **VALID**, complete proofs from Proposition 8 | Section 6 | known only under stronger closeness |
@@ -220,7 +220,7 @@ Evidence only; no proof uses it. Scripts and outputs are in `code_blind_A2/`.
 
 * `check_theorem6.py`: all 210 ordered pairs of 7 ellipsoids and 8 prisms (random linear images). The inequality of Theorem 6 holds, the smallest difference of the two sides is 0.019. For dilates, and for two parallelepipeds with parallel edges that are not dilates, the difference is 0 up to 10^{−15}. Lemma 3.1 holds to 12 digits for a prism over a polygon.
 * `check_prop8.py`: exact face, edge and arc formulas for 14 symmetric polytopes with up to 3000 vertices. The ratio of the two norms in Proposition 8 decreases from 0.33 (η = 0.18) to 0.10 (η = 0.001); divided by η^{1/4} it stays between 0.43 and 0.54. For conv(B ∪ {±(1+η)e_3}) and B ∩ {|x_3| ≤ 1−η} with η from 10^{−1} to 10^{−5} the ratio divided by η^{1/4} tends to 0.553 and 1.353. In Lemma 4.1 ‖g‖/‖∇h‖ is between 0.65 and 1.04, and (4.3) holds at all sample points.
-* `check_measure.py`: the central estimate (5.4). For polytopes μ is explicit (atoms and arcs). MEASURE_LINE
+* `check_measure.py`: the central estimate (5.4). For polytopes μ is explicit (atoms and arcs). For 14 polytopes with 20 to 2560 vertices ‖μ‖_{H^{−5/4}}/‖∇h‖ (degrees up to 120) lies between 0.17 and 0.52 and does not grow with the number of vertices; ‖G‖_{H^{5/4}}/‖∇h‖ lies between 0.27 and 0.86. Quadrature confirms the formula for γ_k in Lemma 5.1. `check_cross.py`: for the same polytopes ‖∇G‖/‖∇h‖ is computed from (5.1) and, independently, from μ and (5.3); the results agree (0.333 and 0.331, 0.299 and 0.297, 0.219 and 0.213; the second numbers with degrees up to 300 only).
 * `check_iteration.py`: iterates of Π in normal form for random polytopes with 60 and 120 vertices, for a linear image of such a polytope, and for the icosahedron. ‖∇h_{N_j}‖ decreases at every step; the factor tends to 0.75 = 2P_4(0), and to 0.625 = 2|P_6(0)| for the icosahedron, which has no part of degree 4. 𝒫(Π^jK) decreases to 3π²/4 from above. The cube is a fixed point with 𝒫 = 8 > 3π²/4, so the closeness to the ball in Theorem 7 (a), (b) cannot be omitted. For 4000 random symmetric polytopes 𝒫 is at least 1.09·3π²/4.
 
 ## 8. Literature
@@ -236,7 +236,7 @@ Searched from 03:38 PT, after the first version with complete proofs was on file
  ∫log(h_N/h_K)dV̄_K ≥ ⅓log(|N|/|K|).  (8.1)
 
 (Y. Liu, Q. Sun, G. Xiong, *The centered logarithmic Brunn–Minkowski inequality*, arXiv:2610.10152, preprint, October 2026, state this for all pairs of convex bodies with centroid 0, with the equality cases; not checked here.) Put p_K = c_K/|K| = 𝒫(K), see (F4). The right-hand side in Theorem 6 is ⅓log(|N|/|K|) + ⅓log(p_N/p_K). So Theorem 6 is stronger than (8.1) if p_N > p_K, and weaker if p_N < p_K.
- By item 2, p_K ≥ 3π²/4 = p_E. *So the inequality for ellipsoids in Theorem 6 also follows from (8.1) and item 2.*
+ By item 2, p_K ≥ 3π²/4 = p_E. *So the special case of ellipsoids in Theorem 6 also follows from (8.1) and item 2.* (Also with equality: it forces p_K = p_E, so K is an ellipsoid by item 2; for K = B, by Jensen's inequality and |E||E°| = |B|², ∫log h_E dV̄_B ≥ ⅓log(|E|/|B|) with equality only for balls E.)
  By C. Saroglou, *On the shape of a convex body with respect to its second projection body*, Adv. in Appl. Math. 67 (2015), 55–74, arXiv:1409.4347, Theorem 1.2, p_K ≤ 8 with equality only for prisms. So for prisms N Theorem 6 is stronger than (8.1), strictly if K is not a prism.
  I found neither Theorem 6 nor Lemma 3.1. The idea to average an inequality for projections over the generating measure of a zonoid is also behind the proof of van Handel, who uses it for the local inequality by induction on the dimension.
 

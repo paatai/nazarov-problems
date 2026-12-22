@@ -154,8 +154,10 @@ for _ in range(30000):
         continue
     cases += 1; r = B / 40; u = lambda s: sum(mi * phi(z0 + s * np.exp(1j * th[::12]), ai) for mi, ai in zip(m, a)).max()
     viol += int(u(r) > -c * d)
-    while u(r) <= -c * d and r < .5 * eta:
-        r *= 1.05
-    kbest = min(kbest, r / B)
+    lo, hi = np.log(r), np.log(.5 * eta)                                           # the maximum over the circle increases with r
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if u(np.exp(mid)) <= -c * d else (lo, mid)
+    kbest = min(kbest, np.exp(lo) / B)
 print('D: Proposition 1.7: %d cases with E in D(z0,r), r = B/40; violations: %d; smallest constant that occurs: %.2f (proved: 1/40)' % (cases, viol, kbest))
 print('E: violations of v(a) <= m log(e/m): %d' % bad_atom)

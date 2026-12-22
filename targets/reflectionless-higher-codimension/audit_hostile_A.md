@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `reflectionless-higher-codimension` (N051, N052(b), 2 <= n <= d-1)
 
-Audited file: `constructor_A.md`, md5 155356b7b1629b2feb2654d17df8f5ab. Work: 22 December 2026, 03:23 PT to the time given at the end. FIRST VERSION.
+Audited file: `constructor_A.md`, md5 155356b7b1629b2feb2654d17df8f5ab. Work: 22 December 2026, 03:23–03:52 PT. FINAL VERSION (two complete readings).
 Of the `blind_*` files of the target I opened only `blind_statements_A.md` (allowed). Notation as in the audited file: Σ = supp μ, S = singular set, u = potential, 𝓡 = 𝓡(d,n,c_0,C_0).
 [A], [A2] = `targets/constant-potential-flat/constructor_A.md`, `constructor_A2.md`; [P] = `paper/flat-reflectionless-measures/main.tex`; [RSF] = `targets/riesz-square-function/constructor_A.md`.
 
@@ -27,7 +27,7 @@ No proof has a gap. The case 2 <= n <= d-2 of N051 and N052(b) stays **open**; s
 |---|---|---|---|
 | Codimension one: every measure in 𝓡(n+1,n) is flat | [A], Theorem 1; [P], Theorem 1 | verified (audit, blind reconstruction, third reading; paper passed two audits) | yes. If Σ lies in an affine (n+1)-plane, AD-regularity and the pairing involve only points of the plane, and Lipschitz functions extend; so μ is a codimension-one measure with the same constants |
 | One flat blow-down is enough (liminf E(x_0,R) < ε) | [A], Theorem 2; [P], Theorem 3 | verified, all 1 <= n < d | yes |
-| Compactness of 𝓡; bounded truncations; touching balls; Σ in an n-plane; (2.1), (2.2) for E; decay of E | [P], Lemmas 2.1-2.3, 2.5, (3.2), (3.3), Corollary 3.5 | verified, all 1 <= n < d | yes; statements agree. I also derived each of them again. The audited file cites a second proof of the same facts; [P] is the better reference (F7) |
+| Compactness of 𝓡; bounded truncations; touching balls; Σ in an n-plane; (2.1), (2.2) for E; decay of E | [P], Lemmas 2.1-2.3, 2.5, (3.1), (3.2), Corollary 3.5 | verified, all 1 <= n < d | yes; the statements in Section 3.1 of the audited file agree with [P], and I derived each of them again. The audited file cites another proof, in a `blind_*` file of the target `constant-potential-flat`, which I did not open; [P] is the better reference (F7) |
 | Local structure at regular points (Lemma 3.4) | [P], Lemma 5.1 (a)-(f), for n = d-1 | the steps (a)-(f) do not use n = d-1 | yes; checked for every codimension, see 2.3 below |
 | Positivity Q_x >= 0 and the square function bound for good pairs | [RSF], Theorem 2', (5.4), (5.5) | verified (audit, blind reconstruction, third reading) | yes: ν = fμ is finite, has growth n, and its support has positive distance from x |
 | Rigidity (7.3) | [RSF], Lemma 6.1 | verified | yes; for one centre x step 1 of the proof there needs only ν >= 0 |
@@ -73,6 +73,7 @@ No proof has a gap. The case 2 <= n <= d-2 of N051 and N052(b) stays **open**; s
 Searched 03:28-03:37 PT: arXiv lists ("reflectionless" with measure and with Riesz transform, up to December 2026), web searches on the classification, constant potential, Jaye-Merchán, Prat-Tolsa, Harvey-Lawson, equality in the monotonicity formula; full texts of Jaye-Nazarov 2013 (arXiv:1309.6661), Tolsa 2025 and 2026, Chen-Liu-Liu (arXiv:2609.32179).
 - The question is quoted correctly: arXiv:1309.6661, Question 1.2(2); it is open for 2 <= n <= d-2 in all of these texts. No later paper on it was found.
 - *Jaye-Merchán* (arXiv:1810.13299, 2103.01155) classify symmetric measures of the Huovinen kernels in the plane; *Prat-Tolsa* (arXiv:1502.01483) treat 0 < s < 1; *Prat-Puliatti-Tolsa* codimension one. No overlap.
+- *Citation index* (works that cite the three papers of Jaye-Nazarov or Prat-Tolsa): nothing on the classification. *N046:* the preprint DOI 10.83295/x64v-efgw proves uniform rectifiability, not flatness.
 - *Chen-Liu-Liu*, Theorem 1.2: Lipschitz graphs of φ with finite H^{1/2} seminorm and density in a_∞+L^2. Theorem 6(b) has no condition at infinity, but only for AD-regular measures (which includes densities between two positive constants) and good pairs.
 - *Harvey-Lawson* (arXiv:1111.3895): Proposition 2.3, Lemma 2.11 and Theorem 2.12 are quoted correctly.
 
@@ -99,7 +100,7 @@ Searched 03:28-03:37 PT: arXiv lists ("reflectionless" with measure and with Rie
 ## 8. Remarks of the auditor (optional; mine, one check only)
 
 1. *All pairs.* The proofs of 9.3, 9.4 use good pairs only through μ(S) = 0 and (9.2). Since μ(S) = 0 for all pairs (F5), one gets for every 2 <= n <= d-1: if ∂[Σ] = 0 (for example if Σ is a Lipschitz graph), then u takes at most C values on Σ. [For generic intervals J the piece {u in J} has no boundary, so it has measure >= cr^n in B(y,r) for each of its points y and every r; disjoint pieces are at most C in number.] Hence every blow-down has a potential that is constant on its support. So for Lipschitz graphs in pairs that are not good only this is missing: *a measure in 𝓡 with constant potential on Σ is flat.*
-2. The numerical tests (`check_identity.py`): trace formula; constants in (7.1); positivity of Q_x for measures on 12 random surfaces, n = 2, d = 4, 5 (all positive, at least 12 standard errors); signs of the multipliers for eight pairs. Evidence only.
+2. The numerical tests (`check_identity.py`): trace formula; constants in (7.1); positivity of Q_x for measures on 12 random surfaces, n = 2, d = 4, 5 (all positive, at least 12 standard errors); signs of the multipliers for eight pairs. `check_edges.py`: k half-planes with a common edge V (S = V, finite edge mass) have the radial force c_n π cot(π/k), which vanishes only for k = 2, in agreement with Theorem 6. Evidence only.
 
 ## 9. Accepted wording for the sheets N051 and N052
 

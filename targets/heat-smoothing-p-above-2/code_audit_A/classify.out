@@ -1,0 +1,1 @@
+n=3, d=2: 229 solutions with non-constant modulus, 0 not tensor products, 0 with all a_i != 0; min of E|f|^(p-2) f Nf / E|f|^p over the non-tensor ones: p=2.5: nan (Theorem F: 1.846), p=4: nan (Theorem F: 1.200), p=6: nan (Theorem F: 0.769), p=12: nan (Theorem F: 0.361)

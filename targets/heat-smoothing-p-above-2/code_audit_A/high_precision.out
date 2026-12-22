@@ -1,0 +1,4 @@
+s=0.1 n=80: 0.93744 at log eta=-44.36, logit beta=4.98
+s=0.5 n=80: 0.65425 at log eta=-41.37, logit beta=4.95
+s=0.1 n=160: 0.95057 at log eta=-95, logit beta=5.1, 0.94826 at log eta=-100, logit beta=5.1, 0.95132 at log eta=-97, logit beta=5.6
+s=0.5 n=160: 0.71788 at log eta=-88, logit beta=5.3, 0.72980 at log eta=-95, logit beta=5.3, 0.73252 at log eta=-95, logit beta=6.0, 0.68831 at log eta=-100, logit beta=5.6

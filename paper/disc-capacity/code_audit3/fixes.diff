@@ -36,3 +36,12 @@
  \begin{enumerate}
  \item[(G1)] A compact set $K\subset\D$ with $\VD(K)<\infty$ carries a probability measure $\lambda$ with $I_G(\lambda)=\VD(K)$ and $G\lambda\le\VD(K)$ on $\D$ \cite[Chapter~II, \S5]{ST}.
  \item[(G2)] Let $\lambda$ be a measure on a compact subset of $\D$. Then $G\lambda$ is a positive superharmonic function on $\D$, it is harmonic outside $\supp\lambda$, $-\frac1{2\pi}\Delta(G\lambda)=\lambda$, and $G\lambda(z)\to0$ as $|z|\to1$. If $\supp\lambda\subset\Dc(0,s)$, $0<s<1$, then the mean of $G\lambda$ over the circle $|z|=s$ is $\lambda(\D)\log(1/s)$. (By (F4) the mean of $\log|z-y|$ over this circle is $\log s$ for $|y|\le s$, and the mean of the harmonic function $\log|1-\bar yz|$ is its value $0$ at $z=0$.)
+@@ -509,7 +509,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{rem:known}
+-Theorem~\ref{thm:green} says that $t\mapsto t/\VD(A_t)$ is a nonincreasing function on $(0,\infty)$. Inequalities of this type are known in pluripotential theory. For a bounded hyperconvex domain $\Omega\subset\C^n$, a function $\psi$ in Cegrell's class $\mathcal F(\Omega)$ and $s,t>0$,
++Theorem~\ref{thm:green} says that $t\mapsto t/\VD(A_t)$ is a nonincreasing function on $(0,\infty)$, where $t/0=\infty$ and $t/\infty=0$. Inequalities of this type are known in pluripotential theory. For a bounded hyperconvex domain $\Omega\subset\C^n$, a function $\psi$ in Cegrell's class $\mathcal F(\Omega)$ and $s,t>0$,
+ \[
+ t^n\,\mathrm{Cap}_\Omega\{\psi<-s-t\}\le s^n\,\mathrm{Cap}_\Omega\{\psi<-s\},
+ \]

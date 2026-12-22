@@ -17,6 +17,8 @@ Started 01:51 PT, Tuesday 22 December 2026. Early version (skeleton), saved whil
 
 Read: the common rules file, `blind_statements_d3.md`, `blind_statements_A.md`, `blind_statements_B.md`, `constructor_A.md`, `constructor_B.md`. No other file of the target folder was opened. The git status shown at the start of this session listed names of other files of the folder (among them a `blind_reconstruction_d3_B.md` and a file in `code_blind_d3_B/`); none of them was opened.
 
+**Levels.** Sections 2–4 are the level 1 result (state of 03:00 PT, saved before any hint was read). `blind_hints_d3.md` was opened at 03:01 PT, Tuesday 22 December 2026; Sections 5 ff. are level 2.
+
 ## 2. Reductions: everything follows from one discrete inequality
 
 **(DI)$_p$.** For $P=(y,r)\in\mathbb R^3\times[1,\infty)$ let $F_P$ be the function of `constructor_A.md` (d = 3, s = 1): $\hat F_P(\xi)=r|\xi|^{-1}\chi(|\xi|)e(-\langle y,\xi\rangle-r|\xi|)$. (DI)$_p$: there is $C=C(p,\chi)$ with $\|\sum_{P\in\mathcal P}c_PF_P\|_p^p\le C\sum_{P\in\mathcal P}|c_P|^pr_P^2$ for every finite 1-separated $\mathcal P\subset\mathbb R^3\times[1,\infty)$ and all complex $c_P$.
