@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 """Independent check of anc/certificates.json (Propositions 4.2 and 5.5 of the paper).  Standard library only, exact arithmetic.
 Nothing is imported from anc/verify.py.  Differences: (C2) is tested through binomial coefficients (Taylor coefficients of the functions
-g_e, h_e in the proof of Lemma 2.3); the polynomial (2.12) is computed with Gaussian rationals and interpolation; positivity is proved by
+g_e, h_e in the proof of Lemma 2.3); the polynomial (2.11) is computed with Gaussian rationals and interpolation; positivity is proved by
 Bernstein subdivision (interval, rectangle, triangle), not by Sturm sequences or multipliers.
 Order 13: positivity for all dimensions at once.  With xi_n = (n+13)/2, K = 9 and
     Q(xi,T) = sum_{c<0} x/(-c-1)! Re( prod_{-K<=r<a}(xi+r+it) conj prod_{-K<=r<b}(xi+r+it) ),   T = t^2,
@@ -209,7 +209,7 @@ def realpart(terms, K, factor, weight):
 
 
 def pol(sigma, d, terms, K):
-    """(2.12) as a polynomial in X = Lambda and T"""
+    """(2.11) as a polynomial in X = Lambda and T"""
     def F(j):
         al = (Fr(sigma, 2) + j) * (Fr(d - sigma, 2) - j - 1)
         return ({(1, 0): Fr(1), (0, 1): Fr(1), (0, 0): al} if al else {(1, 0): Fr(1), (0, 1): Fr(1)},

@@ -1,8 +1,8 @@
 # Curated by Paata Ivanisvili
 """Numerical evidence for formulas of the paper (nothing here is used in a proof).  Needs mpmath and sympy.
-(1) Proposition 2.5 against direct quadrature of (2.4) for the printed kernel of order 15 (d = 56, 30) and the kernel of order 13 (d = 30).
-(2) The brackets (8.2), the divergences, (8.3) for the three vertices and the coordinates (8.4): exact, as identities of differential operators.
-(3) Lemma 8.1 and the identities of Proposition 8.2: exact, in the representation by the fields themselves on a polynomial.
+(1) Proposition 2.5 against direct quadrature of (2.3) for the printed kernel of order 15 (d = 56, 30) and the kernel of order 13 (d = 30).
+(2) The brackets (8.1) and the coordinates (8.4): exact, as identities of differential operators on generic polynomials or on test functions.
+(3) (8.3) for the three pairs of fields in the proof of Proposition 8.2: exact, on a polynomial.
 """
 import json
 import os
@@ -33,7 +33,7 @@ def area_sphere(n):                                        # surface of the unit
 
 
 def quad(terms, d, l, tau, L=14, n1=90, h=mp.mpf(1) / 16):
-    """(2.4) by the trapezoidal rule in t (the integrand is smooth enough for large d) and Gauss-Legendre in the angle"""
+    """(2.3) by the trapezoidal rule in t (the integrand is smooth enough for large d) and Gauss-Legendre in the angle"""
     nodes = GL(n1)
     tot = mp.mpf(0)
     N = int(L / h)
@@ -97,7 +97,7 @@ def part2():
     assert z(Hx(Hy(G)) - Hy(Hx(G)) - Hy(G) + Hx(G)) and z(Hx(Hz(G)) - Hz(Hx(G)) + Hx(G) + Hz(G)) and z(Hy(Hz(G)) - Hz(Hy(G)) - Hy(G) + Hz(G))
     A = 2 * P * Q + 2 * Q * R + 2 * R * P - P ** 2 - Q ** 2 - R ** 2
     assert all(z(H(A)) for H in (Hx, Hy, Hz)) and all(z(H(E(G)) - E(H(G))) for H in (Hx, Hy, Hz))
-    print("(8.2), 16 area^2 annihilated, H_v commute with E: exact")
+    print("(8.1), 16 area^2 annihilated, H_v commute with E: exact")
     p, q, g = sp.symbols("p q g", positive=True)
     # (8.4): act on P^i Q^j R^k written in (rho,t,gamma)
     rho, t = sp.symbols("rho t", real=True)
@@ -118,7 +118,7 @@ def part2():
         sq = lambda W, F: sp.expand(W(W(F)) + lam * F)
         sh = lambda W, F: sp.expand(W(W(F)) - 4 * W(F) + 4 * F + lam * F)
         assert z(sq(U, sh(V, G)) - sq(V, sh(U, G)) - (4 * lam + 1) * (U(G) - V(G)))
-    print("(8.6) for the three pairs of fields: exact on a generic cubic polynomial")
+    print("(8.3) for the three pairs of fields: exact on a generic cubic polynomial")
 
 
 if __name__ == "__main__":

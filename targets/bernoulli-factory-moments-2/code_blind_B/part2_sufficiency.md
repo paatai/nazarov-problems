@@ -1,8 +1,8 @@
-## 5. Sufficiency: what is proved (3 ⇒ 2) and what is missing (2 ⇒ 1)
+## 5. Sufficiency: 3 ⇒ 1
 
-By Section 4, 1 ⇒ 2 ⇒ 3 ⇒ 4 (every c > 0) and 4 ⇒ 3 (with c/√2). So the sufficiency part of Theorem 1 is equivalent to: **3 with one constant c > 0 ⇒ 1.** Section 5.1 proves 3 ⇒ 2 (both versions). Then the whole theorem reduces to 2 ⇒ 1, which I did not reconstruct (Section 5.2).
+By Section 4, 1 ⇒ 2 ⇒ 3 ⇒ 4 (every c > 0) and 4 with c ⇒ 3 with c/√2. So the sufficiency part of Theorem 1 is equivalent to: **3 with one constant c > 0 ⇒ 1.** Plan: 5.1 proves 3 ⇒ 2 (not needed for the rest, but it gives 2 ⇔ 3 ⇔ 4 directly); 5.2 constructs, from a regular rule that dominates the local errors, a bounded unbiased estimator with a comparable tail; 5.3 treats the end points and proves 3 ⇒ 1.
 
-*Level.* Section 5.1 was found after the hints were read (08:22 PT); the rule T̂ has the shape of the rule in hint H8 (observed frequencies at a later time, a uniform threshold). The proofs are my own. Section 5.1 does not use the end point devices of the hints.
+*Use of the hints (level 2, after 08:22 PT).* The rules T̂, T̂_g (observed frequencies at a later time, uniform threshold, the weight 1/a) follow hint H8; the first toss, the killing times and the function g follow hint H7; the operator Σ_{l<ν}(I−𝓑_N)^l is from hint H6. Not from the hints: the representation g = Σ_jP(ΛN_j < 𝖳 ≤ ΛN_{j+1})σ_j with one-sided corrections of the remainders (Proposition 5), which replaces the "heights" of H6, and the boosting by independent copies (Corollary 8). Hints H1–H5 were not needed.
 
 **Lemma 3 (concentration in the metric d).** If S ~ Bin(N,x) and Y = S/N, then P(√N d(x,Y) ≥ t) ≤ 2e^{−t²} for t ≥ 0.
 *Proof.* (Known; Lemma on the angle in Section 8 of `paper/factory-moments`.) For y > x, P(Y ≥ y) ≤ e^{−N D(y‖x)} (Hoeffding), and by concavity of log, −D(y‖x) = 2[y log√(x/y) + (1−y) log√((1−x)/(1−y))] ≤ 2 log(√(xy)+√((1−x)(1−y))) = 2 log cos d(x,y) ≤ −d(x,y)². Symmetrically for y < x; d(x,·) is monotone on each side. ∎
@@ -42,7 +42,7 @@ For large λ' the total failure probability is at most ½. On the complement all
 
 Hence **2 ⇔ 3 ⇔ 4** (for 4 with the constant changed by the factor √2 as in Section 4), and **1 ⇒ 2**.
 
-### 5.2 Proposition 5: unbiased estimation from a regular rule (interior part of 2 ⇒ 1)
+### 5.2 Proposition 5: unbiased estimation from a regular rule
 
 *Notation.* For n ≥ 1 and a function F, ⟨F⟩_{n,k}(x) := max_{s≤k}Δ_n(x)^s|F^{(s)}(x)|. 𝓑_N is the Bernstein operator, 𝓑_NF(x) = E F(Y), Y = Bin(N,x)/N.
 
