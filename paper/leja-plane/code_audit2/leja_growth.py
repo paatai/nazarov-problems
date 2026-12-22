@@ -3,7 +3,7 @@
 #  (1) growth exponents of Lambda_n; (2) the identities behind Theorem 4 and Proposition 5;
 #  (3) the inequality Lambda_n <= (4n/tau^2)[...]^{8+15 l} is far from sharp: only the order of Lambda_n is recorded.
 import numpy as np
-np.seterr(divide='ignore')
+np.seterr(divide='ignore', invalid='ignore')
 rng = np.random.default_rng(11)
 
 def seg(a, b, N):
