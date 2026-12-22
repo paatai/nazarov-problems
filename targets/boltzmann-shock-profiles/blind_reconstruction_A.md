@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) — shock profiles of the BGK equation at every Mach number (boltzmann-shock-profiles, N183)
 
-Protocol. From the target folder only `blind_statements_A.md` was read (md5 3a7bcda908002a5618bc4d324437f3c7). No other file of the folder, no sheet and no git history was read. The hints file `blind_hints_A.md` was **not** opened. The proofs below were written before any literature search. Times are Pacific time, 22 December 2026. Start 03:59 PT; first version with all proofs: 04:29 PT.
+Protocol. From the target folder only `blind_statements_A.md` was read (md5 3a7bcda908002a5618bc4d324437f3c7). No other file of the folder, no sheet and no git history was read. The hints file `blind_hints_A.md` was **not** opened. The proofs below were written before any literature search. Times are Pacific time, 22 December 2026. Start 03:59 PT; first version with all proofs: 04:29 PT; literature search: 04:34–04:45 PT; final version: 04:45 PT. Changes after the first version: more precise wording in the second proof of Theorem 2 (the neighbourhood U, the end of (iii)); the step from W^n to α^n in Section 7 is justified; the remark at the end of Section 1 is corrected and Section 8 extended; Sections 9 and 10 are new. No argument was replaced.
 
 ## 0. Verdicts
 
@@ -46,7 +46,7 @@ Hence for Theorem 2 it is enough to find a non-constant complete orbit in P that
 
 **Conclusion.** So there is a non-constant solution f : ℝ → P° with the limit M at one end and another rest point at the other end. If there are exactly two rest points M₁, M₂, one of them hyperbolic, then it joins M₁ and M₂; as h decreases strictly along it, h(M₁) ≠ h(M₂), and if h(M₁) ≥ h(M₂), it starts at M₁ and ends at M₂. **Theorem 2 is valid.** ∎
 
-*Remark.* If all ξ_k are negative, P is empty (a bounded non-empty P would retract to its whole boundary), so the theorem is void but correct.
+*Remark.* If all ξ_k are negative, then for f ∈ P the whole ray f+s(f−f*), s ≥ 0, lies in P; so a bounded P is empty, and the theorem is void but correct.
 
 ## 2. Theorem 3
 
@@ -237,10 +237,11 @@ Apply this to the components of G = φ₀M: W ∈ C^{1,γ′}, so α ∈ C^{1,γ
 
 ## 8. Tests on special cases
 
-- *Theorem 2, the role of J.* If J is not a positive combination of the φ_k, P⁻ need not be a retract. The proof uses the hypothesis exactly once, for the point f* = (g_k/ξ_k).
+- *Theorem 2, the role of J.* If J is not a positive combination of the φ_k, P⁻ need not be a retract (for φ_k = 1, all ξ_k < 0 and J < 0, P is a simplex and P⁻ = ∂P). The proof uses the hypothesis exactly once, for the point f* = (g_k/ξ_k).
 - *Strong shocks in Theorem 1 (c).* For T_− → 0, u_− → a, u_+ → a/(d+1) and T_+ → da²/(d+1)²; for d = 1 this is a²/4. So the bound T ≤ a²/4 cannot be improved for d = 1.
-- *Weak shocks.* For u_−² ↓ ((d+2)/d)T_− both u_± → m₀, and the matrix ∫ξφ₀⊗φ₀M degenerates; this is the only place where the hypothesis on the Mach number enters (there must be two different, nondegenerate Maxwellians with the same flux).
+- *Weak shocks.* For u_−² ↓ ((d+2)/d)T_− both u_± → m₀, and the matrix ∫ξφ₀⊗φ₀M degenerates; the hypothesis on the Mach number enters only in 4.1: there are two different nondegenerate Maxwellians with the same flux, and the supersonic one has the larger H.
 - *A trivial solution is excluded.* The normalisation H(0) = H_m, strictly between H(M_+) and H(M_−), excludes the constant solutions.
+- *Theorem 4 for the four-velocity Broadwell model.* Let (ξ_i) = (−½,3/2,½,½), φ = (1,ξ,η) with (η_i) = (0,0,1,−1), and one collision (1,2) ↔ (3,4), Q = D·(1,1,−1,−1), D = f₃f₄−f₁f₂. A closed set A ≠ V contains at most one of the indices 1, 2 and at most one of 3, 4; so the last part of Theorem 4 applies. M_− = (0.01, 1, 0.1, 0.1) and M_+ = M_−+t₂(2,−2/3,2,2) = (0.6075, 0.8008, 0.6975, 0.6975), t₂ = 0.29875, have the same admissible flux (1.595, 2.3025, 0), and Σξ_if_ilog f_i is −0.207 and −0.367. Λ is a line, P is the segment −0.005 ≤ t ≤ 1.5, and P⁻ is its left endpoint, in agreement with Lemma 1. On P the system is t′ = (16/3)t(t₂−t). So the explicit solution (a hyperbolic tangent) goes from M_− to M_+, as Theorem 4 says; the density ratio is 2.3.
 - *The bound near ξ = 0.* For fixed fluxes ρ can be arbitrarily large for general f ≥ 0 (put mass at ξ ≈ 0). Prop. A uses the equation and the entropy flux; it is not a consequence of the fluxes alone.
 
 ## 9. Numerical checks (evidence only; no proof depends on them)
@@ -249,12 +250,12 @@ Apply this to the components of G = φ₀M: W ∈ C^{1,γ′}, so α ∈ C^{1,γ
 
 - the three fluxes are constant in x up to a relative error ≤ 6·10^{−4} (residual of the equation ≤ 10^{−5});
 - H decreases in x (no increase between neighbouring points): d = 1: −3.687 → −3.790 and −7.370 → −9.453; d = 3: −8.405 → −8.535 and −17.196 → −20.785;
-- ρa/j ≥ 1.03, and max T/(a²/4) is 0.934, 0.996 (d = 1) and 0.981, 0.847 (d = 3), in agreement with (c); for d = 1, Mach 3 the bound a²/4 is almost attained.
+- ρa/j ≥ 1.03, and max T/(a²/4) is 0.9335, 0.9955 (d = 1) and 0.9805, 0.8473 (d = 3) for the Mach numbers 1.5, 3, in agreement with (c); for d = 1, Mach 3 the bound a²/4 is almost attained.
 
-## 10. Literature (after the first version, @@LIT@@)
+## 10. Literature (searched after the first version, 04:34–04:45 PT)
 
-- *Boltzmann equation, weak shocks.* R. Caflisch, B. Nicolaenko, *Shock profile solutions of the Boltzmann equation*, Comm. Math. Phys. (1982); G. Métivier, K. Zumbrun, arXiv:0907.1525; A. Pogan, K. Zumbrun, arXiv:1612.05676, 1612.06489 (they call the existence of large-amplitude Boltzmann shocks perhaps the fundamental open problem of the theory); Landau equation: arXiv:2402.01581; non-cutoff Boltzmann equation: arXiv:2411.00971. All these results are for small amplitude.
-- *BGK models.* C. Cuesta, S. Hittmeir, C. Schmeiser, *Kinetic shock profiles for nonlinear hyperbolic conservation laws* (survey): large amplitudes are treated for scalar conservation laws (first F. Golse for the Perthame–Tadmor model); "for systems of nonlinear conservation laws only results for small amplitude shock waves are available". S. Ukai, Transport Theory Statist. Phys. 21 (1992): stationary BGK equation on a finite interval with large boundary data.
-- *Discrete velocity models.* C. Bose, R. Illner, S. Ukai, Transport Theory Statist. Phys. 27 (1998), and N. Bernhoff, A. Bobylev, Commun. Math. Sci. 5 (2007), 815–832: weak shocks. The Conley index was used by B. Kaźmierczak and K. Piechór (Math. Comput. Modelling 31 (2000) and part II, 2003) for phase boundaries in model kinetic equations with discrete velocities (only the abstracts were seen).
+- *Boltzmann equation, weak shocks.* R. Caflisch, B. Nicolaenko, *Shock profile solutions of the Boltzmann equation*, Comm. Math. Phys. 86 (1982), 161–194; G. Métivier, K. Zumbrun, arXiv:0907.1525; A. Pogan, K. Zumbrun, arXiv:1612.05676; D. Albritton, J. Bedrossian, M. Novack, arXiv:2402.01581 (Landau equation); D. Wynter, arXiv:2411.00971 (non-cutoff). All these existence results are for small amplitude. K. Zumbrun, arXiv:1612.06489, calls the existence of large-amplitude Boltzmann shocks "perhaps the fundamental open problems in the theory"; A. Pogan, K. Zumbrun, arXiv:1607.03028, prove exponential decay of profiles of arbitrary amplitude under the assumption that they exist, are bounded and converge to their end states in H¹.
+- *BGK models.* C. Cuesta, S. Hittmeir, C. Schmeiser, *Kinetic shock profiles for nonlinear hyperbolic conservation laws* (survey): "For systems of nonlinear conservation laws only results for small amplitude shock waves are available"; for example, Kinet. Relat. Models 3 (2010), 255–279, isentropic gas dynamics. Large amplitudes are treated for scalar conservation laws (first by F. Golse for the Perthame–Tadmor model). S. Ukai, Transport Theory Statist. Phys. 21 (1992): stationary BGK equation on a finite interval with large boundary data. Numerical BGK profiles have been known since H. Liepmann, R. Narasimha, M. Chahine, Phys. Fluids 5 (1962), 1313–1324; they are not existence proofs.
+- *Discrete velocity models.* J. Broadwell, Phys. Fluids 7 (1964), 1243–1247, and N. Bernhoff, Int. J. Differ. Equ. 2016: explicit profiles of every amplitude for the Broadwell model. General models: C. Bose, R. Illner, S. Ukai, Transport Theory Statist. Phys. 27 (1998), and N. Bernhoff, A. Bobylev, Commun. Math. Sci. 5 (2007), 815–832, weak shocks. The Conley index was used by B. Kaźmierczak and K. Piechór (Math. Comput. Modelling 31 (2000) and part II, 2003) for phase boundaries in model kinetic equations with discrete velocities (only the abstracts were seen).
 
-**Literature verdict.** Theorems 1–4 were not found in print; the known results for systems with several conservation laws are for small amplitude. The search was short (web and arXiv) and cannot exclude an unnoticed source. No text from a public copy of the repository was seen.
+**Literature verdict.** Theorems 1–4 were not found in print. The known existence results for systems with several conservation laws are for small amplitude or for special models with explicit solutions. The search was short (web and arXiv) and cannot exclude an unnoticed source. No text from a public copy of the repository was seen.

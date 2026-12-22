@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N058 for s > 1: null forms, fractional planes, and what a direct proof has to do (target `square-function-sio-direct`, constructor A, part 2)
 
-Continues `constructor_A.md` (0<s≤1, frozen, md5 fb9292ea41215b405debbfa1c20e5274). Notation as there; $d\ge2$, $1<s<d$ unless stated otherwise. Times: Section 10.
+Continues `constructor_A.md` (0<s≤1; audited and blindly reconstructed; the audited text has md5 fb9292ea41215b405debbfa1c20e5274, errata were added at its end). Notation as there; $d\ge2$, $1<s<d$ unless stated otherwise. Times: Section 10.
 
 **Status.** For *good pairs* $(s,d)$ with $s>1$ (those of `targets/riesz-square-function/`, verified: e.g. $1<s\le3$ and any $d$, all $s$ for $d\le11$, $d-3\le s<d$), PROVED here (new, not yet audited): direct proofs of
 * (iii)⇒($R^s_\mu$ bounded), and
@@ -214,7 +214,7 @@ The last term is smooth, supported in a compact set of $w\in\mathbb H$, vanishes
 > (or with a finite measure in place of $d\sigma$). This contains all homogeneous odd kernels $\Omega(\frac u{|u|})|u|^{-s}$, $\Omega\in C^{M}(S^{d-1})$, $M=M(d,s)$, their truncations, and the Mattila–Preiss kernels $\frac u{|u|^{s+1}}\psi(|u|)$ with $\psi$ of bounded variation, or $\psi(r)=\int g(\sigma)r^{-i\sigma}d\sigma$, $\int|g|(1+|\sigma|)^{N_*/2}<\infty$, and sums of products of these.
 > The proofs use neither the Wolff nor the Jones energy, no approximation by planes, no compactness.
 
-*Proof of Corollary H.* Growth: `constructor_A.md`, Section 2 (the argument does not use $s\le1$; for (ii) replace $\mathcal S_\mu$ by $R^s_\delta$). (i) Theorem G(a) with $\nu=\mathbf 1_Q\mu$ gives $\int_Q|R^s_\delta(\mathbf 1_Q\mu)|^2d\mu\le CN^2\mu(Q)$, and the $T1$ theorem applies as in Section 12 of `constructor_A.md`. (ii) The truncations $R^s_\rho$ are uniformly bounded on $L^2(\mu)$, by definition. By Theorem G(b) with $\nu=\mathbf 1_Q\mu$ and $\delta=\rho$, and the $T1$ theorem, for $K_{nm\sigma}=|u|^{-s-i\sigma}Y_{nm}$ the truncations $T_{K_{nm\sigma},\rho}$ are bounded on $L^2(\mu)$ with norm $\le C(1+|\sigma|+n)^{N_*/2}$, uniformly in $\rho>0$. For $\psi$ of bounded variation, exactly
+*Proof of Corollary H.* Growth: `constructor_A.md`, Section 2 (the argument does not use $s\le1$; for (ii) replace $\mathcal S_\mu$ by $R^s_\delta$). (i) Theorem G(a) with $\nu=\mathbf 1_Q\mu$ gives $\int_Q|R^s_\delta(\mathbf 1_Q\mu)|^2d\mu\le CN^2\mu(Q)$, and the $T1$ theorem applies as in Section 12 of `constructor_A.md` (for real growth exponents: Tolsa, Adv. Math. 164 (2001), Theorem 1.3; see the errata there, F6). (ii) The truncations $R^s_\rho$ are uniformly bounded on $L^2(\mu)$, by definition. By Theorem G(b) with $\nu=\mathbf 1_Q\mu$ and $\delta=\rho$, and the $T1$ theorem, for $K_{nm\sigma}=|u|^{-s-i\sigma}Y_{nm}$ the truncations $T_{K_{nm\sigma},\rho}$ are bounded on $L^2(\mu)$ with norm $\le C(1+|\sigma|+n)^{N_*/2}$, uniformly in $\rho>0$. For $\psi$ of bounded variation, exactly
 $$T_{\psi K_{nm\sigma},\delta}=\psi(\delta)\,T_{K_{nm\sigma},\delta}+\int_\delta^\infty\psi'(\rho)\,T_{K_{nm\sigma},\rho}\,d\rho .$$
 Sum over $n,m$ and integrate over $\sigma$. (No regularity of $K$ is needed at the end.) $\square$
 
@@ -266,3 +266,29 @@ Verdicts: Theorems A, A′, B, Lemma D, and the direct proofs of Theorem G: NEW 
 `code_A2/` (one thread; seconds to a minute; exact or high-precision checks, no step depends on them): `check_sl2.py` (relations (2.1), (2.3)); `ideal_certificate.py` (the identities (3.1), (3.2), exact rational arithmetic; also `check_ideal.py`, a dimension count modulo a prime); `check_certificate_operators.py` (the same identities as differential operators in $(P,Q,R)$, on random polynomials, exact); `check_boundary_operators.py` (formula (7.1), 40 digits; a wrong coefficient is detected); `check_gegenbauer_bl.py` ($\gamma_l$ in 5.3(d); the limit in Lemma 4.3); `check_sigma0_circle.py` (positivity of $\sigma_0$ in Lemma 5.1); `check_taylor_phi0.py` (8.4 for the Riesz kernel: $\Phi_0$ of the Taylor terms of order $1,3,5$ is $0$, relative error $10^{-8}$ and smaller for $s=2.5$).
 
 **Times (PT, 22 December 2026).** 01:45–02:05 plan; 02:20–02:47 the identities (3.1), (3.2) found and checked; 02:59–03:21 Sections 1–6 and Theorem B; 03:40–04:28 Theorem A′, Theorem G (Sections 7, 8), with the check of (7.1) at 03:53; 04:30–04:45 re-read as a referee, corrections in 7.3 and Corollary H, check of 8.4.
+
+---
+
+## 11. Proposed sheet text for $s>1$ (LaTeX; to follow the text of `constructor_A.md`, Section 16)
+
+```latex
+\textbf{The range $s>1$.} Let $s>1$ and let $(s,d)$ be one of the pairs for which the Riesz energy has a positive representation
+(for instance $1<s\le3$ and any $d>s$, or $d-3\le s<d$, or any $s$ if $d\le11$).
+\begin{theorem*}
+For every finite measure $\nu$ with $\nu(B(x,r))\le\Lambda r^s$ and every $\delta>0$
+\[\int|R^s_\delta\nu|^2d\nu\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr),\qquad
+\int|T_{K,\delta}\nu|^2d\nu\le C(1+|\sigma|+n)^{N}\Bigl(\int|R^s_\delta\nu|^2d\nu+\Lambda^2\nu(\R^d)\Bigr)\]
+for $K(u)=|u|^{-s-i\sigma}Y(u/|u|)$, $Y$ a normalized spherical harmonic of odd degree $n$.
+\end{theorem*}
+Hence, directly: (iii) implies that $R^s_\mu$ is bounded, and if $R^s_\mu$ is bounded, then so are all operators whose kernels are superpositions, with weights
+polynomially summable in $n$ and $\sigma$, of $|u|^{-s-i\sigma}Y_n(u/|u|)\psi(|u|)$ with $\psi$ of bounded variation; in particular all homogeneous odd kernels.
+Neither energies nor planes nor compactness are used. For general radial factors the direct implications (iii)$\Rightarrow$(ii) and (ii)$\Rightarrow$(i) remain open for $s>1$.
+
+\emph{Idea.} The shapes of triangles form the hyperbolic plane; scaling the two sides at one vertex in opposite directions is a translation along one side of an ideal triangle.
+A form at one scale is a sum of forms with cancellation in both variables at the three vertices if and only if it vanishes on the ``fractional $s$-planes''
+$\int F\,\mathrm{Area}^{s-3}\,d|x-y|^2d|x-z|^2d|y-z|^2$ and on their derivative in $s$; this follows from explicit identities in $U(\mathfrak{sl}_2)$.
+Two scales of a homogeneous odd kernel are reduced to one scale by antisymmetry in the finer scale and Taylor's formula; every term vanishes on fractional $s$-planes.
+
+\textbf{An obstruction.} For every $s\in(1,d)$ no form that the square function controls at every vertex has a symmetrization bounded below by $c\,L^{-2s}$,
+$L$ the longest side. So the Wolff energy cannot be reached by comparing symmetrized forms triangle by triangle, although for non-integer $s$ the square function does control it \cite{JNT18}.
+```

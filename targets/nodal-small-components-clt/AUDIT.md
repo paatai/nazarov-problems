@@ -54,6 +54,7 @@ The constants depend on ρ. **Not proved:** b_ρ ≠ 0 for the other ρ > 2j (si
 - No further ρ and no explicit δ follow from the argument. The sign is not automatic: for a similar event the coefficient is positive.
 - Also proved, not on the sheet: for every fixed θ > 1 and all small D the number of components with diameter in (2j+D, 2j+θD] (unit 1/n) has a negative coefficient too, so the variance asymptotics and the central limit theorem hold for it.
 - Sketched only, not on the sheet: the same for components of length slightly above 2πj/n or enclosed area slightly above πj²/n².
+  *Added 22 December 2026, 04:45 PT:* the case of the length is now proved, with hostile audit and blind reconstruction: `targets/nodal-short-components/AUDIT.md`; on the sheet N088 it is Proposition 2, and Proposition N is Proposition 1. The case of the area is still a sketch.
 
 ## What stays open
 (a) and (b) of N088 for the number of all components; whether b_ρ ≠ 0 for every ρ > 2j (proved only for ρ slightly larger than 2j); the behaviour of b_ρ as ρ → ∞; uniformity in ρ.

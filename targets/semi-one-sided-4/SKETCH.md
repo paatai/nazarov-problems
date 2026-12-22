@@ -49,6 +49,22 @@ of degree < s (Proposition 6 of the report). Missing: a bound C^{Σs}·ρ^{−O(
 heuristic (F refined at s far apart places, one after the other at s scales) suggests that the one-step factors can count the same growth
 about s times, so a one-step lemma may be false and an argument over all scales at once may be needed.
 
+## After MAIN_READY (04:40–05:00 PT): why blocks resist, in terms of prediction errors
+* Clean form of the exact cost: cost(K) = 1/min{‖(qδ)_{≤N}‖ : q = z^N + Σ_{k∈K}c_kz^{N−k}}, i.e. the head positions and the target
+  carry a polynomial q with coefficient 1 at the target, and one needs ‖(qδ)_{≤N}‖ ≥ C^{−n}‖δ‖^{−τ}. If the growth of P is finished
+  before the smallest head distance (‖δ_{>k_1}‖ ≤ e^{−An}ρ^{ν−1}/(2√(n+1))), Nazarov's Turán lemma for the sparse polynomial q on F gives
+  this at once, so the difficulty is exactly the head distances at which P still grows.
+* Block {Y+1,…,Y+s}: det Gram(r_{Y+1},…,r_{Y+s}) = Π_{j<s}σ_j(Y+1+j)², with σ_j(X) = min{‖(cδ)_{≤X}‖ : deg c ≤ j, c(0) = 1}
+  (non-decreasing in X, σ_j(X) = 1 for X ≤ j, σ_j(∞) = j-step prediction error of the weight |δ|², which tends to G(|δ|²) = 1). The
+  one-step factor of a block is at most Π_jσ_j(A+1+j)/σ_j(A−κ+j). For one block far away this is about 1 (numerics: P^{0.04}), but
+  telescoping over many blocks of length s only gives Π_{j<s}σ_j(∞)^r = det T_s(|δ|²)^{r/2}. For a weight with a jump of size
+  2 log(1/ρ) the Verblunsky coefficients satisfy |α_i| ≈ 1 for i ≲ log(1/ρ) (Fisher–Hartwig), so det T_s ≈ ρ^{−cs}: useless. The loss
+  comes from layers j < s whose growth in X is counted once per block. For an arc F only the layers j ≤ 1 grow at large X (locally δ_q is
+  a sum of two geometric sequences); for F with M components about 2M layers do. A proof for blocks must therefore use that the layers
+  j ≥ 2 grow only at X ≲ (number of components of F visible at resolution 1/X)·log(1/ρ), or a different construction.
+* Combs F = T_g^{−1}(G) turn two head terms at gap g into two consecutive terms of the compressed problem; so spread pairs are not
+  easier than blocks in general.
+
 ## Numerics
 See `constructor_A.md`, Section 6. Note: the first runs of this pass computed the power series of δ only up to order 10 (default
 setting of the library); they were discarded and all runs were repeated after the fix.

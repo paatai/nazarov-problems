@@ -16,6 +16,8 @@
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newtheorem{theorem}{Theorem}
+\newtheorem{theoremR}{Theorem}
+\renewcommand{\thetheoremR}{\Roman{theoremR}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -37,11 +39,11 @@
 (2) B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013); \S1, Question~1.2, p.~3 (follow-up p.~4) \cite{JN13}.
 Later restated by Tolsa \cite[Question~4.10]{Tol26} and Chen--Liu--Liu \cite{CLL26} (attribution).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the answer to (b) is yes for $s=d-1$. Every
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. \emph{Part (a):} \textbf{the answer is yes for $1<s<\frac43$ in every dimension $d\ge3$}, and also for $\frac43\le s<\frac43+\eta_d$ with some $\eta_d>0$ that is not explicit. For the other non-integer $s\in(1,d-1)$ part (a) is open; every rotation-invariant
+reflectionless measure with $0<s\le d-1$ is zero. \emph{Part (b):} the answer is yes for $s=d-1$. Every
 $(d-1)$-AD regular reflectionless measure on $\R^d$ is $c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$ and a constant $c>0$. For integers $2\le s\le d-2$ the answer to
 (b) is yes if one blow-down of $\mu$ is close to an $s$-plane, if the support lies in an $(s+1)$-plane, if $\mu(B(x,r))/r^s$ is almost constant on the support, and,
-for $d\le11$ or $\min(s,d-s)\le3$, if $\mu$ is conical or its support is a Lipschitz graph, a bi-Lipschitz image of $\R^s$ or a $C^1$ submanifold; it is open in general. (a) is open for non-integer $s\in(1,d-1)$; every rotation-invariant
-reflectionless measure with $0<s\le d-1$ is zero --- see the section \emph{Our progress} below.
+for $d\le11$ or $\min(s,d-s)\le3$, if $\mu$ is conical or its support is a Lipschitz graph, a bi-Lipschitz image of $\R^s$ or a $C^1$ submanifold; it is open in general --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -81,14 +83,61 @@ upper densities, forces $s$ to be an integer.
 \item \emph{(b), $s=1$:} Jaye--Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14} (Cauchy transform in the plane); Tolsa \cite{Tol26} records the case $n=1$ as settled by Jaye and Nazarov.
 \item \emph{Structure for all $s\in(0,d)$:} a reflectionless measure with $\mu(B(x,r))\le r^s$ has nowhere dense support \cite[\S9.2]{JN19}, \cite[Theorem~1.4]{JN13}, and if $\mu\neq0$ it has infinite energy $\iint|x-y|^{1-s}\,d\mu(x)\,d\mu(y)=\infty$ \cite[Proposition~10.2]{JN19}. Neither property holds for general CZOs ($m_2|_{\mathbb D}$ is reflectionless for the kernel $\bar z/z^2$).
 \item \emph{(b), special classes:} Chen--Liu--Liu \cite{CLL26} (September 2026, unrefereed) prove flatness for $n$-reflectionless measures with polynomial growth and a large-scale lower mass bound that are (i) Lipschitz-graph measures with finite $\dot H^{1/2}$ energy and $L^2$ density deviation, or (ii) flat outside a compact set.
-\item \emph{What is open in the literature:} (a) for non-integer $s\in(1,d-1)$ (so $d\ge3$), where even the qualitative unboundedness ``remains an open problem'' \cite[p.~4]{JN19} (for results of this project on that question see problem N045); (b) for integers $2\le s\le d-1$, \emph{including} codimension one. The case $s=d-1$ of (b) is settled in the section \emph{Our progress} below; the end of that section lists what is open now.
-\item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026, Question~4.10 (as quoted in \cite{CLL26}): ``Let $n$ be an integer such that $2\le n\le d-1$. If $\mu$ is a reflectionless measure with polynomial $n$-growth (or even $n$-Ahlfors regular) for the $n$-Riesz transform, then is $\mu$ $n$-flat?'', with ``Only in the case $n=1$ is the answer to this question known''; Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$'' (for this case see Theorem~\ref{thm:A} below). None of the 15 works citing \cite{JN19} settles (a) (openness check, 2026-12-06).
+\item \emph{What is open in the literature:} (a) for non-integer $s\in(1,d-1)$ (so $d\ge3$), where even the qualitative unboundedness ``remains an open problem'' \cite[p.~4]{JN19} (for results of this project on that question see problem N045); (b) for integers $2\le s\le d-1$, \emph{including} codimension one. The cases $1<s<\frac43+\eta_d$ of (a) and $s=d-1$ of (b) are settled in the section \emph{Our progress} below; the end of that section lists what is open now.
+\item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026, Question~4.10 (as quoted in \cite{CLL26}): ``Let $n$ be an integer such that $2\le n\le d-1$. If $\mu$ is a reflectionless measure with polynomial $n$-growth (or even $n$-Ahlfors regular) for the $n$-Riesz transform, then is $\mu$ $n$-flat?'', with ``Only in the case $n=1$ is the answer to this question known''; Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$'' (for this case see Theorem~\ref{thm:A} below). None of the 15 works citing \cite{JN19} settles (a) (openness check, 2026-12-06), and new searches on 22 December 2026 found nothing on (a) for $1<s<d-1$.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result: the answer to (b) is yes for $s=d-1$. The question remains open in general.
+verified (passed hostile audit and blind reconstruction) --- partial result: the answer to (a) is yes for $1<s<\frac43+\eta_d$, and the answer to (b) is yes for $s=d-1$. Both parts remain open in general. Theorems~\ref{thm:I} and~\ref{thm:II} concern part (a), Theorems~\ref{thm:A}--\ref{thm:D} part (b).
 
-\medskip\noindent In Theorems~\ref{thm:A} and~\ref{thm:B}, as in the problem, no bound for the Riesz transform on $L^2(\mu)$ is assumed.
+\subsection*{Part (a): non-integer $s$}
+\begin{theoremR}[non-existence]\label{thm:I}
+Let $d\ge3$. There is $\eta_d>0$ with the following property. Let $1<s<\frac43+\eta_d$, and let $\mu$ be a measure on $\R^d$ with $\mu(B(x,r))\le r^s$ for all $x\in\R^d$ and $r>0$. If $\mu$ is reflectionless for the $s$-Riesz transform, then $\mu=0$.
+\end{theoremR}
+\noindent So the answer to (a) is yes for these $s$. For $1<s<\frac43$ the proof is direct; the number $\eta_d$ comes from a compactness argument and is not explicit. As in the problem, neither a lower mass bound nor a bound for the Riesz transform on $L^2(\mu)$ is assumed. Together with the results quoted in Section~\ref{sec:prev}, (a) is settled for $s\in(0,1)$ (under the $L^2(\mu)$ bound assumed in \cite{PT15}), for $s\in(1,\frac43+\eta_d)$ and for $s\in(d-1,d)$.
+
+\begin{theoremR}[small scales]\label{thm:II}
+Let $s\in(1,d-1)$ be not an integer, let $k=\lceil s\rceil$, and suppose that $s\le3$, or $s\ge d-3$, or $d\le11$. Let $\mu$ be reflectionless for the $s$-Riesz transform with $\mu(B(x,r))\le r^s$ for all $x\in\R^d$ and $r>0$. Then $\mu(B(x,r))=o(r^t)$ as $r\to0$ for $\mu$-almost every $x$ and every $t<k$. In particular, $\mu(E)=0$ for every Borel set $E$ with $\mathcal H^t(E)<\infty$ for some $t<k$.
+\end{theoremR}
+\noindent For the same $s$ the sheet of problem N055 gives lower bounds for the growth of $\mu(B(0,R))$ as $R\to\infty$. By Theorem~\ref{thm:I} the maximum principle for the $s$-Riesz transform holds for $1<s<\frac43+\eta_d$; see the sheet of problem N047.
+
+\medskip\noindent\emph{Main ideas of the proofs of Theorems~\ref{thm:I} and~\ref{thm:II}.} Let $K(x)=x|x|^{-s-1}$, $0<\kappa<2$, $s'=s+\kappa<d$, $K'(x)=x|x|^{-s'-1}$ and $\sigma=s+\frac\kappa2$.
+\begin{itemize}
+\item[(i)] \emph{An identity with two exponents.} Let $\rho\ge0$ be a bounded function with compact support and $w=(1-s')^{-1}|\cdot|^{1-s'}*\rho$, so that $\nabla w=K'*\rho$. Since $(w(y)-w(x))|y-x|^{-s-1}$ is antisymmetric in $x$ and $y$,
+\begin{gather*}
+\int(K*\rho)\cdot(K'*\rho)\,\rho\,dx=\int Q_x(\rho)\,\rho(x)\,dx,\\
+Q_x(\rho)=\int\Bigl[(y-x)\cdot\nabla w(y)-\bigl(1-\tfrac\kappa2\bigr)\bigl(w(y)-w(x)\bigr)\Bigr]\frac{\rho(y)\,dy}{|y-x|^{s+1}} .
+\end{gather*}
+For fixed $x$ the quadratic form $Q_x$ is diagonal in the coefficients $\int|y-x|^{-\sigma-i\xi}\,Y\bigl(\frac{y-x}{|y-x|}\bigr)\rho(y)\,dy$, where $\xi\in\R$ and $Y$ runs through an orthonormal basis of the spherical harmonics. For $Y$ of degree $l$ the multiplier is a positive constant times
+\[
+\xi\,\operatorname{Im}\frac{\Gamma\bigl(\frac{l+\sigma+i\xi}2\bigr)\,\Gamma\bigl(\frac{l-1+\kappa/2-i\xi}2\bigr)}{\Gamma\bigl(\frac{l+d-\sigma-i\xi}2\bigr)\,\Gamma\bigl(\frac{l+d+1-\kappa/2+i\xi}2\bigr)} .
+\]
+It is positive for all $l\ge0$ and $\xi\ne0$ if $s\le3$, or $s'\ge d-3$, or $d\le11$; the reason is the monotonicity of $\operatorname{Im}\log\Gamma(a+\frac{i\xi}2)$ in $a$, as on the sheet of problem N041, which contains the case $\kappa=0$. So $Q_x(\rho)\ge0$, and moreover $\int_0^\infty|S_r\rho(x)|^2\frac{dr}r\le C\,Q_x(\rho)$ for the square functions
+\[
+S_r\rho(x)=r^{-\sigma}\int\phi\Bigl(\frac{|y-x|}r\Bigr)Y\Bigl(\frac{y-x}{|y-x|}\Bigr)\rho(y)\,dy,\qquad \phi\in C_c^\infty(0,\infty),\quad\int_0^\infty\phi(t)\,t^{\sigma-1}dt=0 .
+\]
+\item[(ii)] \emph{Cut-off.} Let $\mu\ne0$ be as in the theorems and $\nu=\chi_R\mu$, where $\chi_R$ is a smooth cut-off that is $1$ on $B(0,R)$ and $0$ off $B(0,2R)$. Put $E_r=r^{-2\sigma}\int\nu(B(x,r))^2\,d\nu(x)$. The regularized Riesz transforms of $\mu$, renormalized at infinity, are bounded at every point of $\R^d$ \cite[Lemma~7.1 of the arXiv version]{JN18}, and on $\mu$ they tend weakly to $0$ when the regularization is removed. It follows that on $\operatorname{supp}\nu$ the transform $K*\nu$ is, in the weak sense, a bounded function $V$ with $|V(x)-V(y)|\le C\frac{|x-y|}R\bigl(1+\log^+\frac R{|x-y|}\bigr)$. Use (i) for $\nu_\varepsilon=\nu*\varphi_\varepsilon$ with a mollifier $\varphi_\varepsilon$. Since $K'$ is odd, one gets for every $\eta>0$
+\begin{multline*}
+\int(K*\nu_\varepsilon)\cdot(K'*\nu_\varepsilon)\,\nu_\varepsilon\,dx\\
+\le C_\eta R^{s-\kappa}+\eta\sum_{r\le8R}\Bigl(\frac rR\Bigr)^{b}E_r+C\sum_r\min\Bigl\{\Bigl(\frac r\varepsilon\Bigr)^{1+\kappa/2},\Bigl(\frac r\varepsilon\Bigr)^{-1+\kappa/2}\Bigr\}E_r ,
+\end{multline*}
+where $r$ runs through the powers of $2$ and $b=b(\kappa)>0$. The first two terms come from the large scales, the last one from the mollification.
+\item[(iii)] \emph{Compactness.} Suppose that all square functions in (i) vanish for a measure $\lambda$ at every point of its support. Then $\lambda$ is homogeneous of degree $\sigma$ about each of these points. Two dilations with different centres and reciprocal ratios compose to a translation. So $\lambda$ is a point mass or a multiple of $\mathcal H^\sigma$ on a $\sigma$-plane, and the second case is impossible if $\sigma$ is not an integer. By compactness, finitely many of the square functions, integrated over the scales between $r/N$ and $Nr$ and with respect to $\nu$, give at least $cE_r$, provided that $E_{r'}\le2E_r$ for all $r'\in[r/N,Nr]$; this condition excludes point masses in the limit. Here $N$ and $c>0$ are uniform if $\sigma$ stays in a compact set without integers.
+\item[(iv)] \emph{Small scales.} From (i)--(iii) one obtains a number $\gamma>0$ such that $\sum_{r\le1}E_r<\infty$ if $E_r$ grows more slowly than $r^{-\gamma}$ as $r\to0$. Again $\gamma$ is uniform if $\sigma$ stays in a compact set without integers. Now $E_r\le Cr^{-\kappa}$ holds trivially, so this applies if $\kappa$ is small. If the sum is finite for one $\kappa$, then the same argument applies to slightly larger $\kappa$. In this way one reaches every $\kappa$ with $\sigma<k$. This gives Theorem~\ref{thm:II}.
+\item[(v)] \emph{The case $1<s<\frac43$.} Let $\varepsilon\to0$. By (iv) the last sum in (ii) tends to $0$, the second one can be absorbed, and it follows that
+\[
+\iint_0^\infty|S_r\nu(x)|^2\,\frac{dr}r\,d\nu(x)\le CR^{s-\kappa}=CR^{3s-2\sigma}\qquad(R\ge1,\ s<\sigma<k)
+\]
+with $C$ independent of $R$. For $1<s<\frac43$ we have $k=2$, and we can choose $\frac{3s}2<\sigma<2$. As $R\to\infty$ we get $S_r\mu(x)=0$ for $\mu$-almost every $x$ and all $r$. With $Y=1$ this means that $r^{-\sigma}\int\phi(|y-x|/r)\,d\mu(y)$ does not depend on $r$, for every $\phi\in C_c^\infty(0,\infty)$. Since $\sigma>s$, it tends to $0$ as $r\to\infty$. So it is $0$, that is, $\mu(\R^d\setminus\{x\})=0$. This is impossible, since $\mu\ne0$ has no atoms.
+\item[(vi)] \emph{The case $s=\frac43$ and larger $s$.} Let $1<s<2$. The constants above stay bounded as $\sigma\uparrow2$; only the argument in (iv), which gives no quantitative bound, needs $\sigma<2$. So the inequality in (v) holds for $\sigma=2$ too, with $CR^{-2(2-s)}\mu(B(0,2R))$ on the right side. For $s=\frac43$ the right side is bounded. Hence the integral on the left, taken for $\mu$ itself, is finite. So for every $A$ the part that belongs to $x\in B(0,R)$ and to the scales $r\ge R/A$ tends to $0$ as $R\to\infty$. The square functions with $Y=1$ control the changes of the density $r^{-2}\mu(B(x,r))$ between different scales, and this density tends to $0$ as $r\to\infty$. It follows that $R^{-4/3}\mu(B(0,R))\to0$. Therefore the right side tends to $0$, and $\mu=0$ as in (v). Finally, the set of all $s$ for which the conclusion of Theorem~\ref{thm:I} holds is open. Indeed, if $s_j\to s$ and there are nonzero reflectionless measures $\mu_j$ for $s_j$, normalized by $\mu_j(B(x,r))\le r^{s_j}$ and $\mu_j(B(0,1))\ge\frac12$, then a weak limit is a nonzero reflectionless measure for $s$, as in \cite[Lemmas~8.2 and~8.4 of the arXiv version]{JN18}. This gives $\eta_d$.
+\end{itemize}
+
+\noindent\emph{Where the method stops.} For $\sigma=k$ multiples of $\mathcal H^k$ on $k$-planes are not seen by the square functions. So (iv) needs $\kappa<2(k-s)$, whereas the contradiction in (v) needs $\kappa>s$. Both are possible only for $k=2$ and $s<\frac43$. For $\frac43<s<2$ one would have to control the scales at which $\mu$ looks like a multiple of $\mathcal H^2$ on a $2$-plane. The bound for $\sigma=2$ in (vi) gives some information on them. Let $1<s<2$, and measure the distance between two measures by means of $C^2$ functions that decay, with their derivatives, like $|y|^{-8}$. Then for $\mu$-almost every $x$ the distance between $r^{-2}\mu(x+r\,\cdot\,)$ and the set of all multiples of $\mathcal H^2$ on $2$-planes through $0$ tends to $0$ as $r\to0$.
+
+\medskip\noindent\emph{Novelty and credit for part (a).} Theorems~\ref{thm:I} and~\ref{thm:II} are new as far as we can tell. The theory of reflectionless measures that is used here is due to Jaye and Nazarov \cite{JN18,JN19}. The identity in (i) is new for $\kappa>0$ as far as we can tell; for $\kappa=0$ see problem N041. The scheme of (iii) and (iv) is known for $\kappa=0$: one absorbs the scales that are dominated by the density at other scales, and treats the remaining ones by a blow-up whose limits are classified. See Jaye--Nazarov \cite{JN16} and Jaye--Nazarov--Tolsa \cite{JNT18}, where the bounds for the square functions come from all odd kernels, or are assumed, and also Chousionis--Prat--Tolsa \cite{CPT16}. Here they come from the Riesz transform alone. That the set of admissible $s$ is open is a consequence of the compactness lemmas in \cite{JN18}.
+
+\subsection*{Part (b): integer $s$, AD regular measures}
+\noindent In Theorems~\ref{thm:A} and~\ref{thm:B}, as in the problem, no bound for the Riesz transform on $L^2(\mu)$ is assumed.
 \begin{theorem}[codimension one]\label{thm:A}
 Let $d\ge2$, and let $\mu$ be a $(d-1)$-AD regular measure on $\R^d$ that is reflectionless for the $(d-1)$-Riesz transform. Then $\mu=c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$ and a constant $c>0$.
 \end{theorem}
@@ -167,7 +216,7 @@ NTA domains) with Ahlfors regular boundary, the corkscrew condition holding at a
 below, then $\mu$ is $(d-1)$-AD regular, and the conclusion of (1) is contained in Theorem~\ref{thm:A}.
 \item[(3)] \emph{Rotation-invariant measures.} If $0<s\le d-1$ and $\mu$ is rotation-invariant, satisfies
 $\mu(B(x,r))\le Cr^s$, and is reflectionless for the $s$-Riesz transform, then $\mu=0$. In particular (a) holds for
-rotation-invariant measures for every non-integer $s\in(0,d-1)$, including the open range $s\in(1,d-1)$.
+rotation-invariant measures for every non-integer $s\in(0,d-1)$, including those $s$ for which (a) is open in general.
 \item[(4)] \emph{A half-space theorem, in any codimension.} Let $1\le n\le d-1$ be an integer, and let $\mu\ne0$ be $n$-AD regular and
 reflectionless for the $n$-Riesz transform.
 \begin{itemize}
@@ -301,7 +350,7 @@ Wang \cite[Theorem~1.20]{CKW20}. The direct proof above uses the extra positive 
 \item (b) for integers $2\le s\le d-2$ (so $d\ge4$), for measures without a blow-down close to an $s$-plane. For such a measure the lower limit in
 Theorem~\ref{thm:B} is at least $\varepsilon$ at every point of the support, and by item (4) and Theorem~\ref{thm:C}(i) the closed convex hull of the support is an affine
 subspace of dimension at least $s+2$. If $d\le11$ or $\min(s,d-s)\le3$, its singular set is very large: $S\ne\emptyset$, and $\mathcal H^{s-1}(S\cap B)=\infty$ for every ball $B$ centred at a point of $S$ (Theorem~\ref{thm:D}).
-\item (a) for non-integer $s\in(1,d-1)$, only for measures without a lower mass bound: if $\mu(B(x,r))\ge c_0r^s$ for
+\item (a) for non-integer $s\in[\frac43+\eta_d,d-1)$, only for measures without a lower mass bound: if $\mu(B(x,r))\ge c_0r^s$ for
 $x\in\operatorname{supp}\mu$ and $r>0$, the answer is yes (Section~\ref{sec:prev}).
 \item The question of Tolsa \cite[Question~4.10]{Tol26} for measures with $\mu(B(x,r))\le Cr^n$ but without a lower bound, for all integers $2\le n\le d-1$, including $n=d-1$.
 (\cite[Question~1.2(b)]{JN19} assumes the lower bound.)
@@ -309,7 +358,7 @@ $x\in\operatorname{supp}\mu$ and $r>0$, the answer is yes (Section~\ref{sec:prev
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\raggedright\noindent Audit records: \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A}--\ref{thm:C} and the related statement),
+{\raggedright\noindent Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (Theorems~\ref{thm:I} and~\ref{thm:II}), \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A}--\ref{thm:C} and the related statement),
 \texttt{targets/reflectionless-higher-codimension/AUDIT.md} (Theorem~\ref{thm:D}),
 \texttt{targets/reflectionless-codim-one/AUDIT.md} (items (1)--(3)) and
 \texttt{targets/reflectionless-liouville/AUDIT.md} (item (4)); hostile audits and blind reconstructions, December 2026.\\
@@ -341,6 +390,9 @@ and of the related statement (Theorems~1, 3 and~4 there).\par}
 \bibitem{CT26} M.~Cozzi, J.~Thompson, \emph{A half-space theorem for nonlocal minimal surfaces}, arXiv:2604.27628 (April 2026), preprint.
 \bibitem{Cao26} M.~Cao, \emph{The David--Semmes problem in the Heisenberg group}, arXiv:2612.21895 (December 2026), preprint.
 \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem{JN16} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, arXiv:1604.02014 (2016), preprint.
+\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{CPT16} V.~Chousionis, L.~Prat, X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2016}, no.~8, 2295--2319; arXiv:1410.5272.
 \bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804; DOI 10.1090/S0002-9939-96-03522-8.
 \bibitem{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, DOI~10.83295/x64v-efgw (see problem N046).
 \bibitem{TT12} H.~Tavares, S.~Terracini, \emph{Regularity of the nodal set of segregated critical configurations under a weak reflection law}, Calc.\ Var.\ Partial Differential Equations \textbf{45} (2012), no.~3--4, 273--317; arXiv:1002.3822.

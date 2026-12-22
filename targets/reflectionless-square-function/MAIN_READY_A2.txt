@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target reflectionless-square-function, second part (problems N055, N052(a)). Main proofs complete: 04:55 PT, 22 December 2026.
+constructor_A2.md      md5 ebcc6b8b38eeb5d1f73425a7f20267aa
+blind_statements_A2.md md5 da8c18580e30a138db6b29bd641a7def
+(constructor_A.md, md5 5b7bfee3ee863cacacdef634796fd4ee, is unchanged; constructor_A2.md uses its Sections 3-7B.)
+
+Claims (d >= 3, s in (1,d-1) not an integer, k = ceil(s), and s <= 3 or s >= d-3 or d <= 11; mu nice and reflectionless for the s-Riesz transform):
+Theorem A2.1: with nu = chi_R mu, int int_0^infty delta_nu(x,r)^2 dr/r dnu <= C R^{-2(k-s)} mu(B(0,2R)), where delta_nu is the distance of r^{-k}nu(x+r.) to multiples of H^k on k-planes. So mu is k-planar at small scales. (For k = 2 this is Theorem 5(b) of constructor_A.md.)
+Theorem A2.2: if limsup R^{-2k/3} mu(B(0,R)) < infinity, then mu = 0. (Theorem 2(b) of constructor_A.md had every exponent g < 2k/3; the new point is the exponent 2k/3.)
+Section 4 of constructor_A2.md contains notes only (computations and numerics on the positivity statement (RP), and remarks on N051, N047, N053); nothing is claimed there.

@@ -62,12 +62,12 @@ Let $p,q\in(1,\infty)$ with $1/p+1/q>1$. Suppose $T$ has a (not necessarily buff
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Origin and dyadic models:} the problem is posed in Hofmann's El Escorial survey \cite[Section~3.3.1]{Hof10}; for perfect dyadic model operators it was solved for all $p,q\in(1,\infty)$ by Auscher--Hofmann--Muscalu--Tao--Thiele \cite{AHMTT02}.
-\item \emph{Sub-duality range $1/p+1/q\le1$:} Auscher--Yang \cite{AY09} (after Hofmann's case $b^i_Q\in L^2$, $Tb^i_Q\in L^{2+\varepsilon}$ \cite{Hof07}) and Auscher--Routin \cite{AR13}; there unbuffered systems are automatically buffered by a Hardy inequality \cite[Remark~2.11]{HN20}.
+\item \emph{Sub-duality range $1/p+1/q\le1$:} Auscher--Yang \cite{AY09} (after Hofmann's case $b^i_Q\in L^2$, $Tb^i_Q\in L^{2+\varepsilon}$ \cite{Hof07}) and, by direct proofs, Auscher--Routin \cite{AR13} and Lacey--V\"ah\"akangas \cite{LV16}; there unbuffered systems are automatically buffered by a Hardy inequality \cite[Remark~2.11]{HN20}.
 \item \emph{Auscher--Routin beyond duality:} for $1/p+1/q>1$ their Theorem~3.1 \cite{AR13} assumes the buffered condition and two further conditions of weak boundedness type ((3.4) and (3.5) there). They thought that the statement without buffer ``is not correct for exponents close to 1, due to the inapplicability of Hardy inequalities, without a further hypothesis'' (arXiv version~2, p.~2). For $d=1$ and $d=2$ it is correct, see Section~\ref{sec:ours}.
 \item \emph{Buffered testing, full range:} Hyt\"onen--Nazarov \cite[Theorem~2.10]{HN20}: buffered systems suffice for all $p,q\in(1,\infty)$; this follows from their local $Tb$ theorem for maximal truncations \cite[Theorem~2.13]{HN20} ($1_QT_\#b^1_Q$, $1_Q(T^*)_\#b^2_Q$ uniformly in $L^0$).
 \item \emph{Unbuffered testing beyond duality:} Martikainen--Mourgoglou--Tolsa \cite{MMT18} proved an improved Cotlar inequality: for measures of order $n$ on $\R^d$ (for Lebesgue measure $n=d$) and $p,q\in(1,2]$, the buffer can be dropped in the testing of $Tb^1_Q$ if $\frac1p+\frac1q<1+\frac1{nq}$ and in the testing of $T^*b^2_Q$ if $\frac1p+\frac1q<1+\frac1{np}$; in particular unbuffered testing suffices when $\frac1p+\frac1q<1+\frac1{n\max\{p,q\}}$. This is all of $p,q\in(1,2]$ when $n=1$, and $p,q\in[2-\varepsilon(n),2]$ in general. Their local $Tb$ theorem assumes antisymmetric kernels.
 \item \emph{Removal of antisymmetry:} Merlo--Mourgoglou--Puliatti \cite{MMP26} (arXiv:2610.40135, October 2026, unrefereed; automated assistance in editing and in checking the proofs disclosed by the authors) extend the buffered and unbuffered fixed-truncation criteria above (same ranges) to kernels that are not necessarily antisymmetric, for non-doubling measures of polynomial growth on geometrically doubling metric spaces, and resolve the maximal-truncation version of Hofmann's problem for all $1<p,q\le\infty$.
-\item \emph{A withdrawn claim:} a proof for all exponents, for operators that are bounded a priori, was announced in \cite{LV12} and withdrawn by the authors four days later (``The argument fails, due to a casual use of the classical Cotlar inequality'').
+\item \emph{A withdrawn claim:} a proof for all exponents, for operators that are bounded a priori, was announced in \cite{LV12} and withdrawn four days later (``The argument fails, due to a casual use of the classical Cotlar inequality'').
 \item \emph{What these results leave open:} for Lebesgue measure on $\R^d$, the unbuffered theorem in the rest of the super-duality range $1/p+1/q>1$, i.e.\ outside the region $p,q\in(1,2]$, $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$. Section~\ref{sec:ours} settles a large part of this.
 \item \emph{Most recent statement on the full range:} Merlo--Mourgoglou--Puliatti \cite{MMP26}, for measures of polynomial growth: ``We do not know whether the unbuffered fixed-truncation theorem holds in this generality for the full range $1<p,q\leq\infty$.''
 \end{itemize}
@@ -81,7 +81,7 @@ In particular, for $d=1$ and $d=2$ the answer to the problem is yes for all $p,q
 The same holds for the truncations $T_\delta f(x)=\int_{|x-y|>\delta}K(x,y)f(y)\,dy$ (with $K$ not necessarily bounded) if
 $T_\delta$ and $(T_\delta)^*$ have such systems; the bound does not depend on $\delta$.
 \end{theorem*}
-\noindent (Checked by the hostile audit only: the last sentence, on truncations.)
+\noindent (The last sentence, on truncations, was checked by the hostile audit and by two paper audits, but not reconstructed independently.)
 
 \begin{proof}
 We multiply the test functions by cut-offs which do not vary where the test functions are concentrated. This makes them buffered. The constants in $\lesssim$ depend only on
@@ -167,6 +167,10 @@ do not change the test functions. Known before without buffer: $\frac1p+\frac1q\
 
 \smallskip\noindent Audit records: \texttt{targets/local-tb-unbuffered/AUDIT.md}.
 
+\smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{The local $Tb$ theorem without buffer: the sharp range of exponents}
+(\texttt{paper/local-tb-unbuffered/main.pdf}, 27~pp.; paper final, passed two independent paper audits). The theorem above is Theorem~1 there; both paper audits also checked the sentence on
+truncations. The paper contains in addition counterexamples for $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$. Their independent reconstruction is not finished, so they are not recorded on this sheet yet.
+
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{HN20} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp.; arXiv:1206.0907 (version~2, 2020; version~1 has a weaker main theorem).
 \bibitem{AHMTT02} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao, C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ.\ Mat.\ \textbf{46} (2002), no.~2, 257--325.
@@ -177,5 +181,6 @@ do not change the test functions. Known before without buffer: $\frac1p+\frac1q\
 \bibitem{MMT18} H.~Martikainen, M.~Mourgoglou, X.~Tolsa, \emph{Improved Cotlar's inequality in the context of local $Tb$ theorems}, J.\ Funct.\ Anal.\ \textbf{274} (2018), no.~5, 1255--1275. DOI~10.1016/j.jfa.2017.12.013; arXiv:1512.02950.
 \bibitem{MMP26} A.~Merlo, M.~Mourgoglou, C.~Puliatti, \emph{Local $Tb$ theorems with applications to the Neumann problem and caloric measure}, arXiv:2610.40135 (October 2026, v2 November 2026), unrefereed.
 \bibitem{LV12} M.~T.~Lacey, A.~V.~V\"ah\"akangas, \emph{On the local $Tb$ theorem under minimal integrability}, arXiv:1206.2861 (13~June 2012), withdrawn on 17~June 2012.
+\bibitem{LV16} M.~T.~Lacey, A.~V.~V\"ah\"akangas, \emph{On the local $Tb$ theorem: a direct proof under the duality assumption}, Proc.\ Edinb.\ Math.\ Soc.\ (2) \textbf{59} (2016), no.~1, 193--222; arXiv:1209.4161.
 \end{thebibliography}
 \end{document}

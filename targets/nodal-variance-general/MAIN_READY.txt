@@ -19,10 +19,15 @@ Theorem 8: Var N >= c / iint K_L^2 for normalised ensembles with a positive dens
 Corollaries 9-11: c w T^(m-1) <= Var N <= C T^(m+1) / w for windows [T-w,T] on every closed manifold; c n^(m-1) <= Var N <= C n^(m+1) for random spherical harmonics on S^m, m >= 2; Var N <= C T^(m+2) for arithmetic random waves, m >= 5.
 Theorem 12: stationary fields on R^m, all levels: Var N(R) <= C R^m if the spectral density is bounded (summable local suprema), Var N(R) <= C R^(m+1) for monochromatic waves with a bounded density on the sphere; the latter is the exact order at the nodal level for the plane waves of item (13) of sheet N225.
 
+constructor_A3.md (supplement, for sheet N225 mainly; [I] and [II] do not depend on it)
+Theorem 13: stationary fields on R^m with a bounded spectral density (finite Bessel constant) that is bounded below on some open set, every level, level sets and excursion sets: Var N_R = c^2 Var(int F) + sigma_o^2 R^m + o(R^m), of exact order R^m, and the central limit theorem; for the nodal set, and at every level if the density is continuous at 0, R^(-m) Var N_R -> sigma^2 > 0. The covariance need not be integrable. Uses Theorem 3 of [I], Theorem 12 of [II], the covariance formula of Beliaev-McAuley-Muirhead, and Theorem B of sheet N225 for the lower bound.
+Corollary 14: the constant sigma^2(F_p) in Theorem 2 of [I] is the limiting variance per unit volume of the nodal components of F_p in cubes.
+
 What changed from version 1 to version 2 in [I]: Sections 0, 4 (new proof of Theorem 1), 8, 9.2, 9.3, 10, 11.2-11.3 (environment F_2; otherwise as before), 12. Unchanged except for references: Sections 2, 3, 5, 6, 7, 9.4, 11.1. In [II]: Lemma 2.3, Section 5, the upper bounds in Sections 8 and 9, Section 10 (new). Unchanged: Sections 3, 4, 6, 7.1, 7.2, 7.3(b), Lemmas 8.1, 8.2.
 
 Not claimed: the true order for long-range ensembles (monochromatic windows, spherical harmonics), rates, levels other than 0 on manifolds.
-Time: Tuesday 22 December 2026, 04:33 PT
-md5 constructor_A_v2.md: c9cd59019449adf068093af74401e22b
+Time: Tuesday 22 December 2026, 04:33 PT; supplement constructor_A3.md added and three remarks changed in constructor_A_v2.md (end of Theorem 2, remark (2) after Section 11.3, list of searches): 04:46 PT
+md5 constructor_A_v2.md: 0201ecd6298b003a51612aaa080c7412
 md5 constructor_A2_v2.md: 43bff689fae940f7de32876adf176a1f
-md5 blind_statements_A_v2.md: 5ad03d4f753cd9ed40591afa9edc55d2
+md5 constructor_A3.md: f063636eb2ce2803e9f22a1bc3f596b5
+md5 blind_statements_A_v2.md: c9a6f6eaed02f733ff01f82bbd6f3e0d

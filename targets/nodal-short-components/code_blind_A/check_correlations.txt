@@ -1,0 +1,4 @@
+n=60 theta=0.7 r=42: max|C-asym|=4.13e-02, times r^{3/2}: 11.38; max|C| sqrt(r)=0.70; unitarity check sum_l|C_0l|^2 (|l|<=3)=0.058
+n=240 theta=0.7 r=168: max|C-asym|=5.88e-03, times r^{3/2}: 12.84; max|C| sqrt(r)=0.75; unitarity check sum_l|C_0l|^2 (|l|<=3)=0.016
+n=960 theta=0.7 r=672: max|C-asym|=5.36e-04, times r^{3/2}: 9.35; max|C| sqrt(r)=0.63; unitarity check sum_l|C_0l|^2 (|l|<=3)=0.004
+n=960 theta=1.4 r=1345: max|C-asym|=1.76e-04, times r^{3/2}: 8.69; max|C| sqrt(r)=0.74; unitarity check sum_l|C_0l|^2 (|l|<=3)=0.002

@@ -1,0 +1,7 @@
+beta=0 tube       max b_n/M_n for J=5,7,9: 1.267  1.884  1.773
+beta=0 one-sided  max b_n/M_n for J=5,7,9: 1.245  1.828  1.941
+beta=0 sudden     max b_n/M_n for J=5,7,9: 1.270  1.160  1.446
+beta=0 loglog     max b_n/M_n for J=5,7,9: 1.151  1.532  1.587
+beta=0 random     max b_n/M_n for J=5,7,9: 1.022  1.357  1.025
+beta=1 tube       max b_n/M_n for J=5,7,9: 0.174  0.184  0.176
+beta=1 one-sided  max b_n/M_n for J=5,7,9: 0.196  0.189  0.227

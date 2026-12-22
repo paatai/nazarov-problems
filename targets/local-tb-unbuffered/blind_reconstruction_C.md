@@ -224,3 +224,35 @@ The errors are O(2^{-(n_k-m_k)} M) away from a collar of relative size C 2^{-(m_
  int_Q (|b_Q^{0,1}|^p + |T_0 b_Q^{0,1}|^p) <= C|Q|,  int_Q (|b_Q^{0,2}|^q + |T_0^* b_Q^{0,2}|^q) <= C|Q|, C = C(d,p,q), for all dyadic Q in Q_0 of side >= 2^{-n_K}; for smaller Q the function 1_Q works (|T_0 1_Q|, |T_0^* 1_Q| <= 1).
 **Norm.** Let h be the test function of Section 4 (h oscillates on the cubes of D_{n_{L'+1}}, L' the number of steps before the first branching; the first block and the first run come before it, so they contribute only small errors). Then T_walk h = h(W_end - L) + small and T_ext h = h S + small, S = sum of eta zeta over the extra steps after the first branching.
 E S^2 = E sum_{phases i >= 2} tau^2 D_i^2 <= tau^2 L^2 sum_{i >= 1} (2 pi)^i <= 4 pi tau^2 L^2 (every further phase needs an exit). So ||T_0 h||_2 >= (L-1)/sqrt2 - 1 - 2 sqrt(pi) tau L >= L/3 - 2 for pi small: **||T_0||_{2->2} >= L/3 - 2**.
+
+## 9. The correction for Claim B (complete proof for p < 2 <= q, d >= 4; the other cases are Claim A)
+
+Notation of Sections 5 and 8. For Q in the family: g_Q = b_Q^{0,1}, h_Q = b_Q^{0,2} (constant on the cubes of D_{n_K}), alpha_Q = T_0 b_Q^{0,1}, alpha'_Q = T_0^* b_Q^{0,2} on Q; for P in D_{m_*}(Q) let g_Q(P), h_Q(P) be the values and
+alpha_Q(P), alpha'_Q(P) the *means* over P. Put D_Q(P) = h_Q(P) alpha_Q(P) - g_Q(P) alpha'_Q(P).
+**Flux identity.** int_Q alpha_Q h_Q = <T_0 b_Q^{0,1}, b_Q^{0,2}> = <b_Q^{0,1}, T_0^* b_Q^{0,2}> = int_Q g_Q alpha'_Q, since both functions live in Q. As g_Q and h_Q are constant on P, **sum_{P c Q} D_Q(P)|P| = 0 exactly**.
+
+**Horizontal structure.** For every Q in the family and P c Q there is one *exit event*: the pair (B,B') where Gamma_P leaves Q (Q != Q_0), or the last ball B of the chain (Q = Q_0). Next to B, inside Q and away from the face, add a ball C_{Q,P} of radius rho_*.
+Order the P c Q as P_1,...,P_m and join C_{Q,P_i} to C_{Q,P_{i+1}} by a necklace of balls of radius rho_* along a curve in int Q; for d >= 3 all these curves can be chosen disjoint from each other, from the curves Gamma_P, from the balls S_P and from the faces of Q (finitely many curves, general position).
+On all these balls G ("horizontal balls of Q") put b_Q^1 = E_h u_G, b_Q^2 = E'_h u_G with u_G = 1_{G^1} - 1_{G^2} (mean zero), and b_{Q'} = 0 there for Q' != Q. Amplitudes E_h = kappa (ell/rho_*)^{(d-1)/p-eps}, E'_h = kappa (ell/rho_*)^{(d-1)/q-eps},
+so E_h E'_h rho_*^d >= kappa^2 ell^d. kappa = kappa(N, ell) is chosen large below, then rho_* small: the cost int |b_Q^1|^p, int |b_Q^2|^q of all horizontal balls is <= C(N,ell,kappa) rho_*^{eps min(p,q)} -> 0.
+The functions b_Q^1, b_Q^2 on P and on the chains are as in Section 5 with coefficients (g_Q(P), alpha_Q(P)) for b_Q^1 and (h_Q(P), alpha'_Q(P)) for b_Q^2. As before avg_Q b_Q^i = 1, ||b_Q^1||_p <= C|Q|^{1/p}, ||b_Q^2||_q <= C|Q|^{1/q} (Section 8).
+
+**Kernels.** (K1) and (K2) as in Section 5: they are linear in the coefficients, so they work for (g,alpha) and (h,alpha').
+(K3') *Exit of Q at (B,B')*, C = C_{Q,P}, (g,a) = (g_Q(P),alpha_Q(P)), (h,a') = (h_Q(P),alpha'_Q(P)), D = D_Q(P): Lemma 2 with
+ f_1 = e_1, f_2 = e_2 on B u B', f_3 = (g e_1 + a e_2)|_B + E_h u_C;  f'_1 = e'_1, f'_2 = e'_2 on B u B', f'_3 = (h e'_1 + a' e'_2)|_B + E'_h u_C;
+ beta_1 = 0, beta_2 = -v_B + v_{B'}, beta_3 = -a v_B + a v_{B'} - g Phi eta^3_{B'}/(E'_{B'} int eta^3_{B'});
+ beta'_1 = 0, beta'_2 = -v'_B + v'_{B'}, beta'_3 = -a' v'_B + a' v'_{B'} - h Phi eta^3_{B'}/(E_{B'} int eta^3_{B'}) + lambda,  **lambda = -D Phi eta^1_C/(E_h int eta^1_C)**;
+ psi_1, psi_2 of B', psi_3 = eta^1_C/(E_h int eta^1_C); psi'_1, psi'_2 of B', psi'_3 = eta^1_C/(E'_h int eta^1_C).
+ Compatibility: (1,3), (3,1): 0 = 0; (2,3): -h Phi = -h Phi; (3,2): -g Phi = -g Phi; **(3,3): <beta_3,f'_3> = -a h Phi and <f_3,beta'_3> = -a' g Phi - D Phi = -a h Phi**; (1,1),(1,2),(2,1),(2,2) as in Section 5.
+(K4') *Absorption for Q_0* on the last ball B with C = C_{Q_0,P}: Lemma 2 with m = 1, f = (g e_1 + a e_2)|_B + E_h u_C, f' = (h e'_1 + a' e'_2)|_B + E'_h u_C, beta = -a v_B, beta' = -a' v'_B + lambda, psi = psi_3, psi' = psi'_3; compatible for the same reason.
+(K5) *Horizontal transport.* For Q let F_i = -sum_{j <= i} D_Q(P_j) Phi; then F_m = 0 by the flux identity. For consecutive balls G, G' of the necklace from C_{Q,P_i} to C_{Q,P_{i+1}} take the kernel psi'(x) beta'(y), beta' = -lambda_G + lambda_{G'},
+ lambda_G = F_i eta^1_G/(E_h int eta^1_G), psi' = eta^1_G/(E'_h int eta^1_G). It maps E_h u_{G u G'} to psi' (-F_i + F_i) = 0, and its transpose maps E'_h u_{G u G'} to beta'.
+*Bounds.* The terms beta_2 (x) psi_2 and psi'_2 (x) beta'_2 have flux exactly Phi and are <= C Phi/(E_* E'_* rho_*^{2d}) <= C rho_*^{-d}, as in Section 5. All other terms contain a flux coefficient <= C(N,ell) Phi and at least one factor psi_3, psi'_3, beta'_3|_C or lambda, that is an amplitude E_h or E'_h = kappa times E_* or E'_*;
+they are <= C(N,ell) kappa^{-1} Phi/(E_* E'_* rho_*^{2d}) <= C rho_*^{-d} for kappa large. The same holds for (K5) with kappa^{-2}. Gradients are larger by 1/rho_*.
+Every point meets at most C kernels, so K_1 is a standard kernel with constants C(d,p,q) and ||T_1||_{2->2} <= C (Schur).
+
+**Verification.** As in Section 5, T_0 b_Q^1 = alpha_Q + O(1), T_0^* b_Q^2 = alpha'_Q + O(1) on Q, and M^P gives -sum alpha_Q(P) theta_P resp. -sum alpha'_Q(P) theta_P. On chain balls the terms of adjacent kernels cancel; at the ball B before the exit from Q the exit kernel gives -a v_B resp. -a' v'_B, which cancels the preceding term; same for the absorption at Q_0.
+On C_{Q,P_i}, T_1 b_Q^1 = 0, and T_1^* b_Q^2 = (-D_Q(P_i) Phi + F_{i-1} - F_i) eta^1_C/(E_h int eta^1_C) = 0; on the other horizontal balls the two terms +-lambda_G cancel. Cross terms with the kernels M^{P'} are O(1) for rho_* small, as in Section 5 (all chain and horizontal parts have mean zero on balls of radius rho_*).
+Therefore T b_Q^1 = O(1), T^* b_Q^2 = O(1) on Q outside the ell-collar of the boundary, where they are O(C(N)) on a set of measure <= C ell 2^{n_K}|Q|. So ||1_Q T b_Q^1||_{q'} <= C|Q|^{1/q'} and ||1_Q T^* b_Q^2||_{p'} <= C|Q|^{1/p'}.
+Small cubes (side <= 2^{-n_K}): b_Q^i = 1_Q (Sections 5, 8). Cubes disjoint from Q_0 or containing it properly: as in Section 5 (d). Norm: ||T|| >= ||T_0|| - C >= L/3 - C >= Lambda for N large.
+This proves **Claim B** for p < 2 <= q; for p >= 2 > q replace T by T^* (b^1 <-> b^2, p <-> q); for p, q < 2 it is Claim A. **Claim B is VALID for all p, q in (1,infty) with 1/p+1/q > d/(d-1), d >= 3** (for d = 3 it is Claim A). QED

@@ -2,3 +2,4 @@ sphere L=10 hT=0.25 n=8000: E=7.12 E/(area T^2)=0.00468  Var=3.684  Var/(area T^
 ball L=10 hT=0.25 n=8000: E=13.54 E/(area T^2)=0.00340  Var=9.744  Var/(area T^2)=0.002446 +- 0.000039  skew=0.257 ex.kurt=0.027 (+-0.055)
 cube L=10 hT=0.25 n=8000: E=18.77 E/(area T^2)=0.00475  Var=14.331  Var/(area T^2)=0.003630 +- 0.000058  skew=0.156 ex.kurt=0.062 (+-0.055)
 cube2 L=10 hT=0.25 n=8000: E=20.09 E/(area T^2)=0.00509  Var=29.500  Var/(area T^2)=0.007472 +- 0.000121  skew=0.219 ex.kurt=0.094 (+-0.055)
+sphere L=20 hT=0.25 n=6000: E=19.32 E/(area T^2)=0.00349  Var=13.974  Var/(area T^2)=0.002522 +- 0.000047  skew=0.221 ex.kurt=0.056 (+-0.063)

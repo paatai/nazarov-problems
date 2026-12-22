@@ -1,5 +1,6 @@
 """Theorem 6(b), (i)-(ii): mean number of nodal components on T^2 of sqrt(1-s) g_L + sqrt(s) T cos(L x_1) for fixed T (g_L smooth cut-off).
-Printed: e_L(T)/L^2 for several T; it must decrease to a small value as T grows, uniformly in L.  Then the variance of the mixture over T
+Printed: e_L(T)/L^2 for several T; for large T only about 2L strips remain, so the limit T -> infinity is 2/L -> 0 (the strips are the
+components crossing the cube boundaries in the proof).  Then the variance of the mixture over T
 (T^2/2 exponential) divided by L^4 from these conditional means."""
 import numpy as np
 from scipy.ndimage import label
@@ -22,10 +23,10 @@ def comps(P):
         out+=len({f(a) for a in range(1,k+1)})
     return out-1          # nodal domains - 1, equal to N or N-1 on the torus
 s=.25; Ts=(0,1,2,3,4,6,8)
-for Lw in (8,16):
+for Lw in (16,32,64,128):
     n=16*Lw; k=np.fft.fftfreq(n,1/n); K=np.hypot(k[:,None],k[None,:])/Lw; a=np.where(K<1.5,np.exp(-1/np.maximum(1e-9,1-(K/1.5)**2)),0); a/=np.sqrt((a**2).sum())
     x=2*np.pi*np.arange(n)/n; m=[]
-    S=24 if Lw==8 else 12
+    S={16:24,32:12,64:5,128:2}[Lw]
     for T in Ts:
         c=[]
         for _ in range(S):

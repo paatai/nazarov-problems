@@ -50,7 +50,7 @@ Does the conclusion of Theorem~3.1 hold without \eqref{eq:eps}, i.e.\ for every 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{In the source.} Theorem~3.1 as above; Theorem~3.2 gives weak type $L^2(u)\to L^{2,\infty}(v)$ from the single condition $\langle u\rangle_I\|v\|_{L^\Phi_I}\le C$ under the same hypotheses. By \S4, the log bumps $\Phi(t)=t\log^{1+\sigma}t$ ($\sigma>0$) and the loglog bumps $t\log t\,(\log\log t)^{1+\sigma}$ with $\sigma>1$ are covered (this includes the cases treated by Cruz-Uribe, Reznikov and Volberg \cite{CURV}), and the method of \cite{CURV} gives the conclusion under the stronger condition $\int^\infty\sqrt{\varepsilon(t)}/t\,dt<\infty$. By \S9, \eqref{eq:eps} is used in an essential way to build the Bellman function $B_2$; a function with properties (27) would remove it (problem N022).
-\item \emph{Later refereed work.} Lacey \cite{La16} generalized the results of \cite{NRV} to $p\neq2$ and to more general bump conditions. For separated entropy bumps \cite{TV} and for the bounds of Lerner \cite{Le22}, who wrote in 2022 ``This conjecture is still open,'' see problem N020.
+\item \emph{Later refereed work.} Lacey \cite{La16} generalized the results of \cite{NRV} to $p\neq2$ and to more general bump conditions. For separated entropy bumps \cite{TV} and for the bounds of Lerner \cite{Le22}, who wrote in 2020 (the paper appeared in 2022) ``This conjecture is still open,'' see problem N020.
 \item \emph{Zhou's theorem.} Y.~Zhou \cite{Zh} (version~2 of 8 November 2026; unrefereed preprint; automated assistance disclosed by the author) proves the conclusion of Theorem~3.1 without \eqref{eq:eps} for doubling $\Phi$ with (4) for which $\Phi(t)/(t\log t)$ is increasing for large $t$ (Theorem~2.5 and Remark~7.2). In \S8 he states it for all $\Phi$ with (4) and outlines the proof. He does not discuss Theorem~3.1 of \cite{NRV}. We checked his proof for the first class twice, line by line, and found no gap. A complete proof for general $\Phi$ is not in the preprint.
 \item \emph{Pavlov's theorem.} M.~Pavlov \cite{Pa} (version~1.0, public since 20 December 2026; unrefereed preprint) proves the separated bump conjecture for all Young functions and all $1<p<\infty$ (Theorem~1.1). For $p=2$ and the Young functions $A(s)=B(s)=\Phi(s^2)$ this gives the conclusion of Theorem~3.1 for every $\Phi$ with (4), without any further hypothesis. The preprint mentions neither \cite{NRV} nor the weak type inequality. His proof was checked independently twice by this project, line by line, and no gap was found (\texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_\allowbreak N020\_N021\_A.md} and \texttt{deep\_check\_\allowbreak N020\_N021\_B.md}). So we count the question as answered in the literature.
 \end{itemize}
@@ -86,6 +86,8 @@ Nothing in the question. For related open points see the sheet N020.
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records: \texttt{targets/separated-bumps/AUDIT.md}.
+
+\noindent Paper: Curated by Paata Ivanisvili, \emph{The separated bump theorem: a short proof and extensions} (\texttt{paper/separated-bumps/main.pdf}, 15~pp.; paper final, passed two independent paper audits). It contains complete proofs of the theorem above and of the statement on nondecreasing $\Phi$.
 
 \begin{thebibliography}{99}
 \bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.

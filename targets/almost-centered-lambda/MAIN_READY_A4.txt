@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N029, question (b), other bodies (files constructor_A4.md, blind_statements_A4.md). Claims: let p_0(K) be the critical exponent of the centred operator M_0. For p<p_0(K) the gain of M_lambda does not decay;
+for p>p_0(K) it is of the exact order lambda^2 if the boundary of K is C^3, and between lambda^2 and lambda^2 log(1/lambda) if K is a polytope.
+Time: 04:43 PT, December 22, 2026
+md5 constructor_A4.md: ea1641d0172aafbf69b53a937e2ee4a0
+md5 blind_statements_A4.md: ac9f9a4f70c10153f38b265407cf0956

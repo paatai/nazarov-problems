@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+log(1/eta)=20 K=12 ke=14 ko=13 e=7.5 o=7 acc 0.35..0.36
+   3Phi direct             -237.93 +- 0.47
+   3Phi formula (6.1)      -238.45 +- 0.26
+   a0^2                      23.23 +- 0.01
+   R(ke)                      0.85 +- 0.00
+   R(ko)                      1.00 +- 0.00
+   R(ko-2)                    0.99 +- 0.00
+   sum of odd R               2.03 +- 0.01
+   3Phi/o^2 = -4.86, bound p(0)/o^2 = 0.48

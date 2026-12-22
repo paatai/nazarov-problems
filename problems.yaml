@@ -621,6 +621,8 @@ problems:
   - label: Y. Wu, arXiv:2612.24322 (15 Dec 2026; unrefereed) — a strengthening proposed by K. Li (2017) is false
     url: https://arxiv.org/abs/2612.24322
     locator: Thm 1.5
+  papers:
+  - separated-bumps
   target: separated-bumps
   short_title: 'Separated bump theorem: two one-sided Orlicz bump conditions imply the two-weight bound for every Calderón–Zygmund operator, for all Young functions Φ with ∫^∞ dt/Φ(t) < ∞'
   keywords:
@@ -662,6 +664,8 @@ problems:
   - label: A. K. Lerner, Proc. Amer. Math. Soc. 150 (2022) — best refereed bounds; states that the separated bump conjecture is open
     url: https://doi.org/10.1090/proc/15712
     locator: §6.3
+  papers:
+  - separated-bumps
   target: separated-bumps
   short_title: 'The ε-condition in the one-sided bump theorem of Nazarov, Reznikov and Volberg can be removed: convexity of Φ and ∫^∞ dt/Φ(t) < ∞ suffice'
   keywords:
@@ -2900,7 +2904,7 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact asymptotics for the components of bounded size. Let j = 2.404… be the first zero of J₀, ρ > 2j fixed, N_ρ(f_n) the number of components of {f_n = 0} of diameter at most ρ/n, and h_n = n(n+1)∫(f_n⁴ − 6f_n² + 3)dσ. Then N_ρ(f_n) = 𝔼N_ρ(f_n) + b_ρh_n + R_n with 𝔼R_n² = O(n²), so Var N_ρ(f_n) = 576 b_ρ² n² log n + O(n²), and N_ρ(f_n) is asymptotically normal (Wasserstein distance O(1/√(log n))) if b_ρ ≠ 0. Here b_ρ = (8/3) lim T⁻⁴(ν_ρ(T) − ν_ρ(0)) as T → 0, where ν_ρ(T) is the mean number per unit area of the components of diameter at most ρ of the zero set of g(y) + T cos(y₁ + φ), g the random plane wave, φ a uniform phase. There is δ > 0 (not explicit) such that b_ρ < 0 for all ρ in (2j, 2j+δ); as D = ρ − 2j tends to 0, b_ρ = −(7/48 + o(1)) K² ν_ρ(0) with K = log(1/D)/log log(1/D) (this proof was checked by a second reader). For other ρ simulations give b_ρ < 0 (about −0.003 for ρ = 6), without proof. So for these components the analogue of (b) is true and the analogue of (a) fails by a factor log n: unconditionally for ρ slightly larger than 2j, otherwise if b_ρ ≠ 0. New as far as we can tell. The variance and the central limit theorem for h_n are due to Marinucci–Wigman 2014; the same reduction to h_n was known for the nodal length (Marinucci–Rossi–Wigman 2020) and for the number of critical points (Cammarota–Marinucci 2022). For the number N(f_n) of all components there is no progress on (a) or (b); verified bounds (N096): c n ≤ Var N(f_n) ≤ C n^{5/2} for all large n. The larger components are not controlled'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact asymptotics for the components of bounded size. Let j = 2.404… be the first zero of J₀, ρ > 2j fixed, N_ρ(f_n) the number of components of {f_n = 0} of diameter at most ρ/n, and h_n = n(n+1)∫(f_n⁴ − 6f_n² + 3)dσ. Then N_ρ(f_n) = 𝔼N_ρ(f_n) + b_ρh_n + R_n with 𝔼R_n² = O(n²), so Var N_ρ(f_n) = 576 b_ρ² n² log n + O(n²), and N_ρ(f_n) is asymptotically normal (Wasserstein distance O(1/√(log n))) if b_ρ ≠ 0. Here b_ρ = (8/3) lim T⁻⁴(ν_ρ(T) − ν_ρ(0)) as T → 0, where ν_ρ(T) is the mean number per unit area of the components of diameter at most ρ of the zero set of g(y) + T cos(y₁ + φ), g the random plane wave, φ a uniform phase. There is δ > 0 (not explicit) such that b_ρ < 0 for all ρ in (2j, 2j+δ); as D = ρ − 2j tends to 0, b_ρ = −(7/48 + o(1)) K² ν_ρ(0) with K = log(1/D)/log log(1/D) (this proof was checked by a second reader). For other ρ simulations give b_ρ < 0 (about −0.003 for ρ = 6), without proof. The same holds for the components selected by their length: let N_η(f_n) be the number of components of length at most (2πj+η)/n, with a continuous cut-off between 2πj+η/2 and 2πj+η (2πj/n is asymptotically the minimal length). Then the same expansion and the same asymptotics of the variance hold with a constant b_η, there is η₀ > 0 (not explicit) with b_η < 0 for 0 < η ≤ η₀, and b_η = −(1/24 + o(1)) (log(1/η)/log log(1/η))² ν_η(0) as η → 0. So for these components the analogue of (b) is true and the analogue of (a) fails by a factor log n: unconditionally if the diameter or the length is allowed to exceed its minimal value only slightly, otherwise if b_ρ ≠ 0. New as far as we can tell. The variance and the central limit theorem for h_n are due to Marinucci–Wigman 2014; the same reduction to h_n was known for the nodal length (Marinucci–Rossi–Wigman 2020) and for the number of critical points (Cammarota–Marinucci 2022). For the number N(f_n) of all components there is no progress on (a) or (b); verified bounds (N096): c n ≤ Var N(f_n) ≤ C n^{5/2} for all large n. The larger components are not controlled'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: D. Beliaev, Probab. Surv. 20 (2023); expects variance R² for the random plane wave "possibly up to a polylogarithmic factor"
@@ -2918,12 +2922,15 @@ problems:
   - label: V. Cammarota, D. Marinucci, J. Theoret. Probab. 35 (2022); the same for the number of critical points, with a central limit theorem
     url: https://doi.org/10.1007/s10959-021-01136-y
     locator: Theorems 1.1, 1.2
+  - label: D. Beliaev, I. Wigman, Probab. Theory Related Fields 172 (2018); law of large numbers for the areas of the nodal domains, with a limit law that starts at the minimal area
+    url: https://doi.org/10.1007/s00440-017-0813-x
+    locator: Theorem 1.1, Section 6
   papers:
   - nodal-count-variance-upper
   target: nodal-small-components-clt
   progress: partial
   result: partial
-  short_title: 'Number of nodal domains of random spherical harmonics: for the components of diameter at most ρ/n, variance 576 b_ρ² n² log n + O(n²), and a central limit theorem if b_ρ ≠ 0'
+  short_title: 'Number of nodal domains of random spherical harmonics: components of bounded size (unit 1/n) have variance 576 b² n² log n + O(n²) and a central limit theorem if b ≠ 0; b < 0 near the minimal size'
   keywords:
   - random spherical harmonics
   - nodal domains
@@ -2935,6 +2942,7 @@ problems:
   - Wiener chaos
   - fourth chaos
   - small nodal components
+  - length of nodal components
   - local functionals of Gaussian fields
   recorded: '2026-12-22 03:03 PT'
   recorded_commit: '86d6493b'

@@ -110,10 +110,10 @@ Let $d\ge3$, and let $p,q\in(1,\infty)$ satisfy $\frac1p+\frac1q>\frac d{d-1}$. 
 \end{equation}
 such that $T$ has a $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, both with constant $C$, but $\|T\|_{L^2\to L^2}\ge M$.
 
-If $p,q<2$, then the functions $b^1_Q$ and $b^2_Q$ with these properties can be given for \emph{every} cube $Q\subset\R^d$, not only for the dyadic ones.
+If $p,q<2$, then the functions $b^1_Q$ and $b^2_Q$ with these properties can be given for \emph{every} cube $Q\subset\R^d$, not only for the dyadic ones. For $d=3$ the hypothesis implies that $p,q<2$.
 \end{theorem}
 
-By \eqref{eq:kernel}, $K$ satisfies \eqref{eq:smooth} for every $\alpha\in(0,1]$, with a constant that depends only on $d,p,q$. The two theorems answer the question.
+By \eqref{eq:kernel}, $K$ satisfies \eqref{eq:smooth} for every $\alpha\in(0,1]$, with a constant that depends only on $d,p,q$. The two theorems answer the question. The proof of Theorem~\ref{thm:neg} gives more: for every $u<\infty$ one can also achieve that $\int_Q|Tb^1_Q|^u+\int_Q|T^*b^2_Q|^u\le C|Q|$, where $C$ depends on $d,p,q$ and $u$. So a stronger testing condition on $Q$ does not replace the buffer.
 
 \begin{corollary}\label{cor:answer}
 Let $d\ge1$ and $p,q\in(1,\infty)$. Theorem~\ref{thm:HN1} remains true without the word ``buffered'' if and only if $d\le2$ or $\frac1p+\frac1q\le\frac d{d-1}$.
@@ -135,16 +135,16 @@ Let $d\ge1$ and $1<s<2$. There is a constant $C=C(d,s)$ such that for every $M<\
 but $\|T\|_{L^2\to L^2}\ge M$.
 \end{theorem}
 
-So $(s,s)$-accretive systems for $T$ and $T^*$ do not imply boundedness if $s<2$. For $s\ge2$ they do, by Theorem~\ref{thm:HN1}: then $s\ge s'$, so these systems are $(s,s')$-accretive systems, which are buffered automatically. If $T$ and $T^*$ are replaced by their maximal truncations, then $(s,s)$-systems are sufficient for every $s>1$; this is the main theorem of \cite{HN}, see Theorem~\ref{thm:HN2} below.
+So $(s,s)$-accretive systems for $T$ and $T^*$ do not imply boundedness if $s<2$. A buffer does not help here: by Hardy's inequality \cite[Remark~2.11]{HN} all $(s,s)$-accretive systems are buffered. For $s\ge2$ they do imply boundedness, by Theorem~\ref{thm:HN1}: then $s\ge s'$, so these systems are $(s,s')$-accretive systems, which are buffered automatically. If $T$ and $T^*$ are replaced by their maximal truncations, then $(s,s)$-systems are sufficient for every $s>1$; this is the main theorem of \cite{HN}, see Theorem~\ref{thm:HN2} below.
 
 \subsection{What was known}\label{ss:known}
-Local $Tb$ theorems go back to Christ \cite{Ch}; see \cite{NTV} for test functions in $L^\infty$ with images in BMO. For perfect dyadic operators the conditions \eqref{eq:H} are sufficient for all exponents, by a theorem of Auscher, Hofmann, Muscalu, Tao and Thiele \cite[Theorem~6.8 and the remarks after its proof]{AHMTT}. They remark that the dual exponents are necessary to control expressions like $\int b^2_Q\,Tb^1_Q$; compare Theorem~\ref{thm:ss}. For singular integrals and $\frac1p+\frac1q\le1$ the conditions \eqref{eq:H} are sufficient by a theorem of Auscher and Yang \cite{AY}, which was preceded by \cite{Ho1}; a direct proof is due to Auscher and Routin \cite{AR}. For $\frac1p+\frac1q>1$ Auscher and Routin \cite[Theorem~3.1]{AR} assume the buffered conditions and two further conditions. They wrote ``we think that the statement proposed in \cite{Ho2} is not correct for exponents close to $1$, due to the inapplicability of Hardy inequalities, without a further hypothesis'' \cite[arXiv version~2, p.~2]{AR}. We see that this is so for $d\ge3$, but not for $d\le2$.
+Local $Tb$ theorems go back to Christ \cite{Ch}; see \cite{NTV} for test functions in $L^\infty$ with images in BMO. For perfect dyadic operators the conditions \eqref{eq:H} are sufficient for all exponents, by a theorem of Auscher, Hofmann, Muscalu, Tao and Thiele \cite[Theorem~6.8 and the remarks after its proof]{AHMTT}, which they write down in dimension one. They remark that the dual exponents are necessary to control expressions like $\int b^2_Q\,Tb^1_Q$; compare Theorem~\ref{thm:ss}. For singular integrals and $\frac1p+\frac1q\le1$ the conditions \eqref{eq:H} are sufficient by a theorem of Auscher and Yang \cite{AY}, which was preceded by \cite{Ho1}; direct proofs are due to Auscher and Routin \cite{AR} and to Lacey and V\"ah\"akangas \cite{LV2}. For $\frac1p+\frac1q>1$ Auscher and Routin \cite[Theorem~3.1]{AR} assume the buffered conditions and two further conditions. They wrote ``we think that the statement proposed in \cite{Ho2} is not correct for exponents close to $1$, due to the inapplicability of Hardy inequalities, without a further hypothesis'' \cite[arXiv version~2, p.~2]{AR}. We see that this is so for $d\ge3$, but not for $d\le2$.
 
-The first results without buffer beyond duality are due to Martikainen, Mourgoglou and Tolsa \cite{MMT}. They proved a Cotlar inequality that does not need the buffer if
+The first results without buffer beyond duality are due to Martikainen, Mourgoglou and Tolsa \cite{MMT}. They proved Cotlar inequalities for $T$ and $T^*$ that do not need the buffer if
 \begin{equation}\label{eq:MMT}
 p,q\in(1,2],\qquad\frac1p+\frac1q<1+\frac1{d\max\{p,q\}},
 \end{equation}
-and a local $Tb$ theorem in this range for antisymmetric kernels, where $p=q$ \cite[Theorems~3.1 and~4.6]{MMT}. In an unrefereed preprint Merlo, Mourgoglou and Puliatti \cite[Corollary~1.5]{MMP} removed the antisymmetry. In both papers the Lebesgue measure is replaced by more general measures with growth of degree $n$, with $n$ instead of $d$ in \eqref{eq:MMT}, and the testing conditions are assumed for all truncations $T_\eps$ with the same test functions. For $d=1$ the range \eqref{eq:MMT} consists of all $p,q\in(1,2]$. For $d\ge2$ it is a proper part of the range in Theorem~\ref{thm:pos}, because $\frac1{d\max\{p,q\}}<\frac1{d-1}$. In \cite[p.~10]{MMP} the authors say that they do not know whether the theorem without buffer holds in their generality in the full range of exponents. A preprint that claimed boundedness for $(s,s)$-accretive systems, $1<s<\infty$, was withdrawn by its authors \cite{LV}; by Theorem~\ref{thm:ss} there is no such theorem for $s<2$.
+and a local $Tb$ theorem in this range for antisymmetric kernels, where $p=q$ \cite[Theorems~3.1 and~4.6]{MMT}. In an unrefereed preprint Merlo, Mourgoglou and Puliatti \cite[Corollary~1.5]{MMP} removed the antisymmetry. In both papers the Lebesgue measure is replaced by more general measures with growth of degree $n$, with $n$ instead of $d$ in \eqref{eq:MMT}, and the testing conditions are assumed for all truncations $T_\eps$ with the same test functions. For $d=1$ the range \eqref{eq:MMT} consists of all $p,q\in(1,2]$. For $d\ge2$ it is a proper part of the range in Theorem~\ref{thm:pos}, because $\frac1{d\max\{p,q\}}<\frac1{d-1}$. In \cite[p.~10]{MMP} the authors say that they do not know whether the theorem without buffer holds in their generality in the full range of exponents. A preprint that claimed boundedness for $(s,s)$-accretive systems, $1<s<\infty$, was withdrawn \cite{LV}; by Theorem~\ref{thm:ss} there is no such theorem for $s<2$.
 
 As far as we know, Theorems~\ref{thm:pos}, \ref{thm:neg} and~\ref{thm:ss} are new. The proof of Theorem~\ref{thm:pos} is short, because we use the two theorems of Hyt\"onen and Nazarov.
 
@@ -161,14 +161,14 @@ The operator $\aZ$ is bounded and lives at much smaller scales. It has to cancel
 
 If $p<2\le q$, two different surpluses $\aS g_Q$ and $\aS^*h_Q$ have to be controlled, one of them in $L^q$. For this purpose the walk gets additional steps, and at the exits from $Q$ some amount has to be exchanged between the chains of different cells (Section~\ref{s:all}).
 
-\subsection{What stays open}\label{ss:open}
-Theorem~\ref{thm:neg} concerns the problem in the form of \cite{HN}: one operator with a qualitatively bounded kernel, and bounds that do not depend on the size of the kernel. We do not know what happens for $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ in the following three cases.
+\subsection{What we do not treat}\label{ss:open}
+Theorem~\ref{thm:neg} concerns the problem in the form of \cite{HN}: one operator with a qualitatively bounded kernel, and bounds that do not depend on the size of the kernel. For $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ we do not treat the following three cases.
 \begin{enumerate}
 \item[(i)] The testing conditions hold for all truncations $T_\eps$, uniformly in $\eps$ and with the same test functions, as in \cite{MMT,MMP}. In our examples this is not so, see Section~\ref{ss:trunc}.
 \item[(ii)] The kernel is antisymmetric.
-\item[(iii)] $\max\{p,q\}\ge2$, and the test functions are given on all cubes.
+\item[(iii)] $\max\{p,q\}\ge2$, and the test functions are given on all cubes. This case occurs only for $d\ge4$.
 \end{enumerate}
-The positive result covers (i)--(iii) in the range \eqref{eq:range}. We do not treat measures other than the Lebesgue measure.
+The positive result covers (i)--(iii) in the range \eqref{eq:range}. We also do not treat measures other than the Lebesgue measure.
 
 \subsection{Organization and notation}
 Section~\ref{s:pos} contains the proof of Theorem~\ref{thm:pos}. The other sections do not depend on it. Section~\ref{s:walk} treats the random walk, Section~\ref{s:coarse} the operator $\aS$ and Section~\ref{s:fine} the operator $\aZ$. In Section~\ref{s:small} we list the order of all choices and prove Theorem~\ref{thm:neg} for $p,q<2$ and dyadic cubes; Section~\ref{s:all} contains the changes for the other exponents. In Section~\ref{s:cubes} we prove Theorem~\ref{thm:ss} and the part of Theorem~\ref{thm:neg} about all cubes, and in Section~\ref{s:cons} Corollary~\ref{cor:one}.
@@ -288,7 +288,7 @@ In \cite[Remark~3.3]{HN} it is mentioned that $T$ is assumed to be bounded on $L
 \end{remark}
 
 \begin{remark}
-The kernel has to be bounded, or truncated, because we use Fubini's theorem. If $K$ is unbounded and $\frac1p+\frac1q>1$, the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$ and $\beta\in L^q$, even if both integrals converge absolutely. An example is the Hilbert transform $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_{-1}^1\frac{f(y)}{x-y}\,dy$ on $(-1,1)$ with $f(x)=(\frac{1+x}{1-x})^{1/2}$ and $\beta(x)=(1-x^2)^{-1/2}$: here $Hf=-1$ and $H\beta=0$ on $(-1,1)$.
+The kernel has to be bounded, or truncated, because we use Fubini's theorem. If $K$ is unbounded and $\frac1p+\frac1q>1$, the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$ and $\beta\in L^q$, even if both integrals converge absolutely. An example with $p,q<2$ is the Hilbert transform $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_{-1}^1\frac{f(y)}{x-y}\,dy$ on $(-1,1)$ with $f(x)=(\frac{1+x}{1-x})^{1/2}$ and $\beta(x)=(1-x^2)^{-1/2}$: here $Hf=-1$ and $H\beta=0$ on $(-1,1)$.
 \end{remark}
 
 \section{A stopped random walk}\label{s:walk}
@@ -833,7 +833,7 @@ The construction has many parameters. They are chosen in the order of Table~\ref
 \end{tabular}
 \end{table}
 
-After the fourth choice the operator $\aS$ is fixed. Let $D_\aS$ be the maximum of $|\nabla_xK_\aS|+|\nabla_yK_\aS|$, where $K_\aS$ is the kernel of $\aS$, and let $u=\max\{p',q'\}$. We choose $m_*$ so large that
+After the fourth choice the operator $\aS$ is fixed. Let $D_\aS$ be the maximum of $|\nabla_xK_\aS|+|\nabla_yK_\aS|$, where $K_\aS$ is the kernel of $\aS$, and let $u\ge\max\{p',q'\}$ be a fixed number, for instance $u=\max\{p',q'\}$. From now on the constants $C$ may depend also on $u$. We choose $m_*$ so large that
 \begin{equation}\label{eq:mstar}
 D_\aS\,G\,\ell\le1\qquad\text{and}\qquad G^u\,2^{n_*-m_*}\le1.
 \end{equation}
@@ -865,7 +865,7 @@ These systems are not buffered, as it must be by Theorem~\ref{thm:HN1}. On the b
 
 \section{All exponents}\label{s:all}
 
-Let $d\ge3$, $p,q\in(1,\infty)$ and $\frac1p+\frac1q>\frac d{d-1}$. Then one of the exponents is smaller than $2$. If both are, the first part of Theorem~\ref{thm:neg} is proved. We can exchange $T$ and $T^*$, so let now $p<2\le q$. The constants $C$ depend on $d,p,q$ only. We describe what has to be changed in Sections~\ref{s:walk}--\ref{s:small}.
+Let $d\ge3$, $p,q\in(1,\infty)$ and $\frac1p+\frac1q>\frac d{d-1}$. Then one of the exponents is smaller than $2$. If both are, as is always the case for $d=3$, the first part of Theorem~\ref{thm:neg} is proved. We can exchange $T$ and $T^*$, so let now $p<2\le q$. The constants $C$ depend on $d,p,q$ only. We describe what has to be changed in Sections~\ref{s:walk}--\ref{s:small}.
 
 The operator $\aS$ will not be symmetric, and there will be two different companion pairs, $(g,A)$ for $\aS$ and $(h,B)$ for $\aS^*$. The second pair has to be bounded in $L^q$ with $q\ge2$. For this purpose the walk gets additional moves (Section~\ref{ss:reset}). Then the test functions $b^1_Q$ and $b^2_Q$ have different coefficients, and the compatibility condition at the exits fails. We repair it by an exchange between the chains of different cells (Section~\ref{ss:exchange}).
 
@@ -875,7 +875,7 @@ The inequality $\frac1p+\frac1q>1$ is equivalent to $(p-1)(q-1)<1$. So there is 
 k_1(1-p)+k_2(2-p)>\frac p2,\qquad k_1+k_2(2-q)>\frac q2 .
 \end{equation}
 
-The visits of a path are numbered $1,2,3,\dots$. A visit is called \emph{plain} if its number is congruent to one of $1,\dots,2k_2$ modulo $k_1+2k_2$; otherwise it is called a \emph{reset visit}. A plain visit is a visit as in Section~\ref{s:walk}. A reset visit begins, at its entrance, with $\Lambda^2$ additional moves, the \emph{reset moves}; here $\Lambda=2^{N-n}$ as in Section~\ref{ss:visit}. In a reset move the position does not change, and a random number $z\in[-1,1]$ is drawn, independently of the past. The law of $z$ is that of $\cos(2\pi Y)$, where $Y$ is uniformly distributed on $\{(i-\frac12)/M_1:1\le i\le M_1\}$ and $M_1\ge4$ is an even number which may depend on the number of the move. So $\E z=0$. After the reset moves the visit goes on as in Section~\ref{s:walk}. The number of the visit and the number of the remaining reset moves belong to the state. The walk stops after at most $k_*=(N+2)(L^2+L+2)$ moves.
+The visits of a path are numbered $1,2,3,\dots$. A visit is called \emph{plain} if its number is congruent to one of $1,\dots,2k_2$ modulo $k_1+2k_2$; otherwise it is called a \emph{reset visit}. A plain visit is a visit as in Section~\ref{s:walk}. A reset visit begins, at its entrance, with $\Lambda^2$ additional moves, the \emph{reset moves}; here $\Lambda=2^{N-n}$ as in Section~\ref{ss:visit}. In a reset move the position does not change, and a random number $z\in[-1,1]$ is drawn, independently of the past. The law of $z$ is that of $\cos(2\pi\Theta)$, where $\Theta$ is uniformly distributed on $\{(i-\frac12)/M_1:1\le i\le M_1\}$ and $M_1\ge4$ is an even number which may depend on the number of the move. So $\E z=0$. After the reset moves the visit goes on as in Section~\ref{s:walk}. The number of the visit and the number of the remaining reset moves belong to the state. The walk stops after at most $k_*=(N+2)(L^2+L+2)$ moves.
 
 Both pairs $(g,A)$ and $(h,B)$ follow the rules of Table~\ref{tab:moves} in the runs and at the coin tosses. In a reset move, let $t$ be the number of the remaining reset moves, this one included; then
 \begin{equation}\label{eq:resetmove}
@@ -965,7 +965,7 @@ We repeat the proofs of Lemmas~\ref{lem:cube} and~\ref{lem:coarse}, with Lemma~\
 \[
 \aS_l^*h(x)=(\aS_l^{P_1})^*\Bigl(h(P_1)+e\sum_{P'}z_{P'}\one_{P'}\Bigr)(x_{P_2})+O(G2^{m_l-n_l}).
 \]
-If $P_2$ is living, this is $\frac12e+O(G2^{m_l-n_l})$ by \eqref{eq:Evalues}, because $|z_{P'}-\cos(2\pi2^{m_l}y_1)|\le C2^{m_l-n_l}$ for $y\in P'$. Lemma~\ref{lem:first} remains true, since the first visit is plain.
+If $P_2$ is living, this is $\frac12e+O(G2^{m_l-n_l})$ by \eqref{eq:Evalues}, because $|z_{P'}-\cos(2\pi2^{m_l}y_1)|\le C2^{m_l-n_l}$ for $y\in P'$. Lemma~\ref{lem:first} remains true, since the first visit is plain. On the event in that lemma the walk stops in the first visit, so there are no reset moves, and the proof of Lemma~\ref{lem:coarse}(b) applies to $\aS$.
 
 This gives functions with all properties except \eqref{eq:flux0}. Let $\alpha_Q=|Q|^{-1}\int_Q(g_QB_Q-h_QA_Q)$. Since $\int h_Q\,\aS g_Q=\int g_Q\,\aS^*h_Q$, we have $|\alpha_Q|\le C\av{|g_Q|+|h_Q|}Q\le C$. We replace $A_Q$ by $A_Q+\alpha_Q$. Then all other properties remain true, and \eqref{eq:flux0} holds because $\int_Qh_Q=|Q|$.
 \end{proof}
@@ -1112,7 +1112,7 @@ By the choice of $c_2$, every coordinate of $\Gamma_I(\tau)$ increases with a sp
 
 \emph{The arcs are pairwise disjoint, and $\Gamma_I$ does not meet the closures of the balls $B_i^{I'}$, $I'\in\cI$, $0\le i\le J$.} To see this, let $I\ne I'$, and let $\pi$ be the orthogonal projection along $\omega$. We have $x_I-x_{I'}=\ell z$ with $z\in\Z^d$, and $|\pi z|^2=|z|^2-\frac1d(\sum z_i)^2$ is a multiple of $\frac1d$. So either $|\pi x_I-\pi x_{I'}|\ge\ell/\sqrt d$, or $\pi x_I=\pi x_{I'}$. In the first case the arc $\Gamma_I$ and the balls of $I$ do not meet those of $I'$, since their projections are contained in balls of radius $c_1\ell$ with the centres $\pi x_I$ and $\pi x_{I'}$. In the second case $|x_I-x_{I'}|\ge\sqrt d\,\ell$. The projection of $\Gamma_I$ is the segment from $\pi x_I$ to $\pi x_I+c_1\ell\omega_I$. Since $\omega_I$ and $\omega_{I'}$ are different unit vectors, the projections of $\Gamma_I$ and $\Gamma_{I'}$ have only the point $\pi x_I$ in common. The points of $\Gamma_I$ whose projection has a distance less than $c_1\ell$ from $\pi x_I$ lie in $B(x_I,\frac\ell4)$, because $\tau<2c_2c_1\ell$ for these points and $c_1$ is small. The same holds for $\Gamma_{I'}$. So the arcs are disjoint, and $\Gamma_I$ does not meet $B(x_{I'},\frac12c_1\ell)$. Finally, let $\varrho=8\rho_i$. A point of $\Gamma_I$ is $x_I+\tau\omega+\lambda\omega_I$ with $\tau,\lambda\ge0$. Its distance from the centre $x_I+\varrho\bu^*$ of $B_i^I$, $i\ge1$, is at least $\varrho$, because $\omega_I\cdot\bu^*\le0$, and its distance from the centre of $B_0^I$ is at least $\frac18c_1\ell$.
 
-\emph{Chains.} Let $C_5=6\sqrt d$. For $i>J$ let $B_i^I$ be the ball with the radius $\rho_J$ and the centre $\Gamma_I((i-J)C_5\rho_J)$, as long as this parameter is in the interval in \eqref{eq:arc}; let $M_I$ be the last index. If $J$ is large, then all balls $B_i^I$, $I\in\cI$, $0\le i\le M_I$, are pairwise disjoint. By \eqref{eq:M0} the chains are contained in $2Q_0$. The number of all balls is at most $C'2^J$, and \eqref{eq:small} holds. We define $\cN$, the functions $\e_a^I,\e_a'^I$, the dual functions and the ordinary links as in Section~\ref{s:fine}, with $\theta_B$, $\tilde\theta_B$ and $\sigma_B$ as before.
+\emph{Chains.} Let $C_5=6\sqrt d$. For $i>J$ let $B_i^I$ be the ball with the radius $\rho_J$ and the centre $\Gamma_I((i-J)C_5\rho_J)$, as long as this parameter is in the interval in \eqref{eq:arc}; let $M_I$ be the last index. If $J$ is large, then all balls $B_i^I$, $I\in\cI$, $0\le i\le M_I$, are pairwise disjoint. By \eqref{eq:M0} and \eqref{eq:choice} we have $M_02^{-n_1}\le2^{-m_1}\le\frac14\eta$, so the chains are contained in $2Q_0$, if $c_d$ is small. The number of all balls is at most $C'2^J$, and \eqref{eq:small} holds. We define $\cN$, the functions $\e_a^I,\e_a'^I$, the dual functions and the ordinary links as in Section~\ref{s:fine}, with $\theta_B$, $\tilde\theta_B$ and $\sigma_B$ as before.
 
 \emph{The place where a cube is left.} Let $Q$ be a cube and let $I\subset Q$ be a cell. Let $c(I,Q)\in\{J,\dots,M_I\}$ be the largest index such that $B_i^I\subset Q$ for all $i$ with $J<i\le c(I,Q)$. Then
 \begin{equation}\label{eq:leave}
@@ -1174,7 +1174,7 @@ By \eqref{eq:link0} and \eqref{eq:linkvalues} the ordinary links give $A(|I|n'_{
 \end{proof}
 
 \subsection{\texorpdfstring{Proof of the second part of Theorem~\ref{thm:neg}}{Proof of the second part of Theorem 2}}\label{ss:proofcubes}
-Let $u=\max\{p',q'\}$ and
+Let $u$ be as in Section~\ref{ss:order} and
 \begin{equation}\label{eq:M0choice}
 M_0=C_4G^u
 \end{equation}
@@ -1222,7 +1222,7 @@ Let $X_Q$ be the set of all $x\in Q$ which belong to $6I$ for an irregular cell 
 \begin{equation}\label{eq:Zcubes}
 \aZ f_Q^1=-A_Q^*+O(1)\ \text{ on }Q\setminus X_Q,\qquad|\aZ f_Q^1|\le CG\ \text{ on }X_Q .
 \end{equation}
-Let $I$ be a regular cell, and suppose that all cells which meet $2I$ are regular. By (r3) they lie in the same cube of $\cD_{n_*}$ as $I$. So they lie in the same cube $P\in\mathcal P_Q$, and $F_Q$ and $A_Q^*$ have on them the same values $(g,A)=V_{\iota(P)}(I)$ as on $I$. Thus $f_Q^1$ is a function as in Lemma~\ref{lem:cut} with $c=c(I,Q)$. By \eqref{eq:leave} the ball $B^I_{c+2}$ does not meet $Q$. Hence $\aZ_If_Q^1=-A_Q^*(I)\chi_I+o(1)$ on $Q$. If $I$ is regular and some cell that meets $2I$ is irregular, then only the values of $f_Q^1$ on $2I\setminus I$ are different, and only the link $K_0^I$ sees them. So on $Q$ the function $\aZ_If_Q^1$ is still supported in $2I$, up to $o(1)$, and it is at most $CG$, since $\int_{2I}|f_Q^1|\le CG|I|+o(1)$. If $I$ is an irregular cell, or a cell that does not meet $Q$, then $f_Q^1$ is constant on $I\setminus\cN$, at most $G$ in modulus there, and zero on the balls $B_i^I$ with $i>J$. Then the zone kernels give zero, and the other kernels of $\aZ_I$ live on $2I\times2I$. So $\aZ_If_Q^1$ is supported in $2I$ and at most $CG$. Since every point belongs to at most $C$ of the sets $2I$, this proves the second relation in \eqref{eq:Zcubes}. Let $x\in Q\setminus X_Q$. If a cell $I$ satisfies $x\in2I$, then $I\cap Q\ne\emptyset$, and $I$ and all cells which meet $2I$ are regular, because otherwise $x\in X_Q$. If $x\in Q_0$, it follows that $\aZ f_Q^1(x)=-A_Q^*(x)\sum_I\chi_I(x)+o(1)=-A_Q^*(x)+o(1)$. If $x\notin Q_0$, there is no such cell by (r3), and $\aZ f_Q^1(x)=o(1)$. This proves \eqref{eq:Zcubes}.
+Let $I$ be a regular cell, and suppose that all cells which meet $2I$ are regular. By (r3) they lie in the same cube of $\cD_{n_*}$ as $I$. So they lie in the same cube $P\in\mathcal P_Q$, and $F_Q$ and $A_Q^*$ have on them the same values $(g,A)=V_{\iota(P)}(I)$ as on $I$. Thus $f_Q^1$ is a function as in Lemma~\ref{lem:cut} with $c=c(I,Q)$. By \eqref{eq:leave} the ball $B^I_{c+2}$ does not meet $Q$. Hence $\aZ_If_Q^1=-A_Q^*(I)\chi_I+o(1)$ on $Q$. If $I$ is regular and some cell that meets $2I$ is irregular, then only the values of $f_Q^1$ on $2I\setminus I$ are different, and only the link $K_0^I$ sees them. So on $Q$ the function $\aZ_If_Q^1$ is still supported in $2I$, up to $o(1)$, and it is at most $CG$, since $\int_{2I}|f_Q^1|\le CG|I|+o(1)$. If $I$ is an irregular cell, or a cell that does not meet $Q$, then $f_Q^1$ is constant on $I\setminus\cN$, at most $G$ in modulus there, and zero on the balls $B_i^I$ with $i>J$. Then the zone kernels and the connecting kernels between two zones give zero, because they live on balls $B_i^I$ with $i>J$. The other kernels of $\aZ_I$ live on $2I\times2I$, if $J$ is large. So $\aZ_If_Q^1$ is supported in $2I$ and at most $CG$. Since every point belongs to at most $C$ of the sets $2I$, this proves the second relation in \eqref{eq:Zcubes}. Let $x\in Q\setminus X_Q$. If a cell $I$ satisfies $x\in2I$, then $I\cap Q\ne\emptyset$, and $I$ and all cells which meet $2I$ are regular, because otherwise $x\in X_Q$. If $x\in Q_0$, it follows that $\aZ f_Q^1(x)=-A_Q^*(x)\sum_I\chi_I(x)+o(1)=-A_Q^*(x)+o(1)$. If $x\notin Q_0$, there is no such cell by (r3), and $\aZ f_Q^1(x)=o(1)$. This proves \eqref{eq:Zcubes}.
 
 Altogether $|Tf_Q^1|\le C$ on $Q\setminus X_Q$ and $|Tf_Q^1|\le CG$ on $X_Q$, hence
 \[
@@ -1262,7 +1262,6 @@ In Theorem~\ref{thm:neg} the test functions belong to the operator $T$, but not 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
-\enlargethispage{2\baselineskip}
 \begin{thebibliography}{99}
 
 \bibitem{AHMTT} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao and C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ. Mat. \textbf{46} (2002), 257--325.
@@ -1280,6 +1279,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{HN} T.~Hyt\"onen and F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv. Math. \textbf{372} (2020), 107306; arXiv:1206.0907.
 
 \bibitem{LV} M.~Lacey and A.~V\"ah\"akangas, \emph{On the local $Tb$ theorem under minimal integrability}, arXiv:1206.2861 (2012), withdrawn.
+
+\bibitem{LV2} M.~Lacey and A.~V\"ah\"akangas, \emph{On the local $Tb$ theorem: a direct proof under the duality assumption}, Proc. Edinb. Math. Soc. (2) \textbf{59} (2016), 193--222; arXiv:1209.4161.
 
 \bibitem{MMT} H.~Martikainen, M.~Mourgoglou and X.~Tolsa, \emph{Improved Cotlar's inequality in the context of local $Tb$ theorems}, J. Funct. Anal. \textbf{274} (2018), 1255--1275; arXiv:1512.02950.
 

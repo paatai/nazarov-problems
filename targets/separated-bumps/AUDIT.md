@@ -53,7 +53,7 @@ Nothing in N020 and N021. The bumps ‖u^{1/p′}‖_{A,Q} with a general Young 
 Corrected since (22 December 2026): the sheets N018 and N022, `paper/bellman-bump/main.tex`, `paper/mini-observations/main.tex`. Generated or older lists (`OPEN_STATUS.md`, `REPORT.md`, `README.md`, `catalog/papers/P087.md` with assessments of 6 December) are updated by scripts or are records of their date.
 
 ## Extension (part A2): VERIFIED (22 December 2026, 03:40 PT)
-**Files.** `constructor_A2.md` (audited version md5 3ee03e490d83e73cba629ecc74571124; now with "Errata after the audit", see Section 7 there), `audit_hostile_A2.md` (md5 eb867d221bfc1d348ba49fdeabc42bbf, 02:13 PT), `blind_statements_A2.md` (md5 0002c6036851663700709e9e8c68ca33), `blind_reconstruction_A2.md` (md5 05b8a177eacf126d21d3723af6f7ac2f, 03:29 PT). `code_A2/`, `code_audit_A2/`, `code_blind_A2/`: numerical evidence only.
+**Files.** `constructor_A2.md` (audited version md5 3ee03e490d83e73cba629ecc74571124; now with "Errata after the audit", see Section 7 there), `audit_hostile_A2.md` (md5 eb867d221bfc1d348ba49fdeabc42bbf, 02:13 PT), `blind_statements_A2.md` (md5 0002c6036851663700709e9e8c68ca33), `blind_reconstruction_A2.md` (version used for the record: md5 05b8a177eacf126d21d3723af6f7ac2f, 03:29 PT; final version: md5 95b6c78dd4f3f0604cd42ac8063ae113, 04:12 PT, the same proofs of the claims, with additions in Sections 1.1 and 8–11). `code_A2/`, `code_audit_A2/`, `code_blind_A2/`: numerical evidence only.
 
 | Claim | Hostile audit A2 | Blind reconstruction A2 (level 1) | Credit |
 |---|---|---|---|
@@ -61,8 +61,8 @@ Corrected since (22 December 2026): the sheets N018 and N022, `paper/bellman-bum
 | Corollary A′: Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg for all Young functions | VALID | VALID, no correction | Conjecture 1: Pavlov; Conjecture 2: follows from his Theorem 1.2 |
 | Theorem B: separated entropy bumps, first power of the penalty, all 1 < p < ∞, strong and weak type | VALID (convention M1) | VALID, no correction | p = 2: Zhou; penalty constant on [1,H], all p: Cen, arXiv:2611.22097, Lemma 2.3; the rest new as far as we can tell |
 | Theorem C: bumps that depend on the averages (Lerner's conjecture (6.4)), strong and weak type | VALID; second, shorter proof (R1) | VALID, no correction; again a shorter proof | new as far as we can tell; case α = 0 of Rahm's Conjecture 2.1 |
-| Section 4: the factors 1+I_i have the right order | VALID WITH FIXES (M3, M4) | **not in the statements** | example: Treil–Volberg, Section 9; the quantitative form is ours. **One independent check** |
-| Rahm's conjecture is false for fractional sparse operators of positive order (R2 of the hostile audit) | found there | **not in the statements** | **one independent check** (recorder); analogue for Orlicz bumps: Z. He, WRS-P003052 (4 December 2026, unrefereed) |
+| Section 4: the factors 1+I_i have the right order | VALID WITH FIXES (M3, M4) | not in the statements; the final version has an own proof for a class of growth functions (its Section 8.2) | example: Treil–Volberg, Section 9; the quantitative form is ours. Also read line by line by both paper auditors: VALID |
+| Rahm's conjecture is false for fractional sparse operators of positive order (R2 of the hostile audit) | found there | not in the statements | **the weights are known**: a dyadic version of those of Y. Sawano, S. Sugano and H. Tanaka, J. Math. Anal. Appl. 449 (2017), 456–463 (see also H. Tanaka, RIMS Kôkyûroku 2041 (2017), 134–143, Proposition 2.4), who disproved the Muckenhoupt–Wheeden conjectures for fractional integrals; analogue for Orlicz bumps: Z. He, WRS-P003052 (4 December 2026, unrefereed), who names them. New as far as we can tell: the conclusion about Rahm's conjecture. Three independent checks: recorder, both paper auditors |
 
 *The two proofs are different.* Constructor: principal cubes, classes by the size of ⟨u⟩_Q^{p−1}⟨v⟩_Q, labels, an entropy bound for the Carleson constant of the crossing cubes. Blind reconstruction: groups by the running maximum of the averages, generations inside a group, and a bound for the number of jumps of the proportion of one level of u (Jensen's inequality for −log of the proportion). Both give the same linear dependence on the integrals.
 
@@ -70,7 +70,7 @@ Corrected since (22 December 2026): the sheets N018 and N022, `paper/bellman-bum
 
 The fixes M1–M5 and the credits C1–C6 of the hostile audit are listed in Section 7 of `constructor_A2.md` and are applied on the sheets and in the paper.
 
-Paper: `paper/separated-bumps/main.tex`, draft 2, contains the extension with complete proofs and in its Section 6 the verified proof for Young functions. See its STATUS.md.
+Paper: `paper/separated-bumps/main.tex`, version 1.0, FINAL (22 December 2026, 04:43 PT; 15 pages; both paper audits: ACCEPT WITH FIXES, all fixes applied), contains the extension with complete proofs and in its Section 6 the verified proof for Young functions. See its STATUS.md and REVISIONS.md. The credit to Sawano, Sugano and Tanaka was missing in the hostile audit A2, in draft 2 and in this file; both paper auditors found it.
 
 ## Recorded
-Sheets N020 and N021, 22 December 2026, 00:02 PT; credit and status text corrected at 01:00 PT; status SOLVED (preprint) at 01:38 PT; credit of the weak type bound corrected at 03:05 PT; extension (part A2) recorded at 03:40 PT. Paper draft: `paper/separated-bumps/`.
+Sheets N020 and N021, 22 December 2026, 00:02 PT; credit and status text corrected at 01:00 PT; status SOLVED (preprint) at 01:38 PT; credit of the weak type bound corrected at 03:05 PT; extension (part A2) recorded at 03:40 PT; link to the final paper, credit for the weights of the fractional example and the year of Lerner's remark corrected at 04:45 PT. Paper: `paper/separated-bumps/`, final.
