@@ -1,0 +1,2 @@
+1. identity 5.2, max relative error: 4.48431289847624e-15
+2. formula 5.1, max error: 1.6653345369377348e-16  rank of [p(S),U]: 2

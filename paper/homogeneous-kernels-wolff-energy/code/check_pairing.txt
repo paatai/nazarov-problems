@@ -1,1 +1,5 @@
 d= 9 s=4.5 sigma=(1.2, 1.5, 1.8)   J(B Phi) = 5.38883186   J(G° Phi) = 5.38883186   I_0 = 2.834915   (all divided by the area of the unit sphere of R^{d-1})
+d= 9 s=4.5 sigma=(0.4, 1.9, 2.2)   J(B Phi) = -3216432172586078313467602796544.00000000   J(G° Phi) = 7.55800853   I_0 = -2789947910387858197921669316608.000000   (all divided by the area of the unit sphere of R^{d-1})
+d=12 s=6.5 sigma=(1.0, 2.0, 2.5)   J(B Phi) = -7426937731.97465515   J(G° Phi) = 5.24804648   I_0 = -5890840975.606503   (all divided by the area of the unit sphere of R^{d-1})
+d= 7 s=5.0 sigma=(0.5, 0.7, 0.8)   J(B Phi) = -1536620773036778.75000000   J(G° Phi) = 8.43448491   I_0 = -1156592050852937.000000   (all divided by the area of the unit sphere of R^{d-1})
+d= 6 s=2.5 sigma=(0.7, 1.1, 1.7)   J(B Phi) = -2865506483736637725381668896768.00000000   J(G° Phi) = 6.85855912   I_0 = -2865506483736637725381668896768.000000   (all divided by the area of the unit sphere of R^{d-1})
