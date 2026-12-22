@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md` (target `exponential-sum-zeros-2`, problem N125)
 
-Audited version: md5 1371f2cb0c2ed142c3adeb8998c2c3e2 (statements file `blind_statements_A.md`, md5 06b049ba13bc8d26ff05424b9a309a00). Started 22 December 2026, 04:56 PT; first complete version 05:21 PT, final version 05:41 PT.
+Audited version: md5 1371f2cb0c2ed142c3adeb8998c2c3e2 (statements file `blind_statements_A.md`, md5 06b049ba13bc8d26ff05424b9a309a00). Started 22 December 2026, 04:56 PT; first complete version 05:21 PT, final version 05:40 PT.
 
 Read: `constructor_A.md` completely (twice, the second time after my own derivation), the statements file, `MAIN_READY.txt`, the sheet N125, the scan of the page with Problem 1 in the original paper of 1992, and the literature named in Section 5. Not opened: `blind_hints_A.md`, `SKETCH.md`, `sheet_proposal_A.md`, and every reconstruction.
 

@@ -1712,7 +1712,7 @@ problems:
   - rotation-invariant measures
   - Lipschitz graphs
   recorded: '2026-12-22 03:59 PT'
-  recorded_commit: 'e2046b93'
+  recorded_commit: 'e0c761d2'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -1824,7 +1824,7 @@ problems:
   - isolated clusters
   - Calderón–Zygmund operators
   recorded: '2026-12-08 05:19 PT'
-  recorded_commit: '576bd9be'
+  recorded_commit: 'e0c761d2'
 - id: N056
   slug: does-boundedness-of-all-homogeneous-odd-czos-imp
   title: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
@@ -4254,7 +4254,7 @@ problems:
   - spherical bodies of constant width
   - Meissner tetrahedra
   recorded: '2026-12-22 04:02 PT'
-  recorded_commit: '21c21d4b'
+  recorded_commit: 'e0c761d2'
 - id: N123
   slug: restricted-versions-of-the-homothety-conjecture
   title: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
@@ -7438,7 +7438,7 @@ problems:
   - Poisson environment
   - rate of convergence
   recorded: '2026-12-22 03:48 PT'
-  recorded_commit: '13019721'
+  recorded_commit: 'e0c761d2'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
