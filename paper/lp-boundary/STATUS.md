@@ -1,3 +1,10 @@
+## Version 1.2 (02:59 PT, 22 December 2026): the first proof of the conjecture is due to Z. He; the paper stays FINAL
+
+The conjecture of Amir, Nazarov and Peres was proved first by Z. He (preprint of 21 December 2026, unrefereed; proof read twice by this project), about one day before our independent proof (`paper/p-harmonic-relaxation-times`). Changed: the last sentence of the abstract; the last sentence of Section 1.3; the note at the end of Section 9 (who proved what; the bound with the diameter asked for by Gan, Peres and Zuo is false for every p > 2, by He); references [He] and [Ivb] in place of the sheet N218.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+22 pages. `main.tex` md5 `77aa7385efa57c0fd7ce2f9cc1431353`, `main.pdf` md5 `ae744c24cb6f6f875bc4cb3a84c4234f`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `25c06182048f8d2f20ce0ee9391edf4c`, `main.pdf` md5 `258fceedae4c4dadf5d2ee47624d4974`; its record follows.
+
 ## Version 1.1 (01:34 PT, 22 December 2026): the conjecture and all open problems of the paper are answered; the paper stays FINAL
 
 The conjecture of Amir, Nazarov and Peres is true, and Problem 6.1 and the four problems of Section 9 are answered (sheet N218, `targets/p-harmonic-relaxation-2/AUDIT.md`). Changed: the sentences that called them open (abstract, Sections 1.3, 5, 6 and 7.6); an opening sentence and a dated note with the results in Section 9; reference [N218] added. The answer to Problem 6.1 is not stated on the sheet; it is read off from the last step of the proof there, which bounds the expected time for halving the error. The two lines of the old record below that called the conjecture and Problem 6.1 open are corrected.

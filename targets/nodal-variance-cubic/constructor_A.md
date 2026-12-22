@@ -221,3 +221,15 @@ is at most $Cn^2L^2(1+\log\frac n{L^2})$ for $L\le\sqrt n$, and there are at mos
 components of diameter about $L$ is square summable over $L=1,2,4,\dots$, which gives $o(R^3)$. \emph{Open:} the conjectured order
 $n^{2+o(1)}$; by the reduction the upper half is a statement about large nodal components (problem N091).
 ```
+
+---
+
+## Errata after the audit (22 December 2026, PT)
+
+The text above is the audited version (md5 462c9e57a3b615ca1e9f723850774ad1). F = item of `audit_hostile_A.md`, Section 5. No statement and no proof changes; these corrections replace the sentences in question, also in Section 10. The texts on the sheets are new ones.
+
+- **E1 (F1; Section 1, comment (i)).** Read: for the levels $|\ell|\ge1$ the variance of the number of components of $\{g=\ell\}$ in rectangles of size $R$ is known to be at least $cR^3$ (Beliaev-McAuley-Muirhead 2022, Corollary 2.17), and this order is expected for most levels. (Since then: `targets/level-count-clt` has the exact asymptotics at every level $\ell\ne0$ at which the mean density has a non-zero derivative.)
+- **E2 (F2; Section 8).** Conjecture 2.22 of the 2022 paper allows a finite, possibly empty set of anomalous levels; it does not imply that $0$ is one of them. Question 2.23 (1) there asks whether this set is non-empty; by Theorem B the level $0$ belongs to it for the level-set count. The components are counted in rectangles there; the proof of Theorem B works for the dilates of a bounded convex domain.
+- **E3 (F3; Sections 8, 10).** Credit: M. McAuley, S. Muirhead, arXiv:2501.14707, expanded the number of clusters of the Gaussian free field on $\mathbb Z^d$, $d\ge3$, in Wiener chaoses and found that the leading term cancels at the symmetric level.
+- **E4 (F4; Section 7, last remark; Section 8, "Sharpness of the method").** The remark on $o(n^3)$ and the claims about levels $\ell\ne0$ are not proved here. For $\ell\neq0$ see `targets/level-count-clt`; for the nodal level see E5.
+- **E5 (exponents superseded).** The bounds $Cn^3$, $CR^3$, $o(R^3)$ and the exponent $2+a$ in Theorem C are improved to $Cn^{5/2}$, $CR^{5/2}$ and $\max(2,\frac32+a)$ (up to logarithms for $a\le\frac12$), with two independent proofs: `blind_reconstruction_B.md` and Section 2 of `targets/nodal-large-components/audit_lead_variance.md`. Only the estimate of the correlations (Corollary 3.3, Lemma 3.4) changes. See `AUDIT.md`.

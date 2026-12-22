@@ -36,7 +36,7 @@
 
 \title{Consensus times of asynchronous $\ell^p$-energy minimization\\ are not monotone in $p$}
 \author{Curated by Paata Ivanisvili}
-\date{}
+\date{Version 1.1, 22 December 2026}
 
 \begin{document}
 \maketitle
@@ -134,7 +134,7 @@ Gan~\cite{Gan} compared worst-case profiles. Let $\mathsf T_p(G,\epsilon)=\sup_{
 \]
 As Gan notes \cite[Section~9]{Gan}, this ``compares independently maximized worst-profile times. It is therefore a partial answer to \cite[Question~6.1]{ANP}, which asks for a comparison for each common initial profile.'' Our theorems show that the comparison for each common initial profile is false, so a positive comparison needs a weaker formulation, such as a worst-profile one. There is no conflict with Gan's bound: on $\Br_n$ the worst-profile time for $p=2$ is at least of order $Nn$ (Remark~\ref{rem:worst}), while $\E\tau_2(\frac14;g_0)=O(N\log n)$.
 
-Gan, Peres and Zuo~\cite{GPZ} study the dynamics with prescribed boundary values. In \cite[Section~6]{GPZ} they write: ``As conjectured in~\cite{ANP} for the $\epsilon$-consensus time of $\ell^p$-energy minimizing dynamics, we also conjecture that the $\epsilon$-approximation time should be approximately monotonically decreasing with respect to $p$.'' Question~6.1 of~\cite{GPZ} asks for a worst-profile comparison $T_{p_2}(G,B,\epsilon)\le C_{p_1,p_2}T_{p_1}(G,B,\epsilon)$ of approximation times. Our single-profile results do not decide such worst-profile questions. Theorems~\ref{thm:A} and~\ref{thm:B} are proved in Sections~\ref{sec:star} and~\ref{sec:broom}; Section~\ref{sec:numerics} reports simulations and Section~\ref{sec:open} lists open questions.
+Gan, Peres and Zuo~\cite{GPZ} study the dynamics with prescribed boundary values. In \cite[Section~6]{GPZ} they write: ``As conjectured in~\cite{ANP} for the $\epsilon$-consensus time of $\ell^p$-energy minimizing dynamics, we also conjecture that the $\epsilon$-approximation time should be approximately monotonically decreasing with respect to $p$.'' Question~6.1 of~\cite{GPZ} asks for a worst-profile comparison $T_{p_2}(G,B,\epsilon)\le C_{p_1,p_2}T_{p_1}(G,B,\epsilon)$ of approximation times. Our single-profile results do not decide such worst-profile questions; see Question~\ref{q:worst}. Theorems~\ref{thm:A} and~\ref{thm:B} are proved in Sections~\ref{sec:star} and~\ref{sec:broom}; Section~\ref{sec:numerics} reports simulations and Section~\ref{sec:open} lists open questions.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -532,8 +532,8 @@ Let $1<p_1<p_2<\infty$ and $\epsilon\in(0,1)$ be fixed. Is the supremum of $\E\t
 Let $R_N$ be the supremum of $\E\tau_3(\frac14)/\E\tau_2(\frac14)$ over connected graphs with at most $N$ vertices and profiles in $[0,1]^V$ with $\osc(f_0)>\frac14$. Theorem~\ref{thm:B} gives $R_N\ge c\sqrt N/\log N$, and \cite[Theorem~1.2]{ANP} gives $R_N=O(N^3\log N)$. What is the order of $R_N$? On brooms a heuristic suggests $n/\log n$: the proof treats $f(z_1)$ as $0$, but $z_1$ follows the hub, their gap should decay like $r^{-1/2}$ after $r$ rounds, and the hub loses about $n^{-1/2}$ times this gap per update, so its drift after $R$ rounds is of order $\sum_{r\le R}(nr)^{-1/2}\asymp\sqrt{R/n}$.
 \end{question}
 
-\begin{question}[worst-profile versions]
-Is $\mathsf T_{p_2}(G,\epsilon)\le C(p_1,p_2)\,\mathsf T_{p_1}(G,\epsilon)$ for all $1<p_1<p_2<\infty$, all finite connected graphs and all $\epsilon\in(0,\frac12]$? Gan's \cite[Corollary~4.6]{Gan} gives this for $p_1=2$ up to a factor $\log(en/\epsilon)$; can this factor be removed, and can $p_1$ be arbitrary? The boundary analogue is \cite[Question~6.1]{GPZ}. Our examples are consistent with a positive answer (Remark~\ref{rem:worst}).
+\begin{question}[worst-profile versions]\label{q:worst}
+Is $\mathsf T_{p_2}(G,\epsilon)\le C(p_1,p_2)\,\mathsf T_{p_1}(G,\epsilon)$ for all $1<p_1<p_2<\infty$, all finite connected graphs and all $\epsilon\in(0,\frac12]$? Gan's \cite[Corollary~4.6]{Gan} gives this for $p_1=2$ up to a factor $\log(en/\epsilon)$; can this factor be removed, and can $p_1$ be arbitrary? The boundary analogue \cite[Question~6.1]{GPZ} has a negative answer according to a preprint of Z.~He \cite[Section~5]{He} (21~December 2026, not refereed): for $p_1=2$ and every $p_2>2$ the ratio is unbounded on trees of maximum degree three, with tolerances $\epsilon$ that tend to $0$ as the trees grow. For the question without boundary, our examples are consistent with a positive answer (Remark~\ref{rem:worst}).
 \end{question}
 
 \begin{question}[bounded degree]
@@ -542,7 +542,7 @@ Our examples have unbounded degrees. Is there $C=C(\Delta,p_1,p_2,\epsilon)$ wit
 
 \section*{Acknowledgments}
 
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{9}
 \small
@@ -571,6 +571,11 @@ arXiv:2609.03856 (2026).
 C.~Gan, Y.~Peres, and J.~Zuo,
 \emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values},
 arXiv:2512.05424 (2025); version~2 (2026).
+
+\bibitem{He}
+Z.~He,
+\emph{Pinned $p$-mean relaxation on finite graphs},
+preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
 
 \bibitem{Hoe}
 W.~Hoeffding,

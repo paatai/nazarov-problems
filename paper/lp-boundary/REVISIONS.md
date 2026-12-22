@@ -126,3 +126,57 @@ problem sheet N218 (with proof) of a collection of open problems found in the pa
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 25c06182048f8d2f20ce0ee9391edf4c, `main.pdf` 258fceedae4c4dadf5d2ee47624d4974. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (02:59 PT, 22 December 2026): the first proof of the conjecture is due to Z. He; the paper stays FINAL
+
+Reason: Z. He, *Pinned p-mean relaxation on finite graphs*, version 1.0, first published on 21 December 2026 (preprint WRS-P011775, unrefereed), read completely by two readers of this project, no gap (`catalog/recheck/deep_check_N218_A.md`, `catalog/recheck/deep_check_N218_B.md`). He proves the conjecture for p > 2 and the worst-case order for every 1 < p < ∞ about one day before the proof of this project. Version 1.1 cited only the sheet N218. Now He is cited first, then the independent proof in `paper/p-harmonic-relaxation-times`, which replaces the reference to the sheet.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `This paper does not prove the conjecture for any $p>2$ on general graphs; it has been proved since, for every $p>2$ (see the note in Section~\ref{sec:open}).`
+   - New: `This paper does not prove the conjecture for any $p>2$ on general graphs; it has been proved since, for every $p>2$, by Zixuan He (December 2026; see the note in Section~\ref{sec:open}).`
+3. Section 1.3, last sentence.
+   - Old: `We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs. It has been proved since~\cite{N218}.`
+   - New: `We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs. It has been proved since, first by Z.~He~\cite{He}; an independent proof by a different method is in~\cite{Ivb}.`
+4. Section 9, note after the last problem, beginning.
+   - Old: `\medskip\noindent\emph{Note added in version~1.1 (December 2026).} Problem~\ref{prob:ML} and the four problems of this section have been answered~\cite{N218}. The constants $C_p,c_p>0$ depend only on $p$, and $D$ and $\theta_p$ are as in Section~\ref{sec:energy}.`
+   - New: `\medskip\noindent\emph{Note added in version~1.1 (December 2026; credits corrected in version~1.2).} Problem~\ref{prob:ML} and the four problems of this section have been answered. The conjecture for every $p>2$, a joint lower bound for every $p\ge2$ and the bound for $1<p<2$ in terms of $n$ were proved first by Z.~He~\cite{He} (version~1.0, first published on 21~December 2026, not refereed). An independent proof by a different method, found about one day later, is in~\cite{Ivb}; it also gives the factor $D^{\theta_p}$ in~(1), the answer to Problem~\ref{prob:ML} and the result~(3). The constants $C_p,c_p>0$ depend only on $p$, and $D$ and $\theta_p$ are as in Section~\ref{sec:energy}.`
+5. the same note, item (1).
+   - Old: `So the conjecture is true. The proof bounds the expected time in which the error is halved, and this bound gives $S^\pm(\delta)\le C_pn^{\beta_p}$ for all $\delta\in(0,1]$; so the answer to Problem~\ref{prob:ML} is yes.`
+   - New: `For $p>2$ the bound with $n^{\beta_p}$ is the conjecture; it is contained in~\cite[(1)]{He}. For the bound with $D$ see~\cite[Theorem~1]{Ivb}. The proof in~\cite{Ivb} bounds the expected time in which the error is halved, and this bound gives $S^\pm(\delta)\le C_pn^{\beta_p}$ for all $\delta\in(0,1]$; so the answer to Problem~\ref{prob:ML} is yes.`
+6. the same note, item (2).
+   - Old: `and a profile $f_0$ with $\E\tau_p(\epsilon)\ge c_pn^{\beta_p}\log\frac1\epsilon$ for all $\epsilon\in(0,1)$.`
+   - New: `and a profile $f_0$ with $\E\tau_p(\epsilon)\ge c_pn^{\beta_p}\log\frac1\epsilon$ for all $\epsilon\in(0,1)$ \cite[Theorem~3]{Ivb}; for $\epsilon\le\frac12$, and with two boundary vertices if $p>3$, this is in~\cite[Section~3]{He}.`
+7. the same note, item (3).
+   - Old: `and at least $\frac14n(t_B+\log n)$ if $f_0=\1_I$.`
+   - New: `and at least $\frac14n(t_B+\log n)$ if $f_0=\1_I$ \cite[Theorem~4]{Ivb}.`
+8. the same note, item (4).
+   - Old: `for all $\epsilon\in(0,\frac12]$.
+\end{enumerate}
+Bounds in terms of the given graph for $p\ne2$ are still open.`
+   - New: `for all $\epsilon\in(0,\frac12]$ \cite[(1)]{He}, \cite[Theorem~2]{Ivb}.
+\end{enumerate}
+For $p\ne2$, bounds of the right order in terms of simple parameters of the given graph are still open. For every $p>2$ a bound of the form $C\,|I|\,|E|\Diam(G)\log(N/\epsilon)$, as asked for in~\cite[Question~6.2]{GPZ}, is false; see~\cite[Section~4.3]{He}.`
+9. Bibliography, new entry [6].
+   - Old: `\bibitem{Iva}`
+   - New: `\bibitem{He}
+Z.~He,
+\emph{Pinned $p$-mean relaxation on finite graphs},
+preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
+
+\bibitem{Iva}`
+10. Bibliography, entry [N218] replaced by the paper.
+   - Old: `\bibitem{N218}
+Curated by Paata Ivanisvili,
+\emph{Convergence time to the $p$-harmonic extension with boundary},
+problem sheet N218 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.`
+   - New: `\bibitem{Ivb}
+Curated by Paata Ivanisvili,
+\emph{Sharp bounds for asynchronous $\ell^p$-relaxation with boundary values: an independent proof and refinements},
+preprint (December 2026).`
+
+No theorem, proof or number of a statement changed. The references [6]–[8] of version 1.1 are now [7]–[9]. **The new sentences were not read by the paper auditors.**
+
+md5: `main.tex` 77aa7385efa57c0fd7ce2f9cc1431353, `main.pdf` ae744c24cb6f6f875bc4cb3a84c4234f (22 pages, before 21). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

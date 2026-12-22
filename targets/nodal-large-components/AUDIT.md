@@ -17,7 +17,7 @@ Both checks have passed, with two different proofs. N091 is **partial**; literat
 | `audit_hostile_A.md` | 78a48aa0a5e779570c72242cf122f8fe | hostile audit |
 | `blind_statements_A.md` | 8f7bde4773eaf3a5ab4d1553f14fd542 | statements given to the blind reconstruction |
 | `blind_reconstruction_A.md` | b107b82315c31ee4194760a8a8ca033c | blind reconstruction, level 1, final version (01:11 PT) |
-| `lead_variance.md` | 3552d88138d15edde0dda1b37d649452 | **not checked**; see "Lead" |
+| `lead_variance.md` | 3552d88138d15edde0dda1b37d649452 | audited on 22 December: `audit_lead_variance.md`; see "Lead" |
 
 `code_audit_A/`, `code_record/`: numerical tests, not used in any proof.
 
@@ -55,8 +55,6 @@ F1–F6 of `audit_hostile_A.md`: listed as errata at the end of `constructor_A.m
 ## Open
 The order of M_α(n) (conjecturally n^{2α+o(1)}); every nontrivial lower bound; a realistic exponent; boundedness of the nodal lines of the random plane wave (N225, Question 5).
 
-## Lead (not checked, not on any sheet)
-`lead_variance.md`: the decorrelation lemma, applied scale by scale, seems to give for the number of level components the bounds Var ≤ CR³ for the random plane wave at every level (N225, Question 2; the sheet has R^{10/3+γ}, and R³ is the known lower bound at most levels), Var ≤ Cn^{8/3} for nodal components on the sphere (N096; the sheet has n^{10/3+γ}), and the exact asymptotics (8/3)(ℓμ′(ℓ))²R³ in the plane. The file contains proofs and a numerical test. It needs a hostile audit, a blind reconstruction and a literature search. A blind reader must see neither this file nor the two proofs of this target.
-
-## Recorded
-22 December 2026, 01:40 PT: sheet N091, index entry `/tmp/coord/yaml/N091.yaml`, `/tmp/coord/log/N091.md`, `/tmp/coord/progress/N091.md`, `catalog/openness/C2_nodal.md`.
+## Lead (audited; recorded in `targets/nodal-variance-cubic/AUDIT.md`)
+`lead_variance.md`: the decorrelation lemma, applied scale by scale, gives for the number of level components Var ≤ CR³ for the random plane wave and Var ≤ Cn³ on the sphere at every level, Var ≤ Cn^{8/3} for nodal components on the sphere, and the exact asymptotics (8/3)(ℓμ′(ℓ))²R³ in the plane. Audit (`audit_lead_variance.md`, 22 December 2026): all four claims VALID, the last one after a fix of two lines (it is Theorem 1 (c) of `targets/level-count-clt`). For nodal components the exponent has been improved to 5/2, on the sphere and in the plane, with two independent proofs; on the sheets N096, N225, N088 and N094 since 02:59 PT.
+Theorem 2 of this target, and on the sphere its form (7.3) in `blind_reconstruction_A.md`, enter there once: they lower the exponent 5/2 to 5/2 − c.

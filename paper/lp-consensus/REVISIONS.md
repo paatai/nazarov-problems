@@ -146,3 +146,35 @@ The table now has a median column, which shows the bimodality, and standard erro
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (02:59 PT, 22 December 2026): Question 6.1 of Gan, Peres and Zuo has a negative answer (Z. He); the paper stays FINAL
+
+Reason: Z. He, *Pinned p-mean relaxation on finite graphs*, version 1.0, first published on 21 December 2026 (preprint WRS-P011775, unrefereed), read completely by two readers of this project, no gap (`catalog/recheck/deep_check_N218_A.md`, `catalog/recheck/deep_check_N218_B.md`). In Section 5 he shows, for p₁ = 2 and every p₂ > 2, that the worst times with boundary values are not comparable. Question 6.3 of this paper mentioned the boundary version only as "the boundary analogue".
+
+1. Version line on the first page.
+   - Old: `\date{}`
+   - New: `\date{Version 1.1, 22 December 2026}`
+2. Section 1.4, pointer.
+   - Old: `Our single-profile results do not decide such worst-profile questions.`
+   - New: `Our single-profile results do not decide such worst-profile questions; see Question~\ref{q:worst}.`
+3. Question 6.3, label.
+   - Old: `\begin{question}[worst-profile versions]`
+   - New: `\begin{question}[worst-profile versions]\label{q:worst}`
+4. Question 6.3, the boundary analogue.
+   - Old: `The boundary analogue is \cite[Question~6.1]{GPZ}. Our examples are consistent with a positive answer (Remark~\ref{rem:worst}).`
+   - New: `The boundary analogue \cite[Question~6.1]{GPZ} has a negative answer according to a preprint of Z.~He \cite[Section~5]{He} (21~December 2026, not refereed): for $p_1=2$ and every $p_2>2$ the ratio is unbounded on trees of maximum degree three, with tolerances $\epsilon$ that tend to $0$ as the trees grow. For the question without boundary, our examples are consistent with a positive answer (Remark~\ref{rem:worst}).`
+5. Bibliography, new entry [6].
+   - Old: `\bibitem{Hoe}`
+   - New: `\bibitem{He}
+Z.~He,
+\emph{Pinned $p$-mean relaxation on finite graphs},
+preprint WRS-P011775, version~1.0, first published on 21~December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
+
+\bibitem{Hoe}`
+6. Acknowledgments.
+   - Old: `This work was done with Grok Bot and Cursor agents.`
+   - New: `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed. Reference [6] of version 1 is now [7]. **The new sentences were not read by the paper auditors.**
+
+md5: `main.tex` 5604ab1112a4766576cd47ff1c84eb1e, `main.pdf` 9f1a9f9127c9a7b09c14533b9e30babc (15 pages, before 14; the last page has two references). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
