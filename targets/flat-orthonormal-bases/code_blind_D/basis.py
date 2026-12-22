@@ -18,7 +18,7 @@ class Space:
         """panels: increasing break points from 0 to T"""
         s.Z, s.T, s.N = list(Z), T, len(Z); xc, Dc, wc = cheb(n); s.n, s.p = n, len(panels) - 1; h = np.diff(panels); s.h = h; s.Dc = Dc
         s.x = np.concatenate([panels[i] + (xc + 1) / 2 * h[i] for i in range(s.p)]); s.w = np.concatenate([wc * h[i] / 2 for i in range(s.p)]); s.d = np.minimum(s.x, T - s.x)
-        Q = np.zeros((s.N, len(s.x)), complex); f = np.exp(1j * s.Z[0] * (s.x - (0 if s.Z[0].imag >= 0 else T)) if True else 0); Q[0] = f / s.nrm(f)
+        Q = np.zeros((s.N, len(s.x)), complex); f = np.exp(1j * s.Z[0] * (s.x - (0 if s.Z[0].imag >= 0 else T))); Q[0] = f / s.nrm(f)
         s.loss = 1.0
         for j in range(1, s.N):
             z = s.Z[j]; b = z.imag * T; best = (-1, None)      # the integral operators are used only in directions in which they do not overflow

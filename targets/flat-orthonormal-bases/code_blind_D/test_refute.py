@@ -9,7 +9,7 @@ def run(name, Z, T, k, small=None, show=True, sort=False):
     if sort: Z = sorted(Z, key=lambda z: -z.imag)       # neighbours in the chain then live at the same end of J: better conditioned
     S = Space(Z, T, panels(T, k, 1.35, small or T / k / 60)); r1, r2, r3, n1, n2 = S.checks(); ok = max(r1, r2) < 1e-6 and abs(n1 + n2 - S.N) < 1e-5 * S.N; res = []
     for e1 in (0, .5, 1):
-        for e2 in (0, .5, 1): t, U = S.basis(e1, e2); res.append(S.stat(S, U) if False else S.stat(U))
+        for e2 in (0, .5, 1): t, U = S.basis(e1, e2); res.append(S.stat(U))
     m = np.array(res); b = m[:, 0].argmin(); ch = S.stat(S.Q)[0]
     if show: print("%-46s N=%3d  S: min %.3f mean %.3f max %.3f   largest single %.2f   chain basis %.2f %s" % (name, S.N, m[b, 0], m[:, 0].mean(), m[:, 0].max(), m[b, 1], ch, "" if ok else "  (NUMERICALLY UNRELIABLE)"), flush=True)
     return m[:, 0].mean(), ok

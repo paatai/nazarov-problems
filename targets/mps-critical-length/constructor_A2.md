@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 - Problem N138, target mps-critical-length. Continues `constructor_A.md` (md5 5a90e1890826f518d6e17c2c7e096356), which is under audit and
   is not changed. Notation of that file: I = I_1 = [-1/2, 1/2], windows φ_L (§3.1), blocks J_m, κ = 2+√2, estimates (3.1)–(3.8).
-- Started 01:46 PT, 22 December 2026. **Status: PARTIAL for N138 (first report); Theorems 2–4 and Propositions 5, 6 proved below.** Not
+- Started 01:46 PT, 22 December 2026. **Status: PARTIAL for N138 (first report); Theorems 2–5 and Propositions 5, 6 proved below.** Not
   covered by the audit of constructor_A.md. "Centred at τ, direction ϑ, sector α" for coefficients a_j, j ∈ Q, means
   a_j = |a_j| e^{iθ_j} e(-λ_j τ) with |θ_j - ϑ| ≤ α for all j ∈ Q with a_j ≠ 0.
 
@@ -15,6 +15,16 @@ Curated by Paata Ivanisvili
 > Q_1 < … < Q_r such that every dyadic block {2^m ≤ j < 2^{m+1}} meets at most K of them. Suppose that on each Q_i the coefficients are centred
 > at some τ_i ∈ [-1/2 + ρ, 1/2 - ρ] with some direction ϑ_i ∈ R and sector α (τ_i, ϑ_i arbitrary, depending on i). Then
 > ∫_I |Σ a_j e(λ_j t)| dt ≥ c(ρ, K, α) Σ |a_j|/j.
+>
+> **Theorem 5 (superposed centres).** Let 0 < ρ ≤ 1/2, K ∈ N, M ≥ 1 ≥ c₀ > 0 and 0 ≤ α < π/2. There is c(ρ, K, M, c₀, α) > 0 with the
+> following property. Let λ_1 < … < λ_N be 1-separated and {1, …, N} = Q_1 ∪ … ∪ Q_r as in Theorem 2 (integer intervals, at most K of them meet
+> any dyadic block). For each i let μ_i be a complex Borel measure on [-1/2 + ρ, 1/2 - ρ] with total variation ‖μ_i‖ ≤ M, put
+> μ̌_i(λ) = ∫ e(λτ) dμ_i(τ), and let ϑ_i ∈ R. Suppose that for every k ∈ Q_i with a_k ≠ 0
+>   |μ̌_i(λ_k)| ≥ c₀  and  |arg(a_k μ̌_i(λ_k)) - ϑ_i| ≤ α.
+> Then ∫_I |Σ a_j e(λ_j t)| dt ≥ c(ρ, K, M, c₀, α) Σ |a_j|/j. If r = 1, Ingham's inequality is not needed.
+> (μ_i = δ_{τ_i} is Theorem 2. Example: μ = δ_τ + δ_{-τ}, 0 < τ ≤ 1/2 - ρ, gives real coefficients whose signs are those of cos(2πλ_kτ) wherever
+> |cos(2πλ_kτ)| ≥ c₀/2; the sign changes then have density 2τ ≤ 1 - 2ρ in λ. Alternating signs on Z, density 1, are the excluded limit;
+> compare Proposition 4 of constructor_A.md.)
 >
 > **Theorem 3 (one centre anywhere in the closed interval; weights by frequency).** Let 0 ≤ α < π/2. There is c(α) > 0 such that for every
 > 1-separated λ_1 < … < λ_N, every τ ∈ [-1/2, 1/2] (end points included) and all coefficients centred at τ with one direction and sector α,
@@ -74,6 +84,30 @@ max_k|a_k| ≤ 2∫_I|f| (1-separated frequencies, |I| = 1; Ingham, Proc. Cambri
 *Remarks.* (i) Only the local coherence on each Q_i is used; the directions ϑ_i of different intervals may be opposite. (ii) Near a change of centre
 or direction the mismatch terms are as large as the main term; they are absorbed only because they are summable over all changes.
 
+## 2a. Proof of Theorem 5
+
+The proof of §2 goes through with the translated windows replaced by convolutions. Let φ = φ_{2ρ} with A, B, B', C_1 as in §2. For
+j ∈ Q_i put f^0_{m,i}(t) = Σ_{j∈J_m∩Q_i} e(-λ_j t)/j (targets 1/j), and
+  Φ_{m,i}(t) := ((φ f^0_{m,i}) * μ_i)(t) = ∫ φ(t - τ) f^0_{m,i}(t - τ) dμ_i(τ).
+Since supp φ ⊂ [-ρ, ρ] and supp μ_i ⊂ [-1/2+ρ, 1/2-ρ], supp Φ_{m,i} ⊂ I. Let |μ_i| denote the variation measure and
+  A_m(t) := M^{-1} Σ_i ∫ |f^0_{m,i}(t - τ)| d|μ_i|(τ)   (t ∈ I).
+Then 0 ≤ A_m ≤ Σ_{j∈J_m}1/j ≤ 1 and |Σ_iΦ_{m,i}| ≤ A·M·A_m. By Minkowski's integral inequality and Selberg's inequality on intervals of length 1
+(t - τ ranges over I - τ ⊂ [-1, 1] as t ∈ I, but for fixed τ over an interval of length 1), ‖A_m‖_{L²(I)} ≤ M^{-1}Σ_i‖μ_i‖(2Σ_{J_m∩Q_i}j^{-2})^{1/2}
+≤ (2K)^{1/2}2^{-m/2}. Define h_m, H_m, S_m, G_m from these A_m as in §2, and F := Σ_m G_m Σ_i Φ_{m,i}. As in (3.5), |F| ≤ AM·2/ε a.e. on I.
+
+*Pairings.* By Fubini, for real y, ∫_I e(yt)Φ_{m,i}(t)dt = μ̌_i(y) Σ_{j∈J_m∩Q_i} j^{-1} φ̂(y - λ_j). Hence, for k ∈ Q_{i_0},
+  ∫_I e(λ_k t) Σ_mΣ_iΦ_{m,i} dt = μ̌_{i_0}(λ_k) X_k + R_k,  X_k = Σ_{j∈Q_{i_0}} j^{-1}φ̂(λ_k - λ_j) ≥ 1/k,  |R_k| ≤ M Σ_{j∉Q_{i_0}} j^{-1}φ̂(λ_k - λ_j),
+so by (2.2) Σ_k|R_k| ≤ M C_R. In the error terms of §2: for the blocks m ≥ m(k)-1, |∫e(λ_kt)(G_m-1)Σ_iΦ_{m,i}| ≤ AM‖A_m‖‖G_m - 1‖; for the blocks
+m ≤ m(k)-2, with G_m - 1 = Σ_{s≥0}g'_{m,s}e(st), the s-th term equals g'_{m,s}Σ_iμ̌_i(λ_k + s)Σ_{j∈J_m∩Q_i}j^{-1}φ̂(λ_k - λ_j + s), bounded by
+M|g'_{m,s}|Σ_{j∈J_m}j^{-1}φ̂(λ_k - λ_j + s). So |E_k| ≤ MDε/k with D = D(ρ, K) as in §2.
+
+*Conclusion.* For k ∈ Q_{i_0}: Re(e^{-iϑ_{i_0}}a_k μ̌_{i_0}(λ_k)X_k) ≥ |a_k|c₀(cos α)/k, and |a_kR_k| + |a_kE_k| ≤ |a_k|(|R_k| + MDε/k). Take
+ε = min{1, c₀cos α/(2MD)}; the main inequality reads Re(e^{-iϑ_{i_0}}a_kP_k) ≥ |a_k|(c₀cos α/(2k) - |R_k|) only after the factor e^{-iϑ_{i_0}}, which
+depends on the interval. To use one test function we multiply the pieces of Q_i by e^{-iϑ_i}: replace μ_i by e^{-iϑ_i}μ_i (same variation, same
+modulus of μ̌_i, and now |arg(a_kμ̌_i(λ_k))| ≤ α). Then summation over k, Σ|R_k| ≤ MC_R and Ingham's inequality give
+  (c₀cos α/2) Σ|a_k|/k ≤ (2AM/ε) ∫_I|f| + 2MC_R ∫_I|f|. ∎
+(If r = 1 there are no terms R_k and Ingham's inequality is not used.)
+
 ## 3. Proof of Theorem 3
 
 By multiplying f by e(-λ_1t) and changing the common direction we may assume λ_1 = 0 (this changes the phases by the constant e(-λ_1τ)); so
@@ -129,6 +163,7 @@ C_RΣ|a_j|/j ≤ 2∫_I|f|. ∎
 |---|---|---|
 | one centre τ, \|τ\| ≤ 1/2 - ρ, sector α | yes (constructor_A.md, Cor. 2) | yes |
 | centres and directions changing ≤ K times per dyadic block, \|τ_i\| ≤ 1/2 - ρ | yes (Theorem 2) | yes |
+| on each such interval: phases of a band-limited μ̌_i, band [-1/2+ρ, 1/2-ρ], \|μ̌_i\| ≥ c₀ on the frequencies | yes (Theorem 5) | yes |
 | one centre τ ∈ [-1/2, 1/2] (end points included), one direction, sector α | gaps ≤ G: yes (Theorem 3) | yes (Theorem 3) |
 | as above plus interior centres as in Theorem 2 | gaps ≤ G: yes (Theorem 4) | — |
 | real up to one linear phase e(-λ_jτ), 0 < \|τ\| ≤ 1/2 | yes, constant c_N(1+2\|τ\|)/2 (Prop. 5) | yes |

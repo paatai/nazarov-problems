@@ -82,36 +82,38 @@ Apply (Abs) to the set $X=J$ and the space $\{d^{1/2}f:f\in H\}$ of bounded func
 
 ## 7. Attempts to refute
 
-**Cases that can be done by hand.** $N=1$: $u=ce^{i\zeta x}$; if $|\operatorname{Im}\zeta|=\sigma$, then $d(x)|u(x)|^2\le\min(\frac12,x\cdot2\sigma e^{-2\sigma x}/(1-e^{-2\sigma T}))\le1$. One real frequency of multiplicity $N$: the Legendre functions on $J$ satisfy even $|u|^2\le C\,T^{-1/2}d(x)^{-1/2}$. A necessary condition for Theorem U is $K(x,x)=\sup\{|f(x)|^2:f\in H,\|f\|=1\}\le C_U^2N/d(x)$; it is a known theorem (Section 8), so the claim cannot be refuted by looking at one point $x$.
+**Cases that can be done by hand.** $N=1$: after a reflection $|u(x)|^2=2\sigma e^{-2\sigma x}/(1-e^{-2\sigma T})$, $\sigma=|\operatorname{Im}\zeta|$ (or $\frac1T$ if $\sigma=0$), and $d\,|u|^2\le\frac12$ because $ye^{-y}\le\frac12(1-e^{-2y})$ for $y\ge0$. One real frequency of multiplicity $N$: the Legendre functions on $J$ satisfy even $|u|^2\le C\,T^{-1/2}d(x)^{-1/2}$. A necessary condition for Theorem U is $K(x,x)=\sup\{|f(x)|^2:f\in H,\|f\|=1\}\le C_U^2N/d(x)$. It is always satisfied, with constant 1: for $\delta=d(x)$ and the kernel $K_\delta$ of $H$ on $(0,\delta)$ we have $\int_0^\delta K_\delta(y,y)dy=N$, so $K_\delta(y_0,y_0)\le N/\delta$ for some $y_0\in(0,\delta)$; the translate of $(0,\delta)$ that moves $y_0$ to $x$ lies in $J$, hence $K(x,x)\le K_\delta(y_0,y_0)$. So the claim cannot be refuted by looking at one point $x$.
 
 **Numerical test of (3)** (`code_blind_D/`, floating point; the identity of Lemma 1, the relation (1), the representation of Section 3 and Lemma 5 were first confirmed on five examples, `test_identities.py`). For $\eta\in\{0,\frac12,1\}^2$ the average $S=\frac1N\sum_l\sup_Jd\,|u_l|^2$ was computed:
 
 | Case | range of $S$ (all $\eta$) |
 |---|---|
 | one real frequency, multiplicity $N=1,\dots,160$ | 0.25–0.64 |
-| $\zeta=i\sigma$, multiplicity 40, $T=1$, $\sigma=1,\dots,1000$ | 0.50–0.97 |
+| $\zeta=i\sigma$, multiplicity 40, $T=1$, $\sigma=1,\dots,1000$ | 0.50–0.98 |
 | $\zeta=\frac i2$, multiplicity $N$, long $J$ ($T=6N$), $N=10,20,40,80,160$ | 0.71, 0.83, 0.93, 1.01, 1.06 |
 | $\pm i\sigma$; 5 clusters of multiplicity 8 with distances 1–200 | 0.37–0.67 |
 | 60 equally spaced real frequencies, distance $q\,\frac{2\pi}T$, $0.02\le q\le5$ | 0.45–0.77 |
 | 40–60 random complex frequencies, $|\operatorname{Im}\zeta|\le10,\dots,3000$, $T=1$ | 0.49–0.92 |
+| $\pm1000i$ (10 each); $0$ (20 times) and $\pm300i$ (10 each), $T=1$ | 0.71–0.72; 0.40–0.65 |
 | lacunary imaginary frequencies $\pm i2^j$ | 0.33–0.60 |
 | very short $J$ ($|\zeta|T\le10^{-4}$), $N=40$ | 0.43–0.56, the values for polynomials |
 | very long $J$: real, resp. complex frequencies, $T=400$ | 0.48–0.51, resp. 0.82–0.84 |
-| maximum of the mean over $\eta$, search over $Z$, $N=1,2,3,4,6$ | at most 0.76 |
+| maximum of the mean over $\eta$, search over $Z$, $N=1,2,3,4,6$ | at most 0.77 |
 
-No sign of growth. In the third line the increments decrease (0.12, 0.10, 0.08, 0.06); for large $N$ one expects $S\to1.37$, the overshoot of the Fresnel integral at the edge $x=\varphi'(t)$ of the function that belongs to $t$.
+No sign of growth. In the third line the increments decrease (0.12, 0.10, 0.08, 0.06); heuristically $S\to1.22$ for $T=6N$, and $S\to1.37$ for $T\ge8N$ (`long_interval_limit.py`): the eigenfunction with eigenvalue $t$ is close to a multiple of $e^{itx}$ for $x<N/(t^2+\frac14)$ and small beyond this point, and 1.37 is the overshoot of the Fresnel integral at the edge.
 
-**The choice of the basis matters.** For $\zeta=\frac i2$ with multiplicity $N$ on a long interval the orthonormal basis of the chain $H(Z_1)\subset H(Z_2)\subset\dots$ consists of Laguerre functions. For it the same average is 1.03, 1.32, 1.67, 2.12, 2.67 for $N=10,\dots,160$; it grows like $N^{1/3}$, because of the turning point $x\approx4j$. So (3) fails for the most obvious basis, and it holds for the eigenvectors of $A_\eta$.
+**The choice of the basis matters.** For $\zeta=\frac i2$ with multiplicity $N$ on a long interval the orthonormal basis of the chain $H(Z_1)\subset H(Z_2)\subset\dots$ consists of Laguerre functions. For it the same average is 1.03, 1.32, 1.67, 2.12, 2.67 for $N=10,\dots,160$; it grows like $N^{1/3}$, because of the turning point $x\approx4j$. So (3) fails for the most obvious basis, while it holds for the eigenvectors of $A_\eta$ with a suitable $\eta$ (numerically for all nine $\eta$).
 
-## 8. Literature (searched from 02:08 PT on, after the proofs were on file)
+## 8. Literature (searched from 02:07 PT on, after the proofs were on file)
 
-* The pointwise inequality $|f(x)|^2\le\frac{2N}{d(x)}\int_J|f|^2$ for $f\in H(Z)$ is due to T. Erdélyi (*Inequalities for exponential sums*, Sb. Math. 208 (2017), arXiv:1602.02315, Theorem 7.1), after P. Borwein and T. Erdélyi for real exponents.
-* Lemma 5 is known: B. Simon, T. Wolff, Comm. Pure Appl. Math. 39 (1986), 75–90; for unitary operators A. B. Aleksandrov (1987).
-* If $J$ is a half-line and all $\operatorname{Im}\zeta>0$, then $H(Z)$ is the Fourier image of a model space $H^2\ominus BH^2$, and the eigenvectors of Section 3 are the orthonormal bases of D. N. Clark (J. Anal. Math. 25 (1972), 169–191). I found no version for a bounded interval, and no earlier version of Theorem U.
+* The pointwise inequality $|f(x)|^2\le\frac{N}{d(x)}\int_J|f|^2$, $f\in H(Z)$, is known: P. Borwein, T. Erdélyi, *Nikolskii-type inequalities for shift invariant function spaces*, Proc. Amer. Math. Soc. 134 (2006), 3243–3246; quoted as Lemma 12.5 in T. Erdélyi, *Inequalities for exponential sums*, Sb. Math. 208 (2017), 433–464 (arXiv:1602.02315).
+* Lemma 5 is known: B. Simon, T. Wolff, Comm. Pure Appl. Math. 39 (1986), 75–90; its analogue for unitary operators is Aleksandrov's disintegration theorem for Clark measures.
+* If $J$ is a half-line $(0,\infty)$ and all $\operatorname{Im}\zeta>0$, then the Fourier transform maps $H(Z)$ onto a model space $H^2\ominus BH^2$ of the half-plane with a finite Blaschke product $B$, and the bases of Section 3 correspond to the orthonormal bases of D. N. Clark, *One dimensional perturbations of restricted shifts*, J. Analyse Math. 25 (1972), 169–191.
+* I found no such construction for a bounded interval and no earlier version of Theorem U.
 
 ## 9. Disclosure
 
-Before the proofs above were on file I opened in this folder only `blind_statements_D.md`. Earlier in the night, while working on another problem, I had seen two lines of a status file that mention problem N187 ("Theorem 5, all finite sets of frequencies", "weighted form"); they contain no mathematics. The files `blind_hints_D.md`, the sheet N187, the two papers named in the task and all other files of this folder were not opened, also not later. The first version, with all proofs, was saved at 02:00 PT. No search result came from a copy of this repository. (Abs) was used as given; the Appendix makes the report independent of it.
+Before the proofs above were on file I opened in this folder only `blind_statements_D.md`. Earlier in the night, while working on another problem, I had seen two lines of a status file that mention problem N187 ("Theorem 5, all finite sets of frequencies", "weighted form"); they contain no mathematics. The files `blind_hints_D.md`, the sheet N187, the two papers named in the task and all other files of this folder were not opened, also not later. The first version, with all proofs, was saved at 02:00 PT. After the search only the quotation in Section 4 was changed: the first version quoted the theorem of Carleson and Hunt for Fourier series and passed to the line by Riemann sums, now the version for the line is quoted. No search result came from a copy of this repository. (Abs) was used as given; the Appendix makes the report independent of it.
 
 ## Appendix. A proof of (Abs)
 

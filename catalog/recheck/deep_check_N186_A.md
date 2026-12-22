@@ -2,17 +2,17 @@ Curated by Paata Ivanisvili
 
 # Deep reading A for N186: C. D. Long, "Stopping-time moments of Bernoulli factories"
 
-22 December 2026. Started 02:05 PT. Parts 1 and 2 were written before I opened the section "Our progress" of the sheet; Part 3 was written afterwards. This version: 02:15 PT (first version, Part 3 missing).
+22 December 2026. Started 02:05 PT. The verdicts of Parts 1 and 2 were on file at 02:15 PT (first version), before I opened the section "Our progress" of the sheet and the sweep report; Part 3 and the comparison were written afterwards. Final version: 02:18 PT.
 
 **Independence.** I am not a blind reader. In the night of 21–22 December, for the audit of `paper/factory-moments` (version 2), I had already read this preprint and its proofs, and I had seen parts of the sweep notes, a few lines of `catalog/recheck/sweep2_G.md`, and `targets/factory-moments/AUDIT.md`, `constructor_C.md`, `constructor_D.md`. The coordinator was told at 02:06 PT. For this report I read the TeX source again from the first to the last line and derived every step myself. I have not opened the report of the second reader.
 
-**Source.** Hexagon preprint 2612.01357, version 1, dated 11 December 2026, posted 12 December 2026, 13 pages. PDF md5 `13b6742466687d3da21b047ac5db4dd2`; `main.tex` md5 `8c7d18748a7522eb0c2018eb847fc31f` (489 lines). Versions 2 and 3 do not exist (HTTP 404 at 02:07 PT). The record shows no erratum, withdrawal or comment.
+**Source.** Hexagon preprint 2612.01357, version 1, dated 11 December 2026, posted 12 December 2026, 13 pages. PDF md5 `13b6742466687d3da21b047ac5db4dd2`; `main.tex` md5 `8c7d18748a7522eb0c2018eb847fc31f` (489 lines). Versions 2 and 3 do not exist (HTTP 404 at 02:07 PT). The record shows no erratum, withdrawal or comment (checked again at 02:17 PT).
 
 ## Answers in short
 
 1. **Every proof is complete and correct.** No gap, no false statement. Some steps are very short; I write them out in Part 1.
 2. **Theorem 1.1 is a reformulation by duality, not an answer to the question of the source.** It is correct and exact, but it is the separation theorem for the convex compact set of attainable targets, together with the recursion for its support function. The preprint says itself that it "does not give a characterization by intrinsic smoothness". The rest of the preprint is a **partial answer**: necessary conditions of smoothness type, and the proof that two natural criteria of this type fail. The characterization that the source asks for stays open.
-3. See Part 3.
+3. Contained in the preprint, mostly in a stronger form: items (3)(c), (4), (6)(b), (6)(c), (6)(d) and the fact that (B) is not necessary. Not contained: item (1), the tail bound in (3)(b), the tilt inequality (5), the explicit bounds in (6)(a) and (7). One remark on the sheet is false (C² for α = 1); see Part 3.
 
 # Part 1. The proofs
 
@@ -142,13 +142,23 @@ Own programs, one process. (a) Recursion (1) equals the minimum over all pure ru
 
 **Theorem 1.1** (quoted): "For any finite-valued b: D → [0,∞), one exact randomized factory has E_pT^s ≤ b(p) for all p ∈ D if and only if every such test satisfies V_{0,0} ≤ Σ_i[u_if(p_i)+v_i(1−f(p_i))+w_ib(p_i)]."
 
+**Match, point by point.**
+
+| Source | Theorem 1.1 | Comparison |
+|---|---|---|
+| f: [0,1] → (0,1) | f: D → [0,1], any D ≠ ∅ | more general |
+| N counts rounds with one p-toss and one fair toss | T counts p-tosses, free randomness | finiteness of moments is the same, for (P) and for (U), endpoints included (1.1 above) |
+| any α > 0 | any s > 0 | same |
+| finite moment, uniformity not specified | any finite budget b(p) | covers (P) and (U) |
+| "which functions f", "the precise criterion", expected in terms of Besov smoothness | inequalities between values of f, with constants V_{0,0} that are values of optimal stopping problems | **not of the kind asked for** |
+
 **What it says.** Fix s and K, and let 𝓕_K be the set of targets f: D → [0,1] that have a factory with sup_pE_pT^s ≤ K. Randomization shows that 𝓕_K is convex, and compactness of the space of rules shows that it is closed for pointwise convergence. A closed convex set in the product space R^D is the intersection of the closed half-spaces that contain it, and each half-space involves finitely many points p_i. This is Theorem 1.1, once the support function of 𝓕_K is written as the value V_{0,0} of a finite optimal stopping problem. The proof uses convexity, compactness, separation in finite dimension and dynamic programming, and nothing else. The preprint notes that the theorem holds for every increasing unbounded cost. It holds as well for dice, for any family of laws on a finite alphabet, and for any set D. No property of polynomials, of the scale Δ_n or of the smoothness of f enters.
 
 **Why this is not the criterion asked for.**
 1. *The source starts from an equivalent form.* Its Result 3 (due to Nacu and Peres) says that a factory with tails P_p(N > n) = h_n(p)−g_n(p) exists if and only if there are polynomials g_n ≤ f ≤ h_n with conditions on their Bernstein coefficients. The authors write: "This result reduces the original simulation question to a problem in approximation theory, which we address in this paper." With the moment condition this is an infinite system of linear inequalities for the coefficients. Theorem 1.1 is the dual form of the same system. The source had the primal form and still asked for "the precise criterion".
 2. *The model of an answer* is Theorem 8 of the source: P_p(N > n) = O(Δ_n(p)^β) if and only if f ∈ C^β[0,1]. There the left side is replaced by a condition on f that does not mention algorithms, stopping or optimization over them. In Theorem 1.1 the number V_{0,0} is the value of an optimization over all stopping rules.
 3. *It does not decide examples.* The preprint never uses (2) or (3) to show that a given f has, or does not have, a finite moment. All results of its Section 2 are proved directly from the tails R_n. To prove 𝓜_α(f) < ∞ from (3) one has to bound V_{0,0} for all tests, that is, to give a good rule for every test; this is the original problem. One violated test disproves only one value of K.
-4. *For the pointwise version (P)* the theorem contains an unknown budget: "there is b: [0,1] → [0,∞) such that all tests hold". This is not even a condition on f alone.
+4. *For the pointwise version (P)* the theorem says "there is a function b: [0,1] → [0,∞) such that all tests hold". This is an existence statement over an arbitrary function b, of the same kind as "there is a factory".
 5. *The author says so:* "It does not give a characterization by intrinsic smoothness", and "This is a characterization by inequalities on target values. It need not yield a terminating membership algorithm."
 
 **What speaks for the other view.** The theorem is an exact "if and only if", it gives a finite certificate for every violated budget, and it shows that the least uniform moment is attained. Read literally, "which functions" is answered by "those with 𝓜_α(f) < ∞". I do not follow this reading, because then Result 3 of the source would already be an answer to the source's own question.
@@ -159,12 +169,63 @@ Own programs, one process. (a) Recursion (1) equals the minimum over all pure ru
 - this condition is not necessary at the endpoints for α ≥ 1 (Theorem 2.2) and not sufficient for any α, neither for (U) nor for (P) (Theorem 2.5, Proposition 2.7);
 - the Besov-type condition Σk^{2α−1}E_k(f) < ∞ is equivalent to the stronger requirement Σn^{α−1}sup_pP_p(N > n) < ∞ (Proposition 2.3 with the sufficiency proved elsewhere).
 
-**What stays open:** a characterization of (U), or of (P), by a condition on the smoothness or on approximation numbers of f, with the boundary taken into account. This is the question of the source.
+**What stays open:** a characterization of (U), or of (P), by a condition on the smoothness or on approximation numbers of f, with the boundary taken into account. This is the question of the source. The preprint restricts the possible answers. For (P), the target of Proposition 1.2 satisfies (P) for all α and is not Hölder continuous of any order near ½, so the constants in a criterion for (P) cannot be locally uniform in p; and by Proposition 2.7 even uniformly bounded local sums do not suffice.
 
 # Part 3. Statements on our sheet that are contained in the preprint
 
-To be written after the first version is saved.
+Sheet: md5 `e0ca29f84fca982929d37127f02e56f3`. (B), (L), (P), (U) and the item numbers are those of the sheet.
+
+| Sheet | In the preprint? | Where, and differences |
+|---|---|---|
+| Section "Previous results": dual characterization | **yes** | Theorem 1.1; same content, with truncated rules and a recursion for the minimum. The description on the sheet is correct |
+| "Previous results": (P) for all α does not imply (U) for any α | **yes** | Proposition 1.2; quoted correctly |
+| (1) (B) ⇒ (U), explicit uniform tail | **no** | only cited (for the converse in Proposition 2.3). The preprint adds the converse: (B) holds if and only if some factory has Σn^{α−1}sup_pP_p(N > n) < ∞ |
+| (2) (B) is not necessary for (U), all α > 0 | **yes, for another function** | Proposition 2.8, f_1: (U) and E_k ≍ k^{−2α}. The function f_ε and the localized sandwich are not there |
+| (3)(a) E_k ≍ k^{−2α} for the cusp | only for the one-sided cusp | Proposition 2.8; standard |
+| (3)(b) P_{1/2}(N > 2^J) ≥ c'2^{−Jα} for every J | **no** | the consequence E_{1/2}N^α = ∞ is contained, without the hypothesis on the tails (Theorem 2.1) |
+| (3)(c) the cusp fails (U), α < 1 | **yes, stronger** | Theorem 2.1: fails (P), all α > 0 with 2α ∉ 2ℕ |
+| (4) no characterization by (E_k), α < 1 | **yes, stronger** | Proposition 2.8: every α > 0, with E_k(f_0) ≤ E_k(f_1) for all k ≥ 0 |
+| (B) ⇒ (L); (L) for f_ε | no | |
+| (L) fails for the cusp | implicitly | last lines of the proof of Theorem 2.1 |
+| (i) (U) does not imply (L), α ≥ 1 | **yes** | Theorem 2.2, credited. The algorithm on the sheet is the one of the preprint, since P(K = j given K ≥ j) = β/j |
+| (ii) (L) does not imply (U) | **yes** | Theorem 2.5, credited |
+| (U) ⇒ (L) on [0,1], α < 1 | **yes** | Proposition 2.4, credited |
+| (5) tilt inequality and the bound for e(f;x_0;σ) | **no** | the preprint compares biases by Cauchy–Schwarz for the tails R_n, not for the output probabilities |
+| (6)(a) Σ2^{jα}e(f;x_0;2^{−j/2}) ≤ C_α(1+E_{x_0}N^α) | finiteness yes, bound no | finiteness follows from Theorem 2.1 with q = 1 and the last step of the proof of Proposition 2.4. A bound for one point with a constant independent of x_0 is not stated |
+| (6)(b) even cusp and kink fail (P), α < 1 | **yes, stronger** | Theorem 2.1, all α with 2α ∉ 2ℕ |
+| (6)(b) odd cusp | immediate consequence | Theorem 2.1, because E_q(\|t\|^{2α}sgn t;[−1,1]) > 0 |
+| (6)(c) (4) for (P) | **yes, stronger** | Proposition 2.8, every α > 0 |
+| (6)(d) (L) is necessary on compact subintervals, α < 1; one-point version | **yes, stronger** | Proposition 2.4, every α > 0. One point: Theorem 2.1 and the last step of the proof of Proposition 2.4 |
+| (7) \|Φ(θ+v)+Φ(θ−v)−2Φ(θ)\| ≤ v²E_xN/4 | **no** | |
+| (7) sup_pE_pN < ∞ ⇒ C^{1,1} on compact subintervals | consequence, not stated | Proposition 2.4 with α = 1, q = 2: nb_n ≤ CK, and the quadratic coefficients of the best local polynomials change by at most Cnb_n per scale, so they stay bounded by CK and \|Δ_h²f\| ≤ CKh² |
+
+**In the preprint, but not on the sheet:** (L) does not imply (P) (Proposition 2.7); for α ≥ 1, (U) still implies (L) on compact subintervals (Proposition 2.4); the converse for the supremum inside the sum (Proposition 2.3).
+
+**Corrections that the sheet needs.**
+1. *Paragraph "Credit" of the second pass: "and $C^2$ instead of $C^{1,1}$" is false.* The preprint does not claim it, and for α = 1 condition (U) does not imply f ∈ C²(0,1). Item (2) of the sheet with α = 1 is a counterexample: f_ε''(ξ_j+2^{−j}t) = εψ''(t) for all j, while f_ε''(½) = 0, because |f_ε'(x)| ≤ C|x−½|² near ½. (Also Proposition 2.8 with α = 1: E_k(f_1) ≍ k^{−2}, whereas C² would give o(k^{−2}).) What follows from Theorem 2.1 with α = 1, q = 2 is: *at every p ∈ (0,1) with E_pN < ∞, f has a second-order Taylor expansion with error o(|y−p|²)*. (The best quadratic polynomials at consecutive scales differ by at most 2b_n, and Σnb_n < ∞.)
+2. *Head of the sheet: "which claims a full solution".* The preprint does not claim this. It says that Theorem 1.1 "does not give a characterization by intrinsic smoothness".
+3. *"What remains true":* add that (U) implies (L) on compact subintervals for every α > 0, and that (L) does not imply (P).
 
 # Provenance and reception
 
-One named author. The record says that the text is primarily machine-generated, that the author checked and understood the statements and results but not every step of the proofs, and that independent review of the proofs is pending (automated assistance disclosed by the author). Not refereed. The preprint answers questions of the manuscript of 8 December 2026 of this project and cites it.
+One named author. The record says that the text is primarily machine-generated, that the author checked and understood the statements and results but not every step of the proofs, and that independent review of the proofs is pending (automated assistance disclosed by the author). Not refereed. The preprint answers questions of the manuscript of 8 December 2026 of this project and cites it. I found no objection, no published check and no later version (web search 02:16 PT). An encyclopedia page reports Theorem 1.1 and Proposition 1.2 without comment. The online list of open questions on Bernoulli factories, in its version of 16 December 2026, still lists the question and does not mention the preprint.
+
+# Comparison with the earlier check
+
+I opened the block on N186 in `sweep2_G.md` after the verdicts were on file (see also "Independence"). It comes to the same conclusions: Theorems 1.1, 2.1, 2.2, 2.5 and Proposition 2.4 correct, Theorem 1.1 a dual description that also follows from Le Cam's theorem of 1955, an intrinsic criterion open. Differences: Propositions 1.2, 2.3, 2.7, 2.8 and Section 2.5 are checked here and not there. The sweep proves that (U) with an integer α = k gives f^{(2k−1)} locally Lipschitz; this agrees with correction 1.
+
+# Proposal for the sheet
+
+**Status:** PARTIALLY SOLVED (preprint, not refereed), if the second reader also finds no gap. Not "solved": the characterization by smoothness is open.
+
+```latex
+\item \emph{Preprint of C.~D.~Long, 12~December 2026} \cite{Lon} (not refereed, automated assistance disclosed by the author; all proofs read line
+by line in this project). Theorem~1.1: a factory with $\E_pN^\alpha\le b(p)$ exists if and only if certain linear inequalities between finitely many
+values of $f$ hold (free randomness; for finiteness of moments the count of fair tosses does not matter). This is the dual form of the reformulation
+above; the constants are values of optimal stopping problems, and it is not a condition on the smoothness of $f$. Smoothness: if $\E_pN^\alpha<\infty$
+at one $p\in(0,1)$ and $q+1>2\alpha$, then $\sum_n n^\alpha E_q(f;[p-H\Delta_n(p),p+H\Delta_n(p)])<\infty$ over $n=2^\ell$ (Theorem~2.1); (U) implies
+(L) on compact subintervals of $(0,1)$ for all $\alpha$, and on $[0,1]$ for $\alpha<1$ (Proposition~2.4), but not on $[0,1]$ for $\alpha\ge1$
+(Theorem~2.2); (L) implies neither (U) nor (P) (Theorem~2.5, Proposition~2.7). A characterization of (U) or (P) by the smoothness of $f$ is open.
+```
+
+Bibliography entry (unchanged): C. D. Long, *Stopping-time moments of Bernoulli factories*, Hexagon preprint 2612.01357v1 (12 December 2026), https://hexagonmath.org/abs/2612.01357v1; not refereed; automated assistance disclosed by the author.

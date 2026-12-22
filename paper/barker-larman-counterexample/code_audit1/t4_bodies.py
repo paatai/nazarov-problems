@@ -179,7 +179,7 @@ def R(u):
 def ell(v):
     """(2.3)"""
     g = lambda th: th + 2 * atan(R(th)) - v
-    a, b = v - 2 * D.beta - mpf('0.01'), v - 2 * D.beta + mpf('0.01')
+    a, b = v - 2 * D.beta - per / 200, v - 2 * D.beta + per / 200
     ga, gb = g(a), g(b)
     for _ in range(40):
         if gb == ga:
